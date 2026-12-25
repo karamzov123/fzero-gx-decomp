@@ -384,21 +384,21 @@ allowed:
 
 void emb_projection_draw_part_at_origin(EmbProjection *projector, EmbProjectionView *view) {
     EmbProjectionView *persistent;
-    Car *value;
+    Car *car;
     AvDrawCallback result;
     s16 part;
     Mtx local;
 
     persistent = view;
-    value = projector->car;
+    car = projector->car;
     mathutil_mtxA_to_mtx(local);
     if (persistent->emblem != 0 && (persistent->emblem->flags & EMBLEM_IN_USE) != 0) {
         result = objput_set_draw_callback(emb_projection_draw_callback);
         part = persistent->emblem->part;
         if (part == 0) {
-            car_draw_body_emblem(value, 1.0f);
+            car_draw_body_emblem(car, 1.0f);
         } else {
-            car_draw_emblem_part(value, part, 1.0f);
+            car_draw_emblem_part(car, part, 1.0f);
         }
         mathutil_mtxA_from_mtx(local);
         objput_set_draw_callback(result);
@@ -407,21 +407,21 @@ void emb_projection_draw_part_at_origin(EmbProjection *projector, EmbProjectionV
 
 void emb_projection_draw_part_placed(EmbProjection *projector, EmbProjectionView *view) {
     EmbProjectionView *persistent;
-    Car *value;
+    Car *car;
     AvDrawCallback result;
     s16 part;
     Mtx local;
 
     persistent = view;
-    value = projector->car;
+    car = projector->car;
     mathutil_mtxA_to_mtx(local);
     if (persistent->emblem != 0 && (persistent->emblem->flags & EMBLEM_IN_USE) != 0) {
         result = objput_set_draw_callback(emb_projection_draw_callback);
         part = persistent->emblem->part;
         if (part == 0) {
-            car_draw_body_emblem(value, 1.0f);
+            car_draw_body_emblem(car, 1.0f);
         } else {
-            car_draw_emblem_part_placed(value, part, 1.0f);
+            car_draw_emblem_part_placed(car, part, 1.0f);
         }
         mathutil_mtxA_from_mtx(local);
         objput_set_draw_callback(result);
@@ -557,32 +557,32 @@ void emb_projection_draw_preview_quad(MachineEmblem *emblem, f32 draw_scale) {
 u8 emb_projection_setup_machine(MachineRecord *src, EmbProjection *ctx) {
     u8 i;
     u8 j;
-    Car *obj;
+    Car *car;
     GXTexObj *texobj;
     Vec3 target;
     Vec3 eye;
 
-    obj = ctx->car;
+    car = ctx->car;
     if (src == NULL) {
         return 0;
     }
     if (ctx == NULL) {
         return 0;
     }
-    if (obj == NULL) {
+    if (car == NULL) {
         return 0;
     }
-    if (obj->flags & CAR_FLAG_CUSTOM) {
+    if (car->flags & CAR_FLAG_CUSTOM) {
         for (j = 0; j < 3; j++) {
-            if (obj->parts == 0) {
+            if (car->parts == 0) {
                 return 0;
             }
-            if (obj->parts[j].lods[obj->lod] == 0) {
+            if (car->parts[j].lods[car->lod] == 0) {
                 return 0;
             }
         }
     } else {
-        if (obj->lods[obj->lod].info == 0) {
+        if (car->lods[car->lod].info == 0) {
             return 0;
         }
     }
@@ -804,13 +804,13 @@ void emb_projection_enable_draw(void) {
 }
 static inline void cas_draw_inner(EmbProjection *ref, EmbProjectionView *ctx) {
     Mtx inner;
-    Car *obj;
+    Car *car;
     AvDrawCallback prev;
     s16 part;
     s16 saved;
     f32 alpha;
     mathutil_mtxA_to_mtx(inner);
-    obj = ref->car; saved = obj->lod; if (saved == CARLOD_LOW) { obj->lod = CARLOD_MLOW; } if (ctx->emblem != NULL) { part = ctx->emblem->part; alpha = (obj->body == 0) ? 0.5f : 1.0f; prev = objput_set_draw_callback(emb_projection_draw_callback); objput_set_dst_alpha(1, 0xff); if (part == 0) { car_draw_body_emblem(obj, alpha); } else if (obj->flags & 0x4000000) { car_draw_emblem_part_placed(obj, part, alpha); } else { car_draw_emblem_part_animated(obj, part, alpha); } objput_set_dst_alpha(0, 0); objput_set_draw_callback(prev); obj->lod = saved; } ;
+    car = ref->car; saved = car->lod; if (saved == CARLOD_LOW) { car->lod = CARLOD_MLOW; } if (ctx->emblem != NULL) { part = ctx->emblem->part; alpha = (car->body == 0) ? 0.5f : 1.0f; prev = objput_set_draw_callback(emb_projection_draw_callback); objput_set_dst_alpha(1, 0xff); if (part == 0) { car_draw_body_emblem(car, alpha); } else if (car->flags & 0x4000000) { car_draw_emblem_part_placed(car, part, alpha); } else { car_draw_emblem_part_animated(car, part, alpha); } objput_set_dst_alpha(0, 0); objput_set_draw_callback(prev); car->lod = saved; } ;
     mathutil_mtxA_from_mtx(inner);
 }
 static inline void emb_projection_draw_part_on_own_body(EmbProjection *ref, EmbProjectionView *ctx) {
@@ -822,12 +822,12 @@ static inline void emb_projection_draw_part_on_own_body(EmbProjection *ref, EmbP
     mathutil_mtxA_from_mtx(outer);
 }
 static inline void emb_projection_draw_part_unplaced(EmbProjection *ref, EmbProjectionView *ctx) {
-    Car *obj;
+    Car *car;
     AvDrawCallback prev;
     s16 part;
     s16 saved;
     f32 alpha;
-    obj = ref->car; saved = obj->lod; if (saved == CARLOD_LOW) { obj->lod = CARLOD_MLOW; } if (ctx->emblem != NULL) { part = ctx->emblem->part; alpha = (obj->body == 0) ? 0.5f : 1.0f; prev = objput_set_draw_callback(emb_projection_draw_callback); objput_set_dst_alpha(1, 0xff); if (part == 0) { car_draw_body_emblem(obj, alpha); } else if (obj->flags & 0x4000000) { car_draw_emblem_part(obj, part, alpha); } else { car_draw_emblem_part_animated(obj, part, alpha); } objput_set_dst_alpha(0, 0); objput_set_draw_callback(prev); obj->lod = saved; } ;
+    car = ref->car; saved = car->lod; if (saved == CARLOD_LOW) { car->lod = CARLOD_MLOW; } if (ctx->emblem != NULL) { part = ctx->emblem->part; alpha = (car->body == 0) ? 0.5f : 1.0f; prev = objput_set_draw_callback(emb_projection_draw_callback); objput_set_dst_alpha(1, 0xff); if (part == 0) { car_draw_body_emblem(car, alpha); } else if (car->flags & 0x4000000) { car_draw_emblem_part(car, part, alpha); } else { car_draw_emblem_part_animated(car, part, alpha); } objput_set_dst_alpha(0, 0); objput_set_draw_callback(prev); car->lod = saved; } ;
 }
 static inline void emb_projection_draw_part_on_selected_body(EmbProjection *ref, EmbProjectionView *ctx) {
     Mtx buf;
@@ -849,14 +849,14 @@ static inline void emb_projection_draw_part_on_selected_body(EmbProjection *ref,
     mathutil_mtxA_from_mtx(buf);
 }
 void emb_projection_draw_customize_part(EmbProjection *ref, EmbProjectionView *ctx) {
-    Car *obj;
+    Car *car;
     CarPart *tbl;
     MachinePart *sel;
     s16 idx;
     s32 b;
     s32 a;
-    obj = ref->car;
-    if (obj == NULL || obj->emblem_models == 0 || (tbl = obj->parts) == NULL || emb_projection_customize_table == NULL ||
+    car = ref->car;
+    if (car == NULL || car->emblem_models == 0 || (tbl = car->parts) == NULL || emb_projection_customize_table == NULL ||
         (sel = emb_projection_customize_parts) == NULL) {
         return;
     }

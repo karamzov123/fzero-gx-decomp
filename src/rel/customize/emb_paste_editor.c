@@ -1207,16 +1207,16 @@ void emb_paste_setup_light(void) {
     av_material_set_ambient_color(scale, scale, scale);
 }
 
-s16 emb_paste_count_emblems(MachineEmblem *entry) {
+s16 emb_paste_count_emblems(MachineEmblem *emblem) {
     s16 i;
     s16 count = 0;
     i = 0;
 
     while (i < 4) {
-        if (entry->flags & EMBLEM_IN_USE) {
+        if (emblem->flags & EMBLEM_IN_USE) {
             count++;
         }
-        entry++;
+        emblem++;
         i++;
     }
     return count;
@@ -1662,7 +1662,7 @@ void emb_paste_update_apply(void) {
         }
     } else {
         s16 dir;
-        MachineEmblem *e = &emb_paste_work_record.emblems[emb_paste_state.emblem_index];
+        MachineEmblem *emblem = &emb_paste_work_record.emblems[emb_paste_state.emblem_index];
         f32 step;
         s16 held;
         step = 0.0f;
@@ -1687,8 +1687,8 @@ void emb_paste_update_apply(void) {
         if (emb_paste_state.size_hold >= 30) {
             step += 0.005f * dir;
         }
-        e->size_x = CLAMP_LOW_FIRST(e->size_x + step, 0.05f, 0.35f);
-        e->size_y = CLAMP_LOW_FIRST(e->size_y + step, 0.05f, 0.35f);
+        emblem->size_x = CLAMP_LOW_FIRST(emblem->size_x + step, 0.05f, 0.35f);
+        emblem->size_y = CLAMP_LOW_FIRST(emblem->size_y + step, 0.05f, 0.35f);
         if (!active) {
             MachineEmblem *out = &emb_paste_work_record.emblems[emb_paste_state.emblem_index];
             out->rot = emb_paste_state.machine_rot;

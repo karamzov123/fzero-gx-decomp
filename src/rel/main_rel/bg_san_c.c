@@ -271,7 +271,7 @@ void bg_por_draw_ship_trails(OrdTblNode *node) {
     Vec3 b;
     Vec3 a;
     Vec3 pos;
-    BgPorShipTrail *item;
+    BgPorShipTrail *trail;
     s32 count;
     u32 ctx;
     s32 car;
@@ -286,7 +286,7 @@ void bg_por_draw_ship_trails(OrdTblNode *node) {
 
     ctx = ((BgPorTrailNode *)node)->view_count_mask;
     group = current_background.work;
-    item = group->ships;
+    trail = group->ships;
     tex = effect_models->entries[EFFECT_MODEL_VAPORTRAIL].model->textureObjects;
 
     mathutil_mtxA_from_mtxB();
@@ -307,9 +307,9 @@ void bg_por_draw_ship_trails(OrdTblNode *node) {
     gx_cache_set_num_chans(1);
     gx_cache_set_num_ind_stages(0);
 
-    for (count = group->ship_count; count > 0; count--, item++) {
-        b = item->ship->pos;
-        a = item->ribbon.lower[0].pos;
+    for (count = group->ship_count; count > 0; count--, trail++) {
+        b = trail->ship->pos;
+        a = trail->ribbon.lower[0].pos;
         mid.x = 0.5f * (a.x + b.x);
         mid.y = 0.5f * (a.y + b.y);
         mid.z = 0.5f * (a.z + b.z);
@@ -317,12 +317,12 @@ void bg_por_draw_ship_trails(OrdTblNode *node) {
         dist = bg_por_nearest_view_dist(&mid);
         if (dist > 2000.0f) {
             if (dist > 2500.0f) {
-                item->alpha = 0.0f;
+                trail->alpha = 0.0f;
                 continue;
             }
-            item->alpha = 1.0f - (dist - 2000.0f) / 500.0f;
+            trail->alpha = 1.0f - (dist - 2000.0f) / 500.0f;
         } else {
-            item->alpha = 1.0f;
+            trail->alpha = 1.0f;
         }
 
         mathutil_mtxA_from_mtxB();
@@ -357,18 +357,18 @@ void bg_por_draw_ship_trails(OrdTblNode *node) {
             if (cam != NULL) {
                 s32 idx = cam->followed_sects[0];
                 if (idx >= 0) {
-                    CourseTrackNode *data = stcoli_data->segments[idx].track;
-                    if (data != NULL) {
-                        flags |= data->draw_area_flags;
+                    CourseTrackNode *track_node = stcoli_data->segments[idx].track;
+                    if (track_node != NULL) {
+                        flags |= track_node->draw_area_flags;
                     }
                 }
             }
         }
 
-        if (flags & item->ship->draw_area_mask) {
-            bg_por_draw_ship_trail(item, ctx);
+        if (flags & trail->ship->draw_area_mask) {
+            bg_por_draw_ship_trail(trail, ctx);
         } else if (game_get_submode() == SMD_GAME_COURSE_VIEW) {
-            bg_por_draw_ship_trail(item, ctx);
+            bg_por_draw_ship_trail(trail, ctx);
         }
     }
 }
@@ -485,7 +485,7 @@ f32 bg_por_nearest_view_dist(Vec3 *pos) {
     return best;
 }
 
-s32 bg_por_register_model(s32 kind, AvModelEntry *entry) {
+s32 bg_por_register_model(s32 kind, AvModelEntry *model_entry) {
     return 0;
 }
 

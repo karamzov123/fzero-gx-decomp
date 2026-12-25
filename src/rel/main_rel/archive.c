@@ -43,10 +43,10 @@ void archive_set_disc_fallback(u32 value) {
 
 // Store the selected entry when it is valid; otherwise report an invalid entry.
 void ArchiveSetCurrent(intptr_t value) {
-    ArchiveEntry *entry;
+    ArchiveEntry *archive_entry;
 
-    entry = &archive_table.entries[value];
-    if (entry->active == 1) {
+    archive_entry = &archive_table.entries[value];
+    if (archive_entry->active == 1) {
         archive_current_id = value;
     } else {
 
@@ -62,7 +62,7 @@ s32 ArchiveAllocARC(char *name, u32 leave_gap)
 {
     int i;
     ArchiveEntry *base = archive_table.entries;
-    LoadHandle buf;
+    LoadHandle file;
     s32 slot;
 
     for (i = 0; i < 64; i++) {
@@ -73,7 +73,7 @@ s32 ArchiveAllocARC(char *name, u32 leave_gap)
     }
     OSPanic("archive.c", 0x7f, "ArchiveAllocARC: Work is full.\n");
 found:
-    if (load_open(name, &buf) == 1) {
+    if (load_open(name, &file) == 1) {
         int len = strlen(name);
         u32 flag;
         if (len >= 3 && strncmp(&name[len - 3], ".lz", 3) == 0) {
@@ -81,7 +81,7 @@ found:
         } else {
             flag = 0;
         }
-        if (ARCInitHandle(archive_read(&buf, flag, leave_gap),
+        if (ARCInitHandle(archive_read(&file, flag, leave_gap),
                         &archive_table.entries[archive_current_id].handle) == 0) {
             OSPanic("archive.c", 0x94, "ArchiveAllocARC: Bad archive format.\n");
         }
@@ -97,7 +97,7 @@ ARCHeader *archive_read(LoadHandle *file, s32 compressed, s32 leave_gap) {
     ARCHeader *kept_buffer;
     u32 size;
     void *hp;
-    ArchiveEntry *e;
+    ArchiveEntry *archive_entry;
     ARCHeader *new_buffer;
 
     if (compressed != 0) {
@@ -114,15 +114,15 @@ ARCHeader *archive_read(LoadHandle *file, s32 compressed, s32 leave_gap) {
         if (leave_gap != 0) {
             new_buffer = alloc_from_heap(__OSCurrHeap, aligned, "archive.c", 0xC1);
             kept_buffer = alloc_from_heap(__OSCurrHeap, aligned, "archive.c", 0xC2);
-            e = archive_table.entries;
-            e += archive_current_id;
-            e->data = kept_buffer;
+            archive_entry = archive_table.entries;
+            archive_entry += archive_current_id;
+            archive_entry->data = kept_buffer;
             alloc_free_to_heap(__OSCurrHeap, new_buffer, "archive.c", 0xC3);
         } else {
             new_buffer = alloc_from_heap(__OSCurrHeap, aligned, "archive.c", 0xC5);
-            e = archive_table.entries;
-            e += archive_current_id;
-            e->data = new_buffer;
+            archive_entry = archive_table.entries;
+            archive_entry += archive_current_id;
+            archive_entry->data = new_buffer;
         }
         if (load_close(file) == 0) {
             OSPanic("archive.c", 0xD2, "archive_read: Can't close .lz file.\n");
@@ -135,10 +135,10 @@ ARCHeader *archive_read(LoadHandle *file, s32 compressed, s32 leave_gap) {
 
         aligned = OSRoundUp32B(load_get_size(file));
         new_buffer = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(aligned), "archive.c", 0xF2);
-        e = archive_table.entries;
-        e += archive_current_id;
-        e->data = new_buffer;
-        if (load_read(file, e->data, aligned, 0) < 0) {
+        archive_entry = archive_table.entries;
+        archive_entry += archive_current_id;
+        archive_entry->data = new_buffer;
+        if (load_read(file, archive_entry->data, aligned, 0) < 0) {
             OSPanic("archive.c", 0xF5, "archive_read: Can't read .arc file.\n");
         }
         load_close(file);

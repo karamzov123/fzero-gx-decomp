@@ -76,7 +76,7 @@ void gxutil_set_perspective(f32 fovy, f32 aspect, f32 near_z, f32 far_z);
 void gxutil_init(void) {
     GXStateColor black = {0, 0, 0, 0};
     GXStateColor white = {255, 255, 255, 255};
-    GxutilVtxFmt *e;
+    GxutilVtxFmt *format;
     s32 i;
 
     gxutil_state.state_flags = 0;
@@ -84,57 +84,57 @@ void gxutil_init(void) {
     gxutil_state.flags[1] = 0;
     gxutil_state.flags[2] = 0;
     gxutil_state.flags[3] = 0;
-    e = gxutil_vtx_fmt_table;
-    gxutil_vtx_fmt_ptr = e;
-    for (i = 2; i != 0; i--, e += 8) {
-        e[0].v[0] = -1;
-        e[0].v[1] = -1;
-        e[0].v[2] = -1;
-        e[0].v[3] = -1;
-        e[0].v[4] = -1;
-        e[0].v[5] = -1;
-        e[1].v[0] = -1;
-        e[1].v[1] = -1;
-        e[1].v[2] = -1;
-        e[1].v[3] = -1;
-        e[1].v[4] = -1;
-        e[1].v[5] = -1;
-        e[2].v[0] = -1;
-        e[2].v[1] = -1;
-        e[2].v[2] = -1;
-        e[2].v[3] = -1;
-        e[2].v[4] = -1;
-        e[2].v[5] = -1;
-        e[3].v[0] = -1;
-        e[3].v[1] = -1;
-        e[3].v[2] = -1;
-        e[3].v[3] = -1;
-        e[3].v[4] = -1;
-        e[3].v[5] = -1;
-        e[4].v[0] = -1;
-        e[4].v[1] = -1;
-        e[4].v[2] = -1;
-        e[4].v[3] = -1;
-        e[4].v[4] = -1;
-        e[4].v[5] = -1;
-        e[5].v[0] = -1;
-        e[5].v[1] = -1;
-        e[5].v[2] = -1;
-        e[5].v[3] = -1;
-        e[5].v[4] = -1;
-        e[5].v[5] = -1;
-        e[6].v[0] = -1;
-        e[6].v[1] = -1;
-        e[6].v[2] = -1;
-        e[6].v[3] = -1;
-        e[6].v[4] = -1;
-        e[6].v[5] = -1;
-        e[7].v[0] = -1;
-        e[7].v[1] = -1;
-        e[7].v[2] = -1;
-        e[7].v[3] = -1;
-        e[7].v[4] = -1;
-        e[7].v[5] = -1;
+    format = gxutil_vtx_fmt_table;
+    gxutil_vtx_fmt_ptr = format;
+    for (i = 2; i != 0; i--, format += 8) {
+        format[0].v[0] = -1;
+        format[0].v[1] = -1;
+        format[0].v[2] = -1;
+        format[0].v[3] = -1;
+        format[0].v[4] = -1;
+        format[0].v[5] = -1;
+        format[1].v[0] = -1;
+        format[1].v[1] = -1;
+        format[1].v[2] = -1;
+        format[1].v[3] = -1;
+        format[1].v[4] = -1;
+        format[1].v[5] = -1;
+        format[2].v[0] = -1;
+        format[2].v[1] = -1;
+        format[2].v[2] = -1;
+        format[2].v[3] = -1;
+        format[2].v[4] = -1;
+        format[2].v[5] = -1;
+        format[3].v[0] = -1;
+        format[3].v[1] = -1;
+        format[3].v[2] = -1;
+        format[3].v[3] = -1;
+        format[3].v[4] = -1;
+        format[3].v[5] = -1;
+        format[4].v[0] = -1;
+        format[4].v[1] = -1;
+        format[4].v[2] = -1;
+        format[4].v[3] = -1;
+        format[4].v[4] = -1;
+        format[4].v[5] = -1;
+        format[5].v[0] = -1;
+        format[5].v[1] = -1;
+        format[5].v[2] = -1;
+        format[5].v[3] = -1;
+        format[5].v[4] = -1;
+        format[5].v[5] = -1;
+        format[6].v[0] = -1;
+        format[6].v[1] = -1;
+        format[6].v[2] = -1;
+        format[6].v[3] = -1;
+        format[6].v[4] = -1;
+        format[6].v[5] = -1;
+        format[7].v[0] = -1;
+        format[7].v[1] = -1;
+        format[7].v[2] = -1;
+        format[7].v[3] = -1;
+        format[7].v[4] = -1;
+        format[7].v[5] = -1;
     }
     av_copy_memset_lc(gxutil_vtx_attr_fmt_cache, 0xFF, sizeof(gxutil_vtx_attr_fmt_cache));
     gxutil_state.fog_color = black;
@@ -222,59 +222,59 @@ void gxutil_set_fog_color(GXStateColor color) {
 }
 
 void gxutil_set_fog_enable(s32 enable) {
-    GxutilState *p;
+    GxutilState *state;
     if (enable != 0) {
         u32 flags;
         u32 mode;
         u32 v;
-        p = &gxutil_state;
-        flags = p->state_flags;
+        state = &gxutil_state;
+        flags = state->state_flags;
         if (flags & 1) {
             return;
         }
-        v = p->fog_reg;
-        mode = p->fog_type;
-        p->state_flags = flags | 1;
+        v = state->fog_reg;
+        mode = state->fog_type;
+        state->state_flags = flags | 1;
         if (((v >> 21) & 7) == mode) {
             return;
         }
-        WriteBPReg(p->fog_reg = (v & 0xFF1FFFFF) | (mode << 21));
+        WriteBPReg(state->fog_reg = (v & 0xFF1FFFFF) | (mode << 21));
     } else {
         u32 v;
-        p = &gxutil_state;
-        if (!(p->state_flags & 1)) {
+        state = &gxutil_state;
+        if (!(state->state_flags & 1)) {
             return;
         }
-        v = p->fog_reg;
-        p->state_flags &= ~1;
+        v = state->fog_reg;
+        state->state_flags &= ~1;
         if (((v >> 21) & 7) == 0) {
             return;
         }
-        WriteBPReg(p->fog_reg = v & 0xFF1FFFFF);
+        WriteBPReg(state->fog_reg = v & 0xFF1FFFFF);
     }
 }
 
 void gxutil_set_material_fog_enable(s32 enable) {
     u32 mode;
     u32 v;
-    GxutilState *p;
-    p = &gxutil_state;
-    if (!(p->state_flags & 1)) {
+    GxutilState *state;
+    state = &gxutil_state;
+    if (!(state->state_flags & 1)) {
         return;
     }
     if (enable != 0) {
-        v = p->fog_reg;
-        mode = p->fog_type;
+        v = state->fog_reg;
+        mode = state->fog_type;
         if (((v >> 21) & 7) == mode) {
             return;
         }
-        WriteBPReg(p->fog_reg = (v & 0xFF1FFFFF) | (mode << 21));
+        WriteBPReg(state->fog_reg = (v & 0xFF1FFFFF) | (mode << 21));
     } else {
-        v = p->fog_reg;
+        v = state->fog_reg;
         if (((v >> 21) & 7) == 0) {
             return;
         }
-        WriteBPReg(p->fog_reg = v & 0xFF1FFFFF);
+        WriteBPReg(state->fog_reg = v & 0xFF1FFFFF);
     }
 }
 

@@ -118,23 +118,23 @@ enum {
     BIG_MODEL_BIGBLUE_RENZ_FREA01
 };
 
-s32 bg_big_register_model(s32 mode, AvModelEntry *entry) {
+s32 bg_big_register_model(s32 mode, AvModelEntry *model_entry) {
     BgBigWork *dest;
-    AvModel *obj;
+    AvModel *model;
     void *val;
 
-    obj = entry->model;
+    model = model_entry->model;
     dest = current_background.work;
-    val = obj->textureObjects;
+    val = model->textureObjects;
     switch (mode) {
     case BIG_MODEL_OCE_WAVE_PAT_B:
         dest->water_tex = val;
         break;
     case BIG_MODEL_OCN_POOL:
-        dest->unread_radius = obj->radius;
+        dest->unread_radius = model->radius;
         break;
     case BIG_MODEL_BIGBLUE_RENZ_FREA01:
-        dest->flare.model = obj;
+        dest->flare.model = model;
         break;
     }
     return 1;

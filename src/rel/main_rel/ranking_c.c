@@ -27,21 +27,21 @@ extern CarProgress *car_get_progress(s32 index);
  * whose literals land at the head of .rodata (0xD958..0xD977) and whose code
  * is stripped by the linker (strip_allow.txt). */
 static void snap_to_grid(BgRaiCube *record) {
-    CourseObject *obj = record->model;
+    CourseObject *object = record->model;
     s32 *grid_x = &record->ix;
     s32 ix, iy, iz;
     f32 *z_component;
 
-    *grid_x = CLAMP_LOW_FIRST((s32)(10.0f + obj->pos.x / 100.0f), 0, 19);
-    record->iy = CLAMP_LOW_FIRST((s32)(10.0f + obj->pos.y / 100.0f), 0, 19);
-    record->iz = CLAMP_LOW_FIRST((s32)(20.0f + obj->pos.z / 100.0f), 0, 39);
+    *grid_x = CLAMP_LOW_FIRST((s32)(10.0f + object->pos.x / 100.0f), 0, 19);
+    record->iy = CLAMP_LOW_FIRST((s32)(10.0f + object->pos.y / 100.0f), 0, 19);
+    record->iz = CLAMP_LOW_FIRST((s32)(20.0f + object->pos.z / 100.0f), 0, 39);
     ix = record->ix;
     iy = record->iy;
     iz = record->iz;
-    obj = record->model;
-    obj->pos.x = (100.0f * ix) - 1000.0f;
-    obj->pos.y = (100.0f * iy) - 1000.0f;
-    z_component = &obj->pos.z;
+    object = record->model;
+    object->pos.x = (100.0f * ix) - 1000.0f;
+    object->pos.y = (100.0f * iy) - 1000.0f;
+    z_component = &object->pos.z;
     *z_component = 100.0f * (f32)iz - 2000.0f;
 }
 
@@ -86,7 +86,7 @@ void bg_rai_start(void) {
 }
 
 void bg_rai_update(void) {
-    BgRaiWork *data;
+    BgRaiWork *work;
     s32 count;
     s32 i;
     BgRaiCube *slot;
@@ -103,7 +103,7 @@ void bg_rai_update(void) {
     f64 damp;
     f32 spin_y, spin_z;
 
-    data = current_background.work;
+    work = current_background.work;
     background_update_common();
     count = camera_get_view_count();
     for (i = 0; i < count; i++) {
@@ -112,15 +112,15 @@ void bg_rai_update(void) {
         if (car >= 0) {
             progress = car_get_progress(car);
             if (progress != 0) {
-                data->lap = progress->lap + 1;
+                work->lap = progress->lap + 1;
                 break;
             }
         }
         camera_reset_viewport(i);
     }
-    slot = data->slots;
-    for (i = 0; i < data->count; i++, slot++) {
-        if (data->lap == 2) {
+    slot = work->slots;
+    for (i = 0; i < work->count; i++, slot++) {
+        if (work->lap == 2) {
             slot->spin.x = mathutil_sin((s32)(65536.0f * (game_frame_count % 300) / 300.0f));
             slot->spin.y = mathutil_sin((s32)(65536.0f * (game_frame_count % 600) / 600.0f));
             slot->spin.z = mathutil_sin((s32)(65536.0f * (game_frame_count % 900) / 900.0f));
@@ -136,7 +136,7 @@ void bg_rai_update(void) {
             slot->model->rot_z = slot->model->rot_z + damp * -slot->model->rot_z;
         }
         slot->model->flags &= ~OBJECT_ADD_COLOR;
-        if (slot->active != 0 && (data->lap == 1 || data->lap >= 3)) {
+        if (slot->active != 0 && (work->lap == 1 || work->lap >= 3)) {
             if (slot->cooldown != 0) {
                 slot->cooldown--;
             }
@@ -179,9 +179,9 @@ void bg_rai_update(void) {
             if (wrap_z > wrap_upper_z) slot->model->pos.z = wrap_center_z - wrap_half_width_z;
             else if (wrap_z < wrap_center_z - wrap_half_width_z) slot->model->pos.z = wrap_upper_z;
 no_wrap:
-            other = data->slots;
+            other = work->slots;
             collided = 0;
-            for (j = 0; j < data->count; j++, other++) {
+            for (j = 0; j < work->count; j++, other++) {
                 if (i != j && slot->cooldown == 0) {
                     if (mathutil_vec_distance_sq(&slot->model->pos, &other->model->pos) <= 40000.0f) {
                         game_scene_work->scratchVec = slot->velocity;
@@ -193,12 +193,12 @@ no_wrap:
             }
             if (collided) {
                 slot->active = 0;
-                data->slots[data->next].active = 1;
-                data->slots[data->next].cooldown = 60;
-                data->next++;
+                work->slots[work->next].active = 1;
+                work->slots[work->next].cooldown = 60;
+                work->next++;
             }
         }
-        if (data->next >= data->count) data->next = 0;
+        if (work->next >= work->count) work->next = 0;
     }
     background_set_add_color((GXColor){100, 100, 100, 0});
 }
@@ -213,7 +213,7 @@ void bg_rai_draw(void) {
 void bg_rai_noop(void) {
 }
 
-s32 bg_rai_register_model(s32 kind, AvModelEntry *entry) {
+s32 bg_rai_register_model(s32 kind, AvModelEntry *model_entry) {
     return 0;
 }
 

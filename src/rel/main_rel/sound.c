@@ -2311,7 +2311,7 @@ void sound_prepare_final_lap_bgm(u8 course_id)
 void sound_update_final_lap_bgm(void) {
     
     RaceState info;
-    CarProgress *entry;
+    CarProgress *progress;
     s32 id;
     u32 i;
     u8 course_id;
@@ -2337,7 +2337,7 @@ void sound_update_final_lap_bgm(void) {
     for (i = 0; i < 30; i++) {
         id = info.rank_order[i];
         flags = car_get_flags(id);
-        entry = info.records[i];
+        progress = info.records[i];
         if (!(flags & BODY_CPU)) {
             break;
         }
@@ -2352,7 +2352,7 @@ void sound_update_final_lap_bgm(void) {
     if (id == 0xFF) {
         return;
     }
-    if (entry->lap == (u8)(info.lap_count - 1) && sound_command_received != 0 && sound_final_lap_bgm_is_pending != 0 && track != -1) {
+    if (progress->lap == (u8)(info.lap_count - 1) && sound_command_received != 0 && sound_final_lap_bgm_is_pending != 0 && track != -1) {
         ADXT_Stop(sound_streams->bgm);
         ADXT_Pause(sound_streams->voice, 0);
         flags = sound_pending_flags;
@@ -2797,7 +2797,7 @@ void sound_play_car_event_se(u32 car_index, u32 slot) {
     f32 speed;
     u32 flags;
     u32 flags2;
-    CarBody *obj;
+    CarBody *body;
     s32 car = car_index;
 
     speed = car_get_speed(car);
@@ -2828,11 +2828,11 @@ void sound_play_car_event_se(u32 car_index, u32 slot) {
             sound_play_se_if_free(SE_AIR_BRAKE_END);
         }
 
-        obj = car_get_body(car);
-        if (PPC_ABS(obj->slide_roll_angle) >= 100 && sound_prev_roll_angles[slot] == 0 && speed > 100.0f) {
+        body = car_get_body(car);
+        if (PPC_ABS(body->slide_roll_angle) >= 100 && sound_prev_roll_angles[slot] == 0 && speed > 100.0f) {
             sound_play_se_if_free(SE_SLIDE_START);
-            sound_prev_roll_angles[slot] = obj->slide_roll_angle;
-        } else if (PPC_ABS(obj->slide_roll_angle) < 100 && sound_prev_roll_angles[slot] != 0) {
+            sound_prev_roll_angles[slot] = body->slide_roll_angle;
+        } else if (PPC_ABS(body->slide_roll_angle) < 100 && sound_prev_roll_angles[slot] != 0) {
             sound_play_se_if_free(SE_SLIDE_END);
             sound_prev_roll_angles[slot] = 0;
         }

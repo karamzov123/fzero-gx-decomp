@@ -511,7 +511,7 @@ void accessory_update_for_rob(Rob *owner) {
     u32 j;
     u32 i;
     u32 k;
-    Accessory *entry;
+    Accessory *acc;
     SkeletonJoint *model;
     Skeleton *range;
     Vec3 b;
@@ -530,12 +530,12 @@ void accessory_update_for_rob(Rob *owner) {
         return;
     }
     for (i = 0; i < 64; i++) {
-        for (j = 0, entry = accessory_slots; j < 70; j++, entry++) {
-            if (entry->owner == NULL || entry->owner != owner ||
-                i != accessory_update_order[entry->part]) {
+        for (j = 0, acc = accessory_slots; j < 70; j++, acc++) {
+            if (acc->owner == NULL || acc->owner != owner ||
+                i != accessory_update_order[acc->part]) {
                 continue;
             }
-            model = &entry->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[entry->part]];
+            model = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
             accessory_is_settling = 0;
             range = owner->slots[ROB_BODY].skeleton;
             if (PPC_FABS(range->motion.frame - range->motion.speed) <= FLT_EPSILON) {
@@ -543,7 +543,7 @@ void accessory_update_for_rob(Rob *owner) {
                 b = a;
                 mathutil_mtxA_from_mtx(model->mtx);
                 mathutil_mtxA_tf_point(&b, &b);
-                mathutil_mtxA_from_mtx(entry->joint_mtx);
+                mathutil_mtxA_from_mtx(acc->joint_mtx);
                 mathutil_mtxA_tf_point(&a, &a);
                 b.x -= a.x;
                 b.y -= a.y;
@@ -551,15 +551,15 @@ void accessory_update_for_rob(Rob *owner) {
                 distance = mathutil_sum_of_sq_3(b.x, b.y, b.z);
                 accessory_is_settling = 1;
                 if (distance > 0.01f) {
-                    accessory_reset_nodes(entry);
+                    accessory_reset_nodes(acc);
                     for (k = 0; k < 60; k++) {
-                        accessory_update_funcs[entry->part](entry);
+                        accessory_update_funcs[acc->part](acc);
                     }
                 }
                 accessory_is_settling = 0;
             }
-            accessory_update_funcs[entry->part](entry);
-            mathutil_mtx_copy(model->mtx, entry->joint_mtx);
+            accessory_update_funcs[acc->part](acc);
+            mathutil_mtx_copy(model->mtx, acc->joint_mtx);
             break;
         }
     }
@@ -599,29 +599,29 @@ void accessory_draw_clip_for_rob(Rob *acc) {
 
 // typedefs.json decl override
 
-void accessory_draw_for_rob_common(Rob *obj, int flag) {
+void accessory_draw_for_rob_common(Rob *rob, int flag) {
     u32 i;
     Accessory *acc;
-    SkeletonJoint *ent;
+    SkeletonJoint *joint;
     s32 r;
     u32 *ids;
     char **names;
     char **names2;
     Skeleton *model;
-    if (obj == NULL) return;
+    if (rob == NULL) return;
     acc = accessory_slots;
     for (i = 0; i < 70; i++, acc++) {
-        if (acc == NULL || acc->owner != obj) continue;
+        if (acc == NULL || acc->owner != rob) continue;
         ids = accessory_joint_ids;
-        model = obj->slots[ROB_BODY].skeleton;
-        ent = &model->joints[ids[acc->part]];
+        model = rob->slots[ROB_BODY].skeleton;
+        joint = &model->joints[ids[acc->part]];
         mathutil_mtxA_from_mtxB();
-        mathutil_mtxA_translate(&obj->pos);
-        mathutil_mtxA_rotate_z(obj->rot_z);
-        mathutil_mtxA_rotate_y(obj->rot_y);
-        mathutil_mtxA_rotate_x(obj->rot_x);
-        mathutil_mtxA_scale_uniform(obj->scale);
-        mathutil_mtxA_mult_right(ent->mtx);
+        mathutil_mtxA_translate(&rob->pos);
+        mathutil_mtxA_rotate_z(rob->rot_z);
+        mathutil_mtxA_rotate_y(rob->rot_y);
+        mathutil_mtxA_rotate_x(rob->rot_x);
+        mathutil_mtxA_scale_uniform(rob->scale);
+        mathutil_mtxA_mult_right(joint->mtx);
         r = test_sphere_in_frustum(&acc->model->center, acc->model->radius) ? 1 : 0;
         if (flag != 0 && r == 0) continue;
         if (acc->model == NULL) continue;
@@ -652,7 +652,7 @@ void accessory_draw_for_rob_common(Rob *obj, int flag) {
 void accessory_calc_normals(Accessory *context, u32 stride) {
     u32 i;
     ModelVertex *vertices;
-    AccessoryNode *e;
+    AccessoryNode *node;
     u32 odd;
     u32 j;
     Vec3 a;
@@ -669,9 +669,9 @@ void accessory_calc_normals(Accessory *context, u32 stride) {
 
     if (context != NULL && context->model != NULL) {
         vertices = av_disp_get_effective_vertices(context->model);
-        e = context->nodes;
+        node = context->nodes;
         odd = (game_frame_count & 1) ^ 1;
-        for (i = 0; i < context->node_count; i++, e++) {
+        for (i = 0; i < context->node_count; i++, node++) {
             if (odd && (i & 1)) {
                 continue;
             }
@@ -680,19 +680,19 @@ void accessory_calc_normals(Accessory *context, u32 stride) {
             }
             if (i > context->node_count - 1 - stride) {
                 if (i + 1 == stride) {
-                    FACE_NORMAL(&e[-1].pos, &(e - stride)->pos, &e->pos);
+                    FACE_NORMAL(&node[-1].pos, &(node - stride)->pos, &node->pos);
                 } else {
-                    FACE_NORMAL(&(e - stride)->pos, &e[1].pos, &e->pos);
+                    FACE_NORMAL(&(node - stride)->pos, &node[1].pos, &node->pos);
                 }
             } else {
                 if (i + 1 == stride) {
-                    FACE_NORMAL(&e[stride].pos, &e[-1].pos, &e->pos);
+                    FACE_NORMAL(&node[stride].pos, &node[-1].pos, &node->pos);
                 } else {
-                    FACE_NORMAL(&e[1].pos, &e[stride].pos, &e->pos);
+                    FACE_NORMAL(&node[1].pos, &node[stride].pos, &node->pos);
                 }
             }
-            for (j = 0; j < e->vertex_count; j++) {
-                vertices[e->vertices[j]].normal = n;
+            for (j = 0; j < node->vertex_count; j++) {
+                vertices[node->vertices[j]].normal = n;
             }
         }
     }
@@ -701,8 +701,8 @@ void accessory_calc_normals(Accessory *context, u32 stride) {
 
 /* model vertex, 0x40 bytes */
 
-void accessory_init_nodes(Accessory *obj) {
-    AvModel *model = obj->model;
+void accessory_init_nodes(Accessory *acc) {
+    AvModel *model = acc->model;
     u32 *count;
     ModelVertex *verts;
     u32 i;
@@ -711,11 +711,11 @@ void accessory_init_nodes(Accessory *obj) {
         return;
     }
 
-    if (obj->model != NULL && obj->normal_model != NULL) {
-        ModelVertex *dst = av_disp_get_effective_vertices(obj->model);
-        u32 *dstCount = av_disp_get_effective_header(obj->model);
-        ModelVertex *src = av_disp_get_effective_vertices(obj->normal_model);
-        u32 *srcCount = av_disp_get_effective_header(obj->normal_model);
+    if (acc->model != NULL && acc->normal_model != NULL) {
+        ModelVertex *dst = av_disp_get_effective_vertices(acc->model);
+        u32 *dstCount = av_disp_get_effective_header(acc->model);
+        ModelVertex *src = av_disp_get_effective_vertices(acc->normal_model);
+        u32 *srcCount = av_disp_get_effective_header(acc->normal_model);
         u32 j;
 
         ModelVertex *d;
@@ -732,37 +732,37 @@ void accessory_init_nodes(Accessory *obj) {
         }
     }
 
-    obj->node_count = 0;
-    obj->link_count = 0;
-    if (obj->nodes != NULL) {
-        alloc_free_to_heap(__OSCurrHeap, obj->nodes, "accessory.c", 988);
-        obj->nodes = NULL;
+    acc->node_count = 0;
+    acc->link_count = 0;
+    if (acc->nodes != NULL) {
+        alloc_free_to_heap(__OSCurrHeap, acc->nodes, "accessory.c", 988);
+        acc->nodes = NULL;
     }
-    if (obj->links != NULL) {
-        alloc_free_to_heap(__OSCurrHeap, obj->links, "accessory.c", 989);
-        obj->links = NULL;
+    if (acc->links != NULL) {
+        alloc_free_to_heap(__OSCurrHeap, acc->links, "accessory.c", 989);
+        acc->links = NULL;
     }
-    if (obj->rest_vertices != NULL) {
-        alloc_free_to_heap(__OSCurrHeap, obj->rest_vertices, "accessory.c", 991);
-        obj->rest_vertices = NULL;
+    if (acc->rest_vertices != NULL) {
+        alloc_free_to_heap(__OSCurrHeap, acc->rest_vertices, "accessory.c", 991);
+        acc->rest_vertices = NULL;
     }
 
     count = av_disp_get_effective_header(model);
     verts = av_disp_get_effective_vertices(model);
-    obj->nodes = alloc_zeroed_from_heap(__OSCurrHeap, (*count * sizeof(AccessoryNode)), "accessory.c", 998);
-    obj->rest_vertices = alloc_zeroed_from_heap(__OSCurrHeap, (*count * sizeof(Vec3)), "accessory.c", 999);
+    acc->nodes = alloc_zeroed_from_heap(__OSCurrHeap, (*count * sizeof(AccessoryNode)), "accessory.c", 998);
+    acc->rest_vertices = alloc_zeroed_from_heap(__OSCurrHeap, (*count * sizeof(Vec3)), "accessory.c", 999);
     for (i = 0; i < *count; i++) {
-        obj->rest_vertices[i] = verts->pos;
+        acc->rest_vertices[i] = verts->pos;
         verts++;
     }
 
     verts = av_disp_get_effective_vertices(model);
-    obj->node_count = 0;
+    acc->node_count = 0;
     for (i = 0; i < *count; i++, verts++) {
-        AccessoryNode *groups = obj->nodes;
+        AccessoryNode *groups = acc->nodes;
         u32 k;
         u32 found = -1;
-        u32 n = obj->node_count;
+        u32 n = acc->node_count;
         AccessoryNode *node = groups;
 
         for (k = 0; k < n; k++, node++) {
@@ -775,9 +775,9 @@ void accessory_init_nodes(Accessory *obj) {
         if (found != -1) {
             node = &groups[found];
             node->vertices[node->vertex_count] = i;
-            obj->nodes[found].vertex_count++;
+            acc->nodes[found].vertex_count++;
         } else {
-            node = &groups[obj->node_count];
+            node = &groups[acc->node_count];
             node->rest = verts->pos;
             node->prev = node->rest;
             node->pos = node->prev;
@@ -787,7 +787,7 @@ void accessory_init_nodes(Accessory *obj) {
             node->vertex_count = 1;
             node->vertices[0] = i;
             node->kind = 0;
-            obj->node_count++;
+            acc->node_count++;
         }
     }
 }
@@ -806,9 +806,9 @@ void accessory_free_for_rob(Rob *rob) {
     u32 i;
 
     for (i = 0; i < 0x46; i++) {
-        Accessory *entry = accessory_slots + i;
-        if (entry->owner == rob) {
-            accessory_free(entry);
+        Accessory *acc = accessory_slots + i;
+        if (acc->owner == rob) {
+            accessory_free(acc);
         }
     }
 }
@@ -899,7 +899,7 @@ void accessory_push_whole_from_sphere(Accessory *object, s32 joint_index, f32 ma
     Accessory *obj = object;
     u32 i;
     AvModelArchive *table;
-    AvModelEntry *entry;
+    AvModelEntry *model_entry;
     f32 radius;
     f32 dist;
     u32 n;
@@ -909,10 +909,10 @@ void accessory_push_whole_from_sphere(Accessory *object, s32 joint_index, f32 ma
     if (table == 0) {
         return;
     }
-    entry = table->entries;
-    for (i = 0; i < table->count; i++, entry++) {
-        if (entry != 0 && strstr(entry->name, accessory_vtx_names[obj->part]) != NULL) {
-            radius = 0.5f * entry->model->radius;
+    model_entry = table->entries;
+    for (i = 0; i < table->count; i++, model_entry++) {
+        if (model_entry != 0 && strstr(model_entry->name, accessory_vtx_names[obj->part]) != NULL) {
+            radius = 0.5f * model_entry->model->radius;
             break;
         }
     }
@@ -1974,7 +1974,7 @@ void accessory_update_eri_o(Accessory *acc) {
     }
 }
 
-void accessory_init_eri_u(Accessory *obj) {
+void accessory_init_eri_u(Accessory *acc) {
     u32 i;
     u32 j;
     AccessoryNode *a;
@@ -1984,14 +1984,14 @@ void accessory_init_eri_u(Accessory *obj) {
     AccessoryNode * node_a;
     AccessoryNode * node_b;
 
-    if (obj == 0) {
+    if (acc == 0) {
         return;
     }
-    accessory_init_nodes(obj);
+    accessory_init_nodes(acc);
     neg = -1.0f;
     zero = 0.0f;
-    a = obj->nodes;
-    for (i = 0; i < obj->node_count; i++, a++) {
+    a = acc->nodes;
+    for (i = 0; i < acc->node_count; i++, a++) {
         if ((a->flags & ACCESSORY_NODE_FIXED) != 0) {
             a->weight = neg;
             a->flags = 0;
@@ -2000,10 +2000,10 @@ void accessory_init_eri_u(Accessory *obj) {
             a->flags = ACCESSORY_NODE_FIXED;
         }
     }
-    node_a = obj->nodes;
-    for (i = 0; i < obj->node_count; i++, node_a++) {
-        b = obj->nodes + i + 1;
-        for (j = i + 1; j < obj->node_count; j++, b++) {
+    node_a = acc->nodes;
+    for (i = 0; i < acc->node_count; i++, node_a++) {
+        b = acc->nodes + i + 1;
+        for (j = i + 1; j < acc->node_count; j++, b++) {
             if ((node_a->flags & ACCESSORY_NODE_FIXED) != 0) {
                 if ((b->flags & ACCESSORY_NODE_FIXED) == 0) {
                     accessory_swap(node_a, b, sizeof(AccessoryNode));
@@ -2011,10 +2011,10 @@ void accessory_init_eri_u(Accessory *obj) {
             }
         }
     }
-    node_a = obj->nodes;
-    for (i = 0; i < obj->node_count; i++, node_a++) {
-        node_b = obj->nodes + i + 1;
-        for (j = i + 1; j < obj->node_count; j++, node_b++) {
+    node_a = acc->nodes;
+    for (i = 0; i < acc->node_count; i++, node_a++) {
+        node_b = acc->nodes + i + 1;
+        for (j = i + 1; j < acc->node_count; j++, node_b++) {
             if (node_a->flags == node_b->flags) {
                 if (node_a->pos.z > node_b->pos.z) {
                     accessory_swap(node_a, node_b, sizeof(AccessoryNode));
@@ -2022,10 +2022,10 @@ void accessory_init_eri_u(Accessory *obj) {
             }
         }
     }
-    node_a = obj->nodes;
-    for (i = 0; i < obj->node_count; i++, node_a++) {
-        node_b = obj->nodes + i + 1;
-        for (j = i + 1; j < obj->node_count; j++, node_b++) {
+    node_a = acc->nodes;
+    for (i = 0; i < acc->node_count; i++, node_a++) {
+        node_b = acc->nodes + i + 1;
+        for (j = i + 1; j < acc->node_count; j++, node_b++) {
             if (node_a->flags == node_b->flags) {
                 if (node_a->pos.y < node_b->pos.y && node_a->pos.z > 0.0f && node_b->pos.z > 0.0f) {
                     accessory_swap(node_a, node_b, sizeof(AccessoryNode));
@@ -2098,7 +2098,7 @@ void accessory_update_falcon_james_accessory(Accessory *acc) {
     f32 lo;
     u32 i;
     u32 j;
-    AccessoryNode *rec;
+    AccessoryNode *node;
 
     if (acc != 0 && acc->model != 0) {
         base = av_disp_get_effective_vertices(acc->model);
@@ -2134,14 +2134,14 @@ void accessory_update_falcon_james_accessory(Accessory *acc) {
         mathutil_mtxA_from_identity();
         mathutil_mtxA_rotate_y(angle);
 
-        rec = acc->nodes;
+        node = acc->nodes;
         i = 0;
         while (i < acc->node_count) {
-            for (j = 0; j < rec->vertex_count; j++) {
-                mathutil_mtxA_tf_point(&rec->rest, &base[rec->vertices[j]].pos);
+            for (j = 0; j < node->vertex_count; j++) {
+                mathutil_mtxA_tf_point(&node->rest, &base[node->vertices[j]].pos);
             }
             i++;
-            rec++;
+            node++;
         }
     }
 }
@@ -2547,7 +2547,7 @@ void accessory_update_james_hair(Accessory *acc) {
     AccessoryNode *moved_node;
     u32 moved_index;
     AccessoryNode *group;
-    AccessoryNode *p;
+    AccessoryNode *node;
     u32 i;
     SkeletonJoint *base;
     ModelVertex *vertices;
@@ -2562,10 +2562,10 @@ void accessory_update_james_hair(Accessory *acc) {
             acc->flags &= ~ACCESSORY_RESTART;
             mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
             mathutil_mtxA_push();
-            p = acc->nodes;
-            for (i = 0; i < acc->node_count; i++, p++) {
+            node = acc->nodes;
+            for (i = 0; i < acc->node_count; i++, node++) {
                 mathutil_mtxA_peek();
-                mathutil_mtxA_tf_point(&p->rest, &p->pos);
+                mathutil_mtxA_tf_point(&node->rest, &node->pos);
             }
             mathutil_mtx_stack_drop();
         }
@@ -3189,7 +3189,7 @@ void accessory_update_arrow_mant(Accessory *acc) {
 
 #undef LINKFIX
 
-void accessory_init_shadow_mant(Accessory *obj) {
+void accessory_init_shadow_mant(Accessory *acc) {
     u32 i;
     u32 j;
     u32 other_column;
@@ -3202,11 +3202,11 @@ void accessory_init_shadow_mant(Accessory *obj) {
     u32 link_index;
     AccessoryNode *node;
 
-    if (obj != NULL) {
-        accessory_init_nodes(obj);
+    if (acc != NULL) {
+        accessory_init_nodes(acc);
 
-        node = obj->nodes;
-        for (i = 0; i < obj->node_count; i++, node++) {
+        node = acc->nodes;
+        for (i = 0; i < acc->node_count; i++, node++) {
             if (node->flags & ACCESSORY_NODE_FIXED) {
                 node->flags = 0;
                 node->weight = -1.0f;
@@ -3216,27 +3216,27 @@ void accessory_init_shadow_mant(Accessory *obj) {
             }
         }
 
-        a = obj->nodes;
-        for (i = 0; i < obj->node_count; i++, a++) {
-            b = &obj->nodes[i] + 1;
-            for (j = i + 1; j < obj->node_count; j++, b++) {
+        a = acc->nodes;
+        for (i = 0; i < acc->node_count; i++, a++) {
+            b = &acc->nodes[i] + 1;
+            for (j = i + 1; j < acc->node_count; j++, b++) {
                 if (a->flags == 0 && b->flags != 0) {
                     accessory_swap(a, b, sizeof(AccessoryNode));
                 }
             }
         }
 
-        a = obj->nodes;
-        for (i = 0; i < obj->node_count; i++, a++) {
-            b = &obj->nodes[i] + 1;
-            for (j = i + 1; j < obj->node_count; j++, b++) {
+        a = acc->nodes;
+        for (i = 0; i < acc->node_count; i++, a++) {
+            b = &acc->nodes[i] + 1;
+            for (j = i + 1; j < acc->node_count; j++, b++) {
                 if (a->flags == b->flags && a->pos.x < b->pos.x) {
                     accessory_swap(a, b, sizeof(AccessoryNode));
                 }
             }
         }
 
-        for (i = 0, a = obj->nodes; i < 9; i++, a++) {
+        for (i = 0, a = acc->nodes; i < 9; i++, a++) {
             for (j = i + 1, b = a + 1; j < 9; j++, b++) {
                 if (a->pos.z > b->pos.z) {
                     accessory_swap(a, b, sizeof(AccessoryNode));
@@ -3244,15 +3244,15 @@ void accessory_init_shadow_mant(Accessory *obj) {
             }
         }
 
-        a = obj->nodes;
-        node_count = obj->node_count;
+        a = acc->nodes;
+        node_count = acc->node_count;
         for (i = 0; i < node_count; i++, a++) {
             if (a->flags != 0 && a[1].flags == 0) {
                 break;
             }
         }
         a++;
-        rows = (node_count - (a - obj->nodes)) / 9;
+        rows = (node_count - (a - acc->nodes)) / 9;
 
         for (row = 0; row < rows; row++, a += 9) {
             for (i = 0; i < 9; i++) {
@@ -3268,25 +3268,25 @@ void accessory_init_shadow_mant(Accessory *obj) {
             }
         }
 
-        obj->link_count = (obj->node_count / 9) * 8 + (obj->node_count / 9 - 1) * 9;
-        obj->links = alloc_zeroed_from_heap(__OSCurrHeap, obj->link_count * sizeof(AccessoryLink), "accessory.c", 4277);
+        acc->link_count = (acc->node_count / 9) * 8 + (acc->node_count / 9 - 1) * 9;
+        acc->links = alloc_zeroed_from_heap(__OSCurrHeap, acc->link_count * sizeof(AccessoryLink), "accessory.c", 4277);
 
         link_index = 0;
-        a = obj->nodes;
-        for (i = 0; i < obj->node_count - 1; i++, a++) {
+        a = acc->nodes;
+        for (i = 0; i < acc->node_count - 1; i++, a++) {
             if ((i + 1) % 9 != 0) {
-                obj->links[link_index].a = a;
-                obj->links[link_index].b = a + 1;
-                obj->links[link_index].length = accessory_calc_node_dist_sq(a, (a + 1));
+                acc->links[link_index].a = a;
+                acc->links[link_index].b = a + 1;
+                acc->links[link_index].length = accessory_calc_node_dist_sq(a, (a + 1));
                 link_index++;
             }
         }
 
-        a = obj->nodes;
-        for (i = 0; i < obj->node_count - 9; i++, a++) {
-            obj->links[link_index].a = a;
-            obj->links[link_index].b = a + 9;
-            obj->links[link_index].length = accessory_calc_node_dist_sq(a, (a + 9));
+        a = acc->nodes;
+        for (i = 0; i < acc->node_count - 9; i++, a++) {
+            acc->links[link_index].a = a;
+            acc->links[link_index].b = a + 9;
+            acc->links[link_index].length = accessory_calc_node_dist_sq(a, (a + 9));
             link_index++;
         }
     }
@@ -3404,7 +3404,7 @@ void accessory_update_shadow_mant(Accessory *acc) {
     }
 }
 
-void accessory_init_boss_mant(Accessory *obj) {
+void accessory_init_boss_mant(Accessory *acc) {
     u32 i;
     u32 j;
     u32 other_column;
@@ -3417,11 +3417,11 @@ void accessory_init_boss_mant(Accessory *obj) {
     u32 link_index;
     AccessoryNode *node;
 
-    if (obj != NULL) {
-        accessory_init_nodes(obj);
+    if (acc != NULL) {
+        accessory_init_nodes(acc);
 
-        node = obj->nodes;
-        for (i = 0; i < obj->node_count; i++, node++) {
+        node = acc->nodes;
+        for (i = 0; i < acc->node_count; i++, node++) {
             if (node->flags & ACCESSORY_NODE_FIXED) {
                 node->flags = 0;
                 node->weight = -1.0f;
@@ -3431,27 +3431,27 @@ void accessory_init_boss_mant(Accessory *obj) {
             }
         }
 
-        a = obj->nodes;
-        for (i = 0; i < obj->node_count; i++, a++) {
-            b = &obj->nodes[i] + 1;
-            for (j = i + 1; j < obj->node_count; j++, b++) {
+        a = acc->nodes;
+        for (i = 0; i < acc->node_count; i++, a++) {
+            b = &acc->nodes[i] + 1;
+            for (j = i + 1; j < acc->node_count; j++, b++) {
                 if (a->flags == 0 && b->flags != 0) {
                     accessory_swap(a, b, sizeof(AccessoryNode));
                 }
             }
         }
 
-        a = obj->nodes;
-        for (i = 0; i < obj->node_count; i++, a++) {
-            b = &obj->nodes[i] + 1;
-            for (j = i + 1; j < obj->node_count; j++, b++) {
+        a = acc->nodes;
+        for (i = 0; i < acc->node_count; i++, a++) {
+            b = &acc->nodes[i] + 1;
+            for (j = i + 1; j < acc->node_count; j++, b++) {
                 if (a->flags == b->flags && a->pos.x < b->pos.x) {
                     accessory_swap(a, b, sizeof(AccessoryNode));
                 }
             }
         }
 
-        for (i = 0, a = obj->nodes; i < 9; i++, a++) {
+        for (i = 0, a = acc->nodes; i < 9; i++, a++) {
             for (j = i + 1, b = a + 1; j < 9; j++, b++) {
                 if (a->pos.z > b->pos.z) {
                     accessory_swap(a, b, sizeof(AccessoryNode));
@@ -3459,15 +3459,15 @@ void accessory_init_boss_mant(Accessory *obj) {
             }
         }
 
-        a = obj->nodes;
-        node_count = obj->node_count;
+        a = acc->nodes;
+        node_count = acc->node_count;
         for (i = 0; i < node_count; i++, a++) {
             if (a->flags != 0 && a[1].flags == 0) {
                 break;
             }
         }
         a++;
-        rows = (node_count - (a - obj->nodes)) / 9;
+        rows = (node_count - (a - acc->nodes)) / 9;
 
         for (row = 0; row < rows; row++, a += 9) {
             for (i = 0; i < 9; i++) {
@@ -3483,25 +3483,25 @@ void accessory_init_boss_mant(Accessory *obj) {
             }
         }
 
-        obj->link_count = (obj->node_count / 9) * 8 + (obj->node_count / 9 - 1) * 9;
-        obj->links = alloc_zeroed_from_heap(__OSCurrHeap, obj->link_count * sizeof(AccessoryLink), "accessory.c", 4596);
+        acc->link_count = (acc->node_count / 9) * 8 + (acc->node_count / 9 - 1) * 9;
+        acc->links = alloc_zeroed_from_heap(__OSCurrHeap, acc->link_count * sizeof(AccessoryLink), "accessory.c", 4596);
 
         link_index = 0;
-        a = obj->nodes;
-        for (i = 0; i < obj->node_count - 1; i++, a++) {
+        a = acc->nodes;
+        for (i = 0; i < acc->node_count - 1; i++, a++) {
             if ((i + 1) % 9 != 0) {
-                obj->links[link_index].a = a;
-                obj->links[link_index].b = a + 1;
-                obj->links[link_index].length = accessory_calc_node_dist_sq(a, (a + 1));
+                acc->links[link_index].a = a;
+                acc->links[link_index].b = a + 1;
+                acc->links[link_index].length = accessory_calc_node_dist_sq(a, (a + 1));
                 link_index++;
             }
         }
 
-        a = obj->nodes;
-        for (i = 0; i < obj->node_count - 9; i++, a++) {
-            obj->links[link_index].a = a;
-            obj->links[link_index].b = a + 9;
-            obj->links[link_index].length = accessory_calc_node_dist_sq(a, (a + 9));
+        a = acc->nodes;
+        for (i = 0; i < acc->node_count - 9; i++, a++) {
+            acc->links[link_index].a = a;
+            acc->links[link_index].b = a + 9;
+            acc->links[link_index].length = accessory_calc_node_dist_sq(a, (a + 9));
             link_index++;
         }
     }
@@ -3630,7 +3630,7 @@ void accessory_update_boss_mant(Accessory *acc) {
 
 /* rel/main_rel/cloth.h: inlined above */
 
-void accessory_init_boss_eri(Accessory *obj) {
+void accessory_init_boss_eri(Accessory *acc) {
     u32 i;
     u32 j;
     u32 n;
@@ -3640,12 +3640,12 @@ void accessory_init_boss_eri(Accessory *obj) {
     AccessoryNode *last_fixed;
     AccessoryNode *next;
 
-    if (obj == NULL) {
+    if (acc == NULL) {
         return;
     }
-    accessory_init_nodes(obj);
+    accessory_init_nodes(acc);
 
-    for (i = 0, a = obj->nodes; i < obj->node_count; i++, a++) {
+    for (i = 0, a = acc->nodes; i < acc->node_count; i++, a++) {
         if (a->flags & ACCESSORY_NODE_FIXED) {
             a->weight = -1.0f;
             a->flags = 0;
@@ -3655,24 +3655,24 @@ void accessory_init_boss_eri(Accessory *obj) {
         }
     }
 
-    for (i = 0, a = obj->nodes; i < obj->node_count; i++, a++) {
-        for (j = i + 1, b = obj->nodes + i + 1; j < obj->node_count; j++, b++) {
+    for (i = 0, a = acc->nodes; i < acc->node_count; i++, a++) {
+        for (j = i + 1, b = acc->nodes + i + 1; j < acc->node_count; j++, b++) {
             if ((a->flags & ACCESSORY_NODE_FIXED) && !(b->flags & ACCESSORY_NODE_FIXED)) {
                 accessory_swap(a, b, sizeof(AccessoryNode));
             }
         }
     }
 
-    for (i = 0, a = obj->nodes; i < obj->node_count; i++, a++) {
-        for (j = i + 1, b = obj->nodes + i + 1; j < obj->node_count; j++, b++) {
+    for (i = 0, a = acc->nodes; i < acc->node_count; i++, a++) {
+        for (j = i + 1, b = acc->nodes + i + 1; j < acc->node_count; j++, b++) {
             if (a->flags == b->flags && a->pos.z > b->pos.z) {
                 accessory_swap(a, b, sizeof(AccessoryNode));
             }
         }
     }
 
-    for (i = 0, a = obj->nodes; i < obj->node_count; i++, a++) {
-        for (j = i + 1, b = obj->nodes + i + 1; j < obj->node_count; j++, b++) {
+    for (i = 0, a = acc->nodes; i < acc->node_count; i++, a++) {
+        for (j = i + 1, b = acc->nodes + i + 1; j < acc->node_count; j++, b++) {
             if (a->flags == b->flags) {
                 if (a->pos.y < b->pos.y && a->pos.z > 0.0f && b->pos.z > 0.0f) {
                     accessory_swap(a, b, sizeof(AccessoryNode));
@@ -3683,32 +3683,32 @@ void accessory_init_boss_eri(Accessory *obj) {
         }
     }
 
-    n = obj->node_count / 2;
-    obj->link_count = (((n - 1)) << 1) + n;
-    obj->links = alloc_zeroed_from_heap(__OSCurrHeap, (obj->link_count * sizeof(AccessoryLink)), "accessory.c", 0x1330);
+    n = acc->node_count / 2;
+    acc->link_count = (((n - 1)) << 1) + n;
+    acc->links = alloc_zeroed_from_heap(__OSCurrHeap, (acc->link_count * sizeof(AccessoryLink)), "accessory.c", 0x1330);
 
     count = 0;
-    for (i = 0, a = obj->nodes; i < obj->node_count - 1; i++, a++) {
+    for (i = 0, a = acc->nodes; i < acc->node_count - 1; i++, a++) {
         if (a->flags == a[1].flags) {
-            obj->links[count].a = a;
-            obj->links[count].b = a + 1;
-            obj->links[count].length = accessory_calc_node_dist_sq(a, (a + 1));
+            acc->links[count].a = a;
+            acc->links[count].b = a + 1;
+            acc->links[count].length = accessory_calc_node_dist_sq(a, (a + 1));
             count++;
         }
     }
 
-    a = obj->nodes;
-    for (i = 0, last_fixed = a; i < obj->node_count; i++, last_fixed++) {
+    a = acc->nodes;
+    for (i = 0, last_fixed = a; i < acc->node_count; i++, last_fixed++) {
         if (last_fixed->flags != last_fixed[1].flags) {
             next = last_fixed + 1;
             break;
         }
     }
 
-    for (i = 0; i < obj->node_count; i++, a++, next++) {
-        obj->links[count].a = a;
-        obj->links[count].b = next;
-        obj->links[count].length = accessory_calc_node_dist_sq(a, next);
+    for (i = 0; i < acc->node_count; i++, a++, next++) {
+        acc->links[count].a = a;
+        acc->links[count].b = next;
+        acc->links[count].length = accessory_calc_node_dist_sq(a, next);
         count++;
         if (a->flags != a[1].flags) {
             return;
@@ -4023,7 +4023,7 @@ void accessory_update_guster_jacket_o(Accessory *acc) {
         }
     }
 }
-void accessory_init_scarf_belt(Accessory *obj) {
+void accessory_init_scarf_belt(Accessory *acc) {
     u32 i;
     u32 other_index;
     AccessoryNode *row;
@@ -4039,9 +4039,9 @@ void accessory_init_scarf_belt(Accessory *obj) {
     u32 rows;
     f32 value;
 
-    if (obj != NULL) {
-        accessory_init_nodes(obj);
-        for (i = 0, node = obj->nodes; i < obj->node_count; i++, node++) {
+    if (acc != NULL) {
+        accessory_init_nodes(acc);
+        for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
             if (node->flags & ACCESSORY_NODE_FIXED) {
                 node->flags = 0;
                 node->weight = -1.0f;
@@ -4051,15 +4051,15 @@ void accessory_init_scarf_belt(Accessory *obj) {
             }
         }
 
-        for (i = 0, node = obj->nodes; i < obj->node_count; i++, node++) {
-            if (obj->owner->character == CHARA_GOROH || obj->owner->character == CHARA_DAIGOROH) {
-                for (j = i + 1, other_left = &obj->nodes[i] + 1; j < obj->node_count; j++, other_left++) {
+        for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
+            if (acc->owner->character == CHARA_GOROH || acc->owner->character == CHARA_DAIGOROH) {
+                for (j = i + 1, other_left = &acc->nodes[i] + 1; j < acc->node_count; j++, other_left++) {
                     if (node->pos.x > other_left->pos.x) {
                         accessory_swap(node, other_left, sizeof(AccessoryNode));
                     }
                 }
             } else {
-                for (other_index = i + 1, other_right = &obj->nodes[i] + 1; other_index < obj->node_count; other_index++, other_right++) {
+                for (other_index = i + 1, other_right = &acc->nodes[i] + 1; other_index < acc->node_count; other_index++, other_right++) {
                     if (node->pos.x < other_right->pos.x) {
                         accessory_swap(node, other_right, sizeof(AccessoryNode));
                     }
@@ -4067,8 +4067,8 @@ void accessory_init_scarf_belt(Accessory *obj) {
             }
         }
 
-        rows = obj->node_count / 5;
-        for (i = 0, row = obj->nodes; i < rows; i++, row += 5) {
+        rows = acc->node_count / 5;
+        for (i = 0, row = acc->nodes; i < rows; i++, row += 5) {
             value = -(f32)i / (rows - 1);
             row[0].weight = value;
             row[1].weight = value;
@@ -4084,23 +4084,23 @@ void accessory_init_scarf_belt(Accessory *obj) {
             }
         }
 
-        obj->link_count = (obj->node_count / 5) * 4 + (obj->node_count / 5 - 1) * 5;
-        obj->links = alloc_zeroed_from_heap(__OSCurrHeap, obj->link_count * sizeof(AccessoryLink), "accessory.c", 0x1563);
+        acc->link_count = (acc->node_count / 5) * 4 + (acc->node_count / 5 - 1) * 5;
+        acc->links = alloc_zeroed_from_heap(__OSCurrHeap, acc->link_count * sizeof(AccessoryLink), "accessory.c", 0x1563);
 
         link_index = 0;
-        for (i = 0, node = obj->nodes; i < obj->node_count - 1; i++, node++) {
+        for (i = 0, node = acc->nodes; i < acc->node_count - 1; i++, node++) {
             if ((i + 1) % 5 != 0) {
-                obj->links[link_index].a = node;
-                obj->links[link_index].b = node + 1;
-                obj->links[link_index].length = accessory_calc_node_dist_sq(node, (node + 1));
+                acc->links[link_index].a = node;
+                acc->links[link_index].b = node + 1;
+                acc->links[link_index].length = accessory_calc_node_dist_sq(node, (node + 1));
                 link_index++;
             }
         }
 
-        for (i = 0, node = obj->nodes; i < obj->node_count - 5; i++, node++) {
-            obj->links[link_index].a = node;
-            obj->links[link_index].b = node + 5;
-            obj->links[link_index].length = accessory_calc_node_dist_sq(node, (node + 5));
+        for (i = 0, node = acc->nodes; i < acc->node_count - 5; i++, node++) {
+            acc->links[link_index].a = node;
+            acc->links[link_index].b = node + 5;
+            acc->links[link_index].length = accessory_calc_node_dist_sq(node, (node + 5));
             link_index++;
         }
     }
@@ -4286,38 +4286,38 @@ void accessory_update_scarf_belt(Accessory *acc) {
     }
 }
 
-void accessory_init_earring(Accessory *obj) {
+void accessory_init_earring(Accessory *acc) {
     f32 inactive_value;
     f32 active_value;
     u32 i;
-    AccessoryNode *entry;
+    AccessoryNode *node;
 
-    if (obj != 0) {
-        accessory_init_nodes(obj);
+    if (acc != 0) {
+        accessory_init_nodes(acc);
         active_value = -1.0f;
         inactive_value = 0.0f;
-        entry = obj->nodes;
-        for (i = 0; i < obj->node_count; i++, entry++) {
-            if ((entry->flags & 1) != 0) {
-                entry->flags = 0;
-                entry->weight = active_value;
+        node = acc->nodes;
+        for (i = 0; i < acc->node_count; i++, node++) {
+            if ((node->flags & 1) != 0) {
+                node->flags = 0;
+                node->weight = active_value;
             } else {
-                entry->flags = 1;
-                entry->weight = inactive_value;
-                entry->vel.x = inactive_value;
-                entry->vel.z = inactive_value;
+                node->flags = 1;
+                node->weight = inactive_value;
+                node->vel.x = inactive_value;
+                node->vel.z = inactive_value;
             }
         }
     }
 }
 
-static inline void accessory_move_earring_node(AccessoryNode *p) {
-    p->prev=p->pos;
-    p->pos.x+=p->vel.x;
-    p->pos.y+=p->vel.y;
-    p->pos.z+=p->vel.z;
-    p->pos.y-=0.0004083333412806193;
-    p->vel.y-=0.0008166666825612386;
+static inline void accessory_move_earring_node(AccessoryNode *node) {
+    node->prev=node->pos;
+    node->pos.x+=node->vel.x;
+    node->pos.y+=node->vel.y;
+    node->pos.z+=node->vel.z;
+    node->pos.y-=0.0004083333412806193;
+    node->vel.y-=0.0008166666825612386;
 }
 
 static inline void accessory_vec_div(Vec3 *v,u32 n) { v->x/=n; v->y/=n; v->z/=n; }
@@ -4413,26 +4413,26 @@ void accessory_update_earring(Accessory *acc) {
     }
 }
 
-void accessory_init_jody_hair(Accessory *obj) {
+void accessory_init_jody_hair(Accessory *acc) {
     f32 inactive_value;
     f32 active_value;
     u32 i;
-    AccessoryNode *entry;
+    AccessoryNode *node;
 
-    if (obj != 0) {
-        accessory_init_nodes(obj);
+    if (acc != 0) {
+        accessory_init_nodes(acc);
         active_value = -1.0f;
         inactive_value = 0.0f;
-        entry = obj->nodes;
-        for (i = 0; i < obj->node_count; i++, entry++) {
-            if ((entry->flags & 1) != 0) {
-                entry->flags = 1;
-                entry->weight = active_value;
+        node = acc->nodes;
+        for (i = 0; i < acc->node_count; i++, node++) {
+            if ((node->flags & 1) != 0) {
+                node->flags = 1;
+                node->weight = active_value;
             } else {
-                entry->flags = 0;
-                entry->weight = inactive_value;
-                entry->vel.x = inactive_value;
-                entry->vel.z = inactive_value;
+                node->flags = 0;
+                node->weight = inactive_value;
+                node->vel.x = inactive_value;
+                node->vel.z = inactive_value;
             }
         }
     }
@@ -4573,26 +4573,26 @@ void accessory_update_jody_hair(Accessory *acc) {
     }
 }
 
-void accessory_init_jody_hair_b(Accessory *obj) {
+void accessory_init_jody_hair_b(Accessory *acc) {
     f32 inactive_value;
     f32 active_value;
     u32 i;
-    AccessoryNode *entry;
+    AccessoryNode *node;
 
-    if (obj != 0) {
-        accessory_init_nodes(obj);
+    if (acc != 0) {
+        accessory_init_nodes(acc);
         active_value = -1.0f;
         inactive_value = 0.0f;
-        entry = obj->nodes;
-        for (i = 0; i < obj->node_count; i++, entry++) {
-            if ((entry->flags & 1) != 0) {
-                entry->flags = 1;
-                entry->weight = active_value;
+        node = acc->nodes;
+        for (i = 0; i < acc->node_count; i++, node++) {
+            if ((node->flags & 1) != 0) {
+                node->flags = 1;
+                node->weight = active_value;
             } else {
-                entry->flags = 0;
-                entry->weight = inactive_value;
-                entry->vel.x = inactive_value;
-                entry->vel.z = inactive_value;
+                node->flags = 0;
+                node->weight = inactive_value;
+                node->vel.x = inactive_value;
+                node->vel.z = inactive_value;
             }
         }
     }
@@ -4730,7 +4730,7 @@ void accessory_update_jody_hair_b(Accessory *acc) {
     }
 }
 
-void accessory_init_jack_hair(Accessory *obj) {
+void accessory_init_jack_hair(Accessory *acc) {
     AccessoryNode *depth_outer;
     u32 i;
     AccessoryNode *node;
@@ -4743,11 +4743,11 @@ void accessory_init_jack_hair(Accessory *obj) {
     AccessoryNode *depth_inner;
     u32 per;
 
-    if (obj != NULL) {
-        per = strstr(accessory_vtx_names[obj->part], "JACK__HAIR_MID_vtx") ? 4 : 3;
-        accessory_init_nodes(obj);
-        node = obj->nodes;
-        for (i = 0; i < obj->node_count; i++, node++) {
+    if (acc != NULL) {
+        per = strstr(accessory_vtx_names[acc->part], "JACK__HAIR_MID_vtx") ? 4 : 3;
+        accessory_init_nodes(acc);
+        node = acc->nodes;
+        for (i = 0; i < acc->node_count; i++, node++) {
             if (node->flags & ACCESSORY_NODE_FIXED) {
                 node->weight = -1.0f;
                 node->flags = 0;
@@ -4757,35 +4757,35 @@ void accessory_init_jack_hair(Accessory *obj) {
             }
         }
         i = 0;
-        flag_outer = obj->nodes;
-        for (; i < obj->node_count; i++, flag_outer++) {
-            flag_inner = obj->nodes + i + 1;
-            for (swap_idx = i + 1; swap_idx < obj->node_count; swap_idx++, flag_inner++) {
+        flag_outer = acc->nodes;
+        for (; i < acc->node_count; i++, flag_outer++) {
+            flag_inner = acc->nodes + i + 1;
+            for (swap_idx = i + 1; swap_idx < acc->node_count; swap_idx++, flag_inner++) {
                 if (!(flag_outer->flags & ACCESSORY_NODE_FIXED) && (flag_inner->flags & ACCESSORY_NODE_FIXED)) {
                     accessory_swap(flag_outer, flag_inner, sizeof(AccessoryNode));
                 }
             }
         }
         i = 0;
-        depth_outer = obj->nodes;
-        for (; i < obj->node_count; i++, depth_outer++) {
-            depth_inner = obj->nodes + i + 1;
-            for (j = i + 1; j < obj->node_count; j++, depth_inner++) {
+        depth_outer = acc->nodes;
+        for (; i < acc->node_count; i++, depth_outer++) {
+            depth_inner = acc->nodes + i + 1;
+            for (j = i + 1; j < acc->node_count; j++, depth_inner++) {
                 if (depth_outer->flags == depth_inner->flags && depth_outer->pos.z > depth_inner->pos.z) {
                     accessory_swap(depth_outer, depth_inner, sizeof(AccessoryNode));
                 }
             }
         }
-        n = (obj->node_count - 1) / per;
+        n = (acc->node_count - 1) / per;
         for (i = 0; i < n; i++) {
             for (j = 0; j < per; j++) {
                 idx = i * per + j;
-                if (FLT_EPSILON + obj->nodes[idx].weight < 0.0f) {
-                    obj->nodes[idx].weight = -(f32)i / n;
+                if (FLT_EPSILON + acc->nodes[idx].weight < 0.0f) {
+                    acc->nodes[idx].weight = -(f32)i / n;
                 }
             }
         }
-        obj->nodes[per * n].weight = -1.0f;
+        acc->nodes[per * n].weight = -1.0f;
     }
 }
 
@@ -4880,11 +4880,11 @@ void accessory_init_plisia_hair(Accessory *rope) {
     u32 k;
     u32 m;
     AvModelArchive *list;
-    AvModelEntry *entry;
+    AvModelEntry *model_entry;
     u32 *info;
     ModelVertex *vertex;
     AccessoryNode *n;
-    AccessoryNode *p;
+    AccessoryNode *node;
 
     if (rope != NULL) {
         left = ((intptr_t)strstr(accessory_vtx_names[rope->part], "PLISIA_HAIR_R_vtx")) == 0;
@@ -4898,23 +4898,23 @@ void accessory_init_plisia_hair(Accessory *rope) {
                 } else {
                     sprintf(name, "PLISIA_HAIR_R_%d_vtx", i);
                 }
-                for (j = 0, entry = list->entries; j < list->count; j++, entry++) {
-                    if (strcmp(entry->name, name) == 0) {
+                for (j = 0, model_entry = list->entries; j < list->count; j++, model_entry++) {
+                    if (strcmp(model_entry->name, name) == 0) {
                         break;
                     }
                 }
-                info = av_disp_get_effective_header(entry->model);
-                vertex = av_disp_get_effective_vertices(entry->model);
+                info = av_disp_get_effective_header(model_entry->model);
+                vertex = av_disp_get_effective_vertices(model_entry->model);
                 for (k = 0; k < *info; k++, vertex++) {
                     if (vertex->flags & 1) {
                         for (m = 0, n = rope->nodes; m < rope->node_count; m++, n++) {
                             if (mathutil_vec_sq_distance(&n->pos, &vertex->pos) < 1e-7) {
-                                for (p = rope->nodes; p != dst; p++) {
-                                    if (mathutil_vec_sq_distance(&p->pos, &n->pos) < 1e-7) {
+                                for (node = rope->nodes; node != dst; node++) {
+                                    if (mathutil_vec_sq_distance(&node->pos, &n->pos) < 1e-7) {
                                         break;
                                     }
                                 }
-                                if (p == dst) {
+                                if (node == dst) {
                                     swap_node = *dst;
                                     *dst = *n;
                                     *n = swap_node;
@@ -4950,10 +4950,10 @@ void accessory_init_plisia_hair(Accessory *rope) {
             src = rope->nodes;
             for (seg = 0; seg < 15; seg++, out++, idx++, src += 6) {
                 Vec3 sum = {0.0f, 0.0f, 0.0f};
-                for (j = 0, p = src; j < 6; j++, p++) {
-                    sum.x += p->pos.x;
-                    sum.y += p->pos.y;
-                    sum.z += p->pos.z;
+                for (j = 0, node = src; j < 6; j++, node++) {
+                    sum.x += node->pos.x;
+                    sum.y += node->pos.y;
+                    sum.z += node->pos.z;
                 }
                 sum.x /= 6.0f;
                 sum.y /= 6.0f;
@@ -5138,7 +5138,7 @@ void accessory_update_plisia_hair(Accessory *rope) {
     }
 }
 
-void accessory_init_hige(Accessory *obj) {
+void accessory_init_hige(Accessory *acc) {
 
     u32 i;
     AccessoryNode *a;
@@ -5148,11 +5148,11 @@ void accessory_init_hige(Accessory *obj) {
     u32 n;
     u32 idx;
 
-    if (obj != NULL) {
-        flag = strstr(accessory_vtx_names[obj->part], "EAD_HIGE_R_vtx") != 0;
-        accessory_init_nodes(obj);
-        a = obj->nodes;
-        for (i = 0; i < obj->node_count; i++, a++) {
+    if (acc != NULL) {
+        flag = strstr(accessory_vtx_names[acc->part], "EAD_HIGE_R_vtx") != 0;
+        accessory_init_nodes(acc);
+        a = acc->nodes;
+        for (i = 0; i < acc->node_count; i++, a++) {
             if (a->flags & ACCESSORY_NODE_FIXED) {
                 a->weight = -1.0f;
                 a->flags = 0;
@@ -5162,47 +5162,47 @@ void accessory_init_hige(Accessory *obj) {
             }
         }
         i = 0;
-        a = obj->nodes;
-        for (; i < obj->node_count; i++, a++) {
-            b = obj->nodes + i + 1;
-            for (j = i + 1; j < obj->node_count; j++, b++) {
+        a = acc->nodes;
+        for (; i < acc->node_count; i++, a++) {
+            b = acc->nodes + i + 1;
+            for (j = i + 1; j < acc->node_count; j++, b++) {
                 if (!(a->flags & ACCESSORY_NODE_FIXED) && (b->flags & ACCESSORY_NODE_FIXED)) {
                     accessory_swap(a, b, sizeof(AccessoryNode));
                 }
             }
         }
         i = 0;
-        a = obj->nodes;
-        for (; i < obj->node_count; i++, a++) {
+        a = acc->nodes;
+        for (; i < acc->node_count; i++, a++) {
             if (flag) {
-                b = obj->nodes + i + 1;
-                for (j = i + 1; j < obj->node_count; j++, b++) {
+                b = acc->nodes + i + 1;
+                for (j = i + 1; j < acc->node_count; j++, b++) {
                     if (a->flags == b->flags && a->pos.y < b->pos.y) {
                         accessory_swap(a, b, sizeof(AccessoryNode));
                     }
                 }
             } else {
-                b = obj->nodes + i + 1;
-                for (j = i + 1; j < obj->node_count; j++, b++) {
+                b = acc->nodes + i + 1;
+                for (j = i + 1; j < acc->node_count; j++, b++) {
                     if (a->flags == b->flags && a->pos.y > b->pos.y) {
                         accessory_swap(a, b, sizeof(AccessoryNode));
                     }
                 }
             }
         }
-        n = (obj->node_count - 1) / 4;
+        n = (acc->node_count - 1) / 4;
         for (i = 0; i < n; i++) {
             for (j = 0; j < 4; j++) {
                 idx = i * 4 + j;
-                if (FLT_EPSILON + obj->nodes[idx].weight < 0.0f) {
-                    obj->nodes[idx].weight = -accessory_pow_int(i, 2.0f);
-                    obj->nodes[idx].weight /= accessory_pow_int(n, 2.0f);
-                    obj->nodes[idx].weight *= 0.75f;
-                    obj->nodes[idx].weight -= 0.25f;
+                if (FLT_EPSILON + acc->nodes[idx].weight < 0.0f) {
+                    acc->nodes[idx].weight = -accessory_pow_int(i, 2.0f);
+                    acc->nodes[idx].weight /= accessory_pow_int(n, 2.0f);
+                    acc->nodes[idx].weight *= 0.75f;
+                    acc->nodes[idx].weight -= 0.25f;
                 }
             }
         }
-        obj->nodes[n * 4].weight = -1.0f;
+        acc->nodes[n * 4].weight = -1.0f;
     }
 }
 
@@ -5443,7 +5443,7 @@ void accessory_update_koshi(Accessory *acc) {
     }
 }
 
-void accessory_init_baba_jacket(Accessory *obj) {
+void accessory_init_baba_jacket(Accessory *acc) {
     u32 div;
     u32 j;
     AccessoryNode *other;
@@ -5458,10 +5458,10 @@ void accessory_init_baba_jacket(Accessory *obj) {
     AccessoryNode *next_in_row;
     f32 num;
 
-    if (obj != NULL) {
-        accessory_init_nodes(obj);
+    if (acc != NULL) {
+        accessory_init_nodes(acc);
 
-        for (i = 0, node = obj->nodes; i < obj->node_count; i++, node++) {
+        for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
             if (node->flags & ACCESSORY_NODE_FIXED) {
                 node->flags = 0;
                 node->weight = -1.0f;
@@ -5471,23 +5471,23 @@ void accessory_init_baba_jacket(Accessory *obj) {
             }
         }
 
-        for (i = 0, node = obj->nodes; i < obj->node_count; i++, node++) {
-            for (j = i + 1, other = obj->nodes + i + 1; j < obj->node_count; j++, other++) {
+        for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
+            for (j = i + 1, other = acc->nodes + i + 1; j < acc->node_count; j++, other++) {
                 if (node->flags == 0 && other->flags != 0) {
                     accessory_swap(node, other, sizeof(AccessoryNode));
                 }
             }
         }
 
-        for (i = 0, node = obj->nodes; i < obj->node_count; i++, node++) {
-            for (j = i + 1, other = obj->nodes + i + 1; j < obj->node_count; j++, other++) {
+        for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
+            for (j = i + 1, other = acc->nodes + i + 1; j < acc->node_count; j++, other++) {
                 if (node->flags == other->flags && node->pos.x < other->pos.x) {
                     accessory_swap(node, other, sizeof(AccessoryNode));
                 }
             }
         }
 
-        for (i = 0, node = obj->nodes; i < obj->node_count / 13; i++, node += 13) {
+        for (i = 0, node = acc->nodes; i < acc->node_count / 13; i++, node += 13) {
             for (j = 0, other = node; j < 13; j++, other++) {
                 for (k = j + 1, next_in_row = other + 1; k < 13; k++, next_in_row++) {
                     if (other->pos.z < next_in_row->pos.z) {
@@ -5498,7 +5498,7 @@ void accessory_init_baba_jacket(Accessory *obj) {
         }
 
         /* first row: positive-z entries by descending y, the rest by ascending y */
-        for (i = 0, node = obj->nodes; i < 13; i++, node++) {
+        for (i = 0, node = acc->nodes; i < 13; i++, node++) {
             for (j = i + 1, other = node + 1; j < 13; j++, other++) {
                 if (node->pos.z > 0.0f && other->pos.z > 0.0f && node->pos.y > other->pos.y) {
                     accessory_swap(node, other, sizeof(AccessoryNode));
@@ -5508,8 +5508,8 @@ void accessory_init_baba_jacket(Accessory *obj) {
             }
         }
 
-        base = obj->nodes;
-        count = obj->node_count;
+        base = acc->nodes;
+        count = acc->node_count;
         node = base;
         for (i = 0; i < count; i++) {
             if (node->flags != 0 && node[1].flags == 0) {
@@ -5536,26 +5536,26 @@ void accessory_init_baba_jacket(Accessory *obj) {
             }
         }
 
-        row_total = obj->node_count / 13;
-        obj->link_count = row_total * 12 + (row_total - 1) * 13;
-        obj->links = alloc_zeroed_from_heap(__OSCurrHeap, obj->link_count * sizeof(AccessoryLink), "accessory.c", 0x1D66);
+        row_total = acc->node_count / 13;
+        acc->link_count = row_total * 12 + (row_total - 1) * 13;
+        acc->links = alloc_zeroed_from_heap(__OSCurrHeap, acc->link_count * sizeof(AccessoryLink), "accessory.c", 0x1D66);
 
         n = 0;
-        node = obj->nodes;
-        for (i = 0; i < obj->node_count - 1; i++, node++) {
+        node = acc->nodes;
+        for (i = 0; i < acc->node_count - 1; i++, node++) {
             if ((i + 1) % 13 != 0) {
-                obj->links[n].a = node;
-                obj->links[n].b = node + 1;
-                obj->links[n].length = accessory_calc_node_dist_sq(node, (node + 1));
+                acc->links[n].a = node;
+                acc->links[n].b = node + 1;
+                acc->links[n].length = accessory_calc_node_dist_sq(node, (node + 1));
                 n++;
             }
         }
 
-        node = obj->nodes;
-        for (i = 0; i < obj->node_count - 13; n++, i++, node++) {
-            obj->links[n].a = node;
-            obj->links[n].b = node + 13;
-            obj->links[n].length = accessory_calc_node_dist_sq(node, (node + 13));
+        node = acc->nodes;
+        for (i = 0; i < acc->node_count - 13; n++, i++, node++) {
+            acc->links[n].a = node;
+            acc->links[n].b = node + 13;
+            acc->links[n].length = accessory_calc_node_dist_sq(node, (node + 13));
         }
     }
 }
@@ -5612,7 +5612,7 @@ void accessory_update_baba_jacket(Accessory *acc) {
     }
 }
 
-void accessory_init_neelsen_momo(Accessory *obj) {
+void accessory_init_neelsen_momo(Accessory *acc) {
     u32 node_idx;
     AccessoryNode *column_node;
     AccessoryNode *all_node;
@@ -5636,14 +5636,14 @@ void accessory_init_neelsen_momo(Accessory *obj) {
     AccessoryNode *node_b;
     AccessoryNode *node_c;
 
-    if (obj == NULL) {
+    if (acc == NULL) {
         return;
     }
-    accessory_init_nodes(obj);
+    accessory_init_nodes(acc);
 
     node_idx = 0;
-    all_node = obj->nodes;
-    for (; node_idx < obj->node_count; node_idx++, all_node++) {
+    all_node = acc->nodes;
+    for (; node_idx < acc->node_count; node_idx++, all_node++) {
         if (all_node->flags & ACCESSORY_NODE_FIXED) {
             all_node->weight = -1.0f;
             all_node->flags = 0;
@@ -5653,18 +5653,18 @@ void accessory_init_neelsen_momo(Accessory *obj) {
         }
     }
 
-    all_node = obj->nodes;
-    for (node_idx = 0; node_idx < obj->node_count; node_idx++, all_node++) {
-        node_b = &obj->nodes[node_idx] + 1;
-        for (other_index = node_idx + 1; other_index < obj->node_count; other_index++, node_b++) {
+    all_node = acc->nodes;
+    for (node_idx = 0; node_idx < acc->node_count; node_idx++, all_node++) {
+        node_b = &acc->nodes[node_idx] + 1;
+        for (other_index = node_idx + 1; other_index < acc->node_count; other_index++, node_b++) {
             if (all_node->pos.x > node_b->pos.x) {
                 accessory_swap(all_node, node_b, sizeof(AccessoryNode));
             }
         }
     }
 
-    ring = obj->nodes;
-    for (ring_index = 0; ring_index < obj->node_count / 8; ring_index++, ring += 8) {
+    ring = acc->nodes;
+    for (ring_index = 0; ring_index < acc->node_count / 8; ring_index++, ring += 8) {
         for (other_in_ring = 0, ring_base = ring; other_in_ring < 8; other_in_ring++, ring_base++) {
             index = other_in_ring + 1;
             node_c = ring_base + 1;
@@ -5694,39 +5694,39 @@ void accessory_init_neelsen_momo(Accessory *obj) {
         src = sorted;
         for (sorted_index = 0; sorted_index < 8; sorted_index++, src++, dst++) {
             *dst = *src;
-            if (ring_index == obj->node_count / 8 - 1) {
+            if (ring_index == acc->node_count / 8 - 1) {
                 dst->weight = 0.0f;
             } else {
-                dst->weight = t / (obj->node_count / 8 - 1);
+                dst->weight = t / (acc->node_count / 8 - 1);
             }
         }
     }
 
-    obj->link_count = 0x60;
-    obj->links = alloc_zeroed_from_heap(__OSCurrHeap, obj->link_count * sizeof(AccessoryLink), "accessory.c", 0x1E57);
+    acc->link_count = 0x60;
+    acc->links = alloc_zeroed_from_heap(__OSCurrHeap, acc->link_count * sizeof(AccessoryLink), "accessory.c", 0x1E57);
 
     link_index = 0;
-    ring_base = obj->nodes;
-    for (ring_index = 0; ring_index < obj->node_count / 8 - 1; ring_index++, ring_base += 8) {
+    ring_base = acc->nodes;
+    for (ring_index = 0; ring_index < acc->node_count / 8 - 1; ring_index++, ring_base += 8) {
         ring_node = ring_base;
         for (index = 0; index < 7; index++, ring_node++) {
-            obj->links[link_index].a = ring_node;
-            obj->links[link_index].b = ring_node + 1;
-            obj->links[link_index].length = accessory_calc_node_dist_sq(ring_node, (ring_node + 1));
+            acc->links[link_index].a = ring_node;
+            acc->links[link_index].b = ring_node + 1;
+            acc->links[link_index].length = accessory_calc_node_dist_sq(ring_node, (ring_node + 1));
             link_index++;
         }
-        obj->links[link_index].a = &ring_base[7];
-        obj->links[link_index].b = ring_base;
-        obj->links[link_index].length = accessory_calc_node_dist_sq(&ring_base[7], ring_base);
+        acc->links[link_index].a = &ring_base[7];
+        acc->links[link_index].b = ring_base;
+        acc->links[link_index].length = accessory_calc_node_dist_sq(&ring_base[7], ring_base);
         link_index++;
     }
-    ring_base = obj->nodes;
-    for (ring_index = 0; ring_index < obj->node_count / 8 - 1; ring_index++, ring_base += 8) {
+    ring_base = acc->nodes;
+    for (ring_index = 0; ring_index < acc->node_count / 8 - 1; ring_index++, ring_base += 8) {
         column_node = ring_base;
         for (index = 0; index < 8; index++, column_node++) {
-            obj->links[link_index].a = column_node;
-            obj->links[link_index].b = column_node + 8;
-            obj->links[link_index].length = accessory_calc_node_dist_sq(column_node, (column_node + 8));
+            acc->links[link_index].a = column_node;
+            acc->links[link_index].b = column_node + 8;
+            acc->links[link_index].length = accessory_calc_node_dist_sq(column_node, (column_node + 8));
             link_index++;
         }
     }
@@ -5813,7 +5813,7 @@ void accessory_update_neelsen_momo(Accessory *acc) {
     }
 }
 
-void accessory_init_momo_sune(Accessory *obj) {
+void accessory_init_momo_sune(Accessory *acc) {
     u32 g;
     AccessoryNode *front;
     AccessoryNode *back;
@@ -5836,13 +5836,13 @@ void accessory_init_momo_sune(Accessory *obj) {
     AccessoryNode *chain_node;
     u32 other_idx;
 
-    if (obj == NULL) {
+    if (acc == NULL) {
         return;
     }
-    accessory_init_nodes(obj);
+    accessory_init_nodes(acc);
     i = 0;
-    node = obj->nodes;
-    for (; i < obj->node_count; i++, node++) {
+    node = acc->nodes;
+    for (; i < acc->node_count; i++, node++) {
         if (node->flags & ACCESSORY_NODE_FIXED) {
             node->weight = -1.0f;
             node->flags = 0;
@@ -5853,16 +5853,16 @@ void accessory_init_momo_sune(Accessory *obj) {
     }
 
     i = 0;
-    node = obj->nodes;
-    for (; i < obj->node_count; i++, node++) {
-        for (other_idx = i + 1, later_node = &obj->nodes[i] + 1; other_idx < obj->node_count; other_idx++, later_node++) {
+    node = acc->nodes;
+    for (; i < acc->node_count; i++, node++) {
+        for (other_idx = i + 1, later_node = &acc->nodes[i] + 1; other_idx < acc->node_count; other_idx++, later_node++) {
             if (node->pos.x > later_node->pos.x) {
                 accessory_swap(node, later_node, sizeof(AccessoryNode));
             }
         }
     }
 
-    for (g = 0, row = obj->nodes; g < (obj->node_count >> 3); g++, row += 8) {
+    for (g = 0, row = acc->nodes; g < (acc->node_count >> 3); g++, row += 8) {
         for (sort_index = 0, sort_node = row; sort_index < 8; sort_index++, sort_node++) {
             for (swap_idx = sort_index + 1, row_node = sort_node + 1; swap_idx < 8; swap_idx++, row_node++) {
                 if (sort_node->pos.y < row_node->pos.y) {
@@ -5886,37 +5886,37 @@ void accessory_init_momo_sune(Accessory *obj) {
         }
         for (copy_i = 0, dest = row, src = reordered_row; copy_i < 8; copy_i++, src++, dest++) {
             *dest = *src;
-            if (g == (obj->node_count >> 3) - 1) {
+            if (g == (acc->node_count >> 3) - 1) {
                 dest->weight = 0.0f;
             } else {
-                dest->weight = -(f32)g / ((obj->node_count >> 3) - 1);
+                dest->weight = -(f32)g / ((acc->node_count >> 3) - 1);
             }
         }
     }
 
-    obj->link_count = 80;
-    obj->links = alloc_zeroed_from_heap(__OSCurrHeap, obj->link_count * sizeof(AccessoryLink), "accessory.c", 0x1f83);
+    acc->link_count = 80;
+    acc->links = alloc_zeroed_from_heap(__OSCurrHeap, acc->link_count * sizeof(AccessoryLink), "accessory.c", 0x1f83);
 
     e = 0;
-    for (g = 0, row = obj->nodes; g < (obj->node_count >> 3) - 1; g++, row += 8) {
+    for (g = 0, row = acc->nodes; g < (acc->node_count >> 3) - 1; g++, row += 8) {
         for (chain_step = 0, chain_node = row; chain_step < 7; chain_step++, chain_node++) {
-            obj->links[e].a = chain_node;
-            obj->links[e].b = chain_node + 1;
-            obj->links[e].length = accessory_calc_node_dist_sq(chain_node, (chain_node + 1));
+            acc->links[e].a = chain_node;
+            acc->links[e].b = chain_node + 1;
+            acc->links[e].length = accessory_calc_node_dist_sq(chain_node, (chain_node + 1));
             e++;
         }
-        obj->links[e].a = &row[7];
-        obj->links[e].b = &row[0];
-        obj->links[e].length = accessory_calc_node_dist_sq(&row[7], &row[0]);
+        acc->links[e].a = &row[7];
+        acc->links[e].b = &row[0];
+        acc->links[e].length = accessory_calc_node_dist_sq(&row[7], &row[0]);
         e++;
     }
 
-    row = obj->nodes;
-    for (other_idx = 0; other_idx < (obj->node_count >> 3) - 1; other_idx++, row += 8) {
+    row = acc->nodes;
+    for (other_idx = 0; other_idx < (acc->node_count >> 3) - 1; other_idx++, row += 8) {
         for (row_node = row, swap_idx = 0; swap_idx < 8; swap_idx++, row_node++) {
-            obj->links[e].a = row_node;
-            obj->links[e].b = row_node + 8;
-            obj->links[e].length = accessory_calc_node_dist_sq(row_node, (row_node + 8));
+            acc->links[e].a = row_node;
+            acc->links[e].b = row_node + 8;
+            acc->links[e].length = accessory_calc_node_dist_sq(row_node, (row_node + 8));
             e++;
         }
     }
@@ -6132,7 +6132,7 @@ void accessory_update_mrs_hair(Accessory *acc) {
     }
 }
 
-void accessory_init_neelsen_camera(Accessory *obj) {
+void accessory_init_neelsen_camera(Accessory *acc) {
     u32 i;
     u32 j;
     AccessoryNode *b;
@@ -6153,13 +6153,13 @@ void accessory_init_neelsen_camera(Accessory *obj) {
     Vec3 sum;
     u32 count;
 
-    if (obj == NULL) {
+    if (acc == NULL) {
         return;
     }
-    accessory_init_nodes(obj);
+    accessory_init_nodes(acc);
 
-    node = obj->nodes;
-    for (i = 0; i < obj->node_count; i++, node++) {
+    node = acc->nodes;
+    for (i = 0; i < acc->node_count; i++, node++) {
         if (node->flags & ACCESSORY_NODE_FIXED) {
             node->weight = -1.0f;
             node->flags = 0;
@@ -6187,31 +6187,31 @@ void accessory_init_neelsen_camera(Accessory *obj) {
         }
     }
 
-    for (i = 0, a = obj->nodes; i < obj->node_count; i++, a++) {
-        for (j = i + 1, b = &obj->nodes[i] + 1; j < obj->node_count; j++, b++) {
+    for (i = 0, a = acc->nodes; i < acc->node_count; i++, a++) {
+        for (j = i + 1, b = &acc->nodes[i] + 1; j < acc->node_count; j++, b++) {
             if (a->kind > b->kind) {
                 accessory_swap(a, b, sizeof(AccessoryNode));
             }
         }
     }
 
-    for (i = 0, a = obj->nodes; i < obj->node_count; i++, a++) {
-        for (j = i + 1, b = a + 1; j < obj->node_count; j++, b++) {
+    for (i = 0, a = acc->nodes; i < acc->node_count; i++, a++) {
+        for (j = i + 1, b = a + 1; j < acc->node_count; j++, b++) {
             if (a->kind == b->kind && a->pos.x < b->pos.x) {
                 accessory_swap(a, b, sizeof(AccessoryNode));
             }
         }
     }
 
-    for (i = 0, a = obj->nodes; i < obj->node_count; i++, a++) {
-        for (j = i + 1, b = &obj->nodes[i] + 1; j < obj->node_count; j++, b++) {
+    for (i = 0, a = acc->nodes; i < acc->node_count; i++, a++) {
+        for (j = i + 1, b = &acc->nodes[i] + 1; j < acc->node_count; j++, b++) {
             if (a->kind == 0 && b->kind == 0 && a->pos.z < b->pos.z) {
                 accessory_swap(a, b, sizeof(AccessoryNode));
             }
         }
     }
 
-    for (block_start = 0, block = obj->nodes; block_start < obj->node_count; block_start += 8, block += 8) {
+    for (block_start = 0, block = acc->nodes; block_start < acc->node_count; block_start += 8, block += 8) {
         for (in_block = 0, block_node = block; in_block < 8; in_block++, block_node++) {
             for (k = in_block + 1, other_block_node = block_node + 1; k < 8; k++, other_block_node++) {
                 if (block_node->kind == 1 && other_block_node->kind == 1 && block_node->pos.z < other_block_node->pos.z) {
@@ -6221,14 +6221,14 @@ void accessory_init_neelsen_camera(Accessory *obj) {
         }
     }
 
-    obj->spine_count = 14;
-    obj->spine = alloc_zeroed_from_heap(__OSCurrHeap, obj->spine_count * sizeof(AccessoryNode), "accessory.c", 8538);
-    nodes = obj->spine;
+    acc->spine_count = 14;
+    acc->spine = alloc_zeroed_from_heap(__OSCurrHeap, acc->spine_count * sizeof(AccessoryNode), "accessory.c", 8538);
+    nodes = acc->spine;
     nodes[0].flags = 1;
     nodes[1].flags = 1;
     spine_index = 0;
     spine_node = nodes;
-    for (quad_start = 0, quad = obj->nodes; quad_start < obj->node_count; quad_start += 4, quad += 4) {
+    for (quad_start = 0, quad = acc->nodes; quad_start < acc->node_count; quad_start += 4, quad += 4) {
         if (quad->kind == 0 || quad->kind == 1) {
             {
                 Vec3 zero = {0.0f, 0.0f, 0.0f};
@@ -6254,7 +6254,7 @@ void accessory_init_neelsen_camera(Accessory *obj) {
         sum = zero;
     }
     count = 0;
-    for (i = 0, node = obj->nodes; i < obj->node_count; i++, node++) {
+    for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
         if (node->kind == 2) {
             count++;
             sum.x += node->pos.x;
@@ -6272,7 +6272,7 @@ void accessory_init_neelsen_camera(Accessory *obj) {
         sum = zero;
     }
     count = 0;
-    for (i = 0, node = obj->nodes; i < obj->node_count; i++, node++) {
+    for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
         if (node->kind == 3) {
             count++;
             sum.x += node->pos.x;
@@ -6290,7 +6290,7 @@ void accessory_init_neelsen_camera(Accessory *obj) {
         sum = zero;
     }
     count = 0;
-    for (i = 0, node = obj->nodes; i < obj->node_count; i++, node++) {
+    for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
         if (node->kind == 4) {
             count++;
             sum.x += node->pos.x;
@@ -6308,7 +6308,7 @@ void accessory_init_neelsen_camera(Accessory *obj) {
         sum = zero;
     }
     count = 0;
-    for (i = 0, node = obj->nodes; i < obj->node_count; i++, node++) {
+    for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
         if (node->kind == 5) {
             count++;
             sum.x += node->pos.x;
@@ -6330,57 +6330,57 @@ void accessory_init_neelsen_camera(Accessory *obj) {
         OSPanic("accessory.c", 8637, "stop..");
     }
 
-    obj->link_count = 16;
-    obj->links = alloc_zeroed_from_heap(__OSCurrHeap, obj->link_count * sizeof(AccessoryLink), "accessory.c", 8641);
-    nodes = obj->spine;
-    obj->links[0].a = &nodes[0];
-    obj->links[0].b = &nodes[2];
-    obj->links[0].length = accessory_calc_node_dist_sq(&nodes[0], &nodes[2]);
-    obj->links[1].a = &nodes[1];
-    obj->links[1].b = &nodes[3];
-    obj->links[1].length = accessory_calc_node_dist_sq(&nodes[1], &nodes[3]);
-    obj->links[2].a = &nodes[2];
-    obj->links[2].b = &nodes[4];
-    obj->links[2].length = accessory_calc_node_dist_sq(&nodes[2], &nodes[4]);
-    obj->links[3].a = &nodes[3];
-    obj->links[3].b = &nodes[5];
-    obj->links[3].length = accessory_calc_node_dist_sq(&nodes[3], &nodes[5]);
-    obj->links[4].a = &nodes[4];
-    obj->links[4].b = &nodes[6];
-    obj->links[4].length = accessory_calc_node_dist_sq(&nodes[4], &nodes[6]);
-    obj->links[5].a = &nodes[5];
-    obj->links[5].b = &nodes[7];
-    obj->links[5].length = accessory_calc_node_dist_sq(&nodes[5], &nodes[7]);
-    obj->links[6].a = &nodes[6];
-    obj->links[6].b = &nodes[8];
-    obj->links[6].length = accessory_calc_node_dist_sq(&nodes[6], &nodes[8]);
-    obj->links[7].a = &nodes[7];
-    obj->links[7].b = &nodes[9];
-    obj->links[7].length = accessory_calc_node_dist_sq(&nodes[7], &nodes[9]);
-    obj->links[8].a = &nodes[8];
-    obj->links[8].b = &nodes[10];
-    obj->links[8].length = accessory_calc_node_dist_sq(&nodes[8], &nodes[10]);
-    obj->links[9].a = &nodes[9];
-    obj->links[9].b = &nodes[11];
-    obj->links[9].length = accessory_calc_node_dist_sq(&nodes[9], &nodes[11]);
-    obj->links[10].a = &nodes[10];
-    obj->links[10].b = &nodes[11];
-    obj->links[10].length = accessory_calc_node_dist_sq(&nodes[10], &nodes[11]);
-    obj->links[11].a = &nodes[10];
-    obj->links[11].b = &nodes[12];
-    obj->links[11].length = accessory_calc_node_dist_sq(&nodes[10], &nodes[12]);
-    obj->links[12].a = &nodes[11];
-    obj->links[12].b = &nodes[13];
-    obj->links[12].length = accessory_calc_node_dist_sq(&nodes[11], &nodes[13]);
-    obj->links[13].a = &nodes[12];
-    obj->links[13].b = &nodes[13];
-    obj->links[13].length = accessory_calc_node_dist_sq(&nodes[12], &nodes[13]);
-    obj->links[14].a = &nodes[10];
-    obj->links[14].b = &nodes[13];
-    obj->links[14].length = accessory_calc_node_dist_sq(&nodes[10], &nodes[13]);
-    obj->links[15].a = &nodes[11];
-    obj->links[15].b = &nodes[12];
-    obj->links[15].length = accessory_calc_node_dist_sq(&nodes[11], &nodes[12]);
+    acc->link_count = 16;
+    acc->links = alloc_zeroed_from_heap(__OSCurrHeap, acc->link_count * sizeof(AccessoryLink), "accessory.c", 8641);
+    nodes = acc->spine;
+    acc->links[0].a = &nodes[0];
+    acc->links[0].b = &nodes[2];
+    acc->links[0].length = accessory_calc_node_dist_sq(&nodes[0], &nodes[2]);
+    acc->links[1].a = &nodes[1];
+    acc->links[1].b = &nodes[3];
+    acc->links[1].length = accessory_calc_node_dist_sq(&nodes[1], &nodes[3]);
+    acc->links[2].a = &nodes[2];
+    acc->links[2].b = &nodes[4];
+    acc->links[2].length = accessory_calc_node_dist_sq(&nodes[2], &nodes[4]);
+    acc->links[3].a = &nodes[3];
+    acc->links[3].b = &nodes[5];
+    acc->links[3].length = accessory_calc_node_dist_sq(&nodes[3], &nodes[5]);
+    acc->links[4].a = &nodes[4];
+    acc->links[4].b = &nodes[6];
+    acc->links[4].length = accessory_calc_node_dist_sq(&nodes[4], &nodes[6]);
+    acc->links[5].a = &nodes[5];
+    acc->links[5].b = &nodes[7];
+    acc->links[5].length = accessory_calc_node_dist_sq(&nodes[5], &nodes[7]);
+    acc->links[6].a = &nodes[6];
+    acc->links[6].b = &nodes[8];
+    acc->links[6].length = accessory_calc_node_dist_sq(&nodes[6], &nodes[8]);
+    acc->links[7].a = &nodes[7];
+    acc->links[7].b = &nodes[9];
+    acc->links[7].length = accessory_calc_node_dist_sq(&nodes[7], &nodes[9]);
+    acc->links[8].a = &nodes[8];
+    acc->links[8].b = &nodes[10];
+    acc->links[8].length = accessory_calc_node_dist_sq(&nodes[8], &nodes[10]);
+    acc->links[9].a = &nodes[9];
+    acc->links[9].b = &nodes[11];
+    acc->links[9].length = accessory_calc_node_dist_sq(&nodes[9], &nodes[11]);
+    acc->links[10].a = &nodes[10];
+    acc->links[10].b = &nodes[11];
+    acc->links[10].length = accessory_calc_node_dist_sq(&nodes[10], &nodes[11]);
+    acc->links[11].a = &nodes[10];
+    acc->links[11].b = &nodes[12];
+    acc->links[11].length = accessory_calc_node_dist_sq(&nodes[10], &nodes[12]);
+    acc->links[12].a = &nodes[11];
+    acc->links[12].b = &nodes[13];
+    acc->links[12].length = accessory_calc_node_dist_sq(&nodes[11], &nodes[13]);
+    acc->links[13].a = &nodes[12];
+    acc->links[13].b = &nodes[13];
+    acc->links[13].length = accessory_calc_node_dist_sq(&nodes[12], &nodes[13]);
+    acc->links[14].a = &nodes[10];
+    acc->links[14].b = &nodes[13];
+    acc->links[14].length = accessory_calc_node_dist_sq(&nodes[10], &nodes[13]);
+    acc->links[15].a = &nodes[11];
+    acc->links[15].b = &nodes[12];
+    acc->links[15].length = accessory_calc_node_dist_sq(&nodes[11], &nodes[12]);
 }
 
 #define SPHERE(CX, CY, CZ, RADIUS_SQ, RADIUS) { \
@@ -6548,7 +6548,7 @@ void accessory_update_neelsen_camera(Accessory *acc) {
 #undef SPHERE
 #undef OFFSET
 
-void accessory_init_don_mant(Accessory *obj) {
+void accessory_init_don_mant(Accessory *acc) {
     u32 i;
     u32 j;
     u32 other_column;
@@ -6561,11 +6561,11 @@ void accessory_init_don_mant(Accessory *obj) {
     u32 link_index;
     AccessoryNode *node;
 
-    if (obj != NULL) {
-        accessory_init_nodes(obj);
+    if (acc != NULL) {
+        accessory_init_nodes(acc);
 
-        node = obj->nodes;
-        for (i = 0; i < obj->node_count; i++, node++) {
+        node = acc->nodes;
+        for (i = 0; i < acc->node_count; i++, node++) {
             if (node->flags & ACCESSORY_NODE_FIXED) {
                 node->flags = 0;
                 node->weight = -1.0f;
@@ -6575,27 +6575,27 @@ void accessory_init_don_mant(Accessory *obj) {
             }
         }
 
-        a = obj->nodes;
-        for (i = 0; i < obj->node_count; i++, a++) {
-            b = &obj->nodes[i] + 1;
-            for (j = i + 1; j < obj->node_count; j++, b++) {
+        a = acc->nodes;
+        for (i = 0; i < acc->node_count; i++, a++) {
+            b = &acc->nodes[i] + 1;
+            for (j = i + 1; j < acc->node_count; j++, b++) {
                 if (a->flags == 0 && b->flags != 0) {
                     accessory_swap(a, b, sizeof(AccessoryNode));
                 }
             }
         }
 
-        a = obj->nodes;
-        for (i = 0; i < obj->node_count; i++, a++) {
-            b = &obj->nodes[i] + 1;
-            for (j = i + 1; j < obj->node_count; j++, b++) {
+        a = acc->nodes;
+        for (i = 0; i < acc->node_count; i++, a++) {
+            b = &acc->nodes[i] + 1;
+            for (j = i + 1; j < acc->node_count; j++, b++) {
                 if (a->flags == b->flags && a->pos.x < b->pos.x) {
                     accessory_swap(a, b, sizeof(AccessoryNode));
                 }
             }
         }
 
-        for (i = 0, a = obj->nodes; i < 11; i++, a++) {
+        for (i = 0, a = acc->nodes; i < 11; i++, a++) {
             for (j = i + 1, b = a + 1; j < 11; j++, b++) {
                 if (a->pos.z > b->pos.z) {
                     accessory_swap(a, b, sizeof(AccessoryNode));
@@ -6603,15 +6603,15 @@ void accessory_init_don_mant(Accessory *obj) {
             }
         }
 
-        a = obj->nodes;
-        node_count = obj->node_count;
+        a = acc->nodes;
+        node_count = acc->node_count;
         for (i = 0; i < node_count; i++, a++) {
             if (a->flags != 0 && a[1].flags == 0) {
                 break;
             }
         }
         a++;
-        rows = (node_count - (a - obj->nodes)) / 11;
+        rows = (node_count - (a - acc->nodes)) / 11;
 
         for (row = 0; row < rows; row++, a += 11) {
             for (i = 0; i < 11; i++) {
@@ -6626,39 +6626,39 @@ void accessory_init_don_mant(Accessory *obj) {
             }
         }
 
-        obj->link_count = (obj->node_count / 11) * 10 + (obj->node_count / 11 - 1) * 11 + 20;
-        obj->links = alloc_zeroed_from_heap(__OSCurrHeap, obj->link_count * sizeof(AccessoryLink), "accessory.c", 9033);
+        acc->link_count = (acc->node_count / 11) * 10 + (acc->node_count / 11 - 1) * 11 + 20;
+        acc->links = alloc_zeroed_from_heap(__OSCurrHeap, acc->link_count * sizeof(AccessoryLink), "accessory.c", 9033);
 
         link_index = 0;
-        a = obj->nodes;
+        a = acc->nodes;
         for (i = 0; i < 10; i++, a++) {
-            obj->links[link_index].a = a;
-            obj->links[link_index].b = a + 12;
-            obj->links[link_index].length = accessory_calc_node_dist_sq(a, (a + 12));
+            acc->links[link_index].a = a;
+            acc->links[link_index].b = a + 12;
+            acc->links[link_index].length = accessory_calc_node_dist_sq(a, (a + 12));
             link_index++;
         }
-        a = obj->nodes;
+        a = acc->nodes;
         for (i = 0; i < 10; i++, a++) {
-            obj->links[link_index].a = a + 1;
-            obj->links[link_index].b = a + 11;
-            obj->links[link_index].length = accessory_calc_node_dist_sq((a + 1), (a + 11));
+            acc->links[link_index].a = a + 1;
+            acc->links[link_index].b = a + 11;
+            acc->links[link_index].length = accessory_calc_node_dist_sq((a + 1), (a + 11));
             link_index++;
         }
-        a = obj->nodes;
-        for (i = 0; i < obj->node_count - 1; i++, a++) {
+        a = acc->nodes;
+        for (i = 0; i < acc->node_count - 1; i++, a++) {
             if ((i + 1) % 11 != 0) {
-                obj->links[link_index].a = a;
-                obj->links[link_index].b = a + 1;
-                obj->links[link_index].length = accessory_calc_node_dist_sq(a, (a + 1));
+                acc->links[link_index].a = a;
+                acc->links[link_index].b = a + 1;
+                acc->links[link_index].length = accessory_calc_node_dist_sq(a, (a + 1));
                 link_index++;
             }
         }
 
-        a = obj->nodes;
-        for (i = 0; i < obj->node_count - 11; i++, a++) {
-            obj->links[link_index].a = a;
-            obj->links[link_index].b = a + 11;
-            obj->links[link_index].length = accessory_calc_node_dist_sq(a, (a + 11));
+        a = acc->nodes;
+        for (i = 0; i < acc->node_count - 11; i++, a++) {
+            acc->links[link_index].a = a;
+            acc->links[link_index].b = a + 11;
+            acc->links[link_index].length = accessory_calc_node_dist_sq(a, (a + 11));
             link_index++;
         }
     }
@@ -7076,7 +7076,7 @@ void accessory_update_sherlok_mant_u(Accessory *acc) {
 }
 #undef LINKFIX
 
-void accessory_init_sherlok_mant_o(Accessory *obj) {
+void accessory_init_sherlok_mant_o(Accessory *acc) {
     AccessoryNode *h;
     u32 j;
     AccessoryNode *other_group;
@@ -7088,15 +7088,15 @@ void accessory_init_sherlok_mant_o(Accessory *obj) {
     AccessoryNode *g;
     s32 num;
 
-    if (obj == NULL) {
+    if (acc == NULL) {
         return;
     }
-    num = accessory_get_column_num(obj->owner, 9);
-    accessory_init_nodes(obj);
+    num = accessory_get_column_num(acc->owner, 9);
+    accessory_init_nodes(acc);
 
     k = 0;
-    g = obj->nodes;
-    for (; k < obj->node_count; k++, g++) {
+    g = acc->nodes;
+    for (; k < acc->node_count; k++, g++) {
         if (g->flags & ACCESSORY_NODE_FIXED) {
             g->flags = 0;
             g->weight = -1.0f;
@@ -7106,21 +7106,21 @@ void accessory_init_sherlok_mant_o(Accessory *obj) {
         }
     }
 
-    g = obj->nodes;
-    for (k = 0; k < obj->node_count; k++, g++) {
+    g = acc->nodes;
+    for (k = 0; k < acc->node_count; k++, g++) {
         j = k + 1;
-        h = &obj->nodes[k] + 1;
-        for (; j < obj->node_count; j++, h++) {
+        h = &acc->nodes[k] + 1;
+        for (; j < acc->node_count; j++, h++) {
             if (g->flags == 0 && h->flags != 0) {
                 accessory_swap(g, h, sizeof(AccessoryNode));
             }
         }
     }
 
-    g = obj->nodes;
-    for (k = 0; k < obj->node_count; k++, g++) {
-        h = &obj->nodes[k] + 1;
-        for (j = k + 1; j < obj->node_count; j++, h++) {
+    g = acc->nodes;
+    for (k = 0; k < acc->node_count; k++, g++) {
+        h = &acc->nodes[k] + 1;
+        for (j = k + 1; j < acc->node_count; j++, h++) {
             if (g->flags == h->flags && g->pos.x < h->pos.x) {
                 accessory_swap(g, h, sizeof(AccessoryNode));
             }
@@ -7128,7 +7128,7 @@ void accessory_init_sherlok_mant_o(Accessory *obj) {
     }
 
     n = num;
-    g = obj->nodes;
+    g = acc->nodes;
     for (k = 0; k < num; k++, g++) {
         for (j = k + 1, h = g + 1; j < num; j++, h++) {
             if (g->pos.z > h->pos.z) {
@@ -7136,7 +7136,7 @@ void accessory_init_sherlok_mant_o(Accessory *obj) {
             }
         }
     }
-    g = obj->nodes + n;
+    g = acc->nodes + n;
     for (k = n; k < num * 2; k++, g++) {
         for (j = k + 1, h = g + 1; j < num * 2; j++, h++) {
             if (g->pos.z > h->pos.z) {
@@ -7145,15 +7145,15 @@ void accessory_init_sherlok_mant_o(Accessory *obj) {
         }
     }
 
-    start = obj->nodes;
-    for (i = 0; i < obj->node_count; i++) {
+    start = acc->nodes;
+    for (i = 0; i < acc->node_count; i++) {
         if (start->flags != 0 && start[1].flags == 0) {
             break;
         }
         start++;
     }
     start++;
-    rounds = (obj->node_count - (start - obj->nodes)) / n;
+    rounds = (acc->node_count - (start - acc->nodes)) / n;
 
     for (k = 0; k < rounds; k++) {
         for (i = 0; i < n; i++) {
@@ -7489,7 +7489,7 @@ void accessory_update_spade_mant(Accessory *acc) {
     }
 }
 
-void accessory_init_daigoroh_jacket(Accessory *obj) {
+void accessory_init_daigoroh_jacket(Accessory *acc) {
     AccessoryNode *sort_row;
     u32 jRow;
     AccessoryNode *aRow;
@@ -7508,11 +7508,11 @@ void accessory_init_daigoroh_jacket(Accessory *obj) {
     AccessoryNode *node;
     f32 row_weight;
 
-    if (obj != NULL) {
-        accessory_init_nodes(obj);
+    if (acc != NULL) {
+        accessory_init_nodes(acc);
 
-        node = obj->nodes;
-        for (i = 0; i < obj->node_count; i++, node++) {
+        node = acc->nodes;
+        for (i = 0; i < acc->node_count; i++, node++) {
             if (node->flags & ACCESSORY_NODE_FIXED) {
                 node->flags = 0;
                 node->weight = -1.0f;
@@ -7522,29 +7522,29 @@ void accessory_init_daigoroh_jacket(Accessory *obj) {
             }
         }
 
-        sort_row = obj->nodes;
-        for (i = 0; i < obj->node_count; i++, sort_row++) {
+        sort_row = acc->nodes;
+        for (i = 0; i < acc->node_count; i++, sort_row++) {
             j = i + 1;
-            other = obj->nodes + i + 1;
-            for (; j < obj->node_count; j++, other++) {
+            other = acc->nodes + i + 1;
+            for (; j < acc->node_count; j++, other++) {
                 if (sort_row->flags == 0 && other->flags != 0) {
                     accessory_swap(sort_row, other, sizeof(AccessoryNode));
                 }
             }
         }
 
-        sort_row = obj->nodes;
-        for (i = 0; i < obj->node_count; i++, sort_row++) {
-            later_node = obj->nodes + i + 1;
-            for (j = i + 1; j < obj->node_count; j++, later_node++) {
+        sort_row = acc->nodes;
+        for (i = 0; i < acc->node_count; i++, sort_row++) {
+            later_node = acc->nodes + i + 1;
+            for (j = i + 1; j < acc->node_count; j++, later_node++) {
                 if (sort_row->flags == later_node->flags && sort_row->pos.x < later_node->pos.x) {
                     accessory_swap(sort_row, later_node, sizeof(AccessoryNode));
                 }
             }
         }
 
-        sort_row = obj->nodes;
-        for (i = 0; i < obj->node_count / 9; i++, sort_row += 9) {
+        sort_row = acc->nodes;
+        for (i = 0; i < acc->node_count / 9; i++, sort_row += 9) {
             for (j = 0, sort_node = sort_row; j < 9; j++, sort_node++) {
                 for (other_idx = j + 1, sort_other = sort_node + 1; other_idx < 9; other_idx++, sort_other++) {
                     if (sort_node->pos.z < sort_other->pos.z) {
@@ -7554,7 +7554,7 @@ void accessory_init_daigoroh_jacket(Accessory *obj) {
             }
         }
 
-        for (sort_row = obj->nodes, i = 0; i < 9; i++, sort_row++) {
+        for (sort_row = acc->nodes, i = 0; i < 9; i++, sort_row++) {
             for (j = i + 1, bFirst = sort_row + 1; j < 9; j++, bFirst++) {
                 if (sort_row->pos.z > 0.0f && bFirst->pos.z > 0.0f && sort_row->pos.y > bFirst->pos.y) {
                     accessory_swap(sort_row, bFirst, sizeof(AccessoryNode));
@@ -7564,14 +7564,14 @@ void accessory_init_daigoroh_jacket(Accessory *obj) {
             }
         }
 
-        sort_row = obj->nodes;
-        for (i = 0; i < obj->node_count; i++, sort_row++) {
+        sort_row = acc->nodes;
+        for (i = 0; i < acc->node_count; i++, sort_row++) {
             if (sort_row->flags != 0 && sort_row[1].flags == 0) {
                 break;
             }
         }
         sort_row++;
-        rows = (obj->node_count - (sort_row - obj->nodes)) / 9;
+        rows = (acc->node_count - (sort_row - acc->nodes)) / 9;
 
         for (i = 0; i < rows; i++, sort_row += 9) {
             for (j = 0; j < 9; j += 3) {
@@ -7591,25 +7591,25 @@ void accessory_init_daigoroh_jacket(Accessory *obj) {
             }
         }
 
-        obj->link_count = (obj->node_count / 9) * 8 + (obj->node_count / 9 - 1) * 9;
-        obj->links = alloc_zeroed_from_heap(__OSCurrHeap, obj->link_count * sizeof(AccessoryLink), "accessory.c", 0x2904);
+        acc->link_count = (acc->node_count / 9) * 8 + (acc->node_count / 9 - 1) * 9;
+        acc->links = alloc_zeroed_from_heap(__OSCurrHeap, acc->link_count * sizeof(AccessoryLink), "accessory.c", 0x2904);
 
         n = 0;
-        sort_row = obj->nodes;
-        for (i = 0; i < obj->node_count - 1; i++, sort_row++) {
+        sort_row = acc->nodes;
+        for (i = 0; i < acc->node_count - 1; i++, sort_row++) {
             if ((i + 1) % 9 != 0) {
-                obj->links[n].a = sort_row;
-                obj->links[n].b = sort_row + 1;
-                obj->links[n].length = accessory_calc_node_dist_sq(sort_row, sort_row + 1);
+                acc->links[n].a = sort_row;
+                acc->links[n].b = sort_row + 1;
+                acc->links[n].length = accessory_calc_node_dist_sq(sort_row, sort_row + 1);
                 n++;
             }
         }
 
-        sort_row = obj->nodes;
-        for (i = 0; i < obj->node_count - 9; i++, sort_row++) {
-            obj->links[n].a = sort_row;
-            obj->links[n].b = sort_row + 9;
-            obj->links[n].length = accessory_calc_node_dist_sq(sort_row, sort_row + 9);
+        sort_row = acc->nodes;
+        for (i = 0; i < acc->node_count - 9; i++, sort_row++) {
+            acc->links[n].a = sort_row;
+            acc->links[n].b = sort_row + 9;
+            acc->links[n].length = accessory_calc_node_dist_sq(sort_row, sort_row + 9);
             n++;
         }
     }
@@ -7658,7 +7658,7 @@ void accessory_update_daigoroh_jacket(Accessory *acc) {
     }
 }
 
-void accessory_init_lily_jacket(Accessory *obj) {
+void accessory_init_lily_jacket(Accessory *acc) {
     u32 div;
     u32 j;
     AccessoryNode *other;
@@ -7673,10 +7673,10 @@ void accessory_init_lily_jacket(Accessory *obj) {
     AccessoryNode *next_in_row;
     f32 num;
 
-    if (obj != NULL) {
-        accessory_init_nodes(obj);
+    if (acc != NULL) {
+        accessory_init_nodes(acc);
 
-        for (i = 0, node = obj->nodes; i < obj->node_count; i++, node++) {
+        for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
             if (node->flags & ACCESSORY_NODE_FIXED) {
                 node->flags = 0;
                 node->weight = -1.0f;
@@ -7686,23 +7686,23 @@ void accessory_init_lily_jacket(Accessory *obj) {
             }
         }
 
-        for (i = 0, node = obj->nodes; i < obj->node_count; i++, node++) {
-            for (j = i + 1, other = obj->nodes + i + 1; j < obj->node_count; j++, other++) {
+        for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
+            for (j = i + 1, other = acc->nodes + i + 1; j < acc->node_count; j++, other++) {
                 if (node->flags == 0 && other->flags != 0) {
                     accessory_swap(node, other, sizeof(AccessoryNode));
                 }
             }
         }
 
-        for (i = 0, node = obj->nodes; i < obj->node_count; i++, node++) {
-            for (j = i + 1, other = obj->nodes + i + 1; j < obj->node_count; j++, other++) {
+        for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
+            for (j = i + 1, other = acc->nodes + i + 1; j < acc->node_count; j++, other++) {
                 if (node->flags == other->flags && node->pos.x < other->pos.x) {
                     accessory_swap(node, other, sizeof(AccessoryNode));
                 }
             }
         }
 
-        for (i = 0, node = obj->nodes; i < obj->node_count / 13; i++, node += 13) {
+        for (i = 0, node = acc->nodes; i < acc->node_count / 13; i++, node += 13) {
             for (j = 0, other = node; j < 13; j++, other++) {
                 for (k = j + 1, next_in_row = other + 1; k < 13; k++, next_in_row++) {
                     if (other->pos.z < next_in_row->pos.z) {
@@ -7713,7 +7713,7 @@ void accessory_init_lily_jacket(Accessory *obj) {
         }
 
         /* first row: positive-z entries by descending y, the rest by ascending y */
-        for (i = 0, node = obj->nodes; i < 13; i++, node++) {
+        for (i = 0, node = acc->nodes; i < 13; i++, node++) {
             for (j = i + 1, other = node + 1; j < 13; j++, other++) {
                 if (node->pos.z > 0.0f && other->pos.z > 0.0f && node->pos.y > other->pos.y) {
                     accessory_swap(node, other, sizeof(AccessoryNode));
@@ -7723,8 +7723,8 @@ void accessory_init_lily_jacket(Accessory *obj) {
             }
         }
 
-        base = obj->nodes;
-        count = obj->node_count;
+        base = acc->nodes;
+        count = acc->node_count;
         node = base;
         for (i = 0; i < count; i++) {
             if (node->flags != 0 && node[1].flags == 0) {
@@ -7751,26 +7751,26 @@ void accessory_init_lily_jacket(Accessory *obj) {
             }
         }
 
-        row_total = obj->node_count / 13;
-        obj->link_count = row_total * 12 + (row_total - 1) * 13;
-        obj->links = alloc_zeroed_from_heap(__OSCurrHeap, obj->link_count * sizeof(AccessoryLink), "accessory.c", 0x29F7);
+        row_total = acc->node_count / 13;
+        acc->link_count = row_total * 12 + (row_total - 1) * 13;
+        acc->links = alloc_zeroed_from_heap(__OSCurrHeap, acc->link_count * sizeof(AccessoryLink), "accessory.c", 0x29F7);
 
         n = 0;
-        node = obj->nodes;
-        for (i = 0; i < obj->node_count - 1; i++, node++) {
+        node = acc->nodes;
+        for (i = 0; i < acc->node_count - 1; i++, node++) {
             if ((i + 1) % 13 != 0) {
-                obj->links[n].a = node;
-                obj->links[n].b = node + 1;
-                obj->links[n].length = accessory_calc_node_dist_sq(node, (node + 1));
+                acc->links[n].a = node;
+                acc->links[n].b = node + 1;
+                acc->links[n].length = accessory_calc_node_dist_sq(node, (node + 1));
                 n++;
             }
         }
 
-        node = obj->nodes;
-        for (i = 0; i < obj->node_count - 13; n++, i++, node++) {
-            obj->links[n].a = node;
-            obj->links[n].b = node + 13;
-            obj->links[n].length = accessory_calc_node_dist_sq(node, (node + 13));
+        node = acc->nodes;
+        for (i = 0; i < acc->node_count - 13; n++, i++, node++) {
+            acc->links[n].a = node;
+            acc->links[n].b = node + 13;
+            acc->links[n].length = accessory_calc_node_dist_sq(node, (node + 13));
         }
     }
 }
@@ -7818,58 +7818,58 @@ void accessory_update_lily_jacket(Accessory *acc) {
     }
 }
 
-void accessory_init_lily_eri(Accessory *data) {
+void accessory_init_lily_eri(Accessory *acc) {
     u32 i;
-    AccessoryNode *entry;
+    AccessoryNode *node;
     f32 min_value;
     f32 max_value;
     f32 range;
     f32 value_off;
     f32 value_on;
 
-    if (data != 0) {
-        accessory_init_nodes(data);
+    if (acc != 0) {
+        accessory_init_nodes(acc);
 
         i = 0;
-        entry = data->nodes;
+        node = acc->nodes;
         value_on = -1.0f;
         value_off = 0.0f;
-        while (i < data->node_count) {
-            if ((entry->flags & 1) != 0) {
-                entry->weight = value_on;
-                entry->flags = 0;
+        while (i < acc->node_count) {
+            if ((node->flags & 1) != 0) {
+                node->weight = value_on;
+                node->flags = 0;
             } else {
-                entry->weight = value_off;
-                entry->flags = 1;
+                node->weight = value_off;
+                node->flags = 1;
             }
             i++;
-            entry++;
+            node++;
         }
 
-        entry = data->nodes;
+        node = acc->nodes;
         min_value = 100000.0f;
         max_value = -100000.0f;
         i = 0;
-        while (i < data->node_count) {
-            if (entry->pos.x < min_value) {
-                min_value = entry->pos.x;
+        while (i < acc->node_count) {
+            if (node->pos.x < min_value) {
+                min_value = node->pos.x;
             }
-            if (entry->pos.x > max_value) {
-                max_value = entry->pos.x;
+            if (node->pos.x > max_value) {
+                max_value = node->pos.x;
             }
             i++;
-            entry++;
+            node++;
         }
 
         range = max_value - min_value;
         value_on = -1.0f;
-        entry = data->nodes;
+        node = acc->nodes;
         i = 0;
-        while (i < data->node_count) {
-            entry->weight = value_on +
-                (entry->pos.x - min_value) / range;
+        while (i < acc->node_count) {
+            node->weight = value_on +
+                (node->pos.x - min_value) / range;
             i++;
-            entry++;
+            node++;
         }
     }
 }
@@ -7945,7 +7945,7 @@ void accessory_update_lily_eri(Accessory *acc) {
     }
 }
 
-void accessory_init_digiboy_momo(Accessory *obj) {
+void accessory_init_digiboy_momo(Accessory *acc) {
     u32 column;
     u32 node_idx;
     AccessoryNode *all_node;
@@ -7971,14 +7971,14 @@ void accessory_init_digiboy_momo(Accessory *obj) {
     AccessoryNode *ring;
     AccessoryNode *node_b;
 
-    if (obj == NULL) {
+    if (acc == NULL) {
         return;
     }
-    accessory_init_nodes(obj);
+    accessory_init_nodes(acc);
 
     node_idx = 0;
-    all_node = obj->nodes;
-    for (; node_idx < obj->node_count; node_idx++, all_node++) {
+    all_node = acc->nodes;
+    for (; node_idx < acc->node_count; node_idx++, all_node++) {
         if (all_node->flags & ACCESSORY_NODE_FIXED) {
             all_node->weight = -1.0f;
             all_node->flags = 0;
@@ -7989,10 +7989,10 @@ void accessory_init_digiboy_momo(Accessory *obj) {
     }
 
     /* sort by height */
-    all_node = obj->nodes;
-    for (node_idx = 0; node_idx < obj->node_count; node_idx++, all_node++) {
-        node_b = &obj->nodes[node_idx] + 1;
-        for (other_index = node_idx + 1; other_index < obj->node_count; other_index++, node_b++) {
+    all_node = acc->nodes;
+    for (node_idx = 0; node_idx < acc->node_count; node_idx++, all_node++) {
+        node_b = &acc->nodes[node_idx] + 1;
+        for (other_index = node_idx + 1; other_index < acc->node_count; other_index++, node_b++) {
             if (all_node->pos.x > node_b->pos.x) {
                 accessory_swap(all_node, node_b, sizeof(AccessoryNode));
             }
@@ -8000,21 +8000,21 @@ void accessory_init_digiboy_momo(Accessory *obj) {
     }
 
     /* move the first raised pinned node to the end */
-    nodes = obj->nodes;
+    nodes = acc->nodes;
     scan_node = nodes;
-    for (index = 0; index < obj->node_count; index++, scan_node++) {
+    for (index = 0; index < acc->node_count; index++, scan_node++) {
         if (scan_node->pos.x > 0.05f && (scan_node->flags & ACCESSORY_NODE_FIXED)) {
             node_b = scan_node;
             break;
         }
     }
-    for (node_idx = node_b - nodes; node_idx < obj->node_count - 1; node_idx++, node_b++) {
+    for (node_idx = node_b - nodes; node_idx < acc->node_count - 1; node_idx++, node_b++) {
         accessory_swap(node_b, (node_b + 1), sizeof(AccessoryNode));
     }
 
     /* order each ring of eight */
-    ring = obj->nodes;
-    for (ring_index = 0; ring_index < obj->node_count / 8; ring_index++, ring += 8) {
+    ring = acc->nodes;
+    for (ring_index = 0; ring_index < acc->node_count / 8; ring_index++, ring += 8) {
         for (index = 0, node_b = ring; index < 8; index++, node_b++) {
             other_in_ring = index + 1;
             node_c = node_b + 1;
@@ -8044,35 +8044,35 @@ void accessory_init_digiboy_momo(Accessory *obj) {
         src = sorted;
         for (sorted_index = 0; sorted_index < 8; sorted_index++, dst++, src++) {
             *dst = *src;
-            dst->weight = t / (obj->node_count / 8 - 1);
+            dst->weight = t / (acc->node_count / 8 - 1);
         }
     }
 
-    obj->link_count = 0x40;
-    obj->links = alloc_zeroed_from_heap(__OSCurrHeap, obj->link_count * sizeof(AccessoryLink), "accessory.c", 0x2DF1);
+    acc->link_count = 0x40;
+    acc->links = alloc_zeroed_from_heap(__OSCurrHeap, acc->link_count * sizeof(AccessoryLink), "accessory.c", 0x2DF1);
 
     link_index = 0;
-    ring_base = obj->nodes;
-    for (ring_index = 0; ring_index < obj->node_count / 8 - 1; ring_index++, ring_base += 8) {
+    ring_base = acc->nodes;
+    for (ring_index = 0; ring_index < acc->node_count / 8 - 1; ring_index++, ring_base += 8) {
         ring_node = ring_base;
         for (other_index = 0; other_index < 7; other_index++, ring_node++) {
-            obj->links[link_index].a = ring_node;
-            obj->links[link_index].b = ring_node + 1;
-            obj->links[link_index].length = accessory_calc_node_dist_sq(ring_node, (ring_node + 1));
+            acc->links[link_index].a = ring_node;
+            acc->links[link_index].b = ring_node + 1;
+            acc->links[link_index].length = accessory_calc_node_dist_sq(ring_node, (ring_node + 1));
             link_index++;
         }
-        obj->links[link_index].a = &ring_base[7];
-        obj->links[link_index].b = ring_base;
-        obj->links[link_index].length = accessory_calc_node_dist_sq(&ring_base[7], ring_base);
+        acc->links[link_index].a = &ring_base[7];
+        acc->links[link_index].b = ring_base;
+        acc->links[link_index].length = accessory_calc_node_dist_sq(&ring_base[7], ring_base);
         link_index++;
     }
-    ring_base = obj->nodes;
-    for (ring_index = 0; ring_index < obj->node_count / 8 - 1; ring_index++, ring_base += 8) {
+    ring_base = acc->nodes;
+    for (ring_index = 0; ring_index < acc->node_count / 8 - 1; ring_index++, ring_base += 8) {
         scan_node = ring_base;
         for (column = 0; column < 8; column++, scan_node++) {
-            obj->links[link_index].a = scan_node;
-            obj->links[link_index].b = scan_node + 8;
-            obj->links[link_index].length = accessory_calc_node_dist_sq(scan_node, (scan_node + 8));
+            acc->links[link_index].a = scan_node;
+            acc->links[link_index].b = scan_node + 8;
+            acc->links[link_index].length = accessory_calc_node_dist_sq(scan_node, (scan_node + 8));
             link_index++;
         }
     }
@@ -8159,31 +8159,31 @@ void accessory_update_digiboy_momo(Accessory *acc) {
     }
 }
 
-void accessory_init_jacket(Accessory *obj) {
+void accessory_init_jacket(Accessory *acc) {
     AccessoryNode *height_other;
     u32 k;
     u32 edge;
     u32 i;
     u32 j;
     u32 width;
-    AccessoryNode *p;
+    AccessoryNode *node;
     u32 n;
     AccessoryNode *other;
     AccessoryNode *row;
 
-    if (obj == NULL) {
+    if (acc == NULL) {
         return;
     }
-    if (obj->owner->character == CHARA_ROGER) {
+    if (acc->owner->character == CHARA_ROGER) {
         width = 13;
-    } else if (obj->owner->character == CHARA_GOROH) {
+    } else if (acc->owner->character == CHARA_GOROH) {
         width = 15;
-    } else if (obj->owner->character == CHARA_NEELSEN) {
+    } else if (acc->owner->character == CHARA_NEELSEN) {
         width = 11;
     }
-    accessory_init_nodes(obj);
+    accessory_init_nodes(acc);
 
-    for (i = 0, row = obj->nodes; i < obj->node_count; i++, row++) {
+    for (i = 0, row = acc->nodes; i < acc->node_count; i++, row++) {
         if (row->flags & ACCESSORY_NODE_FIXED) {
             row->flags = 0;
             row->weight = -1.0f;
@@ -8193,33 +8193,33 @@ void accessory_init_jacket(Accessory *obj) {
         }
     }
 
-    for (i = 0, row = obj->nodes; i < obj->node_count; i++, row++) {
-        for (j = i + 1, other = &obj->nodes[i] + 1; j < obj->node_count; j++, other++) {
+    for (i = 0, row = acc->nodes; i < acc->node_count; i++, row++) {
+        for (j = i + 1, other = &acc->nodes[i] + 1; j < acc->node_count; j++, other++) {
             if (row->flags == 0 && other->flags != 0) {
                 accessory_swap(row, other, sizeof(AccessoryNode));
             }
         }
     }
 
-    for (i = 0, row = obj->nodes; i < obj->node_count; i++, row++) {
-        for (j = i + 1, other = &obj->nodes[i] + 1; j < obj->node_count; j++, other++) {
+    for (i = 0, row = acc->nodes; i < acc->node_count; i++, row++) {
+        for (j = i + 1, other = &acc->nodes[i] + 1; j < acc->node_count; j++, other++) {
             if (row->flags == other->flags && row->pos.x < other->pos.x) {
                 accessory_swap(row, other, sizeof(AccessoryNode));
             }
         }
     }
 
-    for (i = 0, row = obj->nodes; i < obj->node_count / width; i++, row += width) {
+    for (i = 0, row = acc->nodes; i < acc->node_count / width; i++, row += width) {
         for (j = 0, other = row; j < width; j++, other++) {
-            for (k = j + 1, p = other + 1; k < width; k++, p++) {
-                if (other->pos.z < p->pos.z) {
-                    accessory_swap(other, p, sizeof(AccessoryNode));
+            for (k = j + 1, node = other + 1; k < width; k++, node++) {
+                if (other->pos.z < node->pos.z) {
+                    accessory_swap(other, node, sizeof(AccessoryNode));
                 }
             }
         }
     }
 
-    for (i = 0, row = obj->nodes; i < width; i++, row++) {
+    for (i = 0, row = acc->nodes; i < width; i++, row++) {
         for (j = i + 1, other = row + 1; j < width; j++, other++) {
             if (row->pos.z > 0.0f && other->pos.z > 0.0f && row->pos.y > other->pos.y) {
                 accessory_swap(row, other, sizeof(AccessoryNode));
@@ -8229,18 +8229,18 @@ void accessory_init_jacket(Accessory *obj) {
         }
     }
 
-    for (i = 0, p = obj->nodes; i < obj->node_count; i++, p++) {
-        if (p->flags != 0 && p[1].flags == 0) {
+    for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
+        if (node->flags != 0 && node[1].flags == 0) {
             break;
         }
     }
-    p++;
-    n = (obj->node_count - (p - obj->nodes)) / width;
-    for (i = 0; i < n; i++, p += width) {
+    node++;
+    n = (acc->node_count - (node - acc->nodes)) / width;
+    for (i = 0; i < n; i++, node += width) {
         for (k = 0; k < width; k++) {
-            p[k].weight = -(f32)(i + 1) / (n + 1);
+            node[k].weight = -(f32)(i + 1) / (n + 1);
         }
-        for (j = 0, other = p; j < width; j++, other++) {
+        for (j = 0, other = node; j < width; j++, other++) {
             for (k = j + 1, height_other = other + 1; k < width; k++, height_other++) {
                 if (other->pos.z > 0.0f && height_other->pos.z > 0.0f && other->pos.y > height_other->pos.y) {
                     accessory_swap(other, height_other, sizeof(AccessoryNode));
@@ -8251,23 +8251,23 @@ void accessory_init_jacket(Accessory *obj) {
         }
     }
 
-    k = obj->node_count / width;
-    obj->link_count = k * (width - 1) + (k - 1) * width;
-    obj->links = alloc_zeroed_from_heap(__OSCurrHeap, obj->link_count * sizeof(AccessoryLink), "accessory.c", 0x2F44);
+    k = acc->node_count / width;
+    acc->link_count = k * (width - 1) + (k - 1) * width;
+    acc->links = alloc_zeroed_from_heap(__OSCurrHeap, acc->link_count * sizeof(AccessoryLink), "accessory.c", 0x2F44);
 
     edge = 0;
-    for (i = 0, row = obj->nodes; i < obj->node_count - 1; i++, row++) {
+    for (i = 0, row = acc->nodes; i < acc->node_count - 1; i++, row++) {
         if ((i + 1) % width != 0) {
-            obj->links[edge].a = row;
-            obj->links[edge].b = row + 1;
-            obj->links[edge].length = accessory_calc_node_dist_sq(row, (row + 1));
+            acc->links[edge].a = row;
+            acc->links[edge].b = row + 1;
+            acc->links[edge].length = accessory_calc_node_dist_sq(row, (row + 1));
             edge++;
         }
     }
-    for (i = 0, other = obj->nodes; i < obj->node_count - width; i++, other++) {
-        obj->links[edge].a = other;
-        obj->links[edge].b = other + width;
-        obj->links[edge].length = accessory_calc_node_dist_sq(other, (other + width));
+    for (i = 0, other = acc->nodes; i < acc->node_count - width; i++, other++) {
+        acc->links[edge].a = other;
+        acc->links[edge].b = other + width;
+        acc->links[edge].length = accessory_calc_node_dist_sq(other, (other + width));
         edge++;
     }
 }
@@ -8330,26 +8330,26 @@ void accessory_update_jacket(Accessory *acc) {
     }
 }
 
-void accessory_init_kataate(Accessory *obj) {
+void accessory_init_kataate(Accessory *acc) {
     f32 value;
     u32 i;
-    AccessoryNode *entry;
+    AccessoryNode *node;
 
-    if (obj != 0) {
-        accessory_init_nodes(obj);
-        entry = obj->nodes;
+    if (acc != 0) {
+        accessory_init_nodes(acc);
+        node = acc->nodes;
         value = 0.0f;
         i = 0;
-        while (i < obj->node_count) {
-            if ((entry->flags & 1) != 0) {
-                entry->flags = 0;
-                entry->weight = value;
+        while (i < acc->node_count) {
+            if ((node->flags & 1) != 0) {
+                node->flags = 0;
+                node->weight = value;
             } else {
-                entry->flags = 1;
-                entry->weight = value;
+                node->flags = 1;
+                node->weight = value;
             }
             i++;
-            entry++;
+            node++;
         }
     }
 }
@@ -8673,18 +8673,18 @@ u8 ax_get_car_number(u8 value) {
     return i;
 }
 
-void ax_get_dummy_course_record(u8 unused, AxCourseRecord *data) {
-    data->minutes = 1;
-    data->seconds = 2;
-    data->milliseconds = 3;
-    data->car = 0;
-    data->balance = game_frame_count % 255;
-    data->stock_car = 1;
-    data->max_speed_car = 2;
-    data->max_speed = 1234;
-    data->best_lap_minutes = 5;
-    data->best_lap_seconds = 6;
-    data->best_lap_milliseconds = 7;
-    data->best_lap_car = 4;
-    data->run_count = 982;
+void ax_get_dummy_course_record(u8 unused, AxCourseRecord *record) {
+    record->minutes = 1;
+    record->seconds = 2;
+    record->milliseconds = 3;
+    record->car = 0;
+    record->balance = game_frame_count % 255;
+    record->stock_car = 1;
+    record->max_speed_car = 2;
+    record->max_speed = 1234;
+    record->best_lap_minutes = 5;
+    record->best_lap_seconds = 6;
+    record->best_lap_milliseconds = 7;
+    record->best_lap_car = 4;
+    record->run_count = 982;
 }

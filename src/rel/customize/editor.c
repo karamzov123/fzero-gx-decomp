@@ -283,7 +283,7 @@ void customize_editor_draw_window(s16 time) {
     u8 off_y;
     u8 pulse;
     GXColor color;
-    FontDrawPacket p;
+    FontDrawPacket packet;
     EmblemEditor *editor;
     s32 size;
 
@@ -309,132 +309,132 @@ void customize_editor_draw_window(s16 time) {
         y = 64 - half_h;
     }
 
-    p = sprite_default_packet;
-    p.image = BMP_EMB_W;
-    p.x = 192.0f;
-    p.y = 105.0f;
-    p.z = 90.0f;
-    p.scale_x = 32.0f;
-    p.scale_y = 32.0f;
-    p.flags = SPRITE_CALLBACK | SPRITE_CENTER;
-    p.alpha = 0.0f;
-    p.vertex_callback = customize_editor_draw_checkerboard;
-    SprToBuf(&p);
+    packet = sprite_default_packet;
+    packet.image = BMP_EMB_W;
+    packet.x = 192.0f;
+    packet.y = 105.0f;
+    packet.z = 90.0f;
+    packet.scale_x = 32.0f;
+    packet.scale_y = 32.0f;
+    packet.flags = SPRITE_CALLBACK | SPRITE_CENTER;
+    packet.alpha = 0.0f;
+    packet.vertex_callback = customize_editor_draw_checkerboard;
+    SprToBuf(&packet);
 
-    p = sprite_default_packet;
-    p.image = BMP_EMB_WAKU04;
-    p.x = 184.0f;
-    p.y = 86.0f;
-    p.z = 100.0f;
-    p.flags = SPRITE_TOP_LEFT;
-    SprToBuf(&p);
-    p.x = bitmap_get_image_width(p.image) + 184;
-    p.flags |= SPRITE_FLIP_X;
-    SprToBuf(&p);
+    packet = sprite_default_packet;
+    packet.image = BMP_EMB_WAKU04;
+    packet.x = 184.0f;
+    packet.y = 86.0f;
+    packet.z = 100.0f;
+    packet.flags = SPRITE_TOP_LEFT;
+    SprToBuf(&packet);
+    packet.x = bitmap_get_image_width(packet.image) + 184;
+    packet.flags |= SPRITE_FLIP_X;
+    SprToBuf(&packet);
     if (editor->flags & EMBLEM_MAKER_GRID) {
         customize_editor_draw_grid(192, 105);
     }
 
-    p = sprite_default_packet;
-    p.image = BMP_EMB_SELECTOR_L;
-    p.x = 175.0f;
-    p.y = 88.0f;
-    p.z = 90.0f;
-    p.alpha = 0.5f + customize_editor_window.fade / 10.0f;
-    p.flags = SPRITE_TOP_LEFT;
-    SprToBuf(&p);
-    p.x = 420.0f;
-    p.y = 88.0f;
-    p.z = 90.0f;
-    p.flags = SPRITE_FLIP_X | SPRITE_TOP_LEFT;
-    SprToBuf(&p);
-    p.x = 175.0f;
-    p.y = 334.0f;
-    p.z = 90.0f;
-    p.flags = SPRITE_FLIP_Y | SPRITE_TOP_LEFT;
-    SprToBuf(&p);
-    p.x = 420.0f;
-    p.y = 334.0f;
-    p.z = 90.0f;
-    p.flags |= SPRITE_FLIP_X;
-    SprToBuf(&p);
+    packet = sprite_default_packet;
+    packet.image = BMP_EMB_SELECTOR_L;
+    packet.x = 175.0f;
+    packet.y = 88.0f;
+    packet.z = 90.0f;
+    packet.alpha = 0.5f + customize_editor_window.fade / 10.0f;
+    packet.flags = SPRITE_TOP_LEFT;
+    SprToBuf(&packet);
+    packet.x = 420.0f;
+    packet.y = 88.0f;
+    packet.z = 90.0f;
+    packet.flags = SPRITE_FLIP_X | SPRITE_TOP_LEFT;
+    SprToBuf(&packet);
+    packet.x = 175.0f;
+    packet.y = 334.0f;
+    packet.z = 90.0f;
+    packet.flags = SPRITE_FLIP_Y | SPRITE_TOP_LEFT;
+    SprToBuf(&packet);
+    packet.x = 420.0f;
+    packet.y = 334.0f;
+    packet.z = 90.0f;
+    packet.flags |= SPRITE_FLIP_X;
+    SprToBuf(&packet);
 
-    p = sprite_default_packet;
-    p.image = BMP_EMB_CURSOR;
-    p.x = 202 + (half_w + (editor->x - x)) * customize_editor_window.zoom * 4 + customize_editor_window.zoom * 2;
-    p.y = 94 + (half_h + (editor->y - y)) * customize_editor_window.zoom * 4 + customize_editor_window.zoom * 2;
-    p.z = 29.0f;
-    p.flags = SPRITE_CENTER;
-    SprToBuf(&p);
+    packet = sprite_default_packet;
+    packet.image = BMP_EMB_CURSOR;
+    packet.x = 202 + (half_w + (editor->x - x)) * customize_editor_window.zoom * 4 + customize_editor_window.zoom * 2;
+    packet.y = 94 + (half_h + (editor->y - y)) * customize_editor_window.zoom * 4 + customize_editor_window.zoom * 2;
+    packet.z = 29.0f;
+    packet.flags = SPRITE_CENTER;
+    SprToBuf(&packet);
     GXInvalidateTexAll();
 
-    p = sprite_default_packet;
-    p.x = 320.0f;
-    p.y = 232.0f;
-    p.z = 50.0f;
-    p.scale_x = p.scale_y = 4.0f * customize_editor_window.zoom;
-    p.flags = SPRITE_CALLBACK | SPRITE_CENTER;
-    p.vertex_callback = sprite_load_pixels_callback;
+    packet = sprite_default_packet;
+    packet.x = 320.0f;
+    packet.y = 232.0f;
+    packet.z = 50.0f;
+    packet.scale_x = packet.scale_y = 4.0f * customize_editor_window.zoom;
+    packet.flags = SPRITE_CALLBACK | SPRITE_CENTER;
+    packet.vertex_callback = sprite_load_pixels_callback;
     if (customize_editor_window.zoom > 1) {
-        sprite_set_rect(&p, x - half_w, y - half_h, half_w * 2, half_h * 2, 64, 64);
+        sprite_set_rect(&packet, x - half_w, y - half_h, half_w * 2, half_h * 2, 64, 64);
     }
-    sprite_add_pixels(&p, 5, 64, 64, editor->canvas);
+    sprite_add_pixels(&packet, 5, 64, 64, editor->canvas);
 
-    p = sprite_default_packet;
-    p.x = 480.0f;
-    p.y = 92.0f;
-    p.z = 50.0f;
-    p.scale_x = 1.0f;
-    p.scale_y = 480.0f / 448.0f;
-    p.flags = SPRITE_TOP_LEFT;
-    sprite_add_pixels(&p, 5, 64, 64, editor->canvas);
+    packet = sprite_default_packet;
+    packet.x = 480.0f;
+    packet.y = 92.0f;
+    packet.z = 50.0f;
+    packet.scale_x = 1.0f;
+    packet.scale_y = 480.0f / 448.0f;
+    packet.flags = SPRITE_TOP_LEFT;
+    sprite_add_pixels(&packet, 5, 64, 64, editor->canvas);
 
     color = color_picker_get_color();
     off_x = customize_editor_window.preview_offset_x * customize_editor_window.zoom;
     off_y = customize_editor_window.preview_offset_y * customize_editor_window.zoom;
     pulse = 64.0f * (1.0f + mathutil_sin(65535.0f * (game_frame_count % 120) / 119.0f));
 
-    p = sprite_default_packet;
-    p.x = 320.0f;
-    p.y = 232.0f;
-    p.z = 30.0f;
-    p.scale_x = p.scale_y = 4.0f * customize_editor_window.zoom;
-    p.flags = SPRITE_CENTER;
-    p.vertex_callback = sprite_load_pixels_callback;
+    packet = sprite_default_packet;
+    packet.x = 320.0f;
+    packet.y = 232.0f;
+    packet.z = 30.0f;
+    packet.scale_x = packet.scale_y = 4.0f * customize_editor_window.zoom;
+    packet.flags = SPRITE_CENTER;
+    packet.vertex_callback = sprite_load_pixels_callback;
     if (!BIT_TEST_MSB(customize_editor_window.flags, 2 /* EDITOR_WINDOW_CLOSED */)) {
         if (color.r >= 8 || color.g >= 8 || color.b >= 8) {
-            p.color.r = p.color.g = p.color.b = 255 - pulse;
+            packet.color.r = packet.color.g = packet.color.b = 255 - pulse;
         }
         if (color.r < 248 || color.g < 248 || color.b < 248) {
-            p.color_add.r = p.color_add.g = p.color_add.b = pulse;
+            packet.color_add.r = packet.color_add.g = packet.color_add.b = pulse;
         }
     } else {
-        p.color.r = p.color.g = p.color.b = 255;
-        p.color_add.r = p.color_add.g = p.color_add.b = 0;
+        packet.color.r = packet.color.g = packet.color.b = 255;
+        packet.color_add.r = packet.color_add.g = packet.color_add.b = 0;
     }
     if (customize_editor_window.zoom > 1) {
-        sprite_set_rect(&p, off_x + (x - half_w), off_y + (y - half_h), half_w * 2, half_h * 2, 64, 64);
+        sprite_set_rect(&packet, off_x + (x - half_w), off_y + (y - half_h), half_w * 2, half_h * 2, 64, 64);
     }
-    sprite_add_pixels(&p, 5, 64, 64, customize_editor_window.preview[(customize_editor_window.page + 1) % 2]);
+    sprite_add_pixels(&packet, 5, 64, 64, customize_editor_window.preview[(customize_editor_window.page + 1) % 2]);
 
-    p = sprite_default_packet;
-    p.x = 480.0f;
-    p.y = 92.0f;
-    p.z = 30.0f;
-    p.scale_x = 1.0f;
-    p.scale_y = 480.0f / 448.0f;
-    p.flags = SPRITE_TOP_LEFT;
+    packet = sprite_default_packet;
+    packet.x = 480.0f;
+    packet.y = 92.0f;
+    packet.z = 30.0f;
+    packet.scale_x = 1.0f;
+    packet.scale_y = 480.0f / 448.0f;
+    packet.flags = SPRITE_TOP_LEFT;
     if (!BIT_TEST_MSB(customize_editor_window.flags, 2 /* EDITOR_WINDOW_CLOSED */)) {
-        p.color.r = p.color.g = p.color.b = 255 - pulse * 2;
-        p.color_add.r = p.color_add.g = p.color_add.b = pulse * 2;
+        packet.color.r = packet.color.g = packet.color.b = 255 - pulse * 2;
+        packet.color_add.r = packet.color_add.g = packet.color_add.b = pulse * 2;
     } else {
-        p.color.r = p.color.g = p.color.b = 255;
-        p.color_add.r = p.color_add.g = p.color.b = 0; /* retail clears color.b here, not color_add.b */
+        packet.color.r = packet.color.g = packet.color.b = 255;
+        packet.color_add.r = packet.color_add.g = packet.color.b = 0; /* retail clears color.b here, not color_add.b */
     }
 #if VERSION == VERSION_JPN
-    sprite_add_pixels(&p, 5, 64, 64, customize_editor_window.preview[customize_editor_window.page]);
+    sprite_add_pixels(&packet, 5, 64, 64, customize_editor_window.preview[customize_editor_window.page]);
 #else
-    sprite_add_pixels(&p, 5, 64, 64, customize_editor_window.preview[(customize_editor_window.page + 1) % 2]);
+    sprite_add_pixels(&packet, 5, 64, 64, customize_editor_window.preview[(customize_editor_window.page + 1) % 2]);
 #endif
     customize_editor_window.page = (customize_editor_window.page + 1) % 2;
 }
@@ -547,32 +547,32 @@ void customize_editor_move_cursor(void) {
 /* draws the pixel grid over the canvas */
 void customize_editor_draw_grid(s16 x, s16 y) {
     u16 width;
-    FontDrawPacket p;
+    FontDrawPacket packet;
     u8 count;
     u8 i;
 
     width = 0x40 / customize_editor_window.zoom;
     count = 0x100 / width - 1;
-    p = sprite_default_packet;
-    p.image = BMP_COM_WAKU;
-    p.flags = SPRITE_TOP_LEFT;
-    p.z = 28.0f;
-    p.color_add = (GXColor){0xFF, 0xFF, 0xFF, 0xFF};
+    packet = sprite_default_packet;
+    packet.image = BMP_COM_WAKU;
+    packet.flags = SPRITE_TOP_LEFT;
+    packet.z = 28.0f;
+    packet.color_add = (GXColor){0xFF, 0xFF, 0xFF, 0xFF};
     for (i = 0; i < count; i++) {
-        p.x = (i + 1) * width + 191;
-        p.y = 105.0f;
-        p.scale_x = 0.06f;
-        p.scale_y = 10.68f;
-        SprToBuf(&p);
-        p.x = 192.0f;
-        p.y = (i + 1) * width + 104;
-        p.scale_x = 10.68f;
+        packet.x = (i + 1) * width + 191;
+        packet.y = 105.0f;
+        packet.scale_x = 0.06f;
+        packet.scale_y = 10.68f;
+        SprToBuf(&packet);
+        packet.x = 192.0f;
+        packet.y = (i + 1) * width + 104;
+        packet.scale_x = 10.68f;
         if (i >= count / 2 && i < count / 2 + 5) {
-            p.scale_y = 0.04f;
+            packet.scale_y = 0.04f;
         } else {
-            p.scale_y = 0.06f;
+            packet.scale_y = 0.06f;
         }
-        SprToBuf(&p);
+        SprToBuf(&packet);
     }
 }
 

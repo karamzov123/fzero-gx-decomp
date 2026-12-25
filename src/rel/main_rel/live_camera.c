@@ -1328,13 +1328,13 @@ void live_camera_init_shot(LiveCamera *context) {
 }
 
 static void live_camera_override_next_shot(LiveCamera *camera) {
-    CarProgress *obj;
+    CarProgress *progress;
     if (camera->car_index != 255 && camera->car_index >= 0 &&
         camera->shot != LIVE_SHOT_STAGE && camera->shot != LIVE_SHOT_NONE) {
-        obj = car_get_progress(camera->car_index);
-        if (obj != 0) {
-            if (obj->road.m_search & ROAD_CYLINDER) {
-                if ((obj->road.m_search & ROAD_OUTSIDE) && stage_get_course_id() != COURSE_SPIRAL)
+        progress = car_get_progress(camera->car_index);
+        if (progress != 0) {
+            if (progress->road.m_search & ROAD_CYLINDER) {
+                if ((progress->road.m_search & ROAD_OUTSIDE) && stage_get_course_id() != COURSE_SPIRAL)
                     return;
                 if (effect_rand15() % 2)
                     camera->next_shot = LIVE_SHOT_MOUNTED;
@@ -1344,9 +1344,9 @@ static void live_camera_override_next_shot(LiveCamera *camera) {
             }
             if (stage_get_course_id() != COURSE_MOBIUS_RING)
                 return;
-            if (9350.0f < obj->lap_distance)
+            if (9350.0f < progress->lap_distance)
                 return;
-            if (obj->lap_distance < 1800.0f)
+            if (progress->lap_distance < 1800.0f)
                 return;
             if (effect_rand15() % 2)
                 camera->next_shot = LIVE_SHOT_MOUNTED;
@@ -2234,10 +2234,10 @@ void live_camera_update_course_shot(LiveCamera *cam) {
     }
 }
 
-static inline void live_camera_set_offset_roll_pers(LiveCamera *c, LiveCameraSpot *base, s32 index)
+static inline void live_camera_set_offset_roll_pers(LiveCamera *camera, LiveCameraSpot *base, s32 index)
 {
-    c->roll = base[index].roll;
-    c->pers = 55.0f;
+    camera->roll = base[index].roll;
+    camera->pers = 55.0f;
 }
 static inline void live_camera_ease_vec(Vec3 *cur, Vec3 *target, f32 t) {
     cur->x = cur->x + (t * (0.05f * (target->x - cur->x)));

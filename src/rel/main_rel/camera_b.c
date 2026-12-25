@@ -687,7 +687,7 @@ TransitionPreset camera_goal_move_presets[5] = {
 };
 
 f32 camera_update_uphill_blend(GameCamera *self) {
-    CarProgress *ent;
+    CarProgress *progress;
     s32 flag;
     u32 sect_id;
     f32 ratio;
@@ -702,11 +702,11 @@ f32 camera_update_uphill_blend(GameCamera *self) {
     f64 scaled;
 
     mathutil_mtxA_push();
-    ent = car_get_progress(self->car_index);
-    if (ent == 0) {
+    progress = car_get_progress(self->car_index);
+    if (progress == 0) {
         return 0.0f;
     }
-    flag = (ent->road.m_search >> 24) & 1;
+    flag = (progress->road.m_search >> 24) & 1;
     car_get_pos(self->car_index, &pos);
     car_get_body_mtx(self->car_index, &body_mtx);
     mathutil_mtxA_set_3x3(body_mtx.m);
@@ -743,32 +743,32 @@ f32 camera_update_uphill_blend(GameCamera *self) {
 extern u32 car_get_flags(int index);
 extern u16 car_get_restart_timer(int);
 
-void camera_update_view_state(GameCamera *obj) {
+void camera_update_view_state(GameCamera *camera) {
     s16 cur_state;
     u16 port;
     u8 camera_slot;
 
-    port = car_get_port(obj->car_index);
-    camera_slot = car_get_camera_slot(obj->car_index);
+    port = car_get_port(camera->car_index);
+    camera_slot = car_get_camera_slot(camera->car_index);
     cur_state = camera_get_view_state(camera_slot);
-    if ((mode_current != MD_STORY) && (car_get_flags(obj->car_index) & BODY_FINISHED)) {
+    if ((mode_current != MD_STORY) && (car_get_flags(camera->car_index) & BODY_FINISHED)) {
         camera_set_view_state(camera_slot, 2);
         return;
     }
-    if (!(car_get_flags(obj->car_index) & BODY_CAN_RESTART)) {
-        if (car_get_flags(obj->car_index) & BODY_OUT_OF_COURSE) {
+    if (!(car_get_flags(camera->car_index) & BODY_CAN_RESTART)) {
+        if (car_get_flags(camera->car_index) & BODY_OUT_OF_COURSE) {
             camera_set_view_state(camera_slot, 5);
             return;
         }
-        if (car_get_flags(obj->car_index) & BODY_ENERGY_OUT) {
+        if (car_get_flags(camera->car_index) & BODY_ENERGY_OUT) {
             return;
         }
     }
-    if (150.0 == car_get_restart_timer(obj->car_index)) {
+    if (150.0 == car_get_restart_timer(camera->car_index)) {
         camera_set_view_state(camera_slot, 3);
         return;
     }
-    if (car_get_restart_timer(obj->car_index) == 0x14) {
+    if (car_get_restart_timer(camera->car_index) == 0x14) {
         camera_set_view_state(camera_slot, 0);
         return;
     }

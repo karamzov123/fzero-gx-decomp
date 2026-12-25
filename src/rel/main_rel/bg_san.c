@@ -83,56 +83,56 @@ extern void bg_san_init_dust(BgSanWork *);
 extern void screen_effect_set_distort_tex(void *obj);
 
 void bg_san_init(void) {
-    BgSanWork *obj;
+    BgSanWork *work;
     s32 i;
     s32 view_count;
 
     view_count = camera_get_view_count();
-    obj = current_background.work;
-    obj->spots.count = 0;
+    work = current_background.work;
+    work->spots.count = 0;
     background_init_common();
-    obj->cloud_brightness = 0.0f;
-    bg_san_init_dust(obj);
+    work->cloud_brightness = 0.0f;
+    bg_san_init_dust(work);
 
-    if (obj->distort_texture != 0
+    if (work->distort_texture != 0
         && (view_count == 1 || (view_count == 2 && camera_get_2p_split_type() == 1))) {
-        screen_effect_set_distort_tex(obj->distort_texture);
+        screen_effect_set_distort_tex(work->distort_texture);
     } else {
         screen_effect_free_all();
         screen_effect_free_heap();
     }
 
-    bg_san_init_spot_lights(obj);
+    bg_san_init_spot_lights(work);
     alloc_switch_to_main_heap();
 
     if (bg_san_flags[0].nodes != NULL) {
-        bg_san_free_flag(&bg_san_flags[0], obj->flag_model_a);
+        bg_san_free_flag(&bg_san_flags[0], work->flag_model_a);
         mem_util_set(&bg_san_flags[0], 0, sizeof(CourseFlag));
     }
 
     if (bg_san_flags[1].nodes != NULL) {
-        bg_san_free_flag(&bg_san_flags[1], obj->flag_model_b);
+        bg_san_free_flag(&bg_san_flags[1], work->flag_model_b);
         mem_util_set(&bg_san_flags[1], 0, sizeof(CourseFlag));
     }
 
-    if (obj->flag_model_a != 0) {
+    if (work->flag_model_a != 0) {
         mem_util_set(&bg_san_flags[0], 0, sizeof(CourseFlag));
-        bg_san_init_flag(&bg_san_flags[0], obj->flag_model_a);
+        bg_san_init_flag(&bg_san_flags[0], work->flag_model_a);
     }
 
-    if (obj->flag_model_b) {
+    if (work->flag_model_b) {
         mem_util_set(&bg_san_flags[1], 0, sizeof(CourseFlag));
-        bg_san_init_flag(&bg_san_flags[1], obj->flag_model_b);
+        bg_san_init_flag(&bg_san_flags[1], work->flag_model_b);
     }
 
     alloc_restore_heap();
     for (i = 0; i < 0x78; i++) {
-        if (obj->flag_model_a != 0) {
-            bg_san_update_flag(&bg_san_flags[0], obj->flag_model_a, 0);
+        if (work->flag_model_a != 0) {
+            bg_san_update_flag(&bg_san_flags[0], work->flag_model_a, 0);
             bg_san_calc_flag_normals(&bg_san_flags[0]);
         }
-        if (obj->flag_model_b != 0) {
-            bg_san_update_flag(&bg_san_flags[1], obj->flag_model_b, 1);
+        if (work->flag_model_b != 0) {
+            bg_san_update_flag(&bg_san_flags[1], work->flag_model_b, 1);
             bg_san_calc_flag_normals(&bg_san_flags[1]);
         }
     }
@@ -151,15 +151,15 @@ extern void screen_effect_set_image(u8, u8, void *);
 
 // Places the sand clouds of every view.
 void bg_san_start(void) {
-    BgSanWork *obj;
+    BgSanWork *work;
     s32 count;
     s32 i;
 
-    obj = current_background.work;
+    work = current_background.work;
     count = camera_get_view_count();
     for (i = 0; i < count; i++) {
         camera_setup_view(i);
-        bg_san_init_sand_clouds(obj, i);
+        bg_san_init_sand_clouds(work, i);
         camera_reset_viewport(i);
     }
 }
@@ -167,30 +167,30 @@ void bg_san_start(void) {
 // Per-frame update: sand clouds, dust, spot lights and flags.
 void bg_san_update(void) {
     CourseFlag *second_flag;
-    BgSanWork *obj;
+    BgSanWork *work;
     u32 view_count_mask;
     s32 count;
     s32 i;
 
-    obj = current_background.work;
+    work = current_background.work;
     view_count_mask = background_get_view_count_mask();
     background_update_common();
     count = camera_get_view_count();
     for (i = 0; i < count; i++) {
         camera_setup_view(i);
-        bg_san_update_sand_clouds(obj, i);
+        bg_san_update_sand_clouds(work, i);
         camera_reset_viewport(i);
     }
 
-    bg_san_update_dust(obj);
-    bg_san_update_spot_lights(obj, view_count_mask);
-    if (obj->flag_model_a != 0) {
-        bg_san_update_flag(&bg_san_flags[0], obj->flag_model_a, 0);
+    bg_san_update_dust(work);
+    bg_san_update_spot_lights(work, view_count_mask);
+    if (work->flag_model_a != 0) {
+        bg_san_update_flag(&bg_san_flags[0], work->flag_model_a, 0);
         bg_san_calc_flag_normals(&bg_san_flags[0]);
     }
-    if (obj->flag_model_b != 0) {
+    if (work->flag_model_b != 0) {
         second_flag = &bg_san_flags[1];
-        bg_san_update_flag(second_flag, obj->flag_model_b, 1);
+        bg_san_update_flag(second_flag, work->flag_model_b, 1);
         bg_san_calc_flag_normals(second_flag);
     }
     current_background.material_callbacks[0] = phys_append_shadow_tev_stage;
@@ -224,11 +224,11 @@ void bg_san_exit(void) {
 }
 
 void bg_san_draw(void) {
-    BgSanWork *obj = current_background.work;
+    BgSanWork *work = current_background.work;
     u32 value = background_get_view_count_mask();
-    bg_san_draw_sand_clouds(obj);
-    bg_san_draw_dust(obj);
-    bg_san_draw_spot_lights(obj, value);
+    bg_san_draw_sand_clouds(work);
+    bg_san_draw_dust(work);
+    bg_san_draw_spot_lights(work, value);
     background_draw_common();
 }
 
@@ -256,7 +256,7 @@ void bg_san_spawn_dust(Vec3 *pos, f32 scale) {
     f32 size = 100.0f * scale;
     f32 speed = 3.0f * scale;
     BgSanWork *work = current_background.work;
-    BgSanDust *rec;
+    BgSanDust *dust;
     s32 n = 0;
     s32 i = 0;
     f32 t;
@@ -264,64 +264,64 @@ void bg_san_spawn_dust(Vec3 *pos, f32 scale) {
     while (n < 5) {
         /* retail keeps the unreachable branch this if/else leaves (b; b) */
         if (i < 20) {
-            rec = &work->dust[i];
+            dust = &work->dust[i];
         } else {
             return;
         }
-        if (rec->life <= 0) {
+        if (dust->life <= 0) {
             t = 0.7 + 0.3 * RAND01();
-            rec->pos.x = pos->x;
-            rec->pos.y = pos->y;
-            rec->pos.z = pos->z;
-            rec->color.x = 235.0f * t;
-            rec->color.y = 80.0f * t;
-            rec->color.z = 30.0f * t;
-            rec->size = size;
-            rec->angle = 0;
-            rec->angular_speed = 512.0 * (RAND01() - 0.5);
-            rec->life = scale * (300.0 * (0.7 + 0.3 * RAND01()));
-            rec->vel.x = 0.0f;
-            rec->vel.z = speed;
-            rec->vel.y = scale * (17.0 * (0.3 + 0.7 * RAND01()));
+            dust->pos.x = pos->x;
+            dust->pos.y = pos->y;
+            dust->pos.z = pos->z;
+            dust->color.x = 235.0f * t;
+            dust->color.y = 80.0f * t;
+            dust->color.z = 30.0f * t;
+            dust->size = size;
+            dust->angle = 0;
+            dust->angular_speed = 512.0 * (RAND01() - 0.5);
+            dust->life = scale * (300.0 * (0.7 + 0.3 * RAND01()));
+            dust->vel.x = 0.0f;
+            dust->vel.z = speed;
+            dust->vel.y = scale * (17.0 * (0.3 + 0.7 * RAND01()));
             mathutil_mtxA_from_rotate_y(3276.8f * n);
-            mathutil_mtxA_tf_vec(&rec->vel, &rec->vel);
+            mathutil_mtxA_tf_vec(&dust->vel, &dust->vel);
             n++;
         }
         i++;
     }
 }
 
-void bg_san_init_dust(BgSanWork *obj) {
-    memset(obj->dust, 0, sizeof(obj->dust));
+void bg_san_init_dust(BgSanWork *work) {
+    memset(work->dust, 0, sizeof(work->dust));
 }
 
-void bg_san_update_dust(BgSanWork *obj) {
+void bg_san_update_dust(BgSanWork *work) {
     s32 i;
 
     for (i = 0; i < 0x14; i++) {
-        if (obj->dust[i].life > 0) {
+        if (work->dust[i].life > 0) {
             f64 t;
 
-            obj->dust[i].vel.x *= 0.98;
-            obj->dust[i].vel.y *= 0.98;
-            obj->dust[i].vel.z *= 0.98;
-            obj->dust[i].vel.y = obj->dust[i].vel.y - 0.08f;
-            obj->dust[i].pos.x = obj->dust[i].pos.x + obj->dust[i].vel.x;
-            obj->dust[i].pos.y = obj->dust[i].pos.y + obj->dust[i].vel.y;
-            obj->dust[i].pos.z = obj->dust[i].pos.z + obj->dust[i].vel.z;
-            obj->dust[i].angle = obj->dust[i].angle + obj->dust[i].angular_speed;
-            obj->dust[i].angular_speed *= 0.99;
-            t = 0.02 * (400.0f - obj->dust[i].size);
-            obj->dust[i].size = obj->dust[i].size + t;
-            if (obj->dust[i].life < 0x50) {
-                f32 t = obj->dust[i].life / 80.0f;
+            work->dust[i].vel.x *= 0.98;
+            work->dust[i].vel.y *= 0.98;
+            work->dust[i].vel.z *= 0.98;
+            work->dust[i].vel.y = work->dust[i].vel.y - 0.08f;
+            work->dust[i].pos.x = work->dust[i].pos.x + work->dust[i].vel.x;
+            work->dust[i].pos.y = work->dust[i].pos.y + work->dust[i].vel.y;
+            work->dust[i].pos.z = work->dust[i].pos.z + work->dust[i].vel.z;
+            work->dust[i].angle = work->dust[i].angle + work->dust[i].angular_speed;
+            work->dust[i].angular_speed *= 0.99;
+            t = 0.02 * (400.0f - work->dust[i].size);
+            work->dust[i].size = work->dust[i].size + t;
+            if (work->dust[i].life < 0x50) {
+                f32 t = work->dust[i].life / 80.0f;
 
-                obj->dust[i].color.x = obj->dust[i].color.x * t;
-                obj->dust[i].color.y = obj->dust[i].color.y * t;
-                obj->dust[i].color.z = obj->dust[i].color.z * t;
+                work->dust[i].color.x = work->dust[i].color.x * t;
+                work->dust[i].color.y = work->dust[i].color.y * t;
+                work->dust[i].color.z = work->dust[i].color.z * t;
             }
-            if (obj->dust[i].life > 0) {
-                obj->dust[i].life--;
+            if (work->dust[i].life > 0) {
+                work->dust[i].life--;
             }
         }
     }
@@ -336,21 +336,21 @@ void bg_san_draw_dust_particle(OrdTblNode *node);
 
 void bg_san_draw_dust(BgSanWork *work) {
     OrdTblNode *data;
-    BgSanDust *entry;
+    BgSanDust *dust;
     s32 i;
     BgSanDustNode *event;
 
     mathutil_mtxA_from_mtxB();
 
     for (i = 0; i < 0x14; i++) {
-        entry = &work->dust[i];
-        if (entry->life > 0 &&
-            test_sphere_in_frustum(&entry->pos, 0.70710677f * entry->size)) {
-            data = ord_tbl_get_entry_for_pos(&entry->pos);
+        dust = &work->dust[i];
+        if (dust->life > 0 &&
+            test_sphere_in_frustum(&dust->pos, 0.70710677f * dust->size)) {
+            data = ord_tbl_get_entry_for_pos(&dust->pos);
             event = ord_tbl_alloc_node(sizeof(BgSanDustNode));
             if (event != 0) {
                 event->node.drawFunc = bg_san_draw_dust_particle;
-                event->dust = entry;
+                event->dust = dust;
                 ord_tbl_insert_node(data, &event->node);
             }
         }
@@ -366,7 +366,7 @@ static inline u8 scale_to_byte(f32 value, f32 scale) {
 }
 
 void bg_san_draw_dust_particle(OrdTblNode *node) {
-    BackgroundQuad obj;
+    BackgroundQuad quad;
     Vec3 pos;
     void *handle;
     BgSanDust *src;
@@ -378,15 +378,15 @@ void bg_san_draw_dust_particle(OrdTblNode *node) {
     mathutil_mtxA_tf_point(&src->pos, &pos);
     mathutil_mtxA_from_translate(&pos);
     mathutil_mtxA_rotate_z(src->angle);
-    memset(&obj, 0, 0x40);
-    mathutil_mtxA_to_mtx(obj.mtx);
-    obj.half_size = 0.70710677f * src->size;
-    obj.color.r = scale_to_byte((u8)src->color.x, 1.0f);
-    obj.color.g = scale_to_byte((u8)src->color.y, 1.0f);
-    obj.color.b = scale_to_byte((u8)src->color.z, 1.0f);
-    obj.color.a = 0xFF;
-    obj.flags |= SPRITE3D_RADIUS_IS_HEIGHT;
-    obj.cull_radius = 2.0 * obj.half_size;
+    memset(&quad, 0, 0x40);
+    mathutil_mtxA_to_mtx(quad.mtx);
+    quad.half_size = 0.70710677f * src->size;
+    quad.color.r = scale_to_byte((u8)src->color.x, 1.0f);
+    quad.color.g = scale_to_byte((u8)src->color.y, 1.0f);
+    quad.color.b = scale_to_byte((u8)src->color.z, 1.0f);
+    quad.color.a = 0xFF;
+    quad.flags |= SPRITE3D_RADIUS_IS_HEIGHT;
+    quad.cull_radius = 2.0 * quad.half_size;
     handle = model->textureObjects;
     gx_cache_set_num_chans(0);
     gx_cache_set_cull_mode(GX_CULL_FRONT);
@@ -408,7 +408,7 @@ void bg_san_draw_dust_particle(OrdTblNode *node) {
     gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_INVDSTCLR, GX_BL_ONE, GX_LO_OR);
     gx_cache_set_z_mode(1, GX_LEQUAL, 0);
     mathutil_mtxA_from_identity();
-    bg_draw_quad(&obj);
+    bg_draw_quad(&quad);
 }
 
 /* SMB1 mathutil_mtxA_tf_vec / mathutil_vec_normalize_len (DOL mathutil asm) */
@@ -498,12 +498,12 @@ void bg_san_spawn_sand_cloud(BgSanSandCloud *cloud, u32 index) {
 }
 
 // Spawns the sand clouds when there is a single view.
-void bg_san_init_sand_clouds(BgSanWork *obj, s32 unused) {
+void bg_san_init_sand_clouds(BgSanWork *work, s32 unused) {
     s32 i;
 
     if (camera_get_view_count() < 2) {
         for (i = 0; i < 15; i++) {
-            bg_san_spawn_sand_cloud(&obj->clouds[i], 0);
+            bg_san_spawn_sand_cloud(&work->clouds[i], 0);
         }
     }
 }
@@ -524,7 +524,7 @@ static inline f32 bg_san_nearest_view_dist(Vec3 *pos, Vec3 *cam) {
 }
 
 // Updates the sand clouds and their target for the current view.
-void bg_san_update_sand_clouds(BgSanWork *obj, u32 index) {
+void bg_san_update_sand_clouds(BgSanWork *work, u32 index) {
     Vec3 cam;
     Vec3 prev_eye;
     Vec3 from;
@@ -551,34 +551,34 @@ void bg_san_update_sand_clouds(BgSanWork *obj, u32 index) {
     speed = car_get_speed(car);
     flags = coli_get_trigger_area_flags(&cam, 3);
     if (flags & 1) {
-        obj->cloud_brightness = obj->cloud_brightness + 0.05 * (1.0f - obj->cloud_brightness);
+        work->cloud_brightness = work->cloud_brightness + 0.05 * (1.0f - work->cloud_brightness);
     } else if (flags & 2) {
-        obj->cloud_brightness = obj->cloud_brightness + 0.05 * (0.5f - obj->cloud_brightness);
+        work->cloud_brightness = work->cloud_brightness + 0.05 * (0.5f - work->cloud_brightness);
     } else {
-        obj->cloud_brightness = obj->cloud_brightness + 0.05 * -obj->cloud_brightness;
+        work->cloud_brightness = work->cloud_brightness + 0.05 * -work->cloud_brightness;
     }
 
     drift_x = 2.5f;
     drift_z = 0.1f;
     for (i = 0; i < 14; i++) {
-        obj->clouds[i].pos.x += drift_x;
-        obj->clouds[i].pos.z += drift_z;
-        obj->clouds[i].angle += obj->clouds[i].angular_speed;
-        best = bg_san_nearest_view_dist(&obj->clouds[i].pos, &probe);
-        if (camera_is_sphere_visible(&obj->clouds[i], obj->clouds[i].size) == 0) {
-            obj->clouds[i].fade++;
+        work->clouds[i].pos.x += drift_x;
+        work->clouds[i].pos.z += drift_z;
+        work->clouds[i].angle += work->clouds[i].angular_speed;
+        best = bg_san_nearest_view_dist(&work->clouds[i].pos, &probe);
+        if (camera_is_sphere_visible(&work->clouds[i], work->clouds[i].size) == 0) {
+            work->clouds[i].fade++;
         } else if (best > 50.0f + speed / 10.0f) {
-            obj->clouds[i].fade++;
-        } else if (obj->clouds[i].fade > 0) {
-            obj->clouds[i].fade--;
+            work->clouds[i].fade++;
+        } else if (work->clouds[i].fade > 0) {
+            work->clouds[i].fade--;
         }
-        if (obj->clouds[i].fade > 15) {
-            bg_san_spawn_sand_cloud(&obj->clouds[i], index);
+        if (work->clouds[i].fade > 15) {
+            bg_san_spawn_sand_cloud(&work->clouds[i], index);
         }
     }
 
-    if (obj->clouds[14].fade > 0) {
-        obj->clouds[14].fade--;
+    if (work->clouds[14].fade > 0) {
+        work->clouds[14].fade--;
     }
     camera_get_view_pos(index, &from);
     camera_get_view_interest(index, &to);
@@ -586,11 +586,11 @@ void bg_san_update_sand_clouds(BgSanWork *obj, u32 index) {
     dir.y = to.y - from.y;
     dir.z = to.z - from.z;
     mathutil_vec_normalize_len(&dir);
-    vec3_add_scaled(&obj->clouds[14].pos, &from, &dir, 20.0f);
-    obj->clouds[14].size = 70.0f;
-    obj->clouds[14].color.x = 170.0f;
-    obj->clouds[14].color.y = 120.0f;
-    obj->clouds[14].color.z = 33.0f;
+    vec3_add_scaled(&work->clouds[14].pos, &from, &dir, 20.0f);
+    work->clouds[14].size = 70.0f;
+    work->clouds[14].color.x = 170.0f;
+    work->clouds[14].color.y = 120.0f;
+    work->clouds[14].color.z = 33.0f;
 }
 
 BgSanSandCloud;
@@ -602,7 +602,7 @@ typedef struct {
 } BgSanSandCloudNode;
 
 // Queues the draw nodes of the sand clouds in view.
-void bg_san_draw_sand_clouds(BgSanWork *obj) {
+void bg_san_draw_sand_clouds(BgSanWork *work) {
     OrdTblNode *owner;
     u8 i;
     f32 factor;
@@ -611,19 +611,19 @@ void bg_san_draw_sand_clouds(BgSanWork *obj) {
     if (camera_get_view_count() >= 2) {
         return;
     }
-    if (obj->cloud_brightness < 0.1f) {
+    if (work->cloud_brightness < 0.1f) {
         return;
     }
 
     factor = 0.70710677f;
     for (i = 0; i < 15; i++) {
         mathutil_mtxA_from_mtxB();
-        if (test_sphere_in_frustum(&obj->clouds[i], factor * obj->clouds[i].size) != 0) {
+        if (test_sphere_in_frustum(&work->clouds[i], factor * work->clouds[i].size) != 0) {
             owner = ord_tbl_get_entry(0);
             node = ord_tbl_alloc_node(sizeof(BgSanSandCloudNode));
             if (node != 0) {
                 node->node.drawFunc = bg_san_draw_sand_cloud;
-                node->cloud = &obj->clouds[i];
+                node->cloud = &work->clouds[i];
                 ord_tbl_insert_node(owner, &node->node);
             }
         }
@@ -785,10 +785,10 @@ enum {
     SAN_MODEL_GOROFRAG2_VTX
 };
 
-s32 bg_san_register_model(s32 index, AvModelEntry *entry) {
-    AvModel *data = entry->model;
+s32 bg_san_register_model(s32 index, AvModelEntry *model_entry) {
+    AvModel *model = model_entry->model;
     BgSanWork *state = current_background.work;
-    void *value = data->textureObjects;
+    void *value = model->textureObjects;
 
     switch (index) {
     case SAN_MODEL_SAN_WAVE_PAT_M:
@@ -799,12 +799,12 @@ s32 bg_san_register_model(s32 index, AvModelEntry *entry) {
         break;
     case SAN_MODEL_GOROFRAG_VTX:
         if (state->flag_model_a == 0) {
-            state->flag_model_a = data;
+            state->flag_model_a = model;
         }
         break;
     case SAN_MODEL_GOROFRAG2_VTX:
         if (state->flag_model_b == 0) {
-            state->flag_model_b = data;
+            state->flag_model_b = model;
         }
         break;
     }

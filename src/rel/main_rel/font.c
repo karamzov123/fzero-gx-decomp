@@ -3090,7 +3090,7 @@ void font_begin_highlight_bounds(void) {
 }
 
 void font_draw_highlight(FontColor color, f32 z, f32 ofs) {
-    FontDrawPacket s;
+    FontDrawPacket packet;
     FontColor c;
     s32 w;
     s32 h;
@@ -3122,25 +3122,25 @@ void font_draw_highlight(FontColor color, f32 z, f32 ofs) {
     c = color;
     w = PPC_ABS((right - left));
     h = PPC_ABS((top - bottom));
-    s = sprite_default_packet;
-    s.z = z;
-    s.image = BMP_WHITE_MASK8X8;
-    s.alpha = 0.1882353f;
-    s.flags = SPRITE_CENTER;
-    s.color = c;
-    s.x = (s32)((left + right) / 2.0f);
-    s.y = (s32)((top + bottom) / 2.0f);
+    packet = sprite_default_packet;
+    packet.z = z;
+    packet.image = BMP_WHITE_MASK8X8;
+    packet.alpha = 0.1882353f;
+    packet.flags = SPRITE_CENTER;
+    packet.color = c;
+    packet.x = (s32)((left + right) / 2.0f);
+    packet.y = (s32)((top + bottom) / 2.0f);
     width = w + ofs;
     height = h + ofs;
-    sprite_draw_nine_slice(&s, width, height, 2.0f, 2.0f);
-    s.alpha *= 0.8f;
-    sprite_draw_nine_slice(&s, 4.0f + width, 2.0f + height, 2.0f, 2.0f);
-    s.alpha *= 0.8f;
-    sprite_draw_nine_slice(&s, 8.0f + width, 4.0f + height, 2.0f, 2.0f);
-    s.alpha *= 0.8f;
-    sprite_draw_nine_slice(&s, 12.0f + width, 6.0f + height, 2.0f, 2.0f);
-    s.alpha *= 0.8f;
-    sprite_draw_nine_slice(&s, 16.0f + width, 8.0f + height, 2.0f, 2.0f);
+    sprite_draw_nine_slice(&packet, width, height, 2.0f, 2.0f);
+    packet.alpha *= 0.8f;
+    sprite_draw_nine_slice(&packet, 4.0f + width, 2.0f + height, 2.0f, 2.0f);
+    packet.alpha *= 0.8f;
+    sprite_draw_nine_slice(&packet, 8.0f + width, 4.0f + height, 2.0f, 2.0f);
+    packet.alpha *= 0.8f;
+    sprite_draw_nine_slice(&packet, 12.0f + width, 6.0f + height, 2.0f, 2.0f);
+    packet.alpha *= 0.8f;
+    sprite_draw_nine_slice(&packet, 16.0f + width, 8.0f + height, 2.0f, 2.0f);
 }
 
 #if VERSION == VERSION_JPN

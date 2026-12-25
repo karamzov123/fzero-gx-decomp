@@ -712,7 +712,7 @@ void ghost_setup_race(s32 is_replay) {
     u32 last_y_packed;
     u32 last_z_packed;
     u8 destroy_count;
-    CarProgress *rec;
+    CarProgress *progress;
     u8 slot;
     u32 idx;
     u32 time;
@@ -740,9 +740,9 @@ void ghost_setup_race(s32 is_replay) {
         mem_util_set(ghost_playback_frames, 0, 10);
         mem_util_set(ghost_positions, 0, 0x3C);
         if (is_replay == 0 && ghost_run_finished != 0 && ghost_run_failed == 0 && mode_current != MD_STORY) {
-            rec = game_get_goal_record(0, &max_speed, &destroy_count);
+            progress = game_get_goal_record(0, &max_speed, &destroy_count);
             slot = ghost_count;
-            time = rec->total_time.sec * 1000 + rec->total_time.min * 60000 + rec->total_time.ms;
+            time = progress->total_time.sec * 1000 + progress->total_time.min * 60000 + progress->total_time.ms;
             usable = 0;
             if (slot >= 5 && ghost_last_is_own_run == 0) {
                 usable = 0;
@@ -865,7 +865,7 @@ void ghost_setup_race(s32 is_replay) {
                     ghost_rolls[slot2][last] = recs[last].roll;
                     ghost_laps[slot2][last] = recs[last].lap;
                     ghost_lap_progress[slot2][last] = recs[last].lap_progress;
-                    ghost_goal_times[slot2] = rec->total_time.sec * 1000 + rec->total_time.min * 60000 + rec->total_time.ms;
+                    ghost_goal_times[slot2] = progress->total_time.sec * 1000 + progress->total_time.min * 60000 + progress->total_time.ms;
                     ghost_car_numbers[slot2] = ghost_run_car;
                     if (ghost_run_car >= CAR_GARAGE && ghost_run_car < 58) {
                         record = game_get_machine_records_ptr();
@@ -879,9 +879,9 @@ void ghost_setup_race(s32 is_replay) {
                     if (ghost_records[slot2] == NULL) {
                         ghost_records[slot2] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostData), "ghost.c", GHOST_LINE(1189));
                     }
-                    ghost_records[slot2]->header.total_time.min = rec->total_time.min;
-                    ghost_records[slot2]->header.total_time.sec = rec->total_time.sec;
-                    ghost_records[slot2]->header.total_time.ms = rec->total_time.ms;
+                    ghost_records[slot2]->header.total_time.min = progress->total_time.min;
+                    ghost_records[slot2]->header.total_time.sec = progress->total_time.sec;
+                    ghost_records[slot2]->header.total_time.ms = progress->total_time.ms;
                     ghost_last_is_own_run = 1;
                     ghost_count++;
                     ghost_setup_playback();
@@ -1236,7 +1236,7 @@ s32 ghost_update_list_load(void) {
 
 int ghost_count_for_course(void) {
     int result;
-    GhostHeader *entry;
+    GhostHeader *header;
     int i;
 
     if (memcard_get_busy_slots() != 0) {
@@ -1248,9 +1248,9 @@ int ghost_count_for_course(void) {
     }
 
     result = ghost_is_staff_ghost_owned(race_select.course) != 0;
-    entry = ghost_list;
+    header = ghost_list;
     for (i = 0; i < 0x7f; i++) {
-        if (race_select.course == entry[i].course) {
+        if (race_select.course == header[i].course) {
             result++;
         }
     }
@@ -1574,7 +1574,7 @@ void ghost_store_selected(void)
     char textB[256];
     char textC[256];
     RaceSelect *state;
-    GhostHeader *rec;
+    GhostHeader *header;
     GhostData *ghost;
     u32 i;
     u32 n;
@@ -1614,17 +1614,17 @@ void ghost_store_selected(void)
 
     for (i = 0; i < 127; i++) {
         if (ghost_is_selected(i + 1) != 0) {
-            rec = &ghost_list[i];
+            header = &ghost_list[i];
             n = ghost_count;
-            ghost_part_ids.parts[n][0] = rec->body;
-            ghost_part_ids.parts[n][1] = rec->cockpit;
-            ghost_car_numbers[n] = rec->car;
-            ghost_has_own_parts[n] = rec->has_parts;
-            ghost_part_ids.parts[n][2] = rec->booster;
+            ghost_part_ids.parts[n][0] = header->body;
+            ghost_part_ids.parts[n][1] = header->cockpit;
+            ghost_car_numbers[n] = header->car;
+            ghost_has_own_parts[n] = header->has_parts;
+            ghost_part_ids.parts[n][2] = header->booster;
             ghost = alloc_zeroed_from_heap(__OSCurrHeap, 0x3ec0, "ghost.c", GHOST_LINE(0x87f));
             mem_util_set(ghost, 0, sizeof(GhostData));
-            ghost->header = *rec;
-            mem_util_copy(ghost->frames, ghost_list_frames[i], rec->frame_num << 4);
+            ghost->header = *header;
+            mem_util_copy(ghost->frames, ghost_list_frames[i], header->frame_num << 4);
             ghost_write_aram(0xf24000 + ghost_count * 0x3ec0, ghost, 0x3ec0);
             alloc_free_to_heap(__OSCurrHeap, ghost, "ghost.c", GHOST_LINE(0x895));
             ghost_count++;
@@ -2274,7 +2274,7 @@ void ghost_calc_finish(void)
     s16 roll;
     u8 destroy_count;
     CarProgress *goal_record;
-    GhostData *rec;
+    GhostData *ghost;
     GhostData **recs;
     CarBody *body;
     u32 ptime;
@@ -2299,8 +2299,8 @@ void ghost_calc_finish(void)
                 if (ghost_story_index >= 0 && ghost_run_failed == 0) {
                     goal_record = game_get_goal_record(0, &speed, &destroy_count);
                     ptime = (goal_record->total_time.min * 60000 + goal_record->total_time.sec * 1000 + goal_record->total_time.ms) ;
-                    rec = ghost_records[0];
-                    if (ptime >= (rec->header.total_time.min * 60000 + rec->header.total_time.sec * 1000 + rec->header.total_time.ms) ) {
+                    ghost = ghost_records[0];
+                    if (ptime >= (ghost->header.total_time.min * 60000 + ghost->header.total_time.sec * 1000 + ghost->header.total_time.ms) ) {
                         ghost_result = 3;
                     } else {
                         ghost_result = 1;
@@ -2318,8 +2318,8 @@ void ghost_calc_finish(void)
                     ghost_result = 1;
                     recs = ghost_records;
                     for (j = 0; j < count; j++) {
-                        rec = recs[j];
-                        if (ptime >= (rec->header.total_time.min * 60000 + rec->header.total_time.sec * 1000 + rec->header.total_time.ms) ) {
+                        ghost = recs[j];
+                        if (ptime >= (ghost->header.total_time.min * 60000 + ghost->header.total_time.sec * 1000 + ghost->header.total_time.ms) ) {
                             ghost_result = 3;
                         }
                     }
@@ -2335,13 +2335,13 @@ void ghost_calc_finish(void)
                 if (ghost_last_is_own_run != 0) {
                     recs = ghost_records;
                     recs += ghost_count;
-                    rec = recs[-2];
-                    rtime = (rec->header.total_time.min * 60000 + rec->header.total_time.sec * 1000 + rec->header.total_time.ms) ;
+                    ghost = recs[-2];
+                    rtime = (ghost->header.total_time.min * 60000 + ghost->header.total_time.sec * 1000 + ghost->header.total_time.ms) ;
                 } else {
                     recs = ghost_records;
                     recs += ghost_count;
-                    rec = recs[-1];
-                    rtime = (rec->header.total_time.min * 60000 + rec->header.total_time.sec * 1000 + rec->header.total_time.ms) ;
+                    ghost = recs[-1];
+                    rtime = (ghost->header.total_time.min * 60000 + ghost->header.total_time.sec * 1000 + ghost->header.total_time.ms) ;
                 }
                 if (rtime > ptime) {
                     ghost_staff_result = 1;
@@ -2601,18 +2601,18 @@ void ghost_disp_save_request(void) {
     u32 i;
     GhostFrame *v;
     GhostData *ghost;
-    MemcardFileMenu *o;
+    MemcardFileMenu *menu;
 
     ghost_draw_cars();
     ghost = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostData), "ghost.c", GHOST_LINE(0xf14));
     ghost_save_buffer = ghost;
     mem_util_copy(&ghost->header, &ghost_list[0], sizeof(GhostHeader));
     mem_util_copy(ghost_save_buffer->frames, ghost_list_frames[0], sizeof(ghost_save_buffer->frames));
-    o = &ghost_file_menu;
-    o->buffer = ghost_save_buffer;
-    o->size = sizeof(GhostData);
-    o->file_type = MEMCARD_FILE_GHOST;
-    memcard_start_file_action(o);
+    menu = &ghost_file_menu;
+    menu->buffer = ghost_save_buffer;
+    menu->size = sizeof(GhostData);
+    menu->file_type = MEMCARD_FILE_GHOST;
+    memcard_start_file_action(menu);
     p = ghost_list_frames;
     for (i = 0; i < 0x7f; i++) {
         v = p[i];
@@ -3157,14 +3157,14 @@ void ghost_make_quats(u32 count, Quat *quats, const u8 *pitch,
 }
 
 void ghost_update_car_body(CarBody *body, s32 index, Vec3 *pos, Vec3 *prev_pos, void *mtx) {
-    Car *entry;
+    Car *car;
     f32 dist_sq;
     f32 t;
 
     body->index = -2;
-    entry = ghost_cars[index];
-    if (entry != 0) {
-        body->kind = entry->kind;
+    car = ghost_cars[index];
+    if (car != 0) {
+        body->kind = car->kind;
     }
 
     body->pos = *pos;
@@ -3303,7 +3303,7 @@ void ghost_aram_done(uintptr_t request) {
     ghost_aram_transfer_done = 1;
 }
 
-void ghost_write_aram(u32 aramAddr, GhostData *buf, u32 len) {
+void ghost_write_aram(u32 aramAddr, GhostData *ghost, u32 len) {
     u32 result;
     ARQRequest request;
 
@@ -3312,14 +3312,14 @@ void ghost_write_aram(u32 aramAddr, GhostData *buf, u32 len) {
     ghost_aram_transfer_done = 0;
     while (ARGetDMAStatus() != 0) {
     }
-    DCFlushRange(buf, len);
-    ARQPostRequest(&request, 1, 0, 1, (uintptr_t)buf, aramAddr, len, ghost_aram_done);
+    DCFlushRange(ghost, len);
+    ARQPostRequest(&request, 1, 0, 1, (uintptr_t)ghost, aramAddr, len, ghost_aram_done);
     while (ghost_aram_transfer_done == 0) {
     }
     ARQSetChunkSize(result);
 }
 
-static inline void ghost_read_aram(GhostData *buf, u32 addr, u32 len) {
+static inline void ghost_read_aram(GhostData *ghost, u32 addr, u32 len) {
     ARQRequest work;
     u32 old;
 
@@ -3328,8 +3328,8 @@ static inline void ghost_read_aram(GhostData *buf, u32 addr, u32 len) {
     ghost_aram_transfer_done = 0;
     while (ARGetDMAStatus() != 0) {
     }
-    DCInvalidateRange(buf, len);
-    ARQPostRequest(&work, 1, 1, 1, addr, (uintptr_t)buf, len, ghost_aram_done);
+    DCInvalidateRange(ghost, len);
+    ARQPostRequest(&work, 1, 1, 1, addr, (uintptr_t)ghost, len, ghost_aram_done);
     // The completion flag is set asynchronously by ghost_aram_done.
     while (ghost_aram_transfer_done == 0) {
     }
@@ -3364,15 +3364,15 @@ s32 ghost_get_staff_result(void) {
 s32 ghost_get_result(void) {
     f32 a;
     u8 b;
-    CarProgress *rec;
+    CarProgress *progress;
     GhostData *cur;
     u32 goal_ms;
     u32 ghost_ms;
     if (mode_current == MD_STORY) {
         if (ghost_story_index >= 0) {
-            rec = game_get_goal_record(0, &a, &b);
+            progress = game_get_goal_record(0, &a, &b);
             cur = ghost_records[0];
-            goal_ms = rec->total_time.min * 60000 + rec->total_time.sec * 1000 + rec->total_time.ms;
+            goal_ms = progress->total_time.min * 60000 + progress->total_time.sec * 1000 + progress->total_time.ms;
             ghost_ms = cur->header.total_time.min * 60000 + cur->header.total_time.sec * 1000 + cur->header.total_time.ms;
             return goal_ms >= ghost_ms ? 3 : 1;
         }

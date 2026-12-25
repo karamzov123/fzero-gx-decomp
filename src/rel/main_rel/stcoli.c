@@ -198,33 +198,33 @@ static inline void adjust_object_skeleton(CourseObjectSkeleton **pC, CourseFile 
 static inline void init_runtimes(void) {
     u32 saved;
     CourseCellState *rt = stcoli_cell_states;
-    CourseCell *obj;
+    CourseCell *cell;
     s32 i;
 
-        for (i = 0, obj = stcoli_data->cells; i < stcoli_data->cell_count; i++, obj++, rt++) {
+        for (i = 0, cell = stcoli_data->cells; i < stcoli_data->cell_count; i++, cell++, rt++) {
             saved = rt->kept_on_reset;
             mem_util_set(rt, 0, sizeof(CourseCellState));
             rt->kept_on_reset = saved;
-            rt->pos.x = obj->pos.x;
-            rt->pos.y = obj->pos.y;
-            rt->pos.z = obj->pos.z;
-            rt->previous_offset.x = obj->pos.x - obj->origin.x;
-            rt->previous_offset.y = obj->pos.y - obj->origin.y;
-            rt->previous_offset.z = obj->pos.z - obj->origin.z;
-            rt->rot_x = obj->rot_x;
-            rt->rot_y = obj->rot_y;
-            rt->rot_z = obj->rot_z;
-            rt->previous_rot_x = obj->rot_x;
-            rt->previous_rot_y = obj->rot_y;
-            rt->previous_rot_z = obj->rot_z;
+            rt->pos.x = cell->pos.x;
+            rt->pos.y = cell->pos.y;
+            rt->pos.z = cell->pos.z;
+            rt->previous_offset.x = cell->pos.x - cell->origin.x;
+            rt->previous_offset.y = cell->pos.y - cell->origin.y;
+            rt->previous_offset.z = cell->pos.z - cell->origin.z;
+            rt->rot_x = cell->rot_x;
+            rt->rot_y = cell->rot_y;
+            rt->rot_z = cell->rot_z;
+            rt->previous_rot_x = cell->rot_x;
+            rt->previous_rot_y = cell->rot_y;
+            rt->previous_rot_z = cell->rot_z;
             mathutil_mtxA_from_identity();
             mathutil_mtxA_to_mtx(rt->matrix);
-            mathutil_mtxA_translate_neg(&obj->origin);
+            mathutil_mtxA_translate_neg(&cell->origin);
             mathutil_mtxA_to_mtx(rt->previous_matrix);
-            if (obj->extra != NULL) {
-                rt->radius = obj->extra->radius;
+            if (cell->extra != NULL) {
+                rt->radius = cell->extra->radius;
             }
-            rt->flags |= obj->flags;
+            rt->flags |= cell->flags;
         }
 }
 

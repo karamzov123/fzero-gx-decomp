@@ -918,17 +918,17 @@ s16 parts_get_kind(s16 part) {
     return info[part].kind;
 }
 
-void parts_copy_from_record(CarLoadEntry *entry, MachineRecord *record) {
+void parts_copy_from_record(CarLoadEntry *load_entry, MachineRecord *record) {
     s16 i;
 
-    if (entry->car > CAR_RAINP) {
+    if (load_entry->car > CAR_RAINP) {
         for (i = 0; i < PART_KINDS; i++) {
-            entry->parts.indices[i] = record->parts[i].id;
-            if (parts_get_index_in_kind(entry->parts.indices[i], i) == -1) {
-                entry->parts.indices[i] = parts_get_part_of_kind(i, 0);
+            load_entry->parts.indices[i] = record->parts[i].id;
+            if (parts_get_index_in_kind(load_entry->parts.indices[i], i) == -1) {
+                load_entry->parts.indices[i] = parts_get_part_of_kind(i, 0);
             }
         }
-        entry->flags |= CAR_FLAG_CUSTOM;
+        load_entry->flags |= CAR_FLAG_CUSTOM;
     }
 }
 

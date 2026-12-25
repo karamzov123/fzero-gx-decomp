@@ -335,35 +335,35 @@ void subtitle_clear_unread_flag(void) {
 #endif
 
 void subtitle_update(void) {
-    SubtitleState *obj;
+    SubtitleState *subtitle;
     f32 value;
     f32 ratio;
 
-    obj = &subtitle_state;
-    if ((obj->flags & 1) == 0) {
-        obj->frame++;
-        if ((s32)obj->wait != 0) {
-            obj->wait--;
+    subtitle = &subtitle_state;
+    if ((subtitle->flags & 1) == 0) {
+        subtitle->frame++;
+        if ((s32)subtitle->wait != 0) {
+            subtitle->wait--;
         }
     }
-    if ((s32)obj->wait <= 0) {
-        if (((s32)obj->frame % (s32)obj->char_interval) == 0) {
+    if ((s32)subtitle->wait <= 0) {
+        if (((s32)subtitle->frame % (s32)subtitle->char_interval) == 0) {
             subtitle_type_next();
         }
     }
-    font_set_pos((s32)obj->x, (s32)obj->y);
-    font_set_scale(obj->scale, obj->scale);
+    font_set_pos((s32)subtitle->x, (s32)subtitle->y);
+    font_set_scale(subtitle->scale, subtitle->scale);
     font_enable_shadow();
-    value = font_get_height((const char *)obj->text);
-    ratio = value / (font_get_line_count((const char *)obj->text));
+    value = font_get_height((const char *)subtitle->text);
+    ratio = value / (font_get_line_count((const char *)subtitle->text));
 #if VERSION != VERSION_JPN
-    font_set_spacing(0.0f, ratio * obj->line_spacing);
+    font_set_spacing(0.0f, ratio * subtitle->line_spacing);
     if (game_progress_is_subtitles_on() != 0) {
-        font_printf_furigana_markup((const char *)obj->text);
+        font_printf_furigana_markup((const char *)subtitle->text);
     }
 #else
     font_set_spacing(0.0f, 0.5f * ratio);
-    font_printf_furigana_markup((const char *)obj->text);
+    font_printf_furigana_markup((const char *)subtitle->text);
 #endif
     font_disable_shadow();
 }
@@ -432,16 +432,16 @@ void subtitle_type_next(void) {
 }
 
 u8 *subtitle_read_command(u8 *text) {
-    SubtitleState *obj = &subtitle_state;
+    SubtitleState *subtitle = &subtitle_state;
 
     switch (*text) {
     case 'l': {
         u8 *dest;
-        obj->write_pos = 0;
-        dest = obj->text;
-        obj->typed_len = 0;
+        subtitle->write_pos = 0;
+        dest = subtitle->text;
+        subtitle->typed_len = 0;
         text++;
-        obj->row = 0;
+        subtitle->row = 0;
         memset(dest, 0, 0xFA);
         *dest = 0;
         break;
@@ -454,9 +454,9 @@ u8 *subtitle_read_command(u8 *text) {
             text++;
         }
 #if VERSION == VERSION_PAL
-        obj->wait = (s16)tv_scale_frame_count((60.0f * value));
+        subtitle->wait = (s16)tv_scale_frame_count((60.0f * value));
 #else
-        obj->wait = (s16)(60.0f * value);
+        subtitle->wait = (s16)(60.0f * value);
 #endif
         break;
     }
@@ -471,11 +471,11 @@ u8 *subtitle_read_command(u8 *text) {
         while ((*text >= '0' && *text <= '9') || *text == '.') {
             text++;
         }
-        value -= obj->frame;
+        value -= subtitle->frame;
         if (value >= 0) {
-            obj->wait = value;
+            subtitle->wait = value;
         } else {
-            obj->wait = 0;
+            subtitle->wait = 0;
         }
         break;
     }
@@ -499,7 +499,7 @@ u8 *subtitle_read_command(u8 *text) {
         while ((*text >= '0' && *text <= '9') || *text == '.') {
             text++;
         }
-        obj->scale = value;
+        subtitle->scale = value;
         break;
     }
     default:

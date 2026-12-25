@@ -647,14 +647,14 @@ void stage_init_objects(void) {
     }
 }
 
-static inline void stage_reset_fog_channel(FogChannel *e) {
-    e->key.enabled = 0;
-    e->key.type = GX_FOG_PERSP_EXP2;
-    e->key.start = 0.0f;
-    e->key.end = 100.0f;
-    e->key.r = 0;
-    e->key.g = 0;
-    e->key.b = 0;
+static inline void stage_reset_fog_channel(FogChannel *channel) {
+    channel->key.enabled = 0;
+    channel->key.type = GX_FOG_PERSP_EXP2;
+    channel->key.start = 0.0f;
+    channel->key.end = 100.0f;
+    channel->key.r = 0;
+    channel->key.g = 0;
+    channel->key.b = 0;
 }
 
 void stage_init_fog(void) {
@@ -695,7 +695,7 @@ void stage_init_fog(void) {
 }
 
 intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarsest, f32 scale) {
-    AvModel *data;
+    AvModel *model;
     CourseModelLod *node;
     Vec3 center;
     f32 depth;
@@ -706,12 +706,12 @@ intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarses
     s32 i;
 
     node = lod_table->lods;
-    data = node->model;
-    if ((data == 0)) {
+    model = node->model;
+    if ((model == 0)) {
         return 0;
     }
 
-    mathutil_mtxA_tf_point(&data->center, &center);
+    mathutil_mtxA_tf_point(&model->center, &center);
     depth = -center.z;
     origin_depth = -av_system_mathutil_data->mtxA[2][3];
     if ((lod_table->flags & LODS_BY_DISTANCE) != 0) {
@@ -728,7 +728,7 @@ intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarses
         if (depth < FLT_EPSILON) {
             index = 0;
         } else {
-            diameter = 2.0f * data->radius;
+            diameter = 2.0f * model->radius;
             scale = diameter * scale;
             factor = depth * get_perspective_tan();
             for (index = 0; index < lod_table->count; index++, node++) {
@@ -763,7 +763,7 @@ intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarses
 AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_flags, f32 *outF, s32 coarsest, f32 scale) { s32 draw_lod_count;
     s32 lod_count;
     CourseModelSet *tbl;
-    struct AvModel *obj;
+    struct AvModel *model;
     CourseModelLod *e;
     s32 i;
     s32 last_fades;
@@ -782,8 +782,8 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
     size = scale;
     *outF = 1.0f;
     e = lod_table->lods;
-    obj = e->model;
-    if (obj == NULL) {
+    model = e->model;
+    if (model == NULL) {
         return NULL;
     }
     tbl = lod_table;
@@ -797,7 +797,7 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
     } else {
         result = main_float_max;
     }
-    mathutil_mtxA_tf_point(&obj->center, &pos);
+    mathutil_mtxA_tf_point(&model->center, &pos);
     depth = -pos.z;
     dist = -av_system_mathutil_data->mtxA[2][3];
     if (tbl->flags & LODS_BY_DISTANCE) {
@@ -815,7 +815,7 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
                     }
                     if (fades_twice) {
                         if (!(tbl->flags & LODS_SECOND_BY_DISTANCE)) {
-                            factor = 2.0f * obj->radius;
+                            factor = 2.0f * model->radius;
                             size = factor * size;
                             result = 240.0f * size / (depth * get_perspective_tan());
                         } else if (!last_fades) {
@@ -830,7 +830,7 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
         if (depth < FLT_EPSILON) {
             i = 0;
         } else {
-            f32 factorB = 2.0f * obj->radius;
+            f32 factorB = 2.0f * model->radius;
             f32 half_height;
             size = factorB * size;
             k = depth * get_perspective_tan();
@@ -893,7 +893,7 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
 AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_flags, f32 *outF, CourseModelSet *threshold_table, f32 scale) { s32 draw_lod_count;
     s32 lod_count;
     CourseModelSet *tbl;
-    struct AvModel *obj;
+    struct AvModel *model;
     CourseModelLod *e;
     s32 i;
     s32 last_fades;
@@ -909,8 +909,8 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
     CourseModelLod *p;
     Vec3 pos;
     *outF = 1.0f;
-    obj = lod_table->lods->model;
-    if (obj == NULL) {
+    model = lod_table->lods->model;
+    if (model == NULL) {
         return NULL;
     }
     if (threshold_table != NULL) {
@@ -929,7 +929,7 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
     } else {
         result = main_float_max;
     }
-    mathutil_mtxA_tf_point(&obj->center, &pos);
+    mathutil_mtxA_tf_point(&model->center, &pos);
     depth = -pos.z;
     if (lod_table->flags & LODS_BY_DISTANCE) {
         dist = -av_system_mathutil_data->mtxA[2][3];
@@ -937,7 +937,7 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
         dist = depth;
     }
     if (threshold_table != NULL) {
-        dist -= obj->radius;
+        dist -= model->radius;
     }
     if (tbl->flags & LODS_BY_DISTANCE) {
         if (dist < FLT_EPSILON) {
@@ -954,7 +954,7 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
                     }
                     if (fades_twice) {
                         if (!(tbl->flags & LODS_SECOND_BY_DISTANCE)) {
-                            factor = 2.0f * obj->radius;
+                            factor = 2.0f * model->radius;
                             scale = factor * scale;
                             result = 240.0f * scale / (depth * get_perspective_tan());
                         } else if (!last_fades) {
@@ -969,7 +969,7 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
         if (depth < FLT_EPSILON) {
             i = 0;
         } else {
-            f32 factorB = 2.0f * obj->radius;
+            f32 factorB = 2.0f * model->radius;
             f32 scaled = factorB * scale;
             f32 half_height;
             k = depth * get_perspective_tan();
@@ -998,7 +998,7 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
     }
     if (e->model != NULL && i < draw_lod_count) {
         if (threshold_table != NULL) {
-            obj = stage_get_last_lod_model((CourseModelSet *)(lod_table));
+            model = stage_get_last_lod_model((CourseModelSet *)(lod_table));
         }
         if (fades_twice) {
             f32 last_threshold;
@@ -1009,11 +1009,11 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
                 *outF = clampf(t, 0.0f, 1.0f);
             }
         }
-        if (*outF > 0.0f && obj != NULL) {
+        if (*outF > 0.0f && model != NULL) {
             if (out_flags != NULL) {
                 *out_flags = e->flags;
             }
-            return obj;
+            return model;
         }
     }
     if (out_flags != NULL) {
@@ -1028,7 +1028,7 @@ intptr_t stage_select_lod_model_unit_scale(CourseModelSet *lod_table) {
 
 AvModel *stage_get_last_lod_model(CourseModelSet *table) {
     s32 index;
-    CourseModelLod *entry;
+    CourseModelLod *lod;
 
     index = table->count - 1;
     if ((table->flags & LODS_LAST_FADES) != 0) {
@@ -1037,9 +1037,9 @@ AvModel *stage_get_last_lod_model(CourseModelSet *table) {
     if ((table->flags & LODS_SECOND_FADE) != 0) {
         index -= 2;
     }
-    entry = table->lods;
-    entry += index;
-    return entry->model;
+    lod = table->lods;
+    lod += index;
+    return lod->model;
 }
 
 void stage_update_object_anims(void) {

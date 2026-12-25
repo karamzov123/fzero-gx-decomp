@@ -1250,14 +1250,14 @@ static inline void background_advance_anim_frames(s32 *frame, s32 start, s32 end
 static s32 background_update_playing_motion(CourseObjectSkeleton *list) {
     s32 found = 0;
     s32 j = 0;
-    CourseMotionRange *entry = list->ranges;
+    CourseMotionRange *range = list->ranges;
     Skeleton *owner = list->skeleton;
     s32 *frame;
 
-    for (; j < list->count; j++, entry++) {
-        frame = &entry->frame[current_background.view];
+    for (; j < list->count; j++, range++) {
+        frame = &range->frame[current_background.view];
         if (*frame >= 0) {
-            owner->motion.frame = (f32)entry->lo + (*frame % (entry->hi - entry->lo));
+            owner->motion.frame = (f32)range->lo + (*frame % (range->hi - range->lo));
             skl_update(owner);
             found = 1;
             break;
@@ -1266,14 +1266,14 @@ static s32 background_update_playing_motion(CourseObjectSkeleton *list) {
     return found;
 }
 
-static inline void background_copy_object_transform(CourseObject *obj) {
-    CourseObjectMotion *dest = obj->motion;
+static inline void background_copy_object_transform(CourseObject *object) {
+    CourseObjectMotion *dest = object->motion;
 
-    dest->pos = obj->pos;
-    dest->rot_x = obj->rot_x;
-    dest->rot_y = obj->rot_y;
-    dest->rot_z = obj->rot_z;
-    dest->scale = obj->scale;
+    dest->pos = object->pos;
+    dest->rot_x = object->rot_x;
+    dest->rot_y = object->rot_y;
+    dest->rot_z = object->rot_z;
+    dest->scale = object->scale;
 }
 
 void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
@@ -1281,7 +1281,7 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
     CourseObject *first;
     CourseObjectAnim *anim;
     CourseObjectSkeleton *list;
-    CourseMotionRange *entry;
+    CourseMotionRange *range;
     CourseMesh *mesh;
     u32 mask;
     u32 bit;
@@ -1313,10 +1313,10 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
             }
             list = obj->skeleton;
             if (list) {
-                entry = list->ranges;
-                for (j = 0; j < list->count; j++, entry++) {
-                    if (entry->trigger_area >= 0) {
-                        entry->frame[0] = entry->frame[1] = entry->frame[2] = entry->frame[3] = -1;
+                range = list->ranges;
+                for (j = 0; j < list->count; j++, range++) {
+                    if (range->trigger_area >= 0) {
+                        range->frame[0] = range->frame[1] = range->frame[2] = range->frame[3] = -1;
                     }
                 }
             }
@@ -1356,18 +1356,18 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
                 done = 1;
             }
             if (list) {
-                entry = list->ranges;
-                for (j = 0; j < list->count; j++, entry++) {
+                range = list->ranges;
+                for (j = 0; j < list->count; j++, range++) {
                     if (current_background.steps[(obj->anim_flags >> ANIM_CLOCK_SHIFT) & 3] != 0) {
                         if (list->ranges->lo == 0 && list->ranges->hi == 0) {
                             if (list->skeleton) {
                                 frame = (s32)list->skeleton->motion.frame + 1;
-                                entry->frame[0] = entry->frame[1] = entry->frame[2] = entry->frame[3] = frame;
+                                range->frame[0] = range->frame[1] = range->frame[2] = range->frame[3] = frame;
                             }
                         } else if (anim) {
-                            background_advance_anim_frames(entry->frame, anim->start, anim->end, entry->trigger_area, obj->anim_flags & ANIM_NO_REPEAT);
+                            background_advance_anim_frames(range->frame, anim->start, anim->end, range->trigger_area, obj->anim_flags & ANIM_NO_REPEAT);
                         } else {
-                            background_advance_anim_frames(entry->frame, entry->lo, entry->hi, entry->trigger_area, obj->anim_flags & ANIM_NO_REPEAT);
+                            background_advance_anim_frames(range->frame, range->lo, range->hi, range->trigger_area, obj->anim_flags & ANIM_NO_REPEAT);
                         }
                     }
                 }
@@ -1810,7 +1810,7 @@ void background_setup_view(void) {
     Vec3 pos;
     CarProgress *progress;
     CarBody *car;
-    BackgroundState *data;
+    BackgroundState *state;
     u32 view_count;
     s32 slot;
     s32 bits;
@@ -1918,12 +1918,12 @@ void background_setup_view(void) {
     }
     current_background.lap_mask = bits;
     current_background.view_count_mask = background_get_view_count_mask();
-    data = &current_background;
-    data->draw_area_mask = draw_mask;
-    data->multi_view = data->view_count > 1;
-    data->underwater = underwater;
-    data->car = target;
-    data->view = slot;
+    state = &current_background;
+    state->draw_area_mask = draw_mask;
+    state->multi_view = state->view_count > 1;
+    state->underwater = underwater;
+    state->car = target;
+    state->view = slot;
     off = camera_is_live_course_shot() == 0;
     current_background.ord_entries_halved = off;
     current_background.saved_ord_entries = game_scene_work->entries;
@@ -1933,7 +1933,7 @@ void background_setup_view(void) {
         game_scene_work->entries += game_scene_work->maxEntries;
     }
     if (view_count == 1 && game_get_submode() == SMD_GAME_RACE_RESULT) {
-        data->multi_view = 1;
+        state->multi_view = 1;
     }
 }
 
@@ -2064,7 +2064,7 @@ void background_for_each_named_model(BackgroundNameRule *name_rules, NamedModelC
     static AvModelArchive **tables[] = {&background_model_archive, NULL};
     s32 n;
     u32 idx;
-    AvModelEntry *entry;
+    AvModelEntry *model_entry;
     AvModelArchive ***p;
     s32 slen;
     BackgroundNameRule *rule;
@@ -2081,10 +2081,10 @@ void background_for_each_named_model(BackgroundNameRule *name_rules, NamedModelC
             p++;
             continue;
         }
-        entry = archive->entries;
+        model_entry = archive->entries;
         n = archive->count;
-        for (; n > 0; n--, entry++) {
-            s = entry->name;
+        for (; n > 0; n--, model_entry++) {
+            s = model_entry->name;
             slen = strlen(s);
             rule = name_rules;
             for (idx = 0; rule->name != 0; idx++, rule++) {
@@ -2109,7 +2109,7 @@ void background_for_each_named_model(BackgroundNameRule *name_rules, NamedModelC
                     break;
                 }
                 if (res != 0) {
-                    ok = callback(idx, entry);
+                    ok = callback(idx, model_entry);
                 }
                 if (ok == 0) {
                     break;
@@ -2260,7 +2260,7 @@ static inline void background_start_named_motion(CourseObjectSkeleton *anim) {
     skl_set_motion(skel, 0, index & 0xFFFF);
 }
 
-void background_load_skeletons(CourseObject *obj, s32 count) {
+void background_load_skeletons(CourseObject *object, s32 count) {
     s32 skl_size;
     s32 mta_size;
     LoadHandle info;
@@ -2278,11 +2278,11 @@ void background_load_skeletons(CourseObject *obj, s32 count) {
     av_file_change_dir("motion");
     background_motions = alloc_zeroed_from_heap(__OSCurrHeap, 5 * sizeof(void *), "background.c", 0x8D3);
     background_skeletons = alloc_zeroed_from_heap(__OSCurrHeap, 5 * sizeof(void *), "background.c", 0x8D4);
-    for (i = 0; i < count; i++, obj++) {
-        if ((obj->flags & OBJECT_SKINNED) && obj->skeleton != NULL) {
+    for (i = 0; i < count; i++, object++) {
+        if ((object->flags & OBJECT_SKINNED) && object->skeleton != NULL) {
             for (j = 0; j < 5; j++) {
                 name = background_anim_models[j].name;
-                model_name = obj->models->lods->name;
+                model_name = object->models->lods->name;
                 nlen = strlen(name);
                 mlen = strlen(model_name);
                 diff = mlen - nlen;
@@ -2301,10 +2301,10 @@ void background_load_skeletons(CourseObject *obj, s32 count) {
                         }
                     }
                     if (skl[j] != NULL) {
-                        obj->skeleton->kind = j;
-                        obj->skeleton->skeleton =
+                        object->skeleton->kind = j;
+                        object->skeleton->skeleton =
                             alloc_from_heap(__OSCurrHeap, *skl[j] * sizeof(SkeletonJoint) + sizeof(Skeleton), "background.c", 0x8FC);
-                        skl_init(obj->skeleton->skeleton, (SkeletonJoint *)(obj->skeleton->skeleton + 1), skl[j]);
+                        skl_init(object->skeleton->skeleton, (SkeletonJoint *)(object->skeleton->skeleton + 1), skl[j]);
                     }
                     mta = background_motions;
                     if (mta[j] == NULL) {
@@ -2318,8 +2318,8 @@ void background_load_skeletons(CourseObject *obj, s32 count) {
                         }
                     }
                     if (mta[j] != NULL) {
-                        skl_set_motion_table(obj->skeleton->skeleton, mta[j]);
-                        background_start_named_motion(obj->skeleton);
+                        skl_set_motion_table(object->skeleton->skeleton, mta[j]);
+                        background_start_named_motion(object->skeleton);
                     }
                     break;
                 }
@@ -2372,12 +2372,12 @@ void background_free_skeletons(CourseObject *items, s32 count) {
     }
 }
 
-s32 background_register_start_model(s32 rule_index, AvModelEntry *entry) {
+s32 background_register_start_model(s32 rule_index, AvModelEntry *model_entry) {
     s32 result;
     if (rule_index == 0) {
-        current_background.board_model = entry->model;
+        current_background.board_model = model_entry->model;
     } else {
-        current_background.grid_model = entry->model;
+        current_background.grid_model = model_entry->model;
     }
     result = 0;
     if (current_background.board_model == 0 ||

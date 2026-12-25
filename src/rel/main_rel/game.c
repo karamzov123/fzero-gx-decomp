@@ -921,7 +921,7 @@ static inline void game_record_cup_win(u8 class_id, u8 cup_index, u8 car) {
     }
 }
 
-static inline void game_add_prize_parts(TicketMessage *p, s16 rank, s16 class_id, s16 cup_index) {
+static inline void game_add_prize_parts(TicketMessage *message, s16 rank, s16 class_id, s16 cup_index) {
     s32 i;
     s32 j;
     s32 level;
@@ -964,7 +964,7 @@ static inline void game_add_prize_parts(TicketMessage *p, s16 rank, s16 class_id
             id = entry[j];
             if (!game_progress_is_part_in_shop(id)) {
                 found = 1;
-                game_prize_message.parts[p->part_count++] = id;
+                game_prize_message.parts[message->part_count++] = id;
                 if (count != 5) {
                     break;
                 }
@@ -976,7 +976,7 @@ static inline void game_add_prize_parts(TicketMessage *p, s16 rank, s16 class_id
     }
 }
 
-static inline s32 game_add_special_parts(TicketMessage *p) {
+static inline s32 game_add_special_parts(TicketMessage *message) {
     s32 i;
     s32 found;
 
@@ -985,7 +985,7 @@ static inline s32 game_add_special_parts(TicketMessage *p) {
         s16 v = ranking_special_parts[i];
         if (!game_progress_is_part_in_shop(v)) {
             found = 1;
-            game_prize_message.parts[p->part_count++] = v;
+            game_prize_message.parts[message->part_count++] = v;
         }
     }
     return found;
@@ -1396,8 +1396,8 @@ void disp_ticket_message(void *context) {
     sprite_draw_nine_slice_tiled(&packet, (u32)(18.0f * fade), (u32)(45.0f * fade), w, h);
 }
 
-static inline s32 ticket_has_new_ghost(TicketMessage *obj) {
-    if (obj->staff_ghost == 0xff) {
+static inline s32 ticket_has_new_ghost(TicketMessage *message) {
+    if (message->staff_ghost == 0xff) {
         return 0;
     }
     if (ghost_is_staff_ghost_in_shop(game_race_state.course_id) != 0) {
@@ -1406,65 +1406,65 @@ static inline s32 ticket_has_new_ghost(TicketMessage *obj) {
     return 1;
 }
 
-static inline s32 ticket_has_new_chapter(TicketMessage *obj) {
-    if (obj->chapter == 0xff) {
+static inline s32 ticket_has_new_chapter(TicketMessage *message) {
+    if (message->chapter == 0xff) {
         return 0;
     }
-    if (game_progress_is_chapter_in_shop(obj->chapter & 0xf) != 0) {
-        return 0;
-    }
-    return 1;
-}
-
-static inline s32 ticket_has_new_music(TicketMessage *obj) {
-    if (obj->music == 0xff) {
-        return 0;
-    }
-    if (game_progress_is_music_in_shop(obj->music) != 0) {
+    if (game_progress_is_chapter_in_shop(message->chapter & 0xf) != 0) {
         return 0;
     }
     return 1;
 }
 
-void ticket_control(TicketMessage *obj) {
+static inline s32 ticket_has_new_music(TicketMessage *message) {
+    if (message->music == 0xff) {
+        return 0;
+    }
+    if (game_progress_is_music_in_shop(message->music) != 0) {
+        return 0;
+    }
+    return 1;
+}
+
+void ticket_control(TicketMessage *message) {
     u8 threshold;
     f32 v;
     f32 t;
 
-    if (obj->timer == 0x78) {
+    if (message->timer == 0x78) {
         sound_se_play_always(SE_DIALOG_DECIDE);
     }
-    if (++obj->timer > 0x78) {
-        t = obj->timer - 0x78;
+    if (++message->timer > 0x78) {
+        t = message->timer - 0x78;
         if (t > 15.0f) {
-            threshold = obj->part_count + obj->car_count + obj->arcade_count + 4;
-            obj->timer = 0;
-            obj->page++;
-            if (obj->page == 1 && !ticket_has_new_ghost(obj)) {
-                obj->page = 2;
+            threshold = message->part_count + message->car_count + message->arcade_count + 4;
+            message->timer = 0;
+            message->page++;
+            if (message->page == 1 && !ticket_has_new_ghost(message)) {
+                message->page = 2;
             }
-            if (obj->page == 2 && !ticket_has_new_chapter(obj)) {
-                obj->page = 3;
+            if (message->page == 2 && !ticket_has_new_chapter(message)) {
+                message->page = 3;
             }
-            if (obj->page == 3 && !ticket_has_new_music(obj)) {
-                obj->page = 4;
+            if (message->page == 3 && !ticket_has_new_music(message)) {
+                message->page = 4;
             }
-            if (obj->page >= threshold) {
+            if (message->page >= threshold) {
                 game_reset_prize_message();
                 event_finish_current();
                 return;
             }
             t = 15.0f;
-            game_format_prize_message(obj);
+            game_format_prize_message(message);
         }
-        obj->open = 1.0f - t / 15.0f;
+        message->open = 1.0f - t / 15.0f;
     } else {
-        v = obj->timer / 15.0f;
-        obj->open = v;
+        v = message->timer / 15.0f;
+        message->open = v;
         if (v > 1.0f) {
-            obj->open = 1.0f;
-            if (obj->timer == 0x78) {
-                obj->timer = 0x77;
+            message->open = 1.0f;
+            if (message->timer == 0x78) {
+                message->timer = 0x77;
             }
         }
     }
@@ -1501,7 +1501,7 @@ static void game_save_vs_result(void)
 void game_save_race_result(s32 finished)
 {
     s32 i;
-    MachineRecord *buf;
+    MachineRecord *machine;
     s32 j;
     RaceResultEntry *e;
     GamePlayer *player;
@@ -1510,7 +1510,7 @@ void game_save_race_result(s32 finished)
         return;
     }
     game_calc_standings();
-    buf = game_machine_records;
+    machine = game_machine_records;
     game_race_result.player_count = 0;
     for (j = i = 0; j < 30 && i < game_race_state.racer_count; j++, i++) {
         player = &game_race_state.players[i];
@@ -1519,7 +1519,7 @@ void game_save_race_result(s32 finished)
         e->car = player->car;
         e->color = game_racer_colors[i];
         if (game_racer_entrants[i] != 0) {
-            e->machine = &buf[i];
+            e->machine = &machine[i];
         } else {
             e->machine = NULL;
         }
@@ -1629,11 +1629,11 @@ void to_gameover_event(void *context) {
         s32 active = game_race_exit_pending;
         game_next_submode = SMD_GAME_OVER;
         if (active) {
-            RaceState *object = &game_race_state;
+            RaceState *race = &game_race_state;
             u32 result;
             game_step_blocks_pause_menu = 0;
-            if (object->race_exit != 0) {
-                result = object->race_exit(object);
+            if (race->race_exit != 0) {
+                result = race->race_exit(race);
                 game_apply_step_flags(result);
                 if (result & RACE_STEP_DONE) {
                     return;
@@ -1883,34 +1883,34 @@ void game_calc_pilot_points(GamePlayer *player, CarBody *racer) {
 }
 
 void game_record_racer_result(CarBody *racer) {
-    RaceState *st = &game_race_state;
+    RaceState *race = &game_race_state;
     CarProgress *info = racer->progress;
-    GamePlayer *player = &st->players[racer->index];
+    GamePlayer *player = &race->players[racer->index];
     s32 i;
     s32 mult;
 
-    u8 k = st->race_index;
+    u8 k = race->race_index;
 
     if (player->race_places[k] != 0xFE && player->race_places[k] != 0xFF) {
         return;
     }
     player->race_times[k] = (info->total_time.min << 20) | (info->total_time.sec << 12) | info->total_time.ms;
-    player->best_lap_times[st->race_index] = (info->best_lap_time.min << 20) | (info->best_lap_time.sec << 12) | info->best_lap_time.ms;
+    player->best_lap_times[race->race_index] = (info->best_lap_time.min << 20) | (info->best_lap_time.sec << 12) | info->best_lap_time.ms;
     if (racer->max_speed > 9999.0f) {
-        player->max_speeds[st->race_index] = 9999;
+        player->max_speeds[race->race_index] = 9999;
     } else {
-        player->max_speeds[st->race_index] = racer->max_speed;
+        player->max_speeds[race->race_index] = racer->max_speed;
     }
     if (racer->destroy_count > 30) {
-        player->race_destroy_counts[st->race_index] = 30;
+        player->race_destroy_counts[race->race_index] = 30;
     } else {
-        player->race_destroy_counts[st->race_index] = racer->destroy_count;
+        player->race_destroy_counts[race->race_index] = racer->destroy_count;
     }
     if (!(racer->flags & BODY_FINISHED)) {
-        player->race_places[st->race_index] = 0xFE;
+        player->race_places[race->race_index] = 0xFE;
         if (game_race_state.mode != RACE_MODE_VS_BATTLE) {
-            player->race_points[st->race_index] = 0;
-            player->race_scores[st->race_index] = 0;
+            player->race_points[race->race_index] = 0;
+            player->race_scores[race->race_index] = 0;
         }
     } else {
         s16 id = racer->index;
@@ -1920,24 +1920,24 @@ void game_record_racer_result(CarBody *racer) {
                 break;
             }
         }
-        player->race_places[st->race_index] = i;
-        player->race_scores[st->race_index] = 0;
+        player->race_places[race->race_index] = i;
+        player->race_scores[race->race_index] = 0;
         if (game_race_state.mode != RACE_MODE_VS_BATTLE) {
             if (i < 30) {
-                player->race_points[st->race_index] = game_race_points_by_place[i];
+                player->race_points[race->race_index] = game_race_points_by_place[i];
             } else {
-                player->race_points[st->race_index] = 0;
+                player->race_points[race->race_index] = 0;
             }
         }
-        player->total_points += player->race_points[st->race_index];
-        mult = 4 - player->race_places[st->race_index];
+        player->total_points += player->race_points[race->race_index];
+        mult = 4 - player->race_places[race->race_index];
         if (mult < 1) {
             mult = 1;
         } else if (mult == 4) {
             mult++;
         }
-        player->race_scores[st->race_index] = mult * (racer->points + player->race_points[st->race_index] * 2);
-        player->total_score += player->race_scores[st->race_index];
+        player->race_scores[race->race_index] = mult * (racer->points + player->race_points[race->race_index] * 2);
+        player->total_score += player->race_scores[race->race_index];
     }
     game_calc_pilot_points(player, racer);
 }
@@ -2842,14 +2842,14 @@ void next_stage_gap(void *context)
 /* GameRestart_gap: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
-static inline void game_save_prev_places(RaceState *gs)
+static inline void game_save_prev_places(RaceState *race)
 {
     s32 i;
-    GamePlayer *q;
+    GamePlayer *player;
 
-    for (i = 0; i < gs->racer_count; i++) {
-        q = &gs->players[i];
-        q->prev_rank = q->rank;
+    for (i = 0; i < race->racer_count; i++) {
+        player = &race->players[i];
+        player->prev_rank = player->rank;
     }
 }
 
@@ -2941,25 +2941,25 @@ void game_init_cars(void)
 {
     s8 port_cars[4];
     u32 bits[4] = { 0x80000000, 0x40000000, 0x20000000, 0x10000000 };
-    CarLoadEntry *entry;
-    CarBody *res;
+    CarLoadEntry *load_entry;
+    CarBody *body;
     MachineEntrant *sub;
     MachineRecord *record;
     int heap;
     s32 i;
     s16 port;
-    GamePlayer *pl;
+    GamePlayer *player;
     s8 t;
     s32 k;
 
     car_get_port_cars(port_cars);
     for (i = 0; i < game_race_state.racer_count; i++) {
-        entry = &game_car_entries[i];
-        car_init_load_entry(game_racer_cars[i], entry);
-        entry->index = i;
-        entry->color_mask = game_racer_colors[i];
-        entry->flags = game_racer_car_flags[i];
-        entry->lod_mask = car_get_load_lod_mask(1);
+        load_entry = &game_car_entries[i];
+        car_init_load_entry(game_racer_cars[i], load_entry);
+        load_entry->index = i;
+        load_entry->color_mask = game_racer_colors[i];
+        load_entry->flags = game_racer_car_flags[i];
+        load_entry->lod_mask = car_get_load_lod_mask(1);
         port = -1;
         for (k = 0; k < 4; k++) {
             if (port_cars[k] == i) {
@@ -2969,92 +2969,92 @@ void game_init_cars(void)
         }
         if (i < game_race_state.player_count) {
             if (game_race_state.player_count > 1) {
-                entry->lod_mask = car_get_load_lod_mask(2);
-                switch (entry->color_mask) {
+                load_entry->lod_mask = car_get_load_lod_mask(2);
+                switch (load_entry->color_mask) {
                 case CAR_COLOR_CV(0):
-                    entry->color_mask = CAR_COLOR_SV(0);
+                    load_entry->color_mask = CAR_COLOR_SV(0);
                     break;
                 case CAR_COLOR_CV(1):
-                    entry->color_mask = CAR_COLOR_SV(1);
+                    load_entry->color_mask = CAR_COLOR_SV(1);
                     break;
                 case CAR_COLOR_CV(2):
-                    entry->color_mask = CAR_COLOR_SV(2);
+                    load_entry->color_mask = CAR_COLOR_SV(2);
                     break;
                 case CAR_COLOR_CV(3):
-                    entry->color_mask = CAR_COLOR_SV(3);
+                    load_entry->color_mask = CAR_COLOR_SV(3);
                     break;
                 }
             } else {
-                entry->lod_mask = car_get_load_lod_mask(0);
-                entry->flags |= bits[i];
+                load_entry->lod_mask = car_get_load_lod_mask(0);
+                load_entry->flags |= bits[i];
             }
             if (port != -1) {
                 record = game_get_machine_records_ptr() + port;
-                parts_copy_from_record(entry, record);
+                parts_copy_from_record(load_entry, record);
             }
         }
         if (game_race_state.player_count == 0) {
             if (i < game_demo_player_car_count || i == 0) {
-                entry->lod_mask = car_get_load_lod_mask(0);
-                entry->flags |= CAR_LOAD_PORT(0);
-                entry->color_mask = CAR_COLOR_CV(0);
+                load_entry->lod_mask = car_get_load_lod_mask(0);
+                load_entry->flags |= CAR_LOAD_PORT(0);
+                load_entry->color_mask = CAR_COLOR_CV(0);
             }
         }
     }
     heap = OSSetCurrentHeap(game_race_heap);
-    res = car_init_bodies(game_main_event_manager, game_draw_event_manager, game_car_entries,
+    body = car_init_bodies(game_main_event_manager, game_draw_event_manager, game_car_entries,
                      game_race_state.racer_count);
     game_heap_report(__OSCurrHeap);
     OSSetCurrentHeap(heap);
     for (i = 0; i < game_race_state.racer_count; i++) {
-        pl = &game_race_state.players[i];
-        pl->name = res[i].name;
-        t = res[i].camera_slot;
+        player = &game_race_state.players[i];
+        player->name = body[i].name;
+        t = body[i].camera_slot;
         if (t != -1) {
-            game_car_player_ports[t] = res[i].port;
+            game_car_player_ports[t] = body[i].port;
         }
         game_race_state.standings[i] = i;
-        game_race_state.records[i] = res[i].progress;
-        pl->body = 0xFF;
-        pl->cockpit = 0xFF;
-        pl->booster = 0xFF;
-        pl->stock_car = res[i].kind;
-        pl->car = res[i].kind;
-        pl->balance = game_racer_balances[i];
-        pl->cleared_halfword_22 = 0;
-        pl->place_points = 0;
-        pl->cleared_halfword_8A = 0;
-        pl->destroy_points = 0;
-        pl->total_time_points = 0;
-        pl->safe_driving_points = 0;
-        pl->booster_points = 0;
-        pl->max_speed_points = 0;
-        pl->champion_points = 0;
-        pl->target_time_points = 0;
-        pl->cleared_halfword_9A = 0;
-        pl->special_points = 0;
+        game_race_state.records[i] = body[i].progress;
+        player->body = 0xFF;
+        player->cockpit = 0xFF;
+        player->booster = 0xFF;
+        player->stock_car = body[i].kind;
+        player->car = body[i].kind;
+        player->balance = game_racer_balances[i];
+        player->cleared_halfword_22 = 0;
+        player->place_points = 0;
+        player->cleared_halfword_8A = 0;
+        player->destroy_points = 0;
+        player->total_time_points = 0;
+        player->safe_driving_points = 0;
+        player->booster_points = 0;
+        player->max_speed_points = 0;
+        player->champion_points = 0;
+        player->target_time_points = 0;
+        player->cleared_halfword_9A = 0;
+        player->special_points = 0;
         if (game_race_state.mode == RACE_MODE_TIME_ATTACK && i == 0) {
             event_set_manager(game_main_event_manager);
-            game_car_status_check_event = event_set("car_status_check", car_status_check, res, 0x1E);
+            game_car_status_check_event = event_set("car_status_check", car_status_check, body, 0x1E);
         }
         sub = game_racer_entrants[i];
         if (sub != NULL) {
-            pl->balance = sub->balance;
+            player->balance = sub->balance;
             if (sub->car >= CAR_GARAGE) {
 #if VERSION != VERSION_JPN
-                t = res[i].port;
+                t = body[i].port;
                 if (t != -1)
 #endif
                 {
                     record = &game_machine_records[VERSION_SELECT(t, t, i)];
-                    pl->stock_car = record->car;
-                    pl->car = record->entrant.car;
-                    pl->body = record->parts[0].id;
-                    pl->cockpit = record->parts[1].id;
-                    pl->booster = record->parts[2].id;
+                    player->stock_car = record->car;
+                    player->car = record->entrant.car;
+                    player->body = record->parts[0].id;
+                    player->cockpit = record->parts[1].id;
+                    player->booster = record->parts[2].id;
                 }
             } else {
-                pl->stock_car = pl->car = sub->car;
+                player->stock_car = player->car = sub->car;
             }
         }
     }
@@ -3078,9 +3078,9 @@ static void game_keep_goal_record(CarBody *racer)
 }
 
 void game_update_course_records(u32 race_index) {
-    GamePlayer *res = &game_race_state.players[0];
-    u32 time = res->race_times[race_index];
-    u32 lap = res->best_lap_times[race_index];
+    GamePlayer *player = &game_race_state.players[0];
+    u32 time = player->race_times[race_index];
+    u32 lap = player->best_lap_times[race_index];
     u32 i;
 
     for (i = 0; i < 10; i++) {
@@ -3097,51 +3097,51 @@ void game_update_course_records(u32 race_index) {
     if (game_new_ranking_place < 10) {
         game_course_records->ranking[game_new_ranking_place].time = time;
         game_course_records->ranking[game_new_ranking_place].lap = lap;
-        game_course_records->ranking[game_new_ranking_place].speed = res->max_speeds[race_index];
-        game_course_records->ranking[game_new_ranking_place].car = res->car;
-        game_course_records->ranking[game_new_ranking_place].stock_car = res->stock_car;
-        game_course_records->ranking[game_new_ranking_place].balance = res->balance;
-        game_course_records->ranking[game_new_ranking_place].body = res->body;
-        game_course_records->ranking[game_new_ranking_place].cockpit = res->cockpit;
-        game_course_records->ranking[game_new_ranking_place].booster = res->booster;
+        game_course_records->ranking[game_new_ranking_place].speed = player->max_speeds[race_index];
+        game_course_records->ranking[game_new_ranking_place].car = player->car;
+        game_course_records->ranking[game_new_ranking_place].stock_car = player->stock_car;
+        game_course_records->ranking[game_new_ranking_place].balance = player->balance;
+        game_course_records->ranking[game_new_ranking_place].body = player->body;
+        game_course_records->ranking[game_new_ranking_place].cockpit = player->cockpit;
+        game_course_records->ranking[game_new_ranking_place].booster = player->booster;
     }
 
     if (lap < game_course_records->best_lap.time) {
         game_new_best_lap = 1;
         game_course_records->best_lap.time = lap;
         game_course_records->best_lap.lap = lap;
-        game_course_records->best_lap.speed = res->max_speeds[race_index];
-        game_course_records->best_lap.car = res->car;
-        game_course_records->best_lap.stock_car = res->stock_car;
-        game_course_records->best_lap.balance = res->balance;
-        game_course_records->best_lap.body = res->body;
-        game_course_records->best_lap.cockpit = res->cockpit;
-        game_course_records->best_lap.booster = res->booster;
+        game_course_records->best_lap.speed = player->max_speeds[race_index];
+        game_course_records->best_lap.car = player->car;
+        game_course_records->best_lap.stock_car = player->stock_car;
+        game_course_records->best_lap.balance = player->balance;
+        game_course_records->best_lap.body = player->body;
+        game_course_records->best_lap.cockpit = player->cockpit;
+        game_course_records->best_lap.booster = player->booster;
     } else {
         game_new_best_lap = 0;
     }
 
-    if (game_course_records->max_speed < res->max_speeds[race_index]) {
+    if (game_course_records->max_speed < player->max_speeds[race_index]) {
         game_new_max_speed = 1;
-        game_course_records->max_speed = res->max_speeds[race_index];
-        game_course_records->max_speed_car = res->car;
-        game_course_records->max_speed_stock_car = res->stock_car;
-        game_course_records->max_speed_balance = res->balance;
-        game_course_records->max_speed_body = res->body;
-        game_course_records->max_speed_cockpit = res->cockpit;
-        game_course_records->max_speed_booster = res->booster;
+        game_course_records->max_speed = player->max_speeds[race_index];
+        game_course_records->max_speed_car = player->car;
+        game_course_records->max_speed_stock_car = player->stock_car;
+        game_course_records->max_speed_balance = player->balance;
+        game_course_records->max_speed_body = player->body;
+        game_course_records->max_speed_cockpit = player->cockpit;
+        game_course_records->max_speed_booster = player->booster;
     } else {
         game_new_max_speed = 0;
     }
 
     game_race_state.new_record.lap = lap;
-    game_race_state.new_record.speed = res->max_speeds[race_index];
-    game_race_state.new_record.car = res->car;
-    game_race_state.new_record.stock_car = res->stock_car;
-    game_race_state.new_record.balance = res->balance;
-    game_race_state.new_record.body = res->body;
-    game_race_state.new_record.cockpit = res->cockpit;
-    game_race_state.new_record.booster = res->booster;
+    game_race_state.new_record.speed = player->max_speeds[race_index];
+    game_race_state.new_record.car = player->car;
+    game_race_state.new_record.stock_car = player->stock_car;
+    game_race_state.new_record.balance = player->balance;
+    game_race_state.new_record.body = player->body;
+    game_race_state.new_record.cockpit = player->cockpit;
+    game_race_state.new_record.booster = player->booster;
     game_race_state.new_record.time = ((game_scene_work->race_min << 20) & 0xFF00000) | (game_scene_work->race_sec << 12) | game_scene_work->race_ms;
 
     ranking_alloc();
@@ -3312,32 +3312,32 @@ void game_update_retired_racer(CarBody *racer, s32 port) {
     game_record_racer_result(racer);
 }
 
-int game_check_racer_retired(CarBody* obj) {
+int game_check_racer_retired(CarBody* body) {
     s32 cond;
     f32 lim;
     f32 fv;
     s32 flags;
 
     if (!(game_race_state.flags & RACE_FLAG_NO_RETIRE)) {
-        if (obj->flags & BODY_RETIRED) {
+        if (body->flags & BODY_RETIRED) {
             return 1;
         }
-        if (obj->flags2 & BODY2_WRECKED) {
+        if (body->flags2 & BODY2_WRECKED) {
             return 1;
         }
-        flags = obj->flags;
+        flags = body->flags;
         if (flags & BODY_OUT_OF_COURSE) {
-            if (obj->camera_slot != -1) {
-                game_result_hide_messages(obj->camera_slot);
+            if (body->camera_slot != -1) {
+                game_result_hide_messages(body->camera_slot);
             }
             return 1;
         }
-        if (obj->flags & BODY_ENERGY_OUT) {
-            if (obj->camera_slot != -1) {
-                game_result_hide_messages(obj->camera_slot);
+        if (body->flags & BODY_ENERGY_OUT) {
+            if (body->camera_slot != -1) {
+                game_result_hide_messages(body->camera_slot);
             }
             if (game_race_state.mode != RACE_MODE_STORY) {
-                if ((obj->flags & BODY_CPU) || obj->speed < 1.0f) {
+                if ((body->flags & BODY_CPU) || body->speed < 1.0f) {
                     return 1;
                 }
             } else {
@@ -3347,7 +3347,7 @@ int game_check_racer_retired(CarBody* obj) {
     }
 
     if ((game_race_state.flags & RACE_FLAG_TIME_LIMIT) && game_race_state.time_limit_frames == 0) {
-        fv = obj->speed;
+        fv = body->speed;
         if (game_time_limit_frame_counter < 0x12c) {
             lim = 1.0f;
         } else if (game_time_limit_frame_counter < 0x258) {
@@ -3357,24 +3357,24 @@ int game_check_racer_retired(CarBody* obj) {
             fv = 0.0f;
         }
         cond = fv < lim;
-        cond |= obj->restart_timer != 0;
-        if (obj->flags & BODY_OUT_OF_COURSE) {
+        cond |= body->restart_timer != 0;
+        if (body->flags & BODY_OUT_OF_COURSE) {
             cond = 1;
         }
         game_stopped_frames++;
         if (cond) {
             if (game_stopped_frames > 0x1e) {
-                obj->flags |= BODY_TIME_UP;
+                body->flags |= BODY_TIME_UP;
                 return 1;
             }
         }
     }
 
     if ((RACE_FLAG_SLOW_DOWN & game_race_state.flags)) {
-        obj->flags |= BODY_TIME_UP;
+        body->flags |= BODY_TIME_UP;
         return 1;
     }
-    if (!(obj->flags & (BODY_FINISHED | BODY_CPU)) && game_after_finish_frames > 0x1a4) {
+    if (!(body->flags & (BODY_FINISHED | BODY_CPU)) && game_after_finish_frames > 0x1a4) {
         return 1;
     }
     return 0;
@@ -3914,7 +3914,7 @@ static inline void game_goto_select(void) {
 
 void game_update_pause_menu(void)
 {
-    RaceState *gs;
+    RaceState *race;
     s32 code;
     s32 j;
 
@@ -3974,8 +3974,8 @@ void game_update_pause_menu(void)
         {
             u8 i;
 
-            gs = &game_race_state;
-            for (i = 0; i < gs->player_count; i++) {
+            race = &game_race_state;
+            for (i = 0; i < race->player_count; i++) {
                 game_keep_goal_record(car_get_body(i));
             }
         }
@@ -4180,15 +4180,15 @@ static inline void sound_slot_pick(s32 i)
 }
 
 void sound_init(void *context) {
-    SoundStreams *obj = context;
+    SoundStreams *streams = context;
     s8 i;
 
-    if (obj != NULL) {
-        if (obj->bgm == 0) {
-            obj->bgm = ADXT_Create(2, obj->bgm_work, sizeof(obj->bgm_work));
+    if (streams != NULL) {
+        if (streams->bgm == 0) {
+            streams->bgm = ADXT_Create(2, streams->bgm_work, sizeof(streams->bgm_work));
         }
-        if (obj->voice == 0) {
-            obj->voice = ADXT_Create(2, obj->voice_work, sizeof(obj->voice_work));
+        if (streams->voice == 0) {
+            streams->voice = ADXT_Create(2, streams->voice_work, sizeof(streams->voice_work));
         }
     }
     sound_send_system_command(0x10, SND_BANK_VOLUME, 0x7F);
@@ -4472,7 +4472,7 @@ void game_reset_race(void) {
 void game_setup_race_start(void)
 {
     u32 result;
-    RaceState *st;
+    RaceState *race;
 
     game_wait_for_loads();
     if (mode_current != MD_TITLE && mode_current != MD_REPLAY) {
@@ -4522,9 +4522,9 @@ void game_setup_race_start(void)
     event_set_manager(game_main_event_manager);
     car_reset_cpu_drivers();
     car_restore_all_player_control();
-    st = &game_race_state;
-    if (st->race_index != 0) {
-        car_set_grid_race_state(st);
+    race = &game_race_state;
+    if (race->race_index != 0) {
+        car_set_grid_race_state(race);
     } else {
         car_set_grid_race_state(NULL);
     }
@@ -4588,7 +4588,7 @@ void game_setup_race_start(void)
     game_race_state.start_time = OSGetTime();
     game_race_state.dummy_frame_count = 0;
     if (game_race_state.mode != RACE_MODE_GRAND_PRIX) {
-        st->race_index = 0;
+        race->race_index = 0;
     }
     if (!(game_race_state.flags & RACE_FLAG_SKIP_INTRO)) {
         event_set_manager(game_main_event_manager);
@@ -6108,16 +6108,16 @@ static inline void game_award_vs_points(void)
 {
     s32 k;
     s32 slot;
-    GamePlayer *p;
+    GamePlayer *player;
 
     for (k = 0; k < game_race_state.racer_count; k++) {
         slot = game_race_state.rank_order[k];
-        p = &game_race_state.players[slot];
+        player = &game_race_state.players[slot];
         game_race_state.vs_points[slot] += ranking_vs_points[k];
         if (k == 0) {
             game_race_state.vs_win_counts[slot]++;
         }
-        p->race_points[0] = ranking_vs_points[k];
+        player->race_points[0] = ranking_vs_points[k];
     }
 }
 
@@ -6325,25 +6325,25 @@ static inline void game_fill_unfinished_places(void)
 {
     s32 k;
     s32 i;
-    GamePlayer *p;
+    GamePlayer *player;
     for (i = 0; i < game_race_state.racer_count; i++) {
-        p = &game_race_state.players[i];
-        if (p->race_places[game_race_state.race_index] == 0xFF) {
+        player = &game_race_state.players[i];
+        if (player->race_places[game_race_state.race_index] == 0xFF) {
             for (k = 0; k < game_race_state.racer_count; k++) {
                 if (i == game_race_state.rank_order[k]) {
                     break;
                 }
             }
-            p->race_places[game_race_state.race_index] = k;
-            p->race_scores[game_race_state.race_index] = 0;
+            player->race_places[game_race_state.race_index] = k;
+            player->race_scores[game_race_state.race_index] = 0;
             if (game_race_state.mode != RACE_MODE_VS_BATTLE) {
                 if (k < 30) {
-                    p->race_points[game_race_state.race_index] = game_race_points_by_place[k];
+                    player->race_points[game_race_state.race_index] = game_race_points_by_place[k];
                 } else {
-                    p->race_points[game_race_state.race_index] = 0;
+                    player->race_points[game_race_state.race_index] = 0;
                 }
             }
-            p->total_points += p->race_points[game_race_state.race_index];
+            player->total_points += player->race_points[game_race_state.race_index];
         }
     }
 }
@@ -7522,74 +7522,74 @@ static inline void game_step_menu_widget_colors(GameMenuWidget *self) {
     }
 }
 
-void game_draw_menu_widget_confirm(GameMenuWidget *obj) {
+void game_draw_menu_widget_confirm(GameMenuWidget *widget) {
     f32 h;
     f32 fade;
     f32 lineH;
     s32 i;
     char *text;
 
-    fade = obj->open;
-    text = bg_win_translate_string(obj->text);
+    fade = widget->open;
+    text = bg_win_translate_string(widget->text);
     font_reset();
     font_enable_shadow();
-    font_set_z(obj->z - 0.001f);
+    font_set_z(widget->z - 0.001f);
     font_set_align(TEXT_CENTER);
     font_set_space_scale(0.4f);
     font_enable_flags(FONT_PROPORTIONAL);
     font_set_type(FONT_ASC_24x24);
-    font_set_scale(0.75f, 0.75f * obj->open);
-    obj->width = (s32)(150.0f + font_get_max_width(text));
-    if (obj->width < 360.0f) {
-        obj->width = 360.0f;
+    font_set_scale(0.75f, 0.75f * widget->open);
+    widget->width = (s32)(150.0f + font_get_max_width(text));
+    if (widget->width < 360.0f) {
+        widget->width = 360.0f;
     }
     h = font_get_height(text);
     lineH = 30.0f + h;
     h *= 0.3f;
-    obj->height = 90.0f + lineH;
+    widget->height = 90.0f + lineH;
     font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
-    font_set_alpha(obj->open);
-    font_set_pos(obj->x, h + ((obj->y - lineH) + (1.0f - fade) * lineH));
+    font_set_alpha(widget->open);
+    font_set_pos(widget->x, h + ((widget->y - lineH) + (1.0f - fade) * lineH));
     font_print(text);
-    font_set_pos(obj->x, h + ((obj->y - 10.0f) + 10.0f * (1.0f - fade)));
+    font_set_pos(widget->x, h + ((widget->y - 10.0f) + 10.0f * (1.0f - fade)));
 #if VERSION == VERSION_JPN
     font_print(bg_win_translate_string("Are you sure?"));
 #endif
     for (i = 0; i < 2; i++) {
         char *labels[2] = {"YES", "NO"};
-        GXColor color = (&obj->yes_color)[i];
+        GXColor color = (&widget->yes_color)[i];
         f32 alpha;
 
         font_set_color(color);
-        alpha = fade * ((&obj->yes_color)[i].a / 255.0f);
+        alpha = fade * ((&widget->yes_color)[i].a / 255.0f);
         if (alpha < 0.0f) {
             alpha = 0.0f;
         }
         font_set_alpha(alpha);
-        font_set_pos((obj->x - 90.0f) + (i * 180), h + (obj->y + 20.0f * fade));
+        font_set_pos((widget->x - 90.0f) + (i * 180), h + (widget->y + 20.0f * fade));
         font_print(bg_win_translate_string(labels[i]));
     }
 }
 
-void game_init_menu_widget(GameMenuWidget *obj) {
-    mem_util_set(obj, 0, 0x30);
-    obj->z = 0.0006f;
+void game_init_menu_widget(GameMenuWidget *widget) {
+    mem_util_set(widget, 0, 0x30);
+    widget->z = 0.0006f;
     {
         GXColor color = {0xFF, 0xFF, 0xFF, 0x96};
-        obj->no_color = color;
+        widget->no_color = color;
     }
-    obj->yes_color = obj->no_color;
-    obj->x = 320.0f;
-    obj->y = 240.0f;
-    obj->width = 200.0f;
-    obj->height = 200.0f;
-    obj->flags |= MENU_WIDGET_OPEN;
+    widget->yes_color = widget->no_color;
+    widget->x = 320.0f;
+    widget->y = 240.0f;
+    widget->width = 200.0f;
+    widget->height = 200.0f;
+    widget->flags |= MENU_WIDGET_OPEN;
 }
 
-void game_update_menu_widget(GameMenuWidget *obj) {
-    switch (obj->state) {
+void game_update_menu_widget(GameMenuWidget *widget) {
+    switch (widget->state) {
     case 2:
-        game_step_menu_widget_colors(obj);
+        game_step_menu_widget_colors(widget);
         break;
     case 0:
     case 1:
@@ -7597,20 +7597,20 @@ void game_update_menu_widget(GameMenuWidget *obj) {
     default:
         return;
     }
-    if (obj->answer != obj->last_answer) {
+    if (widget->answer != widget->last_answer) {
         sound_se_play_always(SE_DIALOG_MOVE);
-        obj->last_answer = obj->answer;
+        widget->last_answer = widget->answer;
     }
-    if (obj->flags & MENU_WIDGET_DECIDED) {
+    if (widget->flags & MENU_WIDGET_DECIDED) {
         sound_se_play_always(SE_DIALOG_DECIDE);
-        obj->flags &= ~(MENU_WIDGET_OPEN | MENU_WIDGET_DECIDED);
-    } else if (obj->flags & MENU_WIDGET_CANCELLED) {
+        widget->flags &= ~(MENU_WIDGET_OPEN | MENU_WIDGET_DECIDED);
+    } else if (widget->flags & MENU_WIDGET_CANCELLED) {
         sound_se_play_always(SE_DIALOG_CANCEL);
-        obj->flags &= ~(MENU_WIDGET_OPEN | MENU_WIDGET_CANCELLED);
+        widget->flags &= ~(MENU_WIDGET_OPEN | MENU_WIDGET_CANCELLED);
     }
 }
 
-void GameMenuWidgetDisp(GameMenuWidget *obj) {
+void GameMenuWidgetDisp(GameMenuWidget *widget) {
     f32 scale;
     s32 width;
     s32 height;
@@ -7618,50 +7618,50 @@ void GameMenuWidgetDisp(GameMenuWidget *obj) {
     s32 frameHeight;
     FontDrawPacket packet;
 
-    if (obj->flags & MENU_WIDGET_OPEN) {
-        if (obj->open < 0.92f) {
-            obj->open += 0.08f;
+    if (widget->flags & MENU_WIDGET_OPEN) {
+        if (widget->open < 0.92f) {
+            widget->open += 0.08f;
         } else {
-            obj->open = 1.0f;
+            widget->open = 1.0f;
         }
     } else {
-        if (obj->open > 0.08f) {
-            obj->open -= 0.08f;
+        if (widget->open > 0.08f) {
+            widget->open -= 0.08f;
         } else {
-            obj->open = 0.0f;
+            widget->open = 0.0f;
             return;
         }
     }
-    scale = 1.1f * obj->open;
+    scale = 1.1f * widget->open;
     if (scale > 1.0f) {
         scale = 1.0f;
     }
-    switch (obj->state) {
+    switch (widget->state) {
     case 1:
-        if (obj->state1_size_skip != 0) {
+        if (widget->state1_size_skip != 0) {
             break;
         }
     case 0:
-        width = obj->width * scale;
-        height = obj->height * scale;
+        width = widget->width * scale;
+        height = widget->height * scale;
         break;
     case 2:
-        game_draw_menu_widget_confirm(obj);
-        width = obj->width;
-        height = obj->height * scale;
+        game_draw_menu_widget_confirm(widget);
+        width = widget->width;
+        height = widget->height * scale;
         break;
     default:
         return;
     }
     packet = sprite_default_packet;
-    packet.x = obj->x;
-    packet.y = obj->y;
-    packet.z = obj->z;
+    packet.x = widget->x;
+    packet.y = widget->y;
+    packet.z = widget->z;
     packet.flags = SPRITE_CENTER;
     packet.image = BMP_COM_WINDOW;
-    packet.alpha = obj->open;
-    frameWidth = 3.0f * (18.0f * obj->open);
-    frameHeight = 3.0f * (45.0f * obj->open);
+    packet.alpha = widget->open;
+    frameWidth = 3.0f * (18.0f * widget->open);
+    frameHeight = 3.0f * (45.0f * widget->open);
     if (frameWidth > 18 || width > 18) {
         frameWidth = 18;
     }

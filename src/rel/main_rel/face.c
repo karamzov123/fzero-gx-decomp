@@ -80,9 +80,9 @@ extern void *car_get_data(s8 index);
 /* Loads the face texture and model of one car. */
 s32 face_load(u8 car_index) {
     char buf[0x78];
-    LoadHandle res;
+    LoadHandle file;
     s32 sid;
-    Car *ptr;
+    Car *car;
     s16 f;
     char *chara_name;
     u8 stock_car;
@@ -97,18 +97,18 @@ s32 face_load(u8 car_index) {
     av_file_change_dir("chara");
     sid = (s8)car_index;
     stock_car = sels_get_stock_car(car_get_kind(sid));
-    ptr = car_get_data(sid);
+    car = car_get_data(sid);
     chara_name = rob_chara_file_names[sels_get_car_chara_id(stock_car)];
-    f = ptr->cv;
+    f = car->cv;
     color_variant = f;
     color_variant %= 4;
     if (color_variant != 0 && color_variant != 4) {
         sprintf(buf, "%s_face_cv%d.tpl", chara_name, color_variant);
-        if (load_open(buf, &res) == 0) {
+        if (load_open(buf, &file) == 0) {
             sprintf(buf, "%s_face.tpl", chara_name);
             OSReport("Can't open face color valiation! type:%2d col:%2d\n", stock_car, color_variant);
         }
-        load_close(&res);
+        load_close(&file);
     } else {
         sprintf(buf, "%s_face.tpl", chara_name);
     }
@@ -133,11 +133,11 @@ s32 face_load(u8 car_index) {
             break;
         }
     }
-    if (load_open(buf, &res) == 0) {
+    if (load_open(buf, &file) == 0) {
         av_file_change_dir("..");
         return 0;
     }
-    size = load_get_size(&res);
+    size = load_get_size(&file);
     if (face_textures[car_index] != 0) {
         list = face_textures[car_index];
     } else {
@@ -145,7 +145,7 @@ s32 face_load(u8 car_index) {
     }
     aligned = (AvTextureFile *)(((uintptr_t)list + 0x3F) & ~0x1F);
     DCInvalidateRange(aligned, size);
-    load_read(&res, aligned, size, 0);
+    load_read(&file, aligned, size, 0);
     list->count = aligned->count;
     list->entries = aligned->entries;
     list->file = aligned;
@@ -173,11 +173,11 @@ s32 face_load(u8 car_index) {
             break;
         }
     }
-    if (load_open(buf, &res) == 0) {
+    if (load_open(buf, &file) == 0) {
         av_file_change_dir("..");
         return 0;
     }
-    size2 = load_get_size(&res);
+    size2 = load_get_size(&file);
     if (face_models[car_index] != 0) {
         archive = face_models[car_index];
     } else {
@@ -185,7 +185,7 @@ s32 face_load(u8 car_index) {
     }
     aligned2 = (u32 *)((u8 *)archive + AV_ARCHIVE_HEADER_SIZE);
     DCInvalidateRange(aligned2, size2);
-    load_read(&res, aligned2, size2, 0);
+    load_read(&file, aligned2, size2, 0);
     av_load_model_archive_from_memory(aligned2, archive, face_textures[car_index]);
     archive->flags &= ~AV_MODEL_ARCHIVE_CALLER_STORAGE;
     face_models[car_index] = archive;
@@ -214,28 +214,28 @@ typedef u8 TexBufferMipFlag;
 void face_init(void) {
     u32 texsize;
     s32 i;
-    FaceListEntry *obj;
+    FaceListEntry *face;
     u8 idx;
 
     face_switch_to_heap();
-    face_entries = alloc_zeroed_from_heap(__OSCurrHeap, 6 * sizeof(*obj), "face.c", 0x15F);
+    face_entries = alloc_zeroed_from_heap(__OSCurrHeap, 6 * sizeof(*face), "face.c", 0x15F);
     face_players_only = 0;
     idx = car_get_count();
     face_car_num = idx;
     face_models = alloc_zeroed_from_heap(__OSCurrHeap, idx * sizeof(void *), "face.c", 0x173);
     face_textures = alloc_zeroed_from_heap(__OSCurrHeap, face_car_num * sizeof(void *), "face.c", 0x174);
     texsize = GXGetTexBufferSize(0x40, 0x40, GX_TF_RGB5A3, 0, 0);
-    obj = face_entries;
+    face = face_entries;
     for (i = 0; i < 6; i++) {
         Vec3 init = { 0.0f, 0.0f, 1.8f };
-        obj->pos = init;
-        obj->change_delay = 0;
-        obj->car_index = 0xFF;
-        obj->flags &= ~FACE_NO_IMAGE;
-        obj->flags &= ~FACE_UNUSED_FLAG;
-        obj->texture = alloc_from_heap(__OSCurrHeap, texsize, "face.c", 0x18A);
-        memset(obj->texture, 0, 4);
-        obj++;
+        face->pos = init;
+        face->change_delay = 0;
+        face->car_index = 0xFF;
+        face->flags &= ~FACE_NO_IMAGE;
+        face->flags &= ~FACE_UNUSED_FLAG;
+        face->texture = alloc_from_heap(__OSCurrHeap, texsize, "face.c", 0x18A);
+        memset(face->texture, 0, 4);
+        face++;
     }
     face_restore_heap();
 }
@@ -311,7 +311,7 @@ void face_preload(u8 *racer_colors) {
 extern u8 face_get_rank(u32);
 
 void face_load_all(void) {
-    FaceListEntry *obj;
+    FaceListEntry *face;
     s32 count;
     u32 mask;
     s32 i;
@@ -338,14 +338,14 @@ void face_load_all(void) {
             }
         }
 
-        obj = face_entries;
-        for (i = 0; (u32)i < face_entry_count; i++, obj++) {
-            if (obj == 0) {
+        face = face_entries;
+        for (i = 0; (u32)i < face_entry_count; i++, face++) {
+            if (face == 0) {
                 face_restore_heap();
                 return;
             }
-            if (obj->car_index != 0xff) {
-                u32 off = obj->car_index & 0xFF;
+            if (face->car_index != 0xff) {
+                u32 off = face->car_index & 0xFF;
                 if (face_textures[off] != NULL) {
                     av_load_free_texture_list(face_textures[off]);
                     face_textures[off] = NULL;
@@ -359,59 +359,59 @@ void face_load_all(void) {
 
         count = 0;
         if ((s32)face_players_only != 0) {
-            obj = face_entries;
+            face = face_entries;
             for (i = 0; (u32)i < face_entry_count; i++) {
                 u8 res = face_get_rank(i);
-                if (obj == 0) {
+                if (face == 0) {
                     face_restore_heap();
                     return;
                 }
                 if ((u32)count <= (face_entry_count - 1)) {
                     u32 v = res;
-                    obj->shown_rank = v;
-                    obj->rank = v;
-                    obj->player = i;
-                    obj->car_index = i;
-                    obj->stock_car = sels_get_stock_car(car_get_kind(i));
-                    obj->hop_timer = 0;
-                    obj->shake_timer = 0;
-                    obj->change_delay = 20;
-                    if (face_load(obj->car_index) != 0) {
-                        obj->flags &= ~FACE_NO_IMAGE;
+                    face->shown_rank = v;
+                    face->rank = v;
+                    face->player = i;
+                    face->car_index = i;
+                    face->stock_car = sels_get_stock_car(car_get_kind(i));
+                    face->hop_timer = 0;
+                    face->shake_timer = 0;
+                    face->change_delay = 20;
+                    if (face_load(face->car_index) != 0) {
+                        face->flags &= ~FACE_NO_IMAGE;
                     } else {
-                        obj->flags |= FACE_NO_IMAGE;
+                        face->flags |= FACE_NO_IMAGE;
                     }
                     count++;
-                    obj++;
+                    face++;
                 }
             }
         } else {
-            obj = face_entries;
+            face = face_entries;
             for (n = 0; (u32)n < face_car_num; n++) {
                 u8 res = face_get_rank(n);
                 s32 lim;
-                if (obj == 0) {
+                if (face == 0) {
                     face_restore_heap();
                     return;
                 }
                 lim = face_entry_count - 1;
                 if ((res & 0xFF) <= lim && (u32)count <= lim) {
                     u32 v = res;
-                    obj->shown_rank = v;
-                    obj->rank = v;
-                    obj->player = game_get_player_at_rank(res);
-                    obj->car_index = n;
-                    obj->stock_car = sels_get_stock_car(car_get_kind(n));
-                    obj->hop_timer = 0;
-                    obj->shake_timer = 0;
-                    obj->change_delay = 20;
-                    if (face_load(obj->car_index) != 0) {
-                        obj->flags &= ~FACE_NO_IMAGE;
+                    face->shown_rank = v;
+                    face->rank = v;
+                    face->player = game_get_player_at_rank(res);
+                    face->car_index = n;
+                    face->stock_car = sels_get_stock_car(car_get_kind(n));
+                    face->hop_timer = 0;
+                    face->shake_timer = 0;
+                    face->change_delay = 20;
+                    if (face_load(face->car_index) != 0) {
+                        face->flags &= ~FACE_NO_IMAGE;
                     } else {
-                        obj->flags |= FACE_NO_IMAGE;
+                        face->flags |= FACE_NO_IMAGE;
                     }
                     count++;
-                    obj++;
+                    face++;
                 }
             }
         }
@@ -421,20 +421,20 @@ void face_load_all(void) {
 
 void face_free_all(void) {
     s32 i;
-    FaceListEntry* obj;
+    FaceListEntry* face;
     u32 index;
 
     if ((s32)face_heap != -1) {
         face_switch_to_heap();
         i = 0;
-        obj = face_entries;
-        for (; i < 6; i++, obj++) {
-            if (obj->texture != NULL) {
-                alloc_free_to_heap(__OSCurrHeap, obj->texture, "face.c", 0x271);
-                obj->texture = NULL;
+        face = face_entries;
+        for (; i < 6; i++, face++) {
+            if (face->texture != NULL) {
+                alloc_free_to_heap(__OSCurrHeap, face->texture, "face.c", 0x271);
+                face->texture = NULL;
             }
             if (i < face_entry_count) {
-                index = obj->car_index & 0xFF;
+                index = face->car_index & 0xFF;
                 if (face_textures[index] != NULL) {
                     av_load_free_texture_list(face_textures[index]);
                     face_textures[index] = NULL;

@@ -1162,9 +1162,9 @@ void customize_draw_garage_menu(s16 kind) {
 }
 
 s32 customize_parts_shop_view_callback(void *context) {
-    PartInfo *item;
+    PartInfo *part;
 
-    item = &customize_shop_parts[customize_panel.index];
+    part = &customize_shop_parts[customize_panel.index];
     mem_util_set(&customize_view_camera.pos, 0, 12);
     mem_util_set(&customize_view_camera.at, 0, 12);
     mem_util_copy(&customize_view_camera.pos, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
@@ -1188,15 +1188,15 @@ s32 customize_parts_shop_view_callback(void *context) {
         void *booster = NULL;
         Vec3 origin = {0.0f, 0.0f, 0.0f};
 
-        switch (item->kind) {
+        switch (part->kind) {
         case 0:
-            parts_draw_body(customize_part_models.machines[parts_get_index_in_kind(item->id, item->kind)], &cockpit, &booster, customize_parts_lod_shift, 1.0f);
+            parts_draw_body(customize_part_models.machines[parts_get_index_in_kind(part->id, part->kind)], &cockpit, &booster, customize_parts_lod_shift, 1.0f);
             break;
         case 1:
-            parts_draw_cockpit(customize_part_models.machines[parts_get_index_in_kind(item->id, item->kind)], &origin, customize_parts_lod_shift, 1.0f);
+            parts_draw_cockpit(customize_part_models.machines[parts_get_index_in_kind(part->id, part->kind)], &origin, customize_parts_lod_shift, 1.0f);
             break;
         case 2:
-            parts_draw_booster(customize_part_models.machines[parts_get_index_in_kind(item->id, item->kind)], &origin, customize_parts_lod_shift, 1.0f);
+            parts_draw_booster(customize_part_models.machines[parts_get_index_in_kind(part->id, part->kind)], &origin, customize_parts_lod_shift, 1.0f);
             break;
         }
     }
@@ -4577,13 +4577,13 @@ s16 customize_emblem_paste_view_frame = 0;
 /* The machine view of customize_draw_emblem_paste_view. F-Zero AX's debug build (GFZJ8P Rev C, fzD.customize.rel 0x90036820) calls the
    stand function here, keeps the distance in a local and places the machine from an angle wrapped at run time. */
 void customize_emblem_paste_view_callback(EmbProjection *projection) {
-    Car *entry;
+    Car *car;
     f32 distance = 5.211765f;
     s16 angle;
     f32 mtx[3][4];
     Vec3 pos;
 
-    entry = projection->car;
+    car = projection->car;
     mathutil_mtxA_from_view_look_at_roll(&customize_emblem_paste_view_eye, &customize_emblem_paste_view_target, 0);
     mathutil_mtxA_to_mtxB();
     customize_load_light();
@@ -4605,26 +4605,26 @@ void customize_emblem_paste_view_callback(EmbProjection *projection) {
 
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_translate(&pos);
-    if (entry->flags & CAR_FLAG_CUSTOM) {
+    if (car->flags & CAR_FLAG_CUSTOM) {
         mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count % 360));
         mathutil_mtxA_to_mtx(mtx);
-        parts_draw_car(entry->parts, 0, 1.0f);
+        parts_draw_car(car->parts, 0, 1.0f);
         mathutil_mtxA_from_mtx(mtx);
         EmbProjectionDummyObjPutMain(projection);
     } else {
         mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count % 360));
-        car_draw(entry, 0, entry, 0, 4, 1.0f);
+        car_draw(car, 0, car, 0, 4, 1.0f);
         EmbProjectionDummyObjPutMain(projection);
     }
 }
 
 void customize_draw_emblem_paste_view(MachineRecord *colors, EmbProjection *projection, Vec3 from, Vec3 to, S16Vec3 angles, f32 time, f32 duration) {
-    Car *entry;
+    Car *car;
     f32 t;
     f32 ratio;
     f32 rest;
 
-    entry = projection->car;
+    car = projection->car;
     t = CLAMP_LOW_FIRST(time, 0.0f, duration);
     ratio = t / duration;
     rest = 1.0f - ratio;
@@ -4638,7 +4638,7 @@ void customize_draw_emblem_paste_view(MachineRecord *colors, EmbProjection *proj
     customize_render_views[0].fill = 0;
     customize_render_views[0].left = 14.0f * CLAMP_LOW_FIRST(t, 0.0f, 10.0f);
     customize_render_views[0].top = -99.0f + 4.3f * CLAMP_LOW_FIRST(t, 0.0f, duration);
-    if (entry->flags & CAR_FLAG_CUSTOM) {
+    if (car->flags & CAR_FLAG_CUSTOM) {
         parts_set_color_record(colors);
     }
     render_view_draw(&customize_render_views[0], (RenderViewCallback)customize_emblem_paste_view_callback, projection);

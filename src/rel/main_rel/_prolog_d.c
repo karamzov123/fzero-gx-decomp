@@ -47,7 +47,7 @@ u32 event_create_mask[2] __attribute__((aligned(8)));
 
 void event_init(TaskManager *buf, u32 count) {
     TaskStrings *data = &event_strings;
-    TaskNode *e;
+    TaskNode *task;
     TaskManager *mgr;
     TaskNode *prev;
     TaskNode *nodes;
@@ -72,16 +72,16 @@ void event_init(TaskManager *buf, u32 count) {
 
     /* extra nodes: a doubly linked free list */
     prev = NULL;
-    for (i = 32, e = &nodes[32]; i < count + 32; i++, e++) {
-        e->func = NULL;
-        e->on_free = NULL;
-        e->arg = NULL;
-        e->id = i;
-        e->prev = prev;
-        e->next = e + 1;
-        e->mask = 0;
-        e->name = data->not_initialized;
-        prev = e;
+    for (i = 32, task = &nodes[32]; i < count + 32; i++, task++) {
+        task->func = NULL;
+        task->on_free = NULL;
+        task->arg = NULL;
+        task->id = i;
+        task->prev = prev;
+        task->next = task + 1;
+        task->mask = 0;
+        task->name = data->not_initialized;
+        prev = task;
     }
     nodes[count + 31].next = NULL;
 
@@ -131,10 +131,10 @@ s32 event_set(const char *name, TaskCallback callback, void *context, u32 priori
 // Sets the function called when the task goes away.
 TaskNode *event_set_free_func(u32 id, void (*on_free)(void *, u32)) {
     TaskManager *manager = event_manager;
-    TaskNode *entry = &manager->base[id];
+    TaskNode *task = &manager->base[id];
 
-    entry->on_free = on_free;
-    return entry;
+    task->on_free = on_free;
+    return task;
 }
 
 // Changes the running task's function, unless the task has ended.

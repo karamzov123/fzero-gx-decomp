@@ -81,35 +81,35 @@ void bg_big_deactivate_water(u8 index) {
 
 // Chooses which lower and upper water layers of one record are drawn.
 void bg_big_init_water_layers(u8 index) {
-    BgBigWater *entry = &bg_big_waters[index];
+    BgBigWater *water = &bg_big_waters[index];
 
-    entry->scroll[0].active = 0;
-    entry->warp[0].active = 0;
-    entry->scroll[1].active = 0;
-    entry->warp[1].active = 0;
-    entry->scroll[2].active = 0;
-    entry->warp[2].active = 0;
+    water->scroll[0].active = 0;
+    water->warp[0].active = 0;
+    water->scroll[1].active = 0;
+    water->warp[1].active = 0;
+    water->scroll[2].active = 0;
+    water->warp[2].active = 0;
 
     switch (index) {
     case 0:
-        entry->scroll[0].active = 1;
-        entry->warp[0].active = 1;
+        water->scroll[0].active = 1;
+        water->warp[0].active = 1;
         break;
     case 1:
-        entry->warp[0].active = 1;
-        entry->warp[1].active = 1;
+        water->warp[0].active = 1;
+        water->warp[1].active = 1;
         break;
     case 2:
-        entry->warp[0].active = 1;
-        entry->warp[2].active = 1;
+        water->warp[0].active = 1;
+        water->warp[2].active = 1;
         break;
     case 3:
-        entry->warp[0].active = 1;
-        entry->warp[2].active = 1;
+        water->warp[0].active = 1;
+        water->warp[2].active = 1;
         break;
     case 4:
-        entry->warp[0].active = 1;
-        entry->warp[1].active = 1;
+        water->warp[0].active = 1;
+        water->warp[1].active = 1;
         break;
     default:
         break;
@@ -118,7 +118,7 @@ void bg_big_init_water_layers(u8 index) {
 
 void bg_big_init_water_tex_mtxs(u8 index) {
     s32 *p;
-    BgBigWater *entry = &bg_big_waters[index];
+    BgBigWater *water = &bg_big_waters[index];
     s32 tex[6] = {0x2D, 0x30, 0x2A, 0x27, 0x39, 0x36};
     int i;
     s32 *q;
@@ -129,7 +129,7 @@ void bg_big_init_water_tex_mtxs(u8 index) {
     p = tex;
 
     for (i = 0; i < 3; i++) {
-        BgBigWaterLayer *layer = &entry->warp[i];
+        BgBigWaterLayer *layer = &water->warp[i];
         if (layer->active != 0) {
             layer->tex = *p++;
             n++;
@@ -141,7 +141,7 @@ void bg_big_init_water_tex_mtxs(u8 index) {
     }
     q = tex + n;
     for (j = 0; j < 3; j++) {
-        BgBigWaterLayer *layer = &entry->scroll[j];
+        BgBigWaterLayer *layer = &water->scroll[j];
         if (layer->active != 0) {
             layer->tex = *q++;
             layer->off[0] = next_tex_coord_off++;
@@ -151,89 +151,89 @@ void bg_big_init_water_tex_mtxs(u8 index) {
 }
 
 void bg_big_init_water_motion(u8 idx) {
-    BgBigWater *p;
+    BgBigWater *water;
     int i;
 
-    p = &bg_big_waters[idx];
+    water = &bg_big_waters[idx];
 
     for (i = 0; i < 3; i++) {
-        p->scroll[i].pos.x = 0.0f;
-        p->scroll[i].pos.y = 0.0f;
-        p->scroll[i].pos.z = 0.0f;
-        p->scroll[i].scale.x = 1.0f;
-        p->scroll[i].scale.y = 1.0f;
-        p->scroll[i].scale.z = 1.0f;
-        p->warp[i].pos.x = (i == 1) ? 0.5f : 0.0f;
-        p->warp[i].pos.y = 0.0f;
-        p->warp[i].pos.z = 0.0f;
-        p->warp[i].vel.x = 0.0f;
-        p->warp[i].vel.y = 0.0f;
-        p->warp[i].vel.z = 0.0f;
-        p->warp_s[i] = 0.1f;
-        p->warp_t[i] = 0.2f;
-        p->tex_index[i] = 0;
+        water->scroll[i].pos.x = 0.0f;
+        water->scroll[i].pos.y = 0.0f;
+        water->scroll[i].pos.z = 0.0f;
+        water->scroll[i].scale.x = 1.0f;
+        water->scroll[i].scale.y = 1.0f;
+        water->scroll[i].scale.z = 1.0f;
+        water->warp[i].pos.x = (i == 1) ? 0.5f : 0.0f;
+        water->warp[i].pos.y = 0.0f;
+        water->warp[i].pos.z = 0.0f;
+        water->warp[i].vel.x = 0.0f;
+        water->warp[i].vel.y = 0.0f;
+        water->warp[i].vel.z = 0.0f;
+        water->warp_s[i] = 0.1f;
+        water->warp_t[i] = 0.2f;
+        water->tex_index[i] = 0;
     }
 
     for (i = 0; i < 3; i++) {
         switch (idx) {
         case 0:
-            p->scroll[i].vel.x = 0.2f / 60.0f;
-            p->scroll[i].vel.y = 0.3f / 60.0f;
-            p->warp[i].scale.x = 0.25f;
-            p->warp[i].scale.y = 0.25f;
+            water->scroll[i].vel.x = 0.2f / 60.0f;
+            water->scroll[i].vel.y = 0.3f / 60.0f;
+            water->warp[i].scale.x = 0.25f;
+            water->warp[i].scale.y = 0.25f;
             break;
         case 1:
-            p->scroll[i].vel.x = 0.1f / 60.0f;
-            p->scroll[i].vel.y = 0.15f / 60.0f;
-            p->warp[i].scale.x = 0.3f;
-            p->warp[i].scale.y = 0.25f;
+            water->scroll[i].vel.x = 0.1f / 60.0f;
+            water->scroll[i].vel.y = 0.15f / 60.0f;
+            water->warp[i].scale.x = 0.3f;
+            water->warp[i].scale.y = 0.25f;
             break;
         case 2:
-            p->warp[i].scale.x = 1.0f;
-            p->warp[i].scale.y = 1.0f;
+            water->warp[i].scale.x = 1.0f;
+            water->warp[i].scale.y = 1.0f;
             break;
         case 3:
-            p->warp[i].scale.x = 1.0f;
-            p->warp[i].scale.y = 1.0f;
+            water->warp[i].scale.x = 1.0f;
+            water->warp[i].scale.y = 1.0f;
             break;
         case 4:
-            p->warp[i].scale.x = 1.0f;
-            p->warp[i].scale.y = 0.25f;
-            p->warp_s[i] = 0.05f;
-            p->warp_t[i] = 0.03f;
+            water->warp[i].scale.x = 1.0f;
+            water->warp[i].scale.y = 0.25f;
+            water->warp_s[i] = 0.05f;
+            water->warp_t[i] = 0.03f;
             break;
         }
-        p->warp[i].vel.x = p->scroll[i].vel.x / 3.0f;
-        p->warp[i].vel.y = p->scroll[i].vel.y / 3.0f;
+        water->warp[i].vel.x = water->scroll[i].vel.x / 3.0f;
+        water->warp[i].vel.y = water->scroll[i].vel.y / 3.0f;
     }
 
     switch (idx) {
     case 0:
         break;
     case 1:
-        p->warp_s[0] = 0.3f;
-        p->warp_t[0] = 0.3f;
-        p->warp[0].vel.x = 0.005f;
-        p->warp[0].vel.y = 0.005f;
+        water->warp_s[0] = 0.3f;
+        water->warp_t[0] = 0.3f;
+        water->warp[0].vel.x = 0.005f;
+        water->warp[0].vel.y = 0.005f;
         break;
     case 2:
-        p->warp[0].vel.x = 0.001f;
-        p->warp[0].vel.y = 0.001f;
-        p->warp_s[0] = 0.0f;
-        p->warp_t[0] = 0.3f;
-        p->warp_t[2] = 0.07f;
+        water->warp[0].vel.x = 0.001f;
+        water->warp[0].vel.y = 0.001f;
+        water->warp_s[0] = 0.0f;
+        water->warp_t[0] = 0.3f;
+        water->warp_t[2] = 0.07f;
         break;
     case 3:
-        p->warp[0].vel.x = 0.015f;
-        p->warp[0].vel.y = 0.0f;
-        p->warp_s[0] = 0.1f;
-        p->warp_t[0] = 0.2f;
-        p->warp[2].vel.x = 0.01f;
-        p->warp[2].vel.y = 0.0f;
-        p->warp[2].scale.x = 0.25f;
-        p->warp[2].scale.y = 0.25f;
-        p->warp_s[2] = 0.05f;
-        p->warp_t[2] = 0.05f;
+        water->warp[0].vel.x = 0.015f;
+        water->warp[0].vel.y = 0.0f;
+        water->warp_s[0] = 0.1f;
+        water->warp_t[0] = 0.2f;
+        water->warp[2].vel.x = 0.01f;
+        water->warp[2].vel.y = 0.0f;
+        water->warp[2].scale.x = 0.25f;
+        water->warp[2].scale.y = 0.25f;
+        water->warp_s[2] = 0.05f;
+        water->warp_t[2] = 0.05f;
         break;
     case 4:
         break;
@@ -282,7 +282,7 @@ void bg_big_setup_water_tev(AvMaterialCall *state) {
     AvMaterial *material;
     s32 j;
     int count;
-    BgBigWater *entry;
+    BgBigWater *water;
     s32 k;
     BgBigWaterLayer *layer;
     s32 x, tex, y, z, w;
@@ -292,11 +292,11 @@ void bg_big_setup_water_tev(AvMaterialCall *state) {
     base = state->tev;
     material = state->material;
     for (i = 0; i < 5; i++) {
-        entry = &bg_big_waters[i];
-        if (entry->active == 0) {
+        water = &bg_big_waters[i];
+        if (water->active == 0) {
             continue;
         }
-        if (material->id != entry->id) {
+        if (material->id != water->id) {
             continue;
         }
         count = base.stage;
@@ -305,12 +305,12 @@ void bg_big_setup_water_tev(AvMaterialCall *state) {
             if (k < 0) {
                 continue;
             }
-            if (entry->flags[j] != 0) {
+            if (water->flags[j] != 0) {
                 gx_cache_set_tev_direct(k);
                 gx_cache_set_tev_op(k, GX_PASSCLR);
                 gx_cache_set_tev_order(k, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR_NULL);
             }
-            layer = &entry->warp[j];
+            layer = &water->warp[j];
             if (layer->active != 0) {
                 x = base.coord + layer->off[0];
                 y = base.map + layer->off[1];
@@ -322,15 +322,15 @@ void bg_big_setup_water_tev(AvMaterialCall *state) {
                 cur.map = MAX(cur.map, y + 1);
                 cur.indStage = MAX(cur.indStage, z + 1);
                 cur.indTexMtxId = MAX(cur.indTexMtxId, w + 1);
-                mtx[0] = entry->warp_s[j];
+                mtx[0] = water->warp_s[j];
                 mtx[1] = 0.0f;
                 mtx[2] = 0.0f;
                 mtx[3] = 0.0f;
-                mtx[4] = entry->warp_t[j];
+                mtx[4] = water->warp_t[j];
                 mtx[5] = 0.0f;
                 GXLoadTexMtxImm(layer->mtx, tex, GX_MTX2x4);
                 gx_cache_set_tex_coord_gen2(x, GX_TG_MTX2x4, GX_TG_TEX0, tex, 0, GX_PTIDENTITY);
-                gx_cache_load_tex_obj(bg_big_water_tex_objs[entry->tex_index[j]], y);
+                gx_cache_load_tex_obj(bg_big_water_tex_objs[water->tex_index[j]], y);
                 gx_cache_set_ind_tex_order(z, x, y);
                 gx_cache_set_tev_ind_warp(k, z, 0, 0, w);
                 gx_cache_set_ind_tex_coord_scale(z, GX_ITS_1, GX_ITS_1);
@@ -338,7 +338,7 @@ void bg_big_setup_water_tev(AvMaterialCall *state) {
             } else {
                 gx_cache_set_tev_direct(k);
             }
-            layer = &entry->scroll[j];
+            layer = &water->scroll[j];
             if (layer->active != 0) {
                 scroll_tex_coord = base.coord + layer->off[0];
                 scroll_tex_map = base.map + layer->off[1];
@@ -346,7 +346,7 @@ void bg_big_setup_water_tev(AvMaterialCall *state) {
                 cur.coord = MAX(cur.coord, scroll_tex_coord + 1);
                 cur.texMtx = MAX(cur.texMtx, scroll_tex_mtx + 3);
                 cur.map = MAX(cur.map, scroll_tex_map + 1);
-                gx_cache_load_tex_obj(bg_big_water_tex_objs[entry->tex_index[j]], scroll_tex_map);
+                gx_cache_load_tex_obj(bg_big_water_tex_objs[water->tex_index[j]], scroll_tex_map);
                 GXLoadTexMtxImm(layer->mtx, scroll_tex_mtx, GX_MTX2x4);
                 gx_cache_set_tex_coord_gen2(scroll_tex_coord, GX_TG_MTX2x4, GX_TG_TEX0, scroll_tex_mtx, 0, GX_PTIDENTITY);
                 gx_cache_set_tev_order(k, scroll_tex_coord, scroll_tex_map, GX_COLOR0A0);

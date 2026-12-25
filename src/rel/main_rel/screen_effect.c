@@ -205,13 +205,13 @@ void screen_effect_free_heap(void) {
 }
 
 void screen_effect_set_image(u8 slot, u8 index, void *image) {
-    ScreenEffect *object;
+    ScreenEffect *effect;
 
-    object = &screen_effects[slot];
+    effect = &screen_effects[slot];
     screen_effect_check_image_index(slot, index);
-    object->images[index] = image;
-    object->image_borrowed[index] = 1;
-    screen_effect_init_tex_obj(object, index);
+    effect->images[index] = image;
+    effect->image_borrowed[index] = 1;
+    screen_effect_init_tex_obj(effect, index);
     screen_effect_image_noop();
 }
 
@@ -223,11 +223,11 @@ GXTexObj *screen_effect_get_tex_obj(u8 slot, u8 index) {
 
 // Sets the function called after the draw.
 void screen_effect_set_callback(u8 slot, void (*callback)(void *)) {
-    ScreenEffect *entry;
+    ScreenEffect *effect;
 
     screen_effect_check_image_index(slot, 0);
-    entry = &screen_effects[slot];
-    entry->callback = callback;
+    effect = &screen_effects[slot];
+    effect->callback = callback;
 }
 
 ScreenImageFormat screen_effect_image_formats[11] = {
@@ -297,13 +297,13 @@ void screen_effect_check_image_index(u8 slot, u8 index) {
     s32 mode;
     s32 image_index;
     s32 last_index;
-    ScreenEffect *obj;
+    ScreenEffect *effect;
     ScreenEffectImages *table;
     s32 valid;
     slot_index = slot & 0xFF;
-    obj = &screen_effects[slot_index];
+    effect = &screen_effects[slot_index];
     if (slot_index <= 7) {
-        mode = obj->mode;
+        mode = effect->mode;
         image_index = index & 0xFF;
         table = screen_effect_mode_images;
         last_index = table[mode].count - 1;
@@ -325,22 +325,22 @@ void screen_effect_init(void) {
 
 void screen_effect_draw_all(void) {
     u8 i;
-    ScreenEffect *obj;
+    ScreenEffect *effect;
     void *result;
 
     if (sSuspended == 0) {
         sprite_begin_draw();
         sprite_set_projection(0);
         for (i = 0; i < 8; i++) {
-            obj = &screen_effects[i];
-            if (obj->mode != 0) {
-                if (obj->mode == 0xe && obj->frame == 0) {
-                    obj->frame += 1;
+            effect = &screen_effects[i];
+            if (effect->mode != 0) {
+                if (effect->mode == 0xe && effect->frame == 0) {
+                    effect->frame += 1;
                 } else {
-                    screen_effect_load_tex_objs(obj);
-                    result = screen_effect_draw(obj);
-                    if (obj->callback != 0) {
-                        obj->callback(result);
+                    screen_effect_load_tex_objs(effect);
+                    result = screen_effect_draw(effect);
+                    if (effect->callback != 0) {
+                        effect->callback(result);
                     }
                 }
             }
@@ -1427,14 +1427,14 @@ f32 ScrefcSetModeLocsize(ScreenEffect *effect, const ScreenCaptureRect *rect) {
     return scaled_height;
 }
 
-void screen_effect_calc_image_sizes(ScreenEffect *obj) {
+void screen_effect_calc_image_sizes(ScreenEffect *effect) {
     int i;
 
-    for (i = 0; i < screen_effect_mode_images[obj->mode].count; i++) {
-        obj->image_sizes[i] = GXGetTexBufferSize(
-            obj->texture_width,
-            obj->texture_height,
-            screen_effect_image_formats[screen_effect_mode_images[obj->mode].format[i]].texture,
+    for (i = 0; i < screen_effect_mode_images[effect->mode].count; i++) {
+        effect->image_sizes[i] = GXGetTexBufferSize(
+            effect->texture_width,
+            effect->texture_height,
+            screen_effect_image_formats[screen_effect_mode_images[effect->mode].format[i]].texture,
             0,
             0);
     }
@@ -1452,7 +1452,7 @@ void screen_effect_alloc_image(ScreenEffect *effect, u8 index)
     OSSetCurrentHeap(screen_effect_prev_heap);
 }
 
-void screen_effect_init_tex_obj(ScreenEffect *obj, u8 index) {
+void screen_effect_init_tex_obj(ScreenEffect *effect, u8 index) {
     u32 i;
     u32 fmt;
     u32 w;
@@ -1460,43 +1460,43 @@ void screen_effect_init_tex_obj(ScreenEffect *obj, u8 index) {
     ScreenImageFormat *format;
 
     i = index & 0xFF;
-    fmt = screen_effect_mode_images[obj->mode].format[i];
+    fmt = screen_effect_mode_images[effect->mode].format[i];
     format = &screen_effect_image_formats[fmt];
     if (fmt == 3) {
         w = 64;
         h = 64;
     } else if (fmt == 8) {
-        w = obj->texture_width / 2;
-        h = obj->texture_height / 2;
+        w = effect->texture_width / 2;
+        h = effect->texture_height / 2;
     } else {
-        w = obj->texture_width;
-        h = obj->texture_height;
+        w = effect->texture_width;
+        h = effect->texture_height;
     }
     if (fmt != 3) {
-        GXInitTexObj(&obj->tex[i], obj->images[i], w, h, format->texture, SCREEN_GX_CLAMP, SCREEN_GX_CLAMP, 0);
+        GXInitTexObj(&effect->tex[i], effect->images[i], w, h, format->texture, SCREEN_GX_CLAMP, SCREEN_GX_CLAMP, 0);
     } else {
-        GXInitTexObj(&obj->tex[i], obj->images[i], w, h, format->texture, SCREEN_GX_REPEAT, SCREEN_GX_REPEAT, 0);
+        GXInitTexObj(&effect->tex[i], effect->images[i], w, h, format->texture, SCREEN_GX_REPEAT, SCREEN_GX_REPEAT, 0);
     }
-    GXInitTexObjLOD(&obj->tex[i], SCREEN_GX_LINEAR, SCREEN_GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0, SCREEN_GX_ANISO_1);
+    GXInitTexObjLOD(&effect->tex[i], SCREEN_GX_LINEAR, SCREEN_GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0, SCREEN_GX_ANISO_1);
 }
 
 void screen_effect_set_capture_disabled(u8 slot, u8 value) {
-    ScreenEffect *obj =
+    ScreenEffect *effect =
         &screen_effects[slot];
 
-    if (obj->mode != 0) {
-        obj->capture_disabled = value;
+    if (effect->mode != 0) {
+        effect->capture_disabled = value;
     }
 }
 
 void screen_effect_free_all(void) {
     u8 i;
-    ScreenEffect *entry;
+    ScreenEffect *effect;
 
     for (i = 0; i < 8; i++) {
-        entry = &screen_effects[i];
-        if (entry->mode != 0) {
-            screen_effect_free(entry);
+        effect = &screen_effects[i];
+        if (effect->mode != 0) {
+            screen_effect_free(effect);
         }
     }
 }

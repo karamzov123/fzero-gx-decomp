@@ -117,7 +117,7 @@ void alloc_free_to_heap(int heap, void *allocation, const char *file, int line) 
 
 void alloc_free_delayed(int heap, void *allocation, u32 frames, const char *file, int line) {
     s32 remaining;
-    DelayFreeEntry *entry;
+    DelayFreeEntry *delayed_free;
 
     if (allocation == NULL) {
         OSPanic(file, line, "Cannot free memory.");
@@ -129,21 +129,21 @@ void alloc_free_delayed(int heap, void *allocation, u32 frames, const char *file
         OSFreeToHeapFileLine(heap, allocation, file, line);
     }
 
-    entry = (alloc_delayed_frees);
+    delayed_free = (alloc_delayed_frees);
     remaining = 0x20;
     while (remaining > 0) {
-        if (entry->ptr == NULL) {
+        if (delayed_free->ptr == NULL) {
             break;
         }
         remaining--;
-        entry++;
+        delayed_free++;
     }
     if (remaining == 0) {
         OSPanic(file, line, "Not enought [free delay elem].");
     }
-    entry->heap = heap;
-    entry->frames = frames;
-    entry->ptr = allocation;
+    delayed_free->heap = heap;
+    delayed_free->frames = frames;
+    delayed_free->ptr = allocation;
 }
 
 void *alloc_from_extra_mem_top(uintptr_t size, u32 align) {
@@ -177,25 +177,25 @@ void alloc_update_delayed_frees(void) {
     int heap;
     void *ptr;
     s32 remaining;
-    DelayFreeEntry *entry;
+    DelayFreeEntry *delayed_free;
 
-    entry = alloc_delayed_frees;
+    delayed_free = alloc_delayed_frees;
     remaining = 0x20;
     while (remaining > 0) {
-        if (entry->ptr != NULL) {
-            entry->frames--;
-            if (entry->frames == 0) {
-                ptr = entry->ptr;
-                heap = entry->heap;
+        if (delayed_free->ptr != NULL) {
+            delayed_free->frames--;
+            if (delayed_free->frames == 0) {
+                ptr = delayed_free->ptr;
+                heap = delayed_free->heap;
                 if (ptr == NULL) {
                     OSPanic("alloc.c", 0x15b, "Cannot free memory.");
                 }
                 OSFreeToHeapFileLine(heap, ptr, "alloc.c", 0x15b);
-                entry->ptr = NULL;
+                delayed_free->ptr = NULL;
             }
         }
         remaining--;
-        entry++;
+        delayed_free++;
     }
 }
 
@@ -204,16 +204,16 @@ void fade_set_color(GXColor value) {
 }
 
 void fade_begin(s32 fade_in, u8 duration, TaskManager *value) {
-    FadeWork *data = &fade_work;
+    FadeWork *fade = &fade_work;
     TaskManager *prev_manager;
 
-    if (data->event_id != -1) {
+    if (fade->event_id != -1) {
         fade_stop();
         fade_work.start_alpha = 65535.0f * fade_calc_alpha(&fade_work);
     } else if (fade_in != 0) {
-        data->start_alpha = -1;
+        fade->start_alpha = -1;
     } else {
-        data->start_alpha = 0;
+        fade->start_alpha = 0;
     }
     fade_work.flags = 0;
     if (duration == 0) {
@@ -242,8 +242,8 @@ void fade_begin(s32 fade_in, u8 duration, TaskManager *value) {
     fade_work.duration = duration;
     fade_work.event_manager = value;
     prev_manager = event_set_manager(value);
-    data->event_id = event_set((const char *)fade_str_fade_ctrl, fade_ctrl, &fade_work, 0);
-    event_set_free_func(data->event_id, fade_ctrl_free_func);
+    fade->event_id = event_set((const char *)fade_str_fade_ctrl, fade_ctrl, &fade_work, 0);
+    event_set_free_func(fade->event_id, fade_ctrl_free_func);
     event_set_manager(prev_manager);
 }
 
@@ -290,24 +290,24 @@ void fade_set_transparent(void) {
     fade_work.color = fade_color;
 }
 
-f32 fade_calc_alpha(FadeWork *obj) {
+f32 fade_calc_alpha(FadeWork *fade) {
     f32 start_ratio;
     u8 value;
     f32 alpha;
     f32 alpha_span;
 
-    start_ratio = obj->start_alpha / 65535.0f;
+    start_ratio = fade->start_alpha / 65535.0f;
     value = 0x0f;
-    if (obj->duration != 0x3c) {
-        value = obj->duration;
+    if (fade->duration != 0x3c) {
+        value = fade->duration;
     }
-    if (obj->timer > value) {
+    if (fade->timer > value) {
         alpha = 1.0f;
     } else {
-        alpha = ((f32)obj->timer) / value;
+        alpha = ((f32)fade->timer) / value;
     }
 
-    if (obj->flags & FADE_IN) {
+    if (fade->flags & FADE_IN) {
         alpha = start_ratio * (1.0f - alpha);
     } else {
         alpha_span = 1.0f - start_ratio;
@@ -318,21 +318,21 @@ f32 fade_calc_alpha(FadeWork *obj) {
 }
 
 void fade_ctrl_free_func(void *context, u32 reason) {
-    FadeWork *obj = context;
+    FadeWork *fade = context;
 
     if (reason == 1) {
-        obj->flags &= (u8)~FADE_ACTIVE;
-        if (obj->flags & FADE_IN) {
+        fade->flags &= (u8)~FADE_ACTIVE;
+        if (fade->flags & FADE_IN) {
             fade_set_transparent();
         } else {
             screen_fade_set_alpha(1.0f);
         }
-        obj->event_id = -1;
+        fade->event_id = -1;
     }
 }
 
 void fade_ctrl(void *context) {
-    FadeWork *obj = context;
+    FadeWork *fade = context;
     f32 base;
     u8 max;
     u8 elapsed;
@@ -340,15 +340,15 @@ void fade_ctrl(void *context) {
     f32 value;
     GXColor fade_color;
 
-    base = obj->start_alpha / 65535.0f;
-    max = (obj->duration == 0x3c) ? 0xf : obj->duration;
-    elapsed = obj->timer;
+    base = fade->start_alpha / 65535.0f;
+    max = (fade->duration == 0x3c) ? 0xf : fade->duration;
+    elapsed = fade->timer;
     if (elapsed > max) {
         ratio = 1.0f;
     } else {
         ratio = (f32)elapsed / max;
     }
-    if (obj->flags & FADE_IN) {
+    if (fade->flags & FADE_IN) {
         value = base * (1.0f - ratio);
     } else {
         f32 delta;
@@ -359,17 +359,17 @@ void fade_ctrl(void *context) {
     if (0.0f == value) {
         fade_set_transparent();
     } else {
-        fade_color = obj->color;
+        fade_color = fade->color;
         screen_fade_set_color(fade_color);
         screen_fade_set_alpha(value);
     }
-    obj->timer += obj->step;
-    if (obj->timer > obj->duration) {
-        obj->flags &= (u8)~FADE_ACTIVE;
+    fade->timer += fade->step;
+    if (fade->timer > fade->duration) {
+        fade->flags &= (u8)~FADE_ACTIVE;
     }
-    if ((obj->flags & FADE_ACTIVE) == 0) {
-        obj->event_id = -1;
-        obj->start_alpha = 65535.0f * value;
+    if ((fade->flags & FADE_ACTIVE) == 0) {
+        fade->event_id = -1;
+        fade->start_alpha = 65535.0f * value;
         event_finish_current();
     }
 }

@@ -1924,12 +1924,12 @@ void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param) {
     entry->work->file_type = param->file_type;
     entry->work->kind = &memcard_file_types[param->file_type];
     {
-        CardWork *obj = entry->work;
-        v = obj->kind->transfer_offset;
+        CardWork *work = entry->work;
+        v = work->kind->transfer_offset;
         if (v == -1) {
-            obj->transfer_offset = 0;
+            work->transfer_offset = 0;
         } else {
-            obj->transfer_offset = v;
+            work->transfer_offset = v;
         }
     }
     entry->mode = mode;
@@ -1959,10 +1959,10 @@ void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param) {
         strncat(entry->work->fileName, param->name, 0x1F - ((unsigned long)strlen(entry->work->fileName)));
         strcat(entry->work->fileName, ".dat");
     } else {
-        CardWork *obj = entry->work;
-        u32 size = obj->kind->data_size;
+        CardWork *work = entry->work;
+        u32 size = work->kind->data_size;
         if (size == 0) {
-            obj->flags |= CARD_OWN_BUFFER;
+            work->flags |= CARD_OWN_BUFFER;
             entry->work->dataSize = param->size;
             entry->work->size = (param->size + 0x405F) & ~0x1FFF;
             entry->work->transfer_size = entry->work->size;
@@ -1977,7 +1977,7 @@ void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param) {
             }
             entry->work->buffer = param->buffer;
         } else {
-            obj->dataSize = size;
+            work->dataSize = size;
             entry->work->size = (entry->work->kind->data_size + 0x405F) & ~0x1FFF;
             if (entry->work->kind->transfer_offset != -1) {
                 entry->work->transfer_size = entry->work->kind->transfer_size;
@@ -2004,70 +2004,70 @@ static inline int memcard_poll_slot_confirm(void) {
     return 0;
 }
 
-static inline void memcard_request_exit_submode(CardTask *e) {
-    switch (e->mode) {
+static inline void memcard_request_exit_submode(CardTask *task) {
+    switch (task->mode) {
     case CARD_MODE_LOAD:
-        e->submode_request = MEMCARD_SM_NOLOAD_EXIT_NOMSG;
+        task->submode_request = MEMCARD_SM_NOLOAD_EXIT_NOMSG;
         break;
     case CARD_MODE_SAVE:
     case CARD_MODE_SAVE_SECTOR:
-        e->submode_request = MEMCARD_SM_NOSAVE_EXIT;
+        task->submode_request = MEMCARD_SM_NOSAVE_EXIT;
         break;
     case CARD_MODE_LIST:
     case CARD_MODE_LIST_AND_LOAD:
-        e->submode_request = MEMCARD_SM_NOLIST_EXIT;
+        task->submode_request = MEMCARD_SM_NOLIST_EXIT;
         break;
     case CARD_MODE_DELETE:
-        e->submode_request = MEMCARD_SM_NODEL_EXIT;
+        task->submode_request = MEMCARD_SM_NODEL_EXIT;
         break;
     }
 }
 
-static inline int memcard_wait_confirm_delay(CardTask *e) {
-    if (!(e->flags & CARD_TASK_DELAY_RUNS)) {
-        e->delay_timer = 12;
-        e->flags |= CARD_TASK_DELAY_RUNS;
+static inline int memcard_wait_confirm_delay(CardTask *task) {
+    if (!(task->flags & CARD_TASK_DELAY_RUNS)) {
+        task->delay_timer = 12;
+        task->flags |= CARD_TASK_DELAY_RUNS;
         return 0;
     }
-    if (e->delay_timer > 0) {
-        e->delay_timer--;
+    if (task->delay_timer > 0) {
+        task->delay_timer--;
         return 0;
     }
     return 1;
 }
 
-static inline void memcard_reset_slot_state(CardTask *e) {
-    e->submode = MEMCARD_SM_NONE;
-    e->prev_submode = MEMCARD_SM_NONE;
-    e->retry_submode = MEMCARD_SM_NONE;
-    e->detached = 0;
-    e->message_row = -1;
-    e->sub_message_row = -1;
-    e->startBytes = 0;
-    e->prev_progress = 0.0f;
-    e->progress = 0.0f;
-    e->flags &= ~CARD_TASK_STOPPED;
-    e->freeBlocks = -1;
-    e->freeFiles = -1;
+static inline void memcard_reset_slot_state(CardTask *task) {
+    task->submode = MEMCARD_SM_NONE;
+    task->prev_submode = MEMCARD_SM_NONE;
+    task->retry_submode = MEMCARD_SM_NONE;
+    task->detached = 0;
+    task->message_row = -1;
+    task->sub_message_row = -1;
+    task->startBytes = 0;
+    task->prev_progress = 0.0f;
+    task->progress = 0.0f;
+    task->flags &= ~CARD_TASK_STOPPED;
+    task->freeBlocks = -1;
+    task->freeFiles = -1;
 }
 
 static inline void memcard_commit_slot_select(void) {
-    CardTask *e = &memcard_slots[memcard_slot_cursor];
+    CardTask *task = &memcard_slots[memcard_slot_cursor];
     CardTask *cur = &memcard_pending_request;
 
-    e->mode = cur->mode;
-    e->submode_request = cur->submode_request;
-    e->submode = MEMCARD_SM_NONE;
-    e->prev_submode = MEMCARD_SM_NONE;
-    e->retry_submode = MEMCARD_SM_NONE;
-    e->detached = 0;
+    task->mode = cur->mode;
+    task->submode_request = cur->submode_request;
+    task->submode = MEMCARD_SM_NONE;
+    task->prev_submode = MEMCARD_SM_NONE;
+    task->retry_submode = MEMCARD_SM_NONE;
+    task->detached = 0;
     memcard_last_slot = memcard_slot_cursor;
-    e->work = cur->work;
+    task->work = cur->work;
     if (memcard_slot_answer == 2) {
-        e->flags |= CARD_TASK_STOPPED;
-        if (e->work != NULL) {
-            e->work->flags &= ~CARD_OVERWRITE;
-            e->work->result = MEMCARD_RESULT_NO_SLOT;
+        task->flags |= CARD_TASK_STOPPED;
+        if (task->work != NULL) {
+            task->work->flags &= ~CARD_OVERWRITE;
+            task->work->result = MEMCARD_RESULT_NO_SLOT;
         }
     }
     cur->work->flags &= ~CARD_NO_RETRY;
@@ -2263,27 +2263,27 @@ void memcard_enter_halt(CardTask *card_slot) {
 void memcard_update_halt(CardTask *task) {
 }
 
-void memcard_enter_error(CardTask *obj)
+void memcard_enter_error(CardTask *task)
 {
-    switch (obj->work->result) {
+    switch (task->work->result) {
     case CARD_RESULT_WRONGDEVICE:
-        obj->message_row = MEMCARD_CAPTION_WRONGDEVICE;
+        task->message_row = MEMCARD_CAPTION_WRONGDEVICE;
         break;
     case CARD_RESULT_NOCARD:
-        obj->message_row = MEMCARD_CAPTION_NOCARD;
+        task->message_row = MEMCARD_CAPTION_NOCARD;
         break;
     case CARD_RESULT_BROKEN:
     case CARD_RESULT_IOERROR:
-        obj->message_row = MEMCARD_CAPTION_WRONG_CARD;
+        task->message_row = MEMCARD_CAPTION_WRONG_CARD;
         break;
     case CARD_RESULT_ENCODING:
-        obj->message_row = MEMCARD_CAPTION_ENCODING_QUERY;
+        task->message_row = MEMCARD_CAPTION_ENCODING_QUERY;
         break;
     case CARD_RESULT_NOENT:
-        switch (obj->work->kind->caption) {
+        switch (task->work->kind->caption) {
         case MEMCARD_CAPTION_DEBUG:
         default:
-            obj->message_row = MEMCARD_CAPTION_NOENT_FILE;
+            task->message_row = MEMCARD_CAPTION_NOENT_FILE;
             break;
         case MEMCARD_CAPTION_SYSTEM:
         case MEMCARD_CAPTION_REPLAY:
@@ -2294,15 +2294,15 @@ void memcard_enter_error(CardTask *obj)
 #else
         case MEMCARD_CAPTION_CUSTOM:
 #endif
-            obj->message_row = MEMCARD_CAPTION_NOENT;
+            task->message_row = MEMCARD_CAPTION_NOENT;
             break;
         }
         break;
     case CARD_RESULT_INSSPACE:
-        switch (obj->work->kind->caption) {
+        switch (task->work->kind->caption) {
         case MEMCARD_CAPTION_DEBUG:
         default:
-            obj->message_row = MEMCARD_CAPTION_INSSPACE_REPLAY;
+            task->message_row = MEMCARD_CAPTION_INSSPACE_REPLAY;
             break;
         case MEMCARD_CAPTION_SYSTEM:
         case MEMCARD_CAPTION_REPLAY:
@@ -2313,147 +2313,147 @@ void memcard_enter_error(CardTask *obj)
 #else
         case MEMCARD_CAPTION_CUSTOM:
 #endif
-            obj->message_row = MEMCARD_CAPTION_INSSPACE;
+            task->message_row = MEMCARD_CAPTION_INSSPACE;
             break;
         }
         break;
     case CARD_RESULT_NOFILE:
-        obj->message_row = MEMCARD_CAPTION_NOFILE;
+        task->message_row = MEMCARD_CAPTION_NOFILE;
         break;
     case MEMCARD_RESULT_DETACHED:
-        obj->message_row = MEMCARD_CAPTION_DETACH;
+        task->message_row = MEMCARD_CAPTION_DETACH;
         break;
     case MEMCARD_RESULT_DATA_BROKEN:
-        obj->message_row = MEMCARD_CAPTION_DATA_BROKEN;
+        task->message_row = MEMCARD_CAPTION_DATA_BROKEN;
         break;
     case MEMCARD_RESULT_OVERWRITE_CANCELED:
-        obj->message_row = MEMCARD_CAPTION_OVERWRITE_CANCEL;
+        task->message_row = MEMCARD_CAPTION_OVERWRITE_CANCEL;
         break;
     case MEMCARD_RESULT_FORMAT_CANCELED:
-        obj->message_row = MEMCARD_CAPTION_FORMAT_CANCEL;
+        task->message_row = MEMCARD_CAPTION_FORMAT_CANCEL;
         break;
     case MEMCARD_RESULT_WRONG_SECTOR:
-        obj->message_row = MEMCARD_CAPTION_WRONG_SECTOR;
+        task->message_row = MEMCARD_CAPTION_WRONG_SECTOR;
         break;
     case MEMCARD_RESULT_WRONG_CARD:
         if (mode_current == MD_OPTION) {
-            obj->message_row = MEMCARD_CAPTION_GAME_DATA_NOT_LOADED;
+            task->message_row = MEMCARD_CAPTION_GAME_DATA_NOT_LOADED;
         } else {
-            obj->message_row = MEMCARD_CAPTION_GAME_DATA_NOT_LOADED_OPTIONS;
+            task->message_row = MEMCARD_CAPTION_GAME_DATA_NOT_LOADED_OPTIONS;
         }
         break;
     case CARD_RESULT_FATAL_ERROR:
-        obj->message_row = MEMCARD_CAPTION_FATAL;
+        task->message_row = MEMCARD_CAPTION_FATAL;
         break;
     case MEMCARD_RESULT_WRONG_VERSION:
-        obj->message_row = MEMCARD_CAPTION_VERSION;
+        task->message_row = MEMCARD_CAPTION_VERSION;
         break;
     default:
-        OSReport("result: %d\n", obj->work->result);
+        OSReport("result: %d\n", task->work->result);
         OSPanic("memcard.c", MC_LINE(0x5a3), "Wrong error occured.\n");
         break;
     }
-    switch (obj->mode) {
+    switch (task->mode) {
     case CARD_MODE_LOAD:
-        switch (obj->work->flags & (CARD_MAY_DELETE | CARD_MAY_FORMAT | CARD_NO_RETRY | 1)) {
+        switch (task->work->flags & (CARD_MAY_DELETE | CARD_MAY_FORMAT | CARD_NO_RETRY | 1)) {
         case CARD_MAY_DELETE | CARD_NO_RETRY:
-            obj->sub_message_row = MEMCARD_CAPTION_DELETE_FILE;
+            task->sub_message_row = MEMCARD_CAPTION_DELETE_FILE;
             break;
         case CARD_NO_RETRY | 1:
-            obj->sub_message_row = MEMCARD_CAPTION_PRESS_A;
+            task->sub_message_row = MEMCARD_CAPTION_PRESS_A;
             break;
         case 1:
-            obj->sub_message_row = MEMCARD_CAPTION_LOAD_RETRY;
+            task->sub_message_row = MEMCARD_CAPTION_LOAD_RETRY;
             break;
         case CARD_NO_RETRY:
-            obj->sub_message_row = MEMCARD_CAPTION_PRESS_A;
+            task->sub_message_row = MEMCARD_CAPTION_PRESS_A;
             break;
         case CARD_MAY_FORMAT:
-            obj->sub_message_row = MEMCARD_CAPTION_LOAD_RETRY_FORMAT;
+            task->sub_message_row = MEMCARD_CAPTION_LOAD_RETRY_FORMAT;
             break;
         default:
-            obj->sub_message_row = MEMCARD_CAPTION_LOAD_RETRY;
+            task->sub_message_row = MEMCARD_CAPTION_LOAD_RETRY;
             break;
         }
         break;
     case CARD_MODE_SAVE:
     case CARD_MODE_SAVE_SECTOR:
-        switch (obj->work->flags & (CARD_MAY_FORMAT | CARD_NO_RETRY | 1)) {
+        switch (task->work->flags & (CARD_MAY_FORMAT | CARD_NO_RETRY | 1)) {
         case CARD_NO_RETRY | 1:
-            obj->sub_message_row = MEMCARD_CAPTION_PRESS_A;
+            task->sub_message_row = MEMCARD_CAPTION_PRESS_A;
             break;
         case 1:
-            obj->sub_message_row = MEMCARD_CAPTION_SAVE_RETRY;
+            task->sub_message_row = MEMCARD_CAPTION_SAVE_RETRY;
             break;
         case CARD_NO_RETRY:
-            obj->sub_message_row = MEMCARD_CAPTION_PRESS_A;
+            task->sub_message_row = MEMCARD_CAPTION_PRESS_A;
             break;
         case CARD_MAY_FORMAT:
-            obj->sub_message_row = MEMCARD_CAPTION_SAVE_RETRY_FORMAT;
+            task->sub_message_row = MEMCARD_CAPTION_SAVE_RETRY_FORMAT;
             break;
         default:
-            obj->sub_message_row = MEMCARD_CAPTION_SAVE_RETRY;
+            task->sub_message_row = MEMCARD_CAPTION_SAVE_RETRY;
             break;
         }
         break;
     case CARD_MODE_LIST:
     case CARD_MODE_LIST_AND_LOAD:
-        switch (obj->work->flags & (CARD_MAY_FORMAT | CARD_NO_RETRY | 1)) {
+        switch (task->work->flags & (CARD_MAY_FORMAT | CARD_NO_RETRY | 1)) {
         case CARD_MAY_DELETE:
-            obj->sub_message_row = MEMCARD_CAPTION_DELETE_FILE;
+            task->sub_message_row = MEMCARD_CAPTION_DELETE_FILE;
             break;
         case CARD_NO_RETRY | 1:
-            obj->sub_message_row = MEMCARD_CAPTION_PRESS_A;
+            task->sub_message_row = MEMCARD_CAPTION_PRESS_A;
             break;
         case 1:
-            obj->sub_message_row = MEMCARD_CAPTION_LIST_RETRY;
+            task->sub_message_row = MEMCARD_CAPTION_LIST_RETRY;
             break;
         case CARD_NO_RETRY:
-            obj->sub_message_row = MEMCARD_CAPTION_PRESS_A;
+            task->sub_message_row = MEMCARD_CAPTION_PRESS_A;
             break;
         case CARD_MAY_FORMAT:
-            obj->sub_message_row = MEMCARD_CAPTION_LIST_RETRY_FORMAT;
+            task->sub_message_row = MEMCARD_CAPTION_LIST_RETRY_FORMAT;
             break;
         default:
-            obj->sub_message_row = MEMCARD_CAPTION_LIST_RETRY;
+            task->sub_message_row = MEMCARD_CAPTION_LIST_RETRY;
             break;
         }
         break;
     case CARD_MODE_DELETE:
-        switch (obj->work->flags & (CARD_MAY_FORMAT | CARD_NO_RETRY | 1)) {
+        switch (task->work->flags & (CARD_MAY_FORMAT | CARD_NO_RETRY | 1)) {
         case CARD_NO_RETRY | 1:
-            obj->sub_message_row = MEMCARD_CAPTION_PRESS_A;
+            task->sub_message_row = MEMCARD_CAPTION_PRESS_A;
             break;
         case 1:
-            obj->sub_message_row = MEMCARD_CAPTION_DELETE_RETRY;
+            task->sub_message_row = MEMCARD_CAPTION_DELETE_RETRY;
             break;
         case CARD_NO_RETRY:
-            obj->sub_message_row = MEMCARD_CAPTION_PRESS_A;
+            task->sub_message_row = MEMCARD_CAPTION_PRESS_A;
             break;
         case CARD_MAY_FORMAT:
-            obj->sub_message_row = MEMCARD_CAPTION_DELETE_RETRY_FORMAT;
+            task->sub_message_row = MEMCARD_CAPTION_DELETE_RETRY_FORMAT;
             break;
         default:
-            obj->sub_message_row = MEMCARD_CAPTION_DELETE_RETRY;
+            task->sub_message_row = MEMCARD_CAPTION_DELETE_RETRY;
             break;
         }
         break;
     case CARD_MODE_CHECK:
-        switch (obj->work->flags & (CARD_MAY_FORMAT | CARD_NO_RETRY | 1)) {
+        switch (task->work->flags & (CARD_MAY_FORMAT | CARD_NO_RETRY | 1)) {
         case CARD_NO_RETRY | 1:
-            obj->sub_message_row = MEMCARD_CAPTION_PRESS_A;
+            task->sub_message_row = MEMCARD_CAPTION_PRESS_A;
             break;
         case 1:
-            obj->sub_message_row = MEMCARD_CAPTION_CHECK_RETRY;
+            task->sub_message_row = MEMCARD_CAPTION_CHECK_RETRY;
             break;
         case CARD_NO_RETRY:
-            obj->sub_message_row = MEMCARD_CAPTION_PRESS_A;
+            task->sub_message_row = MEMCARD_CAPTION_PRESS_A;
             break;
         case CARD_MAY_FORMAT:
-            obj->sub_message_row = MEMCARD_CAPTION_CHECK_RETRY_FORMAT;
+            task->sub_message_row = MEMCARD_CAPTION_CHECK_RETRY_FORMAT;
             break;
         default:
-            obj->sub_message_row = MEMCARD_CAPTION_CHECK_RETRY;
+            task->sub_message_row = MEMCARD_CAPTION_CHECK_RETRY;
             break;
         }
         break;
@@ -2461,18 +2461,18 @@ void memcard_enter_error(CardTask *obj)
         OSPanic("memcard.c", MC_LINE(0x627), "Please make caption list.\n");
         break;
     }
-    obj->flags |= CARD_TASK_STOPPED;
-    obj->work->flags &= ~CARD_OVERWRITE;
-    obj->work->timeout = 0;
+    task->flags |= CARD_TASK_STOPPED;
+    task->work->flags &= ~CARD_OVERWRITE;
+    task->work->timeout = 0;
 }
 
 void memcard_update_error(CardTask *task) {
 }
 
-void memcard_enter_nosave_exit(CardTask *data) {
-    data->message_row = MEMCARD_CAPTION_NOSAVE_EXIT;
-    data->sub_message_row = MEMCARD_CAPTION_PRESS_A;
-    data->flags |= CARD_TASK_STOPPED;
+void memcard_enter_nosave_exit(CardTask *task) {
+    task->message_row = MEMCARD_CAPTION_NOSAVE_EXIT;
+    task->sub_message_row = MEMCARD_CAPTION_PRESS_A;
+    task->flags |= CARD_TASK_STOPPED;
 }
 
 void memcard_update_nosave_exit(CardTask *task) {
@@ -2482,12 +2482,12 @@ void memcard_detach_callback(int index) {
     memcard_slots[index].detached = 1;
 }
 
-void memcard_enter_mount(CardTask *obj) {
-    obj->workArea = alloc_from_heap(__OSCurrHeap, 0xA000,
+void memcard_enter_mount(CardTask *task) {
+    task->workArea = alloc_from_heap(__OSCurrHeap, 0xA000,
                            "memcard.c", MC_LINE(0x657));
-    obj->work->timeout = 0x12c;
-    obj->detached = 0;
-    CARDMountAsync(obj->chan, obj->workArea, (CARDCallback)memcard_detach_callback, 0);
+    task->work->timeout = 0x12c;
+    task->detached = 0;
+    CARDMountAsync(task->chan, task->workArea, (CARDCallback)memcard_detach_callback, 0);
 }
 
 void memcard_update_mount(CardTask *task) {
@@ -3061,10 +3061,10 @@ void memcard_enter_save_end(CardTask *card_slot) {
 void memcard_update_save_end(CardTask *task) {
 }
 
-void memcard_enter_noload_exit(CardTask *data) {
-    data->message_row = MEMCARD_CAPTION_NOLOAD_EXIT;
-    data->sub_message_row = MEMCARD_CAPTION_PRESS_A;
-    data->flags |= CARD_TASK_STOPPED;
+void memcard_enter_noload_exit(CardTask *task) {
+    task->message_row = MEMCARD_CAPTION_NOLOAD_EXIT;
+    task->sub_message_row = MEMCARD_CAPTION_PRESS_A;
+    task->flags |= CARD_TASK_STOPPED;
 }
 
 void memcard_update_noload_exit(CardTask *task) {
@@ -3079,10 +3079,10 @@ void memcard_update_noload_exit_nomsg(CardTask *task) {
 
 // memcard_enter_format_end: Write struct fields at offsets 0x8, 0xa, and 0x2a (with OR).
 
-void memcard_enter_format_end(CardTask *data) {
-    data->message_row = MEMCARD_CAPTION_FORMAT_END;
-    data->sub_message_row = MEMCARD_CAPTION_PRESS_A;
-    data->flags |= CARD_TASK_STOPPED;
+void memcard_enter_format_end(CardTask *task) {
+    task->message_row = MEMCARD_CAPTION_FORMAT_END;
+    task->sub_message_row = MEMCARD_CAPTION_PRESS_A;
+    task->flags |= CARD_TASK_STOPPED;
 }
 
 void memcard_update_format_end(CardTask *task) {
@@ -3135,16 +3135,16 @@ void memcard_enter_get_list(CardTask *card_slot) {
     job->timeout = 300;
 }
 
-void memcard_update_get_list(CardTask *obj) {
+void memcard_update_get_list(CardTask *task) {
     s32 result;
 
-    result = CARDGetStatus(obj->chan, obj->file_no,
-                          &obj->work->stat);
-    obj->work->result = result;
-    obj->progress = obj->file_no / 126.0;
-    if (obj->file_no == 0x7e) {
-        obj->flags &= ~CARD_TASK_TRANSFERS;
-        obj->work->timeout = 0;
+    result = CARDGetStatus(task->chan, task->file_no,
+                          &task->work->stat);
+    task->work->result = result;
+    task->progress = task->file_no / 126.0;
+    if (task->file_no == 0x7e) {
+        task->flags &= ~CARD_TASK_TRANSFERS;
+        task->work->timeout = 0;
     }
 }
 
@@ -3247,14 +3247,14 @@ void memcard_update_list_end(CardTask *task) {
 
 // Reset completed card work and mark the operation ready for its next state.
 
-void memcard_enter_check_end(CardTask *obj) {
+void memcard_enter_check_end(CardTask *task) {
 
-    memcard_end_access(obj);
+    memcard_end_access(task);
 
-    obj->message_row = MEMCARD_CAPTION_CHECK_END;
-    obj->sub_message_row = MEMCARD_CAPTION_PRESS_A;
-    obj->flags |= CARD_TASK_STOPPED;
-    obj->work->flags |= CARD_OVERWRITE;
+    task->message_row = MEMCARD_CAPTION_CHECK_END;
+    task->sub_message_row = MEMCARD_CAPTION_PRESS_A;
+    task->flags |= CARD_TASK_STOPPED;
+    task->work->flags |= CARD_OVERWRITE;
 }
 
 void memcard_update_check_end(CardTask *task) {
@@ -3262,24 +3262,24 @@ void memcard_update_check_end(CardTask *task) {
 
 // memcard_enter_delete_name: writes 0x12c to pointed structure, then calls CARDDeleteAsync
 
-void memcard_enter_delete_name(CardTask *obj) {
-    obj->work->timeout = 0x12c;
-    CARDDeleteAsync(obj->chan, obj->work->fileName, 0);
+void memcard_enter_delete_name(CardTask *task) {
+    task->work->timeout = 0x12c;
+    CARDDeleteAsync(task->chan, task->work->fileName, 0);
 }
 
-void memcard_update_delete_name(CardTask *obj) {
+void memcard_update_delete_name(CardTask *task) {
     s32 value;
-    value = CARDGetResultCode(obj->chan);
-    obj->work->result = value;
-    if (obj->work->result != CARD_RESULT_BUSY) {
-        obj->work->timeout = 0;
+    value = CARDGetResultCode(task->chan);
+    task->work->result = value;
+    if (task->work->result != CARD_RESULT_BUSY) {
+        task->work->timeout = 0;
     }
 }
 
-void memcard_enter_nodel_exit(CardTask *obj) {
-    obj->message_row = MEMCARD_CAPTION_NODEL_EXIT;
-    obj->sub_message_row = MEMCARD_CAPTION_PRESS_A;
-    obj->flags |= CARD_TASK_STOPPED;
+void memcard_enter_nodel_exit(CardTask *task) {
+    task->message_row = MEMCARD_CAPTION_NODEL_EXIT;
+    task->sub_message_row = MEMCARD_CAPTION_PRESS_A;
+    task->flags |= CARD_TASK_STOPPED;
 }
 
 void memcard_update_nodel_exit(CardTask *task) {
@@ -3287,11 +3287,11 @@ void memcard_update_nodel_exit(CardTask *task) {
 
 // Unmount the card, free its work area and keep the new free space.
 
-void memcard_enter_delete_end(CardTask *obj) {
-    memcard_end_access(obj);
-    obj->message_row = MEMCARD_CAPTION_DELETE_END;
-    obj->sub_message_row = MEMCARD_CAPTION_PRESS_A;
-    obj->flags |= CARD_TASK_STOPPED;
+void memcard_enter_delete_end(CardTask *task) {
+    memcard_end_access(task);
+    task->message_row = MEMCARD_CAPTION_DELETE_END;
+    task->sub_message_row = MEMCARD_CAPTION_PRESS_A;
+    task->flags |= CARD_TASK_STOPPED;
 }
 
 void memcard_update_delete_end(CardTask *task) {
@@ -3324,30 +3324,30 @@ void memcard_enter_encoding(CardTask *task) {
 void memcard_update_encoding(CardTask *task) {
 }
 
-void memcard_enter_attribute(CardTask *obj) {
-    if (obj->work->file_type == MEMCARD_FILE_GAME) {
-        CARDSetAttributesAsync(obj->chan, obj->fileInfo.fileNo, 0x1c, 0);
+void memcard_enter_attribute(CardTask *task) {
+    if (task->work->file_type == MEMCARD_FILE_GAME) {
+        CARDSetAttributesAsync(task->chan, task->fileInfo.fileNo, 0x1c, 0);
     }
 }
 
 // Read the result of the running card operation.
 
-void memcard_update_attribute(CardTask *object) {
-    object->work->result = CARDGetResultCode(object->chan);
+void memcard_update_attribute(CardTask *task) {
+    task->work->result = CARDGetResultCode(task->chan);
 }
 
 // Copy comment and data into the file image.
 
-void memcard_start_save_mode(MemcardRequest *request, CardTask *object) {
-    if ((object->work->flags & CARD_OWN_BUFFER) == 0) {
+void memcard_start_save_mode(MemcardRequest *request, CardTask *task) {
+    if ((task->work->flags & CARD_OWN_BUFFER) == 0) {
         if (request->comment != 0) {
-            strncpy(object->work->buffer->comment,
+            strncpy(task->work->buffer->comment,
                         request->comment, 0x20);
         }
-        mem_util_copy(object->work->buffer->data,
-                    request->buffer, object->work->dataSize);
+        mem_util_copy(task->work->buffer->data,
+                    request->buffer, task->work->dataSize);
     }
-    object->submode_request = MEMCARD_SM_MOUNT;
+    task->submode_request = MEMCARD_SM_MOUNT;
 }
 
 void memcard_update_save_mode(CardTask *task)
@@ -3571,8 +3571,8 @@ void memcard_update_save_mode(CardTask *task)
         break;
 
     case MEMCARD_SM_GET_SERIAL: {
-        CardWork *m = task->work;
-        switch (m->result) {
+        CardWork *work = task->work;
+        switch (work->result) {
         case CARD_RESULT_FATAL_ERROR:
         case CARD_RESULT_NOCARD:
             task->submode_request = MEMCARD_SM_ERROR;
@@ -3580,31 +3580,31 @@ void memcard_update_save_mode(CardTask *task)
         case CARD_RESULT_BUSY:
             break;
         case CARD_RESULT_READY:
-            if (m->file_type == MEMCARD_FILE_GAME) {
-                MemcardSaveFile *buf;
+            if (work->file_type == MEMCARD_FILE_GAME) {
+                MemcardSaveFile *file;
                 if (task->work->flags & CARD_BECOMES_GAME_CARD) {
-                    buf = (MemcardSaveFile *)m->buffer;
-                    buf->save.card_serial_0 = m->serial;
-                    m = *(CardWork * *)&task->work;
-                    buf->save.card_serial_16 = m->serial >> 16;
-                    m = *(CardWork * *)&task->work;
-                    buf->save.card_serial_32 = m->serial >> 32;
-                    m = task->work;
-                    buf->save.card_serial_48 = m->serial >> 48;
-                    memcard_game_data.card_serial_0 = buf->save.card_serial_0;
-                    memcard_game_data.card_serial_16 = buf->save.card_serial_16;
-                    memcard_game_data.card_serial_32 = buf->save.card_serial_32;
-                    memcard_game_data.card_serial_48 = buf->save.card_serial_48;
+                    file = (MemcardSaveFile *)work->buffer;
+                    file->save.card_serial_0 = work->serial;
+                    work = *(CardWork * *)&task->work;
+                    file->save.card_serial_16 = work->serial >> 16;
+                    work = *(CardWork * *)&task->work;
+                    file->save.card_serial_32 = work->serial >> 32;
+                    work = task->work;
+                    file->save.card_serial_48 = work->serial >> 48;
+                    memcard_game_data.card_serial_0 = file->save.card_serial_0;
+                    memcard_game_data.card_serial_16 = file->save.card_serial_16;
+                    memcard_game_data.card_serial_32 = file->save.card_serial_32;
+                    memcard_game_data.card_serial_48 = file->save.card_serial_48;
                     task->has_game_card_serial = 1;
                     task->game_card_serial = task->work->serial;
                     memcard_game_slot = task->chan;
                 }
                 if (task->has_game_card_serial != 0) {
-                    CardWork *m = task->work;
-                    if (task->game_card_serial == m->serial) {
+                    CardWork *work = task->work;
+                    if (task->game_card_serial == work->serial) {
                         task->submode_request = MEMCARD_SM_DELETE_TMP;
                     } else {
-                        m->result = MEMCARD_RESULT_WRONG_CARD;
+                        work->result = MEMCARD_RESULT_WRONG_CARD;
                         task->submode_request = MEMCARD_SM_ERROR;
                     }
                 } else {
@@ -5327,9 +5327,9 @@ void memcard_start_list_mode(MemcardRequest *request, CardTask *task) {
 static char memcard_str_8p[4] = "8P";
 /* Lists the file whose state was read if it is one of the game's files of this type; the name in the list is without the
  * prefix of the type and the ending. */
-static inline void memcard_list_file(CardTask *p, s32 type) {
+static inline void memcard_list_file(CardTask *task, s32 type) {
     char *end;
-    McFile *entry;
+    McFile *file;
     const char *game;
     u32 len;
     u32 size;
@@ -5339,19 +5339,19 @@ static inline void memcard_list_file(CardTask *p, s32 type) {
     game = (const char *)DVDGetCurrentDiskID();
     prefix = memcard_file_types[type].name;
     len = strlen(prefix);
-    end = strstr(p->work->stat.fileName, ".dat");
-    if (!strncmp((char *)p->work->stat.gameName, game, 4) &&
-        !strncmp((char *)p->work->stat.company, memcard_str_8p, 2) &&
-        !strncmp(p->work->stat.fileName, prefix, len) && end != 0) {
-        entry = &((McFile *)p->work->buffer)[p->entry_count];
-        start = p->work->stat.fileName + len;
+    end = strstr(task->work->stat.fileName, ".dat");
+    if (!strncmp((char *)task->work->stat.gameName, game, 4) &&
+        !strncmp((char *)task->work->stat.company, memcard_str_8p, 2) &&
+        !strncmp(task->work->stat.fileName, prefix, len) && end != 0) {
+        file = &((McFile *)task->work->buffer)[task->entry_count];
+        start = task->work->stat.fileName + len;
         size = end - start;
-        strncpy(entry->name, start, size);
-        entry->name[size] = 0;
-        entry->type = type;
-        entry->size = p->work->stat.length;
-        entry->time = p->work->stat.time;
-        p->entry_count++;
+        strncpy(file->name, start, size);
+        file->name[size] = 0;
+        file->type = type;
+        file->size = task->work->stat.length;
+        file->time = task->work->stat.time;
+        task->entry_count++;
     }
 }
 
@@ -5605,7 +5605,7 @@ static inline u32 memcard_parse_hex(u8 *s, int n) {
 }
 
 void memcard_add_list_entry(CardTask *ctx, s32 file_type) {
-    McFile *entry;
+    McFile *file;
     const char *code;
     const MemcardFileType *info;
     size_t len;
@@ -5633,41 +5633,41 @@ void memcard_add_list_entry(CardTask *ctx, s32 file_type) {
         return;
     }
 
-    entry = &((McFile *)ctx->work->buffer)[ctx->entry_count];
+    file = &((McFile *)ctx->work->buffer)[ctx->entry_count];
     if (dat_ext != NULL) {
         n = dat_ext - (ctx->work->stat.fileName + len);
-        strncpy(entry->name, (ctx->work->stat.fileName + len), n);
-        entry->name[n] = 0;
+        strncpy(file->name, (ctx->work->stat.fileName + len), n);
+        file->name[n] = 0;
     } else {
         name_len = zero_ext - (ctx->work->stat.fileName + len);
-        strncpy(entry->name, (ctx->work->stat.fileName + len), name_len);
-        entry->name[name_len] = 0;
+        strncpy(file->name, (ctx->work->stat.fileName + len), name_len);
+        file->name[name_len] = 0;
     }
-    entry->type = file_type;
+    file->type = file_type;
     value = info->data_size;
-    entry->size = ctx->work->stat.length;
-    entry->time = ctx->work->stat.time;
+    file->size = ctx->work->stat.length;
+    file->time = ctx->work->stat.time;
     ctx->entry_count++;
     ctx->work->flags |= CARD_OWN_BUFFER;
     ctx->work->flags |= CARD_OVERWRITE;
 
     if (value == 0 && file_type == MEMCARD_FILE_EMBLEM) {
-        ctx->work->dataSize = memcard_parse_hex((u8 *)entry->name, 5);
+        ctx->work->dataSize = memcard_parse_hex((u8 *)file->name, 5);
     } else if (value == 0 && file_type == MEMCARD_FILE_REPLAY) {
-        ctx->work->dataSize = memcard_parse_hex((u8 *)entry->name, 8);
+        ctx->work->dataSize = memcard_parse_hex((u8 *)file->name, 8);
     } else if (value == 0 && file_type == MEMCARD_FILE_GHOST) {
         ctx->work->dataSize = 16040;
     } else {
         ctx->work->dataSize = value;
     }
 
-    ctx->work->size = entry->size;
-    sprintf(ctx->work->fileName, "%s%s", info->name, entry->name);
-    if (entry->info != 0) {
-        alloc_free_to_heap(__OSCurrHeap, entry->info, "memcard.c", MC_LINE(0x16f4));
-        entry->info = 0;
+    ctx->work->size = file->size;
+    sprintf(ctx->work->fileName, "%s%s", info->name, file->name);
+    if (file->info != 0) {
+        alloc_free_to_heap(__OSCurrHeap, file->info, "memcard.c", MC_LINE(0x16f4));
+        file->info = 0;
     }
-    entry->info = alloc_zeroed_from_heap(__OSCurrHeap, ctx->work->dataSize, "memcard.c", MC_LINE(0x16f7));
+    file->info = alloc_zeroed_from_heap(__OSCurrHeap, ctx->work->dataSize, "memcard.c", MC_LINE(0x16f7));
     if (ctx->work->fileBuffer != 0) {
         alloc_free_to_heap(__OSCurrHeap, ctx->work->fileBuffer, "memcard.c", MC_LINE(0x16f9));
         ctx->work->fileBuffer = 0;
@@ -5686,7 +5686,7 @@ void memcard_start_list_and_load_mode(MemcardRequest *request, CardTask *task) {
 }
 
 void memcard_update_list_and_load_mode(CardTask *ctx) {
-    McFile *rec;
+    McFile *file;
     u32 state = ctx->submode;
 
     if (state != MEMCARD_SM_NONE) {
@@ -6074,29 +6074,29 @@ void memcard_update_list_and_load_mode(CardTask *ctx) {
                     (ctx->work->buffer->type == MEMCARD_FILE_REPLAY &&
                         ctx->work->buffer->version != memcard_file_types[5].version)) {
                     ctx->submode_request = MEMCARD_SM_GET_LIST_MIDDLE;
-                    rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
+                    file = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
 #if VERSION == VERSION_JPN
                     {
-                        alloc_free_to_heap(__OSCurrHeap, rec->info, "memcard.c", MC_LINE(0x1933));
-                        rec->info = 0;
+                        alloc_free_to_heap(__OSCurrHeap, file->info, "memcard.c", MC_LINE(0x1933));
+                        file->info = 0;
                         if (ctx->work->buffer != 0) {
                             alloc_free_to_heap(__OSCurrHeap, ctx->work->buffer, "memcard.c", MC_LINE(0x1936));
                             ctx->work->buffer = 0;
                         }
-                        mem_util_set(rec, 0, sizeof(McFile));
+                        mem_util_set(file, 0, sizeof(McFile));
                         ctx->entry_count--;
                     }
 #else
                     if (mode_current != MD_SEL) {
-                        rec->corrupt = 1;
+                        file->corrupt = 1;
                     } else {
-                        alloc_free_to_heap(__OSCurrHeap, rec->info, "memcard.c", MC_LINE(0x1933));
-                        rec->info = 0;
+                        alloc_free_to_heap(__OSCurrHeap, file->info, "memcard.c", MC_LINE(0x1933));
+                        file->info = 0;
                         if (ctx->work->buffer != 0) {
                             alloc_free_to_heap(__OSCurrHeap, ctx->work->buffer, "memcard.c", MC_LINE(0x1936));
                             ctx->work->buffer = 0;
                         }
-                        mem_util_set(rec, 0, sizeof(McFile));
+                        mem_util_set(file, 0, sizeof(McFile));
                         ctx->entry_count--;
                     }
 #endif
@@ -6164,11 +6164,11 @@ void memcard_update_list_and_load_mode(CardTask *ctx) {
                 break;
             case CARD_RESULT_READY: {
                 MemcardGhostFile *ghost_file;
-                rec = (McFile *)w->buffer + ctx->entry_count - 1;
+                file = (McFile *)w->buffer + ctx->entry_count - 1;
                 ctx->submode_request = MEMCARD_SM_GET_LIST_MIDDLE;
                 ghost_file = (MemcardGhostFile *)ctx->work->fileBuffer;
                 if (mode_current == MD_GAME) {
-                    if (rec->type == MEMCARD_FILE_GHOST) {
+                    if (file->type == MEMCARD_FILE_GHOST) {
                         hdr10.car = ghost_file->ghost.car;
                         hdr10.course = ghost_file->ghost.course;
                         hdr10.time_min = ghost_file->ghost.total_time.min;
@@ -6182,14 +6182,14 @@ void memcard_update_list_and_load_mode(CardTask *ctx) {
                             alloc_free_to_heap(__OSCurrHeap, ghost_file, "memcard.c", MC_LINE(0x19aa));
                             ctx->work->fileBuffer = 0;
                         }
-                        if (rec->info != 0) {
-                            alloc_free_to_heap(__OSCurrHeap, rec->info, "memcard.c", MC_LINE(0x19ae));
-                            rec->info = 0;
+                        if (file->info != 0) {
+                            alloc_free_to_heap(__OSCurrHeap, file->info, "memcard.c", MC_LINE(0x19ae));
+                            file->info = 0;
                         }
-                        rec->info = alloc_zeroed_from_heap(__OSCurrHeap, 0x0a, "memcard.c", MC_LINE(0x19b1));
-                        mem_util_copy(rec->info, &hdr10, 0x0a);
-                    } else if (rec->type == MEMCARD_FILE_REPLAY) {
-                        if (rec->info != 0) {
+                        file->info = alloc_zeroed_from_heap(__OSCurrHeap, 0x0a, "memcard.c", MC_LINE(0x19b1));
+                        mem_util_copy(file->info, &hdr10, 0x0a);
+                    } else if (file->type == MEMCARD_FILE_REPLAY) {
+                        if (file->info != 0) {
                             replay_unpack_header(&ghost_file->ghost.car, &out.course_id, out.cars, &out.human_count, &out.race_mode,
                                 &out.class_id, &out.racer_count, out.has_records, out.parts[0]);
                             replay_info.course = out.course_id;
@@ -6204,14 +6204,14 @@ void memcard_update_list_and_load_mode(CardTask *ctx) {
                                 alloc_free_to_heap(__OSCurrHeap, ctx->work->fileBuffer, "memcard.c", MC_LINE(0x19cb));
                                 ctx->work->fileBuffer = 0;
                             }
-                            alloc_free_to_heap(__OSCurrHeap, rec->info, "memcard.c", MC_LINE(0x19ce));
-                            rec->info = 0;
+                            alloc_free_to_heap(__OSCurrHeap, file->info, "memcard.c", MC_LINE(0x19ce));
+                            file->info = 0;
                         }
-                        rec->info = alloc_zeroed_from_heap(__OSCurrHeap, 8, "memcard.c", MC_LINE(0x19d1));
-                        mem_util_copy(rec->info, &replay_info, 8);
+                        file->info = alloc_zeroed_from_heap(__OSCurrHeap, 8, "memcard.c", MC_LINE(0x19d1));
+                        mem_util_copy(file->info, &replay_info, 8);
                     }
                 } else {
-                    mem_util_copy(rec->info, &ghost_file->ghost.car, ctx->work->dataSize);
+                    mem_util_copy(file->info, &ghost_file->ghost.car, ctx->work->dataSize);
                     if (ctx->work->fileBuffer != 0) {
                         alloc_free_to_heap(__OSCurrHeap, ctx->work->fileBuffer, "memcard.c", MC_LINE(0x19d9));
                         ctx->work->fileBuffer = 0;
@@ -6536,7 +6536,7 @@ void memcard_update_check_mode(CardTask *card_slot) {
     CardTask *task = card_slot;
     u8 *end;
     u32 suffix_len;
-    MemcardCheckEntry *entry;
+    MemcardCheckEntry *check;
     const char *game;
     u32 len;
     s32 work_flags;
@@ -6716,15 +6716,15 @@ void memcard_update_check_mode(CardTask *card_slot) {
                 if (strncmp((char *)task->work->stat.gameName, game, 4) == 0 &&
                     strncmp((char *)task->work->stat.company, memcard_str_8p, 2) == 0) {
                     for (i = 0; i < 127; i++) {
-                        entry = &((MemcardCheckEntry *)task->work->buffer)[i];
-                        if (entry != 0 && entry->used != 0) {
-                            len = (u32)strlen(entry->kind->name);
+                        check = &((MemcardCheckEntry *)task->work->buffer)[i];
+                        if (check != 0 && check->used != 0) {
+                            len = (u32)strlen(check->kind->name);
                             suffix_len = end - ((u8 *)task->work + offsetof(CardWork, stat) + len);
-                            if (strncmp((char *)&task->work->stat, entry->kind->name, len) == 0) {
-                                if (entry->name[0] == 0) {
-                                    entry->found = 1;
-                                } else if (strncmp((char *)entry->name, (char *)task->work + offsetof(CardWork, stat) + len, suffix_len) == 0) {
-                                    entry->found = 1;
+                            if (strncmp((char *)&task->work->stat, check->kind->name, len) == 0) {
+                                if (check->name[0] == 0) {
+                                    check->found = 1;
+                                } else if (strncmp((char *)check->name, (char *)task->work + offsetof(CardWork, stat) + len, suffix_len) == 0) {
+                                    check->found = 1;
                                 }
                             }
                         }
@@ -6732,8 +6732,8 @@ void memcard_update_check_mode(CardTask *card_slot) {
                 }
                 all_ready = 1;
                 for (i = 0; i < 127; i++) {
-                    entry = &((MemcardCheckEntry *)task->work->buffer)[i];
-                    if (entry->used != 0 && entry->found == 0) {
+                    check = &((MemcardCheckEntry *)task->work->buffer)[i];
+                    if (check->used != 0 && check->found == 0) {
                         all_ready = 0;
                     }
                 }
@@ -6767,9 +6767,9 @@ void memcard_update_check_mode(CardTask *card_slot) {
         memcard_last_result = task->work->result;
 }
 
-static inline void memcard_close_request(CardTask *c) {
-    memcard_end_access(c);
-    memcard_free_work(c);
+static inline void memcard_close_request(CardTask *task) {
+    memcard_end_access(task);
+    memcard_free_work(task);
 }
 
 void memcard_update(void) {
@@ -7841,14 +7841,14 @@ void memcard_set_game_comment(void *comment) {
 
 s32 memcard_is_writing(void) {
     int result = 0;
-    CardWork *object = memcard_slots[0].work;
+    CardWork *work = memcard_slots[0].work;
 
-    if (object != 0 && (object->flags & CARD_WRITES) != 0) {
+    if (work != 0 && (work->flags & CARD_WRITES) != 0) {
         result = 1;
     }
 
-    object = memcard_slots[1].work;
-    if (object != 0 && (object->flags & CARD_WRITES) != 0) {
+    work = memcard_slots[1].work;
+    if (work != 0 && (work->flags & CARD_WRITES) != 0) {
         result = 1;
     }
 
@@ -7892,18 +7892,18 @@ void memcard_forget_game_card(void) {
 
 int memcard_get_game_card_serial(s64 *serial) {
     s8 index = memcard_game_slot;
-    CardTask *entry;
+    CardTask *task;
 
     if (index == -1) {
         *serial = 0;
         return 0;
     }
-    entry = &memcard_slots[index];
-    if (entry->has_game_card_serial == 0) {
+    task = &memcard_slots[index];
+    if (task->has_game_card_serial == 0) {
         *serial = 0;
         return 0;
     }
-    *serial = entry->game_card_serial;
+    *serial = task->game_card_serial;
     return 1;
 }
 
@@ -7946,7 +7946,7 @@ int memcard_mount_and_check(s32 index) {
 // Wait for the card operation to finish, then release its temporary result.
 
 void memcard_unmount(s32 index) {
-    CardTask *entry = &memcard_slots[index];
+    CardTask *task = &memcard_slots[index];
 
     for (;;) {
         if (CARDUnmount(index) != CARD_RESULT_BUSY) {
@@ -7954,10 +7954,10 @@ void memcard_unmount(s32 index) {
         }
     }
 
-    if (entry->workArea != 0) {
-        alloc_free_to_heap(__OSCurrHeap, entry->workArea,
+    if (task->workArea != 0) {
+        alloc_free_to_heap(__OSCurrHeap, task->workArea,
                   "memcard.c", MC_LINE(0x258c));
-        entry->workArea = 0;
+        task->workArea = 0;
     }
 }
 
@@ -8025,9 +8025,9 @@ u32 memcard_find_existing_files(s32 card) {
     return flags;
 }
 
-static inline s32 memcard_calc_file_blocks(CardTask *c, s32 i)
+static inline s32 memcard_calc_file_blocks(CardTask *task, s32 i)
 {
-    s32 free_blocks = c->freeBlocks;
+    s32 free_blocks = task->freeBlocks;
     s32 n = (memcard_file_types[i].data_size + 0x405F) & ~0x1FFF;
     n /= 0x2000;
     if (memcard_file_types[i].data_size == 0) {
@@ -8039,7 +8039,7 @@ static inline s32 memcard_calc_file_blocks(CardTask *c, s32 i)
             n = 3;
         }
     }
-    if (c->freeFiles <= 0) {
+    if (task->freeFiles <= 0) {
         return -n;
     }
     if (free_blocks - n >= 0) {
@@ -8049,16 +8049,16 @@ static inline s32 memcard_calc_file_blocks(CardTask *c, s32 i)
 }
 
 /* Reads the free blocks and files of the card; -1 if that fails. */
-static inline void memcard_read_free_space(CardTask *c, s32 chan) {
+static inline void memcard_read_free_space(CardTask *task, s32 chan) {
     s32 result;
 
-    while ((result = CARDFreeBlocks(chan, &c->freeBlocks, &c->freeFiles)) == CARD_RESULT_BUSY) {
+    while ((result = CARDFreeBlocks(chan, &task->freeBlocks, &task->freeFiles)) == CARD_RESULT_BUSY) {
     }
     if (result != 0) {
-        c->freeBlocks = -1;
-        c->freeFiles = -1;
+        task->freeBlocks = -1;
+        task->freeFiles = -1;
     } else {
-        c->freeBlocks /= 0x2000;
+        task->freeBlocks /= 0x2000;
     }
 }
 
@@ -10322,23 +10322,23 @@ void memcard_draw_frame(s32 x, s32 y, s32 width, s32 height, u32 *tint) {
 }
 
 void memcard_draw_rect(s32 x, s32 y, s32 width, s32 height, u32 *color, f32 z) {
-    FontDrawPacket data;
+    FontDrawPacket packet;
     f32 oneEighth;
 
-    data = sprite_default_packet;
-    data.image = BMP_COM_WAKU;
-    data.color_add = *(GXColor *)color;
-    data.z = z;
-    data.x = x;
-    data.y = y;
-    data.u0 = 0.33333334f;
-    data.u1 = 0.6666667f;
-    data.v0 = 0.33333334f;
-    data.v1 = 0.6666667f;
+    packet = sprite_default_packet;
+    packet.image = BMP_COM_WAKU;
+    packet.color_add = *(GXColor *)color;
+    packet.z = z;
+    packet.x = x;
+    packet.y = y;
+    packet.u0 = 0.33333334f;
+    packet.u1 = 0.6666667f;
+    packet.v0 = 0.33333334f;
+    packet.v1 = 0.6666667f;
     oneEighth = 0.125f;
-    data.scale_x = 0.33333334f * width * oneEighth;
-    data.scale_y = 0.33333334f * height * oneEighth;
-    SprToBuf(&data);
+    packet.scale_x = 0.33333334f * width * oneEighth;
+    packet.scale_y = 0.33333334f * height * oneEighth;
+    SprToBuf(&packet);
 }
 
 void memcard_draw_car_icon(s32 index, s32 cell, s32 mode, s32 x, s32 y, f32 scale_x, f32 scale_y, f32 z) {
@@ -10642,7 +10642,7 @@ void memcard_draw_detail_car_name(s32 x, s32 y, f32 value, u32 car_type, u32 is_
     }
 }
 
-void memcard_start_file_action(MemcardFileMenu *obj) {
+void memcard_start_file_action(MemcardFileMenu *menu) {
     u64 time;
     void *first;
     void *second;
@@ -10650,30 +10650,30 @@ void memcard_start_file_action(MemcardFileMenu *obj) {
     time = OSGetTime();
     memcard_saved_file_time = (s64)time / OS_TIMER_CLOCK;
 
-    if (obj->card != -1 && obj->cursor != -1) {
-        first = &memcard_files[obj->card][obj->cursor];
+    if (menu->card != -1 && menu->cursor != -1) {
+        first = &memcard_files[menu->card][menu->cursor];
     } else {
         first = 0;
     }
 
-    if (obj->mark_card != -1 && obj->mark_index != -1) {
-        second = &memcard_files[obj->mark_card][obj->mark_index];
+    if (menu->mark_card != -1 && menu->mark_index != -1) {
+        second = &memcard_files[menu->mark_card][menu->mark_index];
     } else {
         second = 0;
     }
 
-    switch (obj->action) {
+    switch (menu->action) {
     case MEMCARD_ACTION_SAVE:
-        memcard_start_file_save(obj, first, second);
+        memcard_start_file_save(menu, first, second);
         break;
     case MEMCARD_ACTION_LOAD:
-        memcard_load_selected_file(obj, first, second);
+        memcard_load_selected_file(menu, first, second);
         break;
     case MEMCARD_ACTION_COPY:
-        memcard_start_file_copy(obj, first, second);
+        memcard_start_file_copy(menu, first, second);
         break;
     case MEMCARD_ACTION_DELETE:
-        memcard_start_file_delete(obj, first, second);
+        memcard_start_file_delete(menu, first, second);
         break;
     }
 }
@@ -10774,24 +10774,24 @@ void memcard_start_file_save(MemcardFileMenu *menu, McFile *first, McFile *secon
 // Parses the entry's hexadecimal size field and reallocates the request buffer.
 
 void memcard_load_selected_file(MemcardFileMenu *menu, void *unused1, void *unused2) {
-    McFile *entry;
+    McFile *file;
 
-    entry = &memcard_files[menu->mark_card][menu->mark_index];
-    if (entry->type == MEMCARD_FILE_GHOST) {
+    file = &memcard_files[menu->mark_card][menu->mark_index];
+    if (file->type == MEMCARD_FILE_GHOST) {
         menu->size = 0x3ea8;
-    } else if (entry->type == MEMCARD_FILE_EMBLEM) {
-        menu->size = memcard_parse_hex((u8 *)entry->name, 5);
-    } else if (entry->type == MEMCARD_FILE_REPLAY) {
-        menu->size = memcard_parse_hex((u8 *)entry->name, 8);
+    } else if (file->type == MEMCARD_FILE_EMBLEM) {
+        menu->size = memcard_parse_hex((u8 *)file->name, 5);
+    } else if (file->type == MEMCARD_FILE_REPLAY) {
+        menu->size = memcard_parse_hex((u8 *)file->name, 8);
     }
 
     if (menu->buffer != 0) {
         alloc_free_to_heap(__OSCurrHeap, menu->buffer, "memcard.c", MC_LINE(0x31ea));
         menu->buffer = 0;
     }
-    if (entry->info != 0) {
+    if (file->info != 0) {
         menu->buffer = alloc_zeroed_from_heap(__OSCurrHeap, menu->size, "memcard.c", MC_LINE(0x31ef));
-        mem_util_copy(menu->buffer, entry->info, menu->size);
+        mem_util_copy(menu->buffer, file->info, menu->size);
     } else {
         menu->buffer = 0;
     }
@@ -10871,13 +10871,13 @@ void memcard_start_file_copy(MemcardFileMenu *menu, McFile *first, McFile *secon
     memcard_start_request(CARD_MODE_SAVE, menu->card, &request);
 }
 
-void memcard_start_file_delete(MemcardFileMenu *object, McFile *data, void *unused2) {
+void memcard_start_file_delete(MemcardFileMenu *menu, McFile *file, void *unused2) {
     MemcardRequest local;
 
     mem_util_set(&local, 0, sizeof(local));
-    local.file_type = data->type;
-    local.name = data->name;
-    memcard_start_request(CARD_MODE_DELETE, (u8)object->card, &local);
+    local.file_type = file->type;
+    local.name = file->name;
+    memcard_start_request(CARD_MODE_DELETE, (u8)menu->card, &local);
 }
 
 /* sort the used entries of one card by time (bubble sort), names alongside */

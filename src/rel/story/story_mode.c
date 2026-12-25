@@ -4969,7 +4969,7 @@ void story_mode_next_init(void) {
         {27, 5, 51}, {40, 15, 68}, {43, 4, 56},
     };
     s16 car_prizes[9] = {40, 36, 39, 31, 32, 35, 33, 37, 38};
-    TicketMessage *st;
+    TicketMessage *message;
     s16 i;
     s32 ok;
     int first_clear;
@@ -4989,13 +4989,13 @@ void story_mode_next_init(void) {
     first_clear = game_progress_is_chapter_cleared(progress->difficulty, progress->chapter) == 0;
     game_prize_message.x = 320;
     game_prize_message.y = 200;
-    st = &game_prize_message;
+    message = &game_prize_message;
     if (!first_clear) {
         return;
     }
-    st->car_count = 0;
-    st->part_count = 0;
-    st->tickets += ticket_prizes[story_mode_progress->chapter - 1][story_mode_progress->difficulty];
+    message->car_count = 0;
+    message->part_count = 0;
+    message->tickets += ticket_prizes[story_mode_progress->chapter - 1][story_mode_progress->difficulty];
     game_progress_set_chapter_cleared(story_mode_progress->difficulty, story_mode_progress->chapter);
     if (story_mode_progress->difficulty < 2) {
         game_progress_set_chapter_owned(story_mode_progress->difficulty + 1, story_mode_progress->chapter);
@@ -5005,18 +5005,18 @@ void story_mode_next_init(void) {
         if (story_mode_progress->chapter < 9) {
             game_prize_message.chapter = story_mode_progress->chapter + 1;
         } else if (story_mode_progress->chapter == 9 && VERSION_SELECT(game_progress_is_car_owned_or_in_shop(30), game_progress_is_car_owned_or_in_shop(30), game_progress_is_car_owned(30)) == 0) {
-            game_prize_message.cars[st->car_count] = 30;
-            st->car_count++;
+            game_prize_message.cars[message->car_count] = 30;
+            message->car_count++;
         }
         break;
     case 1:
         for (i = 0; i < 3; i++) {
             if (VERSION_SELECT(game_progress_is_part_in_shop, game_progress_is_part_in_shop, game_progress_is_part_owned)(part_prizes[story_mode_progress->chapter - 1][i]) == 0) {
-                game_prize_message.parts[st->part_count] = part_prizes[story_mode_progress->chapter - 1][i];
-                st->part_count++;
+                game_prize_message.parts[message->part_count] = part_prizes[story_mode_progress->chapter - 1][i];
+                message->part_count++;
             }
         }
-        if (st->part_count == 0) {
+        if (message->part_count == 0) {
             game_prize_message.tickets += 10;
         }
         ok = 1;
@@ -5031,14 +5031,14 @@ void story_mode_next_init(void) {
         if ((u8)ok)
 #endif
         {
-            game_prize_message.cars[st->car_count] = 34;
-            st->car_count++;
+            game_prize_message.cars[message->car_count] = 34;
+            message->car_count++;
         }
         break;
     case 2:
         if (game_progress_is_car_owned_or_in_shop(car_prizes[story_mode_progress->chapter - 1]) == 0) {
-            game_prize_message.cars[st->car_count] = car_prizes[story_mode_progress->chapter - 1];
-            st->car_count++;
+            game_prize_message.cars[message->car_count] = car_prizes[story_mode_progress->chapter - 1];
+            message->car_count++;
         } else {
             game_prize_message.tickets += 20;
         }

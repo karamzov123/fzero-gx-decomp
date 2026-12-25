@@ -1120,7 +1120,7 @@ static inline s32 FreeBank(u32 bankIndex) {
     return ret;
 }
 
-s32 SndLoadBank(SndFileHeader *data, u32 bankIndex) {
+s32 SndLoadBank(SndFileHeader *header, u32 bankIndex) {
     u32 size;
     u32 word;
     s32 ret;
@@ -1141,12 +1141,12 @@ s32 SndLoadBank(SndFileHeader *data, u32 bankIndex) {
     }
     if (sndState->bankState[bankIndex].loadedId == 0xFFFFFFFF) {
         off = 0x20;
-        if (data->magic == 'gcax') {
-            if (data->type == 'DTPK') {
-                if (data->version >= 0x2280000) {
+        if (header->magic == 'gcax') {
+            if (header->type == 'DTPK') {
+                if (header->version >= 0x2280000) {
                     if (sndState->areasReady == 0) {
                         off = 0xA0;
-                        if (SndInitAreas((u32 *)((u8 *)data + 0x20)) != 0) {
+                        if (SndInitAreas((u32 *)((u8 *)header + 0x20)) != 0) {
                             ret = -4;
                         }
                     } else {
@@ -1159,12 +1159,12 @@ s32 SndLoadBank(SndFileHeader *data, u32 bankIndex) {
                 ret = -2;
             }
             off += 0x20;
-            if (data->tableMagic == 'TBLD' && ret == 0) {
+            if (header->tableMagic == 'TBLD' && ret == 0) {
                 bankArea = -1;
-                count = data->slotCount;
-                size = data->bankDataSize;
-                areaSize = data->bankAreaSize;
-                word = data->tableLoadedId;
+                count = header->slotCount;
+                size = header->bankDataSize;
+                areaSize = header->bankAreaSize;
+                word = header->tableLoadedId;
                 if (sndState->slotsInUse + count <= 0x40) {
                     for (i = 0; i < 16; i++) {
                         if (sndState->bankAreaSize[i] == areaSize && sndState->bankAreaUsed[i] == 0) {
@@ -1174,16 +1174,16 @@ s32 SndLoadBank(SndFileHeader *data, u32 bankIndex) {
                     }
                     if (bankArea >= 0) {
                         dst = sndState->bankArea[bankArea];
-                        memcpy((void *)dst, (u8 *)data + off, size);
+                        memcpy((void *)dst, (u8 *)header + off, size);
                         off += size;
                         sndState->bankAreaUsed[bankArea] = 1;
                         sndState->bankState[bankIndex].bank = (SndBank *)dst;
                         sndState->bankState[bankIndex].slotCount = count;
                         sndState->bankState[bankIndex].loadedId = word;
-                        sndState->bankState[bankIndex].id = data->bankId;
-                        sndState->bankState[bankIndex].fxBankId = data->fxBankId;
-                        sndState->firstCopiedHeaderWord = data->tableCopiedWordA;
-                        sndState->secondCopiedHeaderWord = data->tableCopiedWordB;
+                        sndState->bankState[bankIndex].id = header->bankId;
+                        sndState->bankState[bankIndex].fxBankId = header->fxBankId;
+                        sndState->firstCopiedHeaderWord = header->tableCopiedWordA;
+                        sndState->secondCopiedHeaderWord = header->tableCopiedWordB;
                         sndState->slotsInUse += count;
                         SndInitBankMix(bankIndex);
                     } else {
@@ -1195,7 +1195,7 @@ s32 SndLoadBank(SndFileHeader *data, u32 bankIndex) {
             }
             waveArea = -1;
             if (ret == 0) {
-                chunk = (SndFileChunk *)((uintptr_t)data + off);
+                chunk = (SndFileChunk *)((uintptr_t)header + off);
                 if (chunk->type == 'PCMD') {
                     length = chunk->size;
                     areaSize = chunk->waveAreaSize;
@@ -1207,7 +1207,7 @@ s32 SndLoadBank(SndFileHeader *data, u32 bankIndex) {
                     }
                     if (waveArea >= 0) {
                         sndState->waveAreaUsed[waveArea] = 1;
-                        src = (uintptr_t)data + (off + 0x20);
+                        src = (uintptr_t)header + (off + 0x20);
                         sndState->bankState[bankIndex].base = sndState->waveArea[waveArea];
                         if (length != 0) {
                             sndArqBusy = 1;
@@ -1262,19 +1262,19 @@ s32 SndLoadBankFile(char *name, u32 bankIndex) {
     u32 chunk;
     BOOL enabled;
     SndState *p;
-    DVDFileInfo fi;
+    DVDFileInfo file;
 
     ret = 0;
     if (bankIndex >= 16) {
         return -1;
     }
     if (sndState->bankState[bankIndex].loadedId + 0x10000 == 65535) {
-        if (!DVDOpen(name, &fi)) {
+        if (!DVDOpen(name, &file)) {
             sprintf(msg, snd_str_cannot_open, name);
             return -1;
         }
         SND_ALLOC(hdr, 0x20);
-        n = DVDReadPrio(&fi, hdr, 0x20, 0, 2);
+        n = DVDReadPrio(&file, hdr, 0x20, 0, 2);
         off = n;
         DCInvalidateRange(hdr, n);
         if (hdr[0] == 0x67636178) {
@@ -1283,7 +1283,7 @@ s32 SndLoadBankFile(char *name, u32 bankIndex) {
                     if (sndState->areasReady == 0) {
                         OSFreeToHeap(__OSCurrHeap, hdr);
                         SND_ALLOC(hdr, 0x80);
-                        n = DVDReadPrio(&fi, hdr, 0x80, off, 2);
+                        n = DVDReadPrio(&file, hdr, 0x80, off, 2);
                         off += n;
                         DCInvalidateRange(hdr, n);
                         if (SndInitAreas(hdr) != 0) {
@@ -1301,7 +1301,7 @@ s32 SndLoadBankFile(char *name, u32 bankIndex) {
 
             OSFreeToHeap(__OSCurrHeap, hdr);
             SND_ALLOC(hdr, 0x40);
-            n = DVDReadPrio(&fi, hdr, 0x40, off, 2);
+            n = DVDReadPrio(&file, hdr, 0x40, off, 2);
             off += 0x20;
             DCInvalidateRange(hdr, n);
             if (hdr[1] == 0x54424C44 && ret == 0) {
@@ -1320,7 +1320,7 @@ s32 SndLoadBankFile(char *name, u32 bankIndex) {
                     }
                     if (idx >= 0) {
                         bank = (u8 *)p->bankArea[idx];
-                        n = DVDReadPrio(&fi, bank, size, off, 2);
+                        n = DVDReadPrio(&file, bank, size, off, 2);
                         off += n;
                         DCInvalidateRange(bank, n);
                         sndState->bankAreaUsed[idx] = 1;
@@ -1345,7 +1345,7 @@ s32 SndLoadBankFile(char *name, u32 bankIndex) {
             if (ret == 0) {
                 OSFreeToHeap(__OSCurrHeap, hdr);
                 SND_ALLOC(hdr, 0x40);
-                n = DVDReadPrio(&fi, hdr, 0x40, off, 2);
+                n = DVDReadPrio(&file, hdr, 0x40, off, 2);
                 off += 0x20;
                 DCInvalidateRange(hdr, n);
                 if (hdr[1] == 0x50434D44) {
@@ -1364,7 +1364,7 @@ s32 SndLoadBankFile(char *name, u32 bankIndex) {
                         if (psize != 0) {
                             SND_ALLOC(buf, psize);
                             if (buf != NULL) {
-                                n = DVDReadPrio(&fi, buf, psize, off, 2);
+                                n = DVDReadPrio(&file, buf, psize, off, 2);
                                 DCInvalidateRange(buf, n);
                                 sndArqBusy = 1;
                                 ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (uintptr_t)buf, sndState->waveArea[pidx], psize, SndArqFreeCallback);
@@ -1392,7 +1392,7 @@ s32 SndLoadBankFile(char *name, u32 bankIndex) {
                                     read_len = psize;
                                     dst = sndState->waveArea[pidx];
                                     while ((s32)(rem - psize) > 0) {
-                                        n = DVDReadPrio(&fi, buf, read_len, off, 2);
+                                        n = DVDReadPrio(&file, buf, read_len, off, 2);
                                         off += n;
                                         rem -= n;
                                         DCInvalidateRange(buf, n);
@@ -1403,7 +1403,7 @@ s32 SndLoadBankFile(char *name, u32 bankIndex) {
                                         dst += n;
                                     }
                                     if (rem >= 0) {
-                                        n = DVDReadPrio(&fi, buf, rem, off, 2);
+                                        n = DVDReadPrio(&file, buf, rem, off, 2);
                                         DCInvalidateRange(buf, n);
                                         sndArqBusy = 1;
                                         ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (uintptr_t)buf, dst, rem, SndArqFreeCallback);
@@ -1419,7 +1419,7 @@ s32 SndLoadBankFile(char *name, u32 bankIndex) {
                                         buf = sndState->scratch;
                                         dst = sndState->waveArea[pidx];
                                         while ((s32)(rem - psize) >= 0) {
-                                            n = DVDReadPrio(&fi, buf, psize, off, 2);
+                                            n = DVDReadPrio(&file, buf, psize, off, 2);
                                             off += n;
                                             rem -= n;
                                             DCInvalidateRange(buf, n);
@@ -1430,7 +1430,7 @@ s32 SndLoadBankFile(char *name, u32 bankIndex) {
                                             dst += n;
                                         }
                                         if (rem != 0) {
-                                            n = DVDReadPrio(&fi, buf, rem, off, 2);
+                                            n = DVDReadPrio(&file, buf, rem, off, 2);
                                             DCInvalidateRange(buf, n);
                                             sndArqBusy = 1;
                                             ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (uintptr_t)buf, dst, rem, SndArqCallback);
@@ -1460,7 +1460,7 @@ s32 SndLoadBankFile(char *name, u32 bankIndex) {
             ret = -2;
         }
         OSFreeToHeap(__OSCurrHeap, hdr);
-        DVDClose(&fi);
+        DVDClose(&file);
     } else {
         ret = -3;
     }

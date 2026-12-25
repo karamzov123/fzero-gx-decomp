@@ -173,9 +173,9 @@ AvModel *av_load_find_model(AvModelArchive *archive, const char *name) {
     s32 i;
 
     for (i = 0; i < archive->count; i++) {
-        AvModelEntry *entry = &archive->entries[i];
-        if (strstr(entry->name, name) != 0) {
-            return entry->model;
+        AvModelEntry *model_entry = &archive->entries[i];
+        if (strstr(model_entry->name, name) != 0) {
+            return model_entry->model;
         }
     }
     return NULL;

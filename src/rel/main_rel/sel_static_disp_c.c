@@ -819,20 +819,20 @@ void result_gp_total_exit(void) {
 
 void result_vs_rank_init(void) {
     s32 i;
-    RankEntry *entry;
-    GamePlayer *rec;
+    RankEntry *rank;
+    GamePlayer *player;
     s32 flag;
 
     /* copy the first 10 seats of the list at +0xE and fields of their records */
     for (i = 0; i < 10; i++) {
-        entry = &ranking_sorted_entries.entries[i];
-        entry->car = game_race_state.rank_order[i];
-        rec = &game_race_state.players[entry->car];
-        entry->total_time = rec->race_times[game_race_state.race_index];
-        entry->best_lap_time = rec->best_lap_times[game_race_state.race_index];
-        entry->max_speed = rec->max_speeds[game_race_state.race_index];
-        entry->stock_car = rec->stock_car;
-        entry->balance = rec->balance;
+        rank = &ranking_sorted_entries.entries[i];
+        rank->car = game_race_state.rank_order[i];
+        player = &game_race_state.players[rank->car];
+        rank->total_time = player->race_times[game_race_state.race_index];
+        rank->best_lap_time = player->best_lap_times[game_race_state.race_index];
+        rank->max_speed = player->max_speeds[game_race_state.race_index];
+        rank->stock_car = player->stock_car;
+        rank->balance = player->balance;
     }
     if (game_is_sound_enabled() != 0) {
         sound_se_play(SE_CALL_RESULT);

@@ -110,28 +110,28 @@ void RumbleSetUnlessRetired(int port, void *kind, void *frames) {
 }
 
 void RumbleSet(s32 idx, intptr_t kind, intptr_t val) {
-    RumbleState *p;
+    RumbleState *rumble;
     if ((rumble_flags & 1) == 0) return;
     if (kind == 0) return;
     if (idx < 0 || idx >= 4) return;
     if (val > 180) return;
     if ((rumble_enable_mask & (1 << idx)) == 0) return;
     if (kind == RUMBLE_STOP || kind == RUMBLE_STOP_HARD) val = 0;
-    p = &rumble_requests[idx];
-    switch (p->kind) {
+    rumble = &rumble_requests[idx];
+    switch (rumble->kind) {
     case RUMBLE_STOP:
-        if (kind == RUMBLE_STOP_HARD) p->kind = kind;
+        if (kind == RUMBLE_STOP_HARD) rumble->kind = kind;
         break;
     case RUMBLE_ON_BRAKE:
         switch (kind) {
         case RUMBLE_STOP_HARD:
         case RUMBLE_STOP:
-            p->kind = kind;
+            rumble->kind = kind;
             break;
         case RUMBLE_ON_BRAKE:
-            if (p->frames < val) {
-                p->kind = kind;
-                p->frames = val;
+            if (rumble->frames < val) {
+                rumble->kind = kind;
+                rumble->frames = val;
             }
             break;
         }
@@ -140,15 +140,15 @@ void RumbleSet(s32 idx, intptr_t kind, intptr_t val) {
         switch (kind) {
         case RUMBLE_STOP_HARD:
         case RUMBLE_STOP:
-            p->kind = kind;
+            rumble->kind = kind;
             break;
         case RUMBLE_ON:
         case RUMBLE_HALF:
         case RUMBLE_HALF_BRAKE:
-            if (p->frames < val) break;
+            if (rumble->frames < val) break;
         case RUMBLE_ON_BRAKE:
-            p->kind = kind;
-            p->frames = val;
+            rumble->kind = kind;
+            rumble->frames = val;
             break;
         }
         break;
@@ -156,15 +156,15 @@ void RumbleSet(s32 idx, intptr_t kind, intptr_t val) {
         switch (kind) {
         case RUMBLE_STOP_HARD:
         case RUMBLE_STOP:
-            p->kind = kind;
+            rumble->kind = kind;
             break;
         case RUMBLE_HALF:
         case RUMBLE_HALF_BRAKE:
-            if (p->frames < val) break;
+            if (rumble->frames < val) break;
         case RUMBLE_ON_BRAKE:
         case RUMBLE_ON:
-            p->kind = kind;
-            p->frames = val;
+            rumble->kind = kind;
+            rumble->frames = val;
             break;
         }
         break;
@@ -172,21 +172,21 @@ void RumbleSet(s32 idx, intptr_t kind, intptr_t val) {
         switch (kind) {
         case RUMBLE_STOP_HARD:
         case RUMBLE_STOP:
-            p->kind = kind;
+            rumble->kind = kind;
             break;
         case RUMBLE_HALF_BRAKE:
-            if (p->frames < val) break;
+            if (rumble->frames < val) break;
         case RUMBLE_ON_BRAKE:
         case RUMBLE_ON:
         case RUMBLE_HALF:
-            p->kind = kind;
-            p->frames = val;
+            rumble->kind = kind;
+            rumble->frames = val;
             break;
         }
         break;
     case 0:
-        p->kind = kind;
-        p->frames = val;
+        rumble->kind = kind;
+        rumble->frames = val;
         break;
     }
 }

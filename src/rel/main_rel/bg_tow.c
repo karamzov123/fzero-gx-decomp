@@ -127,15 +127,15 @@ void bg_tow_update_windows(BgTowWork *work) {
 
 void bg_tow_draw_windows(BgTowWork *work) {
     s32 i;
-    CourseObject *obj;
+    CourseObject *object;
     Mtx window_tex_mtx;
     Mtx window_tex2_mtx;
 
     for (i = 0; i < work->windowCount; i++) {
-        obj = work->windows[i];
-        if (obj->draw_area_mask == 0xFFFFFFFF || (obj->draw_area_mask & current_background.draw_area_mask) != 0) {
+        object = work->windows[i];
+        if (object->draw_area_mask == 0xFFFFFFFF || (object->draw_area_mask & current_background.draw_area_mask) != 0) {
             mathutil_mtxA_from_mtxB_mult_right(work->windowMtx[i]);
-            mathutil_mtxA_scale(&obj->scale);
+            mathutil_mtxA_scale(&object->scale);
             mathutil_mtxA_translate(&work->model->center);
             gxutil_load_pos_nrm_mtxA();
             mathutil_mtx_from_identity(window_tex_mtx);
@@ -301,12 +301,12 @@ enum {
     TOW_MODEL_WINDOW01
 };
 
-s32 bg_tow_register_model(s32 kind, AvModelEntry *entry) {
+s32 bg_tow_register_model(s32 kind, AvModelEntry *model_entry) {
     BgTowWork *work = current_background.work;
 
     switch (kind) {
     case TOW_MODEL_WINDOW01:
-        work->model = entry->model;
+        work->model = model_entry->model;
         break;
     default:
         break;
@@ -325,22 +325,22 @@ enum {
     TOW_ENTRY_FLASH01
 };
 
-s32 bg_tow_register_entry(s32 kind, CourseObject *obj) {
+s32 bg_tow_register_entry(s32 kind, CourseObject *object) {
     BgTowWork *work = current_background.work;
     BgTowSearch *search;
 
     switch (kind) {
     case TOW_ENTRY_WINDOW01:
-        obj->flags |= OBJECT_HIDDEN;
-        work->windows[work->windowCount] = obj;
+        object->flags |= OBJECT_HIDDEN;
+        work->windows[work->windowCount] = object;
         work->window_tex_s[work->windowCount] = -0.95f + 0.981f * rand_unit();
         work->window_tex_t[work->windowCount] = 0.005f + -0.928f * rand_unit();
         work->tex_row[work->windowCount] = (work->window_tex_t[work->windowCount] - 0.005f) / -0.032f;
         work->window_tex2_t[work->windowCount] = 0.0f;
-        mathutil_mtxA_from_translate(&obj->pos);
-        mathutil_mtxA_rotate_z(obj->rot_z);
-        mathutil_mtxA_rotate_y(obj->rot_y);
-        mathutil_mtxA_rotate_x(obj->rot_x);
+        mathutil_mtxA_from_translate(&object->pos);
+        mathutil_mtxA_rotate_z(object->rot_z);
+        mathutil_mtxA_rotate_y(object->rot_y);
+        mathutil_mtxA_rotate_x(object->rot_x);
         mathutil_mtxA_to_mtx(work->windowMtx[work->windowCount]);
         work->windowCount++;
         if (work->windowCount >= 64) {
@@ -348,15 +348,15 @@ s32 bg_tow_register_entry(s32 kind, CourseObject *obj) {
         }
         break;
     case TOW_ENTRY_SEARCH01:
-        obj->flags |= OBJECT_HIDDEN;
-        work->search.main = obj;
+        object->flags |= OBJECT_HIDDEN;
+        work->search.main = object;
         break;
     case TOW_ENTRY_SEARCH_ARM01:
     case TOW_ENTRY_SEARCH_ARM02:
     case TOW_ENTRY_FLASH01:
         search = &work->search;
-        obj->flags |= OBJECT_HIDDEN;
-        search->parts[search->partCount] = obj;
+        object->flags |= OBJECT_HIDDEN;
+        search->parts[search->partCount] = object;
         if (kind == TOW_ENTRY_FLASH01) {
             search->isFlash[search->partCount] = 1;
         } else {
@@ -369,10 +369,10 @@ s32 bg_tow_register_entry(s32 kind, CourseObject *obj) {
         break;
     case TOW_ENTRY_SCAMPOINT01:
         search = &work->search;
-        mathutil_mtxA_from_translate(&obj->pos);
-        mathutil_mtxA_rotate_z(obj->rot_z);
-        mathutil_mtxA_rotate_y(obj->rot_y);
-        mathutil_mtxA_rotate_x(obj->rot_x);
+        mathutil_mtxA_from_translate(&object->pos);
+        mathutil_mtxA_rotate_z(object->rot_z);
+        mathutil_mtxA_rotate_y(object->rot_y);
+        mathutil_mtxA_rotate_x(object->rot_x);
         mathutil_mtxA_to_mtx(search->camPointMtx[search->camPointCount]);
         search->camPointCount++;
         if (search->camPointCount >= 16) {

@@ -32,78 +32,78 @@ enum {
     WIN_ENTRY_MUT_CITY_LIGHTS
 };
 
-s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {
-    BgWinGxWork *obj;
+s32 bg_win_gx_register_entry(s32 kind, CourseObject *object) {
+    BgWinGxWork *work;
 
-    obj = current_background.work;
+    work = current_background.work;
     switch (kind) {
     case WIN_ENTRY_CARDISP:
-        obj->positions[WIN_POS_UNREAD] = entry->pos;
+        work->positions[WIN_POS_UNREAD] = object->pos;
         break;
     case WIN_ENTRY_GALDISP:
-        obj->positions[WIN_POS_OTHER_ROBS] = entry->pos;
+        work->positions[WIN_POS_OTHER_ROBS] = object->pos;
         break;
     case WIN_ENTRY_WINNER01:
-        entry->matrix = 0;
-        obj->positions[WIN_POS_FIRST_PLACE] = entry->pos;
-        obj->place_objects[0] = entry;
-        if (obj->podium_count < 20) {
-            obj->podium_objects[obj->podium_count] = entry;
+        object->matrix = 0;
+        work->positions[WIN_POS_FIRST_PLACE] = object->pos;
+        work->place_objects[0] = object;
+        if (work->podium_count < 20) {
+            work->podium_objects[work->podium_count] = object;
         }
-        obj->podium_count++;
+        work->podium_count++;
         break;
     case WIN_ENTRY_WINNER02:
-        entry->matrix = 0;
-        obj->positions[WIN_POS_SECOND_PLACE] = entry->pos;
-        obj->place_objects[1] = entry;
-        if (obj->podium_count < 20) {
-            obj->podium_objects[obj->podium_count] = entry;
+        object->matrix = 0;
+        work->positions[WIN_POS_SECOND_PLACE] = object->pos;
+        work->place_objects[1] = object;
+        if (work->podium_count < 20) {
+            work->podium_objects[work->podium_count] = object;
         }
-        obj->podium_count++;
+        work->podium_count++;
         break;
     case WIN_ENTRY_WINNER03:
-        entry->matrix = 0;
-        obj->positions[WIN_POS_THIRD_PLACE] = entry->pos;
-        obj->place_objects[2] = entry;
-        if (obj->podium_count < 20) {
-            obj->podium_objects[obj->podium_count] = entry;
+        object->matrix = 0;
+        work->positions[WIN_POS_THIRD_PLACE] = object->pos;
+        work->place_objects[2] = object;
+        if (work->podium_count < 20) {
+            work->podium_objects[work->podium_count] = object;
         }
-        obj->podium_count++;
+        work->podium_count++;
         break;
     case WIN_ENTRY_WINNER04:
-        entry->matrix = 0;
-        obj->place_objects[3] = entry;
-        if (obj->podium_count < 20) {
-            obj->podium_objects[obj->podium_count] = entry;
+        object->matrix = 0;
+        work->place_objects[3] = object;
+        if (work->podium_count < 20) {
+            work->podium_objects[work->podium_count] = object;
         }
-        obj->podium_count++;
+        work->podium_count++;
         break;
     case WIN_ENTRY_HYOUSYOUSPOT:
-        if (obj->podium_spot_count < 5) {
-            obj->podium_spot_objects[obj->podium_spot_count] = entry;
+        if (work->podium_spot_count < 5) {
+            work->podium_spot_objects[work->podium_spot_count] = object;
         }
-        obj->podium_spot_count++;
+        work->podium_spot_count++;
     case WIN_ENTRY_HYOUSYOU:
-        if (obj->podium_count < 20) {
-            obj->podium_objects[obj->podium_count] = entry;
+        if (work->podium_count < 20) {
+            work->podium_objects[work->podium_count] = object;
         }
-        obj->podium_count++;
+        work->podium_count++;
         break;
     case WIN_ENTRY_MUT_GROUND:
     case WIN_ENTRY_MUT_STARS:
     case WIN_ENTRY_MUT_CITY_LIGHTS:
-        if (obj->ground_count < 20) {
-            obj->ground_objects[obj->ground_count] = entry;
+        if (work->ground_count < 20) {
+            work->ground_objects[work->ground_count] = object;
         }
-        obj->ground_count++;
+        work->ground_count++;
         break;
     default:
         break;
     }
-    if (obj->ground_count >= 20) {
+    if (work->ground_count >= 20) {
         OSPanic("bg_win.c", 0x163, "win gr over");
     }
-    if (obj->podium_count >= 20) {
+    if (work->podium_count >= 20) {
         OSPanic("bg_win.c", 0x164, "win bg over");
     }
     return 1;
@@ -116,20 +116,20 @@ static inline u32 swap32(u32 value) {
     return PPC_LWBRX(&stored_value, 0);
 }
 
-void bg_win_set_string_table(BgWinStringTable *obj) {
+void bg_win_set_string_table(BgWinStringTable *table) {
     u32 count;
 
-    bg_win_strings.table = obj;
-    if (obj != 0) {
-        obj->count = swap32(obj->count);
-        obj->entries_offset = swap32(obj->entries_offset);
-        obj->results_offset = swap32(obj->results_offset);
-        obj->unread_swapped_14 = swap32(obj->unread_swapped_14);
-        obj->unread_swapped_18 = swap32(obj->unread_swapped_18);
+    bg_win_strings.table = table;
+    if (table != 0) {
+        table->count = swap32(table->count);
+        table->entries_offset = swap32(table->entries_offset);
+        table->results_offset = swap32(table->results_offset);
+        table->unread_swapped_14 = swap32(table->unread_swapped_14);
+        table->unread_swapped_18 = swap32(table->unread_swapped_18);
 
-        for (count = 0; count < obj->count; count++) {
-            BgWinStringEntry *a = (BgWinStringEntry *)((u8 *)obj + obj->entries_offset) + count;
-            BgWinStringResult *b = (BgWinStringResult *)((u8 *)obj + obj->results_offset) + count;
+        for (count = 0; count < table->count; count++) {
+            BgWinStringEntry *a = (BgWinStringEntry *)((u8 *)table + table->entries_offset) + count;
+            BgWinStringResult *b = (BgWinStringResult *)((u8 *)table + table->results_offset) + count;
 
             a->name_offset = swap32(a->name_offset);
             a->length = swap32(a->length);

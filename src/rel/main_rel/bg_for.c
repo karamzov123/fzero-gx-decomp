@@ -20,17 +20,17 @@ enum {
     FOR_ENTRY_PATLAMP_D
 };
 
-s32 bg_for_register_entry(s32 type, CourseObject *data) {
+s32 bg_for_register_entry(s32 type, CourseObject *object) {
     BgForWork *work = current_background.work;
 
     switch (type) {
     case FOR_ENTRY_FOR_SUN:
-        work->flare.object = data;
+        work->flare.object = object;
         break;
     case FOR_ENTRY_PATLAMP_A:
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_BLUE;
-        work->spots.lights[work->spots.count].object = data;
+        work->spots.lights[work->spots.count].object = object;
         work->spots.count++;
         if (work->spots.count >= 32) {
             OSPanic("bg_for.c", 0x21D, "SPOT LIGHT OVER!");
@@ -39,7 +39,7 @@ s32 bg_for_register_entry(s32 type, CourseObject *data) {
     case FOR_ENTRY_PATLAMP_B:
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_RED;
-        work->spots.lights[work->spots.count].object = data;
+        work->spots.lights[work->spots.count].object = object;
         work->spots.count++;
         if (work->spots.count >= 32) {
             OSPanic("bg_for.c", 0x224, "SPOT LIGHT OVER!");
@@ -49,7 +49,7 @@ s32 bg_for_register_entry(s32 type, CourseObject *data) {
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_BLUE;
         work->spots.lights[work->spots.count].flags |= SPOT_NO_FADE;
-        work->spots.lights[work->spots.count].object = data;
+        work->spots.lights[work->spots.count].object = object;
         work->spots.count++;
         if (work->spots.count >= 32) {
             OSPanic("bg_for.c", 0x22C, "SPOT LIGHT OVER!");
@@ -59,7 +59,7 @@ s32 bg_for_register_entry(s32 type, CourseObject *data) {
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_RED;
         work->spots.lights[work->spots.count].flags |= SPOT_NO_FADE;
-        work->spots.lights[work->spots.count].object = data;
+        work->spots.lights[work->spots.count].object = object;
         work->spots.count++;
         if (work->spots.count >= 32) {
             OSPanic("bg_for.c", 0x234, "SPOT LIGHT OVER!");

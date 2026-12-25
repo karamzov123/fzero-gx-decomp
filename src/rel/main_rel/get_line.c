@@ -42,10 +42,10 @@ static f32 get_line_pos(CarProgress *line) {
     return fpscr_floor(line->lap_distance * enemy_ctrl_line_scale);
 }
 
-static inline void get_line_init(CarBody *obj) {
+static inline void get_line_init(CarBody *body) {
     CarProgress *first;
 
-    first = obj->progress;
+    first = body->progress;
     if (get_line_samples != NULL) {
         OSPanic("get_line.c", 0x3b, "get_line.c: il is already used.");
     }
@@ -59,7 +59,7 @@ static inline void get_line_init(CarBody *obj) {
     get_line_active = 1;
 }
 
-void get_line_update(CarBody *obj) {
+void get_line_update(CarBody *body) {
     f32 pos;
     f32 scale;
     s8 val;
@@ -67,12 +67,12 @@ void get_line_update(CarBody *obj) {
     f32 width;
 
     if (!get_line_active) {
-        get_line_init(obj);
+        get_line_init(body);
     }
-    if (obj->flags & BODY_CPU_CONTROL) {
+    if (body->flags & BODY_CPU_CONTROL) {
         return;
     }
-    line = obj->progress;
+    line = body->progress;
     width = coli_get_road_width(&line->road, &scale);
     val = (f32)fpscr_floor(256.0 * (line->rel_xpos / width));
     debug_text_set_pos_in_cells(1, 0x1e);

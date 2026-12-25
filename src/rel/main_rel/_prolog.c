@@ -539,34 +539,34 @@ void main_reserve_arena_buffers(void) {
     OSSetArenaLo((void *)aligned_lo);
 }
 
-void main_init_race_select(RaceSelect *data) {
-    mem_util_set(data, 0, sizeof(*data));
-    data->screen_states = NULL;
-    mem_util_set(data->players, 0, sizeof(data->players));
-    data->players[0].car = -1;
-    data->balance[0] = 0;
-    data->players[1].car = -1;
-    data->balance[1] = 0;
-    data->players[2].car = -1;
-    data->balance[2] = 0;
-    data->players[3].car = -1;
-    data->balance[3] = 0;
-    data->mode = -1;
-    data->prev_mode = -1;
-    data->player_num = 1;
-    data->car_num = 0x1e;
-    data->class_id = CLASS_NOVICE;
-    data->chosen_class_id = -1;
-    data->setting_cursor = 8;
-    data->cpu_num = 0;
-    data->layout_3p = 0;
-    data->cpu_on = 0;
-    data->handicap_on = 1;
-    data->split_type = 1;
-    data->practice_restore_on = 1;
-    data->vs_restore_on = 1;
-    data->vs_lap_num = 3;
-    data->practice_lap_num = 0;
+void main_init_race_select(RaceSelect *select) {
+    mem_util_set(select, 0, sizeof(*select));
+    select->screen_states = NULL;
+    mem_util_set(select->players, 0, sizeof(select->players));
+    select->players[0].car = -1;
+    select->balance[0] = 0;
+    select->players[1].car = -1;
+    select->balance[1] = 0;
+    select->players[2].car = -1;
+    select->balance[2] = 0;
+    select->players[3].car = -1;
+    select->balance[3] = 0;
+    select->mode = -1;
+    select->prev_mode = -1;
+    select->player_num = 1;
+    select->car_num = 0x1e;
+    select->class_id = CLASS_NOVICE;
+    select->chosen_class_id = -1;
+    select->setting_cursor = 8;
+    select->cpu_num = 0;
+    select->layout_3p = 0;
+    select->cpu_on = 0;
+    select->handicap_on = 1;
+    select->split_type = 1;
+    select->practice_restore_on = 1;
+    select->vs_restore_on = 1;
+    select->vs_lap_num = 3;
+    select->practice_lap_num = 0;
 }
 
 void main_init_car_names(void) {

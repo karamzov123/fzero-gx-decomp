@@ -43,79 +43,79 @@ BitmapCache bitmap_caches[4] = {
 };
 
 void bitmap_cache_open(int index, int flag) {
-    BitmapCache *entry;
+    BitmapCache *cache;
 
-    entry = &bitmap_caches[index];
-    entry->heap_id = entry->default_heap_id;
+    cache = &bitmap_caches[index];
+    cache->heap_id = cache->default_heap_id;
     bitmap_cache_setup(index, flag);
 }
 
 void bitmap_cache_open_in_heap(int index, int flag, int heap_id) {
-    BitmapCache *entry;
+    BitmapCache *cache;
 
-    entry = &bitmap_caches[index];
-    entry->heap_id = heap_id;
+    cache = &bitmap_caches[index];
+    cache->heap_id = heap_id;
     bitmap_cache_setup(index, flag);
 }
 
 void bitmap_cache_setup(int index, int flag) {
-    BitmapCache *entry;
+    BitmapCache *cache;
     s16 value;
     int i;
 
-    entry = &bitmap_caches[index];
-    if (entry->limit >= 0x10) {
+    cache = &bitmap_caches[index];
+    if (cache->limit >= 0x10) {
         OSReport("max_ctgr is revised because it's too large. \n");
     }
 
     if (flag != 0) {
-        load_queue_file(entry->path, LOAD_CMD_ARCHIVE_NAMED_LOCKED);
+        load_queue_file(cache->path, LOAD_CMD_ARCHIVE_NAMED_LOCKED);
     } else {
-        load_queue_file(entry->path, LOAD_CMD_ARCHIVE_NAMED);
+        load_queue_file(cache->path, LOAD_CMD_ARCHIVE_NAMED);
     }
 
     for (i = 0;; i++) {
-        value = entry->ids[i];
+        value = cache->ids[i];
         if (value == -1) {
             break;
         }
         bitmap_cache_of_ctgr[value] = index;
     }
 
-    mem_util_set(entry->queue, 0, sizeof(entry->queue));
-    entry->head = 1;
-    entry->tail = 0;
-    entry->locks_files = flag;
+    mem_util_set(cache->queue, 0, sizeof(cache->queue));
+    cache->head = 1;
+    cache->tail = 0;
+    cache->locks_files = flag;
 }
 
 int bitmap_cache_load(int id) {
     s16 index;
     s16 count;
     int value;
-    BitmapCache *entry;
+    BitmapCache *cache;
 
     index = (id >> 8) & 0xffff;
     if (bitmap_cache_of_ctgr[index] != 0) {
-        entry = &bitmap_caches[bitmap_cache_of_ctgr[index]];
-        count = entry->head;
-        count = entry->tail - count + 1;
+        cache = &bitmap_caches[bitmap_cache_of_ctgr[index]];
+        count = cache->head;
+        count = cache->tail - count + 1;
         if (count < 0) {
             count += 0x10;
         }
 
         if (bitmap_records[index].loaded != 0) {
-            bitmap_cache_touch(index, entry);
+            bitmap_cache_touch(index, cache);
         } else {
-            if (count >= entry->limit) {
-                bitmap_free_keep_heap(entry->queue[entry->head]);
-                value = entry->head + 1;
-                entry->head = value > 0xf ? 0 : (value < 0 ? 0xf : value);
+            if (count >= cache->limit) {
+                bitmap_free_keep_heap(cache->queue[cache->head]);
+                value = cache->head + 1;
+                cache->head = value > 0xf ? 0 : (value < 0 ? 0xf : value);
             }
 
-            value = entry->tail + 1;
-            entry->tail = value > 0xf ? 0 : (value < 0 ? 0xf : value);
-            entry->queue[entry->tail] = index;
-            bitmap_load_to_heap(entry->queue[entry->tail], entry->heap_id);
+            value = cache->tail + 1;
+            cache->tail = value > 0xf ? 0 : (value < 0 ? 0xf : value);
+            cache->queue[cache->tail] = index;
+            bitmap_load_to_heap(cache->queue[cache->tail], cache->heap_id);
         }
     } else {
         return 0;
@@ -124,51 +124,51 @@ int bitmap_cache_load(int id) {
 }
 
 void bitmap_cache_close(int index) {
-    BitmapCache *entry;
+    BitmapCache *cache;
     int i;
     int count;
 
-    entry = &bitmap_caches[index];
+    cache = &bitmap_caches[index];
     i = 0;
-    while (entry->tail + 1 != entry->head &&
-        (entry->tail != 0xf || entry->head != 0)) {
-        bitmap_free_keep_heap(entry->queue[entry->head]);
-        entry->head = entry->head + 1 > 0xf ? 0
-                                            : (entry->head + 1 < 0 ? 0xf : entry->head + 1);
+    while (cache->tail + 1 != cache->head &&
+        (cache->tail != 0xf || cache->head != 0)) {
+        bitmap_free_keep_heap(cache->queue[cache->head]);
+        cache->head = cache->head + 1 > 0xf ? 0
+                                            : (cache->head + 1 < 0 ? 0xf : cache->head + 1);
         if (++i > 0x10) {
             break;
         }
     }
 
-    if (entry->locks_files != 0) {
+    if (cache->locks_files != 0) {
         count = 0;
         for (i = 0;; i++) {
-            if (entry->ids[i] == -1) {
+            if (cache->ids[i] == -1) {
                 break;
             }
-            if ((s8)load_unlock_file(bitmap_records[entry->ids[i]].paths[main_language]) != 0) {
-                bitmap_cache_of_ctgr[entry->ids[i]] = count;
+            if ((s8)load_unlock_file(bitmap_records[cache->ids[i]].paths[main_language]) != 0) {
+                bitmap_cache_of_ctgr[cache->ids[i]] = count;
             }
         }
     }
 }
 
-s16 bitmap_cache_touch(s16 value, BitmapCache *entry) {
-    s16 start = entry->head;
+s16 bitmap_cache_touch(s16 value, BitmapCache *cache) {
+    s16 start = cache->head;
     int count = 0;
     int found = 0;
     int next;
     s16 pos;
 
-    while (entry->tail + 1 != start && (entry->tail != 15 || start != 0)) {
+    while (cache->tail + 1 != start && (cache->tail != 15 || start != 0)) {
         next = start + 1;
         pos = next > 15 ? 0 : (next < 0 ? 15 : next);
 
-        if (value == entry->queue[start]) {
+        if (value == cache->queue[start]) {
             found = 1;
         }
         if (found) {
-            entry->queue[start] = entry->queue[pos];
+            cache->queue[start] = cache->queue[pos];
         }
         start = pos;
 
@@ -179,7 +179,7 @@ s16 bitmap_cache_touch(s16 value, BitmapCache *entry) {
         }
     }
 
-    entry->queue[entry->tail] = value;
+    cache->queue[cache->tail] = value;
     return start;
 }
 
@@ -510,18 +510,18 @@ const u16 ranking_prize_parts[6][3] __attribute__((aligned(4))) = {
 
 void bg_win_gx_init(void) {
     Vec3 *src = (Vec3 *)bg_win_gx_cleared_work;
-    BgWinGxWork *obj = current_background.work;
+    BgWinGxWork *work = current_background.work;
 
-    obj->positions[0] = src[0];
-    obj->positions[1] = src[1];
-    obj->positions[2] = src[2];
-    obj->positions[3] = src[3];
-    obj->positions[4] = src[4];
-    obj->podium_count = 0;
-    obj->ground_count = 0;
-    obj->podium_spot_count = 0;
+    work->positions[0] = src[0];
+    work->positions[1] = src[1];
+    work->positions[2] = src[2];
+    work->positions[3] = src[3];
+    work->positions[4] = src[4];
+    work->podium_count = 0;
+    work->ground_count = 0;
+    work->podium_spot_count = 0;
     background_init_common();
-    obj->placed_object = -1;
+    work->placed_object = -1;
 }
 
 void bg_win_gx_start(void) {
@@ -544,70 +544,70 @@ void bg_win_gx_noop(void) {
 // Set the high flag on each ranking entry managed by the singleton.
 void bg_win_gx_hide_all(void) {
     s16 i;
-    CourseObject *entry;
+    CourseObject *object;
 
-    entry = stcoli_data->objects;
-    for (i = 0; i < stcoli_data->object_count; i++, entry++) {
-        entry->flags |= 0x80000000u;
+    object = stcoli_data->objects;
+    for (i = 0; i < stcoli_data->object_count; i++, object++) {
+        object->flags |= 0x80000000u;
     }
 }
 
 // Show the ground objects.
 void bg_win_gx_show_ground(void) {
     s16 i;
-    BgWinGxWork *obj = current_background.work;
+    BgWinGxWork *work = current_background.work;
 
-    for (i = 0; i < obj->ground_count; i++) {
-        obj->ground_objects[i]->flags &= ~OBJECT_HIDDEN;
+    for (i = 0; i < work->ground_count; i++) {
+        work->ground_objects[i]->flags &= ~OBJECT_HIDDEN;
     }
 }
 
 void bg_win_gx_show_podium(void) {
     s16 i;
-    BgWinGxWork *obj = current_background.work;
+    BgWinGxWork *work = current_background.work;
 
-    for (i = 0; i < obj->podium_count; i++) {
-        obj->podium_objects[i]->flags &= ~OBJECT_HIDDEN;
+    for (i = 0; i < work->podium_count; i++) {
+        work->podium_objects[i]->flags &= ~OBJECT_HIDDEN;
     }
 }
 
 void bg_win_gx_hide_podium(void) {
     s16 i;
-    BgWinGxWork *obj = current_background.work;
+    BgWinGxWork *work = current_background.work;
 
-    for (i = 0; i < obj->podium_count; i++) {
-        obj->podium_objects[i]->flags |= 0x80000000u;
+    for (i = 0; i < work->podium_count; i++) {
+        work->podium_objects[i]->flags |= 0x80000000u;
     }
 }
 
 void bg_win_gx_hide_podium_spot(void) {
     s16 i;
-    BgWinGxWork *obj = current_background.work;
+    BgWinGxWork *work = current_background.work;
 
-    for (i = 0; i < obj->podium_spot_count; i++) {
-        obj->podium_spot_objects[i]->flags |= 0x80000000u;
+    for (i = 0; i < work->podium_spot_count; i++) {
+        work->podium_spot_objects[i]->flags |= 0x80000000u;
     }
 }
 
-s32 bg_win_gx_register_model(s32 kind, AvModelEntry *entry) {
-    BgWinGxWork *obj;
+s32 bg_win_gx_register_model(s32 kind, AvModelEntry *model_entry) {
+    BgWinGxWork *work;
 
-    obj = current_background.work;
+    work = current_background.work;
     switch (kind) {
     case 3:
-        obj->models[0] = entry->model;
+        work->models[0] = model_entry->model;
         break;
     case 1:
-        obj->models[3] = entry->model;
+        work->models[3] = model_entry->model;
         break;
     case 2:
-        obj->models[4] = entry->model;
+        work->models[4] = model_entry->model;
         break;
     case 4:
-        obj->models[1] = entry->model;
+        work->models[1] = model_entry->model;
         break;
     case 0:
-        obj->models[2] = entry->model;
+        work->models[2] = model_entry->model;
         break;
     default:
         break;

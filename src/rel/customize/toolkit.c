@@ -249,7 +249,7 @@ void toolkit_draw(s16 time) {
     u8 index;
     u8 *image;
     f32 pulse;
-    FontDrawPacket p;
+    FontDrawPacket packet;
 
     if (toolkit_state.mode & TOOLKIT_IN_USE) {
         toolkit_state.fade = CLAMP_LOW_FIRST(toolkit_state.fade - 1, 0, 10);
@@ -257,117 +257,117 @@ void toolkit_draw(s16 time) {
         toolkit_state.fade = CLAMP_LOW_FIRST(toolkit_state.fade + 1, 0, 10);
     }
 
-    p = sprite_default_packet;
-    p.image = BMP_EMB_WAKU_01;
-    p.x = 24.0f;
-    p.y = 86.0f;
-    p.z = 100.0f;
-    p.flags = SPRITE_TOP_LEFT;
-    SprToBuf(&p);
+    packet = sprite_default_packet;
+    packet.image = BMP_EMB_WAKU_01;
+    packet.x = 24.0f;
+    packet.y = 86.0f;
+    packet.z = 100.0f;
+    packet.flags = SPRITE_TOP_LEFT;
+    SprToBuf(&packet);
     for (i = 0; i < 6; i++) {
-        p = sprite_default_packet;
-        p.image = BMP_EMB_WAKU_02;
-        p.x = 24.0f;
-        p.y = i * 46 + 113;
-        p.z = 100.0f;
-        p.flags = SPRITE_TOP_LEFT;
-        SprToBuf(&p);
+        packet = sprite_default_packet;
+        packet.image = BMP_EMB_WAKU_02;
+        packet.x = 24.0f;
+        packet.y = i * 46 + 113;
+        packet.z = 100.0f;
+        packet.flags = SPRITE_TOP_LEFT;
+        SprToBuf(&packet);
     }
-    p = sprite_default_packet;
-    p.image = BMP_EMB_WAKU_03;
-    p.x = 24.0f;
-    p.y = 385.0f;
-    p.z = 100.0f;
-    p.flags = SPRITE_TOP_LEFT;
-    SprToBuf(&p);
-    p = sprite_default_packet;
-    p.image = BMP_EMB_WAKU_LINE_01;
-    p.x = 170.0f;
-    p.y = 104.0f;
-    p.z = 100.0f;
-    p.flags = SPRITE_TOP_LEFT;
-    SprToBuf(&p);
-    p = sprite_default_packet;
-    p.image = BMP_EMB_COMMAND;
-    p.x = 40.0f;
-    p.y = 96.0f;
-    p.z = 90.0f;
-    p.flags = SPRITE_TOP_LEFT;
-    SprToBuf(&p);
+    packet = sprite_default_packet;
+    packet.image = BMP_EMB_WAKU_03;
+    packet.x = 24.0f;
+    packet.y = 385.0f;
+    packet.z = 100.0f;
+    packet.flags = SPRITE_TOP_LEFT;
+    SprToBuf(&packet);
+    packet = sprite_default_packet;
+    packet.image = BMP_EMB_WAKU_LINE_01;
+    packet.x = 170.0f;
+    packet.y = 104.0f;
+    packet.z = 100.0f;
+    packet.flags = SPRITE_TOP_LEFT;
+    SprToBuf(&packet);
+    packet = sprite_default_packet;
+    packet.image = BMP_EMB_COMMAND;
+    packet.x = 40.0f;
+    packet.y = 96.0f;
+    packet.z = 90.0f;
+    packet.flags = SPRITE_TOP_LEFT;
+    SprToBuf(&packet);
 
     /* the frame around the tool under the cursor */
     xoff = toolkit_state.cursor % 3 * 48;
     yoff = toolkit_state.cursor / 3 * 46;
-    p = sprite_default_packet;
-    p.image = BMP_EMB_SELECTOR;
-    p.x = xoff + 19;
-    p.y = yoff + 104;
-    p.alpha = 0.5f + toolkit_state.fade / 20.0f;
-    p.z = 90.0f;
-    p.flags = SPRITE_TOP_LEFT;
-    SprToBuf(&p);
-    p.x = xoff + 51;
-    p.y = yoff + 104;
-    p.z = 90.0f;
-    p.flags = SPRITE_FLIP_X | SPRITE_TOP_LEFT;
-    SprToBuf(&p);
-    p.x = xoff + 19;
-    p.y = yoff + 136;
-    p.z = 90.0f;
-    p.flags = SPRITE_FLIP_Y | SPRITE_TOP_LEFT;
-    SprToBuf(&p);
-    p.x = xoff + 51;
-    p.y = yoff + 136;
-    p.z = 90.0f;
-    p.flags |= SPRITE_FLIP_X;
-    SprToBuf(&p);
+    packet = sprite_default_packet;
+    packet.image = BMP_EMB_SELECTOR;
+    packet.x = xoff + 19;
+    packet.y = yoff + 104;
+    packet.alpha = 0.5f + toolkit_state.fade / 20.0f;
+    packet.z = 90.0f;
+    packet.flags = SPRITE_TOP_LEFT;
+    SprToBuf(&packet);
+    packet.x = xoff + 51;
+    packet.y = yoff + 104;
+    packet.z = 90.0f;
+    packet.flags = SPRITE_FLIP_X | SPRITE_TOP_LEFT;
+    SprToBuf(&packet);
+    packet.x = xoff + 19;
+    packet.y = yoff + 136;
+    packet.z = 90.0f;
+    packet.flags = SPRITE_FLIP_Y | SPRITE_TOP_LEFT;
+    SprToBuf(&packet);
+    packet.x = xoff + 51;
+    packet.y = yoff + 136;
+    packet.z = 90.0f;
+    packet.flags |= SPRITE_FLIP_X;
+    SprToBuf(&packet);
 
     for (i = 0; i < 6; i++) {
         for (j = 0; j < 3; j++) {
             index = i * 3 + j;
-            p = sprite_default_packet;
-            p.image = toolkit_tools[index].image;
-            p.x = j * 48 + 49;
-            p.y = i * 46 + 134;
-            p.z = 60.0f;
+            packet = sprite_default_packet;
+            packet.image = toolkit_tools[index].image;
+            packet.x = j * 48 + 49;
+            packet.y = i * 46 + 134;
+            packet.z = 60.0f;
             if (toolkit_state.cursor == index) {
                 toolkit_tools[index].fade = CLAMP_LOW_FIRST(toolkit_tools[index].fade + 4, 0, 40);
             } else {
                 toolkit_tools[index].fade = CLAMP_LOW_FIRST(toolkit_tools[index].fade - 1, 0, 40);
             }
-            p.alpha = 0.5f + toolkit_tools[index].fade / 80.0f;
-            p.color.r = 255;
-            p.color.g = 255;
-            p.color.b = 255;
-            p.color.a = 255;
-            p.flags = SPRITE_CENTER;
-            SprToBuf(&p);
+            packet.alpha = 0.5f + toolkit_tools[index].fade / 80.0f;
+            packet.color.r = 255;
+            packet.color.g = 255;
+            packet.color.b = 255;
+            packet.color.a = 255;
+            packet.flags = SPRITE_CENTER;
+            SprToBuf(&packet);
 
-            p = sprite_default_packet;
-            p.image = toolkit_tools[index].image_lit;
-            p.x = j * 48 + 49;
-            p.y = i * 46 + 134;
-            p.z = 80.0f;
+            packet = sprite_default_packet;
+            packet.image = toolkit_tools[index].image_lit;
+            packet.x = j * 48 + 49;
+            packet.y = i * 46 + 134;
+            packet.z = 80.0f;
             if (time > 15) {
                 if (toolkit_state.cursor == index) {
                     toolkit_tools[index].fade = CLAMP_LOW_FIRST(toolkit_tools[index].fade + 4, 0, 40);
                 } else {
                     toolkit_tools[index].fade = CLAMP_LOW_FIRST(toolkit_tools[index].fade - 1, 0, 40);
                 }
-                p.alpha = 0.5f + toolkit_tools[index].fade / 80.0f;
+                packet.alpha = 0.5f + toolkit_tools[index].fade / 80.0f;
             } else {
                 if (toolkit_state.cursor == i * 3 + j) {
-                    p.alpha = time / 15.0f;
+                    packet.alpha = time / 15.0f;
                 } else {
-                    p.alpha = time / 30.0f;
+                    packet.alpha = time / 30.0f;
                 }
             }
-            p.color.r = 0;
-            p.color.g = 255;
-            p.color.b = 255;
-            p.color.a = 255;
-            p.flags = SPRITE_CENTER;
-            SprToBuf(&p);
+            packet.color.r = 0;
+            packet.color.g = 255;
+            packet.color.b = 255;
+            packet.color.a = 255;
+            packet.flags = SPRITE_CENTER;
+            SprToBuf(&packet);
         }
     }
 
@@ -393,14 +393,14 @@ void toolkit_draw(s16 time) {
 
     /* "Is it OK to quit?" */
     if (toolkit_get_tool() == TOOL_CLOSE_EDITOR) {
-        p = sprite_default_packet;
-        p.image = BMP_COM_WAKU;
-        p.x = 320.0f;
-        p.y = 248.0f;
-        p.z = 20.0f;
-        p.alpha = 1.0f;
-        p.flags = SPRITE_CENTER;
-        sprite_draw_nine_slice_tiled(&p, 7, 7, 360, 68);
+        packet = sprite_default_packet;
+        packet.image = BMP_COM_WAKU;
+        packet.x = 320.0f;
+        packet.y = 248.0f;
+        packet.z = 20.0f;
+        packet.alpha = 1.0f;
+        packet.flags = SPRITE_CENTER;
+        sprite_draw_nine_slice_tiled(&packet, 7, 7, 360, 68);
         font_reset();
         font_set_scale(0.8f, 0.8f);
 #if VERSION == VERSION_PAL
@@ -423,14 +423,14 @@ void toolkit_draw(s16 time) {
 
     /* "OK to erase the emblem?" */
     if (toolkit_get_tool() == TOOL_CLEAR) {
-        p = sprite_default_packet;
-        p.image = BMP_COM_WAKU;
-        p.x = 320.0f;
-        p.y = 248.0f;
-        p.z = 20.0f;
-        p.alpha = 1.0f;
-        p.flags = SPRITE_CENTER;
-        sprite_draw_nine_slice_tiled(&p, 7, 7, 400, 68);
+        packet = sprite_default_packet;
+        packet.image = BMP_COM_WAKU;
+        packet.x = 320.0f;
+        packet.y = 248.0f;
+        packet.z = 20.0f;
+        packet.alpha = 1.0f;
+        packet.flags = SPRITE_CENTER;
+        sprite_draw_nine_slice_tiled(&packet, 7, 7, 400, 68);
         font_reset();
         font_set_scale(0.8f, 0.8f);
         font_set_pos(320.0f, 240.0f);
@@ -460,86 +460,86 @@ void toolkit_draw(s16 time) {
 
     /* the list of samples */
     if (toolkit_get_tool() == TOOL_LOAD_SAMPLE) {
-        p = sprite_default_packet;
-        p.image = BMP_COM_WAKU;
-        p.x = 320.0f;
-        p.y = 240.0f;
-        p.z = 25.0f;
-        p.flags = SPRITE_CENTER;
-        sprite_draw_nine_slice_tiled(&p, 7, 7, 429, 340);
+        packet = sprite_default_packet;
+        packet.image = BMP_COM_WAKU;
+        packet.x = 320.0f;
+        packet.y = 240.0f;
+        packet.z = 25.0f;
+        packet.flags = SPRITE_CENTER;
+        sprite_draw_nine_slice_tiled(&packet, 7, 7, 429, 340);
         for (i = 0; i < 4; i++) {
             for (j = 0; j < 5; j++) {
                 image = emblem_maker_get_sample(toolkit_state.sample_top + i * 5 + j);
                 if (image) {
-                    p = sprite_default_packet;
-                    p.x = j * 75 + 139;
-                    p.y = i * 72 + 100;
-                    p.scale_y = 1.02f;
+                    packet = sprite_default_packet;
+                    packet.x = j * 75 + 139;
+                    packet.y = i * 72 + 100;
+                    packet.scale_y = 1.02f;
                     if (screen_is_wide()) {
-                        p.scale_x = 1.01f;
+                        packet.scale_x = 1.01f;
                     } else {
-                        p.scale_x = 1.02f;
+                        packet.scale_x = 1.02f;
                     }
-                    p.z = 20.0f;
-                    p.flags = SPRITE_TOP_LEFT;
-                    sprite_add_pixels(&p, 5, 64, 64, image);
+                    packet.z = 20.0f;
+                    packet.flags = SPRITE_TOP_LEFT;
+                    sprite_add_pixels(&packet, 5, 64, 64, image);
                 }
             }
         }
         xoff = toolkit_state.sample_col * 75;
         yoff = toolkit_state.sample_row * 72;
-        p = sprite_default_packet;
-        p.image = BMP_EMB_SELECTOR;
-        p.x = xoff + 125;
-        p.y = yoff + 86;
-        p.z = 20.0f;
-        p.flags = SPRITE_TOP_LEFT;
-        SprToBuf(&p);
-        p.x = xoff + 188;
-        p.y = yoff + 86;
-        p.z = 20.0f;
-        p.flags = SPRITE_FLIP_X | SPRITE_TOP_LEFT;
-        SprToBuf(&p);
-        p.x = xoff + 125;
-        p.y = yoff + 151;
-        p.z = 20.0f;
-        p.flags = SPRITE_FLIP_Y | SPRITE_TOP_LEFT;
-        SprToBuf(&p);
-        p.x = xoff + 188;
-        p.y = yoff + 151;
-        p.z = 20.0f;
-        p.flags |= SPRITE_FLIP_X;
-        SprToBuf(&p);
+        packet = sprite_default_packet;
+        packet.image = BMP_EMB_SELECTOR;
+        packet.x = xoff + 125;
+        packet.y = yoff + 86;
+        packet.z = 20.0f;
+        packet.flags = SPRITE_TOP_LEFT;
+        SprToBuf(&packet);
+        packet.x = xoff + 188;
+        packet.y = yoff + 86;
+        packet.z = 20.0f;
+        packet.flags = SPRITE_FLIP_X | SPRITE_TOP_LEFT;
+        SprToBuf(&packet);
+        packet.x = xoff + 125;
+        packet.y = yoff + 151;
+        packet.z = 20.0f;
+        packet.flags = SPRITE_FLIP_Y | SPRITE_TOP_LEFT;
+        SprToBuf(&packet);
+        packet.x = xoff + 188;
+        packet.y = yoff + 151;
+        packet.z = 20.0f;
+        packet.flags |= SPRITE_FLIP_X;
+        SprToBuf(&packet);
 
         /* the arrows for more rows above and below */
         if (toolkit_state.sample_top - 5 >= 0) {
             pulse = 0.4f * mathutil_sin(32768.0f * (toolkit_state.arrow_up / 10.0f));
-            p = sprite_default_packet;
-            p.scale_y = p.scale_x = 1.0f + pulse;
-            p.alpha = 1.0f - pulse;
-            p.image = BMP_GAR_ARROW_B;
-            p.x = 320.0f;
-            p.y = 81.0f;
-            p.z = 20.0f;
-            p.rotation_z = -0x4000;
-            p.flags = SPRITE_CENTER;
-            SprToBuf(&p);
+            packet = sprite_default_packet;
+            packet.scale_y = packet.scale_x = 1.0f + pulse;
+            packet.alpha = 1.0f - pulse;
+            packet.image = BMP_GAR_ARROW_B;
+            packet.x = 320.0f;
+            packet.y = 81.0f;
+            packet.z = 20.0f;
+            packet.rotation_z = -0x4000;
+            packet.flags = SPRITE_CENTER;
+            SprToBuf(&packet);
             if (toolkit_state.arrow_up < 10) {
                 toolkit_state.arrow_up++;
             }
         }
         if (toolkit_state.sample_top + 20 < emblem_maker_get_sample_count()) {
             pulse = 0.4f * mathutil_sin(32768.0f * (toolkit_state.arrow_down / 10.0f));
-            p = sprite_default_packet;
-            p.scale_y = p.scale_x = 1.0f + pulse;
-            p.alpha = 1.0f - pulse;
-            p.image = BMP_GAR_ARROW_B;
-            p.x = 320.0f;
-            p.y = 399.0f;
-            p.z = 20.0f;
-            p.rotation_z = 0x4000;
-            p.flags = SPRITE_CENTER;
-            SprToBuf(&p);
+            packet = sprite_default_packet;
+            packet.scale_y = packet.scale_x = 1.0f + pulse;
+            packet.alpha = 1.0f - pulse;
+            packet.image = BMP_GAR_ARROW_B;
+            packet.x = 320.0f;
+            packet.y = 399.0f;
+            packet.z = 20.0f;
+            packet.rotation_z = 0x4000;
+            packet.flags = SPRITE_CENTER;
+            SprToBuf(&packet);
             if (toolkit_state.arrow_down < 10) {
                 toolkit_state.arrow_down++;
             }
@@ -547,14 +547,14 @@ void toolkit_draw(s16 time) {
 
         /* "Load a sample?" */
         if (BIT_TEST_MSB(toolkit_state.flags, 1)) {
-            p = sprite_default_packet;
-            p.image = BMP_COM_WAKU;
-            p.x = 320.0f;
-            p.y = 248.0f;
-            p.z = 18.0f;
-            p.alpha = 1.0f;
-            p.flags = SPRITE_CENTER;
-            sprite_draw_nine_slice_tiled(&p, 7, 7, 360, 68);
+            packet = sprite_default_packet;
+            packet.image = BMP_COM_WAKU;
+            packet.x = 320.0f;
+            packet.y = 248.0f;
+            packet.z = 18.0f;
+            packet.alpha = 1.0f;
+            packet.flags = SPRITE_CENTER;
+            sprite_draw_nine_slice_tiled(&packet, 7, 7, 360, 68);
             font_reset();
             font_set_scale(0.8f, 0.8f);
             font_set_pos(320.0f, 240.0f);

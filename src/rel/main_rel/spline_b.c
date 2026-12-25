@@ -417,7 +417,7 @@ void bg_fir_draw_motes(BgFirWork *obj) {
     }
 }
 
-s32 bg_fir_register_model(s32 kind, AvModelEntry *entry) {
+s32 bg_fir_register_model(s32 kind, AvModelEntry *model_entry) {
     return 1;
 }
 

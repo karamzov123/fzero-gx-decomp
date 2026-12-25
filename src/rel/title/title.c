@@ -530,15 +530,15 @@ s32 title_demo_race_start(RaceState *race) {
     return 0;
 }
 
-void title_demo_race_setup(RaceState *obj) {
-    obj->race_update = title_demo_race_update;
-    obj->race_update_paused = title_demo_race_update_paused;
-    obj->check_race_end = title_demo_race_check_end;
-    obj->race_start_init = title_demo_race_start;
+void title_demo_race_setup(RaceState *race) {
+    race->race_update = title_demo_race_update;
+    race->race_update_paused = title_demo_race_update_paused;
+    race->check_race_end = title_demo_race_check_end;
+    race->race_start_init = title_demo_race_start;
     title_demo_frames_left = 0;
     title_demo_step = -1;
     camera_set_type(CAMERA_TYPE_LIVE, 0);
-    obj->flags |= VERSION_SELECT(0x8208109, 0x8208109, 0x208109);
+    race->flags |= VERSION_SELECT(0x8208109, 0x8208109, 0x208109);
     sound_bgm_play(sound_streams->bgm, TRACK_ADV_GC);
 }
 

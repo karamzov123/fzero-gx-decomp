@@ -90,7 +90,7 @@ void cloth_update_spin_mode(void);
 
 void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     char buf[0x108];
-    AvModel *obj;
+    AvModel *model;
     u32 d;
     u32 idx;
 
@@ -111,28 +111,28 @@ void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     d = cloth_test_models[cloth_test_file_index].model_count;
     idx = (cloth_test_model_index + d) % d;
     cloth_test_model_index = idx;
-    obj = cloth_test_archive->entries[idx].model;
-    if (obj != NULL && (obj->flags & AV_MODEL_EFFECTIVE)) {
-        cloth_build_mesh(obj);
+    model = cloth_test_archive->entries[idx].model;
+    if (model != NULL && (model->flags & AV_MODEL_EFFECTIVE)) {
+        cloth_build_mesh(model);
     }
 }
 
 /* F-Zero AX's counterpart (main.dol 80109ef0) reads these state words as separate globals too. The pad tests are
  * PAD_BIT, as in cloth_disp_task: retail loads the pad word again after the `^= 1` store. */
 void cloth_calc_task(void *context) {
-    AvModel *obj;
+    AvModel *model;
     ModelVertex *vertices;
-    obj = cloth_test_archive->entries[cloth_test_model_index].model;
-    if (obj == NULL) {
+    model = cloth_test_archive->entries[cloth_test_model_index].model;
+    if (model == NULL) {
         return;
     }
-    vertices = av_disp_get_effective_vertices(obj);
+    vertices = av_disp_get_effective_vertices(model);
     if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_Z)) {
         cloth_test_state ^= 1;
     }
     if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_UP)) {
         cloth_test_mode = (cloth_test_mode + 4) % 3;
-        if (obj->flags & AV_MODEL_EFFECTIVE) {
+        if (model->flags & AV_MODEL_EFFECTIVE) {
             u32 i;
             u32 j;
             for (i = 0; i < cloth_node_count; i++) {
@@ -145,7 +145,7 @@ void cloth_calc_task(void *context) {
         }
     } else if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_DOWN)) {
         cloth_test_mode = (cloth_test_mode + 2) % 3;
-        if (obj->flags & AV_MODEL_EFFECTIVE) {
+        if (model->flags & AV_MODEL_EFFECTIVE) {
             u32 i;
             u32 j;
             for (i = 0; i < cloth_node_count; i++) {
@@ -157,7 +157,7 @@ void cloth_calc_task(void *context) {
             }
         }
     }
-    if (obj->flags & AV_MODEL_EFFECTIVE) {
+    if (model->flags & AV_MODEL_EFFECTIVE) {
         switch (cloth_test_mode) {
         case 0:
         default:
@@ -427,17 +427,17 @@ f32 cloth_point_distance_sq(CasNode *a, CasNode *b) {
 }
 
 void cloth_update_wave_mode(void) {
-    AvModel *obj;
+    AvModel *model;
     ModelVertex *vertices;
     u32 i;
     u32 j;
 
-    obj = cloth_test_archive->entries[cloth_test_model_index].model;
-    if (obj == NULL) {
+    model = cloth_test_archive->entries[cloth_test_model_index].model;
+    if (model == NULL) {
         return;
     }
-    vertices = av_disp_get_effective_vertices(obj);
-    if (obj->flags & AV_MODEL_EFFECTIVE) {
+    vertices = av_disp_get_effective_vertices(model);
+    if (model->flags & AV_MODEL_EFFECTIVE) {
         for (i = 0; i < cloth_node_count; i++) {
             cloth_nodes[i].pos = cloth_nodes[i].rest_pos;
             for (j = 0; j < cloth_nodes[i].vertex_count; j++) {

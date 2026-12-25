@@ -1299,15 +1299,15 @@ void sprite_set_image_rect(FontDrawPacket *packet, u32 image, s16 x, s16 y, s16 
     packet->v1 = inv_height * (y + height);
 }
 
-void sprite_set_rect(FontDrawPacket *p, s16 x, s16 y, s16 width, s16 height, s16 texture_width, s16 texture_height) { f32 inv_height, inv_width;
+void sprite_set_rect(FontDrawPacket *packet, s16 x, s16 y, s16 width, s16 height, s16 texture_width, s16 texture_height) { f32 inv_height, inv_width;
     inv_width = 1.0f / texture_width;
     inv_height = 1.0f / texture_height;
-    p->scale_x *= width * inv_width;
-    p->scale_y *= height * inv_height;
-    p->u0 = x * inv_width;
-    p->v0 = y * inv_height;
-    p->u1 = inv_width * (x + width);
-    p->v1 = inv_height * (y + height);
+    packet->scale_x *= width * inv_width;
+    packet->scale_y *= height * inv_height;
+    packet->u0 = x * inv_width;
+    packet->v0 = y * inv_height;
+    packet->u1 = inv_width * (x + width);
+    packet->v1 = inv_height * (y + height);
 }
 
 void sprite_add_mask(const FontDrawPacket *src) {
@@ -1395,11 +1395,11 @@ f32 sprite_to_viewport_height(f32 h) {
     return h * height / screen_get_xfb_height();
 }
 
-void sprite_object_to_viewport(Sprite *obj) {
-    obj->packet.x = sprite_to_viewport_x(obj->packet.x);
-    obj->packet.y = sprite_to_viewport_y(obj->packet.y);
-    obj->packet.scale_x = sprite_to_viewport_width(obj->packet.scale_x);
-    obj->packet.scale_y = sprite_to_viewport_height(obj->packet.scale_y);
+void sprite_object_to_viewport(Sprite *sprite) {
+    sprite->packet.x = sprite_to_viewport_x(sprite->packet.x);
+    sprite->packet.y = sprite_to_viewport_y(sprite->packet.y);
+    sprite->packet.scale_x = sprite_to_viewport_width(sprite->packet.scale_x);
+    sprite->packet.scale_y = sprite_to_viewport_height(sprite->packet.scale_y);
 }
 
 void sprite_draw_in_viewport(FontDrawPacket *src) {
@@ -2013,19 +2013,19 @@ void sprite_draw_text_in_window(GXColor *color, f32 x, f32 y, f32 z, f32 padding
     box_height = padding * scale + font_get_height(name);
 
     {
-        FontDrawPacket rec = sprite_default_packet;
+        FontDrawPacket packet = sprite_default_packet;
 
-        rec.image = BMP_COM_WINDOW;
-        rec.x = x;
-        rec.y = y;
-        rec.z = z;
+        packet.image = BMP_COM_WINDOW;
+        packet.x = x;
+        packet.y = y;
+        packet.z = z;
         if (color != 0) {
-            rec.alpha = color->a / 255.0;
-            rec.color = *color;
+            packet.alpha = color->a / 255.0;
+            packet.color = *color;
         }
-        rec.flags = SPRITE_CENTER;
+        packet.flags = SPRITE_CENTER;
 
-        sprite_draw_nine_slice_margins(&rec, total, box_height, 13.0f, 13.0f, 26.0f, 26.0f);
+        sprite_draw_nine_slice_margins(&packet, total, box_height, 13.0f, 13.0f, 26.0f, 26.0f);
     }
 }
 

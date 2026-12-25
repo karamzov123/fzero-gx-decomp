@@ -75,36 +75,36 @@ extern void bg_cas_draw_dice(void *context);
 
 void bg_cas_load(void) {
     ScreenCaptureRect capture = {0, 0, 640, 480, 0, 0, 1};
-    BgCasWork *obj = current_background.work;
+    BgCasWork *work = current_background.work;
 
-    obj->dice.effect_slot = ScrefcSetMode(SCREEN_EFFECT_DICE, &capture, 0);
-    screen_effect_set_image(obj->dice.effect_slot, 0, boot_picture_image_ptr);
-    screen_effect_set_callback(obj->dice.effect_slot, bg_cas_draw_dice);
+    work->dice.effect_slot = ScrefcSetMode(SCREEN_EFFECT_DICE, &capture, 0);
+    screen_effect_set_image(work->dice.effect_slot, 0, boot_picture_image_ptr);
+    screen_effect_set_callback(work->dice.effect_slot, bg_cas_draw_dice);
 }
 
 // Set up the stage again; the dice model is kept.
 void bg_cas_init(void) {
     s32 view_count;
-    BgCasWork *obj;
+    BgCasWork *work;
     u8 *status;
     AvModel *dice_model;
 
     view_count = camera_get_view_count();
-    obj = current_background.work;
-    status = &obj->dice.count;
-    dice_model = obj->dice_model;
-    mem_util_set(obj, 0, sizeof(BgCasWork));
-    obj->dice_model = dice_model;
+    work = current_background.work;
+    status = &work->dice.count;
+    dice_model = work->dice_model;
+    mem_util_set(work, 0, sizeof(BgCasWork));
+    work->dice_model = dice_model;
 
-    if (obj->dice_model != 0 && view_count <= 1) {
-        bg_cas_init_dice_views(obj);
+    if (work->dice_model != 0 && view_count <= 1) {
+        bg_cas_init_dice_views(work);
     } else {
         screen_effect_free_all();
         screen_effect_free_heap();
         *status = 0;
     }
 
-    obj->coin_object = -1;
+    work->coin_object = -1;
     background_init_common();
     bg_cas_init_coin_spawner(&bg_cas_coin_spawner);
     bg_cas_start_coin_spawner((int *)&bg_cas_coin_spawner);
@@ -199,7 +199,7 @@ void bg_cas_draw_dice(void *context) {
     Vec3 pos;
     Vec3 transformed;
     Vec3 center;
-    BgCasWork *obj;
+    BgCasWork *work;
     u8 none_near;
     s32 count;
     BgCasDice *list;
@@ -213,8 +213,8 @@ void bg_cas_draw_dice(void *context) {
     u32 i;
     s32 k;
 
-    obj = current_background.work;
-    list = &obj->dice;
+    work = current_background.work;
+    list = &work->dice;
     camera_get_current_view();
     if (list->count == 0)
         return;
@@ -238,7 +238,7 @@ void bg_cas_draw_dice(void *context) {
         }
     }
 done:
-    screen_effect_set_capture_disabled(obj->dice.effect_slot, none_near);
+    screen_effect_set_capture_disabled(work->dice.effect_slot, none_near);
     count = camera_get_view_count();
     for (i = 0; (s32)i < count; i++) {
         camera_setup_view(i);
@@ -300,7 +300,7 @@ done:
                     GXPosition3f32(vertices[3].x, vertices[3].y, vertices[3].z);
                 }
                 mathutil_mtx_stack_drop();
-                if (obj->dice_model) {
+                if (work->dice_model) {
                     gx_cache_set_z_mode(1, GX_LEQUAL, 1);
                     mathutil_mtxA_from_mtxB();
                     mathutil_mtxA_translate(&draw_record->pos);
@@ -310,7 +310,7 @@ done:
                     mathutil_mtxA_scale(&draw_record->scale);
                     gxutil_load_pos_nrm_mtxA();
                     objput_set_alpha(0.5f);
-                    objput_draw_model_immediate(obj->dice_model);
+                    objput_draw_model_immediate(work->dice_model);
                     objput_set_alpha(1.0f);
                 }
             }
@@ -477,12 +477,12 @@ enum {
     CAS_MODEL_DICE
 };
 
-s32 bg_cas_register_model(s32 rule, AvModelEntry *entry) {
+s32 bg_cas_register_model(s32 rule, AvModelEntry *model_entry) {
     BgCasWork *work = current_background.work;
 
     switch (rule) {
     case CAS_MODEL_DICE:
-        work->dice_model = entry->model;
+        work->dice_model = model_entry->model;
         break;
     default:
         break;

@@ -1594,7 +1594,7 @@ void phys_find_obj_placed_objects(PhysObj *obj) {
     s16 result;
     BgMutWork *work;
     s32 i;
-    CourseObject *entry;
+    CourseObject *object;
     s16 j;
     work = current_background.work;
     if ((obj->flags & PHYS_OBEY_BG_OP) != 0) {
@@ -1682,13 +1682,13 @@ void phys_find_obj_placed_objects(PhysObj *obj) {
             obj->flags &= ~PHYS_OBEY_BG_OP;
         } else {
             obj->placed_object_index = result;
-            entry = &stcoli_data->objects[obj->placed_object_index];
+            object = &stcoli_data->objects[obj->placed_object_index];
             switch (obj->type) {
             case PHYS_TYPE_COIN:
-                entry->models->flags |= LODS_GEOMETRY_ONLY;
+                object->models->flags |= LODS_GEOMETRY_ONLY;
                 break;
             }
-            entry->flags |= OBJECT_HIDDEN;
+            object->flags |= OBJECT_HIDDEN;
             for (j = 0; j < 4; j++) {
                 if (obj->extra_placed_object_indices[j] != -1) {
                     stcoli_data->objects[obj->extra_placed_object_indices[j]].flags |= OBJECT_HIDDEN;
@@ -1960,7 +1960,7 @@ void phys_copy_placements(void) {
     s16 k;
     s16 i;
     s16 type;
-    CourseSpawn *rec;
+    CourseSpawn *spawn;
     CourseStoryObject *story;
     PhysObj *obj;
     BackgroundCurve *curves;
@@ -1969,24 +1969,24 @@ void phys_copy_placements(void) {
 
     n = stcoli_data->spawn_count;
     mem_util_set(counts, 0, sizeof(counts));
-    rec = stcoli_data->spawns;
-    for (i = 0; i < n; i++, rec++) {
-        if (rec->flags & SPAWN_FLAG0) {
+    spawn = stcoli_data->spawns;
+    for (i = 0; i < n; i++, spawn++) {
+        if (spawn->flags & SPAWN_FLAG0) {
             type = PHYS_TYPE_FLAG0;
-        } else if (rec->flags & SPAWN_ETANK) {
+        } else if (spawn->flags & SPAWN_ETANK) {
             type = PHYS_TYPE_ETANK;
         } else {
             continue;
         }
         cp = counts;
         obj = phys_get_obj(type, cp[type]);
-        mem_util_copy(&obj->pos, &rec->pos, 12);
-        mem_util_copy(&obj->prev_pos, &rec->pos, 12);
-        mem_util_copy(&obj->scale, &rec->scale, 12);
-        mem_util_copy(&obj->home_pos, &rec->pos, 12);
-        obj->rot.x = RADIANS_PER_ANGLE * rec->rot_x;
-        obj->rot.y = RADIANS_PER_ANGLE * rec->rot_y;
-        obj->rot.z = RADIANS_PER_ANGLE * rec->rot_z;
+        mem_util_copy(&obj->pos, &spawn->pos, 12);
+        mem_util_copy(&obj->prev_pos, &spawn->pos, 12);
+        mem_util_copy(&obj->scale, &spawn->scale, 12);
+        mem_util_copy(&obj->home_pos, &spawn->pos, 12);
+        obj->rot.x = RADIANS_PER_ANGLE * spawn->rot_x;
+        obj->rot.y = RADIANS_PER_ANGLE * spawn->rot_y;
+        obj->rot.z = RADIANS_PER_ANGLE * spawn->rot_z;
         obj->flags |= PHYS_BY_COLIDATA;
         cp[type]++;
     }
@@ -3403,7 +3403,7 @@ void phys_test_calc(void) {
 }
 
 struct AvModel *phys_find_archive_model(AvModelArchive *table, const char* string) {
-    AvModelEntry *entry;
+    AvModelEntry *model_entry;
     struct AvModel *best_value;
     s32 best_length;
     s32 count;
@@ -3412,7 +3412,7 @@ struct AvModel *phys_find_archive_model(AvModelArchive *table, const char* strin
         return 0;
     }
 
-    entry = table->entries;
+    model_entry = table->entries;
     count = table->count;
     best_length = 0;
     best_value = 0;
@@ -3420,19 +3420,19 @@ struct AvModel *phys_find_archive_model(AvModelArchive *table, const char* strin
     while (count > 0) {
         u32 length;
 
-        if (strstr(entry->name, string) != 0) {
+        if (strstr(model_entry->name, string) != 0) {
             length = strlen(string);
-            if ((u8)entry->name[length] == 0) {
+            if ((u8)model_entry->name[length] == 0) {
                 length++;
             }
             if ((s32)length > best_length) {
-                best_value = entry->model;
+                best_value = model_entry->model;
                 best_length = length;
             }
         }
 
         count--;
-        entry++;
+        model_entry++;
     }
 
     return best_value;
@@ -3498,7 +3498,7 @@ s32 phys_shadow_volumes_view_callback(void *context) {
     Quat quat;
     Vec3 origin;
     BgForMatrixAngles angles;
-    CourseObject *entry;
+    CourseObject *object;
     AvModel *model;
     PhysObj *obj;
     s16 j;
@@ -3519,8 +3519,8 @@ s32 phys_shadow_volumes_view_callback(void *context) {
 
     fetched_body = car_get_body(race_select.port);
     car = fetched_body;
-    entry = phys_find_placed_object("BIGROCK01");
-    model = entry->models->lods->model;
+    object = phys_find_placed_object("BIGROCK01");
+    model = object->models->lods->model;
     gx_cache_load_tex_obj(model->textureObjects, GX_TEXMAP0);
     gx_cache_load_tex_obj(model->textureObjects, GX_TEXMAP1);
     origin = (Vec3){0.0f, 0.0f, 0.0f};
@@ -3536,15 +3536,15 @@ s32 phys_shadow_volumes_view_callback(void *context) {
         sprintf(name, "BIGROCK%02d", sect);
         if (sect == 11)
             sprintf(name, "BIGROCK011");
-        entry = phys_find_placed_object(name);
-        model = entry->models->lods[entry->models->count - 1].model;
+        object = phys_find_placed_object(name);
+        model = object->models->lods[object->models->count - 1].model;
         if (test_sphere_in_frustum(&model->center, model->radius))
             objput_draw_model_immediate(model);
     }
     for (j = 1; j <= 5; j++) {
         sprintf(name, "C38_ROAD%02d", j);
-        entry = phys_find_placed_object(name);
-        model = entry->models->lods[entry->models->count - 1].model;
+        object = phys_find_placed_object(name);
+        model = object->models->lods[object->models->count - 1].model;
         if (test_sphere_in_frustum(&model->center, model->radius))
             objput_draw_model_immediate(model);
     }

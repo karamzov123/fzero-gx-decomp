@@ -182,7 +182,7 @@ s8 camera_set_type(s8 type, u32 car_index) {
     u32 num = 0;
     u32 flag = 0;
     TaskManager *manager;
-    GameCamera *item;
+    GameCamera *camera;
     u32 mode;
     f32 f;
 
@@ -255,8 +255,8 @@ s8 camera_set_type(s8 type, u32 car_index) {
     }
     camera_manager->view_count = num + flag;
 
-    for (i = 0, item = game_camera_entries; i < num;
-        i++, item++) {
+    for (i = 0, camera = game_camera_entries; i < num;
+        i++, camera++) {
         f = get_aspect_ratio();
         mode = (u8)(camera_manager->mode);
         if ((s8)mode == VIEWS_TWO_STACKED || (i == 0 && (s8)mode == VIEWS_THREE_WIDE_FIRST) ||
@@ -267,11 +267,11 @@ s8 camera_set_type(s8 type, u32 car_index) {
             f *= 0.5;
         }
         if ((s8)mode == VIEWS_ONE) {
-            item->car_index = car_index;
+            camera->car_index = car_index;
         }
-        camera_reset_view(item, f);
+        camera_reset_view(camera, f);
         event_set_manager(camera_manager->exec_event_manager);
-        add_exec_event(camera_manager, event_set("GameCameraExec", GameCameraExec, item, 0x14));
+        add_exec_event(camera_manager, event_set("GameCameraExec", GameCameraExec, camera, 0x14));
     }
 
     if (flag) {
@@ -419,7 +419,7 @@ void camera_setup_view(u32 view) {
     Frustum *frustum;
     f32 near_clip;
     CameraState *free_cam;
-    GameCamera *entry;
+    GameCamera *camera;
     S16Vec3 angles;
 
     if (camera_manager->mode == VIEWS_FIX) return;
@@ -618,21 +618,21 @@ void camera_setup_view(u32 view) {
         cam_pos = &lc->pos.x;
         frustum = &lc->frustum;
     } else if (view == 1 && camera_manager->mode == VIEWS_LIVE_AND_INSET) {
-        entry = game_camera_entries;
-        view_pers = entry->pers;
-        cam_old_mtx = entry->cam_old_mtx;
-        view_asp = entry->asp;
-        cam_mtx = entry->cam_mtx;
-        cam_pos = &entry->pos.x;
-        frustum = &entry->frustum;
+        camera = game_camera_entries;
+        view_pers = camera->pers;
+        cam_old_mtx = camera->cam_old_mtx;
+        view_asp = camera->asp;
+        cam_mtx = camera->cam_mtx;
+        cam_pos = &camera->pos.x;
+        frustum = &camera->frustum;
     } else {
-        entry = &game_camera_entries[view];
-        view_pers = entry->pers;
-        cam_old_mtx = entry->cam_old_mtx;
-        view_asp = entry->asp;
-        cam_mtx = entry->cam_mtx;
-        cam_pos = &entry->pos.x;
-        frustum = &entry->frustum;
+        camera = &game_camera_entries[view];
+        view_pers = camera->pers;
+        cam_old_mtx = camera->cam_old_mtx;
+        view_asp = camera->asp;
+        cam_mtx = camera->cam_mtx;
+        cam_pos = &camera->pos.x;
+        frustum = &camera->frustum;
     }
     if (mathutil_vec_is_nan_or_inf(cam_pos) != 0 || mathutil_mtx_is_nan_or_inf(cam_mtx) != 0 ||
         float_is_nonfinite(view_pers) ||
@@ -1917,29 +1917,29 @@ void game_camera_set_shake(s16 index, s16 car_index, s32 duration, f32 *delta) {
 }
 
 void game_camera_stop_shake(s16 index) {
-    GameCamera *entry;
+    GameCamera *camera;
     f32 value;
 
     if (index >= 0) {
         if (game_camera_entries + index == 0) {
             OSPanic("camera.c", VERSION_SELECT(0x8f8, 0x8f8, 0x8f2), "game_camera is NULL at set shake.\n");
         }
-        entry = game_camera_entries + index;
+        camera = game_camera_entries + index;
         value = 0.0f;
-        entry->shake_active = 0;
-        entry->shake_timer = 0;
-        entry->shake_offset[0] = value;
-        entry->shake_offset[1] = value;
-        entry->shake_offset[2] = value;
-        entry->shake_vel[0] = value;
-        entry->shake_vel[1] = value;
-        entry->shake_vel[2] = value;
-        entry->shake_intr_offset[0] = value;
-        entry->shake_intr_offset[1] = value;
-        entry->shake_intr_offset[2] = value;
-        entry->shake_intr_offset[0] = value;
-        entry->shake_intr_offset[1] = value;
-        entry->shake_intr_offset[2] = value;
+        camera->shake_active = 0;
+        camera->shake_timer = 0;
+        camera->shake_offset[0] = value;
+        camera->shake_offset[1] = value;
+        camera->shake_offset[2] = value;
+        camera->shake_vel[0] = value;
+        camera->shake_vel[1] = value;
+        camera->shake_vel[2] = value;
+        camera->shake_intr_offset[0] = value;
+        camera->shake_intr_offset[1] = value;
+        camera->shake_intr_offset[2] = value;
+        camera->shake_intr_offset[0] = value;
+        camera->shake_intr_offset[1] = value;
+        camera->shake_intr_offset[2] = value;
     }
 }
 

@@ -418,16 +418,16 @@ void bg_lig_draw_spot_lights(BgLigWork *work, u32 view_count_mask) {
 void bg_lig_spawn_random_thunder(void) {
     CourseFile **root;
     s32 i;
-    CourseSpawn *item;
+    CourseSpawn *spawn;
 
     if (game_get_submode() == SMD_GAME_RACE_START) {
         return;
     }
 
     root = &stcoli_data;
-    item = (*root)->spawns;
-    for (i = 0; i < (*root)->spawn_count; i++, item++) {
-        if (item->flags & 1) {
+    spawn = (*root)->spawns;
+    for (i = 0; i < (*root)->spawn_count; i++, spawn++) {
+        if (spawn->flags & 1) {
             s32 random_value;
             s32 divisor;
             s32 remainder;
@@ -435,10 +435,10 @@ void bg_lig_spawn_random_thunder(void) {
             random_value = game_rand_seed * 0x676A4B6B + 0x33CB;
             game_rand_seed = random_value;
             random_value = (random_value >> 16) & 0x7FFF;
-            divisor = (u16)item->rot_x;
+            divisor = (u16)spawn->rot_x;
             remainder = random_value % divisor;
             if ((remainder >> 7) == 0) {
-                bg_lig_spawn_thunder(&item->pos, &item->scale, item->rot_y);
+                bg_lig_spawn_thunder(&spawn->pos, &spawn->scale, spawn->rot_y);
             }
         }
     }
@@ -859,6 +859,6 @@ void bg_lig_update_undrawn_clouds(BgLigWork *work) {
 /* sqrt(0.5); nothing in retail references it */
 const f32 mdlload_unused_f32_sqrt_half = 0.70710677f;
 
-s32 bg_lig_register_model(s32 kind, AvModelEntry *entry) {
+s32 bg_lig_register_model(s32 kind, AvModelEntry *model_entry) {
     return 0;
 }

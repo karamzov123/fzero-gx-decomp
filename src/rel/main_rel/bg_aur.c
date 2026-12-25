@@ -161,7 +161,7 @@ static inline void bg_aur_copy_vec(const BgAurVec *src, BgAurVec *dst) {
 
 void bg_aur_spawn_sparks(BgAurVec *pos, BgAurVec *vel) {
     BgAurVec view;
-    EffectObject p;
+    EffectObject effect;
     f32 size;
     f32 t;
     f32 spread;
@@ -188,32 +188,32 @@ void bg_aur_spawn_sparks(BgAurVec *pos, BgAurVec *vel) {
         }
     }
 
-    memset(&p, 0, sizeof(p));
-    p.type = ET_CAR_SPARK;
-    p.view_count_mask = DRAWN_IN_ANY_VIEWS;
-    p.flags |= EFFECT_NO_GROUND;
+    memset(&effect, 0, sizeof(effect));
+    effect.type = ET_CAR_SPARK;
+    effect.view_count_mask = DRAWN_IN_ANY_VIEWS;
+    effect.flags |= EFFECT_NO_GROUND;
     for (i = 2; i != 0; i--) {
-        bg_aur_copy_vec(pos, &p.pos);
-        p.timer = 0.5f * (60.0f * bg_aur_random_range(0.2f, 0.8f));
-        p.prev_pos = p.pos;
+        bg_aur_copy_vec(pos, &effect.pos);
+        effect.timer = 0.5f * (60.0f * bg_aur_random_range(0.2f, 0.8f));
+        effect.prev_pos = effect.pos;
         t = 10.0f * bg_aur_random_range(0.7f, 0.3f);
         mathutil_vec_set_len(t, vel, vel);
-        p.vel.x = vel->x;
-        p.vel.y = vel->y;
-        p.vel.z = vel->z;
-        p.vel.x += spread * (rand_unit() - 0.5);
-        p.vel.y += spread * (rand_unit() - 0.5);
-        p.vel.z += spread * (rand_unit() - 0.5);
-        p.pos.x -= p.vel.x;
-        p.pos.y -= p.vel.y;
-        p.pos.z -= p.vel.z;
+        effect.vel.x = vel->x;
+        effect.vel.y = vel->y;
+        effect.vel.z = vel->z;
+        effect.vel.x += spread * (rand_unit() - 0.5);
+        effect.vel.y += spread * (rand_unit() - 0.5);
+        effect.vel.z += spread * (rand_unit() - 0.5);
+        effect.pos.x -= effect.vel.x;
+        effect.pos.y -= effect.vel.y;
+        effect.pos.z -= effect.vel.z;
         t = 0.8f + 0.2f * rand_unit();
-        p.color.x = (255.0f * (0.5f * (1.0f + t))) / 255.0f;
-        p.color.y = (102.0f * t) / 255.0f;
-        p.color.z = 0.0f;
-        p.drag = 0.0005f * rand_unit();
-        p.drag_target = 0.003f;
-        effect_spawn(&p);
+        effect.color.x = (255.0f * (0.5f * (1.0f + t))) / 255.0f;
+        effect.color.y = (102.0f * t) / 255.0f;
+        effect.color.z = 0.0f;
+        effect.drag = 0.0005f * rand_unit();
+        effect.drag_target = 0.003f;
+        effect_spawn(&effect);
     }
 }
 
@@ -658,7 +658,7 @@ void bg_aur_update_elevators(BgAurWork *work) {
     if (work->started != 0) {
         for (i = 0; i < work->elev_count; i++) {
             BgAurElev *elev = &work->elevs[i];
-            CourseObject *obj = elev->obj;
+            CourseObject *object = elev->obj;
             if (elev->is_top_or_colony || elev->is_tower_base) {
                 f32 duration;
                 f32 elapsed;
@@ -734,26 +734,26 @@ void bg_aur_update_elevators(BgAurWork *work) {
                     elev->scroll[1] += elev->scroll_speed[1];
                     elev->scroll[2] += elev->scroll_speed[2];
                     for (layer = 0; layer < 3; layer++) {
-                        if (obj->motion != NULL && obj->motion->uv_scroll[layer] != NULL) {
-                            obj->motion->uv_scroll[layer][1] = scale * elev->scroll[layer] / current_background.frames_f32[0];
+                        if (object->motion != NULL && object->motion->uv_scroll[layer] != NULL) {
+                            object->motion->uv_scroll[layer][1] = scale * elev->scroll[layer] / current_background.frames_f32[0];
                         }
                     }
                 }
             }
             if (elev->is_top_or_colony) {
-                obj->flags &= ~OBJECT_HIDDEN;
+                object->flags &= ~OBJECT_HIDDEN;
             }
             if (elev->is_box) {
-                obj->flags |= OBJECT_HIDDEN;
+                object->flags |= OBJECT_HIDDEN;
             }
         }
     }
     for (i = 0; i < work->elev_count; i++) {}
     for (i = 0; i < work->elev_count; i++) {
         BgAurElev *elev = &work->elevs[i];
-        CourseObject *obj = elev->obj;
+        CourseObject *object = elev->obj;
         if (elev->is_top_or_colony || elev->is_tower_base) {
-            obj->pos.y = elev->base + elev->pos;
+            object->pos.y = elev->base + elev->pos;
         }
     }
 }
@@ -766,27 +766,27 @@ void bg_aur_restore_elevator_objects(BgAurWork *work) {
     work->wait = -1;
     for (i = 0; i < work->elev_count; i++) {
         BgAurElev *elev = &work->elevs[i];
-        CourseObject *obj = elev->obj;
+        CourseObject *object = elev->obj;
 
         if (elev->is_top_or_colony != 0) {
-            obj->pos.y = elev->base;
-            obj->flags |= OBJECT_HIDDEN;
+            object->pos.y = elev->base;
+            object->flags |= OBJECT_HIDDEN;
         }
         if (elev->is_tower_base != 0 || elev->is_cargo != 0) {
             f32 scale = 60.0f;
             for (j = 0; j < 3; j++) {
-                if (obj->motion != NULL && obj->motion->uv_scroll[j] != NULL) {
-                    obj->motion->uv_scroll[j][1] = scale * elev->scroll_speed0[j];
+                if (object->motion != NULL && object->motion->uv_scroll[j] != NULL) {
+                    object->motion->uv_scroll[j][1] = scale * elev->scroll_speed0[j];
                 }
             }
         }
         if (elev->is_box != 0) {
-            obj->flags &= ~OBJECT_HIDDEN;
+            object->flags &= ~OBJECT_HIDDEN;
         }
     }
 }
 
-s32 bg_aur_register_model(s32 kind, AvModelEntry *entry) {
+s32 bg_aur_register_model(s32 kind, AvModelEntry *model_entry) {
     return 1;
 }
 
@@ -803,11 +803,11 @@ enum {
     AUR_ENTRY_ELV_BOX01_A_LOD
 };
 
-s32 bg_aur_register_entry(s32 type, CourseObject *obj) {
+s32 bg_aur_register_entry(s32 type, CourseObject *object) {
     BgAurWork *work;
     BgAurElev *elev;
 
-    if (obj == NULL) {
+    if (object == NULL) {
         return 1;
     }
     work = current_background.work;
@@ -815,7 +815,7 @@ s32 bg_aur_register_entry(s32 type, CourseObject *obj) {
     case AUR_ENTRY_PATLAMP_A:
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_BLUE;
-        work->spots.lights[work->spots.count].object = obj;
+        work->spots.lights[work->spots.count].object = object;
         work->spots.count++;
         if (work->spots.count >= 32) {
             OSPanic("bg_aur.c", 0x542, "SPOT LIGHT OVER!");
@@ -824,7 +824,7 @@ s32 bg_aur_register_entry(s32 type, CourseObject *obj) {
     case AUR_ENTRY_PATLAMP_B:
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_RED;
-        work->spots.lights[work->spots.count].object = obj;
+        work->spots.lights[work->spots.count].object = object;
         work->spots.count++;
         if (work->spots.count >= 32) {
             OSPanic("bg_aur.c", 0x549, "SPOT LIGHT OVER!");
@@ -834,7 +834,7 @@ s32 bg_aur_register_entry(s32 type, CourseObject *obj) {
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_BLUE;
         work->spots.lights[work->spots.count].flags |= SPOT_NO_FADE;
-        work->spots.lights[work->spots.count].object = obj;
+        work->spots.lights[work->spots.count].object = object;
         work->spots.count++;
         if (work->spots.count >= 32) {
             OSPanic("bg_aur.c", 0x551, "SPOT LIGHT OVER!");
@@ -844,7 +844,7 @@ s32 bg_aur_register_entry(s32 type, CourseObject *obj) {
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_RED;
         work->spots.lights[work->spots.count].flags |= SPOT_NO_FADE;
-        work->spots.lights[work->spots.count].object = obj;
+        work->spots.lights[work->spots.count].object = object;
         work->spots.count++;
         if (work->spots.count >= 32) {
             OSPanic("bg_aur.c", 0x559, "SPOT LIGHT OVER!");
@@ -856,8 +856,8 @@ s32 bg_aur_register_entry(s32 type, CourseObject *obj) {
     case AUR_ENTRY_ELV_CARGO01_A_LOD:
     case AUR_ENTRY_ELV_BOX01_A_LOD:
         elev = &work->elevs[work->elev_count];
-        obj->matrix = 0;
-        elev->obj = obj;
+        object->matrix = 0;
+        elev->obj = object;
         if (type == AUR_ENTRY_ELV_TOP || type == AUR_ENTRY_ELV_COLONY) {
             elev->is_top_or_colony = 1;
         } else if (type == AUR_ENTRY_ELV_TOWERBASE01_A_LOD) {
@@ -869,11 +869,11 @@ s32 bg_aur_register_entry(s32 type, CourseObject *obj) {
         }
         if (work->setup == 0) {
             s32 i;
-            elev->base = obj->pos.y;
+            elev->base = object->pos.y;
             /* frame counts -> seconds */
             for (i = 0; i < 3; i++) {
-                if (obj->motion != NULL && obj->motion->uv_scroll[i] != NULL) {
-                    elev->scroll_speed0[i] = obj->motion->uv_scroll[i][1] / 60.0f;
+                if (object->motion != NULL && object->motion->uv_scroll[i] != NULL) {
+                    elev->scroll_speed0[i] = object->motion->uv_scroll[i][1] / 60.0f;
                 }
             }
         }

@@ -218,7 +218,7 @@ static inline void shadowmap_negate_vec(Vec3 *src, Vec3 *dst) {
     dst->z = -src->z;
 }
 /* locked-cache current matrix (translation column) */
-void shadowmap_update(ShadowMap *entry) {
+void shadowmap_update(ShadowMap *shadow) {
     CarBody *target;
     f32 (*mtx)[4];
     f32 dist;
@@ -236,8 +236,8 @@ void shadowmap_update(ShadowMap *entry) {
     Vec3 axis_x;
     Vec3 axis_y;
     Vec3 axis_z;
-    target = entry->target;
-    entry->flags &= ~(SHADOW_DRAWN_ONCE | SHADOW_DRAWN_ALWAYS);
+    target = shadow->target;
+    shadow->flags &= ~(SHADOW_DRAWN_ONCE | SHADOW_DRAWN_ALWAYS);
     if (target->flags & BODY_START_HOLD) {
         dist = 20.0f;
     } else {
@@ -245,10 +245,10 @@ void shadowmap_update(ShadowMap *entry) {
     }
     mathutil_mtxA_from_mtx(target->mtx);
     if (dist <= 0.0f || !camera_is_sphere_visible(0, 6.0f)) {
-        entry->flags &= ~SHADOW_PLACED;
+        shadow->flags &= ~SHADOW_PLACED;
         return;
     }
-    entry->flags |= SHADOW_DRAWN_ONCE;
+    shadow->flags |= SHADOW_DRAWN_ONCE;
     abs_x = PPC_FABS(target->ground_normal.x);
     abs_y = PPC_FABS(target->ground_normal.y);
     abs_z = PPC_FABS(target->ground_normal.z);
@@ -262,7 +262,7 @@ void shadowmap_update(ShadowMap *entry) {
         axis_z = (Vec3){0.0f, 0.0f, 1.0f};
         axis = &axis_z;
     }
-    if ((entry->flags >> 1) & 1) {
+    if ((shadow->flags >> 1) & 1) {
         along = *axis;
         normal = target->ground_normal;
         mathutil_vec_cross_prod(&along, &normal, &side);
@@ -271,18 +271,18 @@ void shadowmap_update(ShadowMap *entry) {
         mathutil_vec_normalize_len(&side);
         mathutil_vec_normalize_len(&along);
         mathutil_vec_normalize_len(&normal);
-        entry->mtx[0][0] = side.x;
-        entry->mtx[0][1] = along.x;
-        entry->mtx[0][2] = normal.x;
-        entry->mtx[0][3] = target->ground_point.x;
-        entry->mtx[1][0] = side.y;
-        entry->mtx[1][1] = along.y;
-        entry->mtx[1][2] = normal.y;
-        entry->mtx[1][3] = target->ground_point.y;
-        entry->mtx[2][0] = side.z;
-        entry->mtx[2][1] = along.z;
-        entry->mtx[2][2] = normal.z;
-        entry->mtx[2][3] = target->ground_point.z;
+        shadow->mtx[0][0] = side.x;
+        shadow->mtx[0][1] = along.x;
+        shadow->mtx[0][2] = normal.x;
+        shadow->mtx[0][3] = target->ground_point.x;
+        shadow->mtx[1][0] = side.y;
+        shadow->mtx[1][1] = along.y;
+        shadow->mtx[1][2] = normal.y;
+        shadow->mtx[1][3] = target->ground_point.y;
+        shadow->mtx[2][0] = side.z;
+        shadow->mtx[2][1] = along.z;
+        shadow->mtx[2][2] = normal.z;
+        shadow->mtx[2][3] = target->ground_point.z;
     } else {
         shadowmap_negate_vec(&target->ground_normal, &down);
         mathutil_vec_cross_prod(axis, &down, &down_side);
@@ -313,18 +313,18 @@ void shadowmap_update(ShadowMap *entry) {
         mathutil_mtxA_mult_right(av_system_mathutil_data->scratchMtx);
         mathutil_mtxA_mult_right(target->mtx);
         mathutil_mtxA_set_translate(&target->ground_point);
-        mathutil_mtxA_to_mtx(entry->mtx);
+        mathutil_mtxA_to_mtx(shadow->mtx);
     }
     alpha = 0.05f * dist;
-    entry->flags |= SHADOW_PLACED;
+    shadow->flags |= SHADOW_PLACED;
     if (alpha < 0.0f) {
         alpha = 0.0f;
     } else if (alpha > 1.0f) {
         alpha = 1.0f;
     }
-    entry->alpha = alpha;
+    shadow->alpha = alpha;
     if (target->flags & BODY_START_HOLD) {
-        entry->alpha = 1.0f;
+        shadow->alpha = 1.0f;
     }
 }
 

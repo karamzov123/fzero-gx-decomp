@@ -2191,7 +2191,7 @@ void customize_load_garage_machines(void) {
     for (i = 0; i < 4; i++) {
         MachineRecord *m = &customize_garage[i];
         EmbProjection *dst = &customize_garage_projections[i];
-        Car *entry = &customize_garage_car_models[i];
+        Car *car = &customize_garage_car_models[i];
         CarPart *src = customize_garage_part_models[i];
         u8 machine = m->entrant.car;
         dst->flags = PROJECTION_NOT_DRAWN;
@@ -2199,8 +2199,8 @@ void customize_load_garage_machines(void) {
         if ((m->flags & MACHINE_IN_USE) == 0) continue;
         if ((m->flags & MACHINE_FROM_PARTS) != 0) {
             m->entrant.part_count = 3;
-            entry->flags = CAR_FLAG_CUSTOM;
-            entry->parts = src;
+            car->flags = CAR_FLAG_CUSTOM;
+            car->parts = src;
         } else {
             m->entrant.car = m->car;
             if (m->entrant.car == CAR_RAINP) m->entrant.part_count = 3;
@@ -2208,10 +2208,10 @@ void customize_load_garage_machines(void) {
             else m->entrant.part_count = 1;
         }
         if (m->entrant.emblem_count != 0 && m->entrant.emblem_count <= 4) {
-            if (entry->emblem_models == 0) entry->emblem_models = car_load_emblem_models(m, 2);
-            entry->lod = CARLOD_MHI;
+            if (car->emblem_models == 0) car->emblem_models = car_load_emblem_models(m, 2);
+            car->lod = CARLOD_MHI;
             dst->count = 4;
-            dst->car = entry;
+            dst->car = car;
             dst->render = emb_projection_draw_depth_part;
             dst->draw = emb_projection_draw_part_placed;
             dst->can_draw = emb_projection_can_draw_model;
@@ -2219,8 +2219,8 @@ void customize_load_garage_machines(void) {
             dst->flags = PROJECTION_ALWAYS;
             emb_projection_setup_machine(m, dst);
             if ((m->flags & MACHINE_FROM_PARTS) != 0) {
-                entry->flags &= ~CAR_FLAG_CUSTOM;
-                entry->parts = 0;
+                car->flags &= ~CAR_FLAG_CUSTOM;
+                car->parts = 0;
             } else m->entrant.car = machine;
         }
     }
@@ -2521,14 +2521,14 @@ void customize_free_garage_machines(void) {
         }
     }
     for (i = 0; i < 4; i++) {
-        Car *entry = &customize_garage_car_models[i];
-        if (entry->emblem_models != 0) {
+        Car *car = &customize_garage_car_models[i];
+        if (car->emblem_models != 0) {
             if (BIT_TEST_MSB(customize_garage[i].flags, 0)) {
-                entry->flags |= CAR_FLAG_CUSTOM;
-                car_free_emblem_models(entry);
-                entry->flags &= ~CAR_FLAG_CUSTOM;
-            } else car_free_emblem_models(entry);
-            entry->emblem_models = 0;
+                car->flags |= CAR_FLAG_CUSTOM;
+                car_free_emblem_models(car);
+                car->flags &= ~CAR_FLAG_CUSTOM;
+            } else car_free_emblem_models(car);
+            car->emblem_models = 0;
         }
     }
 }
@@ -3162,10 +3162,10 @@ s16 customize_update_shop_menu(void) {
         }
     }
     if (PAD_BIT(pad_buttons[port].pressed.buttons, PAD_A)) {
-        PartInfo *entry = &customize_shop_parts[customize_panel.index];
+        PartInfo *part = &customize_shop_parts[customize_panel.index];
 
-        id = entry->id;
-        cost = entry->cost;
+        id = part->id;
+        cost = part->cost;
         if (game_progress_is_part_owned(id) == 0 && game_progress.tickets >= cost) {
             game_progress.tickets -= cost;
             game_progress_set_part_owned(id);

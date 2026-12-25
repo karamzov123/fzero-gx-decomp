@@ -276,19 +276,19 @@ u32 av_disp_calc_tex_size(AvTextureList *list) {
     u32 i;
     u32 total = 0;
     u32 maxLod;
-    AvTextureFileEntry *entry;
+    AvTextureFileEntry *texture_entry;
 
     for (i = 0; i < list->count; i++) {
-        entry = &list->entries[i];
-        if ((entry->flags & AV_TEXTURE_EMPTY) == 0) {
-            maxLod = av_load_calc_max_lod(entry->width, entry->height);
+        texture_entry = &list->entries[i];
+        if ((texture_entry->flags & AV_TEXTURE_EMPTY) == 0) {
+            maxLod = av_load_calc_max_lod(texture_entry->width, texture_entry->height);
             if (maxLod == -1) {
                 maxLod = 0;
             }
-            if (entry->maxLod != -1 && entry->maxLod < maxLod) {
-                maxLod = entry->maxLod;
+            if (texture_entry->maxLod != -1 && texture_entry->maxLod < maxLod) {
+                maxLod = texture_entry->maxLod;
             }
-            total += GXGetTexBufferSize(entry->width, entry->height, entry->flags & AV_TEXTURE_FORMAT, maxLod != 0, maxLod);
+            total += GXGetTexBufferSize(texture_entry->width, texture_entry->height, texture_entry->flags & AV_TEXTURE_FORMAT, maxLod != 0, maxLod);
         }
     }
     return total;
@@ -995,14 +995,14 @@ void av_disp_init_model_archive(AvModelArchive *archive, AvModelFile *file, AvTe
     archive->flags = 0;
     archive->textureObjects = 0;
     for (i = 0; i < archive->count; i++) {
-        AvModelEntry *entry = &archive->entries[i];
-        if (entry->model == (void *)-1) {
-            entry->model = 0;
-            entry->name = av_disp_str_invalid_model;
+        AvModelEntry *model_entry = &archive->entries[i];
+        if (model_entry->model == (void *)-1) {
+            model_entry->model = 0;
+            model_entry->name = av_disp_str_invalid_model;
         } else {
-            model = (AvModel *)((u8 *)archive->models + (uintptr_t)entry->model);
-            entry->model = model;
-            entry->name = archive->names + (uintptr_t)entry->name;
+            model = (AvModel *)((u8 *)archive->models + (uintptr_t)model_entry->model);
+            model_entry->model = model;
+            model_entry->name = archive->names + (uintptr_t)model_entry->name;
             total += model->textureCount;
         }
     }
@@ -1013,13 +1013,13 @@ void av_disp_init_model_archive(AvModelArchive *archive, AvModelFile *file, AvTe
     }
     objects = archive->textureObjects;
     for (i = 0; i < archive->count; i++) {
-        AvModelEntry *entry = &archive->entries[i];
-        if (entry->model == 0) {
+        AvModelEntry *model_entry = &archive->entries[i];
+        if (model_entry->model == 0) {
             continue;
         }
-        av_disp_init_model(entry->model, textures, objects, entry->name);
+        av_disp_init_model(model_entry->model, textures, objects, model_entry->name);
         if (total) {
-            objects += entry->model->textureCount * sizeof(GXTexObj);
+            objects += model_entry->model->textureCount * sizeof(GXTexObj);
         }
     }
 }

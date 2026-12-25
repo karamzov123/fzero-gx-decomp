@@ -109,26 +109,26 @@ void objput_init(void) {
     objput_tex_mtx_state.texMtxMask = 0;
 }
 
-void objput_draw_model(AvModel *obj) {
+void objput_draw_model(AvModel *model) {
     ObjPutNode *node;
     OrdTblNode *entry;
     s32 ok;
     s32 i;
 
     if (1.0f == objput_state.alpha) {
-        if (obj->translucentCount == 0) {
-            objput_draw_model_immediate(obj);
+        if (model->translucentCount == 0) {
+            objput_draw_model_immediate(model);
             return;
         }
-        if (obj->opaqueCount != 0) {
+        if (model->opaqueCount != 0) {
             objput_apply_immediate_state(&objput_state);
-            av_disp_draw_model_opaque(obj);
+            av_disp_draw_model_opaque(model);
         }
-        entry = ord_tbl_get_entry_for_pos(&obj->center);
+        entry = ord_tbl_get_entry_for_pos(&model->center);
         node = ord_tbl_alloc_node(sizeof(ObjPutNode));
         if (node != NULL) {
             node->node.drawFunc = (OrdTblDrawFunc)objput_draw_translucent_node;
-            node->obj = obj;
+            node->obj = model;
             ok = 1;
             mathutil_mtxA_to_mtx(node->mtx);
             node->lightSet = light_get_cur_set();
@@ -151,30 +151,30 @@ void objput_draw_model(AvModel *obj) {
         }
         objput_reset_draw_params();
     } else {
-        objput_queue_model(obj);
+        objput_queue_model(model);
     }
 }
 
-void objput_draw_model_at_entry(AvModel *obj, s32 index) {
+void objput_draw_model_at_entry(AvModel *model, s32 index) {
     ObjPutNode *node;
     OrdTblNode *entry;
     s32 ok;
     s32 i;
 
     if (1.0f == objput_state.alpha) {
-        if (obj->translucentCount == 0) {
-            objput_draw_model_immediate(obj);
+        if (model->translucentCount == 0) {
+            objput_draw_model_immediate(model);
             return;
         }
-        if (obj->opaqueCount != 0) {
+        if (model->opaqueCount != 0) {
             objput_apply_immediate_state(&objput_state);
-            av_disp_draw_model_opaque(obj);
+            av_disp_draw_model_opaque(model);
         }
         entry = ord_tbl_get_entry(index);
         node = ord_tbl_alloc_node(sizeof(ObjPutNode));
         if (node != NULL) {
             node->node.drawFunc = (OrdTblDrawFunc)objput_draw_translucent_node;
-            node->obj = obj;
+            node->obj = model;
             ok = 1;
             mathutil_mtxA_to_mtx(node->mtx);
             node->lightSet = light_get_cur_set();
@@ -197,63 +197,63 @@ void objput_draw_model_at_entry(AvModel *obj, s32 index) {
         }
         objput_reset_draw_params();
     } else {
-        objput_queue_model_at_entry(obj, index);
+        objput_queue_model_at_entry(model, index);
     }
 }
 
-void objput_draw_model_culled(AvModel *obj) {
-    if (test_scaled_sphere_in_frustum(&obj->center, obj->radius, objput_cull_radius_scale)) {
-        objput_draw_model(obj);
+void objput_draw_model_culled(AvModel *model) {
+    if (test_scaled_sphere_in_frustum(&model->center, model->radius, objput_cull_radius_scale)) {
+        objput_draw_model(model);
         return;
     }
     objput_reset_draw_params();
 }
 
-void objput_draw_model_culled_mtxA(AvModel *obj) {
-    if (test_scaled_sphere_in_frustum(&obj->center, obj->radius, objput_cull_radius_scale)) {
+void objput_draw_model_culled_mtxA(AvModel *model) {
+    if (test_scaled_sphere_in_frustum(&model->center, model->radius, objput_cull_radius_scale)) {
         gxutil_load_pos_nrm_mtxA();
-        objput_draw_model(obj);
+        objput_draw_model(model);
         return;
     }
     objput_reset_draw_params();
 }
 
-void objput_draw_model_unsplit(AvModel *obj) {
-    if (obj->translucentCount != 0 || 1.0f != objput_state.alpha) {
-        objput_queue_model(obj);
+void objput_draw_model_unsplit(AvModel *model) {
+    if (model->translucentCount != 0 || 1.0f != objput_state.alpha) {
+        objput_queue_model(model);
     } else {
-        objput_draw_model_immediate(obj);
+        objput_draw_model_immediate(model);
     }
 }
 
-void objput_draw_model_geometry(AvModel *obj) {
+void objput_draw_model_geometry(AvModel *model) {
     objput_apply_immediate_state(&objput_state);
-    av_disp_draw_model_geometry(obj);
+    av_disp_draw_model_geometry(model);
     objput_reset_draw_params();
 }
 
 /* Draws the object at once. */
-void objput_draw_model_immediate(AvModel *obj) {
+void objput_draw_model_immediate(AvModel *model) {
     objput_apply_immediate_state(&objput_state);
-    av_disp_draw_model(obj);
+    av_disp_draw_model(model);
     objput_reset_draw_params();
 }
 
-void objput_draw_model_immediate_culled(AvModel *obj) {
-    if (test_scaled_sphere_in_frustum(&obj->center, obj->radius, objput_cull_radius_scale)) {
+void objput_draw_model_immediate_culled(AvModel *model) {
+    if (test_scaled_sphere_in_frustum(&model->center, model->radius, objput_cull_radius_scale)) {
         objput_apply_immediate_state(&objput_state);
-        av_disp_draw_model(obj);
+        av_disp_draw_model(model);
         objput_reset_draw_params();
         return;
     }
     objput_reset_draw_params();
 }
 
-void objput_draw_model_immediate_culled_mtxA(AvModel *obj) {
-    if (test_scaled_sphere_in_frustum(&obj->center, obj->radius, objput_cull_radius_scale)) {
+void objput_draw_model_immediate_culled_mtxA(AvModel *model) {
+    if (test_scaled_sphere_in_frustum(&model->center, model->radius, objput_cull_radius_scale)) {
         gxutil_load_pos_nrm_mtxA();
         objput_apply_immediate_state(&objput_state);
-        av_disp_draw_model(obj);
+        av_disp_draw_model(model);
         objput_reset_draw_params();
         return;
     }
@@ -261,18 +261,18 @@ void objput_draw_model_immediate_culled_mtxA(AvModel *obj) {
 }
 
 /* Queues the object in the depth ordering table at its view depth. */
-void objput_queue_model(AvModel *obj) {
+void objput_queue_model(AvModel *model) {
     ObjPutNode *node;
     OrdTblNode *entry;
     s32 ok;
     s32 i;
 
-    entry = ord_tbl_get_entry_for_pos(&obj->center);
+    entry = ord_tbl_get_entry_for_pos(&model->center);
     node = ord_tbl_alloc_node(sizeof(ObjPutNode));
     if (node != NULL) {
         ok = 1;
         node->node.drawFunc = (OrdTblDrawFunc)objput_draw_model_node;
-        node->obj = obj;
+        node->obj = model;
         mathutil_mtxA_to_mtx(node->mtx);
         node->lightSet = light_get_cur_set();
         node->state = objput_state;
@@ -296,7 +296,7 @@ void objput_queue_model(AvModel *obj) {
 }
 
 /* Queues the object in the given entry of the depth ordering table. */
-void objput_queue_model_at_entry(AvModel *obj, s32 index) {
+void objput_queue_model_at_entry(AvModel *model, s32 index) {
     ObjPutNode *node;
     OrdTblNode *entry;
     s32 ok;
@@ -306,7 +306,7 @@ void objput_queue_model_at_entry(AvModel *obj, s32 index) {
     node = ord_tbl_alloc_node(sizeof(ObjPutNode));
     if (node != NULL) {
         node->node.drawFunc = (OrdTblDrawFunc)objput_draw_model_node;
-        node->obj = obj;
+        node->obj = model;
         ok = 1;
         mathutil_mtxA_to_mtx(node->mtx);
         node->lightSet = light_get_cur_set();
@@ -331,19 +331,19 @@ void objput_queue_model_at_entry(AvModel *obj, s32 index) {
 }
 
 /* Queues a callback draw, or calls it at once when the object needs no sorting. */
-void objput_draw_model_with_func(ObjPutCallback callback, AvModel *obj, void *callback_arg0, void *callback_arg1) {
+void objput_draw_model_with_func(ObjPutCallback callback, AvModel *model, void *callback_arg0, void *callback_arg1) {
     ObjPutCallbackNode *node;
     OrdTblNode *entry;
     s32 ok;
     s32 i;
 
-    if (obj->translucentCount != 0 || 1.0f != objput_state.alpha) {
-        entry = ord_tbl_get_entry_for_pos(&obj->center);
+    if (model->translucentCount != 0 || 1.0f != objput_state.alpha) {
+        entry = ord_tbl_get_entry_for_pos(&model->center);
         node = ord_tbl_alloc_node(sizeof(ObjPutCallbackNode));
         if (node != NULL) {
             ok = 1;
             node->draw.node.drawFunc = (OrdTblDrawFunc)objput_draw_func_node;
-            node->draw.obj = obj;
+            node->draw.obj = model;
             mathutil_mtxA_to_mtx(node->draw.mtx);
             node->draw.lightSet = light_get_cur_set();
             node->draw.state = objput_state;
@@ -369,7 +369,7 @@ void objput_draw_model_with_func(ObjPutCallback callback, AvModel *obj, void *ca
         objput_reset_draw_params();
     } else {
         objput_apply_immediate_state(&objput_state);
-        callback(obj, callback_arg0, callback_arg1);
+        callback(model, callback_arg0, callback_arg1);
         objput_reset_draw_params();
     }
 }

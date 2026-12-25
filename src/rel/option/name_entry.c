@@ -1045,20 +1045,20 @@ void option_name_entry_disp_main_task(void *context) {
 
 /* Creates the letter object for one character of the name. */
 static inline void name_entry_add_letter(u8 index, u8 *ch, GXColor *color) {
-    struct NameEntryLetter *e;
+    struct NameEntryLetter *letter;
 
-    e = alloc_from_heap(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
-    e->target_x = index * 0x38 + 0x7E;
-    e->target_y = 0x17A;
-    e->state = LETTER_LANDS;
-    e->timer = 0;
-    e->x = e->target_x;
-    e->y = e->target_y;
-    e->letter[0] = ch[0];
-    e->letter[1] = ch[1];
-    e->color = *color;
-    e->index = index;
-    event_set("name_entry_fixed_letter", (TaskCallback)option_name_entry_fixed_letter_task, e, 0xB);
+    letter = alloc_from_heap(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
+    letter->target_x = index * 0x38 + 0x7E;
+    letter->target_y = 0x17A;
+    letter->state = LETTER_LANDS;
+    letter->timer = 0;
+    letter->x = letter->target_x;
+    letter->y = letter->target_y;
+    letter->letter[0] = ch[0];
+    letter->letter[1] = ch[1];
+    letter->color = *color;
+    letter->index = index;
+    event_set("name_entry_fixed_letter", (TaskCallback)option_name_entry_fixed_letter_task, letter, 0xB);
 }
 
 /* Gives an empty name the default name and creates its letter objects. */

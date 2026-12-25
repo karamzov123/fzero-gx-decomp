@@ -162,7 +162,7 @@ void effect_car_update(EffectObject *effect) {
     u32 flags;
     Car *state;
     s16 id;
-    CarBody *data;
+    CarBody *body;
     s16 lod;
     s32 is_wrecked;
     f32 distance;
@@ -181,7 +181,7 @@ void effect_car_update(EffectObject *effect) {
     Vec3 backward;
 
     id = effect->car_index;
-    data = effect->user_data;
+    body = effect->user_data;
     is_wrecked = 0;
     state = car_get_data(id);
     lod = state->lod;
@@ -202,26 +202,26 @@ void effect_car_update(EffectObject *effect) {
     car->pos = car_pos;
     car->vel = velocity;
     effect->drag = distance;
-    a = data->energy;
+    a = body->energy;
     if (a < 25.0f) {
         divisor = 30;
         if (a < 15.0f) divisor = 15;
-        sound_play_car_low_energy_se(data->index, game_frame_count % divisor);
+        sound_play_car_low_energy_se(body->index, game_frame_count % divisor);
     }
-    if (data->restart_timer) {
+    if (body->restart_timer) {
 #if VERSION == VERSION_JPN
         sound_play_se_at_pos(SE_EXPLOSION_SMALL, &effect->pos);
 #else
         if (!(game_total_frame_count & 0xf)) sound_se_play(SE_EXPLOSION_SMALL);
 #endif
-        effect_car_spawn_ufo_effects(effect, &ground_normal, data->restart_timer);
-        if (data->restart_timer < 180) return;
+        effect_car_spawn_ufo_effects(effect, &ground_normal, body->restart_timer);
+        if (body->restart_timer < 180) return;
     }
-    if (!camera_is_sphere_visible(&car_pos, 8.0f) && data->camera_slot == -1) return;
+    if (!camera_is_sphere_visible(&car_pos, 8.0f) && body->camera_slot == -1) return;
     if (flags & BODY_ENERGY_OUT) is_wrecked = 1;
     if (is_wrecked) {
         if (flags & BODY_CRASHED) effect_car_spawn_explosion(effect, &ground_normal);
-        if (data->flags2 & BODY2_EXPLODES) effect_car_spawn_explosion(effect, &ground_normal);
+        if (body->flags2 & BODY2_EXPLODES) effect_car_spawn_explosion(effect, &ground_normal);
         if (mode_current == MD_STORY) effect_car_spawn_story_explosion(effect, &ground_normal);
         if (effect->rot_vel.y) effect->rot_vel.y--;
         effect_car_update_wreck(effect, &ground_normal);
@@ -231,18 +231,18 @@ void effect_car_update(EffectObject *effect) {
     state->flags &= ~CAR_FLAG_GONE;
     effect->rot_vel.y = 0;
     effect->per_type_state = 0;
-    if (lod >= 5 && data->camera_slot == -1) return;
-    if (data->energy < 25.0f && !is_wrecked) effect_car_spawn_smoke(effect, &ground_normal, data->energy);
+    if (lod >= 5 && body->camera_slot == -1) return;
+    if (body->energy < 25.0f && !is_wrecked) effect_car_spawn_smoke(effect, &ground_normal, body->energy);
     if ((car_get_surface_flags(id) / SURFACE_PIT) & 1) {
         if ((effect->flags / EFFECT_CAR_ENTERED_PIT) & 1) {
-            effect_car_spawn_repair(effect, data->energy);
-            effect_car_spawn_thunder03(effect, &ground_normal, data->energy);
+            effect_car_spawn_repair(effect, body->energy);
+            effect_car_spawn_thunder03(effect, &ground_normal, body->energy);
             effect->flags &= ~EFFECT_CAR_ENTERED_PIT;
         }
     } else {
         effect->flags |= EFFECT_CAR_ENTERED_PIT;
     }
-    if (lod >= 3 && !(flags & BODY_BOOSTING) && data->camera_slot == -1) return;
+    if (lod >= 3 && !(flags & BODY_BOOSTING) && body->camera_slot == -1) return;
     mask = flags & BODY_BOOSTING;
     if (mask && !is_wrecked) effect_car_spawn_belt(effect);
     if (!(flags & BODY_AIRBORNE)) {
@@ -269,7 +269,7 @@ void effect_car_update(EffectObject *effect) {
         }
     }
     if ((car_get_surface_flags(id) / SURFACE_DIRT) & 1) effect_car_spawn_dirt(effect);
-    if (lod >= 2 && (effect_rand15() % 2) && data->camera_slot == -1) return;
+    if (lod >= 2 && (effect_rand15() % 2) && body->camera_slot == -1) return;
     if ((flags & BODY_ON_BOOST_PLATE) && !is_wrecked) {
         effect->per_type_int = 150.0f * (0.125f + (0.125f * EFFECT_RAND01()));
         sound_play_car_boost_se(id, 1);
@@ -2261,19 +2261,19 @@ void effect_car_update_wreck(EffectObject *car, void *ground_normal) {
 }
 void effect_car_spawn_story_explosion(EffectObject *car, Vec3 *ground_normal) {
     EffectObject *self = car;
-    CarBody *data = self->user_data;
+    CarBody *body = self->user_data;
 
     if (
 #if VERSION == VERSION_JPN
         (s32)(u8)story_progress.chapter == 6 &&
 #endif
-        (data->flags2 & BODY2_WRECKED) != 0 && self->per_type_state == 0) {
+        (body->flags2 & BODY2_WRECKED) != 0 && self->per_type_state == 0) {
         effect_car_spawn_explosion(car, ground_normal);
     }
 }
 
 void effect_car_spawn_explosion(EffectObject *self, Vec3 *ground_normal) {
-    CarBody *data = self->user_data;
+    CarBody *body = self->user_data;
     Vec3 shake;
     f32 scale;
     f32 min;
@@ -2281,19 +2281,19 @@ void effect_car_spawn_explosion(EffectObject *self, Vec3 *ground_normal) {
     f32 a;
     f32 b;
 
-    if (data->flags & BODY_CAN_RESTART) {
+    if (body->flags & BODY_CAN_RESTART) {
         return;
     }
     self->rot_vel.y = 15;
     self->per_type_state = 1;
-    if (data->camera_slot >= 0) {
+    if (body->camera_slot >= 0) {
         Vec3 dir = {0.0f, 0.0f, 0.0f};
         dir.x = RAND01();
         dir.y = RAND01();
         dir.z = RAND01();
         shake = dir;
         mathutil_vec_set_len(3.0f, &shake, &shake);
-        game_camera_set_shake(data->camera_slot, data->index,
+        game_camera_set_shake(body->camera_slot, body->index,
                               72.0f * (1.0f + RAND01()), (const f32 *)(const Vec3 *)(&shake));
         sound_se_play(SE_EXPLOSION);
     } else {
@@ -2301,14 +2301,14 @@ void effect_car_spawn_explosion(EffectObject *self, Vec3 *ground_normal) {
     }
     effect_car_spawn_bomb_fire(self, ground_normal, 0x37, 5.7f);
     effect_car_spawn_break_ptcl(self, ground_normal, 0x14, 1);
-    if (data->camera_slot != -1) {
+    if (body->camera_slot != -1) {
         min = effect_car_nearest_view_dist(&self->pos);
         t = 50.0f * (min / 800.0f);
         scale = clampf(t, 1.0f, 50.0f);
     } else {
         scale = 1.0f;
     }
-    if (data->flags & BODY_CRASHED) {
+    if (body->flags & BODY_CRASHED) {
         effect_car_spawn_bomb_fire(self, ground_normal, 0x37, 2.7f);
         effect_car_spawn_break_smoke(self, ground_normal, 0, 10.0f, 50.0f);
         effect_car_spawn_bomb_missiles(self, ground_normal);
@@ -2325,27 +2325,27 @@ void effect_car_spawn_explosion(EffectObject *self, Vec3 *ground_normal) {
 }
 
 void effect_car_spawn_spark_burst(EffectObject *source, Vec3 *dir, f32 strength, f32 spread) {
-    EffectObject s;
+    EffectObject effect;
     s32 i;
     f32 scale;
     f64 m;
 
-    memset(&s, 0, sizeof(s));
-    s.car_index = source->car_index;
-    s.view_count_mask = DRAWN_IN_ANY_VIEWS;
-    s.color.x = 136.0f;
-    s.color.y = 136.0f;
-    s.color.z = 0.0f;
-    s.vel = source->vel;
-    mathutil_mtx_copy(source->mtx, s.mtx);
+    memset(&effect, 0, sizeof(effect));
+    effect.car_index = source->car_index;
+    effect.view_count_mask = DRAWN_IN_ANY_VIEWS;
+    effect.color.x = 136.0f;
+    effect.color.y = 136.0f;
+    effect.color.z = 0.0f;
+    effect.vel = source->vel;
+    mathutil_mtx_copy(source->mtx, effect.mtx);
     for (i = 0; i < 2; i++) {
-        s.pos.x = source->pos.x + (EFFECT_RAND01() - 0.5);
-        s.pos.y = source->pos.y + (EFFECT_RAND01() - 0.5);
-        s.pos.z = source->pos.z + (EFFECT_RAND01() - 0.5);
+        effect.pos.x = source->pos.x + (EFFECT_RAND01() - 0.5);
+        effect.pos.y = source->pos.y + (EFFECT_RAND01() - 0.5);
+        effect.pos.z = source->pos.z + (EFFECT_RAND01() - 0.5);
         m = 0.5 * EFFECT_RAND01();
         scale = strength * (0.1f * (m + 0.5));
         m = 0.5 * EFFECT_RAND01();
-        effect_car_spawn_sparks(&s, dir, scale, spread * (1.4f * (m + 0.5)));
+        effect_car_spawn_sparks(&effect, dir, scale, spread * (1.4f * (m + 0.5)));
     }
 }
 

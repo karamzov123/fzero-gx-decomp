@@ -93383,7 +93383,7 @@ void interview_update_tv_logo(void) {
 }
 
 void tv_logo_disp(void *context) {
-    AvModel *object;
+    AvModel *model;
     s16 i;
     BgWinGxWork *base;
 
@@ -93398,8 +93398,8 @@ void tv_logo_disp(void *context) {
 
     i = 0;
     while (i < 5) {
-        object = base->models[i];
-        if (object != 0) {
+        model = base->models[i];
+        if (model != 0) {
             mathutil_mtxA_from_identity();
             mathutil_mtxA_translate(&interview_tv_logo.pos);
             mathutil_mtxA_scale_uniform(interview_tv_logo.scale);
@@ -93425,7 +93425,7 @@ void tv_logo_disp(void *context) {
 
             gxutil_load_pos_nrm_mtxA();
             objput_set_alpha(interview_tv_logo.alpha);
-            objput_draw_model_immediate(object);
+            objput_draw_model_immediate(model);
         }
         i++;
     }
@@ -93436,7 +93436,7 @@ void tv_logo_disp(void *context) {
 
 void interview_load_rob(s16 chara_id, s16 slot, s16 entry_index) {
     u32 mask;
-    Rob *obj;
+    Rob *rob;
     u32 color;
 
     switch ((31 - PPC_CNTLZW(interview_result->entries[entry_index].color)) & 3) {
@@ -93458,19 +93458,19 @@ void interview_load_rob(s16 chara_id, s16 slot, s16 entry_index) {
     }
 
     interview_robs[slot] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Rob), "interview.c", IV_LINE(0x927, 0x8f0));
-    obj = interview_robs[slot];
-    rob_load(obj, chara_id, ROB_LOD_MASK(0), mask);
+    rob = interview_robs[slot];
+    rob_load(rob, chara_id, ROB_LOD_MASK(0), mask);
 
     if (entry_index == 0) {
-        rob_set_motion_by_name(obj, &obj->slots[ROB_BODY], interview_place_motion_names[entry_index]);
+        rob_set_motion_by_name(rob, &rob->slots[ROB_BODY], interview_place_motion_names[entry_index]);
     } else {
         switch (interview_pilot_mike_types[interview_robs[0]->character]) {
         case 3:
         case 4:
-            rob_set_motion_by_name(obj, &obj->slots[ROB_BODY], "INT_WAIT_KOW");
+            rob_set_motion_by_name(rob, &rob->slots[ROB_BODY], "INT_WAIT_KOW");
             break;
         default:
-            rob_set_motion_by_name(obj, &obj->slots[ROB_BODY], interview_str_motion_int_wait);
+            rob_set_motion_by_name(rob, &rob->slots[ROB_BODY], interview_str_motion_int_wait);
             break;
         }
     }
@@ -93497,13 +93497,13 @@ void interview_load_rob(s16 chara_id, s16 slot, s16 entry_index) {
         break;
     }
 
-    if (obj->color != color) {
-        rob_set_color(obj, color);
-        obj->color = color;
+    if (rob->color != color) {
+        rob_set_color(rob, color);
+        rob->color = color;
     }
 
     event_set_manager(interview_scene_disp_event_manager);
-    event_set("RobDispClip", RobDispClip, obj, 10);
+    event_set("RobDispClip", RobDispClip, rob, 10);
 }
 
 /* F-Zero AX (disc GFZJ8P Rev C, fzD.interview.rel, address 90003a94) clears the slots with the same 16-bit counter
@@ -93637,7 +93637,7 @@ void sp_winners_set(void *context) {
 }
 
 void interview_load_sp_winner(void) {
-    Rob *obj;
+    Rob *rob;
     InterviewScatterPlace *entry;
     u32 mask;
     u32 color;
@@ -93650,7 +93650,7 @@ void interview_load_sp_winner(void) {
     if (!(interview_flags & INTERVIEW_SPECIAL_WINNER)) {
         return;
     }
-    obj = (interview_sp_winner = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Rob), "interview.c", IV_LINE(2592, 2537)));
+    rob = (interview_sp_winner = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Rob), "interview.c", IV_LINE(2592, 2537)));
     switch ((31 - PPC_CNTLZW(interview_result->entries[0].color)) & 3) {
     case 0:
         mask = ROB_COLOR_MASK(0);
@@ -93675,24 +93675,24 @@ void interview_load_sp_winner(void) {
     }
     switch (interview_robs[0]->character) {
     case CHARA_DAIGOROH:
-        rob_load(obj, CHARA_GOROH, ROB_LOD_MASK(1), mask);
-        obj->lod = 1;
-        rob_set_motion_by_name(obj, &obj->slots[ROB_BODY], interview_str_motion_int_wait);
+        rob_load(rob, CHARA_GOROH, ROB_LOD_MASK(1), mask);
+        rob->lod = 1;
+        rob_set_motion_by_name(rob, &rob->slots[ROB_BODY], interview_str_motion_int_wait);
         event_set_manager(interview_scene_calc_event_manager);
-        event_set("RobExec", RobExec, obj, 10);
-        event_set("sp_winners_set", sp_winners_set, obj, 11);
+        event_set("RobExec", RobExec, rob, 10);
+        event_set("sp_winners_set", sp_winners_set, rob, 11);
         break;
     case CHARA_EAD:
-        rob_load_without_arc(obj, CHARA_EAD, ROB_LOD_MASK(3), mask);
-        obj->lod = 3;
-        rob_set_motion_by_name(obj, &obj->slots[ROB_BODY], "WIN_WAIT");
+        rob_load_without_arc(rob, CHARA_EAD, ROB_LOD_MASK(3), mask);
+        rob->lod = 3;
+        rob_set_motion_by_name(rob, &rob->slots[ROB_BODY], "WIN_WAIT");
         event_set_manager(interview_scene_calc_event_manager);
-        event_set("RobExec", RobExec, obj, 10);
+        event_set("RobExec", RobExec, rob, 10);
         break;
     }
-    if (obj->color != color) {
-        rob_set_color(obj, color);
-        obj->color = color;
+    if (rob->color != color) {
+        rob_set_color(rob, color);
+        rob->color = color;
     }
     /* the seed is kept in a local and stored back once, as retail does. Retail rewrites v.z on every pass;
      * GC/1.3.2 moves that store out of the loop, GC/2.5 keeps it */
@@ -93713,22 +93713,22 @@ void interview_load_sp_winner(void) {
 }
 
 void interview_update_extra_models(void) {
-    InterviewWork *data = &interview_script_work;
+    InterviewWork *work = &interview_script_work;
 
     if (interview_robs[0]->character != CHARA_OCTMAN)
         return;
-    if (data->question == 8)
+    if (work->question == 8)
         return;
 }
 
 void interview_draw_extra_models(void) {
     Vec3 translation;
     s32 chara_id = interview_robs[0]->character;
-    InterviewWork *data = &interview_script_work;
-    Rob *obj;
+    InterviewWork *work = &interview_script_work;
+    Rob *rob;
 
-    if (!((chara_id == CHARA_EAD && data->question == 15) || (chara_id == CHARA_OCTMAN && data->question == 8) ||
-          (chara_id == CHARA_DAIGOROH && data->question == 7))) {
+    if (!((chara_id == CHARA_EAD && work->question == 15) || (chara_id == CHARA_OCTMAN && work->question == 8) ||
+          (chara_id == CHARA_DAIGOROH && work->question == 7))) {
         return;
     }
     if (chara_id == CHARA_OCTMAN) {
@@ -93748,25 +93748,25 @@ void interview_draw_extra_models(void) {
             }
         }
     } else if (interview_flags & INTERVIEW_SPECIAL_WINNER) {
-        obj = interview_sp_winner;
+        rob = interview_sp_winner;
         if (chara_id == CHARA_EAD) {
             s16 i;
-            obj->rot_y = -0x8000;
+            rob->rot_y = -0x8000;
             for (i = 0; i < 144; i++) {
                 s32 row = (s16)(i / 18);
                 Vec3 pos = {0.0f, -1.8f, 0.0f};
                 pos.x = 7.2000003f - (0.8f * (i - row * 18));
                 pos.z = -21.0f - (0.8f * row);
-                obj->pos = pos;
-                RobDispClip(obj);
+                rob->pos = pos;
+                RobDispClip(rob);
             }
             {
                 Vec3 end = {0.0f, -0.32f, -24.0f};
-                obj->pos = end;
+                rob->pos = end;
             }
-            RobDispClip(obj);
-        } else if (data->frame > 250) {
-            RobDispClip(obj);
+            RobDispClip(rob);
+        } else if (work->frame > 250) {
+            RobDispClip(rob);
         }
     }
 }
@@ -93817,7 +93817,7 @@ static inline s32 interview_get_color_index(u8 flags) {
 }
 
 void interview_load_car(void) {
-    CarLoadEntry entry;
+    CarLoadEntry load_entry;
     char path[32];
     char name[32];
     RaceResultEntry *winner;
@@ -93826,33 +93826,33 @@ void interview_load_car(void) {
     /* retail stores a halfword at 0x304 (sth), though symbols.txt types interview_sp_winner as 4-byte data */
     interview_cleared_s16 = 0;
     winner = interview_result->entries;
-    mem_util_set(&entry, 0, sizeof(entry));
-    car_init_load_entry(winner->car, &entry);
-    entry.index = 0;
-    entry.car = winner->car;
-    entry.lod_mask = 1 << CARLOD_HI;
-    entry.color_mask = 1;
-    if (entry.car >= CAR_GARAGE) {
+    mem_util_set(&load_entry, 0, sizeof(load_entry));
+    car_init_load_entry(winner->car, &load_entry);
+    load_entry.index = 0;
+    load_entry.car = winner->car;
+    load_entry.lod_mask = 1 << CARLOD_HI;
+    load_entry.color_mask = 1;
+    if (load_entry.car >= CAR_GARAGE) {
         machine = winner->machine;
         if (machine != NULL && (machine->flags & MACHINE_IN_USE)) {
-            mem_util_set(&entry.parts, 0, sizeof(entry.parts));
+            mem_util_set(&load_entry.parts, 0, sizeof(load_entry.parts));
             if (machine->flags & MACHINE_FROM_PARTS) {
-                entry.flags |= CAR_FLAG_CUSTOM;
-                entry.parts.indices[0] = machine->parts[0].id;
-                entry.parts.indices[1] = machine->parts[1].id;
-                entry.parts.indices[2] = machine->parts[2].id;
+                load_entry.flags |= CAR_FLAG_CUSTOM;
+                load_entry.parts.indices[0] = machine->parts[0].id;
+                load_entry.parts.indices[1] = machine->parts[1].id;
+                load_entry.parts.indices[2] = machine->parts[2].id;
             } else {
-                entry.car = machine->car;
+                load_entry.car = machine->car;
             }
-            entry.parts.lod_mask = entry.lod_mask;
+            load_entry.parts.lod_mask = load_entry.lod_mask;
         }
     }
     mem_util_set(&interview_car, 0, sizeof(interview_car));
     mem_util_set(&interview_car_parts, 0, sizeof(interview_car_parts));
-    if (entry.flags & CAR_FLAG_CUSTOM) {
+    if (load_entry.flags & CAR_FLAG_CUSTOM) {
         interview_car_parts = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(MachineParts), "interview.c", IV_LINE(2936, 2881));
         av_file_change_dir("vehicle_parts/");
-        parts_load_car(&entry.parts, interview_car_parts);
+        parts_load_car(&load_entry.parts, interview_car_parts);
         av_file_change_dir("..");
         interview_car = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Car), "interview.c", IV_LINE(2942, 2887));
         interview_car->lod = CARLOD_HI;
@@ -93863,7 +93863,7 @@ void interview_load_car(void) {
         interview_car = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Car), "interview.c", IV_LINE(2951, 2896));
         interview_car->lod = CARLOD_HI;
         DCFlushRange(interview_car, 0x460);
-        car_get_file_name(entry.car, name, 0);
+        car_get_file_name(load_entry.car, name, 0);
         if (interview_car->lod == CARLOD_MHI) {
             sprintf(path, "vehicle/%s_e.arc.lz", name);
         } else {
@@ -93878,7 +93878,7 @@ void interview_load_car(void) {
         archive_set_enabled(1);
         ArchiveSetCurrent(interview_car->archive_id);
         archive_change_dir("vehicle/");
-        car_load_data(&entry, interview_car, 1);
+        car_load_data(&load_entry, interview_car, 1);
         archive_change_dir("..");
         archive_set_enabled(0);
         if (interview_car->archive_id != -1) {
@@ -93992,19 +93992,19 @@ void interview_free_car(void) {
 /* Steps slot->motion by dir, wrapping at count (the entries of the slot's table), and passes a change on to rob_set_motion.
  * REVIEW NOTE: the order of the parameters is not known; interview_update_debug compiles the same for every order. The count is an
  * argument because retail reads it before it works out the address of an object's own slot. */
-static inline void interview_step_motion(Rob *obj, RobSlot *slot, s32 dir, u16 count) {
+static inline void interview_step_motion(Rob *rob, RobSlot *slot, s32 dir, u16 count) {
     s32 next = slot->motion + dir;
 
     next = (next + count) % count;
     if (slot->motion != next) {
-        rob_set_motion(obj, slot, next);
+        rob_set_motion(rob, slot, next);
     }
 }
 
 void interview_update_debug(void) {
     char buf[0x80];
     CameraState *cam;
-    Rob *obj;
+    Rob *rob;
     RobSlot *slot;
     char *name;
     s16 kind;
@@ -94023,9 +94023,9 @@ void interview_update_debug(void) {
     }
     interview_debug_cursor = (interview_debug_cursor + step + 12) % 12;
     interview_cleared_on_debug_step = 0;
-    obj = interview_robs[0];
-    name = rob_chara_file_names[sels_get_car_chara_id(obj->character)];
-    kind = sels_get_chara_car(obj->character);
+    rob = interview_robs[0];
+    name = rob_chara_file_names[sels_get_car_chara_id(rob->character)];
+    kind = sels_get_chara_car(rob->character);
     if (!((pad_any_buttons.held.buttons >> PAD_Y) & 1)) {
         if (pad_any_buttons.repeat.buttons & (1 << PAD_LEFT)) {
             dir = -1;
@@ -94058,25 +94058,25 @@ void interview_update_debug(void) {
             interview_debug_answer_index = (interview_debug_answer_index + dir + 16) % 16;
             break;
         case 4:
-            slot = &obj->slots[ROB_BODY];
+            slot = &rob->slots[ROB_BODY];
             switch (sels_get_partner_num(kind)) {
             case 2:
-                interview_step_motion(obj, slot, dir, slot->motions->names.count);
-                obj = interview_robs[2];
-                slot = &obj->slots[ROB_BODY];
-                interview_step_motion(obj, slot, dir, obj->slots[ROB_BODY].motions->names.count);
-                obj = interview_robs[3];
-                slot = &obj->slots[ROB_BODY];
-                interview_step_motion(obj, slot, dir, obj->slots[ROB_BODY].motions->names.count);
+                interview_step_motion(rob, slot, dir, slot->motions->names.count);
+                rob = interview_robs[2];
+                slot = &rob->slots[ROB_BODY];
+                interview_step_motion(rob, slot, dir, rob->slots[ROB_BODY].motions->names.count);
+                rob = interview_robs[3];
+                slot = &rob->slots[ROB_BODY];
+                interview_step_motion(rob, slot, dir, rob->slots[ROB_BODY].motions->names.count);
                 break;
             case 1:
-                interview_step_motion(obj, slot, dir, slot->motions->names.count);
-                obj = interview_robs[2];
-                slot = &obj->slots[ROB_BODY];
-                interview_step_motion(obj, slot, dir, obj->slots[ROB_BODY].motions->names.count);
+                interview_step_motion(rob, slot, dir, slot->motions->names.count);
+                rob = interview_robs[2];
+                slot = &rob->slots[ROB_BODY];
+                interview_step_motion(rob, slot, dir, rob->slots[ROB_BODY].motions->names.count);
                 break;
             case 0:
-                interview_step_motion(obj, slot, dir, slot->motions->names.count);
+                interview_step_motion(rob, slot, dir, slot->motions->names.count);
                 break;
             }
             break;
@@ -94107,9 +94107,9 @@ void interview_update_debug(void) {
             ADXT_SetOutVol(sound_streams->voice, interview_voice_volume);
             break;
         case 8:
-            obj = interview_robs[1];
-            slot = &obj->slots[ROB_BODY];
-            interview_step_motion(obj, slot, dir, obj->slots[ROB_BODY].motions->names.count);
+            rob = interview_robs[1];
+            slot = &rob->slots[ROB_BODY];
+            interview_step_motion(rob, slot, dir, rob->slots[ROB_BODY].motions->names.count);
             break;
         case 9:
             interview_script_work.question = (interview_script_work.question + dir + 16) % 16;
@@ -94123,58 +94123,58 @@ void interview_update_debug(void) {
         ADXT_Stop(sound_streams->voice);
         switch (interview_debug_cursor - 2) {
         case 2:
-            obj = interview_robs[1];
+            rob = interview_robs[1];
             if (interview_debug_question_index < 10) {
                 sprintf(buf, "int_com_%d", interview_debug_question_index + 1);
             } else {
                 sprintf(buf, "int_%s_%d", name, interview_debug_question_index + 1);
             }
-            rob_start_talk(obj, buf);
+            rob_start_talk(rob, buf);
             break;
         case 3:
             sprintf(buf, "%s_%d", name, interview_debug_answer_index + 1);
             switch (sels_get_partner_num(kind)) {
             case 2:
-                rob_start_talk(obj, buf);
-                obj = interview_robs[2];
+                rob_start_talk(rob, buf);
+                rob = interview_robs[2];
                 sprintf(buf, "san_%d", interview_debug_answer_index + 1);
-                rob_start_talk(obj, buf);
-                obj = interview_robs[3];
+                rob_start_talk(rob, buf);
+                rob = interview_robs[3];
                 sprintf(buf, "gen_%d", interview_debug_answer_index + 1);
-                rob_start_talk(obj, buf);
+                rob_start_talk(rob, buf);
                 break;
             case 1:
-                rob_start_talk(obj, buf);
-                obj = interview_robs[2];
+                rob_start_talk(rob, buf);
+                rob = interview_robs[2];
                 sprintf(buf, "goma_%d", interview_debug_answer_index + 1);
-                rob_start_talk(obj, buf);
+                rob_start_talk(rob, buf);
                 break;
             case 0:
-                rob_start_talk(obj, buf);
+                rob_start_talk(rob, buf);
                 break;
             }
             break;
         case 5:
             interview_debug_voice_wait_timer = interview_debug_voice_wait;
-            slot = &obj->slots[ROB_BODY];
+            slot = &rob->slots[ROB_BODY];
             switch (sels_get_partner_num(kind)) {
             case 2:
-                rob_set_motion(obj, slot, slot->motion);
-                obj = interview_robs[2];
-                slot = &obj->slots[ROB_BODY];
-                rob_set_motion(obj, slot, slot->motion);
-                obj = interview_robs[3];
-                slot = &obj->slots[ROB_BODY];
-                rob_set_motion(obj, slot, slot->motion);
+                rob_set_motion(rob, slot, slot->motion);
+                rob = interview_robs[2];
+                slot = &rob->slots[ROB_BODY];
+                rob_set_motion(rob, slot, slot->motion);
+                rob = interview_robs[3];
+                slot = &rob->slots[ROB_BODY];
+                rob_set_motion(rob, slot, slot->motion);
                 break;
             case 1:
-                rob_set_motion(obj, slot, slot->motion);
-                obj = interview_robs[2];
-                slot = &obj->slots[ROB_BODY];
-                rob_set_motion(obj, slot, slot->motion);
+                rob_set_motion(rob, slot, slot->motion);
+                rob = interview_robs[2];
+                slot = &rob->slots[ROB_BODY];
+                rob_set_motion(rob, slot, slot->motion);
                 break;
             case 0:
-                rob_set_motion(obj, slot, slot->motion);
+                rob_set_motion(rob, slot, slot->motion);
                 break;
             }
             break;
@@ -94188,7 +94188,7 @@ void interview_update_debug(void) {
     }
     if (interview_debug_voice_wait_timer == 0) {
         sprintf(buf, "%s_%d", name, interview_debug_answer_index + 1);
-        rob_start_talk(obj, buf);
+        rob_start_talk(rob, buf);
     }
 }
 
@@ -94201,7 +94201,7 @@ static inline GXColor interview_get_debug_color(GXColor *array, InterviewIndex i
 void interview_draw_debug(void) {
 
     GXColor white;
-    Rob *entry;
+    Rob *rob;
     InterviewIndex i;
     CameraState *cam;
     const char *name;
@@ -94219,10 +94219,10 @@ void interview_draw_debug(void) {
     font_set_pos(10.0f , 100.0f );
     white = interview_get_debug_color(cols, 2);
     grey = interview_get_debug_color(cols, 1);
-    entry = interview_robs[0];
+    rob = interview_robs[0];
     for (i = 0; i < 12; i++) {
         if (i < 8) {
-            name = rob_chara_file_names[sels_get_car_chara_id((InterviewCharaId)entry->character)];
+            name = rob_chara_file_names[sels_get_car_chara_id((InterviewCharaId)rob->character)];
         } else {
             name = "interviewer";
         }
@@ -94232,7 +94232,7 @@ void interview_draw_debug(void) {
             font_set_color(white);
         }
         if (i == 0) {
-            car_get_name(sels_get_chara_car(entry->character), LANGUAGE_JAPANESE, label);
+            car_get_name(sels_get_chara_car(rob->character), LANGUAGE_JAPANESE, label);
             font_printf("%1d\x88\xCA : %s(%s) \n", i + 1, name, label);
         } else if (i == 1) {
             font_printf("\x83" "C\x83\x93\x83^\x83r\x83\x85\x83" "A\x81[\n");
@@ -94253,9 +94253,9 @@ void interview_draw_debug(void) {
                 font_printf("\x93\x9A\x82\xA6[%2d] \x81" "F %s \n", interview_debug_answer_index + 1, buf);
                 break;
             case 4:
-                font_printf("\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d] \x81" "F %s ", entry->slots[ROB_BODY].motion, strtable_get(&entry->slots[ROB_BODY].motions->names, entry->slots[ROB_BODY].motion));
+                font_printf("\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d] \x81" "F %s ", rob->slots[ROB_BODY].motion, strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion));
                 font_set_color(grey);
-                font_printf("[%5.1f/%5.1f][%3d]\n", entry->slots[ROB_BODY].skeleton->motion.frame, entry->slots[ROB_BODY].skeleton->motion.length, interview_debug_voice_wait);
+                font_printf("[%5.1f/%5.1f][%3d]\n", rob->slots[ROB_BODY].skeleton->motion.frame, rob->slots[ROB_BODY].skeleton->motion.length, interview_debug_voice_wait);
                 break;
             case 5:
                 font_printf("\x83\x82\x81[\x83V\x83\x87\x83\x93\x81\x95\x90\xBA WAIT:[%3d/%3d]\n", interview_debug_voice_wait_timer, interview_debug_voice_wait);
@@ -94267,10 +94267,10 @@ void interview_draw_debug(void) {
                 font_printf("Voice Volume:[%4d]\n", interview_voice_volume);
                 break;
             case 8:
-                entry = interview_robs[1];
-                font_printf("INT\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d]\x81" "F %s ", entry->slots[ROB_BODY].motion, strtable_get(&entry->slots[ROB_BODY].motions->names, entry->slots[ROB_BODY].motion));
+                rob = interview_robs[1];
+                font_printf("INT\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d]\x81" "F %s ", rob->slots[ROB_BODY].motion, strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion));
                 font_set_color(grey);
-                font_printf("[%5.1f/%5.1f][%3d]\n", entry->slots[ROB_BODY].skeleton->motion.frame, entry->slots[ROB_BODY].skeleton->motion.length, interview_debug_voice_wait);
+                font_printf("[%5.1f/%5.1f][%3d]\n", rob->slots[ROB_BODY].skeleton->motion.frame, rob->slots[ROB_BODY].skeleton->motion.length, interview_debug_voice_wait);
                 break;
             case 9:
                 font_printf("INT MAN [%2d]:%3d\n", interview_script_work.question + 1, interview_script_work.frame);
@@ -94285,7 +94285,7 @@ void interview_draw_debug(void) {
 
 void interview_update_script(void) {
     InterviewScript *desc;
-    InterviewWork *obj;
+    InterviewWork *work;
     s16 i;
     s16 cue_frame;
     char *text;
@@ -94293,14 +94293,14 @@ void interview_update_script(void) {
     u8 *p;
     f32 blend_time;
 
-    obj = &interview_script_work;
-    desc = obj->script;
+    work = &interview_script_work;
+    desc = work->script;
     
     if (!(interview_flags & INTERVIEW_AFTER_RACE)) {
-        interview_update_camera(obj);
+        interview_update_camera(work);
     }
-    if (obj->frame == desc->raise_mike_frame) {
-        interview_raise_mike(obj);
+    if (work->frame == desc->raise_mike_frame) {
+        interview_raise_mike(work);
     }
     for (i = 0; i < 5; i++) {
         switch (i) {
@@ -94336,36 +94336,36 @@ void interview_update_script(void) {
             break;
         }
         if (*(u8 *)text == 0) {
-            str = interview_question_motion_names[obj->question];
+            str = interview_question_motion_names[work->question];
         } else {
             for (p = (u8 *)text; *p != '<' && *p != 0; p++) {
             }
             *p = 0;
             str = text;
         }
-        if (obj->frame == cue_frame) {
+        if (work->frame == cue_frame) {
             interview_blend_pilot_to_motion(str, 1, blend_time);
         }
     }
-    if (obj->frame == desc->lower_mike_frame) {
-        interview_lower_mike(obj);
+    if (work->frame == desc->lower_mike_frame) {
+        interview_lower_mike(work);
     }
-    if (obj->frame == desc->question_talk_frame) {
-        interview_start_question_talk(obj);
+    if (work->frame == desc->question_talk_frame) {
+        interview_start_question_talk(work);
     }
-    if (obj->frame == desc->answer_talk_frame) {
-        interview_start_answer_talk(obj);
+    if (work->frame == desc->answer_talk_frame) {
+        interview_start_answer_talk(work);
     }
-    if (obj->frame == desc->reply_talk_frame) {
+    if (work->frame == desc->reply_talk_frame) {
         extern void game_start_capture(u32 frames);
-        interview_start_reply_talk(obj);
+        interview_start_reply_talk(work);
         event_set_manager(interview_calc_event_manager);
         game_start_capture(1);
     }
-    if (obj->frame == desc->closing_talk_frame) {
-        interview_start_closing_talk(obj);
+    if (work->frame == desc->closing_talk_frame) {
+        interview_start_closing_talk(work);
     }
-    if ((interview_flags & INTERVIEW_SPECIAL_REPLY) && obj->frame == desc->reply_talk_frame + 0x122) {
+    if ((interview_flags & INTERVIEW_SPECIAL_REPLY) && work->frame == desc->reply_talk_frame + 0x122) {
         rob_blend_to_motion_by_name(interview_robs[1], &interview_robs[1]->slots[ROB_BODY], "INT_ADD", 30.0f);
         interview_mike_lower_pending = 1;
     }
@@ -94403,8 +94403,8 @@ void interview_update_script(void) {
         }
     }
     interview_update_pilot_place();
-    if (obj->frame < 0x4650) {
-        obj->frame++;
+    if (work->frame < 0x4650) {
+        work->frame++;
     }
 }
 u32 interview_board_rand_state = 0xC7382A7EU;
@@ -94576,23 +94576,23 @@ void interview_update_clash_place(void) {
 }
 
 void interview_raise_mike(InterviewWork *interview) {
-    Rob *object = interview_robs[1];
+    Rob *rob = interview_robs[1];
 
     switch (interview_pilot_mike_types[interview_robs[0]->character]) {
     case 2:
-        rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], "INT_WAIT_MIKE_HI", 30.0f);
+        rob_blend_to_motion_by_name(rob, &rob->slots[ROB_BODY], "INT_WAIT_MIKE_HI", 30.0f);
         break;
     case 1:
-        rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], "INT_WAIT_MIKE", 30.0f);
+        rob_blend_to_motion_by_name(rob, &rob->slots[ROB_BODY], "INT_WAIT_MIKE", 30.0f);
         break;
     case 0:
-        rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], "INT_WAIT_MIKE_LOW", 30.0f);
+        rob_blend_to_motion_by_name(rob, &rob->slots[ROB_BODY], "INT_WAIT_MIKE_LOW", 30.0f);
         break;
     case 3:
-        rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], "INT_WAIT_MIKE_KOW_HI", 30.0f);
+        rob_blend_to_motion_by_name(rob, &rob->slots[ROB_BODY], "INT_WAIT_MIKE_KOW_HI", 30.0f);
         break;
     case 4:
-        rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], "INT_WAIT_MIKE_KOW", 30.0f);
+        rob_blend_to_motion_by_name(rob, &rob->slots[ROB_BODY], "INT_WAIT_MIKE_KOW", 30.0f);
         break;
     }
     interview_mike_raise_pending = 1;
@@ -94664,21 +94664,21 @@ void interview_blend_pilot_to_motion(char *motion_name, u8 wait_after, f32 blend
 }
 
 void interview_chain_pilot_motion(void *motion_name, f32 blend_time) {
-    Rob *object = interview_robs[0];
+    Rob *rob = interview_robs[0];
 
-    if (object->slots[ROB_BODY].skeleton->motion.frame == object->slots[ROB_BODY].skeleton->motion.length) {
-        switch (sels_get_partner_num(sels_get_chara_car(object->character))) {
+    if (rob->slots[ROB_BODY].skeleton->motion.frame == rob->slots[ROB_BODY].skeleton->motion.length) {
+        switch (sels_get_partner_num(sels_get_chara_car(rob->character))) {
         case 2:
-            rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], motion_name, 30.0f);
+            rob_blend_to_motion_by_name(rob, &rob->slots[ROB_BODY], motion_name, 30.0f);
             rob_blend_to_motion_by_name(interview_robs[2], &interview_robs[2]->slots[ROB_BODY], motion_name, blend_time);
             rob_blend_to_motion_by_name(interview_robs[3], &interview_robs[3]->slots[ROB_BODY], motion_name, blend_time);
             break;
         case 1:
-            rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], motion_name, 30.0f);
+            rob_blend_to_motion_by_name(rob, &rob->slots[ROB_BODY], motion_name, 30.0f);
             rob_blend_to_motion_by_name(interview_robs[2], &interview_robs[2]->slots[ROB_BODY], motion_name, blend_time);
             break;
         case 0:
-            rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], motion_name, blend_time);
+            rob_blend_to_motion_by_name(rob, &rob->slots[ROB_BODY], motion_name, blend_time);
             break;
         }
         interview_pilot_wait_pending = 0;
@@ -94686,33 +94686,33 @@ void interview_chain_pilot_motion(void *motion_name, f32 blend_time) {
 }
 
 void interview_lower_mike(InterviewWork *interview) {
-    Rob *object = interview_robs[1];
+    Rob *rob = interview_robs[1];
 
     switch (interview_pilot_mike_types[interview_robs[0]->character]) {
     case 2:
-        rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], "INT_MIKE_HI_WAIT", 30.0f);
+        rob_blend_to_motion_by_name(rob, &rob->slots[ROB_BODY], "INT_MIKE_HI_WAIT", 30.0f);
         break;
     case 1:
-        rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], "INT_MIKE_WAIT", 30.0f);
+        rob_blend_to_motion_by_name(rob, &rob->slots[ROB_BODY], "INT_MIKE_WAIT", 30.0f);
         break;
     case 0:
-        rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], "INT_MIKE_LOW_WAIT", 30.0f);
+        rob_blend_to_motion_by_name(rob, &rob->slots[ROB_BODY], "INT_MIKE_LOW_WAIT", 30.0f);
         break;
     case 3:
-        rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], "INT_MIKE_KOW_HI_WAIT", 30.0f);
+        rob_blend_to_motion_by_name(rob, &rob->slots[ROB_BODY], "INT_MIKE_KOW_HI_WAIT", 30.0f);
         break;
     case 4:
-        rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], "INT_MIKE_KOW_WAIT", 30.0f);
+        rob_blend_to_motion_by_name(rob, &rob->slots[ROB_BODY], "INT_MIKE_KOW_WAIT", 30.0f);
         break;
     }
     interview_mike_lower_pending = 1;
 }
 
-void interview_start_question_talk(InterviewWork *entry) {
+void interview_start_question_talk(InterviewWork *work) {
     char buf[128];
     
     const char *name = rob_chara_file_names[sels_get_car_chara_id(interview_robs[0]->character)];
-    s16 index = entry->question;
+    s16 index = work->question;
 
     if (index < 10) {
         s32 kind = interview_pilot_mike_types[interview_robs[0]->character];
@@ -94766,13 +94766,13 @@ void interview_start_answer_talk(InterviewWork *interview) {
     ADXT_SetOutVol(sound_streams->voice, interview_pilot_voice_volumes[pilot]);
 }
 
-void interview_start_reply_talk(InterviewWork *object) {
+void interview_start_reply_talk(InterviewWork *work) {
     InterviewScript *script;
     const char *value;
     u32 flags;
     s32 result;
 
-    script = object->script;
+    script = work->script;
     if (script->reply_talk[0] == 0) {
 #if VERSION == VERSION_PAL
         /* GFZP01 reuses the empty string its translated script table already owns. */
@@ -94804,11 +94804,11 @@ void interview_start_reply_talk(InterviewWork *object) {
     ADXT_SetOutVol(sound_streams->voice, -20);
 }
 
-void interview_start_closing_talk(InterviewWork *object) {
+void interview_start_closing_talk(InterviewWork *work) {
     InterviewScript *script;
     const char *value;
 
-    script = object->script;
+    script = work->script;
     if (script->closing_talk[0] == 0) {
 #if VERSION == VERSION_PAL
         /* GFZP01 reuses the empty string its translated script table already owns. */
@@ -94944,29 +94944,29 @@ void interview_start_camera(InterviewWork *interview) {
 }
 
 static inline InterviewCameraMove *interview_get_camera_move(s32 set, s32 question, s32 index, u32 flag) {
-    InterviewCameraMove *entry;
+    InterviewCameraMove *move;
 
     if (flag && interview_state < IV_STATE_MENU) {
-        entry = interview_camera_opening;
+        move = interview_camera_opening;
     } else if (flag && interview_state >= IV_STATE_ENDING) {
-        entry = interview_camera_closing;
+        move = interview_camera_closing;
     } else {
-        entry = (&interview_camera_tracks[set * 16])[question];
+        move = (&interview_camera_tracks[set * 16])[question];
     }
-    if (entry == NULL) {
+    if (move == NULL) {
         return NULL;
     }
-    if (entry->frames == -1) {
+    if (move->frames == -1) {
         interview_camera_is_default = 1;
-        entry = interview_camera_default;
+        move = interview_camera_default;
     } else {
         interview_camera_is_default = 0;
     }
-    entry += index;
-    if (entry == NULL) {
+    move += index;
+    if (move == NULL) {
         return NULL;
     }
-    return entry;
+    return move;
 }
 
 void interview_update_camera(InterviewWork *interview) {
@@ -95060,19 +95060,19 @@ void interview_start_camera_move(InterviewCamera *child) {
 void interview_calc_camera(InterviewCamera *state) {
     InterviewCameraKey from;
     InterviewCameraKey to;
-    InterviewCameraMove *entry;
+    InterviewCameraMove *move;
     CameraState *camera;
     f32 t;
     u32 frames;
     f32 step;
 
-    entry = interview_get_camera_move(state->chara_id, state->question, state->move, interview_flags & INTERVIEW_AFTER_RACE);
-    from = entry->from;
-    to = entry->to;
+    move = interview_get_camera_move(state->chara_id, state->question, state->move, interview_flags & INTERVIEW_AFTER_RACE);
+    from = move->from;
+    to = move->to;
     if (state->frames_left <= 0) {
         return;
     }
-    switch (entry->mode) {
+    switch (move->mode) {
     case 0:
         t = 1.0 - (f32)state->frames_left / state->duration;
         mathutil_vec_lerp(&from.eye, &to.eye, &state->eye, t);
@@ -95098,10 +95098,10 @@ void interview_calc_camera(InterviewCamera *state) {
         state->roll = from.roll + (s16)(t * (to.roll - from.roll));
         break;
     case 2:
-        mathutil_vec_lerp(&state->eye, &to.eye, &state->eye, entry->rate);
-        mathutil_vec_lerp(&state->target, &to.target, &state->target, entry->rate);
-        state->fov = state->fov + (entry->rate * (to.fov - state->fov));
-        state->roll = state->roll + (s32)(entry->rate * (to.roll - state->roll));
+        mathutil_vec_lerp(&state->eye, &to.eye, &state->eye, move->rate);
+        mathutil_vec_lerp(&state->target, &to.target, &state->target, move->rate);
+        state->fov = state->fov + (move->rate * (to.fov - state->fov));
+        state->roll = state->roll + (s32)(move->rate * (to.roll - state->roll));
         break;
     }
     mathutil_mtxA_from_translate_xyz(0.0f, 0.0f, 0.0f);

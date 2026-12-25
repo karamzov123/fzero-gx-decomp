@@ -710,7 +710,7 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
     s32 last;
     CarTime *cur;
     s32 i;
-    CarProgress *obj;
+    CarProgress *progress;
     CarTime *lap_time;
     u32 image;
     f32 scale;
@@ -762,7 +762,7 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
         packet.scale_x *= 0.75f;
         packet.scale_y *= 0.75f;
         SprToBuf(&packet);
-        obj = &game_goal_record_laps[view];
+        progress = &game_goal_record_laps[view];
         count = game_get_lap_count() & 0xFF;
         if (count <= 5) {
             y1 = pos_y + 18;
@@ -770,8 +770,8 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
             last = count - 1;
             for (i = 0; i < (s32)count; i++) {
                 if (i < 5) {
-                    lap_time = &obj->lap_times[1] + (last - i);
-                    if (lap_time->frames == obj->best_lap_time.frames && lap_time->frac == obj->best_lap_time.frac) {
+                    lap_time = &progress->lap_times[1] + (last - i);
+                    if (lap_time->frames == progress->best_lap_time.frames && lap_time->frac == progress->best_lap_time.frac) {
                         lap_color = best_lap_color;
                     } else {
                         lap_color = normal_color;
@@ -800,7 +800,7 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
                 y0 += 32;
             }
         } else {
-            cur = &obj->best_lap_time;
+            cur = &progress->best_lap_time;
             packet = sprite_default_packet;
             image = BMP_RES_ASC_TIME_BEST;
             packet.image = image;
@@ -810,7 +810,7 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
             SprToBuf(&packet);
             result_draw_time_text(pos_x + 332, pos_y + 18, view, cur->min, cur->sec, cur->ms, best_lap_only_color);
         }
-        lap_time = &obj->total_time;
+        lap_time = &progress->total_time;
         result_draw_time_text(pos_x + 332, pos_y + 179, view, lap_time->min, lap_time->sec, lap_time->ms, total_time_color);
         packet = sprite_default_packet;
         packet.image = BMP_WHITE_MASK8X8;
@@ -1241,8 +1241,8 @@ void result_draw_list(s32 list_kind, u8 *course) {
     ResultRow *row = &rowbuf;
     FontDrawPacket packet;
     s32 i;
-    RankEntry *entry;
-    GamePlayer *rec;
+    RankEntry *rank;
+    GamePlayer *player;
     s32 idx;
     u32 left;
     s32 k;
@@ -1308,49 +1308,49 @@ void result_draw_list(s32 list_kind, u8 *course) {
             if (!in_range(row, 9)) {
                 continue;
             }
-            entry = &ranking_sorted_entries.entries[row->index];
-            row->stock_car = entry->stock_car;
-            row->record_name = entry->name;
-            row->time = entry->total_time;
-            row->best_lap_time = entry->best_lap_time;
-            row->max_speed = entry->max_speed;
-            row->car = entry->car;
-            row->balance = entry->balance;
-            row->body = entry->body;
-            row->cockpit = entry->cockpit;
-            row->booster = entry->booster;
+            rank = &ranking_sorted_entries.entries[row->index];
+            row->stock_car = rank->stock_car;
+            row->record_name = rank->name;
+            row->time = rank->total_time;
+            row->best_lap_time = rank->best_lap_time;
+            row->max_speed = rank->max_speed;
+            row->car = rank->car;
+            row->balance = rank->balance;
+            row->body = rank->body;
+            row->cockpit = rank->cockpit;
+            row->booster = rank->booster;
         } else if (is_unused_or_title_list(list_kind)) {
             if (!in_range(row, game_race_state.racer_count - 1)) {
                 continue;
             }
             idx = result_list_order[row->index];
             row->racer = idx;
-            rec = &game_race_state.players[idx];
-            row->place = rec->race_places[game_race_state.race_index];
-            row->stock_car = rec->stock_car;
-            row->racer_name = rec->name;
-            row->car = rec->car;
-            row->time = rec->race_times[game_race_state.race_index];
+            player = &game_race_state.players[idx];
+            row->place = player->race_places[game_race_state.race_index];
+            row->stock_car = player->stock_car;
+            row->racer_name = player->name;
+            row->car = player->car;
+            row->time = player->race_times[game_race_state.race_index];
         } else {
             if (!in_range(row, game_race_state.racer_count - 1)) {
                 continue;
             }
             idx = result_list_order[row->index];
             row->racer = idx;
-            rec = &game_race_state.players[idx];
-            row->place = rec->race_places[game_race_state.race_index];
-            row->total_points = rec->total_points;
-            row->win_count = rec->win_count;
-            row->stock_car = rec->stock_car;
-            row->car = rec->car;
-            row->racer_name = rec->name;
+            player = &game_race_state.players[idx];
+            row->place = player->race_places[game_race_state.race_index];
+            row->total_points = player->total_points;
+            row->win_count = player->win_count;
+            row->stock_car = player->stock_car;
+            row->car = player->car;
+            row->racer_name = player->name;
             for (k = 0; k < 5; k++) {
-                row->race_points[k] = rec->race_points[k];
-                row->race_scores[k] = rec->race_scores[k];
+                row->race_points[k] = player->race_points[k];
+                row->race_scores[k] = player->race_scores[k];
             }
-            row->time = rec->race_times[game_race_state.race_index];
-            row->rank = rec->rank;
-            row->prev_rank = rec->prev_rank;
+            row->time = player->race_times[game_race_state.race_index];
+            row->rank = player->rank;
+            row->prev_rank = player->prev_rank;
         }
         row->packet[0] = result_rank_font_packet;
         row->packet[1] = result_points_font_packet;
@@ -1715,7 +1715,7 @@ void result_draw_row_rank(s32 unused, const ResultRow *row) {
 
 /* sel_static_disp.c's .rodata, laid out as retail (base result_rank_font_packet) */
 
-void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
+void result_draw_row_monitor(s32 list_kind, const ResultRow *row) {
     s32 x;
     s32 y;
     u8 idx;
@@ -1723,11 +1723,11 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
     Car *car;
     FontDrawPacket packet;
 
-    x = (obj->x_offset + 0x78) + obj->monitor_slide_x;
-    y = obj->draw_y + 0x17;
+    x = (row->x_offset + 0x78) + row->monitor_slide_x;
+    y = row->draw_y + 0x17;
 
     if (is_unused_or_title_list(list_kind) || is_time_attack_list(list_kind)) {
-        packet = obj->packet[2];
+        packet = row->packet[2];
         packet.image = BMP_RES_MONITOR_L;
         packet.x = x;
         packet.y = y;
@@ -1736,7 +1736,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
         SprToBuf(&packet);
     }
 
-    packet = obj->packet[2];
+    packet = row->packet[2];
     packet.image = BMP_RES_MONITOR_SCREEN;
     packet.x = x;
     packet.y = y;
@@ -1744,7 +1744,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
     packet.flags |= SPRITE_CENTER;
     SprToBuf(&packet);
 
-    packet = obj->packet[2];
+    packet = row->packet[2];
     packet.image = BMP_RES_MONITOR;
     packet.x = x;
     packet.y = y;
@@ -1759,7 +1759,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
         if (is_time_attack_list(list_kind)) {
             idx = 0;
         } else {
-            car = car_get_data(obj->racer);
+            car = car_get_data(row->racer);
             if (car != NULL) {
                 idx = car->cv % 4;
             } else {
@@ -1774,11 +1774,11 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
             packet.x = x;
             packet.y = y;
             packet.z = 42.0f;
-            n = obj->stock_car;
+            n = row->stock_car;
         } else {
             packet.image = machine_images[idx];
             sprite_set_cell_grid(0, 0, 64, 64, 6, 7);
-            n = MIN(41, obj->car);
+            n = MIN(41, row->car);
             packet.x = x;
             packet.y = y - 2;
             packet.z = 38.0f;
@@ -1857,14 +1857,14 @@ static inline BOOL is_valid_part_id(u32 c) {
     return c <= 74 ? TRUE : FALSE;
 }
 
-static inline void set_name_box_packet(FontDrawPacket *p, u32 image, f32 x, f32 y) {
-    p->image = image;
-    p->x = x;
-    p->y = y;
-    p->z = 48.0f;
+static inline void set_name_box_packet(FontDrawPacket *packet, u32 image, f32 x, f32 y) {
+    packet->image = image;
+    packet->x = x;
+    packet->y = y;
+    packet->z = 48.0f;
 }
 
-void result_draw_row_car_name(s32 list_kind, ResultRow *entry) {
+void result_draw_row_car_name(s32 list_kind, ResultRow *row) {
     u32 x;
     u32 y;
     s32 show;
@@ -1872,15 +1872,15 @@ void result_draw_row_car_name(s32 list_kind, ResultRow *entry) {
     GXColor color;
     char buf[0x100];
 
-    x = entry->detail_slide_x + 160;
-    y = entry->draw_y + 37;
+    x = row->detail_slide_x + 160;
+    y = row->draw_y + 37;
     if (is_unused_or_title_list(list_kind) || is_time_attack_list(list_kind)) {
         s32 packetIY, packetIX;
         ImageId packetImage;
-        packet = entry->packet[1];
+        packet = row->packet[1];
         packetImage = IMAGE_NAME_BOX;
-        packetIX = entry->detail_slide_x + 126;
-        packetIY = entry->draw_y + 32;
+        packetIX = row->detail_slide_x + 126;
+        packetIY = row->draw_y + 32;
         set_name_box_packet(&packet, packetImage, packetIX, packetIY);
         SprToBuf(&packet);
     }
@@ -1896,14 +1896,14 @@ void result_draw_row_car_name(s32 list_kind, ResultRow *entry) {
     font_set_space_scale(0.5f);
     font_set_pos(x, y);
     if (list_kind == RESULT_LIST_TITLE_RANKING || list_kind == RESULT_LIST_RECORDS) {
-        show = entry->index == 0;
+        show = row->index == 0;
     } else if (is_time_attack_list(list_kind)) {
         show = 0;
-        if (ranking_has_new_record() != 0 && entry->index == ranking_get_new_record_index()) {
+        if (ranking_has_new_record() != 0 && row->index == ranking_get_new_record_index()) {
             show = 1;
         }
     } else {
-        show = game_race_state.player_count > entry->racer;
+        show = game_race_state.player_count > row->racer;
     }
     if (show) {
         color.a = 255;
@@ -1913,15 +1913,15 @@ void result_draw_row_car_name(s32 list_kind, ResultRow *entry) {
         font_set_color(color);
     }
     if (result_show_pilots != 0) {
-        if (mathutil_str_equal((rob_chara_names[sels_get_car_chara_id(entry->stock_car)]), "GOMAR & SHIOH")) {
+        if (mathutil_str_equal((rob_chara_names[sels_get_car_chara_id(row->stock_car)]), "GOMAR & SHIOH")) {
             font_print("GOMAR , SHIOH");
         } else {
-            font_print(rob_chara_names[sels_get_car_chara_id(entry->stock_car)]);
+            font_print(rob_chara_names[sels_get_car_chara_id(row->stock_car)]);
         }
-    } else if (entry->car < CAR_GARAGE) {
-        font_print(car_get_name(entry->car, LANGUAGE_ENGLISH, buf));
-    } else if (is_valid_part_id(entry->body) && is_valid_part_id(entry->cockpit) && is_valid_part_id(entry->booster)) {
-        font_print(parts_get_car_name(entry->body, entry->cockpit, entry->booster, buf, 0));
+    } else if (row->car < CAR_GARAGE) {
+        font_print(car_get_name(row->car, LANGUAGE_ENGLISH, buf));
+    } else if (is_valid_part_id(row->body) && is_valid_part_id(row->cockpit) && is_valid_part_id(row->booster)) {
+        font_print(parts_get_car_name(row->body, row->cockpit, row->booster, buf, 0));
     }
 }
 
@@ -2106,7 +2106,7 @@ static inline BOOL is_versus_list(s32 list_kind) {
     return r;
 }
 
-void result_draw_row_race_points(s32 list_kind, ResultRow *obj) {
+void result_draw_row_race_points(s32 list_kind, ResultRow *row) {
     s32 x;
     s32 y;
     s32 value;
@@ -2120,11 +2120,11 @@ void result_draw_row_race_points(s32 list_kind, ResultRow *obj) {
     if (!is_total_list(list_kind)) {
         return;
     }
-    if (obj->place == 0xFF) {
+    if (row->place == 0xFF) {
         return;
     }
-    x = obj->x_offset + obj->detail_slide_x;
-    y = obj->draw_y + 14;
+    x = row->x_offset + row->detail_slide_x;
+    y = row->draw_y + 14;
     x += 0x1A7;
     if (list_kind == RESULT_LIST_VS_TOTAL) {
         x -= 10;
@@ -2136,9 +2136,9 @@ void result_draw_row_race_points(s32 list_kind, ResultRow *obj) {
     font_set_z(47.0f);
     font_set_align(TEXT_RIGHT);
     if (is_grand_prix_list(list_kind)) {
-        value = obj->race_points[game_race_state.race_index];
+        value = row->race_points[game_race_state.race_index];
     } else {
-        value = obj->race_points[0];
+        value = row->race_points[0];
     }
     if (is_versus_list(list_kind)) {
         sprintf(buf, "%02d", CLAMP_LOW_FIRST(value, 0, 99));
@@ -2544,13 +2544,13 @@ void result_draw_practice(void) {
 }
 
 u32 result_get_rank(s32 index) {
-    CarProgress *entry = &game_goal_record_laps[index];
+    CarProgress *progress = &game_goal_record_laps[index];
 
     if (game_race_state.mode == RACE_MODE_TIME_ATTACK) {
         return ranking_get_new_record_index();
     }
 
-    return entry->rank;
+    return progress->rank;
 }
 
 void result_draw_to_menu(void) {

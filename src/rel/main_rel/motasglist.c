@@ -80,7 +80,7 @@ MotaList *motasglist_create(MotaFile *file) {
     }
     {
         s32 k;
-        const MotaFileMotion *s = (const MotaFileMotion *)((u8 *)src_file + src_file->motions);
+        const MotaFileMotion *motion = (const MotaFileMotion *)((u8 *)src_file + src_file->motions);
         MotaKeyRange *ranges = (MotaKeyRange *)((u8 *)src_file + src_file->key_ranges);
         const MotaFileGroup *e = (const MotaFileGroup *)((u8 *)src_file + src_file->groups);
         for (i = 0; i < src_file->group_count; i++) {
@@ -92,19 +92,19 @@ MotaList *motasglist_create(MotaFile *file) {
         }
         for (i = 0; i < src_file->motion_count; i++) {
             MotaMotion *group = &out->motions[k = i];
-            group->copied_00 = s[k].copied_00;
-            group->copied_04 = s[k].copied_04;
-            group->copied_05 = s[k].copied_05;
-            group->copied_06 = s[k].copied_06;
-            group->copied_08 = s[k].copied_08;
-            group->copied_0A = s[k].copied_0A;
-            group->copied_0C = s[k].copied_0C;
-            group->copied_0E = s[k].copied_0E;
-            group->copied_float_14 = s[k].copied_float_10;
-            group->copied_float_18 = s[k].copied_float_14;
-            group->name = s[k].name;
-            group->copied_20 = s[k].copied_18;
-            group->copied_24 = s[k].copied_20;
+            group->copied_00 = motion[k].copied_00;
+            group->copied_04 = motion[k].copied_04;
+            group->copied_05 = motion[k].copied_05;
+            group->copied_06 = motion[k].copied_06;
+            group->copied_08 = motion[k].copied_08;
+            group->copied_0A = motion[k].copied_0A;
+            group->copied_0C = motion[k].copied_0C;
+            group->copied_0E = motion[k].copied_0E;
+            group->copied_float_14 = motion[k].copied_float_10;
+            group->copied_float_18 = motion[k].copied_float_14;
+            group->name = motion[k].name;
+            group->copied_20 = motion[k].copied_18;
+            group->copied_24 = motion[k].copied_20;
             group->cleared_10 = 0;
             group->next = 0;
             group->cleared_2C = 0;

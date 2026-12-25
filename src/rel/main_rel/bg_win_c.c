@@ -179,11 +179,11 @@ static void bg_win_c_standin_draw_constants(FontColor *color, f32 *out, f32 x) {
     out[19] = x + 8.0f;
 }
 
-static inline void bg_win_convert_to_viewport(FontDrawPacket *p) {
-    p->scale_x = sprite_to_viewport_width(p->scale_x);
-    p->scale_y = sprite_to_viewport_height(p->scale_y);
-    p->x = sprite_to_viewport_x(p->x);
-    p->y = sprite_to_viewport_y(p->y);
+static inline void bg_win_convert_to_viewport(FontDrawPacket *packet) {
+    packet->scale_x = sprite_to_viewport_width(packet->scale_x);
+    packet->scale_y = sprite_to_viewport_height(packet->scale_y);
+    packet->x = sprite_to_viewport_x(packet->x);
+    packet->y = sprite_to_viewport_y(packet->y);
 }
 
 #define SET_COLOR(p, v) (p).color_add.r = (p).color_add.g = (p).color_add.b = (v)
@@ -201,7 +201,7 @@ static inline s32 game_result_get_ordinal(s32 n) {
 }
 
 void game_result_draw_goal(s32 end_timer, s32 view) {
-    FontDrawPacket p;
+    FontDrawPacket packet;
     Strip strips[6] = {{0, 0, 75, 100}, {76, 0, 35, 100}, {152, 0, 75, 100}, {76, 0, 35, 100}, {228, 0, 75, 100}, {304, 0, 75, 100}};
     RankedTime rank1, rank2, rank3;
     RankedTime rank4, rank5, rank6;
@@ -264,28 +264,28 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
         if (ghost_get_result() == 1) {
             f32 amount = CLAMP_LOW_FIRST(elapsed / 10.0f, 0.0f, 1.0f);
             f32 growth;
-            p = sprite_default_packet;
+            packet = sprite_default_packet;
             growth = 20.0f * (1.0f - amount);
-            p.image = BMP_RAC_WINNER;
-            p.x = 320.0f;
-            p.y = y;
-            p.flags = SPRITE_CENTER;
-            p.alpha = amount;
+            packet.image = BMP_RAC_WINNER;
+            packet.x = 320.0f;
+            packet.y = y;
+            packet.flags = SPRITE_CENTER;
+            packet.alpha = amount;
             stretch = 1.0f + growth;
-            p.scale_x *= stretch;
-            p.scale_y /= stretch;
-            SET_COLOR(p, ((255.0f * growth) / 10.0f));
-            bg_win_convert_to_viewport(&p);
-            SprToBuf(&p);
+            packet.scale_x *= stretch;
+            packet.scale_y /= stretch;
+            SET_COLOR(packet, ((255.0f * growth) / 10.0f));
+            bg_win_convert_to_viewport(&packet);
+            SprToBuf(&packet);
         } else {
-            p = sprite_default_packet;
-            p.image = BMP_RAC_LOSER;
-            p.x = 320.0f;
-            p.y = y;
-            p.flags = SPRITE_CENTER;
-            bg_win_convert_to_viewport(&p);
-            p.alpha = fade;
-            SprToBuf(&p);
+            packet = sprite_default_packet;
+            packet.image = BMP_RAC_LOSER;
+            packet.x = 320.0f;
+            packet.y = y;
+            packet.flags = SPRITE_CENTER;
+            bg_win_convert_to_viewport(&packet);
+            packet.alpha = fade;
+            SprToBuf(&packet);
         }
     } else {
         total = 0;
@@ -307,28 +307,28 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
                         zoom = 1.0f;
                     }
                 }
-                p = sprite_default_packet;
-                p.image = BMP_RAC_FINISH;
-                sprite_set_image_rect(&p, p.image, strips[i].x, strips[i].y,
+                packet = sprite_default_packet;
+                packet.image = BMP_RAC_FINISH;
+                sprite_set_image_rect(&packet, packet.image, strips[i].x, strips[i].y,
                            strips[i].w, strips[i].h);
-                p.x = x + strips[i].w / 2;
-                p.y = y;
-                p.z = 100.0f - zoom;
-                p.alpha = 1.0f - (0.5f * (zoom - 1.0f)) / 5.0f;
+                packet.x = x + strips[i].w / 2;
+                packet.y = y;
+                packet.z = 100.0f - zoom;
+                packet.alpha = 1.0f - (0.5f * (zoom - 1.0f)) / 5.0f;
                 if (end_timer < start + 10) {
                     stretch3 = 2.0f * (start + 10 - end_timer);
-                    p.scale_x *= stretch3;
-                    p.scale_y /= stretch3;
-                    SET_COLOR(p, ((255.0f * stretch3) / 10.0f));
-                    p.alpha = 1.0f - stretch3 / 20.0f;
+                    packet.scale_x *= stretch3;
+                    packet.scale_y /= stretch3;
+                    SET_COLOR(packet, ((255.0f * stretch3) / 10.0f));
+                    packet.alpha = 1.0f - stretch3 / 20.0f;
                 }
-                p.scale_x *= zoom;
-                p.scale_y *= zoom;
-                bg_win_convert_to_viewport(&p);
-                p.vertex_callback = game_result_set_view_scissor_shift_x;
-                (p.vertex_callback_param = (sprite_to_viewport_width(strips[i].h * mathutil_tan(0xAAA)) + (view * 1000000)));
-                p.flags = SPRITE_CALLBACK | SPRITE_CENTER;
-                SprToBuf(&p);
+                packet.scale_x *= zoom;
+                packet.scale_y *= zoom;
+                bg_win_convert_to_viewport(&packet);
+                packet.vertex_callback = game_result_set_view_scissor_shift_x;
+                (packet.vertex_callback_param = (sprite_to_viewport_width(strips[i].h * mathutil_tan(0xAAA)) + (view * 1000000)));
+                packet.flags = SPRITE_CALLBACK | SPRITE_CENTER;
+                SprToBuf(&packet);
                 x += strips[i].w;
                 x++;
             }
@@ -361,37 +361,37 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             work = 0;
         }
         if (work && end_timer > start && end_timer < 480) {
-            p = sprite_default_packet;
-            p.image = id;
-            p.x = 320.0f;
-            p.y = otherY;
-            p.flags = SPRITE_CALLBACK | SPRITE_CENTER;
+            packet = sprite_default_packet;
+            packet.image = id;
+            packet.x = 320.0f;
+            packet.y = otherY;
+            packet.flags = SPRITE_CALLBACK | SPRITE_CENTER;
             clamped = CLAMP_LOW_FIRST(end_timer, 420, 480);
             fade4 = (480 - clamped) / 60.0f;
-            p.alpha = fade4;
+            packet.alpha = fade4;
             if (work == 1 && fade4 < 1.0f) {
                 f32 amount = 1.0f - fade4;
                 f32 growth = 1.0f + (10.0f * amount);
-                p.x = 320.0f + (5120.0f * amount);
-                p.scale_x *= growth;
-                p.scale_y /= growth;
-                p.alpha = fade4 / 1.5f;
+                packet.x = 320.0f + (5120.0f * amount);
+                packet.scale_x *= growth;
+                packet.scale_y /= growth;
+                packet.alpha = fade4 / 1.5f;
             }
             if (end_timer < start + 10) {
                 stretch4 = 2.0f * (start + 10 - end_timer);
-                p.scale_x *= stretch4;
-                p.scale_y /= stretch4;
-                SET_COLOR(p, ((255.0f * stretch4) / 10.0f));
-                p.alpha = 1.0f - stretch4 / 20.0f;
+                packet.scale_x *= stretch4;
+                packet.scale_y /= stretch4;
+                SET_COLOR(packet, ((255.0f * stretch4) / 10.0f));
+                packet.alpha = 1.0f - stretch4 / 20.0f;
             }
-            bg_win_convert_to_viewport(&p);
-            p.vertex_callback = game_result_set_view_scissor;
-            (p.vertex_callback_param = view);
-            SprToBuf(&p);
-            if (work == 1 && p.alpha < 1.0f) {
-                p.x = 320.0f - (5120.0f * (1.0f - p.alpha));
-                p.x = sprite_to_viewport_x(p.x);
-                SprToBuf(&p);
+            bg_win_convert_to_viewport(&packet);
+            packet.vertex_callback = game_result_set_view_scissor;
+            (packet.vertex_callback_param = view);
+            SprToBuf(&packet);
+            if (work == 1 && packet.alpha < 1.0f) {
+                packet.x = 320.0f - (5120.0f * (1.0f - packet.alpha));
+                packet.x = sprite_to_viewport_x(packet.x);
+                SprToBuf(&packet);
             }
         }
     } else if (end_timer <= start) {
@@ -403,111 +403,111 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
         fade5 = 1.0f - (0.5f * (scale - 1.0f)) / 20.0f;
         if (end_timer == start - 5) sound_play_place_se(place);
         if (place < 3) {
-            p = sprite_default_packet;
-            p.image = BMP_RAC_POS_123;
-            sprite_set_cell_grid(0, 0, 112, bitmap_get_image_height(p.image), 3, 1);
-            sprite_set_cell(&p, p.image, place, 0);
-            p.x = 320.0f;
-            p.y = ((bitmap_get_image_height(p.image) >> 1) & 0x7FFF) + 144;
-            p.scale_x *= scale;
-            p.scale_y *= scale;
-            p.alpha = fade5;
-            p.flags = SPRITE_CALLBACK | SPRITE_RIGHT;
-            bg_win_convert_to_viewport(&p);
-            p.vertex_callback = game_result_set_view_scissor;
-            (p.vertex_callback_param = view);
-            SprToBuf(&p);
+            packet = sprite_default_packet;
+            packet.image = BMP_RAC_POS_123;
+            sprite_set_cell_grid(0, 0, 112, bitmap_get_image_height(packet.image), 3, 1);
+            sprite_set_cell(&packet, packet.image, place, 0);
+            packet.x = 320.0f;
+            packet.y = ((bitmap_get_image_height(packet.image) >> 1) & 0x7FFF) + 144;
+            packet.scale_x *= scale;
+            packet.scale_y *= scale;
+            packet.alpha = fade5;
+            packet.flags = SPRITE_CALLBACK | SPRITE_RIGHT;
+            bg_win_convert_to_viewport(&packet);
+            packet.vertex_callback = game_result_set_view_scissor;
+            (packet.vertex_callback_param = view);
+            SprToBuf(&packet);
 
-            p = sprite_default_packet;
-            p.image = BMP_RAC_POS_123_TH;
-            sprite_set_cell_grid(0, 0, 120, bitmap_get_image_height(p.image), 3, 1);
-            sprite_set_cell(&p, p.image, suffix, 0);
-            p.x = 320.0f;
-            p.y = 208.0f;
-            p.scale_x *= scale;
-            p.scale_y *= scale;
-            p.alpha = fade5;
-            p.flags = SPRITE_CALLBACK | SPRITE_TOP_LEFT;
-            bg_win_convert_to_viewport(&p);
-            p.vertex_callback = game_result_set_view_scissor;
-            (p.vertex_callback_param = view);
-            SprToBuf(&p);
+            packet = sprite_default_packet;
+            packet.image = BMP_RAC_POS_123_TH;
+            sprite_set_cell_grid(0, 0, 120, bitmap_get_image_height(packet.image), 3, 1);
+            sprite_set_cell(&packet, packet.image, suffix, 0);
+            packet.x = 320.0f;
+            packet.y = 208.0f;
+            packet.scale_x *= scale;
+            packet.scale_y *= scale;
+            packet.alpha = fade5;
+            packet.flags = SPRITE_CALLBACK | SPRITE_TOP_LEFT;
+            bg_win_convert_to_viewport(&packet);
+            packet.vertex_callback = game_result_set_view_scissor;
+            (packet.vertex_callback_param = view);
+            SprToBuf(&packet);
         } else if (place < 9) {
-            p = sprite_default_packet;
-            p.image = BMP_RAC_POS_IRON;
-            sprite_set_cell_grid(0, 0, 112, (bitmap_get_image_height(p.image) >> 1) & 0x7FFF, 5, 2);
-            sprite_set_cell(&p, p.image, number % 5, number / 5);
-            p.x = 320.0f;
-            p.y = ((bitmap_get_image_height(p.image) >> 1) & 0x7FFF) / 2 + 144;
-            p.scale_x *= scale;
-            p.scale_y *= scale;
-            p.alpha = fade5;
-            p.flags = SPRITE_CALLBACK | SPRITE_RIGHT;
-            bg_win_convert_to_viewport(&p);
-            p.vertex_callback = game_result_set_view_scissor;
-            (p.vertex_callback_param = view);
-            SprToBuf(&p);
+            packet = sprite_default_packet;
+            packet.image = BMP_RAC_POS_IRON;
+            sprite_set_cell_grid(0, 0, 112, (bitmap_get_image_height(packet.image) >> 1) & 0x7FFF, 5, 2);
+            sprite_set_cell(&packet, packet.image, number % 5, number / 5);
+            packet.x = 320.0f;
+            packet.y = ((bitmap_get_image_height(packet.image) >> 1) & 0x7FFF) / 2 + 144;
+            packet.scale_x *= scale;
+            packet.scale_y *= scale;
+            packet.alpha = fade5;
+            packet.flags = SPRITE_CALLBACK | SPRITE_RIGHT;
+            bg_win_convert_to_viewport(&packet);
+            packet.vertex_callback = game_result_set_view_scissor;
+            (packet.vertex_callback_param = view);
+            SprToBuf(&packet);
 
-            p = sprite_default_packet;
-            p.image = BMP_RAC_POS_IRON_TH;
-            sprite_set_cell_grid(0, 0, 120, bitmap_get_image_height(p.image), 4, 1);
-            sprite_set_cell(&p, p.image, suffix, 0);
-            p.x = 320.0f;
-            p.y = 208.0f;
-            p.scale_x *= scale;
-            p.scale_y *= scale;
-            p.alpha = fade5;
-            p.flags = SPRITE_CALLBACK | SPRITE_TOP_LEFT;
-            bg_win_convert_to_viewport(&p);
-            p.vertex_callback = game_result_set_view_scissor;
-            (p.vertex_callback_param = view);
-            SprToBuf(&p);
+            packet = sprite_default_packet;
+            packet.image = BMP_RAC_POS_IRON_TH;
+            sprite_set_cell_grid(0, 0, 120, bitmap_get_image_height(packet.image), 4, 1);
+            sprite_set_cell(&packet, packet.image, suffix, 0);
+            packet.x = 320.0f;
+            packet.y = 208.0f;
+            packet.scale_x *= scale;
+            packet.scale_y *= scale;
+            packet.alpha = fade5;
+            packet.flags = SPRITE_CALLBACK | SPRITE_TOP_LEFT;
+            bg_win_convert_to_viewport(&packet);
+            packet.vertex_callback = game_result_set_view_scissor;
+            (packet.vertex_callback_param = view);
+            SprToBuf(&packet);
         } else {
-            p = sprite_default_packet;
-            p.image = BMP_RAC_POS_IRON;
-            sprite_set_cell_grid(0, 0, 112, (bitmap_get_image_height(p.image) >> 1) & 0x7FFF, 5, 2);
+            packet = sprite_default_packet;
+            packet.image = BMP_RAC_POS_IRON;
+            sprite_set_cell_grid(0, 0, 112, (bitmap_get_image_height(packet.image) >> 1) & 0x7FFF, 5, 2);
             digit = number % 10;
-            sprite_set_cell(&p, p.image, digit % 5, digit / 5);
-            p.x = 320.0f;
-            p.y = ((bitmap_get_image_height(p.image) >> 1) & 0x7FFF) / 2 + 144;
+            sprite_set_cell(&packet, packet.image, digit % 5, digit / 5);
+            packet.x = 320.0f;
+            packet.y = ((bitmap_get_image_height(packet.image) >> 1) & 0x7FFF) / 2 + 144;
             stretch5 = 0.9f * scale;
-            p.scale_x *= stretch5;
-            p.scale_y *= scale;
-            p.flags = SPRITE_CALLBACK | SPRITE_CENTER;
-            bg_win_convert_to_viewport(&p);
-            p.vertex_callback = game_result_set_view_scissor;
-            (p.vertex_callback_param = view);
-            SprToBuf(&p);
+            packet.scale_x *= stretch5;
+            packet.scale_y *= scale;
+            packet.flags = SPRITE_CALLBACK | SPRITE_CENTER;
+            bg_win_convert_to_viewport(&packet);
+            packet.vertex_callback = game_result_set_view_scissor;
+            (packet.vertex_callback_param = view);
+            SprToBuf(&packet);
 
-            p = sprite_default_packet;
-            p.image = BMP_RAC_POS_IRON;
-            sprite_set_cell_grid(0, 0, 112, (bitmap_get_image_height(p.image) >> 1) & 0x7FFF, 5, 2);
+            packet = sprite_default_packet;
+            packet.image = BMP_RAC_POS_IRON;
+            sprite_set_cell_grid(0, 0, 112, (bitmap_get_image_height(packet.image) >> 1) & 0x7FFF, 5, 2);
             digit = number / 10;
-            sprite_set_cell(&p, p.image, digit % 5, digit / 5);
-            p.x = 320.0f - (50.0f * scale);
-            p.y = ((bitmap_get_image_height(p.image) >> 1) & 0x7FFF) / 2 + 144;
-            p.scale_x *= stretch5;
-            p.scale_y *= scale;
-            p.flags = SPRITE_CALLBACK | SPRITE_RIGHT;
-            bg_win_convert_to_viewport(&p);
-            p.vertex_callback = game_result_set_view_scissor;
-            (p.vertex_callback_param = view);
-            SprToBuf(&p);
+            sprite_set_cell(&packet, packet.image, digit % 5, digit / 5);
+            packet.x = 320.0f - (50.0f * scale);
+            packet.y = ((bitmap_get_image_height(packet.image) >> 1) & 0x7FFF) / 2 + 144;
+            packet.scale_x *= stretch5;
+            packet.scale_y *= scale;
+            packet.flags = SPRITE_CALLBACK | SPRITE_RIGHT;
+            bg_win_convert_to_viewport(&packet);
+            packet.vertex_callback = game_result_set_view_scissor;
+            (packet.vertex_callback_param = view);
+            SprToBuf(&packet);
 
-            p = sprite_default_packet;
-            p.image = BMP_RAC_POS_IRON_TH;
-            sprite_set_cell_grid(0, 0, 120, bitmap_get_image_height(p.image), 4, 1);
-            sprite_set_cell(&p, p.image, suffix, 0);
-            p.x = 370.0f;
-            p.y = 208.0f;
-            p.scale_x *= scale;
-            p.scale_y *= scale;
-            p.alpha = fade5;
-            p.flags = SPRITE_CALLBACK | SPRITE_TOP_LEFT;
-            bg_win_convert_to_viewport(&p);
-            p.vertex_callback = game_result_set_view_scissor;
-            (p.vertex_callback_param = view);
-            SprToBuf(&p);
+            packet = sprite_default_packet;
+            packet.image = BMP_RAC_POS_IRON_TH;
+            sprite_set_cell_grid(0, 0, 120, bitmap_get_image_height(packet.image), 4, 1);
+            sprite_set_cell(&packet, packet.image, suffix, 0);
+            packet.x = 370.0f;
+            packet.y = 208.0f;
+            packet.scale_x *= scale;
+            packet.scale_y *= scale;
+            packet.alpha = fade5;
+            packet.flags = SPRITE_CALLBACK | SPRITE_TOP_LEFT;
+            bg_win_convert_to_viewport(&packet);
+            packet.vertex_callback = game_result_set_view_scissor;
+            (packet.vertex_callback_param = view);
+            SprToBuf(&packet);
         }
     }
 }
@@ -515,28 +515,28 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
 #undef SET_COLOR
 
 void game_result_draw_retire(int end_timer) {
-    FontDrawPacket s;
+    FontDrawPacket packet;
 
-    s = sprite_default_packet;
+    packet = sprite_default_packet;
 
     if (game_race_state.flags & RACE_FLAG_NO_RETIRE) {
         return;
     }
 
-    s.x = 320.0f;
-    s.y = 240.0f;
-    s.image = BMP_RAC_RETIRE;
-    s.flags = SPRITE_CENTER;
+    packet.x = 320.0f;
+    packet.y = 240.0f;
+    packet.image = BMP_RAC_RETIRE;
+    packet.flags = SPRITE_CENTER;
 
     if (camera_get_view_count() > 1 || game_race_state.machine_stock == 0) {
         if (240.0f < end_timer) {
-            s.alpha = (end_timer - 240.0f) / 60.0f * 2.0f;
-            if (s.alpha > 1.0f) {
-                s.alpha = 1.0f;
+            packet.alpha = (end_timer - 240.0f) / 60.0f * 2.0f;
+            if (packet.alpha > 1.0f) {
+                packet.alpha = 1.0f;
             }
-            s.alpha = 1.0f - s.alpha;
+            packet.alpha = 1.0f - packet.alpha;
         } else {
-            s.alpha = 1.0f;
+            packet.alpha = 1.0f;
         }
     } else {
         if (240.0f < end_timer) {
@@ -544,22 +544,22 @@ void game_result_draw_retire(int end_timer) {
             if (u > 1.0f) {
                 u = 1.0f;
             }
-            s.alpha = 1.0f - u;
+            packet.alpha = 1.0f - u;
         } else if (end_timer < 60.0f) {
-            s.alpha = end_timer / 60.0f;
+            packet.alpha = end_timer / 60.0f;
         } else {
-            s.alpha = 1.0f;
+            packet.alpha = 1.0f;
         }
     }
 
-    s.scale_y = 1.0f;
-    s.scale_x = 1.0f;
-    s.x = sprite_to_viewport_x(s.x);
-    s.y = sprite_to_viewport_y(s.y);
-    s.z = 2.0f;
-    s.scale_x = s.scale_x * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
-    s.scale_y = s.scale_y * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
-    SprToBuf(&s);
+    packet.scale_y = 1.0f;
+    packet.scale_x = 1.0f;
+    packet.x = sprite_to_viewport_x(packet.x);
+    packet.y = sprite_to_viewport_y(packet.y);
+    packet.z = 2.0f;
+    packet.scale_x = packet.scale_x * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
+    packet.scale_y = packet.scale_y * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
+    SprToBuf(&packet);
 }
 
 void game_result_draw_view_end(s32 index, u32 flags) {

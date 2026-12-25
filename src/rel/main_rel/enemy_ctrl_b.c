@@ -693,7 +693,7 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
     u32 shine_image;
     u32 frame_image;
     s32 digits;
-    FaceListEntry *obj;
+    FaceListEntry *face;
     s16 dx;
     s16 dy;
     s16 draw_x;
@@ -729,15 +729,15 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
     n = count;
     for (i = 0; i < n; i++) {
         active = 0;
-        obj = face_find_by_rank(i);
-        if (obj == NULL) {
+        face = face_find_by_rank(i);
+        if (face == NULL) {
             continue;
         }
-        if (obj == NULL) {
+        if (face == NULL) {
             dx = 0;
             dy = 0;
-        } else if (obj->hop_timer == 0 && obj->shake_timer != 0) {
-            range = 7.0 * (obj->shake_timer / 10.0f);
+        } else if (face->hop_timer == 0 && face->shake_timer != 0) {
+            range = 7.0 * (face->shake_timer / 10.0f);
             dx = range * (EFFECT_RAND01() - 0.5);
             dy = range * (EFFECT_RAND01() - 0.5);
         } else {
@@ -760,11 +760,11 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
         SprToBuf(&packet);
 
         if (face_is_players_only()) {
-            if (obj->player == 0) {
+            if (face->player == 0) {
                 active = 1;
             }
         } else {
-            if (obj->player != -1) {
+            if (face->player != -1) {
                 active = 1;
             }
         }
@@ -783,7 +783,7 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
             SprToBuf(&packet);
         }
 
-        if (obj != NULL && obj->texture != NULL) {
+        if (face != NULL && face->texture != NULL) {
             packet = sprite_default_packet;
             packet.x = draw_x;
             packet.y = draw_y;
@@ -792,7 +792,7 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
             packet.scale_y *= entries[i].size / 64;
             packet.flags = SPRITE_CENTER;
             sprite_use_mask(&packet);
-            sprite_add_pixels(&packet, 5, 0x40, 0x40, obj->texture);
+            sprite_add_pixels(&packet, 5, 0x40, 0x40, face->texture);
         }
 
         packet = sprite_default_packet;
@@ -820,7 +820,7 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
         }
         SprToBuf(&packet);
 
-        if (obj->car_index == game_get_rival_car_index()) {
+        if (face->car_index == game_get_rival_car_index()) {
             packet = sprite_default_packet;
             packet.image = BMP_RAC_ASC_RIVAL;
             packet.x = draw_x;
@@ -1497,7 +1497,7 @@ static const GXColor hud_lap_time_add_color = {0, 0, 0, 0};
 static const GXColor hud_lap_time_color = {0xFF, 0xFF, 0xFF, 0};
 
 void hud_draw_lap_time(u32 pos_x, u32 pos_y, u32 view) {
-    HudLapTimeState *p = &hud_lap_times[view];
+    HudLapTimeState *lap_time = &hud_lap_times[view];
     HudLapTimeRow out;
     FontDrawPacket msg;
 
@@ -1521,10 +1521,10 @@ void hud_draw_lap_time(u32 pos_x, u32 pos_y, u32 view) {
         out.lap = -1;
         out.color_add = hud_lap_time_add_color;
         out.color = hud_lap_time_color;
-        out.time = p->lap_time;
-        if (p->best_lap_time != 0) {
-            if ((p->lap_time & 0xFFFFF000) == 0) {
-                f32 t = (p->lap_time & 0xFFF) / 1000.0f;
+        out.time = lap_time->lap_time;
+        if (lap_time->best_lap_time != 0) {
+            if ((lap_time->lap_time & 0xFFFFF000) == 0) {
+                f32 t = (lap_time->lap_time & 0xFFF) / 1000.0f;
                 f32 x = 2.0f * t;
 
                 out.color_add.r = 255.0f * (1.0f - t);
@@ -1944,31 +1944,31 @@ void hud_show_reverse_warning(int car_index) {
     sprite->packet.y = sprite_to_viewport_y(sprite->packet.y);
 }
 
-void hud_update_reverse_warning(Sprite *object) {
+void hud_update_reverse_warning(Sprite *sprite) {
     s32 state;
     s32 car_index;
     CarProgress *target;
 
-    state = object->state;
-    object->state = (state + 1 > 59) ? 0 : ((++state < 0) ? 59 : state);
-    if (object->state < 0x1e) {
-        object->packet.alpha = 1.0f;
+    state = sprite->state;
+    sprite->state = (state + 1 > 59) ? 0 : ((++state < 0) ? 59 : state);
+    if (sprite->state < 0x1e) {
+        sprite->packet.alpha = 1.0f;
     } else {
-        object->packet.alpha = 0.0f;
+        sprite->packet.alpha = 0.0f;
     }
-    if (car_get_restart_timer(object->car_index) != 0) {
-        object->packet.alpha = 0.0f;
-        object->active = 0;
+    if (car_get_restart_timer(sprite->car_index) != 0) {
+        sprite->packet.alpha = 0.0f;
+        sprite->active = 0;
     }
-    if (object->state == 0x1e) {
-        car_index = object->car_index;
+    if (sprite->state == 0x1e) {
+        car_index = sprite->car_index;
         target = car_get_progress(car_index);
         if (target != 0) {
             if (target->is_reverse == 0) {
-                object->active = 0;
+                sprite->active = 0;
             }
             if ((car_get_flags(car_index) & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE | BODY_FINISHED | BODY_TIME_UP)) != 0) {
-                object->active = 0;
+                sprite->active = 0;
             }
         }
     }
@@ -2320,7 +2320,7 @@ void hud_draw_story_messages(void) {
 #if VERSION != VERSION_JPN
     f32 goal_max_speed;
     u8 destroy_count;
-    CarProgress *rec;
+    CarProgress *progress;
 #endif
     s32 n;
     s32 sixtieth;
@@ -2481,7 +2481,7 @@ void hud_draw_story_messages(void) {
 
 #if VERSION != VERSION_JPN
     if (HUD_SHOWS(camera_get_current_view(), HUD_STORY_CLEAR_TIME)) {
-        rec = game_get_goal_record(car_get_own_player_index(), &goal_max_speed, &destroy_count);
+        progress = game_get_goal_record(car_get_own_player_index(), &goal_max_speed, &destroy_count);
         font_reset();
         font_set_type(FONT_ASC_18x18);
         font_enable_flags(FONT_PROPORTIONAL);
@@ -2495,7 +2495,7 @@ void hud_draw_story_messages(void) {
         font_set_type(FONT_ASC_18x18);
         font_set_scale(1.5f, 1.5f);
         font_set_pos(320.0f, 320.0f);
-        font_printf("%2d'%02d\"%03d\n", rec->total_time.min, rec->total_time.sec, rec->total_time.ms);
+        font_printf("%2d'%02d\"%03d\n", progress->total_time.min, progress->total_time.sec, progress->total_time.ms);
     }
 #endif
 
@@ -2890,7 +2890,7 @@ void hud_draw_course_view(void) {
     f32 alpha;
     s16 a;
     s16 b;
-    AxCourseRecord rec;
+    AxCourseRecord record;
     RaceState setup;
 
     now = game_get_submode_timer();
@@ -2902,11 +2902,11 @@ void hud_draw_course_view(void) {
     value = game_get_lap_count();
     sels_find_cup_course(setup.course_id, &a, &b);
     flag = 0;
-    ax_get_dummy_course_record(b, &rec);
+    ax_get_dummy_course_record(b, &record);
     time = setup.target_time;
-    best = rec.seconds * 1000 + rec.minutes * 60000 + rec.milliseconds;
+    best = record.seconds * 1000 + record.minutes * 60000 + record.milliseconds;
     target = ((time >> 12) & 0xFF) * 1000 + ((time >> 20) & 0xFF) * 60000 + (time & 0xFFF);
-    if (rec.run_count == 0 || best == 0x7FFFF) {
+    if (record.run_count == 0 || best == 0x7FFFF) {
         flag = 1;
     }
     if (best > target) {

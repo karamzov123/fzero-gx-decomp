@@ -135,24 +135,24 @@ void BurnerDisp(void *context) {
 }
 
 void burner_create_car_burners(CarBody *car, CarFmi *fmi) {
-    BurnerObj obj;
+    BurnerObj burner;
     s32 i;
 
-    memset(&obj, 0, sizeof(obj));
-    obj.owner = car;
+    memset(&burner, 0, sizeof(burner));
+    burner.owner = car;
     for (i = 0; i < fmi->burner_count; i++) {
-        obj.type = fmi->burners[i].type;
-        obj.dir = fmi->burners[i].dir;
-        obj.pos = fmi->burners[i].pos;
-        obj.size = fmi->burners[i].strength / 14.0f;
-        obj.color.x = fmi->burners[i].color.x;
-        obj.color.y = fmi->burners[i].color.y;
-        obj.color.z = fmi->burners[i].color.z;
-        obj.boostColor.x = fmi->burners[i].boost_color.x;
-        obj.boostColor.y = fmi->burners[i].boost_color.y;
-        obj.boostColor.z = fmi->burners[i].boost_color.z;
-        obj.brightness = burner_new_burner_brightness;
-        burner_create(&obj);
+        burner.type = fmi->burners[i].type;
+        burner.dir = fmi->burners[i].dir;
+        burner.pos = fmi->burners[i].pos;
+        burner.size = fmi->burners[i].strength / 14.0f;
+        burner.color.x = fmi->burners[i].color.x;
+        burner.color.y = fmi->burners[i].color.y;
+        burner.color.z = fmi->burners[i].color.z;
+        burner.boostColor.x = fmi->burners[i].boost_color.x;
+        burner.boostColor.y = fmi->burners[i].boost_color.y;
+        burner.boostColor.z = fmi->burners[i].boost_color.z;
+        burner.brightness = burner_new_burner_brightness;
+        burner_create(&burner);
     }
 }
 
@@ -218,7 +218,7 @@ void burner_create(BurnerObj *src) {
 }
 
 BurnerObj *burner_alloc(void) {
-    BurnerObj *obj;
+    BurnerObj *burner;
     s8 *used = burner_pool->used;
     s32 n;
 
@@ -231,14 +231,14 @@ BurnerObj *burner_alloc(void) {
         return NULL;
     }
     *used = 1;
-    obj = &burner_pool->objs[120 - n];
-    obj->prev = NULL;
-    obj->next = NULL;
-    return obj;
+    burner = &burner_pool->objs[120 - n];
+    burner->prev = NULL;
+    burner->next = NULL;
+    return burner;
 }
 
-void burner_free(BurnerObj *obj) {
-    burner_pool->used[((uintptr_t)obj - (uintptr_t)burner_pool->objs) / sizeof(BurnerObj)] = 0;
+void burner_free(BurnerObj *burner) {
+    burner_pool->used[((uintptr_t)burner - (uintptr_t)burner_pool->objs) / sizeof(BurnerObj)] = 0;
 }
 
 void burner_link(BurnerObj *obj) {
@@ -262,15 +262,15 @@ void burner_unlink(BurnerObj *obj) {
     }
 }
 
-void burner_flame_init(BurnerObj *obj) {
-    CarBody *owner = obj->owner;
+void burner_flame_init(BurnerObj *burner) {
+    CarBody *owner = burner->owner;
 
-    obj->state = BURNER_NORMAL;
-    obj->curColor = obj->color;
-    obj->frame = effect_rand15() & 1;
+    burner->state = BURNER_NORMAL;
+    burner->curColor = burner->color;
+    burner->frame = effect_rand15() & 1;
     mathutil_mtxA_from_translate(&owner->pos);
     mathutil_mtxA_mult_right(owner->body_mtx);
-    mathutil_mtxA_tf_point(&obj->pos, &obj->worldPos);
+    mathutil_mtxA_tf_point(&burner->pos, &burner->worldPos);
 }
 
 void burner_flame_remove(void) {

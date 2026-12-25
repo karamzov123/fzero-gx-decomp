@@ -1172,29 +1172,29 @@ void ProfileMenuDisp(void *context) {
 }
 
 s32 profile_turntable_machine_view_callback(void *context) {
-    struct ProfileState *obj = context;
+    struct ProfileState *state = context;
     Car *model;
 
-    mathutil_mtxA_from_view_look_at_roll(&obj->eye, &obj->target, 0);
+    mathutil_mtxA_from_view_look_at_roll(&state->eye, &state->target, 0);
     mathutil_mtxA_to_mtxB();
     CalcSingleLight(&light_menu_def);
     mathutil_mtxA_from_identity();
-    mathutil_mtxA_rotate_x((s32)(ANGLE_PER_DEGREE * obj->rot_x));
+    mathutil_mtxA_rotate_x((s32)(ANGLE_PER_DEGREE * state->rot_x));
     mathutil_mtxA_rotate_y((s32)(ANGLE_PER_DEGREE * (game_frame_count % 360)));
     mathutil_mtxA_scale_uniform(2.0f);
     mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
     mathutil_mtxA_from_mtxB_mult_right(av_system_mathutil_data->scratchMtx);
     gxutil_load_pos_nrm_mtxA();
-    model = &profile_machines[obj->car];
+    model = &profile_machines[state->car];
     car_draw(model, 0, model, 0, profile_state.color & 0xFF, 1.0f);
     return 0;
 }
 
 s32 profile_pilot_view_callback(void *context) {
-    struct ProfileState *obj = context;
+    struct ProfileState *state = context;
     s16 i;
 
-    mathutil_mtxA_from_view_look_at_roll(&obj->pilot_eye, &obj->pilot_target, 0);
+    mathutil_mtxA_from_view_look_at_roll(&state->pilot_eye, &state->pilot_target, 0);
     mathutil_mtxA_to_mtxB();
     CalcSingleLight(&light_menu_def);
     {
@@ -1204,17 +1204,17 @@ s32 profile_pilot_view_callback(void *context) {
     mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
     mathutil_mtxA_from_mtxB_mult_right(av_system_mathutil_data->scratchMtx);
     gxutil_load_pos_nrm_mtxA();
-    obj->pilot.rob.pos.x = 0.0f;
-    obj->pilot.rob.pos.y = 0.0f;
-    obj->pilot.rob.pos.z = 0.0f;
-    rob_set_color(&obj->pilot.rob, profile_state.color);
-    rob_draw(&obj->pilot.rob);
-    for (i = 0; i < sels_get_partner_num(obj->car); i++) {
-        obj->partners[i].rob.pos.x = 0.0f;
-        obj->partners[i].rob.pos.y = 0.0f;
-        obj->partners[i].rob.pos.z = 0.0f;
-        rob_set_color(&obj->partners[i].rob, profile_state.color);
-        rob_draw(&obj->partners[i].rob);
+    state->pilot.rob.pos.x = 0.0f;
+    state->pilot.rob.pos.y = 0.0f;
+    state->pilot.rob.pos.z = 0.0f;
+    rob_set_color(&state->pilot.rob, profile_state.color);
+    rob_draw(&state->pilot.rob);
+    for (i = 0; i < sels_get_partner_num(state->car); i++) {
+        state->partners[i].rob.pos.x = 0.0f;
+        state->partners[i].rob.pos.y = 0.0f;
+        state->partners[i].rob.pos.z = 0.0f;
+        rob_set_color(&state->partners[i].rob, profile_state.color);
+        rob_draw(&state->partners[i].rob);
     }
     return 0;
 }
@@ -1409,23 +1409,23 @@ u32 pilot;
 }
 
 s32 profile_machine_preview_view_callback(void *context) {
-    struct ProfileState *obj = context;
+    struct ProfileState *state = context;
     Vec3 offset = { 0.0f, 0.0f, 0.0f };
     Car *model;
 
-    offset.y = -profile_get_machine_model_height(obj->car);
-    mathutil_mtxA_from_view_look_at_roll(&obj->eye, &obj->target, 0);
+    offset.y = -profile_get_machine_model_height(state->car);
+    mathutil_mtxA_from_view_look_at_roll(&state->eye, &state->target, 0);
     mathutil_mtxA_to_mtxB();
     CalcSingleLight(&light_menu_def);
     mathutil_mtxA_from_identity();
-    mathutil_mtxA_rotate_x((s32)(ANGLE_PER_DEGREE * obj->rot_x));
-    mathutil_mtxA_rotate_y((s32)(ANGLE_PER_DEGREE * obj->rot_y));
+    mathutil_mtxA_rotate_x((s32)(ANGLE_PER_DEGREE * state->rot_x));
+    mathutil_mtxA_rotate_y((s32)(ANGLE_PER_DEGREE * state->rot_y));
     mathutil_mtxA_translate(&offset);
     mathutil_mtxA_scale_uniform(2.0f);
     mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
     mathutil_mtxA_from_mtxB_mult_right(av_system_mathutil_data->scratchMtx);
     gxutil_load_pos_nrm_mtxA();
-    model = &profile_machines[obj->car];
+    model = &profile_machines[state->car];
     car_draw(model, 0, model, 0, profile_state.color & 0xFF, 1.0f);
     return 0;
 }

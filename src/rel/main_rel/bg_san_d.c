@@ -102,12 +102,12 @@ void bg_for_noop(void) {
 // Sets up the depth peek of every spot light.
 void bg_for_init_spot_lights(BgForWork *container) {
     s32 count;
-    SpotLight *entry;
+    SpotLight *light;
 
-    entry = container->spots.lights;
-    for (count = container->spots.count; count > 0; count--, entry++) {
-        entry->point_count = 1;
-        spot_light_init_peek(entry);
+    light = container->spots.lights;
+    for (count = container->spots.count; count > 0; count--, light++) {
+        light->point_count = 1;
+        spot_light_init_peek(light);
     }
 }
 
@@ -115,50 +115,50 @@ void bg_for_init_spot_lights(BgForWork *container) {
 
 void bg_for_exit_spot_lights(BgForWork *container) {
     s32 count;
-    SpotLight *entry;
+    SpotLight *light;
 
-    entry = container->spots.lights;
-    for (count = container->spots.count; count > 0; count--, entry++) {
-        spot_light_exit(entry);
+    light = container->spots.lights;
+    for (count = container->spots.count; count > 0; count--, light++) {
+        spot_light_exit(light);
     }
 }
 
 void bg_for_update_spot_lights(BgForWork *container, u32 view_count_mask) {
     u32 saved_arg;
     s32 count;
-    SpotLight *entry;
+    SpotLight *light;
 
     saved_arg = view_count_mask;
-    entry = container->spots.lights;
-    for (count = container->spots.count; count > 0; count--, entry++) {
-        if ((1 & ((entry->flags >> 28)))) {
-            entry->color.x = 0.65f;
-            entry->color.y = 0.75f;
-            entry->color.z = 1.0f;
-        } else if ((entry->flags >> 29) & 1) {
-            entry->color.x = 1.0f;
-            entry->color.y = 0.0f;
-            entry->color.z = 0.0f;
+    light = container->spots.lights;
+    for (count = container->spots.count; count > 0; count--, light++) {
+        if ((1 & ((light->flags >> 28)))) {
+            light->color.x = 0.65f;
+            light->color.y = 0.75f;
+            light->color.z = 1.0f;
+        } else if ((light->flags >> 29) & 1) {
+            light->color.x = 1.0f;
+            light->color.y = 0.0f;
+            light->color.z = 0.0f;
         } else {
-            entry->color.x = PPC_FABS(mathutil_sin(
+            light->color.x = PPC_FABS(mathutil_sin(
                 (ANGLE_PER_DEGREE * game_frame_count)));
-            entry->color.y = PPC_FABS(mathutil_sin(
+            light->color.y = PPC_FABS(mathutil_sin(
                 ((((game_frame_count) * ANGLE_PER_DEGREE) * 0.5))));
-            entry->color.z = PPC_FABS(mathutil_sin(
+            light->color.z = PPC_FABS(mathutil_sin(
                 (2.0 * (ANGLE_PER_DEGREE * game_frame_count))));
         }
-        spot_light_update_rot(entry, saved_arg);
+        spot_light_update_rot(light, saved_arg);
     }
 }
 
 // Apply the supplied argument to each active entry in the container.
 void bg_for_draw_spot_lights(BgForWork *container, u32 view_count_mask) {
     s32 count;
-    SpotLight *entry;
+    SpotLight *light;
 
-    entry = container->spots.lights;
-    for (count = container->spots.count; count > 0; count--, entry++) {
-        spot_light_draw(entry, view_count_mask);
+    light = container->spots.lights;
+    for (count = container->spots.count; count > 0; count--, light++) {
+        spot_light_draw(light, view_count_mask);
     }
 }
 
@@ -287,13 +287,13 @@ void bg_for_draw_green_light(OrdTblNode *node) {
 void bg_for_spawn_smoke(void) {
     CourseFile **global;
     s32 i;
-    CourseSpawn *entry;
+    CourseSpawn *spawn;
 
     global = &stcoli_data;
-    entry = (*global)->spawns;
-    for (i = 0; i < (*global)->spawn_count; i++, entry++) {
-        if (entry->flags & SPAWN_SMOKE) {
-            bg_lig_spawn_smoke(&entry->pos, 6.0f);
+    spawn = (*global)->spawns;
+    for (i = 0; i < (*global)->spawn_count; i++, spawn++) {
+        if (spawn->flags & SPAWN_SMOKE) {
+            bg_lig_spawn_smoke(&spawn->pos, 6.0f);
         }
     }
 }
@@ -305,19 +305,19 @@ enum {
     FOR_MODEL_FOR_EFF_GRNLIG
 };
 
-s32 bg_for_register_model(s32 value, AvModelEntry *entry) {
+s32 bg_for_register_model(s32 value, AvModelEntry *model_entry) {
     BgForWork *obj;
 
     obj = current_background.work;
     switch (value) {
     case FOR_MODEL_FOR_EFF_HA01:
-        obj->leaf_model = entry->model;
+        obj->leaf_model = model_entry->model;
         break;
     case FOR_MODEL_FOR_RENZ_FREA:
-        obj->flare.model = entry->model;
+        obj->flare.model = model_entry->model;
         break;
     case FOR_MODEL_FOR_EFF_GRNLIG:
-        obj->green_light_model = entry->model;
+        obj->green_light_model = model_entry->model;
         break;
     }
     return 1;

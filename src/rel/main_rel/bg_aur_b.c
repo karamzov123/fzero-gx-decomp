@@ -45,8 +45,8 @@ MachineRecord *parts_color_record;
 s16 parts_color_kind;
 s16 parts_color_part_id;
 
-void parts_set_color_record(MachineRecord *data) {
-    parts_color_record = data;
+void parts_set_color_record(MachineRecord *machine) {
+    parts_color_record = machine;
 }
 
 u32 parts_get_default_color(s16 part, s16 column) {
@@ -148,20 +148,20 @@ static inline void color_scale(GXColor *c, f32 k) {
 }
 
 void parts_color_callback(AvMaterialCall *call) {
-    MachineRecord *data;
+    MachineRecord *machine;
     s16 idx;
     s16 i;
     u32 color;
     AvMaterial *mat;
     GXColor c;
 
-    data = parts_color_record;
+    machine = parts_color_record;
     idx = parts_color_kind;
     for (i = 0; i < 1; i++) {
-        if (data == NULL || (data->flags & MACHINE_IN_USE) == 0 || (data->flags & MACHINE_FROM_PARTS) == 0) {
+        if (machine == NULL || (machine->flags & MACHINE_IN_USE) == 0 || (machine->flags & MACHINE_FROM_PARTS) == 0) {
             color = parts_get_default_color(parts_color_part_id, i);
         } else {
-            color = data->parts[idx].colors[i];
+            color = machine->parts[idx].colors[i];
         }
         mat = call->material;
         if (mat->id == (u8)color) {

@@ -1842,12 +1842,12 @@ s32 pilotpoint_offer_part_view_callback(void *context) {
 
 s32 pilotpoint_offer_pilot_view_callback(void *context) {
     s16 *pilot_index = context;
-    Rob *obj;
+    Rob *rob;
     s16 id;
     s16 i;
 
-    obj = pilotpoint_offer_pilot_models[*pilot_index].robs;
-    id = sels_get_chara_car(obj->character);
+    rob = pilotpoint_offer_pilot_models[*pilot_index].robs;
+    id = sels_get_chara_car(rob->character);
     pilotpoint_camera.pos.x = 0.55 * -mathutil_sin(0xEEE);
     pilotpoint_camera.pos.y = 0.83f;
     pilotpoint_camera.pos.z = 0.55 * -mathutil_sin(0x4EEE);
@@ -1863,16 +1863,16 @@ s32 pilotpoint_offer_pilot_view_callback(void *context) {
     pilotpoint_load_light();
     mathutil_mtxA_from_mtxB();
 
-    obj->pos.x = 0.0f;
-    obj->pos.y = 0.0f;
-    obj->pos.z = 0.0f;
-    rob_draw(obj);
+    rob->pos.x = 0.0f;
+    rob->pos.y = 0.0f;
+    rob->pos.z = 0.0f;
+    rob_draw(rob);
     for (i = 0; i < sels_get_partner_num(id); i++) {
-        obj = obj + i + 1;
-        obj->pos.x = 0.0f;
-        obj->pos.y = 0.0f;
-        obj->pos.z = 0.0f;
-        rob_draw(obj);
+        rob = rob + i + 1;
+        rob->pos.x = 0.0f;
+        rob->pos.y = 0.0f;
+        rob->pos.z = 0.0f;
+        rob_draw(rob);
     }
     return 0;
 }
@@ -1967,12 +1967,12 @@ static inline Rob *pilotpoint_find_preview_pilot(void) {
 }
 
 s32 pilotpoint_preview_pilot_view_callback(void *context) {
-    Rob *obj;
+    Rob *rob;
     s16 id;
     s16 i;
 
-    obj = pilotpoint_find_preview_pilot();
-    id = sels_get_chara_car(obj->character);
+    rob = pilotpoint_find_preview_pilot();
+    id = sels_get_chara_car(rob->character);
     pilotpoint_camera.pos.x = 0.55 * -mathutil_sin(0xEEE);
     pilotpoint_camera.pos.y = 0.83f;
     pilotpoint_camera.pos.z = 0.55 * -mathutil_sin(0x4EEE);
@@ -1988,16 +1988,16 @@ s32 pilotpoint_preview_pilot_view_callback(void *context) {
     pilotpoint_load_light();
     mathutil_mtxA_from_mtxB();
 
-    obj->pos.x = 0.0f;
-    obj->pos.y = 0.0f;
-    obj->pos.z = 0.0f;
-    rob_draw(obj);
+    rob->pos.x = 0.0f;
+    rob->pos.y = 0.0f;
+    rob->pos.z = 0.0f;
+    rob_draw(rob);
     for (i = 0; i < sels_get_partner_num(id); i++) {
-        obj = obj + i + 1;
-        obj->pos.x = 0.0f;
-        obj->pos.y = 0.0f;
-        obj->pos.z = 0.0f;
-        rob_draw(obj);
+        rob = rob + i + 1;
+        rob->pos.x = 0.0f;
+        rob->pos.y = 0.0f;
+        rob->pos.z = 0.0f;
+        rob_draw(rob);
     }
     return 0;
 }
@@ -2446,45 +2446,45 @@ static inline s32 pilotpoint_is_flash_over(void) {
 }
 
 void pilotpoint_draw_pilot_view(void) {
-    FontDrawPacket s;
+    FontDrawPacket packet;
     f32 scale;
 
-    s = sprite_default_packet;
+    packet = sprite_default_packet;
     scale = screen_get_xfb_height() / 480.0f;
     pilotpoint_preview_pilot_scissor.x = 0x117;
     pilotpoint_preview_pilot_scissor.width = 0x54;
     pilotpoint_preview_pilot_scissor.y = 314.0f * scale;
     pilotpoint_preview_pilot_scissor.height = 84.0f * scale;
-    s.x = 321.0f;
-    s.y = 356.0f;
-    s.z = 50.0f;
+    packet.x = 321.0f;
+    packet.y = 356.0f;
+    packet.z = 50.0f;
 
     pilotpoint_find_preview_pilot_index();
 
-    s.flags = SPRITE_CALLBACK | SPRITE_CENTER;
-    s.scale_y = 0.75f;
-    s.scale_x = 0.75f;
-    s.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))pilotpoint_set_preview_pilot_scissor;
-    render_view_draw_as_sprite(pilotpoint_pilot_view, &s, pilotpoint_preview_pilot_view_callback, NULL);
+    packet.flags = SPRITE_CALLBACK | SPRITE_CENTER;
+    packet.scale_y = 0.75f;
+    packet.scale_x = 0.75f;
+    packet.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))pilotpoint_set_preview_pilot_scissor;
+    render_view_draw_as_sprite(pilotpoint_pilot_view, &packet, pilotpoint_preview_pilot_view_callback, NULL);
 
     {
         GXColor magenta = {0xFF, 0x00, 0xFF, 0xFF};
         GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
-        s = sprite_default_packet;
-        s.image = BMP_WHITE_MASK8X8;
-        s.flags = SPRITE_CENTER;
-        s.x = 321.0f;
-        s.y = 356.0f;
-        s.z = 51.0f;
-        s.color = magenta;
-        s.alpha = 0.3f;
+        packet = sprite_default_packet;
+        packet.image = BMP_WHITE_MASK8X8;
+        packet.flags = SPRITE_CENTER;
+        packet.x = 321.0f;
+        packet.y = 356.0f;
+        packet.z = 51.0f;
+        packet.color = magenta;
+        packet.alpha = 0.3f;
         if ((pilotpoint_exchange.flags & EXCHANGE_PILOT_FLASHES) && !pilotpoint_is_flash_over()) {
             if (game_frame_count % 3 != 0) {
-                s.color = c;
+                packet.color = c;
             }
-            sprite_draw_nine_slice(&s, 88.0f, 88.0f, 2.0f, 2.0f);
+            sprite_draw_nine_slice(&packet, 88.0f, 88.0f, 2.0f, 2.0f);
         } else if (pilotpoint_exchange.offers[pilotpoint_exchange.cursor].flags & OFFER_PILOT) {
-            sprite_draw_nine_slice(&s, 88.0f, 88.0f, 2.0f, 2.0f);
+            sprite_draw_nine_slice(&packet, 88.0f, 88.0f, 2.0f, 2.0f);
         }
     }
 }
@@ -2527,7 +2527,7 @@ static inline void pilotpoint_get_bought_part_slots(s16 *pa, s16 *pb, s16 *pc) {
 }
 
 /* The chosen machine's own graph: its parts, its stats and the yellow outline (the active one follows in pilotpoint_draw_machine_specs). */
-static inline void draw_selected_graph(s16 x, s16 y, MachineParameterRecord *rec) {
+static inline void draw_selected_graph(s16 x, s16 y, MachineParameterRecord *parameters) {
     static const GXColor color = {0xFF, 0xFF, 0x00, 0x00};
 
     s16 a, b, c;
@@ -2536,7 +2536,7 @@ static inline void draw_selected_graph(s16 x, s16 y, MachineParameterRecord *rec
     a = pilotpoint_get_preview_part_models()[a][0].index;
     b = pilotpoint_get_preview_part_models()[b][1].index;
     c = pilotpoint_get_preview_part_models()[c][2].index;
-    sels_disp_param_graph(x + 0x4B, y + 0x4B, 10, parts_calc_car_parameters(a, b, c, rec), BMP_CONF_GRAPH, color, 0, 0.3f);
+    sels_disp_param_graph(x + 0x4B, y + 0x4B, 10, parts_calc_car_parameters(a, b, c, parameters), BMP_CONF_GRAPH, color, 0, 0.3f);
 }
 
 void pilotpoint_draw_machine_specs(s16 x, s16 y) {
@@ -2706,33 +2706,33 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
  * into pilotpoint_garage_disp, the only caller. The link strips this out-of-line copy (strip_allow.txt); its literals stay
  * here. */
 static void pilotpoint_draw_machine_view(void) {
-    FontDrawPacket s;
+    FontDrawPacket packet;
 
-    s = sprite_default_packet;
-    s.x = 492.0f;
-    s.y = 332.0f;
-    s.z = 40.0f;
-    s.flags = SPRITE_CENTER;
-    render_view_draw_as_sprite(pilotpoint_machine_view, &s, pilotpoint_preview_machine_view_callback, NULL);
+    packet = sprite_default_packet;
+    packet.x = 492.0f;
+    packet.y = 332.0f;
+    packet.z = 40.0f;
+    packet.flags = SPRITE_CENTER;
+    render_view_draw_as_sprite(pilotpoint_machine_view, &packet, pilotpoint_preview_machine_view_callback, NULL);
 
     {
         static const GXColor pink = {0xFF, 0x00, 0xFF, 0xFF};
         GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
-        s = sprite_default_packet;
-        s.image = BMP_CONF_W;
-        s.flags = SPRITE_CENTER;
-        s.x = 492.0f;
-        s.y = 322.0f;
-        s.z = 41.0f;
-        s.color = pink;
-        s.alpha = 0.3f;
+        packet = sprite_default_packet;
+        packet.image = BMP_CONF_W;
+        packet.flags = SPRITE_CENTER;
+        packet.x = 492.0f;
+        packet.y = 322.0f;
+        packet.z = 41.0f;
+        packet.color = pink;
+        packet.alpha = 0.3f;
         if ((pilotpoint_exchange.flags & EXCHANGE_PART_FLASHES) && !pilotpoint_is_flash_over()) {
             if (game_frame_count % 3 != 0) {
-                s.color = c;
+                packet.color = c;
             }
-            sprite_draw_nine_slice(&s, 238.0f, 156.0f, 8.0f, 8.0f);
+            sprite_draw_nine_slice(&packet, 238.0f, 156.0f, 8.0f, 8.0f);
         } else if (pilotpoint_exchange.offers[pilotpoint_exchange.cursor].flags & OFFER_PART) {
-            sprite_draw_nine_slice(&s, 238.0f, 156.0f, 8.0f, 8.0f);
+            sprite_draw_nine_slice(&packet, 238.0f, 156.0f, 8.0f, 8.0f);
         }
     }
 }
@@ -4629,13 +4629,13 @@ void pilotpoint_draw_card_messages(f32 alpha) {
 }
 
 u8 pilotpoint_has_password(void) {
-    AxCourseRecord rec;
+    AxCourseRecord record;
 
     if (race_select.mode == SELECT_MODE_AX_RACE) {
         return 0;
     }
-    ax_get_dummy_course_record(ax_get_course_index(race_select.course), &rec);
-    if (rec.minutes == 8 && rec.seconds == 44 && rec.milliseconds == 287) {
+    ax_get_dummy_course_record(ax_get_course_index(race_select.course), &record);
+    if (record.minutes == 8 && record.seconds == 44 && record.milliseconds == 287) {
         return 0;
     }
     return 1;

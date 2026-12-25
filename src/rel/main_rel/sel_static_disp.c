@@ -1017,7 +1017,7 @@ s32 sels_car_view_callback(SelMachineConfig *ctx, f32 unused_value)
     MachineRecord *entry;
     s16 index;
     s16 selected;
-    EmbProjection *object;
+    EmbProjection *projection;
     Car *target;
     u8 old_lod;
     u32 flags;
@@ -1127,15 +1127,15 @@ s32 sels_car_view_callback(SelMachineConfig *ctx, f32 unused_value)
                 EmbProjectionDummyObjPutMain(sels_get_emb_projection(selected));
             }
         } else if (mode_current_submode == SMD_GAME_TOP) {
-            object = (void *)car_get_emblem_work((u8)selected);
-            if (!object) return 0;
-            target = object->car;
+            projection = (void *)car_get_emblem_work((u8)selected);
+            if (!projection) return 0;
+            target = projection->car;
             if (selected >= 4) return 0;
             if (entry->entrant.emblem_count == 0) return 0;
             if (!target) return 0;
-            if (object) {
+            if (projection) {
                 old_lod = target->lod;
-                flags = object->flags;
+                flags = projection->flags;
                 mathutil_mtxA_from_mtxB_mult_right(matrix);
                 gxutil_load_pos_nrm_mtxA();
                 if (race_select.mode == RACE_MODE_VS_BATTLE) {
@@ -1144,11 +1144,11 @@ s32 sels_car_view_callback(SelMachineConfig *ctx, f32 unused_value)
                     target->flags &= ~CAR_FLAG_DESTROYED;
                     target->lod = CARLOD_HI;
                 }
-                object->draw = emb_projection_draw_part_placed;
-                object->flags = PROJECTION_ALWAYS;
-                EmbProjectionDummyObjPutMain(object);
-                object->draw = emb_projection_draw_on_car;
-                object->flags = flags;
+                projection->draw = emb_projection_draw_part_placed;
+                projection->flags = PROJECTION_ALWAYS;
+                EmbProjectionDummyObjPutMain(projection);
+                projection->draw = emb_projection_draw_on_car;
+                projection->flags = flags;
                 target->lod = old_lod;
             }
         }
@@ -1933,71 +1933,71 @@ void sels_disp_machine_config_title(void) {
 }
 
 void SelS_DispSpriteBG(void) {
-    FontDrawPacket p;
+    FontDrawPacket packet;
 
-    p = sprite_default_packet;
-    p.image = BMP_SEL_BG_TOP;
-    p.x = 0.0f;
-    p.y = 0.0f;
-    p.z = 100.0f;
-    SprToBuf(&p);
+    packet = sprite_default_packet;
+    packet.image = BMP_SEL_BG_TOP;
+    packet.x = 0.0f;
+    packet.y = 0.0f;
+    packet.z = 100.0f;
+    SprToBuf(&packet);
 
-    p = sprite_default_packet;
-    p.image = BMP_SEL_BG_TOP2;
-    p.x = 320.0f;
-    p.y = 0.0f;
-    p.z = 120.0f;
-    SprToBuf(&p);
+    packet = sprite_default_packet;
+    packet.image = BMP_SEL_BG_TOP2;
+    packet.x = 320.0f;
+    packet.y = 0.0f;
+    packet.z = 120.0f;
+    SprToBuf(&packet);
 
-    p = sprite_default_packet;
-    p.image = BMP_SEL_BG_BOTTOM;
-    p.x = 0.0f;
-    p.y = 436.0f;
-    p.z = 300.0f;
-    SprToBuf(&p);
+    packet = sprite_default_packet;
+    packet.image = BMP_SEL_BG_BOTTOM;
+    packet.x = 0.0f;
+    packet.y = 436.0f;
+    packet.z = 300.0f;
+    SprToBuf(&packet);
 
     if (screen_is_wide() != 0) {
-        p = sprite_default_packet;
-        p.image = BMP_SEL_BG_TOP_WIDE;
-        sprite_set_image_rect(&p, p.image, 0, 0, (((bitmap_get_image_width(p.image)) >> 1) & 0x7FFF),
-                              bitmap_get_image_height(p.image));
-        p.x = -107.0f;
-        p.y = 0.0f;
-        p.z = 121.0f;
-        SprToBuf(&p);
+        packet = sprite_default_packet;
+        packet.image = BMP_SEL_BG_TOP_WIDE;
+        sprite_set_image_rect(&packet, packet.image, 0, 0, (((bitmap_get_image_width(packet.image)) >> 1) & 0x7FFF),
+                              bitmap_get_image_height(packet.image));
+        packet.x = -107.0f;
+        packet.y = 0.0f;
+        packet.z = 121.0f;
+        SprToBuf(&packet);
 
-        p = sprite_default_packet;
-        p.image = BMP_SEL_BG_TOP_WIDE;
-        sprite_set_image_rect(&p, p.image, (((bitmap_get_image_width(p.image)) >> 1) & 0x7FFF), 0,
-                              (((bitmap_get_image_width(p.image)) >> 1) & 0x7FFF),
-                              bitmap_get_image_height(p.image));
-        p.x = 747.0f;
-        p.y = 0.0f;
-        p.z = 122.0f;
-        p.flags = SPRITE_TOP_RIGHT;
-        SprToBuf(&p);
+        packet = sprite_default_packet;
+        packet.image = BMP_SEL_BG_TOP_WIDE;
+        sprite_set_image_rect(&packet, packet.image, (((bitmap_get_image_width(packet.image)) >> 1) & 0x7FFF), 0,
+                              (((bitmap_get_image_width(packet.image)) >> 1) & 0x7FFF),
+                              bitmap_get_image_height(packet.image));
+        packet.x = 747.0f;
+        packet.y = 0.0f;
+        packet.z = 122.0f;
+        packet.flags = SPRITE_TOP_RIGHT;
+        SprToBuf(&packet);
 
-        p = sprite_default_packet;
-        p.image = BMP_SEL_BG_BOTTOM_WIDE;
-        sprite_set_image_rect(&p, p.image, 0, 0, (((bitmap_get_image_width(p.image)) >> 1) & 0x7FFF),
-                              bitmap_get_image_height(p.image));
-        p.x = -107.0f;
-        p.y = 421.0f;
-        p.z = 302.0f;
-        p.scale_y *= 0.98f;
-        SprToBuf(&p);
+        packet = sprite_default_packet;
+        packet.image = BMP_SEL_BG_BOTTOM_WIDE;
+        sprite_set_image_rect(&packet, packet.image, 0, 0, (((bitmap_get_image_width(packet.image)) >> 1) & 0x7FFF),
+                              bitmap_get_image_height(packet.image));
+        packet.x = -107.0f;
+        packet.y = 421.0f;
+        packet.z = 302.0f;
+        packet.scale_y *= 0.98f;
+        SprToBuf(&packet);
 
-        p = sprite_default_packet;
-        p.image = BMP_SEL_BG_BOTTOM_WIDE;
-        sprite_set_image_rect(&p, p.image, (((bitmap_get_image_width(p.image)) >> 1) & 0x7FFF), 0,
-                              (((bitmap_get_image_width(p.image)) >> 1) & 0x7FFF),
-                              bitmap_get_image_height(p.image));
-        p.x = 747.0f;
-        p.y = 421.0f;
-        p.z = 302.0f;
-        p.scale_y *= 0.98f;
-        p.flags = SPRITE_TOP_RIGHT;
-        SprToBuf(&p);
+        packet = sprite_default_packet;
+        packet.image = BMP_SEL_BG_BOTTOM_WIDE;
+        sprite_set_image_rect(&packet, packet.image, (((bitmap_get_image_width(packet.image)) >> 1) & 0x7FFF), 0,
+                              (((bitmap_get_image_width(packet.image)) >> 1) & 0x7FFF),
+                              bitmap_get_image_height(packet.image));
+        packet.x = 747.0f;
+        packet.y = 421.0f;
+        packet.z = 302.0f;
+        packet.scale_y *= 0.98f;
+        packet.flags = SPRITE_TOP_RIGHT;
+        SprToBuf(&packet);
     }
 }
 
@@ -2596,20 +2596,20 @@ static void sel_static_disp_stripped_scales(f32 *out) {
 }
 
 void sels_get_car_ratings(int index, void* body, void* boost, void* grip, s16 player) {
-    MachineRecord *entry;
+    MachineRecord *machine;
 
     if ((s16)index >= 0x29) {
-        entry = sels_get_machine_records();
-        if (entry == game_get_machine_records_ptr()) {
-            entry += player;
+        machine = sels_get_machine_records();
+        if (machine == game_get_machine_records_ptr()) {
+            machine += player;
         } else {
-            entry = entry + ((s16)index - 0x29);
+            machine = machine + ((s16)index - 0x29);
         }
 
-        if (entry->flags & MACHINE_FROM_PARTS) {
+        if (machine->flags & MACHINE_FROM_PARTS) {
             sels_get_custom_car_ratings(index, body, boost, grip, player);
         } else {
-            sels_get_stock_car_ratings(entry->car, body, boost, grip, player);
+            sels_get_stock_car_ratings(machine->car, body, boost, grip, player);
         }
     } else {
         sels_get_stock_car_ratings(index, body, boost, grip, player);
@@ -2694,25 +2694,25 @@ void sels_disp_balance_bar(u32 layout, s32 x, s32 y, u32 car, s32 player) {
     };
     FontDrawPacket back;
     FontDrawPacket draw;
-    PanelConfig *p = &table[layout];
+    PanelConfig *panel = &table[layout];
     f32 pulse;
     f32 fade;
     s32 position;
     u8 value;
     back = sprite_default_packet;
-    back.image = p->id;
+    back.image = panel->id;
     back.x = x;
-    back.y = y + p->y;
+    back.y = y + panel->y;
     back.z = 8.0f;
     SprToBuf(&back);
 
     back = sprite_default_packet;
     back.image = BMP_WHITE_MASK8X8;
-    back.x = x + p->bgX;
-    back.y = y + p->bgY;
+    back.x = x + panel->bgX;
+    back.y = y + panel->bgY;
     back.z = 6.0f;
-    back.scale_x *= (p->w - 16.0f) / bitmap_get_image_width(BMP_WHITE_MASK8X8);
-    back.scale_y *= p->h / bitmap_get_image_height(back.image);
+    back.scale_x *= (panel->w - 16.0f) / bitmap_get_image_width(BMP_WHITE_MASK8X8);
+    back.scale_y *= panel->h / bitmap_get_image_height(back.image);
     back.alpha = 0.0f;
     back.flags = SPRITE_CALLBACK;
     back.vertex_callback_param = player;
@@ -2725,31 +2725,31 @@ void sels_disp_balance_bar(u32 layout, s32 x, s32 y, u32 car, s32 player) {
         pulse = 0.4f + ((0.6f * (1.0f + mathutil_sin((s32)((65536.0f * (game_frame_count % 60)) / 60.0f)))) / 2.0f);
     }
     value = race_select.balance[player];
-    position = (x + p->x) + 16.0f * (100 - value) / 100.0f + (p->w - 2.0f) * value / 100.0f;
+    position = (x + panel->x) + 16.0f * (100 - value) / 100.0f + (panel->w - 2.0f) * value / 100.0f;
     draw = sprite_default_packet;
     draw.image = BMP_SEL_SETTING_ARROW;
     draw.x = position;
-    draw.y = y + p->barY;
+    draw.y = y + panel->barY;
     draw.z = 5.0f;
     fade = 1.0f - (0.5f * pulse);
     draw.flags = SPRITE_TOP;
     draw.alpha = fade;
     SprToBuf(&draw);
-    if (position > 16.0f + (x + p->x)) {
+    if (position > 16.0f + (x + panel->x)) {
         draw = sprite_default_packet;
         draw.image = BMP_SEL_SETTING_ARROW_B;
         draw.x = position - 12;
-        draw.y = y + p->barY;
+        draw.y = y + panel->barY;
         draw.z = 5.0f;
         draw.flags = SPRITE_TOP_RIGHT;
         draw.alpha = pulse;
         SprToBuf(&draw);
     }
-    if (position < p->w + (x + p->x) - 2.0f) {
+    if (position < panel->w + (x + panel->x) - 2.0f) {
         draw = sprite_default_packet;
         draw.image = BMP_SEL_SETTING_ARROW_B;
         draw.x = position + 12;
-        draw.y = y + p->barY;
+        draw.y = y + panel->barY;
         draw.z = 5.0f;
         draw.flags = SPRITE_FLIP_X | SPRITE_TOP_LEFT;
         draw.alpha = pulse;
@@ -2758,9 +2758,9 @@ void sels_disp_balance_bar(u32 layout, s32 x, s32 y, u32 car, s32 player) {
     draw = sprite_default_packet;
     draw.image = BMP_SEL_SETTING_ARROW_BAR;
     draw.x = position;
-    draw.y = y + p->barY;
+    draw.y = y + panel->barY;
     draw.z = 5.5f;
-    draw.scale_y = p->barH / bitmap_get_image_height(draw.image);
+    draw.scale_y = panel->barH / bitmap_get_image_height(draw.image);
     draw.flags = SPRITE_BOTTOM;
     draw.alpha = fade;
     SprToBuf(&draw);
@@ -2771,26 +2771,26 @@ void sels_disp_balance_bar(u32 layout, s32 x, s32 y, u32 car, s32 player) {
         draw = sprite_default_packet;
         draw.image = BMP_SEL_SETTING_MOJI;
         sprite_set_image_rect(&draw, BMP_SEL_SETTING_MOJI, 0, 0, left_widths[main_language], 20);
-        draw.x = x + p->leftX;
-        draw.y = y + p->barY;
+        draw.x = x + panel->leftX;
+        draw.y = y + panel->barY;
         draw.z = 7.0f;
         draw.flags = SPRITE_TOP_LEFT;
-        if (position < 16.0f + (x + p->x) + left_widths[main_language]) draw.alpha = 0.4f;
+        if (position < 16.0f + (x + panel->x) + left_widths[main_language]) draw.alpha = 0.4f;
         SprToBuf(&draw);
         draw = sprite_default_packet;
         draw.image = BMP_SEL_SETTING_MOJI;
         sprite_set_image_rect(&draw, BMP_SEL_SETTING_MOJI, (72 - right_widths[main_language]), 20, right_widths[main_language], 20);
-        draw.x = x + p->rightX;
-        draw.y = y + p->barY;
+        draw.x = x + panel->rightX;
+        draw.y = y + panel->barY;
         draw.z = 7.0f;
         draw.flags = SPRITE_TOP_RIGHT;
-        if (position > p->w + (x + p->x) - 16.0f - right_widths[main_language]) draw.alpha = 0.4f;
+        if (position > panel->w + (x + panel->x) - 16.0f - right_widths[main_language]) draw.alpha = 0.4f;
         SprToBuf(&draw);
         if ((s32)layout != 0) {
             font_reset();
             font_set_type(FONT_ASC_14x16);
             font_set_spacing(-4.0f, 0.0f);
-            font_set_pos(x + p->textX, y + p->textY);
+            font_set_pos(x + panel->textX, y + panel->textY);
             font_print("BALANCE");
         }
     }
@@ -2826,7 +2826,7 @@ static const GXColor sels_message_bar_ends_color = {0x00, 0x00, 0x00, 0xFF};
 static const GXColor sels_message_bar_right_color = {0x00, 0x00, 0x00, 0xFF};
 
 void sels_disp_message_bar_sized(const char *message, s32 ac_mode) {
-    FontDrawPacket p;
+    FontDrawPacket packet;
     s32 right;
     f32 scroll_period;
     f32 scroll_offset;
@@ -2875,67 +2875,67 @@ void sels_disp_message_bar_sized(const char *message, s32 ac_mode) {
     font_print(message);
     font_set_clip_enabled(0);
     if (screen_is_wide() != 0) {
-        p = sprite_default_packet;
-        p.image = BMP_COM_GRADATION_CHIP;
-        p.x = 320.0f;
-        p.y = 27.0f;
-        p.color = sels_message_bar_wide_ends_color;
-        p.scale_x = p.scale_x * (BAR_END_WIDTH / bitmap_get_image_width(BMP_COM_GRADATION_CHIP));
-        p.scale_y = p.scale_y * (BAR_HEIGHT / bitmap_get_image_height(p.image));
-        p.z = 90.0f;
-        p.flags = SPRITE_FLIP_X;
-        SprToBuf(&p);
-        p.x = 715.0f;
-        p.flags = 0;
-        SprToBuf(&p);
+        packet = sprite_default_packet;
+        packet.image = BMP_COM_GRADATION_CHIP;
+        packet.x = 320.0f;
+        packet.y = 27.0f;
+        packet.color = sels_message_bar_wide_ends_color;
+        packet.scale_x = packet.scale_x * (BAR_END_WIDTH / bitmap_get_image_width(BMP_COM_GRADATION_CHIP));
+        packet.scale_y = packet.scale_y * (BAR_HEIGHT / bitmap_get_image_height(packet.image));
+        packet.z = 90.0f;
+        packet.flags = SPRITE_FLIP_X;
+        SprToBuf(&packet);
+        packet.x = 715.0f;
+        packet.flags = 0;
+        SprToBuf(&packet);
 
-        p = sprite_default_packet;
-        p.image = BMP_WHITE_MASK8X8;
-        p.x = (s16)right;
-        p.y = 27.0f;
-        p.z = 90.0f;
-        p.color = sels_message_bar_wide_right_color;
-        p.scale_x = p.scale_x * (16.0f / bitmap_get_image_height(BMP_WHITE_MASK8X8));
-        p.scale_y = p.scale_y * (BAR_HEIGHT / bitmap_get_image_height(p.image));
-        p.flags = SPRITE_TOP_RIGHT;
-        SprToBuf(&p);
+        packet = sprite_default_packet;
+        packet.image = BMP_WHITE_MASK8X8;
+        packet.x = (s16)right;
+        packet.y = 27.0f;
+        packet.z = 90.0f;
+        packet.color = sels_message_bar_wide_right_color;
+        packet.scale_x = packet.scale_x * (16.0f / bitmap_get_image_height(BMP_WHITE_MASK8X8));
+        packet.scale_y = packet.scale_y * (BAR_HEIGHT / bitmap_get_image_height(packet.image));
+        packet.flags = SPRITE_TOP_RIGHT;
+        SprToBuf(&packet);
 
-        p = sprite_default_packet;
-        p.image = BMP_WHITE_MASK8X8;
-        p.x = -106.0f;
-        p.y = 27.0f;
-        p.z = 90.0f;
-        p.color = sels_message_bar_wide_left_color;
-        p.scale_x = p.scale_x * (120.0f / bitmap_get_image_height(BMP_WHITE_MASK8X8));
-        p.scale_y = p.scale_y * (BAR_HEIGHT / bitmap_get_image_height(p.image));
-        SprToBuf(&p);
+        packet = sprite_default_packet;
+        packet.image = BMP_WHITE_MASK8X8;
+        packet.x = -106.0f;
+        packet.y = 27.0f;
+        packet.z = 90.0f;
+        packet.color = sels_message_bar_wide_left_color;
+        packet.scale_x = packet.scale_x * (120.0f / bitmap_get_image_height(BMP_WHITE_MASK8X8));
+        packet.scale_y = packet.scale_y * (BAR_HEIGHT / bitmap_get_image_height(packet.image));
+        SprToBuf(&packet);
     } else {
-        p = sprite_default_packet;
-        p.image = BMP_COM_GRADATION_CHIP;
-        p.x = 320.0f;
-        p.y = 27.0f;
-        p.color = sels_message_bar_ends_color;
-        p.scale_x = p.scale_x * (BAR_END_WIDTH / bitmap_get_image_width(BMP_COM_GRADATION_CHIP));
-        p.scale_y = p.scale_y * (BAR_HEIGHT / bitmap_get_image_height(p.image));
-        p.z = 90.0f;
-        p.flags = SPRITE_FLIP_X;
-        SprToBuf(&p);
-        p.x = ac_mode != 0 ? 520 : 616;
-        p.flags = 0;
-        SprToBuf(&p);
+        packet = sprite_default_packet;
+        packet.image = BMP_COM_GRADATION_CHIP;
+        packet.x = 320.0f;
+        packet.y = 27.0f;
+        packet.color = sels_message_bar_ends_color;
+        packet.scale_x = packet.scale_x * (BAR_END_WIDTH / bitmap_get_image_width(BMP_COM_GRADATION_CHIP));
+        packet.scale_y = packet.scale_y * (BAR_HEIGHT / bitmap_get_image_height(packet.image));
+        packet.z = 90.0f;
+        packet.flags = SPRITE_FLIP_X;
+        SprToBuf(&packet);
+        packet.x = ac_mode != 0 ? 520 : 616;
+        packet.flags = 0;
+        SprToBuf(&packet);
 
-        p = sprite_default_packet;
-        p.image = BMP_WHITE_MASK8X8;
-        p.x = 640.0f;
-        p.y = 27.0f;
-        p.z = 90.0f;
-        p.color = sels_message_bar_right_color;
+        packet = sprite_default_packet;
+        packet.image = BMP_WHITE_MASK8X8;
+        packet.x = 640.0f;
+        packet.y = 27.0f;
+        packet.z = 90.0f;
+        packet.color = sels_message_bar_right_color;
         if (race_select.flags & SELECT_AX) {
-            p.scale_x = p.scale_x * (16.0f / bitmap_get_image_height(BMP_WHITE_MASK8X8));
+            packet.scale_x = packet.scale_x * (16.0f / bitmap_get_image_height(BMP_WHITE_MASK8X8));
         }
-        p.scale_y = p.scale_y * (BAR_HEIGHT / bitmap_get_image_height(p.image));
-        p.flags = SPRITE_TOP_RIGHT;
-        SprToBuf(&p);
+        packet.scale_y = packet.scale_y * (BAR_HEIGHT / bitmap_get_image_height(packet.image));
+        packet.flags = SPRITE_TOP_RIGHT;
+        SprToBuf(&packet);
     }
 }
 
@@ -3365,7 +3365,7 @@ void sels_disp_rob_view_1p(SelMachineConfig* self) {
 
 void sels_disp_car_views_2p(SelMachineConfig *ctx)
 {
-    FontDrawPacket v;
+    FontDrawPacket packet;
     s32 row; /* views used so far */
     s32 i;
 
@@ -3393,55 +3393,55 @@ void sels_disp_car_views_2p(SelMachineConfig *ctx)
         else
             ctx->cam_intr.y = 2.2f;
 
-        v = sprite_default_packet;
-        v.x = 312.0f;
-        v.y = 140 + row * 201;
-        v.z = 161.0f;
-        v.flags = SPRITE_CENTER;
+        packet = sprite_default_packet;
+        packet.x = 312.0f;
+        packet.y = 140 + row * 201;
+        packet.z = 161.0f;
+        packet.flags = SPRITE_CENTER;
 
         if (sel_half_size_views[0] != 0) {
-            v.scale_x *= 2.0f;
-            v.scale_y *= 2.0f;
+            packet.scale_x *= 2.0f;
+            packet.scale_y *= 2.0f;
         }
 
-        v.scale_x *= 1.1822916f;
-        v.scale_y *= 1.1822916f;
+        packet.scale_x *= 1.1822916f;
+        packet.scale_y *= 1.1822916f;
 
         render_view_init(&ctx->car_views[row], 0x1A0, 0xC0);
         ctx->car_views[row].fov_y = 30.0f;
-        render_view_draw_as_sprite(&ctx->car_views[row], &v, (RenderViewCallback)sels_car_view_callback, ctx);
+        render_view_draw_as_sprite(&ctx->car_views[row], &packet, (RenderViewCallback)sels_car_view_callback, ctx);
 
         row++;
     }
 }
 
-void sels_disp_car_views_4p(SelMachineConfig *obj) {
+void sels_disp_car_views_4p(SelMachineConfig *config) {
     FontDrawPacket packet;
     s32 view;
     s32 i;
     s16 car;
     u8 slot;
 
-    obj->cam_pos.x = 0.6f;
-    obj->cam_pos.y = -1.3f;
-    obj->cam_pos.z = -16.0f;
-    obj->cam_intr.x = 0.2f;
-    obj->cam_intr.z = 0.0f;
+    config->cam_pos.x = 0.6f;
+    config->cam_pos.y = -1.3f;
+    config->cam_pos.z = -16.0f;
+    config->cam_intr.x = 0.2f;
+    config->cam_intr.z = 0.0f;
     for (i = 0, view = 0; i < 4; i++) {
         car = race_select.players[i].car;
         slot = sels_get_player_order((u8)i);
         if (car == -1) {
             continue;
         }
-        obj->player = i;
+        config->player = i;
         if (car == CAR_SCARP) {
-            obj->cam_intr.y = 1.12f;
+            config->cam_intr.y = 1.12f;
         } else if (car == CAR_RROCK) {
-            obj->cam_intr.y = 0.6f;
+            config->cam_intr.y = 0.6f;
         } else if (car == CAR_BBULL) {
-            obj->cam_intr.y = 0.12f;
+            config->cam_intr.y = 0.12f;
         } else {
-            obj->cam_intr.y = 0.0f;
+            config->cam_intr.y = 0.0f;
         }
         packet = sprite_default_packet;
         packet.x = (slot % 2) * 0x12D + 0xE3;
@@ -3454,9 +3454,9 @@ void sels_disp_car_views_4p(SelMachineConfig *obj) {
         }
         packet.scale_x *= 1.1f;
         packet.scale_y *= 1.1f;
-        render_view_init(&obj->car_views[view], 0xA0, 0x78);
-        obj->car_views[view].fov_y = 30.0f;
-        render_view_draw_as_sprite(&obj->car_views[view], &packet, (RenderViewCallback)sels_car_view_callback, obj);
+        render_view_init(&config->car_views[view], 0xA0, 0x78);
+        config->car_views[view].fov_y = 30.0f;
+        render_view_draw_as_sprite(&config->car_views[view], &packet, (RenderViewCallback)sels_car_view_callback, config);
         view++;
     }
 }
@@ -4592,35 +4592,35 @@ static const GXColor sels_ac_card_absent_color = {0x40, 0x40, 0x40, 0x00};
 static const GXColor sels_ac_card_present_color = {0xA0, 0xFF, 0xFF, 0x00};
 
 void sels_disp_ac_card_icons(void) {
-    FontDrawPacket data;
+    FontDrawPacket packet;
     GXColor value;
 
-    data = sprite_default_packet;
-    data.image = BMP_SELAC_ICON_JCARD;
-    data.x = 53.0f;
-    data.y = 389.0f;
-    data.z = 60.0f;
-    data.flags = SPRITE_CENTER;
-    SprToBuf(&data);
+    packet = sprite_default_packet;
+    packet.image = BMP_SELAC_ICON_JCARD;
+    packet.x = 53.0f;
+    packet.y = 389.0f;
+    packet.z = 60.0f;
+    packet.flags = SPRITE_CENTER;
+    SprToBuf(&packet);
 
-    data = sprite_default_packet;
-    data.x = 587.0f;
-    data.y = 389.0f;
-    data.z = 60.0f;
+    packet = sprite_default_packet;
+    packet.x = 587.0f;
+    packet.y = 389.0f;
+    packet.z = 60.0f;
     if (memcard_is_card_inserted(1) == 0) {
         value = sels_ac_card_absent_color;
-        data.color = value;
+        packet.color = value;
     }
 
-    data.image = BMP_SELAC_ICON_MCARD;
-    data.flags = SPRITE_CENTER;
-    SprToBuf(&data);
+    packet.image = BMP_SELAC_ICON_MCARD;
+    packet.flags = SPRITE_CENTER;
+    SprToBuf(&packet);
     if (memcard_is_card_inserted(1) != 0) {
-        data.image = BMP_SELAC_ICON_CARD_S;
-        data.color = sels_ac_card_present_color;
-        data.alpha = 0.65f;
-        data.z += 5.0f;
-        SprToBuf(&data);
+        packet.image = BMP_SELAC_ICON_CARD_S;
+        packet.color = sels_ac_card_present_color;
+        packet.alpha = 0.65f;
+        packet.z += 5.0f;
+        SprToBuf(&packet);
     }
 }
 
@@ -4629,33 +4629,33 @@ static const GXColor sels_ac_card_light_left_color = {0xFF, 0x94, 0x15, 0x00};
 static const GXColor sels_ac_card_light_right_color = {0x00, 0xFF, 0x00, 0x00};
 
 void sels_disp_ac_card_lights(void) {
-    FontDrawPacket p;
+    FontDrawPacket packet;
 
-    p = sprite_default_packet;
-    p.image = BMP_SELAC_ICON_LIGHT;
-    p.x = 62.0f;
-    p.y = 396.0f;
-    p.z = 80.0f;
-    p.alpha = 0.3f;
-    p.flags = SPRITE_CENTER;
-    p.color = sels_ac_card_light_left_color;
-    p.color_add.r = p.color_add.g = p.color_add.b =
+    packet = sprite_default_packet;
+    packet.image = BMP_SELAC_ICON_LIGHT;
+    packet.x = 62.0f;
+    packet.y = 396.0f;
+    packet.z = 80.0f;
+    packet.alpha = 0.3f;
+    packet.flags = SPRITE_CENTER;
+    packet.color = sels_ac_card_light_left_color;
+    packet.color_add.r = packet.color_add.g = packet.color_add.b =
         160.0f * (1.0f + mathutil_sin((s32)(65536.0f * (game_frame_count % 120) / 120.0f))) / 2.0f;
-    p.alpha = 0.3f;
-    SprToBuf(&p);
+    packet.alpha = 0.3f;
+    SprToBuf(&packet);
 
     if (memcard_is_card_inserted(1)) {
-        p = sprite_default_packet;
-        p.image = BMP_SELAC_ICON_LIGHT;
-        p.x = 578.0f;
-        p.y = 396.0f;
-        p.z = 80.0f;
-        p.flags = SPRITE_FLIP_X | SPRITE_CENTER;
-        p.color = sels_ac_card_light_right_color;
-        p.color_add.r = p.color_add.g = p.color_add.b =
+        packet = sprite_default_packet;
+        packet.image = BMP_SELAC_ICON_LIGHT;
+        packet.x = 578.0f;
+        packet.y = 396.0f;
+        packet.z = 80.0f;
+        packet.flags = SPRITE_FLIP_X | SPRITE_CENTER;
+        packet.color = sels_ac_card_light_right_color;
+        packet.color_add.r = packet.color_add.g = packet.color_add.b =
             80.0f * (1.0f + mathutil_sin((s32)(65536.0f * (game_frame_count % 120) / 120.0f))) / 2.0f;
-        p.alpha = 0.3f;
-        SprToBuf(&p);
+        packet.alpha = 0.3f;
+        SprToBuf(&packet);
     }
 }
 
@@ -4731,7 +4731,7 @@ static const GXColor sels_ax_record_bar_color = {0x00, 0xFF, 0x00, 0xFF};
 
 void sels_disp_ax_course_record_window(s32 x, s32 y, u32 image, s32 y_offset) {
     FontDrawPacket packet;
-    AxCourseRecord rec;
+    AxCourseRecord record;
     s16 a;
     s16 b;
     s32 row;
@@ -4741,8 +4741,8 @@ void sels_disp_ax_course_record_window(s32 x, s32 y, u32 image, s32 y_offset) {
     f32 offset;
 
     sels_find_cup_course(race_select.course, &a, &b);
-    ax_get_dummy_course_record((a - 6) * 6 + b, &rec);
-    if (rec.run_count == 0 || (rec.minutes == 8 && rec.seconds == 44 && rec.milliseconds == 287)) {
+    ax_get_dummy_course_record((a - 6) * 6 + b, &record);
+    if (record.run_count == 0 || (record.minutes == 8 && record.seconds == 44 && record.milliseconds == 287)) {
         packet = sprite_default_packet;
         packet.image = BMP_COM_WAKU;
         packet.x = x;
@@ -4780,7 +4780,7 @@ void sels_disp_ax_course_record_window(s32 x, s32 y, u32 image, s32 y_offset) {
     packet = sprite_default_packet;
     packet.image = BMP_SELAC_DATA_ARROW;
     packet.flags = SPRITE_TOP;
-    offset = 24.0f * (rec.balance / 100.0f);
+    offset = 24.0f * (record.balance / 100.0f);
     packet.x = (x + 173) + offset;
     packet.y = y + 36;
     packet.z = 0.09f;
@@ -4808,9 +4808,9 @@ void sels_disp_ax_course_record_window(s32 x, s32 y, u32 image, s32 y_offset) {
     font_set_z(0.09f);
     font_set_scale(0.86f, 0.86f);
     font_set_pos(x + 74, y + 70);
-    font_printf(sels_str_time_format, rec.minutes, rec.seconds, rec.milliseconds);
+    font_printf(sels_str_time_format, record.minutes, record.seconds, record.milliseconds);
 
-    machine = rec.car;
+    machine = record.car;
     if (machine < CAR_GARAGE) {
         packet = sprite_default_packet;
         row = machine / 6;
@@ -4827,7 +4827,7 @@ void sels_disp_ax_course_record_window(s32 x, s32 y, u32 image, s32 y_offset) {
         packet.scale_y = 0.11428572f;
         packet.z = 0.09f;
         SprToBuf(&packet);
-        sels_disp_car_name_z(x + 132, y + 45, SPRITE_CENTER, rec.car, 0.6f, 0.6f,
+        sels_disp_car_name_z(x + 132, y + 45, SPRITE_CENTER, record.car, 0.6f, 0.6f,
                     main_language, 0, 0, 6.0f);
     } else {
         packet = sprite_default_packet;
@@ -4843,13 +4843,13 @@ void sels_disp_ax_course_record_window(s32 x, s32 y, u32 image, s32 y_offset) {
         packet.scale_y = 0.11428572f;
         packet.z = 0.09f;
         SprToBuf(&packet);
-        sels_disp_car_name_by_parts(x + 132, y + 46, SPRITE_CENTER, rec.car, 0.49f, 0.49f,
-                    main_language, rec.parts[0], rec.parts[1], rec.parts[2], 6.0f);
+        sels_disp_car_name_by_parts(x + 132, y + 46, SPRITE_CENTER, record.car, 0.49f, 0.49f,
+                    main_language, record.parts[0], record.parts[1], record.parts[2], 6.0f);
     }
 
     packet = sprite_default_packet;
-    row = rec.stock_car / 6;
-    col = rec.stock_car % 6;
+    row = record.stock_car / 6;
+    col = record.stock_car % 6;
     packet.image = BMP_SELFA_FACE;
     packet.flags = SPRITE_CENTER;
     packet.u0 = 0.16666667f * col;
@@ -4962,7 +4962,7 @@ void sels_get_car_params(s16 car, s16 player, MachineParameterRecord *params) {
     }
 }
 
-void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GXColor tint, FontVertexCallback callback, f32 alpha) {
+void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *parameters, s32 image, GXColor tint, FontVertexCallback callback, f32 alpha) {
     GXColor color;
     FontDrawPacket packet;
     f32 dx;
@@ -4981,14 +4981,14 @@ void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32
 
     color = tint;
 
-    t = clampf(rec->damage_scale, 0.4f, 1.3f);
+    t = clampf(parameters->damage_scale, 0.4f, 1.3f);
     t = (t - 0.4f) / 0.9f;
     t = clampf(t, 0.0f, 1.0f);
     t = 1.0f + 5.0f * (1.0f - t);
     h = clampf(t, 0.0f, 5.0f);
 
-    accel_deviation = 0.45f - rec->accel_power;
-    speed_term = rec->top_speed_factor - 0.1f;
+    accel_deviation = 0.45f - parameters->accel_power;
+    speed_term = parameters->top_speed_factor - 0.1f;
     accel_term = accel_deviation;
     if (accel_deviation < 0.0f) {
         accel_term *= 0.25f;
@@ -5005,19 +5005,19 @@ void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32
     }
 
     left *= 5.0f;
-    dx = 0.5f * (rec->corner_pos[0].x + rec->corner_pos[2].x);
-    dz = 0.5f * (rec->corner_pos[2].z - rec->corner_pos[0].z);
-    w = (rec->weight - 700.0f) / 1700.0f;
-    steer_term = 1.0f + (rec->steer_torque - 70.0f) / 130.0f;
+    dx = 0.5f * (parameters->corner_pos[0].x + parameters->corner_pos[2].x);
+    dz = 0.5f * (parameters->corner_pos[2].z - parameters->corner_pos[0].z);
+    w = (parameters->weight - 700.0f) / 1700.0f;
+    steer_term = 1.0f + (parameters->steer_torque - 70.0f) / 130.0f;
     len = mathutil_sqrt(dx * dx + dz * dz);
-    weight = rec->weight;
+    weight = parameters->weight;
     len = weight * len / 9000.0f;
     w = clampf(0.8f * (steer_term - w - len), 0.0f, 1.0f);
     w *= 5.0f;
 
     t = (weight - 200.0f) / 2800.0f;
     t = clampf(t, 0.0f, 0.75f);
-    t = rec->accel_power * (1.35f - t);
+    t = parameters->accel_power * (1.35f - t);
     t = clampf(t, 0.3f, 0.7f);
     t = (t - 0.3f) / 0.39999998f;
     t = clampf(t, 0.0f, 1.0f);
@@ -5800,30 +5800,30 @@ void sels_disp_menu_window(u32 x, u32 y, u32 full_width, u32 full_height, u32 fl
 }
 
 void sels_disp_course_background(u8 course, int is_record, int is_story) {
-    FontDrawPacket obj = sprite_default_packet;
+    FontDrawPacket packet = sprite_default_packet;
     int index;
     if (is_story != 0) {
         u32 image_ids[10] = {BMP_SSTG_STO01, BMP_SSTG_STO01, BMP_SSTG_STO02, BMP_SSTG_STO03, BMP_SSTG_STO04, BMP_SSTG_STO05, BMP_SSTG_STO06, BMP_SSTG_STO07, BMP_SSTG_STO08, BMP_SSTG_STO09};
 
         index = course - 0x24;
-        obj.image = image_ids[CLAMP_LOW_FIRST(index, 0, 9)];
+        packet.image = image_ids[CLAMP_LOW_FIRST(index, 0, 9)];
     } else {
-        obj.image = sels_course_background_image_ids[background_venue_ids[background_index_by_course[course]]];
+        packet.image = sels_course_background_image_ids[background_venue_ids[background_index_by_course[course]]];
     }
-    obj.x = 320.0f;
-    obj.y = 240.0f;
+    packet.x = 320.0f;
+    packet.y = 240.0f;
     if (is_record == 0) {
-        obj.color.b = 0xB4;
-        obj.color.g = 0xB4;
-        obj.color.r = 0xB4;
+        packet.color.b = 0xB4;
+        packet.color.g = 0xB4;
+        packet.color.r = 0xB4;
     }
-    obj.alpha = 0.8f;
-    obj.flags = SPRITE_CENTER;
+    packet.alpha = 0.8f;
+    packet.flags = SPRITE_CENTER;
     if (screen_is_wide() || is_record != 0) {
-        obj.scale_x *= 1.34f;
-        obj.scale_y *= 1.34f;
+        packet.scale_x *= 1.34f;
+        packet.scale_y *= 1.34f;
     }
-    sprite_draw_now(&obj);
+    sprite_draw_now(&packet);
 }
 
 void sels_disp_cup_icons(s16 cup, s32 x, s32 y) {

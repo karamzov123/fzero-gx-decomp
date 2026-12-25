@@ -366,29 +366,29 @@ static inline f32 *CourseData(u8 course) {
     return 0;
 }
 
-static inline void SetFlags(CpuLevel *p, f32 *v) {
+static inline void SetFlags(CpuLevel *level, f32 *v) {
     enemy_ctrl_current_ranges = v;
-    p->ignore_dash_plates = 0;
-    p->ignore_recharge = 0;
-    switch (p->course_id) {
+    level->ignore_dash_plates = 0;
+    level->ignore_recharge = 0;
+    switch (level->course_id) {
     case COURSE_CYLINDER_WAVE:
-        p->ignore_dash_plates = 1;
+        level->ignore_dash_plates = 1;
     case COURSE_LATERAL_SHIFT:
     case COURSE_ORDEAL:
     case COURSE_SLIM_LINE_SLITS:
-        p->ignore_recharge = 1;
+        level->ignore_recharge = 1;
     }
 }
 
-static inline void SetCourse(CpuLevel *p, u32 course) {
+static inline void SetCourse(CpuLevel *level, u32 course) {
     f32 *v;
-    p->course_id = course;
+    level->course_id = course;
     v = CourseData(course);
     SetFlags(&enemy_ctrl_cpu_level, v);
 }
 
 static inline void cpu_init_slots(s32 index) {
-    CpuZone *e;
+    CpuZone *zone;
     s32 k;
     f32 left;
     f32 right;
@@ -398,12 +398,12 @@ static inline void cpu_init_slots(s32 index) {
     ColiState *t;
     f32 sect_param;
     k = index;
-    for (e = enemy_ctrl_cpu_zones; e->end > -1.0; index++, e++) {
-        if (e->type == CPU_ZONE_RECHARGE) {
+    for (zone = enemy_ctrl_cpu_zones; zone->end > -1.0; index++, zone++) {
+        if (zone->type == CPU_ZONE_RECHARGE) {
             continue;
         }
-        left = e->left;
-        right = e->right;
+        left = zone->left;
+        right = zone->right;
         if (left > right) {
             right = 1.0 + right;
             mid = 0.5 * (left + right);
@@ -414,8 +414,8 @@ static inline void cpu_init_slots(s32 index) {
             mid = 0.5 * (left + right);
         }
         dest = &((CpuSlot *)((u8 *)enemy_ctrl_cpu_slots + k))->pos;
-        sublane = e->group;
-        coli_calc_road_frames(sect_param, coli_find_sect_at_distance(&sect_param, e->start, 0), 0);
+        sublane = zone->group;
+        coli_calc_road_frames(sect_param, coli_find_sect_at_distance(&sect_param, zone->start, 0), 0);
         t = coli_get_state();
         if (sublane == 0 && t->branch_record_count > 1) {
             sublane = 1;
@@ -1662,25 +1662,25 @@ void EnemyControlMain(CarBody *car) {
 }
 
 void enemy_ctrl_apply_ai_output(CarBody *self) {
-    CpuDriver *data = self->cpu_driver;
+    CpuDriver *driver = self->cpu_driver;
 
-    self->steer = data->steer;
-    self->pitch = data->pitch;
-    self->accel = data->accel;
-    self->brake = data->brake;
-    self->slide = data->slide;
+    self->steer = driver->steer;
+    self->pitch = driver->pitch;
+    self->accel = driver->accel;
+    self->brake = driver->brake;
+    self->slide = driver->slide;
 
-    if (data->flags >> 31) {
+    if (driver->flags >> 31) {
         self->flags |= BODY_BOOST_PRESSED;
-        data->flags &= ~CPU_BOOST_REQUEST;
+        driver->flags &= ~CPU_BOOST_REQUEST;
     }
-    if ((data->flags / CPU_COMBO_REQUEST) & 1) {
+    if ((driver->flags / CPU_COMBO_REQUEST) & 1) {
         self->flags |= BODY_COMBO_PRESSED;
-        data->flags &= ~CPU_COMBO_REQUEST;
+        driver->flags &= ~CPU_COMBO_REQUEST;
     }
-    if ((data->flags / CPU_SPIN_REQUEST) & 1) {
+    if ((driver->flags / CPU_SPIN_REQUEST) & 1) {
         self->flags |= BODY_SPIN_ATTACK;
-        data->flags &= ~CPU_SPIN_REQUEST;
+        driver->flags &= ~CPU_SPIN_REQUEST;
     }
 }
 

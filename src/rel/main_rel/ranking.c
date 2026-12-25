@@ -697,7 +697,7 @@ static inline void ranking_fill_blank_entries(s32 count, u8 car_filter, RankEntr
 void ranking_filter_and_sort(u8 car_filter, u8 sort_key) {
     RankEntry t;
     RankEntry partitioned[10];
-    RaceState buf;
+    RaceState race;
     u8 arg0_local = car_filter;
     s32 i;
     RankEntry *entry;
@@ -832,9 +832,9 @@ void ranking_filter_and_sort(u8 car_filter, u8 sort_key) {
 
     ranking_new_record_found = 0;
     ranking_new_record_index = -1;
-    game_get_race_state(&buf);
-    if (buf.flags & RACE_FLAG_SHOW_RESULTS) {
-        time = &buf.new_record;
+    game_get_race_state(&race);
+    if (race.flags & RACE_FLAG_SHOW_RESULTS) {
+        time = &race.new_record;
         entry = ranking_entries[0];
         for (i = 9; i >= 0; i--) {
             if (time->time == entry[i].total_time && time->speed == entry[i].max_speed && time->car == entry[i].car && time->stock_car == entry[i].stock_car && time->balance == entry[i].balance && time->body == entry[i].body && time->cockpit == entry[i].cockpit && time->booster == entry[i].booster) {
@@ -869,16 +869,16 @@ typedef float f32;
 typedef double f64;
 
 void ranking_set_new_record_name(char *name) {
-    RaceState buf;
+    RaceState race;
     TimeRecord *time;
     RankEntry *list;
     s32 i;
 
     strncpy(ranking_player_name, name, 0x10);
     ranking_player_name[0x10] = 0;
-    game_get_race_state(&buf);
-    if (buf.flags & RACE_FLAG_SHOW_RESULTS) {
-        time = &buf.new_record;
+    game_get_race_state(&race);
+    if (race.flags & RACE_FLAG_SHOW_RESULTS) {
+        time = &race.new_record;
         list = ranking_entries[0];
         for (i = 9; i >= 0; i--) {
             if (list[i].total_time == time->time && list[i].max_speed == time->speed && list[i].car == time->car && list[i].stock_car == time->stock_car && list[i].balance == time->balance && list[i].body == time->body && list[i].cockpit == time->cockpit && list[i].booster == time->booster) {

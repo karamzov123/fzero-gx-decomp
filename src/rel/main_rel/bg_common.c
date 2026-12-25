@@ -203,7 +203,7 @@ void spot_light_exit(SpotLight *light) {
 }
 
 void spot_light_update_rot(SpotLight *light, u32 view_count_mask) {
-    CourseObject *obj;
+    CourseObject *object;
     CourseObjectAnim *anim;
     f32 t;
     f32 len;
@@ -211,9 +211,9 @@ void spot_light_update_rot(SpotLight *light, u32 view_count_mask) {
     if (!((light->flags / SPOT_ON_OBJECT) & 1)) {
         return;
     }
-    obj = light->object;
-    anim = obj->anim;
-    if (obj == 0) {
+    object = light->object;
+    anim = object->anim;
+    if (object == 0) {
         return;
     }
     if (anim == 0) {
@@ -221,7 +221,7 @@ void spot_light_update_rot(SpotLight *light, u32 view_count_mask) {
     }
     t = current_background.frames_f32[0] - anim->start;
     len = anim->end - anim->start;
-    if (obj->anim_flags & ANIM_NO_REPEAT) {
+    if (object->anim_flags & ANIM_NO_REPEAT) {
         if (t > len) {
             t = len;
         }
@@ -231,13 +231,13 @@ void spot_light_update_rot(SpotLight *light, u32 view_count_mask) {
     t += anim->start;
     t /= 60.0f;
     if (anim->rot[0].keys != 0) {
-        obj->rot_x = ANGLE_PER_DEGREE * bg_curve_eval(t, anim->rot[0].count, anim->rot[0].keys);
+        object->rot_x = ANGLE_PER_DEGREE * bg_curve_eval(t, anim->rot[0].count, anim->rot[0].keys);
     }
     if (anim->rot[1].keys != 0) {
-        obj->rot_y = ANGLE_PER_DEGREE * bg_curve_eval(t, anim->rot[1].count, anim->rot[1].keys);
+        object->rot_y = ANGLE_PER_DEGREE * bg_curve_eval(t, anim->rot[1].count, anim->rot[1].keys);
     }
     if (anim->rot[2].keys != 0) {
-        obj->rot_z = ANGLE_PER_DEGREE * bg_curve_eval(t, anim->rot[2].count, anim->rot[2].keys);
+        object->rot_z = ANGLE_PER_DEGREE * bg_curve_eval(t, anim->rot[2].count, anim->rot[2].keys);
     }
 }
 
@@ -820,7 +820,7 @@ void starter_calc_path(int index, int use_matrix);
 // Start of the course: pick the camera pattern and reset every player's record.
 static void starter_reset(void) {
     s32 count;
-    StarterRecord *rec;
+    StarterRecord *starter;
     s32 i;
 
     u32 seed = game_rand_seed * 0x676A4B6B + 0x33CB;
@@ -828,26 +828,26 @@ static void starter_reset(void) {
     starter_path_random = (seed >> 16) & 0x7FFF;
     count = camera_get_view_count();
     for (i = 0; i < count; i++) {
-        rec = &starter_states[i];
+        starter = &starter_states[i];
         if ((s16)camera_get_view_kind(i) == 1) {
             starter_calc_path(i, 1);
             camera_setup_view(i);
             switch (starter_path_random % 2) {
             case 0:
-                rec->rot_vel = 600;
-                rec->rot_accel = 0;
-                rec->rot_jerk = 0;
+                starter->rot_vel = 600;
+                starter->rot_accel = 0;
+                starter->rot_jerk = 0;
                 break;
             case 1:
             default:
-                rec->rot_vel = 0;
-                rec->rot_accel = 0;
-                rec->rot_jerk = 0;
+                starter->rot_vel = 0;
+                starter->rot_accel = 0;
+                starter->rot_jerk = 0;
                 break;
             }
-            rec->angle = -20.0f;
-            rec->pos = rec->start;
-            rec->hidden = 0;
+            starter->angle = -20.0f;
+            starter->pos = starter->start;
+            starter->hidden = 0;
             camera_reset_viewport(i);
         }
     }
@@ -934,7 +934,7 @@ extern void starter_compo_read_done_callback(uintptr_t request);
 
 void Starter(void *countdown) {
     u16 *frames_left = countdown;
-    StarterRecord *rec;
+    StarterRecord *starter;
     s32 view_count;
     s32 j;
     u8 phase;
@@ -951,8 +951,8 @@ void Starter(void *countdown) {
     view_count = camera_get_view_count();
     for (j = 0; j < view_count; j++) {
         s32 bounds[5] = { 420, 360, 300, 40, 0 };
-        rec = &starter_states[j];
-        if (rec->hidden == 0 && (s16)camera_get_view_kind(j) == 1 && replay_is_playing() == 0) {
+        starter = &starter_states[j];
+        if (starter->hidden == 0 && (s16)camera_get_view_kind(j) == 1 && replay_is_playing() == 0) {
             now = *frames_left;
             for (phase = 0; phase < 5; phase++) {
                 if (now > bounds[phase]) break;
@@ -970,41 +970,41 @@ void Starter(void *countdown) {
             rest = span - elapsed;
             switch (phase) {
             case 1:
-                rec->pos.x = (rec->start.x * elapsed + rec->mid.x * rest) / span;
-                rec->pos.y = (rec->start.y * elapsed + rec->mid.y * rest) / span;
-                rec->pos.z = (rec->start.z * elapsed + rec->mid.z * rest) / span;
-                rec->rot_y = rec->rot_vel * elapsed + (elapsed * (rec->rot_accel * elapsed)) / 2 + (elapsed * (elapsed * (rec->rot_jerk * elapsed))) / 6;
+                starter->pos.x = (starter->start.x * elapsed + starter->mid.x * rest) / span;
+                starter->pos.y = (starter->start.y * elapsed + starter->mid.y * rest) / span;
+                starter->pos.z = (starter->start.z * elapsed + starter->mid.z * rest) / span;
+                starter->rot_y = starter->rot_vel * elapsed + (elapsed * (starter->rot_accel * elapsed)) / 2 + (elapsed * (elapsed * (starter->rot_jerk * elapsed))) / 6;
                 break;
             case 2:
-                rec->pos.x = rec->mid.x;
-                rec->pos.y = rec->mid.y;
-                rec->pos.z = rec->mid.z;
-                rec->angle = (-20.0f * elapsed + 15.0f * rest) / span;
+                starter->pos.x = starter->mid.x;
+                starter->pos.y = starter->mid.y;
+                starter->pos.z = starter->mid.z;
+                starter->angle = (-20.0f * elapsed + 15.0f * rest) / span;
                 if (sound_starter_se_played == 0) {
                     sound_se_play(SE_STARTER_MOVE);
                     sound_starter_se_played = 1;
                 }
                 break;
             case 3:
-                rec->pos.x = rec->mid.x;
-                rec->pos.y = rec->mid.y;
-                rec->pos.z = rec->mid.z;
+                starter->pos.x = starter->mid.x;
+                starter->pos.y = starter->mid.y;
+                starter->pos.z = starter->mid.z;
                 break;
             case 4:
-                rec->pos.x = (rec->mid.x * elapsed + rec->end.x * rest) / span;
-                rec->pos.y = (rec->mid.y * elapsed + rec->end.y * rest) / span;
-                rec->pos.z = (rec->mid.z * elapsed + rec->end.z * rest) / span;
-                rec->rot_y = rec->rot_vel * rest + (rest * (rec->rot_accel * rest)) / 2 + (rest * (rest * (rec->rot_jerk * rest))) / 6;
+                starter->pos.x = (starter->mid.x * elapsed + starter->end.x * rest) / span;
+                starter->pos.y = (starter->mid.y * elapsed + starter->end.y * rest) / span;
+                starter->pos.z = (starter->mid.z * elapsed + starter->end.z * rest) / span;
+                starter->rot_y = starter->rot_vel * rest + (rest * (starter->rot_accel * rest)) / 2 + (rest * (rest * (starter->rot_jerk * rest))) / 6;
                 sound_se_play(SE_STARTER_LEAVE);
                 break;
             }
             now = *frames_left;
-            rec->seconds_left = now / 60;
-            rec->timer = now;
+            starter->seconds_left = now / 60;
+            starter->timer = now;
             if (phase == 4) {
                 camera_setup_view(j);
                 mathutil_mtxA_from_mtxB();
-                if (test_sphere_in_frustum(rec, 5.0f) == 0) rec->hidden = 1;
+                if (test_sphere_in_frustum(starter, 5.0f) == 0) starter->hidden = 1;
                 camera_reset_viewport(j);
             }
         }
@@ -1384,7 +1384,7 @@ static inline void rain_get_view_axes_inline(u32 id, Vec3 *pos, Vec3 *up, Vec3 *
 }
 
 /* the body of rain_spawn_drop, which retail inlines here */
-static inline void rain_spawn_drop_inline(RainMotion *entry, RainLine *p, u8 *col, u8 *col2, Vec3 *pos,
+static inline void rain_spawn_drop_inline(RainMotion *entry, RainLine *line, u8 *col, u8 *col2, Vec3 *pos,
     Vec3 *up, Vec3 *dir, Vec3 *side) {
     f32 b;
     f32 c;
@@ -1419,17 +1419,17 @@ static inline void rain_spawn_drop_inline(RainMotion *entry, RainLine *p, u8 *co
         entry->velocity.y = -0.5f;
         entry->velocity.z = 0.0f;
         entry->life = 45.0f - dist;
-        p->start = acc;
+        line->start = acc;
         s = 1.0f - 0.3f * r;
-        p->start_color[0] = col[0] * s;
-        p->start_color[1] = col[1] * s;
-        p->start_color[2] = col[2] * s;
-        p->start_color[3] = col[3];
-        p->end_color[0] = col2[0] * s;
-        p->end_color[1] = col2[1] * s;
-        p->end_color[2] = col2[2] * s;
+        line->start_color[0] = col[0] * s;
+        line->start_color[1] = col[1] * s;
+        line->start_color[2] = col[2] * s;
+        line->start_color[3] = col[3];
+        line->end_color[0] = col2[0] * s;
+        line->end_color[1] = col2[1] * s;
+        line->end_color[2] = col2[2] * s;
         /* retail stores byte 0xF a second time here (stb at 0xF(r24)); byte 0x1F is never written */
-        p->start_color[3] = col[3];
+        line->start_color[3] = col[3];
     }
 }
 
