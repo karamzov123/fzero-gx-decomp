@@ -21,14 +21,18 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v4
-    - name: Check host C11 syntax (GFZE01)
+    - name: Check host C11 syntax (all regions)
       run: |
-        python3 configure.py --version GFZE01
         # The boot texture only needs an array initializer for syntax checking.
         mkdir -p "$RUNNER_TEMP/assets"
         echo 0 > "$RUNNER_TEMP/assets/boot_picture_image.inc"
-        find src -type f -name '*.c' -exec gcc -std=c11 -fsyntax-only \
-          -DBUILD_VERSION=0 -DVERSION_GFZE01 -Iinclude -Ibuild/GFZE01/include -I"$RUNNER_TEMP" {} +
+        build_version=0
+        for version in GFZE01 GFZP01 GFZJ01; do
+          python3 configure.py --version $version
+          find src -type f -name '*.c' -exec gcc -std=c11 -fsyntax-only \
+            -DBUILD_VERSION=$build_version -DVERSION_$version -Iinclude -Ibuild/$version/include -I"$RUNNER_TEMP" {} +
+          build_version=$((build_version + 1))
+        done
 
   build:
     # The build image holds game files: never run it for pull requests from other repositories.

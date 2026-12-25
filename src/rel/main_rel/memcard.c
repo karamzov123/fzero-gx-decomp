@@ -7483,6 +7483,13 @@ static inline const char *memcard_get_slot_b_caption(void) {
 }
 
 
+/* Whether the operation on slot i replaces a file, asked when both slots have a message. The original asks memcard_slots[2] for both,
+ * which is not there: it takes bytes of memcard_pending_request for the pointer. A host build asks the slot itself. */
+#ifdef __MWERKS__
+#define SLOT_OVERWRITES(i) ((w = memcard_slots[cardmask - 1].work)->flags & CARD_OVERWRITE)
+#else
+#define SLOT_OVERWRITES(i) ((w = memcard_slots[i].work) != NULL && (w->flags & CARD_OVERWRITE))
+#endif
 /* Nonzero when an inserted card can show its message (memcard_draw checks it before each text block). */
 static inline s32 memcard_is_request_running(CardTask *cards) {
     s32 running = 0;
@@ -7751,8 +7758,7 @@ void memcard_draw(void) {
             CardWork *w;
             font_set_pos(320.0f , 120.0f );
             font_print((memcard_captions [ids[0]][main_language]));
-            w = memcard_slots [cardmask - 1].work;
-            if (!(w->flags & CARD_OVERWRITE)) {
+            if (!SLOT_OVERWRITES(0)) {
                 font_set_pos(320.0f , 200.0f );
                 if (subs[0] != -1) {
                     font_print((memcard_captions [subs[0]][main_language]));
@@ -7760,8 +7766,7 @@ void memcard_draw(void) {
             }
             font_set_pos(320.0f , 280.0f );
             font_print((memcard_captions [ids[1]][main_language]));
-            w = memcard_slots [cardmask - 1].work;
-            if (!(w->flags & CARD_OVERWRITE)) {
+            if (!SLOT_OVERWRITES(1)) {
                 font_set_pos(320.0f , 360.0f );
                 if (subs[1] != -1) {
                     font_print(memcard_captions[subs[1]][main_language]);

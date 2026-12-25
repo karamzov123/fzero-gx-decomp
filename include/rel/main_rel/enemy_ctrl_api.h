@@ -3,6 +3,7 @@
 
 #include "game/main_rel/car_types.h"
 #include "types.h"
+#include "version.h"
 
 u32 enemy_ctrl_get_random_seed(void);
 void enemy_ctrl_free(void);
@@ -50,7 +51,9 @@ u32 hud_draw_above_race_time_dummy(s32 x, s32 y);
 void hud_draw_live_icon(u32 x, u32 y);
 void hud_draw_course_view_venue(s16 unused, f32 value);
 void hud_draw_outlined_text(f32 x, f32 y, const char *text, f32 alpha);
+#if VERSION != VERSION_JPN /* static in the Japanese build */
 void hud_draw_course_view_lap_count(u32 unused, s16 lap_count, f32 alpha);
+#endif
 void hud_draw_course_view_record(u32 unused1, s16 unused2, f32 alpha);
 void hud_draw_course_view(void);
 void hud_init(void);

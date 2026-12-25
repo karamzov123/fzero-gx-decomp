@@ -5984,7 +5984,12 @@ void sels_disp_window_deco_5_courses(s32 x, s32 y) {
 
 void sels_disp_window_deco_6_courses(s32 x, s32 y) {
     u16 wid[7] = {0x2C, 0x14, 0x14, 0x14, 0x14, 0x14, 0x2C};
+#ifdef __MWERKS__
     u16 ln[6] = {0x60, 0x52, 0x52, 0x52, 0x52, 0x60};
+#else
+    /* The loop adds a seventh step that nothing uses; retail reads it from past the array. */
+    u16 ln[7] = {0x60, 0x52, 0x52, 0x52, 0x52, 0x60, 0};
+#endif
     FontDrawPacket pkt;
     u32 xoff = 0;
     s32 aoff = 0;

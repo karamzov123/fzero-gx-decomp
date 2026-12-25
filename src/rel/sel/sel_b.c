@@ -3855,7 +3855,12 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
 
     {
         u16 widths[7] = {0x2C, 0x14, 0x14, 0x14, 0x14, 0x14, 0x2C};
+#ifdef __MWERKS__
         u16 steps[6] = {0x60, 0x52, 0x52, 0x52, 0x52, 0x60};
+#else
+        /* The loop adds a seventh step that nothing uses; retail reads it from past the array. */
+        u16 steps[7] = {0x60, 0x52, 0x52, 0x52, 0x52, 0x60, 0};
+#endif
 
         x = 0;
         off = 0;

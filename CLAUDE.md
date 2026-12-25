@@ -17,7 +17,7 @@ rebuilds every retail executable exactly, and that anyone could port (the recomp
 | **Whole.** Each original source file is one file, compiled as one unit with its measured compiler and flags, and owns its typed data. No blobs, primers, remapped pools or generated units. | `uv run tools/scope_metrics.py`: `*_multi_unit`, `pool_remapped_units`, `primer`, `scaffolding_names` = 0 |
 | **Natural.** What was C is ordinary C. Assembly only with evidence that the original was assembly. | `uv run tools/fzgx.py honest`, `docs/ASM_POLICY.md` |
 | **Honest.** Nothing artificial passes for original code: every device, stripped-code stand-in and inferred compiler is marked, counted and explained. | no unmarked device; `devices` holds only what ASM_POLICY 3b lists |
-| **Portable.** No pointer kept in an integer, byte-offset view or endian trick in game code; hardware and SDK behind interfaces. | `hostlink.py`, `hostrun.py`, `hostgx.py`, `shiftable.py`, `hostmodel.py` in `tools/consolidate/` |
+| **Portable.** No pointer kept in an integer, byte-offset view or endian trick in game code; hardware and SDK behind interfaces. | `hostlink.py`, `hostrun.py`, `hostgx.py`, `shiftable.py`, `hostmodel.py`, `bounds.py` in `tools/consolidate/` |
 | **Readable.** Functions, globals, shared types, fields, states and flags have names their use supports; repeated code is the function or macro it was. | `fn_named`, `unk_views` = 0; review for the rest |
 | **Accounted for.** `docs/BACKLOG.md` has no open item, only measured blockers. | read it |
 

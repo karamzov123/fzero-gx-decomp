@@ -28,6 +28,8 @@ enum {
     LETTER_ERASED = 4,
 };
 
+#define NAME_ENTRY_MAX_LETTERS 8
+
 typedef struct NameEntryWork {
     u32 flags;
     TaskManager *main_manager;
@@ -47,9 +49,7 @@ typedef struct NameEntryWork {
     u32 disp_task;
     u32 erase_bits;
     u8 pad_24[0x4];
-    u8 name[0xE]; /* the name: two bytes for each character */
-    u8 last_char;
-    u8 last_char_trail;
+    u8 name[NAME_ENTRY_MAX_LETTERS * 2]; /* two bytes for each letter */
     u8 pad_38[0x2];
     u8 dial_pulse_timer;
     u8 page_count;

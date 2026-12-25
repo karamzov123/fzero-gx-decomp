@@ -29,15 +29,6 @@ const u8 EndofProgramInstruction[4] = {
     0x00U, 0x45U, 0x4EU, 0x44U
 };
 u8 TRK_Use_BBA;
-const char trk_board_display_strings[260] =
-    "%s\n"
-    "\000Devkit set to : %ld\n"
-    "\000\000\000\000MetroTRK : Set to BBA\n"
-    "\000\000MetroTRK : Set to GDEV hardware\n"
-    "\000\000\000\000MetroTRK : Set to AMC DDH hardware\n"
-    "\000MetroTRK : Set to UNKNOWN hardware. (%ld)\n"
-    "\000\000MetroTRK : Invalid hardware ID passed from OS\n"
-    "\000\000MetroTRK : Defaulting to GDEV Hardware\n";
 
 
 
@@ -98,12 +89,11 @@ void TRKEXICallBack(u32 chan, u32 context) {
 
 s32 InitMetroTRKCommTable(s32 transport) {
     s32 result = 1;
-    u8 *str = (u8 *)EndofProgramInstruction;
 
-    OSReport((const char *)(str + 8), transport);
+    OSReport("Devkit set to : %ld\n", transport);
     TRK_Use_BBA = 0;
     if (transport == 2) {
-        OSReport((const char *)(str + 0x20));
+        OSReport("MetroTRK : Set to BBA\n");
         TRK_Use_BBA = 1;
         gDBCommTable.initialize = udp_cc_initialize;
         gDBCommTable.open = udp_cc_open;
@@ -118,7 +108,7 @@ s32 InitMetroTRKCommTable(s32 transport) {
         /* BBA setup succeeds directly; stub status only applies to the other transports. */
         return 0;
     } else if (transport == 1) {
-        OSReport((const char *)(str + 0x38));
+        OSReport("MetroTRK : Set to GDEV hardware\n");
         result = Hu_IsStub();
         gDBCommTable.initialize = gdev_cc_initialize;
         gDBCommTable.open = gdev_cc_open;
@@ -131,7 +121,7 @@ s32 InitMetroTRKCommTable(s32 transport) {
         gDBCommTable.post_stop = gdev_cc_post_stop;
         gDBCommTable.initialize_interrupts = gdev_cc_initinterrupts;
     } else if (transport == 0) {
-        OSReport((const char *)(str + 0x5c));
+        OSReport("MetroTRK : Set to AMC DDH hardware\n");
         result = AMC_IsStub();
         gDBCommTable.initialize = ddh_cc_initialize;
         gDBCommTable.open = ddh_cc_open;
@@ -144,9 +134,9 @@ s32 InitMetroTRKCommTable(s32 transport) {
         gDBCommTable.post_stop = ddh_cc_post_stop;
         gDBCommTable.initialize_interrupts = ddh_cc_initinterrupts;
     } else {
-        OSReport((const char *)(str + 0x80), transport);
-        OSReport((const char *)(str + 0xac));
-        OSReport((const char *)(str + 0xdc));
+        OSReport("MetroTRK : Set to UNKNOWN hardware. (%ld)\n", transport);
+        OSReport("MetroTRK : Invalid hardware ID passed from OS\n");
+        OSReport("MetroTRK : Defaulting to GDEV Hardware\n");
     }
     return result;
 }
@@ -188,7 +178,7 @@ void UnreserveEXI2Port(void) {
 }
 
 void TRK_board_display(const char *message) {
-    OSReport((const char *)&trk_board_display_strings, message);
+    OSReport((const char *)&"%s\n", message);
 }
 
 void InitializeProgramEndTrap(void) {

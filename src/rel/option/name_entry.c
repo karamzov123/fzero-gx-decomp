@@ -629,7 +629,7 @@ void option_name_entry_main_task(void *context) {
         } else {
             pos = option_name_entry_work->letter_index;
             added = 1;
-            if (option_name_entry_work->letter_index == 7 && option_name_entry_work->last_char != 0) {
+            if (option_name_entry_work->letter_index == 7 && option_name_entry_work->name[14] != 0) {
                 erased = 1;
             }
             switch (option_name_entry_work->row) {
@@ -663,9 +663,9 @@ void option_name_entry_main_task(void *context) {
         }
     } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].pressed.buttons, PAD_B) && option_name_entry_resume_requested == 0) {
         erased = option_name_entry_work->letter_index != 0;
-        if (option_name_entry_work->letter_index == 7 && option_name_entry_work->last_char != 0) {
-            option_name_entry_work->last_char = 0;
-            option_name_entry_work->last_char_trail = 0;
+        if (option_name_entry_work->letter_index == 7 && option_name_entry_work->name[14] != 0) {
+            option_name_entry_work->name[14] = 0;
+            option_name_entry_work->name[15] = 0;
         } else {
             if (option_name_entry_work->letter_index != 0) {
                 option_name_entry_work->letter_index--;
@@ -978,7 +978,7 @@ void option_name_entry_disp_main_task(void *context) {
             packet.scale_x = packet.scale_y = 1.0 + v / 12.0;
         }
         SprToBuf(&packet);
-        if (option_name_entry_work->letter_index != 7 || option_name_entry_work->last_char == 0) {
+        if (option_name_entry_work->letter_index != 7 || option_name_entry_work->name[14] == 0) {
             packet = sprite_default_packet;
             packet.y = 378.0f;
             packet.image = BMP_NAME_POINT;

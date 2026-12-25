@@ -71,6 +71,11 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     match hid it; a port would have read another object. They are whole again, checked against the matrix counts of all character models
     on the disc (420 parts, none longer than its list). The other data nothing refers to was read: leftovers of the original, not cut-off ends.
     Joint numbers have the names of the `.skl` files (`game/character_joint.h`).
+  - **Constant accesses past an object (`tools/consolidate/bounds.py`, 2026-12-25): 0 open, 15 known.** gcc's bounds analysis over all files in
+    three regions. Source faults: the TRK messages were read as offsets from a 4-byte array (now the string literals they were), and
+    the name entry's eighth letter was two separate fields. Original faults, kept for MWCC and corrected for a host: `memcard_draw`
+    reads `memcard_slots[2]` when both slots have a message (`SLOT_OVERWRITES`), and two window loops read a seventh step from an array of six.
+    The Japanese host build did not compile (`hud_draw_course_view_lap_count` is static there); CI now checks the syntax of all three regions.
   - **Tables stored as raw bytes (`tools/consolidate/padded_tables.py`, 2026-12-23): 12 -> 0.** A recovered struct with `u8 pad[N]` whose
     initializer holds the data keeps floats and words as big-endian bytes. `type_table.py` rewrites them from the built regional bytes.
   - **Pointers held in 32-bit integers (2026-12-23)**: `gcc -std=c11 -fsyntax-only` reports them as `int-to-pointer`/`pointer-to-int`.

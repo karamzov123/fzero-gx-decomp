@@ -166,7 +166,6 @@ void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y);
 void hud_draw_player_number(s32 car_index, s32 x, s32 y);
 extern void hud_update_reverse_warning(Sprite *object);
 #if VERSION != VERSION_JPN
-extern void hud_draw_course_view_lap_count(u32 unused, s16 lap_count, f32 alpha);
 #endif
 void hud_init(void);
 void hud_hide_all(void);

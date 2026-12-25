@@ -29,6 +29,7 @@ Run from the repository root; dry-run first.
 | `find_owned.py` | lists private padded structs whose offsets agree with a type owned by a header; some pairs are coincidences, so check the meaning before merging |
 | `old_protos.py [--apply] [FILE...]` | gives `extern T f();` the parameters of the definition; what it leaves is a call that contradicts the definition |
 | `sizes64.py` | lists literal sizes in allocations, clears and copies of objects that contain pointers, so they are wrong where a pointer has 8 bytes |
+| `bounds.py [--all]` | compiles every file for the three regions with the host's gcc and lists constant accesses past the end of an object, which the retail layout hides from the byte match; also fails when a file does not compile for a region |
 | `shiftable.py [--list] [--self-test]` | after a build: links the DOL and all RELs again with padding in front of every object, into `build/<VERSION>/shift/`, and lists words, register offsets, buffer alignments and REL table entries that depend on the old layout (about 5 s; `--self-test` hides addresses in copies of objects and must find them). Growing a struct needs a compile and is not covered |
 | `host64.py [--census] [--list] [--why] [--apply]` | finds 32-bit integers that hold addresses, over the whole program, and widens every declaration of each to `uintptr_t` (the same type as `u32` under CodeWarrior); `--census` counts what a 64-bit host still truncates |
 | `devprobe.py` | removes each pragma device's pragma and reports whether the unit's object is unchanged |
