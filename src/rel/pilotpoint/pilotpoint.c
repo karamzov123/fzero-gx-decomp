@@ -316,14 +316,14 @@ char *pilotpoint_memcard_texts[29][6] = {
     {"Please insert the Memory Card\nbefore you insert the F-ZERO LICENSE CARD.\n", "Read Write falied GER", "Read Write failed FRA", "Read Write failed SPA", "Read Write failed ITA", "\x83\x81\x83\x82\x83\x8A\x81|\x83J\x81[\x83h\x82\xF0\x82\xB2\x8Eg\x97p\x82\xB7\x82\xE9\x95\xFB\x82\xCD\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x90\xE6\x82\xC9\x8D\xB7\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2"},
 };
 PPOffer pilotpoint_offer_templates[8] = {
-    {-1, 0x24},
-    {-1, 0x8},
-    {-1, 0x2A},
-    {-1, 0x8},
-    {-1, 0x2A},
-    {-1, 0x8},
-    {-1, 0x2A},
-    {-1, 0x30},
+    {-1, OFFER_EXIT | OFFER_LAST_OF_ROW},
+    {-1, OFFER_PART},
+    {-1, OFFER_SAME_CHOICE | OFFER_PART | OFFER_LAST_OF_ROW},
+    {-1, OFFER_PART},
+    {-1, OFFER_SAME_CHOICE | OFFER_PART | OFFER_LAST_OF_ROW},
+    {-1, OFFER_PART},
+    {-1, OFFER_SAME_CHOICE | OFFER_PART | OFFER_LAST_OF_ROW},
+    {-1, OFFER_PILOT | OFFER_LAST_OF_ROW},
 };
 PPScoreSprite pilotpoint_parts_gained_sprite = {pilotpoint_label_parts_gained_texts, 533, 337, 0.45f, 0.55f};
 PPScoreSprite pilotpoint_label_sprites[14] = {
@@ -1318,15 +1318,15 @@ void pilotpoint_init_offers(void) {
     mem_util_set(&pilotpoint_exchange, 0, sizeof(pilotpoint_exchange));
     mem_util_copy(pilotpoint_exchange.offers, pilotpoint_offer_templates, sizeof(pilotpoint_exchange.offers));
     for (k = 0; k < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); k++) {
-        if (pilotpoint_exchange.offers[k].flags & 8) {
+        if (pilotpoint_exchange.offers[k].flags & OFFER_PART) {
             part_count++;
         }
-        if (pilotpoint_exchange.offers[k].flags & 0x10) {
+        if (pilotpoint_exchange.offers[k].flags & OFFER_PILOT) {
             pilot_count++;
         }
     }
     pilotpoint_exchange.return_cursor = 1;
-    pilotpoint_exchange.flags |= 0x80000000;
+    pilotpoint_exchange.flags |= EXCHANGE_ON_EXIT;
     pilotpoint_offer_part_set_count = part_count / 3;
     pilotpoint_offer_pilot_count = pilot_count;
     pilotpoint_part_model_count = pilotpoint_offer_part_set_count + 1;
@@ -1334,7 +1334,7 @@ void pilotpoint_init_offers(void) {
 
     k = 0;
     for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
-        if (pilotpoint_exchange.offers[i].flags & 8) {
+        if (pilotpoint_exchange.offers[i].flags & OFFER_PART) {
             do {
                 pilotpoint_exchange.offers[i].id = parts_get_random_flagged(k, mask, 0x10000000);
             } while (pilotpoint_exchange.offers[i].id == ids[k][0] ||
@@ -1343,11 +1343,11 @@ void pilotpoint_init_offers(void) {
                      pilotpoint_exchange.offers[i].id == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(k), k, mask) ||
                      (used[k] & (1 << parts_get_flagged_index_in_kind(pilotpoint_exchange.offers[i].id, k, mask))));
             used[k] |= 1 << parts_get_flagged_index_in_kind(pilotpoint_exchange.offers[i].id, k, mask);
-            if (pilotpoint_exchange.offers[i].flags & 0x20) {
+            if (pilotpoint_exchange.offers[i].flags & OFFER_LAST_OF_ROW) {
                 k++;
             }
         }
-        if (pilotpoint_exchange.offers[i].flags & 0x10) {
+        if (pilotpoint_exchange.offers[i].flags & OFFER_PILOT) {
             do {
                 pilotpoint_exchange.offers[i].id = car_get_random_non_default();
             } while (pilotpoint_exchange.offers[i].id == ax_get_default_part_or_car(3) ||
@@ -1496,17 +1496,17 @@ void pilotpoint_load_offer_models(void) {
     j = 1;
     col = 0;
     for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
-        if (pilotpoint_exchange.offers[i].flags & 8) {
+        if (pilotpoint_exchange.offers[i].flags & OFFER_PART) {
             slots[j].indices[col] = pilotpoint_exchange.offers[i].id;
             slots[j].lod_mask = word;
-            if (pilotpoint_exchange.offers[i].flags & 0x20) {
+            if (pilotpoint_exchange.offers[i].flags & OFFER_LAST_OF_ROW) {
                 j = 1;
                 col++;
             } else {
                 j++;
             }
         }
-        if (pilotpoint_exchange.offers[i].flags & 0x10) {
+        if (pilotpoint_exchange.offers[i].flags & OFFER_PILOT) {
             machines[np] = pilotpoint_exchange.offers[i].id;
             np++;
         }
@@ -1575,8 +1575,8 @@ void pilotpoint_get_preview_part_slots(s16 *body_slot, s16 *cockpit_slot, s16 *b
 
     while (i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
         flags = pilotpoint_exchange.offers[i].flags;
-        if ((flags & 0x8) != 0) {
-            if ((flags & 0x40) != 0 || i == cursor_index) {
+        if ((flags & OFFER_PART) != 0) {
+            if ((flags & OFFER_BOUGHT) != 0 || i == cursor_index) {
                 kind = part_index / pilotpoint_offer_part_set_count;
                 part_slot = part_index % pilotpoint_offer_part_set_count + 1;
                 switch (kind) {
@@ -1611,7 +1611,7 @@ void pilotpoint_get_replaced_part_slots(s16 *body_slot, s16 *cockpit_slot, s16 *
     *body_slot = 15;
 
     while (offer_index < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
-        if ((pilotpoint_exchange.offers[offer_index].flags & 0x8) && (pilotpoint_exchange.offers[offer_index].flags & 0x40)) {
+        if ((pilotpoint_exchange.offers[offer_index].flags & OFFER_PART) && (pilotpoint_exchange.offers[offer_index].flags & OFFER_BOUGHT)) {
             s16 quotient = index / pilotpoint_offer_part_set_count;
             switch (quotient) {
             case 0:
@@ -1637,7 +1637,7 @@ s16 pilotpoint_get_bought_parts(s16 *out) {
 
     count = 0;
     for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
-        if ((pilotpoint_exchange.offers[i].flags & 0x8) && (pilotpoint_exchange.offers[i].flags & 0x40)) {
+        if ((pilotpoint_exchange.offers[i].flags & OFFER_PART) && (pilotpoint_exchange.offers[i].flags & OFFER_BOUGHT)) {
             out[count++] = pilotpoint_exchange.offers[i].id;
         }
     }
@@ -1652,7 +1652,7 @@ s16 pilotpoint_get_offer_parts(s16 *out) {
 
     count = 0;
     for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
-        if (pilotpoint_exchange.offers[i].flags & 0x8) {
+        if (pilotpoint_exchange.offers[i].flags & OFFER_PART) {
             out[count++] = pilotpoint_exchange.offers[i].id;
         }
     }
@@ -1669,7 +1669,7 @@ s16 pilotpoint_get_bought_pilots(s16 *out) {
     count = 0;
     for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
         flags = pilotpoint_exchange.offers[i].flags;
-        if ((flags & 0x10) && (flags & 0x40)) {
+        if ((flags & OFFER_PILOT) && (flags & OFFER_BOUGHT)) {
             out[count++] = pilotpoint_exchange.offers[i].id;
         }
     }
@@ -1684,7 +1684,7 @@ s16 pilotpoint_get_offer_pilots(s16 *out) {
 
     count = 0;
     for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
-        if (pilotpoint_exchange.offers[i].flags & 0x10) {
+        if (pilotpoint_exchange.offers[i].flags & OFFER_PILOT) {
             out[count++] = pilotpoint_exchange.offers[i].id;
         }
     }
@@ -1706,8 +1706,8 @@ Rob *pilotpoint_get_preview_pilot(void) {
 
     for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
         flags = pilotpoint_exchange.offers[i].flags;
-        if (flags & 0x10) {
-            if ((flags & 0x40) || i == target) {
+        if (flags & OFFER_PILOT) {
+            if ((flags & OFFER_BOUGHT) || i == target) {
                 result = &pilotpoint_offer_pilot_models->robs[count];
                 break;
             }
@@ -1727,7 +1727,7 @@ Rob *pilotpoint_get_pilot_not_kept(void) {
     result = pilotpoint_offer_pilot_models->robs;
     for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
         flags = pilotpoint_exchange.offers[i].flags;
-        if ((flags & 0x10) && (flags & 0x40)) {
+        if ((flags & OFFER_PILOT) && (flags & OFFER_BOUGHT)) {
             result = pilotpoint_current_pilot_models;
             break;
         }
@@ -1787,16 +1787,16 @@ u32 pilotpoint_garage_control(void) {
     if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) vertical = -1;
     if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) vertical++;
     sel->cursor = pilotpoint_wrap_index(sel->cursor + direction, 0, 7);
-    while ((pilotpoint_exchange.offers[sel->cursor].flags & 1) || !pilotpoint_can_afford_offer(pilotpoint_exchange.offers[sel->cursor].flags)) {
+    while ((pilotpoint_exchange.offers[sel->cursor].flags & OFFER_SOLD_OUT) || !pilotpoint_can_afford_offer(pilotpoint_exchange.offers[sel->cursor].flags)) {
         if (!direction) direction = 1;
         sel->cursor = pilotpoint_wrap_index(sel->cursor + direction, 0, 7);
     }
-    pilotpoint_exchange.flags = (pilotpoint_exchange.offers[pilotpoint_exchange.cursor].flags & 4) ? (pilotpoint_exchange.flags | 0x80000000) : (pilotpoint_exchange.flags & 0x7FFFFFFF);
-    if (pilotpoint_exchange.flags & 0x80000000) {
+    pilotpoint_exchange.flags = (pilotpoint_exchange.offers[pilotpoint_exchange.cursor].flags & OFFER_EXIT) ? (pilotpoint_exchange.flags | EXCHANGE_ON_EXIT) : (pilotpoint_exchange.flags & ~EXCHANGE_ON_EXIT);
+    if (pilotpoint_exchange.flags & EXCHANGE_ON_EXIT) {
         if (vertical < 0) {
             candidate = pilotpoint_exchange.return_cursor;
             count = 0;
-            while ((pilotpoint_exchange.offers[candidate].flags & 1) || !pilotpoint_can_afford_offer(pilotpoint_exchange.offers[candidate].flags)) {
+            while ((pilotpoint_exchange.offers[candidate].flags & OFFER_SOLD_OUT) || !pilotpoint_can_afford_offer(pilotpoint_exchange.offers[candidate].flags)) {
                 candidate = pilotpoint_wrap_index(candidate + 1, 1, 7);
                 if (count > 10) { candidate = 0; break; }
                 count++;
@@ -1807,34 +1807,34 @@ u32 pilotpoint_garage_control(void) {
         pilotpoint_exchange.return_cursor = sel->cursor;
         sel->cursor = 0;
     }
-    pilotpoint_exchange.flags = (pilotpoint_exchange.offers[sel->cursor].flags & 4) ? (pilotpoint_exchange.flags | 0x80000000) : (pilotpoint_exchange.flags & 0x7FFFFFFF);
+    pilotpoint_exchange.flags = (pilotpoint_exchange.offers[sel->cursor].flags & OFFER_EXIT) ? (pilotpoint_exchange.flags | EXCHANGE_ON_EXIT) : (pilotpoint_exchange.flags & ~EXCHANGE_ON_EXIT);
     if (sel->cursor != old) sound_se_play(SE_MENU_MOVE);
     if ((pad_buttons[0].pressed.buttons >> PAD_A) & 1) {
         parent = sel->cursor;
-        if (pilotpoint_exchange.offers[parent].flags & 4) {
+        if (pilotpoint_exchange.offers[parent].flags & OFFER_EXIT) {
             result = 1;
             sound_se_play(SE_MENU_CANCEL);
         } else if (pilotpoint_can_afford_offer(pilotpoint_exchange.offers[parent].flags) == 1) {
-            pilotpoint_exchange.offers[parent].flags |= 0x40;
-            while (pilotpoint_exchange.offers[parent].flags & 2) parent--;
-            pilotpoint_exchange.offers[parent].flags |= 1;
+            pilotpoint_exchange.offers[parent].flags |= OFFER_BOUGHT;
+            while (pilotpoint_exchange.offers[parent].flags & OFFER_SAME_CHOICE) parent--;
+            pilotpoint_exchange.offers[parent].flags |= OFFER_SOLD_OUT;
             pilotpoint_exchange.flash_start_frame = game_frame_count;
-            pilotpoint_exchange.flags &= ~0x60000000;
-            if (pilotpoint_exchange.offers[sel->cursor].flags & 8) {
-                pilotpoint_exchange.flags |= 0x40000000;
+            pilotpoint_exchange.flags &= ~(EXCHANGE_PILOT_FLASHES | EXCHANGE_PART_FLASHES);
+            if (pilotpoint_exchange.offers[sel->cursor].flags & OFFER_PART) {
+                pilotpoint_exchange.flags |= EXCHANGE_PART_FLASHES;
                 sound_se_play(SE_CALL_PARTS_EXCHANGED);
             }
-            if (pilotpoint_exchange.offers[sel->cursor].flags & 16) {
-                pilotpoint_exchange.flags |= 0x20000000;
+            if (pilotpoint_exchange.offers[sel->cursor].flags & OFFER_PILOT) {
+                pilotpoint_exchange.flags |= EXCHANGE_PILOT_FLASHES;
                 sound_play_pilot_exchange_se(pilotpoint_exchange.offers[sel->cursor].id);
             }
         }
     }
     for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
-        if (!(pilotpoint_exchange.offers[i].flags & 1)) {
+        if (!(pilotpoint_exchange.offers[i].flags & OFFER_SOLD_OUT)) {
             parent = i;
-            while (pilotpoint_exchange.offers[parent].flags & 2) parent--;
-            if (pilotpoint_exchange.offers[parent].flags & 1) pilotpoint_exchange.offers[i].flags |= 1;
+            while (pilotpoint_exchange.offers[parent].flags & OFFER_SAME_CHOICE) parent--;
+            if (pilotpoint_exchange.offers[parent].flags & OFFER_SOLD_OUT) pilotpoint_exchange.offers[i].flags |= OFFER_SOLD_OUT;
         }
     }
     return result;
@@ -2367,7 +2367,7 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
     font_enable_shadow();
     font_enable_flags(FONT_PROPORTIONAL);
     flags = pilotpoint_exchange.offers[cur].flags;
-    if (flags & 8) {
+    if (flags & OFFER_PART) {
 
         parts_get_info(pilotpoint_exchange.offers[cur].id, &info);
         font_set_scale(0.6169935f, 0.6666667f);
@@ -2389,7 +2389,7 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
         font_set_scale(0.4862745f, 0.6666667f);
         font_set_align(TEXT_RIGHT | TEXT_MIDDLE);
         font_printf("%dkg\n", (s16)info.weight);
-    } else if (flags & 0x10) {
+    } else if (flags & OFFER_PILOT) {
         font_set_scale(0.6169935f, 0.6666667f);
         font_set_align(TEXT_LEFT | TEXT_MIDDLE);
         font_set_color((GXColor){0, 255, 0, 0});
@@ -2457,7 +2457,7 @@ void pilotpoint_draw_offers(s16 x, s16 y) {
             GXColor gray = {63, 63, 63, 63};
             spr.color = gray;
         }
-        if (pilotpoint_exchange.offers[i].flags & 8) {
+        if (pilotpoint_exchange.offers[i].flags & OFFER_PART) {
             savedY = spr.y;
             if (parts_get_kind(pilotpoint_exchange.offers[i].id) == 0) {
                 spr.y += 5.0f;
@@ -2469,7 +2469,7 @@ void pilotpoint_draw_offers(s16 x, s16 y) {
             spr.y = savedY;
             cnt0++;
         }
-        if (pilotpoint_exchange.offers[i].flags & 0x10) {
+        if (pilotpoint_exchange.offers[i].flags & OFFER_PILOT) {
             spr.x = x + 0x221;
             spr.flags |= SPRITE_CALLBACK;
             spr.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))pilotpoint_set_offer_pilot_scissor;
@@ -2477,7 +2477,7 @@ void pilotpoint_draw_offers(s16 x, s16 y) {
             cnt1++;
         }
         if (i == pilotpoint_exchange.cursor) {
-            if (pilotpoint_exchange.offers[i].flags & 4) {
+            if (pilotpoint_exchange.offers[i].flags & OFFER_EXIT) {
                 pilotpoint_draw_cursor(x + 0xa7, y + 0x79, 1.0f + spr.z, 1);
             } else {
                 pilotpoint_draw_cursor(spr.x, spr.y, 1.0f + spr.z, 0);
@@ -2522,8 +2522,8 @@ static inline s16 pilotpoint_find_preview_pilot_index(void) {
 
     cur = pilotpoint_exchange.cursor;
     for (i = 0; i < 8U; i++) {
-        if (pilotpoint_exchange.offers[i].flags & 0x10) {
-            if (pilotpoint_exchange.offers[i].flags & 0x40) {
+        if (pilotpoint_exchange.offers[i].flags & OFFER_PILOT) {
+            if (pilotpoint_exchange.offers[i].flags & OFFER_BOUGHT) {
                 break;
             }
             if (i == cur) {
@@ -2578,12 +2578,12 @@ void pilotpoint_draw_pilot_view(void) {
     s.z = 51.0f;
     s.color = magenta;
     s.alpha = 0.3f;
-    if ((pilotpoint_exchange.flags & 0x20000000) && !pilotpoint_is_flash_over()) {
+    if ((pilotpoint_exchange.flags & EXCHANGE_PILOT_FLASHES) && !pilotpoint_is_flash_over()) {
         if (game_frame_count % 3 != 0) {
             s.color = c;
         }
         sprite_draw_nine_slice(&s, 88.0f, 88.0f, 2.0f, 2.0f);
-    } else if (pilotpoint_exchange.offers[pilotpoint_exchange.cursor].flags & 0x10) {
+    } else if (pilotpoint_exchange.offers[pilotpoint_exchange.cursor].flags & OFFER_PILOT) {
         sprite_draw_nine_slice(&s, 88.0f, 88.0f, 2.0f, 2.0f);
     }
     }
@@ -2831,12 +2831,12 @@ static void pilotpoint_draw_machine_view(void) {
     s.z = 41.0f;
     s.color = pink;
     s.alpha = 0.3f;
-    if ((pilotpoint_exchange.flags & 0x40000000) && !pilotpoint_is_flash_over()) {
+    if ((pilotpoint_exchange.flags & EXCHANGE_PART_FLASHES) && !pilotpoint_is_flash_over()) {
         if (game_frame_count % 3 != 0) {
             s.color = c;
         }
         sprite_draw_nine_slice(&s, 238.0f, 156.0f, 8.0f, 8.0f);
-    } else if (pilotpoint_exchange.offers[pilotpoint_exchange.cursor].flags & 8) {
+    } else if (pilotpoint_exchange.offers[pilotpoint_exchange.cursor].flags & OFFER_PART) {
         sprite_draw_nine_slice(&s, 238.0f, 156.0f, 8.0f, 8.0f);
     }
     }
@@ -3005,7 +3005,7 @@ void pilotpoint_garage_main(void) {
         } else if ((s16)pilotpoint_garage_control() != 0 || sels_is_time_over() != 0) {
             local = 0;
             for (i = 0; i < 8u; i++) {
-                if (pilotpoint_exchange.offers[i].flags & 4) {
+                if (pilotpoint_exchange.offers[i].flags & OFFER_EXIT) {
                     pilotpoint_exchange.cursor = i;
                     break;
                 }

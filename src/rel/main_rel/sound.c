@@ -2019,8 +2019,8 @@ static inline void sound_track_volume(ADXTHandle *h, u8 track, f32 fade) {
 
     if (h == handles->bgm) {
         flags = sound_fade_flags;
-        sound_fade_flags = flags & ~4;
-        if (flags & 1) {
+        sound_fade_flags = flags & ~SOUND_FADE_BGM_OUT;
+        if (flags & SOUND_FADE_BGM_IN) {
             sound_stream_target_volumes[0] = sound_track_volumes[track];
         } else {
             sound_bgm_fade_step = 26.666666f;
@@ -2029,8 +2029,8 @@ static inline void sound_track_volume(ADXTHandle *h, u8 track, f32 fade) {
     }
     if (h == handles->voice) {
         flags = sound_fade_flags;
-        sound_fade_flags = flags & ~8;
-        if (flags & 2) {
+        sound_fade_flags = flags & ~SOUND_FADE_VOICE_OUT;
+        if (flags & SOUND_FADE_VOICE_IN) {
             sound_stream_target_volumes[1] = sound_track_volumes[track];
         } else {
             sound_voice_fade_step = fade;
@@ -2045,9 +2045,9 @@ static inline void sound_track_start(ADXTHandle *h, u8 track) {
 
     ADXT_StartFname(h, ((const char **)&sound_track_paths)[track]);
     flags = sound_fade_flags;
-    if (flags & 3) {
-        if (flags & 1) sound_bgm_volume = -400.0f;
-        if (flags & 2) sound_voice_volume = -400.0f;
+    if (flags & (SOUND_FADE_BGM_IN | SOUND_FADE_VOICE_IN)) {
+        if (flags & SOUND_FADE_BGM_IN) sound_bgm_volume = -400.0f;
+        if (flags & SOUND_FADE_VOICE_IN) sound_voice_volume = -400.0f;
         ADXT_SetOutVol(h, -400);
     } else {
         ADXT_SetOutVol(h, sound_track_volumes[track]);

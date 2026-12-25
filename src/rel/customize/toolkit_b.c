@@ -907,8 +907,8 @@ void customize_draw_garage_menu(s16 kind) {
         full *= 1.3411765f;
         width *= 1.3411765f;
     }
-    if ((customize_state.status & 0x80000000) &&
-        (customize_state.status & 0x20000000)) {
+    if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) &&
+        (customize_state.status & CUSTOMIZE_ANIM_MENU_OPEN)) {
         if (customize_state.anim_pos < 8.0f) {
             height = 8.0f;
             width = CLAMP_LOW_FIRST(full * (f32)customize_state.anim_pos / 8.0f, 8.0f, full);
@@ -919,8 +919,8 @@ void customize_draw_garage_menu(s16 kind) {
             height = 62.0f;
             width = full;
         }
-    } else if ((customize_state.status & 0x80000000) &&
-               (customize_state.status & 0x10000000)) {
+    } else if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) &&
+               (customize_state.status & CUSTOMIZE_ANIM_MENU_CLOSE)) {
         if (customize_state.anim_pos < 8.0f) {
             height = CLAMP_LOW_FIRST(62.0f * (1.0f - customize_state.anim_pos / 8.0f), 8.0f, 62.0f);
             width = full;
@@ -946,11 +946,11 @@ void customize_draw_garage_menu(s16 kind) {
     sprite_draw_nine_slice(&sprite, width, height, 3.0f, 3.0f);
 
     if (screen_is_wide()) {
-        if (customize_state.status & 0x80000000) {
-            if (customize_state.status & 0x20000000) {
+        if (customize_state.status & CUSTOMIZE_ANIM_ACTIVE) {
+            if (customize_state.status & CUSTOMIZE_ANIM_MENU_OPEN) {
                 return;
             }
-            if (customize_state.status & 0x10000000) {
+            if (customize_state.status & CUSTOMIZE_ANIM_MENU_CLOSE) {
                 return;
             }
         }
@@ -1528,7 +1528,7 @@ s32 customize_car_select_view_callback(void *context) {
                 continue;
             }
             customize_get_visible_range(&first, &last, 3);
-            if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000)) {
+            if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS)) {
                 if (row < first - 1 || row > last + 1) {
                     continue;
                 }
@@ -1598,7 +1598,7 @@ s32 customize_garage_view_callback(void *context) {
 
     radius = 5.211765f;
     for (i = 0; i < 4; i++) {
-        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x40000000)) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_TURN_GARAGE)) {
             start = customize_state.anim_pos;
         } else {
             start = base[*selected] * 90;
@@ -1720,7 +1720,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
         pkt.z = 10.0f;
         pkt.flags = SPRITE_CENTER;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end < 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_SHOP_ROW) && customize_state.anim_end < 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -1736,7 +1736,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
         pkt.z = 10.0f;
         pkt.flags = SPRITE_FLIP_Y | SPRITE_CENTER;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end > 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_SHOP_ROW) && customize_state.anim_end > 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -2013,7 +2013,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
         pkt.z = 10.0f;
         pkt.flags = SPRITE_CENTER;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end < 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_SHOP_ROW) && customize_state.anim_end < 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -2029,7 +2029,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
         pkt.z = 10.0f;
         pkt.flags = SPRITE_FLIP_Y | SPRITE_CENTER;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end > 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_SHOP_ROW) && customize_state.anim_end > 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -2496,7 +2496,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         pkt.z = 10.0f;
         pkt.flags = SPRITE_CENTER;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end < 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_SHOP_ROW) && customize_state.anim_end < 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -2512,7 +2512,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         pkt.z = 10.0f;
         pkt.flags = SPRITE_FLIP_Y | SPRITE_CENTER;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end > 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_SHOP_ROW) && customize_state.anim_end > 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -2792,7 +2792,7 @@ void CD_PartsSelDisp(void *context) {
         customize_scissor_rect.height = 201;
         customize_scissor_rect.y = (216.0f - customize_scissor_rect.height / 2.0f) * heightScale;
         SelS_DispPolygonBG((void *)1);
-        if (!((customize_state.status & 0x80000000) && (customize_state.status & 0x01000000))) {
+        if (!((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_PARTS_OPEN))) {
             packet = sprite_default_packet;
             packet.image = BMP_GAR_ARROW_GROW;
             packet.x = 320.0f;
@@ -2800,7 +2800,7 @@ void CD_PartsSelDisp(void *context) {
             packet.z = 200.0f;
             packet.flags = SPRITE_FLIP_Y | SPRITE_CENTER;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-            if ((customize_state.status & 0x80000000) && (customize_state.status & 0x06000000)) {
+            if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & (CUSTOMIZE_ANIM_PARTS_ROW | CUSTOMIZE_ANIM_PARTS_COLUMN))) {
                 pulse = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
                 packet.scale_x *= 1.0f + 0.5f * pulse;
                 packet.scale_y *= 1.0f + 0.5f * pulse;
@@ -2815,7 +2815,7 @@ void CD_PartsSelDisp(void *context) {
             packet.z = 200.0f;
             packet.flags = SPRITE_CENTER;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-            if ((customize_state.status & 0x80000000) && (customize_state.status & 0x06000000)) {
+            if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & (CUSTOMIZE_ANIM_PARTS_ROW | CUSTOMIZE_ANIM_PARTS_COLUMN))) {
                 pulse = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
                 packet.scale_x *= 1.0f + 0.5f * pulse;
                 packet.scale_y *= 1.0f + 0.5f * pulse;
@@ -2830,7 +2830,7 @@ void CD_PartsSelDisp(void *context) {
             packet.z = 200.0f;
             packet.flags = SPRITE_FLIP_X | SPRITE_CENTER;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-            if ((customize_state.status & 0x80000000) && (customize_state.status & 0x06000000)) {
+            if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & (CUSTOMIZE_ANIM_PARTS_ROW | CUSTOMIZE_ANIM_PARTS_COLUMN))) {
                 pulse = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
                 packet.scale_x *= 1.0f + 0.3f * pulse;
                 packet.scale_y *= 1.0f + 0.3f * pulse;
@@ -2845,7 +2845,7 @@ void CD_PartsSelDisp(void *context) {
             packet.z = 200.0f;
             packet.flags = SPRITE_CENTER;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-            if ((customize_state.status & 0x80000000) && (customize_state.status & 0x06000000)) {
+            if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & (CUSTOMIZE_ANIM_PARTS_ROW | CUSTOMIZE_ANIM_PARTS_COLUMN))) {
                 pulse = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
                 packet.scale_x *= 1.0f + 0.3f * pulse;
                 packet.scale_y *= 1.0f + 0.3f * pulse;
@@ -2856,9 +2856,9 @@ void CD_PartsSelDisp(void *context) {
 
         alpha = iconScale = scale = 1.0f;
         offset = 0;
-        if (customize_state.status & 0x80000000) {
+        if (customize_state.status & CUSTOMIZE_ANIM_ACTIVE) {
             progress = (f32)customize_state.anim_pos / customize_state.anim_end;
-            if (customize_state.status & 0x01000000) {
+            if (customize_state.status & CUSTOMIZE_ANIM_PARTS_OPEN) {
                 alpha *= progress;
                 machine = customize_panel.car;
             } else {
@@ -2871,7 +2871,7 @@ void CD_PartsSelDisp(void *context) {
                         break;
                     }
                 }
-                if (customize_state.status & 0x04000000) {
+                if (customize_state.status & CUSTOMIZE_ANIM_PARTS_COLUMN) {
                     offset = -102.0f * progress;
                     do {
                         s32 next = index - 1;
@@ -2883,7 +2883,7 @@ void CD_PartsSelDisp(void *context) {
                         }
                         index = next;
                     } while (!game_progress_is_car_owned(customize_owned_cars[index]));
-                } else if (customize_state.status & 0x02000000) {
+                } else if (customize_state.status & CUSTOMIZE_ANIM_PARTS_ROW) {
                     offset = 102.0f * progress;
                     do {
                         s32 next = index + 1;
@@ -2915,12 +2915,12 @@ void CD_PartsSelDisp(void *context) {
         scale = 0.9f;
         alpha = 0.5f;
         iconScale = 0.66f;
-        if (customize_state.status & 0x80000000) {
+        if (customize_state.status & CUSTOMIZE_ANIM_ACTIVE) {
             slide = (f32)customize_state.anim_pos / customize_state.anim_end;
-            if (customize_state.status & 0x01000000) {
+            if (customize_state.status & CUSTOMIZE_ANIM_PARTS_OPEN) {
                 shiftX *= slide;
                 alpha *= slide;
-            } else if (customize_state.status & 0x02000000) {
+            } else if (customize_state.status & CUSTOMIZE_ANIM_PARTS_ROW) {
                 scale = 0.9f + (1.0f - 0.9f) * slide;
                 alpha = 0.5f + (1.0f - 0.5f) * slide;
                 iconScale = 0.66f + (1.0f - 0.66f) * slide;
@@ -2937,7 +2937,7 @@ void CD_PartsSelDisp(void *context) {
             alpha = 0.5f;
             scale = 0.9f;
             iconScale = 0.66f;
-            if ((customize_state.status & 0x80000000) && (customize_state.status & 0x01000000)) {
+            if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_PARTS_OPEN)) {
                 slide = (f32)customize_state.anim_pos / customize_state.anim_end;
                 shiftX *= slide;
                 alpha *= slide;
@@ -2949,7 +2949,7 @@ void CD_PartsSelDisp(void *context) {
             customize_draw_pilot_card(customize_owned_cars[neighbor], 320.0f + shiftX + offset, 216, 220, alpha, scale, iconScale);
             slot -= 1.0f;
             shiftX = 102.0f * slot;
-            if ((customize_state.status & 0x80000000) && (customize_state.status & 0x01000000)) {
+            if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_PARTS_OPEN)) {
                 slide = (f32)customize_state.anim_pos / customize_state.anim_end;
                 shiftX *= slide;
                 alpha *= slide;
@@ -2965,12 +2965,12 @@ void CD_PartsSelDisp(void *context) {
         alpha = 0.5f;
         slot = 1.0f;
         shiftX = 102.0f * slot;
-        if (customize_state.status & 0x80000000) {
+        if (customize_state.status & CUSTOMIZE_ANIM_ACTIVE) {
             slide = (f32)customize_state.anim_pos / customize_state.anim_end;
-            if (customize_state.status & 0x01000000) {
+            if (customize_state.status & CUSTOMIZE_ANIM_PARTS_OPEN) {
                 shiftX *= slide;
                 alpha *= slide;
-            } else if (customize_state.status & 0x04000000) {
+            } else if (customize_state.status & CUSTOMIZE_ANIM_PARTS_COLUMN) {
                 scale = 0.9f + (1.0f - 0.9f) * slide;
                 alpha = 0.5f + (1.0f - 0.5f) * slide;
                 iconScale = 0.66f + (1.0f - 0.66f) * slide;
@@ -2987,7 +2987,7 @@ void CD_PartsSelDisp(void *context) {
             alpha = 0.5f;
             scale = 0.9f;
             iconScale = 0.66f;
-            if ((customize_state.status & 0x80000000) && (customize_state.status & 0x01000000)) {
+            if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_PARTS_OPEN)) {
                 slide = (f32)customize_state.anim_pos / customize_state.anim_end;
                 shiftX *= slide;
                 alpha *= slide;
@@ -2999,7 +2999,7 @@ void CD_PartsSelDisp(void *context) {
             customize_draw_pilot_card(customize_owned_cars[neighbor], 320.0f + shiftX + offset, 216, 220, alpha, scale, iconScale);
             slot += 1.0f;
             shiftX = 102.0f * slot;
-            if ((customize_state.status & 0x80000000) && (customize_state.status & 0x01000000)) {
+            if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_PARTS_OPEN)) {
                 slide = (f32)customize_state.anim_pos / customize_state.anim_end;
                 shiftX *= slide;
                 alpha *= slide;
@@ -3600,7 +3600,7 @@ void CD_CarShopDisp(void *context) {
             break;
         }
     }
-    if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000)) {
+    if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS)) {
         direction = customize_state.anim_step > 0 ? -1 : 1;
         offset = 76.0f * (customize_panel.scroll - direction) + 76.0f * direction * ((f32)customize_state.anim_pos / customize_state.anim_end);
     } else {
@@ -3647,7 +3647,7 @@ void CD_CarShopDisp(void *context) {
         last_row = 5;
     }
     customize_get_visible_range(&first, &last, 3);
-    if (first > 0 || ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end < 0)) {
+    if (first > 0 || ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) && customize_state.anim_end < 0)) {
         pkt = sprite_default_packet;
         pkt.image = BMP_SHOP_NEXT;
         pkt.x = 320.0f;
@@ -3657,7 +3657,7 @@ void CD_CarShopDisp(void *context) {
         pkt.alpha = 1.0f;
         pkt.flags = SPRITE_CENTER;
         sprite_set_image_rect(&pkt, BMP_SHOP_NEXT, 0, 0, 20, 12);
-        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end < 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) && customize_state.anim_end < 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -3665,7 +3665,7 @@ void CD_CarShopDisp(void *context) {
         }
         SprToBuf(&pkt);
     }
-    if (last < last_row || ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end > 0)) {
+    if (last < last_row || ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) && customize_state.anim_end > 0)) {
         pkt = sprite_default_packet;
         pkt.image = BMP_SHOP_NEXT;
         pkt.x = 320.0f;
@@ -3675,7 +3675,7 @@ void CD_CarShopDisp(void *context) {
         pkt.alpha = 1.0f;
         pkt.flags = SPRITE_CENTER;
         sprite_set_image_rect(&pkt, BMP_SHOP_NEXT, 20, 0, 20, 12);
-        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end > 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) && customize_state.anim_end > 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -3855,7 +3855,7 @@ void CD_FZCarSelDisp(void *context) {
             break;
         }
     }
-    if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000)) {
+    if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS)) {
         direction = customize_state.anim_step > 0 ? -1 : 1;
         offset = 76.0f * (customize_panel.scroll - direction) + 76.0f * direction * ((f32)customize_state.anim_pos / customize_state.anim_end);
     } else {
@@ -3903,7 +3903,7 @@ void CD_FZCarSelDisp(void *context) {
         last_row = 5;
     }
     customize_get_visible_range(&first, &last, 3);
-    if (first > 0 || ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end < 0)) {
+    if (first > 0 || ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) && customize_state.anim_end < 0)) {
         pkt = sprite_default_packet;
         pkt.image = BMP_GAR_NEXT;
         pkt.x = 320.0f;
@@ -3913,7 +3913,7 @@ void CD_FZCarSelDisp(void *context) {
         pkt.alpha = 1.0f;
         pkt.flags = SPRITE_CENTER;
         sprite_set_image_rect(&pkt, BMP_GAR_NEXT, 0, 0, 20, 12);
-        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end < 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) && customize_state.anim_end < 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -3921,7 +3921,7 @@ void CD_FZCarSelDisp(void *context) {
         }
         SprToBuf(&pkt);
     }
-    if (last < last_row || ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end > 0)) {
+    if (last < last_row || ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) && customize_state.anim_end > 0)) {
         pkt = sprite_default_packet;
         pkt.image = BMP_GAR_NEXT;
         pkt.x = 320.0f;
@@ -3931,7 +3931,7 @@ void CD_FZCarSelDisp(void *context) {
         pkt.alpha = 1.0f;
         pkt.flags = SPRITE_CENTER;
         sprite_set_image_rect(&pkt, BMP_GAR_NEXT, 20, 0, 20, 12);
-        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end > 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) && customize_state.anim_end > 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -4006,10 +4006,10 @@ void CD_SaveNoSel(void *context) {
     sels_disp_button_guide(TOOLKIT_B_MODE_A);
     sels_disp_message_bar_full(customize_get_message(TOOLKIT_B_MSG(43), customize_state.language));
     if (!(customize_garage[customize_state.garage_slot].flags & 0x80000000)) {
-        if (customize_state.menu_level == 1 || ((customize_state.status & 0x80000000) && (customize_state.status & 0x10000000))) {
+        if (customize_state.menu_level == 1 || ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_MENU_CLOSE))) {
             customize_draw_garage_menu(0);
         }
-    } else if (customize_state.menu_level == 1 || ((customize_state.status & 0x80000000) && (customize_state.status & 0x10000000))) {
+    } else if (customize_state.menu_level == 1 || ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_MENU_CLOSE))) {
         if (!(customize_garage[customize_state.garage_slot].flags & 0x40000000)) {
             customize_draw_garage_menu(2);
         } else {
@@ -4049,7 +4049,7 @@ void CD_SaveNoSel(void *context) {
     customize_slot_scissor_rect.x = 320.0f - customize_slot_scissor_rect.width / 2.0f;
     customize_slot_scissor_rect.height = 100.0f * open;
     customize_slot_scissor_rect.y = (362.0f - customize_slot_scissor_rect.height / 2.0f) * scale;
-    if ((customize_state.status & 0x80000000) && (customize_state.status & 0x40000000)) {
+    if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_TURN_GARAGE)) {
         direction = customize_state.anim_end > customize_state.anim_pos ? -1 : 1;
         slot = (customize_state.garage_slot + direction + 4) % 4;
         LOAD_SLOT(slot);

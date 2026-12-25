@@ -3,6 +3,14 @@
 
 #include "types.h"
 
+/* Toolkit.flags */
+#define TOOLKIT_QUESTION 0x40000000  /* a yes or no question is open */
+
+/* Toolkit.mode */
+#define TOOLKIT_IN_USE 0x20000000
+#define TOOLKIT_TOOL_DONE 0x40000000
+#define TOOLKIT_SELECTING 0x80000000
+
 /* the tool box (toolkit_state) */
 typedef struct Toolkit {
     u8 port;
