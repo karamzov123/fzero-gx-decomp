@@ -437,13 +437,6 @@ void AXRNA_SetPlaySw(AXRNAHandle *handle, int enabled);
 
 extern void AXSetVoiceAddr(AXVPB *voice, AXPBADDR *address);
 
-static inline int axrna_get_play_switch_u2(const AXRNAHandle *handle) {
-    if (handle == 0) {
-        return -1;
-    }
-    return (handle->switches >> 1) & 1;
-}
-
 void AXRNA_SetPlaySw(AXRNAHandle *handle, int enabled) {
     AXPBADDR address;
     s32 last;
@@ -453,7 +446,7 @@ void AXRNA_SetPlaySw(AXRNAHandle *handle, int enabled) {
     if (handle == 0) {
         return;
     }
-    if (enabled == axrna_get_play_switch_u2(handle)) {
+    if (enabled == axrna_get_play_switch(handle)) {
         return;
     }
     GCRNA_LockCs();

@@ -258,16 +258,6 @@ void Scenario_Disp(void *context) {
 }
 #endif
 
-static inline f32 storyDistanceSquared(const Vec3 *a, const Vec3 *b) {
-    f32 x = a->x;
-    f32 y = a->y;
-    f32 z = a->z;
-    x -= b->x;
-    y -= b->y;
-    z -= b->z;
-    return mathutil_sum_of_sq_3(x, y, z);
-}
-
 s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
     u16 opcode;
     s32 result;
@@ -393,7 +383,7 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
         case 5: {
             PhysObj *object = phys_get_obj(a, b);
             CarBody *vehicle = car_get_body(c);
-            result = Scenario_CompareF32(4, storyDistanceSquared(&object->pos, &vehicle->pos), radius*radius);
+            result = Scenario_CompareF32(4, vec3_distance_sq(&object->pos, &vehicle->pos), radius*radius);
             break;
         }
         default:
@@ -417,7 +407,7 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
         CarBody *vehicle;
         if ((intptr_t)pos == 0) pos = &car_get_body(scenario_player_car)->pos;
         vehicle = car_get_body(id);
-        result = Scenario_CompareF32(op, storyDistanceSquared(pos, &vehicle->pos), radius*radius);
+        result = Scenario_CompareF32(op, vec3_distance_sq(pos, &vehicle->pos), radius*radius);
         break;
     }
     case 11: {
