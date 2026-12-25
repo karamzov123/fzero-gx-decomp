@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "minmax.h"
 #include "game/main_rel/car_progress.h"
 #include "dolphin/gx/GXStruct.h"
@@ -145,12 +146,8 @@ void bg_aur_update_sparks(void) {
     }
 }
 
-static inline f32 bg_aur_randf(void) {
-    return rand15() / 32767.0f;
-}
-
 static inline f32 bg_aur_random_range(f32 base, f32 range) {
-    return base + range * bg_aur_randf();
+    return base + range * rand_unit();
 }
 
 static inline void bg_aur_copy_vec(const BgAurVec *src, BgAurVec *dst) {
@@ -201,17 +198,17 @@ void bg_aur_spawn_sparks(BgAurVec *pos, BgAurVec *vel) {
         p.vel.x = vel->x;
         p.vel.y = vel->y;
         p.vel.z = vel->z;
-        p.vel.x += spread * (bg_aur_randf() - 0.5);
-        p.vel.y += spread * (bg_aur_randf() - 0.5);
-        p.vel.z += spread * (bg_aur_randf() - 0.5);
+        p.vel.x += spread * (rand_unit() - 0.5);
+        p.vel.y += spread * (rand_unit() - 0.5);
+        p.vel.z += spread * (rand_unit() - 0.5);
         p.pos.x -= p.vel.x;
         p.pos.y -= p.vel.y;
         p.pos.z -= p.vel.z;
-        t = 0.8f + 0.2f * bg_aur_randf();
+        t = 0.8f + 0.2f * rand_unit();
         p.color.x = (255.0f * (0.5f * (1.0f + t))) / 255.0f;
         p.color.y = (102.0f * t) / 255.0f;
         p.color.z = 0.0f;
-        p.drag = 0.0005f * bg_aur_randf();
+        p.drag = 0.0005f * rand_unit();
         p.drag_target = 0.003f;
         effect_spawn(&p);
     }
@@ -291,17 +288,17 @@ static void bg_aur_init_motes(BgAurMotes *motes) {
     motes->texture2 = texture;
 
     for (i = 0, mote = motes->motes; i < 10; i++, mote++) {
-        mote->pos.x = BG_AUR_MOTE_CUBE * bg_aur_randf();
-        mote->pos.y = BG_AUR_MOTE_CUBE * bg_aur_randf();
-        mote->pos.z = BG_AUR_MOTE_CUBE * bg_aur_randf();
+        mote->pos.x = BG_AUR_MOTE_CUBE * rand_unit();
+        mote->pos.y = BG_AUR_MOTE_CUBE * rand_unit();
+        mote->pos.z = BG_AUR_MOTE_CUBE * rand_unit();
         mote->prev = mote->pos;
         mote->vel.x = 0.0f;
         mote->vel.y = 0.0f;
         mote->vel.z = 0.0f;
         mote->alpha = 0.0f;
-        mote->base_size = 0.05f * (1.0f + bg_aur_randf());
+        mote->base_size = 0.05f * (1.0f + rand_unit());
         mote->size = mote->base_size;
-        mote->life = 15.0f * bg_aur_randf();
+        mote->life = 15.0f * rand_unit();
     }
 }
 
@@ -337,32 +334,32 @@ static void bg_aur_update_motes(BgAurMotes *motes) {
 
     for (i = 10, mote = motes->motes; i > 0; i--, mote++) {
         if (count > i && mote->life == 0) {
-            mote->pos.x = BG_AUR_MOTE_CUBE * bg_aur_randf();
-            mote->pos.y = BG_AUR_MOTE_CUBE * bg_aur_randf();
-            mote->pos.z = BG_AUR_MOTE_CUBE * bg_aur_randf();
+            mote->pos.x = BG_AUR_MOTE_CUBE * rand_unit();
+            mote->pos.y = BG_AUR_MOTE_CUBE * rand_unit();
+            mote->pos.z = BG_AUR_MOTE_CUBE * rand_unit();
             mote->prev = mote->pos;
-            mote->vel.x = 0.4f * (bg_aur_randf() - 0.5f);
-            mote->vel.y = -0.1f + 0.4f * (bg_aur_randf() - 0.5f);
-            mote->vel.z = 0.4f * (bg_aur_randf() - 0.5f);
+            mote->vel.x = 0.4f * (rand_unit() - 0.5f);
+            mote->vel.y = -0.1f + 0.4f * (rand_unit() - 0.5f);
+            mote->vel.z = 0.4f * (rand_unit() - 0.5f);
             mote->alpha = 0.0f;
-            mote->base_size = 0.05f * (1.0f + bg_aur_randf());
+            mote->base_size = 0.05f * (1.0f + rand_unit());
             mote->size = mote->base_size;
-            mote->life = 30.0f + 180.0f * bg_aur_randf();
+            mote->life = 30.0f + 180.0f * rand_unit();
         }
         if (mote->life > 0) {
             speed = mathutil_sqrt(mathutil_sum_of_sq_3(mote->vel.x, mote->vel.y, mote->vel.z));
-            mote->size = mote->base_size * (1.0f - 1.0f / (1.0f + 2.5f * speed) * bg_aur_randf());
-            mote->vel.x += 0.08f * (speed * (bg_aur_randf() - 0.5f));
-            mote->vel.y += 0.08f * (speed * (bg_aur_randf() - 0.5f));
-            mote->vel.z += 0.08f * (speed * (bg_aur_randf() - 0.5f));
+            mote->size = mote->base_size * (1.0f - 1.0f / (1.0f + 2.5f * speed) * rand_unit());
+            mote->vel.x += 0.08f * (speed * (rand_unit() - 0.5f));
+            mote->vel.y += 0.08f * (speed * (rand_unit() - 0.5f));
+            mote->vel.z += 0.08f * (speed * (rand_unit() - 0.5f));
             mote->vel.y -= 0.0005f;
             mote->vel.x += 0.08f * (0.0f - mote->vel.x);
             mote->vel.y += 0.08f * (-0.2f - mote->vel.y);
             mote->vel.z += 0.08f * (0.0f - mote->vel.z);
             mote->prev = mote->pos;
-            mote->pos.x += mote->vel.x + 0.05f * (bg_aur_randf() - 0.5f);
-            mote->pos.y += mote->vel.y + 0.05f * (bg_aur_randf() - 0.5f);
-            mote->pos.z += mote->vel.z + 0.05f * (bg_aur_randf() - 0.5f);
+            mote->pos.x += mote->vel.x + 0.05f * (rand_unit() - 0.5f);
+            mote->pos.y += mote->vel.y + 0.05f * (rand_unit() - 0.5f);
+            mote->pos.z += mote->vel.z + 0.05f * (rand_unit() - 0.5f);
             bg_aur_mote_wrap(&mote->pos.x);
             bg_aur_mote_wrap(&mote->pos.y);
             bg_aur_mote_wrap(&mote->pos.z);

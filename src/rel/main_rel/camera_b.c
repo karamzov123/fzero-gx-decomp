@@ -143,10 +143,8 @@ void camera_get_view_preset(GameCamera *camera, CameraOutput *output) {
 #include "mathutil_mtxA_point_z.h"
 #include "psvec_set_xyz.h"
 #ifndef GAME_MAIN_REL_CAR_TYPES_H
-#define GAME_MAIN_REL_CAR_TYPES_H
 
 #ifndef GAME_VEC3_H
-#define GAME_VEC3_H
 
 #endif  // GAME_VEC3_H
 

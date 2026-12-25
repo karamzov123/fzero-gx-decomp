@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "game/rand.h"
 #include "dol/av.h"
 #include "game/main_rel/car_progress.h"
@@ -61,14 +62,6 @@ FormationSlot enemy_ctrl_formation[30] = {
     { 0.0f, 730.0f },
     { 5.0f, 730.0f },
 };
-
-static inline f32 vec_sq_len(const Vec3 *v) {
-    f32 x = v->x;
-    f32 y = v->y;
-    f32 z = v->z;
-
-    return mathutil_sum_of_sq_3(x, y, z);
-}
 
 static inline f64 mind(f64 a, f64 b) {
     if (a < b) {
@@ -188,7 +181,7 @@ void enemy_ctrl_update_scripted_mode(CarBody *m) {
                 psvec_sub(&pt, &base, &diff);
                 mathutil_vec_cross_prod(&self->road.up, &self->road.forward, &cross);
                 cos_side = mathutil_vec_cos_between(&cross, &diff);
-                len2 = vec_sq_len(&diff);
+                len2 = vec3_len_sq(&diff);
                 r -= mathutil_sqrt(len2 * (1.0f - cos_side * cos_side / len2));
                 pos = self->rel_xpos / self->road.road_flat_width;
                 if (cos_side < 0.0f) {

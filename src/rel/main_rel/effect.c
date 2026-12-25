@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "rel/main_rel/camera_api.h"
 #include "dol/av.h"
 #include "dolphin/gx/GXInternal.h"
@@ -437,15 +438,6 @@ s32 effect_bg_thunder01_flicker_frames;
 /* One step of the shared linear congruential generator: 15 random bits (the inlined form of effect_rand15). */
 static inline u16 effect_rand_step(void) {
     return ((effect_rand_seed = effect_rand_seed * 0x41C64E6D + 0x3039) >> 16) & 0x7FFF;
-}
-
-/* The squared length of v. */
-static inline f32 effect_len_sq(Vec3 *v) {
-    f32 x = v->x;
-    f32 y = v->y;
-    f32 z = v->z;
-
-    return mathutil_sum_of_sq_3(x, y, z);
 }
 
 /* fzgx:begin effect_rand15 */
@@ -2411,7 +2403,7 @@ static inline void effect_set_translation(EffectObject *obj) {
 }
 
 static inline f32 length(Vec3 *v) {
-    return mathutil_sqrt(effect_len_sq((Vec3 *)v));
+    return mathutil_sqrt(vec3_len_sq((Vec3 *)v));
 }
 
 void effect_update_car_spark(EffectObject *obj) {
@@ -3410,7 +3402,7 @@ void effect_update_car_leaf(EffectObject *obj) {
     up.z = 0.0f;
     mathutil_mtxA_tf_vec(&up, &up);
 
-    len = mathutil_sqrt(effect_len_sq(&obj->vel));
+    len = mathutil_sqrt(vec3_len_sq(&obj->vel));
     drag = effect_clampd((f64)(0.141 * len) - 0.7f, -0.7f, -0.03f);
 
     scale = (f32)drag * mathutil_vec_dot_prod(&up, &obj->vel);
@@ -5439,12 +5431,6 @@ void effect_exit_car_break_ball_bomb(EffectObject *effect) {
 /* fzgx:end effect_exit_car_break_ball_bomb */
 
 /* fzgx:begin effect_init_car_bomb_fire */
-static inline f32 effect_clampf(f32 x, f32 lo, f32 hi) {
-    if (x < lo) return lo;
-    if (x > hi) return hi;
-    return x;
-}
-
 void effect_init_car_bomb_fire(EffectObject *obj) {
     f32 zero = 0.0f;
 
@@ -5453,7 +5439,7 @@ void effect_init_car_bomb_fire(EffectObject *obj) {
     }
     if (obj->intensity > 1.0f) {
         obj->scale_target *= obj->intensity;
-        obj->timer = obj->timer * effect_clampf(obj->intensity / 7.0f, 1.0f, 1.2f);
+        obj->timer = obj->timer * clampf(obj->intensity / 7.0f, 1.0f, 1.2f);
     }
 }
 /* fzgx:end effect_init_car_bomb_fire */
@@ -5700,7 +5686,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
     }
     old_scale = ctrl->scale;
     ctrl->scale = old_scale + (0.01f * (ctrl->scale_target - old_scale));
-    vec_len = mathutil_sqrt(effect_len_sq(&ctrl->per_type_vec_a));
+    vec_len = mathutil_sqrt(vec3_len_sq(&ctrl->per_type_vec_a));
     offset_len = vec_len;
     if (offset_len < 0.0f) offset_len = 0.0f;
     else if (offset_len > 0.7f) offset_len = 0.7f;

@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "dolphin/gx/GXLightObj.h"
 #include "rel/main_rel/camera_c_api.h"
 #include "rel/main_rel/sprite_api.h"
@@ -95121,16 +95122,6 @@ void interview_init_camera(void) {
     free_camera_set_marker_look(0.5f, 0.02f);
 }
 
-static inline f32 interview_clampf(f32 v, f32 lo, f32 hi) {
-    if (v < lo) {
-        return lo;
-    }
-    if (v > hi) {
-        return hi;
-    }
-    return v;
-}
-
 /* Fraction of a fade that is still to run: `frames` is the length of the fade, `start` the time it begins at, and the
  * result is (start + frames - now) / frames. Six fades of interview_draw_hud use it (1.0f - ratio fades in, ratio fades out). */
 #define interview_get_fade_remaining(start, frames) ((f32)((start) + (frames) - interview_end_timer) / (frames))
@@ -95203,7 +95194,7 @@ static inline void interview_set_thanks_light_scale(FontDrawPacket *params, f32 
         params->scale_x = k * interview_thanks_light_scale[0];
         params->scale_y = params->scale_x;
         if (params->scale_y > k) {
-            params->scale_y = interview_clampf(k - (params->scale_x - k), 0.0f, k);
+            params->scale_y = clampf(k - (params->scale_x - k), 0.0f, k);
         }
     } else {
         params->scale_x = 0.0f;

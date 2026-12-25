@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "game/mtx34.h"
 #include "game/main_rel/ax_course_record.h"
 #include "msl/math_functions.h"
@@ -5040,18 +5041,6 @@ void sels_get_car_params(s16 car, s16 player, MachineParameterRecord *params) {
     }
 }
 
-static inline f32 sels_clamp(f32 x, f32 lo, f32 hi) {
-    f32 r;
-    if (x < lo) {
-        r = lo;
-    } else if (x > hi) {
-        r = hi;
-    } else {
-        r = x;
-    }
-    return r;
-}
-
 void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GXColor tint, FontVertexCallback callback, f32 alpha) {
     GXColor color;
     FontDrawPacket packet;
@@ -5071,11 +5060,11 @@ void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32
 
     color = tint;
 
-    t = sels_clamp(rec->damage_scale, 0.4f, 1.3f);
+    t = clampf(rec->damage_scale, 0.4f, 1.3f);
     t = (t - 0.4f) / 0.9f;
-    t = sels_clamp(t, 0.0f, 1.0f);
+    t = clampf(t, 0.0f, 1.0f);
     t = 1.0f + 5.0f * (1.0f - t);
-    h = sels_clamp(t, 0.0f, 5.0f);
+    h = clampf(t, 0.0f, 5.0f);
 
     d = 0.45f - rec->accel_power;
     b = rec->top_speed_factor - 0.1f;
@@ -5088,7 +5077,7 @@ void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32
     b += 1.0f;
     a = b * a - 1.0f;
     t = 0.5f + 2.5f * a;
-    t = sels_clamp(t, 0.1f, 1.0f);
+    t = clampf(t, 0.1f, 1.0f);
     left = t;
     if (t < 0.5f) {
         left *= 0.7f;
@@ -5102,17 +5091,17 @@ void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32
     len = mathutil_sqrt(dx * dx + dz * dz);
     weight = rec->weight;
     len = weight * len / 9000.0f;
-    w = sels_clamp(0.8f * (g - w - len), 0.0f, 1.0f);
+    w = clampf(0.8f * (g - w - len), 0.0f, 1.0f);
     w *= 5.0f;
 
     t = (weight - 200.0f) / 2800.0f;
-    t = sels_clamp(t, 0.0f, 0.75f);
+    t = clampf(t, 0.0f, 0.75f);
     t = rec->accel_power * (1.35f - t);
-    t = sels_clamp(t, 0.3f, 0.7f);
+    t = clampf(t, 0.3f, 0.7f);
     t = (t - 0.3f) / 0.39999998f;
-    t = sels_clamp(t, 0.0f, 1.0f);
+    t = clampf(t, 0.0f, 1.0f);
     t = 1.0f + 5.0f * t;
-    right = sels_clamp(t, 0.0f, 5.0f);
+    right = clampf(t, 0.0f, 5.0f);
 
     if (image == 18) {
         h *= 3.0f;
@@ -5841,7 +5830,7 @@ void sels_disp_menu_window(u32 x, u32 y, u32 full_width, u32 full_height, u32 fl
     if (race_select.slide_flags & 0x80000000) {
         half = race_select.slide_end / 2.0f;
         if (race_select.slide_flags & 2) {
-            rate = sels_clamp(race_select.slide_value / half, 0.0f, 1.0f);
+            rate = clampf(race_select.slide_value / half, 0.0f, 1.0f);
         } else if (race_select.slide_flags & 1) {
             rate = 1.0f - CLAMP_LOW_FIRST(MAX(race_select.slide_value - half, 0.0f) / half, 0.0f, 1.0f);
         }

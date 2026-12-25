@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "dol/av.h"
 #include "dol/mathutil_quat.h"
 #include "game/mtx34.h"
@@ -3007,10 +3008,6 @@ static inline f32 accessory_randf(f32 scale) {
  return scale * (rand15() / 32767.0f);
 }
 
-static inline f32 accessory_rand01(void) {
- return rand15() / 32767.0f;
-}
-
 void accessory_update_arrow_mant(Accessory *acc) {
  u32 li;
  f32 start_weight;
@@ -3119,8 +3116,8 @@ void accessory_update_arrow_mant(Accessory *acc) {
     wn->vel.x -= start_weight * accessory_randf(0.0012f);
     wn->vel.y += start_weight * (accessory_randf(0.0048f) - 0.001f);
     wn->vel.z += start_weight * (0.0006f * mathutil_sin((-32768.0f + (65536.0f * ((wi + game_frame_count) % 39)) / 39.0f)));
-    wn->vel.z += end_weight * (0.0012f * accessory_rand01());
-    wn->vel.y += end_weight * (0.002f * accessory_rand01());
+    wn->vel.z += end_weight * (0.0012f * rand_unit());
+    wn->vel.y += end_weight * (0.002f * rand_unit());
     wn->vel.x += end_weight * (0.0006f * mathutil_sin((-32768.0f + (65536.0f * ((wi + game_frame_count) % 29)) / 29.0f)));
    }
   } else {
@@ -4258,13 +4255,13 @@ void accessory_update_scarf_belt(Accessory *acc) {
    vel_node->vel.z += 0.2 * (vel_node->pos.z - vel_node->prev.z);
    chara_id2 = acc->owner->character;
    if (chara_id2 == CHARA_GOROH || chara_id2 == CHARA_DAIGOROH) {
-    vel_node->vel.x += PPC_FABS(random.x) * accessory_rand01();
+    vel_node->vel.x += PPC_FABS(random.x) * rand_unit();
     vel_node->vel.y += accessory_randf(0.0035f);
-    vel_node->vel.z += PPC_FABS(random.z) * accessory_rand01();
+    vel_node->vel.z += PPC_FABS(random.z) * rand_unit();
    } else if (chara_id2 == CHARA_SHIO || chara_id2 == CHARA_DAI || chara_id2 == CHARA_GOMA || chara_id2 == CHARA_SAN || chara_id2 == CHARA_GEN || chara_id2 == CHARA_PRISIA) {
     vel_node->vel.x += accessory_randf(0.001f);
     vel_node->vel.y += accessory_randf(0.0041f);
-    vel_node->vel.z += 0.0f * accessory_rand01();
+    vel_node->vel.z += 0.0f * rand_unit();
    } else {
     vel_node->vel.x += 0.5 * random.x;
     vel_node->vel.y += 0.5 * random.y;
@@ -7051,19 +7048,19 @@ void accessory_update_sherlok_mant_u(Accessory *acc) {
                 psvec_scale(&wn->vel, 0.8f, &wn->vel);
                 psvec_sub(&wn->pos, &wn->prev, &d);
                 psvec_scale_add(&wn->vel, &d, 0.2f, &wn->vel);
-                wn->vel.z += start_weight * (0.0012f * accessory_rand01());
+                wn->vel.z += start_weight * (0.0012f * rand_unit());
                 if (wi < acc->node_count / 2) {
-                    wn->vel.y += start_weight * ((0.0038f + (0.001f * wi) / (acc->node_count / 2)) * accessory_rand01() - 0.001f);
+                    wn->vel.y += start_weight * ((0.0038f + (0.001f * wi) / (acc->node_count / 2)) * rand_unit() - 0.001f);
                 } else {
-                    wn->vel.y += start_weight * ((0.0038f + (0.001f * (acc->node_count - wi)) / (acc->node_count / 2)) * accessory_rand01() - 0.001f);
+                    wn->vel.y += start_weight * ((0.0038f + (0.001f * (acc->node_count - wi)) / (acc->node_count / 2)) * rand_unit() - 0.001f);
                 }
                 q = wi / 4;
                 wn->vel.x += start_weight * (0.0006f * mathutil_sin((-32768.0f + (65536.0f * ((q + game_frame_count) % 39)) / 39.0f)));
-                wn->vel.x += end_weight * (0.0012f * accessory_rand01());
+                wn->vel.x += end_weight * (0.0012f * rand_unit());
                 if (wi < acc->node_count / 2) {
-                    wn->vel.y += end_weight * ((0.0015f + (0.0005f * wi) / (acc->node_count / 2)) * accessory_rand01());
+                    wn->vel.y += end_weight * ((0.0015f + (0.0005f * wi) / (acc->node_count / 2)) * rand_unit());
                 } else {
-                    wn->vel.y += end_weight * ((0.0015f + (0.0005f * (acc->node_count - wi)) / (acc->node_count / 2)) * accessory_rand01());
+                    wn->vel.y += end_weight * ((0.0015f + (0.0005f * (acc->node_count - wi)) / (acc->node_count / 2)) * rand_unit());
                 }
                 wn->vel.z -= end_weight * (0.0006f * mathutil_sin((-32768.0f + (65536.0f * ((q + game_frame_count) % 29)) / 29.0f)));
             }
@@ -7079,19 +7076,19 @@ void accessory_update_sherlok_mant_u(Accessory *acc) {
                 psvec_scale(&wn->vel, 0.8f, &wn->vel);
                 psvec_sub(&wn->pos, &wn->prev, &d);
                 psvec_scale_add(&wn->vel, &d, 0.2f, &wn->vel);
-                wn->vel.x -= start_weight * (0.0012f * accessory_rand01());
+                wn->vel.x -= start_weight * (0.0012f * rand_unit());
                 if (wi < acc->node_count / 2) {
-                    wn->vel.y += start_weight * ((0.0038f + (0.001f * wi) / (acc->node_count / 2)) * accessory_rand01() - 0.001f);
+                    wn->vel.y += start_weight * ((0.0038f + (0.001f * wi) / (acc->node_count / 2)) * rand_unit() - 0.001f);
                 } else {
-                    wn->vel.y += start_weight * ((0.0038f + (0.001f * (acc->node_count - wi)) / (acc->node_count / 2)) * accessory_rand01() - 0.001f);
+                    wn->vel.y += start_weight * ((0.0038f + (0.001f * (acc->node_count - wi)) / (acc->node_count / 2)) * rand_unit() - 0.001f);
                 }
                 q = wi / 4;
                 wn->vel.z += start_weight * (0.0006f * mathutil_sin((-32768.0f + (65536.0f * ((q + game_frame_count) % 39)) / 39.0f)));
-                wn->vel.z += end_weight * (0.0012f * accessory_rand01());
+                wn->vel.z += end_weight * (0.0012f * rand_unit());
                 if (wi < acc->node_count / 2) {
-                    wn->vel.y += end_weight * ((0.0015f + (0.0005f * wi) / (acc->node_count / 2)) * accessory_rand01());
+                    wn->vel.y += end_weight * ((0.0015f + (0.0005f * wi) / (acc->node_count / 2)) * rand_unit());
                 } else {
-                    wn->vel.y += end_weight * ((0.0015f + (0.0005f * (acc->node_count - wi)) / (acc->node_count / 2)) * accessory_rand01());
+                    wn->vel.y += end_weight * ((0.0015f + (0.0005f * (acc->node_count - wi)) / (acc->node_count / 2)) * rand_unit());
                 }
                 wn->vel.x += end_weight * (0.0006f * mathutil_sin((-32768.0f + (65536.0f * ((q + game_frame_count) % 29)) / 29.0f)));
             }

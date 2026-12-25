@@ -301,14 +301,11 @@ char bg_common_str_bg_common_c[12] __attribute__((aligned(4))) = "bg_common.c";
 #include "rel/main_rel/camera.h"
 
 #ifndef GAME_MAIN_REL_BG_LIG_TYPES_H
-#define GAME_MAIN_REL_BG_LIG_TYPES_H
 
 #endif  // GAME_MAIN_REL_BG_LIG_TYPES_H
 #ifndef GAME_MAIN_REL_CAMERA_TYPES_H
-#define GAME_MAIN_REL_CAMERA_TYPES_H
 
 #ifndef GAME_VEC3_H
-#define GAME_VEC3_H
 
 #endif  // GAME_VEC3_H
 
@@ -986,7 +983,6 @@ extern void avline_set_line_width(u8 line_width);
 #endif
 
 #ifndef GAME_MAIN_REL_BG_COMMON_TYPES_H
-#define GAME_MAIN_REL_BG_COMMON_TYPES_H
 
 #endif  // GAME_MAIN_REL_BG_COMMON_TYPES_H
 

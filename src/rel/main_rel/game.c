@@ -3772,9 +3772,7 @@ void game_update_racer(CarBody *racer) {
 /* fzgx:begin game_control_racer */
 /* game_control_racer: block-private types (p0b) */
 
-#define GAME_MAIN_REL_GAME_TYPES_H
 
-#define GAME_MAIN_REL_ADXT_STOP_TYPES_H
 
 static inline f32 game_get_race_distance(CarProgress *t) {
  f32 distance=t->line_cross_count*t->course_length;

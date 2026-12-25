@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "game/skeleton.h"
 #include "rel/main_rel/camera_api.h"
 #include "dol/render.h"
@@ -506,10 +507,6 @@ static inline void burner_limit_max(f32 *v, f32 hi) {
     }
 }
 
-static inline f32 burner_clamp(f32 v, f32 lo, f32 hi) {
-    return CLAMP_LOW_FIRST(v, lo, hi);
-}
-
 void burner_flame_draw_node(OrdTblNode *node) {
     BurnerObj *b = ((BurnerNode *)node)->burner;
     s16 ang;
@@ -827,7 +824,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
                                 pp->pos.x += 0.15f * ((u16)effect_rand15() / 32767.0f - 0.5f);
                                 pp->pos.y += 0.15f * ((u16)effect_rand15() / 32767.0f - 0.5f);
                                 pp->pos.z += 0.15f * ((u16)effect_rand15() / 32767.0f - 0.5f);
-                                pp->size = 0.70710677f * sz * burner_clamp(2.0f * dist_sq, 0.1f, 1.0f);
+                                pp->size = 0.70710677f * sz * clampf(2.0f * dist_sq, 0.1f, 1.0f);
                                 pp->rotZ = ang;
                                 if (rem < 4.0f) {
                                                                         c.x = bright * (g * (color.x * (rem / 4.0f)));

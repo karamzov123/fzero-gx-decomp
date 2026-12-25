@@ -471,7 +471,6 @@ u32 pad_calc_pressure(u16 *state, s8 *values, u32 flags) {
 }
 
 #ifndef GAME_MAIN_REL__PROLOG_TYPES_H
-#define GAME_MAIN_REL__PROLOG_TYPES_H
 
 #endif  // GAME_MAIN_REL__PROLOG_TYPES_H
 

@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "game/main_rel/live_camera_types.h"
 #include "rel/main_rel/coli_api.h"
 #include "dol/mtx.h"
@@ -171,15 +172,6 @@ static void phys_vec_flip(Vec3 *v) {
 
 static inline f32 clamp_f32(f32 x, f32 lo, f32 hi) {
     return CLAMP_LOW_FIRST(x, lo, hi);
-}
-
-/* squared length of a vector */
-static inline f32 phys_vec_sq_len(const Vec3 *v) {
-    f32 x = v->x;
-    f32 y = v->y;
-    f32 z = v->z;
-
-    return mathutil_sum_of_sq_3(x, y, z);
 }
 
 /* dot product of two vectors whose components are already loaded */
@@ -528,7 +520,7 @@ void phys_draw_obj(PhysObj *obj) {
         mathutil_mtxA_get_translate_cols(&mathutilData->mtxA[0][0], &tempMtx.m[0][3], &tempMtx.m[1][3], &tempMtx.m[2][3]);
         mathutil_mtxA_from_mtxB_mult_right(tempMtx.m);
         objput_set_add_color(0.0f, 1.0f, 1.0f, 1.0f);
-        length = mathutil_sqrt(phys_vec_sq_len(&obj->normal));
+        length = mathutil_sqrt(vec3_len_sq(&obj->normal));
         if (!phys_dir_tiny(length)) {
             mathutil_vec_to_euler(&obj->normal, angles);
             mathutil_mtxA_rotate_z(angles[2]);
@@ -566,7 +558,7 @@ static inline void phys_perp(Vec3 *a, Vec3 *b, Vec3 *out) {
 
     mathutil_vec_cross_prod(a, b, out);
     mathutil_vec_cross_prod(out, b, out);
-    if (phys_vec_sq_len(out) > 0.0f) {
+    if (vec3_len_sq(out) > 0.0f) {
         mathutil_vec_normalize_len(n);
     }
 }
@@ -614,7 +606,7 @@ static void phys_slide(PhysObj *e, Vec3 *up) {
     Vec3 c;
 
     if ((e->flags & PHYS_LAND) != 0) {
-        len = mathutil_sqrt(phys_vec_sq_len(&e->force));
+        len = mathutil_sqrt(vec3_len_sq(&e->force));
         if ((e->flags & PHYS_STAY) == 0 || 0.0f != len) {
             dot = mathutil_vec_cos_between(&e->force, up);
             if (!(dot > 0.0f)) {
@@ -653,7 +645,7 @@ void phys_split_vec(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, 
     mem_util_copy(&vec, a, sizeof(Vec3));
     mathutil_vec_cross_prod(&vec, b, side);
     mathutil_vec_cross_prod(side, b, side);
-    if (phys_vec_sq_len(side) > 0.0f) {
+    if (vec3_len_sq(side) > 0.0f) {
         mathutil_vec_normalize_len(side);
     }
     if (!(mathutil_vec_dot_prod(&vec, side) > 0.0f)) {
@@ -683,7 +675,7 @@ static inline BOOL phys_vec_stop(Vec3 *v, f32 r) {
         return FALSE;
     }
     p = v;
-    if (phys_vec_sq_len(v) <= r * r) {
+    if (vec3_len_sq(v) <= r * r) {
         mem_util_set(p, 0, sizeof(Vec3));
         return TRUE;
     }
@@ -1101,17 +1093,17 @@ void phys_calc_hit_vels(Vec3 *axis, Vec3 *vel_a, Vec3 *vel_b, Vec3 *out_a, Vec3 
 
     phys_split_vec(vel_a, axis, &along_b, &side_b, speed_a, speed_a);
     phys_split_vec(vel_b, axis, &along_c, &side_c, speed_b, speed_b);
-    len_b = mathutil_sqrt(phys_vec_sq_len(&along_b));
-    len_c = mathutil_sqrt(phys_vec_sq_len(&along_c));
+    len_b = mathutil_sqrt(vec3_len_sq(&along_b));
+    len_c = mathutil_sqrt(vec3_len_sq(&along_c));
     weight = 1.0f + restitution;
     t = (len_b * (weight * mass_a) + len_c * (mass_b - mass_a * restitution)) / (mass_a + mass_b);
     u = t + -restitution * (len_b - len_c);
     src = &along_b;
-    if (phys_vec_sq_len(src) != 0.0f) {
+    if (vec3_len_sq(src) != 0.0f) {
         mem_util_copy(&dir, src, sizeof(Vec3));
     } else {
         src = &along_c;
-        if (phys_vec_sq_len(src) != 0.0f) {
+        if (vec3_len_sq(src) != 0.0f) {
             mem_util_copy(&dir, src, sizeof(Vec3));
         } else {
             mem_util_set(out_a, 0, sizeof(Vec3));
@@ -1248,8 +1240,8 @@ s32 phys_collide_car(CarBody *car, PhysObj *obj) {
     mathutil_vec_lerp(&car->prev_pos, &car->pos, &car_hit, t);
     psvec_sub(&car_hit, &obj_hit, &d);
     phys_split_vec(&d, &car->ground_normal, &along, &side, radius, radius);
-    len = mathutil_sqrt(phys_vec_sq_len(&along));
-    side_len = mathutil_sqrt(phys_vec_sq_len(&side));
+    len = mathutil_sqrt(vec3_len_sq(&along));
+    side_len = mathutil_sqrt(vec3_len_sq(&side));
     psvec_scale(&side, (len + side_len) / side_len, &push);
 
     if ((obj->flags & PHYS_CARHIT_VANISH) == 0) {
@@ -1313,7 +1305,7 @@ s32 phys_collide_car(CarBody *car, PhysObj *obj) {
         if ((obj->flags & PHYS_DMG_CAR) != 0) {
             psvec_scale(&car->momentum, 1.0f / mass, &rel_vel);
             psvec_sub(&rel_vel, &out, &rel_vel);
-            car_phys_take_damage(car, 5.0f * mathutil_sqrt(phys_vec_sq_len(&rel_vel)));
+            car_phys_take_damage(car, 5.0f * mathutil_sqrt(vec3_len_sq(&rel_vel)));
         }
         psvec_scale(&out, mass, &car->momentum);
         obj->flags |= PHYS_EFFECT;
@@ -2450,7 +2442,7 @@ void phys_calc_objs(PhysObj *objs, s16 count) {
         }
         if ((obj->flags & PHYS_STOP) == 0) {
             mem_util_copy(&obj->prev_pos, &obj->pos, 12);
-            obj->speed = mathutil_sqrt(phys_vec_sq_len(&obj->vel));
+            obj->speed = mathutil_sqrt(vec3_len_sq(&obj->vel));
             if (PPC_FABS(obj->speed) < 1.1920928955078125e-07) {
                 obj->flags |= PHYS_STAY;
                 phys_set_obj_vel(obj, 0);
@@ -2471,7 +2463,7 @@ void phys_calc_objs(PhysObj *objs, s16 count) {
                     for (j = 0; j < car_get_count(); j++) {
                         car = car_get_body(j);
                         psvec_sub(&car->pos, &obj->home_pos, &d);
-                        if (phys_vec_sq_len(&d) < 22500.0f) {
+                        if (vec3_len_sq(&d) < 22500.0f) {
                             can_revive = 0;
                             break;
                         }
@@ -3188,7 +3180,7 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
         }
         if ((q->flags & PHYS_STOP) == 0) {
             mem_util_copy(&q->prev_pos, &q->pos, 12);
-            q->speed = mathutil_sqrt(phys_vec_sq_len(&q->vel));
+            q->speed = mathutil_sqrt(vec3_len_sq(&q->vel));
             if (PPC_FABS(q->speed) < 1.1920928955078125e-07) {
                 q->flags |= PHYS_STAY;
                 phys_set_obj_vel(q, 0);
@@ -3277,7 +3269,6 @@ void phys_test_edit_params(PhysObj *p, s16 count) {
 #include "psvec.h"
 
 #ifndef GAME_MAIN_REL_PHYS_TYPES_H
-#define GAME_MAIN_REL_PHYS_TYPES_H
 
 #endif  // GAME_MAIN_REL_PHYS_TYPES_H
 
@@ -3605,7 +3596,7 @@ static inline s32 phys_objs_overlap_xz(PhysObj *a, PhysObj *b) {
     psvec_sub(&a->pos, &b->pos, &d);
     d.y=0.0f;
     r=a->radius*a->scale.x;
-    if ((r+b->radius*b->scale.x)*(r+b->radius*b->scale.x) >= phys_vec_sq_len(&d)) return 1;
+    if ((r+b->radius*b->scale.x)*(r+b->radius*b->scale.x) >= vec3_len_sq(&d)) return 1;
     return 0;
 }
 s32 phys_shadow_volumes_view_callback(void *context) {
@@ -3691,7 +3682,7 @@ s32 phys_shadow_volumes_view_callback(void *context) {
             psvec_sub(&p->pos,&delta,&delta);
             delta.y=0.0f;
             mathutil_mtxA_rotate_x(0x4000);
-            f=phys_vec_sq_len(&delta);
+            f=vec3_len_sq(&delta);
             if((2.0f+size)*(2.0f+size)>=f) {
                 if(((struct { u8 pad_0[0xa4]; s16 view_preset; } *)game_camera_get())->view_preset==0) continue;
                 mem_util_copy(&facing,&car->ground_normal,12);

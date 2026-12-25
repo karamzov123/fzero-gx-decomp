@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "game/main_rel/model_vertex.h"
 #include "rel/main_rel/alloc_api.h"
 #include "dol/mathutil_angle.h"
@@ -512,11 +513,6 @@ void bg_san_init_sand_clouds(BgSanWork *obj, s32 unused) {
 #include "rel/main_rel/bg_lig.h"
 #include "rel/main_rel/bg_lig.h"
 
-/* distance between two points */
-static inline f32 vec3_dist(Vec3 *a, Vec3 *b) {
-    return mathutil_sqrt(mathutil_vec_distance_sq(a, b));
-}
-
 /* distance from a point to the nearest view */
 static inline f32 bg_san_nearest_view_dist(Vec3 *pos, Vec3 *cam) {
     f32 dist;
@@ -524,10 +520,10 @@ static inline f32 bg_san_nearest_view_dist(Vec3 *pos, Vec3 *cam) {
     u32 count = camera_get_view_count();
 
     camera_get_view_pos(0, cam);
-    dist = vec3_dist(pos, cam);
+    dist = vec3_distance(pos, cam);
     for (i = 1; i < count; i++) {
         camera_get_view_pos(i, cam);
-        dist = MIN(dist, vec3_dist(pos, cam));
+        dist = MIN(dist, vec3_distance(pos, cam));
     }
     return dist;
 }

@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "dol/sasnd.h"
 #include "sofdec/adx_lib.h"
 #include "rel/main_rel/camera_api.h"
@@ -2933,16 +2934,6 @@ void sound_play_car_low_energy_se(s32 car, s32 counter) {
 }
 
 #define SQ(x) ((x) * (x))
-static inline f32 sound_volume_clamp(f32 x, f32 lo, f32 hi) {
-    if (x < lo) {
-        return lo;
-    }
-    if (x > hi) {
-        return hi;
-    }
-    return x;
-}
-
 u8 sound_calc_car_volume_and_pan(u32 index, s8 *pan, s8 *span, u8 *vol) {
     s32 other;
     f32 distSq;
@@ -2996,8 +2987,8 @@ u8 sound_calc_car_volume_and_pan(u32 index, s8 *pan, s8 *span, u8 *vol) {
 
     level = 0.5f * (32768.0f * (distSq / 90000.0f));
     level = mathutil_sin((s16)(__OSf32tou16(level) + 0x4000));
-    level = sound_volume_clamp(127.0f * (speed_gain * (level * level)), 0.0f, 127.0f);
-    fade = 127.0f * sound_volume_clamp(1.0f - distSq / 5625.0f, 0.0f, 1.0f);
+    level = clampf(127.0f * (speed_gain * (level * level)), 0.0f, 127.0f);
+    fade = 127.0f * clampf(1.0f - distSq / 5625.0f, 0.0f, 1.0f);
 
     switch (camera_get_view_count()) {
     case 1:
@@ -3217,16 +3208,6 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
     }
 }
 
-static inline f32 sound_doppler_clamp(f32 x, f32 lo, f32 hi) {
-    if (x < lo) {
-        return lo;
-    }
-    if (x > hi) {
-        return hi;
-    }
-    return x;
-}
-
 void sound_calc_car_doppler_pitch(s32 index, u8 engine_pitch, u8 view, s8 *pitch, s8 *fine) {
     s32 closer;
     s32 faster;
@@ -3295,13 +3276,13 @@ void sound_calc_car_doppler_pitch(s32 index, u8 engine_pitch, u8 view, s8 *pitch
     bend = base * (cam_speed / (speed * scale));
     bend = (bend - base) / 1.0594631;
     bend = 0.01f * bend;
-    bend = sound_doppler_clamp(bend, -3.0f, 32.0f);
+    bend = clampf(bend, -3.0f, 32.0f);
     if (closer | (sound_car_slots[index].flags & 1)) {
         sound_car_slots[index].pitch = bend;
     } else {
         bend = sound_car_slots[index].pitch;
         bend -= 1.0f;
-        bend = sound_doppler_clamp(bend, -3.0f, 32.0f);
+        bend = clampf(bend, -3.0f, 32.0f);
         sound_car_slots[index].pitch = bend;
     }
     *pitch = __OSf32tos8(bend);

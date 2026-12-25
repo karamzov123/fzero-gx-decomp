@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "game/float_check.h"
 #include "dol/av.h"
 #include "dol/render.h"
@@ -1288,16 +1289,6 @@ static inline f32 dist_sq(Vec3 *a, Vec3 *b) {
     return mathutil_sum_of_sq_3(dx, dy, dz);
 }
 
-static inline f32 CLAMP(f32 x, f32 lo, f32 hi) {
-    if (x < lo) {
-        return lo;
-    }
-    if (x > hi) {
-        return hi;
-    }
-    return x;
-}
-
 void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
     s8 slot;
     s32 id;
@@ -1418,7 +1409,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                 }
             }
             speed *= 16.9333324f;
-            engine_pitch = __OSf32tou8(CLAMP(speed, 1.0f, 127.0f));
+            engine_pitch = __OSf32tou8(clampf(speed, 1.0f, 127.0f));
 
             if (sound_cars_by_distance[j] != sound_car_slots[me].id) {
                 sound_car_slots[me].id = sound_cars_by_distance[j];
@@ -1596,7 +1587,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
             }
         }
         speed *= 16.9333324f;
-        engine_pitch = __OSf32tou8(CLAMP(speed, 1.0f, 127.0f));
+        engine_pitch = __OSf32tou8(clampf(speed, 1.0f, 127.0f));
 
         if (sound_cars_by_distance[n] != sound_car_slots[me].id) {
             found = 0;

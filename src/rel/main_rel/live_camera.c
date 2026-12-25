@@ -2529,9 +2529,7 @@ void live_camera_update_sweep_shot(LiveCamera *cam) {
 }
 
 #ifndef REL_MAIN_REL_LIVE_CAMERA_H
-#define REL_MAIN_REL_LIVE_CAMERA_H
 #ifndef REL_MAIN_REL_GLOBALS_H
-#define REL_MAIN_REL_GLOBALS_H
 
 #endif  // REL_MAIN_REL_GLOBALS_H
 

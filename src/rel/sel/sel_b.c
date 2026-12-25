@@ -4683,7 +4683,6 @@ void sel_disp_pilot_view_ac(void) {
 /* fzgx:end sel_disp_pilot_view_ac */
 
 /* fzgx:begin sel_pilot_view_callback */
-#define GAME_VEC3_H
 
 s32 sel_pilot_view_callback(void *context) {
     s16 *id = context;

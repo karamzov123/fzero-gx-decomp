@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "dol/mathutil_angle.h"
 #include "game/mtx34.h"
 #include "dol/mathutil_quat.h"
@@ -51,15 +52,6 @@ void skl_rotate_mtxA_x_axis_to(Vec3 *target);
 void skl_solve_ik(Skeleton *skeleton, SkeletonJoint *joint);
 
 #define MTXA ((f32 *)(LC_BASE + 0x0))
-
-/* squared length of a vector */
-static inline f32 skl_vec_len_sq(const Vec3 *v) {
-    f32 x = v->x;
-    f32 y = v->y;
-    f32 z = v->z;
-
-    return mathutil_sum_of_sq_3(x, y, z);
-}
 
 static inline void skl_set_vec_one(Vec3 *v) {
     v->x = 1.0f;
@@ -120,7 +112,7 @@ void skl_init(Skeleton *skeleton, SkeletonJoint *joints, u16 *file) {
         skeleton->joints[i].bone.z = ((Vec3 *)p)->z;
         p += sizeof(Vec3);
         v = &skeleton->joints[i].bone;
-        skeleton->joints[i].length = mathutil_sqrt(skl_vec_len_sq(v));
+        skeleton->joints[i].length = mathutil_sqrt(vec3_len_sq(v));
         skeleton->joints[i].fixed_bone = skeleton->joints[i].bone;
         skeleton->joints[i].length_scale = 1.0f;
         skeleton->joints[i].name = (char *)p;

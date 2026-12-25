@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "game/float_check.h"
 #include "game/main_rel/live_camera_types.h"
 #include "dol/mathutil_angle.h"
@@ -131,23 +132,9 @@ f32 car_phys_calc_contact_axis(CarBody *obj, ContactAxisResult *out, Vec3 *src);
 s32 car_phys_update_restart(CarBody *m);
 void car_phys_clear_course_state(CarBody *car);
 
-static inline f32 car_phys_vec_len_sq(const Vec3 *v)
-{
-    f32 x = v->x;
-    f32 y = v->y;
-    f32 z = v->z;
-
-    return mathutil_sum_of_sq_3(x, y, z);
-}
-
 static inline f32 car_phys_vec_len(const Vec3 *v)
 {
-    return mathutil_sqrt(car_phys_vec_len_sq(v));
-}
-
-static inline f32 car_phys_vec_distance(Vec3 *a, Vec3 *b)
-{
-    return mathutil_sqrt(mathutil_vec_distance_sq(a, b));
+    return mathutil_sqrt(vec3_len_sq(v));
 }
 
 /* fzgx:begin car_phys_init */
@@ -812,21 +799,21 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
         radius_b = 0.800000012f * radius_b;
         mass_b = car_b->mass;
     } else { radius_b = car_b->collision_radius; mass_b = car_b->mass; }
-    distance = car_phys_vec_distance(&car_a->pos, &car_b->pos);
+    distance = vec3_distance(&car_a->pos, &car_b->pos);
     if (distance > radius_b + (radius_a + (car_a->speed/((f64)(216.0)) + car_b->speed/((f64)(216.0))))) {
         CLEAR_PAIR();
         return 0;
     }
     car_phys_update_car_ahead_dir(car_a,car_b,distance);
     car_phys_update_car_ahead_dir(car_b,car_a,distance);
-    moved = car_phys_vec_distance(&car_a->frame_start_pos,&car_a->pos);
+    moved = vec3_distance(&car_a->frame_start_pos,&car_a->pos);
     if (moved > ((f64)(13.888888888888889))) {
         psvec_sub(&car_a->pos, &car_a->frame_start_pos, &start_a);
         mathutil_vec_set_len(13.8888893f, &start_a, &start_a);
         psvec_add(&car_a->pos, &start_a, &start_a);
         mathutil_vec_set_len((((f64)(13.888888888888889))*mass_a), &car_a->momentum, &momentum_a);
     } else { start_a = car_a->frame_start_pos; momentum_a = car_a->momentum; }
-    moved = car_phys_vec_distance(&car_b->frame_start_pos,&car_b->pos);
+    moved = vec3_distance(&car_b->frame_start_pos,&car_b->pos);
     if (moved > ((f64)(13.888888888888889))) {
         psvec_sub(&car_b->pos, &car_b->frame_start_pos, &start_b);
         mathutil_vec_set_len(13.8888893f, &start_b, &start_b);
@@ -841,7 +828,7 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
     hit_time = 1.0f-hit_time;
     mathutil_vec_lerp(&start_a, &car_a->pos, &hit_pos_a, hit_time);
     mathutil_vec_lerp(&start_b, &car_b->pos, &hit_pos_b, hit_time);
-    scratch = car_phys_vec_distance(&hit_pos_a,&hit_pos_b);
+    scratch = vec3_distance(&hit_pos_a,&hit_pos_b);
     colliding = 0;
     if (scratch < other_scratch && scratch > 1.1920929e-07f) colliding = 1;
     if (colliding) {
@@ -1764,9 +1751,9 @@ s32 car_phys_calc_course_push(CarBody *m)
     }
     psvec_add(&hi[0], &lo[0], &sum0);
     psvec_add(&hi[1], &lo[1], &sum1);
-    len1 = car_phys_vec_len_sq(&sum1);
-    len0 = car_phys_vec_len_sq(&sum0);
-    if (len1 < len0 || (hit && len1 < car_phys_vec_len_sq(&center_push))) {
+    len1 = vec3_len_sq(&sum1);
+    len0 = vec3_len_sq(&sum0);
+    if (len1 < len0 || (hit && len1 < vec3_len_sq(&center_push))) {
         return 1;
     }
     return 0;
@@ -3458,7 +3445,7 @@ s32 car_phys_sweep_course(CarBody *self, Vec3 *end, Vec3 *start, Vec3 *a, u32 b,
                        s->curve_cache, self);
 
     if (found != 0) {
-        f = (1.0f - t) * car_phys_vec_distance(end, start);
+        f = (1.0f - t) * vec3_distance(end, start);
 
         *end = v;
         result = 1;
@@ -3609,7 +3596,7 @@ void car_phys_update_hover_corner(CarBody *body, CarCorner *wheel) {
         end = wheel->contact;
         if (((int)coli_sweep_course(&end, &start, &frac, &wheel->hit_normal, 0x60005, node->in_sect,
                        node->sect_branch_count, (s32)0, body->curve_cache, body)) != 0) {
-            dist = car_phys_vec_distance(&wheel->contact, &start);
+            dist = vec3_distance(&wheel->contact, &start);
             dist = ((1.0f) - frac) * dist;
             hit = 1;
             wheel->contact = end;

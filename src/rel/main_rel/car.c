@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "game/float_check.h"
 #include "game/main_rel/parts.h"
 #include "dol/av.h"
@@ -875,14 +876,6 @@ static inline f32 car_calc_emblem_depth_scale(f32 z, f64 absZ, f64 limit, f32 k)
 
 /* The low bound is the result variable itself: retail keeps both in f3. */
 
-static inline f32 car_clampf(f32 x, f32 low, f32 high) {
-    if (x < low)
-        return low;
-    if (x > high)
-        return high;
-    return x;
-}
-
 /* depth fade of the current matrix's translation */
 static inline f32 car_calc_emblem_part_depth_scale(f32 z, f64 limit, f32 k) {
     Vec3 pos;
@@ -929,7 +922,7 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
             mathutil_mtxA_translate(&pos);
             if (car->body != NULL) {
                 lim = 30.0f;
-                lim = car_clampf(-lim * car->body->angular_momentum.y / 256.0f, -lim, lim);
+                lim = clampf(-lim * car->body->angular_momentum.y / 256.0f, -lim, lim);
                 mathutil_mtxA_rotate_y(182.04444885253906f * lim);
             }
         } else if (flags & 0x40000000) {

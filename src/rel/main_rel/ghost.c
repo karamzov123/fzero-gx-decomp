@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/sprite_api.h"
 #include "dol/av.h"
@@ -1264,15 +1265,6 @@ int ghost_count_for_course(void) {
 #endif
 
 
-/* squared length of v */
-static inline f32 ghost_vec_len_sq(Vec3 *v) {
-    f32 x = v->x;
-    f32 y = v->y;
-    f32 z = v->z;
-
-    return mathutil_sum_of_sq_3(x, y, z);
-}
-
 void ghost_update_select_menu(void)
 {
     FontDrawPacket arrow;
@@ -1767,7 +1759,7 @@ void ghost_calc_race(void) {
                 *ghost_run_next_keep_flag = 1;
             } else {
                 if ((car_flags & 0x800000) != 0 || (car_flags & 0x10) != 0) {
-                    momentum_len = mathutil_sqrt(ghost_vec_len_sq(&car->momentum));
+                    momentum_len = mathutil_sqrt(vec3_len_sq(&car->momentum));
                     {
                     f64 speed = momentum_len / car->mass;
                     if (216.0 * speed > 500.0) {
@@ -1961,7 +1953,7 @@ void ghost_disp_race(void) {
             }
             camera_get_view_pos((u8)camera_get_current_view(), &cam);
             psvec_sub(&pos, &cam, &cam);
-            len = mathutil_sqrt(ghost_vec_len_sq(&cam));
+            len = mathutil_sqrt(vec3_len_sq(&cam));
             mathutil_vec_normalize_len(&cam);
             psvec_scale(&cam, 0.05f, &cam);
             psvec_add(&pos, &cam, &cam);
@@ -2203,7 +2195,7 @@ void ghost_draw_cars(void) {
             objput_set_mul_color(d, d, d, d);
             camera_get_view_pos((u8)camera_get_current_view(), &cam);
             psvec_sub(&pos, &cam, &cam);
-            len = mathutil_sqrt(ghost_vec_len_sq(&cam));
+            len = mathutil_sqrt(vec3_len_sq(&cam));
             mathutil_vec_normalize_len(&cam);
             psvec_scale(&cam, 0.05f, &cam);
             psvec_add(&pos, &cam, &cam);

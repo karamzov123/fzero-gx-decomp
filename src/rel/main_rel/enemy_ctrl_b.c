@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "rel/main_rel/enemy_ctrl_b_api.h"
 #include "rel/main_rel/enemy_ctrl_c_api.h"
 #include "game/main_rel/face_types.h"
@@ -909,16 +910,6 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
 /* fzgx:begin hud_draw_energy_meter */
 static const GXColor hud_energy_meter_color = {0xE6, 0, 0, 0xFF};
 
-static inline f32 hud_clamp(f32 x, f32 lo, f32 hi) {
-    if (x < lo) {
-        return lo;
-    }
-    if (x > hi) {
-        return hi;
-    }
-    return x;
-}
-
 void hud_draw_energy_meter(s32 car_index) {
     GXColor add;
     FontDrawPacket packet;
@@ -960,7 +951,7 @@ void hud_draw_energy_meter(s32 car_index) {
         if (value < 15.0f) {
             period = 15;
         }
-        alpha = hud_clamp((f32)(game_frame_count % period) / period, 0.1f, 1.0f);
+        alpha = clampf((f32)(game_frame_count % period) / period, 0.1f, 1.0f);
     }
 
     packet = sprite_default_packet;
@@ -1099,7 +1090,7 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
         if (value < 15.0f) {
             period = 15;
         }
-        alpha = hud_clamp((f32)(game_frame_count % period) / period, 0.1f, 1.0f);
+        alpha = clampf((f32)(game_frame_count % period) / period, 0.1f, 1.0f);
     }
 
     packet = sprite_default_packet;

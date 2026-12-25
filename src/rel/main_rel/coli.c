@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "game/float_check.h"
 #include "rel/main_rel/coli_api.h"
 #include "rel/main_rel/stcoli_api.h"
@@ -168,23 +169,9 @@ static inline f32 coli_vec_dot(const Vec3 *a, const Vec3 *b)
     return coli_dot(ax, ay, az, bx, by, bz);
 }
 
-static inline f32 coli_vec_sq_len(const Vec3 *v)
-{
-    f32 x = v->x;
-    f32 y = v->y;
-    f32 z = v->z;
-
-    return mathutil_sum_of_sq_3(x, y, z);
-}
-
 static inline f32 coli_vec_len(const Vec3 *v)
 {
-    return mathutil_sqrt(coli_vec_sq_len(v));
-}
-
-static inline f32 coli_vec_distance(Vec3 *a, Vec3 *b)
-{
-    return mathutil_sqrt(mathutil_vec_distance_sq(a, b));
+    return mathutil_sqrt(vec3_len_sq(v));
 }
 
 /* fzgx:begin coli_get_state */
@@ -3835,8 +3822,8 @@ void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode 
             contact->correction.z = 0.0f;
         }
         if (radial) {
-            dist = coli_vec_distance(start, &contact->point);
-            t = dist / coli_vec_distance(start, end);
+            dist = vec3_distance(start, &contact->point);
+            t = dist / vec3_distance(start, end);
             if (!float_is_finite(t)) t = 0.0f;
         }
         contact->t = t;
@@ -4189,8 +4176,8 @@ void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrack
             target->correction.z = 0.0f;
         }
         if (radial) {
-            dist = coli_vec_distance(start, &target->point);
-            t = dist / coli_vec_distance(start, end);
+            dist = vec3_distance(start, &target->point);
+            t = dist / vec3_distance(start, end);
             if (!float_is_finite(t)) t = 0.0f;
         }
         target->t = t;
@@ -4579,7 +4566,7 @@ f32 coli_calc_point_lineseg_distance(Vec3 *point, Vec3 *start, Vec3 *end, Vec3 *
  f32 l, m;
  psvec_sub(end,start,&d);
  psvec_sub(start,point,&a);
- t = -coli_vec_dot(&d, &a) / coli_vec_sq_len(&d);
+ t = -coli_vec_dot(&d, &a) / vec3_len_sq(&d);
  if (!float_is_finite(t)) {
   *closest = *start;
   return coli_vec_len(&a);
@@ -4591,8 +4578,8 @@ f32 coli_calc_point_lineseg_distance(Vec3 *point, Vec3 *start, Vec3 *end, Vec3 *
   return coli_vec_len(&a);
  }
  psvec_sub(end,point,&b);
- l=coli_vec_sq_len(&a);
- m=coli_vec_sq_len(&b);
+ l=vec3_len_sq(&a);
+ m=vec3_len_sq(&b);
  if (l<m) {
   *closest=*start;
   return mathutil_sqrt(l);
@@ -4673,7 +4660,7 @@ f32 coli_calc_lineseg_lineseg_distance_sq(Vec3 *p1, Vec3 *p2, Vec3 *p3, Vec3 *p4
     psvec_add(p3, outB, outB);
 
     psvec_sub_vec3(outB, outA, &diff);
-    return coli_vec_sq_len(&diff);
+    return vec3_len_sq(&diff);
 }
 /* fzgx:end coli_calc_lineseg_lineseg_distance_sq */
 
@@ -4969,7 +4956,7 @@ s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio) {
                 psvec_sub_vec3(&rec->end, &rec->start, &d);
                 psvec_sub_vec3(&rec->start, pos, &e);
                 de = coli_vec_dot(&d, &e);
-                dd = coli_vec_sq_len(&d);
+                dd = vec3_len_sq(&d);
                 t = -de / dd;
                 if ((*(u32 *)&t & 0x7F800000) == 0x7F800000) {
                     closest = rec->start;
@@ -4982,8 +4969,8 @@ s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio) {
                     dist = coli_vec_len(&e);
                 } else {
                     psvec_sub_vec3(&rec->end, pos, &f);
-                    ee = coli_vec_sq_len(&e);
-                    ff = coli_vec_sq_len(&f);
+                    ee = vec3_len_sq(&e);
+                    ff = vec3_len_sq(&f);
                     if (ee < ff) {
                         closest = rec->start;
                         dist = mathutil_sqrt(ee);

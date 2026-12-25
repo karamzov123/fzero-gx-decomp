@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "game/course_data.h"
 #include "dol/av.h"
 #include "rel/main_rel/stcoli_api.h"
@@ -744,16 +745,6 @@ intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarses
     return 0;
 }
 
-static inline f32 stage_clamp_lod_fade(f32 value, f32 low, f32 high)
-{
-    if (value < low) {
-        return low;
-    }
-    if (value > high) {
-        return high;
-    }
-    return value;
-}
 AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_flags, f32 *outF, s32 coarsest, f32 scale) { s32 draw_lod_count;
     s32 lod_count;
     CourseModelSet *tbl;
@@ -805,7 +796,7 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
                         p = tbl->lods + lod_count - 1;
                         prev_threshold = p[-1].threshold;
                         t = (dist - prev_threshold) / (p->threshold - prev_threshold);
-                        *outF = stage_clamp_lod_fade(t, 0.0f, 1.0f) ;
+                        *outF = clampf(t, 0.0f, 1.0f) ;
                     }
                     if (has40) {
                         if (!(tbl->flags & 0x80)) {
@@ -837,7 +828,7 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
                         p = tbl->lods + lod_count - 1;
                         prev_threshold = p[-1].threshold;
                         t = (result - prev_threshold) / (p->threshold - prev_threshold);
-                        *outF = stage_clamp_lod_fade(t, 0.0f, 1.0f) ;
+                        *outF = clampf(t, 0.0f, 1.0f) ;
                     }
                     if (has40) {
                         if (tbl->flags & 0x80) {
@@ -868,7 +859,7 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
                 p = tbl->lods + count - 1;
                 last_threshold = p->threshold;
                 t = (last_threshold - result) / (last_threshold - p[-1].threshold);
-                *outF = stage_clamp_lod_fade(t, 0.0f, 1.0f);
+                *outF = clampf(t, 0.0f, 1.0f);
             }
         }
         if (*outF > 0.0f) {
@@ -944,7 +935,7 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
                         p = tbl->lods + lod_count - 1;
                         prev_threshold = p[-1].threshold;
                         t = (dist - prev_threshold) / (p->threshold - prev_threshold);
-                        *outF = stage_clamp_lod_fade(t, 0.0f, 1.0f) ;
+                        *outF = clampf(t, 0.0f, 1.0f) ;
                     }
                     if (has40) {
                         if (!(tbl->flags & 0x80)) {
@@ -976,7 +967,7 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
                         p = tbl->lods + lod_count - 1;
                         prev_threshold = p[-1].threshold;
                         t = (result - prev_threshold) / (p->threshold - prev_threshold);
-                        *outF = stage_clamp_lod_fade(t, 0.0f, 1.0f) ;
+                        *outF = clampf(t, 0.0f, 1.0f) ;
                     }
                     if (has40) {
                         if (tbl->flags & 0x80) {
@@ -1000,7 +991,7 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
                 p = tbl->lods + count - 1;
                 last_threshold = p->threshold;
                 t = (last_threshold - result) / (last_threshold - p[-1].threshold);
-                *outF = stage_clamp_lod_fade(t, 0.0f, 1.0f);
+                *outF = clampf(t, 0.0f, 1.0f);
             }
         }
         if (*outF > 0.0f && obj != NULL) {
@@ -1181,7 +1172,6 @@ void stage_calc_fog_anim(f32 time) {
 }
 
 #ifndef REL_MAIN_REL_SCREEN_EFFECT_H
-#define REL_MAIN_REL_SCREEN_EFFECT_H
 
 /* Non-owning section view; the original member objects keep their definitions. */
 

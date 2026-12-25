@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "game/mtx34.h"
 #include "dol/mathutil_angle.h"
 #include "dol/av.h"
@@ -565,31 +566,14 @@ void bg_met_init_motes(BgMetMotes *mote_field) {
 }
 
 #ifndef GAME_MAIN_REL_BURNER_TYPES_H
-#define GAME_MAIN_REL_BURNER_TYPES_H
 
 #endif  // GAME_MAIN_REL_BURNER_TYPES_H
 #ifndef GAME_MAIN_REL_CAMERA_TYPES_H
-#define GAME_MAIN_REL_CAMERA_TYPES_H
 
 // stcoli). Hand-owned (librarian).
 
 #endif  // GAME_VEC3_H
 
-
-static inline f32 bg_met_clamp(f32 value, f32 minimum, f32 maximum) {
-    if (value < minimum) return minimum;
-    if (value > maximum) return maximum;
-    return value;
-}
-
-/* squared length of a vector */
-static inline f32 vec3_len_sq(const Vec3 *v) {
-    f32 x = v->x;
-    f32 y = v->y;
-    f32 z = v->z;
-
-    return mathutil_sum_of_sq_3(x, y, z);
-}
 
 /* moves a value towards a target by a fraction of the distance */
 static inline void approach(f32 *value, f32 target, f32 rate) {
@@ -643,7 +627,7 @@ void bg_met_update_motes(BgMetMotes *mote_field) {
     if (distance > min_distance) {
         max_scale = 2.0f;
         excess = distance - max_scale;
-        inv_scale = 1.0f / bg_met_clamp(excess, 1.5f, max_scale);
+        inv_scale = 1.0f / clampf(excess, 1.5f, max_scale);
         mote_count *= inv_scale;
     }
     particle = mote_field->motes;
@@ -718,11 +702,9 @@ void bg_met_update_motes(BgMetMotes *mote_field) {
 
 
 #ifndef GAME_MAIN_REL_BURNER_TYPES_H
-#define GAME_MAIN_REL_BURNER_TYPES_H
 
 #endif  // GAME_MAIN_REL_BURNER_TYPES_H
 #ifndef GAME_MAIN_REL_CAMERA_TYPES_H
-#define GAME_MAIN_REL_CAMERA_TYPES_H
 
 
 #endif  // GAME_MAIN_REL_CAMERA_TYPES_H

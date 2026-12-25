@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "game/mtx34.h"
 #include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
@@ -108,15 +109,6 @@ void bg_fir_init_motes(BgFirWork *motes) {
 
 #define RND() ((f32)rand15() / 32767.0f)
 
-/* squared length of a vector */
-static inline f32 bg_fir_vec_sq_len(const Vec3 *v) {
-    f32 x = v->x;
-    f32 y = v->y;
-    f32 z = v->z;
-
-    return mathutil_sum_of_sq_3(x, y, z);
-}
-
 /* F-Zero AX (disc GFZJ8P Rev C, sys/main.dol, address 800fb598) has this function too. It showed that the order of the
  * first constants (0.1f, 36.0f, 0.5, 1.5f) is the function's own; the CLAMP below gives that order. */
 void bg_fir_update_motes(BgFirWork *motes) {
@@ -160,7 +152,7 @@ void bg_fir_update_motes(BgFirWork *motes) {
             mote->life = (30.0f + 180.0f * RND());
         }
         if (mote->life > 0) {
-            speed = mathutil_sqrt(bg_fir_vec_sq_len(&mote->vel));
+            speed = mathutil_sqrt(vec3_len_sq(&mote->vel));
             size_flicker = 1.0f / (1.0f + 2.5f * speed);
             mote->size = (1.0f - size_flicker * RND()) * mote->base_size;
             rnd = RND();
@@ -203,7 +195,6 @@ void bg_fir_update_motes(BgFirWork *motes) {
 }
 
 #ifndef GAME_MAIN_REL_CAMERA_TYPES_H
-#define GAME_MAIN_REL_CAMERA_TYPES_H
 
 #endif  // GAME_MAIN_REL_CAMERA_TYPES_H
 
