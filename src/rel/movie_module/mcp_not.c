@@ -2,7 +2,6 @@
 #include "byte_order.h"
 #include "msl/string.h"
 
-/* --- rel/movie_module/MEM_Copy.c --- */
 void *MEM_Copy(void *dst, const void *src, u32 size) {
     return memcpy(dst, src, size);
 }

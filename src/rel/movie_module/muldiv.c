@@ -12,7 +12,6 @@ s32 UTY_MulDivRound(s32 a, s32 b, s32 c) {
         + (f64)a * (f64)b / (f64)c);
 }
 
-/* --- rel/movie_module/UTY_MulDiv.c --- */
 unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor) {
     if (divisor == 0) {
         unsigned int limit = 0x80000000u;

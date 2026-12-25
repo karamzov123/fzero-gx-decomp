@@ -6,7 +6,6 @@
 #include "dolphin/hw_regs.h"
 
 
-/* --- dol/OSAudioSystem.c --- */
 #include "msl/string.h"
 
 

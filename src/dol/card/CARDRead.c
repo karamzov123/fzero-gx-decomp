@@ -4,15 +4,10 @@
 #include <dolphin/card/CARDPriv.h>
 #include "sdk_addresses.h"
 
-/* --- dol/CARDCreate.c --- */
 AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
 
-
-
 extern CARDControl __CARDBlock[2];
-
-/* --- dol/__CARDSeek.c --- */
 
 s32 __CARDSeek(CARDFileInfo *fileInfo, s32 length, s32 offset, CARDControl **pcard) {
     CARDControl *card;
@@ -56,8 +51,6 @@ s32 __CARDSeek(CARDFileInfo *fileInfo, s32 length, s32 offset, CARDControl **pca
     return 0;
 }
 
-/* --- dol/ReadCallback.c --- */
-
 void ReadCallback(s32 chan, s32 result) {
     CARDControl *card;
     CARDCallback callback;
@@ -99,8 +92,6 @@ error:
     __CARDPutControlBlock(card, result);
     callback(chan, result);
 }
-
-/* --- dol/CARDReadAsync.c --- */
 
 void ReadCallback(s32 chan, s32 result);
 

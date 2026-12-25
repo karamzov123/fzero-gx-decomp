@@ -309,11 +309,6 @@ Found:
     return 1;
 }
 
-/* --- dol/OSUnlink.c --- */
-/* --- dol/OSUnlink.c --- */
-/* --- dol/OSUnlink.c --- */
-
-
 
 BOOL Undo(OSModuleHeader *newModule, OSModuleHeader *module);
 
@@ -385,7 +380,6 @@ BOOL OSUnlink(OSModuleInfo *oldModule) {
     return 1;
 }
 
-/* --- dol/__OSModuleInit.c --- */
 void __OSModuleInit(void) {
     __OSModuleInfoList.head = __OSModuleInfoList.tail = 0;
     __OSStringTable = 0;

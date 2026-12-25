@@ -3,8 +3,6 @@
 #include "types.h"
 #include "version.h"
 
-/* --- dol/fseek.c --- */
-/* --- dol/fclose.c --- */
 #include "msl/file.h"
 
 #include "msl/errno.h"

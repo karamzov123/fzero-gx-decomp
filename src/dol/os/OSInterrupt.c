@@ -65,7 +65,6 @@ restore:
 BOOL OSRestoreInterrupts(BOOL level) { (void)level; return 0; }
 #endif
 
-/* --- dol/__OSInterruptInit.c --- */
 #include "msl/string.h"
 
 
@@ -106,11 +105,6 @@ void __OSInterruptInit(void) {
                         (0x80000000u >> 26)));
     __OSSetExceptionHandler(4, ExternalInterruptHandler);
 }
-
-/* --- dol/SetInterruptMask.c --- */
-
-
-
 
 
 u32 SetInterruptMask(OSInterruptMask mask, OSInterruptMask current) {
@@ -250,7 +244,6 @@ u32 SetInterruptMask(OSInterruptMask mask, OSInterruptMask current) {
     return mask;
 }
 
-/* --- dol/__OSMaskInterrupts.c --- */
 u32 SetInterruptMask(OSInterruptMask mask, OSInterruptMask current);
 
 OSInterruptMask __OSMaskInterrupts(OSInterruptMask global) {
@@ -271,7 +264,6 @@ OSInterruptMask __OSMaskInterrupts(OSInterruptMask global) {
     return prev;
 }
 
-/* --- dol/__OSUnmaskInterrupts.c --- */
 u32 SetInterruptMask(OSInterruptMask mask, OSInterruptMask current);
 
 OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask global) {
@@ -292,7 +284,6 @@ OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask global) {
     return prev;
 }
 
-/* --- dol/__OSDispatchInterrupt.c --- */
 // Hardware or OS state can change asynchronously.
 
 // Hardware or OS state can change asynchronously.
@@ -300,13 +291,6 @@ OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask global) {
 // Hardware or OS state can change asynchronously.
 
 static inline __OSInterruptHandler GetInterruptHandlerInline(__OSInterrupt interrupt);
-
-
-
-
-
-
-
 
 
 OSInterruptMask os_interrupt_prio_table[12] __attribute__((aligned(32))) = {

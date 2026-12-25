@@ -3,11 +3,6 @@
 #include "msl/double_words.h"
 
 
-/* --- dol/__kernel_rem_pio2.c --- */
-
-
-
-
 static const double zero = 0.0;
 
 static const double one = 1.0;
@@ -16,8 +11,6 @@ static const double two24 = 1.67772160000000000000e+07;
 
 static const double twon24 = 5.96046447753906250000e-08;
 
-
-/* --- dol/__kernel_sin.c --- */
 
 f64 __kernel_sin(f64 x, f64 y, u32 mode) {
     union {

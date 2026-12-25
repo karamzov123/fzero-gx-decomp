@@ -6,14 +6,6 @@
 #include "dolphin/os/OSError.h"
 
 
-/* --- dol/InitMetroTRKCommTable.c --- */
-
-
-/* --- dol/TRKEXICallBack.c --- */
-
-
-/* --- dol/TRKTargetContinue.c --- */
-
 s32 TRKTargetContinue(void) {
     TRKTargetSetStopped(0);
     UnreserveEXI2Port();

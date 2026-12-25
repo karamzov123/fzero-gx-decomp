@@ -7,16 +7,11 @@
 #include "dolphin/os/OSRtc.h"
 
 
-/* --- dol/__DVDStoreErrorCode.c --- */
-
-
-/* --- dol/dvdidutils.c --- */
 extern BOOL DVDCompareDiskID(DVDDiskID *id1, DVDDiskID *id2);
 
 
 extern BOOL DVDCompareDiskID(DVDDiskID *id1, DVDDiskID *id2);
 
-/* --- dol/__DVDPrintFatalMessage.c --- */
 u32 dvd_fatal_func;
 
 void __DVDPrintFatalMessage(void) {

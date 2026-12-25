@@ -4,9 +4,6 @@
 #include "types.h"
 
 
-/* --- dol/TRKNubMainLoop.c --- */
-
-
 typedef int MessageBufferID;
 
 #include "dol/trk/trk_buffer.h"
@@ -16,18 +13,11 @@ typedef struct TRKBuffer TRKBuffer;
 typedef u32 NubEventID;
 
 
-
-
-
-
-
-
 BOOL TRKGetNextEvent(TRKEvent *event);
 
 extern void TRKDestructEvent(TRKEvent *);
 
 extern s32 TRKTargetInterrupt(TRKEvent *event);
-
 
 
 static inline void TRKHandleRequestEvent(TRKEvent *event) {

@@ -3957,8 +3957,6 @@ void profile_menu_main(void);
 void profile_menu_exit(void);
 s16 profile_update_menu(void);
 
-/* --- rel/profile/_epilog.c --- */
-
 #include "rel/main_rel/heap.h"
 void _epilog(void) {
     s16 i;
@@ -4031,16 +4029,12 @@ void _epilog(void) {
 }
 
 #include "rel/profile/profile_modes.h"
-/* --- rel/profile/profile_submode_init.c --- */
-
 void profile_submode_init(void) {
     s32 index = mode_current_submode - PROFILE_MODE_TOP;
     rel_loader_submode_main = profile_submodes[index].update;
     rel_loader_submode_exit = profile_submodes[index].exit;
     profile_submodes[index].init();
 }
-
-/* --- rel/profile/profile_mode_main.c --- */
 
 void profile_mode_main(void) {
     profile_update_anim();
@@ -4055,8 +4049,6 @@ void profile_mode_main(void) {
     }
 }
 
-/* --- rel/profile/profile_mode_draw.c --- */
-
 #include "rel/profile/profile_shared.h"
 
 void profile_mode_draw(void) {
@@ -4067,12 +4059,8 @@ void profile_mode_draw(void) {
     event_exec();
 }
 
-/* --- rel/profile/profile_init_noop.c --- */
-
 void profile_init_noop(void) {
 }
-
-/* --- rel/profile/profile_is_transition_running.c --- */
 
 s32 profile_is_transition_running(void) {
     if (profile_next_submode == -1) {
@@ -4089,8 +4077,6 @@ s32 profile_is_transition_running(void) {
     return 0;
 }
 
-/* --- rel/profile/profile_update_anim.c --- */
-
 void profile_update_anim(void) {
     if (!(profile_state.anim_flags & 0x80000000)) {
         return;
@@ -4106,8 +4092,6 @@ void profile_update_anim(void) {
     }
     profile_state.anim_flags = 0;
 }
-
-/* --- rel/profile/profile_rob_preload_done_callback.c --- */
 
 void * profile_rob_preload_done_callback(void) {
     profile_state.rob_load_state = 2;
@@ -4147,8 +4131,6 @@ static void profile_list_pilots(void) {
     profile_pilot_count = count;
 }
 
-/* --- rel/profile/profile_menu_init.c --- */
-
 #include "game/sound_streams.h"
 
 void profile_menu_init(void) {
@@ -4170,8 +4152,6 @@ void profile_menu_init(void) {
     profile_state.color = 0;
     sound_bgm_play(sound_streams->bgm, 32);
 }
-
-/* --- rel/profile/profile_menu_main.c --- */
 
 void profile_menu_main(void) {
     s16 result;
@@ -4196,8 +4176,6 @@ void profile_menu_main(void) {
     }
 }
 
-/* --- rel/profile/profile_menu_exit.c --- */
-
 void profile_menu_exit(void) {
     if (profile_disp_event_id != -1) {
         event_set_manager(profile_disp_event_manager);
@@ -4206,7 +4184,6 @@ void profile_menu_exit(void) {
     }
 }
 
-/* --- rel/profile/profile_update_menu.c --- */
 #include "game/pad.h"
 
 s16 profile_update_menu(void) {
@@ -4533,8 +4510,6 @@ void profile_movie_exit(void);
 s16 profile_update_movie(void);
 void profile_set_scissor(const FontDrawPacket *packet, FontVertex *vertices);
 
-/* --- rel/profile/profile_driver_exit.c --- */
-
 /* save handles after the profile text data; retail addresses them off one base (data_0 + 0x80000) */
 
 #include "rel/profile/profile_shared.h"
@@ -4661,8 +4636,6 @@ s16 profile_update_driver(void) {
 
 #include "rel/profile/profile_modes.h"
 
-/* --- rel/profile/profile_machine_init.c --- */
-
 void profile_machine_init(void) {
     event_set_manager(profile_disp_event_manager);
     fade_begin(1, 15, profile_disp_event_manager);
@@ -4682,8 +4655,6 @@ void profile_machine_init(void) {
     profile_state.anim_duration = 15;
     profile_state.panels_hidden = 0;
 }
-
-/* --- rel/profile/profile_machine_main.c --- */
 
 void profile_machine_main(void) {
     s16 v;
@@ -4711,8 +4682,6 @@ void profile_machine_main(void) {
     }
 }
 
-/* --- rel/profile/profile_machine_exit.c --- */
-
 void profile_machine_exit(void) {
     Car *machine;
 
@@ -4726,7 +4695,6 @@ void profile_machine_exit(void) {
     car_free_with_archive((s16)machine->archive_id, machine);
 }
 
-/* --- rel/profile/profile_update_machine.c --- */
 #include "game/pad.h"
 /* keeps v in 0..max, jumping to the other end when it leaves the range */
 static inline s32 wrapIndex(s32 v, s32 max) {
@@ -4770,8 +4738,6 @@ s16 profile_update_machine(void) {
     return 0;
 }
 
-/* --- rel/profile/profile_movie_init.c --- */
-
 void profile_movie_init(void) {
     event_set_manager(profile_disp_event_manager);
     fade_begin(1, 15, profile_disp_event_manager);
@@ -4779,8 +4745,6 @@ void profile_movie_init(void) {
     profile_disp_event_id = event_set("MovieProfileDisp", MovieProfileDisp, NULL, 8);
     profile_next_submode = -1;
 }
-
-/* --- rel/profile/profile_movie_main.c --- */
 
 void profile_movie_main(void) {
     s16 r;
@@ -4802,8 +4766,6 @@ void profile_movie_main(void) {
     }
 }
 
-/* --- rel/profile/profile_movie_exit.c --- */
-
 void profile_movie_exit(void) {
     if (profile_disp_event_id != -1) {
         event_set_manager(profile_disp_event_manager);
@@ -4812,16 +4774,12 @@ void profile_movie_exit(void) {
     }
 }
 
-/* --- rel/profile/profile_update_movie.c --- */
-
 s16 profile_update_movie(void) {
     if (PAD_BIT(pad_buttons[profile_state.port].pressed.buttons, 9)) {
         return -1;
     }
     return 0;
 }
-
-/* --- rel/profile/profile_set_scissor.c --- */
 
 #include "rel/profile/profile_shared.h"
 void profile_set_scissor(const FontDrawPacket *packet, FontVertex *vertices) {

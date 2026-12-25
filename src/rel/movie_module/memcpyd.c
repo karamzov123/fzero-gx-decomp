@@ -1,7 +1,5 @@
 #include "types.h"
 
-/* --- rel/movie_module/UTY_MemcpyD.c --- */
-/* --- rel/movie_module/UTY_MemcpyD.c --- */
 void UTY_MemcpyD(u32 *dst, u32 *src, u32 count) {
     u32 n;
     u32 a;

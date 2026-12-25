@@ -3,34 +3,20 @@
 #include "types.h"
 /* Built with -use_lmw_stmw on, like every CRI unit of movie_module: retail saves 5 or more GPRs with stmw/lmw only. */
 
-/* --- rel/movie_module/CFTFX_NoopB.c --- */
-/* --- rel/movie_module/CFTFX_NoopB.c --- */
 // CFTFX_NoopB: empty in retail (single blr).
 
-/* --- rel/movie_module/CFTFX_Ycc420plnToZ32.c --- */
-
-/* --- rel/movie_module/CFTFX_NoopA.c --- */
 // CFTFX_NoopA: empty in retail (single blr).
 
-/* --- rel/movie_module/CFTFX_YToArgb8888AlphaTbl.c --- */
-/* --- rel/movie_module/CFTFX_YToArgb8888AlphaTbl.c --- */
 /* CFTFX_YToArgb8888AlphaTbl, from the CC0 MK Deception decomp (cftfx.c) */
 
 extern void CFT_MakeInvConvTableCustom(CFTConvTable luma, CFTConvTable chroma_u,
                                        CFTConvTable chroma_v);
 
-/* --- rel/movie_module/CFTFX_YToArgb8888Alpha.c --- */
 /* CFTFX_YToArgb8888Alpha, from the CC0 MK Deception decomp (cftfx.c) */
 
-/* --- rel/movie_module/CFTFX_Ycc420plnToAcbycr8888.c --- */
 
-
-/* --- rel/movie_module/CFT_Mat3Mul.c --- */
-
-/* --- rel/movie_module/CFT_InvertMtx3D.c --- */
 void CFT_InvertMtx3D(CFTMtx3D matrix, CFTMtx3D inverse);
 
-/* --- rel/movie_module/CFT_BuildColorAdjTables.c --- */
 void CFT_BuildColorAdjTables(CFTConvTable luma, CFTConvTable chroma_u, CFTConvTable chroma_v);
 
 void CFT_BuildColorAdjTables(CFTConvTable luma, CFTConvTable chroma_u, CFTConvTable chroma_v) {

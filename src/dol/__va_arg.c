@@ -2,8 +2,6 @@
 #include "types.h"
 
 
-
-/* --- dol/__va_arg.c --- */
 typedef struct MkVaListState {
     signed char gpr;
     signed char fpr;

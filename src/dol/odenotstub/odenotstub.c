@@ -6,12 +6,6 @@
 #include <dolphin/types.h>
 
 
-/* --- dol/MWCallback.c --- */
-
-
-/* --- dol/DBGReadStatus.c --- */
-/* --- dol/DBGReadStatus.c --- */
-
 // Hardware or OS state can change asynchronously.
 
 
@@ -48,42 +42,17 @@ static inline BOOL _DBGReadStatus(u32 *p1) {
 }
 
 
-/* --- dol/DBGWrite.c --- */
+// Hardware or OS state can change asynchronously.
+
 
 // Hardware or OS state can change asynchronously.
 
 
-
-
-
-
-/* --- dol/DBGRead.c --- */
-
 // Hardware or OS state can change asynchronously.
 
 
-
-
-
-
-/* --- dol/DBGReadMailbox.c --- */
-
-// Hardware or OS state can change asynchronously.
-
-
-
-
-
-
-/* --- dol/DBGEXIImm.c --- */
-/* --- dol/DBGEXIImm.c --- */
-
-
-/* --- dol/AMC_IsStub.c --- */
-/* --- dol/AMC_IsStub.c --- */
 // AMC_IsStub: returns a constant.
 
-/* --- dol/Hu_IsStub.c --- */
 // Hu_IsStub: returns a constant.
 int Hu_IsStub(void) {
     return 0;

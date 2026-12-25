@@ -8,7 +8,6 @@ s16 mpv_empty_mb_codes[36] = {
     6155, 3851, 2059,
 };
 
-/* --- rel/movie_module/MPV_CheckEmptyMacroblocks.c --- */
 #define PEEK_BITS(value, count)                                                \
     do {                                                                       \
         (value) = bits >> (32 - (count));                                      \

@@ -5,10 +5,6 @@
 #include "dolphin/os/OSInternal.h"
 
 
-/* --- dol/__close_console.c --- */
-/* --- dol/__close_console.c --- */
-/* --- dol/__close_console.c --- */
-/* --- dol/__write_console.c --- */
 s32 uart_console_initialized __attribute__((aligned(8)));
 
 static int __init_uart_console(void);

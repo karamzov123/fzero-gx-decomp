@@ -4,19 +4,9 @@
 #include "sofdec/adxt.h"
 
 
-
-
-
-
-/* --- dol/ADXT_InsertHdrSfa.c --- */
-
-
 extern SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size);
 
 extern SJ *SJMEM_Create(void *buffer, int buffer_size);
-
-
-
 
 
 extern void ADXSJE_Destroy(AdxSjeHandle *encoder);

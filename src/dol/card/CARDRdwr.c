@@ -5,7 +5,6 @@
 
 extern CARDControl __CARDBlock[2];
 
-/* --- dol/CARDRdwr.c --- */
 void BlockReadCallback(s32 chan, s32 result);
 
 void BlockWriteCallback(s32 chan, s32 result);

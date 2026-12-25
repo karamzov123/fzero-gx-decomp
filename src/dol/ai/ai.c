@@ -10,7 +10,6 @@
 #include "dolphin/hw_regs.h"
 
 
-
 void __AI_SRC_INIT(void);
 void __AICallbackStackSwitch(register AIDCallback cb);
 
@@ -147,20 +146,16 @@ void __AI_set_stream_sample_rate(u32 rate) {
     AISetStreamVolRight(right);
 }
 
-/* --- dol/AIGetStreamSampleRate.c --- */
 u32 AIGetStreamSampleRate(void) {
     return (__AIRegs[0] >> 1) & 1;
 }
 
-/* --- dol/AISetStreamVolLeft.c --- */
 void AISetStreamVolLeft(u8 volume) { __AIRegs[1] = (__AIRegs[1] & ~0xFF) | (volume & 0xFF); }
 
-/* --- dol/AIGetStreamVolLeft.c --- */
 u8 AIGetStreamVolLeft(void) {
     return __AIRegs[1];
 }
 
-/* --- dol/AISetStreamVolRight.c --- */
 void AISetStreamVolRight(u8 volume) {
     __AIRegs[1] = (__AIRegs[1] & ~0xFF00) | ((volume & 0xFF) << 8);
 }

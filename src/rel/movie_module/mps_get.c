@@ -1,12 +1,10 @@
 #include "sofdec/mps.h"
 
 
-/* --- rel/movie_module/mps_get_init_noop.c --- */
 // mps_get_init_noop: empty in retail (single blr).
 void mps_get_init_noop(void) {
 }
 
-/* --- rel/movie_module/mps_get_finish_noop.c --- */
 // mps_get_finish_noop: empty in retail (single blr).
 void mps_get_finish_noop(void) {
 }

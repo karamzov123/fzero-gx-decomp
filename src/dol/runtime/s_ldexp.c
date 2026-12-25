@@ -3,7 +3,6 @@
 #include "msl/double_words.h"
 
 
-/* --- dol/ldexp.c --- */
 enum { FP_NAN = 1, FP_INFINITE = 2, FP_ZERO = 3, FP_NORMAL = 4, FP_SUBNORMAL = 5 };
 
 

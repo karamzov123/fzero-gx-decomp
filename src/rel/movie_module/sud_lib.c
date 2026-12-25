@@ -11,14 +11,10 @@ extern s32 sud_init_cnt;
 extern const void *sud_version_pointer;
 
 
-
 const void *sud_version_pointer __attribute__((aligned(4)));
 
 
-
 s32 sud_init_cnt __attribute__((aligned(32)));
-
-/* --- rel/movie_module/SUD_Init.c --- */
 
 void SUD_Init(void) {
     if (sud_init_cnt < 1) {
@@ -27,35 +23,25 @@ void SUD_Init(void) {
     }
 }
 
-/* --- rel/movie_module/SUD_Finish.c --- */
-
 void SUD_Finish(void) {
     if (sud_init_cnt > 0) {
         sud_init_cnt--;
     }
 }
 
-/* --- rel/movie_module/SUD_IsTypeD.c --- */
-/* --- rel/movie_module/SUD_IsTypeD.c --- */
-/* --- rel/movie_module/SUD_IsTypeD.c --- */
-
 s32 SUD_IsTypeD(const void *data, s32 size) {
     if (data == 0 || size < 0) {
         return 0;
     }
-    return strncmp((char *)data + 0x12, sud_str_type_d, 1) == 0;
+    return strncmp((const char *)data + 0x12, sud_str_type_d, 1) == 0;
 }
-
-/* --- rel/movie_module/SUD_IsTypeC.c --- */
 
 s32 SUD_IsTypeC(const void *data, s32 size) {
     if (data == 0 || size < 0) {
         return 0;
     }
-    return strncmp( (const char *)(void *)((char *)data + 0x13), sud_str_type_c, 1) == 0;
+    return strncmp( (const char *)data + 0x13, sud_str_type_c, 1) == 0;
 }
-
-/* --- rel/movie_module/SUD_SearchSudDat.c --- */
 
 void SUD_SearchSudDat(const u8 *data, s32 size, const u8 **sud_data, s32 *sud_size) {
     s32 i;

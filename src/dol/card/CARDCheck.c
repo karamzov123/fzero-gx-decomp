@@ -7,9 +7,6 @@
 #include <dolphin/os/OSRtc.h>
 
 
-/* --- dol/CARDCheck.c --- */
-
-
 u16 __CARDGetFontEncode();
 
 extern CARDControl __CARDBlock[2];

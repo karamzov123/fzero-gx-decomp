@@ -3,9 +3,6 @@
 #include "types.h"
 
 
-/* --- dol/CARDOpen.c --- */
-
-
 BOOL __CARDCompareFileName(CARDDir *ent, const char *fileName) {
     char *entName = (char *)ent->fileName;
     char entry_char;
@@ -142,7 +139,6 @@ s32 CARDClose(CARDFileInfo *fileInfo) {
     return __CARDPutControlBlock(card, 0);
 }
 
-/* --- dol/__CARDIsOpened.c --- */
 // __CARDIsOpened: returns a constant.
 int __CARDIsOpened(void) {
     return 0;

@@ -1,11 +1,8 @@
 #include "types.h"
 #include "byte_order.h"
 
-/* --- rel/movie_module/mpv_find_start_code_fwd.c --- */
 int MPV_CheckDelim(const u8 *data);
 
-/* --- rel/movie_module/mpv_classify_start_code.c --- */
-/* --- rel/movie_module/mpv_classify_start_code.c --- */
 int MPV_CheckDelim(const u8 *data) {
     s32 value = (data[0] << 8) | data[1];
     u32 result;
@@ -37,7 +34,6 @@ int MPV_CheckDelim(const u8 *data) {
     return result;
 }
 
-/* --- rel/movie_module/MPV_BsearchDelim.c --- */
 char *MPV_BsearchDelim(char *end, s32 length, u32 mask) {
     char *limit = end - length;
     char c;

@@ -3,9 +3,6 @@
 #include "sofdec/mwsfd.h"
 
 
-/* --- rel/movie_module/_prolog.c --- */
-
-
 void _prolog(void) {
     movie_mwPlyInitSfdFx_func = mwPlyInitSfdFx;
     movie_mwPlyFinishSfdFx_func = mwPlyFinishSfdFx;
@@ -72,6 +69,5 @@ void _prolog(void) {
     movie_mwPlySetMallocFn_func = mwPlySetMallocFn;
 }
 
-/* --- rel/movie_module/_epilog.c --- */
 void _epilog(void) {
 }

@@ -2,8 +2,6 @@
 #include "types.h"
 
 
-/* --- dol/LSC_UnlockCrs.c --- */
-
 void LSC_UnlockCrs(void *lock) {
     SJCRS_Unlock();
 }

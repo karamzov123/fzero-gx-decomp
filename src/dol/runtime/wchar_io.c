@@ -2,15 +2,9 @@
 #include <types.h>
 
 
-/* --- dol/__close_console.c --- */
-/* --- dol/__close_console.c --- */
-/* --- dol/__close_console.c --- */
 // __close_console: returns a constant.
 
-/* --- dol/__write_console.c --- */
 
-
-/* --- dol/wchar_io.c --- */
 #include "msl/file.h"
 #include "dolphin/os/OSInternal.h"
 

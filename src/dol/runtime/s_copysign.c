@@ -4,7 +4,6 @@
 #include "msl/double_words.h"
 
 
-/* --- dol/__kernel_tan.c --- */
 static const double one = 1.00000000000000000000e+00;
 
 static const double pio4 = 7.85398163397448278999e-01;
@@ -17,8 +16,6 @@ static inline double fabs(double x) {
 }
 
 
-/* --- dol/copysign.c --- */
-/* --- dol/copysign.c --- */
 typedef union {
     f64 value;
     DOUBLE_WORDS(u32, u32) words;

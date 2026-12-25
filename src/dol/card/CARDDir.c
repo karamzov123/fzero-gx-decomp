@@ -4,10 +4,6 @@
 
 extern CARDControl __CARDBlock[2];
 
-/* --- dol/__CARDUpdateFatBlock.c --- */
-
-/* --- dol/WriteCallback_CARDDir.c --- */
-/* --- dol/WriteCallback_CARDDir.c --- */
 void WriteCallback_CARDDir(s32 chan, s32 result);
 
 void WriteCallback_CARDDir(s32 chan, s32 result) {
@@ -36,7 +32,6 @@ error:
     }
 }
 
-/* --- dol/EraseCallback_CARDDir.c --- */
 void WriteCallback_CARDDir(s32 chan, s32 result);
 
 void EraseCallback_CARDDir(s32 chan, s32 result);
@@ -74,8 +69,6 @@ error:
         callback(chan, result);
     }
 }
-
-/* --- dol/__CARDUpdateDir.c --- */
 
 void EraseCallback_CARDDir(s32 chan, s32 result);
 

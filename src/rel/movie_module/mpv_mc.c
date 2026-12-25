@@ -5,14 +5,12 @@
 #include "sofdec/mpvmc_ppc.h"
 #include "sofdec/mpv_context.h"
 
-/* --- rel/movie_module/MPVMC08_ClearFuncTbl.c --- */
 const MPVMCFunctionTable mpv_mc08_empty_funcs __attribute__((aligned(8))) = { 0 };
 
 void MPVMC08_ClearFuncTbl(MPVMCFunctionTable *param) {
     *param = mpv_mc08_empty_funcs;
 }
 
-/* --- rel/movie_module/MPVMC08_OneRef1p.c --- */
 /* MPVMC08_OneRef1p: copies an 8x8 chroma block from one reference with no interpolation. The kernel
  * is chosen by the source address modulo 8 (see sofdec/mpvmc_ppc.h). */
 void MPVMC08_OneRef1p(MPVMCContext *context) {
@@ -143,7 +141,6 @@ void MPVMC08_OneRefV2(MPVMCContext *context) {
     }
 }
 
-/* --- rel/movie_module/MPVMC08_OneRefH2.c --- */
 /* MPVMC08_OneRefH2: 8x8 chroma block from one reference with horizontal half-pel interpolation.
  * The kernel is chosen by the source address modulo 4 (see sofdec/mpvmc_ppc_h2.h). The register
  * variables are declared in the order that gives retail's registers. */
@@ -193,7 +190,6 @@ void MPVMC08_OneRefH2(MPVMCContext *context) {
     }
 }
 
-/* --- rel/movie_module/MPVMC08_OneRefHV2.c --- */
 void MPVMC08_OneRefHV2(MPVMCContext *context) {
     s32 row;
     s32 stride;

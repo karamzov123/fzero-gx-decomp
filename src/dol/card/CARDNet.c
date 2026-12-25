@@ -2,8 +2,6 @@
 #include <dolphin/card/CARDPriv.h>
 
 
-
-/* --- dol/CARDNet.c --- */
 u16 __CARDVendorID = 0xFFFF;
 #if VERSION == VERSION_PAL
 u8 __CARDPermMask = 0x1C;

@@ -333,8 +333,6 @@ void axrna_end_flash(uintptr_t request_address) {
     }
 }
 
-/* --- dol/axrna_end_trans.c --- */
-/* --- dol/axrna_end_trans.c --- */
 void axrna_end_trans(uintptr_t request_address) {
     s32 id;
     AXRNAHandle *handle;
@@ -414,8 +412,6 @@ void axrna_update_play(AXRNAHandle *handle) {
     }
 }
 
-/* --- dol/AXRNA_GetNumRoom.c --- */
-/* --- dol/AXRNA_GetNumRoom.c --- */
 int AXRNA_GetNumRoom(AXRNAHandle *handle) {
     SJ *sj;
 
@@ -436,7 +432,6 @@ int AXRNA_GetNumData(AXRNAHandle *handle) {
     return 4096 - ((u32)sj->interface->get_num_data(sj, 0) >> 1);
 }
 
-/* --- dol/AXRNA_SetPlaySw.c --- */
 void AXRNA_SetPlaySw(AXRNAHandle *handle, int enabled);
 
 
@@ -497,8 +492,6 @@ void AXRNA_SetPlaySw(AXRNAHandle *handle, int enabled) {
     }
     GCRNA_UnlockCs();
 }
-
-/* --- dol/AXRNA_SetTransSw.c --- */
 
 static inline int axrna_get_transfer_switch_u2(AXRNAHandle *handle) {
     if (handle == 0) {
@@ -799,8 +792,6 @@ AXRNAHandle *AXRNA_Create(SJ **inputs, s32 max_channels) {
     return handle;
 }
 
-/* --- dol/axrna_voice_drop.c --- */
-
 extern void MIXReleaseChannel(void *);
 
 void axrna_voice_drop(void *voice_data) {
@@ -847,10 +838,6 @@ void AXRNA_Init(void) {
     }
     axrna_init_cnt++;
 }
-
-/* --- dol/AXRNA_EntryErrFunc.c --- */
-/* --- dol/AXRNA_EntryErrFunc.c --- */
-/* --- dol/AXRNA_EntryErrFunc.c --- */
 
 extern void RNAERR_EntryErrFunc(RNAErrCallback callback, void *object);
 

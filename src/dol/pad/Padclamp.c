@@ -2,7 +2,6 @@
 #include <dolphin/pad.h>
 
 
-/* --- dol/ClampStick.c --- */
 void ClampStick(s8 *px, s8 *py, s8 max, s8 xy, s8 min) {
     int x = *px;
     int y = *py;
@@ -52,7 +51,6 @@ void ClampStick(s8 *px, s8 *py, s8 max, s8 xy, s8 min) {
     *py = (s8)(signY * y);
 }
 
-/* --- dol/PADClamp.c --- */
 typedef struct PADClampRegion {
     u8 minTrigger;
     u8 maxTrigger;

@@ -1182,10 +1182,10 @@ s32 ghost_update_list_load(void) {
 
     for (i = 0; i < 127; i++) {
         if (memcard_files[0][i].size != 0 && memcard_files[0][i].info != 0) {
-            void *src = memcard_files[0][i].info;
+            GhostHeader *header = memcard_files[0][i].info;
             void *buf;
 
-            mem_util_copy(&ghost_list[i], src, sizeof(GhostHeader));
+            mem_util_copy(&ghost_list[i], header, sizeof(GhostHeader));
 
             if (ghost_list_frames[i] != 0) {
                 alloc_free_to_heap(__OSCurrHeap, ghost_list_frames[i], "ghost.c", GHOST_LINE(0x67c));
@@ -1193,7 +1193,7 @@ s32 ghost_update_list_load(void) {
 
             buf = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostFrame) * GHOST_MAX_FRAMES, "ghost.c",
                                          GHOST_LINE(0x67e));
-            mem_util_copy(buf, (u8 *)src + 0x28, sizeof(GhostFrame) * GHOST_MAX_FRAMES);
+            mem_util_copy(buf, header + 1, sizeof(GhostFrame) * GHOST_MAX_FRAMES);
             alloc_free_to_heap(__OSCurrHeap, memcard_files[0][i].info, "ghost.c", GHOST_LINE(0x682));
             memcard_files[0][i].info = 0;
 

@@ -3,7 +3,6 @@
 #include "ppc_intrinsics.h"
 #include "sofdec/mpv_context.h"
 
-/* --- rel/movie_module/MPVMC16_ClearFuncTbl.c --- */
 const MPVMCFunctionTable mpv_mc16_empty_funcs = {0, 0, 0, 0};
 
 void MPVMC16_ClearFuncTbl(MPVMCContext *context) {
@@ -509,7 +508,6 @@ void MPVMC16_OneRefH2(MPVMCContext *context) {
     }
 }
 
-/* --- rel/movie_module/MPVMC16_OneRefHV2.c --- */
 void MPVMC16_OneRefHV2(MPVMCContext *context) {
     s32 ref0_pixel_a, ref1_pixel_a, ref0_pixel_b, ref1_pixel_b, ref0_pixel_c, ref1_pixel_c;
     u32 pixel_sum_a, pixel_sum_b, pixel_sum_c, pixel_sum_d, pixel_sum_e, pixel_sum_f, pixel_sum_g, pixel_sum_h;

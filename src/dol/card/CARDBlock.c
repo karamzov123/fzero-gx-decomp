@@ -3,9 +3,6 @@
 #include "types.h"
 
 
-/* --- dol/EraseCallback.c --- */
-/* --- dol/EraseCallback.c --- */
-
 void EraseCallback(s32 chan, s32 result);
 
 extern CARDControl __CARDBlock[2];
@@ -71,7 +68,6 @@ error:
     }
 }
 
-/* --- dol/__CARDAllocBlock.c --- */
 s32 __CARDAllocBlock(s32 chan, u32 cBlock, CARDCallback callback) {
     CARDControl *card;
     u16 *fat;
@@ -115,7 +111,6 @@ s32 __CARDAllocBlock(s32 chan, u32 cBlock, CARDCallback callback) {
     return __CARDUpdateFatBlock(chan, fat, callback);
 }
 
-/* --- dol/__CARDFreeBlock.c --- */
 s32 __CARDFreeBlock(s32 chan, u16 nBlock, CARDCallback callback) {
     CARDControl *card;
     u16 *fat;
@@ -136,8 +131,6 @@ s32 __CARDFreeBlock(s32 chan, u16 nBlock, CARDCallback callback) {
     }
     return __CARDUpdateFatBlock(chan, fat, callback);
 }
-
-/* --- dol/__CARDUpdateFatBlock.c --- */
 
 void EraseCallback(s32 chan, s32 result);
 

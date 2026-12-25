@@ -8,7 +8,6 @@
 
 extern CARDControl __CARDBlock[2];
 
-/* --- dol/FormatCallback.c --- */
 void FormatCallback(s32 chan, s32 result);
 
 void FormatCallback(s32 chan, s32 result) {
@@ -43,8 +42,6 @@ error:
     __CARDPutControlBlock(card, result);
     callback(chan, result);
 }
-
-/* --- dol/__CARDFormatRegionAsync.c --- */
 
 void FormatCallback(s32 chan, s32 result);
 

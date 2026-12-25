@@ -5,11 +5,7 @@
 #include "sdk_addresses.h"
 
 
-/* --- dol/CARDCreate.c --- */
 AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
-
-
-
 
 
 extern CARDControl __CARDBlock[2];

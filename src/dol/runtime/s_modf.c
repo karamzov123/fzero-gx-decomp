@@ -3,7 +3,6 @@
 #include "msl/double_words.h"
 
 
-/* --- dol/ldexp.c --- */
 enum { FP_NAN = 1, FP_INFINITE = 2, FP_ZERO = 3, FP_NORMAL = 4, FP_SUBNORMAL = 5 };
 
 
@@ -30,8 +29,6 @@ static const double big = 1.0e+300;
 static const double tiny = 1.0e-300;
 
 
-/* --- dol/modf.c --- */
-/* --- dol/modf.c --- */
 extern double j0(double);
 
 static const double one = 1.0;

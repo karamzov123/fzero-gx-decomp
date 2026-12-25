@@ -3,7 +3,6 @@
 #include "types.h"
 #include "dolphin/os/OSInterrupt.h"
 
-/* --- dol/SIReadSteering.c --- */
 #include "dolphin/SISteering.h"
 
 struct SIResponse {
@@ -59,9 +58,6 @@ u32 SIReadSteering(u32 channel, SISteeringReport *response) {
     return status;
 }
 
-/* --- dol/SamplingHandler.c --- */
-/* --- dol/SamplingHandler.c --- */
-
 void SamplingHandler(__OSInterrupt interrupt, OSContext *context) {
     OSContext local_context;
 
@@ -74,9 +70,6 @@ void SamplingHandler(__OSInterrupt interrupt, OSContext *context) {
     }
 }
 
-/* --- dol/PADSetSamplingCallback.c --- */
-/* --- dol/PADSetSamplingCallback.c --- */
-
 uintptr_t SISetSteeringSamplingCallback(uintptr_t callback) {
     uintptr_t previous;
     previous = si_steering_sampling_callback;
@@ -88,8 +81,6 @@ uintptr_t SISetSteeringSamplingCallback(uintptr_t callback) {
     }
     return previous;
 }
-
-/* --- dol/SIControlSteering.c --- */
 
 void SIControlSteering(u32 channel, u32 command, s32 repeat) {
     u32 state;

@@ -5956,7 +5956,7 @@ void sel_disp_challenger_entry(SelAcPlayer *entry) {
         font_printf("No.%d ", entry->player + 1);
         { GXColor entry_text_color = {255, 255, 255, 0};
           font_set_color(entry_text_color); }
-        font_printf("%s\n", (char *)entry + 0x43);
+        font_printf("%s\n", entry->name);
         y += 14.0f;
         { GXColor points_label_color = {160, 255, 0, 255};
           font_set_color(points_label_color); }

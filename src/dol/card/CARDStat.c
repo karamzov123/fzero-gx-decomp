@@ -4,7 +4,6 @@
 #include "sdk_addresses.h"
 
 
-/* --- dol/UpdateIconOffsets.c --- */
 void UpdateIconOffsets(CARDDir *ent, CARDStat *stat);
 
 void UpdateIconOffsets(CARDDir *ent, CARDStat *stat) {
@@ -61,7 +60,6 @@ void UpdateIconOffsets(CARDDir *ent, CARDStat *stat) {
     stat->offsetData = offset;
 }
 
-/* --- dol/CARDGetStatus.c --- */
 void UpdateIconOffsets(CARDDir *ent, CARDStat *stat);
 
 s32 CARDGetStatus(s32 chan, s32 fileNo, CARDStat *stat) {
@@ -101,8 +99,6 @@ s32 CARDGetStatus(s32 chan, s32 fileNo, CARDStat *stat) {
     }
     return __CARDPutControlBlock(card, result);
 }
-
-/* --- dol/CARDSetStatusAsync.c --- */
 
 void UpdateIconOffsets(CARDDir *ent, CARDStat *stat);
 
