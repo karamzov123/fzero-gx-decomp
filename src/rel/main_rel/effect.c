@@ -1,3 +1,4 @@
+#include "game/flag_bit.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "rel/main_rel/camera_api.h"
@@ -4543,7 +4544,7 @@ void effect_update_car_spin_atk(EffectObject *e) {
 
     flags = car_get_flags(e->car_index);
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    if (((flags & 0x8) || (flags & 0x20000)) && PPC_RLWNM(e->flags, 19, 31, 31)) {
+    if (((flags & 0x8) || (flags & 0x20000)) && BIT_TEST_MSB(e->flags, 18)) {
         e->timer++;
     } else {
         e->rot_vel.x *= 0.98f;
@@ -5663,7 +5664,6 @@ void effect_exit_car_bomb_ctrl(EffectObject *effect) {
 
 /* fzgx:begin effect_update_car_bomb_ctrl */
 
-#define EFFECT_GAME_RAND01() RAND01()
 
 static inline void effect_jitter_xy(f32 *v) {
     f32 x, y;
@@ -5806,8 +5806,8 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
         effect.rot_vel.x = 16.0f + (4096.0f * EFFECT_RAND01());
         effect.rot_vel.y = 16.0f + (4096.0f * EFFECT_RAND01());
     }
-    effect.scale = 3.0f * (0.4f + (0.6f * EFFECT_GAME_RAND01()));
-    effect.scale_target = 6.0f * (0.8f + (0.2f * EFFECT_GAME_RAND01()));
+    effect.scale = 3.0f * (0.4f + (0.6f * RAND01()));
+    effect.scale_target = 6.0f * (0.8f + (0.2f * RAND01()));
     mathutil_mtxA_set_3x3(mtx);
     {
         f32 z, y, x;

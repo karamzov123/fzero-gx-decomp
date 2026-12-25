@@ -1,3 +1,4 @@
+#include "game/flag_bit.h"
 #include "game/inline_math.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/alloc_api.h"
@@ -147,7 +148,7 @@ void Scenario_Main(StoryContext *context) {
     t = scenario_triggers;
     timer = context->timers;
     for (i = 0; i < 8; i++, timer++) {
-        if (!PPC_RLWNM(scenario_stopped_timers, (i + 1) & 31, 31, 31) && *timer >= 0) {
+        if (!BIT_TEST_MSB(scenario_stopped_timers, i) && *timer >= 0) {
             (*timer)--;
         }
     }
@@ -159,7 +160,7 @@ void Scenario_Main(StoryContext *context) {
                 OSReport("Too Many Scenario Trigger\n\n");
                 return;
             }
-            if (PPC_RLWNM(context->done[n >> 5], ((n & 31) + 1) & 31, 31, 31)) {
+            if (BIT_TEST_MSB(context->done[n >> 5], n & 31)) {
                 ok = 0;
                 break;
             }
@@ -353,7 +354,7 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
                     }
                 }
             } else {
-                result = PPC_RLWNM(phys_get_obj_hit_car_mask(phys_get_obj(a, b)), (32 - c) & 31, 31, 31) ? 1 : 0;
+                result = BIT_TEST(phys_get_obj_hit_car_mask(phys_get_obj(a, b)), c) ? 1 : 0;
             }
             break;
         case 2:

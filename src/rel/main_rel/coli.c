@@ -1187,9 +1187,8 @@ f32 coli_get_sect_ratio(Vec3 *pos, s32 idx, s32 branch) {
 
 /* FILE-SCOPE */
 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). A macro like
- * coli_b.c's BIT: a constant bit folds in the front end, as coli_sweep_road's coli_bit(v1, 0) needs; as an
+ * coli_b.c's BIT: a constant bit folds in the front end, as coli_sweep_road's BIT_TEST_MSB(v1, 0) needs; as an
  * inline function the folded amount is created after inlining and takes r0 (7 words). */
-#define coli_bit(flags, bit) PPC_RLWNM((flags), ((bit) + 1) & 31, 31, 31)
 
 static inline void coli_dispatch(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *obj, Vec3 *vector, TrackQuery *ctx, CurveCache *curve_cache, s32 index, f32 t) {
     vector->x = 1.0f;
@@ -1246,7 +1245,7 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
     if (curve_cache != 0) curve_cache->count = 0;
     use_branch_bits = coli_selective(flags);
     if (use_branch_bits != 0) {
-        u32 bit = coli_bit(flags, 0) != 0;
+        u32 bit = BIT_TEST_MSB(flags, 0) != 0;
         flags |= 0x80000000U >> bit;
     }
     if ((s32)branch_record_count > 1) {
@@ -1261,7 +1260,7 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
     for (i = first; i <= last; i++) {
         item = i;
         index = list[i];
-        if (use_branch_bits && !coli_bit(flags, i)) index = -1;
+        if (use_branch_bits && !BIT_TEST_MSB(flags, i)) index = -1;
         if (index < 0) {
             if (ctx) coli_skip(ctx);
             missed++;
@@ -2055,7 +2054,7 @@ static inline int coli_counts_surface(TrackQuery *ctx, CourseTrackNode *node, in
     count = ctx->prev->count;
     flags = ctx->prev->masks[index];
     if (count <= index) return 0;
-    if (!coli_bit(flags, side)) return 0;
+    if (!BIT_TEST_MSB(flags, side)) return 0;
     mask = 0x03E00000;
     if (game_scene_work->coli.branch_count == count) mask |= 0xC00;
     other = ctx->prev->ids[index];
@@ -2248,11 +2247,11 @@ static inline int coli_counts_road(TrackQuery *ctx, CourseTrackNode *seg, s32 id
     index = ctx->cur->count;
     count = ctx->prev->count;
     flags = ctx->prev->masks[index];
-    if (count <= index || !coli_bit(flags, 2)) {
+    if (count <= index || !BIT_TEST_MSB(flags, 2)) {
         if (game_scene_work->coli.match_any_branch == 0) return 0;
         for (index = 0; index < count; index++) {
             flags = ctx->prev->masks[index];
-            if (coli_bit(flags, 2)) break;
+            if (BIT_TEST_MSB(flags, 2)) break;
         }
         if (index >= count) return 0;
     }
@@ -2426,9 +2425,9 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNo
         if (PPC_FABSF(pt.x) <= w ||
             (!FLAG_BIT(hit, 25) && (search_flags & 0x02000000) && in &&
              ((pt.x > 0.0f && (seg->flags & 0x800) &&
-               coli_bit(ctx->prev->masks[ctx->cur->count], 1)) ||
+               BIT_TEST_MSB(ctx->prev->masks[ctx->cur->count], 1)) ||
               (pt.x <= 0.0f && (seg->flags & 0x400) &&
-               coli_bit(ctx->prev->masks[ctx->cur->count], 0))))) {
+               BIT_TEST_MSB(ctx->prev->masks[ctx->cur->count], 0))))) {
             psvec_sub_scale_add(end, start, t, &delta, &c->point);
             if (FLAG_BIT(hit, 25)) {
                 c->normal.x = -av_system_mathutil_data->mtxA[0][1];
@@ -2904,9 +2903,9 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
         if (PPC_FABS(pt.x) <= 0.5 ||
             (!FLAG_BIT(hit, 25) && (search_flags & 0x02000000) && in &&
              ((pt.x > 0.0f && (seg->flags & 0x800) &&
-               coli_bit(ctx->prev->masks[ctx->cur->count], 1)) ||
+               BIT_TEST_MSB(ctx->prev->masks[ctx->cur->count], 1)) ||
               (pt.x <= 0.0f && (seg->flags & 0x400) &&
-               coli_bit(ctx->prev->masks[ctx->cur->count], 0))))) {
+               BIT_TEST_MSB(ctx->prev->masks[ctx->cur->count], 0))))) {
             psvec_sub_scale_add(end, start, t, &delta, &c->point);
             if (FLAG_BIT(hit, 25)) {
                 zero = 0.0f;
@@ -3050,13 +3049,13 @@ static inline int coli_tilted_walls_match(TrackQuery *ctx, CourseTrackNode *wall
     index = ctx->cur->count;
     count = ctx->prev->count;
     flags = ctx->prev->masks[index];
-    if (count <= index || !coli_bit(flags, 2)) {
+    if (count <= index || !BIT_TEST_MSB(flags, 2)) {
         if (game_scene_work->coli.match_any_branch == 0) {
             return 0;
         }
         for (index = 0; index < count; index++) {
             flags = ctx->prev->masks[index];
-            if (coli_bit(flags, 2)) {
+            if (BIT_TEST_MSB(flags, 2)) {
                 break;
             }
         }
@@ -3264,11 +3263,11 @@ void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, CourseTr
         if (inside ||
             (ok &&
              ((!use_own && !FLAG_BIT(hit, 25) && (flags & 0x02000000) &&
-               ((p.x > 0.0f && right && coli_bit(ctx->prev->masks[ctx->cur->count], 1)) ||
-                (p.x <= 0.0f && left && coli_bit(ctx->prev->masks[ctx->cur->count], 0)))) ||
+               ((p.x > 0.0f && right && BIT_TEST_MSB(ctx->prev->masks[ctx->cur->count], 1)) ||
+                (p.x <= 0.0f && left && BIT_TEST_MSB(ctx->prev->masks[ctx->cur->count], 0)))) ||
               (use_own &&
-               ((p.x > 0.0f && right && coli_bit(game_scene_work->coli.ctx->cur->masks[0], 1)) ||
-                (p.x <= 0.0f && left && coli_bit(game_scene_work->coli.ctx->cur->masks[0], 0))))))) {
+               ((p.x > 0.0f && right && BIT_TEST_MSB(game_scene_work->coli.ctx->cur->masks[0], 1)) ||
+                (p.x <= 0.0f && left && BIT_TEST_MSB(game_scene_work->coli.ctx->cur->masks[0], 0))))))) {
             psvec_sub_scale_add(a, b, t, &d, &contact->point);
             if (!inside) {
                 mathutil_mtxA_push();
@@ -5230,7 +5229,7 @@ s32 coli_pass_time_extension_gate(Vec3 *end, Vec3 *start, u32 *mask) {
     first = PPC_CNTLZW(*mask);
     mathutil_mtxA_push();
     for (i = first, gate = &stcoli_data->gates[first]; i < stcoli_data->gate_count; i++, gate++) {
-        if (!coli_bit(*mask, i)) {
+        if (!BIT_TEST_MSB(*mask, i)) {
             continue;
         }
         mathutil_mtxA_from_translate(&gate->pos);

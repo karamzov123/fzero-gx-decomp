@@ -1,3 +1,4 @@
+#include "game/flag_bit.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "game/float_check.h"
@@ -830,7 +831,7 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
     if (scratch < other_scratch && scratch > FLT_EPSILON) colliding = 1;
     if (colliding) {
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        if (PPC_RLWNM(car_a->collision_ignore_mask, (car_b->index+1)&31, 31, 31) || PPC_RLWNM(car_b->collision_ignore_mask, (car_a->index+1)&31, 31, 31)) colliding = 0;
+        if (BIT_TEST_MSB(car_a->collision_ignore_mask, car_b->index) || BIT_TEST_MSB(car_b->collision_ignore_mask, car_a->index)) colliding = 0;
     } else { coli_ignore_no_more(car_a, car_b); }
     if (colliding) {
         psvec_sub(&hit_pos_b,&hit_pos_a,&normal);
@@ -1498,7 +1499,6 @@ void car_phys_update_drift_flags(CarBody *self) {
 /* the track query result a corner's M+0x488[k] pair points at */
 
 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-#define BIT(word, k) PPC_RLWNM((word), ((k) + 1) & 31, 31, 31)
 
 
 #define MINMAX(lo, hi, c)         \
@@ -1653,7 +1653,7 @@ s32 car_phys_calc_course_push(CarBody *m)
     }
     if (hit && masks[0]) {
         for (i = 0; i < 4; i++) {
-            if (BIT(masks[0], i) && mathutil_vec_dot_prod(&center_push, &vecs[i][0]) < 0.0f) {
+            if (BIT_TEST_MSB(masks[0], i) && mathutil_vec_dot_prod(&center_push, &vecs[i][0]) < 0.0f) {
                 vecs[i][0].x = 0.0f;
                 vecs[i][0].y = 0.0f;
                 vecs[i][0].z = 0.0f;
@@ -1666,7 +1666,7 @@ s32 car_phys_calc_course_push(CarBody *m)
     }
     v = 0;
     for (i = 0; i < 4; i++) {
-        if (BIT(masks[0], i)) {
+        if (BIT_TEST_MSB(masks[0], i)) {
             v |= *refs[i][0];
         }
     }
@@ -1697,7 +1697,7 @@ s32 car_phys_calc_course_push(CarBody *m)
                 car_phys_add_bounds(&center_push, &lo[j], &hi[j]);
             }
             for (k = 0; k < 4; k++) {
-                if (BIT(*mp, k)) {
+                if (BIT_TEST_MSB(*mp, k)) {
                     car_phys_add_bounds(&vecs[k][i], &lo[j], &hi[j]);
                 }
             }

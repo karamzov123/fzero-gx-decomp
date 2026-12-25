@@ -1,3 +1,4 @@
+#include "game/flag_bit.h"
 #include "rel/main_rel/alloc_api.h"
 #include "rel/main_rel/custom_memcard_api.h"
 #include "dol/lg.h"
@@ -244,7 +245,7 @@ void emblem_maker_calc(void *context) {
 
     if (toolkit_get_tool() != 16 && toolkit_get_tool() != 15 && toolkit_get_tool() != 11) {
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        if (!PPC_RLWNM(emblem_maker_editor.flags, 7, 31, 31)) {
+        if (!BIT_TEST_MSB(emblem_maker_editor.flags, 6)) {
             if ((pad_buttons[emblem_maker_editor.port].pressed.buttons >> 11) & 1) {
                 if (emblem_maker_editor.flags & 0x80000000) {
                     emblem_maker_editor.flags &= ~0x80000000;
@@ -260,7 +261,7 @@ void emblem_maker_calc(void *context) {
     }
 
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    if (PPC_RLWNM(emblem_maker_editor.flags, 7, 31, 31)) {
+    if (BIT_TEST_MSB(emblem_maker_editor.flags, 6)) {
         if ((pad_buttons[emblem_maker_editor.port].pressed.buttons >> 9) & 1) {
             emblem_maker_editor.flags &= ~0x02000000;
         }
@@ -301,7 +302,7 @@ void emblem_maker_disp(void *context) {
     SelS_DispSpriteBG();
 
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    if (PPC_RLWNM(emblem_maker_editor.flags, 7, 31, 31)) {
+    if (BIT_TEST_MSB(emblem_maker_editor.flags, 6)) {
         sels_disp_button_guide(0x20000000);
     } else {
         if (toolkit_get_tool() == 9) {
@@ -359,7 +360,7 @@ void emblem_maker_disp(void *context) {
         color_picker_draw(emblem_maker_editor.time);
         emb_memcard_draw();
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        if (PPC_RLWNM(emblem_maker_editor.flags, 7, 31, 31)) {
+        if (BIT_TEST_MSB(emblem_maker_editor.flags, 6)) {
             emblem_maker_draw_help();
         }
     }

@@ -388,7 +388,6 @@ void free_camera_update_playback(void) {
     free_camera_play.counter++;
 }
 
-/* a value stepped past one end of [lo, hi] restarts from the other */
 
 static inline s32 menu_prev(s32 item) {
     if (item - 1 > 38) return 0;

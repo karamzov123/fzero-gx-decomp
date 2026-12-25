@@ -233,15 +233,6 @@ typedef unsigned long long u64_L;
 #define MC_CORRUPT(f) ((f).corrupt)
 #endif
 
-typedef struct CARDFileInfo_L_C3378 {
-    s32 chan;
-    s32 fileNo;
-    s32 offset;
-    s32 length;
-    u16 iBlock;
-    u16 padding;
-} CARDFileInfo_L_C3378;
-
 #include "font_color.h"
 extern BOOL DVDOpen(const char *, DVDFileInfo *);
 #ifdef __MWERKS__
@@ -11575,7 +11566,7 @@ void memcard_store_race_settings(void) {
 // Unmount the memory card, repair its save-file names, and release its work area.
 
 void memcard_recover_tmp_file(void) {
-    CARDFileInfo_L_C3378 fileInfo;
+    CARDFileInfo fileInfo;
     char file_name[32];
     char old_name[32];
     s32 chan;
@@ -11613,7 +11604,7 @@ void memcard_recover_tmp_file(void) {
     strcat(file_name, ".000");
 
     do {
-        res = CARDOpen(chan, file_name, (CARDFileInfo *)&fileInfo);
+        res = CARDOpen(chan, file_name, &fileInfo);
     } while (res == CARD_RESULT_BUSY);
 
     if (res != 0) {
@@ -11632,7 +11623,7 @@ void memcard_recover_tmp_file(void) {
     strcat(file_name, ".dat");
 
     do {
-        res = CARDOpen(chan, file_name, (CARDFileInfo *)&fileInfo);
+        res = CARDOpen(chan, file_name, &fileInfo);
     } while (res == CARD_RESULT_BUSY);
 
     if (res == 0) {

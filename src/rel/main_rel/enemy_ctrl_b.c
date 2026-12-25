@@ -42,8 +42,6 @@
 #include "rel/main_rel/ghost_api.h"
 #include "game/language.h"
 
-/* Race HUD image ids from 0x9420 up: the Japanese image table has one entry less ahead of them. */
-#define HUD_IMAGE(id) VERSION_SELECT(id, id, (id) - 1)
 
 typedef struct {
     u32 lap_time;
@@ -510,8 +508,8 @@ void hud_draw_vertical_partition(void) {
     s32 positions[12] = {28, 35, 62, 69, 218, 225, 252, 259, 408, 415, 442, 449};
     u32 i;
     packet = sprite_default_packet;
-    packet.image = HUD_IMAGE(0x9457);
-    sprite_set_image_rect(&packet, HUD_IMAGE(0x9457), 0, 0, 4, 8);
+    packet.image = IMAGE_ID(0x9457);
+    sprite_set_image_rect(&packet, IMAGE_ID(0x9457), 0, 0, 4, 8);
     packet.scale_x *= 120.0f;
     packet.x = 320.0f;
     packet.y = 240.0f;
@@ -521,7 +519,7 @@ void hud_draw_vertical_partition(void) {
     SprToBuf(&packet);
     for (i = 0; i < 12; i++) {
         packet = sprite_default_packet;
-        packet.image = HUD_IMAGE(0x9457);
+        packet.image = IMAGE_ID(0x9457);
         sprite_set_image_rect(&packet, packet.image, 4, 0, 4, 8);
         packet.x = 320.0f;
         packet.y = positions[i];
@@ -539,8 +537,8 @@ void hud_draw_horizontal_partition(void) {
     s32 positions[12] = {28, 35, 62, 69, 298, 305, 332, 339, 568, 575, 602, 609};
     u32 i;
     packet = sprite_default_packet;
-    packet.image = HUD_IMAGE(0x9457);
-    sprite_set_image_rect(&packet, HUD_IMAGE(0x9457), 0, 0, 4, 8);
+    packet.image = IMAGE_ID(0x9457);
+    sprite_set_image_rect(&packet, IMAGE_ID(0x9457), 0, 0, 4, 8);
     packet.scale_x *= 160.0f;
     packet.x = 320.0f;
     packet.y = 240.0f;
@@ -549,7 +547,7 @@ void hud_draw_horizontal_partition(void) {
     SprToBuf(&packet);
     for (i = 0; i < 12; i++) {
         packet = sprite_default_packet;
-        packet.image = HUD_IMAGE(0x9457);
+        packet.image = IMAGE_ID(0x9457);
         sprite_set_image_rect(&packet, packet.image, 4, 0, 4, 8);
         packet.x = positions[i];
         packet.y = 240.0f;
@@ -587,13 +585,13 @@ void hud_draw_player_mark(s16 x, s16 y, s16 z, s32 use_rac_images, f32 scale_x, 
     GXColor tint;
     FontDrawPacket packet;
     tint = hud_player_mark_color;
-    image = HUD_IMAGE(0x9729);
+    image = IMAGE_ID(0x9729);
     if (use_rac_images != 0) {
-        image = HUD_IMAGE(0x9438);
+        image = IMAGE_ID(0x9438);
     }
-    tint_image = HUD_IMAGE(0x972A);
+    tint_image = IMAGE_ID(0x972A);
     if (use_rac_images != 0) {
-        tint_image = HUD_IMAGE(0x9439);
+        tint_image = IMAGE_ID(0x9439);
     }
     offset = 0.3f * (8.0f * scale_x);
     packet = sprite_default_packet;
@@ -720,11 +718,11 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
     f32 mark_scale;
 
     result = -1;
-    img0 = flag ? HUD_IMAGE(0x9437) : HUD_IMAGE(0x9728);
-    img1 = flag ? HUD_IMAGE(0x944C) : HUD_IMAGE(0x972F);
-    img2 = flag ? HUD_IMAGE(0x9454) : HUD_IMAGE(0x9734);
-    img3 = flag ? HUD_IMAGE(0x9453) : HUD_IMAGE(0x9714);
-    img4 = flag ? 0x9418 : HUD_IMAGE(0x9714);
+    img0 = flag ? IMAGE_ID(0x9437) : IMAGE_ID(0x9728);
+    img1 = flag ? IMAGE_ID(0x944C) : IMAGE_ID(0x972F);
+    img2 = flag ? IMAGE_ID(0x9454) : IMAGE_ID(0x9734);
+    img3 = flag ? IMAGE_ID(0x9453) : IMAGE_ID(0x9714);
+    img4 = flag ? 0x9418 : IMAGE_ID(0x9714);
     digits = flag ? 11 : 20;
 
     if (camera_get_view_count() > 1) {
@@ -942,7 +940,7 @@ void hud_draw_energy_meter(s32 car_index) {
     }
 
     packet = sprite_default_packet;
-    packet.image = HUD_IMAGE(0x9436);
+    packet.image = IMAGE_ID(0x9436);
     packet.x = 484.0f;
     packet.y = 28.0f;
     packet.scale_x *= full / bitmap_get_image_width(packet.image);
@@ -961,7 +959,7 @@ void hud_draw_energy_meter(s32 car_index) {
     sprite_draw_in_viewport(&packet);
 
     packet = sprite_default_packet;
-    packet.image = HUD_IMAGE(0x9451);
+    packet.image = IMAGE_ID(0x9451);
     packet.x = 484.0f;
     packet.y = 28.0f;
     packet.scale_x *= bitmap_get_image_width(0x9416) / bitmap_get_image_width(packet.image);
@@ -970,7 +968,7 @@ void hud_draw_energy_meter(s32 car_index) {
 
     if (flag) {
         packet = sprite_default_packet;
-        packet.image = HUD_IMAGE(0x9450);
+        packet.image = IMAGE_ID(0x9450);
         packet.x = width + 484;
         packet.y = 28.0f;
         packet.z = 30.0f;
@@ -1091,7 +1089,7 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
     }
 
     packet = sprite_default_packet;
-    packet.image = HUD_IMAGE(0x9436);
+    packet.image = IMAGE_ID(0x9436);
     packet.x = x + 4;
     packet.y = y + 4;
     packet.scale_x *= full / bitmap_get_image_width(packet.image);
@@ -1110,7 +1108,7 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
     SprToBuf(&packet);
 
     packet = sprite_default_packet;
-    packet.image = HUD_IMAGE(0x9451);
+    packet.image = IMAGE_ID(0x9451);
     packet.x = x + 4;
     packet.y = y + 4;
     packet.scale_x *= bitmap_get_image_width(0x9416) / bitmap_get_image_width(packet.image);
@@ -1120,7 +1118,7 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
 
     if (flag) {
         packet = sprite_default_packet;
-        packet.image = HUD_IMAGE(0x9450);
+        packet.image = IMAGE_ID(0x9450);
         packet.x = x + 4 + width;
         packet.y = y + 4;
         packet.z = 30.0f;
@@ -1194,7 +1192,7 @@ void hud_draw_rank(int car_index) {
     font_set_viewport_relative(1);
     font_printf("%02d", max);
     local = sprite_default_packet;
-    local.image = HUD_IMAGE(0x9429);
+    local.image = IMAGE_ID(0x9429);
     local.x = 321.0f;
     local.y = 80.0f;
     sprite_draw_in_viewport(&local);
@@ -1274,7 +1272,7 @@ void hud_draw_rank_ac(int car_index, int x, int y) {
     font_set_viewport_relative(1);
     font_printf("%02d", max);
     local = sprite_default_packet;
-    local.image = HUD_IMAGE(0x9429);
+    local.image = IMAGE_ID(0x9429);
     local.x = x + 0x4e;
     local.y = y + 0x1a;
     sprite_draw_in_viewport(&local);
@@ -1300,12 +1298,12 @@ void hud_draw_machine_stock(s32 car_index) {
         return;
     }
     pat = sprite_default_packet;
-    pat.image = HUD_IMAGE(0x942D);
+    pat.image = IMAGE_ID(0x942D);
     pat.x = 24.0f;
     pat.y = 432.0f;
     sprite_draw_in_viewport(&pat);
     {
-        u32 digit_images[10] = {HUD_IMAGE(0x9440), HUD_IMAGE(0x9441), HUD_IMAGE(0x9442), HUD_IMAGE(0x9443), HUD_IMAGE(0x9444), HUD_IMAGE(0x9445), HUD_IMAGE(0x9446), HUD_IMAGE(0x9447), HUD_IMAGE(0x9448), HUD_IMAGE(0x9449)};
+        u32 digit_images[10] = {IMAGE_ID(0x9440), IMAGE_ID(0x9441), IMAGE_ID(0x9442), IMAGE_ID(0x9443), IMAGE_ID(0x9444), IMAGE_ID(0x9445), IMAGE_ID(0x9446), IMAGE_ID(0x9447), IMAGE_ID(0x9448), IMAGE_ID(0x9449)};
 
         pat = sprite_default_packet;
         pat.y = 432.0f;
@@ -1313,7 +1311,7 @@ void hud_draw_machine_stock(s32 car_index) {
             pat.image = digit_images[id / (s32)pow(10.0, i) % 10];
             pat.x = 64 - 22 * i;
             sprite_draw_in_viewport(&pat);
-            pat.image = HUD_IMAGE(0x9430);
+            pat.image = IMAGE_ID(0x9430);
             pat.z += 0.01f;
             sprite_draw_in_viewport(&pat);
         }
@@ -1589,7 +1587,7 @@ static inline f32 hud_transparency_to_alpha(u8 a) {
 
 void hud_draw_lap_time_row(HudLapTimeRow *row) {
     FontDrawPacket packet;
-    u32 digit_images[10] = {HUD_IMAGE(0x9440), HUD_IMAGE(0x9441), HUD_IMAGE(0x9442), HUD_IMAGE(0x9443), HUD_IMAGE(0x9444), HUD_IMAGE(0x9445), HUD_IMAGE(0x9446), HUD_IMAGE(0x9447), HUD_IMAGE(0x9448), HUD_IMAGE(0x9449)};
+    u32 digit_images[10] = {IMAGE_ID(0x9440), IMAGE_ID(0x9441), IMAGE_ID(0x9442), IMAGE_ID(0x9443), IMAGE_ID(0x9444), IMAGE_ID(0x9445), IMAGE_ID(0x9446), IMAGE_ID(0x9447), IMAGE_ID(0x9448), IMAGE_ID(0x9449)};
     f32 advances[12] = {22.0f, 16.0f, 25.0f, 22.0f, 22.0f, 10.0f, 22.0f, 22.0f, 10.0f, 22.0f, 22.0f, 22.0f};
     s32 i;
     s32 lap = row->lap;
@@ -1623,20 +1621,20 @@ void hud_draw_lap_time_row(HudLapTimeRow *row) {
             case 9: packet.image = digit_images[(time & 4095) / 100]; break;
             case 10: packet.image = digit_images[((time & 4095) / 10) % 10]; break;
             case 11: packet.image = digit_images[(time & 4095) % 10]; break;
-            case 5: packet.image = HUD_IMAGE(0x943E); break;
-            case 8: packet.image = HUD_IMAGE(0x943F); break;
-            default: packet.image = HUD_IMAGE(0x9440); break;
+            case 5: packet.image = IMAGE_ID(0x943E); break;
+            case 8: packet.image = IMAGE_ID(0x943F); break;
+            default: packet.image = IMAGE_ID(0x9440); break;
             }
             packet.alpha = row->alpha;
             SprToBuf(&packet);
-            if ((s32)packet.image == HUD_IMAGE(0x943E) || (s32)packet.image == HUD_IMAGE(0x943F)) {
-                packet.image = HUD_IMAGE(0x942F);
+            if ((s32)packet.image == IMAGE_ID(0x943E) || (s32)packet.image == IMAGE_ID(0x943F)) {
+                packet.image = IMAGE_ID(0x942F);
                 packet.z += 0.01f;
                 packet.color = (GXColor){0xFF, 0xFF, 0xFF, 0};
                 packet.alpha = hud_transparency_to_alpha(row->color.a);
                 sprite_draw_in_viewport(&packet);
             } else {
-                packet.image = HUD_IMAGE(0x9430);
+                packet.image = IMAGE_ID(0x9430);
                 packet.z += 0.01f;
                 packet.color = (GXColor){0xFF, 0xFF, 0xFF, 0};
                 packet.alpha = hud_transparency_to_alpha(row->color.a);
@@ -1650,7 +1648,7 @@ void hud_draw_lap_time_row(HudLapTimeRow *row) {
 /* fzgx:begin hud_draw_race_time */
 void hud_draw_race_time(s32 x, s32 y, s32 minutes, s32 seconds, s32 ms) {
     FontDrawPacket packet;
-    u32 digit_images[10] = {HUD_IMAGE(0x9440), HUD_IMAGE(0x9441), HUD_IMAGE(0x9442), HUD_IMAGE(0x9443), HUD_IMAGE(0x9444), HUD_IMAGE(0x9445), HUD_IMAGE(0x9446), HUD_IMAGE(0x9447), HUD_IMAGE(0x9448), HUD_IMAGE(0x9449)};
+    u32 digit_images[10] = {IMAGE_ID(0x9440), IMAGE_ID(0x9441), IMAGE_ID(0x9442), IMAGE_ID(0x9443), IMAGE_ID(0x9444), IMAGE_ID(0x9445), IMAGE_ID(0x9446), IMAGE_ID(0x9447), IMAGE_ID(0x9448), IMAGE_ID(0x9449)};
     s32 view;
     view = camera_get_current_view();
     if (((hud_flags[view] >> 25) & 1) != 0) {
@@ -1659,55 +1657,55 @@ void hud_draw_race_time(s32 x, s32 y, s32 minutes, s32 seconds, s32 ms) {
         packet.image = digit_images[(minutes / 10) % 10];
         packet.x = (f32)x;
         sprite_draw_in_viewport(&packet);
-        packet.image = HUD_IMAGE(0x9430);
+        packet.image = IMAGE_ID(0x9430);
         packet.z += 0.01f;
         sprite_draw_in_viewport(&packet);
         packet.image = digit_images[minutes % 10];
         packet.x = (f32)(x + 22);
         sprite_draw_in_viewport(&packet);
-        packet.image = HUD_IMAGE(0x9430);
+        packet.image = IMAGE_ID(0x9430);
         packet.z += 0.01f;
         sprite_draw_in_viewport(&packet);
-        packet.image = HUD_IMAGE(0x943e);
+        packet.image = IMAGE_ID(0x943e);
         packet.x = (f32)(x + 44);
         sprite_draw_in_viewport(&packet);
-        packet.image = HUD_IMAGE(0x942f);
+        packet.image = IMAGE_ID(0x942f);
         packet.z += 0.01f;
         sprite_draw_in_viewport(&packet);
         packet.image = digit_images[(seconds / 10) % 10];
         packet.x = (f32)(x + 54);
         sprite_draw_in_viewport(&packet);
-        packet.image = HUD_IMAGE(0x9430);
+        packet.image = IMAGE_ID(0x9430);
         packet.z += 0.01f;
         sprite_draw_in_viewport(&packet);
         packet.image = digit_images[seconds % 10];
         packet.x = (f32)(x + 78);
         sprite_draw_in_viewport(&packet);
-        packet.image = HUD_IMAGE(0x9430);
+        packet.image = IMAGE_ID(0x9430);
         packet.z += 0.01f;
         sprite_draw_in_viewport(&packet);
-        packet.image = HUD_IMAGE(0x943f);
+        packet.image = IMAGE_ID(0x943f);
         packet.x = (f32)(x + 98);
         sprite_draw_in_viewport(&packet);
-        packet.image = HUD_IMAGE(0x942f);
+        packet.image = IMAGE_ID(0x942f);
         packet.z += 0.01f;
         sprite_draw_in_viewport(&packet);
         packet.image = digit_images[(ms / 100) % 10];
         packet.x = (f32)(x + 108);
         sprite_draw_in_viewport(&packet);
-        packet.image = HUD_IMAGE(0x9430);
+        packet.image = IMAGE_ID(0x9430);
         packet.z += 0.01f;
         sprite_draw_in_viewport(&packet);
         packet.image = digit_images[(ms / 10) % 10];
         packet.x = (f32)(x + 130);
         sprite_draw_in_viewport(&packet);
-        packet.image = HUD_IMAGE(0x9430);
+        packet.image = IMAGE_ID(0x9430);
         packet.z += 0.01f;
         sprite_draw_in_viewport(&packet);
         packet.image = digit_images[ms % 10];
         packet.x = (f32)(x + 152);
         sprite_draw_in_viewport(&packet);
-        packet.image = HUD_IMAGE(0x9430);
+        packet.image = IMAGE_ID(0x9430);
         packet.z += 0.01f;
         sprite_draw_in_viewport(&packet);
         packet = sprite_default_packet;
@@ -1728,7 +1726,7 @@ void hud_draw_split_dummy(s32 car_index, s32 x, s32 y) {
 /* fzgx:begin hud_draw_lap_count */
 void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
     s32 i;
-    u32 digit_images[10] = {HUD_IMAGE(0x9440), HUD_IMAGE(0x9441), HUD_IMAGE(0x9442), HUD_IMAGE(0x9443), HUD_IMAGE(0x9444), HUD_IMAGE(0x9445), HUD_IMAGE(0x9446), HUD_IMAGE(0x9447), HUD_IMAGE(0x9448), HUD_IMAGE(0x9449)};
+    u32 digit_images[10] = {IMAGE_ID(0x9440), IMAGE_ID(0x9441), IMAGE_ID(0x9442), IMAGE_ID(0x9443), IMAGE_ID(0x9444), IMAGE_ID(0x9445), IMAGE_ID(0x9446), IMAGE_ID(0x9447), IMAGE_ID(0x9448), IMAGE_ID(0x9449)};
     FontDrawPacket packet;
     s32 v;
 
@@ -1741,7 +1739,7 @@ void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
             packet.x = x;
             packet.y = y;
             sprite_draw_in_viewport((FontDrawPacket *)(void *)(&packet));
-            packet.image = HUD_IMAGE(0x9430);
+            packet.image = IMAGE_ID(0x9430);
             packet.z += 0.01f;
             SprToBuf(&packet);
             packet.image = 0x941E;
@@ -1753,7 +1751,7 @@ void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
             packet.x = x + 34;
             packet.y = y;
             sprite_draw_in_viewport((FontDrawPacket *)(void *)(&packet));
-            packet.image = HUD_IMAGE(0x9430);
+            packet.image = IMAGE_ID(0x9430);
             packet.z += 0.01f;
             SprToBuf(&packet);
             packet.image = 0x9402;
@@ -1768,7 +1766,7 @@ void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
             packet.y = y;
             packet.scale_x *= 0.8f;
             sprite_draw_in_viewport((FontDrawPacket *)(void *)(&packet));
-            packet.image = HUD_IMAGE(0x9430);
+            packet.image = IMAGE_ID(0x9430);
             packet.z += 0.01f;
             SprToBuf(&packet);
             v = lap % 10;
@@ -1776,7 +1774,7 @@ void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
             packet.x = x + 1;
             packet.y = y;
             sprite_draw_in_viewport((FontDrawPacket *)(void *)(&packet));
-            packet.image = HUD_IMAGE(0x9430);
+            packet.image = IMAGE_ID(0x9430);
             packet.z += 0.01f;
             SprToBuf(&packet);
             packet.image = 0x941E;
@@ -1788,7 +1786,7 @@ void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
             packet.x = x + 31;
             packet.y = y;
             sprite_draw_in_viewport((FontDrawPacket *)(void *)(&packet));
-            packet.image = HUD_IMAGE(0x9430);
+            packet.image = IMAGE_ID(0x9430);
             packet.z += 0.01f;
             SprToBuf(&packet);
             v = lap_count % 10;
@@ -1796,7 +1794,7 @@ void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
             packet.x = x + 48;
             packet.y = y;
             sprite_draw_in_viewport((FontDrawPacket *)(void *)(&packet));
-            packet.image = HUD_IMAGE(0x9430);
+            packet.image = IMAGE_ID(0x9430);
             packet.z += 0.01f;
             SprToBuf(&packet);
             packet.image = 0x9402;
@@ -1812,7 +1810,7 @@ void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
 /* fzgx:begin hud_draw_lap_count_split */
 void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y) {
     FontDrawPacket packet;
-    u32 digit_images[10] = {HUD_IMAGE(0x9440), HUD_IMAGE(0x9441), HUD_IMAGE(0x9442), HUD_IMAGE(0x9443), HUD_IMAGE(0x9444), HUD_IMAGE(0x9445), HUD_IMAGE(0x9446), HUD_IMAGE(0x9447), HUD_IMAGE(0x9448), HUD_IMAGE(0x9449)};
+    u32 digit_images[10] = {IMAGE_ID(0x9440), IMAGE_ID(0x9441), IMAGE_ID(0x9442), IMAGE_ID(0x9443), IMAGE_ID(0x9444), IMAGE_ID(0x9445), IMAGE_ID(0x9446), IMAGE_ID(0x9447), IMAGE_ID(0x9448), IMAGE_ID(0x9449)};
     s32 lap_number;
     s32 lap_total;
 
@@ -1827,7 +1825,7 @@ void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y) {
             packet.scale_x *= 16.0f / bitmap_get_image_width(packet.image);
             packet.scale_y *= 20.0f / bitmap_get_image_height(packet.image);
             SprToBuf(&packet);
-            packet.image = HUD_IMAGE(0x9430);
+            packet.image = IMAGE_ID(0x9430);
             packet.z += 0.01f;
             SprToBuf(&packet);
             packet = sprite_default_packet;
@@ -1844,7 +1842,7 @@ void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y) {
             packet.scale_x *= 16.0f / bitmap_get_image_width(packet.image);
             packet.scale_y *= 20.0f / bitmap_get_image_height(packet.image);
             SprToBuf(&packet);
-            packet.image = HUD_IMAGE(0x9430);
+            packet.image = IMAGE_ID(0x9430);
             packet.z += 0.01f;
             SprToBuf(&packet);
             packet = sprite_default_packet;
@@ -1861,14 +1859,14 @@ void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y) {
         packet.scale_x *= 16.0f / bitmap_get_image_width(packet.image);
         packet.scale_y *= 20.0f / bitmap_get_image_height(packet.image);
         SprToBuf(&packet);
-        packet.image = HUD_IMAGE(0x9430);
+        packet.image = IMAGE_ID(0x9430);
         packet.z += 0.01f;
         SprToBuf(&packet);
         packet.image = digit_images[lap_number % 10];
         packet.x = x - 0xD;
         packet.y = y;
         SprToBuf(&packet);
-        packet.image = HUD_IMAGE(0x9430);
+        packet.image = IMAGE_ID(0x9430);
         packet.z += 0.01f;
         SprToBuf(&packet);
         packet = sprite_default_packet;
@@ -1885,14 +1883,14 @@ void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y) {
         packet.scale_x *= 16.0f / bitmap_get_image_width(packet.image);
         packet.scale_y *= 20.0f / bitmap_get_image_height(packet.image);
         SprToBuf(&packet);
-        packet.image = HUD_IMAGE(0x9430);
+        packet.image = IMAGE_ID(0x9430);
         packet.z += 0.01f;
         SprToBuf(&packet);
         packet.image = digit_images[lap_total % 10];
         packet.x = x + 0x1C;
         packet.y = y;
         SprToBuf(&packet);
-        packet.image = HUD_IMAGE(0x9430);
+        packet.image = IMAGE_ID(0x9430);
         packet.z += 0.01f;
         SprToBuf(&packet);
         packet = sprite_default_packet;
@@ -1914,7 +1912,7 @@ void hud_draw_player_number(s32 car_index, s32 x, s32 y) {
     s32 view;
     view = camera_get_current_view();
     packet = sprite_default_packet;
-    packet.image = HUD_IMAGE(0x9421);
+    packet.image = IMAGE_ID(0x9421);
     sprite_set_cell_grid(0, 0, 24, 20, 2, 2);
     packet.x = x;
     packet.y = y;
@@ -1924,7 +1922,7 @@ void hud_draw_player_number(s32 car_index, s32 x, s32 y) {
     SprToBuf(&packet);
     packet = sprite_default_packet;
     number_x = x + 12;
-    packet.image = HUD_IMAGE(0x9422);
+    packet.image = IMAGE_ID(0x9422);
     number_y = y + 10;
     packet.x = number_x;
     packet.y = number_y;
@@ -1962,7 +1960,7 @@ void hud_show_reverse_warning(int car_index) {
         return;
     }
 
-    sprite->packet.image = HUD_IMAGE(0x9435);
+    sprite->packet.image = IMAGE_ID(0x9435);
     sprite->packet.x = 320.0f;
     sprite->packet.y = 240.0f;
     sprite->packet.z = 999.0f;
@@ -3079,7 +3077,7 @@ void hud_draw_course_map_marks(f32 fov, f32 x, f32 y) {
     f32 tan_half_fov;
     tan_half_fov = mathutil_tan((s32)(ANGLE_PER_DEGREE * (0.5f * fov)));
     packet = sprite_default_packet;
-    packet.image = HUD_IMAGE(0x9425);
+    packet.image = IMAGE_ID(0x9425);
     sprite_set_cell_grid(0, 0, 16, 14, 2, 5);
     race = &game_race_state;
     mark_mask = race->course_map_mark_mask;
@@ -3100,7 +3098,7 @@ void hud_draw_course_map_marks(f32 fov, f32 x, f32 y) {
             packet = sprite_default_packet;
             cycle = game_frame_count >> 5;
             order = i + (mark_count - cycle % mark_count);
-            packet.image = HUD_IMAGE(0x9425);
+            packet.image = IMAGE_ID(0x9425);
             fade_level = 1.0f - hud_course_map_mark_fade.frames / 60.0f;
             packet.color_add.r = 255.0f * fade_level;
             packet.color_add.g = 255.0f * fade_level;
@@ -3129,7 +3127,7 @@ void hud_draw_course_map_marks(f32 fov, f32 x, f32 y) {
             phase *= 0.01;
             sprite_set_cell_grid(0, 0, 8, 14, 4, 5);
             packet = sprite_default_packet;
-            packet.image = HUD_IMAGE(0x9425);
+            packet.image = IMAGE_ID(0x9425);
             sprite_set_cell(&packet, packet.image, 2, 2);
             packet.z = sprite_default_packet.z - phase;
             mathutil_mtxA_project_to_screen(point, &ghost_screen_pos, tan_half_fov);
@@ -3139,7 +3137,7 @@ void hud_draw_course_map_marks(f32 fov, f32 x, f32 y) {
             SprToBuf(&packet);
             packet = sprite_default_packet;
             cell_index = ghost_index + 3;
-            packet.image = HUD_IMAGE(0x9425);
+            packet.image = IMAGE_ID(0x9425);
             cell_x = cell_index & 3;
             cell_y = (cell_index >> 2) + 2;
             sprite_set_cell(&packet, packet.image, cell_x, cell_y);

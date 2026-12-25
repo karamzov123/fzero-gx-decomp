@@ -2973,8 +2973,6 @@ void sels_disp_message_bar_sized(const char *message, s32 ac_mode) {
     }
 }
 
-/* An image id for this version: Japan lacks one image of these groups, so the later ids are one lower. */
-#define SEL_IMAGE(id) VERSION_SELECT(id, id, (id) - 1)
 
 void sels_disp_player_window_2p(s32 x, s32 y, s32 idx) {
     s32 py;
@@ -2987,8 +2985,8 @@ void sels_disp_player_window_2p(s32 x, s32 y, s32 idx) {
     order = sels_get_player_order(idx);
 
     pkt = sprite_default_packet;
-    pkt.image = SEL_IMAGE(0x9D0C);
-    w = bitmap_get_image_height(SEL_IMAGE(0x9D0C));
+    pkt.image = IMAGE_ID(0x9D0C);
+    w = bitmap_get_image_height(IMAGE_ID(0x9D0C));
     sprite_set_image_rect(&pkt, pkt.image, 0, 0, 285, w);
     pkt.x = x;
     pkt.y = y;
@@ -2997,7 +2995,7 @@ void sels_disp_player_window_2p(s32 x, s32 y, s32 idx) {
 
     sprite_set_cell_grid(0, 0, 24, 20, 2, 2);
     pkt = sprite_default_packet;
-    pkt.image = SEL_IMAGE(0x9D0B);
+    pkt.image = IMAGE_ID(0x9D0B);
     pkt.x = x + 18;
     pkt.y = y + 18;
     pkt.z = 80.0f;
@@ -3053,7 +3051,7 @@ void sels_disp_player_window_4p(s32 x, s32 y, s32 idx) {
 
     p = sprite_default_packet;
     tc = t;
-    p.image = SEL_IMAGE(0x9D0C);
+    p.image = IMAGE_ID(0x9D0C);
     p.x = x;
     p.y = y;
     p.z = 100 - tc;
@@ -3061,14 +3059,14 @@ void sels_disp_player_window_4p(s32 x, s32 y, s32 idx) {
     sprite_set_cell_grid(0, 0, 24, 20, 2, 2);
 
     p = sprite_default_packet;
-    p.image = SEL_IMAGE(0x9D0B);
+    p.image = IMAGE_ID(0x9D0B);
     p.x = x + 18;
     p.y = y + 18;
     p.z = 80.0f;
     p.flags = 10;
     col = tc % 2;
     row = t / 2;
-    sprite_set_cell(&p, SEL_IMAGE(0x9D0B), col, row);
+    sprite_set_cell(&p, IMAGE_ID(0x9D0B), col, row);
     SprToBuf(&p);
 
     p = sprite_default_packet;
@@ -4373,7 +4371,7 @@ void sels_disp_next_course(u8 course) {
         SprToBuf(&packet);
 
         packet = sprite_default_packet;
-        packet.image = SEL_IMAGE(0xA12F);
+        packet.image = IMAGE_ID(0xA12F);
         packet.x = x;
         packet.y = 366.0f;
         packet.z = 40.0f;
@@ -4497,7 +4495,7 @@ void sels_disp_separator_bar(s32 x, s32 y, s32 width, s32 alternate) {
     s32 count;
 
     setup = sprite_default_packet;
-    setup.image = alternate ? (0x10000 - 0x61FF) : 0x9708;
+    setup.image = alternate ? (0x9E01) : 0x9708;
     setup.y = y;
     setup.z = 60.0f;
 
@@ -5934,7 +5932,7 @@ void sels_disp_cup_glow_at_brightness(u8 cup, s32 x, s32 y, s32 z, f32 size_scal
     }
     v = brightness * (0.55f + 0.1f * (1.0f + mathutil_sin((s32)(65536.0f * (game_frame_count % 4) / 4.0f))) / 2.0f);
     pkt = sprite_default_packet;
-    pkt.image = SEL_IMAGE(0x10000 - 0x5EEE);
+    pkt.image = IMAGE_ID(0xA112);
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
@@ -6120,7 +6118,7 @@ void sels_disp_course_music_toggle(u8 course) {
     }
 
     packet = sprite_default_packet;
-    packet.image = 0x10000 - 0x5EF5;
+    packet.image = 0xA10B;
     packet.x = 320.0f;
     packet.y = 144.0f;
     packet.z = 10.0f;

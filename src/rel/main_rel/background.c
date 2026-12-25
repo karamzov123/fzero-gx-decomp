@@ -1,3 +1,4 @@
+#include "game/flag_bit.h"
 #include "game/float_constants.h"
 #include "game/skeleton.h"
 #include "rel/main_rel/car_api.h"
@@ -1690,7 +1691,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
         light_active = 0;
         if ((objects->flags & 0xE000000) != 0) {
             for (slot_index = 0, light = light_table; slot_index < 3; slot_index++, light++) {
-                if (*light != 0 && ((PPC_RLWNM(objects->flags, (32 - (slot_index + 25)) & 31, 31, 31))) != 0) {
+                if (*light != 0 && ((BIT_TEST(objects->flags, slot_index + 25))) != 0) {
                     objput_set_material_callback(*light);
                     light_active = 1;
                 }

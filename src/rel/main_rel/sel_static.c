@@ -1,3 +1,4 @@
+#include "game/flag_bit.h"
 #include "rel/main_rel/bg_lig_api.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/load_api.h"
@@ -445,7 +446,7 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
             continue;
         }
         if (st->state == 0) {
-            if (PPC_RLWNM(data->player_bits, (i + 1) & 31, 31, 31) &&
+            if (BIT_TEST_MSB(data->player_bits, i) &&
                 PAD_BIT(pad_buttons[i].pressed.buttons, 9) &&
                 (!(race_select.flags & 0x40000000) || (race_select.flags & 0x4000))) {
                 if (mode_current == MD_SEL) {

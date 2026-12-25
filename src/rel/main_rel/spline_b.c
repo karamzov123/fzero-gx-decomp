@@ -107,7 +107,6 @@ void bg_fir_init_motes(BgFirWork *motes) {
 #include "mathutil_data.h"
 #include "game/scene_work.h"
 
-#define RND() RAND01()
 
 /* F-Zero AX (disc GFZJ8P Rev C, sys/main.dol, address 800fb598) has this function too. It showed that the order of the
  * first constants (0.1f, 36.0f, 0.5, 1.5f) is the function's own; the CLAMP below gives that order. */
@@ -138,28 +137,28 @@ void bg_fir_update_motes(BgFirWork *motes) {
     for (i = 36; i > 0; i--) {
         if (active_count > i && mote->life == 0) {
             zero = 0.0f;
-            mote->pos.x = 6.0f * RND();
-            mote->pos.y = 6.0f * RND();
-            mote->pos.z = 6.0f * RND();
+            mote->pos.x = 6.0f * RAND01();
+            mote->pos.y = 6.0f * RAND01();
+            mote->pos.z = 6.0f * RAND01();
             mote->prev = mote->pos;
-            mote->vel.x = zero + 0.4f * (RND() - 0.5f);
-            mote->vel.y = 0.1f + 0.2f * RND();
-            mote->vel.z = zero + 0.4f * (RND() - 0.5f);
+            mote->vel.x = zero + 0.4f * (RAND01() - 0.5f);
+            mote->vel.y = 0.1f + 0.2f * RAND01();
+            mote->vel.z = zero + 0.4f * (RAND01() - 0.5f);
             mote->alpha = zero;
-            mote->size = 0.02f * (1.0f + RND());
-            mote->base_size = 0.02f * (1.0f + RND());
+            mote->size = 0.02f * (1.0f + RAND01());
+            mote->base_size = 0.02f * (1.0f + RAND01());
             mote->size = mote->base_size;
-            mote->life = 30.0f + 180.0f * RND();
+            mote->life = 30.0f + 180.0f * RAND01();
         }
         if (mote->life > 0) {
             speed = mathutil_sqrt(vec3_len_sq(&mote->vel));
             size_flicker = 1.0f / (1.0f + 2.5f * speed);
-            mote->size = (1.0f - size_flicker * RND()) * mote->base_size;
-            rnd = RND();
+            mote->size = (1.0f - size_flicker * RAND01()) * mote->base_size;
+            rnd = RAND01();
             mote->vel.x = mote->vel.x + 0.025f * (speed * (rnd - 0.5f));
-            rnd = RND();
+            rnd = RAND01();
             mote->vel.y = mote->vel.y + 0.025f * (speed * (rnd - 0.5f));
-            rnd = RND();
+            rnd = RAND01();
             mote->vel.z += 0.025f * (speed * (rnd - 0.5f));
             zero = 0.0f;
             mote->vel.y += 0.0005f;
@@ -167,11 +166,11 @@ void bg_fir_update_motes(BgFirWork *motes) {
             mote->vel.y += 0.04f * (0.2f - mote->vel.y);
             mote->vel.z += 0.04f * (zero - mote->vel.z);
             mote->prev = mote->pos;
-            rnd = RND();
+            rnd = RAND01();
             mote->pos.x = mote->pos.x + (mote->vel.x + 0.05f * (rnd - 0.5f));
-            rnd = RND();
+            rnd = RAND01();
             mote->pos.y = mote->pos.y + (mote->vel.y + 0.05f * (rnd - 0.5f));
-            rnd = RND();
+            rnd = RAND01();
             mote->pos.z = mote->pos.z + (mote->vel.z + 0.05f * (rnd - 0.5f));
             while (mote->pos.x < 0.0f) mote->pos.x += 6.0f;
             while (mote->pos.x > 6.0f) mote->pos.x -= 6.0f;

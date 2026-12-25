@@ -1,3 +1,4 @@
+#include "game/flag_bit.h"
 #include "dol/av.h"
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/sprite_api.h"
@@ -53,13 +54,6 @@
 /* Emblem paste editor (retail file name "emb_paste_editor.c", __FILE__ of its allocations): pastes saved
  * emblems onto the selected machine's parts in the garage. */
 
-/* The message tables hold English, German, French, Spanish, Italian and Japanese; only the PAL release fills the
- * four European columns. */
-#if VERSION == VERSION_PAL
-#define EMB_PASTE_EURO(de, fr, es, it) de, fr, es, it
-#else
-#define EMB_PASTE_EURO(de, fr, es, it) "", "", "", ""
-#endif
 
 
 /* emb_paste_state: the editor state (0x68 bytes). */
@@ -198,20 +192,20 @@ static u8 emb_paste_unused_8328_bytes[0x2088];
 static char *emb_paste_remove_text[6] = {"Remove the Emblem.", "Abzeichen entfernen.", "Retirer l'embl\350me.", "Quitar el escudo.", "Rimuovi simbolo.", "\203G\203\223\203u\203\214\203\200\202\360\202\315\202\252\202\265\202\334\202\267"};
 #endif
 static s16 emb_paste_pending_submode = -1;
-static char *emb_paste_confirm_save_texts[6] = {VERSION_SELECT("Saving current changes.\n Is this OK? ", "Save current changes. OK?", "Saving current changes.\n Is this OK? "), EMB_PASTE_EURO("Aktuelle \304nderungen speichern?", "Voulez-vous sauvegarder les derniers changements?", "\277Deseas guardar los cambios?", "Vuoi salvare i cambiamenti attuali?"), "\214\273[\202\260\202\361]\215\335[\202\264\202\242]\202\314\225\317[\202\326\202\361]\215X[\202\261\202\244]\202\360\203Z\201[\203u\202\265\202\334\202\267\201B\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251?"};
-static char *emb_paste_confirm_save_return_texts[6] = {VERSION_SELECT("Pasted objects have changed.\n Preparing to save and return to the Garage.\nIs this OK? ", "Pasted objects have changed.\nPreparing to save and return to the Garage.\nIs this OK?", "Pasted objects have changed.\n Preparing to save and return to the Garage.\nIs this OK? "), EMB_PASTE_EURO("Die angebrachten Objekte wurden\nver\344ndert. Soll gespeichert und zum Fuhrpark\nzur\374ckgekehrt werden?", "Les objets coll\351s ont \351t\351 modifi\351s.\nVoulez-vous sauvegarder et retourner au garage?\n", "Los objetos pegados han cambiado.\nSe guardar\341n los datos y volver\341s al garaje.\n\277Deseas continuar?", "I pezzi usati sono cambiati.\n Vuoi salvare e tornare al garage?"), "\223\\[\202\315]\202\350\225t[\202\302]\202\257\202\252\225\317[\202\326\202\361]\215X[\202\261\202\244]\202\263\202\352\202\304\202\242\202\334\202\267\201B\n\203Z\201[\203u\202\265\202\304\221O[\202\334\202\246]\202\314\211\346[\202\252]\226\312[\202\337\202\361]\202\311\226\337[\202\340\202\307]\202\350\202\334\202\267\201B\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251?"};
-static char *emb_paste_confirm_discard_texts[6] = {VERSION_SELECT("Returning to the previous screen\n without saving current changes.\n Is this OK? ", "Return to previous screen\nwithout saving changes. OK?", "Returning to the previous screen\n without saving current changes.\n Is this OK? "), EMB_PASTE_EURO("Ohne Speichern zur\374ck zum\nvorherigen Bildschirm. Einverstanden?", "Voulez-vous retourner \340 l'\351cran\npr\351c\351dent sans sauvegarder les changements?", "\277Deseas volver a la \npantalla anterior sin guardar los cambios?", "Vuoi tornare allo schermo\nprecedente senza salvare?"), "\203Z\201[\203u\202\271\202\270\202\311\221O[\202\334\202\246]\202\314\211\346[\202\252]\226\312[\202\337\202\361]\202\311\226\337[\202\340\202\307]\202\350\202\334\202\267\201B\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251?"};
-static char *emb_paste_body_parts_texts[6] = {"Body Parts", EMB_PASTE_EURO("Panzerung", "Carrosserie", "Carrocer\355a", "Scocca"), "\203{\203f\203B\203p\201[\203c"};
-static char *emb_paste_cockpit_parts_texts[6] = {"Cockpit Parts", EMB_PASTE_EURO("Cockpit", "Cockpit", "Cabina", "Abitacolo"), "\203R\203N\203r\203b\203g\203p\201[\203c"};
-static char *emb_paste_booster_parts_texts[6] = {VERSION_SELECT("Booster Parts", "Booster Parts", "Boost Parts"), EMB_PASTE_EURO("Turbo", "Booster", "Turbo", "Turbo"), "\203u\201[\203X\203^\201[\203p\201[\203c"};
-static char *emb_paste_stingray_body_texts[6] = {VERSION_SELECT("Fire Stingray Body", "Fire Stingray Body", "Fire Stingrey's Body"), EMB_PASTE_EURO("Panzerung Fire Stingray", "Carrosserie du Fire Stingray", "Carrocer\355a de la Fire Stingray", "Fire Stingray Scocca"), "\203t\203@\203C\203A\203X\203e\203B\203\223\203O\203\214\203C\202\314\203{\203f\203B"};
-static char *emb_paste_stingray_parts_texts[6] = {VERSION_SELECT("Fire Stingray Parts 1", "Fire Stingray Parts 1", "Fire Stingrey's Parts"), EMB_PASTE_EURO("Fire Stingray Teile 1", "El\351ments du Fire Stingray 1", "M\363dulos de la Fire Stingray 1", "Fire Stingray Pezzi 1"), VERSION_SELECT("\203t\203@\203C\203A\203X\203e\203B\203\223\203O\203\214\203C\202\314\203p\201[\203c", "\203t\203@\203C\203A\203X\203e\203B\203\223\203O\203\214\203C\202\314\203p\201[\203c\202P", "\203t\203@\203C\203A\203X\203e\203B\203\223\203O\203\214\203C\202\314\203p\201[\203c")};
-static char *emb_paste_phoenix_body_texts[6] = {VERSION_SELECT("Rainbow Phoenix Body", "Rainbow Phoenix Body", "Rainbow Phenix's Body"), EMB_PASTE_EURO("Panzerung Rainbow Phoenix", "Carrosserie du Rainbow Phoenix", "Carrocer\355a de la Rainbow Phoenix", "Rainbow Phoenix Scocca"), "\203\214\203C\203\223\203{\201[\203t\203F\203j\203b\203N\203X\202\314\203{\203f\203B"};
-static char *emb_paste_phoenix_parts_1_texts[6] = {VERSION_SELECT("Rainbow Phoenix Parts 1", "Rainbow Phoenix Parts 1", "Rainbow Phenix's Parts1"), EMB_PASTE_EURO("Rainbow Phoenix Teile 1", "El\351ments du Rainbow Phoenix 1", "M\363dulos de la Rainbow Phoenix 1", "Rainbow Phoenix Pezzi 1"), "\203\214\203C\203\223\203{\201[\203t\203F\203j\203b\203N\203X\202\314\203p\201[\203c\202P"};
-static char *emb_paste_phoenix_parts_2_texts[6] = {VERSION_SELECT("Rainbow Phoenix Parts 2", "Rainbow Phoenix Parts 2", "Rainbow Phenix's Parts2"), EMB_PASTE_EURO("Rainbow Phoenix Teile 2", "El\351ments du Rainbow Phoenix 2", "M\363dulos de la Rainbow Phoenix 2", "Rainbow Phoenix Pezzi 2"), "\203\214\203C\203\223\203{\201[\203t\203F\203j\203b\203N\203X\202\314\203p\201[\203c\202Q"};
+static char *emb_paste_confirm_save_texts[6] = {VERSION_SELECT("Saving current changes.\n Is this OK? ", "Save current changes. OK?", "Saving current changes.\n Is this OK? "), EUROPEAN_TEXT("Aktuelle \304nderungen speichern?", "Voulez-vous sauvegarder les derniers changements?", "\277Deseas guardar los cambios?", "Vuoi salvare i cambiamenti attuali?"), "\214\273[\202\260\202\361]\215\335[\202\264\202\242]\202\314\225\317[\202\326\202\361]\215X[\202\261\202\244]\202\360\203Z\201[\203u\202\265\202\334\202\267\201B\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251?"};
+static char *emb_paste_confirm_save_return_texts[6] = {VERSION_SELECT("Pasted objects have changed.\n Preparing to save and return to the Garage.\nIs this OK? ", "Pasted objects have changed.\nPreparing to save and return to the Garage.\nIs this OK?", "Pasted objects have changed.\n Preparing to save and return to the Garage.\nIs this OK? "), EUROPEAN_TEXT("Die angebrachten Objekte wurden\nver\344ndert. Soll gespeichert und zum Fuhrpark\nzur\374ckgekehrt werden?", "Les objets coll\351s ont \351t\351 modifi\351s.\nVoulez-vous sauvegarder et retourner au garage?\n", "Los objetos pegados han cambiado.\nSe guardar\341n los datos y volver\341s al garaje.\n\277Deseas continuar?", "I pezzi usati sono cambiati.\n Vuoi salvare e tornare al garage?"), "\223\\[\202\315]\202\350\225t[\202\302]\202\257\202\252\225\317[\202\326\202\361]\215X[\202\261\202\244]\202\263\202\352\202\304\202\242\202\334\202\267\201B\n\203Z\201[\203u\202\265\202\304\221O[\202\334\202\246]\202\314\211\346[\202\252]\226\312[\202\337\202\361]\202\311\226\337[\202\340\202\307]\202\350\202\334\202\267\201B\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251?"};
+static char *emb_paste_confirm_discard_texts[6] = {VERSION_SELECT("Returning to the previous screen\n without saving current changes.\n Is this OK? ", "Return to previous screen\nwithout saving changes. OK?", "Returning to the previous screen\n without saving current changes.\n Is this OK? "), EUROPEAN_TEXT("Ohne Speichern zur\374ck zum\nvorherigen Bildschirm. Einverstanden?", "Voulez-vous retourner \340 l'\351cran\npr\351c\351dent sans sauvegarder les changements?", "\277Deseas volver a la \npantalla anterior sin guardar los cambios?", "Vuoi tornare allo schermo\nprecedente senza salvare?"), "\203Z\201[\203u\202\271\202\270\202\311\221O[\202\334\202\246]\202\314\211\346[\202\252]\226\312[\202\337\202\361]\202\311\226\337[\202\340\202\307]\202\350\202\334\202\267\201B\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251?"};
+static char *emb_paste_body_parts_texts[6] = {"Body Parts", EUROPEAN_TEXT("Panzerung", "Carrosserie", "Carrocer\355a", "Scocca"), "\203{\203f\203B\203p\201[\203c"};
+static char *emb_paste_cockpit_parts_texts[6] = {"Cockpit Parts", EUROPEAN_TEXT("Cockpit", "Cockpit", "Cabina", "Abitacolo"), "\203R\203N\203r\203b\203g\203p\201[\203c"};
+static char *emb_paste_booster_parts_texts[6] = {VERSION_SELECT("Booster Parts", "Booster Parts", "Boost Parts"), EUROPEAN_TEXT("Turbo", "Booster", "Turbo", "Turbo"), "\203u\201[\203X\203^\201[\203p\201[\203c"};
+static char *emb_paste_stingray_body_texts[6] = {VERSION_SELECT("Fire Stingray Body", "Fire Stingray Body", "Fire Stingrey's Body"), EUROPEAN_TEXT("Panzerung Fire Stingray", "Carrosserie du Fire Stingray", "Carrocer\355a de la Fire Stingray", "Fire Stingray Scocca"), "\203t\203@\203C\203A\203X\203e\203B\203\223\203O\203\214\203C\202\314\203{\203f\203B"};
+static char *emb_paste_stingray_parts_texts[6] = {VERSION_SELECT("Fire Stingray Parts 1", "Fire Stingray Parts 1", "Fire Stingrey's Parts"), EUROPEAN_TEXT("Fire Stingray Teile 1", "El\351ments du Fire Stingray 1", "M\363dulos de la Fire Stingray 1", "Fire Stingray Pezzi 1"), VERSION_SELECT("\203t\203@\203C\203A\203X\203e\203B\203\223\203O\203\214\203C\202\314\203p\201[\203c", "\203t\203@\203C\203A\203X\203e\203B\203\223\203O\203\214\203C\202\314\203p\201[\203c\202P", "\203t\203@\203C\203A\203X\203e\203B\203\223\203O\203\214\203C\202\314\203p\201[\203c")};
+static char *emb_paste_phoenix_body_texts[6] = {VERSION_SELECT("Rainbow Phoenix Body", "Rainbow Phoenix Body", "Rainbow Phenix's Body"), EUROPEAN_TEXT("Panzerung Rainbow Phoenix", "Carrosserie du Rainbow Phoenix", "Carrocer\355a de la Rainbow Phoenix", "Rainbow Phoenix Scocca"), "\203\214\203C\203\223\203{\201[\203t\203F\203j\203b\203N\203X\202\314\203{\203f\203B"};
+static char *emb_paste_phoenix_parts_1_texts[6] = {VERSION_SELECT("Rainbow Phoenix Parts 1", "Rainbow Phoenix Parts 1", "Rainbow Phenix's Parts1"), EUROPEAN_TEXT("Rainbow Phoenix Teile 1", "El\351ments du Rainbow Phoenix 1", "M\363dulos de la Rainbow Phoenix 1", "Rainbow Phoenix Pezzi 1"), "\203\214\203C\203\223\203{\201[\203t\203F\203j\203b\203N\203X\202\314\203p\201[\203c\202P"};
+static char *emb_paste_phoenix_parts_2_texts[6] = {VERSION_SELECT("Rainbow Phoenix Parts 2", "Rainbow Phoenix Parts 2", "Rainbow Phenix's Parts2"), EUROPEAN_TEXT("Rainbow Phoenix Teile 2", "El\351ments du Rainbow Phoenix 2", "M\363dulos de la Rainbow Phoenix 2", "Rainbow Phoenix Pezzi 2"), "\203\214\203C\203\223\203{\201[\203t\203F\203j\203b\203N\203X\202\314\203p\201[\203c\202Q"};
 static char *emb_paste_no_yes_texts[2][6] = {
-    {VERSION_SELECT("NO", "NO", "No"), EMB_PASTE_EURO("NEIN", "NON", "NO", "NO"), "\202\242\202\242\202\246"},
-    {VERSION_SELECT("YES", "YES", "Yes"), EMB_PASTE_EURO("JA", "OUI", "S\315", "S\315"), "\202\315\202\242"}
+    {VERSION_SELECT("NO", "NO", "No"), EUROPEAN_TEXT("NEIN", "NON", "NO", "NO"), "\202\242\202\242\202\246"},
+    {VERSION_SELECT("YES", "YES", "Yes"), EUROPEAN_TEXT("JA", "OUI", "S\315", "S\315"), "\202\315\202\242"}
 };
 static PasteBounds emb_paste_car_bounds[44] = {
     {0.5f, 0.4f, {-2.5f, -1.0f, -3.0f}, {2.5f, 2.0f, 3.5f}},
@@ -337,25 +331,25 @@ static PasteBounds emb_paste_part_bounds[75] = {
     {0.5f, 0.34f, {-1.9f, -1.0f, -1.7f}, {1.9f, 1.0f, 0.7f}}
 };
 static char *emb_paste_state_texts[10][6] = {
-    {"Loading Emblem...", EMB_PASTE_EURO("Abzeichen wird geladen...", "Chargement de l'embl\350me...", "Cargando escudo...", "Caricamento Simbolo in corso\205"), "\203G\203\223\203u\203\214\203\200\202\360\203\215\201[\203h\222\206\202\305\202\267\201B"},
-    {VERSION_SELECT("Select a Place to Register the Emblem. ", "Select a Place to Paste the Emblem.", "Choose a Place to Register the Emblem. "), EMB_PASTE_EURO("W\344hle die Stelle, an der das Abzeichen angebracht werden soll!", "S\351lectionnez le fichier o\371 enregistrer l'embl\350me.", "Elige un lugar para colocar el escudo.", "Seleziona dove applicare il simbolo."), "\203G\203\223\203u\203\214\203\200\202\360\223o\230^\202\267\202\351\217\352\217\212\202\360\221I\221\360\202\265\202\304\202\255\202\276\202\263\202\242\201B"},
-    {VERSION_SELECT("Remove Emblem?", "Remove Emblem?", ""), EMB_PASTE_EURO("Abzeichen entfernen?", "Enlever l'embl\350me?", "\277Quieres quitar el escudo?", "Rimuovi simbolo?"), "\203G\203\223\203u\203\214\203\200\202\360\202\315\202\252\202\265\202\334\202\267\202\251\201H"},
-    {VERSION_SELECT("Select Parts. ", "Select Parts", "Select parts. "), EMB_PASTE_EURO("W\344hle Teile!", "S\351lectionnez un \351l\351ment.", "Elige los m\363dulos.", "Seleziona pezzi."), "\203p\201[\203c\202\360\221I\221\360\202\265\202\304\202\255\202\276\202\263\202\242\201B"},
-    {VERSION_SELECT("Select an Emblem. ", "Select an Emblem.", "Choose an Emblem. "), EMB_PASTE_EURO("W\344hle Abzeichen!", "S\351lectionnez un embl\350me.", "Elige un escudo.", "Seleziona simbolo."), "\203G\203\223\203u\203\214\203\200\202\360\221I\221\360\202\265\202\304\202\255\202\276\202\263\202\242\201B"},
+    {"Loading Emblem...", EUROPEAN_TEXT("Abzeichen wird geladen...", "Chargement de l'embl\350me...", "Cargando escudo...", "Caricamento Simbolo in corso\205"), "\203G\203\223\203u\203\214\203\200\202\360\203\215\201[\203h\222\206\202\305\202\267\201B"},
+    {VERSION_SELECT("Select a Place to Register the Emblem. ", "Select a Place to Paste the Emblem.", "Choose a Place to Register the Emblem. "), EUROPEAN_TEXT("W\344hle die Stelle, an der das Abzeichen angebracht werden soll!", "S\351lectionnez le fichier o\371 enregistrer l'embl\350me.", "Elige un lugar para colocar el escudo.", "Seleziona dove applicare il simbolo."), "\203G\203\223\203u\203\214\203\200\202\360\223o\230^\202\267\202\351\217\352\217\212\202\360\221I\221\360\202\265\202\304\202\255\202\276\202\263\202\242\201B"},
+    {VERSION_SELECT("Remove Emblem?", "Remove Emblem?", ""), EUROPEAN_TEXT("Abzeichen entfernen?", "Enlever l'embl\350me?", "\277Quieres quitar el escudo?", "Rimuovi simbolo?"), "\203G\203\223\203u\203\214\203\200\202\360\202\315\202\252\202\265\202\334\202\267\202\251\201H"},
+    {VERSION_SELECT("Select Parts. ", "Select Parts", "Select parts. "), EUROPEAN_TEXT("W\344hle Teile!", "S\351lectionnez un \351l\351ment.", "Elige los m\363dulos.", "Seleziona pezzi."), "\203p\201[\203c\202\360\221I\221\360\202\265\202\304\202\255\202\276\202\263\202\242\201B"},
+    {VERSION_SELECT("Select an Emblem. ", "Select an Emblem.", "Choose an Emblem. "), EUROPEAN_TEXT("W\344hle Abzeichen!", "S\351lectionnez un embl\350me.", "Elige un escudo.", "Seleziona simbolo."), "\203G\203\223\203u\203\214\203\200\202\360\221I\221\360\202\265\202\304\202\255\202\276\202\263\202\242\201B"},
     {"", "", "", "", "", "\217\343\217\221\202\253\212m\224F\222\206\202\305\202\267\201B"},
-    {VERSION_SELECT("Apply Emblem. ", "Apply Emblem.", "Apply Emblem. "), EMB_PASTE_EURO("Abzeichen anbringen.", "Application de l'embl\350me.", "Colocar escudo.", "Applica simbolo."), "\203G\203\223\203u\203\214\203\200\202\360\223\\\202\350\225t\202\257\202\334\202\267\201B"},
+    {VERSION_SELECT("Apply Emblem. ", "Apply Emblem.", "Apply Emblem. "), EUROPEAN_TEXT("Abzeichen anbringen.", "Application de l'embl\350me.", "Colocar escudo.", "Applica simbolo."), "\203G\203\223\203u\203\214\203\200\202\360\223\\\202\350\225t\202\257\202\334\202\267\201B"},
     {"", "", "", "", "", ""},
-    {"Completing processing...", EMB_PASTE_EURO("Vorgang wird abgeschlossen...", "Processus en cours...", "Completando procesamiento...", "Completamento processo..."), "\217I\227\271\217\210\227\235\222\206\202\305\202\267\201B"},
-    {"Confirming save...", EMB_PASTE_EURO("Speichervorgang best\344tigt...", "Confirmation de la sauvegarde...", "Confirmando guardado...", "Conferma salvataggio..."), "\203Z\201[\203u\212m\224F\222\206\202\305\202\267\201B"}
+    {"Completing processing...", EUROPEAN_TEXT("Vorgang wird abgeschlossen...", "Processus en cours...", "Completando procesamiento...", "Completamento processo..."), "\217I\227\271\217\210\227\235\222\206\202\305\202\267\201B"},
+    {"Confirming save...", EUROPEAN_TEXT("Speichervorgang best\344tigt...", "Confirmation de la sauvegarde...", "Confirmando guardado...", "Conferma salvataggio..."), "\203Z\201[\203u\212m\224F\222\206\202\305\202\267\201B"}
 };
 static char *emb_paste_help_texts[7][6] = {
-    {"\203\255 Rotate Machine", EMB_PASTE_EURO("\203\255 Gleiterteil drehen", "\203\255 Faire pivoter la machine", "\203\255 Rotar nave", "\203\255 Ruota vettura"), "\203\255 \216\324[\202\255\202\351\202\334]\202\314\211\361[\202\251\202\242]\223][\202\304\202\361]"},
-    {VERSION_SELECT("\203\246 Move Camera", "\203\246 Move the Machine", "\203\246 Move Camera"), EMB_PASTE_EURO("\203\246 Gleiterteil bewegen", "\203\246 D\351placer la machine", "\203\246 Mover nave", "\203\246 Muovi vettura"), "\203\246 \203J\203\201\203\211\202\314\210\332[\202\242]\223\256[\202\307\202\244]"},
-    {"\203\241\203\257 Zoom", EMB_PASTE_EURO("\203\241\203\257 Zoom ", "\203\241\203\257 Zoom ", "\203\241\203\257 Zoom ", "\203\241\203\257 Zoom "), "\203\241\203\257 \203Y\201[\203\200"},
-    {"\203\244 Preview", EMB_PASTE_EURO("\203\244 Vorschau", "\203\244 Aper\347u", "\203\244 Vista previa", "\203\244 Anteprima"), "\203\244 \203v\203\214\203r\203\205\201["},
-    {"\203\262\203\264 Increase/Reduce Emblem Size", EMB_PASTE_EURO("\203\262\203\264 Abzeichen vergr\366\337ern/verkleinern", "\203\262\203\264 Augmenter/R\351duire la taille de l'embl\350me", "\203\262\203\264 Aumentar / reducir tama\361o del escudo", "\203\262\203\264 Aumenta/Riduci dimensioni simbolo"), "\203\262\203\264 \203G\203\223\203u\203\214\203\200\202\314\212g[\202\251\202\255]\221\345[\202\276\202\242]\201E\217k[\202\265\202\343\202\255 ]\217\254[ \202\265\202\345\202\244]"},
-    {"\203\237 Paste", EMB_PASTE_EURO("\203\237 Anbringen", "\203\237 Poser", "\203\237 Pegar", "\203\237 Applica"), "\203\237 \223\\[\202\315]\202\351"},
-    {VERSION_SELECT("\203\237 Peel off", "\203\237 Peel Off", "\203\237 Peel off"), EMB_PASTE_EURO("\203\237 Abziehen", "\203\237 Enlever", "\203\237 Quitar", "\203\237 Rimuovi"), "\203\237 \202\315\202\252\202\267"}
+    {"\203\255 Rotate Machine", EUROPEAN_TEXT("\203\255 Gleiterteil drehen", "\203\255 Faire pivoter la machine", "\203\255 Rotar nave", "\203\255 Ruota vettura"), "\203\255 \216\324[\202\255\202\351\202\334]\202\314\211\361[\202\251\202\242]\223][\202\304\202\361]"},
+    {VERSION_SELECT("\203\246 Move Camera", "\203\246 Move the Machine", "\203\246 Move Camera"), EUROPEAN_TEXT("\203\246 Gleiterteil bewegen", "\203\246 D\351placer la machine", "\203\246 Mover nave", "\203\246 Muovi vettura"), "\203\246 \203J\203\201\203\211\202\314\210\332[\202\242]\223\256[\202\307\202\244]"},
+    {"\203\241\203\257 Zoom", EUROPEAN_TEXT("\203\241\203\257 Zoom ", "\203\241\203\257 Zoom ", "\203\241\203\257 Zoom ", "\203\241\203\257 Zoom "), "\203\241\203\257 \203Y\201[\203\200"},
+    {"\203\244 Preview", EUROPEAN_TEXT("\203\244 Vorschau", "\203\244 Aper\347u", "\203\244 Vista previa", "\203\244 Anteprima"), "\203\244 \203v\203\214\203r\203\205\201["},
+    {"\203\262\203\264 Increase/Reduce Emblem Size", EUROPEAN_TEXT("\203\262\203\264 Abzeichen vergr\366\337ern/verkleinern", "\203\262\203\264 Augmenter/R\351duire la taille de l'embl\350me", "\203\262\203\264 Aumentar / reducir tama\361o del escudo", "\203\262\203\264 Aumenta/Riduci dimensioni simbolo"), "\203\262\203\264 \203G\203\223\203u\203\214\203\200\202\314\212g[\202\251\202\255]\221\345[\202\276\202\242]\201E\217k[\202\265\202\343\202\255 ]\217\254[ \202\265\202\345\202\244]"},
+    {"\203\237 Paste", EUROPEAN_TEXT("\203\237 Anbringen", "\203\237 Poser", "\203\237 Pegar", "\203\237 Applica"), "\203\237 \223\\[\202\315]\202\351"},
+    {VERSION_SELECT("\203\237 Peel off", "\203\237 Peel Off", "\203\237 Peel off"), EUROPEAN_TEXT("\203\237 Abziehen", "\203\237 Enlever", "\203\237 Quitar", "\203\237 Rimuovi"), "\203\237 \202\315\202\252\202\267"}
 };
 static PasteStateHandler emb_paste_state_funcs[10] = {
     {0, "", emb_paste_update_load},
@@ -571,7 +565,7 @@ void emb_paste_draw_parts_list(s16 language) {
             pkt.z = 15.0f;
             pkt.alpha = 0.5f;
             /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-            if (PPC_RLWNM(emb_paste_state.state, 4, 31, 31)) {
+            if (BIT_TEST_MSB(emb_paste_state.state, 3)) {
                 pkt.color.r = 40.0f + 40.0f * mathutil_sin((65536.0f * (game_frame_count % 60)) / 60.0f);
                 pkt.color.g = 80.0f + 80.0f * mathutil_sin((65536.0f * (game_frame_count % 60)) / 60.0f);
                 pkt.color.b = 80.0f + 80.0f * mathutil_sin((65536.0f * (game_frame_count % 60)) / 60.0f);
@@ -934,7 +928,7 @@ void emblem_paste_disp(void *context) {
     C_MTXPerspective(&projection, 55.0f, get_aspect_ratio(), 0.1f, 90000.0f);
     gx_cache_set_projection(projection, 0);
     emb_paste_setup_light();
-    if ((PPC_RLWNM(emb_paste_state.state,7,31,31) && emb_paste_state.slide_timer <= -15) || (PPC_RLWNM(emb_paste_state.prev_state,8,31,31) && PPC_RLWNM(emb_paste_state.state,7,31,31))) {
+    if ((BIT_TEST_MSB(emb_paste_state.state, 6) && emb_paste_state.slide_timer <= -15) || (BIT_TEST_MSB(emb_paste_state.prev_state, 7) && BIT_TEST_MSB(emb_paste_state.state, 6))) {
         emb_projection_setup_machine(&emb_paste_work_record, &emb_paste_projection_work);
         emb_paste_projection_work.draw = emb_projection_draw_part_at_origin;
     } else {
@@ -951,7 +945,7 @@ void emblem_paste_disp(void *context) {
         if (emb_paste_state.state & 0x40000000) {
             flags = VERSION_SELECT(0x28000000, 0x24000000, 0x28000000);
             if (emb_paste_has_changes()) flags |= VERSION_SELECT(0x100000, 0x80000, 0x100000);
-            if (PPC_RLWNM(emb_paste_record.emblems[emb_paste_state.emblem_index].flags,1,31,31)) flags |= VERSION_SELECT(0x20000, 0x10000, 0x20000);
+            if (BIT_TEST_MSB(emb_paste_record.emblems[emb_paste_state.emblem_index].flags, 0)) flags |= VERSION_SELECT(0x20000, 0x10000, 0x20000);
             sels_disp_button_guide(flags);
         } else if (emb_paste_state.state & 0x02000000) {
             sels_disp_button_guide(0x20000000);
@@ -979,20 +973,20 @@ void emblem_paste_disp(void *context) {
     }
     if (emb_paste_state.slide_timer <= -15 || (emb_paste_state.state & 0x01000000) || (emb_paste_state.state & 0x02000000)) {
         rot = (S16Vec3){0, 0, 0};
-        if (PPC_RLWNM(emb_paste_record.emblems[emb_paste_state.emblem_index].flags,1,31,31)) rot.y = emb_paste_record.emblems[emb_paste_state.emblem_index].rot.y;
+        if (BIT_TEST_MSB(emb_paste_record.emblems[emb_paste_state.emblem_index].flags, 0)) rot.y = emb_paste_record.emblems[emb_paste_state.emblem_index].rot.y;
         camera_setup_view_mtx((void *)&emb_paste_camera);
         mathutil_mtxA_from_mtxB();
         mathutil_mtxA_rotate_x(emb_paste_state.machine_rot.x);
         mathutil_mtxA_rotate_y(emb_paste_state.machine_rot.y);
         gxutil_load_pos_nrm_mtxA();
         mathutil_mtxA_to_mtx(matrix);
-        if (PPC_RLWNM(emb_paste_state.state,7,31,31)) {
+        if (BIT_TEST_MSB(emb_paste_state.state, 6)) {
             if (emb_paste_state.slide_timer <= -15 || (emb_paste_state.prev_state & 0x01000000)) {
                 draw_part();
                 mathutil_mtxA_from_mtx(matrix);
                 gxutil_load_pos_nrm_mtxA();
                 EmbProjectionDummyObjPutMain(&emb_paste_projection_work);
-                if (!PPC_RLWNM(emb_paste_record.emblems[emb_paste_state.emblem_index].flags,1,31,31)) {
+                if (!BIT_TEST_MSB(emb_paste_record.emblems[emb_paste_state.emblem_index].flags, 0)) {
                     vec_set_xyz(&camera.view.eye, 0.0f, 0.0f, 5.0f);
                     vec_set_xyz(&camera.view.target, 0.0f, 0.0f, 0.0f);
                     camera.roll = 0;
@@ -1019,7 +1013,7 @@ void emblem_paste_disp(void *context) {
         rot = (S16Vec3){0, 0, 0};
         mathutil_mtxA_from_mtx(matrix);
         gxutil_load_pos_nrm_mtxA();
-        if (PPC_RLWNM(emb_paste_record.emblems[emb_paste_state.emblem_index].flags,1,31,31)) rot.y = emb_paste_record.emblems[emb_paste_state.emblem_index].rot.y;
+        if (BIT_TEST_MSB(emb_paste_record.emblems[emb_paste_state.emblem_index].flags, 0)) rot.y = emb_paste_record.emblems[emb_paste_state.emblem_index].rot.y;
         customize_draw_emblem_paste_view(&emb_paste_record, &emb_paste_projection_work, (Vec3){0.0f, 5.0f, -15.0f}, (Vec3){0.0f, 2.5f, -15.0f}, rot, emb_paste_state.slide_timer, 10.0f);
     }
     if (!(emb_paste_state.state & 0x80000000)) {
@@ -1415,7 +1409,7 @@ void emb_paste_update_select_part(void) {
         sound_se_play(0xA9010100);
         emb_paste_state.state = 0x08000000;
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        if (PPC_RLWNM(emb_paste_car->flags, 6, 31, 31)) {
+        if (BIT_TEST_MSB(emb_paste_car->flags, 5)) {
             emb_paste_get_facing_mask_params(5, emb_paste_state.part_index,
                        emb_paste_garage[emb_paste_state.garage_slot].parts[emb_paste_state.part_index].id,
                        &emb_paste_work_record.emblems[emb_paste_state.emblem_index].facing_mask_scale,
@@ -1545,7 +1539,7 @@ void emb_paste_update_select_emblem(void) {
     if (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, 9)) {
         sound_se_play(0xA9010200);
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        if (!PPC_RLWNM(emb_paste_record.flags, 2, 31, 31)) {
+        if (!BIT_TEST_MSB(emb_paste_record.flags, 1)) {
             emb_paste_state.state = 0x40000000;
         } else {
             emb_paste_state.state = 0x10000000;
@@ -1598,9 +1592,9 @@ void emb_paste_update_apply(void) {
     cur = &emb_paste_record.emblems[emb_paste_state.emblem_index];
     work = &emb_paste_work_record.emblems[emb_paste_state.emblem_index];
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    active = PPC_RLWNM(cur->flags, 1, 31, 31);
+    active = BIT_TEST_MSB(cur->flags, 0);
 
-    if (PPC_RLWNM(emb_paste_state.prev_state, 8, 31, 31) && emb_paste_blend < 1.0f) {
+    if (BIT_TEST_MSB(emb_paste_state.prev_state, 7) && emb_paste_blend < 1.0f) {
         emb_paste_state.machine_rot.x = emb_paste_state.machine_rot.x + emb_paste_blend * (emb_paste_rot_target.x - emb_paste_state.machine_rot.x);
         emb_paste_state.machine_rot.y = emb_paste_state.machine_rot.y + emb_paste_blend * (emb_paste_rot_target.y - emb_paste_state.machine_rot.y);
         emb_paste_camera.view.eye.z = emb_paste_camera.view.eye.z + emb_paste_blend * (emb_paste_camera_target.view.eye.z - emb_paste_camera.view.eye.z);
@@ -1920,9 +1914,9 @@ void emb_paste_update_camera(void) {
     rate += 0.1f;
 
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    if (PPC_RLWNM(emb_paste_state.state, 7, 31, 31)) {
+    if (BIT_TEST_MSB(emb_paste_state.state, 6)) {
         emb_paste_camera.view.eye.z = CLAMP_LOW_FIRST(emb_paste_camera.view.eye.z + trigger * rate, 4.5f, 7.0f);
-    } else if (PPC_RLWNM(emb_paste_state.state, 8, 31, 31)) {
+    } else if (BIT_TEST_MSB(emb_paste_state.state, 7)) {
         emb_paste_camera.view.eye.z = CLAMP_LOW_FIRST(emb_paste_camera.view.eye.z + trigger * rate, 4.5f, 10.0f);
     }
 
@@ -2297,7 +2291,7 @@ void emb_paste_get_part_bounds(Car *self, u8 index, Vec3 *lo, Vec3 *hi) {
 
 void emb_paste_get_facing_mask_params(u32 flags, u8 part, u8 id, f32 *scale, f32 *offset) {
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    if (PPC_RLWNM(flags, 6, 31, 31)) {
+    if (BIT_TEST_MSB(flags, 5)) {
         *scale = emb_paste_part_bounds[id].facing_mask_scale;
         *offset = emb_paste_part_bounds[id].facing_mask_offset;
         return;

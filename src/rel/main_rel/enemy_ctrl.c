@@ -1,3 +1,4 @@
+#include "game/flag_bit.h"
 #include "game/replay_event_names.h"
 #include "game/float_constants.h"
 #include "dol/av.h"
@@ -746,7 +747,7 @@ static inline f64 enemy_ctrl_sign(f64 x) {
 
 
 static inline s32 cpu_bit(u32 mask, s32 n) {
-    return PPC_RLWNM(mask, (n + 1) & 31, 31, 31);
+    return BIT_TEST_MSB(mask, n);
 }
 
 static inline s16 cpu_find_slot(u32 zone) {

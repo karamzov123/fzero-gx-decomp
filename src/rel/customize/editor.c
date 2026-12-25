@@ -1,3 +1,4 @@
+#include "game/flag_bit.h"
 #include "rel/customize/toolkit_api.h"
 #include "rel/customize/editor_b_api.h"
 #include "rel/customize/emblem_api.h"
@@ -394,7 +395,7 @@ void customize_editor_draw_window(s16 time) {
     p.flags = 10;
     p.vertex_callback = sprite_load_pixels_callback;
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    if (!PPC_RLWNM(customize_editor_window.flags, 3, 31, 31)) {
+    if (!BIT_TEST_MSB(customize_editor_window.flags, 2)) {
         if (color.r >= 8 || color.g >= 8 || color.b >= 8) {
             p.color.r = p.color.g = p.color.b = 255 - pulse;
         }
@@ -418,7 +419,7 @@ void customize_editor_draw_window(s16 time) {
     p.scale_y = 480.0f / 448.0f;
     p.flags = 5;
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    if (!PPC_RLWNM(customize_editor_window.flags, 3, 31, 31)) {
+    if (!BIT_TEST_MSB(customize_editor_window.flags, 2)) {
         p.color.r = p.color.g = p.color.b = 255 - pulse * 2;
         p.color_add.r = p.color_add.g = p.color_add.b = pulse * 2;
     } else {

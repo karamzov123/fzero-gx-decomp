@@ -1,3 +1,4 @@
+#include "game/flag_bit.h"
 #include "dol/av.h"
 #include "dol/gx_state_cache.h"
 #include "dol/mtx.h"
@@ -436,7 +437,7 @@ s32 emb_projection_can_draw_model(EmbProjection *projector) {
     if (p == 0) {
         return 0;
     }
-    if ((PPC_RLWNM(p->flags, 6, 31, 31) != 0 && p->parts == 0)) {
+    if ((BIT_TEST_MSB(p->flags, 5) != 0 && p->parts == 0)) {
         return 0;
     }
     if (p->emblem_models == 0) {
@@ -647,7 +648,7 @@ s32 emb_projection_can_draw_car(EmbProjection *projector) {
     if (p->lod == CARLOD_NODISP) {
         return 0;
     }
-    if (PPC_RLWNM(p->flags, 6, 31, 31) && p->parts == 0) {
+    if (BIT_TEST_MSB(p->flags, 5) && p->parts == 0) {
         return 0;
     }
     if ((p->flags & 0x200000) != 0) {

@@ -1,3 +1,4 @@
+#include "game/flag_bit.h"
 #include "game/screen_rect.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
@@ -53,8 +54,6 @@
 #include "rel/sel/name_entry_api.h"
 #include "dol/printf.h"
 
-/* Image ids of the F-ZERO emblem icons: GFZJ01 numbers them one lower than the other releases. */
-#define SEL_ICON(id) VERSION_SELECT(id, id, (id) - 1)
 /* The one icon GFZJ01 moved: it sits at the end of the numbering and every id above it moved down. */
 #define SEL_ICON_MOVED(id, jpn) VERSION_SELECT(id, id, jpn)
 
@@ -705,12 +704,12 @@ void sel_disp_vs_player_num_menu(void) {
     shadow_alpha = shadow_scale * alpha;
     center_x = 320.0f;
     glow_alpha = 0.5f * alpha;
-    label_image = SEL_ICON(0x10000 - 24279);
+    label_image = IMAGE_ID(0xA129);
     label_z = 3.0f;
     shadow_x = 323.0f;
     shadow_z = 4.0f;
     glow_z = 5.0f;
-    glow_image = SEL_ICON(0x10000 - 24278);
+    glow_image = IMAGE_ID(0xA12A);
     for (i = 0; (s16)i < 3; i++) {
     packet = sprite_default_packet;
     packet.image = label_image;
@@ -754,7 +753,7 @@ void sel_disp_vs_player_num_menu(void) {
     SprToBuf(&packet);
     if ((s32)last_player == (race_select.player_num - 1)) {
     packet = sprite_default_packet;
-    packet.image = SEL_ICON(0xA127);
+    packet.image = IMAGE_ID(0xA127);
     packet.flags = 10;
     packet.x = 320.0f;
     packet.y = (f32)(s32)(198 + i * 40);
@@ -814,40 +813,40 @@ void sel_disp_class_menu(void) {
         }
 
         packet = sprite_default_packet;
-        packet.image = SEL_ICON(0xA113);
+        packet.image = IMAGE_ID(0xA113);
         packet.flags = 0xA;
         packet.x = 320.0f;
         packet.y = (f32)(0xC6 + i * 0x28);
         packet.z = 3.0f;
         packet.alpha = alpha;
-        sprite_set_image_rect(&packet, packet.image, 0, i * 0x18, bitmap_get_image_width(SEL_ICON(0xA113)), 0x18);
+        sprite_set_image_rect(&packet, packet.image, 0, i * 0x18, bitmap_get_image_width(IMAGE_ID(0xA113)), 0x18);
         SprToBuf(&packet);
 
         packet = sprite_default_packet;
-        packet.image = SEL_ICON(0xA113);
+        packet.image = IMAGE_ID(0xA113);
         packet.flags = 0xA;
         packet.x = 323.0f;
         packet.y = (f32)(0xC9 + i * 0x28);
         packet.z = 4.0f;
         packet.alpha = alpha_small;
         packet.color = clear;
-        sprite_set_image_rect(&packet, packet.image, 0, i * 0x18, bitmap_get_image_width(SEL_ICON(0xA113)), 0x18);
+        sprite_set_image_rect(&packet, packet.image, 0, i * 0x18, bitmap_get_image_width(IMAGE_ID(0xA113)), 0x18);
         SprToBuf(&packet);
 
         packet = sprite_default_packet;
-        packet.image = SEL_ICON(0xA114);
+        packet.image = IMAGE_ID(0xA114);
         packet.flags = 0xA;
         packet.x = 320.0f;
         packet.y = (f32)(0xC6 + i * 0x28);
         packet.z = 5.0f;
         packet.alpha = alpha_half;
         packet.color = cyan;
-        sprite_set_image_rect(&packet, packet.image, 0, i * 0x28, bitmap_get_image_width(SEL_ICON(0xA114)), 0x28);
+        sprite_set_image_rect(&packet, packet.image, 0, i * 0x28, bitmap_get_image_width(IMAGE_ID(0xA114)), 0x28);
         SprToBuf(&packet);
 
         if (i == race_select.class_id) {
             packet = sprite_default_packet;
-            packet.image = SEL_ICON(0xA127);
+            packet.image = IMAGE_ID(0xA127);
             packet.flags = 0xA;
             packet.x = 320.0f;
             packet.y = (f32)(0xC6 + i * 0x28);
@@ -888,7 +887,7 @@ void sel_disp_time_attack_menu(void) {
 
     for (i = 0; i < 2; i++) {
         pkt = sprite_default_packet;
-        pkt.image = SEL_ICON(0xA12D);
+        pkt.image = IMAGE_ID(0xA12D);
         pkt.flags = 10;
         pkt.x = 320.0f;
         pkt.y = 218 + i * 40;
@@ -898,7 +897,7 @@ void sel_disp_time_attack_menu(void) {
         SprToBuf(&pkt);
 
         pkt = sprite_default_packet;
-        pkt.image = SEL_ICON(0xA12D);
+        pkt.image = IMAGE_ID(0xA12D);
         pkt.flags = 10;
         pkt.x = 323.0f;
         pkt.y = 221 + i * 40;
@@ -912,7 +911,7 @@ void sel_disp_time_attack_menu(void) {
         SprToBuf(&pkt);
 
         pkt = sprite_default_packet;
-        pkt.image = SEL_ICON(0xA12E);
+        pkt.image = IMAGE_ID(0xA12E);
         pkt.flags = 10;
         pkt.x = 320.0f;
         pkt.y = 218 + i * 40;
@@ -928,7 +927,7 @@ void sel_disp_time_attack_menu(void) {
         if (i == race_select.setting_cursor) {
             f32 s;
             pkt = sprite_default_packet;
-            pkt.image = SEL_ICON(0xA127);
+            pkt.image = IMAGE_ID(0xA127);
             pkt.flags = 10;
             pkt.x = 320.0f;
             pkt.y = 218 + i * 40;
@@ -1090,7 +1089,7 @@ void sel_disp_mode_common(void) {
         found = 0;
         for (i = 0; i < 4; i++) {
             if (pad_status[i].err != -1 &&
-                PPC_RLWNM(race_select.player_bits, (i + 1) & 31, 31, 31) &&
+                BIT_TEST_MSB(race_select.player_bits, i) &&
                 (pad_buttons[i].held.buttons >> 8) & 1) {
                 found = 1;
                 break;
@@ -1821,22 +1820,22 @@ void sel_disp_player_windows(void) {
     sel_disp_player_window_numbers();
     if (screen_is_wide()) {
         pkt = sprite_default_packet;
-        pkt.image = SEL_ICON(0x9D11);
+        pkt.image = IMAGE_ID(0x9D11);
         pkt.x = -106.0f;
         pkt.y = 318.0f;
         sprite_draw_tiled(&pkt, 106.0f, 5.0f);
         pkt = sprite_default_packet;
-        pkt.image = SEL_ICON(0x9D11);
+        pkt.image = IMAGE_ID(0x9D11);
         pkt.x = -106.0f;
         pkt.y = 333.0f;
         sprite_draw_tiled(&pkt, 106.0f, 5.0f);
         pkt = sprite_default_packet;
-        pkt.image = SEL_ICON(0x9D11);
+        pkt.image = IMAGE_ID(0x9D11);
         pkt.x = 640.0f;
         pkt.y = 318.0f;
         sprite_draw_tiled(&pkt, 106.0f, 5.0f);
         pkt = sprite_default_packet;
-        pkt.image = SEL_ICON(0x9D11);
+        pkt.image = IMAGE_ID(0x9D11);
         pkt.x = 640.0f;
         pkt.y = 333.0f;
         sprite_draw_tiled(&pkt, 106.0f, 5.0f);
@@ -1868,7 +1867,7 @@ void sel_disp_player_windows(void) {
         pkt.z = frame_z;
         SprToBuf(&pkt);
         pkt = *font;
-        pkt.image = SEL_ICON(0x9D0F);
+        pkt.image = IMAGE_ID(0x9D0F);
         pkt.y = y;
         pkt.x = (f32)x;
         pkt.z = shade_z;
@@ -2809,7 +2808,7 @@ s32 sel_car_map_view_callback(void *context) {
 void sel_disp_player_window_numbers(void) {
     FontDrawPacket packet;
     s32 i;
-    u16 id = SEL_ICON(0x9D0B);
+    u16 id = IMAGE_ID(0x9D0B);
     for (i = 0; i < 4; i++) {
         sprite_set_cell_grid(0, 0, 24, 20, 2, 2);
         packet = sprite_default_packet;
@@ -2836,7 +2835,7 @@ void sel_disp_player_window_car(s16 player, u8 window, s32 unavailable) {
     x = (u32)window * 150;
     id = race_select.players[player].car;
     packet = sprite_default_packet;
-    packet.image = SEL_ICON(0x9D10);
+    packet.image = IMAGE_ID(0x9D10);
     packet.x = (f32)((s32)x + 0x12);
     packet.y = 337.0f;
     packet.z = 80.0f;
@@ -2911,13 +2910,13 @@ typedef struct SelIconLayout {
     u8 index;
 } SelIconLayout;
 static SelIconLayout sel_icon_layout[7] = {
-    {0x1A0, 0x84, SEL_ICON(0xA125), SEL_ICON(0xA126), 1},
-    {0xE0, 0x84, SEL_ICON(0xA117), SEL_ICON(0xA118), 0},
-    {0x80, 0xEE, SEL_ICON(0xA123), SEL_ICON(0xA124), 2},
-    {0x200, 0xEE, SEL_ICON(0xA11B), SEL_ICON(0xA11C), 4},
-    {0x140, 0xEE, SEL_ICON(0xA121), SEL_ICON(0xA122), 3},
-    {0xE0, 0x158, SEL_ICON(0xA115), SEL_ICON(0xA116), 5},
-    {0x1A0, 0x158, SEL_ICON(0xA119), SEL_ICON(0xA11A), 6},
+    {0x1A0, 0x84, IMAGE_ID(0xA125), IMAGE_ID(0xA126), 1},
+    {0xE0, 0x84, IMAGE_ID(0xA117), IMAGE_ID(0xA118), 0},
+    {0x80, 0xEE, IMAGE_ID(0xA123), IMAGE_ID(0xA124), 2},
+    {0x200, 0xEE, IMAGE_ID(0xA11B), IMAGE_ID(0xA11C), 4},
+    {0x140, 0xEE, IMAGE_ID(0xA121), IMAGE_ID(0xA122), 3},
+    {0xE0, 0x158, IMAGE_ID(0xA115), IMAGE_ID(0xA116), 5},
+    {0x1A0, 0x158, IMAGE_ID(0xA119), IMAGE_ID(0xA11A), 6},
 };
 /* A mode panel: the body and its two end pieces, half the height above and below. sel_disp_mode_menu draws nine of them.
  * MWCC inlines the call, and the linker strips this copy; its 44.0f and 1e-06f are in retail's literal pool ahead of
@@ -2970,15 +2969,15 @@ void sel_disp_mode_menu(void) {
     struct SelModeIcon *selected_icon;
     s32 name_id;
     u32 icon_table[36] = {
-        0x00010000, SEL_ICON(0xA117), SEL_ICON(0xA118), 0x00000000,
-        0x00000000, SEL_ICON(0xA125), SEL_ICON(0xA126), 0x00010000,
-        0x00020000, SEL_ICON(0xA123), SEL_ICON(0xA124), 0x00020000,
-        0x00030000, SEL_ICON(0xA11B), SEL_ICON(0xA11C), 0x00040000,
-        0x00040000, SEL_ICON(0xA121), SEL_ICON(0xA122), 0x00030000,
-        0x00070000, SEL_ICON(0xA11F), SEL_ICON(0xA120), 0x00070000,
-        0x00050000, SEL_ICON(0xA115), SEL_ICON(0xA116), 0x00050000,
-        0x00060000, SEL_ICON(0xA119), SEL_ICON(0xA11A), 0x00060000,
-        0x00080000, SEL_ICON(0xA11D), SEL_ICON(0xA11E), 0x00040000
+        0x00010000, IMAGE_ID(0xA117), IMAGE_ID(0xA118), 0x00000000,
+        0x00000000, IMAGE_ID(0xA125), IMAGE_ID(0xA126), 0x00010000,
+        0x00020000, IMAGE_ID(0xA123), IMAGE_ID(0xA124), 0x00020000,
+        0x00030000, IMAGE_ID(0xA11B), IMAGE_ID(0xA11C), 0x00040000,
+        0x00040000, IMAGE_ID(0xA121), IMAGE_ID(0xA122), 0x00030000,
+        0x00070000, IMAGE_ID(0xA11F), IMAGE_ID(0xA120), 0x00070000,
+        0x00050000, IMAGE_ID(0xA115), IMAGE_ID(0xA116), 0x00050000,
+        0x00060000, IMAGE_ID(0xA119), IMAGE_ID(0xA11A), 0x00060000,
+        0x00080000, IMAGE_ID(0xA11D), IMAGE_ID(0xA11E), 0x00040000
     };
     static const GXColor shadow_color = {0, 0, 0, 0};
     static const GXColor text_color = {0, 0xF0, 0xF0, 0xFF};
@@ -3184,7 +3183,7 @@ void sel_disp_course_cursor(s32 x, s32 y, s32 w, s32 h, f32 alpha) {
     packet = sprite_default_packet;
     left = x - w;
     top = y - h;
-    packet.image = SEL_ICON(0xA12B);
+    packet.image = IMAGE_ID(0xA12B);
     packet.alpha = alpha;
     packet.z = 0.1f;
     packet.x = left;
@@ -3207,7 +3206,7 @@ void sel_disp_course_cursor(s32 x, s32 y, s32 w, s32 h, f32 alpha) {
     SprToBuf(&packet);
 
     packet = sprite_default_packet;
-    sel_init_course_cursor_packet(&packet, 10, SEL_ICON(0xA12C));
+    sel_init_course_cursor_packet(&packet, 10, IMAGE_ID(0xA12C));
     packet.alpha = alpha;
     packet.z = 0.6f;
     packet.x = left;
@@ -3557,7 +3556,7 @@ void sel_disp_course_menu(RaceSelect *input, u32 draw_model) {
     sprite_set_cell_grid(0, 0, 72, 72, 7, 2);
     sprite_set_cell(&packet, packet.image, (s16)((venue_id - 1) % 7), (s16)((venue_id - 1) / 7));
     } else {
-    packet.image = SEL_ICON(0x10000 - 24272);
+    packet.image = IMAGE_ID(0xA130);
     }
     packet.x = (f32)(s32)x;
     packet.y = 366.0f;
@@ -3578,7 +3577,7 @@ void sel_disp_course_menu(RaceSelect *input, u32 draw_model) {
     }
     SprToBuf(&packet);
     packet = sprite_default_packet;
-    packet.image = SEL_ICON(0xA12F);
+    packet.image = IMAGE_ID(0xA12F);
     packet.y = 366.0f;
     packet.x = (f32)(s32)x;
     packet.z = 40.0f;
@@ -4377,7 +4376,7 @@ void sel_disp_left_right_arrows(const RaceSelect *select, s32 y) {
         move_time = select->cursor_move_time[select->port];
         for (i = 0; i < 4; i++) {
             if (pad_status[i].err != -1 &&
-                (PPC_RLWNM(race_select.player_bits, (i + 1) & 31, 31, 31))) {
+                (BIT_TEST_MSB(race_select.player_bits, i))) {
                 if (PAD_BIT(pad_buttons[i].repeat.buttons, 1) || PAD_BIT(pad_buttons[i].repeat.analog, 1) ||
                     PAD_BIT(pad_buttons[i].repeat.buttons, 0) || PAD_BIT(pad_buttons[i].repeat.analog, 0)) {
                     move_time = select->cursor_move_time[i];
@@ -4790,7 +4789,7 @@ static void sel_disp_window_cover(u8 player, f32 t, s16 x, f32 y) {
     sel_window_cover_rects[player].width = sprite_get_wide_width(144);
     sel_window_cover_rects[player].height = 116.0f * scale;
     packet = sprite_default_packet;
-    packet.image = SEL_ICON(0x9D0D);
+    packet.image = IMAGE_ID(0x9D0D);
     packet.x = x - slide;
     packet.y = y;
     packet.z = 5.0f;
@@ -4799,7 +4798,7 @@ static void sel_disp_window_cover(u8 player, f32 t, s16 x, f32 y) {
     packet.vertex_callback_param = player;
     SprToBuf(&packet);
     packet = sprite_default_packet;
-    packet.image = SEL_ICON(0x9D0E);
+    packet.image = IMAGE_ID(0x9D0E);
     packet.x = (x + 144) + slide;
     packet.y = y;
     packet.z = 5.0f;

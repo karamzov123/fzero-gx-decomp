@@ -1,3 +1,4 @@
+#include "game/flag_bit.h"
 #include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "rel/customize/emb_memcard_api.h"
@@ -19,18 +20,11 @@
 #include "game/language.h"
 
 #if VERSION == VERSION_JPN
-#define TOOLKIT_IMAGE(id) ((id) - 1)
 #define TOOLKIT_TEXT(usa, jpn) jpn
 #else
-#define TOOLKIT_IMAGE(id) (id)
 #define TOOLKIT_TEXT(usa, jpn) usa
 #endif
 
-#if VERSION == VERSION_PAL
-#define TOOLKIT_EURO(de, fr, es, it) de, fr, es, it
-#else
-#define TOOLKIT_EURO(de, fr, es, it) "", "", "", ""
-#endif
 
 #include "game/customize/toolkit_types.h"
 
@@ -76,24 +70,24 @@ void toolkit_use_save_emblem(EmblemEditor *editor);
 void toolkit_use_close_editor(EmblemEditor *editor);
 
 Tool toolkit_tools[18] = {
-    {0, TOOLKIT_IMAGE(0x8629), TOOLKIT_IMAGE(0x8617), 0},
-    {1, TOOLKIT_IMAGE(0x8624), TOOLKIT_IMAGE(0x8612), 0},
-    {2, TOOLKIT_IMAGE(0x8628), TOOLKIT_IMAGE(0x8616), 0},
-    {3, TOOLKIT_IMAGE(0x8625), TOOLKIT_IMAGE(0x8613), 0},
-    {4, TOOLKIT_IMAGE(0x8620), TOOLKIT_IMAGE(0x860E), 0},
-    {5, TOOLKIT_IMAGE(0x8631), TOOLKIT_IMAGE(0x861D), 0},
-    {6, TOOLKIT_IMAGE(0x8627), TOOLKIT_IMAGE(0x8615), 0},
-    {7, TOOLKIT_IMAGE(0x8621), TOOLKIT_IMAGE(0x860F), 0},
-    {8, TOOLKIT_IMAGE(0x8632), TOOLKIT_IMAGE(0x861E), 0},
-    {9, TOOLKIT_IMAGE(0x862E), TOOLKIT_IMAGE(0x861A), 0},
-    {10, TOOLKIT_IMAGE(0x862D), TOOLKIT_IMAGE(0x8619), 0},
-    {11, TOOLKIT_IMAGE(0x862F), TOOLKIT_IMAGE(0x861B), 0},
-    {12, TOOLKIT_IMAGE(0x8622), TOOLKIT_IMAGE(0x8610), 0},
-    {13, TOOLKIT_IMAGE(0x8633), TOOLKIT_IMAGE(0x861F), 0},
-    {14, TOOLKIT_IMAGE(0x862C), TOOLKIT_IMAGE(0x8618), 0},
-    {15, TOOLKIT_IMAGE(0x8626), TOOLKIT_IMAGE(0x8614), 0},
-    {16, TOOLKIT_IMAGE(0x8630), TOOLKIT_IMAGE(0x861C), 0},
-    {17, TOOLKIT_IMAGE(0x8623), TOOLKIT_IMAGE(0x8611), 0},
+    {0, IMAGE_ID(0x8629), IMAGE_ID(0x8617), 0},
+    {1, IMAGE_ID(0x8624), IMAGE_ID(0x8612), 0},
+    {2, IMAGE_ID(0x8628), IMAGE_ID(0x8616), 0},
+    {3, IMAGE_ID(0x8625), IMAGE_ID(0x8613), 0},
+    {4, IMAGE_ID(0x8620), IMAGE_ID(0x860E), 0},
+    {5, IMAGE_ID(0x8631), IMAGE_ID(0x861D), 0},
+    {6, IMAGE_ID(0x8627), IMAGE_ID(0x8615), 0},
+    {7, IMAGE_ID(0x8621), IMAGE_ID(0x860F), 0},
+    {8, IMAGE_ID(0x8632), IMAGE_ID(0x861E), 0},
+    {9, IMAGE_ID(0x862E), IMAGE_ID(0x861A), 0},
+    {10, IMAGE_ID(0x862D), IMAGE_ID(0x8619), 0},
+    {11, IMAGE_ID(0x862F), IMAGE_ID(0x861B), 0},
+    {12, IMAGE_ID(0x8622), IMAGE_ID(0x8610), 0},
+    {13, IMAGE_ID(0x8633), IMAGE_ID(0x861F), 0},
+    {14, IMAGE_ID(0x862C), IMAGE_ID(0x8618), 0},
+    {15, IMAGE_ID(0x8626), IMAGE_ID(0x8614), 0},
+    {16, IMAGE_ID(0x8630), IMAGE_ID(0x861C), 0},
+    {17, IMAGE_ID(0x8623), IMAGE_ID(0x8611), 0},
 };
 
 void (*toolkit_tool_funcs[18])(EmblemEditor *) = {
@@ -103,32 +97,32 @@ void (*toolkit_tool_funcs[18])(EmblemEditor *) = {
 };
 
 char *toolkit_tool_names[18][6] = {
-    {TOOLKIT_TEXT("Draw", "Plot Points"), TOOLKIT_EURO("Zeichnen", "Dessiner", "Dibujar", "Disegna"), VERSION_SELECT("\223_\202\360\202\251\202\253\202\334\202\267", "\223_\202\360\225`\202\253\202\334\202\267", "\223_\202\360\202\251\202\253\202\334\202\267")},
-    {TOOLKIT_TEXT("Erase", "Delete Points"), TOOLKIT_EURO("L\366schen", "Effacer", "Borrar", "Cancella"), "\223_\202\360\217\301\202\265\202\334\202\267"},
-    {TOOLKIT_TEXT("Fill", "Paint"), TOOLKIT_EURO("Ausf\374llen", "Remplir", "Rellenar", "Riempi"), "\202\312\202\350\202\302\202\324\202\265\202\334\202\267"},
-    {"Draw a Line", TOOLKIT_EURO("Linie zeichnen", "Tracer une ligne", "Dibujar una l\355nea", "Disegna una linea"), "\220\374\202\360\210\370\202\253\202\334\202\267"},
-    {"Draw a Circle", TOOLKIT_EURO("Kreis zeichnen", "Tracer un cercle", "Dibujar un c\355rculo", "Disegna un cerchio"), "\211~\202\360\202\251\202\253\202\334\202\267"},
-    {TOOLKIT_TEXT("Draw a Rectangle", "Draw Geometrically"), TOOLKIT_EURO("Rechteck zeichnen", "Tracer un rectangle", "Dibujar un rect\341ngulo", "Disegna un rettangolo"), "\216l\212p\214`\202\360\202\251\202\253\202\334\202\267"},
-    {"Enlarge the Edit Screen", TOOLKIT_EURO("Entwurfsfenster vergr\366\337ern", "Agrandir l'\351cran de l'\351diteur", "Acercar pantalla", "Zooma sulla finestra di lavoro"), "\203G\203f\203B\203b\203g\211\346\226\312\202\360\212g\221\345\202\265\202\334\202\267"},
-    {TOOLKIT_TEXT("Draw and Fill a Circle", "Draw and Paint a Circle"), TOOLKIT_EURO("Kreis zeichnen und ausf\374llen", "Tracer et remplir un cercle", "Dibujar y rellenar un c\355rculo", "Disegna e Riempi un cerchio"), "\211~\202\360\202\251\202\242\202\304\202\312\202\350\202\302\202\324\202\265\202\334\202\267"},
-    {TOOLKIT_TEXT("Draw and Fill a Rectangle", "Draw Geometrically and Paint"), TOOLKIT_EURO("Rechteck zeichnen und ausf\374llen", "Tracer et remplir un rectangle", "Dibujar y rellenar un rect\341ngulo", "Disegna e Riempi un rettangolo"), "\216l\212p\214`\202\360\202\251\202\242\202\304\202\312\202\350\202\302\202\324\202\265\202\334\202\267"},
-    {"Rotate Emblem", TOOLKIT_EURO("Abzeichen drehen", "Pivoter l'embl\350me", "Girar el escudo", "Ruota simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\211\361\223]\202\265\202\334\202\267"},
-    {"Invert Emblem", TOOLKIT_EURO("Abzeichen umdrehen", "Inverser l'embl\350me", "Invertir escudo", "Rovescia simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\224\275\223]\202\265\202\334\202\267"},
-    {"Load a Sample", TOOLKIT_EURO("Beispiel laden", "Charger un embl\350me original", "Cargar una muestra", "Carica un campione"), "\203T\203\223\203v\203\213\202\360\203\215\201[\203h\202\265\202\334\202\267"},
-    {"Clear Emblem", TOOLKIT_EURO("Abzeichen l\366schen", "Effacer l'embl\350me", "Borrar escudo", "Cancella simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\217\301\202\265\202\334\202\267"},
-    {TOOLKIT_TEXT("Undo Operation", "Cancel Operation"), TOOLKIT_EURO("R\374ckg\344ngig machen", "Annuler l'op\351ration", "Deshacer", "Annulla operazione"), "\221\200\215\354\202\360\216\346\202\350\217\301\202\265\202\334\202\267"},
-    {TOOLKIT_TEXT("Redo Operation", "Undo Operation Cancel"), TOOLKIT_EURO("Neu", "Refaire l'op\351ration", "Rehacer", "Ripeti operazione"), "\221\200\215\354\216\346\202\350\217\301\202\265\202\360\226\337\202\265\202\334\202\267"},
-    {"Load Emblem", TOOLKIT_EURO("Abzeichen laden", "Charger un embl\350me", "Cargar escudo", "Carica simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\203\215\201[\203h\202\265\202\334\202\267"},
-    {"Save Emblem", TOOLKIT_EURO("Abzeichen speichern", "Sauvegarder l'embl\350me", "Guardar escudo", "Salva simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\203Z\201[\203u\202\265\202\334\202\267"},
-    {TOOLKIT_TEXT("Close the Editor", "Close Emblem Editor"), TOOLKIT_EURO("Editor schlie\337en", "Quitter l'\351diteur", "Cerrar el editor", "Esci dall'Editor"), "\203G\203f\203B\203^\202\360\217I\227\271\202\265\202\334\202\267"}
+    {TOOLKIT_TEXT("Draw", "Plot Points"), EUROPEAN_TEXT("Zeichnen", "Dessiner", "Dibujar", "Disegna"), VERSION_SELECT("\223_\202\360\202\251\202\253\202\334\202\267", "\223_\202\360\225`\202\253\202\334\202\267", "\223_\202\360\202\251\202\253\202\334\202\267")},
+    {TOOLKIT_TEXT("Erase", "Delete Points"), EUROPEAN_TEXT("L\366schen", "Effacer", "Borrar", "Cancella"), "\223_\202\360\217\301\202\265\202\334\202\267"},
+    {TOOLKIT_TEXT("Fill", "Paint"), EUROPEAN_TEXT("Ausf\374llen", "Remplir", "Rellenar", "Riempi"), "\202\312\202\350\202\302\202\324\202\265\202\334\202\267"},
+    {"Draw a Line", EUROPEAN_TEXT("Linie zeichnen", "Tracer une ligne", "Dibujar una l\355nea", "Disegna una linea"), "\220\374\202\360\210\370\202\253\202\334\202\267"},
+    {"Draw a Circle", EUROPEAN_TEXT("Kreis zeichnen", "Tracer un cercle", "Dibujar un c\355rculo", "Disegna un cerchio"), "\211~\202\360\202\251\202\253\202\334\202\267"},
+    {TOOLKIT_TEXT("Draw a Rectangle", "Draw Geometrically"), EUROPEAN_TEXT("Rechteck zeichnen", "Tracer un rectangle", "Dibujar un rect\341ngulo", "Disegna un rettangolo"), "\216l\212p\214`\202\360\202\251\202\253\202\334\202\267"},
+    {"Enlarge the Edit Screen", EUROPEAN_TEXT("Entwurfsfenster vergr\366\337ern", "Agrandir l'\351cran de l'\351diteur", "Acercar pantalla", "Zooma sulla finestra di lavoro"), "\203G\203f\203B\203b\203g\211\346\226\312\202\360\212g\221\345\202\265\202\334\202\267"},
+    {TOOLKIT_TEXT("Draw and Fill a Circle", "Draw and Paint a Circle"), EUROPEAN_TEXT("Kreis zeichnen und ausf\374llen", "Tracer et remplir un cercle", "Dibujar y rellenar un c\355rculo", "Disegna e Riempi un cerchio"), "\211~\202\360\202\251\202\242\202\304\202\312\202\350\202\302\202\324\202\265\202\334\202\267"},
+    {TOOLKIT_TEXT("Draw and Fill a Rectangle", "Draw Geometrically and Paint"), EUROPEAN_TEXT("Rechteck zeichnen und ausf\374llen", "Tracer et remplir un rectangle", "Dibujar y rellenar un rect\341ngulo", "Disegna e Riempi un rettangolo"), "\216l\212p\214`\202\360\202\251\202\242\202\304\202\312\202\350\202\302\202\324\202\265\202\334\202\267"},
+    {"Rotate Emblem", EUROPEAN_TEXT("Abzeichen drehen", "Pivoter l'embl\350me", "Girar el escudo", "Ruota simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\211\361\223]\202\265\202\334\202\267"},
+    {"Invert Emblem", EUROPEAN_TEXT("Abzeichen umdrehen", "Inverser l'embl\350me", "Invertir escudo", "Rovescia simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\224\275\223]\202\265\202\334\202\267"},
+    {"Load a Sample", EUROPEAN_TEXT("Beispiel laden", "Charger un embl\350me original", "Cargar una muestra", "Carica un campione"), "\203T\203\223\203v\203\213\202\360\203\215\201[\203h\202\265\202\334\202\267"},
+    {"Clear Emblem", EUROPEAN_TEXT("Abzeichen l\366schen", "Effacer l'embl\350me", "Borrar escudo", "Cancella simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\217\301\202\265\202\334\202\267"},
+    {TOOLKIT_TEXT("Undo Operation", "Cancel Operation"), EUROPEAN_TEXT("R\374ckg\344ngig machen", "Annuler l'op\351ration", "Deshacer", "Annulla operazione"), "\221\200\215\354\202\360\216\346\202\350\217\301\202\265\202\334\202\267"},
+    {TOOLKIT_TEXT("Redo Operation", "Undo Operation Cancel"), EUROPEAN_TEXT("Neu", "Refaire l'op\351ration", "Rehacer", "Ripeti operazione"), "\221\200\215\354\216\346\202\350\217\301\202\265\202\360\226\337\202\265\202\334\202\267"},
+    {"Load Emblem", EUROPEAN_TEXT("Abzeichen laden", "Charger un embl\350me", "Cargar escudo", "Carica simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\203\215\201[\203h\202\265\202\334\202\267"},
+    {"Save Emblem", EUROPEAN_TEXT("Abzeichen speichern", "Sauvegarder l'embl\350me", "Guardar escudo", "Salva simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\203Z\201[\203u\202\265\202\334\202\267"},
+    {TOOLKIT_TEXT("Close the Editor", "Close Emblem Editor"), EUROPEAN_TEXT("Editor schlie\337en", "Quitter l'\351diteur", "Cerrar el editor", "Esci dall'Editor"), "\203G\203f\203B\203^\202\360\217I\227\271\202\265\202\334\202\267"}
 };
 
 char *toolkit_question_text[5][6] = {
-    {"Is it OK to quit\077", TOOLKIT_EURO("Editor verlassen\077", "Voulez-vous vraiment quitter\077", "\277Quieres salir\077", "Uscire\077"), "\217I\227\271\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H"},
-    {"OK to erase the emblem\077", TOOLKIT_EURO("Abzeichen l\366schen\077", "Voulez-vous effacer l'embl\350me\077", "\277Quieres borrar el escudo\077", "Cancellare simbolo\077"), "\203G\203\223\203u\203\214\203\200\202\360\217\301\202\265\202\304\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H"},
-    {TOOLKIT_TEXT("Load a sample\077", ""), TOOLKIT_EURO("Beispiel laden\077", "Voulez-vous charger cet embl\350me\077", "\277Quieres cargar una muestra\077", "Carica un campione\077"), "\203T\203\223\203v\203\213\202\360\203\215\201[\203h\202\265\202\334\202\267\202\251\201H"},
-    {TOOLKIT_TEXT("YES", "Yes"), TOOLKIT_EURO("JA", "OUI", "S\315", "S\315"), "\202\315\202\242"},
-    {TOOLKIT_TEXT("NO", "No"), TOOLKIT_EURO("NEIN", "NON", "NO", "NO"), "\202\242\202\242\202\246"}
+    {"Is it OK to quit\077", EUROPEAN_TEXT("Editor verlassen\077", "Voulez-vous vraiment quitter\077", "\277Quieres salir\077", "Uscire\077"), "\217I\227\271\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H"},
+    {"OK to erase the emblem\077", EUROPEAN_TEXT("Abzeichen l\366schen\077", "Voulez-vous effacer l'embl\350me\077", "\277Quieres borrar el escudo\077", "Cancellare simbolo\077"), "\203G\203\223\203u\203\214\203\200\202\360\217\301\202\265\202\304\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H"},
+    {TOOLKIT_TEXT("Load a sample\077", ""), EUROPEAN_TEXT("Beispiel laden\077", "Voulez-vous charger cet embl\350me\077", "\277Quieres cargar una muestra\077", "Carica un campione\077"), "\203T\203\223\203v\203\213\202\360\203\215\201[\203h\202\265\202\334\202\267\202\251\201H"},
+    {TOOLKIT_TEXT("YES", "Yes"), EUROPEAN_TEXT("JA", "OUI", "S\315", "S\315"), "\202\315\202\242"},
+    {TOOLKIT_TEXT("NO", "No"), EUROPEAN_TEXT("NEIN", "NON", "NO", "NO"), "\202\242\202\242\202\246"}
 };
 
 Toolkit toolkit_state;
@@ -264,7 +258,7 @@ void toolkit_draw(s16 time) {
     }
 
     p = sprite_default_packet;
-    p.image = TOOLKIT_IMAGE(0x863E);
+    p.image = IMAGE_ID(0x863E);
     p.x = 24.0f;
     p.y = 86.0f;
     p.z = 100.0f;
@@ -272,7 +266,7 @@ void toolkit_draw(s16 time) {
     SprToBuf(&p);
     for (i = 0; i < 6; i++) {
         p = sprite_default_packet;
-        p.image = TOOLKIT_IMAGE(0x8608);
+        p.image = IMAGE_ID(0x8608);
         p.x = 24.0f;
         p.y = i * 46 + 113;
         p.z = 100.0f;
@@ -280,21 +274,21 @@ void toolkit_draw(s16 time) {
         SprToBuf(&p);
     }
     p = sprite_default_packet;
-    p.image = TOOLKIT_IMAGE(0x863F);
+    p.image = IMAGE_ID(0x863F);
     p.x = 24.0f;
     p.y = 385.0f;
     p.z = 100.0f;
     p.flags = 5;
     SprToBuf(&p);
     p = sprite_default_packet;
-    p.image = TOOLKIT_IMAGE(0x863B);
+    p.image = IMAGE_ID(0x863B);
     p.x = 170.0f;
     p.y = 104.0f;
     p.z = 100.0f;
     p.flags = 5;
     SprToBuf(&p);
     p = sprite_default_packet;
-    p.image = TOOLKIT_IMAGE(0x860C);
+    p.image = IMAGE_ID(0x860C);
     p.x = 40.0f;
     p.y = 96.0f;
     p.z = 90.0f;
@@ -305,7 +299,7 @@ void toolkit_draw(s16 time) {
     xoff = toolkit_state.cursor % 3 * 48;
     yoff = toolkit_state.cursor / 3 * 46;
     p = sprite_default_packet;
-    p.image = TOOLKIT_IMAGE(0x8604);
+    p.image = IMAGE_ID(0x8604);
     p.x = xoff + 19;
     p.y = yoff + 104;
     p.alpha = 0.5f + toolkit_state.fade / 20.0f;
@@ -384,7 +378,7 @@ void toolkit_draw(s16 time) {
     font_set_pos(320.0f, 372.0f);
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (toolkit_get_tool() == 16 || toolkit_get_tool() == 15 || toolkit_get_tool() == 11 ||
-        PPC_RLWNM(emblem_maker_get_editor()->flags, 7, 31, 31)) {
+        BIT_TEST_MSB(emblem_maker_get_editor()->flags, 6)) {
         font_set_z(30.0f);
     } else {
         font_set_z(0.1f);
@@ -496,7 +490,7 @@ void toolkit_draw(s16 time) {
         xoff = toolkit_state.sample_col * 75;
         yoff = toolkit_state.sample_row * 72;
         p = sprite_default_packet;
-        p.image = TOOLKIT_IMAGE(0x8604);
+        p.image = IMAGE_ID(0x8604);
         p.x = xoff + 125;
         p.y = yoff + 86;
         p.z = 20.0f;
@@ -554,7 +548,7 @@ void toolkit_draw(s16 time) {
 
         /* "Load a sample?" */
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        if (PPC_RLWNM(toolkit_state.flags, 2, 31, 31)) {
+        if (BIT_TEST_MSB(toolkit_state.flags, 1)) {
             p = sprite_default_packet;
             p.image = 12;
             p.x = 320.0f;
@@ -813,7 +807,7 @@ void toolkit_use_clear(EmblemEditor *editor) {
 
 /* the question of the sample list is open */
 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-#define SAMPLE_QUESTION() PPC_RLWNM(toolkit_state.flags, 2, 31, 31)
+#define SAMPLE_QUESTION() BIT_TEST_MSB(toolkit_state.flags, 1)
 
 /* 11: load a sample, after a question */
 void toolkit_use_load_sample(EmblemEditor *editor) {

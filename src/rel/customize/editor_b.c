@@ -1,3 +1,4 @@
+#include "game/flag_bit.h"
 #include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "minmax.h"
@@ -174,7 +175,7 @@ void color_picker_handle_input(void) {
 void color_picker_set_color(GXColor color) {
     color_picker.cur = color;
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    if (PPC_RLWNM(color_picker.flags, 3, 31, 31)) {
+    if (BIT_TEST_MSB(color_picker.flags, 2)) {
         GXColor prev = {0, 0, 0, 255};
         prev.r = color_picker.custom_color[0];
         prev.g = color_picker.custom_color[1];
@@ -195,12 +196,6 @@ void color_picker_use_custom_color(void) {
     color_picker.flags |= 0x20000000u;
 }
 
-#if VERSION == VERSION_JPN
-/* Sprite images from 0x8602 up are numbered one lower in the Japanese build. */
-#define EDITOR_B_IMAGE(id) ((id) - 1)
-#else
-#define EDITOR_B_IMAGE(id) (id)
-#endif
 
 #if VERSION == VERSION_PAL
 /* The letters of the green and blue sliders: PAL shows them in the menu's language. */
@@ -234,7 +229,7 @@ void color_picker_draw(s16 time) {
     color_picker.color_blend = CLAMP_LOW_FIRST(color_picker.color_blend + 0.1f, 0.0f, 1.0f);
 
     pkt = sprite_default_packet;
-    pkt.image = EDITOR_B_IMAGE(0x8609);
+    pkt.image = IMAGE_ID(0x8609);
     pkt.x = 456.0f;
     pkt.y = 86.0f;
     pkt.z = 75.0f;
@@ -242,7 +237,7 @@ void color_picker_draw(s16 time) {
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = EDITOR_B_IMAGE(0x860B);
+    pkt.image = IMAGE_ID(0x860B);
     pkt.x = 474.0f;
     pkt.y = 141.0f;
     pkt.z = 60.0f;
@@ -255,7 +250,7 @@ void color_picker_draw(s16 time) {
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = EDITOR_B_IMAGE(0x860A);
+    pkt.image = IMAGE_ID(0x860A);
     pkt.x = 474.0f;
     pkt.y = 294.0f;
     pkt.z = 60.0f;
@@ -268,12 +263,12 @@ void color_picker_draw(s16 time) {
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = EDITOR_B_IMAGE(0x8634);
+    pkt.image = IMAGE_ID(0x8634);
     pkt.x = 564.0f;
     pkt.y = 91.0f;
     pkt.z = 40.0f;
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    if (PPC_RLWNM(color_picker.flags, 2, 31, 31) && !PPC_RLWNM(color_picker.flags, 3, 31, 31)) {
+    if (BIT_TEST_MSB(color_picker.flags, 1) && !BIT_TEST_MSB(color_picker.flags, 2)) {
         pkt.color.r = color_picker.prev.r * (1.0f - color_picker.color_blend) + color_picker.color_blend * color_picker_palette[color_picker.cursor].r;
         pkt.color.g = color_picker.prev.g * (1.0f - color_picker.color_blend) + color_picker.color_blend * color_picker_palette[color_picker.cursor].g;
         pkt.color.b = color_picker.prev.b * (1.0f - color_picker.color_blend) + color_picker.color_blend * color_picker_palette[color_picker.cursor].b;
@@ -290,7 +285,7 @@ void color_picker_draw(s16 time) {
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = EDITOR_B_IMAGE(0x860D);
+    pkt.image = IMAGE_ID(0x860D);
     pkt.x = 565.0f;
     pkt.y = 152.0f;
     pkt.z = 50.0f;
@@ -316,7 +311,7 @@ void color_picker_draw(s16 time) {
 
     if (color_picker.flags & 0x40000000) {
         pkt = sprite_default_packet;
-        pkt.image = EDITOR_B_IMAGE(0x8635);
+        pkt.image = IMAGE_ID(0x8635);
         pkt.x = 474 + (color_picker.cursor % 4) * 33 + (color_picker.cursor % 4) / 2;
         pkt.y = (color_picker.cursor / 4) * 24 + 297;
         pkt.z = 40.0f;
@@ -327,7 +322,7 @@ void color_picker_draw(s16 time) {
 
     if ((color_picker.flags & 0x80000000) && color_picker.cursor < 3) {
         pkt = sprite_default_packet;
-        pkt.image = EDITOR_B_IMAGE(0x8636);
+        pkt.image = IMAGE_ID(0x8636);
         pkt.x = 472.0f;
         pkt.y = color_picker.cursor * 40 + 186;
         pkt.z = 40.0f;
@@ -341,7 +336,7 @@ void color_picker_draw(s16 time) {
     }
 
     pkt = sprite_default_packet;
-    pkt.image = EDITOR_B_IMAGE(0x863A);
+    pkt.image = IMAGE_ID(0x863A);
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++) {
             pkt.x = 482 + j * 33 + j / 2;
@@ -385,7 +380,7 @@ void color_picker_draw(s16 time) {
     font_printf("B%3u", color_picker.custom_color[2]);
 #endif
 
-    pkt.image = EDITOR_B_IMAGE(0x863A);
+    pkt.image = IMAGE_ID(0x863A);
     pkt.z = 30.0f;
     pkt.scale_x = 0.5f;
     pkt.scale_y = 1.5f;

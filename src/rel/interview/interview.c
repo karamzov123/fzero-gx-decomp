@@ -95394,7 +95394,7 @@ void interview_draw_address(s16 x) {
     FontDrawPacket packet;
 
     packet = sprite_default_packet;
-    packet.image = 0x10000 - 0x7400;
+    packet.image = 0x8C00;
     packet.x = x;
     packet.y = 412.0f;
     packet.z = 2.0f;
@@ -95408,10 +95408,10 @@ void interview_draw_address(s16 x) {
 void interview_draw_live_header(void) {
     FontDrawPacket packet;
     packet = sprite_default_packet;
-    packet.image = 0x10000 - 29689;
+    packet.image = 0x8C07;
     sprite_add_mask(&packet);
     packet = sprite_default_packet;
-    packet.image = 0x10000 - 29694;
+    packet.image = 0x8C02;
     packet.x = 0.0f;
     packet.y = 25.0f;
     packet.z = 5.0f;
@@ -95419,7 +95419,7 @@ void interview_draw_live_header(void) {
     sprite_use_mask(&packet);
     SprToBuf(&packet);
     packet = sprite_default_packet;
-    packet.image = 0x10000 - 29695;
+    packet.image = 0x8C01;
     packet.x = 24.0f;
     packet.y = 26.0f;
     packet.z = 3.0f;

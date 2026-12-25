@@ -1,3 +1,4 @@
+#include "game/flag_bit.h"
 #include "game/float_constants.h"
 #include "sofdec/adx_lib.h"
 #include "rel/main_rel/camera_c_api.h"
@@ -1045,7 +1046,7 @@ void rob_set_color(Rob *rob, u8 idx) {
     if (rob != 0) {
         idx %= 4;
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        if ((PPC_RLWNM(rob->color_mask, ((idx + 1) & 31), 31, 31) != 0)) {
+        if ((BIT_TEST_MSB(rob->color_mask, idx) != 0)) {
             for (i = 0; i < 5; i++) {
                 AvModelArchive *archive = rob->models[i];
                 struct AvTextureList *texture_list = rob->textures[i][idx];
@@ -1312,7 +1313,7 @@ void rob_load(Rob *rob, s32 chara_id, u32 lod_mask, u32 color_mask) {
 
     for (i = 0; i < 5; i++) {
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        if (!PPC_RLWNM(lod_mask, (i + 1) & 0x1F, 31, 31)) {
+        if (!BIT_TEST_MSB(lod_mask, i)) {
             continue;
         }
         if (chara_id == CHARA_INTERVIEWER || i == 4) {
@@ -1353,7 +1354,7 @@ void rob_load(Rob *rob, s32 chara_id, u32 lod_mask, u32 color_mask) {
                 src = archive_open_start_addr(buf);
                 size = archive_get_file_size(buf);
                 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-                if (!PPC_RLWNM(color_mask, (j + 1) & 0x1F, 31, 31)) {
+                if (!BIT_TEST_MSB(color_mask, j)) {
                     total -= size;
                 } else {
                     if (dst != src) {
@@ -3383,7 +3384,6 @@ void rob_free_motion_table(RobSlot *slot) {
 /* bit n of a mask counted from the most significant bit */
 
 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-#define MASK_BIT(mask, n) PPC_RLWNM((mask), ((n) + 1) & 0x1F, 31, 31)
 
 void rob_load_or_preload_models(Rob *rob, s32 idx, u32 lod_mask, u32 color_mask, s32 is_preload) {
     char buf[0x40];
@@ -3400,11 +3400,11 @@ void rob_load_or_preload_models(Rob *rob, s32 idx, u32 lod_mask, u32 color_mask,
     }
     name = rob_chara_file_names[idx];
     for (i = 0; i < 5; i++) {
-        if (!MASK_BIT(lod_mask, i)) {
+        if (!BIT_TEST_MSB(lod_mask, i)) {
             continue;
         }
         for (j = 0; j < 4; j++) {
-            if (!MASK_BIT(color_mask, j)) {
+            if (!BIT_TEST_MSB(color_mask, j)) {
                 continue;
             }
             if (is_preload == 0 && rob->archives[i] != -1 &&

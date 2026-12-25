@@ -5925,7 +5925,7 @@ void disp_pause_menu(void *context) {
     font_printf_furigana_markup("%s", story_mode_chapters[story_mode_progress->chapter].mission[STORY_LANGUAGE][story_mode_progress->difficulty]);
 #endif
     if (story_mode_progress->difficulty > 0) {
-        u32 images[3] = {0xBA17, 0xBA18, 0x10000 - 17895};
+        u32 images[3] = {0xBA17, 0xBA18, 0xBA19};
 #if VERSION == VERSION_PAL
         char *names[5][3] = {
             {"NORMAL", "HARD", "VERY HARD"},

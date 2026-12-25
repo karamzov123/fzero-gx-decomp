@@ -1,3 +1,4 @@
+#include "game/flag_bit.h"
 #include "game/replay_event_names.h"
 #include "sofdec/adxt.h"
 #include "rel/main_rel/_prolog_d_api.h"
@@ -3527,7 +3528,7 @@ void game_update_racer(CarBody *racer) {
         b = 0;
         if (a) {
             /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-            if ((PPC_RLWNM(memcard_game_data.rumble_mask, (32 - racer->port) & 31, 31, 31))) {
+            if ((BIT_TEST(memcard_game_data.rumble_mask, racer->port))) {
                 b = 1;
             }
         }

@@ -1,3 +1,4 @@
+#include "game/language.h"
 #include "game/main_rel/ax_course_record.h"
 #include "rel/main_rel/_prolog_d_api.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -27,8 +28,6 @@
 #include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/ghost_api.h"
 
-/* GFZJ01 lacks one entry of the image table below 0x941E, so its ids from 0x9420 on are one lower. */
-#define BG_WIN_IMAGE(usa) VERSION_SELECT(usa, usa, (usa) - 1)
 
 #include "game/main_rel/bg_win_c_types.h"
 
@@ -226,7 +225,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
     ranking_get_course_records(game_race_state.course_id, &rank1.record, &rank2.record, &rank3.record);
     if (rank1.record.time > (record = entry->race_times[game_race_state.race_index]) || record < game_race_state.target_time) {
         if (game_race_state.mode == 2 && ghost_get_result()) {
-            other = bitmap_get_image_height(BG_WIN_IMAGE(0x9420));
+            other = bitmap_get_image_height(IMAGE_ID(0x9420));
             y = 240.0f - (half_height / 2) - (image_height / 2);
             otherY = 240.0f + (half_height / 2) + (other / 2);
         } else {
@@ -248,7 +247,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             f32 growth;
             p = sprite_default_packet;
             growth = 20.0f * (1.0f - amount);
-            p.image = BG_WIN_IMAGE(0x9434);
+            p.image = IMAGE_ID(0x9434);
             p.x = 320.0f;
             p.y = y;
             p.flags = 10;
@@ -261,7 +260,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             SprToBuf(&p);
         } else {
             p = sprite_default_packet;
-            p.image = BG_WIN_IMAGE(0x9420);
+            p.image = IMAGE_ID(0x9420);
             p.x = 320.0f;
             p.y = y;
             p.flags = 10;
@@ -386,7 +385,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
         if (end_timer == start - 5) sound_play_place_se(place);
         if (place < 3) {
             p = sprite_default_packet;
-            p.image = BG_WIN_IMAGE(0x9459);
+            p.image = IMAGE_ID(0x9459);
             sprite_set_cell_grid(0, 0, 112, bitmap_get_image_height(p.image), 3, 1);
             sprite_set_cell(&p, p.image, place, 0);
             p.x = 320.0f;
@@ -401,7 +400,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             SprToBuf(&p);
 
             p = sprite_default_packet;
-            p.image = BG_WIN_IMAGE(0x9424);
+            p.image = IMAGE_ID(0x9424);
             sprite_set_cell_grid(0, 0, 120, bitmap_get_image_height(p.image), 3, 1);
             sprite_set_cell(&p, p.image, suffix, 0);
             p.x = 320.0f;
@@ -416,7 +415,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             SprToBuf(&p);
         } else if (place < 9) {
             p = sprite_default_packet;
-            p.image = BG_WIN_IMAGE(0x945A);
+            p.image = IMAGE_ID(0x945A);
             sprite_set_cell_grid(0, 0, 112, (bitmap_get_image_height(p.image) >> 1) & 0x7FFF, 5, 2);
             sprite_set_cell(&p, p.image, number % 5, number / 5);
             p.x = 320.0f;
@@ -431,7 +430,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             SprToBuf(&p);
 
             p = sprite_default_packet;
-            p.image = BG_WIN_IMAGE(0x9426);
+            p.image = IMAGE_ID(0x9426);
             sprite_set_cell_grid(0, 0, 120, bitmap_get_image_height(p.image), 4, 1);
             sprite_set_cell(&p, p.image, suffix, 0);
             p.x = 320.0f;
@@ -446,7 +445,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             SprToBuf(&p);
         } else {
             p = sprite_default_packet;
-            p.image = BG_WIN_IMAGE(0x945A);
+            p.image = IMAGE_ID(0x945A);
             sprite_set_cell_grid(0, 0, 112, (bitmap_get_image_height(p.image) >> 1) & 0x7FFF, 5, 2);
             digit = number % 10;
             sprite_set_cell(&p, p.image, digit % 5, digit / 5);
@@ -462,7 +461,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             SprToBuf(&p);
 
             p = sprite_default_packet;
-            p.image = BG_WIN_IMAGE(0x945A);
+            p.image = IMAGE_ID(0x945A);
             sprite_set_cell_grid(0, 0, 112, (bitmap_get_image_height(p.image) >> 1) & 0x7FFF, 5, 2);
             digit = number / 10;
             sprite_set_cell(&p, p.image, digit % 5, digit / 5);
@@ -477,7 +476,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             SprToBuf(&p);
 
             p = sprite_default_packet;
-            p.image = BG_WIN_IMAGE(0x9426);
+            p.image = IMAGE_ID(0x9426);
             sprite_set_cell_grid(0, 0, 120, bitmap_get_image_height(p.image), 4, 1);
             sprite_set_cell(&p, p.image, suffix, 0);
             p.x = 370.0f;
@@ -507,7 +506,7 @@ void game_result_draw_retire(int end_timer) {
 
     s.x = 320.0f;
     s.y = 240.0f;
-    s.image = BG_WIN_IMAGE(0x942B);
+    s.image = IMAGE_ID(0x942B);
     s.flags = 10;
 
     if (camera_get_view_count() > 1 || game_race_state.machine_stock == 0) {
@@ -1013,7 +1012,7 @@ void game_result_draw_view_messages(s32 view) {
                 }
                 player->time_extension_timer = 120;
             }
-            game_result_init_banner(&extension_packet, index, BG_WIN_IMAGE(0x9431), 0.01f);
+            game_result_init_banner(&extension_packet, index, IMAGE_ID(0x9431), 0.01f);
             width_scale = camera_get_view_count() == 1 ? 1.0f : 0.8f;
             extension_packet.scale_x *= width_scale;
             height_scale = camera_get_view_count() == 1 ? 1.0f : 0.8f;

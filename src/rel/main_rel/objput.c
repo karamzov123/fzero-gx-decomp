@@ -1,3 +1,4 @@
+#include "game/flag_bit.h"
 #include "dol/av_model.h"
 #include "dol/av.h"
 #include "rel/main_rel/light_api.h"
@@ -141,7 +142,7 @@ void objput_draw_model(AvModel *obj) {
             node->state = objput_state;
             for (i = 0; i < 4; i++) {
                 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-                if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (i + 1) & 31, 31, 31) != 0) {
+                if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i) != 0) {
                     node->texMtxs[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                     if (node->texMtxs[i] != NULL) {
                         mathutil_mtx_copy(game_scene_work->texMtxs[i], *node->texMtxs[i]);
@@ -188,7 +189,7 @@ void objput_draw_model_at_entry(AvModel *obj, s32 index) {
             node->state = objput_state;
             for (i = 0; i < 4; i++) {
                 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-                if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (i + 1) & 31, 31, 31) != 0) {
+                if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i) != 0) {
                     node->texMtxs[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                     if (node->texMtxs[i] != NULL) {
                         mathutil_mtx_copy(game_scene_work->texMtxs[i], *node->texMtxs[i]);
@@ -286,7 +287,7 @@ void objput_queue_model(AvModel *obj) {
         node->state = objput_state;
         for (i = 0; i < 4; i++) {
             /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-            if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (i + 1) & 31, 31, 31) != 0) {
+            if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i) != 0) {
                 node->texMtxs[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                 if (node->texMtxs[i] != NULL) {
                     mathutil_mtx_copy(game_scene_work->texMtxs[i], *node->texMtxs[i]);
@@ -322,7 +323,7 @@ void objput_queue_model_at_entry(AvModel *obj, s32 index) {
         node->state = objput_state;
         for (i = 0; i < 4; i++) {
             /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-            if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (i + 1) & 31, 31, 31)) {
+            if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i)) {
                 node->texMtxs[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                 if (node->texMtxs[i] != NULL) {
                     mathutil_mtx_copy(game_scene_work->texMtxs[i], *node->texMtxs[i]);
@@ -359,7 +360,7 @@ void objput_draw_model_with_func(ObjPutCallback callback, AvModel *obj, void *ca
             node->draw.state = objput_state;
             for (i = 0; i < 4; i++) {
                 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-                if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (i + 1) & 31, 31, 31) != 0) {
+                if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i) != 0) {
                     node->draw.texMtxs[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                     if (node->draw.texMtxs[i] != NULL) {
                         mathutil_mtx_copy(game_scene_work->texMtxs[i], *node->draw.texMtxs[i]);
@@ -398,7 +399,7 @@ void objput_draw_model_node(ObjPutNode *node) {
         if (node->texMtxs[i] != NULL) {
             av_material_set_tex_mtx(i, node->texMtxs[i]);
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        } else if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (i + 1) & 31, 31, 31) != 0) {
+        } else if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i) != 0) {
             av_material_set_tex_mtx(i, NULL);
         }
     }
@@ -406,7 +407,7 @@ void objput_draw_model_node(ObjPutNode *node) {
     objput_restore_state();
     for (j = 0; j < 4; j++) {
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (j + 1) & 31, 31, 31) != 0) {
+        if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, j) != 0) {
             av_material_set_tex_mtx(j, &game_scene_work->texMtxs[j]);
         } else if (node->texMtxs[j] != NULL) {
             av_material_set_tex_mtx(j, NULL);
@@ -427,7 +428,7 @@ void objput_draw_func_node(ObjPutCallbackNode *node) {
         if (node->draw.texMtxs[i] != NULL) {
             av_material_set_tex_mtx(i, node->draw.texMtxs[i]);
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        } else if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (i + 1) & 31, 31, 31) != 0) {
+        } else if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i) != 0) {
             av_material_set_tex_mtx(i, NULL);
         }
     }
@@ -435,7 +436,7 @@ void objput_draw_func_node(ObjPutCallbackNode *node) {
     objput_restore_state();
     for (j = 0; j < 4; j++) {
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (j + 1) & 31, 31, 31) != 0) {
+        if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, j) != 0) {
             av_material_set_tex_mtx(j, &game_scene_work->texMtxs[j]);
         } else if (node->draw.texMtxs[j] != NULL) {
             av_material_set_tex_mtx(j, NULL);
@@ -456,7 +457,7 @@ void objput_draw_translucent_node(ObjPutNode *node) {
         if (node->texMtxs[i] != NULL) {
             av_material_set_tex_mtx(i, node->texMtxs[i]);
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        } else if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (i + 1) & 31, 31, 31) != 0) {
+        } else if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i) != 0) {
             av_material_set_tex_mtx(i, NULL);
         }
     }
@@ -464,7 +465,7 @@ void objput_draw_translucent_node(ObjPutNode *node) {
     objput_restore_state();
     for (j = 0; j < 4; j++) {
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (j + 1) & 31, 31, 31) != 0) {
+        if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, j) != 0) {
             av_material_set_tex_mtx(j, &game_scene_work->texMtxs[j]);
         } else if (node->texMtxs[j] != NULL) {
             av_material_set_tex_mtx(j, NULL);
@@ -499,7 +500,7 @@ u32 objput_load_or_clear_tex_mtxs(s32 enable) {
     if (enable == 0) {
         for (i = 0; i < 4; i++) {
             /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-            if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (i + 1) & 31, 31, 31)) {
+            if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i)) {
                 av_material_set_tex_mtx(0, NULL);
             }
         }
@@ -507,7 +508,7 @@ u32 objput_load_or_clear_tex_mtxs(s32 enable) {
     } else {
         for (i = 0; i < 4; i++) {
             /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-            if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (i + 1) & 31, 31, 31)) {
+            if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i)) {
                 av_material_set_tex_mtx(i, &game_scene_work->texMtxs[i]);
             }
         }

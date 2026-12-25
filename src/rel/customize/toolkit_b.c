@@ -139,11 +139,6 @@ void customize_emblem_paste_view_callback(EmbProjection *projection);
 #define TOOLKIT_B_MSG(id) VERSION_SELECT(id, id, (id) - 1)
 /* ... and the booster label reuses the "BOOST" row. */
 #define TOOLKIT_B_MSG_BOOSTER VERSION_SELECT(30, 30, 29)
-#if VERSION == VERSION_PAL
-#define TOOLKIT_B_EURO(de, fr, es, it) de, fr, es, it
-#else
-#define TOOLKIT_B_EURO(de, fr, es, it) "", "", "", ""
-#endif
 
 CustomizeMessage customize_messages[VERSION_SELECT(55, 55, 51)] = {
     {{
@@ -156,12 +151,12 @@ CustomizeMessage customize_messages[VERSION_SELECT(55, 55, 51)] = {
     }},
     {{
         "YES\n",
-        TOOLKIT_B_EURO("JA", "OUI", "S\315", "S\354"),
+        EUROPEAN_TEXT("JA", "OUI", "S\315", "S\354"),
         "\202\315\202\242\n",
     }},
     {{
         "NO\n",
-        TOOLKIT_B_EURO("NEIN", "NON", "NO", "No"),
+        EUROPEAN_TEXT("NEIN", "NON", "NO", "No"),
         "\202\242\202\242\202\246\n",
     }},
     {{
@@ -230,149 +225,149 @@ CustomizeMessage customize_messages[VERSION_SELECT(55, 55, 51)] = {
     }},
     {{
         "Change Parts\n",
-        TOOLKIT_B_EURO("Teile \344ndern", "Changer les\n\351l\351ments", "Cambiar\nm\363dulos", "Cambia pezzi"),
+        EUROPEAN_TEXT("Teile \344ndern", "Changer les\n\351l\351ments", "Cambiar\nm\363dulos", "Cambia pezzi"),
         "\203p\201[\203c\203`\203F\203\223\203W\n",
     }},
     {{
         "Change Color\n",
-        TOOLKIT_B_EURO("Farbe \344ndern", "Changer\nla couleur", "Cambiar\ncolor", "Cambia\ncolore"),
+        EUROPEAN_TEXT("Farbe \344ndern", "Changer\nla couleur", "Cambiar\ncolor", "Cambia\ncolore"),
         "\203J\203\211\201[\203`\203F\203\223\203W\n",
     }},
     {{
         VERSION_SELECT("Attach\nEmblem\n", "Attach\nEmblem\n", "Attach Emblem\n"),
-        TOOLKIT_B_EURO("Abzeichen\nanbringen", "Poser un\nembl\350me", "Colocar\nescudo", "Applica\nsimbolo"),
+        EUROPEAN_TEXT("Abzeichen\nanbringen", "Poser un\nembl\350me", "Colocar\nescudo", "Applica\nsimbolo"),
         "\203G\203\223\203u\203\214\203\200\202\360\223\\\202\351\n",
     }},
     {{
         VERSION_SELECT("Clear\nRegistration\n", "Clear\nRegistration\n", "Clear Registration\n"),
-        TOOLKIT_B_EURO("Anmeldung\nl\366schen", "Annuler\nl'enregistrement", "Borrar\nregistro", "Cancella\nimmatricolazione"),
+        EUROPEAN_TEXT("Anmeldung\nl\366schen", "Annuler\nl'enregistrement", "Borrar\nregistro", "Cancella\nimmatricolazione"),
         "\223o\230^\203N\203\212\203A\n",
     }},
     {{
         "No Data\n",
-        TOOLKIT_B_EURO("Keine Daten vorhanden", "Aucune donn\351e", "No hay datos.", "Vuoto"),
+        EUROPEAN_TEXT("Keine Daten vorhanden", "Aucune donn\351e", "No hay datos.", "Vuoto"),
         "\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\n",
     }},
     {{
         VERSION_SELECT("Create and\nRegister an\nOriginal Machine\n", "Create and\nRegister an\nOriginal Machine\n", "Create and Register an Original Machine\n"),
-        TOOLKIT_B_EURO("Gestalte und\nmelde einen\nOriginalgleiter an.", "Cr\351er et\nenregister une\nmachine unique", "Crear y\nregistrar una\nnave original", "Crea e immatricola\nuna Vettura\nOriginale"),
+        EUROPEAN_TEXT("Gestalte und\nmelde einen\nOriginalgleiter an.", "Cr\351er et\nenregister une\nmachine unique", "Crear y\nregistrar una\nnave original", "Crea e immatricola\nuna Vettura\nOriginale"),
         "\203I\203\212\203W\203i\203\213\203}\203V\203\223\202\360\215\354\220\254\202\265\202\304\223o" "\230^\n",
     }},
     {{
         VERSION_SELECT("Register a\nPilot-Exclusive\nMachine\n", "Register a\nPilot-Exclusive\nMachine\n", "Register a Pilot-Exclusive Machine\n"),
-        TOOLKIT_B_EURO("Melde den\nGleiter eines\nPiloten an.\n", "Enregistrer la\nmachine exclusive\nd'un pilote\n", "Registrar una\nnave exclusiva\nde un piloto", "Immatricola una\nVettura Esclusiva"),
+        EUROPEAN_TEXT("Melde den\nGleiter eines\nPiloten an.\n", "Enregistrer la\nmachine exclusive\nd'un pilote\n", "Registrar una\nnave exclusiva\nde un piloto", "Immatricola una\nVettura Esclusiva"),
         "\203p\203C\203\215\203b\203g\220\352\227p\203}\203V\203\223\202\360\223o\230^\n",
     }},
     {{
         VERSION_SELECT("Pilot-exclusive machine available!\n", "Pilot-exclusive machine available!\n", "You can get a pilot-exclusive machine!\n"),
-        TOOLKIT_B_EURO("Gleiter der Piloten erh\344ltlich!", "Machines exclusives disponibles!", "\241Consigue naves de otros pilotos!", "Disponibili Vetture Esclusive!"),
+        EUROPEAN_TEXT("Gleiter der Piloten erh\344ltlich!", "Machines exclusives disponibles!", "\241Consigue naves de otros pilotos!", "Disponibili Vetture Esclusive!"),
         "\203p\203C\203\215\203b\203g\220\352\227p\203}\203V\203\223\202\360\216\350\202\311\223\374\202" "\352\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\n",
     }},
     {{
         VERSION_SELECT("Original machine parts available!\n", "Original machine parts available!\n", "You can get parts for an original machine!\n"),
-        TOOLKIT_B_EURO("Original-Zubeh\366r erh\344ltlich!", "El\351ments personnalis\351s disponibles!", "\241Consigue m\363dulos originales!", "Disponibili Pezzi Vettura Originali!"),
+        EUROPEAN_TEXT("Original-Zubeh\366r erh\344ltlich!", "El\351ments personnalis\351s disponibles!", "\241Consigue m\363dulos originales!", "Disponibili Pezzi Vettura Originali!"),
         "\203I\203\212\203W\203i\203\213\203}\203V\203\223\220\352\227p\203p\201[\203c\202\360\216\350" "\202\311\223\374\202\352\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\n",
     }},
     {{
         VERSION_SELECT("You can get various items\n", "You can get various items\n", "You can get various items!\n"),
-        TOOLKIT_B_EURO("Hier gibt es verschiedene Items!", "Vous pouvez acheter divers articles!", "\241Consigue nuevos objetos!", "Puoi ottenere vari oggetti!"),
+        EUROPEAN_TEXT("Hier gibt es verschiedene Items!", "Vous pouvez acheter divers articles!", "\241Consigue nuevos objetos!", "Puoi ottenere vari oggetti!"),
         "\202\242\202\353\202\242\202\353\202\310\203A\203C\203e\203\200\202\360\216\350\202\311\223\374" "\202\352\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\n",
     }},
     {{
         "Item\n",
-        TOOLKIT_B_EURO("Items\n", "De nombreux articles F-ZERO.\n", "Art\355culos\n", "Oggetti\n"),
+        EUROPEAN_TEXT("Items\n", "De nombreux articles F-ZERO.\n", "Art\355culos\n", "Oggetti\n"),
         "\203A\203C\203e\203\200",
     }},
     {{
         "Parts\n",
-        TOOLKIT_B_EURO("Teile\n", "El\351ments\n", "M\363dulos\n", "Pezzi\n"),
+        EUROPEAN_TEXT("Teile\n", "El\351ments\n", "M\363dulos\n", "Pezzi\n"),
         "\203p\201[\203c",
     }},
     {{
         "Body Parts\n",
-        TOOLKIT_B_EURO("Panzerung\n", "Carrosserie\n", "Carrocer\355a\n", "Scocca\n"),
+        EUROPEAN_TEXT("Panzerung\n", "Carrosserie\n", "Carrocer\355a\n", "Scocca\n"),
         "\203{\203f\203B\203p\201[\203c",
     }},
     {{
         "Cockpit Parts\n",
-        TOOLKIT_B_EURO("Cockpit\n", "Cockpit\n", "Cabina\n", "Abitacolo"),
+        EUROPEAN_TEXT("Cockpit\n", "Cockpit\n", "Cabina\n", "Abitacolo"),
         "\203R\203b\203N\203s\203b\203g\203p\201[\203c",
     }},
     {{
         "Booster Parts\n",
-        TOOLKIT_B_EURO("Turbo\n", "Booster\n", "Propulsi\363n\n", "Turbo\n"),
+        EUROPEAN_TEXT("Turbo\n", "Booster\n", "Propulsi\363n\n", "Turbo\n"),
         "\203u\201[\203X\203^\201[\203p\201[\203c",
     }},
     {{
         "BODY",
-        TOOLKIT_B_EURO("Panzerung", "Carrosserie", "Carrocer\355a", "Scocca"),
+        EUROPEAN_TEXT("Panzerung", "Carrosserie", "Carrocer\355a", "Scocca"),
         "\203{\203f\203B",
     }},
     {{
         "GRIP",
-        TOOLKIT_B_EURO("Haftung", "Adh\351rence", "Agarre", "Tenuta"),
+        EUROPEAN_TEXT("Haftung", "Adh\351rence", "Agarre", "Tenuta"),
         "\203O\203\212\203b\203v",
     }},
     {{
         "COCKPIT",
-        TOOLKIT_B_EURO("Cockpit", "Cockpit", "Cabina", "Abitacolo"),
+        EUROPEAN_TEXT("Cockpit", "Cockpit", "Cabina", "Abitacolo"),
         "\203R\203b\203N\203s\203b\203g",
     }},
     {{
         "BOOST",
-        TOOLKIT_B_EURO("Turbo", "Booster", "Turbo", "Turbo"),
+        EUROPEAN_TEXT("Turbo", "Booster", "Turbo", "Turbo"),
         "\203u\201[\203X\203^\201[",
     }},
 #if VERSION != VERSION_JPN
     {{
         "BOOSTER",
-        TOOLKIT_B_EURO("Turbo", "Booster", "Turbo", "Turbo"),
+        EUROPEAN_TEXT("Turbo", "Booster", "Turbo", "Turbo"),
         "\203u\201[\203X\203^\201[",
     }},
 #endif
     {{
         "Pilot\n",
-        TOOLKIT_B_EURO("Pilot\n", "Pilote\n", "Piloto\n", "Pilota\n"),
+        EUROPEAN_TEXT("Pilot\n", "Pilote\n", "Piloto\n", "Pilota\n"),
         "\203p\203C\203\215\203b\203g",
     }},
     {{
         VERSION_SELECT("Weight\n", "Weight", "Weight\n"),
-        TOOLKIT_B_EURO("Gewicht", "Poids", "Peso", "Peso"),
+        EUROPEAN_TEXT("Gewicht", "Poids", "Peso", "Peso"),
         "\217d\227\312",
     }},
     {{
         "Strength",
-        TOOLKIT_B_EURO("H\344rte", "R\351sistance", "Solidez", "Resistenza"),
+        EUROPEAN_TEXT("H\344rte", "R\351sistance", "Solidez", "Resistenza"),
         "\220\253\224\\",
     }},
     {{
         "Ticket\n",
-        TOOLKIT_B_EURO("Tickets", "Tickets", "Billetes", "Biglietti"),
+        EUROPEAN_TEXT("Tickets", "Tickets", "Billetes", "Biglietti"),
         "\203`\203P\203b\203g",
     }},
     {{
         "R",
-        TOOLKIT_B_EURO("R", "R", "R", "R"),
+        EUROPEAN_TEXT("R", "R", "R", "R"),
         "R",
     }},
     {{
         "G",
-        TOOLKIT_B_EURO("G", "V", "V", "V"),
+        EUROPEAN_TEXT("G", "V", "V", "V"),
         "G",
     }},
     {{
         "B",
-        TOOLKIT_B_EURO("B", "B", "A", "A"),
+        EUROPEAN_TEXT("B", "B", "A", "A"),
         "B",
     }},
     {{
         "Select a Pilot",
-        TOOLKIT_B_EURO("W\344hle einen Piloten!", "S\351lectionner un pilote.", "Elige un piloto.", "Seleziona pilota."),
+        EUROPEAN_TEXT("W\344hle einen Piloten!", "S\351lectionner un pilote.", "Elige un piloto.", "Seleziona pilota."),
         "\203p\203C\203\215\203b\203g\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
     }},
     {{
         "Select Parts",
-        TOOLKIT_B_EURO("W\344hle Teile!", "S\351lectionnez les \351l\351ments.", "Elige los m\363dulos.", "Seleziona pezzi."),
+        EUROPEAN_TEXT("W\344hle Teile!", "S\351lectionnez les \351l\351ments.", "Elige los m\363dulos.", "Seleziona pezzi."),
         "\203p\201[\203c\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
     }},
     {{
@@ -393,12 +388,12 @@ CustomizeMessage customize_messages[VERSION_SELECT(55, 55, 51)] = {
     }},
     {{
         "Registering a pilot-specific machine. ",
-        TOOLKIT_B_EURO("Anmeldung eines Piloten-Gleiters.", "Enregistrement de la machine d'un pilote.", "Registra la nave de un piloto.", "Immatricolazione Vettura Esclusiva."),
+        EUROPEAN_TEXT("Anmeldung eines Piloten-Gleiters.", "Enregistrement de la machine d'un pilote.", "Registra la nave de un piloto.", "Immatricolazione Vettura Esclusiva."),
         "\203p\203C\203\215\203b\203g\220\352\227p\203}\203V\203\223\202\360\223o\230^\202\265\202\334" "\202\267\201B",
     }},
     {{
         "You can register Garage Data for up to four machines. ",
-        TOOLKIT_B_EURO("Du kannst bis zu vier Gleiter in deinem Fuhrpark anmelden.", "Jusqu'\340 4 machines peuvent \352tre enregistr\351es dans les donn\351es du garage.", "Puedes registrar hasta cuatro naves en el garaje.", "Puoi immatricolare fino a quattro vetture nei dati garage."),
+        EUROPEAN_TEXT("Du kannst bis zu vier Gleiter in deinem Fuhrpark anmelden.", "Jusqu'\340 4 machines peuvent \352tre enregistr\351es dans les donn\351es du garage.", "Puedes registrar hasta cuatro naves en el garaje.", "Puoi immatricolare fino a quattro vetture nei dati garage."),
         "\203K\203\214\201[\203W\203f\201[\203^\202\3114\221\344\202\334\202\305\203}\203V\203\223\202" "\360\223o\230^\202\305\202\253\202\334\202\267\201B",
     }},
     {{
@@ -411,32 +406,32 @@ CustomizeMessage customize_messages[VERSION_SELECT(55, 55, 51)] = {
     }},
     {{
         "You can change part colors. ",
-        TOOLKIT_B_EURO("Die Farbe der Gleiterteile kann ver\344ndert werden.", "Vous pouvez modifier la couleur des \351l\351ments.", "Puedes cambiar el color de los m\363dulos.", "Puoi cambiare i colori dei pezzi."),
+        EUROPEAN_TEXT("Die Farbe der Gleiterteile kann ver\344ndert werden.", "Vous pouvez modifier la couleur des \351l\351ments.", "Puedes cambiar el color de los m\363dulos.", "Puoi cambiare i colori dei pezzi."),
         "\203p\201[\203c\202\314\220F\202\360\225\317\202\246\202\351\202\261\202\306\202\252\202\305\202" "\253\202\334\202\267\201B",
     }},
     {{
         "Garage",
-        TOOLKIT_B_EURO("Fuhrpark", "Garage", "Garaje", "Garage"),
+        EUROPEAN_TEXT("Fuhrpark", "Garage", "Garaje", "Garage"),
         "\203K\203\214\201[\203W",
     }},
     {{
         "Emblem Editor",
-        TOOLKIT_B_EURO("Abzeichen-Editor", "Editeur d'embl\350me", "Editor de escudos", "Editor simbolo"),
+        EUROPEAN_TEXT("Abzeichen-Editor", "Editeur d'embl\350me", "Editor de escudos", "Editor simbolo"),
         "\203G\203\223\203u\203\214\203\200\203G\203f\203B\203^",
     }},
     {{
         "F-ZERO Shop",
-        TOOLKIT_B_EURO("F-ZERO Shop", "Magasin F-ZERO", "Tienda F-ZERO", "Negozio F-ZERO"),
+        EUROPEAN_TEXT("F-ZERO Shop", "Magasin F-ZERO", "Tienda F-ZERO", "Negozio F-ZERO"),
         "F-ZERO\203V\203\207\203b\203v",
     }},
     {{
         VERSION_SELECT("Use c0x83ad or c0x83b5 to select. ", "Use c0x83ad or c0x83b5 to select. ", "Select Custommode"),
-        TOOLKIT_B_EURO("Dr\374cke c0x83ad oder c0x83b5 f\374r die Auswahl.", "Utilisez c0x83ad ou c0x83b5 pour choisir.", "Elige una opci\363n con c0x83ad o c0x83b5.", "Usa c0x83ad o c0x83b5 per scegliere."),
+        EUROPEAN_TEXT("Dr\374cke c0x83ad oder c0x83b5 f\374r die Auswahl.", "Utilisez c0x83ad ou c0x83b5 pour choisir.", "Elige una opci\363n con c0x83ad o c0x83b5.", "Usa c0x83ad o c0x83b5 per scegliere."),
         "c0x83ad\202\251c0x83b5\202\305\215\200\226\332\202\360\221I\202\361\202\305\202\255\202\276\202" "\263\202\242\201B",
     }},
     {{
         "There is no item",
-        TOOLKIT_B_EURO("Es gibt kein Item.", "Aucun objet.", "No hay ning\372n objeto.", "Non c'\350 alcun oggetto."),
+        EUROPEAN_TEXT("Es gibt kein Item.", "Aucun objet.", "No hay ning\372n objeto.", "Non c'\350 alcun oggetto."),
         "\203A\203C\203e\203\200\202\3151\202\302\202\340\202\240\202\350\202\334\202\271\202\361\n",
     }},
     {{
@@ -450,17 +445,17 @@ CustomizeMessage customize_messages[VERSION_SELECT(55, 55, 51)] = {
 #if VERSION != VERSION_JPN
     {{
         "Accessing the Memory Card",
-        TOOLKIT_B_EURO("Zugriff auf die Memory Card (Speicherkarte)", "Acc\350s \340 la Memory Card (carte m\351moire)", "Accediendo a la Memory Card (tarjeta de memoria)", "Accesso alla Memory Card (Scheda Memoria)"),
+        EUROPEAN_TEXT("Zugriff auf die Memory Card (Speicherkarte)", "Acc\350s \340 la Memory Card (carte m\351moire)", "Accediendo a la Memory Card (tarjeta de memoria)", "Accesso alla Memory Card (Scheda Memoria)"),
         "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206\202\305\202\267" "\201B   ",
     }},
     {{
         "in Slot A.",
-        TOOLKIT_B_EURO("in Steckplatz A.", "dans le Slot A.", "de la Ranura A.", "nello Slot A"),
+        EUROPEAN_TEXT("in Steckplatz A.", "dans le Slot A.", "de la Ranura A.", "nello Slot A"),
         "",
     }},
     {{
         "in Slot B.",
-        TOOLKIT_B_EURO("in Steckplatz B.", "dans le Slot B.", "de la Ranura B.", "nello Slot B"),
+        EUROPEAN_TEXT("in Steckplatz B.", "dans le Slot B.", "de la Ranura B.", "nello Slot B"),
         "",
     }}
 #endif
