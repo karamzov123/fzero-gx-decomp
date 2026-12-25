@@ -7814,9 +7814,9 @@ void yajirushi_disp(void *context) {
                         mathutil_mtxA_from_mtxB();
                         mathutil_mtxA_tf_point(&vec, &vec);
                         mathutil_vec_to_pitch_yaw(&vec, &xa, &ya);
-                        mathutil_mtxA_from_translate_xyz((0.0f), (game_frame_count % 15) / 14.0f, 0.0f);
+                        mathutil_mtxA_from_translate_xyz(0.0f, (game_frame_count % 15) / 14.0f, 0.0f);
                         mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
-                        mathutil_mtxA_from_translate_xyz((0.0f), -0.100000001f, -2.0f);
+                        mathutil_mtxA_from_translate_xyz(0.0f, -0.1f, -2.0f);
                         mathutil_mtxA_rotate_y(ya);
                         mathutil_mtxA_rotate_x(xa);
                         mathutil_mtxA_rigid_inv_tf_origin(&vec);

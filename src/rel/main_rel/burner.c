@@ -363,9 +363,9 @@ void burner_flame_update(BurnerObj *obj) {
         car_get_model_mtx(id, av_system_mathutil_data->mtxA);
         mathutil_mtxA_tf_point(&obj->pos, &entry.pos);
         entry.per_type_vec_a = obj->pos;
-        entry.color.x = 0.003921568859368563f * obj->color.x;
-        entry.color.y = 0.003921568859368563f * obj->color.y;
-        entry.color.z = 0.003921568859368563f * obj->color.z;
+        entry.color.x = 0.003921569f * obj->color.x;
+        entry.color.y = 0.003921569f * obj->color.y;
+        entry.color.z = 0.003921569f * obj->color.z;
         effect_spawn(&entry);
         break;
     case 2:

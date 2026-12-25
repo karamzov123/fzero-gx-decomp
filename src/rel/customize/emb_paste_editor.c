@@ -708,15 +708,15 @@ static void emb_paste_draw_confirm(PasteState *state3_2) {
         packet2.y = 240.0f;
         packet2.z = 5.0f;
         packet2.flags = 10;
-        sprite_draw_nine_slice_tiled(&packet2,7,7,(31.200000762939453f*clamp_fade(fade)),(6.099999904632568f*clamp_fade(fade)));
+        sprite_draw_nine_slice_tiled(&packet2,7,7,(31.2f*clamp_fade(fade)),(6.1f*clamp_fade(fade)));
         if (state3_2->confirm_timer == 10) {
-            font_set_scale(0.800000011920929f,0.800000011920929f);
+            font_set_scale(0.8f,0.8f);
             font_set_align(9);
             font_set_pos(320.0f,228.0f);
             font_printf("%s\n",emb_paste_get_state_text(main_language,0x20000000));
             font_set_pos(320.0f,252.0f);
             font_set_align(9);
-            font_set_z(0.10000000149011612f);
+            font_set_z(0.1f);
             choice = (&emb_paste_state)->answer_yes;
             no_color = choice ? "/bcffffff/" : "/bcfff200/";
             yes_color = choice ? "/bcfff200/" : "/bcffffff/";

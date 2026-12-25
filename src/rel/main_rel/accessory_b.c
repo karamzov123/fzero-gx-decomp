@@ -556,8 +556,8 @@ void check_draw_marker_tag(void *mtx, struct Vec3 *normal, u8 *text, void *model
         mathutil_mtxA_from_mtx(mtx);
     }
     mathutil_mtxA_set_3x3_identity();
-    if (PPC_FABSF(normal->x) > 0.00009999999747378752 ||
-        PPC_FABSF(normal->y) > 0.00009999999747378752) {
+    if (PPC_FABSF(normal->x) > 9.999999747378752e-5 ||
+        PPC_FABSF(normal->y) > 9.999999747378752e-5) {
         normal->z = 0.0f;
         mathutil_vec_normalize_len(normal);
         mathutil_mtxA_rotate_z_s_c(-normal->x, normal->y);

@@ -653,7 +653,7 @@ void effect_car_colip_update(EffectObject *effect) {
         s32 stop = 0;
         if (effect->per_type_int != 0) {
             effect->per_type_int--;
-            if (power <= 1.1920929e-07f) {
+            if (power <= 1.1920929e-7f) {
                 stop = 1;
             }
         } else if (power < 0.1f || speed < 1.0f) {
@@ -2200,14 +2200,14 @@ void effect_car_update_wreck(EffectObject *car, void *ground_normal) {
     body = car->user_data;
     record = car_get_data(car->car_index);
     if (car->rot_vel.y == 0xA) {
-        effect_car_spawn_bomb_fire( car, ground_normal, (0x37U), 2.7f);
-        effect_car_spawn_break_smoke( car, ground_normal, (0U), 10.0f, 50.0f);
+        effect_car_spawn_bomb_fire( car, ground_normal, 0x37U, 2.7f);
+        effect_car_spawn_break_smoke( car, ground_normal, 0U, 10.0f, 50.0f);
     }
     if (car->rot_vel.y == 5) {
-        effect_car_spawn_bomb_fire( car, ground_normal, (0x37U), 2.7f);
-        effect_car_spawn_break_smoke( car, ground_normal, (0U), 10.0f, 50.0f);
+        effect_car_spawn_bomb_fire( car, ground_normal, 0x37U, 2.7f);
+        effect_car_spawn_break_smoke( car, ground_normal, 0U, 10.0f, 50.0f);
         effect_car_spawn_bomb_missiles(car, ground_normal);
-        effect_car_spawn_break_ptcl(car, ground_normal, (0x14U), (1U));
+        effect_car_spawn_break_ptcl(car, ground_normal, 0x14U, 1U);
     }
     if (!(record->flags & 0x01000000) && !(body->flags2 & 0x10)) {
         if (!(body->flags & 2)) {
@@ -2230,7 +2230,7 @@ void effect_car_update_wreck(EffectObject *car, void *ground_normal) {
                 if (body->wreck_timer < 0x32U) {
                     rnd = effect_rand15();
                     if ((rnd % 10) == 0) {
-                        effect_car_spawn_break_ptcl(car, &sp, (1U), (0U));
+                        effect_car_spawn_break_ptcl(car, &sp, 1U, 0U);
                     }
                 }
             }
@@ -2238,43 +2238,43 @@ void effect_car_update_wreck(EffectObject *car, void *ground_normal) {
         if (body->flags2 & 0x80) {
             rnd = effect_rand15();
             if ((rnd % 5) == 0) {
-                effect_car_spawn_break_smoke( car, ground_normal, (1U), 0.1f, 30.0f);
+                effect_car_spawn_break_smoke( car, ground_normal, 1U, 0.1f, 30.0f);
             }
             rnd = effect_rand15();
             if ((rnd % 80) == 0) {
                 effect_car_spawn_thunder02( car, ground_normal, 100.0f);
                 effect_car_spawn_thunder02( car, ground_normal, 100.0f);
-                effect_car_spawn_break_smoke( car, ground_normal, (1U), 0.1f, 30.0f);
+                effect_car_spawn_break_smoke( car, ground_normal, 1U, 0.1f, 30.0f);
                 effect_car_spawn_spark_burst( car, ground_normal, 0.3f, 0.8f);
                 if (body->camera_slot >= 0) {
-                    sound_play_se_at_pos((0xA9092A00U), &car->pos);
+                    sound_play_se_at_pos(0xA9092A00U, &car->pos);
                 }
             }
         } else if (body->camera_slot != -1) {
             rnd = effect_rand15();
             if ((rnd % 5) == 0) {
                 if (body->camera_slot >= 0) {
-                    sound_play_se_at_pos((0xA9092A00U), &car->pos);
+                    sound_play_se_at_pos(0xA9092A00U, &car->pos);
                 }
                 effect_car_spawn_thunder02( car, ground_normal, 100.0f);
             }
             rnd = effect_rand15();
             if ((rnd % 5) == 0) {
-                effect_car_spawn_break_smoke( car, ground_normal, (1U), 0.1f, 30.0f);
+                effect_car_spawn_break_smoke( car, ground_normal, 1U, 0.1f, 30.0f);
             }
             rnd = effect_rand15();
             if ((rnd % 5) == 0) {
-                effect_car_spawn_orange_hitmark2( car, ground_normal, (0x16U), 3.5f);
+                effect_car_spawn_orange_hitmark2( car, ground_normal, 0x16U, 3.5f);
             }
         } else {
             rnd = effect_rand15();
             if ((rnd % 10) == 0) {
                 effect_car_spawn_thunder02( car, ground_normal, 100.0f);
-                effect_car_spawn_break_smoke( car, ground_normal, (1U), 0.1f, 30.0f);
+                effect_car_spawn_break_smoke( car, ground_normal, 1U, 0.1f, 30.0f);
             }
             rnd = effect_rand15();
             if ((rnd % 5) == 0) {
-                effect_car_spawn_break_smoke( car, ground_normal, (1U), 0.1f, 30.0f);
+                effect_car_spawn_break_smoke( car, ground_normal, 1U, 0.1f, 30.0f);
             }
             rnd = effect_rand15();
             if ((rnd % 20) == 0) {

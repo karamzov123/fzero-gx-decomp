@@ -1417,10 +1417,10 @@ void hud_draw_speed(int car_index) {
     speed = car_get_speed(car_index);
     if (((hud_flags[camera_get_current_view()]) >> 0x1BU) & 1) {
         font_reset();
-        font_set_type((0xF));
+        font_set_type(0xF);
         font_set_pos(484.0f, 424.0f);
         font_set_spacing(2.0f, 0.0f);
-        font_set_viewport_relative((1U));
+        font_set_viewport_relative(1U);
         font_printf("%4d", speed);
         packet = sprite_default_packet;
         packet.image = 0x9401;
@@ -1439,7 +1439,7 @@ void hud_draw_speed_split(s32 car_index, s32 x, s32 y) {
     speed = car_get_speed(car_index);
     if (((hud_flags[camera_get_current_view()]) >> 0x1BU) & 1) {
         font_reset();
-        font_set_type((0xF));
+        font_set_type(0xF);
         font_set_pos(x, y);
         font_set_scale(0.6666667f, 0.6875f);
         font_set_spacing(1.0f, 0.0f);
@@ -2932,7 +2932,7 @@ void hud_draw_course_view_lap_count(u32 unused, s16 lap_count, f32 alpha) {
     font_set_type(0x28);
     font_set_pos((590 - (s16)text_offset_x), (((355) + offset_y)));
     font_set_align(9);
-    font_set_z((4.0f));
+    font_set_z(4.0f);
     font_set_alpha(alpha);
     font_printf("%d", lap_count);
 }

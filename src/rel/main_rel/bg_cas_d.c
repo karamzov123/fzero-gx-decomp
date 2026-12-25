@@ -213,7 +213,7 @@ void bg_met_update_comets(BgMetWork *group) {
     em = group->comets;
     wait_usec = main_get_frame_wait_usec();
     if (wait_usec < 0xDACU) {
-        target_density = 0.100000001f;
+        target_density = 0.1f;
     } else if (wait_usec < 0x1388U) {
         target_density = 0.5f;
     } else {
@@ -237,7 +237,7 @@ void bg_met_update_comets(BgMetWork *group) {
     }
     density = group->comet_density;
     i = 0;
-    delta = (0.100000001f) * (target_density - density);
+    delta = (0.1f) * (target_density - density);
     max_count = (100.0f);
     group->comet_density = density + delta;
     active_count = (max_count * group->comet_density);
@@ -276,7 +276,7 @@ void bg_met_update_comets(BgMetWork *group) {
                     em->alpha *= (f32)em->life / 60.0f;
                 } else {
                     if (em->life < 0x3C) {
-                        em->size *= 1.01999998f;
+                        em->size *= 1.02f;
                     }
                     if (em->life < 0x1E) {
                         em->alpha *= (f32)em->life / 30.0f;

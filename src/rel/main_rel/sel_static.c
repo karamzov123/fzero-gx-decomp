@@ -996,7 +996,7 @@ void sels_load_player_robs(Rob *robs, Rob (*partners)[2], u32 mask, TaskManager 
                 sels_rob_arc_alloc(chara_id, player_lod_mask, rob);
                 rob_load(rob, chara_id, player_lod_mask, mask2);
             } else {
-                rob_load_without_arc((rob), chara_id, player_lod_mask, mask2);
+                rob_load_without_arc(rob, chara_id, player_lod_mask, mask2);
             }
             event_set_manager(manager);
             *event = event_set(robExec, RobExec, rob, level);

@@ -166,8 +166,8 @@ void pad_poll_raw(PADStatus *pads) {
                 pads[i].triggerLeft = src[i].left_paddle;
                 pads[i].triggerRight = src[i].right_paddle;
                 if (src[i].flags & 8) {
-                    pads[i].analogA = 0.392156869f * src[i].accel;
-                    pads[i].analogB = 0.392156869f * src[i].brake;
+                    pads[i].analogA = 0.39215687f * src[i].accel;
+                    pads[i].analogB = 0.39215687f * src[i].brake;
                 } else {
                     pads[i].analogA = 0;
                     pads[i].analogB = 0;
@@ -246,7 +246,7 @@ void pad_clamp_stick_gate(s8 *outX, s8 *outY, StickPoint *gate, StickRange *dz) 
         s32 q;
         s32 c;
         s32 sign;
-        if (PPC_FABS(det) < 1.1920928955078125e-07) {
+        if (PPC_FABS(det) < 1.1920928955078125e-7) {
             continue;
         }
         inv = 1.0f / det;
@@ -614,7 +614,7 @@ static inline void stick_to_gate(s8 *outX, s8 *outY, StickPoint *gate, StickRang
         s32 q;
         s32 c;
         s32 sign;
-        if (PPC_FABS(det) < 1.1920928955078125e-07) {
+        if (PPC_FABS(det) < 1.1920928955078125e-7) {
             continue;
         }
         inv = 1.0f / det;

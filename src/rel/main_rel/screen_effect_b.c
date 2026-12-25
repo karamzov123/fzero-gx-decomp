@@ -368,7 +368,7 @@ void StageDisp(void *context) {
                     group_model = stage_select_lod_model_unit_scale(*lod_table);
                     if (group_model) {
                         if (group->uv_scroll[0] || group->uv_scroll[1] || group->uv_scroll[2] || group->uv_scroll[3]) {
-                            scale_factor = 0.0166666675f;
+                            scale_factor = 0.016666668f;
                             {
                                 s32 layer;
                                 layer = 0;
@@ -704,7 +704,7 @@ intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarses
     depth = -center.z;
     origin_depth = -av_system_mathutil_data->mtxA[2][3];
     if ((lod_table->flags & 2) != 0) {
-        if (origin_depth < 1.1920929e-07f) {
+        if (origin_depth < 1.1920929e-7f) {
             index = 0;
         } else {
             for (index = 0; index < lod_table->count; index++, node++) {
@@ -714,7 +714,7 @@ intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarses
             }
         }
     } else {
-        if (depth < 1.1920929e-07f) {
+        if (depth < 1.1920929e-7f) {
             index = 0;
         } else {
             diameter = 2.0f * data->radius;
@@ -790,7 +790,7 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
     depth = -pos.z;
     dist = -av_system_mathutil_data->mtxA[2][3];
     if (tbl->flags & 2) {
-        if (dist < 1.1920929e-07f) {
+        if (dist < 1.1920929e-7f) {
             i = 0;
         } else {
             for (i = 0; i < tbl->count; i++, e++) {
@@ -816,7 +816,7 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
             }
         }
     } else {
-        if (depth < 1.1920929e-07f) {
+        if (depth < 1.1920929e-7f) {
             i = 0;
         } else {
             f32 factorB = 2.0f * obj->radius;
@@ -929,7 +929,7 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
         dist -= obj->radius;
     }
     if (tbl->flags & 2) {
-        if (dist < 1.1920929e-07f) {
+        if (dist < 1.1920929e-7f) {
             i = 0;
         } else {
             for (i = 0; i < tbl->count; i++, e++) {
@@ -955,7 +955,7 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
             }
         }
     } else {
-        if (depth < 1.1920929e-07f) {
+        if (depth < 1.1920929e-7f) {
             i = 0;
         } else {
             f32 factorB = 2.0f * obj->radius;
@@ -1056,15 +1056,15 @@ void stage_update_object_anims(void) {
             t /= 60.0f;
             if (anim[0].keys != 0) {
                 dst->previous_rot_x = dst->rot_x;
-                dst->rot_x = 182.044449f * bg_curve_eval(t, anim[0].count, anim[0].keys);
+                dst->rot_x = 182.04445f * bg_curve_eval(t, anim[0].count, anim[0].keys);
             }
             if (anim[1].keys != 0) {
                 dst->previous_rot_y = dst->rot_y;
-                dst->rot_y = 182.044449f * bg_curve_eval(t, anim[1].count, anim[1].keys);
+                dst->rot_y = 182.04445f * bg_curve_eval(t, anim[1].count, anim[1].keys);
             }
             if (anim[2].keys != 0) {
                 dst->previous_rot_z = dst->rot_z;
-                dst->rot_z = 182.044449f * bg_curve_eval(t, anim[2].count, anim[2].keys);
+                dst->rot_z = 182.04445f * bg_curve_eval(t, anim[2].count, anim[2].keys);
             }
             if (anim[3].keys != 0) {
                 dst->previous_offset.x = dst->pos.x - src->origin.x;
@@ -1375,7 +1375,7 @@ static inline void stage_draw_select_models(void) {
         model = stage_model_archive->entries[i].model;
         if (mode_current == MD_CUSTOMIZE) {
             if (strstr(stage_model_archive->entries[i].name, str_grid) == 0) {
-                objput_set_mul_color(0.9960784316062927f, 0.800000011920929f, 0.9411764740943909f, 0.8999999761581421f);
+                objput_set_mul_color(0.99607843f, 0.8f, 0.9411765f, 0.9f);
                 objput_draw_model_immediate(model);
                 objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
             }
@@ -1452,7 +1452,7 @@ void stage_draw_select(s32 lit, s32 spin, u32 x, u32 y, u32 w, u32 h, f32 scale)
     set_perspective(55.0f, 1.2f, 0.1f, 90000.0f);
     GXSetViewport(x, y, w, h, 0.0f, 1.0f);
     gx_cache_set_scissor(x, y, w, h);
-    half_fov = 5006.22216796875f;
+    half_fov = 5006.222f;
     dist = (scale * radius) / mathutil_tan(half_fov);
     psvec_sub(&eye, &at, &game_scene_work->scratchVec);
     mathutil_vec_normalize_len(&game_scene_work->scratchVec);

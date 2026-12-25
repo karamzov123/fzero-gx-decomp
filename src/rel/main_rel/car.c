@@ -789,7 +789,7 @@ static char car_str_fmt_pxl_percent[16] = "pxl (%2.2f)\n";
    created after 7EB8C's 0.0f / 1.19e-7 and before 1.0f. Body inferred from the car_calc_emblem_depth_scale family below (no retail copy). */
 static f32 depth_fade_far(f32 z, f64 absZ) {
     f32 result = 0.0f;
-    if (absZ < 1.1920928955078125e-07)
+    if (absZ < 1.1920928955078125e-7)
         return result;
     if (z < 0.1)
         result = z;
@@ -848,7 +848,7 @@ void car_draw_body_emblem(Car *car, f32 alpha) {
 
     emblem_scale = 0.0f;
 
-    if (PPC_FABSF(mathutilData->mtxA[2][3]) < 0.00000011920928955078125) {
+    if (PPC_FABSF(mathutilData->mtxA[2][3]) < 1.1920928955078125e-7) {
         emblem_scale = 0.0f;
     } else if (mathutilData->mtxA[2][3] < 0.15000000074505807) {
         emblem_scale = 1.0f + 0.05f / mathutilData->mtxA[2][3];
@@ -866,7 +866,7 @@ void car_draw_body_emblem(Car *car, f32 alpha) {
 /* 0 when |z| is below epsilon or z is not below the limit, else 1 + k / z. */
 static inline f32 car_calc_emblem_depth_scale(f32 z, f64 absZ, f64 limit, f32 k) {
     f32 result = 0.0f;
-    if (absZ < 1.1920928955078125e-07) {
+    if (absZ < 1.1920928955078125e-7) {
         result = 0.0f;
     } else if (z < limit) {
         result = 1.0f + k / z;
@@ -910,7 +910,7 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
             }
             mathutil_mtxA_translate(model);
         }
-        car_scale_mtxA(car_calc_emblem_part_depth_scale(mathutilData->mtxA[2][3], 0.15000000074505807, 0.05000000074505806f));
+        car_scale_mtxA(car_calc_emblem_part_depth_scale(mathutilData->mtxA[2][3], 0.15000000074505807, 0.05f));
         gxutil_load_pos_nrm_mtxA();
         gxutil_load_pos_nrm_mtxA();
         objput_draw_model_immediate(models[(s16)part][car->lod].model->entries[0].model);
@@ -923,7 +923,7 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
             if (car->body != NULL) {
                 lim = 30.0f;
                 lim = clampf(-lim * car->body->angular_momentum.y / 256.0f, -lim, lim);
-                mathutil_mtxA_rotate_y(182.04444885253906f * lim);
+                mathutil_mtxA_rotate_y(182.04445f * lim);
             }
         } else if (flags & 0x40000000) {
             Vec3 pos;
@@ -931,7 +931,7 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
             mem_util_copy(&pos, &car->fmi.joints[0].pos, sizeof(Vec3));
             mathutil_mtxA_translate(&pos);
         }
-        car_scale_mtxA(car_calc_emblem_part_depth_scale(mathutilData->mtxA[2][3], 0.15000000074505807, 0.05000000074505806f));
+        car_scale_mtxA(car_calc_emblem_part_depth_scale(mathutilData->mtxA[2][3], 0.15000000074505807, 0.05f));
         gxutil_load_pos_nrm_mtxA();
         gxutil_load_pos_nrm_mtxA();
         objput_draw_model_immediate(models[0][car->lod].model->entries[0].model);
@@ -953,16 +953,16 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
                 rate = 60.0f;
                 if ((s16)part == 1) {
                     angle = t * rate;
-                    mathutil_mtxA_rotate_y(182.04444885253906f * (s16)(360.0f - angle));
+                    mathutil_mtxA_rotate_y(182.04445f * (s16)(360.0f - angle));
                 } else {
-                    mathutil_mtxA_rotate_y(182.04444885253906f * (s16)(t * rate));
+                    mathutil_mtxA_rotate_y(182.04445f * (s16)(t * rate));
                 }
             }
         }
         if (car->lod == CARLOD_HI) {
             z = mathutilData->mtxA[2][3];
             model = models[0][car->lod].model->entries[(s16)part].model;
-            car_scale_mtxA(car_calc_emblem_part_depth_scale(z, 0.12999999932944775, 0.029999999329447746f));
+            car_scale_mtxA(car_calc_emblem_part_depth_scale(z, 0.12999999932944775, 0.03f));
             gxutil_load_pos_nrm_mtxA();
         } else {
             model = car->lods[car->lod].info->entries[(s16)part].model;
@@ -1772,7 +1772,7 @@ s32 car_load_from_archive(s32 id, s32 mode, s32 use_common_name, Car *car)
     result = archive_load(path);
     if (car_common_textures == 0) {
         archive_change_dir(car_str_vehicle_dir);
-        car_common_textures = archive_load_tpl((car_str_common_tex_file));
+        car_common_textures = archive_load_tpl(car_str_common_tex_file);
         archive_change_dir(car_str_parent_dir);
     }
     archive_set_enabled(1);
@@ -1832,7 +1832,7 @@ void car_load_stock_emblem_models(CarEmblemModel *models, s16 idx, s16 mask)
             emblem->model = archive_load_gma(buf, emblem->textures);
         }
     }
-    archive_change_dir((car_str_parent_dir));
+    archive_change_dir(car_str_parent_dir);
 }
 /* fzgx:end car_load_stock_emblem_models */
 
@@ -2780,7 +2780,7 @@ s8 car_calc_lod(Car *car, f32 scale)
         return 5;
     }
     mathutil_mtxA_tf_point(&object->center, &vector);
-    if (vector.z > -1.1920928955078125e-7f) {
+    if (vector.z > -1.1920929e-7f) {
         return level;
     }
     depth = -vector.z * get_perspective_tan();
@@ -2854,7 +2854,7 @@ f32 car_calc_screen_size(Car *obj, s16 index, u8 is_custom, f32 value) {
     mathutil_mtxA_from_mtxB_mult_right(obj->body->mtx);
     mathutil_mtxA_tf_point(&model->center, &result);
 
-    if (result.z > (-1.1920929e-07f)) {
+    if (result.z > (-1.1920929e-7f)) {
         return (1000.0f);
     }
 
@@ -6655,7 +6655,7 @@ void car_update_ranking(RaceState *race) {
                 f32 width;
                 f32 edge;
 
-                scale = 2.1415927410125732f * ratio;
+                scale = 2.1415927f * ratio;
                 q->road_width = (1.0f + scale) * (q->road.road_flat_width - q->road.capsule_flat_width);
                 {
                     f32 y = -0.5f * q->road.capsule_diameter;
@@ -7444,8 +7444,8 @@ void render_view_init(RenderView *view, u16 width, u16 height) {
     view->z_function = 7;
     view->z_update = 0;
     view->fov_y = 55.0f;
-    view->aspect = (0.9333333373069763f * width) / height;
-    view->near_plane = 0.10000000149011612f;
+    view->aspect = (0.93333334f * width) / height;
+    view->near_plane = 0.1f;
     view->far_plane = 90000.0f;
     view->draw_ordered = 1;
     mem_util_set(&view->fill_color, 0, 4);
@@ -7918,7 +7918,7 @@ void car_draw_story_model(void *mtx) {
 
     if (car_story_models.texture != NULL) {
         mathutil_mtxA_from_mtxB_mult_right(mtx);
-        s = 0.5215686559677124f;
+        s = 0.52156866f;
         psvec_scale(&v.x, s, &v.x);
         mathutil_mtxA_translate(&v);
         mathutil_mtxA_push();
@@ -7928,7 +7928,7 @@ void car_draw_story_model(void *mtx) {
                 mathutil_mtxA_peek();
                 if (i) {
                     u32 *q = &game_frame_count;
-                    mathutil_mtxA_rotate_y((182.04444885253906f * (*q % 360)));
+                    mathutil_mtxA_rotate_y((182.04445f * (*q % 360)));
                 }
                 gxutil_load_pos_nrm_mtxA();
                 objput_draw_model(car_story_models.list->entries[i].model);

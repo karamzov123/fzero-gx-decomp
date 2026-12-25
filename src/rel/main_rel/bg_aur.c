@@ -171,7 +171,7 @@ void bg_aur_spawn_sparks(BgAurVec *pos, BgAurVec *vel) {
         return;
     }
     mathutil_mtxA_tf_point(pos, &view);
-    if (view.z > -1.1920929e-07f) {
+    if (view.z > -1.1920929e-7f) {
         return;
     }
     size = 2400.0f / (-view.z * get_perspective_tan());
@@ -250,9 +250,9 @@ void bg_aur_update_spot_lights(BgAurWork *work, u32 view_count_mask) {
             light->color.y = 0.0f;
             light->color.z = 0.0f;
         } else {
-            light->color.x = PPC_FABS(mathutil_sin(182.044449f * game_frame_count));
-            light->color.y = PPC_FABS(mathutil_sin(182.044449f * game_frame_count * 0.5));
-            light->color.z = PPC_FABS(mathutil_sin(182.044449f * game_frame_count * 2.0));
+            light->color.x = PPC_FABS(mathutil_sin(182.04445f * game_frame_count));
+            light->color.y = PPC_FABS(mathutil_sin(182.04445f * game_frame_count * 0.5));
+            light->color.z = PPC_FABS(mathutil_sin(182.04445f * game_frame_count * 2.0));
         }
         spot_light_update_rot(light, view_count_mask);
     }

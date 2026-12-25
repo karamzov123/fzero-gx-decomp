@@ -222,8 +222,8 @@ static u32 s_pal_bss_88; /* Unknown retail object: only PAL has it and nothing r
 #endif
 static u32 s_bss_80;
 
-f32 main_float_min = 1.17549435e-38f;
-f32 main_float_max = 3.40282347e+38f;
+f32 main_float_min = 1.1754944e-38f;
+f32 main_float_max = 3.4028235e38f;
 
 struct ArenaData main_reserved_arena_buffers = {
     main_load_stream_buffer,

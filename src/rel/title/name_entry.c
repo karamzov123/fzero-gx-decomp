@@ -820,7 +820,7 @@ void title_name_entry_disp_main_task(void *context) {
         packet.image = 0x8F0A;
         packet.x = 0.0f;
         packet.y = 68.0f;
-        packet.z = 10.1999998f;
+        packet.z = 10.2f;
         SprToBuf(&packet);
         packet.x = 320.0f;
         packet.flags |= 0x80000;
@@ -829,7 +829,7 @@ void title_name_entry_disp_main_task(void *context) {
         packet.image = 0x8F08;
         packet.x = 140.0f;
         packet.y = 98.0f;
-        packet.z = 0.189999998f;
+        packet.z = 0.19f;
         SprToBuf(&packet);
         packet.x = 320.0f;
         packet.flags |= 0x80000;
@@ -838,14 +838,14 @@ void title_name_entry_disp_main_task(void *context) {
         packet.image = 0x8F05;
         packet.x = 320.0f;
         packet.y = 178.0f;
-        packet.z = 0.180000007f;
+        packet.z = 0.18f;
         packet.flags = 0xA;
         SprToBuf(&packet);
         packet = sprite_default_packet;
         packet.image = 0x8F06;
         packet.x = 320.0f;
         packet.y = 178.0f;
-        packet.z = 0.170000002f;
+        packet.z = 0.17f;
         packet.flags = 0xA;
         SprToBuf(&packet);
         packet = sprite_default_packet;
@@ -853,7 +853,7 @@ void title_name_entry_disp_main_task(void *context) {
         slot_index = 0;
         slot_x = 0x62;
         packet.y = 352.0f;
-        packet.z = 0.159999996f;
+        packet.z = 0.16f;
         do {
             packet.x = slot_x;
             SprToBuf(&packet);
@@ -864,7 +864,7 @@ void title_name_entry_disp_main_task(void *context) {
         packet.image = 0x8F07;
         packet.x = 320.0f;
         packet.y = 178.0f;
-        packet.z = 0.150000006f;
+        packet.z = 0.15f;
         packet.flags = 0xA;
         packet.rotation_z = ((title_name_entry_work->dial_angle << 8) & 0xFF00);
         if ((1.0) != pulse_scale) {
@@ -874,7 +874,7 @@ void title_name_entry_disp_main_task(void *context) {
         SprToBuf(&packet);
         packet = sprite_default_packet;
         packet.x = 320.0f;
-        packet.z = 0.140000001f;
+        packet.z = 0.14f;
         packet.flags = 0xA;
         packet.image = 0x8F0D;
         packet.y = 110.0f;
@@ -894,7 +894,7 @@ void title_name_entry_disp_main_task(void *context) {
         SprToBuf(&packet);
         packet = sprite_default_packet;
         packet.y = 180.0f;
-        packet.z = 0.140000001f;
+        packet.z = 0.14f;
         packet.x = 250.0f;
         packet.flags = 0xA;
         packet.image = 0x8F04;
@@ -916,7 +916,7 @@ void title_name_entry_disp_main_task(void *context) {
             packet = sprite_default_packet;
             packet.y = 378.0f;
             packet.image = 0x8F09;
-            packet.z = 0.129999995f;
+            packet.z = 0.13f;
             cursor_scale = 1.1 + 0.25 * mathutil_sin((game_frame_count << 8) & 0xFF00);
             packet.flags = 0xA;
             packet.scale_y = cursor_scale;
@@ -935,7 +935,7 @@ void title_name_entry_disp_main_task(void *context) {
             packet.image = 0x8F00;
             packet.x = (title_name_entry_work->cursor_x);
             packet.y = 346.0f;
-            packet.z = 0.119999997f;
+            packet.z = 0.12f;
             SprToBuf(&packet);
             packet.image = 0x8F01;
             packet.y = 397.0f;
@@ -958,7 +958,7 @@ void title_name_entry_disp_main_task(void *context) {
         font_reset();
         font_set_type(0x2A);
         font_set_align(9);
-        font_set_pos((321.0f), 178.0f);
+        font_set_pos(321.0f, 178.0f);
         {
             f64 t = 2.1666666666666665 * pulse_scale;
             font_set_scale(t, t);
@@ -971,20 +971,20 @@ void title_name_entry_disp_main_task(void *context) {
         packet.image = 0x8F03;
         packet.x = 118.0f;
         packet.y = 118.0f;
-        packet.z = 0.189999998f;
+        packet.z = 0.19f;
         SprToBuf(&packet);
         font_reset();
         font_set_type(0x2A);
-        font_set_pos((140.0f), 118.0f);
+        font_set_pos(140.0f, 118.0f);
         {
             GXColor color = {0x00, 0xFF, 0xFF, 0x00};
             font_set_color(color);
         }
         if (main_language == LANGUAGE_JAPANESE) {
-            font_set_scale((0.625f), 0.625f);
+            font_set_scale(0.625f, 0.625f);
         } else {
-            font_set_scale((0.5f), 0.5f);
-            font_set_space_scale((0.300000012f));
+            font_set_scale(0.5f, 0.5f);
+            font_set_space_scale(0.3f);
             font_enable_flags(0x80000000U);
         }
         font_print(alphabet->label);

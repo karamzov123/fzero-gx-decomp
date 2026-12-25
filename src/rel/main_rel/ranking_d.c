@@ -205,7 +205,7 @@ void password_set_data(s32 time_ms, u8 car, u8 body, u8 cockpit, u8 booster, u8 
     password_data.time_ms = time_ms & 0x3FFFF;
     password_data.car = car;
     password_data.course_id = course_id;
-    password_data.balance = (0.0999000967f * balance);
+    password_data.balance = (0.0999001f * balance);
 
     if (car >= 0x29U) {
         if (body < parts_get_count_of_kind(0)) {

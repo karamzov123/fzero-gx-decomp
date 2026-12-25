@@ -317,7 +317,7 @@ void cloth_build_mesh(void *model) {
         for (i = 0; i < *count; i++, vertex++) {
             found = -1;
             for (j = 0, node = cloth_nodes; j < cloth_node_count; j++, node++) {
-                if (mathutil_vec_distance_sq(&node->pos, &vertex->pos) < 1e-07) {
+                if (mathutil_vec_distance_sq(&node->pos, &vertex->pos) < 1e-7) {
                     found = j;
                     break;
                 }
@@ -512,7 +512,7 @@ void cloth_update_dangle_mode(void) {
             if (n->pos.y < 0.01f) {
                 n->pos.y = 0.01f;
             }
-            n->step.y -= 0.0027222223579883575f;
+            n->step.y -= 0.0027222224f;
         }
     }
     for (i = 0, e = cloth_links; i < cloth_link_count; i++, e++) {
@@ -644,7 +644,7 @@ void cloth_update_spin_mode(void) {
             if (n->pos.y < 0.01f) {
                 n->pos.y = 0.01f;
             }
-            n->step.y -= 0.0027222223579883575f;
+            n->step.y -= 0.0027222224f;
         }
     }
     for (i = 0, n = cloth_nodes; i < cloth_node_count; i++, n++) {

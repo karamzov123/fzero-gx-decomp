@@ -2054,7 +2054,7 @@ void effect_init_car_belt(EffectObject *self) {
         u32 value = effect_rand_seed * 0x41C64E6D + 0x3039;
         effect_rand_seed = value;
         value = (value >> 16) & 0x7FFF;
-        self->timer = 60.0f * ((0.100000001f) + value / 32767.0f);
+        self->timer = 60.0f * ((0.1f) + value / 32767.0f);
     }
     self->pos = self->per_type_vec_a;
     car_get_body_mtx(self->car_index, self->mtx[0]);
@@ -2142,7 +2142,7 @@ void effect_draw_car_belt(EffectObject *effect) {
         mode = 3;
     memset(&d, 0, 64);
     scale = effect->scale;
-    d.half_size = 0.7071067690849304f * scale;
+    d.half_size = 0.70710677f * scale;
     d.color.r = 255.0f * effect->color.x;
     d.color.g = 255.0f * effect->color.y;
     d.color.b = 255.0f * effect->color.z;
@@ -2271,7 +2271,7 @@ void effect_draw_car_smoke(EffectObject *self)
     scale = s->scale;
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_tf_point(&s->pos, &v);
-    if (v.z > -0.00000011920929f) { return; }
+    if (v.z > -1.1920929e-7f) { return; }
     d = 240.0f * ((2.0f * obj->radius) * scale) / (-v.z * get_perspective_tan());
     fade = 1.0f;
     if (d < 100.0f) { return; }
@@ -2965,7 +2965,7 @@ void effect_draw_car_thunder02_node(OrdTblNode *node) {
             mathutil_mtxA_mult_right(loc_AC);
         }
         sprite.pos = model->center;
-        sprite.size = 0.7071067690849304f * radius;
+        sprite.size = 0.70710677f * radius;
         sprite.rotZ = 0;
         bg_draw_sprite(&sprite);
     }
@@ -2980,7 +2980,7 @@ void effect_draw_car_thunder02_node(OrdTblNode *node) {
             mathutil_mtxA_mult_right(loc_AC);
         }
         sprite.pos = model->center;
-        sprite.size = 0.7071067690849304f * radius;
+        sprite.size = 0.70710677f * radius;
         sprite.rotZ = 0;
         bg_draw_sprite(&sprite);
     }
@@ -2992,7 +2992,7 @@ void effect_draw_car_thunder02_node(OrdTblNode *node) {
         memset(&quad, 0, sizeof(quad));
         mathutil_mtxA_to_mtx(quad.mtx);
         size = 2.5f * effect->scale;
-        half_size = 0.7071067690849304f * size;
+        half_size = 0.70710677f * size;
         quad.half_size = half_size;
         effect_rand_seed = effect_rand_seed * 0x41C64E6D + 12345;
         quad.color.r = (255.0f * effect->color.x);
@@ -3578,7 +3578,7 @@ void effect_draw_car_leaf(EffectObject *obj, u32 lab_unused0, u32 lab_unused1, u
     mathutil_mtxA_scale_uniform(obj->scale);
     objput_set_cull_radius_scale(obj->scale);
     if (obj->timer < 12) {
-        v *= 0.0833333358168602f * obj->timer;
+        v *= 0.083333336f * obj->timer;
     }
     if (v < 1.0) {
         objput_set_alpha(v);
@@ -3859,7 +3859,7 @@ void effect_draw_car_turbo_end(EffectObject *object) {
     objput_set_cull_radius_scale(object->scale);
 
     if (object->timer < 12) {
-        value *= 0.0833333358f * object->timer;
+        value *= 0.083333336f * object->timer;
     }
     if (value < 1.0) {
         objput_set_alpha(value);
@@ -3887,16 +3887,16 @@ void effect_init_car_jump_ptcl(EffectObject *object) {
     if (object->timer == 0) {
         effect_rand_seed = effect_rand_seed * 0x41c64e6d + 0x3039;
         object->timer = ((60.0f) *
-            ((0.100000001f) + ((effect_rand_seed >> 16) & 0x7fff) / 32767.0f));
+            ((0.1f) + ((effect_rand_seed >> 16) & 0x7fff) / 32767.0f));
     }
 
     effect_rand_seed = effect_rand_seed * 0x41c64e6d + 0x3039;
-    t = 0.0299999993f * (((effect_rand_seed >> 16) & 0x7fff) / 32767.0f);
-    object->per_type_vec_a.x = 0.0700000003f + t;
+    t = 0.03f * (((effect_rand_seed >> 16) & 0x7fff) / 32767.0f);
+    object->per_type_vec_a.x = 0.07f + t;
 
     effect_rand_seed = effect_rand_seed * 0x41c64e6d + 0x3039;
-    t = 0.100000001f * (((effect_rand_seed >> 16) & 0x7fff) / 32767.0f);
-    object->per_type_vec_a.y = 0.0700000003f + t;
+    t = 0.1f * (((effect_rand_seed >> 16) & 0x7fff) / 32767.0f);
+    object->per_type_vec_a.y = 0.07f + t;
 }
 /* fzgx:end effect_init_car_jump_ptcl */
 
@@ -4028,7 +4028,7 @@ void effect_exit_hboard_plane(EffectObject *effect) {
 /* fzgx:end effect_exit_hboard_plane */
 
 /* fzgx:begin effect_init_hboard_plane_impl */
-f32 effect_hboard_plane_duration = 3e+01f;
+f32 effect_hboard_plane_duration = 30.0f;
 
 int effect_init_hboard_plane_impl(EffectObject *obj) {
     HboardTexture *child;
@@ -4867,7 +4867,7 @@ void effect_draw_car_spin_atk_node(OrdTblNode *node) {
                 mathutil_mtxA_mult_right(saved_mtx);
             }
             sprite.pos = model->center;
-            sprite.size = 0.7071067690849304f * radius;
+            sprite.size = 0.70710677f * radius;
             sprite.rotZ = 0;
             bg_draw_sprite(&sprite);
         }
@@ -4910,13 +4910,13 @@ void effect_update_car_break_smoke(EffectObject *effect) {
     o->vel.z *= factor;
     o->per_type_short_a = (s16) ((f32) (o->per_type_short_a) * factor);
     if (!(((o->flags) >> 0x11U) & 1)) {
-        o->vel.y += 0.00800000038f;
+        o->vel.y += 0.008f;
     } else {
-        o->vel.y += 0.00400000019f;
+        o->vel.y += 0.004f;
     }
-    accel_x = 0.00100000005f;
-    factor = 0.0500000007f;
-    scale_rate = 0.00999999978f;
+    accel_x = 0.001f;
+    factor = 0.05f;
+    scale_rate = 0.01f;
     o->vel.x += accel_x;
     o->pos.x += o->vel.x;
     o->pos.y += o->vel.y;
@@ -4940,7 +4940,7 @@ void effect_update_car_break_smoke(EffectObject *effect) {
         timer = o->timer;
         if (timer < 0x46) {
             fade = timer;
-            fade = 0.0142857144f * fade;
+            fade = 0.014285714f * fade;
         } else {
             fade = 1.0f;
         }
@@ -4957,7 +4957,7 @@ void effect_draw_car_break_smoke(EffectObject *self) {
     OrdTblNode *entry;
     EffectNode *node;
 
-    value = self->scale / 1e+01f;
+    value = self->scale / 10.0f;
     mathutil_mtxA_from_mtxB();
     if (test_sphere_in_frustum(&self->pos, value)) {
         entry = ord_tbl_get_entry_for_pos(&self->pos);
@@ -4989,7 +4989,7 @@ void effect_draw_smoke_node(OrdTblNode *draw_node) {
     mathutil_mtxA_tf_point(&obj->pos, &pos);
     scale = obj->scale / 10.0f;
     model = obj->model;
-    if (pos.z > -1.1920928955078125e-7f)
+    if (pos.z > -1.1920929e-7f)
         return;
     ratio = get_perspective_tan();
     ratio = (240.0f * ((2.0f * model->radius) * scale)) / (-pos.z * ratio);
@@ -5016,7 +5016,7 @@ void effect_draw_smoke_node(OrdTblNode *draw_node) {
     objput_set_z_mode(1, 3, 0);
     gxutil_load_pos_nrm_mtxA();
     objput_set_mul_color(obj->color.x, obj->color.y, obj->color.z,
-                         obj->timer < 60 ? (0.01666666753590107f * obj->timer) * alpha : alpha);
+                         obj->timer < 60 ? (0.016666668f * obj->timer) * alpha : alpha);
     objput_draw_model_immediate(model);
     objput_set_z_mode(1, 3, 1);
     objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
@@ -5299,8 +5299,8 @@ void effect_update_car_break_ball(EffectObject *effect) {
     CarBody *body;
     f32 gain;
     u32 random;
-    p->rot_vel.x *= 0.980000019f;
-    p->rot_vel.y *= 0.980000019f;
+    p->rot_vel.x *= 0.98f;
+    p->rot_vel.y *= 0.98f;
     body = car_get_body(p->car_index);
     car_get_pos(p->car_index, &position);
     car_get_body_mtx(p->car_index, &matrix);
@@ -5691,7 +5691,7 @@ void effect_update_car_ufo(EffectObject *eff) {
     car_get_pos(eff->car_index, &pos);
     car_get_body_mtx(eff->car_index, mtx);
     if (moving != 0) {
-        bob = 0.3 * mathutil_sin(182.04444885253906f * game_frame_count);
+        bob = 0.3 * mathutil_sin(182.04445f * game_frame_count);
         mathutil_mtxA_set_3x3(mtx);
         /* set the current matrix's translation */
         {
@@ -5713,7 +5713,7 @@ void effect_update_car_ufo(EffectObject *eff) {
         eff->rot_vel.y *= 0.98;
         eff->rot_vel.z *= 0.98;
     }
-    eff->rot.x = 768.0f * mathutil_sin(182.04444885253906f * game_frame_count);
+    eff->rot.x = 768.0f * mathutil_sin(182.04445f * game_frame_count);
     eff->rot.y += eff->rot_vel.y;
     eff->rot.z += eff->rot_vel.z;
     mathutil_mtxA_to_mtx(eff->mtx);
@@ -6226,7 +6226,7 @@ void effect_draw_car_bomb_missile_smoke(EffectObject *effect) {
     OrdTblNode *entry;
     EffectNode *node;
 
-    radius = effect->scale / 1e+01f;
+    radius = effect->scale / 10.0f;
     mathutil_mtxA_from_mtxB();
 
     if (test_sphere_in_frustum(&effect->pos, radius) == 0) {

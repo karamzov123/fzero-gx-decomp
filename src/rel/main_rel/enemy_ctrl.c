@@ -1028,9 +1028,9 @@ void EnemyControlMain(CarBody *car) {
                     {
                         f32 lat = other->rel_xpos;
 
-                        rival_lat = fabs(lat) < 1e-05 ? 1e-05 : lat;
+                        rival_lat = fabs(lat) < 1e-5 ? 1e-5 : lat;
                     }
-                    rival_side = fabs(best_side) < 1e-05 ? 1e-05 : best_side;
+                    rival_side = fabs(best_side) < 1e-5 ? 1e-5 : best_side;
                 }
             }
         }
@@ -1511,7 +1511,7 @@ void EnemyControlMain(CarBody *car) {
     if ((ai->flags >> 23) & 1) {
         ai->flags |= 0x40000000;
     }
-    if (boost < 1.1920929e-07f) {
+    if (boost < 1.1920929e-7f) {
         ai->flags &= ~0x20000;
     } else if (car->energy > enemy_ctrl_params[ai->param].min_energy) {
         if (car->boost_timer == 0 && ((ai->flags >> 17) & 1)) {

@@ -217,7 +217,7 @@ void spot_light_update_rot(SpotLight *light, u32 view_count_mask) {
         t -= len * fpscr_floor(t / len);
     }
     t += anim->start;
-    t /= 6.0e1f;
+    t /= 60.0f;
     if (anim->rot[0].keys != 0) {
         obj->rot_x = 182.04445f * bg_curve_eval(t, anim->rot[0].count, anim->rot[0].keys);
     }
@@ -282,14 +282,14 @@ StarterBoxFace starter_box_faces[6] __attribute__((aligned(4))) = {
     { {0x01U, 0x05U, 0x07U, 0x03U}, {0.0f, 0.0f, -1.0f} }
 };
 StarterBoxVertex starter_box_vertices[8] __attribute__((aligned(4))) = {
-    { 22.2999992f, 7.80000019f, 14.6000004f },
-    { 22.2999992f, 7.80000019f, -6.69999981f },
-    { 22.2999992f, -7.0f, 14.6000004f },
-    { 22.2999992f, -7.0f, -6.69999981f },
-    { -22.2999992f, 7.80000019f, 14.6000004f },
-    { -22.2999992f, 7.80000019f, -6.69999981f },
-    { -22.2999992f, -7.0f, 14.6000004f },
-    { -22.2999992f, -7.0f, -6.69999981f }
+    { 22.3f, 7.8f, 14.6f },
+    { 22.3f, 7.8f, -6.7f },
+    { 22.3f, -7.0f, 14.6f },
+    { 22.3f, -7.0f, -6.7f },
+    { -22.3f, 7.8f, 14.6f },
+    { -22.3f, 7.8f, -6.7f },
+    { -22.3f, -7.0f, 14.6f },
+    { -22.3f, -7.0f, -6.7f }
 };
 char bg_common_str_bg_common_c[12] __attribute__((aligned(4))) = "bg_common.c";
 
@@ -461,7 +461,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
                 factor = glow_gain * glow_excess;
                 glow_scale = 0.4f;
                 model = effect_models->entries[EFFECT_MODEL_23].model;
-                draw_size = glow_scale * (beam_radius * (1.0f + 2.0e1f * factor));
+                draw_size = glow_scale * (beam_radius * (1.0f + 20.0f * factor));
                 if (test_sphere_in_frustum(&model->center, draw_size) != 0) {
                     mathutil_mtxA_push();
                     glow_alpha = factor * light->visibility;
@@ -483,7 +483,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
                 unit = 1.0f;
                 inv_flare_model_radius = unit / model->radius;
                 factor = 6.6666665f * flare_excess;
-                draw_size = 1.5f * (beam_radius * (unit + 3.0e1f * factor));
+                draw_size = 1.5f * (beam_radius * (unit + 30.0f * factor));
                 if (test_sphere_in_frustum(&model->center, draw_size) != 0) {
                     mathutil_mtxA_push();
                     flare_alpha = 0.5f * factor * light->visibility;

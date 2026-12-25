@@ -516,7 +516,7 @@ S16Vec3 customize_emblem_paste_view_angles;
 #define TOOLKIT_B_LABEL(row) font_printf_fit_width(54.0f, customize_get_message((row), language == LANGUAGE_JAPANESE ? LANGUAGE_ENGLISH : language))
 #define TOOLKIT_B_WEIGHT(level) \
     font_printf("%s %4dkg\n", customize_get_message(TOOLKIT_B_MSG(0x20), language), (level)); \
-    sels_disp_weight_class_fit(100.0f, 13.0f, 118.0f, alpha, (level), 300, 381, 2, callback)
+    sels_disp_weight_class_fit(100.0f, 13.0f, 118.0f, alpha, level, 300, 381, 2, callback)
 #else
 #define TOOLKIT_B_PRINT(text, width) font_printf(text)
 #define TOOLKIT_B_NAME_X 441.0f
@@ -525,7 +525,7 @@ S16Vec3 customize_emblem_paste_view_angles;
 #define TOOLKIT_B_LABEL(row) font_printf(customize_get_message((row), LANGUAGE_ENGLISH))
 #define TOOLKIT_B_WEIGHT(level) \
     font_printf("Weight %4dkg\n", (level)); \
-    sels_disp_weight_class(100.0f, 13.0f, alpha, (level), 300, 381, 2, callback)
+    sels_disp_weight_class(100.0f, 13.0f, alpha, level, 300, 381, 2, callback)
 #endif
 
 void customize_draw_custom_car_spec(s16 id, s16 a, s16 b, s16 c, FontVertexCallback callback, f32 alpha) {
@@ -1611,7 +1611,7 @@ s32 customize_garage_view_callback(void *context) {
     mathutil_mtxA_to_mtxB();
     customize_load_light();
 
-    radius = 5.2117648f;
+    radius = 5.211765f;
     for (i = 0; i < 4; i++) {
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x40000000)) {
             start = customize_state.anim_pos;
@@ -4551,7 +4551,7 @@ s16 customize_emblem_paste_view_frame = 0;
    stand function here, keeps the distance in a local and places the machine from an angle wrapped at run time. */
 void customize_emblem_paste_view_callback(EmbProjection *projection) {
     Car *entry;
-    f32 distance = 5.2117648f;
+    f32 distance = 5.211765f;
     s16 angle;
     f32 mtx[3][4];
     Vec3 pos;

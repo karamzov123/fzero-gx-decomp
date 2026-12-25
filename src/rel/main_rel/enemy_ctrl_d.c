@@ -174,7 +174,7 @@ void enemy_ctrl_update_scripted_mode(CarBody *m) {
             obj = phys_get_obj(2, i);
             psvec_scale(phys_get_obj_vel_ptr(obj), 2.0f, &ofs);
             psvec_add(phys_get_obj_pos_ptr(obj), &ofs, &pt);
-            pt.y = 0.00001f + base.y;
+            pt.y = 1e-5f + base.y;
             lensq = mathutil_vec_distance_sq(&pt, &base);
             r = 10.0f + phys_get_obj_radius(obj) * phys_get_obj_scale_ptr(obj)->x;
             if (lensq < r * r) {

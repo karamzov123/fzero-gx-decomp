@@ -2379,7 +2379,7 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
     font_enable_shadow();
     font_enable_flags(0x80000000);
     font_set_style(2);
-    font_set_scale(0.458333343f, 0.458333343f);
+    font_set_scale(0.45833334f, 0.45833334f);
     font_set_align(9);
     {
         GXColor c = {0, 255, 0, 0};
@@ -2409,7 +2409,7 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
         GXColor c = {255, 255, 255, 0};
         font_set_color(c);
     }
-    font_set_scale(0.666666687f, 0.666666687f);
+    font_set_scale(0.6666667f, 0.6666667f);
     font_set_pos(x + 167, y + 121);
     font_printf(pilotpoint_get_text(12, 0));
     cur = pilotpoint_exchange.cursor;
@@ -2420,7 +2420,7 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
     if (flags & 8) {
 
         parts_get_info(pilotpoint_exchange.offers[cur].id, &info);
-        font_set_scale(0.616993487f, 0.666666687f);
+        font_set_scale(0.6169935f, 0.6666667f);
         font_set_align(8);
         {
             GXColor c = {0, 255, 0, 0};
@@ -2434,7 +2434,7 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
         }
         font_enable_uppercase();
         font_set_pos(x + 87, y + 156);
-        font_set_scale(0.416666657f, 0.833333313f);
+        font_set_scale(0.41666666f, 0.8333333f);
         font_set_align(8);
         {
             GXColor c = {255, 255, 255, 0};
@@ -2442,11 +2442,11 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
         }
         font_printf("%s", parts_get_name(pilotpoint_exchange.offers[cur].id, name, main_language));
         font_set_pos(x + 326, y + 156);
-        font_set_scale(0.486274511f, 0.666666687f);
+        font_set_scale(0.4862745f, 0.6666667f);
         font_set_align(10);
         font_printf("%dkg\n", (s16)info.weight);
     } else if (flags & 0x10) {
-        font_set_scale(0.616993487f, 0.666666687f);
+        font_set_scale(0.6169935f, 0.6666667f);
         font_set_align(8);
         {
             GXColor c = {0, 255, 0, 0};
@@ -2455,7 +2455,7 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
         font_set_pos(x + 8, y + 156);
         font_printf(pilotpoint_get_text(10, 0));
         font_set_pos(x + 87, y + 156);
-        font_set_scale(0.416666657f, 0.833333313f);
+        font_set_scale(0.41666666f, 0.8333333f);
         font_set_align(8);
         {
             GXColor c = {255, 255, 255, 0};
@@ -2560,7 +2560,7 @@ void pilotpoint_set_preview_pilot_scissor(void) {
  * caller. The link strips this out-of-line copy (strip_allow.txt); its literals and strings stay here. */
 static void pilotpoint_draw_points_total(f32 label_x, f32 value_x, f32 y, s32 points) {
     font_set_pos(label_x, y);
-    font_set_scale(0.666666687f, 0.666666687f);
+    font_set_scale(0.6666667f, 0.6666667f);
     font_set_align(8);
     {
         GXColor c = {0, 255, 0, 0};
@@ -2568,7 +2568,7 @@ static void pilotpoint_draw_points_total(f32 label_x, f32 value_x, f32 y, s32 po
     }
     font_printf(pilotpoint_get_text(2, 0));
     font_set_pos(value_x, y);
-    font_set_scale(0.480392188f, 0.833333313f);
+    font_set_scale(0.4803922f, 0.8333333f);
     font_set_align(10);
     {
         GXColor c = {255, 255, 255, 0};
@@ -2994,7 +2994,7 @@ void pilotpoint_garage_disp(void *context) {
         font_set_style(2);
         font_set_z(0.0001f);
         font_set_alpha(text_alpha);
-        font_set_scale((16.0f * text_scale) / 24.0f, 0.6666666865348816f);
+        font_set_scale((16.0f * text_scale) / 24.0f, 0.6666667f);
         font_set_pos(320.0f, 240.0f);
         font_printf(pilotpoint_get_text(1, main_language));
     }
@@ -4113,7 +4113,7 @@ void pilotpoint_draw_password(void) {
     FontDrawPacket pkt;
 
     if (pilotpoint_submode_timer > 450) {
-        dx = 0.03333333507180214f * (640.0f * (30 - (480 - pilotpoint_submode_timer)));
+        dx = 0.033333335f * (640.0f * (30 - (480 - pilotpoint_submode_timer)));
     } else {
         dx = 0.0f;
     }
@@ -4210,12 +4210,12 @@ void pilotpoint_draw_password(void) {
     }
     font_set_align(9);
     font_set_pos(320.0f + dx, 52.0f);
-    font_set_scale(0.6666666865348816f, 0.5833333134651184f);
+    font_set_scale(0.6666667f, 0.5833333f);
     font_enable_flags(0x80000000);
     font_printf("Your Record PASSWORD");
     sprite_draw_frame(NULL, 320.0f + dx, 52.0f, 488.0f, 28.0f, 0.101f);
     font_set_pos(226.0f - dx, 189.0f);
-    font_set_scale(0.5f, 0.4166666567325592f);
+    font_set_scale(0.5f, 0.41666666f);
     font_printf("MACHINE DATA");
     font_set_pos(470.0f - dx, 189.0f);
     font_printf("BEST TOTAL TIME");
@@ -4252,14 +4252,14 @@ void pilotpoint_draw_password(void) {
     font_enable_flags(0x80000000);
     font_set_z(0.09f);
     font_set_pos(272.0f + (48.0f - dx), 151.0f);
-    font_set_scale(1.25f, 1.0833333730697632f);
+    font_set_scale(1.25f, 1.0833334f);
     w = font_get_width((const char *)password_get_string());
     if (w > 500.0f) {
-        font_set_scale(30.0f * (500.0f / w) / 24.0f, 1.0833333730697632f);
+        font_set_scale(30.0f * (500.0f / w) / 24.0f, 1.0833334f);
     }
     font_printf("%s", password_get_string());
     font_set_pos(422.0f + (48.0f - dx), 217.0f);
-    font_set_scale(1.0f, 1.0833333730697632f);
+    font_set_scale(1.0f, 1.0833334f);
     font_printf("%01d'%02d\"%03d", ms / 1000 / 60, ms / 1000 % 60, ms % 1000);
     /* through a local: retail converts 217.0f at run time (fctiwz), where a literal argument is folded */
     y = 217.0f;

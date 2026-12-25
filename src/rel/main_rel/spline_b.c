@@ -96,7 +96,7 @@ void bg_fir_init_motes(BgFirWork *motes) {
         node->vel.y = 0.0f;
         node->vel.z = 0.0f;
         node->alpha = 0.0f;
-        node->base_size = 0.019999999552965164f * ((rand15() / 32767.0f) + 1.0f);
+        node->base_size = 0.02f * ((rand15() / 32767.0f) + 1.0f);
         node->size = node->base_size;
         node->life = (15.0f * (rand15() / 32767.0f));
     }

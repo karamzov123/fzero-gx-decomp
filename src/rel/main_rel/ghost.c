@@ -1332,14 +1332,14 @@ void ghost_update_select_menu(void)
     oldTimer = ghost_menu_open_timer;
     ghost_menu_open_timer = oldTimer - 1;
     if (oldTimer > 0) {
-        t = (20 - (ghost_menu_open_timer)) / 2e+01f;
+        t = (20 - (ghost_menu_open_timer)) / 20.0f;
         if (count < 7) {
             height = count * 244 / 7;
             sprite_draw_frame(&panelColor, 525.0f,
                 (210 - ((244 - height) >> 1)),
                 201.0f * t, t * (height + 10), 0.0208f);
         } else {
-            sprite_draw_frame(&panelColor, 525.0f, 2.1e+02f,
+            sprite_draw_frame(&panelColor, 525.0f, 210.0f,
                 201.0f * t, 254.0f * t, 0.0208f);
         }
         return;
@@ -1355,13 +1355,13 @@ void ghost_update_select_menu(void)
     }
     if (count < 7) {
         height = count * 244 / 7;
-        sprite_draw_frame(&panelColor, 5.2e+02f,
+        sprite_draw_frame(&panelColor, 520.0f,
             (210 - ((244 - height) >> 1)), 211.0f,
             (height + 10), 0.0208f);
         memcard_draw_scroll_bar(0x265, 0x58, 0.0207f, 16.0f,
             height, 0.0f, 1.0f);
     } else {
-        sprite_draw_frame(&panelColor, 5.2e+02f, 2.1e+02f,
+        sprite_draw_frame(&panelColor, 520.0f, 210.0f,
             211.0f, 254.0f, 0.0208f);
         memcard_draw_scroll_bar(0x265, 0x58, 0.0207f, 16.0f,
             244.0f, (ghost_menu_top) / (f32)count, 7.0f / count);
@@ -1736,7 +1736,7 @@ void ghost_calc_race(void) {
     if (frame_num >= 28800 || record_size > 16000) {
         ghost_too_big_to_save = 1;
     } else {
-        ghost_buffer_free_ratio = 1.0f - record_size / 1.6e+04f;
+        ghost_buffer_free_ratio = 1.0f - record_size / 16000.0f;
         car = car_get_body(0);
         if ((car->flags & 4) != 0) {
             ghost_airborne_frames++;
@@ -2012,7 +2012,7 @@ void ghost_disp_race(void) {
                 }
             }
             if (ghost_playback_frames[i] < 60) {
-                fade *= ghost_playback_frames[i] / 6e+01f;
+                fade *= ghost_playback_frames[i] / 60.0f;
             }
             objput_set_alpha(fade);
             av_material_set_blend_override(4, 1);
@@ -2087,7 +2087,7 @@ void ghost_disp_race(void) {
                 }
             }
             font_set_scale(0.5f * SCREEN_SCALE, 0.5f * SCREEN_SCALE);
-            font_set_pos(sprite_to_viewport_x(617.0f), sprite_to_viewport_y(2.7e+02f));
+            font_set_pos(sprite_to_viewport_x(617.0f), sprite_to_viewport_y(270.0f));
             font_printf("%c%02d<%02d=%03d", SIGN_CHAR(ghost_time_diff),
                        PPC_ABS(ghost_time_diff) / 60000, PPC_ABS(ghost_time_diff) % 60000 / 1000, PPC_ABS(ghost_time_diff) % 1000);
         }
@@ -2118,7 +2118,7 @@ void ghost_disp_race(void) {
             }
             font_set_scale(alpha * SCREEN_SCALE, SCREEN_SCALE);
             font_set_alpha(0.5f * alpha);
-            font_set_pos(sprite_to_viewport_x(3.2e+02f), sprite_to_viewport_y(2.4e+02f));
+            font_set_pos(sprite_to_viewport_x(320.0f), sprite_to_viewport_y(240.0f));
             font_printf("%c%02d<%02d=%03d", SIGN_CHAR(ghost_lap_time_diff),
                        PPC_ABS(ghost_lap_time_diff) / 60000, PPC_ABS(ghost_lap_time_diff) % 60000 / 1000, PPC_ABS(ghost_lap_time_diff) % 1000);
         }
@@ -2156,7 +2156,7 @@ void ghost_calc_play(void) {
 /* Data-ownership blocker: this block is scheduled against a declared 0x3BDC-byte object, which the
    8-byte (*&ghost_run_time) in globals.h cannot give it (step 2 splits the objects). */
 
-static inline f32 ghost_fade_by_dist_sq(f32 value) { return 2.0f*(CLAMP_LOW_FIRST(value-15.0f, 0.0f, 5e+01f)/35.0f); }
+static inline f32 ghost_fade_by_dist_sq(f32 value) { return 2.0f*(CLAMP_LOW_FIRST(value-15.0f, 0.0f, 50.0f)/35.0f); }
 
 void ghost_draw_cars(void) {
     s32 best;
@@ -2596,7 +2596,7 @@ void ghost_disp_save_fill(void) {
             alloc_free_to_heap(__OSCurrHeap, ghost_list_frames[0], "ghost.c", GHOST_LINE(0xEDD));
         }
         buffer = (alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostFrame) * GHOST_MAX_FRAMES, "ghost.c", GHOST_LINE(0xEE0)));
-        mem_util_copy(buffer, (ghost_run_frames), sizeof(GhostFrame) * GHOST_MAX_FRAMES);
+        mem_util_copy(buffer, ghost_run_frames, sizeof(GhostFrame) * GHOST_MAX_FRAMES);
         record = game_get_goal_record(0, &a, &b);
         value = ghost_run_car;
         ghost_list[0].car = value;
@@ -2711,7 +2711,7 @@ void ghost_disp_save_error(void) {
 
     font_reset();
     font_enable_shadow();
-    font_set_pos(3.2e+02f, 2.4e+02f);
+    font_set_pos(320.0f, 240.0f);
     font_set_align(9);
 
     if (ghost_save_error_cause) {
@@ -3119,7 +3119,7 @@ s32 ghost_eval_time_diff(s32 idx, s32 *out) {
         lo = keys[n].lap_progress + keys[n].lap * 0xFFFF;
         sum -= (f32)(ghost_dist - lo) /
                (u32)(keys[n + 1].lap_progress + keys[n + 1].lap * 0xFFFF - lo);
-        *out = 1e+03f * -sum / 6e+01f;
+        *out = 1000.0f * -sum / 60.0f;
     } else {
         s8 *h;
         u16 *p;
@@ -3151,7 +3151,7 @@ s32 ghost_eval_time_diff(s32 idx, s32 *out) {
         t = ghost_frame_times[idx];
         r = t[j] + r * (t[j + 1] - t[j]);
         r = ghost_playback_frames[idx] - r;
-        *out = 1e+03f * r / 6e+01f;
+        *out = 1000.0f * r / 60.0f;
     }
     return 1;
 }
@@ -3232,8 +3232,8 @@ void ghost_update_car_body(CarBody *body, s32 index, Vec3 *pos, Vec3 *prev_pos, 
 
     dist_sq = mathutil_vec_distance_sq(pos, prev_pos);
 
-    if (dist_sq < 1e+01f) {
-        t = mathutil_sqrt(dist_sq / 1e+01f);
+    if (dist_sq < 10.0f) {
+        t = mathutil_sqrt(dist_sq / 10.0f);
         t = mathutil_sqrt(t);
         body->engine_speed = 5.0f * t;
         body->accel = 2.5f * t;
@@ -3255,11 +3255,11 @@ u32 ghost_is_spin_attack_sample_due(void) {
         return 0;
     }
 
-    if (value < 6e+01f) {
+    if (value < 60.0f) {
         return value % 6 == 0;
     }
 
-    if (value < 9e+01f) {
+    if (value < 90.0f) {
         return value % 10 == 0;
     }
 
@@ -3734,7 +3734,7 @@ void StoryGhostStartDisp(void) {
 
         if (ghost_story_start_timer[0] > 180 && ghost_story_start_timer[0] < 300) {
             height = ghost_story_start_timer[0] - 180;
-            height /= 1.2e+02f;
+            height /= 120.0f;
             scale = height * height;
             height *= 0.34f;
         } else if (ghost_story_start_timer[0] >= 300) {

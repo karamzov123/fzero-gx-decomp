@@ -648,7 +648,7 @@ void camera_setup_view(u32 view) {
     if ((s8)screen_is_wide() != 0) {
         switch (camera_wide_pers_level) {
         case 0: break;
-        case 1: view_pers *= 0.866025388f; break;
+        case 1: view_pers *= 0.8660254f; break;
         case 2: view_pers *= 0.75f; break;
         }
     }
@@ -1392,7 +1392,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                     speed *= 1.25f;
                 }
             }
-            speed *= 16.9333324f;
+            speed *= 16.933332f;
             engine_pitch = __OSf32tou8(clampf(speed, 1.0f, 127.0f));
 
             if (sound_cars_by_distance[j] != sound_car_slots[me].id) {
@@ -1519,7 +1519,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                         u8 pitch;
 
                         game_get_race_state(&info);
-                        rate *= 0.0333333351f;
+                        rate *= 0.033333335f;
                         tone = __OSf32tou8(rate);
 
                         pitch = tone + 0x39;
@@ -1570,7 +1570,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                 speed *= 1.25f;
             }
         }
-        speed *= 16.9333324f;
+        speed *= 16.933332f;
         engine_pitch = __OSf32tou8(clampf(speed, 1.0f, 127.0f));
 
         if (sound_cars_by_distance[n] != sound_car_slots[me].id) {

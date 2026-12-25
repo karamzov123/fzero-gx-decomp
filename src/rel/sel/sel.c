@@ -774,7 +774,7 @@ static void sel_stripped_rodata_screen(f32 *o, u32 *w, u32 i) {
     w[0] = zero[0];
     o[0] = 320.0f;
     o[1] = 240.0f;
-    o[2] = 0.00001f;
+    o[2] = 1e-5f;
     o[3] = 0.0001f;
     o[4] = 0.5f;
     o[5] = 480.0f;

@@ -672,7 +672,7 @@ void operation_show_page_accelerator(void) {
         k = 1.0f;
         font_set_scale(k, k);
     } else {
-        k = 0.8333333134651184f;
+        k = 0.8333333f;
         font_set_scale(k, k);
     }
     font_set_alpha(sq);
@@ -715,7 +715,7 @@ void operation_show_page_air_brake(void) {
     if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(1.0f, 1.0f);
     } else {
-        font_set_scale(0.833333313f, 0.833333313f);
+        font_set_scale(0.8333333f, 0.8333333f);
     }
     font_set_alpha(alpha);
     font_begin_text_bounds();
@@ -881,11 +881,11 @@ void operation_show_page_slide_turn(void) {
     font_set_space_scale(0.5f);
     font_set_align(9U);
     font_set_pos(x, 150.0f);
-    font_set_z(0.0900000036f);
+    font_set_z(0.09f);
     if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(1.0f, 1.0f);
     } else {
-        font_set_scale(0.833333313f, 0.833333313f);
+        font_set_scale(0.8333333f, 0.8333333f);
     }
     font_set_alpha(alpha);
     font_begin_text_bounds();
@@ -1523,7 +1523,7 @@ static BackgroundCurveKey license_card_ax_exchange_keys_y[16] = {
     {2, 0.6f, -10.870999f, 748.455f, 748.455f},
     {2, 0.666667f, 32.131477f, 538.3303f, 538.3303f},
     {2, 0.75f, 66.58791f, 298.7617f, 298.7617f},
-    {2, 1.0f, 9e+01f, 0.0f, 0.0f},
+    {2, 1.0f, 90.0f, 0.0f, 0.0f},
 };
 static BackgroundCurveKey license_card_ax_exchange_keys_z[2] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
@@ -1608,7 +1608,7 @@ static BackgroundCurveKey license_card_variations_keys_x[15] = {
     {2, 1.0f, 160.00002f, 0.0f, 0.0f},
 };
 static BackgroundCurveKey license_card_variations_keys_y[17] = {
-    {2, 0.0f, 9e+01f, 0.0f, 0.0f},
+    {2, 0.0f, 90.0f, 0.0f, 0.0f},
     {2, 0.216667f, 76.83815f, -203.32216f, -203.32216f},
     {2, 0.316667f, 43.453022f, -502.0282f, -502.0282f},
     {2, 0.383333f, -2.396483f, -935.5528f, -935.5528f},
@@ -1624,7 +1624,7 @@ static BackgroundCurveKey license_card_variations_keys_y[17] = {
     {2, 0.583333f, -33.362717f, 891.8599f, 891.8599f},
     {2, 0.65f, 18.374249f, 652.30133f, 652.30133f},
     {2, 0.716667f, 53.875824f, 419.70862f, 419.70862f},
-    {2, 1.0f, 9e+01f, 0.0f, 0.0f},
+    {2, 1.0f, 90.0f, 0.0f, 0.0f},
 };
 static BackgroundCurveKey license_card_variations_keys_z[2] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
@@ -1829,8 +1829,8 @@ void license_card_show_page_pilot_points(void) {
     font_set_space_scale(0.5f);
     font_set_align(9);
     font_set_pos(pos, 345.0f);
-    font_set_z(0.0900000036f);
-    font_set_scale(0.833333313f, 0.833333313f);
+    font_set_z(0.09f);
+    font_set_scale(0.8333333f, 0.8333333f);
     font_set_alpha(t);
     font_begin_text_bounds();
     font_set_vertex_callback(sprite_outline_callback);
@@ -1846,8 +1846,8 @@ void license_card_show_page_pilot_points(void) {
     font_set_space_scale(0.5f);
     font_set_align(9);
     font_set_pos(pos, 345.0f);
-    font_set_z(0.0900000036f);
-    font_set_scale(1.0f, 1.11111116f);
+    font_set_z(0.09f);
+    font_set_scale(1.0f, 1.1111112f);
     font_set_color((GXColor){0xFF, 0x40, 0x40, 0xFF});
     if (operation_page_frames_left <= operation_page_duration_frames && operation_page_frames_left > operation_page_duration_frames * 2 / 3) {
         t = (f32)(operation_page_frames_left - operation_page_duration_frames * 2 / 3) / (operation_page_duration_frames / 3);
@@ -1898,8 +1898,8 @@ void license_card_show_page_parts_exchange(void) {
     font_set_space_scale(0.5f);
     font_set_align(9);
     font_set_pos(position, 345.0f);
-    font_set_z(0.0900000036f);
-    font_set_scale(0.833333313f, 0.833333313f);
+    font_set_z(0.09f);
+    font_set_scale(0.8333333f, 0.8333333f);
     font_set_alpha(opacity);
     font_begin_text_bounds();
     font_set_vertex_callback(sprite_outline_callback);
@@ -1975,7 +1975,7 @@ void license_card_show_page_password(void) {
     font_set_align(9);
     font_set_pos(x, 345.0f);
     font_set_z(0.09f);
-    font_set_scale(0.8333333134651184f, 0.8333333134651184f);
+    font_set_scale(0.8333333f, 0.8333333f);
     font_set_alpha(alpha);
     font_begin_text_bounds();
     font_set_vertex_callback(sprite_outline_callback);
@@ -2034,8 +2034,8 @@ void license_card_show_page_internet_ranking(void) {
     font_set_space_scale(0.5f);
     font_set_align(9);
     font_set_pos(text_x, 345.0f);
-    font_set_z(0.0900000036f);
-    font_set_scale(0.833333313f, 0.833333313f);
+    font_set_z(0.09f);
+    font_set_scale(0.8333333f, 0.8333333f);
     font_set_alpha(alpha);
     font_begin_text_bounds();
     font_set_vertex_callback(sprite_outline_callback);
@@ -2159,7 +2159,7 @@ void license_card_show_page_machine_data(void) {
     font_set_align(9);
     font_set_pos(x, 345.0f);
     font_set_z(0.09f);
-    font_set_scale(0.8333333134651184f, 0.8333333134651184f);
+    font_set_scale(0.8333333f, 0.8333333f);
     font_set_alpha(opacity);
     font_set_vertex_callback(sprite_outline_callback);
     font_set_vertex_callback_param(5.0f);
@@ -2482,7 +2482,7 @@ void license_card_draw_url(s32 x, s32 y, f32 alpha) {
     font_enable_flags(0x80000000);
     font_set_space_scale(0.5f);
     font_set_align(8);
-    font_set_z(0.0900000036f);
+    font_set_z(0.09f);
     font_set_alpha(alpha);
     font_set_style(4);
     font_set_vertex_callback(sprite_outline_callback);
@@ -2534,7 +2534,7 @@ void operation_draw_pointer(s32 x, s32 y) {
         mathutil_mtxA_translate_xyz((x - 320) * scale, (y - 240) * scale, -0.03f);
         mathutil_mtxA_translate_xyz((40.0f * t - 20.0f) * scale, (40.0f * t - 20.0f) * scale, 0.0f);
         mathutil_mtxA_rotate_z(-0x2000);
-        mathutil_mtxA_scale_uniform(0.000055f);
+        mathutil_mtxA_scale_uniform(5.5e-5f);
         gxutil_load_pos_nrm_mtxA();
         objput_set_alpha(mathutil_sin(32768.0f * t));
         objput_set_mul_color(0.0f, 0.0f, 0.0f, 1.0f);
@@ -2544,7 +2544,7 @@ void operation_draw_pointer(s32 x, s32 y) {
         mathutil_mtxA_translate_xyz((x - 320) * scale, (y - 240) * scale, -0.03f);
         mathutil_mtxA_translate_xyz((40.0f * t - 20.0f) * scale, (40.0f * t - 20.0f) * scale, 0.0f);
         mathutil_mtxA_rotate_z(-0x2000);
-        mathutil_mtxA_scale_uniform(0.00005f);
+        mathutil_mtxA_scale_uniform(5e-5f);
         gxutil_load_pos_nrm_mtxA();
         objput_set_alpha(mathutil_sin(32768.0f * t));
         objput_set_mul_color(1.0f, 1.0f, 0.0f, 1.0f);

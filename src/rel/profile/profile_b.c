@@ -236,17 +236,17 @@ void profile_draw_title_bar(s16 car) {
     switch (profile_state.language) {
     case LANGUAGE_JAPANESE:
         font_printf(rob_chara_names_japanese[sels_get_car_chara_id(car)]);
-        font_set_pos(x - font_get_max_width(rob_chara_names_japanese[sels_get_car_chara_id(car)]), 93.388237f);
+        font_set_pos(x - font_get_max_width(rob_chara_names_japanese[sels_get_car_chara_id(car)]), 93.38824f);
         break;
 #if VERSION == VERSION_JPN
     default:
         font_printf(rob_chara_names[sels_get_car_chara_id(car)]);
-        font_set_pos(x - font_get_max_width(rob_chara_names_japanese[sels_get_car_chara_id(car)]), 93.388237f);
+        font_set_pos(x - font_get_max_width(rob_chara_names_japanese[sels_get_car_chara_id(car)]), 93.38824f);
 #else
     case LANGUAGE_ENGLISH:
     default:
         font_printf(rob_chara_names[sels_get_car_chara_id(car)]);
-        font_set_pos(x - font_get_max_width(rob_chara_names[sels_get_car_chara_id(car)]), 93.388237f);
+        font_set_pos(x - font_get_max_width(rob_chara_names[sels_get_car_chara_id(car)]), 93.38824f);
 #endif
         break;
     }

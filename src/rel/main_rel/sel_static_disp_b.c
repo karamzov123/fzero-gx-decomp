@@ -267,7 +267,7 @@ void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view) {
     font_set_vertex_callback(sprite_outline_callback);
     font_set_vertex_callback_param(0.0f);
     font_set_align(8);
-    bracket_scale = 0.9583333134651184f;
+    bracket_scale = 0.9583333f;
     font_set_scale(bracket_scale, bracket_scale);
     font_set_pos((s32)pos_x, (s32)pos_y);
     font_printf("[");
@@ -276,7 +276,7 @@ void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view) {
     cursor_x = pos_x;
     cursor_x += 23.0f;
     font_set_spacing(2.0f, 0.0f);
-    venue_scale = 0.6666666865348816f;
+    venue_scale = 0.6666667f;
     font_set_scale(venue_scale, venue_scale);
     font_set_pos(cursor_x, (s32)pos_y);
     font_enable_flags(0x80000000);
@@ -289,7 +289,7 @@ void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view) {
     font_set_type(42);
     spacing = 0.0f;
     font_set_spacing(spacing, spacing);
-    course_scale = 0.5833333134651184f;
+    course_scale = 0.5833333f;
     font_set_scale(course_scale, course_scale);
     font_set_pos(cursor_x, (s32)pos_y);
     font_enable_flags(0x80000000);
@@ -298,7 +298,7 @@ void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view) {
     course_width = font_get_max_width(course_name);
     cursor_x += course_width;
     font_set_type(8);
-    close_scale = 0.9583333134651184f;
+    close_scale = 0.9583333f;
     font_set_scale(close_scale, close_scale);
     font_set_pos(cursor_x, (s32)pos_y);
     font_printf("]");
@@ -541,7 +541,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
             rank_y = pos_y - 3;
             font_reset();
             font_set_type(19);
-            font_set_spacing((-6.0f), 0.0f);
+            font_set_spacing(-6.0f, 0.0f);
             font_set_z(5.0f);
             font_set_align(2);
             font_set_pos((s32)rank_x, rank_y);
@@ -590,7 +590,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
         } else {
             font_reset();
             font_set_type(19);
-            font_set_spacing((-6.0f), 0.0f);
+            font_set_spacing(-6.0f, 0.0f);
             font_set_z(5.0f);
             font_set_pos((s32)arg0_local, (s32)pos_y);
             sprintf((char *)rank_text, "%d", (rank + 1));
@@ -1613,7 +1613,7 @@ void result_draw_title(s32 list_kind, u32 index) {
         text = background_course_names_by_language[(s32)idx][main_language];
         font_reset();
         font_set_type(0x2a);
-        font_set_scale(0.5833333134651184f, 0.5833333134651184f);
+        font_set_scale(0.5833333f, 0.5833333f);
         font_enable_flags(0x80000000);
         font_set_z(40.0f);
         font_set_align(8);

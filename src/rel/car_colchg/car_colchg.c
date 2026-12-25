@@ -533,7 +533,7 @@ s32 colchg_car_from_above_view_callback(Car *car) {
     mathutil_mtxA_from_translate_xyz(0.0f, 0.0f, -10.0f);
     mathutil_mtxA_rotate_y(-0x8000);
     mathutil_mtxA_rotate_x(0x10000 - 0x2000);
-    mathutil_mtxA_rotate_y(((game_frame_count % 360) * 182.04444885253906f));
+    mathutil_mtxA_rotate_y(((game_frame_count % 360) * 182.04445f));
     mathutil_mtxA_scale_uniform(2.0f);
     gxutil_load_pos_nrm_mtxA();
     car_draw(car, lod, car, 0, car->cv, 1.0f);
@@ -548,7 +548,7 @@ s32 colchg_car_from_below_view_callback(Car *car) {
     mathutil_mtxA_from_translate_xyz(0.0f, 0.0f, -10.0f);
     mathutil_mtxA_rotate_y(-0x8000);
     mathutil_mtxA_rotate_x(0x2000);
-    mathutil_mtxA_rotate_y((182.04444885253906f * (game_frame_count % 360)));
+    mathutil_mtxA_rotate_y((182.04445f * (game_frame_count % 360)));
     mathutil_mtxA_scale_uniform(2.0f);
     gxutil_load_pos_nrm_mtxA();
     car_draw(car, lod, car, 0, car->cv, 1.0f);

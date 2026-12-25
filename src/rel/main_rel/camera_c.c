@@ -143,7 +143,7 @@ void free_camera_update_by_pad(void) {
     }
     mathutil_calc_look_at_pitch_yaw(&free_camera.pos, &free_camera.at, &rotX, &rotY);
     speed = free_camera_interest_dist;
-    speed = 0.040000000000000008 * speed;
+    speed = 0.04000000000000001 * speed;
     speed *= (1.0 + 4.0 * pad_axes[0].held.triggerLeft / 140.0);
     clamped = (speed > 50.0) ? 50.0 : speed;
     {

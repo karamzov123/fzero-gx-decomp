@@ -2101,7 +2101,7 @@ static void memcard_build_file_header(CardTask *a) {
     a->work->buffer->version = kind->version;
     strncpy(a->work->buffer->title, memcard_str_fzero_gx, 0x20);
     strcpy(path, memcard_str_path_memcard_dir);
-    if (main_language != LANGUAGE_JAPANESE && strcmp(kind->file, (memcard_str_sys_bin)) == 0) {
+    if (main_language != LANGUAGE_JAPANESE && strcmp(kind->file, memcard_str_sys_bin) == 0) {
         strcat(path, memcard_str_sys_e_bin);
     } else {
         strcat(path, kind->file);
@@ -2175,15 +2175,15 @@ static void memcard_build_file_header(CardTask *a) {
         }
     }
     if (!DVDOpen(path, &info)) {
-        OSPanic(("memcard.c"), MC_LINE(1290), (memcard_str_dvd_cannot_open));
+        OSPanic(("memcard.c"), MC_LINE(1290), memcard_str_dvd_cannot_open);
     }
     if (a->work->flags & 0x20) {
         if (disc_read_sync(&info, a->work->buffer->icon, 0x800, 0x1800) == 0) {
-            OSPanic(("memcard.c"), MC_LINE(1295), (memcard_str_dvd_cannot_read));
+            OSPanic(("memcard.c"), MC_LINE(1295), memcard_str_dvd_cannot_read);
         }
     } else {
         if (disc_read_sync(&info, a->work->buffer->banner, 0x2000, 0) == 0) {
-            OSPanic(("memcard.c"), MC_LINE(1299), (memcard_str_dvd_cannot_read));
+            OSPanic(("memcard.c"), MC_LINE(1299), memcard_str_dvd_cannot_read);
         }
     }
     DVDClose(&info);
@@ -3754,21 +3754,21 @@ void memcard_update_save_mode(CardTask *a)
                 a->work->buffer->version = kind->version;
                 strncpy(a->work->buffer->title, memcard_str_fzero_gx, 0x20);
                 strcpy(path1, memcard_str_path_memcard_dir);
-                if (main_language != LANGUAGE_JAPANESE && strcmp(kind->file, (memcard_str_sys_bin)) == 0) {
+                if (main_language != LANGUAGE_JAPANESE && strcmp(kind->file, memcard_str_sys_bin) == 0) {
                     strcat(path1, memcard_str_sys_e_bin);
                 } else {
                     strcat(path1, kind->file);
                 }
                 if (!DVDOpen(path1, &info1)) {
-                    OSPanic(("memcard.c"), MC_LINE(1290), (memcard_str_dvd_cannot_open));
+                    OSPanic(("memcard.c"), MC_LINE(1290), memcard_str_dvd_cannot_open);
                 }
                 if (a->work->flags & 0x20) {
                     if (disc_read_sync(&info1, a->work->buffer->icon, 0x800, 0x1800) == 0) {
-                        OSPanic(("memcard.c"), MC_LINE(1295), (memcard_str_dvd_cannot_read));
+                        OSPanic(("memcard.c"), MC_LINE(1295), memcard_str_dvd_cannot_read);
                     }
                 } else {
                     if (disc_read_sync(&info1, a->work->buffer->banner, 0x2000, 0) == 0) {
-                        OSPanic(("memcard.c"), MC_LINE(1299), (memcard_str_dvd_cannot_read));
+                        OSPanic(("memcard.c"), MC_LINE(1299), memcard_str_dvd_cannot_read);
                     }
                 }
                 DVDClose(&info1);
@@ -3792,21 +3792,21 @@ void memcard_update_save_mode(CardTask *a)
                     a->work->buffer->version = kind->version;
                     strncpy(a->work->buffer->title, memcard_str_fzero_gx, 0x20);
                     strcpy(path2, memcard_str_path_memcard_dir);
-                    if (main_language != LANGUAGE_JAPANESE && strcmp(kind->file, (memcard_str_sys_bin)) == 0) {
+                    if (main_language != LANGUAGE_JAPANESE && strcmp(kind->file, memcard_str_sys_bin) == 0) {
                         strcat(path2, memcard_str_sys_e_bin);
                     } else {
                         strcat(path2, kind->file);
                     }
                     if (!DVDOpen(path2, &info2)) {
-                        OSPanic(("memcard.c"), MC_LINE(1290), (memcard_str_dvd_cannot_open));
+                        OSPanic(("memcard.c"), MC_LINE(1290), memcard_str_dvd_cannot_open);
                     }
                     if (a->work->flags & 0x20) {
                         if (disc_read_sync(&info2, a->work->buffer->icon, 0x800, 0x1800) == 0) {
-                            OSPanic(("memcard.c"), MC_LINE(1295), (memcard_str_dvd_cannot_read));
+                            OSPanic(("memcard.c"), MC_LINE(1295), memcard_str_dvd_cannot_read);
                         }
                     } else {
                         if (disc_read_sync(&info2, a->work->buffer->banner, 0x2000, 0) == 0) {
-                            OSPanic(("memcard.c"), MC_LINE(1299), (memcard_str_dvd_cannot_read));
+                            OSPanic(("memcard.c"), MC_LINE(1299), memcard_str_dvd_cannot_read);
                         }
                     }
                     DVDClose(&info2);
@@ -3864,21 +3864,21 @@ void memcard_update_save_mode(CardTask *a)
                 a->work->buffer->version = kind->version;
                 strncpy(a->work->buffer->title, memcard_str_fzero_gx, 0x20);
                 strcpy(path3, memcard_str_path_memcard_dir);
-                if (main_language != LANGUAGE_JAPANESE && strcmp(kind->file, (memcard_str_sys_bin)) == 0) {
+                if (main_language != LANGUAGE_JAPANESE && strcmp(kind->file, memcard_str_sys_bin) == 0) {
                     strcat(path3, memcard_str_sys_e_bin);
                 } else {
                     strcat(path3, kind->file);
                 }
                 if (!DVDOpen(path3, &info3)) {
-                    OSPanic(("memcard.c"), MC_LINE(1290), (memcard_str_dvd_cannot_open));
+                    OSPanic(("memcard.c"), MC_LINE(1290), memcard_str_dvd_cannot_open);
                 }
                 if (a->work->flags & 0x20) {
                     if (disc_read_sync(&info3, a->work->buffer->icon, 0x800, 0x1800) == 0) {
-                        OSPanic(("memcard.c"), MC_LINE(1295), (memcard_str_dvd_cannot_read));
+                        OSPanic(("memcard.c"), MC_LINE(1295), memcard_str_dvd_cannot_read);
                     }
                 } else {
                     if (disc_read_sync(&info3, a->work->buffer->banner, 0x2000, 0) == 0) {
-                        OSPanic(("memcard.c"), MC_LINE(1299), (memcard_str_dvd_cannot_read));
+                        OSPanic(("memcard.c"), MC_LINE(1299), memcard_str_dvd_cannot_read);
                     }
                 }
                 DVDClose(&info3);
@@ -3896,21 +3896,21 @@ void memcard_update_save_mode(CardTask *a)
                 a->work->buffer->version = kind->version;
                 strncpy(a->work->buffer->title, memcard_str_fzero_gx, 0x20);
                 strcpy(path4, memcard_str_path_memcard_dir);
-                if (main_language != LANGUAGE_JAPANESE && strcmp(kind->file, (memcard_str_sys_bin)) == 0) {
+                if (main_language != LANGUAGE_JAPANESE && strcmp(kind->file, memcard_str_sys_bin) == 0) {
                     strcat(path4, memcard_str_sys_e_bin);
                 } else {
                     strcat(path4, kind->file);
                 }
                 if (!DVDOpen(path4, &info4)) {
-                    OSPanic(("memcard.c"), MC_LINE(1290), (memcard_str_dvd_cannot_open));
+                    OSPanic(("memcard.c"), MC_LINE(1290), memcard_str_dvd_cannot_open);
                 }
                 if (a->work->flags & 0x20) {
                     if (disc_read_sync(&info4, a->work->buffer->icon, 0x800, 0x1800) == 0) {
-                        OSPanic(("memcard.c"), MC_LINE(1295), (memcard_str_dvd_cannot_read));
+                        OSPanic(("memcard.c"), MC_LINE(1295), memcard_str_dvd_cannot_read);
                     }
                 } else {
                     if (disc_read_sync(&info4, a->work->buffer->banner, 0x2000, 0) == 0) {
-                        OSPanic(("memcard.c"), MC_LINE(1299), (memcard_str_dvd_cannot_read));
+                        OSPanic(("memcard.c"), MC_LINE(1299), memcard_str_dvd_cannot_read);
                     }
                 }
                 DVDClose(&info4);
@@ -3945,21 +3945,21 @@ void memcard_update_save_mode(CardTask *a)
                 a->work->buffer->version = kind->version;
                 strncpy(a->work->buffer->title, memcard_str_fzero_gx, 0x20);
                 strcpy(path5, memcard_str_path_memcard_dir);
-                if (main_language != LANGUAGE_JAPANESE && strcmp(kind->file, (memcard_str_sys_bin)) == 0) {
+                if (main_language != LANGUAGE_JAPANESE && strcmp(kind->file, memcard_str_sys_bin) == 0) {
                     strcat(path5, memcard_str_sys_e_bin);
                 } else {
                     strcat(path5, kind->file);
                 }
                 if (!DVDOpen(path5, &info5)) {
-                    OSPanic(("memcard.c"), MC_LINE(1290), (memcard_str_dvd_cannot_open));
+                    OSPanic(("memcard.c"), MC_LINE(1290), memcard_str_dvd_cannot_open);
                 }
                 if (a->work->flags & 0x20) {
                     if (disc_read_sync(&info5, a->work->buffer->icon, 0x800, 0x1800) == 0) {
-                        OSPanic(("memcard.c"), MC_LINE(1295), (memcard_str_dvd_cannot_read));
+                        OSPanic(("memcard.c"), MC_LINE(1295), memcard_str_dvd_cannot_read);
                     }
                 } else {
                     if (disc_read_sync(&info5, a->work->buffer->banner, 0x2000, 0) == 0) {
-                        OSPanic(("memcard.c"), MC_LINE(1299), (memcard_str_dvd_cannot_read));
+                        OSPanic(("memcard.c"), MC_LINE(1299), memcard_str_dvd_cannot_read);
                     }
                 }
                 DVDClose(&info5);
@@ -7858,13 +7858,13 @@ void memcard_draw_slot_select(void) {
     font_reset();
     font_set_type(0x2A);
     font_set_align(9);
-    font_set_z(0.0010000000474974513f);
+    font_set_z(0.001f);
     {
         GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
         font_set_color(white);
     }
     font_disable_shadow();
-    font_set_scale(0.800000011920929f, 0.800000011920929f);
+    font_set_scale(0.8f, 0.8f);
     font_set_spacing(-1.0f, 8.0f);
     if (main_language != LANGUAGE_JAPANESE) {
         font_enable_flags(0x80000000);
@@ -7883,7 +7883,7 @@ void memcard_draw_slot_select(void) {
         font_begin_highlight_bounds();
         font_set_color(pulse);
         font_printf("%s", memcard_captions[MC_RAW(37)][main_language]);
-        font_draw_highlight(color, VERSION_SELECT(0.10500000417232513f, 0.10500000417232513f, 0.095f), 10.0f);
+        font_draw_highlight(color, VERSION_SELECT(0.105000004f, 0.105000004f, 0.095f), 10.0f);
     } else {
         {
             GXColor grey = {0x70, 0x70, 0x70, 0x00};
@@ -7911,7 +7911,7 @@ void memcard_draw_slot_select(void) {
         font_begin_highlight_bounds();
         font_set_color(pulse);
         font_printf("%s", memcard_captions[MC_RAW(38)][main_language]);
-        font_draw_highlight(color, VERSION_SELECT(0.10500000417232513f, 0.10500000417232513f, 0.095f), 10.0f);
+        font_draw_highlight(color, VERSION_SELECT(0.105000004f, 0.105000004f, 0.095f), 10.0f);
     }
     {
         GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
@@ -7924,7 +7924,7 @@ void memcard_draw_slot_select(void) {
     font_set_align(9);
     font_enable_shadow();
     font_set_pos(320.0f, 350.0f);
-    font_set_alpha(0.009999999776482582f);
+    font_set_alpha(0.01f);
     font_print("A");
     font_reset();
 }
@@ -8598,7 +8598,7 @@ void memcard_draw(void) {
     memcard_slot_select_slide_timer = 0;
     running = memcard_is_request_running(memcard_slots);
     if (running != 0) {
-        font_reset(); font_set_type(0x2a); font_set_align(9); font_set_color(busy_text_white); font_set_z(0.0000001f); font_disable_shadow(); font_set_scale(0.8f, 0.8f); font_set_spacing(-1.0f, 8.0f); if (main_language != LANGUAGE_JAPANESE) { font_enable_flags(0x80000000);
+        font_reset(); font_set_type(0x2a); font_set_align(9); font_set_color(busy_text_white); font_set_z(1e-7f); font_disable_shadow(); font_set_scale(0.8f, 0.8f); font_set_spacing(-1.0f, 8.0f); if (main_language != LANGUAGE_JAPANESE) { font_enable_flags(0x80000000);
 #if VERSION != VERSION_JPN
             font_set_space_scale(0.5f); font_set_spacing(-1.0f, 4.0f);
 #endif
@@ -8742,7 +8742,7 @@ void memcard_draw(void) {
         font_print(buf);
     }
     if (cardmask != 0) {
-        font_reset(); font_set_type(0x2a); font_set_align(9); font_set_color(card_mask_text_white); font_set_z(0.0000001f); font_disable_shadow(); font_set_scale(0.8f, 0.8f); font_set_spacing(-1.0f, 8.0f); if (main_language != LANGUAGE_JAPANESE) { font_enable_flags(0x80000000);
+        font_reset(); font_set_type(0x2a); font_set_align(9); font_set_color(card_mask_text_white); font_set_z(1e-7f); font_disable_shadow(); font_set_scale(0.8f, 0.8f); font_set_spacing(-1.0f, 8.0f); if (main_language != LANGUAGE_JAPANESE) { font_enable_flags(0x80000000);
 #if VERSION != VERSION_JPN
             font_set_space_scale(0.5f); font_set_spacing(-1.0f, 4.0f);
 #endif
@@ -9270,7 +9270,7 @@ s32 memcard_draw_space_warning(s32 index)
     font_set_z(0.09f);
     color = header_color;
     font_set_color(color);
-    font_set_scale(1.1111111640930176f , 1.1111111640930176f);
+    font_set_scale(1.1111112f , 1.1111112f);
     if ((game_total_frame_count & 63) < 48) {
         font_set_alpha(alpha);
     } else {
@@ -10217,7 +10217,7 @@ static void memcard_draw_delete_confirm(f32 z) {
         font_begin_highlight_bounds();
         font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("%s", MSG(39));
-        font_draw_highlight(pulse, VERSION_SELECT(z + 0.00005f, z + 0.00005f, z), 10.0f);
+        font_draw_highlight(pulse, VERSION_SELECT(z + 5e-5f, z + 5e-5f, z), 10.0f);
     } else {
         font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
         font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
@@ -10233,7 +10233,7 @@ static void memcard_draw_delete_confirm(f32 z) {
         font_begin_highlight_bounds();
         font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("%s", MSG(40));
-        font_draw_highlight(pulse, VERSION_SELECT(z + 0.00005f, z + 0.00005f, z), 10.0f);
+        font_draw_highlight(pulse, VERSION_SELECT(z + 5e-5f, z + 5e-5f, z), 10.0f);
     }
     memcard_draw_question(MSG(102));
 }
@@ -10342,7 +10342,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
             sprite_draw_window(&white, 320.0f, 240.0f, 300.0f, 200.0f, 0.021f);
         }
-        memcard_draw_delete_confirm(0.0204999987f);
+        memcard_draw_delete_confirm(0.020499999f);
     }
 
     /* re-sort both cards' listings by time when the sort mode changes */
@@ -10737,12 +10737,12 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             if (ghost_a != NULL) {
                 memcard_draw_car_icon(ghost_a->car, 0, 1, VERSION_SELECT(0xBE, 220, 0xBE), ROW_Y(i) - 1, 0.3f, 0.3f, 0.08f);
                 memcard_draw_course_name(ghost_a->course, VERSION_SELECT(0x152, 360, 0x152), ROW_Y(i) + 3, 0.8f, 0.08f);
-                memcard_draw_list_car_name(VERSION_SELECT(0xD5, 243, 0xD5), ROW_Y(i) + 9, 0.55f, ghost_a->car, ghost_a->has_parts, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.0600000024f);
+                memcard_draw_list_car_name(VERSION_SELECT(0xD5, 243, 0xD5), ROW_Y(i) + 9, 0.55f, ghost_a->car, ghost_a->has_parts, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.060000002f);
             }
             if (ghost_b != NULL) {
                 memcard_draw_car_icon(ghost_b->car, 0, 1, VERSION_SELECT(0xBE, 220, 0xBE), ROW_Y(i) - 1, 0.3f, 0.3f, 0.08f);
                 memcard_draw_course_name(ghost_b->course, VERSION_SELECT(0x152, 360, 0x152), ROW_Y(i) + 3, 0.8f, 0.08f);
-                memcard_draw_list_car_name(VERSION_SELECT(0xD5, 243, 0xD5), ROW_Y(i) + 9, 0.55f, ghost_b->car, ghost_b->has_parts, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.0600000024f);
+                memcard_draw_list_car_name(VERSION_SELECT(0xD5, 243, 0xD5), ROW_Y(i) + 9, 0.55f, ghost_b->car, ghost_b->has_parts, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.060000002f);
             }
         } else if (file->type == 4) {
             {
@@ -11082,29 +11082,29 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             font_printf("%s\n", MSG(83));
 #endif
             if (ghost_a != NULL) {
-                memcard_draw_car_icon(ghost_a->car, 0, 1, 0x166, 0x14A, 1.2f, 1.2f, 0.0600000024f);
-                memcard_draw_course_title(ghost_a->course, 0xFD, 0x15E, 0.75f, 0.0600000024f);
-                memcard_draw_time(ghost_a->time_min, ghost_a->time_sec, ghost_a->time_ms, 0x214, 0x176, 1.0f, 0.0600000024f);
+                memcard_draw_car_icon(ghost_a->car, 0, 1, 0x166, 0x14A, 1.2f, 1.2f, 0.060000002f);
+                memcard_draw_course_title(ghost_a->course, 0xFD, 0x15E, 0.75f, 0.060000002f);
+                memcard_draw_time(ghost_a->time_min, ghost_a->time_sec, ghost_a->time_ms, 0x214, 0x176, 1.0f, 0.060000002f);
                 if (mode_current == MD_GAME) {
-                    memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_a->car, ghost_a->has_parts, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.0600000024f);
+                    memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_a->car, ghost_a->has_parts, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.060000002f);
                 } else if (ghost_a->car >= 0x29 && ghost_a->has_parts != 0) {
                     sels_disp_car_name_by_parts(0x214, 0x160, 10, ghost_a->car, 0.65f, 0.65f,
-                                main_language, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.0600000024f);
+                                main_language, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.060000002f);
                 } else {
-                    sels_disp_car_name_z(0x214, 0x160, 10, ghost_a->car, 0.65f, 0.65f, main_language, 0, 0, 0.0600000024f);
+                    sels_disp_car_name_z(0x214, 0x160, 10, ghost_a->car, 0.65f, 0.65f, main_language, 0, 0, 0.060000002f);
                 }
             }
             if (ghost_b != NULL) {
-                memcard_draw_car_icon(ghost_b->car, 0, 1, 0x166, 0x14A, 1.2f, 1.2f, 0.0600000024f);
-                memcard_draw_course_title(ghost_b->course, 0xFD, 0x15E, 0.75f, 0.0600000024f);
-                memcard_draw_time(ghost_b->total_time.min, ghost_b->total_time.sec, ghost_b->total_time.ms, 0x214, 0x176, 1.0f, 0.0600000024f);
+                memcard_draw_car_icon(ghost_b->car, 0, 1, 0x166, 0x14A, 1.2f, 1.2f, 0.060000002f);
+                memcard_draw_course_title(ghost_b->course, 0xFD, 0x15E, 0.75f, 0.060000002f);
+                memcard_draw_time(ghost_b->total_time.min, ghost_b->total_time.sec, ghost_b->total_time.ms, 0x214, 0x176, 1.0f, 0.060000002f);
                 if (mode_current == MD_GAME) {
-                    memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_b->car, ghost_b->has_parts, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.0600000024f);
+                    memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_b->car, ghost_b->has_parts, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.060000002f);
                 } else if (ghost_b->car >= 0x29 && ghost_b->has_parts != 0) {
                     sels_disp_car_name_by_parts(0x214, 0x160, 10, ghost_b->car, 0.65f, 0.65f,
-                                main_language, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.0600000024f);
+                                main_language, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.060000002f);
                 } else {
-                    sels_disp_car_name_z(0x214, 0x160, 10, ghost_b->car, 0.65f, 0.65f, main_language, 0, 0, 0.0600000024f);
+                    sels_disp_car_name_z(0x214, 0x160, 10, ghost_b->car, 0.65f, 0.65f, main_language, 0, 0, 0.060000002f);
                 }
             }
         } else if (memcard_files[menu->card][menu->cursor].type == 4) {
@@ -11112,7 +11112,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                 packet = sprite_default_packet;
                 packet.x = 308.0f;
                 packet.y = 337.0f;
-                packet.z = 0.0600000024f;
+                packet.z = 0.060000002f;
                 packet.scale_x = 1.0714285f;
                 packet.scale_y = 1.0714285f;
                 sprite_add_pixels(&packet, 5, 0x40, 0x40, memcard_files[menu->card][menu->cursor].info);
@@ -11129,15 +11129,15 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             font_printf(MSG(81));
 #endif
             key = &memcard_file_keys[menu->card][menu->cursor];
-            memcard_draw_course_title(key->course, 0xFD, 0x15E, 0.75f, 0.0600000024f);
-            memcard_draw_car_icon(key->car_type, i, 1, 0x16A, 0x14A, 1.2f, 1.2f, 0.0600000024f);
+            memcard_draw_course_title(key->course, 0xFD, 0x15E, 0.75f, 0.060000002f);
+            memcard_draw_car_icon(key->car_type, i, 1, 0x16A, 0x14A, 1.2f, 1.2f, 0.060000002f);
             if (mode_current == MD_GAME) {
-                memcard_draw_detail_car_name(0x214, 0x172, 0.6f, key->car_type, key->is_custom, key->body_id, key->cockpit_id, key->booster_id, 0.0600000024f);
+                memcard_draw_detail_car_name(0x214, 0x172, 0.6f, key->car_type, key->is_custom, key->body_id, key->cockpit_id, key->booster_id, 0.060000002f);
             } else if (key->car_type >= 0x29 && key->is_custom != 0) {
                 sels_disp_car_name_by_parts(0x214, 0x172, 10, key->car_type, 0.65f, 0.65f,
-                            main_language, key->body_id, key->cockpit_id, key->booster_id, 0.0600000024f);
+                            main_language, key->body_id, key->cockpit_id, key->booster_id, 0.060000002f);
             } else {
-                sels_disp_car_name_z(0x214, 0x172, 10, key->car_type, 0.65f, 0.65f, main_language, 0, 0, 0.0600000024f);
+                sels_disp_car_name_z(0x214, 0x172, 10, key->car_type, 0.65f, 0.65f, main_language, 0, 0, 0.060000002f);
             }
         } else if (!(menu->options & 1)) {
             if ((menu->options & 4) && menu->state == 5) {
@@ -11495,13 +11495,13 @@ void memcard_draw_rect(s32 x, s32 y, s32 width, s32 height, u32 *color, f32 z) {
     data.z = z;
     data.x = x;
     data.y = y;
-    data.u0 = 0.3333333432674408f;
-    data.u1 = 0.6666666865348816f;
-    data.v0 = 0.3333333432674408f;
-    data.v1 = 0.6666666865348816f;
+    data.u0 = 0.33333334f;
+    data.u1 = 0.6666667f;
+    data.v0 = 0.33333334f;
+    data.v1 = 0.6666667f;
     oneEighth = 0.125f;
-    data.scale_x = 0.3333333432674408f * width * oneEighth;
-    data.scale_y = 0.3333333432674408f * height * oneEighth;
+    data.scale_x = 0.33333334f * width * oneEighth;
+    data.scale_y = 0.33333334f * height * oneEighth;
     SprToBuf(&data);
 }
 
@@ -11767,7 +11767,7 @@ void memcard_draw_list_car_name(s32 a, s32 b, f32 value, s32 c, s32 d, s32 e, s3
     font_set_align(8);
     font_set_pos(a, b);
     font_set_scale(value, value);
-    font_set_z(0.0600000024f);
+    font_set_z(0.060000002f);
 
     if ((u8)c >= 0x29 && (u8)d != 0) {
         parts_get_car_name(e, f, g, name_buf, main_language);
@@ -11802,15 +11802,15 @@ void memcard_draw_detail_car_name(s32 x, s32 y, f32 value, u32 car_type, u32 is_
     font_set_align(9);
     font_set_pos(x, y);
     font_set_scale(value, value);
-    font_set_spacing((-2.0f), 0.0f);
+    font_set_spacing(-2.0f, 0.0f);
 
 #if VERSION != VERSION_JPN
     if (main_language != LANGUAGE_JAPANESE) {
-        font_set_spacing((-1.0f), 0.0f);
+        font_set_spacing(-1.0f, 0.0f);
     }
 #endif
 
-    font_set_z(0.0600000024f);
+    font_set_z(0.060000002f);
 
     if ((u8)car_type >= 0x29 && (u8)is_custom != 0) {
         parts_get_car_name((u8)body_id, (u8)cockpit_id, (u8)booster_id, (void *)buffer, main_language);

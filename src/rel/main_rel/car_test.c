@@ -224,7 +224,7 @@ void car_test_draw_car(Car *car) {
         }
         mathutil_mtxA_translate(&car->body->pos);
         if (car_test_scene->mode == CAR_TEST_MODE_ALL_DISP) {
-            mathutil_mtxA_rotate_y((182.044449f * (game_frame_count % 360)));
+            mathutil_mtxA_rotate_y((182.04445f * (game_frame_count % 360)));
         }
         {
             u8 *c = car_test_scene->lights->color;

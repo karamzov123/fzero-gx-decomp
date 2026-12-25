@@ -1070,8 +1070,8 @@ void game_camera_update_shake(GameCamera *camera) {
     } else {
         if ((pause_flags & 0x50000000) == 0) {
             damping = 0.75;
-            scale = 0.80000000000000004;
-            second_damping = 0.71999999999999997;
+            scale = 0.8;
+            second_damping = 0.72;
             for (i = 0; i < 3; i++) {
                 product = damping * camera->shake_offset[i];
                 camera->shake_vel[i] =

@@ -55,11 +55,11 @@ void frustum_set_camera(FrustumVec *pos, FrustumAngles *rot, f32 fov, f32 aspect
     game_scene_work->frustum.offsetY = offsetY;
 
     if (0.0f == offsetY) {
-        s32 t = (s16)(182.044449f * fov);
+        s32 t = (s16)(182.04445f * fov);
         top = -t / 2;
         bottom = t / 2;
     } else {
-        tanHalf = mathutil_tan(182.044449f * (0.5f * fov));
+        tanHalf = mathutil_tan(182.04445f * (0.5f * fov));
         top = -mathutil_atan(tanHalf * (1.0 - offsetY));
         bottom = mathutil_atan(tanHalf * (1.0 + offsetY));
     }
@@ -72,7 +72,7 @@ void frustum_set_camera(FrustumVec *pos, FrustumAngles *rot, f32 fov, f32 aspect
     } else {
         f32 s;
         if (0.0f == offsetY) {
-            s = aspect * mathutil_tan(182.044449f * (0.5f * fov));
+            s = aspect * mathutil_tan(182.04445f * (0.5f * fov));
         } else {
             s = tanHalf * aspect;
         }

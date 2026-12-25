@@ -2640,7 +2640,7 @@ void sound_play_car_wall_hit_se(s32 car, f32 power) {
             if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
                 SndSendCommand(0xA9090000);
             }
-        } else if (strength < 0.400000006f) {
+        } else if (strength < 0.4f) {
             if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
                 SndSendCommand(0xA9090200);
             }
@@ -2740,11 +2740,11 @@ void sound_play_car_hit_se(s32 car, f32 intensity) {
             if ((2[row]) != 0) {
                 if ((s8)(0[counter_entry]) == 0) {
                     SndSendControlChange(1, 0x10, 0xB0270000, (2[row]));
-                    if (intensity <= 0.100000001f) {
+                    if (intensity <= 0.1f) {
                         if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
                             SndSendCommand(0xA9090200);
                         }
-                    } else if (intensity <= 0.200000003f) {
+                    } else if (intensity <= 0.2f) {
                         if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
                             SndSendCommand(0xA9090200);
                         }
@@ -3113,9 +3113,9 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
         if (car_get_speed(car_index) > 5.0f && game_is_sound_enabled() != 0 && (flags & 0x880) == 0 && (flags & 0x2) != 0) {
             pitch = body->air_pitch;
             if (pitch < 0.0f) {
-                air_level_f = 30.0f - (f32)(-0.600000024f * pitch);
+                air_level_f = 30.0f - (f32)(-0.6f * pitch);
             } else {
-                air_level_f = 30.0f + (f32)(1.61666667f * pitch);
+                air_level_f = 30.0f + (f32)(1.6166667f * pitch);
             }
             air_level = __OSf32tou8(air_level_f);
             if (sound_scene_is_active != 0) {
@@ -3633,11 +3633,11 @@ void sound_play_se_at_pos(u32 sound_id, Vec3 *pos)
     scaled = 127.0f * t;
     vol = __OSf32tou8(scaled);
     if (PPC_ABS(angle) < 0x4000) {
-        raw = 0.00389999989f * -angle;
+        raw = 0.0039f * -angle;
     } else if (angle > 0) {
-        raw = 0.00389999989f * -(0x8000 - angle);
+        raw = 0.0039f * -(0x8000 - angle);
     } else {
-        raw = 0.00389999989f * -(-0x8000 - angle);
+        raw = 0.0039f * -(-0x8000 - angle);
     }
     pan = CLAMP_LOW_FIRST(raw, -64, 63);
     if (OSGetSoundMode() == 0) {

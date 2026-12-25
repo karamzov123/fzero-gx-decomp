@@ -568,15 +568,15 @@ void driver_update_torso(Driver *driver, CarBody *veh)
     } else {
         f32 rad = -veh->angular_momentum.y / veh->inertia_y;
         f32 side_speed = 0.5f * (veh->local_momentum.x / veh->mass);
-        f32 yaw = 50.0f * side_speed + 10.0f * (57.2957763671875f * rad);
-        f32 roll = -10.0f * (side_speed + 57.2957763671875f * rad);
+        f32 yaw = 50.0f * side_speed + 10.0f * (57.295776f * rad);
+        f32 roll = -10.0f * (side_speed + 57.295776f * rad);
         f32 speed_z;
         f32 limit;
         s32 locked;
 
         speed_z = veh->local_momentum.z / veh->mass;
 
-        driver->pitch += 0.2f * (-30.0f * ((speed_z < -1.8518518209457397f ? -(1.8518518209457397f + speed_z) : 0.0f) / 4.166666507720947f) - driver->pitch);
+        driver->pitch += 0.2f * (-30.0f * ((speed_z < -1.8518518f ? -(1.8518518f + speed_z) : 0.0f) / 4.1666665f) - driver->pitch);
 
         locked = 0;
         if (driver->in_custom_car != 0) {
@@ -600,9 +600,9 @@ void driver_update_torso(Driver *driver, CarBody *veh)
         }
         driver->roll += 0.2f * (roll - driver->roll);
     }
-    mathutil_mtxA_rotate_z((182.04444885253906f * driver->pitch));
-    mathutil_mtxA_rotate_y((s32)(182.04444885253906f * driver->yaw));
-    mathutil_mtxA_rotate_x((s32)(182.04444885253906f * driver->roll));
+    mathutil_mtxA_rotate_z((182.04445f * driver->pitch));
+    mathutil_mtxA_rotate_y((s32)(182.04445f * driver->yaw));
+    mathutil_mtxA_rotate_x((s32)(182.04445f * driver->roll));
     mathutil_mtxA_to_mtx(driver->joints[1]);
 }
 
@@ -618,15 +618,15 @@ void driver_update_head(Driver *driver, CarBody *veh) {
 
         yaw_rate = -veh->angular_momentum.y / veh->inertia_y;
         speed = -veh->local_momentum.z / veh->mass;
-        speed -= 0.46296295523643494f;
+        speed -= 0.46296296f;
         if (speed < 0.0f) {
             speed = 0.0f;
         }
-        speed = speed / 4.166666507720947f;
+        speed = speed / 4.1666665f;
         if (speed > 1.0f) {
             speed = 1.0f;
         }
-        yaw = 15.0f * (57.2957763671875f * yaw_rate);
+        yaw = 15.0f * (57.295776f * yaw_rate);
         speed = speed * (-30.0f * veh->steer);
         roll = yaw + speed;
         if (roll > 45.0f) {
@@ -637,9 +637,9 @@ void driver_update_head(Driver *driver, CarBody *veh) {
         driver->head_roll = driver->head_roll + 0.1f * (roll - driver->head_roll);
     }
     mathutil_mtxA_mult_right(driver->mtx[3]);
-    mathutil_mtxA_rotate_x((s32)(182.04444885253906f * (0.75f * driver->yaw)));
-    mathutil_mtxA_rotate_y((s32)(182.04444885253906f * driver->pitch));
-    mathutil_mtxA_rotate_z((182.04444885253906f * driver->head_roll));
+    mathutil_mtxA_rotate_x((s32)(182.04445f * (0.75f * driver->yaw)));
+    mathutil_mtxA_rotate_y((s32)(182.04445f * driver->pitch));
+    mathutil_mtxA_rotate_z((182.04445f * driver->head_roll));
     mathutil_mtxA_to_mtx(driver->joints[2]);
     mathutil_mtxA_pop();
 }
@@ -945,7 +945,7 @@ DriverPose driver_poses[44] = {
     {910, -6428, 15099, {-22007, 12958, -27669}, {21023, 12262, 14795}, 910, {30063, 14499, 30174}, 0.162572f, 0.075609f,
      {-0.064056f, 0.059576f, 0.049549f}, {-0.099063f, 0.040957f, -0.066792f}, {-0.028085f, -0.059153f, -0.005174f}, {-0.09f, 0.1f, -0.21f}, 0.122911f, 0.155167f},
     {910, 0, 15987, {-20222, 11248, -31024}, {24791, 13902, 13418}, 910, {-18385, 14812, -18647}, 0.308951f, -0.003616f,
-     {-0.071675f, 0.182083f, 8.8e-05f}, {-0.121221f, 0.173718f, -0.093569f}, {-0.111384f, -0.024827f, -0.002229f}, {-0.115f, 0.195f, -0.185f}, 0.106285f, 0.094081f},
+     {-0.071675f, 0.182083f, 8.8e-5f}, {-0.121221f, 0.173718f, -0.093569f}, {-0.111384f, -0.024827f, -0.002229f}, {-0.115f, 0.195f, -0.185f}, 0.106285f, 0.094081f},
     {2912, -2254, 16372, {-14387, 11186, -16873}, {10250, 14666, 8067}, 2912, {16384, 15150, 16384}, 0.226503f, 0.036251f,
      {-0.116148f, 0.163525f, 0.026369f}, {-0.119312f, 0.096146f, -0.097585f}, {-0.055f, -0.073867f, -0.018575f}, {-0.1f, 0.115f, -0.26f}, 0.141118f, 0.164643f},
     {2730, -631, 12767, {26894, 13525, 22320}, {19803, 8138, 14440}, 2730, {-25985, 12741, -27213}, 0.192352f, 0.023132f,

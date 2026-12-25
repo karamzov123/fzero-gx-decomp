@@ -804,9 +804,9 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
     packet.image = 0x941A;
     packet.x = sprite_to_viewport_x(320.0f);
     packet.y = sprite_to_viewport_y(150.0f);
-    packet.z = 0.00100000005f;
-    packet.scale_x *= camera_get_view_count() == 1 ? (1.0f) : (0.800000012f);
-    scale_y = packet.scale_y * (camera_get_view_count() == 1 ? (1.0f) : (0.800000012f));
+    packet.z = 0.001f;
+    packet.scale_x *= camera_get_view_count() == 1 ? (1.0f) : (0.8f);
+    scale_y = packet.scale_y * (camera_get_view_count() == 1 ? (1.0f) : (0.8f));
     packet.flags = 0x400000A;
     packet.scale_y = scale_y;
     packet.vertex_callback_param = (f32)index;
@@ -847,7 +847,7 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
         if (player->final_lap_timer < 16) {
             level = mathutil_sin((s16)((16 - player->final_lap_timer) << 11));
             sine_limit = 1.0f;
-            level = 1.39999998f * level;
+            level = 1.4f * level;
             if (level > sine_limit) level = sine_limit;
             brightness = (255.0f) * level;
             packet.color_add.b = brightness;
@@ -863,8 +863,8 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
             rise = (90.0f) * remain_sq;
             packet.y -= rise;
             zoom = unit + (f32)((2.0f) * remain_sq);
-            packet.scale_x = (f32)((1.5f) * zoom) * (camera_get_view_count() == 1 ? 1.0f : 0.800000012f);
-            packet.scale_y = zoom * (camera_get_view_count() == 1 ? 1.0f : 0.800000012f);
+            packet.scale_x = (f32)((1.5f) * zoom) * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
+            packet.scale_y = zoom * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
         }
         SprToBuf(&packet);
     }

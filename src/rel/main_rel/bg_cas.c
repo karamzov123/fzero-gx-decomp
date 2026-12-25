@@ -254,7 +254,7 @@ done:
                 mathutil_mtxA_rotate_z(0x1c71);
                 mathutil_mtxA_rotate_y(0);
                 mathutil_mtxA_rotate_x(0x2000);
-                mathutil_mtxA_scale_uniform((13.0f));
+                mathutil_mtxA_scale_uniform(13.0f);
                 mathutil_mtxA_scale(&draw_record->scale);
                 gxutil_load_pos_nrm_mtxA();
                 gxutil_draw_noop();
@@ -309,9 +309,9 @@ done:
                     mathutil_mtxA_rotate_x(draw_record->rot_x);
                     mathutil_mtxA_scale(&draw_record->scale);
                     gxutil_load_pos_nrm_mtxA();
-                    objput_set_alpha((0.5f));
+                    objput_set_alpha(0.5f);
                     objput_draw_model_immediate(obj->dice_model);
-                    objput_set_alpha((1.0f));
+                    objput_set_alpha(1.0f);
                 }
             }
         }

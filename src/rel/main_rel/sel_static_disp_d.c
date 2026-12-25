@@ -1103,9 +1103,9 @@ MachineParameterRecord *parts_calc_car_parameters(s16 body, s16 cockpit, s16 boo
     blend = out->weight;
     blend -= 1200.0f;
     if (blend > 0.0f) {
-        blend *= 0.00022222222469281405f;
+        blend *= 0.00022222222f;
     } else {
-        blend *= 0.0002142857265425846f;
+        blend *= 0.00021428573f;
     }
     blend += 1.0f;
     out->accel_power = x->accel_power + y->accel_power + z->accel_power;

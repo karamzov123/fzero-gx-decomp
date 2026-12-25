@@ -4297,10 +4297,10 @@ static void profileSetPilotView(void) {
 /* camera of the machine page */
 static void profileSetMachineView(void) {
     profile_state.eye.x = 0.0f;
-    profile_state.eye.y = 0.87843137f;
+    profile_state.eye.y = 0.8784314f;
     profile_state.eye.z = -11.0f;
     profile_state.target.x = 0.0f;
-    profile_state.target.y = 0.87843137f;
+    profile_state.target.y = 0.8784314f;
     profile_state.target.z = 0.0f;
     profile_state.rot_x = 330;
     profile_state.rot_y = 330;

@@ -140,7 +140,7 @@ void bg_for_update_spot_lights(BgForWork *container, u32 view_count_mask) {
     entry = container->spots.lights;
     for (count = container->spots.count; count > 0; count--, entry++) {
         if (((1) & ((entry->flags >> 28)))) {
-            entry->color.x = 0.6499999761581421f;
+            entry->color.x = 0.65f;
             entry->color.y = 0.75f;
             entry->color.z = 1.0f;
         } else if ((entry->flags >> 29) & 1) {
@@ -149,11 +149,11 @@ void bg_for_update_spot_lights(BgForWork *container, u32 view_count_mask) {
             entry->color.z = 0.0f;
         } else {
             entry->color.x = PPC_FABS(mathutil_sin(
-                (182.04444885253906f * game_frame_count)));
+                (182.04445f * game_frame_count)));
             entry->color.y = PPC_FABS(mathutil_sin(
-                ((((game_frame_count) * 182.04444885253906f) * 0.5))));
+                ((((game_frame_count) * 182.04445f) * 0.5))));
             entry->color.z = PPC_FABS(mathutil_sin(
-                (2.0 * (182.04444885253906f * game_frame_count))));
+                (2.0 * (182.04445f * game_frame_count))));
         }
         spot_light_update_rot(entry, saved_arg);
     }

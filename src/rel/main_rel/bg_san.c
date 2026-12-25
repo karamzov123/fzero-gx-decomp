@@ -761,11 +761,11 @@ void bg_san_update_spot_lights(BgSanWork *work, u32 view_count_mask) {
             light->color.z = y;
         } else {
             light->color.x = PPC_FABS(mathutil_sin(
-                (game_frame_count * 182.04444885253906f)));
+                (game_frame_count * 182.04445f)));
             light->color.y = PPC_FABS(mathutil_sin(
-                (game_frame_count * 182.04444885253906f * 0.5)));
+                (game_frame_count * 182.04445f * 0.5)));
             light->color.z = PPC_FABS(mathutil_sin(
-                (game_frame_count * 182.04444885253906f * 2.0)));
+                (game_frame_count * 182.04445f * 2.0)));
         }
 
         spot_light_update_rot(light, view_count_mask);
@@ -908,7 +908,7 @@ void bg_san_init_flag(CourseFlag *flag, AvModel *model) {
             CourseFlagNode *g = nodes;
 
             for (j = 0; j < m; j++, g++) {
-                if (mathutil_vec_distance_sq(&g->pos, (Vec3 *)&verts->pos) < 1e-05) {
+                if (mathutil_vec_distance_sq(&g->pos, (Vec3 *)&verts->pos) < 1e-5) {
                     found = j;
                     break;
                 }
@@ -1119,7 +1119,7 @@ void bg_san_update_flag(CourseFlag *flag, AvModel *model, s32 index) {
                 node->pos.y += node->vel.y;
                 node->pos.z += node->vel.z;
                 node->pos.y -= 0.0013611111376020642;
-                node->vel.y -= 0.0027222223579883575f;
+                node->vel.y -= 0.0027222224f;
             }
         }
 
