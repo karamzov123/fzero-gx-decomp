@@ -2490,7 +2490,7 @@ void sound_stream_fade(u32 flags, s32 frames) {
     s32 voice_step;
     /* REVIEW NOTE: `volatile` is inferred, not proved. Retail stores the truncated step to the frame and reads the same slot
      * back. Of about 1,800 forms only a volatile local does that, here or in an inline helper (docs/ASM_POLICY.md 3b). */
-    volatile s32 truncated_step;
+    volatile s32 truncated_step; /* retail reads the step back from its stack slot */
     u8 *bank_step_ptr;
     s32 i;
     
