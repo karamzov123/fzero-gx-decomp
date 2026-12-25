@@ -85,5 +85,10 @@ libraries differ: sfd_adxt, sfd_con, sfd_ply, sfd_tim and mwsfdsfx match only wi
 
 **Sofdec** (dct_fsri.c). The other CRI units of movie_module are built with GC/2.0. This one needs GC/2.5, which
 hoists the load in DCT_FsriInitScanTbl's loop over the store before it.
+Checked again 2026-12-25. With GC/1.3.2, GC/1.3.2cri or GC/2.0 for the whole module, the other 79 files match and that loop is
+2 words off (the load and the store swapped); 4,354 spellings of the loop, its helper and its parameters do not change that. With
+GC/2.5, 2.6 or 2.7 for the whole module, dct_fsri.c matches and mwsfdcre.c (9 words) and sfd_tst.c (4 words in two functions) do
+not: there retail moves a load over the store of a struct copy, and these compilers do not. So no compiler we have fits all 80
+files. All CRI code but this one function fits GC/1.3.2cri, so one CRI compiler for the ADX, AHX and Sofdec libraries is possible.
 
 The constructs go when a CRI build of the compiler, or evidence of another original form, turns up.

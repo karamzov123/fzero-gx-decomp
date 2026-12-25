@@ -132,15 +132,23 @@ and never as a device. A stand-in must:
 
 This does not cover anything that steers the code of a function that retail keeps: that stays a device under 3.
 
-## 3b. The documented device and the inferred `volatile` variables (owner, 2026-12-25)
+## 3b. The documented devices and the inferred `volatile` variables (owner, 2026-12-25)
 
-One place has no known natural form. It stays marked and counted as a device and is never reported as natural C:
+Two places have no known natural form. They stay marked and counted as devices and are never reported as natural C:
 
 | Place | Device | Other compilers get |
 |---|---|---|
 | `enemy_ctrl_d.c` `enemy_ctrl_update_scripted_mode` | an inferred, unread squared distance | nothing |
+| `cftfx.c` `CFTFX_Ycc420plnToZ32` | one step value computed twice, another in two assignments | the plain two lines |
 
-`include/must_match.h` confines it to the matching build, so a port never compiles it.
+`include/must_match.h` confines them to the matching build, so a port never compiles them.
+
+The second row is not new code. It was marked `COMPILER STAND-IN` and counted apart, so "one device" left it out; it only steers the
+compiler and is a device by section 3 (corrected 2026-12-25; the owner has approved the first row and has not yet reviewed this one).
+Its search, about 160,000 forms with GC/2.0: a `u32 *` luma pointer with the step in words gives every instruction and leaves the row
+skip, the step and the rewind rotated in r26 to r28 (9 words). Those three are values the compiler moves out of the loops itself. No
+declaration order, statement order, spelling of the skip, loop kind, reassigned local or inlined helper changed their order, and
+byte steps without the device are worse (34 words or more).
 
 Two variables are plain `volatile` and do not count as devices (owner's decision). That is inferred from the evidence
 below, not proved, and a `REVIEW NOTE` at each says so:
@@ -198,7 +206,7 @@ The active target is USA GFZE01. Completion requires:
 1. all functions and data in its sixteen executables match;
 2. natural C/C++ wherever the original used C/C++;
 3. original assembly only with evidence and an appropriate reconstruction form;
-4. no compiler-diff devices except the one of 3b, with readable shared types and reproducible ownership (stripped-function
+4. no compiler-diff devices except the two of 3b, with readable shared types and reproducible ownership (stripped-function
    stand-ins under 3a are not devices).
 
 Other regions require their own legally obtained inputs and separate verification.

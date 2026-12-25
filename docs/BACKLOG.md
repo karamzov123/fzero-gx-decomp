@@ -32,7 +32,7 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
 - **R3 (Build independence)**: DONE (`pool_remapped_units: 0`, `primer: 0`).
 - **R4 (Platform boundary)**: `hw_literals: 0`, `intrinsics: 0`; **508/508 `src/**/*.c` files compile cleanly under host 64-bit GCC `-std=c11 -fsyntax-only`** (portable `#ifdef __MWERKS__` fallbacks in `ppc_intrinsics.h`, `runtime/va_list.h`, `types.h` `AT_ADDRESS`/`FZGX_SECTION`/`FZGX_WEAK`, Sofdec/math/OS/TRK units).
 - **R5 (Portable game C)**:
-  - **Host link, repeatable (`tools/consolidate/hostlink.py`, 2026-12-25)**: all **507** C files, SDK included, compile and every module
+  - **Host link, repeatable (`tools/consolidate/hostlink.py`, 2026-12-25)**: all **508** C files, SDK included, compile and every module
     links with 0 duplicate definitions. **57** symbols are left undefined: what a port supplies, by group in [PLATFORM_BOUNDARY.md](PLATFORM_BOUNDARY.md). **2** symbols are flagged by `-Wlto-type-mismatch` (`--types`;
     201 before): `mbtowc` and `wcstombs`, whose C declarations are identical (`unsigned short wchar_t` vs GCC's 4-byte builtin `wchar_t`). Fixed-address variables are `AT_EXTERN T x AT_ADDRESS(a);`.
   - **One type per symbol (2026-12-23)**. Rules from the 201 -> 127 -> 36 batches:
@@ -161,7 +161,7 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   confirms the USA-to-Japan order of efcmdl.gma). That corrected four wrong names: the license card scene's "ring", "logo" and
   "band" are `MEM_CARD`, `KYOUTAI` (the arcade cabinet) and `MARU` (a circle).
   One-letter names stay in vector, curve and colour arithmetic and where a macro of the same function expects them.
-- **R6 (Natural C, no devices)**: `devices: 1`, documented and confined to the matching build (ASM_POLICY 3b, 2026-12-25; 24 on the morning of 2026-12-24), `lost_code: 45`, `cri_behaviour: 0`, `pragma_setters: 6` (2026-12-23; `hw_literals: 1` is a false positive in `camera_b.c:581`, retail s16 angle pair `0xE0000000`).
+- **R6 (Natural C, no devices)**: `devices: 2`, documented and confined to the matching build (ASM_POLICY 3b, 2026-12-25; 24 on the morning of 2026-12-24), `lost_code: 45`, `cri_behaviour: 0`, `pragma_setters: 6` (2026-12-23; `hw_literals: 1` is a false positive in `camera_b.c:581`, retail s16 angle pair `0xE0000000`).
   2026-12-24: the 11 ADX markers of the suspected CRI compiler difference (four functions) count as devices, and
   `sound.c` `sound_stream_fade` (`volatile` local) is newly marked; about 5,200 other forms (unions, arrays, struct
   copies, views, inlined helpers, structs by value) never keep retail's store and reload of the same slot. The audit for unread code
@@ -191,7 +191,8 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   address passed to an inline function spills the parameter (880 forms), and no optimization level or pragma does.
   `rep_memcard.c`: 24 words over 150,000 helper, loop and pointer-or-object forms. `spline.c`: 2 words over 370,000 forms;
   only an f64 step in the last argument closes it.
-  Open item, one inferred compiler: GC/1.3.2cri is a model of the compiler CRI used, worked out from this game's own code. One function
+  `cftfx.c` `CFTFX_Ycc420plnToZ32`: three registers rotated (9 words) over about 160,000 forms; counted since 2026-12-25 (ASM_POLICY 3b).
+  Known unknown, one inferred compiler: GC/1.3.2cri is a model of the compiler CRI used, worked out from this game's own code. One function
   that only Sonic Heroes keeps supports it; two instructions there are unexplained (docs/CRI_COMPILER.md). Replace it if the real one is found.
   Assembly audit (2026-12-24): the 195 ledger rows with status `asm` are the only functions not written in C, and every source file holding
   them now states its evidence. The five without a special instruction (three in `avdisp.c`, two in `mathutil_vec.c`) were checked by hand.
@@ -203,7 +204,8 @@ No item below is open work: each is a measured limit of the evidence. How the cl
 
 | What | Count | Why it stays |
 |---|---|---|
-| Compiler-diff devices | 1 | the scripted driving line in `enemy_ctrl_d.c`: which two points it measured cannot be known; ASM_POLICY 3b |
+| Compiler-diff devices | 2 | the scripted driving line in `enemy_ctrl_d.c`: which two points it measured cannot be known; the step values in `cftfx.c`: no form gives their register order; ASM_POLICY 3b |
+| Build settings of single files | 13 | each measured: CRI_COMPILER.md for the CRI files, the rest in TU_COLLAPSE.md; `units.json` lists them |
 | Inferred `volatile` variables | 2 | timer index and sound step: probably original, not proved; ASM_POLICY 3b, owner's decision of 2026-12-25 |
 | Stand-ins for stripped functions | 45 | the retail link removed the functions; docs/LOST_CODE.md |
 | Inferred CRI compiler | 1 | GC/1.3.2cri is a model, not CRI's own build; docs/CRI_COMPILER.md |

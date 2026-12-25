@@ -2095,10 +2095,6 @@
       "gxutil_set_vtx_attr_fmt_list"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "collapsed": true,
     "split_next_for": {
       "GFZP01": {
@@ -11102,17 +11098,7 @@
       "MPV_Init"
     ],
     "status": "matching",
-    "collapsed": true,
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on",
-      "-str",
-      "reuse,readonly",
-      "-inline",
-      "auto,deferred",
-      "-pragma \"inline_bottom_up off\"",
-      "-inline level=8"
-    ]
+    "collapsed": true
   },
   {
     "module": "movie_module",
@@ -11419,14 +11405,6 @@
       "MWSFSFX_Finish",
       "mwsfsfx_SfxErrCbFn",
       "MWSFSFX_Init"
-    ],
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on",
-      "-str",
-      "reuse,readonly",
-      "-inline",
-      "auto,deferred"
     ]
   },
   {

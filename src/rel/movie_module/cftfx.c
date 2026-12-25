@@ -1,3 +1,4 @@
+#include "must_match.h"
 #include "sofdec/cft.h"
 #include "types.h"
 #include "byte_order.h"
@@ -257,8 +258,6 @@ void CFTFX_Ycc420plnToZ32(CFTYcc420Planar *source, CFTZOutput *destination, u32 
     const u8 *luma;
     u32 *output0;
     u32 *output1;
-    /* COMPILER STAND-IN, not original code: the stride is computed twice and rewind in two steps, which gives
-     * the three step values retail's registers. */
     s32 output_skip;
     s32 y_step;
     s32 rewind;
@@ -271,9 +270,17 @@ void CFTFX_Ycc420plnToZ32(CFTYcc420Planar *source, CFTZOutput *destination, u32 
     height = destination->height / 4;
     output1 = output0 + 8;
     output_skip = destination->pitch - destination->image_width;
+#ifdef MUST_MATCH
+    /* WARNING: compiler-diff device, not original code: the step is computed twice and rewind in two assignments. The plain
+     * form with a u32 pointer (y_step = source->y_stride / sizeof(u32), y_step * 4 back) has every instruction right and
+     * three registers rotated: r26 to r28, 9 words (docs/ASM_POLICY.md 3b). */
     rewind = source->y_stride & ~3;
     y_step = source->y_stride & ~3;
     rewind = (rewind << 2) & ~15;
+#else
+    y_step = source->y_stride & ~3;
+    rewind = y_step * 4;
+#endif
 
     for (y = 0; y < height; y++) {
         for (x = 0; x < width; x++) {

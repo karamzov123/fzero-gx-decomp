@@ -2,7 +2,7 @@
 #define MUST_MATCH_H
 
 /* MUST_MATCH is defined only for the compiler that rebuilds the retail executables. It confines the last compiler-diff
- * device (docs/ASM_POLICY.md, 3b): with any other compiler that place is ordinary C and the device does not exist.
+ * devices (docs/ASM_POLICY.md, 3b): with any other compiler those places are ordinary C and the devices do not exist.
  * The Super Smash Bros. Melee decompilation uses a macro of the same name for the same purpose. */
 #ifdef __MWERKS__
 #define MUST_MATCH 1
