@@ -1026,19 +1026,15 @@ void effect_exit_coli_particle(EffectObject *effect) {
 void effect_init_drift_ptcl(EffectObject *obj) {
     EffectObject *self = obj;
     if (self->timer == 0) {
-        u32 s = effect_rand_seed * 0x41c64e6d + 0x3039;
         u32 r;
-        effect_rand_seed = s;
-        r = (s >> 16) & 0x7fff;
+        r = effect_rand15();
         self->timer = (s32)(60.0f * (0.1f + (f32)r / 32767.0f));
     }
 
     {
         f32 t = car_get_speed(self->car_index);
-        u32 s = effect_rand_seed * 0x41c64e6d + 0x3039;
         u32 r;
-        effect_rand_seed = s;
-        r = (s >> 16) & 0x7fff;
+        r = effect_rand15();
         self->per_type_vec_a.x = 0.05f * ((f32)r / 32767.0f);
         self->per_type_vec_a.y = 0.07 + t / 20000.0f;
     }
@@ -1227,13 +1223,11 @@ void effect_exit_carstab_srip01(EffectObject *effect) {
 
 void effect_init_car_thunder01(EffectObject *effect) {
     if (effect->timer == 0) {
-        u32 seed = (0x41C64E6D * effect_rand_seed) + 0x3039;
 
         f32 value;
         f32 scaled;
 
-        effect_rand_seed = seed;
-        value = (seed >> 16) & 0x7FFF;
+        value = effect_rand15();
         scaled = 0.25f * (value / 32767.0f);
         effect->timer = 60.0f * (0.08f + scaled);
     }
@@ -1494,8 +1488,7 @@ void effect_update_rocket_start_e3scn(EffectObject *effect) {
     spawn.pos.z -= dz;
     mathutil_vec_to_pitch_yaw(&dir, &spawn.rot.x, &spawn.rot.y);
     spawn.scale = 0.3f;
-    effect_rand_seed = effect_rand_seed * 0x41C64E6D + 12345;
-    spawn.scale_target = 0.3f + (0.2f * (((effect_rand_seed >> 16) & 0x7FFF) / 32767.0f));
+    spawn.scale_target = 0.3f + (0.2f * (effect_rand15() / 32767.0f));
     spawn.color = effect->color;
     effect_spawn(&spawn);
 }
@@ -1678,15 +1671,12 @@ void effect_exit_rstart_e3scn_ptclfrag(EffectObject *effect) {
 
 /* fzgx:begin effect_init_rstart_e3scn_ring */
 void effect_init_rstart_e3scn_ring(EffectObject *effect) {
-    u32 next;
 
     u32 random;
     f32 r;
 
-    next = (1103515245 * effect_rand_seed) + 12345;
-    random = (next >> 16) & 0x7FFF;
+    random = effect_rand15();
     r = 0.1f * (random / 32767.0f);
-    effect_rand_seed = next;
     effect->timer = (s32)(60.0f * (0.125f + r));
 }
 /* fzgx:end effect_init_rstart_e3scn_ring */
@@ -1763,11 +1753,9 @@ void effect_exit_rstart_e3scn_ring(EffectObject *effect) {
 
 /* fzgx:begin effect_init_car_front_thunder */
 void effect_init_car_front_thunder(EffectObject *obj) {
-    u32 seed = effect_rand_seed * 1103515245 + 12345;
-    f32 r = ((seed >> 16) & 0x7FFF) / 32767.0f;
+    f32 r = effect_rand15() / 32767.0f;
     f64 d = 10.0 * (r - 3.0);
 
-    effect_rand_seed = seed;
     obj->timer = 150.0 + d;
     obj->per_type_int = obj->timer - 20;
 }
@@ -1917,13 +1905,10 @@ void effect_exit_car_front_thunder(EffectObject *effect) {
 
 /* fzgx:begin effect_init_car_front_thunder_out */
 void effect_init_car_front_thunder_out(EffectObject *effect) {
-    u32 seed;
     f32 normalized;
     f64 value;
 
-    seed = effect_rand_seed * 0x41c64e6d + 0x3039;
-    effect_rand_seed = seed;
-    normalized = ((seed >> 16) & 0x7fff) / 32767.0f;
+    normalized = effect_rand15() / 32767.0f;
     value = 10.0 * (normalized - 3.0);
     effect->timer = value + 50.0;
 }
@@ -2350,8 +2335,7 @@ void effect_update_car_repair(EffectObject *effect)
         effect->color.y += 0.05f * -effect->color.y;
         effect->color.z += 0.05f * -effect->color.z;
     } else {
-        effect_rand_seed = effect_rand_seed * 0x41C64E6D + 12345;
-        random = 0.5f + (0.1f * (((effect_rand_seed >> 16) & 0x7FFF) / 32767.0f));
+        random = 0.5f + (0.1f * (effect_rand15() / 32767.0f));
         effect->color.x = (204.0f * (0.5f * (1.0f + random))) / 255.0f;
         effect->color.y = (85.0f * random) / 255.0f;
         effect->color.z = 0.0f;
@@ -2408,13 +2392,10 @@ void effect_init_car_spark(EffectObject *self) {
     self->intensity = 255.0f;
     if (self->model != 0) {
         f32 init_scale;
-        effect_rand_seed = effect_rand_seed * 1103515245 + 12345;
         init_scale = 1.0f;
-        self->rot.x = (effect_rand_seed >> 16) & 0x7fff;
-        effect_rand_seed = effect_rand_seed * 1103515245 + 12345;
-        self->rot.y = (effect_rand_seed >> 16) & 0x7fff;
-        effect_rand_seed = effect_rand_seed * 1103515245 + 12345;
-        self->rot.z = (effect_rand_seed >> 16) & 0x7fff;
+        self->rot.x = effect_rand15();
+        self->rot.y = effect_rand15();
+        self->rot.z = effect_rand15();
         self->scale = init_scale;
     }
     self->flags |= 0x40000000;
@@ -2473,8 +2454,7 @@ void effect_update_car_spark(EffectObject *obj) {
         mathutil_mtxA_rigid_inv_tf_point(&obj->pos, &pos);
         mathutil_mtxA_rigid_inv_tf_vec(&obj->vel, &vel);
         if (pos.y < -0.5f) {
-            effect_rand_seed = effect_rand_seed * 1103515245 + 12345;
-            vel.y = -1.0f * vel.y + (vel.y * (((effect_rand_seed >> 16) & 0x7FFF) / 32767.0f - 0.5));
+            vel.y = -1.0f * vel.y + (vel.y * (effect_rand15() / 32767.0f - 0.5));
             mathutil_mtxA_tf_vec(&up, &up);
             vel.x = vel.x + (0.2 * up.x * vel.y);
             vel.y = vel.y + (0.2 * up.y * vel.y);
@@ -2502,12 +2482,9 @@ void effect_update_car_spark(EffectObject *obj) {
         obj->vel.y *= len;
         obj->vel.z *= len;
         len = length(&obj->vel);
-        effect_rand_seed = effect_rand_seed * 1103515245 + 12345;
-        obj->vel.x += 0.1f * (len * (((effect_rand_seed >> 16) & 0x7FFF) / 32767.0f - 0.5f));
-        effect_rand_seed = effect_rand_seed * 1103515245 + 12345;
-        obj->vel.y += 0.1f * (len * (((effect_rand_seed >> 16) & 0x7FFF) / 32767.0f - 0.5f));
-        effect_rand_seed = effect_rand_seed * 1103515245 + 12345;
-        obj->vel.z += 0.1f * (len * (((effect_rand_seed >> 16) & 0x7FFF) / 32767.0f - 0.5f));
+        obj->vel.x += 0.1f * (len * (effect_rand15() / 32767.0f - 0.5f));
+        obj->vel.y += 0.1f * (len * (effect_rand15() / 32767.0f - 0.5f));
+        obj->vel.z += 0.1f * (len * (effect_rand15() / 32767.0f - 0.5f));
         obj->vel.y += -0.03f;
         obj->pos.x += obj->vel.x;
         obj->pos.y += obj->vel.y;
@@ -2518,8 +2495,7 @@ void effect_update_car_spark(EffectObject *obj) {
             mathutil_mtxA_rigid_inv_tf_point(&obj->pos, &pos);
             mathutil_mtxA_rigid_inv_tf_vec(&obj->vel, &vel);
             if (pos.y < -0.5f) {
-                effect_rand_seed = effect_rand_seed * 1103515245 + 12345;
-                vel.y = -1.0f * vel.y + (vel.y * (((effect_rand_seed >> 16) & 0x7FFF) / 32767.0f - 0.5));
+                vel.y = -1.0f * vel.y + (vel.y * (effect_rand15() / 32767.0f - 0.5));
                 vel.z = 0.95f * vel.z;
             }
             mathutil_mtxA_tf_point(&pos, &obj->pos);
@@ -2643,13 +2619,11 @@ void effect_draw_car_spark(EffectObject *effect) {
 void effect_init_car_thunder02(EffectObject *effect) {
     if (effect->per_type_state == 1) {
         if (effect->timer == 0) {
-            effect_rand_seed = effect_rand_seed * 0x41C64E6D + 12345;
-            effect->timer = (s32)(60.0f * (0.4f + (0.25f * (((effect_rand_seed >> 16) & 0x7FFF) / 32767.0f))));
+            effect->timer = (s32)(60.0f * (0.4f + (0.25f * (effect_rand15() / 32767.0f))));
         }
     } else {
         if (effect->timer == 0) {
-            effect_rand_seed = effect_rand_seed * 0x41C64E6D + 12345;
-            effect->timer = (s32)(60.0f * (0.08f + (0.25f * (((effect_rand_seed >> 16) & 0x7FFF) / 32767.0f))));
+            effect->timer = (s32)(60.0f * (0.08f + (0.25f * (effect_rand15() / 32767.0f))));
         }
     }
 }
@@ -2791,6 +2765,28 @@ void effect_draw_car_thunder02(EffectObject *object) {
 }
 /* fzgx:end effect_draw_car_thunder02 */
 
+/* The material of the glow sprites: one intensity texture in the constant colour, added to the picture. */
+static inline void effect_set_glow_material(AvModel *model) {
+    gx_cache_set_num_chans(0);
+    gx_cache_set_cull_mode(0);
+    gx_cache_set_tex_coord_gen2(0, 1, 4, 60, 0, 125);
+    gx_cache_set_tev_order(0, 0, 0, 255);
+    gx_cache_set_tev_swap_mode(0, 0, 0);
+    gx_cache_set_tev_kcolor_sel(0, 12);
+    gx_cache_set_tev_kalpha_sel(0, 28);
+    gx_cache_set_tev_direct(0);
+    gx_cache_set_tev_color_in(0, 15, 15, 15, 14);
+    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_alpha_in(0, 7, 6, 4, 7);
+    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_num_tev_stages(1);
+    gx_cache_set_num_tex_gens(1);
+    gx_cache_set_z_mode(1, 3, 0);
+    gxutil_set_fog_enable(0);
+    gx_cache_set_blend_mode(1, 4, 1, 0);
+    gx_cache_load_tex_obj(model->textureObjects, 0);
+}
+
 /* fzgx:begin effect_draw_car_thunder02_node */
 #include "mathutil_lc.h"
 static BackgroundCurveKey effect_car_thunder02_curve_x[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
@@ -2921,24 +2917,7 @@ void effect_draw_car_thunder02_node(OrdTblNode *node) {
     radius = 1.0f + base;
     gain = 0.125f + (0.5f * base);
     brightness = 255.0f * (gain * (1.0f + random));
-    gx_cache_set_num_chans(0);
-    gx_cache_set_cull_mode(0);
-    gx_cache_set_tex_coord_gen2(0, 1, 4, 60, 0, 125);
-    gx_cache_set_tev_order(0, 0, 0, 255);
-    gx_cache_set_tev_swap_mode(0, 0, 0);
-    gx_cache_set_tev_kcolor_sel(0, 12);
-    gx_cache_set_tev_kalpha_sel(0, 28);
-    gx_cache_set_tev_direct(0);
-    gx_cache_set_tev_color_in(0, 15, 15, 15, 14);
-    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(0, 7, 6, 4, 7);
-    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_num_tev_stages(1);
-    gx_cache_set_num_tex_gens(1);
-    gx_cache_set_z_mode(1, 3, 0);
-    gxutil_set_fog_enable(0);
-    gx_cache_set_blend_mode(1, 4, 1, 0);
-    gx_cache_load_tex_obj(model->textureObjects, 0);
+    effect_set_glow_material(model);
     memset(&sprite, 0, sizeof(sprite));
     colorR = brightness * effect->color.x;
     colorG = brightness * effect->color.y;
@@ -3007,8 +2986,7 @@ void effect_exit_car_thunder02(EffectObject *effect) {
 /* fzgx:begin effect_init_car_thunder03 */
 void effect_init_car_thunder03(EffectObject *effect) {
     if (effect->timer == 0) {
-        effect_rand_seed = effect_rand_seed * 0x41C64E6D + 12345;
-        effect->timer = (s32)(60.0f * (0.3f + (0.25f * (((effect_rand_seed >> 16) & 0x7FFF) / 32767.0f))));
+        effect->timer = (s32)(60.0f * (0.3f + (0.25f * (effect_rand15() / 32767.0f))));
     }
 }
 /* fzgx:end effect_init_car_thunder03 */
@@ -3077,10 +3055,8 @@ void effect_update_car_thunder03(EffectObject *effect) {
 
     effect->intensity = 0.5f * effect->timer;
     {
-        u32 seed = effect_rand_seed * 0x41C64E6D + 0x3039;
 
-        effect_rand_seed = seed;
-        t = 0.8f + (0.2f * (((seed >> 16) & 0x7FFF) / 32767.0f));
+        t = 0.8f + (0.2f * (effect_rand15() / 32767.0f));
     }
     effect->color.x = (255.0f * (0.5f * (1.0f + t))) / 255.0f;
     effect->color.y = (85.0f * t) / 255.0f;
@@ -3150,26 +3126,9 @@ void effect_draw_car_thunder03(EffectObject *effect) {
     base = 0.1f * effect->intensity;
     radius = 1.0f + base;
     half = 0.5f * base;
-    brightness = 255.0f * ((0.125f + half) * (1.0f + (((effect_rand_seed = effect_rand_seed * 0x41c64e6d + 0x3039) >> 16) & 0x7fff) / 32767.0f));
+    brightness = 255.0f * ((0.125f + half) * (1.0f + effect_rand15() / 32767.0f));
 
-    gx_cache_set_num_chans(0);
-    gx_cache_set_cull_mode(0);
-    gx_cache_set_tex_coord_gen2(0, 1, 4, 60, 0, 125);
-    gx_cache_set_tev_order(0, 0, 0, 255);
-    gx_cache_set_tev_swap_mode(0, 0, 0);
-    gx_cache_set_tev_kcolor_sel(0, 12);
-    gx_cache_set_tev_kalpha_sel(0, 28);
-    gx_cache_set_tev_direct(0);
-    gx_cache_set_tev_color_in(0, 15, 15, 15, 14);
-    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(0, 7, 6, 4, 7);
-    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_num_tev_stages(1);
-    gx_cache_set_num_tex_gens(1);
-    gx_cache_set_z_mode(1, 3, 0);
-    gxutil_set_fog_enable(0);
-    gx_cache_set_blend_mode(1, 4, 1, 0);
-    gx_cache_load_tex_obj(glow->textureObjects, 0);
+    effect_set_glow_material(glow);
 
     memset(&light, 0, sizeof(light));
     red = brightness * effect->color.x;
@@ -3383,9 +3342,7 @@ void effect_draw_bg_thunder01(EffectObject *effect)
 
     if (effect->per_type_int > 0) {
         if (!(effect->per_type_int & 1)) {
-            u32 seed = effect_rand_seed * 1103515245 + 12345;
-            effect_rand_seed = seed;
-            effect->rot.x = (s32)((seed >> 16) & 0x7FFF) % 4;
+            effect->rot.x = (s32)effect_rand15() % 4;
         }
         switch (effect->rot.x) {
         case 0:
@@ -3460,34 +3417,23 @@ void effect_draw_bg_thunder01(EffectObject *effect)
 
 /* fzgx:begin effect_init_car_leaf */
 void effect_init_car_leaf(EffectObject *effect) {
-    u32 value;
 
     if (effect->timer == 0) {
-        value = effect_rand_seed * 1103515245 + 12345;
-        effect_rand_seed = value;
-        effect->timer = 210.0 + 60.0f * (((value >> 16) & 0x7fff) / 32767.0f);
+        effect->timer = 210.0 + 60.0f * (effect_rand15() / 32767.0f);
     }
 
     effect->cleared_halfword = 0;
     if (0.0f == effect->scale) {
         f64 prod;
-        value = effect_rand_seed * 1103515245 + 12345;
-        effect_rand_seed = value;
-        prod = 0.02 * (((value >> 16) & 0x7fff) / 32767.0f);
+        prod = 0.02 * (effect_rand15() / 32767.0f);
         effect->scale = prod + 0.02;
     }
 
-    value = effect_rand_seed * 1103515245 + 12345;
-    effect_rand_seed = value;
-    effect->rot.x = (value >> 16) & 0x7fff;
+    effect->rot.x = effect_rand15();
 
-    value = effect_rand_seed * 1103515245 + 12345;
-    effect_rand_seed = value;
-    effect->rot.y = (value >> 16) & 0x7fff;
+    effect->rot.y = effect_rand15();
 
-    value = effect_rand_seed * 1103515245 + 12345;
-    effect_rand_seed = value;
-    effect->rot.z = (value >> 16) & 0x7fff;
+    effect->rot.z = effect_rand15();
 }
 /* fzgx:end effect_init_car_leaf */
 
@@ -3878,17 +3824,14 @@ void effect_init_car_jump_ptcl(EffectObject *object) {
     f32 t;
 
     if (object->timer == 0) {
-        effect_rand_seed = effect_rand_seed * 0x41c64e6d + 0x3039;
         object->timer = (60.0f *
-            (0.1f + ((effect_rand_seed >> 16) & 0x7fff) / 32767.0f));
+            (0.1f + effect_rand15() / 32767.0f));
     }
 
-    effect_rand_seed = effect_rand_seed * 0x41c64e6d + 0x3039;
-    t = 0.03f * (((effect_rand_seed >> 16) & 0x7fff) / 32767.0f);
+    t = 0.03f * (effect_rand15() / 32767.0f);
     object->per_type_vec_a.x = 0.07f + t;
 
-    effect_rand_seed = effect_rand_seed * 0x41c64e6d + 0x3039;
-    t = 0.1f * (((effect_rand_seed >> 16) & 0x7fff) / 32767.0f);
+    t = 0.1f * (effect_rand15() / 32767.0f);
     object->per_type_vec_a.y = 0.07f + t;
 }
 /* fzgx:end effect_init_car_jump_ptcl */
@@ -4320,15 +4263,12 @@ const u32 effect_unused_all_ones_pair[2] = {0xFFFFFFFF, 0xFFFFFFFF};
 #endif
 
 void effect_init_car_water(EffectObject *obj) {
-    u32 random;
 
     if (obj->timer == 0) {
         u32 timer_rand;
         f32 ratio;
 
-        random = effect_rand_seed * 0x41C64E6D + 0x3039;
-        effect_rand_seed = random;
-        timer_rand = (random >> 16) & 0x7FFF;
+        timer_rand = effect_rand15();
         ratio = timer_rand / 32767.0f;
         obj->timer = 30.0 + 60.0f * ratio;
     }
@@ -4353,15 +4293,9 @@ void effect_init_car_water(EffectObject *obj) {
         obj->scale = (5.0f * (f32)(0.02 + da)) * (0.5 + db);
     }
 
-    random = effect_rand_seed * 0x41C64E6D + 0x3039;
-    effect_rand_seed = random;
-    obj->rot.x = (random >> 16) & 0x7FFF;
-    random = effect_rand_seed * 0x41C64E6D + 0x3039;
-    effect_rand_seed = random;
-    obj->rot.y = (random >> 16) & 0x7FFF;
-    random = effect_rand_seed * 0x41C64E6D + 0x3039;
-    effect_rand_seed = random;
-    obj->rot.z = (random >> 16) & 0x7FFF;
+    obj->rot.x = effect_rand15();
+    obj->rot.y = effect_rand15();
+    obj->rot.z = effect_rand15();
 }
 /* fzgx:end effect_init_car_water */
 
@@ -4547,10 +4481,7 @@ void effect_init_car_spin_atk(EffectObject *obj) {
     Vec3 d;
 
     if (obj->timer == 0) {
-        u32 r;
-        r = effect_rand_seed * 0x41C64E6D + 0x3039;
-        effect_rand_seed = r;
-        obj->timer = 60.0f * (0.2f + (0.2f * (((r >> 16) & 0x7FFF) / 32767.0f)));
+        obj->timer = 60.0f * (0.2f + (0.2f * (effect_rand15() / 32767.0f)));
     }
     car_get_pos(obj->car_index, &a);
     car_get_model_mtx(obj->car_index, b);
@@ -4650,8 +4581,7 @@ void effect_update_car_spin_atk(EffectObject *e) {
     mathutil_mtxA_tf_point(&offset, &e->pos);
 
     e->intensity = 0.5f * e->timer;
-    effect_rand_seed = effect_rand_seed * 0x41C64E6D + 12345;
-    rnd = 0.8f + (0.2f * (((effect_rand_seed >> 16) & 0x7FFF) / 32767.0f));
+    rnd = 0.8f + (0.2f * (effect_rand15() / 32767.0f));
     e->color.x = 255.0f * (0.5f * (1.0f + rnd)) / 255.0f;
     scale = 136.0f * rnd / 255.0f;
     e->color.y = scale;
@@ -4817,24 +4747,7 @@ void effect_draw_car_spin_atk_node(OrdTblNode *node) {
             radius *= 0.4f;
             brightness *= 1.5f;
         }
-        gx_cache_set_num_chans(0);
-        gx_cache_set_cull_mode(0);
-        gx_cache_set_tex_coord_gen2(0, 1, 4, 60, 0, 125);
-        gx_cache_set_tev_order(0, 0, 0, 255);
-        gx_cache_set_tev_swap_mode(0, 0, 0);
-        gx_cache_set_tev_kcolor_sel(0, 12);
-        gx_cache_set_tev_kalpha_sel(0, 28);
-        gx_cache_set_tev_direct(0);
-        gx_cache_set_tev_color_in(0, 15, 15, 15, 14);
-        gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-        gx_cache_set_tev_alpha_in(0, 7, 6, 4, 7);
-        gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
-        gx_cache_set_num_tev_stages(1);
-        gx_cache_set_num_tex_gens(1);
-        gx_cache_set_z_mode(1, 3, 0);
-        gxutil_set_fog_enable(0);
-        gx_cache_set_blend_mode(1, 4, 1, 0);
-        gx_cache_load_tex_obj(model->textureObjects, 0);
+        effect_set_glow_material(model);
         memset(&sprite, 0, 24);
         red_f = brightness * effect->color.x;
         green_f = brightness * effect->color.y;
@@ -5404,12 +5317,9 @@ void effect_exit_car_break_ball(EffectObject *effect) {
 
 /* fzgx:begin effect_init_car_break_ball_bomb */
 void effect_init_car_break_ball_bomb(EffectObject *object) {
-    u32 next;
 
     if (object->timer == 0) {
-        next = effect_rand_seed * 0x41C64E6D + 0x3039;
-        effect_rand_seed = next;
-        object->timer = 60.0f * (0.3f + (0.25f * (((next >> 16) & 0x7FFF) / 32767.0f)));
+        object->timer = 60.0f * (0.3f + (0.25f * (effect_rand15() / 32767.0f)));
     }
 }
 /* fzgx:end effect_init_car_break_ball_bomb */
@@ -5509,26 +5419,9 @@ void effect_draw_car_break_ball_bomb_node(OrdTblNode *event) {
     effect = ((EffectNode *)event)->effect;
     model = EFFECT_MODEL(EFFECT_MODEL_21);
     base = 0.1f * effect->intensity;
-    brightness = 255.0f * ((0.125f + (0.5f * base)) * (1.0f + (((effect_rand_seed = effect_rand_seed * 0x41c64e6d + 0x3039) >> 16) & 0x7fff) / 32767.0f));
+    brightness = 255.0f * ((0.125f + (0.5f * base)) * (1.0f + effect_rand15() / 32767.0f));
 
-    gx_cache_set_num_chans(0);
-    gx_cache_set_cull_mode(0);
-    gx_cache_set_tex_coord_gen2(0, 1, 4, 60, 0, 125);
-    gx_cache_set_tev_order(0, 0, 0, 255);
-    gx_cache_set_tev_swap_mode(0, 0, 0);
-    gx_cache_set_tev_kcolor_sel(0, 12);
-    gx_cache_set_tev_kalpha_sel(0, 28);
-    gx_cache_set_tev_direct(0);
-    gx_cache_set_tev_color_in(0, 15, 15, 15, 14);
-    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(0, 7, 6, 4, 7);
-    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_num_tev_stages(1);
-    gx_cache_set_num_tex_gens(1);
-    gx_cache_set_z_mode(1, 3, 0);
-    gxutil_set_fog_enable(0);
-    gx_cache_set_blend_mode(1, 4, 1, 0);
-    gx_cache_load_tex_obj(model->textureObjects, 0);
+    effect_set_glow_material(model);
 
     memset(&light, 0, sizeof(light));
     red = brightness * effect->color.x;

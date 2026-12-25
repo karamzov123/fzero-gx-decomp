@@ -1589,6 +1589,16 @@ s32 game_update_finish_wait(void)
 u16 game_after_finish_frames = 0;
 #endif
 
+/* What a step of the race mode asks for: 4 keeps the pause menu closed, 2 ends the game. */
+static inline void game_apply_step_flags(u32 flags) {
+    if (flags & 4) {
+        game_step_blocks_pause_menu = 1;
+    }
+    if (flags & 2) {
+        game_request_exit();
+    }
+}
+
 void to_gameover_event(void *context) {
 
     if (fade_is_active() == 0) {
@@ -1600,9 +1610,10 @@ void to_gameover_event(void *context) {
             game_step_blocks_pause_menu = 0;
             if (object->race_exit != 0) {
                 result = object->race_exit(object);
-                if (result & 4) game_step_blocks_pause_menu = 1;
-                if (result & 2) game_request_exit();
-                if (result & 1) return;
+                game_apply_step_flags(result);
+                if (result & 1) {
+                    return;
+                }
             }
             game_race_exit_pending = 0;
         }
@@ -2737,10 +2748,28 @@ static inline void game_free_faces(void) {
     }
 }
 
-void setting_gap(void *context)
-{
+/* The exit step of the race; the step says whether it is done, ends the game or keeps the pause menu closed. */
+static inline void game_call_race_exit(void) {
     GameStepFn func;
     u32 flags;
+
+    game_race_state.race_frames = 0;
+    if (game_race_exit_pending != 0) {
+        func = game_race_state.race_exit;
+        game_step_blocks_pause_menu = 0;
+        if (func != NULL) {
+            flags = func(&game_race_state);
+            game_apply_step_flags(flags);
+            if (flags & 1) {
+                return;
+            }
+        }
+        game_race_exit_pending = 0;
+    }
+}
+
+void setting_gap(void *context)
+{
 
     if (--game_gap_countdown_frames == 0) {
         game_next_submode = SMD_GAME_CUSTOMIZE;
@@ -2749,26 +2778,7 @@ void setting_gap(void *context)
         phys_restart();
         ghost_setup_race(0);
         game_free_faces();
-        game_race_state.race_frames = 0;
-        if (game_race_exit_pending != 0) {
-            func = game_race_state.race_exit;
-            game_step_blocks_pause_menu = 0;
-            if (func != NULL) {
-                flags = func(&game_race_state);
-                if (flags & 4) {
-                    game_step_blocks_pause_menu = 1;
-                }
-                if (flags & 2) {
-                    game_request_exit();
-                }
-                if (flags & 1) {
-                    /* Retail skips the 3C08 clear by branching straight to the shared tail. */
-                    goto keep;
-                }
-            }
-            game_race_exit_pending = 0;
-        }
-    keep:
+        game_call_race_exit();
         if (game_race_state.mode == 1) {
             game_race_state.machine_stock--;
         }
@@ -2787,19 +2797,10 @@ void setting_gap(void *context)
 /* next_stage_gap: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
-static void game_goto_setting(void)
-{
-    TaskManager *manager;
+/* Frees the pictures of the result screen and loads those of the race menu. */
+static inline void game_swap_result_bitmaps(void) {
     Car *car;
 
-    if (game_exit_requested != 0) {
-        return;
-    }
-    game_exit_requested = 1;
-    fade_begin(0, 0x1E, game_ui_event_manager);
-    game_restart_is_replay = 0;
-    sound_fade_flags |= 0x2C;
-    sprite_reset_objects();
     if (mode_current != MD_TITLE && mode_current != MD_REPLAY) {
         car = car_get_port_data((s8)car_get_own_player_index());
         if (car == NULL) {
@@ -2810,6 +2811,21 @@ static void game_goto_setting(void)
         bitmap_free_keep_heap(0x99);
         bitmap_load_to_heap(0x94, 1);
     }
+}
+
+static void game_goto_setting(void)
+{
+    TaskManager *manager;
+
+    if (game_exit_requested != 0) {
+        return;
+    }
+    game_exit_requested = 1;
+    fade_begin(0, 0x1E, game_ui_event_manager);
+    game_restart_is_replay = 0;
+    sound_fade_flags |= 0x2C;
+    sprite_reset_objects();
+    game_swap_result_bitmaps();
     game_reset_arrow_timers();
     game_going_to_settings = 1;
     game_gap_countdown_frames = 0x3C;
@@ -2820,8 +2836,6 @@ static void game_goto_setting(void)
 
 void next_stage_gap(void *context)
 {
-    GameStepFn func;
-    u32 flags;
 
     if (--game_gap_countdown_frames == 0) {
         game_next_submode = SMD_GAME_COURSE_INTRO;
@@ -2830,26 +2844,7 @@ void next_stage_gap(void *context)
         phys_restart();
         ghost_setup_race(0);
         game_free_faces();
-        game_race_state.race_frames = 0;
-        if (game_race_exit_pending != 0) {
-            func = game_race_state.race_exit;
-            game_step_blocks_pause_menu = 0;
-            if (func != NULL) {
-                flags = func(&game_race_state);
-                if (flags & 4) {
-                    game_step_blocks_pause_menu = 1;
-                }
-                if (flags & 2) {
-                    game_request_exit();
-                }
-                if (flags & 1) {
-                    /* Retail skips the 3C08 clear by branching straight to the shared tail. */
-                    goto keep;
-                }
-            }
-            game_race_exit_pending = 0;
-        }
-    keep:
+        game_call_race_exit();
         event_finish_current();
     }
 }
@@ -2873,7 +2868,6 @@ static inline void game_save_prev_places(RaceState *gs)
 static void game_goto_next_stage(void)
 {
     TaskManager *manager;
-    Car *car;
 
     if (game_exit_requested != 0) {
         return;
@@ -2883,16 +2877,7 @@ static void game_goto_next_stage(void)
     game_restart_is_replay = 0;
     sound_fade_flags |= 0x2C;
     sprite_reset_objects();
-    if (mode_current != MD_TITLE && mode_current != MD_REPLAY) {
-        car = car_get_port_data((s8)car_get_own_player_index());
-        if (car == NULL) {
-            car = car_get_data(0);
-        }
-        bitmap_free_keep_heap(bitmap_chara_by_chara_id[sels_get_car_chara_id(car->kind)]);
-        bitmap_free_keep_heap(0x97);
-        bitmap_free_keep_heap(0x99);
-        bitmap_load_to_heap(0x94, 1);
-    }
+    game_swap_result_bitmaps();
     game_reset_arrow_timers();
     game_going_next_stage = 1;
     game_gap_countdown_frames = 0x3C;
@@ -2906,7 +2891,6 @@ void GameRestart_gap(s32 is_replay)
 {
     u32 old;
     s32 skip_course_view;
-    GameStepFn func;
     u32 flags;
 
     if (--game_gap_countdown_frames == 0) {
@@ -2921,26 +2905,7 @@ void GameRestart_gap(s32 is_replay)
         phys_restart();
         ghost_setup_race(is_replay);
         game_free_faces();
-        game_race_state.race_frames = 0;
-        if (game_race_exit_pending != 0) {
-            func = game_race_state.race_exit;
-            game_step_blocks_pause_menu = 0;
-            if (func != NULL) {
-                flags = func(&game_race_state);
-                if (flags & 4) {
-                    game_step_blocks_pause_menu = 1;
-                }
-                if (flags & 2) {
-                    game_request_exit();
-                }
-                if (flags & 1) {
-                    /* Retail skips the 3C08 clear by branching straight to the shared tail. */
-                    goto keep;
-                }
-            }
-            game_race_exit_pending = 0;
-        }
-    keep:
+        game_call_race_exit();
         if (is_replay == 0 && game_race_state.mode == 1) {
             game_race_state.machine_stock--;
         }
@@ -2961,7 +2926,6 @@ void GameRestart_gap(s32 is_replay)
 static void game_restart(s32 is_replay)
 {
     TaskManager *manager;
-    Car *car;
 
     if (game_exit_requested != 0) {
         return;
@@ -2971,16 +2935,7 @@ static void game_restart(s32 is_replay)
     game_restart_is_replay = is_replay;
     sound_fade_flags |= 0x2C;
     sprite_reset_objects();
-    if (mode_current != MD_TITLE && mode_current != MD_REPLAY) {
-        car = car_get_port_data((s8)car_get_own_player_index());
-        if (car == NULL) {
-            car = car_get_data(0);
-        }
-        bitmap_free_keep_heap(bitmap_chara_by_chara_id[sels_get_car_chara_id(car->kind)]);
-        bitmap_free_keep_heap(0x97);
-        bitmap_free_keep_heap(0x99);
-        bitmap_load_to_heap(0x94, 1);
-    }
+    game_swap_result_bitmaps();
     game_reset_arrow_timers();
     game_gap_countdown_frames = 0x3C;
     manager = event_set_manager(game_ui_event_manager);
@@ -4658,12 +4613,7 @@ void game_setup_race_start(void)
     game_step_blocks_pause_menu = 0;
     if (game_race_state.race_setup != NULL) {
         result = game_race_state.race_setup(&game_race_state);
-        if (result & 4) {
-            game_step_blocks_pause_menu = 1;
-        }
-        if (result & 2) {
-            game_request_exit();
-        }
+        game_apply_step_flags(result);
         if (result & 1) {
             return;
         }
@@ -5084,12 +5034,7 @@ void game_mode_main(void)
     game_step_blocks_pause_menu = 0;
     if (game_race_state.race_update != NULL) {
         result = game_race_state.race_update(&game_race_state);
-        if (result & 4) {
-            game_step_blocks_pause_menu = 1;
-        }
-        if (result & 2) {
-            game_request_exit();
-        }
+        game_apply_step_flags(result);
         if (result & 1) {
             return;
         }
@@ -5098,12 +5043,7 @@ void game_mode_main(void)
         game_step_blocks_pause_menu = 0;
         if (game_race_state.race_update_paused != NULL) {
             result = game_race_state.race_update_paused();
-            if (result & 4) {
-                game_step_blocks_pause_menu = 1;
-            }
-            if (result & 2) {
-                game_request_exit();
-            }
+            game_apply_step_flags(result);
             if (result & 1) {
                 return;
             }
@@ -5164,12 +5104,7 @@ void game_mode_main(void)
             game_step_blocks_pause_menu = 0;
         if (game_race_state.race_exit != NULL) {
             result = game_race_state.race_exit();
-            if (result & 4) {
-                game_step_blocks_pause_menu = 1;
-            }
-            if (result & 2) {
-                game_request_exit();
-            }
+            game_apply_step_flags(result);
             if (result & 1) {
                 return;
             }
@@ -5979,12 +5914,7 @@ void game_race_start_init(void)
         game_step_blocks_pause_menu = 0;
         if (func != NULL) {
             flags = func(&game_race_state);
-            if (flags & 4) {
-                game_step_blocks_pause_menu = 1;
-            }
-            if (flags & 2) {
-                game_request_exit();
-            }
+            game_apply_step_flags(flags);
             if (flags & 1) {
                 return;
             }
@@ -6057,12 +5987,7 @@ void game_race_start_main(void)
         game_step_blocks_pause_menu = 0;
         if (func != NULL) {
             flags = func(&game_race_state);
-            if (flags & 4) {
-                game_step_blocks_pause_menu = 1;
-            }
-            if (flags & 2) {
-                game_request_exit();
-            }
+            game_apply_step_flags(flags);
             if (flags & 1) {
                 return;
             }
@@ -6243,12 +6168,7 @@ void game_race_main(void)
     game_step_blocks_pause_menu = 0;
     if (game_race_state.race_main != NULL) {
         result = game_race_state.race_main(&game_race_state);
-        if (result & 4) {
-            game_step_blocks_pause_menu = 1;
-        }
-        if (result & 2) {
-            game_request_exit();
-        }
+        game_apply_step_flags(result);
         if (result & 1) {
             return;
         }
@@ -6483,12 +6403,7 @@ void game_race_result_main(void)
     game_step_blocks_pause_menu = 0;
     if (game_race_state.race_result_main != NULL) {
         result = game_race_state.race_result_main(&game_race_state);
-        if (result & 4) {
-            game_step_blocks_pause_menu = 1;
-        }
-        if (result & 2) {
-            game_request_exit();
-        }
+        game_apply_step_flags(result);
         if (result & 1) {
             return;
         }
@@ -6675,12 +6590,7 @@ void game_fail_result_main(void)
     game_step_blocks_pause_menu = 0;
     if (game_race_state.fail_result_main != NULL) {
         result = game_race_state.fail_result_main(&game_race_state);
-        if (result & 4) {
-            game_step_blocks_pause_menu = 1;
-        }
-        if (result & 2) {
-            game_request_exit();
-        }
+        game_apply_step_flags(result);
         if (result & 1) {
             return;
         }

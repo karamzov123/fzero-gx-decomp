@@ -1,3 +1,4 @@
+#include "dolphin/card.h"
 #include "rel/main_rel/sprite_api.h"
 #include "game/shop_item.h"
 #include "rel/main_rel/car_api.h"
@@ -1213,12 +1214,12 @@ static inline void customize_move_choice(s32 controller, u8 *choice) {
     }
 }
 static inline void customize_choose_card_state(s32 save_result, int allow_missing) {
-    if (save_result == -6 || save_result == -13) {
+    if (save_result == CARD_RESULT_BROKEN || save_result == CARD_RESULT_ENCODING) {
         if (save_attempts > 1) save_state = 26;
         else save_state = 8;
-    } else if (save_result == 0 || (allow_missing && save_result == -3)) {
+    } else if (save_result == 0 || (allow_missing && save_result == CARD_RESULT_NOCARD)) {
         save_state = 2;
-    } else if (save_result == -2) {
+    } else if (save_result == CARD_RESULT_WRONGDEVICE) {
         save_state = 28;
     } else {
         save_state = 26;
@@ -1323,7 +1324,7 @@ void customize_memcard_load_main(void) {
             if (save_frame == 0) sound_se_play(0xA9010600);
             customize_draw_white_window();
 #if VERSION != VERSION_JPN
-            if (save_result == -13 || save_result == -6)
+            if (save_result == CARD_RESULT_ENCODING || save_result == CARD_RESULT_BROKEN)
                 customize_draw_card_message(customize_card_corrupted_texts[main_language]);
             else
 #endif

@@ -611,8 +611,7 @@ void EnemyTotalControlMain(CarBody *cars) {
             cpu->start_hold_timer--;
             if (cpu->start_hold_timer == 0 ||
                 (cpu->start_hold_timer < 120 &&
-                 (enemy_ctrl_random_seed = enemy_ctrl_random_seed * 0x41C64E6D + 0x3039,
-                  ((enemy_ctrl_random_seed >> 16) & 0x7FFF) < 273))) {
+                 cpu_rand() < 273)) {
                 cpu->flags &= ~0x08000000;
                 cpu->start_hold_timer = 0;
             }

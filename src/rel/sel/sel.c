@@ -2749,6 +2749,19 @@ void sel_init_setting_cursor(RaceSelect *obj) {
 /* fzgx:begin sel_update_practice_settings */
 #include "game/pad.h"
 
+/* Steps a menu value round: over max is 0, below 0 is max. */
+static inline s16 sel_wrap(s32 value, s32 max) {
+    return value > max ? 0 : value < 0 ? max : value;
+}
+
+/* The sound of a menu value that has changed; the text starts to blink anew. */
+static inline void sel_note_change(s16 old, s16 value) {
+    if (old != value) {
+        sound_se_play(0xA9010000);
+        game_menu_frame_count = 0;
+    }
+}
+
 s16 sel_update_practice_settings(RaceSelect *state) {
     s32 value_delta;
     s16 setting;
@@ -2788,13 +2801,10 @@ s16 sel_update_practice_settings(RaceSelect *state) {
         step = (s16)cursor_delta;
         do {
             next_cursor = state->setting_cursor + step;
-            state->setting_cursor = next_cursor > 8 ? 0 : next_cursor < 0 ? 8 : next_cursor;
+            state->setting_cursor = sel_wrap(next_cursor, 8);
         } while ((s16)sels_is_practice_setting_disabled(state->setting_cursor) != 0);
     }
-    if (old_cursor != state->setting_cursor) {
-        sound_se_play(0xA9010000);
-        game_menu_frame_count = 0;
-    }
+    sel_note_change(old_cursor, state->setting_cursor);
     decide_delta = 0;
     if (state->setting_cursor == 8) {
         for (k = 0; k < 4; k++) {
@@ -2840,65 +2850,44 @@ s16 sel_update_practice_settings(RaceSelect *state) {
         case 4:
             old = state->cpu_num;
             next = old + (s16)value_delta;
-            state->cpu_num = next > 29 ? 0 : next < 0 ? 29 : next;
-            if (old != state->cpu_num) {
-                sound_se_play(0xA9010000);
-                game_menu_frame_count = 0;
-            }
+            state->cpu_num = sel_wrap(next, 29);
+            sel_note_change(old, state->cpu_num);
             break;
         case 6:
             old = state->layout_3p;
             next = old + (s16)value_delta;
-            state->layout_3p = next > 1 ? 0 : next < 0 ? 1 : next;
-            if (old != state->layout_3p) {
-                sound_se_play(0xA9010000);
-                game_menu_frame_count = 0;
-            }
+            state->layout_3p = sel_wrap(next, 1);
+            sel_note_change(old, state->layout_3p);
             break;
         case 3:
             old = state->cpu_on;
             next = old + (s16)value_delta;
-            state->cpu_on = next > 1 ? 0 : next < 0 ? 1 : next;
-            if (old != state->cpu_on) {
-                sound_se_play(0xA9010000);
-                game_menu_frame_count = 0;
-            }
+            state->cpu_on = sel_wrap(next, 1);
+            sel_note_change(old, state->cpu_on);
             break;
         case 1:
             old = state->handicap_on;
             next = old + (s16)value_delta;
-            state->handicap_on = next > 1 ? 0 : next < 0 ? 1 : next;
-            if (old != state->handicap_on) {
-                sound_se_play(0xA9010000);
-                game_menu_frame_count = 0;
-            }
+            state->handicap_on = sel_wrap(next, 1);
+            sel_note_change(old, state->handicap_on);
             break;
         case 7:
             old = state->split_type;
             next = old + (s16)value_delta;
-            state->split_type = next > 1 ? 0 : next < 0 ? 1 : next;
-            if (old != state->split_type) {
-                sound_se_play(0xA9010000);
-                game_menu_frame_count = 0;
-            }
+            state->split_type = sel_wrap(next, 1);
+            sel_note_change(old, state->split_type);
             break;
         case 2:
             old = state->practice_restore_on;
             next = old + (s16)value_delta;
-            state->practice_restore_on = next > 1 ? 0 : next < 0 ? 1 : next;
-            if (old != state->practice_restore_on) {
-                sound_se_play(0xA9010000);
-                game_menu_frame_count = 0;
-            }
+            state->practice_restore_on = sel_wrap(next, 1);
+            sel_note_change(old, state->practice_restore_on);
             break;
         case 0:
             old = state->practice_lap_num;
             next = old + (s16)value_delta;
-            state->practice_lap_num = next > 20 ? 0 : next < 0 ? 20 : next;
-            if (old != state->practice_lap_num) {
-                sound_se_play(0xA9010000);
-                game_menu_frame_count = 0;
-            }
+            state->practice_lap_num = sel_wrap(next, 20);
+            sel_note_change(old, state->practice_lap_num);
             break;
         case 5:
             old_class_id = state->class_id;
@@ -2911,17 +2900,11 @@ s16 sel_update_practice_settings(RaceSelect *state) {
                 if (master_unlocked) next = 3;
             }
             state->class_id = next;
-            if (old_class_id != state->class_id) {
-                sound_se_play(0xA9010000);
-                game_menu_frame_count = 0;
-            }
+            sel_note_change(old_class_id, state->class_id);
             state->chosen_class_id = state->class_id;
             break;
         }
-        if (setting != state->setting_cursor) {
-            sound_se_play(0xA9010000);
-            game_menu_frame_count = 0;
-        }
+        sel_note_change(setting, state->setting_cursor);
     }
     return result;
 }
@@ -2962,13 +2945,10 @@ s16 sel_update_vs_settings(RaceSelect *state) {
         step = (s16)cursor_delta;
         do {
             next_cursor = state->setting_cursor + step;
-            state->setting_cursor = next_cursor > 8 ? 0 : next_cursor < 0 ? 8 : next_cursor;
+            state->setting_cursor = sel_wrap(next_cursor, 8);
         } while ((s16)sels_is_vs_setting_disabled(state->setting_cursor) != 0);
     }
-    if (old_cursor != state->setting_cursor) {
-        sound_se_play(0xA9010000);
-        game_menu_frame_count = 0;
-    }
+    sel_note_change(old_cursor, state->setting_cursor);
     decide_delta = 0;
     if (state->setting_cursor == 8) {
         for (k = 0; k < 4; k++) {
@@ -3014,73 +2994,49 @@ s16 sel_update_vs_settings(RaceSelect *state) {
         case 4:
             old = state->cpu_num;
             next = old + (s16)value_delta;
-            state->cpu_num = next > 29 ? 0 : next < 0 ? 29 : next;
-            if (old != state->cpu_num) {
-                sound_se_play(0xA9010000);
-                game_menu_frame_count = 0;
-            }
+            state->cpu_num = sel_wrap(next, 29);
+            sel_note_change(old, state->cpu_num);
             break;
         case 6:
             old = state->layout_3p;
             next = old + (s16)value_delta;
-            state->layout_3p = next > 1 ? 0 : next < 0 ? 1 : next;
-            if (old != state->layout_3p) {
-                sound_se_play(0xA9010000);
-                game_menu_frame_count = 0;
-            }
+            state->layout_3p = sel_wrap(next, 1);
+            sel_note_change(old, state->layout_3p);
             break;
         case 3:
             old = state->cpu_on;
             next = old + (s16)value_delta;
-            state->cpu_on = next > 1 ? 0 : next < 0 ? 1 : next;
-            if (old != state->cpu_on) {
-                sound_se_play(0xA9010000);
-                game_menu_frame_count = 0;
-            }
+            state->cpu_on = sel_wrap(next, 1);
+            sel_note_change(old, state->cpu_on);
             break;
         case 1:
             old = state->handicap_on;
             next = old + (s16)value_delta;
-            state->handicap_on = next > 1 ? 0 : next < 0 ? 1 : next;
-            if (old != state->handicap_on) {
-                sound_se_play(0xA9010000);
-                game_menu_frame_count = 0;
-            }
+            state->handicap_on = sel_wrap(next, 1);
+            sel_note_change(old, state->handicap_on);
             break;
         case 7:
             old = state->split_type;
             next = old + (s16)value_delta;
-            state->split_type = next > 1 ? 0 : next < 0 ? 1 : next;
-            if (old != state->split_type) {
-                sound_se_play(0xA9010000);
-                game_menu_frame_count = 0;
-            }
+            state->split_type = sel_wrap(next, 1);
+            sel_note_change(old, state->split_type);
             break;
         case 2:
             old = state->vs_restore_on;
             next = old + (s16)value_delta;
-            state->vs_restore_on = next > 1 ? 0 : next < 0 ? 1 : next;
-            if (old != state->vs_restore_on) {
-                sound_se_play(0xA9010000);
-                game_menu_frame_count = 0;
-            }
+            state->vs_restore_on = sel_wrap(next, 1);
+            sel_note_change(old, state->vs_restore_on);
             break;
         case 0:
             old = state->vs_lap_num;
             next = old + (s16)value_delta;
             state->vs_lap_num = next > 20 ? 1 : next < 1 ? 20 : next;
-            if (old != state->vs_lap_num) {
-                sound_se_play(0xA9010000);
-                game_menu_frame_count = 0;
-            }
+            sel_note_change(old, state->vs_lap_num);
             break;
         case 5:
             break;
         }
-        if (setting != state->setting_cursor) {
-            sound_se_play(0xA9010000);
-            game_menu_frame_count = 0;
-        }
+        sel_note_change(setting, state->setting_cursor);
     }
     return result;
 }
