@@ -1,3 +1,4 @@
+#include "game/character_joint.h"
 #include "game/load_command.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/flag_bit.h"
@@ -203,24 +204,23 @@ char *rob_chara_names[45] = {
     "DIGI-BOY", "DAI SAN GEN", "SPADE", "DAIGOROH", "PRINCIA", "LILY", "PJ", "QQQ", "PHOENIX", "GOMAR", "SAN", "GEN",
     "INTERVIEWER",
 };
+/* The joints each skinned model follows, one per matrix of the model (BODY_JOINT_*, FACE_JOINT_*, or those of the hand and
+ * accessory skeletons), zero-filled to a multiple of four. */
 u8 rob_arrow_hi_body_joints[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
-u8 rob_arrow_hi_face_joints[20] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 16, 17, 18, 12, 13, 14, 29, 30, 31, 32, 33 };
-char rob_arrow_hi_face_joints_tail[] = "\"#$'(+,";
+u8 rob_arrow_hi_face_joints[28] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 16, 17, 18, 12, 13, 14, 29, 30, 31, 32, 33, 34, 35, 36, 39, 40, 43, 44, 0 };
 u8 rob_arrow_hi_hand_joints[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
 u8 rob_arrow_owl_joints[20] = { 2, 5, 8, 11, 14, 15, 17, 19, 20, 22, 27, 30, 34, 35, 36, 37, 41, 42, 43, 44 };
 u8 rob_arrow_1000_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
 u8 rob_arrow_500_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
 u8 rob_arrow_100_c_hara_joints[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
 u8 rob_baba_hi_body_joints[40] = { 1, 3, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 1, 3, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0 };
-u8 rob_baba_hi_face_joints[20] = { 0, 1, 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 16, 17, 18, 29, 30, 31, 32, 33 };
-char rob_baba_hi_face_joints_tail[] = "\"#$&'()*+,-";
+u8 rob_baba_hi_face_joints[32] = { 0, 1, 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 16, 17, 18, 29, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 43, 44, 45, 0 };
 u8 rob_baba_hi_hand_joints[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
 u8 rob_baba_1000_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
 u8 rob_baba_500_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
 u8 rob_baba_100_c_hara_joints[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
 u8 rob_beastman_hi_body_joints[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
-u8 rob_beastman_hi_face_joints[20] = { 0, 1, 3, 4, 5, 7, 8, 9, 10, 16, 17, 18, 12, 13, 14, 29, 30, 31, 32, 33 };
-char rob_beastman_hi_face_joints_tail[] = "\"#$&'()*+,-";
+u8 rob_beastman_hi_face_joints[32] = { 0, 1, 3, 4, 5, 7, 8, 9, 10, 16, 17, 18, 12, 13, 14, 29, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 43, 44, 45, 0 };
 u8 rob_beastman_hi_hand_joints[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
 u8 rob_beastman_1000_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
 u8 rob_beastman_500_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
@@ -257,8 +257,7 @@ u8 rob_dai_1000_hand_joints[16] = { 0, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
 u8 rob_dai_500_c_hara_joints[16] = { 1, 3, 5, 12, 13, 15, 7, 8, 10, 16, 18, 19, 21, 23, 24, 26 };
 u8 rob_dai_100_c_hara_joints[12] = { 1, 5, 12, 13, 7, 8, 16, 18, 23, 0, 0, 0 };
 u8 rob_daigoroh_hi_body_joints[40] = { 1, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0, 1, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0 };
-u8 rob_daigoroh_hi_face_joints[24] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 25, 26, 27, 21, 22, 23, 29, 30, 31 };
-char rob_daigoroh_hi_face_joints_tail[] = " !\"#$&'()*+,-/0";
+u8 rob_daigoroh_hi_face_joints[40] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 25, 26, 27, 21, 22, 23, 29, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 0 };
 u8 rob_daigoroh_hi_hand_joints[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
 u8 rob_daigoroh_katana_joints[4] = { 1, 0, 0, 0 };
 u8 rob_daigoroh_1000_c_hara_joints[20] = { 16, 18, 19, 21, 22, 23, 24, 26, 27, 1, 5, 12, 13, 15, 7, 8, 10, 0, 0, 0 };
@@ -277,18 +276,14 @@ u8 rob_don_stick_joints[4] = { 1, 0, 0, 0 };
 u8 rob_don_1000_c_hara_joints[16] = { 1, 5, 7, 8, 10, 12, 13, 15, 16, 18, 19, 21, 23, 24, 26, 0 };
 u8 rob_don_500_c_hara_joints[16] = { 1, 5, 7, 8, 10, 12, 13, 15, 16, 18, 19, 21, 23, 24, 26, 0 };
 u8 rob_don_100_c_hara_joints[8] = { 1, 5, 7, 8, 12, 13, 16, 0 };
-u8 rob_draq_hi_body_joints[16] = { 1, 5, 7, 8, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 29 };
-u8 rob_draq_hi_body_joints_tail[20] = { 32, 33, 0, 0, 1, 5, 7, 8, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 29 };
-char rob_draq_hi_body_joints_tail2[] = " !";
-u8 rob_draq_hi_face_joints[20] = { 0, 1, 3, 4, 5, 7, 8, 9, 12, 13, 14, 16, 17, 18, 29, 30, 31, 32, 33, 34 };
-u8 rob_draq_hi_face_joints_tail[8] = { 35, 36, 39, 40, 41, 43, 44, 45 };
+u8 rob_draq_hi_body_joints[40] = { 1, 5, 7, 8, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 29, 32, 33, 0, 0, 1, 5, 7, 8, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 29, 32, 33, 0, 0 };
+u8 rob_draq_hi_face_joints[28] = { 0, 1, 3, 4, 5, 7, 8, 9, 12, 13, 14, 16, 17, 18, 29, 30, 31, 32, 33, 34, 35, 36, 39, 40, 41, 43, 44, 45 };
 u8 rob_draq_hi_hand_joints[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
 u8 rob_draq_1000_c_hara_joints[20] = { 16, 23, 24, 26, 18, 19, 21, 29, 32, 1, 3, 5, 7, 8, 10, 12, 13, 15, 0, 0 };
 u8 rob_draq_500_c_hara_joints[20] = { 16, 23, 24, 26, 18, 19, 21, 29, 32, 1, 3, 5, 7, 8, 10, 12, 13, 15, 0, 0 };
 u8 rob_draq_100_c_hara_joints[8] = { 16, 1, 5, 7, 8, 10, 12, 13 };
 u8 rob_ead_hi_body_joints[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
-u8 rob_ead_hi_face_joints[24] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 21, 22, 23, 25, 26, 27, 30, 31, 32 };
-char rob_ead_hi_face_joints_tail[] = "\"#$";
+u8 rob_ead_hi_face_joints[28] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 21, 22, 23, 25, 26, 27, 30, 31, 32, 34, 35, 36, 0 };
 u8 rob_ead_hi_hand_joints[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
 u8 rob_ead_1000_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 3, 5, 7, 8, 10, 12, 13, 15 };
 u8 rob_ead_500_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
@@ -320,8 +315,7 @@ u8 rob_goma_1000_hand_joints[16] = { 0, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1
 u8 rob_goma_500_c_hara_joints[16] = { 1, 3, 5, 12, 13, 15, 7, 8, 10, 16, 23, 24, 26, 18, 19, 21 };
 u8 rob_goma_100_c_hara_joints[8] = { 1, 5, 12, 13, 7, 8, 16, 0 };
 u8 rob_gordon_hi_body_joints[40] = { 1, 3, 5, 7, 8, 10, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 3, 5, 7, 8, 10, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
-u8 rob_gordon_hi_face_joints[24] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 15, 16, 17, 18, 11, 12, 13, 14, 19, 25, 26, 27, 21, 22, 23 };
-char rob_gordon_hi_face_joints_tail[] = "/0";
+u8 rob_gordon_hi_face_joints[28] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 15, 16, 17, 18, 11, 12, 13, 14, 19, 25, 26, 27, 21, 22, 23, 47, 48, 0, 0 };
 u8 rob_gordon_hi_hand_joints[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
 u8 rob_gordon_1000_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
 u8 rob_gordon_500_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
@@ -345,8 +339,7 @@ u8 rob_interviewer_1000_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 
 u8 rob_interviewer_500_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
 u8 rob_interviewer_100_c_hara_joints[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
 u8 rob_jack_hi_body_joints[40] = { 1, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0, 1, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0 };
-u8 rob_jack_hi_face_joints[28] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 25, 26, 27, 21, 22, 23, 47, 48, 34, 35, 36, 30, 31 };
-char rob_jack_hi_face_joints_tail[] = " +,-'()";
+u8 rob_jack_hi_face_joints[36] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 25, 26, 27, 21, 22, 23, 47, 48, 34, 35, 36, 30, 31, 32, 43, 44, 45, 39, 40, 41, 0 };
 u8 rob_jack_hi_hand_joints[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
 u8 rob_jack_1000_c_hara_joints[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 3, 5, 12, 13, 15, 7, 8, 10 };
 u8 rob_jack_500_c_hara_joints[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 3, 5, 12, 13, 15, 7, 8, 10 };
@@ -358,22 +351,19 @@ u8 rob_james_1000_c_hara_joints[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 3, 5, 7, 
 u8 rob_james_500_c_hara_joints[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 3, 5, 7, 8, 10, 12, 13, 15 };
 u8 rob_james_100_c_hara_joints[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
 u8 rob_jody_hi_body_joints[40] = { 1, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0, 1, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0 };
-u8 rob_jody_hi_face_joints[24] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 25, 26, 27, 21, 22, 23, 30, 31, 32 };
-char rob_jody_hi_face_joints_tail[] = "\"#$'()+,-0/";
+u8 rob_jody_hi_face_joints[36] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 25, 26, 27, 21, 22, 23, 30, 31, 32, 34, 35, 36, 39, 40, 41, 43, 44, 45, 48, 47, 0 };
 u8 rob_jody_hi_hand_joints[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
 u8 rob_jody_1000_c_hara_joints[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 5, 12, 13, 15, 7, 8, 10, 0 };
 u8 rob_jody_500_c_hara_joints[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 5, 12, 13, 15, 7, 8, 10, 0 };
 u8 rob_jody_100_c_hara_joints[8] = { 16, 1, 5, 12, 13, 7, 8, 0 };
 u8 rob_kate_hi_body_joints[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
-u8 rob_kate_hi_face_joints[28] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 47, 48, 30, 31, 32, 34 };
-u8 rob_kate_hi_face_joints_tail[8] = { 35, 36, 39, 40, 41, 43, 44, 45 };
+u8 rob_kate_hi_face_joints[36] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 47, 48, 30, 31, 32, 34, 35, 36, 39, 40, 41, 43, 44, 45 };
 u8 rob_kate_hi_hand_joints[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
 u8 rob_kate_1000_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
 u8 rob_kate_500_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
 u8 rob_kate_100_c_hara_joints[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
 u8 rob_leon_hi_body_joints[48] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 29, 32, 35, 36, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 29, 32, 35, 36, 0, 0, 0 };
-u8 rob_leon_hi_face_joints[24] = { 0, 1, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 47, 48, 34, 35, 36, 30, 31, 32, 43, 44 };
-char rob_leon_hi_face_joints_tail[] = "-'(";
+u8 rob_leon_hi_face_joints[28] = { 0, 1, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 47, 48, 34, 35, 36, 30, 31, 32, 43, 44, 45, 39, 40, 0 };
 u8 rob_leon_hi_hand_joints[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
 u8 rob_leon_1000_c_hara_joints[20] = { 16, 23, 24, 26, 29, 32, 35, 36, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
 u8 rob_leon_500_c_hara_joints[20] = { 16, 23, 24, 26, 29, 32, 35, 36, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
@@ -391,8 +381,7 @@ u8 rob_michael_1000_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8
 u8 rob_michael_500_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
 u8 rob_michael_100_c_hara_joints[8] = { 1, 5, 7, 8, 12, 13, 16, 0 };
 u8 rob_mrs_hi_body_joints[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
-u8 rob_mrs_hi_face_joints[28] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 21, 22, 23, 25, 26, 27, 47, 48, 30, 31, 32, 34, 35 };
-char rob_mrs_hi_face_joints_tail[] = "$'()+,-";
+u8 rob_mrs_hi_face_joints[36] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 21, 22, 23, 25, 26, 27, 47, 48, 30, 31, 32, 34, 35, 36, 39, 40, 41, 43, 44, 45, 0 };
 u8 rob_mrs_hi_hand_joints[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
 u8 rob_mrs_1000_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
 u8 rob_mrs_500_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
@@ -404,14 +393,10 @@ u8 rob_neelsen_stick_joints[4] = { 1, 0, 0, 0 };
 u8 rob_neelsen_1000_c_hara_joints[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
 u8 rob_neelsen_500_c_hara_joints[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
 u8 rob_neelsen_100_c_hara_joints[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
-u8 rob_octman_hi_body_joints[52] = { 16, 23, 24, 26, 27, 18, 19, 21, 22, 43, 46, 47, 38, 41, 42, 1, 12, 13, 15, 7, 8, 10, 28, 31, 32, 33, 36, 37, 16, 23, 24, 26, 27, 18, 19, 21, 22, 43, 46, 47, 38, 41, 42, 1, 12, 13, 15, 7, 8, 10, 28, 31 };
-u8 rob_octman_hi_body_joints_tail[4] = { 32, 33, 36, 37 };
-u8 rob_octman_hi_face_joints[16] = { 0, 3, 4, 5, 7, 8, 9, 12, 13, 14, 16, 17, 18, 30, 31, 32 };
-char rob_octman_hi_face_joints_tail[] = "\"#$+,-'()";
-u8 rob_octman_1000_c_hara_joints[24] = { 1, 12, 13, 15, 7, 8, 10, 5, 28, 31, 32, 33, 36, 37, 16, 23, 24, 26, 18, 19, 21, 43, 46, 47 };
-char rob_octman_1000_c_hara_joints_tail[] = "&)*";
-u8 rob_octman_500_c_hara_joints[24] = { 1, 12, 13, 15, 7, 8, 10, 5, 28, 31, 32, 33, 36, 37, 16, 23, 24, 26, 18, 19, 21, 43, 46, 47 };
-char rob_octman_500_c_hara_joints_tail[] = "&)*";
+u8 rob_octman_hi_body_joints[56] = { 16, 23, 24, 26, 27, 18, 19, 21, 22, 43, 46, 47, 38, 41, 42, 1, 12, 13, 15, 7, 8, 10, 28, 31, 32, 33, 36, 37, 16, 23, 24, 26, 27, 18, 19, 21, 22, 43, 46, 47, 38, 41, 42, 1, 12, 13, 15, 7, 8, 10, 28, 31, 32, 33, 36, 37 };
+u8 rob_octman_hi_face_joints[28] = { 0, 3, 4, 5, 7, 8, 9, 12, 13, 14, 16, 17, 18, 30, 31, 32, 34, 35, 36, 43, 44, 45, 39, 40, 41, 0, 0, 0 };
+u8 rob_octman_1000_c_hara_joints[28] = { 1, 12, 13, 15, 7, 8, 10, 5, 28, 31, 32, 33, 36, 37, 16, 23, 24, 26, 18, 19, 21, 43, 46, 47, 38, 41, 42, 0 };
+u8 rob_octman_500_c_hara_joints[28] = { 1, 12, 13, 15, 7, 8, 10, 5, 28, 31, 32, 33, 36, 37, 16, 23, 24, 26, 18, 19, 21, 43, 46, 47, 38, 41, 42, 0 };
 u8 rob_octman_100_c_hara_joints[8] = { 1, 12, 13, 7, 8, 5, 16, 0 };
 u8 rob_pico_hi_body_joints[40] = { 1, 11, 12, 13, 6, 7, 8, 3, 5, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 1, 11, 12, 13, 6, 7, 8, 3, 5, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0 };
 u8 rob_pico_hi_face_joints[4] = { 0, 1, 10, 0 };
@@ -427,8 +412,7 @@ u8 rob_pj_1000_c_hara_joints[16] = { 1, 7, 8, 10, 12, 13, 15, 5, 16, 18, 19, 21,
 u8 rob_pj_500_c_hara_joints[16] = { 1, 7, 8, 10, 12, 13, 15, 5, 16, 18, 19, 21, 23, 24, 26, 0 };
 u8 rob_pj_100_c_hara_joints[8] = { 1, 7, 8, 12, 13, 5, 16, 0 };
 u8 rob_prisia_hi_body_joints[40] = { 1, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0, 1, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0 };
-u8 rob_prisia_hi_face_joints[28] = { 0, 1, 3, 4, 5, 7, 8, 9, 10, 16, 17, 18, 12, 13, 14, 21, 22, 23, 25, 26, 27, 34, 35, 36, 29, 30, 31, 32 };
-char rob_prisia_hi_face_joints_tail[] = "*+,-&'()0/";
+u8 rob_prisia_hi_face_joints[40] = { 0, 1, 3, 4, 5, 7, 8, 9, 10, 16, 17, 18, 12, 13, 14, 21, 22, 23, 25, 26, 27, 34, 35, 36, 29, 30, 31, 32, 42, 43, 44, 45, 38, 39, 40, 41, 48, 47, 0, 0 };
 u8 rob_prisia_hi_hand_joints[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
 u8 rob_prisia_1000_c_hara_joints[16] = { 1, 5, 12, 13, 15, 7, 8, 10, 16, 18, 19, 21, 23, 24, 26, 0 };
 u8 rob_prisia_500_c_hara_joints[16] = { 1, 5, 12, 13, 15, 7, 8, 10, 16, 18, 19, 21, 23, 24, 26, 0 };
@@ -459,22 +443,19 @@ u8 rob_san_1000_hand_joints[16] = { 0, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
 u8 rob_san_500_c_hara_joints[16] = { 1, 3, 5, 12, 13, 15, 7, 8, 10, 16, 18, 19, 21, 23, 24, 26 };
 u8 rob_san_100_c_hara_joints[12] = { 1, 5, 12, 13, 7, 8, 16, 18, 23, 0, 0, 0 };
 u8 rob_shadow_hi_body_joints[40] = { 1, 11, 12, 13, 6, 7, 8, 5, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 11, 12, 13, 6, 7, 8, 5, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
-u8 rob_shadow_hi_face_joints[20] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 16, 17, 18, 12, 13, 14, 34, 35, 36, 30, 31 };
-char rob_shadow_hi_face_joints_tail[] = " '()+,-";
+u8 rob_shadow_hi_face_joints[28] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 16, 17, 18, 12, 13, 14, 34, 35, 36, 30, 31, 32, 39, 40, 41, 43, 44, 45, 0 };
 u8 rob_shadow_hi_hand_joints[20] = { 0, 13, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 0, 0 };
 u8 rob_shadow_1000_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 12, 13, 15, 7, 8, 10, 5, 0 };
 u8 rob_shadow_500_c_hara_joints[16] = { 1, 12, 13, 15, 7, 8, 10, 5, 16, 23, 24, 26, 18, 19, 21, 0 };
 u8 rob_shadow_100_c_hara_joints[8] = { 1, 12, 13, 7, 8, 5, 16, 0 };
 u8 rob_sherlock_hi_body_joints[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
-u8 rob_sherlock_hi_face_joints[28] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 38, 39, 40, 41, 42, 43, 44, 45, 29, 30, 31, 32, 33 };
-char rob_sherlock_hi_face_joints_tail[] = "\"#$";
+u8 rob_sherlock_hi_face_joints[32] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 38, 39, 40, 41, 42, 43, 44, 45, 29, 30, 31, 32, 33, 34, 35, 36, 0 };
 u8 rob_sherlock_hi_hand_joints[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
 u8 rob_sherlock_1000_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
 u8 rob_sherlock_500_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
 u8 rob_sherlock_100_c_hara_joints[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
 u8 rob_shio_hi_body_joints[40] = { 1, 6, 7, 8, 5, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 6, 7, 8, 5, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
-u8 rob_shio_hi_face_joints[24] = { 0, 15, 16, 17, 18, 11, 12, 13, 14, 1, 3, 4, 5, 7, 8, 9, 34, 35, 36, 30, 31, 32, 43, 44 };
-u8 rob_shio_hi_face_joints_tail[4] = { 45, 39, 40, 41 };
+u8 rob_shio_hi_face_joints[28] = { 0, 15, 16, 17, 18, 11, 12, 13, 14, 1, 3, 4, 5, 7, 8, 9, 34, 35, 36, 30, 31, 32, 43, 44, 45, 39, 40, 41 };
 u8 rob_shio_hi_hand_joints[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
 u8 rob_shio_1000_c_hara_joints[16] = { 1, 7, 8, 3, 5, 12, 13, 16, 23, 24, 26, 18, 19, 21, 0, 0 };
 u8 rob_shio_1000_hand_joints[16] = { 0, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0 };
@@ -482,8 +463,7 @@ u8 rob_shio_500_c_hara_joints[16] = { 1, 7, 8, 10, 3, 5, 12, 13, 15, 16, 23, 24,
 u8 rob_shio_100_c_hara_joints[8] = { 1, 7, 8, 3, 5, 12, 13, 16 };
 u8 rob_spade_hi_body_joints[20] = { 1, 11, 12, 13, 3, 5, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0 };
 u8 rob_spade_card_ball_joints[24] = { 1, 0, 0, 0, 1, 11, 12, 13, 3, 5, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0 };
-u8 rob_spade_hi_face_joints[16] = { 0, 25, 26, 27, 21, 22, 23, 39, 40, 41, 43, 44, 45, 30, 31, 32 };
-char rob_spade_hi_face_joints_tail[] = "\"#$.0/";
+u8 rob_spade_hi_face_joints[24] = { 0, 25, 26, 27, 21, 22, 23, 39, 40, 41, 43, 44, 45, 30, 31, 32, 34, 35, 36, 46, 48, 47, 0, 0 };
 u8 rob_spade_hi_hand_joints[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
 u8 rob_spade_1000_c_hara_joints[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 12, 13, 15, 3, 5, 7, 8, 10 };
 u8 rob_spade_500_c_hara_joints[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 12, 13, 15, 3, 5, 7, 8, 10 };
@@ -495,8 +475,7 @@ u8 rob_stewart_1000_c_hara_joints[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 12, 13,
 u8 rob_stewart_500_c_hara_joints[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 12, 13, 15, 7, 8, 10, 5, 0 };
 u8 rob_stewart_100_c_hara_joints[8] = { 16, 1, 12, 13, 7, 8, 5, 0 };
 u8 rob_tanaka_hi_body_joints[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
-u8 rob_tanaka_hi_face_joints[28] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 16, 17, 18, 12, 13, 14, 19, 25, 26, 27, 21, 22, 23, 29, 30, 31, 32, 33, 34 };
-char rob_tanaka_hi_face_joints_tail[] = "#$";
+u8 rob_tanaka_hi_face_joints[32] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 16, 17, 18, 12, 13, 14, 19, 25, 26, 27, 21, 22, 23, 29, 30, 31, 32, 33, 34, 35, 36, 0, 0 };
 u8 rob_tanaka_hi_hand_joints[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
 u8 rob_tanaka_meka_joints[8] = { 2, 11, 12, 6, 7, 0, 0, 0 };
 u8 rob_tanaka_1000_c_hara_joints[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 3, 5, 7, 8, 10, 12, 13, 15 };
@@ -512,221 +491,221 @@ u8 rob_board_joints[4] = { 1, 0, 0, 0 };
 u8 rob_kataate_joints[4] = { 12, 0, 0, 0 };
 u8 rob_kataate_l_joints[4] = { 7, 0, 0, 0 };
 CharacterPart rob_falcon_hi_parts[6] = {
-    { 0, 0, "BODY", rob_falcon_hi_body_joints }, { 0, 5, "FACE", rob_falcon_hi_face_joints },
-    { 0, 10, "HANDL", rob_falcon_hi_hand_joints }, { 0, 15, "HANDR", rob_falcon_hi_hand_joints },
+    { 0, 0, "BODY", rob_falcon_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_falcon_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_falcon_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_falcon_hi_hand_joints },
     { 0, 0, "KATAATE", rob_kataate_joints }, { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_boss_hi_parts[5] = {
-    { 0, 0, "BODY", rob_boss_hi_body_joints }, { 0, 5, "FACE", rob_boss_hi_face_joints },
-    { 0, 10, "HANDL", rob_boss_hi_hand_joints }, { 0, 15, "HANDR", rob_boss_hi_hand_joints },
+    { 0, 0, "BODY", rob_boss_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_boss_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_boss_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_boss_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_goroh_hi_parts[5] = {
-    { 0, 0, "BODY", rob_goroh_hi_body_joints }, { 0, 5, "FACE", rob_goroh_hi_face_joints },
-    { 0, 10, "HANDL", rob_goroh_hi_hand_joints }, { 0, 15, "HANDR", rob_goroh_hi_hand_joints },
+    { 0, 0, "BODY", rob_goroh_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_goroh_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_goroh_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_goroh_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_pico_hi_parts[5] = {
-    { 0, 0, "BODY", rob_pico_hi_body_joints }, { 0, 5, "FACE", rob_pico_hi_face_joints },
-    { 0, 10, "HANDL", rob_pico_hi_hand_joints }, { 0, 15, "HANDR", rob_pico_hi_hand_joints },
+    { 0, 0, "BODY", rob_pico_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_pico_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_pico_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_pico_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_stewart_hi_parts[5] = {
-    { 0, 0, "BODY", rob_stewart_hi_body_joints }, { 0, 5, "FACE", rob_stewart_hi_face_joints },
-    { 0, 10, "HANDL", rob_stewart_hi_hand_joints }, { 0, 15, "HANDR", rob_stewart_hi_hand_joints },
+    { 0, 0, "BODY", rob_stewart_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_stewart_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_stewart_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_stewart_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_jody_hi_parts[7] = {
-    { 0, 0, "BODY", rob_jody_hi_body_joints }, { 0, 5, "FACE", rob_jody_hi_face_joints },
-    { 0, 10, "HANDL", rob_jody_hi_hand_joints }, { 0, 15, "HANDR", rob_jody_hi_hand_joints },
+    { 0, 0, "BODY", rob_jody_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_jody_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_jody_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_jody_hi_hand_joints },
     { 0, 0, "KATAATE_R", rob_kataate_joints }, { 0, 0, "KATAATE_L", rob_kataate_l_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_jack_hi_parts[5] = {
-    { 0, 0, "BODY", rob_jack_hi_body_joints }, { 0, 5, "FACE", rob_jack_hi_face_joints },
-    { 0, 10, "HANDL", rob_jack_hi_hand_joints }, { 0, 15, "HANDR", rob_jack_hi_hand_joints },
+    { 0, 0, "BODY", rob_jack_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_jack_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_jack_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_jack_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_octman_hi_parts[3] = {
-    { 0, 0, "BODY", rob_octman_hi_body_joints }, { 0, 5, "FACE", rob_octman_hi_face_joints },
+    { 0, 0, "BODY", rob_octman_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_octman_hi_face_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_clash_hi_parts[5] = {
-    { 0, 0, "BODY", rob_clash_hi_body_joints }, { 0, 5, "FACE", rob_clash_hi_face_joints },
-    { 0, 10, "HANDL", rob_clash_hi_hand_joints }, { 0, 15, "HANDR", rob_clash_hi_hand_joints },
+    { 0, 0, "BODY", rob_clash_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_clash_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_clash_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_clash_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_draq_hi_parts[5] = {
-    { 0, 0, "BODY", rob_draq_hi_body_joints }, { 0, 5, "FACE", rob_draq_hi_face_joints },
-    { 0, 10, "HANDL", rob_draq_hi_hand_joints }, { 0, 15, "HANDR", rob_draq_hi_hand_joints },
+    { 0, 0, "BODY", rob_draq_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_draq_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_draq_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_draq_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_neelsen_hi_parts[6] = {
-    { 0, 0, "BODY", rob_neelsen_hi_body_joints }, { 0, 5, "FACE", rob_neelsen_hi_face_joints },
-    { 0, 10, "HANDL", rob_neelsen_hi_hand_joints }, { 0, 15, "HANDR", rob_neelsen_hi_hand_joints },
+    { 0, 0, "BODY", rob_neelsen_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_neelsen_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_neelsen_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_neelsen_hi_hand_joints },
     { 0, 0, "_STICK", rob_neelsen_stick_joints }, { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_roger_hi_parts[5] = {
-    { 0, 0, "BODY", rob_roger_hi_body_joints }, { 0, 5, "FACE", rob_roger_hi_face_joints },
-    { 0, 10, "HANDL", rob_roger_hi_hand_joints }, { 0, 15, "HANDR", rob_roger_hi_hand_joints },
+    { 0, 0, "BODY", rob_roger_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_roger_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_roger_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_roger_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_beastman_hi_parts[7] = {
-    { 0, 0, "BODY", rob_beastman_hi_body_joints }, { 0, 5, "FACE", rob_beastman_hi_face_joints },
-    { 0, 10, "HANDL", rob_beastman_hi_hand_joints }, { 0, 15, "HANDR", rob_beastman_hi_hand_joints },
+    { 0, 0, "BODY", rob_beastman_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_beastman_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_beastman_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_beastman_hi_hand_joints },
     { 0, 0, "KATAATE_R", rob_kataate_joints }, { 0, 0, "KATAATE_L", rob_kataate_l_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_tanaka_hi_parts[6] = {
-    { 0, 0, "BODY", rob_tanaka_hi_body_joints }, { 0, 5, "FACE", rob_tanaka_hi_face_joints },
-    { 0, 10, "HANDL", rob_tanaka_hi_hand_joints }, { 0, 15, "HANDR", rob_tanaka_hi_hand_joints },
+    { 0, 0, "BODY", rob_tanaka_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_tanaka_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_tanaka_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_tanaka_hi_hand_joints },
     { 0, 0, "_MEKA", rob_tanaka_meka_joints }, { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_baba_hi_parts[7] = {
-    { 0, 0, "BODY", rob_baba_hi_body_joints }, { 0, 5, "FACE", rob_baba_hi_face_joints },
-    { 0, 10, "HANDL", rob_baba_hi_hand_joints }, { 0, 15, "HANDR", rob_baba_hi_hand_joints },
+    { 0, 0, "BODY", rob_baba_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_baba_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_baba_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_baba_hi_hand_joints },
     { 0, 0, "KATAATE_R", rob_kataate_joints }, { 0, 0, "KATAATE_L", rob_kataate_l_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_kate_hi_parts[5] = {
-    { 0, 0, "BODY", rob_kate_hi_body_joints }, { 0, 5, "FACE", rob_kate_hi_face_joints },
-    { 0, 10, "HANDL", rob_kate_hi_hand_joints }, { 0, 15, "HANDR", rob_kate_hi_hand_joints },
+    { 0, 0, "BODY", rob_kate_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_kate_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_kate_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_kate_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_arrow_hi_parts[6] = {
-    { 0, 0, "BODY", rob_arrow_hi_body_joints }, { 0, 5, "FACE", rob_arrow_hi_face_joints },
-    { 0, 10, "HANDL", rob_arrow_hi_hand_joints }, { 0, 15, "HANDR", rob_arrow_hi_hand_joints },
+    { 0, 0, "BODY", rob_arrow_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_arrow_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_arrow_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_arrow_hi_hand_joints },
     { 0, 0, "_OWL", rob_arrow_owl_joints }, { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_leon_hi_parts[5] = {
-    { 0, 0, "BODY", rob_leon_hi_body_joints }, { 0, 5, "FACE", rob_leon_hi_face_joints },
-    { 0, 10, "HANDL", rob_leon_hi_hand_joints }, { 0, 15, "HANDR", rob_leon_hi_hand_joints },
+    { 0, 0, "BODY", rob_leon_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_leon_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_leon_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_leon_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_gordon_hi_parts[5] = {
-    { 0, 0, "BODY", rob_gordon_hi_body_joints }, { 0, 5, "FACE", rob_gordon_hi_face_joints },
-    { 0, 10, "HANDL", rob_gordon_hi_hand_joints }, { 0, 15, "HANDR", rob_gordon_hi_hand_joints },
+    { 0, 0, "BODY", rob_gordon_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_gordon_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_gordon_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_gordon_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_michael_hi_parts[5] = {
-    { 0, 0, "BODY", rob_michael_hi_body_joints }, { 0, 5, "FACE", rob_michael_hi_face_joints },
-    { 0, 10, "HANDL", rob_michael_hi_hand_joints }, { 0, 15, "HANDR", rob_michael_hi_hand_joints },
+    { 0, 0, "BODY", rob_michael_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_michael_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_michael_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_michael_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_guster_hi_parts[5] = {
-    { 0, 0, "BODY", rob_guster_hi_body_joints }, { 0, 5, "FACE", rob_guster_hi_face_joints },
-    { 0, 10, "HANDL", rob_guster_hi_hand_joints }, { 0, 15, "HANDR", rob_guster_hi_hand_joints },
+    { 0, 0, "BODY", rob_guster_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_guster_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_guster_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_guster_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_james_hi_parts[5] = {
-    { 0, 0, "BODY", rob_james_hi_body_joints }, { 0, 5, "FACE", rob_james_hi_face_joints },
-    { 0, 10, "HANDL", rob_james_hi_hand_joints }, { 0, 15, "HANDR", rob_james_hi_hand_joints },
+    { 0, 0, "BODY", rob_james_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_james_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_james_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_james_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_blood_hi_parts[5] = {
-    { 0, 0, "BODY", rob_blood_hi_body_joints }, { 0, 5, "FACE", rob_blood_hi_face_joints },
-    { 0, 10, "HANDL", rob_blood_hi_hand_joints }, { 0, 15, "HANDR", rob_blood_hi_hand_joints },
+    { 0, 0, "BODY", rob_blood_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_blood_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_blood_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_blood_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_shadow_hi_parts[5] = {
-    { 0, 0, "BODY", rob_shadow_hi_body_joints }, { 0, 5, "FACE", rob_shadow_hi_face_joints },
-    { 0, 10, "HANDL", rob_shadow_hi_hand_joints }, { 0, 15, "HANDR", rob_shadow_hi_hand_joints },
+    { 0, 0, "BODY", rob_shadow_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_shadow_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_shadow_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_shadow_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_mrs_hi_parts[5] = {
-    { 0, 0, "BODY", rob_mrs_hi_body_joints }, { 0, 5, "FACE", rob_mrs_hi_face_joints },
-    { 0, 10, "HANDL", rob_mrs_hi_hand_joints }, { 0, 15, "HANDR", rob_mrs_hi_hand_joints },
+    { 0, 0, "BODY", rob_mrs_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_mrs_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_mrs_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_mrs_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_goma_hi_parts[5] = {
-    { 0, 0, "BODY", rob_goma_hi_body_joints }, { 0, 5, "FACE", rob_goma_hi_face_joints },
-    { 0, 10, "HANDL", rob_goma_hi_hand_joints }, { 0, 15, "HANDR", rob_goma_hi_hand_joints },
+    { 0, 0, "BODY", rob_goma_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_goma_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_goma_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_goma_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_shio_hi_parts[5] = {
-    { 0, 0, "BODY", rob_shio_hi_body_joints }, { 0, 5, "FACE", rob_shio_hi_face_joints },
-    { 0, 10, "HANDL", rob_shio_hi_hand_joints }, { 0, 15, "HANDR", rob_shio_hi_hand_joints },
+    { 0, 0, "BODY", rob_shio_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_shio_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_shio_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_shio_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_ead_hi_parts[5] = {
-    { 0, 0, "BODY", rob_ead_hi_body_joints }, { 0, 5, "FACE", rob_ead_hi_face_joints },
-    { 0, 10, "HANDL", rob_ead_hi_hand_joints }, { 0, 15, "HANDR", rob_ead_hi_hand_joints },
+    { 0, 0, "BODY", rob_ead_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_ead_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_ead_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_ead_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_zoda_hi_parts[5] = {
-    { 0, 0, "BODY", rob_zoda_hi_body_joints }, { 0, 5, "FACE", rob_zoda_hi_face_joints },
-    { 0, 10, "HANDL", rob_zoda_hi_hand_joints }, { 0, 15, "HANDR", rob_zoda_hi_hand_joints },
+    { 0, 0, "BODY", rob_zoda_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_zoda_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_zoda_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_zoda_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_billy_hi_parts[5] = {
-    { 0, 0, "BODY", rob_billy_hi_body_joints }, { 0, 5, "FACE", rob_billy_hi_face_joints },
-    { 0, 10, "HANDL", rob_billy_hi_hand_joints }, { 0, 15, "HANDR", rob_billy_hi_hand_joints },
+    { 0, 0, "BODY", rob_billy_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_billy_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_billy_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_billy_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_gazelle_hi_parts[5] = {
-    { 0, 0, "BODY", rob_gazelle_hi_body_joints }, { 0, 5, "FACE", rob_gazelle_hi_face_joints },
-    { 0, 10, "HANDL", rob_gazelle_hi_hand_joints }, { 0, 15, "HANDR", rob_gazelle_hi_hand_joints },
+    { 0, 0, "BODY", rob_gazelle_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_gazelle_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_gazelle_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_gazelle_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_rex_hi_parts[5] = {
-    { 0, 0, "BODY", rob_rex_hi_body_joints }, { 0, 5, "FACE", rob_rex_hi_face_joints },
-    { 0, 10, "HANDL", rob_rex_hi_hand_joints }, { 0, 15, "HANDR", rob_rex_hi_hand_joints },
+    { 0, 0, "BODY", rob_rex_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_rex_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_rex_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_rex_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_prisia_hi_parts[7] = {
-    { 0, 0, "BODY", rob_prisia_hi_body_joints }, { 0, 5, "FACE", rob_prisia_hi_face_joints },
-    { 0, 10, "HANDL", rob_prisia_hi_hand_joints }, { 0, 15, "HANDR", rob_prisia_hi_hand_joints },
+    { 0, 0, "BODY", rob_prisia_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_prisia_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_prisia_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_prisia_hi_hand_joints },
     { 0, 0, "KATAATE_R", rob_kataate_joints }, { 0, 0, "KATAATE_L", rob_kataate_l_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_daigoroh_hi_parts[6] = {
-    { 0, 0, "BODY", rob_daigoroh_hi_body_joints }, { 0, 5, "FACE", rob_daigoroh_hi_face_joints },
-    { 0, 10, "HANDL", rob_daigoroh_hi_hand_joints }, { 0, 15, "HANDR", rob_daigoroh_hi_hand_joints },
+    { 0, 0, "BODY", rob_daigoroh_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_daigoroh_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_daigoroh_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_daigoroh_hi_hand_joints },
     { 0, 0, "_KATANA", rob_daigoroh_katana_joints }, { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_qqq_hi_parts[5] = {
-    { 0, 0, "BODY", rob_qqq_hi_body_joints }, { 0, 5, "FACE", rob_qqq_hi_face_joints },
-    { 0, 10, "HANDL", rob_qqq_hi_hand_joints }, { 0, 15, "HANDR", rob_qqq_hi_hand_joints },
+    { 0, 0, "BODY", rob_qqq_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_qqq_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_qqq_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_qqq_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_digiboy_hi_parts[5] = {
-    { 0, 0, "BODY", rob_digiboy_hi_body_joints }, { 0, 5, "FACE", rob_digiboy_hi_face_joints },
-    { 0, 10, "HANDL", rob_digiboy_hi_hand_joints }, { 0, 15, "HANDR", rob_digiboy_hi_hand_joints },
+    { 0, 0, "BODY", rob_digiboy_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_digiboy_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_digiboy_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_digiboy_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_don_hi_parts[6] = {
-    { 0, 0, "BODY", rob_don_hi_body_joints }, { 0, 5, "FACE", rob_don_hi_face_joints },
-    { 0, 10, "HANDL", rob_don_hi_hand_joints }, { 0, 15, "HANDR", rob_don_hi_hand_joints },
+    { 0, 0, "BODY", rob_don_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_don_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_don_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_don_hi_hand_joints },
     { 0, 0, "_STICK", rob_don_stick_joints }, { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_pj_hi_parts[6] = {
-    { 0, 0, "BODY", rob_pj_hi_body_joints }, { 0, 5, "FACE", rob_pj_hi_face_joints },
-    { 0, 10, "HANDL", rob_pj_hi_hand_joints }, { 0, 15, "HANDR", rob_pj_hi_hand_joints },
+    { 0, 0, "BODY", rob_pj_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_pj_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_pj_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_pj_hi_hand_joints },
     { 0, 0, "_OP", rob_pj_op_joints }, { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_dai_hi_parts[5] = {
-    { 0, 0, "BODY", rob_dai_hi_body_joints }, { 0, 5, "FACE", rob_dai_hi_face_joints },
-    { 0, 10, "HANDL", rob_dai_hi_hand_joints }, { 0, 15, "HANDR", rob_dai_hi_hand_joints },
+    { 0, 0, "BODY", rob_dai_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_dai_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_dai_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_dai_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_san_hi_parts[5] = {
-    { 0, 0, "BODY", rob_san_hi_body_joints }, { 0, 5, "FACE", rob_san_hi_face_joints },
-    { 0, 10, "HANDL", rob_san_hi_hand_joints }, { 0, 15, "HANDR", rob_san_hi_hand_joints },
+    { 0, 0, "BODY", rob_san_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_san_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_san_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_san_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_gen_hi_parts[5] = {
-    { 0, 0, "BODY", rob_gen_hi_body_joints }, { 0, 5, "FACE", rob_gen_hi_face_joints },
-    { 0, 10, "HANDL", rob_gen_hi_hand_joints }, { 0, 15, "HANDR", rob_gen_hi_hand_joints },
+    { 0, 0, "BODY", rob_gen_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_gen_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_gen_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_gen_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_lily_hi_parts[5] = {
-    { 0, 0, "BODY", rob_lily_hi_body_joints }, { 0, 5, "FACE", rob_lily_hi_face_joints },
-    { 0, 10, "HANDL", rob_lily_hi_hand_joints }, { 0, 15, "HANDR", rob_lily_hi_hand_joints },
+    { 0, 0, "BODY", rob_lily_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_lily_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_lily_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_lily_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_spade_hi_parts[21] = {
-    { 0, 0, "BODY", rob_spade_hi_body_joints }, { 0, 5, "FACE", rob_spade_hi_face_joints },
-    { 0, 10, "HANDL", rob_spade_hi_hand_joints }, { 0, 15, "HANDR", rob_spade_hi_hand_joints },
+    { 0, 0, "BODY", rob_spade_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_spade_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_spade_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_spade_hi_hand_joints },
     { 0, 0, "_CARD_JOKER01", rob_spade_card_ball_joints }, { 0, 0, "_CARD_JOKER02", rob_spade_card_ball_joints },
     { 0, 0, "_CARD_JOKER03", rob_spade_card_ball_joints }, { 0, 0, "_CARD_JOKER04", rob_spade_card_ball_joints },
     { 0, 0, "_CARD_ACE01", rob_spade_card_ball_joints }, { 0, 0, "_CARD_ACE02", rob_spade_card_ball_joints },
@@ -738,13 +717,13 @@ CharacterPart rob_spade_hi_parts[21] = {
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_sherlock_hi_parts[5] = {
-    { 0, 0, "BODY", rob_sherlock_hi_body_joints }, { 0, 5, "FACE", rob_sherlock_hi_face_joints },
-    { 0, 10, "HANDL", rob_sherlock_hi_hand_joints }, { 0, 15, "HANDR", rob_sherlock_hi_hand_joints },
+    { 0, 0, "BODY", rob_sherlock_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_sherlock_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_sherlock_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_sherlock_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 CharacterPart rob_interviewer_hi_parts[5] = {
-    { 0, 0, "BODY", rob_interviewer_hi_body_joints }, { 0, 5, "FACE", rob_interviewer_hi_face_joints },
-    { 0, 10, "HANDL", rob_interviewer_hi_hand_joints }, { 0, 15, "HANDR", rob_interviewer_hi_hand_joints },
+    { 0, 0, "BODY", rob_interviewer_hi_body_joints }, { 0, BODY_JOINT_K_KAO, "FACE", rob_interviewer_hi_face_joints },
+    { 0, BODY_JOINT_K_TE_L, "HANDL", rob_interviewer_hi_hand_joints }, { 0, BODY_JOINT_K_TE_R, "HANDR", rob_interviewer_hi_hand_joints },
     { 0, 0, "_BOARD", rob_board_joints },
 };
 char rob_str_part_c_hara[] = "c_hara";
@@ -780,12 +759,12 @@ CharacterPart rob_blood_1000_parts[1] = { { 0, 0, rob_str_part_c_hara, rob_blood
 CharacterPart rob_shadow_1000_parts[1] = { { 0, 0, rob_str_part_c_hara, rob_shadow_1000_c_hara_joints } };
 CharacterPart rob_mrs_1000_parts[1] = { { 0, 0, rob_str_part_c_hara, rob_mrs_1000_c_hara_joints } };
 CharacterPart rob_goma_1000_parts[3] = {
-    { 0, 0, rob_str_part_c_hara, rob_goma_1000_c_hara_joints }, { 0, 10, "HANDL", rob_goma_1000_hand_joints },
-    { 0, 15, "HANDR", rob_goma_1000_hand_joints },
+    { 0, 0, rob_str_part_c_hara, rob_goma_1000_c_hara_joints }, { 0, BODY_JOINT_K_TE_L, "HANDL", rob_goma_1000_hand_joints },
+    { 0, BODY_JOINT_K_TE_R, "HANDR", rob_goma_1000_hand_joints },
 };
 CharacterPart rob_shio_1000_parts[3] = {
-    { 0, 0, rob_str_part_c_hara, rob_shio_1000_c_hara_joints }, { 0, 10, "HANDL", rob_shio_1000_hand_joints },
-    { 0, 15, "HANDR", rob_shio_1000_hand_joints },
+    { 0, 0, rob_str_part_c_hara, rob_shio_1000_c_hara_joints }, { 0, BODY_JOINT_K_TE_L, "HANDL", rob_shio_1000_hand_joints },
+    { 0, BODY_JOINT_K_TE_R, "HANDR", rob_shio_1000_hand_joints },
 };
 CharacterPart rob_ead_1000_parts[1] = { { 0, 0, rob_str_part_c_hara, rob_ead_1000_c_hara_joints } };
 CharacterPart rob_zoda_1000_parts[1] = { { 0, 0, rob_str_part_c_hara, rob_zoda_1000_c_hara_joints } };
@@ -803,16 +782,16 @@ CharacterPart rob_don_1000_parts[2] = {
 };
 CharacterPart rob_pj_1000_parts[2] = { { 0, 0, rob_str_part_c_hara, rob_pj_1000_c_hara_joints }, { 0, 0, "_OP", rob_pj_op_joints } };
 CharacterPart rob_dai_1000_parts[3] = {
-    { 0, 0, rob_str_part_c_hara, rob_dai_1000_c_hara_joints }, { 0, 10, "HANDL", rob_dai_1000_hand_joints },
-    { 0, 15, "HANDR", rob_dai_1000_hand_joints },
+    { 0, 0, rob_str_part_c_hara, rob_dai_1000_c_hara_joints }, { 0, BODY_JOINT_K_TE_L, "HANDL", rob_dai_1000_hand_joints },
+    { 0, BODY_JOINT_K_TE_R, "HANDR", rob_dai_1000_hand_joints },
 };
 CharacterPart rob_san_1000_parts[3] = {
-    { 0, 0, rob_str_part_c_hara, rob_san_1000_c_hara_joints }, { 0, 10, "HANDL", rob_san_1000_hand_joints },
-    { 0, 15, "HANDR", rob_san_1000_hand_joints },
+    { 0, 0, rob_str_part_c_hara, rob_san_1000_c_hara_joints }, { 0, BODY_JOINT_K_TE_L, "HANDL", rob_san_1000_hand_joints },
+    { 0, BODY_JOINT_K_TE_R, "HANDR", rob_san_1000_hand_joints },
 };
 CharacterPart rob_gen_1000_parts[3] = {
-    { 0, 0, rob_str_part_c_hara, rob_gen_1000_c_hara_joints }, { 0, 10, "HANDL", rob_gen_1000_hand_joints },
-    { 0, 15, "HANDR", rob_gen_1000_hand_joints },
+    { 0, 0, rob_str_part_c_hara, rob_gen_1000_c_hara_joints }, { 0, BODY_JOINT_K_TE_L, "HANDL", rob_gen_1000_hand_joints },
+    { 0, BODY_JOINT_K_TE_R, "HANDR", rob_gen_1000_hand_joints },
 };
 CharacterPart rob_lily_1000_parts[1] = { { 0, 0, rob_str_part_c_hara, rob_lily_1000_c_hara_joints } };
 CharacterPart rob_spade_1000_parts[17] = {
@@ -2502,7 +2481,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
         if (strstr(part->model_name, "KATANA") != NULL &&
             (strstr(strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion), "INT_")) != NULL) {
             av_disp_reset_model_mtxs(node, 0);
-            mathutil_mtxA_mult_right(rob->slots[ROB_BODY].skeleton->joints[1].mtx);
+            mathutil_mtxA_mult_right(rob->slots[ROB_BODY].skeleton->joints[BODY_JOINT_C_MUNE].mtx);
             mathutil_mtxA_translate_xyz(0.2025f, 0.065f, 0.085f);
             mathutil_mtxA_rotate_z(-0x8000);
             mathutil_mtxA_rotate_y(0x560B);
@@ -2542,11 +2521,11 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
                 eye = NULL;
             }
             for (k = 0, o = out; k < node->matrixCount; k++, o++) {
-                if (lip != NULL && skeleton == rob->slots[ROB_FACE].skeleton && part->joints[k] >= 1 && part->joints[k] <= 18) {
+                if (lip != NULL && skeleton == rob->slots[ROB_FACE].skeleton && part->joints[k] >= FACE_JOINT_AGO_B && part->joints[k] <= FACE_JOINT_U_RIP_R_C) {
                     joint = &lip->joints[part->joints[k]];
-                } else if (eye != NULL && skeleton == rob->slots[ROB_FACE].skeleton && part->joints[k] >= 28 &&
-                    part->joints[k] <= 48) {
-                    joint = &eye->joints[part->joints[k]] - 27;
+                } else if (eye != NULL && skeleton == rob->slots[ROB_FACE].skeleton && part->joints[k] >= FACE_JOINT_MABUTA_U &&
+                    part->joints[k] <= FACE_JOINT_EYE_L) {
+                    joint = &eye->joints[part->joints[k]] - FACE_TO_EYE_JOINT;
                 } else {
                     joint = &skeleton->joints[part->joints[k]];
                 }
@@ -2610,7 +2589,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
         if (extra_model != NULL) {
             base = rob->slots[ROB_BODY].skeleton->joints;
             rob_calc_mtxA_world(rob);
-            mathutil_mtxA_mult_right(base[5].mtx);
+            mathutil_mtxA_mult_right(base[BODY_JOINT_K_KAO].mtx);
             mathutil_mtxA_translate_xyz(0.05 * zero, 0.05 * zero, 0.05 * zero);
             mathutil_mtxA_rotate_z(0);
             mathutil_mtxA_rotate_y(0);
@@ -2631,7 +2610,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
         if (extra_model != NULL && n >= 86 && n <= 357) {
             base = rob->slots[ROB_BODY].skeleton->joints;
             rob_calc_mtxA_world(rob);
-            mathutil_mtxA_mult_right(base[15].mtx);
+            mathutil_mtxA_mult_right(base[BODY_JOINT_K_TE_R].mtx);
             mathutil_mtxA_translate_xyz(0.05f, 0.005f, -0.0175f);
             mathutil_mtxA_rotate_z(-0x2000);
             mathutil_mtxA_rotate_y(-0x293E);
@@ -2656,7 +2635,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
                 for (r = ra, prev = rob_wheel_prev_z_pos_x, w = 0, mtx = &mathutilData->mtxA[0][0];
                     w < 2; w++, r++, prev++) {
                     mathutil_mtxA_from_mtxB_translate(&rob->pos);
-                    mathutil_mtxA_mult_right(joint[21].mtx);
+                    mathutil_mtxA_mult_right(joint[BODY_JOINT_K_ASI_R].mtx);
                     mathutil_mtxA_get_translate_vec(mtx, &v);
                     mathutil_mtxA_translate(r);
                     mathutil_mtxA_rotate_x(rob_wheel_angle);
@@ -2676,7 +2655,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
                 for (r = rb, prev = rob_wheel_prev_z_neg_x, w = 0, mtx = &mathutilData->mtxA[0][0];
                     w < 2; w++, r++, prev++) {
                     mathutil_mtxA_from_mtxB_translate(&rob->pos);
-                    mathutil_mtxA_mult_right(joint[26].mtx);
+                    mathutil_mtxA_mult_right(joint[BODY_JOINT_K_ASI_L].mtx);
                     mathutil_mtxA_get_translate_vec(mtx, &v);
                     mathutil_mtxA_translate(r);
                     mathutil_mtxA_rotate_x(rob_wheel_angle);

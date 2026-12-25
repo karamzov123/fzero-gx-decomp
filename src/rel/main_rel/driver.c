@@ -1,5 +1,6 @@
 #include "rel/main_rel/motasglist_b_api.h"
 #include "game/car_id.h"
+#include "game/character_joint.h"
 #include "game/main_rel/car_flags.h"
 #include "game/float_constants.h"
 #include "runtime/va_list.h"
@@ -57,7 +58,10 @@ extern void driver_update_head(Driver *driver, CarBody *veh);
 extern void mathutil_mtxA_to_euler_zyx(void *self);
 extern void driver_update_arm(Driver *obj, CarBody *body, s32 side);
 
-DriverJointIds driver_joint_ids = {0x00, 0x01, 0x05, 0x07, 0x08, 0x0C, 0x0D, 0x10, 0x12, 0x17};
+DriverJointIds driver_joint_ids = {
+    BODY_JOINT_C_HARA, BODY_JOINT_C_MUNE, BODY_JOINT_K_KAO, BODY_JOINT_C_KATA_L, BODY_JOINT_UDE_L,
+    BODY_JOINT_C_KATA_R, BODY_JOINT_UDE_R, BODY_JOINT_C_KOSI, BODY_JOINT_C_MOMO_R, BODY_JOINT_C_MOMO_L,
+};
 
 void driver_load_for_cars(Car *cars, u32 count) {
     Car *car;
@@ -312,14 +316,14 @@ void driver_init_pose(Driver *obj, Skeleton *src, s8 kind, s8 type, Vec3 *seat) 
         for (i = 0; i < 10; i++, joints++) {
             mathutil_mtx_copy(src->joints[((s8 *)&driver_joint_ids)[i]].mtx, *joints);
         }
-        obj->hand_offset[0].x = src->joints[9].mtx[0][3];
-        obj->hand_offset[0].y = src->joints[9].mtx[1][3];
-        obj->hand_offset[0].z = src->joints[9].mtx[2][3];
-        obj->hand_offset[1].x = src->joints[14].mtx[0][3];
-        obj->hand_offset[1].y = src->joints[14].mtx[1][3];
-        obj->hand_offset[1].z = src->joints[14].mtx[2][3];
-        obj->upper_arm = src->joints[8].length;
-        obj->forearm = src->joints[9].length;
+        obj->hand_offset[0].x = src->joints[BODY_JOINT_L_TE_L].mtx[0][3];
+        obj->hand_offset[0].y = src->joints[BODY_JOINT_L_TE_L].mtx[1][3];
+        obj->hand_offset[0].z = src->joints[BODY_JOINT_L_TE_L].mtx[2][3];
+        obj->hand_offset[1].x = src->joints[BODY_JOINT_L_TE_R].mtx[0][3];
+        obj->hand_offset[1].y = src->joints[BODY_JOINT_L_TE_R].mtx[1][3];
+        obj->hand_offset[1].z = src->joints[BODY_JOINT_L_TE_R].mtx[2][3];
+        obj->upper_arm = src->joints[BODY_JOINT_UDE_L].length;
+        obj->forearm = src->joints[BODY_JOINT_L_TE_L].length;
     } else {
         f32 (*joints)[3][4];
         s32 j;

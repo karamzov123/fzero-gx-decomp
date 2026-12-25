@@ -62,8 +62,8 @@ extern f32 camera_car_sound_gains[8];
 // camera_view_preset_offsets: .data size 0x2CC, 1 refs from camera.c (own data block)
 extern CameraViewSet camera_view_preset_offsets[6];
 
-// camera_unused_ascending_bytes: .data size 0xC, 1 refs from camera.c (own data block)
-extern u8 camera_unused_ascending_bytes[0xC];
+// camera_driver_joint_ids: .data size 0xC, 1 refs from camera.c (own data block)
+extern u8 camera_driver_joint_ids[0xC];
 
 
 /* The getter returns the zero-extended flag in the word-sized ABI. */

@@ -1,3 +1,4 @@
+#include "game/character_joint.h"
 #include "game/controller_kind.h"
 #include "game/main_rel/car_flags.h"
 #include "game/replay_event_names.h"
@@ -233,8 +234,10 @@ void camera_reset_view(GameCamera *cam, f32 asp) {
 }
 
 /* camera.c .data before GameCameraExec's jump table, in retail order */
-u8 camera_unused_ascending_bytes[0xC] = {
-    0x00, 0x01, 0x05, 0x07, 0x08, 0x0C, 0x0D, 0x10, 0x12, 0x17, 0x00, 0x00
+/* this file's copy of driver_joint_ids (driver.c), from a header; nothing reads it */
+u8 camera_driver_joint_ids[0xC] = {
+    BODY_JOINT_C_HARA, BODY_JOINT_C_MUNE, BODY_JOINT_K_KAO, BODY_JOINT_C_KATA_L, BODY_JOINT_UDE_L,
+    BODY_JOINT_C_KATA_R, BODY_JOINT_UDE_R, BODY_JOINT_C_KOSI, BODY_JOINT_C_MOMO_R, BODY_JOINT_C_MOMO_L,
 };
 static char *camera_view_replay_event_names[8] = REPLAY_EVENT_NAMES;
 /* the table of camera_get_view_preset */

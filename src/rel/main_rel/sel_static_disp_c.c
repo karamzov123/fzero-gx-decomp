@@ -262,7 +262,7 @@ static NamePage english_pages[4] = {
     { wide_symbols, sizeof(wide_symbols) / 2 },
     { wide_digits, sizeof(wide_digits) / 2 },
 };
-s32 sel_static_disp_unused_s32_four = 4;
+s32 english_page_count = 4;
 #elif VERSION == VERSION_PAL
 static NamePage english_pages[4] = {
     { english_wide_upper, sizeof(english_wide_upper) / 2 },

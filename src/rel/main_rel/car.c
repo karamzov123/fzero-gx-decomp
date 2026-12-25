@@ -1,3 +1,4 @@
+#include "game/character_joint.h"
 #include "game/controller_kind.h"
 #include "game/machine_kinds.h"
 #include "game/load_command.h"
@@ -532,7 +533,11 @@ static char *car_link_state_names[45] = {
     "COURSEVIEW_OK", "LINKREQ", "LINKSTANDBY", "LINKOK", "LINK", "PAUSE", "ERROR"
 };
 /* small ids in ascending order; nothing reads them */
-static u8 car_unread_ids[12] = {0, 1, 5, 7, 8, 12, 13, 16, 18, 23, 0, 0};
+/* this file's copy of driver_joint_ids (driver.c), from a header; nothing reads it */
+static u8 car_driver_joint_ids[12] = {
+    BODY_JOINT_C_HARA, BODY_JOINT_C_MUNE, BODY_JOINT_K_KAO, BODY_JOINT_C_KATA_L, BODY_JOINT_UDE_L,
+    BODY_JOINT_C_KATA_R, BODY_JOINT_UDE_R, BODY_JOINT_C_KOSI, BODY_JOINT_C_MOMO_R, BODY_JOINT_C_MOMO_L,
+};
 static char *car_replay_event_names[8] = REPLAY_EVENT_NAMES;
 static u8 car_unread_4_bytes[4] = {0x06, 0x08, 0x00, 0x00};
 static f32 car_skip_draw_screen_size = 5.0f;

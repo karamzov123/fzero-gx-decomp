@@ -66,6 +66,11 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
       narrowing / hidden-reference / non-variadic callers (`parts_get_car_name`, `car_get_name`, `JpegDecReadScanHeader`,
       `gx_cache_set_tex_copy_dst` in `screen_effect.c`, `__CARDGetFontEncode`, `CARDSetDiskID`, `__open_file`, `OSReport` in `usr_put.c`)
       carry host-matching `#else` prototypes alongside their MWCC evidence prototypes.
+  - **Lists read past their end (2026-12-25): 22 -> 0.** `rob.c` reads one joint per skin matrix of a model, but the symbol map had cut 23
+    joint lists in two, some ends typed as text (`"\"#$'(+,"` is 34, 35, 36, 39, 40, 43, 44). Retail's layout put the end behind the start, so the
+    match hid it; a port would have read another object. They are whole again, checked against the matrix counts of all character models
+    on the disc (420 parts, none longer than its list). The other data nothing refers to was read: leftovers of the original, not cut-off ends.
+    Joint numbers have the names of the `.skl` files (`game/character_joint.h`).
   - **Tables stored as raw bytes (`tools/consolidate/padded_tables.py`, 2026-12-23): 12 -> 0.** A recovered struct with `u8 pad[N]` whose
     initializer holds the data keeps floats and words as big-endian bytes. `type_table.py` rewrites them from the built regional bytes.
   - **Pointers held in 32-bit integers (2026-12-23)**: `gcc -std=c11 -fsyntax-only` reports them as `int-to-pointer`/`pointer-to-int`.

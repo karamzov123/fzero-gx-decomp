@@ -1,3 +1,4 @@
+#include "game/character_joint.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "dol/av.h"
@@ -282,13 +283,26 @@ static u32 accessory_chara_ids[98] = {
 
 /* .data 3FFBC: per part bone index (records of 0x18C bytes) */
 static u32 accessory_joint_ids[98] = {
-    18, 23, 1, 1, 1, 1, 1, 1, 16, 11, 5, 5, 5, 1, 16, 1,
-    1, 1, 1, 1, 1, 1, 1, 1, 16, 16, 1, 16, 16, 1, 1, 1,
-    11, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
-    11, 6, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 1, 1, 18,
-    23, 1, 1, 1, 1, 16, 16, 1, 1, 5, 5, 5, 1, 1, 1, 16,
-    1, 1, 1, 1, 18, 23, 5, 5, 1, 16, 16, 18, 23, 1, 1, 19,
-    24, 1,
+    BODY_JOINT_C_MOMO_R, BODY_JOINT_C_MOMO_L, BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE,
+    BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_C_KOSI, BODY_JOINT_K_WAKI_R,
+    BODY_JOINT_K_KAO, BODY_JOINT_K_KAO, BODY_JOINT_K_KAO, BODY_JOINT_C_MUNE, BODY_JOINT_C_KOSI,
+    BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE,
+    BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_C_KOSI,
+    BODY_JOINT_C_KOSI, BODY_JOINT_C_MUNE, BODY_JOINT_C_KOSI, BODY_JOINT_C_KOSI, BODY_JOINT_C_MUNE,
+    BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_K_WAKI_R, BODY_JOINT_K_KAO, BODY_JOINT_K_KAO,
+    BODY_JOINT_K_KAO, BODY_JOINT_K_KAO, BODY_JOINT_K_KAO, BODY_JOINT_K_KAO, BODY_JOINT_K_KAO,
+    BODY_JOINT_K_KAO, BODY_JOINT_K_KAO, BODY_JOINT_K_KAO, BODY_JOINT_K_KAO, BODY_JOINT_K_KAO,
+    BODY_JOINT_K_KAO, BODY_JOINT_K_KAO, BODY_JOINT_K_KAO, BODY_JOINT_K_WAKI_R, BODY_JOINT_K_WAKI_L,
+    BODY_JOINT_K_KAO, BODY_JOINT_K_KAO, BODY_JOINT_K_KAO, BODY_JOINT_K_KAO, BODY_JOINT_K_KAO,
+    BODY_JOINT_K_KAO, BODY_JOINT_K_KAO, BODY_JOINT_K_KAO, BODY_JOINT_K_KAO, BODY_JOINT_K_KAO,
+    BODY_JOINT_K_KAO, BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_C_MOMO_R, BODY_JOINT_C_MOMO_L,
+    BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_C_KOSI,
+    BODY_JOINT_C_KOSI, BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_K_KAO, BODY_JOINT_K_KAO,
+    BODY_JOINT_K_KAO, BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_C_KOSI,
+    BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE, BODY_JOINT_C_MOMO_R,
+    BODY_JOINT_C_MOMO_L, BODY_JOINT_K_KAO, BODY_JOINT_K_KAO, BODY_JOINT_C_MUNE, BODY_JOINT_C_KOSI,
+    BODY_JOINT_C_KOSI, BODY_JOINT_C_MOMO_R, BODY_JOINT_C_MOMO_L, BODY_JOINT_C_MUNE, BODY_JOINT_C_MUNE,
+    BODY_JOINT_SUNE_R, BODY_JOINT_SUNE_L, BODY_JOINT_C_MUNE,
 };
 
 /* .data 40144: update order of each kind */
@@ -1548,7 +1562,7 @@ void accessory_update_gordon_eri_o(Accessory *acc) {
             Vec3 center = {0.0f, 0.0f, 0.0f};
             v = center;
         }
-        mathutil_mtxA_from_mtx(joints[5].mtx);
+        mathutil_mtxA_from_mtx(joints[BODY_JOINT_K_KAO].mtx);
         mathutil_mtxA_translate_z(0.025f);
         mathutil_mtxA_tf_point(&v, &v);
         for (first_sphere_idx = 0, first_sphere_node = acc->nodes; first_sphere_idx < acc->node_count; first_sphere_idx++, first_sphere_node++) {
@@ -1623,7 +1637,7 @@ void accessory_update_gordon_eri_o(Accessory *acc) {
             Vec3 center = {0.0f, 0.0f, 0.0f};
             v = center;
         }
-        mathutil_mtxA_from_mtx(joints[5].mtx);
+        mathutil_mtxA_from_mtx(joints[BODY_JOINT_K_KAO].mtx);
         mathutil_mtxA_translate_x(-0.019f);
         mathutil_mtxA_translate_z(0.057f);
         mathutil_mtxA_tf_point(&v, &v);
@@ -2091,7 +2105,7 @@ void accessory_update_falcon_james_accessory(Accessory *acc) {
 
     if (acc != 0 && acc->model != 0) {
         base = av_disp_get_effective_vertices(acc->model);
-        joint = &acc->owner->slots[ROB_BODY].skeleton->joints[18];
+        joint = &acc->owner->slots[ROB_BODY].skeleton->joints[BODY_JOINT_C_MOMO_R];
 
         mathutil_mtxA_from_mtx(joint->mtx);
         mathutil_mtxA_tf_point(&line_start, &line_start);
@@ -2101,7 +2115,7 @@ void accessory_update_falcon_james_accessory(Accessory *acc) {
         angle = -0x800;
         lo = 0.065f;
         n = 100;
-        joint = &acc->owner->slots[ROB_BODY].skeleton->joints[16];
+        joint = &acc->owner->slots[ROB_BODY].skeleton->joints[BODY_JOINT_C_KOSI];
         do {
             Vec3 probe_point = {0.138f, 0.004f, 0.116f};
             mathutil_mtxA_from_mtx(joint->mtx);
@@ -2613,7 +2627,7 @@ void accessory_update_james_hair(Accessory *acc) {
             static const Vec3 zero = {0.0f, 0.0f, 0.0f};
             SkeletonJoint *joints = acc->owner->slots[ROB_BODY].skeleton->joints;
             sphere_center = zero;
-            mathutil_mtxA_from_mtx(joints[5].mtx);
+            mathutil_mtxA_from_mtx(joints[BODY_JOINT_K_KAO].mtx);
             mathutil_mtxA_translate_z(0.049f);
             mathutil_mtxA_tf_point(&sphere_center, &sphere_center);
         }
@@ -3091,26 +3105,26 @@ void accessory_update_arrow_mant(Accessory *acc) {
                     }
                 }
             }
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.115f, 0.0f, 0.0f, 0.020164002f, 0.142f);
-            accessory_push_nodes_from_sphere_sq(acc, 16, 0.0f, 0.0f, 0.0f, 0.017160999f, 0.131f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.115f, 0.0f, 0.0f, 0.020164002f, 0.142f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_KOSI, 0.0f, 0.0f, 0.0f, 0.017160999f, 0.131f);
             if (acc->owner->lod == 2) {
-                accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, 18, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
-                accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, 23, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
-                accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, 19, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
-                accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, 19, 0.2f, 0.0f, 0.0f, 0.040000003f, 0.2f);
-                accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, 24, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
-                accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, 24, 0.2f, 0.0f, 0.0f, 0.040000003f, 0.2f);
+                accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, BODY_JOINT_C_MOMO_R, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
+                accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, BODY_JOINT_C_MOMO_L, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
+                accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, BODY_JOINT_SUNE_R, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
+                accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, BODY_JOINT_SUNE_R, 0.2f, 0.0f, 0.0f, 0.040000003f, 0.2f);
+                accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, BODY_JOINT_SUNE_L, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
+                accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, BODY_JOINT_SUNE_L, 0.2f, 0.0f, 0.0f, 0.040000003f, 0.2f);
             } else {
-                accessory_push_nodes_from_sphere_sq(acc, 18, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
-                accessory_push_nodes_from_sphere_sq(acc, 18, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
-                accessory_push_nodes_from_sphere_sq(acc, 23, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
-                accessory_push_nodes_from_sphere_sq(acc, 23, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
-                accessory_push_nodes_from_sphere_sq(acc, 19, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
-                accessory_push_nodes_from_sphere_sq(acc, 19, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
-                accessory_push_nodes_from_sphere_sq(acc, 19, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
-                accessory_push_nodes_from_sphere_sq(acc, 24, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
-                accessory_push_nodes_from_sphere_sq(acc, 24, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
-                accessory_push_nodes_from_sphere_sq(acc, 24, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_R, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_R, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_L, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_L, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_R, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_R, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_R, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_L, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_L, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_L, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
             }
         }
         if (strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]), "CAR_SEL") == 0 ||
@@ -3324,12 +3338,12 @@ void accessory_update_shadow_mant(Accessory *acc) {
                     }
                 }
             }
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.115f, 0.0f, 0.0f, 0.020164002f, 0.142f);
-            accessory_push_nodes_from_sphere_sq(acc, 16, 0.0f, 0.0f, 0.0f, 0.017160999f, 0.131f);
-            accessory_push_nodes_from_sphere_sq(acc, 18, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
-            accessory_push_nodes_from_sphere_sq(acc, 18, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
-            accessory_push_nodes_from_sphere_sq(acc, 23, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
-            accessory_push_nodes_from_sphere_sq(acc, 23, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.115f, 0.0f, 0.0f, 0.020164002f, 0.142f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_KOSI, 0.0f, 0.0f, 0.0f, 0.017160999f, 0.131f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_R, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_R, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_L, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_L, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
         }
         if (strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]), "SEL_DEC") != 0 &&
             strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]), "WIN_1ST") != 0) {
@@ -3539,18 +3553,18 @@ void accessory_update_boss_mant(Accessory *acc) {
                     }
                 }
             }
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.115f, 0.0f, 0.0f, 0.020164002f, 0.142f);
-            accessory_push_nodes_from_sphere_sq(acc, 16, 0.0f, 0.0f, 0.0f, 0.017160999f, 0.131f);
-            accessory_push_nodes_from_sphere_sq(acc, 18, 0.027f, 0.0f, 0.0f, 0.021904001f, 0.148f);
-            accessory_push_nodes_from_sphere_sq(acc, 18, 0.141f, 0.0f, 0.0f, 0.028900001f, 0.17f);
-            accessory_push_nodes_from_sphere_sq(acc, 23, 0.027f, 0.0f, 0.0f, 0.021904001f, 0.148f);
-            accessory_push_nodes_from_sphere_sq(acc, 23, 0.141f, 0.0f, 0.0f, 0.028900001f, 0.17f);
-            accessory_push_nodes_from_sphere_sq(acc, 19, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
-            accessory_push_nodes_from_sphere_sq(acc, 19, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
-            accessory_push_nodes_from_sphere_sq(acc, 19, 0.298f, 0.0f, 0.0f, 0.010000001f, 0.1f);
-            accessory_push_nodes_from_sphere_sq(acc, 24, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
-            accessory_push_nodes_from_sphere_sq(acc, 24, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
-            accessory_push_nodes_from_sphere_sq(acc, 24, 0.298f, 0.0f, 0.0f, 0.010000001f, 0.1f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.115f, 0.0f, 0.0f, 0.020164002f, 0.142f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_KOSI, 0.0f, 0.0f, 0.0f, 0.017160999f, 0.131f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_R, 0.027f, 0.0f, 0.0f, 0.021904001f, 0.148f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_R, 0.141f, 0.0f, 0.0f, 0.028900001f, 0.17f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_L, 0.027f, 0.0f, 0.0f, 0.021904001f, 0.148f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_L, 0.141f, 0.0f, 0.0f, 0.028900001f, 0.17f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_R, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_R, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_R, 0.298f, 0.0f, 0.0f, 0.010000001f, 0.1f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_L, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_L, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_L, 0.298f, 0.0f, 0.0f, 0.010000001f, 0.1f);
         }
         if (strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]), "CAR_SEL") == 0 ||
             strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]), "SEL_WAIT_01") == 0 ||
@@ -3953,7 +3967,7 @@ void accessory_update_guster_jacket_o(Accessory *acc) {
                     }
                 }
                 if (obj->owner->lod == 2 || obj->owner->lod == 3) {
-                    accessory_push_nodes_from_sphere(obj, 1, 0.12f, 0.115f, 0.0f, 0.0f);
+                    accessory_push_nodes_from_sphere(obj, BODY_JOINT_C_MUNE, 0.12f, 0.115f, 0.0f, 0.0f);
                     accessory_push_nodes_from_sphere(obj, 0x10, 0.12f, 0.0f, 0.0f, 0.0f);
                     accessory_push_nodes_from_sphere(obj, 0x12, 0.07f, -0.037f, 0.0f, 0.0f);
                     accessory_push_nodes_from_sphere(obj, 0x12, 0.09f, 0.077f, 0.0f, 0.0f);
@@ -3966,7 +3980,7 @@ void accessory_update_guster_jacket_o(Accessory *acc) {
                     accessory_push_nodes_from_sphere(obj, 0x18, 0.069f, 0.051f, 0.0f, 0.0f);
                     accessory_push_nodes_from_sphere(obj, 0x18, 0.065f, 0.183f, 0.0f, 0.0f);
                 } else {
-                    accessory_push_nodes_from_sphere(obj, 1, 0.1f, 0.115f, 0.0f, 0.0f);
+                    accessory_push_nodes_from_sphere(obj, BODY_JOINT_C_MUNE, 0.1f, 0.115f, 0.0f, 0.0f);
                     accessory_push_nodes_from_sphere(obj, 0x10, 0.1f, 0.0f, 0.0f, 0.0f);
                     accessory_push_nodes_from_sphere(obj, 0x10, 0.1f, 0.049f, -0.002f, 0.021f);
                     accessory_push_nodes_from_sphere(obj, 0x10, 0.1f, 0.049f, -0.002f, -0.021f);
@@ -4178,30 +4192,30 @@ void accessory_update_scarf_belt(Accessory *acc) {
             }
             chara_id = acc->owner->character;
             if (chara_id == CHARA_STEWART) {
-                accessory_push_nodes_from_sphere(acc, 1, 0.09f, 0.115f, 0.0f, 0.0f);
-                accessory_push_nodes_from_sphere(acc, 1, 0.074f, 0.117f, 0.0f, -0.048f);
-                accessory_push_nodes_from_sphere(acc, 1, 0.074f, 0.117f, 0.0f, 0.048f);
-                accessory_push_nodes_from_sphere(acc, 13, 0.032f, 0.066f, -0.02f, 0.0f);
-                accessory_push_nodes_from_sphere(acc, 13, 0.032f, 0.099f, -0.02f, 0.0f);
-                accessory_push_nodes_from_sphere(acc, 13, 0.032f, 0.133f, -0.02f, 0.0f);
-                accessory_push_nodes_from_sphere(acc, 8, 0.032f, 0.066f, -0.05f, 0.0f);
-                accessory_push_nodes_from_sphere(acc, 8, 0.032f, 0.099f, -0.05f, 0.0f);
-                accessory_push_nodes_from_sphere(acc, 8, 0.032f, 0.133f, -0.05f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MUNE, 0.09f, 0.115f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MUNE, 0.074f, 0.117f, 0.0f, -0.048f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MUNE, 0.074f, 0.117f, 0.0f, 0.048f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_UDE_R, 0.032f, 0.066f, -0.02f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_UDE_R, 0.032f, 0.099f, -0.02f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_UDE_R, 0.032f, 0.133f, -0.02f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_UDE_L, 0.032f, 0.066f, -0.05f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_UDE_L, 0.032f, 0.099f, -0.05f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_UDE_L, 0.032f, 0.133f, -0.05f, 0.0f);
             } else if (chara_id == CHARA_PRISIA) {
-                accessory_push_nodes_from_sphere(acc, 1, 0.071f, 0.095f, -0.009f, 0.006f);
-                accessory_push_nodes_from_sphere(acc, 12, 0.045f, 0.0f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MUNE, 0.071f, 0.095f, -0.009f, 0.006f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_KATA_R, 0.045f, 0.0f, 0.0f, 0.0f);
             } else if (chara_id == CHARA_DAI || chara_id == CHARA_SAN || chara_id == CHARA_GEN) {
-                accessory_push_nodes_from_sphere(acc, 1, 0.1f, 0.044f, 0.0f, 0.0f);
-                accessory_push_nodes_from_sphere(acc, 1, 0.072f, 0.097f, -0.015f, 0.114f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MUNE, 0.1f, 0.044f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MUNE, 0.072f, 0.097f, -0.015f, 0.114f);
             } else if (chara_id == CHARA_GOMA) {
-                accessory_push_nodes_from_sphere(acc, 1, 0.311f, 0.039f, -0.221f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MUNE, 0.311f, 0.039f, -0.221f, 0.0f);
             } else if (chara_id == CHARA_SHIO) {
-                accessory_push_nodes_from_sphere(acc, 1, 0.538f, 0.081f, -0.47f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MUNE, 0.538f, 0.081f, -0.47f, 0.0f);
             } else if (chara_id == CHARA_BLOOD) {
-                accessory_push_nodes_from_sphere(acc, 1, 0.084f, 0.105f, -0.02f, 0.031f);
-                accessory_push_nodes_from_sphere(acc, 1, 0.084f, 0.106f, -0.02f, -0.031f);
-                accessory_push_nodes_from_sphere(acc, 12, 0.1f, 0.0f, 0.0f, 0.0f);
-                accessory_push_nodes_from_sphere(acc, 7, 0.1f, 0.0f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MUNE, 0.084f, 0.105f, -0.02f, 0.031f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MUNE, 0.084f, 0.106f, -0.02f, -0.031f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_KATA_R, 0.1f, 0.0f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_KATA_L, 0.1f, 0.0f, 0.0f, 0.0f);
             } else if (chara_id == CHARA_GOROH) {
                 joint4 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
                 for (first_pull_idx = 0, first_pull_node = acc->nodes; first_pull_idx < 10;
@@ -4218,13 +4232,13 @@ void accessory_update_scarf_belt(Accessory *acc) {
                         first_pull_node->pos.z += dz;
                     }
                 }
-                accessory_push_nodes_from_sphere(acc, 16, 0.141f, 0.047f, 0.0f, 0.0f);
-                accessory_push_nodes_from_sphere(acc, 18, 0.108f, 0.0f, 0.0f, 0.0f);
-                accessory_push_nodes_from_sphere(acc, 18, 0.106f, 0.051f, 0.0f, 0.0f);
-                accessory_push_nodes_from_sphere(acc, 18, 0.105f, 0.086f, 0.0f, 0.0f);
-                accessory_push_nodes_from_sphere(acc, 23, 0.108f, 0.0f, 0.0f, 0.0f);
-                accessory_push_nodes_from_sphere(acc, 23, 0.106f, 0.051f, 0.0f, 0.0f);
-                accessory_push_nodes_from_sphere(acc, 23, 0.105f, 0.086f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_KOSI, 0.141f, 0.047f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MOMO_R, 0.108f, 0.0f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MOMO_R, 0.106f, 0.051f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MOMO_R, 0.105f, 0.086f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MOMO_L, 0.108f, 0.0f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MOMO_L, 0.106f, 0.051f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MOMO_L, 0.105f, 0.086f, 0.0f, 0.0f);
             } else if (chara_id == CHARA_DAIGOROH) {
                 joint5 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
                 for (second_pull_idx = 0, second_pull_node = acc->nodes; second_pull_idx < 10;
@@ -4241,11 +4255,11 @@ void accessory_update_scarf_belt(Accessory *acc) {
                         second_pull_node->pos.z += dz;
                     }
                 }
-                accessory_push_nodes_from_sphere(acc, 16, 0.068f, 0.049f, 0.003f, 0.0f);
-                accessory_push_nodes_from_sphere(acc, 18, 0.066f, 0.0f, 0.0f, 0.0f);
-                accessory_push_nodes_from_sphere(acc, 18, 0.06f, 0.07f, 0.0f, 0.0f);
-                accessory_push_nodes_from_sphere(acc, 23, 0.066f, 0.0f, 0.0f, 0.0f);
-                accessory_push_nodes_from_sphere(acc, 23, 0.06f, 0.07f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_KOSI, 0.068f, 0.049f, 0.003f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MOMO_R, 0.066f, 0.0f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MOMO_R, 0.06f, 0.07f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MOMO_L, 0.066f, 0.0f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, BODY_JOINT_C_MOMO_L, 0.06f, 0.07f, 0.0f, 0.0f);
             }
         }
         for (vel_idx = 0, vel_node = acc->nodes; vel_idx < acc->node_count; vel_idx++, vel_node++) {
@@ -4539,17 +4553,17 @@ void accessory_update_jody_hair(Accessory *acc) {
                     node->prev = node->pos;
                 }
             }
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.124f, 0.0f, 0.0f, 0.088f * 0.088f, 0.088f);
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.064f, 0.0f, 0.0f, 0.083f * 0.083f, 0.083f);
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.016f, 0.0f, 0.0f, 0.078f * 0.078f, 0.078f);
-            accessory_push_whole_from_sphere(acc, 7, 0.045f, 0.0f, 0.0f, 0.0f);
-            accessory_push_whole_from_sphere(acc, 7, 0.037f, 0.03f, 0.0f, 0.0f);
-            accessory_push_whole_from_sphere(acc, 7, 0.037f, 0.06f, 0.0f, 0.0f);
-            accessory_push_whole_from_sphere(acc, 7, 0.037f, 0.09f, 0.0f, 0.0f);
-            accessory_push_whole_from_sphere(acc, 12, 0.045f, 0.0f, 0.0f, 0.0f);
-            accessory_push_whole_from_sphere(acc, 12, 0.037f, 0.03f, 0.0f, 0.0f);
-            accessory_push_whole_from_sphere(acc, 12, 0.037f, 0.06f, 0.0f, 0.0f);
-            accessory_push_whole_from_sphere(acc, 12, 0.037f, 0.09f, 0.0f, 0.0f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.124f, 0.0f, 0.0f, 0.088f * 0.088f, 0.088f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.064f, 0.0f, 0.0f, 0.083f * 0.083f, 0.083f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.016f, 0.0f, 0.0f, 0.078f * 0.078f, 0.078f);
+            accessory_push_whole_from_sphere(acc, BODY_JOINT_C_KATA_L, 0.045f, 0.0f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, BODY_JOINT_C_KATA_L, 0.037f, 0.03f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, BODY_JOINT_C_KATA_L, 0.037f, 0.06f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, BODY_JOINT_C_KATA_L, 0.037f, 0.09f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, BODY_JOINT_C_KATA_R, 0.045f, 0.0f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, BODY_JOINT_C_KATA_R, 0.037f, 0.03f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, BODY_JOINT_C_KATA_R, 0.037f, 0.06f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, BODY_JOINT_C_KATA_R, 0.037f, 0.09f, 0.0f, 0.0f);
             for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
                 node->vel.x *= 0.8;
                 node->vel.y *= 0.8;
@@ -4696,17 +4710,17 @@ void accessory_update_jody_hair_b(Accessory *acc) {
                     root->prev = root->pos;
                 }
             }
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.124f, 0.0f, 0.0f, 0.007744f, 0.088f);
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.064f, 0.0f, 0.0f, 0.0068889996f, 0.083f);
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.016f, 0.0f, 0.0f, 0.006084f, 0.078f);
-            accessory_push_whole_from_sphere(acc, 7, 0.045f, 0.0f, 0.0f, 0.0f);
-            accessory_push_whole_from_sphere(acc, 7, 0.037f, 0.03f, 0.0f, 0.0f);
-            accessory_push_whole_from_sphere(acc, 7, 0.037f, 0.06f, 0.0f, 0.0f);
-            accessory_push_whole_from_sphere(acc, 7, 0.037f, 0.09f, 0.0f, 0.0f);
-            accessory_push_whole_from_sphere(acc, 12, 0.045f, 0.0f, 0.0f, 0.0f);
-            accessory_push_whole_from_sphere(acc, 12, 0.037f, 0.03f, 0.0f, 0.0f);
-            accessory_push_whole_from_sphere(acc, 12, 0.037f, 0.06f, 0.0f, 0.0f);
-            accessory_push_whole_from_sphere(acc, 12, 0.037f, 0.09f, 0.0f, 0.0f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.124f, 0.0f, 0.0f, 0.007744f, 0.088f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.064f, 0.0f, 0.0f, 0.0068889996f, 0.083f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.016f, 0.0f, 0.0f, 0.006084f, 0.078f);
+            accessory_push_whole_from_sphere(acc, BODY_JOINT_C_KATA_L, 0.045f, 0.0f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, BODY_JOINT_C_KATA_L, 0.037f, 0.03f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, BODY_JOINT_C_KATA_L, 0.037f, 0.06f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, BODY_JOINT_C_KATA_L, 0.037f, 0.09f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, BODY_JOINT_C_KATA_R, 0.045f, 0.0f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, BODY_JOINT_C_KATA_R, 0.037f, 0.03f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, BODY_JOINT_C_KATA_R, 0.037f, 0.06f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, BODY_JOINT_C_KATA_R, 0.037f, 0.09f, 0.0f, 0.0f);
             for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
                 node->vel.x *= 0.8;
                 node->vel.y *= 0.8;
@@ -5405,17 +5419,17 @@ void accessory_update_koshi(Accessory *acc) {
             }
         }
         if (acc->owner->character == CHARA_GOMA) {
-            accessory_push_nodes_from_sphere_sq(acc, 18, 0.045f, 0.0f, 0.0f, 0.004356f, 0.066f);
-            accessory_push_nodes_from_sphere_sq(acc, 18, 0.057f, 0.0f, 0.0f, 0.0037210002f, 0.061f);
-            accessory_push_nodes_from_sphere_sq(acc, 23, 0.045f, 0.0f, 0.0f, 0.004356f, 0.066f);
-            accessory_push_nodes_from_sphere_sq(acc, 23, 0.057f, 0.0f, 0.0f, 0.0037210002f, 0.061f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_R, 0.045f, 0.0f, 0.0f, 0.004356f, 0.066f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_R, 0.057f, 0.0f, 0.0f, 0.0037210002f, 0.061f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_L, 0.045f, 0.0f, 0.0f, 0.004356f, 0.066f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_L, 0.057f, 0.0f, 0.0f, 0.0037210002f, 0.061f);
         } else if (acc->owner->character == CHARA_SHIO) {
-            accessory_push_nodes_from_sphere_sq(acc, 18, 0.037f, 0.0f, 0.0f, 0.0050410004f, 0.071f);
-            accessory_push_nodes_from_sphere_sq(acc, 18, 0.07f, 0.0f, 0.0f, 0.010000001f, 0.1f);
-            accessory_push_nodes_from_sphere_sq(acc, 18, 0.1f, 0.0f, 0.0f, 0.010000001f, 0.1f);
-            accessory_push_nodes_from_sphere_sq(acc, 23, 0.037f, 0.0f, 0.0f, 0.0050410004f, 0.071f);
-            accessory_push_nodes_from_sphere_sq(acc, 23, 0.07f, 0.0f, 0.0f, 0.010000001f, 0.1f);
-            accessory_push_nodes_from_sphere_sq(acc, 23, 0.1f, 0.0f, 0.0f, 0.010000001f, 0.1f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_R, 0.037f, 0.0f, 0.0f, 0.0050410004f, 0.071f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_R, 0.07f, 0.0f, 0.0f, 0.010000001f, 0.1f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_R, 0.1f, 0.0f, 0.0f, 0.010000001f, 0.1f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_L, 0.037f, 0.0f, 0.0f, 0.0050410004f, 0.071f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_L, 0.07f, 0.0f, 0.0f, 0.010000001f, 0.1f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_L, 0.1f, 0.0f, 0.0f, 0.010000001f, 0.1f);
         }
         for (speed_index = 0, speed_node = acc->nodes; speed_index < acc->node_count; speed_index++, speed_node++) {
             accessory_get_random_vec(&random);
@@ -5577,14 +5591,14 @@ void accessory_update_baba_jacket(Accessory *acc) {
                         accessory_restore_link_length(a, b, link, &len, &delta);
                 }
             }
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.591f, 0.0f, 0.0f, 0.254016f, 0.504f);
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.092f, -0.014f, -0.018f, 0.0036f, 0.06f);
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.092f, -0.014f, 0.0f, 0.0036f, 0.06f);
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.092f, -0.014f, 0.018f, 0.0036f, 0.06f);
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.062f, -0.014f, -0.018f, 0.003249f, 0.057f);
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.062f, -0.014f, 0.0f, 0.003249f, 0.057f);
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.062f, -0.014f, 0.018f, 0.003249f, 0.057f);
-            accessory_push_nodes_from_sphere_sq(acc, 16, -0.024f, 0.016f, 0.0f, 0.0037210002f, 0.061f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.591f, 0.0f, 0.0f, 0.254016f, 0.504f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.092f, -0.014f, -0.018f, 0.0036f, 0.06f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.092f, -0.014f, 0.0f, 0.0036f, 0.06f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.092f, -0.014f, 0.018f, 0.0036f, 0.06f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.062f, -0.014f, -0.018f, 0.003249f, 0.057f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.062f, -0.014f, 0.0f, 0.003249f, 0.057f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.062f, -0.014f, 0.018f, 0.003249f, 0.057f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_KOSI, -0.024f, 0.016f, 0.0f, 0.0037210002f, 0.061f);
         }
         for (speed_index = 0, speed_node = acc->nodes; speed_index < acc->node_count; speed_index++, speed_node++) {
             accessory_get_random_vec(&random);
@@ -6380,7 +6394,7 @@ void accessory_init_neelsen_camera(Accessory *obj) {
     Vec3 center; \
     SkeletonJoint *joints = acc->owner->slots[ROB_BODY].skeleton->joints; \
     center.x = CX; center.y = CY; center.z = CZ; \
-    mathutil_mtxA_from_mtx(joints[1].mtx); \
+    mathutil_mtxA_from_mtx(joints[BODY_JOINT_C_MUNE].mtx); \
     mathutil_mtxA_tf_point(&center, &center); \
     for (ki = 0, kn = acc->spine; ki < acc->spine_count; ki++, kn++) { \
         if (!(kn->flags & ACCESSORY_NODE_FIXED)) { \
@@ -6697,14 +6711,14 @@ void accessory_update_don_mant(Accessory *acc) {
                     }
                 }
             }
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.066f, 0.0f, 0.0f, 0.122499995f, 0.35f);
-            accessory_push_nodes_from_sphere_sq(acc, 7, 0.0f, 0.0f, 0.0f, 0.010201001f, 0.101f);
-            accessory_push_nodes_from_sphere_sq(acc, 7, 0.1f, 0.0f, 0.0f, 0.010000001f, 0.1f);
-            accessory_push_nodes_from_sphere_sq(acc, 7, 0.2f, 0.0f, 0.0f, 0.010000001f, 0.1f);
-            accessory_push_nodes_from_sphere_sq(acc, 12, 0.0f, 0.0f, 0.0f, 0.010201001f, 0.101f);
-            accessory_push_nodes_from_sphere_sq(acc, 12, 0.1f, 0.0f, 0.0f, 0.010000001f, 0.1f);
-            accessory_push_nodes_from_sphere_sq(acc, 12, 0.2f, 0.0f, 0.0f, 0.010000001f, 0.1f);
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.549f, -0.642f, 0.0f, 0.50552106f, 0.711f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.066f, 0.0f, 0.0f, 0.122499995f, 0.35f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_KATA_L, 0.0f, 0.0f, 0.0f, 0.010201001f, 0.101f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_KATA_L, 0.1f, 0.0f, 0.0f, 0.010000001f, 0.1f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_KATA_L, 0.2f, 0.0f, 0.0f, 0.010000001f, 0.1f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_KATA_R, 0.0f, 0.0f, 0.0f, 0.010201001f, 0.101f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_KATA_R, 0.1f, 0.0f, 0.0f, 0.010000001f, 0.1f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_KATA_R, 0.2f, 0.0f, 0.0f, 0.010000001f, 0.1f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.549f, -0.642f, 0.0f, 0.50552106f, 0.711f);
         }
         if (game_frame_count % 90 < 20) {
             joint6 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
@@ -6942,18 +6956,18 @@ void accessory_update_sherlok_mant_u(Accessory *acc) {
                 }
             }
             if (mode == 0) {
-                accessory_push_nodes_from_sphere_sq(acc, 1, 0.115f, 0.0f, 0.0f, 0.020164002f, 0.142f);
-                accessory_push_nodes_from_sphere_sq(acc, 16, 0.0f, 0.0f, 0.0f, 0.017160999f, 0.131f);
-                accessory_push_nodes_from_sphere_sq(acc, 18, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
-                accessory_push_nodes_from_sphere_sq(acc, 23, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.115f, 0.0f, 0.0f, 0.020164002f, 0.142f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_KOSI, 0.0f, 0.0f, 0.0f, 0.017160999f, 0.131f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_R, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_L, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
                 if (strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]), "SEL_DEC") == 0) {
-                    accessory_push_nodes_from_sphere_sq(acc, 18, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
-                    accessory_push_nodes_from_sphere_sq(acc, 23, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
+                    accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_R, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
+                    accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_L, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
                 }
-                accessory_push_nodes_from_sphere_sq(acc, 19, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
-                accessory_push_nodes_from_sphere_sq(acc, 24, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
-                accessory_push_nodes_from_sphere_sq(acc, 19, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
-                accessory_push_nodes_from_sphere_sq(acc, 24, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_R, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_L, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_R, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_L, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
             }
         }
         if (mode != 0) {
@@ -7437,24 +7451,24 @@ void accessory_update_spade_mant(Accessory *acc) {
                     }
                 }
             }
-            accessory_push_nodes_from_sphere_sq(acc, 16, hip_x, hip_y, zero, 0.010404f, 0.102f);
-            accessory_push_nodes_from_sphere_sq(acc, 18, thigh_x0, zero, zero, 0.0036f, 0.06f);
-            accessory_push_nodes_from_sphere_sq(acc, 18, thigh_x1, zero, zero, 0.005625f, 0.075f);
-            accessory_push_nodes_from_sphere_sq(acc, 19, zero, shin_y0, zero, 0.005625f, 0.075f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_KOSI, hip_x, hip_y, zero, 0.010404f, 0.102f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_R, thigh_x0, zero, zero, 0.0036f, 0.06f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_R, thigh_x1, zero, zero, 0.005625f, 0.075f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_R, zero, shin_y0, zero, 0.005625f, 0.075f);
             shin_y1 = -0.028f;
             shin_x1 = 0.265f;
-            accessory_push_nodes_from_sphere_sq(acc, 19, shin_x1, shin_y1, zero, 0.0121f, 0.11f);
-            accessory_push_nodes_from_sphere_sq(acc, 23, thigh_x0, zero, zero, 0.0036f, 0.06f);
-            accessory_push_nodes_from_sphere_sq(acc, 23, thigh_x1, zero, zero, 0.005625f, 0.075f);
-            accessory_push_nodes_from_sphere_sq(acc, 24, zero, shin_y0, zero, 0.005625f, 0.075f);
-            accessory_push_nodes_from_sphere_sq(acc, 24, shin_x1, shin_y1, zero, 0.0121f, 0.11f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_R, shin_x1, shin_y1, zero, 0.0121f, 0.11f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_L, thigh_x0, zero, zero, 0.0036f, 0.06f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_L, thigh_x1, zero, zero, 0.005625f, 0.075f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_L, zero, shin_y0, zero, 0.005625f, 0.075f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_L, shin_x1, shin_y1, zero, 0.0121f, 0.11f);
             outerx = 0.08f;
-            accessory_push_nodes_from_sphere_sq(acc, 18, outerx, zero, zero, 0.0064f, 0.08f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_R, outerx, zero, zero, 0.0064f, 0.08f);
             lowy = -0.025f;
             lowx = 0.138f;
-            accessory_push_nodes_from_sphere_sq(acc, 19, lowx, lowy, zero, 0.011024999f, 0.105f);
-            accessory_push_nodes_from_sphere_sq(acc, 23, outerx, zero, zero, 0.0064f, 0.08f);
-            accessory_push_nodes_from_sphere_sq(acc, 24, lowx, lowy, zero, 0.011024999f, 0.105f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_R, lowx, lowy, zero, 0.011024999f, 0.105f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MOMO_L, outerx, zero, zero, 0.0064f, 0.08f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_SUNE_L, lowx, lowy, zero, 0.011024999f, 0.105f);
         }
         if (acc->timer < 35) {
             accessory_pull_nodes_to_rest(acc, &anchor, &diff);
@@ -7633,7 +7647,7 @@ void accessory_update_daigoroh_jacket(Accessory *acc) {
                         accessory_restore_link_length(a, b, link, &len, &delta);
                 }
             }
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.049f, -0.016f, 0.0f, 0.006561f, 0.081f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.049f, -0.016f, 0.0f, 0.006561f, 0.081f);
         }
         for (speed_index = 0, speed_node = acc->nodes; speed_index < acc->node_count; speed_index++, speed_node++) {
             accessory_get_random_vec(&random);
@@ -7793,7 +7807,7 @@ void accessory_update_lily_jacket(Accessory *acc) {
                         accessory_restore_link_length(a, b, link, &len, &delta);
                 }
             }
-            accessory_push_nodes_from_sphere_sq(acc, 1, 0.038f, -0.008f, 0.0f, 0.0047609997f, 0.069f);
+            accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.038f, -0.008f, 0.0f, 0.0047609997f, 0.069f);
         }
         for (speed_index = 0, speed_node = acc->nodes; speed_index < acc->node_count; speed_index++, speed_node++) {
             accessory_get_random_vec(&random);
@@ -8297,15 +8311,15 @@ void accessory_update_jacket(Accessory *acc) {
                 }
             }
             if (acc->owner->character == CHARA_ROGER) {
-                accessory_push_nodes_from_sphere_sq(acc, 1, 0.057f, -0.021f, 0.0f, 0.010000001f, 0.1f);
-                accessory_push_nodes_from_sphere_sq(acc, 1, 0.127f, -0.021f, 0.0f, 0.010000001f, 0.1f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.057f, -0.021f, 0.0f, 0.010000001f, 0.1f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.127f, -0.021f, 0.0f, 0.010000001f, 0.1f);
             } else if (acc->owner->character == CHARA_GOROH) {
-                accessory_push_nodes_from_sphere_sq(acc, 1, 0.057f, -0.02f, 0.0f, 0.021904001f, 0.148f);
-                accessory_push_nodes_from_sphere_sq(acc, 1, 0.127f, -0.02f, 0.0f, 0.021024998f, 0.145f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.057f, -0.02f, 0.0f, 0.021904001f, 0.148f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.127f, -0.02f, 0.0f, 0.021024998f, 0.145f);
             } else if (acc->owner->character == CHARA_NEELSEN) {
-                accessory_push_nodes_from_sphere_sq(acc, 1, 0.057f, -0.008f, 0.0f, 0.0072250003f, 0.085f);
-                accessory_push_nodes_from_sphere_sq(acc, 1, 0.127f, -0.008f, 0.0f, 0.0057759997f, 0.076f);
-                accessory_push_nodes_from_sphere_sq(acc, 1, 2.225f, 0.0f, 0.0f, 4.5967364f, 2.144f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.057f, -0.008f, 0.0f, 0.0072250003f, 0.085f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 0.127f, -0.008f, 0.0f, 0.0057759997f, 0.076f);
+                accessory_push_nodes_from_sphere_sq(acc, BODY_JOINT_C_MUNE, 2.225f, 0.0f, 0.0f, 4.5967364f, 2.144f);
             }
         }
         for (speed_index = 0, speed_node = acc->nodes; speed_index < acc->node_count; speed_index++, speed_node++) {
@@ -8423,43 +8437,43 @@ void accessory_update_kataate(Accessory *self) {
 
         chara_id = self->owner->character;
         if (chara_id == CHARA_BLOOD) {
-            accessory_rotate_from_sphere(self, 1, 12, 0.082f, 0.097f, -0.023f, 0.034f);
+            accessory_rotate_from_sphere(self, BODY_JOINT_C_MUNE, BODY_JOINT_C_KATA_R, 0.082f, 0.097f, -0.023f, 0.034f);
             if (strcmp(rob_get_motion_name(&self->owner->slots[ROB_BODY]), "WIN_4TH") != 0 &&
                 strcmp(rob_get_motion_name(&self->owner->slots[ROB_BODY]), "SEL_DEC") != 0) {
-                accessory_rotate_from_sphere(self, 12, 12, 0.06f, 0.025f, 0.002f, -0.004f);
-                accessory_rotate_from_sphere(self, 12, 12, 0.055f, 0.067f, 0.001f, -0.007f);
-                accessory_rotate_from_sphere(self, 12, 12, 0.05f, 0.103f, 0.005f, -0.013f);
-                accessory_rotate_from_sphere(self, 13, 12, 0.041f, 0.0f, 0.001f, -0.014f);
-                accessory_rotate_from_sphere(self, 13, 12, 0.041f, 0.048f, 0.003f, -0.012f);
-                accessory_rotate_from_sphere(self, 13, 12, 0.034f, 0.096f, 0.003f, -0.012f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_C_KATA_R, BODY_JOINT_C_KATA_R, 0.06f, 0.025f, 0.002f, -0.004f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_C_KATA_R, BODY_JOINT_C_KATA_R, 0.055f, 0.067f, 0.001f, -0.007f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_C_KATA_R, BODY_JOINT_C_KATA_R, 0.05f, 0.103f, 0.005f, -0.013f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_UDE_R, BODY_JOINT_C_KATA_R, 0.041f, 0.0f, 0.001f, -0.014f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_UDE_R, BODY_JOINT_C_KATA_R, 0.041f, 0.048f, 0.003f, -0.012f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_UDE_R, BODY_JOINT_C_KATA_R, 0.034f, 0.096f, 0.003f, -0.012f);
             }
         } else if (chara_id == CHARA_FALCON) {
-            accessory_rotate_from_sphere(self, 1, 12, 0.082f, 0.097f, -0.023f, 0.034f);
+            accessory_rotate_from_sphere(self, BODY_JOINT_C_MUNE, BODY_JOINT_C_KATA_R, 0.082f, 0.097f, -0.023f, 0.034f);
             if (strcmp(rob_get_motion_name(&self->owner->slots[ROB_BODY]), "WIN_1ST") != 0) {
-                accessory_rotate_from_sphere(self, 12, 12, 0.06f, 0.025f, 0.002f, -0.004f);
-                accessory_rotate_from_sphere(self, 12, 12, 0.055f, 0.067f, 0.001f, -0.007f);
-                accessory_rotate_from_sphere(self, 12, 12, 0.05f, 0.103f, 0.005f, -0.013f);
-                accessory_rotate_from_sphere(self, 13, 12, 0.041f, 0.0f, 0.001f, -0.014f);
-                accessory_rotate_from_sphere(self, 13, 12, 0.041f, 0.048f, 0.003f, -0.012f);
-                accessory_rotate_from_sphere(self, 13, 12, 0.034f, 0.096f, 0.003f, -0.012f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_C_KATA_R, BODY_JOINT_C_KATA_R, 0.06f, 0.025f, 0.002f, -0.004f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_C_KATA_R, BODY_JOINT_C_KATA_R, 0.055f, 0.067f, 0.001f, -0.007f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_C_KATA_R, BODY_JOINT_C_KATA_R, 0.05f, 0.103f, 0.005f, -0.013f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_UDE_R, BODY_JOINT_C_KATA_R, 0.041f, 0.0f, 0.001f, -0.014f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_UDE_R, BODY_JOINT_C_KATA_R, 0.041f, 0.048f, 0.003f, -0.012f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_UDE_R, BODY_JOINT_C_KATA_R, 0.034f, 0.096f, 0.003f, -0.012f);
             }
         } else if (chara_id == CHARA_JODY) {
             if (accessory_joint_ids[self->part] == 11) {
-                accessory_rotate_from_sphere(self, 1, 12, 0.062f, 0.097f, -0.023f, 0.034f);
-                accessory_rotate_from_sphere(self, 12, 12, 0.04f, 0.025f, 0.002f, -0.004f);
-                accessory_rotate_from_sphere(self, 12, 12, 0.035f, 0.067f, 0.001f, -0.007f);
-                accessory_rotate_from_sphere(self, 12, 12, 0.03f, 0.103f, 0.005f, -0.013f);
-                accessory_rotate_from_sphere(self, 13, 12, 0.021f, 0.0f, 0.001f, -0.014f);
-                accessory_rotate_from_sphere(self, 13, 12, 0.021f, 0.048f, 0.003f, -0.012f);
-                accessory_rotate_from_sphere(self, 13, 12, 0.014f, 0.096f, 0.003f, -0.012f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_C_MUNE, BODY_JOINT_C_KATA_R, 0.062f, 0.097f, -0.023f, 0.034f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_C_KATA_R, BODY_JOINT_C_KATA_R, 0.04f, 0.025f, 0.002f, -0.004f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_C_KATA_R, BODY_JOINT_C_KATA_R, 0.035f, 0.067f, 0.001f, -0.007f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_C_KATA_R, BODY_JOINT_C_KATA_R, 0.03f, 0.103f, 0.005f, -0.013f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_UDE_R, BODY_JOINT_C_KATA_R, 0.021f, 0.0f, 0.001f, -0.014f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_UDE_R, BODY_JOINT_C_KATA_R, 0.021f, 0.048f, 0.003f, -0.012f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_UDE_R, BODY_JOINT_C_KATA_R, 0.014f, 0.096f, 0.003f, -0.012f);
             } else {
-                accessory_rotate_from_sphere(self, 1, 7, 0.062f, 0.097f, -0.023f, 0.034f);
-                accessory_rotate_from_sphere(self, 7, 7, 0.04f, 0.025f, 0.002f, -0.004f);
-                accessory_rotate_from_sphere(self, 7, 7, 0.035f, 0.067f, 0.001f, -0.007f);
-                accessory_rotate_from_sphere(self, 7, 7, 0.03f, 0.103f, 0.005f, -0.013f);
-                accessory_rotate_from_sphere(self, 13, 7, 0.021f, 0.0f, 0.001f, -0.014f);
-                accessory_rotate_from_sphere(self, 13, 7, 0.021f, 0.048f, 0.003f, -0.012f);
-                accessory_rotate_from_sphere(self, 13, 7, 0.014f, 0.096f, 0.003f, -0.012f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_C_MUNE, BODY_JOINT_C_KATA_L, 0.062f, 0.097f, -0.023f, 0.034f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_C_KATA_L, BODY_JOINT_C_KATA_L, 0.04f, 0.025f, 0.002f, -0.004f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_C_KATA_L, BODY_JOINT_C_KATA_L, 0.035f, 0.067f, 0.001f, -0.007f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_C_KATA_L, BODY_JOINT_C_KATA_L, 0.03f, 0.103f, 0.005f, -0.013f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_UDE_R, BODY_JOINT_C_KATA_L, 0.021f, 0.0f, 0.001f, -0.014f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_UDE_R, BODY_JOINT_C_KATA_L, 0.021f, 0.048f, 0.003f, -0.012f);
+                accessory_rotate_from_sphere(self, BODY_JOINT_UDE_R, BODY_JOINT_C_KATA_L, 0.014f, 0.096f, 0.003f, -0.012f);
             }
         }
 
