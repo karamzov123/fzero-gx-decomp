@@ -554,13 +554,13 @@ void winning_menu_main(void) {
         switch (winning_debug_menu_cursor - 4) {
         case 1:
             winning_flags |= WINNING_RUN | WINNING_FIRST;
-            game_race_result.flags |= 1;
+            game_race_result.flags |= RACE_RESULT_GRAND_PRIX;
             mode_next_submode = SMD_WIN_WINNING;
             winning_input_enabled = 1;
             break;
         case 2:
             winning_flags |= WINNING_RUN | WINNING_VS_BATTLE;
-            game_race_result.flags |= 2;
+            game_race_result.flags |= RACE_RESULT_VS_BATTLE;
             winning_winner_count = winning_result->player_count;
             mode_next_submode = SMD_WIN_WINNING;
             winning_input_enabled = 1;
@@ -575,7 +575,7 @@ void winning_menu_main(void) {
             break;
         case 4:
             winning_flags |= WINNING_RUN | WINNING_AX_ENDING;
-            game_race_result.flags |= 1;
+            game_race_result.flags |= RACE_RESULT_GRAND_PRIX;
             mode_next_submode = SMD_WIN_WINNING;
             winning_input_enabled = 0;
             break;

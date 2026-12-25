@@ -240,7 +240,6 @@ extern u8 replay_can_be_saved(void);
 extern u8 live_camera_bgm_reset_request;
 #include "game/sound_streams.h"
 #include "game/sound_slot.h"
-extern u32 sound_pending_flags;
 extern u8 sound_race_bgm_pending;
 extern u8 sound_fail_bgm_pending;
 extern u8 sound_streams_disabled;
@@ -1502,7 +1501,7 @@ static void game_save_vs_result(void)
         game_race_result.order[idx] = k;
     }
     game_race_result.player_count = game_race_state.player_count;
-    game_race_result.flags |= 2;
+    game_race_result.flags |= RACE_RESULT_VS_BATTLE;
     game_race_result.next_game_mode = game_race_state.next_game_mode;
     game_race_state.flags |= RACE_FLAG_RESULT_SAVED;
     game_next_mode = 0xE;
@@ -3041,7 +3040,7 @@ void game_init_cars(void)
         if (game_race_state.player_count == 0) {
             if (i < game_demo_player_car_count || i == 0) {
                 entry->lod_mask = car_get_load_lod_mask(0);
-                entry->flags |= 0x80000000;
+                entry->flags |= CAR_LOAD_PORT(0);
                 entry->color_mask = 1;
             }
         }
@@ -3372,25 +3371,25 @@ int game_check_racer_retired(CarBody* obj) {
     s32 flags;
 
     if (!(game_race_state.flags & RACE_FLAG_NO_RETIRE)) {
-        if (obj->flags & 0x08000000) {
+        if (obj->flags & BODY_RETIRED) {
             return 1;
         }
         if (obj->flags2 & BODY2_WRECKED) {
             return 1;
         }
         flags = obj->flags;
-        if (flags & 0x00000800) {
+        if (flags & BODY_OUT_OF_COURSE) {
             if (obj->camera_slot != -1) {
                 game_result_hide_messages(obj->camera_slot);
             }
             return 1;
         }
-        if (obj->flags & 0x00000080) {
+        if (obj->flags & BODY_ENERGY_OUT) {
             if (obj->camera_slot != -1) {
                 game_result_hide_messages(obj->camera_slot);
             }
             if (game_race_state.mode != RACE_MODE_STORY) {
-                if ((obj->flags & 0x00000200) || obj->speed < 1.0f) {
+                if ((obj->flags & BODY_CPU) || obj->speed < 1.0f) {
                     return 1;
                 }
             } else {
@@ -3411,23 +3410,23 @@ int game_check_racer_retired(CarBody* obj) {
         }
         cond = fv < lim;
         cond |= obj->restart_timer != 0;
-        if (obj->flags & 0x00000800) {
+        if (obj->flags & BODY_OUT_OF_COURSE) {
             cond = 1;
         }
         game_stopped_frames++;
         if (cond) {
             if (game_stopped_frames > 0x1e) {
-                obj->flags |= 0x10000000;
+                obj->flags |= BODY_TIME_UP;
                 return 1;
             }
         }
     }
 
-    if ((0x00080000 & game_race_state.flags)) {
-        obj->flags |= 0x10000000;
+    if ((RACE_FLAG_SLOW_DOWN & game_race_state.flags)) {
+        obj->flags |= BODY_TIME_UP;
         return 1;
     }
-    if (!(obj->flags & 0x00010200) && game_after_finish_frames > 0x1a4) {
+    if (!(obj->flags & (BODY_FINISHED | BODY_CPU)) && game_after_finish_frames > 0x1a4) {
         return 1;
     }
     return 0;
@@ -6203,7 +6202,7 @@ void game_race_main(void)
             sound_bgm_play(sound_streams->bgm, 0x27);
             ADXT_Stop(sound_streams->voice);
             sound_fail_bgm_pending = 0;
-            sound_pending_flags |= 1;
+            sound_pending_flags |= SOUND_PENDING_RETIRE;
         }
         if (game_race_state.player_count > 1) {
             game_next_submode = SMD_GAME_FAIL_RESULT;
@@ -7278,7 +7277,7 @@ void game_preload_racer_car_archives(void) {
             mode = 1;
         }
 
-        if (flags & 0xf0000000) {
+        if (flags & CAR_LOAD_PORTS) {
             sprintf(buffer, "%s_p.arc.lz", car_get_file_name(game_car_entries[i].car, file_name, mode));
         } else {
             sprintf(buffer, "%s_e.arc.lz", car_get_file_name(game_car_entries[i].car, file_name, mode));

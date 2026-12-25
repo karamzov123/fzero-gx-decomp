@@ -532,13 +532,13 @@ s32 sprite_draw_now(FontDrawPacket *packet) {
     sprite_begin_draw();
 
     if (sprite_wide_anchor_enabled != 0) {
-        local.flags |= 0x08000000;
+        local.flags |= SPRITE_WIDE_ANCHOR;
         local.wide_anchor_x = sprite_wide_anchor_x;
     }
 
     av_system_mathutil_data->projectionKind = 0xff;
 
-    if (local.flags & 0x00800000) {
+    if (local.flags & SPRITE_PIXELS) {
         ret = sprite_draw_pixels(&local);
     } else {
         ret = sprite_draw_image(&local);
@@ -556,7 +556,7 @@ s32 sprite_draw_pixels_now(const FontDrawPacket *src, u32 format, u16 width, u16
     FontDrawPacket packet = *src;
 
     packet.format = format;
-    packet.flags |= 0x800000;
+    packet.flags |= SPRITE_PIXELS;
     packet.width = width;
     packet.height = height;
     packet.pixels = pixels;
@@ -653,7 +653,7 @@ void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_he
     }
     flags = sprite_packet->flags;
     av_system_mathutil_data->projectionKind = perspective;
-    if ((flags & 0x1000000) && packet->mask) {
+    if ((flags & SPRITE_MASKED) && packet->mask) {
         gx_cache_set_num_tex_gens(2);
         gx_cache_set_num_tev_stages(2);
         sprite_load_mask_stage(packet->mask, 1, 1, 1, 0x21);
@@ -1412,7 +1412,7 @@ void sprite_add_mask(const FontDrawPacket *src) {
     FontDrawPacket packet = *src;
 
     sprite_last_mask = &sprite_buf[sprite_buf_count];
-    packet.flags |= 0x2000000;
+    packet.flags |= SPRITE_IS_MASK;
     SprToBuf(&packet);
 }
 /* fzgx:end sprite_add_mask */
@@ -2125,7 +2125,7 @@ void sprite_draw_window(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32
         params.alpha = color->a / 255.0;
         params.color = *color;
     }
-    params.flags = 10;
+    params.flags = SPRITE_CENTER;
     sprite_draw_nine_slice_margins(&params, width, height, 13.0f, 13.0f, 26.0f, 26.0f);
 }
 /* fzgx:end sprite_draw_window */
@@ -2191,7 +2191,7 @@ void sprite_draw_text_in_window(GXColor *color, f32 x, f32 y, f32 z, f32 padding
             rec.alpha = color->a / 255.0;
             rec.color = *color;
         }
-        rec.flags = 10;
+        rec.flags = SPRITE_CENTER;
 
         sprite_draw_nine_slice_margins(&rec, total, box_height, 13.0f, 13.0f, 26.0f, 26.0f);
     }

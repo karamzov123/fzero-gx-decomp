@@ -1594,7 +1594,7 @@ void live_camera_load_data(void) {
             load_open(path, &file);
         }
     } else if (mode == MD_WINNING) {
-        if (game_race_result.flags & 2) {
+        if (game_race_result.flags & RACE_RESULT_VS_BATTLE) {
             switch (game_race_result.player_count) {
             case 4:
                 sprintf(path, live_camera_str_stage_50_4p_bin);
@@ -2699,7 +2699,7 @@ void live_camera_preload_data(s32 course_id) {
             load_queue_file(buf, LOAD_CMD_FILE);
         }
     } else if (mode_current == MD_WINNING) {
-        if (game_race_result.flags & 2) {
+        if (game_race_result.flags & RACE_RESULT_VS_BATTLE) {
             switch (game_race_result.player_count) {
             case 4:
                 sprintf(buf, live_camera_str_stage_50_4p_bin);

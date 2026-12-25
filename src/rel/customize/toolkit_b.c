@@ -1352,7 +1352,7 @@ s32 customize_parts_select_view_callback(void *context) {
             show_all = (PAD_BIT(pad_buttons[controller].held.buttons, PAD_X) && customize_parts_cust_dialog_active == 0) ? 1 : 0;
             cockpit = NULL;
             booster = NULL;
-            if ((customize_garage[index].flags & 0x80000000) | (customize_garage[index].flags & 0x40000000)) {
+            if ((customize_garage[index].flags & MACHINE_IN_USE) | (customize_garage[index].flags & MACHINE_FROM_PARTS)) {
                 saved = 1;
             }
 
@@ -3972,9 +3972,9 @@ void CD_FZCarSelDisp(void *context) {
 /* Shows what garage slot `index` holds. A function of its own in AX's debug build (GFZJ8P Rev C,
    fzD.customize.rel 0x90021D1C); GX has it inlined in CD_SaveNoSel. */
 static inline void customize_draw_garage_slot_spec(s16 index, FontVertexCallback clip, f32 alpha) {
-    if (!(customize_garage[index].flags & 0x80000000)) {
+    if (!(customize_garage[index].flags & MACHINE_IN_USE)) {
         customize_draw_custom_car_spec(-1, -1, -1, -1, clip, alpha);
-    } else if (!(customize_garage[index].flags & 0x40000000)) {
+    } else if (!(customize_garage[index].flags & MACHINE_FROM_PARTS)) {
         customize_draw_custom_car_spec(customize_garage[index].car, -1, -1, -1, clip, alpha);
     } else {
         customize_draw_custom_car_spec(customize_garage[index].car, customize_garage[index].parts[0].id, customize_garage[index].parts[1].id,
@@ -4006,12 +4006,12 @@ void CD_SaveNoSel(void *context) {
     SelS_DispSpriteBG();
     sels_disp_button_guide(TOOLKIT_GUIDE);
     sels_disp_message_bar_full(customize_get_message(TOOLKIT_B_MSG(43), customize_state.language));
-    if (!(customize_garage[customize_state.garage_slot].flags & 0x80000000)) {
+    if (!(customize_garage[customize_state.garage_slot].flags & MACHINE_IN_USE)) {
         if (customize_state.menu_level == 1 || ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_MENU_CLOSE))) {
             customize_draw_garage_menu(0);
         }
     } else if (customize_state.menu_level == 1 || ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_MENU_CLOSE))) {
-        if (!(customize_garage[customize_state.garage_slot].flags & 0x40000000)) {
+        if (!(customize_garage[customize_state.garage_slot].flags & MACHINE_FROM_PARTS)) {
             customize_draw_garage_menu(2);
         } else {
             customize_draw_garage_menu(1);

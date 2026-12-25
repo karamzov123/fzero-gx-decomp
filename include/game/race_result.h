@@ -4,6 +4,10 @@
 #include "types.h"
 #include "game/machine_record.h"
 
+/* RaceResult.flags */
+#define RACE_RESULT_GRAND_PRIX 0x1  /* only the debug menu sets it */
+#define RACE_RESULT_VS_BATTLE 0x2
+
 /* What game.c keeps of a finished race for the interview, the winning run and the story screens. */
 
 /* The racers in finishing order. */
@@ -57,7 +61,7 @@ typedef struct RaceResult {
     RaceResultEntry entries[30];  /* 0x000 */
     GamePlayer player;            /* 0x0F0: the player's own result */
     u8 next_game_mode;
-    u8 flags;                     /* 0x191: 2 = VS battle */
+    u8 flags;                     /* 0x191: RACE_RESULT_* */
     u8 player_count;              /* 0x192 */
     u8 pad_193;
     u8 order[4];                  /* 0x194: player number by finishing position */

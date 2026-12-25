@@ -30,4 +30,9 @@ extern SoundStreams *sound_streams;
 
 extern u32 sound_fade_flags; /* sound.c: stop and fade request bits, cleared as they are handled */
 
+/* sound_pending_flags */
+#define SOUND_PENDING_RETIRE 0x1  /* the announcer calls the retirement in two seconds */
+#define SOUND_PENDING_FINAL_LAP_BGM 0x20  /* its music is loaded and waits for the final lap */
+extern u32 sound_pending_flags;
+
 #endif

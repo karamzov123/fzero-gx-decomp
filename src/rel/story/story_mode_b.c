@@ -1156,6 +1156,6 @@ for(i=first;i<=end;i++) {
     case 24: race_select.class_id=trigger->first_operand;break;
     }
 #if VERSION != VERSION_JPN
-    if(scenario_sounds_muted) sound_pending_flags&=~1;
+    if(scenario_sounds_muted) sound_pending_flags &= ~SOUND_PENDING_RETIRE;
 #endif
 }

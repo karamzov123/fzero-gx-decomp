@@ -4160,7 +4160,7 @@ void sel_load_custom_car_parts(MachineParts *context, MachineParts *records) {
     for (i = 0; i < 9U; i++) {
         entry = &sel_custom_car_records[i];
         if ((entry->flags & MACHINE_IN_USE) &&
-            (entry->flags & (1 << 30))) {
+            (entry->flags & MACHINE_FROM_PARTS)) {
             parts_load_custom_car(entry, context[i], one << sel_custom_car_lod);
         }
     }
@@ -4170,7 +4170,7 @@ void sel_load_custom_car_parts(MachineParts *context, MachineParts *records) {
         for (i = 0; i < 4; i++) {
             entry = &game_get_machine_records_ptr()[i];
             if ((entry->flags & MACHINE_IN_USE) &&
-                (entry->flags & (1 << 30))) {
+                (entry->flags & MACHINE_FROM_PARTS)) {
                 parts_load_custom_car(entry, records[i], one << sel_custom_car_lod);
             }
         }
@@ -4571,7 +4571,7 @@ void sel_update_car_num_menu(RaceSelect *menu) {
     s32 wrap;
 
     max_in = 30;
-    if (menu->flags & 2) {
+    if (menu->flags & SELECT_ONLY_UNLOCKED) {
         max_in = sel_max_car_num;
     }
     max = (s16)max_in;
@@ -4764,14 +4764,14 @@ static inline void sel_cursor_step(RaceSelect *cursor, s32 dir) {
         fmove = dir;
         next = cursor->course;
         next = CLAMP_LOW_FIRST(next, 0, 0x6E);
-        if ((cursor->flags & 2) && fmove == 0 && (*(s8 (*)[])&(*(u8 (*)[0x1A0])&sel_is_course_selectable))[next] == 0) {
+        if ((cursor->flags & SELECT_ONLY_UNLOCKED) && fmove == 0 && (*(s8 (*)[])&(*(u8 (*)[0x1A0])&sel_is_course_selectable))[next] == 0) {
             fmove = 1;
         }
         steps = PPC_ABS(fmove);
         step = fmove < 0 ? -1 : fmove > 0;
         while (steps-- > 0) {
             next = WRAP(next + step, 0, 0x6E);
-            if (cursor->flags & 2) {
+            if (cursor->flags & SELECT_ONLY_UNLOCKED) {
                 while ((*(s8 (*)[])&(*(u8 (*)[0x1A0])&sel_is_course_selectable))[next] == 0) {
                     next = WRAP(next + step, 0, 0x6E);
                 }
@@ -5191,7 +5191,7 @@ static inline void sel_set_mode_numbers(RaceSelect *s) {
     case 11:
         s->player_num = 1;
         value = 30;
-        if (s->flags & 0x2) {
+        if (s->flags & SELECT_ONLY_UNLOCKED) {
             value = sel_max_car_num;
         }
         s->car_num = value;
@@ -5231,15 +5231,15 @@ static inline void sel_set_mode_numbers(RaceSelect *s) {
     }
 
     if (s->player_num <= 1) {
-        s->flags |= 0x20000000;
+        s->flags |= SELECT_ONE_VIEW;
         return;
     }
-    s->flags &= 0xDFFFFFFF;
+    s->flags &= ~SELECT_ONE_VIEW;
     if (s->player_num == 2) {
-        s->flags |= 0x00040000;
+        s->flags |= SELECT_TWO_VIEWS;
         return;
     }
-    s->flags &= ~0x00040000;
+    s->flags &= ~SELECT_TWO_VIEWS;
 }
 
 void sel_apply_mode_settings(RaceSelect *self) {
@@ -5462,7 +5462,7 @@ void memcard_load_calc(void *context) {
         if (BIT_TEST_MSB(sel_memcard_load_flags, 4)) return;
         if (BIT_TEST_MSB(sel_memcard_load_flags, 5)) return;
         if ((s32)sel_memcard_load_flags == 0) {
-            sel_memcard_load_flags |= 0x80000000;
+            sel_memcard_load_flags |= CARD_LOAD_START;
         } else {
             switch (PPC_CNTLZW(sel_memcard_load_flags)) {
             case 0:
@@ -5473,8 +5473,8 @@ void memcard_load_calc(void *context) {
                     request.flags = CARD_OVERWRITE | CARD_QUIET | CARD_NO_ERRORS;
                     request.buffer = &memcard_game_data;
                     memcard_start_request(CARD_MODE_LOAD, CARD_SLOT_AUTO, &request);
-                    sel_memcard_load_flags &= 0x7FFFFFFF;
-                    sel_memcard_load_flags |= 0x20000000;
+                    sel_memcard_load_flags &= ~CARD_LOAD_START;
+                    sel_memcard_load_flags |= CARD_LOAD_GAME_DATA;
                 }
                 break;
             case 2:
@@ -5486,20 +5486,20 @@ void memcard_load_calc(void *context) {
                     request.flags = CARD_OVERWRITE | CARD_QUIET | CARD_NO_ERRORS;
                     request.buffer = &sel_custom_car_records[4];
                     memcard_start_request(CARD_MODE_LOAD, CARD_SLOT_AUTO, &request);
-                    sel_memcard_load_flags &= 0xDFFFFFFF;
-                    sel_memcard_load_flags |= 0x10000000;
+                    sel_memcard_load_flags &= ~CARD_LOAD_GAME_DATA;
+                    sel_memcard_load_flags |= CARD_LOAD_GARAGE;
                 }
                 break;
             case 3:
-                sel_memcard_load_flags &= 0xEFFFFFFF;
-                sel_memcard_load_flags |= 0x08000000;
+                sel_memcard_load_flags &= ~CARD_LOAD_GARAGE;
+                sel_memcard_load_flags |= CARD_LOAD_DONE;
                 break;
             }
         }
     } else {
         sel_memcard_load_flags = 0;
         sel_game_data_load_started = 0;
-        sel_memcard_load_flags |= 0x80000000;
+        sel_memcard_load_flags |= CARD_LOAD_START;
         mem_util_set(sel_custom_car_records, 0, 0x40E00);
         sel_game_data_loaded = 0;
         memcard_forget_game_card();

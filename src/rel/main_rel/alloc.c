@@ -15,6 +15,11 @@
 #include "rel/main_rel/task_manager.h"
 #include "rel/main_rel/objput_api.h"
 
+/* FadeWork.flags */
+#define FADE_ACTIVE 0x1
+#define FADE_IN 0x2
+#define FADE_OUT 0x4
+
 u32 alloc_pause_wait_frames[2];
 extern void game_get_race_state(RaceState *);
 extern void fade_stop(void);
@@ -229,21 +234,21 @@ void fade_begin(s32 fade_in, u8 duration, TaskManager *value) {
         return;
     }
     if (fade_in != 0) {
-        fade_work.flags |= 2;
+        fade_work.flags |= FADE_IN;
         if (fade_work.start_alpha < 0x100) {
             fade_set_transparent();
             fade_work.start_alpha = 0;
             return;
         }
     } else {
-        fade_work.flags |= 4;
+        fade_work.flags |= FADE_OUT;
         if (fade_work.start_alpha > 0xff00) {
             screen_fade_set_alpha(1.0f);
             fade_work.start_alpha = -1;
             return;
         }
     }
-    fade_work.flags |= 1;
+    fade_work.flags |= FADE_ACTIVE;
     fade_work.timer = 0;
     fade_work.step = 1;
     fade_work.duration = duration;
@@ -255,7 +260,7 @@ void fade_begin(s32 fade_in, u8 duration, TaskManager *value) {
 }
 
 void fade_stop(void) {
-    if (fade_work.flags & 1) {
+    if (fade_work.flags & FADE_ACTIVE) {
         TaskManager *value = event_set_manager(fade_work.event_manager);
         event_remove(fade_work.event_id);
         event_set_manager(value);
@@ -264,13 +269,13 @@ void fade_stop(void) {
 
 int fade_is_active(void) {
     u8 value = fade_work.flags;
-    return value & 1;
+    return value & FADE_ACTIVE;
 }
 
 f32 fade_get_progress(void) {
     f32 ratio;
 
-    if ((fade_work.flags & 1) == 0) {
+    if ((fade_work.flags & FADE_ACTIVE) == 0) {
         return -1.0f;
     }
 
@@ -289,7 +294,7 @@ int fade_is_fade_in(void) {
 }
 
 void fade_clear_active(void) {
-    fade_work.flags &= 0xfe;
+    fade_work.flags &= (u8)~FADE_ACTIVE;
 }
 
 void fade_set_transparent(void) {
@@ -314,7 +319,7 @@ f32 fade_calc_alpha(FadeWork *obj) {
         alpha = ((f32)obj->timer) / value;
     }
 
-    if (obj->flags & 2) {
+    if (obj->flags & FADE_IN) {
         alpha = start_ratio * (1.0f - alpha);
     } else {
         alpha_span = 1.0f - start_ratio;
@@ -328,8 +333,8 @@ void fade_ctrl_free_func(void *context, u32 reason) {
     FadeWork *obj = context;
 
     if (reason == 1) {
-        obj->flags &= 0xFE;
-        if (obj->flags & 2) {
+        obj->flags &= (u8)~FADE_ACTIVE;
+        if (obj->flags & FADE_IN) {
             fade_set_transparent();
         } else {
             screen_fade_set_alpha(1.0f);
@@ -355,7 +360,7 @@ void fade_ctrl(void *context) {
     } else {
         ratio = (f32)elapsed / max;
     }
-    if (obj->flags & 2) {
+    if (obj->flags & FADE_IN) {
         value = base * (1.0f - ratio);
     } else {
 {
@@ -374,9 +379,9 @@ void fade_ctrl(void *context) {
     }
     obj->timer += obj->step;
     if (obj->timer > obj->duration) {
-        obj->flags &= 0xfe;
+        obj->flags &= (u8)~FADE_ACTIVE;
     }
-    if ((obj->flags & 1) == 0) {
+    if ((obj->flags & FADE_ACTIVE) == 0) {
         obj->event_id = -1;
         obj->start_alpha = 65535.0f * value;
         event_finish_current();

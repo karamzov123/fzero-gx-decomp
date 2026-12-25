@@ -34,6 +34,13 @@
 #include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/ghost_api.h"
 
+/* GameResultView.flags */
+#define VIEW_BOOST_SHOWN 0x1
+#define VIEW_FINAL_LAP_SHOWN 0x2
+#define VIEW_NO_MESSAGES 0x4  /* the machine is out of the race */
+#define VIEW_GAP_TO_LEADER 0x8  /* the time gap shown is the one to the leader */
+#define VIEW_GAP_TO_SECOND 0x10  /* the leader's lead over the second */
+
 
 #include "game/main_rel/bg_win_c_types.h"
 
@@ -88,7 +95,7 @@ void GameResultDisp(void *context) {
     if (hit == 0) {
         GameResultView *state = &game_result_views[index];
 
-        if ((state->flags & 0x4) == 0) {
+        if ((state->flags & VIEW_NO_MESSAGES) == 0) {
             game_result_draw_view_messages(index);
         }
     }
@@ -638,7 +645,7 @@ void ex_time_cnt(void *context) {
 // Hides the timed messages of a view.
 
 void game_result_hide_messages(s32 index) {
-    game_result_views[index].flags |= 4;
+    game_result_views[index].flags |= VIEW_NO_MESSAGES;
 }
 
 void game_result_reset(void) {
@@ -663,7 +670,7 @@ void game_result_show_leader_gap(s32 index, u32 value, TaskManager *manager) {
     if (game_race_state.leader_laps_done - game_result_views[index].laps_done < 4) {
         TaskManager *result;
 
-        game_result_views[index].flags |= 8;
+        game_result_views[index].flags |= VIEW_GAP_TO_LEADER;
         game_result_views[index].lap_end_total_time = value;
         result = event_set_manager(manager);
         event_set("count_down_event", count_down_event, &game_result_views[index].time_gap_timer, 13);
@@ -699,7 +706,7 @@ void game_result_show_second_gap(void) {
         s32 count = game_race_state.leader_laps_done;
         game_result_second_gap_requested = 0;
         if (count - laps_done < 4 && index != -1) {
-            game_result_views[index].flags |= 0x10;
+            game_result_views[index].flags |= VIEW_GAP_TO_SECOND;
             result = event_set_manager(value);
             event_set("count_down_event", count_down_event, &game_result_views[index].time_gap_timer, 13);
             game_result_views[index].time_gap_timer = 0x3c;
@@ -711,26 +718,26 @@ void game_result_show_second_gap(void) {
 // Shows the boost message, once per race.
 
 void game_result_show_boost(s32 index, TaskManager *manager) {
-    if (!(game_result_views[index].flags & 1)) {
+    if (!(game_result_views[index].flags & VIEW_BOOST_SHOWN)) {
         TaskManager *value = event_set_manager(manager);
 
         event_set("ex_time_cnt", ex_time_cnt, &game_result_views[index].boost_timer, 13);
         game_result_views[index].boost_timer = 0xff;
         event_set_manager(value);
-        game_result_views[index].flags |= 1;
+        game_result_views[index].flags |= VIEW_BOOST_SHOWN;
     }
 }
 
 // Shows the final lap message, once per race.
 
 void game_result_show_final_lap(s32 index, TaskManager *manager) {
-    if (!(game_result_views[index].flags & 2)) {
+    if (!(game_result_views[index].flags & VIEW_FINAL_LAP_SHOWN)) {
         TaskManager *value = event_set_manager(manager);
 
         event_set("ex_time_cnt", ex_time_cnt, &game_result_views[index].final_lap_timer, 13);
         game_result_views[index].final_lap_timer = 0xff;
         event_set_manager(value);
-        game_result_views[index].flags |= 2;
+        game_result_views[index].flags |= VIEW_FINAL_LAP_SHOWN;
     }
 }
 
@@ -940,7 +947,7 @@ void game_result_draw_time_gap(GameResultView *player) {
         alpha = 0.5f;
         fade = 1.0f;
     }
-    if (player->flags & 8) {
+    if (player->flags & VIEW_GAP_TO_LEADER) {
         lap_slot = (player->laps_done - 1) % 4;
         leader_time = game_race_state.leader_lap_end_times[lap_slot];
 #if VERSION == VERSION_JPN
@@ -1080,7 +1087,7 @@ void game_result_draw_view_messages(s32 view) {
     if (player->time_gap_timer && (hud_flags[view_index] & HUD_TIME_GAP))
         game_result_draw_time_gap(player);
     else
-        player->flags &= ~0x18;
+        player->flags &= ~(VIEW_GAP_TO_LEADER | VIEW_GAP_TO_SECOND);
     row_blend = player->lap_time_timer / 15.0f;
     if (row_blend > 1.0f)
         row_blend = 1.0f;

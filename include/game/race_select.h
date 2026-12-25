@@ -98,6 +98,7 @@ typedef char RaceSelectSizeCheck[sizeof(RaceSelect) == 0x14C ? 1 : -1];
 #endif
 
 /* RaceSelect.flags */
+#define SELECT_ONLY_UNLOCKED 0x2      /* the cursor skips closed courses, and only unlocked machines are rivals */
 #define SELECT_RECORDS 0x4              /* the records screen follows the course */
 #define SELECT_INPUT_IN_SLIDE 0x8       /* nothing sets it */
 #define SELECT_START_AT_MACHINE 0x10    /* where the scene begins */
@@ -112,6 +113,7 @@ typedef char RaceSelectSizeCheck[sizeof(RaceSelect) == 0x14C ? 1 : -1];
 #define SELECT_AX_CHALLENGER 0x2000     /* begins by waiting for a challenger */
 #define SELECT_AX_CAN_GO_BACK 0x4000
 #define SELECT_NEAREST_CELL 0x18000     /* either bit: the cursor jumps to the nearest machine */
+#define SELECT_ONLY_AVAILABLE 0x20000   /* the cursor skips machines that are taken; nothing sets it */
 #define SELECT_TWO_VIEWS 0x40000
 #define SELECT_TO_CUSTOMIZE 0x80000
 #define SELECT_TO_OPTION 0x100000

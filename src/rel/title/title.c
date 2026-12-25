@@ -4907,27 +4907,27 @@ void title_demo_main(void) {
 #if VERSION == VERSION_PAL
     if (title_demo_frames_left <= 180.0f) {
         title_shows_press_start = 0;
-        info.flags &= ~4;
+        info.flags &= ~RACE_FLAG_SUSPENDED;
     } else if (FRAMES(1200) - 180.0f <= title_demo_frames_left && title_demo_frames_left <= FRAMES(1200)) {
         title_shows_press_start = 0;
-        info.flags &= ~4;
+        info.flags &= ~RACE_FLAG_SUSPENDED;
     } else if (DEMO_FRAMES - 180.0f <= title_demo_frames_left) {
         title_shows_press_start = 0;
-        info.flags &= ~4;
+        info.flags &= ~RACE_FLAG_SUSPENDED;
     } else {
         title_shows_press_start = 1;
-        info.flags |= 4;
+        info.flags |= RACE_FLAG_SUSPENDED;
     }
 #else
     if (DEMO_FRAMES - 180.0f <= title_demo_frames_left) {
         title_shows_press_start = 0;
-        info.flags &= ~4;
+        info.flags &= ~RACE_FLAG_SUSPENDED;
     } else if (FRAMES(1200) - 180.0f <= title_demo_frames_left && title_demo_frames_left <= FRAMES(1200)) {
         title_shows_press_start = 0;
-        info.flags &= ~4;
+        info.flags &= ~RACE_FLAG_SUSPENDED;
     } else {
         title_shows_press_start = 1;
-        info.flags |= 4;
+        info.flags |= RACE_FLAG_SUSPENDED;
     }
 #endif
 #endif

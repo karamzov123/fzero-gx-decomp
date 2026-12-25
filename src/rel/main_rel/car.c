@@ -1502,7 +1502,7 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
     }
     if (!(car->flags & CAR_FLAG_LOADED)) {
         car->index = entry->index;
-        car->flags |= entry->flags & 0xF0000000;
+        car->flags |= entry->flags & CAR_LOAD_PORTS;
         {
             s16 min_screen_sizes[6] = {0x32, 0x1E, 0x14, 0x4, -1, -1};
 
@@ -1900,11 +1900,11 @@ void car_set_port_and_camera_slot(s8 car_index, s8 port, s8 camera_slot) {
 
 /* fzgx:begin car_compare_load_entry */
 s32 car_compare_load_entry(CarLoadEntry *a, CarLoadEntry *b) {
-    u32 flags_a = a->flags & 0xF0000000;
-    if (flags_a != 0 && (b->flags & 0xF0000000) == 0) {
+    u32 flags_a = a->flags & CAR_LOAD_PORTS;
+    if (flags_a != 0 && (b->flags & CAR_LOAD_PORTS) == 0) {
         return 1;
     }
-    if ((b->flags & 0xF0000000) != 0 && flags_a == 0) {
+    if ((b->flags & CAR_LOAD_PORTS) != 0 && flags_a == 0) {
         return -1;
     }
     return a->car - b->car;
@@ -1978,7 +1978,7 @@ void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode) {
     for (i = 0; i < count; i++) {
         work[i].lod_mask = 0xE;
         work[i].color_mask = 0x10;
-        if (work[i].flags & 0xF0000000) {
+        if (work[i].flags & CAR_LOAD_PORTS) {
             work[i].lod_mask = 0xD;
             player_count++;
             work[i].color_mask = 1;
@@ -3532,7 +3532,7 @@ void car_place_on_course(CarBody *obj, f32 speed, f32 x, f32 y, f32 z, int sect)
             coli_calc_road_frames(0.0f, 0, 0);
             mathutil_mtxA_from_mtx(probe->mtx);
             mathutil_mtxA_translate(&probe->floor_pos);
-            mathutil_mtxA_translate_xyz(x, (mode_current == MD_STORY && !(obj->flags & (1 << 10))) ? 0.1f : 1.0f, z);
+            mathutil_mtxA_translate_xyz(x, (mode_current == MD_STORY && !(obj->flags & BODY_RUNNING)) ? 0.1f : 1.0f, z);
             active = 0;
         } else {
             car_calc_mtxA_from_course_pos(obj, &x, &z);
@@ -4107,7 +4107,7 @@ void car_draw_main_model(Car *car, s8 index, f32 alpha) {
     flag = car->flags & CAR_FLAG_COMMON_FILES;
 
     for (i = 0; i < model->textureCount; i++, item++) {
-        if (!(item->flags & 0x00020000)) {
+        if (!(item->flags & AV_TEX_MATRIX)) {
             continue;
         }
 
@@ -6541,7 +6541,7 @@ void car_draw_model_tex_info(AvModel *obj, s8 tex_index, s16 x, s16 y, u32 value
         }
         if (e == NULL || e->object == NULL) {
             debug_text_printf("NULL\n");
-        } else if (e->flags & 0x200000) {
+        } else if (e->flags & AV_TEX_EXTERNAL) {
             debug_text_printf("CmnTex\n");
         } else {
             GXGetTexObjAll(e->object, &image_ptr, &width, &height, &tex_format, &wrap_s, &wrap_t, &has_mipmap);

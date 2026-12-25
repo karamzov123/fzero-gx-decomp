@@ -32,6 +32,10 @@
 #include "rel/main_rel/face.h"
 #include "dol/av_model_archive.h"
 
+/* flags of the entries of face_entries */
+#define FACE_UNUSED_FLAG 0x40000000  /* only cleared */
+#define FACE_NO_IMAGE 0x80000000  /* the picture did not load; nothing reads it */
+
 /* the faces: entries, model archive and texture list per car, car count, entry count, players-only flag */
 FaceListEntry *face_entries = 0;
 void **face_models = 0;
@@ -231,8 +235,8 @@ void face_init(void) {
         obj->pos = init;
         obj->change_delay = 0;
         obj->car_index = 0xFF;
-        obj->flags &= 0x7FFFFFFFu;
-        obj->flags &= ~0x40000000;
+        obj->flags &= ~FACE_NO_IMAGE;
+        obj->flags &= ~FACE_UNUSED_FLAG;
         obj->texture = alloc_from_heap(__OSCurrHeap, texsize, "face.c", 0x18A);
         memset(obj->texture, 0, 4);
         obj++;
@@ -383,9 +387,9 @@ void face_load_all(void) {
                     obj->shake_timer = 0;
                     obj->change_delay = 20;
                     if (face_load(obj->car_index) != 0) {
-                        obj->flags &= 0x7FFFFFFF;
+                        obj->flags &= ~FACE_NO_IMAGE;
                     } else {
-                        obj->flags |= 0x80000000;
+                        obj->flags |= FACE_NO_IMAGE;
                     }
                     count++;
                     obj++;
@@ -412,9 +416,9 @@ void face_load_all(void) {
                     obj->shake_timer = 0;
                     obj->change_delay = 20;
                     if (face_load(obj->car_index) != 0) {
-                        obj->flags &= 0x7FFFFFFF;
+                        obj->flags &= ~FACE_NO_IMAGE;
                     } else {
-                        obj->flags |= 0x80000000;
+                        obj->flags |= FACE_NO_IMAGE;
                     }
                     count++;
                     obj++;
@@ -620,9 +624,9 @@ void Face(void *context) {
                             g->player = game_get_player_at_rank(g->rank);
                         }
                         if (face_load(m)) {
-                            g->flags &= ~0x80000000;
+                            g->flags &= ~FACE_NO_IMAGE;
                         } else {
-                            g->flags |= 0x80000000;
+                            g->flags |= FACE_NO_IMAGE;
                         }
                         if (g->rank == 0) {
                             g->hop_timer = 70;

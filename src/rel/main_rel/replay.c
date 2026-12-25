@@ -22,6 +22,14 @@
 #include "rel/main_rel/enemy_ctrl_api.h"
 #include "rel/main_rel/game_api.h"
 
+/* replay_flags */
+#define REPLAY_READY 0x1  /* the buffer is allocated */
+#define REPLAY_RECORD 0x2
+#define REPLAY_PLAY 0x4
+#define REPLAY_PAUSED 0x8
+#define REPLAY_FULL 0x10  /* the end of the buffer or of the recording */
+#define REPLAY_NOT_STARTED 0x20  /* only replay_start ends the pause */
+
 u16 replay_unused_u16 = 0;
 u8 replay_flags __attribute__((aligned(4))) = 0;
 ReplayState replay_state;
@@ -37,7 +45,7 @@ void replay_alloc(void) {
     state->buffer = buffer;
     replay_input_end = 0;
     buffer->index = 0;
-    replay_flags = 0x29;
+    replay_flags = REPLAY_NOT_STARTED | REPLAY_PAUSED | REPLAY_READY;
     state->was_paused = 0;
     state->at_first_input = 1;
     state->repeat[0] = 0;
@@ -105,7 +113,7 @@ void replay_update_input(PadControl *inputs, u8 *out, u8 *mask) {
                 } else {
                     replay_find_next_input(entry, &entry, i);
                     if (entry - base >= replay_state.capacity) {
-                        replay_flags |= 0x10;
+                        replay_flags |= REPLAY_FULL;
                     } else {
                         entry->count = 0;
                         entry->requests = buttons;
@@ -158,7 +166,7 @@ void replay_update_input(PadControl *inputs, u8 *out, u8 *mask) {
                 out[i] = inputs[i].requests & ~mask[i];
             }
             if (replay_state.buffer->index > replay_input_end) {
-                replay_flags |= 0x10;
+                replay_flags |= REPLAY_FULL;
             }
         }
     }
@@ -219,7 +227,7 @@ u8 replay_find_next_input(ReplayInput *value, ReplayInput **cursor, u8 index_u8)
 }
 
 void replay_free(void) {
-    if ((replay_flags & 1) != 0) {
+    if ((replay_flags & REPLAY_READY) != 0) {
         alloc_free_to_heap(__OSCurrHeap, replay_state.buffer, "replay.c", VERSION_SELECT(0x19d, 0x19d, 0x19e));
         replay_state.buffer = NULL;
         replay_input_end = 0;
@@ -228,32 +236,32 @@ void replay_free(void) {
 }
 
 void replay_set_mode(u32 mode) {
-    if ((replay_flags & 1) == 0) {
+    if ((replay_flags & REPLAY_READY) == 0) {
         return;
     }
-    replay_flags = 1;
+    replay_flags = REPLAY_READY;
     if (mode == 0) {
-        replay_flags |= 0x2A;
+        replay_flags |= REPLAY_NOT_STARTED | REPLAY_PAUSED | REPLAY_RECORD;
         replay_state.buffer->index = 0;
         replay_input_end = 0;
     } else if (mode == 1) {
-        replay_flags |= 0x2C;
+        replay_flags |= REPLAY_NOT_STARTED | REPLAY_PAUSED | REPLAY_PLAY;
         replay_state.buffer->index = 0;
     }
 }
 
 void replay_start(void) {
-    if ((replay_flags & 1) == 0) {
+    if ((replay_flags & REPLAY_READY) == 0) {
         return;
     }
-    replay_flags &= ~0x28;
+    replay_flags &= ~(REPLAY_NOT_STARTED | REPLAY_PAUSED);
 }
 
 void replay_pause(void) {
-    if ((replay_flags & 1) == 0) {
+    if ((replay_flags & REPLAY_READY) == 0) {
         return;
     }
-    replay_flags |= 8;
+    replay_flags |= REPLAY_PAUSED;
 }
 
 // Clears the paused flag; the next recorded frame follows a pause.
@@ -267,14 +275,14 @@ void replay_resume(void) {
         return;
     }
 
-    replay_flags = flags & ~8;
+    replay_flags = flags & ~REPLAY_PAUSED;
     replay_state.was_paused = 1;
 }
 
 s32 replay_is_playing(void) {
     u8 *flags = &replay_flags;
 
-    if ((*flags & 1) == 0) {
+    if ((*flags & REPLAY_READY) == 0) {
         return 0;
     }
     return (*flags >> 2) & 1;

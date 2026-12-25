@@ -657,7 +657,7 @@ void TEXSprPut_Sub(const FontDrawPacket *sprite) {
     v[1] = initialV1;
     v[2] = initialV2;
     v[3] = initialV3;
-    sprite_set_projection(flags & 0x40000);
+    sprite_set_projection(flags & SPRITE_PERSPECTIVE);
     id = sprite->image;
     z = -sprite->z;
 {
@@ -704,7 +704,7 @@ void TEXSprPut_Sub(const FontDrawPacket *sprite) {
         break;
     }
 
-    if ((sprite->flags & 0x8000000) && (screen_get_mode() == 1 || screen_get_mode() == 2)) {
+    if ((sprite->flags & SPRITE_WIDE_ANCHOR) && (screen_get_mode() == 1 || screen_get_mode() == 2)) {
         mathutil_mtxA_from_translate_xyz(sprite->wide_anchor_x, 0.0f, 0.0f);
         mathutil_mtxA_scale_xyz(0.75f, 1.0f, 1.0f);
         mathutil_mtxA_translate_x(-sprite->wide_anchor_x);
@@ -721,7 +721,7 @@ void TEXSprPut_Sub(const FontDrawPacket *sprite) {
     font_apply_style(sprite, (void *)v);
     gx_cache_load_tex_obj(&font_glyph_tex_objs[texId], GX_TEXMAP0);
 
-    if (sprite->flags & 0x10000000) {
+    if (sprite->flags & SPRITE_FULL_COLOR) {
         color.r = sprite->color.r;
         color.g = sprite->color.g;
         color.b = sprite->color.b;
@@ -745,7 +745,7 @@ void TEXSprPut_Sub(const FontDrawPacket *sprite) {
     u1 = sprite->u1;
     t0 = sprite->v0;
     t1 = sprite->v1;
-    if (sprite->flags & 0x4000000) {
+    if (sprite->flags & SPRITE_CALLBACK) {
         if (sprite->vertex_callback != NULL) {
             sprite->vertex_callback(sprite, (FontVertex *)v);
         } else {
@@ -763,7 +763,7 @@ void TEXSprPut_Sub(const FontDrawPacket *sprite) {
     GXPosition3f32(v[2].x, v[2].y, z);
     GXTexCoord2f32(u0, t1);
 
-    if (sprite->flags & 0x4000000) {
+    if (sprite->flags & SPRITE_CALLBACK) {
         sprite_setup_gx();
         gx_cache_set_scissor(0, 0, screen_get_fb_width(), screen_get_xfb_height());
     }
@@ -1673,7 +1673,7 @@ void font_print(const char *text) {
     pkt.rotation_z = state->rotation;
     pkt.color = state->color;
     pkt.color_add = state->color_add;
-    pkt.flags = state->anchor | (state->flags & ~0xF);
+    pkt.flags = state->anchor | (state->flags & ~SPRITE_ANCHOR_MASK);
     if ((s32)pkt.image == -1) {
         pkt.flags |= SPRITE_FONT_GLYPH;
     }
@@ -2126,7 +2126,7 @@ void font_draw_packet(FontDrawPacket *value) {
 
     if (font_state.buffered != 0) {
         SprToBuf(&local);
-    } else if ((local.flags & 0x400000) != 0) {
+    } else if ((local.flags & SPRITE_FONT_GLYPH) != 0) {
         if (font_state.skip_draw_setup == 0) {
             sprite_begin_draw();
         }
@@ -2784,12 +2784,12 @@ static inline void font_draw_glyph(s32 code) {
     pkt.scale_y = font_state.scale_y * font->cell_h;
     pkt.rotation_z = font_state.rotation;
     pkt.alpha = font_state.alpha;
-    pkt.flags = font_state.anchor | (font_state.flags & ~0xF);
+    pkt.flags = font_state.anchor | (font_state.flags & ~SPRITE_ANCHOR_MASK);
     pkt.color = font_state.color;
     pkt.color_add = font_state.color_add;
     if (font_state.vertex_callback != 0) {
         pkt.vertex_callback = font_state.vertex_callback;
-        pkt.flags |= 0x4000000;
+        pkt.flags |= SPRITE_CALLBACK;
     }
     font_draw_packet(&pkt);
 }

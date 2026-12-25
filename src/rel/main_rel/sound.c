@@ -2231,7 +2231,7 @@ void sound_prepare_final_lap_bgm(u8 course_id)
     }
     flags = sound_pending_flags;
     sound_final_lap_bgm_is_prepared = 1;
-    sound_pending_flags = flags | 0x20;
+    sound_pending_flags = flags | SOUND_PENDING_FINAL_LAP_BGM;
 }
 
 void sound_update_final_lap_bgm(void) {
@@ -2283,7 +2283,7 @@ void sound_update_final_lap_bgm(void) {
         ADXT_Pause(sound_streams->voice, 0);
         flags = sound_pending_flags;
         sound_final_lap_bgm_is_pending = 0;
-        sound_pending_flags = flags & ~BODY_BOOSTING;
+        sound_pending_flags = flags & ~SOUND_PENDING_FINAL_LAP_BGM;
     }
     sound_command_received = 0;
 }
@@ -3471,7 +3471,7 @@ void sound_play_course_out_se(s32 value) {
 }
 
 void sound_update_retire_se(void) {
-    if ((sound_pending_flags & 1) == 0
+    if ((sound_pending_flags & SOUND_PENDING_RETIRE) == 0
 #if VERSION != VERSION_JPN
         || sound_is_paused != 0
 #endif
@@ -3485,7 +3485,7 @@ void sound_update_retire_se(void) {
             sound_active_voice_count <= 0x2d) {
             SndSendCommand(SE_CALL_RETIRE);
         }
-        sound_pending_flags &= ~1;
+        sound_pending_flags &= ~SOUND_PENDING_RETIRE;
         sound_retire_se_timer = 0;
     }
 }

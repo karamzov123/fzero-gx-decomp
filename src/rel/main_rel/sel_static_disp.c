@@ -1128,10 +1128,10 @@ s32 sels_car_view_callback(SelMachineConfig *ctx, f32 unused_value)
             } else index = slot_index;
         }
         entry = (MachineRecord *)((u8 *)entry + index * sizeof(MachineRecord));
-        if (!(entry->flags & 0x80000000)) return 0;
+        if (!(entry->flags & MACHINE_IN_USE)) return 0;
         mathutil_mtxA_from_mtxB_mult_right(av_system_mathutil_data->scratchMtx);
         gxutil_load_pos_nrm_mtxA();
-        if (entry->flags & 0x40000000) {
+        if (entry->flags & MACHINE_FROM_PARTS) {
             parts_set_color_record(entry);
             parts_draw_car(&ctx->custom_cars[0][index * 3], ctx->lod, 1.0f);
         } else {
@@ -1149,7 +1149,7 @@ s32 sels_car_view_callback(SelMachineConfig *ctx, f32 unused_value)
         }
         if (!pool) return 0;
         entry = pool + slot_index;
-        if (!(entry->flags & 0x80000000)) return 0;
+        if (!(entry->flags & MACHINE_IN_USE)) return 0;
         if (mode_current_submode == SMD_SEL_MACHINE || mode_current_submode == SMD_SEL_CONFIG) {
             if (mode_current_submode == SMD_SEL_MACHINE && race_select.mode == RACE_MODE_VS_BATTLE) return 0;
             if (selected >= 8) return 0;
@@ -1178,7 +1178,7 @@ s32 sels_car_view_callback(SelMachineConfig *ctx, f32 unused_value)
                     target->lod = CARLOD_HI;
                 }
                 object->draw = emb_projection_draw_part_placed;
-                object->flags = 0x20000000;
+                object->flags = PROJECTION_ALWAYS;
                 EmbProjectionDummyObjPutMain(object);
                 object->draw = emb_projection_draw_on_car;
                 object->flags = flags;
@@ -1902,7 +1902,7 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     packet = sprite_default_packet;
     packet.x = 320.0f;
     image_a = BMP_SEL_DECO;
-    flags = 0x100007;
+    flags = SPRITE_FLIP_Y | SPRITE_TOP_RIGHT;
     packet.image = image_a;
     packet.y = 44.0f;
     packet.z = 400.0f;
@@ -2262,7 +2262,7 @@ void sels_disp_car_name_z(s16 x, s16 y, u32 anchor, s16 index, f32 scale_x, f32 
         } else {
             entry = base + (index - 0x29);
         }
-        if (!(entry->flags & 0x40000000)) {
+        if (!(entry->flags & MACHINE_FROM_PARTS)) {
             index = entry->car;
             packet = sprite_default_packet;
             i = index < 0 ? 0 : ((u32)index > 40 ? 40 : index);
@@ -2343,7 +2343,7 @@ void sels_disp_car_name_translated(s16 x, s16 y, f32 scale_x, f32 scale_y, s32 a
         } else {
             entry = &base[car - 0x29];
         }
-        if (!(entry->flags & 0x40000000)) {
+        if (!(entry->flags & MACHINE_FROM_PARTS)) {
             font_printf_fit_width(122.0f, "%s\n", car_get_name(entry->car, language, buf));
             return;
         }
@@ -2645,7 +2645,7 @@ void sels_get_car_ratings(int index, void* body, void* boost, void* grip, s16 pl
             entry = entry + ((s16)index - 0x29);
         }
 
-        if (entry->flags & 0x40000000) {
+        if (entry->flags & MACHINE_FROM_PARTS) {
             sels_get_custom_car_ratings(index, body, boost, grip, player);
         } else {
             sels_get_stock_car_ratings(entry->car, body, boost, grip, player);
@@ -3195,7 +3195,7 @@ void sels_disp_accel_graph(f32 value, s32 x, s32 y, s32 w, s32 h, s16 car, s16 i
     decided = sels_is_player_decided(slot);
     if (car < 41) {
         mem_util_copy(&params, &machine_parameters.entries[car], sizeof(params));
-    } else if (!(game_get_machine_records_ptr()[index].flags & 0x40000000)) {
+    } else if (!(game_get_machine_records_ptr()[index].flags & MACHINE_FROM_PARTS)) {
         mem_util_copy(&params, &machine_parameters.entries[game_get_machine_records_ptr()[index].car], sizeof(params));
     } else {
         parts_calc_record_parameters(index, &params);
@@ -4990,7 +4990,7 @@ void sels_get_car_params(s16 car, s16 player, MachineParameterRecord *params) {
         } else {
             entry = &base[car - 0x29];
         }
-        if ((entry->flags & 0x40000000) != 0) {
+        if ((entry->flags & MACHINE_FROM_PARTS) != 0) {
             parts_calc_car_parameters(entry->parts[0].id, entry->parts[1].id,
                         entry->parts[2].id, params);
         } else {
@@ -5861,7 +5861,7 @@ void sels_disp_course_background(u8 course, int is_record, int is_story) {
         obj.color.r = 0xB4;
     }
     obj.alpha = 0.8f;
-    obj.flags = 10;
+    obj.flags = SPRITE_CENTER;
     if (screen_is_wide() || is_record != 0) {
         obj.scale_x *= 1.34f;
         obj.scale_y *= 1.34f;
