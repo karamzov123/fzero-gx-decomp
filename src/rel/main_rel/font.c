@@ -2490,7 +2490,7 @@ void font_load_file_to_aram(void)
     char *src = "./font/fnt_asc_24x24.bin";
     AvFile file;
     void *arenaHi;
-    void *p;
+    OSModuleHeader *p;
     u32 q;
     s32 flag;
     s32 opened;

@@ -205,7 +205,7 @@ static inline MPVContext *movie_find_slot(void) {
 }
 
 static inline void movie_lc_clear(MPVContext *slot) {
-    void *p;
+    MPVContext *p;
     s32 off;
     u32 i;
     p = slot;

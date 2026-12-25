@@ -3515,7 +3515,7 @@ void effect_update_car_hitmark(EffectObject *this)
 
 /* fzgx:begin effect_draw_car_hitmark */
 void effect_draw_car_hitmark(EffectObject *effect) {
-    void *obj;
+    AvModel *obj;
     f32 r;
     f32 g;
     f32 size;
@@ -5110,7 +5110,7 @@ void effect_update_car_break_ptcl(EffectObject *effect) {
 /* fzgx:begin effect_draw_car_break_ptcl */
 void effect_draw_car_break_ptcl(EffectObject *effect) {
     f32 lift;
-    void *model;
+    AvModel *model;
     f32 z;
     f32 model_scale;
     u32 timer;

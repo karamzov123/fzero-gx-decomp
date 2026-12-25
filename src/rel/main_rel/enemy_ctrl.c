@@ -377,7 +377,7 @@ static inline void SetFlags(CpuLevel *p, f32 *v) {
 }
 
 static inline void SetCourse(CpuLevel *p, u32 course) {
-    void *v;
+    f32 *v;
     p->course_id = course;
     v = CourseData(course);
     SetFlags(&enemy_ctrl_cpu_level, v);

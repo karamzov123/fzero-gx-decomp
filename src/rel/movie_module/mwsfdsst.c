@@ -22,7 +22,7 @@ static int mwsst_IsValid(MwsStHandle *handle) {
 
 void MWSST_StartSj(MwsStHandle *handle) {
     if (mwsst_IsValid(handle) == 1) {
-        void *backend = handle->backend;
+        MwsStHandle *backend = handle->backend;
         SJ *stream = handle->stream;
 
         if (mwsstmng.interface != 0 && mwsstmng.interface->start_sj != 0) {
@@ -45,7 +45,7 @@ void MWSST_Stop(MwsStHandle *handle) {
 
 int MWSST_GetStat(MwsStHandle *handle) {
     int status = 0;
-    void *backend;
+    MwsStHandle *backend;
 
     if (mwsst_IsValid(handle) != 1) {
         return 0;
@@ -59,7 +59,7 @@ int MWSST_GetStat(MwsStHandle *handle) {
 
 void MWSST_Pause(MwsStHandle *handle, int paused) {
     if (mwsst_IsValid(handle) == 1) {
-        void *backend = handle->backend;
+        MwsStHandle *backend = handle->backend;
 
         if (mwsstmng.interface != 0 && mwsstmng.interface->pause != 0) {
             mwsstmng.interface->pause(backend, paused);

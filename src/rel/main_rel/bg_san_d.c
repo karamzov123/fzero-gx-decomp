@@ -246,7 +246,7 @@ static inline void bg_for_vec_cross(const Vec3 *a, const Vec3 *b, Vec3 *out) {
 /* retail translates mtxA in place (each fmadds result in its column-0 load register), as in skl_solve_ik */
 void bg_for_draw_green_light(OrdTblNode *node) {
     BgForWork *obj = ((BgForGreenLightNode *)node)->work;
-    void *model = obj->green_light_model;
+    AvModel *model = obj->green_light_model;
     s32 view;
     s16 car;
     Vec3 from;

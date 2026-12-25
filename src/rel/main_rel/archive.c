@@ -122,11 +122,11 @@ found:
 
 /* fzgx:begin archive_read */
 ARCHeader *archive_read(LoadHandle *file, s32 compressed, s32 leave_gap) {
-    void *kept_buffer;
+    ARCHeader *kept_buffer;
     u32 size;
     void *hp;
     ArchiveEntry *e;
-    void *new_buffer;
+    ARCHeader *new_buffer;
 
     if (compressed != 0) {
         u32 aligned;
@@ -347,8 +347,8 @@ struct AvTextureList *archive_load_tpl(const char *path) {
 /* fzgx:begin archive_load_tpl_copy */
 struct AvTextureList *archive_load_tpl_copy(const char *path, void **out_copy, u32 *out_size) {
     struct AvTextureList *ret;
-    void *lookup;
-    void *tpl_data;
+    AvTextureFile *lookup;
+    AvTextureFile *tpl_data;
     ARCFileInfo info1;
     ARCFileInfo info2;
 
