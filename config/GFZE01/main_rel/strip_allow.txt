@@ -140,3 +140,5 @@ screen_effect_b_data_tail  # screen_effect_b.c, Lost-code stand-in (docs/LOST_CO
 sel_static_disp_stripped_head  # sel_static_disp.c, Lost-code stand-in (docs/LOST_CODE.md) (the literals at the head of .rodata, before sels_disp_rob); retail has no copy
 sel_static_disp_stripped_scales  # sel_static_disp.c, Lost-code stand-in (docs/LOST_CODE.md) (the 0.87f/9.0f/0.65f pool words after sels_disp_car_ratings_row); retail has no copy
 relocation_stripped_print_header  # relocation.c, Lost-code stand-in (docs/LOST_CODE.md). Holds the 13 header format strings of .data 0x33FF0..0x34138. Retail has no copy
+memcard_swap_names  # memcard.c, inlined three times in memcard_update_save_mode (the line numbers 499 and 503 of its calls are the same each time)
+memcard_build_file_header  # not GFZP01: memcard.c, inlined five times in memcard_update_save_mode and once in memcard_update_save_sector_mode; PAL calls it
