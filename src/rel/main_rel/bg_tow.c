@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "game/mtx34.h"
 #include "rel/main_rel/car_api.h"
 #include "game/main_rel/live_camera_types.h"
@@ -27,10 +28,6 @@ void bg_tow_init_search(BgTowWork *work);
 void bg_tow_update_search(BgTowWork *work);
 void bg_tow_draw_search(BgTowWork *work);
 void bg_tow_draw_search_parts(BgTowWork *work, const Vec3 *offset, void *rotation, s32 all);
-
-static inline f32 bg_tow_randf(void) {
-    return (f32)rand15() / 32767.0f;
-}
 
 void bg_tow_load(void) {
 }
@@ -321,8 +318,8 @@ s32 bg_tow_register_entry(s32 kind, CourseObject *obj) {
     case 0:
         obj->flags |= 0x80000000;
         work->windows[work->windowCount] = obj;
-        work->window_tex_s[work->windowCount] = -0.95f + 0.981f * bg_tow_randf();
-        work->window_tex_t[work->windowCount] = 0.005f + -0.928f * bg_tow_randf();
+        work->window_tex_s[work->windowCount] = -0.95f + 0.981f * rand_unit();
+        work->window_tex_t[work->windowCount] = 0.005f + -0.928f * rand_unit();
         work->tex_row[work->windowCount] = ((work->window_tex_t[work->windowCount] - 0.005f) / -0.032f);
         work->window_tex2_t[work->windowCount] = 0.0f;
         mathutil_mtxA_from_translate(&obj->pos);

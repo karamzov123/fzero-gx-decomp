@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "game/main_rel/live_camera_types.h"
 #include "game/mtx34.h"
 #include "dol/mathutil_angle.h"
@@ -594,10 +595,6 @@ void effect_car_colip_init(EffectObject *effect) {
     effect->view_count_mask = 0xffff;
 }
 
-static inline f32 effect_car_vec_dist(Vec3 *a, Vec3 *b) {
-    return mathutil_sqrt(mathutil_vec_distance_sq(a, b));
-}
-
 static inline f32 effect_car_colip_nearest_view_dist(Vec3 *pos) {
     Vec3 cam;
     u32 count;
@@ -605,10 +602,10 @@ static inline f32 effect_car_colip_nearest_view_dist(Vec3 *pos) {
     f32 d;
     count = camera_get_view_count();
     camera_get_view_pos(0, &cam);
-    d = effect_car_vec_dist(pos, &cam);
+    d = vec3_distance(pos, &cam);
     for (i = 1; i < count; i++) {
         camera_get_view_pos(i, &cam);
-        d = MIN(d, effect_car_vec_dist(pos, &cam));
+        d = MIN(d, vec3_distance(pos, &cam));
     }
     return d;
 }
@@ -1264,16 +1261,6 @@ void effect_car_spawn_jump_ptcl(EffectObject *car, Vec3 *side) {
 
 #define RAND() ((f32)(u16)effect_rand15() / 32767.0f)
 
-static inline f32 effect_car_vec_len(Vec3 *v) {
-    f32 s, y, z;
-    s = v->x * v->x;
-    y = v->y;
-    s = PPC_FMADDS(y, y, s);
-    z = v->z;
-    s = PPC_FMADDS(z, z, s);
-    return mathutil_sqrt(s);
-}
-
 void effect_car_spawn_belt(EffectObject *car) {
     CarBody *body;
     u32 flags;
@@ -1300,7 +1287,7 @@ void effect_car_spawn_belt(EffectObject *car) {
     belt.type = ET_CAR_BELT;
     belt.view_count_mask = 0xffff;
     belt.model = effect_models->entries[EFFECT_MODEL_26].model;
-    spread = 0.1f * effect_car_vec_len(&belt.vel);
+    spread = 0.1f * vec3_len(&belt.vel);
     vel_ptr = &belt.vel;
     belt.vel.x = car->vel.x + (spread * (RAND() - 0.5f));
     belt.vel.y = car->vel.y + (spread * (RAND() - 0.5f));
@@ -1811,20 +1798,6 @@ static void effect_car_stripped_tenth_and_two_constants(f32 *f) {
     f[0] = v[0] + v[1] + v[2];
 }
 
-static inline f32 CLAMP(f32 x, f32 lo, f32 hi) {
-    return CLAMP_LOW_FIRST(x, lo, hi);
-}
-
-static inline f32 CLAMP2(f32 x, f32 lo, f32 hi) {
-    if (x < lo) {
-        return lo;
-    }
-    if (x > hi) {
-        return hi;
-    }
-    return x;
-}
-
 s16 effect_car_spawn_hboard_plane(EffectObject *car_arg, Vec3 *offset_arg, u8 mode, f32 unused) {
     EffectObject *car = car_arg;
     Vec3 *offset = offset_arg;
@@ -1843,7 +1816,7 @@ s16 effect_car_spawn_hboard_plane(EffectObject *car_arg, Vec3 *offset_arg, u8 mo
     part.type = ET_HBOARD_PLANE;
     part.car_index = car->car_index;
     diff = 1.8f - speed / 800.0f;
-    part.timer = 60.0f * (0.5f + effect_rand15() / 32767.0f) / 2.0f * CLAMP(diff, 0.2f, 1.8f);
+    part.timer = 60.0f * (0.5f + effect_rand15() / 32767.0f) / 2.0f * clampf(diff, 0.2f, 1.8f);
     pos.x = car->pos.x + offset->x;
     pos.y = car->pos.y + offset->y;
     pos.z = car->pos.z + offset->z;
@@ -1864,11 +1837,11 @@ s16 effect_car_spawn_hboard_plane(EffectObject *car_arg, Vec3 *offset_arg, u8 mo
     part.pos.z -= part.vel.z;
     part.scale = 2.0f;
     ratio = speed / 800.0f;
-    scale = CLAMP(ratio, 0.4f, 1.8f);
+    scale = clampf(ratio, 0.4f, 1.8f);
     rnd = 0.33333334f * (0.8f + (f64)(0.2 * (effect_rand15() / 32767.0f)));
     part.scale_target = rnd * scale;
     fade = speed / 1200.0f;
-    car->intensity = 0.5 * CLAMP2(fade, 0.0f, 1.0f);
+    car->intensity = 0.5 * clampf(fade, 0.0f, 1.0f);
     if (car->car_index == camera_get_current_view_car() && camera_get_view_count() == 1) {
         return effect_spawn_for_car_pool2(&part);
     }
@@ -2129,7 +2102,7 @@ void effect_car_spawn_water_jump_ptcl(EffectObject *car, Vec3 *side) {
     return;
 }
 
-static inline f32 rand_unit(void) {
+static inline f32 effect_car_rand_unit(void) {
  return effect_rand15()/32767.0f;
 }
 
@@ -2170,7 +2143,7 @@ void effect_car_spawn_water_smoke(EffectObject *car, void *ground_normal) {
   packet.pos.y-=packet.vel.y;
   packet.pos.z-=packet.vel.z;
   packet.scale=0.1+CLAMP_LOW_FIRST(speed/5000.0f, 0.0, 0.2);
-  packet.scale_target=30.0+rand_unit()*CLAMP_LOW_FIRST(speed/25.0f, 10.0, 40.0);
+  packet.scale_target=30.0+effect_car_rand_unit()*CLAMP_LOW_FIRST(speed/25.0f, 10.0, 40.0);
   color=0.8f+0.2f*(effect_rand15()/32767.0f);
   packet.color.x=(136.0f*(0.5f*(1.0f+color)))/255.0f;
   packet.color.y=(136.0f*color)/255.0f;
@@ -2322,18 +2295,6 @@ void effect_car_spawn_story_explosion(EffectObject *car, Vec3 *ground_normal) {
     }
 }
 
-static inline f32 effect_clamp(f32 v, f32 lo, f32 hi) {
-    f32 r;
-    if (v < lo) {
-        r = lo;
-    } else if (v > hi) {
-        r = hi;
-    } else {
-        r = v;
-    }
-    return r;
-}
-
 void effect_car_spawn_explosion(EffectObject *self, Vec3 *ground_normal) {
     CarBody *data = self->user_data;
     Vec3 shake;
@@ -2366,7 +2327,7 @@ void effect_car_spawn_explosion(EffectObject *self, Vec3 *ground_normal) {
     if (data->camera_slot != -1) {
         min = effect_car_nearest_view_dist(&self->pos);
         t = 50.0f * (min / 800.0f);
-        scale = effect_clamp(t, 1.0f, 50.0f);
+        scale = clampf(t, 1.0f, 50.0f);
     } else {
         scale = 1.0f;
     }

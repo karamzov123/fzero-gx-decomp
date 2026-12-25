@@ -1275,20 +1275,6 @@ void camera_update_car_sounds(void) {
 
 f32 camera_car_sound_gains[8] = { 1.0f, 1.0f, 0.8f, 0.7f, 0.4f, 0.3f, 0.2f, 0.1f };
 
-static inline f32 dist_sq(Vec3 *a, Vec3 *b) {
-    f32 dx;
-    f32 dy;
-    f32 dz;
-
-    dx = a->x;
-    dx -= b->x;
-    dy = a->y;
-    dy -= b->y;
-    dz = a->z;
-    dz -= b->z;
-    return mathutil_sum_of_sq_3(dx, dy, dz);
-}
-
 void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
     s8 slot;
     s32 id;
@@ -1343,7 +1329,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
     for (i = 0; i < count; i++) {
         sound_cars_by_distance[i] = i;
         car_get_pos(i, &p);
-        sound_car_dists_sq[i] = dist_sq(&p, pos);
+        sound_car_dists_sq[i] = vec3_distance_sq(&p, pos);
     }
     qsort(sound_cars_by_distance, count, 1, (int (*)(const void *, const void *))camera_compare_car_dist);
 

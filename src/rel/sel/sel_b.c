@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/sel/sel_api.h"
 #include "game/main_rel/ax_course_record.h"
@@ -2984,12 +2985,6 @@ static void sel_disp_mode_panel(s16 x, s16 y, s16 z, s16 w, s16 h) {
     SprToBuf(&packet);
 }
 
-static inline f32 sel_clamp01(f32 value) {
-    if (value < 0.0f) return 0.0f;
-    if (value > 1.0f) return 1.0f;
-    return value;
-}
-
 void sel_disp_mode_menu(void) {
     struct SelLanguageView *language_view;
     u32 flags;
@@ -3027,9 +3022,9 @@ void sel_disp_mode_menu(void) {
     half = 0.5f;
     slide_half = slide_end * half;
     if (flags & 2) {
-        alpha = sel_clamp01((f32)race_select.slide_value / slide_half);
+        alpha = clamp_unit((f32)race_select.slide_value / slide_half);
     } else if (flags & 1) {
-        alpha = 1.0f - sel_clamp01((f32)race_select.slide_value / slide_half);
+        alpha = 1.0f - clamp_unit((f32)race_select.slide_value / slide_half);
     } else {
         if (race_select.mode != -1)
             alpha = 1.0f;
@@ -4979,17 +4974,6 @@ s32 sel_player_window_pilot_view_callback(void *context) {
 /* fzgx:end sel_player_window_pilot_view_callback */
 
 /* fzgx:begin sel_disp_magcard_data_message */
-static inline f32 clampf(f32 v, f32 lo, f32 hi) {
-    if (v < lo) {
-        return lo;
-    }
-    lo = hi;
-    if (v > lo) {
-        return lo;
-    }
-    return v;
-}
-
 void sel_disp_magcard_data_message(s16 x, s16 y) {
     f32 b;
     f32 c;

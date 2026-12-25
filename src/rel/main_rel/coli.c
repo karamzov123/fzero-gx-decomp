@@ -169,11 +169,6 @@ static inline f32 coli_vec_dot(const Vec3 *a, const Vec3 *b)
     return coli_dot(ax, ay, az, bx, by, bz);
 }
 
-static inline f32 coli_vec_len(const Vec3 *v)
-{
-    return mathutil_sqrt(vec3_len_sq(v));
-}
-
 /* fzgx:begin coli_get_state */
 ColiState *coli_get_state(void) {
     return &game_scene_work->coli;
@@ -727,9 +722,9 @@ s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags
             psvec_scale(&game_scene_work->scratchVec, scale, &game_scene_work->scratchVec);
         }
         if (w->flags & 0x3804) {
-            scale = coli_vec_len(&game_scene_work->scratchVec) + 0.5f;
+            scale = vec3_len(&game_scene_work->scratchVec) + 0.5f;
         } else {
-            scale = coli_vec_len(&game_scene_work->scratchVec);
+            scale = vec3_len(&game_scene_work->scratchVec);
         }
         psvec_scale(hitNrm, scale, &game_scene_work->coli.hits[4].correction);
     }
@@ -4569,13 +4564,13 @@ f32 coli_calc_point_lineseg_distance(Vec3 *point, Vec3 *start, Vec3 *end, Vec3 *
  t = -coli_vec_dot(&d, &a) / vec3_len_sq(&d);
  if (!float_is_finite(t)) {
   *closest = *start;
-  return coli_vec_len(&a);
+  return vec3_len(&a);
  }
  if (0.0f <= t && t <= 1.0f) {
   psvec_scale(&d,t,&game_scene_work->scratchVec);
   psvec_add(&a,&game_scene_work->scratchVec,&a);
   psvec_add(start,&game_scene_work->scratchVec,closest);
-  return coli_vec_len(&a);
+  return vec3_len(&a);
  }
  psvec_sub(end,point,&b);
  l=vec3_len_sq(&a);
@@ -4960,13 +4955,13 @@ s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio) {
                 t = -de / dd;
                 if ((*(u32 *)&t & 0x7F800000) == 0x7F800000) {
                     closest = rec->start;
-                    dist = coli_vec_len(&e);
+                    dist = vec3_len(&e);
                 } else if (0.0f <= t && t <= 1.0f) {
                     f32 s = t;
                     psvec_scale(&d, s, &game_scene_work->scratchVec);
                     psvec_add(&e, &game_scene_work->scratchVec, &e);
                     psvec_add(&rec->start, &game_scene_work->scratchVec, &closest);
-                    dist = coli_vec_len(&e);
+                    dist = vec3_len(&e);
                 } else {
                     psvec_sub_vec3(&rec->end, pos, &f);
                     ee = vec3_len_sq(&e);

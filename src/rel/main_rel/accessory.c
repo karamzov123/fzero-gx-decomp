@@ -688,17 +688,6 @@ void accessory_calc_normals(Accessory *context, u32 stride) {
 
 /* model vertex, 0x40 bytes */
 
-static inline f32 accessory_calc_vec_dist_sq(Vec3 *a, Vec3 *b) {
-    f32 dx = a->x;
-    f32 dy = a->y;
-    f32 dz = a->z;
-    dx -= b->x;
-    dy -= b->y;
-    dz -= b->z;
-    dx = mathutil_sum_of_sq_3(dx, dy, dz);
-    return dx;
-}
-
 void accessory_init_nodes(Accessory *obj) {
     AvModel *model = obj->model;
     u32 *count;
@@ -722,7 +711,7 @@ void accessory_init_nodes(Accessory *obj) {
             if (s->flags & 1) {
                 d = dst;
                 for (j = 0; j < *dstCount; j++, d++) {
-                    if (accessory_calc_vec_dist_sq(&s->pos, &d->pos) < 0.0000001) {
+                    if (vec3_distance_sq(&s->pos, &d->pos) < 0.0000001) {
                         d->normal = s->normal;
                     }
                 }
@@ -764,7 +753,7 @@ void accessory_init_nodes(Accessory *obj) {
         AccessoryNode *g = groups;
 
         for (k = 0; k < n; k++, g++) {
-            if (accessory_calc_vec_dist_sq(&g->pos, &verts->pos) < 0.0000001) {
+            if (vec3_distance_sq(&g->pos, &verts->pos) < 0.0000001) {
                 found = k;
                 break;
             }
@@ -7419,14 +7408,6 @@ void accessory_init_spade_mant(Accessory *rope) {
 
 #define BONEID(r) (accessory_joint_ids[r->part])
 
-static inline f32 accessory_vec_len_sq(const Vec3 *v) {
-    f32 x = v->x;
-    f32 y = v->y;
-    f32 z = v->z;
-    f32 result = mathutil_sum_of_sq_3(x, y, z);
-    return result;
-}
-
 static inline void accessory_pull_nodes_to_rest(Accessory *r, Vec3 *anchor, Vec3 *diff) {
     SkeletonJoint *bone;
     AccessoryNode *n;
@@ -7526,7 +7507,7 @@ void accessory_update_spade_mant(Accessory *r) {
                     if (a->pos.y < 0.0f) a->pos.y = 0.00001f;
                     if (b->pos.y < 0.0f) b->pos.y = 0.00001f;
                     psvec_sub(&a->pos, &b->pos, &delta);
-                    length = accessory_vec_len_sq(&delta);
+                    length = vec3_len_sq(&delta);
                     inv = mathutil_rsqrt_and_sqrt(&length);
                     rest = mathutil_sqrt(link->length);
                     length = inv * (length - rest);

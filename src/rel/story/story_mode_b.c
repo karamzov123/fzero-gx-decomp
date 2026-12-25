@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/alloc_api.h"
 #include "rel/main_rel/game_api.h"
@@ -133,16 +134,6 @@ void Scenario_Init(StoryContext *context, StoryTrigger *triggers, RaceState *rac
     scenario_triggers = triggers;
 }
 
-static inline f32 clamp01(f32 x) {
-    if (x < 0.0f) {
-        return 0.0f;
-    }
-    if (x > 1.0f) {
-        return 1.0f;
-    }
-    return x;
-}
-
 void Scenario_Main(StoryContext *context) {
     StoryTrigger *t;
     s32 *timer;
@@ -212,13 +203,13 @@ void Scenario_Main(StoryContext *context) {
 #if VERSION == VERSION_JPN
     if (scenario_fade_modes) {
         scenario_fade_alphas += scenario_fade_speeds;
-        scenario_fade_alphas = clamp01(scenario_fade_alphas);
+        scenario_fade_alphas = clamp_unit(scenario_fade_alphas);
     }
 #else
     for (k = 0; k < 2; k++) {
         if (scenario_fade_modes[k]) {
             scenario_fade_alphas[k] += scenario_fade_speeds[k];
-            scenario_fade_alphas[k] = clamp01(scenario_fade_alphas[k]);
+            scenario_fade_alphas[k] = clamp_unit(scenario_fade_alphas[k]);
         }
     }
 #endif

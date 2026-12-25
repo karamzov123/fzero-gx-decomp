@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "rel/main_rel/phys_api.h"
 #include "game/mtx34.h"
 #include "dol/mtx.h"
@@ -344,10 +345,6 @@ void bg_cas_start_coin_spawner(int *value) {
 
 /* retail evaluates the float argument before the object at both call sites */
 
-static inline f32 bg_cas_clamp01(f32 x) {
-    return CLAMP_LOW_FIRST(x, 0.0f, 1.0f);
-}
-
 /* Fade pass: age every object and fade it out over its last 30 frames. */
 static inline void bg_cas_fade_coins(void) {
     s16 coin_idx;
@@ -371,7 +368,7 @@ static inline void bg_cas_fade_coins(void) {
             rem = limit - coin->age;
             if (rem < 30.0f) {
                 t = rem / 30.0f;
-                phys_set_obj_alpha(bg_cas_clamp01(t), coin);
+                phys_set_obj_alpha(clamp_unit(t), coin);
             }
         }
     }

@@ -132,11 +132,6 @@ f32 car_phys_calc_contact_axis(CarBody *obj, ContactAxisResult *out, Vec3 *src);
 s32 car_phys_update_restart(CarBody *m);
 void car_phys_clear_course_state(CarBody *car);
 
-static inline f32 car_phys_vec_len(const Vec3 *v)
-{
-    return mathutil_sqrt(vec3_len_sq(v));
-}
-
 /* fzgx:begin car_phys_init */
 /* 0x5c */
 
@@ -180,7 +175,7 @@ void car_phys_init(CarBody *obj, MachineParameterRecord *desc)
         pt->push.x = 0.0f;
         pt->push.y = 0.0f;
         pt->push.z = 0.0f;
-        len = car_phys_vec_len(&pt->pos);
+        len = vec3_len(&pt->pos);
         if (obj->bound_radius < len) {
             obj->bound_radius = len;
         }
@@ -850,10 +845,10 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
         axis_depth = car_phys_calc_contact_axis(car_b,&contact_b,&midpoint);
         if (other_scratch > axis_depth) hit_axis = contact_a.axis;
         else { hit_axis.x = -contact_b.axis.x; hit_axis.y = -contact_b.axis.y; hit_axis.z = -contact_b.axis.z; }
-        other_scratch = car_phys_vec_len(&momentum_a);
+        other_scratch = vec3_len(&momentum_a);
         if (other_scratch > 1.1920929e-07f) scratch = other_scratch*(mathutil_vec_cos_between_unchecked(&hit_axis,&momentum_a)/mass_a);
         else scratch = 0.0f;
-        other_scratch = car_phys_vec_len(&momentum_b);
+        other_scratch = vec3_len(&momentum_b);
         if (other_scratch > 1.1920929e-07f) speed_b = other_scratch*(mathutil_vec_cos_between_unchecked(&hit_axis,&momentum_b)/mass_b);
         else speed_b = 0.0f;
         impulse_ratio = (2.0f*(scratch-speed_b))/(mass_a+mass_b);
@@ -887,8 +882,8 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
         if (car_a->flags&0x20000000) bounce_a = 1.0f;
         if (car_b->flags&0x20000000) bounce_b = 1.0f;
         psvec_scale(&impulse_a,bounce_a,&scaled_impulse);
-        if (car_phys_vec_len(&car_a->momentum) > 0.100000001f &&
-            car_phys_vec_len(&impulse_a) > 0.100000001f) {
+        if (vec3_len(&car_a->momentum) > 0.100000001f &&
+            vec3_len(&impulse_a) > 0.100000001f) {
             cos_a = mathutil_vec_cos_between_unchecked(&car_a->momentum,&impulse_a);
             if (cos_a > 0.0f) cos_a = 0.0f;
             cos_a = 1.0f + 0.699999988f*cos_a;
@@ -896,8 +891,8 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
         }
         psvec_add(&scaled_impulse,&momentum_a,&car_a->momentum);
         psvec_scale(&impulse_b,bounce_b,&scaled_impulse);
-        if (car_phys_vec_len(&car_b->momentum) > 0.100000001f &&
-            car_phys_vec_len(&impulse_b) > 0.100000001f) {
+        if (vec3_len(&car_b->momentum) > 0.100000001f &&
+            vec3_len(&impulse_b) > 0.100000001f) {
             cos_b = mathutil_vec_cos_between_unchecked(&car_b->momentum,&impulse_b);
             if (cos_b > 0.0f) cos_b = 0.0f;
             cos_b = 1.0f + 0.699999988f*cos_b;
@@ -922,7 +917,7 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
         car_a->tilt_impulse_z += local_impulse.z;
 {
         f32 damage0;
-        damage0 = (power_b*(0.00200000009f*car_phys_vec_len(&impulse_a)))/power_a;
+        damage0 = (power_b*(0.00200000009f*vec3_len(&impulse_a)))/power_a;
         if (both_cpu) damage0 *= 0.00100000005f;
         if (car_b->flags&0x80) damage0 *= 0.300000012f;
         if (a_takes_damage && !car_a->collide_damage_timer && car_phys_take_damage(car_a,damage0)) destroyed_a = 1;
@@ -933,7 +928,7 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
         mathutil_mtxA_rigid_inv_tf_vec(&impulse_b,&local_impulse);
         car_b->tilt_impulse_x += local_impulse.x;
         car_b->tilt_impulse_z += local_impulse.z;
-        damage = (power_a*(0.00200000009f*car_phys_vec_len(&impulse_b)))/power_b;
+        damage = (power_a*(0.00200000009f*vec3_len(&impulse_b)))/power_b;
         if (both_cpu) damage *= 0.00100000005f;
         if (car_a->flags&0x80) damage *= 0.300000012f;
         if (b_takes_damage && !car_b->collide_damage_timer && car_phys_take_damage(car_b,damage)) destroyed_b = 1;
@@ -1030,7 +1025,7 @@ static void car_phys_update_speed(CarBody *car)
     if (car->flags & 0x8000) {
         car->speed = 0.0f;
     } else {
-        momentum_len = car_phys_vec_len(&car->momentum);
+        momentum_len = vec3_len(&car->momentum);
         car->speed = 216.0 * (momentum_len / car->mass);
         if (car->speed > car->max_speed) {
             below = car->speed < 80.0f + car->max_speed;
@@ -1142,7 +1137,7 @@ void car_phys_end_frame(CarBody *car) {
         }
     }
     if (car->car_ahead_timer == 0 && !(car->flags & 0x880)) {
-        if (car_phys_vec_len(&car->car_ahead_dir) < 200.0f) {
+        if (vec3_len(&car->car_ahead_dir) < 200.0f) {
             car->car_ahead_timer = 60;
         }
     }
@@ -1366,7 +1361,7 @@ void car_phys_apply_drive(CarBody *p, Vec3 *momentum, f32 steer_torque)
 
     drive = -p->local_momentum.z;
     side_momentum = PPC_FABS(p->local_momentum.x);
-    momentum_len = car_phys_vec_len(&p->steer_momentum);
+    momentum_len = vec3_len(&p->steer_momentum);
     if (!(p->flags & 0x03800000) && momentum_len > (10.0f * p->mass) / 216.0) {
         slip = p->steer_momentum.z / momentum_len;
         slip *= slip;
@@ -1419,7 +1414,7 @@ void car_phys_apply_drive(CarBody *p, Vec3 *momentum, f32 steer_torque)
     psvec_add(&push, &p->momentum, &p->momentum);
     mathutil_mtxA_pop();
 
-    momentum_len = car_phys_vec_len(&p->momentum);
+    momentum_len = vec3_len(&p->momentum);
     if (momentum_len / p->mass > 0.9259259259259259) {
         if (p->side_attack_timer == 6) {
             f32 limit = momentum_len;
@@ -1784,12 +1779,12 @@ static void car_phys_absorb_landing(CarBody *obj)
     f32 dot;
     f32 k;
 
-    if (!(car_phys_vec_len(&obj->momentum) / obj->mass < 0.046296296296296294)) {
+    if (!(vec3_len(&obj->momentum) / obj->mass < 0.046296296296296294)) {
         f32 len;
         mathutil_mtxA_tf_vec_xyz(&up, 0.0f, 1.0f, 0.0f);
         k = mathutil_vec_cos_between_unchecked(&up, &obj->ground_normal);
         cos_normal = mathutil_vec_cos_between_unchecked(&obj->momentum, &obj->ground_normal);
-        len = car_phys_vec_len(&obj->momentum);
+        len = vec3_len(&obj->momentum);
         if (k < 0.0f) {
             k = 0.0f;
         }
@@ -1820,8 +1815,8 @@ void car_phys_collide_course(CarBody *obj)
     s32 i;
 
     hit = car_phys_calc_course_push(obj);
-    collisionLength = car_phys_vec_len(&obj->course_push);
-    speed = car_phys_vec_len(&obj->momentum) / obj->mass;
+    collisionLength = vec3_len(&obj->course_push);
+    speed = vec3_len(&obj->momentum) / obj->mass;
     if (collisionLength > 0.0023148148148148147) {
         if (hit != 0) {
             obj->flags |= 0x800000;
@@ -1861,7 +1856,7 @@ void car_phys_collide_course(CarBody *obj)
                 normalDot = dot;
                 normalDot *= dot;
                 normalDot = (0.15f + normalDot) / 1.5f;
-                normalDot *= car_phys_vec_len(&obj->momentum);
+                normalDot *= vec3_len(&obj->momentum);
                 damage = normalDot;
                 if (obj->flags & 0x200) {
                     damage /= 2000.0f;
@@ -1908,7 +1903,7 @@ void car_phys_collide_course(CarBody *obj)
                 }
             }
         }
-        mathutil_vec_set_len(dot * car_phys_vec_len(&obj->momentum), &obj->course_push, &impulse);
+        mathutil_vec_set_len(dot * vec3_len(&obj->momentum), &obj->course_push, &impulse);
         if (dot < 0.0f) {
             if (obj->wall_hit_timer == 0) {
                 f32 t = dot / 0.7f;
@@ -2213,7 +2208,7 @@ f32 car_phys_apply_corner_grip(CarBody *car, CarCorner *corner, f32 yaw_momentum
     mathutil_mtxA_rotate_y((s16)(turn_angle / 2));
     move_ptr = &move;
     mathutil_mtxA_rigid_inv_tf_vec(move_ptr, move_ptr);
-    move_len = car_phys_vec_len(&move);
+    move_len = vec3_len(&move);
     speed_kmh = 216.0 * move_len;
     side_force.y = 0.0f;
     side_force.x = 1.0f;
@@ -2423,7 +2418,7 @@ void car_phys_hit_mine(CarBody *r) {
     if (((int)coli_touch_surfaces(&pos, &r->prev_pos, 0x4000, car_get_sect(r->index))) != 0) {
         psvec_sub(&r->pos, &r->prev_pos, &a);
         psvec_sub(&pos, &r->prev_pos, &d);
-        len = car_phys_vec_len(&a);
+        len = vec3_len(&a);
         t = mathutil_vec_dot_prod(&a, &d) / (len * len);
         psvec_scale(&a, t, &proj);
         psvec_add(&proj, &r->prev_pos, &proj);
@@ -2433,11 +2428,11 @@ void car_phys_hit_mine(CarBody *r) {
             sign = -1.0f;
         }
         psvec_sub(&proj, &pos, &d);
-        dist = car_phys_vec_len(&d);
+        dist = vec3_len(&d);
         psvec_scale(&r->ground_normal, (dist * mathutil_vec_cos_between_unchecked(&r->ground_normal, &d)), &b);
         psvec_add(&b, &pos, &b);
         psvec_sub(&proj, &b, &d);
-        scale = car_phys_vec_len(&d);
+        scale = vec3_len(&d);
         dist = scale / 4.0f;
         s = sign * mathutil_sqrt(1.0f - dist * dist);
         dist = s * s;
@@ -2462,7 +2457,7 @@ void car_phys_hit_mine(CarBody *r) {
         psvec_sub(&r->pos, &pos, &delta);
         mathutil_mtxA_from_mtx(r->body_mtx);
         mathutil_mtxA_rigid_inv_tf_vec(&delta, &delta);
-        ratio = car_phys_vec_len(&delta) / 20.0f;
+        ratio = vec3_len(&delta) / 20.0f;
         sound_play_car_hit_se(r->index, CLAMP_LOW_FIRST(ratio, 0.00999999978f, 0.600000024f));
         mathutil_vec_set_len(5.5555555555555554 * r->mass, &delta, &delta);
         r->tilt_impulse_x = r->tilt_impulse_x + 6.0f * delta.x;
@@ -2745,7 +2740,7 @@ void car_phys_begin_frame(CarBody *p, u32 *out, Vec3 *normal) {
         }
     }
 
-    len = car_phys_vec_len(&p->momentum);
+    len = vec3_len(&p->momentum);
     p->speed = 216.0 * (len / p->mass);
 
     flags = p->flags;
@@ -2838,7 +2833,7 @@ void car_phys_apply_angular_momentum(CarBody *body, Vec3 *src, f32 bias)
     v.x /= body->inertia_x;
     v.y /= body->inertia_y;
     v.z /= body->inertia_z;
-    len = car_phys_vec_len((Vec3 *)&v);
+    len = vec3_len((Vec3 *)&v);
 
     mathutil_quat_from_axis_angle(&v, (Vec3 *)&v, 10430.378f * len);
     mathutil_mtxA_push();
@@ -2918,7 +2913,7 @@ static void car_phys_align_in_air(CarBody *p)
             rate = 15.0f;
         }
         mathutil_vec_cross_prod(&dir, &p->ground_normal, &axis);
-        len = car_phys_vec_len(&axis);
+        len = vec3_len(&axis);
         if (len < 0.1f || align < 0.00800000037997961f) {
             car_phys_pick_roll_axis(p, &axis);
         }
@@ -3015,7 +3010,7 @@ void car_phys_apply_drag(CarBody *p) {
     Vec3 drag;
     Vec3 dir;
 
-    speed = car_phys_vec_len(&p->momentum) / p->mass;
+    speed = vec3_len(&p->momentum) / p->mass;
     if (216.0 * speed < 2.0) {
         p->momentum.x = 0.0f;
         p->momentum.y = 0.0f;
@@ -3211,7 +3206,7 @@ void car_phys_calc_draw_mtx(CarBody *m)
             m->draw_yaw = m->draw_yaw + (0.05f * (m->draw_yaw_target - m->draw_yaw));
             mathutil_mtxA_rotate_y(182.04444885253906f * m->draw_yaw);
         }
-        speed = car_phys_vec_len(&m->momentum) / m->mass / 4.62962962962963;
+        speed = vec3_len(&m->momentum) / m->mass / 4.62962962962963;
         scale = m->slide_yaw_scale / 15.0f;
         m->slide_roll_angle = 182.04444885253906f * (scale * (-5.0f * m->slide_roll * speed));
         angle = (s16)(10430.3779296875f * (speed * (4.5f * (m->angular_momentum.y / m->inertia_y))));
@@ -3829,12 +3824,6 @@ void car_phys_apply_start_shake(CarBody *self) {
 
 /* fzgx:begin car_phys_throw_wreck */
 
-static inline f32 car_phys_clamp01(f32 t) {
-    if (t < 0.0f) return 0.0f;
-    if (t > 1.0f) return 1.0f;
-    return t;
-}
-
 static inline f32 car_phys_square_positive(f32 t) {
     if (t < 0.0) {
         t = 0.0f;
@@ -3877,7 +3866,7 @@ void car_phys_throw_wreck(CarBody *obj) {
     }
 
     t = (0.0015f * obj->speed) - 1.0f;
-    k = car_phys_clamp01(t);
+    k = clamp_unit(t);
     top = 450.0f;
     scale = k * (top / 216.0);
 
@@ -3899,7 +3888,7 @@ void car_phys_throw_wreck(CarBody *obj) {
         dot = mathutil_vec_cos_between_unchecked(&up, &obj->ground_normal);
         if (dot < 0.99f) {
             mathutil_vec_cross_prod(&up, &obj->ground_normal, &axis);
-            if (car_phys_vec_len(&axis) > 0.1f) {
+            if (vec3_len(&axis) > 0.1f) {
                 t = 1.0f - car_phys_square_positive(dot);
                 t = 1365.0f * t;
                 mathutil_quat_from_axis_angle(&q, &axis, t);
@@ -3975,7 +3964,7 @@ void car_phys_update_car_ahead_dir(CarBody *self, CarBody *other, f32 distance) 
     if (self->car_ahead_timer == 0) {
         Vec3 vec;
 
-        if (distance < car_phys_vec_len(&self->car_ahead_dir)) {
+        if (distance < vec3_len(&self->car_ahead_dir)) {
             mathutil_mtxA_push();
             mathutil_mtxA_from_mtx(self->body_mtx);
             mathutil_mtxA_set_translate(&self->pos);
@@ -4018,7 +4007,7 @@ f32 car_phys_calc_contact_axis(CarBody *obj, ContactAxisResult *out, Vec3 *src) 
     mathutil_mtxA_rigid_inv_tf_point(src, &out->dir);
     mathutil_mtxA_rigid_inv_tf_vec(&obj->ground_normal, &local);
     psvec_sub(&out->dir, &local, &out->dir);
-    if (car_phys_vec_len(&out->dir) > 0.00000011920929f) {
+    if (vec3_len(&out->dir) > 0.00000011920929f) {
         mathutil_vec_normalize_len(&out->dir);
     } else {
         vec_set_xyz(&out->dir, 0.0f, 0.0f, -1.0f);

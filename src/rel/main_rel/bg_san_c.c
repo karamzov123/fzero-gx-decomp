@@ -384,18 +384,6 @@ extern u32 mathutil_acos(f32);
 extern s16 mathutil_acos(f32);
 #endif
 
-static inline void bg_por_vec_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
-    f32 x = a->y * b->z;
-    f32 y = a->z * b->x;
-    f32 z = a->x * b->y;
-    z -= ((a->y) * b->x);
-    x -= a->z * b->y;
-    y -= a->x * b->z;
-    out->y = y;
-    out->x = x;
-    out->z = z;
-}
-
 #include "dolphin/GXVert.h"
 
 void bg_por_draw_ship_trail(BgPorShipTrail *ship_trail, u32 view_count_mask) {
@@ -489,21 +477,6 @@ void bg_por_draw_ship_trail(BgPorShipTrail *ship_trail, u32 view_count_mask) {
             }
         }
     }
-}
-
-static inline f32 distance_squared(Vec3 *a, Vec3 *b) {
-    f32 dx = a->x;
-    f32 dy = a->y;
-    f32 dz = a->z;
-
-    dx -= b->x;
-    dy -= b->y;
-    dz -= b->z;
-
-    dx *= dx;
-    dx += dy * dy;
-    dx += dz * dz;
-    return dx;
 }
 
 f32 bg_por_nearest_view_dist(Vec3 *pos) {

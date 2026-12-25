@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "game/rand.h"
 #include "sofdec/adxt.h"
 #include "rel/main_rel/sprite_api.h"
@@ -728,16 +729,6 @@ void winning_run_init(void) {
 /* fzgx:end winning_run_init */
 
 /* fzgx:begin winning_run_update */
-static inline f32 winning_clamp(f32 value, f32 low, f32 high) {
-    if (value < low) {
-        return low;
-    } else if (value > high) {
-        return high;
-    } else {
-        return value;
-    }
-}
-
 void winning_run_update(void) {
     CarBody *car;
     s16 index;
@@ -892,9 +883,9 @@ void winning_run_update(void) {
             if (free_camera_is_control_enabled()) {
                 live_camera_get()->roll += 2;
             }
-                fade = winning_clamp(1.0f - (winning_timeline.thanks_frame + 30 - winning_frame) / 30.0f, 0.0f, 1.0f);
+                fade = clampf(1.0f - (winning_timeline.thanks_frame + 30 - winning_frame) / 30.0f, 0.0f, 1.0f);
             if (winning_frame >= winning_timeline.unlock_notice_frame && (winning_diamond_cup_unlocked || winning_master_class_unlocked)) {
-                fade = winning_clamp((winning_timeline.unlock_notice_frame + 30 - winning_frame) / 30.0f, 0.0f, 1.0f);
+                fade = clampf((winning_timeline.unlock_notice_frame + 30 - winning_frame) / 30.0f, 0.0f, 1.0f);
             }
             winning_thanks_light_scale += 0.01 * (2.0f - winning_thanks_light_scale);
             packet = sprite_default_packet;
@@ -912,7 +903,7 @@ void winning_run_update(void) {
                 packet.scale_x = 2.0f * winning_thanks_light_scale;
                 packet.scale_y = packet.scale_x;
                 if (packet.scale_y > 2.0f) {
-                    packet.scale_y = winning_clamp(2.0f - (packet.scale_x - 2.0f), 0.0f, 2.0f);
+                    packet.scale_y = clampf(2.0f - (packet.scale_x - 2.0f), 0.0f, 2.0f);
                 }
             } else {
                 packet.scale_x = 0.0f;
@@ -931,7 +922,7 @@ void winning_run_update(void) {
                 packet.scale_x = 3.0f * winning_thanks_light_scale;
                 packet.scale_y = packet.scale_x;
                 if (packet.scale_y > 3.0f) {
-                    packet.scale_y = winning_clamp(3.0f - (packet.scale_x - 3.0f), 0.0f, 3.0f);
+                    packet.scale_y = clampf(3.0f - (packet.scale_x - 3.0f), 0.0f, 3.0f);
                 }
             } else {
                 packet.scale_x = 0.0f;
@@ -955,10 +946,10 @@ void winning_run_update(void) {
             if (winning_frame >= winning_timeline.unlock_notice_shown_frame) {
                 winning_unlock_message_pending = 0;
             } else {
-                winning_diamond_cup_notice_alpha = winning_clamp(1.0f - (winning_timeline.unlock_notice_frame + 30 - winning_frame) / 30.0f, 0.0f, 1.0f);
+                winning_diamond_cup_notice_alpha = clampf(1.0f - (winning_timeline.unlock_notice_frame + 30 - winning_frame) / 30.0f, 0.0f, 1.0f);
             }
             if (message_shown) {
-                winning_diamond_cup_notice_alpha = winning_clamp(winning_diamond_cup_notice_alpha - 0.04f, 0.0f, 1.0f);
+                winning_diamond_cup_notice_alpha = clampf(winning_diamond_cup_notice_alpha - 0.04f, 0.0f, 1.0f);
             }
             winning_draw_diamond_cup_unlocked(winning_diamond_cup_notice_alpha);
         }
@@ -967,10 +958,10 @@ void winning_run_update(void) {
             if (winning_frame >= winning_timeline.unlock_notice_shown_frame) {
                 winning_unlock_message_pending = 0;
             } else {
-                winning_master_class_notice_alpha = winning_clamp(1.0f - (winning_timeline.unlock_notice_frame + 30 - winning_frame) / 30.0f, 0.0f, 1.0f);
+                winning_master_class_notice_alpha = clampf(1.0f - (winning_timeline.unlock_notice_frame + 30 - winning_frame) / 30.0f, 0.0f, 1.0f);
             }
             if (message_shown) {
-                winning_master_class_notice_alpha = winning_clamp(winning_master_class_notice_alpha - 0.04f, 0.0f, 1.0f);
+                winning_master_class_notice_alpha = clampf(winning_master_class_notice_alpha - 0.04f, 0.0f, 1.0f);
             }
             winning_draw_master_class_unlocked(winning_master_class_notice_alpha);
         }
@@ -2339,9 +2330,9 @@ void winning_draw_results(void) {
     }
     if (winning_frame >= 300 && winning_frame < 600) {
         if (winning_frame > 540.0f) {
-            alpha = winning_clamp(1.0f - (winning_frame - 540.0f) / 60.0f, 0.0f, 1.0f);
+            alpha = clampf(1.0f - (winning_frame - 540.0f) / 60.0f, 0.0f, 1.0f);
         } else {
-            alpha = winning_clamp((winning_frame - 300) / 60.0f, 0.0f, 1.0f);
+            alpha = clampf((winning_frame - 300) / 60.0f, 0.0f, 1.0f);
         }
         switch (cup) {
         case 1: image = 0xA102; break;
@@ -2571,7 +2562,7 @@ void winning_draw_results(void) {
                 packet.flags = 10;
                 packet.image = 2;
                 alpha = PPC_FABS(winning_result_rows[0].anim.x - 320.0f) / 320.0;
-                alpha = winning_clamp(1.0f - alpha, 0.0f, 1.0f);
+                alpha = clampf(1.0f - alpha, 0.0f, 1.0f);
                 packet.alpha = alpha;
                 sprite_draw_nine_slice_tiled(&packet,18,45,width,panel_height * alpha);
             }

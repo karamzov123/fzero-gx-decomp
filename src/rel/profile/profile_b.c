@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "rel/main_rel/spline_api.h"
 #include "dol/mathutil_angle.h"
 #include "rel/main_rel/font_api.h"
@@ -1218,21 +1219,12 @@ s32 profile_pilot_view_callback(void *context) {
     return 0;
 }
 
-static inline f32 profile_clamp01(f32 x) {
-    if (x < 0.0f) {
-        return 0.0f;
-    } else if (x > 1.0f) {
-        return 1.0f;
-    }
-    return x;
-}
-
 void profile_draw_pilot_portrait_or_model(void) {
     FontDrawPacket packet;
     f32 fade;
 
     if ((profile_state.anim_flags & 0x80000000) != 0 && (profile_state.anim_flags & 0x04000000) != 0) {
-        fade = profile_clamp01(profile_state.anim_timer / (profile_state.anim_duration / 2.0f));
+        fade = clamp_unit(profile_state.anim_timer / (profile_state.anim_duration / 2.0f));
         packet = sprite_default_packet;
         packet.x = 440.0f;
         packet.y = 484.0f;

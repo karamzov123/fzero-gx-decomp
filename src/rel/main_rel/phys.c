@@ -805,15 +805,6 @@ void phys_land_to_stand(PhysObj *obj, Vec3 *dir) {
     }
 }
 
-static inline f32 phys_vec_distance_sq(Vec3 *a, Vec3 *b) {
-    f32 x = a->x, y = a->y, z = a->z;
-
-    x -= b->x;
-    y -= b->y;
-    z -= b->z;
-    return mathutil_sum_of_sq_3(x, y, z);
-}
-
 void phys_move_obj_by_curves(PhysObj *obj) {
     BackgroundCurve *curves = obj->curves;
     f32 slope_delta;
@@ -847,7 +838,7 @@ void phys_move_obj_by_curves(PhysObj *obj) {
         next_slope = bg_curve_eval_slope(next, curves[4].count, curves[4].keys);
         if (slope < next_slope) {
             player_car = car_get_body(0);
-            dist_sq = phys_vec_distance_sq(&player_car->pos, &obj->pos);
+            dist_sq = vec3_distance_sq(&player_car->pos, &obj->pos);
             if (dist_sq < 1000000.0f) {
                 slope_delta = next_slope-slope;
                 if (slope_delta > 5.0f && dist_sq < 250000.0f) {

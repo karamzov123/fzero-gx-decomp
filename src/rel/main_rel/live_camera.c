@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "game/mtx34.h"
 #include "rel/main_rel/live_camera.h"
 #include "dol/mathutil_angle.h"
@@ -2539,17 +2540,6 @@ void live_camera_update_sweep_shot(LiveCamera *cam) {
 
 /* end rel/main_rel/live_camera.h */
 
-/* Squared distance between two points. */
-static inline f32 live_camera_dist_sq(Vec3 *a, Vec3 *b) {
-    f32 x = a->x;
-    f32 y = a->y;
-    f32 z = a->z;
-    x -= b->x;
-    y -= b->y;
-    z -= b->z;
-    return mathutil_sum_of_sq_3(x, y, z);
-}
-
 // Write a translation into the current (locked-cache) matrix.
 
 // Pick the car nearest to the viewed one, sit on it and look back at the viewed car.
@@ -2572,11 +2562,11 @@ void live_camera_init_rival_shot(LiveCamera *cam) {
         live_camera_rival_car = (s32)(live_camera_rival_car + 1) % (s8)car_get_count();
     }
     car_get_pos(live_camera_rival_car, &point);
-    best = live_camera_dist_sq(&point, &target);
+    best = vec3_distance_sq(&point, &target);
     for (i = 0; i < (s8)car_get_count(); i++) {
         if (i != cam->car_index) {
             car_get_pos(i, &point);
-            dist_sq = live_camera_dist_sq(&point, &target);
+            dist_sq = vec3_distance_sq(&point, &target);
             if (!(best < dist_sq)) {
                 best = dist_sq;
                 live_camera_rival_car = i;
@@ -2634,7 +2624,7 @@ void live_camera_update_rival_shot(LiveCamera *cam) {
     car_get_pos(cam->car_index, &target);
     car_get_pos(live_camera_rival_car, &pt);
     car_get_body_mtx(live_camera_rival_car, mtx);
-    dist_sq = live_camera_dist_sq(&target, &pt);
+    dist_sq = vec3_distance_sq(&target, &pt);
     mathutil_mtx_nlerp_rotation(0.2f, cam->follow_mtx, mtx, cam->follow_mtx);
 
     switch (cam->mode) {

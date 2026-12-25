@@ -1867,10 +1867,6 @@ typedef enum {
     IMAGE_NAME_BOX = SEL_IMAGE(0x9724)
 } ImageId;
 
-static inline BOOL is_either(s32 m, s32 lo, s32 hi) {
-    return m == lo || m == hi;
-}
-
 static inline BOOL is_valid_part_id(u32 c) {
     return c <= 74 ? TRUE : FALSE;
 }

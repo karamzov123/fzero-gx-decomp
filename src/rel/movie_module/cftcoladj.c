@@ -144,14 +144,6 @@ static inline u32 cftPackOddPixels(u32 luma, u16 chroma) {
            (((u32)chroma << 16) & 0x00FF0000) | ((u32)chroma & 0xFF);
 }
 
-static inline void cftStorePixelQuad(u32 *first_output, u32 *second_output, u32 first_luma,
-                                     u32 second_luma, u16 first_chroma, u16 second_chroma) {
-    first_output[1] = cftPackOddPixels(first_luma, first_chroma);
-    second_output[1] = cftPackOddPixels(second_luma, second_chroma);
-    first_output[0] = cftPackEvenPixels(first_luma, first_chroma);
-    second_output[0] = cftPackEvenPixels(second_luma, second_chroma);
-}
-
 void CFT_Mat3Mul(CFTMtx3D a, CFTMtx3D b, CFTMtx3D out) {
     out[0][0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0];
     out[0][1] = a[0][0] * b[0][1] + a[0][1] * b[1][1] + a[0][2] * b[2][1];

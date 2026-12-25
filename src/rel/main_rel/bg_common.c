@@ -1,3 +1,4 @@
+#include "game/inline_math.h"
 #include "game/mtx34.h"
 #include "game/main_rel/background_name_rule.h"
 #include "dol/av_material.h"
@@ -314,15 +315,6 @@ char bg_common_str_bg_common_c[12] __attribute__((aligned(4))) = "bg_common.c";
 /* end game/main_rel/camera_types.h */
 /* game/vec3.h: inlined above */
 
-static inline f32 bg_common_vec_len_sq(const Vec3 *v)
-{
-    f32 x = (v)->x;
-    f32 y = (v)->y;
-    f32 z = (v)->z;
-
-    return mathutil_sum_of_sq_3(x, y, z);
-}
-
 void spot_light_draw(SpotLight *light, u32 view_count_mask) {
     struct AvModel *model;
     CourseObject *object;
@@ -477,7 +469,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
                     mathutil_mtxA_set_3x3_identity();
                     mathutil_mtxA_to_mtx(mtx);
                     mathutil_mtxA_from_identity();
-                    distance = mathutil_sqrt(bg_common_vec_len_sq(&light_pos));
+                    distance = mathutil_sqrt(vec3_len_sq(&light_pos));
                     mathutil_mtxA_scale_uniform(1.0f / distance);
                     mathutil_mtxA_mult_right(mtx);
                     mathutil_mtxA_scale_uniform(draw_size * inv_beam_model_radius);
@@ -500,7 +492,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
                     mathutil_mtxA_rotate_z((s16)(-roll_angle));
                     mathutil_mtxA_to_mtx(mtx);
                     mathutil_mtxA_from_identity();
-                    distance = mathutil_sqrt(bg_common_vec_len_sq(&light_pos));
+                    distance = mathutil_sqrt(vec3_len_sq(&light_pos));
                     mathutil_mtxA_scale_uniform(1.0f / distance);
                     mathutil_mtxA_mult_right(mtx);
                     mathutil_mtxA_scale_uniform(draw_size * inv_flare_model_radius);

@@ -222,27 +222,6 @@ extern CarProgress *car_get_progress(s32 index);
 
 extern void gxutil_set_projectionv(f32 *);
 
-static inline void bg_for_vec_cross(const Vec3 *a, const Vec3 *b, Vec3 *out) {
-    f32 ax, ay, az, bx, bz, by;
-    f32 x, y, z;
-
-    ay = a->y;
-    bz = b->z;
-    az = a->z;
-    bx = b->x;
-    by = b->y;
-    ax = a->x;
-    x = ay * bz;
-    y = az * bx;
-    z = ax * by;
-    x = x - az * by;
-    y = y - ax * bz;
-    z = z - ay * bx;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
 /* retail translates mtxA in place (each fmadds result in its column-0 load register), as in skl_solve_ik */
 void bg_for_draw_green_light(OrdTblNode *node) {
     BgForWork *obj = ((BgForGreenLightNode *)node)->work;

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
+#include "game/inline_math.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/alloc_api.h"
 #include "dol/lg.h"
@@ -4742,22 +4743,12 @@ static inline s32 wrapIndex(s32 v, s32 max) {
     return r;
 }
 
-static inline f32 clampRange(f32 v, f32 lo, f32 hi) {
-    if (v < lo) {
-        return lo;
-    }
-    if (v > hi) {
-        return hi;
-    }
-    return v;
-}
-
 s16 profile_update_machine(void) {
     s32 idx = profile_state.port;
     s16 dir = 0;
     profile_state.rot_y = wrapIndex(profile_state.rot_y + pad_axes[idx].held.stickX / 20, 0x168);
     profile_state.rot_x = wrapIndex(profile_state.rot_x + pad_axes[idx].held.stickY / 20, 0x168);
-    profile_state.eye.z = clampRange(profile_state.eye.z + pad_axis_values[idx].substickY / 2.0f, -30.0f, -6.0f);
+    profile_state.eye.z = clampf(profile_state.eye.z + pad_axis_values[idx].substickY / 2.0f, -30.0f, -6.0f);
     if (PAD_BIT(pad_buttons[idx].pressed.buttons, 4)) {
         sound_se_play(0xA9010000);
         profile_state.panels_hidden = profile_state.panels_hidden != 1;
