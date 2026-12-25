@@ -711,14 +711,14 @@ int mpvhdec_ReadUserData(MPVContext *context, const u8 *data, int length) {
             user_sj, 0, copy_size, &first);
         memcpy(first.data, data, first.len);
         user_sj->interface->put_chunk(user_sj, 1,
-                                                                                  &first);
+            &first);
         if (first.len < copy_size) {
             user_sj->interface->get_chunk(
                 user_sj, 0, copy_size - first.len, &second);
             memcpy(second.data, data + first.len,
-                   second.len);
+                second.len);
             user_sj->interface->put_chunk(user_sj, 1,
-                                                                                      &second);
+                &second);
         }
         if (index[context->user_streams].callback !=
             0) {
@@ -737,7 +737,7 @@ int mpvhdec_ReadUserData(MPVContext *context, const u8 *data, int length) {
         }
         context->picture_user.size = picture_copy_size;
         memcpy(context->picture_user.buffer, data,
-               context->picture_user.size);
+            context->picture_user.size);
     }
     if (sequence_result != 0) {
         return sequence_result;

@@ -69,7 +69,7 @@ DSError TRKRequestSend(TRKBuffer *request, MessageBufferID *reply_id, int timeou
                     BOOL useTimeout);
 
 DSError TRKSuppAccessFile(u32 file_handle, u8 *data, u32 *count, DSIOResult *io_result, BOOL need_reply,
-                    BOOL read) {
+    BOOL read) {
     DSError error;
     MessageBufferID reply_id;
     TRKBuffer *reply_buffer;
@@ -114,7 +114,7 @@ DSError TRKSuppAccessFile(u32 file_handle, u8 *data, u32 *count, DSIOResult *io_
                 struct TRKFileSupportReply *reply;
                 error =
                     TRKRequestSend(request_buffer, &reply_id,
-                                read ? TRK_READ_FILE_TIMEOUT : TRK_WRITE_FILE_TIMEOUT, 3, !poll);
+                        read ? TRK_READ_FILE_TIMEOUT : TRK_WRITE_FILE_TIMEOUT, 3, !poll);
                 if (error == 0) {
                     reply_buffer = TRKGetBuffer(reply_id);
                 }
@@ -151,7 +151,7 @@ DSError TRKSuppAccessFile(u32 file_handle, u8 *data, u32 *count, DSIOResult *io_
 }
 
 DSError TRKRequestSend(TRKBuffer *request, MessageBufferID *reply_id, int timeout, int retries,
-                    BOOL useTimeout) {
+    BOOL useTimeout) {
     s32 error;
     TRKBuffer *reply;
     u32 polls;

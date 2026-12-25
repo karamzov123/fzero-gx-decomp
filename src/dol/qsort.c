@@ -18,7 +18,7 @@
     } while (0)
 
 void qsort(void *table_base, size_t num_members, size_t member_size,
-           int (*compare_members)(const void *, const void *)) {
+    int (*compare_members)(const void *, const void *)) {
     size_t l, r, j;
     char *lp, *rp, *ip, *jp, *kp;
 

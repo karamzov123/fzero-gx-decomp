@@ -1196,13 +1196,13 @@ s32 ghost_update_list_load(void) {
             }
 
             buf = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostFrame) * GHOST_MAX_FRAMES, "ghost.c",
-                                         GHOST_LINE(0x67e));
+                GHOST_LINE(0x67e));
             mem_util_copy(buf, header + 1, sizeof(GhostFrame) * GHOST_MAX_FRAMES);
             alloc_free_to_heap(__OSCurrHeap, memcard_files[0][i].info, "ghost.c", GHOST_LINE(0x682));
             memcard_files[0][i].info = 0;
 
             ghost_list_frames[i] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostFrame) * GHOST_MAX_FRAMES,
-                                                          "ghost.c", GHOST_LINE(0x685));
+                "ghost.c", GHOST_LINE(0x685));
             mem_util_copy(ghost_list_frames[i], buf, sizeof(GhostFrame) * GHOST_MAX_FRAMES);
             alloc_free_to_heap(__OSCurrHeap, buf, "ghost.c", GHOST_LINE(0x689));
         } else {
@@ -1221,9 +1221,9 @@ s32 ghost_update_list_load(void) {
     for (i = 0; i < count - 1; i++) {
         for (j = i; j < count; j++) {
             if ((ghost_list[i].total_time.ms +
-                 ((ghost_list[i].total_time.sec * 1000) + (ghost_list[i].total_time.min * 60000))) >
+                    ((ghost_list[i].total_time.sec * 1000) + (ghost_list[i].total_time.min * 60000))) >
                 (((ghost_list[j].total_time.sec * 1000) + (60000 * ghost_list[j].total_time.min)) +
-                 ghost_list[j].total_time.ms)) {
+                    ghost_list[j].total_time.ms)) {
                 swap_slot = ghost_list[i];
                 ghost_list[i] = ghost_list[j];
                 ghost_list[j] = swap_slot;
@@ -1271,9 +1271,7 @@ int ghost_count_for_course(void) {
 #define GHOST_STAFF_LABELS ghost_staff_labels
 #endif
 
-
-void ghost_update_select_menu(void)
-{
+void ghost_update_select_menu(void) {
     FontDrawPacket arrow;
     FontDrawPacket selection;
     FontDrawPacket badge;
@@ -1378,9 +1376,15 @@ void ghost_update_select_menu(void)
             for (index = 0; index < 127; index++) {
                 if (race_select.course == ghost_list[index].course) {
                     if (hasStaff) {
-                        if (matches == ghost_menu_cursor - 1) { index++; break; }
+                        if (matches == ghost_menu_cursor - 1) {
+                            index++;
+                            break;
+                        }
                     } else {
-                        if (matches == ghost_menu_cursor) { index++; break; }
+                        if (matches == ghost_menu_cursor) {
+                            index++;
+                            break;
+                        }
                     }
                     matches++;
                 }
@@ -1512,9 +1516,15 @@ void ghost_update_select_menu(void)
                     for (index = 0; index < 127; index++) {
                         if (race_select.course == ghost_list[index].course) {
                             if (hasStaff) {
-                                if (matches == current - 1) { index++; break; }
+                                if (matches == current - 1) {
+                                    index++;
+                                    break;
+                                }
                             } else {
-                                if (matches == current) { index++; break; }
+                                if (matches == current) {
+                                    index++;
+                                    break;
+                                }
                             }
                             matches++;
                         }
@@ -1710,7 +1720,7 @@ void ghost_disp_start(void) {
 /* game/vec3.h: inlined above */
 
 void ghost_calc_race(void) {
-        u32 frame_num;
+    u32 frame_num;
     u32 record_size;
     u32 car_flags;
     CarBody *car;
@@ -1761,13 +1771,13 @@ void ghost_calc_race(void) {
                 if ((car_flags & BODY_HIT_WALL) != 0 || (car_flags & BODY_LANDED) != 0) {
                     momentum_len = mathutil_sqrt(vec3_len_sq(&car->momentum));
                     {
-                    f64 speed = momentum_len / car->mass;
-                    if (216.0 * speed > 500.0) {
-                        ghost_run_keep_next_frame = 1;
-                        *ghost_run_next_keep_flag = 1;
-                        /* Goto: this successful speed test skips the remaining flag tests. */
-                        goto packed_flag;
-                    }
+                        f64 speed = momentum_len / car->mass;
+                        if (216.0 * speed > 500.0) {
+                            ghost_run_keep_next_frame = 1;
+                            *ghost_run_next_keep_flag = 1;
+                            /* Goto: this successful speed test skips the remaining flag tests. */
+                            goto packed_flag;
+                        }
                     }
                 }
                 if (car->restart_timer == 60) {
@@ -1781,7 +1791,7 @@ void ghost_calc_race(void) {
                 }
             }
         }
-packed_flag:
+    packed_flag:
         if (*ghost_run_next_keep_flag != 0) {
             ghost_run_kept_num++;
         }
@@ -1799,7 +1809,7 @@ packed_flag:
 
         lap_progress = ghost_player_progress->lap_distance / ghost_player_progress->course_length;
         ghost_player_lap_progress = lap_progress;
-        if (0.8 < lap_progress &&ghost_previous_lap_progress < 0.2) {
+        if (0.8 < lap_progress && ghost_previous_lap_progress < 0.2) {
             ghost_player_lap--;
         } else if (0.8 < ghost_previous_lap_progress && lap_progress < 0.2) {
             ghost_player_lap++;
@@ -3017,7 +3027,6 @@ s32 ghost_eval_pos(s32 i, V3 *out) {
     return 1;
 }
 
-
 s32 ghost_eval_mtx(s32 i, void *mtx) {
     Quat q;
 
@@ -3031,7 +3040,6 @@ s32 ghost_eval_mtx(s32 i, void *mtx) {
     mathutil_mtxA_to_mtx(mtx);
     return 1;
 }
-
 
 s32 ghost_eval_time_diff(s32 idx, s32 *out) {
     u32 ghost_dist;
@@ -3126,12 +3134,11 @@ s32 ghost_eval_time_diff(s32 idx, s32 *out) {
     return 1;
 }
 
-
 void ghost_make_quats(u32 count, Quat *quats, const u8 *pitch,
-                const s16 *yaw, const u8 *roll) {
+    const s16 *yaw, const u8 *roll) {
     u32 k;
-    const u8 * bytes_b_local = roll;
-    const s16 * values_local = yaw;
+    const u8 *bytes_b_local = roll;
+    const s16 *values_local = yaw;
     s16 sample;
     Quat *current;
     Quat *next;
@@ -3176,7 +3183,6 @@ void ghost_make_quats(u32 count, Quat *quats, const u8 *pitch,
         next++;
     }
 }
-
 
 void ghost_update_car_body(CarBody *body, s32 index, Vec3 *pos, Vec3 *prev_pos, void *mtx) {
     Car *entry;
@@ -3244,24 +3250,24 @@ f32 ghost_unpack_float(const u32 *value) {
     }
 
     {
-    f32 fraction = 1.0f;
-    f32 place = 0.5f;
-    u32 mantissa = bits & 0x7fff;
+        f32 fraction = 1.0f;
+        f32 place = 0.5f;
+        u32 mantissa = bits & 0x7fff;
 
-    for (i = 0; i < 15; i++) {
-        if (mantissa & (1 << (14 - i))) {
-            fraction += place;
+        for (i = 0; i < 15; i++) {
+            if (mantissa & (1 << (14 - i))) {
+                fraction += place;
+            }
+            place *= 0.5f;
         }
-        place *= 0.5f;
-    }
 
-    fraction *= pow(2.0, (s32)exponent);
+        fraction *= pow(2.0, (s32)exponent);
 
-    if (sign != 0) {
-        fraction *= -1.0f;
-    }
+        if (sign != 0) {
+            fraction *= -1.0f;
+        }
 
-    return fraction;
+        return fraction;
     }
 }
 

@@ -740,106 +740,106 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
     GXColor green;
     ResultCarWindowArgs window_args;
     FontDrawPacket packet;
-    white = (GXColor){255,255,255,255};
+    white = (GXColor){255, 255, 255, 255};
     normal_color = total_time_color = white;
-    bar_color = (GXColor){0,240,230,255};
+    bar_color = (GXColor){0, 240, 230, 255};
     pulse_from_color = total_bar_color = bar_color;
-    pulse_to_color = (GXColor){0,120,115,255};
-    green = (GXColor){160,255,0,255};
+    pulse_to_color = (GXColor){0, 120, 115, 255};
+    green = (GXColor){160, 255, 0, 255};
     best_lap_color = best_lap_only_color = green;
     {
-    u32 x_spans[4] = {26, 35, 316, 325};
-    u32 y_spans[6] = {24, 33, 101, 110, 178, 187};
-    window_args.x = pos_x;
-    window_args.y = pos_y;
-    window_args.frame_width = 354;
-    window_args.frame_height = 222;
-    window_args.fill_width = 340;
-    window_args.fill_height = 208;
-    window_args.list0 = x_spans;
-    window_args.count0 = 4;
-    window_args.list1 = y_spans;
-    window_args.count1 = 6;
-    result_draw_window((void *)&window_args);
-    packet = sprite_default_packet;
-    image = BMP_RESGC_ASC_TIME;
-    packet.image = image;
-    sprite_set_image_rect(&packet, image, 0, 108, 96, 36);
-    packet.x = x + 22;
-    packet.y = y + 179;
-    packet.z = 30.0f;
-    packet.scale_x *= 0.75f;
-    packet.scale_y *= 0.75f;
-    SprToBuf(&packet);
-    obj = &game_goal_record_laps[view];
-    count = game_get_lap_count() & 0xFF;
-    if (count <= 5) {
-        y1 = pos_y + 18;
-        y0 = pos_y + 16;
-        last = count - 1;
-        for (i = 0; i < (s32)count; i++) {
-            if (i < 5) {
-                lap_time = &obj->lap_times[1] + (last - i);
-                if (lap_time->frames == obj->best_lap_time.frames && lap_time->frac == obj->best_lap_time.frac) {
-                    lap_color = best_lap_color;
-                } else {
-                    lap_color = normal_color;
-                }
-                result_draw_time_text(pos_x + 332, y1, view, lap_time->min, lap_time->sec, lap_time->ms, lap_color);
-                packet = sprite_default_packet;
-                image = BMP_RESGC_ASC_TIME;
-                packet.image = image;
-                sprite_set_image_rect(&packet, image, 0, 36, 96, 36);
-                packet.x = x + 22;
-                packet.y = (s32)y0;
-                packet.z = 30.0f;
-                packet.scale_x *= 0.75f;
-                packet.scale_y *= 0.75f;
-                packet.color = lap_color;
-                SprToBuf(&packet);
-                font_reset();
-                font_set_type(FONT_RES_ASC_TIME_NUM);
-                font_set_pos(x + 80, (s32)y1);
-                font_set_color(lap_color);
-                scale = 0.75f;
-                font_set_scale(scale, scale);
-                font_printf("%1d", i + 1);
-            }
-            y1 += 32;
-            y0 += 32;
-        }
-    } else {
-        cur = &obj->best_lap_time;
+        u32 x_spans[4] = {26, 35, 316, 325};
+        u32 y_spans[6] = {24, 33, 101, 110, 178, 187};
+        window_args.x = pos_x;
+        window_args.y = pos_y;
+        window_args.frame_width = 354;
+        window_args.frame_height = 222;
+        window_args.fill_width = 340;
+        window_args.fill_height = 208;
+        window_args.list0 = x_spans;
+        window_args.count0 = 4;
+        window_args.list1 = y_spans;
+        window_args.count1 = 6;
+        result_draw_window((void *)&window_args);
         packet = sprite_default_packet;
-        image = BMP_RES_ASC_TIME_BEST;
+        image = BMP_RESGC_ASC_TIME;
         packet.image = image;
+        sprite_set_image_rect(&packet, image, 0, 108, 96, 36);
         packet.x = x + 22;
-        packet.y = y + 7;
+        packet.y = y + 179;
         packet.z = 30.0f;
+        packet.scale_x *= 0.75f;
+        packet.scale_y *= 0.75f;
         SprToBuf(&packet);
-        result_draw_time_text(pos_x + 332, pos_y + 18, view, cur->min, cur->sec, cur->ms, best_lap_only_color);
-    }
-    lap_time = &obj->total_time;
-    result_draw_time_text(pos_x + 332, pos_y + 179, view, lap_time->min, lap_time->sec, lap_time->ms, total_time_color);
-    packet = sprite_default_packet;
-    packet.image = BMP_WHITE_MASK8X8;
-    packet.x = x + 1;
-    packet.y = y + 176;
-    packet.z = 54.0f;
-    packet.color = total_bar_color;
-    packet.scale_x *= 343.0f / bitmap_get_image_width(BMP_WHITE_MASK8X8);
-    packet.scale_y *= 30.0f / bitmap_get_image_height(packet.image);
-    frame = game_anim_frame_count;
-    scale = 65536.0f;
-    rem = frame % 120;
-    scale = (f32)(scale * rem);
-    one = 1.0f;
-    t = (one + mathutil_sin((s32)(scale / 120.0f))) / 2.0f;
-    packet.color.r = (pulse_from_color.r * (one - t)) + (pulse_to_color.r * t);
-    packet.color.g = (pulse_from_color.g * (one - t)) + (pulse_to_color.g * t);
-    packet.color.b = (pulse_from_color.b * (one - t)) + (pulse_to_color.b * t);
-    packet.alpha = 0.35f;
-    SprToBuf(&packet);
+        obj = &game_goal_record_laps[view];
+        count = game_get_lap_count() & 0xFF;
+        if (count <= 5) {
+            y1 = pos_y + 18;
+            y0 = pos_y + 16;
+            last = count - 1;
+            for (i = 0; i < (s32)count; i++) {
+                if (i < 5) {
+                    lap_time = &obj->lap_times[1] + (last - i);
+                    if (lap_time->frames == obj->best_lap_time.frames && lap_time->frac == obj->best_lap_time.frac) {
+                        lap_color = best_lap_color;
+                    } else {
+                        lap_color = normal_color;
+                    }
+                    result_draw_time_text(pos_x + 332, y1, view, lap_time->min, lap_time->sec, lap_time->ms, lap_color);
+                    packet = sprite_default_packet;
+                    image = BMP_RESGC_ASC_TIME;
+                    packet.image = image;
+                    sprite_set_image_rect(&packet, image, 0, 36, 96, 36);
+                    packet.x = x + 22;
+                    packet.y = (s32)y0;
+                    packet.z = 30.0f;
+                    packet.scale_x *= 0.75f;
+                    packet.scale_y *= 0.75f;
+                    packet.color = lap_color;
+                    SprToBuf(&packet);
+                    font_reset();
+                    font_set_type(FONT_RES_ASC_TIME_NUM);
+                    font_set_pos(x + 80, (s32)y1);
+                    font_set_color(lap_color);
+                    scale = 0.75f;
+                    font_set_scale(scale, scale);
+                    font_printf("%1d", i + 1);
+                }
+                y1 += 32;
+                y0 += 32;
+            }
+        } else {
+            cur = &obj->best_lap_time;
+            packet = sprite_default_packet;
+            image = BMP_RES_ASC_TIME_BEST;
+            packet.image = image;
+            packet.x = x + 22;
+            packet.y = y + 7;
+            packet.z = 30.0f;
+            SprToBuf(&packet);
+            result_draw_time_text(pos_x + 332, pos_y + 18, view, cur->min, cur->sec, cur->ms, best_lap_only_color);
+        }
+        lap_time = &obj->total_time;
+        result_draw_time_text(pos_x + 332, pos_y + 179, view, lap_time->min, lap_time->sec, lap_time->ms, total_time_color);
+        packet = sprite_default_packet;
+        packet.image = BMP_WHITE_MASK8X8;
+        packet.x = x + 1;
+        packet.y = y + 176;
+        packet.z = 54.0f;
+        packet.color = total_bar_color;
+        packet.scale_x *= 343.0f / bitmap_get_image_width(BMP_WHITE_MASK8X8);
+        packet.scale_y *= 30.0f / bitmap_get_image_height(packet.image);
+        frame = game_anim_frame_count;
+        scale = 65536.0f;
+        rem = frame % 120;
+        scale = (f32)(scale * rem);
+        one = 1.0f;
+        t = (one + mathutil_sin((s32)(scale / 120.0f))) / 2.0f;
+        packet.color.r = (pulse_from_color.r * (one - t)) + (pulse_to_color.r * t);
+        packet.color.g = (pulse_from_color.g * (one - t)) + (pulse_to_color.g * t);
+        packet.color.b = (pulse_from_color.b * (one - t)) + (pulse_to_color.b * t);
+        packet.alpha = 0.35f;
+        SprToBuf(&packet);
     }
 }
 /* fzgx:end result_draw_lap_times */
@@ -988,131 +988,131 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
     s32 separator_count;
 
     if (game_race_state.mode == RACE_MODE_GRAND_PRIX || game_race_state.mode == RACE_MODE_NO_RECORD) {
-    if (game_race_state.racer_count > 1) {
-    packet = sprite_default_packet;
-    packet.image = face_is_players_only() ? BMP_RES_ASC_VS : BMP_RES_ASC_TOP;
-    packet.x = (f32)pos_x;
-    packet.y = (f32)(pos_y + 2);
-    packet.z = 5.0f;
-    SprToBuf(&packet);
-    sels_disp_separator_bar(pos_x, pos_y + 18, 596 - pos_x, 0);
-    entry_count = face_get_entry_count();
-    for (i = 0; i < entry_count; i++) {
-        face_bounds[i].x = pos_x + 22 + i * 88;
-        face_bounds[i].y = pos_y + 30;
-        face_bounds[i].size = 68.0f;
-        face_bounds[i].number_x = pos_x + 22 + i * 88;
-        face_bounds[i].number_y = pos_y + 26;
-        if (face_is_players_only() != 0) {
-            const char *player_names[4] = { "\203A\203C\203\213\203g\203\223\201@\203Z\203i", "\202`\201D\203`\203F\203U\203\212\203X\201@", "\203l\203\213\203\\\203\223\201@\203s\203P\201@", "\203A\203\211\203\223\201@\203v\203\215\203X\203g" };
-            const char *license_names[4] = { "\203}\203X\203^\201[\203\211\203C\203Z\203\223\203X", "\202R\202Q\213\211\203\211\203C\203Z\203\223\203X", "\203p\203C\203\215\203b\203g\214\363\225\342\220\266", "\202r\202r\213\211\203\211\203C\203Z\203\223\203X" };
-            name = name_buf;
-            center_x = face_bounds[i].x + face_bounds[i].size / 2.0f;
-            center_y = 10.0f + (face_bounds[i].y + face_bounds[i].size / 2.0f);
-            mem_util_set(name, 0, 17);
-            strncpy(name, player_names[i], 16);
-            license_name = license_names[i];
+        if (game_race_state.racer_count > 1) {
             packet = sprite_default_packet;
-            packet.image = BMP_COM_WAKU;
-            packet.flags = SPRITE_TOP;
-            packet.x = center_x;
-            packet.y = 10.0f + center_y;
-            packet.z = 1.0f;
-            packet.flags = SPRITE_TOP;
-            sprite_draw_nine_slice(&packet, 86.0f, 30.0f, 8.0f, 8.0f);
-            if (name_buf[0] != 0) {
-                font_reset();
-                font_set_pos(center_x, 15.0f + center_y);
-                font_set_align(TEXT_CENTER);
-                font_set_scale(0.375f, 0.375f);
-                font_set_style(2);
-                font_enable_flags(FONT_SHADOW);
-                font_set_space_scale(0.5f);
-                font_print_fit_width(80.0f, name);
-                font_reset();
-                font_set_pos(center_x, 12.0f + (14.0f + center_y));
-                font_set_align(TEXT_CENTER);
-                font_set_scale(0.375f, 0.375f);
-                font_set_style(2);
-                font_set_space_scale(0.5f);
-                font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
-                font_print_fit_width(80.0f, license_name);
-            } else {
-                font_reset();
-                font_set_pos(center_x, 21.0f + center_y);
-                font_set_align(TEXT_CENTER);
-                font_set_scale(0.375f, 0.375f);
-                font_set_style(2);
-                font_set_space_scale(0.5f);
-                font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
-                font_print("NO DATA");
+            packet.image = face_is_players_only() ? BMP_RES_ASC_VS : BMP_RES_ASC_TOP;
+            packet.x = (f32)pos_x;
+            packet.y = (f32)(pos_y + 2);
+            packet.z = 5.0f;
+            SprToBuf(&packet);
+            sels_disp_separator_bar(pos_x, pos_y + 18, 596 - pos_x, 0);
+            entry_count = face_get_entry_count();
+            for (i = 0; i < entry_count; i++) {
+                face_bounds[i].x = pos_x + 22 + i * 88;
+                face_bounds[i].y = pos_y + 30;
+                face_bounds[i].size = 68.0f;
+                face_bounds[i].number_x = pos_x + 22 + i * 88;
+                face_bounds[i].number_y = pos_y + 26;
+                if (face_is_players_only() != 0) {
+                    const char *player_names[4] = {"\203A\203C\203\213\203g\203\223\201@\203Z\203i", "\202`\201D\203`\203F\203U\203\212\203X\201@", "\203l\203\213\203\\\203\223\201@\203s\203P\201@", "\203A\203\211\203\223\201@\203v\203\215\203X\203g"};
+                    const char *license_names[4] = {"\203}\203X\203^\201[\203\211\203C\203Z\203\223\203X", "\202R\202Q\213\211\203\211\203C\203Z\203\223\203X", "\203p\203C\203\215\203b\203g\214\363\225\342\220\266", "\202r\202r\213\211\203\211\203C\203Z\203\223\203X"};
+                    name = name_buf;
+                    center_x = face_bounds[i].x + face_bounds[i].size / 2.0f;
+                    center_y = 10.0f + (face_bounds[i].y + face_bounds[i].size / 2.0f);
+                    mem_util_set(name, 0, 17);
+                    strncpy(name, player_names[i], 16);
+                    license_name = license_names[i];
+                    packet = sprite_default_packet;
+                    packet.image = BMP_COM_WAKU;
+                    packet.flags = SPRITE_TOP;
+                    packet.x = center_x;
+                    packet.y = 10.0f + center_y;
+                    packet.z = 1.0f;
+                    packet.flags = SPRITE_TOP;
+                    sprite_draw_nine_slice(&packet, 86.0f, 30.0f, 8.0f, 8.0f);
+                    if (name_buf[0] != 0) {
+                        font_reset();
+                        font_set_pos(center_x, 15.0f + center_y);
+                        font_set_align(TEXT_CENTER);
+                        font_set_scale(0.375f, 0.375f);
+                        font_set_style(2);
+                        font_enable_flags(FONT_SHADOW);
+                        font_set_space_scale(0.5f);
+                        font_print_fit_width(80.0f, name);
+                        font_reset();
+                        font_set_pos(center_x, 12.0f + (14.0f + center_y));
+                        font_set_align(TEXT_CENTER);
+                        font_set_scale(0.375f, 0.375f);
+                        font_set_style(2);
+                        font_set_space_scale(0.5f);
+                        font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
+                        font_print_fit_width(80.0f, license_name);
+                    } else {
+                        font_reset();
+                        font_set_pos(center_x, 21.0f + center_y);
+                        font_set_align(TEXT_CENTER);
+                        font_set_scale(0.375f, 0.375f);
+                        font_set_style(2);
+                        font_set_space_scale(0.5f);
+                        font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
+                        font_print("NO DATA");
+                    }
+                }
+            }
+            active_face = hud_draw_rank_faces(face_bounds, entry_count, 0);
+            slot_count = face_is_players_only() ? 4 : 6;
+            i = entry_count;
+            if ((u32)i < slot_count) {
+                for (; i < slot_count; i++) {
+                    packet = sprite_default_packet;
+                    packet.image = BMP_RES_FACE_COVER;
+                    packet.x = (f32)(pos_x + 22 + i * 88);
+                    packet.y = (f32)(pos_y + 30);
+                    packet.z = 10.0f;
+                    SprToBuf(&packet);
+                    packet.image = BMP_RES_FACE_WAKU;
+                    packet.x = (f32)(pos_x + 18 + i * 88);
+                    packet.y = (f32)(pos_y + 26);
+                    packet.z = 2.0f;
+                    SprToBuf(&packet);
+                }
+            }
+            packet = sprite_default_packet;
+            packet.image = BMP_RES_WINDOW;
+            sprite_set_image_rect(&packet, packet.image, 0, 0, 22, bitmap_get_image_height(packet.image));
+            packet.x = 44.0f;
+            packet.y = (f32)(pos_y + 64);
+            packet.z = 100.0f;
+            packet.flags = SPRITE_LEFT;
+            SprToBuf(&packet);
+            separator_count = face_is_players_only() ? 3 : 5;
+            for (i = 0; i < separator_count; i++) {
+                packet = sprite_default_packet;
+                packet.image = BMP_RES_CENTER;
+                sprite_set_image_rect(&packet, packet.image, 0, 0, 20, bitmap_get_image_height(packet.image));
+                packet.x = (f32)(144 + i * 88);
+                packet.y = (f32)(pos_y + 64);
+                packet.z = 100.0f;
+                packet.scale_x *= 1.1f;
+                packet.flags = SPRITE_CENTER;
+                SprToBuf(&packet);
+            }
+            packet = sprite_default_packet;
+            packet.image = BMP_RES_WINDOW;
+            sprite_set_image_rect(&packet, packet.image, 110, 0, 22, bitmap_get_image_height(packet.image));
+            if (face_is_players_only() != 0)
+                packet.x = 399.0f;
+            else
+                packet.x = 574.0f;
+            packet.y = (f32)(pos_y + 64);
+            packet.z = 100.0f;
+            packet.flags = SPRITE_LEFT;
+            SprToBuf(&packet);
+            if (face_is_players_only() != 0) {
+                packet = sprite_default_packet;
+                if (active_face == 0) {
+                    packet.image = BMP_RESAC_ICON_WIN;
+                    sprite_calc_pulse_colors(60, 0.85f, 50, &packet.color_add, &packet.color);
+                } else {
+                    packet.image = BMP_RESAC_ICON_LOSE;
+                }
+                packet.x = 510.0f;
+                packet.y = (f32)(pos_y + 64);
+                packet.z = 100.0f;
+                packet.flags = SPRITE_CENTER;
+                SprToBuf(&packet);
             }
         }
-    }
-    active_face = hud_draw_rank_faces(face_bounds, entry_count, 0);
-    slot_count = face_is_players_only() ? 4 : 6;
-    i = entry_count;
-    if ((u32)i < slot_count) {
-    for (; i < slot_count; i++) {
-            packet = sprite_default_packet;
-            packet.image = BMP_RES_FACE_COVER;
-            packet.x = (f32)(pos_x + 22 + i * 88);
-            packet.y = (f32)(pos_y + 30);
-            packet.z = 10.0f;
-            SprToBuf(&packet);
-            packet.image = BMP_RES_FACE_WAKU;
-            packet.x = (f32)(pos_x + 18 + i * 88);
-            packet.y = (f32)(pos_y + 26);
-            packet.z = 2.0f;
-            SprToBuf(&packet);
-    }
-    }
-    packet = sprite_default_packet;
-    packet.image = BMP_RES_WINDOW;
-    sprite_set_image_rect(&packet, packet.image, 0, 0, 22, bitmap_get_image_height(packet.image));
-    packet.x = 44.0f;
-    packet.y = (f32)(pos_y + 64);
-    packet.z = 100.0f;
-    packet.flags = SPRITE_LEFT;
-    SprToBuf(&packet);
-    separator_count = face_is_players_only() ? 3 : 5;
-    for (i = 0; i < separator_count; i++) {
-        packet = sprite_default_packet;
-        packet.image = BMP_RES_CENTER;
-        sprite_set_image_rect(&packet, packet.image, 0, 0, 20, bitmap_get_image_height(packet.image));
-        packet.x = (f32)(144 + i * 88);
-        packet.y = (f32)(pos_y + 64);
-        packet.z = 100.0f;
-        packet.scale_x *= 1.1f;
-        packet.flags = SPRITE_CENTER;
-        SprToBuf(&packet);
-    }
-    packet = sprite_default_packet;
-    packet.image = BMP_RES_WINDOW;
-    sprite_set_image_rect(&packet, packet.image, 110, 0, 22, bitmap_get_image_height(packet.image));
-    if (face_is_players_only() != 0)
-        packet.x = 399.0f;
-    else
-        packet.x = 574.0f;
-    packet.y = (f32)(pos_y + 64);
-    packet.z = 100.0f;
-    packet.flags = SPRITE_LEFT;
-    SprToBuf(&packet);
-    if (face_is_players_only() != 0) {
-        packet = sprite_default_packet;
-        if (active_face == 0) {
-            packet.image = BMP_RESAC_ICON_WIN;
-            sprite_calc_pulse_colors(60, 0.85f, 50, &packet.color_add, &packet.color);
-        } else {
-            packet.image = BMP_RESAC_ICON_LOSE;
-        }
-        packet.x = 510.0f;
-        packet.y = (f32)(pos_y + 64);
-        packet.z = 100.0f;
-        packet.flags = SPRITE_CENTER;
-        SprToBuf(&packet);
-    }
-    }
     }
 }
 /* fzgx:end result_draw_faces */

@@ -382,7 +382,7 @@ void StageDisp(void *context) {
                                     if (scroll) {
                                         scroll_time = scale_factor * background->frames_f32[0];
                                         objput_set_tex_mtx_from_translate_xy(layer, scroll[0] * scroll_time,
-                                                                             scroll[1] * scroll_time);
+                                            scroll[1] * scroll_time);
                                     }
                                     layer++;
                                 } while (layer < 4);
@@ -392,27 +392,33 @@ void StageDisp(void *context) {
                         } else
                             objput_draw_model_immediate_culled((AvModel *)group_model);
                     }
-                    k++; lod_table++;
+                    k++;
+                    lod_table++;
                 }
-                inst=(*coli)->cells[i].instances;
+                inst = (*coli)->cells[i].instances;
                 mathutil_mtxA_push();
-                k=0;
-                while(k < (*coli)->cells[i].instance_count) {
+                k = 0;
+                while (k < (*coli)->cells[i].instance_count) {
                     mathutil_mtxA_peek();
                     mathutil_mtxA_translate(&inst->pos);
                     mathutil_mtxA_rotate_z(inst->rot_z);
                     mathutil_mtxA_rotate_y(inst->rot_y);
                     mathutil_mtxA_rotate_x(inst->rot_x);
                     mathutil_mtxA_scale(&inst->scale);
-                    max_xy=MAX(inst->scale.x, inst->scale.y);
-                    scale_factor=MAX(inst->scale.z, max_xy);
+                    max_xy = MAX(inst->scale.x, inst->scale.y);
+                    scale_factor = MAX(inst->scale.z, max_xy);
                     objput_set_cull_radius_scale(scale_factor);
-                    {uintptr_t inst_model=stage_select_lod_model(inst->models, 0, 0, scale_factor);
-                    if(inst_model) objput_draw_model_immediate_culled_mtxA((AvModel *)inst_model);}
-                    k++; inst++;
+                    {
+                        uintptr_t inst_model = stage_select_lod_model(inst->models, 0, 0, scale_factor);
+                        if (inst_model) objput_draw_model_immediate_culled_mtxA((AvModel *)inst_model);
+                    }
+                    k++;
+                    inst++;
                 }
                 mathutil_mtx_stack_drop();
-                i++; runtime++; group++;
+                i++;
+                runtime++;
+                group++;
             }
         }
     }

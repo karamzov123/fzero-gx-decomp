@@ -133,13 +133,12 @@ void load_stream_aram_done(uintptr_t request) {
     load_stream_aram_busy = 0;
 }
 
-
 void load_update(void) {
     LoadCommand *cmd;
-    void * buffer;
-    void * file;
-    LoadSlot * slot;
-    LoadSlot * dest;
+    void *buffer;
+    void *file;
+    LoadSlot *slot;
+    LoadSlot *dest;
 
     if (load_queue_read_index == load_queue_write_index) {
         return;
@@ -178,7 +177,8 @@ void load_update(void) {
     case LOAD_CMD_ARCHIVE: load_stream_kind = STREAM_ARCHIVE; goto start; /* same loader, next kind */
     case LOAD_CMD_ARCHIVE_LOCKED: load_stream_kind = STREAM_ARCHIVE_LOCKED; goto start; /* same loader, next kind */
     case LOAD_CMD_ARCHIVE_NAMED: load_stream_kind = STREAM_ARCHIVE_NAMED; goto start; /* same loader, next kind */
-    case LOAD_CMD_ARCHIVE_NAMED_LOCKED: load_stream_kind = STREAM_ARCHIVE_NAMED_LOCKED;
+    case LOAD_CMD_ARCHIVE_NAMED_LOCKED:
+        load_stream_kind = STREAM_ARCHIVE_NAMED_LOCKED;
     start:
         if (load_stream_read_state > 0) {
             break;
@@ -204,7 +204,7 @@ void load_update(void) {
         slot->id = (s32)cmd->first_arg;
         load_stream_read_state = 1;
         if (!av_file_read_async(file, load_stream_buffer, load_stream_work.chunk, load_stream_work.index * ((load_stream_buffer_size >> 1) & ~31), load_stream_read_done,
-                         load_stream_clear_read_state, 0)) {
+                load_stream_clear_read_state, 0)) {
             OSPanic("load.c", 0x150, "cannot read file\n");
         }
         cmd->type = LOAD_CMD_READ_FIRST;
@@ -234,7 +234,7 @@ void load_update(void) {
         buffer = load_stream_buffer + ((load_stream_buffer_size >> 1) & ~31) * (load_stream_work.index & 1);
         load_stream_read_state = 1;
         if (!av_file_read_async(&load_stream_work.file, buffer, load_stream_work.chunk, load_stream_work.index * ((load_stream_buffer_size >> 1) & ~31),
-                         load_stream_read_done, load_stream_clear_read_state, 0)) {
+                load_stream_read_done, load_stream_clear_read_state, 0)) {
             OSPanic("load.c", 0x195, "cannot read file\n");
         }
         cmd->type = LOAD_CMD_READ_NEXT;

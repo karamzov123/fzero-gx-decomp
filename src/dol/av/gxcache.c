@@ -417,7 +417,7 @@ void gx_cache_set_ind_tex_mtx(s32 id, const void *offset, s8 exponent) {
 }
 
 static inline void SetTevIndirect(s32 stage, s32 indStage, s32 format, s32 bias, s32 matrix, s32 wrapS, s32 wrapT,
-                                  u8 addPrevious, u8 unmodifiedLod, s32 alpha) {
+    u8 addPrevious, u8 unmodifiedLod, s32 alpha) {
     GXStateTevIndirect *state = &gx_cache->tevIndirect[stage];
 
     if (state->indStage != indStage || state->format != format || state->bias != bias || state->matrix != matrix ||
@@ -455,7 +455,7 @@ void gx_cache_set_tev_ind_warp(s32 stage, s32 indStage, u8 signedOffset, u8 repl
 }
 
 void gx_cache_set_tev_ind_tile(s32 stage, s32 indStage, u16 tileS, u16 tileT, u16 spacingS, u16 spacingT, s32 format, s32 matrix,
-                 s32 bias, s32 alpha) {
+    s32 bias, s32 alpha) {
     s32 wrapS;
     s32 wrapT;
     f32 offset[2][3];

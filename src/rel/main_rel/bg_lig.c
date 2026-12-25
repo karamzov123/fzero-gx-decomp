@@ -156,47 +156,47 @@ void bg_lig_draw_heap_map(s32 heap, Vec3 *pos, f32 width, f32 height) {
     gx_cache_set_cull_mode(GX_CULL_BACK);
     gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS));
     {
-        GXColor color = { 0x00, 0x00, 0x00, 0xFF };
+        GXColor color = {0x00, 0x00, 0x00, 0xFF};
         GXSetTevColor(GX_TEVREG0, color);
     }
     GXBegin(GX_QUADS, GX_VTXFMT7, 4);
     VERT(pos->x, pos->y, pos->z);
-    VERT(pos->x+width, pos->y, pos->z);
-    VERT(pos->x+width, pos->y+height, pos->z);
-    VERT(pos->x, pos->y+height, pos->z);
+    VERT(pos->x + width, pos->y, pos->z);
+    VERT(pos->x + width, pos->y + height, pos->z);
+    VERT(pos->x, pos->y + height, pos->z);
     width -= 1.0f;
     height -= 1.0f;
     pos->x += 1.0f;
     pos->y += 1.0f;
     {
-        GXColor color = { 0x7F, 0x7F, 0x7F, 0xFF };
+        GXColor color = {0x7F, 0x7F, 0x7F, 0xFF};
         GXSetTevColor(GX_TEVREG0, color);
     }
     GXBegin(GX_QUADS, GX_VTXFMT7, 4);
-    VERT(pos->x, pos->y, pos->z-0.001f);
-    VERT(pos->x+width, pos->y, pos->z-0.001f);
-    VERT(pos->x+width, pos->y+height, pos->z-0.001f);
-    VERT(pos->x, pos->y+height, pos->z-0.001f);
+    VERT(pos->x, pos->y, pos->z - 0.001f);
+    VERT(pos->x + width, pos->y, pos->z - 0.001f);
+    VERT(pos->x + width, pos->y + height, pos->z - 0.001f);
+    VERT(pos->x, pos->y + height, pos->z - 0.001f);
     {
-        GXColor color = { 0x00, 0xFF, 0x00, 0xFF };
+        GXColor color = {0x00, 0xFF, 0x00, 0xFF};
         GXSetTevColor(GX_TEVREG0, color);
     }
     GXBegin(GX_QUADS, GX_VTXFMT7, 4);
     depth = 0.002f;
-    VERT(pos->x+((lo + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
-    VERT(pos->x+((hi + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
-    VERT(pos->x+((hi + 0x80000000)) *width/25165824.0f , pos->y+height, pos->z-depth);
-    VERT(pos->x+((lo + 0x80000000)) *width/25165824.0f , pos->y+height, pos->z-depth);
+    VERT(pos->x + ((lo + 0x80000000)) * width / 25165824.0f, pos->y, pos->z - depth);
+    VERT(pos->x + ((hi + 0x80000000)) * width / 25165824.0f, pos->y, pos->z - depth);
+    VERT(pos->x + ((hi + 0x80000000)) * width / 25165824.0f, pos->y + height, pos->z - depth);
+    VERT(pos->x + ((lo + 0x80000000)) * width / 25165824.0f, pos->y + height, pos->z - depth);
     if (head) {
         block = (HeapBlock *)head->size;
         while (block) {
-            GXColor color = { 0xFF, 0x00, 0x00, 0xFF };
+            GXColor color = {0xFF, 0x00, 0x00, 0xFF};
             GXSetTevColor(GX_TEVREG0, color);
             GXBegin(GX_QUADS, GX_VTXFMT7, 4);
-            VERT(pos->x+(((uintptr_t)(block) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
-            VERT(pos->x+width*((((uintptr_t)block+block->size) + 0x80000000)) /25165824.0f , pos->y, pos->z-depth);
-            VERT(pos->x+width*((((uintptr_t)block+block->size) + 0x80000000)) /25165824.0f , pos->y+height, pos->z-depth);
-            VERT(pos->x+(((uintptr_t)(block) + 0x80000000)) *width/25165824.0f , pos->y+height, pos->z-depth);
+            VERT(pos->x + (((uintptr_t)(block) + 0x80000000)) * width / 25165824.0f, pos->y, pos->z - depth);
+            VERT(pos->x + width * ((((uintptr_t)block + block->size) + 0x80000000)) / 25165824.0f, pos->y, pos->z - depth);
+            VERT(pos->x + width * ((((uintptr_t)block + block->size) + 0x80000000)) / 25165824.0f, pos->y + height, pos->z - depth);
+            VERT(pos->x + (((uintptr_t)(block) + 0x80000000)) * width / 25165824.0f, pos->y + height, pos->z - depth);
             block = block->next;
         }
         head = head->next;
@@ -210,20 +210,20 @@ void bg_lig_draw_heap_map(s32 heap, Vec3 *pos, f32 width, f32 height) {
         }
         index = 0;
         while (head) {
-            GXColor color = { 0x00, 0x00, 0xFF, 0xFF };
+            GXColor color = {0x00, 0x00, 0xFF, 0xFF};
             GXSetTevColor(GX_TEVREG0, color);
             if (head->next) {
                 if (index == (game_total_frame_count >> 7) % count) {
-                    GXColor blink = { 0xFF, 0xFF, 0x00, 0xFF };
+                    GXColor blink = {0xFF, 0xFF, 0x00, 0xFF};
                     GXSetTevColor(GX_TEVREG0, blink);
                 }
                 index++;
             }
             GXBegin(GX_QUADS, GX_VTXFMT7, 4);
-            VERT(pos->x+(((uintptr_t)(head) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
-            VERT(pos->x+width*((((uintptr_t)head+head->size) + 0x80000000)) /25165824.0f , pos->y, pos->z-depth);
-            VERT(pos->x+width*((((uintptr_t)head+head->size) + 0x80000000)) /25165824.0f , pos->y+height, pos->z-depth);
-            VERT(pos->x+(((uintptr_t)(head) + 0x80000000)) *width/25165824.0f , pos->y+height, pos->z-depth);
+            VERT(pos->x + (((uintptr_t)(head) + 0x80000000)) * width / 25165824.0f, pos->y, pos->z - depth);
+            VERT(pos->x + width * ((((uintptr_t)head + head->size) + 0x80000000)) / 25165824.0f, pos->y, pos->z - depth);
+            VERT(pos->x + width * ((((uintptr_t)head + head->size) + 0x80000000)) / 25165824.0f, pos->y + height, pos->z - depth);
+            VERT(pos->x + (((uintptr_t)(head) + 0x80000000)) * width / 25165824.0f, pos->y + height, pos->z - depth);
             head = head->next;
         }
     }

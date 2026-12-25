@@ -344,14 +344,12 @@ void SndExecCommand(u32 message) {
                 case 4:
                 case 5:
                 case 0x10:
-                case 0x11:
-                    {
-                        u32 id = event + 0xa000;
-                        SndSetBankParam(id, 0xa004);
-                        SndUpdateTargetSlots(0xa004);
-                        SndUpdateTargetVoices((u16)id);
-                    }
-                    break;
+                case 0x11: {
+                    u32 id = event + 0xa000;
+                    SndSetBankParam(id, 0xa004);
+                    SndUpdateTargetSlots(0xa004);
+                    SndUpdateTargetVoices((u16)id);
+                } break;
                 case 7:
                     SndUpdateTargetSlots(0xa007);
                     SndUpdateTargetVoices(0xa007);
@@ -369,22 +367,18 @@ void SndExecCommand(u32 message) {
                     sndState->mix[(u8)bankIndex].bankVolume = snd_mix_value_curve[value];
                     SndUpdateMatchingVoices(0xa01c, 0xf);
                     break;
-                case 0x24:
-                    {
-                        void (*callback)(u32, u32) = sndState->commandCallback;
-                        if (callback != 0) callback(bankIndex, value);
-                    }
-                    break;
+                case 0x24: {
+                    void (*callback)(u32, u32) = sndState->commandCallback;
+                    if (callback != 0) callback(bankIndex, value);
+                } break;
                 case 0x28:
-                case 0x29:
-                    {
-                        u8 i;
-                        for (i = 0; i < 4; i++) {
-                            u8 index = sndState->slotMap[(u8)bankIndex][(u8)value][i];
-                            if (index != 0xff) sndState->slot[index].cullWhenSilent = 0x29 - event;
-                        }
+                case 0x29: {
+                    u8 i;
+                    for (i = 0; i < 4; i++) {
+                        u8 index = sndState->slotMap[(u8)bankIndex][(u8)value][i];
+                        if (index != 0xff) sndState->slot[index].cullWhenSilent = 0x29 - event;
                     }
-                    break;
+                } break;
                 case 0x30:
                     sndState->budget = value;
                     break;
@@ -439,13 +433,11 @@ void SndExecCommand(u32 message) {
                 SndExecPartEvent(0xb000);
                 break;
             case 1:
-            case 2:
-                {
-                    u32 id = event + 0xb000;
-                    SndExecPartEvent((u16)id);
-                    SndUpdateMatchingVoices(id, 0x0f00000f);
-                }
-                break;
+            case 2: {
+                u32 id = event + 0xb000;
+                SndExecPartEvent((u16)id);
+                SndUpdateMatchingVoices(id, 0x0f00000f);
+            } break;
             case 7:
                 SndExecPartEvent(0xb007);
                 SndUpdateMatchingVoices(0xb007, 0x0f00000f);
@@ -489,29 +481,28 @@ void SndExecCommand(u32 message) {
                 break;
             }
             break;
-        case 0xc0:
+        case 0xc0: {
+            u8 scan;
+            u32 bank;
+            u32 bankOffset;
+            u32 sub;
+            u8 *data;
+            u32 word;
+            SndState *obj;
+            u32 indexOffset;
+            u8 i;
+            u8 *table;
+            s32 index;
+            word = (obj = sndState)->command;
+            bank = word & 0xf;
+            bankOffset = bank << 6;
             {
-                u8 scan;
-                u32 bank;
-                u32 bankOffset;
-                u32 sub;
-                u8 *data;
-                u32 word;
-                SndState *obj;
-                u32 indexOffset;
-                u8 i;
-                u8 *table;
-                s32 index;
-                word = (obj = sndState)->command;
-                bank = word & 0xf;
-                bankOffset = bank << 6;
-                {
-                    data = (u8 *)obj->bankState[bank].bank;
-                    index = obj->slotMap[0][0][bankOffset + (sub = (word >> 22) & 0x3c)];
-                }
-                if (index != 0xff) {
-                    indexOffset = (u8)index * sizeof(SndSlot);
-                    if (!(obj->slot[(u8)index].flags & SND_SLOT_COMMON_PROGRAM)) {
+                data = (u8 *)obj->bankState[bank].bank;
+                index = obj->slotMap[0][0][bankOffset + (sub = (word >> 22) & 0x3c)];
+            }
+            if (index != 0xff) {
+                indexOffset = (u8)index * sizeof(SndSlot);
+                if (!(obj->slot[(u8)index].flags & SND_SLOT_COMMON_PROGRAM)) {
                     scan = 0;
                     table = data + *(u32 *)(data + 0x1c);
                     for (data = table; scan <= (&obj->slot[0].partAndProgram[1])[indexOffset]; scan++) {
@@ -524,10 +515,9 @@ void SndExecCommand(u32 message) {
                             if (n != 0xff) SndSetSlotProgram(bank, n);
                         }
                     }
-                    }
                 }
             }
-            break;
+        } break;
         case 0xe0:
             SndExecPartEvent(0xe000);
             SndUpdateMatchingVoices(0xe000, 0x0f00000f);

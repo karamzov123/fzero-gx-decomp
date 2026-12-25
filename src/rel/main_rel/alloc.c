@@ -154,20 +154,16 @@ void alloc_free_delayed(int heap, void *allocation, u32 frames, const char *file
     entry->ptr = allocation;
 }
 
-
 void *alloc_from_extra_mem_top(uintptr_t size, u32 align) {
     uintptr_t start;
     start = align * ((av_system_extra_mem_top - size) / align);
     if ((align * ((av_system_extra_mem_top - size) / align)) < av_system_extra_mem_bottom) {
-    start = 0;
-    return (void *)start;
+        start = 0;
+        return (void *)start;
     }
     av_system_extra_mem_top = start;
     return (void *)start;
 }
-
-
-
 
 void *alloc_from_extra_mem_bottom(u32 size, u32 align) {
     intptr_t start = av_system_extra_mem_bottom;
@@ -363,12 +359,12 @@ void fade_ctrl(void *context) {
     if (obj->flags & FADE_IN) {
         value = base * (1.0f - ratio);
     } else {
-{
-    f32 delta;
-        delta = 1.0f - base;
-        delta *= ratio;
-        value = base + delta;
-}
+        {
+            f32 delta;
+            delta = 1.0f - base;
+            delta *= ratio;
+            value = base + delta;
+        }
     }
     if (0.0f == value) {
         fade_set_transparent();

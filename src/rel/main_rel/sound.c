@@ -1580,10 +1580,10 @@ void sound_system_restart(void) {
     sound_streams->cleared_word_0C = 0;
     sound_mode = OSGetSoundMode();
     if (sound_mode == 0) {
-    sound_send_system_command(0, SND_OUTPUT_TO_MONO, 0);
-    ADXT_SetOutputMono(1);
+        sound_send_system_command(0, SND_OUTPUT_TO_MONO, 0);
+        ADXT_SetOutputMono(1);
     } else {
-    sound_send_system_command(0, SND_OUTPUT_TO_STEREO, 0);
+        sound_send_system_command(0, SND_OUTPUT_TO_STEREO, 0);
     }
     sound_is_initialized = 1;
 #if VERSION != VERSION_JPN
@@ -3189,7 +3189,7 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
     if (drift_point_count != 0) {
         level = (volume & 0xFF) + 50;
         volume = ((level < 1) ? 1 : ((level > 127) ? 127 : level)) & 0xFF;
-                if (
+        if (
 #if VERSION == VERSION_JPN
             (flags & BODY_ENERGY_OUT) != 0
 #else
@@ -3566,7 +3566,7 @@ void sound_update_retire_se(void) {
 #if VERSION != VERSION_JPN
         || sound_is_paused != 0
 #endif
-        ) {
+    ) {
         return;
     }
 

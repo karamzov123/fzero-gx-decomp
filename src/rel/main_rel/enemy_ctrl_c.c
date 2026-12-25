@@ -145,8 +145,7 @@ void efb_peek_draw(void) {
     draw2d_begin();
     for (i = -half_cols; i <= half_cols; i++) {
         for (j = -half_rows; j <= half_rows; j++) {
-            if (((efb_peek_state.x + i) > 639.0f ? 0 : (efb_peek_state.x + i) >= 0)
-                && ((y = efb_peek_state.y + j) > screen_get_xfb_height() - 1 ? 0 : y >= 0)) {
+            if (((efb_peek_state.x + i) > 639.0f ? 0 : (efb_peek_state.x + i) >= 0) && ((y = efb_peek_state.y + j) > screen_get_xfb_height() - 1 ? 0 : y >= 0)) {
                 GXPeekARGB(efb_peek_state.x + i, y, &argb);
                 color.a = (argb & 0xFF000000) >> 24;
                 color.r = (argb & 0xFF0000) >> 16;
@@ -163,11 +162,10 @@ void efb_peek_draw(void) {
     {
         static const GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
         draw2d_rect_outline(efb_peek_state.x - half_cols - 1,
-                   480.0f * (efb_peek_state.y - half_rows - 1) / screen_get_xfb_height(),
-                   cols + 2,
-                   480.0f * (rows + 2) / screen_get_xfb_height(),
-                   white);
+            480.0f * (efb_peek_state.y - half_rows - 1) / screen_get_xfb_height(),
+            cols + 2,
+            480.0f * (rows + 2) / screen_get_xfb_height(),
+            white);
     }
     draw2d_end();
 }
-

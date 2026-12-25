@@ -1300,13 +1300,12 @@ s32 MPVABDEC_IntraBlockDc11(MPVContext* ctx, MPVCodingBlock* block)
     return block->current_scan;
 }
 
-s32 MPVABDEC_IntraBlock(MPVContext* ctx, MPVCodingBlock* block)
-{
+s32 MPVABDEC_IntraBlock(MPVContext *ctx, MPVCodingBlock *block) {
     u32 bit_buffer = ctx->bit_reader.bits;
     u32 next_buffer = ctx->bit_reader.next_bits;
     s32 bit_offset = ctx->bit_reader.bit_offset;
-    const u32* stream = ctx->bit_reader.words;
-    const s8* scan;
+    const u32 *stream = ctx->bit_reader.words;
+    const s8 *scan;
     s32 result;
 
     u32 peek16;
@@ -1650,10 +1649,10 @@ s32 MPVABDEC_IntraBlock(MPVContext* ctx, MPVCodingBlock* block)
                 block->current_scan = (s32)*scan;
                 MPV_STORE_DECODED(1);
                 continue;
-        case 0x00:
-            peek <<= 1;
-            MPV_DECODE_RARE(peek, 1);
-            MPV_CONSUME_BITS(block->code_length);
+            case 0x00:
+                peek <<= 1;
+                MPV_DECODE_RARE(peek, 1);
+                MPV_CONSUME_BITS(block->code_length);
                 scan += block->run + 1;
                 block->current_scan = (s32)*scan;
                 MPV_STORE_DECODED(1);
@@ -1805,7 +1804,6 @@ s32 MPVABDEC_IntraBlock(MPVContext* ctx, MPVCodingBlock* block)
             }
             break;
         } while (1);
-
     }
 
     ctx->bit_reader.bits = bit_buffer;

@@ -233,7 +233,7 @@ static inline MPVMCFunction *mpvumc_ChromaRow(u32 mc_table, u32 vertical) {
 }
 
 void MPVUMC_PredictMacroblock(MPVContext *context, u8 *destination, MPVBlockOffsets *offsets,
-                 MPVPlaneSet *planes, const MPVMotionInfo *motion) {
+    MPVPlaneSet *planes, const MPVMotionInfo *motion) {
     s32 horizontal;
     s32 vertical;
     s32 chroma_stride;

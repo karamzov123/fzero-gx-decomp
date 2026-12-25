@@ -723,19 +723,19 @@ static void emb_paste_draw_confirm(PasteState *state3_2) {
         packet2.y = 240.0f;
         packet2.z = 5.0f;
         packet2.flags = SPRITE_CENTER;
-        sprite_draw_nine_slice_tiled(&packet2,7,7,(31.2f*clamp_fade(fade)),(6.1f*clamp_fade(fade)));
+        sprite_draw_nine_slice_tiled(&packet2, 7, 7, (31.2f * clamp_fade(fade)), (6.1f * clamp_fade(fade)));
         if (state3_2->confirm_timer == 10) {
-            font_set_scale(0.8f,0.8f);
+            font_set_scale(0.8f, 0.8f);
             font_set_align(TEXT_CENTER | TEXT_MIDDLE);
-            font_set_pos(320.0f,228.0f);
-            font_printf("%s\n",emb_paste_get_state_text(main_language,PASTE_CONFIRM_REMOVE));
-            font_set_pos(320.0f,252.0f);
+            font_set_pos(320.0f, 228.0f);
+            font_printf("%s\n", emb_paste_get_state_text(main_language, PASTE_CONFIRM_REMOVE));
+            font_set_pos(320.0f, 252.0f);
             font_set_align(TEXT_CENTER | TEXT_MIDDLE);
             font_set_z(0.1f);
             choice = emb_paste_state.answer_yes;
             no_color = choice ? "/bcffffff/" : "/bcfff200/";
             yes_color = choice ? "/bcfff200/" : "/bcffffff/";
-            font_printf("%s%s%s    %s%s%s\n",yes_color,emb_paste_no_yes_texts[1][main_language],"/bcffffff/",no_color,emb_paste_no_yes_texts[0][main_language],"/bcffffff/");
+            font_printf("%s%s%s    %s%s%s\n", yes_color, emb_paste_no_yes_texts[1][main_language], "/bcffffff/", no_color, emb_paste_no_yes_texts[0][main_language], "/bcffffff/");
         }
     }
 }
@@ -1486,7 +1486,6 @@ void emb_paste_update_remove_confirm(void) {
     }
 }
 
-
 void emb_paste_update_select_emblem(void) {
     if (emb_paste_state.bank_column + emb_paste_state.bank_scroll + 1 > emb_paste_emblem_banks[emb_paste_state.bank].count) {
         emb_paste_state.bank_scroll = CLAMP_LOW_FIRST(emb_paste_state.bank_scroll - 1, 0, emb_paste_emblem_banks[emb_paste_state.bank].count - 1);
@@ -2009,14 +2008,14 @@ void emb_paste_init(void) {
     LoadHandle file1;
     LoadHandle file2;
     static char *emb_paste_sample_paths[6] = {"./emblem/sample.bin", "./emblem/sample.bin", "./emblem/sample.bin",
-                                       "./emblem/sample.bin", "./emblem/sample.bin", "./emblem/sample.bin"};
+        "./emblem/sample.bin", "./emblem/sample.bin", "./emblem/sample.bin"};
     static char *emb_paste_chara_paths[6] = {"./emblem/chara.bin", "./emblem/chara.bin", "./emblem/chara.bin",
-                                       "./emblem/chara.bin", "./emblem/chara.bin", "./emblem/chara.bin"};
+        "./emblem/chara.bin", "./emblem/chara.bin", "./emblem/chara.bin"};
     Vec3 pos = {0.0f, 0.0f, 5.0f};
     Vec3 target = {0.0f, 0.0f, 0.0f};
     Vec3 up = {0.0f, 1.0f, 0.0f};
     PartSelection parts;
-    
+
     s8 lod_mask;
     u8 i, j;
     s32 oldCount;

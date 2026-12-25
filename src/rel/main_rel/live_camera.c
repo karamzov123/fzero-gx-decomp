@@ -1266,8 +1266,8 @@ void live_camera_draw_bgm_select(f32 alpha) {
 }
 
 void live_camera_init(LiveCamera *camera, s32 car_index, u32 use_table, f32 asp) {
-    void * entry;
-    void * course_ids;
+    void *entry;
+    void *course_ids;
     uintptr_t course;
     u32 i;
     s16 course_id;
@@ -1283,28 +1283,28 @@ void live_camera_init(LiveCamera *camera, s32 car_index, u32 use_table, f32 asp)
     i = 0;
     entry = course_ids;
     do {
-    course_id = stage_get_course_id();
-    course = course_id;
-    course = (s16)course;
-    if (*(s32 *)(entry) == (intptr_t)course) {
-    camera->flags = camera->flags | LIVE_CAMERA_LISTED_COURSE;
-    }
-    i++;
-    entry = (s32 *)entry + 1;
+        course_id = stage_get_course_id();
+        course = course_id;
+        course = (s16)course;
+        if (*(s32 *)(entry) == (intptr_t)course) {
+            camera->flags = camera->flags | LIVE_CAMERA_LISTED_COURSE;
+        }
+        i++;
+        entry = (s32 *)entry + 1;
     } while (i < 26);
     if ((s32)use_table != 0) {
-    camera->mode = LIVE_MODE_TABLE;
-    camera->next_shot = LIVE_SHOT_STAGE;
-    camera->next_shot_preset = 0;
-    camera->shot_changed = 0;
-    camera->table_index = 0;
-    live_camera_calc_table_duration(camera);
+        camera->mode = LIVE_MODE_TABLE;
+        camera->next_shot = LIVE_SHOT_STAGE;
+        camera->next_shot_preset = 0;
+        camera->shot_changed = 0;
+        camera->table_index = 0;
+        live_camera_calc_table_duration(camera);
     } else {
-    camera->mode = LIVE_MODE_OLD_RANDOM;
-    camera->next_shot = LIVE_SHOT_SWEEP;
-    camera->next_shot_preset = 9;
-    camera->shot_changed = 0;
-    camera->table_index = 0;
+        camera->mode = LIVE_MODE_OLD_RANDOM;
+        camera->next_shot = LIVE_SHOT_SWEEP;
+        camera->next_shot_preset = 9;
+        camera->shot_changed = 0;
+        camera->table_index = 0;
     }
     camera->type_select = LIVE_SELECT_LIVE;
     camera->timer = 210;
@@ -1319,23 +1319,23 @@ void live_camera_init(LiveCamera *camera, s32 car_index, u32 use_table, f32 asp)
     live_camera_course_record = 0;
     live_camera_stop_shake();
     if (mode_current == MD_TITLE && (s32)use_table == 0) {
-    live_camera_bgm_reset_request = 0;
-    live_camera_shot_change_delay = 2;
-    camera->mode = LIVE_MODE_AUTO;
-    live_camera_bgm_wanted = 42;
-    sound_bgm_sequence_started = 0;
-    if ((live_camera_bgm_playing) != 42) {
-    live_camera_bgm_playing = 42;
-    }
-    sound_bgm_play(sound_streams->bgm, TRACK_ADV_GC);
-    sound_play_bgm_sequence(live_camera_bgm_playing & 0xFF);
+        live_camera_bgm_reset_request = 0;
+        live_camera_shot_change_delay = 2;
+        camera->mode = LIVE_MODE_AUTO;
+        live_camera_bgm_wanted = 42;
+        sound_bgm_sequence_started = 0;
+        if ((live_camera_bgm_playing) != 42) {
+            live_camera_bgm_playing = 42;
+        }
+        sound_bgm_play(sound_streams->bgm, TRACK_ADV_GC);
+        sound_play_bgm_sequence(live_camera_bgm_playing & 0xFF);
     } else {
-    if (replay_is_playing() != 0 && (s32)use_table == 0) {
-    camera->mode = LIVE_MODE_AUTO;
-    }
+        if (replay_is_playing() != 0 && (s32)use_table == 0) {
+            camera->mode = LIVE_MODE_AUTO;
+        }
     }
     if (live_camera_bgm_reset_request != 0) {
-    live_camera_shot_change_delay = 2;
+        live_camera_shot_change_delay = 2;
     }
 }
 

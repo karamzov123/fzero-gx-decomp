@@ -186,9 +186,9 @@ void sels_init_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, 
 
 /* fzgx:begin sels_update_machine_config */
 s32 sels_update_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events,
-                 s32 (*partner_events)[2], s32 *disp_event, s32 ignore_loading) {
+    s32 (*partner_events)[2], s32 *disp_event, s32 ignore_loading) {
     return sels_update_machine_config_players(ctx->robs, ctx->partner_robs, &race_select,
-                ctx->player_states, ignore_loading);
+        ctx->player_states, ignore_loading);
 }
 /* fzgx:end sels_update_machine_config */
 
@@ -422,9 +422,8 @@ u32 sels_wait_motion_step[4] = { 0, 1, 2, 3 };
 
 #include "game/pad.h"
 
-
 s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect *data,
-                PlayerWait *states, intptr_t ignore_loading) {
+    PlayerWait *states, intptr_t ignore_loading) {
     s16 i;
     s16 id;
     s8 delta;
@@ -941,8 +940,8 @@ static inline void sels_set_partner_rob_events(s16 id, Rob *robs, s32 *handles, 
 }
 
 void sels_load_player_robs(Rob *robs, Rob (*partners)[2], u32 mask, TaskManager *manager,
-                 s32 *events, s32 (*childHandles)[2], s32 priority, u32 mask2,
-                 s32 tracked, const char **names, u32 count) {
+    s32 *events, s32 (*childHandles)[2], s32 priority, u32 mask2,
+    s32 tracked, const char **names, u32 count) {
     u32 player_lod_mask;
     s16 player;
     s16 id;

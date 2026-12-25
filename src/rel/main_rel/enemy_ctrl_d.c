@@ -313,7 +313,7 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
             if (player_body->flags & BODY_BOOSTING) {
                 ai->accel = 1.3f;
             } else if (self->race_distance - player->race_distance >
-                       frac * (2.0f * (enemy_ctrl_formation[0].distance - enemy_ctrl_formation[1].distance))) {
+                frac * (2.0f * (enemy_ctrl_formation[0].distance - enemy_ctrl_formation[1].distance))) {
                 ai->accel = 0.6f;
             } else {
                 ai->accel = 0.8f;
@@ -325,7 +325,8 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
             }
         } else {
             ai->accel = ((car1->race_distance - self->race_distance) -
-                            (enemy_ctrl_formation[body->index].distance - enemy_ctrl_formation[1].distance)) / 5.0f;
+                            (enemy_ctrl_formation[body->index].distance - enemy_ctrl_formation[1].distance)) /
+                5.0f;
         }
         if (ai->accel > 1.3) {
             ai->accel = 1.3f;
@@ -364,7 +365,7 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
                     ai->accel = 0.0f;
                     ai->brake = 100.0f * -ai->accel;
                 } else if (ai->accel > -0.1f &&
-                           (s32)(((game_rand_seed = game_rand_seed * 0x676A4B6B + 0x33CB) >> 16) & 7) < level * 2 + 1) {
+                    (s32)(((game_rand_seed = game_rand_seed * 0x676A4B6B + 0x33CB) >> 16) & 7) < level * 2 + 1) {
                     body->flags |= BODY_SPIN_ATTACK;
                 } else {
                     ai->accel = 0.8f;

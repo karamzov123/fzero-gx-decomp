@@ -1496,9 +1496,7 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
     }
 }
 
-
 extern s32 coli_sweep_course(void *, Vec3 *, void *, void *, u32, void *, u32, void *, void *, void *);
-
 
 void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mtx mtx) {
     static CourseModelLod keys_a[4] = {
@@ -1536,7 +1534,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
     CourseModelSet *model_set;
     CourseModelSet *lod_table;
     CourseObjectSkeleton *object_skeleton, *creature_skeleton;
-    SkeletonJoint * center_joint;
+    SkeletonJoint *center_joint;
     AvMaterialCallback *light_table;
     u8 *color;
     Vec3 creature_pos;
@@ -1707,17 +1705,18 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
                 }
             }
         }
-        { GXColor *c;
-        if ((objects->flags & OBJECT_ADD_COLOR) != 0) {
-            c = (GXColor *)color;
-        } else {
-            {
-                GXColor black = {0, 0, 0, 0};
-                zero_add_color = black;
+        {
+            GXColor *c;
+            if ((objects->flags & OBJECT_ADD_COLOR) != 0) {
+                c = (GXColor *)color;
+            } else {
+                {
+                    GXColor black = {0, 0, 0, 0};
+                    zero_add_color = black;
+                }
+                c = &zero_add_color;
             }
-            c = &zero_add_color;
-        }
-        objput_set_add_color_u8(c);
+            objput_set_add_color_u8(c);
         }
         if (motion != 0 && (objects->flags & OBJECT_UV_SCROLL) != 0) {
             f32 factor = 0.016666668f;
@@ -2291,7 +2290,7 @@ void background_load_skeletons(CourseObject *obj, s32 count) {
                 mlen = strlen(model_name);
                 diff = mlen - nlen;
                 if (((diff == 5 && mathutil_strn_equal(&model_name[mlen - 5], "_SKL0", strlen("_SKL0")) != 0) ||
-                     (diff == 4 && mathutil_strn_equal(&model_name[mlen - 4], "_SKL", strlen("_SKL")) != 0)) &&
+                        (diff == 4 && mathutil_strn_equal(&model_name[mlen - 4], "_SKL", strlen("_SKL")) != 0)) &&
                     mathutil_strn_equal(name, model_name, nlen) != 0) {
                     skl = (u16 **)background_skeletons;
                     if (skl[j] == NULL) {

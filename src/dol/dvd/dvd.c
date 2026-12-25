@@ -878,7 +878,7 @@ void cbForStateBusy(u32 intType) {
                     dvd_auto_finishing = 0;
                     executing->currTransferSize = 1;
                     DVDLowAudioStream(0, executing->length, executing->offset,
-                                      cbForStateBusy);
+                        cbForStateBusy);
                 }
             } else {
                 finished = executing;
@@ -905,7 +905,7 @@ void cbForStateBusy(u32 intType) {
             return;
         }
         if ((CurrCommand == DVD_COMMAND_READ || CurrCommand == DVD_COMMAND_BSREAD || CurrCommand == DVD_COMMAND_READID ||
-             CurrCommand == DVD_COMMAND_INQUIRY) &&
+                CurrCommand == DVD_COMMAND_INQUIRY) &&
             (executing->transferredSize == executing->length)) {
             if (CheckCancel(0)) {
                 return;
@@ -959,7 +959,7 @@ u32 DVDReadAbsAsyncPrio(DVDCommandBlock *block, void *addr, u32 length, u32 offs
 }
 
 u32 DVDReadAbsAsyncForBS(DVDCommandBlock *block, void *addr, u32 length, u32 offset,
-                void *callback) {
+    void *callback) {
     BOOL idle;
 
     block->command = 4;

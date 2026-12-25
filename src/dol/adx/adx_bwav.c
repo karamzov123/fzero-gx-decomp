@@ -212,8 +212,8 @@ s32 ADXB_DecodeHeaderWav(AdxBasicDecoder *decoder, u8 *input, s32 length) {
     LE_SWAPPED(x, (((x) >> 24) & 0xFF) | (((x) >> 8) & 0xFF00) | (((x) << 8) & 0xFF0000) | ((x) << 24))
 
 s32 ADX_DecodeInfoWav(u8 *buf, s32 size, s16 *dataOffset, s8 *encoding, s8 *bits, s8 *blockAlign,
-                s8 *channels, s32 *sampleRate, s32 *sampleCount, s32 *samplesPerBlock,
-                s16 *codec) {
+    s8 *channels, s32 *sampleRate, s32 *sampleCount, s32 *samplesPerBlock,
+    s16 *codec) {
     WavFormat *fmt;
     s32 i;
     s32 dataSize;

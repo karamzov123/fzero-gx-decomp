@@ -33,7 +33,7 @@ u32 _prolog(void) {
     u32 i;
     void *bss;
     u32 moduleSize;
-    void * lab_t0;
+    void *lab_t0;
 #if VERSION == VERSION_JPN
     magic = "BAKA";
 #else
@@ -50,11 +50,11 @@ u32 _prolog(void) {
     key = key_state - VERSION_SELECT(0x461CB145, 0x461CB145, 0x75417F34);
     name[2] += VERSION_SELECT(0x10, 0x10, 0x24);
     name[3] += VERSION_SELECT(0x27, 0x27, 0x2B);
-    PPC_STWBRX(key,name,4);
+    PPC_STWBRX(key, name, 4);
     name[16] = name[15] = key >> 8;
     name[11] = name[6];
     name[12] = name[7];
-    half = PPC_LHBRX(name,10) + 0x203;
+    half = PPC_LHBRX(name, 10) + 0x203;
     ((struct PrologName *)name)->name_half = half;
     name[14] = half;
     name[13] = half >> 8;
@@ -63,30 +63,29 @@ u32 _prolog(void) {
     name[20] += 12;
     ((struct PrologName *)name)->name_word ^= 0x62A782;
     name[19] ^= 11;
-    DVDOpen((char *)name,&file);
+    DVDOpen((char *)name, &file);
     lab_t0 = name;
     memset(lab_t0, 0, 50);
     size = (file.length + block_size - 1) & ~(block_size - 1);
-    data = OSAllocFromArenaHi(size,block_size);
-    disc_read_sync(&file,data,size,0);
+    data = OSAllocFromArenaHi(size, block_size);
+    disc_read_sync(&file, data, size, 0);
     DVDClose(&file);
-    for(i=0;i<size/4;i++) {
+    for (i = 0; i < size / 4; i++) {
         key_state = key_state * VERSION_SELECT(0x180A9B36BB94LL, 0x180A9B36BB94LL, 0x0CE0B5FB6483LL) + VERSION_SELECT(0xCD8F3, 0xCD8F3, 0x4F107);
         data[i] ^= key_state;
     }
-{
-    struct PrologModule *module;
-    module = (struct PrologModule *)(load_offset + (uintptr_t)OSGetArenaLo());
-    sample_lz_decode(data,module);
-    bss = (void *)((((((uintptr_t)module) + 31) + module->fix_size)) & ~31);
-    moduleSize = (u32)((uintptr_t)bss + module->bss_size - (uintptr_t)module);
-    OSSetArenaLo(module);
-    module = OSAllocFromArenaLo(moduleSize,32);
-    OSLinkFixed(module,bss);
-    return module->entry;
+    {
+        struct PrologModule *module;
+        module = (struct PrologModule *)(load_offset + (uintptr_t)OSGetArenaLo());
+        sample_lz_decode(data, module);
+        bss = (void *)((((((uintptr_t)module) + 31) + module->fix_size)) & ~31);
+        moduleSize = (u32)((uintptr_t)bss + module->bss_size - (uintptr_t)module);
+        OSSetArenaLo(module);
+        module = OSAllocFromArenaLo(moduleSize, 32);
+        OSLinkFixed(module, bss);
+        return module->entry;
+    }
 }
-}
-
 
 // Key-schedule helper used by the line__.bin loader stub: a + (c * b - d).
 int prolog_calc_constant(int a, int b, int c, int d) {

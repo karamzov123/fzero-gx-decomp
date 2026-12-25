@@ -281,7 +281,7 @@ void GXInitTexObjData(GXTexObj* obj, void* image_ptr) {
 }
 
 void GXGetTexObjAll(const GXTexObjAllView *data, u32 *out_image, u16 *out_width, u16 *out_height,
-                 u32 *out_value, u32 *out_flags_low, u32 *out_flags_high, u8 *out_mipmap) {
+    u32 *out_value, u32 *out_flags_low, u32 *out_flags_high, u8 *out_mipmap) {
     *out_image = (data->texture_address & 0x001FFFFFu) << 5;
     *out_width = (u16)((data->dimensions & 0x3FFu) + 1);
     *out_height = (u16)(((data->dimensions >> 10) & 0x3FFu) + 1);
@@ -315,8 +315,8 @@ GXBool GXGetTexObjMipMap(const GXTexObj *to) {
 #endif
 
 void GXGetTexObjLODAll(const GXTexObjLODView *data, u32 *out_table, u32 *out_bit,
-                 f32 *out_low, f32 *out_high, f32 *out_signed,
-                 u8 *out_flag, u8 *out_inverse, u32 *out_bits) {
+    f32 *out_low, f32 *out_high, f32 *out_signed,
+    u8 *out_flag, u8 *out_inverse, u32 *out_bits) {
     int sign;
     *out_table = HW2GXFiltConv[(data->flags >> 5) & 7u];
     *out_bit = (data->flags >> 4) & 1u;
@@ -325,7 +325,7 @@ void GXGetTexObjLODAll(const GXTexObjLODView *data, u32 *out_table, u32 *out_bit
     sign = (data->flags >> 9) & 0xff;
     *out_signed = (f32)(s8)(s16)sign / 32.0f;
     *out_flag = (u8)((data->flags >> 21) & 1u);
-    *out_inverse = (u8)!((data->flags >> 8) & 1u);
+    *out_inverse = (u8) !((data->flags >> 8) & 1u);
     *out_bits = (data->flags >> 19) & 3u;
 }
 

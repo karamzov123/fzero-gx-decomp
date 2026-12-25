@@ -1184,14 +1184,14 @@ void car_free_stock_array(Car *cars) {
     struct AvTextureList *ptr;
     car = cars;
     for (i = 0; (s8)i < 41; car++, i++) {
-    car_free_data(car);
+        car_free_data(car);
     }
     alloc_free_to_heap(__OSCurrHeap, cars, (const char *)&car_str_file, 709);
     common_tex = car_common_textures;
     ptr = common_tex;
     if (common_tex != 0) {
-    av_load_free_texture_list(ptr);
-    car_common_textures = 0;
+        av_load_free_texture_list(ptr);
+        car_common_textures = 0;
     }
 }
 /* fzgx:end car_free_stock_array */
@@ -1413,8 +1413,7 @@ void car_init_common_textures(AvModelArchive *model) {
         {72, 26}, {73, 27}, {74, 28}, {75, 29}, {76, 52}, {77, 53}, {78, 54}, {79, 55},
         {31, 30}, {32, 31}, {33, 32}, {34, 33}, {35, 34}, {36, 35}, {37, 36}, {38, 37},
         {39, 38}, {40, 39}, {41, 40}, {42, 41}, {80, 56}, {81, 48}, {82, 49}, {83, 50},
-        {84, 51}, {0xFFFF, 0}
-};
+        {84, 51}, {0xFFFF, 0}};
 
     av_load_init_external_textures(model, car_common_textures, remap);
 }
@@ -2087,9 +2086,7 @@ void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode) {
 
 // functions or living in its .data block), layouts recovered from every access in the module.
 
-void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, CarLoadEntry *input, u32 count, u32 load_mode)
-{
-
+void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, CarLoadEntry *input, u32 count, u32 load_mode) {
     CarBody *runtimeBase;
     Car *objectBase;
     u32 player_count = 0;
@@ -2113,83 +2110,83 @@ void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, Car
     if (count > 30)
         count = 30;
     if (car_records == 0 && car_shadows == 0) {
-    car_total_tex_size = 0;
-    car_total_vtx_num = 0;
-    car_records = alloc_zeroed_from_heap(__OSCurrHeap, count * sizeof(Car), car_str_file, 0x7a1);
-    for (i = 0; i < count; i++)
-        car_records[i].archive_id = -1;
-    car_custom_car_count = 0;
-    for (i = 0; i < count; i++) {
-        if (input[i].flags & CAR_FLAG_CUSTOM)
-            car_custom_car_count++;
-    }
-    if (car_custom_car_count != 0) {
-        car_part_buffers = alloc_zeroed_from_heap(__OSCurrHeap, car_custom_car_count * sizeof(MachineParts), car_str_file, 0x7aa);
-    }
-    car_load_race_cars(input, count, load_mode);
-    qsort(car_records, count, sizeof(Car), (int (*)(const void *, const void *))car_compare_index);
-    runtime = car_bodies;
-    object = car_records;
-    for (i = 0; i < count; i++, runtime++, object++) {
-        object->body = runtime;
-        if (object->flags & CAR_FLAG_CUSTOM)
-            burner_create_car_burners(runtime, &object->parts[2].fmi);
-        else
-            burner_create_car_burners(runtime, &object->fmi);
-        mem_util_set(&effect, 0, sizeof(effect));
-        effect.type = 1;
-        effect.car_index = i;
-        effect.user_data = runtime;
-        effect_spawn(&effect);
-    }
-    shadow = alloc_zeroed_from_heap(__OSCurrHeap, count * sizeof(ShadowMap), car_str_file, 0x7cc);
-    {
-        int shadow_count = car_body_count;
-        car_shadows = shadow;
-        shadowmap_init(shadow, shadow_count);
-    }
-    driver_load_for_cars(car_records, count);
-    driver_set_color_for_cars(car_records, count);
-    runtime = car_bodies;
-    for (i = 0; i < count; i++) {
-        if (runtime[i].port != -1)
-            player_count++;
-    }
-    if (mode_current == MD_GAME || mode_current == MD_WINNING) {
-        if (race_select.mode == RACE_MODE_GRAND_PRIX || race_select.mode == RACE_MODE_PRACTICE || race_select.mode == RACE_MODE_TIME_ATTACK) {
-            emb_projection_init(car_emb_projection_buffer = alloc_from_heap(__OSCurrHeap, sizeof(EmbProjection), car_str_file, 0x7e2), 1);
-        } else {
-            emb_projection_init(car_emb_projection_buffer = alloc_from_heap(__OSCurrHeap, 4 * sizeof(EmbProjection), car_str_file, 0x7e7), 4);
+        car_total_tex_size = 0;
+        car_total_vtx_num = 0;
+        car_records = alloc_zeroed_from_heap(__OSCurrHeap, count * sizeof(Car), car_str_file, 0x7a1);
+        for (i = 0; i < count; i++)
+            car_records[i].archive_id = -1;
+        car_custom_car_count = 0;
+        for (i = 0; i < count; i++) {
+            if (input[i].flags & CAR_FLAG_CUSTOM)
+                car_custom_car_count++;
         }
-        emb_projection_reset_view_counts();
-    } else if (mode_current == MD_REPLAY) {
-        emb_projection_init(car_emb_projection_buffer = alloc_from_heap(__OSCurrHeap, sizeof(EmbProjection), car_str_file, 0x7ee), 1);
-        emb_projection_reset_view_counts();
-    }
-    {
-    runtimeBase = car_bodies;
-    shadowBase = car_shadows;
-    objectBase = car_records;
-    for (i = 0; i < count; i++, runtimeBase++, shadowBase++, objectBase++) {
-        event_set_manager(update_manager);
-        event_set(car_str_car_shadow_calc, (TaskCallback)shadowmap_update, shadowBase, 0x16);
-        event_set_manager(draw_manager);
-        shadowmap_set_target(shadowBase, runtimeBase, objectBase);
-        event_set(car_str_car_shadow_pre_rend, (TaskCallback)shadowmap_render, shadowBase, 0);
-        event_set(car_str_car_disp, (TaskCallback)CarDisp, objectBase, 0x11);
-        if (mode_current == MD_TITLE)
-            continue;
-        if (mode_current == MD_GAME || mode_current == MD_WINNING || mode_current == MD_REPLAY) {
-            if (mode_current == MD_WINNING) {
-                if (i != game_race_result.player.rank && (game_race_result.player.rank < 3 || count != 1))
-                    continue;
-            } else if (mode_current != MD_REPLAY && i >= 4) {
-                continue;
+        if (car_custom_car_count != 0) {
+            car_part_buffers = alloc_zeroed_from_heap(__OSCurrHeap, car_custom_car_count * sizeof(MachineParts), car_str_file, 0x7aa);
+        }
+        car_load_race_cars(input, count, load_mode);
+        qsort(car_records, count, sizeof(Car), (int (*)(const void *, const void *))car_compare_index);
+        runtime = car_bodies;
+        object = car_records;
+        for (i = 0; i < count; i++, runtime++, object++) {
+            object->body = runtime;
+            if (object->flags & CAR_FLAG_CUSTOM)
+                burner_create_car_burners(runtime, &object->parts[2].fmi);
+            else
+                burner_create_car_burners(runtime, &object->fmi);
+            mem_util_set(&effect, 0, sizeof(effect));
+            effect.type = 1;
+            effect.car_index = i;
+            effect.user_data = runtime;
+            effect_spawn(&effect);
+        }
+        shadow = alloc_zeroed_from_heap(__OSCurrHeap, count * sizeof(ShadowMap), car_str_file, 0x7cc);
+        {
+            int shadow_count = car_body_count;
+            car_shadows = shadow;
+            shadowmap_init(shadow, shadow_count);
+        }
+        driver_load_for_cars(car_records, count);
+        driver_set_color_for_cars(car_records, count);
+        runtime = car_bodies;
+        for (i = 0; i < count; i++) {
+            if (runtime[i].port != -1)
+                player_count++;
+        }
+        if (mode_current == MD_GAME || mode_current == MD_WINNING) {
+            if (race_select.mode == RACE_MODE_GRAND_PRIX || race_select.mode == RACE_MODE_PRACTICE || race_select.mode == RACE_MODE_TIME_ATTACK) {
+                emb_projection_init(car_emb_projection_buffer = alloc_from_heap(__OSCurrHeap, sizeof(EmbProjection), car_str_file, 0x7e2), 1);
+            } else {
+                emb_projection_init(car_emb_projection_buffer = alloc_from_heap(__OSCurrHeap, 4 * sizeof(EmbProjection), car_str_file, 0x7e7), 4);
             }
-            car_init_emblem_projection(draw_manager, i, objectBase, car_emb_projection_buffer, player_count);
+            emb_projection_reset_view_counts();
+        } else if (mode_current == MD_REPLAY) {
+            emb_projection_init(car_emb_projection_buffer = alloc_from_heap(__OSCurrHeap, sizeof(EmbProjection), car_str_file, 0x7ee), 1);
+            emb_projection_reset_view_counts();
         }
-    }
-    }
+        {
+            runtimeBase = car_bodies;
+            shadowBase = car_shadows;
+            objectBase = car_records;
+            for (i = 0; i < count; i++, runtimeBase++, shadowBase++, objectBase++) {
+                event_set_manager(update_manager);
+                event_set(car_str_car_shadow_calc, (TaskCallback)shadowmap_update, shadowBase, 0x16);
+                event_set_manager(draw_manager);
+                shadowmap_set_target(shadowBase, runtimeBase, objectBase);
+                event_set(car_str_car_shadow_pre_rend, (TaskCallback)shadowmap_render, shadowBase, 0);
+                event_set(car_str_car_disp, (TaskCallback)CarDisp, objectBase, 0x11);
+                if (mode_current == MD_TITLE)
+                    continue;
+                if (mode_current == MD_GAME || mode_current == MD_WINNING || mode_current == MD_REPLAY) {
+                    if (mode_current == MD_WINNING) {
+                        if (i != game_race_result.player.rank && (game_race_result.player.rank < 3 || count != 1))
+                            continue;
+                    } else if (mode_current != MD_REPLAY && i >= 4) {
+                        continue;
+                    }
+                    car_init_emblem_projection(draw_manager, i, objectBase, car_emb_projection_buffer, player_count);
+                }
+            }
+        }
     }
 }
 
@@ -2653,8 +2650,7 @@ void car_calc_effect_pos(CarBody *obj) {
 /* fzgx:end car_calc_effect_pos */
 
 /* fzgx:begin car_calc_lod */
-s8 car_calc_lod(Car *car, f32 scale)
-{
+s8 car_calc_lod(Car *car, f32 scale) {
     s8 result = -1;
     s8 level;
     CarModel *object;
@@ -2697,39 +2693,39 @@ s8 car_calc_lod(Car *car, f32 scale)
         screen_size *= 0.75f;
     }
     {
-    s8 i;
-for (i = 0; i < 6; i++) {
-        threshold = car->lods[i].min_screen_size;
-        if (i == 3) {
-            if (mode == 0) {
-                threshold = 2.0f;
-            } else if (screen_size < car_skip_draw_screen_size) {
-                car_can_skip_draw[car->index] = 1;
+        s8 i;
+        for (i = 0; i < 6; i++) {
+            threshold = car->lods[i].min_screen_size;
+            if (i == 3) {
+                if (mode == 0) {
+                    threshold = 2.0f;
+                } else if (screen_size < car_skip_draw_screen_size) {
+                    car_can_skip_draw[car->index] = 1;
+                }
             }
-        }
-        if (screen_size > threshold) {
-            if (i > 0) {
-                f32 ratio = screen_size / (car->lods[i - 1].min_screen_size + threshold);
-                if (ratio > 0.5f) {
-                    car_lod_prefers_coarser[car->index] = 0;
+            if (screen_size > threshold) {
+                if (i > 0) {
+                    f32 ratio = screen_size / (car->lods[i - 1].min_screen_size + threshold);
+                    if (ratio > 0.5f) {
+                        car_lod_prefers_coarser[car->index] = 0;
+                    } else {
+                        car_lod_prefers_coarser[car->index] = 1;
+                    }
                 } else {
                     car_lod_prefers_coarser[car->index] = 1;
                 }
-            } else {
-                car_lod_prefers_coarser[car->index] = 1;
+                if (i == 4) {
+                    i = 5;
+                }
+                result = i;
+                break;
             }
-            if (i == 4) {
-                i = 5;
+            if (threshold < 0.0f) {
+                result = i;
+                break;
             }
-            result = i;
-            break;
-        }
-        if (threshold < 0.0f) {
-            result = i;
-            break;
         }
     }
-}
     if (result == 5 && car->body != 0 && car->body->accel == 0.0f) {
         car_can_skip_draw[car->index] = 0;
         result--;
@@ -5187,261 +5183,228 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
     progress = car->progress;
     line_direction = 0;
     if (progress != NULL && stcoli_data != NULL && (count = stcoli_data->segment_count) != 0) {
-    if (progress->needs_sect_search != 0) {
-        progress->prev_pos = car->pos;
-    }
-    if (reset != 0) {
-        keep_restart = 0;
-        use_followed = 1;
-    } else if (car->flags2 & BODY2_UPDATED) {
-        keep_restart = car->flags & BODY_AIRBORNE;
-        use_followed = car->ground_proximity > 0.0f;
-    } else {
-        keep_restart = 1;
-        use_followed = 0;
-    }
-    warp = 0;
-    if (reset == 0 && !(car->flags & BODY_FINISHED) && progress->lap_times[0].frames < 360000 && race != NULL &&
-        race->race_frames != 0) {
-        progress->lap_times[0].frames++;
-    }
-
-    if (*progress->sects < 0) {
-        progress->followed_pos = progress->restart_pos;
-        progress->followed_sects[0] = progress->restart_sect;
-        progress->followed_ratios[0] = progress->restart_ratio;
-        if (progress->followed_sects[0] < 0) {
-            progress->followed_sects[0] = 0;
-        }
         if (progress->needs_sect_search != 0) {
-            progress->followed_pos = car->pos;
-            if (stage_get_course_id() == COURSE_STORY_6) {
-                progress->followed_sects[0] = coli_find_nearest_sect(&progress->followed_pos, progress->followed_ratios);
-            } else {
-                progress->followed_sects[0] = coli_find_sect_near_start(&progress->followed_pos, progress->followed_ratios);
-            }
+            progress->prev_pos = car->pos;
         }
-        progress->needs_sect_search = 0;
-        keep_restart = 0;
-        use_followed = 1;
-        reset = 1;
-    } else {
-        if (use_followed != 0 && car->ground_sect >= 0) {
-            progress->nearest_sects[0] = car->ground_sect;
-            progress->nearest_ratios[0] = car->ground_ratio;
-            if (!(car->flags & BODY_NOT_RANKED) && progress->followed_sects[0] < progress->nearest_sects[0]) {
-                followed_checkpoint = stcoli_data->segments[progress->followed_sects[0]].checkpoints;
-                nearest_checkpoint = stcoli_data->segments[progress->nearest_sects[0]].checkpoints;
-                followed_dist = followed_checkpoint->track_start + (progress->followed_ratios[0] * (followed_checkpoint->track_end - followed_checkpoint->track_start));
-                nearest_dist = nearest_checkpoint->track_start + (progress->nearest_ratios[0] * (nearest_checkpoint->track_end - nearest_checkpoint->track_start));
-                skipped_dist = nearest_dist - followed_dist - mathutil_sqrt(mathutil_vec_distance_sq(&progress->followed_pos, &car->pos));
-                if (stage_get_course_id() == COURSE_SERIAL_GAPS) {
-                    if (skipped_dist > 1500.0f) {
-                        warp = 1;
-                    }
-                } else if (skipped_dist > 1000.0f) {
-                    warp = 1;
+        if (reset != 0) {
+            keep_restart = 0;
+            use_followed = 1;
+        } else if (car->flags2 & BODY2_UPDATED) {
+            keep_restart = car->flags & BODY_AIRBORNE;
+            use_followed = car->ground_proximity > 0.0f;
+        } else {
+            keep_restart = 1;
+            use_followed = 0;
+        }
+        warp = 0;
+        if (reset == 0 && !(car->flags & BODY_FINISHED) && progress->lap_times[0].frames < 360000 && race != NULL &&
+            race->race_frames != 0) {
+            progress->lap_times[0].frames++;
+        }
+
+        if (*progress->sects < 0) {
+            progress->followed_pos = progress->restart_pos;
+            progress->followed_sects[0] = progress->restart_sect;
+            progress->followed_ratios[0] = progress->restart_ratio;
+            if (progress->followed_sects[0] < 0) {
+                progress->followed_sects[0] = 0;
+            }
+            if (progress->needs_sect_search != 0) {
+                progress->followed_pos = car->pos;
+                if (stage_get_course_id() == COURSE_STORY_6) {
+                    progress->followed_sects[0] = coli_find_nearest_sect(&progress->followed_pos, progress->followed_ratios);
+                } else {
+                    progress->followed_sects[0] = coli_find_sect_near_start(&progress->followed_pos, progress->followed_ratios);
                 }
             }
-            progress->followed_sects[0] = progress->nearest_sects[0];
-        }
-        progress->followed_pos = car->pos;
-        progress->followed_sects[0] = coli_follow_sect_or_keep(&progress->followed_pos, progress->followed_ratios, progress->followed_sects[0]);
-    }
-
-    if (use_followed != 0) {
-        progress->sects = progress->followed_sects;
-        progress->sect_ratios = progress->followed_ratios;
-        progress->nearest_sects[0] = -1;
-    } else {
-        if (stage_get_course_id() == COURSE_DOUBLE_BRANCHES) {
-            progress->nearest_sects[0] = coli_follow_sect(&car->pos, progress->nearest_ratios, *progress->sects);
-            if (progress->nearest_sects[0] < 0) {
-                progress->nearest_sects[0] = coli_find_nearest_sect(&car->pos, progress->nearest_ratios);
+            progress->needs_sect_search = 0;
+            keep_restart = 0;
+            use_followed = 1;
+            reset = 1;
+        } else {
+            if (use_followed != 0 && car->ground_sect >= 0) {
+                progress->nearest_sects[0] = car->ground_sect;
+                progress->nearest_ratios[0] = car->ground_ratio;
+                if (!(car->flags & BODY_NOT_RANKED) && progress->followed_sects[0] < progress->nearest_sects[0]) {
+                    followed_checkpoint = stcoli_data->segments[progress->followed_sects[0]].checkpoints;
+                    nearest_checkpoint = stcoli_data->segments[progress->nearest_sects[0]].checkpoints;
+                    followed_dist = followed_checkpoint->track_start + (progress->followed_ratios[0] * (followed_checkpoint->track_end - followed_checkpoint->track_start));
+                    nearest_dist = nearest_checkpoint->track_start + (progress->nearest_ratios[0] * (nearest_checkpoint->track_end - nearest_checkpoint->track_start));
+                    skipped_dist = nearest_dist - followed_dist - mathutil_sqrt(mathutil_vec_distance_sq(&progress->followed_pos, &car->pos));
+                    if (stage_get_course_id() == COURSE_SERIAL_GAPS) {
+                        if (skipped_dist > 1500.0f) {
+                            warp = 1;
+                        }
+                    } else if (skipped_dist > 1000.0f) {
+                        warp = 1;
+                    }
+                }
+                progress->followed_sects[0] = progress->nearest_sects[0];
             }
-        } else {
-            progress->nearest_sects[0] = coli_find_nearest_sect(&car->pos, progress->nearest_ratios);
+            progress->followed_pos = car->pos;
+            progress->followed_sects[0] = coli_follow_sect_or_keep(&progress->followed_pos, progress->followed_ratios, progress->followed_sects[0]);
         }
-        if (progress->nearest_sects[0] >= 0) {
-            progress->sects = progress->nearest_sects;
-            progress->sect_ratios = progress->nearest_ratios;
-        } else {
+
+        if (use_followed != 0) {
             progress->sects = progress->followed_sects;
             progress->sect_ratios = progress->followed_ratios;
             progress->nearest_sects[0] = -1;
-        }
-    }
-
-    progress->in_sect[0] = coli_check_in_sect(&car->pos, *progress->sects, 0);
-    if ((sect = *progress->sects) >= 0) {
-        bestDist = 0.0f;
-        segments = car_get_sect_table();
-        best = 0;
-        for (i = 1; i < segments[sect].checkpoint_count; i++) {
-            found_sect = coli_find_sect_on_branch(&car->pos, &branch_ratio, *progress->sects, i, &branch_point);
-            if (found_sect < 0) {
-                progress->sects[i] = *progress->sects;
-                progress->sect_ratios[i] = *progress->sect_ratios;
+        } else {
+            if (stage_get_course_id() == COURSE_DOUBLE_BRANCHES) {
+                progress->nearest_sects[0] = coli_follow_sect(&car->pos, progress->nearest_ratios, *progress->sects);
+                if (progress->nearest_sects[0] < 0) {
+                    progress->nearest_sects[0] = coli_find_nearest_sect(&car->pos, progress->nearest_ratios);
+                }
             } else {
-                progress->sects[i] = found_sect;
-                progress->sect_ratios[i] = branch_ratio;
-                {
-                    f32 dist_sq = car_branch_point_dist_sq(&car->pos, &branch_point);
+                progress->nearest_sects[0] = coli_find_nearest_sect(&car->pos, progress->nearest_ratios);
+            }
+            if (progress->nearest_sects[0] >= 0) {
+                progress->sects = progress->nearest_sects;
+                progress->sect_ratios = progress->nearest_ratios;
+            } else {
+                progress->sects = progress->followed_sects;
+                progress->sect_ratios = progress->followed_ratios;
+                progress->nearest_sects[0] = -1;
+            }
+        }
 
-                    if (best <= 0 || bestDist >= dist_sq) {
-                        best = i;
-                        bestDist = dist_sq;
+        progress->in_sect[0] = coli_check_in_sect(&car->pos, *progress->sects, 0);
+        if ((sect = *progress->sects) >= 0) {
+            bestDist = 0.0f;
+            segments = car_get_sect_table();
+            best = 0;
+            for (i = 1; i < segments[sect].checkpoint_count; i++) {
+                found_sect = coli_find_sect_on_branch(&car->pos, &branch_ratio, *progress->sects, i, &branch_point);
+                if (found_sect < 0) {
+                    progress->sects[i] = *progress->sects;
+                    progress->sect_ratios[i] = *progress->sect_ratios;
+                } else {
+                    progress->sects[i] = found_sect;
+                    progress->sect_ratios[i] = branch_ratio;
+                    {
+                        f32 dist_sq = car_branch_point_dist_sq(&car->pos, &branch_point);
+
+                        if (best <= 0 || bestDist >= dist_sq) {
+                            best = i;
+                            bestDist = dist_sq;
+                        }
+                    }
+                }
+                progress->in_sect[i] = coli_check_in_sect(&car->pos, progress->sects[i], i);
+            }
+            progress->sect_branch_count = segments[sect].checkpoint_count;
+        } else {
+            progress->sect_branch_count = 0;
+        }
+
+        if ((sect = progress->followed_sects[0]) >= 0) {
+            bestDist2 = 0.0f;
+            segments = car_get_sect_table();
+            best = 0;
+            for (i = 1; i < segments[sect].checkpoint_count; i++) {
+                found_sect = coli_find_sect_on_branch(&car->pos, &followed_ratio, progress->followed_sects[0], i, &followed_point);
+                if (found_sect < 0) {
+                    progress->followed_sects[i] = progress->followed_sects[0];
+                    progress->followed_ratios[i] = progress->followed_ratios[0];
+                } else {
+                    progress->followed_sects[i] = found_sect;
+                    progress->followed_ratios[i] = followed_ratio;
+                    {
+                        f32 dist_sq = car_branch_point_dist_sq(&car->pos, &followed_point);
+
+                        if (best <= 0 || bestDist2 >= dist_sq) {
+                            best = i;
+                            bestDist2 = dist_sq;
+                        }
                     }
                 }
             }
-            progress->in_sect[i] = coli_check_in_sect(&car->pos, progress->sects[i], i);
+        } else {
+            best = 0;
         }
-        progress->sect_branch_count = segments[sect].checkpoint_count;
-    } else {
-        progress->sect_branch_count = 0;
-    }
 
-    if ((sect = progress->followed_sects[0]) >= 0) {
-        bestDist2 = 0.0f;
-        segments = car_get_sect_table();
-        best = 0;
-        for (i = 1; i < segments[sect].checkpoint_count; i++) {
-            found_sect = coli_find_sect_on_branch(&car->pos, &followed_ratio, progress->followed_sects[0], i, &followed_point);
-            if (found_sect < 0) {
-                progress->followed_sects[i] = progress->followed_sects[0];
-                progress->followed_ratios[i] = progress->followed_ratios[0];
-            } else {
-                progress->followed_sects[i] = found_sect;
-                progress->followed_ratios[i] = followed_ratio;
-                {
-                    f32 dist_sq = car_branch_point_dist_sq(&car->pos, &followed_point);
+        if ((progress->followed_sects[0] < 0 || car_is_out_of_course(car, progress->followed_sects, count)) &&
+            (progress->nearest_sects[0] < 0 || car_is_out_of_course(car, progress->nearest_sects, count))) {
+            car->flags |= BODY_OUT_OF_COURSE;
+        }
 
-                    if (best <= 0 || bestDist2 >= dist_sq) {
-                        best = i;
-                        bestDist2 = dist_sq;
-                    }
-                }
+        frame = coli_get_state();
+        if (progress->nearest_sects[0] < 0 || progress->nearest_sects[0] == progress->followed_sects[0]) {
+            coli_calc_road_frames(progress->sect_ratios[best], progress->sects[best], car->curve_cache);
+        } else {
+            coli_calc_road_frames(progress->followed_ratios[0], progress->followed_sects[0], car->curve_cache);
+        }
+        branch = coli_find_nearest_branch(&car->pos);
+        progress->branch_record_count = frame->branch_record_count;
+        progress->branch = branch;
+        memcpy(&progress->road, &frame->probes[branch], sizeof(ColiProbe));
+
+        if (!(car->flags & (BODY_AIRBORNE | BODY_SIDE_ATTACK))) {
+            mathutil_mtxA_push();
+            mathutil_mtxA_set_3x3(car->body_mtx);
+            mtx = &mathutilData->mtxA[0][0];
+            {
+                f32 z;
+                f32 y;
+                f32 x;
+
+                z = mtx[10];
+                z *= -1.0f;
+                y = mtx[6];
+                y *= -1.0f;
+                x = mtx[2];
+                x *= -1.0f;
+                car_set_vec(&game_scene_work->scratchVec, x, y, z);
             }
-        }
-    } else {
-        best = 0;
-    }
-
-    if ((progress->followed_sects[0] < 0 || car_is_out_of_course(car, progress->followed_sects, count)) &&
-        (progress->nearest_sects[0] < 0 || car_is_out_of_course(car, progress->nearest_sects, count))) {
-        car->flags |= BODY_OUT_OF_COURSE;
-    }
-
-    frame = coli_get_state();
-    if (progress->nearest_sects[0] < 0 || progress->nearest_sects[0] == progress->followed_sects[0]) {
-        coli_calc_road_frames(progress->sect_ratios[best], progress->sects[best], car->curve_cache);
-    } else {
-        coli_calc_road_frames(progress->followed_ratios[0], progress->followed_sects[0], car->curve_cache);
-    }
-    branch = coli_find_nearest_branch(&car->pos);
-    progress->branch_record_count = frame->branch_record_count;
-    progress->branch = branch;
-    memcpy(&progress->road, &frame->probes[branch], sizeof(ColiProbe));
-
-    if (!(car->flags & (BODY_AIRBORNE | BODY_SIDE_ATTACK))) {
-        mathutil_mtxA_push();
-        mathutil_mtxA_set_3x3(car->body_mtx);
-        mtx = &mathutilData->mtxA[0][0];
-        {
-            f32 z;
-            f32 y;
-            f32 x;
-
-            z = mtx[10];
-            z *= -1.0f;
-            y = mtx[6];
-            y *= -1.0f;
-            x = mtx[2];
-            x *= -1.0f;
-            car_set_vec(&game_scene_work->scratchVec, x, y, z);
-        }
-        dot = mathutil_vec_dot_prod(&progress->road.forward, &game_scene_work->scratchVec);
-        if (0.0f > dot) {
-            progress->reverse_timer++;
+            dot = mathutil_vec_dot_prod(&progress->road.forward, &game_scene_work->scratchVec);
+            if (0.0f > dot) {
+                progress->reverse_timer++;
+            } else {
+                progress->reverse_timer--;
+            }
+            mathutil_mtxA_pop();
         } else {
             progress->reverse_timer--;
         }
-        mathutil_mtxA_pop();
-    } else {
-        progress->reverse_timer--;
-    }
-    progress->reverse_changed = 0;
-    if (progress->reverse_timer >= 30) {
-        if (progress->is_reverse == 0) {
-            progress->is_reverse = 1;
-            progress->reverse_changed = 1;
-        }
-        progress->reverse_timer = 30;
-    } else if (progress->reverse_timer <= 0) {
-        if (progress->is_reverse != 0) {
-            progress->is_reverse = 0;
-            progress->reverse_changed = 1;
-        }
-        progress->reverse_timer = 0;
-    }
-
-    if (!(car->flags & BODY_RETIRED)) {
-        prev_distance = progress->lap_distance;
-        progress->course_length = *stcoli_data->length;
-        if (progress->followed_sects[0] < 0) {
-            progress->lap_distance = 0.0f;
-            prev_distance = 0.0f;
-        } else {
-            if (progress->followed_sects[branch] < 0) {
-                branch = 0;
+        progress->reverse_changed = 0;
+        if (progress->reverse_timer >= 30) {
+            if (progress->is_reverse == 0) {
+                progress->is_reverse = 1;
+                progress->reverse_changed = 1;
             }
-            followed_checkpoint = &car_get_sect_table()[progress->followed_sects[branch]].checkpoints[branch];
-            progress->lap_distance = followed_checkpoint->track_start + (progress->followed_ratios[branch] * (followed_checkpoint->track_end - followed_checkpoint->track_start));
+            progress->reverse_timer = 30;
+        } else if (progress->reverse_timer <= 0) {
+            if (progress->is_reverse != 0) {
+                progress->is_reverse = 0;
+                progress->reverse_changed = 1;
+            }
+            progress->reverse_timer = 0;
         }
-        distance = progress->lap_distance;
-        changed = car_has_new_line_crossing(progress);
-        if (stcoli_data->is_open != 0) {
-            followed_checkpoint = car_get_sect_table()[0].checkpoints;
-            if (changed != 0 || (PPC_FABS(distance) < 50.0 && PPC_FABS(prev_distance) < 50.0)) {
-                line_dist = car->pos.z;
-                prev_line_dist = progress->prev_pos.z;
-                below = line_dist < 0.0f;
-                belowPrev = prev_line_dist < 0.0f;
-                if (below && !belowPrev) {
-                    if (-1.0f < car->pos.y - followed_checkpoint->start.y || -1.0f < progress->prev_pos.y - followed_checkpoint->start.y ||
-                        stage_get_course_id() == COURSE_CYLINDER_WAVE || stage_get_course_id() == COURSE_STORY_5) {
-                        line_direction = 1;
-                    }
-                } else if (!below && belowPrev) {
-                    line_direction = -1;
+
+        if (!(car->flags & BODY_RETIRED)) {
+            prev_distance = progress->lap_distance;
+            progress->course_length = *stcoli_data->length;
+            if (progress->followed_sects[0] < 0) {
+                progress->lap_distance = 0.0f;
+                prev_distance = 0.0f;
+            } else {
+                if (progress->followed_sects[branch] < 0) {
+                    branch = 0;
                 }
+                followed_checkpoint = &car_get_sect_table()[progress->followed_sects[branch]].checkpoints[branch];
+                progress->lap_distance = followed_checkpoint->track_start + (progress->followed_ratios[branch] * (followed_checkpoint->track_end - followed_checkpoint->track_start));
             }
-            if (line_direction == 0) {
-                segment = car_get_sect_table();
-                nearest_checkpoint = segment[count - 1].checkpoints;
-                if (changed != 0 || (PPC_FABS(progress->course_length - distance) < 50.0 && PPC_FABS(progress->course_length - prev_distance) < 50.0)) {
-                    register f32 normal_z, normal_y, normal_x;
-                    register f32 pos_z, pos_y, pos_x;
-                    register f32 prev_z, prev_y, prev_x;
-                    register f32 pos_dot, prev_dot;
-
-                    pos_x = car->pos.x;
-                    pos_y = car->pos.y;
-                    pos_z = car->pos.z;
-                    prev_x = progress->prev_pos.x;
-                    prev_y = progress->prev_pos.y;
-                    prev_z = progress->prev_pos.z;
-                    normal_x = nearest_checkpoint->end_normal.x;
-                    normal_y = nearest_checkpoint->end_normal.y;
-                    normal_z = nearest_checkpoint->end_normal.z;
-                    MATHUTIL_DOT_3(pos_dot, pos_x, pos_y, pos_z, normal_x, normal_y, normal_z);
-                    MATHUTIL_DOT_3(prev_dot, prev_x, prev_y, prev_z, normal_x, normal_y, normal_z);
-                    line_dist = nearest_checkpoint->end_distance + pos_dot;
-                    prev_line_dist = nearest_checkpoint->end_distance + prev_dot;
+            distance = progress->lap_distance;
+            changed = car_has_new_line_crossing(progress);
+            if (stcoli_data->is_open != 0) {
+                followed_checkpoint = car_get_sect_table()[0].checkpoints;
+                if (changed != 0 || (PPC_FABS(distance) < 50.0 && PPC_FABS(prev_distance) < 50.0)) {
+                    line_dist = car->pos.z;
+                    prev_line_dist = progress->prev_pos.z;
                     below = line_dist < 0.0f;
                     belowPrev = prev_line_dist < 0.0f;
                     if (below && !belowPrev) {
-                        if (-1.0f < car->pos.y - nearest_checkpoint->end.y || -1.0f < progress->prev_pos.y - nearest_checkpoint->end.y ||
+                        if (-1.0f < car->pos.y - followed_checkpoint->start.y || -1.0f < progress->prev_pos.y - followed_checkpoint->start.y ||
                             stage_get_course_id() == COURSE_CYLINDER_WAVE || stage_get_course_id() == COURSE_STORY_5) {
                             line_direction = 1;
                         }
@@ -5449,125 +5412,157 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
                         line_direction = -1;
                     }
                 }
-            }
-        } else {
-            followed_checkpoint = car_get_sect_table()[0].checkpoints;
-            if (changed != 0 || ((distance < 50.0f || progress->course_length - distance < 50.0f) &&
-                                 (prev_distance < 50.0f || progress->course_length - prev_distance < 50.0f))) {
-                line_dist = car->pos.z;
-                prev_line_dist = progress->prev_pos.z;
-                below = line_dist < 0.0f;
-                belowPrev = prev_line_dist < 0.0f;
-                if (below && !belowPrev) {
-                    if (-1.0f < car->pos.y - followed_checkpoint->start.y || -1.0f < progress->prev_pos.y - followed_checkpoint->start.y ||
-                        stage_get_course_id() == COURSE_CYLINDER_WAVE) {
-                        line_direction = 1;
+                if (line_direction == 0) {
+                    segment = car_get_sect_table();
+                    nearest_checkpoint = segment[count - 1].checkpoints;
+                    if (changed != 0 || (PPC_FABS(progress->course_length - distance) < 50.0 && PPC_FABS(progress->course_length - prev_distance) < 50.0)) {
+                        register f32 normal_z, normal_y, normal_x;
+                        register f32 pos_z, pos_y, pos_x;
+                        register f32 prev_z, prev_y, prev_x;
+                        register f32 pos_dot, prev_dot;
+
+                        pos_x = car->pos.x;
+                        pos_y = car->pos.y;
+                        pos_z = car->pos.z;
+                        prev_x = progress->prev_pos.x;
+                        prev_y = progress->prev_pos.y;
+                        prev_z = progress->prev_pos.z;
+                        normal_x = nearest_checkpoint->end_normal.x;
+                        normal_y = nearest_checkpoint->end_normal.y;
+                        normal_z = nearest_checkpoint->end_normal.z;
+                        MATHUTIL_DOT_3(pos_dot, pos_x, pos_y, pos_z, normal_x, normal_y, normal_z);
+                        MATHUTIL_DOT_3(prev_dot, prev_x, prev_y, prev_z, normal_x, normal_y, normal_z);
+                        line_dist = nearest_checkpoint->end_distance + pos_dot;
+                        prev_line_dist = nearest_checkpoint->end_distance + prev_dot;
+                        below = line_dist < 0.0f;
+                        belowPrev = prev_line_dist < 0.0f;
+                        if (below && !belowPrev) {
+                            if (-1.0f < car->pos.y - nearest_checkpoint->end.y || -1.0f < progress->prev_pos.y - nearest_checkpoint->end.y ||
+                                stage_get_course_id() == COURSE_CYLINDER_WAVE || stage_get_course_id() == COURSE_STORY_5) {
+                                line_direction = 1;
+                            }
+                        } else if (!below && belowPrev) {
+                            line_direction = -1;
+                        }
                     }
-                } else if (!below && belowPrev) {
-                    line_direction = -1;
+                }
+            } else {
+                followed_checkpoint = car_get_sect_table()[0].checkpoints;
+                if (changed != 0 || ((distance < 50.0f || progress->course_length - distance < 50.0f) && (prev_distance < 50.0f || progress->course_length - prev_distance < 50.0f))) {
+                    line_dist = car->pos.z;
+                    prev_line_dist = progress->prev_pos.z;
+                    below = line_dist < 0.0f;
+                    belowPrev = prev_line_dist < 0.0f;
+                    if (below && !belowPrev) {
+                        if (-1.0f < car->pos.y - followed_checkpoint->start.y || -1.0f < progress->prev_pos.y - followed_checkpoint->start.y ||
+                            stage_get_course_id() == COURSE_CYLINDER_WAVE) {
+                            line_direction = 1;
+                        }
+                    } else if (!below && belowPrev) {
+                        line_direction = -1;
+                    }
                 }
             }
-        }
 
-        if (line_direction != 0 && !(car->flags & BODY_FINISHED) && (car->flags2 & BODY2_UPDATED) && progress->restart_sect >= 0) {
-            frame_part = 0.0f;
-            if (line_direction > 0) {
-                progress->line_cross_count++;
-            } else {
-                progress->line_cross_count--;
-            }
-            if (progress->line_cross_count > 10000) {
-                progress->line_cross_count = 10000;
-            }
-            if (progress->line_cross_count < -1) {
-                progress->line_cross_count = -1;
-            }
-            if (progress->lap - progress->line_cross_count > 1) {
-                progress->line_cross_count = progress->lap - 1;
-            }
-            if (progress->lap < progress->line_cross_count) {
-                progress->lap = progress->line_cross_count;
-                if (progress->line_cross_count != 0) {
-                    dist_after = PPC_FABS(line_dist);
-                    dist_before = PPC_FABS(prev_line_dist);
-                    frame_part = dist_before / (dist_after + dist_before);
-                    if (!float_is_finite(frame_part)) {
-                        frame_part = 0.0f;
-                    } else if (frame_part < 0.0f) {
-                        frame_part = 0.0f;
-                    } else if (frame_part > 1.0f) {
-                        frame_part = 1.0f;
+            if (line_direction != 0 && !(car->flags & BODY_FINISHED) && (car->flags2 & BODY2_UPDATED) && progress->restart_sect >= 0) {
+                frame_part = 0.0f;
+                if (line_direction > 0) {
+                    progress->line_cross_count++;
+                } else {
+                    progress->line_cross_count--;
+                }
+                if (progress->line_cross_count > 10000) {
+                    progress->line_cross_count = 10000;
+                }
+                if (progress->line_cross_count < -1) {
+                    progress->line_cross_count = -1;
+                }
+                if (progress->lap - progress->line_cross_count > 1) {
+                    progress->line_cross_count = progress->lap - 1;
+                }
+                if (progress->lap < progress->line_cross_count) {
+                    progress->lap = progress->line_cross_count;
+                    if (progress->line_cross_count != 0) {
+                        dist_after = PPC_FABS(line_dist);
+                        dist_before = PPC_FABS(prev_line_dist);
+                        frame_part = dist_before / (dist_after + dist_before);
+                        if (!float_is_finite(frame_part)) {
+                            frame_part = 0.0f;
+                        } else if (frame_part < 0.0f) {
+                            frame_part = 0.0f;
+                        } else if (frame_part > 1.0f) {
+                            frame_part = 1.0f;
+                        }
+                        if (progress->lap_times[0].frames < 360000) {
+                            progress->lap_times[0].frames--;
+                            progress->lap_times[0].frac += frame_part;
+                        } else {
+                            progress->lap_times[0].frames = 360000;
+                            progress->lap_times[0].frac = 0.0f;
+                        }
+                        if (progress->lap_times[0].frac >= 1.0f) {
+                            progress->lap_times[0].frac -= 1.0f;
+                            progress->lap_times[0].frames++;
+                        }
+                        car_calc_time_fields(&progress->lap_times[0]);
                     }
-                    if (progress->lap_times[0].frames < 360000) {
-                        progress->lap_times[0].frames--;
-                        progress->lap_times[0].frac += frame_part;
-                    } else {
-                        progress->lap_times[0].frames = 360000;
-                        progress->lap_times[0].frac = 0.0f;
+                    car_copy_time(&progress->lap_times[8], &progress->lap_times[7], 0, 0);
+                    car_copy_time(&progress->lap_times[7], &progress->lap_times[6], 0, 0);
+                    car_copy_time(&progress->lap_times[6], &progress->lap_times[5], 0, 0);
+                    car_copy_time(&progress->lap_times[5], &progress->lap_times[4], 0, 0);
+                    car_copy_time(&progress->lap_times[4], &progress->lap_times[3], 0, 0);
+                    car_copy_time(&progress->lap_times[3], &progress->lap_times[2], 0, 0);
+                    car_copy_time(&progress->lap_times[2], &progress->lap_times[1], 0, 0);
+                    car_copy_time(&progress->lap_times[1], &progress->lap_times[0], 0, 0);
+                    if ((progress->best_lap_time.frames == 0 && 0.0f == progress->best_lap_time.frac) ||
+                        progress->lap_times[0].frames < progress->best_lap_time.frames ||
+                        (progress->lap_times[0].frames == progress->best_lap_time.frames && progress->lap_times[0].frac < progress->best_lap_time.frac)) {
+                        car_copy_time(&progress->best_lap_time, &progress->lap_times[0], 0, 0);
+                        progress->best_lap_index = progress->lap > 0 ? progress->lap - 1 : 0;
                     }
+                    car_sum_times(&progress->total_time, &progress->total_time, &progress->lap_times[0]);
+                    car_clear_time((void *)&progress->lap_times[0], 0);
+                    progress->lap_times[0].frac = 1.0f - frame_part;
                     if (progress->lap_times[0].frac >= 1.0f) {
                         progress->lap_times[0].frac -= 1.0f;
                         progress->lap_times[0].frames++;
                     }
-                    car_calc_time_fields(&progress->lap_times[0]);
+                    progress->gate_mask = -1;
+                    car->flags |= BODY_LAP_DONE;
                 }
-                car_copy_time(&progress->lap_times[8], &progress->lap_times[7], 0, 0);
-                car_copy_time(&progress->lap_times[7], &progress->lap_times[6], 0, 0);
-                car_copy_time(&progress->lap_times[6], &progress->lap_times[5], 0, 0);
-                car_copy_time(&progress->lap_times[5], &progress->lap_times[4], 0, 0);
-                car_copy_time(&progress->lap_times[4], &progress->lap_times[3], 0, 0);
-                car_copy_time(&progress->lap_times[3], &progress->lap_times[2], 0, 0);
-                car_copy_time(&progress->lap_times[2], &progress->lap_times[1], 0, 0);
-                car_copy_time(&progress->lap_times[1], &progress->lap_times[0], 0, 0);
-                if ((progress->best_lap_time.frames == 0 && 0.0f == progress->best_lap_time.frac) ||
-                    progress->lap_times[0].frames < progress->best_lap_time.frames ||
-                    (progress->lap_times[0].frames == progress->best_lap_time.frames && progress->lap_times[0].frac < progress->best_lap_time.frac)) {
-                    car_copy_time(&progress->best_lap_time, &progress->lap_times[0], 0, 0);
-                    progress->best_lap_index = progress->lap > 0 ? progress->lap - 1 : 0;
-                }
-                car_sum_times(&progress->total_time, &progress->total_time, &progress->lap_times[0]);
-                car_clear_time((void *)&progress->lap_times[0], 0);
-                progress->lap_times[0].frac = 1.0f - frame_part;
-                if (progress->lap_times[0].frac >= 1.0f) {
-                    progress->lap_times[0].frac -= 1.0f;
-                    progress->lap_times[0].frames++;
-                }
-                progress->gate_mask = -1;
-                car->flags |= BODY_LAP_DONE;
+            }
+            if (progress->lap == progress->line_cross_count) {
+                coli_pass_time_extension_gate(&car->pos, &car->prev_pos, &progress->gate_mask);
+            }
+            car_calc_time_fields(&progress->lap_times[0]);
+            car_sum_times(&progress->race_time, &progress->total_time, &progress->lap_times[0]);
+            if (stcoli_data->is_open != 0) {
+                progress->race_distance = progress->lap_distance;
+            } else {
+                progress->race_distance = progress->lap_distance + (progress->course_length * progress->line_cross_count);
             }
         }
-        if (progress->lap == progress->line_cross_count) {
-            coli_pass_time_extension_gate(&car->pos, &car->prev_pos, &progress->gate_mask);
-        }
-        car_calc_time_fields(&progress->lap_times[0]);
-        car_sum_times(&progress->race_time, &progress->total_time, &progress->lap_times[0]);
-        if (stcoli_data->is_open != 0) {
-            progress->race_distance = progress->lap_distance;
-        } else {
-            progress->race_distance = progress->lap_distance + (progress->course_length * progress->line_cross_count);
-        }
-    }
 
-    if (warp != 0 && line_direction >= 0) {
-        car_phys_crash(car);
-    }
-    if (car->flags2 & BODY2_UPDATED) {
-        progress->prev_pos = car->pos;
-    }
-    if (!(car->flags & BODY_OUT_OF_COURSE) && warp == 0 && keep_restart == 0 && (restart = car->progress) != NULL) {
-        for (i = 0; i < 4; i++) {
-            restart->restart_sects[i] = restart->sects[i];
-            restart->restart_ratios[i] = restart->sect_ratios[i];
+        if (warp != 0 && line_direction >= 0) {
+            car_phys_crash(car);
         }
-        restart->restart_sect = car->ground_sect;
-        restart->restart_ratio = car->ground_ratio;
-        restart->restart_pos = car->pos;
-        restart->restart_lap = restart->lap;
-        restart->restart_line_cross_count = restart->line_cross_count;
-    }
-    if (reset != 0) {
-        progress->restart_sect = -1;
-    }
+        if (car->flags2 & BODY2_UPDATED) {
+            progress->prev_pos = car->pos;
+        }
+        if (!(car->flags & BODY_OUT_OF_COURSE) && warp == 0 && keep_restart == 0 && (restart = car->progress) != NULL) {
+            for (i = 0; i < 4; i++) {
+                restart->restart_sects[i] = restart->sects[i];
+                restart->restart_ratios[i] = restart->sect_ratios[i];
+            }
+            restart->restart_sect = car->ground_sect;
+            restart->restart_ratio = car->ground_ratio;
+            restart->restart_pos = car->pos;
+            restart->restart_lap = restart->lap;
+            restart->restart_line_cross_count = restart->line_cross_count;
+        }
+        if (reset != 0) {
+            progress->restart_sect = -1;
+        }
     }
 }
 

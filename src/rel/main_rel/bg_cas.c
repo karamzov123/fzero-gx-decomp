@@ -289,8 +289,8 @@ done:
                     mathutil_mtxA_project_to_ndc(&center, &transformed, get_perspective_tan());
                     mathutil_mtxA_push();
                     mathutil_mtxA_from_translate_xyz(50.0 * -transformed.x,
-                                10.0 * -transformed.y,
-                                0.0f);
+                        10.0 * -transformed.y,
+                        0.0f);
                     mathutil_mtxA_to_mtx(matrix);
                     mathutil_mtxA_pop();
                     mathutil_mtxA_mult_left(matrix);

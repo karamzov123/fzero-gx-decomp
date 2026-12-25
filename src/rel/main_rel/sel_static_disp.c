@@ -1810,154 +1810,154 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     model_0 = models[SCENE_MODELS_SEL]->entries[0].model;
     model_center = model_0->center;
     if (reduced != 0) {
-    count = 6.0f;
+        count = 6.0f;
     } else {
-    count = 20.0f;
+        count = 20.0f;
     }
     period = 53.333332f;
     period_frames = period;
     spacing = 4.0f;
     for (i = 0; i < count; i++) {
-    frame = game_frame_count;
-    base_z = (i - 5) * spacing;
-    model_pos.z = base_z - (spacing * ((frame % period_frames) / period));
-    mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate(&model_pos);
-    mathutil_mtxA_scale(&model_scale);
-    mathutil_mtxA_translate_neg(&model_center);
-    gxutil_load_pos_nrm_mtxA();
-    objput_set_alpha(0.25f);
-    objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[0].model);
+        frame = game_frame_count;
+        base_z = (i - 5) * spacing;
+        model_pos.z = base_z - (spacing * ((frame % period_frames) / period));
+        mathutil_mtxA_from_mtxB();
+        mathutil_mtxA_translate(&model_pos);
+        mathutil_mtxA_scale(&model_scale);
+        mathutil_mtxA_translate_neg(&model_center);
+        gxutil_load_pos_nrm_mtxA();
+        objput_set_alpha(0.25f);
+        objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[0].model);
     }
     {
-    model_pos.x = 4.2f;
-    model_pos.y = 1.8f;
-    model_scale.z = model_scale.y = model_scale.x = 0.2f;
-    model_3 = models[SCENE_MODELS_SEL]->entries[3].model;
-    model_center = model_3->center;
-    count = reduced ? 8.0f : 25.0f;
-    period2 = 64.0f;
-    period2_frames = period2;
-    step2 = 3.2f;
-    for (i = 0; i < count; i++) {
-    frame2 = game_frame_count;
-    base_z2 = (i - 5) * step2;
-    phase = (frame2 % period2_frames) / period2;
-    model_pos.z = base_z2 - (step2 * phase);
-    mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate(&model_pos);
-    mathutil_mtxA_scale(&model_scale);
-    mathutil_mtxA_translate_neg(&model_center);
-    gxutil_load_pos_nrm_mtxA();
-    objput_set_alpha(0.25f);
-    objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[3].model);
-    model_pos.x = -model_pos.x;
-    mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate(&model_pos);
-    mathutil_mtxA_scale(&model_scale);
-    mathutil_mtxA_translate_neg(&model_center);
-    gxutil_load_pos_nrm_mtxA();
-    objput_set_alpha(0.25f);
-    objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[3].model);
-    model_pos.y = -model_pos.y;
-    mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate(&model_pos);
-    mathutil_mtxA_scale(&model_scale);
-    mathutil_mtxA_translate_neg(&model_center);
-    gxutil_load_pos_nrm_mtxA();
-    objput_set_alpha(0.25f);
-    objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[3].model);
-    model_pos.x = -model_pos.x;
-    mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate(&model_pos);
-    mathutil_mtxA_scale(&model_scale);
-    mathutil_mtxA_translate_neg(&model_center);
-    gxutil_load_pos_nrm_mtxA();
-    objput_set_alpha(0.25f);
-    objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[3].model);
-    }
-    model_pos.x = 0.0f;
-    model_pos.y = -0.14f;
-    model_scale.x = 0.56f;
-    model_scale.y = 0.4f;
-    model_scale.z = 0.5f;
-    model_4 = models[SCENE_MODELS_SEL]->entries[4].model;
-    model_center = model_4->center;
-    limit3 = reduced ? 0.0f : 20.0f;
-    period3 = 160.0f;
-    period3_frames = period3;
-    v14b = 4.0f;
-    for (i = 0; i < limit3; i++) {
-    model_pos.z = (i - 5) * pow(v14b, 1.5) - ((game_frame_count % period3_frames) / period3) * pow(v14b, 1.5);
-    mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate(&model_pos);
-    mathutil_mtxA_scale(&model_scale);
-    mathutil_mtxA_translate_neg(&model_center);
-    gxutil_load_pos_nrm_mtxA();
-    objput_set_alpha(0.25f);
-    objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[4].model);
-    }
+        model_pos.x = 4.2f;
+        model_pos.y = 1.8f;
+        model_scale.z = model_scale.y = model_scale.x = 0.2f;
+        model_3 = models[SCENE_MODELS_SEL]->entries[3].model;
+        model_center = model_3->center;
+        count = reduced ? 8.0f : 25.0f;
+        period2 = 64.0f;
+        period2_frames = period2;
+        step2 = 3.2f;
+        for (i = 0; i < count; i++) {
+            frame2 = game_frame_count;
+            base_z2 = (i - 5) * step2;
+            phase = (frame2 % period2_frames) / period2;
+            model_pos.z = base_z2 - (step2 * phase);
+            mathutil_mtxA_from_mtxB();
+            mathutil_mtxA_translate(&model_pos);
+            mathutil_mtxA_scale(&model_scale);
+            mathutil_mtxA_translate_neg(&model_center);
+            gxutil_load_pos_nrm_mtxA();
+            objput_set_alpha(0.25f);
+            objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[3].model);
+            model_pos.x = -model_pos.x;
+            mathutil_mtxA_from_mtxB();
+            mathutil_mtxA_translate(&model_pos);
+            mathutil_mtxA_scale(&model_scale);
+            mathutil_mtxA_translate_neg(&model_center);
+            gxutil_load_pos_nrm_mtxA();
+            objput_set_alpha(0.25f);
+            objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[3].model);
+            model_pos.y = -model_pos.y;
+            mathutil_mtxA_from_mtxB();
+            mathutil_mtxA_translate(&model_pos);
+            mathutil_mtxA_scale(&model_scale);
+            mathutil_mtxA_translate_neg(&model_center);
+            gxutil_load_pos_nrm_mtxA();
+            objput_set_alpha(0.25f);
+            objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[3].model);
+            model_pos.x = -model_pos.x;
+            mathutil_mtxA_from_mtxB();
+            mathutil_mtxA_translate(&model_pos);
+            mathutil_mtxA_scale(&model_scale);
+            mathutil_mtxA_translate_neg(&model_center);
+            gxutil_load_pos_nrm_mtxA();
+            objput_set_alpha(0.25f);
+            objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[3].model);
+        }
+        model_pos.x = 0.0f;
+        model_pos.y = -0.14f;
+        model_scale.x = 0.56f;
+        model_scale.y = 0.4f;
+        model_scale.z = 0.5f;
+        model_4 = models[SCENE_MODELS_SEL]->entries[4].model;
+        model_center = model_4->center;
+        limit3 = reduced ? 0.0f : 20.0f;
+        period3 = 160.0f;
+        period3_frames = period3;
+        v14b = 4.0f;
+        for (i = 0; i < limit3; i++) {
+            model_pos.z = (i - 5) * pow(v14b, 1.5) - ((game_frame_count % period3_frames) / period3) * pow(v14b, 1.5);
+            mathutil_mtxA_from_mtxB();
+            mathutil_mtxA_translate(&model_pos);
+            mathutil_mtxA_scale(&model_scale);
+            mathutil_mtxA_translate_neg(&model_center);
+            gxutil_load_pos_nrm_mtxA();
+            objput_set_alpha(0.25f);
+            objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[4].model);
+        }
     }
     objput_set_z_mode(1, GX_LEQUAL, 1);
     set_perspective(old_fovy, old_aspect, old_near, old_far);
     if (draw_corners != 0) {
-    packet = sprite_default_packet;
-    packet.x = 320.0f;
-    image_a = BMP_SEL_DECO;
-    flags = SPRITE_FLIP_Y | SPRITE_TOP_RIGHT;
-    packet.image = image_a;
-    packet.y = 44.0f;
-    packet.z = 400.0f;
-    packet.flags = flags;
-    packet.color = sels_polygon_bg_corner_color_0;
-    packet.alpha = 0.5f;
-    sprite_draw_now((&packet));
-    packet = sprite_default_packet;
-    image_b = BMP_SEL_DECO;
-    packet.image = image_b;
-    packet.x = 320.0f;
-    packet.y = 44.0f;
-    packet.z = 400.0f;
-    packet.flags = SPRITE_FLIP_X | SPRITE_FLIP_Y;
-    packet.color = sels_polygon_bg_corner_color_1;
-    packet.alpha = 0.5f;
-    sprite_draw_now((&packet));
-    packet = sprite_default_packet;
-    image_c = BMP_SEL_DECO;
-    packet.image = image_c;
-    packet.x = 320.0f;
-    packet.y = 388.0f;
-    packet.z = 400.0f;
-    packet.flags = SPRITE_TOP_RIGHT;
-    packet.color = sels_polygon_bg_corner_color_2;
-    packet.alpha = 0.5f;
-    sprite_draw_now((&packet));
-    packet = sprite_default_packet;
-    image_d = BMP_SEL_DECO;
-    packet.image = image_d;
-    packet.x = 320.0f;
-    packet.y = 388.0f;
-    packet.z = 400.0f;
-    packet.flags = SPRITE_FLIP_X;
-    packet.color = sels_polygon_bg_corner_color_3;
-    packet.alpha = 0.5f;
-    sprite_draw_now((&packet));
+        packet = sprite_default_packet;
+        packet.x = 320.0f;
+        image_a = BMP_SEL_DECO;
+        flags = SPRITE_FLIP_Y | SPRITE_TOP_RIGHT;
+        packet.image = image_a;
+        packet.y = 44.0f;
+        packet.z = 400.0f;
+        packet.flags = flags;
+        packet.color = sels_polygon_bg_corner_color_0;
+        packet.alpha = 0.5f;
+        sprite_draw_now((&packet));
+        packet = sprite_default_packet;
+        image_b = BMP_SEL_DECO;
+        packet.image = image_b;
+        packet.x = 320.0f;
+        packet.y = 44.0f;
+        packet.z = 400.0f;
+        packet.flags = SPRITE_FLIP_X | SPRITE_FLIP_Y;
+        packet.color = sels_polygon_bg_corner_color_1;
+        packet.alpha = 0.5f;
+        sprite_draw_now((&packet));
+        packet = sprite_default_packet;
+        image_c = BMP_SEL_DECO;
+        packet.image = image_c;
+        packet.x = 320.0f;
+        packet.y = 388.0f;
+        packet.z = 400.0f;
+        packet.flags = SPRITE_TOP_RIGHT;
+        packet.color = sels_polygon_bg_corner_color_2;
+        packet.alpha = 0.5f;
+        sprite_draw_now((&packet));
+        packet = sprite_default_packet;
+        image_d = BMP_SEL_DECO;
+        packet.image = image_d;
+        packet.x = 320.0f;
+        packet.y = 388.0f;
+        packet.z = 400.0f;
+        packet.flags = SPRITE_FLIP_X;
+        packet.color = sels_polygon_bg_corner_color_3;
+        packet.alpha = 0.5f;
+        sprite_draw_now((&packet));
     }
     is_wide = screen_is_wide();
     if (is_wide != 0) {
-    sprite_clear_wide_anchor();
-    /* full-screen image stretched to 640x480 */
-    packet = sprite_default_packet;
-    packet.image = BMP_WHITE_MASK8X8;
-    packet.scale_x *= 640.0f / bitmap_get_image_width(BMP_WHITE_MASK8X8);
-    packet.scale_y *= 480.0f / bitmap_get_image_height(BMP_WHITE_MASK8X8);
-    packet.alpha = 0.4f;
-    packet.color.r = 34;
-    packet.color.g = 34;
-    packet.color.b = 98;
-    packet.z = 9999.0f;
-    sprite_draw_now(&packet);
-    sprite_set_wide_anchor(320);
+        sprite_clear_wide_anchor();
+        /* full-screen image stretched to 640x480 */
+        packet = sprite_default_packet;
+        packet.image = BMP_WHITE_MASK8X8;
+        packet.scale_x *= 640.0f / bitmap_get_image_width(BMP_WHITE_MASK8X8);
+        packet.scale_y *= 480.0f / bitmap_get_image_height(BMP_WHITE_MASK8X8);
+        packet.alpha = 0.4f;
+        packet.color.r = 34;
+        packet.color.g = 34;
+        packet.color.b = 98;
+        packet.z = 9999.0f;
+        sprite_draw_now(&packet);
+        sprite_set_wide_anchor(320);
     }
 }
 
@@ -2189,7 +2189,7 @@ void sels_disp_car_name(s16 x, s16 y, u32 anchor, s16 index, s16 language, s16 s
     }
 
 void sels_disp_car_name_by_parts(s16 x, s16 y, int anchor, s16 index, f32 scale_x, f32 scale_y,
-                 s16 unused, s16 body, s16 cockpit, s16 booster, f32 z) {
+    s16 unused, s16 body, s16 cockpit, s16 booster, f32 z) {
     char buf[32];
     FontDrawPacket packet;
     u32 table[41] = {0x00004A00U, 0x00005400U, 0x00003800U, 0x00003E00U, 0x00003700U, 0x00005500U, 0x00003000U, 0x00003500U, 0x00003A00U, 0x00004000U, 0x00004400U, 0x00005000U, 0x00003300U, 0x00002E00U, 0x00003100U, 0x00004F00U, 0x00003900U, 0x00003D00U, 0x00004C00U, 0x00003F00U, 0x00004800U, 0x00005200U, 0x00004500U, 0x00005300U, 0x00003C00U, 0x00005600U, 0x00004300U, 0x00004200U, 0x00003200U, 0x00002F00U, 0x00003400U, 0x00003600U, 0x00004D00U, 0x00004600U, 0x00004100U, 0x00005100U, 0x00004E00U, 0x00004700U, 0x00003B00U, 0x00004B00U, 0x00004900U};
@@ -2205,7 +2205,7 @@ void sels_disp_car_name_by_parts(s16 x, s16 y, int anchor, s16 index, f32 scale_
         font_enable_uppercase();
         {
             font_printf_fit_width(168.0f * scale_x, "%s\n",
-                       parts_get_car_name(body, cockpit, booster, buf, 0));
+                parts_get_car_name(body, cockpit, booster, buf, 0));
         }
     } else {
         packet = sprite_default_packet;
@@ -2226,7 +2226,7 @@ void sels_disp_car_name_by_parts(s16 x, s16 y, int anchor, s16 index, f32 scale_
 }
 
 void sels_disp_car_name_text(f32 scale, f32 scale_y, f32 z, s16 x, s16 y, u32 format, s16 index,
-                 u32 unused, s16 body, s16 cockpit, s16 booster) {
+    u32 unused, s16 body, s16 cockpit, s16 booster) {
     char parts_name[0x20];
     char car_name[0x40];
 
@@ -2246,8 +2246,8 @@ void sels_disp_car_name_text(f32 scale, f32 scale_y, f32 z, s16 x, s16 y, u32 fo
 }
 
 void sels_disp_car_name_z(s16 x, s16 y, u32 anchor, s16 index, f32 scale_x, f32 scale_y,
-                 s16 language, s16 slot, int unavailable, f32 z) {
-    MachineRecord* entry;
+    s16 language, s16 slot, int unavailable, f32 z) {
+    MachineRecord *entry;
     MachineRecord *base;
     char name[32];
     FontDrawPacket packet;
@@ -2286,7 +2286,7 @@ void sels_disp_car_name_z(s16 x, s16 y, u32 anchor, s16 index, f32 scale_x, f32 
             font_enable_uppercase();
             {
                 font_printf_fit_width(168.0f * scale_x, "%s\n",
-                           parts_get_car_name(entry->parts[0].id, entry->parts[1].id, entry->parts[2].id, name, language));
+                    parts_get_car_name(entry->parts[0].id, entry->parts[1].id, entry->parts[2].id, name, language));
             }
         }
     } else {
@@ -2420,7 +2420,7 @@ void sels_disp_car_weight(s16 player, s32 unavailable, s32 with_class) {
 }
 
 void sels_disp_weight_class(f32 z, f32 size, f32 alpha, s32 weight, s32 x, s32 y,
-                 s32 align, FontVertexCallback callback) {
+    s32 align, FontVertexCallback callback) {
     f32 value;
     char buffer[64];
 
@@ -2452,7 +2452,7 @@ void sels_disp_weight_class(f32 z, f32 size, f32 alpha, s32 weight, s32 x, s32 y
 #if VERSION == VERSION_PAL
 /* sels_disp_weight_class with the text kept to a width (PAL only) */
 void sels_disp_weight_class_fit(f32 z, f32 size, f32 width, f32 alpha, s32 weight, s32 x, s32 y,
-                 s32 align, FontVertexCallback callback) {
+    s32 align, FontVertexCallback callback) {
     f32 value;
     char buffer[64];
 
@@ -3277,7 +3277,7 @@ int sels_is_player_decided(s16 player) {
         race_select.decision_ok[index] != 0) {
         sels_player_decided[index] = 1;
     } else if (race_select.decision_step[index] == DECISION_MACHINE_BACK ||
-               race_select.decision_step[index] == DECISION_SETTINGS) {
+        race_select.decision_step[index] == DECISION_SETTINGS) {
         if (race_select.decision_ok[index] == 0) {
             sels_player_decided[index] = 0;
         }
@@ -3702,7 +3702,7 @@ void sels_disp_button_guide(u32 buttons) {
         width = 0;
         nextBit = PPC_CNTLZW(buttons);
         for (; remaining != 0;
-             nextBit = PPC_CNTLZW(remaining)) {
+            nextBit = PPC_CNTLZW(remaining)) {
             bit = nextBit;
             switch (bit) {
                 DRAW_CASE(HELP_BIT(4), "\203\237", 3)

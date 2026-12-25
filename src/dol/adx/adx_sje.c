@@ -140,19 +140,19 @@ void ADXSJE_ExecServer(void) {
 }
 
 static inline void adxsje_prdflt_set_coef(struct AdxSjePredictorFilter *filter, s16 coefficient0,
-                                          s16 coefficient1) {
+    s16 coefficient1) {
     filter->coefficient0 = coefficient0;
     filter->coefficient1 = coefficient1;
 }
 
 static inline void adxsje_iirflt_set_coef(struct AdxSjeIirFilter *filter, s16 coefficient0,
-                                          s16 coefficient1) {
+    s16 coefficient1) {
     filter->coefficient0 = coefficient0;
     filter->coefficient1 = coefficient1;
 }
 
 static inline void adxsje_initialize_filter_coefficients(AdxSjeHandle *encoder,
-                                                         struct AdxSjePredictorFilter *filter) {
+    struct AdxSjePredictorFilter *filter) {
     s16 coefficient0;
     s16 coefficient1;
     ADX_GetCoefficient((s16)encoder->cutoff_frequency, encoder->sample_rate, &coefficient0, &coefficient1);
@@ -595,13 +595,13 @@ void adxsje_set_rsig(AdxSjeHandle *encoder, s32 channel);
 s32 adxsje_calc_rsig(AdxSjeHandle *encoder, s32 channel);
 
 static inline void adxsje_set_hist(AdxSjeHandle *encoder, s32 channel, s16 previous0,
-                                   s16 previous1) {
+    s16 previous1) {
     encoder->previous0[channel] = previous0;
     encoder->previous1[channel] = previous1;
 }
 
 static inline s32 adxsje_read_pcm(AdxSjeHandle *encoder, s16 **sample_buffer,
-                                  s32 requested_samples) {
+    s32 requested_samples) {
     SJ **inputs = encoder->input;
     s32 pcm_samples = 0;
     s32 channel;
@@ -616,7 +616,7 @@ static inline s32 adxsje_read_pcm(AdxSjeHandle *encoder, s16 **sample_buffer,
         pcm_samples = 0;
         while (pcm_samples < requested_samples) {
             inputs[channel]->interface->get_chunk(inputs[channel], 1, requested_samples * 2,
-                                                  &chunk);
+                &chunk);
             memcpy(sample_buffer[channel] + pcm_samples, chunk.data, chunk.len);
             pcm_samples += (s16)(chunk.len / sizeof(s16));
             inputs[channel]->interface->put_chunk(inputs[channel], 0, &chunk);

@@ -259,7 +259,7 @@ void __CARDMountCallback(s32 chan, s32 result) {
 s32 DoMount(s32 chan);
 
 s32 CARDMountAsync(s32 chan, void *workArea, CARDCallback detachCallback,
-                   CARDCallback attachCallback) {
+    CARDCallback attachCallback) {
     CARDControl *card;
     BOOL enabled;
     if (chan < 0 || 2 <= chan) {
@@ -302,7 +302,6 @@ s32 CARDMountAsync(s32 chan, void *workArea, CARDCallback detachCallback,
     card->unlockCallback = 0;
     return DoMount(chan);
 }
-
 
 s32 CARDMount(s32 chan, void *workArea, CARDCallback detachCallback) {
     s32 status = CARDMountAsync(chan, workArea, detachCallback, __CARDSyncCallback);

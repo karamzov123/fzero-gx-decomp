@@ -145,7 +145,7 @@ void MPVCDEC_ReconstructBidirect(MPVContext *context) {
 
 /* Motion-compensates one macroblock from a reference frame into `destination` (six 0x40-byte blocks). */
 void MPVCDEC_PredictMacroblock(MPVContext *context, u8 *destination, MPVBlockOffsets *offsets, MPVPlaneSet *planes,
-                const MPVMotionInfo *motion) {
+    const MPVMotionInfo *motion) {
     s32 ah;
     s32 al;
     s32 chroma_stride;

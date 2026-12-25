@@ -228,7 +228,7 @@ s32 ADXB_CheckAu(const u8 *input) {
      (((x) << 8) & 0xFF0000) | ((x) << 24))
 
 void *AU_GetInfo(void *header, s32 length, s32 *rate, s32 *channels, s32 *bits, s32 *samples,
-                  s32 *codec) {
+    s32 *codec) {
     u8 *hdr = header;
     u32 magic;
     s32 header_size;
@@ -247,9 +247,18 @@ void *AU_GetInfo(void *header, s32 length, s32 *rate, s32 *channels, s32 *bits, 
     encoding = LE32(hdr + 12);
     encoding = SWAP32(encoding);
     switch (encoding) {
-    case 1: *codec = 2; *bits = 8; break;
-    case 2: *codec = 1; *bits = 8; break;
-    case 3: *codec = 0; *bits = 16; break;
+    case 1:
+        *codec = 2;
+        *bits = 8;
+        break;
+    case 2:
+        *codec = 1;
+        *bits = 8;
+        break;
+    case 3:
+        *codec = 0;
+        *bits = 16;
+        break;
     default: return ((void *)0);
     }
     *rate = LE32(hdr + 16);

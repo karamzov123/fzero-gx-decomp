@@ -651,7 +651,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
             f32 excess = strength - 1.2f;
             emit = effect_models->entries[EFFECT_MODEL_23].model;
             mathutil_mtxA_from_mtxB_translate(&burner->worldPos);
-        mathutil_mtxA_set_3x3_identity();
+            mathutil_mtxA_set_3x3_identity();
             sprite_size = 0.24f + 0.64f * fwd.z;
             psvec_set(&pos, LC_MTX[11], LC_MTX[7], LC_MTX[3]);
             if (pos.z < 0.0f) {
@@ -744,7 +744,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
                 out->size = 0.70710677f * sprite_size;
                 out->rotZ = ang;
                 if (strength_left < 4.0f) {
-                                        scaled_color.x = bright * (glow * (color.x * (strength_left / 4.0f)));
+                    scaled_color.x = bright * (glow * (color.x * (strength_left / 4.0f)));
                     scaled_color.y = bright * (glow * (color_y * (strength_left / 4.0f)));
                     scaled_color.z = bright * (glow * (color_z * (strength_left / 4.0f)));
                     out->color.r = __OSf32tou8(scaled_color.x);
@@ -800,7 +800,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
                         glow = 1.0f;
                         trail_model = effect_models->entries[EFFECT_MODEL_45].model;
                         sprite_size = 0.11313709f * (1.0f + 0.9f * strength_left);
-            sprite_size *= size;
+                        sprite_size *= size;
                         if (i < (s32)burner_trail_index) {
                             recency = i + 4;
                             recency -= burner_trail_index;
@@ -836,7 +836,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
                                 out->size = 0.70710677f * sprite_size * clampf(2.0f * dist_sq, 0.1f, 1.0f);
                                 out->rotZ = ang;
                                 if (strength_left < 4.0f) {
-                                                                        scaled_color.x = bright * (glow * (color.x * (strength_left / 4.0f)));
+                                    scaled_color.x = bright * (glow * (color.x * (strength_left / 4.0f)));
                                     scaled_color.y = bright * (glow * (color_y * (strength_left / 4.0f)));
                                     scaled_color.z = bright * (glow * (color_z * (strength_left / 4.0f)));
                                     out->color.r = __OSf32tou8(scaled_color.x);

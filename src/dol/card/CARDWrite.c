@@ -80,7 +80,7 @@ error:
 }
 
 s32 CARDWriteAsync(CARDFileInfo *fileInfo, const void *buf, s32 length, s32 offset,
-                   CARDCallback callback) {
+    CARDCallback callback) {
     CARDControl *card;
     s32 result;
     CARDDir *dir;
@@ -107,13 +107,12 @@ s32 CARDWriteAsync(CARDFileInfo *fileInfo, const void *buf, s32 length, s32 offs
     card->apiCallback = callback ? callback : __CARDDefaultApiCallback;
     card->buffer = buf;
     result = __CARDEraseSector(fileInfo->chan, card->sectorSize * (u32)fileInfo->iBlock,
-                               EraseCallback_CARDWrite);
+        EraseCallback_CARDWrite);
     if (result < 0) {
         __CARDPutControlBlock(card, result);
     }
     return result;
 }
-
 
 s32 CARDWrite(CARDFileInfo *fileInfo, const void *buf, s32 length, s32 offset) {
     s32 result = CARDWriteAsync(fileInfo, buf, length, offset, __CARDSyncCallback);

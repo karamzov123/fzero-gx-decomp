@@ -70,9 +70,7 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     initializer holds the data keeps floats and words as big-endian bytes. `type_table.py` rewrites them from the built regional bytes.
   - **Pointers held in 32-bit integers (2026-12-23)**: `gcc -std=c11 -fsyntax-only` reports them as `int-to-pointer`/`pointer-to-int`.
     `AXAlloc.c`, `mix.c`, the sound command queue, the machine preload table (`game/sel_car.h`) and a dozen game sites are typed. Almost all
-    that remain are SDK files a port replaces. Game side, still open: `OSResizeAllocFileLine` in `os/heap.c` (resize in place). Typed with the file's
-    own `DLExtract`/`DLInsert`/`DLAddFront` it gives the first 115 of 180 instructions; then retail keeps the leftover size in `r0` and
-    the typed form in `r10`. Declaration order, signedness and an open-coded context switch do not change it.
+    that remain are SDK files a port replaces. `OSResizeAllocFileLine` in `os/heap.c` is typed too.
   - **Byte order (`tools/consolidate/byteorder.py`, 2026-12-23)**. Three cases, three rules:
     - *Byte streams* (MPEG, ADX, WAV, SFD, sound sequences, Shift-JIS) go through `BE16`/`BE32`/`LE_SWAPPED` of `include/byte_order.h`.
     - *In-memory puns and constant tables* get their real type; no byte-order macro.
@@ -271,7 +269,6 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   decoder (mpv_hdec.c: the GOP header fn_12_B9E8 is the library's own C now) and the motion compensation blocks
   of mpv_umc.c. One spelling still steers registers: fn_12_BBC0's loop over
   `macroblock_positions` reuses dead bit-window locals as a `u32` cursor (a typed cursor: 40 placements, at best 14 words off).
-  Next: `accessory_init_gordon_eri_o` and `skl_set_motion`.
   Removed last: `profile_draw_title_bar` (the helper `profile_chara_name` was ours; written out, the call has its
   argument) and `subtitle_type_next` (a helper that reads the current character from the object by name). Left outside CRI
   ADX: `enemy_ctrl_update_scripted_mode`, `sound_stream_fade`, `gxutil_set_fog_color`,

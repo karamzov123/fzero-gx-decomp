@@ -638,7 +638,6 @@ f64 __dec2num(const decimal *d) {
     }
     }
     {
-
         decimal dec = *d;
         u8 *i = dec.sig.text;
         u8 *e = i + dec.sig.length;
@@ -692,8 +691,8 @@ f64 __dec2num(const decimal *d) {
                 u64 *ull = (u64 *)&next_guess;
                 ++*ull;
                 if ((((sizeof(next_guess) == sizeof(f32))
-                          ? __fpclassifyf(next_guess)
-                          : __fpclassifyd(next_guess)) == 2)) {
+                             ? __fpclassifyf(next_guess)
+                             : __fpclassifyd(next_guess)) == 2)) {
                     first_guess = next_guess;
                     break;
                 }
@@ -703,8 +702,8 @@ f64 __dec2num(const decimal *d) {
                     first_guess = next_guess;
                     ++*ull;
                     if ((((sizeof(next_guess) == sizeof(f32))
-                              ? __fpclassifyf(next_guess)
-                              : __fpclassifyd(next_guess)) == 2)) {
+                                 ? __fpclassifyf(next_guess)
+                                 : __fpclassifyd(next_guess)) == 2)) {
                         first_guess = next_guess;
                         goto done; /* a nonzero digit follows: no tie */ /* next_guess reached infinity: value settled */
                     }

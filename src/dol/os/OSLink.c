@@ -121,7 +121,6 @@ Found:
     return 1;
 }
 
-
 BOOL Link(OSModuleInfo *newModule, void *bss, BOOL fixed) {
     u32 i;
     OSSectionInfo *si;
@@ -133,7 +132,7 @@ BOOL Link(OSModuleInfo *newModule, void *bss, BOOL fixed) {
     if (3 < newModule->version ||
         2 <= newModule->version &&
             (moduleHeader->align && (u32)newModule % moduleHeader->align != 0 ||
-             moduleHeader->bssAlign && (u32)bss % moduleHeader->bssAlign != 0)) {
+                moduleHeader->bssAlign && (u32)bss % moduleHeader->bssAlign != 0)) {
         return 0;
     }
     do {
@@ -163,29 +162,29 @@ BOOL Link(OSModuleInfo *newModule, void *bss, BOOL fixed) {
         }
     }
     for (imp = (OSImportInfo *)moduleHeader->impOffset;
-         imp < (OSImportInfo *)(moduleHeader->impOffset + moduleHeader->impSize); imp++) {
+        imp < (OSImportInfo *)(moduleHeader->impOffset + moduleHeader->impSize); imp++) {
         imp->offset += (u32)moduleHeader;
     }
     if (moduleHeader->prologSection != 0) {
         moduleHeader->prolog +=
             ((((OSSectionInfo *)((newModule)
-                                     ->sectionInfoOffset))[moduleHeader->prologSection]
-                  .offset) &
-             ~0x1);
+                     ->sectionInfoOffset))[moduleHeader->prologSection]
+                     .offset) &
+                ~0x1);
     }
     if (moduleHeader->epilogSection != 0) {
         moduleHeader->epilog +=
             ((((OSSectionInfo *)((newModule)
-                                     ->sectionInfoOffset))[moduleHeader->epilogSection]
-                  .offset) &
-             ~0x1);
+                     ->sectionInfoOffset))[moduleHeader->epilogSection]
+                     .offset) &
+                ~0x1);
     }
     if (moduleHeader->unresolvedSection != 0) {
         moduleHeader->unresolved +=
             ((((OSSectionInfo *)((newModule)
-                                     ->sectionInfoOffset))[moduleHeader->unresolvedSection]
-                  .offset) &
-             ~0x1);
+                     ->sectionInfoOffset))[moduleHeader->unresolvedSection]
+                     .offset) &
+                ~0x1);
     }
     if (__OSStringTable) {
         newModule->nameOffset += (u32)__OSStringTable;
@@ -199,7 +198,7 @@ BOOL Link(OSModuleInfo *newModule, void *bss, BOOL fixed) {
     }
     if (fixed) {
         for (imp = (OSImportInfo *)moduleHeader->impOffset;
-             imp < (OSImportInfo *)(moduleHeader->impOffset + moduleHeader->impSize); imp++) {
+            imp < (OSImportInfo *)(moduleHeader->impOffset + moduleHeader->impSize); imp++) {
             if (imp->id == 0 || imp->id == newModule->id) {
                 moduleHeader->impSize = (u32)((u8 *)imp - moduleHeader->impOffset);
                 break;
@@ -210,7 +209,6 @@ BOOL Link(OSModuleInfo *newModule, void *bss, BOOL fixed) {
     OSNotifyLink(newModule);
     return 1;
 }
-
 
 BOOL OSLink(OSModuleInfo *newModule, void *bss) {
     return Link(newModule, bss, FALSE);

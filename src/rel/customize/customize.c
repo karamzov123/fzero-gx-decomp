@@ -4108,7 +4108,7 @@ void customize_colch_menu_main(void) {
                         mode_set_draw_before_exit(1);
                     }
                 } else if ((s16)result == 12 &&
-                           customize_is_garage_slot_changed(idx) == 1) {
+                    customize_is_garage_slot_changed(idx) == 1) {
                     customize_dialog_choice = 1;
                     customize_save_changes_dialog_open = 1;
                 } else if ((s16)result == 11) {

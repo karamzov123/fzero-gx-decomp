@@ -927,7 +927,7 @@ void customize_draw_garage_menu(s16 kind) {
             width = full;
         }
     } else if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) &&
-               (customize_state.status & CUSTOMIZE_ANIM_MENU_CLOSE)) {
+        (customize_state.status & CUSTOMIZE_ANIM_MENU_CLOSE)) {
         if (customize_state.anim_pos < 8.0f) {
             height = CLAMP_LOW_FIRST(62.0f * (1.0f - customize_state.anim_pos / 8.0f), 8.0f, 62.0f);
             width = full;
@@ -1161,7 +1161,6 @@ void customize_draw_garage_menu(s16 kind) {
         TOOLKIT_B_PRINT(customize_get_message(14, customize_state.language), 133.0f);
     }
 }
-
 
 s32 customize_parts_shop_view_callback(void *context) {
     PartInfo *item;
@@ -2642,29 +2641,70 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     SprToBuf(&pkt);
 
     {
-    u32 pictures[44] = {
-        0x6500, 0x6D00, 0x8000, 0x5800, 0x6900, 0x7500, 0x6400, 0x7400, 0x6300, 0x6C00, 0x5A00,
-        0x6E00, 0x8200, 0x6B00, 0x7900, 0x6800, 0x6A00, 0x5900, 0x6F00, 0x5700, 0x7200, 0x7E00,
-        0x7300, 0x7100, 0x5B00, 0x8100, 0x6200, 0x7A00, 0x5D00, 0x7C00, 0x5C00, 0x6100, 0x6000,
-        0x5E00, 0x7F00, 0x5F00, 0x7700, 0x7000, 0x7600, 0x7800, 0x7D00, 0x6700, 0x7B00, 0x6600,
-    };
+        u32 pictures[44] = {
+            0x6500,
+            0x6D00,
+            0x8000,
+            0x5800,
+            0x6900,
+            0x7500,
+            0x6400,
+            0x7400,
+            0x6300,
+            0x6C00,
+            0x5A00,
+            0x6E00,
+            0x8200,
+            0x6B00,
+            0x7900,
+            0x6800,
+            0x6A00,
+            0x5900,
+            0x6F00,
+            0x5700,
+            0x7200,
+            0x7E00,
+            0x7300,
+            0x7100,
+            0x5B00,
+            0x8100,
+            0x6200,
+            0x7A00,
+            0x5D00,
+            0x7C00,
+            0x5C00,
+            0x6100,
+            0x6000,
+            0x5E00,
+            0x7F00,
+            0x5F00,
+            0x7700,
+            0x7000,
+            0x7600,
+            0x7800,
+            0x7D00,
+            0x6700,
+            0x7B00,
+            0x6600,
+        };
 
-    pkt = sprite_default_packet;
-    pkt.image = pictures[sels_get_car_chara_id(car)];
-    pkt.x = x;
-    pkt.y = y;
-    pkt.z = z - 1;
-    pkt.alpha = alpha;
-    pkt.flags = SPRITE_CALLBACK | SPRITE_CENTER;
-    pkt.vertex_callback = customize_set_scissor;
-    pkt.scale_x *= 0.75f;
-    pkt.scale_y *= 0.75f;
-    pkt.scale_x *= icon_scale;
-    pkt.scale_y *= icon_scale;
-    SprToBuf(&pkt);
+        pkt = sprite_default_packet;
+        pkt.image = pictures[sels_get_car_chara_id(car)];
+        pkt.x = x;
+        pkt.y = y;
+        pkt.z = z - 1;
+        pkt.alpha = alpha;
+        pkt.flags = SPRITE_CALLBACK | SPRITE_CENTER;
+        pkt.vertex_callback = customize_set_scissor;
+        pkt.scale_x *= 0.75f;
+        pkt.scale_y *= 0.75f;
+        pkt.scale_x *= icon_scale;
+        pkt.scale_y *= icon_scale;
+        SprToBuf(&pkt);
     }
 
-    number = car == CAR_DARKS ? 0 : car > 30 ? car : car + 1;
+    number = car == CAR_DARKS ? 0 : car > 30 ? car
+                                             : car + 1;
     pkt = sprite_default_packet;
     pkt.image = BMP_GAR_PILOT_NUM;
     pkt.x = x - 37.0f * scale;
@@ -2681,7 +2721,8 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     sprite_set_cell(&pkt, pkt.image, digit % 10, digit / 10);
     SprToBuf(&pkt);
 
-    number = car == CAR_DARKS ? 0 : car > 30 ? car : car + 1;
+    number = car == CAR_DARKS ? 0 : car > 30 ? car
+                                             : car + 1;
     pkt = sprite_default_packet;
     pkt.image = BMP_GAR_PILOT_NUM;
     pkt.x = x - 26.0f * scale;
@@ -2754,15 +2795,15 @@ void CD_PartsSelDisp(void *context) {
 #if VERSION == VERSION_JPN
         if (customize_panel.choices[cat].count > 6.0f) {
 #endif
-        ratio = CLAMP_LOW_FIRST(6.0f / customize_panel.choices[cat].count, 0.0f, 1.0f);
-        for (i = 0; i < customize_panel.choices[cat].count; i++) {
-            if (customize_panel.choices[cat].items[i] == customize_panel.parts[cat].id) {
-                break;
+            ratio = CLAMP_LOW_FIRST(6.0f / customize_panel.choices[cat].count, 0.0f, 1.0f);
+            for (i = 0; i < customize_panel.choices[cat].count; i++) {
+                if (customize_panel.choices[cat].items[i] == customize_panel.parts[cat].id) {
+                    break;
+                }
             }
-        }
-        customize_get_visible_range(&first, &last, 6);
-        scroll = ((first + last) / 2.0f) / (customize_panel.choices[customize_panel.category].count - 1.0f);
-        customize_draw_scroll_bar(317, 122, 10, 16.0f, 184.0f, scroll, ratio);
+            customize_get_visible_range(&first, &last, 6);
+            scroll = ((first + last) / 2.0f) / (customize_panel.choices[customize_panel.category].count - 1.0f);
+            customize_draw_scroll_bar(317, 122, 10, 16.0f, 184.0f, scroll, ratio);
 #if VERSION == VERSION_JPN
         }
 #endif
@@ -3346,7 +3387,7 @@ void CD_ColChgDisp(void *context) {
 }
 
 void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16 unavailable, s16 is_new, s16 owned,
-                u32 icon, s16 left, s16 right) {
+    u32 icon, s16 left, s16 right) {
     FontDrawPacket pkt;
     f32 back;
     s16 digit;

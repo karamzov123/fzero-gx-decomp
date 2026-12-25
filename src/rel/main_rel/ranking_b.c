@@ -88,14 +88,14 @@ void StaffRollDisp(void *context) {
     style = staff_roll_style;
     switch (style) {
     case 0:
-    StaffRollDispScroll();
-    break;
+        StaffRollDispScroll();
+        break;
     case 1:
-    StaffRollDispPage();
+        StaffRollDispPage();
     }
     is_active = StaffRollIsActive();
     if ((s32)is_active == 0) {
-    event_finish_current();
+        event_finish_current();
     }
 }
 
@@ -127,13 +127,13 @@ void StaffRollDispScroll(void) {
     line_y = 0.0f;
     top_y = scroll_y - (448.0f / staff_roll_speed);
     while (*(s16 *)line != -2) {
-        line_y += (f32)*(s16*)line / staff_roll_speed;
+        line_y += (f32) * (s16 *)line / staff_roll_speed;
         if (line_y >= top_y && line_y <= staff_roll_progress) {
-            pos = staff_roll_speed * (line_y-top_y);
+            pos = staff_roll_speed * (line_y - top_y);
             alpha = 1.0f;
             font_reset();
             if (pos < line->char_height) alpha = pos / line->char_height;
-            else if (pos > 448.0f-line->char_height) alpha = (448.0f-pos) / line->char_height;
+            else if (pos > 448.0f - line->char_height) alpha = (448.0f - pos) / line->char_height;
             if (staff_roll_end_wait < 30)
                 alpha = staff_roll_end_wait / 30.0f;
             switch (line->style) {
@@ -143,8 +143,8 @@ void StaffRollDispScroll(void) {
                 font_set_vertex_callback_param(5.0f);
                 font_set_align((s8)line->align);
                 font_set_space_scale(0.5f);
-                font_set_scale(line->char_width/24.0f,line->char_height/24.0f);
-font_set_color(line->color);
+                font_set_scale(line->char_width / 24.0f, line->char_height / 24.0f);
+                font_set_color(line->color);
                 break;
             }
             case 1: {
@@ -152,8 +152,8 @@ font_set_color(line->color);
                 font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
                 font_set_align((s8)line->align);
                 font_set_space_scale(0.5f);
-                font_set_scale(line->char_width/18.0f,line->char_height/18.0f);
-font_set_color(line->color);
+                font_set_scale(line->char_width / 18.0f, line->char_height / 18.0f);
+                font_set_color(line->color);
                 break;
             }
             case 2: {
@@ -162,8 +162,8 @@ font_set_color(line->color);
                 font_set_vertex_callback_param(3.0f);
                 font_set_align((s8)line->align);
                 font_set_space_scale(0.5f);
-                font_set_scale(line->char_width/24.0f,line->char_height/24.0f);
-font_set_color(line->color);
+                font_set_scale(line->char_width / 24.0f, line->char_height / 24.0f);
+                font_set_color(line->color);
                 break;
             }
 #if VERSION == VERSION_PAL
@@ -174,8 +174,8 @@ font_set_color(line->color);
                 font_set_vertex_callback_param(9.0f);
                 font_set_align((s8)line->align);
                 font_set_space_scale(0.5f);
-                font_set_scale(line->char_width/24.0f,line->char_height/24.0f);
-font_set_color(line->color);
+                font_set_scale(line->char_width / 24.0f, line->char_height / 24.0f);
+                font_set_color(line->color);
                 break;
             }
             case 8: {
@@ -185,8 +185,8 @@ font_set_color(line->color);
                 font_set_vertex_callback_param(7.0f);
                 font_set_align((s8)line->align);
                 font_set_space_scale(0.5f);
-                font_set_scale(line->char_width/24.0f,line->char_height/24.0f);
-font_set_color(line->color);
+                font_set_scale(line->char_width / 24.0f, line->char_height / 24.0f);
+                font_set_color(line->color);
                 break;
             }
 #endif
@@ -197,8 +197,8 @@ font_set_color(line->color);
                 font_set_vertex_callback_param(1.0f);
                 font_set_align((s8)line->align);
                 font_set_space_scale(0.5f);
-                font_set_scale(line->char_width/24.0f,line->char_height/24.0f);
-font_set_color(line->color);
+                font_set_scale(line->char_width / 24.0f, line->char_height / 24.0f);
+                font_set_color(line->color);
                 break;
             }
             case 3: {
@@ -209,7 +209,7 @@ font_set_color(line->color);
                 packet.flags = SPRITE_TOP_LEFT;
                 packet.image = BMP_ADV_CHOSAKU;
                 packet.alpha = alpha;
-                sprite_set_image_rect(&packet,BMP_ADV_CHOSAKU,0,0,120,16);
+                sprite_set_image_rect(&packet, BMP_ADV_CHOSAKU, 0, 0, 120, 16);
                 SprToBuf(&packet);
                 break;
             }
@@ -221,7 +221,7 @@ font_set_color(line->color);
                 packet.flags = SPRITE_TOP_LEFT;
                 packet.image = BMP_ADV_CHOSAKU;
                 packet.alpha = alpha;
-                sprite_set_image_rect(&packet,BMP_ADV_CHOSAKU,0,18,248,16);
+                sprite_set_image_rect(&packet, BMP_ADV_CHOSAKU, 0, 18, 248, 16);
                 SprToBuf(&packet);
                 break;
             }
@@ -237,9 +237,9 @@ font_set_color(line->color);
                 break;
             }
             }
-            font_set_pos(line->x,pos);
+            font_set_pos(line->x, pos);
             font_set_alpha(alpha);
-            if ((s32)line->style != 6) font_printf_fit_width(284.0f-line->x, line->text);
+            if ((s32)line->style != 6) font_printf_fit_width(284.0f - line->x, line->text);
             else font_printf(line->text);
         }
         line++;

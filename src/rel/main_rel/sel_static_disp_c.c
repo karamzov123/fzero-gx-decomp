@@ -1464,7 +1464,7 @@ void result_update_name_entry(void) {
             }
         }
     } else if (((bits10 = pad_buttons[0].repeat.buttons) & (1 << PAD_LEFT)) || ((bits12 = pad_buttons[0].repeat.analog) & (1 << PAD_STICK_LEFT)) || ((bits10 >> PAD_RIGHT) & 1) ||
-               ((bits12 >> PAD_STICK_RIGHT) & 1)) {
+        ((bits12 >> PAD_STICK_RIGHT) & 1)) {
         sound_se_play_always(SE_DIALOG_MOVE);
         if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT)) {
             result_name_entry_char--;

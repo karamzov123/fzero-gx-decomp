@@ -3071,11 +3071,11 @@ void font_draw_window_at_z(FontColor fill_color, f32 z, f32 padding) {
         if (top > bottom) return;
         right = font_text_bounds.right;
         if (left > right) return;
-        width = PPC_ABS((right-left));
-        height = PPC_ABS((top-bottom));
+        width = PPC_ABS((right - left));
+        height = PPC_ABS((top - bottom));
         draw = sprite_default_packet;
-        x = (left+right)/2.0f;
-        y = (top+bottom)/2.0f;
+        x = (left + right) / 2.0f;
+        y = (top + bottom) / 2.0f;
         a = fill_color.a;
         draw.image = BMP_COM_WINDOW;
         draw.x = x;
@@ -3085,7 +3085,7 @@ void font_draw_window_at_z(FontColor fill_color, f32 z, f32 padding) {
         draw.flags = SPRITE_CENTER;
         draw.color = fill_color;
         draw.alpha = alpha;
-        sprite_draw_nine_slice(&draw, width+padding, height+padding, 13.0f, 26.0f);
+        sprite_draw_nine_slice(&draw, width + padding, height + padding, 13.0f, 26.0f);
     }
 }
 

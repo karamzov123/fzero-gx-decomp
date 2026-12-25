@@ -698,7 +698,7 @@ void name_entry_main_task(void *context) {
         }
         sel_name_entry_work->row = 0;
     } else if (PAD_BIT(pad_buttons[sel_name_entry_work->port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[sel_name_entry_work->port].repeat.analog, PAD_STICK_LEFT) ||
-               PAD_BIT(pad_buttons[sel_name_entry_work->port].repeat.analog, PAD_TRIGGER_L)) {
+        PAD_BIT(pad_buttons[sel_name_entry_work->port].repeat.analog, PAD_TRIGGER_L)) {
         if (page->cursor == 0) {
             page->cursor = page->count - 1;
         } else {
@@ -706,7 +706,7 @@ void name_entry_main_task(void *context) {
         }
         sel_name_entry_work->row = 0;
     } else if (PAD_BIT(pad_buttons[sel_name_entry_work->port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[sel_name_entry_work->port].repeat.analog, PAD_STICK_RIGHT) ||
-               PAD_BIT(pad_buttons[sel_name_entry_work->port].repeat.analog, PAD_TRIGGER_R)) {
+        PAD_BIT(pad_buttons[sel_name_entry_work->port].repeat.analog, PAD_TRIGGER_R)) {
         if (page->cursor == page->count - 1) {
             page->cursor = 0;
         } else {

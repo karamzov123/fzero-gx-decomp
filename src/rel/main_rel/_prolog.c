@@ -797,19 +797,16 @@ void main_load_car_data(void) {
     av_file_change_dir("..");
 }
 
-
 void main_pause_for_disc_error(void) {
     s32 i;
     sound_streams_pause();
     RumbleStopAll();
     i = 0;
     do {
-    force_effect_reset(i);
-    i++;
+        force_effect_reset(i);
+        i++;
     } while (i < 4);
 }
-
-
 
 void main_resume_after_disc_error(void) {
     sound_streams_resume();

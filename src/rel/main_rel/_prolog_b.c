@@ -1096,10 +1096,7 @@ void pad_poll_in_retrace(void) {
                 i++;
                 q++;
             } while (i < 4);
-            if (pad_wheel_handles[0] != LG_INVALID_HANDLE
-                    || pad_wheel_handles[1] != LG_INVALID_HANDLE
-                    || pad_wheel_handles[2] != LG_INVALID_HANDLE
-                    || pad_wheel_handles[3] != LG_INVALID_HANDLE) {
+            if (pad_wheel_handles[0] != LG_INVALID_HANDLE || pad_wheel_handles[1] != LG_INVALID_HANDLE || pad_wheel_handles[2] != LG_INVALID_HANDLE || pad_wheel_handles[3] != LG_INVALID_HANDLE) {
                 LGRead(in);
                 for (i = 0; i < 4; i++) {
                     if (in[i].err != LG_ERR_NO_CONTROLLER) {

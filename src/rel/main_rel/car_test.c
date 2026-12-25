@@ -298,7 +298,7 @@ void car_test_draw_hud(CarTest *test) {
     if (test->flags & CAR_TEST_LOW_MEMORY) {
         font_set_pos(160.0f, 100.0f);
         font_printf("\x82\xad\x82\xe9\x82\xdc\x83\x54\x83\x43\x83\x59\x82\xaa\x82\xa8\x82\xa8\x82\xab\x82\xb7\x82\xac\x82\xc4\x83\x71\x81\x5b\x83\x76\n"
-                   "\x82\xb1\x82\xa6\x82\xbf\x82\xe1\x82\xa2\x82\xdc\x82\xb5\x82\xbd\x81\x49\n");
+                    "\x82\xb1\x82\xa6\x82\xbf\x82\xe1\x82\xa2\x82\xdc\x82\xb5\x82\xbd\x81\x49\n");
         return;
     }
     if (PAD_BIT(pad_buttons[1].held.buttons, PAD_Y)) {
@@ -504,7 +504,7 @@ void car_test_draw_hud(CarTest *test) {
     font_set_pos(120.0f, 420.0f);
     {
         char *cv_names[8] = {"CARCV0", "CARCV1", "CARCV2", "CARCV3",
-                            "CARSV0", "CARSV1", "CARSV2", "CARSV3"};
+            "CARSV0", "CARSV1", "CARSV2", "CARSV3"};
         font_printf("%2d/%2d:[%s](%s)\n", car, 40, car_code_names[car], cv_names[test->cars[test->car].cv] + 3);
     }
 }

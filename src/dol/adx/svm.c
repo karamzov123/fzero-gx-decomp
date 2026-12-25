@@ -74,7 +74,7 @@ static void svm_itoa(int value, char *string, int length) {
 }
 
 void SVM_SetCbWaitVsync(SVMCallbackFunction pre_function, void *pre_object, SVMCallbackFunction post_function,
-                        void *post_object) {
+    void *post_object) {
     svm_wait_vsync_post_callback.function = post_function;
     svm_wait_vsync_post_callback.object = post_object;
     svm_wait_vsync_pre_callback.function = pre_function;

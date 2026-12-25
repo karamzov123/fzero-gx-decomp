@@ -333,8 +333,7 @@ BOOL EXISelect(s32 chan, u32 dev, u32 freq) {
     BOOL enabled;
     enabled = OSDisableInterrupts();
     if ((exi->state & EXI_STATE_LOCKED) ||
-        chan != 2 && (dev == 0 && !(exi->state & EXI_STATE_SELECTED) && !__EXIProbe(chan) ||
-                      !(exi->state & EXI_STATE_ATTACHED) || (exi->dev != dev))) {
+        chan != 2 && (dev == 0 && !(exi->state & EXI_STATE_SELECTED) && !__EXIProbe(chan) || !(exi->state & EXI_STATE_ATTACHED) || (exi->dev != dev))) {
         OSRestoreInterrupts(enabled);
         return 0;
     }

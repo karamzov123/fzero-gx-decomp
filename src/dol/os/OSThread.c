@@ -379,7 +379,7 @@ void __OSReschedule(void) {
 }
 
 BOOL OSCreateThread(OSThread *thread, OSThreadStartFunction func, void *param, void *stack,
-                 u32 stackSize, OSPriority priority, u16 attr) {
+    u32 stackSize, OSPriority priority, u16 attr) {
     BOOL enable;
     uintptr_t stackThing;
     int i;

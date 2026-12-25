@@ -25,24 +25,24 @@ int ADX_DecodeSte4AsMono(const s8 *input, int num_samples, short *output_left,
                 short random_multiplier, short random_increment);
 
 int ADX_DecodeSte4(const s8 *input, int num_samples, short *output_l, short delay_l[2],
-                short *output_r, short delay_r[2], short coefficient0, short coefficient1,
-                short *random_state, short random_multiplier, short random_increment) {
+    short *output_r, short delay_r[2], short coefficient0, short coefficient1,
+    short *random_state, short random_multiplier, short random_increment) {
     int result;
 
     if (adx_decode_ste_as_mono_sw == 0) {
         result = ADX_DecodeSte4AsSte(input, num_samples, output_l, delay_l, output_r, delay_r,
-                             coefficient0, coefficient1, random_state, random_multiplier, random_increment);
+            coefficient0, coefficient1, random_state, random_multiplier, random_increment);
     } else {
         result = ADX_DecodeSte4AsMono(input, num_samples, output_l, delay_l, output_r, delay_r,
-                             coefficient0, coefficient1, random_state, random_multiplier, random_increment);
+            coefficient0, coefficient1, random_state, random_multiplier, random_increment);
     }
     return result;
 }
 
 int ADX_DecodeSte4AsSte(const s8 *input, int num_samples, short *output_left,
-                short delay_left[2], short *output_right, short delay_right[2],
-                short coefficient0, short coefficient1, short *random_state,
-                short random_multiplier, short random_increment) {
+    short delay_left[2], short *output_right, short delay_right[2],
+    short coefficient0, short coefficient1, short *random_state,
+    short random_multiplier, short random_increment) {
     const s8 *src = input;
     int older_left;
     int older_right;
@@ -116,9 +116,9 @@ int ADX_DecodeSte4AsSte(const s8 *input, int num_samples, short *output_left,
 }
 
 int ADX_DecodeSte4AsMono(const s8 *input, int num_samples, short *output_left,
-                short delay_left[2], short *output_right, short delay_right[2],
-                short coefficient0, short coefficient1, short *random_state,
-                short random_multiplier, short random_increment) {
+    short delay_left[2], short *output_right, short delay_right[2],
+    short coefficient0, short coefficient1, short *random_state,
+    short random_multiplier, short random_increment) {
     const s8 *src = input;
     int older_left;
     int older_right;
@@ -195,8 +195,8 @@ int ADX_DecodeSte4AsMono(const s8 *input, int num_samples, short *output_left,
 
 /* The body is MK Deception's ADX_DecodeMono4 (CC0). */
 int ADX_DecodeMono4(const s8 *input, int num_blocks, short *output, short delay[2],
-                short coefficient0, short coefficient1, short *random_state,
-                short random_multiplier, short random_increment) {
+    short coefficient0, short coefficient1, short *random_state,
+    short random_multiplier, short random_increment) {
     int block;
     int i;
     int older;

@@ -32,7 +32,8 @@ forms in [ASM_POLICY.md](ASM_POLICY.md) and [RECONSTRUCTION_STANDARDS.md](RECONS
   then descriptive `snake_case` for game code; SDK names verbatim. Generated
   names (`fn_...`, `lbl_...`) may remain only while a function is unmatched.
   Propose names through the submit sidecar; do not rename other units' symbols.
-- **S4** 4-space indent, K&R braces, comments say why. No dead code, no commented-out asm.
+- **S4** 4-space indent, K&R braces, comments say why. No dead code, no commented-out asm. `.clang-format` holds the style;
+  `tools/consolidate/format_functions.py --write` applies it to the functions that need it.
 - **P1** A TU block (`/* fzgx:begin NAME */` .. `/* fzgx:end NAME */`) resets every optimizer
   pragma it sets (`#pragma opt_propagation off` ... `#pragma opt_propagation reset`; `push`/`pop`
   count as a pair). A setting left on steers every later block once the TU compiles as one unit;

@@ -595,10 +595,10 @@ s32 Scenario_CompareF32(u32 op, f32 a, f32 b) {
     return result;
 }
 
-static inline void set_slot(u8 *a,u8 *b,u32 *c,s32 slot,u32 car,u32 color,u32 flags) {
-    a[slot]=car;
-    b[slot]=color;
-    c[slot]=flags;
+static inline void set_slot(u8 *a, u8 *b, u32 *c, s32 slot, u32 car, u32 color, u32 flags) {
+    a[slot] = car;
+    b[slot] = color;
+    c[slot] = flags;
 }
 static inline void clear_object_flags(PhysObj *obj,u32 high,u32 low) {
     obj->flags &= ~(((u64)high << 32) | low);
@@ -709,7 +709,7 @@ void Scenario_RunAction(StoryContext *context, StoryTrigger *trigger) {
         break;
     case DO_INIT_RACE:
         game_init_race_state(0, scenario_lap_count, 1, scenario_course, scenario_next_game_mode, scenario_racer_count,
-                             scenario_race_flags);
+            scenario_race_flags);
         if (scenario_time_limit)
             game_set_time_limits(scenario_time_limit, scenario_time_extension, 0, 0, 0, 0);
         break;
@@ -738,7 +738,7 @@ void Scenario_RunAction(StoryContext *context, StoryTrigger *trigger) {
         case ADD_PLAYER:
             scenario_player_car = 0;
             set_slot(scenario_player_cars, scenario_player_colors, scenario_player_load_flags, scenario_controller_port,
-                     index, value, 0);
+                index, value, 0);
             break;
         case ADD_RIVAL:
             for (i = 0, scan = scenario_rival_cars; i < 30 && *scan != 255; scan++, i++) {
@@ -750,7 +750,7 @@ void Scenario_RunAction(StoryContext *context, StoryTrigger *trigger) {
         case ADD_PLAYER_COMMON:
             scenario_player_car = 0;
             set_slot(scenario_player_cars, scenario_player_colors, scenario_player_load_flags, scenario_controller_port,
-                     index, value, CAR_FLAG_COMMON_FILES);
+                index, value, CAR_FLAG_COMMON_FILES);
             break;
         case ADD_RIVAL_COMMON:
             for (i = 0, scan = scenario_rival_cars; i < 30 && *scan != 255; scan++, i++) {
@@ -768,7 +768,7 @@ void Scenario_RunAction(StoryContext *context, StoryTrigger *trigger) {
     case DO_SET_CARS:
         game_set_player_cars(1, scenario_player_cars, scenario_player_colors, scenario_player_load_flags);
         game_set_rival_cars((scenario_racer_count - 1), scenario_rival_cars, scenario_rival_colors,
-                            scenario_rival_load_flags);
+            scenario_rival_load_flags);
         break;
     case DO_OBJECT_FLAGS: {
         s32 op, index;
@@ -792,45 +792,44 @@ void Scenario_RunAction(StoryContext *context, StoryTrigger *trigger) {
             }
             break;
         case OBJECT_FLAGS_SET_HIGH:
-            if(value!=-1) {
-                s32 group=index;
-                PhysObj *obj=phys_get_obj(group,value);
+            if (value != -1) {
+                s32 group = index;
+                PhysObj *obj = phys_get_obj(group, value);
                 obj->flags |= (u64)extra << 32;
             } else {
-    s16 k;
-for(k=0;k<phys_get_obj_count(index);k++) {
-                PhysObj *obj=phys_get_obj(index,k); obj->flags |= (u64)extra << 32;
+                s16 k;
+                for (k = 0; k < phys_get_obj_count(index); k++) {
+                    PhysObj *obj = phys_get_obj(index, k);
+                    obj->flags |= (u64)extra << 32;
+                }
             }
-}
             break;
         case 2:
-            if(value!=-1) {
-                s32 group=index;
-                clear_object_flags(phys_get_obj(group,value),0,extra);
-            }
-            else {
+            if (value != -1) {
+                s32 group = index;
+                clear_object_flags(phys_get_obj(group, value), 0, extra);
+            } else {
                 s16 k;
-                for(k=0;k<phys_get_obj_count(index);k++)
-                    clear_object_flags(phys_get_obj(index,k),0,extra);
+                for (k = 0; k < phys_get_obj_count(index); k++)
+                    clear_object_flags(phys_get_obj(index, k), 0, extra);
             }
             break;
         case 3:
-            if(value!=-1) {
-                s32 group=index;
-                clear_object_flags(phys_get_obj(group,value),extra,0);
-            }
-            else {
+            if (value != -1) {
+                s32 group = index;
+                clear_object_flags(phys_get_obj(group, value), extra, 0);
+            } else {
                 s16 k;
-                for(k=0;k<phys_get_obj_count(index);k++)
-                    clear_object_flags(phys_get_obj(index,k),extra,0);
+                for (k = 0; k < phys_get_obj_count(index); k++)
+                    clear_object_flags(phys_get_obj(index, k), extra, 0);
             }
             break;
         case 4: {
-            u32 id=(value<<4)|extra;
+            u32 id = (value << 4) | extra;
             s32 j;
-for(j=0;j<phys_get_obj_count(index);j++) {
-                PhysObj *obj=phys_get_obj(index,j);
-                if(obj->placed_object_index==id) clear_object_flags(obj,0,0x2000);
+            for (j = 0; j < phys_get_obj_count(index); j++) {
+                PhysObj *obj = phys_get_obj(index, j);
+                if (obj->placed_object_index == id) clear_object_flags(obj, 0, 0x2000);
             }
             break;
         }
@@ -840,72 +839,120 @@ for(j=0;j<phys_get_obj_count(index);j++) {
     }
     case 8: {
         s32 first, op, index;
-        f32 *fp=0;
-        u16 *sp=0;
+        f32 *fp = 0;
+        u16 *sp = 0;
         s32 end;
         f32 amount;
         f32 base;
-        first=(s32)trigger->first_operand; index=(s32)trigger->second_operand; op=trigger->third_operand; amount=trigger->float_operand;
-        if(first==99) {end=scenario_racer_count-1;first=0;}
-        else if(first==98) {end=scenario_racer_count-1;first=1;}
-        else end=first;
+        first = (s32)trigger->first_operand;
+        index = (s32)trigger->second_operand;
+        op = trigger->third_operand;
+        amount = trigger->float_operand;
+        if (first == 99) {
+            end = scenario_racer_count - 1;
+            first = 0;
+        } else if (first == 98) {
+            end = scenario_racer_count - 1;
+            first = 1;
+        } else end = first;
         {
-for(i=first;i<=end;i++) {
-            CarBody *car = car_get_body(i);
-            MachineParameterRecord *spec=&machine_parameters.entries[car->kind];
-            switch(index) {
-            case 9:
-                if(op==1) {base=100.0f;sp=&car->max_energy;fp=&car->energy;}
-                else {
-                    base=car->max_energy; fp=&car->energy; sp=0;
-                    if(op==2 && car->energy+amount>car->max_energy)
-                        amount=car->max_energy-car->energy;
+            for (i = first; i <= end; i++) {
+                CarBody *car = car_get_body(i);
+                MachineParameterRecord *spec = &machine_parameters.entries[car->kind];
+                switch (index) {
+                case 9:
+                    if (op == 1) {
+                        base = 100.0f;
+                        sp = &car->max_energy;
+                        fp = &car->energy;
+                    } else {
+                        base = car->max_energy;
+                        fp = &car->energy;
+                        sp = 0;
+                        if (op == 2 && car->energy + amount > car->max_energy)
+                            amount = car->max_energy - car->energy;
+                    }
+                    break;
+                case 0:
+                    base = spec->weight;
+                    fp = &car->mass;
+                    break;
+                case 1:
+                    base = spec->accel_power;
+                    fp = &car->accel_power;
+                    break;
+                case 2:
+                    base = spec->top_speed_factor;
+                    fp = &car->top_speed_factor;
+                    break;
+                case 3:
+                    op = 0;
+                    car_place_on_start_grid_at_speed(amount);
+                    break;
+                case 4:
+                    base = spec->grip_limit;
+                    fp = &car->grip_limit;
+                    break;
+                case 5:
+                    base = spec->drift_grip_limit;
+                    fp = &car->grip_factor;
+                    break;
+                case 6:
+                    op = 0;
+                    car_phys_take_damage(car, amount);
+                    break;
+                case 7:
+                    base = spec->steer_torque;
+                    fp = &car->steer_torque;
+                    break;
+                case 8:
+                    base = spec->engine_speed_loss;
+                    fp = &car->engine_speed_loss;
+                    break;
+                default: op = 0; break;
                 }
-                break;
-            case 0: base=spec->weight; fp=&car->mass; break;
-            case 1: base=spec->accel_power; fp=&car->accel_power; break;
-            case 2: base=spec->top_speed_factor; fp=&car->top_speed_factor; break;
-            case 3: op=0; car_place_on_start_grid_at_speed(amount); break;
-            case 4: base=spec->grip_limit; fp=&car->grip_limit; break;
-            case 5: base=spec->drift_grip_limit; fp=&car->grip_factor; break;
-            case 6: op=0; car_phys_take_damage(car,amount); break;
-            case 7: base=spec->steer_torque; fp=&car->steer_torque; break;
-            case 8: base=spec->engine_speed_loss; fp=&car->engine_speed_loss; break;
-            default: op=0; break;
-            }
-            if(amount==-10000000.0f) amount=base;
-            if(sp) switch(op) {
-            case 0: break;
-            case 1: *sp=amount; break;
-            case 2: *sp+=(s32)amount; break;
-            case 3: *sp-=(s32)amount; break;
-            default: OSReport("Action Error\n"); break;
-            }
-            if(fp) switch(op) {
-            case 0: break;
-            case 1: *fp=amount; break;
-            case 2: *fp+=amount; break;
-            case 3: *fp-=amount; break;
-            default: OSReport("Action Error\n"); break;
+                if (amount == -10000000.0f) amount = base;
+                if (sp) switch (op) {
+                    case 0: break;
+                    case 1: *sp = amount; break;
+                    case 2: *sp += (s32)amount; break;
+                    case 3: *sp -= (s32)amount; break;
+                    default: OSReport("Action Error\n"); break;
+                    }
+                if (fp) switch (op) {
+                    case 0: break;
+                    case 1: *fp = amount; break;
+                    case 2: *fp += amount; break;
+                    case 3: *fp -= amount; break;
+                    default: OSReport("Action Error\n"); break;
+                    }
             }
         }
-}
         break;
     }
     case 9: {
         s32 selector, first, op, value, end;
-        selector=(s32)trigger->first_operand; op=(s32)trigger->second_operand; value=trigger->third_operand;
-        if(selector==99) {end=scenario_racer_count-1;first=0;}
-        else if(selector==98) {end=scenario_racer_count-1;first=1;}
-        else {end=selector;first=selector;}
-        for(j=first;j<=end;j++) {
+        selector = (s32)trigger->first_operand;
+        op = (s32)trigger->second_operand;
+        value = trigger->third_operand;
+        if (selector == 99) {
+            end = scenario_racer_count - 1;
+            first = 0;
+        } else if (selector == 98) {
+            end = scenario_racer_count - 1;
+            first = 1;
+        } else {
+            end = selector;
+            first = selector;
+        }
+        for (j = first; j <= end; j++) {
             CarBody *car = car_get_body(j);
-            switch(op) {
-            case 0: car->flags=value; break;
-            case 1: car->flags|=0x80000000U>>value; break;
-            case 2: car->flags&=~(0x80000000U>>value); break;
-            case 3: car->flags|=value; break;
-            case 4: car->flags&=~value; break;
+            switch (op) {
+            case 0: car->flags = value; break;
+            case 1: car->flags |= 0x80000000U >> value; break;
+            case 2: car->flags &= ~(0x80000000U >> value); break;
+            case 3: car->flags |= value; break;
+            case 4: car->flags &= ~value; break;
             default: OSReport("Action Error\n"); break;
             }
         }
@@ -913,18 +960,27 @@ for(i=first;i<=end;i++) {
     }
     case 10: {
         s32 selector, first, op, value, end;
-        selector=(s32)trigger->first_operand; op=(s32)trigger->second_operand; value=trigger->third_operand;
-        if(selector==99) {end=scenario_racer_count-1;first=0;}
-        else if(selector==98) {end=scenario_racer_count-1;first=1;}
-        else {end=selector;first=selector;}
-        for(j=first;j<=end;j++) {
-            Car *racer=car_get_data(j);
-            switch(op) {
-            case 0: racer->flags=value; break;
-            case 1: racer->flags|=0x80000000U>>value; break;
-            case 2: racer->flags&=~(0x80000000U>>value); break;
-            case 3: racer->flags|=value; break;
-            case 4: racer->flags&=~value; break;
+        selector = (s32)trigger->first_operand;
+        op = (s32)trigger->second_operand;
+        value = trigger->third_operand;
+        if (selector == 99) {
+            end = scenario_racer_count - 1;
+            first = 0;
+        } else if (selector == 98) {
+            end = scenario_racer_count - 1;
+            first = 1;
+        } else {
+            end = selector;
+            first = selector;
+        }
+        for (j = first; j <= end; j++) {
+            Car *racer = car_get_data(j);
+            switch (op) {
+            case 0: racer->flags = value; break;
+            case 1: racer->flags |= 0x80000000U >> value; break;
+            case 2: racer->flags &= ~(0x80000000U >> value); break;
+            case 3: racer->flags |= value; break;
+            case 4: racer->flags &= ~value; break;
             default: OSReport("Action Error\n"); break;
             }
         }
@@ -933,235 +989,262 @@ for(i=first;i<=end;i++) {
     case 11: {
         u32 value;
         s32 first, end;
-        first=(s32)trigger->first_operand; value=(u32)trigger->second_operand;
-        if(first==99) {end=scenario_racer_count-1;first=0;}
-        else if(first==98) {end=scenario_racer_count-1;first=1;}
-        else end=first;
-        for(i=first;i<=end;i++) {
-            void *racer=car_get_data(i);
-            car_set_override_color(racer,value);
+        first = (s32)trigger->first_operand;
+        value = (u32)trigger->second_operand;
+        if (first == 99) {
+            end = scenario_racer_count - 1;
+            first = 0;
+        } else if (first == 98) {
+            end = scenario_racer_count - 1;
+            first = 1;
+        } else end = first;
+        for (i = first; i <= end; i++) {
+            void *racer = car_get_data(i);
+            car_set_override_color(racer, value);
         }
         break;
     }
     case 12: {
-        f32 x=trigger->second_operand;
-        f32 z=trigger->float_operand;
-        f32 y=trigger->third_operand;
+        f32 x = trigger->second_operand;
+        f32 z = trigger->float_operand;
+        f32 y = trigger->third_operand;
         CarBody *car;
         u32 flags;
-        index=(s32)trigger->first_operand;
+        index = (s32)trigger->first_operand;
         car = car_get_body(index);
         car_get_progress(index);
-        flags=car_get_flags(index);
-        car_place_on_course(car,y,z,1.0f,x,-1);
+        flags = car_get_flags(index);
+        car_place_on_course(car, y, z, 1.0f, x, -1);
         car_init_ranking_without_race();
-        car->flags=flags|(car->flags & BODY_RUNNING);
+        car->flags = flags | (car->flags & BODY_RUNNING);
         break;
     }
     case 13: {
-        f32 x=trigger->second_operand;
-        f32 z=trigger->float_operand;
-        f32 y=trigger->third_operand;
+        f32 x = trigger->second_operand;
+        f32 z = trigger->float_operand;
+        f32 y = trigger->third_operand;
         CarBody *car;
         u32 flags;
         f32 result;
         Vec3 pos;
         s32 entry;
-        index=(s32)trigger->first_operand;
+        index = (s32)trigger->first_operand;
         car = car_get_body(index);
         car_get_progress(index);
-        flags=car_get_flags(index);
-        entry=coli_find_sect_at_distance(&result, x, 0);
+        flags = car_get_flags(index);
+        entry = coli_find_sect_at_distance(&result, x, 0);
         coli_calc_road_frames(result, entry, 0);
-        coli_get_road_point(coli_get_state()->probes,z,&pos);
-        car_place_on_course(car,y,pos.x,pos.y,pos.z,entry);
+        coli_get_road_point(coli_get_state()->probes, z, &pos);
+        car_place_on_course(car, y, pos.x, pos.y, pos.z, entry);
         car_init_ranking_without_race();
-        car->flags=flags|(car->flags & BODY_RUNNING);
+        car->flags = flags | (car->flags & BODY_RUNNING);
         break;
     }
     case 14: {
         s32 first, i, op, value, end;
-        first=(s32)trigger->first_operand; op=(s32)trigger->second_operand; value=trigger->third_operand;
-        if(first==99) {end=scenario_racer_count-1;first=0;}
-        else if(first==98) {end=scenario_racer_count-1;first=1;}
-        else end=first;
+        first = (s32)trigger->first_operand;
+        op = (s32)trigger->second_operand;
+        value = trigger->third_operand;
+        if (first == 99) {
+            end = scenario_racer_count - 1;
+            first = 0;
+        } else if (first == 98) {
+            end = scenario_racer_count - 1;
+            first = 1;
+        } else end = first;
         {
-for(i=first;i<=end;i++) {
-            CpuDriver *control=car_get_body(i)->cpu_driver;
-            switch(op) {
-            case -99: control->flags|=value; break;
-            case -98: control->flags&=~value; break;
-            case 0: control->flags&=~1;control->mode=0;break;
-            default: control->flags|=1;control->mode=op;break;
+            for (i = first; i <= end; i++) {
+                CpuDriver *control = car_get_body(i)->cpu_driver;
+                switch (op) {
+                case -99: control->flags |= value; break;
+                case -98: control->flags &= ~value; break;
+                case 0:
+                    control->flags &= ~1;
+                    control->mode = 0;
+                    break;
+                default:
+                    control->flags |= 1;
+                    control->mode = op;
+                    break;
+                }
             }
         }
-}
         break;
     }
     case 15:
-        op=(s32)trigger->first_operand; index=(s32)trigger->second_operand;
-        switch(op) {
-        case 0: story_progress.rival_car=index;break;
-        case 1: story_progress.show_rank_tags=index;break;
-        default: OSReport("Action Error\n");break;
+        op = (s32)trigger->first_operand;
+        index = (s32)trigger->second_operand;
+        switch (op) {
+        case 0: story_progress.rival_car = index; break;
+        case 1: story_progress.show_rank_tags = index; break;
+        default: OSReport("Action Error\n"); break;
         }
         break;
     case 16: {
         CarBody *car = car_get_body((s32)trigger->first_operand);
-        Vec3 a=car->momentum;
-        Vec3 b=car->angular_momentum;
-        f32 x=car->engine_speed;
-        f32 y=car->speed;
+        Vec3 a = car->momentum;
+        Vec3 b = car->angular_momentum;
+        f32 x = car->engine_speed;
+        f32 y = car->speed;
         car_phys_crash(car);
-        car->engine_speed=x;car->speed=y;
-        car->momentum=a;car->angular_momentum=b;
+        car->engine_speed = x;
+        car->speed = y;
+        car->momentum = a;
+        car->angular_momentum = b;
         break;
     }
     case 17:
-        op=(s32)trigger->first_operand; index=(s32)trigger->second_operand;
-        switch(op) {
+        op = (s32)trigger->first_operand;
+        index = (s32)trigger->second_operand;
+        switch (op) {
         case 0:
-            if(index<8) hud_story_source.timer=&context->timers[index];
+            if (index < 8) hud_story_source.timer = &context->timers[index];
             else OSReport("Action Error\n");
             break;
-        case 1: hud_story_source.speed=&(car_get_body(index))->speed;break;
-        case 2: hud_story_source.progress=car_get_body(index)->progress;break;
-        case 3: hud_story_source.race_state=scenario_race_state;break;
-        case 4: hud_story_source.speed_target_or_slot=index;break;
-        case 5: hud_story_source.anim_time_offset=(f32 *)trigger->second_operand;break;
-        default: OSReport("Action Error\n");break;
+        case 1: hud_story_source.speed = &(car_get_body(index))->speed; break;
+        case 2: hud_story_source.progress = car_get_body(index)->progress; break;
+        case 3: hud_story_source.race_state = scenario_race_state; break;
+        case 4: hud_story_source.speed_target_or_slot = index; break;
+        case 5: hud_story_source.anim_time_offset = (f32 *)trigger->second_operand; break;
+        default: OSReport("Action Error\n"); break;
         }
         break;
     case 18:
-        if(trigger->first_operand) car_set_all_cpu_control();
+        if (trigger->first_operand) car_set_all_cpu_control();
         else car_restore_all_player_control();
         break;
     case 19:
-        op=(s32)trigger->first_operand; index=(s32)trigger->second_operand;
-        switch(op) {
-        case 0: camera_set_view_state(0,index);break;
-        default: OSReport("Action Error\n");break;
+        op = (s32)trigger->first_operand;
+        index = (s32)trigger->second_operand;
+        switch (op) {
+        case 0: camera_set_view_state(0, index); break;
+        default: OSReport("Action Error\n"); break;
         }
         break;
     case 21: {
         u32 *flags;
-        s32 op,value;
-        flags=(u32 *)trigger->second_operand; op=(s32)trigger->first_operand; value=trigger->third_operand;
-        switch((intptr_t)flags) {
-        case 0: flags=&context->result_flags;break;
-        case 1: flags=&context->event_flags;break;
-        case 2: flags=&scenario_race_state->flags;break;
+        s32 op, value;
+        flags = (u32 *)trigger->second_operand;
+        op = (s32)trigger->first_operand;
+        value = trigger->third_operand;
+        switch ((intptr_t)flags) {
+        case 0: flags = &context->result_flags; break;
+        case 1: flags = &context->event_flags; break;
+        case 2: flags = &scenario_race_state->flags; break;
         }
-        switch(op) {
-        case 0: *flags=value;break;
-        case 1: *flags|=0x80000000U>>value;break;
-        case 2: *flags&=~(0x80000000U>>value);break;
-        case 3: *flags|=value;break;
-        case 4: *flags&=~value;break;
-        default: OSReport("Action Error\n");break;
+        switch (op) {
+        case 0: *flags = value; break;
+        case 1: *flags |= 0x80000000U >> value; break;
+        case 2: *flags &= ~(0x80000000U >> value); break;
+        case 3: *flags |= value; break;
+        case 4: *flags &= ~value; break;
+        default: OSReport("Action Error\n"); break;
         }
         break;
     }
     case 22: {
         struct ADXTHandle *handle;
         s32 op, extra, value;
-        extra=trigger->third_operand;op=(s32)trigger->first_operand;value=(s32)trigger->second_operand;
-        if(extra==0) handle=sound_streams->bgm;
-        else handle=sound_streams->voice;
-        switch(op) {
+        extra = trigger->third_operand;
+        op = (s32)trigger->first_operand;
+        value = (s32)trigger->second_operand;
+        if (extra == 0) handle = sound_streams->bgm;
+        else handle = sound_streams->voice;
+        switch (op) {
         case 0:
 #if VERSION != VERSION_JPN
-            if(!scenario_sounds_muted && !game_is_pause_flag_set())
+            if (!scenario_sounds_muted && !game_is_pause_flag_set())
 #endif
                 sound_se_play(value);
             break;
         case 1:
 #if VERSION != VERSION_JPN
-            if(!scenario_sounds_muted && !game_is_pause_flag_set())
+            if (!scenario_sounds_muted && !game_is_pause_flag_set())
 #endif
                 sound_bgm_play(handle, (u32)((u8)value));
             break;
-        case 2: sound_fade_flags|=value;break;
+        case 2: sound_fade_flags |= value; break;
         }
         break;
     }
     case 23: {
         s32 op;
         f32 amount;
-        op=(s32)trigger->first_operand;amount=trigger->float_operand;
+        op = (s32)trigger->first_operand;
+        amount = trigger->float_operand;
 #if VERSION == VERSION_JPN
-        switch(op) {
+        switch (op) {
         case 0:
             scenario_fade_modes = SCENARIO_FADE_NONE;
-            scenario_fade_alphas=scenario_fade_speeds=0.0f;
+            scenario_fade_alphas = scenario_fade_speeds = 0.0f;
             break;
         case 1:
             scenario_fade_modes = SCENARIO_FADE_OUT;
-            scenario_fade_alphas=0.0f;
-            scenario_fade_speeds=amount;
+            scenario_fade_alphas = 0.0f;
+            scenario_fade_speeds = amount;
             break;
         case 2:
             scenario_fade_modes = SCENARIO_FADE_IN;
-            scenario_fade_alphas=1.0f;
-            scenario_fade_speeds=-amount;
+            scenario_fade_alphas = 1.0f;
+            scenario_fade_speeds = -amount;
             break;
         }
 #else
-        switch(op) {
+        switch (op) {
         case 0: {
-            static const GXColor color={0, 0, 0, 0};
-            u32 slot=(u8)(scenario_fade_slot);
-            scenario_fade_colors[slot]=color;
+            static const GXColor color = {0, 0, 0, 0};
+            u32 slot = (u8)(scenario_fade_slot);
+            scenario_fade_colors[slot] = color;
             scenario_fade_modes[slot] = SCENARIO_FADE_NONE;
-            scenario_fade_speeds[slot]=0.0f;
-            scenario_fade_alphas[slot]=0.0f;
+            scenario_fade_speeds[slot] = 0.0f;
+            scenario_fade_alphas[slot] = 0.0f;
             break;
         }
         case 1: {
-            static const GXColor color={0, 0, 0, 0};
-            u32 slot=(u8)(scenario_fade_slot);
-            scenario_fade_colors[slot]=color;
+            static const GXColor color = {0, 0, 0, 0};
+            u32 slot = (u8)(scenario_fade_slot);
+            scenario_fade_colors[slot] = color;
             scenario_fade_modes[slot] = SCENARIO_FADE_OUT;
-            scenario_fade_alphas[slot]=0.0f;
-            scenario_fade_speeds[slot]=amount;
+            scenario_fade_alphas[slot] = 0.0f;
+            scenario_fade_speeds[slot] = amount;
             break;
         }
         case 2: {
-            static const GXColor color={0, 0, 0, 0};
-            u32 slot=(u8)(scenario_fade_slot);
-            scenario_fade_colors[slot]=color;
+            static const GXColor color = {0, 0, 0, 0};
+            u32 slot = (u8)(scenario_fade_slot);
+            scenario_fade_colors[slot] = color;
             scenario_fade_modes[slot] = SCENARIO_FADE_IN;
-            scenario_fade_alphas[slot]=1.0f;
-            scenario_fade_speeds[slot]=-amount;
+            scenario_fade_alphas[slot] = 1.0f;
+            scenario_fade_speeds[slot] = -amount;
             break;
         }
         case 4: {
-            static const GXColor color={0x40, 0, 0, 0};
-            u32 slot=(u8)(scenario_fade_slot);
-            scenario_fade_colors[slot]=color;
+            static const GXColor color = {0x40, 0, 0, 0};
+            u32 slot = (u8)(scenario_fade_slot);
+            scenario_fade_colors[slot] = color;
             scenario_fade_modes[slot] = SCENARIO_FADE_IN;
-            scenario_fade_alphas[slot]=1.0f;
-            scenario_fade_speeds[slot]=-amount;
+            scenario_fade_alphas[slot] = 1.0f;
+            scenario_fade_speeds[slot] = -amount;
             break;
         }
         case 3: {
-            static const GXColor color={0x40, 0, 0, 0};
-            u32 slot=(u8)(scenario_fade_slot);
-            scenario_fade_colors[slot]=color;
+            static const GXColor color = {0x40, 0, 0, 0};
+            u32 slot = (u8)(scenario_fade_slot);
+            scenario_fade_colors[slot] = color;
             scenario_fade_modes[slot] = SCENARIO_FADE_OUT;
-            scenario_fade_alphas[slot]=0.0f;
-            scenario_fade_speeds[slot]=amount;
+            scenario_fade_alphas[slot] = 0.0f;
+            scenario_fade_speeds[slot] = amount;
             break;
         }
         }
         scenario_fade_slot++;
-        if(scenario_fade_slot>=2) scenario_fade_slot--;
+        if (scenario_fade_slot >= 2) scenario_fade_slot--;
 #endif
         break;
     }
-    case 24: race_select.class_id=trigger->first_operand;break;
+    case 24: race_select.class_id = trigger->first_operand; break;
     }
 #if VERSION != VERSION_JPN
-    if(scenario_sounds_muted) sound_pending_flags &= ~SOUND_PENDING_RETIRE;
+    if (scenario_sounds_muted) sound_pending_flags &= ~SOUND_PENDING_RETIRE;
 #endif
 }

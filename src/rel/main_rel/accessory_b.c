@@ -606,24 +606,21 @@ void check_draw_marker_tag(void *mtx, struct Vec3 *normal, char *text, void *mod
         text[0x10] = 0;
         model = ord_tbl_alloc_node(0x50);
         if (model != 0) {
-{
-    Vec3 origin = {0.0f, 0.0f, 0.0f};
-    DisplayData *data = model;
-            mathutil_mtxA_to_mtx(data->mtx);
-            data->scale = 1.0f / distance_scale;
-            data->node.drawFunc = check_draw_tag_text;
-            strcpy(data->text, (const char *)text);
-            ord_tbl_insert_node(ord_tbl_get_entry_for_pos(&origin), &data->node);
-}
+            {
+                Vec3 origin = {0.0f, 0.0f, 0.0f};
+                DisplayData *data = model;
+                mathutil_mtxA_to_mtx(data->mtx);
+                data->scale = 1.0f / distance_scale;
+                data->node.drawFunc = check_draw_tag_text;
+                strcpy(data->text, (const char *)text);
+                ord_tbl_insert_node(ord_tbl_get_entry_for_pos(&origin), &data->node);
+            }
         }
     } else {
         gxutil_load_pos_nrm_mtxA();
         objput_draw_model(model);
     }
 }
-
-
-
 
 void check_setup_tag_ortho(const FontDrawPacket *packet, FontVertex *vertices) {
     Mtx44 out;

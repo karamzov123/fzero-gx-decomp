@@ -501,9 +501,9 @@ void customize_editor_move_cursor(void) {
         customize_editor_cursor_moved = 1;
 #endif
     } else if ((x > 0.25f && customize_editor_repeat_frame % (customize_editor_window.zoom + 6) == 0) ||
-               (x > 0.6f && customize_editor_repeat_frame % (customize_editor_window.zoom + 4) == 0) ||
-               (x > 0.95f && customize_editor_repeat_frame % 4 == 0) ||
-               PAD_BIT(pad_buttons[customize_editor_window.port].repeat.buttons, PAD_RIGHT)) {
+        (x > 0.6f && customize_editor_repeat_frame % (customize_editor_window.zoom + 4) == 0) ||
+        (x > 0.95f && customize_editor_repeat_frame % 4 == 0) ||
+        PAD_BIT(pad_buttons[customize_editor_window.port].repeat.buttons, PAD_RIGHT)) {
         moved = 1;
         editor->x = CLAMP_LOW_FIRST(editor->x + 1, 1, 62);
 #if VERSION != VERSION_JPN
@@ -521,9 +521,9 @@ void customize_editor_move_cursor(void) {
         customize_editor_cursor_moved = 1;
 #endif
     } else if ((y < -0.25f && customize_editor_repeat_frame % (customize_editor_window.zoom + 6) == 0) ||
-               (y < -0.6f && customize_editor_repeat_frame % (customize_editor_window.zoom + 4) == 0) ||
-               (y < -0.95f && customize_editor_repeat_frame % 4 == 0) ||
-               PAD_BIT(pad_buttons[customize_editor_window.port].repeat.buttons, PAD_DOWN)) {
+        (y < -0.6f && customize_editor_repeat_frame % (customize_editor_window.zoom + 4) == 0) ||
+        (y < -0.95f && customize_editor_repeat_frame % 4 == 0) ||
+        PAD_BIT(pad_buttons[customize_editor_window.port].repeat.buttons, PAD_DOWN)) {
         moved = 1;
         editor->y = CLAMP_LOW_FIRST(editor->y + 1, 1, 62);
 #if VERSION != VERSION_JPN

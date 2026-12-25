@@ -1063,111 +1063,111 @@ void StarterDisp(void *context) {
     state = &starter_states[camera_get_current_view()];
     is_four_view = 0;
     if (state->hidden == 0 && (s16)camera_get_current_view_kind() == 1) {
-    switch (replay_is_playing()) {
-    case 0:
-    if (camera_get_view_count() == 4) is_four_view = 1;
-    light_apply_set(0);
-    mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate(&state->pos);
-    mathutil_mtxA_rotate_y(state->rot_y);
-    mathutil_mtxA_mult_right(state->mtx);
-    gxutil_load_pos_nrm_mtxA();
-    gxutil_draw_noop();
-    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS));
-    gx_cache_set_num_tev_stages(1);
-    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR_NULL);
-    gx_cache_set_tev_op(GX_TEVSTAGE0, GX_PASSCLR);
-    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_ZERO, GX_BL_ONE, GX_LO_CLEAR);
-    gx_cache_set_z_mode(1, GX_ALWAYS, 1);
-    gx_cache_set_cull_mode(GX_CULL_FRONT);
-    for (i = 0; i < 6; i++) {
-        face = &starter_box_faces[i];
-        vertices = (Vec3 *)starter_box_vertices;
-        loc[0] = vertices[face->corner[0]];
-        loc[1] = vertices[face->corner[1]];
-        loc[2] = vertices[face->corner[2]];
-        loc[3] = vertices[face->corner[3]];
-        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-        GXPosition3f32(loc[0].x, loc[0].y, loc[0].z);
-        GXPosition3f32(loc[1].x, loc[1].y, loc[1].z);
-        GXPosition3f32(loc[2].x, loc[2].y, loc[2].z);
-        GXPosition3f32(loc[3].x, loc[3].y, loc[3].z);
-    }
-    gx_cache_set_cull_mode(GX_CULL_NONE);
-    objput_set_z_mode(1, GX_LESS, 1);
-    models = scene_models;
-    for (pass = STARTER_PASS_NORMAL; pass <= (is_four_view ? STARTER_PASS_MIRRORED : STARTER_PASS_CENTER); pass++) {
-        mathutil_mtxA_from_mtxB();
-        mathutil_mtxA_translate(&state->pos);
-        mathutil_mtxA_rotate_y(state->rot_y);
-        mathutil_mtxA_mult_right(state->mtx);
-        if (pass == STARTER_PASS_MIRRORED) {
-            mathutil_mtxA_scale_xyz(-1.0f, 1.0f, 1.0f);
-            av_disp_set_cull_flip(1);
-        }
-        mathutil_mtxA_push();
-        if (pass != STARTER_PASS_CENTER) {
-            if (is_four_view == 0 || pass != STARTER_PASS_NORMAL) {
-                mathutil_mtxA_peek();
-                mathutil_mtxA_rotate_x((s16)(((game_frame_count % 300) << 16) / 300));
-                if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
-                gxutil_load_pos_nrm_mtxA();
-                objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[1].model);
+        switch (replay_is_playing()) {
+        case 0:
+            if (camera_get_view_count() == 4) is_four_view = 1;
+            light_apply_set(0);
+            mathutil_mtxA_from_mtxB();
+            mathutil_mtxA_translate(&state->pos);
+            mathutil_mtxA_rotate_y(state->rot_y);
+            mathutil_mtxA_mult_right(state->mtx);
+            gxutil_load_pos_nrm_mtxA();
+            gxutil_draw_noop();
+            gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS));
+            gx_cache_set_num_tev_stages(1);
+            gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR_NULL);
+            gx_cache_set_tev_op(GX_TEVSTAGE0, GX_PASSCLR);
+            gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_ZERO, GX_BL_ONE, GX_LO_CLEAR);
+            gx_cache_set_z_mode(1, GX_ALWAYS, 1);
+            gx_cache_set_cull_mode(GX_CULL_FRONT);
+            for (i = 0; i < 6; i++) {
+                face = &starter_box_faces[i];
+                vertices = (Vec3 *)starter_box_vertices;
+                loc[0] = vertices[face->corner[0]];
+                loc[1] = vertices[face->corner[1]];
+                loc[2] = vertices[face->corner[2]];
+                loc[3] = vertices[face->corner[3]];
+                GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+                GXPosition3f32(loc[0].x, loc[0].y, loc[0].z);
+                GXPosition3f32(loc[1].x, loc[1].y, loc[1].z);
+                GXPosition3f32(loc[2].x, loc[2].y, loc[2].z);
+                GXPosition3f32(loc[3].x, loc[3].y, loc[3].z);
             }
-            mathutil_mtxA_peek();
-            mathutil_mtxA_rotate_x((s16)(-((game_frame_count % 300) << 16) / 300));
-            if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
-            gxutil_load_pos_nrm_mtxA();
-            objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[2].model);
-            mathutil_mtxA_peek();
-            mathutil_mtxA_rotate_x((s16)(-((game_frame_count % 100) << 16) / 100));
-            if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
-            gxutil_load_pos_nrm_mtxA();
-            objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[3].model);
-            mathutil_mtxA_peek();
-            mathutil_mtxA_rotate_x((s16)(((game_frame_count % 60) << 16) / 60));
-            if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
-            gxutil_load_pos_nrm_mtxA();
-            objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[4].model);
-            mathutil_mtxA_peek();
-            if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
-            gxutil_load_pos_nrm_mtxA();
-            objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[5].model);
+            gx_cache_set_cull_mode(GX_CULL_NONE);
+            objput_set_z_mode(1, GX_LESS, 1);
+            models = scene_models;
+            for (pass = STARTER_PASS_NORMAL; pass <= (is_four_view ? STARTER_PASS_MIRRORED : STARTER_PASS_CENTER); pass++) {
+                mathutil_mtxA_from_mtxB();
+                mathutil_mtxA_translate(&state->pos);
+                mathutil_mtxA_rotate_y(state->rot_y);
+                mathutil_mtxA_mult_right(state->mtx);
+                if (pass == STARTER_PASS_MIRRORED) {
+                    mathutil_mtxA_scale_xyz(-1.0f, 1.0f, 1.0f);
+                    av_disp_set_cull_flip(1);
+                }
+                mathutil_mtxA_push();
+                if (pass != STARTER_PASS_CENTER) {
+                    if (is_four_view == 0 || pass != STARTER_PASS_NORMAL) {
+                        mathutil_mtxA_peek();
+                        mathutil_mtxA_rotate_x((s16)(((game_frame_count % 300) << 16) / 300));
+                        if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
+                        gxutil_load_pos_nrm_mtxA();
+                        objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[1].model);
+                    }
+                    mathutil_mtxA_peek();
+                    mathutil_mtxA_rotate_x((s16)(-((game_frame_count % 300) << 16) / 300));
+                    if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
+                    gxutil_load_pos_nrm_mtxA();
+                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[2].model);
+                    mathutil_mtxA_peek();
+                    mathutil_mtxA_rotate_x((s16)(-((game_frame_count % 100) << 16) / 100));
+                    if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
+                    gxutil_load_pos_nrm_mtxA();
+                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[3].model);
+                    mathutil_mtxA_peek();
+                    mathutil_mtxA_rotate_x((s16)(((game_frame_count % 60) << 16) / 60));
+                    if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
+                    gxutil_load_pos_nrm_mtxA();
+                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[4].model);
+                    mathutil_mtxA_peek();
+                    if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
+                    gxutil_load_pos_nrm_mtxA();
+                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[5].model);
+                }
+                if (pass == STARTER_PASS_NORMAL) {
+                    mathutil_mtxA_from_identity();
+                    objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
+                    mathutil_mtxA_peek();
+                    mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * state->angle);
+                    if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
+                    gxutil_load_pos_nrm_mtxA();
+                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[6].model);
+                } else if (pass == STARTER_PASS_CENTER) {
+                    mathutil_mtxA_from_identity();
+                    objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
+                    mathutil_mtxA_peek();
+                    mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * state->angle);
+                    gxutil_load_pos_nrm_mtxA();
+                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[18].model);
+                    mathutil_mtxA_peek();
+                    mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * state->angle);
+                    gxutil_load_pos_nrm_mtxA();
+                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[7].model);
+                } else if (pass == STARTER_PASS_MIRRORED) {
+                    mathutil_mtxA_from_translate_xyz(1.0f, 0.0f, 0.0f);
+                    mathutil_mtxA_scale_xyz(-1.0f, 1.0f, 1.0f);
+                    objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
+                    mathutil_mtxA_peek();
+                    mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * state->angle);
+                    if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
+                    gxutil_load_pos_nrm_mtxA();
+                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[6].model);
+                }
+                mathutil_mtxA_pop();
+                if (pass == STARTER_PASS_MIRRORED) av_disp_set_cull_flip(0);
+            }
+            objput_set_z_mode(1, GX_LEQUAL, 1);
         }
-        if (pass == STARTER_PASS_NORMAL) {
-            mathutil_mtxA_from_identity();
-            objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
-            mathutil_mtxA_peek();
-            mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * state->angle);
-            if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
-            gxutil_load_pos_nrm_mtxA();
-            objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[6].model);
-        } else if (pass == STARTER_PASS_CENTER) {
-            mathutil_mtxA_from_identity();
-            objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
-            mathutil_mtxA_peek();
-            mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * state->angle);
-            gxutil_load_pos_nrm_mtxA();
-            objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[18].model);
-            mathutil_mtxA_peek();
-            mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * state->angle);
-            gxutil_load_pos_nrm_mtxA();
-            objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[7].model);
-        } else if (pass == STARTER_PASS_MIRRORED) {
-            mathutil_mtxA_from_translate_xyz(1.0f, 0.0f, 0.0f);
-            mathutil_mtxA_scale_xyz(-1.0f, 1.0f, 1.0f);
-            objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
-            mathutil_mtxA_peek();
-            mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * state->angle);
-            if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
-            gxutil_load_pos_nrm_mtxA();
-            objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[6].model);
-        }
-        mathutil_mtxA_pop();
-        if (pass == STARTER_PASS_MIRRORED) av_disp_set_cull_flip(0);
-    }
-    objput_set_z_mode(1, GX_LEQUAL, 1);
-    }
     }
 }
 
@@ -1345,8 +1345,19 @@ static inline f32 rain_rand15_to_spread(s32 k) {
 }
 
 void rain_spawn_drop(RainMotion *entry, RainLine *line, GXColor col, GXColor col2, Vec3 *pos,
-                 Vec3 *up, Vec3 *dir, Vec3 *side) {
-    f32 b; f32 c; f32 a; f32 d; Vec3 acc; s32 k; f32 dist; f32 scale_up; f32 m; f32 scale_side; f32 r; f32 s;
+    Vec3 *up, Vec3 *dir, Vec3 *side) {
+    f32 b;
+    f32 c;
+    f32 a;
+    f32 d;
+    Vec3 acc;
+    s32 k;
+    f32 dist;
+    f32 scale_up;
+    f32 m;
+    f32 scale_side;
+    f32 r;
+    f32 s;
     if ((s32)camera_get_view_count() <= 2) {
         get_perspective(&a, &b, &c, &d);
         acc = *pos;
@@ -1398,7 +1409,7 @@ static inline void rain_get_view_axes_inline(u32 id, Vec3 *pos, Vec3 *up, Vec3 *
 
 /* the body of rain_spawn_drop, which retail inlines here */
 static inline void rain_spawn_drop_inline(RainMotion *entry, RainLine *p, u8 *col, u8 *col2, Vec3 *pos,
-                                    Vec3 *up, Vec3 *dir, Vec3 *side) {
+    Vec3 *up, Vec3 *dir, Vec3 *side) {
     f32 b;
     f32 c;
     f32 a;

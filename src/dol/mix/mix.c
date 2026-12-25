@@ -296,7 +296,7 @@ u32 MIXGetSoundMode(void) {
 }
 
 void MIXInitChannel(AXVPB *voice, u32 mode, int input, int aux_a, int aux_b, int pan, int surround_pan,
-                 int fader) {
+    int fader) {
     struct MIXChannel *channel;
     BOOL enabled;
     u16 mixer_control;
@@ -356,9 +356,9 @@ void MIXInitChannel(AXVPB *voice, u32 mode, int input, int aux_a, int aux_b, int
             channel->vAS = __MIXGetVolume(channel->aux_a + channel->pan_attens[3] - 30);
         } else {
             channel->vAL = __MIXGetVolume(channel->fader + channel->aux_a + channel->pan_attens[0] +
-                                          channel->pan_attens[2]);
+                channel->pan_attens[2]);
             channel->vAR = __MIXGetVolume(channel->fader + channel->aux_a + channel->pan_attens[1] +
-                                          channel->pan_attens[2]);
+                channel->pan_attens[2]);
             channel->vAS =
                 __MIXGetVolume(channel->fader + channel->aux_a + channel->pan_attens[3] - 30);
         }
@@ -370,9 +370,9 @@ void MIXInitChannel(AXVPB *voice, u32 mode, int input, int aux_a, int aux_b, int
             channel->vBS = __MIXGetVolume(channel->aux_b + channel->pan_attens[3] - 30);
         } else {
             channel->vBL = __MIXGetVolume(channel->fader + channel->aux_b + channel->pan_attens[0] +
-                                          channel->pan_attens[2]);
+                channel->pan_attens[2]);
             channel->vBR = __MIXGetVolume(channel->fader + channel->aux_b + channel->pan_attens[1] +
-                                          channel->pan_attens[2]);
+                channel->pan_attens[2]);
             channel->vBS =
                 __MIXGetVolume(channel->fader + channel->aux_b + channel->pan_attens[3] - 30);
         }
@@ -393,13 +393,13 @@ void MIXInitChannel(AXVPB *voice, u32 mode, int input, int aux_a, int aux_b, int
                 __MIXGetVolume(channel->aux_a + channel->pan_attens[5] + channel->pan_attens[3]);
         } else {
             channel->vAL = __MIXGetVolume(channel->fader + channel->aux_a + channel->pan_attens[0] +
-                                          channel->pan_attens[2]);
+                channel->pan_attens[2]);
             channel->vAR = __MIXGetVolume(channel->fader + channel->aux_a + channel->pan_attens[1] +
-                                          channel->pan_attens[2]);
+                channel->pan_attens[2]);
             channel->vAS = __MIXGetVolume(channel->fader + channel->aux_a + channel->pan_attens[4] +
-                                          channel->pan_attens[3]);
+                channel->pan_attens[3]);
             channel->vBS = __MIXGetVolume(channel->fader + channel->aux_a + channel->pan_attens[5] +
-                                          channel->pan_attens[3]);
+                channel->pan_attens[3]);
         }
         mixer_control |= MIXER_DPL2;
         break;

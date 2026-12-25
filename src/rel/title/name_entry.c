@@ -628,7 +628,7 @@ void title_name_entry_main_task(void *context) {
         }
         title_name_entry_work->row = 0;
     } else if (PAD_BIT(pad_buttons[title_name_entry_work->port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[title_name_entry_work->port].repeat.analog, PAD_STICK_LEFT) ||
-               PAD_BIT(pad_buttons[title_name_entry_work->port].repeat.analog, PAD_TRIGGER_L)) {
+        PAD_BIT(pad_buttons[title_name_entry_work->port].repeat.analog, PAD_TRIGGER_L)) {
         if (page->cursor == 0) {
             page->cursor = page->count - 1;
         } else {
@@ -636,7 +636,7 @@ void title_name_entry_main_task(void *context) {
         }
         title_name_entry_work->row = 0;
     } else if (PAD_BIT(pad_buttons[title_name_entry_work->port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[title_name_entry_work->port].repeat.analog, PAD_STICK_RIGHT) ||
-               PAD_BIT(pad_buttons[title_name_entry_work->port].repeat.analog, PAD_TRIGGER_R)) {
+        PAD_BIT(pad_buttons[title_name_entry_work->port].repeat.analog, PAD_TRIGGER_R)) {
         if (page->cursor == page->count - 1) {
             page->cursor = 0;
         } else {
@@ -1108,7 +1108,7 @@ s32 title_name_entry_update(void) {
     u32 i;
 
     res = 0;
-        if (FLAG_BIT(title_name_entry_work->flags, 30 /* NAME_ENTRY_REFUSED */)) {
+    if (FLAG_BIT(title_name_entry_work->flags, 30 /* NAME_ENTRY_REFUSED */)) {
         {
             GXColor color = {0x00, 0xFF, 0xFF, 0x00};
 

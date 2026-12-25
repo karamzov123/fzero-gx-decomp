@@ -512,7 +512,7 @@ int sfmpv_NeedSafeDlmRefresh(SfdBufferTransfer *transfer, int current_type, cons
             memcpy(delimiter_bytes, delimiter, 4);
         }
     } else if ((uintptr_t)delimiter >= (uintptr_t)transfer->chunks[1].data &&
-               (uintptr_t)delimiter < (uintptr_t)transfer->chunks[1].data + transfer->chunks[1].len) {
+        (uintptr_t)delimiter < (uintptr_t)transfer->chunks[1].data + transfer->chunks[1].len) {
         int overflow = (int)((uintptr_t)delimiter + 4 - ((uintptr_t)transfer->chunks[1].data + transfer->chunks[1].len));
 
         if (overflow > 0) {
@@ -814,7 +814,7 @@ static inline void sfmpv_GetPicTc(MPVPictureAttributes *picture, SfdTimeCode *ti
 
 /* The time stamp of the first picture of a group, from the time stamp of the packet this picture is in */
 static inline void sfmpv_CalcPts(SfdHandle *handle, MPVPictureAttributes *picture, SfdMpvFrameWork *work,
-                                 SfdPtsEntry *entry, int changed, int *pts) {
+    SfdPtsEntry *entry, int changed, int *pts) {
     int count;
     int rate;
     int span;
@@ -931,7 +931,7 @@ static inline void sfmpv_SaveSeeInf(SfdHandle *handle, SJCK *chunk, int bit_rate
 }
 
 static inline void sfmpv_SetHdrInf(SfdPlaybackSettings *settings, MPVPictureAttributes *picture, int bit_rate,
-                                   int buffer_size) {
+    int buffer_size) {
     settings->width = picture->width;
     settings->height = picture->height;
     settings->macroblocks_per_row = picture->macroblocks_per_row;
@@ -1222,7 +1222,7 @@ static inline int sfmpv_CalcFrameSize(int width, int height) {
 }
 
 static inline void sfmpv_SetPlane(u8 **buffer, int luma_stride, int chroma_stride, int luma_size, int chroma_size,
-                                  MPVPlaneSet *plane) {
+    MPVPlaneSet *plane) {
     plane->luma_stride = luma_stride;
     plane->chroma_stride = chroma_stride;
     plane->planes[2] = *buffer;

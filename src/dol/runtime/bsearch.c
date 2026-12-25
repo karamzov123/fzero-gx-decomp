@@ -4,7 +4,7 @@
 
 /* MSL bsearch */
 void *bsearch(const void *key, const void *table_base, u32 num_members, u32 member_size,
-                  BsearchCompareFunc compare_members) {
+    BsearchCompareFunc compare_members) {
     u32 left;
     u32 right;
     u32 mid;

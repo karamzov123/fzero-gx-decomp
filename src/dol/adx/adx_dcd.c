@@ -71,7 +71,7 @@ static inline s32 decode_info_header(const AdxHeader *header, s32 length, u32 *v
 }
 
 s32 ADX_DecodeInfoAinf(const u8 *buffer, s32 length, s32 *ainf_length, u8 *ainf, s16 *default_out_volume,
-                       s16 *default_pan) {
+    s16 *default_pan) {
     u32 version;
     s32 result;
     s32 required_len;
@@ -112,7 +112,7 @@ s32 ADX_DecodeInfoAinf(const u8 *buffer, s32 length, s32 *ainf_length, u8 *ainf,
 }
 
 s32 ADX_DecodeInfoExLoop(const u8 *buffer, s32 length, s32 *insert_samples, s16 *loop_count, s16 *loop_type,
-                         s32 *start_sample, s32 *start_offset, s32 *end_sample, s32 *end_offset) {
+    s32 *start_sample, s32 *start_offset, s32 *end_sample, s32 *end_offset) {
     u32 version;
     s32 result;
     s32 required_len;
@@ -232,8 +232,8 @@ s32 ADX_DecodeInfoExADPCM2(const u8 *buffer, s32 length, s16 *coefficient) {
 }
 
 s32 ADX_DecodeInfo(const u8 *buffer, s32 length, s16 *data_length, s8 *encoding, s8 *bits_per_sample,
-                   s8 *block_length, s8 *channel_count, s32 *sample_rate, s32 *total_samples,
-                   s32 *samples_per_block) {
+    s8 *block_length, s8 *channel_count, s32 *sample_rate, s32 *total_samples,
+    s32 *samples_per_block) {
     if (length < 16) {
         return -1;
     }

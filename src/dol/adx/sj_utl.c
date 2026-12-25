@@ -29,7 +29,7 @@ static inline int sj_hexstr_to_val(const unsigned char *text, const int *table) 
 }
 
 unsigned char *SJ_SearchTag(const SJCK *source, const char *tag, const char *terminator,
-                           SJCK *result) {
+    SJCK *result) {
     unsigned char *current;
     unsigned char *end;
     unsigned char *start;

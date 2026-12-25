@@ -35,7 +35,7 @@ unsigned long long __strtoull(int base, int max_width, int (*read_proc)(void *, 
 unsigned long __strtoul(int base, int max_width, int (*read_proc)(void *, int, int), void *read_context, int *chars_scanned, int *negative, int *overflow);
 
 unsigned long __strtoul(int base, int max_width, int (*read_proc)(void *, int, int),
-                        void *read_context, int *chars_scanned, int *negative, int *overflow) {
+    void *read_context, int *chars_scanned, int *negative, int *overflow) {
     int scan_state = SCAN_START;
     int count = 0;
     int spaces = 0;
@@ -141,8 +141,8 @@ unsigned long __strtoul(int base, int max_width, int (*read_proc)(void *, int, i
 }
 
 unsigned long long __strtoull(int base, int max_width, int (*read_proc)(void *, int, int),
-                              void *read_context, int *chars_scanned, int *negative,
-                              int *overflow) {
+    void *read_context, int *chars_scanned, int *negative,
+    int *overflow) {
     int scan_state = SCAN_START;
     int count = 0;
     int spaces = 0;

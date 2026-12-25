@@ -91,8 +91,8 @@ s32 ADXB_DecodeHeaderSpsd(AdxBasicDecoder *decoder, u8 *input, s32 input_length)
 }
 
 s32 ADX_DecodeInfoSpsd(SpsdHeader *header, s32 size, s16 *data_offset, s8 *encoding, s8 *bits,
-                s8 *block_align, s8 *channels, s32 *sample_rate, s32 *sample_count,
-                s32 *samples_per_block, s16 *codec) {
+    s8 *block_align, s8 *channels, s32 *sample_rate, s32 *sample_count,
+    s32 *samples_per_block, s16 *codec) {
     u8 bit_size;
 
     *data_offset = header->data_offset * 16;

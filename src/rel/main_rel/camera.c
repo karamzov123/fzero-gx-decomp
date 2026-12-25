@@ -257,7 +257,7 @@ s8 camera_set_type(s8 type, u32 car_index) {
     camera_manager->view_count = num + flag;
 
     for (i = 0, item = game_camera_entries; i < num;
-         i++, item++) {
+        i++, item++) {
         f = get_aspect_ratio();
         mode = (u8)(camera_manager->mode);
         if ((s8)mode == VIEWS_TWO_STACKED || (i == 0 && (s8)mode == VIEWS_THREE_WIDE_FIRST) ||
@@ -442,8 +442,10 @@ void camera_setup_view(u32 view) {
     switch (view) {
     case 0:
         switch (camera_manager->mode) {
-        case VIEWS_ONE: case VIEWS_LIVE: break;
-        case VIEWS_TWO_STACKED: case VIEWS_THREE_WIDE_FIRST:
+        case VIEWS_ONE:
+        case VIEWS_LIVE: break;
+        case VIEWS_TWO_STACKED:
+        case VIEWS_THREE_WIDE_FIRST:
             viewport_y = 0.0f;
             viewport_width = 1.0f;
             viewport_height = 0.5f;
@@ -466,7 +468,10 @@ void camera_setup_view(u32 view) {
             near_z = viewport_x;
             viewport_width = viewport_y;
             break;
-        case VIEWS_THREE_WIDE_THIRD: case VIEWS_THREE_AND_LIVE: case VIEWS_THREE: case VIEWS_FOUR:
+        case VIEWS_THREE_WIDE_THIRD:
+        case VIEWS_THREE_AND_LIVE:
+        case VIEWS_THREE:
+        case VIEWS_FOUR:
             viewport_y = 0.0f;
             viewport_height = 0.5f;
             viewport_x = viewport_y;
@@ -517,7 +522,10 @@ void camera_setup_view(u32 view) {
             viewport_height = 0.5f;
             viewport_x = viewport_y;
             break;
-        case VIEWS_THREE_WIDE_THIRD: case VIEWS_THREE_AND_LIVE: case VIEWS_THREE: case VIEWS_FOUR:
+        case VIEWS_THREE_WIDE_THIRD:
+        case VIEWS_THREE_AND_LIVE:
+        case VIEWS_THREE:
+        case VIEWS_FOUR:
             viewport_x = 0.5f;
             viewport_y = 0.0f;
             far_z = 1.0f;
@@ -540,7 +548,8 @@ void camera_setup_view(u32 view) {
         break;
     case 2:
         switch (camera_manager->mode) {
-        case VIEWS_THREE_WIDE_FIRST: case VIEWS_THREE_WIDE_SECOND:
+        case VIEWS_THREE_WIDE_FIRST:
+        case VIEWS_THREE_WIDE_SECOND:
             viewport_y = 0.5f;
             viewport_x = viewport_y;
             viewport_height = viewport_y;
@@ -552,7 +561,9 @@ void camera_setup_view(u32 view) {
             viewport_width = 1.0f;
             viewport_height = viewport_y;
             break;
-        case VIEWS_THREE_AND_LIVE: case VIEWS_THREE: case VIEWS_FOUR:
+        case VIEWS_THREE_AND_LIVE:
+        case VIEWS_THREE:
+        case VIEWS_FOUR:
             viewport_x = 0.0f;
             viewport_y = 0.5f;
             viewport_height = viewport_y;
@@ -568,7 +579,8 @@ void camera_setup_view(u32 view) {
         break;
     case 3:
         switch (camera_manager->mode) {
-        case VIEWS_THREE_AND_LIVE: case VIEWS_FOUR:
+        case VIEWS_THREE_AND_LIVE:
+        case VIEWS_FOUR:
             viewport_y = 0.5f;
             viewport_x = viewport_y;
             viewport_height = viewport_y;
@@ -1217,9 +1229,9 @@ void camera_set_view_preset_id(u8 index, s16 value) {
                 camera_preset0_track_on = 1;
             }
         } else if (game_camera_entries[index].view_preset == 0 &&
-                   camera_preset0_track_on != 0) {
+            camera_preset0_track_on != 0) {
             sound_send_track_command(index, SND_TRACK_PROGRAM,
-                       sound_car_slots[index].engine_program);
+                sound_car_slots[index].engine_program);
             camera_preset0_track_on = 0;
         }
     }

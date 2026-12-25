@@ -1034,7 +1034,8 @@ void winning_winning_main(void) {
         winning_run_update();
     }
     if ((((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_A) & 1) || ((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_START) & 1)) &&
-        memcard_get_busy_slots() == 0 && winning_input_enabled != 0 || winning_prize_message_started != 0) {
+            memcard_get_busy_slots() == 0 && winning_input_enabled != 0 ||
+        winning_prize_message_started != 0) {
         winning_begin_exit();
     }
     message_shown = game_prize_message.active;
@@ -2381,7 +2382,7 @@ void winning_draw_results(void) {
         sprite_restore_wide_anchor();
         font_reset();
         font_set_type(FONT_ASC_18x18_TIME);
-        font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL); 
+        font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
         font_set_align(TEXT_CENTER);
         font_set_space_scale(0.5f);
         font_set_scale(1.5f, 1.5f);
@@ -2433,14 +2434,14 @@ void winning_draw_results(void) {
             }
         } else {
             memcpy(winning_result_rows, WINNING_TEXT(winning_course_result_rows), count * sizeof(ResultAnimationRow));
-            sprintf(winning_result_rows[0].anim.label, "%s", background_course_names_by_language[sels_get_cup_course(cup,winning_result_page)][main_language]);
+            sprintf(winning_result_rows[0].anim.label, "%s", background_course_names_by_language[sels_get_cup_course(cup, winning_result_page)][main_language]);
             if (!(winning_flags & WINNING_DEBUG_MENU)) {
                 player = &winning_result->player;
                 sprintf(winning_result_rows[1].anim.value, "%d", player->race_places[winning_result_page] + 1);
                 time = player->race_times[winning_result_page];
-                sprintf(winning_result_rows[2].anim.value, "%02d'%02d\"%03d", (time>>20)&255, (time>>12)&255, time&0xFFF);
+                sprintf(winning_result_rows[2].anim.value, "%02d'%02d\"%03d", (time >> 20) & 255, (time >> 12) & 255, time & 0xFFF);
                 time = player->best_lap_times[winning_result_page];
-                sprintf(winning_result_rows[3].anim.value, "%02d'%02d\"%03d", (time>>20)&255, (time>>12)&255, time&0xFFF);
+                sprintf(winning_result_rows[3].anim.value, "%02d'%02d\"%03d", (time >> 20) & 255, (time >> 12) & 255, time & 0xFFF);
                 sprintf(winning_result_rows[4].anim.value, "%d", player->max_speeds[winning_result_page]);
                 sprintf(winning_result_rows[5].anim.value, "%d", player->race_points[winning_result_page]);
                 sprintf(winning_result_rows[6].anim.value, "%d", player->race_destroy_counts[winning_result_page]);
@@ -2470,7 +2471,7 @@ void winning_draw_results(void) {
                 font_enable_uppercase();
 #endif
                 font_set_type(FONT_ASC_18x18_TIME);
-                font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL); 
+                font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
                 font_set_align(TEXT_CENTER | TEXT_MIDDLE);
                 font_set_space_scale(0.5f);
                 font_set_scale(1.44f, 1.44f);
@@ -2481,20 +2482,27 @@ void winning_draw_results(void) {
                 title_x = anim->x;
                 coord = 211.0f + anim->y;
                 font_set_scale(0.84f, 0.84f);
-                font_set_pos(title_x,coord);
+                font_set_pos(title_x, coord);
                 font_printf("%s", WINNING_TEXT(winning_class_names)[winning_class]);
 #if VERSION == VERSION_PAL
                 font_disable_uppercase();
 #endif
             } else {
-                switch (background_index_by_course[sels_get_cup_course(cup,winning_result_page)]) {
-                case BACKGROUND_MUT: case BACKGROUND_COM: case BACKGROUND_COM_S: icon = 0; break;
-                case BACKGROUND_POR: case BACKGROUND_POR_S: icon = 1; break;
-                case BACKGROUND_BIG: case BACKGROUND_BIG_S: icon = 2; break;
-                case BACKGROUND_LIG: case BACKGROUND_LIG_S: icon = 3; break;
-                case BACKGROUND_SAN: case BACKGROUND_SAN_S: icon = 4; break;
+                switch (background_index_by_course[sels_get_cup_course(cup, winning_result_page)]) {
+                case BACKGROUND_MUT:
+                case BACKGROUND_COM:
+                case BACKGROUND_COM_S: icon = 0; break;
+                case BACKGROUND_POR:
+                case BACKGROUND_POR_S: icon = 1; break;
+                case BACKGROUND_BIG:
+                case BACKGROUND_BIG_S: icon = 2; break;
+                case BACKGROUND_LIG:
+                case BACKGROUND_LIG_S: icon = 3; break;
+                case BACKGROUND_SAN:
+                case BACKGROUND_SAN_S: icon = 4; break;
                 case BACKGROUND_FOR: icon = 5; break;
-                case BACKGROUND_FIR: case BACKGROUND_FIR_S: icon = 6; break;
+                case BACKGROUND_FIR:
+                case BACKGROUND_FIR_S: icon = 6; break;
                 case BACKGROUND_CAS: icon = 7; break;
                 case BACKGROUND_MET: icon = 8; break;
                 case BACKGROUND_TOW: icon = 9; break;
@@ -2523,16 +2531,16 @@ void winning_draw_results(void) {
                 panel_y_offset = 23.0f;
             }
             font_reset();
-            font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL); 
+            font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
             font_set_type(FONT_ASC_18x18_TIME);
-            font_set_scale(1.3f,1.3f);
+            font_set_scale(1.3f, 1.3f);
             y = 23.0f + y;
-            font_set_pos(coord,y);
+            font_set_pos(coord, y);
             font_set_align(TEXT_RIGHT | TEXT_BOTTOM);
             font_set_color((GXColor){0x00, 0xFF, 0xFF, 0xFF});
             font_printf("%s", anim->label);
             font_set_space_scale(0.5f);
-            font_set_pos(coord,y);
+            font_set_pos(coord, y);
             font_set_align(TEXT_LEFT | TEXT_BOTTOM);
             font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
             font_printf(" : %s", anim->value);
@@ -2590,7 +2598,7 @@ void winning_draw_results(void) {
                 alpha = PPC_FABS(winning_result_rows[0].anim.x - 320.0f) / 320.0;
                 alpha = clampf(1.0f - alpha, 0.0f, 1.0f);
                 packet.alpha = alpha;
-                sprite_draw_nine_slice_tiled(&packet,18,45,width,panel_height * alpha);
+                sprite_draw_nine_slice_tiled(&packet, 18, 45, width, panel_height * alpha);
             }
             if (winning_result_page == 5 && i == 1) {
                 switch (cup) {

@@ -51,11 +51,11 @@ s32 __CARDIsWritable(CARDControl *card, CARDDir *ent) {
         perm = ent->permission & __CARDPermMask;
         if ((perm & 0x20) &&
             (memcmp(ent->gameName, __CARDDiskNone.gameName, sizeof(ent->gameName)) == 0 &&
-             memcmp(ent->company, __CARDDiskNone.company, sizeof(ent->company)) == 0)) {
+                memcmp(ent->company, __CARDDiskNone.company, sizeof(ent->company)) == 0)) {
             return 0;
         } else if ((perm & 0x40) &&
-                   (memcmp(ent->gameName, __CARDDiskNone.gameName, sizeof(ent->gameName)) == 0 &&
-                    memcmp(ent->company, diskID->company, sizeof(ent->company)) == 0)) {
+            (memcmp(ent->gameName, __CARDDiskNone.gameName, sizeof(ent->gameName)) == 0 &&
+                memcmp(ent->company, diskID->company, sizeof(ent->company)) == 0)) {
             return 0;
         }
     }

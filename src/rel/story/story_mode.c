@@ -4675,7 +4675,7 @@ void story_mode_sel_scn_main(void) {
                     story_mode_next_select_step = STORY_SELECT_DIFFICULTY;
                     story_mode_window_open_speed = -10;
                     for (story_mode_progress->difficulty = 0; story_mode_progress->difficulty < 2 && game_progress_is_chapter_cleared(story_mode_progress->difficulty, story_mode_progress->chapter) != 0;
-                         story_mode_progress->difficulty++) {
+                        story_mode_progress->difficulty++) {
                     }
                     sound_se_play(SE_MENU_DECIDE);
                 } else {
@@ -4708,7 +4708,7 @@ void story_mode_sel_scn_main(void) {
                 story_mode_frame_count = 0;
                 sound_se_play(SE_MENU_MOVE);
             } else if ((PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, PAD_STICK_LEFT)) &&
-                       story_mode_progress->difficulty > 0 && game_progress_is_chapter_owned(story_mode_progress->difficulty - 1, story_mode_progress->chapter) != 0) {
+                story_mode_progress->difficulty > 0 && game_progress_is_chapter_owned(story_mode_progress->difficulty - 1, story_mode_progress->chapter) != 0) {
                 story_mode_progress->difficulty--;
                 story_mode_frame_count = 0;
                 sound_se_play(SE_MENU_MOVE);
@@ -5704,8 +5704,8 @@ void story_mode_disp_chapter_select(void) {
                             game_progress.story[story_mode_progress->difficulty].times[chapter].sec != 0 ||
                             game_progress.story[story_mode_progress->difficulty].times[chapter].ms != 0) {
                             font_printf("%2d'%02d\"%03d\n", game_progress.story[story_mode_progress->difficulty].times[chapter].min,
-                                       game_progress.story[story_mode_progress->difficulty].times[chapter].sec,
-                                       game_progress.story[story_mode_progress->difficulty].times[chapter].ms);
+                                game_progress.story[story_mode_progress->difficulty].times[chapter].sec,
+                                game_progress.story[story_mode_progress->difficulty].times[chapter].ms);
                             return;
                         }
                     }

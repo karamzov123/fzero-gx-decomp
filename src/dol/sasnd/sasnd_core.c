@@ -79,7 +79,7 @@ s32 SndInit(u32 externalMemory, u32 bankRamSize, u32 waveRamSize, u32 bankRam, u
     sndSavedInterrupts = 0;
     sndArqBusy = 0;
     sndState = &snd_state_storage;
-    SndInitState(externalMemory,bankRamSize,waveRamSize,bankRam,aram_base,version);
+    SndInitState(externalMemory, bankRamSize, waveRamSize, bankRam, aram_base, version);
     SndInitTracks();
     if (bankRamSize == 0) return -1;
     if (waveRamSize == 0) return -2;
@@ -96,24 +96,24 @@ s32 SndInit(u32 externalMemory, u32 bankRamSize, u32 waveRamSize, u32 bankRam, u
         sndState->aramBase = ARAlloc(waveRamSize);
         sndState->silenceAddr = sndState->aramBase;
         enabled = OSDisableInterrupts();
-        sndState->bankRam = (uintptr_t)OSAllocFromHeap(__OSCurrHeap,bankRamSize);
+        sndState->bankRam = (uintptr_t)OSAllocFromHeap(__OSCurrHeap, bankRamSize);
         OSRestoreInterrupts(enabled);
     }
     aram_base = OSDisableInterrupts();
-    buffer = OSAllocFromHeap(__OSCurrHeap,0x100);
+    buffer = OSAllocFromHeap(__OSCurrHeap, 0x100);
     OSRestoreInterrupts(aram_base);
     for (i = 0; i < 64; i++) buffer[i] = 0;
     sndArqBusy = 1;
-    ARQPostRequest(&snd_init_arq_request,0,0,1,(uintptr_t)buffer,sndState->silenceAddr,0x100,SndArqFreeCallback);
+    ARQPostRequest(&snd_init_arq_request, 0, 0, 1, (uintptr_t)buffer, sndState->silenceAddr, 0x100, SndArqFreeCallback);
     while (sndArqBusy != 0) {}
     sndArqBusy = 1;
-    ARQPostRequest(&snd_init_arq_request,0,0,1,(uintptr_t)snd_wave_table_ptr,sndState->silenceAddr + 0x100,0x20e0,SndArqCallback);
+    ARQPostRequest(&snd_init_arq_request, 0, 0, 1, (uintptr_t)snd_wave_table_ptr, sndState->silenceAddr + 0x100, 0x20e0, SndArqCallback);
     while (sndArqBusy != 0) {}
     sndState->waveArea[0] = sndState->silenceAddr + 0x21e0;
     sndState->builtinWaveAddr = sndState->silenceAddr + 0x100;
     sndState->bankArea[0] = sndState->bankRam;
-    AXRegisterAuxACallback(0,0);
-    AXRegisterAuxBCallback(0,0);
+    AXRegisterAuxACallback(0, 0);
+    AXRegisterAuxBCallback(0, 0);
     return 0;
 }
 

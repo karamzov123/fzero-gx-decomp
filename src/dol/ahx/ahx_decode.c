@@ -172,7 +172,7 @@ void AhxDecoderReadSamples(AhxBits *bits, AhxStreamInfo *info, s32 *allocation, 
 }
 
 void AhxDecoderReadScaleFactors(AhxBits *bits, AhxStreamInfo *info,
-                 u32 allocation[][32], s32 scfsi[][32], s32 scale_factors[][3][32]) {
+    u32 allocation[][32], s32 scfsi[][32], s32 scale_factors[][3][32]) {
     s32 subband_limit;
     s32 channel_count;
     s32 subband;
@@ -224,7 +224,6 @@ void AhxDecoderReadScaleFactors(AhxBits *bits, AhxStreamInfo *info,
         }
     }
 }
-
 
 int AhxDecoderGetSamplesPerGranule(AhxDecoder *decoder) {
     return 96;

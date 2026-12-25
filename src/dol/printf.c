@@ -835,7 +835,7 @@ char *float2str(long double num, char *buff, print_format format) {
 }
 
 int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WriteProcArg,
-                 const char *format_str, __va_list arg) {
+    const char *format_str, __va_list arg) {
     int num_chars, chars_written, field_width;
     const char *format_ptr;
     const char *curr_format;

@@ -118,20 +118,19 @@ s32 DVDConvertPathToEntrynum(const char *pathPtr) {
             }
             if (illegal) {
                 OSPanic("dvdfs.c", VERSION_SELECT(379, 383, 379),
-                        invalidShortName,
-                        origPathPtr);
+                    invalidShortName,
+                    origPathPtr);
             }
         } else {
-            for (ptr = pathPtr; (*ptr != '\0') && (*ptr != '/'); ptr++)
-                ;
+            for (ptr = pathPtr; (*ptr != '\0') && (*ptr != '/'); ptr++);
         }
         isDir = (*ptr == '\0') ? (0) : (1);
         length = (u32)(ptr - pathPtr);
         ptr = pathPtr;
         for (i = dirLookAt + 1; i < (FstStart[dirLookAt].nextEntryOrLength);
-             i = (((FstStart[i].isDirAndStringOff & 0xff000000) == 0) ? (0) : (1))
-                     ? (FstStart[i].nextEntryOrLength)
-                     : (i + 1)) {
+            i = (((FstStart[i].isDirAndStringOff & 0xff000000) == 0) ? (0) : (1))
+                ? (FstStart[i].nextEntryOrLength)
+                : (i + 1)) {
             if (((((FstStart[i].isDirAndStringOff & 0xff000000) == 0) ? (0) : (1)) == 0) &&
                 (isDir == 1)) {
                 continue;
@@ -246,7 +245,7 @@ BOOL DVDChangeDir(char *dirName) {
 }
 
 BOOL DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, int length, int offset,
-                      DVDCallback callback, s32 prio) {
+    DVDCallback callback, s32 prio) {
     if (offset < 0 || (u32)offset >= fileInfo->length) {
         OSPanic("dvdfs.c", VERSION_SELECT(742, 746, 742), readAsyncOutOfRange);
     }
@@ -255,7 +254,7 @@ BOOL DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, int length, int offset,
     }
     fileInfo->callback = callback;
     DVDReadAbsAsyncPrio(&fileInfo->cb, addr, length, (s32)(fileInfo->startAddr + offset),
-                        cbForReadAsync, prio);
+        cbForReadAsync, prio);
     return TRUE;
 }
 

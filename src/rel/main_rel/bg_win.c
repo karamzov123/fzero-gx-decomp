@@ -163,5 +163,3 @@ char *bg_win_translate_string(char *name) {
     }
     return name;
 }
-
-

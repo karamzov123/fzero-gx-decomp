@@ -92522,7 +92522,7 @@ void interview_menu_main(void) {
         PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, PAD_STICK_UP)) {
         dir = -1;
     } else if (PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.buttons, PAD_DOWN) ||
-               PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, PAD_STICK_DOWN)) {
+        PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, PAD_STICK_DOWN)) {
         dir = 1;
     } else {
         dir = 0;
@@ -92533,7 +92533,7 @@ void interview_menu_main(void) {
         PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, PAD_STICK_LEFT)) {
         dir = -1;
     } else if (PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.buttons, PAD_RIGHT) ||
-               PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, PAD_STICK_RIGHT)) {
+        PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, PAD_STICK_RIGHT)) {
         dir = 1;
     } else {
         dir = 0;
@@ -92619,10 +92619,10 @@ void interview_menu_main(void) {
             debug_text_printf("DFC:%s \n", IV_CLASS(interview_class));
             debug_text_set_color(0xFF);
             debug_text_printf(VERSION_SELECT("Q: %02d %02d %02d %02d\n", "Q: %02d %02d %02d %02d\n", "Q: %02d %02d %02d %02d"),
-                       interview_get_question(kind, interview_cup, interview_class, 0),
-                       interview_get_question(kind, interview_cup, interview_class, 1),
-                       interview_get_question(kind, interview_cup, interview_class, 2),
-                       interview_get_question(kind, interview_cup, interview_class, 3));
+                interview_get_question(kind, interview_cup, interview_class, 0),
+                interview_get_question(kind, interview_cup, interview_class, 1),
+                interview_get_question(kind, interview_cup, interview_class, 2),
+                interview_get_question(kind, interview_cup, interview_class, 3));
             break;
 #if VERSION != VERSION_JPN
         case 3:
@@ -92909,13 +92909,13 @@ void interview_update_question_menu(void) {
         interview_question_menu_open = 0;
     }
     if ((PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.buttons, PAD_UP) ||
-         PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, PAD_STICK_UP)) &&
+            PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, PAD_STICK_UP)) &&
         interview_question_menu_open) {
         dir = -1;
         sound_se_play(SE_INTERVIEW_MOVE);
     } else if ((PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.buttons, PAD_DOWN) ||
-                PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, PAD_STICK_DOWN)) &&
-               interview_question_menu_open) {
+                   PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, PAD_STICK_DOWN)) &&
+        interview_question_menu_open) {
         dir = 1;
         sound_se_play(SE_INTERVIEW_MOVE);
     } else {
@@ -92950,7 +92950,7 @@ void interview_update_question_menu(void) {
     }
     if ((PAD_BIT(pad_buttons[game_menu_ports[0]].pressed.buttons, PAD_A)) && !memcard_get_busy_slots() && interview_question_menu_open) {
         n = interview_get_question(kind, interview_cup, interview_class,
-                             interview_question_cursor);
+            interview_question_cursor);
         interview_script_work.question = n - 1;
         interview_start_script(&interview_script_work);
         game_progress_set_question_asked(interview_script_work.car, n - 1);
@@ -93113,15 +93113,17 @@ void interview_main(void) {
     }
 #if VERSION == VERSION_JPN
     if (((((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_A) & 1) ||
-          ((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_START) & 1)) &&
-          !memcard_get_busy_slots() && interview_exit_enabled && !interview_question_menu_open) || interview_prize_message_started) {
+             ((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_START) & 1)) &&
+            !memcard_get_busy_slots() && interview_exit_enabled && !interview_question_menu_open) ||
+        interview_prize_message_started) {
         interview_begin_fade_out();
     }
 #else
     if (interview_flags & INTERVIEW_AFTER_RACE) {
         if (((((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_A) & 1) ||
-              ((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_START) & 1)) &&
-              !memcard_get_busy_slots() && interview_exit_enabled && !interview_question_menu_open) || interview_prize_message_started) {
+                 ((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_START) & 1)) &&
+                !memcard_get_busy_slots() && interview_exit_enabled && !interview_question_menu_open) ||
+            interview_prize_message_started) {
             interview_begin_fade_out();
         }
         if ((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_Z) & 1) {
@@ -93129,7 +93131,8 @@ void interview_main(void) {
         }
     } else {
         if ((((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_START) & 1) &&
-             !memcard_get_busy_slots() && interview_exit_enabled && !interview_question_menu_open) || interview_prize_message_started) {
+                !memcard_get_busy_slots() && interview_exit_enabled && !interview_question_menu_open) ||
+            interview_prize_message_started) {
             interview_begin_fade_out();
         }
     }
@@ -94476,30 +94479,30 @@ void interview_draw_board_closeup(void) {
     }
 
     {
-    FontDrawPacket params;
-    static const GXColor k_iv_shadow_black = {0, 0, 0, 0xFF};
+        FontDrawPacket params;
+        static const GXColor k_iv_shadow_black = {0, 0, 0, 0xFF};
 
-    params = sprite_default_packet;
-    params.image = BMP_WHITE_MASK8X8;
-    if (screen_is_wide()) {
-        params.x = 106.0f;
-        params.y = 175.0f;
-        params.z = 100.0f;
-        params.flags = SPRITE_TOP_LEFT;
-        params.scale_x *= 124 / bitmap_get_image_width(params.image);
-        params.scale_y *= 137 / bitmap_get_image_height(params.image);
-        params.alpha = 0.7f;
-    } else {
-        params.x = 37.0f;
-        params.y = 175.0f;
-        params.z = 100.0f;
-        params.flags = SPRITE_TOP_LEFT;
-        params.scale_x *= 158 / bitmap_get_image_width(params.image);
-        params.scale_y *= 137 / bitmap_get_image_height(params.image);
-        params.alpha = 0.7f;
-    }
-    params.color = k_iv_shadow_black;
-    sprite_draw_now(&params);
+        params = sprite_default_packet;
+        params.image = BMP_WHITE_MASK8X8;
+        if (screen_is_wide()) {
+            params.x = 106.0f;
+            params.y = 175.0f;
+            params.z = 100.0f;
+            params.flags = SPRITE_TOP_LEFT;
+            params.scale_x *= 124 / bitmap_get_image_width(params.image);
+            params.scale_y *= 137 / bitmap_get_image_height(params.image);
+            params.alpha = 0.7f;
+        } else {
+            params.x = 37.0f;
+            params.y = 175.0f;
+            params.z = 100.0f;
+            params.flags = SPRITE_TOP_LEFT;
+            params.scale_x *= 158 / bitmap_get_image_width(params.image);
+            params.scale_y *= 137 / bitmap_get_image_height(params.image);
+            params.alpha = 0.7f;
+        }
+        params.color = k_iv_shadow_black;
+        sprite_draw_now(&params);
     }
 
     rob = interview_robs[0];
@@ -94508,53 +94511,53 @@ void interview_draw_board_closeup(void) {
         entry = &rob->parts[rob->lod][i];
         model = av_load_find_model(base, entry->model_name);
         if (strcmp(entry->model_name, "_BOARD") == 0) {
-        f32 rate = mathutil_tan(0x71C);
-        Vec3 pos;
-        Vec3 ofs = {0.0f, 0.0f, -0.01f};
+            f32 rate = mathutil_tan(0x71C);
+            Vec3 pos;
+            Vec3 ofs = {0.0f, 0.0f, -0.01f};
 
-        rate = 240.0f / rate;
-        rate = 0.01f / rate;
-        ofs.x = -100.0f * rate;
-        pos = ofs;
-        objput_set_z_mode(1, GX_ALWAYS, 1);
-        save_perspective();
-        set_perspective(10.0f, get_aspect_ratio(), 0.001f, 100.0f);
-        mathutil_mtxA_from_identity();
-        mathutil_mtxA_translate(&pos);
-        mathutil_mtxA_scale_uniform(0.003f);
-        mathutil_mtxA_rotate_z(0x4000);
-        objput_set_cull_radius_scale(0.003f);
-        av_disp_reset_model_mtxs(model, NULL);
-        gxutil_load_pos_nrm_mtxA();
-        first = (AvTexture *)(model + 1);
-        interview_board_rand_state = interview_board_rand_state * 0x676A4B6B + 0x33CB;
-        objput_load_or_clear_tex_mtxs(0);
-        for (j = 0; j < model->textureCount; j++) {
-            if (j == 0) {
-                first->flags |= AV_TEX_MATRIX;
-                first->blend |= 0x100;
-            }
-            if (first[j].flags & AV_TEX_MATRIX) {
-                if (j == 2) {
-                    first[j].blend |= 0x100;
+            rate = 240.0f / rate;
+            rate = 0.01f / rate;
+            ofs.x = -100.0f * rate;
+            pos = ofs;
+            objput_set_z_mode(1, GX_ALWAYS, 1);
+            save_perspective();
+            set_perspective(10.0f, get_aspect_ratio(), 0.001f, 100.0f);
+            mathutil_mtxA_from_identity();
+            mathutil_mtxA_translate(&pos);
+            mathutil_mtxA_scale_uniform(0.003f);
+            mathutil_mtxA_rotate_z(0x4000);
+            objput_set_cull_radius_scale(0.003f);
+            av_disp_reset_model_mtxs(model, NULL);
+            gxutil_load_pos_nrm_mtxA();
+            first = (AvTexture *)(model + 1);
+            interview_board_rand_state = interview_board_rand_state * 0x676A4B6B + 0x33CB;
+            objput_load_or_clear_tex_mtxs(0);
+            for (j = 0; j < model->textureCount; j++) {
+                if (j == 0) {
+                    first->flags |= AV_TEX_MATRIX;
+                    first->blend |= 0x100;
                 }
-                k = first[j].blend >> 8;
-                if (j == 1) {
-                    rob->texture_scroll[k & 3] += rand15() % 2 + 18;
-                } else {
-                    rob->texture_scroll[k & 3] += rand15() % 2 + 30;
+                if (first[j].flags & AV_TEX_MATRIX) {
+                    if (j == 2) {
+                        first[j].blend |= 0x100;
+                    }
+                    k = first[j].blend >> 8;
+                    if (j == 1) {
+                        rob->texture_scroll[k & 3] += rand15() % 2 + 18;
+                    } else {
+                        rob->texture_scroll[k & 3] += rand15() % 2 + 30;
+                    }
+                    objput_set_tex_mtx_from_translate_xy(k & 3, 0.0f, 0.5f);
                 }
-                objput_set_tex_mtx_from_translate_xy(k & 3, 0.0f, 0.5f);
             }
-        }
-        objput_load_or_clear_tex_mtxs(1);
-        objput_load_or_clear_tex_mtxs(1);
-        objput_draw_model_immediate(model);
-        objput_load_or_clear_tex_mtxs(0);
-        first->flags &= ~AV_TEX_MATRIX;
-        first->blend &= ~0x100;
-        restore_perspective();
-        objput_set_z_mode(1, GX_LEQUAL, 1);
+            objput_load_or_clear_tex_mtxs(1);
+            objput_load_or_clear_tex_mtxs(1);
+            objput_draw_model_immediate(model);
+            objput_load_or_clear_tex_mtxs(0);
+            first->flags &= ~AV_TEX_MATRIX;
+            first->blend &= ~0x100;
+            restore_perspective();
+            objput_set_z_mode(1, GX_LEQUAL, 1);
         }
     }
 }

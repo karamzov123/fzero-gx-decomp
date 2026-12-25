@@ -239,7 +239,7 @@ s32 Retry(s32 chan) {
         return 0;
     }
     if (!EXIDma(chan, card->buffer, (s32)((card->cmd[0] == 0x52) ? 512 : 128), card->mode,
-                __CARDTxHandler)) {
+            __CARDTxHandler)) {
         EXIDeselect(chan);
         EXIUnlock(chan);
         return -3;
@@ -579,11 +579,10 @@ s32 __CARDSync(s32 channel) {
 
 s32 OnReset_CARDBios(u32 final) {
     u32 ready;
-    if ((s32)final == 0 && ((s32)CARDUnmount(0) == -1 || (s32)CARDUnmount(1) == -1)) {
-    ready = 0;
+    if ((s32) final == 0 && ((s32)CARDUnmount(0) == -1 || (s32)CARDUnmount(1) == -1)) {
+        ready = 0;
     } else {
-    ready = 1;
+        ready = 1;
     }
     return ready;
 }
-

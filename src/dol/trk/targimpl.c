@@ -476,10 +476,10 @@ DSError TRKValidMemory32(const void *addr, size_t length, ValidMemoryOptions rea
                 err = DS_NoError;
                 if (start < gTRKMemMap[i].start)
                     err = TRKValidMemory32(start, (gTRKMemMap[i].start - start),
-                                      readWriteable);
+                        readWriteable);
                 if ((err == DS_NoError) && (end > gTRKMemMap[i].end))
                     err = TRKValidMemory32(gTRKMemMap[i].end,
-                                      (end - gTRKMemMap[i].end), readWriteable);
+                        (end - gTRKMemMap[i].end), readWriteable);
             }
             break;
         }
@@ -540,7 +540,7 @@ DSError TRKTargetReadInstruction(void *data, u32 start) {
 }
 
 DSError TRKTargetAccessDefault(u32 firstRegister, u32 lastRegister, TRKBuffer *b, size_t *registersLengthPtr,
-                               BOOL read) {
+    BOOL read) {
     DSError error;
     u32 count;
     u32 *data;
@@ -600,7 +600,7 @@ s32 TRKTargetAccessFP(u32 firstRegister, u32 lastRegister, TRKBuffer *buffer, si
 }
 
 DSError TRKTargetAccessExtended1(u32 firstRegister, u32 lastRegister, TRKBuffer *b, size_t *registersLengthPtr,
-                    BOOL read) {
+    BOOL read) {
     TRKExceptionStatus tempExceptionStatus;
     int error;
     u32 *data;

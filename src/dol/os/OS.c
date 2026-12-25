@@ -304,14 +304,14 @@ void OSInit(void) {
         }
         __DVDLongFileNameFlag = 1;
         OSSetArenaLo((OSBootInfoPtr->arenaLo == ((void *)0)) ? __ArenaLo
-                                                                 : OSBootInfoPtr->arenaLo);
+                                                             : OSBootInfoPtr->arenaLo);
         if ((OSBootInfoPtr->arenaLo == ((void *)0)) && (BI2DebugFlag != 0) &&
             (*BI2DebugFlag < 2)) {
             debugArenaLo = (char *)OSRoundUp32B(_stack_addr);
             OSSetArenaLo(debugArenaLo);
         }
         OSSetArenaHi((OSBootInfoPtr->arenaHi == ((void *)0)) ? __ArenaHi
-                                                                 : OSBootInfoPtr->arenaHi);
+                                                             : OSBootInfoPtr->arenaHi);
         OSExceptionInit();
         __OSInitSystemCall();
         OSInitAlarm();
@@ -331,7 +331,7 @@ void OSInit(void) {
         }
         OSReport("\nDolphin OS\n");
         OSReport("Kernel built : %s %s\n", VERSION_SELECT("Mar 17 2003", "Jul 23 2003", "Mar 17 2003"),
-                 VERSION_SELECT("04:20:41", "11:27:16", "04:20:41"));
+            VERSION_SELECT("04:20:41", "11:27:16", "04:20:41"));
         OSReport("Console Type : ");
         if (OSBootInfoPtr == ((void *)0) ||
             (inputConsoleType = OSBootInfoPtr->consoleType) == 0) {
@@ -422,7 +422,7 @@ void OSExceptionInit(void) {
         if (__DBIsExceptionMarked(exception)) {
             DBPrintf(">>> OSINIT: exception %d vectored to debugger\n", exception);
             memcpy(__DBVECTOR, __OSDBINTEND,
-                   (u32)__OSDBJUMPEND - (u32)__OSDBINTEND);
+                (u32)__OSDBJUMPEND - (u32)__OSDBINTEND);
         } else {
             u32 *ops = (u32 *)__DBVECTOR;
             int cb;

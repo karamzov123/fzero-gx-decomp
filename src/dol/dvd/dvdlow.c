@@ -149,8 +149,7 @@ void __DVDInterruptHandler(__OSInterrupt interrupt, OSContext *context) {
         OSCancelAlarm(&AlarmForTimeout);
     }
     __DIRegs[0] = intr | mask;
-    if (ResetOccurred && (__OSGetSystemTime() - LastResetEnd) <
-                                      ((200) * (((u32)__OSBusClock / 4) / 1000))) {
+    if (ResetOccurred && (__OSGetSystemTime() - LastResetEnd) < ((200) * (((u32)__OSBusClock / 4) / 1000))) {
         reg = __DIRegs[1];
         mask = reg & 0x2;
         intr = (reg & 4) & (mask << 1);

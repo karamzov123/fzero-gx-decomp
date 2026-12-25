@@ -1509,9 +1509,7 @@ void RobExec(void *context) {
         rob_apply_root_motion(rob);
     }
     for (i = 0; i < 20; i++) {
-        if (rob->accessories[i].skeleton != NULL && rob->accessories[i].motions != NULL
-            && (strstr(strtable_get(&rob->accessories[i].motions->names, rob->accessories[i].motion),
-                           strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion))) != NULL) {
+        if (rob->accessories[i].skeleton != NULL && rob->accessories[i].motions != NULL && (strstr(strtable_get(&rob->accessories[i].motions->names, rob->accessories[i].motion), strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion))) != NULL) {
             match[i] = 1;
         } else {
             match[i] = 0;
@@ -1559,9 +1557,7 @@ void RobExec(void *context) {
             skl_update(rob->accessories[i].skeleton);
         }
     }
-    if (rob->speech.active != 0
-        && (rob->slots[ROB_LIP].skeleton == NULL || rob->slots[ROB_LIP].motions == NULL
-            || (rob->speech.active != 0 && rob->speech.index >= rob->speech.frame_count - 1))) {
+    if (rob->speech.active != 0 && (rob->slots[ROB_LIP].skeleton == NULL || rob->slots[ROB_LIP].motions == NULL || (rob->speech.active != 0 && rob->speech.index >= rob->speech.frame_count - 1))) {
         rob_stop_talk(rob);
     }
     if (rob->speech.active != 0) {
@@ -2552,7 +2548,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
                 if (lip != NULL && skeleton == rob->slots[ROB_FACE].skeleton && part->joints[k] >= 1 && part->joints[k] <= 18) {
                     joint = &lip->joints[part->joints[k]];
                 } else if (eye != NULL && skeleton == rob->slots[ROB_FACE].skeleton && part->joints[k] >= 28 &&
-                           part->joints[k] <= 48) {
+                    part->joints[k] <= 48) {
                     joint = &eye->joints[part->joints[k]] - 27;
                 } else {
                     joint = &skeleton->joints[part->joints[k]];
@@ -2661,7 +2657,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
                 s32 w;
 
                 for (r = ra, prev = rob_wheel_prev_z_pos_x, w = 0, mtx = &mathutilData->mtxA[0][0];
-                     w < 2; w++, r++, prev++) {
+                    w < 2; w++, r++, prev++) {
                     mathutil_mtxA_from_mtxB_translate(&rob->pos);
                     mathutil_mtxA_mult_right(joint[21].mtx);
                     mathutil_mtxA_get_translate_vec(mtx, &v);
@@ -2681,7 +2677,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
                 s32 w;
 
                 for (r = rb, prev = rob_wheel_prev_z_neg_x, w = 0, mtx = &mathutilData->mtxA[0][0];
-                     w < 2; w++, r++, prev++) {
+                    w < 2; w++, r++, prev++) {
                     mathutil_mtxA_from_mtxB_translate(&rob->pos);
                     mathutil_mtxA_mult_right(joint[26].mtx);
                     mathutil_mtxA_get_translate_vec(mtx, &v);
@@ -4025,12 +4021,12 @@ void rob_draw_meka_fire(Rob *rob, Skeleton *skeleton) {
     for (i = 0; i < 8; i++) {
         order[i] = i;
         {
-        Vec3 pos = { 0.0f, 0.0f, 0.0f };
-        rob_calc_mtxA_joint(rob, joint);
-        mathutil_mtxA_translate(&parts[i].pos);
-        gxutil_load_pos_nrm_mtxA();
-        mathutil_mtxA_tf_point(&pos, &pos);
-        depth[i] = pos.z;
+            Vec3 pos = {0.0f, 0.0f, 0.0f};
+            rob_calc_mtxA_joint(rob, joint);
+            mathutil_mtxA_translate(&parts[i].pos);
+            gxutil_load_pos_nrm_mtxA();
+            mathutil_mtxA_tf_point(&pos, &pos);
+            depth[i] = pos.z;
         }
     }
     for (i = 0; i < 8; i++) {
@@ -4046,22 +4042,22 @@ void rob_draw_meka_fire(Rob *rob, Skeleton *skeleton) {
         }
     }
     for (draw_i = 0; draw_i < 8; draw_i++) {
-{
-    AvModel *model;
-        model = av_load_find_model(model_set, rob_meka_fire_points[order[draw_i]].name);
-        rob_set_fire_tex_mtx(model);
-        rob_calc_mtxA_joint(rob, joint);
         {
-            RobFlame *p = rob_meka_fire_points;
-            mathutil_mtxA_translate(&p[order[draw_i]].pos);
+            AvModel *model;
+            model = av_load_find_model(model_set, rob_meka_fire_points[order[draw_i]].name);
+            rob_set_fire_tex_mtx(model);
+            rob_calc_mtxA_joint(rob, joint);
+            {
+                RobFlame *p = rob_meka_fire_points;
+                mathutil_mtxA_translate(&p[order[draw_i]].pos);
+            }
+            mathutil_mtxA_set_3x3_identity();
+            mathutil_mtxA_scale_xyz(scale * (2.5f + (0.4f * RAND01())),
+                scale * (1.4f + (0.5f * RAND01())), 1.0f);
+            gxutil_load_pos_nrm_mtxA();
+            if (draw_i == 0) index = ord_tbl_get_entry_index(ord_tbl_get_entry_for_pos(&model->center));
+            if (index + draw_i < 0x1000) objput_queue_model_at_entry(model, index + draw_i);
         }
-        mathutil_mtxA_set_3x3_identity();
-        mathutil_mtxA_scale_xyz(scale * (2.5f + (0.4f * RAND01())),
-                    scale * (1.4f + (0.5f * RAND01())), 1.0f);
-        gxutil_load_pos_nrm_mtxA();
-        if (draw_i == 0) index = ord_tbl_get_entry_index(ord_tbl_get_entry_for_pos(&model->center));
-        if (index + draw_i < 0x1000) objput_queue_model_at_entry(model, index + draw_i);
-}
     }
 }
 /* fzgx:end rob_draw_meka_fire */

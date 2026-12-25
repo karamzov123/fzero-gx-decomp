@@ -41,12 +41,12 @@ static inline void PauseSeq(u32 cmd) {
 
 static inline void ResumeSeq(u32 cmd) {
     u8 i;
-            for (i = 0; i < 16; i++) {
-                if ((cmd & 0xF) == sndState->seq[i].bank && (s32)sndState->seq[i].flags != 0 &&
-                    !(sndState->seq[i].headerFlags & SND_SEQ_ONE_SHOT)) {
-                    sndState->seq[i].flags &= ~SND_SEQ_PAUSED;
-                }
-            }
+    for (i = 0; i < 16; i++) {
+        if ((cmd & 0xF) == sndState->seq[i].bank && (s32)sndState->seq[i].flags != 0 &&
+            !(sndState->seq[i].headerFlags & SND_SEQ_ONE_SHOT)) {
+            sndState->seq[i].flags &= ~SND_SEQ_PAUSED;
+        }
+    }
 }
 
 static inline void FadeOutSeq(u32 cmd) {
@@ -75,7 +75,7 @@ void SndExecSeqCommand(u32 cmd) {
     u8 *tbl;
     u32 sub;
     u8 flags;
-    u8 * seq_data;
+    u8 *seq_data;
 
     found = -1;
 
@@ -129,80 +129,81 @@ void SndExecSeqCommand(u32 cmd) {
     }
 
     if (found != -1) {
-    rec = tbl + (*p & 0xFFFF);
-    sub = (cmd >> 8) & 0xFF;
-    if (sub > rec[0]) {
-        return;
-    }
-    rec = (u8 *)((sub << 2) + (uintptr_t)rec); off = *(u32 *)(rec + 4);
-    if (off == 0) {
-        return;
-    }
-    seq_data = tbl + off;
-    idx = 0x7F;
-    flags = seq_data[0];
-    if (!(flags & SND_SEQ_ONE_SHOT)) {
-        for (i = 0; i < 16; i++) {
-            if ((s32)sndState->seq[i].flags != 0 && sndState->seq[i].bank == found &&
-                !(sndState->seq[i].headerFlags & SND_SEQ_ONE_SHOT)) {
-                idx = i;
-                break;
+        rec = tbl + (*p & 0xFFFF);
+        sub = (cmd >> 8) & 0xFF;
+        if (sub > rec[0]) {
+            return;
+        }
+        rec = (u8 *)((sub << 2) + (uintptr_t)rec);
+        off = *(u32 *)(rec + 4);
+        if (off == 0) {
+            return;
+        }
+        seq_data = tbl + off;
+        idx = 0x7F;
+        flags = seq_data[0];
+        if (!(flags & SND_SEQ_ONE_SHOT)) {
+            for (i = 0; i < 16; i++) {
+                if ((s32)sndState->seq[i].flags != 0 && sndState->seq[i].bank == found &&
+                    !(sndState->seq[i].headerFlags & SND_SEQ_ONE_SHOT)) {
+                    idx = i;
+                    break;
+                }
+            }
+        } else if ((flags & SND_SEQ_EXCLUSIVE) == SND_SEQ_EXCLUSIVE) {
+            for (i = 0; i < 16; i++) {
+                if ((s32)sndState->seq[i].flags != 0 && (sndState->seq[i].headerFlags & SND_SEQ_GROUP) == (flags & SND_SEQ_GROUP)) {
+                    idx = i;
+                    break;
+                }
             }
         }
-    } else if ((flags & SND_SEQ_EXCLUSIVE) == SND_SEQ_EXCLUSIVE) {
-        for (i = 0; i < 16; i++) {
-            if ((s32)sndState->seq[i].flags != 0 && (sndState->seq[i].headerFlags & SND_SEQ_GROUP) == (flags & SND_SEQ_GROUP)) {
-                idx = i;
-                break;
+        if (idx == 0x7F) {
+            for (i = 0; i < 16; i++) {
+                if ((s32)sndState->seq[i].flags == 0) {
+                    idx = i;
+                    break;
+                }
             }
         }
-    }
-    if (idx == 0x7F) {
-        for (i = 0; i < 16; i++) {
-            if ((s32)sndState->seq[i].flags == 0) {
-                idx = i;
-                break;
+        if (idx == 0x7F) {
+            for (i = 0; i < 16; i++) {
+                if (sndState->seq[i].headerFlags & SND_SEQ_ONE_SHOT) {
+                    idx = i;
+                    break;
+                }
             }
         }
-    }
-    if (idx == 0x7F) {
-        for (i = 0; i < 16; i++) {
-            if (sndState->seq[i].headerFlags & SND_SEQ_ONE_SHOT) {
-                idx = i;
-                break;
-            }
-        }
-    }
 
-    sndState->seq[idx].bank = found;
-    sndState->seq[idx].tempo = 0x10000;
-    sndState->seq[idx].cmd = cmd;
-    sndState->seq[idx].wait = 0;
-    sndState->seq[idx].headerFlags = seq_data[0];
-    if (!(sndState->seq[idx].headerFlags & SND_SEQ_ONE_SHOT)) {
-        sndState->seq[idx].flags = SND_SEQ_ACTIVE | SND_SEQ_SETS_VOLUME;
-        sndState->seq[idx].base = seq_data;
-        sndState->seq[idx].order = (uintptr_t)(seq_data + 4);
-        sndState->seq[idx].cur = sndSeqEndMarker;
-        if (sndState->fadeInStep == 0) {
-            sndState->seq[idx].vol = 0x7F0000;
-            sndState->seq[idx].prevVol = 0x7F0000;
-        } else if (sndState->fadeInBank == found) {
-            sndState->seq[idx].volStep = sndState->fadeInStep;
-            sndState->seq[idx].vol = 0;
-            sndState->seq[idx].prevVol = 0;
-            sndState->seq[idx].flags ^= SND_SEQ_ACTIVE | SND_SEQ_SETS_VOLUME | SND_SEQ_FADES_IN;
-            sndState->fadeInStep = 0;
+        sndState->seq[idx].bank = found;
+        sndState->seq[idx].tempo = 0x10000;
+        sndState->seq[idx].cmd = cmd;
+        sndState->seq[idx].wait = 0;
+        sndState->seq[idx].headerFlags = seq_data[0];
+        if (!(sndState->seq[idx].headerFlags & SND_SEQ_ONE_SHOT)) {
+            sndState->seq[idx].flags = SND_SEQ_ACTIVE | SND_SEQ_SETS_VOLUME;
+            sndState->seq[idx].base = seq_data;
+            sndState->seq[idx].order = (uintptr_t)(seq_data + 4);
+            sndState->seq[idx].cur = sndSeqEndMarker;
+            if (sndState->fadeInStep == 0) {
+                sndState->seq[idx].vol = 0x7F0000;
+                sndState->seq[idx].prevVol = 0x7F0000;
+            } else if (sndState->fadeInBank == found) {
+                sndState->seq[idx].volStep = sndState->fadeInStep;
+                sndState->seq[idx].vol = 0;
+                sndState->seq[idx].prevVol = 0;
+                sndState->seq[idx].flags ^= SND_SEQ_ACTIVE | SND_SEQ_SETS_VOLUME | SND_SEQ_FADES_IN;
+                sndState->fadeInStep = 0;
+            } else {
+                sndState->seq[idx].vol = 0x7F0000;
+                sndState->seq[idx].prevVol = 0x7F0000;
+            }
         } else {
-            sndState->seq[idx].vol = 0x7F0000;
-            sndState->seq[idx].prevVol = 0x7F0000;
+            sndState->seq[idx].flags = SND_SEQ_ACTIVE;
+            sndState->seq[idx].order = SEQ_NO_ORDER;
+            sndState->seq[idx].cur = seq_data + 1;
         }
-    } else {
-        sndState->seq[idx].flags = SND_SEQ_ACTIVE;
-        sndState->seq[idx].order = SEQ_NO_ORDER;
-        sndState->seq[idx].cur = seq_data + 1;
-    }
-    SndRunSeqs();
+        SndRunSeqs();
     }
 #if VERSION != VERSION_PAL
     else if (sndState->errorCallback != NULL) {

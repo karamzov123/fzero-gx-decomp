@@ -2444,7 +2444,7 @@ static inline s32 game_update_menu_confirm(void) {
         }
         game_menu_confirm_cursor = 0;
     } else if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, PAD_RIGHT) ||
-               PAD_BIT(pad_buttons[game_menu_port].repeat.analog, PAD_STICK_RIGHT)) {
+        PAD_BIT(pad_buttons[game_menu_port].repeat.analog, PAD_STICK_RIGHT)) {
         if (game_menu_confirm_cursor == 0) {
             sound_se_play_always(SE_DIALOG_MOVE);
         }
@@ -2460,7 +2460,7 @@ static inline s32 game_update_menu_confirm(void) {
             sound_se_play_always(SE_DIALOG_CANCEL);
         }
     } else if (PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, PAD_B) ||
-               PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, PAD_START)) {
+        PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, PAD_START)) {
         game_menu_confirm_shown = 0;
         sound_se_play_always(SE_DIALOG_CANCEL);
     }
@@ -4781,7 +4781,7 @@ void game_init(void) {
     game_heap_report(__OSCurrHeap);
     game_save_heap_free(heap);
     get_perspective(&game_saved_fov, &game_saved_aspect, &game_saved_near,
-               &game_saved_far);
+        &game_saved_far);
     face_create_heap();
     game_heap_report(__OSCurrHeap);
     heap = face_get_heap();
@@ -4894,7 +4894,7 @@ void game_init(void) {
         game_going_to_settings = 1;
     }
     ghost_load(game_main_event_manager, game_draw_event_manager, game_race_mode,
-               game_race_state.course_id);
+        game_race_state.course_id);
     if (game_race_mode == RACE_MODE_STORY) {
         game_get_race_heap();
     } else {
@@ -5754,36 +5754,40 @@ void game_course_view_init(void) {
     event_set_level_skip_mask(-1);
     car_place_on_start_grid();
     switch (game_race_state.course_id) {
-case COURSE_SCREW_DRIVE: case COURSE_METEOR_STREAM: case COURSE_CYLINDER_WAVE: case COURSE_THUNDER_ROAD: case COURSE_SPIRAL: case COURSE_SONIC_OVAL: {
+    case COURSE_SCREW_DRIVE:
+    case COURSE_METEOR_STREAM:
+    case COURSE_CYLINDER_WAVE:
+    case COURSE_THUNDER_ROAD:
+    case COURSE_SPIRAL:
+    case COURSE_SONIC_OVAL: {
+        long_wait = 1;
 
-    long_wait = 1;
+    } break;
+    default: {
+        long_wait = 0;
 
-} break;
-default: {
-
-    long_wait = 0;
-
-} break;
-}
+    } break;
+    }
     sound_reset_race();
     hud_hide_all();
     game_menu_cursor = -1;
     duration = live_camera_get_table_duration();
-    game_submode_timer = duration;    if (duration < 0) {
-    game_submode_timer = 0xf0;
+    game_submode_timer = duration;
+    if (duration < 0) {
+        game_submode_timer = 0xf0;
     }
     if (mode_current == MD_STORY || (long_wait & 0xFF) != 0) {
-    game_submode_timer = 350;
-    sound_bgm_play(sound_streams->bgm, TRACK_COURSE_VIEW_AC);
+        game_submode_timer = 350;
+        sound_bgm_play(sound_streams->bgm, TRACK_COURSE_VIEW_AC);
     } else {
-    sound_bgm_play(sound_streams->bgm, TRACK_COURSE_VIEW);
+        sound_bgm_play(sound_streams->bgm, TRACK_COURSE_VIEW);
     }
     game_race_state.race_frames = 0;
     streams = sound_streams;
     game_course_view_waiting_for_bgm = 1;
     ADXT_Pause(streams->bgm, 1);
     if (game_race_state.mode == RACE_MODE_GRAND_PRIX) {
-    bitmap_load_to_heap(IMAGE_GROUP_VIEW, 1);
+        bitmap_load_to_heap(IMAGE_GROUP_VIEW, 1);
     }
 }
 /* fzgx:end game_course_view_init */

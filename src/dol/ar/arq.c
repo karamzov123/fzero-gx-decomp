@@ -103,7 +103,7 @@ void ARQInit(void) {
     }
 }
 void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, uintptr_t source, uintptr_t dest,
-                 u32 length, ARQCallback callback) {
+    u32 length, ARQCallback callback) {
     BOOL enabled;
     request->next = 0;
     request->owner = owner;

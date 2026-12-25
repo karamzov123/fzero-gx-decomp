@@ -435,8 +435,7 @@ u8 *subtitle_read_command(u8 *text) {
     SubtitleState *obj = &subtitle_state;
 
     switch (*text) {
-    case 'l':
-    {
+    case 'l': {
         u8 *dest;
         obj->write_pos = 0;
         dest = obj->text;
@@ -447,8 +446,7 @@ u8 *subtitle_read_command(u8 *text) {
         *dest = 0;
         break;
     }
-    case 'w':
-    {
+    case 'w': {
         f32 value;
         text++;
         value = atof(text);
@@ -462,8 +460,7 @@ u8 *subtitle_read_command(u8 *text) {
 #endif
         break;
     }
-    case 't':
-    {
+    case 't': {
         s32 value;
         text++;
 #if VERSION == VERSION_PAL
@@ -482,8 +479,7 @@ u8 *subtitle_read_command(u8 *text) {
         }
         break;
     }
-    case 'p':
-    {
+    case 'p': {
         s32 value = 0;
         text++;
         while ((*text >= '0') && (*text <= '9')) {
@@ -496,8 +492,7 @@ u8 *subtitle_read_command(u8 *text) {
         }
         break;
     }
-    case 's':
-    {
+    case 's': {
         f32 value;
         text++;
         value = atof(text);
@@ -513,7 +508,6 @@ u8 *subtitle_read_command(u8 *text) {
     }
     return text;
 }
-
 
 const u8 sel_ax_course_lap_counts[6][6] __attribute__((aligned(8))) = {
     0x08U, 0x0AU, 0x0FU, 0x14U, 0x1EU, 0x28U, 0x06U, 0x08U, 0x0AU, 0x0FU, 0x14U, 0x1EU, 0x04U, 0x06U, 0x08U, 0x0AU, 0x0FU, 0x14U, 0x03U, 0x05U, 0x07U, 0x09U, 0x0AU, 0x0FU, 0x03U, 0x05U, 0x07U, 0x09U, 0x0AU, 0x0FU, 0x03U, 0x05U, 0x07U, 0x09U, 0x0AU, 0x0FU

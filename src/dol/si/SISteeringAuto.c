@@ -75,9 +75,9 @@ uintptr_t SISetSteeringSamplingCallback(uintptr_t callback) {
     previous = si_steering_sampling_callback;
     si_steering_sampling_callback = callback;
     if (callback != 0) {
-    SIRegisterPollingHandler(SamplingHandler);
+        SIRegisterPollingHandler(SamplingHandler);
     } else {
-    SIUnregisterPollingHandler(SamplingHandler);
+        SIUnregisterPollingHandler(SamplingHandler);
     }
     return previous;
 }

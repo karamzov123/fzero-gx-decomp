@@ -523,7 +523,7 @@ static s32 adxb_MakeEncryptionKey(s32 sample_count, s16 *state, s16 *multiplier,
 }
 
 static s32 adxb_get_key(AdxBasicDecoder *decoder, u8 version, u8 revision, s32 sample_count,
-                        s16 *state, s16 *multiplier, s16 *increment) {
+    s16 *state, s16 *multiplier, s16 *increment) {
     if (version < 4) {
         *state = 0;
         *multiplier = 0;

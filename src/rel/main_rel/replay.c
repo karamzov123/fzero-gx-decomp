@@ -658,8 +658,8 @@ void replay_pack(void) {
     u64 ghostOffset;
     RaceState race;
     u32 bit_pos[2];
-    u8 * records;
-    u8 * records_again;
+    u8 *records;
+    u8 *records_again;
     u8 *stream;
     ReplayDriver *drv;
     screen_effect_suspend();
@@ -679,74 +679,74 @@ void replay_pack(void) {
     replay_write_bits(stream, bit_pos, race.lap_count, 7, 0x8C000);
     human_count = 0;
     for (i = 0; i < race.racer_count; i++) {
-    drv = &replay_state.buffer->drivers[i];
-    replay_write_bits(stream, bit_pos, drv->human, 1, 0x8C000);
-    replay_write_bits(stream, bit_pos, drv->car, 6, 0x8C000);
-    replay_write_bits(stream, bit_pos, drv->start_rank_order, 5, 0x8C000);
-    replay_write_bits(stream, bit_pos, drv->balance, 7, 0x8C000);
-    if (drv->human != 0) {
-    replay_write_bits(stream, bit_pos, drv->color, 2, 0x8C000);
-    record_offset = i * sizeof(MachineRecord);
-    records = (u8 *)(game_get_machine_records_ptr());
-    record_flags = ((MachineRecord *)(records + record_offset))->flags;
-    records_again = (u8 *)(game_get_machine_records_ptr());
-    OSReport("%x %x %d\n", ((MachineRecord *)(records_again + record_offset))->flags, 0x80000000, record_flags);
-    has_record = (record_flags & MACHINE_IN_USE) != 0;
-    replay_write_bits(stream, bit_pos, has_record, 1, 0x8C000);
-    if (has_record != 0) {
-    index = 0;
-    do {
-    records = (u8 *)game_get_machine_records_ptr();
-    ghostOffset = record_offset + index;
-    replay_write_bits(stream, bit_pos, records[ghostOffset], 8, 0x8C000);
-    } while (++index < sizeof(MachineRecord));
-    }
-    human_count++;
-    }
+        drv = &replay_state.buffer->drivers[i];
+        replay_write_bits(stream, bit_pos, drv->human, 1, 0x8C000);
+        replay_write_bits(stream, bit_pos, drv->car, 6, 0x8C000);
+        replay_write_bits(stream, bit_pos, drv->start_rank_order, 5, 0x8C000);
+        replay_write_bits(stream, bit_pos, drv->balance, 7, 0x8C000);
+        if (drv->human != 0) {
+            replay_write_bits(stream, bit_pos, drv->color, 2, 0x8C000);
+            record_offset = i * sizeof(MachineRecord);
+            records = (u8 *)(game_get_machine_records_ptr());
+            record_flags = ((MachineRecord *)(records + record_offset))->flags;
+            records_again = (u8 *)(game_get_machine_records_ptr());
+            OSReport("%x %x %d\n", ((MachineRecord *)(records_again + record_offset))->flags, 0x80000000, record_flags);
+            has_record = (record_flags & MACHINE_IN_USE) != 0;
+            replay_write_bits(stream, bit_pos, has_record, 1, 0x8C000);
+            if (has_record != 0) {
+                index = 0;
+                do {
+                    records = (u8 *)game_get_machine_records_ptr();
+                    ghostOffset = record_offset + index;
+                    replay_write_bits(stream, bit_pos, records[ghostOffset], 8, 0x8C000);
+                } while (++index < sizeof(MachineRecord));
+            }
+            human_count++;
+        }
     }
     human_count = human_count & 0xFF;
     for (i = 0; i < human_count; i++) {
-    replay_write_bits(stream, bit_pos, replay_state.wheel_steering[i], 1, 0x8C000);
+        replay_write_bits(stream, bit_pos, replay_state.wheel_steering[i], 1, 0x8C000);
     }
     for (i = 0; i < human_count; i++) {
-    replay_write_bits(stream, bit_pos, (replay_state.controller_kinds[i] - 1), 2, 0x8C000);
+        replay_write_bits(stream, bit_pos, (replay_state.controller_kinds[i] - 1), 2, 0x8C000);
     }
     replay_write_bits(stream, bit_pos, replay_state.total_frames, 20, 0x8C000);
     replay_write_bits(stream, bit_pos, replay_state.buffer->event_count, 8, 0x8C000);
     for (i = 0; i < (buffer = replay_state.buffer)->event_count; i++) {
-    replay_write_bits(stream, bit_pos, replay_state.buffer->events[i].first_frame, 14, 0x8C000);
-    replay_write_bits(stream, bit_pos, replay_state.buffer->events[i].last_frame, 14, 0x8C000);
-    replay_write_bits(stream, bit_pos, replay_state.buffer->events[i].kind, 4, 0x8C000);
-    replay_write_bits(stream, bit_pos, replay_state.buffer->events[i].car_index, 5, 0x8C000);
-    replay_write_bits(stream, bit_pos, replay_state.buffer->events[i].other_car_index, 5, 0x8C000);
-    replay_write_bits(stream, bit_pos, replay_state.buffer->events[i].start_rank, 5, 0x8C000);
-    replay_write_bits(stream, bit_pos, replay_state.buffer->events[i].rank, 5, 0x8C000);
-    replay_write_bits(stream, bit_pos, replay_state.buffer->events[i].leader, 5, 0x8C000);
-    for (index = 0; index < replay_state.player_count; index++) {
-    replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].begin[index].x);
-    replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].begin[index].y);
-    replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].begin[index].z);
-    replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].end[index].x);
-    replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].end[index].y);
-    replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].end[index].z);
-    }
-    replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].stage_begin.x);
-    replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].stage_begin.y);
-    replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].stage_begin.z);
-    replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].stage_end.x);
-    replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].stage_end.y);
-    replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].stage_end.z);
+        replay_write_bits(stream, bit_pos, replay_state.buffer->events[i].first_frame, 14, 0x8C000);
+        replay_write_bits(stream, bit_pos, replay_state.buffer->events[i].last_frame, 14, 0x8C000);
+        replay_write_bits(stream, bit_pos, replay_state.buffer->events[i].kind, 4, 0x8C000);
+        replay_write_bits(stream, bit_pos, replay_state.buffer->events[i].car_index, 5, 0x8C000);
+        replay_write_bits(stream, bit_pos, replay_state.buffer->events[i].other_car_index, 5, 0x8C000);
+        replay_write_bits(stream, bit_pos, replay_state.buffer->events[i].start_rank, 5, 0x8C000);
+        replay_write_bits(stream, bit_pos, replay_state.buffer->events[i].rank, 5, 0x8C000);
+        replay_write_bits(stream, bit_pos, replay_state.buffer->events[i].leader, 5, 0x8C000);
+        for (index = 0; index < replay_state.player_count; index++) {
+            replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].begin[index].x);
+            replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].begin[index].y);
+            replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].begin[index].z);
+            replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].end[index].x);
+            replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].end[index].y);
+            replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].end[index].z);
+        }
+        replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].stage_begin.x);
+        replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].stage_begin.y);
+        replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].stage_begin.z);
+        replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].stage_end.x);
+        replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].stage_end.y);
+        replay_write_f32(stream, bit_pos, 0x8C000, replay_state.buffer->events[i].stage_end.z);
     }
     buffer->index = buffer->end;
     replay_write_bits(stream, bit_pos, replay_state.buffer->index, VERSION_SELECT(14, 14, 13), 0x8C000);
     for (i = 0; i <= (buffer = replay_state.buffer)->index; i++) {
-    replay_write_bits(stream, bit_pos, buffer->inputs[i].requests, 8, 0x8C000);
-    replay_write_bits(stream, bit_pos, replay_state.buffer->inputs[i].slide, 8, 0x8C000);
-    replay_write_bits(stream, bit_pos, replay_state.buffer->inputs[i].accel, 7, 0x8C000);
-    replay_write_bits(stream, bit_pos, replay_state.buffer->inputs[i].brake, 7, 0x8C000);
-    replay_write_bits(stream, bit_pos, replay_state.buffer->inputs[i].count, 8, 0x8C000);
-    replay_write_bits(stream, bit_pos, replay_state.buffer->inputs[i].steer, 8, 0x8C000);
-    replay_write_bits(stream, bit_pos, replay_state.buffer->inputs[i].pitch, 8, 0x8C000);
+        replay_write_bits(stream, bit_pos, buffer->inputs[i].requests, 8, 0x8C000);
+        replay_write_bits(stream, bit_pos, replay_state.buffer->inputs[i].slide, 8, 0x8C000);
+        replay_write_bits(stream, bit_pos, replay_state.buffer->inputs[i].accel, 7, 0x8C000);
+        replay_write_bits(stream, bit_pos, replay_state.buffer->inputs[i].brake, 7, 0x8C000);
+        replay_write_bits(stream, bit_pos, replay_state.buffer->inputs[i].count, 8, 0x8C000);
+        replay_write_bits(stream, bit_pos, replay_state.buffer->inputs[i].steer, 8, 0x8C000);
+        replay_write_bits(stream, bit_pos, replay_state.buffer->inputs[i].pitch, 8, 0x8C000);
     }
     rep_memcard_set_data(stream, OSRoundUp32B((bit_pos[0] + 7) >> 3));
     screen_effect_resume();

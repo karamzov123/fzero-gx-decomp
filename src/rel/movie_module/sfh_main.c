@@ -95,7 +95,7 @@ static inline s32 sfh_is_effective_video(const SFHStreamRecord *stream, u8 strea
 }
 
 static inline const SFHStreamRecord *sfh_find_handle_stream(const SFHHandle *handle,
-                                                            u32 stream_id) {
+    u32 stream_id) {
     const u8 *header = handle->header;
     s32 i;
     const SFHStreamRecord *candidate;
@@ -184,7 +184,7 @@ static inline s32 sfh_get_str_ver(const char *text, s32 *major, s32 *minor) {
 }
 
 static inline const SFHStreamRecord *sfh_find_stream(const u8 *header,
-                                                     u32 stream_id) {
+    u32 stream_id) {
     s32 i;
     const SFHStreamRecord *candidate;
     const SFHStreamRecord *stream;
@@ -317,7 +317,7 @@ s32 SFH_IsExistStmId(SFHHandle *handle, u8 stream_id, s32 *result) {
 }
 
 static inline const SFHStreamRecord *sfh_feature_stream(const SFHHandle *handle,
-                                                        u32 stream_id) {
+    u32 stream_id) {
     const u8 *header = handle->header;
     const SFHStreamRecord *stream;
     stream = !sfh_is_analyzable(handle) ? 0 : sfh_find_stream(header, stream_id);
@@ -325,7 +325,7 @@ static inline const SFHStreamRecord *sfh_feature_stream(const SFHHandle *handle,
 }
 
 static inline s32 sfh_effective_features(const SFHStreamRecord *stream, u32 stream_id,
-                                         u32 expected_class) {
+    u32 expected_class) {
     s32 valid;
     if (sfh_stream_class(stream_id) != expected_class) {
         valid = 0;

@@ -60,7 +60,7 @@ s32 ADXF_GetFnameRangeEx(s32 ptid, s32 flid, char *filename, void **directory, s
 }
 
 static inline void adxf_SetCmdHstry(s32 command, s32 phase, ADXFFile *file, s32 position,
-                                    s32 length) {
+    s32 length) {
     ADXFCommandRecord *history;
     adxf_history_next %= 16;
     history = &adxf_history[adxf_history_next];

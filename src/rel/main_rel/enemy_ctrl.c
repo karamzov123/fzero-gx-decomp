@@ -624,7 +624,7 @@ void EnemyTotalControlMain(CarBody *cars) {
             cpu->start_hold_timer--;
             if (cpu->start_hold_timer == 0 ||
                 (cpu->start_hold_timer < 120 &&
-                 cpu_rand() < 273)) {
+                    cpu_rand() < 273)) {
                 cpu->flags &= ~CPU_WAITS_FOR_START;
                 cpu->start_hold_timer = 0;
             }

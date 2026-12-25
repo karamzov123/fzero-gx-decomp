@@ -120,7 +120,7 @@ static inline void SITransferNext(s32 chan) {
         packet = &Packet[chan];
         if (packet->chan != -1 && packet->fire <= __OSGetSystemTime()) {
             if (__SITransfer(packet->chan, packet->output, packet->outputBytes, packet->input,
-                             packet->inputBytes, packet->callback)) {
+                    packet->inputBytes, packet->callback)) {
                 OSCancelAlarm(&Alarm[chan]);
                 packet->chan = -1;
             }
@@ -288,7 +288,7 @@ typedef union SIComm_u {
 } SIComm_u;
 
 BOOL __SITransfer(s32 chan, void *output, u32 outputBytes, void *input, u32 inputBytes,
-                  SICallback callback) {
+    SICallback callback) {
     BOOL enabled;
     u32 rLen;
     u32 i;
@@ -433,7 +433,7 @@ void AlarmHandler_SIBios(OSAlarm *alarm, OSContext *context) {
 }
 
 BOOL SITransfer(s32 chan, void *output, u32 outputBytes, void *input, u32 inputBytes,
-                SICallback callback, OSTime delay) {
+    SICallback callback, OSTime delay) {
     BOOL enabled;
     SIPacket *packet = &Packet[chan];
     OSTime now;

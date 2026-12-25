@@ -193,7 +193,7 @@ static void Block_unlink(Block *ths, SubBlock *sb) {
 }
 
 static void SubBlock_construct(SubBlock *ths, unsigned long size, Block *bp, int prev_alloc,
-                               int this_alloc) {
+    int this_alloc) {
     ths->block = (Block *)((unsigned long)bp | 1);
     ths->size = size;
 
@@ -430,7 +430,7 @@ void deallocate_from_var_pools(MemPoolObj *pool, void *ptr) {
 }
 
 static void FixBlock_construct(FixBlock *ths, FixBlock *prev, FixBlock *next, unsigned long index,
-                               FixSubBlock *chunk, unsigned long chunk_size) {
+    FixSubBlock *chunk, unsigned long chunk_size) {
     unsigned long fix_sub_size;
     unsigned long n;
     char *p;

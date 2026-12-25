@@ -406,78 +406,78 @@ void bg_por_draw_ship_trail(BgPorShipTrail *ship_trail, u32 view_count_mask) {
         if (self->age >= 128) {
             GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, 30);
             {
-            Vec3 upper_to_view, upper_segment;
-            s32 upper_index = (trail->head + 1) % 128;
-            Vec3 upper_side = { 0.5f, 0.0f, 0.0f };
-            Vec3 upper_cross, upper_offset, upper_view_pos;
-            BgPorTrailPoint *upper_point;
-            s32 next;
-            for (i = 0; i < 15; i++) {
-                upper_t = i / 14.0f;
-                camera_get_view_pos(camera_get_current_view(), &upper_view_pos);
-                next = upper_index;
-                upper_index = (upper_index + 8) % 128;
-                upper_point = &trail->upper[next];
-                psvec_sub(&upper_point->pos, &upper_view_pos, &upper_to_view);
-                psvec_sub(&upper_point->pos, &trail->upper[upper_index].pos, &upper_segment);
-                mathutil_vec_cross_prod(&upper_to_view, &upper_segment, &upper_cross);
-                if (0.0 != upper_cross.x ||
-                    0.0 != upper_cross.y ||
-                    0.0 != upper_cross.z) {
-                    mathutil_vec_set_len(0.5f, &upper_cross, &upper_side);
+                Vec3 upper_to_view, upper_segment;
+                s32 upper_index = (trail->head + 1) % 128;
+                Vec3 upper_side = {0.5f, 0.0f, 0.0f};
+                Vec3 upper_cross, upper_offset, upper_view_pos;
+                BgPorTrailPoint *upper_point;
+                s32 next;
+                for (i = 0; i < 15; i++) {
+                    upper_t = i / 14.0f;
+                    camera_get_view_pos(camera_get_current_view(), &upper_view_pos);
+                    next = upper_index;
+                    upper_index = (upper_index + 8) % 128;
+                    upper_point = &trail->upper[next];
+                    psvec_sub(&upper_point->pos, &upper_view_pos, &upper_to_view);
+                    psvec_sub(&upper_point->pos, &trail->upper[upper_index].pos, &upper_segment);
+                    mathutil_vec_cross_prod(&upper_to_view, &upper_segment, &upper_cross);
+                    if (0.0 != upper_cross.x ||
+                        0.0 != upper_cross.y ||
+                        0.0 != upper_cross.z) {
+                        mathutil_vec_set_len(0.5f, &upper_cross, &upper_side);
+                    }
+                    psvec_scale(&upper_side, ((2.5 * source->scale.x) * (1.0 + upper_t)), &upper_offset);
+                    upper_sine = PPC_FABS(mathutil_sin(mathutil_acos(mathutil_vec_cos_between(&upper_to_view, &upper_segment))));
+                    alpha = upper_sine * (255.0f * mathutil_sin((32768.0f * upper_t)));
+                    if (self->age < 248) {
+                        alpha *= (self->age - 128) / 120.0f;
+                    }
+                    alpha *= self->alpha;
+                    {
+                        GXPosition3f32(upper_point->pos.x + upper_offset.x, upper_point->pos.y + upper_offset.y, upper_point->pos.z + upper_offset.z);
+                        GXColor4u8(255, 255, 255, alpha);
+                        GXTexCoord2f32(0.0f, upper_point->tex_t);
+                        GXPosition3f32(upper_point->pos.x - upper_offset.x, upper_point->pos.y - upper_offset.y, upper_point->pos.z - upper_offset.z);
+                        GXColor4u8(255, 255, 255, alpha);
+                        GXTexCoord2f32(1.0f, upper_point->tex_t);
+                    }
                 }
-                psvec_scale(&upper_side, ((2.5 * source->scale.x) * (1.0 + upper_t)), &upper_offset);
-                upper_sine = PPC_FABS(mathutil_sin(mathutil_acos(mathutil_vec_cos_between(&upper_to_view, &upper_segment))));
-                alpha = upper_sine * (255.0f * mathutil_sin((32768.0f * upper_t)));
-                if (self->age < 248) {
-                    alpha *= (self->age - 128) / 120.0f;
-                }
-                alpha *= self->alpha;
-                {
-                GXPosition3f32(upper_point->pos.x + upper_offset.x, upper_point->pos.y + upper_offset.y, upper_point->pos.z + upper_offset.z);
-                GXColor4u8(255, 255, 255, alpha);
-                GXTexCoord2f32(0.0f, upper_point->tex_t);
-                GXPosition3f32(upper_point->pos.x - upper_offset.x, upper_point->pos.y - upper_offset.y, upper_point->pos.z - upper_offset.z);
-                GXColor4u8(255, 255, 255, alpha);
-                GXTexCoord2f32(1.0f, upper_point->tex_t);
-                }
-            }
             }
             GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, 30);
             {
-            Vec3 lower_to_view, lower_segment;
-            s32 lower_index = (trail->head + 1) % 128;
-            Vec3 lower_side = { 0.5f, 0.0f, 0.0f };
-            Vec3 lower_cross, lower_offset, lower_view_pos;
-            for (step = 0; step < 15; step++) {
-                lower_t = step / 14.0f;
-                camera_get_view_pos(camera_get_current_view(), &lower_view_pos);
-                lower_next = lower_index;
-                lower_index = (lower_index + 8) % 128;
-                lower_point = &trail->lower[lower_next];
-                psvec_sub(&lower_point->pos, &lower_view_pos, &lower_to_view);
-                psvec_sub(&lower_point->pos, &trail->lower[lower_index].pos, &lower_segment);
-                mathutil_vec_cross_prod(&lower_to_view, &lower_segment, &lower_cross);
-                if (0.0 != lower_cross.x ||
-                    0.0 != lower_cross.y ||
-                    0.0 != lower_cross.z) {
-                    mathutil_vec_set_len(0.5f, &lower_cross, &lower_side);
+                Vec3 lower_to_view, lower_segment;
+                s32 lower_index = (trail->head + 1) % 128;
+                Vec3 lower_side = {0.5f, 0.0f, 0.0f};
+                Vec3 lower_cross, lower_offset, lower_view_pos;
+                for (step = 0; step < 15; step++) {
+                    lower_t = step / 14.0f;
+                    camera_get_view_pos(camera_get_current_view(), &lower_view_pos);
+                    lower_next = lower_index;
+                    lower_index = (lower_index + 8) % 128;
+                    lower_point = &trail->lower[lower_next];
+                    psvec_sub(&lower_point->pos, &lower_view_pos, &lower_to_view);
+                    psvec_sub(&lower_point->pos, &trail->lower[lower_index].pos, &lower_segment);
+                    mathutil_vec_cross_prod(&lower_to_view, &lower_segment, &lower_cross);
+                    if (0.0 != lower_cross.x ||
+                        0.0 != lower_cross.y ||
+                        0.0 != lower_cross.z) {
+                        mathutil_vec_set_len(0.5f, &lower_cross, &lower_side);
+                    }
+                    psvec_scale(&lower_side, ((2.5 * source->scale.x) * (1.0 + lower_t)), &lower_offset);
+                    lower_sine = PPC_FABS(mathutil_sin(mathutil_acos(mathutil_vec_cos_between(&lower_to_view, &lower_segment))));
+                    lower_alpha = lower_sine * (255.0f * mathutil_sin((32768.0f * lower_t)));
+                    if (self->age < 248) {
+                        lower_alpha = (u8)lower_alpha * ((self->age - 128) / 120.0f);
+                    }
+                    {
+                        GXPosition3f32(lower_point->pos.x + lower_offset.x, lower_point->pos.y + lower_offset.y, lower_point->pos.z + lower_offset.z);
+                        GXColor4u8(255, 255, 255, lower_alpha);
+                        GXTexCoord2f32(0.0f, lower_point->tex_t);
+                        GXPosition3f32(lower_point->pos.x - lower_offset.x, lower_point->pos.y - lower_offset.y, lower_point->pos.z - lower_offset.z);
+                        GXColor4u8(255, 255, 255, lower_alpha);
+                        GXTexCoord2f32(1.0f, lower_point->tex_t);
+                    }
                 }
-                psvec_scale(&lower_side, ((2.5 * source->scale.x) * (1.0 + lower_t)), &lower_offset);
-                lower_sine = PPC_FABS(mathutil_sin(mathutil_acos(mathutil_vec_cos_between(&lower_to_view, &lower_segment))));
-                lower_alpha = lower_sine * (255.0f * mathutil_sin((32768.0f * lower_t)));
-                if (self->age < 248) {
-                    lower_alpha = (u8)lower_alpha * ((self->age - 128) / 120.0f);
-                }
-                {
-                    GXPosition3f32(lower_point->pos.x + lower_offset.x, lower_point->pos.y + lower_offset.y, lower_point->pos.z + lower_offset.z);
-                    GXColor4u8(255, 255, 255, lower_alpha);
-                    GXTexCoord2f32(0.0f, lower_point->tex_t);
-                    GXPosition3f32(lower_point->pos.x - lower_offset.x, lower_point->pos.y - lower_offset.y, lower_point->pos.z - lower_offset.z);
-                    GXColor4u8(255, 255, 255, lower_alpha);
-                    GXTexCoord2f32(1.0f, lower_point->tex_t);
-                }
-            }
             }
         }
     }

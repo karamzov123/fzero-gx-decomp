@@ -221,7 +221,7 @@ const char *parse_format_scanf(const char *format_string, scan_format *format) {
 }
 
 int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const char *format_str,
-                va_list arg) {
+    va_list arg) {
     int terminate = 0;
     int num_chars, chars_read, items_assigned, conversions;
     int base, negative, overflow;
@@ -279,47 +279,49 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
         case 'i': {
             base = 0;
         }
-        signed_int: {
-            if ((format.argument_options == long_long_argument))
-                u_long_long_num = __strtoull(base, format.field_width, ReadProc, ReadProcArg,
-                                             &num_chars, &negative, &overflow);
-            else
-                u_long_num = __strtoul(base, format.field_width, ReadProc, ReadProcArg, &num_chars,
-                                       &negative, &overflow);
-            if (!num_chars) {
-                /* Justification: no digits were consumed, the conversion failed. */
-                goto exit; /* justification: failed conversion ends the scan */
-            }
-            chars_read += num_chars;
-            if ((format.argument_options == long_long_argument))
-                long_long_num = (negative ? -u_long_long_num : u_long_long_num);
-            else
-                long_num = (negative ? -u_long_num : u_long_num);
-        }
-        signed_int_assign: {
-            if (arg_ptr) {
-                switch (format.argument_options) {
-                case normal_argument:
-                    *(int *)arg_ptr = long_num;
-                    break;
-                case char_argument:
-                    *arg_ptr = long_num;
-                    break;
-                case short_argument:
-                    *(s16 *)arg_ptr = long_num;
-                    break;
-                case long_argument:
-                    *(s32 *)arg_ptr = long_num;
-                    break;
-                case long_long_argument:
-                    *(s64 *)arg_ptr = long_long_num;
-                    break;
+        signed_int:
+            {
+                if ((format.argument_options == long_long_argument))
+                    u_long_long_num = __strtoull(base, format.field_width, ReadProc, ReadProcArg,
+                        &num_chars, &negative, &overflow);
+                else
+                    u_long_num = __strtoul(base, format.field_width, ReadProc, ReadProcArg, &num_chars,
+                        &negative, &overflow);
+                if (!num_chars) {
+                    /* Justification: no digits were consumed, the conversion failed. */
+                    goto exit; /* justification: failed conversion ends the scan */
                 }
-                items_assigned++;
+                chars_read += num_chars;
+                if ((format.argument_options == long_long_argument))
+                    long_long_num = (negative ? -u_long_long_num : u_long_long_num);
+                else
+                    long_num = (negative ? -u_long_num : u_long_num);
             }
-            conversions++;
-            break;
-        }
+        signed_int_assign:
+            {
+                if (arg_ptr) {
+                    switch (format.argument_options) {
+                    case normal_argument:
+                        *(int *)arg_ptr = long_num;
+                        break;
+                    case char_argument:
+                        *arg_ptr = long_num;
+                        break;
+                    case short_argument:
+                        *(s16 *)arg_ptr = long_num;
+                        break;
+                    case long_argument:
+                        *(s32 *)arg_ptr = long_num;
+                        break;
+                    case long_long_argument:
+                        *(s64 *)arg_ptr = long_long_num;
+                        break;
+                    }
+                    items_assigned++;
+                }
+                conversions++;
+                break;
+            }
         case 'o': {
             base = 8;
             /* Justification: shared unsigned integer conversion code below. */
@@ -334,82 +336,86 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
         case 'X': {
             base = 16;
         }
-        unsigned_int: {
-            if ((format.argument_options == long_long_argument))
-                u_long_long_num = __strtoull(base, format.field_width, ReadProc, ReadProcArg,
-                                             &num_chars, &negative, &overflow);
-            else
-                u_long_num = __strtoul(base, format.field_width, ReadProc, ReadProcArg, &num_chars,
-                                       &negative, &overflow);
-            if (!num_chars) {
-                /* Justification: no digits were consumed, the conversion failed. */
-                goto exit; /* justification: failed conversion ends the scan */
-            }
-            chars_read += num_chars;
-            if (negative) {
-                if (format.argument_options == long_long_argument)
-                    u_long_long_num = -u_long_long_num;
+        unsigned_int:
+            {
+                if ((format.argument_options == long_long_argument))
+                    u_long_long_num = __strtoull(base, format.field_width, ReadProc, ReadProcArg,
+                        &num_chars, &negative, &overflow);
                 else
-                    u_long_num = -u_long_num;
-            }
-        }
-        unsigned_int_assign: {
-            if (arg_ptr) {
-                switch (format.argument_options) {
-                case normal_argument:
-                    *(uint *)arg_ptr = u_long_num;
-                    break;
-                case char_argument:
-                    *arg_ptr = u_long_num;
-                    break;
-                case short_argument:
-                    *(u16 *)arg_ptr = u_long_num;
-                    break;
-                case long_argument:
-                    *(u32 *)arg_ptr = u_long_num;
-                    break;
-                case long_long_argument:
-                    *(u64 *)arg_ptr = u_long_long_num;
-                    break;
+                    u_long_num = __strtoul(base, format.field_width, ReadProc, ReadProcArg, &num_chars,
+                        &negative, &overflow);
+                if (!num_chars) {
+                    /* Justification: no digits were consumed, the conversion failed. */
+                    goto exit; /* justification: failed conversion ends the scan */
                 }
-                items_assigned++;
+                chars_read += num_chars;
+                if (negative) {
+                    if (format.argument_options == long_long_argument)
+                        u_long_long_num = -u_long_long_num;
+                    else
+                        u_long_num = -u_long_num;
+                }
             }
-            conversions++;
-            break;
-        }
+        unsigned_int_assign:
+            {
+                if (arg_ptr) {
+                    switch (format.argument_options) {
+                    case normal_argument:
+                        *(uint *)arg_ptr = u_long_num;
+                        break;
+                    case char_argument:
+                        *arg_ptr = u_long_num;
+                        break;
+                    case short_argument:
+                        *(u16 *)arg_ptr = u_long_num;
+                        break;
+                    case long_argument:
+                        *(u32 *)arg_ptr = u_long_num;
+                        break;
+                    case long_long_argument:
+                        *(u64 *)arg_ptr = u_long_long_num;
+                        break;
+                    }
+                    items_assigned++;
+                }
+                conversions++;
+                break;
+            }
         case 'a':
         case 'f':
         case 'e':
         case 'E':
         case 'g':
         case 'G':
-        flt: {
-            long_double_num =
-                __strtold(format.field_width, ReadProc, ReadProcArg, &num_chars, &overflow);
-            if (!num_chars) {
-                /* Justification: no digits were consumed, the conversion failed. */
-                goto exit; /* justification: failed conversion ends the scan */
-            }
-            chars_read += num_chars;
-        }
-        assign_float: {
-            if (arg_ptr) {
-                switch (format.argument_options) {
-                case normal_argument:
-                    *(f32 *)arg_ptr = long_double_num;
-                    break;
-                case double_argument:
-                    *(f64 *)arg_ptr = long_double_num;
-                    break;
-                case long_double_argument:
-                    *(f128 *)arg_ptr = long_double_num;
-                    break;
+        flt:
+            {
+                long_double_num =
+                    __strtold(format.field_width, ReadProc, ReadProcArg, &num_chars, &overflow);
+                if (!num_chars) {
+                    /* Justification: no digits were consumed, the conversion failed. */
+                    goto exit; /* justification: failed conversion ends the scan */
                 }
-                items_assigned++;
+                chars_read += num_chars;
             }
-            conversions++;
-            break;
-        }
+        assign_float:
+            {
+                if (arg_ptr) {
+                    switch (format.argument_options) {
+                    case normal_argument:
+                        *(f32 *)arg_ptr = long_double_num;
+                        break;
+                    case double_argument:
+                        *(f64 *)arg_ptr = long_double_num;
+                        break;
+                    case long_double_argument:
+                        *(f128 *)arg_ptr = long_double_num;
+                        break;
+                    }
+                    items_assigned++;
+                }
+                conversions++;
+                break;
+            }
         case 'c': {
             if (!format.field_width_specified)
                 format.field_width = 1;
@@ -417,7 +423,7 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
                 int read_char;
                 num_chars = 0;
                 while (format.field_width-- &&
-                       ((read_char = ((*ReadProc)(ReadProcArg, 0, __GetAChar))) != -1)) {
+                    ((read_char = ((*ReadProc)(ReadProcArg, 0, __GetAChar))) != -1)) {
                     c = read_char;
                     if (format.argument_options == wchar_argument) {
                         mbtowc(((wchar_t *)arg_ptr), &c, 1);
@@ -436,7 +442,7 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
             } else {
                 num_chars = 0;
                 while (format.field_width-- &&
-                       ((c = ((*ReadProc)(ReadProcArg, 0, __GetAChar))) != -1)) {
+                    ((c = ((*ReadProc)(ReadProcArg, 0, __GetAChar))) != -1)) {
                     num_chars++;
                 }
                 if (!num_chars)
@@ -469,8 +475,8 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
             if (arg_ptr) {
                 num_chars = 0;
                 while (format.field_width-- &&
-                       ((c = ((*ReadProc)(ReadProcArg, 0, __GetAChar))) != -1) &&
-                       (format.char_set[(u8)c >> 3] & (1 << (c & 7)))) {
+                    ((c = ((*ReadProc)(ReadProcArg, 0, __GetAChar))) != -1) &&
+                    (format.char_set[(u8)c >> 3] & (1 << (c & 7)))) {
                     if (format.argument_options == wchar_argument) {
                         mbtowc(((wchar_t *)arg_ptr), &c, 1);
                         arg_ptr = (char *)((wchar_t *)arg_ptr + 1);
@@ -493,8 +499,8 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
             } else {
                 num_chars = 0;
                 while (format.field_width-- &&
-                       ((c = ((*ReadProc)(ReadProcArg, 0, __GetAChar))) != -1) &&
-                       (format.char_set[(u8)c >> 3] & (1 << (c & 7)))) {
+                    ((c = ((*ReadProc)(ReadProcArg, 0, __GetAChar))) != -1) &&
+                    (format.char_set[(u8)c >> 3] & (1 << (c & 7)))) {
                     num_chars++;
                 }
                 if (!num_chars) {

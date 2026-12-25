@@ -133,10 +133,10 @@ void bitmap_cache_close(int index) {
     entry = &bitmap_caches[index];
     i = 0;
     while (entry->tail + 1 != entry->head &&
-           (entry->tail != 0xf || entry->head != 0)) {
+        (entry->tail != 0xf || entry->head != 0)) {
         bitmap_free_keep_heap(entry->queue[entry->head]);
         entry->head = entry->head + 1 > 0xf ? 0
-                      : (entry->head + 1 < 0 ? 0xf : entry->head + 1);
+                                            : (entry->head + 1 < 0 ? 0xf : entry->head + 1);
         if (++i > 0x10) {
             break;
         }

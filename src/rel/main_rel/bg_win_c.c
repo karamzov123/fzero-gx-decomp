@@ -838,29 +838,29 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
         level = packet.scale_x * level;
         packet.scale_x = level;
         packet.scale_y = half_scale_y;
-{
-    s32 i;
-        uv = uvs;
-        flags_ptr = colors;
-        for (i = 0; i < 4; i++) {
-            quad_flags = *flags_ptr;
-            packet.u0 = uv[0];
-            packet.v0 = uv[1];
-            packet.u1 = uv[2];
-            packet.v1 = uv[3];
-            packet.flags = quad_flags | 0x4000000;
-            remain = 1.0f - (120 - player->final_lap_timer) / 10.0f;
-            offset_y = 40.0f * remain;
-            offset = 350.0f * remain;
-            if (i & 1) offset_y = -offset_y;
-            if (i & 2) offset = -offset;
-            packet.x = sprite_to_viewport_x(320.0f - offset);
-            packet.y = sprite_to_viewport_y(150.0f - offset_y);
-            SprToBuf(&packet);
-            uv += 4;
-            flags_ptr++;
+        {
+            s32 i;
+            uv = uvs;
+            flags_ptr = colors;
+            for (i = 0; i < 4; i++) {
+                quad_flags = *flags_ptr;
+                packet.u0 = uv[0];
+                packet.v0 = uv[1];
+                packet.u1 = uv[2];
+                packet.v1 = uv[3];
+                packet.flags = quad_flags | 0x4000000;
+                remain = 1.0f - (120 - player->final_lap_timer) / 10.0f;
+                offset_y = 40.0f * remain;
+                offset = 350.0f * remain;
+                if (i & 1) offset_y = -offset_y;
+                if (i & 2) offset = -offset;
+                packet.x = sprite_to_viewport_x(320.0f - offset);
+                packet.y = sprite_to_viewport_y(150.0f - offset_y);
+                SprToBuf(&packet);
+                uv += 4;
+                flags_ptr++;
+            }
         }
-}
     } else {
         if (player->final_lap_timer < 16) {
             level = mathutil_sin((s16)((16 - player->final_lap_timer) << 11));

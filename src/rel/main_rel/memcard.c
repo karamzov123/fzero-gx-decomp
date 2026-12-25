@@ -2107,7 +2107,7 @@ void memcard_update_slot_select(void) {
             sound_se_play_always(SE_DIALOG_MOVE);
             memcard_slot_cursor = 0;
         } else if ((PAD_BIT(input->repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) &&
-                   memcard_slot_cursor == 0) {
+            memcard_slot_cursor == 0) {
             sound_se_play_always(SE_DIALOG_MOVE);
             memcard_slot_cursor = 1;
         }
@@ -2553,7 +2553,6 @@ void memcard_enter_format_query(CardTask *task) {
 #endif
 }
 
-
 void memcard_update_format_query(CardTask *task) {
     CardWork *state;
     s32 value;
@@ -2561,13 +2560,13 @@ void memcard_update_format_query(CardTask *task) {
     if ((task->flags & CARD_TASK_DELAY_RUNS) == 0) {
         state = task->work;
         if ((PAD_BIT(pad_buttons[0].repeat.buttons, PAD_LEFT) != 0 ||
-             PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT) != 0) &&
+                PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT) != 0) &&
             state->selection == 1) {
             sound_se_play_always(SE_DIALOG_MOVE);
             state->selection = 0;
         } else if ((PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) != 0 ||
-                    PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT) != 0) &&
-                   state->selection == 0) {
+                       PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT) != 0) &&
+            state->selection == 0) {
             sound_se_play_always(SE_DIALOG_MOVE);
             state->selection = 1;
         }
@@ -2717,13 +2716,13 @@ void memcard_update_overwrite_query(CardTask *task) {
     if ((task->flags & CARD_TASK_DELAY_RUNS) == 0) {
         state = task->work;
         if ((PAD_BIT(pad_buttons[0].repeat.buttons, PAD_LEFT) != 0 ||
-             PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT) != 0) &&
+                PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT) != 0) &&
             state->selection == 1) {
             sound_se_play_always(SE_DIALOG_MOVE);
             state->selection = 0;
         } else if ((PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) != 0 ||
-                    PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT) != 0) &&
-                   state->selection == 0) {
+                       PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT) != 0) &&
+            state->selection == 0) {
             sound_se_play_always(SE_DIALOG_MOVE);
             state->selection = 1;
         }
@@ -5211,11 +5210,7 @@ void memcard_update_load_mode(CardTask *card_slot) {
             } else if ((card_slot->work->flags & CARD_OWN_BUFFER) == 0) {
                 if (card_slot->work->file_type == MEMCARD_FILE_GAME) {
                     MemcardSaveFile *sbuf = (MemcardSaveFile *)card_slot->work->buffer;
-                    if ((s64)(s32)sbuf->save.card_serial_0
-                            + ((u64)sbuf->save.card_serial_16 << 16)
-                            + ((u64)sbuf->save.card_serial_32 << 32)
-                            + ((u64)sbuf->save.card_serial_48 << 48)
-                        != card_slot->work->serial) {
+                    if ((s64)(s32)sbuf->save.card_serial_0 + ((u64)sbuf->save.card_serial_16 << 16) + ((u64)sbuf->save.card_serial_32 << 32) + ((u64)sbuf->save.card_serial_48 << 48) != card_slot->work->serial) {
                         card_slot->work->result = MEMCARD_RESULT_DATA_BROKEN;
                         card_slot->work->flags |= CARD_NO_RETRY;
                         card_slot->work->flags |= CARD_MAY_DELETE;
@@ -5725,23 +5720,23 @@ void memcard_update_list_and_load_mode(CardTask *ctx) {
                 GamePad *pad = &pad_buttons[0];
                 u32 pressed = (u16)(pad->pressed.buttons);
                 if (PAD_BIT(pressed, PAD_A)) {
-                ctx->submode_request = MEMCARD_SM_NOLIST_EXIT;
-            } else if (PAD_BIT(pressed, PAD_Y) && (w->flags & CARD_NO_RETRY) == 0) {
-                if (ctx->prev_submode == MEMCARD_SM_MOUNT) {
-                    memcard_unmount_slot(ctx, MC_LINE(5942));
+                    ctx->submode_request = MEMCARD_SM_NOLIST_EXIT;
+                } else if (PAD_BIT(pressed, PAD_Y) && (w->flags & CARD_NO_RETRY) == 0) {
+                    if (ctx->prev_submode == MEMCARD_SM_MOUNT) {
+                        memcard_unmount_slot(ctx, MC_LINE(5942));
+                    }
+                    memcard_retry(ctx);
+                    memcard_note_last_slot(ctx);
+                } else if (PAD_BIT(pad->pressed.buttons, PAD_X)) {
+                    CardWork *card_work = ctx->work;
+                    if ((card_work->flags & CARD_MAY_FORMAT) != 0) {
+                        ctx->submode_request = MEMCARD_SM_FORMAT_QUERY;
+                        ctx->work->flags &= ~CARD_MAY_FORMAT;
+                        ctx->work->flags |= CARD_WRITES;
+                        ctx->flags &= ~CARD_TASK_STOPPED;
+                        ctx->flags |= CARD_TASK_FORMAT_ASKED;
+                    }
                 }
-                memcard_retry(ctx);
-                memcard_note_last_slot(ctx);
-            } else if (PAD_BIT(pad->pressed.buttons, PAD_X)) {
-                CardWork *card_work = ctx->work;
-                if ((card_work->flags & CARD_MAY_FORMAT) != 0) {
-                    ctx->submode_request = MEMCARD_SM_FORMAT_QUERY;
-                    ctx->work->flags &= ~CARD_MAY_FORMAT;
-                    ctx->work->flags |= CARD_WRITES;
-                    ctx->flags &= ~CARD_TASK_STOPPED;
-                    ctx->flags |= CARD_TASK_FORMAT_ASKED;
-                }
-            }
             }
             memcard_pad_pressed = 0;
             break;
@@ -6091,9 +6086,9 @@ void memcard_update_list_and_load_mode(CardTask *ctx) {
                 crc = (u32)memcard_calc_crc16(&w->buffer->type, w->size - 2);
                 if (ctx->work->buffer->checksum != crc ||
                     (ctx->work->buffer->type == MEMCARD_FILE_REPLAY &&
-                     ctx->work->buffer->version != memcard_file_types[5].version)) {
+                        ctx->work->buffer->version != memcard_file_types[5].version)) {
                     ctx->submode_request = MEMCARD_SM_GET_LIST_MIDDLE;
-rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
+                    rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
 #if VERSION == VERSION_JPN
                     {
                         alloc_free_to_heap(__OSCurrHeap, rec->info, "memcard.c", MC_LINE(0x1933));
@@ -6122,7 +6117,7 @@ rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
                     memcard_corrupt_file = 1;
                 } else {
 #if VERSION != VERSION_JPN
-((McFile *)ctx->work->fileBuffer)[ctx->entry_count - 1].corrupt = 0;
+                    ((McFile *)ctx->work->fileBuffer)[ctx->entry_count - 1].corrupt = 0;
 #endif
                     ctx->submode_request = MEMCARD_SM_DELETE_TMP;
                 }
@@ -6210,7 +6205,7 @@ rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
                     } else if (rec->type == MEMCARD_FILE_REPLAY) {
                         if (rec->info != 0) {
                             replay_unpack_header(&ghost_file->ghost.car, &out.course_id, out.cars, &out.human_count, &out.race_mode,
-                                       &out.class_id, &out.racer_count, out.has_records, out.parts[0]);
+                                &out.class_id, &out.racer_count, out.has_records, out.parts[0]);
                             replay_info.course = out.course_id;
                             replay_info.race_mode = out.race_mode;
                             replay_info.difficulty = out.class_id;
@@ -6305,25 +6300,25 @@ void memcard_update_delete_mode(CardTask *card_slot) {
         } else {
             if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
                 card_slot->submode_request = MEMCARD_SM_NODEL_EXIT;
-        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_Y) && !(f & 2)) {
-            if (card_slot->prev_submode == MEMCARD_SM_MOUNT) {
-                memcard_unmount_slot(card_slot, MC_LINE(6738));
+            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_Y) && !(f & 2)) {
+                if (card_slot->prev_submode == MEMCARD_SM_MOUNT) {
+                    memcard_unmount_slot(card_slot, MC_LINE(6738));
+                }
+                if (card_slot->retry_submode != MEMCARD_SM_NONE) {
+                    card_slot->submode_request = card_slot->retry_submode;
+                    card_slot->retry_submode = MEMCARD_SM_NONE;
+                } else {
+                    card_slot->submode_request = card_slot->prev_submode;
+                }
+                {
+                    card_slot->message_row = -1;
+                    card_slot->sub_message_row = -1;
+                    card_slot->flags &= ~CARD_TASK_STOPPED;
+                    memcard_note_last_slot(card_slot);
+                }
+            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_X) && (card_slot->work->flags & CARD_MAY_FORMAT)) {
+                memcard_ask_format(card_slot);
             }
-            if (card_slot->retry_submode != MEMCARD_SM_NONE) {
-                card_slot->submode_request = card_slot->retry_submode;
-                card_slot->retry_submode = MEMCARD_SM_NONE;
-            } else {
-                card_slot->submode_request = card_slot->prev_submode;
-            }
-            {
-            card_slot->message_row = -1;
-            card_slot->sub_message_row = -1;
-            card_slot->flags &= ~CARD_TASK_STOPPED;
-            memcard_note_last_slot(card_slot);
-            }
-        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_X) && (card_slot->work->flags & CARD_MAY_FORMAT)) {
-            memcard_ask_format(card_slot);
-        }
         }
         memcard_pad_pressed = 0;
         break;
@@ -6552,8 +6547,7 @@ void memcard_start_check_mode(MemcardRequest *request, CardTask *task) {
     task->submode_request = MEMCARD_SM_MOUNT;
 }
 
-void memcard_update_check_mode(CardTask *card_slot)
-{
+void memcard_update_check_mode(CardTask *card_slot) {
     CardTask *task = card_slot;
     u8 *end;
     u32 suffix_len;
@@ -6642,7 +6636,7 @@ void memcard_update_check_mode(CardTask *card_slot)
             case CARD_RESULT_BUSY: break;
             case CARD_RESULT_IOERROR:
 #if VERSION != VERSION_JPN
-            task->work->flags |= CARD_NO_RETRY;
+                task->work->flags |= CARD_NO_RETRY;
 #endif
             case CARD_RESULT_FATAL_ERROR:
             case CARD_RESULT_NOCARD:
@@ -6699,7 +6693,7 @@ void memcard_update_check_mode(CardTask *card_slot)
             case CARD_RESULT_BUSY: break;
             case CARD_RESULT_IOERROR:
 #if VERSION != VERSION_JPN
-            task->work->flags |= CARD_NO_RETRY;
+                task->work->flags |= CARD_NO_RETRY;
 #endif
             case CARD_RESULT_FATAL_ERROR:
             case CARD_RESULT_NOCARD: task->submode_request = MEMCARD_SM_ERROR; break;
@@ -8684,8 +8678,13 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
             st->listed_cards &= ~(1 << st->card);
             st->hidden &= ~1;
             if (memcard_last_result == MEMCARD_RESULT_CANCELED) {
-                if (st->card == 0) { st->prev_card_present[0] = 0; st->card_present[0] = 0; }
-                else { st->prev_card_present[1] = 0; st->card_present[1] = 0; }
+                if (st->card == 0) {
+                    st->prev_card_present[0] = 0;
+                    st->card_present[0] = 0;
+                } else {
+                    st->prev_card_present[1] = 0;
+                    st->card_present[1] = 0;
+                }
             }
             return 2;
         }
@@ -8698,8 +8697,13 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
         st->listed_cards &= ~(1 << st->card);
         st->hidden &= ~1;
         if (memcard_last_result == MEMCARD_RESULT_CANCELED) {
-            if (st->card == 0) { st->prev_card_present[0] = 0; st->card_present[0] = 0; }
-            else { st->prev_card_present[1] = 0; st->card_present[1] = 0; }
+            if (st->card == 0) {
+                st->prev_card_present[0] = 0;
+                st->card_present[0] = 0;
+            } else {
+                st->prev_card_present[1] = 0;
+                st->card_present[1] = 0;
+            }
         }
         return 2;
     }
@@ -8714,7 +8718,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
 #if VERSION == VERSION_PAL
                 memcard_mount_and_read_serial(&serial, 0, 10470, 10474);
 #elif VERSION == VERSION_USA
-                memcard_mount_and_read_serial(&serial, 0) ;
+                memcard_mount_and_read_serial(&serial, 0);
 #endif
                 memcard_request_file_list(0, st->flags);
                 st->listed_cards |= 1;
@@ -8753,7 +8757,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
 #if VERSION == VERSION_PAL
                 memcard_mount_and_read_serial(&serial, 1, 10536, 10540);
 #elif VERSION == VERSION_USA
-                memcard_mount_and_read_serial(&serial, 1) ;
+                memcard_mount_and_read_serial(&serial, 1);
 #endif
                 memcard_request_file_list(1, st->flags);
                 st->listed_cards |= 2;
@@ -8792,44 +8796,43 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
     case FILE_MENU_SPACE_WARNING:
         if (memcard_file_menu_space_warning != 0) st->state = FILE_MENU_READ_REPLAYS;
         break;
-    case FILE_MENU_READ_REPLAYS:
-        {
-            s32 j;
-            for (j = 0; j < 127; j++) {
-                if (memcard_files[0][j].type == MEMCARD_FILE_REPLAY) {
-                    if (mode_current == MD_GAME)
-                        mem_util_copy(&memcard_file_keys[0][j], memcard_files[0][j].info, 8);
-                    else {
-                        replay_unpack_header(memcard_files[0][j].info, header_course_id, header_cars, &header_human_count, &header_race_mode, &header_class_id, &header_racer_count, header_has_records, header_parts[0]);
-                        memcard_file_keys[0][j].course = header_course_id[0];
-                        memcard_file_keys[0][j].race_mode = header_race_mode;
-                        memcard_file_keys[0][j].difficulty = header_class_id;
-                        memcard_file_keys[0][j].car_type = header_cars[0];
-                        memcard_file_keys[0][j].is_custom = header_has_records[0];
-                        memcard_file_keys[0][j].body_id = header_parts[0][0];
-                        memcard_file_keys[0][j].cockpit_id = header_parts[0][1];
-                        memcard_file_keys[0][j].booster_id = header_parts[0][2];
-                    }
-                }
-            }
-            for (j = 0; j < 127; j++) {
-                if (memcard_files[1][j].type == MEMCARD_FILE_REPLAY) {
-                    if (mode_current == MD_GAME)
-                        mem_util_copy(&memcard_file_keys[1][j], memcard_files[1][j].info, 8);
-                    else {
-                        replay_unpack_header(memcard_files[1][j].info, header_course_id, header_cars, &header_human_count, &header_race_mode, &header_class_id, &header_racer_count, header_has_records, header_parts[0]);
-                        memcard_file_keys[1][j].course = header_course_id[0];
-                        memcard_file_keys[1][j].race_mode = header_race_mode;
-                        memcard_file_keys[1][j].difficulty = header_class_id;
-                        memcard_file_keys[1][j].car_type = header_cars[0];
-                        memcard_file_keys[1][j].is_custom = header_has_records[0];
-                        memcard_file_keys[1][j].body_id = header_parts[0][0];
-                        memcard_file_keys[1][j].cockpit_id = header_parts[0][1];
-                        memcard_file_keys[1][j].booster_id = header_parts[0][2];
-                    }
+    case FILE_MENU_READ_REPLAYS: {
+        s32 j;
+        for (j = 0; j < 127; j++) {
+            if (memcard_files[0][j].type == MEMCARD_FILE_REPLAY) {
+                if (mode_current == MD_GAME)
+                    mem_util_copy(&memcard_file_keys[0][j], memcard_files[0][j].info, 8);
+                else {
+                    replay_unpack_header(memcard_files[0][j].info, header_course_id, header_cars, &header_human_count, &header_race_mode, &header_class_id, &header_racer_count, header_has_records, header_parts[0]);
+                    memcard_file_keys[0][j].course = header_course_id[0];
+                    memcard_file_keys[0][j].race_mode = header_race_mode;
+                    memcard_file_keys[0][j].difficulty = header_class_id;
+                    memcard_file_keys[0][j].car_type = header_cars[0];
+                    memcard_file_keys[0][j].is_custom = header_has_records[0];
+                    memcard_file_keys[0][j].body_id = header_parts[0][0];
+                    memcard_file_keys[0][j].cockpit_id = header_parts[0][1];
+                    memcard_file_keys[0][j].booster_id = header_parts[0][2];
                 }
             }
         }
+        for (j = 0; j < 127; j++) {
+            if (memcard_files[1][j].type == MEMCARD_FILE_REPLAY) {
+                if (mode_current == MD_GAME)
+                    mem_util_copy(&memcard_file_keys[1][j], memcard_files[1][j].info, 8);
+                else {
+                    replay_unpack_header(memcard_files[1][j].info, header_course_id, header_cars, &header_human_count, &header_race_mode, &header_class_id, &header_racer_count, header_has_records, header_parts[0]);
+                    memcard_file_keys[1][j].course = header_course_id[0];
+                    memcard_file_keys[1][j].race_mode = header_race_mode;
+                    memcard_file_keys[1][j].difficulty = header_class_id;
+                    memcard_file_keys[1][j].car_type = header_cars[0];
+                    memcard_file_keys[1][j].is_custom = header_has_records[0];
+                    memcard_file_keys[1][j].body_id = header_parts[0][0];
+                    memcard_file_keys[1][j].cockpit_id = header_parts[0][1];
+                    memcard_file_keys[1][j].booster_id = header_parts[0][2];
+                }
+            }
+        }
+    }
         st->state = FILE_MENU_CHOOSE_FILE;
         break;
     case FILE_MENU_CHOOSE_FILE:
@@ -8841,14 +8844,29 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
         }
         st->count[0]++;
         st->count[1]++;
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) { st->cursor--; sound_se_play_always(SE_DIALOG_MOVE); }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) { st->cursor++; sound_se_play_always(SE_DIALOG_MOVE); }
-        if ((pad_buttons[0].repeat.buttons & (1 << PAD_LEFT)) || (pad_buttons[0].repeat.analog & (1 << PAD_STICK_LEFT))) { st->card = 0; sound_se_play_always(SE_DIALOG_MOVE); }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) { st->card = 1; sound_se_play_always(SE_DIALOG_MOVE); }
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) {
+            st->cursor--;
+            sound_se_play_always(SE_DIALOG_MOVE);
+        }
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) {
+            st->cursor++;
+            sound_se_play_always(SE_DIALOG_MOVE);
+        }
+        if ((pad_buttons[0].repeat.buttons & (1 << PAD_LEFT)) || (pad_buttons[0].repeat.analog & (1 << PAD_STICK_LEFT))) {
+            st->card = 0;
+            sound_se_play_always(SE_DIALOG_MOVE);
+        }
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) {
+            st->card = 1;
+            sound_se_play_always(SE_DIALOG_MOVE);
+        }
         n = st->count[st->card];
         st->cursor = (st->cursor + n) % n;
         pressed = pad_buttons[0].pressed.buttons;
-        if (PAD_BIT(pressed, PAD_B)) { sound_se_play_always(SE_DIALOG_CANCEL); return 1; }
+        if (PAD_BIT(pressed, PAD_B)) {
+            sound_se_play_always(SE_DIALOG_CANCEL);
+            return 1;
+        }
         if ((st->listed_cards & (1 << st->card)) && PAD_BIT(pressed, PAD_A)) {
             if (st->count[st->card] - 1 != st->cursor || (st->options & MEMCARD_ACTION_SAVE)) {
                 sound_se_play_always(SE_DIALOG_DECIDE);
@@ -8857,66 +8875,91 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
         }
         break;
     case FILE_MENU_CHOOSE_ACTION: {
-            u32 pressed;
-            pressed = 0;
-            for (i = 0; i < 4; i++) if (st->options & (1 << i)) pressed++;
-            if (pressed == 1) {
-                st->mark_card = st->card;
-                st->mark_index = st->cursor;
-                st->action = st->options;
-                if (st->options & 0x10) st->state = FILE_MENU_CHOOSE_TARGET;
-                else return 0;
-                break;
-            }
-            if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) { st->option_cursor--; sound_se_play_always(SE_DIALOG_MOVE); }
-            if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) { st->option_cursor++; sound_se_play_always(SE_DIALOG_MOVE); }
-            if (st->option_cursor < 0) st->option_cursor = 0;
-            if (st->option_cursor > pressed - 1) st->option_cursor = pressed - 1;
-            rank = 0;
-            for (i = 0; i < 4; i++) {
-                if (st->options & (1 << i)) {
-                    if (rank == st->option_cursor) st->action = MEMCARD_ACTION_SAVE << i;
-                    rank++;
-                }
-            }
-            if (mode_current == MD_GAME && (st->flags & MEMCARD_LIST_REPLAYS) && st->action == MEMCARD_ACTION_SAVE &&
-                st->count[st->card] - 1 != st->cursor) st->action = MEMCARD_ACTION_DELETE;
-            if (st->count[st->card] - 1 == st->cursor) st->action = MEMCARD_ACTION_SAVE;
-#if VERSION != VERSION_JPN
-            if (MC_CORRUPT(memcard_files[st->card][st->cursor]) != 0 &&
-                st->cursor < st->count[st->card] - 1) st->action = MEMCARD_ACTION_DELETE;
-#endif
-            if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
-                sound_se_play_always(SE_DIALOG_DECIDE);
-                st->mark_card = st->card;
-                st->mark_index = st->cursor;
-                if (st->action == MEMCARD_ACTION_COPY) st->state = FILE_MENU_CHOOSE_TARGET;
-                else if (st->action == MEMCARD_ACTION_DELETE) {
-                    st->state = FILE_MENU_CONFIRM_DELETE;
-                    memcard_delete_cursor = 1;
-                } else return 0;
-            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
-                sound_se_play_always(SE_DIALOG_CANCEL);
-                st->state = FILE_MENU_CHOOSE_FILE;
-            }
+        u32 pressed;
+        pressed = 0;
+        for (i = 0; i < 4; i++)
+            if (st->options & (1 << i)) pressed++;
+        if (pressed == 1) {
+            st->mark_card = st->card;
+            st->mark_index = st->cursor;
+            st->action = st->options;
+            if (st->options & 0x10) st->state = FILE_MENU_CHOOSE_TARGET;
+            else return 0;
             break;
         }
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) {
+            st->option_cursor--;
+            sound_se_play_always(SE_DIALOG_MOVE);
+        }
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) {
+            st->option_cursor++;
+            sound_se_play_always(SE_DIALOG_MOVE);
+        }
+        if (st->option_cursor < 0) st->option_cursor = 0;
+        if (st->option_cursor > pressed - 1) st->option_cursor = pressed - 1;
+        rank = 0;
+        for (i = 0; i < 4; i++) {
+            if (st->options & (1 << i)) {
+                if (rank == st->option_cursor) st->action = MEMCARD_ACTION_SAVE << i;
+                rank++;
+            }
+        }
+        if (mode_current == MD_GAME && (st->flags & MEMCARD_LIST_REPLAYS) && st->action == MEMCARD_ACTION_SAVE &&
+            st->count[st->card] - 1 != st->cursor) st->action = MEMCARD_ACTION_DELETE;
+        if (st->count[st->card] - 1 == st->cursor) st->action = MEMCARD_ACTION_SAVE;
+#if VERSION != VERSION_JPN
+        if (MC_CORRUPT(memcard_files[st->card][st->cursor]) != 0 &&
+            st->cursor < st->count[st->card] - 1) st->action = MEMCARD_ACTION_DELETE;
+#endif
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
+            sound_se_play_always(SE_DIALOG_DECIDE);
+            st->mark_card = st->card;
+            st->mark_index = st->cursor;
+            if (st->action == MEMCARD_ACTION_COPY) st->state = FILE_MENU_CHOOSE_TARGET;
+            else if (st->action == MEMCARD_ACTION_DELETE) {
+                st->state = FILE_MENU_CONFIRM_DELETE;
+                memcard_delete_cursor = 1;
+            } else return 0;
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
+            sound_se_play_always(SE_DIALOG_CANCEL);
+            st->state = FILE_MENU_CHOOSE_FILE;
+        }
+        break;
+    }
     case FILE_MENU_CONFIRM_DELETE:
-        if ((pad_buttons[0].repeat.buttons & (1 << PAD_LEFT)) || (pad_buttons[0].repeat.analog & (1 << PAD_STICK_LEFT))) { memcard_delete_cursor = 0; sound_se_play_always(SE_DIALOG_MOVE); }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) { memcard_delete_cursor = 1; sound_se_play_always(SE_DIALOG_MOVE); }
+        if ((pad_buttons[0].repeat.buttons & (1 << PAD_LEFT)) || (pad_buttons[0].repeat.analog & (1 << PAD_STICK_LEFT))) {
+            memcard_delete_cursor = 0;
+            sound_se_play_always(SE_DIALOG_MOVE);
+        }
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) {
+            memcard_delete_cursor = 1;
+            sound_se_play_always(SE_DIALOG_MOVE);
+        }
         if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) *(u8 *)(&memcard_delete_cursor) = 1;
         if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) || PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
-            if (memcard_delete_cursor == 0) { sound_se_play_always(SE_DIALOG_DECIDE); return 0; }
+            if (memcard_delete_cursor == 0) {
+                sound_se_play_always(SE_DIALOG_DECIDE);
+                return 0;
+            }
             sound_se_play_always(SE_DIALOG_CANCEL);
             st->state = FILE_MENU_CHOOSE_ACTION;
         }
         break;
     case FILE_MENU_CHOOSE_TARGET:
-        if ((pad_buttons[0].repeat.buttons & (1 << PAD_LEFT)) || (pad_buttons[0].repeat.analog & (1 << PAD_STICK_LEFT))) { st->card = 0; sound_se_play_always(SE_DIALOG_MOVE); }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) { st->card = 1; sound_se_play_always(SE_DIALOG_MOVE); }
+        if ((pad_buttons[0].repeat.buttons & (1 << PAD_LEFT)) || (pad_buttons[0].repeat.analog & (1 << PAD_STICK_LEFT))) {
+            st->card = 0;
+            sound_se_play_always(SE_DIALOG_MOVE);
+        }
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) {
+            st->card = 1;
+            sound_se_play_always(SE_DIALOG_MOVE);
+        }
         st->cursor = st->count[st->card] - 1;
         if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
-            if (st->card != st->mark_card || st->cursor != st->mark_index) { sound_se_play_always(SE_DIALOG_DECIDE); return 0; }
+            if (st->card != st->mark_card || st->cursor != st->mark_index) {
+                sound_se_play_always(SE_DIALOG_DECIDE);
+                return 0;
+            }
         } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
             sound_se_play_always(SE_DIALOG_CANCEL);
             st->card = st->mark_card;
@@ -9697,7 +9740,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
         font_set_scale(1.0f, 0.65f);
         if (file->type != 0) {
             font_printf_fit_width(130.0f, "%04d/%02d/%02d %02d:%02d", date.year, date.mon + 1, date.mday, date.hour,
-                       date.min);
+                date.min);
         }
     }
 
@@ -9795,7 +9838,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                             memcard_draw_rect(0x17A, y, VERSION_SELECT(0x38, 78, 0x38), 0x12, (void *)&lit, 0.065f);
                             font_set_color((GXColor){0x00, 0xFF, 0xFF, 0x00});
                         } else if (MC_CORRUPT(memcard_files[menu->card][menu->cursor]) != 0 &&
-                                   menu->cursor < menu->count[menu->card] - 1) {
+                            menu->cursor < menu->count[menu->card] - 1) {
                             GXColor grey = {0x80, 0x80, 0x80, 0x00};
                             font_set_color(grey);
                         } else if (mode_current == MD_GAME && (menu->flags & MEMCARD_LIST_REPLAYS)) {
@@ -9814,7 +9857,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                     }
                 } else
 #if VERSION == VERSION_PAL
-                if (menu->count[menu->card] - 1 != menu->cursor) {
+                    if (menu->count[menu->card] - 1 != menu->cursor) {
                     if (menu->action & (1 << i)) {
                         memcard_draw_rect(0x17A, y, 78, 0x12, (void *)&lit, 0.065f);
                         font_set_color((GXColor){0x00, 0xFF, 0xFF, 0x00});
@@ -9833,7 +9876,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                     font_set_color(grey);
                 }
 #else
-                if (menu->action & (1 << i)) {
+                    if (menu->action & (1 << i)) {
                     memcard_draw_rect(0x17A, y, VERSION_SELECT(0x38, 78, 0x38), 0x12, (void *)&lit, 0.065f);
                     font_set_color((GXColor){0x00, 0xFF, 0xFF, 0x00});
                 } else {
@@ -9844,19 +9887,19 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
 #endif
                 if (menu->options & (1 << i)) {
                     if ((1 << i) & 1) {
-                        #if VERSION == VERSION_PAL
+#if VERSION == VERSION_PAL
                         font_printf_fit_width(75.0f, "%s\n", MSG(MEMCARD_CAPTION_SAVE));
 #else
                         font_printf("%s\n", MSG(MEMCARD_CAPTION_SAVE));
 #endif
                     } else if ((1 << i) & 2) {
-                        #if VERSION == VERSION_PAL
+#if VERSION == VERSION_PAL
                         font_printf_fit_width(75.0f, "%s\n", MSG(MEMCARD_CAPTION_LOAD));
 #else
                         font_printf("%s\n", MSG(MEMCARD_CAPTION_LOAD));
 #endif
                     } else if ((1 << i) & 4) {
-                        #if VERSION == VERSION_PAL
+#if VERSION == VERSION_PAL
                         font_printf_fit_width(75.0f, "%s\n", MSG(MEMCARD_CAPTION_COPY));
 #else
                         font_printf("%s\n", MSG(MEMCARD_CAPTION_COPY));
@@ -9877,7 +9920,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
 
     /* scroll bar */
     memcard_draw_scroll_bar(0x268, 0x70, 0.07f, 16.0f, 204.0f, (f32)*top / menu->count[menu->card],
-               10.0f / menu->count[menu->card]);
+        10.0f / menu->count[menu->card]);
 
     /* details of the file under the cursor */
 #if VERSION != VERSION_JPN
@@ -9934,7 +9977,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                     memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_a->car, ghost_a->has_parts, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.060000002f);
                 } else if (ghost_a->car >= CAR_GARAGE && ghost_a->has_parts != 0) {
                     sels_disp_car_name_by_parts(0x214, 0x160, SPRITE_CENTER, ghost_a->car, 0.65f, 0.65f,
-                                main_language, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.060000002f);
+                        main_language, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.060000002f);
                 } else {
                     sels_disp_car_name_z(0x214, 0x160, SPRITE_CENTER, ghost_a->car, 0.65f, 0.65f, main_language, 0, 0, 0.060000002f);
                 }
@@ -9947,7 +9990,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                     memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_b->car, ghost_b->has_parts, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.060000002f);
                 } else if (ghost_b->car >= CAR_GARAGE && ghost_b->has_parts != 0) {
                     sels_disp_car_name_by_parts(0x214, 0x160, SPRITE_CENTER, ghost_b->car, 0.65f, 0.65f,
-                                main_language, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.060000002f);
+                        main_language, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.060000002f);
                 } else {
                     sels_disp_car_name_z(0x214, 0x160, SPRITE_CENTER, ghost_b->car, 0.65f, 0.65f, main_language, 0, 0, 0.060000002f);
                 }
@@ -9980,7 +10023,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                 memcard_draw_detail_car_name(0x214, 0x172, 0.6f, key->car_type, key->is_custom, key->body_id, key->cockpit_id, key->booster_id, 0.060000002f);
             } else if (key->car_type >= CAR_GARAGE && key->is_custom != 0) {
                 sels_disp_car_name_by_parts(0x214, 0x172, SPRITE_CENTER, key->car_type, 0.65f, 0.65f,
-                            main_language, key->body_id, key->cockpit_id, key->booster_id, 0.060000002f);
+                    main_language, key->body_id, key->cockpit_id, key->booster_id, 0.060000002f);
             } else {
                 sels_disp_car_name_z(0x214, 0x172, SPRITE_CENTER, key->car_type, 0.65f, 0.65f, main_language, 0, 0, 0.060000002f);
             }
@@ -10719,11 +10762,13 @@ void memcard_start_file_save(MemcardFileMenu *menu, McFile *first, McFile *secon
             sprintf(name, "%08x%08x", (u32)(OSGetTime() >> 32), (u32)OSGetTime());
         }
         size2 = 0x3EA8;
-        { char **names = memcard_ghost_file_paths;
-        if (load_open(names[main_language], &file) != 0) {
-            load_read(&file, buf + 0x60, 0x2000, 0);
-            load_close(&file);
-        }}
+        {
+            char **names = memcard_ghost_file_paths;
+            if (load_open(names[main_language], &file) != 0) {
+                load_read(&file, buf + 0x60, 0x2000, 0);
+                load_close(&file);
+            }
+        }
         break;
     case MEMCARD_FILE_EMBLEM:
         sprintf(date, "%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
@@ -10733,11 +10778,13 @@ void memcard_start_file_save(MemcardFileMenu *menu, McFile *first, McFile *secon
         } else {
             sprintf(name, "%05X%05X%06X%08X", size2, size2, (u32)(((OSGetTime() >> 32) << 2) >> 2), OSGetTick());
         }
-        { char **names = memcard_emblem_file_paths;
-        if (load_open(names[main_language], &file) != 0) {
-            load_read(&file, buf + 0x60, 0x2000, 0);
-            load_close(&file);
-        }}
+        {
+            char **names = memcard_emblem_file_paths;
+            if (load_open(names[main_language], &file) != 0) {
+                load_read(&file, buf + 0x60, 0x2000, 0);
+                load_close(&file);
+            }
+        }
         icon = memcard_scale_texture(menu->buffer, 0x40, 0x40, 0.5f);
         memcard_blit_texture((buf + 0x60), 0x60, 0x20, icon, 0x20, 0x20, 0x40, 0);
         mem_util_copy(buf + 0x1860, icon, 0x800);
@@ -10752,11 +10799,13 @@ void memcard_start_file_save(MemcardFileMenu *menu, McFile *first, McFile *secon
             size2 = menu->size;
         }
         sprintf(name, "%s%05X%08X", name, (u32)(((OSGetTime() >> 32) << 12) >> 12), OSGetTick());
-        { char **names = memcard_replay_file_paths;
-        if (load_open(names[main_language], &file) != 0) {
-            load_read(&file, buf + 0x60, 0x2000, 0);
-            load_close(&file);
-        }}
+        {
+            char **names = memcard_replay_file_paths;
+            if (load_open(names[main_language], &file) != 0) {
+                load_read(&file, buf + 0x60, 0x2000, 0);
+                load_close(&file);
+            }
+        }
         break;
     }
 
@@ -11172,7 +11221,7 @@ void *memcard_scale_texture(void *src, u32 height, u32 width, f32 scale) {
 
 /* VIEWS */
 void memcard_blit_texture(void *base0, u32 stride0, u32 dst_height, void *base1,
-                u32 stride1, u32 height, u32 dst_x, u32 y) {
+    u32 stride1, u32 height, u32 dst_x, u32 y) {
     s32 i;
     u32 size;
     u32 end;
@@ -11183,8 +11232,8 @@ void memcard_blit_texture(void *base0, u32 stride0, u32 dst_height, void *base1,
     end = y + height;
     for (p = y; p < end; i++, p += 4) {
         mem_util_copy(((u8 *)base0 + (((dst_x + i * stride0) & 0x7FFFFFF) << 3)),
-                    ((u8 *)base1 + (((i * stride1) & 0x7FFFFFF) << 3)),
-                    size);
+            ((u8 *)base1 + (((i * stride1) & 0x7FFFFFF) << 3)),
+            size);
     }
 }
 
@@ -11238,7 +11287,7 @@ s32 memcard_update_game_save(void) {
         font_set_pos(320.0f, 240.0f);
         font_printf(memcard_get_caption(VERSION_SELECT(MEMCARD_CAPTION_ORIGINAL_CARD_MISSING, MEMCARD_CAPTION_ORIGINAL_CARD_MISSING, MEMCARD_CAPTION_BROKEN_FILES_OPTIONS)));
         {
-        font_draw_window_at_z((GXColor){0xFF, 0xFF, 0xFF, 0xFF}, 0.0201f, 40.0f);
+            font_draw_window_at_z((GXColor){0xFF, 0xFF, 0xFF, 0xFF}, 0.0201f, 40.0f);
         }
         font_set_furigana_markup(0);
         font_set_furigana_offset_y(0.0f);
@@ -11321,67 +11370,67 @@ s32 memcard_update_game_save(void) {
 
     packet = sprite_default_packet;
     {
-    packet.image = BMP_COM_ICON_MEMCA_ARROW2;
-    packet.x = 565.0f;
-    packet.y = y + 20;
-    packet.scale_x = 0.7f;
-    packet.scale_y = 0.5f;
-    packet.color = (GXColor){127.0f * phase, 127.0f * phase, 0xFF, 0x00};
-    packet.color_add = (GXColor){127.0f * phase, 0xFF, 0xFF, 0x00};
-    packet.vertex_callback = sprite_two_color_callback;
-    packet.z = 0.05f;
-    SprToBuf(&packet);
+        packet.image = BMP_COM_ICON_MEMCA_ARROW2;
+        packet.x = 565.0f;
+        packet.y = y + 20;
+        packet.scale_x = 0.7f;
+        packet.scale_y = 0.5f;
+        packet.color = (GXColor){127.0f * phase, 127.0f * phase, 0xFF, 0x00};
+        packet.color_add = (GXColor){127.0f * phase, 0xFF, 0xFF, 0x00};
+        packet.vertex_callback = sprite_two_color_callback;
+        packet.z = 0.05f;
+        SprToBuf(&packet);
     }
     phase += 0.2;
     if (phase > 1.0f) phase -= 1.0f;
 
     packet = sprite_default_packet;
     {
-    packet.image = BMP_COM_ICON_MEMCA_ARROW;
-    packet.x = 555.0f;
-    packet.y = y + 20;
-    packet.scale_x = 0.4f;
-    packet.scale_y = 0.5f;
-    packet.color = (GXColor){127.0f * phase, 127.0f * phase, 0xFF, 0x00};
-    packet.color_add = (GXColor){127.0f * phase, 0xFF, 0xFF, 0x00};
-    packet.vertex_callback = sprite_two_color_callback;
-    packet.alpha = 0.8f;
-    packet.z = 0.05f;
-    SprToBuf(&packet);
+        packet.image = BMP_COM_ICON_MEMCA_ARROW;
+        packet.x = 555.0f;
+        packet.y = y + 20;
+        packet.scale_x = 0.4f;
+        packet.scale_y = 0.5f;
+        packet.color = (GXColor){127.0f * phase, 127.0f * phase, 0xFF, 0x00};
+        packet.color_add = (GXColor){127.0f * phase, 0xFF, 0xFF, 0x00};
+        packet.vertex_callback = sprite_two_color_callback;
+        packet.alpha = 0.8f;
+        packet.z = 0.05f;
+        SprToBuf(&packet);
     }
     phase += 0.2;
     if (phase > 1.0f) phase -= 1.0f;
 
     packet = sprite_default_packet;
     {
-    packet.image = BMP_COM_ICON_MEMCA_ARROW;
-    packet.x = 545.0f;
-    packet.y = y + 20;
-    packet.scale_x = 0.4f;
-    packet.scale_y = 0.5f;
-    packet.color = (GXColor){127.0f * phase, 127.0f * phase, 0xFF, 0x00};
-    packet.color_add = (GXColor){127.0f * phase, 0xFF, 0xFF, 0x00};
-    packet.vertex_callback = sprite_two_color_callback;
-    packet.alpha = 0.5f;
-    packet.z = 0.05f;
-    SprToBuf(&packet);
+        packet.image = BMP_COM_ICON_MEMCA_ARROW;
+        packet.x = 545.0f;
+        packet.y = y + 20;
+        packet.scale_x = 0.4f;
+        packet.scale_y = 0.5f;
+        packet.color = (GXColor){127.0f * phase, 127.0f * phase, 0xFF, 0x00};
+        packet.color_add = (GXColor){127.0f * phase, 0xFF, 0xFF, 0x00};
+        packet.vertex_callback = sprite_two_color_callback;
+        packet.alpha = 0.5f;
+        packet.z = 0.05f;
+        SprToBuf(&packet);
     }
     phase += 0.2;
     if (phase > 1.0f) phase -= 1.0f;
 
     packet = sprite_default_packet;
     {
-    packet.image = BMP_COM_ICON_MEMCA_ARROW;
-    packet.x = 535.0f;
-    packet.y = y + 20;
-    packet.scale_x = 0.4f;
-    packet.scale_y = 0.5f;
-    packet.color = (GXColor){127.0f * phase, 127.0f * phase, 0xFF, 0x00};
-    packet.color_add = (GXColor){127.0f * phase, 0xFF, 0xFF, 0x00};
-    packet.vertex_callback = sprite_two_color_callback;
-    packet.alpha = 0.2f;
-    packet.z = 0.05f;
-    SprToBuf(&packet);
+        packet.image = BMP_COM_ICON_MEMCA_ARROW;
+        packet.x = 535.0f;
+        packet.y = y + 20;
+        packet.scale_x = 0.4f;
+        packet.scale_y = 0.5f;
+        packet.color = (GXColor){127.0f * phase, 127.0f * phase, 0xFF, 0x00};
+        packet.color_add = (GXColor){127.0f * phase, 0xFF, 0xFF, 0x00};
+        packet.vertex_callback = sprite_two_color_callback;
+        packet.alpha = 0.2f;
+        packet.z = 0.05f;
+        SprToBuf(&packet);
     }
 
     if ((game_total_frame_count & 63) < 48) {
@@ -11460,7 +11509,7 @@ s32 memcard_update_game_save(void) {
     font_set_scale(phase, phase);
     font_set_z(0.11f);
     {
-    font_set_color((GXColor){0xFF, 0xFF, 0x00, 0xFF});
+        font_set_color((GXColor){0xFF, 0xFF, 0x00, 0xFF});
     }
     width = font_get_max_width(memcard_get_caption(MEMCARD_CAPTION_ACCESS_SLOT_A));
     width += 30.0f;

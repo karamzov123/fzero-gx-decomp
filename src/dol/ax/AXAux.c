@@ -119,12 +119,11 @@ void __AXAuxQuit(void) {
 
 void __AXGetAuxAInput(uintptr_t *address) {
     if (__AXCallbackAuxA != 0) {
-    *address = (uintptr_t)((u8 *)__AXBufferAuxA + (__AXAuxDspWritePosition * 1920));
-    return;
+        *address = (uintptr_t)((u8 *)__AXBufferAuxA + (__AXAuxDspWritePosition * 1920));
+        return;
     }
     *address = 0;
 }
-
 
 void __AXGetAuxAInputDpl2(uintptr_t *address) {
     *address = (uintptr_t)((u8 *)__AXBufferAuxB + __AXAuxDspWritePosition * 0x780 + 0x500);
@@ -152,12 +151,11 @@ void __AXGetAuxAOutputDpl2Rs(uintptr_t *address) {
 
 void __AXGetAuxBInput(uintptr_t *address) {
     if (__AXCallbackAuxB != 0) {
-    *address = (uintptr_t)((u8 *)__AXBufferAuxB + (__AXAuxDspWritePosition * 1920));
-    return;
+        *address = (uintptr_t)((u8 *)__AXBufferAuxB + (__AXAuxDspWritePosition * 1920));
+        return;
     }
     *address = 0;
 }
-
 
 void __AXGetAuxBOutput(uintptr_t *address) {
     *address = (uintptr_t)((u8 *)__AXBufferAuxB + (__AXAuxDspReadPosition * 1920));
