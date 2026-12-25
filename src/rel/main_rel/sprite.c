@@ -2092,12 +2092,12 @@ static f32 sprite_scale_80_60(f32 x) {
     return x * 80.0f / 60.0f;
 }
 
-GXColor color_blend(const GXColor *a, const GXColor *b, f32 t) {
+GXColor color_blend(GXColor a, GXColor b, f32 t) {
     GXColor color;
-    color.r = a->r * t + b->r * ((1.0f) - t);
-    color.g = a->g * t + b->g * ((1.0f) - t);
-    color.b = a->b * t + b->b * ((1.0f) - t);
-    color.a = a->a * t + b->a * ((1.0f) - t);
+    color.r = a.r * t + b.r * ((1.0f) - t);
+    color.g = a.g * t + b.g * ((1.0f) - t);
+    color.b = a.b * t + b.b * ((1.0f) - t);
+    color.a = a.a * t + b.a * ((1.0f) - t);
     return color;
 }
 /* fzgx:end color_blend */

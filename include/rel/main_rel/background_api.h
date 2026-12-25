@@ -36,7 +36,7 @@ void background_draw_start_grid(void);
 void background_load_skeletons(CourseObject *obj, s32 count);
 void background_free_skeletons(CourseObject *items, s32 count);
 
-void background_set_add_color(GXColor *color);
+void background_set_add_color(GXColor color);
 void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mtx mtx);
 
 #endif

@@ -1022,8 +1022,8 @@ void background_call_view_hook(void) {
     }
 }
 
-void background_set_add_color(GXColor *color) {
-    current_background.add_color = *color;
+void background_set_add_color(GXColor color) {
+    current_background.add_color = color;
 }
 
 void BackGroundDisp(void *context) {

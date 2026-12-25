@@ -457,7 +457,6 @@ void bg_lig_update_flash(BgLigWork *work) {
     GXColor color;
     GXColor white;
     GXColor pink;
-    GXColor from, to, add_color;
     f32 brightness;
     f32 color_scale;
     LightningWork *lightning = &work->lightning;
@@ -506,17 +505,14 @@ void bg_lig_update_flash(BgLigWork *work) {
         color.b = (color.b * brightness);
         color.a = (color.a * brightness);
     } else {
-        to = pink;
-        from = white;
-        color = color_blend(&from, &to, ((0.5f) * lightning->brightness));
+        color = color_blend(white, pink, ((0.5f) * lightning->brightness));
         color_scale = lightning->brightness / 1.64999998f;
         color.r = (color.r * color_scale);
         color.g = (color.g * color_scale);
         color.b = (color.b * color_scale);
         color.a = (color.a * color_scale);
     }
-    add_color = color;
-    background_set_add_color(&add_color);
+    background_set_add_color(color);
 }
 
 void bg_lig_reset_saved_fog(BgLigWork *work, s32 view) {

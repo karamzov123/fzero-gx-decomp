@@ -202,7 +202,7 @@ no_wrap:
     }
     {
         GXColor color = {100, 100, 100, 0};
-        background_set_add_color(&color);
+        background_set_add_color(color);
     }
 }
 

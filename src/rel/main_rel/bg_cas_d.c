@@ -76,9 +76,19 @@ void bg_met_start(void) {
 }
 
 
+/* REVIEW NOTE: inferred helper. The callee takes its color by value, and retail keeps this one below the copy it
+ * passes; a color declared in bg_met_update itself is placed above it. */
+static inline void bg_met_set_add_color(f32 fade) {
+    GXColor color = {0, 0, 0, 0};
+
+    color.r = 110.0f * fade;
+    color.g = 60.0f * fade;
+    color.b = 15.0f * fade;
+    background_set_add_color(color);
+}
+
 void bg_met_update(void) {
     BgMetWork *obj;
-    GXColor out;
     f32 fade;
 
     obj = current_background.work;
@@ -94,15 +104,7 @@ void bg_met_update(void) {
     if (obj->add_color_timer > 0x4B0) {
         fade = CLAMP_LOW_FIRST((s16)(obj->add_color_timer - 0x4B0) / 6600.0f, 0.0f, 1.0f);
     }
-    {
-        GXColor color = {0, 0, 0, 0};
-
-        color.r = 110.0f * fade;
-        color.g = 60.0f * fade;
-        color.b = 15.0f * fade;
-        out = color;
-    }
-    background_set_add_color(&out);
+    bg_met_set_add_color(fade);
 }
 
 // bg_met_exit: Empty return

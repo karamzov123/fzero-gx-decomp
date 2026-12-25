@@ -3251,27 +3251,15 @@ void sels_disp_accel_graph(f32 value, s32 x, s32 y, s32 w, s32 h, s16 car, s16 i
             phase -= fpscr_trunc(phase);
             if (decided != 0 && (frame - race_select.decision_time[slot] > i / 50 || race_select.decision_step[slot] == 9)) {
                 if (phase < 0.5f) {
-                    GXColor first, second;
-                    second = blue_color;
-                    first = red_color;
-                    color = color_blend(&first, &second, 1.0f - 2.0f * phase);
+                    color = color_blend(red_color, blue_color, 1.0f - 2.0f * phase);
                 } else {
-                    GXColor first, second;
-                    second = red_color;
-                    first = blue_color;
-                    color = color_blend(&first, &second, 1.0f - (2.0f * phase - 1.0f));
+                    color = color_blend(blue_color, red_color, 1.0f - (2.0f * phase - 1.0f));
                 }
             } else {
                 if (phase < 0.5f) {
-                    GXColor first, second;
-                    second = cyan_color;
-                    first = yellow_color;
-                    color = color_blend(&first, &second, 1.0f - 2.0f * phase);
+                    color = color_blend(yellow_color, cyan_color, 1.0f - 2.0f * phase);
                 } else {
-                    GXColor first, second;
-                    second = yellow_color;
-                    first = cyan_color;
-                    color = color_blend(&first, &second, 1.0f - (2.0f * phase - 1.0f));
+                    color = color_blend(cyan_color, yellow_color, 1.0f - (2.0f * phase - 1.0f));
                 }
             }
             color.a = 0xA0;
@@ -4458,7 +4446,6 @@ void sels_disp_time_left(void) {
     u32 ones_digit;
     FontDrawPacket packet;
     GXColor color, normal, accent, warning;
-    GXColor warningStart, warningEnd, normalStart, normalEnd;
     s32 time_left;
     s32 time_left_again;
     f32 pulse_sin;
@@ -4494,13 +4481,9 @@ void sels_disp_time_left(void) {
             break;
         }
         if (is_warning != 0) {
-            warningEnd = accent;
-            warningStart = warning;
-            color = color_blend(&warningStart, &warningEnd, (1.0f - pulse_sin));
+            color = color_blend(warning, accent, (1.0f - pulse_sin));
         } else {
-            normalEnd = accent;
-            normalStart = normal;
-            color = color_blend(&normalStart, &normalEnd, (1.0f - pulse_sin));
+            color = color_blend(normal, accent, (1.0f - pulse_sin));
         }
         packet = sprite_default_packet;
         packet.image = 0x9E18;
