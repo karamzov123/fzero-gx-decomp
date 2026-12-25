@@ -424,7 +424,7 @@ void parts_load_all(CarPart *parts, u32 lod_mask, int load_texture) {
 void parts_load_custom_car(MachineRecord *record, CarPart *parts, u32 lod_mask) {
     PartSelection selection;
 
-    if ((record->flags & (1u << 31)) == 0 || (record->flags & (1u << 30)) == 0) {
+    if ((record->flags & MACHINE_IN_USE) == 0 || (record->flags & MACHINE_FROM_PARTS) == 0) {
         return;
     }
     selection.lod_mask = lod_mask;

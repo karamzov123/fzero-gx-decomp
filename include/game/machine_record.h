@@ -22,10 +22,17 @@ typedef struct EmblemView {
     Vec3 target;
 } EmblemView;
 
+/* MachineEmblem.flags */
+#define EMBLEM_IN_USE 0x80000000
+
+/* MachineRecord.flags */
+#define MACHINE_IN_USE 0x80000000
+#define MACHINE_FROM_PARTS 0x40000000  /* without it `car` is the number of a stock machine */
+
 typedef struct MachineEmblem {
     s16 part;
     u8 pad_2[2];
-    u32 flags;            /* 0x04: bit 31 = used */
+    u32 flags;            /* 0x04: EMBLEM_* */
     S16Vec3 rot;          /* 0x08 */
     u8 pad_E[2];
     f32 facing_mask_scale;
@@ -47,10 +54,9 @@ typedef struct MachinePart {
 } MachinePart;
 
 /* A garage machine (0x81C0 bytes). game_get_machine_records_ptr returns the four players' machines, sels_get_machine_records those or the garage's
- * nine. flags: 0x80000000 = in use, 0x40000000 = built from parts; without the second one `car` is the number of a
- * stock machine. */
+ * nine. */
 typedef struct MachineRecord {
-    u32 flags;                 /* 0x0000 */
+    u32 flags;                 /* 0x0000: MACHINE_* */
     MachineEntrant entrant;    /* 0x0004 */
     u8 pad_10[0x10];
     MachineEmblem emblems[4];  /* 0x0020 */

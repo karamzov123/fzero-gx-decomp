@@ -9,6 +9,48 @@
 #include "game/quat.h"
 #include "game/string_table.h"
 
+/* JointMirror.flags: what is negated */
+#define MIRROR_POS_X 0x1
+#define MIRROR_POS_Y 0x2
+#define MIRROR_POS_Z 0x4
+#define MIRROR_ROT_X 0x8
+#define MIRROR_ROT_Y 0x10
+#define MIRROR_ROT_Z 0x20
+#define MIRROR_OWN_KEYS 0x40  /* keeps this joint's own keys */
+
+/* SkeletonJoint.flags */
+#define JOINT_LIMB_END 0x1  /* the limb is bent so that this joint reaches its place */
+#define JOINT_LIMB_ROOT 0x2
+#define JOINT_NO_INHERIT 0x4  /* ignores rotation and scale of the parent */
+#define JOINT_BEND_BACK 0x8  /* the limb bends the other way */
+#define JOINT_FIXED_LENGTH 0x10  /* the position is the length of the bone */
+#define JOINT_BLEND_POS 0x40
+#define JOINT_NO_LIMB 0x100  /* the motion rotates the limb itself */
+
+/* Skeleton.flags */
+#define SKELETON_BLEND_KEYS 0x1  /* blends from the previous motion, which keeps playing, not from a pose */
+#define SKELETON_MIRRORED 0x2
+#define SKELETON_ENDED 0x4  /* the motion ended */
+#define SKELETON_FIXED_BONES 0x8  /* fixed_bone and length_scale instead of the animated positions */
+#define SKELETON_PAUSED 0x10  /* the motions do not advance */
+#define SKELETON_SNAP_ROOT_X 0x20  /* the root takes its new place without blending */
+#define SKELETON_SNAP_ROOT_Y 0x40
+#define SKELETON_SNAP_ROOT_Z 0x80
+#define SKELETON_NO_POSE 0x100  /* nothing to blend from yet */
+#define SKELETON_BLEND_LOCAL 0x200  /* rotations blend relative to the parent joint */
+#define SKELETON_EASE_OUT 0x400  /* the blend follows a sine */
+#define SKELETON_EASE_IN_OUT 0x800  /* the square of a sine */
+
+/* skl_blend_to_motion() */
+#define BLEND_SAME_PHASE 0x1  /* starts as far into the new motion as the old one was */
+#define BLEND_FROM_MOTION 0x2  /* SKELETON_BLEND_KEYS */
+#define BLEND_SNAP_ROOT_X 0x4
+#define BLEND_SNAP_ROOT_Y 0x8
+#define BLEND_SNAP_ROOT_Z 0x10
+#define BLEND_EASE_OUT 0x20
+#define BLEND_LOCAL 0x40
+#define BLEND_EASE_IN_OUT 0x80
+
 /* A loaded .mta file: the names of its motions, then the motions. */
 typedef struct MotionArchive {
     /* 0x00 */ StringTable names;
@@ -17,7 +59,7 @@ typedef struct MotionArchive {
 
 /* How to mirror one joint of the other hand's motion. */
 typedef struct JointMirror {
-    /* 0x00 */ u8 flags;    /* bits 0-2 negate the position, 3-5 the rotation, 6: keep this joint's own keys */
+    /* 0x00 */ u8 flags;    /* MIRROR_* */
     /* 0x01 */ s8 rot_x;    /* in steps of 45 degrees */
     /* 0x02 */ s8 rot_y;
     /* 0x03 */ s8 rot_z;
@@ -43,11 +85,11 @@ enum {
 
 typedef struct SkeletonJoint {
     /* 0x000 */ char *name;
-    /* 0x004 */ u16 flags;       /* 1: end of a limb that is bent to reach it, 2: root of a limb, 8: bends the other way, 0x100: no limb */
+    /* 0x004 */ u16 flags;       /* JOINT_* */
     /* 0x006 */ u16 parent;      /* 0xFFFF: none */
     /* 0x008 */ Vec3 bone;
     /* 0x014 */ f32 length;
-    /* 0x018 */ Vec3 fixed_bone;  /* used instead of the animated position when the skeleton has flag 8 */
+    /* 0x018 */ Vec3 fixed_bone;  /* used instead of the animated position with SKELETON_FIXED_BONES */
     /* 0x024 */ f32 length_scale;
     /* 0x028 */ f32 bone_mtx[3][4];
     /* 0x058 */ f32 rest_mtx[3][4];  /* the rotation when the motion has no rotation keys */
@@ -66,9 +108,14 @@ CHECK_SIZE(SkeletonJoint, 0x18C);
 CHECK_OFFSET(SkeletonJoint, key_count, 0xD4);
 CHECK_OFFSET(SkeletonJoint, prev_rot, 0x164);
 
+/* MotionRange.flags */
+#define MOTION_ONCE 0x1  /* stops at the end instead of starting again */
+#define MOTION_ENDED 0x2
+#define MOTION_RESTARTED 0x4  /* went back to the start in this step */
+
 /* The part of the motion that plays, in frames. */
 typedef struct MotionRange {
-    /* 0x00 */ u16 flags;   /* 2: ended, 4: went back to the start */
+    /* 0x00 */ u16 flags;   /* MOTION_* */
     /* 0x02 */ u16 start;
     /* 0x04 */ u16 end;
     /* 0x06 */ u16 restart;
@@ -82,7 +129,7 @@ CHECK_SIZE(MotionRange, 0x18);
 
 typedef struct Skeleton {
     /* 0x00 */ u16 count;
-    /* 0x02 */ u16 flags;   /* 1: the previous motion keeps playing, 2: mirrored, 4: the motion ended */
+    /* 0x02 */ u16 flags;   /* SKELETON_* */
     /* 0x04 */ f32 step;
     /* 0x08 */ SkeletonJoint *joints;
     /* 0x0C */ Vec3 scale;

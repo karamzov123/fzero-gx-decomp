@@ -1365,7 +1365,7 @@ void pilotpoint_init_offers(void) {
     n = (game_rand_seed >> 16) & 3;
 
     rec = game_get_machine_records_ptr() + pilotpoint_get_player_index();
-    rec->flags |= (1U << 31) | (1U << 30);
+    rec->flags |= MACHINE_IN_USE | MACHINE_FROM_PARTS;
     for (k = 0; k < 3; k++) {
         rec->parts[k].id = parts_get_flagged_part_of_kind(ax_get_default_part_or_car(k), k, mask);
     }
@@ -1387,7 +1387,7 @@ void pilotpoint_init_offers(void) {
             break;
         }
     }
-    pilotpoint_preview_record.flags |= (1U << 31) | (1U << 30);
+    pilotpoint_preview_record.flags |= MACHINE_IN_USE | MACHINE_FROM_PARTS;
 
     switch (n) {
     case 0:
@@ -1453,7 +1453,7 @@ void pilotpoint_collect_exchange_results(void) {
     pilotpoint_get_bought_pilots(ids);
     ids[0] = 41;
     pilotpoint_get_offer_pilots(ids);
-    game_get_machine_records_ptr()[pilotpoint_get_player_index() & 0xFF].flags |= (1U << 31) | (1U << 30);
+    game_get_machine_records_ptr()[pilotpoint_get_player_index() & 0xFF].flags |= MACHINE_IN_USE | MACHINE_FROM_PARTS;
 }
 /* fzgx:end pilotpoint_collect_exchange_results */
 

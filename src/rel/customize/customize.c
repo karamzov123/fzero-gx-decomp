@@ -487,6 +487,38 @@ static void customize_layout_rodata_screen(volatile f32 *o, volatile f64 *d, vol
     d[0] = 4503599627370496.0;
 }
 
+/* save_state: the garage data on the memory card */
+#define GARAGE_CARD_BEGIN                0
+#define GARAGE_CARD_SELECT_SLOT          1
+#define GARAGE_CARD_READ_SPACE           2
+#define GARAGE_CARD_CHECK_SPACE          3
+#define GARAGE_CARD_CHECK_FILE           4
+#define GARAGE_CARD_CHOOSE_FILE_ACTION   5
+#define GARAGE_CARD_NO_CARD              6
+#define GARAGE_CARD_NO_CARD_MESSAGE      7
+#define GARAGE_CARD_LOAD                 8
+#define GARAGE_CARD_WAIT_LOAD            9
+#define GARAGE_CARD_LOADED               10
+#define GARAGE_CARD_NO_FILE              11
+#define GARAGE_CARD_CHOOSE_CREATE        12
+#define GARAGE_CARD_ASK_CREATE           13
+#define GARAGE_CARD_ASK_CREATE_MESSAGE   14
+#define GARAGE_CARD_NO_SPACE             15
+#define GARAGE_CARD_NO_SPACE_MESSAGE     16
+#define GARAGE_CARD_WITHOUT_CARD_MESSAGE 17
+#define GARAGE_CARD_CREATE               18
+#define GARAGE_CARD_WAIT_CREATE          19
+#define GARAGE_CARD_NOT_CREATED          20
+#define GARAGE_CARD_NOT_CREATED_MESSAGE  21
+#define GARAGE_CARD_RETRY                22
+#define GARAGE_CARD_RETRY_MESSAGE        23
+#define GARAGE_CARD_CANCELLED_MESSAGE    24
+#define GARAGE_CARD_NOT_LOADED_MESSAGE   25
+#define GARAGE_CARD_DAMAGED              26
+#define GARAGE_CARD_DAMAGED_MESSAGE      27
+#define GARAGE_CARD_UNSUPPORTED          28
+#define GARAGE_CARD_UNSUPPORTED_MESSAGE  29
+
 s32 customize_garage_save_requested = 0;
 s32 customize_slot4_save_requested = 0;
 s32 customize_game_save_requested = 0;
@@ -596,8 +628,8 @@ static void customize_change_submode(void) {
 }
 
 void customize_set_parts_from_garage_slot(s16 garage_slot, s32 check_owned) {
-    if (customize_garage[garage_slot].flags & 0x80000000) {
-        if (customize_garage[garage_slot].flags & 0x40000000) {
+    if (customize_garage[garage_slot].flags & MACHINE_IN_USE) {
+        if (customize_garage[garage_slot].flags & MACHINE_FROM_PARTS) {
             s16 i;
             s32 flag = 0;
 
@@ -769,7 +801,7 @@ void _epilog(void) {
     bitmap_free(IMAGE_GROUP_GAR);
     scene_models_free(SCENE_MODELS_SEL);
     scene_models_free(SCENE_MODELS_CUSTOM);
-    mem_util_set(&customize_garage, 0, 0x20700);
+    mem_util_set(&customize_garage, 0, sizeof(customize_garage));
     emb_paste_clear_event_managers();
     emblem_maker_clear_event_managers();
     system_cursor.selected = 0;
@@ -1114,7 +1146,7 @@ void customize_memcard_load_init(void) {
     customize_memcard_disp_event[0] = event_set("CustomizeMemcardDisp", CustomizeMemcardDisp, 0, 8);
     bitmap_load(IMAGE_GROUP_CUS);
     bitmap_load(IMAGE_GROUP_SELGF);
-    save_state = 0;
+    save_state = GARAGE_CARD_BEGIN;
     save_previous_state = 0xff;
     save_frame = 0;
     sound_bgm_play_new(sound_streams->bgm, 8);
@@ -1159,14 +1191,14 @@ static inline void customize_move_choice(s32 controller, u8 *choice) {
 }
 static inline void customize_choose_card_state(s32 save_result, int allow_missing) {
     if (save_result == CARD_RESULT_BROKEN || save_result == CARD_RESULT_ENCODING) {
-        if (save_attempts > 1) save_state = 26;
-        else save_state = 8;
+        if (save_attempts > 1) save_state = GARAGE_CARD_DAMAGED;
+        else save_state = GARAGE_CARD_LOAD;
     } else if (save_result == 0 || (allow_missing && save_result == CARD_RESULT_NOCARD)) {
-        save_state = 2;
+        save_state = GARAGE_CARD_READ_SPACE;
     } else if (save_result == CARD_RESULT_WRONGDEVICE) {
-        save_state = 28;
+        save_state = GARAGE_CARD_UNSUPPORTED;
     } else {
-        save_state = 26;
+        save_state = GARAGE_CARD_DAMAGED;
     }
 }
 void customize_memcard_load_main(void) {
@@ -1199,16 +1231,16 @@ void customize_memcard_load_main(void) {
         sprite_set_alpha_scale(1.0f);
     }
     switch (save_state) {
-    case 0:
+    case GARAGE_CARD_BEGIN:
         save_error = 0;
         save_free_blocks = 0;
         save_free_files = 0;
         save_slot = 0;
-        save_state = 1;
-        mem_util_set(&customize_garage, 0, 0x20700);
+        save_state = GARAGE_CARD_SELECT_SLOT;
+        mem_util_set(&customize_garage, 0, sizeof(customize_garage));
         save_attempts++;
         break;
-    case 1:
+    case GARAGE_CARD_SELECT_SLOT:
         if (memcard_is_card_available(0) && memcard_is_card_available(1)) {
             if (save_frame == 0) sound_se_play(SE_WINDOW_OPEN);
             customize_draw_white_window();
@@ -1237,33 +1269,33 @@ void customize_memcard_load_main(void) {
             memcard_unmount(save_slot);
             customize_choose_card_state(save_result, 0);
         } else {
-            save_state = 6;
+            save_state = GARAGE_CARD_NO_CARD;
         }
         break;
-    case 2:
-        save_state = 3;
+    case GARAGE_CARD_READ_SPACE:
+        save_state = GARAGE_CARD_CHECK_SPACE;
         break;
-    case 3:
+    case GARAGE_CARD_CHECK_SPACE:
         if (!memcard_is_card_available(save_slot)) {
-            save_state = 6;
+            save_state = GARAGE_CARD_NO_CARD;
         } else if (!memcard_get_probe_result(save_slot)) {
             memcard_read_space_info(save_slot);
             memcard_get_space_info(3, &save_error, &save_free_blocks, &save_free_files);
-            if (save_error) save_state = 8;
-            else if (save_free_blocks >= 18 && save_free_files > 0) save_state = 13;
-            else save_state = 15;
+            if (save_error) save_state = GARAGE_CARD_LOAD;
+            else if (save_free_blocks >= 18 && save_free_files > 0) save_state = GARAGE_CARD_ASK_CREATE;
+            else save_state = GARAGE_CARD_NO_SPACE;
         } else {
-            save_state = 6;
+            save_state = GARAGE_CARD_NO_CARD;
         }
         break;
-    case 26:
+    case GARAGE_CARD_DAMAGED:
         if (!memcard_get_busy_slots()) {
             save_attempts = 0;
             save_choice = 1;
-            save_state = 27;
+            save_state = GARAGE_CARD_DAMAGED_MESSAGE;
         }
         break;
-    case 27:
+    case GARAGE_CARD_DAMAGED_MESSAGE:
         if (!memcard_get_busy_slots()) {
             if (save_frame == 0) sound_se_play(SE_WINDOW_OPEN);
             customize_draw_white_window();
@@ -1280,21 +1312,21 @@ void customize_memcard_load_main(void) {
                 if (save_choice == 0) {
                     sound_se_play(SE_DIALOG_DECIDE);
                     save_timer = 120;
-                    save_state = 17;
+                    save_state = GARAGE_CARD_WITHOUT_CARD_MESSAGE;
                 } else {
                     sound_se_play(SE_DIALOG_CANCEL);
-                    save_state = 22;
+                    save_state = GARAGE_CARD_RETRY;
                 }
             }
         }
         break;
-    case 28:
+    case GARAGE_CARD_UNSUPPORTED:
         if (!memcard_get_busy_slots()) {
             save_choice = 1;
-            save_state = 29;
+            save_state = GARAGE_CARD_UNSUPPORTED_MESSAGE;
         }
         break;
-    case 29:
+    case GARAGE_CARD_UNSUPPORTED_MESSAGE:
         if (!memcard_get_busy_slots()) {
             if (save_frame == 0) sound_se_play(SE_WINDOW_OPEN);
             customize_draw_white_window();
@@ -1307,10 +1339,10 @@ void customize_memcard_load_main(void) {
                 if (save_choice == 0) {
                     sound_se_play(SE_DIALOG_DECIDE);
                     save_timer = 120;
-                    save_state = 17;
+                    save_state = GARAGE_CARD_WITHOUT_CARD_MESSAGE;
                 } else {
                     sound_se_play(SE_DIALOG_CANCEL);
-                    save_state = 22;
+                    save_state = GARAGE_CARD_RETRY;
                 }
             }
 #else
@@ -1318,21 +1350,21 @@ void customize_memcard_load_main(void) {
             if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
                 sound_se_play(SE_DIALOG_DECIDE);
                 save_timer = 120;
-                save_state = 17;
+                save_state = GARAGE_CARD_WITHOUT_CARD_MESSAGE;
             } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_Y)) {
                 sound_se_play(SE_DIALOG_CANCEL);
-                save_state = 22;
+                save_state = GARAGE_CARD_RETRY;
             }
 #endif
         }
         break;
-    case 6:
+    case GARAGE_CARD_NO_CARD:
         if (!memcard_get_busy_slots()) {
             save_timer = 120;
-            save_state = 7;
+            save_state = GARAGE_CARD_NO_CARD_MESSAGE;
         }
         break;
-    case 7:
+    case GARAGE_CARD_NO_CARD_MESSAGE:
         if (!memcard_get_busy_slots()) {
             if (save_frame == 0) sound_se_play(SE_WINDOW_OPEN);
             customize_draw_white_window();
@@ -1343,54 +1375,54 @@ void customize_memcard_load_main(void) {
             }
         }
         break;
-    case 4:
-        if (!memcard_get_busy_slots()) save_state = 5;
+    case GARAGE_CARD_CHECK_FILE:
+        if (!memcard_get_busy_slots()) save_state = GARAGE_CARD_CHOOSE_FILE_ACTION;
         break;
-    case 5:
+    case GARAGE_CARD_CHOOSE_FILE_ACTION:
         if (!memcard_get_busy_slots()) {
-            if (save_error) save_state = 8;
-            else save_state = 11;
+            if (save_error) save_state = GARAGE_CARD_LOAD;
+            else save_state = GARAGE_CARD_NO_FILE;
         }
         break;
-    case 8:
+    case GARAGE_CARD_LOAD:
         if (!memcard_get_busy_slots()) {
             custom_memcard_request_load(&customize_garage, save_slot);
-            save_state = 9;
+            save_state = GARAGE_CARD_WAIT_LOAD;
         }
         break;
-    case 9:
+    case GARAGE_CARD_WAIT_LOAD:
         if (!memcard_get_busy_slots()) {
             save_result = memcard_get_result();
             if (save_result != 0) {
-                mem_util_set(&customize_garage, 0, 0x20700);
-                save_state = 0;
+                mem_util_set(&customize_garage, 0, sizeof(customize_garage));
+                save_state = GARAGE_CARD_BEGIN;
             } else {
-                save_state = 10;
+                save_state = GARAGE_CARD_LOADED;
             }
         }
         break;
-    case 10:
+    case GARAGE_CARD_LOADED:
         mode_next_submode = SMD_CUST_GARAGE;
         break;
-    case 11:
-        if (!memcard_get_busy_slots()) save_state = 12;
+    case GARAGE_CARD_NO_FILE:
+        if (!memcard_get_busy_slots()) save_state = GARAGE_CARD_CHOOSE_CREATE;
         break;
-    case 12:
+    case GARAGE_CARD_CHOOSE_CREATE:
         if (!memcard_get_busy_slots()) {
-            if (save_free_blocks >= 18 && save_free_files > 0) save_state = 13;
-            else save_state = 15;
+            if (save_free_blocks >= 18 && save_free_files > 0) save_state = GARAGE_CARD_ASK_CREATE;
+            else save_state = GARAGE_CARD_NO_SPACE;
         }
         break;
-    case 13:
+    case GARAGE_CARD_ASK_CREATE:
         if (!memcard_get_busy_slots()) {
             save_choice = 0;
-            save_state = 14;
+            save_state = GARAGE_CARD_ASK_CREATE_MESSAGE;
         }
         break;
-    case 14:
+    case GARAGE_CARD_ASK_CREATE_MESSAGE:
         if (!memcard_get_busy_slots()) {
             if (!memcard_is_card_inserted(save_slot)) {
-                save_state = 22;
+                save_state = GARAGE_CARD_RETRY;
                 break;
             }
             if (save_frame == 0) sound_se_play(SE_WINDOW_OPEN);
@@ -1404,33 +1436,33 @@ void customize_memcard_load_main(void) {
                 if (save_choice == 0) {
                     sound_se_play(SE_DIALOG_DECIDE);
                     save_timer = 120;
-                    save_state = 18;
+                    save_state = GARAGE_CARD_CREATE;
                 } else {
                     sound_se_play(SE_DIALOG_CANCEL);
-                    save_state = 20;
+                    save_state = GARAGE_CARD_NOT_CREATED;
                 }
             }
         }
         break;
-    case 18:
+    case GARAGE_CARD_CREATE:
         if (!memcard_get_busy_slots()) {
             custom_memcard_request_save(&customize_garage, save_slot);
-            save_state = 19;
+            save_state = GARAGE_CARD_WAIT_CREATE;
         }
         break;
-    case 19:
+    case GARAGE_CARD_WAIT_CREATE:
         if (!memcard_get_busy_slots()) {
             if (memcard_get_result() == 0) mode_next_submode = SMD_CUST_GARAGE;
-            else save_state = 0;
+            else save_state = GARAGE_CARD_BEGIN;
         }
         break;
-    case 20:
+    case GARAGE_CARD_NOT_CREATED:
         if (!memcard_get_busy_slots()) {
             save_timer = 120;
-            save_state = 21;
+            save_state = GARAGE_CARD_NOT_CREATED_MESSAGE;
         }
         break;
-    case 21:
+    case GARAGE_CARD_NOT_CREATED_MESSAGE:
         if (!memcard_get_busy_slots()) {
             if (save_frame == 0) sound_se_play(SE_WINDOW_OPEN);
             customize_draw_white_window();
@@ -1438,13 +1470,13 @@ void customize_memcard_load_main(void) {
             if (save_timer-- < 0) mode_next_submode = SMD_CUST_GARAGE;
         }
         break;
-    case 15:
+    case GARAGE_CARD_NO_SPACE:
         if (!memcard_get_busy_slots()) {
             save_choice = 1;
-            save_state = 16;
+            save_state = GARAGE_CARD_NO_SPACE_MESSAGE;
         }
         break;
-    case 16:
+    case GARAGE_CARD_NO_SPACE_MESSAGE:
         if (!memcard_get_busy_slots()) {
             if (save_frame == 0) sound_se_play(SE_WINDOW_OPEN);
             customize_draw_white_window();
@@ -1456,15 +1488,15 @@ void customize_memcard_load_main(void) {
                 if (save_choice == 0) {
                     sound_se_play(SE_DIALOG_DECIDE);
                     save_timer = 120;
-                    save_state = 17;
+                    save_state = GARAGE_CARD_WITHOUT_CARD_MESSAGE;
                 } else {
                     sound_se_play(SE_DIALOG_CANCEL);
-                    save_state = 22;
+                    save_state = GARAGE_CARD_RETRY;
                 }
             }
         }
         break;
-    case 17:
+    case GARAGE_CARD_WITHOUT_CARD_MESSAGE:
         if (!memcard_get_busy_slots()) {
             if (save_frame == 0) sound_se_play(SE_WINDOW_OPEN);
             customize_draw_white_window();
@@ -1475,10 +1507,10 @@ void customize_memcard_load_main(void) {
             }
         }
         break;
-    case 22:
-        if (!memcard_get_busy_slots()) save_state = 23;
+    case GARAGE_CARD_RETRY:
+        if (!memcard_get_busy_slots()) save_state = GARAGE_CARD_RETRY_MESSAGE;
         break;
-    case 23:
+    case GARAGE_CARD_RETRY_MESSAGE:
         if (!memcard_get_busy_slots()) {
             if (save_frame == 0) sound_se_play(SE_WINDOW_OPEN);
             customize_draw_white_window();
@@ -1486,21 +1518,21 @@ void customize_memcard_load_main(void) {
             customize_draw_card_dialog_text(customize_press_a_when_ready_texts[main_language], 260.0f);
             if (PAD_BIT(pad_buttons[controller].pressed.buttons, PAD_A)) {
                 sound_se_play(SE_DIALOG_DECIDE);
-                save_state = 0;
+                save_state = GARAGE_CARD_BEGIN;
             } else if (PAD_BIT(pad_buttons[controller].pressed.buttons, PAD_B)) {
                 save_timer = 120;
                 sound_se_play(SE_DIALOG_CANCEL);
-                save_state = 24;
+                save_state = GARAGE_CARD_CANCELLED_MESSAGE;
             }
         }
         break;
-    case 24:
+    case GARAGE_CARD_CANCELLED_MESSAGE:
         if (save_frame == 0) sound_se_play(SE_WINDOW_OPEN);
         customize_draw_white_window();
         customize_draw_card_dialog_text(customize_cancel_card_ops_texts[main_language], 240.0f);
-        if (save_timer-- < 0) save_state = 25;
+        if (save_timer-- < 0) save_state = GARAGE_CARD_NOT_LOADED_MESSAGE;
         break;
-    case 25:
+    case GARAGE_CARD_NOT_LOADED_MESSAGE:
         if (!memcard_get_busy_slots()) {
             if (save_frame == 0) sound_se_play(SE_WINDOW_OPEN);
             customize_draw_white_window();
@@ -1920,8 +1952,8 @@ void customize_fzcar_sel_init(void) {
         customize_load_fzcar_sel_data();
         customize_panel.scroll = 0;
     }
-    customize_garage[customize_state.garage_slot].flags |= 0x80000000;
-    customize_garage[customize_state.garage_slot].flags &= ~0x40000000;
+    customize_garage[customize_state.garage_slot].flags |= MACHINE_IN_USE;
+    customize_garage[customize_state.garage_slot].flags &= ~MACHINE_FROM_PARTS;
     car_map_init_fzcar_sel(customize_fzcar_sel_map, 42, customize_car_map_cells[0], 7, 7);
     race_select.port = controller;
     if (customize_cursor_car == -1) {
@@ -2281,13 +2313,13 @@ s16 customize_update_garage(void) {
         }
         break;
     case 1:
-        if (!(customize_garage[customize_state.garage_slot].flags & 0x80000000)) {
+        if (!(customize_garage[customize_state.garage_slot].flags & MACHINE_IN_USE)) {
             lo = 0;
             hi = 1;
         } else {
             lo = 0;
             hi = 3;
-            if (!(customize_garage[customize_state.garage_slot].flags & 0x40000000)) {
+            if (!(customize_garage[customize_state.garage_slot].flags & MACHINE_FROM_PARTS)) {
                 lo = 2;
             }
         }
@@ -2305,7 +2337,7 @@ s16 customize_update_garage(void) {
             sound_se_play(SE_MENU_MOVE);
         }
         if (PAD_BIT(pad_buttons[player].pressed.buttons, PAD_A)) {
-            if (!(customize_garage[customize_state.garage_slot].flags & 0x80000000)) {
+            if (!(customize_garage[customize_state.garage_slot].flags & MACHINE_IN_USE)) {
                 switch (customize_state.choice[customize_state.menu_level]) {
                 case 0:
                     result = 1;
@@ -2541,8 +2573,8 @@ void customize_init_camera(Vec3 *pos, Vec3 *target) {
 
 void customize_load_garage_machine(s16 index) {
     customize_garage_car_models[index].archive_id = -1;
-    if (customize_garage[index].flags & 0x80000000) {
-        if (!(customize_garage[index].flags & 0x40000000)) {
+    if (customize_garage[index].flags & MACHINE_IN_USE) {
+        if (!(customize_garage[index].flags & MACHINE_FROM_PARTS)) {
             customize_garage_car_models[index].archive_id = (s16)car_load_from_archive(customize_garage[index].entrant.car, 1, 0, &customize_garage_car_models[index]);
         } else {
             if (car_common_textures == 0) {
@@ -3422,7 +3454,7 @@ void customize_parts_cust_init(void) {
         customize_set_parts_from_garage_slot(customize_state.garage_slot, 1);
         parts_set_color_record(&customize_garage[customize_state.garage_slot]);
         customize_build_part_choices(0);
-        if (!(customize_garage[customize_state.garage_slot].flags & 0x40000000)) {
+        if (!(customize_garage[customize_state.garage_slot].flags & MACHINE_FROM_PARTS)) {
             for (i = 0; i < 3; i++) {
                 for (j = 0; j < 1; j++) {
                     u32 v = parts_get_default_color(customize_panel.parts[i].id, PART_COLOR_FIRST + j);
@@ -3438,8 +3470,8 @@ void customize_parts_cust_init(void) {
     customize_garage[customize_state.garage_slot].entrant.car = customize_state.garage_slot + 0x29;
     customize_garage[customize_state.garage_slot].entrant.part_count = 3;
     customize_scroll_to_selected_part(6);
-    customize_garage[customize_state.garage_slot].flags |= 0x80000000;
-    customize_garage[customize_state.garage_slot].flags |= 0x40000000;
+    customize_garage[customize_state.garage_slot].flags |= MACHINE_IN_USE;
+    customize_garage[customize_state.garage_slot].flags |= MACHINE_FROM_PARTS;
     n = 0;
     if (game_progress_is_car_owned(30) != 0) {
         customize_owned_cars[n++] = 30;
@@ -3814,8 +3846,8 @@ void customize_colch_menu_init(void) {
     customize_return_dialog_open = 0;
     customize_save_parts_dialog_open = 0;
     customize_save_changes_dialog_open = 0;
-    customize_garage[idx].flags |= 0x80000000;
-    customize_garage[idx].flags |= 0x40000000;
+    customize_garage[idx].flags |= MACHINE_IN_USE;
+    customize_garage[idx].flags |= MACHINE_FROM_PARTS;
     customize_set_parts_from_garage_slot(idx, 0);
     mem_util_copy(customize_garage[customize_state.garage_slot].parts, customize_panel.parts, sizeof(customize_panel.parts));
     customize_garage[customize_state.garage_slot].car = customize_panel.car;
@@ -4378,7 +4410,7 @@ void customize_remove_changed_part_emblems(MachineRecord *record, MachineRecord 
     for (i = 0; i < 3; i++) {
         if (saved->parts[i].id != customize_panel.parts[i].id) {
             for (j = 0; j < 4; j++) {
-                if ((record->emblems[j].flags & 0x80000000) != 0 && record->emblems[j].part == i) {
+                if ((record->emblems[j].flags & EMBLEM_IN_USE) != 0 && record->emblems[j].part == i) {
                     mem_util_set(&record->emblems[j], 0, sizeof(MachineEmblem));
                 }
             }

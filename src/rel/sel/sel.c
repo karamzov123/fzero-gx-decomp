@@ -1879,7 +1879,7 @@ void sel_init_magcard_car_record(void) {
     s16 j;
 
     if ((race_select.flags & SELECT_AX) == 0) {
-        sel_custom_car_records[8].flags &= ~(3 << 30);
+        sel_custom_car_records[8].flags &= ~(MACHINE_IN_USE | MACHINE_FROM_PARTS);
         return;
     }
 
@@ -1888,7 +1888,7 @@ void sel_init_magcard_car_record(void) {
         return;
     }
 
-    sel_custom_car_records[8].flags |= 3 << 30;
+    sel_custom_car_records[8].flags |= MACHINE_IN_USE | MACHINE_FROM_PARTS;
     sel_custom_car_records[8].entrant.car = 0x31;
 
     for (i = 0; i < 3; i++) {
@@ -1943,7 +1943,7 @@ void sel_init_custom_car_cells(void) {
         idx = i - 0x29;
         sel_car_map[row][col].flags |= 0x20000000;
         record = &sel_custom_car_records[idx];
-        if (record->flags & 0x80000000) {
+        if (record->flags & MACHINE_IN_USE) {
             record->entrant.car = i;
             sel_car_map[row][col].flags &= ~0x40000000;
         }
@@ -3233,11 +3233,11 @@ void sel_config_exit(void) {
         if (value < 0 || value > 0x28) {
             MachineRecord *record = &game_get_machine_records_ptr()[i];
             flags = record->flags;
-            if ((flags & 0x80000000) == 0)
+            if ((flags & MACHINE_IN_USE) == 0)
                 continue;
             if (mode_next_submode == SMD_SEL_MACHINE)
-                record->flags = flags & 0x3fffffff;
-            if ((record->flags & 0x40000000) != 0)
+                record->flags = flags & ~(MACHINE_IN_USE | MACHINE_FROM_PARTS);
+            if ((record->flags & MACHINE_FROM_PARTS) != 0)
                 continue;
             value = record->car;
         }
@@ -3379,10 +3379,10 @@ void sel_magcard_data_init(void) {
     index = gs->port;
     sel_magcard_load_state = 1;
     if (!(gs->flags & SELECT_AX)) {
-        sel_custom_car_records[8].flags &= 0x3FFFFFFF;
+        sel_custom_car_records[8].flags &= ~(MACHINE_IN_USE | MACHINE_FROM_PARTS);
     } else if (!(sel_custom_car_records[8].flags & (1U << 31)) ||
                !(sel_custom_car_records[8].flags & 0x40000000)) {
-        sel_custom_car_records[8].flags |= (1U << 31) | (1U << 30);
+        sel_custom_car_records[8].flags |= MACHINE_IN_USE | MACHINE_FROM_PARTS;
         sel_custom_car_records[8].entrant.car = 0x31;
         sel_init_magcard_car_parts();
         for (k = 0; k < 3; k++) {
@@ -5119,7 +5119,7 @@ s16 sel_update_car_map(RaceSelect *setup) {
             if (custom >= 0) {
                 MachineRecord *record = &sel_custom_car_records[custom];
 
-                if ((record->flags & 0x80000000) && !(record->flags & 0x40000000)) {
+                if ((record->flags & MACHINE_IN_USE) && !(record->flags & MACHINE_FROM_PARTS)) {
                     sound_play_car_select_se(record->car);
                 } else {
                     sound_play_car_select_se(setup->players[i].car);

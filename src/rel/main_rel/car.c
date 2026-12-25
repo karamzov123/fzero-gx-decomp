@@ -901,7 +901,7 @@ CarEmblemModel (*car_load_emblem_models(void *machine_record, s16 lod_mask))[6] 
         count = 1;
     }
 
-    if (!(record->flags & 0x40000000)) {
+    if (!(record->flags & MACHINE_FROM_PARTS)) {
         archive_change_dir(car_str_vehicle_dir);
         size = count * 0x30;
         result = alloc_from_heap(__OSCurrHeap, size, car_str_file, 0x1d5);
@@ -2232,8 +2232,8 @@ void car_init_emblem_projection(TaskManager *manager, u8 index, Car *car, EmbPro
         port = 0;
         player_count = 1;
         record = game_get_machine_records_ptr();
-        if (record->flags & 0x80000000) {
-            if (record->flags & 0x40000000) {
+        if (record->flags & MACHINE_IN_USE) {
+            if (record->flags & MACHINE_FROM_PARTS) {
                 if (car->kind != record->entrant.car) {
                     return;
                 }

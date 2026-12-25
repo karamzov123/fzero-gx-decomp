@@ -589,7 +589,7 @@ u8 emb_projection_setup_machine(MachineRecord *src, EmbProjection *ctx) {
     }
 
     for (i = 0; i < ctx->count; i++) {
-        if (!(src->emblems[i].flags & 0x80000000)) {
+        if (!(src->emblems[i].flags & EMBLEM_IN_USE)) {
             ctx->views[i].emblem = 0;
         } else {
             Vec3 up;

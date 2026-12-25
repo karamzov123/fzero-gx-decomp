@@ -1497,7 +1497,7 @@ void RobExec(void *context) {
     if (rob->flags & (1U << 31)) {
         return;
     }
-    if (rob->slots[ROB_BODY].skeleton->motion.flags & 4) {
+    if (rob->slots[ROB_BODY].skeleton->motion.flags & MOTION_RESTARTED) {
         rob_apply_root_motion(rob);
     }
     for (i = 0; i < 20; i++) {
@@ -1580,7 +1580,7 @@ void RobExec(void *context) {
             } else {
                 skl_update_lerp_frames(rob->slots[ROB_EYE].skeleton, rob->slots[ROB_EYE].skeleton->motion.start, rob->slots[ROB_EYE].skeleton->motion.end, 0.0f);
             }
-            if (rob->slots[ROB_EYE].skeleton->motion.flags & 4) {
+            if (rob->slots[ROB_EYE].skeleton->motion.flags & MOTION_RESTARTED) {
                 rob_set_blink_wait(rob);
             }
         }
@@ -2745,9 +2745,9 @@ static inline void rob_start_blend(Rob *rob, RobSlot *slot, u32 motion, f32 blen
         rob_blend_part_motions(rob, strtable_get(&slot->motions->names, motion & 0xffff), blend);
     }
     if (blend > 50.0f) {
-        flags |= 0xc0;
+        flags |= BLEND_LOCAL | BLEND_EASE_IN_OUT;
     } else {
-        flags |= 0x60;
+        flags |= BLEND_LOCAL | BLEND_EASE_OUT;
     }
     skl_blend_to_motion(slot->skeleton, 0, motion, blend, flags);
     slot->motion = motion;
@@ -3163,9 +3163,9 @@ void rob_test_play_motion_list(Rob *rob, RobMotionQueue *queue) {
                 }
                 rob_blend_part_motions(rob, strtable_get(&rob->slots[ROB_BODY].motions->names, id), blend);
                 if (blend > 50.0f) {
-                    flags |= 0xc0;
+                    flags |= BLEND_LOCAL | BLEND_EASE_IN_OUT;
                 } else {
-                    flags |= 0x60;
+                    flags |= BLEND_LOCAL | BLEND_EASE_OUT;
                 }
                 skl_blend_to_motion(rob->slots[ROB_BODY].skeleton, 0, id, blend, flags);
                 rob->slots[ROB_BODY].motion = id;
@@ -3919,7 +3919,7 @@ void rob_update_talk(Rob *rob) {
         if (rob->speech.blend <= 0.0f) {
             skl_set_motion(rob->slots[ROB_LIP].skeleton, &current, rob->slots[ROB_LIP].motion = id);
         } else {
-            skl_blend_to_motion(rob->slots[ROB_LIP].skeleton, &current, rob->slots[ROB_LIP].motion = id, 100, 84);
+            skl_blend_to_motion(rob->slots[ROB_LIP].skeleton, &current, rob->slots[ROB_LIP].motion = id, 100, BLEND_LOCAL | BLEND_SNAP_ROOT_X | BLEND_SNAP_ROOT_Z);
         }
         if (rob->slots[ROB_FACE].skeleton != NULL && rob->slots[ROB_FACE].motions != NULL) {
             rate = 100.0f * rob->speech.volume;

@@ -2388,7 +2388,7 @@ void sels_disp_car_weight(s16 player, s32 unavailable, s32 with_class) {
         } else {
             record = base + (index - 41);
         }
-        if (record->flags & 0x40000000) {
+        if (record->flags & MACHINE_FROM_PARTS) {
             value = 0;
             for (i = 0; (u32)i < 3; i++) {
                 parts_get_info(record->parts[i].id, &info);

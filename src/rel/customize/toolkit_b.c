@@ -1618,14 +1618,14 @@ s32 customize_garage_view_callback(void *context) {
         mathutil_mtxA_from_mtxB();
         mathutil_mtxA_translate(&pos);
         record = &customize_garage[i];
-        if (!(record->flags & 0x80000000)) {
+        if (!(record->flags & MACHINE_IN_USE)) {
             mathutil_mtxA_rotate_y(0x82D8);
             mathutil_mtxA_scale_uniform(1.0f + 0.05f * mathutil_sin(ANGLE_PER_DEGREE * (game_frame_count * 4 % 360)));
             mathutil_mtxA_scale_uniform(0.5f);
             mathutil_mtxA_translate_xyz(0.0f, 0.2f * mathutil_sin(ANGLE_PER_DEGREE * (game_frame_count * 4 % 360)), 0.0f);
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model(scene_models[SCENE_MODELS_CUSTOM]->entries[1].model);
-        } else if (record->flags & 0x40000000) {
+        } else if (record->flags & MACHINE_FROM_PARTS) {
             parts_set_color_record(record);
             mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count % 360));
             mathutil_mtxA_to_mtx(mtx);

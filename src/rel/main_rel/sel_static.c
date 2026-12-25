@@ -1167,13 +1167,13 @@ void sels_start_rob_decide_motion(s16 player, s16 car, Rob *rob, Rob *partners, 
         rob_set_motion_by_name(rob, &rob->slots[ROB_BODY], motion_name);
         index = car;
         skeleton = rob->slots[ROB_BODY].skeleton;
-        skeleton->motion.flags |= 1;
+        skeleton->motion.flags |= MOTION_ONCE;
         for (i = 0; i < sels_get_partner_num(index); i++) {
             Rob *scan = &partners[i];
 
             rob_set_motion_by_name(scan, &scan->slots[ROB_BODY], motion_name);
             skeleton = scan->slots[ROB_BODY].skeleton;
-            skeleton->motion.flags |= 1;
+            skeleton->motion.flags |= MOTION_ONCE;
         }
     }
 

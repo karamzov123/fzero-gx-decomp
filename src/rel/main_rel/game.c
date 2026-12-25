@@ -4171,7 +4171,7 @@ void game_preload_car_archives(void) {
     if (car > 40) {
         MachineRecord *record = game_get_machine_records_ptr();
         car = 50;
-        if (!(record->flags & 0x40000000)) {
+        if (!(record->flags & MACHINE_FROM_PARTS)) {
             car = record->car;
         }
     }
