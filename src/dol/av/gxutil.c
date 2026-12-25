@@ -9,6 +9,7 @@
 #include "ppc_intrinsics.h"
 #include "dolphin/base/PPCArch.h"
 #include "dolphin/gx.h"
+#include "dol/gx_pipe.h"
 #include "dolphin/gx/GXPriv.h"
 #include "dol/av_vertex_format.h"
 #include "dol/gx_state_cache.h"
@@ -189,21 +190,13 @@ void gxutil_set_fog(s32 type, f32 start, f32 end) {
 
 /* Writes one BP register and records the write in the GX context, as the GX library does. */
 static inline void WriteBPReg(u32 value) {
-    GXFifoCmd command;
-
     gx->bpSentNot = 0;
     WAIT_GATHER_PIPE();
-    command = GX_FIFO_CMD_LOAD_BP_REG;
-    GX_WRITE_U8(command);
-    GX_WRITE_U32(value);
+    gx_pipe_write_u8(GX_FIFO_CMD_LOAD_BP_REG);
+    gx_pipe_write_u32(value);
     WAIT_GATHER_PIPE();
 }
 
-/* WARNING: compiler-diff device, not original code: the file is built with -opt nolifetimes (units.json) for this
- * function alone. Without it two register copies are missing (`mr r10, r0` after each field mask), in every compiler
- * from GC/1.3 to 2.7. No spelling of the field packing brings them back (52,000 forms: macros, helpers, unions,
- * __rlwimi, mixed signedness, separate locals; docs/BACKLOG.md has the cause). It was not the library's setting: 5 of the 17 files in dol/av change under it.
- * The C is plain: only the matching build has the option (docs/ASM_POLICY.md, 3b). */
 void gxutil_set_fog_color(GXStateColor color) {
     u32 reg;
 

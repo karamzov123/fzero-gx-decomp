@@ -132,9 +132,9 @@ and never as a device. A stand-in must:
 
 This does not cover anything that steers the code of a function that retail keeps: that stays a device under 3.
 
-## 3b. The four documented devices (2026-12-25; the owner left the choice to the maintainer session)
+## 3b. The three documented devices (2026-12-25; the owner left the choice to the maintainer session)
 
-Four places have no known natural form after searches of 375 to 52,000 candidates each. They are accepted as
+Three places have no known natural form after searches of 375 to 52,000 candidates each. They are accepted as
 documented unknowns. They stay marked and counted as devices; they are never reported as natural C.
 
 | Place | Device | Other compilers get |
@@ -142,9 +142,8 @@ documented unknowns. They stay marked and counted as devices; they are never rep
 | `_prolog_c.c` `timer_slot_elapsed_us` | `volatile` parameter | a plain parameter |
 | `sound.c` `sound_stream_fade` | `volatile` local | a plain local |
 | `enemy_ctrl_d.c` `enemy_ctrl_update_scripted_mode` | an inferred, unread squared distance | nothing |
-| `gxutil.c` `gxutil_set_fog_color` | the file's `-opt nolifetimes` | the same plain C; the option is only in the MWCC build |
 
-`include/must_match.h` confines the first three to the matching build, so a port never compiles one.
+`include/must_match.h` confines them to the matching build, so a port never compiles one.
 
 What other projects do (21 repositories read at their heads on 2026-12-25):
 
@@ -156,7 +155,17 @@ What other projects do (21 repositories read at their heads on 2026-12-25):
 - Mario Sunshine's guide is stricter: leave a function nonmatching when only an obviously artificial form matches.
   That is not used here, because each executable has to be rebuilt byte for byte from source; the guard gives a reader the
   honest form all the same.
-- No project was found with a natural form for any of the four shapes.
+- No project was found with a natural form for any of the shapes.
+
+What the compiler's own source says (doldecomp/mweppc, read 2026-12-25): a parameter or local lives in the frame only when its type
+is `volatile` or when its address is still taken after optimization (`noregister` in CFunc.c, COptimizer.c, IroVars.c and IrOptimizer.c).
+Retail stores and reloads both variables of the first two rows, so the original had one or the other. Helpers that take the
+address do not do it: the optimizer folds them away (22 more forms for the timer, 9 for the sound step). `volatile` is the only plain
+declaration left. The timer has the same spill in F-Zero AX and in Super Monkey Ball 1 and 2, whose decompilations both declare it `volatile`;
+the sound step also matches as an inline helper with a `volatile` local, the way MSL writes `sqrtf`. The AX main program has
+neither the sound step nor the scripted driving, so it cannot decide those two.
+
+The fourth, `gxutil_set_fog_color`, was solved on 2026-12-25: `include/dol/gx_pipe.h`.
 
 Do not search these again without new evidence: the original source of a relative, a debug build, or a new fact about the
 compiler. A new device is not covered by this section; it needs its own search, marker and review.
@@ -168,7 +177,7 @@ The active target is USA GFZE01. Completion requires:
 1. all functions and data in its sixteen executables match;
 2. natural C/C++ wherever the original used C/C++;
 3. original assembly only with evidence and an appropriate reconstruction form;
-4. no compiler-diff devices except the four of 3b, with readable shared types and reproducible ownership (stripped-function
+4. no compiler-diff devices except the three of 3b, with readable shared types and reproducible ownership (stripped-function
    stand-ins under 3a are not devices).
 
 Other regions require their own legally obtained inputs and separate verification.

@@ -1619,8 +1619,8 @@ the initialiser places it at its first use, which is why a helper that touched i
 from the source: with `register u32 reg;` and `asm { mr reg, reg }` anywhere in the function the register-word chain
 (`rlwinm r0; mr r10,r0; rlwimi r10`) of fn_80072014 is retail's, 0 rows in USA, Japan and PAL, with no pragma. An asm
 statement that emits an instruction but does not name reg disables splitting for the whole function too, with a
-different allocation; an empty `asm { }` does nothing. This explains the mechanism only: retail has no asm there. The file is now
-built with `-opt nolifetimes` (owner) and the pragma is gone (see the note in gxutil.c).
+different allocation; an empty `asm { }` does nothing. The statement that names reg is the register write itself:
+with the two pipe stores in an inline assembly helper (`include/dol/gx_pipe.h`) the file matches in all regions without a flag (2026-12-25).
 
 ### `#pragma always_inline on` replaces the two inline limits (mpvabdec.c, GC/1.3.2)
 
