@@ -156,15 +156,6 @@ extern u32 sel_game_data_loaded;
 #include "game/pad.h"
 #include "game/rand.h"
 
-/* sel_disp_vs_player_num_menu */
-/* sel_disp_class_menu */
-/* sel_disp_class_menu */
-/* sel_disp_class_menu */
-/* sel_disp_class_menu */
-/* sel_disp_class_menu */
-/* sel_disp_class_menu */
-/* sel_disp_class_menu */
-/* sel_disp_class_menu */
 /* one player's entry on the arcade screens: what the magnetic card and the menus say about them */
 typedef struct SelAcPlayer {
     s32 slot;
@@ -183,7 +174,6 @@ typedef struct SelAcPlayer {
     u8 pad_42;
     char name[17];
 } SelAcPlayer;
-/* sel_disp_class_menu */
 typedef struct SelVaListState {
     signed char gpr;
     signed char fpr;
@@ -192,51 +182,12 @@ typedef struct SelVaListState {
     char *reg_save_area;
 } SelVaList[1];
 typedef SelVaList Sig_parse_format_va_list;
-/* sel_disp_class_menu */
-/* sel_disp_class_menu */
-/* sel_disp_time_attack_menu */
-/* sel_disp_vs_debug_text */
-/* sel_disp_vs_debug_text */
-/* sel_disp_ac_mode_menu */
-/* sel_disp_ac_mode_menu */
-/* sel_disp_ac_mode_menu */
-/* sel_disp_ac_mode_menu */
-/* sel_disp_ac_mode_menu */
-/* sel_disp_debug_course_select */
-/* SelCourseDisp */
-/* sel_disp_car_name_grid */
-/* sel_disp_car_map */
-/* sel_disp_car_map */
-/* sel_disp_car_map */
-/* sel_disp_car_map */
-/* sel_disp_car_map */
-/* sel_disp_car_map */
-/* sel_disp_car_map */
-/* sel_disp_car_pilot_windows */
-/* sel_disp_car_map_cells */
-/* sel_disp_car_map_cells */
-/* sel_disp_car_map_cells_ac */
-/* sel_disp_car_cursors */
-/* sel_disp_car_cursors */
-/* sel_disp_car_cursors */
-/* sel_disp_car_cursors */
 typedef struct SelSameCarGroup {
     s16 member[4];
     s16 machine;
     s16 count;
 } SelSameCarGroup;
-/* sel_disp_car_map_view */
-/* sel_car_map_view_callback */
-/* sel_car_map_view_callback */
-/* sel_car_map_view_callback */
-/* sel_car_map_view_callback */
-/* sel_car_map_view_callback */
-/* sel_disp_mode_menu */
-/* sel_disp_mode_menu */
-/* sel_disp_mode_menu */
 struct SelLanguageView { u32 language; };
-/* sel_disp_mode_menu */
-/* sel_disp_mode_menu */
 struct SelModeIcon {
     s16 mode;
     s16 unread_halfword_02;
@@ -245,16 +196,7 @@ struct SelModeIcon {
     s16 icon_cell;
     s16 unread_halfword_0E;
 };
-/* sel_disp_mode_menu */
-/* sel_disp_mode_menu */
-/* sel_disp_course_cursor */
-/* sel_disp_cup_menu */
-/* sel_disp_ac_course_menu */
 
-/* sel_disp_ac_entries */
-/* sel_disp_ac_ghost_choice */
-/* sel_disp_pilot_view_ac */
-/* sel_pilot_view_callback_ac */
 typedef struct {
     s16 angle;
     f32 dist;
@@ -262,22 +204,13 @@ typedef struct {
     f32 intr_x;
     f32 intr_y;
 } SelPilotViewCamera;
-/* sel_window_cover_vertex_callback */
 typedef struct { s16 x, y, w, h; } SelRect;
-/* SelMagCardDataDisp */
 struct SelCardDataRow {
     f32 value_width;
     const char *label;
     const char *format;
 };
 typedef struct SelCardDataRow Text;
-/* sel_disp_magcard_data_row */
-/* sel_disp_magcard_data_row */
-/* sel_disp_magcard_data_row */
-/* sel_disp_magcard_data_row */
-/* sel_disp_ac_entry */
-/* sel_fill_card_all_dialog */
-/* sel_disp_card_all_dialog_panel */
 typedef struct {
     s32 x;
     s32 y;
@@ -296,9 +229,6 @@ typedef struct SelectDialog {
     const char *title;
     SelDialogPanel panels[2];
 } SelectDialog;
-/* sel_disp_card_all_dialog_panel */
-/* sel_disp_card_all_panel_icon */
-/* sel_disp_record_password_panel */
 /* sel_disp_car_cursors (renamed) */
 /* sel_car_map_view_callback (renamed) */
 /* sel_car_map_view_callback (renamed) */
@@ -345,13 +275,13 @@ extern void sel_disp_car_map_cells_ac(void);
 extern void sel_disp_car_title(void);
 extern void sel_disp_left_right_arrows(const RaceSelect *select, s32 y);
 extern void sel_disp_opponent_wait_message(void);
-extern void sels_disp_bottom_frame_1p(s32 draw_side_images, s32 alternate, s32 wide_sides, f32 farg0);
+extern void sels_disp_bottom_frame_1p(s32 draw_side_images, s32 alternate, s32 wide_sides, f32 hide_side_overlays);
 extern void sels_disp_car_name_translated(s16 x, s16 y, f32 scale_x, f32 scale_y, s32 type, s16 glyph, s16 id, s16 slot, s32 unavailable);
 extern void sels_disp_car_weight(s16 player, s32 unavailable, s32 with_class);
 #ifdef __MWERKS__
-extern void sels_disp_car_ratings(s16 car, s16 player, s32 unavailable, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
+extern void sels_disp_car_ratings(s16 car, s16 player, s32 unavailable, f32 x, f32 y, f32 value_offset_x, f32 scale_x, f32 scale_y);
 #else
-extern void sels_disp_car_ratings(s32 car, s16 player, s32 unavailable, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
+extern void sels_disp_car_ratings(s32 car, s16 player, s32 unavailable, f32 x, f32 y, f32 value_offset_x, f32 scale_x, f32 scale_y);
 #endif
 extern void *car_get_name(s16 car, s16 language, void *name);
 extern void sels_disp_bottom_clasps(void);

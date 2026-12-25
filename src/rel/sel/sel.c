@@ -217,56 +217,26 @@ MachineParts sel_custom_car_models[9];
 MachineParts sel_player_custom_car_models[4];
 /* ---- private types of the TU1 blocks */
 
-/* sel_setup_race */
-
-/* sel_course_init */
 typedef struct AdxSjdHandle AdxSjdHandle;
 
-/* sel_course_init */
 typedef struct ADXStream ADXStream;
 
-/* sel_course_init */
 typedef struct AXRNAHandle AXRNAHandle;
 
-/* sel_course_init */
 typedef struct LSCObject LSCObject;
 
-/* sel_course_init */
 typedef struct ADX_AMP ADX_AMP;
 
-/* sel_course_init */
-
-/* sel_machine_init */
 typedef signed short s16;
 
-/* sel_machine_init */
 typedef unsigned char u8;
 
-/* sel_machine_init */
 typedef unsigned short u16;
 
-/* sel_machine_init */
-
-/* sel_unlock_magcard_car_cell */
-
-/* sel_init_custom_car_cells */
-
-/* sel_init_custom_car_cells */
-
-/* sel_setup_emblem_projection */
-
-/* sel_machine_main */
 typedef signed char s8;
 
-/* sel_machine_main */
 typedef double f64;
 
-/* sel_assign_player_car */
-
-/* sel_caution_main */
-/* sel_update_mode_menu */
-
-/* sel_update_player_num_menu */
 typedef struct {
     s16 mode;
     s16 prev_mode;
@@ -274,19 +244,12 @@ typedef struct {
     s16 car_num;
 } SelPlayerNumMenu;
 
-/* sel_update_car_map */
-
 #include "rel/sel/slot_kind.h"
 
-/* sel_reset_screen_state */
-
-/* sel_memcard_check_main */
 typedef struct {
     u32 flags;  
     u8 pad_4[0xC];
 } SelAfterMemcardFlags;
-
-/* sel_gamedata_load_init */
 
 #include "game/sel/sel_types.h"
 

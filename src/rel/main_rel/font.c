@@ -66,11 +66,6 @@
 #define FONT_LINE(usa, jpn, pal) (usa)
 #endif
 
-/* font_init */
-
-
-
-
 #include "game/font_info.h"
 
 /* character spacing table entry (.rodata 1100..2668) */
@@ -93,11 +88,7 @@ typedef struct FontAccent {
 } FontAccent;
 #endif
 
-
 #include "game/main_rel/font_types.h"
-
-
-
 
 extern void *OSAllocFromArenaLo(u32, u32);
 
@@ -634,9 +625,7 @@ void font_free_glyphs(int index) {
 /* Unreferenced in retail (no relocation reaches it): the printable ASCII set, .data 1BCF4 */
 char font_str_ascii_chars[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
 
-
 #include "dolphin/GXVert.h"
-
 
 /* F-Zero AX (GFZJ8P Rev C, main.dol, 80051cc8) reads the flags again after the last vertex. Retail reads them during
  * the vertices because `sprite` points to const: the scheduler moves a load from a const object past volatile stores. */

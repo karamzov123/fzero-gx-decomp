@@ -75,7 +75,7 @@ extern void camera_set_forced_view_count(u8 value);
 extern void camera_set_first_view_car(s16 value);
 #include "game/name_tables.h"
 extern u16 bitmap_get_image_height(u32 value);
-extern void sprite_draw_nine_slice_margins(void *packet, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
+extern void sprite_draw_nine_slice_margins(void *packet, f32 width, f32 height, f32 margin_left, f32 margin_right, f32 margin_top, f32 margin_bottom);
 
 extern void live_camera_calc_table_duration(LiveCamera *camera);
 extern void live_camera_stop_shake(void);

@@ -31,19 +31,6 @@
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/replay_api.h"
 
-struct EnemyRoadProbe {
-    u8 pad_0[0x30];
-    f32 scale_x;
-    f32 scale_y;
-    u8 pad_38[4];
-    f32 capsule_flat_width;
-    u8 pad_40[0x28];
-    f32 road_flat_width;
-    f32 hcylin;
-    u8 pad_70[0xC];
-    u32 m_search;
-};
-
 #include "game/main_rel/enemy_ctrl_types.h"
 
 typedef struct {

@@ -403,7 +403,7 @@ uintptr_t load_read_async(LoadHandle *handle, void *addr, s32 length, u32 offset
     }
 }
 
-/* arg0 is passed straight through to the slot's callback (r3 is untouched before bctrl). */
+/* callback_arg is passed straight through to the slot's callback (r3 is untouched before bctrl). */
 void load_read_async_done(uintptr_t callback_arg) {
     LoadCallback f;
     u8 v;
@@ -869,7 +869,7 @@ u32 load_queue_set_aram_cursor(u32 value) {
     return current;
 }
 
-/* Queues a call of arg0 with the argument arg1, once the loads before it are done. */
+/* Queues a call of callback with callback_arg, once the loads before it are done. */
 u32 load_queue_call(void *callback, volatile void *callback_arg) { /* fzgx-allow: S2 callers pass volatile cursor/handle slots */
     u32 index;
     s32 next;

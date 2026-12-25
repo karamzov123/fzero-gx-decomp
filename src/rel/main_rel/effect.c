@@ -76,103 +76,11 @@ typedef struct HboardTexture {
 
 /* _prologue */
 
-/* effect_init */
-
-/* Effect */
-
-/* effect_exit */
-
-/* EffectDispBefore */
-
-/* EffectDispBefore */
-
-/* effect_spawn */
-
-/* effect_spawn_for_car */
-
-/* effect_free_type */
-
-/* effect_update_drift_ptcl */
-
-/* effect_draw_drift_ptcl */
-/* effect_draw_drift_ptcl */
-
-/* effect_init_carstab_srip01 */
-
-/* effect_update_carstab_srip01 */
-
-/* effect_draw_carstab_srip01 */
-
-/* effect_draw_carstab_srip01 */
-
-/* effect_init_car_thunder01 */
-
-/* effect_update_car_thunder01 */
-
-/* effect_draw_car_thunder01 */
-
-/* effect_draw_car_thunder01 */
 typedef struct {
     Vec3 pos;
     GXColor color;
 } ThunderVertex;
 
-/* effect_draw_car_thunder01 */
-/* effect_draw_car_thunder01 */
-
-/* effect_draw_car_thunder01 */
-
-/* effect_draw_car_thunder01 */
-
-/* effect_draw_car_thunder01 */
-
-/* effect_init_rocket_start_e3scn */
-
-/* effect_update_rocket_start_e3scn */
-
-/* effect_update_rocket_start_e3scn */
-
-/* effect_update_rocket_start_e3scn */
-
-/* effect_init_rstart_e3scn_ptcl */
-
-/* effect_update_rstart_e3scn_ptcl */
-
-/* effect_update_rstart_e3scn_ptcl */
-
-/* effect_draw_rstart_e3scn_ptcl */
-
-/* effect_draw_rstart_e3scn_ptcl */
-
-/* effect_init_rstart_e3scn_ptclfrag */
-
-/* effect_update_rstart_e3scn_ptclfrag */
-
-/* effect_draw_rstart_e3scn_ptclfrag */
-
-/* effect_init_rstart_e3scn_ring */
-
-/* effect_init_rstart_e3scn_ring */
-
-/* effect_update_rstart_e3scn_ring */
-
-/* effect_draw_rstart_e3scn_ring */
-
-/* effect_draw_rstart_e3scn_ring */
-
-/* effect_draw_rstart_e3scn_ring */
-
-/* effect_init_car_front_thunder */
-
-/* effect_update_car_front_thunder */
-
-/* effect_draw_car_front_thunder */
-
-/* effect_draw_car_front_thunder */
-
-/* effect_draw_car_front_thunder */
-
-/* effect_draw_car_front_thunder */
 typedef struct {
     Vec3 pos;
     GXColor color;
@@ -180,304 +88,28 @@ typedef struct {
 
 #include "game/main_rel/effect_types.h"
 
-/* effect_init_car_front_thunder_out */
-
-/* effect_update_car_front_thunder_out */
-
-/* effect_draw_car_front_thunder_out */
-
-/* effect_draw_car_front_thunder_out */
-
-/* effect_draw_car_front_thunder_out */
 typedef struct { Vec3 pos; s32 color; } FrontThunderOutVertex;
 
-/* effect_init_car_belt */
-
-/* effect_init_car_belt */
-
-/* effect_update_car_belt */
-
-/* effect_draw_car_belt */
-
-/* effect_draw_car_belt */
-/* effect_init_car_smoke */
-
-/* effect_update_car_smoke */
-
-/* effect_draw_car_smoke */
-
-/* effect_draw_car_smoke */
-
-/* effect_draw_car_smoke */
-
-/* effect_init_car_repair */
-
-/* effect_update_car_repair */
-
-/* effect_draw_car_repair */
-
-/* effect_draw_car_repair */
-
-/* effect_draw_car_repair */
-/* effect_draw_car_repair */
-/* effect_init_car_spark */
-
-/* effect_update_car_spark */
-
-/* effect_update_car_spark */
-
-/* effect_draw_car_spark */
-
-/* effect_draw_car_spark */
-
-/* effect_draw_car_spark */
 typedef struct {
     Vec3 pos;
     u8 color[4];
 } SparkLineVertex;
 
-/* effect_draw_car_spark */
-/* effect_init_car_thunder02 */
-
-/* effect_draw_car_thunder02 */
-
-/* effect_draw_car_thunder02 */
-
-/* effect_draw_car_thunder02 */
-
-/* effect_draw_car_thunder02_node */
-
-/* effect_draw_car_thunder02_node */
-
-/* effect_draw_car_thunder02_node */
-
-/* effect_draw_car_thunder02_node */
 typedef struct { Vec3 pos; GXColor color; } Thunder02Vertex;
 
-/* effect_init_car_thunder03 */
-
-/* effect_update_car_thunder03 */
-
-/* effect_draw_car_thunder03 */
-
-/* effect_draw_car_thunder03 */
-
-/* effect_draw_car_emergency */
-
-/* effect_draw_car_emergency */
-
-/* effect_init_bg_thunder01 */
-
-/* effect_exit_bg_thunder01 */
-
-/* effect_update_bg_thunder01 */
-
-/* effect_draw_bg_thunder01 */
-
-/* effect_draw_bg_thunder01 */
-
-/* effect_init_car_leaf */
-
-/* effect_update_car_leaf */
-
-/* effect_update_car_leaf */
-
-/* effect_draw_car_leaf */
-
-/* effect_init_car_hitmark */
-
-/* effect_update_car_hitmark */
-
-/* effect_update_car_hitmark */
-
-/* effect_draw_car_hitmark */
-
-/* effect_update_car_hitmark2 */
-
-/* effect_draw_car_hitmark2 */
-
-/* effect_draw_car_hitmark2 */
-
-/* effect_draw_car_hitmark2 */
-
-/* effect_init_car_turbo_end */
-
-/* effect_update_car_turbo_end */
-
-/* effect_update_car_turbo_end */
-
-/* effect_draw_car_turbo_end */
-
-/* effect_exit_car_turbo_end */
-
-/* effect_init_car_jump_ptcl */
-
-/* effect_update_car_jump_ptcl */
-
-/* effect_draw_car_jump_ptcl */
-
-/* effect_draw_car_jump_ptcl */
-
-/* effect_init_hboard_plane_impl */
-
-/* effect_update_hboard_plane_impl */
-
-/* effect_draw_hboard_plane_distort_tex */
-
-/* effect_setup_hboard_plane_tev */
-
-/* effect_init_car_water */
-
-/* effect_update_car_water */
-
-/* effect_draw_car_water */
-
-/* effect_draw_car_water */
-
-/* effect_draw_car_water */
-
-/* effect_init_car_water_smoke */
-
-/* effect_draw_car_water_smoke */
-
-/* effect_init_car_spin_atk */
-
-/* effect_init_car_spin_atk */
-
-/* effect_reset_car_spin_atk_trail */
-
-/* effect_update_car_spin_atk */
-
-/* effect_update_car_spin_atk */
-
-/* effect_draw_car_spin_atk */
-
-/* effect_draw_car_spin_atk */
-
-/* effect_draw_car_spin_atk */
-
-/* effect_draw_car_spin_atk_node */
-
-/* effect_draw_car_spin_atk_node */
 struct SpinAtkTrailRow { Vec3 a[8]; };
 
-/* effect_draw_car_spin_atk_node */
-
-/* effect_draw_car_spin_atk_node */
-
-/* effect_draw_car_spin_atk_node */
-
-/* effect_init_car_break_smoke */
-
-/* effect_draw_car_break_smoke */
-
-/* effect_draw_car_break_smoke */
-
-/* effect_draw_smoke_node */
-
-/* effect_draw_smoke_node */
-
-/* effect_update_car_break_start_ptcl */
-
-/* effect_update_car_break_start_ptcl */
-
-/* effect_update_car_break_ptcl */
-
-/* effect_update_car_break_ptcl */
-
-/* effect_init_car_break_ball */
-
-/* effect_update_car_break_ball */
-
-/* effect_update_car_break_ball */
-
-/* effect_draw_car_break_ball */
-
-/* effect_draw_car_break_ball */
-
-/* effect_draw_car_break_ball_node */
-
-/* effect_init_car_break_ball_bomb */
-
-/* effect_update_car_break_ball_bomb */
-
-/* effect_draw_car_break_ball_bomb */
-
-/* effect_draw_car_break_ball_bomb */
-
-/* effect_draw_car_break_ball_bomb_node */
-
-/* effect_draw_car_break_ball_bomb_node */
-
-/* effect_draw_car_break_ball_bomb_node */
-
-/* effect_init_car_bomb_fire */
-
-/* effect_update_car_bomb_fire */
-
-/* effect_draw_car_bomb_fire */
-
-/* effect_draw_car_bomb_fire */
-
-/* effect_draw_car_bomb_fire */
-/* effect_draw_car_bomb_fire */
-/* effect_init_car_ufo */
-
-/* effect_update_car_ufo */
-
-/* effect_draw_car_ufo */
-
-/* effect_init_car_bomb_ctrl */
-
-/* effect_update_car_bomb_ctrl */
 struct BombGroundNormal {
     u32 x;
     u32 y;
     u32 z;
 };
 
-/* effect_update_car_bomb_ctrl */
 typedef struct {
     u32 x;
     u32 y;
     u32 z;
 } BombPrevPos;
-
-/* effect_update_car_bomb_ctrl */
-
-/* effect_update_car_bomb_ctrl */
-
-/* effect_update_car_bomb_ctrl */
-
-/* effect_update_car_bomb_ctrl */
-
-/* effect_draw_car_bomb_ctrl */
-
-/* effect_draw_car_bomb_ctrl */
-
-/* effect_draw_car_bomb_ctrl */
-
-/* effect_init_car_dirt */
-
-/* effect_update_car_dirt */
-
-/* effect_update_car_dirt */
-
-/* effect_draw_car_dirt */
-
-/* effect_init_car_bomb_missile */
-
-/* effect_update_car_bomb_missile */
-
-/* effect_draw_car_bomb_missile */
-
-/* effect_draw_car_bomb_missile */
-
-/* effect_update_car_bomb_missile_smoke */
-
-/* effect_draw_car_bomb_missile_smoke */
-
-/* effect_draw_car_bomb_missile_smoke */
 
 struct TrackQuery;
 struct CurveCache;

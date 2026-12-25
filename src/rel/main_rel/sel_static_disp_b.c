@@ -58,29 +58,12 @@ extern u8 game_goal_view_mask;
 /* An image id for this version: Japan lacks one image of these groups, so the later ids are one lower. */
 #define SEL_IMAGE(id) VERSION_SELECT(id, id, (id) - 1)
 
-/* result_draw_car_window */
-
-/* result_draw_car_window */
 typedef struct ResultCarWindowArgs {
  s32 x,y,frame_width,frame_height,fill_width,fill_height; u32 *list0; s32 count0; u32 *list1; s32 count1;
 } ResultCarWindowArgs;
 
-/* result_draw_car_window */
-
-/* result_draw_car_window */
-
-
-/* result_draw_car_window */
 struct ResultProjection { f32 type,m00,offset_x,m11,offset_y,m22,m23; };
 
-
-
-
-/* result_draw_lap_times */
-
-/* result_draw_lap_times */
-
-/* result_draw_max_speed */
 typedef struct ResultWindowListArgs {
     s32 x;
     s32 y;
@@ -94,12 +77,8 @@ typedef struct ResultWindowListArgs {
     s32 count1;
 } ResultWindowListArgs;
 
-
-/* result_draw_faces */
 struct ResultFaceBounds { s16 x, y; f32 width; s16 number_x, number_y; };
 
-
-/* result_draw_window */
 typedef struct ResultWindowArgs {
     s32 x;
     s32 y;
@@ -109,16 +88,6 @@ typedef struct ResultWindowArgs {
     s32 fill_height;
 } ResultWindowArgs;
 
-/* result_draw_list */
-
-
-/* result_draw_list */
-
-/* result_draw_list */
-
-/* result_draw_list */
-
-/* result_draw_list_header */
 /* One row of a results or records table; result_draw_list fills one and passes it to the functions that draw its cells. */
 typedef struct ResultRow {
     s32 top;
@@ -161,60 +130,6 @@ typedef struct ResultRow {
     s32 anim_frame;
     FontDrawPacket packet[3];
 } ResultRow;
-
-/* result_draw_row_background */
-/* result_draw_row_monitor */
-/* result_draw_row_monitor */
-
-/* result_draw_row_player_icon */
-/* result_draw_row_car_name */
-/* result_draw_row_name */
-/* result_draw_row_race_points */
-/* result_draw_row_balance */
-/* result_draw_row_value */
-/* result_draw_row_win_count */
-/* result_draw_course_records */
-
-/* result_draw_course_records */
-
-/* result_draw_vs_rank */
-
-/* result_draw_vs_rank */
-
-
-
-
-
-
-
-
-
-/* result_list_update_scroll */
-typedef /* result_gp_rank_init */
-struct SelStaticUnusedWordView {
-    u32 unused_word;
-};
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 extern u16 bitmap_get_image_height(u32);
 extern void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
@@ -457,7 +372,6 @@ static const f32 result_unused_f32_528[1] = { 528.0f };
 /* fzgx:end result_draw_race_mode_label */
 
 /* fzgx:begin result_draw_car_window */
-
 
 void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
  Car *car_view;
@@ -977,7 +891,6 @@ static void draw_time_placeholder(u32 x, u32 y, u32 min, u32 sec, u32 msec) {
     font_set_pos((s32)x, (s32)y);
     font_printf("%02d;%02d<%03d", min & 0xFF, sec & 0xFF, msec & 0xFFFF);
 }
-
 
 void result_draw_max_speed(s32 x, s32 y, s32 idx) {
     GXColor color;

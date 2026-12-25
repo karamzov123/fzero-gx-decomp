@@ -141,7 +141,7 @@ extern void interview_draw_board_closeup(void);
 extern void interview_update_clash_place(void);
 extern void interview_chain_interviewer_motion(void *motion_name);
 extern void interview_blend_pilot_to_motion(u8 *motion_name, u8 wait_after, f32 blend_time);
-extern void interview_chain_pilot_motion(void *motion_name, f32 farg0);
+extern void interview_chain_pilot_motion(void *motion_name, f32 blend_time);
 extern void mot_light_calc(void *context);
 extern void mot_light_disp(void *context);
 /* the 0x5E-byte record at interview_script_work+0x18 that interview_update_camera and interview_start_camera hand to interview_start_camera_move and interview_calc_camera */
@@ -94651,22 +94651,22 @@ void interview_blend_pilot_to_motion(u8 *motion_name, u8 wait_after, f32 blend_t
     }
 }
 
-void interview_chain_pilot_motion(void *motion_name, f32 farg0) {
+void interview_chain_pilot_motion(void *motion_name, f32 blend_time) {
     Rob *object = interview_robs[0];
 
     if (object->slots[ROB_BODY].skeleton->motion.frame == object->slots[ROB_BODY].skeleton->motion.length) {
         switch (sels_get_partner_num(sels_get_chara_car(object->character))) {
         case 2:
             rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], motion_name, 30.0f);
-            rob_blend_to_motion_by_name(interview_robs[2], &interview_robs[2]->slots[ROB_BODY], motion_name, farg0);
-            rob_blend_to_motion_by_name(interview_robs[3], &interview_robs[3]->slots[ROB_BODY], motion_name, farg0);
+            rob_blend_to_motion_by_name(interview_robs[2], &interview_robs[2]->slots[ROB_BODY], motion_name, blend_time);
+            rob_blend_to_motion_by_name(interview_robs[3], &interview_robs[3]->slots[ROB_BODY], motion_name, blend_time);
             break;
         case 1:
             rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], motion_name, 30.0f);
-            rob_blend_to_motion_by_name(interview_robs[2], &interview_robs[2]->slots[ROB_BODY], motion_name, farg0);
+            rob_blend_to_motion_by_name(interview_robs[2], &interview_robs[2]->slots[ROB_BODY], motion_name, blend_time);
             break;
         case 0:
-            rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], motion_name, farg0);
+            rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], motion_name, blend_time);
             break;
         }
         interview_pilot_wait_pending = 0;

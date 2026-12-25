@@ -144,17 +144,8 @@ typedef Vec3 HudWorldPos;
 
 /* _prologue */
 
-/* hud_draw_view_split */
 typedef signed char s8;
 
-/* hud_draw_energy_meter */
-
-/* hud_draw_rank_split */
-
-/* hud_draw_speed */
-
-/* hud_draw_speed_split */
-/* hud_draw_lap_list */
 typedef struct {
     f32 x;
     f32 y;
@@ -167,13 +158,11 @@ typedef struct {
     GXColor color;
 } HudLapTimeRow;
 
-/* hud_draw_lap_time */
 union HudLapTimeColor {
 	u32 w;
 	GXColor c;
 };
 
-/* hud_draw_lap_time */
 struct HudLapTimeRowParams {
 	f32 x;
 	f32 y;
@@ -186,7 +175,6 @@ struct HudLapTimeRowParams {
 	union HudLapTimeColor color;
 };
 
-/* hud_draw_lap_time_row */
 struct HudLapTimeRowInput {
     f32 x, y, scale_x, scale_y, alpha;
     u32 time;
@@ -194,12 +182,6 @@ struct HudLapTimeRowInput {
     GXColor color_add;
     GXColor color;
 };
-
-/* hud_draw_lap_count */
-
-/* hud_draw_course_view */
-
-/* hud_draw_course_map_marks */
 
 extern void game_get_race_state(void *out);
 extern u8 *game_get_goal_record(u8 index, f32 *max_speed, u8 *destroy_count);
@@ -2995,7 +2977,7 @@ void hud_draw_course_view_lap_count(u32 unused, s16 lap_count, f32 alpha) {
 static const GXColor hud_course_view_record_color = {0, 0xFF, 0, 0};
 
 /* The first two parameters are not used here. hud_draw_course_view passes them in r3 and r4 (lha), so they are parameters. */
-void hud_draw_course_view_record(u32 unused1, s16 unused2, f32 farg0) {
+void hud_draw_course_view_record(u32 unused1, s16 unused2, f32 alpha) {
     FontDrawPacket packet;
     RankedTime best;
     RankedTime max_speed;
@@ -3011,7 +2993,7 @@ void hud_draw_course_view_record(u32 unused1, s16 unused2, f32 farg0) {
     cell_height = (bitmap_get_image_height(0xBB03U) / 3);
     sprite_set_cell_grid(0, 0, bitmap_get_image_width(packet.image), cell_height, 1, 3);
     sprite_set_cell(&packet, packet.image, 0U, 0U);
-    packet.alpha = farg0;
+    packet.alpha = alpha;
     packet.x = 290.0f;
     packet.y = 412.0f;
     packet.z = 2.0f;
@@ -3021,7 +3003,7 @@ void hud_draw_course_view_record(u32 unused1, s16 unused2, f32 farg0) {
     row2_cell_height = (bitmap_get_image_height(0xBB03U) / 3);
     sprite_set_cell_grid(0, 0, bitmap_get_image_width(packet.image), row2_cell_height, 1, 3);
     sprite_set_cell(&packet, packet.image, 0U, 2U);
-    packet.alpha = farg0;
+    packet.alpha = alpha;
     packet.x = 372.0f;
     packet.y = 412.0f;
     packet.z = 3.0f;
@@ -3032,7 +3014,7 @@ void hud_draw_course_view_record(u32 unused1, s16 unused2, f32 farg0) {
     font_set_scale(0.75f, 0.75f);
     font_set_pos(452.0f, 409.0f);
     font_set_z(4.0f);
-    font_set_alpha(farg0);
+    font_set_alpha(alpha);
     font_set_color(hud_course_view_record_color);
     font_enable_shadow();
     font_printf("%02d;%02d<%03d", (u8) (time >> 0x14U), (u8) (time >> 0xCU), time & 0xFFF);

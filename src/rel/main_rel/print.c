@@ -139,15 +139,6 @@ void debug_print_set_color_code(u8 value) {
     debug_print_entry.color_code = value;
 }
 
-struct PrintEntryPos {
-    u8 pad_0[0x2];
-    u8 flags;
-    u8 pad_3[0x1];
-    u16 x;
-    u16 y;
-    u16 cursor_x;
-};
-
 void debug_print_set_pos_in_cells(u32 col, u32 row) {
     u8 flags;
     flags = (*(&debug_print_entry)).flags;

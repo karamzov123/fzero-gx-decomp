@@ -32,11 +32,6 @@
 
 #include "game/main_rel/sprite_object.h"
 
-/* sprite_load_mask_stage */
-
-/* sprite_load_mask_stage */
-
-/* sprite_draw_quad */
 typedef struct DrawFields {
     u32 image;
     f32 x, y, z;
@@ -54,7 +49,6 @@ typedef struct DrawFields {
     void (*callback)(FontDrawPacket *, Vec3 *);
 } DrawFields;
 
-/* sprite_outline_callback */
 struct OutlineStyle { GXColor color; f32 x, y; };
 
 extern u16 bitmap_get_image_height(u32);
@@ -109,7 +103,7 @@ void sprite_clear_buffer(void);
 s32 sprite_add_pixels(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels);
 void sprite_draw_buffer(void);
 void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
-void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
+void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 width, f32 height, f32 margin_left, f32 margin_right, f32 margin_top, f32 margin_bottom);
 void sprite_draw_tiled(FontDrawPacket *obj, f32 dx, f32 dy);
 void sprite_draw_nine_slice_tiled(void *sprite_packet, s32 border_width, s32 border_height, s32 width, s32 height);
 void sprite_set_cell_grid(s16 origin_x, s16 origin_y, s16 width, s16 height, s16 columns, s16 rows);
@@ -956,7 +950,7 @@ void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a
 
 /* fzgx:begin sprite_draw_nine_slice_margins */
 
-void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
+void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 width, f32 height, f32 margin_left, f32 margin_right, f32 margin_top, f32 margin_bottom) {
     FontDrawPacket part;
     f32 center_x;
     f32 top_y;
@@ -978,11 +972,11 @@ void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 farg0, f32 farg1
     u32 y_align;
 
     image_width = bitmap_get_image_width(packet->image);
-    src_center_height = (bitmap_get_image_height(packet->image) - farg4) - farg5;
-    src_center_width = (image_width - farg2) - farg3;
-    right_x = (farg0 - farg2) - farg3;
-    inner_h = (farg1 - farg4) - farg5;
-    if (farg0 <= 0.0f || farg1 <= 0.0f || src_center_width <= 0.0f || src_center_height <= 0.0f || right_x <= 0.0f || inner_h <= 0.0f || farg2 < 0.0f || farg3 < 0.0f || farg4 < 0.0f || farg5 < 0.0f) {
+    src_center_height = (bitmap_get_image_height(packet->image) - margin_top) - margin_bottom;
+    src_center_width = (image_width - margin_left) - margin_right;
+    right_x = (width - margin_left) - margin_right;
+    inner_h = (height - margin_top) - margin_bottom;
+    if (width <= 0.0f || height <= 0.0f || src_center_width <= 0.0f || src_center_height <= 0.0f || right_x <= 0.0f || inner_h <= 0.0f || margin_left < 0.0f || margin_right < 0.0f || margin_top < 0.0f || margin_bottom < 0.0f) {
         return;
     }
     {
@@ -994,11 +988,11 @@ void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 farg0, f32 farg1
             left_x = packet->x;
             break;
         case 2:
-            half = farg0 / 2.0f;
+            half = width / 2.0f;
             left_x = packet->x - half;
             break;
         case 3:
-            left_x = packet->x - farg0;
+            left_x = packet->x - width;
             break;
         }
         y_align = (flags >> 2U) & 3;
@@ -1008,49 +1002,49 @@ void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 farg0, f32 farg1
             top_y = packet->y;
             break;
         case 2:
-            half = farg1 / 2.0f;
+            half = height / 2.0f;
             top_y = packet->y - half;
             break;
         case 3:
-            top_y = packet->y - farg1;
+            top_y = packet->y - height;
             break;
         }
         part = *packet;
-        sprite_set_image_rect(&part, packet->image, 0, 0, farg2, farg4);
+        sprite_set_image_rect(&part, packet->image, 0, 0, margin_left, margin_top);
         part.x = left_x;
         part.y = top_y;
         part.flags &= 0xFFFFFFF0;
         SprToBuf(&part);
         part = *packet;
-        sprite_set_image_rect(&part, packet->image, farg2, 0, src_center_width, farg4);
+        sprite_set_image_rect(&part, packet->image, margin_left, 0, src_center_width, margin_top);
         center_scale_x = right_x;
         center_scale_x /= src_center_width;
         part.y = top_y;
-        center_x = left_x + farg2;
+        center_x = left_x + margin_left;
         part.flags &= 0xFFFFFFF0;
         part.x = center_x;
         part.scale_x *= center_scale_x;
         SprToBuf(&part);
         part = *packet;
-        src_right_x = farg2;
+        src_right_x = margin_left;
         src_right_x += src_center_width;
-        sprite_set_image_rect(&part, packet->image, src_right_x, 0, farg3, farg4);
+        sprite_set_image_rect(&part, packet->image, src_right_x, 0, margin_right, margin_top);
         right_x += center_x;
         part.y = top_y;
         part.x = right_x;
         part.flags &= 0xFFFFFFF0;
         SprToBuf(&part);
         part = *packet;
-        sprite_set_image_rect(&part, packet->image, 0, farg4, farg2, src_center_height);
+        sprite_set_image_rect(&part, packet->image, 0, margin_top, margin_left, src_center_height);
         center_scale_y = inner_h / src_center_height;
         part.x = left_x;
-        middle_y = top_y + farg4;
+        middle_y = top_y + margin_top;
         part.flags &= 0xFFFFFFF0;
         part.y = middle_y;
         part.scale_y *= center_scale_y;
         SprToBuf(&part);
         part = *packet;
-        sprite_set_image_rect(&part, packet->image, farg2, farg4, src_center_width, src_center_height);
+        sprite_set_image_rect(&part, packet->image, margin_left, margin_top, src_center_width, src_center_height);
         part.x = center_x;
         part.y = middle_y;
         part.scale_x *= center_scale_x;
@@ -1058,29 +1052,29 @@ void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 farg0, f32 farg1
         part.flags &= 0xFFFFFFF0;
         SprToBuf(&part);
         part = *packet;
-        sprite_set_image_rect(&part, packet->image, src_right_x, farg4, farg3, src_center_height);
+        sprite_set_image_rect(&part, packet->image, src_right_x, margin_top, margin_right, src_center_height);
         part.x = right_x;
         part.y = middle_y;
         part.scale_y *= center_scale_y;
         part.flags &= 0xFFFFFFF0;
         SprToBuf(&part);
         part = *packet;
-        src_bottom_y = farg4 + src_center_height;
-        sprite_set_image_rect(&part, packet->image, 0, src_bottom_y, farg2, farg5);
+        src_bottom_y = margin_top + src_center_height;
+        sprite_set_image_rect(&part, packet->image, 0, src_bottom_y, margin_left, margin_bottom);
         bottom_y = inner_h + middle_y;
         part.x = left_x;
         part.y = bottom_y;
         part.flags &= 0xFFFFFFF0;
         SprToBuf(&part);
         part = *packet;
-        sprite_set_image_rect(&part, packet->image, farg2, src_bottom_y, src_center_width, farg5);
+        sprite_set_image_rect(&part, packet->image, margin_left, src_bottom_y, src_center_width, margin_bottom);
         part.x = center_x;
         part.y = bottom_y;
         part.scale_x *= center_scale_x;
         part.flags &= 0xFFFFFFF0;
         SprToBuf(&part);
         part = *packet;
-        sprite_set_image_rect(&part, packet->image, src_right_x, src_bottom_y, farg3, farg5);
+        sprite_set_image_rect(&part, packet->image, src_right_x, src_bottom_y, margin_right, margin_bottom);
         part.x = right_x;
         part.y = bottom_y;
         part.flags &= 0xFFFFFFF0;

@@ -84,12 +84,6 @@ extern void background_for_each_named_object(CourseObject *objects, s32 count, B
 extern void background_draw_start_grid(void);
 extern s32 background_is_3p_or_4p();
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} DrawMtxVec;
-
 extern void background_update_object_anims(CourseObject *obj, s32 count, s32 reset);
 extern void background_draw_objects(void *objects, s32 object_count);
 #ifdef __MWERKS__

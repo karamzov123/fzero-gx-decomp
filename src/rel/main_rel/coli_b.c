@@ -39,31 +39,14 @@
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/screen_effect_api.h"
 
-
 /* coli_sweep_road */
 
 /* coli_sweep_road */
 
-
-/* car_phys_update */
-
-/* car_phys_end_frame */
-
-/* car_phys_apply_steer_torque */
-
-/* car_phys_calc_draw_mtx */
-
-/* car_phys_sweep_point */
-
-/* car_phys_update_hover */
 typedef struct CornerQuad {
     u8 corners[4];
 } CornerQuad;
 
-/* car_phys_update_hover */
-
-/* car_phys_update_wreck */
-/* car_phys_calc_contact_axis */
 typedef struct ContactAxisResult {
     u8 pad0[0xC];
     Vec3 dir;           /* 0x0C */
@@ -73,7 +56,6 @@ typedef struct ContactAxisResult {
     f32 axis_z;          /* 0x34 */
 } ContactAxisResult;
 
-
 extern CarProgress *car_get_progress(s32 index);
 extern void *car_get_data(s8 index);
 #include "game/story_progress.h"
@@ -81,18 +63,13 @@ extern const f32 car_enlarged_scales[4];
 #include "game/game_main.h"
 /* One collision contact (hit or candidate) of the collision work area, 0x48 bytes. */
 
-
 /* One probe record of the collision work area, 0x80 bytes. */
-
 
 /* One box volume of the collision work area, 0x40 bytes. */
 
-
 /* The collision state block of the work area (0x1B0 bytes in); coli_get_state returns its address. */
 
-
 /* The collision work area that game_scene_work points to. */
-
 
 #include "game/scene_work.h"
 #include "mathutil_data.h"
@@ -270,7 +247,6 @@ static void car_phys_restart(CarBody *obj)
     car_update_progress_without_race(obj, 1);
     mathutil_mtxA_pop();
 }
-
 
 void car_phys_sim_accel(MachineParameterRecord *ctrl, f32 *engine_speed, f32 *speed)
 {
@@ -2890,7 +2866,6 @@ void car_phys_apply_angular_momentum(CarBody *body, Vec3 *src, f32 bias)
 
 /* fzgx:begin car_phys_apply_torque */
 
-
 void car_phys_apply_torque(CarBody *self, Vec3 *vec, void *force)
 {
     Vec3 result;
@@ -3841,7 +3816,6 @@ static inline f32 away_from_zero(f32 t, f32 min) {
     return t > 0.0f ? t + min : t - min;
 }
 
-
 void car_phys_apply_start_shake(CarBody *self) {
     u32 h;
     u32 a, b;
@@ -3872,7 +3846,6 @@ void car_phys_apply_start_shake(CarBody *self) {
 
 /* fzgx:begin car_phys_throw_wreck */
 
-
 static inline f32 car_phys_clamp01(f32 t) {
     if (t < 0.0f) return 0.0f;
     if (t > 1.0f) return 1.0f;
@@ -3887,7 +3860,6 @@ static inline f32 car_phys_square_positive(f32 t) {
     }
     return t;
 }
-
 
 void car_phys_throw_wreck(CarBody *obj) {
     Vec3 dir;
@@ -4051,11 +4023,9 @@ void car_phys_update_car_ahead_dir(CarBody *self, CarBody *other, f32 distance) 
 /* Unknown retail object: .rodata BAC, 9990.0f and -10.0f, no retail reader */
 const f32 stcoli_unknown_BAC[2] = {9990.0f, -10.0f};
 
-
 static inline int car_phys_is_nonfinite(f32 x) {
     return (*(u32 *)&x & 0x7F800000) == 0x7F800000;
 }
-
 
 f32 car_phys_calc_contact_axis(CarBody *obj, ContactAxisResult *out, Vec3 *src) {
     Vec3 local;
@@ -4110,7 +4080,6 @@ f32 car_phys_calc_contact_axis(CarBody *obj, ContactAxisResult *out, Vec3 *src) 
     mathutil_mtxA_pop();
     return PPC_FABS(m);
 }
-
 
 /* fzgx:end car_phys_calc_contact_axis */
 

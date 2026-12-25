@@ -23,7 +23,7 @@ void timer_slot_start(u32 timer_index) {
     timer_slot_ticks[timer_index] = tick;
 }
 
-/* Microseconds elapsed since the tick stored in slot arg0 (the expression is the SDK's OSTicksToMicroseconds). */
+/* Microseconds elapsed since the tick stored in slot timer_index (the expression is the SDK's OSTicksToMicroseconds). */
 /* WARNING: compiler-diff device, not original code: the volatile parameter. Without it 7 rows differ (the slot index
  * stays in a register). The original source did cause the spill: GX and F-Zero AX have it, and so does Super Monkey
  * Ball, the engine's earlier game (camthesaxman/smb-decomp, src/perf.c, perf_stop_timer, whose matching source has to

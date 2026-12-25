@@ -50,10 +50,8 @@ typedef struct {
     int precision;
 } print_format;
 
-
 /* __ctype_map */
 #include "msl/string.h"
-/* strcpy */
 size_t wcstombs(char *dst, const wchar_t *src, size_t n);
 
 int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WriteProcArg,
@@ -1111,7 +1109,6 @@ int vprintf(const char *format, va_list arg) {
     return ret;
 }
 
-/* vsprintf */
 int vsnprintf(char *s, size_t n, const char *format, va_list arg) {
     int end;
     __OutStrCtrl osc;

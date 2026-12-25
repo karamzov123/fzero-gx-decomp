@@ -161,7 +161,6 @@ CHECK_SIZE(CardTask, VERSION_SELECT(0xA0, 0xA0, 0x98));
 
 typedef void (*CARDCallback)(s32 chan, s32 result);
 
-/* memcard_start_request */
 /* One file of a list to delete. */
 typedef struct MemcardCheckEntry {
     s32 used;                /* 0x00: zero for an empty row */
@@ -172,11 +171,8 @@ typedef struct MemcardCheckEntry {
     s32 found;
 } MemcardCheckEntry;
 
-/* memcard_start_request */
 typedef void (*MemcardStartFunc)(MemcardRequest *request, CardTask *task);
 typedef void (*MemcardChannelFunc)(CardTask *task);
-
-/* memcard_update_save_sector_mode */
 
 /* the game's own file on the card */
 typedef struct MemcardSaveFile {
@@ -190,7 +186,6 @@ typedef struct MemcardGhostFile {
     GhostHeader ghost;
 } MemcardGhostFile;
 
-/* memcard_update_list_mode */
 typedef struct McReplayInfo {
     u8 course_id;
     u8 race_mode;
@@ -202,7 +197,6 @@ typedef struct McReplayInfo {
     u8 booster_part;
 } McReplayInfo;
 
-/* memcard_update_list_mode */
 typedef struct McGhostInfo {
     u8 car;
     u8 course;
@@ -215,7 +209,6 @@ typedef struct McGhostInfo {
     u8 booster_part;
 } McGhostInfo;
 
-/* memcard_update_list_mode */
 typedef struct McReplayHeaderFields {
     u8 course_id;
     u8 racer_count;
@@ -227,10 +220,6 @@ typedef struct McReplayHeaderFields {
     u8 parts[4][3]; /* body, cockpit, booster */
 } McReplayHeaderFields;
 
-/* memcard_update_delete_mode */
-/* memcard_draw_slot_select */
-
-/* memcard_draw */
 typedef struct {
     char *pad[0x25 * 6];
     char *slot_a;
@@ -239,22 +228,18 @@ typedef struct {
     char *pad_b[5];
 } MemcardSlotCaptions;
 
-/* memcard_update_file_menu */
 typedef unsigned long long u64_L;
 
-/* memcard_sort_files_by_type */
 #if VERSION == VERSION_JPN
 #define MC_CORRUPT(f) ((f).type)
 #else
 #define MC_CORRUPT(f) ((f).corrupt)
 #endif
 
-/* memcard_sort_files_by_type */
 typedef struct {
     u8 course, race_mode, difficulty, car_type, is_custom, body_id, cockpit_id, booster_id;
 } McFileKey;
 
-/* memcard_draw_frame_left */
 typedef struct TimeParts {
     u32 unused;
     u32 min;
@@ -266,9 +251,6 @@ typedef struct TimeParts {
     u32 yday;
 } TimeParts;
 
-/* memcard_draw_list_car_name */
-
-/* memcard_start_file_save */
 typedef struct {
     s32 sec;
     s32 min;
@@ -282,13 +264,11 @@ typedef struct {
     s32 usec;
 } CalTime;
 
-/* memcard_finish_file_action */
 typedef struct McFileKeyWords {
     u32 course_mode_car_word;
     u32 custom_parts_word;
 } McFileKeyWords;
 
-/* memcard_reset_game_data */
 typedef struct CARDFileInfo_L_C3378 {
     s32 chan;
     s32 fileNo;

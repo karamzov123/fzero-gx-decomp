@@ -77,17 +77,11 @@
 #include "minmax.h"
 #include "game/race_state.h"
 
-/* car_draw_body_emblem */
 typedef struct {
     void *model;
     void *tex;
 } ListEntry;
 
-/* car_free_emblem_models */
-
-/* car_calc_load_size */
-
-/* car_preload */
 typedef struct {
     s16 index;
     s16 id;
@@ -102,36 +96,25 @@ typedef struct CarTexRemap {
     u16 value;
 } CarTexRemap;
 
-/* car_load_data */
 typedef struct CarCrashModel {
     void *model;
     void *tex;
 } CarCrashModel;
 
-/* car_init_models */
 #include "game/effect.h"
-
-/* car_init_emblem_projection */
-
-/* CarCalc */
 
 /* CarUpdate, car_update_ranking: the race state (defined with car_update_ranking) */
 
-/* car_get_own_player_index */
 struct CarGroundNormalOut {
     u32 x;
     u32 y;
     u32 z;
 };
 
-/* car_copy_time */
-
 /* car_update_ranking, CarUpdate */
 
-/* car_draw_model_tex_info */
 typedef struct CarDebugTexObj CarDebugTexObj;
 
-/* car_draw_model_tex_info */
 typedef struct CarDbgRect {
     f32 z;
     f32 x1;

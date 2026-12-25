@@ -39,10 +39,7 @@
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/screen_effect_api.h"
 
-
-
 /* stcoli_unload */
-/* coli_sweep_road */
 
 struct ColiNodeScale {
     u32 x;
@@ -50,30 +47,9 @@ struct ColiNodeScale {
     u32 z;
 };
 
-
-/* coli_calc_point_lineseg_distance */
-struct LinesegPoint { u8 pad_0[8]; f32 z; };
-
 struct LinesegStart { u32 x; u32 y; u32 z; };
 
 struct LinesegClosest { u32 x; u32 y; u32 z; };
-
-/* coli_calc_lineseg_lineseg_distance_sq */
-
-
-
-struct RoadPointFrame {
-    u8 pad_0[0x30];
-    f32 scale_x;
-    f32 scale_y;
-    u8 pad_38[4];
-    f32 capsule_flat_width;
-    u8 pad_40[0x28];
-    f32 road_flat_width;
-    f32 hcylin;
-    u8 pad_70[0xC];
-    u32 m_search;
-};
 
 extern CourseCellState *stcoli_cell_states;
 extern f32 main_float_max;
@@ -85,21 +61,6 @@ extern f32 mathutil_sin(s32);
 extern void mathutil_sin_cos_split(s32, f32 *, f32 *);
 extern s32 mathutil_atan2(f32, f32);
 extern s16 mathutil_atan(f32);
-/* One collision contact (hit or candidate) of the collision work area, 0x48 bytes. */
-
-
-/* One probe record of the collision work area, 0x80 bytes. */
-
-
-/* One box volume of the collision work area, 0x40 bytes. */
-
-
-/* The collision state block of the work area (0x1B0 bytes in); coli_get_state returns its address. */
-
-
-/* The collision work area that game_scene_work points to. */
-
-
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 extern void mathutil_mtxA_rotate_x(s32 angle);
@@ -257,7 +218,6 @@ static s32 cell_index(CourseCell *cell, f32 x, f32 z) {
 static inline s32 FZGX_NONFINITE(f32 f) {
     return (*(u32 *)&f & 0x7F800000) == 0x7F800000;
 }
-
 
 s32 coli_sweep_sphere_poly(Vec3 *pos, void *start, Vec3 *dir, f32 *outT,
                CoursePoly *poly, s32 count, u32 flags, f32 radius) {
@@ -1034,7 +994,6 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
 /* fzgx:end coli_touch_surfaces */
 
 /* fzgx:begin coli_walk_to_sect */
-
 
 s32 coli_walk_to_sect(Vec3 *pos, f32 *ratio, s32 idx, s32 *branch, s32 strict) {
     f32 thr;
@@ -2750,7 +2709,6 @@ static inline void coli_roadside_slope_axis_y(Vec3 *out, f32 scale)
     out->z = z;
 }
 
-
 void coli_test_roadside_slope(Vec3 *end, Vec3 *start, CourseTrackNode *node, f32 *scale_x, f32 local_x)
 {
     ColiContact *c = &game_scene_work->coli.hits[4];
@@ -2828,7 +2786,6 @@ void coli_test_roadside_slope(Vec3 *end, Vec3 *start, CourseTrackNode *node, f32
     }
     mathutil_mtxA_pop();
 }
-
 
 #undef LC
 /* fzgx:end coli_test_roadside_slope */
@@ -2987,7 +2944,6 @@ static inline void coli_modulated_road_axis_y(Vec3 *out, f32 scale)
     out->y = y;
     out->z = z;
 }
-
 
 void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time)
 {
@@ -3253,7 +3209,6 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
 
 /* fzgx:begin coli_test_modulated_road_tilted_walls */
 /* the current matrix (mtxA) lives in the locked cache */
-
 
 /* retail evaluates the float argument first; the definition passes it through unnamed */
 
@@ -4311,7 +4266,6 @@ void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrack
 /* degrees to the s16 angle unit (the float converts at the call) */
 #define COLI_DEG_TO_S16(deg) ((deg) * 65536.0f / 360.0f)
 
-
 #define LC ((f32 *)LC_BASE)
 
 static inline int coli_capsule_road_is_finite(f32 x)
@@ -4837,8 +4791,6 @@ f32 coli_get_road_width(ColiProbe *self, f32 *out_ratio) {
 
 /* The current matrix (mtxA) lives in the locked cache. */
 
-
-
 void coli_calc_mtxA_on_road(ColiProbe *obj, s32 point_only, Vec3 *out, f32 pos, f32 width, f32 height_ratio) {
     f32 distance;
     f32 (*mtx)[4];
@@ -4900,7 +4852,6 @@ void coli_calc_mtxA_on_road(ColiProbe *obj, s32 point_only, Vec3 *out, f32 pos, 
         psvec_set(out, (2[mtx])[3], (1[mtx])[3], (0[mtx])[3]);
     }
 }
-
 
 /* fzgx:end coli_calc_mtxA_on_road */
 
@@ -5724,7 +5675,6 @@ void coli_draw_capsule_road(CourseTrackNode *obj, Vec3 *scale, f32 t) {
 /* fzgx:end coli_draw_capsule_road */
 
 /* fzgx:begin coli_pass_time_extension_gate */
-
 
 s32 coli_pass_time_extension_gate(Vec3 *end, Vec3 *start, u32 *mask) {
     s32 result;

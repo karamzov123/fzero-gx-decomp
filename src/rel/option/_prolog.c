@@ -51,133 +51,21 @@
 #include "game/language.h"
 #include "dolphin/si.h"
 
-
-/* option_common_disp */
-
-/* option_draw_confirm */
-
-/* option_draw_confirm */
-
-/* _prolog */
-
-/* _prolog */
-
-/* _prolog */
-
-/* _prolog */
-
-/* _prolog */
-
-/* _epilog */
-
-/* _epilog */
-
-/* option_submode_init */
-
-/* option_submode_init */
-
-/* option_menu_disp */
-
-/* option_menu_disp */
-
-/* option_menu_disp */
-
-
-/* option_menu_init */
-
-/* option_menu_main */
-
-
-
-
-
-/* option_menu_main */
-
-/* option_menu_main */
-
-/* option_calib_update_stick */
-
-/* option_calib_update_stick */
-
-
-
-
-/* option_calib_draw_stick */
-
-/* option_calib_draw_stick */
-
-/* option_calib_draw_stick */
 typedef unsigned char u8;
 
-/* option_calib_draw_stick */
 typedef unsigned short u16;
 
-/* option_calib_draw_stick */
-
-/* option_calib_draw_stick */
 typedef float f32;
 
-/* option_calib_draw_stick */
-
-/* option_calib_draw_stick */
-
-
-
-
-/* option_calib_disp */
-
-/* option_calib_init */
-
-/* option_calib_init */
-
-/* option_calib_init */
-
-/* option_calib_main */
-
-
-/* option_calib_main */
-
-/* option_calib_main */
-
-/* option_calib_main */
-
-/* option_calib_main */
-
-/* option_calib_main */
-
-
-
-
-/* option_rumble_draw_list */
 typedef signed short s16;
 
-/* option_rumble_draw_list */
 typedef double f64;
 
-
-
-/* option_rumble_draw_list */
-
-
-/* option_rumble_disp */
-
-/* option_rumble_init */
-
-/* option_rumble_main */
-
-/* option_rumble_main */
-
-/* option_rumble_main */
-
-/* option_rumble_exit */
-
-/* option_pcust_get_binding */
 typedef struct OptionScene {
     char name[32];
     void (*func[3])(void);
 } OptionScene;
 
-/* option_pcust_get_binding */
 typedef struct OptionMenuItem {
     s16 id;
 #if VERSION == VERSION_JPN
@@ -194,62 +82,10 @@ typedef struct OptionMenuItem {
 #define OPTION_ROW_TEXT(row) ((row)[main_language])
 #endif
 
-/* option_pcust_get_binding */
 typedef struct OptionLabel {
     s16 x, y;
     char *text;
 } OptionLabel;
-
-/* option_pcust_get_binding */
-
-/* option_pcust_draw_bindings */
-
-/* option_pcust_draw_bindings */
-
-/* option_pcust_draw_bindings */
-
-/* option_pcust_disp */
-
-/* option_pcust_disp */
-
-/* option_pcust_init */
-
-/* option_pcust_main */
-
-/* option_pcust_main */
-
-/* option_pcust_main */
-
-/* option_ctrl_menu_init */
-
-/* option_ctrl_menu_main */
-
-/* option_card_menu_init */
-
-/* option_card_menu_main */
-
-/* option_wide_disp */
-
-/* option_wide_disp */
-
-/* option_wide_disp */
-
-/* option_wide_init */
-
-/* option_wide_init */
-
-/* option_wide_main */
-
-/* option_wide_main */
-
-/* option_wide_main */
-
-/* option_card_manage_init */
-
-/* option_card_gdata_init */
-
-/* option_save_wait_init */
-
 
 #include "rel/main_rel/task_manager.h"
 extern void bitmap_destroy_heap(u32);
@@ -264,7 +100,6 @@ extern GXColor color_pulse_at_frame(GXColor from, GXColor to, f32 speed, s32 cou
 extern GXColor color_pulse(GXColor from, GXColor to, f32 speed);
 #include "game/sound_streams.h"
 #include "game/mode.h"
-
 
 #include "game/system_cursor.h"
 extern u32 pad_si_types[4];
@@ -880,7 +715,6 @@ u8 option_confirm_drawn_cursor = 0xFFU;
 
 s16 option_confirm_drawn_submode = -1;
 
-
 /* Button guide flags of sels_disp_button_guide. PAL uses another guide entry for the A Button. */
 #define OPTION_GUIDE_A VERSION_SELECT(0x28000000, 0x24000000, 0x28000000)
 #define OPTION_GUIDE_AB VERSION_SELECT(0x48000000, 0x44000000, 0x48000000)
@@ -1447,7 +1281,6 @@ void option_calib_update_stick(s32 port) {
     }
 }
 
-
 /* Sets up the 2D projection; widescreen stretches the width by 4/3. */
 static void option_begin_2d(void) {
     f32 width;
@@ -1633,8 +1466,6 @@ static inline void draw_marker(f32 ox, f32 x, f32 y) {
     SprToBuf(&packet);
 }
 
-
-
 void option_calib_draw_stick(void) {
     GXColor gate_line_color = {0x00, 0xFF, 0x00, 0xFF};
     GXColor raw_fan_color = {0xFF, 0x00, 0x00, 0x80};
@@ -1799,7 +1630,6 @@ void option_calib_draw_value(char *label, s32 above, u16 depth, GXColor outline,
     }
 #endif
 }
-
 
 /* Corners of the bar panel. */
 static void option_bar_rect(f32 *x0, f32 *y0, f32 *x1, f32 *y1) {
@@ -2526,7 +2356,6 @@ void option_rumble_init(void) {
 void option_rumble_main(void) {
     int flag = 0;
     u16 state;
-
 
     if (option_next_submode != 0) {
         if (fade_is_active() != 0) {
@@ -3996,7 +3825,6 @@ static inline void opt_cfg_set_bit(PadConfig *cfg, s32 type, u8 item, u32 bit) {
     case 8: cfg[idx].button_bindings[4] = v; break;
     }
 }
-
 
 void option_pcust_main(void) {
     u32 i;
