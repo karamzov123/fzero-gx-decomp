@@ -34,7 +34,7 @@ s32 ArchiveAllocARC(char *name, u32 leave_gap);
 void *archive_open_start_addr(void *path);
 void ArchiveFreeARC(s32 idx);
 s32 archive_copy_file(const char *path, void *dst, u32 size);
-s32 alloc_read(const char *path, void *out_data);
+s32 alloc_read(const char *path, void **out_data);
 s32 archive_try_alloc_read(void *path, u16 **out_data);
 u32 archive_get_file_size(void *path);
 void archive_change_dir(void *path);

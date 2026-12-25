@@ -352,23 +352,23 @@ u32 PADRead(PADStatus *status) {
         if (PendingBits & chanBit) {
             PADReset(0);
             status->err = -2;
-            memset(status, 0, ((size_t)&(((PADStatus *)0)->err)));
+            memset(status, 0, offsetof(PADStatus, err));
         } else if ((ResettingBits & chanBit) || ResettingChan == chan) {
             status->err = -2;
-            memset(status, 0, ((size_t)&(((PADStatus *)0)->err)));
+            memset(status, 0, offsetof(PADStatus, err));
         } else if (!(EnabledBits & chanBit)) {
             status->err = -1;
-            memset(status, 0, ((size_t)&(((PADStatus *)0)->err)));
+            memset(status, 0, offsetof(PADStatus, err));
         } else if (SIIsChanBusy(chan)) {
             status->err = -3;
-            memset(status, 0, ((size_t)&(((PADStatus *)0)->err)));
+            memset(status, 0, offsetof(PADStatus, err));
         } else {
             sr = SIGetStatus(chan);
             if (sr & 0x0008) {
                 SIGetResponse(chan, data);
                 if (WaitingBits & chanBit) {
                     status->err = 0;
-                    memset(status, 0, ((size_t)&(((PADStatus *)0)->err)));
+                    memset(status, 0, offsetof(PADStatus, err));
                     if (!(CheckingBits & chanBit)) {
                         CheckingBits |= chanBit;
                         SIGetTypeAsync(chan, PADReceiveCheckCallback);
@@ -376,7 +376,7 @@ u32 PADRead(PADStatus *status) {
                 } else {
                     PADDisable(chan);
                     status->err = -1;
-                    memset(status, 0, ((size_t)&(((PADStatus *)0)->err)));
+                    memset(status, 0, offsetof(PADStatus, err));
                 }
             } else {
                 if (!(SIGetType(chan) & 0x20000000)) {
@@ -384,15 +384,15 @@ u32 PADRead(PADStatus *status) {
                 }
                 if (!SIGetResponse(chan, &data)) {
                     status->err = -3;
-                    memset(status, 0, ((size_t)&(((PADStatus *)0)->err)));
+                    memset(status, 0, offsetof(PADStatus, err));
                 } else if (data[0] & 0x80000000) {
                     status->err = -3;
-                    memset(status, 0, ((size_t)&(((PADStatus *)0)->err)));
+                    memset(status, 0, offsetof(PADStatus, err));
                 } else {
                     MakeStatus(chan, status, data);
                     if (status->button & 0x2000) {
                         status->err = -3;
-                        memset(status, 0, ((size_t)&(((PADStatus *)0)->err)));
+                        memset(status, 0, offsetof(PADStatus, err));
                         SITransfer(chan, &CmdReadOrigin, 1, &Origin[chan], 10,
                                    PADOriginUpdateCallback, 0);
                     } else {

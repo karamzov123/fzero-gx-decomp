@@ -1120,11 +1120,11 @@ void sprite_draw_tiled(FontDrawPacket *obj, f32 dx, f32 dy) {
 
 /* fzgx:begin sprite_draw_nine_slice_tiled */
 
-#define COPY() (packet = *(FontDrawPacket *)sprite_packet)
+#define COPY() (packet = *sprite_packet)
 
-#define SETUP(a,b,c,d) sprite_set_image_rect(&packet, *(u32 *)sprite_packet, (s16)(a), (s16)(b), (s16)(c), (s16)(d))
+#define SETUP(a,b,c,d) sprite_set_image_rect(&packet, sprite_packet->image, (s16)(a), (s16)(b), (s16)(c), (s16)(d))
 
-#define DRAW() SprToBuf((FontDrawPacket *)&packet)
+#define DRAW() SprToBuf(&packet)
 
 void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_width, s32 border_height, s32 width, s32 height) {
     FontDrawPacket *obj = sprite_packet;

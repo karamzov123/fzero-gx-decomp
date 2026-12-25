@@ -142,7 +142,7 @@ void camera_get_view_preset(GameCamera *camera, CameraViewSet *output) {
 
 /* look point: matrix A applied to (0, 0, -10) */
 #define camera_update_look(cam) { \
-    mathutil_mtxA_point_z(-10.0f, (Vec3 *)&cam->intr); \
+    mathutil_mtxA_point_z(-10.0f, &cam->intr); \
 }
 
 void camera_reset_view(GameCamera *cam, f32 asp) {
@@ -645,9 +645,9 @@ void GameCameraExec(GameCamera *cam) {
     debug_text_set_pos_in_cells(20,5);
     if (mathutil_mtx_is_nan_or_inf(cam->cam_mtx)) { debug_text_puts("NaN cam_mtx\n"); bad = 1; }
     if (mathutil_mtx_is_nan_or_inf(cam->cam_old_mtx)) { debug_text_puts("NaN cam_old_mtx\n"); bad = 1; }
-    if (mathutil_vec_is_nan_or_inf((f32 *)&cam->pos)) { debug_text_puts("NaN cam_pos\n"); bad = 1; }
-    if (mathutil_vec_is_nan_or_inf((f32 *)&cam->up_vec)) { debug_text_puts("NaN cam_up_vec\n"); bad = 1; }
-    if (mathutil_vec_is_nan_or_inf((f32 *)&cam->intr)) { debug_text_puts("NaN cam_intr\n"); bad = 1; }
+    if (mathutil_vec_is_nan_or_inf(&cam->pos.x)) { debug_text_puts("NaN cam_pos\n"); bad = 1; }
+    if (mathutil_vec_is_nan_or_inf(&cam->up_vec.x)) { debug_text_puts("NaN cam_up_vec\n"); bad = 1; }
+    if (mathutil_vec_is_nan_or_inf(&cam->intr.x)) { debug_text_puts("NaN cam_intr\n"); bad = 1; }
     if (float_is_nonfinite(cam->pers)) { debug_text_puts("NaN cam_pers\n"); bad = 1; }
     if (float_is_nonfinite(cam->asp)) { debug_text_puts("NaN cam_asp\n"); bad = 1; }
     if (bad) {

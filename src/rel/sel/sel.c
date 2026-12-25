@@ -384,7 +384,7 @@ extern u8 link_is_player_present(u8);
 extern u8 link_get_own_index(void);
 extern void link_get_player_car(u8, s8 *, s8 *);
 extern u8 link_get_record_index(u8);
-extern s16 sels_update_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, s32 *partner_events, s32 *disp_event, s32 ignore_loading);
+extern s16 sels_update_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, s32 (*partner_events)[2], s32 *disp_event, s32 ignore_loading);
 #include "game/scene_models.h"
 Rob sel_pilots[4];    /* the mode of each player */
 extern u8 link_stub_one(void);
@@ -954,7 +954,7 @@ void sel_mode_init(void) {
     audio = (u8 *)sound_streams;
     sel_screen_frame_counter = 0;
     if (audio != 0) {
-        if (*(u32 *)audio == 0) {
+        if (sound_streams->bgm == NULL) {
             sound_streams->bgm = ADXT_Create(2, audio + 0x10, 0x25124);
         }
         if (sound_streams->voice == 0) {
@@ -2675,7 +2675,7 @@ void sel_config_init(void) {
     desc->use_rob_arc = 1;
     desc->unread_one_word = 1;
     sels_init_machine_config(desc, sel_main_event_manager, sel_draw_event_manager,
-                sel_machine_config_rob_events, sel_machine_config_partner_events[0],
+                sel_machine_config_rob_events, sel_machine_config_partner_events,
                 &sel_disp_event);
     fade_frames = sel_fade_frames;
     sel_next_screen = -1;
@@ -3155,7 +3155,7 @@ void sel_config_main(void) {
         switch (sel_get_screen_step(&race_select, mode_current_submode)) {
         case 0:
             result = sels_update_machine_config(&sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
-                                 sel_machine_config_rob_events, sel_machine_config_partner_events[0],
+                                 sel_machine_config_rob_events, sel_machine_config_partner_events,
                                  &sel_disp_event, 1);
             if (result == 1) {
                 race_select.setting_cursor = 8;
@@ -3230,7 +3230,7 @@ void sel_config_main(void) {
         switch (sel_get_screen_step(&race_select, mode_current_submode)) {
         case 0:
             result = sels_update_machine_config(&sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
-                                 sel_machine_config_rob_events, sel_machine_config_partner_events[0],
+                                 sel_machine_config_rob_events, sel_machine_config_partner_events,
                                  &sel_disp_event, 1);
             if (result == 1) {
                 race_select.setting_cursor = 8;
@@ -3303,7 +3303,7 @@ void sel_config_main(void) {
         }
     } else {
         result = sels_update_machine_config(&sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
-                             sel_machine_config_rob_events, sel_machine_config_partner_events[0],
+                             sel_machine_config_rob_events, sel_machine_config_partner_events,
                              &sel_disp_event, 0);
         if (result == 1) {
             flags = gs->flags;
@@ -3353,12 +3353,12 @@ void sel_config_exit(void) {
         value = race_select.players[i].car;
         if (value < 0 || value > 0x28) {
             MachineRecord *p = &game_get_machine_records_ptr()[i];
-            flags = *(u32 *)p;
+            flags = p->flags;
             if ((flags & 0x80000000) == 0)
                 continue;
             if (mode_next_submode == SMD_SEL_MACHINE)
-                *(u32 *)p = flags & 0x3fffffff;
-            if ((*(u32 *)p & 0x40000000) != 0)
+                p->flags = flags & 0x3fffffff;
+            if ((p->flags & 0x40000000) != 0)
                 continue;
             value = p->car;
         }
@@ -3372,7 +3372,7 @@ void sel_config_exit(void) {
                 sel_main_event_manager,
                 sel_draw_event_manager,
                 sel_machine_config_rob_events,
-                sel_machine_config_partner_events[0],
+                sel_machine_config_partner_events,
                 &sel_disp_event);
     {
         sels_free_custom_car_models(sel_machine_config.custom_cars);

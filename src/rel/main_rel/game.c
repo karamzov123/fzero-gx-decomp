@@ -129,11 +129,7 @@ typedef struct {
 } GameMenuWidget;
 
 #include "dolphin/ar.h"
-#ifdef __MWERKS__
-extern s16 sels_update_machine_config(SelMachineConfig *, TaskManager *, TaskManager *, s32 *, s32 *, s32 *, s32);
-#else
-extern s16 sels_update_machine_config(SelMachineConfig *, TaskManager *, TaskManager *, s32 *, s32 *, s32 *, s32);
-#endif
+extern s16 sels_update_machine_config(SelMachineConfig *, TaskManager *, TaskManager *, s32 *, s32 (*)[2], s32 *, s32);
 #ifdef __MWERKS__
 extern u32 ScrefcSetMode(s32, const void *, s32);
 #else
@@ -678,7 +674,7 @@ MachineParts game_customize_custom_cars[4];
 RenderView game_customize_car_views[4];
 RenderView game_customize_rob_views[4];
 s32 game_machine_config_rob_events[4];
-s32 game_machine_config_partner_events[8];
+s32 game_machine_config_partner_events[4][2];
 s32 game_machine_config_disp_event;
 u8 game_saved_sound_enabled;
 u8 game_course_view_waiting_for_bgm;

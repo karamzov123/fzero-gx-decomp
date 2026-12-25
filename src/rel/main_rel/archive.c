@@ -229,7 +229,7 @@ s32 archive_copy_file(const char *path, void *dst, u32 size) {
 /* fzgx:end archive_copy_file */
 
 /* fzgx:begin alloc_read */
-s32 alloc_read(const char *path, void *out_data) {
+s32 alloc_read(const char *path, void **out_data) {
     void *result;
     ARCFileInfo work;
     LoadHandle info;
@@ -242,17 +242,17 @@ s32 alloc_read(const char *path, void *out_data) {
         } else {
             result = 0;
         }
-        *(void **)out_data = result;
-        if (*(void **)out_data == 0) {
+        *out_data = result;
+        if (*out_data == 0) {
             return 0;
         }
     } else {
         if (load_open(path, &info) != 0) {
             s32 aligned;
             aligned = OSRoundUp32B(load_get_size(&info));
-            *(void **)out_data = alloc_from_heap(__OSCurrHeap, aligned,
+            *out_data = alloc_from_heap(__OSCurrHeap, aligned,
                                        archive_str_archive_c, 0x188);
-            load_read(&info, *(void **)out_data, aligned, 0);
+            load_read(&info, *out_data, aligned, 0);
             load_close(&info);
         } else {
             OSPanic(archive_str_archive_c, 0x18C, archive_str_alloc_read_cant_open);
@@ -278,8 +278,8 @@ s32 archive_try_alloc_read(void *path, u16 **out_data) {
         } else {
             result = 0;
         }
-        *(void **)out_data = result;
-        if (*(void **)out_data == 0) {
+        *out_data = result;
+        if (*out_data == 0) {
             ok = 0;
         }
     } else {
@@ -287,9 +287,9 @@ s32 archive_try_alloc_read(void *path, u16 **out_data) {
 {
     s32 aligned;
             aligned = OSRoundUp32B(load_get_size(&info));
-            *(void **)out_data = alloc_from_heap(__OSCurrHeap, aligned,
+            *out_data = alloc_from_heap(__OSCurrHeap, aligned,
                                        archive_str_archive_c, 0x1AC);
-            load_read(&info, *(void **)out_data, aligned, 0);
+            load_read(&info, *out_data, aligned, 0);
 }
             load_close(&info);
         } else {

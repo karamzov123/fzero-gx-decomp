@@ -89,7 +89,7 @@ void debug_print_draw_kind(int kind) {
     int i;
 
     font_reset();
-    font_set_type((((u32 *)&debug_print_font_types))[(u8)kind]);
+    font_set_type(((&debug_print_font_types[0]))[(u8)kind]);
     sprite_save_wide_anchor();
     sprite_clear_wide_anchor();
 

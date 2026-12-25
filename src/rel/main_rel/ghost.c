@@ -1820,7 +1820,7 @@ packed_flag:
                     mem_util_set(&ghost_car_bodies[i], 0, sizeof(CarBody));
                 }
             }
-            if ((*(u32 *)car & 0x40000) != 0) {
+            if ((car->flags & 0x40000) != 0) {
                 s32 currentLap;
                 if ((s8)ghost_previous_lap != (currentLap = ghost_player_lap)) {
                     lap_count = ghost_lap_count;
@@ -3042,8 +3042,7 @@ s32 ghost_eval_time_diff(s32 idx, s32 *out) {
         return 0;
     }
     v = ghost_playback_frames[idx];
-#define tbl ghost_frame_times[idx]
-    if (v >= tbl[ghost_frame_nums[idx] - 1]) {
+    if (v >= ghost_frame_times[idx][ghost_frame_nums[idx] - 1]) {
         ghost_dist = game_get_lap_count() * 0xFFFF;
     } else {
         f32 segment_start;
@@ -3055,19 +3054,19 @@ s32 ghost_eval_time_diff(s32 idx, s32 *out) {
         s8 *laps;
         f32 r;
 
-        for (i = 0; v > tbl[i]; i++) {
+        for (i = 0; v > ghost_frame_times[idx][i]; i++) {
         }
         a = v;
         i--;
         lap_progress = ghost_lap_progress[idx];
-        segment_start = tbl[i];
+        segment_start = ghost_frame_times[idx][i];
         lo = lap_progress[i];
         hi = lap_progress[i + 1];
         a -= segment_start;
         laps = (s8 *)ghost_laps[idx];
         lo += laps[i] * 0xFFFF;
         hi += laps[i + 1] * 0xFFFF;
-        b = tbl[i + 1] - segment_start;
+        b = ghost_frame_times[idx][i + 1] - segment_start;
         r = (f32)a / b;
         ghost_dist = lo * (1.0f - r) + hi * r;
     }
@@ -3125,7 +3124,6 @@ s32 ghost_eval_time_diff(s32 idx, s32 *out) {
     return 1;
 }
 
-#undef tbl
 
 
 
@@ -3669,12 +3667,6 @@ void ghost_reset_story_start_timer(void) {
 /* One per-player camera record, 0x620 bytes (stride used by ghost_calc_play). */
 
 
-
-#define ghostEntry ((Car *)ghost_cars[0])
-
-#define ghostFrameNum ghost_frame_nums[0]
-
-#define ghostTimer ghost_story_start_timer[0]
 
 void StoryGhostStartDisp(void) {
     f32 mtx[3][4];

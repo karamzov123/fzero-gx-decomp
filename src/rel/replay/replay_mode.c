@@ -62,10 +62,6 @@ extern u32 game_run_frame(void);
 #include "rel/main_rel/enemy_ctrl_api.h"
 #include "rel/main_rel/replay_api.h"
 
-#ifdef __MWERKS__
-#else
-#define rep_memcard_exit() (rep_memcard_exit)()
-#endif
 
 void replay_mode_race_setup(RaceState *race);
 void replay_mode_main(void);

@@ -3631,7 +3631,7 @@ void car_place_on_course(CarBody *obj, f32 a, f32 b, f32 c, f32 d, int mode) {
             coli_calc_road_frames(0.0f, 0, 0);
             mathutil_mtxA_from_mtx(p->mtx);
             mathutil_mtxA_translate(&p->floor_pos);
-            mathutil_mtxA_translate_xyz(b, (mode_current == MD_STORY && !(*(u32 *)obj & (1 << 10))) ? 0.1f : 1.0f, d);
+            mathutil_mtxA_translate_xyz(b, (mode_current == MD_STORY && !(obj->flags & (1 << 10))) ? 0.1f : 1.0f, d);
             active = 0;
         } else {
             car_calc_mtxA_from_course_pos(obj, &b, &d);
@@ -3723,7 +3723,7 @@ void car_get_ground_normal(int index, Vec3 *out) {
 
 /* fzgx:begin car_get_pos */
 void car_get_pos(int index, Vec3 *out) {
-    if (mathutil_vec_is_nan_or_inf((f32 *)&car_bodies[index].pos) != 0) {
+    if (mathutil_vec_is_nan_or_inf(&car_bodies[index].pos.x) != 0) {
         Vec3 zero = {0.0f, 0.0f, 0.0f};
 
         *out = zero;
@@ -3827,7 +3827,7 @@ f32 car_get_camera_up_rate(int index) {
 
 /* fzgx:begin car_get_prev_pos */
 void car_get_prev_pos(int index, Vec3 *out) {
-    if (mathutil_vec_is_nan_or_inf((f32 *)&car_bodies[index].prev_pos) != 0) {
+    if (mathutil_vec_is_nan_or_inf(&car_bodies[index].prev_pos.x) != 0) {
         Vec3 zero = {0.0f, 0.0f, 0.0f};
 
         *out = zero;
@@ -6466,7 +6466,7 @@ static inline void car_find_player_rank_range(CarBody *racers) {
     u8 rank;
     s8 *port;
 
-    port = (s8 *)&car_port_car_indexes;
+    port = car_port_car_indexes;
     for (i = 0; i < 4; port++, i++) {
         car_index = *port;
         if (car_index != -1) {

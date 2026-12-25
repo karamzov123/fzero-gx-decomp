@@ -103,12 +103,7 @@ extern void SndSetFx(u8, u8);
 extern void SndExecTrackCommand(void);
 extern void SndExecFxCommand(void);
 #else
-#ifdef __MWERKS__
 extern void SndExecTrackCommand(void);
-#else
-extern void SndExecTrackCommand(void);
-#define SndExecTrackCommand() (SndExecTrackCommand)()
-#endif
 #endif
 extern void SndSetSlotProgram(u8, u8);
 

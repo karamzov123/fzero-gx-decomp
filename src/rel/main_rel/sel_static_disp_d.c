@@ -33,10 +33,6 @@ extern u8 __lower_map[];
 #include "rel/main_rel/car_api.h"
 extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void av_load_free_model_archive(void *archive);
-#ifdef __MWERKS__
-#else
-#define game_get_machine_records_ptr() (game_get_machine_records_ptr)()
-#endif
 
 /* Which of the three parts of a machine a part is; part numbers 0-24, 25-49 and 50-74. */
 enum { PART_BODY, PART_COCKPIT, PART_BOOSTER };

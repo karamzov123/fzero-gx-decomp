@@ -3405,7 +3405,7 @@ void rob_load_skeletons(Rob *rob) {
     chara_name = names[rob->character];
     archive_change_dir("motion");
     sprintf(path, "%s.skl", chara_name);
-    alloc_read(path, &rob->slots[ROB_BODY].skeleton_file);
+    alloc_read(path, (void **)&rob->slots[ROB_BODY].skeleton_file);
     rob->slots[ROB_BODY].skeleton = alloc_zeroed_from_heap(__OSCurrHeap, *rob->slots[ROB_BODY].skeleton_file * sizeof(SkeletonJoint) + sizeof(Skeleton), "rob.c", 0xae0);
     skl_file = rob->slots[ROB_BODY].skeleton;
     skl_init(skl_file, (SkeletonJoint *)(skl_file + 1), rob->slots[ROB_BODY].skeleton_file);
@@ -3413,13 +3413,13 @@ void rob_load_skeletons(Rob *rob) {
     mask = special ? ~0x1fffffffU : ~0x3fffffffU;
     if ((lod_mask & mask) && (rob_chara_part_masks[rob->character] & 0x40000000)) {
         sprintf(path, "%s_handr.skl", chara_name);
-        if (alloc_read(path, &rob->slots[ROB_HAND_R].skeleton_file)) {
+        if (alloc_read(path, (void **)&rob->slots[ROB_HAND_R].skeleton_file)) {
             rob->slots[ROB_HAND_R].skeleton = alloc_zeroed_from_heap(__OSCurrHeap, *rob->slots[ROB_HAND_R].skeleton_file * sizeof(SkeletonJoint) + sizeof(Skeleton), "rob.c", 0xaef);
             skl_file = rob->slots[ROB_HAND_R].skeleton;
             skl_init(skl_file, (SkeletonJoint *)(skl_file + 1), rob->slots[ROB_HAND_R].skeleton_file);
         }
         sprintf(path, "%s_handl.skl", chara_name);
-        if (alloc_read(path, &rob->slots[ROB_HAND_L].skeleton_file)) {
+        if (alloc_read(path, (void **)&rob->slots[ROB_HAND_L].skeleton_file)) {
             rob->slots[ROB_HAND_L].skeleton = alloc_zeroed_from_heap(__OSCurrHeap, *rob->slots[ROB_HAND_L].skeleton_file * sizeof(SkeletonJoint) + sizeof(Skeleton), "rob.c", 0xaf6);
             skl_file = rob->slots[ROB_HAND_L].skeleton;
             skl_init(skl_file, (SkeletonJoint *)(skl_file + 1), rob->slots[ROB_HAND_L].skeleton_file);
@@ -3431,7 +3431,7 @@ void rob_load_skeletons(Rob *rob) {
     face_lod_mask = lod_mask & ~0x3fffffffU;
     if (face_lod_mask && (rob_chara_part_masks[rob->character] & 0x20000000)) {
         sprintf(path, "%s_face.skl", chara_name);
-        if (alloc_read(path, &rob->slots[ROB_FACE].skeleton_file)) {
+        if (alloc_read(path, (void **)&rob->slots[ROB_FACE].skeleton_file)) {
             rob->slots[ROB_FACE].skeleton = alloc_zeroed_from_heap(__OSCurrHeap, *rob->slots[ROB_FACE].skeleton_file * sizeof(SkeletonJoint) + sizeof(Skeleton), "rob.c", 0xb03);
             skl_file = rob->slots[ROB_FACE].skeleton;
             skl_init(skl_file, (SkeletonJoint *)(skl_file + 1), rob->slots[ROB_FACE].skeleton_file);
@@ -3439,7 +3439,7 @@ void rob_load_skeletons(Rob *rob) {
     }
     if (face_lod_mask && (rob_chara_part_masks[rob->character] & 0x10000000)) {
         sprintf(path, "%s_lip.skl", chara_name);
-        if (alloc_read(path, &rob->slots[ROB_LIP].skeleton_file)) {
+        if (alloc_read(path, (void **)&rob->slots[ROB_LIP].skeleton_file)) {
             rob->slots[ROB_LIP].skeleton = alloc_zeroed_from_heap(__OSCurrHeap, *rob->slots[ROB_LIP].skeleton_file * sizeof(SkeletonJoint) + sizeof(Skeleton), "rob.c", 0xb0d);
             skl_file = rob->slots[ROB_LIP].skeleton;
             skl_init(skl_file, (SkeletonJoint *)(skl_file + 1), rob->slots[ROB_LIP].skeleton_file);
@@ -3447,7 +3447,7 @@ void rob_load_skeletons(Rob *rob) {
     }
     if (face_lod_mask && (rob_chara_part_masks[rob->character] & 0x8000000)) {
         sprintf(path, "%s_eye.skl", chara_name);
-        if (alloc_read(path, &rob->slots[ROB_EYE].skeleton_file)) {
+        if (alloc_read(path, (void **)&rob->slots[ROB_EYE].skeleton_file)) {
             rob->slots[ROB_EYE].skeleton = alloc_zeroed_from_heap(__OSCurrHeap, *rob->slots[ROB_EYE].skeleton_file * sizeof(SkeletonJoint) + sizeof(Skeleton), "rob.c", 0xb17);
             skl_file = rob->slots[ROB_EYE].skeleton;
             skl_init(skl_file, (SkeletonJoint *)(skl_file + 1), rob->slots[ROB_EYE].skeleton_file);
@@ -3517,7 +3517,7 @@ void rob_preload_motion_file(const char *path) {
 /* Loads the motions of a slot. */
 void rob_load_motion_table(RobSlot *slot, const char *path) {
     archive_change_dir("motion");
-    if (alloc_read(path, &slot->motions) != 0) {
+    if (alloc_read(path, (void **)&slot->motions) != 0) {
         offset_table_relocate(slot->motions);
         skl_set_motion_table(slot->skeleton, slot->motions);
     }
@@ -3706,7 +3706,7 @@ void rob_load_motasglist(Rob *rob, const char *path) {
     u32 i;
 
     archive_change_dir("motion");
-    alloc_read(path, &rob->motion_list_file);
+    alloc_read(path, (void **)&rob->motion_list_file);
     rob->motion_list = motasglist_create(rob->motion_list_file);
     rob->motion_list->skeleton_file = rob->slots[ROB_BODY].skeleton_file;
     rob->motion_list->skeleton = rob->slots[ROB_BODY].skeleton;
@@ -4260,7 +4260,7 @@ u8 rob_load_talk(Rob *rob, const char *name) {
     ArchiveSetCurrent(rob->speech.archive);
     archive_set_enabled(1);
     archive_change_dir("lip/");
-    if (alloc_read(path, &file) == 0) {
+    if (alloc_read(path, (void **)&file) == 0) {
         return 0;
     }
 

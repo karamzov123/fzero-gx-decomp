@@ -66,12 +66,7 @@ extern void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, 
 extern void GXSetProjectionv(const f32 *projection);
 extern void GXBeginDisplayList(void *list, u32 size);
 extern u32 GXEndDisplayList(void);
-#ifdef __MWERKS__
 extern void GXClearVtxDesc(void);
-#else
-extern void GXClearVtxDesc(void);
-#define GXClearVtxDesc() (GXClearVtxDesc)()
-#endif
 extern void GXSetVtxDesc(GXAttr attr, GXAttrType type);
 extern void GXSetVtxAttrFmt(u32 vtxfmt, u32 attr, u32 cnt, u32 type, u8 frac);
 

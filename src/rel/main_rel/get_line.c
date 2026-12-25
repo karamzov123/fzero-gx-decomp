@@ -110,7 +110,7 @@ void get_line_clear(void) {
     }
 }
 
-#define SAMPLE(i) (*(s8 *)(get_line_samples + (i) + (get_line_current_line << 9)))
+#define SAMPLE(i) ((s8)get_line_samples[(i) + (get_line_current_line << 9)])
 #define SAMPLE_AT(i) (*(s8 *)(get_line_samples + ((i) + (get_line_current_line << 9))))
 u32 get_line_sample_point(ColiState *state, u32 sample_index, Vec3 *out_pos, Vec3 *out_up, f32 *out_half_height) {
     f32 ratio, sect_ratio;

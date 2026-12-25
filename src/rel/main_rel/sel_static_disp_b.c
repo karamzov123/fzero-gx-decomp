@@ -1171,8 +1171,6 @@ void result_draw_gp_total(void) {
 /* fzgx:end result_draw_gp_total */
 
 /* fzgx:begin result_draw_list */
-#define mode_current (*(s16 *)&mode_current)
-
 /* one results row: the layout result_draw_list_header .. result_draw_scroll_arrows read */
 
 /* the viewport block: separate TU statics at the start of .bss (dtk splits at 8E43C/8E440): the
@@ -1403,7 +1401,6 @@ void result_draw_list(s32 list_kind, u8 *course) {
     }
     sprite_clear_wide_anchor();
 }
-#undef mode_current
 
 #undef CLIP
 /* fzgx:end result_draw_list */

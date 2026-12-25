@@ -136,7 +136,7 @@ void alloc_free_delayed(int heap, void *allocation, u32 frames, const char *file
         OSFreeToHeapFileLine(heap, allocation, file, line);
     }
 
-    entry = ((DelayFreeEntry *)&alloc_delayed_frees);
+    entry = (alloc_delayed_frees);
     remaining = 0x20;
     while (remaining > 0) {
         if (entry->ptr == NULL) {

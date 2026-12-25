@@ -354,7 +354,7 @@ void AhxSynthInit(void) {
     ahxSynthRefs++;
 }
 
-#define AHX_RING_OFFSET ((uintptr_t)((AhxSynth *)0)->ring)
+#define AHX_RING_OFFSET offsetof(AhxSynth, ring)
 
 void AhxSynthFilter(AhxSynth *synth, f32 *input, s32 channel, s16 *out) {
     u8 *buf;

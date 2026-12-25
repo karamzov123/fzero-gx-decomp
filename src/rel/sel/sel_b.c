@@ -156,7 +156,6 @@ typedef struct SelSameCarGroup {
     s16 machine;
     s16 count;
 } SelSameCarGroup;
-struct SelLanguageView { u32 language; };
 struct SelModeIcon {
     s16 mode;
     s16 unread_halfword_02;
@@ -2993,7 +2992,7 @@ static void sel_disp_mode_panel(s16 x, s16 y, s16 z, s16 w, s16 h) {
 }
 
 void sel_disp_mode_menu(void) {
-    struct SelLanguageView *language_view;
+    s32 *language;
     u32 flags;
     f32 slide_half, alpha, slide_end, half, fade_amount;
     s32 shadow_y;
@@ -3065,11 +3064,11 @@ void sel_disp_mode_menu(void) {
         packet.flags = 10;
         SprToBuf(&packet);
     }
-    language_view = &(*(struct SelLanguageView *)&main_language);
+    language = &main_language;
     mode_id = 0;
     while ((s16)mode_id < 12) {
         label_offset = 0;
-        if ((s32)language_view->language == LANGUAGE_JAPANESE)
+        if (*language == LANGUAGE_JAPANESE)
             label_offset = -6;
         selected_icon = (struct SelModeIcon *)&icon_table;
         for (entry_index = 0; (s16)entry_index < 9U; selected_icon++, entry_index++) {
@@ -4222,7 +4221,7 @@ void sel_disp_ac_course_record(const RaceSelect *select, s32 x, s32 y) {
     static const GXColor green = {0x00, 0xFF, 0x00, 0xFF};
     static const GXColor green2 = {0x00, 0xFF, 0x00, 0xFF};
 
-    if (*(const s16 *)select != 9 || sel_course_decide_frames == 0) {
+    if (select->mode != 9 || sel_course_decide_frames == 0) {
         packet = sprite_default_packet;
         packet.image = 12;
         packet.x = x;

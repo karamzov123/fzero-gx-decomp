@@ -971,6 +971,7 @@ extern void avline_set_line_width(u8 line_width);
 extern void starter_compo_read_done_callback(uintptr_t request);
 
 void Starter(void *countdown) {
+    u16 *frames_left = countdown;
     StarterRecord *rec;
     s32 view_count;
     s32 j;
@@ -980,7 +981,7 @@ void Starter(void *countdown) {
     u16 frame;
     u16 now;
 
-    frame = *(u16 *)countdown;
+    frame = *frames_left;
     start_gate_state.countdown_frame = frame;
     if (frame == 420) {
         starter_reset();
@@ -990,7 +991,7 @@ void Starter(void *countdown) {
         s32 bounds[5] = { 420, 360, 300, 40, 0 };
         rec = &starter_states[j];
         if (rec->hidden == 0 && (s16)camera_get_view_kind(j) == 1 && replay_is_playing() == 0) {
-            now = *(u16 *)countdown;
+            now = *frames_left;
             for (phase = 0; phase < 5; phase++) {
                 if (now > bounds[phase]) break;
             }
@@ -1003,7 +1004,7 @@ void Starter(void *countdown) {
             }
             camera_reset_viewport(j);
             span = bounds[phase - 1] - bounds[phase];
-            elapsed = *(u16 *)countdown - bounds[phase];
+            elapsed = *frames_left - bounds[phase];
             rest = span - elapsed;
             switch (phase) {
             case 1:
@@ -1035,7 +1036,7 @@ void Starter(void *countdown) {
                 sound_se_play(0xA9091900);
                 break;
             }
-            now = *(u16 *)countdown;
+            now = *frames_left;
             rec->seconds_left = now / 60;
             rec->timer = now;
             if (phase == 4) {

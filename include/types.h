@@ -12,6 +12,11 @@ typedef unsigned long u32;
 #else
 typedef signed int s32;
 typedef unsigned int u32;
+/* Offset of a member. The cast through uintptr_t keeps it an integer constant for MWCC. */
+#ifndef offsetof
+#define offsetof(type, member) ((uintptr_t)&((type *)0)->member)
+#endif
+
 #endif
 typedef signed long long s64;
 typedef unsigned char u8;
@@ -33,10 +38,20 @@ typedef __INTPTR_TYPE__ intptr_t;
 #else
 #include <stddef.h>
 #include <stdint.h>
+/* Offset of a member. The cast through uintptr_t keeps it an integer constant for MWCC. */
+#ifndef offsetof
+#define offsetof(type, member) ((uintptr_t)&((type *)0)->member)
+#endif
+
 #endif
 
 #ifndef NULL
 #define NULL ((void *)0)
+/* Offset of a member. The cast through uintptr_t keeps it an integer constant for MWCC. */
+#ifndef offsetof
+#define offsetof(type, member) ((uintptr_t)&((type *)0)->member)
+#endif
+
 #endif
 #define TRUE 1
 #define FALSE 0
@@ -53,6 +68,16 @@ typedef __INTPTR_TYPE__ intptr_t;
 #define AT_ADDRESS(addr)
 #define FZGX_SECTION(s)
 #define FZGX_WEAK
+/* Offset of a member. The cast through uintptr_t keeps it an integer constant for MWCC. */
+#ifndef offsetof
+#define offsetof(type, member) ((uintptr_t)&((type *)0)->member)
+#endif
+
+#endif
+
+/* Offset of a member. The cast through uintptr_t keeps it an integer constant for MWCC. */
+#ifndef offsetof
+#define offsetof(type, member) ((uintptr_t)&((type *)0)->member)
 #endif
 
 #endif

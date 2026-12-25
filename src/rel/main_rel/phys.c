@@ -479,13 +479,13 @@ void phys_draw_obj(PhysObj *obj) {
                 FLAGS &= ~PHYS_OUTOF_CLIP;
                 gxutil_load_pos_nrm_mtxA();
                 objput_set_alpha(obj->alpha);
-                if (*(u32 *)obj == 0) {
+                if (obj->model == NULL) {
                     return;
                 }
                 if ((FLAGS & PHYS_USE_TRNSL) != 0) {
-                    objput_draw_model_at_entry(*(void **)obj, 1);
+                    objput_draw_model_at_entry(obj->model, 1);
                 } else {
-                    objput_draw_model_immediate(*(void **)obj);
+                    objput_draw_model_immediate(obj->model);
                 }
             }
         }

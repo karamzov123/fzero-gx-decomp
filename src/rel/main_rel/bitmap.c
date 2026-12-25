@@ -29,7 +29,7 @@ s32 bitmap_load_common(BitmapResource *record, s32 heap_id, s32 to_arena, s32 al
 void bitmap_free_common(s32 index, s32 keep_heap);
 void bitmap_create_heap(int index);
 void bitmap_destroy_heap(s32 index);
-void *bitmap_get_image_info(u32 value);
+BitmapImageInfo *bitmap_get_image_info(u32 value);
 void bitmap_post_load_noop(void);
 
 u8 bitmap_lz_header[32] __attribute__((aligned(32)));
@@ -43,7 +43,6 @@ char bitmap_str_none[5] = "none";
    (four for the fallback lookup, two for the allocate guard in bitmap_load_common). */
 #define BITMAP_LINE(usa) ((usa) + VERSION_SELECT(0, 6, 0))
 
-typedef struct { u32 flags; u32 offset; u16 width; u16 height; } BitmapImageView;
 s32 bitmap_load_common(BitmapResource *record, s32 heap_id, s32 to_arena, s32 allocate) {
     BitmapImageInfo *entry;
     LoadHandle info;
@@ -407,7 +406,7 @@ void *bitmap_get_image_name(s32 index, s32 value) {
 
 // Return the width of an image, 8 when it is not loaded.
 u16 bitmap_get_image_width(u32 image) {
-    BitmapImageView *bitmap = bitmap_get_image_info(image);
+    BitmapImageInfo *bitmap = bitmap_get_image_info(image);
 
     if (bitmap != 0) {
         return bitmap->width;
@@ -418,7 +417,7 @@ u16 bitmap_get_image_width(u32 image) {
 
 // Return the height of an image, 8 when it is not loaded.
 u16 bitmap_get_image_height(u32 value) {
-    BitmapImageView *bitmap = bitmap_get_image_info(value);
+    BitmapImageInfo *bitmap = bitmap_get_image_info(value);
 
     if (bitmap != 0) {
         return bitmap->height;
@@ -428,16 +427,16 @@ u16 bitmap_get_image_height(u32 value) {
 
 // Return the bitmap entry flags for the slot identified by value.
 s32 bitmap_get_image_format(u32 value) {
-    u32 *bitmap = bitmap_get_image_info(value);
+    BitmapImageInfo *bitmap = bitmap_get_image_info(value);
 
     if (bitmap != 0) {
-        return *(u32 *)bitmap & 0x1F;
+        return bitmap->flags & 0x1F;
     }
     return 0;
 }
 
 // Look up the bitmap data for the table and slot encoded in value.
-void *bitmap_get_image_info(u32 value) {
+BitmapImageInfo *bitmap_get_image_info(u32 value) {
     u32 table_index = (value >> 8) & 0xffff;
     u32 slot_index = value & 0xff;
     BitmapResource *entry = &bitmap_records[table_index];

@@ -11,7 +11,7 @@
 #include "types.h"
 
 void sels_init_car_color_sets(void);
-void sels_exit_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, s32 *partner_events, s32 *disp_event);
+void sels_exit_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, s32 (*partner_events)[2], s32 *disp_event);
 void sels_set_default_part_colors(s16 player, s16 color_set);
 void sels_set_part_color_set(s16 player, s16 color_set);
 s16 sels_get_chara_car(s32 chara_id);
@@ -43,7 +43,7 @@ MachineRecord *sels_get_machine_records(void);
 extern u16 sel_own_entry_y;
 extern u16 sel_own_entry_x;
 
-void sels_init_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, void *partner_events, s32 *disp_event);
+void sels_init_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, s32 (*partner_events)[2], s32 *disp_event);
 s32 sels_update_player_wait(PlayerWait *wait);
 void sels_set_machine_records(MachineRecord *value);
 void sels_exit_mini_stage(TaskManager *manager, s32 *task);

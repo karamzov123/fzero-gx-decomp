@@ -2743,7 +2743,7 @@ typedef struct SurfaceCurveKey {
     u8 value_and_tangents[0xC];
 } SurfaceCurveKey;
 
-#define CURVE_OFFSET(field) ((u32)(uintptr_t)&((CourseTrackCurves *)0)->field)
+#define CURVE_OFFSET(field) ((u32)offsetof(CourseTrackCurves, field))
 
 void coli_test_surface_strip(Vec3 *end, Vec3 *pos, u32 flags, CourseTrackNode *entity, f32 *out, TrackQuery *ctx, CurveCache *work, s32 index, f32 value) {
 u32 shapes[9] = {

@@ -1264,7 +1264,7 @@ void effect_update_car_thunder01(EffectObject *effect) {
 
     car_get_pos(effect->car_index, coords);
 
-    dist = mathutil_sqrt(mathutil_vec_distance_sq((Vec3 *)coords, (Vec3 *)&effect->pos.x));
+    dist = mathutil_sqrt(mathutil_vec_distance_sq((Vec3 *)coords, &effect->pos));
 
     if (dist > 40.0f) {
         effect->state = 3;
@@ -1970,7 +1970,7 @@ void effect_draw_car_front_thunder_out(EffectObject *effect) {
     f32 t;
     car_get_pos(effect->car_index, &car_pos);
     car_get_body_mtx(effect->car_index, &mtx);
-    position = *(Vec3 *)&car_pos;
+    position = car_pos;
     offset = effect_front_thunder_out_offset;
     mathutil_mtxA_set_3x3(mtx);
     mathutil_mtxA_set_translate(&position);
@@ -2432,7 +2432,7 @@ void effect_exit_car_spark(EffectObject *effect) {
 /* fzgx:begin effect_update_car_spark */
 #include "mathutil_lc.h"
 static inline void effect_set_translation(EffectObject *obj) {
-    mathutil_mtxA_set_translate((Vec3 *)&obj->per_type_vec_a.x);
+    mathutil_mtxA_set_translate(&obj->per_type_vec_a);
 }
 
 static inline f32 length(Vec3 *v) {

@@ -562,7 +562,7 @@ void accessory_reset_nodes(Accessory *context) {
 
     i = 0;
     entries = context->nodes;
-    joint_ids = (u32 *)&accessory_joint_ids;
+    joint_ids = &accessory_joint_ids[0];
     background = context->owner->slots[ROB_BODY].skeleton->joints;
     joint = &background[joint_ids[context->part]];
     for (; i < context->node_count; i++, entries++) {
@@ -1140,7 +1140,7 @@ static inline void accessory_restore_link_length(AccessoryNode *a, AccessoryNode
     f32 cy;
     f32 cz;
     f32 x;
-    inv = mathutil_rsqrt_and_sqrt(*len,len);
+    inv = mathutil_rsqrt_and_sqrt(*len, len);
     r = mathutil_sqrt(l->length);
     s = inv * (*len - r);
     *len = s;
@@ -3670,7 +3670,6 @@ void accessory_update_boss_mant(Accessory *acc) {
     }
 }
 
-#define game_player_car_count ((u8 *)&game_player_car_count)
 
 /* rel/main_rel/globals.h: inlined above */
 
@@ -3761,7 +3760,6 @@ void accessory_init_boss_eri(Accessory *obj) {
         }
     }
 }
-#undef game_player_car_count
 
 void accessory_update_boss_eri(Accessory *acc) {
     u32 li;
@@ -7536,7 +7534,6 @@ void accessory_init_spade_mant(Accessory *rope) {
     }
 }
 
-#define mathutil_rsqrt_and_sqrt(p) (mathutil_rsqrt_and_sqrt)(*(p), (p))
 
 #define BONE(r, n) (r->owner->slots[ROB_BODY].skeleton->joints[(n)].mtx)
 
@@ -7609,7 +7606,7 @@ void accessory_update_spade_mant(Accessory *r) {
             if (a && b) {
                 length = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
                 if (length - 0.0001f > link->length) {
-                    f32 inv = mathutil_rsqrt_and_sqrt(&length);
+                    f32 inv = mathutil_rsqrt_and_sqrt(length, &length);
                     f32 rest = mathutil_sqrt(link->length);
                     f32 ma, mb, sum, weight_a, weight_b;
                     length = inv * (length - rest);
@@ -7623,7 +7620,7 @@ void accessory_update_spade_mant(Accessory *r) {
                     psvec_scale_add(&b->pos, &delta, mb, &b->pos);
                 }
                 if (0.001f + length < link->length && i < compress_count) {
-                    f32 inv = mathutil_rsqrt_and_sqrt(&length);
+                    f32 inv = mathutil_rsqrt_and_sqrt(length, &length);
                     f32 rest = mathutil_sqrt(link->length);
                     f32 ma, mb, sum, weight_b, weight_a;
                     length = inv * (length - rest);
@@ -7644,7 +7641,7 @@ void accessory_update_spade_mant(Accessory *r) {
                     if (b->pos.y < 0.0f) b->pos.y = 1e-5f;
                     psvec_sub(&a->pos, &b->pos, &delta);
                     length = vec3_len_sq(&delta);
-                    inv = mathutil_rsqrt_and_sqrt(&length);
+                    inv = mathutil_rsqrt_and_sqrt(length, &length);
                     rest = mathutil_sqrt(link->length);
                     length = inv * (length - rest);
                     psvec_scale(&delta, length, &delta);
@@ -7705,7 +7702,6 @@ void accessory_update_spade_mant(Accessory *r) {
     }
 }
 
-#undef mathutil_rsqrt_and_sqrt
 #undef BONE
 #undef MODELROOT
 #undef BONEID

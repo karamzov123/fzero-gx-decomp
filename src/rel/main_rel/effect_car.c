@@ -516,8 +516,8 @@ void effect_car_spawn_mine_hit(s32 id, Vec3 *pos, Vec3 *up, f32 scale) {
     effect_car_spawn_thunder02(&effect, &normal, 100.0f);
     effect.vel = zero;
     effect_car_spawn_break_ball_bomb(&effect, &normal, 38);
-    effect_car_spawn_orange_hitmark2(&effect, (f32 *)&normal, 22, 3.5f);
-    effect_car_spawn_orange_hitmark2(&effect, (f32 *)&normal, 22, 3.5f);
+    effect_car_spawn_orange_hitmark2(&effect, &normal.x, 22, 3.5f);
+    effect_car_spawn_orange_hitmark2(&effect, &normal.x, 22, 3.5f);
     effect_car_spawn_break_smoke(&effect, &normal, 0, 0.1f, 30.0f);
 
     memset(&effect, 0, sizeof(effect));
@@ -2121,7 +2121,7 @@ void effect_car_spawn_water_smoke(EffectObject *car, void *ground_normal) {
         pos = init;
     }
     mathutil_mtxA_set_3x3(car->mtx);
-    mathutil_mtxA_set_translate((Vec3 *)&car->pos.x);
+    mathutil_mtxA_set_translate(&car->pos);
     mathutil_mtxA_tf_point(&pos, &pos);
     count = 1;
     while (count) {

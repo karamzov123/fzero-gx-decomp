@@ -240,22 +240,6 @@ typedef struct {
     u8 course, race_mode, difficulty, car_type, is_custom, body_id, cockpit_id, booster_id;
 } McFileKey;
 
-typedef struct TimeParts {
-    u32 unused;
-    u32 min;
-    u32 hour;
-    u32 mday;
-    u32 mon;
-    u32 year;
-    u32 wday;
-    u32 yday;
-} TimeParts;
-
-typedef struct McFileKeyWords {
-    u32 course_mode_car_word;
-    u32 custom_parts_word;
-} McFileKeyWords;
-
 typedef struct CARDFileInfo_L_C3378 {
     s32 chan;
     s32 fileNo;
@@ -8473,23 +8457,18 @@ void memcard_draw_access_progress(void) {
 }
 
 /* VIEWS */
-#define memcard_pending_request (*(u8 (*)[0xA1])&memcard_pending_request)
 /* FILE-SCOPE */ typedef char *MemcardCaptionRow[6];
 
 /* Tint colour for the overlay text: pool colour with full alpha. */
 
 static inline GXColor memcard_make_opaque_color(u32 rgb) {
     GXColor c;
-    *(u32 *)&c = rgb;
+    c.r = rgb >> 24;
+    c.g = rgb >> 16;
+    c.b = rgb >> 8;
     c.a = 0xff;
     return c;
 }
-
-#define draw_tint(rgb, scale) do { GXColor tint; *(u32 *)&tint = (rgb); tint.a = 0xff; font_draw_window(tint, (scale)); } while (0)
-
-#define SLOT_TEXT_A (((MemcardSlotCaptions *)((char **)memcard_captions + main_language))->slot_a)
-
-#define SLOT_TEXT_B (((MemcardSlotCaptions *)((char **)memcard_captions + main_language))->slot_b)
 
 static inline const char *memcard_get_slot_a_caption(void) {
     return memcard_captions[MC_RAW(0x25)][main_language];
@@ -8499,15 +8478,12 @@ static inline const char *memcard_get_slot_b_caption(void) {
     return memcard_captions[MC_RAW(0x26)][main_language];
 }
 
-#undef SLOT_TEXT_A
 
-#undef SLOT_TEXT_B
 
 #define SLOT_TEXT_A memcard_get_slot_a_caption()
 
 #define SLOT_TEXT_B memcard_get_slot_b_caption()
 
-#undef draw_tint
 
 #define draw_tint(rgb, scale) font_draw_window(memcard_make_opaque_color(rgb), scale)
 
@@ -8814,7 +8790,7 @@ u8 memcard_get_busy_slots(void) {
     if (memcard_slots[1].mode != 0xff) {
         result |= 2;
     }
-    if (memcard_pending_request[2] != 0xff) {
+    if (memcard_pending_request.mode != 0xff) {
         result |= 4;
     }
 
@@ -8824,7 +8800,6 @@ u8 memcard_get_busy_slots(void) {
 s32 memcard_get_result(void) {
     return memcard_last_result;
 }
-#undef memcard_pending_request
 
 /* VIEWS */
 s32 memcard_get_probe_result(u32 chan) {
@@ -12044,12 +12019,11 @@ void memcard_start_file_delete(MemcardFileMenu *object, McFile *data, void *unus
 }
 
 /* VIEWS */
-#define memcard_file_keys (*(McFileKeyWords (*)[2][127])&memcard_file_keys)
 /* sort the used entries of one card by time (bubble sort), names alongside */
 
-static inline void memcard_sort_slot_files_by_time(McFile *entries, McFileKeyWords *keys) {
+static inline void memcard_sort_slot_files_by_time(McFile *entries, McFileKey *keys) {
     McFile swap_entry;
-    McFileKeyWords swap_key;
+    McFileKey swap_key;
     s32 j;
     s32 i;
     s32 count;
@@ -12139,7 +12113,6 @@ void memcard_finish_file_action(MemcardFileMenu *state) {
         memcard_sort_slot_files_by_time(memcard_files[card], memcard_file_keys[card]);
     }
 }
-#undef memcard_file_keys
 
 /* VIEWS */
 
@@ -12711,12 +12684,12 @@ void memcard_apply_game_data(void) {
 }
 
 u32 memcard_make_timestamp(void) {
-    TimeParts parts;
+    OSCalendarTime parts;
     u64 time;
     u32 result;
 
     time = OSGetTime();
-    OSTicksToCalendarTime(time, (OSCalendarTime *)&parts);
+    OSTicksToCalendarTime(time, &parts);
     result = (parts.min & 0x3F) + ((parts.hour & 0x1F) << 6);
     result += (parts.mday & 0x1F) << 11;
     result += (parts.mon & 0x0F) << 16;

@@ -660,7 +660,7 @@ void car_phys_reset_progress(CarProgress *self, int value) {
             self->line_cross_count = -1;
             self->gate_mask = -1;
         } else {
-            memset(self, 0, (uintptr_t)&((CarProgress *)0)->best_lap_index);
+            memset(self, 0, offsetof(CarProgress, best_lap_index));
         }
         self->needs_sect_search = value;
         self->sects = &self->followed_sects[0];
@@ -4351,7 +4351,7 @@ void car_phys_clear_course_state(CarBody *car) {
     }
     progress = car->progress;
     if (progress != NULL) {
-        memset(progress, 0, (uintptr_t)&((CarProgress *)0)->best_lap_index);
+        memset(progress, 0, offsetof(CarProgress, best_lap_index));
         progress->needs_sect_search = 0;
         progress->sects = progress->followed_sects;
         progress->sect_ratios = progress->followed_ratios;

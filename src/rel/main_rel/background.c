@@ -87,10 +87,6 @@ extern s32 background_is_3p_or_4p();
 
 extern void background_update_object_anims(CourseObject *obj, s32 count, s32 reset);
 extern void background_draw_objects(CourseObject *objects, s32 object_count);
-#ifdef __MWERKS__
-#else
-#define mathutil_mtxA_set_3x3_identity() (mathutil_mtxA_set_3x3_identity)()
-#endif
 extern s32 mathutil_atan2(f32, f32);
 #ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_x(s16);

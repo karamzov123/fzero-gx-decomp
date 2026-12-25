@@ -1264,7 +1264,7 @@ void sels_disp_machine_config(SelMachineConfig *ctx) {
     work = &race_select;
     if (!(work->flags & 0x80000000)) {
         if (work->flags & 0x20000000) {
-            *(s16 *)ctx = work->port;
+            ctx->player = work->port;
             sels_disp_rob_view_1p(ctx);
             sels_disp_car_view_1p(ctx);
         } else if (work->flags & 0x40000) {
@@ -1313,8 +1313,8 @@ void sels_disp_machine_config(SelMachineConfig *ctx) {
         index = sel;
         car = race_select.players[index].car;
         sels_disp_bottom_frame_1p(0, 0, 0, 0.0f);
-        sels_disp_car_name(0xE7, 0x16E - (main_language == LANGUAGE_JAPANESE ? 0 : (car > 0x28 ? 4 : 7)), 6, car, LANGUAGE_ENGLISH, *(s16 *)ctx, 0, 1.0f, 1.0f);
-        sels_disp_car_name_translated(0xE7, 0x163, 0.5f, 0.5f, 1, car, main_language, *(s16 *)ctx, 0);
+        sels_disp_car_name(0xE7, 0x16E - (main_language == LANGUAGE_JAPANESE ? 0 : (car > 0x28 ? 4 : 7)), 6, car, LANGUAGE_ENGLISH, ctx->player, 0, 1.0f, 1.0f);
+        sels_disp_car_name_translated(0xE7, 0x163, 0.5f, 0.5f, 1, car, main_language, ctx->player, 0);
         sels_disp_car_weight((u8)(sel), 0, 0);
         sels_disp_car_ratings(car, (u8)(sel), 0, 395.0f, 354.0f, 113.0f, 1.0f,
                     1.0f);
@@ -1778,13 +1778,11 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     f32 old_aspect;
     f32 old_near;
     f32 old_far;
-#define camera_pos (&camera.pos)
-#define camera_target (&camera.target)
     f32 aspect;
     s32 is_wide;
     camera.pos = sels_polygon_bg_camera_pos;
     camera.target = sels_polygon_bg_camera_target;
-    mathutil_mtxA_from_view_look_at_roll(camera_pos, camera_target, 0);
+    mathutil_mtxA_from_view_look_at_roll(&camera.pos, &camera.target, 0);
     mathutil_mtxA_to_mtxB();
     av_material_set_light_mask(0);
     get_perspective(&old_fovy, &old_aspect, &old_near, &old_far);
@@ -1826,7 +1824,7 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     camera.pos.y = cam_pos_y;
     camera.pos.z = cam_pos_z;
     camera.target.y = -1.2f;
-    mathutil_mtxA_from_view_look_at_roll(camera_pos, camera_target, 0);
+    mathutil_mtxA_from_view_look_at_roll(&camera.pos, &camera.target, 0);
     mathutil_mtxA_to_mtxB();
     aspect = get_aspect_ratio();
     set_perspective(30.0f, aspect, 0.1f, 90000.0f);
@@ -1987,8 +1985,6 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     sprite_set_wide_anchor(320);
     }
 }
-#undef camera_pos
-#undef camera_target
 
 void sels_disp_machine_config_title(void) {
     FontDrawPacket params;
@@ -3376,7 +3372,7 @@ void sels_disp_car_view_1p(SelMachineConfig *self) {
     int offset;
     FontDrawPacket packet;
 
-    index = *(s16 *)self;
+    index = self->player;
     offset = select->players[index].car;
     self->cam_pos.x = 0.5f;
     self->cam_pos.y = -4.5f;

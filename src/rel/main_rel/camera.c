@@ -425,7 +425,7 @@ void camera_setup_view(u32 view) {
         mathutil_mtx_copy(av_system_mathutil_data->mtxB, game_scene_work->prev_view_mtx);
         free_cam = free_camera_get();
         camera_setup_view_mtx(free_cam);
-        mathutil_mtxA_to_euler_yxz((s16 *)&angles);
+        mathutil_mtxA_to_euler_yxz(&angles.x);
         {
             CameraState *state = free_cam;
             frustum_set_camera(&free_cam->pos, &angles, free_cam->pers, get_aspect_ratio(), 0.0f, 0.0f);
