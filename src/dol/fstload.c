@@ -31,7 +31,7 @@ s32 fst_load_step;
 
 void cb(s32 result, DVDCommandBlock *block);
 
-void __fstLoad();
+void __fstLoad(void);
 
 void cb(s32 result, DVDCommandBlock *block) {
     if (result > 0) {
@@ -54,7 +54,7 @@ void cb(s32 result, DVDCommandBlock *block) {
     }
 }
 
-void __fstLoad() {
+void __fstLoad(void) {
     OSBootInfo *bootInfo;
     DVDDiskID *id;
     u8 idTmpBuf[sizeof(DVDDiskID) + 31];

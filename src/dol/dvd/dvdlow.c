@@ -385,7 +385,7 @@ BOOL DVDLowAudioBufferConfig(BOOL enable, u32 size, DVDLowCallback callback) {
     return 1;
 }
 
-void DVDLowReset() {
+void DVDLowReset(void) {
     u32 reg;
     OSTime resetStart;
     __DIRegs[1] = 2;
@@ -405,7 +405,7 @@ s32 DVDLowBreak(void) {
     return 1;
 }
 
-DVDLowCallback DVDLowClearCallback() {
+DVDLowCallback DVDLowClearCallback(void) {
     DVDLowCallback old;
     __DIRegs[1] = 0;
 #if VERSION == VERSION_PAL

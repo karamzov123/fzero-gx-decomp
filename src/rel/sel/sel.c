@@ -90,7 +90,7 @@ extern u8 sel_half_size_views[0x18];
 #include "minmax.h"
 
 extern s32 car_map_find_car(s16 *, s16 *, s16, u32, CarMapCell *, s16, s16);
-extern u32 load_queue_set_stream_buffer(uintptr_t buffer, u32 size);
+extern u32 load_queue_set_stream_buffer(uintptr_t buffer, s32 size);
 
 /* functions of this file used before their definition */
 void sel_main(void);

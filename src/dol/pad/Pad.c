@@ -311,7 +311,7 @@ BOOL PADRecalibrate(u32 mask) {
     return 1;
 }
 
-BOOL PADInit() {
+BOOL PADInit(void) {
     s32 chan;
     if (Initialized) {
         return 1;

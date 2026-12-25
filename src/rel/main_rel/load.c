@@ -893,7 +893,7 @@ u32 load_queue_call(void *callback, volatile void *callback_arg) { /* fzgx-allow
     return current;
 }
 
-u32 load_queue_set_stream_buffer(uintptr_t buffer, u32 size) {
+u32 load_queue_set_stream_buffer(uintptr_t buffer, s32 size) {
     u32 index;
     s32 next;
     LoadCommand *cmd;

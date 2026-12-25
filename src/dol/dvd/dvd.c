@@ -149,7 +149,7 @@ static inline BOOL CheckCancel(u32 resume) {
     return FALSE;
 }
 
-void DVDInit() {
+void DVDInit(void) {
     if (DVDInitialized) {
         return;
     }

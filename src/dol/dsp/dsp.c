@@ -20,7 +20,7 @@ u32 DSPCheckMailFromDSP(void) {
     return (__DSPRegs[2] >> 15) & 1;
 }
 
-u32 DSPReadMailFromDSP() {
+u32 DSPReadMailFromDSP(void) {
     u16 reg1;
     u16 reg2;
     reg1 = __DSPRegs[2];

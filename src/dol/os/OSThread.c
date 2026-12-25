@@ -120,7 +120,7 @@ static inline void RescheduleInline(void) {
 }
 
 
-void __OSThreadInit() {
+void __OSThreadInit(void) {
     OSThread *thread = &DefaultThread;
     int prio;
     thread->state = OS_THREAD_STATE_RUNNING;

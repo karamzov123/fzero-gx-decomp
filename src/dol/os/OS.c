@@ -224,7 +224,7 @@ no_paired_singles:
 void __OSFPRInit(void) {  }
 #endif
 
-u32 OSGetConsoleType() {
+u32 OSGetConsoleType(void) {
     if (OSBootInfoPtr == ((void *)0) || OSBootInfoPtr->consoleType == 0) {
         return 0x10000002;
     }
