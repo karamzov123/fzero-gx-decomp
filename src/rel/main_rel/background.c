@@ -119,12 +119,10 @@ extern void background_free_model_files(void);
 extern u32 av_disp_calc_tex_size(struct AvTextureList *list);
 extern void background_for_each_named_model(BackgroundNameRule *name_rules, NamedModelCallback callback);
 extern void background_find_start_models(int);
-extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 extern void mathutil_sin_cos_split(s32, f32 *, f32 *);
 extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void background_apply_billboard(s32 mode);
 extern void background_pull_mtx_toward_view(Vec3 *center, f32 radius);
-extern void objput_set_add_color_u8(GXColor *color);
 extern void background_draw_joint_model(AvModel *model, Skeleton *skeleton, void *joint_indices);
 extern CarProgress *car_get_progress(s32 index);
 #include "mathutil_data.h"
@@ -864,7 +862,6 @@ CourseModelSet background_saved_lod_b;
 MotionArchive **background_motions; /* the motions of each kind of skeleton */
 void **background_skeletons; /* the skeleton files */
 
-extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void *callback_arg0, void *callback_arg1);
 
 static inline void srand(u32 seed)
 {

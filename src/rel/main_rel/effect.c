@@ -94,12 +94,8 @@ struct TrackQuery;
 struct CurveCache;
 struct CarBody;
 extern s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *normal, u32 mask, s32 *sects, s32 branch_record_count, struct TrackQuery *ctx, struct CurveCache *curve_cache, struct CarBody *racer);
-extern void avline_draw_seg_vtx(AvVertex *a, AvVertex *b);
-extern void avline_draw_strip_vtx(u16 n, AvVertex *verts);
-extern s32 avline_add_buffered(u16 line_width, u16 count, AvVertex *verts);
 extern void car_get_ground_normal(int index, Vec3 *out);
 extern void car_get_pos(int, void *);
-extern void mathutil_mtx_nlerp_rotation(f32 t, f32 (*from_rows)[4], f32 (*to_rows)[4], f32 (*out)[4]);
 #include "dol/boot_picture.h"
 #include "game/game_main.h"
 #include "game/scene_work.h"

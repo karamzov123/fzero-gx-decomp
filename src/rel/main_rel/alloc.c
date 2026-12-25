@@ -21,7 +21,6 @@
 #define FADE_OUT 0x4
 
 u32 alloc_pause_wait_frames[2];
-extern void game_get_race_state(RaceState *);
 extern void fade_stop(void);
 extern f32 fade_calc_alpha(FadeWork *);
 extern void fade_set_transparent(void);

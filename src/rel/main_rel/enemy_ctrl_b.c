@@ -177,7 +177,6 @@ void hud_set_best_lap_time(u32 view, u32 time);
 void hud_draw_course_map_marks(f32 fov, f32 x, f32 y);
 void hud_draw_energy_meter_for_operation(s32 car_index);
 
-extern void hud_draw_lap_time(u32 pos_x, u32 pos_y, u32 view);
 extern void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count);
 
 /* names of the link states (retail code does not read this table) */

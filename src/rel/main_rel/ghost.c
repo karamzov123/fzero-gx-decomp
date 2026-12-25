@@ -133,7 +133,6 @@ extern f32 mathutil_sin(s32);
 void ghost_reset(void);
 void ghost_disp_idle(void);
 void ghost_disp_start(void);
-extern void ghost_disp_race(void);
 void ghost_disp_finish(void);
 void ghost_disp_save_fill(void);
 void ghost_disp_save_request(void);
