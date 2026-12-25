@@ -117,6 +117,9 @@ u32 sample_lz_decode(void *src, void *dst) {
 u32 *sample_lz_decode_impl(SampleLzArgs *args) {
     u8 byte;
     s32 k;
+#ifndef __MWERKS__
+    static /* the original returns the address of this local; the caller reads it before the stack is used again */
+#endif
     u32 size;
     s32 ring_pos;
     void (*callback)(u32 size);

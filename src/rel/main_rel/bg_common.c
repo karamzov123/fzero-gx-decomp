@@ -1,3 +1,4 @@
+#include "must_match.h"
 #include "game/course_data.h"
 #include "game/load_command.h"
 #include "game/sound_id.h"
@@ -288,7 +289,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
     struct AvModel *model;
     CourseObject *object;
     struct AvModel *beam_model;
-    f32 radius_growth, radius_base, inv_flare_model_radius, beam_length, dist, draw_size, step_ratio, beam_radius, t, radius, fade, inv_beam_model_radius, factor;
+    f32 radius_growth, radius_base, inv_flare_model_radius, beam_length, dist HOST_INIT(0.0f), draw_size, step_ratio, beam_radius, t, radius, fade, inv_beam_model_radius, factor;
     f32 zero, half_length, dir_z, old_visibility, view_z;
     s32 roll_angle;
     s16 base_angle, angle, segment_count;

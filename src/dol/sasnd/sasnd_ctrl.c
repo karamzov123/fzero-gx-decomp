@@ -1,5 +1,6 @@
 /* Built with -inline auto,deferred: functions are in reverse source order (as in sasnd_core.c), and SndExecPartEvent
  * inlines SndSetSlotProgram, which comes after it in .text. */
+#include "must_match.h"
 #include "sasnd/sasnd_modes.h"
 #include "dol/sasnd.h"
 #include "sasnd/sasnd.h"
@@ -679,7 +680,7 @@ void SndUpdateBankSlots(u16 event, u8 bankIndex) {
 
 s32 SndCalcPitchBend(u8 index, s8 positive, s8 negative) {
     s32 value;
-    s32 factor;
+    s32 factor HOST_INIT(0);
 
     value = sndState->slot[index].pitchBend - 0x40;
     if (value > 0) {

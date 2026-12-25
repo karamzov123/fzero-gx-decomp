@@ -1,5 +1,6 @@
 /* main_rel spline_c.c (original name unknown): CalcLights..load_game_progress_from_save.
    Owns .text 0xF75D8..0xF7A20, .rodata 0x6E20..0x6E38 and .bss 0x7F050..0x7F0A0. */
+#include "must_match.h"
 #include "dolphin/gx/GXLightObj.h"
 #include "dol/av.h"
 #include "rel/main_rel/spline_d_api.h"
@@ -62,7 +63,7 @@ void CalcLights(CalcLightDesc **lights, s32 useOverride, s32 in_view_space, s32 
     CalcLightDesc *light;
     s32 idx;
     s32 lightId = 1;
-    GXColor ambient;
+    GXColor ambient HOST_INIT({0});
     Vec3 pos;
     Vec3 dir;
     GXLightObj obj;

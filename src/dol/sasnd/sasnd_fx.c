@@ -1,3 +1,4 @@
+#include "must_match.h"
 #include "dol/snd_message.h"
 #include "sasnd/sasnd_modes.h"
 #include "dolphin/axfx.h"
@@ -133,7 +134,7 @@ void SndSetFx(u8 id, u8 index) {
     u32 *cursor;
     u32 *table;
     u32 *record;
-    u32 offset;
+    u32 offset HOST_INIT(0); /* of the AUX B parameters: behind those of AUX A, and not set when AUX A has no effect */
     SndBank *bank;
 #if VERSION != VERSION_PAL
     s32 available;

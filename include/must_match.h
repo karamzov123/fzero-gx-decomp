@@ -11,4 +11,12 @@
 #define MATCH_VOLATILE
 #endif
 
+/* The original reads this local on a path that never sets it: `f32 length HOST_INIT(0.0f);`. The value was whatever its register or
+ * stack slot held, which no other compiler repeats, so a host build starts it from a value that is right or harmless there. */
+#ifdef __MWERKS__
+#define HOST_INIT(value)
+#else
+#define HOST_INIT(value) = value
+#endif
+
 #endif

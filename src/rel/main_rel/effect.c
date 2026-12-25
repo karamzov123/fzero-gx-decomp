@@ -1,3 +1,4 @@
+#include "must_match.h"
 #include "rel/main_rel/course_background.h"
 #include "game/game_camera.h"
 #include "rel/main_rel/coli_api.h"
@@ -1712,7 +1713,7 @@ void effect_draw_rstart_e3scn_ring(EffectObject *effect)
     f32 unset_x;
     f32 unset_y;
     f32 unset_z;
-    Vec3 unset; /* never written: retail reads the frame words as the calls above left them */
+    Vec3 unset HOST_INIT({0}); /* never written: retail reads the frame words as the calls above left them */
     Vec3 *unset_ptr = &unset;
     AvModel *entity;
     Mtx mtx;
@@ -2099,7 +2100,7 @@ void effect_draw_car_belt(EffectObject *effect) {
     u8 mode;
     f32(*draw_mtx)[4];
     u8 i;
-    f32 zero, scale, length, half;
+    f32 zero, scale, length HOST_INIT(0.0f), half;
     BackgroundQuad d;
     Vec3 head, tail, mid, diff;
     Vec3 car_pos;

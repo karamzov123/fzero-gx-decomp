@@ -1,3 +1,4 @@
+#include "must_match.h"
 #include "game/track_id.h"
 #include "dol/snd_message.h"
 #include "game/cup.h"
@@ -2331,7 +2332,7 @@ void winning_draw_results(void) {
     s32 image;
     s16 i;
     s16 cup;
-    s32 icon; /* Valid course IDs map to switch cases; retail has no default store. */
+    s32 icon HOST_INIT(0); /* Valid course IDs map to switch cases; retail has no default store. */
     s32 rank;
     s16 end;
     struct ResultAnimation *anim;

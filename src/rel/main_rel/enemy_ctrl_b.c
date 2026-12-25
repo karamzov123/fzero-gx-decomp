@@ -1,3 +1,4 @@
+#include "must_match.h"
 #include "rel/main_rel/course_background.h"
 #include "game/main_rel/phys_types.h"
 #include "game/sprite_flags.h"
@@ -2675,7 +2676,7 @@ void hud_draw_live_icon(u32 x, u32 y) {
 /* fzgx:begin hud_draw_course_view_venue */
 /* The first parameter is not used here. hud_draw_course_view passes the frame count in r3 (extsh), so it is a parameter. */
 void hud_draw_course_view_venue(s16 unused, f32 value) {
-    s32 index;
+    s32 index HOST_INIT(0);
     f64 d;
     FontDrawPacket packet;
 

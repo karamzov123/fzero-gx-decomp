@@ -1,3 +1,4 @@
+#include "must_match.h"
 #include "msl/stdio.h"
 #include "types.h"
 #include "sofdec/sfx.h"
@@ -188,7 +189,7 @@ void SFXZ_MakeZ16Table(SFXZObject *object, s32 index, u16 *table) {
     u32 first;
     u32 record_size;
     u32 near_z;
-    u32 far_z;
+    u32 far_z HOST_INIT(0x7FFFFFFF);
     unsigned char *text;
 
     memset(table, 0, 2);
@@ -251,7 +252,7 @@ void SFXZ_MakeZ32Table(SFXZObject *object, s32 index, u32 *table) {
     u32 first;
     u32 record_size;
     u32 near_z;
-    u32 far_z;
+    u32 far_z HOST_INIT(0x7FFFFFFF);
     unsigned char *text;
 
     memset(table, 0, 4);
