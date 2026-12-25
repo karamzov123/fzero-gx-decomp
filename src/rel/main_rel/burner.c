@@ -462,7 +462,7 @@ void burner_flame_draw_node(OrdTblNode *node);
 
 void burner_flame_queue(BurnerObj *b, BurnerType *type) {
     Vec3 p;
-    void *data;
+    OrdTblNode *data;
     BurnerNode *event;
     f32 r;
 

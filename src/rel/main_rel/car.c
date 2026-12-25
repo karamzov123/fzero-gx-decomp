@@ -826,7 +826,7 @@ static f32 depth_fade_far(f32 z, f64 absZ) {
 void car_draw_body_emblem(Car *car) {
     CarEmblemModel *table;
     s8 index;
-    void *value;
+    AvModel *value;
     f32 emblem_scale;
     Vec3 vec;
 
@@ -3408,7 +3408,7 @@ void car_free_bodies(void) {
 /* fzgx:begin car_free_models */
 void car_free_models(void) {
     s16 i;
-    void *emb_buffer;
+    EmbProjection *emb_buffer;
     void *t;
 
     shadowmap_free(car_shadows, car_body_count);
@@ -4164,9 +4164,9 @@ void car_draw(Car *car, s8 a, Car *joint_source, s16 is_animated, u8 color, f32 
     }
     i = color;
     if (car->cv != i) {
-        void *v = car->tex[i % 4];
+        struct AvTextureList *v = car->tex[i % 4];
         if (v != 0) {
-            void *s;
+            AvModelArchive *s;
             av_load_init_archive_textures(car->lods[signed_a].info, v);
             s = car->lods[signed_a].info;
             car_init_common_textures(s);

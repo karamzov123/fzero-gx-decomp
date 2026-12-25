@@ -390,7 +390,7 @@ allowed:
 
 void emb_projection_draw_part_at_origin(EmbProjection *projector, EmbProjectionView *view) {
     EmbProjectionView *persistent;
-    void *value;
+    Car *value;
     AvDrawCallback result;
     s16 part;
     Mtx local;
@@ -413,7 +413,7 @@ void emb_projection_draw_part_at_origin(EmbProjection *projector, EmbProjectionV
 
 void emb_projection_draw_part_placed(EmbProjection *projector, EmbProjectionView *view) {
     EmbProjectionView *persistent;
-    void *value;
+    Car *value;
     AvDrawCallback result;
     s16 part;
     Mtx local;
@@ -815,7 +815,7 @@ static inline void emb_projection_draw_part_unplaced(EmbProjection *ref, EmbProj
 }
 static inline void emb_projection_draw_part_on_selected_body(EmbProjection *ref, EmbProjectionView *ctx) {
     Mtx buf;
-    void *res;
+    Vec3 *res;
     s16 part;
     res = ((void *)0) ;
     mathutil_mtxA_to_mtx(buf);

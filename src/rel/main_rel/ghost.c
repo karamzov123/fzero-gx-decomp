@@ -2595,7 +2595,7 @@ void ghost_disp_save_fill(void) {
     s16 value;
     CarProgress *record;
     MachineRecord *records;
-    void *buffer;
+    GhostFrame *buffer;
 
     if (ghost_active != 0 && ghost_run_finished != 0) {
         ghost_draw_cars();

@@ -30,7 +30,7 @@ typedef struct {
 
 // Filled by sels_rob_arc_alloc, cleared by sels_rob_arc_free.
 typedef struct {
-    void *rob;
+    Rob *rob;
     s32 id;
 } ArchiveHandleEntry;
 

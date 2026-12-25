@@ -23,9 +23,9 @@ typedef struct {
     f32 car_alpha;
     f32 size_x;
     f32 size_y;
-    void *obj;           /* 0x40EC */
+    Car *obj;           /* 0x40EC */
     MachineEmblem *emblem;         /* 0x40F0 */
-    void *part;           /* 0x40F4 */
+    MachinePart *part;           /* 0x40F4 */
     u8 pad_40F8[8];
 } EmbProjectionView;
 

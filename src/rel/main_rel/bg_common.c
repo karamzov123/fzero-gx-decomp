@@ -612,7 +612,7 @@ typedef struct CourseFlareNode {
 } CourseFlareNode;
 
 void sun_flare_draw(CourseFlare *flare) {
-    void *value;
+    OrdTblNode *value;
     CourseFlareNode *object;
 
     if (flare->object != NULL) {

@@ -2196,7 +2196,7 @@ f32 car_phys_apply_corner_grip(CarBody *car, CarCorner *corner, f32 yaw_momentum
     s32 sliding;
     f32 steer_turn, deg_to_angle, turn_deg;
     s16 turn_angle;
-    void *move_ptr;
+    Vec3 *move_ptr;
     f32 speed_ratio;
     s32 full_grip;
     f32 grip_limit, base_grip, side_move;
@@ -2208,7 +2208,7 @@ f32 car_phys_apply_corner_grip(CarBody *car, CarCorner *corner, f32 yaw_momentum
     f64 base_ratio;
     u32 surface;
     f32 side_force_mag;
-    void *force_ptr;
+    Vec3 *force_ptr;
     f32 prev_yaw_momentum;
     Vec3 move;
     Vec3 world_force;

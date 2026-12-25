@@ -1272,7 +1272,7 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
     s32 first;
     s32 missed = 0;
     s32 index;
-    void *point;
+    Vec3 *point;
     CourseTrackNode *obj;
     s32 *list = sects;
     f32 ratio;
@@ -1448,7 +1448,7 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
 void coli_calc_road_frames(f32 ratio, s32 index, void *curve_cache) {
     CourseSegment *table;
     CourseCheckpoint *rec;
-    void *node;
+    CourseTrackNode *node;
     f32 pos;
     f32 *p;
     Vec3 scale;

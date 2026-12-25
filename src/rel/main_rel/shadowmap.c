@@ -369,7 +369,7 @@ void shadowmap_draw_quad(OrdTblNode *node) {
  * the literal pool's base change registers. */
 void shadowmap_queue_quad(ShadowMap *src, GXColor *color) {
     u32 flags;
-    void *list;
+    OrdTblNode *list;
     ShadowQuad *quad;
     f32 size;
     f32 n;

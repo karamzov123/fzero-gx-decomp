@@ -91,7 +91,7 @@ void enemy_ctrl_update_scripted_mode(CarBody *m) {
     CarProgress *car1;
     u8 found;
     s32 i;
-    void *obj;
+    PhysObj *obj;
     f32 selfRatio;
     f32 player_ratio;
     f32 player_dist_sq;

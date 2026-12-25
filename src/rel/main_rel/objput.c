@@ -117,7 +117,7 @@ void objput_init(void) {
 
 void objput_draw_model(AvModel *obj) {
     ObjPutNode *node;
-    void *entry;
+    OrdTblNode *entry;
     s32 ok;
     s32 i;
 
@@ -164,7 +164,7 @@ void objput_draw_model(AvModel *obj) {
 
 void objput_draw_model_at_entry(AvModel *obj, s32 index) {
     ObjPutNode *node;
-    void *entry;
+    OrdTblNode *entry;
     s32 ok;
     s32 i;
 
@@ -271,7 +271,7 @@ void objput_draw_model_immediate_culled_mtxA(AvModel *obj) {
 /* Queues the object in the depth ordering table at its view depth. */
 void objput_queue_model(AvModel *obj) {
     ObjPutNode *node;
-    void *entry;
+    OrdTblNode *entry;
     s32 ok;
     s32 i;
 
@@ -307,7 +307,7 @@ void objput_queue_model(AvModel *obj) {
 /* Queues the object in the given entry of the depth ordering table. */
 void objput_queue_model_at_entry(AvModel *obj, s32 index) {
     ObjPutNode *node;
-    void *entry;
+    OrdTblNode *entry;
     s32 ok;
     s32 i;
 
@@ -343,7 +343,7 @@ void objput_queue_model_at_entry(AvModel *obj, s32 index) {
 /* Queues a callback draw, or calls it at once when the object needs no sorting. */
 void objput_draw_model_with_func(ObjPutCallback callback, AvModel *obj, void *callback_arg0, void *callback_arg1) {
     ObjPutCallbackNode *node;
-    void *entry;
+    OrdTblNode *entry;
     s32 ok;
     s32 i;
 

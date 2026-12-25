@@ -420,7 +420,7 @@ void phys_draw_obj_vecs(PhysObj *obj) {
 #define FLAGS (obj->flags)
 
 void phys_draw_obj(PhysObj *obj) {
-    void *obj_addr;
+    PhysObj *obj_addr;
     f32 radius;
     f32 blue_alpha;
     f32 green_alpha;
@@ -1341,7 +1341,7 @@ s32 phys_collide_stage(PhysObj *obj) {
     f32 t;
     f32 sc;
     f32 scale;
-    void *p;
+    ColiState *p;
     s32 ret;
     s16 r;
     u32 now;
@@ -1605,7 +1605,7 @@ void phys_alloc_tables(void) {
 void phys_find_obj_placed_objects(PhysObj *obj) {
     char buf[0x20];
     s16 result;
-    void *work;
+    BgMutWork *work;
     s32 i;
     CourseObject *entry;
     s16 j;
@@ -3413,7 +3413,7 @@ void phys_test_free(void) {
 }
 
 void phys_test_draw(void) {
-    void *obj;
+    PhysObj *obj;
 
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_translate(&phys_test_floor_pos);

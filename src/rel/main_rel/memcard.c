@@ -3218,7 +3218,7 @@ void memcard_enter_check_end(CardTask *obj) {
 
     if (obj->mode == 4) {
         if (memcard_buffers_swapped != 0) {
-            void *previous_buffer;
+            MemcardFile *previous_buffer;
             CardWork *card_state;
 
             card_state = obj->work;
@@ -9344,7 +9344,7 @@ void memcard_draw_error(s32 idx, u8 mode, s32 type, u32 result) {
     }
     if (memcard_slots[idx].mode == 4) {
         if (memcard_buffers_swapped != 0) {
-            void *swap_buffer;
+            MemcardFile *swap_buffer;
             CardWork *w = memcard_slots[idx].work;
             swap_buffer = w->buffer;
             w->buffer = w->fileBuffer;

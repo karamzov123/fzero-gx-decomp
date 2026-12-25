@@ -520,7 +520,7 @@ void parts_draw_body_immediate(CarPart *parts, void **cockpit, void **booster, s
 void parts_draw_body_common(CarPart *parts, void **cockpit, void **booster, s16 lod, int immediate, f32 alpha) {
     s16 i;
     int opaque;
-    void *model;
+    AvModel *model;
 
     opaque = alpha == 1.0f;
     if (!opaque) {
@@ -563,7 +563,7 @@ void parts_draw_cockpit_immediate(CarPart *parts, void *origin, s16 lod, f32 alp
 void parts_draw_cockpit_common(CarPart *parts, void *origin, s16 lod, int immediate, f32 alpha) {
     s16 i;
     int opaque;
-    void *model;
+    AvModel *model;
 
     opaque = alpha == 1.0f;
     if (origin != NULL) {
@@ -606,7 +606,7 @@ void parts_draw_booster_immediate(CarPart *parts, void *origin, s16 lod, f32 alp
 void parts_draw_booster_common(CarPart *parts, void *origin, s16 lod, int immediate, f32 alpha) {
     s16 i;
     int opaque;
-    void *model;
+    AvModel *model;
 
     opaque = alpha == 1.0f;
     if (origin != NULL) {

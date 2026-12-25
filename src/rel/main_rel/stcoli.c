@@ -259,7 +259,7 @@ void stcoli_load(s32 course, s32 load_skeletons) {
     u32 compSize;
     u32 uncompSize;
     void *compData;
-    void *uncompData;
+    CourseFile *uncompData;
     s32 i;
 
     if (stcoli_debug_course != -1) {
@@ -287,7 +287,7 @@ void stcoli_load(s32 course, s32 load_skeletons) {
     stcoli_data = uncompData;
     if (stcoli_data->segments != NULL) {
         CourseSegment *model;
-        void *prev = NULL;
+        CourseTrackNode *prev = NULL;
 
         RELOC(stcoli_data->segments);
         for (i = 0, model = stcoli_data->segments; i < stcoli_data->segment_count; i++, model++) {

@@ -20,8 +20,8 @@ typedef struct Mote {
 /* the work area of a course with COUNT motes */
 #define MOTES(COUNT)                                                          \
     struct {                                                                  \
-        void *texture;                                                        \
-        void *texture2;                                                       \
+        struct AvTextureList *texture;                                                        \
+        struct AvTextureList *texture2;                                                       \
         f32 camera_speed;   /* distance that the camera moved this frame */   \
         f32 density;        /* 0 to 1: how many of them are born */           \
         s32 active;                                                           \

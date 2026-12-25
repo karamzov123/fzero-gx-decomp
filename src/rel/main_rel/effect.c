@@ -1095,7 +1095,7 @@ void effect_draw_drift_ptcl(EffectObject *effect)
     f32 size;
     f32 scale;
     f32 len;
-    void *target;
+    AvModel *target;
 
     target = effect->model;
     car_get_body_mtx(effect->car_index, mtx);
@@ -2123,7 +2123,7 @@ static inline void effect_mtxA_translate_by_pos(EffectObject *effect) {
 #define COLORS(R) { d.color.r=(u8)CLAMP255(1.5*(u32)(R)); d.color.g=(u8)CLAMP255(1.5*(u32)d.color.g); d.color.b=(u8)CLAMP255(1.5*(u32)d.color.b); }
 
 void effect_draw_car_belt(EffectObject *effect) {
- void *model;
+ AvModel *model;
  u8 mode;
  f32 (*draw_mtx)[4];
  u8 i;
@@ -2352,7 +2352,7 @@ void effect_update_car_repair(EffectObject *effect)
 void effect_draw_car_repair(EffectObject *self) {
     BackgroundQuad work;
     Mtx34 original_mtx;
-    void *object;
+    AvModel *object;
     f32 radius;
     f32 distance;
     f32 scale;
@@ -2547,7 +2547,7 @@ void effect_draw_car_spark(EffectObject *effect) {
     f32 alpha;
     f32 dist;
     f32 t;
-    void *model;
+    AvModel *model;
     s32 timer;
 
     if (camera_get_current_view_flags() & 0x80000000) {
@@ -2997,7 +2997,7 @@ void effect_draw_car_thunder03(EffectObject *effect) {
     BgSprite light;
     Vec3 view_pos;
     AvModel *glow;
-    void *model;
+    AvModel *model;
     s32 lod;
     CarBody *player;
     f32 red;
@@ -3108,7 +3108,7 @@ void effect_update_car_emergency(EffectObject *effect) {
 /* fzgx:begin effect_draw_car_emergency */
 void effect_draw_car_emergency(EffectObject *object) {
     Vec3 pos;
-    void *entry;
+    OrdTblNode *entry;
     EffectNode *event;
 
     car_get_pos(object->car_index, &pos);
@@ -3130,7 +3130,7 @@ void effect_draw_car_emergency_node(OrdTblNode *object) {
     Vec3 result;
     BackgroundQuad data;
     EffectObject *effect;
-    void *model;
+    AvModel *model;
     f32 color_scale;
     f32 size;
 
@@ -3603,7 +3603,7 @@ void effect_draw_car_hitmark2(EffectObject *self) {
     BackgroundQuad data;
     Mtx34 mtx;
     Vec3 vector;
-    void *model = self->model;
+    AvModel *model = self->model;
     f32 radius = self->scale;
     f32 distance;
     f32 scale;
@@ -3810,7 +3810,7 @@ void effect_update_car_jump_ptcl(EffectObject *p)
 
 /* fzgx:begin effect_draw_car_jump_ptcl */
 void effect_draw_car_jump_ptcl(EffectObject *obj) {
-    void *model;
+    AvModel *model;
     f32 size;
     f32 radius;
     f32 len;
@@ -4388,7 +4388,7 @@ void effect_update_car_water_smoke(EffectObject *p) {
 void effect_draw_car_water_smoke(EffectObject *obj) {
     Vec3 value;
     BackgroundQuad data;
-    void *model;
+    AvModel *model;
     s32 red;
     s32 green;
     s32 blue;
@@ -4554,7 +4554,7 @@ void effect_update_car_spin_atk(EffectObject *e) {
 void effect_draw_car_spin_atk(EffectObject *object) {
     Vec3 local;
     EffectNode *event;
-    void *target;
+    OrdTblNode *target;
 
     car_get_pos(object->car_index, &local);
     mathutil_mtxA_from_mtxB();
@@ -4833,7 +4833,7 @@ void effect_update_car_break_smoke(EffectObject *effect) {
 /* fzgx:begin effect_draw_car_break_smoke */
 void effect_draw_car_break_smoke(EffectObject *self) {
     f32 value;
-    void *entry;
+    OrdTblNode *entry;
     EffectNode *node;
 
     value = self->scale / 1e+01f;
@@ -4945,7 +4945,7 @@ void effect_update_car_break_start_ptcl(EffectObject *effect) {
 void effect_draw_car_break_start_ptcl(EffectObject *self) {
     BackgroundQuad work;
     Mtx34 original_mtx;
-    void *object;
+    AvModel *object;
     f32 radius;
     f32 distance;
     f32 scale;
@@ -5221,7 +5221,7 @@ void effect_update_car_break_ball(EffectObject *effect) {
 /* fzgx:begin effect_draw_car_break_ball */
 void effect_draw_car_break_ball(EffectObject *object) {
     Vec3 local;
-    void *result;
+    OrdTblNode *result;
     EffectNode *event;
 
     car_get_pos(object->car_index, &local);
@@ -5244,7 +5244,7 @@ void effect_draw_car_break_ball_node(OrdTblNode *node) {
     BackgroundQuad data;
     EffectObject *object;
     CarBody *owner;
-    void *model;
+    AvModel *model;
     s16 lod;
 
     object = ((EffectNode *)node)->effect;
@@ -5345,7 +5345,7 @@ void effect_update_car_break_ball_bomb(EffectObject *p)
 // Queues the draw node when the effect is in view.
 
 void effect_draw_car_break_ball_bomb(EffectObject *object) {
-    void *result;
+    OrdTblNode *result;
     EffectNode *event;
 
     mathutil_mtxA_from_mtxB();
@@ -5499,7 +5499,7 @@ void effect_update_car_bomb_fire(EffectObject *p) {
 void effect_draw_car_bomb_fire(EffectObject *self) {
 	BackgroundQuad work;
 	Mtx34 original_mtx;
-	void *object;
+	AvModel *object;
 	f32 radius;
 	f32 distance;
 	f32 scale;
@@ -5854,7 +5854,7 @@ void effect_draw_car_bomb_ctrl(EffectObject *effect)
 	f32 a;
 	f32 d;
 	f32 s;
-	void *g;
+	AvModel *g;
 	EffectObject *t = effect;
 
 	g = EFFECT_MODEL(EFFECT_MODEL_45);
@@ -5931,7 +5931,7 @@ void effect_draw_car_dirt(EffectObject *obj) {
     Mtx body_mtx;
     BackgroundQuad buf;
     f32 s;
-    void *model;
+    AvModel *model;
 
     model = EFFECT_MODEL(EFFECT_MODEL_36);
     car_get_body_mtx(obj->car_index, body_mtx);
@@ -6028,7 +6028,7 @@ void effect_draw_car_bomb_missile(EffectObject *effect)
 	f32 a;
 	f32 d;
 	f32 s;
-	void *g;
+	AvModel *g;
 	EffectObject *t = effect;
 
 	g = EFFECT_MODEL(EFFECT_MODEL_10);
@@ -6096,7 +6096,7 @@ void effect_update_car_bomb_missile_smoke(EffectObject *obj) {
 
 void effect_draw_car_bomb_missile_smoke(EffectObject *effect) {
     f32 radius;
-    void *entry;
+    OrdTblNode *entry;
     EffectNode *node;
 
     radius = effect->scale / 1e+01f;

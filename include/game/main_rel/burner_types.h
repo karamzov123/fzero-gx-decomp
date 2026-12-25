@@ -1,6 +1,7 @@
 #ifndef GAME_MAIN_REL_BURNER_TYPES_H
 #define GAME_MAIN_REL_BURNER_TYPES_H
 
+#include "game/main_rel/car_types.h"
 #include "types.h"
 #include "game/vec3.h"
 
@@ -15,7 +16,7 @@ typedef struct BurnerObj {
     Vec3 boostColor;    /* 0x34: boost colour */
     u32 state;          /* 0x40: 0 normal, 1 boost, 2 burst */
     s32 frame;
-    void *owner;        /* 0x48 */
+    CarBody *owner;        /* 0x48 */
     Vec3 worldDir;
     Vec3 worldPos;
     Vec3 vel;

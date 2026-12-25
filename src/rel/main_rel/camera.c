@@ -76,7 +76,7 @@ const char *camera_replay_event_names[8] = {
     "OVERTAKE", "JUMP", "ENEMYHIT", "WALLHIT",
     "SIDEBYSIDE", "START", "GOAL", "LAP"
 };
-void *camera_fix_view_pose = &fix_camera_pose;
+FixCamera *camera_fix_view_pose = &fix_camera_pose;
 u8 camera_3p_layout = 3;
 
 /* Native .bss (0xF68..0x1008) */
@@ -411,7 +411,7 @@ void camera_setup_view(u32 view) {
     f32 view_asp, view_pers;
     MtxPtr cam_old_mtx, cam_mtx;
     f32 *cam_pos;
-    void *frustum;
+    Frustum *frustum;
     f32 near_clip;
     CameraState *free_cam;
     GameCamera *entry;

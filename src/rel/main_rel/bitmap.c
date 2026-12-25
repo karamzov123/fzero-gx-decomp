@@ -408,7 +408,7 @@ u16 bitmap_get_image_height(u32 value) {
 
 // Return the bitmap entry flags for the slot identified by value.
 u32 bitmap_get_image_format(u32 value) {
-    void *bitmap = bitmap_get_image_info(value);
+    u32 *bitmap = bitmap_get_image_info(value);
 
     if (bitmap != 0) {
         return *(u32 *)bitmap & 0x1F;

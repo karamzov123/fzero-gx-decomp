@@ -1863,18 +1863,18 @@ void sound_load_mode_bank(void) {
     DVDFileInfo pack2_file;
     DVDFileInfo mode4_pack3_file;
     DVDFileInfo pack3_file;
-    void *mode7_pack0_buffer;
+    SndFileHeader *mode7_pack0_buffer;
     u32 mode7_pack0_length;
     u32 mode10_pack0_length;
-    void *mode10_pack0_buffer;
+    SndFileHeader *mode10_pack0_buffer;
     u32 pack1_length;
-    void *pack1_buffer;
+    SndFileHeader *pack1_buffer;
     u32 pack2_length;
-    void *pack2_buffer;
+    SndFileHeader *pack2_buffer;
     u32 mode4_pack3_length;
-    void *mode4_pack3_buffer;
+    SndFileHeader *mode4_pack3_buffer;
     u32 pack3_length;
-    void *pack3_buffer;
+    SndFileHeader *pack3_buffer;
     switch (mode_current) {
     case MD_ACSETUP:
         DVDOpen(sound_pack_bin_paths.pack0, &mode7_pack0_file);

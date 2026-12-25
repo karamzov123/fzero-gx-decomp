@@ -56,7 +56,7 @@ u8 tv_mode_language = 0; /* the language the question started in */
 #endif
 u32 screen_mode;
 #if VERSION != VERSION_JPN
-void *prog_question_fade_arg; /* the title scene's task manager */
+TaskManager *prog_question_fade_arg; /* the title scene's task manager */
 #endif
 s32 screen_show_border_lines;
 #if VERSION == VERSION_PAL

@@ -1,6 +1,7 @@
 #ifndef GAME_RACE_STATE_H
 #define GAME_RACE_STATE_H
 
+#include "game/main_rel/car_progress.h"
 #include "types.h"
 #include "layout_check.h"
 #include "game/vec3.h"
@@ -29,7 +30,7 @@ struct RaceState {
     u8 goal_player_count;
     u8 active_player_count;
     u8 rank_order[30];
-    void *records[30];
+    CarProgress *records[30];
     u16 time_limit_frames;
     u8 cup;
     u8 race_index;

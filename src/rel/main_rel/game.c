@@ -1534,7 +1534,7 @@ s32 game_update_finish_wait(void)
 #if VERSION != VERSION_JPN
     u32 mode;
 #endif
-    void *saved;
+    TaskManager *saved;
     u16 *timer;
     s32 count;
     s32 view_count;
@@ -5689,7 +5689,7 @@ void game_customize_exit(void) {
     s16 k;
     s8 single;
     Car *drv;
-    void *obj;
+    AvModelArchive *obj;
     u32 save;
     s32 old;
     u32 word;

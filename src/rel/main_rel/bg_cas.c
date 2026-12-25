@@ -78,7 +78,7 @@ void bg_cas_init(void) {
     s32 view_count;
     BgCasWork *obj;
     u8 *status;
-    void *dice_model;
+    AvModel *dice_model;
 
     view_count = camera_get_view_count();
     obj = (BgCasWork *)current_background.work;

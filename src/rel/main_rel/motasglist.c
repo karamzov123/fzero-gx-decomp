@@ -117,17 +117,17 @@ MotaList *motasglist_create(MotaFile *file) {
 
 /* Frees a motion list. */
 void motasglist_free(MotaList *list) {
-    void *entry_key_ranges;
+    MotaKeyRange *entry_key_ranges;
     void *strings;
-    void *shared_keys;
-    void *node_key_ranges;
-    void *linked_keys;
-    void *tracks;
-    void *ext_tracks;
+    MotaKey *shared_keys;
+    MotaKeyRange *node_key_ranges;
+    MotaKey *linked_keys;
+    MotaGroup *tracks;
+    MotaGroup *ext_tracks;
     void *ext_block;
-    void *cur_keys;
-    void *next_key_buffer;
-    void *owned_skeleton;
+    MotaKey *cur_keys;
+    MotaKey *next_key_buffer;
+    Skeleton *owned_skeleton;
     u16 list_flags;
     s32 offset;
     MotaMotion *next_node;

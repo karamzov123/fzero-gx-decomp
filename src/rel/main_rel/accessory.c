@@ -404,9 +404,9 @@ void accessory_create_for_rob(Rob *rob) {
     s32 missing;
     u32 m;
     AvModelArchive *list;
-    void *vtx;
+    AvModel *vtx;
     AvModelEntry *model_entry;
-    void *nrm_model;
+    AvModel *nrm_model;
     AvModelEntry *e;
     RaceSelect *state;
     s32 skip;
@@ -699,7 +699,7 @@ static inline f32 accessory_calc_vec_dist_sq(Vec3 *a, Vec3 *b) {
 }
 
 void accessory_init_nodes(Accessory *obj) {
-    void *model = obj->model;
+    AvModel *model = obj->model;
     u32 *count;
     ModelVertex *verts;
     u32 i;
@@ -811,15 +811,15 @@ void accessory_free_for_rob(Rob *rob) {
 }
 
 void accessory_free(Accessory *acc) {
-    void *model;
+    AvModel *model;
     intptr_t vertex_address;
     s32 source_offset;
     s32 vertex_index;
     u8 *source_address;
-    void *positions;
-    void *nodes;
-    void *links;
-    void *nodes2;
+    Vec3 *positions;
+    AccessoryNode *nodes;
+    AccessoryLink *links;
+    AccessoryNode *nodes2;
     void * vertex_count_ptr;
     intptr_t vertex_base;
     if (acc != NULL) {

@@ -3911,7 +3911,7 @@ void rob_test_focus_camera(Rob *rob) {
     f32 fovy;
     f32 far;
     AvModel *head;
-    void *cam;
+    CameraState *cam;
     SkeletonJoint *joint;
     f32 f31_val;
     f32 mtx_x, mtx_y, mtx_z;

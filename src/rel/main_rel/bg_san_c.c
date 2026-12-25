@@ -275,7 +275,7 @@ void bg_por_draw_ship_trails(OrdTblNode *node) {
     u32 ctx;
     s32 car;
     u32 flags;
-    void *tex;
+    GXTexObj *tex;
     BgPorWork *group;
     f32 dist;
 

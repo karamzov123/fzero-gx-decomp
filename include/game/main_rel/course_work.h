@@ -176,9 +176,9 @@ CHECK_OFFSET(BgPorWork, rain, 0x142A0);
 /* bg_for (bg_san_d.c, bg_for.c) */
 typedef struct BgForWork {
     SpotLightList spots;
-    void *leaf_model;
+    AvModel *leaf_model;
     CourseFlare flare;
-    void *green_light_model;
+    AvModel *green_light_model;
     s16 green_light_fade[4];
 } BgForWork;
 
@@ -304,7 +304,7 @@ typedef struct {
     f32 window_tex_t[64];
     f32 window_tex2_t[64];
     Mtx windowMtx[64];
-    void *model;
+    AvModel *model;
     BgTowSearch search;
 } BgTowWork;
 

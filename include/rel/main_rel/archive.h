@@ -11,7 +11,7 @@ typedef struct ArchiveEntry {
     s32 active;
     u8 pad_4[0x48];
     ARCHandle handle;
-    void *data;
+    ARCHeader *data;
 } ArchiveEntry;
 
 typedef struct {

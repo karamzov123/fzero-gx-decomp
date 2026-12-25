@@ -1,6 +1,7 @@
 #ifndef GAME_EFFECT_H
 #define GAME_EFFECT_H
 
+#include "dol/av_model.h"
 #include "game/scene_work.h"
 #include "game/vec3.h"
 
@@ -96,7 +97,7 @@ typedef struct EffectObject {
     f32 scale;        /* 0x28 */
     f32 scale_target; /* 0x2C */
     f32 roll_factor;
-    void *model;      /* 0x34 */
+    AvModel *model;      /* 0x34 */
     void *user_data;
     Vec3 pos;         /* 0x3C */
     Vec3 vel;         /* 0x48 */

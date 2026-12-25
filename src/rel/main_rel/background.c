@@ -876,7 +876,7 @@ void background_init(void)
     void *saved_work = current_background.work;
     u32 seed = current_background.rand_seed;
     Mtx *matrices = current_background.grid_mtxs;
-    void *saved_grid_model = current_background.grid_model;
+    AvModel *saved_grid_model = current_background.grid_model;
     void *saved_board_model = current_background.board_model;
     u8 saved_grid_car_count = current_background.grid_car_count;
     u32 next;

@@ -194,8 +194,8 @@ void bg_san_update(void) {
 void bg_san_exit(void) {
     CourseFlag *flag;
     BgSanWork *work;
-    void *model_a;
-    void *model_b;
+    AvModel *model_a;
+    AvModel *model_b;
 
     work = current_background.work;
     alloc_switch_to_main_heap();
@@ -331,7 +331,7 @@ typedef struct {
 void bg_san_draw_dust_particle(OrdTblNode *node);
 
 void bg_san_draw_dust(BgSanWork *work) {
-    void *data;
+    OrdTblNode *data;
     BgSanDust *entry;
     s32 i;
     BgSanDustNode *event;
@@ -612,7 +612,7 @@ typedef struct {
 
 // Queues the draw nodes of the sand clouds in view.
 void bg_san_draw_sand_clouds(BgSanWork *obj) {
-    void *owner;
+    OrdTblNode *owner;
     u8 i;
     f32 factor;
     BgSanSandCloudNode *node;

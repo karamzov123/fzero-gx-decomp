@@ -1,6 +1,7 @@
 #ifndef GAME_MAIN_REL_BACKGROUND_STATE_H
 #define GAME_MAIN_REL_BACKGROUND_STATE_H
 
+#include "dol/av_model.h"
 #include "dol/av_callback.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
@@ -43,7 +44,7 @@ typedef struct BackgroundState {
     u32 start_board_active;
     Mtx *grid_mtxs;
     struct AvModel *grid_model;
-    void *board_model;
+    AvModel *board_model;
     s32 force_4_views;
     u32 view_count;
     BackgroundViewLod view_lod;

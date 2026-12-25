@@ -87,7 +87,7 @@ AvModelArchive *mdlload_model_archive_lz(const char *path, struct AvTextureList 
     u32 size0;
     void *buffer1;
     u8 *data;
-    void *buffer0;
+    AvModelArchive *buffer0;
     AvModelArchive *object;
 
     if (load_open(path, &local) == 0) {
@@ -129,7 +129,7 @@ AvModelArchive *mdlload_model_archive_lz_unbuffered(const char *path, struct AvT
     u32 data_size;
     AvModelArchive *result;
     u32 aligned_size;
-    void *data;
+    AvModelArchive *data;
 
     if (load_open(path, &buffer) == 0) {
         return 0;
@@ -171,7 +171,7 @@ struct AvTextureList *mdlload_texture_list_lz(const char *path) {
     u32 size;
     void *compressed_data;
     AvTextureFile *aligned;
-    void *data;
+    struct AvTextureList *data;
     struct AvTextureList *result;
 
     if (load_open(path, &file) == 0) {

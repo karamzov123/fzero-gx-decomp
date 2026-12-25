@@ -276,7 +276,7 @@ void bg_aur_update_spot_lights(BgAurWork *work, u32 view_count_mask) {
 static void bg_aur_init_motes(BgAurMotes *motes) {
     s32 i;
     Mote *mote;
-    void *texture;
+    struct AvTextureList *texture;
 
     if (camera_get_view_count() < 2) {
         motes->active = 1;

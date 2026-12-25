@@ -18,7 +18,7 @@ typedef struct {
     u16 start_alpha;  // 2 loads, 5 stores
     s16 event_id;  // 2 loads, 1 stores
     GXColor color;  // 0 loads, 3 stores
-    void *event_manager;  // 1 loads, 1 stores
+    TaskManager *event_manager;  // 1 loads, 1 stores
 } FadeWork;
 extern FadeWork fade_work;
 

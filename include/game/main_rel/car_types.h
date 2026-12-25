@@ -9,6 +9,7 @@
 // progress points to) through some sixty private layouts; these are their union. Hand-owned
 // (librarian).
 
+#include "game/course_data.h"
 #include "types.h"
 #include "game/quat.h"
 #include "dol/av_model_archive.h"
@@ -51,7 +52,7 @@ typedef struct TrackResult {
     s32 any;
     Vec3 center_push;
     u32 wall_side_flags;
-    void *segments[4];      /* a track segment of any shape */
+    CourseTrackNode *segments[4];      /* a track segment of any shape */
     f32 widths[4];
     u32 masks[4];
     s32 ids[4];
@@ -68,7 +69,7 @@ typedef struct TrackQuery {
 /* key positions of the last ten track nodes whose curves were evaluated (coli_apply_node_curves) */
 typedef struct CurveCache {
     u32 count;
-    void *nodes[10];
+    CourseTrackNode *nodes[10];
     s32 cursors[10][9];
 } CurveCache;
 
