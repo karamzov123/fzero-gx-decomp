@@ -1,3 +1,4 @@
+#include "game/race_mode.h"
 #include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/alloc_api.h"
@@ -389,7 +390,7 @@ static void title_start_movie_or_demo(void) {
     }
     movie_display.opening = (movie_display.opening + 1) & 3;
     if (mode_next_submode == SMD_TITLE_DEMO) {
-        game_set_race_mode(6);
+        game_set_race_mode(RACE_MODE_NO_RECORD);
         game_init_race_state(0, 3, 1, title_demo_course, 10, 30, 0);
         game_set_player_cars(0, 0, 0, 0);
         game_request_start(title_demo_race_setup, 1);

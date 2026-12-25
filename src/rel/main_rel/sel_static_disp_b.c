@@ -1,3 +1,4 @@
+#include "game/race_mode.h"
 #include "rel/main_rel/enemy_ctrl_b_api.h"
 #include "rel/main_rel/ranking_api.h"
 #include "rel/main_rel/face_api.h"
@@ -299,21 +300,21 @@ void result_draw_race_mode_label(u32 unused, s32 pos_y, u32 view) {
         mode = 7;
     } else {
         switch (game_race_state.mode) {
-        case 1:
+        case RACE_MODE_GRAND_PRIX:
             switch (game_race_state.cup) {
-            case 1: mode = 0; break;
-            case 2: mode = 1; break;
-            case 3: mode = 2; break;
+            case RACE_MODE_GRAND_PRIX: mode = 0; break;
+            case RACE_MODE_TIME_ATTACK: mode = 1; break;
+            case RACE_MODE_PRACTICE: mode = 2; break;
             case 4: mode = 3; break;
-            case 5: mode = 4; break;
+            case RACE_MODE_STORY: mode = 4; break;
             default: mode = 0; break;
             }
             break;
-        case 0:
-        case 6:
+        case RACE_MODE_VS_BATTLE:
+        case RACE_MODE_NO_RECORD:
             mode = 5;
             break;
-        case 2:
+        case RACE_MODE_TIME_ATTACK:
             mode = 6;
             break;
         default:
@@ -489,7 +490,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
 
     rank = result_get_rank(view);
     if (rank != -1) {
-        if (game_race_state.mode == 2) {
+        if (game_race_state.mode == RACE_MODE_TIME_ATTACK) {
             if (rank == 0) {
                 packet = sprite_default_packet;
                 upper_image = IMAGE_ID(0x9730);
@@ -965,7 +966,7 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
     u8 slot_count;
     s32 separator_count;
 
-    if (game_race_state.mode == 1 || game_race_state.mode == 6) {
+    if (game_race_state.mode == RACE_MODE_GRAND_PRIX || game_race_state.mode == RACE_MODE_NO_RECORD) {
     if (game_race_state.racer_count > 1) {
     packet = sprite_default_packet;
     packet.image = face_is_players_only() ? 0x9707 : 0x9706;
@@ -2607,7 +2608,7 @@ void result_draw_practice(void) {
 u32 result_get_rank(s32 index) {
     CarProgress *entry = &game_goal_record_laps[index];
 
-    if (game_race_state.mode == 2) {
+    if (game_race_state.mode == RACE_MODE_TIME_ATTACK) {
         return ranking_get_new_record_index();
     }
 

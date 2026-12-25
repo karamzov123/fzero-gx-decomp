@@ -3,8 +3,9 @@
 
 #include "types.h"
 #include "version.h"
+#include "game/story/story_script.h"
 
-/* one scenario trigger: type 0..3 are conditions, 4 is an action, 5 ends the list */
+/* one row of a chapter script; type, opcode and the operands are listed in story_script.h */
 typedef struct StoryTrigger {
     u16 type;
     u16 opcode;
@@ -32,13 +33,16 @@ typedef struct StoryChapter {
     char *story[STORY_LANGUAGES];
 } StoryChapter;
 
+#define STORY_RESULT_CLEAR 0x80000000
+#define STORY_RESULT_FAIL 0x40000000
+
 /* scenario state for the trigger functions (.bss 0x48) */
 typedef struct StoryContext {
     u32 done[0x80];
     s32 timers[8];
     s32 counters[8];
-    u32 flags240;
-    u32 flags244;
+    u32 event_flags;
+    u32 result_flags; /* STORY_RESULT_x */
     s16 difficulty;
     u32 unused_word;
 } StoryContext;

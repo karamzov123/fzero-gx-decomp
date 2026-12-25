@@ -1,3 +1,4 @@
+#include "game/race_mode.h"
 #include "game/course_id.h"
 #include "game/flag_bit.h"
 #include "rel/main_rel/sel_static_api.h"
@@ -806,36 +807,36 @@ void sel_setup_race(void) {
     switch (race_select.mode) {
     case 9:
     case 11:
-        game_set_race_mode(6);
+        game_set_race_mode(RACE_MODE_NO_RECORD);
         break;
-    case 0:
-        game_set_race_mode(0);
+    case RACE_MODE_VS_BATTLE:
+        game_set_race_mode(RACE_MODE_VS_BATTLE);
         if (race_select.car_num > 4) {
-            game_set_race_mode(6);
+            game_set_race_mode(RACE_MODE_NO_RECORD);
         }
         if (race_select.player_num < 2) {
-            game_set_race_mode(3);
+            game_set_race_mode(RACE_MODE_PRACTICE);
         }
         v = race_select.car_num;
         race_select.car_num = CLAMP_LOW_FIRST(v, 1, 4);
         v = race_select.player_num;
         race_select.player_num = CLAMP_LOW_FIRST(v, 1, 4);
         break;
-    case 1:
-        game_set_race_mode(1);
+    case RACE_MODE_GRAND_PRIX:
+        game_set_race_mode(RACE_MODE_GRAND_PRIX);
         course = race_select.cup & 0xFF;
         break;
-    case 3:
+    case RACE_MODE_PRACTICE:
         if (race_select.practice_lap_num == 0) {
-            game_set_race_mode(3);
+            game_set_race_mode(RACE_MODE_PRACTICE);
         } else {
-            game_set_race_mode(6);
+            game_set_race_mode(RACE_MODE_NO_RECORD);
             game_set_start_flags(0x4000010);
         }
         game_clear_start_flags(0x20000);
         break;
     default:
-        game_set_race_mode(2);
+        game_set_race_mode(RACE_MODE_TIME_ATTACK);
         break;
     }
 
@@ -846,7 +847,7 @@ void sel_setup_race(void) {
         game_init_race_state(0, n, n, course, 10, car_count_or_course, 0);
     } else {
         lap_count = 3;
-        if (race_select.mode == 0) {
+        if (race_select.mode == RACE_MODE_VS_BATTLE) {
             lap_count = race_select.vs_lap_num;
             if (race_select.cpu_on == 1) {
                 car_count_or_course = 4;
@@ -867,7 +868,7 @@ void sel_setup_race(void) {
             } else {
                 game_clear_start_flags(0x8000);
             }
-        } else if (race_select.mode == 3) {
+        } else if (race_select.mode == RACE_MODE_PRACTICE) {
             lap_count = race_select.practice_lap_num;
             car_count_or_course = (race_select.cpu_num + race_select.player_num) & 0xFF;
             if (race_select.practice_restore_on == 1) {
@@ -1138,7 +1139,7 @@ void sel_mode_main(void) {
             if (delta > 0) {
                 sel_go_to_course_screen();
                 race_select.show_button_guide = 0;
-                if (race_select.mode == 1) {
+                if (race_select.mode == RACE_MODE_GRAND_PRIX) {
                     race_select.flags |= 0x400000;
                 }
             }
@@ -1205,7 +1206,7 @@ void sel_course_init(void) {
     fade_begin(1, sel_fade_frames, sel_draw_event_manager);
     sel_screen_frame_counter = 0;
 #if VERSION != VERSION_JPN
-    if (race_select.mode == 2 || race_select.mode == 10) {
+    if (race_select.mode == RACE_MODE_TIME_ATTACK || race_select.mode == 10) {
         ghost_clear_race_ghosts();
     }
 #endif
@@ -1230,7 +1231,7 @@ void sel_course_init(void) {
         st2->cup = 6;
     }
     sel_validate_course_cursor(&race_select);
-    if (race_select.mode != 1) {
+    if (race_select.mode != RACE_MODE_GRAND_PRIX) {
         load_queue_reset_aram_cursor();
         bitmap_cache_open(3, 0);
     }
@@ -1268,7 +1269,7 @@ static inline void sel_step_course_timers(void) {
 /* Starts the flash and growth of the decided course, and arms the secret music if the buttons for it are held. */
 static inline void sel_start_course_decision(void) {
     if (sel_course_enlarge_timer == 0) {
-        if (race_select.mode != 2 && race_select.mode != 10) {
+        if (race_select.mode != RACE_MODE_TIME_ATTACK && race_select.mode != 10) {
             sel_course_enlarge_timer = 60;
         } else {
             sel_course_enlarge_timer = 1;
@@ -1333,7 +1334,7 @@ void sel_course_main(void) {
         mode_next_submode = old;
         return;
     }
-    if ((2 == race_select.mode) || race_select.mode == 10) {
+    if ((race_select.mode == RACE_MODE_TIME_ATTACK) || race_select.mode == 10) {
         old = ghost_update_list_load() == 0;
         list_ready = old;
     } else {
@@ -1504,7 +1505,7 @@ void sel_course_main(void) {
         }
     } else {
         if (list_ready != 0) {
-            if (race_select.mode == 1) {
+            if (race_select.mode == RACE_MODE_GRAND_PRIX) {
                 switch (ret) {
                 case 0:
                     sel_update_cup_menu(&race_select);
@@ -1625,7 +1626,7 @@ void sel_course_main(void) {
                     }
                     break;
                 case 1:
-                    if ((2 == race_select.mode) && PAD_BIT(pad_buttons[0].pressed.buttons, 11) != 0) {
+                    if ((race_select.mode == RACE_MODE_TIME_ATTACK) && PAD_BIT(pad_buttons[0].pressed.buttons, 11) != 0) {
                         ghost_start_list_load();
                     } else {
                         sel_update_course_menu(&race_select);
@@ -1700,7 +1701,7 @@ void sel_course_exit(void) {
         sel_course_resets_mode = 0;
         race_select.mode = -1;
     }
-    if (race_select.mode != 1) {
+    if (race_select.mode != RACE_MODE_GRAND_PRIX) {
         bitmap_cache_close(3);
     }
     sel_wait_for_loads();
@@ -2130,7 +2131,7 @@ void sel_machine_main(void) {
         fade_begin(0, fade_frames, sel_draw_event_manager);
         sel_screen_frame_counter = 0;
         sels_save_screen_change_time();
-        if (race_select.mode == 1) {
+        if (race_select.mode == RACE_MODE_GRAND_PRIX) {
             sound_fade_flags |= 0x24;
         }
     } else if (status == -1) {
@@ -2631,12 +2632,12 @@ void sel_config_init(void) {
         sels_clear_emb_projections();
         sels_clear_emblem_car_models();
         sel_setup_emblem_projection(car_get_own_player_index(), game_get_machine_records_ptr(), 1);
-    } else if (race_select.mode == 3 || race_select.mode == 2) {
+    } else if (race_select.mode == RACE_MODE_PRACTICE || race_select.mode == RACE_MODE_TIME_ATTACK) {
         sels_clear_emblem_car_models();
         sels_clear_emb_projections();
         sel_setup_emblem_projection(0, game_get_machine_records_ptr(), 1);
         emb_projection_enable_draw();
-    } else if (race_select.mode == 0) {
+    } else if (race_select.mode == RACE_MODE_VS_BATTLE) {
         sels_clear_emblem_car_models();
         sels_clear_emb_projections();
         for (j = 0; j < 4; j++) {
@@ -3076,7 +3077,7 @@ void sel_config_main(void) {
         mode_next_submode = v;
         return;
     }
-    if (!(gs->flags & 0x40000000) && race_select.mode == 0) {
+    if (!(gs->flags & 0x40000000) && race_select.mode == RACE_MODE_VS_BATTLE) {
         switch (sel_get_screen_step(&race_select, mode_current_submode)) {
         case 0:
             result = sels_update_machine_config(&sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
@@ -3134,7 +3135,7 @@ void sel_config_main(void) {
             }
             break;
         }
-    } else if (!(gs->flags & 0x40000000) && race_select.mode == 3) {
+    } else if (!(gs->flags & 0x40000000) && race_select.mode == RACE_MODE_PRACTICE) {
         switch (sel_get_screen_step(&race_select, mode_current_submode)) {
         case 0:
             result = sels_update_machine_config(&sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
@@ -4679,7 +4680,7 @@ inline int sel_is_cup_available(s16 cup) {
             }
         }
         if (cup == 5) {
-            if (game_progress_is_ax_cup_unlocked(race_select.mode == 1) != 0) {
+            if (game_progress_is_ax_cup_unlocked(race_select.mode == RACE_MODE_GRAND_PRIX) != 0) {
                 return 1;
             }
         }
@@ -4693,7 +4694,7 @@ inline int sel_is_cup_available(s16 cup) {
             }
         }
         if (cup == 5) {
-            if (game_progress_is_ax_cup_unlocked(race_select.mode == 1) != 0) {
+            if (game_progress_is_ax_cup_unlocked(race_select.mode == RACE_MODE_GRAND_PRIX) != 0) {
                 return 1;
             }
         }
@@ -4799,10 +4800,10 @@ static inline void sel_cursor_step(RaceSelect *cursor, s32 dir) {
 
 void sel_validate_course_cursor(RaceSelect *cursor) {
     sel_cursor_step(cursor, 0);
-    if (race_select.mode != 1) {
+    if (race_select.mode != RACE_MODE_GRAND_PRIX) {
         sel_wait_for_loads();
     }
-    if (race_select.mode != 1 && (cursor->flags & 0x80000000) == 0) {
+    if (race_select.mode != RACE_MODE_GRAND_PRIX && (cursor->flags & 0x80000000) == 0) {
         stage_load_select(cursor->course);
     }
 }
@@ -4824,7 +4825,7 @@ void sel_update_course_menu(RaceSelect *cursor) {
             else if (PAD_BIT(pad_buttons[i].repeat.buttons, 0) || PAD_BIT(pad_buttons[i].repeat.analog, 0)) sels_save_cursor_move_time(i);
         }
     }
-    if (race_select.mode == 1) {
+    if (race_select.mode == RACE_MODE_GRAND_PRIX) {
         dir = 0;
     }
 
@@ -5133,7 +5134,7 @@ s16 sel_update_car_map(RaceSelect *setup) {
                 }
                 OSSetCurrentHeap(heap);
             }
-            if (race_select.mode != 1) {
+            if (race_select.mode != RACE_MODE_GRAND_PRIX) {
                 vehicle = setup->players[i].car;
                 if (!(race_select.flags & 0x80000000) && vehicle <= 40) {
                     load_queue_file((sels_get_rob_arc_path(vehicle, sel_rob_lod_mask)), 1);

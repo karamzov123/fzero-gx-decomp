@@ -1,3 +1,4 @@
+#include "game/race_mode.h"
 #include "game/rand.h"
 #include "rel/main_rel/alloc_api.h"
 #include "rel/main_rel/rep_memcard_api.h"
@@ -171,7 +172,7 @@ void replay_mode_read_replay(void) {
     if (ver >= 5) {
         replay_state.total_frames = replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 20);
     }
-    game_set_race_mode(6);
+    game_set_race_mode(RACE_MODE_NO_RECORD);
     game_init_race_state(0, lap_num, 1, course, 10, count, 0);
     game_set_player_cars(n, cars, colors, 0);
     game_set_player_entrants(n, replay_mode_entrants);

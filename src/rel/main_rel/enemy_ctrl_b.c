@@ -1,3 +1,4 @@
+#include "game/race_mode.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "rel/main_rel/enemy_ctrl_b_api.h"
@@ -2841,7 +2842,7 @@ void hud_draw_course_view_lap_count(u32 unused, s16 lap_count, f32 alpha) {
         return;
     }
     offset_y = 28;
-    if (game_race_state.mode != 2) {
+    if (game_race_state.mode != RACE_MODE_TIME_ATTACK) {
         offset_y = 60;
     }
 #if VERSION == VERSION_JPN

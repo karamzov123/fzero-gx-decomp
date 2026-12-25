@@ -1,3 +1,4 @@
+#include "game/race_mode.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "game/mtx34.h"
@@ -1146,7 +1147,7 @@ s32 sels_car_view_callback(SelMachineConfig *ctx, f32 unused_value)
         entry = pool + slot_index;
         if (!(entry->flags & 0x80000000)) return 0;
         if (mode_current_submode == SMD_SEL_MACHINE || mode_current_submode == SMD_SEL_CONFIG) {
-            if (mode_current_submode == SMD_SEL_MACHINE && race_select.mode == 0) return 0;
+            if (mode_current_submode == SMD_SEL_MACHINE && race_select.mode == RACE_MODE_VS_BATTLE) return 0;
             if (selected >= 8) return 0;
             if (entry->entrant.emblem_count == 0) return 0;
             mathutil_mtxA_from_mtxB_mult_right(matrix);
@@ -1166,7 +1167,7 @@ s32 sels_car_view_callback(SelMachineConfig *ctx, f32 unused_value)
                 flags = object->flags;
                 mathutil_mtxA_from_mtxB_mult_right(matrix);
                 gxutil_load_pos_nrm_mtxA();
-                if (race_select.mode == 0) {
+                if (race_select.mode == RACE_MODE_VS_BATTLE) {
                     target->lod = CARLOD_MHI;
                 } else {
                     target->flags &= ~0x200000;

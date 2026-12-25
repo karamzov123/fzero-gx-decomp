@@ -1,0 +1,15 @@
+#ifndef GAME_RACE_MODE_H
+#define GAME_RACE_MODE_H
+
+/* The kind of race (RaceState.mode, set by game_set_race_mode). RaceSelect.mode, the choice on the mode screen, uses the
+ * same first four numbers. Retail names 0 to 2 (memcard_race_mode_names). */
+enum {
+    RACE_MODE_VS_BATTLE = 0,
+    RACE_MODE_GRAND_PRIX = 1,
+    RACE_MODE_TIME_ATTACK = 2,
+    RACE_MODE_PRACTICE = 3, /* has no last lap; also a VS battle with one player */
+    RACE_MODE_STORY = 5,
+    RACE_MODE_NO_RECORD = 6, /* demos, replays, practice with a lap count, a time attack that no longer counts */
+};
+
+#endif

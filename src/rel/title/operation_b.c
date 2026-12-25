@@ -1,3 +1,4 @@
+#include "game/race_mode.h"
 #include "game/course_id.h"
 #include "rel/main_rel/sel_static_disp_c_api.h"
 #include "rel/main_rel/sel_static_disp_b_api.h"
@@ -86,7 +87,7 @@ void title_ranking_screen_update(void) {
         m = n > 36 ? 31 : (n < 31 ? 36 : n);
         title_ranking_course = m;
         title_ranking_last_course = m;
-        game_set_race_mode(6);
+        game_set_race_mode(RACE_MODE_NO_RECORD);
         game_init_race_state(0, 3, 1, title_ranking_last_course, 10, 10, 0);
         game_set_player_cars(0, 0, 0, 0);
         game_request_start(title_ranking_race_setup, 1);

@@ -1,3 +1,4 @@
+#include "game/race_mode.h"
 #include "rel/main_rel/ranking_api.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/sel_static_disp_b_api.h"
@@ -545,7 +546,7 @@ void result_time_init(void) {
     index = camera_get_current_view();
     result_get_rank(index);
     if (game_is_sound_enabled() != 0) {
-        if (game_race_state.mode == 2) {
+        if (game_race_state.mode == RACE_MODE_TIME_ATTACK) {
             value = result_get_rank(index);
             if (value + 1 > 30 ? 0 : value + 1 >= 1) {
                 sound_play_time_attack_place_se((u8)(value + 1));
@@ -656,14 +657,14 @@ void result_time_main(void) {
         }
     } else {
         switch (game_race_state.mode) {
-        case 1:
+        case RACE_MODE_GRAND_PRIX:
             open_race_places(1);
             break;
-        case 2:
+        case RACE_MODE_TIME_ATTACK:
             result_mode = 6;
             break;
-        case 0:
-        case 6:
+        case RACE_MODE_VS_BATTLE:
+        case RACE_MODE_NO_RECORD:
             open_race_places(3);
             break;
         default:
@@ -1342,7 +1343,7 @@ void result_practice_exit(void) {
 
 /* fzgx:begin result_to_menu_init */
 void result_to_menu_init(void) {
-    if (game_race_state.mode == 2) {
+    if (game_race_state.mode == RACE_MODE_TIME_ATTACK) {
         game_start_prize_message_in_game();
     }
     memcard_init_game_save();

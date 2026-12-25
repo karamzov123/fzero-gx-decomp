@@ -1,3 +1,4 @@
+#include "game/race_mode.h"
 #include "game/language.h"
 #include "game/main_rel/ax_course_record.h"
 #include "rel/main_rel/_prolog_d_api.h"
@@ -215,7 +216,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
     s32 id;
 
     if (game_race_state.flags & 0x1000) return;
-    if (game_race_state.mode == 2) start = 0;
+    if (game_race_state.mode == RACE_MODE_TIME_ATTACK) start = 0;
     else if (game_race_state.flags & 0x4000000) start = 0;
     else start = 300;
 
@@ -224,7 +225,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
     image_height = bitmap_get_image_height(0x941D);
     ranking_get_course_records(game_race_state.course_id, &rank1.record, &rank2.record, &rank3.record);
     if (rank1.record.time > (record = entry->race_times[game_race_state.race_index]) || record < game_race_state.target_time) {
-        if (game_race_state.mode == 2 && ghost_get_result()) {
+        if (game_race_state.mode == RACE_MODE_TIME_ATTACK && ghost_get_result()) {
             other = bitmap_get_image_height(IMAGE_ID(0x9420));
             y = 240.0f - (half_height / 2) - (image_height / 2);
             otherY = 240.0f + (half_height / 2) + (other / 2);
@@ -234,11 +235,11 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             otherY = 240.0f + (half_height / 2) + (other / 2);
         }
     } else {
-        if (game_race_state.mode == 2 && ghost_get_result()) { y = 240; otherY = 0; }
+        if (game_race_state.mode == RACE_MODE_TIME_ATTACK && ghost_get_result()) { y = 240; otherY = 0; }
         else { y = 240; otherY = 0; }
     }
 
-    if (game_race_state.mode == 2 && ghost_get_result()) {
+    if (game_race_state.mode == RACE_MODE_TIME_ATTACK && ghost_get_result()) {
         s32 elapsed = 480 - end_timer;
 
         fade = CLAMP_LOW_FIRST(elapsed / 120.0f, 0.0f, 1.0f);
@@ -316,7 +317,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
         }
     }
 
-    if (game_race_state.mode == 2) {
+    if (game_race_state.mode == RACE_MODE_TIME_ATTACK) {
         view_player = &game_race_state.players[car_get_body(view)->index];
         bad = 0;
         sels_find_cup_course(game_race_state.course_id, &cup, &index);

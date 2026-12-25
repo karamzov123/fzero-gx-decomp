@@ -1,5 +1,6 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "game/race_mode.h"
 #include "game/course_id.h"
 #include "game/replay_event_names.h"
 #include "rel/main_rel/sprite_api.h"
@@ -415,7 +416,7 @@ void operation_read_replay(s32 starts_race) {
         replay_state.controller_kinds[k] = read_value + 1;
     }
     if (starts_race != 0) {
-        game_set_race_mode(6);
+        game_set_race_mode(RACE_MODE_NO_RECORD);
         game_init_race_state(0, 3, 1, a, 10, count, 0);
         game_set_player_cars(n, player_cars, car_colors, 0);
         game_set_player_entrants(n, info);
@@ -639,7 +640,7 @@ void license_card_update(void) {
         default:
             course = COURSE_SONIC_OVAL;
         }
-        game_set_race_mode(6);
+        game_set_race_mode(RACE_MODE_NO_RECORD);
         game_init_race_state(0, 3, 1, course, 10, 15, 0);
         game_set_player_cars(0, 0, 0, 0);
         game_request_start(license_card_race_setup, 1);

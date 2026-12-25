@@ -1,3 +1,4 @@
+#include "game/race_mode.h"
 #include "game/course_id.h"
 #include "game/replay_event_names.h"
 #include "game/float_constants.h"
@@ -2146,7 +2147,7 @@ void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, Car
             player_count++;
     }
     if (mode_current == MD_GAME || mode_current == MD_WINNING) {
-        if (race_select.mode == 1 || race_select.mode == 3 || race_select.mode == 2) {
+        if (race_select.mode == RACE_MODE_GRAND_PRIX || race_select.mode == RACE_MODE_PRACTICE || race_select.mode == RACE_MODE_TIME_ATTACK) {
             emb_projection_init(car_emb_projection_buffer = alloc_from_heap(__OSCurrHeap, sizeof(EmbProjection), car_str_file, 0x7e2), 1);
         } else {
             emb_projection_init(car_emb_projection_buffer = alloc_from_heap(__OSCurrHeap, 4 * sizeof(EmbProjection), car_str_file, 0x7e7), 4);

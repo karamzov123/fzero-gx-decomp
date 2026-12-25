@@ -1,3 +1,4 @@
+#include "game/race_mode.h"
 #include "game/flag_bit.h"
 #include "game/screen_rect.h"
 #include "game/float_constants.h"
@@ -1514,7 +1515,7 @@ void SelCourseDisp(void *context) {
         case 1:
             flag = (background_index_by_course[state->course] == 1 || background_index_by_course[state->course] == 0x11) && (game_progress_is_music_owned(0) != 0);
             if (flag == 0 && background_index_by_course[state->course] == 4) game_progress_is_music_owned(1);
-            if (race_select.mode == 2) {
+            if (race_select.mode == RACE_MODE_TIME_ATTACK) {
                 u32 out;
                 if ((memcard_is_card_inserted(0) != 0 || memcard_is_card_inserted(1) != 0) && ghost_is_list_requested() != 0 && ghost_count_for_course() != 0) out = SEL_PAL(0x28C00000, 0x24200000);
                 else if (memcard_is_card_inserted(0) != 0 || memcard_is_card_inserted(1) != 0) out = SEL_PAL(0x28800000, 0x24400000);
@@ -1527,7 +1528,7 @@ void SelCourseDisp(void *context) {
             break;
         }
     }
-    if ((race_select.mode == 2 || race_select.mode == 0xa) && mode == 1) ghost_update_select_menu();
+    if ((race_select.mode == RACE_MODE_TIME_ATTACK || race_select.mode == 0xa) && mode == 1) ghost_update_select_menu();
 }
 /* fzgx:end SelCourseDisp */
 
@@ -3290,7 +3291,7 @@ void sel_disp_cup_menu(RaceSelect *state) {
         }
     }
     elapsed = game_frame_count - state->cursor_move_time[state->port];
-    has_ax_cup = game_progress_is_ax_cup_unlocked(race_select.mode == 1);
+    has_ax_cup = game_progress_is_ax_cup_unlocked(race_select.mode == RACE_MODE_GRAND_PRIX);
     has_diamond_cup = game_progress_is_diamond_cup_unlocked();
     {
         s32 order[5] = {0, 1, 2, 3, 4};
@@ -3679,7 +3680,7 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
 
     color = bannerColor;
     panel_x = 38;
-    if (race_select.mode != 2 && race_select.mode != 10 && sel_course_enlarge_timer != 0) {
+    if (race_select.mode != RACE_MODE_TIME_ATTACK && race_select.mode != 10 && sel_course_enlarge_timer != 0) {
         panel_x += (60 - sel_course_enlarge_timer) << 1;
         panel_x = panel_x <= 168 ? panel_x : 168;
     }
