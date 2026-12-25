@@ -2644,7 +2644,7 @@ void phys_print_flags_at_obj(PhysObj *obj, Cb print) {
     s16 x;
 
     mathutil_mtxA_from_mtxB(obj, print);
-    mathutil_mtxA_project_to_screen_culled(&(obj)->pos, &out.screen_x, get_perspective_tan());
+    mathutil_mtxA_project_to_screen_culled(&obj->pos, &out.screen_x, get_perspective_tan());
     y = out.screen_y;
     x = out.screen_x;
     {

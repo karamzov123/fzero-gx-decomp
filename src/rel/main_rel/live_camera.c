@@ -2305,7 +2305,7 @@ void live_camera_init_offset_shot(LiveCamera *c)
     car_get_body_mtx(c->car_index, &c->follow_mtx);
     car_get_pos(c->car_index, &a);
     mathutil_mtxA_set_3x3(c->follow_mtx);
-    mathutil_mtxA_set_translate((Vec3 *)(void *)&a);
+    mathutil_mtxA_set_translate(&a);
     mathutil_mtxA_tf_point(&live_camera_offset_shot_positions[c->shot_preset].offset, &c->pos);
     c->intr = a;
     car_get_ground_normal(c->car_index, &b);
@@ -2345,7 +2345,7 @@ void live_camera_update_offset_shot(LiveCamera *cam) {
     car_get_ground_normal(cam->car_index, &ground_normal);
     mathutil_mtxA_set_3x3(car_body_mtx);
 
-    mathutil_mtxA_set_translate((Vec3 *)(void *)&car_pos);
+    mathutil_mtxA_set_translate(&car_pos);
     mathutil_mtxA_tf_point(&live_camera_offset_shot_positions[cam->shot_preset].offset, &cam->pos);
 
     cam->intr = car_pos;

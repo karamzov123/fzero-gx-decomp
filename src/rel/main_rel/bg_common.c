@@ -978,7 +978,7 @@ extern void avline_set_line_width(u8 line_width);
 
 #endif  // GAME_MAIN_REL_BG_COMMON_TYPES_H
 
-extern void starter_compo_read_done_callback(void);
+extern void starter_compo_read_done_callback(uintptr_t request);
 
 void Starter(void *countdown) {
     StarterRecord *rec;
@@ -1063,7 +1063,7 @@ void Starter(void *countdown) {
         index = CLAMP_LOW_FIRST(compo_frame, 0, 209);
         DCInvalidateRange(dest, starter_compo_sizes[index]);
         ARQPostRequest(&starter_compo_arq_request, 0, 1, 1, starter_compo_aram_addrs[index],
-            starter_compo_jpeg, starter_compo_sizes[index], (ARQCallback)starter_compo_read_done_callback);
+            starter_compo_jpeg, starter_compo_sizes[index], starter_compo_read_done_callback);
     }
 }
 
@@ -1657,7 +1657,7 @@ s32 starter_compo_decode_thread(void) {
     return 0;
 }
 
-void starter_compo_read_done_callback(void) {
+void starter_compo_read_done_callback(uintptr_t request) {
     if (OSIsThreadTerminated(&starter_compo_thread) == 0 || starter_compo_state == 2) {
         return;
     }

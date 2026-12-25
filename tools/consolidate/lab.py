@@ -52,7 +52,9 @@ def dis(L,text,fn,v='GFZE01'):
     with tempfile.TemporaryDirectory() as td:
         o=L.U.compile(text,td)
         if None in o.values(): return ['NOCOMPILE']
-        o=subprocess.run(['build/r2/GFZE01/build/binutils/powerpc-eabi-objdump','-d','--disassemble='+fn,f'{td}/{v}.o'],capture_output=True,text=True).stdout
+        objdump='build/r2/GFZE01/build/binutils/powerpc-eabi-objdump'
+        if not __import__('os').path.exists(objdump): objdump='build/binutils/powerpc-eabi-objdump'
+        o=subprocess.run([objdump,'-d','--disassemble='+fn,f'{td}/{v}.o'],capture_output=True,text=True).stdout
         return [_re.sub(r'^\s*\w+:\t[0-9a-f ]+\t','',l) for l in o.split('\n')[7:] if l.strip()]
 def show(L,text,fn,n=1):
     first=L.U.first; L.U.first=[]; a=dis(L,L.text,fn); L.U.first=first  # the reference has the old headers

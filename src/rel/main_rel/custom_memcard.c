@@ -14,7 +14,7 @@
 
 #include "game/main_rel/custom_memcard_types.h"
 
-void CustomMemcardMain(void);
+void CustomMemcardMain(void *context);
 void CustomMemcardDisp(void *context);
 void custom_memcard_game_init(void);
 void custom_memcard_game_process(void);
@@ -87,12 +87,12 @@ void custom_memcard_init(TaskManager *main_manager, TaskManager *disp_manager) {
     custom_memcard_main_event_manager = main_manager;
     custom_memcard_disp_event_manager = disp_manager;
     event_set_manager(main_manager);
-    custom_memcard_main_event_id = event_set("CustomMemcardMain", (TaskCallback)CustomMemcardMain, 0, 8);
+    custom_memcard_main_event_id = event_set("CustomMemcardMain", CustomMemcardMain, 0, 8);
     event_set_manager(disp_manager);
     custom_memcard_disp_event_id = event_set("CustomMemcardDisp", CustomMemcardDisp, 0, 8);
 }
 
-void CustomMemcardMain(void) {
+void CustomMemcardMain(void *context) {
     if (custom_memcard_next_state >= 0) {
         s32 state = custom_memcard_next_state;
         custom_memcard_next_state = -1;

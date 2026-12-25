@@ -140,7 +140,7 @@ s32 ghost_eval_pos(s32 i, V3 *out);
 s32 ghost_eval_mtx(s32 i, void *mtx);
 s32 ghost_eval_time_diff(s32 idx, s32 *out);
 void ghost_pack_pos(u32 *out, u32 *x, u32 *y, u32 *z);
-void ghost_aram_done(void);
+void ghost_aram_done(uintptr_t request);
 void ghost_make_quats(u32 count, Quat *quats, const u8 *pitch, const s16 *yaw, const u8 *roll);
 extern void mathutil_mtxA_rotate_z(s32 value);
 extern void mathutil_mtxA_rotate_y(s32 value);
@@ -3355,7 +3355,7 @@ void ghost_clear_list(s32 unused) {
 
 // Set the transfer completion flag for the asynchronous callback.
 
-void ghost_aram_done(void) {
+void ghost_aram_done(uintptr_t request) {
     ghost_aram_transfer_done = 1;
 }
 
@@ -3372,7 +3372,7 @@ void ghost_write_aram(u32 aramAddr, GhostData *buf, u32 len) {
     while (ARGetDMAStatus() != 0) {
     }
     DCFlushRange(buf, len);
-    ARQPostRequest(&request, 1, 0, 1, (uintptr_t)buf, aramAddr, len, (ARQCallback)ghost_aram_done);
+    ARQPostRequest(&request, 1, 0, 1, (uintptr_t)buf, aramAddr, len, ghost_aram_done);
     while (ghost_aram_transfer_done == 0) {
     }
     ARQSetChunkSize(result);
@@ -3392,7 +3392,7 @@ static inline void ghost_read_aram(GhostData *buf, u32 addr, u32 len) {
     while (ARGetDMAStatus() != 0) {
     }
     DCInvalidateRange(buf, len);
-    ARQPostRequest(&work, 1, 1, 1, addr, (uintptr_t)buf, len, (ARQCallback)ghost_aram_done);
+    ARQPostRequest(&work, 1, 1, 1, addr, (uintptr_t)buf, len, ghost_aram_done);
     // The completion flag is set asynchronously by ghost_aram_done.
     while (ghost_aram_transfer_done == 0) {
     }

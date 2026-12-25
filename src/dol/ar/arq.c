@@ -50,7 +50,7 @@ void __ARQServiceQueueLo(void) {
 }
 
 // __ARQCallbackHack: empty in retail (single blr).
-void __ARQCallbackHack(void) {
+void __ARQCallbackHack(uintptr_t request) {
 }
 
 
@@ -114,7 +114,7 @@ void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, uint
     if (callback) {
         request->callback = callback;
     } else {
-        request->callback = (ARQCallback)&__ARQCallbackHack;
+        request->callback = &__ARQCallbackHack;
     }
     enabled = OSDisableInterrupts();
     switch (priority) {
