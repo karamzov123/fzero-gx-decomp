@@ -68,6 +68,12 @@
 #include "rel/main_rel/sel_static_api.h"
 #include "game/language.h"
 
+/* game_progress.ghost_flags, one byte for each course */
+#define STAFF_GHOST_IN_SHOP 0x1
+#define STAFF_GHOST_SEEN 0x2  /* no longer marked as new */
+#define STAFF_GHOST_OWNED 0x4
+#define STAFF_GHOST_BEATEN 0x8
+
 typedef struct {
     u32 bits_0_31;  // 3 loads, 2 stores
     u32 bits_32_63;  // 4 loads, 3 stores
@@ -3511,7 +3517,7 @@ void ghost_add_staff_ghost_to_shop(s32 course) {
 
     sels_find_cup_course(course, &a, &b);
     index = (a - 1) * 6 + b;
-    game_progress.ghost_flags[index] |= 1;
+    game_progress.ghost_flags[index] |= STAFF_GHOST_IN_SHOP;
 }
 
 // Tests the record flag selected by the supplied ghost identifier.
@@ -3523,7 +3529,7 @@ s32 ghost_is_staff_ghost_in_shop(s32 course) {
 
     sels_find_cup_course(course, &a, &b);
     index = (a - 1) * 6 + b;
-    return game_progress.ghost_flags[index] & 1;
+    return game_progress.ghost_flags[index] & STAFF_GHOST_IN_SHOP;
 }
 
 // Marks the staff ghost of a course as no longer new (bit 2).
@@ -3535,7 +3541,7 @@ void ghost_clear_staff_ghost_new(s32 course) {
 
     sels_find_cup_course(course, &a, &b);
     index = (a - 1) * 6 + b;
-    game_progress.ghost_flags[index] |= 2;
+    game_progress.ghost_flags[index] |= STAFF_GHOST_SEEN;
 }
 
 u32 ghost_is_staff_ghost_new_cleared(s32 course) {
@@ -3545,7 +3551,7 @@ u32 ghost_is_staff_ghost_new_cleared(s32 course) {
 
     sels_find_cup_course(course, &out_a, &out_b);
     index = (out_a - 1) * 6 + out_b;
-    return game_progress.ghost_flags[index] & 2;
+    return game_progress.ghost_flags[index] & STAFF_GHOST_SEEN;
 }
 
 // Marks the staff ghost of a course as owned (bit 4).
@@ -3557,7 +3563,7 @@ void ghost_set_staff_ghost_owned(s32 course) {
 
     sels_find_cup_course(course, &record_group, &record_index);
     flag_index = (record_group - 1) * 6 + record_index;
-    game_progress.ghost_flags[flag_index] |= 4;
+    game_progress.ghost_flags[flag_index] |= STAFF_GHOST_OWNED;
 }
 
 // True if the staff ghost of a course is owned (bit 4).
@@ -3569,7 +3575,7 @@ s32 ghost_is_staff_ghost_owned(s32 course) {
 
     sels_find_cup_course(course, &a, &b);
     index = (a - 1) * 6 + b;
-    return game_progress.ghost_flags[index] & 4;
+    return game_progress.ghost_flags[index] & STAFF_GHOST_OWNED;
 }
 
 // Marks the staff ghost of a course as beaten.
@@ -3582,7 +3588,7 @@ void ghost_set_staff_ghost_beaten(s32 course) {
     sels_find_cup_course(course, &a, &b);
     index = (a - 1) * 6 + b;
     OSReport("cid: %d  rid: %d  array_num: %d\n", a, b, index);
-    game_progress.ghost_flags[index] |= 8;
+    game_progress.ghost_flags[index] |= STAFF_GHOST_BEATEN;
 }
 
 // True if the staff ghost of the course was beaten.
@@ -3594,7 +3600,7 @@ s32 ghost_is_staff_ghost_beaten(s32 course) {
 
     sels_find_cup_course(course, &group, &entry);
     index = (group - 1) * 6 + entry;
-    return game_progress.ghost_flags[index] & 8;
+    return game_progress.ghost_flags[index] & STAFF_GHOST_BEATEN;
 }
 
 s32 ghost_is_too_big_to_save(void) {

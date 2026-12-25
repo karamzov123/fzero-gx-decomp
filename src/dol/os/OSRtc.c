@@ -5,6 +5,11 @@
 #include <dolphin/os/OSInterrupt.h>
 #include <dolphin/os/OSRtc.h>
 
+/* OSSram.flags */
+#define SRAM_VIDEO_MODE 0x3
+#define SRAM_STEREO 0x4
+#define SRAM_PROGRESSIVE 0x80
+
 #define RTC_CMD_READ 0x20000000
 #define RTC_CMD_WRITE 0xa0000000
 #define RTC_SRAM_ADDR 0x00000100
@@ -112,8 +117,8 @@ BOOL UnlockSram(BOOL commit, u32 offset) {
     if (commit) {
         if (offset == 0) {
             OSSram *sram = (OSSram *)Scb.sram;
-            if (2u < (sram->flags & 3)) {
-                sram->flags &= ~3;
+            if (2u < (sram->flags & SRAM_VIDEO_MODE)) {
+                sram->flags &= ~SRAM_VIDEO_MODE;
             }
             sram->checkSum = sram->checkSumInv = 0;
             for (p = (u16 *)&sram->counterBias; p < (u16 *)(Scb.sram + sizeof(OSSram)); p++) {
@@ -181,7 +186,7 @@ u32 OSGetSoundMode(void) {
     u32 mode;
 
     sram = __OSLockSram();
-    mode = (sram->flags & 0x4) ? 1 : 0;
+    mode = (sram->flags & SRAM_STEREO) ? 1 : 0;
     __OSUnlockSram(FALSE);
     return mode;
 }
@@ -191,7 +196,7 @@ u32 OSGetProgressiveMode(void) {
     u32 mode;
 
     sram = __OSLockSram();
-    mode = (sram->flags & 0x80) >> 7;
+    mode = (sram->flags & SRAM_PROGRESSIVE) >> 7;
     __OSUnlockSram(FALSE);
     return mode;
 }
@@ -200,13 +205,13 @@ void OSSetProgressiveMode(u32 mode) {
     OSSram *sram;
 
     mode <<= 7;
-    mode &= 0x80;
+    mode &= SRAM_PROGRESSIVE;
     sram = __OSLockSram();
-    if (mode == (sram->flags & 0x80)) {
+    if (mode == (sram->flags & SRAM_PROGRESSIVE)) {
         __OSUnlockSram(FALSE);
         return;
     }
-    sram->flags &= ~0x80;
+    sram->flags &= ~SRAM_PROGRESSIVE;
     sram->flags |= mode;
     __OSUnlockSram(TRUE);
 }

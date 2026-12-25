@@ -2059,7 +2059,7 @@ void effect_update_car_belt(EffectObject *self) {
     f32 t;
     s32 age;
 
-    self->state = 2;
+    self->state = EFFECT_ACTIVE;
     car_get_pos(self->car_index, pos);
     car_get_body_mtx(self->car_index, mtx);
 
@@ -4028,7 +4028,7 @@ int effect_update_hboard_plane_impl(EffectObject *self) {
 
     c = ++effect_hboard_plane_count;
     if (c > 1) {
-        self->state = 3;
+        self->state = EFFECT_REMOVE;
     }
     car_get_pos(self->car_index, a);
     car_get_body_mtx(self->car_index, b);
@@ -4806,14 +4806,14 @@ void effect_update_car_break_smoke(EffectObject *effect) {
     s32 count;
     s32 timer;
 
-    o->state = 2;
+    o->state = EFFECT_ACTIVE;
     count = effect_smoke_count + 1;
     effect_smoke_count = count;
     if (count > 0x96) {
-        o->state = 3;
+        o->state = EFFECT_REMOVE;
     }
     if (camera_is_sphere_visible(&o->pos, o->scale) == 0) {
-        o->state = 3;
+        o->state = EFFECT_REMOVE;
     }
     factor = 1.0f - o->drag;
     o->vel.x *= factor;

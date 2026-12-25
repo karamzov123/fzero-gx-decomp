@@ -1,6 +1,14 @@
+#include "dol/trk/messages.h"
 #include "dol/trk.h"
 #include "msl/file_callbacks.h"
 #include "types.h"
+
+/* how TRKOpenFile opens a file */
+#define FILE_READ 0x1
+#define FILE_WRITE 0x2
+#define FILE_APPEND 0x4
+#define FILE_BINARY 0x8
+#define FILE_CREATE 0x10
 
 #include "msl/file.h"
 
@@ -111,36 +119,36 @@ int __open_file(const char *name, FileMode *mode, FILE *file) {
     flags = 0;
     switch (open_mode) {
     case 0:
-        flags |= 1;
+        flags |= FILE_READ;
         break;
     case 2:
-        flags |= 2;
+        flags |= FILE_WRITE;
         break;
     case 1:
-        flags |= 4;
+        flags |= FILE_APPEND;
         break;
     }
     switch (io_mode) {
     case 1:
-        flags |= 1;
+        flags |= FILE_READ;
         break;
     case 2:
-        flags |= 2;
+        flags |= FILE_WRITE;
         break;
     case 6:
-        flags |= 4;
+        flags |= FILE_APPEND;
         break;
     case 3:
-        flags |= 0x12;
+        flags |= FILE_WRITE | FILE_CREATE;
         break;
     case 7:
-        flags |= 7;
+        flags |= FILE_READ | FILE_WRITE | FILE_APPEND;
         break;
     }
     if (binary_io == 1) {
-        flags |= 8;
+        flags |= FILE_BINARY;
     }
-    result = TRKOpenFile(0xD2, name, flags, file);
+    result = TRKOpenFile(TRK_MSG_OPEN_FILE, name, flags, file);
     switch (result) {
     case 0:
         return 0;
@@ -157,7 +165,7 @@ int __close_file(u32 handle) {
     if (GetTRKConnected() == 0) {
         return 1;
     }
-    result = TRKCloseFile(0xD3, handle);
+    result = TRKCloseFile(TRK_MSG_CLOSE_FILE, handle);
     switch (result) {
     case 0:
         return 0;

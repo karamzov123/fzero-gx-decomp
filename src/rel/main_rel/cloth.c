@@ -29,6 +29,9 @@
 #include "fpscr.h"
 #include "rel/main_rel/task_manager.h"
 
+/* ClothNode.flags */
+#define CLOTH_NODE_FIXED 0x1  /* held by the model, never moved */
+
 typedef struct { u32 model_count; char name[0x100]; } ClothTestModel;
 
 /* The cloth test's state (cloth_test_state..8527C below): the model table, the cloth's nodes (0x44 bytes: flags, kind,
@@ -138,7 +141,7 @@ void cloth_calc_task(void *context) {
     }
     if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_UP)) {
         cloth_test_mode = (cloth_test_mode + 4) % 3;
-        if (obj->flags & 0x10) {
+        if (obj->flags & AV_MODEL_EFFECTIVE) {
             u32 i;
             u32 j;
             for (i = 0; i < cloth_node_count; i++) {
@@ -151,7 +154,7 @@ void cloth_calc_task(void *context) {
         }
     } else if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_DOWN)) {
         cloth_test_mode = (cloth_test_mode + 2) % 3;
-        if (obj->flags & 0x10) {
+        if (obj->flags & AV_MODEL_EFFECTIVE) {
             u32 i;
             u32 j;
             for (i = 0; i < cloth_node_count; i++) {
@@ -163,7 +166,7 @@ void cloth_calc_task(void *context) {
             }
         }
     }
-    if (obj->flags & 0x10) {
+    if (obj->flags & AV_MODEL_EFFECTIVE) {
         switch (cloth_test_mode) {
         case 0:
         default:
@@ -212,7 +215,7 @@ void cloth_disp_task(void *context) {
     mathutil_mtxA_from_mtxB();
     gxutil_load_pos_nrm_mtxA();
     objput_draw_model_immediate(model);
-    if (!(model->flags & 0x10)) {
+    if (!(model->flags & AV_MODEL_EFFECTIVE)) {
         return;
     }
     if (cloth_test_state == 0) {
@@ -225,13 +228,13 @@ void cloth_disp_task(void *context) {
     gxutil_load_pos_nrm_mtxA();
     for (i = 0; i < cloth_link_count; i++) {
         v[0].pos = cloth_links[i].a->pos;
-        if (cloth_links[i].a->flags & 1) {
+        if (cloth_links[i].a->flags & CLOTH_NODE_FIXED) {
             { static const GXColor c = { 0xFF, 0x00, 0x00, 0xFF }; v[0].color = c; }
         } else {
             { static const GXColor c = { 0x00, 0xFF, 0x00, 0xFF }; v[0].color = c; }
         }
         v[1].pos = cloth_links[i].b->pos;
-        if (cloth_links[i].b->flags & 1) {
+        if (cloth_links[i].b->flags & CLOTH_NODE_FIXED) {
             { static const GXColor c = { 0xFF, 0x00, 0x00, 0xFF }; v[1].color = c; }
         } else {
             { static const GXColor c = { 0x00, 0xFF, 0x00, 0xFF }; v[1].color = c; }
@@ -338,19 +341,19 @@ void cloth_build_mesh(void *model) {
             }
         }
         for (k = 0, node = cloth_nodes; k < cloth_node_count; k++, node++) {
-            if (node->flags & 1) {
-                node->flags = 1;
+            if (node->flags & CLOTH_NODE_FIXED) {
+                node->flags = CLOTH_NODE_FIXED;
                 node->region = 0;
                 node->weight = 0.0f;
             } else if (node->pos.x > 16.95f) {
                 node->region = 1;
                 if (node->pos.z > 1.95 || node->pos.z < -1.95) {
-                    node->flags = 1;
+                    node->flags = CLOTH_NODE_FIXED;
                     node->weight = 0.0f;
                 }
                 if (node->pos.y > 1.5f) {
                     if (PPC_FABS(node->pos.z) > 0.5 && PPC_FABS(node->pos.z) < 0.6) {
-                        node->flags = 1;
+                        node->flags = CLOTH_NODE_FIXED;
                         node->weight = 0.0f;
                     }
                 }
@@ -454,7 +457,7 @@ void cloth_update_wave_mode(void) {
         return;
     }
     vertices = av_disp_get_effective_vertices(obj);
-    if (obj->flags & 0x10) {
+    if (obj->flags & AV_MODEL_EFFECTIVE) {
         for (i = 0; i < cloth_node_count; i++) {
             cloth_nodes[i].pos = cloth_nodes[i].rest_pos;
             for (j = 0; j < cloth_nodes[i].vertex_count; j++) {
@@ -463,7 +466,7 @@ void cloth_update_wave_mode(void) {
         }
     }
     for (i = 0; i < cloth_node_count; i++) {
-        if (cloth_nodes[i].region == 1 && (cloth_nodes[i].flags & 1) == 0) {
+        if (cloth_nodes[i].region == 1 && (cloth_nodes[i].flags & CLOTH_NODE_FIXED) == 0) {
             cloth_nodes[i].pos.x += 0.01 * mathutil_sin((s16)((game_frame_count + i * i) << 8));
             cloth_nodes[i].pos.y += 0.01 * mathutil_sin((s16)(((game_frame_count + i * i + i) << 7) + 0x4000));
             cloth_nodes[i].pos.z += 0.01 * mathutil_sin((s16)((game_frame_count + i * i * i) << 9));
@@ -505,7 +508,7 @@ void cloth_update_dangle_mode(void) {
     }
     out = av_disp_get_effective_vertices(model);
     for (i = 0, n = cloth_nodes; i < cloth_node_count; i++, n++) {
-        if (n->region == 1 && (n->flags & 1) == 0) {
+        if (n->region == 1 && (n->flags & CLOTH_NODE_FIXED) == 0) {
             n->prev_pos = n->pos;
             n->pos.y += n->step.y - 0.0013611111376020642;
             if (n->pos.y < 0.01f) {
@@ -560,7 +563,7 @@ void cloth_update_dangle_mode(void) {
         if (near) {
             da = 0.55f / da;
             db = 0.55f / db;
-            if ((a->flags & 1) == 0 && da > 1.0f) {
+            if ((a->flags & CLOTH_NODE_FIXED) == 0 && da > 1.0f) {
                 v.x = a->pos.x - cam->at.x;
                 v.y = a->pos.y - cam->at.y;
                 v.z = a->pos.z - cam->at.z;
@@ -571,7 +574,7 @@ void cloth_update_dangle_mode(void) {
                 a->pos.y = v.y + cam->at.y;
                 a->pos.z = v.z + cam->at.z;
             }
-            if ((b->flags & 1) == 0 && db > 1.0f) {
+            if ((b->flags & CLOTH_NODE_FIXED) == 0 && db > 1.0f) {
                 v.x = b->pos.x - cam->at.x;
                 v.y = b->pos.y - cam->at.y;
                 v.z = b->pos.z - cam->at.z;
@@ -590,7 +593,7 @@ void cloth_update_dangle_mode(void) {
         n->step.z = n->pos.z - n->prev_pos.z;
     }
     for (i = 0, n = cloth_nodes; i < cloth_node_count; i++, n++) {
-        if (n->region == 1 && (n->flags & 1) == 0) {
+        if (n->region == 1 && (n->flags & CLOTH_NODE_FIXED) == 0) {
             for (j = 0; j < n->vertex_count; j++) {
                 out[n->vertex_indices[j]].pos = n->pos;
             }
@@ -636,7 +639,7 @@ void cloth_update_spin_mode(void) {
     }
     out = av_disp_get_effective_vertices(model);
     for (i = 0, n = cloth_nodes; i < cloth_node_count; i++, n++) {
-        if (n->region == 1 && (n->flags & 1) == 0) {
+        if (n->region == 1 && (n->flags & CLOTH_NODE_FIXED) == 0) {
             n->prev_pos = n->pos;
             n->pos.y += n->step.y - 0.0013611111376020642;
             if (n->pos.y < 0.01f) {
@@ -646,7 +649,7 @@ void cloth_update_spin_mode(void) {
         }
     }
     for (i = 0, n = cloth_nodes; i < cloth_node_count; i++, n++) {
-        if (n->region != 1 || (n->flags & 1) != 0) {
+        if (n->region != 1 || (n->flags & CLOTH_NODE_FIXED) != 0) {
             mathutil_mtxA_from_identity();
             mathutil_mtxA_mult_right(mtx);
             mathutil_mtxA_tf_point(&n->rest_pos, &n->pos);

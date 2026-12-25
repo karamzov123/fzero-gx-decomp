@@ -944,7 +944,7 @@ void ProfileMenuDisp(void *context) {
         packet.z = 200.0f;
         packet.flags = SPRITE_CENTER;
         packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
-        if ((state->anim_flags & 0x80000000) && (state->anim_flags & 0x60000000)) {
+        if ((state->anim_flags & PROFILE_ANIM_ACTIVE) && (state->anim_flags & (PROFILE_ANIM_LEFT | PROFILE_ANIM_RIGHT))) {
             sine = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)profile_state.anim_timer / (f32)profile_state.anim_duration)));
             packet.scale_x *= 1.0f + 0.5f * sine;
             packet.scale_y *= 1.0f + 0.5f * sine;
@@ -958,7 +958,7 @@ void ProfileMenuDisp(void *context) {
         packet.z = 200.0f;
         packet.flags = SPRITE_FLIP_X | SPRITE_CENTER;
         packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
-        if ((state->anim_flags & 0x80000000) && (state->anim_flags & 0x60000000)) {
+        if ((state->anim_flags & PROFILE_ANIM_ACTIVE) && (state->anim_flags & (PROFILE_ANIM_LEFT | PROFILE_ANIM_RIGHT))) {
             sine = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)profile_state.anim_timer / (f32)profile_state.anim_duration)));
             packet.scale_x *= 1.0f + 0.3f * sine;
             packet.scale_y *= 1.0f + 0.3f * sine;
@@ -972,7 +972,7 @@ void ProfileMenuDisp(void *context) {
         packet.z = 200.0f;
         packet.flags = SPRITE_CENTER;
         packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
-        if ((state->anim_flags & 0x80000000) && (state->anim_flags & 0x60000000)) {
+        if ((state->anim_flags & PROFILE_ANIM_ACTIVE) && (state->anim_flags & (PROFILE_ANIM_LEFT | PROFILE_ANIM_RIGHT))) {
             sine = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)profile_state.anim_timer / (f32)profile_state.anim_duration)));
             packet.scale_x *= 1.0f + 0.3f * sine;
             packet.scale_y *= 1.0f + 0.3f * sine;

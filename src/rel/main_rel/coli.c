@@ -44,6 +44,12 @@
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/screen_effect_api.h"
 
+/* side_mask: the sides of a road segment that are tested; hit, seen: those that were passed */
+#define SIDE_LEFT_WALL 0x80000000  /* also 0x80000000 >> wall_index */
+#define SIDE_RIGHT_WALL 0x40000000
+#define SIDE_ROAD 0x20000000
+#define SIDE_ROAD_BACK 0x02000000  /* passed through the road from below */
+
 /* stcoli_unload */
 
 
@@ -1201,7 +1207,7 @@ static inline void coli_dispatch(Vec3 *end, Vec3 *start, u32 flags, CourseTrackN
 
 static inline s32 coli_selective(u32 flags) {
     s32 enabled = 0;
-    if (flags & 0x1800000) {
+    if (flags & (COLI_KEEP_FRAMES | COLI_ROADSIDE)) {
         if (flags & 0xF8000000) enabled = 1;
     }
     return enabled;
@@ -1359,7 +1365,7 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
         }
     }
     result = 0;
-    if ((flags & (COLI_ROAD | COLI_WALLS)) == 5) {
+    if ((flags & (COLI_ROAD | COLI_WALLS)) == (COLI_ROAD | COLI_WALLS)) {
         if (game_scene_work->coli.hits[1].flags || game_scene_work->coli.hits[2].flags) {
             rec = &game_scene_work->coli.hits[1];
             i = 0;
@@ -2142,13 +2148,13 @@ int coli_test_road_wall(Vec3 *end, Vec3 *start, Vec3 *end_local, Vec3 *start_loc
     if (side > 0.0f) {
         wall_x = -0.5f;
         wall_index = 0;
-        contact_flag = 1024;
+        contact_flag = ROAD_LEFT_WALL;
         limit = wall->left_height;
         end_beyond = wall_x >= end_local->x;
         hit = end_beyond && start_local->x >= wall_x;
     } else {
         wall_index = 1;
-        contact_flag = 2048;
+        contact_flag = ROAD_RIGHT_WALL;
         limit = wall->right_height;
         end_beyond = wall_x <= end_local->x;
         hit = end_beyond && start_local->x <= wall_x;
@@ -2161,11 +2167,11 @@ int coli_test_road_wall(Vec3 *end, Vec3 *start, Vec3 *end_local, Vec3 *start_loc
         } else {
             hit = 0;
         }
-        *side_mask |= 0x80000000U >> wall_index;
+        *side_mask |= SIDE_LEFT_WALL >> wall_index;
     }
     if (!hit && end_beyond && coli_counts_surface(ctx, wall, sect, wall_index)) {
         if (!check_height || fabsf(end_local->y) <= limit || fabsf(start_local->y) <= limit) {
-            *side_mask |= 0x80000000U >> wall_index;
+            *side_mask |= SIDE_LEFT_WALL >> wall_index;
             t = 0.0f;
             hit = 1;
         }
@@ -2184,7 +2190,7 @@ int coli_test_road_wall(Vec3 *end, Vec3 *start, Vec3 *end_local, Vec3 *start_loc
                 if (fabsf(game_scene_work->scratchVec.x) <= width - 0.1f &&
                     fabsf(game_scene_work->scratchVec.y) <= height) {
                     if (ctx != 0) ctx->cur->any = 1;
-                    *side_mask &= ~(0x80000000U >> wall_index);
+                    *side_mask &= ~(SIDE_LEFT_WALL >> wall_index);
                     hit = 0;
                     break;
                 }
@@ -2195,7 +2201,7 @@ int coli_test_road_wall(Vec3 *end, Vec3 *start, Vec3 *end_local, Vec3 *start_loc
             coli_road_wall_axis_x(&normal, side);
             if (ctx != 0) {
                 if (mathutil_vec_dot_prod(&ctx->prev->center_push, &normal) < 0.0f) {
-                    *side_mask &= ~(0x80000000U >> wall_index);
+                    *side_mask &= ~(SIDE_LEFT_WALL >> wall_index);
                     hit = 0;
                 }
             }
@@ -2257,7 +2263,7 @@ static inline int coli_counts_road(TrackQuery *ctx, CourseTrackNode *seg, s32 id
         }
         if (index >= count) return 0;
     }
-    if (flags & 0x02A00000) flags |= 0x02A00000;
+    if (flags & (COLI_ROAD_MARKS | COLI_KEEP_FRAMES | COLI_ROAD_FROM_BEHIND)) flags |= COLI_ROAD_MARKS | COLI_KEEP_FRAMES | COLI_ROAD_FROM_BEHIND;
     needed = seg->flags & (ROAD_MODULATED | ROAD_CAPSULE | ROAD_OPEN_CYLINDER | ROAD_CYLINDER | ROAD_FLAT);
     if (needed == (needed & flags)) {
         if (ctx->prev->segments[index] == seg ||
@@ -2319,7 +2325,7 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNo
     int ok;
     ColiContact *contact;
 
-    side_mask = ~0x1FFFFFFFU;
+    side_mask = SIDE_LEFT_WALL | SIDE_RIGHT_WALL | SIDE_ROAD;
     w = 0.5f;
     hit = 0;
     seen = 0;
@@ -2368,39 +2374,39 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNo
     if (!(seg->flags & ROAD_LEFT_WALL) && !(seg->flags & ROAD_RIGHT_WALL)) {
         w = 0.5f + game_scene_work->coli.half_width / scale->x;
         if ((-w > local_start.x && -w > local_end.x) || (w < local_start.x && w < local_end.x)) side_mask = 0;
-        if (game_scene_work->coli.branch_count > 1 && local_end.y > 5.0f && local_start.y > 5.0f) side_mask &= ~0x20000000;
+        if (game_scene_work->coli.branch_count > 1 && local_end.y > 5.0f && local_start.y > 5.0f) side_mask &= ~SIDE_ROAD;
     }
     if (stage_get_course_id() == COURSE_SERIAL_GAPS && game_scene_work->coli.sect >= 0x7C && game_scene_work->coli.sect <= 0x8B &&
         local_end.y > 50.0f && local_start.y > 50.0f) {
-        side_mask &= ~0x20000000;
+        side_mask &= ~SIDE_ROAD;
     }
     if (local_end.x > 0.0f) right = 0;
     /* retail reloads local_end.x here */
     if (!(*(f32 *)&local_end > 0.0f)) left = 0;
     below = 0.0f >= local_end.y;
-    if (below) side_mask &= ~0x20000000;
+    if (below) side_mask &= ~SIDE_ROAD;
     in = coli_counts_road(ctx, seg, id);
     if (!((-w > local_start.x && -w > local_end.x) || (w < local_start.x && w < local_end.x))) {
         t = local_start.y / (local_start.y - local_end.y);
         if (local_start.y >= 0.0f && below && float_is_finite(t)) {
-            seen |= 0x20000000;
-            if (up->flags == 0 || t < up->t) hit = 0x20000000;
+            seen |= SIDE_ROAD;
+            if (up->flags == 0 || t < up->t) hit = SIDE_ROAD;
         } else if (local_start.y >= local_end.y) {
             if (t <= 1.0f && 0.0f <= t && float_is_finite(t)) {
-                seen |= 0x20000000;
-                if (up->flags == 0 || t < up->t) hit = 0x20000000;
+                seen |= SIDE_ROAD;
+                if (up->flags == 0 || t < up->t) hit = SIDE_ROAD;
             }
         } else if (has_ctx && !in) {
             if (t <= 1.0f && 0.0f <= t && float_is_finite(t)) {
-                seen |= 0x02000000;
-                if (down->flags == 0 || t < down->t) hit = 0x02000000;
+                seen |= SIDE_ROAD_BACK;
+                if (down->flags == 0 || t < down->t) hit = SIDE_ROAD_BACK;
             }
         }
     }
-    if (in && below && !FLAG_BIT(hit, 29)) {
-        seen |= 0x20000000;
+    if (in && below && !FLAG_BIT(hit, 29 /* SIDE_ROAD */)) {
+        seen |= SIDE_ROAD;
         if (up->flags == 0) {
-            hit = 0x20000000;
+            hit = SIDE_ROAD;
             t = 0.0f;
         }
     }
@@ -2409,29 +2415,29 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNo
         if (!ok) ok = !(0.0f >= local_start.y);
         if (!ok || coli_counts_surface(ctx, seg, id, 29)) {
             if (!below) {
-                seen |= 0x02000000;
+                seen |= SIDE_ROAD_BACK;
                 if (down->flags == 0) {
-                    hit = 0x02000000;
+                    hit = SIDE_ROAD_BACK;
                     t = 0.0f;
                 }
             }
         }
     }
     if (hit != 0) {
-        if (FLAG_BIT(hit, 25)) {
+        if (FLAG_BIT(hit, 25 /* SIDE_ROAD_BACK */)) {
             contact = down;
         } else {
             contact = up;
         }
         psvec_sub_scale_add(&local_end, &local_start, t, &delta, &pt);
         if (PPC_FABSF(pt.x) <= w ||
-            (!FLAG_BIT(hit, 25) && (search_flags & COLI_ROAD_FROM_BEHIND) && in &&
+            (!FLAG_BIT(hit, 25 /* SIDE_ROAD_BACK */) && (search_flags & COLI_ROAD_FROM_BEHIND) && in &&
              ((pt.x > 0.0f && (seg->flags & ROAD_RIGHT_WALL) &&
                BIT_TEST_MSB(ctx->prev->masks[ctx->cur->count], 1)) ||
               (pt.x <= 0.0f && (seg->flags & ROAD_LEFT_WALL) &&
                BIT_TEST_MSB(ctx->prev->masks[ctx->cur->count], 0))))) {
             psvec_sub_scale_add(end, start, t, &delta, &contact->point);
-            if (FLAG_BIT(hit, 25)) {
+            if (FLAG_BIT(hit, 25 /* SIDE_ROAD_BACK */)) {
                 contact->normal.x = -av_system_mathutil_data->mtxA[0][1];
                 contact->normal.y = -av_system_mathutil_data->mtxA[1][1];
                 contact->normal.z = -av_system_mathutil_data->mtxA[2][1];
@@ -2466,7 +2472,7 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNo
             hit = 0;
             seen = 0;
         }
-        if (FLAG_BIT(hit, 25)) {
+        if (FLAG_BIT(hit, 25 /* SIDE_ROAD_BACK */)) {
             hit = 0;
             side_mask = 0;
         }
@@ -2490,7 +2496,7 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNo
         }
         if (-w >= local_end.x) side_mask &= 0x7FFFFFFF;
         if (right) {
-            if (coli_test_road_wall(end, start, &local_end, &local_start, seg, &scale->x, ctx, id, &side_mask, !FLAG_BIT(hit, 29), 1.0f)) {
+            if (coli_test_road_wall(end, start, &local_end, &local_start, seg, &scale->x, ctx, id, &side_mask, !FLAG_BIT(hit, 29 /* SIDE_ROAD */), 1.0f)) {
                 hit |= 0x80000000;
             }
         }
@@ -2520,7 +2526,7 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNo
         }
         if (w <= local_end.x) side_mask &= ~0x40000000;
         if (left) {
-            if (coli_test_road_wall(end, start, &local_end, &local_start, seg, &scale->x, ctx, id, &side_mask, !FLAG_BIT(hit, 29), -1.0f)) {
+            if (coli_test_road_wall(end, start, &local_end, &local_start, seg, &scale->x, ctx, id, &side_mask, !FLAG_BIT(hit, 29 /* SIDE_ROAD */), -1.0f)) {
                 hit |= 0x40000000;
             }
         }
@@ -2571,7 +2577,7 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNo
         u32 seen2 = seen & ~0x02000000;
         ctx->cur->segments[ctx->cur->count] = seg;
         ctx->cur->widths[ctx->cur->count] = scale->x;
-        ctx->cur->masks[ctx->cur->count] = seg->flags | (FLAG_BIT(hit, 25) ? 4 : 0);
+        ctx->cur->masks[ctx->cur->count] = seg->flags | (FLAG_BIT(hit, 25 /* SIDE_ROAD_BACK */) ? 4 : 0);
         if (side_mask != 0 || hit2 != 0 || seen2 != 0) {
             ctx->cur->masks[ctx->cur->count] |= seen2 | (side_mask | hit2) | 0x10000000;
         }
@@ -2785,7 +2791,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
         coli_test_modulated_road_tilted_walls(end, start, search_flags, seg, (void *)scale, ctx, curve_cache, id, time);
         return;
     }
-    side_mask = ~0x1FFFFFFFU;
+    side_mask = SIDE_LEFT_WALL | SIDE_RIGHT_WALL | SIDE_ROAD;
     hit = 0;
     seen = 0;
     coli_enter_node(search_flags, seg, scale, curve_cache, time);
@@ -2854,29 +2860,29 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
     /* retail reloads local_end.x here */
     if (!(*(f32 *)&local_end > 0.0f)) right = 0;
     below = h >= local_end.y;
-    if (below) side_mask &= ~0x20000000;
+    if (below) side_mask &= ~SIDE_ROAD;
     in = coli_counts_road(ctx, seg, id);
     if (!((-0.5f > local_start.x && -0.5f > local_end.x) || (0.5f < local_start.x && 0.5f < local_end.x))) {
         t = (local_start.y - h) / (local_start.y - local_end.y);
         if (local_start.y >= h && below && float_is_finite(t)) {
-            seen |= 0x20000000;
-            if (up->flags == 0 || t < up->t) hit = 0x20000000;
+            seen |= SIDE_ROAD;
+            if (up->flags == 0 || t < up->t) hit = SIDE_ROAD;
         } else if (local_start.y >= local_end.y) {
             if (t <= 1.0f && 0.0f <= t && float_is_finite(t)) {
-                seen |= 0x20000000;
-                if (up->flags == 0 || t < up->t) hit = 0x20000000;
+                seen |= SIDE_ROAD;
+                if (up->flags == 0 || t < up->t) hit = SIDE_ROAD;
             }
         } else if (has_ctx && !in) {
             if (t <= 1.0f && 0.0f <= t && float_is_finite(t)) {
-                seen |= 0x02000000;
-                if (down->flags == 0 || t < down->t) hit = 0x02000000;
+                seen |= SIDE_ROAD_BACK;
+                if (down->flags == 0 || t < down->t) hit = SIDE_ROAD_BACK;
             }
         }
     }
-    if (in && below && !FLAG_BIT(hit, 29)) {
-        seen |= 0x20000000;
+    if (in && below && !FLAG_BIT(hit, 29 /* SIDE_ROAD */)) {
+        seen |= SIDE_ROAD;
         if (up->flags == 0) {
-            hit = 0x20000000;
+            hit = SIDE_ROAD;
             t = 0.0f;
         }
     }
@@ -2885,9 +2891,9 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
         if (!ok) ok = !(h >= local_start.y);
         if (!ok || coli_counts_surface(ctx, seg, id, 29)) {
             if (!below) {
-                seen |= 0x02000000;
+                seen |= SIDE_ROAD_BACK;
                 if (down->flags == 0) {
-                    hit = 0x02000000;
+                    hit = SIDE_ROAD_BACK;
                     t = 0.0f;
                 }
             }
@@ -2896,20 +2902,20 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
     if (hit != 0) {
         ColiContact *c;
 
-        if (FLAG_BIT(hit, 25)) {
+        if (FLAG_BIT(hit, 25 /* SIDE_ROAD_BACK */)) {
             c = down;
         } else {
             c = up;
         }
         psvec_sub_scale_add(&local_end, &local_start, t, &delta, &pt);
         if (PPC_FABS(pt.x) <= 0.5 ||
-            (!FLAG_BIT(hit, 25) && (search_flags & COLI_ROAD_FROM_BEHIND) && in &&
+            (!FLAG_BIT(hit, 25 /* SIDE_ROAD_BACK */) && (search_flags & COLI_ROAD_FROM_BEHIND) && in &&
              ((pt.x > 0.0f && (seg->flags & ROAD_RIGHT_WALL) &&
                BIT_TEST_MSB(ctx->prev->masks[ctx->cur->count], 1)) ||
               (pt.x <= 0.0f && (seg->flags & ROAD_LEFT_WALL) &&
                BIT_TEST_MSB(ctx->prev->masks[ctx->cur->count], 0))))) {
             psvec_sub_scale_add(end, start, t, &delta, &c->point);
-            if (FLAG_BIT(hit, 25)) {
+            if (FLAG_BIT(hit, 25 /* SIDE_ROAD_BACK */)) {
                 zero = 0.0f;
                 c->normal.x = -av_system_mathutil_data->mtxA[0][1];
                 c->normal.y = -av_system_mathutil_data->mtxA[1][1];
@@ -2946,7 +2952,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
             hit = 0;
             seen = 0;
         }
-        if (FLAG_BIT(hit, 25)) {
+        if (FLAG_BIT(hit, 25 /* SIDE_ROAD_BACK */)) {
             hit = 0;
             side_mask = 0;
         }
@@ -2963,7 +2969,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
         local_start.y -= lift;
         if (-0.5f >= local_end.x) side_mask &= 0x7FFFFFFF;
         if (left) {
-            if (coli_test_road_wall(end, start, &local_end, &local_start, seg, &scale->x, ctx, id, &side_mask, !FLAG_BIT(hit, 29), 1.0f)) {
+            if (coli_test_road_wall(end, start, &local_end, &local_start, seg, &scale->x, ctx, id, &side_mask, !FLAG_BIT(hit, 29 /* SIDE_ROAD */), 1.0f)) {
                 hit |= 0x80000000;
             }
         }
@@ -2980,7 +2986,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
         local_start.y -= lift2;
         if (0.5f <= local_end.x) side_mask &= ~0x40000000;
         if (right) {
-            if (coli_test_road_wall(end, start, &local_end, &local_start, seg, &scale->x, ctx, id, &side_mask, !FLAG_BIT(hit, 29), -1.0f)) {
+            if (coli_test_road_wall(end, start, &local_end, &local_start, seg, &scale->x, ctx, id, &side_mask, !FLAG_BIT(hit, 29 /* SIDE_ROAD */), -1.0f)) {
                 hit |= 0x40000000;
             }
         }
@@ -2991,7 +2997,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
         u32 seen2 = seen & ~0x02000000;
         ctx->cur->segments[ctx->cur->count] = seg;
         ctx->cur->widths[ctx->cur->count] = scale->x;
-        ctx->cur->masks[ctx->cur->count] = seg->flags | (FLAG_BIT(hit, 25) ? 4 : 0);
+        ctx->cur->masks[ctx->cur->count] = seg->flags | (FLAG_BIT(hit, 25 /* SIDE_ROAD_BACK */) ? 4 : 0);
         if (side_mask != 0 || hit2 != 0 || seen2 != 0) {
             ctx->cur->masks[ctx->cur->count] |= seen2 | (side_mask | hit2) | 0x10000000;
         }
@@ -3212,29 +3218,29 @@ void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, CourseTr
     if (!((-0.5f > pb.x && -0.5f > pa.x) || (0.5f < pb.x && 0.5f < pa.x))) {
         t = (pb.y - h) / (pb.y - pa.y);
         if (pb.y >= h && below && float_is_finite(t)) {
-            seen |= 0x20000000;
+            seen |= SIDE_ROAD;
             if (contact1->flags == 0 || t < contact1->t) {
-                hit = 0x20000000;
+                hit = SIDE_ROAD;
             }
         } else if (pb.y >= pa.y) {
             if (t <= 1.0f && 0.0f <= t && float_is_finite(t)) {
-                seen |= 0x20000000;
+                seen |= SIDE_ROAD;
                 if (contact1->flags == 0 || t < contact1->t) {
-                    hit = 0x20000000;
+                    hit = SIDE_ROAD;
                 }
             }
         } else if (has_ctx && !ok && t <= 1.0f && 0.0f <= t && float_is_finite(t)) {
-            seen |= 0x02000000;
+            seen |= SIDE_ROAD_BACK;
             if (contact0->flags == 0 || t < contact0->t) {
-                hit = 0x02000000;
+                hit = SIDE_ROAD_BACK;
             }
         }
     }
 
-    if (ok && below && !FLAG_BIT(hit, 29)) {
-        seen |= 0x20000000;
+    if (ok && below && !FLAG_BIT(hit, 29 /* SIDE_ROAD */)) {
+        seen |= SIDE_ROAD;
         if (contact1->flags == 0) {
-            hit = 0x20000000;
+            hit = SIDE_ROAD;
             t = 0.0f;
         }
     }
@@ -3245,9 +3251,9 @@ void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, CourseTr
         }
         if (!blocked || coli_counts_surface(ctx, wall, id, 29)) {
             if (!below) {
-                seen |= 0x02000000;
+                seen |= SIDE_ROAD_BACK;
                 if (contact0->flags == 0) {
-                    hit = 0x02000000;
+                    hit = SIDE_ROAD_BACK;
                     t = 0.0f;
                 }
             }
@@ -3255,7 +3261,7 @@ void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, CourseTr
     }
 
     if (hit != 0) {
-        if (FLAG_BIT(hit, 25)) {
+        if (FLAG_BIT(hit, 25 /* SIDE_ROAD_BACK */)) {
             contact = contact0;
         } else {
             contact = contact1;
@@ -3264,7 +3270,7 @@ void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, CourseTr
         inside = PPC_FABS(p.x) <= 0.5;
         if (inside ||
             (ok &&
-             ((!use_own && !FLAG_BIT(hit, 25) && (flags & COLI_ROAD_FROM_BEHIND) &&
+             ((!use_own && !FLAG_BIT(hit, 25 /* SIDE_ROAD_BACK */) && (flags & COLI_ROAD_FROM_BEHIND) &&
                ((p.x > 0.0f && right && BIT_TEST_MSB(ctx->prev->masks[ctx->cur->count], 1)) ||
                 (p.x <= 0.0f && left && BIT_TEST_MSB(ctx->prev->masks[ctx->cur->count], 0)))) ||
               (use_own &&
@@ -3287,7 +3293,7 @@ void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, CourseTr
                     }
                 }
             }
-            if (FLAG_BIT(hit, 25)) {
+            if (FLAG_BIT(hit, 25 /* SIDE_ROAD_BACK */)) {
                 contact->normal.x = -av_system_mathutil_data->mtxA[0][1];
                 contact->normal.y = -av_system_mathutil_data->mtxA[1][1];
                 contact->normal.z = -av_system_mathutil_data->mtxA[2][1];
@@ -3329,7 +3335,7 @@ void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, CourseTr
             hit = 0;
             seen = 0;
         }
-        if (FLAG_BIT(hit, 25)) {
+        if (FLAG_BIT(hit, 25 /* SIDE_ROAD_BACK */)) {
             hit = 0;
             mask = 0;
         }
@@ -3358,7 +3364,7 @@ void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, CourseTr
         if (-0.5f >= pa.x) {
             mask &= ~0x80000000;
         }
-        if (coli_test_road_wall(a, b, &pa, &pb, wall, scale, ctx, id, &mask, !FLAG_BIT(hit, 29), 1.0f)) {
+        if (coli_test_road_wall(a, b, &pa, &pb, wall, scale, ctx, id, &mask, !FLAG_BIT(hit, 29 /* SIDE_ROAD */), 1.0f)) {
             hit |= 0x80000000;
         }
         mathutil_mtxA_pop();
@@ -3387,7 +3393,7 @@ void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, CourseTr
         if (0.5f <= pa.x) {
             mask &= ~0x40000000;
         }
-        if (coli_test_road_wall(a, b, &pa, &pb, wall, scale, ctx, id, &mask, !FLAG_BIT(hit, 29), -1.0f)) {
+        if (coli_test_road_wall(a, b, &pa, &pb, wall, scale, ctx, id, &mask, !FLAG_BIT(hit, 29 /* SIDE_ROAD */), -1.0f)) {
             hit |= 0x40000000;
         }
         mathutil_mtxA_pop();
@@ -3398,7 +3404,7 @@ void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, CourseTr
         seen_rest = seen & ~0x02000000;
         ctx->cur->segments[ctx->cur->count] = wall;
         ctx->cur->widths[ctx->cur->count] = scale[0];
-        ctx->cur->masks[ctx->cur->count] = wall->flags | (FLAG_BIT(hit, 25) ? 4 : 0);
+        ctx->cur->masks[ctx->cur->count] = wall->flags | (FLAG_BIT(hit, 25 /* SIDE_ROAD_BACK */) ? 4 : 0);
         if (mask != 0 || hit_rest != 0 || seen_rest != 0) {
             ctx->cur->masks[ctx->cur->count] |= seen_rest | (mask | hit_rest) | 0x10000000;
         }

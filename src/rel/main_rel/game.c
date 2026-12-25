@@ -3016,17 +3016,17 @@ void game_init_cars(void)
             if (game_race_state.player_count > 1) {
                 entry->lod_mask = car_get_load_lod_mask(2);
                 switch (entry->color_mask) {
-                case 1:
-                    entry->color_mask = 0x10;
+                case CAR_COLOR_CV(0):
+                    entry->color_mask = CAR_COLOR_SV(0);
                     break;
-                case 2:
-                    entry->color_mask = 0x20;
+                case CAR_COLOR_CV(1):
+                    entry->color_mask = CAR_COLOR_SV(1);
                     break;
-                case 4:
-                    entry->color_mask = 0x40;
+                case CAR_COLOR_CV(2):
+                    entry->color_mask = CAR_COLOR_SV(2);
                     break;
-                case 8:
-                    entry->color_mask = 0x80;
+                case CAR_COLOR_CV(3):
+                    entry->color_mask = CAR_COLOR_SV(3);
                     break;
                 }
             } else {
@@ -3042,7 +3042,7 @@ void game_init_cars(void)
             if (i < game_demo_player_car_count || i == 0) {
                 entry->lod_mask = car_get_load_lod_mask(0);
                 entry->flags |= CAR_LOAD_PORT(0);
-                entry->color_mask = 1;
+                entry->color_mask = CAR_COLOR_CV(0);
             }
         }
     }

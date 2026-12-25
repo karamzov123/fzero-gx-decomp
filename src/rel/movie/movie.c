@@ -462,12 +462,12 @@ void movie_mpeg_main(void) {
 #endif
             start = PAD_BIT(pad_buttons[0].pressed.buttons, PAD_START);
         }
-        if ((sSkipMask & 1) && a != 0) {
-            flags |= 1;
-        } else if ((sSkipMask & 2) && b != 0) {
-            flags |= 2;
-        } else if ((sSkipMask & 4) && start != 0) {
-            flags |= 4;
+        if ((sSkipMask & MOVIE_SKIP_A) && a != 0) {
+            flags |= MOVIE_SKIP_A;
+        } else if ((sSkipMask & MOVIE_SKIP_B) && b != 0) {
+            flags |= MOVIE_SKIP_B;
+        } else if ((sSkipMask & MOVIE_SKIP_START) && start != 0) {
+            flags |= MOVIE_SKIP_START;
         }
 #if VERSION == VERSION_USA
         if (z != 0) {

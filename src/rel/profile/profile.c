@@ -46,6 +46,14 @@
 #include "rel/profile/profile_shared.h"
 #include "rel/profile/profile_shared.h"
 
+/* profile_state.rob_load_state */
+enum {
+    PROFILE_ROB_NONE = 0,
+    PROFILE_ROB_LOADING = 1,
+    PROFILE_ROB_READ = 2, /* the files are in memory */
+    PROFILE_ROB_READY = 4,
+};
+
 #include "game/game_main.h"
 #include "game/mode.h"
 #include "dol/av.h"
@@ -3774,7 +3782,7 @@ void _prolog(void) {
         profile_state.flags &= ~PROFILE_KEEP_STATE;
         mode_next_submode = PROFILE_MODE_DRIVER;
     }
-    profile_state.rob_load_state = 0;
+    profile_state.rob_load_state = PROFILE_ROB_NONE;
     profile_state.rob_lod_mask = ROB_LOD_MASK(0);
     profile_state.rob_color_mask = ROB_ALL_COLORS;
     profile_state.load_call_index = -1;
@@ -4098,7 +4106,7 @@ void profile_update_anim(void) {
 }
 
 void * profile_rob_preload_done_callback(void) {
-    profile_state.rob_load_state = 2;
+    profile_state.rob_load_state = PROFILE_ROB_READ;
     return &profile_state;
 }
 
@@ -4322,7 +4330,7 @@ static void profile_setup_ending_movie(struct ProfileState *state) {
     movie_display.background = 0;
     movie_display.width = 640;
     movie_display.height = 336;
-    movie_display.skip_mask = 7;
+    movie_display.skip_mask = MOVIE_SKIP_A | MOVIE_SKIP_B | MOVIE_SKIP_START;
     movie_display.kind = 0;
     movie_display.x = 0;
     movie_display.y = 0;
@@ -4334,7 +4342,7 @@ static void profile_setup_ending_movie(struct ProfileState *state) {
     movie_display.skipped = 0;
     movie_display.width = 320;
     movie_display.height = 240;
-    movie_display.skip_mask = 2;
+    movie_display.skip_mask = MOVIE_SKIP_B;
     movie_display.background = 1;
 }
 
@@ -4356,13 +4364,13 @@ static inline void profile_preload_robs(s16 index) {
     if (profile_state.load_call_index != -1) {
         load_cancel(profile_state.load_call_index);
     }
-    profile_state.rob_load_state = 0;
+    profile_state.rob_load_state = PROFILE_ROB_NONE;
     profile_state.pilot.load_index = load_queue_file(profile_state.pilot.arc_path = sels_get_rob_arc_path(sels_get_car_chara_id(index), profile_state.rob_lod_mask), LOAD_CMD_FILE);
     for (j = 0; j < count; j++) {
         profile_state.partners[j].arc_path = sels_get_rob_arc_path(sels_get_partner_chara_id(index, j), profile_state.rob_lod_mask);
         profile_state.partners[j].load_index = load_queue_file(profile_state.partners[j].arc_path, LOAD_CMD_FILE);
     }
-    profile_state.rob_load_state = 1;
+    profile_state.rob_load_state = PROFILE_ROB_LOADING;
     profile_state.load_call_index = load_queue_call(profile_state.rob_preload_callback, profile_state.rob_preload_callback_arg);
 }
 
@@ -4448,7 +4456,7 @@ void profile_driver_main(void) {
     s16 res;
 
     index = profile_state.car;
-    if (profile_state.rob_load_state == 2 && game_mode_frame_count >= 120) {
+    if (profile_state.rob_load_state == PROFILE_ROB_READ && game_mode_frame_count >= 120) {
         s32 t = sels_get_car_chara_id(index);
         Rob *rob;
         rob = &profile_state.pilot.rob;
@@ -4458,7 +4466,7 @@ void profile_driver_main(void) {
         event_set_manager(profile_calc_event_manager);
         profile_driver_rob_event = event_set(profile_str_rob_exec, RobExec, rob, 8);
         profile_load_partner_robs(index, &profile_state, name);
-        profile_state.rob_load_state = 4;
+        profile_state.rob_load_state = PROFILE_ROB_READY;
         profile_state.anim_flags = 0;
         profile_state.anim_flags |= PROFILE_ANIM_ACTIVE;
         profile_state.anim_flags |= PROFILE_ANIM_TAKES_INPUT | PROFILE_ANIM_PILOT_FADE;
@@ -4522,7 +4530,7 @@ void profile_set_scissor(const FontDrawPacket *packet, FontVertex *vertices);
 static inline void profile_free_robs(s16 idx) {
     s16 i;
 
-    if (profile_state.rob_load_state == 4) {
+    if (profile_state.rob_load_state == PROFILE_ROB_READY) {
         rob_free(&profile_state.pilot.rob);
         if (profile_driver_rob_event != -1) {
             event_set_manager(profile_calc_event_manager);
@@ -4537,7 +4545,7 @@ static inline void profile_free_robs(s16 idx) {
                 profile_partner_rob_events[i] = -1;
             }
         }
-        profile_state.rob_load_state = 0;
+        profile_state.rob_load_state = PROFILE_ROB_NONE;
     }
 }
 
@@ -4623,7 +4631,7 @@ s16 profile_update_driver(void) {
         }
         sound_se_play(SE_MENU_MOVE);
     }
-    if (profile_state.rob_load_state == 4) {
+    if (profile_state.rob_load_state == PROFILE_ROB_READY) {
         rob = &profile_state.pilot.rob;
         if (rob_is_motion_at_end(&rob->slots[ROB_BODY]) != 0) {
             name = strtable_find(&rob->slots[ROB_BODY].skeleton->motions->names, profile_motion_names[profile_state.motion]);

@@ -900,9 +900,9 @@ CarEmblemModel (*car_load_emblem_models(void *machine_record, s16 lod_mask))[6] 
     s32 size;
     CarEmblemModel (*result)[6];
 
-    if (kind == 4) {
+    if (kind == CAR_FSTING) {
         count = 2;
-    } else if (kind == 0x28 || kind >= 0x29) {
+    } else if (kind == CAR_RAINP || kind >= 0x29) {
         count = 3;
     } else {
         count = 1;
@@ -1370,8 +1370,8 @@ void car_init_load_entry(s8 car_id, CarLoadEntry *entry) {
     CarLoadEntry data;
 
     mem_util_set(&data, 0, sizeof(data));
-    data.lod_mask = 0xF;
-    data.color_mask = 1;
+    data.lod_mask = (1 << CARLOD_HI) | (1 << CARLOD_MHI) | (1 << CARLOD_MLOW) | (1 << CARLOD_LOW);
+    data.color_mask = CAR_COLOR_CV(0);
     mem_util_copy(entry, &data, sizeof(data));
     entry->car = car_id;
 }
@@ -1383,7 +1383,7 @@ void car_init_load_entry_e(s16 car_id, CarLoadEntry *entry) {
 
     mem_util_set(&data, 0, sizeof(data));
     data.lod_mask = car_get_load_lod_mask(1);
-    data.color_mask = 0x10;
+    data.color_mask = CAR_COLOR_SV(0);
     mem_util_copy(entry, &data, sizeof(data));
     entry->car = car_id;
 }
@@ -1395,7 +1395,7 @@ void car_init_load_entry_p(s16 car_id, CarLoadEntry *entry) {
 
     mem_util_set(&data, 0, sizeof(data));
     data.lod_mask = car_get_load_lod_mask(0);
-    data.color_mask = 1;
+    data.color_mask = CAR_COLOR_CV(0);
     mem_util_copy(entry, &data, sizeof(data));
     entry->car = car_id;
 }
@@ -1653,7 +1653,7 @@ s32 car_load_from_archive(s32 id, s32 mode, s32 use_common_name, Car *car)
         CarLoadEntry info_init;
         mem_util_set(&info_init, 0, sizeof(info_init));
         info_init.lod_mask = car_get_load_lod_mask(1);
-        info_init.color_mask = 0x10;
+        info_init.color_mask = CAR_COLOR_SV(0);
         mem_util_copy(&info, &info_init, sizeof(info_init));
         info.car = id;
         car_get_file_name(id, name, use_common_name);
@@ -1662,7 +1662,7 @@ s32 car_load_from_archive(s32 id, s32 mode, s32 use_common_name, Car *car)
         CarLoadEntry info_init;
         mem_util_set(&info_init, 0, sizeof(info_init));
         info_init.lod_mask = car_get_load_lod_mask(0);
-        info_init.color_mask = 1;
+        info_init.color_mask = CAR_COLOR_CV(0);
         mem_util_copy(&info, &info_init, sizeof(info_init));
         info.car = id;
         car_get_file_name(id, name, use_common_name);
@@ -1977,12 +1977,12 @@ void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode) {
     mem_util_copy(sorted, entries, count << 5);
     mem_util_copy(work, entries, count << 5);
     for (i = 0; i < count; i++) {
-        work[i].lod_mask = 0xE;
-        work[i].color_mask = 0x10;
+        work[i].lod_mask = (1 << CARLOD_MHI) | (1 << CARLOD_MLOW) | (1 << CARLOD_LOW);
+        work[i].color_mask = CAR_COLOR_SV(0);
         if (work[i].flags & CAR_LOAD_PORTS) {
-            work[i].lod_mask = 0xD;
+            work[i].lod_mask = (1 << CARLOD_HI) | (1 << CARLOD_MLOW) | (1 << CARLOD_LOW);
             player_count++;
-            work[i].color_mask = 1;
+            work[i].color_mask = CAR_COLOR_CV(0);
         }
     }
     cpu_count = count - player_count;
@@ -2268,10 +2268,10 @@ void car_init_emblem_projection(TaskManager *manager, u8 index, Car *car, EmbPro
         lod_mask = 1 << CARLOD_MHI;
     } else if (player_count == 1) {
         car->lod = CARLOD_HI;
-        lod_mask = 5;
+        lod_mask = (1 << CARLOD_HI) | (1 << CARLOD_MLOW);
     } else {
         car->lod = CARLOD_MHI;
-        lod_mask = 6;
+        lod_mask = (1 << CARLOD_MHI) | (1 << CARLOD_MLOW);
     }
     car->emblem_models = car_load_emblem_models(record, lod_mask);
     if (car->emblem_models == NULL) {
@@ -4112,7 +4112,7 @@ void car_draw_main_model(Car *car, s8 index, f32 alpha) {
             continue;
         }
 
-        if (kind == 0x26) {
+        if (kind == CAR_GTAXI) {
             objput_load_or_clear_tex_mtxs(1);
             mathutil_mtx_from_identity(av_system_mathutil_data->scratchMtx);
             av_system_mathutil_data->scratchMtx[0][3] = (u8)game_frame_count / 255.0f;

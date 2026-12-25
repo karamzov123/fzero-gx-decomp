@@ -1,3 +1,4 @@
+#include "sofdec/adx_status.h"
 #include "sofdec/adx_lib.h"
 #include "types.h"
 #include "msl/string.h"
@@ -88,18 +89,18 @@ static inline void adxf_CloseSjStm(ADXFFile *file) {
 }
 
 static inline void adxf_ExecOne(ADXFFile *file) {
-    if (file->state == 2) {
+    if (file->state == ADXSTM_STATUS_READING) {
         file->state = ADXSTM_GetStat(file->stm);
         file->rdsct = ADXSTM_Tell(file->stm) - file->skpos;
-        if (file->state == 3 || file->state == 4) {
+        if (file->state == ADXSTM_STATUS_END || file->state == ADXSTM_STATUS_ERROR) {
             file->skpos += file->rdsct;
             adxf_CloseSjStm(file);
         }
     }
-    if (file->stop_requested == 1 && ADXSTM_GetStat(file->stm) == 1) {
+    if (file->stop_requested == 1 && ADXSTM_GetStat(file->stm) == ADXSTM_STATUS_STOP) {
         file->rdsct = ADXSTM_Tell(file->stm) - file->skpos;
         adxf_CloseSjStm(file);
-        file->state = 1;
+        file->state = ADXSTM_STATUS_STOP;
         file->stop_requested = 0;
     }
 }
@@ -121,11 +122,11 @@ static inline s32 adxf_Stop(ADXFFile *file) {
         ADXERR_CallErrFunc1("E9040822:'adxf' is NULL.(ADXF_Stop)");
         return -1;
     }
-    if (file->state == 1) {
+    if (file->state == ADXSTM_STATUS_STOP) {
         return file->skpos;
     }
-    if (file->state == 3) {
-        file->state = 1;
+    if (file->state == ADXSTM_STATUS_END) {
+        file->state = ADXSTM_STATUS_STOP;
         return file->skpos;
     }
     if (file->stm == 0) {
@@ -136,7 +137,7 @@ static inline s32 adxf_Stop(ADXFFile *file) {
     ADXCRS_Lock();
     file->rdsct = ADXSTM_Tell(file->stm) - file->skpos;
     adxf_CloseSjStm(file);
-    file->state = 1;
+    file->state = ADXSTM_STATUS_STOP;
     ADXCRS_Unlock();
     adxf_SetCmdHstry(5, 1, file, -1, -1);
     return file->skpos;
@@ -156,7 +157,7 @@ void ADXF_Close(ADXFFile *file) {
     ADXStream *stream;
     adxf_SetCmdHstry(3, 0, file, -1, -1);
     if (file != 0) {
-        if (file->state == 2) {
+        if (file->state == ADXSTM_STATUS_READING) {
             adxf_Stop(file);
         }
         if (file->stm != 0) {

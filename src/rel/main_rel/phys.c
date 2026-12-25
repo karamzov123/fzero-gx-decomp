@@ -71,6 +71,9 @@
 #include "rel/main_rel/bg_common_api.h"
 #include "rel/main_rel/sprite_api.h"
 
+/* phys_shadow.flags */
+#define PHYS_SHADOW_VIEW 0x80000000  /* the render view of the shadow exists */
+
 typedef float f32;
 
 typedef signed short s16;
@@ -1672,7 +1675,7 @@ void phys_find_obj_placed_objects(PhysObj *obj) {
             }
         }
         if (result == -1) {
-            obj->flags &= ~0x2000000ULL;
+            obj->flags &= ~PHYS_OBEY_BG_OP;
         } else {
             obj->placed_object_index = result;
             entry = &stcoli_data->objects[obj->placed_object_index];
@@ -1681,10 +1684,10 @@ void phys_find_obj_placed_objects(PhysObj *obj) {
                 entry->models->flags |= 0x20;
                 break;
             }
-            entry->flags |= 0x80000000;
+            entry->flags |= OBJECT_HIDDEN;
             for (j = 0; j < 4; j++) {
                 if (obj->extra_placed_object_indices[j] != -1) {
-                    stcoli_data->objects[obj->extra_placed_object_indices[j]].flags |= 0x80000000;
+                    stcoli_data->objects[obj->extra_placed_object_indices[j]].flags |= OBJECT_HIDDEN;
                 }
             }
         }
@@ -1890,7 +1893,7 @@ void phys_place_objs_on_stage(void) {
             obj->home_sects[0] = obj->sects[0] = coli_find_nearest_sect(&obj->pos, &ftmp);
             obj->home_sects[1] = obj->home_sects[2] = obj->home_sects[3] = obj->home_sects[0];
             obj->sects[1] = obj->sects[2] = obj->sects[3] = obj->sects[0];
-            if ((obj->flags & 0x10000ULL) != 0) {
+            if ((obj->flags & PHYS_UPD_LOAD_NRM) != 0) {
                 coli_calc_road_frames(ftmp, obj->sects[0], 0);
                 mem_util_copy(&obj->normal, road_normal, sizeof(Vec3));
                 mathutil_vec_normalize_len(&obj->normal);
@@ -2147,9 +2150,9 @@ void phys_init(void) {
     phys_hide_casino_coins();
     if (phys_get_obj_count(PHYS_TYPE_ROCK) != 0) {
         phys_init_shadow_view(320.0f, 224.0f);
-        phys_shadow.flags |= 0x80000000;
+        phys_shadow.flags |= PHYS_SHADOW_VIEW;
     } else {
-        phys_shadow.flags &= ~0x80000000;
+        phys_shadow.flags &= ~PHYS_SHADOW_VIEW;
     }
 }
 
@@ -2162,9 +2165,9 @@ static inline void phys_free_all(void) {
     PhysObj *coin_objs;
     PhysObj *etank_objs;
     
-    if ((phys_shadow.flags & ~0x7FFFFFFF) != 0) {
+    if ((phys_shadow.flags & PHYS_SHADOW_VIEW) != 0) {
     render_view_free_image(&phys_shadow.block.view);
-    phys_shadow.flags &= 0x7FFFFFFF;
+    phys_shadow.flags &= ~PHYS_SHADOW_VIEW;
     }
     pylon_objs = phys_pylon_objs;
     if (pylon_objs != 0) {
@@ -2254,7 +2257,7 @@ void PhysObjDisp(void) {
 
 void PhysObjPostDisp(void *context) {
 
-    if (phys_shadow.flags & (1U << 31)) {
+    if (phys_shadow.flags & PHYS_SHADOW_VIEW) {
         FontDrawPacket packet = sprite_default_packet;
         packet.x = 320.0f;
         packet.y = 240.0f;
@@ -3307,26 +3310,26 @@ void phys_test_init(void) {
     s16 v;
     s16 i;
 
-    type = 2;
+    type = PHYS_TYPE_ROCK;
     if (PAD_BIT(pad_buttons[0].held.analog, PAD_CSTICK_UP)) {
-        type = 0;
+        type = PHYS_TYPE_PYLON;
     }
     if (PAD_BIT(pad_buttons[0].held.analog, PAD_CSTICK_RIGHT)) {
-        type = 1;
+        type = PHYS_TYPE_FLAG0;
     }
     if (PAD_BIT(pad_buttons[0].held.analog, PAD_CSTICK_LEFT)) {
-        type = 2;
+        type = PHYS_TYPE_ROCK;
     }
     if (PAD_BIT(pad_buttons[0].held.analog, PAD_CSTICK_DOWN)) {
-        type = 4;
+        type = PHYS_TYPE_COIN;
     }
     if (PAD_BIT(pad_buttons[0].held.buttons, PAD_Y)) {
-        type = 3;
+        type = PHYS_TYPE_SROCK;
         if (PAD_BIT(pad_buttons[0].held.analog, PAD_CSTICK_UP)) {
-            type = 5;
+            type = PHYS_TYPE_ETANK;
         }
         if (PAD_BIT(pad_buttons[0].held.analog, PAD_CSTICK_LEFT)) {
-            type = 3;
+            type = PHYS_TYPE_SROCK;
         }
     }
     phys_test_obj_count = 5;
@@ -3638,7 +3641,7 @@ s32 phys_shadow_volumes_view_callback(void *context) {
                 middle = 1;
             else
                 continue;
-            if (!(obj->flags & 0x2000000000ULL))
+            if (!(obj->flags & PHYS_USE_SHADOW))
                 continue;
             if (visible != 1 && near != 1)
                 continue;
@@ -3730,7 +3733,7 @@ void PhysShadowPreRend(void *context) {
     GameCamera *camera;
     f32 fov_y;
 
-    if ((phys_shadow.flags & (0xFFFFFFFFu << 31)) == 0) {
+    if ((phys_shadow.flags & PHYS_SHADOW_VIEW) == 0) {
         return;
     }
 

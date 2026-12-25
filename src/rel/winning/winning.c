@@ -1763,19 +1763,19 @@ void winning_run_load_cars(void) {
         bit = 31 - PPC_CNTLZW(entry->color_mask);
         switch (bit & 3) {
         case 0:
-            entry->color_mask = 0x10;
+            entry->color_mask = CAR_COLOR_SV(0);
             break;
         case 1:
-            entry->color_mask = 0x20;
+            entry->color_mask = CAR_COLOR_SV(1);
             break;
         case 2:
-            entry->color_mask = 0x40;
+            entry->color_mask = CAR_COLOR_SV(2);
             break;
         case 3:
-            entry->color_mask = 0x80;
+            entry->color_mask = CAR_COLOR_SV(3);
             break;
         default:
-            entry->color_mask = 0x10;
+            entry->color_mask = CAR_COLOR_SV(0);
             break;
         }
         entry->lod_mask = 1 << CARLOD_MHI;

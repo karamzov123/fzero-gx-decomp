@@ -6174,7 +6174,7 @@ void title_movie_init(void) {
     movie_display.y = 0;
     movie_display.scale_x = 1.0f;
     movie_display.scale_y = 1.0f;
-    movie_display.skip_mask = 7;
+    movie_display.skip_mask = MOVIE_SKIP_A | MOVIE_SKIP_B | MOVIE_SKIP_START;
     movie_display.logo = 0;
     movie_display.pad_port = -1;
     movie_display.volume = -1;
@@ -6187,7 +6187,7 @@ void title_movie_init(void) {
     }
     strcpy(movie_script_commands[1], "end");
 
-    movie_display.skip_mask = 4;
+    movie_display.skip_mask = MOVIE_SKIP_START;
     movie_display.logo = 1;
     movie_display.pad_port = 0;
     mode_next = MD_MOVIE;

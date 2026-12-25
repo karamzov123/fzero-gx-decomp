@@ -5,6 +5,11 @@
    a movie fills it; movie.c copies it when the movie starts. Hand-owned. */
 #include "types.h"
 
+/* MovieDisplay.skip_mask, MovieDisplay.skipped */
+#define MOVIE_SKIP_A 0x1
+#define MOVIE_SKIP_B 0x2
+#define MOVIE_SKIP_START 0x4
+
 typedef struct MovieDisplay {
     /* +0x00 */ s8 language;   /* subtitle language, -1 for none */
     /* +0x01 */ s8 furigana;
@@ -16,7 +21,7 @@ typedef struct MovieDisplay {
     /* +0x0A */ s16 y;
     /* +0x0C */ f32 scale_x;
     /* +0x10 */ f32 scale_y;
-    /* +0x14 */ s8 skip_mask;  /* which buttons end the movie: 1 A, 2 B, 4 Start */
+    /* +0x14 */ s8 skip_mask;  /* which buttons end the movie: MOVIE_SKIP_* */
     /* +0x15 */ s8 opening;    /* title.c: position in the attract loop, kept between movies */
     /* +0x16 */ s8 logo;
     /* +0x17 */ s8 pad_port;   /* -1: any port */

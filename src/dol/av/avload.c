@@ -429,35 +429,35 @@ void av_load_init_tex_obj(AvTexture *layer, AvTextureFileEntry *tex, struct AvTe
         return;
     }
     switch ((layer->flags >> 2) & 3) {
-    case 2:
-        wrap_s = 2;
+    case GX_MIRROR:
+        wrap_s = GX_MIRROR;
         break;
-    case 1:
-        wrap_s = 1;
+    case GX_REPEAT:
+        wrap_s = GX_REPEAT;
         break;
     default:
-        wrap_s = 0;
+        wrap_s = GX_CLAMP;
         break;
     }
     switch ((layer->flags >> 4) & 3) {
-    case 2:
-        wrap_t = 2;
+    case GX_MIRROR:
+        wrap_t = GX_MIRROR;
         break;
-    case 1:
-        wrap_t = 1;
+    case GX_REPEAT:
+        wrap_t = GX_REPEAT;
         break;
     default:
-        wrap_t = 0;
+        wrap_t = GX_CLAMP;
         break;
     }
     max_lod = (layer->flags >> 7) & 0xF;
     lod = mip_count(tex->width, tex->height);
     if (lod == 0xFF) {
-        if (wrap_t != 0 || wrap_s != 0) {
+        if (wrap_t != GX_CLAMP || wrap_s != GX_CLAMP) {
             OSReport("Warning: texture init : %dx%d texture not support repeat or mirror.\n", tex->width, tex->height);
         }
-        wrap_s = 0;
-        wrap_t = 0;
+        wrap_s = GX_CLAMP;
+        wrap_t = GX_CLAMP;
         max_lod = 0;
     } else if (max_lod == 15 || lod < max_lod) {
         max_lod = lod;
@@ -467,8 +467,8 @@ void av_load_init_tex_obj(AvTexture *layer, AvTextureFileEntry *tex, struct AvTe
     }
     format = tex->flags & 0x1F;
     switch (format) {
-    case 0:
-    case 14:
+    case GX_TF_I4:
+    case GX_TF_CMPR:
         if (max_lod != 0) {
             max_lod--;
         }
@@ -477,18 +477,18 @@ void av_load_init_tex_obj(AvTexture *layer, AvTextureFileEntry *tex, struct AvTe
     GXInitTexObj(layer->object, image, tex->width, tex->height, format, wrap_s, wrap_t, max_lod != 0);
     layer->image = image;
     if (layer->flags & 0x800) {
-        mag_filter = 0;
+        mag_filter = GX_NEAR;
         if (max_lod != 0) {
-            min_filter = 4;
+            min_filter = GX_NEAR_MIP_LIN;
         } else {
-            min_filter = 2;
+            min_filter = GX_NEAR_MIP_NEAR;
         }
     } else {
-        mag_filter = 1;
+        mag_filter = GX_LINEAR;
         if (max_lod != 0) {
-            min_filter = 5;
+            min_filter = GX_LIN_MIP_LIN;
         } else {
-            min_filter = 3;
+            min_filter = GX_LIN_MIP_NEAR;
         }
     }
     GXInitTexObjLOD(layer->object, min_filter, mag_filter, 0.0f, max_lod, layer->lod_bias / 10.0f, 0,

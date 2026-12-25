@@ -64,6 +64,14 @@
 #include "rel/main_rel/mode_api.h"
 #include "game/car_id.h"
 
+/* story_mode_select_step */
+enum {
+    STORY_SELECT_CHAPTER = 1,
+    STORY_SELECT_DIFFICULTY = 2,
+    STORY_SELECT_START = 3,
+    STORY_SELECT_BACK = 4,
+};
+
 
 #define STORY_LANGUAGE VERSION_SELECT(main_language, main_language, 0)
 
@@ -4382,7 +4390,7 @@ void _prolog(void) {
         game_progress_set_chapter_cleared(0, 0);
     }
     if (mode_prev == MD_MOVIE && story_mode_progress->return_submode == SMD_STORY_MISSION) {
-        if (movie_display.skipped & 2) {
+        if (movie_display.skipped & MOVIE_SKIP_B) {
             mode_next_submode = SMD_STORY_SEL_SCN;
         } else {
             mode_next_submode = SMD_STORY_MISSION;
@@ -4572,7 +4580,7 @@ void story_mode_sel_scn_init(void) {
     }
     story_mode_window_open = 0;
     story_mode_window_open_speed = 10;
-    story_mode_select_step = 1;
+    story_mode_select_step = STORY_SELECT_CHAPTER;
     story_mode_next_select_step = -1;
     story_mode_wait_timer = 0;
     fade_begin(SCREEN_FADE_IN, 0x1E, story_mode_draw_event_manager);
@@ -4627,16 +4635,16 @@ void story_mode_sel_scn_main(void) {
     }
     if (story_mode_wait_timer == 1) {
         switch (story_mode_select_step) {
-        case 4:
+        case STORY_SELECT_BACK:
             mode_next = MD_SEL;
             break;
-        case 3:
+        case STORY_SELECT_START:
             mode_next_submode = SMD_STORY_OPENING;
             break;
         }
     } else if (story_mode_wait_timer == 0) {
         switch (story_mode_select_step) {
-        case 1:
+        case STORY_SELECT_CHAPTER:
             if (PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, PAD_STICK_RIGHT)) {
                 story_mode_select_arrow_timers[1] = 15;
                 delta = 1;
@@ -4662,7 +4670,7 @@ void story_mode_sel_scn_main(void) {
             story_mode_progress->chapter += delta;
             if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_A) && game_progress_is_chapter_owned(0, story_mode_progress->chapter) != 0) {
                 if (story_mode_progress->chapter > 0 && game_progress_is_chapter_owned(1, story_mode_progress->chapter) != 0) {
-                    story_mode_next_select_step = 2;
+                    story_mode_next_select_step = STORY_SELECT_DIFFICULTY;
                     story_mode_window_open_speed = -10;
                     for (story_mode_progress->difficulty = 0; story_mode_progress->difficulty < 2 && game_progress_is_chapter_cleared(story_mode_progress->difficulty, story_mode_progress->chapter) != 0;
                          story_mode_progress->difficulty++) {
@@ -4670,7 +4678,7 @@ void story_mode_sel_scn_main(void) {
                     sound_se_play(SE_MENU_DECIDE);
                 } else {
                     story_mode_progress->difficulty = 0;
-                    story_mode_select_step = 3;
+                    story_mode_select_step = STORY_SELECT_START;
                     story_mode_wait_timer = 0x20;
                     story_mode_window_open_speed = -10;
                     fade_begin(SCREEN_FADE_OUT, 0x1E, story_mode_draw_event_manager);
@@ -4686,12 +4694,12 @@ void story_mode_sel_scn_main(void) {
                 race_select.flags = 0;
                 story_mode_wait_timer = 0x20;
                 fade_begin(SCREEN_FADE_OUT, 0x1E, story_mode_draw_event_manager);
-                story_mode_next_select_step = 4;
+                story_mode_next_select_step = STORY_SELECT_BACK;
                 sound_se_play(SE_MENU_CANCEL);
                 sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_EFFECTS_OUT;
             }
             break;
-        case 2:
+        case STORY_SELECT_DIFFICULTY:
             if ((PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, PAD_STICK_RIGHT)) &&
                 story_mode_progress->difficulty < 2 && game_progress_is_chapter_owned(story_mode_progress->difficulty + 1, story_mode_progress->chapter) != 0) {
                 story_mode_progress->difficulty++;
@@ -4704,7 +4712,7 @@ void story_mode_sel_scn_main(void) {
                 sound_se_play(SE_MENU_MOVE);
             }
             if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_A)) {
-                story_mode_select_step = 3;
+                story_mode_select_step = STORY_SELECT_START;
                 story_mode_wait_timer = 0x20;
                 story_mode_window_open_speed = -10;
                 fade_begin(SCREEN_FADE_OUT, 0x1E, story_mode_draw_event_manager);
@@ -4718,7 +4726,7 @@ void story_mode_sel_scn_main(void) {
             } else if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_B)) {
 #endif
                 story_mode_window_open_speed = -10;
-                story_mode_next_select_step = 1;
+                story_mode_next_select_step = STORY_SELECT_CHAPTER;
                 sound_se_play(SE_MENU_CANCEL);
             }
             break;
@@ -4761,7 +4769,7 @@ void story_mode_opening_init(void) {
 /* fzgx:begin story_mode_opening_main */
 static inline void movie_params_init(void) {
     movie_display.language = main_language;
-    movie_display.skip_mask = 7;
+    movie_display.skip_mask = MOVIE_SKIP_A | MOVIE_SKIP_B | MOVIE_SKIP_START;
     movie_display.furigana = 1;
     movie_display.background = 0;
     movie_display.kind = 0;
@@ -4782,9 +4790,9 @@ void story_mode_opening_main(void) {
         strcpy(movie_script_commands[0], story_mode_chapter->movie[0]);
         strcpy(movie_script_commands[1], "end");
         movie_params_init();
-        movie_display.skip_mask = 6;
+        movie_display.skip_mask = MOVIE_SKIP_B | MOVIE_SKIP_START;
         if (story_seen_chapters & (0x8000 >> story_mode_progress->chapter)) {
-            movie_display.skip_mask |= 1;
+            movie_display.skip_mask |= MOVIE_SKIP_A;
         }
         mode_next = MD_MOVIE;
         story_mode_progress->return_submode = SMD_STORY_MISSION;
@@ -4866,12 +4874,12 @@ void story_mode_mission_main(void) {
         return;
     }
     if (story_mode_wait_timer == 1) {
-        mode_next_submode = story_mode_select_step == 4 ? SMD_STORY_SEL_SCN : SMD_STORY_CAR_SETTING;
+        mode_next_submode = story_mode_select_step == STORY_SELECT_BACK ? SMD_STORY_SEL_SCN : SMD_STORY_CAR_SETTING;
     } else if (story_mode_wait_timer == 0) {
         if (story_mode_mission_scroll_y == -101 && ((pad_buttons[story_mode_progress->port].pressed.buttons >> PAD_A) & 1)) {
             story_mode_wait_timer = 0x20;
             story_mode_window_open_speed = -10;
-            story_mode_select_step = 3;
+            story_mode_select_step = STORY_SELECT_START;
             fade_begin(SCREEN_FADE_OUT, 0x1E, story_mode_draw_event_manager);
             sound_se_play(SE_MENU_DECIDE);
 #if VERSION != VERSION_JPN
@@ -4881,7 +4889,7 @@ void story_mode_mission_main(void) {
         if ((pad_buttons[story_mode_progress->port].pressed.buttons >> PAD_B) & 1) {
             story_mode_wait_timer = 0x20;
             story_mode_window_open_speed = -10;
-            story_mode_select_step = 4;
+            story_mode_select_step = STORY_SELECT_BACK;
             fade_begin(SCREEN_FADE_OUT, 0x1E, story_mode_draw_event_manager);
             sound_se_play(SE_MENU_CANCEL);
         }
@@ -5162,9 +5170,9 @@ void story_mode_movie_init(void) {
         }
         save_state = story_progress.save_state;
         movie_params_init();
-        movie_display.skip_mask = 4;
+        movie_display.skip_mask = MOVIE_SKIP_START;
         if (save_state != 1 || story_mode_progress->difficulty > 0) {
-            movie_display.skip_mask |= 1;
+            movie_display.skip_mask |= MOVIE_SKIP_A;
         }
         mode_next = MD_MOVIE;
     } else {
@@ -5220,7 +5228,7 @@ void story_mode_ending_init(void) {
     movie_display.y = 0;
     movie_display.scale_x = 1.0f;
     movie_display.scale_y = 1.0f;
-    movie_display.skip_mask = 7;
+    movie_display.skip_mask = MOVIE_SKIP_A | MOVIE_SKIP_B | MOVIE_SKIP_START;
     movie_display.logo = 0;
     movie_display.pad_port = -1;
     movie_display.volume = -1;
@@ -5233,9 +5241,9 @@ void story_mode_ending_init(void) {
     movie_display.furigana = 0;
     movie_display.kind = 2;
     movie_display.volume = 0;
-    movie_display.skip_mask = 4;
+    movie_display.skip_mask = MOVIE_SKIP_START;
     if (story_progress.save_state != 1 || story_mode_progress->difficulty > 0) {
-        movie_display.skip_mask |= 1;
+        movie_display.skip_mask |= MOVIE_SKIP_A;
     }
     mode_next = MD_MOVIE;
     story_mode_progress->return_submode = SMD_STORY_SEL_SCN;
@@ -5456,7 +5464,7 @@ void story_mode_disp_chapter_select(void) {
     SelS_DispSpriteBG();
     sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER);
     switch (story_mode_select_step) {
-    case 1:
+    case STORY_SELECT_CHAPTER:
 #if VERSION == VERSION_PAL
         sels_disp_message_bar(chapter_help[main_language]);
 #elif VERSION == VERSION_JPN
@@ -5465,7 +5473,7 @@ void story_mode_disp_chapter_select(void) {
         sels_disp_message_bar("Select a chapter.");
 #endif
         break;
-    case 2:
+    case STORY_SELECT_DIFFICULTY:
 #if VERSION == VERSION_PAL
         sels_disp_message_bar(level_help[main_language]);
 #elif VERSION == VERSION_JPN
@@ -5495,7 +5503,7 @@ void story_mode_disp_chapter_select(void) {
         cam.at.x = 0.0f;
         cam.at.y = 0.0f;
         cam.at.z = 0.0f;
-        if (story_mode_select_step == 3) {
+        if (story_mode_select_step == STORY_SELECT_START) {
             cam.pos.z = -8.5f + 0.3f * (30 - story_mode_wait_timer);
         }
         mathutil_mtxA_from_view_look_at_roll(&cam.pos, &cam.at, 0);
@@ -5641,7 +5649,7 @@ void story_mode_disp_chapter_select(void) {
 #endif
 
             switch (story_mode_select_step) {
-            case 1:
+            case STORY_SELECT_CHAPTER:
                 font_reset();
                 font_enable_shadow();
                 font_set_style(2);
@@ -5657,7 +5665,7 @@ void story_mode_disp_chapter_select(void) {
                 font_printf_furigana_markup("%s", story_mode_chapters[chapter].story[STORY_LANGUAGE]);
 #endif
                 break;
-            case 2:
+            case STORY_SELECT_DIFFICULTY:
                 if (!has_very_hard) {
                     story_mode_disp_difficulty_button(BMP_STO_WAKU_B, VERSION_SELECT("NORMAL", names[main_language][0], "NORMAL"), story_mode_progress->difficulty == 0, xs[0][0], 345.0f);
                     story_mode_disp_difficulty_button(BMP_STO_WAKU_G, VERSION_SELECT("HARD", names[main_language][1], "HARD"), story_mode_progress->difficulty == 1, xs[0][1], 345.0f);

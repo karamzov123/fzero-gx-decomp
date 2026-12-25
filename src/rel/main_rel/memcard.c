@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
+#include "game/race_mode.h"
 #include "game/load_command.h"
 #include "game/sound_id.h"
 #include "game/sprite_flags.h"
@@ -1940,7 +1941,7 @@ void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param) {
     memcard_corrupt_file = 0;
     memcard_saving_file_name[0] = 0;
 
-    if (mode == 6) {
+    if (mode == CARD_MODE_CHECK) {
         s32 i;
         entry->work->flags |= CARD_OWN_BUFFER;
         entry->work->buffer = param->buffer;
@@ -1951,12 +1952,12 @@ void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param) {
                 sub->found = 0;
             }
         }
-    } else if (mode == 3 || mode == 4) {
+    } else if (mode == CARD_MODE_LIST || mode == CARD_MODE_LIST_AND_LOAD) {
         entry->work->flags |= CARD_OWN_BUFFER;
         entry->work->file_types = param->file_types;
         entry->work->buffer = param->buffer;
         memcard_buffers_swapped = 0;
-    } else if (mode == 5) {
+    } else if (mode == CARD_MODE_DELETE) {
         entry->work->flags |= CARD_OWN_BUFFER;
         strcpy(entry->work->fileName, entry->work->kind->name);
         strncat(entry->work->fileName, param->name, 0x1F - ((unsigned long)strlen(entry->work->fileName)));
@@ -1971,7 +1972,7 @@ void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param) {
             entry->work->transfer_size = entry->work->size;
             strcpy(entry->work->fileName, entry->work->kind->name);
             strncat(entry->work->fileName, param->name, 0x1F - ((unsigned long)strlen(entry->work->fileName)));
-            if (mode == 0) {
+            if (mode == CARD_MODE_SAVE) {
                 strcpy((void *)memcard_saving_file_name, entry->work->fileName);
             }
             if (entry->work->flags & CARD_RENAME) {
@@ -8014,39 +8015,39 @@ u32 memcard_find_existing_files(s32 card) {
     u8 *entry;
 
     entry = (u8 *)&memcard_slots[card];
-    type_name = memcard_file_types[1].name;
+    type_name = memcard_file_types[MEMCARD_FILE_GAME].name;
     flags = 0;
 
     strcpy((char *)dat_name, type_name);
     strcat((char *)dat_name, ".dat");
     if (memcard_open_file(card, dat_name, entry + 0x10) == 0) {
         memcard_close_file(entry + 0x10);
-        flags |= 2;
+        flags |= 1 << MEMCARD_FILE_GAME;
     } else {
         strcpy((char *)probe_name, type_name);
         strcat((char *)probe_name, ".000");
         if (memcard_open_file(card, probe_name, entry + 0x10) == 0) {
             memcard_close_file(entry + 0x10);
-            flags |= 2;
+            flags |= 1 << MEMCARD_FILE_GAME;
         } else {
-            flags &= ~2;
+            flags &= ~(1 << MEMCARD_FILE_GAME);
         }
     }
 
-    type_name = memcard_file_types[3].name;
+    type_name = memcard_file_types[MEMCARD_FILE_GARAGE].name;
     strcpy((char *)dat_name, type_name);
     strcat((char *)dat_name, ".dat");
     if (memcard_open_file(card, dat_name, entry + 0x10) == 0) {
         memcard_close_file(entry + 0x10);
-        flags |= 8;
+        flags |= 1 << MEMCARD_FILE_GARAGE;
     } else {
         strcpy((char *)probe_name, type_name);
         strcat((char *)probe_name, ".000");
         if (memcard_open_file(card, probe_name, entry + 0x10) == 0) {
             memcard_close_file(entry + 0x10);
-            flags |= 8;
+            flags |= 1 << MEMCARD_FILE_GARAGE;
         } else {
-            flags &= ~8;
+            flags &= ~(1 << MEMCARD_FILE_GARAGE);
         }
     }
     return flags;
@@ -10579,7 +10580,7 @@ void memcard_draw_mode_difficulty(u8 race_mode, u8 difficulty, s32 x, s32 y, f32
         font_set_pos(x, y);
         font_set_color((GXColor){0xFF, 0xB0, 0xB0, 0xFF});
         font_set_scale(scale, scale);
-        if (race_mode == 1) {
+        if (race_mode == RACE_MODE_GRAND_PRIX) {
             font_printf_fit_width(VERSION_SELECT(117.0f, 97.0f, 117.0f), VERSION_SELECT("%s(%s)", "%s (%s)", "%s(%s)"), memcard_race_mode_names[main_language][race_mode], memcard_class_names[main_language][difficulty]);
         } else {
             font_printf_fit_width(VERSION_SELECT(117.0f, 97.0f, 117.0f), memcard_race_mode_names[main_language][race_mode]);

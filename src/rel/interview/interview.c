@@ -92270,7 +92270,7 @@ void interview_setup_ending_movie(void) {
     cfg->width = 0x280;
     cfg->height = 0x150;
     cfg->x = 0;
-    cfg->skip_mask = 7;
+    cfg->skip_mask = MOVIE_SKIP_A | MOVIE_SKIP_B | MOVIE_SKIP_START;
     cfg->y = 0;
     cfg->scale_x = 1.0f;
     cfg->scale_y = 1.0f;
@@ -92281,7 +92281,7 @@ void interview_setup_ending_movie(void) {
     cfg->width = 0x140;
     cfg->height = 0xf0;
     cfg->x = 0x88;
-    cfg->skip_mask = 4;
+    cfg->skip_mask = MOVIE_SKIP_START;
     cfg->background = 0;
     cfg->kind = 1;
     mode_next = MD_MOVIE;
