@@ -124,6 +124,29 @@ typedef struct GameCamera {
 } GameCamera; /* 0x1FC */
 
 /* The camera of replays and demos, which cuts from shot to shot (live_camera.c). */
+/* LiveCamera.shot and next_shot */
+#define LIVE_SHOT_NONE (-1)
+#define LIVE_SHOT_OFFSET 0
+#define LIVE_SHOT_MOUNTED 1
+#define LIVE_SHOT_SWEEP 2
+#define LIVE_SHOT_RIVAL 3
+#define LIVE_SHOT_COURSE 4
+#define LIVE_SHOT_STAGE 5
+
+/* LiveCamera.mode, by the names that the game shows */
+#define LIVE_MODE_AUTO 0
+#define LIVE_MODE_COURSE 1
+#define LIVE_MODE_MACHINE 2
+#define LIVE_MODE_SELECT 3
+#define LIVE_MODE_MAX 4  /* the number of modes that a player can pick */
+#define LIVE_MODE_OLD_RANDOM 5
+#define LIVE_MODE_TABLE 6
+
+/* LiveCamera.type_select */
+#define LIVE_SELECT_LIVE 0
+#define LIVE_SELECT_GAME 1  /* the camera of the race */
+#define LIVE_SELECT_BOTH 2  /* the live camera with the game camera inset */
+
 typedef struct LiveCamera {
     /* 0x000 */ u8 mode;
     /* 0x001 */ u8 type_select;

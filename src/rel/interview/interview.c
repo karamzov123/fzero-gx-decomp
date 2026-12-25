@@ -220,7 +220,7 @@ static inline s32 interview_is_ticket_message_shown(void) {
 #define INTERVIEW_AFTER_RACE 0x1
 #define INTERVIEW_PRIZES_ONLY 0x200000  /* after a movie: the prize messages */
 #define INTERVIEW_SPECIAL_WINNER 0x400000  /* interview_sp_winner is there */
-#define INTERVIEW_SPECIAL_REPLY 0x800000  /* nothing sets it */
+#define INTERVIEW_SPECIAL_REPLY 0x800000  /* the reply is the voice "int_50" */
 #define INTERVIEW_NEWS_BAR 0x1000000
 #define INTERVIEW_LIVE_HEADER 0x2000000
 #define INTERVIEW_TV_LOGO 0x4000000
@@ -93836,9 +93836,9 @@ void interview_load_car(void) {
     entry.color_mask = 1;
     if (entry.car >= 41) {
         machine = winner->machine;
-        if (machine != NULL && (machine->flags & 0x80000000)) {
+        if (machine != NULL && (machine->flags & MACHINE_IN_USE)) {
             mem_util_set(&entry.parts, 0, sizeof(entry.parts));
-            if (machine->flags & 0x40000000) {
+            if (machine->flags & MACHINE_FROM_PARTS) {
                 entry.flags |= CAR_FLAG_CUSTOM;
                 entry.parts.indices[0] = machine->parts[0].id;
                 entry.parts.indices[1] = machine->parts[1].id;
@@ -93859,7 +93859,7 @@ void interview_load_car(void) {
         interview_car = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Car), "interview.c", IV_LINE(2942, 2887));
         interview_car->lod = CARLOD_HI;
         interview_car->parts = interview_car_parts;
-        interview_car->flags = 0x04000000;
+        interview_car->flags = CAR_FLAG_CUSTOM;
         interview_car->archive_id = -1;
     } else {
         interview_car = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Car), "interview.c", IV_LINE(2951, 2896));
@@ -93898,10 +93898,10 @@ void interview_load_car(void) {
     if (machine->entrant.emblem_count == 0) {
         return;
     }
-    if (!(machine->flags & 0x80000000)) {
+    if (!(machine->flags & MACHINE_IN_USE)) {
         return;
     }
-    if (machine->flags & 0x40000000) {
+    if (machine->flags & MACHINE_FROM_PARTS) {
         return;
     }
     /* retail stores a word at 0x8 (stw), though symbols.txt types interview_mike_lower_pending as byte data */
@@ -93943,7 +93943,7 @@ void interview_draw_car(void) {
     objput_set_alpha(1.0f);
     if (interview_car != 0) {
         index = interview_car->lod;
-        if ((interview_car->flags & 0x04000000) != 0) {
+        if ((interview_car->flags & CAR_FLAG_CUSTOM) != 0) {
             if (interview_car->parts == 0) return;
             parts_draw_car_immediate(interview_car->parts, index, 1.0f);
         } else {
@@ -94446,10 +94446,10 @@ void interview_draw_board(void) {
     if (interview_script_work.question == 9 &&
         interview_script_work.frame >= data->reply_talk_frame &&
         interview_script_work.frame < data->closing_talk_frame) {
-        interview_robs[0]->flags |= 0x08000000;
+        interview_robs[0]->flags |= ROB_CLOSEUP;
         interview_draw_board_closeup();
     } else {
-        interview_robs[0]->flags &= ~0x08000000;
+        interview_robs[0]->flags &= ~ROB_CLOSEUP;
     }
 }
 
@@ -94525,10 +94525,10 @@ void interview_draw_board_closeup(void) {
         objput_load_or_clear_tex_mtxs(0);
         for (j = 0; j < model->textureCount; j++) {
             if (j == 0) {
-                first->flags |= 0x20000;
+                first->flags |= AV_TEX_MATRIX;
                 first->blend |= 0x100;
             }
-            if (first[j].flags & 0x20000) {
+            if (first[j].flags & AV_TEX_MATRIX) {
                 if (j == 2) {
                     first[j].blend |= 0x100;
                 }
@@ -94545,7 +94545,7 @@ void interview_draw_board_closeup(void) {
         objput_load_or_clear_tex_mtxs(1);
         objput_draw_model_immediate(model);
         objput_load_or_clear_tex_mtxs(0);
-        first->flags &= ~0x20000;
+        first->flags &= ~AV_TEX_MATRIX;
         first->blend &= ~0x100;
         restore_perspective();
         objput_set_z_mode(1, GX_LEQUAL, 1);
@@ -94798,9 +94798,9 @@ void interview_start_reply_talk(InterviewWork *object) {
     result = strcmp(value, "int_50");
     flags = interview_flags;
     if (result == 0) {
-        flags |= 0x00800000;
+        flags |= INTERVIEW_SPECIAL_REPLY;
     } else {
-        flags &= ~0x00800000;
+        flags &= ~INTERVIEW_SPECIAL_REPLY;
     }
     interview_flags = flags;
     interview_voice_volume = -20;

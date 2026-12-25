@@ -52,6 +52,9 @@ AvMaterialCallback av_material_callback;
 
 #include "mathutil_data.h"
 
+/* the AvTexture.flags that make a layer other than a plain texture */
+#define AV_TEX_KIND 0x50A003
+
 void av_material_set_blend_mode(AvMaterial *material);
 void av_material_load_specular_mtxs(void);
 void av_material_append_untextured_stage(AvMaterial *material, AvTevState *tev, AvTevInput *input);
@@ -279,10 +282,10 @@ void av_material_set_chan_colors(AvMaterial *material) {
     f32 alpha;
     f32 r, g, b;
 
-    if (material->flags & 8) {
+    if (material->flags & AV_MAT_OWN_COLORS) {
         useAmbient = 1;
         useMaterial = 1;
-    } else if (material->flags & 0x80) {
+    } else if (material->flags & AV_MAT_UNTEXTURED) {
         useMaterial = 1;
     }
     alpha = av_material_ambient_color[3];
@@ -398,7 +401,7 @@ void av_material_begin_model(AvModel *model, AvMaterial *material) {
     s32 i;
 
     av_material_state.first = 1;
-    if (model->flags & 0x18) {
+    if (model->flags & AV_MODEL_CPU_VERTICES) {
         material = (AvMaterial *)((u8 *)material + 0x20);
     }
     if (av_material_tex_mtx0_set != 0) {
@@ -431,10 +434,10 @@ void av_material_begin_model(AvModel *model, AvMaterial *material) {
     }
     av_material_state.blendSource = 4;
     av_material_state.blendDest = 5;
-    if (material->flags & 0x20) {
+    if (material->flags & AV_MAT_BLEND_SOURCE) {
         av_material_state.blendSource = material->blend & 0xF;
     }
-    if (material->flags & 0x40) {
+    if (material->flags & AV_MAT_BLEND_DEST) {
         av_material_state.blendDest = (material->blend >> 4) & 0xF;
     }
     gx_cache_set_blend_mode(GX_BM_BLEND, av_material_state.blendSource, av_material_state.blendDest, GX_LO_CLEAR);
@@ -479,7 +482,7 @@ void av_material_setup(AvMaterial *material, AvTexture *textures) {
     tev.postMtx = 76;
     tev.indMtx = 4;
     av_material_update_specular_color(material);
-    if ((material->flags & 1) == 0) {
+    if ((material->flags & AV_MAT_UNLIT) == 0) {
         av_material_set_chan_colors(material);
     }
     gxutil_set_material_fog_enable(((material->flags >> 2) & 1) ^ 1);
@@ -489,7 +492,7 @@ void av_material_setup(AvMaterial *material, AvTexture *textures) {
     input.alphaMode = 0;
     input.colorChanged = 0;
     input.alphaChanged = 0;
-    if ((material->flags & 1) != 0) {
+    if ((material->flags & AV_MAT_UNLIT) != 0) {
         av_material_set_unlit_color(material, &input);
     } else {
         av_material_set_lit_channels(material);
@@ -502,7 +505,7 @@ void av_material_setup(AvMaterial *material, AvTexture *textures) {
         av_material_state.alpha = input.alpha;
         input.alphaChanged = 1;
     }
-    if ((material->flags & 0x80) != 0 || av_material_texture_disabled != 0) {
+    if ((material->flags & AV_MAT_UNTEXTURED) != 0 || av_material_texture_disabled != 0) {
         av_material_append_untextured_stage(material, &tev, &input);
     } else {
         gxutil_set_vtx_attr_fmt(GX_VTXFMT0, GX_VA_NRM, GX_NRM_XYZ, GX_F32, 0);
@@ -510,7 +513,7 @@ void av_material_setup(AvMaterial *material, AvTexture *textures) {
             av_material_append_untextured_stage(material, &tev, &input);
         }
     }
-    if ((material->flags & 0x200) != 0) {
+    if ((material->flags & AV_MAT_REFRACTION) != 0) {
         av_material_append_refraction_stage(material, &tev, &input);
     }
     if (av_material_callback != 0) {
@@ -541,7 +544,7 @@ void av_material_setup(AvMaterial *material, AvTexture *textures) {
     gx_cache_set_num_ind_stages(tev.indStage);
     av_material_set_blend_mode(material);
     av_material_state.first = 0;
-    if ((material->flags & 0x80) != 0) {
+    if ((material->flags & AV_MAT_UNTEXTURED) != 0) {
         av_material_state.textureCount = 0;
     } else {
         av_material_state.textureCount = material->textureCount;
@@ -553,14 +556,14 @@ void av_material_set_blend_mode(AvMaterial *material) {
     s32 dest = 5;
 
     if (av_material_blend_override_source == -1) {
-        if ((material->flags & 0x20) != 0) {
+        if ((material->flags & AV_MAT_BLEND_SOURCE) != 0) {
             source = material->blend & 0xF;
         }
     } else {
         source = av_material_blend_override_source;
     }
     if (av_material_blend_override_dest == -1) {
-        if ((material->flags & 0x40) != 0) {
+        if ((material->flags & AV_MAT_BLEND_DEST) != 0) {
             dest = (material->blend >> 4) & 0xF;
         }
     } else {
@@ -667,16 +670,16 @@ void av_material_append_texture_stage(AvTevState *tev, AvTevInput *input) {
 
 static inline void AlphaLayer(AvTevState *tev, AvTevInput *input, u32 flags, s32 source) {
     gx_cache_set_tev_direct(tev->stage);
-    switch (flags & 0xC0000) {
-    case 0x40000:
+    switch (flags & AV_TEX_ALPHA_FROM) {
+    case AV_TEX_ALPHA_FROM_GREEN:
         gx_cache_set_tev_swap_mode_table(GX_TEV_SWAP2, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_GREEN);
         gx_cache_set_tev_swap_mode(tev->stage, GX_TEV_SWAP0, GX_TEV_SWAP2);
         break;
-    case 0x80000:
+    case AV_TEX_ALPHA_FROM_BLUE:
         gx_cache_set_tev_swap_mode_table(GX_TEV_SWAP2, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_BLUE);
         gx_cache_set_tev_swap_mode(tev->stage, GX_TEV_SWAP0, GX_TEV_SWAP2);
         break;
-    case 0xC0000:
+    case AV_TEX_ALPHA_FROM_ALPHA:
         gx_cache_set_tev_swap_mode_table(GX_TEV_SWAP2, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_ALPHA);
         gx_cache_set_tev_swap_mode(tev->stage, GX_TEV_SWAP0, GX_TEV_SWAP2);
         break;
@@ -684,7 +687,7 @@ static inline void AlphaLayer(AvTevState *tev, AvTevInput *input, u32 flags, s32
         gx_cache_set_tev_swap_mode(tev->stage, GX_TEV_SWAP0, GX_TEV_SWAP1);
         break;
     }
-    if (flags & 0x20000) {
+    if (flags & AV_TEX_MATRIX) {
         gx_cache_set_tex_coord_gen2(tev->coord, GX_TG_MTX2x4, source, GX_TEXMTX2, 0, GX_PTIDENTITY);
     } else {
         gx_cache_set_tex_coord_gen2(tev->coord, GX_TG_MTX2x4, source, GX_IDENTITY, 0, GX_PTIDENTITY);
@@ -911,9 +914,9 @@ s32 av_material_append_texture_layers(AvMaterial *material, AvTevState *tev, AvT
     for (; remaining > 0; remaining--) {
         texture = &textures[*index];
         flags = texture->flags;
-        kind = flags & 0x50A003;
+        kind = flags & AV_TEX_KIND;
         *layerFlags = kind;
-        if (*layerTexture != *index || (texture->flags & 0x10000)) {
+        if (*layerTexture != *index || (texture->flags & AV_TEX_RELOAD)) {
             if (texture->object == 0) {
                 continue;
             }
@@ -923,7 +926,7 @@ s32 av_material_append_texture_layers(AvMaterial *material, AvTevState *tev, AvT
         input->colorMode = texture->blend & 0xF;
         input->alphaMode = (texture->blend >> 4) & 0xF;
         if (kind == 0) {
-            if (texture->flags & 0x20000) {
+            if (texture->flags & AV_TEX_MATRIX) {
                 matrix = (texture->blend >> 8) & 3;
                 if (matrix != 0) {
                     gx_cache_set_tex_coord_gen2(tev->coord, GX_TG_MTX2x4, source, 48 + matrix * 3, 0, GX_PTIDENTITY);
@@ -934,14 +937,14 @@ s32 av_material_append_texture_layers(AvMaterial *material, AvTevState *tev, AvT
                 gx_cache_set_tex_coord_gen2(tev->coord, GX_TG_MTX2x4, source, GX_IDENTITY, 0, GX_PTIDENTITY);
             }
             av_material_append_texture_stage(tev, input);
-        } else if (flags & 0x2000) {
+        } else if (flags & AV_TEX_ALPHA) {
             AlphaLayer(tev, input, texture->flags, source);
-        } else if (flags & 2) {
+        } else if (flags & AV_TEX_BUMP) {
             BumpLayer(tev, input, source);
-        } else if (flags & 1) {
+        } else if (flags & AV_TEX_SPHERE_MAP) {
             u8 strength;
 
-            if (flags & 0x100000) {
+            if (flags & AV_TEX_STRENGTH) {
                 strength = texture->strength;
             } else {
                 strength = 0x80;
@@ -987,7 +990,7 @@ void av_material_append_untextured_stage(AvMaterial *material, AvTevState *tev, 
 }
 
 void av_material_set_lit_channels(AvMaterial *material) {
-    if (material->flags & 0x100) {
+    if (material->flags & AV_MAT_VERTEX_COLOR) {
         if (av_material_state.lighting != 4) {
             av_material_state.lighting = 4;
             gx_cache_set_chan_ctrl(GX_ALPHA0, 0, GX_SRC_REG, 1.0f == av_material_ambient_color[3] ? 1 : 0, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
@@ -1003,7 +1006,7 @@ void av_material_set_lit_channels(AvMaterial *material) {
 void av_material_set_unlit_color(AvMaterial *material, AvTevInput *input) {
     GXStateColor color;
 
-    if (material->flags & 0x100) {
+    if (material->flags & AV_MAT_VERTEX_COLOR) {
         if (av_material_state.lighting != 2) {
             av_material_state.lighting = 2;
             if (1.0f == av_material_ambient_color[3]) {
@@ -1015,7 +1018,7 @@ void av_material_set_unlit_color(AvMaterial *material, AvTevInput *input) {
         }
     } else {
         av_material_state.lighting = 1;
-        if (!(material->flags & 0x88)) {
+        if (!(material->flags & (AV_MAT_OWN_COLORS | AV_MAT_UNTEXTURED))) {
             color.r = 0xFF;
             color.g = 0xFF;
             color.b = 0xFF;

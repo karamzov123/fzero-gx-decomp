@@ -1103,10 +1103,10 @@ void sels_set_player_rob_motion(s16 slot, s16 id, Rob *rob, Rob *others, s32 onl
     }
     name_num = sels_pick_rob_motion(slot, rob, names, name_num, mgr);
     rob_set_motion(rob, &rob->slots[ROB_BODY], name_num);
-    rob->flags &= 0x7FFFFFFF;
+    rob->flags &= ~ROB_STOPPED;
     for (i = 0; i < sels_get_partner_num(id); i++) {
         rob_set_motion(&others[i], &others[i].slots[ROB_BODY], name_num);
-        others[i].flags &= 0x7FFFFFFF;
+        others[i].flags &= ~ROB_STOPPED;
     }
 }
 /* fzgx:end sels_set_player_rob_motion */
@@ -1133,9 +1133,9 @@ int sels_start_rob_end_motion(PlayerWait *wait, struct DecideRobs *rob_pair) {
     if ((race_select.flags & ~0x7FFFFFFF) == 0) {
         wait->state = 2;
         if (mode_current == MD_GAME) {
-            robs->first->flags |= 0x80000000;
+            robs->first->flags |= ROB_STOPPED;
             for (i=0; i<sels_get_partner_num(sels_get_chara_car(robs->first->character)); i++) {
-                robs->partner_robs[i].flags |= 0x80000000;
+                robs->partner_robs[i].flags |= ROB_STOPPED;
             }
         } else {
             motion = strtable_find(&robs->first->slots[ROB_BODY].skeleton->motions->names, "SEL_END");

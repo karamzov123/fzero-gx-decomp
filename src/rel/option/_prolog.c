@@ -172,6 +172,27 @@ void option_language_main(void);
 void option_language_exit(void);
 #endif
 
+/* option_calib_step */
+#define CALIB_STEP_WAIT_PORT 0  /* the first port that presses A is adjusted */
+#define CALIB_STEP_LEAVE 1  /* asks for saving if something changed */
+#define CALIB_STEP_ADJUST 2
+#define CALIB_STEP_CONFIRM 3  /* is this OK? */
+#define CALIB_STEP_DISCONNECTED 4
+#define CALIB_STEP_DEFAULTS 5  /* return to the defaults? */
+
+/* option_card_gdata_step */
+#define GDATA_STEP_MENU 0
+#define GDATA_STEP_START 1
+#define GDATA_STEP_LOADING 2
+#define GDATA_STEP_NAME_ENTRY 3
+#define GDATA_STEP_SAVE 4
+#define GDATA_STEP_SAVING 5
+#define GDATA_STEP_START_NAME_ENTRY 0x5F
+#define GDATA_STEP_CARD_ERROR 0x60  /* nothing sets it */
+#define GDATA_STEP_NEW_FILE 0x61  /* asks before another game card is replaced */
+#define GDATA_STEP_NO_CARD 0x62
+#define GDATA_STEP_LEAVE 0x63
+
 /* option_pcust_state: the pages of the controller settings */
 #define PCUST_PRESS_A  0
 #define PCUST_LEAVE    1
@@ -1811,12 +1832,12 @@ void option_calib_disp(void *context) {
     font_set_vertex_callback_param(5.0f);
     OPTION_FONT_SHADOW();
     switch (option_calib_step) {
-    case 0:
+    case CALIB_STEP_WAIT_PORT:
         flags = OPTION_GUIDE_A;
         guide = option_captions_press_a_to_adjust[main_language];
         option_draw_title(240.0f, 1.0f, option_captions_adjust_calibration[main_language]);
         break;
-    case 1:
+    case CALIB_STEP_LEAVE:
         if (option_calib_confirm_open == 0) {
             flags = 0;
             guide = option_captions_please_wait[main_language];
@@ -1826,7 +1847,7 @@ void option_calib_disp(void *context) {
             option_draw_confirm(option_calib_confirm_cursor & 1, option_captions_save_changes[main_language]);
         }
         break;
-    case 2:
+    case CALIB_STEP_ADJUST:
         switch (option_calib_is_wheel) {
         case 0:
 #if VERSION == VERSION_PAL
@@ -1867,7 +1888,7 @@ void option_calib_disp(void *context) {
             break;
         }
         break;
-    case 3:
+    case CALIB_STEP_CONFIRM:
         flags = OPTION_GUIDE_AB;
         guide = option_captions_choose_up_down[main_language];
         option_draw_confirm(option_calib_confirm_cursor, option_captions_is_this_ok[main_language]);
@@ -1880,7 +1901,7 @@ void option_calib_disp(void *context) {
             break;
         }
         break;
-    case 4:
+    case CALIB_STEP_DISCONNECTED:
         count = option_calib_port;
         guide = "";
         flags = 0;
@@ -1891,7 +1912,7 @@ void option_calib_disp(void *context) {
         sprintf(buf, option_captions_controller_disconnected[main_language], count + 1);
         option_draw_title(240.0f, 0.8f, buf);
         break;
-    case 5:
+    case CALIB_STEP_DEFAULTS:
         flags = OPTION_GUIDE_AB;
         guide = option_captions_choose_up_down[main_language];
         option_draw_confirm(option_calib_confirm_cursor, option_captions_return_to_defaults[main_language]);
@@ -1916,7 +1937,7 @@ void option_calib_init(void) {
     mem_util_copy(option_calib_saved_stick_dead_zones, pad_main_stick_dead_zones, sizeof(option_calib_saved_stick_dead_zones));
     mem_util_copy(option_calib_saved_max_ranges, pad_axis_max_ranges, sizeof(option_calib_saved_max_ranges));
     mem_util_copy(option_calib_saved_wheel_dead_zones, pad_axis_dead_zones, sizeof(option_calib_saved_wheel_dead_zones));
-    option_calib_step = 0;
+    option_calib_step = CALIB_STEP_WAIT_PORT;
     option_calib_confirm_cursor = 0;
     option_calib_confirm_open = 0;
     option_next_submode = 0;
@@ -1940,30 +1961,30 @@ void option_calib_main(void) {
         }
         return;
     }
-    if (option_calib_step != 0 && option_calib_step != 1 && option_calib_step != 4) {
+    if (option_calib_step != CALIB_STEP_WAIT_PORT && option_calib_step != CALIB_STEP_LEAVE && option_calib_step != CALIB_STEP_DISCONNECTED) {
         if (pad_si_types[option_calib_port] & (SI_ERROR_UNKNOWN | SI_ERROR_NO_RESPONSE)) {
-            option_calib_step = 4;
+            option_calib_step = CALIB_STEP_DISCONNECTED;
         }
     }
     switch (option_calib_step) {
-    case 0:
+    case CALIB_STEP_WAIT_PORT:
         if ((pad_buttons[0].pressed.buttons >> PAD_B) & 1) {
             sound_se_play(SE_MENU_CANCEL);
             option_calib_confirm_cursor = 0;
-            option_calib_step = 1;
+            option_calib_step = CALIB_STEP_LEAVE;
             return;
         }
         for (i = 0; i < 4; i++) {
             if ((pad_buttons[i].pressed.buttons >> PAD_A) & 1) {
                 sound_se_play(SE_MENU_DECIDE);
                 option_calib_port = i;
-                option_calib_step = 2;
+                option_calib_step = CALIB_STEP_ADJUST;
                 option_calib_init_port(option_calib_port);
                 return;
             }
         }
         break;
-    case 1:
+    case CALIB_STEP_LEAVE:
         if (option_calib_confirm_open == 0) {
             option_next_submode = SMD_OPTION_CTRL_MENU;
             fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
@@ -1972,7 +1993,7 @@ void option_calib_main(void) {
         option_calib_confirm_cursor = option_step_selection(option_calib_confirm_cursor, 0, 1, -1, 1);
         if ((pad_buttons[0].pressed.buttons >> PAD_B) & 1) {
             sound_se_play(SE_MENU_CANCEL);
-            option_calib_step = 0;
+            option_calib_step = CALIB_STEP_WAIT_PORT;
             return;
         }
         if (!((pad_buttons[0].pressed.buttons >> PAD_A) & 1)) {
@@ -2002,7 +2023,7 @@ void option_calib_main(void) {
             fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
         }
         break;
-    case 2:
+    case CALIB_STEP_ADJUST:
         port = option_calib_port;
         switch (option_calib_is_wheel) {
         case 0:
@@ -2037,36 +2058,36 @@ void option_calib_main(void) {
         if (PAD_BIT(pad_buttons[option_calib_port].pressed.buttons, PAD_X)) {
             sound_se_play(SE_MENU_DECIDE);
             option_calib_confirm_cursor = 1;
-            option_calib_step = 5;
+            option_calib_step = CALIB_STEP_DEFAULTS;
             return;
         }
         if (option_calib_is_wheel == 0 && PAD_BIT(pad_buttons[option_calib_port].pressed.buttons, PAD_A)) {
             sound_se_play(SE_MENU_DECIDE);
             option_calib_confirm_cursor = 0;
-            option_calib_step = 3;
+            option_calib_step = CALIB_STEP_CONFIRM;
         } else if (option_calib_is_wheel == 1 && PAD_BIT(pad_buttons[option_calib_port].pressed.buttons, PAD_B)) {
             sound_se_play(SE_MENU_DECIDE);
             if (option_calib_max_range.x == pad_axis_max_ranges[option_calib_port].x
              && option_calib_max_range.y == pad_axis_max_ranges[option_calib_port].y
              && option_calib_dead_range.x == pad_axis_dead_zones[option_calib_port].x
              && option_calib_dead_range.y == pad_axis_dead_zones[option_calib_port].y) {
-                option_calib_step = 0;
+                option_calib_step = CALIB_STEP_WAIT_PORT;
             } else {
                 option_calib_confirm_cursor = 0;
-                option_calib_step = 3;
+                option_calib_step = CALIB_STEP_CONFIRM;
             }
         } else if (option_calib_is_wheel == 0 && PAD_BIT(pad_buttons[option_calib_port].pressed.buttons, PAD_B)) {
             sound_se_play(SE_MENU_CANCEL);
-            option_calib_step = 0;
+            option_calib_step = CALIB_STEP_WAIT_PORT;
         }
         option_calib_stick_x = pad_status[option_calib_port].stickX;
         option_calib_stick_y = pad_status[option_calib_port].stickY;
         break;
-    case 3:
+    case CALIB_STEP_CONFIRM:
         option_calib_confirm_cursor = option_step_selection(option_calib_confirm_cursor, 0, 1, option_calib_port, 1);
         if (PAD_BIT(pad_buttons[option_calib_port].pressed.buttons, PAD_B)) {
             sound_se_play(SE_MENU_CANCEL);
-            option_calib_step = 2;
+            option_calib_step = CALIB_STEP_ADJUST;
             return;
         }
         if (!((pad_buttons[option_calib_port].pressed.buttons >> PAD_A) & 1)) {
@@ -2087,28 +2108,28 @@ void option_calib_main(void) {
             }
             option_calib_confirm_open = 1;
         }
-        option_calib_step = 0;
+        option_calib_step = CALIB_STEP_WAIT_PORT;
         break;
-    case 4:
+    case CALIB_STEP_DISCONNECTED:
         type = pad_si_types[option_calib_port];
         if (type & (SI_ERROR_UNKNOWN | SI_ERROR_NO_RESPONSE)) {
             if ((pad_any_buttons.pressed.buttons >> PAD_A) & 1) {
                 sound_se_play(SE_MENU_DECIDE);
-                option_calib_step = 0;
+                option_calib_step = CALIB_STEP_WAIT_PORT;
             }
             return;
         }
         if (type == SI_GC_CONTROLLER || type == SI_GC_RECEIVER || type == SI_GC_WAVEBIRD || type == SI_GC_STEERING) {
             sound_se_play(SE_MENU_DECIDE);
-            option_calib_step = 2;
+            option_calib_step = CALIB_STEP_ADJUST;
             option_calib_init_port(option_calib_port);
         }
         break;
-    case 5:
+    case CALIB_STEP_DEFAULTS:
         option_calib_confirm_cursor = option_step_selection(option_calib_confirm_cursor, 0, 1, option_calib_port, 1);
         if (PAD_BIT(pad_buttons[option_calib_port].pressed.buttons, PAD_B)) {
             sound_se_play(SE_MENU_CANCEL);
-            option_calib_step = 2;
+            option_calib_step = CALIB_STEP_ADJUST;
             return;
         }
         if (!((pad_buttons[option_calib_port].pressed.buttons >> PAD_A) & 1)) {
@@ -2119,7 +2140,7 @@ void option_calib_main(void) {
             option_calib_init_port(option_calib_port);
             option_calib_set_default_ranges(option_calib_port);
         }
-        option_calib_step = 2;
+        option_calib_step = CALIB_STEP_ADJUST;
         break;
     }
 }
@@ -4491,10 +4512,10 @@ void option_card_gdata_disp(void *context) {
     u32 flags = 0;
 
     if (option_next_submode == 0 && memcard_get_busy_slots() == 0) {
-        if (option_card_gdata_step == 3) {
+        if (option_card_gdata_step == GDATA_STEP_NAME_ENTRY) {
             return;
         }
-        if (option_card_gdata_step != 4) {
+        if (option_card_gdata_step != GDATA_STEP_SAVE) {
             font_reset();
             font_set_align(TEXT_CENTER | TEXT_MIDDLE);
             font_set_vertex_callback(sprite_outline_callback);
@@ -4510,7 +4531,7 @@ void option_card_gdata_disp(void *context) {
                 GXColor shadow = {0xFF, 0xFF, 0xFF, 0xFF};
                 font_draw_window(shadow, 40.0f);
             }
-            if (option_card_gdata_step == 0) {
+            if (option_card_gdata_step == GDATA_STEP_MENU) {
 #if VERSION == VERSION_PAL
                 if (main_language == LANGUAGE_FRENCH || main_language == LANGUAGE_SPANISH) {
                     font_set_scale(0.75f, 0.75f);
@@ -4536,7 +4557,7 @@ void option_card_gdata_disp(void *context) {
 
 void option_card_gdata_init(void) {
     option_card_gdata_cursor = 0;
-    option_card_gdata_step = 0;
+    option_card_gdata_step = GDATA_STEP_MENU;
     event_set_manager(option_event_manager);
     option_disp_event = event_set("option_card_gdata_disp", option_card_gdata_disp, 0, 5);
     option_next_submode = 0;
@@ -4577,22 +4598,22 @@ void option_card_gdata_main(void) {
         return;
     }
     switch (option_card_gdata_step) {
-    case 0:
+    case GDATA_STEP_MENU:
         option_card_gdata_cursor = option_step_selection(option_card_gdata_cursor, 0, 1, -1, 0);
         if ((pad_buttons[0].pressed.buttons >> PAD_A) & 1) {
             sound_se_play(SE_MENU_DECIDE);
-            option_card_gdata_step = 1;
+            option_card_gdata_step = GDATA_STEP_START;
         } else {
             if ((pad_buttons[0].pressed.buttons >> PAD_B) & 1) {
                 sound_se_play(SE_MENU_CANCEL);
-                option_card_gdata_step = 0x63;
+                option_card_gdata_step = GDATA_STEP_LEAVE;
             }
             break;
         }
-    case 1:
+    case GDATA_STEP_START:
         if (memcard_is_card_inserted(0) == 0) {
             option_card_gdata_message_timer = 0x3C;
-            option_card_gdata_step = 0x62;
+            option_card_gdata_step = GDATA_STEP_NO_CARD;
             break;
         }
         if (option_card_gdata_cursor == 0) {
@@ -4601,36 +4622,36 @@ void option_card_gdata_main(void) {
             request.flags = 0;
             request.buffer = &memcard_game_data;
             memcard_start_request(CARD_MODE_LOAD, CARD_SLOT_A, &request);
-            option_card_gdata_step = 2;
+            option_card_gdata_step = GDATA_STEP_LOADING;
         } else if (option_card_gdata_cursor == 1) {
             if ((option_card_gdata_mount_result = memcard_mount_and_check(0)) != 0) {
                 option_card_gdata_new_file = 1;
                 option_card_gdata_message_timer = 0x3C;
-                option_card_gdata_step = 0x61;
+                option_card_gdata_step = GDATA_STEP_NEW_FILE;
             } else if (memcard_find_existing_files(0) & 2) {
                 option_card_gdata_new_file = 0;
-                option_card_gdata_step = 4;
+                option_card_gdata_step = GDATA_STEP_SAVE;
             } else {
                 option_card_gdata_new_file = 1;
                 option_card_gdata_message_timer = 0x3C;
-                option_card_gdata_step = 0x61;
+                option_card_gdata_step = GDATA_STEP_NEW_FILE;
             }
             memcard_unmount(0);
         }
         break;
-    case 2:
+    case GDATA_STEP_LOADING:
         if (memcard_get_result() == 0) {
             memcard_apply_game_data();
-            option_card_gdata_step = 0x63;
+            option_card_gdata_step = GDATA_STEP_LEAVE;
         } else {
-            option_card_gdata_step = 0;
+            option_card_gdata_step = GDATA_STEP_MENU;
         }
         break;
-    case 3:
+    case GDATA_STEP_NAME_ENTRY:
         if (memcard_is_card_inserted(0) == 0) {
             option_name_entry_exit();
             option_card_gdata_message_timer = 0x78;
-            option_card_gdata_step = 0x62;
+            option_card_gdata_step = GDATA_STEP_NO_CARD;
             break;
         }
         if (option_name_entry_update() != 0) {
@@ -4640,7 +4661,7 @@ void option_card_gdata_main(void) {
                     sound_se_play(SE_DIALOG_DECIDE);
                     option_name_entry_get_name(option_entered_name);
                     option_name_entry_exit();
-                    option_card_gdata_step = 4;
+                    option_card_gdata_step = GDATA_STEP_SAVE;
                 } else {
                     option_name_entry_resume();
                 }
@@ -4655,7 +4676,7 @@ void option_card_gdata_main(void) {
             }
         }
         break;
-    case 4:
+    case GDATA_STEP_SAVE:
         option_saved_game_progress = game_progress;
         sync_game_progress_save();
         mem_util_set(&request, 0, sizeof(request));
@@ -4682,28 +4703,28 @@ void option_card_gdata_main(void) {
             request.flags = 0;
         }
         memcard_start_request(CARD_MODE_SAVE, CARD_SLOT_A, &request);
-        option_card_gdata_step = 5;
+        option_card_gdata_step = GDATA_STEP_SAVING;
         break;
-    case 5:
+    case GDATA_STEP_SAVING:
         if (memcard_get_result() == 0) {
             memcard_apply_game_data();
-            option_card_gdata_step = 0x63;
+            option_card_gdata_step = GDATA_STEP_LEAVE;
         } else {
-            option_card_gdata_step = 0;
+            option_card_gdata_step = GDATA_STEP_MENU;
             game_progress = option_saved_game_progress;
         }
         break;
-    case 0x5F:
+    case GDATA_STEP_START_NAME_ENTRY:
         option_name_entry_init(option_main_event_manager, option_event_manager, race_select.port);
-        option_card_gdata_step = 3;
+        option_card_gdata_step = GDATA_STEP_NAME_ENTRY;
         break;
-    case 0x60:
+    case GDATA_STEP_CARD_ERROR:
         memcard_draw_error(0, 0, 1, option_card_gdata_mount_result);
         if (option_card_gdata_message_timer-- < 0) {
-            option_card_gdata_step = 0;
+            option_card_gdata_step = GDATA_STEP_MENU;
         }
         break;
-    case 0x61:
+    case GDATA_STEP_NEW_FILE:
         font_reset();
         if (option_card_gdata_new_file != 0 && memcard_get_game_card_serial(&card) != 0) {
             option_card_yes_no_input(&option_yes_no_cursor);
@@ -4711,9 +4732,9 @@ void option_card_gdata_main(void) {
                 if (option_yes_no_cursor == 0) {
                     sound_se_play(SE_DIALOG_DECIDE);
                     option_yes_no_cursor = 1;
-                    option_card_gdata_step = 0x5F;
+                    option_card_gdata_step = GDATA_STEP_START_NAME_ENTRY;
                 } else {
-                    option_card_gdata_step = 0;
+                    option_card_gdata_step = GDATA_STEP_MENU;
                 }
             }
             font_begin_text_bounds();
@@ -4729,19 +4750,19 @@ void option_card_gdata_main(void) {
         sprite_draw_text_in_window(NULL, 320.0f, 240.0f, 0.1f, 40.0f, 0.9f, option_captions_saving_new_data[main_language]);
         if (option_card_gdata_message_timer-- < 0) {
             option_yes_no_cursor = 1;
-            option_card_gdata_step = 0x5F;
+            option_card_gdata_step = GDATA_STEP_START_NAME_ENTRY;
         }
         break;
-    case 0x62:
+    case GDATA_STEP_NO_CARD:
         font_reset();
         OPTION_FONT_SHADOW();
         sprite_draw_text_in_window(NULL, 320.0f, 240.0f, 0.1f, 40.0f, 0.9f, option_captions_no_card_slot_a[main_language]);
         if (option_card_gdata_message_timer-- < 0) {
-            option_card_gdata_step = 0;
+            option_card_gdata_step = GDATA_STEP_MENU;
         }
         break;
     }
-    if (option_card_gdata_step == 0x63) {
+    if (option_card_gdata_step == GDATA_STEP_LEAVE) {
         option_next_submode = SMD_OPTION_CARD_MENU;
         fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
     }

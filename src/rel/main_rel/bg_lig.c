@@ -30,8 +30,8 @@ s32 bg_lig_register_entry(s32 rule, CourseObject *object) {
 
     switch (rule) {
     case 0:
-        work->spots.lights[work->spots.count].flags |= 0x40000000;
-        work->spots.lights[work->spots.count].flags |= 0x10000000;
+        work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
+        work->spots.lights[work->spots.count].flags |= SPOT_BLUE;
         work->spots.lights[work->spots.count].object = object;
         work->spots.count++;
         if (work->spots.count >= 32) {
@@ -39,8 +39,8 @@ s32 bg_lig_register_entry(s32 rule, CourseObject *object) {
         }
         break;
     case 1:
-        work->spots.lights[work->spots.count].flags |= 0x40000000;
-        work->spots.lights[work->spots.count].flags |= 0x20000000;
+        work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
+        work->spots.lights[work->spots.count].flags |= SPOT_RED;
         work->spots.lights[work->spots.count].object = object;
         work->spots.count++;
         if (work->spots.count >= 32) {
@@ -48,9 +48,9 @@ s32 bg_lig_register_entry(s32 rule, CourseObject *object) {
         }
         break;
     case 2:
-        work->spots.lights[work->spots.count].flags |= 0x40000000;
-        work->spots.lights[work->spots.count].flags |= 0x10000000;
-        work->spots.lights[work->spots.count].flags |= 0x08000000;
+        work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
+        work->spots.lights[work->spots.count].flags |= SPOT_BLUE;
+        work->spots.lights[work->spots.count].flags |= SPOT_NO_FADE;
         work->spots.lights[work->spots.count].object = object;
         work->spots.count++;
         if (work->spots.count >= 32) {
@@ -58,9 +58,9 @@ s32 bg_lig_register_entry(s32 rule, CourseObject *object) {
         }
         break;
     case 3:
-        work->spots.lights[work->spots.count].flags |= 0x40000000;
-        work->spots.lights[work->spots.count].flags |= 0x20000000;
-        work->spots.lights[work->spots.count].flags |= 0x08000000;
+        work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
+        work->spots.lights[work->spots.count].flags |= SPOT_RED;
+        work->spots.lights[work->spots.count].flags |= SPOT_NO_FADE;
         work->spots.lights[work->spots.count].object = object;
         work->spots.count++;
         if (work->spots.count >= 32) {

@@ -1160,7 +1160,7 @@ void effect_init_carstab_srip01(EffectObject *effect) {
     f32 scaled;
     f32 seconds;
 
-    effect->view_count_mask = 0xFFFF;
+    effect->view_count_mask = DRAWN_IN_ANY_VIEWS;
     seed = (effect_rand_seed * (0x41C60000 + 20077)) + 12345;
     effect_rand_seed = seed;
     random = (seed >> 16) & 0x7FFF;
@@ -1480,7 +1480,7 @@ void effect_update_rocket_start_e3scn(EffectObject *effect) {
     memset(&spawn, 0, sizeof(spawn));
     spawn.car_index = effect->car_index;
     spawn.type = ET_RSTART_E3SCN_RING;
-    spawn.view_count_mask = 65535;
+    spawn.view_count_mask = DRAWN_IN_ANY_VIEWS;
     spawn.model = EFFECT_MODEL(EFFECT_MODEL_36);
     spawn.pos = new_pos;
     spawn.per_type_vec_a = effect->per_type_vec_a;
@@ -1542,7 +1542,7 @@ void effect_update_rstart_e3scn_ptcl(EffectObject *effect) {
     memset(&spawn, 0, sizeof(EffectObject));
     spawn.car_index = effect->car_index;
     spawn.type = ET_RSTART_E3SCN_PTCLFRAG;
-    spawn.view_count_mask = 0xffff;
+    spawn.view_count_mask = DRAWN_IN_ANY_VIEWS;
     spawn.model = EFFECT_MODEL(EFFECT_MODEL_14);
     spawn.pos = effect->pos;
     spawn.vel.x = 0.5f * effect->vel.x;
@@ -5741,7 +5741,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
         f32 spread = 0.4f;
         effect.car_index = ctrl->car_index;
         effect.type = ET_CAR_BREAK_SMOKE;
-        effect.view_count_mask = 0xFFFF;
+        effect.view_count_mask = DRAWN_IN_ANY_VIEWS;
         effect.model = EFFECT_MODEL(EFFECT_MODEL_41);
         effect.color.x = 255.0f;
         effect.color.y = 102.0f;
@@ -5778,7 +5778,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
         effect_spawn(&effect);
         memset(&effect, 0, sizeof(EffectObject));
         effect.type = ET_CAR_HITMARK2;
-        effect.view_count_mask = 0xFFFF;
+        effect.view_count_mask = DRAWN_IN_ANY_VIEWS;
         effect.model = EFFECT_MODEL(EFFECT_MODEL_45);
         effect.pos.x = spawn_pos.x + (0.20000000298023224 * (EFFECT_RAND01() - 0.5));
         effect.pos.y = spawn_pos.y + (0.20000000298023224 * (EFFECT_RAND01() - 0.5));
@@ -5803,7 +5803,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
     memset(&effect, 0, sizeof(EffectObject));
     effect.car_index = ctrl->car_index;
     effect.type = ET_CAR_THUNDER02;
-    effect.view_count_mask = 1;
+    effect.view_count_mask = DRAWN_IN_ONE_VIEW;
     effect.rot.x = effect_rand15();
     {
         angle_y = effect_rand15();
@@ -6006,7 +6006,7 @@ void effect_update_car_bomb_missile(EffectObject *effect) {
     memset(&spawn, 0, sizeof(spawn));
     spawn.car_index = effect->car_index;
     spawn.type = ET_CAR_BOMB_MISSILE_SMOKE;
-    spawn.view_count_mask = 0xFFFF;
+    spawn.view_count_mask = DRAWN_IN_ANY_VIEWS;
     spawn.model = EFFECT_MODEL(EFFECT_MODEL_41);
     for (i = 1; i > 0; i--) {
         spawn.pos = effect->pos;

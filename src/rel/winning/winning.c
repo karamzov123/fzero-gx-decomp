@@ -1232,7 +1232,7 @@ void winning_load_winner_rob(s16 id, s16 slot, s16 index, u32 lod_mask) {
         rob_load(rob, id, lod_mask, color);
     }
     rob_set_motion_by_name(rob, &rob->slots[ROB_BODY], winning_place_motion_names[index]);
-    rob->flags |= 0xC0000000U;
+    rob->flags |= ROB_STOPPED | ROB_HIDDEN;
     rob->winner = index;
     event_set_manager(winning_scene_calc_event_manager);
     event_set("RobExec", RobExec, rob, 10);
@@ -1278,9 +1278,9 @@ void winning_update_winner_rob(Rob *rob) {
         break;
     }
     if (winning_winner_robs_visible != 0) {
-        rob->flags &= ~0x20000000;
+        rob->flags &= ~ROB_NO_ACCESSORY_UPDATE;
     } else {
-        rob->flags |= 0x20000000;
+        rob->flags |= ROB_NO_ACCESSORY_UPDATE;
     }
     bit = 31 - PPC_CNTLZW(winning_result->entries[rob->winner].color);
     switch (bit & 3) {
@@ -1377,7 +1377,7 @@ void set_winner_rank(Rob *rob) {
     rob->scale = 1.0f;
     winning_update_winner_rob(rob);
     if (rob->character == CHARA_JODY) {
-        rob->flags |= 0x20000000;
+        rob->flags |= ROB_NO_ACCESSORY_UPDATE;
     }
 }
 /* fzgx:end set_winner_rank */
@@ -1594,7 +1594,7 @@ static inline void winning_rob_create(s16 id) {
     rob = winning_other_robs[winning_other_rob_index];
     rob_load_without_arc(rob, id, 0x10000000, 0x80000000);
     rob_set_motion_by_name(rob, &rob->slots[ROB_BODY], "WIN_WAIT");
-    rob->flags |= 0xC0000000U;
+    rob->flags |= ROB_STOPPED | ROB_HIDDEN;
     rob->winner = winning_other_rob_place;
     event_set_manager(winning_scene_calc_event_manager);
     event_set("RobExec", RobExec, rob, 10);
@@ -1657,7 +1657,7 @@ void winning_activate_robs(void) {
     for (i = 0; i < 12; i++) {
         rob = *p;
         if (rob != NULL) {
-            rob->flags &= 0x3FFFFFFF;
+            rob->flags &= ~(ROB_STOPPED | ROB_HIDDEN);
         }
         p++;
     }
@@ -1665,7 +1665,7 @@ void winning_activate_robs(void) {
     for (i = 0; i < 29; i++) {
         rob = *p;
         if (rob != NULL) {
-            rob->flags &= 0x3FFFFFFF;
+            rob->flags &= ~(ROB_STOPPED | ROB_HIDDEN);
         }
         p++;
     }

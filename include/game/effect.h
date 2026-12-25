@@ -83,6 +83,11 @@ enum {
 #define EFFECT_ACTIVE 2
 #define EFFECT_REMOVE 3  /* the next update removes it */
 
+/* EffectObject.view_count_mask */
+#define DRAWN_IN_ONE_VIEW 0x1
+#define DRAWN_IN_TWO_VIEWS 0x2
+#define DRAWN_IN_ANY_VIEWS 0xFFFF
+
 /* EffectObject.flags */
 #define EFFECT_NOT_DRAWN 0x80000000
 #define EFFECT_HAS_PREV_POS 0x70000000  /* any of the three: after a camera cut prev_pos is set to pos */

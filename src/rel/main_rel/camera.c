@@ -1146,7 +1146,7 @@ s32 camera_is_live_course_shot(void) {
     switch (state->mode) {
     case VIEWS_LIVE:
     case VIEWS_LIVE_AND_INSET:
-        if (live_camera->shot == 4) {
+        if (live_camera->shot == LIVE_SHOT_COURSE) {
             return 1;
         }
         return 0;
@@ -1168,7 +1168,7 @@ s32 camera_is_live_stage_shot(void) {
     switch (state->mode) {
     case VIEWS_LIVE:
     case VIEWS_LIVE_AND_INSET:
-        if (live_camera->shot == 5) {
+        if (live_camera->shot == LIVE_SHOT_STAGE) {
             return 1;
         }
         return 0;

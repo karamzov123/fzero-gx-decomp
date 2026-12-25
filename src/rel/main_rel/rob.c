@@ -1494,7 +1494,7 @@ void RobExec(void *context) {
     if (rob == NULL) {
         return;
     }
-    if (rob->flags & (1U << 31)) {
+    if (rob->flags & ROB_STOPPED) {
         return;
     }
     if (rob->slots[ROB_BODY].skeleton->motion.flags & MOTION_RESTARTED) {
@@ -1516,7 +1516,7 @@ void RobExec(void *context) {
     }
     if (rob->slots[ROB_BODY].skeleton != NULL && rob->slots[ROB_BODY].motions != NULL) {
         motasglist_update(rob->motion_list);
-        if (rob->flags & 0x10000000) {
+        if (rob->flags & ROB_TURN_MODEL) {
             object = rob->motion_list->skeleton;
             mathutil_mtxA_push();
             mathutil_mtxA_from_identity();
@@ -1585,7 +1585,7 @@ void RobExec(void *context) {
             }
         }
     }
-    if (!(rob->flags & 0x20000000)) {
+    if (!(rob->flags & ROB_NO_ACCESSORY_UPDATE)) {
         accessory_update_for_rob(rob);
     }
     rob->prev_lod = rob->lod;
@@ -2379,7 +2379,7 @@ static inline void rob_scroll_board_tex_mtxs(AvModel *node, Rob *rob) {
     f32 t;
 
     for (e = 0, item = (AvTexture *)(node + 1); e < node->textureCount; item++, e++) {
-        if (item->flags & 0x20000) {
+        if (item->flags & AV_TEX_MATRIX) {
             u16 w = item->blend;
             u32 m = (w >> 8) & 3;
 
@@ -2425,7 +2425,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
 
     zero = 0.0f;
     objput_set_add_color(zero, zero, zero, zero);
-    if (rob->flags & 0x40000000) {
+    if (rob->flags & ROB_HIDDEN) {
         return;
     }
     out = av_disp_get_mtx_table();
@@ -2561,7 +2561,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
             continue;
         }
         gxutil_load_pos_nrm_mtxA();
-        if (strcmp(part->model_name, "_BOARD") == 0 && !(rob->flags & 0x08000000)) {
+        if (strcmp(part->model_name, "_BOARD") == 0 && !(rob->flags & ROB_CLOSEUP)) {
             rob_board_rand_seed = rob_board_rand_seed * 0x676A4B6B + 0x33CB;
             objput_load_or_clear_tex_mtxs(0);
             rob_scroll_board_tex_mtxs(node, rob);
@@ -2571,7 +2571,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
         } else {
             objput_draw_model_immediate(node);
         }
-        if (rob->flags & 0x08000000) {
+        if (rob->flags & ROB_CLOSEUP) {
             av_disp_reset_model_mtxs(node, 0);
         }
         if (rob->character == CHARA_TANAKA && strcmp(part->model_name, "_MEKA") == 0) {
@@ -3965,7 +3965,7 @@ static inline void rob_set_fire_tex_mtx(AvModel *model) {
         offset = 0.5f * RAND01();
         material = (AvTexture *)(model + 1);
         for (j = 0; j < model->textureCount; material++, j++) {
-            if (material->flags & 0x20000) {
+            if (material->flags & AV_TEX_MATRIX) {
                 objput_load_or_clear_tex_mtxs(1);
                 mathutil_mtx_from_identity(matrix);
                 matrix[1][3] = offset;

@@ -59,6 +59,13 @@ typedef struct RobSpeech {
 } RobSpeech;
 CHECK_SIZE(RobSpeech, 0x30);
 
+/* Rob.flags */
+#define ROB_CLOSEUP 0x8000000  /* the message board fills the view: drawn at once */
+#define ROB_TURN_MODEL 0x10000000  /* its position and turn go into the skeleton */
+#define ROB_NO_ACCESSORY_UPDATE 0x20000000
+#define ROB_HIDDEN 0x40000000
+#define ROB_STOPPED 0x80000000  /* its motions do not advance */
+
 typedef struct Rob {
     /* 0x000 */ s32 loaded;
     /* 0x004 */ s32 archives[5];        /* archive of each level of detail, -1 for none */

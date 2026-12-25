@@ -23,6 +23,12 @@ typedef struct PeekZNode {
 void peek_z_add_node(PeekZNode *node);
 void peek_z_remove_node(PeekZNode *node);
 
+/* SpotLight.flags; without a color bit the color changes with time */
+#define SPOT_NO_FADE 0x8000000  /* as bright when it points away from the camera */
+#define SPOT_BLUE 0x10000000
+#define SPOT_RED 0x20000000
+#define SPOT_ON_OBJECT 0x40000000  /* place, size and turn come from the course object */
+
 /* A light beam attached to a course object (0xAC bytes; the "SPOT LIGHT" of the retail messages). */
 typedef struct SpotLight {
     CourseObject *object;

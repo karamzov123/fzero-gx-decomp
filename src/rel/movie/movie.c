@@ -49,6 +49,21 @@
 
 /* main_rel and DOL interfaces used by the movie module */
 
+/* MovieCommand.type, by the words of the scripts */
+#define MOVIE_CMD_CUT 0
+#define MOVIE_CMD_WAIT 1
+#define MOVIE_CMD_PLAY 2  /* any other line: the name of a movie */
+#define MOVIE_CMD_BMP 3
+#define MOVIE_CMD_CAPTURE 4  /* CAP: a picture that the game captured */
+#define MOVIE_CMD_BGM_END 5  /* BGMED */
+#define MOVIE_CMD_BGM_IN 6
+#define MOVIE_CMD_BGM_IN_MOVIE 7  /* BGMINM */
+#define MOVIE_CMD_BGM_OUT 8
+#define MOVIE_CMD_MAX 9  /* MAXON, MAXOFF */
+#define MOVIE_CMD_STRL 10
+#define MOVIE_CMD_STRL_WAIT 11
+#define MOVIE_CMD_END 12
+
 typedef struct MovieCommand {
     s16 type;
     s16 param;
@@ -880,61 +895,61 @@ void movie_mpeg_play_init(void) {
     command = sCommands;
     while (strcmp(movie_script_commands[sLineCount], "end") != 0) {
         char language[2] = "";
-        command->type = 0;
+        command->type = MOVIE_CMD_CUT;
         if (strncmp(movie_script_commands[sLineCount], "CUT", 3) == 0) {
             pending = movie_parse_number((u8 *)movie_script_commands[sLineCount], 3, 4);
-            command->type = 0;
+            command->type = MOVIE_CMD_CUT;
             command->param = 0;
             command->frames = 0;
         } else if (strncmp(movie_script_commands[sLineCount], "STRLWAIT", 8) == 0) {
-            command->type = 11;
+            command->type = MOVIE_CMD_STRL_WAIT;
             command->param = 0;
             command->frames = 0;
         } else if (strncmp(movie_script_commands[sLineCount], "STRL", 4) == 0) {
-            command->type = 10;
+            command->type = MOVIE_CMD_STRL;
             command->param = 0;
             command->frames = 0;
         } else if (strncmp(movie_script_commands[sLineCount], "MAX", 3) == 0) {
             if (strncmp(movie_script_commands[sLineCount], "MAXON", 5) == 0) {
-                command->type = 9;
+                command->type = MOVIE_CMD_MAX;
                 command->param = 1;
                 command->frames = 0;
             } else {
-                command->type = 9;
+                command->type = MOVIE_CMD_MAX;
                 command->param = 0;
                 command->frames = 0;
             }
         } else if (strncmp(movie_script_commands[sLineCount], "WAIT_", 5) == 0) {
-            command->type = 1;
+            command->type = MOVIE_CMD_WAIT;
             command->param = 0;
             command->frames = movie_parse_number((u8 *)movie_script_commands[sLineCount], 5, 4);
         } else if (strncmp(movie_script_commands[sLineCount], "BMP", 3) == 0) {
-            command->type = 3;
+            command->type = MOVIE_CMD_BMP;
             command->param = movie_parse_number((u8 *)movie_script_commands[sLineCount], 3, 2);
             command->frames = movie_parse_number((u8 *)movie_script_commands[sLineCount], 6, 4);
         } else if (strncmp(movie_script_commands[sLineCount], "CAP", 3) == 0) {
-            command->type = 4;
+            command->type = MOVIE_CMD_CAPTURE;
             command->param = movie_parse_number((u8 *)movie_script_commands[sLineCount], 3, 2) - 1;
             command->frames = movie_parse_number((u8 *)movie_script_commands[sLineCount], 6, 4);
         } else if (strncmp(movie_script_commands[sLineCount], "BGM", 3) == 0) {
             if (strncmp(movie_script_commands[sLineCount], "BGMED", 5) == 0) {
-                command->type = 5;
+                command->type = MOVIE_CMD_BGM_END;
                 command->param = 0;
                 command->frames = 0;
             } else {
                 if (strncmp(movie_script_commands[sLineCount], "BGMINM", 6) == 0) {
-                    command->type = 7;
+                    command->type = MOVIE_CMD_BGM_IN_MOVIE;
                 } else if (strncmp(movie_script_commands[sLineCount], "BGMIN", 5) == 0) {
-                    command->type = 6;
+                    command->type = MOVIE_CMD_BGM_IN;
                 } else if (strncmp(movie_script_commands[sLineCount], "BGMOU", 5) == 0) {
-                    command->type = 8;
+                    command->type = MOVIE_CMD_BGM_OUT;
                 }
                 command->param = movie_parse_number((u8 *)movie_script_commands[sLineCount], 6, 4);
                 command->frames = movie_parse_number((u8 *)movie_script_commands[sLineCount], 11, 4);
             }
         } else {
             sprintf(sMovieFiles[sLineCount], "%s.sfd", movie_script_commands[sLineCount]);
-            command->type = 2;
+            command->type = MOVIE_CMD_PLAY;
             command->param = 0;
             command->frames = pending;
             pending = 0;
@@ -965,7 +980,7 @@ void movie_mpeg_play_init(void) {
         command++;
         sLineCount++;
     }
-    command->type = 12;
+    command->type = MOVIE_CMD_END;
     command->param = 0;
     command->frames = 0;
     if (VIGetNextField() != 0) {
@@ -1006,14 +1021,14 @@ void movie_mpeg_play_main(void *context) {
         sCmdIndex++;
         if (sCmdIndex >= 30) {
             sCmdIndex = 29;
-            sCommands[29].type = 12;
+            sCommands[29].type = MOVIE_CMD_END;
         }
         command = &sCommands[sCmdIndex];
         switch (command->type) {
-        case 11:
+        case MOVIE_CMD_STRL_WAIT:
             sAdvance = 0;
             break;
-        case 10:
+        case MOVIE_CMD_STRL:
             if (sStaffRoll == 0) {
 #if VERSION == VERSION_PAL
                 StaffRollInit(0, 0, OSGetEuRgb60Mode() == 1 ? 0.79f : 0.86f);
@@ -1027,7 +1042,7 @@ void movie_mpeg_play_main(void *context) {
                 sStaffRoll = 1;
             }
             break;
-        case 9:
+        case MOVIE_CMD_MAX:
             if (command->param != 0) {
                 sWidth = 640;
                 sHeight = 336;
@@ -1044,11 +1059,11 @@ void movie_mpeg_play_main(void *context) {
                 sScaleY = movie_display.scale_y;
             }
             break;
-        case 1:
+        case MOVIE_CMD_WAIT:
             sTimer = command->frames;
             sAdvance = 0;
             break;
-        case 2:
+        case MOVIE_CMD_PLAY:
             sPlayer->interface->start_fname(sPlayer, sMovieFiles[sCmdIndex]);
             sFadeMode = 1;
             sFade = 0.0f;
@@ -1056,14 +1071,14 @@ void movie_mpeg_play_main(void *context) {
             sMode = 1;
             sAdvance = 0;
             break;
-        case 3:
+        case MOVIE_CMD_BMP:
             sFadeMode = 1;
             sFade = 0.0f;
             sFadeStep = 0.016666668f;
             sTimer = command->frames;
             sAdvance = 0;
             break;
-        case 4:
+        case MOVIE_CMD_CAPTURE:
             sFadeMode = 1;
             sFade = 0.0f;
             sFadeStep = 0.016666668f;
@@ -1075,7 +1090,7 @@ void movie_mpeg_play_main(void *context) {
             ARQPostRequest(&sArq, 0, 1, 1, aram, (uintptr_t)sCapture, sCaptureSize, 0);
             GXInvalidateTexAll();
             break;
-        case 5:
+        case MOVIE_CMD_BGM_END:
             sBgmId = 49;
             sBgmSync = 1;
             sBgmMode = 4;
@@ -1083,27 +1098,27 @@ void movie_mpeg_play_main(void *context) {
             ADXT_Pause(sound_streams->bgm, 1);
             sBgmWait = 0;
             break;
-        case 7:
+        case MOVIE_CMD_BGM_IN_MOVIE:
             sBgmId = 40;
             sBgmSync = 1;
             sBgmMode = 2;
             sBgmWait = command->param;
             sBgmFade = command->frames;
             break;
-        case 6:
+        case MOVIE_CMD_BGM_IN:
             sBgmId = 40;
             sBgmSync = 0;
             sBgmMode = 1;
             sBgmWait = command->param;
             sBgmFade = command->frames;
             break;
-        case 8:
+        case MOVIE_CMD_BGM_OUT:
             sBgmSync = 0;
             sBgmMode = 3;
             sBgmWait = command->param;
             sBgmFade = command->frames;
             break;
-        case 12:
+        case MOVIE_CMD_END:
             sMode = -1;
             system_cursor.countdown = 1;
             break;
@@ -1112,19 +1127,19 @@ void movie_mpeg_play_main(void *context) {
         command = &sCommands[sCmdIndex];
     }
     switch (command->type) {
-    case 11:
+    case MOVIE_CMD_STRL_WAIT:
         if (StaffRollIsFinished() != 0) {
             sAdvance = 1;
         }
         break;
-    case 1:
+    case MOVIE_CMD_WAIT:
         if (sTimer > 0) {
             sTimer--;
         } else {
             sAdvance = 1;
         }
         break;
-    case 3:
+    case MOVIE_CMD_BMP:
         if (sTimer == 60) {
             sFadeMode = 2;
             sFade = 1.0f;
@@ -1136,7 +1151,7 @@ void movie_mpeg_play_main(void *context) {
             sAdvance = 1;
         }
         break;
-    case 4:
+    case MOVIE_CMD_CAPTURE:
         if (sTimer == 60) {
             sFadeMode = 2;
             sFade = 1.0f;
@@ -1148,7 +1163,7 @@ void movie_mpeg_play_main(void *context) {
             sAdvance = 1;
         }
         break;
-    case 2:
+    case MOVIE_CMD_PLAY:
         movie_mwPlyGetCurFrm_func(sPlayer, &sFrame);
         movie_mpeg_select_subtitle_file(sCmdIndex);
         frameScale = 30000.0f / sFrame.frame_rate;
@@ -1251,7 +1266,7 @@ void movie_mpeg_play_main(void *context) {
     switch (sFadeMode) {
     case 1:
         if (sFade + sFadeStep < 1.0f) {
-            if (command->type != 2 || sPlayer->interface->get_stat(sPlayer) == 2) {
+            if (command->type != MOVIE_CMD_PLAY || sPlayer->interface->get_stat(sPlayer) == 2) {
                 sFade += sFadeStep;
             }
         } else {
@@ -1386,8 +1401,8 @@ void movie_mpeg_play_disp(void *context) {
     savedHeight = screen_2d_set_height(screenH);
     screen_2d_setup_projection();
     switch (entry->type) {
-    case 3:
-    case 4:
+    case MOVIE_CMD_BMP:
+    case MOVIE_CMD_CAPTURE:
         sprite_save_wide_anchor();
         sprite_clear_wide_anchor();
         x = sPosX + ((screenW - (s16)(sWidth * sScaleX)) / 2.0f);
@@ -1403,7 +1418,7 @@ void movie_mpeg_play_disp(void *context) {
         picture.scale_y *= ((480.0f * (h * sScaleY)) / screenH) / 8.0f;
         picture.color = (GXColor){0, 0, 0, 255};
         sprite_draw_now(&picture);
-        if (entry->type == 3) {
+        if (entry->type == MOVIE_CMD_BMP) {
             picture = sprite_default_packet;
             picture.y = (480.0f * (s16)y) / screenH;
             picture.x = (s16)x;
@@ -1411,7 +1426,7 @@ void movie_mpeg_play_disp(void *context) {
             picture.scale_y *= ((480.0f * (sHeight * sScaleY)) / screenH) / 240.0f;
             picture.image = entry->param + BMP_END_MV_00;
             sprite_draw_now(&picture);
-        } else if (entry->type == 4) {
+        } else if (entry->type == MOVIE_CMD_CAPTURE) {
             if (entry->param < game_get_capture_count()) {
                 picture = sprite_default_packet;
                 picture.y = (480.0f * (s16)y) / screenH;
@@ -1429,7 +1444,7 @@ void movie_mpeg_play_disp(void *context) {
         }
         sprite_restore_wide_anchor();
         break;
-    case 2:
+    case MOVIE_CMD_PLAY:
         if (sPlayer->interface->get_stat(sPlayer) == 2) {
             gx_cache_set_num_tex_gens(2);
             gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);

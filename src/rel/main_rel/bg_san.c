@@ -749,13 +749,13 @@ void bg_san_update_spot_lights(BgSanWork *work, u32 view_count_mask) {
     while (count > 0) {
         u32 flags = light->flags;
 
-        if ((flags >> 28) & 1) {
+        if ((flags / SPOT_BLUE) & 1) {
             f32 x = 0.65f;
             f32 y = 0.75f;
             light->color.x = x;
             light->color.y = y;
             light->color.z = 1.0f;
-        } else if ((flags >> 29) & 1) {
+        } else if ((flags / SPOT_RED) & 1) {
             f32 y = 0.0f;
             f32 x = 1.0f;
             light->color.x = x;
@@ -820,8 +820,8 @@ s32 bg_san_register_entry(s32 rule, CourseObject *object) {
 
     switch (rule) {
     case 0:
-        base->spots.lights[base->spots.count].flags |= 0x40000000;
-        base->spots.lights[base->spots.count].flags |= 0x10000000;
+        base->spots.lights[base->spots.count].flags |= SPOT_ON_OBJECT;
+        base->spots.lights[base->spots.count].flags |= SPOT_BLUE;
         base->spots.lights[base->spots.count].object = object;
         base->spots.count += 1;
         if (base->spots.count >= 0x20) {
@@ -829,8 +829,8 @@ s32 bg_san_register_entry(s32 rule, CourseObject *object) {
         }
         break;
     case 1:
-        base->spots.lights[base->spots.count].flags |= 0x40000000;
-        base->spots.lights[base->spots.count].flags |= 0x20000000;
+        base->spots.lights[base->spots.count].flags |= SPOT_ON_OBJECT;
+        base->spots.lights[base->spots.count].flags |= SPOT_RED;
         base->spots.lights[base->spots.count].object = object;
         base->spots.count += 1;
         if (base->spots.count >= 0x20) {
@@ -838,9 +838,9 @@ s32 bg_san_register_entry(s32 rule, CourseObject *object) {
         }
         break;
     case 2:
-        base->spots.lights[base->spots.count].flags |= 0x40000000;
-        base->spots.lights[base->spots.count].flags |= 0x10000000;
-        base->spots.lights[base->spots.count].flags |= 0x08000000;
+        base->spots.lights[base->spots.count].flags |= SPOT_ON_OBJECT;
+        base->spots.lights[base->spots.count].flags |= SPOT_BLUE;
+        base->spots.lights[base->spots.count].flags |= SPOT_NO_FADE;
         base->spots.lights[base->spots.count].object = object;
         base->spots.count += 1;
         if (base->spots.count >= 0x20) {
@@ -848,9 +848,9 @@ s32 bg_san_register_entry(s32 rule, CourseObject *object) {
         }
         break;
     case 3:
-        base->spots.lights[base->spots.count].flags |= 0x40000000;
-        base->spots.lights[base->spots.count].flags |= 0x20000000;
-        base->spots.lights[base->spots.count].flags |= 0x08000000;
+        base->spots.lights[base->spots.count].flags |= SPOT_ON_OBJECT;
+        base->spots.lights[base->spots.count].flags |= SPOT_RED;
+        base->spots.lights[base->spots.count].flags |= SPOT_NO_FADE;
         base->spots.lights[base->spots.count].object = object;
         base->spots.count += 1;
         if (base->spots.count >= 0x20) {

@@ -387,11 +387,11 @@ void bg_lig_update_spot_lights(BgLigWork *work, u32 view_count_mask) {
     s32 count;
     SpotLight *light = work->spots.lights;
     for (count = work->spots.count; count > 0; count--, light++) {
-        if ((light->flags >> 28) & 1) {
+        if ((light->flags / SPOT_BLUE) & 1) {
             light->color.x = 0.65f;
             light->color.y = 0.75f;
             light->color.z = 1.0f;
-        } else if ((light->flags >> 29) & 1) {
+        } else if ((light->flags / SPOT_RED) & 1) {
             light->color.x = 1.0f;
             light->color.y = 0.0f;
             light->color.z = 0.0f;

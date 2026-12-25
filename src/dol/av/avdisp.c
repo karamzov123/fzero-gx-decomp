@@ -185,7 +185,7 @@ void *av_disp_get_effective_vertices(AvModel *model) {
     u8 *data = (u8 *)model + model->materialOffset;
     u8 *result = data;
 
-    if (model->flags & 0x18) {
+    if (model->flags & AV_MODEL_CPU_VERTICES) {
         result += ((AvSkinList *)data)->vertexOffset;
     } else {
         OSReport("Warning: not effective model.\n");
@@ -197,7 +197,7 @@ void *av_disp_get_effective_vertices(AvModel *model) {
 void *av_disp_get_effective_header(AvModel *model) {
     u8 *result = (u8 *)model;
 
-    if (model->flags & 0x18) {
+    if (model->flags & AV_MODEL_CPU_VERTICES) {
         result += model->materialOffset;
     } else {
         OSReport("Warning: not effective model.\n");
@@ -251,7 +251,7 @@ static inline u32 CountVertices(AvModel *model) {
     for (i = 0; i < model->opaqueCount + model->translucentCount; i++) {
         u32 size = gxutil_get_vertex_size(material->vertexAttributes, 0);
 
-        if (model->flags & 0x18) {
+        if (model->flags & AV_MODEL_CPU_VERTICES) {
             if (material->listSize[0] != 0) {
                 total += size * material->listSize[0];
             }
@@ -330,15 +330,15 @@ static inline void BeginModel(AvModel *model, AvMaterial *material) {
         mode ^= 3;
     }
     av_disp_hw_cull_mode = mode;
-    if (model->flags & 4) {
+    if (model->flags & AV_MODEL_STITCHED) {
         av_disp_calc_model_mtxs(model);
-    } else if ((model->flags & 8) && !(model->flags & 0x40)) {
+    } else if ((model->flags & AV_MODEL_SKINNED) && !(model->flags & AV_MODEL_SKIN_RECORDED)) {
         av_disp_skin_vertices(material);
     }
 }
 
 static inline void EndModel(AvModel *model) {
-    model->flags &= ~0x60;
+    model->flags &= ~(AV_MODEL_RECORDS_SKIN | AV_MODEL_SKIN_RECORDED);
     av_disp_end_model((model->flags >> 2) & 1);
 }
 
@@ -349,7 +349,7 @@ void av_disp_draw_model_geometry(AvModel *model) {
 
     BeginModel(model, material);
     av_disp_skip_material = 1;
-    if (model->flags & 0x18) {
+    if (model->flags & AV_MODEL_CPU_VERTICES) {
         av_disp_draw_effective_model(model, (AvSkinList *)material, textures);
     } else {
         for (i = 0; i < model->opaqueCount + model->translucentCount; i++) {
@@ -369,7 +369,7 @@ void av_disp_draw_model(AvModel *model) {
     if (av_disp_draw_callback == 0) {
         av_material_begin_model(model, material);
     }
-    if (model->flags & 0x18) {
+    if (model->flags & AV_MODEL_CPU_VERTICES) {
         av_disp_draw_effective_model(model, (AvSkinList *)material, textures);
     } else {
         for (i = 0; i < model->opaqueCount + model->translucentCount; i++) {
@@ -388,7 +388,7 @@ void av_disp_draw_model_opaque(AvModel *model) {
     if (av_disp_draw_callback == 0) {
         av_material_begin_model(model, material);
     }
-    if (model->flags & 0x18) {
+    if (model->flags & AV_MODEL_CPU_VERTICES) {
         av_disp_draw_effective_model_pass(model, (AvSkinList *)material, textures, 1);
     } else {
         for (i = 0; i < model->opaqueCount; i++) {
@@ -407,7 +407,7 @@ void av_disp_draw_model_translucent(AvModel *model) {
     if (av_disp_draw_callback == 0) {
         av_material_begin_model(model, material);
     }
-    if (model->flags & 0x18) {
+    if (model->flags & AV_MODEL_CPU_VERTICES) {
         av_disp_draw_effective_model_pass(model, (AvSkinList *)material, textures, 0);
     } else {
         for (i = 0; i < model->opaqueCount; i++) {
@@ -463,7 +463,7 @@ u8 *av_disp_draw_effective_material(AvMaterial *material, AvTexture *textures, A
     AvCullMode mode;
     void *vertices = (u8 *)skin + skin->vertexOffset;
 
-    mode = (material->flags & 2) ? AV_CULL_NONE : (AvCullMode)(av_disp_cull_flip ^ 2);
+    mode = (material->flags & AV_MAT_TWO_SIDED) ? AV_CULL_NONE : (AvCullMode)(av_disp_cull_flip ^ 2);
     gxutil_set_vtx_desc_direct(material->vertexAttributes);
     if (BeginMaterial(material, textures)) {
         WAIT_GATHER_PIPE();
@@ -472,10 +472,10 @@ u8 *av_disp_draw_effective_material(AvMaterial *material, AvTexture *textures, A
         for (i = 0; i < 2; i++) {
             if (material->lists & (1 << i)) {
                 av_disp_set_hw_cull_mode(mode);
-                if (model->flags & 0x40) {
+                if (model->flags & AV_MODEL_SKIN_RECORDED) {
                     av_disp_call_display_list(material->skinnedList[i], material->skinnedSize[i]);
                 } else {
-                    if (model->flags & 0x20) {
+                    if (model->flags & AV_MODEL_RECORDS_SKIN) {
                         material->skinnedList[i] = (void *)OSRoundUp32B(model->skinnedEnd);
                         gxutil_begin_display_list(material->skinnedList[i], 0x80000);
                         GXResetWriteGatherPipe();
@@ -487,7 +487,7 @@ u8 *av_disp_draw_effective_material(AvMaterial *material, AvTexture *textures, A
                         av_disp_draw_strips_offset32(material->vertexAttributes, vertices, list, material->listSize[i]);
                         list += material->listSize[i] * 4;
                     }
-                    if (model->flags & 0x20) {
+                    if (model->flags & AV_MODEL_RECORDS_SKIN) {
                         material->skinnedSize[i] = gxutil_end_display_list();
                         av_disp_call_display_list(material->skinnedList[i], material->skinnedSize[i]);
                         model->skinnedEnd = (u8 *)material->skinnedList[i] + material->skinnedSize[i];
@@ -883,8 +883,8 @@ AvMaterial *av_disp_draw_material(AvModel *model, AvMaterial *material, AvTextur
     AvCullMode mode;
     AvExtraLists *extra;
 
-    mode = (material->flags & 2) ? AV_CULL_NONE : (AvCullMode)(av_disp_cull_flip ^ 2);
-    if (model->flags & 4) {
+    mode = (material->flags & AV_MAT_TWO_SIDED) ? AV_CULL_NONE : (AvCullMode)(av_disp_cull_flip ^ 2);
+    if (model->flags & AV_MODEL_STITCHED) {
         av_disp_load_material_mtxs(material->matrices);
     }
     gxutil_set_vtx_desc_direct(material->vertexAttributes);
@@ -1051,7 +1051,7 @@ u8 *av_disp_init_model(AvModel *model, AvTextureList *list, u8 *objects, char *n
         s32 external = 0;
 
         for (i = 0; i < model->textureCount; i++) {
-            if (textures[i].flags & 0x200000) {
+            if (textures[i].flags & AV_TEX_EXTERNAL) {
                 external++;
             }
         }
@@ -1077,12 +1077,12 @@ u8 *av_disp_init_model(AvModel *model, AvTextureList *list, u8 *objects, char *n
     for (i = 0; i < model->textureCount; i++) {
         textures[i].object = (u8 *)model->textureObjects + i * 32;
         av_support_init_layer_texture(&textures[i], list);
-        if ((textures[i].flags & 0x200000) == 0 && textures[i].object == 0) {
+        if ((textures[i].flags & AV_TEX_EXTERNAL) == 0 && textures[i].object == 0) {
             OSReport("Warning: texture init : model <%s> use texno <%d> in tpl invalid.\n", name, textures[i].index);
         }
     }
     material = (AvMaterial *)((u8 *)model + model->materialOffset);
-    if (model->flags & 0x18) {
+    if (model->flags & AV_MODEL_CPU_VERTICES) {
         ((AvSkinList *)material)->flags = model->flags;
         material = (AvMaterial *)((AvSkinList *)material + 1);
     }
@@ -1090,21 +1090,21 @@ u8 *av_disp_init_model(AvModel *model, AvTextureList *list, u8 *objects, char *n
         if (reset) {
             material->textureCount = 0;
         }
-        if (model->flags & 0x18) {
+        if (model->flags & AV_MODEL_CPU_VERTICES) {
             AvMaterial *current = material++;
 
             if (current->vertexAttributes & 0x800) {
-                current->flags |= 0x100;
+                current->flags |= AV_MAT_VERTEX_COLOR;
             }
             if (current->textureCount == 0) {
-                current->flags |= 0x80;
+                current->flags |= AV_MAT_UNTEXTURED;
             }
         } else {
             if (material->vertexAttributes & 0x800) {
-                material->flags |= 0x100;
+                material->flags |= AV_MAT_VERTEX_COLOR;
             }
             if (material->textureCount == 0) {
-                material->flags |= 0x80;
+                material->flags |= AV_MAT_UNTEXTURED;
             }
             material = NextMaterial(material);
         }

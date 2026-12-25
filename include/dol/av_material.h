@@ -11,6 +11,17 @@
  * the names follow the GX state each field feeds. */
 
 /* One 0x60-byte material, followed by its display lists. */
+/* AvMaterial.flags */
+#define AV_MAT_UNLIT 0x1
+#define AV_MAT_TWO_SIDED 0x2
+#define AV_MAT_NO_FOG 0x4
+#define AV_MAT_OWN_COLORS 0x8  /* its material and ambient colors are used */
+#define AV_MAT_BLEND_SOURCE 0x20  /* blend holds the source factor */
+#define AV_MAT_BLEND_DEST 0x40  /* blend holds the destination factor */
+#define AV_MAT_UNTEXTURED 0x80
+#define AV_MAT_VERTEX_COLOR 0x100
+#define AV_MAT_REFRACTION 0x200
+
 typedef struct AvMaterial {
     /* 0x00 */ u32 flags;
     /* 0x04 */ GXStateColor material;

@@ -189,7 +189,7 @@ void bg_aur_spawn_sparks(BgAurVec *pos, BgAurVec *vel) {
 
     memset(&p, 0, sizeof(p));
     p.type = 15;
-    p.view_count_mask = 0xFFFF;
+    p.view_count_mask = DRAWN_IN_ANY_VIEWS;
     p.flags |= 0x1000;
     for (i = 2; i != 0; i--) {
         bg_aur_copy_vec(pos, &p.pos);
@@ -243,11 +243,11 @@ void bg_aur_update_spot_lights(BgAurWork *work, u32 view_count_mask) {
 
     light = work->spots.lights;
     for (count = work->spots.count; count > 0; count -= 1, light += 1) {
-        if (((light->flags >> 28) & 1) != 0) {
+        if (((light->flags / SPOT_BLUE) & 1) != 0) {
             light->color.x = 0.65f;
             light->color.y = 0.75f;
             light->color.z = 1.0f;
-        } else if (((light->flags >> 29) & 1) != 0) {
+        } else if (((light->flags / SPOT_RED) & 1) != 0) {
             light->color.x = 1.0f;
             light->color.y = 0.0f;
             light->color.z = 0.0f;
@@ -799,8 +799,8 @@ s32 bg_aur_register_entry(s32 type, CourseObject *obj) {
     work = current_background.work;
     switch (type) {
     case 0:
-        work->spots.lights[work->spots.count].flags |= 0x40000000;
-        work->spots.lights[work->spots.count].flags |= 0x10000000;
+        work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
+        work->spots.lights[work->spots.count].flags |= SPOT_BLUE;
         work->spots.lights[work->spots.count].object = obj;
         work->spots.count++;
         if (work->spots.count >= 32) {
@@ -808,8 +808,8 @@ s32 bg_aur_register_entry(s32 type, CourseObject *obj) {
         }
         break;
     case 1:
-        work->spots.lights[work->spots.count].flags |= 0x40000000;
-        work->spots.lights[work->spots.count].flags |= 0x20000000;
+        work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
+        work->spots.lights[work->spots.count].flags |= SPOT_RED;
         work->spots.lights[work->spots.count].object = obj;
         work->spots.count++;
         if (work->spots.count >= 32) {
@@ -817,9 +817,9 @@ s32 bg_aur_register_entry(s32 type, CourseObject *obj) {
         }
         break;
     case 2:
-        work->spots.lights[work->spots.count].flags |= 0x40000000;
-        work->spots.lights[work->spots.count].flags |= 0x10000000;
-        work->spots.lights[work->spots.count].flags |= 0x08000000;
+        work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
+        work->spots.lights[work->spots.count].flags |= SPOT_BLUE;
+        work->spots.lights[work->spots.count].flags |= SPOT_NO_FADE;
         work->spots.lights[work->spots.count].object = obj;
         work->spots.count++;
         if (work->spots.count >= 32) {
@@ -827,9 +827,9 @@ s32 bg_aur_register_entry(s32 type, CourseObject *obj) {
         }
         break;
     case 3:
-        work->spots.lights[work->spots.count].flags |= 0x40000000;
-        work->spots.lights[work->spots.count].flags |= 0x20000000;
-        work->spots.lights[work->spots.count].flags |= 0x08000000;
+        work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
+        work->spots.lights[work->spots.count].flags |= SPOT_RED;
+        work->spots.lights[work->spots.count].flags |= SPOT_NO_FADE;
         work->spots.lights[work->spots.count].object = obj;
         work->spots.count++;
         if (work->spots.count >= 32) {

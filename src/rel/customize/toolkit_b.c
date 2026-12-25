@@ -1299,7 +1299,7 @@ void customize_draw_base(void) {
     shape = (CustomizeShape *)scene_models[SCENE_MODELS_CUSTOM]->entries[0].model;
     texture = shape->textures;
     for (i = 0; i < shape->header.textureCount; i++, texture++) {
-        if (texture->flags & 0x20000) {
+        if (texture->flags & AV_TEX_MATRIX) {
             objput_load_or_clear_tex_mtxs(1);
             mathutil_mtx_from_identity(av_system_mathutil_data->scratchMtx);
             av_system_mathutil_data->scratchMtx[0][3] = 1.0f - mathutil_sin((s32)(ANGLE_PER_DEGREE * (game_frame_count % 180)) + 0x4000);

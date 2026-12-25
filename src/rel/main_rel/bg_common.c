@@ -185,7 +185,7 @@ void spot_light_update_rot(SpotLight *light, u32 view_count_mask) {
     f32 t;
     f32 len;
 
-    if (!((light->flags >> 30) & 1)) {
+    if (!((light->flags / SPOT_ON_OBJECT) & 1)) {
         return;
     }
     obj = light->object;
@@ -299,7 +299,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
     object = light->object;
     beam_model = effect_models->entries[EFFECT_MODEL_20].model;
     light_color = light->color;
-    if (((light->flags >> 30) & 1) != 0) {
+    if (((light->flags / SPOT_ON_OBJECT) & 1) != 0) {
         beam_length = object->scale.x;
         factor = 1.0f / beam_length;
         beam_radius = object->scale.z;
@@ -337,7 +337,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
         }
         objput_set_z_mode(1, GX_LEQUAL, 0);
         objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
-        if (((light->flags >> 27) & 1) == 0) {
+        if (((light->flags / SPOT_NO_FADE) & 1) == 0) {
             dir_z = beam_dir.z;
             if (dir_z < 0.0f) {
                 fade = 1.0f + dir_z;

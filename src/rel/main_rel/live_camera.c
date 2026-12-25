@@ -924,26 +924,26 @@ void live_camera_change_mode(LiveCamera *state) {
     }
 
     live_camera_hud_alpha[0] = 1.0f;
-    if (state->type_select == 0) {
+    if (state->type_select == LIVE_SELECT_LIVE) {
         state->mode++;
     } else {
         state->type_select++;
     }
-    if (state->mode >= 4) {
-        state->mode = 0;
-        state->type_select = 1;
+    if (state->mode >= LIVE_MODE_MAX) {
+        state->mode = LIVE_MODE_AUTO;
+        state->type_select = LIVE_SELECT_GAME;
     }
 
     switch (state->type_select) {
-    case 1:
+    case LIVE_SELECT_GAME:
         camera_set_type(CAMERA_TYPE_CARS, state->car_index);
         break;
-    case 2:
+    case LIVE_SELECT_BOTH:
         camera_set_type(CAMERA_TYPE_LIVE, state->car_index);
-        state->type_select = 0;
+        state->type_select = LIVE_SELECT_LIVE;
     default:
         camera_set_type(CAMERA_TYPE_LIVE, state->car_index);
-    case 0:
+    case LIVE_SELECT_LIVE:
         break;
     }
 
@@ -1280,20 +1280,20 @@ void live_camera_init(LiveCamera *camera, s32 car_index, u32 use_table, f32 asp)
     entry = (s32 *)entry + 1;
     } while (i < 26);
     if ((s32)use_table != 0) {
-    camera->mode = 6;
-    camera->next_shot = 5;
+    camera->mode = LIVE_MODE_TABLE;
+    camera->next_shot = LIVE_SHOT_STAGE;
     camera->next_shot_preset = 0;
     camera->shot_changed = 0;
     camera->table_index = 0;
     live_camera_calc_table_duration(camera);
     } else {
-    camera->mode = 5;
-    camera->next_shot = 2;
+    camera->mode = LIVE_MODE_OLD_RANDOM;
+    camera->next_shot = LIVE_SHOT_SWEEP;
     camera->next_shot_preset = 9;
     camera->shot_changed = 0;
     camera->table_index = 0;
     }
-    camera->type_select = 0;
+    camera->type_select = LIVE_SELECT_LIVE;
     camera->timer = 210;
     camera->shot_time = 0;
     camera->flags = camera->flags & ~LIVE_CAMERA_KEEP_SHOT;
@@ -1308,7 +1308,7 @@ void live_camera_init(LiveCamera *camera, s32 car_index, u32 use_table, f32 asp)
     if (mode_current == MD_TITLE && (s32)use_table == 0) {
     live_camera_bgm_reset_request = 0;
     live_camera_shot_change_delay = 2;
-    camera->mode = 0;
+    camera->mode = LIVE_MODE_AUTO;
     live_camera_bgm_wanted = 42;
     sound_bgm_sequence_started = 0;
     if ((live_camera_bgm_playing) != 42) {
@@ -1318,7 +1318,7 @@ void live_camera_init(LiveCamera *camera, s32 car_index, u32 use_table, f32 asp)
     sound_play_bgm_sequence(live_camera_bgm_playing & 0xFF);
     } else {
     if (replay_is_playing() != 0 && (s32)use_table == 0) {
-    camera->mode = 0;
+    camera->mode = LIVE_MODE_AUTO;
     }
     }
     if (live_camera_bgm_reset_request != 0) {
@@ -1335,16 +1335,16 @@ void live_camera_init_shot(LiveCamera *context) {
 static void live_camera_override_next_shot(LiveCamera *camera) {
     CarProgress *obj;
     if (camera->car_index != 255 && camera->car_index >= 0 &&
-        camera->shot != 5 && camera->shot != -1) {
+        camera->shot != LIVE_SHOT_STAGE && camera->shot != LIVE_SHOT_NONE) {
         obj = car_get_progress(camera->car_index);
         if (obj != 0) {
             if (obj->road.m_search & ROAD_CYLINDER) {
                 if ((obj->road.m_search & ROAD_OUTSIDE) && stage_get_course_id() != COURSE_SPIRAL)
                     return;
                 if (effect_rand15() % 2)
-                    camera->next_shot = 1;
+                    camera->next_shot = LIVE_SHOT_MOUNTED;
                 else
-                    camera->next_shot = 3;
+                    camera->next_shot = LIVE_SHOT_RIVAL;
                 camera->flags &= ~LIVE_CAMERA_KEEP_SHOT;
             }
             if (stage_get_course_id() != COURSE_MOBIUS_RING)
@@ -1355,9 +1355,9 @@ static void live_camera_override_next_shot(LiveCamera *camera) {
                 return;
             {
                 if (effect_rand15() % 2)
-                    camera->next_shot = 1;
+                    camera->next_shot = LIVE_SHOT_MOUNTED;
                 else
-                    camera->next_shot = 3;
+                    camera->next_shot = LIVE_SHOT_RIVAL;
                 camera->flags &= ~LIVE_CAMERA_KEEP_SHOT;
             }
         }
@@ -1376,7 +1376,7 @@ void LiveCameraExec(LiveCamera *camera, f32 unused_value) {
         camera->timer -= live_camera_time_step;
     mode = camera->mode;
     switch (mode) {
-    case 3:
+    case LIVE_MODE_SELECT:
         if (game_is_menu_open() == 0) {
             if ((pad_buttons[0].pressed.analog >> PAD_STICK_DOWN) & 1) {
                 camera->next_shot++;
@@ -1387,19 +1387,19 @@ void LiveCameraExec(LiveCamera *camera, f32 unused_value) {
                 camera->next_shot_preset = 0;
             }
             if (camera->next_shot >= 4)
-                camera->next_shot = 0;
+                camera->next_shot = LIVE_SHOT_OFFSET;
             if (camera->next_shot < 0)
-                camera->next_shot = 3;
+                camera->next_shot = LIVE_SHOT_RIVAL;
         }
         break;
-    case 6:
+    case LIVE_MODE_TABLE:
         live_camera_advance_table(camera);
         break;
-    case 0:
-    case 1:
-    case 2:
-    case 5:
-        if (mode == 0) {
+    case LIVE_MODE_AUTO:
+    case LIVE_MODE_COURSE:
+    case LIVE_MODE_MACHINE:
+    case LIVE_MODE_OLD_RANDOM:
+        if (mode == LIVE_MODE_AUTO) {
             shot_time = camera->shot_time;
             camera->shot_time += 1;
             camera->flags &= ~LIVE_CAMERA_KEEP_SHOT;
@@ -1427,7 +1427,7 @@ void LiveCameraExec(LiveCamera *camera, f32 unused_value) {
         }
         break;
     }
-    if (camera_get_mode() == 6 && camera->next_shot == 2)
+    if (camera_get_mode() == 6 && camera->next_shot == LIVE_SHOT_SWEEP)
         camera->next_shot = (camera->next_shot + 1) % 3;
     if (camera->shot != camera->next_shot) {
         live_camera_override_next_shot(camera);
@@ -1441,14 +1441,14 @@ void LiveCameraExec(LiveCamera *camera, f32 unused_value) {
         live_camera_shot_init_funcs[camera->shot](camera);
         camera_set_view_cut(0);
     }
-    if (camera->shot == 5 || camera->shot == -1)
+    if (camera->shot == LIVE_SHOT_STAGE || camera->shot == LIVE_SHOT_NONE)
         camera->car_index = -1;
     else
         camera->car_index = camera->selected_car_index;
     live_camera_shot_update_funcs[camera->shot](camera);
     live_camera_update_shake(camera);
     mathutil_mtx_copy(camera->cam_mtx, camera->cam_old_mtx);
-    if (camera->shot == 1 || camera->shot == 2)
+    if (camera->shot == LIVE_SHOT_MOUNTED || camera->shot == LIVE_SHOT_SWEEP)
         mathutil_mtxA_from_view_look_at_up(&camera->pos, &camera->up_vec, &camera->intr);
     else
         mathutil_mtxA_from_view_look_at_roll(&camera->pos, &camera->intr, camera->roll);
@@ -1470,7 +1470,7 @@ void live_camera_draw_hud(LiveCamera *hud) {
     FontDrawPacket packet1;
     FontDrawPacket packet2;
 
-    if (replay_is_playing() != 0 && hud->next_shot != 5 && game_is_menu_open() == 0) {
+    if (replay_is_playing() != 0 && hud->next_shot != LIVE_SHOT_STAGE && game_is_menu_open() == 0) {
         live_camera_hud_active = 1;
         live_camera_draw_bgm_select(live_camera_bgm_select_alpha);
         alpha = live_camera_hud_alpha[0];
@@ -1485,15 +1485,15 @@ void live_camera_draw_hud(LiveCamera *hud) {
         font_set_alpha(alpha);
 
 #if VERSION == VERSION_PAL
-        if (hud->type_select != 0) {
+        if (hud->type_select != LIVE_SELECT_LIVE) {
             switch (hud->type_select) {
-            case 1:
+            case LIVE_SELECT_GAME:
                 font_printf(live_camera_str_format_s_newline_pal, live_camera_game_camera_names[main_language]);
                 break;
-            case 2:
+            case LIVE_SELECT_BOTH:
                 font_printf(live_camera_str_live_with_game_camera);
                 break;
-            case 0:
+            case LIVE_SELECT_LIVE:
                 break;
             }
         } else {
@@ -1502,20 +1502,20 @@ void live_camera_draw_hud(LiveCamera *hud) {
             debug_text_set_color(0xFF);
         }
 #else
-        if (hud->type_select != 0) {
+        if (hud->type_select != LIVE_SELECT_LIVE) {
             switch (hud->type_select) {
-            case 1:
+            case LIVE_SELECT_GAME:
                 font_printf(live_camera_str_game_camera_line);
                 break;
-            case 2:
+            case LIVE_SELECT_BOTH:
                 font_printf(live_camera_str_live_with_game_camera);
                 break;
-            case 0:
+            case LIVE_SELECT_LIVE:
                 break;
             }
         } else {
             switch (hud->mode) {
-            case 3:
+            case LIVE_MODE_SELECT:
                 font_printf(live_camera_str_select_camera_line);
                 break;
             default:
@@ -1740,10 +1740,10 @@ void live_camera_pick_next_shot(LiveCamera *camera) {
                 game_rand_seed = rnd;
                 camera->next_shot = (s32)((rnd >> 16) & 0x7FFF) % 6;
                 if (camera->next_shot >= 5) {
-                    camera->next_shot = 4;
+                    camera->next_shot = LIVE_SHOT_COURSE;
                 }
                 if (camera->next_shot == camera->shot) {
-                    if (camera->next_shot == 4) {
+                    if (camera->next_shot == LIVE_SHOT_COURSE) {
                         s32 preset = (s16)(camera->shot_preset);
                         live_camera_init_course_shot(camera);
                         if (preset == camera->next_shot_preset) {
@@ -1761,19 +1761,19 @@ void live_camera_pick_next_shot(LiveCamera *camera) {
             if (camera->next_shot == camera->shot) {
                 camera->next_shot = (camera->shot + 1) % 6;
             }
-            if (camera->next_shot == 5) {
-                camera->next_shot = 4;
+            if (camera->next_shot == LIVE_SHOT_STAGE) {
+                camera->next_shot = LIVE_SHOT_COURSE;
             }
-            if (camera->next_shot == 4) {
+            if (camera->next_shot == LIVE_SHOT_COURSE) {
                 if ((camera->flags & LIVE_CAMERA_LISTED_COURSE) == 0) {
-                    camera->next_shot = 3;
+                    camera->next_shot = LIVE_SHOT_RIVAL;
                 }
-                if (camera->mode == 2) {
+                if (camera->mode == LIVE_MODE_MACHINE) {
                     camera->next_shot = (camera->shot + 1) % 3;
                 }
             }
             if (camera_get_mode() == 6) {
-                if (camera->next_shot == 2) {
+                if (camera->next_shot == LIVE_SHOT_SWEEP) {
                     camera->next_shot = (camera->next_shot + 1) % 3;
                 }
             }
@@ -1854,7 +1854,7 @@ void live_camera_advance_table(LiveCamera *self) {
         key = &key[self->table_index];
         if (self->table_index < count) {
             self->timer = LIVECAM_SCALE_FRAMES(key->duration);
-            self->next_shot = 5;
+            self->next_shot = LIVE_SHOT_STAGE;
             self->next_shot_preset = self->table_index;
             self->car_index = 0;
             self->shot_changed = 1;
@@ -1902,7 +1902,7 @@ void live_camera_update_stage_shot(LiveCamera *cam) {
 
     raw = live_camera_table_num;
     key = &live_camera_table[cam->shot_preset];
-    if (cam->mode == 3) {
+    if (cam->mode == LIVE_MODE_SELECT) {
         count = (s16)raw;
         if (game_is_menu_open() == 0) {
             if ((pad_buttons[0].pressed.analog >> PAD_STICK_RIGHT) & 1) {
@@ -1994,7 +1994,7 @@ void live_camera_init_course_shot(LiveCamera *cam) {
     live_camera_unread_s32_one = 1;
     rec = &(record = live_camera_course_records)[cam->shot_preset];
     mode = cam->mode;
-    if (mode == 5 || mode <= 1 || mode == 2) {
+    if (mode == LIVE_MODE_OLD_RANDOM || mode <= LIVE_MODE_COURSE || mode == LIVE_MODE_MACHINE) {
         nrec = live_camera_course_record_num;
         car_get_pos(cam->car_index, &here);  /* retail fetches this position and never reads it */
         /* REVIEW NOTE: i holds the point count before it is the record index below; inferred from the registers (retail
@@ -2119,7 +2119,7 @@ void live_camera_update_course_shot(LiveCamera *cam) {
     rec = &live_camera_course_records[cam->shot_preset];
     live_camera_course_record_kind = rec->kind;
     switch (cam->mode) {
-    case 3:
+    case LIVE_MODE_SELECT:
         count = (s16)raw;
         if (game_is_menu_open() == 0) {
             /* REVIEW NOTE: one flag local for both buttons and for the none-found test below; inferred from the registers */
@@ -2140,9 +2140,9 @@ void live_camera_update_course_shot(LiveCamera *cam) {
             }
         }
         break;
-    case 1:
-    case 2:
-    case 5:
+    case LIVE_MODE_COURSE:
+    case LIVE_MODE_MACHINE:
+    case LIVE_MODE_OLD_RANDOM:
         if (cam->hold_timer != 0) {
             cam->hold_timer -= live_camera_time_step;
             if (cam->hold_timer == 0) {
@@ -2262,7 +2262,7 @@ void live_camera_init_offset_shot(LiveCamera *camera)
     u32 r;
     u32 state;
 
-    if (camera->mode == 5 || camera->mode <= 1 || camera->mode == 2) {
+    if (camera->mode == LIVE_MODE_OLD_RANDOM || camera->mode <= LIVE_MODE_COURSE || camera->mode == LIVE_MODE_MACHINE) {
         state = game_rand_seed * 0x676a4b6b + 0x33cb;
         game_rand_seed = state;
         r = (state >> 16) & 0x7fff;
@@ -2292,7 +2292,7 @@ void live_camera_update_offset_shot(LiveCamera *cam) {
     s32 nearest_sect;
     f32 sect_param;
 
-    if (cam->mode == 3 && game_is_menu_open() == 0) {
+    if (cam->mode == LIVE_MODE_SELECT && game_is_menu_open() == 0) {
         if ((pad_buttons[0].pressed.analog >> PAD_STICK_RIGHT) & 1) {
             cam->next_shot_preset++;
         }
@@ -2337,7 +2337,7 @@ void live_camera_init_mounted_shot(LiveCamera *camera)
     u32 state;
     u32 r;
 
-    if (camera->mode == 5 || camera->mode <= 1 || camera->mode == 2) {
+    if (camera->mode == LIVE_MODE_OLD_RANDOM || camera->mode <= LIVE_MODE_COURSE || camera->mode == LIVE_MODE_MACHINE) {
         state = game_rand_seed * 0x676a4b6b + 0x33cb;
         game_rand_seed = state;
         r = (state >> 16) & 0x7fff;
@@ -2373,7 +2373,7 @@ void live_camera_update_mounted_shot(LiveCamera *state) {
     f32 sect_ratio;
     f32 v;
 
-    if (state->mode == 3 && game_is_menu_open() == 0) {
+    if (state->mode == LIVE_MODE_SELECT && game_is_menu_open() == 0) {
         if ((pad_buttons[0].pressed.analog >> PAD_STICK_RIGHT) & 1) {
             state->next_shot_preset++;
         }
@@ -2417,7 +2417,7 @@ void live_camera_init_sweep_shot(LiveCamera *camera) {
     Vec3 second;
     u8 mode = camera->mode;
 
-    if (mode == 5 || mode <= 1 || mode == 2) {
+    if (mode == LIVE_MODE_OLD_RANDOM || mode <= LIVE_MODE_COURSE || mode == LIVE_MODE_MACHINE) {
         u32 value;
         u32 next = game_rand_seed * 0x676A4B6Bu + 0x33CB;
         s16 result;
@@ -2462,7 +2462,7 @@ void live_camera_update_sweep_shot(LiveCamera *cam) {
     u32 id;
     f32 buf;
 
-    if (cam->mode == 3 && game_is_menu_open() == 0) {
+    if (cam->mode == LIVE_MODE_SELECT && game_is_menu_open() == 0) {
         if ((pad_buttons[0].pressed.analog >> PAD_STICK_RIGHT) & 1) {
             cam->next_shot_preset++;
         }
@@ -2519,7 +2519,7 @@ void live_camera_init_rival_shot(LiveCamera *cam) {
     if (car_get_count() == 1) {
         live_camera_pick_next_shot(cam);
     }
-    if (cam->mode == 5 || cam->mode <= 1 || cam->mode == 2) {
+    if (cam->mode == LIVE_MODE_OLD_RANDOM || cam->mode <= LIVE_MODE_COURSE || cam->mode == LIVE_MODE_MACHINE) {
         cam->shot_preset = cam->next_shot_preset = rand15() % 2;
     }
     car_get_pos(cam->car_index, &target);
@@ -2539,7 +2539,7 @@ void live_camera_init_rival_shot(LiveCamera *cam) {
         }
     }
     if (best > 5000.0f) {
-        cam->next_shot = 0;
+        cam->next_shot = LIVE_SHOT_OFFSET;
         cam->shot_changed = 1;
         live_camera_shot_init_funcs[cam->next_shot](cam);
         return;
@@ -2593,8 +2593,8 @@ void live_camera_update_rival_shot(LiveCamera *cam) {
     mathutil_mtx_nlerp_rotation(0.2f, cam->follow_mtx, mtx, cam->follow_mtx);
 
     switch (cam->mode) {
-    case 3:
-        if (cam->mode == 3 && game_is_menu_open() == 0) {
+    case LIVE_MODE_SELECT:
+        if (cam->mode == LIVE_MODE_SELECT && game_is_menu_open() == 0) {
             if ((pad_buttons[0].pressed.analog >> PAD_STICK_RIGHT) & 1) {
                 cam->next_shot_preset++;
             }
@@ -2609,21 +2609,21 @@ void live_camera_update_rival_shot(LiveCamera *cam) {
             }
         }
         if (dist_sq > 5000.0f) {
-            cam->next_shot = 0;
+            cam->next_shot = LIVE_SHOT_OFFSET;
             cam->shot_changed = 1;
         }
         break;
-    case 0:
-    case 1:
-    case 2:
-    case 5:
+    case LIVE_MODE_AUTO:
+    case LIVE_MODE_COURSE:
+    case LIVE_MODE_MACHINE:
+    case LIVE_MODE_OLD_RANDOM:
         if (dist_sq > 20000.0f) {
-            cam->next_shot = 2;
+            cam->next_shot = LIVE_SHOT_SWEEP;
             cam->shot_changed = 1;
         }
         break;
-    case 4:
-    case 6:
+    case LIVE_MODE_MAX:
+    case LIVE_MODE_TABLE:
         break;
     }
 
