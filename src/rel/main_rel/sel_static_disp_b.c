@@ -731,14 +731,14 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
     GXColor total_bar_color;
     GXColor best_lap_only_color;
     GXColor white;
-    GXColor loc_C;
+    GXColor bar_color;
     GXColor green;
     ResultCarWindowArgs window_args;
     FontDrawPacket packet;
     white = (GXColor){255,255,255,255};
     normal_color = total_time_color = white;
-    loc_C = (GXColor){0,240,230,255};
-    pulse_from_color = total_bar_color = loc_C;
+    bar_color = (GXColor){0,240,230,255};
+    pulse_from_color = total_bar_color = bar_color;
     pulse_to_color = (GXColor){0,120,115,255};
     green = (GXColor){160,255,0,255};
     best_lap_color = best_lap_only_color = green;
@@ -1189,10 +1189,6 @@ void result_draw_gp_total(void) {
 #define mode_current (*(s16 *)&mode_current)
 
 /* one results row: the layout result_draw_list_header .. result_draw_scroll_arrows read */
-
-/* one 0x38-byte entry of ranking_sorted_entries */
-
-/* one seat's 0xA0-byte result record at game_race_state+0xD4 */
 
 /* the viewport block: separate TU statics at the start of .bss (dtk splits at 8E43C/8E440): the
  * order table, then two horizontal spans and one vertical */
@@ -2356,7 +2352,7 @@ void result_draw_row_value(s32 list_kind, const ResultRow *row) {
 /* fzgx:end result_draw_row_value */
 
 /* fzgx:begin result_draw_row_win_count */
-/* GC/2.5: retail loads row->unk_74 between `mflr` and the LR save, which 1.3.2 never schedules; 2.5 does for
+/* GC/2.5: retail loads row->win_count between `mflr` and the LR save, which 1.3.2 never schedules; 2.5 does for
  * a const parameter */
 
 void result_draw_row_win_count(s32 list_kind, const ResultRow *row) {

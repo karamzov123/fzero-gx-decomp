@@ -14,7 +14,7 @@ typedef struct CarTime {
     u16 ms;
 } CarTime;
 
-/* the race progress record a body's unk_49C points to (car_init_bodies allocates 0x1FC bytes) */
+/* the race progress record a CarBody's `progress` points to (car_init_bodies allocates 0x1FC bytes) */
 typedef struct CarProgress {
     ColiProbe road;
     s32 needs_sect_search;

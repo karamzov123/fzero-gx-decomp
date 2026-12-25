@@ -2513,7 +2513,7 @@ void accessory_init_james_hair(Accessory *list) {
         }
     }
 
-    /* within equal flags, sort by unk_18 descending */
+    /* within equal flags, sort by pos.z descending */
     p = list->nodes;
     for (i = 0; i < list->node_count; i++, p++) {
         AccessoryNode *c = list->nodes + i + 1;

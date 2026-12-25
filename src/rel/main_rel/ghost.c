@@ -685,13 +685,6 @@ void ghost_free(void) {
     ghost_run_car = -1;
 }
 
-/* a 16-byte record of the list at .bss 0x7B180+0x16E4 */
-
-/* the 0x440-byte object allocated per slot at +0x1794 */
-
-/* the record game_get_goal_record returns */
-
-
 void ghost_setup_race(s32 is_replay) {
     char save1[0x100];
     char save2[0x100];
@@ -1703,10 +1696,6 @@ void ghost_disp_start(void) {
     StoryGhostStartDisp();
 }
 
-/* Data-ownership blocker: this block is scheduled against a declared 0x3BDC-byte object, which the
-   8-byte (*&ghost_run_time) in globals.h cannot give it (step 2 splits the objects). */
-
-
 /* game/vec3.h: inlined above */
 
 void ghost_calc_race(void) {
@@ -2149,9 +2138,6 @@ void ghost_calc_play(void) {
 }
 
 
-/* Data-ownership blocker: this block is scheduled against a declared 0x3BDC-byte object, which the
-   8-byte (*&ghost_run_time) in globals.h cannot give it (step 2 splits the objects). */
-
 static inline f32 ghost_fade_by_dist_sq(f32 value) { return 2.0f*(CLAMP_LOW_FIRST(value-15.0f, 0.0f, 50.0f)/35.0f); }
 
 void ghost_draw_cars(void) {
@@ -2267,10 +2253,6 @@ void ghost_draw_cars(void) {
         }
     }
 }
-
-/* Data-ownership blocker: this block is scheduled against a declared 0x3BDC-byte object, which the
-   8-byte (*&ghost_run_time) in globals.h cannot give it (step 2 splits the objects). */
-
 
 void ghost_calc_finish(void)
 {
@@ -2433,11 +2415,6 @@ void ghost_disp_finish(void) {
 
 void ghost_calc_save_start(void) {
 }
-
-/* a 16-byte record of the buffer at ghost_old_heap+0x8 */
-
-/* local view of ghost_file_menu */
-
 
 void ghost_disp_save_start(void) {
     u8 *flags;

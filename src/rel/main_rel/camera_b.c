@@ -946,12 +946,12 @@ extern s8 car_get_camera_slot(s32 index);
 
 #include "dolphin/hw_regs.h"
 
-/* While cam->unk_78 (counted down by camera_update_goal_moves) is positive, blends the camera toward the current
+/* While cam->state_timer (counted down by camera_update_goal_moves) is positive, blends the camera toward the current
  * transition preset (camera_goal_move_presets_mode_14 entry cam->view_preset in game mode 14, else camera_goal_move_presets): mode 0 from `from`
- * to `to` by the elapsed fraction, mode 3 by the eased value blend_t (step unk_1F4), mode 2 by the fixed
- * `fraction` from where the camera is. Then it passes unk_34, car cam->car_index's orientation (car_get_tilt_mtx) and
- * 0.1 to mathutil_mtx_quat_slerp, loads unk_34 into mtxA with the car's position (car_get_pos) as translation, and passes
- * offset/pos and unk_98/unk_28 to mathutil_mtxA_tf_point. */
+ * to `to` by the elapsed fraction, mode 3 by the eased value blend_t (step blend_speed), mode 2 by the fixed
+ * `fraction` from where the camera is. Then it passes cam->mtx, car cam->car_index's orientation (car_get_tilt_mtx) and
+ * 0.1 to mathutil_mtx_quat_slerp, loads cam->mtx into mtxA with the car's position (car_get_pos) as translation, and passes
+ * offset/pos and intr_offset/intr to mathutil_mtxA_tf_point. */
 /* LOST CODE (docs/LOST_CODE.md): the code that used these numbers and zero vectors is gone. Nothing shows what it
  * did.
  * STRIPPED-FUNCTION STAND-IN, not original code. Retail .rodata holds 0.02, 64.0f, 135.0 and then 24 zero

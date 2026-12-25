@@ -1178,8 +1178,6 @@ void stage_calc_fog_anim(f32 time) {
 
 #ifndef REL_MAIN_REL_SCREEN_EFFECT_H
 
-/* Non-owning section view; the original member objects keep their definitions. */
-
 // screen_effect_str_screen_effect_c: .data size 0x44, 6 refs from screen_effect.c (own data block)
 
 // screen_effect_str_non: .data size 0x4, 5 refs from screen_effect.c (own data block)

@@ -80,7 +80,7 @@ typedef struct MemcardFileType {
 typedef struct MemcardFile {
     u16 checksum;             /* 0x0000: of everything after it */
     u8 type;                  /* 0x0002 */
-    u8 version;               /* 0x0003: must equal MemcardFileType.unk_3E */
+    u8 version;               /* 0x0003: must equal MemcardFileType.version */
     char title[0x20];         /* 0x0004: what the console shows, and the comment under it */
     char comment[0x3C];       /* 0x0024 */
     u8 banner[0x1800];        /* 0x0060 */
@@ -8044,7 +8044,7 @@ void memcard_draw_overwrite_query(void) {
     char buf[0x400];
 
     color = color_pulse_at_frame(from, to, 1.0f, memcard_draw_count);
-    /* memcard_slots holds two 0xA0-byte records; the second is used unless the first's unk_4 is 11 */
+    /* memcard_slots holds two 0xA0-byte records; the second is used unless the first asks to overwrite */
     card = memcard_slots[0].submode == MEMCARD_SM_OVERWRITE_QUERY ? &memcard_slots[0] : &memcard_slots[1];
     font_reset();
     font_set_type(0x2A);
@@ -12058,7 +12058,7 @@ void memcard_start_file_delete(MemcardFileMenu *object, McFile *data, void *unus
 
 /* VIEWS */
 #define memcard_file_keys (*(McFileKeyWords (*)[2][127])&memcard_file_keys)
-/* sort the used entries of one card by their unk_28 key (bubble sort), names alongside */
+/* sort the used entries of one card by time (bubble sort), names alongside */
 
 static inline void memcard_sort_slot_files_by_time(McFile *entries, McFileKeyWords *keys) {
     McFile swap_entry;

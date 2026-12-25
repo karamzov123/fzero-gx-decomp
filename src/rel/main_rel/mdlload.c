@@ -646,8 +646,8 @@ void bg_lig_select_rain_road_drops(BgLigWork *work, u32 view) {
     }
 }
 
-/* Callback stored by bg_lig_init_rain_road_textures in current_background.unk_2C[0]. Does nothing when the sel entry for camera_get_current_view's view is
- * -1, when state->unk_4->unk_15 is 2, or (unless it is 1) when the five state words equal the ones saved last time;
+/* Callback stored by bg_lig_init_rain_road_textures in current_background.material_callbacks[0]. Does nothing when the sel entry for camera_get_current_view's view is
+ * -1, when state->material->id is 2, or (unless it is 1) when the five state words equal the ones saved last time;
  * otherwise saves them, issues the GX setup calls with a 2x4 texture matrix (GXLoadTexMtxImm) and advances the words. */
 void bg_lig_append_rain_road_stages(AvMaterialCall *state) {
     f32 mtx[3][4];

@@ -1224,8 +1224,6 @@ void background_start_object_motion(CourseObjectSkeleton *skeleton_set, s32 by_t
     }
 }
 
-/* one keyframe track: a cursor per view, then the key list */
-
 static inline void background_advance_anim_frames(s32 *frame, s32 start, s32 end, s32 wait_trigger, s32 once) {
     s32 i;
 

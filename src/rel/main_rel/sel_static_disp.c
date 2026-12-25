@@ -5051,7 +5051,7 @@ void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32
     f32 d;
     f32 len;
     f32 weight;
-    f32 h;      /* level from unk_44 */
+    f32 h;      /* the bar's level */
     f32 left;
     f32 right;
     f32 g;

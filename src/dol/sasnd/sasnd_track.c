@@ -784,7 +784,7 @@ s16 SndCalcTrackVolume(SndRegion *info, u8 key, u8 track, f32 *out_db, s16 *out_
     }
     n = (range->slope * (key - low)) >> 8;
     bank = sndState->bankState[sndTracks[track].bank].bank;
-    /* bank->unk_84 + bank->levelOffset, spelled as integers: retail adds the offset first (add r4,r3,r4) */
+    /* the bank's data at 0x84 + bank->levelOffset, spelled as integers: retail adds the offset first (add r4,r3,r4) */
     p = (u8 *)(bank->levelOffset + (uintptr_t)bank + 0x84);
     n += range->val;
     for (i = 0; i < n; i++) {

@@ -479,7 +479,6 @@ void cloth_update_wave_mode(void) {
 
 
 
-/* cloth_test_state seen from here: node records of 0x44 bytes at unk_18, links of 0x18 bytes at unk_20 */
 
 
 struct ClothArchiveModel;
@@ -487,10 +486,10 @@ struct ClothArchiveModel;
 /* retail .rodata 0x77F8-0x789F ahead of this function's constants, so they land at their retail offsets; the
  * function reuses the literal 1.0f (0x7888) */
 
-/* Cloth test mode 1 ("buranburan (dangling) mode" in the mode-name table), run by cloth_calc_task's switch on unk_14:
+/* Cloth test mode 1 ("buranburan (dangling) mode" in the mode-name table), run by cloth_calc_task's switch:
  * moves the nodes of kind 1 with bit 0 clear by their y velocity, which drops 0.0027 a step, pulls together the
- * two nodes of each link whose squared length passes unk_8, pushes nodes out to 0.55 from the camera, stores each
- * node's displacement this step in unk_34 and copies the positions into the model's vertices */
+ * two nodes of each link whose squared length passes len_sq, pushes nodes out to 0.55 from the camera, stores each
+ * node's displacement this step in `step` and copies the positions into the model's vertices */
 void cloth_update_dangle_mode(void) {
     AvModel *model;
     ModelVertex *out;
@@ -604,7 +603,6 @@ void cloth_update_dangle_mode(void) {
 
 
 
-/* cloth_test_state seen from here: node records of 0x44 bytes at unk_18, links of 0x18 bytes at unk_20 */
 
 struct ClothArchiveModel;
 
@@ -612,11 +610,11 @@ struct ClothArchiveModel;
 /* retail .rodata 0x77F8-0x78B7 ahead of this function's constants, so they land at their retail offsets; the
  * function reuses the literals 0.0f (0x784C) and 1.0f (0x7888) and cloth_update_dangle_mode's constants (0x78A0-0x78B4) */
 
-/* Cloth test mode 2 ("guruguru (spinning) mode (PAD1)" in the mode-name table), run by cloth_calc_task's switch on
- * unk_14: builds a matrix that turns by port 1's C-stick (pad_axis_values[1].substickX and substickY) between the
+/* Cloth test mode 2 ("guruguru (spinning) mode (PAD1)" in the mode-name table), run by cloth_calc_task's switch:
+ * builds a matrix that turns by port 1's C-stick (pad_axis_values[1].substickX and substickY) between the
  * calls with (16.4, 0.75, 0) and (-16.4, -0.75, 0), steps the nodes of kind 1 with bit 0 clear as mode 1 does,
- * places every other node at its unk_28 point through that matrix, applies the links, stores each node's
- * displacement this step in unk_34 and copies all positions into the model's vertices */
+ * places every other node at its rest_pos through that matrix, applies the links, stores each node's
+ * displacement this step in `step` and copies all positions into the model's vertices */
 void cloth_update_spin_mode(void) {
     AvModel *model;
     ModelVertex *out;

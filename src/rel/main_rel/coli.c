@@ -1415,12 +1415,6 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
 /* fzgx:end coli_sweep_road */
 
 /* fzgx:begin coli_calc_road_frames */
-/* one 12-byte entry of the table at stcoli_data->segments */
-
-/* one of the five 0x48-byte result slots */
-
-/* local view of the collision work area at [game_scene_work]; the track query's area starts at +0x1B0 */
-
 void coli_calc_road_frames(f32 ratio, s32 index, CurveCache *curve_cache) {
     CourseSegment *table;
     CourseCheckpoint *rec;
@@ -4511,8 +4505,6 @@ void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *
 /* fzgx:end coli_test_capsule_road */
 
 /* fzgx:begin coli_get_trigger_area_flags */
-/* 0x24-byte trigger area entry */
-
 static inline u32 coli_calc_area_flags(Vec3 *pos, u32 mask, CourseVolume *vol, s32 count) {
     s32 i;
     u32 result;
@@ -4548,8 +4540,6 @@ u32 coli_get_trigger_area_flags(void *pos, u32 mask) {
 /* fzgx:end coli_get_trigger_area_flags */
 
 /* fzgx:begin coli_get_draw_area_flags */
-/* 0x24-byte draw area entry */
-
 u32 coli_get_draw_area_flags(Vec3 *pos, u32 mask) {
     return coli_calc_area_flags(pos, mask, stcoli_data->effect_volumes, stcoli_data->effect_volume_count);
 }
@@ -4992,8 +4982,6 @@ s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio) {
 /* fzgx:end coli_find_nearest_sect */
 
 /* fzgx:begin coli_find_sect_on_branch */
-/* one 0x50-byte record of a sect, picked by the branch argument */
-
 /* the course header's sect table (header +0xC, header +0x8 entries) */
 
 static inline s32 is_odd(s32 k) {
@@ -5223,11 +5211,6 @@ s32 coli_follow_sect(Vec3 *pos, f32 *ratio, intptr_t index) {
 /* fzgx:end coli_follow_sect */
 
 /* fzgx:begin coli_check_in_sect */
-/* a 0x50-byte record of a sect: two boundary planes (distance unk_8 with normal unk_C,
- * distance unk_24 with normal unk_28), as coli_get_sect_ratio reads them */
-
-/* a 12-byte entry of the course header's sects table */
-
 s32 coli_check_in_sect(Vec3 *pos, s32 idx, s32 branch) {
     CourseCheckpoint *p;
     CourseSegment *seg;

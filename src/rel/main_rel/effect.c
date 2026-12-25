@@ -2814,20 +2814,17 @@ void effect_draw_car_thunder02_node(OrdTblNode *node) {
     AvModel *model;
     void *quad_model;
     AvVertex verts[16];
-    struct {
-        u32 a[12];
-    } loc_DC;
-    Mtx loc_AC;
+    Mtx car_mtx;
+    Mtx billboard_mtx;
     BackgroundQuad quad;
     BgSprite sprite;
     Vec3 car_pos;
     Vec3 curve_start, curve_end;
     f32 vec[3];
     GXColor rgba;
-    uintptr_t curve_z, curve_y, curve_x;
     effect = ((EffectNode *)node)->effect;
 
-    car_get_body_mtx(effect->car_index, &loc_DC);
+    car_get_body_mtx(effect->car_index, car_mtx);
     car_get_effect_pos(effect->car_index, &car_pos);
     if (effect->per_type_state == 1)
         curve_start = effect->end;
@@ -2864,30 +2861,27 @@ void effect_draw_car_thunder02_node(OrdTblNode *node) {
     vec[0] = tan_x;
     vec[1] = tan_y;
     vec[2] = tan_z;
-    curve_x = (uintptr_t)(effect_car_thunder02_curve_x);
-    curve_y = (uintptr_t)(effect_car_thunder02_curve_y);
-    curve_z = (uintptr_t)(effect_car_thunder02_curve_z);
-    (*(f32 *)(curve_x + 8)) = curve_start.x;
-    (*(f32 *)(curve_x + 12)) = tan_x;
-    (*(f32 *)(curve_x + 16)) = vec[0];
-    (*(f32 *)(curve_x + 28)) = curve_end.x;
+    effect_car_thunder02_curve_x[0].value = curve_start.x;
+    effect_car_thunder02_curve_x[0].tanIn = tan_x;
+    effect_car_thunder02_curve_x[0].tanOut = vec[0];
+    effect_car_thunder02_curve_x[1].value = curve_end.x;
     end_tan_x = effect->dir.x * bend;
-    (*(f32 *)(curve_y + 8)) = curve_start.y;
-    (*(f32 *)(curve_y + 12)) = tan_y;
-    (*(f32 *)(curve_x + 32)) = end_tan_x;
-    (*(f32 *)(curve_x + 36)) = end_tan_x;
-    (*(f32 *)(curve_y + 16)) = vec[1];
-    (*(f32 *)(curve_y + 28)) = curve_end.y;
+    effect_car_thunder02_curve_y[0].value = curve_start.y;
+    effect_car_thunder02_curve_y[0].tanIn = tan_y;
+    effect_car_thunder02_curve_x[1].tanIn = end_tan_x;
+    effect_car_thunder02_curve_x[1].tanOut = end_tan_x;
+    effect_car_thunder02_curve_y[0].tanOut = vec[1];
+    effect_car_thunder02_curve_y[1].value = curve_end.y;
     end_tan_y = effect->dir.y * bend;
-    (*(f32 *)(curve_z + 8)) = curve_start.z;
-    (*(f32 *)(curve_z + 12)) = tan_z;
-    (*(f32 *)(curve_y + 32)) = end_tan_y;
-    (*(f32 *)(curve_y + 36)) = end_tan_y;
-    (*(f32 *)(curve_z + 16)) = vec[2];
-    (*(f32 *)(curve_z + 28)) = curve_end.z;
+    effect_car_thunder02_curve_z[0].value = curve_start.z;
+    effect_car_thunder02_curve_z[0].tanIn = tan_z;
+    effect_car_thunder02_curve_y[1].tanIn = end_tan_y;
+    effect_car_thunder02_curve_y[1].tanOut = end_tan_y;
+    effect_car_thunder02_curve_z[0].tanOut = vec[2];
+    effect_car_thunder02_curve_z[1].value = curve_end.z;
     end_tan_z = effect->dir.z * bend;
-    (*(f32 *)(curve_z + 32)) = end_tan_z;
-    (*(f32 *)(curve_z + 36)) = end_tan_z;
+    effect_car_thunder02_curve_z[1].tanIn = end_tan_z;
+    effect_car_thunder02_curve_z[1].tanOut = end_tan_z;
     attached_jitter = 0.1 * span_len;
     verts[0].pos = curve_start;
     verts[0].color = rgba;
@@ -2961,9 +2955,9 @@ void effect_draw_car_thunder02_node(OrdTblNode *node) {
         psvec_set(vec, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         end_dist = length((Vec3 *)vec);
         if (end_dist > 0.1f + radius) {
-            mathutil_mtxA_to_mtx(loc_AC);
+            mathutil_mtxA_to_mtx(billboard_mtx);
             mathutil_mtxA_from_scale_uniform((end_dist - radius) / end_dist);
-            mathutil_mtxA_mult_right(loc_AC);
+            mathutil_mtxA_mult_right(billboard_mtx);
         }
         sprite.pos = model->center;
         sprite.size = 0.70710677f * radius;
@@ -2976,9 +2970,9 @@ void effect_draw_car_thunder02_node(OrdTblNode *node) {
         psvec_set(vec, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         start_dist = length((Vec3 *)vec);
         if (start_dist > 0.1f + radius) {
-            mathutil_mtxA_to_mtx(loc_AC);
+            mathutil_mtxA_to_mtx(billboard_mtx);
             mathutil_mtxA_from_scale_uniform((start_dist - radius) / start_dist);
-            mathutil_mtxA_mult_right(loc_AC);
+            mathutil_mtxA_mult_right(billboard_mtx);
         }
         sprite.pos = model->center;
         sprite.size = 0.70710677f * radius;
@@ -3296,7 +3290,7 @@ void effect_init_bg_thunder01(EffectObject *p) {
 /* fzgx:end effect_init_bg_thunder01 */
 
 /* fzgx:begin effect_exit_bg_thunder01 */
-// Frees the buffer in unk_38.
+// Frees the buffer in user_data.
 
 void effect_exit_bg_thunder01(EffectObject *object) {
     if (object->user_data != 0) {
@@ -3872,7 +3866,7 @@ void effect_draw_car_turbo_end(EffectObject *object) {
 /* fzgx:end effect_draw_car_turbo_end */
 
 /* fzgx:begin effect_exit_car_turbo_end */
-// Frees the trail in unk_38.
+// Frees the trail in user_data.
 
 void effect_exit_car_turbo_end(EffectObject *object) {
     if (object->user_data != 0) {

@@ -68,7 +68,7 @@ void draw2d_begin(void) {
 
 /* Draws one line (GXBegin 0xA8, two vertices) from (x0, y0) to (x1, y1), each coordinate offset by 0.5. */
 /* Draws one line (GXBegin 0xA8, two vertices) from (x0, y0) to (x1, y1), each coordinate offset by 0.5,
- * while draw2d_state.unk_0 is set. */
+ * while draw2d_state.active is set. */
 void draw2d_line(s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
     if (draw2d_state.active != 0) {
         GXBegin(0xA8, 0, 2);
@@ -82,7 +82,7 @@ void draw2d_line(s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
 /* Outlines the w by h rectangle at (x, y) with four lines, filling it first through draw2d_rect_fill when either side
  * is 2 or less. */
 /* Outlines the w by h rectangle at (x, y) with four lines, filling it first through draw2d_rect_fill when either side
- * is 2 or less, while draw2d_state.unk_0 is set. */
+ * is 2 or less, while draw2d_state.active is set. */
 /* draw2d_line's body (one line, GXBegin 0xA8): retail inlines the calls here four times */
 void draw2d_rect_outline(s16 x, s16 y, s16 w, s16 h, GXColor color) {
     if (draw2d_state.active == 0 || w == 0 || h == 0) {
@@ -100,7 +100,7 @@ void draw2d_rect_outline(s16 x, s16 y, s16 w, s16 h, GXColor color) {
 /* Fills the w by h rectangle at (x, y) with one color (GXBegin 0x80, four vertices), each coordinate offset
  * by 0.5. */
 /* Fills the w by h rectangle at (x, y) with one color (GXBegin 0x80, four vertices), each coordinate offset
- * by 0.5, while draw2d_state.unk_0 is set. */
+ * by 0.5, while draw2d_state.active is set. */
 void draw2d_rect_fill(s16 x, s16 y, s16 w, s16 h, GXColor color) {
     if (draw2d_state.active != 0) {
         GXBegin(0x80, 0, 4);
@@ -118,7 +118,7 @@ void draw2d_rect_fill(s16 x, s16 y, s16 w, s16 h, GXColor color) {
 /* Fills the w by h rectangle at (x, y) with one color per corner (GXBegin 0x80, four vertices, clockwise from
  * (x, y)), each coordinate offset by 0.5. */
 /* Fills the w by h rectangle at (x, y) with one color per corner (GXBegin 0x80, four vertices, clockwise from
- * (x, y)), each coordinate offset by 0.5, while draw2d_state.unk_0 is set. */
+ * (x, y)), each coordinate offset by 0.5, while draw2d_state.active is set. */
 void draw2d_rect_grad(s16 x, s16 y, s16 w, s16 h, GXColor top_left, GXColor top_right, GXColor bottom_right, GXColor bottom_left) {
     if (draw2d_state.active != 0) {
         GXBegin(0x80, 0, 4);

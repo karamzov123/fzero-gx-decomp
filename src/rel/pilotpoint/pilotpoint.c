@@ -1443,20 +1443,20 @@ static inline MachineParts *pilotpoint_get_preview_part_models(void) {
 /* fzgx:begin pilotpoint_collect_exchange_results */
 void pilotpoint_collect_exchange_results(void) {
     s16 ids[6];
-    s16 loc_C[2];
-    s16 loc_A;
+    s16 body_part;
+    s16 cockpit_part;
     s16 booster_part;
-    pilotpoint_get_preview_part_slots(loc_C, &loc_A, &booster_part);
-    loc_C[0] = pilotpoint_get_preview_part_models()[loc_C[0]][0].index;
-    loc_A = pilotpoint_get_preview_part_models()[loc_A][1].index;
+    pilotpoint_get_preview_part_slots(&body_part, &cockpit_part, &booster_part);
+    body_part = pilotpoint_get_preview_part_models()[body_part][0].index;
+    cockpit_part = pilotpoint_get_preview_part_models()[cockpit_part][1].index;
     booster_part = pilotpoint_get_preview_part_models()[booster_part][2].index;
     pilotpoint_get_preview_pilot();
-    pilotpoint_get_replaced_part_slots(loc_C, &loc_A, &booster_part);
-    if (loc_C[0] != 15) {
-        loc_C[0] = pilotpoint_get_preview_part_models()[loc_C[0]][0].index;
+    pilotpoint_get_replaced_part_slots(&body_part, &cockpit_part, &booster_part);
+    if (body_part != 15) {
+        body_part = pilotpoint_get_preview_part_models()[body_part][0].index;
     }
-    if (loc_A != 15) {
-        loc_A = pilotpoint_get_preview_part_models()[loc_A][1].index;
+    if (cockpit_part != 15) {
+        cockpit_part = pilotpoint_get_preview_part_models()[cockpit_part][1].index;
     }
     if (booster_part != 15) {
         booster_part = pilotpoint_get_preview_part_models()[booster_part][2].index;

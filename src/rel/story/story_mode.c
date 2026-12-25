@@ -1,3 +1,4 @@
+#include "game/game_camera.h"
 #include "game/mtx34.h"
 #include "rel/main_rel/som_api.h"
 #include "dol/mathutil_angle.h"
@@ -5419,23 +5420,13 @@ s32 story_mode_game_exit(void) {
 /* fzgx:end story_mode_game_exit */
 
 /* fzgx:begin story_mode_disp_chapter_select */
-/* The camera record the menu screens hand to mathutil_mtxA_from_view_look_at_roll: eye at 0x4, target at 0x10, 0x24 bytes. Two other modules
- * keep one in .bss with the same size and offsets (pilotpoint pilotpoint_camera, customize customize_view_camera). Retail's
- * frame here has the same 0x24 bytes; neither this function nor those two use unk_0 or unk_1C. */
-typedef struct ViewCamera {
-    u32 unused_word;
-    Vec3 eye;
-    Vec3 at;
-    u32 unused_words[2];
-} ViewCamera;
-
 void story_mode_disp_chapter_select(void) {
     FontDrawPacket pkt1;
     FontDrawPacket pkt2;
     FontDrawPacket pkt3;
     FontDrawPacket pkt4;
     FontDrawPacket pkt5;
-    ViewCamera cam;
+    CameraState cam;
     s32 has_very_hard;
     s32 chapter = story_mode_progress->chapter;
 #if VERSION == VERSION_PAL
@@ -5489,18 +5480,18 @@ void story_mode_disp_chapter_select(void) {
         Vec3 eye = {0.0f, 0.0f, -8.5f};
         Vec3 at = {0.0f, 0.0f, 0.0f};
 
-        cam.eye = eye;
+        cam.pos = eye;
         cam.at = at;
-        cam.eye.x = 0.0f;
-        cam.eye.y = 0.0f;
-        cam.eye.z = -8.5f;
+        cam.pos.x = 0.0f;
+        cam.pos.y = 0.0f;
+        cam.pos.z = -8.5f;
         cam.at.x = 0.0f;
         cam.at.y = 0.0f;
         cam.at.z = 0.0f;
         if (story_mode_select_step == 3) {
-            cam.eye.z = -8.5f + 0.3f * (30 - story_mode_wait_timer);
+            cam.pos.z = -8.5f + 0.3f * (30 - story_mode_wait_timer);
         }
-        mathutil_mtxA_from_view_look_at_roll(&cam.eye, &cam.at, 0);
+        mathutil_mtxA_from_view_look_at_roll(&cam.pos, &cam.at, 0);
     }
     mathutil_mtxA_to_mtxB();
     av_material_set_light_mask(0);

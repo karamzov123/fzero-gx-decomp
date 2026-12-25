@@ -1978,8 +1978,6 @@ void live_camera_update_stage_shot(LiveCamera *cam) {
     }
 }
 
-/* one livecam_N.bin record (0x28 bytes); live_camera_load_data loads them to live_camera_course_records */
-
 /* index of the point nearest pos.
  * REVIEW NOTE: inferred helper, shared by live_camera_init_course_shot and live_camera_update_course_shot, which repeat this loop instruction for instruction. */
 static inline s32 live_camera_nearest_point(Vec3 *pos, Vec3 *points, u32 count) {
@@ -2095,9 +2093,7 @@ void live_camera_init_course_shot(LiveCamera *cam) {
     }
 }
 
-/* one livecam_N.bin record (0x28 bytes) */
 
-#define RAND_FLOAT() ((s32)((game_rand_seed = game_rand_seed * 0x676A4B6B + 0x33CB) >> 16 & 0x7FFF) / 32767.0f)
 
 static const Vec3 live_camera_zero = {0.0f, 0.0f, 0.0f};
 
@@ -2110,12 +2106,12 @@ static inline void live_camera_ease_vec_slow(Vec3 *cur, Vec3 *target, f32 t) {
 static void live_camera_shake_if_near(f32 d, Vec3 *noise, Vec3 *shake) {
     if (d < 7.0f) {
         *noise = live_camera_zero;
-        noise->x = RAND_FLOAT();
-        noise->y = RAND_FLOAT();
-        noise->z = RAND_FLOAT();
+        noise->x = rand_unit();
+        noise->y = rand_unit();
+        noise->z = rand_unit();
         *shake = *noise;
         mathutil_vec_set_len(CLAMP_LOW_FIRST(0.875 + -0.125f * d, 0.0, 0.5), shake, shake);
-        live_camera_set_shake((30.0f * (1.0f + RAND_FLOAT())), (const f32 *)(Vec3 *)shake);
+        live_camera_set_shake((30.0f * (1.0f + rand_unit())), (const f32 *)(Vec3 *)shake);
     }
 }
 
@@ -2478,8 +2474,6 @@ void live_camera_init_sweep_shot(LiveCamera *camera) {
     camera->roll = (s16)-mathutil_atan2(second.x, second.y);
     camera->pers = 55.0f;
 }
-
-/* local view of the live camera record, fields as this function uses them */
 
 /* moves dst toward src by rate * f of the difference, per component */
 static inline void live_camera_ease_vec_by_rate(Vec3 *dst, f32 *src, f32 rate, f32 f) {

@@ -1110,8 +1110,6 @@ void phys_calc_hit_vels(Vec3 *axis, Vec3 *vel_a, Vec3 *vel_b, Vec3 *out_a, Vec3 
     psvec_add(&along_c, &side_c, out_b);
 }
 
-/* local view of one physics object */
-
 static inline BOOL phys_sweep_sphere(Vec3 *start, Vec3 *move, f32 radius, f32 *t) {
     f32 mx, my, mz;
     f32 sx, sy, sz;
@@ -2314,10 +2312,6 @@ void PhysObjPostDisp(void *context) {
 
 #include "psvec.h"
 
-/* local view of one physics object (0x1A8 bytes) */
-
-/* local view of a machine */
-
 static inline f32 phys_max0(f32 x) {
     if (x > 0.0f) {
         return x;
@@ -2998,8 +2992,6 @@ s16 phys_test_param_cursor = 0;
 #include "types.h"
 #include "psvec.h"
 
-/* local view of one physics object (0x1A8 bytes) */
-
 #include "game/pad.h"
 
 static inline void phys_test_place_obj_in_grid(PhysObj *e, f32 scale, s32 n) {
@@ -3440,8 +3432,6 @@ void phys_test_draw(void) {
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/phys.h"
-
-/* local view of pad_buttons */
 
 void phys_test_calc(void) {
     Vec3 up = {0.0f, 1.0f, 0.0f};

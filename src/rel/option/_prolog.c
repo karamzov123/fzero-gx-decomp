@@ -1193,7 +1193,7 @@ void option_calib_update_stick(s32 port) {
         option_calib_gate_se_cooldown--;
     }
     prev = option_calib_stick_dead;
-    /* 0x14-byte pad records; unk_10 (+0x10) is read through the stepped pointer (retail lhzu) */
+    /* 0x14-byte pad records; the repeated buttons (+0x10) are read through the stepped pointer (retail lhzu) */
     rep = &pad_buttons[0].held.buttons;
     rep += port * 10;
     if (((*(rep += 8) >> 1) & 1) && option_calib_stick_dead.x < 50) {

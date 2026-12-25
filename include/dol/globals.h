@@ -11,14 +11,14 @@
 extern u32 sndState;
 
 // __CARDBlock: .bss size 0x220, referenced by 49 functions, shape {'object': 326}
-// object reached through __CARDBlock.unk_88
+// object reached through __CARDBlock.currentFat
 typedef struct {
     u16 checkSum;  // 1 loads, 1 stores
     u8 pad_2[0x4];
     u16 freeBlocks;  // 2 loads, 2 stores
     u16 lastSlot;  // 1 loads, 1 stores
 } CardFatView;
-// object reached through __CARDBlock.unk_C0
+// object reached through __CARDBlock.fileInfo
 typedef struct {
     u8 pad_0[0x4];
     u32 fileNo;  // 1 loads, 0 stores

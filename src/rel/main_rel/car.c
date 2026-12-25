@@ -5529,10 +5529,6 @@ static s32 car_is_out_of_course(CarBody *car, s32 *cp, s32 count) {
     return 1;
 }
 
-/* one 0x50-byte branch record of a sect (course data) */
-
-/* one 0xC-byte sect entry of the course table */
-
 /* one hover corner (0x5C bytes) */
 
 /* exponent all ones (inf or NaN); the negated != keeps a value-context result in its own register (retail r20) */
@@ -5891,10 +5887,6 @@ void car_update_progress_without_race(CarBody *car, s32 reset) {
 /* fzgx:begin car_update_progress */
 #include "mathutil_lc.h"
 /* lap time: frames, sub-frame fraction, minutes/seconds/milliseconds */
-
-/* one 0x50-byte branch record of a sect (course data) */
-
-/* one 0xC-byte sect entry of the course table */
 
 /* exponent all ones (inf or NaN) */
 

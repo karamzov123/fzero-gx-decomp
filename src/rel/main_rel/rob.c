@@ -2423,14 +2423,6 @@ void RobDispClip(void *rob) {
 f32 rob_wheel_prev_z_pos_x[2] = {0};
 f32 rob_wheel_prev_z_neg_x[2] = {0};
 
-/* the skl_file a slot points at: its data block at unk_8 */
-
-/* one 0x20-byte skl_file slot of the rob object */
-
-/* one 0x24-byte part record */
-
-/* one 0x20-byte item of a node */
-
 static inline void rob_calc_mtxA_world(Rob *rob) {
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_translate_xyz(rob->pos.x, rob->pos.y + rob->height, rob->pos.z);

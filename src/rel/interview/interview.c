@@ -93614,8 +93614,6 @@ void sp_winners_set(void *context) {
     }
 }
 
-/* local view of the 0x4E0-byte object interview_load_sp_winner allocates */
-
 void interview_load_sp_winner(void) {
     Rob *obj;
     InterviewScatterPlace *entry;

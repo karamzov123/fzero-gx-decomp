@@ -1607,12 +1607,6 @@ void effect_car_spawn_repair(EffectObject *car, f32 energy) {
     work.color.z = 0.0f;
     effect_spawn_for_car_pool2(&work);
 }
-/* A machine's state block: +0x475 is its view slot, -1 for none. */
-
-/* The record the effect is spawned from (laid out like an effect record). */
-
-/* An effect record (0xE8 bytes). */
-
 /* Spawns one kind-16 effect at the machine's position, drawing from both random generators. */
 void effect_car_spawn_thunder02(EffectObject *src, Vec3 *ground_normal, f32 strength) {
     EffectObject work;

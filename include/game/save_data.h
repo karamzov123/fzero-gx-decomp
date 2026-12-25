@@ -45,7 +45,7 @@ typedef struct SaveData {
     u8 race_settings[0x41E];         /* 0x55C2: the block memcard_race_settings points to */
 } SaveData;                     /* 0x59E0 */
 
-/* Serialized race-select standings stored at SaveData.unk_55C2 (an odd halfword):
+/* Serialized race-select standings stored at SaveData.race_settings (an odd halfword):
  * packed calendar timestamp from memcard_make_timestamp(), followed by 0x8A bytes mirroring
  * RaceSelect.balance, RaceSelect.cup (6 bytes) and RaceSelect.players[4]. */
 typedef struct SaveRaceSelect {
@@ -62,7 +62,7 @@ extern StickPoint pad_main_stick_gates[4][8]; /* live SaveData.cal_gate */
 extern StickRange pad_main_stick_dead_zones[4];    /* live SaveData.cal_stick_dead */
 extern StickRange pad_axis_max_ranges[4];    /* live SaveData.cal_wheel_max */
 extern StickRange pad_axis_dead_zones[4];    /* live SaveData.cal_wheel_dead */
-extern u8 pad_wheel_steering_settings[4];            /* live SaveData.unk_5556; car.c picks a handling routine by it */
+extern u8 pad_wheel_steering_settings[4];            /* live SaveData.wheel_steering_settings; car.c picks a handling routine by it */
 extern PadConfig pad_configs[4][3];    /* live SaveData.pad_cfg */
 
 #endif

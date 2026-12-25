@@ -1022,8 +1022,6 @@ void pad_init(void) {
 
 /* .bss 0xA48[port] */
 
-/* .bss 0xA88[port]: the 6-byte control record */
-
 /* .bss 0xBF0[port]: the eight stick and trigger values as floats */
 
 void pad_update(void) {
@@ -1097,7 +1095,7 @@ void pad_update(void) {
         buttons = pad_buttons;
         for (port = 0; port < 4; port++) {
             if (raw->err != -1) {
-                /* held, previous, pressed, released, unk_10 */
+                /* held, previous, pressed, released, repeated */
                 for (k = 0; k < 5; k++) {
                     ((&pad_any_buttons.held))[k].buttons |= (&buttons->held)[k].buttons;
                     ((&pad_any_buttons.held))[k].analog |= (&buttons->held)[k].analog;

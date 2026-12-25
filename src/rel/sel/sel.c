@@ -61,10 +61,6 @@
 /* __LINE__ of an allocation call after sel_update_car_map: the Japanese file is 19 lines shorter there. */
 #define SEL_LATE_LINE(n) VERSION_SELECT(n, n, (n) - 19)
 
-/* one cursor slot of a course entry: RaceSelectScreen.step selects the active one */
-
-/* one course entry of the table at SelState.screen_states */
-
 /* main_rel game state and interfaces */
 /* fzgx-allow: S2 volatile: the handles are written by callbacks queued through load_queue_call and run by load_update. */
 extern volatile u32 game_save_aram_cursors[8];
@@ -2715,7 +2711,7 @@ void sel_config_init(void) {
         stage_preload(kinds[story_progress.chapter], 1);
         background_preload(kinds[story_progress.chapter], 1);
         load_queue_call(sel_store_aram_cursor, &game_save_aram_cursors[1]);
-        /* retail reads unk_4 again off a fresh base after the call */
+        /* retail reads game_save_aram_cursors[1] again off a fresh base after the call */
         game_save_aram_cursors[2] = game_save_aram_cursors[1];
         load_set_lock_new_slots(1);
         scene_models_preload_effects();
@@ -2732,7 +2728,7 @@ void sel_config_init(void) {
         stage_preload(gs->course, 1);
         background_preload(gs->course, 1);
         load_queue_call(sel_store_aram_cursor, &game_save_aram_cursors[1]);
-        /* retail reads unk_4 again off a fresh base after the call */
+        /* retail reads game_save_aram_cursors[1] again off a fresh base after the call */
         game_save_aram_cursors[2] = game_save_aram_cursors[1];
         scene_models_preload_effects();
         scene_models_preload(SCENE_MODELS_RACE);
@@ -3469,8 +3465,6 @@ void sel_magcard_exit(void) {
 /* fzgx:end sel_magcard_exit */
 
 /* fzgx:begin sel_magcard_data_init */
-/* one 0x20-byte player record of race_select; globals.h types the object as one struct */
-
 static inline void sel_init_magcard_car_parts(void) {
     s16 i;
 

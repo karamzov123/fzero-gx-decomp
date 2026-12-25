@@ -1544,9 +1544,6 @@ void rain_draw_view(RainWork *rain, f32 distance, f32 limit) {
 }
 
 
-/* local views of the two models this function reads from the common model list (scene_models[2]): a texture
- * count at 0x18 and 0x20-byte texture records from 0x40, each with a GXTexObj pointer at 0x8 and a flag at 0xD */
-
 void starter_load_compo(void) {
     char name[0x80];
     LoadHandle info;

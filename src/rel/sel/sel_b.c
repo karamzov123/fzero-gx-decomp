@@ -7392,7 +7392,7 @@ void sel_disp_record_password_panel(TimeRecord *record) {
     f32 max_width;
     s32 car_cell;
     FontDrawPacket packet;
-    s16 loc_A;
+    s16 cup;
     s16 index_in_cup;
     static const GXColor title_rgba = {0x00, 0xFF, 0x00, 0x00};
     static const GXColor footer_rgba = {0xFF, 0x80, 0x00, 0x00};
@@ -7474,9 +7474,9 @@ void sel_disp_record_password_panel(TimeRecord *record) {
     font_set_z(0.09f);
     font_set_pos(310.0f, 278.0f);
     font_set_scale(1.25f, 1.0833334f);
-    sels_find_cup_course(sel_record_course_id, &loc_A, &index_in_cup);
+    sels_find_cup_course(sel_record_course_id, &cup, &index_in_cup);
     time_class = 0;
-    switch (loc_A) {
+    switch (cup) {
     case 3:
         switch (index_in_cup) {
         case 2: case 3: case 4: time_class = 1; break;

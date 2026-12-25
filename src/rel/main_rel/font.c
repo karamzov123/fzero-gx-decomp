@@ -2557,9 +2557,7 @@ void font_read_glyph_from_aram(u8 font_type, s32 glyph_index, void *buffer)
     ARQSetChunkSize(saved);
 }
 
-/* one 0x38-byte record of the font_table font table */
-
-/* for every font with unk_0 == -1: clear each character slot whose font_glyph_heaps entry is not -1,
+/* for every font with image == -1: clear each character slot whose font_glyph_heaps entry is not -1,
  * and count the font's characters into font_char_counts */
 
 static inline void reset_font_slots(FontInfo *table) {

@@ -860,10 +860,6 @@ s32 bg_san_register_entry(s32 rule, CourseObject *object) {
     return 1;
 }
 
-/* one 0x44-byte node of the state's node array */
-
-/* one 0xC-byte link between two nodes */
-
 void bg_san_init_flag(CourseFlag *flag, AvModel *model) {
     u32 *count;
     ModelVertex *verts;
@@ -1071,10 +1067,6 @@ void bg_san_init_flag(CourseFlag *flag, AvModel *model) {
         }
     }
 }
-
-/* one 0x44-byte node of the state's node array */
-
-/* one 0xC-byte link between two nodes */
 
 /* one step of the executable's random generator, game_rand_seed, scaled to [0, 1]; returned as f64 so the
  * callers' scale and offset are applied in double precision, as retail does */
