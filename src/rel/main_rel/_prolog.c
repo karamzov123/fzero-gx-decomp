@@ -117,7 +117,7 @@ extern void mmu_map_range(u32 ea, uintptr_t pa, u32 size, u32 write_through, u32
 extern void mmu_set_write_protect(uintptr_t start_ea, u32 size, u32 protect);
 
 void main_reserve_arena_buffers(void);
-void main_init_race_select(void *data);
+void main_init_race_select(RaceSelect *data);
 void main_init_car_names(void);
 void main_load_string_table(void *raw_arg0);
 #if VERSION == VERSION_PAL
@@ -550,55 +550,18 @@ void main_reserve_arena_buffers(void) {
     OSSetArenaLo((void *)aligned_lo);
 }
 
-struct RaceSelectInitView {
-    s16 mode;
-    s16 prev_mode;
-    u16 player_num;
-    u16 car_num;
-    u16 class_id;
-    s16 chosen_class_id;
-    u8 players[2];
-    s16 player0_car;
-    u8 pad_10[0x1e];
-    s16 player1_car;
-    u8 pad_30[0x1e];
-    s16 player2_car;
-    u8 pad_50[0x1e];
-    s16 player3_car;
-    u8 pad_70[0x22];
-    u16 setting_cursor;
-    u8 pad_94[0xb];
-    u8 player0_balance;
-    u8 player1_balance;
-    u8 player2_balance;
-    u8 player3_balance;
-    u8 pad_A3;
-    u32 screen_states;
-    u8 pad_A8[0x84];
-    u16 cpu_num;
-    u16 layout_3p;
-    u16 cpu_on;
-    u16 handicap_on;
-    u16 split_type;
-    u16 practice_restore_on;
-    u16 vs_restore_on;
-    u16 practice_lap_num;
-    u16 vs_lap_num;
-};
-
-void main_init_race_select(void *race_setup) {
-    struct RaceSelectInitView *data = race_setup;
-    mem_util_set(data, 0, 0x14c);
-    data->screen_states = 0;
-    mem_util_set(data->players, 0, 0x80);
-    data->player0_car = (u16)-1;
-    data->player0_balance = 0;
-    data->player1_car = (u16)-1;
-    data->player1_balance = 0;
-    data->player2_car = (u16)-1;
-    data->player2_balance = 0;
-    data->player3_car = (u16)-1;
-    data->player3_balance = 0;
+void main_init_race_select(RaceSelect *data) {
+    mem_util_set(data, 0, sizeof(*data));
+    data->screen_states = NULL;
+    mem_util_set(data->players, 0, sizeof(data->players));
+    data->players[0].car = (u16)-1;
+    data->balance[0] = 0;
+    data->players[1].car = (u16)-1;
+    data->balance[1] = 0;
+    data->players[2].car = (u16)-1;
+    data->balance[2] = 0;
+    data->players[3].car = (u16)-1;
+    data->balance[3] = 0;
     data->mode = (u16)-1;
     data->prev_mode = (u16)-1;
     data->player_num = 1;

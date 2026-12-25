@@ -38,14 +38,6 @@ extern u8 game_course_out_view_mask;
 extern u8 game_goal_view_mask;
 extern u16 game_view_end_timers[4];
 
-struct GameResultGapView {
-    u8 flags;
-    u8 pad_1[7];
-    u8 laps_done;
-    u8 time_gap_timer;
-    u8 pad_A[2];
-    u32 lap_end_total_time;
-};
 typedef struct { s32 x,y,w,h; } Strip;
 
 #include "rel/main_rel/task_manager.h"
@@ -704,12 +696,10 @@ void game_result_show_second_gap(void) {
         s32 count = game_race_state.leader_laps_done;
         game_result_second_gap_requested = 0;
         if (count - laps_done < 4 && index != -1) {
-            s32 offset = index * 0x34;
-            GameResultView *entry = (GameResultView *)((u8 *)game_result_views + offset);
-            entry->flags |= 0x10;
+            game_result_views[index].flags |= 0x10;
             result = event_set_manager(value);
-            event_set("count_down_event", count_down_event, &entry->time_gap_timer, 13);
-            (&game_result_views[0].time_gap_timer)[offset] = 0x3c;
+            event_set("count_down_event", count_down_event, &game_result_views[index].time_gap_timer, 13);
+            game_result_views[index].time_gap_timer = 0x3c;
             event_set_manager(result);
         }
     }
@@ -731,32 +721,26 @@ void game_result_show_boost(s32 index, TaskManager *manager) {
 // Shows the final lap message, once per race.
 
 void game_result_show_final_lap(s32 index, TaskManager *manager) {
-    GameResultView *obj;
-    s32 offset = index * 0x34;
-
-    obj = (GameResultView *)((u8 *)game_result_views + offset);
-    if (!(obj->flags & 2)) {
+    if (!(game_result_views[index].flags & 2)) {
         TaskManager *value = event_set_manager(manager);
 
-        event_set("ex_time_cnt", ex_time_cnt, &obj->final_lap_timer, 13);
-        (&game_result_views[0].final_lap_timer)[offset] = 0xff;
+        event_set("ex_time_cnt", ex_time_cnt, &game_result_views[index].final_lap_timer, 13);
+        game_result_views[index].final_lap_timer = 0xff;
         event_set_manager(value);
-        obj->flags |= 2;
+        game_result_views[index].flags |= 2;
     }
 }
 
 void game_result_show_lap_time(s32 index, u32 lap_time, u8 laps_done, TaskManager *manager) {
     TaskManager *obj;
-    GameResultView *entry;
 
     obj = event_set_manager(manager);
-    event_set("count_down_event", count_down_event, &(&game_result_views[0].flags)[index * 0x34] + 3, 13);
-    (&game_result_views[0].flags)[index * 0x34 + 3] = 0x5a;
+    event_set("count_down_event", count_down_event, &game_result_views[index].lap_time_timer, 13);
+    game_result_views[index].lap_time_timer = 0x5a;
     event_set_manager(obj);
-    entry = (GameResultView *)((u8 *)game_result_views + index * 0x34);
-    entry->lap_times[(laps_done - 1) % 8] = lap_time;
-    entry->lap_time = lap_time;
-    entry->laps_done = laps_done;
+    game_result_views[index].lap_times[(laps_done - 1) % 8] = lap_time;
+    game_result_views[index].lap_time = lap_time;
+    game_result_views[index].laps_done = laps_done;
 }
 
 // Shows the time extension message.
@@ -927,7 +911,7 @@ static inline u32 time_difference(u32 a, u32 b) {
     return ((diff / 60000) << 20) | (((diff / 1000) % 60) << 12) | (diff % 1000);
 }
 
-void game_result_draw_time_gap(struct GameResultGapView *player) {
+void game_result_draw_time_gap(GameResultView *player) {
     u32 view_count;
     u8 time;
     f32 alpha;
@@ -1081,7 +1065,7 @@ void game_result_draw_view_messages(s32 view) {
  if (lap_time_timer && (hud_flags[view_index]&0x1000000)) {
  game_result_draw_lap_time(player);
  }
- if (player->time_gap_timer && (hud_flags[view_index]&0x400000)) game_result_draw_time_gap( (struct GameResultGapView *)(void*)(player));
+ if (player->time_gap_timer && (hud_flags[view_index]&0x400000)) game_result_draw_time_gap(player);
  else player->flags &= ~0x18;
  row_blend=player->lap_time_timer/15.0f;
  if (row_blend>1.0f) row_blend=1.0f;
