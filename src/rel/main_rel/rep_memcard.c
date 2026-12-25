@@ -137,9 +137,9 @@ void rep_memcard_state_init(void) {
     mode = mode_current;
     replay->flags = 0x20;
     if (mode == MD_REPLAY) {
-        replay->options = 0xa;
+        replay->options = (MEMCARD_ACTION_LOAD | MEMCARD_ACTION_DELETE);
     } else {
-        replay->options = 9;
+        replay->options = (MEMCARD_ACTION_SAVE | MEMCARD_ACTION_DELETE);
     }
     if (mode != MD_GAME) {
         bitmap_create_heap(IMAGE_GROUP_ADVAC);
@@ -168,7 +168,7 @@ void rep_memcard_state_wait(void) {
 void rep_memcard_state_action_init(void) {
     rep_memcard_menu.buffer = rep_memcard_data;
     rep_memcard_menu.size = rep_memcard_data_size;
-    rep_memcard_menu.file_type = 5;
+    rep_memcard_menu.file_type = MEMCARD_FILE_REPLAY;
     memcard_start_file_action(&rep_memcard_menu);
     rep_memcard_next_state = REP_MEMCARD_ACTION;
 }
@@ -216,7 +216,7 @@ void rep_memcard_state_action(void) {
 }
 
 void rep_memcard_state_finish(void) {
-    if (rep_memcard_menu.action != 2 && rep_memcard_data != 0) {
+    if (rep_memcard_menu.action != MEMCARD_ACTION_LOAD && rep_memcard_data != 0) {
         alloc_free_to_heap(__OSCurrHeap, rep_memcard_data, "rep_memcard.c", 0x10D);
         rep_memcard_data = 0;
         rep_memcard_data_size = 0;

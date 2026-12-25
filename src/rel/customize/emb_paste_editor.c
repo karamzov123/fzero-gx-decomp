@@ -1222,7 +1222,7 @@ static void emb_paste_copy_entry(s32 row, u8 i) {
     emb_paste_emblem_banks[row].present[i] = 1;
 }
 
-/* card row `row`: on its first pass memcard_request_file_list(row, 16); once memcard_has_succeeded reports done, copies each
+/* card row `row`: on its first pass memcard_request_file_list(row, MEMCARD_LIST_EMBLEMS); once memcard_has_succeeded reports done, copies each
  * memcard_files entry's 0x2000-byte block into a new allocation and stores the clamped count; returns the
  * row's next state */
 static inline u8 copy_row(s32 row, u8 *state) {
@@ -1232,7 +1232,7 @@ static inline u8 copy_row(s32 row, u8 *state) {
 
     if (memcard_is_card_inserted(row) != 0) {
         if (*state == 0) {
-            memcard_request_file_list(row, 16);
+            memcard_request_file_list(row, MEMCARD_LIST_EMBLEMS);
             *state = 1;
             next = 1;
         } else if (memcard_has_succeeded() != 0 && *state == 1) {

@@ -1134,14 +1134,14 @@ void ghost_start_list_load(void) {
     memcard_init_file_lists();
     mem_util_set(&local, 0, sizeof(local));
     mem_util_set(&memcard_files, 0, 0x30);
-    local.file_type = 2;
+    local.file_type = MEMCARD_FILE_GHOST;
     local.buffer = &memcard_files;
-    local.file_types = 4;
+    local.file_types = MEMCARD_LIST_GHOSTS;
 
     if (memcard_is_card_inserted(0) != 0 && memcard_is_card_inserted(1) != 0) {
-        memcard_start_request(4, 2, &local);
+        memcard_start_request(CARD_MODE_LIST_AND_LOAD, CARD_SLOT_ASK, &local);
     } else {
-        memcard_start_request(4, 4, &local);
+        memcard_start_request(CARD_MODE_LIST_AND_LOAD, CARD_SLOT_AUTO, &local);
     }
 
     ghost_list_load_pending = 1;
@@ -2503,7 +2503,7 @@ void ghost_disp_save_menu_init(void) {
         memcard_init_file_lists();
         memcard_init_file_menu(&ghost_file_menu);
         ghost_file_menu.flags = 4;
-        ghost_file_menu.options = 9;
+        ghost_file_menu.options = (MEMCARD_ACTION_SAVE | MEMCARD_ACTION_DELETE);
         ghost_menu_cursor = 0;
         ghost_state_id = 13;
     }
@@ -2612,7 +2612,7 @@ void ghost_disp_save_request(void) {
     o = &ghost_file_menu;
     o->buffer = ghost_save_buffer;
     o->size = sizeof(GhostData);
-    o->file_type = 2;
+    o->file_type = MEMCARD_FILE_GHOST;
     memcard_start_file_action(o);
     p = ghost_list_frames;
     for (i = 0; i < 0x7f; i++) {
@@ -2643,7 +2643,7 @@ void ghost_disp_save_wait(void) {
                       "ghost.c", GHOST_LINE(0xf44));
             ghost_save_buffer = 0;
         }
-        if (ghost_file_menu.action == 8) {
+        if (ghost_file_menu.action == MEMCARD_ACTION_DELETE) {
             memcard_finish_file_action(&ghost_file_menu);
             ghost_state_id = 0xd;
         } else {

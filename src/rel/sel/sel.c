@@ -5463,10 +5463,10 @@ void memcard_load_calc(void *context) {
                 if (memcard_get_probe_result(1) == 0) {
                     sel_game_data_load_started = 1;
                     mem_util_set(&request, 0, sizeof(request));
-                    request.file_type = 1;
-                    request.flags = 0xA004;
+                    request.file_type = MEMCARD_FILE_GAME;
+                    request.flags = CARD_OVERWRITE | CARD_QUIET | CARD_NO_ERRORS;
                     request.buffer = &memcard_game_data;
-                    memcard_start_request(2, 4, &request);
+                    memcard_start_request(CARD_MODE_LOAD, CARD_SLOT_AUTO, &request);
                     sel_memcard_load_flags &= 0x7FFFFFFF;
                     sel_memcard_load_flags |= 0x20000000;
                 }
@@ -5476,10 +5476,10 @@ void memcard_load_calc(void *context) {
                 load_game_progress_from_save();
                 if (memcard_get_result() == 0) {
                     mem_util_set(&request, 0, sizeof(request));
-                    request.file_type = 3;
-                    request.flags = 0xA004;
+                    request.file_type = MEMCARD_FILE_GARAGE;
+                    request.flags = CARD_OVERWRITE | CARD_QUIET | CARD_NO_ERRORS;
                     request.buffer = &sel_custom_car_records[4];
-                    memcard_start_request(2, 4, &request);
+                    memcard_start_request(CARD_MODE_LOAD, CARD_SLOT_AUTO, &request);
                     sel_memcard_load_flags &= 0xDFFFFFFF;
                     sel_memcard_load_flags |= 0x10000000;
                 }
@@ -5530,10 +5530,10 @@ void sel_gamedata_load_init(void) {
     MemcardRequest data;
 
     mem_util_set(&data, 0, sizeof(data));
-    data.file_type = 1;
+    data.file_type = MEMCARD_FILE_GAME;
     data.flags = 0x2004;
     data.buffer = &memcard_game_data;
-    memcard_start_request(2, 4, &data);
+    memcard_start_request(CARD_MODE_LOAD, CARD_SLOT_AUTO, &data);
 }
 /* fzgx:end sel_gamedata_load_init */
 
@@ -5558,10 +5558,10 @@ void sel_custdata_load_init(void) {
     MemcardRequest local;
 
     mem_util_set(&local, 0, sizeof(local));
-    local.file_type = 3;
+    local.file_type = MEMCARD_FILE_GARAGE;
     local.flags = 0x2004;
     local.buffer = &sel_custom_car_records[4];
-    memcard_start_request(2, 1, &local);
+    memcard_start_request(CARD_MODE_LOAD, CARD_SLOT_B, &local);
 }
 /* fzgx:end sel_custdata_load_init */
 

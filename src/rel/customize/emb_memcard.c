@@ -57,7 +57,7 @@ void emb_memcard_init_save(void) {
     memcard_init_file_lists();
     memcard_init_file_menu(&emb_memcard_menu);
     emb_memcard_menu.flags |= 0x10;
-    emb_memcard_menu.options = 9;
+    emb_memcard_menu.options = (MEMCARD_ACTION_SAVE | MEMCARD_ACTION_DELETE);
     emb_memcard_next_state = EMB_MEMCARD_WAIT;
     emb_memcard_canvas_index = emblem_maker_get_canvas_index() & 0xff;
     emb_memcard_canvases = emblem_maker_canvases;
@@ -68,9 +68,9 @@ void emb_memcard_init_load(void) {
     memcard_init_file_menu(&emb_memcard_menu);
     emb_memcard_menu.flags |= 0x10;
 #if VERSION == VERSION_JPN
-    emb_memcard_menu.options = 2;
+    emb_memcard_menu.options = MEMCARD_ACTION_LOAD;
 #else
-    emb_memcard_menu.options = 10;
+    emb_memcard_menu.options = (MEMCARD_ACTION_LOAD | MEMCARD_ACTION_DELETE);
 #endif
     emb_memcard_next_state = EMB_MEMCARD_WAIT;
     emb_memcard_canvas_index = emblem_maker_get_canvas_index() & 0xff;
@@ -150,7 +150,7 @@ void emb_memcard_state_action_init(void) {
     if (action == 1) {
         emb_memcard_menu.buffer = emb_memcard_canvases[emb_memcard_canvas_index];
         emb_memcard_menu.size = 0x2000;
-        emb_memcard_menu.file_type = 4;
+        emb_memcard_menu.file_type = MEMCARD_FILE_EMBLEM;
         emb_memcard_next_state = EMB_MEMCARD_SAVE_PROC;
     } else if (action == 2) {
         emb_memcard_next_state = EMB_MEMCARD_LOAD_PROC;

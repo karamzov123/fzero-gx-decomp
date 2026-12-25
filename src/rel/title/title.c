@@ -5315,10 +5315,10 @@ void title_memcard_main(void) {
         break;
     case 2:
         if (memcard_get_busy_slots() == 0) {
-            request.file_type = 0;
-            request.flags = 0x104;
+            request.file_type = MEMCARD_FILE_DEBUG;
+            request.flags = CARD_OVERWRITE | CARD_MAY_BE_MISSING;
             request.buffer = debug_save_buffer;
-            memcard_start_request(2, 0, &request);
+            memcard_start_request(CARD_MODE_LOAD, CARD_SLOT_A, &request);
             title_memcard_state[0] = 3;
         }
         break;
@@ -5329,13 +5329,13 @@ void title_memcard_main(void) {
                 debug_save_apply_loaded();
                 title_memcard_state[0] = 5;
             } else if (ret == -4 || ret == -121 || ret == -122) {
-                request.file_type = 0;
+                request.file_type = MEMCARD_FILE_DEBUG;
                 memcard_make_file_comment(0, card_name);
                 request.comment = card_name;
                 debug_save_update_buffer();
                 request.buffer = debug_save_buffer;
-                request.flags = 0x14000;
-                memcard_start_request(0, 0, &request);
+                request.flags = CARD_OVERWRITE_KEPT | CARD_BECOMES_GAME_CARD;
+                memcard_start_request(CARD_MODE_SAVE, CARD_SLOT_A, &request);
             } else {
                 title_memcard_state[0] = 5;
             }
@@ -5489,10 +5489,10 @@ void title_memcard_main(void) {
         if (memcard_get_busy_slots() != 0) {
             break;
         }
-        request.file_type = 1;
-        request.flags = 0x104;
+        request.file_type = MEMCARD_FILE_GAME;
+        request.flags = CARD_OVERWRITE | CARD_MAY_BE_MISSING;
         request.buffer = &memcard_game_data;
-        memcard_start_request(2, 0, &request);
+        memcard_start_request(CARD_MODE_LOAD, CARD_SLOT_A, &request);
         title_memcard_state[0] = 16;
         break;
     case 16:
@@ -5673,11 +5673,11 @@ void title_memcard_main(void) {
         strcat(card_name, (char *)title_entered_name);
         memcard_set_game_comment(card_name);
         memcard_race_settings->timestamp = memcard_make_timestamp();
-        request.file_type = 1;
+        request.file_type = MEMCARD_FILE_GAME;
         request.comment = card_name;
         request.buffer = &memcard_game_data;
-        request.flags = 0x14000;
-        memcard_start_request(0, 0, &request);
+        request.flags = CARD_OVERWRITE_KEPT | CARD_BECOMES_GAME_CARD;
+        memcard_start_request(CARD_MODE_SAVE, CARD_SLOT_A, &request);
         title_memcard_state[0] = 29;
         break;
     case 29:

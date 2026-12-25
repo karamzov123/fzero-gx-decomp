@@ -4587,10 +4587,10 @@ void option_card_gdata_main(void) {
         }
         if (option_card_gdata_cursor == 0) {
             mem_util_set(&request, 0, sizeof(request));
-            request.file_type = 1;
+            request.file_type = MEMCARD_FILE_GAME;
             request.flags = 0;
             request.buffer = &memcard_game_data;
-            memcard_start_request(2, 0, &request);
+            memcard_start_request(CARD_MODE_LOAD, CARD_SLOT_A, &request);
             option_card_gdata_step = 2;
         } else if (option_card_gdata_cursor == 1) {
             if ((option_card_gdata_mount_result = memcard_mount_and_check(0)) != 0) {
@@ -4650,7 +4650,7 @@ void option_card_gdata_main(void) {
         sync_game_progress_save();
         mem_util_set(&request, 0, sizeof(request));
         mem_util_set(comment, 0, 0x20);
-        request.file_type = 1;
+        request.file_type = MEMCARD_FILE_GAME;
         request.comment = comment;
         request.buffer = &memcard_game_data;
         if (option_card_gdata_new_file != 0) {
@@ -4666,12 +4666,12 @@ void option_card_gdata_main(void) {
             strcpy(memcard_game_data.name, (char *)option_entered_name);
             memcard_set_game_comment(comment);
             memcard_race_settings->timestamp = memcard_make_timestamp();
-            request.flags = 0x10000;
+            request.flags = CARD_BECOMES_GAME_CARD;
         } else {
             memcard_make_file_comment(1, comment);
             request.flags = 0;
         }
-        memcard_start_request(0, 0, &request);
+        memcard_start_request(CARD_MODE_SAVE, CARD_SLOT_A, &request);
         option_card_gdata_step = 5;
         break;
     case 5:
@@ -4887,7 +4887,7 @@ void option_save_wait_main(void) {
         sync_game_progress_save();
         mem_util_set(&request, 0, sizeof(request));
         mem_util_set(comment, 0, 0x20);
-        request.file_type = 1;
+        request.file_type = MEMCARD_FILE_GAME;
         request.comment = comment;
         request.buffer = &memcard_game_data;
         if (option_entered_name[0] != 0) {
@@ -4903,12 +4903,12 @@ void option_save_wait_main(void) {
             strcpy(memcard_game_data.name, (char *)option_entered_name);
             memcard_set_game_comment(comment);
             memcard_race_settings->timestamp = memcard_make_timestamp();
-            request.flags = 0x10000;
+            request.flags = CARD_BECOMES_GAME_CARD;
         } else {
             memcard_make_file_comment(1, comment);
-            request.flags = 4;
+            request.flags = CARD_OVERWRITE;
         }
-        memcard_start_request(0, 0, &request);
+        memcard_start_request(CARD_MODE_SAVE, CARD_SLOT_A, &request);
         option_save_wait_request_save = 0;
         option_next_submode = 0;
         return;

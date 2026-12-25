@@ -3664,11 +3664,11 @@ void pilotpoint_memcard_main(void) {
         if (memcard_get_probe_result(1) == 0 && pilotpoint_memcard_save_requested == 0) {
             sync_game_progress_save();
             memcard_make_file_comment(1, comment);
-            cfg.file_type = 1;
+            cfg.file_type = MEMCARD_FILE_GAME;
             cfg.comment = (char *)comment;
             cfg.buffer = &memcard_game_data;
             cfg.flags = 0xA004;
-            memcard_start_request(0, 1, &cfg);
+            memcard_start_request(CARD_MODE_SAVE, CARD_SLOT_B, &cfg);
             pilotpoint_memcard_save_requested = 1;
             return;
         }

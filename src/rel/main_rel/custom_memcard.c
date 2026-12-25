@@ -197,11 +197,11 @@ void custom_memcard_save_init(void) {
         OSTicksToCalendarTime(OSGetTime(), &cal);
         mem_util_set(&request, 0, sizeof(request));
         request.flags = 0;
-        request.file_type = 3;
+        request.file_type = MEMCARD_FILE_GARAGE;
         request.buffer = custom_memcard_work_buffer;
         request.comment = custom_memcard_comment;
         sprintf(custom_memcard_comment, "%02d/%02d/%02d %02d:%02d", cal.year % 100, cal.mon + 1, cal.mday, cal.hour, cal.min);
-        memcard_start_request(0, custom_memcard_slot, &request);
+        memcard_start_request(CARD_MODE_SAVE, custom_memcard_slot, &request);
         custom_memcard_next_state = CUSTOM_MEMCARD_SAVE_PROCESS;
     }
 }
@@ -243,11 +243,11 @@ void custom_memcard_load_init(void) {
         mem_util_set(buf, 0, 0x20700);
         OSTicksToCalendarTime(OSGetTime(), &cal);
         mem_util_set(&request, 0, sizeof(request));
-        request.flags = 0x104;
-        request.file_type = 3;
+        request.flags = CARD_OVERWRITE | CARD_MAY_BE_MISSING;
+        request.file_type = MEMCARD_FILE_GARAGE;
         request.buffer = custom_memcard_work_buffer;
         request.comment = 0;
-        memcard_start_request(2, custom_memcard_slot, &request);
+        memcard_start_request(CARD_MODE_LOAD, custom_memcard_slot, &request);
         custom_memcard_next_state = CUSTOM_MEMCARD_LOAD_PROCESS;
     }
 }
@@ -286,9 +286,9 @@ void custom_memcard_list_load_init(void) {
     } else {
         mem_util_set(custom_memcard_entries, 0, 0x1800);
         mem_util_set(&request, 0, sizeof(request));
-        request.file_type = 3;
+        request.file_type = MEMCARD_FILE_GARAGE;
         request.buffer = custom_memcard_entries;
-        memcard_start_request(4, custom_memcard_slot, &request);
+        memcard_start_request(CARD_MODE_LIST_AND_LOAD, custom_memcard_slot, &request);
         custom_memcard_next_state = CUSTOM_MEMCARD_LIST_LOAD_PROCESS;
     }
 }
@@ -342,19 +342,19 @@ void custom_memcard_start_garage_load(void) {
     custom_memcard_garage_buffer.buffer = alloc_zeroed_from_heap(__OSCurrHeap, 0x20700, "custom_memcard.c", 0x1f3);
 
     mem_util_set(&request, 0, sizeof(request));
-    request.flags = 4;
-    request.flags |= 0x4000;
-    request.flags |= 0x2000;
-    request.file_type = 3;
+    request.flags = CARD_OVERWRITE;
+    request.flags |= CARD_OVERWRITE_KEPT;
+    request.flags |= CARD_QUIET;
+    request.file_type = MEMCARD_FILE_GARAGE;
     request.buffer = custom_memcard_garage_buffer.buffer;
     request.comment = 0;
 
     if (memcard_is_card_inserted(0) != 0) {
-        memcard_start_request(2, 0, &request);
+        memcard_start_request(CARD_MODE_LOAD, CARD_SLOT_A, &request);
     } else if (memcard_is_card_inserted(1) != 0) {
-        memcard_start_request(2, 1, &request);
+        memcard_start_request(CARD_MODE_LOAD, CARD_SLOT_B, &request);
     } else {
-        memcard_start_request(2, 0, &request);
+        memcard_start_request(CARD_MODE_LOAD, CARD_SLOT_A, &request);
     }
 
     custom_memcard_set_garage_loading(1);

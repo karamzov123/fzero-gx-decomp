@@ -349,11 +349,11 @@ void record_erase_course(void) {
         {
             MemcardRequest data;
             memset(&data, 0, sizeof(data));
-            data.file_type = 1;
+            data.file_type = MEMCARD_FILE_GAME;
             data.flags = 4;
             data.buffer = &memcard_game_data;
             data.comment = (char *)work;
-            memcard_start_request(0, 0, &data);
+            memcard_start_request(CARD_MODE_SAVE, CARD_SLOT_A, &data);
         }
     }
 }
