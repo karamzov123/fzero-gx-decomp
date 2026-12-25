@@ -428,7 +428,7 @@ def main():
         return
     OUT.mkdir(parents=True, exist_ok=True)
     build()
-    table = re.search(r'CarTexRemap remap\[58\] = \{(.*?\})\s*\};', pathlib.Path('src/rel/main_rel/car.c').read_text(errors='replace'), re.S)[1]
+    table = re.search(r'AvTextureSwap remap\[58\] = \{(.*?\})\s*\};', pathlib.Path('src/rel/main_rel/car.c').read_text(errors='replace'), re.S)[1]
     swaps = [(int(a, 0), int(b, 0)) for a, b in re.findall(r'\{(\w+), (\w+)\}', table)]
     work, done = [], set()      # (label, job, expected text, expected skinned vertices, original textures)
     sampled = collections.Counter()

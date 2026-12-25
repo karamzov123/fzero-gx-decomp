@@ -81,6 +81,7 @@ extern void sels_rob_arc_alloc(s32, u32, Rob *);
 extern void sels_load_partner_robs(s16 id, Rob *cars, u32 mask, u32 mask2, s32 tracked);
 extern u8 sels_decide_robs[32];
 extern u8 sels_is_rob_motion_over(void *wait, Rob *rob);
+struct DecideRobs;
 extern int sels_start_rob_end_motion(PlayerWait *, struct DecideRobs *);
 
 /* MWCC lays out these .bss objects in reverse definition order. */
