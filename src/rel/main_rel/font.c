@@ -2878,16 +2878,14 @@ void font_test_draw(void) {
                 FontColor color = {0xFF, 0xFF, 0x00, 0x00};
                 font_set_color(color);
             }
-            {
-                if (font->char_slots[i] == -1) {
-                    font_print("\201E");
-                    font_set_type(viewer->font);
-                } else {
-                    font_print(buf);
-                }
-                if (i % cols == cols - 1) {
-                    font_print("\n");
-                }
+            if (font->char_slots[i] == -1) {
+                font_print("\201E");
+                font_set_type(viewer->font);
+            } else {
+                font_print(buf);
+            }
+            if (i % cols == cols - 1) {
+                font_print("\n");
             }
             {
                 FontColor color = {0xFF, 0xFF, 0xFF, 0x00};

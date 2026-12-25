@@ -338,6 +338,7 @@ void record_erase_course(void) {
     sels_find_cup_course(sel_record_course_id, &cup, &index_in_cup);
     game_progress_init_course_records(cup, index_in_cup, &game_progress.courses[0][cup * 6 + index_in_cup]);
     if (memcard_is_card_inserted(0) != 0) {
+        MemcardRequest data;
         sync_game_progress_save();
         p = memcard_race_settings->balance;
         mem_util_copy(p, race_select.balance, 4);
@@ -347,15 +348,12 @@ void record_erase_course(void) {
             OSPanic("record.c", VERSION_SELECT(0x184, 0x184, 0x180), "OKASII by tokieda\n");
         }
         memcard_make_file_comment(1, work);
-        {
-            MemcardRequest data;
-            memset(&data, 0, sizeof(data));
-            data.file_type = MEMCARD_FILE_GAME;
-            data.flags = CARD_OVERWRITE;
-            data.buffer = &memcard_game_data;
-            data.comment = (char *)work;
-            memcard_start_request(CARD_MODE_SAVE, CARD_SLOT_A, &data);
-        }
+        memset(&data, 0, sizeof(data));
+        data.file_type = MEMCARD_FILE_GAME;
+        data.flags = CARD_OVERWRITE;
+        data.buffer = &memcard_game_data;
+        data.comment = (char *)work;
+        memcard_start_request(CARD_MODE_SAVE, CARD_SLOT_A, &data);
     }
 }
 

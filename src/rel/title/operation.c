@@ -1101,37 +1101,35 @@ void operation_watch_main(void) {
 
     game_get_race_state(&work);
     if (operation_page_frames_left <= 0) game_set_pause_flag(0);
-    {
-        size = operation_demo_replay_sizes;
-        data = operation_replay_data;
-        machine_data = operation_demo_car_data;
-        replay = operation_replays;
-        track_query_data = operation_demo_track_query_data;
-        curve_cache = operation_demo_curve_cache_data;
-        progress_data = operation_demo_progress_data;
-        for (i = 0; i < 9; i++, replay++, size++, data++, machine_data++, track_query_data++, curve_cache++, progress_data++) {
-            if (operation_frame == replay->frame) {
-                mem_util_copy(operation_stream, data[0], size[0]);
-                operation_read_replay(0);
-                machine = car_get_body(0);
-                save_a = machine->cpu_driver; save_b = machine->track_queries[0]; save_c = machine->track_queries[1]; save_d = machine->track_queries[2]; save_e = machine->track_queries[3]; save_f = machine->curve_cache; save_g = machine->progress;
-                mem_util_copy(machine, machine_data[0], sizeof(CarBody));
-                machine->cpu_driver = save_a; machine->track_queries[0] = save_b; machine->track_queries[1] = save_c; machine->track_queries[2] = save_d; machine->track_queries[3] = save_e; machine->curve_cache = save_f; machine->progress = save_g;
-                mem_util_copy(machine->track_queries[0], track_query_data[0][0], sizeof(TrackQuery));
-                mem_util_copy(machine->track_queries[1], track_query_data[0][1], sizeof(TrackQuery));
-                mem_util_copy(machine->track_queries[2], track_query_data[0][2], sizeof(TrackQuery));
-                mem_util_copy(machine->track_queries[3], track_query_data[0][3], sizeof(TrackQuery));
-                mem_util_copy(machine->curve_cache, curve_cache[0], sizeof(CurveCache));
-                mem_util_copy(machine->progress, progress_data[0], sizeof(CarProgress));
-                car_phys_clear_course_state(machine);
-                burner_reset_car(machine);
-                game_replay_event_reader();
-                replay_set_mode(1);
-                replay_init_playback();
-                replay_start();
-                camera_reset_first_view();
-                pad_update();
-            }
+    size = operation_demo_replay_sizes;
+    data = operation_replay_data;
+    machine_data = operation_demo_car_data;
+    replay = operation_replays;
+    track_query_data = operation_demo_track_query_data;
+    curve_cache = operation_demo_curve_cache_data;
+    progress_data = operation_demo_progress_data;
+    for (i = 0; i < 9; i++, replay++, size++, data++, machine_data++, track_query_data++, curve_cache++, progress_data++) {
+        if (operation_frame == replay->frame) {
+            mem_util_copy(operation_stream, data[0], size[0]);
+            operation_read_replay(0);
+            machine = car_get_body(0);
+            save_a = machine->cpu_driver; save_b = machine->track_queries[0]; save_c = machine->track_queries[1]; save_d = machine->track_queries[2]; save_e = machine->track_queries[3]; save_f = machine->curve_cache; save_g = machine->progress;
+            mem_util_copy(machine, machine_data[0], sizeof(CarBody));
+            machine->cpu_driver = save_a; machine->track_queries[0] = save_b; machine->track_queries[1] = save_c; machine->track_queries[2] = save_d; machine->track_queries[3] = save_e; machine->curve_cache = save_f; machine->progress = save_g;
+            mem_util_copy(machine->track_queries[0], track_query_data[0][0], sizeof(TrackQuery));
+            mem_util_copy(machine->track_queries[1], track_query_data[0][1], sizeof(TrackQuery));
+            mem_util_copy(machine->track_queries[2], track_query_data[0][2], sizeof(TrackQuery));
+            mem_util_copy(machine->track_queries[3], track_query_data[0][3], sizeof(TrackQuery));
+            mem_util_copy(machine->curve_cache, curve_cache[0], sizeof(CurveCache));
+            mem_util_copy(machine->progress, progress_data[0], sizeof(CarProgress));
+            car_phys_clear_course_state(machine);
+            burner_reset_car(machine);
+            game_replay_event_reader();
+            replay_set_mode(1);
+            replay_init_playback();
+            replay_start();
+            camera_reset_first_view();
+            pad_update();
         }
     }
     if (game_run_frame()) {
@@ -1144,23 +1142,21 @@ void operation_watch_main(void) {
         sound_bgm_play(sound_streams->bgm, TRACK_TUTORIAL);
         operation_guide_music_started = 1;
     }
-    {
-        cue = operation_page_cues;
-        for (j = 0; j < 13; j++, cue++) {
-            if (operation_frame == cue->frame && cue->duration == -1) {
-                operation_frame = 59940;
-            } else if (operation_frame == cue->frame) {
-                s32 timer, pause, duration;
-                duration = cue->duration;
-                pause = cue->pause;
-                timer = cue->timer;
-                operation_page_frames_left = duration;
-                operation_page_duration_frames = duration;
-                operation_is_paused = pause;
-                operation_pause_cue_timer = timer;
-                operation_page = j;
-                if (pause) game_set_pause_flag(1);
-            }
+    cue = operation_page_cues;
+    for (j = 0; j < 13; j++, cue++) {
+        if (operation_frame == cue->frame && cue->duration == -1) {
+            operation_frame = 59940;
+        } else if (operation_frame == cue->frame) {
+            s32 timer, pause, duration;
+            duration = cue->duration;
+            pause = cue->pause;
+            timer = cue->timer;
+            operation_page_frames_left = duration;
+            operation_page_duration_frames = duration;
+            operation_is_paused = pause;
+            operation_pause_cue_timer = timer;
+            operation_page = j;
+            if (pause) game_set_pause_flag(1);
         }
     }
     if (operation_is_paused && operation_pause_cue_timer <= 0) {
@@ -1651,32 +1647,30 @@ void license_card_show_page_original_machine(void) {
     font_printf(operation_captions_get_original_machine[main_language]);
     font_set_vertex_callback(0);
     font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * sq}, 20.0f);
-    {
-        if (operation_page_frames_left > operation_page_duration_frames - 30) {
-            license_card_card.x = 112.0f - 272.0f * (operation_page_duration_frames - operation_page_frames_left) / 30.0f;
-            license_card_card.y = 90.0f;
-        } else {
-            license_card_card.x = -160.0f;
-            license_card_card.y = 90.0f;
+    if (operation_page_frames_left > operation_page_duration_frames - 30) {
+        license_card_card.x = 112.0f - 272.0f * (operation_page_duration_frames - operation_page_frames_left) / 30.0f;
+        license_card_card.y = 90.0f;
+    } else {
+        license_card_card.x = -160.0f;
+        license_card_card.y = 90.0f;
+    }
+    license_card_card.angle = 0;
+    license_card_car_model.angle = game_frame_count << 9;
+    if (operation_page_frames_left < (operation_page_duration_frames - 90)) {
+        t = (f32)operation_page_frames_left / (operation_page_duration_frames - 90);
+        t = 2.0f * (1.0f - t);
+        if (t > 1.0f) {
+            t = 1.0f;
         }
-        license_card_card.angle = 0;
-        license_card_car_model.angle = game_frame_count << 9;
-        if (operation_page_frames_left < (operation_page_duration_frames - 90)) {
-            t = (f32)operation_page_frames_left / (operation_page_duration_frames - 90);
-            t = 2.0f * (1.0f - t);
-            if (t > 1.0f) {
-                t = 1.0f;
-            }
-            base = bg_curve_eval(0.0f, license_card_original_machine_curves[0].count, license_card_original_machine_curves[0].keys);
-            bg_curve_eval(0.0f, license_card_original_machine_curves[1].count, license_card_original_machine_curves[1].keys);
-            bg_curve_eval(0.0f, license_card_original_machine_curves[2].count, license_card_original_machine_curves[2].keys);
-            license_card_car_model.x = bg_curve_eval(t, license_card_original_machine_curves[0].count, license_card_original_machine_curves[0].keys);
-            license_card_car_model.y = bg_curve_eval(t, license_card_original_machine_curves[1].count, license_card_original_machine_curves[1].keys);
-            license_card_car_model.z = bg_curve_eval(t, license_card_original_machine_curves[2].count, license_card_original_machine_curves[2].keys);
-            license_card_car_model.y -= 70.0f;
-            license_card_car_model.scale = bg_curve_eval(t, license_card_original_machine_curves[3].count, license_card_original_machine_curves[3].keys);
-            license_card_car_model.x = base + (0.85 * (license_card_car_model.x - base));
-        }
+        base = bg_curve_eval(0.0f, license_card_original_machine_curves[0].count, license_card_original_machine_curves[0].keys);
+        bg_curve_eval(0.0f, license_card_original_machine_curves[1].count, license_card_original_machine_curves[1].keys);
+        bg_curve_eval(0.0f, license_card_original_machine_curves[2].count, license_card_original_machine_curves[2].keys);
+        license_card_car_model.x = bg_curve_eval(t, license_card_original_machine_curves[0].count, license_card_original_machine_curves[0].keys);
+        license_card_car_model.y = bg_curve_eval(t, license_card_original_machine_curves[1].count, license_card_original_machine_curves[1].keys);
+        license_card_car_model.z = bg_curve_eval(t, license_card_original_machine_curves[2].count, license_card_original_machine_curves[2].keys);
+        license_card_car_model.y -= 70.0f;
+        license_card_car_model.scale = bg_curve_eval(t, license_card_original_machine_curves[3].count, license_card_original_machine_curves[3].keys);
+        license_card_car_model.x = base + (0.85 * (license_card_car_model.x - base));
     }
 }
 

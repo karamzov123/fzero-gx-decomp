@@ -707,7 +707,7 @@ intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarses
 
     node = lod_table->lods;
     data = node->model;
-    if ((0 == data)) {
+    if ((data == 0)) {
         return 0;
     }
 

@@ -141,7 +141,6 @@ void objput_draw_model(AvModel *obj) {
             node->lightSet = light_get_cur_set();
             node->state = objput_state;
             for (i = 0; i < 4; i++) {
-                /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
                 if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i) != 0) {
                     node->texMtxs[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                     if (node->texMtxs[i] != NULL) {
@@ -188,7 +187,6 @@ void objput_draw_model_at_entry(AvModel *obj, s32 index) {
             node->lightSet = light_get_cur_set();
             node->state = objput_state;
             for (i = 0; i < 4; i++) {
-                /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
                 if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i) != 0) {
                     node->texMtxs[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                     if (node->texMtxs[i] != NULL) {
@@ -286,7 +284,6 @@ void objput_queue_model(AvModel *obj) {
         node->lightSet = light_get_cur_set();
         node->state = objput_state;
         for (i = 0; i < 4; i++) {
-            /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i) != 0) {
                 node->texMtxs[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                 if (node->texMtxs[i] != NULL) {
@@ -322,7 +319,6 @@ void objput_queue_model_at_entry(AvModel *obj, s32 index) {
         node->lightSet = light_get_cur_set();
         node->state = objput_state;
         for (i = 0; i < 4; i++) {
-            /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i)) {
                 node->texMtxs[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                 if (node->texMtxs[i] != NULL) {
@@ -359,7 +355,6 @@ void objput_draw_model_with_func(ObjPutCallback callback, AvModel *obj, void *ca
             node->draw.lightSet = light_get_cur_set();
             node->draw.state = objput_state;
             for (i = 0; i < 4; i++) {
-                /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
                 if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i) != 0) {
                     node->draw.texMtxs[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                     if (node->draw.texMtxs[i] != NULL) {
@@ -398,7 +393,6 @@ void objput_draw_model_node(ObjPutNode *node) {
     for (i = 0; i < 4; i++) {
         if (node->texMtxs[i] != NULL) {
             av_material_set_tex_mtx(i, node->texMtxs[i]);
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         } else if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i) != 0) {
             av_material_set_tex_mtx(i, NULL);
         }
@@ -406,7 +400,6 @@ void objput_draw_model_node(ObjPutNode *node) {
     av_disp_draw_model(node->obj);
     objput_restore_state();
     for (j = 0; j < 4; j++) {
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, j) != 0) {
             av_material_set_tex_mtx(j, &game_scene_work->texMtxs[j]);
         } else if (node->texMtxs[j] != NULL) {
@@ -427,7 +420,6 @@ void objput_draw_func_node(ObjPutCallbackNode *node) {
     for (i = 0; i < 4; i++) {
         if (node->draw.texMtxs[i] != NULL) {
             av_material_set_tex_mtx(i, node->draw.texMtxs[i]);
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         } else if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i) != 0) {
             av_material_set_tex_mtx(i, NULL);
         }
@@ -435,7 +427,6 @@ void objput_draw_func_node(ObjPutCallbackNode *node) {
     node->callback(node->draw.obj, node->first_arg, node->second_arg);
     objput_restore_state();
     for (j = 0; j < 4; j++) {
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, j) != 0) {
             av_material_set_tex_mtx(j, &game_scene_work->texMtxs[j]);
         } else if (node->draw.texMtxs[j] != NULL) {
@@ -456,7 +447,6 @@ void objput_draw_translucent_node(ObjPutNode *node) {
     for (i = 0; i < 4; i++) {
         if (node->texMtxs[i] != NULL) {
             av_material_set_tex_mtx(i, node->texMtxs[i]);
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         } else if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i) != 0) {
             av_material_set_tex_mtx(i, NULL);
         }
@@ -464,7 +454,6 @@ void objput_draw_translucent_node(ObjPutNode *node) {
     av_disp_draw_model_translucent(node->obj);
     objput_restore_state();
     for (j = 0; j < 4; j++) {
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, j) != 0) {
             av_material_set_tex_mtx(j, &game_scene_work->texMtxs[j]);
         } else if (node->texMtxs[j] != NULL) {
@@ -499,7 +488,6 @@ u32 objput_load_or_clear_tex_mtxs(s32 enable) {
     result = (-objput_tex_mtx_state.texMtxMask | objput_tex_mtx_state.texMtxMask) >> 31;
     if (enable == 0) {
         for (i = 0; i < 4; i++) {
-            /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i)) {
                 av_material_set_tex_mtx(0, NULL);
             }
@@ -507,7 +495,6 @@ u32 objput_load_or_clear_tex_mtxs(s32 enable) {
         objput_tex_mtx_state.texMtxMask = 0;
     } else {
         for (i = 0; i < 4; i++) {
-            /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, i)) {
                 av_material_set_tex_mtx(i, &game_scene_work->texMtxs[i]);
             }

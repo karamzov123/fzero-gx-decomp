@@ -115,82 +115,80 @@ void RumbleSet(s32 idx, intptr_t kind, intptr_t val) {
     if ((rumble_flags & 1) == 0) return;
     if (kind == 0) return;
     if (idx < 0 || idx >= 4) return;
-    {
-        if (val > 180) return;
-        if ((rumble_enable_mask & (1 << idx)) == 0) return;
-        if (kind == RUMBLE_STOP || kind == RUMBLE_STOP_HARD) val = 0;
-        p = &rumble_requests[idx];
-        switch (p->kind) {
+    if (val > 180) return;
+    if ((rumble_enable_mask & (1 << idx)) == 0) return;
+    if (kind == RUMBLE_STOP || kind == RUMBLE_STOP_HARD) val = 0;
+    p = &rumble_requests[idx];
+    switch (p->kind) {
+    case RUMBLE_STOP:
+        if (kind == RUMBLE_STOP_HARD) p->kind = kind;
+        break;
+    case RUMBLE_ON_BRAKE:
+        switch (kind) {
+        case RUMBLE_STOP_HARD:
         case RUMBLE_STOP:
-            if (kind == RUMBLE_STOP_HARD) p->kind = kind;
+            p->kind = kind;
             break;
         case RUMBLE_ON_BRAKE:
-            switch (kind) {
-            case RUMBLE_STOP_HARD:
-            case RUMBLE_STOP:
+            if (p->frames < val) {
                 p->kind = kind;
-                break;
-            case RUMBLE_ON_BRAKE:
-                if (p->frames < val) {
-                    p->kind = kind;
-                    p->frames = val;
-                }
-                break;
+                p->frames = val;
             }
+            break;
+        }
+        break;
+    case RUMBLE_ON:
+        switch (kind) {
+        case RUMBLE_STOP_HARD:
+        case RUMBLE_STOP:
+            p->kind = kind;
             break;
         case RUMBLE_ON:
-            switch (kind) {
-            case RUMBLE_STOP_HARD:
-            case RUMBLE_STOP:
-                p->kind = kind;
-                break;
-            case RUMBLE_ON:
-            case RUMBLE_HALF:
-            case RUMBLE_HALF_BRAKE:
-                if (p->frames < val) break;
-            case RUMBLE_ON_BRAKE:
-                p->kind = kind;
-                p->frames = val;
-                break;
-            }
-            break;
         case RUMBLE_HALF:
-            switch (kind) {
-            case RUMBLE_STOP_HARD:
-            case RUMBLE_STOP:
-                p->kind = kind;
-                break;
-            case RUMBLE_HALF:
-            case RUMBLE_HALF_BRAKE:
-                if (p->frames < val) break;
-            case RUMBLE_ON_BRAKE:
-            case RUMBLE_ON:
-                p->kind = kind;
-                p->frames = val;
-                break;
-            }
-            break;
         case RUMBLE_HALF_BRAKE:
-            switch (kind) {
-            case RUMBLE_STOP_HARD:
-            case RUMBLE_STOP:
-                p->kind = kind;
-                break;
-            case RUMBLE_HALF_BRAKE:
-                if (p->frames < val) break;
-            case RUMBLE_ON_BRAKE:
-            case RUMBLE_ON:
-            case RUMBLE_HALF:
-                p->kind = kind;
-                p->frames = val;
-                break;
-            }
-            break;
-        case 0:
+            if (p->frames < val) break;
+        case RUMBLE_ON_BRAKE:
             p->kind = kind;
             p->frames = val;
             break;
         }
+        break;
+    case RUMBLE_HALF:
+        switch (kind) {
+        case RUMBLE_STOP_HARD:
+        case RUMBLE_STOP:
+            p->kind = kind;
+            break;
+        case RUMBLE_HALF:
+        case RUMBLE_HALF_BRAKE:
+            if (p->frames < val) break;
+        case RUMBLE_ON_BRAKE:
+        case RUMBLE_ON:
+            p->kind = kind;
+            p->frames = val;
+            break;
+        }
+        break;
+    case RUMBLE_HALF_BRAKE:
+        switch (kind) {
+        case RUMBLE_STOP_HARD:
+        case RUMBLE_STOP:
+            p->kind = kind;
+            break;
+        case RUMBLE_HALF_BRAKE:
+            if (p->frames < val) break;
+        case RUMBLE_ON_BRAKE:
+        case RUMBLE_ON:
+        case RUMBLE_HALF:
+            p->kind = kind;
+            p->frames = val;
+            break;
+        }
+        break;
+    case 0:
+        p->kind = kind;
+        p->frames = val;
+        break;
     }
 }
 

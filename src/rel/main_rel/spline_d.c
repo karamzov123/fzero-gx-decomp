@@ -505,7 +505,6 @@ void game_progress_init_owned_courses(void) {
 }
 // Returns the selected bit from the rolling flag mask.
 s32 game_progress_is_course_owned(u8 value) {
-    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     return BIT_TEST_MSB(game_progress.courses_owned, value);
 }
 void game_progress_clear_owned_courses(void) {
@@ -516,7 +515,6 @@ void game_progress_init_shop_courses(void) {
 }
 // Tests the spline flag selected by the low byte of the input.
 int game_progress_is_course_in_shop(u8 value) {
-    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     return BIT_TEST_MSB(game_progress.courses_in_shop, value & 0xff);
 }
 void game_progress_add_course_to_shop(u32 value) {
@@ -577,7 +575,6 @@ u8 game_progress_is_music_in_shop(s32 music) {
     u32 shift = 32 - (music * 2);
     u32 value = game_progress.music_in_shop;
     shift &= 31;
-    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     return PPC_RLWNM(value, shift, 31, 31);
 }
 void game_progress_set_music_new(s32 value) {
@@ -593,7 +590,6 @@ void game_progress_clear_music_owned(s32 value) {
 }
 u8 game_progress_is_music_owned(s32 shift) {
     u32 val = game_progress.music_owned;
-    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     return BIT_TEST(val, shift);
 }
 u32 game_progress_get_tickets(void) {
@@ -794,14 +790,12 @@ s32 game_progress_is_item_owned(s16 item) {
         ret = game_progress_is_chapter_owned(0, group_idx);
         break;
     case 1:
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         ret = BIT_TEST_MSB(game_progress.courses_owned, (u8)group_idx) != 0;
         break;
     case 2:
 ret = ghost_is_staff_ghost_owned(elem.ghost_course_id) ? 1 : 0;
         break;
     case 3:
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         ret = (u8)BIT_TEST(game_progress.music_owned, group_idx) != 0;
         break;
     }
@@ -826,14 +820,12 @@ s32 game_progress_is_item_in_shop(s16 item) {
         ret = game_progress_is_chapter_in_shop(group_idx) ? 1 : 0;
         break;
     case 1:
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         ret = BIT_TEST_MSB(game_progress.courses_in_shop, (u8)group_idx) != 0;
         break;
     case 2:
         ret = ghost_is_staff_ghost_in_shop(elem.ghost_course_id) ? 1 : 0;
         break;
     case 3:
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         ret = (u8)BIT_TEST(game_progress.music_in_shop, group_idx * 2) != 0;
         break;
     }
@@ -878,14 +870,12 @@ s32 game_progress_is_item_new(s16 item) {
         ret = game_progress_is_chapter_new(group_idx) ? 1 : 0;
         break;
     case 1:
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         ret = (u8)PPC_RLWNM(game_progress.courses_owned, ((u8)group_idx + 0x11) & 0x1F, 31, 31) != 0;
         break;
     case 2:
         ret = !ghost_is_staff_ghost_new_cleared(elem.ghost_course_id);
         break;
     case 3:
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         ret = (u8)BIT_TEST(game_progress.music_in_shop, group_idx * 2 + 1) != 0;
         break;
     }
@@ -1074,7 +1064,6 @@ s32 game_progress_is_ax_cup_unlocked(s32 for_grand_prix) {
         s16 i;
 
         for (i = 1; i < 6; i++) {
-            /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if (BIT_TEST_MSB(flags, (u8)i) == 0) {
                 return 0;
             }
@@ -1085,7 +1074,6 @@ s32 game_progress_is_ax_cup_unlocked(s32 for_grand_prix) {
         s16 i;
 
         for (i = 0; i < 6; i++) {
-            /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if (BIT_TEST_MSB(flags, (u8)i) != 0) {
                 return 1;
             }

@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_CAR_API_H
 #define REL_MAIN_REL_CAR_API_H
 
+#include "game/machine_parameters.h"
 #include "game/race_state.h"
 #include "dol/av_model.h"
 #include "game/main_rel/car_types.h"
@@ -31,7 +32,7 @@ void car_set_all_start_hold(void);
 void car_clear_all_start_hold(void);
 void car_get_port_cars(void *out);
 void car_set_port_and_camera_slot(s8 car_index, s8 port, s8 camera_slot);
-void *car_get_machine_parameters(s16 port, s16 car_type, void *out);
+MachineParameterRecord *car_get_machine_parameters(s16 port, s16 car_type, MachineParameterRecord *out);
 u8 car_get_port_cpu_car_index(s16 index);
 void car_exit(void);
 void car_calc_mtxA_from_grid_slot(s32 index, f32 road_flat_width);

@@ -629,19 +629,17 @@ s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags
                                         } else if (!ray_poly(&end_local, &move, poly, corner_num, &t)) {
                                             continue;
                                         }
-                                        {
-                                            if (t <= best_hit->t) {
-                                                *hitPos = end_local;
-                                                if (corner_num == 4) {
-                                                    *hitNrm = poly->normal;
-                                                } else {
-                                                    *hitNrm = poly->normal;
-                                                }
-                                                best_hit->t = t;
-                                                best = i;
-                                                best_hit->flags = 1 << bit;
-                                                end_local = end_saved;
+                                        if (t <= best_hit->t) {
+                                            *hitPos = end_local;
+                                            if (corner_num == 4) {
+                                                *hitNrm = poly->normal;
+                                            } else {
+                                                *hitNrm = poly->normal;
                                             }
+                                            best_hit->t = t;
+                                            best = i;
+                                            best_hit->flags = 1 << bit;
+                                            end_local = end_saved;
                                         }
                                     }
                                     if (best >= 0) {
@@ -1194,7 +1192,7 @@ f32 coli_get_sect_ratio(Vec3 *pos, s32 idx, s32 branch) {
 /* fzgx:begin coli_sweep_road */
 
 /* FILE-SCOPE */
-/* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). A macro like
+/* A macro like
  * coli_b.c's BIT: a constant bit folds in the front end, as coli_sweep_road's BIT_TEST_MSB(v1, 0) needs; as an
  * inline function the folded amount is created after inlining and takes r0 (7 words). */
 

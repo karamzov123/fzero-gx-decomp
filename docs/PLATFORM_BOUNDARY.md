@@ -73,7 +73,7 @@ little-endian host needs only the swap. Convert each buffer once: some loaders r
 | `.mal` motion lists | `motasglist_create` (`motasglist.c`) | `MotaFile`: offsets copied to native structs | Swap | Yes |
 | `.ltt` in `lip/*.lip.arc` (seen on the European disc by name only) | `rob_load_talk` (`rob.c`) | Count, words with 3-bit and 29-bit fields | Swap, and the bit-field order is reversed | Yes |
 | `.fmi` vehicle setup | `car.c`, `sel_static_disp_d.c` | Raw bytes copied over the start of `Car` and `CarPart` | Swap field by field | No: two copies |
-| `game/cardata.lz` | `main_load_car_data` (`_prolog.c`) | LE words, 0xB4 per machine | Byte order is handled. The table lives at the fixed address 0x23800000 through `mmu_map_range`, and `MachineParameterRecord` starts with a pointer | No: `car.c` and `sel_static_disp_d.c` read that address |
+| `game/cardata.lz` | `main_load_car_data` (`_prolog.c`) | LE words, 0xB4 per machine | Byte order is handled. The table lives at the fixed address 0x23800000 through `mmu_map_range`, and `MachineParameterRecord` starts with a pointer | Yes: point `CAR_DATA` (`game/machine_parameters.h`; besides it only the loader knows the address) at the loaded block |
 | `game/*.gmo` texts | `bg_win_set_string_table` (`bg_win.c`) | LE offsets, strings | None | |
 | `enemy_line/line*.bin` | `enemy_ctrl_init` (`enemy_ctrl.c`) | Bytes | None | |
 | `cam/livecam_*.bin` | `live_camera_load_data` (`live_camera.c`) | Three record arrays, no pointers | Swap | Yes |

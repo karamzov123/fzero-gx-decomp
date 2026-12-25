@@ -2290,6 +2290,7 @@ void PhysObjPostDisp(void *context) {
         for (i = 0; i < 6; i++) {
             s16 count = phys_get_obj_count(i);
             PhysObj *obj = phys_get_obj(i, 0);
+            s16 j;
             if (obj != NULL && obj->type == PHYS_TYPE_COIN &&
                 (obj->flags & PHYS_POST_BG)) {
                 CourseObject *arr = stcoli_data->objects;
@@ -2297,12 +2298,9 @@ void PhysObjPostDisp(void *context) {
                 av_material_load_sphere_map_mtxs();
             }
             obj = phys_get_obj(i, 0);
-            {
-                s16 j;
-                for (j = 0; j < count; j++, obj++) {
-                    if (obj->flags & PHYS_POST_BG) {
-                        phys_draw_obj(obj);
-                    }
+            for (j = 0; j < count; j++, obj++) {
+                if (obj->flags & PHYS_POST_BG) {
+                    phys_draw_obj(obj);
                 }
             }
         }

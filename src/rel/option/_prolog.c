@@ -2206,7 +2206,6 @@ void option_rumble_draw_list(u32 cursor, char *caption) {
 #if VERSION == VERSION_PAL
         font_set_scale(0.8f, 0.8f);
 #endif
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (BIT_TEST(option_rumble_mask, i)) {
             text = option_captions_rumble_on[main_language];
         } else {
@@ -2274,7 +2273,6 @@ void option_rumble_draw_list(u32 cursor, char *caption) {
 #else
         option_draw_cursor_dim(320.0f, (cursor * 2 - 3) * 24 + 280, 0.15f, max, 0.0f, 1.0f);
 #endif
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (BIT_TEST(option_rumble_mask, cursor)) {
             scale = 2.0f;
         } else {
@@ -2433,7 +2431,6 @@ void option_rumble_main(void) {
             sound_se_play(SE_MENU_MOVE);
         } else if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT)) {
             sound_se_play(SE_MENU_MOVE);
-            /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             flag = !BIT_TEST(option_rumble_mask, option_rumble_list_cursor);
             option_rumble_mask = (option_rumble_mask |
                 (0x80000000u >> (31 - option_rumble_list_cursor)));
@@ -3980,12 +3977,10 @@ void option_pcust_main(void) {
             if (option_pcust_row < 4) {
                 do {
                     bit = bit == 0 ? 15 : bit - 1;
-                    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
                 } while (!(BIT_TEST(option_pcust_axis_allowed_masks[idx], bit)));
             } else {
                 do {
                     bit = bit == 0 ? 31 : bit - 1;
-                    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
                 } while (!(BIT_TEST(option_pcust_button_allowed_masks[idx], bit)));
             }
             opt_cfg_set_bit(option_pcust_configs, type, option_pcust_row, bit);
@@ -3999,7 +3994,6 @@ void option_pcust_main(void) {
                     } else {
                         bit++;
                     }
-                    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
                 } while (!(BIT_TEST(option_pcust_axis_allowed_masks[idx], bit)));
             } else {
                 do {
@@ -4008,7 +4002,6 @@ void option_pcust_main(void) {
                     } else {
                         bit++;
                     }
-                    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
                 } while (!(BIT_TEST(option_pcust_button_allowed_masks[idx], bit)));
             }
             opt_cfg_set_bit(option_pcust_configs, type, option_pcust_row, bit);

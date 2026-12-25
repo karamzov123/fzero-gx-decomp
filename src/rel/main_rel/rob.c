@@ -1054,7 +1054,6 @@ void rob_set_color(Rob *rob, u8 idx) {
 
     if (rob != 0) {
         idx %= 4;
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if ((BIT_TEST_MSB(rob->color_mask, idx) != 0)) {
             for (i = 0; i < 5; i++) {
                 AvModelArchive *archive = rob->models[i];
@@ -1321,7 +1320,6 @@ void rob_load(Rob *rob, s32 chara_id, u32 lod_mask, u32 color_mask) {
     rob->archives[4] = -1;
 
     for (i = 0; i < 5; i++) {
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (!BIT_TEST_MSB(lod_mask, i)) {
             continue;
         }
@@ -1362,7 +1360,6 @@ void rob_load(Rob *rob, s32 chara_id, u32 lod_mask, u32 color_mask) {
                 sprintf(buf, "%s%s%s.tpl", name, sTexLodSuffixes[i], sColorSuffixes[j]);
                 src = archive_open_start_addr(buf);
                 size = archive_get_file_size(buf);
-                /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
                 if (!BIT_TEST_MSB(color_mask, j)) {
                     total -= size;
                 } else {
@@ -3126,56 +3123,54 @@ void rob_test_play_motion_list(Rob *rob, RobMotionQueue *queue) {
     f32 value;
     u16 flags;
     u16 id;
+    u32 i;
 
     value = queue->frame;
-    {
-        u32 i;
-        for (i = 0; i < queue->count; i++) {
-            MotaList *list;
-            f32 blend;
+    for (i = 0; i < queue->count; i++) {
+        MotaList *list;
+        f32 blend;
 
-            value -= queue->length[i];
-            if (value < 0.0f) {
+        value -= queue->length[i];
+        if (value < 0.0f) {
 
-                if (queue->current == i) {
-                    break;
-                }
-                if (i != 0) {
-                    rob->slots[ROB_BODY].skeleton->blend_frame = 0.0f;
-                    rob->slots[ROB_BODY].skeleton->blend_length = queue->blend[i - 1];
-                }
-                list = rob->motion_list;
-                blend = rob->slots[ROB_BODY].skeleton->blend_length;
-                id = queue->motions[i];
-                flags = 0;
-                if (list != 0) {
-                    MotaGroup *group;
-                    s32 result;
-
-                    result = rob_find_motasglist_item(list, 0, strtable_get(&rob->slots[ROB_BODY].skeleton->motions->names, id));
-                    if (result < 0) {
-                        result = 0;
-                    }
-                    list->group = 0;
-                    track_count = list->group_count;
-                    if (track_count > 0) {
-                        group = list->groups;
-                    } else {
-                        group = list->extra_groups + -list->extra_group_base;
-                    }
-                    group->current = (u16)result;
-                }
-                rob_blend_part_motions(rob, strtable_get(&rob->slots[ROB_BODY].motions->names, id), blend);
-                if (blend > 50.0f) {
-                    flags |= BLEND_LOCAL | BLEND_EASE_IN_OUT;
-                } else {
-                    flags |= BLEND_LOCAL | BLEND_EASE_OUT;
-                }
-                skl_blend_to_motion(rob->slots[ROB_BODY].skeleton, 0, id, blend, flags);
-                rob->slots[ROB_BODY].motion = id;
-                queue->current = i;
+            if (queue->current == i) {
                 break;
             }
+            if (i != 0) {
+                rob->slots[ROB_BODY].skeleton->blend_frame = 0.0f;
+                rob->slots[ROB_BODY].skeleton->blend_length = queue->blend[i - 1];
+            }
+            list = rob->motion_list;
+            blend = rob->slots[ROB_BODY].skeleton->blend_length;
+            id = queue->motions[i];
+            flags = 0;
+            if (list != 0) {
+                MotaGroup *group;
+                s32 result;
+
+                result = rob_find_motasglist_item(list, 0, strtable_get(&rob->slots[ROB_BODY].skeleton->motions->names, id));
+                if (result < 0) {
+                    result = 0;
+                }
+                list->group = 0;
+                track_count = list->group_count;
+                if (track_count > 0) {
+                    group = list->groups;
+                } else {
+                    group = list->extra_groups + -list->extra_group_base;
+                }
+                group->current = (u16)result;
+            }
+            rob_blend_part_motions(rob, strtable_get(&rob->slots[ROB_BODY].motions->names, id), blend);
+            if (blend > 50.0f) {
+                flags |= BLEND_LOCAL | BLEND_EASE_IN_OUT;
+            } else {
+                flags |= BLEND_LOCAL | BLEND_EASE_OUT;
+            }
+            skl_blend_to_motion(rob->slots[ROB_BODY].skeleton, 0, id, blend, flags);
+            rob->slots[ROB_BODY].motion = id;
+            queue->current = i;
+            break;
         }
     }
 }
@@ -3387,8 +3382,6 @@ void rob_free_motion_table(RobSlot *slot) {
 
 /* fzgx:begin rob_load_or_preload_models */
 /* bit n of a mask counted from the most significant bit */
-
-/* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
 
 void rob_load_or_preload_models(Rob *rob, s32 idx, u32 lod_mask, u32 color_mask, s32 is_preload) {
     char buf[0x40];
@@ -4042,22 +4035,20 @@ void rob_draw_meka_fire(Rob *rob, Skeleton *skeleton) {
         }
     }
     for (draw_i = 0; draw_i < 8; draw_i++) {
+        AvModel *model;
+        model = av_load_find_model(model_set, rob_meka_fire_points[order[draw_i]].name);
+        rob_set_fire_tex_mtx(model);
+        rob_calc_mtxA_joint(rob, joint);
         {
-            AvModel *model;
-            model = av_load_find_model(model_set, rob_meka_fire_points[order[draw_i]].name);
-            rob_set_fire_tex_mtx(model);
-            rob_calc_mtxA_joint(rob, joint);
-            {
-                RobFlame *p = rob_meka_fire_points;
-                mathutil_mtxA_translate(&p[order[draw_i]].pos);
-            }
-            mathutil_mtxA_set_3x3_identity();
-            mathutil_mtxA_scale_xyz(scale * (2.5f + (0.4f * RAND01())),
-                scale * (1.4f + (0.5f * RAND01())), 1.0f);
-            gxutil_load_pos_nrm_mtxA();
-            if (draw_i == 0) index = ord_tbl_get_entry_index(ord_tbl_get_entry_for_pos(&model->center));
-            if (index + draw_i < 0x1000) objput_queue_model_at_entry(model, index + draw_i);
+            RobFlame *p = rob_meka_fire_points;
+            mathutil_mtxA_translate(&p[order[draw_i]].pos);
         }
+        mathutil_mtxA_set_3x3_identity();
+        mathutil_mtxA_scale_xyz(scale * (2.5f + (0.4f * RAND01())),
+            scale * (1.4f + (0.5f * RAND01())), 1.0f);
+        gxutil_load_pos_nrm_mtxA();
+        if (draw_i == 0) index = ord_tbl_get_entry_index(ord_tbl_get_entry_for_pos(&model->center));
+        if (index + draw_i < 0x1000) objput_queue_model_at_entry(model, index + draw_i);
     }
 }
 /* fzgx:end rob_draw_meka_fire */

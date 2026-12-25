@@ -968,6 +968,7 @@ void live_camera_change_mode(LiveCamera *state) {
 void live_camera_init_bgm_select(void) {
     s16 i;
     s16 n;
+    f32 *v;
 
     if (screen_is_wide()) {
         live_camera_bgm_title_spacing = 300.0f;
@@ -1008,13 +1009,10 @@ void live_camera_init_bgm_select(void) {
     }
     live_camera_bgm_select_alpha = 0.0f;
     /* through a pointer, so x is stored off the vector's address (addi r3,r30,0x18) as in retail */
-    {
-        f32 *v = live_camera_hud_alpha;
-
-        *v++ = 0.0f;
-        *v++ = 0.0f;
-        *v = 0.0f;
-    }
+    v = live_camera_hud_alpha;
+    *v++ = 0.0f;
+    *v++ = 0.0f;
+    *v = 0.0f;
 }
 
 void live_camera_update_bgm_select(void) {
@@ -1026,10 +1024,10 @@ void live_camera_update_bgm_select(void) {
     f32 lo;
     f32 hi;
     f32 step;
-    if (10 == mode_current) {
+    if (mode_current == 10) {
         sound_play_bgm_sequence(live_camera_bgm_playing & 0xFF);
     } else {
-        if (12 == mode_current || replay_is_playing() != 0) {
+        if (mode_current == 12 || replay_is_playing() != 0) {
             track = live_camera_bgm_playing;
             switch (track - 41) {
             case 1:
@@ -1074,7 +1072,7 @@ void live_camera_update_bgm_select(void) {
                 }
             }
         }
-        if (12 == mode_current) {
+        if (mode_current == 12) {
             if ((pad_buttons[0].repeat.analog >> PAD_TRIGGER_R) & 1) {
                 live_camera_bgm_choice++;
                 live_camera_bgm_change_delay = 60;
@@ -1366,13 +1364,11 @@ static void live_camera_override_next_shot(LiveCamera *camera) {
                 return;
             if (obj->lap_distance < 1800.0f)
                 return;
-            {
-                if (effect_rand15() % 2)
-                    camera->next_shot = LIVE_SHOT_MOUNTED;
-                else
-                    camera->next_shot = LIVE_SHOT_RIVAL;
-                camera->flags &= ~LIVE_CAMERA_KEEP_SHOT;
-            }
+            if (effect_rand15() % 2)
+                camera->next_shot = LIVE_SHOT_MOUNTED;
+            else
+                camera->next_shot = LIVE_SHOT_RIVAL;
+            camera->flags &= ~LIVE_CAMERA_KEEP_SHOT;
         }
     }
 }
@@ -2274,6 +2270,7 @@ void live_camera_init_offset_shot(LiveCamera *camera)
     Vec3 a;
     u32 r;
     u32 state;
+    LiveCameraSpot *base;
 
     if (camera->mode == LIVE_MODE_OLD_RANDOM || camera->mode <= LIVE_MODE_COURSE || camera->mode == LIVE_MODE_MACHINE) {
         state = game_rand_seed * 0x676a4b6b + 0x33cb;
@@ -2290,10 +2287,8 @@ void live_camera_init_offset_shot(LiveCamera *camera)
     camera->intr = a;
     car_get_ground_normal(camera->car_index, &b);
     live_camera_ease_vec(&camera->up_vec, &b, live_camera_time_step);
-    {
-        LiveCameraSpot *base = live_camera_offset_shot_positions;
-        live_camera_set_offset_roll_pers(camera, base, camera->shot_preset);
-    }
+    base = live_camera_offset_shot_positions;
+    live_camera_set_offset_roll_pers(camera, base, camera->shot_preset);
 }
 
 void live_camera_update_offset_shot(LiveCamera *cam) {

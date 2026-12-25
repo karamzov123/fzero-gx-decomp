@@ -484,6 +484,10 @@ void emb_projection_draw_preview_quad(MachineEmblem *emblem, f32 draw_scale) {
     f32 top;
     Mtx34 inv_mtx, quad_mtx, light_mtx;
     GXColor color;
+    f32 x0;
+    f32 y0;
+    f32 x1;
+    f32 y1;
 
     size_x = emblem->size_x;
     size_y = emblem->size_y;
@@ -540,20 +544,18 @@ void emb_projection_draw_preview_quad(MachineEmblem *emblem, f32 draw_scale) {
     gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     depth_scale = emb_projection_lerp_depth(depth_scale) / emb_projection_near;
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    {
-        f32 x0 = depth_scale * left;
-        f32 y0 = depth_scale * top;
-        f32 x1 = depth_scale * right;
-        f32 y1 = depth_scale * bottom;
-        GXPosition3f32(x0, y1, 0.0f);
-        GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(x0, y0, 0.0f);
-        GXTexCoord2f32(0.0f, 1.0f);
-        GXPosition3f32(x1, y0, 0.0f);
-        GXTexCoord2f32(1.0f, 1.0f);
-        GXPosition3f32(x1, y1, 0.0f);
-        GXTexCoord2f32(1.0f, 0.0f);
-    }
+    x0 = depth_scale * left;
+    y0 = depth_scale * top;
+    x1 = depth_scale * right;
+    y1 = depth_scale * bottom;
+    GXPosition3f32(x0, y1, 0.0f);
+    GXTexCoord2f32(0.0f, 0.0f);
+    GXPosition3f32(x0, y0, 0.0f);
+    GXTexCoord2f32(0.0f, 1.0f);
+    GXPosition3f32(x1, y0, 0.0f);
+    GXTexCoord2f32(1.0f, 1.0f);
+    GXPosition3f32(x1, y1, 0.0f);
+    GXTexCoord2f32(1.0f, 0.0f);
 }
 
 u8 emb_projection_setup_machine(MachineRecord *src, EmbProjection *ctx) {

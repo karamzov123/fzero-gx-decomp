@@ -587,7 +587,6 @@ void emb_paste_draw_parts_list(s16 language) {
             pkt.y = emb_paste_state.part_index * 25 + 214;
             pkt.z = 15.0f;
             pkt.alpha = 0.5f;
-            /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if (BIT_TEST_MSB(emb_paste_state.state, 3 /* PASTE_SELECT_PART */)) {
                 pkt.color.r = 40.0f + 40.0f * mathutil_sin((65536.0f * (game_frame_count % 60)) / 60.0f);
                 pkt.color.g = 80.0f + 80.0f * mathutil_sin((65536.0f * (game_frame_count % 60)) / 60.0f);
@@ -912,8 +911,6 @@ void emb_paste_draw_machine(PasteCam *cam) {
         parts_draw_car(emb_paste_part_models, 0, 1.0f);
     }
 }
-
-/* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
 
 /* Draws the selected part of the machine. Inferred helper: AX (disc GFZJ8P Rev C, fzD.customize.rel 0x90018560) keeps
  * this as a function of its own, and sets the level of detail and its local in one chained assignment. */
@@ -1431,7 +1428,6 @@ void emb_paste_update_select_part(void) {
     if (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, PAD_A)) {
         sound_se_play(SE_MENU_DECIDE);
         emb_paste_state.state = PASTE_SELECT_EMBLEM;
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (BIT_TEST_MSB(emb_paste_car->flags, 5)) {
             emb_paste_get_facing_mask_params(5, emb_paste_state.part_index,
                        emb_paste_garage[emb_paste_state.garage_slot].parts[emb_paste_state.part_index].id,
@@ -1560,7 +1556,6 @@ void emb_paste_update_select_emblem(void) {
     }
     if (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, PAD_B)) {
         sound_se_play(SE_MENU_CANCEL);
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (!BIT_TEST_MSB(emb_paste_record.flags, 1 /* MACHINE_FROM_PARTS */)) {
             emb_paste_state.state = PASTE_SELECT_PLACE;
         } else {
@@ -1613,7 +1608,6 @@ void emb_paste_update_apply(void) {
 
     cur = &emb_paste_record.emblems[emb_paste_state.emblem_index];
     work = &emb_paste_work_record.emblems[emb_paste_state.emblem_index];
-    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     active = BIT_TEST_MSB(cur->flags, 0);
 
     if (BIT_TEST_MSB(emb_paste_state.prev_state, 7 /* PASTE_PREVIEW */) && emb_paste_blend < 1.0f) {
@@ -1935,7 +1929,6 @@ void emb_paste_update_camera(void) {
     }
     rate += 0.1f;
 
-    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (BIT_TEST_MSB(emb_paste_state.state, 6 /* PASTE_APPLY */)) {
         emb_paste_camera.view.eye.z = CLAMP_LOW_FIRST(emb_paste_camera.view.eye.z + trigger * rate, 4.5f, 7.0f);
     } else if (BIT_TEST_MSB(emb_paste_state.state, 7 /* PASTE_PREVIEW */)) {
@@ -2090,14 +2083,12 @@ void emb_paste_init(void) {
         emb_paste_part_models = alloc_from_heap(__OSCurrHeap, sizeof(MachineParts), "emb_paste_editor.c", VERSION_SELECT(0xA5F, 0xAA5, 0xA44));
         mem_util_set(emb_paste_part_models, 0, sizeof(MachineParts));
         mem_util_set(&parts, 0, sizeof(parts));
-        {
-            for (j = 0; j < 3; j++) {
-                parts.indices[j] = emb_paste_garage[emb_paste_state.garage_slot].parts[j].id;
-            }
-            parts.lod_mask = 1 << CARLOD_HI;
-            lod_mask = 1 << CARLOD_HI;
-            parts_load_cars(&parts, emb_paste_part_models, 1);
+        for (j = 0; j < 3; j++) {
+            parts.indices[j] = emb_paste_garage[emb_paste_state.garage_slot].parts[j].id;
         }
+        parts.lod_mask = 1 << CARLOD_HI;
+        lod_mask = 1 << CARLOD_HI;
+        parts_load_cars(&parts, emb_paste_part_models, 1);
         emb_paste_car->parts = emb_paste_part_models;
         emb_paste_car->flags |= CAR_FLAG_CUSTOM;
         for (i = 0; i < 4; i++) {
@@ -2312,7 +2303,6 @@ void emb_paste_get_part_bounds(Car *self, u8 index, Vec3 *lo, Vec3 *hi) {
 }
 
 void emb_paste_get_facing_mask_params(u32 flags, u8 part, u8 id, f32 *scale, f32 *offset) {
-    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (BIT_TEST_MSB(flags, 5)) {
         *scale = emb_paste_part_bounds[id].facing_mask_scale;
         *offset = emb_paste_part_bounds[id].facing_mask_offset;

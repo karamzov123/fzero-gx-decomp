@@ -2525,7 +2525,6 @@ void customize_free_garage_machines(void) {
     for (i = 0; i < 4; i++) {
         Car *entry = &customize_garage_car_models[i];
         if (entry->emblem_models != 0) {
-            /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if (BIT_TEST_MSB(customize_garage[i].flags, 0)) {
                 entry->flags |= CAR_FLAG_CUSTOM;
                 car_free_emblem_models(entry);

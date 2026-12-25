@@ -402,7 +402,6 @@ void customize_editor_draw_window(s16 time) {
     p.scale_x = p.scale_y = 4.0f * customize_editor_window.zoom;
     p.flags = SPRITE_CENTER;
     p.vertex_callback = sprite_load_pixels_callback;
-    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (!BIT_TEST_MSB(customize_editor_window.flags, 2 /* EDITOR_WINDOW_CLOSED */)) {
         if (color.r >= 8 || color.g >= 8 || color.b >= 8) {
             p.color.r = p.color.g = p.color.b = 255 - pulse;
@@ -426,7 +425,6 @@ void customize_editor_draw_window(s16 time) {
     p.scale_x = 1.0f;
     p.scale_y = 480.0f / 448.0f;
     p.flags = SPRITE_TOP_LEFT;
-    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (!BIT_TEST_MSB(customize_editor_window.flags, 2 /* EDITOR_WINDOW_CLOSED */)) {
         p.color.r = p.color.g = p.color.b = 255 - pulse * 2;
         p.color_add.r = p.color_add.g = p.color_add.b = pulse * 2;

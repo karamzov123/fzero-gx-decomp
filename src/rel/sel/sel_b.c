@@ -3759,94 +3759,92 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
     font_set_scale(0.75f, 0.75f);
     font_set_buffered(0);
     font_set_pos(panel_x + 106, 256.0f);
-    {
-        if (main_language == LANGUAGE_JAPANESE) {
-            font_print("\x93\xEF\x88\xD5\x93x\x81" "F");
-        } else {
-            font_enable_flags(FONT_PROPORTIONAL);
-            font_print_fit_width(100.0f, "Difficulty:");
-        }
-        for (course_number = 1; (u8)course_number <= index_in_cup + 1; course_number++) {
-            font_set_pos(138 + panel_x + (u8)course_number * 18, 256.0f);
-            font_print("\x81\x9A");
-        }
-        if (draw_model) {
-            sel_disp_course_model(select, panel_x);
-        }
-
-        pkt = sprite_default_packet;
-        pkt.image = BMP_SELAC_DATA_ASC;
-        t = bitmap_get_image_width(BMP_SELAC_DATA_ASC);
-        sprite_set_image_rect(&pkt, pkt.image, 0, 0, t, 12);
-        pkt.x = panel_x + 10;
-        pkt.y = 139.0f;
-        pkt.color = recordBoxColor;
-        sprite_draw_now(&pkt);
-
-        ranking_get_course_records(sel_ac_course_id, &best.record, &max_speed.record, &best_lap.record);
-        font_reset();
+    if (main_language == LANGUAGE_JAPANESE) {
+        font_print("\x93\xEF\x88\xD5\x93x\x81" "F");
+    } else {
         font_enable_flags(FONT_PROPORTIONAL);
-        font_set_type(FONT_SELAC_DATA_NUM);
-        font_set_buffered(0);
-        font_set_pos(panel_x + 10, 151.0f);
-        font_set_scale(0.72f, 0.72f);
-        font_printf("%02d;%02d<%03d", (best.record.time >> 20) & 255, (best.record.time >> 12) & 255, best.record.time & 4095);
-
-        if (race_select.mode == SELECT_MODE_AX_TIME_ATTACK) {
-            u32 packed;
-            s32 time, limit;
-
-            target_missed = 0;
-            ax_get_dummy_course_record((u8)index_in_cup, &rec);
-            time = rec.seconds * 1000 + rec.minutes * 60000 + rec.milliseconds;
-            packed = sel_ax_course_target_times[index_in_cup];
-            limit = ((packed >> 12) & 255) * 1000 + ((packed >> 20) & 255) * 60000 + (packed & 4095);
-            if (rec.run_count == 0 || time == 0x7FFFF) {
-                target_missed = 1;
-            }
-            if (time > limit) {
-                target_missed = 1;
-            }
-            if (target_missed) {
-                pkt = sprite_default_packet;
-                pkt.image = BMP_SELAC_DATA_ASC;
-                sprite_set_image_rect(&pkt, pkt.image, 0, 36, 88, 12);
-                pkt.x = panel_x + 292;
-                pkt.y = 220.0f;
-                pkt.flags = SPRITE_TOP_RIGHT;
-                pkt.color = limitBoxColor;
-                sprite_draw_now(&pkt);
-
-                font_reset();
-                font_enable_flags(FONT_PROPORTIONAL);
-                font_set_align(TEXT_RIGHT);
-                font_set_type(FONT_SELAC_DATA_NUM);
-                font_set_buffered(0);
-                font_set_pos(panel_x + 292, 231.0f);
-                font_set_color(limitTextColor);
-                packed = sel_ax_course_target_times[index_in_cup];
-                font_printf("%02d;%02d<%03d", (packed >> 20) & 255, (packed >> 12) & 255, packed & 4095);
-            }
-        }
-
-        pkt = sprite_default_packet;
-        pkt.image = BMP_SELAC_DATA_ASC;
-        sprite_set_image_rect(&pkt, pkt.image, 40, 72, 32, 12);
-        pkt.x = panel_x + 293;
-        pkt.y = 102.0f;
-        pkt.flags = SPRITE_TOP_RIGHT;
-        pkt.color = rankBoxColor;
-        sprite_draw_now(&pkt);
-
-        font_reset();
-        font_enable_flags(FONT_PROPORTIONAL);
-        font_set_align(TEXT_RIGHT);
-        font_set_type(FONT_SELAC_DATA_NUM);
-        font_set_buffered(0);
-        font_set_pos(panel_x + 288, 112.0f);
-        font_set_color(rankTextColor);
-        font_printf("%d", sel_ax_course_lap_counts[ax_get_course_index(sel_ac_course_id)][0]);
+        font_print_fit_width(100.0f, "Difficulty:");
     }
+    for (course_number = 1; (u8)course_number <= index_in_cup + 1; course_number++) {
+        font_set_pos(138 + panel_x + (u8)course_number * 18, 256.0f);
+        font_print("\x81\x9A");
+    }
+    if (draw_model) {
+        sel_disp_course_model(select, panel_x);
+    }
+
+    pkt = sprite_default_packet;
+    pkt.image = BMP_SELAC_DATA_ASC;
+    t = bitmap_get_image_width(BMP_SELAC_DATA_ASC);
+    sprite_set_image_rect(&pkt, pkt.image, 0, 0, t, 12);
+    pkt.x = panel_x + 10;
+    pkt.y = 139.0f;
+    pkt.color = recordBoxColor;
+    sprite_draw_now(&pkt);
+
+    ranking_get_course_records(sel_ac_course_id, &best.record, &max_speed.record, &best_lap.record);
+    font_reset();
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_type(FONT_SELAC_DATA_NUM);
+    font_set_buffered(0);
+    font_set_pos(panel_x + 10, 151.0f);
+    font_set_scale(0.72f, 0.72f);
+    font_printf("%02d;%02d<%03d", (best.record.time >> 20) & 255, (best.record.time >> 12) & 255, best.record.time & 4095);
+
+    if (race_select.mode == SELECT_MODE_AX_TIME_ATTACK) {
+        u32 packed;
+        s32 time, limit;
+
+        target_missed = 0;
+        ax_get_dummy_course_record((u8)index_in_cup, &rec);
+        time = rec.seconds * 1000 + rec.minutes * 60000 + rec.milliseconds;
+        packed = sel_ax_course_target_times[index_in_cup];
+        limit = ((packed >> 12) & 255) * 1000 + ((packed >> 20) & 255) * 60000 + (packed & 4095);
+        if (rec.run_count == 0 || time == 0x7FFFF) {
+            target_missed = 1;
+        }
+        if (time > limit) {
+            target_missed = 1;
+        }
+        if (target_missed) {
+            pkt = sprite_default_packet;
+            pkt.image = BMP_SELAC_DATA_ASC;
+            sprite_set_image_rect(&pkt, pkt.image, 0, 36, 88, 12);
+            pkt.x = panel_x + 292;
+            pkt.y = 220.0f;
+            pkt.flags = SPRITE_TOP_RIGHT;
+            pkt.color = limitBoxColor;
+            sprite_draw_now(&pkt);
+
+            font_reset();
+            font_enable_flags(FONT_PROPORTIONAL);
+            font_set_align(TEXT_RIGHT);
+            font_set_type(FONT_SELAC_DATA_NUM);
+            font_set_buffered(0);
+            font_set_pos(panel_x + 292, 231.0f);
+            font_set_color(limitTextColor);
+            packed = sel_ax_course_target_times[index_in_cup];
+            font_printf("%02d;%02d<%03d", (packed >> 20) & 255, (packed >> 12) & 255, packed & 4095);
+        }
+    }
+
+    pkt = sprite_default_packet;
+    pkt.image = BMP_SELAC_DATA_ASC;
+    sprite_set_image_rect(&pkt, pkt.image, 40, 72, 32, 12);
+    pkt.x = panel_x + 293;
+    pkt.y = 102.0f;
+    pkt.flags = SPRITE_TOP_RIGHT;
+    pkt.color = rankBoxColor;
+    sprite_draw_now(&pkt);
+
+    font_reset();
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_align(TEXT_RIGHT);
+    font_set_type(FONT_SELAC_DATA_NUM);
+    font_set_buffered(0);
+    font_set_pos(panel_x + 288, 112.0f);
+    font_set_color(rankTextColor);
+    font_printf("%d", sel_ax_course_lap_counts[ax_get_course_index(sel_ac_course_id)][0]);
 
     if (select->mode == SELECT_MODE_AX_RACE) {
         sel_disp_ac_entries();

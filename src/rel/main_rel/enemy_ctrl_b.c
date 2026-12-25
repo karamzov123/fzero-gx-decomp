@@ -246,7 +246,7 @@ void hud_draw_screen(void) {
     u32 x;
     u32 *p;
 
-    if ((2 == mode_current) &&
+    if ((mode_current == 2) &&
         (game_get_submode() == SMD_GAME_COURSE_INTRO || game_get_submode() == SMD_GAME_CUSTOMIZE)) {
         return;
     }

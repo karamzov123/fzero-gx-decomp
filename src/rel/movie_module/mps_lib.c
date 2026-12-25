@@ -161,7 +161,7 @@ MpsHandle *MPS_Create(void) {
 
     work = mps_library_work[0];
     entry = mps_find_free_handle(work);
-    if (NULL == entry) {
+    if (entry == NULL) {
         return NULL;
     }
     UTY_MemsetDword((u32 *)entry, 0, sizeof(MpsHandle) / sizeof(u32));

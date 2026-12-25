@@ -76,6 +76,7 @@ s32 ArchiveAllocARC(char *name, u32 leave_gap)
     int i;
     ArchiveEntry *base = archive_table.entries;
     LoadHandle buf;
+    s32 slot;
 
     for (i = 0; i < 64; i++) {
         if (base[i].active == 0) {
@@ -100,11 +101,9 @@ found:
     } else {
         OSPanic("archive.c", 0x97, "ArchiveAllocARC: %s doesn't exist.\n");
     }
-    {
-        s32 slot = (s32)archive_current_id;
-        archive_table.entries[slot].active = 1;
-        return slot;
-    }
+    slot = (s32)archive_current_id;
+    archive_table.entries[slot].active = 1;
+    return slot;
 }
 /* fzgx:end ArchiveAllocARC */
 

@@ -1066,16 +1066,16 @@ MachineParameterRecord *parts_get_parameters(s16 part) {
 
     switch (kind) {
     case PART_BODY:
-        base = (MachineParameterRecord *)0x23801F04; /* fzgx-allow: A2 table base literal matches retail */
+        base = CAR_DATA->bodies;
         break;
     case PART_COCKPIT:
-        base = (MachineParameterRecord *)0x23803098; /* fzgx-allow: A2 table base literal matches retail */
+        base = CAR_DATA->cockpits;
         break;
     case PART_BOOSTER:
-        base = (MachineParameterRecord *)0x2380422C; /* fzgx-allow: A2 table base literal matches retail */
+        base = CAR_DATA->boosters;
         break;
     default:
-        base = (MachineParameterRecord *)0x23801F04; /* fzgx-allow: A2 table base literal matches retail */
+        base = CAR_DATA->bodies;
         break;
     }
     return &base[parts_get_index_in_kind(part, kind)];

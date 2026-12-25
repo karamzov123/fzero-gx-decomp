@@ -145,7 +145,7 @@ void title_ranking_screen_update(void) {
     if (PAD_BIT(pad_buttons[1].pressed.buttons, PAD_UP) || PAD_BIT(pad_buttons[1].pressed.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[1].pressed.buttons, PAD_LEFT)
         || PAD_BIT(pad_buttons[1].pressed.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].pressed.buttons, PAD_Y) || PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)
         || PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
-        if (0 == title_ranking_was_operated) {
+        if (title_ranking_was_operated == 0) {
             title_ranking_frames_left += 1800.0;
             title_ranking_was_operated = 1;
         }

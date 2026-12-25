@@ -7003,7 +7003,6 @@ void memcard_draw_slot_select(void) {
     }
     font_set_pos(320.0f, 152.0f);
     font_print(memcard_captions[MEMCARD_CAPTION_CHOICE_SLOT][main_language]);
-    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     pulse = memcard_pulse_black_white(PPC_RLWNM(memcard_pending_request.flags, 0, 31, 31));
     font_set_pos(288.0f, 280.0f);
     font_set_align(TEXT_RIGHT | TEXT_MIDDLE);
@@ -11045,7 +11044,7 @@ void memcard_add_copied_file(MemcardFileMenu *menu, McFile *file, McFile *src) {
 
     if (file->type == MEMCARD_FILE_GHOST) {
         val = 0x3EA8;
-    } else if (4 == file->type) {
+    } else if (file->type == 4) {
         val = memcard_parse_hex((u8 *)file->name, 5);
     } else if (file->type == MEMCARD_FILE_REPLAY) {
         val = memcard_parse_hex((u8 *)file->name, 8);

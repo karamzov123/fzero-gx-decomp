@@ -1663,6 +1663,11 @@ void ghost_disp_idle(void) {
 
 void ghost_calc_start(void)
 {
+    s32 *pd;
+    Car **pa;
+    CarBody *pe;
+    CarPart **pc;
+    u32 i;
     
 
     ghost_run_is_finished = 0;
@@ -1689,27 +1694,24 @@ void ghost_calc_start(void)
     } else {
         ghost_next_state = GHOST_PLAY;
     }
-    {
-        s32 *pd = ghost_has_own_parts;
-        Car **pa = ghost_cars;
-        CarBody *pe = &ghost_car_bodies[0];
-        CarPart **pc = ghost_parts_cars;
-        u32 i;
-        for (i = 0; i < ghost_count; i++) {
-            if (*pd == 0) {
-                burner_set_new_burner_brightness(0.3f);
-                burner_create_car_burners(pe, &(*pa)->fmi);
-                burner_set_new_burner_brightness(0.0f);
-            } else {
-                burner_set_new_burner_brightness(0.3f);
-                burner_create_car_burners(pe, &(*pc)[2].fmi);
-                burner_set_new_burner_brightness(0.0f);
-            }
-            pd++;
-            pa++;
-            pe++;
-            pc++;
+    pd = ghost_has_own_parts;
+    pa = ghost_cars;
+    pe = &ghost_car_bodies[0];
+    pc = ghost_parts_cars;
+    for (i = 0; i < ghost_count; i++) {
+        if (*pd == 0) {
+            burner_set_new_burner_brightness(0.3f);
+            burner_create_car_burners(pe, &(*pa)->fmi);
+            burner_set_new_burner_brightness(0.0f);
+        } else {
+            burner_set_new_burner_brightness(0.3f);
+            burner_create_car_burners(pe, &(*pc)[2].fmi);
+            burner_set_new_burner_brightness(0.0f);
         }
+        pd++;
+        pa++;
+        pe++;
+        pc++;
     }
 }
 
@@ -1769,15 +1771,14 @@ void ghost_calc_race(void) {
                 *ghost_run_next_keep_flag = 1;
             } else {
                 if ((car_flags & BODY_HIT_WALL) != 0 || (car_flags & BODY_LANDED) != 0) {
+                    f64 speed;
                     momentum_len = mathutil_sqrt(vec3_len_sq(&car->momentum));
-                    {
-                        f64 speed = momentum_len / car->mass;
-                        if (216.0 * speed > 500.0) {
-                            ghost_run_keep_next_frame = 1;
-                            *ghost_run_next_keep_flag = 1;
-                            /* Goto: this successful speed test skips the remaining flag tests. */
-                            goto packed_flag;
-                        }
+                    speed = momentum_len / car->mass;
+                    if (216.0 * speed > 500.0) {
+                        ghost_run_keep_next_frame = 1;
+                        *ghost_run_next_keep_flag = 1;
+                        /* Goto: this successful speed test skips the remaining flag tests. */
+                        goto packed_flag;
                     }
                 }
                 if (car->restart_timer == 60) {
@@ -2398,24 +2399,22 @@ void ghost_calc_finish(void)
             }
             cars = ghost_cars;
             parts = ghost_parts_cars;
-            {
-                for (i = 0; i < 5; i++) {
-                    if (cars[i] != NULL) {
-                        if (cars[i]->archive_id != -1) {
-                            ArchiveFreeARC(cars[i]->archive_id);
-                            cars[i]->archive_id = -1;
-                        }
-                        car_free(cars[i]);
-                        alloc_free_to_heap(__OSCurrHeap, cars[i], "ghost.c", GHOST_LINE(0xd89));
-                        sprintf(objName, "carobj[%d]\n", i);
-                        cars[i] = NULL;
+            for (i = 0; i < 5; i++) {
+                if (cars[i] != NULL) {
+                    if (cars[i]->archive_id != -1) {
+                        ArchiveFreeARC(cars[i]->archive_id);
+                        cars[i]->archive_id = -1;
                     }
-                    if (parts[i] != NULL) {
-                        parts_free_car(parts[i]);
-                        alloc_free_to_heap(__OSCurrHeap, parts[i], "ghost.c", GHOST_LINE(0xd93));
-                        sprintf(itemName, "pcarobj[%d]\n", i);
-                        parts[i] = NULL;
-                    }
+                    car_free(cars[i]);
+                    alloc_free_to_heap(__OSCurrHeap, cars[i], "ghost.c", GHOST_LINE(0xd89));
+                    sprintf(objName, "carobj[%d]\n", i);
+                    cars[i] = NULL;
+                }
+                if (parts[i] != NULL) {
+                    parts_free_car(parts[i]);
+                    alloc_free_to_heap(__OSCurrHeap, parts[i], "ghost.c", GHOST_LINE(0xd93));
+                    sprintf(itemName, "pcarobj[%d]\n", i);
+                    parts[i] = NULL;
                 }
             }
             bodies = ghost_car_bodies;
@@ -3241,6 +3240,9 @@ f32 ghost_unpack_float(const u32 *value) {
     uintptr_t bits = value[0];
     s32 sign = (bits >> 20) & 1;
     u32 exponent = (bits >> 15) & 0x1f;
+    f32 fraction;
+    f32 place;
+    u32 mantissa;
 
     if ((bits >> 15) & 0x10) {
         exponent = ~(exponent - 16);
@@ -3249,26 +3251,23 @@ f32 ghost_unpack_float(const u32 *value) {
         exponent -= 15;
     }
 
-    {
-        f32 fraction = 1.0f;
-        f32 place = 0.5f;
-        u32 mantissa = bits & 0x7fff;
-
-        for (i = 0; i < 15; i++) {
-            if (mantissa & (1 << (14 - i))) {
-                fraction += place;
-            }
-            place *= 0.5f;
+    fraction = 1.0f;
+    place = 0.5f;
+    mantissa = bits & 0x7fff;
+    for (i = 0; i < 15; i++) {
+        if (mantissa & (1 << (14 - i))) {
+            fraction += place;
         }
-
-        fraction *= pow(2.0, (s32)exponent);
-
-        if (sign != 0) {
-            fraction *= -1.0f;
-        }
-
-        return fraction;
+        place *= 0.5f;
     }
+
+    fraction *= pow(2.0, (s32)exponent);
+
+    if (sign != 0) {
+        fraction *= -1.0f;
+    }
+
+    return fraction;
 }
 
 s32 ghost_pack_float(const f32 *value) {

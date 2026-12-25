@@ -664,39 +664,37 @@ void sel_main(void) {
         fade_is_active();
     }
 
-    {
-        if (!sel_is_input_blocked()) {
-            screen = &race_select.screen_states[(s16)(mode_current_submode - SMD_SEL_MODE)];
-            for (i = 0; i < 4; i++) {
-                sels_update_player_wait(&screen->player_states[i]);
-            }
-            if (mode_current_submode != SMD_SEL_CUST_LOAD) {
-                if (fade_is_active() == 0) {
-                    if ((state->flags & SELECT_LEAVE) != 0) {
-                        if ((state->flags & SELECT_TO_STORY) != 0) {
-                            story_progress.port = race_select.port;
-                            story_progress.car = CAR_BFALCON;
-                            story_progress.return_submode = SMD_STORY_START;
-                            mode_next = MD_STORY;
-                        } else if ((state->flags & SELECT_TO_OPTION) != 0) {
-                            mode_next = MD_OPTION;
-                        } else if ((state->flags & SELECT_TO_CUSTOMIZE) != 0) {
-                            mode_next = MD_CUSTOMIZE;
-                        } else if ((state->flags & SELECT_TO_REPLAY) != 0) {
-                            mode_next = MD_REPLAY;
-                        } else if ((state->flags & SELECT_TO_PROFILE) != 0) {
-                            mode_next = MD_PROFILE;
-                        } else {
-                            mode_next = MD_GAME;
-                        }
-                    } else if ((state->flags & SELECT_TO_TITLE) != 0) {
-                        mode_next = MD_TITLE;
-                    } else if ((state->flags & SELECT_BACK_TO_STORY) != 0) {
+    if (!sel_is_input_blocked()) {
+        screen = &race_select.screen_states[(s16)(mode_current_submode - SMD_SEL_MODE)];
+        for (i = 0; i < 4; i++) {
+            sels_update_player_wait(&screen->player_states[i]);
+        }
+        if (mode_current_submode != SMD_SEL_CUST_LOAD) {
+            if (fade_is_active() == 0) {
+                if ((state->flags & SELECT_LEAVE) != 0) {
+                    if ((state->flags & SELECT_TO_STORY) != 0) {
+                        story_progress.port = race_select.port;
+                        story_progress.car = CAR_BFALCON;
+                        story_progress.return_submode = SMD_STORY_START;
                         mode_next = MD_STORY;
+                    } else if ((state->flags & SELECT_TO_OPTION) != 0) {
+                        mode_next = MD_OPTION;
+                    } else if ((state->flags & SELECT_TO_CUSTOMIZE) != 0) {
+                        mode_next = MD_CUSTOMIZE;
+                    } else if ((state->flags & SELECT_TO_REPLAY) != 0) {
+                        mode_next = MD_REPLAY;
+                    } else if ((state->flags & SELECT_TO_PROFILE) != 0) {
+                        mode_next = MD_PROFILE;
+                    } else {
+                        mode_next = MD_GAME;
                     }
+                } else if ((state->flags & SELECT_TO_TITLE) != 0) {
+                    mode_next = MD_TITLE;
+                } else if ((state->flags & SELECT_BACK_TO_STORY) != 0) {
+                    mode_next = MD_STORY;
                 }
-                sound_stream_fade_update();
             }
+            sound_stream_fade_update();
         }
     }
 }

@@ -445,13 +445,13 @@ void *screen_effect_draw(ScreenEffect *effect) {
         break;
     case 3:
         step = 4;
-        goto common012; /* MF: three D-C entry points share this tail in retail. */
+        goto fade; /* the three speeds share one tail, as in retail */
     case 2:
         step = 2;
-        goto common012; /* MF: same shared tail. */
+        goto fade;
     case 1:
         step = 1;
-    common012:
+    fade:
         work_color.a = 255.0f - (effect->frame * 255) / 40.0f;
         GXSetTevColor(GX_TEVREG0, work_color);
         screen_effect_advance_frame(effect, step);

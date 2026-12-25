@@ -250,7 +250,6 @@ void emblem_maker_calc(void *context) {
     }
 
     if (toolkit_get_tool() != TOOL_SAVE_EMBLEM && toolkit_get_tool() != TOOL_LOAD_EMBLEM && toolkit_get_tool() != TOOL_LOAD_SAMPLE) {
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (!BIT_TEST_MSB(emblem_maker_editor.flags, 6 /* EMBLEM_MAKER_HELP */)) {
             if ((pad_buttons[emblem_maker_editor.port].pressed.buttons >> PAD_Y) & 1) {
                 if (emblem_maker_editor.flags & EMBLEM_MAKER_GRID) {
@@ -266,7 +265,6 @@ void emblem_maker_calc(void *context) {
         }
     }
 
-    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (BIT_TEST_MSB(emblem_maker_editor.flags, 6 /* EMBLEM_MAKER_HELP */)) {
         if ((pad_buttons[emblem_maker_editor.port].pressed.buttons >> PAD_B) & 1) {
             emblem_maker_editor.flags &= ~EMBLEM_MAKER_HELP;
@@ -307,7 +305,6 @@ void emblem_maker_disp(void *context) {
     SelS_DispPolygonBG((void *)1);
     SelS_DispSpriteBG();
 
-    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (BIT_TEST_MSB(emblem_maker_editor.flags, 6 /* EMBLEM_MAKER_HELP */)) {
         sels_disp_button_guide(GUIDE_RETURN);
     } else {
@@ -365,7 +362,6 @@ void emblem_maker_disp(void *context) {
         customize_editor_draw_window(emblem_maker_editor.time);
         color_picker_draw(emblem_maker_editor.time);
         emb_memcard_draw();
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (BIT_TEST_MSB(emblem_maker_editor.flags, 6 /* EMBLEM_MAKER_HELP */)) {
             emblem_maker_draw_help();
         }

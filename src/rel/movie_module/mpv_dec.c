@@ -217,7 +217,7 @@ void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
         if (bit_offset > 9) {
             peek |= next_bits >> (41 - bit_offset);
         }
-        if ((0 == peek)) {
+        if ((peek == 0)) {
             break;
         }
         old_index = context->macroblock_index;
@@ -548,7 +548,7 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
         if (bit_offset > 9) {
             peek |= next_bits >> (41 - bit_offset);
         }
-        if ((0 == peek)) {
+        if ((peek == 0)) {
             break;
         }
         old_index = context->macroblock_index;

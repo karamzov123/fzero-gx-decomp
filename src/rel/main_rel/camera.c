@@ -974,28 +974,26 @@ s16 camera_get_3p_live_car(void) {
 
 s16 camera_get_view_car(s32 index) {
     CameraManager * state;
-{
-    
-    state = camera_manager;
 
-    if (state == 0) {
-        return -1;
-    }
+state = camera_manager;
 
-    if ((state->flags & CAMERA_MANAGER_FREE) != 0) {
-        return -1;
-    }
-
-    switch ((s8)(u8)state->mode) {
-    case 9:
-    case 10:
-        return live_camera->car_index;
-    case 11:
-        return -1;
-    default:
-        return game_camera_entries[index].car_index;
+if (state == 0) {
+    return -1;
 }
-    }
+
+if ((state->flags & CAMERA_MANAGER_FREE) != 0) {
+    return -1;
+}
+
+switch ((s8)(u8)state->mode) {
+case 9:
+case 10:
+    return live_camera->car_index;
+case 11:
+    return -1;
+default:
+    return game_camera_entries[index].car_index;
+}
 }
 
 static inline void camera_step_view_car(u32 buttons, GameCamera *entries) {

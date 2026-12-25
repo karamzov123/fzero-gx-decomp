@@ -187,7 +187,7 @@ s32 car_compare_index(Car *a, Car *b);
 void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode);
 void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, CarLoadEntry *input, u32 count, u32 load_mode);
 void car_init_emblem_projection(TaskManager *manager, u8 index, Car *car, EmbProjection *work_base, u8 flag);
-void *car_get_machine_parameters(s16 port, s16 car_type, void *out);
+MachineParameterRecord *car_get_machine_parameters(s16 port, s16 car_type, MachineParameterRecord *out);
 CarBody *car_init_bodies(TaskManager *manager, TaskManager *unused, CarLoadEntry *items, u32 count);
 void car_create_update_event(void *race, TaskManager *manager, CarHook car_callback);
 void car_set_race_active(s32 enabled);
@@ -943,7 +943,6 @@ void car_free_emblem_models(Car *car) {
     if (car != 0 && car->emblem_models != 0) {
         shift = 6;
         flags = car->flags;
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if ((PPC_RLWNM(flags, shift, 31, 31) != 0)) {
             parts_free_car_emblems(car->emblem_models);
         } else {
@@ -1739,20 +1738,18 @@ void car_free_stock_emblem_models(CarEmblemModel *models) {
     CarEmblemModel *emblem;
     struct AvTextureList *tex;
     AvModelArchive *model;
-    {
-        s32 i;
-        emblem = models;
-        for (i = 0; (s16)i < 3; emblem++, i++) {
-            tex = emblem->textures;
-            if (tex != 0) {
-                av_load_free_texture_list(tex);
-                emblem->textures = 0;
-            }
-            model = emblem->model;
-            if (model != 0) {
-                av_load_free_model_archive(model);
-                emblem->model = 0;
-            }
+    s32 i;
+    emblem = models;
+    for (i = 0; (s16)i < 3; emblem++, i++) {
+        tex = emblem->textures;
+        if (tex != 0) {
+            av_load_free_texture_list(tex);
+            emblem->textures = 0;
+        }
+        model = emblem->model;
+        if (model != 0) {
+            av_load_free_model_archive(model);
+            emblem->model = 0;
         }
     }
 }
@@ -2163,28 +2160,26 @@ void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, Car
             emb_projection_init(car_emb_projection_buffer = alloc_from_heap(__OSCurrHeap, sizeof(EmbProjection), car_str_file, 0x7ee), 1);
             emb_projection_reset_view_counts();
         }
-        {
-            runtimeBase = car_bodies;
-            shadowBase = car_shadows;
-            objectBase = car_records;
-            for (i = 0; i < count; i++, runtimeBase++, shadowBase++, objectBase++) {
-                event_set_manager(update_manager);
-                event_set(car_str_car_shadow_calc, (TaskCallback)shadowmap_update, shadowBase, 0x16);
-                event_set_manager(draw_manager);
-                shadowmap_set_target(shadowBase, runtimeBase, objectBase);
-                event_set(car_str_car_shadow_pre_rend, (TaskCallback)shadowmap_render, shadowBase, 0);
-                event_set(car_str_car_disp, (TaskCallback)CarDisp, objectBase, 0x11);
-                if (mode_current == MD_TITLE)
-                    continue;
-                if (mode_current == MD_GAME || mode_current == MD_WINNING || mode_current == MD_REPLAY) {
-                    if (mode_current == MD_WINNING) {
-                        if (i != game_race_result.player.rank && (game_race_result.player.rank < 3 || count != 1))
-                            continue;
-                    } else if (mode_current != MD_REPLAY && i >= 4) {
+        runtimeBase = car_bodies;
+        shadowBase = car_shadows;
+        objectBase = car_records;
+        for (i = 0; i < count; i++, runtimeBase++, shadowBase++, objectBase++) {
+            event_set_manager(update_manager);
+            event_set(car_str_car_shadow_calc, (TaskCallback)shadowmap_update, shadowBase, 0x16);
+            event_set_manager(draw_manager);
+            shadowmap_set_target(shadowBase, runtimeBase, objectBase);
+            event_set(car_str_car_shadow_pre_rend, (TaskCallback)shadowmap_render, shadowBase, 0);
+            event_set(car_str_car_disp, (TaskCallback)CarDisp, objectBase, 0x11);
+            if (mode_current == MD_TITLE)
+                continue;
+            if (mode_current == MD_GAME || mode_current == MD_WINNING || mode_current == MD_REPLAY) {
+                if (mode_current == MD_WINNING) {
+                    if (i != game_race_result.player.rank && (game_race_result.player.rank < 3 || count != 1))
                         continue;
-                    }
-                    car_init_emblem_projection(draw_manager, i, objectBase, car_emb_projection_buffer, player_count);
+                } else if (mode_current != MD_REPLAY && i >= 4) {
+                    continue;
                 }
+                car_init_emblem_projection(draw_manager, i, objectBase, car_emb_projection_buffer, player_count);
             }
         }
     }
@@ -2285,16 +2280,16 @@ void car_init_emblem_projection(TaskManager *manager, u8 index, Car *car, EmbPro
 /* fzgx:end car_init_emblem_projection */
 
 /* fzgx:begin car_get_machine_parameters */
-void *car_get_machine_parameters(s16 port, s16 car_type, void *out) {
+MachineParameterRecord *car_get_machine_parameters(s16 port, s16 car_type, MachineParameterRecord *out) {
     MachineRecord *record;
     u32 i;
     u32 *dst;
     u32 *src;
 
     if (car_type < CAR_GARAGE) {
-        dst = out;
-        src = (u32 *)(0x23800000 + car_type * 0xB4);
-        for (i = 0; i < 45; i++) {
+        dst = (u32 *)out;
+        src = (u32 *)&CAR_DATA->machines[car_type];
+        for (i = 0; i < sizeof(MachineParameterRecord) / sizeof(u32); i++) {
             dst[i] = src[i];
         }
     } else {
@@ -3366,7 +3361,7 @@ s32 car_compare_grid_order(s16 *a, s16 *b) {
     obj = car_grid_race_state;
     entry_b = &car_bodies[ib];
 
-    if ((0 != obj) && obj->race_index != 0) {
+    if ((obj != 0) && obj->race_index != 0) {
         u16 index = obj->race_index - 1;
         u8 *data = obj->players[0].race_places;
 
@@ -3507,7 +3502,7 @@ void car_place_on_course(CarBody *obj, f32 speed, f32 x, f32 y, f32 z, int sect)
     CarProgress *child;
 
     child = (obj)->progress;
-    if ((0 == stcoli_data) || (0 == child)) {
+    if ((stcoli_data == 0) || (child == 0)) {
         mathutil_mtxA_from_translate_xyz(0.0f, 1.0f, -0.1f);
         active = 1;
     } else {
@@ -3524,7 +3519,7 @@ void car_place_on_course(CarBody *obj, f32 speed, f32 x, f32 y, f32 z, int sect)
         }
         child->restart_sect = result;
         child->restart_ratio = value;
-        if (stcoli_data->is_open != 0 && (0 == result) && value < 0.0f) {
+        if (stcoli_data->is_open != 0 && (result == 0) && value < 0.0f) {
             probe = coli_get_state()->probes;
             coli_calc_road_frames(0.0f, 0, 0);
             mathutil_mtxA_from_mtx(probe->mtx);
@@ -3533,7 +3528,7 @@ void car_place_on_course(CarBody *obj, f32 speed, f32 x, f32 y, f32 z, int sect)
             active = 0;
         } else {
             car_calc_mtxA_from_course_pos(obj, &x, &z);
-            if (0 != stcoli_data->is_open) {
+            if (stcoli_data->is_open != 0) {
                 active = 1;
             } else {
                 active = 0;

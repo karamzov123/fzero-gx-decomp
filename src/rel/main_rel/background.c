@@ -2376,20 +2376,18 @@ void background_free_skeletons(CourseObject *items, s32 count) {
 }
 
 s32 background_register_start_model(s32 rule_index, AvModelEntry *entry) {
+    s32 result;
     if (rule_index == 0) {
         current_background.board_model = entry->model;
     } else {
         current_background.grid_model = entry->model;
     }
-    {
-        s32 result;
-        result = 0;
-        if (current_background.board_model == 0 ||
-            current_background.grid_model == 0) {
-            result = 1;
-        }
-        return result;
+    result = 0;
+    if (current_background.board_model == 0 ||
+        current_background.grid_model == 0) {
+        result = 1;
     }
+    return result;
 }
 
 void background_find_start_models(int course_id) {

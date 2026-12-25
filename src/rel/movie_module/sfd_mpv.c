@@ -1359,7 +1359,7 @@ static inline int sfmpv_IsEmptyBpic(SfdHandle *handle, SJCK *chunk, int picture_
     }
     result = MPV_CheckEmptyMacroblocks(chunk->data, chunk->len,
                                        handle->playback_settings.macroblocks_per_row * handle->playback_settings.macroblock_rows);
-    if (0 != result) {
+    if (result != 0) {
         handle->playback_runtime.empty_macroblock_pictures++;
     }
     return result;

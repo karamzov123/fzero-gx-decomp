@@ -359,12 +359,10 @@ void fade_ctrl(void *context) {
     if (obj->flags & FADE_IN) {
         value = base * (1.0f - ratio);
     } else {
-        {
-            f32 delta;
-            delta = 1.0f - base;
-            delta *= ratio;
-            value = base + delta;
-        }
+        f32 delta;
+        delta = 1.0f - base;
+        delta *= ratio;
+        value = base + delta;
     }
     if (0.0f == value) {
         fade_set_transparent();

@@ -854,8 +854,7 @@ s32 replay_get_events_at_frame(u32 key, ReplayEventInfo *out) {
         if (key >= first) {
             last = event->last_frame;
             if (key <= last) {
-                if (out_count < 30) {
-                } else {
+                if (out_count >= 30) {
                     out_count = 29;
                 }
                 dst = &out[out_count];

@@ -284,7 +284,6 @@ void name_entry_fixed_letter_task(struct NameEntryLetter *letter)
     }
     bit_index = (p->index + 1) & 0x1F;
     t = sel_name_entry_work->erase_bits;
-    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (PPC_RLWNM(t, bit_index, 31, 31) != 0) {
         if (p->state != LETTER_FLIES || p->timer != 0x18) {
             p->state = LETTER_ERASED;

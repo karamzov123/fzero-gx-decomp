@@ -1806,96 +1806,94 @@ void effect_draw_car_front_thunder(EffectObject *effect) {
     f32 y;
 
     if (effect->timer <= effect->per_type_int) {
+        Vec3 position;
         car_get_pos(effect->car_index, &origin);
         car_get_body_mtx(effect->car_index, mtx);
+        position = origin;
         {
-            Vec3 position;
-            position = origin;
-            {
-                Vec3 dir = {0.0f, 0.1f, -2.4f};
-                mathutil_mtxA_set_3x3(mtx);
-                mathutil_mtxA_set_translate(&position);
-                mathutil_mtxA_tf_point(&dir, &position);
+            Vec3 dir = {0.0f, 0.1f, -2.4f};
+            mathutil_mtxA_set_3x3(mtx);
+            mathutil_mtxA_set_translate(&position);
+            mathutil_mtxA_tf_point(&dir, &position);
 
-                t = 0.05f * effect->timer;
-                if (t > 1.0f) {
-                    red = (255.0f * effect->color.x) + (5.0f * (EFFECT_RAND01() - 0.5f));
-                    green = (255.0f * effect->color.y) + (5.0f * (EFFECT_RAND01() - 0.5f));
-                    blue = (255.0f * effect->color.z) + (5.0f * (EFFECT_RAND01() - 0.5f));
-                } else {
-                    red = 255.0f * (effect->color.x * t);
-                    green = 255.0f * (effect->color.y * t);
-                    blue = 255.0f * (effect->color.z * t);
-                }
-                color.r = __OSf32tou8(red);
-                color.g = __OSf32tou8(green);
-                color.b = __OSf32tou8(blue);
-                color.a = 255;
-
-                i = 2;
-                do {
-                    AvVertex *vertex;
-                    s32 n;
-                    wave = effect_car_front_thunder_shape;
-                    ++wave;
-                    /* The table base is kept separate from the current row. */
-                    pts[0].pos = position;
-                    pts[0].color = color;
-                    dir.x = effect->per_type_vec_a.x;
-                    vertex = pts;
-                    ++vertex;
-                    for (j = 1; j < effect->per_type_short_a; j++, vertex++) {
-                        off.x = 0.4 * dir.x;
-                        height_scale = mathutil_sin(effect->per_type_vec_a.y);
-                        off.z = wave->z;
-                        y = wave->y;
-                        y *= height_scale;
-                        off.y = 1.2 * y;
-                        if (j == 13) {
-                            off.z += 3.0 * EFFECT_RAND01();
-                        }
-                        mathutil_mtxA_set_3x3(mtx);
-                        mathutil_mtxA_set_translate(&position);
-                        mathutil_mtxA_tf_point(&off, &vertex->pos);
-                        vertex->color = color;
-                        ++wave;
-                        scale = 0.1 * j;
-                        vertex->pos.x += scale * (EFFECT_RAND01() - 0.5f);
-                        vertex->pos.y += scale * (EFFECT_RAND01() - 0.5f);
-                        vertex->pos.z += scale * (EFFECT_RAND01() - 0.5f);
-                        dir.x += effect->per_type_vec_a.x;
-                    }
-
-                    if (effect->timer >= 25) {
-                        n = 10.0f + (18.0f * (EFFECT_RAND01() - 0.5f));
-                    } else {
-                        n = effect->timer;
-                    }
-                    avline_set_line_width(n);
-                    avline_set_blend(1, 1, 1, 0);
-                    mathutil_mtxA_from_mtxB();
-                    if (effect->per_type_short_a > 4) {
-                        avline_draw_strip_vtx(effect->per_type_short_a - 3, pts);
-                        seg[0] = pts[effect->per_type_short_a - 4];
-                        seg[1] = pts[effect->per_type_short_a - 3];
-                        n *= 0.7;
-                        avline_set_line_width(n);
-                        avline_draw_strip_vtx(2, seg);
-                        seg[0] = pts[effect->per_type_short_a - 3];
-                        seg[1] = pts[effect->per_type_short_a - 2];
-                        n *= 0.5;
-                        avline_set_line_width(n);
-                        avline_draw_strip_vtx(2, seg);
-                        seg[0] = pts[effect->per_type_short_a - 2];
-                        seg[1] = pts[effect->per_type_short_a - 1];
-                        n *= 0.5;
-                        avline_set_line_width(n);
-                        avline_draw_strip_vtx(2, seg);
-                    } else {
-                        avline_draw_strip_vtx(effect->per_type_short_a, pts);
-                    }
-                } while (--i > 0);
+            t = 0.05f * effect->timer;
+            if (t > 1.0f) {
+                red = (255.0f * effect->color.x) + (5.0f * (EFFECT_RAND01() - 0.5f));
+                green = (255.0f * effect->color.y) + (5.0f * (EFFECT_RAND01() - 0.5f));
+                blue = (255.0f * effect->color.z) + (5.0f * (EFFECT_RAND01() - 0.5f));
+            } else {
+                red = 255.0f * (effect->color.x * t);
+                green = 255.0f * (effect->color.y * t);
+                blue = 255.0f * (effect->color.z * t);
             }
+            color.r = __OSf32tou8(red);
+            color.g = __OSf32tou8(green);
+            color.b = __OSf32tou8(blue);
+            color.a = 255;
+
+            i = 2;
+            do {
+                AvVertex *vertex;
+                s32 n;
+                wave = effect_car_front_thunder_shape;
+                ++wave;
+                /* The table base is kept separate from the current row. */
+                pts[0].pos = position;
+                pts[0].color = color;
+                dir.x = effect->per_type_vec_a.x;
+                vertex = pts;
+                ++vertex;
+                for (j = 1; j < effect->per_type_short_a; j++, vertex++) {
+                    off.x = 0.4 * dir.x;
+                    height_scale = mathutil_sin(effect->per_type_vec_a.y);
+                    off.z = wave->z;
+                    y = wave->y;
+                    y *= height_scale;
+                    off.y = 1.2 * y;
+                    if (j == 13) {
+                        off.z += 3.0 * EFFECT_RAND01();
+                    }
+                    mathutil_mtxA_set_3x3(mtx);
+                    mathutil_mtxA_set_translate(&position);
+                    mathutil_mtxA_tf_point(&off, &vertex->pos);
+                    vertex->color = color;
+                    ++wave;
+                    scale = 0.1 * j;
+                    vertex->pos.x += scale * (EFFECT_RAND01() - 0.5f);
+                    vertex->pos.y += scale * (EFFECT_RAND01() - 0.5f);
+                    vertex->pos.z += scale * (EFFECT_RAND01() - 0.5f);
+                    dir.x += effect->per_type_vec_a.x;
+                }
+
+                if (effect->timer >= 25) {
+                    n = 10.0f + (18.0f * (EFFECT_RAND01() - 0.5f));
+                } else {
+                    n = effect->timer;
+                }
+                avline_set_line_width(n);
+                avline_set_blend(1, 1, 1, 0);
+                mathutil_mtxA_from_mtxB();
+                if (effect->per_type_short_a > 4) {
+                    avline_draw_strip_vtx(effect->per_type_short_a - 3, pts);
+                    seg[0] = pts[effect->per_type_short_a - 4];
+                    seg[1] = pts[effect->per_type_short_a - 3];
+                    n *= 0.7;
+                    avline_set_line_width(n);
+                    avline_draw_strip_vtx(2, seg);
+                    seg[0] = pts[effect->per_type_short_a - 3];
+                    seg[1] = pts[effect->per_type_short_a - 2];
+                    n *= 0.5;
+                    avline_set_line_width(n);
+                    avline_draw_strip_vtx(2, seg);
+                    seg[0] = pts[effect->per_type_short_a - 2];
+                    seg[1] = pts[effect->per_type_short_a - 1];
+                    n *= 0.5;
+                    avline_set_line_width(n);
+                    avline_draw_strip_vtx(2, seg);
+                } else {
+                    avline_draw_strip_vtx(effect->per_type_short_a, pts);
+                }
+            } while (--i > 0);
         }
     }
 }
@@ -3018,13 +3016,11 @@ void effect_update_car_thunder03(EffectObject *effect) {
     car_get_body_mtx(effect->car_index, mtx);
     mathutil_mtxA_set_3x3(mtx);
     {
-        {
-            f32 z, y, x;
-            x = pos.x;
-            y = pos.y;
-            z = pos.z;
-            mtx_set_translate(LC_MTXA, x, y, z);
-        }
+        f32 z, y, x;
+        x = pos.x;
+        y = pos.y;
+        z = pos.z;
+        mtx_set_translate(LC_MTXA, x, y, z);
     }
 
     if (owner->camera_slot != -1 && camera_is_view_driving(owner->camera_slot) != 0 &&
@@ -3035,13 +3031,11 @@ void effect_update_car_thunder03(EffectObject *effect) {
         eye = offset;
         mathutil_mtxA_tf_point(&eye, &eye);
         {
-            {
-                f32 z, y, x;
-                x = eye.x;
-                y = eye.y;
-                z = eye.z;
-                mtx_set_translate(LC_MTXA, x, y, z);
-            }
+            f32 z, y, x;
+            x = eye.x;
+            y = eye.y;
+            z = eye.z;
+            mtx_set_translate(LC_MTXA, x, y, z);
         }
     }
 
@@ -3058,9 +3052,7 @@ void effect_update_car_thunder03(EffectObject *effect) {
     }
 
     effect->intensity = 0.5f * effect->timer;
-    {
-        t = 0.8f + (0.2f * EFFECT_RAND01());
-    }
+    t = 0.8f + (0.2f * EFFECT_RAND01());
     effect->color.x = (255.0f * (0.5f * (1.0f + t))) / 255.0f;
     effect->color.y = (85.0f * t) / 255.0f;
     effect->color.z = 0.0f;
@@ -4310,27 +4302,25 @@ void effect_update_car_water(EffectObject *effect) {
         effect->state = EFFECT_REMOVE;
     if (camera_is_sphere_visible(&effect->pos.x, 1.0f) == 0)
         effect->state = EFFECT_REMOVE;
-    {
-        effect->vel.x += 0.03 * grav->x;
-        effect->vel.y += 0.03 * grav->y;
-        effect->vel.z += 0.03 * grav->z;
-        effect->vel.x *= 0.94f;
-        effect->vel.y *= 0.94f;
-        effect->vel.z *= 0.94f;
-        effect->pos.x += effect->vel.x;
-        effect->pos.y += effect->vel.y;
-        effect->pos.z += effect->vel.z;
-        factor = 512.0f / (10.0f * effect->scale);
-        effect->rot_vel.x += (s32)(factor * (effect->vel.x + effect->vel.y));
-        effect->rot_vel.y += (s32)(factor * (effect->vel.y + effect->vel.z));
-        effect->rot_vel.z += (s32)(factor * (effect->vel.z + effect->vel.x));
-        effect->rot_vel.x -= effect->rot_vel.x >> 5;
-        effect->rot_vel.y -= effect->rot_vel.y >> 5;
-        effect->rot_vel.z -= effect->rot_vel.z >> 5;
-        effect->rot.x += effect->rot_vel.x;
-        effect->rot.y += effect->rot_vel.y;
-        effect->rot.z += effect->rot_vel.z;
-    }
+    effect->vel.x += 0.03 * grav->x;
+    effect->vel.y += 0.03 * grav->y;
+    effect->vel.z += 0.03 * grav->z;
+    effect->vel.x *= 0.94f;
+    effect->vel.y *= 0.94f;
+    effect->vel.z *= 0.94f;
+    effect->pos.x += effect->vel.x;
+    effect->pos.y += effect->vel.y;
+    effect->pos.z += effect->vel.z;
+    factor = 512.0f / (10.0f * effect->scale);
+    effect->rot_vel.x += (s32)(factor * (effect->vel.x + effect->vel.y));
+    effect->rot_vel.y += (s32)(factor * (effect->vel.y + effect->vel.z));
+    effect->rot_vel.z += (s32)(factor * (effect->vel.z + effect->vel.x));
+    effect->rot_vel.x -= effect->rot_vel.x >> 5;
+    effect->rot_vel.y -= effect->rot_vel.y >> 5;
+    effect->rot_vel.z -= effect->rot_vel.z >> 5;
+    effect->rot.x += effect->rot_vel.x;
+    effect->rot.y += effect->rot_vel.y;
+    effect->rot.z += effect->rot_vel.z;
 }
 /* fzgx:end effect_update_car_water */
 
@@ -4547,7 +4537,6 @@ void effect_update_car_spin_atk(EffectObject *e) {
     f32 scale;
 
     flags = car_get_flags(e->car_index);
-    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (((flags & BODY_SPIN_ATTACK) || (flags & BODY_SIDE_ATTACK)) && BIT_TEST_MSB(e->flags, 18 /* EFFECT_CAR_CAN_SPIN */)) {
         e->timer++;
     } else {
@@ -5208,6 +5197,7 @@ void effect_update_car_break_ball(EffectObject *effect) {
     CarBody *body;
     f32 gain;
     u32 random;
+    f32 level;
     p->rot_vel.x *= 0.98f;
     p->rot_vel.y *= 0.98f;
     body = car_get_body(p->car_index);
@@ -5251,11 +5241,9 @@ void effect_update_car_break_ball(EffectObject *effect) {
     effect_rand_seed = random;
     gain = 0.8f + (0.2f * (((random >> 16) & 0x7fffu) / 32767.0f));
     p->color.x = (255.0f * (0.5f * (1.0f + gain))) / 255.0f;
-    {
-        f32 level = (136.0f * gain) / 255.0f;
-        p->color.y = level;
-        p->color.z = level;
-    }
+    level = (136.0f * gain) / 255.0f;
+    p->color.y = level;
+    p->color.z = level;
 }
 /* fzgx:end effect_update_car_break_ball */
 
@@ -5804,12 +5792,10 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
     effect.type = ET_CAR_THUNDER02;
     effect.view_count_mask = DRAWN_IN_ONE_VIEW;
     effect.rot.x = effect_rand15();
-    {
-        angle_y = effect_rand15();
-        effect.rot.y = angle_y;
-        effect.rot_vel.x = 16.0f + (4096.0f * EFFECT_RAND01());
-        effect.rot_vel.y = 16.0f + (4096.0f * EFFECT_RAND01());
-    }
+    angle_y = effect_rand15();
+    effect.rot.y = angle_y;
+    effect.rot_vel.x = 16.0f + (4096.0f * EFFECT_RAND01());
+    effect.rot_vel.y = 16.0f + (4096.0f * EFFECT_RAND01());
     effect.scale = 3.0f * (0.4f + (0.6f * RAND01()));
     effect.scale_target = 6.0f * (0.8f + (0.2f * RAND01()));
     mathutil_mtxA_set_3x3(mtx);
@@ -5834,23 +5820,19 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
     effect.per_type_vec_b.x = ctrl->vel.x;
     effect.per_type_vec_b.y = ctrl->vel.y;
     effect.per_type_vec_b.z = ctrl->vel.z;
-    {
-        effect_jitter_xy(&effect.per_type_vec_b.x);
-        effect.per_type_vec_b.z += 0.25f * (EFFECT_RAND01() - 0.5f);
-        random = EFFECT_RAND01();
-        size_factor = 0.8f + (0.2f * random);
-        effect.color.x = effect_mul((255.0f * (0.5f * (1.0f + size_factor))) / 255.0f, 1.0f);
-        size_factor = (85.0f * size_factor) / 255.0f;
-        effect.color.y = size_factor;
-        effect.color.z = effect_mul(size_factor, 0.0f);
-    }
+    effect_jitter_xy(&effect.per_type_vec_b.x);
+    effect.per_type_vec_b.z += 0.25f * (EFFECT_RAND01() - 0.5f);
+    random = EFFECT_RAND01();
+    size_factor = 0.8f + (0.2f * random);
+    effect.color.x = effect_mul((255.0f * (0.5f * (1.0f + size_factor))) / 255.0f, 1.0f);
+    size_factor = (85.0f * size_factor) / 255.0f;
+    effect.color.y = size_factor;
+    effect.color.z = effect_mul(size_factor, 0.0f);
 
-    {
-        mathutil_vec_cross_prod(&ctrl->vel, &effect.per_type_vec_b, &cross);
-        effect.dir.x = cross.x + (0.4f * (EFFECT_RAND01() - 0.5f));
-        effect.dir.y = cross.y + (0.4f * (EFFECT_RAND01() - 0.5f));
-        effect.dir.z = cross.z + (0.4f * (EFFECT_RAND01() - 0.5f));
-    }
+    mathutil_vec_cross_prod(&ctrl->vel, &effect.per_type_vec_b, &cross);
+    effect.dir.x = cross.x + (0.4f * (EFFECT_RAND01() - 0.5f));
+    effect.dir.y = cross.y + (0.4f * (EFFECT_RAND01() - 0.5f));
+    effect.dir.z = cross.z + (0.4f * (EFFECT_RAND01() - 0.5f));
     mathutil_vec_normalize_len(&effect.dir);
     effect.per_type_short_a = 24;
     effect_spawn(&effect);

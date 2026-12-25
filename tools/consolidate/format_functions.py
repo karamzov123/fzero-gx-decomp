@@ -62,7 +62,7 @@ def functions(lines):
 
 def flat_lines(lines):
     """Statements that are not deeper than the line that opened their block."""
-    blocks, flat, continued, saved, parens = [], set(), False, [], 0
+    blocks, flat, continued, saved, parens, indent = [], set(), False, [], 0, 0
     for i, line in enumerate(lines):
         text = line.strip()
         if not text:
@@ -76,7 +76,8 @@ def flat_lines(lines):
             elif word.startswith('#endif') and saved:
                 saved.pop()
             continue
-        indent = len(line) - len(line.lstrip())
+        if not continued:
+            indent = len(line) - len(line.lstrip())
         if blocks and not continued and text[0] != '}' and not re.match(r'(case\b.*|default *|\w+ *):', text) \
                 and indent <= blocks[-1]:
             flat.add(i + 1)
@@ -90,7 +91,7 @@ def flat_lines(lines):
     return flat
 
 
-DENSE = re.compile(r'\b(?:if|for|while|switch)\(|,(?=[\w*&(])|[\w\])](?:\+|-|==|!=|<=|>=|&&|\|\||=)(?=[\w(*&])')
+DENSE = re.compile(r'\b(?:if|for|while|switch)\(|,(?=[\w*&(])|[\w\])](?:\+|(?<![0-9]e)-|==|!=|<=|>=|&&|\|\||=)(?=[\w(*&])')
 
 
 def pick(text):

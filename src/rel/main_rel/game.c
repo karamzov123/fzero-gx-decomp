@@ -174,7 +174,7 @@ extern void car_clear_all_start_hold(void);
 extern void car_get_port_cars(s8 *);
 extern void car_set_port_and_camera_slot(s8, s8, s8);
 extern void car_init_models(void *update_manager, void *draw_manager, void *input, u32 count, u32 load_mode);
-extern void *car_get_machine_parameters(s16, s16, void *);
+extern MachineParameterRecord *car_get_machine_parameters(s16, s16, MachineParameterRecord *);
 extern CarBody *car_init_bodies(TaskManager *, TaskManager *, CarLoadEntry *, u32);
 extern void car_create_update_event(void *, TaskManager *, void *);
 extern f32 car_calc_screen_size(void *, s16, u8, f32);
@@ -3574,7 +3574,6 @@ void game_update_racer(CarBody *racer) {
             !(game_rumble_off_port_mask & (1 << idx));
         rumble_enabled = 0;
         if (port_rumbles) {
-            /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if ((BIT_TEST(memcard_game_data.rumble_mask, racer->port))) {
                 rumble_enabled = 1;
             }
@@ -4236,12 +4235,10 @@ void game_preload_car_archives(void) {
    and the table of sound_init. */
 static void game_replay_menu_place(void)
 {
+    f32 h;
     game_menu_y = 450.0f - game_menu_height;
-    {
-        f32 h;
-        h = game_menu_width / 2.0f;
-        game_menu_x = 620.0f - h;
-    }
+    h = game_menu_width / 2.0f;
+    game_menu_x = 620.0f - h;
 }
 
 static const u16 sound_car_slot_values[4] = { 0, 1, 2, 3 };

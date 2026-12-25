@@ -847,7 +847,6 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
     colliding = 0;
     if (scratch < other_scratch && scratch > FLT_EPSILON) colliding = 1;
     if (colliding) {
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (BIT_TEST_MSB(car_a->collision_ignore_mask, car_b->index) || BIT_TEST_MSB(car_b->collision_ignore_mask, car_a->index)) colliding = 0;
     } else {
         coli_ignore_no_more(car_a, car_b);
@@ -882,22 +881,20 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
         car_b->engine_speed += 800.0f * (contact_b.axis_z * impulse_ratio);
         if (car_a->engine_speed < 0.0f) car_a->engine_speed = 0.0f;
         if (car_b->engine_speed < 0.0f) car_b->engine_speed = 0.0f;
-        {
-            scratch = mass_a * impulse_ratio;
-            other_scratch = -mass_b * impulse_ratio;
-            power_a = car_phys_get_hit_power(car_a, car_b->flags & BODY_CPU);
-            power_b = car_phys_get_hit_power(car_b, car_a->flags & BODY_CPU);
-            if (car_a->flags & BODY_ENERGY_OUT) {
-                power_a *= 1.5f;
-                power_b *= 1.2f;
-            }
-            if (car_b->flags & BODY_ENERGY_OUT) {
-                power_b *= 1.5f;
-                power_a *= 1.2f;
-            }
-            impulse_scale_a = power_b * (other_scratch * mass_a);
-            impulse_scale_b = power_a * (scratch * mass_b);
+        scratch = mass_a * impulse_ratio;
+        other_scratch = -mass_b * impulse_ratio;
+        power_a = car_phys_get_hit_power(car_a, car_b->flags & BODY_CPU);
+        power_b = car_phys_get_hit_power(car_b, car_a->flags & BODY_CPU);
+        if (car_a->flags & BODY_ENERGY_OUT) {
+            power_a *= 1.5f;
+            power_b *= 1.2f;
         }
+        if (car_b->flags & BODY_ENERGY_OUT) {
+            power_b *= 1.5f;
+            power_a *= 1.2f;
+        }
+        impulse_scale_a = power_b * (other_scratch * mass_a);
+        impulse_scale_b = power_a * (scratch * mass_b);
         psvec_scale(&normal, impulse_scale_a, &impulse_a);
         psvec_scale(&normal, impulse_scale_b, &impulse_b);
         scaled_impulse.x = 0.95f * (impulse_a.x * car_a->ground_normal.x);
@@ -1011,12 +1008,9 @@ int car_phys_check_restart(CarBody *self, int force) {
         }
         if (!(self->flags & BODY_FINISHED) && self->out_se_played == 0) {
 #if VERSION != VERSION_JPN
-            if (mode_current == MD_STORY && (char)story_progress.chapter == 5) {
-            } else if ((char)story_progress.chapter == 6) {
-            } else
+            if (!(mode_current == MD_STORY && (char)story_progress.chapter == 5) && (char)story_progress.chapter != 6)
 #else
-            if (mode_current == MD_STORY && (char)story_progress.chapter == 6) {
-            } else
+            if (!(mode_current == MD_STORY && (char)story_progress.chapter == 6))
 #endif
             if (self->camera_slot != -1 && !(self->flags & (BODY_CPU | BODY_CPU_CONTROL))) {
                 sound_se_play(SE_CALL_COURSE_OUT);
@@ -1529,8 +1523,6 @@ void car_phys_update_drift_flags(CarBody *self) {
 
 /* fzgx:begin car_phys_calc_course_push */
 /* the track query result a corner's M+0x488[k] pair points at */
-
-/* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
 
 
 #define MINMAX(lo, hi, c)         \

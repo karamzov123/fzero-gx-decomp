@@ -1,3 +1,4 @@
+#include "game/machine_parameters.h"
 #include "game/cup.h"
 #include "game/rand.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
@@ -763,9 +764,9 @@ void main_load_car_data(void) {
         mmu_map_range(calc_mul_sub_add(224, 0x280000, 0xFF953892, 0x153892), (uintptr_t)data, calc_mul_sub_add(60, 400, 0, 576), 0, 0, 3);
 
         /* the 41 machines, last id first, each taking the next name from 0x23801CE0 */
-        name = (char *)(calc_mul_sub_add(458, 0x140000, 0x645892, 0x1C5892) + 0x1CE0);
+        name = (char *)(calc_mul_sub_add(458, 0x140000, 0x645892, 0x1C5892) + offsetof(CarData, machine_names));
         for (i = 0; i < calc_mul_sub_add(10, 8, 54, 15); i++) {
-            machine = (u32 *)(data + calc_mul_sub_add(3, 8, 4, 20) * 0xB4 - i * 0xB4);
+            machine = (u32 *)(data + calc_mul_sub_add(3, 8, 4, 20) * sizeof(MachineParameterRecord) - i * sizeof(MachineParameterRecord));
             for (w = 0, dst = machine; w < 45; dst++, w++) {
                 if (w != 18) {
                     *dst = PPC_LWBRX(machine, w * 4);
@@ -776,12 +777,12 @@ void main_load_car_data(void) {
         }
 
         /* the custom parts from 0x1F04: 25 bodies, 25 cockpits, 25 boosters, all named 0x238053C0 */
-        name = (char *)(calc_mul_sub_add(458, 0x140000, 0x645892, 0x1C5892) + 0x53C0);
-        size = (uintptr_t)data + 0x1F04; /* size is free again: it holds the parts base (retail register order) */
+        name = (char *)(calc_mul_sub_add(458, 0x140000, 0x645892, 0x1C5892) + offsetof(CarData, parts_name));
+        size = (uintptr_t)data + offsetof(CarData, bodies); /* size is free again: it holds the parts base (retail register order) */
         for (j = 0; j < 3; j++) {
-            group = (u8 *)size + j * calc_mul_sub_add(6, 2, j + 7, j + 20) * 0xB4;
+            group = (u8 *)size + j * calc_mul_sub_add(6, 2, j + 7, j + 20) * sizeof(MachineParameterRecord);
             for (i = 0; i < calc_mul_sub_add(2, 6, 7, 20); i++) {
-                part = (u32 *)(group + calc_mul_sub_add(10, 3, 8, 2) * 0xB4 - i * 0xB4);
+                part = (u32 *)(group + calc_mul_sub_add(10, 3, 8, 2) * sizeof(MachineParameterRecord) - i * sizeof(MachineParameterRecord));
                 for (w = 0, dst = part; w < 45; dst++, w++) {
                     if (w != 18) {
                         *dst = PPC_LWBRX(part, w * 4);

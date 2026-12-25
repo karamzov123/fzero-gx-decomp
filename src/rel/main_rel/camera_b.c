@@ -808,7 +808,7 @@ void camera_update_view_preset(GameCamera *cam) {
     }
     if (state->restart_timer > 1) {
         camera_set_view_preset_id(camera, 5);
-    } else if (1 == state->restart_timer) {
+    } else if (state->restart_timer == 1) {
         camera_set_view_preset_id(camera, cam->saved_view_preset);
     } else if (car_get_flags(cam->car_index) & BODY_ENERGY_OUT) {
         camera_set_view_preset_id(camera, 5);

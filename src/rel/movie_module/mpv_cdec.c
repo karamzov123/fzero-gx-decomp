@@ -106,26 +106,24 @@ void MPVCDEC_ReconstructForwardRef(MPVContext *context) {
 void MPVCDEC_ReconstructForward(MPVContext *context) {
     MPVMacroblockSources *sources = &context->sources;
     MPVBlockOffsets block;
+    f64 *output;
 
     MPVCDEC_PredictMacroblock(context, sources->prediction0, &block, &context->frame_buffers.forward, &context->forward_motion);
-    {
-        f64 *output = context->frame_buffers.output_rfb;
-        context->frame_buffers.output_rfb = output + 48;
-        MPVCDEC_AddResidualBlocks(output, sources, context->cbp_mask);
-    }
+    output = context->frame_buffers.output_rfb;
+    context->frame_buffers.output_rfb = output + 48;
+    MPVCDEC_AddResidualBlocks(output, sources, context->cbp_mask);
 }
 
 /* Backward-predicted macroblock. */
 void MPVCDEC_ReconstructBackward(MPVContext *context) {
     MPVMacroblockSources *sources = &context->sources;
     MPVBlockOffsets block;
+    f64 *output;
 
     MPVCDEC_PredictMacroblock(context, sources->prediction0, &block, &context->frame_buffers.backward, &context->backward_motion);
-    {
-        f64 *output = context->frame_buffers.output_rfb;
-        context->frame_buffers.output_rfb = output + 48;
-        MPVCDEC_AddResidualBlocks(output, sources, context->cbp_mask);
-    }
+    output = context->frame_buffers.output_rfb;
+    context->frame_buffers.output_rfb = output + 48;
+    MPVCDEC_AddResidualBlocks(output, sources, context->cbp_mask);
 }
 
 /* Bidirectional macroblock: forward and backward predictions averaged, then the residual. */
@@ -133,14 +131,13 @@ void MPVCDEC_ReconstructBidirect(MPVContext *context) {
     MPVBlockOffsets block;
     MPVPlaneSet *references = &context->frame_buffers.forward;
     MPVMacroblockSources *sources = &context->sources;
+    f64 *output;
 
     MPVCDEC_PredictMacroblock(context, sources->prediction0, &block, &references[0], &context->forward_motion);
     MPVCDEC_PredictMacroblock(context, sources->prediction1, &block, &references[1], &context->backward_motion);
-    {
-        f64 *output = context->frame_buffers.output_rfb;
-        context->frame_buffers.output_rfb = output + 48;
-        MPVCDEC_AverageAddResidualBlocks(output, sources, context->cbp_mask);
-    }
+    output = context->frame_buffers.output_rfb;
+    context->frame_buffers.output_rfb = output + 48;
+    MPVCDEC_AverageAddResidualBlocks(output, sources, context->cbp_mask);
 }
 
 /* Motion-compensates one macroblock from a reference frame into `destination` (six 0x40-byte blocks). */

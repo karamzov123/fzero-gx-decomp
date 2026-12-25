@@ -218,6 +218,7 @@ void cmd_code_poll_pads(void) {
     CmdCodePad *pad;
 
     for (i = 0; i < 4; i++) {
+        u16 old_buttons;
         pad = &cmd_code_pads[i];
         a = 0;
         b = 0;
@@ -310,12 +311,10 @@ void cmd_code_poll_pads(void) {
                 pad->held_frames = 0;
             }
         }
-        {
-            u16 old_buttons = pad->buttons;
-            if (old_buttons != b) {
-                pad->prev_buttons = old_buttons;
-                pad->buttons = b;
-            }
+        old_buttons = pad->buttons;
+        if (old_buttons != b) {
+            pad->prev_buttons = old_buttons;
+            pad->buttons = b;
         }
     }
 }

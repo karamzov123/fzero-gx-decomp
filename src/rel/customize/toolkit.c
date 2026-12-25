@@ -380,7 +380,6 @@ void toolkit_draw(s16 time) {
     font_enable_flags(FONT_PROPORTIONAL);
     font_set_align(TEXT_CENTER);
     font_set_pos(320.0f, 372.0f);
-    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (toolkit_get_tool() == TOOL_SAVE_EMBLEM || toolkit_get_tool() == TOOL_LOAD_EMBLEM || toolkit_get_tool() == TOOL_LOAD_SAMPLE ||
         BIT_TEST_MSB(emblem_maker_get_editor()->flags, 6)) {
         font_set_z(30.0f);
@@ -551,7 +550,6 @@ void toolkit_draw(s16 time) {
         }
 
         /* "Load a sample?" */
-        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (BIT_TEST_MSB(toolkit_state.flags, 1)) {
             p = sprite_default_packet;
             p.image = BMP_COM_WAKU;
@@ -810,7 +808,6 @@ void toolkit_use_clear(EmblemEditor *editor) {
 }
 
 /* the question of the sample list is open */
-/* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
 #define SAMPLE_QUESTION() BIT_TEST_MSB(toolkit_state.flags, 1)
 
 /* 11: load a sample, after a question */

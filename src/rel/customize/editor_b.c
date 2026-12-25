@@ -182,7 +182,6 @@ void color_picker_handle_input(void) {
 
 void color_picker_set_color(GXColor color) {
     color_picker.cur = color;
-    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (BIT_TEST_MSB(color_picker.flags, 2 /* PICKER_CUSTOM_COLOR */)) {
         GXColor prev = {0, 0, 0, 255};
         prev.r = color_picker.custom_color[0];
@@ -275,7 +274,6 @@ void color_picker_draw(s16 time) {
     pkt.x = 564.0f;
     pkt.y = 91.0f;
     pkt.z = 40.0f;
-    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (BIT_TEST_MSB(color_picker.flags, 1 /* PICKER_ON_PALETTE */) && !BIT_TEST_MSB(color_picker.flags, 2 /* PICKER_CUSTOM_COLOR */)) {
         pkt.color.r = color_picker.prev.r * (1.0f - color_picker.color_blend) + color_picker.color_blend * color_picker_palette[color_picker.cursor].r;
         pkt.color.g = color_picker.prev.g * (1.0f - color_picker.color_blend) + color_picker.color_blend * color_picker_palette[color_picker.cursor].g;

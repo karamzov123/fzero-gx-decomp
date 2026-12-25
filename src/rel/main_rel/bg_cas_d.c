@@ -149,9 +149,7 @@ void bg_met_spawn_comet(BgMetComet *comet, s32 on_path) {
         d.x = e->scale.x - e->pos.x;
         d.y = e->scale.y - e->pos.y;
         d.z = e->scale.z - e->pos.z;
-        {
-            mathutil_vec_set_len((e->rot_y >> 7) * (15.0f + 4.0f * RANDF()) / 10.0f, &d, &comet->vel);
-        }
+        mathutil_vec_set_len((e->rot_y >> 7) * (15.0f + 4.0f * RANDF()) / 10.0f, &d, &comet->vel);
         comet->size = 2.0f + 2.0f * RANDF();
         comet->size *= (e->rot_x >> 7) / 10.0f;
     } else {
@@ -344,17 +342,15 @@ void bg_met_draw_comets(BgMetWork *owner) {
                 mathutil_mtxA_rotate_y(mathutil_atan2(end.x, end.z));
                 memset(&sprite, 0, sizeof(sprite));
                 mathutil_mtxA_to_mtx(sprite.mtx);
-                {
-                    flicker = 0.6f + 0.4f * ((u16)effect_rand15() / 32767.0f);
-                    red = 255.0f * (0.5f * (1.0f + flicker));
-                    green = 255.0f * (0.8f * flicker);
-                    blue = 255.0f * (0.3f * flicker);
-                    sprite.color.r = red * comet->alpha;
-                    sprite.color.g = green * comet->alpha;
-                    sprite.color.b = blue * comet->alpha;
-                    sprite.color.a = 0xFF;
-                    sprite.flags |= SPRITE3D_ALWAYS_DRAWN;
-                }
+                flicker = 0.6f + 0.4f * ((u16)effect_rand15() / 32767.0f);
+                red = 255.0f * (0.5f * (1.0f + flicker));
+                green = 255.0f * (0.8f * flicker);
+                blue = 255.0f * (0.3f * flicker);
+                sprite.color.r = red * comet->alpha;
+                sprite.color.g = green * comet->alpha;
+                sprite.color.b = blue * comet->alpha;
+                sprite.color.a = 0xFF;
+                sprite.flags |= SPRITE3D_ALWAYS_DRAWN;
                 bg_met_setup_sprite_tev(0, 1);
                 gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_CLEAR);
                 if (comet->is_on_path) {

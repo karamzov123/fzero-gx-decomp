@@ -979,107 +979,105 @@ void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 width, f32 heigh
     if (width <= 0.0f || height <= 0.0f || src_center_width <= 0.0f || src_center_height <= 0.0f || right_x <= 0.0f || inner_h <= 0.0f || margin_left < 0.0f || margin_right < 0.0f || margin_top < 0.0f || margin_bottom < 0.0f) {
         return;
     }
-    {
-        flags = packet->flags;
-        x_align = flags & 3;
-        switch (x_align) {
-        case 1:
-        default:
-            left_x = packet->x;
-            break;
-        case 2:
-            half = width / 2.0f;
-            left_x = packet->x - half;
-            break;
-        case 3:
-            left_x = packet->x - width;
-            break;
-        }
-        y_align = (flags >> 2U) & 3;
-        switch (y_align) {
-        case 1:
-        default:
-            top_y = packet->y;
-            break;
-        case 2:
-            half = height / 2.0f;
-            top_y = packet->y - half;
-            break;
-        case 3:
-            top_y = packet->y - height;
-            break;
-        }
-        part = *packet;
-        sprite_set_image_rect(&part, packet->image, 0, 0, margin_left, margin_top);
-        part.x = left_x;
-        part.y = top_y;
-        part.flags &= ~SPRITE_ANCHOR_MASK;
-        SprToBuf(&part);
-        part = *packet;
-        sprite_set_image_rect(&part, packet->image, margin_left, 0, src_center_width, margin_top);
-        center_scale_x = right_x;
-        center_scale_x /= src_center_width;
-        part.y = top_y;
-        center_x = left_x + margin_left;
-        part.flags &= ~SPRITE_ANCHOR_MASK;
-        part.x = center_x;
-        part.scale_x *= center_scale_x;
-        SprToBuf(&part);
-        part = *packet;
-        src_right_x = margin_left;
-        src_right_x += src_center_width;
-        sprite_set_image_rect(&part, packet->image, src_right_x, 0, margin_right, margin_top);
-        right_x += center_x;
-        part.y = top_y;
-        part.x = right_x;
-        part.flags &= ~SPRITE_ANCHOR_MASK;
-        SprToBuf(&part);
-        part = *packet;
-        sprite_set_image_rect(&part, packet->image, 0, margin_top, margin_left, src_center_height);
-        center_scale_y = inner_h / src_center_height;
-        part.x = left_x;
-        middle_y = top_y + margin_top;
-        part.flags &= ~SPRITE_ANCHOR_MASK;
-        part.y = middle_y;
-        part.scale_y *= center_scale_y;
-        SprToBuf(&part);
-        part = *packet;
-        sprite_set_image_rect(&part, packet->image, margin_left, margin_top, src_center_width, src_center_height);
-        part.x = center_x;
-        part.y = middle_y;
-        part.scale_x *= center_scale_x;
-        part.scale_y *= center_scale_y;
-        part.flags &= ~SPRITE_ANCHOR_MASK;
-        SprToBuf(&part);
-        part = *packet;
-        sprite_set_image_rect(&part, packet->image, src_right_x, margin_top, margin_right, src_center_height);
-        part.x = right_x;
-        part.y = middle_y;
-        part.scale_y *= center_scale_y;
-        part.flags &= ~SPRITE_ANCHOR_MASK;
-        SprToBuf(&part);
-        part = *packet;
-        src_bottom_y = margin_top + src_center_height;
-        sprite_set_image_rect(&part, packet->image, 0, src_bottom_y, margin_left, margin_bottom);
-        bottom_y = inner_h + middle_y;
-        part.x = left_x;
-        part.y = bottom_y;
-        part.flags &= ~SPRITE_ANCHOR_MASK;
-        SprToBuf(&part);
-        part = *packet;
-        sprite_set_image_rect(&part, packet->image, margin_left, src_bottom_y, src_center_width, margin_bottom);
-        part.x = center_x;
-        part.y = bottom_y;
-        part.scale_x *= center_scale_x;
-        part.flags &= ~SPRITE_ANCHOR_MASK;
-        SprToBuf(&part);
-        part = *packet;
-        sprite_set_image_rect(&part, packet->image, src_right_x, src_bottom_y, margin_right, margin_bottom);
-        part.x = right_x;
-        part.y = bottom_y;
-        part.flags &= ~SPRITE_ANCHOR_MASK;
-        SprToBuf(&part);
+    flags = packet->flags;
+    x_align = flags & 3;
+    switch (x_align) {
+    case 1:
+    default:
+        left_x = packet->x;
+        break;
+    case 2:
+        half = width / 2.0f;
+        left_x = packet->x - half;
+        break;
+    case 3:
+        left_x = packet->x - width;
+        break;
     }
+    y_align = (flags >> 2U) & 3;
+    switch (y_align) {
+    case 1:
+    default:
+        top_y = packet->y;
+        break;
+    case 2:
+        half = height / 2.0f;
+        top_y = packet->y - half;
+        break;
+    case 3:
+        top_y = packet->y - height;
+        break;
+    }
+    part = *packet;
+    sprite_set_image_rect(&part, packet->image, 0, 0, margin_left, margin_top);
+    part.x = left_x;
+    part.y = top_y;
+    part.flags &= ~SPRITE_ANCHOR_MASK;
+    SprToBuf(&part);
+    part = *packet;
+    sprite_set_image_rect(&part, packet->image, margin_left, 0, src_center_width, margin_top);
+    center_scale_x = right_x;
+    center_scale_x /= src_center_width;
+    part.y = top_y;
+    center_x = left_x + margin_left;
+    part.flags &= ~SPRITE_ANCHOR_MASK;
+    part.x = center_x;
+    part.scale_x *= center_scale_x;
+    SprToBuf(&part);
+    part = *packet;
+    src_right_x = margin_left;
+    src_right_x += src_center_width;
+    sprite_set_image_rect(&part, packet->image, src_right_x, 0, margin_right, margin_top);
+    right_x += center_x;
+    part.y = top_y;
+    part.x = right_x;
+    part.flags &= ~SPRITE_ANCHOR_MASK;
+    SprToBuf(&part);
+    part = *packet;
+    sprite_set_image_rect(&part, packet->image, 0, margin_top, margin_left, src_center_height);
+    center_scale_y = inner_h / src_center_height;
+    part.x = left_x;
+    middle_y = top_y + margin_top;
+    part.flags &= ~SPRITE_ANCHOR_MASK;
+    part.y = middle_y;
+    part.scale_y *= center_scale_y;
+    SprToBuf(&part);
+    part = *packet;
+    sprite_set_image_rect(&part, packet->image, margin_left, margin_top, src_center_width, src_center_height);
+    part.x = center_x;
+    part.y = middle_y;
+    part.scale_x *= center_scale_x;
+    part.scale_y *= center_scale_y;
+    part.flags &= ~SPRITE_ANCHOR_MASK;
+    SprToBuf(&part);
+    part = *packet;
+    sprite_set_image_rect(&part, packet->image, src_right_x, margin_top, margin_right, src_center_height);
+    part.x = right_x;
+    part.y = middle_y;
+    part.scale_y *= center_scale_y;
+    part.flags &= ~SPRITE_ANCHOR_MASK;
+    SprToBuf(&part);
+    part = *packet;
+    src_bottom_y = margin_top + src_center_height;
+    sprite_set_image_rect(&part, packet->image, 0, src_bottom_y, margin_left, margin_bottom);
+    bottom_y = inner_h + middle_y;
+    part.x = left_x;
+    part.y = bottom_y;
+    part.flags &= ~SPRITE_ANCHOR_MASK;
+    SprToBuf(&part);
+    part = *packet;
+    sprite_set_image_rect(&part, packet->image, margin_left, src_bottom_y, src_center_width, margin_bottom);
+    part.x = center_x;
+    part.y = bottom_y;
+    part.scale_x *= center_scale_x;
+    part.flags &= ~SPRITE_ANCHOR_MASK;
+    SprToBuf(&part);
+    part = *packet;
+    sprite_set_image_rect(&part, packet->image, src_right_x, src_bottom_y, margin_right, margin_bottom);
+    part.x = right_x;
+    part.y = bottom_y;
+    part.flags &= ~SPRITE_ANCHOR_MASK;
+    SprToBuf(&part);
 }
 
 /* fzgx:end sprite_draw_nine_slice_margins */
