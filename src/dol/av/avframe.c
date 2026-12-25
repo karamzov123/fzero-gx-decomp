@@ -180,8 +180,8 @@ void av_frame_set_default_z_alpha(void) {
 }
 
 s32 av_frame_switch_cpu_fifo(void) {
-    void *fifo;
-    void *cpu_fifo;
+    GXFifoObj *fifo;
+    GXFifoObj *cpu_fifo;
     cpu_fifo = GXGetCPUFifo();
     fifo = av_system_display->fifos[0];
     if (cpu_fifo != fifo) {

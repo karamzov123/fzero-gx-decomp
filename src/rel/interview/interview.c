@@ -93361,7 +93361,7 @@ void interview_update_tv_logo(void) {
 }
 
 void tv_logo_disp(void *context) {
-    void *object;
+    AvModel *object;
     s16 i;
     BgWinGxWork *base;
 
@@ -94434,7 +94434,7 @@ void interview_draw_board(void) {
 
 void interview_draw_board_closeup(void) {
     Rob *rob;
-    void *base;
+    AvModelArchive *base;
     s16 i;
     AvModel *model;
     AvTexture *first;

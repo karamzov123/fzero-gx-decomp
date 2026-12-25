@@ -726,7 +726,7 @@ static inline void InitFontCache(void) {
     s32 count;
     FontGlyph *glyph;
     u8 *start;
-    void *font;
+    OSFontHeader *font;
     StringGroup *group;
     s32 groupIndex;
     char **strings;

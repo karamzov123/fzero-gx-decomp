@@ -277,13 +277,13 @@ GhostFrame *ghost_run_frames;
 
 u8 *ghost_run_keep_flags;
 
-void *ghost_x_spline[5];
+f32 *ghost_x_spline[5];
 
-void *ghost_y_spline[5];
+f32 *ghost_y_spline[5];
 
-void *ghost_z_spline[5];
+f32 *ghost_z_spline[5];
 
-void *ghost_quats[5];
+Quat *ghost_quats[5];
 
 s32 ghost_calc_event;
 
@@ -633,10 +633,10 @@ void ghost_free(void) {
             sprintf(carobj_name, "carobj[%d]\n", i);
             ghost_cars[i] = NULL;
         }
-        ghost_free_ptr(&ghost_x_spline[i], GHOST_LINE(0x381));
-        ghost_free_ptr(&ghost_y_spline[i], GHOST_LINE(0x382));
-        ghost_free_ptr(&ghost_z_spline[i], GHOST_LINE(0x383));
-        ghost_free_ptr(&ghost_quats[i], GHOST_LINE(0x384));
+        ghost_free_ptr((void **)&ghost_x_spline[i], GHOST_LINE(0x381));
+        ghost_free_ptr((void **)&ghost_y_spline[i], GHOST_LINE(0x382));
+        ghost_free_ptr((void **)&ghost_z_spline[i], GHOST_LINE(0x383));
+        ghost_free_ptr((void **)&ghost_quats[i], GHOST_LINE(0x384));
         ghost_free_ptr((void **)&ghost_frame_times[i], GHOST_LINE(0x385));
         ghost_free_ptr((void **)&ghost_xs[i], GHOST_LINE(0x386));
         ghost_free_ptr((void **)&ghost_ys[i], GHOST_LINE(0x387));

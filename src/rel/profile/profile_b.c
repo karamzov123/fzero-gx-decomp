@@ -1172,7 +1172,7 @@ void ProfileMenuDisp(void *context) {
 
 s32 profile_turntable_machine_view_callback(void *context) {
     struct ProfileState *obj = context;
-    void *model;
+    Car *model;
 
     mathutil_mtxA_from_view_look_at_roll(&obj->eye, &obj->target, 0);
     mathutil_mtxA_to_mtxB();
@@ -1419,7 +1419,7 @@ u32 pilot;
 s32 profile_machine_preview_view_callback(void *context) {
     struct ProfileState *obj = context;
     Vec3 offset = { 0.0f, 0.0f, 0.0f };
-    void *model;
+    Car *model;
 
     offset.y = -profile_get_machine_model_height(obj->car);
     mathutil_mtxA_from_view_look_at_roll(&obj->eye, &obj->target, 0);

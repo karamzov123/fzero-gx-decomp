@@ -386,7 +386,7 @@ s32 pilotpoint_result_frame = 0;
 s32 pilotpoint_result_row_y = 0;
 s32 pilotpoint_result_row_count = 0;
 void *pilotpoint_light_buffer = 0;
-void *pilotpoint_machine_get_ring_model = NULL;
+AvModel *pilotpoint_machine_get_ring_model = NULL;
 TaskManager *pilotpoint_calc_event_manager;
 TaskManager *pilotpoint_disp_event_manager;
 s32 pilotpoint_prepare_frame_width;
@@ -419,7 +419,7 @@ s16 pilotpoint_offer_pilot_count;
 s16 pilotpoint_part_model_count;
 s16 pilotpoint_pilot_model_count;
 MachineRecord pilotpoint_preview_record __attribute__((aligned(32)));
-void *pilotpoint_preview_part_models; /* MachineParts records */
+MachineParts *pilotpoint_preview_part_models; /* MachineParts records */
 MachineParts *pilotpoint_offer_part_models;
 RenderView *pilotpoint_offer_part_views;
 RenderView *pilotpoint_offer_pilot_views;

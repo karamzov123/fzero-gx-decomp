@@ -161,7 +161,7 @@ void ADXT_ExecHndl(ADXTHandle *adxt) {
 }
 
 void adxt_stat_decinfo(ADXTHandle *adxt) {
-    void *sjd;
+    AdxSjdHandle *sjd;
     s32 nch;
     s32 sfreq;
     s32 num_loops;
@@ -431,7 +431,7 @@ void adxt_trap_entry(void *object) {
 
 void adxt_trap_entry_lps(void *object) {
     ADXTHandle *p = object;
-    void *obj;
+    AdxSjdHandle *obj;
     u32 loop_start_pos;
     u32 loop_start_offset;
     u32 loop_end_pos;

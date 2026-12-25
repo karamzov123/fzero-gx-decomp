@@ -51,7 +51,7 @@ void UTY_SaveGqr(u32 saved[8]) {
 void UTY_GetMaxFrmNum(const void *data, u32 size, MwsHeaderInf *inf) {
     s32 value;
     s32 result;
-    void *handle;
+    SFHHandle *handle;
     s32 output;
     int i;
 

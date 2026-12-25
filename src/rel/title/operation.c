@@ -1227,7 +1227,7 @@ void operation_watch_main(void) {
     u8 **progress_data;
     s32 i;
     CarBody *machine;
-    void *save_a;
+    CpuDriver *save_a;
     CurveCache *save_f;
     CarProgress *save_g;
     OpCue *cue;
@@ -2347,11 +2347,11 @@ void OperationCardDisp(void *context) {
     f32 projection[7];
     void *cockpit;
     void *booster;
-    void *car;
-    void *card;
-    void *ring1;
-    void *band;
-    void *logo;
+    CarPart *car;
+    AvModel *card;
+    AvModel *ring1;
+    AvModel *band;
+    AvModel *logo;
     f32 a;
     f32 b;
     f32 k;
@@ -2516,7 +2516,7 @@ void license_card_skew_callback(void *draw_packet, void *vertices) {
 
 /* The spinning cursor model: its shadow first, then the model itself. */
 void operation_draw_pointer(s32 x, s32 y) {
-    void *model;
+    AvModel *model;
     f32 scale;
     f32 t;
 

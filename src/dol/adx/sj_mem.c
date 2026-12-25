@@ -28,7 +28,7 @@ typedef struct SJMemory {
     u8 *buffer;
     int buffer_size;
     SJErrorCallback error_callback;
-    void *error_object;
+    struct SJMemory *error_object;
 } SJMemory;
 
 /* A memory stream joint (CRI SJ, version 6.14): a fixed buffer read once from the start. Channel 1 is the data,

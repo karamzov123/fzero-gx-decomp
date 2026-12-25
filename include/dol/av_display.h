@@ -9,7 +9,7 @@ typedef struct AvDisplay {
     void *frameBuffers[2];
     u32 frameCount;
     u32 nextBuffer;
-    void *fifos[2];
+    GXFifoObj *fifos[2];
 } AvDisplay;
 
 extern AvDisplay *av_system_display;

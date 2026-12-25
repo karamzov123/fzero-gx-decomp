@@ -135,7 +135,7 @@ struct MwsPlayer {
     MwsPictureUserConfig internal_picture_user;
     u8 unused_after_internal_picture_user[12];
     MwsPictureUserConfig *picture_user;
-    void *picture_user_buffer;
+    struct MwsPictureUserWork *picture_user_buffer;
     int picture_user_capacity;
     void *picture_user_data;
     int picture_user_size;

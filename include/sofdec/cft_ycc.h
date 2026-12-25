@@ -37,7 +37,7 @@ typedef struct CFTZOutput {
 } CFTZOutput;
 
 typedef struct CFTTiledFrame {
-    void *pixels;
+    u32 *pixels;
     s32 width;
     s32 height;
     s32 block_size;

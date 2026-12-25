@@ -14,7 +14,7 @@ typedef struct ADXFCommandRecord {
     u8 command;
     u8 phase;
     u16 sequence;
-    void *file;
+    struct ADXFFile *file;
     s32 position;
     s32 length;
 } ADXFCommandRecord;

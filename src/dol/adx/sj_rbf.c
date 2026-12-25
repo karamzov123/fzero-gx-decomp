@@ -55,7 +55,7 @@ typedef struct SJRingBuffer {
     s32 extra_size;
     s32 flow_count[2][2];
     SJErrorCallback error_callback;
-    void *error_object;
+    struct SJRingBuffer *error_object;
 } SJRingBuffer;
 
 extern SJRingBuffer sjrbf_obj[256];

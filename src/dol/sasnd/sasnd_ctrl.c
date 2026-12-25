@@ -391,7 +391,7 @@ void SndUpdateMatchingVoices(u16 event, u32 mask) {
 s32 SndAllocVoice(u8 priority) {
     s32 result_index;
     u8 i;
-    void *result;
+    AXVPB *result;
 
     result_index = -1;
     result = AXAcquireVoice(priority & 0xFF, (void (*)(void *))SndVoiceDropCallback, sndState->voiceSerial);

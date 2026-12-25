@@ -264,7 +264,7 @@ void av_system_set_single_frame_buffer(u32 enable) {
 }
 
 void av_system_init_gx(u32 use_second_fifo, u32 fifo_size, u32 use_dst_alpha) {
-    void *fifo_obj;
+    GXFifoObj *fifo_obj;
     void *fifo_mem;
     void *front_buffer;
     void *back_buffer;

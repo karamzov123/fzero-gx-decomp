@@ -63,8 +63,8 @@
 
 /* emb_paste_state: the editor state (0x68 bytes). */
 typedef struct {
-    void *main_event_manager;
-    void *draw_event_manager;
+    TaskManager *main_event_manager;
+    TaskManager *draw_event_manager;
     u16 unused_half;
     s16 disp_event;
     u32 state;  /* state: one bit, cntlzw indexes emb_paste_state_funcs */

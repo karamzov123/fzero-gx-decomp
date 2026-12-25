@@ -1,6 +1,7 @@
 #ifndef SOFDEC_SFD_HANDLE_H
 #define SOFDEC_SFD_HANDLE_H
 
+#include "sofdec/adxt.h"
 #include "types.h"
 #include "sofdec/sfd_header.h"
 #include "sofdec/sfd_header_inf.h"
@@ -466,7 +467,7 @@ typedef struct SfdLibraryWork {
     int buffer_work;
     SfdTransportRegistry transport_registry;
     int reset_in_progress;
-    void *retained_adxt;
+    ADXTHandle *retained_adxt;
     SfdHandle *handles[8];
 } SfdLibraryWork;
 

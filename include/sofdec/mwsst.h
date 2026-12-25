@@ -25,7 +25,7 @@ struct MwsStHandle {
     unsigned char reserved_04[8];
     SJ *stream;
     int audio_stream;
-    void *backend;
+    MwsStHandle *backend;
 };
 
 typedef struct MwsStManager {

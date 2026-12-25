@@ -1016,7 +1016,7 @@ for(i=first;i<=end;i++) {
         break;
     }
     case 22: {
-        void *handle;
+        struct ADXTHandle *handle;
         s32 op, extra, value;
         extra=trigger->third_operand;op=(s32)trigger->first_operand;value=(s32)trigger->second_operand;
         if(extra==0) handle=sound_streams->bgm;

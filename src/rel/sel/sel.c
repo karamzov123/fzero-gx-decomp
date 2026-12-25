@@ -188,7 +188,7 @@ char sel_str_wrong_car_map_col_row[] = "Wrong CarMap col row\n";
 
 /* ---- .bss ---- */
 void *sel_light_buf = 0;
-void *sel_screen_states = 0;
+RaceSelectScreen *sel_screen_states = 0;
 s16 sel_seen_card_mask = 0;
 s16 sel_cards_to_load = 0;
 s8 sel_stream_buffer_free_queued = 0;
