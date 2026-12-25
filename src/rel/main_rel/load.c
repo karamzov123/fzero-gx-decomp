@@ -21,6 +21,7 @@
 #include "rel/main_rel/sprite_api.h"
 #include "dolphin/ar.h"
 #include "minmax.h"
+#include "rel/main_rel/_prolog_api.h"
 
 
 
@@ -51,7 +52,6 @@ typedef struct ArcInfo {
 extern s32 ARCInitHandle(void *header, ArcInfo *info);
 extern s32 ARCConvertPathToEntrynum(ArcInfo *info, const char *path);
 
-extern uintptr_t main_load_stream_buffer[2];
 
 
 

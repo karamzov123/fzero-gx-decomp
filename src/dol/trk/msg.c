@@ -2,9 +2,8 @@
 #include "types.h"
 
 #include "dol/trk/trk_buffer.h"
+#include "dol/nubinit.h"
 
-extern BOOL gTRKBigEndian;
-extern char trk_str_no_buffer_available[];
 
 s32 TRKMessageSend(TRKBuffer *buffer) {
     u32 write_result;

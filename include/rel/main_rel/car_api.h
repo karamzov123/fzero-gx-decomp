@@ -154,4 +154,14 @@ void car_set_override_color(Car *obj, u32 value);
 void car_begin_color_override(uintptr_t value);
 void car_end_color_override(void);
 
+extern const f32 car_enlarged_scales[4];
+extern char *car_code_names[41];
+void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies);
+void car_calc_part_mtxs_from_joints(Car *object, Car *data);
+f32 car_get_alpha(Car *obj);
+void car_draw_main_model(Car *car, s8 index, f32 alpha);
+void car_print_tex_list(struct AvTextureList *table);
+s8 car_get_loaded_lod(Car *car, s8 level);
+void *car_get_garage_record(CarBody *obj);
+
 #endif

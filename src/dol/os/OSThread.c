@@ -9,6 +9,7 @@
 #include "ppc_intrinsics.h"
 #include <dolphin/types.h>
 #include "sdk_addresses.h"
+#include "dolphin/os/OSError.h"
 
 typedef volatile s32 vs32; /* fzgx-allow: S2 SDK state mutated by exception handlers */
 typedef void (*OSSwitchThreadCallback)(OSThread *from, OSThread *to);
@@ -35,8 +36,6 @@ static void DefaultSwitchThreadCallback(OSThread *from, OSThread *to) {
 static OSSwitchThreadCallback SwitchThreadCallback = DefaultSwitchThreadCallback;
 extern u8 _stack_addr[];
 extern u8 _stack_end[];
-extern OSErrorHandler __OSErrorTable[17];
-extern u32 __OSFpscrEnableBits;
 
 AT_EXTERN OSThread *__OSCurrentThread AT_ADDRESS(FZGX_ADDR___OSCurrentThread);
 AT_EXTERN OSThreadQueue __OSActiveThreadQueue AT_ADDRESS(FZGX_ADDR___OSActiveThreadQueue);

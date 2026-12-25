@@ -25,7 +25,6 @@ extern char bitmap_str_lz[4];
 extern const char **bitmap_image_names[188];
 extern u16 *bitmap_image_ids[188];
 
-extern void *OSAllocFromArenaLo(u32, u32);
 s32 bitmap_load_common(BitmapResource *record, s32 heap_id, s32 to_arena, s32 allocate);
 void bitmap_free_common(s32 index, s32 keep_heap);
 void bitmap_create_heap(int index);

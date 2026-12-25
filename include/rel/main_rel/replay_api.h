@@ -30,4 +30,6 @@ void replay_update_input(PadControl *inputs, u8 *out, u8 *mask);
 void ReplayInfoEncode(ReplayState *state);
 void ReplayInfoDecode(ReplayState *state);
 
+u32 replay_read_bits(u8 *stream, u32 *bit_pos, u32 count);
+
 #endif

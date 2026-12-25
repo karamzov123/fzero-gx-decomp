@@ -18,4 +18,8 @@ BOOL DBGRead(u32 offset, u32 *buffer, s32 size);
 BOOL DBGReadMailbox(u32 *value);
 BOOL DBGEXIImm(void *buf, s32 len, u32 type);
 
+/* dol/odemuexi2/DebuggerDriver.c */
+extern u32 db_exi2_mtr_callback;
+extern u8 db_exi2_input_pending;
+
 #endif

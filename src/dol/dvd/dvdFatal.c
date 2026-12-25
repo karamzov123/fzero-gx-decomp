@@ -4,11 +4,10 @@
 #include "types.h"
 #include <types.h>
 #include <dolphin/dvd.h>
+#include "dolphin/os/OSRtc.h"
 
 
 /* --- dol/__DVDStoreErrorCode.c --- */
-extern u32 ErrorCode2Num(u32);
-extern void *__OSLockSramEx(void);
 
 
 /* --- dol/dvdidutils.c --- */

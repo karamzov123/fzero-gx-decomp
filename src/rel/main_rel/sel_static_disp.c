@@ -58,20 +58,18 @@
 #include "rel/main_rel/screen_effect_api.h"
 #include "game/language.h"
 #include "game/car_id.h"
+#include "rel/main_rel/custom_memcard_api.h"
 
 typedef Vec3 SelVec3;
 
 typedef struct { u8 r, g, b, a; } Rgba;
 
 #include "game/game_main.h"
-extern void sprite_draw_now(void *);
-extern u16 bitmap_get_image_height(u32 value);
 
 extern void sels_disp_pilot_name_japanese_fit(s16, s16, s32, s16, s16, int, int, f32, f32);
 #include "game/part_info.h"
 
 extern void sels_get_car_ratings(int index, void* body, void* boost, void* grip, s16 player);
-extern void sprite_set_cell(FontDrawPacket *packet, u32 image, s16 x, s16 y);
 extern void sels_get_custom_car_ratings(s32 car, u8* body, u8* boost, u8* grip, s16 player);
 extern void sels_accel_graph_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices);
 extern int sels_is_player_decided(s16);
@@ -96,9 +94,7 @@ extern void sels_disp_cup_icons(s16, s32, s32);
 extern void sels_disp_course_name(s16);
 extern void sels_disp_window_deco_5_courses(s32, s32);
 extern void sels_disp_course_difficulty(s16);
-extern void sprite_draw_nine_slice(FontDrawPacket *, f32, f32, f32, f32);
 extern void sels_disp_cup_glow(u8 cup, u32 x, u32 y, u32 z, f32 size_scale);
-extern void sprite_additive_callback(const struct FontDrawPacket *packet, struct FontVertex *vertices);
 extern s32 sels_disp_ac_control_icon(s32 draw, s32 x, s32 y, u8 button);
 #include "game/story_progress.h"
 extern void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced);
@@ -883,7 +879,6 @@ char sels_str_debug_star[3] = "*\n";
 
 char sels_str_format_d[3] = "%d";
 
-extern u32 custom_memcard_last_slot[1605];
 extern void sels_disp_machine_config_ac(void *ctx);
 extern void sels_disp_machine_config(void *ctx);
 
@@ -4819,7 +4814,6 @@ char sels_caption_very_light_load[] = "Ultra Light Class";
 char sels_caption_very_light_load_jpn[] = "\222\264\214y\227\312\213\211";
 #endif
 
-extern void sprite_skew_callback(const FontDrawPacket *, FontVertex *);
 /* retail evaluates the scales before the language argument, so they precede it (same registers);
  * sel_static_disp.c's definitions list them later. Both callees still match with this order. */
 /* Parameter order from the call sites: retail evaluates the two scale floats before the

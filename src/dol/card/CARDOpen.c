@@ -4,7 +4,6 @@
 
 
 /* --- dol/CARDOpen.c --- */
-extern DVDDiskID __CARDDiskNone;
 
 
 BOOL __CARDCompareFileName(CARDDir *ent, const char *fileName) {

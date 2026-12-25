@@ -69,4 +69,8 @@ void LSC_Init(void);
 /* dol/adx/lsc_svr.c */
 void lsc_ExecHndl(LSCObject *lsc);
 
+/* dol/adx/lsc_ini.c */
+extern LSCObject lsc_obj[16];
+extern const char *const volatile lsc_build;
+
 #endif

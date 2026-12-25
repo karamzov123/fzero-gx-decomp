@@ -20,7 +20,6 @@
 typedef void (*SPECCallback)(s32, PADStatus *, u32 *);
 typedef void (*PADSamplingCallback)(void);
 
-extern u32 __PADFixBits;
 extern u32 __AIS_Callback;
 extern void (*__AID_Callback)(void);
 

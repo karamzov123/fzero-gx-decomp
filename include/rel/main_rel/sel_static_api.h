@@ -38,4 +38,7 @@ void sels_set_player_rob_motion(s16 slot, s16 id, Rob *rob, Rob *others, s32 onl
 void sels_start_rob_decide_motion(s16 player, s16 car, Rob *rob, Rob *partners, void *wait);
 MachineRecord *sels_get_machine_records(void);
 
+extern u16 sel_own_entry_y;
+extern u16 sel_own_entry_x;
+
 #endif

@@ -69,6 +69,7 @@
 
 #include "game/main_rel/background_tables.h"
 #include "minmax.h"
+#include "rel/main_rel/light_api.h"
 
 typedef struct {
     char *name;
@@ -76,7 +77,6 @@ typedef struct {
     u8 *joints;
 } BackgroundAnimModel;
 
-extern void load_unlock_file(char *path);
 extern AvModelArchive *background_model_archive;
 extern struct AvTextureList *background_texture_list;
 extern void bg_san_spawn_dust(void *pos, f32 scale);
@@ -118,57 +118,12 @@ extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void background_apply_billboard(s32 mode);
 extern void background_pull_mtx_toward_view(Vec3 *center, f32 radius);
 extern void objput_set_add_color_u8(const u32 *);
-extern void objput_draw_model_at_entry(void *obj, s32 index);
 extern void objput_draw_model(void *value);
 extern void background_draw_joint_model(void *model, void *skeleton, void *joint_indices);
-extern void objput_draw_model_geometry(void *value);
 extern void *car_get_progress(s32 index);
 #include "mathutil_data.h"
-extern void objput_draw_model_culled_mtxA(AvModel *);
 extern f32 (**av_disp_get_mtx_table(void))[4];
 
-extern LightPair light_scene_pair_00_null;
-extern LightPair light_scene_pair_01_mute_city;
-extern LightPair light_scene_pair_02_port_town;
-extern LightPair light_scene_pair_03_port_town;
-extern LightPair light_scene_pair_04_big_blue;
-extern LightPair light_scene_pair_05_big_blue;
-extern LightPair light_scene_pair_06_lightning;
-extern LightPair light_scene_pair_07_lightning;
-extern LightPair light_scene_pair_08_sand_ocean;
-extern LightPair light_scene_pair_09_sand_ocean;
-extern LightPair light_scene_pair_10_green_plant;
-extern LightPair light_scene_pair_11_fire_field;
-extern LightPair light_scene_pair_12_fire_field;
-extern LightPair light_scene_pair_13_casino_palace;
-extern LightPair light_scene_pair_14_outer_space;
-extern LightPair light_scene_pair_15_aeropolis;
-extern LightPair light_scene_pair_16_cosmo_terminal;
-extern LightPair light_scene_pair_17_mute_city;
-extern LightPair light_scene_pair_18_mute_city;
-extern LightPair light_scene_pair_19_phantom_road;
-extern LightPair light_scene_pair_20_mute_city;
-extern LightPair light_car_pair_00_null;
-extern LightPair light_car_pair_01_mute_city;
-extern LightPair light_car_pair_02_port_town;
-extern LightPair light_car_pair_03_port_town;
-extern LightPair light_car_pair_04_big_blue;
-extern LightPair light_car_pair_05_big_blue;
-extern LightPair light_car_pair_06_lightning;
-extern LightPair light_car_pair_07_lightning;
-extern LightPair light_car_pair_08_sand_ocean;
-extern LightPair light_car_pair_09_sand_ocean;
-extern LightPair light_car_pair_10_green_plant;
-extern LightPair light_car_pair_11_fire_field;
-extern LightPair light_car_pair_12_fire_field;
-extern LightPair light_car_pair_13_casino_palace;
-extern LightPair light_car_pair_14_outer_space;
-extern LightPair light_car_pair_15_aeropolis;
-extern LightPair light_car_pair_16_cosmo_terminal;
-extern LightPair light_car_pair_17_mute_city;
-extern LightPair light_car_pair_18_mute_city;
-extern LightPair light_car_pair_19_phantom_road;
-extern LightPair light_car_pair_20_mute_city;
 
 static BackgroundNameRule background_big_model_rules[] = {
     {1, "OCE_LIGHTMAP_A"},

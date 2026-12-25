@@ -8,7 +8,6 @@ static u32 lsc_init_cnt;
 LSCObject lsc_obj[16];
 /* read through a volatile lvalue so the access is not optimised away */
 const char *const volatile lsc_build = "\nLSC/GC Ver.2.11 Build:May  9 2003 17:09:53\n";
-extern s32 sjcrs_saved_interrupts[];
 
 extern void LSC_Destroy(void *);
 extern void LSC_EntryErrFunc(void (*)(void *, const char *), void *);

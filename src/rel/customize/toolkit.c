@@ -40,10 +40,7 @@ extern GamePad pad_buttons[4];
 #include "game/game_main.h"
 #include "rel/main_rel/screen.h"
 #include "rel/main_rel/sprite_api.h"
-extern s32 emblem_maker_memcard_visible;
-extern s32 emb_memcard_done;
 
-extern s32 sprite_add_pixels(const FontDrawPacket *packet, u32 format, u16 width, u16 height, void *pixels);
 
 u8 toolkit_get_tool(void);
 void toolkit_set_tool_in_use(void);

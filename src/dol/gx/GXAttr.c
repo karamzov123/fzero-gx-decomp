@@ -7,10 +7,8 @@
 #include "dolphin/hw_regs.h"
 #include "ppc_intrinsics.h"
 
-extern u32 gx_cpu_fifo;
 
 
-extern u32 gx_gp_fifo;
 
 
 static void __GXXfVtxSpecs(void) {

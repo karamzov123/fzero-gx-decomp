@@ -31,6 +31,7 @@
 #include "mathutil_vec_distance_sq.h"
 #include "mathutil_mtxA_set_translate.h"
 #include "game/main_rel/car_types.h"
+#include "rel/main_rel/sprite_api.h"
 extern void av_copy_memcpy_words(void *dst, void *src, s32 size);
 extern u32 burner_clear_color;
 extern u8 result_mode;
@@ -47,7 +48,6 @@ extern f32 burner_flame_floats[16];
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/effect_api.h"
 #include "game/car_id.h"
-extern void sprite_draw_now(void *);
 
 #include "game/main_rel/burner_types.h"
 

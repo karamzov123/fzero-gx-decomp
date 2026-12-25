@@ -2,9 +2,9 @@
 #include "msl/math_functions.h"
 #include "sasnd/sasnd.h"
 #include "dolphin/os/OSInterrupt.h"
+#include "dolphin/ax.h"
 
 extern void AXFreeVoice(void *);
-extern void AXSetVoiceState(void *, u16);
 
 s32 SndCalcNoteLevel(SndNote *note, u8 bankIndex);
 

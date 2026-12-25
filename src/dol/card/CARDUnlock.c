@@ -6,7 +6,6 @@
 #include <dolphin/os/OSCache.h>
 #include <dolphin/os/OSTime.h>
 
-DSPTaskInfo *DSPAddTask(DSPTaskInfo *task);
 
 extern CARDControl __CARDBlock[2];
 

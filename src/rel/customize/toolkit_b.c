@@ -96,23 +96,17 @@ extern s32 sels_stock_car_ratings[41][3];
 extern s16 customize_owned_car_count;
 extern s16 customize_owned_cars[41];
 extern s16 customize_owned_car_list_count;
-extern void sprite_add_mask(const FontDrawPacket *src);
-extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
-extern void sprite_use_mask(FontDrawPacket *);
 extern void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GXColor color, FontVertexCallback callback, f32 alpha);
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);
 #else
 extern f32 mathutil_sin(s32);
 #endif
-extern void sprite_draw_nine_slice(void *, f32, f32, f32, f32);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 void customize_draw_base(void);
 extern void car_draw(void *, s8, void *, s16, u8, f32);
 extern void objput_draw_model(void *);
-extern void objput_draw_model_at_entry(void *obj, s32 index);
-extern void sprite_draw_nine_slice_margins(void *, f32, f32, f32, f32, f32, f32);
 s32 customize_color_change_view_callback(void *context);
 extern s32 customize_is_garage_slot_changed(s16);
 void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot);

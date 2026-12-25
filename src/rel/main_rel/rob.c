@@ -43,6 +43,7 @@
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/driver_api.h"
 #include "game/chara_id.h"
+#include "rel/main_rel/camera_api.h"
 
 /* A model file a character wears or carries besides its own models. */
 typedef struct {
@@ -69,7 +70,6 @@ typedef struct RobFlame {
 
 struct ADXTHandle;
 void rob_set_motion(Rob *rob, RobSlot *slot, s32 motion); /* see game/rob_motion.h */
-extern void camera_setup_view_mtx(void *);
 extern void offset_table_relocate(void *archive);
 #ifdef __MWERKS__
 extern char *strtable_get(StringTable *table, u16 index);
@@ -84,8 +84,6 @@ extern void skl_blend_to_motion(Skeleton *skeleton, const MotionRange *range, u1
 extern void skl_blend_to_motion(Skeleton *skeleton, const MotionRange *range, u32 motion, u16 blend, u32 flags);
 #endif
 extern void skl_aim_joint_at(Skeleton *skeleton, u32 joint, Vec3 *target);
-extern void objput_queue_model(AvModel *);
-extern void objput_queue_model_at_entry(AvModel *, s32);
 extern void av_load_init_archive_textures(AvModelArchive *archive, struct AvTextureList *textures);
 extern void av_load_free_texture_list(struct AvTextureList *textures);
 extern f32 (**av_disp_get_mtx_table(void))[4];

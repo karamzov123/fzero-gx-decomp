@@ -145,7 +145,6 @@ extern void screen_effect_free(ScreenEffect *effect);
 extern void screen_effect_draw_glow(void);
 extern void screen_effect_setup_noise(ScreenEffect *effect);
 extern void screen_effect_draw_depth_grid(const Vec3 *corners, const DepthGridRect *rect, const DepthGridCopyRect *copy_rect);
-extern void sprite_load_mask_stage(FontDrawPacket *packet, u32 tev_stage, u32 tex_coord, u32 tex_map, u32 tex_mtx);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void gx_cache_invalidate(void);
 extern void gx_cache_set_tev_swap_mode_table(s32 index, s32 red, s32 green, s32 blue, s32 alpha);

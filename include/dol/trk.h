@@ -1,6 +1,7 @@
 #ifndef DOL_TRK_H
 #define DOL_TRK_H
 
+#include "dol/trk/circle_buffer.h"
 #include "msl/file.h"
 #include "dol/trk/trk_buffer.h"
 #include "types.h"
@@ -153,5 +154,22 @@ void TRKTargetSetInputPendingPtr(void *ptr);
 /* dol/trk/usr_put.c */
 s32 usr_puts_serial(const char *str);
 void usr_put_initialize(void);
+
+/* dol/trk/CircleBuffer.c */
+s32 CircleBufferReadBytes(CircleBuffer *cb, uintptr_t dest, u32 length);
+s32 CircleBufferWriteBytes(CircleBuffer *cb, void *src, u32 length);
+void CircleBufferInitialize(CircleBuffer *cb, uintptr_t buffer, u32 size);
+u32 CBGetBytesAvailableForRead(CircleBuffer *cb);
+/* dol/trk/dolphin_trk_glue.c */
+extern const u8 EndofProgramInstruction[4];
+extern u8 TRK_Use_BBA;
+/* dol/trk/msgbuf.c */
+extern TRKBuffer gTRKMsgBufs[3];
+extern const char trk_str_no_buffer_available[29];
+/* dol/trk/serpoll.c */
+extern void *gTRKInputPendingPtr;
+extern u32 gTRKFramingState[6];
+/* dol/trk/targimpl.c */
+extern u8 gTRKRestoreFlags[9];
 
 #endif

@@ -442,7 +442,6 @@ int AXRNA_GetNumData(AXRNAHandle *handle) {
 /* --- dol/AXRNA_SetPlaySw.c --- */
 void AXRNA_SetPlaySw(AXRNAHandle *handle, int enabled);
 
-void AXSetVoiceState(AXVPB *voice, unsigned short state);
 
 void AXSetVoiceAddr(AXVPB *voice, AXPBADDR *address);
 

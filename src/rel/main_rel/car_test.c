@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "dol/mathutil_angle.h"
 #include "dolphin/gx/GXLightObj.h"
 #include "rel/main_rel/_prolog_c_api.h"
@@ -25,7 +26,6 @@
 
 
 
-extern void *av_copy_memset_lc(void *dst, int value, u32 size);
 extern s8 car_get_lod_model_count(Car *car, s8 lod);
 void car_test_init_cars(Car *cars);
 void car_test_init_lights(CarTestLight *lights);
@@ -43,8 +43,6 @@ extern void objput_draw_model(void *);
 extern void avline_draw_seg_color(Vec3 *, Vec3 *, GXColor *);
 extern void car_draw_main_model(Car *, s8, f32);
 extern void car_calc_part_mtxs_from_joints(Car *, Car *);
-extern void av_material_set_specular_scale(f32, f32, f32);
-extern void av_material_set_texture_enable(u32);
 
 /* one pad's button words */
 extern GamePad pad_buttons[4];
@@ -53,7 +51,6 @@ extern char *car_code_names[];
 extern void car_print_tex_list(struct AvTextureList *);
 extern void car_draw_model_tex_info(CarModel *, u8, s16, s16, u32, f32);
 extern u32 av_disp_calc_tex_size(struct AvTextureList *);
-extern u32 av_disp_calc_vtx_num(AvModelArchive *);
 
 extern void car_free_array(void *, s8);
 void car_draw_emblem_part_common(void *car, u32 part, u32 flags, f32 alpha);
@@ -62,10 +59,8 @@ void car_draw_emblem_part_common(void *car, u32 part, u32 flags, f32 alpha);
 #define DEG_TO_S16(deg) ((s16)(182.04445f * (deg)))
 
 
-extern u32 av_system_flags;
 
 extern void avline_draw_strip_color(u16 n, Vec3 *pts, GXColor *c);
-extern void av_disp_draw_model(void *);
 extern void light_load_spec(Vec3 *v);
 extern void GXInitLightPos(GXLightObj *lt, f32 x, f32 y, f32 z);
 extern void GXInitLightDir(GXLightObj *lt, f32 x, f32 y, f32 z);
@@ -73,7 +68,6 @@ extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
 extern void GXInitLightColor(GXLightObj *lt_obj, GXColor color);
 extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
 extern void light_load_obj(GXLightObj *lt, s32 id);
-extern void av_material_set_ambient_color(f32 r, f32 g, f32 b);
 
 /* fzgx:begin car_test_init */
 /* Screens, in the order of mode_names. */

@@ -159,4 +159,14 @@ s32 CARDGetXferredBytes(s32 chan);
 s32 __CARDGetStatusEx(s32 chan, s32 fileNo, void *out);
 s32 __CARDSetStatusExAsync(s32 chan, s32 fileNo, CARDDir *src, CARDCallback callback);
 
+/* dol/card/CARDBios.c */
+extern DVDDiskID __CARDDiskNone;
+u16 __CARDSetFontEncode(u16 encode);
+/* dol/card/CARDDelete.c */
+s32 CARDDelete(u32 chan, void *fileName);
+/* dol/card/CARDNet.c */
+extern u16 __CARDVendorID;
+/* dol/card/CARDRename.c */
+s32 CARDRename(s32 chan, const char *oldName, const char *newName);
+
 #endif

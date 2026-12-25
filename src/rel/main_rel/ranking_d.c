@@ -122,7 +122,6 @@ int bitmap_cache_load(int id) {
 #include "game/rand.h"
 
 #include "game/game_main.h"
-extern s32 load_unlock_file(void *object);
 
 void bitmap_cache_close(int index) {
     BitmapCache *entry;

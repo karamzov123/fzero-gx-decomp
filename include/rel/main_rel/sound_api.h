@@ -69,4 +69,16 @@ void sound_streams_pause(void);
 void sound_streams_resume(void);
 void sound_play_reverse_and_lap_se(u32 car, u8 unused_value, CarProgress *state);
 
+extern u8 sound_car_sounds_enabled;
+extern s8 sound_car_slot_count;
+extern u32 sound_prev_car_flags[4];
+extern u8 sound_prev_car_laps[4];
+extern u8 sound_cars_by_distance[36];
+extern u32 sound_pending_flags;
+extern u8 sound_race_bgm_pending;
+extern u8 sound_fail_bgm_pending;
+extern u8 sound_streams_disabled;
+extern u8 sound_starter_se_played;
+void sound_play_se_at_pos(u32 sound_id, Vec3 *pos);
+
 #endif

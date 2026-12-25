@@ -57,9 +57,8 @@
 #include "game/mode.h"
 
 #include "game/system_cursor.h"
+#include "rel/main_rel/ghost_api.h"
 extern u8 debug_save_buffer[];
-extern s32 memcard_enabled;
-extern u32 ghost_title_exit_count;
 #include "game/sound_streams.h"
 
 #include "game/game_main.h"
@@ -75,13 +74,9 @@ extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 
 #define FRAMES(n) (n)
 #endif
 extern void game_init_race_state(void *, u8, u8, u8, u8, u8, u32);
-extern void game_get_race_state(RaceState *);
 #ifdef __MWERKS__
 #else
 #endif
-extern void bitmap_preload(s32 index);
-extern u16 bitmap_get_image_height(u32);
-extern s32 sprite_draw_now(FontDrawPacket *);
 #if VERSION == VERSION_JPN
 extern s32 prog_update_question(void);
 #define GAME_DATA_READY() prog_update_question()

@@ -16,7 +16,6 @@
 #include "rel/main_rel/sound_api.h"
 
 extern void (*av_frame_set_timeout_callback(void (*callback)(void)))(void);
-extern u8 game_reset_saved_data[4];
 
 ResetState reset_state;
 

@@ -35,4 +35,16 @@ void bg_win_gx_hide_podium(void);
 void bg_win_gx_hide_podium_spot(void);
 s32 bg_win_gx_register_model(s32 kind, AvModelEntry *entry);
 
+extern u32 bg_win_gx_cleared_work[16];
+extern const u8 game_race_points_by_place[32];
+extern const u16 game_pilot_points_by_place[];
+extern const u16 game_pilot_points_by_place_small_race[];
+extern const u16 game_pilot_points_by_destroy_count[];
+extern const u16 ranking_vs_points[];
+extern const u16 ranking_gp_prize_tickets[4][5][6];
+extern const u16 game_class_machine_stocks[];
+extern const u16 ranking_gp_prize_parts[4][5][2];
+extern const u16 ranking_special_parts[4];
+extern const u16 ranking_prize_parts[6][3];
+
 #endif

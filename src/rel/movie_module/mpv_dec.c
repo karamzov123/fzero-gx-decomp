@@ -3,17 +3,10 @@
 #include "byte_order.h"
 #include "sofdec/sj.h"
 #include "sofdec/mpv_context.h"
+#include "sofdec/mpv_lib.h"
 
 extern void SJ_SplitChunk(const SJCK *, s32, SJCK *, SJCK *);
-extern s16 *mpvvlc_mbai_b_0;
-extern s16 *mpvvlc_mbai_b_1;
-extern s16 *mpvvlc_b_mbtype;
-extern s16 *mpvvlc_cbp;
 extern s32 mpvdec_MotionSub(MPVBitReader *state, MPVMotionInfo *motion, s32 *out, s32 *base);
-extern s16 *mpvvlc_mbai_i_0;
-extern s16 *mpvvlc_mbai_i_1;
-extern s16 *mpvvlc_motion_0;
-extern s16 *mpvvlc_motion_1;
 
 static inline void mpvdec_CallMacroblockCallback(MPVContext *context) {
     void (*callback)(void *) = (void (*)(void *))context->condition_state.conditions[8];
@@ -37,9 +30,6 @@ static inline void mpvdec_InitMacroblockReader(const u8 *data, int extra_offset,
     }
 }
 
-extern s16 *mpvvlc_mbai_p_0;
-extern s16 *mpvvlc_mbai_p_1;
-extern s16 *mpvvlc_p_mbtype;
 
 void mpvdec_DecodeIMacroblocks(MPVContext *context, SJ *stream) {
     SJCK rest_chunk_a;

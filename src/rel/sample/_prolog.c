@@ -1,7 +1,6 @@
 #include "dol/av.h"
 #include "dolphin/dvd.h"
 extern int DVDOpen(const char *, DVDFileInfo *);
-extern int DVDClose(DVDFileInfo *);
 #include "types.h"
 #include "byte_order.h"
 #include "dolphin/os/OSArena.h"
@@ -17,7 +16,6 @@ extern int prolog_calc_constant(int, int, int, int);
 struct PrologModule { u8 pad[0x20]; u32 bss_size; u8 pad24[0x10]; u32 entry; u8 pad38[0x10]; u32 fix_size; };
 struct PrologName { u8 pad0[0x8]; u16 name_half; u8 pad0A[0xA]; u32 name_word; };
 extern u32 sample_lz_decode(void *,void *);
-extern struct PrologModule *OSAllocFromArenaLo(u32,u32);
 extern u32 OSLinkFixed(struct PrologModule *,void *);
 u32 _prolog(void) {
     const char *magic;

@@ -12,6 +12,7 @@
 #include "rel/main_rel/screen.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/enemy_ctrl_api.h"
+#include "rel/main_rel/sprite_api.h"
 
 /* _prologue */
 typedef signed short s16;
@@ -37,7 +38,6 @@ typedef signed char s8;
 
 /* The result is an int for its callers: hud_draw_rank and hud_draw_rank_ac use r3 as it is (no clrlwi), and face.c and
  * accessory.c declare u32 too. Retail's body (lbz, blr) fits both types. game.c still defines it as u8. */
-extern void sprite_calc_pulse_colors(u32, f32, u8, GXColor *, GXColor *);
 
 EfbPeekState efb_peek_state = {
     0, 320, 240, 240, 0, 25, 25, 6, 100, 100, 0xFF000000

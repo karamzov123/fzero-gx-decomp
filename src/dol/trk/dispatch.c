@@ -21,8 +21,6 @@ enum {
     kDSStop = 0x1A
 };
 
-extern TRKBuffer gTRKMsgBufs[3];
-extern u32 gTRKFramingState[6];
 static const char trk_str_dispatch_command[] __attribute__((aligned(16))) = "Dispatch command 0x%08x\n";
 static const char trk_str_dispatch_complete[] __attribute__((aligned(4))) = "Dispatch complete err = %ld\n";
 

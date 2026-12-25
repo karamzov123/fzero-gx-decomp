@@ -8,7 +8,6 @@
 #include "dolphin/SISteering.h"
 
 SISteeringControl si_steering_control[4];
-extern u32 si_steering_enabled_bits;
 
 
 u32 __SISteeringTransfer(u32 channel, u32 outputBytes, u32 inputBytes, void (*proc)(s32));

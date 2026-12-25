@@ -1,6 +1,7 @@
 #ifndef DOLPHIN_OS_OSINTERNAL_H
 #define DOLPHIN_OS_OSINTERNAL_H
 
+#include "dolphin/os/OSTime.h"
 #include "dolphin/os/OSContext.h"
 #include "dolphin/os/OSInterrupt.h"
 #include "dolphin/os/OSThread.h"
@@ -39,5 +40,12 @@ void OSFreeToHeapFileLine(int heap, void *ptr, const char *file, int line);
 long OSResizeAlloc(void *ptr, u32 size);
 long OSGetHeapSize(int heap);
 long OSGetAllocCellSize(void *ptr);
+
+/* dol/os/OS.c */
+extern BOOL __OSInIPL;
+extern OSTime __OSStartTime;
+extern BOOL __OSIsGcam;
+extern void *__OSSavedRegionEnd;
+extern void *__OSSavedRegionStart;
 
 #endif

@@ -8,9 +8,6 @@
 
 /* The C follows zeldaret/tp (CC0, state/sdkimports/licenses/tp.txt). */
 
-extern AXVPB *__AXGetStackHead(u32 index);
-extern void __AXPushCallbackStack(AXVPB *p);
-extern void __AXPushFreeStack(AXVPB *p);
 
 static u32 __AXSrcCycles[5] = {
     0x00000DF8,

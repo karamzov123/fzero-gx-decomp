@@ -57,8 +57,6 @@ u8 disc_error_in_poll_callback;
 #endif
 
 extern BOOL DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, DVDCallback callback, s32 prio);
-extern u32 OSLoadFont(OSFontHeader *, void *);
-extern void *OSAllocFromArenaLo(u32, u32);
 extern void (*av_frame_set_timeout_callback(void (*)(void)))(void);
 s32 disc_error_is_wide_char(u8 *str);
 void disc_error_check(void);

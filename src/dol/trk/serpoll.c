@@ -10,7 +10,6 @@ typedef struct InitData {
     s32 msgBufID;
 } InitData;
 
-extern TRKBuffer gTRKMsgBufs[3];
 u32 gTRKFramingState[6] __attribute__((aligned(8)));
 void *gTRKInputPendingPtr;
 extern char trk_str_dispatch_command[];

@@ -26,7 +26,6 @@ typedef void (*DVDLowCallback)(u32 intType);
 
 /* The error path uses the linker-backed alias of the DI register bank. */
 extern vu32 __DVDRegs[16];
-extern OSThreadQueue __DVDThreadQueue;
 typedef void (*DVDOptionalCommandChecker)(DVDCommandBlock *block, DVDLowCallback cb);
 
 

@@ -9,7 +9,6 @@ static f32 *ahxSynthWindow = 0;
 static f32 *ahxSynthMatrixAligned = 0;
 AhxSynth *ahxSynthSlots[16];
 u32 ahxSynthTimes[6];
-extern f32 ahxSynthWindowTable[];
 /* 64 rows of 32 coefficients followed by room for in-place alignment. */
 static f32 ahxSynthMatrix[64 * 32 + 32] = {
     0.707106829f, -0.707106829f, -0.707106829f, 0.707106829f, 0.707106829f, -0.707106829f, -0.707106829f, 0.707106829f,
@@ -269,7 +268,6 @@ static f32 ahxSynthMatrix[64 * 32 + 32] = {
     -0.671558976f, -0.803207517f, 0.514102817f, 0.903989315f, -0.336889893f, -0.970031321f, 0.146730497f, 0.99879539f,
     0.0490676686f, -0.989176512f, -0.242980197f, 0.941544116f, 0.427555114f, -0.857728601f, -0.59569931f, 0.740951121f,
 };
-extern AhxSynthFn ahxSynthWindowFuncs[16];
 
 void AhxSynthDestroy(AhxSynth *synth) {
     s32 index = synth->index;

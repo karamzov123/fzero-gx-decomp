@@ -20,4 +20,8 @@ void render_fill_view(GXColor *color);
 void mathutil_mtx_quat_slerp(void *first, f32 amount, void *second, void *out);
 s32 tv_scale_frame_count(u32 frames);
 
+/* dol/render/render_clear.c */
+extern GXColor render_clear_color;
+extern s32 render_clear_color_claimed;
+
 #endif

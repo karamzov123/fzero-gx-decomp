@@ -22,7 +22,6 @@
 /* PAL keeps the menu language in the saved progress. */
 #include "game/game_main.h"
 #endif
-extern u16 story_seen_chapters;
 
 #include "types.h"
 #include "rel/main_rel/globals.h"

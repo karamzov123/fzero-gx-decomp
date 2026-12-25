@@ -2,7 +2,6 @@
 #include "msl/string.h"
 #include "dol/ahx.h"
 
-extern u32 ahxBitMasks[];
 AhxBits ahxBitsSlots[8];
 u32 ahxBitsReadCount;
 

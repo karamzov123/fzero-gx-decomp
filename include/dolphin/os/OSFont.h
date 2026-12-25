@@ -30,4 +30,7 @@ typedef struct OSFontHeader {
     u8 code3_intensity;
 } OSFontHeader;
 
+/* dol/os/OSFont.c */
+u32 OSLoadFont(OSFontHeader *fontData, void *temp);
+
 #endif

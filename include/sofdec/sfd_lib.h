@@ -167,4 +167,7 @@ void SFTST_Calc(SFTST_Work *work, SFTST_Time *master, SFTST_Time *sample, SFTST_
 /* rel/movie_module/sfd_uo.c */
 int SFD_SetUsrSj(SfdHandle *handle, int channel, SJ *stream_joint, SfdBufferHandleFn callback);
 
+/* rel/movie_module/sfd_ply.c */
+extern const intptr_t SFPLY_cond_dfl[102];
+
 #endif

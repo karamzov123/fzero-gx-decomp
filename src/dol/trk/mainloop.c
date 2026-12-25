@@ -17,7 +17,6 @@ typedef u32 NubEventID;
 
 
 
-extern void *gTRKInputPendingPtr;
 
 
 

@@ -34,7 +34,6 @@ extern u8 result_mode;
 #include "game/game_main.h"
 #include "font_color.h"
 #include "rel/main_rel/ranking_api.h"
-extern void sprite_draw_nine_slice(void *, f32, f32, f32, f32);
 extern int memcard_is_card_inserted(s32 index);
 extern void memcard_make_file_comment(int, void *);
 extern void memcard_start_request(u8, u8, MemcardRequest *);

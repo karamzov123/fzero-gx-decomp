@@ -33,15 +33,13 @@
 #include "mathutil_lc.h"
 #include "mathutil.h"
 #include "version.h"
+#include "rel/main_rel/camera_api.h"
 
 typedef Vec3 Vec;
 
 extern void sound_send_track_command(s32, u32, s32);
 extern s8 car_get_count(void);
 extern s8 car_get_camera_slot(s32 index);
-extern u8 free_camera_editor_open;
-extern s32 camera_get_view_kind(s32 value);
-extern f32 free_camera_ease[6];
 extern CarBody *car_get_body(s32 index);
 #include "mathutil_data.h"
 #include "game/scene_work.h"
@@ -51,7 +49,6 @@ extern u8 sound_scene_is_active;
 extern u8 sound_car_sounds_enabled;
 extern void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max);
 extern void car_get_pos(s32, Vec3 *);
-extern s32 camera_compare_car_dist(const u8 *lhs_index, const u8 *rhs_index);
 extern u32 car_get_flags(s32 index);
 extern f32 car_get_engine_speed(s32 index);
 extern void sound_calc_car_doppler_pitch(s32 index, u8 engine_pitch, u8 view, s8 *pitch, s8 *fine);
@@ -59,21 +56,12 @@ extern void sound_play_car_engine_start_se(s32 car);
 extern u32 car_get_surface_flags(s32 index);
 extern f32 car_get_speed(s32 index);
 extern void sound_play_reverse_and_lap_se(u32, u8, CarProgress *);
-extern void game_get_race_state(RaceState *);
 extern s8 sound_car_slot_count;
 extern u32 sound_prev_car_flags[4];
 extern u8 sound_prev_car_laps[4];
 extern u8 sound_cars_by_distance[];
 #include "rel/main_rel/task_manager.h"
 extern void camera_reset_view(void *, f32);
-extern void game_camera_stop_shake(s16 index);
-extern s16 camera_get_view_car(s32 value);
-extern u32 camera_get_view_flags(u32);
-extern s32 camera_get_viewport_scale(s32 view, f32 *scale_x, f32 *scale_y);
-extern void camera_update_car_sounds(void);
-extern void CameraExec(void *context);
-extern void CameraDisp(void *context);
-extern void camera_setup_view_mtx(CameraState *);
 extern u8 sound_calc_car_volume_and_pan(u32 index, s8 *, s8 *, u8 *);
 #ifdef __MWERKS__
 extern void sound_update_car_air_and_drift_sounds(u32, u32, u8, u8);
@@ -177,9 +165,6 @@ u8 camera_get_3p_layout(void) {
     return value;
 }
 
-extern void camera_setup_car_views(s8);
-extern void camera_setup_live_views(s8);
-extern void camera_setup_fix_view(s8);
 extern void GameCameraExec(void *cam);
 
 static inline void add_exec_event(CameraManager *manager, s16 id) {

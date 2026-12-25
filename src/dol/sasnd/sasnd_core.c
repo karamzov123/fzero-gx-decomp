@@ -69,19 +69,12 @@ typedef struct SndFileChunk {
 #endif
 
 extern BOOL DVDOpen(char *, DVDFileInfo *);
-extern BOOL DVDClose(DVDFileInfo *);
-extern u32 AXFXReverbHiShutdown(void *);
-extern u32 AXFXReverbStdShutdown(void *);
 #if VERSION == VERSION_PAL
-extern u32 AXFXReverbHiShutdownDpl2(void *);
 #endif
-extern s32 AXFXChorusShutdown(void *);
-extern int AXFXDelayShutdown(void *);
 #if VERSION == VERSION_PAL
 #else
 #endif
 
-extern const s16 *const snd_wave_table_ptr;
 /* The TU is built with deferred inlining, which emits functions and .bss objects from the last to the first, so
  * both stand here in the reverse of their address order. */
 SndState snd_state_storage;

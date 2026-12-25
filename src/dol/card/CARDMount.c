@@ -19,7 +19,6 @@ OSSramEx *__OSLockSramEx();
 
 
 /* --- dol/IsCard.c --- */
-extern u16 __CARDVendorID;
 
 static u32 card_sector_size_table[8] = {
     0x00002000U, 0x00004000U, 0x00008000U, 0x00010000U, 0x00020000U, 0x00040000U, 0x00000000U, 0x00000000U

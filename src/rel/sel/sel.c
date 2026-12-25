@@ -91,11 +91,7 @@ extern u8 sel_half_size_views[0x18];
 
 extern s32 car_map_find_car(s16 *, s16 *, s16, u32, CarMapCell *, s16, s16);
 extern u32 load_queue_set_stream_buffer(uintptr_t buffer, u32 size);
-extern void load_queue_set_aram_cursor(u32);
-extern void bitmap_preload(s32);
-extern void load_queue_reset_stream_buffer(void);
 extern void sels_update_player_wait(void *);
-extern s32 load_unlock_file(const char *path);
 extern void bitmap_destroy_heap(s32);
 
 /* functions of this file used before their definition */
@@ -386,10 +382,8 @@ RenderView sel_rob_views[4];
 
 extern void car_map_init_sel(s16 *, s16, CarMapCell *, s16, s16);
 extern void sels_set_machine_records(void *);
-extern s32 memcard_enabled;
 #include "game/game_main.h"
 extern u8 sel_record_course_id;
-extern u32 pad_si_types[4];
 extern int car_map_is_car_available(s16, CarMapCell *, s16, s16);
 extern void sels_init_machine_config(u8 *, void *, void *, s32 *, void *, s32 *);
 s32 sel_changes_car_map;

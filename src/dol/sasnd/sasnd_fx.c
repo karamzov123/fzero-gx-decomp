@@ -4,21 +4,8 @@
 
 extern void AXRegisterAuxACallback(void *, void *);
 extern void AXRegisterAuxBCallback(void *, void *);
-extern u32 AXFXReverbStdShutdown(void *);
-extern u32 AXFXReverbHiShutdown(void *);
-extern s32 AXFXChorusShutdown(void *);
-extern s32 AXFXDelayShutdown(void *);
-extern u32 AXFXReverbStdInit(void *);
-extern u32 AXFXReverbHiInit(void *);
-extern void AXFXReverbHiCallback(void *, void *);
-extern s32 AXFXChorusInit(void *);
 extern void AXFXChorusCallback(void *bufferUpdate, void *chorus);
-extern void AXFXDelayInit(void *);
-extern void AXFXDelayCallback(void *, void *);
 #if VERSION == VERSION_PAL
-extern s32 AXFXReverbHiInitDpl2(void *);
-extern s32 AXFXReverbHiShutdownDpl2(void *);
-extern void AXFXReverbHiCallbackDpl2(void *, void *);
 #else
 
 /* The AXFX library's work areas come from the sound heap; 1.30 no longer checks that they fit. */

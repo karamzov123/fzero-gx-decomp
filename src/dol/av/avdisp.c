@@ -73,7 +73,6 @@ AvDrawCallback av_disp_draw_callback;
 
 #include "mathutil_data.h"
 
-extern void av_support_init_layer_texture(AvTexture *texture, AvTextureList *list);
 
 
 void av_disp_clear_mtx_buffers(void);

@@ -45,4 +45,8 @@ u8 OSGetLanguage(void);
 u32 OSGetEuRgb60Mode(void);
 void OSSetEuRgb60Mode(u32 on);
 
+/* dol/os/OSRtc.c */
+BOOL __OSReadROM(void *buffer, s32 length, s32 offset);
+OSSramEx *__OSLockSramEx(void);
+
 #endif

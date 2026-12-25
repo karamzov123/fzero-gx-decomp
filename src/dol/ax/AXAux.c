@@ -1,5 +1,6 @@
 #include "types.h"
 #include "dolphin/os/OSCache.h"
+#include "dolphin/ax.h"
 
 static u32 __AXBufferAuxA[3][480] __attribute__((aligned(32)));
 static u32 __AXBufferAuxB[3][480] __attribute__((aligned(32)));
@@ -171,7 +172,6 @@ void __AXGetAuxBOutputDPL2(uintptr_t *address) {
     *address = (uintptr_t)((u8 *)__AXBufferAuxB + (__AXAuxDspReadPositionDPL2 * 1920));
 }
 
-extern u32 __AXClMode;
 typedef struct AX_AUX_DATA { s32 *l; s32 *r; s32 *s; } AX_AUX_DATA;
 typedef struct AX_AUX_DATA_DPL2 { s32 *l; s32 *r; s32 *ls; s32 *rs; } AX_AUX_DATA_DPL2;
 

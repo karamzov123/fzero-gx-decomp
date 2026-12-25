@@ -117,7 +117,6 @@ extern int game_run_frame(void);
 extern void game_request_immediate_exit(void);
 extern u32 game_get_race_heap(void);
 extern void game_set_pause_flag(u32);
-extern u32 replay_read_bits(void *, u32 *, s32);
 #if VERSION == VERSION_JPN
 #else
 extern void gxutil_set_projectionv(f32 *);

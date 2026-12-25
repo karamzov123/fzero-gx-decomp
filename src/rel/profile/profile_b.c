@@ -24,12 +24,6 @@
 #include "game/language.h"
 #include "game/car_id.h"
 
-extern RenderView profile_render_views[2];
-extern ProfileMachineText *profile_machine_texts[41];
-extern Car profile_machines[41];
-extern s16 profile_pilot_list[41];
-extern s16 profile_pilot_count;
-extern s16 profile_bio_line_count[4];
 
 #include "game/name_tables.h"
 
@@ -41,13 +35,8 @@ extern s32 sels_stock_car_ratings[41][3];
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/sprite_api.h"
 
-extern u16 bitmap_get_image_height(u32 image);
-extern void sprite_draw_nine_slice(FontDrawPacket *, f32, f32, f32, f32);
-extern void sprite_draw_nine_slice_margins(FontDrawPacket *, f32, f32, f32, f32, f32, f32);
 #if VERSION == VERSION_PAL
 #endif
-extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
-extern void sprite_skew_callback(const FontDrawPacket *packet, FontVertex *vertex);
 #ifdef __MWERKS__
 extern void car_draw(void *, s8, void *, u32, u32, f32);
 #else

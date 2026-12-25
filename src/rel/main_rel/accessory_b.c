@@ -52,7 +52,6 @@ typedef struct {
     char text[1];
 } DisplayData;
 
-extern void game_get_race_state(RaceState *);
 extern void objput_draw_model(void *obj);
 extern CarBody *car_get_body(int index);
 extern CarProgress *car_get_progress(s32);

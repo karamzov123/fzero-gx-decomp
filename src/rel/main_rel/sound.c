@@ -83,7 +83,6 @@ typedef struct ADX_AMP ADX_AMP;
 
 typedef struct LSCObject LSCObject;
 
-extern u32 AXInit(void);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void ADXM_SetupThrd(void *params);
 extern void ADXGC_SetupDvdFs(u32 *p);
@@ -138,7 +137,6 @@ extern void sound_update_noop(void);
 extern void sound_update_final_lap_bgm(void);
 extern void sound_unload_mode_bank(void);
 extern BOOL DVDOpen(const char *fileName, DVDFileInfo *fileInfo);
-extern s32 DVDClose(DVDFileInfo *fileInfo);
 extern s32 SndSendFxCommand(s32 command, u32 fx_word);
 extern u32 SndLoadBank(void *, u32);
 extern void ADXT_StartFname(void *, const char *);
@@ -147,7 +145,6 @@ extern Car *car_find_data_by_kind(s8 id);
 #else
 extern Car *car_find_data_by_kind(s32 id);
 #endif
-extern void game_get_race_state(RaceState *);
 extern u32 car_get_surface_flags(int index);
 extern f32 car_get_speed(s32 index);
 #include "game/part_info.h"

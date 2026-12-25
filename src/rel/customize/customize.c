@@ -62,6 +62,7 @@
 #include "game/language.h"
 #include "game/car_id.h"
 #include "minmax.h"
+#include "rel/customize/customize_api.h"
 
 /* The message tables hold English, German, French, Spanish, Italian and Japanese; the other releases leave the four European columns empty. */
 #if VERSION == VERSION_PAL
@@ -87,7 +88,6 @@
 #define WRAP(v, lo, hi) ((v) > (hi) ? (lo) : ((v) < (lo) ? (hi) : (v)))
 
 /* ---- other TUs (prototypes from their definitions) ---- */
-s32 load_unlock_file(const char *path); /* rel/main_rel/load.c (defined with an s32 parameter) */
 u8 game_progress_is_music_in_shop(s32); /* rel/main_rel/spline_d.c */
 s16 game_progress_count_owned_cars(void); /* rel/main_rel/spline_d.c */
 #ifdef __MWERKS__
@@ -143,7 +143,6 @@ extern s32 save_result;
 extern MachineRecord customize_record_before_edit; /* the record as it was on entry, to detect changes */
 /* the 7x7 machine select grid (car_map_init_fzcar_sel) */
 /* the customize screen camera (0xA0 bytes, the layout of bg_for.c's camera) */
-extern CustomizeStockParts customize_part_models;
 extern Car *customize_emb_car_entry; /* the machine being painted, and its 0xA20-byte texture */
 /* Unknown retail objects, not code steering: the word at .bss 0x14 and the 0x14C bytes at 0x7EC0C..0x7ED58 (the end of
    the section) are not read or written by any function of this module, and no relocation in the module refers to them.

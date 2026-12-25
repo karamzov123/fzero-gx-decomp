@@ -72,4 +72,8 @@ void SndUpdateVoiceSends(s32 voiceIndex);
 void SndUpdateVoicePitch(u32 voice);
 void SndUpdateVoiceModDepth(s32 id, u8 mode);
 
+/* dol/sasnd/sasnd_table.c */
+extern const u16 snd_fade_step_table[132];
+extern const s16 *const snd_wave_table_ptr;
+
 #endif

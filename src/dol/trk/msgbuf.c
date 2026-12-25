@@ -1,5 +1,6 @@
 #include "dol/trk.h"
 #include "dol/trk_memory.h"
+#include "dol/nubinit.h"
 
 enum {
     DS_NoError = 0x0,
@@ -24,7 +25,6 @@ typedef int DSError;
 
 #include "dol/trk/trk_buffer.h"
 
-extern BOOL gTRKBigEndian;
 TRKBuffer gTRKMsgBufs[3] __attribute__((aligned(8)));
 const char trk_str_no_buffer_available[29] = "ERROR : No buffer available\n";
 extern u32 lbl_80095678[];

@@ -79,6 +79,7 @@
 
 
 #include "game/winning/winning_types.h"
+#include "rel/main_rel/get_line_api.h"
 
 typedef struct ResultAnimation {
     f32 ease;
@@ -111,7 +112,6 @@ extern u8 game_menu_ports[4];
 
 #include "rel/main_rel/task_manager.h"
 #include "minmax.h"
-extern void game_get_race_state(RaceState *);
 extern void light_load_obj(GXLightObj *, int);
 extern void light_load_spec(Vec3 *);
 extern void car_create_update_event(u32 *, TaskManager *, void *);
@@ -126,7 +126,6 @@ extern void sound_stream_fade(u32, s32);
 #endif
 extern void enemy_ctrl_init(void *);
 extern void EnemyTotalControlMain(void *cars);
-extern void get_line_update(void *);
 extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
 extern void GXInitLightPos(GXLightObj *, f32, f32, f32);
 extern void GXInitLightDir(GXLightObj *, f32, f32, f32);

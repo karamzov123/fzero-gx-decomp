@@ -1,7 +1,7 @@
 #include "types.h"
 #include "byte_order.h"
+#include "sofdec/adx_lib.h"
 
-extern int adx_decode_ste_as_mono_sw;
 const int adx_signed_nibble[16] __attribute__((aligned(32))) = {
     0, 1, 2, 3, 4, 5, 6, 7, -8, -7, -6, -5, -4, -3, -2, -1
 };

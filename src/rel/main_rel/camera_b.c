@@ -28,6 +28,7 @@
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/driver_api.h"
 #include "rel/main_rel/screen_effect_api.h"
+#include "rel/main_rel/alloc_api.h"
 
 typedef signed short s16;
 
@@ -86,7 +87,6 @@ extern void camera_blend_goal_move(GameCamera *cam);
 extern void car_get_tilt_mtx(int index, void *mtx);
 #include "mathutil_data.h"
 #include "game/scene_work.h"
-extern u32 pause_flags;
 extern s8 car_get_camera_slot(s32 index);
 
 void camera_get_view_preset(GameCamera *camera, CameraOutput *output) {

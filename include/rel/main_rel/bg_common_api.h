@@ -15,4 +15,6 @@ void StarterDisp(void *context);
 void starter_exit(void);
 void bg_noise_set_level(f32 level);
 
+extern u32 bg_common_marker_object_ids[2];
+
 #endif

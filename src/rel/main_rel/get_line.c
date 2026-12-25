@@ -24,8 +24,6 @@
 
 
 
-extern f32 enemy_ctrl_line_step;
-extern f32 enemy_ctrl_line_scale;
 
 s16 get_line_unread_minus_one = -1;
 

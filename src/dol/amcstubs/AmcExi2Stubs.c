@@ -6,8 +6,6 @@
 
 
 /* --- dol/MWCallback.c --- */
-extern u32 db_exi2_mtr_callback;
-extern u8 db_exi2_input_pending;
 
 
 /* --- dol/DBGReadStatus.c --- */

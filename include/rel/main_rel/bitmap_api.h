@@ -16,4 +16,7 @@ s32 bitmap_is_loaded(s32 index);
 void bitmap_store_images_ptr(u32 index);
 void bitmap_reload_all(void);
 
+void bitmap_preload(s32 index);
+u16 bitmap_get_image_height(u32 value);
+
 #endif

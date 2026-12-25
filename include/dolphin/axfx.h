@@ -160,4 +160,23 @@ void AXFXSetHooks(void *(*alloc)(u32), void (*free)(void *));
 /* dol/axfx/reverb_std.c */
 void AXFXReverbStdCallback(AXFX_BUFFERUPDATE* bufferUpdate, AXFX_REVERBSTD* reverb);
 
+/* dol/axfx/chorus.c */
+s32 AXFXChorusShutdown(AXFX_CHORUS *chorus);
+s32 AXFXChorusInit(AXFX_CHORUS *c);
+/* dol/axfx/delay.c */
+int AXFXDelayShutdown(AXFX_DELAY* delay);
+void AXFXDelayInit(AXFX_DELAY* delay);
+void AXFXDelayCallback(AXFX_BUFFERUPDATE* bufferUpdate, AXFX_DELAY* delay);
+/* dol/axfx/reverb_hi.c */
+int AXFXReverbHiShutdown(AXFX_REVERBHI* rev);
+int AXFXReverbHiInit(AXFX_REVERBHI* rev);
+void AXFXReverbHiCallback(AXFX_BUFFERUPDATE* bufferUpdate, AXFX_REVERBHI* reverb);
+/* dol/axfx/reverb_hi_4ch.c */
+int AXFXReverbHiShutdownDpl2(AXFX_REVERBHI_DPL2* reverb);
+int AXFXReverbHiInitDpl2(AXFX_REVERBHI_DPL2* reverb);
+void AXFXReverbHiCallbackDpl2(AXFX_BUFFERUPDATE_DPL2* bufferUpdate, AXFX_REVERBHI_DPL2* reverb);
+/* dol/axfx/reverb_std.c */
+int AXFXReverbStdShutdown(AXFX_REVERBSTD* rev);
+int AXFXReverbStdInit(AXFX_REVERBSTD* rev);
+
 #endif

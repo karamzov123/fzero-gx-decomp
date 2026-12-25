@@ -11,4 +11,7 @@ void OSSetArenaLo(void *newLo);
 /* dol/os/OSArena.c */
 void *OSAllocFromArenaHi(u32 size, u32 align);
 
+/* dol/os/OSArena.c */
+void *OSAllocFromArenaLo(u32 size, u32 align);
+
 #endif

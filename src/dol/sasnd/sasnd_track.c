@@ -4,6 +4,7 @@
 #include "msl/float_limits.h"
 #include "sasnd/sasnd.h"
 #include "ppc_intrinsics.h"
+#include "dolphin/ax.h"
 
 SndTrack sndTracks[16];
 
@@ -64,12 +65,10 @@ extern void MIXInitChannel(void *, u32, s32, s32, s32, s16, s16, s32);
 extern void MIXInitChannel(void *, u32, int, int, int, int, int, int);
 #endif
 extern void AXSetVoiceSrc(void *, SndSrc *);
-extern void AXSetVoiceSrcRatio(void *, f32);
 extern void AXSetVoiceAdpcmLoop(void *, u16 *);
 extern void AXSetVoiceAddr(void *, SndVoiceParams *);
 extern void AXSetVoiceAdpcm(void *, SndAdpcm *);
 extern void AXSetVoiceSrcType(void *, s32);
-extern void AXSetVoiceState(void *, u16);
 extern void MIXSetInput(void *, s32);
 #ifdef __MWERKS__
 extern void MIXSetPan(void *, s16);

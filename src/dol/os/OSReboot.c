@@ -9,6 +9,7 @@
 #include <dolphin/os/OSInterrupt.h>
 #include <dolphin/os/OSTime.h>
 #include "sdk_addresses.h"
+#include "dolphin/os/OSInternal.h"
 
 typedef struct _ApploaderHeader {
     char date[16];
@@ -34,7 +35,6 @@ BOOL DVDReadAbsAsyncPrio(DVDCommandBlock *block, void *addr, s32 length, s32 off
 
 AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
-extern BOOL __OSIsGcam;
 
 
 
@@ -157,8 +157,6 @@ void OSSetSaveRegion(void *start, void *end) {
     os_save_region_end = end;
 }
 
-extern void *__OSSavedRegionEnd;
-extern void *__OSSavedRegionStart;
 
 void OSGetSavedRegion(void **start, void **end) {
     *start = __OSSavedRegionStart;

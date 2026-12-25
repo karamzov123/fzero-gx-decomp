@@ -52,4 +52,14 @@ void result_list_speed_up_scroll(void);
 void result_update_name_entry(void);
 s32 name_entry_censor_name(u8 *name);
 
+extern f32 result_list_race_scroll;
+extern f32 result_list_total_scroll;
+extern s32 result_list_race_target;
+extern s32 result_list_total_target;
+extern u32 result_list_scroll_end;
+extern s32 result_name_entry_page;
+extern u8 result_name_entry_full;
+extern u32 result_ranking_left_time;
+extern u32 result_ranking_right_time;
+
 #endif

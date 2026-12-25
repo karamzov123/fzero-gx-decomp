@@ -81,11 +81,8 @@ extern void mathutil_mtxA_rotate_y(s32);
 #include "game/sound_streams.h"
 
 extern void bitmap_destroy_heap(int);
-extern void game_get_race_state(RaceState *);
-extern void sprite_draw_nine_slice(FontDrawPacket *, f32, f32, f32, f32);
 #include "game/pad_state.h"
 extern s32 memcard_enabled;
-extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern int memcard_get_game_card_serial(s64 *serial);
 
 extern u8 pilotpoint_get_player_index(void);

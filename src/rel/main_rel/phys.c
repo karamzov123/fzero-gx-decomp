@@ -61,6 +61,7 @@
 #include "rel/main_rel/sound_api.h"
 #include "rel/main_rel/screen_effect_api.h"
 #include "rel/main_rel/avline_api.h"
+#include "rel/main_rel/bg_common_api.h"
 
 typedef float f32;
 
@@ -84,14 +85,12 @@ extern void phys_set_obj_alpha(f32 value, PhysObj *base);
 extern f32 phys_get_obj_alpha(PhysObj *self);
 #include "game/game_main.h"
 extern void background_draw_object_range(void *objects, u32 first, u32 last, Vec3 *print);
-extern void objput_draw_model_at_entry(void *obj, s32 index);
 extern void debug_text_printf(const char *format, ...);
 extern void phys_print_info_at_obj(PhysObj *base, Cb print);
 extern void phys_print_flags_at_obj(void *obj, Cb print);
 extern void phys_print_speed_at_obj(PhysObj *, void (*)(const char *, ...));
 extern u32 game_rand_seed;
 extern void phys_set_obj_rot(PhysObj *base, const void *value);
-extern void sound_play_se_at_pos(u32 sound_id, Vec3 *pos);
 extern CarBody *car_get_body(u32 index);
 extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 extern void phys_set_obj_vel(PhysObj *object, Vec3 *source);
@@ -114,7 +113,6 @@ extern void phys_init_shadow_view(f32, f32);
 extern void sprite_draw_pixels_now(const FontDrawPacket *, u32, u16, u16, void *);
 extern s8 car_get_count(void);
 extern void debug_text_set_pos(s16, s16);
-extern u32 bg_common_marker_object_ids[2];
 extern AvModelArchive *background_model_archive;
 extern struct AvModel *phys_find_archive_model(AvModelArchive *table, const char* string);
 extern s16 phys_get_obj_id(PhysObj *base);

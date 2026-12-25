@@ -22,4 +22,7 @@ void emblem_maker_push_undo(void);
 u8 emblem_maker_matches_undo(void);
 void emblem_maker_draw_undo(s16 time);
 
+extern s32 emblem_maker_memcard_visible;
+extern s32 emb_memcard_done;
+
 #endif

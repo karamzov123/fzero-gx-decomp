@@ -43,6 +43,7 @@
 #include "dolphin/hw_regs.h"
 #include "game/story_progress.h"
 #include "game/language.h"
+#include "rel/main_rel/prog_api.h"
 typedef struct CardSlot {
     u8 gameName[4];
     u8 company0;
@@ -61,8 +62,6 @@ struct ArenaData {
 
 
 extern OrdTblNode ord_tbl_nodes[0x1000];
-extern s32 memcard_enabled;
-extern s32 screen_show_border_lines;
 #include "game/mode.h"
 
 extern u8 parts_name_codes[308];

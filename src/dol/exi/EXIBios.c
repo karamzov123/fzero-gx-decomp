@@ -471,7 +471,6 @@ void EXTIntrruptHandler(__OSInterrupt interrupt, OSContext *context) {
 
 /* --- dol/EXIInit.c --- */
 
-extern BOOL __OSInIPL;
 
 s32 EXIGetID(s32 chan, u32 dev, u32 *id);
 

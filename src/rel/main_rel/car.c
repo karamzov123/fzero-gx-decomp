@@ -76,6 +76,8 @@
 #include "game/car_id.h"
 #include "minmax.h"
 #include "game/race_state.h"
+#include "rel/main_rel/shadowmap_api.h"
+#include "rel/main_rel/sprite_api.h"
 
 typedef struct {
     void *model;
@@ -131,19 +133,11 @@ extern void parts_free_car_emblems(void *emblems);
 /* float first: car_update_progress loads t before index */
 extern f32 coli_calc_point_lineseg_distance(Vec3 *, Vec3 *, Vec3 *, Vec3 *);
 extern int coli_find_nearest_sect(f32 *, f32 *);
-extern void game_get_race_state(RaceState *);
-extern s32 load_get_file_addr(const char *path);
-extern s32 sprite_add_pixels(const FontDrawPacket *, u32, u16, u16, void *);
 s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void *context, s32 enable);
 extern void objput_draw_model(void *);
-extern void objput_draw_model_unsplit(AvModel *);
 extern void objput_set_add_color_u8(GXColor *);
-extern void shadowmap_init(ShadowMap *, int);
-extern void shadowmap_free(ShadowMap *, u32);
-extern void shadowmap_set_target(ShadowMap *, CarBody *, Car *);
 extern void shadowmap_render(void *);
 extern void shadowmap_update(void *);
-extern void shadowmap_queue_quad(ShadowMap *, GXColor *);
 extern f32 get_perspective_tan(void);
 #ifdef __MWERKS__
 extern s32 car_is_forced_mid_lod(u8);

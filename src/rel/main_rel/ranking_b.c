@@ -22,15 +22,11 @@
 #include "rel/main_rel/sound_api.h"
 #include "rel/main_rel/ranking_api.h"
 
-extern u8 ac_setup_magcard_state[8];
 extern void StaffRollDispScroll(void);
 extern void StaffRollDispPage(void);
 extern s32 StaffRollIsActive(void);
 
-extern u32 bg_win_gx_cleared_work[16];
 
-extern CreditLine staff_credit_lines_gx[];
-extern CreditLine staff_credit_lines_ax[];
 #if VERSION != VERSION_PAL
 extern CreditLine staff_credit_lines_extra[];
 #endif

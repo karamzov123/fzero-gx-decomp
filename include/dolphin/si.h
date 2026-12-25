@@ -46,4 +46,9 @@ void SIRefreshSamplingRate(void);
 uintptr_t SISetSteeringSamplingCallback(uintptr_t callback);
 void SIControlSteering(u32 channel, u32 command, s32 repeat);
 
+/* dol/si/SIBios.c */
+extern u32 __PADFixBits;
+/* dol/si/SISteeringAuto.c */
+extern u32 si_steering_enabled_bits;
+
 #endif

@@ -57,4 +57,8 @@ int __StringRead(void *context, int character, int action);
 unsigned long __strtoul(int base, int max_width, int (*read_proc)(void *, int, int), void *read_context, int *chars_scanned, int *negative, int *overflow);
 unsigned long long __strtoull(int base, int max_width, int (*read_proc)(void *, int, int), void *read_context, int *chars_scanned, int *negative, int *overflow);
 
+/* dol/runtime/k_rem_pio2.c */
+extern const int init_jk[4];
+extern const double PIo2[8];
+
 #endif

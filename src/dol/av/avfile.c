@@ -7,9 +7,7 @@
 #define FILE_RESIDENT 1
 
 extern BOOL DVDOpen(const char *path, DVDFileInfo *info);
-extern BOOL DVDClose(DVDFileInfo *info);
 extern BOOL DVDReadAsyncPrio(DVDFileInfo *info, void *addr, s32 length, s32 offset, DVDCallback callback, s32 prio);
-extern s32 DVDConvertPathToEntrynum(const char *);
 u8 av_file_current_dir[256];
 
 AvReadCallback av_file_read_func;

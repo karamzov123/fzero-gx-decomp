@@ -42,6 +42,8 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/background_curve.h"
 #include "dolphin/ar.h"
+#include "rel/main_rel/get_line_api.h"
+#include "rel/main_rel/sound_api.h"
 
 typedef struct {
     u32 head;
@@ -111,8 +113,6 @@ extern void avline_set_line_width(u8 line_width);
 #endif
 extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
 extern void avline_queue_seg_list(u16 n, void *src);
-extern u8 get_line_active;
-extern void load_free_slot_at(s32 addr, s32 free_locked);
 
 extern void start_gate_init(void);
 extern s32 bg_common_register_entry(u32 rule, CourseObject *object);
@@ -317,7 +317,6 @@ char bg_common_str_bg_common_c[12] __attribute__((aligned(4))) = "bg_common.c";
 /* end game/main_rel/camera_types.h */
 /* game/vec3.h: inlined above */
 
-extern void objput_queue_model(void *);
 static inline f32 bg_common_vec_len_sq(const void *v)
 {
     f32 x = ((const Vec3 *)v)->x;
@@ -991,7 +990,6 @@ extern void avline_set_line_width(u8 line_width);
 
 #endif  // GAME_MAIN_REL_BG_COMMON_TYPES_H
 
-extern u8 sound_starter_se_played;
 extern void starter_compo_read_done_callback(void);
 
 void Starter(void *countdown) {
@@ -1568,8 +1566,6 @@ void rain_draw_view(RainWork *rain, f32 distance, f32 limit) {
     }
 }
 
-extern u32 load_get_file_addr(char *);
-extern void *load_get_start_addr(void *);
 
 /* local views of the two models this function reads from the common model list (scene_models[2]): a texture
  * count at 0x18 and 0x20-byte texture records from 0x40, each with a GXTexObj pointer at 0x8 and a flag at 0xD */

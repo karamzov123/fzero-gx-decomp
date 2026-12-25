@@ -169,4 +169,12 @@ void cvFsEntryErrFunc(CvFsErrorCallback callback, void *object);
 void cvFsExecServer(void);
 void cvFsSetDefDev(char *name);
 
+/* dol/adx/adx_dcd.c */
+extern s32 adx_decode_ste_as_mono_sw;
+/* dol/adx/adx_fsvr.c */
+extern s32 adxt_fs_server_step[2];
+/* dol/adx/adx_inis.c */
+extern s32 adxt_vsync_cnt;
+extern ADXTHandle adxt_obj[16];
+
 #endif

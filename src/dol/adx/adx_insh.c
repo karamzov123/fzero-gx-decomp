@@ -5,7 +5,6 @@
 
 
 
-extern s32 adxt_fs_server_step[2];
 
 
 

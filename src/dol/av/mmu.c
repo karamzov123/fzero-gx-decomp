@@ -2,6 +2,7 @@
 #include "dolphin/os/OSArena.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
+#include "dol/av.h"
 
 typedef struct PTE {
     u32 valid : 1;
@@ -31,8 +32,6 @@ u32 mmu_pteg_count;
 u32 mmu_page_table_size;
 u32 mmu_initialized;
 u32 mmu_page_table;
-extern u32 av_system_flags;
-extern uintptr_t av_system_extra_mem_top;
 
 typedef struct Entry {
     u32 valid : 1;

@@ -17,8 +17,8 @@
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/sound_api.h"
 #include "game/car_id.h"
+#include "rel/main_rel/game_api.h"
 
-extern u8 ac_setup_magcard_state[8];
 
 /* --- Owned .data --- */
 char ranking_str_file_name[10] __attribute__((aligned(8))) = "ranking.c";
@@ -668,7 +668,6 @@ s32 ranking_load_course(s32 value) {
     return 1;
 }
 
-extern void game_get_race_state(RaceState *);
 
 static inline s32 ranking_clamp_count(s32 n) {
     return CLAMP_LOW_FIRST(n, 0, 10);

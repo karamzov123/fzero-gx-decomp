@@ -42,7 +42,6 @@ extern void (*game_replay_event_reader)(void);
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/driver_api.h"
 
-extern u32 replay_read_bits(u8 *stream, u32 *pos, u32 bits);
 extern MachineRecord *game_get_machine_records_ptr(void);
 extern void sels_set_machine_records(MachineRecord *);
 extern void game_set_race_mode(u8);

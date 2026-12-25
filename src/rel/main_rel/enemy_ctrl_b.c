@@ -183,19 +183,9 @@ struct HudLapTimeRowInput {
     GXColor color;
 };
 
-extern void game_get_race_state(void *out);
-extern u8 *game_get_goal_record(u8 index, f32 *max_speed, u8 *destroy_count);
 /* The result is an int for its callers: hud_draw_rank and hud_draw_rank_ac use r3 as it is (no clrlwi), and face.c and
  * accessory.c declare u32 too. Retail's body (lbz, blr) fits both types. game.c still defines it as u8. */
-extern u16 bitmap_get_image_height(u32 value);
-extern s32 sprite_add_pixels(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels);
-extern void sprite_set_cell(FontDrawPacket *packet, u32 image, s16 x, s16 y);
-extern void sprite_add_mask(const FontDrawPacket *);
-extern void sprite_use_mask(void *obj);
-extern void sprite_object_to_viewport(Sprite *);
-extern void sprite_draw_in_viewport(FontDrawPacket *src);
 extern u32 sprite_printf_outline(u32, u32, const char *, f32, ...);
-extern void sprite_calc_pulse_colors(u32, f32, u8, GXColor *, GXColor *);
 extern CarProgress *car_get_progress(s32 index);
 
 extern const f64 hud_int_to_double_bias;

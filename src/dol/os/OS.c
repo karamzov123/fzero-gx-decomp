@@ -14,6 +14,7 @@
 #include "version.h"
 #include "msl/string.h"
 #include "ppc_intrinsics.h"
+#include "dolphin/pad.h"
 extern void __OSThreadInit(void);
 #include <dolphin/os.h>
 #include <dolphin/dvd.h>
@@ -109,9 +110,7 @@ extern u8 __ArenaLo[];
 extern char _stack_addr[];
 
 
-extern u32 __DVDLongFileNameFlag;
 
-extern u32 __PADSpec;
 
 extern uintptr_t BOOT_REGION_START AT_ADDRESS(FZGX_ADDR_BOOT_REGION_START);
 

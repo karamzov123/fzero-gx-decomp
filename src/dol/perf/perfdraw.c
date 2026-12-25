@@ -4,6 +4,7 @@
 #include "dolphin/gx.h"
 #include "dolphin/gx/GXFunc.h"
 #include "sdk_addresses.h"
+#include "dol/perf.h"
 
 
 typedef struct PerfLines {
@@ -80,9 +81,6 @@ s32 perf_draw_show_bandwidth = 1;
 s32 perf_draw_show_ipc = 1;
 s32 perf_draw_show_xf = 1;
 s32 perf_draw_show_ras[2] = {1, 0};
-extern u32 perf_current_frame;
-extern PerfFrame *perf_frames;
-extern u32 perf_num_events;
 void (*perf_draw_callback)(void);
 f32 perf_draw_prev_bar_x;
 u32 perf_draw_show_key;
@@ -91,7 +89,6 @@ f32 perf_draw_top_y;
 u32 perf_draw_graph_ticks;
 
 extern void PSMTXIdentity(void *);
-extern u32 GXSetProjection(void *, u32);
 
 #ifdef __MWERKS__
 /* fzgx-allow: A1 SDK absolute-addressed OS clock globals */

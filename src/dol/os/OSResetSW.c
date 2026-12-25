@@ -6,6 +6,7 @@
 #include <dolphin/types.h>
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
+#include "dolphin/os/OSInternal.h"
 
 typedef void (*OSResetCallback)(void);
 
@@ -38,7 +39,6 @@ void __OSResetSWInterruptHandler(__OSInterrupt interrupt, OSContext *context) {
     __PIRegs[0] = 2;
 }
 
-extern OSTime __OSStartTime;
 
 /* The PAL SDK reads one bit less of the game choice as the reset delay in minutes. */
 #define GAME_CHOICE_MASK VERSION_SELECT(0x3F, 0x1F, 0x3F)

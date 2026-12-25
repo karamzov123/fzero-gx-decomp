@@ -104,6 +104,8 @@
 #include "game/sel_machine_config.h"
 #include "minmax.h"
 #include "game/screen_capture_rect.h"
+#include "rel/main_rel/_prolog_api.h"
+#include "rel/main_rel/get_line_api.h"
 
 typedef enum { GAME_SHIFT_SINGLE = 0, GAME_SHIFT_MULTI = 4 } GameShift;
 
@@ -126,7 +128,6 @@ typedef struct {
 } GameMenuWidget;
 
 #include "dolphin/ar.h"
-extern void get_line_update(void *);
 extern void sels_init_machine_config(SelMachineConfig *, TaskManager *, TaskManager *, s32 *, s32 *, s32 *);
 #ifdef __MWERKS__
 extern s16 sels_update_machine_config(SelMachineConfig *, TaskManager *, TaskManager *, void *, void *, void *, s32);
@@ -137,10 +138,7 @@ extern void sels_update_player_wait(PlayerWait *);
 extern void sels_set_machine_records(void *);
 extern void sels_exit_mini_stage(TaskManager *manager, s32 *task);
 extern void parts_copy_from_record(CarLoadEntry *, MachineRecord *);
-extern u32 load_queue_set_aram_cursor(u32);
-extern void bitmap_preload(s32);
 extern void bitmap_destroy_heap(s32);
-extern u16 bitmap_get_image_height(u32);
 extern void sprite_reset_objects(void);
 #ifdef __MWERKS__
 extern u32 ScrefcSetMode(s32, const void *, s32);
@@ -247,20 +245,7 @@ extern u8 result_mode;
 
 #include "game/story_progress.h"
 extern u32 bitmap_chara_by_chara_id[44];
-extern LightPair light_scene_pair_course_05_21;
-extern const u32 game_chapter_first_sub_heap_extra[];
 
-extern const u32 game_chapter_race_heap_extra[];
-extern const u8 game_race_points_by_place[32];
-extern const u16 game_pilot_points_by_place[];
-extern const u16 game_pilot_points_by_place_small_race[];
-extern const u16 game_pilot_points_by_destroy_count[];
-extern const u16 ranking_vs_points[];
-extern const u16 ranking_gp_prize_tickets[4][5][6];
-extern const u16 game_class_machine_stocks[];
-extern const u16 ranking_gp_prize_parts[4][5][2];
-extern const u16 ranking_special_parts[4];
-extern const u16 ranking_prize_parts[6][3];
 #include "dol/boot_picture.h"
 /* The current heap handle of the DOL's allocator (a locked copy of the SDK's OSAlloc.c: OSInitAlloc = OSInitAlloc sets it
    to -1, OSSetCurrentHeap = OSSetCurrentHeap). The SDK declares its __OSCurrHeap with the same qualifier. Every real use is

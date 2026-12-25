@@ -27,9 +27,7 @@ extern const SfdTransportInterface SFD_tr_uo; /* SFD_tr_uo */
 extern int mwg_vcnt; /* mwg_vcnt */
 
 extern void LSC_EntryErrFunc(void (*callback)(void *object, const char *message), void *object); /* LSC_EntryErrFunc */
-extern int SFD_IsVersionCompatible(const char *version, int handle_size);                   /* SFD_IsVersionCompatible */
 extern int SFD_Init(SfdLibraryConfig *config);                               /* SFD_Init */
-extern int SFD_Finish(void);                                                   /* SFD_Finish */
 extern void MWSFSVM_EntryIdVfunc(int id, int (*function)(void *object), void *object); /* MWSFSVM_EntryIdVfunc */
 extern void MWSFSVM_EntryMainFunc(int (*function)(void *object), void *object);         /* MWSFSVM_EntryMainFunc */
 extern void MWSFSVM_EntryIdleFunc(int (*function)(void *object), void *object);         /* MWSFSVM_EntryIdleFunc */

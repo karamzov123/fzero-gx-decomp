@@ -21,6 +21,7 @@
 #include "rel/main_rel/car_api.h"
 #include "game/language.h"
 #include "game/car_id.h"
+#include "rel/main_rel/game_api.h"
 
 extern void game_progress_set_chapter_owned(u8, u8);
 extern s32 game_progress_is_chapter_owned(u8, u8);
@@ -45,7 +46,6 @@ extern void game_progress_clear_shop_chapters(void);
 extern void game_progress_clear_new_chapters(void);
 extern void game_progress_clear_cleared_chapters(s32 value);
 extern u32 game_progress_is_ending_movie_unlocked_raw(s32 index);
-extern void game_get_race_state(RaceState *);
 
 typedef struct {
     u64 cleared_head;

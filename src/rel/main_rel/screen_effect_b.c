@@ -61,7 +61,6 @@ typedef ObjputModelView ScreenEffectModelView;
 extern u8 stage_is_file_load_disabled(void);
 extern void av_load_free_texture_list(void *);
 extern intptr_t stage_select_lod_model(CourseModelSet *manager, u32 *out, s32 coarsest, f32 value);
-extern s32 load_unlock_file(const char *path);
 extern void stage_update_object_anims(void);
 extern void stage_calc_fog_anim(f32 time);
 extern void stage_calc_object_centers(void);
@@ -76,8 +75,6 @@ extern void objput_draw_model_immediate_culled(ObjputModelView *);
 extern void objput_draw_model_immediate_culled_mtxA(ScreenEffectModelView *);
 extern void mathutil_mtxA_rotate_z(s32);
 
-extern void sprite_add_mask(const FontDrawPacket *src);
-extern void sprite_use_mask(void *obj);
 #include "mathutil_data.h"
 #ifdef __MWERKS__
 #else

@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_SCREEN_EFFECT_API_H
 #define REL_MAIN_REL_SCREEN_EFFECT_API_H
 
+#include "dolphin/gx/GXTexObj.h"
 #include "types.h"
 
 void screen_effect_free_heap(void);
@@ -45,5 +46,7 @@ void stage_preload_select(s32 lock);
 void stage_load_select(u32 course);
 void stage_unload_select(void);
 void stage_draw_select(s32 lit, s32 spin, u32 x, u32 y, u32 w, u32 h, f32 scale);
+
+void screen_effect_set_distort_tex(GXTexObj *obj);
 
 #endif

@@ -16,8 +16,6 @@ typedef struct RelocData {
 } RelocData;
 
 extern void av_load_free_texture_list(void *texture);
-extern s32 DVDConvertPathToEntrynum(char *path);
-extern u32 av_system_flags;
 
 struct AvTextureList *background_texture_list; /* bg/<course>.tpl (background.c) */
 char *scene_model_names[8] = {

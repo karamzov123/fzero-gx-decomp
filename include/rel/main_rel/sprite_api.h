@@ -44,4 +44,21 @@ void sprite_set_alpha_scale(f32 value);
 Sprite *sprite_alloc_object(void);
 void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 thickness);
 
+void sprite_add_mask(const FontDrawPacket *src);
+void sprite_use_mask(FontDrawPacket *packet);
+void sprite_calc_pulse_colors(u32 period, f32 x, u8 val, GXColor *a, GXColor *b);
+s32 sprite_add_pixels(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels);
+void sprite_set_cell(FontDrawPacket *packet, u32 image, s16 x, s16 y);
+void sprite_object_to_viewport(Sprite *obj);
+void sprite_draw_in_viewport(FontDrawPacket *src);
+void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
+void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 width, f32 height, f32 margin_left, f32 margin_right, f32 margin_top, f32 margin_bottom);
+void sprite_two_color_callback(const FontDrawPacket *packet, FontVertex *vertices);
+s32 sprite_draw_now(FontDrawPacket *packet);
+void sprite_draw_tiled(FontDrawPacket *obj, f32 dx, f32 dy);
+void sprite_load_mask_stage(FontDrawPacket *mask, u32 tev_stage, u32 tex_coord, u32 tex_map, u32 tex_mtx);
+void sprite_additive_callback(const FontDrawPacket *packet, FontVertex *vertices);
+void sprite_skew_callback(const FontDrawPacket *packet, FontVertex *vertex);
+void sprite_load_pixels_callback(const FontDrawPacket *packet, FontVertex *vertices);
+
 #endif

@@ -16,7 +16,6 @@ struct LSCStatCallback {
 
 struct LSCStatCallback lsc_stat_callback;
 
-extern LSCObject lsc_obj[LSC_MAX_OBJECTS];
 
 
 void LSC_SetLpFlg(LSCObject *lsc, s32 loop) {

@@ -59,4 +59,6 @@ void camera_reset_first_view(void);
 LiveCamera *live_camera_get(void);
 GameCamera *game_camera_get(void);
 
+void camera_setup_view_mtx(CameraState *state);
+
 #endif

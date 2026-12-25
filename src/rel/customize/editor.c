@@ -28,8 +28,6 @@
 
 extern void (*toolkit_tool_funcs[18])(EmblemEditor *);
 void customize_editor_clear_canvas_border(u8 *canvas);
-extern s32 sprite_add_pixels(const FontDrawPacket *, u32, u16, u16, void *);
-extern void sprite_load_pixels_callback(const FontDrawPacket *, FontVertex *);
 void customize_editor_draw_checkerboard(const FontDrawPacket *packet, FontVertex *vertices);
 void customize_editor_move_cursor(void);
 void customize_editor_draw_grid(s16, s16);

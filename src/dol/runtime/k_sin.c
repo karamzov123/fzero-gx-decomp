@@ -6,9 +6,7 @@
 /* --- dol/__kernel_rem_pio2.c --- */
 
 
-extern const int init_jk[];
 
-extern const double PIo2[];
 
 static const double zero = 0.0;
 

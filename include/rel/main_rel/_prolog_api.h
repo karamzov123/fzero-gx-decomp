@@ -12,4 +12,9 @@ void error_disp_main(void);
 void error_disp_exit(void);
 void error_disp_draw(void);
 
+extern const u32 game_chapter_first_sub_heap_extra[10];
+extern const u32 game_chapter_race_heap_extra[10];
+extern u16 story_seen_chapters;
+extern uintptr_t main_load_stream_buffer[2];
+
 #endif

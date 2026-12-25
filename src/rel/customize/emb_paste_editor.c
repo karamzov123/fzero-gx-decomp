@@ -47,6 +47,7 @@
 #include "game/language.h"
 #include "game/car_id.h"
 #include "minmax.h"
+#include "rel/main_rel/camera_api.h"
 /* Emblem paste editor (retail file name "emb_paste_editor.c", __FILE__ of its allocations): pastes saved
  * emblems onto the selected machine's parts in the garage. */
 
@@ -133,13 +134,8 @@ typedef struct {
 #include "game/game_main.h"
 
 
-extern s32 sprite_add_pixels(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels);
-extern void sprite_draw_nine_slice_margins(void *, f32, f32, f32, f32, f32, f32);
-extern void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 extern void car_draw(Car *car, s8 a, Car *b, s16 c, u8 d, f32 x);
-extern void car_draw_main_model(void *, s8, f32);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
-extern void camera_setup_view_mtx(CameraState *state);
 extern void objput_draw_model(void *);
 extern void light_load_spec(Vec3 *);
 extern void GXInitLightPos(GXLightObj *, f32, f32, f32);

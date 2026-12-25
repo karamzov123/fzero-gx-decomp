@@ -67,8 +67,6 @@ extern void car_draw_body_emblem(void *, f32);
 extern void car_draw_body_emblem(void *);
 #define car_draw_body_emblem(obj, alpha) (car_draw_body_emblem)(obj)
 #endif
-extern f32 car_get_alpha(void *);
-extern void car_draw_main_model(void *car, s8, f32);
 
 void emb_projection_init_textures(void);
 void emb_projection_init_depth_ramp(void);

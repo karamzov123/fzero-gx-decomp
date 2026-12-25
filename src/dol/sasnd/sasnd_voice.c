@@ -92,8 +92,6 @@ extern void AXSetVoiceSrcType(void *, s32);
 #if VERSION == VERSION_PAL
 extern void AXSetVoiceLpf(void *, SndLpf *);
 #endif
-extern void AXSetVoiceState(void *, u16);
-extern void AXSetVoicePriority(void *, u32);
 extern void AXFreeVoice(void *);
 
 extern void SndUpdateMatchingVoices(u16, u32);

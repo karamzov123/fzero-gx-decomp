@@ -5,6 +5,7 @@
 #include "msl/float_limits.h"
 #include "msl/ctype.h"
 #include "msl/decimal.h"
+#include "dol/locale.h"
 
 
 enum __ReadProcActions {
@@ -48,7 +49,6 @@ enum hex_scan_states {
 #include "msl/errno.h"
 
 extern double exp(double);
-extern struct lconv __lconv;
 
 long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
                         int *chars_scanned, int *overflow);

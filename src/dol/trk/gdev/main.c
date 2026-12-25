@@ -5,10 +5,6 @@
 
 
 
-extern s32 CircleBufferReadBytes(CircleBuffer *cb, uintptr_t data, u32 size);
-extern s32 CircleBufferWriteBytes(CircleBuffer *cb, void *data, u32 size);
-extern void CircleBufferInitialize(CircleBuffer *cb, uintptr_t buffer, u32 size);
-extern u32 CBGetBytesAvailableForRead(CircleBuffer *cb);
 
 
 s32 gdev_cc_initialized __attribute__((aligned(16)));

@@ -49,4 +49,7 @@ void hud_draw_energy_meter_for_operation(s32 car_index);
 void enemy_ctrl_setup_cars(CarBody *racer);
 void enemy_ctrl_apply_ai_output(CarBody *self);
 
+extern f32 enemy_ctrl_line_step;
+extern f32 enemy_ctrl_line_scale;
+
 #endif

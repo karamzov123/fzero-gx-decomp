@@ -27,4 +27,7 @@ void PADControlMotor(s32 chan, u32 command);
 void PADSetAnalogMode(u32 mode);
 BOOL __PADDisableRecalibration(BOOL disable);
 
+/* dol/pad/Pad.c */
+extern u32 __PADSpec;
+
 #endif

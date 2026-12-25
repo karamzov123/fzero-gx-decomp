@@ -97,4 +97,17 @@ void MPVVLC_CalcMacroblockOffset(MPVContext *movie, s32 index, MPVBlockOffsets *
 s32 MPVVLC_IsVlcSizErr(void);
 void MPVVLC_InitTables(u8 *vlc);
 
+/* rel/movie_module/mpv_vlc.c */
+extern s16 *mpvvlc_mbai_b_0;
+extern s16 *mpvvlc_mbai_b_1;
+extern s16 *mpvvlc_b_mbtype;
+extern s16 *mpvvlc_cbp;
+extern s16 *mpvvlc_mbai_i_0;
+extern s16 *mpvvlc_mbai_i_1;
+extern s16 *mpvvlc_motion_0;
+extern s16 *mpvvlc_motion_1;
+extern s16 *mpvvlc_mbai_p_0;
+extern s16 *mpvvlc_mbai_p_1;
+extern s16 *mpvvlc_p_mbtype;
+
 #endif

@@ -7,8 +7,6 @@
 
 
 /* --- dol/InitMetroTRKCommTable.c --- */
-extern u8 EndofProgramInstruction[];
-extern u8 TRK_Use_BBA[];
 
 
 /* --- dol/TRKEXICallBack.c --- */

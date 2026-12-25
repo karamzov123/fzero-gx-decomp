@@ -15,8 +15,6 @@
 #include "rel/main_rel/sprite_api.h"
 
 extern u8 **emblem_maker_canvases; /* the editor's canvas, or the saved emblems */
-extern s32 emblem_maker_memcard_visible;
-extern s32 emb_memcard_done;
 
 void emb_memcard_state_wait(void);
 void emb_memcard_state_action_init(void);

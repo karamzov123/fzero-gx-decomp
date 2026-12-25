@@ -1,13 +1,13 @@
 #include "types.h"
 #include "dol/trk_state.h"
 #include <dolphin/base/PPCArch.h>
+#include "dol/trk.h"
 
 /* MetroTRK Processor/ppc/Generic/mpc_7xx_603e.c. Saving and restoring the extended register
  * block (HID, BAT, SPRG, time base, cache/thermal, paired-single GQR registers) is
  * CodeWarrior asm in the original: mfspr/mtspr of supervisor registers with no compiler
  * frame. SPRs that PPCArch.h does not name are written by number. */
 
-extern u8 gTRKRestoreFlags[];
 
 #ifdef __MWERKS__
 asm void TRKSaveExtended1Block(void) {

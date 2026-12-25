@@ -46,6 +46,8 @@
 #include "msl/stdio.h"
 #include "rel/main_rel/machine_display.h"
 #include "version.h"
+#include "rel/main_rel/sel_static_disp_c_api.h"
+#include "rel/sel/name_entry_api.h"
 
 /* Image ids of the F-ZERO emblem icons: GFZJ01 numbers them one lower than the other releases. */
 #define SEL_ICON(id) VERSION_SELECT(id, id, (id) - 1)
@@ -75,73 +77,44 @@
 #include "game/language.h"
 #include "game/car_id.h"
 
-extern u32 sel_disp_event;
 
 // sel_car_map: .bss size 0x390, 13 refs from sel.c
-extern CarMapCell sel_car_map[6][19];
 
-extern u32 sel_next_screen;
 
-extern MachineRecord sel_custom_car_records[9];
 
-extern s16 sel_fade_frames;
 
-extern u32 sel_screen_frame_counter;
 
 extern u8 sel_record_course_id;
 #include "rel/sel/slot_kind.h"
 #include "game/sel_machine_config.h"
 #include "minmax.h"
 
-extern s16 sel_car_map_col_num;
 
-extern s16 sel_car_map_row_num;
 
-extern MachineParts sel_custom_car_models[9];
 
-extern u8 name_entry_pages_japanese[0xA0];
 
-extern u16 sel_course_decide_frames;
 
-extern u8 sel_max_car_num;
 
-extern u8 sel_str_file_sel[0x20];
 
-extern Rob sel_pilots[4];
 
-extern Rob sel_partner_robs[4][2];
 
-extern RenderView sel_rob_views[4];
 
-extern s16 sel_config_car_lod;
 
-extern u8 sel_is_slot_a_garage_loaded;
 
 extern u8 sel_garage_loaded_flags[0x10];
 
-extern RenderView sel_car_views[4];
 
 extern s8 sel_is_course_selectable[0x70];
 
-extern void *sel_main_event_manager;
 
-extern u16 sel_course_enlarge_timer;
 
-extern u8 sel_course_flash_timer;
 
-extern s16 sel_default_cars;
 
-extern s16 sel_default_car_ids[0x4];
 
-extern s16 sel_car_color;
 
-extern void *sel_cust_load_buffer;
 
-extern u8 sel_game_data_load_started;
 
-extern s16 sel_custom_car_lod;
 
-extern u32 sel_game_data_loaded;
 
 #include "font.h"
 #include "rel/main_rel/globals.h"
@@ -237,8 +210,6 @@ typedef struct SelectDialog {
 /* sel_disp_challenger_common (renamed) */
 /* sel_disp_challenger_common (renamed) */
 /* sel_disp_challenger_entry (renamed) */
-extern RenderView sel_car_map_view[1];
-extern s32 memcard_enabled;
 extern s16 sels_use_normal_car_map;
 #include "game/mode.h"
 
@@ -258,9 +229,7 @@ extern void SelS_DispPolygonBG(void *context);
 extern void sels_disp_button_guide(u32);
 extern void sels_disp_time_left(void);
 extern void sels_disp_ac_button_guide(u32 buttons, s32 alternate);
-extern void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 extern void sel_disp_ac_steering_wheel(s32 x_offset, s32 angle);
-extern u16 bitmap_get_image_height(u32);
 extern void sel_disp_car_map_ac(void);
 extern void sel_disp_car_map(void);
 extern void sel_disp_car_map_view(void);
@@ -302,17 +271,12 @@ extern void sel_disp_car_view(void);
 extern void sel_disp_car_map_cells(void);
 extern void sels_disp_polygon_bg_reduced(void* mode);
 extern void sel_disp_player_window_numbers(void);
-extern void sprite_draw_tiled(FontDrawPacket *, f32, f32);
 extern u8 sel_half_size_views[0x18];
 extern s32 sel_car_map_view_callback(void *context);
-extern s32 sprite_add_pixels(const FontDrawPacket *, u32, u16, u16, void *);
-extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern void sel_disp_ac_entry(SelAcPlayer *entry);
 extern void sel_disp_side_arrow(s32 x, s32 y, f32 t, s32 flag);
 extern void sel_noise_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices);
 extern s32 sel_pilot_view_callback(void *context);
-extern void sprite_add_mask(void *);
-extern void sprite_use_mask(void *obj);
 extern s32 sel_pilot_view_callback_ac(void *context);
 extern void sel_disp_challenger_common(void);
 #ifdef __MWERKS__
@@ -344,8 +308,6 @@ extern int sels_get_player_by_order(u8);
 #endif
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void car_draw(Car *, s8, Car *, s16, u8, f32);
-extern s16 sel_car_lod;
-extern MachineParts sel_player_custom_car_models[4];
 extern void sels_set_unavailable_mul_color(void);
 extern void sels_reset_mul_color(void);
 extern int sel_is_course_owned(s16 value);
@@ -356,31 +318,23 @@ extern void sels_disp_cup_icons(s16, s32, s32);
 extern void sels_disp_course_name(s16);
 extern void sels_disp_window_deco_5_courses(s32, s32);
 extern void sels_disp_window_deco_6_courses(s32, s32);
-extern s32 sprite_draw_now(FontDrawPacket *packet);
 extern void sel_disp_ac_entries(void);
 extern void sel_disp_ac_ghost_choice(s32 blink);
 extern void sel_disp_ac_course_record(const RaceSelect *select, s32 x, s32 y);
 extern void sels_disp_ax_course_record_window(u32, u32, u32, u32);
-extern void sprite_skew_callback(const FontDrawPacket *, FontVertex *);
 extern s32 sels_rob_view_callback(void *context);
 extern void sel_car_view_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices);
 extern s32 sels_car_view_callback(void *ctx, f32 unused_value);
 extern void sels_disp_rob(s16 idx, Vec3 *eye, Vec3 *target, Rob *robs, Rob *partners, s32 mode);
 extern s32 sel_player_window_pilot_view_callback(void *context);
-extern u32 sel_magcard_load_state;
 extern void sels_disp_pilot_name_japanese(s16 x, s16 y, f32 scaleX, f32 scaleY, s32 font, s16 machine, s16 language, s32 variant);
 extern void sel_disp_magcard_data_row(u32 x, u32 y, const struct SelCardDataRow *row, ...);
 extern void sel_disp_challenger_title(void);
 extern void sel_disp_challenger_waiting(void);
 extern void sel_disp_challenger_entry(SelAcPlayer *entry);
-extern u16 sel_own_entry_y;
-extern u16 sel_own_entry_x;
 extern void sel_disp_card_all_dialog_panel(const SelDialogPanel *dialog, f32 alpha);
 extern void sel_disp_card_all_panel_icon(s32 icon, s32 x, s32 y, s32 z, f32 alpha);
-extern void sprite_draw_nine_slice_margins(FontDrawPacket *, f32, f32, f32, f32, f32, f32);
 extern u8 result_show_pilots;
-extern u32 result_ranking_left_time;
-extern u32 result_ranking_right_time;
 extern s32 sel_has_record_course_in_dir(s32 direction);
 /* image ids by font index, read by SelCourseDisp */
 const u32 sel_course_image_ids[15] = {

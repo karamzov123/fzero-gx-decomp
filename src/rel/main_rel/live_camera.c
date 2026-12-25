@@ -55,6 +55,7 @@
 #include "game/race_result.h"
 
 #include "game/sound_streams.h"
+#include "rel/main_rel/alloc_api.h"
 
 // live_camera_shot_ease: .bss size 0x20, 2 refs from live_camera.c
 
@@ -74,8 +75,6 @@ extern u32 car_get_flags(int index);
 extern void camera_set_forced_view_count(u8 value);
 extern void camera_set_first_view_car(s16 value);
 #include "game/name_tables.h"
-extern u16 bitmap_get_image_height(u32 value);
-extern void sprite_draw_nine_slice_margins(void *packet, f32 width, f32 height, f32 margin_left, f32 margin_right, f32 margin_top, f32 margin_bottom);
 
 extern void live_camera_calc_table_duration(LiveCamera *camera);
 extern void live_camera_stop_shake(void);
@@ -100,7 +99,6 @@ extern void live_camera_update_sweep_shot(LiveCamera *cam);
 extern void live_camera_update_rival_shot(LiveCamera *cam);
 extern void live_camera_update_course_shot(LiveCamera *cam);
 extern void live_camera_update_stage_shot(LiveCamera *cam);
-extern u32 pause_flags;
 extern s8 camera_set_type(s8 type, u32 car_index);
 extern void car_get_body_mtx(int index, void *mtx);
 extern void car_get_ground_normal(int index, void *out);

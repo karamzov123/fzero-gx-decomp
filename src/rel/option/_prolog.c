@@ -102,9 +102,7 @@ extern GXColor color_pulse(GXColor from, GXColor to, f32 speed);
 #include "game/mode.h"
 
 #include "game/system_cursor.h"
-extern u32 pad_si_types[4];
 #include "game/pad_state.h"
-extern const PadConfig pad_default_config_block[3];
 
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);

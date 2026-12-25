@@ -86,6 +86,7 @@ def prune(path):
     text = open(path, errors='surrogateescape').read(); cand = candidates(text)
     if not cand: return path, 0, 0, None
     unit = ic.Unit(path, UNITS, PROFILES)
+    unit.first = ['-i', str(ic.ROOT.resolve() / 'include')]  # the working tree's headers, also when they are newer than the region trees
     with tempfile.TemporaryDirectory() as td: base = unit.compile(text, td)
     if None in base.values(): return path, len(cand), 0, None
     host = len(uh.errors(path, text))

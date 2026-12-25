@@ -5,7 +5,6 @@
 static AXVPB *__AXStackHead[32];
 static AXVPB *__AXStackTail[32];
 AXVPB *__AXCallbackStack;
-extern void __AXSetPBDefault(AXVPB *);
 
 AXVPB *__AXPopCallbackStack(void);
 void __AXRemoveFromStack(AXVPB *voice);

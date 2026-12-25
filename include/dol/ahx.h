@@ -175,4 +175,17 @@ void AhxSynthWindowPos2(f32 *ring, f32 *window, s16 *out);
 void AhxSynthWindowPos1(f32 *ring, f32 *window, s16 *out);
 void AhxSynthWindowPos0(f32 *ring, f32 *window, s16 *out);
 
+/* dol/ahx/ahx_bits.c */
+extern u32 ahxBitsReadCount;
+u32 AhxGetBitAllocTable(u32 index, MpaAllocEntry (**table)[16]);
+/* dol/ahx/ahx_table.c */
+extern u32 ahxBitMasks[];
+extern s32 ahxStereoBounds[3][4];
+extern s32 ahxSampleRates[2][4];
+extern s8 ahxUngroup3[];
+extern s8 ahxUngroup5[];
+extern s8 ahxUngroup9[];
+extern f32 ahxSynthWindowTable[512 + 32];
+extern AhxSynthFn ahxSynthWindowFuncs[16];
+
 #endif

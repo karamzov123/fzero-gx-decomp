@@ -24,9 +24,6 @@ extern void fade_ctrl(void *context);
 extern void fade_ctrl_free_func(void *context, u32 reason);
 
 
-extern void **av_disp_alloc_mtx_buffers(u32 count, s32 useArena);
-extern uintptr_t av_system_extra_mem_top;
-extern uintptr_t av_system_extra_mem_bottom;
 
 typedef struct {
     int heap;

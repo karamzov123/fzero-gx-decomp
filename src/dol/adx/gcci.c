@@ -6,6 +6,7 @@
 #include <dolphin/hw_regs.h>
 
 #include "dol/gcci.h"
+#include "sofdec/gcci_sub.h"
 
 #define GCCI_MAX_HANDLES 40
 #define GCCI_DEFAULT_SECTOR_LENGTH 0x800
@@ -56,7 +57,6 @@ GcCiObject gcci_obj[GCCI_MAX_HANDLES];
 // Retail startup reads and writes this trailing word without changing its value.
 static volatile u32 sGcCiStartupWord;
 
-extern char gcci_root_dir[256];
 
 s32 DVDGetTransferredSize(DVDFileInfo *fileinfo);
 void gcci_rd_cbfn(s32 result, DVDFileInfo *file_info);

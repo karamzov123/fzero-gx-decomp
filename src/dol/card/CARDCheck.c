@@ -1,3 +1,4 @@
+#include "dolphin/os/OSRtc.h"
 #include "dolphin/os/OSInterrupt.h"
 #include <dolphin/card/CARDPriv.h>
 #include "sdk_addresses.h"
@@ -13,7 +14,6 @@ u16 __CARDGetFontEncode();
 
 extern CARDControl __CARDBlock[2];
 
-OSSramEx *__OSLockSramEx();
 
 s32 VerifyID(CARDControl *card);
 

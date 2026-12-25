@@ -7,11 +7,6 @@
  * with deferred inlining, so this file is in the opposite order of the retail code. The calls that
  * retail does not keep are marked; their messages are in the retail .rodata of this file. */
 
-extern int SFD_GetCond(SfdHandle *sfd, int condition, intptr_t *value);   /* SFD_GetCond */
-extern int SFD_SetCond(SfdHandle *sfd, int condition, intptr_t value);    /* SFD_SetCond */
-extern int SFD_GetHnStat(SfdHandle *sfd);                              /* SFD_GetHnStat */
-extern int SFD_SetVideoCh(SfdHandle *sfd, int channel);                 /* SFD_SetVideoCh */
-extern int SFD_SetAudioCh(SfdHandle *sfd, int channel);                 /* SFD_SetAudioCh */
 
 int mwPlyGetNumDropFrm(MwsPlayer *player);
 int mwPlyGetNumSkipDec(MwsPlayer *player);

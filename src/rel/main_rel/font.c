@@ -90,7 +90,6 @@ typedef struct FontAccent {
 
 #include "game/main_rel/font_types.h"
 
-extern void *OSAllocFromArenaLo(u32, u32);
 
 void font_grow_text_bounds(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
 void font_grow_highlight_bounds(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
@@ -182,8 +181,6 @@ void decode_octal_escapes(const u8 *src, u8 *dst);
 void font_save_state(void);
 void font_restore_state(void);
 u32 font_set_anchor(u32 value);
-s32 sprite_draw_now(FontDrawPacket *packet);
-void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 
 /* TU A .bss (tentative definitions: MWCC places them in first-access order) */
 s32 font_furigana_markup = 0;

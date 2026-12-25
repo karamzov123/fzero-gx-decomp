@@ -278,9 +278,7 @@ typedef struct CARDFileInfo_L_C3378 {
     u16 padding;
 } CARDFileInfo_L_C3378;
 
-extern void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 #include "font_color.h"
-extern s32 DVDClose(void *);
 extern BOOL DVDOpen(const char *, DVDFileInfo *);
 #ifdef __MWERKS__
 extern void parts_get_car_name(u8, u8, u8, u32 *, s16);
@@ -290,11 +288,7 @@ extern char *parts_get_car_name(s16, s16, s16, char *, s16);
 #endif
 
 extern void bitmap_destroy_heap(u32);
-extern u16 bitmap_get_image_height(u32);
-extern s32 sprite_add_pixels(FontDrawPacket *, u32, u16, u16, void *);
 
-extern void sprite_draw_nine_slice_margins(void *, f32, f32, f32, f32, f32, f32);
-extern void sprite_two_color_callback(const struct FontDrawPacket *packet, struct FontVertex *vertices);
 #ifdef __MWERKS__
 extern void car_get_name(u8, s16, u32 *);
 #else
@@ -308,9 +302,6 @@ extern int __CARDGetFontEncode(void);
 #else
 extern u16 __CARDGetFontEncode(void);
 #endif
-extern void __CARDSetFontEncode(u16 value);
-extern s32 CARDDelete(s32 chan, void *fileName);
-extern s32 CARDRename(s32 chan, void *oldName, void *newName);
 #include "game/name_tables.h"
 
 #ifdef __MWERKS__

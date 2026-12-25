@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_RANKING_API_H
 #define REL_MAIN_REL_RANKING_API_H
 
+#include "rel/main_rel/credit_line.h"
 #include "game/game_progress.h"
 #include "types.h"
 #include "game/main_rel/force_effect.h"
@@ -56,5 +57,9 @@ void force_effect_update_crash(ForceEffectWheel *wheel);
 void force_effect_update_explosion(ForceEffectWheel *wheel);
 TimeRecord *ranking_get_top_record(u32 course_id);
 s32 ranking_get_course_records(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
+
+extern u8 ac_setup_magcard_state[8];
+extern CreditLine staff_credit_lines_gx[];
+extern CreditLine staff_credit_lines_ax[];
 
 #endif

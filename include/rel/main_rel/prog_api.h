@@ -6,4 +6,6 @@
 /* rel/main_rel/prog.c */
 s32 prog_update_question(void *manager);
 
+extern s32 screen_show_border_lines;
+
 #endif

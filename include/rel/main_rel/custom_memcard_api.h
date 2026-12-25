@@ -17,4 +17,6 @@ void custom_memcard_start_garage_load(void);
 s32 custom_memcard_is_garage_loading(void);
 s32 custom_memcard_update_garage_load(void);
 
+extern u32 custom_memcard_last_slot;
+
 #endif

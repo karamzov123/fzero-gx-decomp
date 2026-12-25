@@ -12,8 +12,6 @@
 #include "dol/av_vertex_format.h"
 #include "dol/gx_state_cache.h"
 
-extern u32 av_system_flags;
-extern u32 av_system_fifo_size;
 
 
 void av_frame_set_default_z_alpha(void);

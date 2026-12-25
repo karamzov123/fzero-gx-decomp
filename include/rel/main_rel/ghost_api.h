@@ -42,4 +42,6 @@ void StoryGhostStartDisp(void);
 u32 ghost_get_staff_time(u32 cup, u32 index);
 void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course);
 
+extern u32 ghost_title_exit_count;
+
 #endif

@@ -14,4 +14,7 @@ void pad_reset_configs(void);
 u8 pad_get_controller_kind(u32 port);
 void pad_clear_pending_buttons(void);
 
+extern u32 pad_si_types[4];
+extern const PadConfig pad_default_config_block[3];
+
 #endif

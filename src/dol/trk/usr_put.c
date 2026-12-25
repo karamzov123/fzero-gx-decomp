@@ -3,8 +3,6 @@
 
 #include "dol/trk/trk_buffer.h"
 
-extern TRKBuffer gTRKMsgBufs[3];
-extern u32 gTRKFramingState[6];
 extern char trk_str_dispatch_command[];
 extern char trk_str_dispatch_complete[];
 

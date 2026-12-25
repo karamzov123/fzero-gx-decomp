@@ -21,4 +21,6 @@ void parts_calc_record_parameters(s16 index, MachineParameterRecord *out);
 void parts_init_name_codes(u32 *out, s16 count);
 char *parts_get_car_name(s16 body, s16 cockpit, s16 booster, char *out, s16 language);
 
+extern s32 parts_name_codes[77];
+
 #endif

@@ -40,6 +40,7 @@
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/game_api.h"
 #include "minmax.h"
+#include "rel/main_rel/reset_api.h"
 extern u8 som_lz_header[32];
 
 /* SMB1 mathutil_vec_normalize_len (DOL mathutil asm) */
@@ -67,7 +68,6 @@ void bg_lig_update_spot_lights(BgLigWork *work, u32 view_count_mask);
 void bg_lig_append_rain_road_stages(AvMaterialCall *state);
 void bg_lig_spawn_undrawn_cloud(BgLigCloud *e);
 
-extern u8 mdlload_model_count;
 s32 bg_lig_rain_road_last_tex_coord;
 s32 bg_lig_rain_road_last_tex_map;
 s32 bg_lig_rain_road_last_tex_mtx;

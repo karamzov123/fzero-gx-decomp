@@ -194,13 +194,10 @@ static inline s32 interview_is_ticket_message_shown(void) {
 #include "mathutil_data.h"
 #include "game/scene_work.h"
 #include "game/main_rel/course_work.h"
-extern void camera_setup_view_mtx(void *);
 extern void frustum_set_camera(void *pos, void *rot, f32 fov, f32 aspect, f32 offsetX, f32 offsetY);
 
-extern void car_calc_part_mtxs_from_joints(void *, void *);
 extern void car_draw_parts(void *self, void *joint_source, s8 lod, f32 value);
 extern void av_load_free_texture_list(void *);
-extern u16 bitmap_get_image_height(s32);
 extern void light_load_spec(f32 *value);
 extern void GXInitLightPos(u8 *value, f32 a, f32 b, f32 c);
 extern void GXInitLightDir(u8 *value, f32 a, f32 b, f32 c);
@@ -92411,7 +92408,6 @@ void interview_begin_fade_out(void) {
     interview_prize_message_started = 0;
 }
 
-extern void game_get_race_state(RaceState *);
 
 void interview_menu_init(void) {
     RaceState race;
@@ -93786,7 +93782,6 @@ void interview_exit_stage(void) {
     stage_unload();
 }
 
-extern void car_load_data(CarLoadEntry *, Car *, s32);
 
 static inline s32 interview_get_color_index(u8 flags) {
     switch ((31 - PPC_CNTLZW(flags)) & 3) {
@@ -94437,7 +94432,6 @@ void interview_draw_board(void) {
     }
 }
 
-extern s32 sprite_draw_now(FontDrawPacket *);
 extern void *av_disp_reset_model_mtxs(AvModel *, void **);
 void interview_draw_board_closeup(void) {
     Rob *rob;
@@ -95247,7 +95241,6 @@ void interview_draw_thanks(f32 value) {
     SprToBuf(&params);
 }
 
-extern void sprite_draw_nine_slice_margins(void*, f32, f32, f32, f32, f32, f32);
 
 void interview_draw_subtitle_window(f32 x, f32 y, f32 width, f32 height) {
     FontDrawPacket params;
@@ -95434,8 +95427,6 @@ void interview_draw_address(s16 x) {
     SprToBuf(&packet);
 }
 
-extern void sprite_add_mask(const FontDrawPacket *);
-extern void sprite_use_mask(void *);
 
 void interview_draw_live_header(void) {
     FontDrawPacket packet;

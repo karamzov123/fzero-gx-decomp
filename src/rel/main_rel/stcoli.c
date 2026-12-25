@@ -19,6 +19,7 @@
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "psvec_set_xyz.h"
+#include "rel/main_rel/enemy_ctrl_api.h"
 
 
 
@@ -52,8 +53,6 @@ typedef struct {
 
 
 extern u8 som_lz_header[32];
-extern f32 enemy_ctrl_line_step;
-extern f32 enemy_ctrl_line_scale;
 
 void stcoli_adjust_node_ptrs(CourseTrackNode *node, intptr_t base);
 void stcoli_patch_sect_joins(s32 index);

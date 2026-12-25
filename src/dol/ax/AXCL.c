@@ -17,7 +17,6 @@
 
 void __AXNextFrame(void *sbuffer, void *buffer);
 
-extern u16 __AXCompressorTable[3360];
 
 
 

@@ -289,7 +289,6 @@ s32 replay_is_recording(void) {
 
 extern u32 game_rand_seed;
 extern u8 car_get_rank(s32);
-extern void game_get_race_state(RaceState *);
 void replay_init_recording(void) {
     ReplayState *state;
     ReplayInput *inputs;

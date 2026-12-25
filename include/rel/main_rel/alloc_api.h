@@ -25,4 +25,6 @@ void pause_update_flags(void);
 s32 debug_save_update_buffer(void);
 void debug_save_apply_loaded(void);
 
+extern u32 pause_flags;
+
 #endif

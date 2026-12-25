@@ -160,4 +160,10 @@ void GXSetScissorBoxOffset(s32 x, s32 y);
 void GXSetClipMode(GXClipMode mode);
 void __GXSetMatrixIndex(GXAttr index);
 
+/* dol/gx/GXFifo.c */
+extern __GXFifoObj *gx_cpu_fifo;
+extern __GXFifoObj *gx_gp_fifo;
+/* dol/gx/GXTransform.c */
+void GXSetProjection(const Mtx44 proj, GXProjectionType type);
+
 #endif

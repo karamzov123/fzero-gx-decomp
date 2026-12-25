@@ -77,12 +77,6 @@ const char *__DSPVersion = "<< Dolphin SDK - DSP\trelease build: Sep  5 2002 05:
 
 
 
-extern DSPTaskInfo *__DSP_curr_task;
-extern DSPTaskInfo *__DSP_first_task;
-extern DSPTaskInfo *__DSP_last_task;
-extern DSPTaskInfo *dsp_cleared_task_pointer;
-extern DSPTaskInfo *dsp_asserted_task;
-extern u32 dsp_asserted_task_pending;
 
 
 BOOL __DSP_init_flag;

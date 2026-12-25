@@ -31,7 +31,6 @@
 
 /* A color. */
 
-extern u8 game_reset_saved_data[4];
 #include "game/game_main.h"
 #include "game/mode.h"
 #include "game/pad_state.h"
@@ -46,7 +45,6 @@ extern u8 game_reset_saved_data[4];
 #if VERSION == VERSION_PAL
 extern GXRenderModeObj GXPal528IntDf;
 extern GXRenderModeObj GXEurgb60Hz480IntDf;
-extern u32 savedEuRgb60Mode;
 #endif
 
 void prog_draw_question(void);

@@ -8,4 +8,7 @@ int TRKInitializeNub(void);
 s32 TRKTerminateNub(void);
 void TRKNubWelcome(void);
 
+/* dol/nubinit.c */
+extern BOOL gTRKBigEndian;
+
 #endif

@@ -71,7 +71,6 @@ extern void effect_car_spawn_sparks(EffectObject *source, Vec3 *dir, f32 strengt
 extern s16 effect_spawn_for_car(const void *source);
 extern s16 camera_get_view_preset_id(u32 index);
 extern void effect_car_spawn_hitmark2(Vec3 *hit_pos, Vec3 *vel, f32 size);
-extern void sound_play_se_at_pos(u32 sound_id, void *pos);
 #include "game/story_progress.h"
 
 extern void effect_car_spawn_thunder02(EffectObject *src, void *ground_normal, f32 strength);

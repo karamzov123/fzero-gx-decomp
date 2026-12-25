@@ -10,4 +10,6 @@ void reset_check(PADStatus *pads);
 void reset_force(void);
 s32 reset_is_requested(void);
 
+extern u8 mdlload_model_count;
+
 #endif

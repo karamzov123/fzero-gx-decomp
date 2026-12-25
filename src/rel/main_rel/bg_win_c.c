@@ -51,8 +51,6 @@ typedef struct { s32 x,y,w,h; } Strip;
 #include "rel/main_rel/task_manager.h"
 extern void game_result_draw_view_messages(s32);
 extern void game_result_draw_view_end(s32 index, u32 flags);
-extern u16 bitmap_get_image_height(u32);
-extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 
 f32 game_result_viewports[4][4];
 GameResultView game_result_views[4];

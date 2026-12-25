@@ -26,4 +26,11 @@ void load_init_bitmaps(void);
 void load_mode_bitmaps(s16 index);
 void load_free_mode_bitmaps(s16 index);
 
+s32 load_unlock_file(const char *path);
+u32 load_queue_set_aram_cursor(u32 value);
+s32 load_get_file_addr(const char *path);
+u32 load_free_slot_at(u32 addr, s32 free_locked);
+void *load_get_start_addr(LoadHandle *handle);
+s32 load_queue_reset_stream_buffer(void);
+
 #endif

@@ -1,11 +1,10 @@
 #include "dol/mix.h"
 #include "version.h"
 #include "dolphin/axart.h"
+#include "dolphin/ax.h"
 
 /* AX voice and MIX channel controls (AXVPB.c, mix.c). */
 extern void AXSetVoiceSrcType(AXVPB *voice, u32 type);
-extern void AXSetVoiceItdTarget(AXVPB *voice, u16 itdL, u16 itdR);
-extern void AXSetVoiceSrcRatio(AXVPB *voice, f32 ratio);
 
 /* The first library passes the aux attenuations on in 16.16 fixed point; the PAL one scales them. */
 #define AUX_VOLUME(atten) VERSION_SELECT(atten, (atten) >> 16, atten)

@@ -34,13 +34,6 @@
 #include "game/vec3.h"
 #include "font.h"
 /* TU2b (sel_static_disp mode state) globals read here */
-extern f32 result_list_race_scroll;
-extern f32 result_list_total_scroll;
-extern s32 result_list_race_target;
-extern s32 result_list_total_target;
-extern u32 result_list_scroll_end;
-extern s32 result_name_entry_page;
-extern u8 result_name_entry_full;
 #if VERSION == VERSION_JPN
 #endif
 extern u8 game_goal_view_mask;
@@ -131,14 +124,6 @@ typedef struct ResultRow {
     FontDrawPacket packet[3];
 } ResultRow;
 
-extern u16 bitmap_get_image_height(u32);
-extern void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
-extern void sprite_draw_tiled(FontDrawPacket *packet, f32 dx, f32 dy);
-extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
-extern void sprite_add_mask(FontDrawPacket *);
-extern void sprite_calc_pulse_colors(u32 period, f32 x, u8 val, void *a, void *b);
-extern s8 car_get_loaded_lod(void *car, s8 level);
-extern void *car_get_garage_record(CarBody *);
 extern void *car_get_data(s8);
 extern void car_draw(Car *, s8, Car *, s16, u8, f32);
 #ifdef __MWERKS__
@@ -150,8 +135,6 @@ extern u16 screen_get_xfb_height(void);
 #endif
 extern s16 hud_draw_rank_faces(struct ResultFaceBounds *, u8, s32);
 extern void gxutil_set_projectionv(struct ResultProjection *);
-extern f32 game_goal_record_max_speeds[4];
-extern u8 game_goal_record_destroy_counts[4];
 extern u32 bitmap_chara_by_chara_id[44];
 
 #include "game/game_main.h"

@@ -1,6 +1,7 @@
 #ifndef DOLPHIN_DVD_H
 #define DOLPHIN_DVD_H
 
+#include "dolphin/os/OSThread.h"
 #include "dolphin/os/OSContext.h"
 #include "dolphin/os/OSInterrupt.h"
 #include "dolphin/os/OSAlarm.h"
@@ -75,5 +76,13 @@ BOOL __DVDPushWaitingQueue(s32 prio, DVDCommandBlock *block);
 DVDCommandBlock *__DVDPopWaitingQueue(void);
 BOOL __DVDCheckWaitingQueue(void);
 BOOL __DVDDequeueWaitingQueue(DVDCommandBlock *block);
+
+/* dol/dvd/dvderror.c */
+u8 ErrorCode2Num(u32 errorCode);
+/* dol/dvd/dvdfs.c */
+extern u32 __DVDLongFileNameFlag;
+extern OSThreadQueue __DVDThreadQueue;
+s32 DVDClose(DVDFileInfo *fileInfo);
+s32 DVDConvertPathToEntrynum(const char *pathPtr);
 
 #endif

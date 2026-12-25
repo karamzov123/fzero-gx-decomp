@@ -48,4 +48,11 @@ void SJUNI_Init(void);
 /* dol/adx/sj_utl.c */
 unsigned char *SJ_SearchTag(const SJCK *source, const char *tag, const char *terminator, SJCK *result);
 
+/* dol/adx/sj_crs.c */
+extern s32 sjcrs_saved_interrupts;
+/* dol/adx/sj_rbf.c */
+int SJRBF_GetBufSize(SJ *sj);
+int SJRBF_GetXtrSize(SJ *sj);
+int SJRBF_GetFlowCnt(SJ *sj, int channel, int counter);
+
 #endif

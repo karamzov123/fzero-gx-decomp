@@ -41,4 +41,16 @@ void __DSPHandler(__OSInterrupt, OSContext *context);
 void __DSP_insert_task(DSPTaskInfo *task);
 void __CARDDefaultApiCallback(s32 chan, s32 result);
 
+/* dol/dsp/dsp.c */
+DSPTaskInfo *DSPAddTask(DSPTaskInfo *task);
+DSPTaskInfo *DSPAssertTask(DSPTaskInfo *task);
+DSPTaskInfo *DSPCancelTask(DSPTaskInfo *task);
+/* dol/dsp/dsp_task.c */
+extern DSPTaskInfo *__DSP_curr_task;
+extern DSPTaskInfo *__DSP_first_task;
+extern DSPTaskInfo *__DSP_last_task;
+extern DSPTaskInfo *dsp_cleared_task_pointer;
+extern DSPTaskInfo *dsp_asserted_task;
+extern BOOL dsp_asserted_task_pending;
+
 #endif

@@ -40,4 +40,6 @@ u32 memcard_make_timestamp(void);
 void memcard_recover_tmp_file(void);
 void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param);
 
+extern s32 memcard_enabled;
+
 #endif

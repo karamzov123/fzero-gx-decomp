@@ -90,10 +90,10 @@
 
 #include "game/story_progress.h"
 #include "game/system_cursor.h"
+#include "rel/main_rel/_prolog_api.h"
 extern u8 sels_music_0_on;
 extern u8 sels_music_1_on;
 #include "game/sound_streams.h"
-extern u16 story_seen_chapters;
 extern u32 hud_flags[4];
 #include "game/game_main.h"
 
@@ -103,15 +103,10 @@ extern u32 hud_flags[4];
 
 
 
-extern u16 bitmap_get_image_height(u32);
-extern void sprite_draw_now(FontDrawPacket *);
 
 extern void sels_exit_mini_stage(TaskManager *manager, s32 *race);
 extern void sels_set_machine_records(MachineRecord *value);
-extern CarProgress *game_get_goal_record(u8 index, f32 *value, u8 *flag);
 extern void load_queue_set_stream_buffer(uintptr_t, s32);
-extern void load_queue_reset_stream_buffer(void);
-extern void bitmap_preload(u32);
 extern void car_preload(void *);
 
 void story_mode_main(void);
