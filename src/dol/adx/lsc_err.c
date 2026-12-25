@@ -1,7 +1,7 @@
+#include "sofdec/lsc.h"
 #include "types.h"
 #include "runtime/va_list.h"
 
-typedef void (*LscErrFn)(void *, const char *);
 LscErrFn lsc_error_callback = 0;
 void *lsc_error_object = NULL;
 char lsc_error_message[256];

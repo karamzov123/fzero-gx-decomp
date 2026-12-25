@@ -1,4 +1,5 @@
 /* GX helpers: fog, projection, vertex descriptors and matrix upload. */
+#include "dol/gxutil.h"
 #include "dol/av.h"
 #include "dol/mtx.h"
 #include "types.h"
@@ -35,15 +36,6 @@ typedef struct GxutilState {
     GXStateColor amb_color0;
 } GxutilState;
 
-typedef struct GxutilProjection {
-    f32 type;
-    f32 m00;
-    f32 offset_x;
-    f32 m11;
-    f32 offset_y;
-    f32 m22;
-    f32 m23;
-} GxutilProjection;
 
 GxutilState gxutil_state;
 GxutilVtxFmt gxutil_vtx_fmt_table[16];

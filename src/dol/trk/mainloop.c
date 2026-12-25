@@ -1,10 +1,10 @@
+#include "dol/trk/ds_error.h"
 #include "dol/trk/nub_event.h"
 #include "dol/trk.h"
 #include "types.h"
 
 
 /* --- dol/TRKNubMainLoop.c --- */
-typedef int DSError;
 
 
 typedef int MessageBufferID;

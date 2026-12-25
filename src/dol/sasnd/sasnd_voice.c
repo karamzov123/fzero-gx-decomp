@@ -85,9 +85,9 @@ void SndKillVoice(u32 voiceIndex);
 extern s32 SndCalcPitchBend(u8, u8, u8);
 extern s32 SndAllocVoice(u8);
 extern f64 log10(f64);
-extern void AXSetVoiceAdpcmLoop(void *, u16 *);
-extern void AXSetVoiceAddr(void *, SndVoiceParams *);
-extern void AXSetVoiceAdpcm(void *, SndAdpcm *);
+extern void AXSetVoiceAdpcmLoop(void *, AXPBADPCMLOOP *);
+extern void AXSetVoiceAddr(void *, AXPBADDR *);
+extern void AXSetVoiceAdpcm(void *, AXPBADPCM *);
 extern void AXSetVoiceSrcType(void *, s32);
 #if VERSION == VERSION_PAL
 extern void AXSetVoiceLpf(void *, SndLpf *);
@@ -731,10 +731,10 @@ void SndReleaseVoice(u32 index) {
 
 void SndStartLayerVoice(u16 *layerOffset, u8 slotIndex) {
     SndWave local_wave;
-    SndAdpcm adpcm;
-    SndVoiceParams params;
-    SndVoiceParams params2;
-    u16 loop_ps[3];
+    AXPBADPCM adpcm;
+    AXPBADDR params;
+    AXPBADDR params2;
+    AXPBADPCMLOOP adpcm_loop;
     s32 volModDepth;
     u8 bps;
     SndWave *wave;
@@ -764,7 +764,6 @@ void SndStartLayerVoice(u16 *layerOffset, u8 slotIndex) {
     u32 i;
     s32 j;
     s32 k;
-    u16 *d;
     u8 p;
     u8 vel;
     s16 left;
@@ -1013,33 +1012,36 @@ void SndStartLayerVoice(u16 *layerOffset, u8 slotIndex) {
         params.format = 10;
         bps = 2;
         adpcm.gain = 0x800;
-        for (i = 0; i < 16; i++) {
-            adpcm.coef[i] = 0;
+        for (j = 0; j < 8; j++) {
+            for (k = 0; k < 2; k++) {
+                adpcm.a[j][k] = 0;
+            }
         }
-        adpcm.ps = 0;
+        adpcm.pred_scale = 0;
         adpcm.yn1 = 0;
         adpcm.yn2 = 0;
     } else if ((wave->format & 3) == 1) {
         params.format = 25;
         bps = 1;
         adpcm.gain = 0x100;
-        for (i = 0; i < 16; i++) {
-            adpcm.coef[i] = 0;
+        for (j = 0; j < 8; j++) {
+            for (k = 0; k < 2; k++) {
+                adpcm.a[j][k] = 0;
+            }
         }
-        adpcm.ps = 0;
+        adpcm.pred_scale = 0;
         adpcm.yn1 = 0;
         adpcm.yn2 = 0;
     } else {
         params.format = 0;
         bps = 4;
         adpcm.gain = wave->gain;
-        d = adpcm.coef;
         for (j = 0; j < 8; j++) {
             for (k = 0; k < 2; k++) {
-                *d++ = wave->coef[j * 2 + k];
+                adpcm.a[j][k] = wave->coef[j * 2 + k];
             }
         }
-        adpcm.ps = wave->ps;
+        adpcm.pred_scale = wave->ps;
         adpcm.yn1 = wave->yn1;
         adpcm.yn2 = wave->yn2;
     }
@@ -1057,23 +1059,23 @@ void SndStartLayerVoice(u16 *layerOffset, u8 slotIndex) {
         cur = start + 2;
     }
     if (wave->format & 4) {
-        params.loop = 1;
+        params.loopFlag = 1;
         if (bps != 4) {
             loop_start = start + wave->loop_start;
             loop_end = LOOP_END(start, wave);
-            loop_ps[0] = 0;
-            loop_ps[1] = 0;
-            loop_ps[2] = 0;
+            adpcm_loop.loop_pred_scale = 0;
+            adpcm_loop.loop_yn1 = 0;
+            adpcm_loop.loop_yn2 = 0;
         } else {
             loop_start = start + wave->loop_start;
             loop_end = start + wave->loop_end;
-            loop_ps[0] = wave->loop_ps;
-            loop_ps[1] = wave->loop_yn1;
-            loop_ps[2] = wave->loop_yn2;
+            adpcm_loop.loop_pred_scale = wave->loop_ps;
+            adpcm_loop.loop_yn1 = wave->loop_yn1;
+            adpcm_loop.loop_yn2 = wave->loop_yn2;
         }
-        AXSetVoiceAdpcmLoop(sndState->voice[voice].obj, loop_ps);
+        AXSetVoiceAdpcmLoop(sndState->voice[voice].obj, &adpcm_loop);
     } else {
-        params.loop = 0;
+        params.loopFlag = 0;
         if (bps != 4) {
             loop_start = sndState->silenceAddr / bps;
             loop_end = LOOP_END(start, wave);
@@ -1082,12 +1084,12 @@ void SndStartLayerVoice(u16 *layerOffset, u8 slotIndex) {
             loop_end = start + wave->loop_end;
         }
     }
-    params.loop_hi = loop_start >> 16;
-    params.loop_lo = loop_start;
-    params.end_hi = loop_end >> 16;
-    params.end_lo = loop_end;
-    params.cur_hi = cur >> 16;
-    params.cur_lo = cur;
+    params.loopAddressHi = loop_start >> 16;
+    params.loopAddressLo = loop_start;
+    params.endAddressHi = loop_end >> 16;
+    params.endAddressLo = loop_end;
+    params.currentAddressHi = cur >> 16;
+    params.currentAddressLo = cur;
     AXSetVoiceAddr(sndState->voice[voice].obj, &params);
     AXSetVoiceAdpcm(sndState->voice[voice].obj, &adpcm);
     AXSetVoiceSrcType(sndState->voice[voice].obj, SRC_TYPE(note));
@@ -1203,7 +1205,7 @@ void SndStartLayerVoice(u16 *layerOffset, u8 slotIndex) {
                 start *= 2;
             }
             if (wave->format & 4) {
-                params2.loop = 1;
+                params2.loopFlag = 1;
                 if (bps != 4) {
                     loop_start = start + wave->loop_start;
                     loop_end = LOOP_END(start, wave);
@@ -1211,9 +1213,9 @@ void SndStartLayerVoice(u16 *layerOffset, u8 slotIndex) {
                     loop_start = start + wave->loop_start;
                     loop_end = LOOP_END(start, wave);
                 }
-                AXSetVoiceAdpcmLoop(sndState->voice[voice2].obj, loop_ps);
+                AXSetVoiceAdpcmLoop(sndState->voice[voice2].obj, &adpcm_loop);
             } else {
-                params2.loop = 0;
+                params2.loopFlag = 0;
                 if (bps != 4) {
                     loop_start = sndState->silenceAddr / bps;
                     loop_end = LOOP_END(start, wave);
@@ -1222,12 +1224,12 @@ void SndStartLayerVoice(u16 *layerOffset, u8 slotIndex) {
                     loop_end = LOOP_END(start, wave);
                 }
             }
-            params2.loop_hi = loop_start >> 16;
-            params2.loop_lo = loop_start;
-            params2.end_hi = loop_end >> 16;
-            params2.end_lo = loop_end;
-            params2.cur_hi = start >> 16;
-            params2.cur_lo = start;
+            params2.loopAddressHi = loop_start >> 16;
+            params2.loopAddressLo = loop_start;
+            params2.endAddressHi = loop_end >> 16;
+            params2.endAddressLo = loop_end;
+            params2.currentAddressHi = start >> 16;
+            params2.currentAddressLo = start;
             AXARTInitArtPanning(&sndState->voice[voice2].panArt);
             AXARTInitArtPitch(&sndState->voice[voice2].pitchArt);
             AXARTInitArtVolume(&sndState->voice[voice2].volArt);

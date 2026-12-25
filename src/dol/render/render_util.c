@@ -15,7 +15,6 @@
 #include "dolphin/gx/GXPriv.h"
 #include "mathutil_vec_cross_prod.h"
 
-typedef Vec3 RenderVec;
 
 
 
@@ -33,7 +32,7 @@ typedef struct RenderRect {
     s32 mode;
     GXColor color;
     s32 show_corners;
-    RenderVec corners[4];
+    Vec3 corners[4];
 } RenderRect;
 
 extern GXColor render_clear_color;
@@ -424,10 +423,10 @@ void mem_util_set(void *dest, int value, u32 size) {
     }
 }
 
-void mathutil_mtxA_from_look_dir(RenderVec *position, RenderVec *up, RenderVec *dir) {
-    RenderVec t;
-    RenderVec basis_y;
-    RenderVec v;
+void mathutil_mtxA_from_look_dir(Vec3 *position, Vec3 *up, Vec3 *dir) {
+    Vec3 t;
+    Vec3 basis_y;
+    Vec3 v;
     f32 *p;
 
     v.x = -dir->x;

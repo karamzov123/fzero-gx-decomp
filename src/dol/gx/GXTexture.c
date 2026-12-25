@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXTexObj.h"
 #include "dolphin/gx/GXInternal.h"
 #include <dolphin/gx.h>
 #include <dolphin/gx/GXPriv.h>
@@ -290,20 +291,20 @@ void GXGetTexObjAll(const GXTexObjAllView *data, u32 *out_image, u16 *out_width,
     *out_mipmap = (u8)(!((data->texture_flags & 1u) - 1u));
 }
 
-u32 GXGetTexObjData(struct GXTexObjDataView *obj) {
-    return ((obj->image3 & 0x1FFFFF) << 5);
+u32 GXGetTexObjData(const GXTexObj *obj) {
+    return ((obj->texture_address & 0x1FFFFF) << 5);
 }
 
-u16 GXGetTexObjWidth(struct GXTexObjWidthView *obj) {
-    return ((obj->image0 & 0x3FF) + 1);
+u16 GXGetTexObjWidth(const GXTexObj *obj) {
+    return ((obj->texture_size & 0x3FF) + 1);
 }
 
-u16 GXGetTexObjHeight(struct GXTexObjHeightView *obj) {
-    return (((obj->image0 >> 10) & 0x3FF) + 1);
+u16 GXGetTexObjHeight(const GXTexObj *obj) {
+    return (((obj->texture_size >> 10) & 0x3FF) + 1);
 }
 
-u32 GXGetTexObjFmt(struct GXTexObjFmtView *obj) {
-    return obj->fmt;
+u32 GXGetTexObjFmt(const GXTexObj *obj) {
+    return obj->texture_format;
 }
 
 #if VERSION == VERSION_PAL

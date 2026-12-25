@@ -259,25 +259,6 @@ typedef struct SndWave {
 #define LOOP_END(start, wave) ((start) + (wave)->loop_end)
 #endif
 
-typedef struct SndVoiceParams {
-    u16 loop;
-    u16 format;
-    u16 loop_hi;
-    u16 loop_lo;
-    u16 end_hi;
-    u16 end_lo;
-    u16 cur_hi;
-    u16 cur_lo;
-} SndVoiceParams;
-
-typedef struct SndAdpcm {
-    u16 coef[16];
-    u16 gain;
-    u16 ps;
-    u16 yn1;
-    u16 yn2;
-} SndAdpcm;
-
 typedef struct SndVoice {
     u8 type;
     u8 playState;

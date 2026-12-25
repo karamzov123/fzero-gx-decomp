@@ -3,6 +3,7 @@
 /* Private GX types shared by the GX library translation units (SDK layout). */
 /* Function bodies and accessors for the newer PAL library follow zeldaret/tp (CC0, dcb97bed,
    state/sdkimports/licenses/tp.txt). */
+#include "dolphin/gx/GXLightObj.h"
 #include "dolphin/os_address.h"
 #include <types.h>
 #include "version.h"
@@ -44,26 +45,6 @@ typedef struct GXTexObjAllView {
     u8 pad_18[7];
     u8 texture_flags;
 } GXTexObjAllView;
-
-struct GXTexObjDataView {
-    u8 pad_0[0xC];
-    u32 image3;
-};
-
-struct GXTexObjWidthView {
-    u8 pad_0[0x8];
-    u32 image0;
-};
-
-struct GXTexObjHeightView {
-    u8 pad_0[0x8];
-    u32 image0;
-};
-
-struct GXTexObjFmtView {
-    u8 pad_0[0x14];
-    u32 fmt;
-};
 
 typedef struct GXTexObjLODView {
     u32 flags;
@@ -1330,12 +1311,6 @@ typedef enum _GXDiffuseFn {
     GX_DF_CLAMP,
 } GXDiffuseFn;
 
-typedef enum _GXDistAttnFn {
-    GX_DA_OFF,
-    GX_DA_GENTLE,
-    GX_DA_MEDIUM,
-    GX_DA_STEEP,
-} GXDistAttnFn;
 
 typedef enum _GXFBClamp {
     GX_CLAMP_NONE = 0,
@@ -1420,15 +1395,6 @@ typedef enum _GXPrimitive {
     GX_POINTS = 0xB8,
 } GXPrimitive;
 
-typedef enum _GXSpotFn {
-    GX_SP_OFF,
-    GX_SP_FLAT,
-    GX_SP_COS,
-    GX_SP_COS2,
-    GX_SP_SHARP,
-    GX_SP_RING1,
-    GX_SP_RING2,
-} GXSpotFn;
 
 typedef enum _GXTevKColorID {
     GX_KCOLOR0 = 0,

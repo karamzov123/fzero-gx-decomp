@@ -2,19 +2,13 @@
 #define GAME_MAIN_REL_BACKGROUND_STATE_H
 
 #include "dol/av_callback.h"
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "game/mtx34.h"
 
 struct OrdTblNode;
 
 /* The course background that is loaded (background.c). */
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} BackgroundColor;
-
 typedef struct {
     s32 keep_draw_areas;
     s32 use_lod_3p_4p;
@@ -24,7 +18,7 @@ typedef struct {
 
 typedef struct BackgroundState {
     s16 index;
-    BackgroundColor add_color;
+    GXColor add_color;
     u8 steps[4];
     u8 pad_A[0x2];
     u32 frames[4];

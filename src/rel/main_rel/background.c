@@ -112,12 +112,12 @@ extern void background_free_model_files(void);
 extern u32 av_disp_calc_tex_size(void *list);
 extern void background_for_each_named_model(BackgroundNameRule *name_rules, NamedModelCallback callback);
 extern void background_find_start_models(int);
-extern u32 coli_find_nearest_sect(void *, void *);
+extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 extern void mathutil_sin_cos_split(s32, f32 *, f32 *);
 extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void background_apply_billboard(s32 mode);
 extern void background_pull_mtx_toward_view(Vec3 *center, f32 radius);
-extern void objput_set_add_color_u8(const u32 *);
+extern void objput_set_add_color_u8(GXColor *color);
 extern void objput_draw_model(void *value);
 extern void background_draw_joint_model(void *model, void *skeleton, void *joint_indices);
 extern void *car_get_progress(s32 index);
@@ -289,7 +289,7 @@ static BackgroundNameRule background_win_gx_entry_rules[] = {
     {3, NULL},
 };
 BackgroundState current_background __attribute__((aligned(32))) = {0, {0x80, 0x80, 0x80, 0x00}};
-BackgroundColor background_add_colors[21] = {
+GXColor background_add_colors[21] = {
     {0x00, 0x00, 0x00, 0x00},
     {0x00, 0x00, 0x00, 0xFF},
     {0x00, 0x00, 0x00, 0xFF},
@@ -1025,7 +1025,7 @@ void background_call_view_hook(void) {
     }
 }
 
-void background_set_add_color(BackgroundColor *color) {
+void background_set_add_color(GXColor *color) {
     current_background.add_color = *color;
 }
 
@@ -1493,9 +1493,8 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
     }
 }
 
-typedef struct BackgroundSweepPrevPos BackgroundSweepPrevPos;
 
-extern s32 coli_sweep_course(void *, BackgroundSweepPrevPos *, void *, void *, u32, void *, u32, void *, void *, void *);
+extern s32 coli_sweep_course(void *, Vec3 *, void *, void *, u32, void *, u32, void *, void *, void *);
 
 #define STATE (*state)
 
@@ -1540,12 +1539,12 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
     u8 *color;
     Vec3 creature_pos;
     Vec3 creature_prev_pos;
-    u32 sweep_normal[3];
+    Vec3 sweep_normal;
     f32 draw_alpha;
     u32 lod_id;
     f32 wobble_sin;
     f32 wobble_cos;
-    u32 sweep_ratio;
+    f32 sweep_ratio;
     u32 creature_sect;
     GXColor zero_add_color;
     GXColor zero_add_color_after;
@@ -1668,7 +1667,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
                     mathutil_mtxA_rigid_inv_tf_point(&creature_pos, &creature_pos);
                     bg_san_get_creature_prev_pos(&creature_prev_pos, creature_count);
                     creature_sect = coli_find_nearest_sect(&creature_pos, &sweep_ratio);
-                    if (coli_sweep_course(&creature_pos, (BackgroundSweepPrevPos *)&creature_prev_pos, &sweep_ratio, sweep_normal, 0x440200, &creature_sect, 1, 0, 0, 0) != 0)
+                    if (coli_sweep_course(&creature_pos, &creature_prev_pos, &sweep_ratio, &sweep_normal, 0x440200, &creature_sect, 1, 0, 0, 0) != 0)
                         bg_san_spawn_dust(&creature_pos, 1.0f);
                     bg_san_set_creature_prev_pos(&creature_pos, creature_count);
                     creature_count++;
@@ -1683,7 +1682,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
                     mathutil_mtxA_rigid_inv_tf_point(&creature_pos, &creature_pos);
                     bg_san_get_creature_prev_pos(&creature_prev_pos, creature_count);
                     creature_sect = coli_find_nearest_sect(&creature_pos, &sweep_ratio);
-                    if (coli_sweep_course(&creature_pos, (BackgroundSweepPrevPos *)&creature_prev_pos, &sweep_ratio, sweep_normal, 0x440200, &creature_sect, 1, 0, 0, 0) != 0)
+                    if (coli_sweep_course(&creature_pos, &creature_prev_pos, &sweep_ratio, &sweep_normal, 0x440200, &creature_sect, 1, 0, 0, 0) != 0)
                         bg_san_spawn_dust(&creature_pos, 0.4f);
                     bg_san_set_creature_prev_pos(&creature_pos, creature_count);
                     creature_count++;
@@ -1710,15 +1709,15 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
                 }
             }
         }
-        { const u32 *c;
+        { GXColor *c;
         if ((objects->flags & 0x1000000) != 0) {
-            c = (const u32 *)color;
+            c = (GXColor *)color;
         } else {
             {
                 GXColor black = {0, 0, 0, 0};
                 zero_add_color = black;
             }
-            c = (const u32 *)&zero_add_color;
+            c = &zero_add_color;
         }
         objput_set_add_color_u8(c);
         }
@@ -1791,7 +1790,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
                 GXColor black = {0, 0, 0, 0};
                 zero_add_color_after = black;
             }
-            objput_set_add_color_u8((const u32 *)&zero_add_color_after);
+            objput_set_add_color_u8(&zero_add_color_after);
         }
         if ((objects->flags & 0x800) != 0) objput_set_z_mode(1, 3, 1);
         if (light_active != 0) objput_set_material_callback(0);

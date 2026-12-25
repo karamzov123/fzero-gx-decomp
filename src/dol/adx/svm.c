@@ -1,3 +1,4 @@
+#include "sofdec/svm.h"
 #include "types.h"
 #include "msl/string.h"
 #include "runtime/va_list.h"
@@ -5,8 +6,6 @@
 int vsprintf(char *output, const char *format, __va_list args);
 
 typedef void (*SVMCallbackFunction)(void *object);
-typedef void (*SVMErrorFunction)(void *object, const char *message);
-typedef int (*SVMServerFunction)(void *object);
 
 struct SVMServerCallback {
     SVMServerFunction function;

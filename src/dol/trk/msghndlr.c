@@ -1,9 +1,10 @@
+#include "dol/trk/nub_event.h"
+#include "dol/trk/ds_error.h"
 #include "dol/trk.h"
 #include "types.h"
 #include "msl/string.h"
 #include "version.h"
 
-typedef int DSError;
 
 #include "dol/trk/trk_buffer.h"
 
@@ -102,12 +103,12 @@ s32 TRKDoConnect(TRKBuffer *message) {
 }
 
 s32 TRKDoDisconnect(TRKBuffer *message) {
-    u32 event[3];
+    TRKEvent event;
 
     trkConnected = 0;
     TRKReplyOK();
-    TRKConstructEvent(event, 1);
-    TRKPostEvent(event);
+    TRKConstructEvent(&event, NUBEVENT_Shutdown);
+    TRKPostEvent(&event);
     return 0;
 }
 

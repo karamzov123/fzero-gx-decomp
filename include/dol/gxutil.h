@@ -30,4 +30,15 @@ void gx_cache_set_num_chans(u8 count);
 void gx_cache_set_chan_ctrl(u32 id, u8 enable, s32 ambient, s32 material, u32 lights, s32 diffuse, s32 attenuation);
 void gx_cache_set_z_mode(u8 enable, s32 func, u8 update);
 
+/* What GXSetProjectionv takes: the type, then the six values of the matrix that are not constant. */
+typedef struct GxutilProjection {
+    f32 type;
+    f32 m00;
+    f32 offset_x;
+    f32 m11;
+    f32 offset_y;
+    f32 m22;
+    f32 m23;
+} GxutilProjection;
+
 #endif

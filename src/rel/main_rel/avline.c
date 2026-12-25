@@ -8,13 +8,9 @@
 #include "rel/main_rel/heap.h"
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
+#include "game/vec3.h"
 
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} AvVec;
 
 #include "game/main_rel/avline_types.h"
 
@@ -53,7 +49,7 @@ void avline_set_blend(s32 type, s32 src, s32 dst, s32 op) {
     avline_state.blendOp = op;
 }
 
-void avline_draw_seg_color(AvVec *a, AvVec *b, GXColor *color) {
+void avline_draw_seg_color(Vec3 *a, Vec3 *b, GXColor *color) {
     GXColor c;
 
     avline_apply_state();
@@ -66,10 +62,10 @@ void avline_draw_seg_color(AvVec *a, AvVec *b, GXColor *color) {
     GXColor4u8(c.r, c.g, c.b, c.a);
 }
 
-void avline_draw_strip_color(u16 n, AvVec *verts, GXColor *color) {
+void avline_draw_strip_color(u16 n, Vec3 *verts, GXColor *color) {
     GXColor c;
     int i;
-    AvVec *p;
+    Vec3 *p;
 
     if (n < 2) {
         return;

@@ -3,6 +3,9 @@
 
 #include "types.h"
 
+typedef void (*SVMErrorFunction)(void *object, const char *message);
+typedef int (*SVMServerFunction)(void *object);
+
 /* dol/adx/svm.c */
 s32 SVM_TestAndSet(int *value);
 void SVM_Finish(void);

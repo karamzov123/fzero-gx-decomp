@@ -101,8 +101,8 @@ extern void live_camera_update_course_shot(LiveCamera *cam);
 extern void live_camera_update_stage_shot(LiveCamera *cam);
 extern s8 camera_set_type(s8 type, u32 car_index);
 extern void car_get_body_mtx(int index, void *mtx);
-extern void car_get_ground_normal(int index, void *out);
-extern s32 coli_find_nearest_sect(void *pos, void *out_ratio);
+extern void car_get_ground_normal(int index, Vec3 *out);
+extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 extern void camera_set_view_cut(u8 index);
 extern void live_camera_set_shake(s32 duration, const f32 *delta);
 extern void car_get_model_mtx(int index, void *out_mtx);
@@ -2403,7 +2403,7 @@ void live_camera_update_mounted_shot(LiveCamera *state) {
     Vec3 target;
     u32 hit_normal[3];
     u32 id;
-    u32 sect_ratio;
+    f32 sect_ratio;
     f32 v;
 
     if (state->mode == 3 && game_is_menu_open() == 0) {
@@ -2495,7 +2495,7 @@ void live_camera_update_sweep_shot(LiveCamera *cam) {
     Vec3 target;
     Vec3 hit;
     u32 id;
-    u32 buf;
+    f32 buf;
 
     if (cam->mode == 3 && game_is_menu_open() == 0) {
         if ((pad_buttons[0].pressed.analog >> 1) & 1) {
@@ -2523,9 +2523,9 @@ void live_camera_update_sweep_shot(LiveCamera *cam) {
     car_get_ground_normal(cam->car_index, &up);
     live_camera_ease_vec_by_rate(&cam->up_vec, &up.x, 0.05f, live_camera_time_step);
     mathutil_mtxA_push();
-    id = ((u32)coli_find_nearest_sect( &cam->pos, (f32 *)(u32 *)(&buf)));
+    id = coli_find_nearest_sect(&cam->pos, &buf);
     target = cam->intr;
-    coli_sweep_course( &cam->pos, &target, (void *)(u32 *)(&buf), &hit, 0x40005, (void *)(u32 *)(&id), 1, 0, 0, 0);
+    coli_sweep_course( &cam->pos, &target, &buf, &hit, 0x40005, &id, 1, 0, 0, 0);
     mathutil_mtxA_pop();
 }
 
@@ -2629,7 +2629,7 @@ void live_camera_update_rival_shot(LiveCamera *cam) {
     Vec3 out;
     s16 rot[4];
     u32 handle;
-    u32 info;
+    f32 info;
     f32 dist_sq;
     f32 t;
     f64 h;
@@ -2728,7 +2728,7 @@ void live_camera_update_rival_shot(LiveCamera *cam) {
     live_camera_ease_vec_slow(&cam->up_vec, &up, live_camera_time_step);
     cam->roll = -mathutil_atan2(cam->up_vec.x, cam->up_vec.y);
     mathutil_mtxA_push();
-    handle = ((u32)coli_find_nearest_sect( &cam->pos, &info));
+    handle = coli_find_nearest_sect(&cam->pos, &info);
     pos = live_camera_get_point_or_interest(cam, &pt);
     coli_sweep_course(&cam->pos, &pos, &info, &out, 0x40005, &handle, 1, 0, 0, 0);
     mathutil_mtxA_pop();

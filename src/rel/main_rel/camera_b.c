@@ -78,9 +78,9 @@ extern void game_camera_update_shake(GameCamera *camera);
 extern void camera_reset_goal_moves(GameCamera *);
 extern void camera_update_goal_moves(GameCamera *);
 extern u16 car_get_restart_timer(int index);
-extern void car_get_ground_normal(int,void *);
+extern void car_get_ground_normal(int index, Vec3 *out);
 extern void mathutil_mtxA_from_look_dir(void *,void *,void *);
-extern int coli_find_nearest_sect(void *, void *);
+extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 extern void car_get_prev_pos(s32 index, Vec3 *out);
 extern void camera_load_goal_move(GameCamera *camera);
 extern void camera_blend_goal_move(GameCamera *cam);
@@ -724,7 +724,7 @@ f32 camera_update_uphill_blend(GameCamera *self) {
     CarProgress *ent;
     s32 flag;
     u32 sect_id;
-    u32 ratio_bits;
+    f32 ratio;
     struct Vec3 pos;
     struct Vec3 local_point;
     struct Vec3 hit_point;
@@ -755,8 +755,8 @@ f32 camera_update_uphill_blend(GameCamera *self) {
     local_point.y = 13.0f;
     mathutil_mtxA_tf_point(&local_point, &high_point);
 
-    sect_id = coli_find_nearest_sect(&high_point, &ratio_bits);
-    coli_sweep_course(&hit_point, &high_point, &ratio_bits, &hit_normal, 0x80000 + 1, &sect_id, 1, 0, 0, 0);
+    sect_id = coli_find_nearest_sect(&high_point, &ratio);
+    coli_sweep_course(&hit_point, &high_point, &ratio, &hit_normal, 0x80000 + 1, &sect_id, 1, 0, 0, 0);
     mathutil_mtxA_set_3x3(body_mtx.m);
 
     mathutil_mtxA_set_translate(&pos);

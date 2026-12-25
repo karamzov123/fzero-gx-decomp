@@ -55,7 +55,6 @@ typedef struct ResultCarWindowArgs {
  s32 x,y,frame_width,frame_height,fill_width,fill_height; u32 *list0; s32 count0; u32 *list1; s32 count1;
 } ResultCarWindowArgs;
 
-struct ResultProjection { f32 type,m00,offset_x,m11,offset_y,m22,m23; };
 
 typedef struct ResultWindowListArgs {
     s32 x;
@@ -134,7 +133,7 @@ extern u16 screen_get_fb_width(void);
 extern u16 screen_get_xfb_height(void);
 #endif
 extern s16 hud_draw_rank_faces(struct ResultFaceBounds *, u8, s32);
-extern void gxutil_set_projectionv(struct ResultProjection *);
+extern void gxutil_set_projectionv(GxutilProjection *);
 extern u32 bitmap_chara_by_chara_id[44];
 
 #include "game/game_main.h"
@@ -374,7 +373,7 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
  u32 x_spans[4] = {26, 35, 156, 165};
  u32 y_spans[6] = {24, 33, 133, 142, 242, 251};
  char car_name_buf[32],parts_name_buf[32];
- struct ResultProjection saved_projection;
+ GxutilProjection saved_projection;
  u32 scissor_x,scissor_y,scissor_width,scissor_height;
  s32 color;
  window_args.x=x; window_args.y=y; window_args.frame_width=192; window_args.frame_height=278; window_args.fill_width=180; window_args.fill_height=270;

@@ -28,7 +28,6 @@ extern void __OSThreadInit(void);
 #include "sdk_addresses.h"
 
 
-typedef void (*__OSExceptionHandler)(__OSException exception, OSContext *context);
 
 #include "dolphin/os/OSBootInfo.h"
 

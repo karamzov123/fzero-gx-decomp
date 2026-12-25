@@ -107,12 +107,6 @@ typedef struct CarCrashModel {
 
 /* CarUpdate, car_update_ranking: the race state (defined with car_update_ranking) */
 
-struct CarGroundNormalOut {
-    u32 x;
-    u32 y;
-    u32 z;
-};
-
 /* car_update_ranking, CarUpdate */
 
 typedef struct CarDebugTexObj CarDebugTexObj;
@@ -132,7 +126,7 @@ extern void parts_load_car_emblems(void *, void *, s16);
 extern void parts_free_car_emblems(void *emblems);
 /* float first: car_update_progress loads t before index */
 extern f32 coli_calc_point_lineseg_distance(Vec3 *, Vec3 *, Vec3 *, Vec3 *);
-extern int coli_find_nearest_sect(f32 *, f32 *);
+extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void *context, s32 enable);
 extern void objput_draw_model(void *);
 extern void objput_set_add_color_u8(GXColor *);
@@ -152,7 +146,7 @@ extern void driver_update_for_car(Car *);
 extern void driver_draw_for_car(Car *, s32);
 extern void debug_text_printf(const char *format, ...);
 extern void debug_text_set_pos(s16, s16);
-extern void EnemyControlMain(void *car);
+extern void EnemyControlMain(CarBody *car);
 extern void render_draw_texture_preview(void *texture, void *rect);
 extern s16 mathutil_mtxA_get_z_axis_yaw(void);
 extern s32 av_frame_wait_draw_done(void);
@@ -260,7 +254,7 @@ int car_get_own_player_index(void);
 uintptr_t car_get_bodies(void);
 CarBody *car_get_body(int index);
 CarProgress *car_get_progress(s32 index);
-u32 car_get_ground_normal(u32 index, struct CarGroundNormalOut *out);
+void car_get_ground_normal(int index, Vec3 *out);
 void car_get_pos(int index, Vec3 *out);
 void car_get_body_mtx(int index, void *mtx);
 void car_get_tilt_mtx(int index, void *mtx);
@@ -2554,7 +2548,7 @@ CarBody *car_init_bodies(TaskManager *manager, TaskManager *unused, CarLoadEntry
             car->cpu_takeover = 0;
             enemy_ctrl_reset_ai_wrapper(car);
             event_set_create_mask(1);
-            event_set(car_str_enemy_control_main, EnemyControlMain, car, 3);
+            event_set(car_str_enemy_control_main, (TaskCallback)EnemyControlMain, car, 3);
             event_clear_create_mask();
         } else {
             car->flags &= 0xFBFFFDFF;
@@ -3655,7 +3649,7 @@ void car_place_on_course(void *obj, f32 a, f32 b, f32 c, f32 d, int mode) {
     int active;
     int result;
     f32 value;
-    f32 *base;
+    Vec3 *base;
     f32 dd;
     ColiProbe *p;
     CarProgress *child;
@@ -3670,7 +3664,7 @@ void car_place_on_course(void *obj, f32 a, f32 b, f32 c, f32 d, int mode) {
         *pos = b;
         pos[1] = c;
         pos[2] = dd;
-        base = &child->restart_pos.x;
+        base = &child->restart_pos;
         if (mode < 0) {
             result = coli_find_nearest_sect(base, &value);
         } else {
@@ -3768,17 +3762,8 @@ CarProgress *car_get_progress(s32 index) {
 /* fzgx:end car_get_progress */
 
 /* fzgx:begin car_get_ground_normal */
-u32 car_get_ground_normal(u32 index, struct CarGroundNormalOut *out) {
-    CarBody *car;
-    u32 x;
-    u32 y;
-    car = &car_bodies[index];
-    x = FLOAT_BITS(car->ground_normal.x);
-    y = FLOAT_BITS(car->ground_normal.y);
-    out->x = x;
-    out->y = y;
-    out->z = FLOAT_BITS(car->ground_normal.z);
-    return x;
+void car_get_ground_normal(int index, Vec3 *out) {
+    *out = car_bodies[index].ground_normal;
 }
 /* fzgx:end car_get_ground_normal */
 
@@ -6122,7 +6107,7 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
         if (p->needs_sect_search != 0) {
             p->followed_pos = car->pos;
             if (stage_get_course_id() == 0x2A) {
-                p->followed_sects[0] = ((s32)coli_find_nearest_sect((void *)&p->followed_pos, p->followed_ratios));
+                p->followed_sects[0] = coli_find_nearest_sect(&p->followed_pos, p->followed_ratios);
             } else {
                 p->followed_sects[0] = ((s32)coli_find_sect_near_start(&p->followed_pos, p->followed_ratios));
             }
@@ -6163,10 +6148,10 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
         if (stage_get_course_id() == 0x1D) {
             p->nearest_sects[0] = coli_follow_sect(&car->pos, p->nearest_ratios, *p->sects);
             if (p->nearest_sects[0] < 0) {
-                p->nearest_sects[0] = ((s32)coli_find_nearest_sect((void *)&car->pos, p->nearest_ratios));
+                p->nearest_sects[0] = coli_find_nearest_sect(&car->pos, p->nearest_ratios);
             }
         } else {
-            p->nearest_sects[0] = ((s32)coli_find_nearest_sect((void *)&car->pos, p->nearest_ratios));
+            p->nearest_sects[0] = coli_find_nearest_sect(&car->pos, p->nearest_ratios);
         }
         if (p->nearest_sects[0] >= 0) {
             p->sects = p->nearest_sects;
@@ -7734,7 +7719,7 @@ void car_set_cpu_control(CarBody *car) {
         car->cpu_takeover = 1;
         enemy_ctrl_reset_ai_wrapper(car);
         event_set_create_mask(1);
-        car_port_ai_events[(s8)car->port] = event_set(car_str_enemy_control_main, EnemyControlMain, car, 3);
+        car_port_ai_events[(s8)car->port] = event_set(car_str_enemy_control_main, (TaskCallback)EnemyControlMain, car, 3);
         event_clear_create_mask();
         car_port_cpu_car_indexes[(s8)car->port] = car->index;
         car->port = -1;
@@ -7762,7 +7747,7 @@ void car_set_all_cpu_control(void) {
         car->cpu_takeover = 1;
         enemy_ctrl_reset_ai_wrapper(car);
         event_set_create_mask(1);
-        car_port_ai_events[car->port] = (u32)event_set(car_str_enemy_control_main, EnemyControlMain, car, 3);
+        car_port_ai_events[car->port] = (u32)event_set(car_str_enemy_control_main, (TaskCallback)EnemyControlMain, car, 3);
         event_clear_create_mask();
         car_port_cpu_car_indexes[car->port] = car->index;
         car->port = -1;

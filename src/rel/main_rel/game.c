@@ -205,7 +205,7 @@ extern void sound_send_track_command(int track, u32 command, int command_value);
 extern void sound_send_system_command(int bank, u32 command, int command_value);
 extern void sound_countdown_play(s32);
 extern void enemy_ctrl_init(void *);
-extern void EnemyTotalControlMain(void *cars);
+extern void EnemyTotalControlMain(CarBody *cars);
 #ifdef __MWERKS__
 extern void replay_alloc(u8 humans, u8 *ports);
 #else
@@ -2651,7 +2651,7 @@ void game_init_stage(void)
     enemy_ctrl_init(car_get_body(0));
     event_set_manager(game_main_event_manager);
     event_set_create_mask(0x101);
-    game_enemy_control_event = event_set("EnemyTotalControlMain", EnemyTotalControlMain, car_get_body(0), 2);
+    game_enemy_control_event = event_set("EnemyTotalControlMain", (TaskCallback)EnemyTotalControlMain, car_get_body(0), 2);
     event_clear_create_mask();
 
     game_heap_report(__OSCurrHeap);

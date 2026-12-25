@@ -6,7 +6,6 @@
 #include "msl/string.h"
 #include "sofdec/adxt.h"
 
-typedef int (*SVMServerFunction)(void *object);
 typedef void (*AdxErrorCallback)(void *object, const char *message);
 
 s32 adxt_init_cnt = 0;          /* ADXT_Init reference count */

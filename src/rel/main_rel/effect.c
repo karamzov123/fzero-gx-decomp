@@ -99,17 +99,7 @@ typedef struct { Vec3 pos; GXColor color; } Thunder02Vertex;
 
 struct SpinAtkTrailRow { Vec3 a[8]; };
 
-struct BombGroundNormal {
-    u32 x;
-    u32 y;
-    u32 z;
-};
 
-typedef struct {
-    u32 x;
-    u32 y;
-    u32 z;
-} BombPrevPos;
 
 struct TrackQuery;
 struct CurveCache;
@@ -119,9 +109,9 @@ extern void objput_draw_model(void *);
 extern void avline_draw_seg_vtx(void *, void *);
 extern void avline_draw_strip_vtx(u16, void *);
 extern s32 avline_add_buffered(u16, u16, void *);
-extern u32 car_get_ground_normal(u32, struct BombGroundNormal *);
+extern void car_get_ground_normal(int index, Vec3 *out);
 extern void car_get_pos(int, void *);
-extern void car_get_prev_pos(int, void *);
+extern void car_get_prev_pos(int index, Vec3 *out);
 extern void *car_get_data(s8);
 extern void mathutil_mtx_nlerp_rotation(f32 t, void *unused_second_arg, void *to_rows, void *out);
 #include "dol/boot_picture.h"
@@ -5710,9 +5700,9 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
     EffectObject effect;
     Mtx mtx;
     Vec3 spawn_pos;
-    struct BombGroundNormal normal;
+    Vec3 normal;
     Vec3 car_pos;
-    BombPrevPos prev_pos;
+    Vec3 prev_pos;
     Vec3 off;
     Vec3 cross;
     f32 car_speed;

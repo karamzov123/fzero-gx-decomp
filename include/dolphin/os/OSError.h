@@ -5,6 +5,7 @@
 #include <dolphin/os/OSContext.h>
 
 typedef u8 __OSException;
+typedef void (*__OSExceptionHandler)(__OSException exception, OSContext *context);
 
 typedef u16 OSError;
 

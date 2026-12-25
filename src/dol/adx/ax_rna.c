@@ -123,10 +123,10 @@ void AXRNA_SetOutVol(AXRNAHandle *handle, s32 volume) {
 }
 
 extern void AXSetVoiceSrcType(void *, s32);
-extern void AXSetVoiceSrc(void *, void *);
+extern void AXSetVoiceSrc(AXVPB *p, AXPBSRC *src);
 
 void AXRNA_SetSfreq(AXRNAHandle *p, s32 rate) {
-    u16 src[7];
+    AXPBSRC src;
     s32 i;
     s32 adj;
 
@@ -143,19 +143,19 @@ void AXRNA_SetSfreq(AXRNAHandle *p, s32 rate) {
                         p->source_type = 0;
                         p->source_type_set = 1;
                     }
-                    src[0] = r / 32000;
-                    src[1] = (r << 8) / 125;
+                    src.ratioHi = r / 32000;
+                    src.ratioLo = (r << 8) / 125;
                 } else {
-                    src[0] = rate / 32000;
-                    src[1] = ((rate << 8) / 125) & 0xFFFF;
+                    src.ratioHi = rate / 32000;
+                    src.ratioLo = ((rate << 8) / 125) & 0xFFFF;
                 }
-                src[2] = 0;
-                src[3] = 0;
-                src[4] = 0;
-                src[5] = 0;
-                src[6] = 0;
+                src.currentAddressFrac = 0;
+                src.last_samples[0] = 0;
+                src.last_samples[1] = 0;
+                src.last_samples[2] = 0;
+                src.last_samples[3] = 0;
                 AXSetVoiceSrcType(p->voices[i], p->source_type);
-                AXSetVoiceSrc(p->voices[i], src);
+                AXSetVoiceSrc(p->voices[i], &src);
             }
             GCRNA_UnlockCs();
         }

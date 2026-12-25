@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXLightObj.h"
 #include "rel/main_rel/camera_c_api.h"
 #include "rel/main_rel/sprite_api.h"
 #include "dol/av.h"
@@ -198,13 +199,13 @@ extern void frustum_set_camera(void *pos, void *rot, f32 fov, f32 aspect, f32 of
 
 extern void car_draw_parts(void *self, void *joint_source, s8 lod, f32 value);
 extern void av_load_free_texture_list(void *);
-extern void light_load_spec(f32 *value);
-extern void GXInitLightPos(u8 *value, f32 a, f32 b, f32 c);
-extern void GXInitLightDir(u8 *value, f32 a, f32 b, f32 c);
-extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
-extern void GXInitLightColor(void *lt_obj, GXColor color);
-extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
-extern void light_load_obj(u8 *value, int index);
+extern void light_load_spec(Vec3 *spec);
+extern void GXInitLightPos(GXLightObj *lt_obj, f32 x, f32 y, f32 z);
+extern void GXInitLightDir(GXLightObj *lt_obj, f32 nx, f32 ny, f32 nz);
+extern void GXInitLightSpot(GXLightObj *lt_obj, f32 cutoff, GXSpotFn spot_func);
+extern void GXInitLightColor(GXLightObj *lt_obj, GXColor color);
+extern void GXInitLightDistAttn(GXLightObj *lt_obj, f32 ref_dist, f32 ref_br, GXDistAttnFn dist_func);
+extern void light_load_obj(GXLightObj *obj, u32 mask);
 
 /* interview.c .data in retail order, up to the strings and switch tables of interview_update_debug and interview_draw_debug */
 
@@ -92068,7 +92069,7 @@ CarPart *interview_car_parts;
 u8 interview_news_index_1;
 u8 interview_news_index_2;
 u8 interview_news_index_3;
-u8 interview_light_obj[64];
+GXLightObj interview_light_obj;
 f32 interview_thanks_light_scale[7];
 
 /* the question offered at place i for a cup, class and pilot; GFZJ01 offers every pilot the same questions */
@@ -94835,13 +94836,13 @@ void interview_stop_script(InterviewWork *self) {
 
 void mot_light_calc(void *context) {
 
-    light_load_spec(&interview_light_pos.x);
-    GXInitLightPos(interview_light_obj, interview_light_pos.x, interview_light_pos.y, interview_light_pos.z);
-    GXInitLightDir(interview_light_obj, interview_light_pos.x, interview_light_pos.y, interview_light_pos.z);
-    GXInitLightSpot(interview_light_obj, 0, 0.0f);
-    { GXColor data = {0xFF, 0xFF, 0xFF, 0xFF}; GXInitLightColor(interview_light_obj, data); }
-    GXInitLightDistAttn(interview_light_obj, 0, 0.0f, 0.0f);
-    light_load_obj(interview_light_obj, 1);
+    light_load_spec(&interview_light_pos);
+    GXInitLightPos(&interview_light_obj, interview_light_pos.x, interview_light_pos.y, interview_light_pos.z);
+    GXInitLightDir(&interview_light_obj, interview_light_pos.x, interview_light_pos.y, interview_light_pos.z);
+    GXInitLightSpot(&interview_light_obj, 0.0f, 0);
+    { GXColor data = {0xFF, 0xFF, 0xFF, 0xFF}; GXInitLightColor(&interview_light_obj, data); }
+    GXInitLightDistAttn(&interview_light_obj, 0.0f, 0.0f, 0);
+    light_load_obj(&interview_light_obj, 1);
     light_set_mask(1);
 }
 

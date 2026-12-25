@@ -23,7 +23,6 @@ AT_EXTERN volatile OSContext *__OSFPUContext AT_ADDRESS(FZGX_ADDR___OSFPUContext
 
 void OSClearContext(register OSContext *context);
 
-typedef void (*__OSExceptionHandler)(__OSException exception, OSContext *context);
 __OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler);
 
 #ifdef __MWERKS__

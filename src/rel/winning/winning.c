@@ -125,7 +125,7 @@ extern void sound_stream_fade(s32, s16);
 extern void sound_stream_fade(u32, s32);
 #endif
 extern void enemy_ctrl_init(void *);
-extern void EnemyTotalControlMain(void *cars);
+extern void EnemyTotalControlMain(CarBody *cars);
 extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
 extern void GXInitLightPos(GXLightObj *, f32, f32, f32);
 extern void GXInitLightDir(GXLightObj *, f32, f32, f32);
@@ -1818,7 +1818,7 @@ void winning_run_load_cars(void) {
     }
     enemy_ctrl_init(car_get_body(0));
     event_set_manager(winning_car_calc_event_manager);
-    event_set("EnemyTotalControlMain", EnemyTotalControlMain, car_get_body(0), 2);
+    event_set("EnemyTotalControlMain", (TaskCallback)EnemyTotalControlMain, car_get_body(0), 2);
     event_set_level_skip_mask(0);
     car_reset_cpu_drivers();
     if (winning_flags & 0x40000000) {
