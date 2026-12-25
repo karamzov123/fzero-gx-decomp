@@ -975,32 +975,20 @@ void pilotpoint_result_point_main(void) {
 
     font_set_scale(0.5f, 0.5f);
     font_set_align(8);
-    {
-        GXColor c = {0xA0, 0xFF, 0x00, 0xFF};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xA0, 0xFF, 0x00, 0xFF});
     font_set_pos(136.0f, 96.0f);
     font_printf("%s ", pilotpoint_name_texts[main_language]);
     font_set_scale(0.5f, 0.55f);
-    {
-        GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     font_printf_fit_width(108.0f, "%s", pilotpoint_pilot_name);
     font_set_alpha(1.0f);
 
     font_set_scale(0.5f, 0.5f);
-    {
-        GXColor c = {0xA0, 0xFF, 0x00, 0xFF};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xA0, 0xFF, 0x00, 0xFF});
     font_set_pos(300.0f, 96.0f);
     font_printf_fit_width(80.0f, "%s ", pilotpoint_pilot_rank_texts[main_language]);
     font_set_scale(0.5f, 0.55f);
-    {
-        GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     font_set_alpha(alpha);
     font_set_pos(400.0f, 96.0f);
     font_printf_fit_width(108.0f, "%s", pilotpoint_old_title);
@@ -1017,17 +1005,11 @@ void pilotpoint_result_point_main(void) {
     font_set_alpha(1.0f);
 
     font_set_scale(0.5f, 0.5f);
-    {
-        GXColor c = {0xA0, 0xFF, 0x00, 0xFF};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xA0, 0xFF, 0x00, 0xFF});
     font_set_pos(300.0f, 96.0f);
     font_printf_fit_width(80.0f, "%s ", pilotpoint_pilot_rank_texts[main_language]);
     font_set_scale(0.5f, 0.55f);
-    {
-        GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     alpha = 1.0f - alpha;
     font_set_alpha(alpha);
     font_set_pos(400.0f, 96.0f);
@@ -1056,10 +1038,7 @@ void pilotpoint_result_point_main(void) {
         sprite = &pilotpoint_label_sprites[row->index];
         shown = 0;
         if ((score->cur + score->remaining != 0 || row->hide_if_zero == 0) && (row->mask & (u8)mask)) {
-            {
-                GXColor c = {0xA0, 0xFF, 0x00, 0xFF};
-                font_set_color(c);
-            }
+            font_set_color((GXColor){0xA0, 0xFF, 0x00, 0xFF});
             font_set_align(8);
             if (sprite->y == 0) {
                 font_set_pos(sprite->x, pilotpoint_result_row_y);
@@ -1079,15 +1058,9 @@ void pilotpoint_result_point_main(void) {
                     sound_se_play(0xA9010900);
                 }
                 if (row->index == 13 && scores[13].cur <= 0) {
-                    {
-                        GXColor c = {0xFF, 0x80, 0x80, 0xFF};
-                        font_set_color(c);
-                    }
+                    font_set_color((GXColor){0xFF, 0x80, 0x80, 0xFF});
                     pilotpoint_draw_points_label(&pilotpoint_parts_gained_sprite, 1.0f);
-                    {
-                        GXColor c = {0xA0, 0xFF, 0x00, 0xFF};
-                        font_set_color(c);
-                    }
+                    font_set_color((GXColor){0xA0, 0xFF, 0x00, 0xFF});
                 } else {
                     pilotpoint_draw_points_label(sprite, t);
                     if (row->index != 11 && (u32)(row->index - 12) > 1) {
@@ -1097,10 +1070,7 @@ void pilotpoint_result_point_main(void) {
             }
             elapsed += row->sprite_frames;
             font_set_align(10);
-            {
-                GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-                font_set_color(c);
-            }
+            font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
             if (score->y == 0) {
                 font_set_pos(score->x, pilotpoint_result_row_y);
             } else {
@@ -2383,10 +2353,7 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
     font_set_style(2);
     font_set_scale(0.45833334f, 0.45833334f);
     font_set_align(9);
-    {
-        GXColor c = {0, 255, 0, 0};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0, 255, 0, 0});
     font_set_pos(x + 85, y + 10);
     font_printf(pilotpoint_get_text(3, 0));
     font_set_pos(x + 251, y + 10);
@@ -2395,10 +2362,7 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
     font_printf(pilotpoint_get_text(5, 0));
     font_set_pos(x + 545, y + 10);
     font_printf(pilotpoint_get_text(10, 0));
-    {
-        GXColor c = {255, 255, 255, 0};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){255, 255, 255, 0});
     font_set_pos(x + 85, y + 91);
     font_printf("%dpts", pilotpoint_get_offer_cost(pilotpoint_exchange.offers[1].flags));
     font_set_pos(x + 251, y + 91);
@@ -2407,10 +2371,7 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
     font_printf("%dpts", pilotpoint_get_offer_cost(pilotpoint_exchange.offers[5].flags));
     font_set_pos(x + 545, y + 91);
     font_printf("%dpts", pilotpoint_get_offer_cost(pilotpoint_exchange.offers[7].flags));
-    {
-        GXColor c = {255, 255, 255, 0};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){255, 255, 255, 0});
     font_set_scale(0.6666667f, 0.6666667f);
     font_set_pos(x + 167, y + 121);
     font_printf(pilotpoint_get_text(12, 0));
@@ -2424,10 +2385,7 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
         parts_get_info(pilotpoint_exchange.offers[cur].id, &info);
         font_set_scale(0.6169935f, 0.6666667f);
         font_set_align(8);
-        {
-            GXColor c = {0, 255, 0, 0};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0, 255, 0, 0});
         font_set_pos(x + 8, y + 156);
         font_enable_uppercase();
         {
@@ -2438,10 +2396,7 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
         font_set_pos(x + 87, y + 156);
         font_set_scale(0.41666666f, 0.8333333f);
         font_set_align(8);
-        {
-            GXColor c = {255, 255, 255, 0};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){255, 255, 255, 0});
         font_printf("%s", parts_get_name(pilotpoint_exchange.offers[cur].id, name, main_language));
         font_set_pos(x + 326, y + 156);
         font_set_scale(0.4862745f, 0.6666667f);
@@ -2450,19 +2405,13 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
     } else if (flags & 0x10) {
         font_set_scale(0.6169935f, 0.6666667f);
         font_set_align(8);
-        {
-            GXColor c = {0, 255, 0, 0};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0, 255, 0, 0});
         font_set_pos(x + 8, y + 156);
         font_printf(pilotpoint_get_text(10, 0));
         font_set_pos(x + 87, y + 156);
         font_set_scale(0.41666666f, 0.8333333f);
         font_set_align(8);
-        {
-            GXColor c = {255, 255, 255, 0};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){255, 255, 255, 0});
         switch (main_language) {
         case LANGUAGE_JAPANESE:
             font_printf("%s", rob_chara_names_japanese[sels_get_car_chara_id(pilotpoint_exchange.offers[cur].id)]);
@@ -2564,18 +2513,12 @@ static void pilotpoint_draw_points_total(f32 label_x, f32 value_x, f32 y, s32 po
     font_set_pos(label_x, y);
     font_set_scale(0.6666667f, 0.6666667f);
     font_set_align(8);
-    {
-        GXColor c = {0, 255, 0, 0};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0, 255, 0, 0});
     font_printf(pilotpoint_get_text(2, 0));
     font_set_pos(value_x, y);
     font_set_scale(0.4803922f, 0.8333333f);
     font_set_align(10);
-    {
-        GXColor c = {255, 255, 255, 0};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){255, 255, 255, 0});
     if (PPC_ABS(points) > 1) {
         font_printf("%dpts\n", points);
     } else {
@@ -2764,18 +2707,12 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     font_printf(pilotpoint_get_text(6, 0));
     font_set_pos(x + 0xF2, y + 0x3E);
     font_set_align(9);
-    {
-        GXColor c = {0xFF, 0xFF, 0x00, 0x00};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
     font_printf("%s", parts_get_grade_name(info0.grade, text, main_language));
     parts_get_info(bought_body, &info1);
     font_set_pos(x + 0xDC, y + 0x3E);
     font_set_align(9);
-    {
-        GXColor c = {0xFF, 0x00, 0x00, 0x00};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
     font_printf("%s", parts_get_grade_name(info1.grade, text, main_language));
     pkt = sprite_default_packet;
     pkt.image = 0x9A0C;
@@ -2785,10 +2722,7 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     pkt.scale_y *= 0.5f;
     pkt.flags = 0x8000A;
     SprToBuf(&pkt);
-    {
-        GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
 
     parts_get_info(preview_booster, &info0);
     weight += info0.weight;
@@ -2797,18 +2731,12 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     font_printf(pilotpoint_get_text(8, 0));
     font_set_pos(x + 0xF2, y + 0x4F);
     font_set_align(9);
-    {
-        GXColor c = {0xFF, 0xFF, 0x00, 0x00};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
     font_printf("%s", parts_get_grade_name(info0.grade, text, main_language));
     parts_get_info(bought_booster, &info1);
     font_set_pos(x + 0xDC, y + 0x4F);
     font_set_align(9);
-    {
-        GXColor c = {0xFF, 0x00, 0x00, 0x00};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
     font_printf("%s", parts_get_grade_name(info1.grade, text, main_language));
     pkt = sprite_default_packet;
     pkt.image = 0x9A0C;
@@ -2818,10 +2746,7 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     pkt.scale_y *= 0.5f;
     pkt.flags = 0x8000A;
     SprToBuf(&pkt);
-    {
-        GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
 
     parts_get_info(preview_cockpit, &info0);
     weight += info0.weight;
@@ -2830,18 +2755,12 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     font_printf(pilotpoint_get_text(9, 0));
     font_set_pos(x + 0xF2, y + 0x60);
     font_set_align(9);
-    {
-        GXColor c = {0xFF, 0xFF, 0x00, 0x00};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
     font_printf("%s", parts_get_grade_name(info0.grade, text, main_language));
     parts_get_info(bought_cockpit, &info1);
     font_set_pos(x + 0xDC, y + 0x60);
     font_set_align(9);
-    {
-        GXColor c = {0xFF, 0x00, 0x00, 0x00};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
     font_printf("%s", parts_get_grade_name(info1.grade, text, main_language));
     pkt = sprite_default_packet;
     pkt.image = 0x9A0C;
@@ -2851,10 +2770,7 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     pkt.scale_y *= 0.5f;
     pkt.flags = 0x8000A;
     SprToBuf(&pkt);
-    {
-        GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
 
     font_reset();
     font_enable_shadow();
@@ -2888,16 +2804,10 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     font_set_pos(x + 0x92, y + 0x6E);
     font_printf(pilotpoint_get_text(0xB, 0));
     font_printf(" ");
-    {
-        GXColor c = {0xFF, 0xFF, 0x00, 0x00};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
     font_set_space_scale(1.0f);
     font_printf("%4d", weight);
-    {
-        GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     font_printf("kg");
 
     draw_selected_graph(x, y, &disp);
@@ -3199,10 +3109,7 @@ void pilotpoint_draw_countdown(s16 x_offset, s16 y_offset, s16 frames) {
     font_set_scale(0.7f, 0.7f);
     font_printf("%d", d = n / 10);
     font_set_pos(x, 240.0f + y_offset);
-    {
-        GXColor c = {0x00, 0x00, 0xFA, 0x00};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0x00, 0x00, 0xFA, 0x00});
     t = 0.3f + (0.4f * t);
     font_set_alpha(t);
     font_set_type(0x18);
@@ -3213,20 +3120,14 @@ void pilotpoint_draw_countdown(s16 x_offset, s16 y_offset, s16 frames) {
     font_reset();
     x = 20.0f + x;
     font_set_pos(x, 240.0f + y_offset);
-    {
-        GXColor c = {0xFA, 0xFA, 0xFA, 0xFF};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xFA, 0xFA, 0xFA, 0xFF});
     font_set_type(0x17);
     font_set_align(9);
     font_set_scale(0.7f, 0.7f);
     font_set_z(5.0f);
     font_printf("%d", d = n % 10);
     font_set_pos(x, 240.0f + y_offset);
-    {
-        GXColor c = {0x00, 0x00, 0xFA, 0x00};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0x00, 0x00, 0xFA, 0x00});
     font_set_alpha(t);
     font_set_type(0x18);
     font_set_align(9);
@@ -4203,10 +4104,7 @@ void pilotpoint_draw_password(void) {
     SprToBuf(&pkt);
 
     font_reset();
-    {
-        GXColor c = {0x00, 0xFF, 0x00, 0x00};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0x00, 0xFF, 0x00, 0x00});
     font_set_align(9);
     font_set_pos(320.0f + dx, 52.0f);
     font_set_scale(0.6666667f, 0.5833333f);
@@ -4220,10 +4118,7 @@ void pilotpoint_draw_password(void) {
     font_printf("BEST TOTAL TIME");
 
     font_reset();
-    {
-        GXColor c = {0xFF, 0x80, 0x00, 0x00};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xFF, 0x80, 0x00, 0x00});
     font_set_align(9);
     font_set_pos(320.0f + dx, 280.0f);
     font_enable_flags(0x80000000);
@@ -4243,10 +4138,7 @@ void pilotpoint_draw_password(void) {
 
     font_reset();
     font_enable_shadow();
-    {
-        GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     font_set_align(9);
     font_enable_flags(0x80000000);
     font_set_z(0.09f);
@@ -4373,10 +4265,7 @@ void pilotpoint_gameover_main(void) {
         alpha -= (f32)((f32)(pilotpoint_submode_timer - 270.0) / 30.0);
     }
     font_set_alpha(alpha);
-    {
-        GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
     pilotpoint_draw_card_messages(alpha);
     pkt = sprite_default_packet;
     pkt.image = 0x9201;
@@ -4441,10 +4330,7 @@ void pilotpoint_dest_main(void) {
     font_enable_shadow();
     font_set_align(9);
     font_enable_flags(0x80000000);
-    {
-        GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
-        font_set_color(c);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
     pilotpoint_draw_card_messages(1.0f);
     if (pilotpoint_submode_timer > 0) {
         screen_fade_set_alpha(1.0f - pilotpoint_submode_timer / 60.0f);
@@ -4627,16 +4513,10 @@ void pilotpoint_draw_pilot_rank_up(s32 frames_left) {
             font_set_style(2);
             font_set_pos(320.0f, 264.0f);
             font_set_scale(0.7f, 0.7f);
-            {
-                GXColor c = {0xFF, 0xFF, 0x40, 0xFF};
-                font_set_color(c);
-            }
+            font_set_color((GXColor){0xFF, 0xFF, 0x40, 0xFF});
             font_printf("%s", pilotpoint_new_title);
             font_set_style(0);
-            {
-                GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
-                font_set_color(c);
-            }
+            font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
             pkt = sprite_default_packet;
             pkt.image = 0x9500;
             sprite_set_cell_grid(0, 0, 20, 20, 10, 4);
@@ -4963,10 +4843,7 @@ void pilotpoint_draw_card_messages(f32 alpha) {
         if (pilotpoint_card_expired != 0) {
             font_set_pos(320.0f, 364.0f);
             font_set_scale(0.5416667f, 0.5416667f);
-            {
-                GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
-                font_set_color(c);
-            }
+            font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
             font_printf(pilotpoint_card_expired_texts[main_language]);
             font_printf(pilotpoint_card_renew_texts_1[main_language]);
             font_printf(pilotpoint_card_renew_texts_2[main_language]);
@@ -4974,10 +4851,7 @@ void pilotpoint_draw_card_messages(f32 alpha) {
             font_set_pos(320.0f, 375.0f);
         }
         font_set_scale(0.5416667f, 0.5416667f);
-        {
-            GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
         font_printf(pilotpoint_take_memcard_texts[main_language]);
         {
             GXColor unused_green_color = {0x19, 0xFF, 0x19, 0xFF}; /* Not read by any code. Kept as in the retail data order. */
@@ -4987,10 +4861,7 @@ void pilotpoint_draw_card_messages(f32 alpha) {
     } else if (pilotpoint_card_expired != 0) {
         font_set_pos(320.0f, 364.0f);
         font_set_scale(0.5416667f, 0.5416667f);
-        {
-            GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
         font_printf(pilotpoint_card_expired_texts[main_language]);
         font_printf(pilotpoint_card_renew_texts_1[main_language]);
         font_printf(pilotpoint_card_renew_texts_2[main_language]);

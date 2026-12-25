@@ -2260,10 +2260,7 @@ void game_menu_disp(void *context) {
         }
     }
     height = n * 12 + 40;
-    {
-        GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-        font_set_color(white);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     fade = 1.1f * (game_menu_open_amount * (1.0f - game_menu_confirm_fade));
     if (fade > 1.0f) {
         fade = 1.0f;
@@ -2313,10 +2310,7 @@ void game_menu_disp(void *context) {
                 fade = 0.0f;
             }
             font_set_z(0.0002f);
-            {
-                GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-                font_set_color(white);
-            }
+            font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
             font_set_alpha(fade);
 #if VERSION == VERSION_PAL
             /* the European text table can leave this line blank, and long questions start 10 units higher */
@@ -2364,10 +2358,7 @@ void game_menu_disp(void *context) {
             sprite_draw_nine_slice_tiled(&packet, 18, (s32)width, 400, (s32)height);
         }
     }
-    {
-        GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-        font_set_color(white);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     font_disable_shadow();
 }
 /* fzgx:end game_menu_disp */
@@ -5259,11 +5250,7 @@ void game_exit(void) {
         if (game_exit_callback != NULL) {
             game_exit_callback(&game_race_state);
         }
-        {
-            GXColor color = {0, 0, 0, 0};
-
-            fade_set_color(color);
-        }
+        fade_set_color((GXColor){0, 0, 0, 0});
         if (game_race_state.race_exit != NULL) {
             game_race_state.race_exit();
         }
@@ -6312,11 +6299,7 @@ void game_race_result_init(void)
     game_result_menu_opened = 0;
     hud_hide_all();
     mode_set_draw_before_exit(0);
-    {
-        GXColor color = {0x00, 0x00, 0x00, 0x00};
-
-        fade_set_color(color);
-    }
+    fade_set_color((GXColor){0x00, 0x00, 0x00, 0x00});
     fade_begin(1, 0x1E, game_ui_event_manager);
     game_result_input_frames = 0;
     game_race_state.flags |= 0x1000;
@@ -7872,11 +7855,7 @@ void game_draw_menu_widget_confirm(GameMenuWidget *obj) {
     lineH = 30.0f + h;
     h *= 0.3f;
     obj->height = 90.0f + lineH;
-    {
-        GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
-
-        font_set_color(color);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     font_set_alpha(obj->open);
     font_set_pos(obj->x, h + ((obj->y - lineH) + (1.0f - fade) * lineH));
     font_print(text);
@@ -8005,11 +7984,7 @@ void GameMenuWidgetDisp(GameMenuWidget *obj) {
         frameHeight = 45;
     }
     sprite_draw_nine_slice_tiled(&packet, frameWidth, frameHeight, width, height);
-    {
-        GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
-
-        font_set_color(color);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     font_disable_shadow();
 }
 /* fzgx:end GameMenuWidgetDisp */

@@ -776,10 +776,7 @@ void movie_test_draw_menu(MovieMenuEntry *menu) {
 
     font_reset();
     font_set_scale(0.5f, 0.5f);
-    {
-        GXColor color = {0x80, 0xFF, 0x80, 0xFF};
-        font_set_color(color);
-    }
+    font_set_color((GXColor){0x80, 0xFF, 0x80, 0xFF});
     for (entry = menu, i = 0; entry->id != -1; entry++, i++) {
         x = entry->x * 12 + 50;
         y = entry->y * 12 + 50;
@@ -787,21 +784,12 @@ void movie_test_draw_menu(MovieMenuEntry *menu) {
         font_printf("%s", entry->name);
         if (i == system_cursor.selected) {
             font_set_pos(x - 12.0f - 4.0f, y);
-            {
-                GXColor color = {0xFF, 0x00, VERSION_SELECT(0x00, 0xFF, 0x00), 0xFF};
-                font_set_color(color);
-            }
+            font_set_color((GXColor){0xFF, 0x00, VERSION_SELECT(0x00, 0xFF, 0x00), 0xFF});
             font_print("\x81\x84");
-            {
-                GXColor color = {0x80, 0xFF, 0x80, 0xFF};
-                font_set_color(color);
-            }
+            font_set_color((GXColor){0x80, 0xFF, 0x80, 0xFF});
         }
     }
-    {
-        GXColor color = {0xFF, 0xFF, 0x80, 0xFF};
-        font_set_color(color);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0x80, 0xFF});
     font_set_pos(80.0f, 360.0f);
     font_set_scale(0.6f, 0.6f);
     font_set_style(2);

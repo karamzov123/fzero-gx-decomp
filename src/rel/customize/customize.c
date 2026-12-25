@@ -941,44 +941,26 @@ CUSTOMIZE_LOCAL void customize_draw_yes_no(u8 *choice) {
     font_set_align(10);
     if (*choice == 0) {
         font_begin_highlight_bounds();
-        {
-            GXColor white0 = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(white0);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         CUSTOMIZE_CONFIRM_SCALE
         font_printf("%s", customize_yes_texts[main_language]);
         font_draw_highlight(color, 0.09f, 10.0f);
     } else {
-        {
-            GXColor grey0 = {0x70, 0x70, 0x70, 0x00};
-            font_set_color(grey0);
-        }
-        {
-            GXColor black0 = {0x00, 0x00, 0x00, 0x00};
-            font_set_add_color(black0);
-        }
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
         CUSTOMIZE_CONFIRM_SCALE
         font_printf("%s", customize_yes_texts[main_language]);
     }
     font_set_pos(352.0f, CUSTOMIZE_CONFIRM_Y);
     font_set_align(8);
     if (*choice == 0) {
-        {
-            GXColor grey1 = {0x70, 0x70, 0x70, 0x00};
-            font_set_color(grey1);
-        }
-        {
-            GXColor black1 = {0x00, 0x00, 0x00, 0x00};
-            font_set_add_color(black1);
-        }
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
         CUSTOMIZE_CONFIRM_SCALE
         font_printf("%s", customize_no_texts[main_language]);
     } else {
         font_begin_highlight_bounds();
-        {
-            GXColor white1 = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(white1);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         CUSTOMIZE_CONFIRM_SCALE
         font_printf("%s", customize_no_texts[main_language]);
         font_draw_highlight(color, 0.09f, 10.0f);
@@ -1009,41 +991,23 @@ CUSTOMIZE_LOCAL void customize_draw_card_slot_choice(u8 *choice) {
     font_set_align(10);
     if (*choice == 0) {
         font_begin_highlight_bounds();
-        {
-            GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("%s", customize_card_slot_names[0][main_language]);
         font_draw_highlight(color, 0.09f, 10.0f);
     } else {
-        {
-            GXColor c = {0x70, 0x70, 0x70, 0x00};
-            font_set_color(c);
-        }
-        {
-            GXColor c = {0x00, 0x00, 0x00, 0x00};
-            font_set_add_color(c);
-        }
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
         font_printf("%s", customize_card_slot_names[0][main_language]);
     }
     font_set_pos(352.0f, 300.0f);
     font_set_align(8);
     if (*choice == 0) {
-        {
-            GXColor c = {0x70, 0x70, 0x70, 0x00};
-            font_set_color(c);
-        }
-        {
-            GXColor c = {0x00, 0x00, 0x00, 0x00};
-            font_set_add_color(c);
-        }
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
         font_printf("%s", customize_card_slot_names[1][main_language]);
     } else {
         font_begin_highlight_bounds();
-        {
-            GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("%s", customize_card_slot_names[1][main_language]);
         font_draw_highlight(color, 0.09f, 10.0f);
     }
@@ -1120,41 +1084,23 @@ CUSTOMIZE_LOCAL void customize_draw_card_slot_choice(u8 *choice) {
     font_set_align(10);
     if (*choice == 0) {
         font_begin_highlight_bounds();
-        {
-            GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("%s", customize_card_slot_names[0][main_language]);
         font_draw_highlight(color, 0.09f, 10.0f);
     } else {
-        {
-            GXColor c = {0x70, 0x70, 0x70, 0x00};
-            font_set_color(c);
-        }
-        {
-            GXColor c = {0x00, 0x00, 0x00, 0x00};
-            font_set_add_color(c);
-        }
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
         font_printf("%s", customize_card_slot_names[0][main_language]);
     }
     font_set_pos(352.0f, 300.0f);
     font_set_align(8);
     if (*choice == 0) {
-        {
-            GXColor c = {0x70, 0x70, 0x70, 0x00};
-            font_set_color(c);
-        }
-        {
-            GXColor c = {0x00, 0x00, 0x00, 0x00};
-            font_set_add_color(c);
-        }
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
         font_printf("%s", customize_card_slot_names[1][main_language]);
     } else {
         font_begin_highlight_bounds();
-        {
-            GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("%s", customize_card_slot_names[1][main_language]);
         font_draw_highlight(color, 0.09f, 10.0f);
     }
@@ -1807,15 +1753,9 @@ void customize_update_text_menu(s16 last_item, MenuEntry *entries, s16 back_subm
         font_printf("%s", e->label);
         if (i == system_cursor.selected) {
             font_set_pos(x - 24.0f - 4.0f, y);
-            {
-                GXColor c = {0xFF, 0x00, 0x00, 0x00};
-                font_set_color(c);
-            }
+            font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
             font_print("\x81\x84");
-            {
-                GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-                font_set_color(c);
-            }
+            font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         }
     }
 }

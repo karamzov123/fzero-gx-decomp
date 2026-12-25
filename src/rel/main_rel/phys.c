@@ -3290,10 +3290,7 @@ void phys_test_draw_menu(PhysObj *obj) {
             font_printf("\n");
             break;
         }
-        {
-            GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(white);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     }
 }
 

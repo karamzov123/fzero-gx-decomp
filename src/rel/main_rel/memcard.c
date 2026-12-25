@@ -5341,6 +5341,36 @@ void memcard_start_list_mode(MemcardRequest *request, CardTask *task) {
 }
 
 static char memcard_str_8p[4] = "8P";
+/* Lists the file whose state was read if it is one of the game's files of this type; the name in the list is without the
+ * prefix of the type and the ending. */
+static inline void memcard_list_file(CardTask *p, s32 type) {
+    char *end;
+    McFile *entry;
+    const char *game;
+    u32 len;
+    u32 size;
+    char *start;
+    const char *prefix;
+
+    game = (const char *)DVDGetCurrentDiskID();
+    prefix = memcard_file_types[type].name;
+    len = strlen(prefix);
+    end = strstr(p->work->stat.fileName, ".dat");
+    if (!strncmp((char *)p->work->stat.gameName, game, 4) &&
+        !strncmp((char *)p->work->stat.company, memcard_str_8p, 2) &&
+        !strncmp(p->work->stat.fileName, prefix, len) && end != 0) {
+        entry = &((McFile *)p->work->buffer)[p->entry_count];
+        start = p->work->stat.fileName + len;
+        size = end - start;
+        strncpy(entry->name, start, size);
+        entry->name[size] = 0;
+        entry->type = type;
+        entry->size = p->work->stat.length;
+        entry->time = p->work->stat.time;
+        p->entry_count++;
+    }
+}
+
 void memcard_update_list_mode(CardTask *card_slot) {
     CardTask *p = card_slot;
     u32 current_submode;
@@ -5545,82 +5575,13 @@ void memcard_update_list_mode(CardTask *card_slot) {
             break;
         case CARD_RESULT_READY:
             if (p->work->file_types & 4) {
-                const char *prefix;
-                u32 size;
-                u32 len;
-                const char *game;
-                char *end;
-                game = (const char *)DVDGetCurrentDiskID();
-                prefix = memcard_file_types[2].name;
-                len = strlen(prefix);
-                end = strstr(p->work->stat.fileName, ".dat");
-                if (!strncmp((char *)p->work->stat.gameName, game, 4) &&
-                    !strncmp((char *)p->work->stat.company, memcard_str_8p, 2) &&
-                    !strncmp(p->work->stat.fileName, prefix, len) && end != 0) {
-                    McFile *entry;
-                    char *start;
-                    entry = &((McFile *)p->work->buffer)[p->entry_count];
-                    start = p->work->stat.fileName + len;
-                    size = end - start;
-                    strncpy(entry->name, start, size);
-                    entry->name[size] = 0;
-                    entry->type = 2;
-                    entry->size = p->work->stat.length;
-                    entry->time = p->work->stat.time;
-                    p->entry_count++;
-                }
+                memcard_list_file(p, 2);
             }
             if (p->work->file_types & 0x10) {
-                const char *prefix;
-                u32 len;
-                const char *game;
-                char *end;
-                game = (const char *)DVDGetCurrentDiskID();
-                prefix = memcard_file_types[4].name;
-                len = strlen(prefix);
-                end = strstr(p->work->stat.fileName, ".dat");
-                if (!strncmp((char *)p->work->stat.gameName, game, 4) &&
-                    !strncmp((char *)p->work->stat.company, memcard_str_8p, 2) &&
-                    !strncmp(p->work->stat.fileName, prefix, len) && end != 0) {
-                    u32 size;
-                    McFile *entry;
-                    char *start;
-                    entry = &((McFile *)p->work->buffer)[p->entry_count];
-                    start = p->work->stat.fileName + len;
-                    size = end - start;
-                    strncpy(entry->name, start, size);
-                    entry->name[size] = 0;
-                    entry->type = 4;
-                    entry->size = p->work->stat.length;
-                    entry->time = p->work->stat.time;
-                    p->entry_count++;
-                }
+                memcard_list_file(p, 4);
             }
             if (p->work->file_types & 0x20) {
-                const char *prefix;
-                u32 len;
-                const char *game;
-                char *end;
-                game = (const char *)DVDGetCurrentDiskID();
-                prefix = memcard_file_types[5].name;
-                len = strlen(prefix);
-                end = strstr(p->work->stat.fileName, ".dat");
-                if (!strncmp((char *)p->work->stat.gameName, game, 4) &&
-                    !strncmp((char *)p->work->stat.company, memcard_str_8p, 2) &&
-                    !strncmp(p->work->stat.fileName, prefix, len) && end != 0) {
-                    u32 size;
-                    McFile *entry;
-                    char *start;
-                    entry = &((McFile *)p->work->buffer)[p->entry_count];
-                    start = p->work->stat.fileName + len;
-                    size = end - start;
-                    strncpy(entry->name, start, size);
-                    entry->name[size] = 0;
-                    entry->type = 5;
-                    entry->size = p->work->stat.length;
-                    entry->time = p->work->stat.time;
-                    p->entry_count++;
-                }
+                memcard_list_file(p, 5);
             }
             p->file_no++;
             break;
@@ -7032,10 +6993,7 @@ void memcard_draw_slot_select(void) {
     font_set_type(0x2A);
     font_set_align(9);
     font_set_z(0.001f);
-    {
-        GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-        font_set_color(white);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     font_disable_shadow();
     font_set_scale(0.8f, 0.8f);
     font_set_spacing(-1.0f, 8.0f);
@@ -7058,27 +7016,15 @@ void memcard_draw_slot_select(void) {
         font_printf("%s", memcard_captions[MEMCARD_CAPTION_SLOT_A][main_language]);
         font_draw_highlight(color, VERSION_SELECT(0.105000004f, 0.105000004f, 0.095f), 10.0f);
     } else {
-        {
-            GXColor grey = {0x70, 0x70, 0x70, 0x00};
-            font_set_color(grey);
-        }
-        {
-            GXColor black = {0x00, 0x00, 0x00, 0x00};
-            font_set_add_color(black);
-        }
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
         font_printf("%s", memcard_captions[MEMCARD_CAPTION_SLOT_A][main_language]);
     }
     font_set_pos(352.0f, 280.0f);
     font_set_align(8);
     if (memcard_slot_cursor == 0) {
-        {
-            GXColor grey = {0x70, 0x70, 0x70, 0x00};
-            font_set_color(grey);
-        }
-        {
-            GXColor black = {0x00, 0x00, 0x00, 0x00};
-            font_set_add_color(black);
-        }
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
         font_printf("%s", memcard_captions[MEMCARD_CAPTION_SLOT_B][main_language]);
     } else {
         font_begin_highlight_bounds();
@@ -7086,14 +7032,8 @@ void memcard_draw_slot_select(void) {
         font_printf("%s", memcard_captions[MEMCARD_CAPTION_SLOT_B][main_language]);
         font_draw_highlight(color, VERSION_SELECT(0.105000004f, 0.105000004f, 0.095f), 10.0f);
     }
-    {
-        GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-        font_set_color(white);
-    }
-    {
-        GXColor black = {0x00, 0x00, 0x00, 0x00};
-        font_set_add_color(black);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
+    font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
     font_set_align(9);
     font_enable_shadow();
     font_set_pos(320.0f, 350.0f);
@@ -7124,10 +7064,7 @@ void memcard_draw_format_query(void) {
     font_set_type(0x2A);
     font_set_align(9);
     font_set_z(0.001f);
-    {
-        GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-        font_set_color(white);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     font_disable_shadow();
     font_set_scale(0.8f, 0.8f);
     font_set_spacing(-1.0f, 8.0f);
@@ -7157,27 +7094,15 @@ void memcard_draw_format_query(void) {
         font_printf("%s", memcard_captions[MEMCARD_CAPTION_YES][main_language]);
         font_draw_highlight(color, 0.095f, 10.0f);
     } else {
-        {
-            GXColor grey = {0x70, 0x70, 0x70, 0x00};
-            font_set_color(grey);
-        }
-        {
-            GXColor black = {0x00, 0x00, 0x00, 0x00};
-            font_set_add_color(black);
-        }
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
         font_printf("%s", memcard_captions[MEMCARD_CAPTION_YES][main_language]);
     }
     font_set_pos(352.0f, 298.0f);
     font_set_align(8);
     if (card->work->selection == 0) {
-        {
-            GXColor grey = {0x70, 0x70, 0x70, 0x00};
-            font_set_color(grey);
-        }
-        {
-            GXColor black = {0x00, 0x00, 0x00, 0x00};
-            font_set_add_color(black);
-        }
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
         font_printf("%s", memcard_captions[MEMCARD_CAPTION_NO][main_language]);
     } else {
         font_begin_highlight_bounds();
@@ -7185,14 +7110,8 @@ void memcard_draw_format_query(void) {
         font_printf("%s", memcard_captions[MEMCARD_CAPTION_NO][main_language]);
         font_draw_highlight(color, 0.095f, 10.0f);
     }
-    {
-        GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-        font_set_color(white);
-    }
-    {
-        GXColor black = {0x00, 0x00, 0x00, 0x00};
-        font_set_add_color(black);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
+    font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
     font_set_align(9);
     font_enable_shadow();
     font_set_pos(320.0f, 350.0f);
@@ -7223,10 +7142,7 @@ void memcard_draw_overwrite_query(void) {
     font_set_type(0x2A);
     font_set_align(9);
     font_set_z(0.001f);
-    {
-        GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-        font_set_color(white);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     font_disable_shadow();
     font_set_scale(0.8f, 0.8f);
     font_set_spacing(-1.0f, 8.0f);
@@ -7269,27 +7185,15 @@ void memcard_draw_overwrite_query(void) {
         font_printf("%s", memcard_captions[MEMCARD_CAPTION_YES][main_language]);
         font_draw_highlight(color, 0.095f, 10.0f);
     } else {
-        {
-            GXColor grey = {0x70, 0x70, 0x70, 0x00};
-            font_set_color(grey);
-        }
-        {
-            GXColor black = {0x00, 0x00, 0x00, 0x00};
-            font_set_add_color(black);
-        }
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
         font_printf("%s", memcard_captions[MEMCARD_CAPTION_YES][main_language]);
     }
     font_set_pos(352.0f, 280.0f);
     font_set_align(8);
     if (card->work->selection == 0) {
-        {
-            GXColor grey = {0x70, 0x70, 0x70, 0x00};
-            font_set_color(grey);
-        }
-        {
-            GXColor black = {0x00, 0x00, 0x00, 0x00};
-            font_set_add_color(black);
-        }
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
         font_printf("%s", memcard_captions[MEMCARD_CAPTION_NO][main_language]);
     } else {
         font_begin_highlight_bounds();
@@ -7297,14 +7201,8 @@ void memcard_draw_overwrite_query(void) {
         font_printf("%s", memcard_captions[MEMCARD_CAPTION_NO][main_language]);
         font_draw_highlight(color, 0.095f, 10.0f);
     }
-    {
-        GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-        font_set_color(white);
-    }
-    {
-        GXColor black = {0x00, 0x00, 0x00, 0x00};
-        font_set_add_color(black);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
+    font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
     font_set_align(9);
     font_enable_shadow();
     font_set_pos(320.0f, 350.0f);
@@ -7328,6 +7226,18 @@ void memcard_skew_callback(const FontDrawPacket *packet, FontVertex *vertex) {
 /* a message table row: one string per language */
 
 /* FILE-SCOPE */
+
+/* The slanted text of the access window. */
+static inline void memcard_begin_skewed_text(void) {
+    font_reset();
+    font_disable_shadow();
+    font_set_type(5);
+    font_enable_flags(0x80000000);
+    font_set_vertex_callback(memcard_skew_callback);
+    font_set_vertex_callback_param(4.0f);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+}
 
 void memcard_draw_access_progress(void) {
     CardTask *slot;
@@ -7405,20 +7315,10 @@ void memcard_draw_access_progress(void) {
     }
     if (phase3 < 1.0f) {
         if ((game_total_frame_count & 63) < 48) {
-            font_reset();
-            font_disable_shadow();
-            font_set_type(5);
-            font_enable_flags(0x80000000);
-            font_set_vertex_callback(memcard_skew_callback);
-            font_set_vertex_callback_param(4.0f);
-            font_set_space_scale(0.5f);
-            font_set_align(9);
+            memcard_begin_skewed_text();
             font_set_pos(center_x, 225.0f);
             font_set_z(0.09f);
-            {
-                GXColor color = {0xF0, 0xF0, 0xF0, 0x00};
-                font_set_color(color);
-            }
+            font_set_color((GXColor){0xF0, 0xF0, 0xF0, 0x00});
             font_printf(memcard_captions[msg][main_language]);
         }
         memcard_access_fade_timer = 0;
@@ -7428,22 +7328,12 @@ void memcard_draw_access_progress(void) {
             sound_se_play_always(0xA9010B00);
         }
         alpha = CLAMP_LOW_FIRST(memcard_access_fade_timer / 10.0f, 0.0f, 1.0f);
-        font_reset();
-        font_disable_shadow();
-        font_set_type(5);
-        font_enable_flags(0x80000000);
-        font_set_vertex_callback(memcard_skew_callback);
-        font_set_vertex_callback_param(4.0f);
-        font_set_space_scale(0.5f);
-        font_set_align(9);
+        memcard_begin_skewed_text();
         font_set_pos(center_x, 225.0f);
         alpha *= alpha;
         font_set_alpha(alpha);
         font_set_z(0.09f);
-        {
-            GXColor color = {0x90, 0x90, 0xFF, 0x00};
-            font_set_color(color);
-        }
+        font_set_color((GXColor){0x90, 0x90, 0xFF, 0x00});
         font_set_scale(1.0f, alpha);
 #if VERSION == VERSION_PAL
         font_printf(memcard_captions[MEMCARD_CAPTION_ACCESS_COMPLETE][main_language]);
@@ -7454,20 +7344,10 @@ void memcard_draw_access_progress(void) {
     }
 
     /* phase 1 */
-    font_reset();
-    font_disable_shadow();
-    font_set_type(5);
-    font_enable_flags(0x80000000);
-    font_set_vertex_callback(memcard_skew_callback);
-    font_set_vertex_callback_param(4.0f);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
+    memcard_begin_skewed_text();
     font_set_scale(0.7f, 0.7f);
     font_set_z(0.09f);
-    {
-        GXColor color = {0xFF, 0xFF, 0x60, 0x00};
-        font_set_color(color);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0x60, 0x00});
     font_set_pos(center_x - 125.0 - 45.0, 310.0f);
     font_printf("PHASE1");
     packet = sprite_default_packet;
@@ -7486,56 +7366,27 @@ void memcard_draw_access_progress(void) {
     packet.scale_y = 0.5625f;
     packet.z = 0.09f;
     SprToBuf(&packet);
-    font_reset();
-    font_disable_shadow();
-    font_set_type(5);
-    font_enable_flags(0x80000000);
-    font_set_vertex_callback(memcard_skew_callback);
-    font_set_vertex_callback_param(4.0f);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
+    memcard_begin_skewed_text();
     font_set_scale(0.75f, 0.75f);
     font_set_z(0.09f);
-    {
-        GXColor color = {0xFF, 0xFF, 0x60, 0x00};
-        font_set_color(color);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0x60, 0x00});
     font_set_pos(center_x + 125.0 + 40.0, 310.0f);
     if (phase1 == 0.0f) {
-        {
-            GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(color);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("WAIT");
     } else if (phase1 < 1.0f) {
-        {
-            GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(color);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("NOW");
     } else {
-        {
-            GXColor color = {0xFF, 0xA0, 0xA0, 0x00};
-            font_set_color(color);
-        }
+        font_set_color((GXColor){0xFF, 0xA0, 0xA0, 0x00});
         font_printf("OK");
     }
 
     /* phase 2 */
-    font_reset();
-    font_disable_shadow();
-    font_set_type(5);
-    font_enable_flags(0x80000000);
-    font_set_vertex_callback(memcard_skew_callback);
-    font_set_vertex_callback_param(4.0f);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
+    memcard_begin_skewed_text();
     font_set_scale(0.7f, 0.7f);
     font_set_z(0.09f);
-    {
-        GXColor color = {0xFF, 0xFF, 0x60, 0x00};
-        font_set_color(color);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0x60, 0x00});
     font_set_pos(center_x - 125.0 - 45.0, 340.0f);
     font_printf("PHASE2");
     packet = sprite_default_packet;
@@ -7554,56 +7405,27 @@ void memcard_draw_access_progress(void) {
     packet.scale_y = 0.5625f;
     packet.z = 0.09f;
     SprToBuf(&packet);
-    font_reset();
-    font_disable_shadow();
-    font_set_type(5);
-    font_enable_flags(0x80000000);
-    font_set_vertex_callback(memcard_skew_callback);
-    font_set_vertex_callback_param(4.0f);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
+    memcard_begin_skewed_text();
     font_set_scale(0.75f, 0.75f);
     font_set_z(0.09f);
-    {
-        GXColor color = {0xFF, 0xFF, 0x60, 0x00};
-        font_set_color(color);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0x60, 0x00});
     font_set_pos(center_x + 125.0 + 40.0, 340.0f);
     if (phase2 == 0.0f) {
-        {
-            GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(color);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("WAIT");
     } else if (phase2 < 1.0f) {
-        {
-            GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(color);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("NOW");
     } else {
-        {
-            GXColor color = {0xFF, 0xA0, 0xA0, 0x00};
-            font_set_color(color);
-        }
+        font_set_color((GXColor){0xFF, 0xA0, 0xA0, 0x00});
         font_printf("OK");
     }
 
     /* phase 3 */
-    font_reset();
-    font_disable_shadow();
-    font_set_type(5);
-    font_enable_flags(0x80000000);
-    font_set_vertex_callback(memcard_skew_callback);
-    font_set_vertex_callback_param(4.0f);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
+    memcard_begin_skewed_text();
     font_set_scale(0.7f, 0.7f);
     font_set_z(0.09f);
-    {
-        GXColor color = {0xFF, 0xFF, 0x60, 0x00};
-        font_set_color(color);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0x60, 0x00});
     font_set_pos(center_x - 125.0 - 45.0, 370.0f);
     font_printf("PHASE3");
     packet = sprite_default_packet;
@@ -7622,34 +7444,18 @@ void memcard_draw_access_progress(void) {
     packet.scale_y = 0.5625f;
     packet.z = 0.09f;
     SprToBuf(&packet);
-    font_reset();
-    font_disable_shadow();
-    font_set_type(5);
-    font_enable_flags(0x80000000);
-    font_set_vertex_callback(memcard_skew_callback);
-    font_set_vertex_callback_param(4.0f);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
+    memcard_begin_skewed_text();
     font_set_scale(0.75f, 0.75f);
     font_set_z(0.09f);
     font_set_pos(center_x + 125.0 + 40.0, 370.0f);
     if (phase3 == 0.0f) {
-        {
-            GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(color);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("WAIT");
     } else if (phase3 < 1.0f) {
-        {
-            GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(color);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("NOW");
     } else {
-        {
-            GXColor color = {0xFF, 0xA0, 0xA0, 0x00};
-            font_set_color(color);
-        }
+        font_set_color((GXColor){0xFF, 0xA0, 0xA0, 0x00});
         font_printf("OK");
     }
     font_set_scale(10.416667f, 1.0f);
@@ -8269,6 +8075,20 @@ static inline s32 memcard_calc_file_blocks(CardTask *c, s32 i)
     return -n;
 }
 
+/* Reads the free blocks and files of the card; -1 if that fails. */
+static inline void memcard_read_free_space(CardTask *c, s32 chan) {
+    s32 result;
+
+    while ((result = CARDFreeBlocks(chan, &c->freeBlocks, &c->freeFiles)) == CARD_RESULT_BUSY) {
+    }
+    if (result != 0) {
+        c->freeBlocks = -1;
+        c->freeFiles = -1;
+    } else {
+        c->freeBlocks /= 0x2000;
+    }
+}
+
 u8 memcard_read_space_info(s32 chan)
 {
     CardTask *c;
@@ -8285,14 +8105,7 @@ u8 memcard_read_space_info(s32 chan)
         memcard_unmount(chan);
         return 0;
     }
-    while ((result = CARDFreeBlocks(chan, &c->freeBlocks, &c->freeFiles)) == CARD_RESULT_BUSY) {
-    }
-    if (result != 0) {
-        c->freeBlocks = -1;
-        c->freeFiles = -1;
-    } else {
-        c->freeBlocks /= 0x2000;
-    }
+    memcard_read_free_space(c, chan);
     memcard_existing_files[chan] = memcard_find_existing_files(chan);
     memcard_needed_blocks[chan][1] = memcard_calc_file_blocks(c, 1);
     memcard_needed_blocks[chan][3] = memcard_calc_file_blocks(c, 3);
@@ -8343,14 +8156,7 @@ int memcard_read_last_slot_space_info(void) {
         memcard_unmount(chan);
         return 0;
     }
-    while ((result = CARDFreeBlocks(chan, &c->freeBlocks, &c->freeFiles)) == CARD_RESULT_BUSY) {
-    }
-    if (result != 0) {
-        c->freeBlocks = -1;
-        c->freeFiles = -1;
-    } else {
-        c->freeBlocks /= 0x2000;
-    }
+    memcard_read_free_space(c, chan);
     memcard_existing_files[chan] = memcard_find_existing_files(chan);
     memcard_needed_blocks[chan][1] = memcard_calc_file_blocks(c, 1);
     memcard_needed_blocks[chan][3] = memcard_calc_file_blocks(c, 3);
@@ -9547,10 +9353,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                 }
             }
             font_set_pos(280.0f, 80.0f);
-            {
-                GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-                font_set_color(white);
-            }
+            font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
             if (memcard_slots[menu->card].freeBlocks >= 0) {
 #if VERSION == VERSION_JPN
                 font_printf("%d\203u\203\215\203b\203N\225K\227v(\213\363\202\253\227e\227\312 %d\203u\203\215\203b\203N)", blocks, memcard_slots[menu->card].freeBlocks);
@@ -9560,10 +9363,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             }
         } else {
             font_set_pos(300.0f, 80.0f);
-            {
-                GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-                font_set_color(white);
-            }
+            font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
             if (memcard_slots[menu->card].freeBlocks >= 0) {
 #if VERSION == VERSION_JPN
                 font_printf("\213\363\202\253\227e\227\312 %d\203u\203\215\203b\203N", memcard_slots[menu->card].freeBlocks);
@@ -9595,10 +9395,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             }
 #endif
             font_enable_shadow();
-            {
-                GXColor yellow = {0xFF, 0xFF, 0xA0, 0x00};
-                font_set_color(yellow);
-            }
+            font_set_color((GXColor){0xFF, 0xFF, 0xA0, 0x00});
             font_set_scale(0.75f, 0.75f);
             font_set_pos(333.0f, 215.0f);
             font_set_align(9);
@@ -9659,10 +9456,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             }
 #endif
             font_enable_shadow();
-            {
-                GXColor yellow = {0xFF, 0xFF, 0xA0, 0x00};
-                font_set_color(yellow);
-            }
+            font_set_color((GXColor){0xFF, 0xFF, 0xA0, 0x00});
             font_set_scale(0.75f, 0.75f);
             font_set_pos(333.0f, 215.0f);
             font_set_align(9);
@@ -9689,10 +9483,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             }
 #endif
             font_enable_shadow();
-            {
-                GXColor yellow = {0xFF, 0xFF, 0xA0, 0x00};
-                font_set_color(yellow);
-            }
+            font_set_color((GXColor){0xFF, 0xFF, 0xA0, 0x00});
             font_set_scale(0.75f, 0.75f);
             font_set_pos(333.0f, 215.0f);
             font_set_align(9);
@@ -9759,16 +9550,10 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                 }
                 memcard_draw_rect(0x3C, (i * 19 + 120) - 3, 0x222, 0x18, (void *)&lit, 0.09f);
             }
-            {
-                GXColor pink = {0xA0, 0x80, 0x80, 0x00};
-                font_set_color(pink);
-            }
+            font_set_color((GXColor){0xA0, 0x80, 0x80, 0x00});
             font_set_pos(86.0f, i * 19 + 120);
             font_printf_fit_width(100.0f, MSG(MEMCARD_CAPTION_BROKEN_FILE));
-            {
-                GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-                font_set_color(white);
-            }
+            font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
             if (file->type != 0) {
                 font_set_align(9);
                 font_set_pos(73.0f, (i * 19 + 120) + 8.399999999999999);
@@ -9801,10 +9586,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
         if (menu->state == 5) {
             if (i + first == menu->count[menu->card] - 1) {
                 memcard_draw_rect(0x40, (i * 19 + 120) - 3, 0x222, 0x18, (void *)&lit, 0.09f);
-                {
-                    GXColor yellow = {0xFF, 0xFF, 0x40, 0x00};
-                    font_set_color(yellow);
-                }
+                font_set_color((GXColor){0xFF, 0xFF, 0x40, 0x00});
             } else if (menu->mark_index == index && menu->card == menu->mark_card) {
                 GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
                 font_set_color(cyan);
@@ -9814,10 +9596,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             }
         } else if (menu->cursor == index) {
             memcard_draw_rect(0x3C, (i * 19 + 120) - 3, 0x222, 0x18, (void *)&lit, 0.09f);
-            {
-                GXColor yellow = {0xFF, 0xFF, 0x40, 0x00};
-                font_set_color(yellow);
-            }
+            font_set_color((GXColor){0xFF, 0xFF, 0x40, 0x00});
         } else {
             GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
             font_set_color(white);
@@ -9830,10 +9609,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
         font_set_pos(86.0f, i * 19 + 120);
         if (file->type == 2) {
             font_set_scale(0.7f, 0.7f);
-            {
-                GXColor tint = {0xFF, 0xFF, 0xA0, 0xFF};
-                font_set_color(tint);
-            }
+            font_set_color((GXColor){0xFF, 0xFF, 0xA0, 0xFF});
             font_printf_fit_width(VERSION_SELECT(55.0f, 115.0f, 55.0f), MSG(VERSION_SELECT(MEMCARD_CAPTION_GHOST, MEMCARD_CAPTION_GHOST_DATA, MEMCARD_CAPTION_GHOST)));
             if (mode_current == MD_GAME) {
                 ghost_a = file->info;
@@ -9853,10 +9629,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                 memcard_draw_list_car_name(VERSION_SELECT(0xD5, 243, 0xD5), (i * 19 + 120) + 9, 0.55f, ghost_b->car, ghost_b->has_parts, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.060000002f);
             }
         } else if (file->type == 4) {
-            {
-                GXColor tint = {0xA0, 0xA0, 0xFF, 0xFF};
-                font_set_color(tint);
-            }
+            font_set_color((GXColor){0xA0, 0xA0, 0xFF, 0xFF});
             font_set_scale(0.7f, 0.7f);
             font_printf_fit_width(VERSION_SELECT(55.0f, 115.0f, 55.0f), MSG(VERSION_SELECT(MEMCARD_CAPTION_EMBLEM, MEMCARD_CAPTION_EMBLEM_DATA, MEMCARD_CAPTION_EMBLEM)));
             if (file->info != NULL) {
@@ -9870,10 +9643,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             }
         } else if (file->type == 5) {
             font_set_scale(0.7f, 0.7f);
-            {
-                GXColor tint = {0xFF, 0xA0, 0xA0, 0xFF};
-                font_set_color(tint);
-            }
+            font_set_color((GXColor){0xFF, 0xA0, 0xA0, 0xFF});
             font_printf_fit_width(VERSION_SELECT(55.0f, 115.0f, 55.0f), MSG(VERSION_SELECT(MEMCARD_CAPTION_REPLAY, MEMCARD_CAPTION_REPLAY_DATA, MEMCARD_CAPTION_REPLAY)));
             key = &memcard_file_keys[menu->card][index];
             memcard_draw_mode_difficulty(key->race_mode, key->difficulty, VERSION_SELECT(0xBE, 220, 0xBE), (i * 19 + 120) + 2, 0.55f);
@@ -9900,10 +9670,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
 #endif
         }
 
-        {
-            GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-            font_set_color(white);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
         if (file->type != 0) {
             font_set_align(9);
             font_set_pos(73.0f, (i * 19 + 120) + 8.399999999999999);
@@ -9922,10 +9689,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             }
 #endif
         }
-        {
-            GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-            font_set_color(white);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
         font_set_pos(460.0f, (i * 19 + 120) + 2);
         font_set_scale(1.0f, 0.65f);
         if (file->type != 0) {
@@ -9977,10 +9741,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
     }
 #endif
     font_enable_shadow();
-    {
-        GXColor yellow = {0xFF, 0xFF, 0xA0, 0x00};
-        font_set_color(yellow);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xA0, 0x00});
     font_set_scale(0.75f, 0.75f);
     font_set_align(0);
 
@@ -10012,20 +9773,14 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                 if (lit_panel) {
                     if (menu->action & (1 << i)) {
                         memcard_draw_rect(0x17A, y, 0x38, 0x12, (void *)&lit, 0.065f);
-                        {
-                            GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
-                            font_set_color(cyan);
-                        }
+                        font_set_color((GXColor){0x00, 0xFF, 0xFF, 0x00});
                     } else {
                         GXColor grey = {0x80, 0x80, 0x80, 0x00};
                         font_set_color(grey);
                     }
                 } else if (menu->action & (1 << i)) {
                     memcard_draw_rect(0x17A, y, 0x38, 0x12, (void *)&lit, 0.065f);
-                    {
-                        GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
-                        font_set_color(cyan);
-                    }
+                    font_set_color((GXColor){0x00, 0xFF, 0xFF, 0x00});
                 } else {
                     GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
                     font_set_color(white);
@@ -10035,10 +9790,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                     if (menu->count[menu->card] - 1 != menu->cursor) {
                         if (menu->action & (1 << i)) {
                             memcard_draw_rect(0x17A, y, VERSION_SELECT(0x38, 78, 0x38), 0x12, (void *)&lit, 0.065f);
-                            {
-                                GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
-                                font_set_color(cyan);
-                            }
+                            font_set_color((GXColor){0x00, 0xFF, 0xFF, 0x00});
                         } else if (MC_CORRUPT(memcard_files[menu->card][menu->cursor]) != 0 &&
                                    menu->cursor < menu->count[menu->card] - 1) {
                             GXColor grey = {0x80, 0x80, 0x80, 0x00};
@@ -10052,10 +9804,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                         }
                     } else if (menu->action & (1 << i)) {
                         memcard_draw_rect(0x17A, y, VERSION_SELECT(0x38, 78, 0x38), 0x12, (void *)&lit, 0.065f);
-                        {
-                            GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
-                            font_set_color(cyan);
-                        }
+                        font_set_color((GXColor){0x00, 0xFF, 0xFF, 0x00});
                     } else {
                         GXColor grey = {0x80, 0x80, 0x80, 0x00};
                         font_set_color(grey);
@@ -10065,10 +9814,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                 if (menu->count[menu->card] - 1 != menu->cursor) {
                     if (menu->action & (1 << i)) {
                         memcard_draw_rect(0x17A, y, 78, 0x12, (void *)&lit, 0.065f);
-                        {
-                            GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
-                            font_set_color(cyan);
-                        }
+                        font_set_color((GXColor){0x00, 0xFF, 0xFF, 0x00});
                     } else if (MC_CORRUPT(memcard_files[menu->card][menu->cursor]) != 0) {
                         GXColor grey = {0x80, 0x80, 0x80, 0x00};
                         font_set_color(grey);
@@ -10078,10 +9824,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                     }
                 } else if (menu->action & (1 << i)) {
                     memcard_draw_rect(0x17A, y, 78, 0x12, (void *)&lit, 0.065f);
-                    {
-                        GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
-                        font_set_color(cyan);
-                    }
+                    font_set_color((GXColor){0x00, 0xFF, 0xFF, 0x00});
                 } else {
                     GXColor grey = {0x80, 0x80, 0x80, 0x00};
                     font_set_color(grey);
@@ -10089,10 +9832,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
 #else
                 if (menu->action & (1 << i)) {
                     memcard_draw_rect(0x17A, y, VERSION_SELECT(0x38, 78, 0x38), 0x12, (void *)&lit, 0.065f);
-                    {
-                        GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
-                        font_set_color(cyan);
-                    }
+                    font_set_color((GXColor){0x00, 0xFF, 0xFF, 0x00});
                 } else {
                     GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
                     font_set_color(white);
@@ -10149,10 +9889,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
         }
 #endif
         font_enable_shadow();
-        {
-            GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(white);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_set_scale(0.75f, 0.75f);
         font_set_align(0);
         font_set_pos(64.0f, 340.0f);
@@ -10169,10 +9906,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
         }
 #endif
         font_enable_shadow();
-        {
-            GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(white);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_set_scale(0.75f, 0.75f);
         font_set_align(0);
         font_set_pos(VERSION_SELECT(64.0f, 54.0f, 64.0f), 340.0f);
@@ -10249,20 +9983,14 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             }
         } else if (!(menu->options & 1)) {
             if ((menu->options & 4) && menu->state == 5) {
-                {
-                    GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-                    font_set_color(white);
-                }
+                font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
 #if VERSION == VERSION_JPN
                 font_printf("\220V\213K\202\311\203t\203@\203C\203\213\202\360\215\354\220\254\202\265\202\334\202\267\201B");
 #else
                 font_printf(MSG(MEMCARD_CAPTION_NEW_CREATE_DO));
 #endif
             } else {
-                {
-                    GXColor grey = {0x80, 0x80, 0x80, 0xFF};
-                    font_set_color(grey);
-                }
+                font_set_color((GXColor){0x80, 0x80, 0x80, 0xFF});
 #if VERSION == VERSION_JPN
                 font_printf("\220V\213K\202\311\203t\203@\203C\203\213\215\354\220\254\202\305\202\253\202\334\202\271\202\361\201B");
 #else
@@ -10270,10 +9998,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
 #endif
             }
         } else {
-            {
-                GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-                font_set_color(white);
-            }
+            font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
 #if VERSION == VERSION_JPN
             font_printf("\220V\213K\202\311\203t\203@\203C\203\213\202\360\215\354\220\254\202\265\202\334\202\267\201B");
 #else
@@ -10851,10 +10576,7 @@ void memcard_draw_mode_difficulty(u8 a, u8 b, s32 x, s32 y, f32 scale) {
     };
     if (a <= 2 && b <= 3) {
         font_set_pos(x, y);
-        {
-            GXColor color = {0xFF, 0xB0, 0xB0, 0xFF};
-            font_set_color(color);
-        }
+        font_set_color((GXColor){0xFF, 0xB0, 0xB0, 0xFF});
         font_set_scale(scale, scale);
         if (a == 1) {
             font_printf_fit_width(VERSION_SELECT(117.0f, 97.0f, 117.0f), VERSION_SELECT("%s(%s)", "%s (%s)", "%s(%s)"), memcard_race_mode_names[main_language][a], memcard_class_names[main_language][b]);
@@ -10902,10 +10624,7 @@ void memcard_draw_detail_car_name(s32 x, s32 y, f32 value, u32 car_type, u32 is_
     font_disable_shadow();
     font_set_vertex_callback(sprite_outline_callback);
     font_set_vertex_callback_param(1.0f);
-    {
-        GXColor color = {0xFF, 0xFF, 0xA0, 0xFF};
-        font_set_color(color);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xA0, 0xFF});
     font_set_align(9);
     font_set_pos(x, y);
     font_set_scale(value, value);

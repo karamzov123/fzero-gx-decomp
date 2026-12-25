@@ -1668,12 +1668,6 @@ static inline void toolkit_b_set_text_style(void) {
     font_set_scale(0.5f, 0.5f);
 }
 
-#define TEXT_COLOR(r, g, b, a) \
-    do { \
-        FontColor color = {r, g, b, a}; \
-        font_set_color(color); \
-    } while (0)
-
 /* Unknown retail object: .rodata 0xA6C..0xA8F holds three camera vectors that no code in this TU reads. */
 const f32 customize_unused_float_run_b_0 = 0.0f;
 const f32 customize_unused_float_run_b_1 = 0.0f;
@@ -1758,7 +1752,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
     font_set_pos(x - 137, y - 82);
     font_set_z(10.0f);
     font_set_vertex_callback_param(1.0f);
-    TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
+    font_set_color((GXColor){0x00, 0xFF, 0x00, 0x00});
     font_printf(customize_get_message(22, language));
     toolkit_b_set_text_style();
 #if VERSION == VERSION_PAL
@@ -1768,7 +1762,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
 #endif
     font_set_z(10.0f);
     font_set_vertex_callback_param(1.0f);
-    TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
+    font_set_color((GXColor){0x00, 0xFF, 0x00, 0x00});
     font_printf(customize_get_message(TOOLKIT_B_MSG(32), language));
     toolkit_b_set_text_style();
 #if VERSION == VERSION_JPN
@@ -1798,7 +1792,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
 #endif
     font_set_z(10.0f);
     font_set_vertex_callback_param(1.0f);
-    TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
+    font_set_color((GXColor){0x00, 0xFF, 0x00, 0x00});
 #if VERSION == VERSION_PAL
     switch (customize_shop_parts[customize_panel.index].kind) {
     case 0:
@@ -1842,7 +1836,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
 #endif
     font_set_z(10.0f);
     font_set_vertex_callback_param(1.0f);
-    TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
+    font_set_color((GXColor){0x00, 0xFF, 0x00, 0x00});
     font_printf(customize_get_message(TOOLKIT_B_MSG(34), language));
 
     for (i = 0; i < customize_shop_part_count; i++) {
@@ -1929,7 +1923,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
         font_set_z(10.0f);
         font_set_vertex_callback(customize_set_scissor_outline);
         font_set_vertex_callback_param(1.0f);
-        TEXT_COLOR(0xFF, 0xFF, 0x00, 0x00);
+        font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
         font_printf("%s", parts_get_grade_name(grade, text, language));
 
         if (owned) {
@@ -2051,13 +2045,13 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
     font_set_pos(x - 153, y - 72);
     font_set_z(10.0f);
     font_set_vertex_callback_param(1.0f);
-    TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
+    font_set_color((GXColor){0x00, 0xFF, 0x00, 0x00});
     font_printf(customize_get_message(21, language));
     toolkit_b_set_text_style();
     font_set_pos(x + 204, y - 72);
     font_set_z(10.0f);
     font_set_vertex_callback_param(1.0f);
-    TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
+    font_set_color((GXColor){0x00, 0xFF, 0x00, 0x00});
     font_printf(customize_get_message(TOOLKIT_B_MSG(34), language));
 
     for (i = 0; i < customize_shop_item_count; i++) {
@@ -2315,7 +2309,7 @@ void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
         }
 #endif
         font_set_spacing(-2.0f, 0.0f);
-        TEXT_COLOR(0xFF, 0xFF, 0xFF, 0x00);
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_set_pos(pkt.x, pkt.y - 15.0f);
         font_set_z(pkt.z - 1.0f);
         font_set_vertex_callback(sprite_outline_callback);
@@ -2337,7 +2331,7 @@ void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
         font_enable_flags(0x80000000);
         font_set_style(2);
         font_set_scale(0.41666666f, 0.5f);
-        TEXT_COLOR(0xFF, 0xFF, 0x00, 0x00);
+        font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
         font_set_pos(pkt.x, pkt.y + 5.0f - 1.0f);
         font_set_z(pkt.z - 1.0f);
         font_set_vertex_callback(sprite_outline_callback);
@@ -2425,7 +2419,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         font_set_z(10.0f);
         font_set_vertex_callback(sprite_outline_callback);
         font_set_vertex_callback_param(1.0f);
-        TEXT_COLOR(0x19, 0xFF, 0x19, 0x00);
+        font_set_color((GXColor){0x19, 0xFF, 0x19, 0x00});
         font_printf("%s", parts_get_kind_name(customize_panel.category, text, language));
 
         font_reset();
@@ -2458,7 +2452,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         font_set_z(10.0f);
         font_set_vertex_callback(sprite_outline_callback);
         font_set_vertex_callback_param(1.0f);
-        TEXT_COLOR(0x19, 0xFF, 0x19, 0x00);
+        font_set_color((GXColor){0x19, 0xFF, 0x19, 0x00});
         font_printf(customize_get_message(TOOLKIT_B_MSG(32), language));
 
         font_reset();
@@ -2491,7 +2485,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         font_set_z(10.0f);
         font_set_vertex_callback(sprite_outline_callback);
         font_set_vertex_callback_param(1.0f);
-        TEXT_COLOR(0x19, 0xFF, 0x19, 0x00);
+        font_set_color((GXColor){0x19, 0xFF, 0x19, 0x00});
         TOOLKIT_B_PRINT(customize_get_message(TOOLKIT_B_MSG(33), language), 50.0f);
     }
 
@@ -2578,7 +2572,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         font_set_z(10.0f);
         font_set_vertex_callback(customize_set_scissor_outline);
         font_set_vertex_callback_param(1.0f);
-        TEXT_COLOR(0xFF, 0xFF, 0x00, 0x00);
+        font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
         font_printf("%s", parts_get_grade_name(grade, text, language));
     }
 }
@@ -2707,7 +2701,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
         font_set_z(z);
         font_enable_uppercase();
         font_set_alpha(alpha);
-        TEXT_COLOR(0x00, 0xFF, 0xFF, 0x00);
+        font_set_color((GXColor){0x00, 0xFF, 0xFF, 0x00});
         font_set_vertex_callback(customize_set_scissor);
         for (i = 0; i < strlen(rob_chara_names[sels_get_car_chara_id(car)]); i++) {
             if ((u8)rob_chara_names[sels_get_car_chara_id(car)][i] == '&') {
@@ -3159,9 +3153,9 @@ void customize_draw_color_sliders(s16 x, s16 y, s16 z) {
         font_set_scale(0.5f, 0.5f);
         font_set_pos(48.0f, i * 24 + 232);
         font_set_z(front);
-        TEXT_COLOR(0xFF, 0xFF, 0xFF, 0x00);
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         if (i == customize_panel.channel) {
-            TEXT_COLOR(0xFF, 0xFF, 0x00, 0x00);
+            font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
         }
         font_printf(customize_get_message(names[i], customize_state.language));
         font_printf(" %3d\n", level);
@@ -3236,7 +3230,7 @@ void CD_ColChgDisp(void *context) {
     font_set_z(199.0f);
     font_set_vertex_callback(sprite_outline_callback);
     font_set_vertex_callback_param(1.0f);
-    TEXT_COLOR(0x19, 0xFF, 0x19, 0x00);
+    font_set_color((GXColor){0x19, 0xFF, 0x19, 0x00});
     font_printf("%s", parts_get_kind_name(customize_panel.category, text, language));
 
     font_reset();
@@ -3269,7 +3263,7 @@ void CD_ColChgDisp(void *context) {
     font_set_z(199.0f);
     font_set_vertex_callback(sprite_outline_callback);
     font_set_vertex_callback_param(1.0f);
-    TEXT_COLOR(0x19, 0xFF, 0x19, 0x00);
+    font_set_color((GXColor){0x19, 0xFF, 0x19, 0x00});
     font_printf(customize_get_message(TOOLKIT_B_MSG(32), language));
 
     font_reset();
@@ -3302,7 +3296,7 @@ void CD_ColChgDisp(void *context) {
     font_set_z(199.0f);
     font_set_vertex_callback(sprite_outline_callback);
     font_set_vertex_callback_param(1.0f);
-    TEXT_COLOR(0x19, 0xFF, 0x19, 0x00);
+    font_set_color((GXColor){0x19, 0xFF, 0x19, 0x00});
     TOOLKIT_B_PRINT(customize_get_message(TOOLKIT_B_MSG(33), language), 52.0f);
 
     font_reset();
@@ -3333,7 +3327,7 @@ void CD_ColChgDisp(void *context) {
     font_set_z(199.0f);
     font_set_vertex_callback(sprite_outline_callback);
     font_set_vertex_callback_param(1.0f);
-    TEXT_COLOR(0xFF, 0xFF, 0x00, 0x00);
+    font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
     font_printf("%s", parts_get_grade_name(grade, text, language));
 
     customize_draw_color_sliders(166, 248, 200);
@@ -4029,16 +4023,16 @@ void CD_SaveNoSel(void *context) {
         font_reset();
         font_set_align(1);
         font_set_pos(320.0f, 240.0f);
-        TEXT_COLOR(0xFF, 0x00, 0x00, 0x00);
+        font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
         font_printf(customize_get_message(0, customize_state.language));
-        TEXT_COLOR(0xFF, 0xFF, 0xFF, 0x00);
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         for (i = 0; i <= 1; i++) {
-            TEXT_COLOR(0xFF, 0xFF, 0xFF, 0x00);
+            font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
             if (customize_state.choice[customize_state.menu_level] == i) {
-                TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
+                font_set_color((GXColor){0x00, 0xFF, 0x00, 0x00});
             }
             font_printf(customize_get_message(answers[i], customize_state.language));
-            TEXT_COLOR(0xFF, 0xFF, 0xFF, 0x00);
+            font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         }
     }
 

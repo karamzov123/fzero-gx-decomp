@@ -93027,11 +93027,7 @@ void interview_draw_question_menu(void) {
     width += 48.0f;
     width += 50.0f;
     sprite_draw_nine_slice_tiled(&packet, 18, 45, width * scale, scale * (75.0f + (i * 38)));
-    {
-        GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
-
-        font_set_color(color);
-    }
+    font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     font_disable_shadow();
     font_reset();
 }

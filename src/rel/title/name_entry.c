@@ -976,10 +976,7 @@ void title_name_entry_disp_main_task(void *context) {
         font_reset();
         font_set_type(0x2A);
         font_set_pos(140.0f, 118.0f);
-        {
-            GXColor color = {0x00, 0xFF, 0xFF, 0x00};
-            font_set_color(color);
-        }
+        font_set_color((GXColor){0x00, 0xFF, 0xFF, 0x00});
         if (main_language == LANGUAGE_JAPANESE) {
             font_set_scale(0.625f, 0.625f);
         } else {

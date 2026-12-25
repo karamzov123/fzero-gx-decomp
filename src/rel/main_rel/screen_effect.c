@@ -366,6 +366,26 @@ void screen_effect_load_tex_objs(ScreenEffect *effect) {
 /* The four vec3 rows and the colour/scratch words are members of a single
    aggregate each in the original; splitting them changes the stack layout. */
 
+/* From coordinates around the middle of the picture to coordinates from its corner. */
+static inline void screen_effect_center_corners(ScreenEffect *effect, Vec3 *corners) {
+    corners[0].x = corners[0].x + 0.5f * effect->capture.width;
+    corners[1].x = corners[1].x + 0.5f * effect->capture.width;
+    corners[2].x = corners[2].x + 0.5f * effect->capture.width;
+    corners[3].x = corners[3].x + 0.5f * effect->capture.width;
+    corners[0].y = corners[0].y + 0.5f * effect->capture.height;
+    corners[1].y = corners[1].y + 0.5f * effect->capture.height;
+    corners[2].y = corners[2].y + 0.5f * effect->capture.height;
+    corners[3].y = corners[3].y + 0.5f * effect->capture.height;
+}
+
+/* The corners of the picture at the scale of the effect, around its middle. */
+static inline void screen_effect_scale_corners(ScreenEffect *effect, Vec3 *corners) {
+    corners[0].x = corners[3].x = -(0.5f * effect->capture.width) * effect->scale;
+    corners[1].x = corners[2].x = (0.5f * effect->capture.width) * effect->scale;
+    corners[0].y = corners[1].y = -(0.5f * effect->capture.height) * effect->scale;
+    corners[2].y = corners[3].y = (0.5f * effect->capture.height) * effect->scale;
+}
+
 void *screen_effect_draw(ScreenEffect *effect)
 {
     Vec3 corners[4]; /* top left, top right, bottom right, bottom left */
@@ -418,19 +438,9 @@ void *screen_effect_draw(ScreenEffect *effect)
     case 4:
         if (effect->frame == 0)
             effect->scale = 1.0f;
-        corners[0].x = corners[3].x = -(0.5f * effect->capture.width) * effect->scale;
-        corners[1].x = corners[2].x = (0.5f * effect->capture.width) * effect->scale;
-        corners[0].y = corners[1].y = -(0.5f * effect->capture.height) * effect->scale;
-        corners[2].y = corners[3].y = (0.5f * effect->capture.height) * effect->scale;
+        screen_effect_scale_corners(effect, corners);
         mathutil_mtxA_from_identity();
-        corners[0].x = corners[0].x + 0.5f * effect->capture.width;
-        corners[1].x = corners[1].x + 0.5f * effect->capture.width;
-        corners[2].x = corners[2].x + 0.5f * effect->capture.width;
-        corners[3].x = corners[3].x + 0.5f * effect->capture.width;
-        corners[0].y = corners[0].y + 0.5f * effect->capture.height;
-        corners[1].y = corners[1].y + 0.5f * effect->capture.height;
-        corners[2].y = corners[2].y + 0.5f * effect->capture.height;
-        corners[3].y = corners[3].y + 0.5f * effect->capture.height;
+        screen_effect_center_corners(effect, corners);
         effect->frame++;
         effect->scale -= 0.025f;
         if (effect->scale < 0.025f)
@@ -442,24 +452,14 @@ void *screen_effect_draw(ScreenEffect *effect)
     case 5:
         if (effect->frame == 0)
             effect->scale = 1.0f;
-        corners[0].x = corners[3].x = -(0.5f * effect->capture.width) * effect->scale;
-        corners[1].x = corners[2].x = (0.5f * effect->capture.width) * effect->scale;
-        corners[0].y = corners[1].y = -(0.5f * effect->capture.height) * effect->scale;
-        corners[2].y = corners[3].y = (0.5f * effect->capture.height) * effect->scale;
+        screen_effect_scale_corners(effect, corners);
         mathutil_mtxA_from_identity();
         mathutil_mtxA_rotate_z(-(40.96f * (effect->frame * effect->frame)));
         mathutil_mtxA_tf_point(&corners[0], &corners[0]);
         mathutil_mtxA_tf_point(&corners[1], &corners[1]);
         mathutil_mtxA_tf_point(&corners[2], &corners[2]);
         mathutil_mtxA_tf_point(&corners[3], &corners[3]);
-        corners[0].x = corners[0].x + 0.5f * effect->capture.width;
-        corners[1].x = corners[1].x + 0.5f * effect->capture.width;
-        corners[2].x = corners[2].x + 0.5f * effect->capture.width;
-        corners[3].x = corners[3].x + 0.5f * effect->capture.width;
-        corners[0].y = corners[0].y + 0.5f * effect->capture.height;
-        corners[1].y = corners[1].y + 0.5f * effect->capture.height;
-        corners[2].y = corners[2].y + 0.5f * effect->capture.height;
-        corners[3].y = corners[3].y + 0.5f * effect->capture.height;
+        screen_effect_center_corners(effect, corners);
         effect->frame++;
         effect->scale -= 0.025f;
         if (effect->scale < 0.025f)
@@ -504,18 +504,8 @@ void *screen_effect_draw(ScreenEffect *effect)
         GXSetTevColor(1, work_color);
         gx_cache_set_tev_order(0, 0, 0, 255);
         draw_quad(corners, &effect->capture, &effect->copy);
-        corners[0].x = corners[3].x = -(0.5f * effect->capture.width) * effect->scale;
-        corners[1].x = corners[2].x = (0.5f * effect->capture.width) * effect->scale;
-        corners[0].y = corners[1].y = -(0.5f * effect->capture.height) * effect->scale;
-        corners[2].y = corners[3].y = (0.5f * effect->capture.height) * effect->scale;
-        corners[0].x = corners[0].x + 0.5f * effect->capture.width;
-        corners[1].x = corners[1].x + 0.5f * effect->capture.width;
-        corners[2].x = corners[2].x + 0.5f * effect->capture.width;
-        corners[3].x = corners[3].x + 0.5f * effect->capture.width;
-        corners[0].y = corners[0].y + 0.5f * effect->capture.height;
-        corners[1].y = corners[1].y + 0.5f * effect->capture.height;
-        corners[2].y = corners[2].y + 0.5f * effect->capture.height;
-        corners[3].y = corners[3].y + 0.5f * effect->capture.height;
+        screen_effect_scale_corners(effect, corners);
+        screen_effect_center_corners(effect, corners);
         effect->frame++;
         effect->scale += 0.025f;
         if (effect->scale > 1.0f)
@@ -537,24 +527,14 @@ void *screen_effect_draw(ScreenEffect *effect)
         GXSetTevColor(1, work_color);
         gx_cache_set_tev_order(0, 0, 0, 255);
         draw_quad(corners, &effect->capture, &effect->copy);
-        corners[0].x = corners[3].x = -(0.5f * effect->capture.width) * effect->scale;
-        corners[1].x = corners[2].x = (0.5f * effect->capture.width) * effect->scale;
-        corners[0].y = corners[1].y = -(0.5f * effect->capture.height) * effect->scale;
-        corners[2].y = corners[3].y = (0.5f * effect->capture.height) * effect->scale;
+        screen_effect_scale_corners(effect, corners);
         mathutil_mtxA_from_identity();
         mathutil_mtxA_rotate_z(-(40.96f * ((40.0f - effect->frame) * (40.0f - effect->frame))));
         mathutil_mtxA_tf_point(&corners[0], &corners[0]);
         mathutil_mtxA_tf_point(&corners[1], &corners[1]);
         mathutil_mtxA_tf_point(&corners[2], &corners[2]);
         mathutil_mtxA_tf_point(&corners[3], &corners[3]);
-        corners[0].x = corners[0].x + 0.5f * effect->capture.width;
-        corners[1].x = corners[1].x + 0.5f * effect->capture.width;
-        corners[2].x = corners[2].x + 0.5f * effect->capture.width;
-        corners[3].x = corners[3].x + 0.5f * effect->capture.width;
-        corners[0].y = corners[0].y + 0.5f * effect->capture.height;
-        corners[1].y = corners[1].y + 0.5f * effect->capture.height;
-        corners[2].y = corners[2].y + 0.5f * effect->capture.height;
-        corners[3].y = corners[3].y + 0.5f * effect->capture.height;
+        screen_effect_center_corners(effect, corners);
         effect->frame++;
         effect->scale += 0.025f;
         if (effect->scale > 1.0f)
@@ -1531,7 +1511,6 @@ void screen_effect_free_all(void) {
 // Clears the active screen-effect state and resets its rendering parameters.
 void screen_effect_free(ScreenEffect *effect) {
     u8 i;
-    u16 value;
 
     screen_effect_prev_heap = OSSetCurrentHeap(screen_effect_heap);
     for (i = 0; i < screen_effect_mode_images[effect->mode].count; i++) {
@@ -1541,35 +1520,7 @@ void screen_effect_free(ScreenEffect *effect) {
         }
     }
     OSSetCurrentHeap(screen_effect_prev_heap);
-    effect->capture.offset_y = 0;
-    effect->capture.offset_x = 0;
-    effect->capture.y = 0;
-    effect->capture.x = 0;
-    effect->capture.width = 0x280;
-    effect->capture.height = 0x1e0;
-    effect->capture.half_size = 0;
-    effect->copy.y = 0;
-    effect->copy.x = 0;
-    effect->texture_width = 0x280;
-    effect->copy.width = 0x280;
-    value = screen_get_efb_height();
-    effect->texture_height = value;
-    effect->copy.height = value;
-    effect->mode = 0;
-    effect->frame = 0;
-    effect->scale = 1.0f;
-    effect->callback = 0;
-    effect->capture_disabled = 0;
-    effect->images[0] = 0;
-    effect->image_borrowed[0] = 0;
-    effect->images[1] = 0;
-    effect->image_borrowed[1] = 0;
-    effect->images[2] = 0;
-    effect->image_borrowed[2] = 0;
-    effect->images[3] = 0;
-    effect->image_borrowed[3] = 0;
-    effect->images[4] = 0;
-    effect->image_borrowed[4] = 0;
+    screen_effect_reset(effect);
     screen_effect_image_noop();
 }
 

@@ -5676,11 +5676,7 @@ void story_mode_disp_chapter_select(void) {
                     font_enable_flags(0x80000000);
                     font_set_align(2);
                     font_set_pos(320.0f, 365.0f);
-                    {
-                        GXColor yellow = {0xFF, 0xFF, 0x00, 0x00};
-
-                        font_set_color(yellow);
-                    }
+                    font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
                     font_set_space_scale(0.5f);
                     font_printf("BEST TIME");
                     font_reset();

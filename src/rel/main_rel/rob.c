@@ -3781,11 +3781,7 @@ void rob_draw_floor_grid(Rob *rob) {
                 GXTexCoord2f32(0.0f, 1.0f);
             }
         }
-        {
-            GXColor restore_mat_color = {0x00, 0x20, 0x40, 0x80};
-
-            gxutil_set_mat_color0(restore_mat_color);
-        }
+        gxutil_set_mat_color0((GXColor){0x00, 0x20, 0x40, 0x80});
     }
 }
 

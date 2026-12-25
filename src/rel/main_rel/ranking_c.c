@@ -200,10 +200,7 @@ no_wrap:
         }
         if (data->next >= data->count) data->next = 0;
     }
-    {
-        GXColor color = {100, 100, 100, 0};
-        background_set_add_color(color);
-    }
+    background_set_add_color((GXColor){100, 100, 100, 0});
 }
 
 void bg_rai_exit(void) {

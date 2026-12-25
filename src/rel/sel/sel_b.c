@@ -971,10 +971,7 @@ void sel_disp_vs_debug_text(RaceSelect *select) {
                 font_set_color(green);
             }
             font_printf("%s\n", sel_menu_names[options[i]][main_language]);
-            {
-                GXColor white2 = {0xFF, 0xFF, 0xFF, 0x00};
-                font_set_color(white2);
-            }
+            font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         }
         break;
     }
@@ -1363,10 +1360,7 @@ static void sel_disp_debug_course_select(RaceSelect *select) {
                     font_set_color(green);
                 }
                 font_printf("%s\n", sel_menu_names[rows[i]][main_language]);
-                {
-                    GXColor white2 = {0xFF, 0xFF, 0xFF, 0x00};
-                    font_set_color(white2);
-                }
+                font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
             }
         } else if (!(race_select.flags & 0x40000000)) {
             GXColor c = {0x00, 0xFF, 0x00, 0x00};
@@ -1383,10 +1377,7 @@ static void sel_disp_debug_course_select(RaceSelect *select) {
                     font_set_color(green);
                 }
                 font_printf("%s\n", sel_menu_names[rows[i]][main_language]);
-                {
-                    GXColor white2 = {0xFF, 0xFF, 0xFF, 0x00};
-                    font_set_color(white2);
-                }
+                font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
             }
         }
         break;
@@ -2125,10 +2116,7 @@ void sel_disp_car_map_cells(void) {
                 font_set_scale(1.0f, 1.0f);
                 font_set_pos(packet.x, packet.y);
                 font_set_z(0.39f);
-                {
-                    GXColor color = {0x80, 0x80, 0x80, 0x00};
-                    font_set_color(color);
-                }
+                font_set_color((GXColor){0x80, 0x80, 0x80, 0x00});
                 font_print((*(char (*)[])"?"));
             }
             id = cell->id;
@@ -6353,10 +6341,7 @@ void sel_disp_card_all_dialog(s32 page, u32 slide_timer, s32 is_sliding_out, f32
         font_set_scale(0.8333333f, 0.8333333f);
         font_set_spacing(-1.0f, 0.0f);
         font_set_alpha(alpha);
-        {
-            GXColor title_color = {0x00, 0xFF, 0xFF, 0x00};
-            font_set_color(title_color);
-        }
+        font_set_color((GXColor){0x00, 0xFF, 0xFF, 0x00});
         font_set_vertex_callback(sprite_outline_callback);
         font_set_vertex_callback_param(1.0f);
         font_print(dialog->title);
@@ -6437,10 +6422,7 @@ void sel_disp_card_all_dialog_panel(const SelDialogPanel *dialog, f32 alpha) {
         font_set_pos(320.0f + (f32)dialog->x, (f32)(dialog->y + 6));
         font_set_align(1);
         font_set_scale(0.7083333f, 0.7083333f);
-        {
-            GXColor color = { 0xFF, 0xF2, 0x00, 0x00 };
-            font_set_color(color);
-        }
+        font_set_color((GXColor){0xFF, 0xF2, 0x00, 0x00});
         font_enable_flags(0x80000000);
         font_set_space_scale(0.5f);
         font_set_vertex_callback(sprite_outline_callback);

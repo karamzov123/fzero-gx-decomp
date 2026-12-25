@@ -4718,10 +4718,7 @@ void title_logo_main(void) {
         title_logo_frames_left--;
     }
     sound_mode_main();
-    {
-        GXColor color = { 0, 0, 0, 0 };
-        render_claim_clear_color(color);
-    }
+    render_claim_clear_color((GXColor){0, 0, 0, 0});
 
     if (title_logo_lines[title_logo_step][0].image != -2) {
         packet = sprite_default_packet;

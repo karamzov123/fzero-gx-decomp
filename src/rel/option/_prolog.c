@@ -3172,10 +3172,7 @@ void option_pcust_draw_bindings(void) {
             }
             if (option_pcust_state == 3 && option_pcust_row == i) {
                 font_set_vertex_callback_param(3.0f);
-                {
-                    static const GXColor c = {0xD0, 0x80, 0x80, 0x00};
-                    font_set_color(c);
-                }
+                font_set_color((GXColor){0xD0, 0x80, 0x80, 0x00});
             }
 #if VERSION == VERSION_JPN
             font_printf("%s%s\n", option_pcust_item_names[i], name);
@@ -3216,10 +3213,7 @@ void option_pcust_draw_bindings(void) {
 #endif
             if (option_pcust_state == 3 && option_pcust_row == i) {
                 font_set_vertex_callback_param(5.0f);
-                {
-                    static const GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-                    font_set_color(c);
-                }
+                font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
             }
         } else if (i == 9) {
             if (kind == 1) {
@@ -3236,10 +3230,7 @@ void option_pcust_draw_bindings(void) {
                 font_set_color(c);
             } else if (option_pcust_state == 4 && option_pcust_row == i) {
                 font_set_vertex_callback_param(3.0f);
-                {
-                    static const GXColor c = {0xD0, 0x80, 0x80, 0x00};
-                    font_set_color(c);
-                }
+                font_set_color((GXColor){0xD0, 0x80, 0x80, 0x00});
             }
 #if VERSION == VERSION_JPN
             font_printf("\202`\202w\221\200\215\354\201c\201c%s", sel == 0 ? "\202n\202m\201@" : "\202n\202e\202e");
@@ -3256,10 +3247,7 @@ void option_pcust_draw_bindings(void) {
 #endif
             if (kind == 1 || (option_pcust_state == 4 && option_pcust_row == i)) {
                 font_set_vertex_callback_param(5.0f);
-                {
-                    static const GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-                    font_set_color(c);
-                }
+                font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
             }
             if (sel == 0) {
                 font_save_state();
@@ -3286,10 +3274,7 @@ void option_pcust_draw_bindings(void) {
             font_set_pos(VERSION_SELECT(62.0f, 32.0f, 100.0f), 370.0f);
             if (option_pcust_state == 5 && option_pcust_row == i) {
                 font_set_vertex_callback_param(3.0f);
-                {
-                    static const GXColor c = {0xD0, 0x80, 0x80, 0x00};
-                    font_set_color(c);
-                }
+                font_set_color((GXColor){0xD0, 0x80, 0x80, 0x00});
             }
 #if VERSION == VERSION_JPN
             font_print("\217\211\212\372\220\335\222\350\202\311\226\337\202\267");
@@ -3301,10 +3286,7 @@ void option_pcust_draw_bindings(void) {
 #endif
             if (option_pcust_state == 5 && option_pcust_row == i) {
                 font_set_vertex_callback_param(5.0f);
-                {
-                    static const GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-                    font_set_color(c);
-                }
+                font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
             }
 #if VERSION == VERSION_PAL
             font_set_scale(0.8333333f, 0.8333333f);

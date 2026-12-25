@@ -334,10 +334,7 @@ void car_test_draw_hud(CarTest *test) {
                 font_printf("%d %s\n", i, test->mode_names[i]);
             }
         }
-        {
-            GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_set_pos(120.0f, 300.0f);
         font_set_scale(0.5f, 1.0f);
         font_printf("[Z]:Reset Car Position\n");
@@ -349,37 +346,25 @@ void car_test_draw_hud(CarTest *test) {
         font_set_scale(0.5f, 1.0f);
         font_printf("[Spec]\n");
         font_printf("(Pad2 Didital)\n");
-        {
-            GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
         if (test->channel != 0) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
             font_set_color(c);
         }
         font_printf("%s:%3d\n", "R", test->lights->color[0]);
-        {
-            GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
         if (test->channel != 1) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
             font_set_color(c);
         }
         font_printf("%s:%3d\n", "G", test->lights->color[1]);
-        {
-            GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
         if (test->channel != 2) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
             font_set_color(c);
         }
         font_printf("%s:%3d\n", "B", test->lights->color[2]);
-        {
-            GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("\n[MoveLight]\n");
         font_printf("Pad2 C-STICK,L,R\n");
         font_set_scale(1.0f, 1.0f);
@@ -397,37 +382,25 @@ void car_test_draw_hud(CarTest *test) {
         font_set_pos(10.0f, 200.0f);
         font_set_scale(0.5f, 1.0f);
         font_printf("[Spec]\n");
-        {
-            GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
         if (test->channel != 0) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
             font_set_color(c);
         }
         font_printf("%s:%3d\n", "R", test->lights->color[0]);
-        {
-            GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
         if (test->channel != 1) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
             font_set_color(c);
         }
         font_printf("%s:%3d\n", "G", test->lights->color[1]);
-        {
-            GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
         if (test->channel != 2) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
             font_set_color(c);
         }
         font_printf("%s:%3d\n", "B", test->lights->color[2]);
-        {
-            GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_set_scale(1.0f, 1.0f);
         break;
     case CAR_TEST_MODE_SELECT: {
@@ -442,10 +415,7 @@ void car_test_draw_hud(CarTest *test) {
             font_set_color(c);
         }
         font_printf("[DISP OBEY FLAGS]\n");
-        {
-            GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("-----------------\n");
         for (i = 0; i < info->count; i++) {
             if (!((1 << i) & test->disp_masks[test->car]) ||
@@ -459,22 +429,13 @@ void car_test_draw_hud(CarTest *test) {
             }
             if (strstr(info->entries[i].name, "pos_") == info->entries[i].name) {
                 font_printf("PosData\n");
-                {
-                    GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-                    font_set_color(c);
-                }
+                font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
             } else {
                 font_printf("%s[%s]\n", info->entries[i].name, ((1 << i) & test->disp_masks[test->car]) ? "ON" : "OFF");
-                {
-                    GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-                    font_set_color(c);
-                }
+                font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
             }
         }
-        {
-            GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("\n\n\n(Y:Tggle)\n(X:All Tggle)\n");
         font_set_scale(1.0f, 1.0f);
         font_set_pos(410.0f, 100.0f);
@@ -503,46 +464,31 @@ void car_test_draw_hud(CarTest *test) {
     case CAR_TEST_MODE_BGCOL_CHG:
         font_set_align(0);
         font_set_pos(120.0f, 200.0f);
-        {
-            GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
         if (test->channel != 0) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
             font_set_color(c);
         }
         font_printf("%s:%3d\n", "R", test->bg_color[0]);
-        {
-            GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
         if (test->channel != 1) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
             font_set_color(c);
         }
         font_printf("%s:%3d\n", "G", test->bg_color[1]);
-        {
-            GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
         if (test->channel != 2) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
             font_set_color(c);
         }
         font_printf("%s:%3d\n", "B", test->bg_color[2]);
-        {
-            GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
         if (test->channel != 3) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
             font_set_color(c);
         }
         font_printf("%s:%3d\n", "A", test->bg_color[3]);
-        {
-            GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            font_set_color(c);
-        }
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         break;
     case CAR_TEST_MODE_ALL_DISP:
         return;
