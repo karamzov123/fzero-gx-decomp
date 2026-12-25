@@ -1330,7 +1330,7 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
                 obj->flags &= ~0x20000000;
                 obj->flags |= 0x40000000;
             }
-            if (mesh && (mesh->flags & 0x4000) && !(obj->anim_flags & current_background.difficulty_mask)) {
+            if (mesh && (mesh->flags & COLI_MINES) && !(obj->anim_flags & current_background.difficulty_mask)) {
                 continue;
             }
         }
@@ -1659,7 +1659,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
                     mathutil_mtxA_rigid_inv_tf_point(&creature_pos, &creature_pos);
                     bg_san_get_creature_prev_pos(&creature_prev_pos, creature_count);
                     creature_sect = coli_find_nearest_sect(&creature_pos, &sweep_ratio);
-                    if (coli_sweep_course(&creature_pos, &creature_prev_pos, &sweep_ratio, &sweep_normal, 0x440200, &creature_sect, 1, 0, 0, 0) != 0)
+                    if (coli_sweep_course(&creature_pos, &creature_prev_pos, &sweep_ratio, &sweep_normal, COLI_CRASH | COLI_SECT_OF_START | COLI_BOTH_SIDES, &creature_sect, 1, 0, 0, 0) != 0)
                         bg_san_spawn_dust(&creature_pos, 1.0f);
                     bg_san_set_creature_prev_pos(&creature_pos, creature_count);
                     creature_count++;
@@ -1674,7 +1674,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
                     mathutil_mtxA_rigid_inv_tf_point(&creature_pos, &creature_pos);
                     bg_san_get_creature_prev_pos(&creature_prev_pos, creature_count);
                     creature_sect = coli_find_nearest_sect(&creature_pos, &sweep_ratio);
-                    if (coli_sweep_course(&creature_pos, &creature_prev_pos, &sweep_ratio, &sweep_normal, 0x440200, &creature_sect, 1, 0, 0, 0) != 0)
+                    if (coli_sweep_course(&creature_pos, &creature_prev_pos, &sweep_ratio, &sweep_normal, COLI_CRASH | COLI_SECT_OF_START | COLI_BOTH_SIDES, &creature_sect, 1, 0, 0, 0) != 0)
                         bg_san_spawn_dust(&creature_pos, 0.4f);
                     bg_san_set_creature_prev_pos(&creature_pos, creature_count);
                     creature_count++;

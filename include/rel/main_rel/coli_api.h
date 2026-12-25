@@ -16,6 +16,30 @@ int coli_is_sect_range_joined(int current, int next, int limit);
 int coli_is_sect_range_without_cylinder_change(int a, int b, int sect_count);
 int coli_is_sect_range_without_split(int a, int b, int c);
 int coli_is_sect_range_without_merge(int a, int b, int c);
+/* what coli_sweep_course() and coli_touch_surfaces() test, and the flags of coli.hits[4]; 0x80000000 >> branch chooses a branch */
+#define COLI_ROAD 0x1
+#define COLI_PITS 0x2
+#define COLI_WALLS 0x4
+#define COLI_BOOST_PLATES 0x8
+#define COLI_JUMP_PLATES 0x10
+#define COLI_ICE 0x20
+#define COLI_DIRT 0x40
+#define COLI_LAVA 0x80
+#define COLI_OUT_OF_COURSE 0x100
+#define COLI_CRASH 0x200
+#define COLI_CRASH_IN_VIEW 0x400  /* its polygons depend on the number of views */
+#define COLI_OBJECTS 0x2800  /* solid objects */
+#define COLI_AIR_OBJECTS 0x1000  /* solid for a machine in the air */
+#define COLI_ALL_OBJECTS 0x3800
+#define COLI_MINES 0x4000
+#define COLI_SECT_GIVEN 0x20000  /* begins with the section the caller gives */
+#define COLI_SECT_OF_START 0x40000  /* the section is that of the start, not of the end */
+#define COLI_SECT_OF_MIDDLE 0x80000
+#define COLI_ROAD_MARKS 0x200000  /* also the strips on the road */
+#define COLI_BOTH_SIDES 0x400000  /* polygons count from behind too */
+#define COLI_KEEP_FRAMES 0x800000  /* fills coli.probes */
+#define COLI_ROADSIDE 0x1000000  /* the slopes beside the road */
+
 u32 coli_get_trigger_area_flags(void *pos, u32 mask);
 u32 coli_get_draw_area_flags(Vec3 *pos, u32 mask);
 int coli_find_sect_near_start(Vec3 *pos, f32 *out);

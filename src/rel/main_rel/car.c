@@ -4893,7 +4893,7 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
 
         mathutil_mtxA_tf_point_xyz(&up, 0.0f, 1000.0f, 0.0f);
         mathutil_mtxA_tf_point_xyz(&points[0], 0.0f, -1000.0f, 0.0f);
-        mask = 0x880001;
+        mask = COLI_KEEP_FRAMES | COLI_SECT_OF_MIDDLE | COLI_ROAD;
         if (branch < 4) {
             mask |= 0x80000000 >> branch;
         }
@@ -4920,7 +4920,7 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
                     mathutil_mtxA_tf_point_xyz(corner_pos, wheel->pos.x, wheel->pos.y - 100.0f, wheel->pos.z);
                     mathutil_mtxA_tf_point_xyz(&up, wheel->pos.x, 100.0f + wheel->pos.y, wheel->pos.z);
                     mathutil_mtxA_push();
-                    if (coli_sweep_course(corner_pos, &up, &hit_t, &hit_normal, 0x880001, progress->restart_sects, frame->branch_record_count, 0, 0, car) != 0) {
+                    if (coli_sweep_course(corner_pos, &up, &hit_t, &hit_normal, COLI_ROAD | COLI_SECT_OF_MIDDLE | COLI_KEEP_FRAMES, progress->restart_sects, frame->branch_record_count, 0, 0, car) != 0) {
                         corner_hits |= 1 << corner;
                     }
                     mathutil_mtxA_pop();
@@ -5758,7 +5758,7 @@ void car_update_ranking(RaceState *race) {
             mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
             mathutil_mtxA_from_mtx(road_progress->road.mtx);
             mathutil_mtxA_rigid_invert();
-            if (road_progress->road.m_search & 0x02200000) {
+            if (road_progress->road.m_search & (ROAD_MODULATED | ROAD_FLAT)) {
                 ratio = 1.0f;
             } else {
                 ratio = road_progress->road.scale.y / road_progress->road.scale.x;
@@ -5768,10 +5768,10 @@ void car_update_ranking(RaceState *race) {
             }
             mathutil_mtxA_mult_right(av_system_mathutil_data->scratchMtx);
             road_progress->yaw_on_road = mathutil_mtxA_get_z_axis_yaw();
-            if ((road_progress->road.m_search & 0x02200000) || ratio == 0.0f) {
+            if ((road_progress->road.m_search & (ROAD_MODULATED | ROAD_FLAT)) || ratio == 0.0f) {
                 road_progress->road_width = road_progress->road.road_flat_width;
                 road_progress->rel_xpos = av_system_mathutil_data->mtxA[0][3];
-            } else if (road_progress->road.m_search & 0x01800000) {
+            } else if (road_progress->road.m_search & (ROAD_OPEN_CYLINDER | ROAD_CYLINDER)) {
                 Vec3 b;
                 Vec3 a;
                 f32 ang;
@@ -5787,7 +5787,7 @@ void car_update_ranking(RaceState *race) {
                 {
                     f64 s = sign_of(b.x);
                     ang = s * mathutil_acos(mathutil_vec_cos_between_unchecked(&a, &b));
-                    if (road_progress->road.m_search & 1) {
+                    if (road_progress->road.m_search & ROAD_OUTSIDE) {
                         ang = sign_of(ang) * (32768.0 - PPC_FABS(ang));
                     }
                 }
@@ -5816,7 +5816,7 @@ void car_update_ranking(RaceState *race) {
                 if (dist <= half) {
                     width = 2.0f * road_progress->road.capsule_flat_width;
                     road_progress->road_width += width;
-                    if ((b.y >= 0.0f) ^ (road_progress->road.m_search & 1)) {
+                    if ((b.y >= 0.0f) ^ (road_progress->road.m_search & ROAD_OUTSIDE)) {
                         edge = 0.5f * road_progress->road_width;
                         dist = edge - dist;
                     }
@@ -5829,7 +5829,7 @@ void car_update_ranking(RaceState *race) {
                     {
                         f64 s = sign_of(b.x);
                         ang = s * mathutil_acos(mathutil_vec_cos_between_unchecked(&a, &b));
-                        if (road_progress->road.m_search & 1) {
+                        if (road_progress->road.m_search & ROAD_OUTSIDE) {
                             ang = sign_of(ang) * (32768.0 - PPC_FABS(ang));
                         }
                     }

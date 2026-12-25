@@ -51,6 +51,25 @@ typedef struct CourseWallFrame {
     f32 width;
 } CourseWallFrame;
 
+/* CourseTrackNode.flags; ColiProbe.m_search gathers them from the nodes of a road */
+#define ROAD_OUTSIDE 0x1  /* of a cylinder or capsule: the cars drive on the outside */
+#define ROAD_NO_COLLISION 0x2
+#define ROAD_LEFT_WALL 0x400
+#define ROAD_RIGHT_WALL 0x800
+#define ROAD_LEFT_WALL_FRAME 0x1000  /* wall_frame places the wall */
+#define ROAD_RIGHT_WALL_FRAME 0x2000
+#define ROAD_MARK_LAVA 0x20000  /* a strip on the road, like the next three */
+#define ROAD_MARK_DIRT 0x40000
+#define ROAD_MARK_ICE 0x80000
+#define ROAD_MARK_PIT 0x100000
+#define ROAD_MARKS 0x1E0000
+#define ROAD_MODULATED 0x200000  /* the shape of the road: this and the next four */
+#define ROAD_CAPSULE 0x400000
+#define ROAD_OPEN_CYLINDER 0x800000
+#define ROAD_CYLINDER 0x1000000
+#define ROAD_FLAT 0x2000000
+#define ROAD_BRANCH 0x4000000  /* one of several parallel roads */
+
 /* A node of the tree that describes the surface of a segment (0x50 bytes). */
 typedef struct CourseTrackNode {
     /* 0x00 */ u32 flags;

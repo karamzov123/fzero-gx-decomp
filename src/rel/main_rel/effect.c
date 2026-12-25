@@ -1,3 +1,4 @@
+#include "rel/main_rel/coli_api.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
@@ -5061,7 +5062,7 @@ void effect_update_car_break_ptcl(EffectObject *effect) {
     effect->drag += 0.03f * (effect->drag_target - effect->drag);
 
     sect = car_get_sect(effect->car_index);
-    if (coli_sweep_course(&effect->pos, &effect->prev_pos, &out, &normal, 0x40005, &sect, 1, 0, 0, 0) == 0) {
+    if (coli_sweep_course(&effect->pos, &effect->prev_pos, &out, &normal, COLI_ROAD | COLI_WALLS | COLI_SECT_OF_START, &sect, 1, 0, 0, 0) == 0) {
         return;
     }
     d.x = effect->pos.x - effect->prev_pos.x;

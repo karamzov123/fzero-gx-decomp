@@ -1338,8 +1338,8 @@ static void live_camera_override_next_shot(LiveCamera *camera) {
         camera->shot != 5 && camera->shot != -1) {
         obj = car_get_progress(camera->car_index);
         if (obj != 0) {
-            if (obj->road.m_search & 0x01000000) {
-                if ((obj->road.m_search & 1) && stage_get_course_id() != COURSE_SPIRAL)
+            if (obj->road.m_search & ROAD_CYLINDER) {
+                if ((obj->road.m_search & ROAD_OUTSIDE) && stage_get_course_id() != COURSE_SPIRAL)
                     return;
                 if (effect_rand15() % 2)
                     camera->next_shot = 1;
@@ -2322,7 +2322,7 @@ void live_camera_update_offset_shot(LiveCamera *cam) {
     mathutil_mtxA_push();
     nearest_sect = coli_find_nearest_sect(&cam->pos, &sect_param);
     sweep_end = cam->intr;
-    coli_sweep_course(&cam->pos, &sweep_end, &sect_param, &hit_normal, 0x40005, &nearest_sect, 1, 0, 0, 0);
+    coli_sweep_course(&cam->pos, &sweep_end, &sect_param, &hit_normal, COLI_ROAD | COLI_WALLS | COLI_SECT_OF_START, &nearest_sect, 1, 0, 0, 0);
     mathutil_mtxA_pop();
 }
 
@@ -2406,7 +2406,7 @@ void live_camera_update_mounted_shot(LiveCamera *state) {
     mathutil_mtxA_push();
     id = coli_find_nearest_sect(&state->pos, &sect_ratio);
     target = state->intr;
-    coli_sweep_course(&state->pos, &target, &sect_ratio, hit_normal, 0x40005, &id, 1, 0, 0, 0);
+    coli_sweep_course(&state->pos, &target, &sect_ratio, hit_normal, COLI_ROAD | COLI_WALLS | COLI_SECT_OF_START, &id, 1, 0, 0, 0);
     mathutil_mtxA_pop();
 }
 
@@ -2490,7 +2490,7 @@ void live_camera_update_sweep_shot(LiveCamera *cam) {
     mathutil_mtxA_push();
     id = coli_find_nearest_sect(&cam->pos, &buf);
     target = cam->intr;
-    coli_sweep_course(&cam->pos, &target, &buf, &hit, 0x40005, &id, 1, 0, 0, 0);
+    coli_sweep_course(&cam->pos, &target, &buf, &hit, COLI_ROAD | COLI_WALLS | COLI_SECT_OF_START, &id, 1, 0, 0, 0);
     mathutil_mtxA_pop();
 }
 
@@ -2682,7 +2682,7 @@ void live_camera_update_rival_shot(LiveCamera *cam) {
     mathutil_mtxA_push();
     handle = coli_find_nearest_sect(&cam->pos, &info);
     pos = live_camera_get_point_or_interest(cam, &pt);
-    coli_sweep_course(&cam->pos, &pos, &info, &out, 0x40005, &handle, 1, 0, 0, 0);
+    coli_sweep_course(&cam->pos, &pos, &info, &out, COLI_ROAD | COLI_WALLS | COLI_SECT_OF_START, &handle, 1, 0, 0, 0);
     mathutil_mtxA_pop();
 }
 

@@ -1556,14 +1556,14 @@ s32 car_phys_calc_course_push(CarBody *body)
     f32 best;
     s32 nearest;
 
-    mask = 0x22800;
+    mask = COLI_SECT_GIVEN | COLI_OBJECTS;
     if (body->flags & BODY_AIRBORNE) {
-        mask |= 0x1700;
+        mask |= COLI_AIR_OBJECTS | COLI_CRASH_IN_VIEW | COLI_CRASH | COLI_OUT_OF_COURSE;
     }
     hit = car_phys_sweep_center(body, &body->body_points[0].sweep_start, NULL, mask, &center_push, &swept_center);
     a = car_get_nearest_sect(body->index);
     b = car_get_followed_sect(body->index);
-    flags = 0x01020005;
+    flags = COLI_ROADSIDE | COLI_SECT_GIVEN | COLI_WALLS | COLI_ROAD;
     if (a < 0 || a == b) {
         flags |= 0x02000000;
     }
@@ -2356,7 +2356,7 @@ s32 car_phys_probe_ground(CarBody *car)
     a = car_get_nearest_sect(obj->index);
     b = car_get_followed_sect(obj->index);
     if (a < 0 || a == b) {
-        mode |= 0x200000;
+        mode |= COLI_ROAD_MARKS;
     }
     obj->ground_surface_flags = 0;
     mgr = coli_get_state();
@@ -2392,8 +2392,8 @@ s32 car_phys_probe_ground(CarBody *car)
     if (car_phys_sweep_course(obj, &obj->ground_point, &cur, &out, mode, &dist)) {
         dist = 20.0f + (dist - 2000.0f);
         if (dist <= 0.0f && !(obj->flags & BODY_OUT_OF_COURSE)
-            && (mgr->hits[3].flags & 0x1C00000) != 0 && (mode & 0x200000) != 0) {
-            if (!(mgr->hits[3].flags & 0x800000) || stage_get_course_id() != COURSE_CYLINDER_KNOT) {
+            && (mgr->hits[3].flags & (ROAD_CAPSULE | ROAD_OPEN_CYLINDER | ROAD_CYLINDER)) != 0 && (mode & COLI_ROAD_MARKS) != 0) {
+            if (!(mgr->hits[3].flags & ROAD_OPEN_CYLINDER) || stage_get_course_id() != COURSE_CYLINDER_KNOT) {
                 dist = FLT_EPSILON;
             }
         }
@@ -2442,7 +2442,7 @@ void car_phys_hit_mine(CarBody *body) {
 
     pos = body->pos;
     mathutil_mtxA_push();
-    if ((coli_touch_surfaces(&pos, &body->prev_pos, 0x4000, car_get_sect(body->index))) != 0) {
+    if ((coli_touch_surfaces(&pos, &body->prev_pos, COLI_MINES, car_get_sect(body->index))) != 0) {
         psvec_sub(&body->pos, &body->prev_pos, &a);
         psvec_sub(&pos, &body->prev_pos, &d);
         len = vec3_len(&a);
@@ -2527,21 +2527,21 @@ void car_phys_check_surfaces(CarBody *self) {
 
     mathutil_mtxA_push();
 
-    mask = 0x88;
+    mask = COLI_BOOST_PLATES | COLI_LAVA;
     if ((self->flags2 & BODY2_JUMPED) == 0) {
-        mask |= 0x10;
+        mask |= COLI_JUMP_PLATES;
     }
-    if ((self->ground_surface_flags & 0x00100000) == 0) {
-        mask |= 0x2;
+    if ((self->ground_surface_flags & ROAD_MARK_PIT) == 0) {
+        mask |= COLI_PITS;
     }
-    if ((self->ground_surface_flags & 0x00080000) == 0) {
-        mask |= 0x20;
+    if ((self->ground_surface_flags & ROAD_MARK_ICE) == 0) {
+        mask |= COLI_ICE;
     }
-    if ((self->ground_surface_flags & 0x00040000) == 0) {
-        mask |= 0x40;
+    if ((self->ground_surface_flags & ROAD_MARK_DIRT) == 0) {
+        mask |= COLI_DIRT;
     }
-    if ((self->ground_surface_flags & 0x00020000) == 0) {
-        mask |= 0x80;
+    if ((self->ground_surface_flags & ROAD_MARK_LAVA) == 0) {
+        mask |= COLI_LAVA;
     }
 
     if ((self->flags & BODY_AIRBORNE) != 0) {
@@ -2551,32 +2551,32 @@ void car_phys_check_surfaces(CarBody *self) {
             mask, car_get_sect(self->index)));
     }
 
-    if ((result & 0x8) != 0) {
+    if ((result & COLI_BOOST_PLATES) != 0) {
         self->flags |= BODY_PLATE_BOOST | BODY_ON_BOOST_PLATE;
         self->surface_flags |= SURFACE_BOOST_PLATE;
     }
-    if ((self->ground_surface_flags & 0x00100000) != 0 ||
-        (result & 0x2) != 0) {
+    if ((self->ground_surface_flags & ROAD_MARK_PIT) != 0 ||
+        (result & COLI_PITS) != 0) {
         if ((self->flags & BODY_ENERGY_OUT) == 0) {
             self->flags2 |= BODY2_USED_PIT;
             self->surface_flags |= SURFACE_PIT;
         }
     }
     if ((self->flags & BODY_BOOSTING) == 0) {
-        if ((self->ground_surface_flags & 0x00040000) != 0 ||
-            (result & 0x40) != 0) {
+        if ((self->ground_surface_flags & ROAD_MARK_DIRT) != 0 ||
+            (result & COLI_DIRT) != 0) {
             self->surface_flags |= SURFACE_DIRT;
         }
     }
-    if ((self->ground_surface_flags & 0x00080000) != 0 ||
-        (result & 0x20) != 0) {
-        self->surface_flags |= 0x80000000u;
+    if ((self->ground_surface_flags & ROAD_MARK_ICE) != 0 ||
+        (result & COLI_ICE) != 0) {
+        self->surface_flags |= SURFACE_ICE;
     }
-    if ((result & 0x10) != 0) {
+    if ((result & COLI_JUMP_PLATES) != 0) {
         self->surface_flags |= SURFACE_JUMP_PLATE;
     }
-    if ((self->ground_surface_flags & 0x00020000) != 0 ||
-        (result & 0x80) != 0) {
+    if ((self->ground_surface_flags & ROAD_MARK_LAVA) != 0 ||
+        (result & COLI_LAVA) != 0) {
         self->surface_flags |= SURFACE_LAVA;
     }
 
@@ -3502,7 +3502,7 @@ int car_phys_sweep_center(CarBody *self, Vec3 *start, TrackQuery *query, u32 mas
     ColiState *result;
     int status;
     if ((self->flags & BODY_AIRBORNE) == 0)
-        mask &= 0xfffff8ff;
+        mask &= ~(COLI_CRASH_IN_VIEW | COLI_CRASH | COLI_OUT_OF_COURSE);
     {
         psvec_set(&local.x, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     }
@@ -3517,16 +3517,16 @@ int car_phys_sweep_center(CarBody *self, Vec3 *start, TrackQuery *query, u32 mas
     }
     if (status != 0) {
         result = coli_get_state();
-        if (result->hits[4].flags == 0x100) {
+        if (result->hits[4].flags == COLI_OUT_OF_COURSE) {
             self->flags |= BODY_OUT_OF_COURSE;
             status = 0;
         } else {
             *out0 = result->hits[4].correction;
             *out1 = local;
-            if ((result->hits[4].flags & 0x600) != 0) {
+            if ((result->hits[4].flags & (COLI_CRASH | COLI_CRASH_IN_VIEW)) != 0) {
                 car_phys_crash(self);
             }
-            if ((result->hits[4].flags & 0x100) != 0)
+            if ((result->hits[4].flags & COLI_OUT_OF_COURSE) != 0)
                 self->flags |= BODY_OUT_OF_COURSE;
         }
     }
@@ -3595,10 +3595,10 @@ int car_phys_sweep_point(CarBody *car, BodyPoint *point, TrackQuery *query, u32 
         }
         hit_flags = coli_state->hits[4].flags;
         if (hit_flags != 0) {
-            if (hit_flags & 0x100) {
+            if (hit_flags & COLI_OUT_OF_COURSE) {
                 car->flags |= BODY_OUT_OF_COURSE;
                 hit = 0;
-            } else if (hit_flags & 0x600) {
+            } else if (hit_flags & (COLI_CRASH | COLI_CRASH_IN_VIEW)) {
                 corrections[2] = coli_state->hits[4].correction;
                 car_phys_crash(car);
             } else {
@@ -3839,7 +3839,7 @@ f32 car_phys_get_road_heading_cos(CarBody *car) {
     CarProgress *progress;
 
     progress = obj->progress;
-    if (!(progress->road.m_search & 0x01800000) || (obj->ground_proximity <= 0.0f)) {
+    if (!(progress->road.m_search & (ROAD_OPEN_CYLINDER | ROAD_CYLINDER)) || (obj->ground_proximity <= 0.0f)) {
         return 1.0f;
     }
     game_scene_work->scratchVec.x = -av_system_mathutil_data->mtxA[0][2];

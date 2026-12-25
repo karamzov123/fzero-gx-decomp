@@ -1,3 +1,4 @@
+#include "rel/main_rel/coli_api.h"
 #include "game/sound_streams.h"
 #include "game/sound_id.h"
 #include "game/main_rel/car_flags.h"
@@ -1508,7 +1509,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
             if (target != 0) {
                 sound_play_reverse_and_lap_se(id, me, target);
                 if (numCams < 2 && target != 0 && target != (CarProgress *)-1) {
-                    if ((target->road.m_search & 0x1400000) && !(target->road.m_search & 1)) {
+                    if ((target->road.m_search & (ROAD_CAPSULE | ROAD_CYLINDER)) && !(target->road.m_search & ROAD_OUTSIDE)) {
                         f32 rate = target->road.road_flat_width;
                         u8 tone;
                         u8 pitch;
