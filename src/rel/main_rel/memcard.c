@@ -251,19 +251,6 @@ typedef struct TimeParts {
     u32 yday;
 } TimeParts;
 
-typedef struct {
-    s32 sec;
-    s32 min;
-    s32 hour;
-    s32 mday;
-    s32 mon;
-    s32 year;
-    s32 wday;
-    s32 yday;
-    s32 msec;
-    s32 usec;
-} CalTime;
-
 typedef struct McFileKeyWords {
     u32 course_mode_car_word;
     u32 custom_parts_word;
@@ -11867,7 +11854,7 @@ void memcard_start_file_save(MemcardFileMenu *menu, McFile *first, McFile *secon
     char date[0x100];
     LoadHandle file;
     MemcardRequest request;
-    CalTime ct;
+    OSCalendarTime ct;
     char name[0x20];
 
     size = (menu->size + 0x405F) & ~0x1FFF;
@@ -11983,7 +11970,7 @@ void memcard_start_file_copy(MemcardFileMenu *menu, McFile *first, McFile *secon
     char date[0x100];
     LoadHandle file;
     MemcardRequest request;
-    CalTime ct;
+    OSCalendarTime ct;
 
     size = second->size >= 0x6000 ? second->size : 0x6000;
     memcard_menu_buffer = buf = (alloc_zeroed_from_heap(__OSCurrHeap, size, "memcard.c", MC_LINE(0x320C)));

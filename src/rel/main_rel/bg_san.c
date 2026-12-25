@@ -1174,12 +1174,10 @@ void bg_san_update_flag(CourseFlag *flag, AvModel *model, s32 index) {
 #include "psvec.h"
 #include "rel/main_rel/bg_lig.h"
 
-struct VertexLocal { Vec3 position; Vec3 normal; u8 rest[40]; };
-
 /* Recomputes the normals of the flag's 11-wide grid (nodes 31 and up) and stores them in the model's vertices. */
 void bg_san_calc_flag_normals(CourseFlag *flag) {
     void *model;
-    struct VertexLocal *vertices;
+    ModelVertex *vertices;
     u32 i;
     CourseFlagNode *node;
     u32 j;
@@ -1232,14 +1230,14 @@ void bg_san_calc_flag_normals(CourseFlag *flag) {
 
 void bg_san_free_flag(CourseFlag *flag, AvModel *model) {
     u32 *count;
-    struct VertexLocal *vertex;
+    ModelVertex *vertex;
     u32 i;
 
     if (flag != NULL) {
         count = av_disp_get_effective_header(model);
         vertex = av_disp_get_effective_vertices(model);
         for (i = 0; i < *count; i++) {
-            vertex->position = flag->positions[i];
+            vertex->pos = flag->positions[i];
             vertex++;
         }
         if (flag->nodes != NULL) {

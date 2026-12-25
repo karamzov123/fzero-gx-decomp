@@ -65,8 +65,6 @@
 
 typedef Vec3 SelVec3;
 
-typedef struct { u8 r, g, b, a; } Rgba;
-
 #include "game/game_main.h"
 
 extern void sels_disp_pilot_name_japanese_fit(s16, s16, s32, s16, s16, int, int, f32, f32);
@@ -5951,7 +5949,7 @@ void sels_disp_cup_glow(u8 cup, u32 x, u32 y, u32 z, f32 size_scale) {
 
 void sels_disp_cup_glow_at_brightness(u8 cup, s32 x, s32 y, s32 z, f32 size_scale, f32 brightness)
 {
-    Rgba tbl[5] = {
+    GXColor tbl[5] = {
         {0xFF, 0x83, 0xF2, 0x00},
         {0x00, 0xCA, 0xFF, 0x00},
         {0x00, 0xF0, 0xAE, 0x00},

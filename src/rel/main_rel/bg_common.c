@@ -1,3 +1,4 @@
+#include "rel/main_rel/spline.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "game/mtx34.h"
@@ -52,11 +53,6 @@ typedef struct {
     u8 *names[8];
     u32 tail[2];
 } BgCommonEventNames;
-
-typedef struct {
-    u8 vtx[4];
-    f32 normal[3];
-} StarterBoxFace;
 
 typedef struct {
     f32 x;
@@ -274,7 +270,7 @@ BackgroundNameRule bg_common_object_rules[8] __attribute__((aligned(4))) = {
 void *starter_compo_images[0x2] __attribute__((aligned(4))) = {
     0x00000000U, 0x00000000U
 };
-StarterBoxFace starter_box_faces[6] __attribute__((aligned(4))) = {
+CubeFace starter_box_faces[6] __attribute__((aligned(4))) = {
     { {0x00U, 0x01U, 0x03U, 0x02U}, {1.0f, 0.0f, 0.0f} },
     { {0x00U, 0x04U, 0x05U, 0x01U}, {0.0f, 1.0f, 0.0f} },
     { {0x00U, 0x02U, 0x06U, 0x04U}, {0.0f, 0.0f, 1.0f} },
@@ -1084,7 +1080,7 @@ enum {
 
 void StarterDisp(void *context) {
     Vec3 *vertices;
-    StarterBoxFace *face;
+    CubeFace *face;
     AvModelArchive **models;
     StarterRecord *state;
     s32 is_four_view;
@@ -1115,10 +1111,10 @@ void StarterDisp(void *context) {
     for (i = 0; i < 6; i++) {
         face = &starter_box_faces[i];
         vertices = (Vec3 *)starter_box_vertices;
-        loc[0] = vertices[face->vtx[0]];
-        loc[1] = vertices[face->vtx[1]];
-        loc[2] = vertices[face->vtx[2]];
-        loc[3] = vertices[face->vtx[3]];
+        loc[0] = vertices[face->corner[0]];
+        loc[1] = vertices[face->corner[1]];
+        loc[2] = vertices[face->corner[2]];
+        loc[3] = vertices[face->corner[3]];
         GXBegin(128, 0, 4);
         GXPosition3f32(loc[0].x, loc[0].y, loc[0].z);
         GXPosition3f32(loc[1].x, loc[1].y, loc[1].z);

@@ -1,3 +1,4 @@
+#include "game/screen_rect.h"
 #include "game/float_constants.h"
 #include "rel/main_rel/sprite_api.h"
 #include "game/main_rel/ax_course_record.h"
@@ -431,8 +432,8 @@ RenderView pilotpoint_pilot_view[1];
 s32 pilotpoint_garage_intro_timer;
 s32 pilotpoint_garage_intro_shown;
 CameraState pilotpoint_camera;
-PPRect pilotpoint_offer_pilot_scissor;
-PPRect pilotpoint_preview_pilot_scissor;
+ScreenRect pilotpoint_offer_pilot_scissor;
+ScreenRect pilotpoint_preview_pilot_scissor;
 s32 pilotpoint_next_submode;
 PPReward pilotpoint_rewards[54];
 
@@ -2477,7 +2478,7 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
 
 /* fzgx:begin pilotpoint_set_offer_pilot_scissor */
 void pilotpoint_set_offer_pilot_scissor(void) {
-    gx_cache_set_scissor(pilotpoint_offer_pilot_scissor.x, pilotpoint_offer_pilot_scissor.y, pilotpoint_offer_pilot_scissor.w, pilotpoint_offer_pilot_scissor.h);
+    gx_cache_set_scissor(pilotpoint_offer_pilot_scissor.x, pilotpoint_offer_pilot_scissor.y, pilotpoint_offer_pilot_scissor.width, pilotpoint_offer_pilot_scissor.height);
 }
 /* fzgx:end pilotpoint_set_offer_pilot_scissor */
 
@@ -2498,8 +2499,8 @@ void pilotpoint_draw_offers(s16 x, s16 y) {
     scale = screen_get_xfb_height() / 480.0f;
     pilotpoint_offer_pilot_scissor.x = x + 0x202;
     pilotpoint_offer_pilot_scissor.y = (y + 16) * scale;
-    pilotpoint_offer_pilot_scissor.w = 62;
-    pilotpoint_offer_pilot_scissor.h = 62.0f * scale;
+    pilotpoint_offer_pilot_scissor.width = 62;
+    pilotpoint_offer_pilot_scissor.height = 62.0f * scale;
     spr = sprite_default_packet;
     spr.flags = 10;
     spr.y = y + 0x31;
@@ -2552,7 +2553,7 @@ void pilotpoint_draw_offers(s16 x, s16 y) {
 
 /* fzgx:begin pilotpoint_set_preview_pilot_scissor */
 void pilotpoint_set_preview_pilot_scissor(void) {
-    gx_cache_set_scissor(pilotpoint_preview_pilot_scissor.x, pilotpoint_preview_pilot_scissor.y, pilotpoint_preview_pilot_scissor.w, pilotpoint_preview_pilot_scissor.h);
+    gx_cache_set_scissor(pilotpoint_preview_pilot_scissor.x, pilotpoint_preview_pilot_scissor.y, pilotpoint_preview_pilot_scissor.width, pilotpoint_preview_pilot_scissor.height);
 }
 /* fzgx:end pilotpoint_set_preview_pilot_scissor */
 
@@ -2621,9 +2622,9 @@ void pilotpoint_draw_pilot_view(void) {
     s = sprite_default_packet;
     scale = screen_get_xfb_height() / 480.0f;
     pilotpoint_preview_pilot_scissor.x = 0x117;
-    pilotpoint_preview_pilot_scissor.w = 0x54;
+    pilotpoint_preview_pilot_scissor.width = 0x54;
     pilotpoint_preview_pilot_scissor.y = 314.0f * scale;
-    pilotpoint_preview_pilot_scissor.h = 84.0f * scale;
+    pilotpoint_preview_pilot_scissor.height = 84.0f * scale;
     s.x = 321.0f;
     s.y = 356.0f;
     s.z = 50.0f;

@@ -39,8 +39,4 @@ typedef struct PPPilotModels {
 } PPPilotModels;
 
 /* a scissor rectangle for a sprite's vertex callback */
-typedef struct PPRect {
-    s16 x, y, w, h;
-} PPRect;
-
 #endif

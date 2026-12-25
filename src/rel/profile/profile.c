@@ -3749,7 +3749,7 @@ s16 profile_pilot_count;
 u32 profile_cleared_u32;
 ProfileBiographyBuffer profile_bio_buffer;
 s16 profile_bio_line_count[4];
-ProfileRect profile_scissor_rect;
+ScreenRect profile_scissor_rect;
 
 #if VERSION == VERSION_PAL
 #endif

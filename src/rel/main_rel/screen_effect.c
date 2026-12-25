@@ -1,3 +1,4 @@
+#include "game/screen_rect.h"
 #include "dolphin/gx/GXInternal.h"
 #include "game/mtx34.h"
 #include "dolphin/gx/GXPriv.h"
@@ -35,13 +36,6 @@ typedef struct ScreenQuadRect {
     s16 offset_y;
 } ScreenQuadRect;
 
-typedef struct ScreenCopyRect {
-    s16 x;
-    s16 y;
-    s16 width;
-    s16 height;
-} ScreenCopyRect;
-
 typedef struct {
     s16 x;
     s16 y;
@@ -50,13 +44,6 @@ typedef struct {
     s16 offset_x;
     s16 offset_y;
 } DepthGridRect;
-
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 width;
-    s16 height;
-} DepthGridCopyRect;
 
 typedef u8 TexBufferMipFlag;
 
@@ -139,12 +126,12 @@ extern void screen_effect_load_tex_objs(ScreenEffect *effect);
 extern void * screen_effect_draw(ScreenEffect *);
 #include "mathutil_data.h"
 #include "game/game_main.h"
-extern void draw_quad(const Vec3 *corners, const ScreenQuadRect *rect, ScreenCopyRect *copy_rect);
+extern void draw_quad(const Vec3 *corners, const ScreenQuadRect *rect, ScreenRect *copy_rect);
 extern void screen_effect_advance_frame(ScreenEffect *, u32);
 extern void screen_effect_free(ScreenEffect *effect);
 extern void screen_effect_draw_glow(void);
 extern void screen_effect_setup_noise(ScreenEffect *effect);
-extern void screen_effect_draw_depth_grid(const Vec3 *corners, const DepthGridRect *rect, const DepthGridCopyRect *copy_rect);
+extern void screen_effect_draw_depth_grid(const Vec3 *corners, const DepthGridRect *rect, const ScreenRect *copy_rect);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void gx_cache_invalidate(void);
 extern void gx_cache_set_tev_swap_mode_table(s32 index, s32 red, s32 green, s32 blue, s32 alpha);
@@ -396,7 +383,6 @@ void screen_effect_load_tex_objs(ScreenEffect *effect) {
 }
 
 struct ScreenQuadRect;
-struct ScreenCopyRect;
 
 /* The four vec3 rows and the colour/scratch words are members of a single
    aggregate each in the original; splitting them changes the stack layout. */
@@ -447,7 +433,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         work_color.a = 255.0f - (effect->frame * 255) / 40.0f;
         GXSetTevColor(1, work_color);
         screen_effect_advance_frame(effect, step);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         break;
 
     case 4:
@@ -471,7 +457,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         if (effect->scale < 0.025f)
             screen_effect_free(effect);
         GXSetTevColor(1, work_color);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         break;
 
     case 5:
@@ -500,7 +486,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         if (effect->scale < 0.025f)
             screen_effect_free(effect);
         GXSetTevColor(1, work_color);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         break;
 
     case 6:
@@ -510,7 +496,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         corners[2].y = corners[3].y = effect->capture.height;
         screen_effect_advance_frame(effect, 1);
         GXSetTevColor(1, work_color);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         break;
 
     case 7:
@@ -526,7 +512,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         mathutil_mtxA_tf_point(&corners[3], &corners[3]);
         screen_effect_advance_frame(effect, 1);
         GXSetTevColor(1, work_color);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         break;
 
     case 8:
@@ -538,7 +524,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         corners[2].y = corners[3].y = effect->capture.height;
         GXSetTevColor(1, work_color);
         gx_cache_set_tev_order(0, 0, 0, 255);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         corners[0].x = corners[3].x = -(0.5f * effect->capture.width) * effect->scale;
         corners[1].x = corners[2].x = (0.5f * effect->capture.width) * effect->scale;
         corners[0].y = corners[1].y = -(0.5f * effect->capture.height) * effect->scale;
@@ -559,7 +545,7 @@ void *screen_effect_draw(ScreenEffect *effect)
             screen_effect_free(effect);
         GXSetTevColor(1, work_color);
         gx_cache_set_tev_order(0, 0, 1, 255);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         break;
 
     case 9:
@@ -571,7 +557,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         corners[2].y = corners[3].y = effect->capture.height;
         GXSetTevColor(1, work_color);
         gx_cache_set_tev_order(0, 0, 0, 255);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         corners[0].x = corners[3].x = -(0.5f * effect->capture.width) * effect->scale;
         corners[1].x = corners[2].x = (0.5f * effect->capture.width) * effect->scale;
         corners[0].y = corners[1].y = -(0.5f * effect->capture.height) * effect->scale;
@@ -598,7 +584,7 @@ void *screen_effect_draw(ScreenEffect *effect)
             screen_effect_free(effect);
         GXSetTevColor(1, work_color);
         gx_cache_set_tev_order(0, 0, 1, 255);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         break;
 
     case 10:
@@ -608,7 +594,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         corners[2].y = corners[3].y = effect->capture.height;
         GXSetTevColor(1, work_color);
         gx_cache_set_tev_order(0, 0, 0, 255);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         corners[0].x = corners[3].x = (40.0f - effect->frame) * ((-effect->capture.width) / 40.0f);
         corners[1].x = corners[2].x = effect->capture.width + (40.0f - effect->frame) * ((-effect->capture.width) / 40.0f);
         corners[0].y = corners[1].y = 0.0f;
@@ -616,7 +602,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         screen_effect_advance_frame(effect, 1);
         GXSetTevColor(1, work_color);
         gx_cache_set_tev_order(0, 0, 1, 255);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         break;
 
     case 11:
@@ -626,7 +612,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         corners[2].y = corners[3].y = effect->capture.height;
         GXSetTevColor(1, work_color);
         gx_cache_set_tev_order(0, 0, 0, 255);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         mathutil_mtxA_from_identity();
         mathutil_mtxA_rotate_z(-(409.6f * (40.0f - effect->frame)));
         mathutil_mtxA_tf_point(&corners[0], &corners[0]);
@@ -636,7 +622,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         screen_effect_advance_frame(effect, 1);
         GXSetTevColor(1, work_color);
         gx_cache_set_tev_order(0, 0, 1, 255);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         break;
 
     case 12:
@@ -727,7 +713,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         gx_cache_set_blend_mode(1, 4, 5, 0);
         gxutil_set_fog_enable(0);
         gx_cache_set_cull_mode(2);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         break;
 
     case 14:
@@ -808,7 +794,7 @@ void *screen_effect_draw(ScreenEffect *effect)
             gx_cache_set_ind_tex_order(0, 0, 3);
             gx_cache_set_tev_ind_warp(2, 0, 1, 0, 1);
         }
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         gx_cache_set_num_tev_stages(1);
         gx_cache_set_num_ind_stages(0);
         gx_cache_set_tev_color_in(0, 15, 2, 8, 4);
@@ -874,7 +860,7 @@ void *screen_effect_draw(ScreenEffect *effect)
             gx_cache_set_ind_tex_order(0, 0, 3);
             gx_cache_set_tev_ind_warp(2, 0, 1, 0, 1);
         }
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         gx_cache_set_num_tev_stages(1);
         gx_cache_set_num_ind_stages(0);
         gx_cache_set_tev_color_in(0, 15, 2, 8, 4);
@@ -928,7 +914,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         for (; i < 4; i++) {
             gx_cache_set_tex_coord_gen2(1, 1, 4, id, 0, 125);
             id += 3;
-            draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+            draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         }
         break;
 
@@ -972,7 +958,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         gx_cache_set_tex_coord_gen2(0, 1, 4, 30, 0, 125);
         mathutil_mtxA_from_identity();
         GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 30, 1);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         break;
 
     case 26:
@@ -981,7 +967,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         corners[0].y = corners[1].y = 0.0f;
         corners[2].y = corners[3].y = effect->capture.height;
         screen_effect_setup_noise(effect);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         break;
 
     case 27:
@@ -993,7 +979,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         sprite_load_mask_stage(&sPacket, 1, 1, 2, 33);
         gx_cache_set_num_tex_gens(2);
         gx_cache_set_num_tev_stages(2);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         break;
 
     case 28:
@@ -1015,7 +1001,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         gx_cache_set_tev_color_in(0, 8, 14, 12, 15);
         gx_cache_set_tev_color_op(0, 10, 0, 0, 1, 0);
         gx_cache_set_blend_mode(1, 3, 3, 0);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         break;
 
     case 29:
@@ -1055,7 +1041,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
         gx_cache_set_blend_mode(1, 4, 5, 0);
         gx_cache_set_z_mode(1, 7, 0);
-        screen_effect_draw_depth_grid(corners, (const DepthGridRect *)&effect->capture.x, (const DepthGridCopyRect *)&effect->copy_x);
+        screen_effect_draw_depth_grid(corners, (const DepthGridRect *)&effect->capture.x, (const ScreenRect *)&effect->copy_x);
         break;
 
     case 30:
@@ -1090,7 +1076,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         gx_cache_set_tev_alpha_in(1, 7, 7, 7, 7);
         gx_cache_set_tev_alpha_op(1, 0, 0, 0, 1, 0);
         gx_cache_set_blend_mode(1, 1, 5, 0);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         break;
 
     case 31:
@@ -1099,7 +1085,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         corners[0].y = corners[1].y = 0.0f;
         corners[2].y = corners[3].y = effect->capture.height;
         GXSetTevColor(1, work_color);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         break;
 
     case 32:
@@ -1164,7 +1150,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         gx_cache_set_num_chans(0);
         gx_cache_set_num_ind_stages(0);
         gx_cache_set_blend_mode(1, 1, 0, 0);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         gx_cache_invalidate();
         break;
 
@@ -1175,7 +1161,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
         gx_cache_set_tev_alpha_in(0, 7, 7, 7, 1);
         gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         break;
 
     case 34:
@@ -1206,7 +1192,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         gx_cache_set_tev_alpha_op(2, 0, 0, 0, 1, 0);
         gx_cache_set_num_tev_stages(3);
         gx_cache_set_blend_mode(1, 1, 0, 0);
-        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
+        draw_quad(corners, (const struct ScreenQuadRect *)&effect->capture.x, (ScreenRect *)&effect->copy_x);
         break;
     }
 }
@@ -1221,7 +1207,7 @@ static inline BOOL is_in_unit_range(f32 v) {
     }
     return TRUE;
 }
-void draw_quad(const Vec3 *corners, const ScreenQuadRect *rect, ScreenCopyRect *copy_rect) {
+void draw_quad(const Vec3 *corners, const ScreenQuadRect *rect, ScreenRect *copy_rect) {
     f32 s[4];
     f32 t[4];
     s32 h;
@@ -1884,7 +1870,7 @@ void screen_effect_set_distort_tex(GXTexObj *obj) {
                     SCREEN_GX_ANISO_1);
 }
 
-void screen_effect_draw_depth_grid(const Vec3 *corners, const DepthGridRect *rect, const DepthGridCopyRect *copy_rect) {
+void screen_effect_draw_depth_grid(const Vec3 *corners, const DepthGridRect *rect, const ScreenRect *copy_rect) {
     f32 s[4];
     f32 t[4];
     s32 j;

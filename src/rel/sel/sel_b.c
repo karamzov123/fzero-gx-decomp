@@ -1,3 +1,4 @@
+#include "game/screen_rect.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "rel/main_rel/car_api.h"
@@ -172,7 +173,6 @@ typedef struct {
     f32 intr_x;
     f32 intr_y;
 } SelPilotViewCamera;
-typedef struct { s16 x, y, w, h; } SelRect;
 struct SelCardDataRow {
     f32 value_width;
     const char *label;
@@ -667,8 +667,8 @@ struct { f32 value; u8 unused_bytes[0x1C]; } sel_noise_value;
 u16 sel_noise_texels[0x200] __attribute__((aligned(32)));
 u32 sel_noise_tex_obj[8];
 s16 sel_left_right_arrow_side;
-SelRect sel_window_cover_rects[4];
-SelRect sel_circle_cover_rects[4];
+ScreenRect sel_window_cover_rects[4];
+ScreenRect sel_circle_cover_rects[4];
 s32 sel_card_all_page;
 s32 sel_card_all_prev_page;
 s32 sel_card_all_slide_timer;
@@ -4802,17 +4802,17 @@ s32 sel_pilot_view_callback_ac(void *context) {
 
 /* fzgx:begin sel_window_cover_vertex_callback */
 void sel_window_cover_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices) {
-    SelRect *rect = &sel_window_cover_rects[(s16)packet->vertex_callback_param];
+    ScreenRect *rect = &sel_window_cover_rects[(s16)packet->vertex_callback_param];
 
-    gx_cache_set_scissor(rect->x, rect->y, rect->w, rect->h);
+    gx_cache_set_scissor(rect->x, rect->y, rect->width, rect->height);
 }
 /* fzgx:end sel_window_cover_vertex_callback */
 
 /* fzgx:begin sel_circle_cover_vertex_callback */
 void sel_circle_cover_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices) {
-    SelRect *rect = &sel_circle_cover_rects[(s16)packet->vertex_callback_param];
+    ScreenRect *rect = &sel_circle_cover_rects[(s16)packet->vertex_callback_param];
 
-    gx_cache_set_scissor(rect->x, rect->y, rect->w, rect->h);
+    gx_cache_set_scissor(rect->x, rect->y, rect->width, rect->height);
 }
 /* fzgx:end sel_circle_cover_vertex_callback */
 
@@ -4826,8 +4826,8 @@ static void sel_disp_window_cover(u8 player, f32 t, s16 x, f32 y) {
     slide = 88.0f * CLAMP_LOW_FIRST(t, 0.0f, 1.0f);
     sel_window_cover_rects[player].x = sprite_get_wide_x(x);
     sel_window_cover_rects[player].y = y * scale;
-    sel_window_cover_rects[player].w = sprite_get_wide_width(144);
-    sel_window_cover_rects[player].h = 116.0f * scale;
+    sel_window_cover_rects[player].width = sprite_get_wide_width(144);
+    sel_window_cover_rects[player].height = 116.0f * scale;
     packet = sprite_default_packet;
     packet.image = SEL_ICON(0x9D0D);
     packet.x = x - slide;
@@ -4857,8 +4857,8 @@ static void sel_disp_circle_cover(u8 player, f32 t, s16 x, f32 y) {
     slide = 16.0f * CLAMP_LOW_FIRST(t, 0.0f, 1.0f);
     sel_circle_cover_rects[player].x = sprite_get_wide_x(x);
     sel_circle_cover_rects[player].y = y * scale;
-    sel_circle_cover_rects[player].w = sprite_get_wide_width(28);
-    sel_circle_cover_rects[player].h = 28.0f * scale;
+    sel_circle_cover_rects[player].width = sprite_get_wide_width(28);
+    sel_circle_cover_rects[player].height = 28.0f * scale;
     packet = sprite_default_packet;
     packet.image = 0x9D06;
     packet.x = x - slide;

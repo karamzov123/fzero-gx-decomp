@@ -1,19 +1,6 @@
 #include "dolphin/arc.h"
 #include "dolphin/os/OSError.h"
 
-struct ARCHeader {
-    u32 magic;
-    u32 fstStart;
-    u32 fstSize;
-    u32 fileStart;
-};
-
-typedef struct ARCEntry {
-    u32 isDirAndStringOff;
-    u32 parentOrPosition;
-    u32 nextEntryOrLength;
-} ARCEntry;
-
 extern s32 tolower(s32);
 
 s32 ARCConvertPathToEntrynum(ARCHandle *handle, u8 *p);

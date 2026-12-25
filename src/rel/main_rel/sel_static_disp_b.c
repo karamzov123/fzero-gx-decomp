@@ -70,8 +70,6 @@ typedef struct ResultWindowListArgs {
     s32 count1;
 } ResultWindowListArgs;
 
-struct ResultFaceBounds { s16 x, y; f32 width; s16 number_x, number_y; };
-
 typedef struct ResultWindowArgs {
     s32 x;
     s32 y;

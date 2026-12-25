@@ -31,23 +31,10 @@ extern s32 StaffRollIsActive(void);
 extern CreditLine staff_credit_lines_extra[];
 #endif
 
-typedef struct {
-    s16 start; /* -1: drawn with the line before, -2: end of the page */
-    s16 duration;
-    s16 x;
-    s16 y;
-    u32 align;
-    s16 char_width;
-    s16 char_height;
-    u32 style;
-    GXColor color;
-    const char *text;
-} StaffRollLine;
-
 u8 staff_roll_style;
 f32 staff_roll_progress;
 f32 staff_roll_speed;
-StaffRollLine *staff_roll_lines;
+CreditLine *staff_roll_lines;
 u32 staff_roll_active;
 s32 staff_roll_finished;
 s32 staff_roll_end_wait;
@@ -64,7 +51,7 @@ f32 StaffRollInit(u32 style, u32 roll_index, f32 speed) {
     staff_roll_style = style;
     staff_roll_progress = 0.0f;
     staff_roll_speed = speed;
-    staff_roll_lines = (StaffRollLine *)staff_rolls[(s8)roll_index];
+    staff_roll_lines = (CreditLine *)staff_rolls[(s8)roll_index];
     staff_roll_active = 1;
     staff_roll_finished = 0;
     staff_roll_end_wait = 600;
@@ -127,10 +114,10 @@ void StaffRollStop(void) {
 enum { FONT_DRAW_FLAGS = 3u << 30 };
 void StaffRollDispScroll(void) {
     f32 scroll_y;
-    StaffRollLine *first_line;
+    CreditLine *first_line;
     f32 line_y;
     f32 top_y;
-    StaffRollLine *line;
+    CreditLine *line;
     f32 pos;
     f32 alpha;
     scroll_y = staff_roll_progress;
@@ -268,7 +255,7 @@ font_set_color(line->color);
 
 #define FONT_DRAW_TEXT_FLAGS ((1U << 31) | (1U << 30))
 void StaffRollDispPage(void) {
-    StaffRollLine *line;
+    CreditLine *line;
     s32 start;
     f32 frame;
     s16 x;
@@ -278,7 +265,7 @@ void StaffRollDispPage(void) {
     f32 elapsed;
     f32 remaining;
     line = staff_roll_lines;
-    while ((start = line->start) != -2) {
+    while ((start = line->start_or_gap) != -2) {
         frame = staff_roll_progress;
         if (start <= frame && (end = start + line->duration) > frame) {
             x = line->x;
@@ -380,7 +367,7 @@ void StaffRollDispPage(void) {
                 x += line[1].x;
                 y += line[1].y;
                 line++;
-            } while (line->start == -1);
+            } while (line->start_or_gap == -1);
         } else {
             line++;
         }

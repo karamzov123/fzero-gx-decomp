@@ -1,3 +1,4 @@
+#include "game/screen_rect.h"
 #include "game/float_constants.h"
 #include "dol/av.h"
 #include "game/shop_item.h"
@@ -72,12 +73,6 @@ typedef struct {
     AvTexture textures[1];
 } CustomizeShape;
 
-typedef struct {
-    s16 x;  // 2 loads, 7 stores
-    s16 y;  // 2 loads, 7 stores
-    s16 width;  // 3 loads, 10 stores
-    s16 height;  // 2 loads, 7 stores
-} ScissorRect;
 #include "game/name_tables.h"
 
 #include "game/game_main.h"
@@ -474,7 +469,7 @@ CustomizeMessage customize_messages[VERSION_SELECT(55, 55, 51)] = {
 #endif
 };
 
-ScissorRect customize_scissor_rect;
+ScreenRect customize_scissor_rect;
 CameraState customize_view_camera;
 
 /* Loads the scene light turned 45 degrees about the vertical axis. */
@@ -501,7 +496,7 @@ const GXColor customize_unused_color_white = {0xFF, 0xFF, 0xFF, 0x00};
 const GXColor customize_unused_color_yellow = {0xFF, 0xFF, 0x00, 0x00};
 const GXColor customize_unused_color_red = {0xFF, 0x00, 0x00, 0x00};
 const GXColor customize_unused_color_blue = {0x00, 0x00, 0xFF, 0x00};
-ScissorRect customize_slot_scissor_rect;
+ScreenRect customize_slot_scissor_rect;
 Vec3 customize_emblem_paste_view_eye;
 Vec3 customize_emblem_paste_view_target;
 S16Vec3 customize_emblem_paste_view_angles;

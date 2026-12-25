@@ -1,3 +1,4 @@
+#include "dol/arc.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/av.h"
 #include "rel/main_rel/reset_api.h"
@@ -25,32 +26,6 @@
 
 
 
-/* An ARAM archive: header, entries (12 bytes each) and name table */
-typedef struct ArcHeader {
-    u32 magic;
-    u32 offset;
-    u32 size;
-    u32 file_start;
-} ArcHeader;
-
-typedef struct ArcEntry {
-    u32 name;
-    u32 parent_or_offset;
-    u32 size;
-} ArcEntry;
-
-typedef struct ArcInfo {
-    ArcHeader *header;
-    ArcEntry *entries;
-    void *file_start;
-    u32 count;
-    char *strings;
-    u32 fst_length;
-    u32 curr_dir;
-} ArcInfo;
-
-extern s32 ARCInitHandle(void *header, ArcInfo *info);
-extern s32 ARCConvertPathToEntrynum(ArcInfo *info, const char *path);
 
 
 
@@ -114,7 +89,7 @@ int load_free_slots_in_range(u32 start, u32 size, u32 *out_end, s32 free_locked)
 s32 load_next_command_index(s32 index);
 s32 load_find_in_archives(const char *name, LoadSlot **out);
 int load_extend_archive(LoadSlot *archive, s32 locked, s32 named);
-void load_get_archive_entry_path(ArcInfo *info, u32 index, char *name, u32 size);
+void load_get_archive_entry_path(ARCHandle *info, u32 index, char *name, u32 size);
 s32 load_is_busy(void);
 void load_cancel_all(void);
 u32 load_queue_set_aram_cursor(u32 value);
@@ -556,7 +531,7 @@ s32 load_find_in_archives(const char *name, LoadSlot **out) {
     s32 n;
     s32 i;
     s32 result;
-    ArcHeader *hdr;
+    ARCHeader *hdr;
     ARQRequest arq;
     char buf[256];
     LoadSlot *tab;
@@ -577,9 +552,9 @@ s32 load_find_in_archives(const char *name, LoadSlot **out) {
             while (load_is_reading()) {
                 reset_exec();
             }
-            hdr = (ArcHeader *)load_stream_buffer;
+            hdr = (ARCHeader *)load_stream_buffer;
             {
-                ArcInfo res;
+                ARCHandle res;
                 ok = ARCInitHandle(hdr, &res);
                 if (!ok) {
                     OSPanic("load.c", 0x370, "not archive file");
@@ -587,10 +562,10 @@ s32 load_find_in_archives(const char *name, LoadSlot **out) {
                 av_file_get_current_dir(buf, 0xff);
                 strcat(buf, "/");
                 strcat(buf, name);
-                result = ARCConvertPathToEntrynum(&res, buf);
+                result = ARCConvertPathToEntrynum(&res, (u8 *)buf);
             }
             if (result > 0) {
-                key = e->addr + ((ArcEntry *)(load_stream_buffer + hdr->offset))[result].parent_or_offset;
+                key = e->addr + ((ARCEntry *)(load_stream_buffer + hdr->fstStart))[result].parentOrPosition;
                 tab = load_slots;
                 for (n = 0; n < 0x400; n++, tab++) {
                     if ((tab->flags & 0x48000000) == 0x48000000 && tab->addr == key) {
@@ -615,9 +590,9 @@ typedef struct ArcFileEntry {
 int load_extend_archive(LoadSlot *archive, s32 locked, s32 named) {
     ARQRequest request;
     char name[0x40];
-    ArcInfo result;
+    ARCHandle result;
     u32 offset;
-    ArcHeader *header;
+    ARCHeader *header;
     u32 aram;
     u32 size;
     s32 count;
@@ -639,9 +614,9 @@ int load_extend_archive(LoadSlot *archive, s32 locked, s32 named) {
     while (load_is_reading()) {
         reset_exec();
     }
-    header = (ArcHeader *)load_stream_buffer;
-    size = OSRoundUp32B(header->size);
-    offset = header->offset;
+    header = (ARCHeader *)load_stream_buffer;
+    size = OSRoundUp32B(header->fstSize);
+    offset = header->fstStart;
     archive->size = size + offset;
     load_aram_read_busy = 1;
     DCInvalidateRange(load_stream_buffer + offset, size);
@@ -686,28 +661,28 @@ int load_extend_archive(LoadSlot *archive, s32 locked, s32 named) {
     return 1;
 }
 
-void load_get_archive_entry_path(ArcInfo *info, u32 index, char *name, u32 size) {
+void load_get_archive_entry_path(ARCHandle *info, u32 index, char *name, u32 size) {
     char *path;
-    ArcEntry *base;
-    ArcEntry *entry;
+    ARCEntry *base;
+    ARCEntry *entry;
     u32 value;
     s32 flag;
 
-    base = info->entries;
+    base = info->FSTStart;
     entry = &base[index];
     path = alloc_zeroed_from_heap(__OSCurrHeap, size, "load.c", 0x3f4);
-    value = entry->name;
-    strcpy(name, info->strings + (value & 0x00ffffff));
+    value = entry->isDirAndStringOff;
+    strcpy(name, info->FSTStringStart + (value & 0x00ffffff));
 
     while (entry > base) {
-        value = entry->name;
+        value = entry->isDirAndStringOff;
         flag = (value & 0xff000000) != 0;
         if (flag != 0) {
-            strcpy(path, info->strings + (value & 0x00ffffff));
+            strcpy(path, info->FSTStringStart + (value & 0x00ffffff));
             strcat(path, "/");
             strcat(path, name);
             strcpy(name, path);
-            entry = &base[entry->parent_or_offset];
+            entry = &base[entry->parentOrPosition];
         } else {
             entry--;
         }

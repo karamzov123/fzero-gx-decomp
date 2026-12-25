@@ -30,12 +30,6 @@
 #include "rel/main_rel/spline_api.h"
 #include "dolphin/gx/GXInternal.h"
 
-typedef struct {
-    u32 x;
-    u32 y;
-    u32 z;
-} SpecularDir;
-
 
 
 
