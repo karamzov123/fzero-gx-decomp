@@ -1,3 +1,4 @@
+#include "game/course_id.h"
 #include "game/replay_event_names.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
@@ -3436,14 +3437,14 @@ void car_calc_mtxA_from_grid_slot(s32 index, f32 road_flat_width) {
     f32 offset;
     f32 start;
 
-    /* course 37, 39 or 43 in story mode, or course 45, picks its own table entry */
-    if (mode_current == MD_STORY && stage_get_course_id() == 37) {
+    /* story chapters 1, 3, 7 and 9 have their own table entry */
+    if (mode_current == MD_STORY && stage_get_course_id() == COURSE_STORY_1) {
         kind = 1;
-    } else if (mode_current == MD_STORY && stage_get_course_id() == 39) {
+    } else if (mode_current == MD_STORY && stage_get_course_id() == COURSE_STORY_3) {
         kind = 2;
-    } else if (mode_current == MD_STORY && stage_get_course_id() == 43) {
+    } else if (mode_current == MD_STORY && stage_get_course_id() == COURSE_STORY_7) {
         kind = 3;
-    } else if (stage_get_course_id() == 45) {
+    } else if (stage_get_course_id() == COURSE_STORY_9) {
         kind = 4;
     } else {
         kind = 0;
@@ -4686,56 +4687,56 @@ static s32 car_is_out_of_course(CarBody *car, s32 *cp, s32 count) {
 void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
     CarProgress *progress;
     ColiState *frame;
-    CourseCheckpoint *sa;
-    CourseCheckpoint *sb;
+    CourseCheckpoint *checkpoint;
+    CourseCheckpoint *last_checkpoint;
     CourseCheckpoint *first_checkpoint;
-    Vec3 *pv;
-    f32 *m;
+    Vec3 *corner_pos;
+    f32 *mtx;
     s32 bad;
     s32 corner;
     s32 count;
-    s32 cp0;
-    s32 cp1;
-    s32 cp;
+    s32 first_sect;
+    s32 last_sect;
+    s32 sect;
     u32 mask;
     u32 k;
     s32 hit;
     u32 j;
-    s32 next;
-    s32 n;
-    CourseCheckpoint **tb; /* the checkpoints member of the first segment, stepped by whole segments */
+    s32 next_sect;
+    s32 near_sect;
+    CourseCheckpoint **checkpoint_tables; /* the checkpoints member of the first segment, stepped by whole segments */
     s32 i;
     register f32 n1x;
     register f32 n1y;
     register f32 n1z;
-    register f32 py;
-    register f32 px;
-    register f32 pz;
+    register f32 pos_vy;
+    register f32 pos_vx;
+    register f32 pos_vz;
     register f32 n2x;
     register f32 n2y;
     register f32 n2z;
     register f32 dot1;
     register f32 dot2;
-    u32 bits;
+    u32 corner_hits;
     s32 branch;
-    u8 *q;
-    CarCorner *c;
-    f32 dist;
-    f32 x;
+    u8 *edge_corners;
+    CarCorner *wheel;
+    f32 track_dist;
+    f32 side_offset;
     f32 len;
-    f32 da;
-    f32 db;
-    f32 t;
+    f32 start_dist;
+    f32 end_dist;
+    f32 between;
     Vec3 up;
     Vec3 hit_normal;
-    Vec3 nrm;
+    Vec3 normal;
     Vec3 other_edge;
-    Vec3 w;
-    Vec3 u;
-    f32 frac;
+    Vec3 side_axis;
+    Vec3 forward_axis;
+    f32 ratio;
     f32 sect_ratio;
     f32 hit_t;
-    s32 a;
+    s32 walk_sect;
 
     progress = car->progress;
     if (stcoli_data == NULL || progress == NULL || progress->restart_sect < 0) {
@@ -4743,133 +4744,133 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
         return;
     }
     count = stcoli_data->segment_count;
-    cp = progress->restart_sect;
-    frac = progress->restart_ratio;
-    sa = stcoli_data->segments[cp].checkpoints;
-    dist = sa->track_start + (frac * (sa->track_end - sa->track_start));
+    sect = progress->restart_sect;
+    ratio = progress->restart_ratio;
+    checkpoint = stcoli_data->segments[sect].checkpoints;
+    track_dist = checkpoint->track_start + (ratio * (checkpoint->track_end - checkpoint->track_start));
     if (progress->lap > progress->restart_lap || progress->line_cross_count > progress->restart_line_cross_count) {
-        dist = 5.0f;
-        cp = coli_find_sect_at_distance(&frac, dist, cp);
+        track_dist = 5.0f;
+        sect = coli_find_sect_at_distance(&ratio, track_dist, sect);
     } else {
         progress->lap = progress->restart_lap;
         progress->line_cross_count = progress->restart_line_cross_count;
     }
 
     if (stcoli_data->is_open != 0) {
-        if (5.0f > dist) {
-            dist = 5.0f;
-            cp = coli_find_sect_at_distance(&frac, dist, cp);
-        } else if (5.0f > *stcoli_data->length - dist) {
-            dist = *stcoli_data->length - 5.0f;
-            cp = coli_find_sect_at_distance(&frac, dist, cp);
+        if (5.0f > track_dist) {
+            track_dist = 5.0f;
+            sect = coli_find_sect_at_distance(&ratio, track_dist, sect);
+        } else if (5.0f > *stcoli_data->length - track_dist) {
+            track_dist = *stcoli_data->length - 5.0f;
+            sect = coli_find_sect_at_distance(&ratio, track_dist, sect);
         }
-    } else if (5.0f > dist || 5.0f > *stcoli_data->length - dist) {
+    } else if (5.0f > track_dist || 5.0f > *stcoli_data->length - track_dist) {
         if (progress->restart_pos.z < 0.0f) {
-            dist = 5.0f;
-            cp = coli_find_sect_at_distance(&frac, dist, cp);
+            track_dist = 5.0f;
+            sect = coli_find_sect_at_distance(&ratio, track_dist, sect);
         } else {
-            dist = *stcoli_data->length - 5.0f;
-            cp = coli_find_sect_at_distance(&frac, dist, cp);
+            track_dist = *stcoli_data->length - 5.0f;
+            sect = coli_find_sect_at_distance(&ratio, track_dist, sect);
         }
     }
 
-    n = coli_find_sect_at_distance(&sect_ratio, 20.0f + dist, cp);
-    if (n != cp && coli_is_sect_range_without_cylinder_change(n, cp, count) == 0) {
-        dist -= 20.0f;
-        cp = coli_find_sect_at_distance(&frac, dist, cp);
+    near_sect = coli_find_sect_at_distance(&sect_ratio, 20.0f + track_dist, sect);
+    if (near_sect != sect && coli_is_sect_range_without_cylinder_change(near_sect, sect, count) == 0) {
+        track_dist -= 20.0f;
+        sect = coli_find_sect_at_distance(&ratio, track_dist, sect);
     }
-    n = coli_find_sect_at_distance(&sect_ratio, dist - 20.0f, cp);
-    if (n != cp && coli_is_sect_range_without_cylinder_change(n, cp, count) == 0) {
-        dist = 20.0f + dist;
-        cp = coli_find_sect_at_distance(&frac, dist, cp);
+    near_sect = coli_find_sect_at_distance(&sect_ratio, track_dist - 20.0f, sect);
+    if (near_sect != sect && coli_is_sect_range_without_cylinder_change(near_sect, sect, count) == 0) {
+        track_dist = 20.0f + track_dist;
+        sect = coli_find_sect_at_distance(&ratio, track_dist, sect);
     }
-    if (stage_get_course_id() == 0x10 || stage_get_course_id() == 0x1C) {
-        n = coli_find_sect_at_distance(&sect_ratio, 40.0f + dist, cp);
-        if (n != cp && coli_is_sect_range_without_split(n, cp, count) == 0) {
-            dist -= 40.0f;
-            cp = coli_find_sect_at_distance(&frac, dist, cp);
+    if (stage_get_course_id() == COURSE_SPLIT_OVAL || stage_get_course_id() == COURSE_SLIM_LINE_SLITS) {
+        near_sect = coli_find_sect_at_distance(&sect_ratio, 40.0f + track_dist, sect);
+        if (near_sect != sect && coli_is_sect_range_without_split(near_sect, sect, count) == 0) {
+            track_dist -= 40.0f;
+            sect = coli_find_sect_at_distance(&ratio, track_dist, sect);
         }
-        n = coli_find_sect_at_distance(&sect_ratio, dist - 20.0f, cp);
-        if (n != cp && coli_is_sect_range_without_merge(n, cp, count) == 0) {
-            dist = 20.0f + dist;
-            cp = coli_find_sect_at_distance(&frac, dist, cp);
+        near_sect = coli_find_sect_at_distance(&sect_ratio, track_dist - 20.0f, sect);
+        if (near_sect != sect && coli_is_sect_range_without_merge(near_sect, sect, count) == 0) {
+            track_dist = 20.0f + track_dist;
+            sect = coli_find_sect_at_distance(&ratio, track_dist, sect);
         }
     }
-    n = coli_find_sect_at_distance(&sect_ratio, 100.0f + dist, cp);
-    if (n != cp && coli_is_sect_range_joined(n, cp, count) == 0) {
+    near_sect = coli_find_sect_at_distance(&sect_ratio, 100.0f + track_dist, sect);
+    if (near_sect != sect && coli_is_sect_range_joined(near_sect, sect, count) == 0) {
         for (i = 0; i < count; i++) {
-            a = (cp + i + count) % count;
-            sa = stcoli_data->segments[a].checkpoints;
-            next = (a + 1) % count;
-            if (next == 0) {
+            walk_sect = (sect + i + count) % count;
+            checkpoint = stcoli_data->segments[walk_sect].checkpoints;
+            next_sect = (walk_sect + 1) % count;
+            if (next_sect == 0) {
                 break;
             }
-            if (sa->joins_next == 0
+            if (checkpoint->joins_next == 0
 #if VERSION != VERSION_JPN
-                || (next == 0x8C && stage_get_course_id() == 3)
+                || (next_sect == 0x8C && stage_get_course_id() == COURSE_SERIAL_GAPS)
 #endif
             ) {
-                frac = 0.0f;
-                cp = next;
-                sa = stcoli_data->segments[cp].checkpoints;
-                dist = sa->track_start + (frac * (sa->track_end - sa->track_start));
+                ratio = 0.0f;
+                sect = next_sect;
+                checkpoint = stcoli_data->segments[sect].checkpoints;
+                track_dist = checkpoint->track_start + (ratio * (checkpoint->track_end - checkpoint->track_start));
                 break;
             }
         }
     }
-    n = coli_find_sect_at_distance(&sect_ratio, dist - 5.0f, cp);
-    if (n != cp && coli_is_sect_range_joined(n, cp, count) == 0) {
-        dist = 5.0f + dist;
-        cp = coli_find_sect_at_distance(&frac, dist, cp);
+    near_sect = coli_find_sect_at_distance(&sect_ratio, track_dist - 5.0f, sect);
+    if (near_sect != sect && coli_is_sect_range_joined(near_sect, sect, count) == 0) {
+        track_dist = 5.0f + track_dist;
+        sect = coli_find_sect_at_distance(&ratio, track_dist, sect);
     }
 
-    if (stage_get_course_id() == 3 && (cp == 0x3F || cp == 0x3E)) {
-        frac = 0.0f;
-        cp = 0x40;
-        sa = stcoli_data->segments[0x40].checkpoints;
-        dist = sa->track_start + (frac * (sa->track_end - sa->track_start));
+    if (stage_get_course_id() == COURSE_SERIAL_GAPS && (sect == 0x3F || sect == 0x3E)) {
+        ratio = 0.0f;
+        sect = 0x40;
+        checkpoint = stcoli_data->segments[0x40].checkpoints;
+        track_dist = checkpoint->track_start + (ratio * (checkpoint->track_end - checkpoint->track_start));
     }
-    if (stage_get_course_id() == 0x23 && (cp == 0x90 || (cp == 0x91 && frac < 0.1f))) {
-        frac = 0.1f;
-        cp = 0x91;
-        sa = stcoli_data->segments[0x91].checkpoints;
-        dist = sa->track_start + (frac * (sa->track_end - sa->track_start));
+    if (stage_get_course_id() == COURSE_SPIRAL && (sect == 0x90 || (sect == 0x91 && ratio < 0.1f))) {
+        ratio = 0.1f;
+        sect = 0x91;
+        checkpoint = stcoli_data->segments[0x91].checkpoints;
+        track_dist = checkpoint->track_start + (ratio * (checkpoint->track_end - checkpoint->track_start));
     }
-    if (stage_get_course_id() == 9) {
+    if (stage_get_course_id() == COURSE_HALF_PIPE) {
         f32 tbl[4][2] = {{16361.0f, 16361.0f}, {16661.0f, 16661.0f}, {16961.0f, 16961.0f}, {17261.0f, 17261.0f}};
 
         for (j = 0; j < 4; j++) {
-            if (tbl[j][0] - 10.0f < dist && 10.0f + tbl[j][1] > dist) {
-                cp = coli_find_sect_at_distance(&frac, 10.0f + tbl[j][1], cp);
-                sa = stcoli_data->segments[cp].checkpoints;
-                dist = sa->track_start + (frac * (sa->track_end - sa->track_start));
+            if (tbl[j][0] - 10.0f < track_dist && 10.0f + tbl[j][1] > track_dist) {
+                sect = coli_find_sect_at_distance(&ratio, 10.0f + tbl[j][1], sect);
+                checkpoint = stcoli_data->segments[sect].checkpoints;
+                track_dist = checkpoint->track_start + (ratio * (checkpoint->track_end - checkpoint->track_start));
             }
         }
     }
-    if (stage_get_course_id() == 0xD) {
+    if (stage_get_course_id() == COURSE_LONG_PIPE) {
         f32 tbl[7][2] = {{6459.0f, 6496.0f}, {7259.0f, 7296.0f}, {8059.0f, 8096.0f}, {13407.0f, 13425.0f},
                          {13534.0f, 13552.0f}, {13661.0f, 13679.0f}, {14137.0f, 14152.0f}};
 
         for (k = 0; k < 7; k++) {
-            if (tbl[k][0] - 10.0f < dist && 10.0f + tbl[k][1] > dist) {
-                cp = coli_find_sect_at_distance(&frac, 10.0f + tbl[k][1], cp);
-                sa = stcoli_data->segments[cp].checkpoints;
-                dist = sa->track_start + (frac * (sa->track_end - sa->track_start));
+            if (tbl[k][0] - 10.0f < track_dist && 10.0f + tbl[k][1] > track_dist) {
+                sect = coli_find_sect_at_distance(&ratio, 10.0f + tbl[k][1], sect);
+                checkpoint = stcoli_data->segments[sect].checkpoints;
+                track_dist = checkpoint->track_start + (ratio * (checkpoint->track_end - checkpoint->track_start));
             }
         }
     }
-    if (stage_get_course_id() == 0xF) {
+    if (stage_get_course_id() == COURSE_CYLINDER_KNOT) {
         f32 tbl[2] = {16954.0f, 16970.0f};
 
-        if (tbl[0] - 10.0f < dist && 10.0f + tbl[1] > dist) {
-            cp = coli_find_sect_at_distance(&frac, 10.0f + tbl[1], cp);
+        if (tbl[0] - 10.0f < track_dist && 10.0f + tbl[1] > track_dist) {
+            sect = coli_find_sect_at_distance(&ratio, 10.0f + tbl[1], sect);
         }
     }
 
     frame = coli_get_state();
-    coli_calc_road_frames(frac, cp, 0);
+    coli_calc_road_frames(ratio, sect, 0);
     branch = coli_find_nearest_branch(&progress->restart_pos);
-    if (stage_get_course_id() == 0x1B && branch == 2) {
+    if (stage_get_course_id() == COURSE_ORDEAL && branch == 2) {
         branch = 1;
     }
     mathutil_mtxA_from_mtx(frame->probes[branch].mtx);
@@ -4880,144 +4881,144 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
         av_system_mathutil_data->mtxA[2][3] = *pos_z;
     }
     for (i = 0; i < frame->branch_record_count; i++) {
-        progress->restart_sects[i] = cp;
-        progress->restart_ratios[i] = frac;
+        progress->restart_sects[i] = sect;
+        progress->restart_ratios[i] = ratio;
     }
 
     {
-        Vec3 v[4];
+        Vec3 points[4];
 
         mathutil_mtxA_tf_point_xyz(&up, 0.0f, 1000.0f, 0.0f);
-        mathutil_mtxA_tf_point_xyz(&v[0], 0.0f, -1000.0f, 0.0f);
+        mathutil_mtxA_tf_point_xyz(&points[0], 0.0f, -1000.0f, 0.0f);
         mask = 0x880001;
         if (branch < 4) {
             mask |= 0x80000000 >> branch;
         }
         mathutil_mtxA_push();
-        hit = coli_sweep_course(&v[0], &up, &hit_t, &hit_normal, mask, progress->restart_sects, frame->branch_record_count, 0, 0, car);
+        hit = coli_sweep_course(&points[0], &up, &hit_t, &hit_normal, mask, progress->restart_sects, frame->branch_record_count, 0, 0, car);
         mathutil_mtxA_peek();
         if (hit == 0) {
-            hit = coli_sweep_course(&v[0], &up, &hit_t, &hit_normal, mask & 0x07FFFFFF, progress->restart_sects, frame->branch_record_count, 0, 0, car);
+            hit = coli_sweep_course(&points[0], &up, &hit_t, &hit_normal, mask & 0x07FFFFFF, progress->restart_sects, frame->branch_record_count, 0, 0, car);
         }
         mathutil_mtxA_pop();
 
         if (hit != 0) {
             mathutil_mtxA_set_3x3(frame->probes[frame->hits[3].branch].mtx);
-            mathutil_mtxA_set_translate_at(&mathutilData->mtxA[0][0], v[0].z, v[0].y, v[0].x);
+            mathutil_mtxA_set_translate_at(&mathutilData->mtxA[0][0], points[0].z, points[0].y, points[0].x);
             progress->restart_sect = frame->hits[3].sect;
             progress->restart_ratio = frame->hits[3].ratio;
             {
                 u8 tbl[5][4] = {{2, 1, 0, 3}, {2, 3, 1, 3}, {0, 2, 3, 2}, {3, 1, 0, 1}, {1, 0, 2, 0}};
 
-                bits = 0;
-                q = NULL;
+                corner_hits = 0;
+                edge_corners = NULL;
                 /* pointer, counter and corner in their own locals: retail r22, r25, r26 */
-                for (corner = 0, pv = v, c = car->corners; corner < 4; corner++, pv++, c++) {
-                    mathutil_mtxA_tf_point_xyz(pv, c->pos.x, c->pos.y - 100.0f, c->pos.z);
-                    mathutil_mtxA_tf_point_xyz(&up, c->pos.x, 100.0f + c->pos.y, c->pos.z);
+                for (corner = 0, corner_pos = points, wheel = car->corners; corner < 4; corner++, corner_pos++, wheel++) {
+                    mathutil_mtxA_tf_point_xyz(corner_pos, wheel->pos.x, wheel->pos.y - 100.0f, wheel->pos.z);
+                    mathutil_mtxA_tf_point_xyz(&up, wheel->pos.x, 100.0f + wheel->pos.y, wheel->pos.z);
                     mathutil_mtxA_push();
-                    if (coli_sweep_course(pv, &up, &hit_t, &hit_normal, 0x880001, progress->restart_sects, frame->branch_record_count, 0, 0, car) != 0) {
-                        bits |= 1 << corner;
+                    if (coli_sweep_course(corner_pos, &up, &hit_t, &hit_normal, 0x880001, progress->restart_sects, frame->branch_record_count, 0, 0, car) != 0) {
+                        corner_hits |= 1 << corner;
                     }
                     mathutil_mtxA_pop();
                 }
-                if (bits == 0xF) {
-                    q = tbl[0];
-                } else if (bits == 0xE) {
-                    q = tbl[1];
-                } else if (bits == 0xD) {
-                    q = tbl[2];
-                } else if (bits == 0xB) {
-                    q = tbl[3];
-                } else if (bits == 7) {
-                    q = tbl[4];
+                if (corner_hits == 0xF) {
+                    edge_corners = tbl[0];
+                } else if (corner_hits == 0xE) {
+                    edge_corners = tbl[1];
+                } else if (corner_hits == 0xD) {
+                    edge_corners = tbl[2];
+                } else if (corner_hits == 0xB) {
+                    edge_corners = tbl[3];
+                } else if (corner_hits == 7) {
+                    edge_corners = tbl[4];
                 }
-                if (q != NULL) {
-                    psvec_sub(&v[q[0]], &v[q[1]], &nrm);
-                    psvec_sub(&v[q[2]], &v[q[3]], &other_edge);
-                    mathutil_vec_cross_prod(&nrm, &other_edge, &nrm);
-                    len = mathutil_vec_normalize_len(&nrm);
+                if (edge_corners != NULL) {
+                    psvec_sub(&points[edge_corners[0]], &points[edge_corners[1]], &normal);
+                    psvec_sub(&points[edge_corners[2]], &points[edge_corners[3]], &other_edge);
+                    mathutil_vec_cross_prod(&normal, &other_edge, &normal);
+                    len = mathutil_vec_normalize_len(&normal);
                     if (float_is_finite(len)) {
-                        u.x = av_system_mathutil_data->mtxA[0][2];
-                        u.y = av_system_mathutil_data->mtxA[1][2];
-                        u.z = av_system_mathutil_data->mtxA[2][2];
-                        mathutil_vec_cross_prod(&nrm, &u, &w);
-                        bad = !float_is_finite(mathutil_vec_normalize_len(&w));
-                        mathutil_vec_cross_prod(&w, &nrm, &u);
-                        bad |= !float_is_finite(mathutil_vec_normalize_len(&u));
+                        forward_axis.x = av_system_mathutil_data->mtxA[0][2];
+                        forward_axis.y = av_system_mathutil_data->mtxA[1][2];
+                        forward_axis.z = av_system_mathutil_data->mtxA[2][2];
+                        mathutil_vec_cross_prod(&normal, &forward_axis, &side_axis);
+                        bad = !float_is_finite(mathutil_vec_normalize_len(&side_axis));
+                        mathutil_vec_cross_prod(&side_axis, &normal, &forward_axis);
+                        bad |= !float_is_finite(mathutil_vec_normalize_len(&forward_axis));
                         if (!bad) {
-                            m = av_system_mathutil_data->mtxA[0];
-                            m[0] = w.x;
-                            m[1] = nrm.x;
-                            m[2] = u.x;
-                            m[4] = w.y;
-                            m[5] = nrm.y;
-                            m[6] = u.y;
-                            m[8] = w.z;
-                            m[9] = nrm.z;
-                            m[10] = u.z;
+                            mtx = av_system_mathutil_data->mtxA[0];
+                            mtx[0] = side_axis.x;
+                            mtx[1] = normal.x;
+                            mtx[2] = forward_axis.x;
+                            mtx[4] = side_axis.y;
+                            mtx[5] = normal.y;
+                            mtx[6] = forward_axis.y;
+                            mtx[8] = side_axis.z;
+                            mtx[9] = normal.z;
+                            mtx[10] = forward_axis.z;
                         }
                     }
                 }
             }
         } else {
-            progress->restart_sect = cp;
-            progress->restart_ratio = frac;
+            progress->restart_sect = sect;
+            progress->restart_ratio = ratio;
         }
     }
 
-    x = 0.0f;
-    if (stage_get_course_id() == 10) {
-        if (cp == 0x7F || cp == 0x80 || cp == 0x81) {
-            x = -35.0f;
-            cp0 = 0x7F;
-            cp1 = 0x81;
-        } else if (cp == 0x85 || cp == 0x86 || cp == 0x87) {
-            x = -35.0f;
-            cp0 = 0x85;
-            cp1 = 0x87;
-        } else if (cp == 0x8B || cp == 0x8C || cp == 0x8D) {
-            x = -35.0f;
-            cp0 = 0x8B;
-            cp1 = 0x8D;
-        } else if (cp == 0x82 || cp == 0x83 || cp == 0x84) {
-            x = 35.0f;
-            cp0 = 0x82;
-            cp1 = 0x84;
-        } else if (cp == 0x88 || cp == 0x89 || cp == 0x8A) {
-            x = 35.0f;
-            cp0 = 0x88;
-            cp1 = 0x8A;
+    side_offset = 0.0f;
+    if (stage_get_course_id() == COURSE_INTERSECTION) {
+        if (sect == 0x7F || sect == 0x80 || sect == 0x81) {
+            side_offset = -35.0f;
+            first_sect = 0x7F;
+            last_sect = 0x81;
+        } else if (sect == 0x85 || sect == 0x86 || sect == 0x87) {
+            side_offset = -35.0f;
+            first_sect = 0x85;
+            last_sect = 0x87;
+        } else if (sect == 0x8B || sect == 0x8C || sect == 0x8D) {
+            side_offset = -35.0f;
+            first_sect = 0x8B;
+            last_sect = 0x8D;
+        } else if (sect == 0x82 || sect == 0x83 || sect == 0x84) {
+            side_offset = 35.0f;
+            first_sect = 0x82;
+            last_sect = 0x84;
+        } else if (sect == 0x88 || sect == 0x89 || sect == 0x8A) {
+            side_offset = 35.0f;
+            first_sect = 0x88;
+            last_sect = 0x8A;
         }
-        if (0.0f != x) {
-            tb = &stcoli_data->segments->checkpoints;
-            first_checkpoint = *(CourseCheckpoint **)((u8 *)tb + cp0 * sizeof(CourseSegment));
-            sb = *(CourseCheckpoint **)((u8 *)tb + cp1 * sizeof(CourseSegment));
+        if (0.0f != side_offset) {
+            checkpoint_tables = &stcoli_data->segments->checkpoints;
+            first_checkpoint = *(CourseCheckpoint **)((u8 *)checkpoint_tables + first_sect * sizeof(CourseSegment));
+            last_checkpoint = *(CourseCheckpoint **)((u8 *)checkpoint_tables + last_sect * sizeof(CourseSegment));
             mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &game_scene_work->scratchVec);
-            px = game_scene_work->scratchVec.x;
-            py = game_scene_work->scratchVec.y;
-            pz = game_scene_work->scratchVec.z;
+            pos_vx = game_scene_work->scratchVec.x;
+            pos_vy = game_scene_work->scratchVec.y;
+            pos_vz = game_scene_work->scratchVec.z;
             n1x = first_checkpoint->start_normal.x;
             n1y = first_checkpoint->start_normal.y;
             n1z = first_checkpoint->start_normal.z;
-            n2x = sb->end_normal.x;
-            n2y = sb->end_normal.y;
-            n2z = sb->end_normal.z;
+            n2x = last_checkpoint->end_normal.x;
+            n2y = last_checkpoint->end_normal.y;
+            n2z = last_checkpoint->end_normal.z;
             /* distances of the point to the two planes */
-            MATHUTIL_DOT_3(dot1, px, py, pz, n1x, n1y, n1z);
-            MATHUTIL_DOT_3(dot2, px, py, pz, n2x, n2y, n2z);
-            da = first_checkpoint->start_distance + dot1;
-            db = sb->end_distance + dot2;
-            t = da / (da + db);
-            if (t < 0.0f) {
-                t = 0.0f;
-            } else if (t > 1.0f) {
-                t = 1.0f;
+            MATHUTIL_DOT_3(dot1, pos_vx, pos_vy, pos_vz, n1x, n1y, n1z);
+            MATHUTIL_DOT_3(dot2, pos_vx, pos_vy, pos_vz, n2x, n2y, n2z);
+            start_dist = first_checkpoint->start_distance + dot1;
+            end_dist = last_checkpoint->end_distance + dot2;
+            between = start_dist / (start_dist + end_dist);
+            if (between < 0.0f) {
+                between = 0.0f;
+            } else if (between > 1.0f) {
+                between = 1.0f;
             }
-            x = x - (f64)(x * PPC_FABS((2.0f * t) - 1.0f));
+            side_offset = side_offset - (f64)(side_offset * PPC_FABS((2.0f * between) - 1.0f));
         }
     }
-    mathutil_mtxA_translate_xyz(x, (mode_current == MD_STORY && !(car->flags & 0x400)) ? 0.1f : 1.0f, 0.0f);
+    mathutil_mtxA_translate_xyz(side_offset, (mode_current == MD_STORY && !(car->flags & 0x400)) ? 0.1f : 1.0f, 0.0f);
 }
 
 /* fzgx:end car_calc_mtxA_from_course_pos */
@@ -5130,180 +5131,180 @@ static inline f32 car_branch_point_dist_sq(Vec3 *pos, Vec3 *out_pos) {
 }
 
 void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
-    CarProgress *p;
-    CarProgress *q;
+    CarProgress *progress;
+    CarProgress *restart;
     s32 count;
-    s32 keep;
-    s8 dir;
+    s32 keep_restart;
+    s8 line_direction;
     s32 use_followed;
     s32 warp;
     s32 i;
-    s32 idx;
-    s32 r;
+    s32 sect;
+    s32 found_sect;
     s32 branch;
     s32 best;
     s32 changed;
     s32 below;
     s32 belowPrev;
-    CourseSegment *tbl;
+    CourseSegment *segments;
     CourseSegment *segment;
-    CourseCheckpoint *sb;
-    CourseCheckpoint *sa;
+    CourseCheckpoint *nearest_checkpoint;
+    CourseCheckpoint *followed_checkpoint;
     ColiState *frame;
-    f32 *m;
-    f32 a;
-    f32 b;
-    f32 diff;
+    f32 *mtx;
+    f32 followed_dist;
+    f32 nearest_dist;
+    f32 skipped_dist;
     f32 bestDist;
-    f32 prev;
-    f32 cur;
-    f32 za;
-    f32 zb;
-    f32 t;
-    f32 fa;
-    f32 fb;
+    f32 prev_distance;
+    f32 distance;
+    f32 line_dist;
+    f32 prev_line_dist;
+    f32 frame_part;
+    f32 dist_after;
+    f32 dist_before;
     f32 dot;
-    f32 frac;
-    f32 frac2;
-    Vec3 pt;
-    Vec3 pt2;
+    f32 branch_ratio;
+    f32 followed_ratio;
+    Vec3 branch_point;
+    Vec3 followed_point;
     f32 bestDist2;
 
-    p = car->progress;
-    dir = 0;
-    if (p != NULL && stcoli_data != NULL && (count = stcoli_data->segment_count) != 0) {
-    if (p->needs_sect_search != 0) {
-        p->prev_pos = car->pos;
+    progress = car->progress;
+    line_direction = 0;
+    if (progress != NULL && stcoli_data != NULL && (count = stcoli_data->segment_count) != 0) {
+    if (progress->needs_sect_search != 0) {
+        progress->prev_pos = car->pos;
     }
     if (reset != 0) {
-        keep = 0;
+        keep_restart = 0;
         use_followed = 1;
     } else if (car->flags2 & 8) {
-        keep = car->flags & 2;
+        keep_restart = car->flags & 2;
         use_followed = car->ground_proximity > 0.0f;
     } else {
-        keep = 1;
+        keep_restart = 1;
         use_followed = 0;
     }
     warp = 0;
-    if (reset == 0 && !(car->flags & 0x10000) && p->lap_times[0].frames < 360000 && race != NULL &&
+    if (reset == 0 && !(car->flags & 0x10000) && progress->lap_times[0].frames < 360000 && race != NULL &&
         race->race_frames != 0) {
-        p->lap_times[0].frames++;
+        progress->lap_times[0].frames++;
     }
 
-    if (*p->sects < 0) {
-        p->followed_pos = p->restart_pos;
-        p->followed_sects[0] = p->restart_sect;
-        p->followed_ratios[0] = p->restart_ratio;
-        if (p->followed_sects[0] < 0) {
-            p->followed_sects[0] = 0;
+    if (*progress->sects < 0) {
+        progress->followed_pos = progress->restart_pos;
+        progress->followed_sects[0] = progress->restart_sect;
+        progress->followed_ratios[0] = progress->restart_ratio;
+        if (progress->followed_sects[0] < 0) {
+            progress->followed_sects[0] = 0;
         }
-        if (p->needs_sect_search != 0) {
-            p->followed_pos = car->pos;
-            if (stage_get_course_id() == 0x2A) {
-                p->followed_sects[0] = coli_find_nearest_sect(&p->followed_pos, p->followed_ratios);
+        if (progress->needs_sect_search != 0) {
+            progress->followed_pos = car->pos;
+            if (stage_get_course_id() == COURSE_STORY_6) {
+                progress->followed_sects[0] = coli_find_nearest_sect(&progress->followed_pos, progress->followed_ratios);
             } else {
-                p->followed_sects[0] = coli_find_sect_near_start(&p->followed_pos, p->followed_ratios);
+                progress->followed_sects[0] = coli_find_sect_near_start(&progress->followed_pos, progress->followed_ratios);
             }
         }
-        p->needs_sect_search = 0;
-        keep = 0;
+        progress->needs_sect_search = 0;
+        keep_restart = 0;
         use_followed = 1;
         reset = 1;
     } else {
         if (use_followed != 0 && car->ground_sect >= 0) {
-            p->nearest_sects[0] = car->ground_sect;
-            p->nearest_ratios[0] = car->ground_ratio;
-            if (!(car->flags & 0x20000000) && p->followed_sects[0] < p->nearest_sects[0]) {
-                sa = stcoli_data->segments[p->followed_sects[0]].checkpoints;
-                sb = stcoli_data->segments[p->nearest_sects[0]].checkpoints;
-                a = sa->track_start + (p->followed_ratios[0] * (sa->track_end - sa->track_start));
-                b = sb->track_start + (p->nearest_ratios[0] * (sb->track_end - sb->track_start));
-                diff = b - a - mathutil_sqrt(mathutil_vec_distance_sq(&p->followed_pos, &car->pos));
-                if (stage_get_course_id() == 3) {
-                    if (diff > 1500.0f) {
+            progress->nearest_sects[0] = car->ground_sect;
+            progress->nearest_ratios[0] = car->ground_ratio;
+            if (!(car->flags & 0x20000000) && progress->followed_sects[0] < progress->nearest_sects[0]) {
+                followed_checkpoint = stcoli_data->segments[progress->followed_sects[0]].checkpoints;
+                nearest_checkpoint = stcoli_data->segments[progress->nearest_sects[0]].checkpoints;
+                followed_dist = followed_checkpoint->track_start + (progress->followed_ratios[0] * (followed_checkpoint->track_end - followed_checkpoint->track_start));
+                nearest_dist = nearest_checkpoint->track_start + (progress->nearest_ratios[0] * (nearest_checkpoint->track_end - nearest_checkpoint->track_start));
+                skipped_dist = nearest_dist - followed_dist - mathutil_sqrt(mathutil_vec_distance_sq(&progress->followed_pos, &car->pos));
+                if (stage_get_course_id() == COURSE_SERIAL_GAPS) {
+                    if (skipped_dist > 1500.0f) {
                         warp = 1;
                     }
-                } else if (diff > 1000.0f) {
+                } else if (skipped_dist > 1000.0f) {
                     warp = 1;
                 }
             }
-            p->followed_sects[0] = p->nearest_sects[0];
+            progress->followed_sects[0] = progress->nearest_sects[0];
         }
-        p->followed_pos = car->pos;
-        p->followed_sects[0] = coli_follow_sect_or_keep(&p->followed_pos, p->followed_ratios, p->followed_sects[0]);
+        progress->followed_pos = car->pos;
+        progress->followed_sects[0] = coli_follow_sect_or_keep(&progress->followed_pos, progress->followed_ratios, progress->followed_sects[0]);
     }
 
     if (use_followed != 0) {
-        p->sects = p->followed_sects;
-        p->sect_ratios = p->followed_ratios;
-        p->nearest_sects[0] = -1;
+        progress->sects = progress->followed_sects;
+        progress->sect_ratios = progress->followed_ratios;
+        progress->nearest_sects[0] = -1;
     } else {
-        if (stage_get_course_id() == 0x1D) {
-            p->nearest_sects[0] = coli_follow_sect(&car->pos, p->nearest_ratios, *p->sects);
-            if (p->nearest_sects[0] < 0) {
-                p->nearest_sects[0] = coli_find_nearest_sect(&car->pos, p->nearest_ratios);
+        if (stage_get_course_id() == COURSE_DOUBLE_BRANCHES) {
+            progress->nearest_sects[0] = coli_follow_sect(&car->pos, progress->nearest_ratios, *progress->sects);
+            if (progress->nearest_sects[0] < 0) {
+                progress->nearest_sects[0] = coli_find_nearest_sect(&car->pos, progress->nearest_ratios);
             }
         } else {
-            p->nearest_sects[0] = coli_find_nearest_sect(&car->pos, p->nearest_ratios);
+            progress->nearest_sects[0] = coli_find_nearest_sect(&car->pos, progress->nearest_ratios);
         }
-        if (p->nearest_sects[0] >= 0) {
-            p->sects = p->nearest_sects;
-            p->sect_ratios = p->nearest_ratios;
+        if (progress->nearest_sects[0] >= 0) {
+            progress->sects = progress->nearest_sects;
+            progress->sect_ratios = progress->nearest_ratios;
         } else {
-            p->sects = p->followed_sects;
-            p->sect_ratios = p->followed_ratios;
-            p->nearest_sects[0] = -1;
+            progress->sects = progress->followed_sects;
+            progress->sect_ratios = progress->followed_ratios;
+            progress->nearest_sects[0] = -1;
         }
     }
 
-    p->in_sect[0] = coli_check_in_sect(&car->pos, *p->sects, 0);
-    if ((idx = *p->sects) >= 0) {
+    progress->in_sect[0] = coli_check_in_sect(&car->pos, *progress->sects, 0);
+    if ((sect = *progress->sects) >= 0) {
         bestDist = 0.0f;
-        tbl = car_get_sect_table();
+        segments = car_get_sect_table();
         best = 0;
-        for (i = 1; i < tbl[idx].checkpoint_count; i++) {
-            r = coli_find_sect_on_branch(&car->pos, &frac, *p->sects, i, &pt);
-            if (r < 0) {
-                p->sects[i] = *p->sects;
-                p->sect_ratios[i] = *p->sect_ratios;
+        for (i = 1; i < segments[sect].checkpoint_count; i++) {
+            found_sect = coli_find_sect_on_branch(&car->pos, &branch_ratio, *progress->sects, i, &branch_point);
+            if (found_sect < 0) {
+                progress->sects[i] = *progress->sects;
+                progress->sect_ratios[i] = *progress->sect_ratios;
             } else {
-                p->sects[i] = r;
-                p->sect_ratios[i] = frac;
+                progress->sects[i] = found_sect;
+                progress->sect_ratios[i] = branch_ratio;
                 {
-                    f32 d = car_branch_point_dist_sq(&car->pos, &pt);
+                    f32 dist_sq = car_branch_point_dist_sq(&car->pos, &branch_point);
 
-                    if (best <= 0 || bestDist >= d) {
+                    if (best <= 0 || bestDist >= dist_sq) {
                         best = i;
-                        bestDist = d;
+                        bestDist = dist_sq;
                     }
                 }
             }
-            p->in_sect[i] = coli_check_in_sect(&car->pos, p->sects[i], i);
+            progress->in_sect[i] = coli_check_in_sect(&car->pos, progress->sects[i], i);
         }
-        p->sect_branch_count = tbl[idx].checkpoint_count;
+        progress->sect_branch_count = segments[sect].checkpoint_count;
     } else {
-        p->sect_branch_count = 0;
+        progress->sect_branch_count = 0;
     }
 
-    if ((idx = p->followed_sects[0]) >= 0) {
+    if ((sect = progress->followed_sects[0]) >= 0) {
         bestDist2 = 0.0f;
-        tbl = car_get_sect_table();
+        segments = car_get_sect_table();
         best = 0;
-        for (i = 1; i < tbl[idx].checkpoint_count; i++) {
-            r = coli_find_sect_on_branch(&car->pos, &frac2, p->followed_sects[0], i, &pt2);
-            if (r < 0) {
-                p->followed_sects[i] = p->followed_sects[0];
-                p->followed_ratios[i] = p->followed_ratios[0];
+        for (i = 1; i < segments[sect].checkpoint_count; i++) {
+            found_sect = coli_find_sect_on_branch(&car->pos, &followed_ratio, progress->followed_sects[0], i, &followed_point);
+            if (found_sect < 0) {
+                progress->followed_sects[i] = progress->followed_sects[0];
+                progress->followed_ratios[i] = progress->followed_ratios[0];
             } else {
-                p->followed_sects[i] = r;
-                p->followed_ratios[i] = frac2;
+                progress->followed_sects[i] = found_sect;
+                progress->followed_ratios[i] = followed_ratio;
                 {
-                    f32 d = car_branch_point_dist_sq(&car->pos, &pt2);
+                    f32 dist_sq = car_branch_point_dist_sq(&car->pos, &followed_point);
 
-                    if (best <= 0 || bestDist2 >= d) {
+                    if (best <= 0 || bestDist2 >= dist_sq) {
                         best = i;
-                        bestDist2 = d;
+                        bestDist2 = dist_sq;
                     }
                 }
             }
@@ -5312,99 +5313,99 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
         best = 0;
     }
 
-    if ((p->followed_sects[0] < 0 || car_is_out_of_course(car, p->followed_sects, count)) &&
-        (p->nearest_sects[0] < 0 || car_is_out_of_course(car, p->nearest_sects, count))) {
+    if ((progress->followed_sects[0] < 0 || car_is_out_of_course(car, progress->followed_sects, count)) &&
+        (progress->nearest_sects[0] < 0 || car_is_out_of_course(car, progress->nearest_sects, count))) {
         car->flags |= 0x800;
     }
 
     frame = coli_get_state();
-    if (p->nearest_sects[0] < 0 || p->nearest_sects[0] == p->followed_sects[0]) {
-        coli_calc_road_frames(p->sect_ratios[best], p->sects[best], car->curve_cache);
+    if (progress->nearest_sects[0] < 0 || progress->nearest_sects[0] == progress->followed_sects[0]) {
+        coli_calc_road_frames(progress->sect_ratios[best], progress->sects[best], car->curve_cache);
     } else {
-        coli_calc_road_frames(p->followed_ratios[0], p->followed_sects[0], car->curve_cache);
+        coli_calc_road_frames(progress->followed_ratios[0], progress->followed_sects[0], car->curve_cache);
     }
     branch = coli_find_nearest_branch(&car->pos);
-    p->branch_record_count = frame->branch_record_count;
-    p->branch = branch;
-    memcpy(&p->road, &frame->probes[branch], sizeof(ColiProbe));
+    progress->branch_record_count = frame->branch_record_count;
+    progress->branch = branch;
+    memcpy(&progress->road, &frame->probes[branch], sizeof(ColiProbe));
 
     if (!(car->flags & 0x20002)) {
         mathutil_mtxA_push();
         mathutil_mtxA_set_3x3(car->body_mtx);
-        m = &mathutilData->mtxA[0][0];
+        mtx = &mathutilData->mtxA[0][0];
         {
             f32 z;
             f32 y;
             f32 x;
 
-            z = m[10];
+            z = mtx[10];
             z *= -1.0f;
-            y = m[6];
+            y = mtx[6];
             y *= -1.0f;
-            x = m[2];
+            x = mtx[2];
             x *= -1.0f;
             car_set_vec(&game_scene_work->scratchVec, x, y, z);
         }
-        dot = mathutil_vec_dot_prod(&p->road.forward, &game_scene_work->scratchVec);
+        dot = mathutil_vec_dot_prod(&progress->road.forward, &game_scene_work->scratchVec);
         if (0.0f > dot) {
-            p->reverse_timer++;
+            progress->reverse_timer++;
         } else {
-            p->reverse_timer--;
+            progress->reverse_timer--;
         }
         mathutil_mtxA_pop();
     } else {
-        p->reverse_timer--;
+        progress->reverse_timer--;
     }
-    p->reverse_changed = 0;
-    if (p->reverse_timer >= 30) {
-        if (p->is_reverse == 0) {
-            p->is_reverse = 1;
-            p->reverse_changed = 1;
+    progress->reverse_changed = 0;
+    if (progress->reverse_timer >= 30) {
+        if (progress->is_reverse == 0) {
+            progress->is_reverse = 1;
+            progress->reverse_changed = 1;
         }
-        p->reverse_timer = 30;
-    } else if (p->reverse_timer <= 0) {
-        if (p->is_reverse != 0) {
-            p->is_reverse = 0;
-            p->reverse_changed = 1;
+        progress->reverse_timer = 30;
+    } else if (progress->reverse_timer <= 0) {
+        if (progress->is_reverse != 0) {
+            progress->is_reverse = 0;
+            progress->reverse_changed = 1;
         }
-        p->reverse_timer = 0;
+        progress->reverse_timer = 0;
     }
 
     if (!(car->flags & 0x08000000)) {
-        prev = p->lap_distance;
-        p->course_length = *stcoli_data->length;
-        if (p->followed_sects[0] < 0) {
-            p->lap_distance = 0.0f;
-            prev = 0.0f;
+        prev_distance = progress->lap_distance;
+        progress->course_length = *stcoli_data->length;
+        if (progress->followed_sects[0] < 0) {
+            progress->lap_distance = 0.0f;
+            prev_distance = 0.0f;
         } else {
-            if (p->followed_sects[branch] < 0) {
+            if (progress->followed_sects[branch] < 0) {
                 branch = 0;
             }
-            sa = &car_get_sect_table()[p->followed_sects[branch]].checkpoints[branch];
-            p->lap_distance = sa->track_start + (p->followed_ratios[branch] * (sa->track_end - sa->track_start));
+            followed_checkpoint = &car_get_sect_table()[progress->followed_sects[branch]].checkpoints[branch];
+            progress->lap_distance = followed_checkpoint->track_start + (progress->followed_ratios[branch] * (followed_checkpoint->track_end - followed_checkpoint->track_start));
         }
-        cur = p->lap_distance;
-        changed = car_has_new_line_crossing(p);
+        distance = progress->lap_distance;
+        changed = car_has_new_line_crossing(progress);
         if (stcoli_data->is_open != 0) {
-            sa = car_get_sect_table()[0].checkpoints;
-            if (changed != 0 || (PPC_FABS(cur) < 50.0 && PPC_FABS(prev) < 50.0)) {
-                za = car->pos.z;
-                zb = p->prev_pos.z;
-                below = za < 0.0f;
-                belowPrev = zb < 0.0f;
+            followed_checkpoint = car_get_sect_table()[0].checkpoints;
+            if (changed != 0 || (PPC_FABS(distance) < 50.0 && PPC_FABS(prev_distance) < 50.0)) {
+                line_dist = car->pos.z;
+                prev_line_dist = progress->prev_pos.z;
+                below = line_dist < 0.0f;
+                belowPrev = prev_line_dist < 0.0f;
                 if (below && !belowPrev) {
-                    if (-1.0f < car->pos.y - sa->start.y || -1.0f < p->prev_pos.y - sa->start.y ||
-                        stage_get_course_id() == 0x21 || stage_get_course_id() == 0x29) {
-                        dir = 1;
+                    if (-1.0f < car->pos.y - followed_checkpoint->start.y || -1.0f < progress->prev_pos.y - followed_checkpoint->start.y ||
+                        stage_get_course_id() == COURSE_CYLINDER_WAVE || stage_get_course_id() == COURSE_STORY_5) {
+                        line_direction = 1;
                     }
                 } else if (!below && belowPrev) {
-                    dir = -1;
+                    line_direction = -1;
                 }
             }
-            if (dir == 0) {
+            if (line_direction == 0) {
                 segment = car_get_sect_table();
-                sb = segment[count - 1].checkpoints;
-                if (changed != 0 || (PPC_FABS(p->course_length - cur) < 50.0 && PPC_FABS(p->course_length - prev) < 50.0)) {
+                nearest_checkpoint = segment[count - 1].checkpoints;
+                if (changed != 0 || (PPC_FABS(progress->course_length - distance) < 50.0 && PPC_FABS(progress->course_length - prev_distance) < 50.0)) {
                     register f32 normal_z, normal_y, normal_x;
                     register f32 pos_z, pos_y, pos_x;
                     register f32 prev_z, prev_y, prev_x;
@@ -5413,145 +5414,145 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
                     pos_x = car->pos.x;
                     pos_y = car->pos.y;
                     pos_z = car->pos.z;
-                    prev_x = p->prev_pos.x;
-                    prev_y = p->prev_pos.y;
-                    prev_z = p->prev_pos.z;
-                    normal_x = sb->end_normal.x;
-                    normal_y = sb->end_normal.y;
-                    normal_z = sb->end_normal.z;
+                    prev_x = progress->prev_pos.x;
+                    prev_y = progress->prev_pos.y;
+                    prev_z = progress->prev_pos.z;
+                    normal_x = nearest_checkpoint->end_normal.x;
+                    normal_y = nearest_checkpoint->end_normal.y;
+                    normal_z = nearest_checkpoint->end_normal.z;
                     MATHUTIL_DOT_3(pos_dot, pos_x, pos_y, pos_z, normal_x, normal_y, normal_z);
                     MATHUTIL_DOT_3(prev_dot, prev_x, prev_y, prev_z, normal_x, normal_y, normal_z);
-                    za = sb->end_distance + pos_dot;
-                    zb = sb->end_distance + prev_dot;
-                    below = za < 0.0f;
-                    belowPrev = zb < 0.0f;
+                    line_dist = nearest_checkpoint->end_distance + pos_dot;
+                    prev_line_dist = nearest_checkpoint->end_distance + prev_dot;
+                    below = line_dist < 0.0f;
+                    belowPrev = prev_line_dist < 0.0f;
                     if (below && !belowPrev) {
-                        if (-1.0f < car->pos.y - sb->end.y || -1.0f < p->prev_pos.y - sb->end.y ||
-                            stage_get_course_id() == 0x21 || stage_get_course_id() == 0x29) {
-                            dir = 1;
+                        if (-1.0f < car->pos.y - nearest_checkpoint->end.y || -1.0f < progress->prev_pos.y - nearest_checkpoint->end.y ||
+                            stage_get_course_id() == COURSE_CYLINDER_WAVE || stage_get_course_id() == COURSE_STORY_5) {
+                            line_direction = 1;
                         }
                     } else if (!below && belowPrev) {
-                        dir = -1;
+                        line_direction = -1;
                     }
                 }
             }
         } else {
-            sa = car_get_sect_table()[0].checkpoints;
-            if (changed != 0 || ((cur < 50.0f || p->course_length - cur < 50.0f) &&
-                                 (prev < 50.0f || p->course_length - prev < 50.0f))) {
-                za = car->pos.z;
-                zb = p->prev_pos.z;
-                below = za < 0.0f;
-                belowPrev = zb < 0.0f;
+            followed_checkpoint = car_get_sect_table()[0].checkpoints;
+            if (changed != 0 || ((distance < 50.0f || progress->course_length - distance < 50.0f) &&
+                                 (prev_distance < 50.0f || progress->course_length - prev_distance < 50.0f))) {
+                line_dist = car->pos.z;
+                prev_line_dist = progress->prev_pos.z;
+                below = line_dist < 0.0f;
+                belowPrev = prev_line_dist < 0.0f;
                 if (below && !belowPrev) {
-                    if (-1.0f < car->pos.y - sa->start.y || -1.0f < p->prev_pos.y - sa->start.y ||
-                        stage_get_course_id() == 0x21) {
-                        dir = 1;
+                    if (-1.0f < car->pos.y - followed_checkpoint->start.y || -1.0f < progress->prev_pos.y - followed_checkpoint->start.y ||
+                        stage_get_course_id() == COURSE_CYLINDER_WAVE) {
+                        line_direction = 1;
                     }
                 } else if (!below && belowPrev) {
-                    dir = -1;
+                    line_direction = -1;
                 }
             }
         }
 
-        if (dir != 0 && !(car->flags & 0x10000) && (car->flags2 & 8) && p->restart_sect >= 0) {
-            t = 0.0f;
-            if (dir > 0) {
-                p->line_cross_count++;
+        if (line_direction != 0 && !(car->flags & 0x10000) && (car->flags2 & 8) && progress->restart_sect >= 0) {
+            frame_part = 0.0f;
+            if (line_direction > 0) {
+                progress->line_cross_count++;
             } else {
-                p->line_cross_count--;
+                progress->line_cross_count--;
             }
-            if (p->line_cross_count > 10000) {
-                p->line_cross_count = 10000;
+            if (progress->line_cross_count > 10000) {
+                progress->line_cross_count = 10000;
             }
-            if (p->line_cross_count < -1) {
-                p->line_cross_count = -1;
+            if (progress->line_cross_count < -1) {
+                progress->line_cross_count = -1;
             }
-            if (p->lap - p->line_cross_count > 1) {
-                p->line_cross_count = p->lap - 1;
+            if (progress->lap - progress->line_cross_count > 1) {
+                progress->line_cross_count = progress->lap - 1;
             }
-            if (p->lap < p->line_cross_count) {
-                p->lap = p->line_cross_count;
-                if (p->line_cross_count != 0) {
-                    fa = PPC_FABS(za);
-                    fb = PPC_FABS(zb);
-                    t = fb / (fa + fb);
-                    if (!float_is_finite(t)) {
-                        t = 0.0f;
-                    } else if (t < 0.0f) {
-                        t = 0.0f;
-                    } else if (t > 1.0f) {
-                        t = 1.0f;
+            if (progress->lap < progress->line_cross_count) {
+                progress->lap = progress->line_cross_count;
+                if (progress->line_cross_count != 0) {
+                    dist_after = PPC_FABS(line_dist);
+                    dist_before = PPC_FABS(prev_line_dist);
+                    frame_part = dist_before / (dist_after + dist_before);
+                    if (!float_is_finite(frame_part)) {
+                        frame_part = 0.0f;
+                    } else if (frame_part < 0.0f) {
+                        frame_part = 0.0f;
+                    } else if (frame_part > 1.0f) {
+                        frame_part = 1.0f;
                     }
-                    if (p->lap_times[0].frames < 360000) {
-                        p->lap_times[0].frames--;
-                        p->lap_times[0].frac += t;
+                    if (progress->lap_times[0].frames < 360000) {
+                        progress->lap_times[0].frames--;
+                        progress->lap_times[0].frac += frame_part;
                     } else {
-                        p->lap_times[0].frames = 360000;
-                        p->lap_times[0].frac = 0.0f;
+                        progress->lap_times[0].frames = 360000;
+                        progress->lap_times[0].frac = 0.0f;
                     }
-                    if (p->lap_times[0].frac >= 1.0f) {
-                        p->lap_times[0].frac -= 1.0f;
-                        p->lap_times[0].frames++;
+                    if (progress->lap_times[0].frac >= 1.0f) {
+                        progress->lap_times[0].frac -= 1.0f;
+                        progress->lap_times[0].frames++;
                     }
-                    car_calc_time_fields(&p->lap_times[0]);
+                    car_calc_time_fields(&progress->lap_times[0]);
                 }
-                car_copy_time(&p->lap_times[8], &p->lap_times[7], 0, 0);
-                car_copy_time(&p->lap_times[7], &p->lap_times[6], 0, 0);
-                car_copy_time(&p->lap_times[6], &p->lap_times[5], 0, 0);
-                car_copy_time(&p->lap_times[5], &p->lap_times[4], 0, 0);
-                car_copy_time(&p->lap_times[4], &p->lap_times[3], 0, 0);
-                car_copy_time(&p->lap_times[3], &p->lap_times[2], 0, 0);
-                car_copy_time(&p->lap_times[2], &p->lap_times[1], 0, 0);
-                car_copy_time(&p->lap_times[1], &p->lap_times[0], 0, 0);
-                if ((p->best_lap_time.frames == 0 && 0.0f == p->best_lap_time.frac) ||
-                    p->lap_times[0].frames < p->best_lap_time.frames ||
-                    (p->lap_times[0].frames == p->best_lap_time.frames && p->lap_times[0].frac < p->best_lap_time.frac)) {
-                    car_copy_time(&p->best_lap_time, &p->lap_times[0], 0, 0);
-                    p->best_lap_index = p->lap > 0 ? p->lap - 1 : 0;
+                car_copy_time(&progress->lap_times[8], &progress->lap_times[7], 0, 0);
+                car_copy_time(&progress->lap_times[7], &progress->lap_times[6], 0, 0);
+                car_copy_time(&progress->lap_times[6], &progress->lap_times[5], 0, 0);
+                car_copy_time(&progress->lap_times[5], &progress->lap_times[4], 0, 0);
+                car_copy_time(&progress->lap_times[4], &progress->lap_times[3], 0, 0);
+                car_copy_time(&progress->lap_times[3], &progress->lap_times[2], 0, 0);
+                car_copy_time(&progress->lap_times[2], &progress->lap_times[1], 0, 0);
+                car_copy_time(&progress->lap_times[1], &progress->lap_times[0], 0, 0);
+                if ((progress->best_lap_time.frames == 0 && 0.0f == progress->best_lap_time.frac) ||
+                    progress->lap_times[0].frames < progress->best_lap_time.frames ||
+                    (progress->lap_times[0].frames == progress->best_lap_time.frames && progress->lap_times[0].frac < progress->best_lap_time.frac)) {
+                    car_copy_time(&progress->best_lap_time, &progress->lap_times[0], 0, 0);
+                    progress->best_lap_index = progress->lap > 0 ? progress->lap - 1 : 0;
                 }
-                car_sum_times(&p->total_time, &p->total_time, &p->lap_times[0]);
-                car_clear_time((void *)&p->lap_times[0], 0);
-                p->lap_times[0].frac = 1.0f - t;
-                if (p->lap_times[0].frac >= 1.0f) {
-                    p->lap_times[0].frac -= 1.0f;
-                    p->lap_times[0].frames++;
+                car_sum_times(&progress->total_time, &progress->total_time, &progress->lap_times[0]);
+                car_clear_time((void *)&progress->lap_times[0], 0);
+                progress->lap_times[0].frac = 1.0f - frame_part;
+                if (progress->lap_times[0].frac >= 1.0f) {
+                    progress->lap_times[0].frac -= 1.0f;
+                    progress->lap_times[0].frames++;
                 }
-                p->gate_mask = -1;
+                progress->gate_mask = -1;
                 car->flags |= 0x40000;
             }
         }
-        if (p->lap == p->line_cross_count) {
-            coli_pass_time_extension_gate(&car->pos, &car->prev_pos, &p->gate_mask);
+        if (progress->lap == progress->line_cross_count) {
+            coli_pass_time_extension_gate(&car->pos, &car->prev_pos, &progress->gate_mask);
         }
-        car_calc_time_fields(&p->lap_times[0]);
-        car_sum_times(&p->race_time, &p->total_time, &p->lap_times[0]);
+        car_calc_time_fields(&progress->lap_times[0]);
+        car_sum_times(&progress->race_time, &progress->total_time, &progress->lap_times[0]);
         if (stcoli_data->is_open != 0) {
-            p->race_distance = p->lap_distance;
+            progress->race_distance = progress->lap_distance;
         } else {
-            p->race_distance = p->lap_distance + (p->course_length * p->line_cross_count);
+            progress->race_distance = progress->lap_distance + (progress->course_length * progress->line_cross_count);
         }
     }
 
-    if (warp != 0 && dir >= 0) {
+    if (warp != 0 && line_direction >= 0) {
         car_phys_crash(car);
     }
     if (car->flags2 & 8) {
-        p->prev_pos = car->pos;
+        progress->prev_pos = car->pos;
     }
-    if (!(car->flags & 0x800) && warp == 0 && keep == 0 && (q = car->progress) != NULL) {
+    if (!(car->flags & 0x800) && warp == 0 && keep_restart == 0 && (restart = car->progress) != NULL) {
         for (i = 0; i < 4; i++) {
-            q->restart_sects[i] = q->sects[i];
-            q->restart_ratios[i] = q->sect_ratios[i];
+            restart->restart_sects[i] = restart->sects[i];
+            restart->restart_ratios[i] = restart->sect_ratios[i];
         }
-        q->restart_sect = car->ground_sect;
-        q->restart_ratio = car->ground_ratio;
-        q->restart_pos = car->pos;
-        q->restart_lap = q->lap;
-        q->restart_line_cross_count = q->line_cross_count;
+        restart->restart_sect = car->ground_sect;
+        restart->restart_ratio = car->ground_ratio;
+        restart->restart_pos = car->pos;
+        restart->restart_lap = restart->lap;
+        restart->restart_line_cross_count = restart->line_cross_count;
     }
     if (reset != 0) {
-        p->restart_sect = -1;
+        progress->restart_sect = -1;
     }
     }
 }
@@ -5640,15 +5641,15 @@ void car_update_ranking(RaceState *race) {
     s32 group[30];
     f32 keys[30];
     CarBody *bodies;
-    CarProgress *p;
+    CarProgress *progress;
     s32 i;
-    s32 g;
+    s32 group_index;
     s8 best;
     s32 j;
-    s8 k;
+    s8 sorted_count;
     f32 ratio;
-    CarProgress *q;
-    s32 m;
+    CarProgress *road_progress;
+    s32 body_index;
 
     /* retail tests the course word signed (cmpwi), though globals.h types it u32 */
     if (stcoli_data != NULL && stcoli_data->segment_count != 0) {
@@ -5674,30 +5675,30 @@ void car_update_ranking(RaceState *race) {
             race->goal_racer_count = car_goal_count;
         }
 
-        k = 0;
-        for (g = 0; g < 4; g++) {
-            start[g] = k;
+        sorted_count = 0;
+        for (group_index = 0; group_index < 4; group_index++) {
+            start[group_index] = sorted_count;
             for (i = 0; i < car_body_count; i++) {
-                if (group[i] == g) {
+                if (group[i] == group_index) {
                     s8 car_index = car_index_at_rank[i];
-                    p = car_bodies[car_index].progress;
-                    if (g == 0) {
-                        keys[k] = p->total_time.frames + p->total_time.frac;
+                    progress = car_bodies[car_index].progress;
+                    if (group_index == 0) {
+                        keys[sorted_count] = progress->total_time.frames + progress->total_time.frac;
                     } else {
-                        keys[k] = p->race_distance;
+                        keys[sorted_count] = progress->race_distance;
                     }
-                    car_indexes[k++] = car_index;
+                    car_indexes[sorted_count++] = car_index;
                 }
             }
-            end[g] = k;
+            end[group_index] = sorted_count;
         }
 
-        for (g = 0; g < 4; g++) {
-            for (i = start[g]; i < end[g]; i++) {
+        for (group_index = 0; group_index < 4; group_index++) {
+            for (i = start[group_index]; i < end[group_index]; i++) {
                 f32 bestKey = keys[i];
                 best = i;
-                for (j = i + 1; j < end[g]; j++) {
-                    if (g == 0) {
+                for (j = i + 1; j < end[group_index]; j++) {
+                    if (group_index == 0) {
                         if (bestKey > keys[j]) {
                             bestKey = keys[j];
                             best = j;
@@ -5723,12 +5724,12 @@ void car_update_ranking(RaceState *race) {
         for (i = 0; i < car_body_count; i++) {
             s8 car_index = car_index_at_rank[i];
             bodies = &car_bodies[car_index];
-            p = bodies->progress;
-            p->rank = i;
+            progress = bodies->progress;
+            progress->rank = i;
             car_rank_of_index[car_index] = i;
             if (race != NULL) {
                 race->rank_order[i] = car_index;
-                race->records[i] = p;
+                race->records[i] = progress;
             }
         }
 
@@ -5747,34 +5748,34 @@ void car_update_ranking(RaceState *race) {
             }
         }
 
-        for (m = 0; m < car_body_count; m++, bodies++) {
-            q = bodies->progress;
+        for (body_index = 0; body_index < car_body_count; body_index++, bodies++) {
+            road_progress = bodies->progress;
             mathutil_mtxA_set_3x3(bodies->body_mtx);
             mathutil_mtxA_set_translate(&bodies->pos);
             mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
-            mathutil_mtxA_from_mtx(q->road.mtx);
+            mathutil_mtxA_from_mtx(road_progress->road.mtx);
             mathutil_mtxA_rigid_invert();
-            if (q->road.m_search & 0x02200000) {
+            if (road_progress->road.m_search & 0x02200000) {
                 ratio = 1.0f;
             } else {
-                ratio = q->road.scale.y / q->road.scale.x;
+                ratio = road_progress->road.scale.y / road_progress->road.scale.x;
                 if (ratio < 0.05) {
                     ratio = 0.0f;
                 }
             }
             mathutil_mtxA_mult_right(av_system_mathutil_data->scratchMtx);
-            q->yaw_on_road = mathutil_mtxA_get_z_axis_yaw();
-            if ((q->road.m_search & 0x02200000) || ratio == 0.0f) {
-                q->road_width = q->road.road_flat_width;
-                q->rel_xpos = av_system_mathutil_data->mtxA[0][3];
-            } else if (q->road.m_search & 0x01800000) {
+            road_progress->yaw_on_road = mathutil_mtxA_get_z_axis_yaw();
+            if ((road_progress->road.m_search & 0x02200000) || ratio == 0.0f) {
+                road_progress->road_width = road_progress->road.road_flat_width;
+                road_progress->rel_xpos = av_system_mathutil_data->mtxA[0][3];
+            } else if (road_progress->road.m_search & 0x01800000) {
                 Vec3 b;
                 Vec3 a;
                 f32 ang;
 
-                q->road_width = 1.5707963705062866 * (q->road.hcylin * (q->road.scale.x + q->road.scale.y));
+                road_progress->road_width = 1.5707963705062866 * (road_progress->road.hcylin * (road_progress->road.scale.x + road_progress->road.scale.y));
                 {
-                    f32 y = -0.5f * q->road.scale.y;
+                    f32 y = -0.5f * road_progress->road.scale.y;
                     a.x = 0.0f;
                     a.z = 0.0f;
                     a.y = y;
@@ -5783,11 +5784,11 @@ void car_update_ranking(RaceState *race) {
                 {
                     f64 s = sign_of(b.x);
                     ang = s * mathutil_acos(mathutil_vec_cos_between_unchecked(&a, &b));
-                    if (q->road.m_search & 1) {
+                    if (road_progress->road.m_search & 1) {
                         ang = sign_of(ang) * (32768.0 - PPC_FABS(ang));
                     }
                 }
-                q->rel_xpos = q->road_width * (ang / (65536.0f * q->road.hcylin));
+                road_progress->rel_xpos = road_progress->road_width * (ang / (65536.0f * road_progress->road.hcylin));
             } else {
                 Vec3 b;
                 Vec3 a;
@@ -5799,44 +5800,44 @@ void car_update_ranking(RaceState *race) {
                 f32 edge;
 
                 scale = 2.1415927f * ratio;
-                q->road_width = (1.0f + scale) * (q->road.road_flat_width - q->road.capsule_flat_width);
+                road_progress->road_width = (1.0f + scale) * (road_progress->road.road_flat_width - road_progress->road.capsule_flat_width);
                 {
-                    f32 y = -0.5f * q->road.capsule_diameter;
+                    f32 y = -0.5f * road_progress->road.capsule_diameter;
                     a.x = 0.0f;
                     a.z = 0.0f;
                     a.y = y;
                 }
                 psvec_set(&b, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
                 dist = PPC_FABS(b.x);
-                half = 0.5f * q->road.capsule_flat_width;
+                half = 0.5f * road_progress->road.capsule_flat_width;
                 if (dist <= half) {
-                    width = 2.0f * q->road.capsule_flat_width;
-                    q->road_width += width;
-                    if ((b.y >= 0.0f) ^ (q->road.m_search & 1)) {
-                        edge = 0.5f * q->road_width;
+                    width = 2.0f * road_progress->road.capsule_flat_width;
+                    road_progress->road_width += width;
+                    if ((b.y >= 0.0f) ^ (road_progress->road.m_search & 1)) {
+                        edge = 0.5f * road_progress->road_width;
                         dist = edge - dist;
                     }
                     if (b.x < 0.0f) {
                         dist = -dist;
                     }
-                    q->rel_xpos = dist;
+                    road_progress->rel_xpos = dist;
                 } else {
                     b.x = (b.x < 0.0f) ? b.x + half : b.x - half;
                     {
                         f64 s = sign_of(b.x);
                         ang = s * mathutil_acos(mathutil_vec_cos_between_unchecked(&a, &b));
-                        if (q->road.m_search & 1) {
+                        if (road_progress->road.m_search & 1) {
                             ang = sign_of(ang) * (32768.0 - PPC_FABS(ang));
                         }
                     }
-                    q->rel_xpos = 0.5 * ((ang / 32768.0f) * q->road_width);
-                    if (q->rel_xpos < 0.0f) {
-                        q->rel_xpos -= half;
+                    road_progress->rel_xpos = 0.5 * ((ang / 32768.0f) * road_progress->road_width);
+                    if (road_progress->rel_xpos < 0.0f) {
+                        road_progress->rel_xpos -= half;
                     } else {
-                        q->rel_xpos += half;
+                        road_progress->rel_xpos += half;
                     }
-                    width = 2.0f * q->road.capsule_flat_width;
-                    q->road_width += width;
+                    width = 2.0f * road_progress->road.capsule_flat_width;
+                    road_progress->road_width += width;
                 }
             }
         }

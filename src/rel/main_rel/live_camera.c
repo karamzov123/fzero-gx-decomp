@@ -1,3 +1,4 @@
+#include "game/course_id.h"
 #include "game/replay_event_names.h"
 #include "game/inline_math.h"
 #include "game/mtx34.h"
@@ -1348,7 +1349,7 @@ static void live_camera_override_next_shot(LiveCamera *camera) {
         obj = car_get_progress(camera->car_index);
         if (obj != 0) {
             if (obj->road.m_search & 0x01000000) {
-                if ((obj->road.m_search & 1) && stage_get_course_id() != 35)
+                if ((obj->road.m_search & 1) && stage_get_course_id() != COURSE_SPIRAL)
                     return;
                 if (effect_rand15() % 2)
                     camera->next_shot = 1;
@@ -1356,7 +1357,7 @@ static void live_camera_override_next_shot(LiveCamera *camera) {
                     camera->next_shot = 3;
                 camera->flags &= 0xFFDFFFFF;
             }
-            if (stage_get_course_id() != 11)
+            if (stage_get_course_id() != COURSE_MOBIUS_RING)
                 return;
             if (9350.0f < obj->lap_distance)
                 return;
@@ -1635,7 +1636,7 @@ void live_camera_load_data(void) {
     load_read(&file, live_camera_table, size, 0);
     load_close(&file);
 
-    if (stage_get_course_id() == 50) {
+    if (stage_get_course_id() == COURSE_WINNING) {
         av_file_change_dir(live_camera_str_parent_dir);
         return;
     }
@@ -2733,7 +2734,7 @@ void live_camera_preload_data(s32 course_id) {
             load_queue_file(buf, 1);
         }
     }
-    if (course_id == 0x32) {
+    if (course_id == COURSE_WINNING) {
         av_file_change_dir(live_camera_str_parent_dir);
         return;
     }

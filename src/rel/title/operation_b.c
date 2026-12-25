@@ -1,3 +1,4 @@
+#include "game/course_id.h"
 #include "rel/main_rel/sel_static_disp_c_api.h"
 #include "rel/main_rel/sel_static_disp_b_api.h"
 #include "rel/main_rel/font_api.h"
@@ -24,7 +25,7 @@ extern u8 result_mode;
 
 extern void game_init_race_state(RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course_or_cup, u8 next_game_mode, u8 racers, u32 flags);
 
-u8 title_ranking_last_course = 36;
+u8 title_ranking_last_course = COURSE_SONIC_OVAL;
 
 u8 title_ranking_course = 0;
 s32 title_ranking_start_timer = 0;

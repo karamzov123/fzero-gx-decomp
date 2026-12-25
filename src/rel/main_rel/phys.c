@@ -1,3 +1,4 @@
+#include "game/course_id.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "game/main_rel/live_camera_types.h"
@@ -1978,7 +1979,7 @@ void phys_copy_placements(void) {
 
     if (stcoli_data->story_object_count > 0) {
         story = stcoli_data->story_objects;
-        if (stage_get_course_id() == 37) {
+        if (stage_get_course_id() == COURSE_STORY_1) {
             group = (mode_current == MD_STORY) ? (u8)story_progress.difficulty : 0;
             for (j = 0; j < stcoli_data->story_object_count; j++, story++) {
                 if ((story->group & 0xFU) == group) {
@@ -2127,7 +2128,7 @@ void phys_init(void) {
         break;
     }
     phys_count_etank_placements();
-    if (stage_get_course_id() == 37) {
+    if (stage_get_course_id() == COURSE_STORY_1) {
         phys_flag0_count = phys_count_story_placements();
         phys_rock_count = 0;
     } else {

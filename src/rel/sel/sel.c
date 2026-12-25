@@ -1,3 +1,4 @@
+#include "game/course_id.h"
 #include "game/flag_bit.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/spline_api.h"
@@ -1291,7 +1292,7 @@ static inline void sel_step_course_decision(void) {
     c--;
     sel_course_decide_frames = c;
     if (c == 0xb3) {
-        if (race_select.course != 0x24) {
+        if (race_select.course != COURSE_SONIC_OVAL) {
             sel_secret_course_music = 0;
         } else if (sel_secret_course_music != 0) {
             sound_se_play(0xA9000400);

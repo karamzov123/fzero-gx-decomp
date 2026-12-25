@@ -1,3 +1,4 @@
+#include "game/course_id.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "game/float_check.h"
@@ -571,7 +572,7 @@ s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags
     if (flags & 5) {
         coli_sweep_road(end, start, flags, sects, branch_record_count, ctx, curve_cache);
     }
-    if ((flags & 0x4000000) && stage_get_course_id() == 15) {
+    if ((flags & 0x4000000) && stage_get_course_id() == COURSE_CYLINDER_KNOT) {
         flags &= ~4;
     }
     if (flags & 0x705) {
@@ -647,7 +648,7 @@ s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags
             }
         }
     }
-    if ((flags & 0x3800) && (stage_get_course_id() != 10 || (*sects > 0x7E && *sects < 0x8F))) {
+    if ((flags & 0x3800) && (stage_get_course_id() != COURSE_INTERSECTION || (*sects > 0x7E && *sects < 0x8F))) {
         i = stcoli_data->first_solid_object;
         obj = stcoli_data->objects + i;
         for (; i < stcoli_data->object_count; i++, obj++) {
@@ -943,11 +944,11 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
 
 /* fzgx:begin coli_walk_to_sect */
 
-s32 coli_walk_to_sect(Vec3 *pos, f32 *ratio, s32 idx, s32 *branch, s32 strict) {
-    f32 thr;
-    f32 neg;
-    f32 a;
-    f32 b;
+s32 coli_walk_to_sect(Vec3 *pos, f32 *ratio, s32 next_sect, s32 *branch, s32 strict) {
+    f32 margin;
+    f32 min_dist;
+    f32 start_dist;
+    f32 end_dist;
     register f32 z;
     register f32 bz;
     register f32 az;
@@ -957,56 +958,56 @@ s32 coli_walk_to_sect(Vec3 *pos, f32 *ratio, s32 idx, s32 *branch, s32 strict) {
     register f32 ax;
     register f32 x;
     register f32 bx;
-    register f32 sb;
-    register f32 sa;
+    register f32 end_dot;
+    register f32 start_dot;
     s32 result;
     s32 is_open;
-    s32 i;
+    s32 step;
     s32 count;
-    s32 cur;
-    s32 n;
-    s32 first;
-    CourseSegment *segs;
+    s32 wanted_branch;
+    s32 max_steps;
+    s32 first_count;
+    CourseSegment *segments;
     CourseCheckpoint *checkpoint;
-    s32 j;
-    s32 k;
-    s32 back;
-    s32 fwd;
+    s32 sect;
+    s32 branch_index;
+    s32 after_start;
+    s32 before_end;
 
-    if (stage_get_course_id() == 25) {
-        thr = 1.7f;
+    if (stage_get_course_id() == COURSE_LATERAL_SHIFT) {
+        margin = 1.7f;
     } else {
-        thr = 0.001f;
+        margin = 0.001f;
     }
     *ratio = 0.0f;
     count = stcoli_data->segment_count;
-    segs = stcoli_data->segments;
-    if (idx < 0 || count <= idx) {
-        idx = 0;
+    segments = stcoli_data->segments;
+    if (next_sect < 0 || count <= next_sect) {
+        next_sect = 0;
     }
     result = -1;
-    cur = *branch;
+    wanted_branch = *branch;
     is_open = stcoli_data->is_open;
-    if (cur == 0) {
-        cur = 1;
+    if (wanted_branch == 0) {
+        wanted_branch = 1;
     }
-    n = 10;
+    max_steps = 10;
     if (count < 10) {
-        n = count;
+        max_steps = count;
     }
-    neg = -thr;
-    first = segs[idx].checkpoint_count;
-    for (i = 0; i < n; i++) {
-        j = (idx + count) % count;
-        if (strict != 0 && first != segs[j].checkpoint_count) {
+    min_dist = -margin;
+    first_count = segments[next_sect].checkpoint_count;
+    for (step = 0; step < max_steps; step++) {
+        sect = (next_sect + count) % count;
+        if (strict != 0 && first_count != segments[sect].checkpoint_count) {
             break;
         }
-        if (cur != 0 && segs[j].checkpoint_count <= cur) {
-            k = segs[j].checkpoint_count - 1;
+        if (wanted_branch != 0 && segments[sect].checkpoint_count <= wanted_branch) {
+            branch_index = segments[sect].checkpoint_count - 1;
         } else {
-            k = cur;
+            branch_index = wanted_branch;
         }
-        checkpoint = &segs[j].checkpoints[k];
+        checkpoint = &segments[sect].checkpoints[branch_index];
         x = pos->x;
         y = pos->y;
         z = pos->z;
@@ -1016,40 +1017,40 @@ s32 coli_walk_to_sect(Vec3 *pos, f32 *ratio, s32 idx, s32 *branch, s32 strict) {
         bx = checkpoint->end_normal.x;
         by = checkpoint->end_normal.y;
         bz = checkpoint->end_normal.z;
-        MATHUTIL_DOT_3(sa, x, y, z, ax, ay, az);
-        MATHUTIL_DOT_3(sb, x, y, z, bx, by, bz);
-        a = checkpoint->start_distance + sa;
-        b = checkpoint->end_distance + sb;
-        if (j == 0) {
-            fwd = neg <= b;
-            back = z < 0.0f;
+        MATHUTIL_DOT_3(start_dot, x, y, z, ax, ay, az);
+        MATHUTIL_DOT_3(end_dot, x, y, z, bx, by, bz);
+        start_dist = checkpoint->start_distance + start_dot;
+        end_dist = checkpoint->end_distance + end_dot;
+        if (sect == 0) {
+            before_end = min_dist <= end_dist;
+            after_start = z < 0.0f;
             if (is_open != 0) {
-                back = 1;
+                after_start = 1;
             }
-        } else if (j == count - 1) {
-            fwd = z >= 0.0f;
-            back = neg <= a;
-            if (is_open != 0 && stage_get_course_id() != 41) {
-                fwd = 1;
+        } else if (sect == count - 1) {
+            before_end = z >= 0.0f;
+            after_start = min_dist <= start_dist;
+            if (is_open != 0 && stage_get_course_id() != COURSE_STORY_5) {
+                before_end = 1;
             }
         } else {
-            fwd = neg <= b;
-            back = neg <= a;
+            before_end = min_dist <= end_dist;
+            after_start = min_dist <= start_dist;
         }
-        if (fwd == 0) {
+        if (before_end == 0) {
             if (strict != 0 && checkpoint->joins_next == 0) {
                 break;
             }
-            idx++;
-        } else if (back == 0) {
+            next_sect++;
+        } else if (after_start == 0) {
             if (strict != 0 && checkpoint->joins_previous == 0) {
                 break;
             }
-            idx--;
+            next_sect--;
         } else {
-            *branch = k;
-            result = j;
-            *ratio = a / (a + b);
+            *branch = branch_index;
+            result = sect;
+            *ratio = start_dist / (start_dist + end_dist);
             break;
         }
     }
@@ -1104,7 +1105,7 @@ f32 coli_get_sect_ratio(Vec3 *pos, s32 idx, s32 branch) {
     f32 a;
     f32 b;
 
-    if (stage_get_course_id() == 25) {
+    if (stage_get_course_id() == COURSE_LATERAL_SHIFT) {
         thresh = 1.7f;
     } else {
         thresh = 0.001f;
@@ -1306,14 +1307,14 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
         if (range[item].joins_previous && range[item].joins_next) result = 1;
         game_scene_work->coli.match_any_branch = result;
         if (ctx && game_scene_work->coli.branch_count == ctx->prev->count) {
-            if (stage_get_course_id() == 0x18) {
+            if (stage_get_course_id() == COURSE_TRIDENT) {
                 if ((index >= 2 && index <= 0x1c) ||
                     (index >= 0x1f && index <= 0x33) ||
                     (index >= 0x3a && index <= 0xa3) ||
                     (index >= 0xa7 && index <= 0xb7)) {
                     game_scene_work->coli.match_any_branch = 0;
                 }
-            } else if (stage_get_course_id() != 8) {
+            } else if (stage_get_course_id() != COURSE_LOOP_CROSS) {
                 game_scene_work->coli.match_any_branch = 0;
             }
         }
@@ -1562,7 +1563,7 @@ int coli_is_sect_range_joined(int current, int next, int limit) {
         if (!stcoli_data->segments[current].checkpoints->joins_next) {
             break;
         }
-        if (current == 0x8b && stage_get_course_id() == 3) {
+        if (current == 0x8b && stage_get_course_id() == COURSE_SERIAL_GAPS) {
             break;
         }
         current = next;
@@ -2061,13 +2062,13 @@ static inline int coli_counts_surface(TrackQuery *ctx, CourseTrackNode *node, in
     needed = node->flags & mask;
     if (needed == (needed & flags)) {
         if (ctx->prev->segments[index] == node || coli_is_sect_range_joined_within(other, id, stcoli_data->segment_count, 200.0f)) {
-            if (stage_get_course_id() == 0x10) {
+            if (stage_get_course_id() == COURSE_SPLIT_OVAL) {
                 if (id >= 0x5F && id <= 0x79 && !(other >= 0x5F && other <= 0x79)) {
                     branch = game_scene_work->coli.branch;
                     if ((branch == 1 && side == 0) || (branch == 2 && side == 1)) return 0;
                 }
                 return 1;
-            } else if (stage_get_course_id() == 0x1C) {
+            } else if (stage_get_course_id() == COURSE_SLIM_LINE_SLITS) {
                 if (id >= 0x74 && id <= 0x90) {
                     if (other < 0x74) {
                         branch = game_scene_work->coli.branch;
@@ -2323,7 +2324,7 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNo
     seen = 0;
     coli_enter_node(search_flags, seg, scale, curve_cache, time);
     has_ctx = 0;
-    if (ctx != NULL && stage_get_course_id() != 8) has_ctx = 1;
+    if (ctx != NULL && stage_get_course_id() != COURSE_LOOP_CROSS) has_ctx = 1;
     mathutil_mtxA_push();
     mathutil_mtxA_rigid_invert();
     vol = &game_scene_work->coli.volumes[game_scene_work->coli.num_volumes];
@@ -2368,7 +2369,7 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNo
         if ((-w > local_start.x && -w > local_end.x) || (w < local_start.x && w < local_end.x)) side_mask = 0;
         if (game_scene_work->coli.branch_count > 1 && local_end.y > 5.0f && local_start.y > 5.0f) side_mask &= ~0x20000000;
     }
-    if (stage_get_course_id() == 3 && game_scene_work->coli.sect >= 0x7C && game_scene_work->coli.sect <= 0x8B &&
+    if (stage_get_course_id() == COURSE_SERIAL_GAPS && game_scene_work->coli.sect >= 0x7C && game_scene_work->coli.sect <= 0x8B &&
         local_end.y > 50.0f && local_start.y > 50.0f) {
         side_mask &= ~0x20000000;
     }
@@ -2529,12 +2530,12 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNo
             scale->x = sxb;
         }
     }
-    if ((search_flags & 0x01000000) && stage_get_course_id() == 0x26 && hit == 0) {
+    if ((search_flags & 0x01000000) && stage_get_course_id() == COURSE_STORY_2 && hit == 0) {
         if (!FLAG_BIT(side_mask, 29) && local_end.x > 0.0f) coli_test_roadside_slope(end, start, seg, (void *)scale, local_end.x);
         if (!FLAG_BIT(side_mask, 31) && local_end.x <= 0.0f) coli_test_roadside_slope(end, start, seg, (void *)scale, local_end.x);
     }
     if (((side_mask | hit) & ~0x1FFFFFFFU) == ~0x1FFFFFFFU && (search_flags & 0x01000004) == 0x01000004 &&
-        game_scene_work->coli.sect == 0x6B && stage_get_course_id() == 1) {
+        game_scene_work->coli.sect == 0x6B && stage_get_course_id() == COURSE_TWIST_ROAD) {
         v = stcoli_data->segments[107].checkpoints->start;
         v.x -= 0.5f;
         if (end->x >= v.x) {
@@ -2779,7 +2780,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
     int has_ctx;
     int ok;
 
-    if (stage_get_course_id() == 36 || stage_get_course_id() == 37) {
+    if (stage_get_course_id() == COURSE_SONIC_OVAL || stage_get_course_id() == COURSE_STORY_1) {
         coli_test_modulated_road_tilted_walls(end, start, search_flags, seg, (void *)scale, ctx, curve_cache, id, time);
         return;
     }
@@ -3580,7 +3581,7 @@ void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode 
     }
     if (found != 0 && bit21 != 0) {
         course = stage_get_course_id();
-        if (course == 0x21) {
+        if (course == COURSE_CYLINDER_WAVE) {
             if ((game_scene_work->coli.sect >= 20 && game_scene_work->coli.sect <= 21) || (game_scene_work->coli.sect == 19 && 0.8f <= game_scene_work->coli.ratio) || (game_scene_work->coli.sect == 22 && 0.32f >= game_scene_work->coli.ratio)) {
                 angle = mathutil_atan2(start_local.y, start_local.x);
                 if (angle >= 0x1800 && angle <= 0x6800) game_scene_work->coli.surface_flags = 0x100000;
@@ -3591,7 +3592,7 @@ void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode 
                 if (angle >= 0x1800 && angle <= 0x6800) game_scene_work->coli.surface_flags = 0x100000;
                 }
             }
-        } else if (course == 0x23) {
+        } else if (course == COURSE_SPIRAL) {
             if (game_scene_work->coli.sect >= 91 && game_scene_work->coli.sect <= 102) {
                 u16 uangle = mathutil_atan2(start_local.y, start_local.x);
                 if (uangle >= 0x6000 && uangle <= 0xA000) game_scene_work->coli.surface_flags = 0x100000;
@@ -4101,7 +4102,7 @@ void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *
         }
         mathutil_mtxA_pop();
     }
-    if (hits != 0 && (flags & 0x200000) && stage_get_course_id() == 0x20) {
+    if (hits != 0 && (flags & 0x200000) && stage_get_course_id() == COURSE_METEOR_STREAM) {
         coli_set_capsule_surface_flags(game_scene_work);
     }
     if (!(seg->flags & 1)) {
@@ -4433,41 +4434,41 @@ int coli_find_sect_near_start(Vec3 *pos, f32 *out) {
 /* fzgx:begin coli_find_nearest_sect */
 s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio) {
     Vec3 closest;
-    Vec3 f;
-    Vec3 e;
-    Vec3 d;
+    Vec3 from_end;
+    Vec3 from_start;
+    Vec3 along;
     s32 is_open;
     s32 count;
     s32 best;
-    s16 *list;
-    s32 n;
-    s32 excl;
+    s16 *cell;
+    s32 next_entry;
+    s32 skip_lower_level;
     s32 weighted;
-    s32 id;
+    s32 sect;
     s32 i;
     s32 end;
     s32 start;
-    CourseCheckpoint *rec;
+    CourseCheckpoint *checkpoint;
     s32 inside_start;
     s32 inside_end;
     CourseSegment *seg;
-    s32 cnt;
-    s32 ix;
-    s32 iz;
+    s32 checkpoint_count;
+    s32 column;
+    s32 row;
     s16 course;
-    f32 thr;
+    f32 margin;
     f32 best_dist;
     f32 start_dist;
     f32 end_dist;
     f32 dist;
     f32 t;
-    f32 ee;
-    f32 ff;
-    f32 dd;
-    f32 de;
-    f32 wt;
+    f32 start_dist_sq;
+    f32 end_dist_sq;
+    f32 along_len_sq;
+    f32 along_dot;
+    f32 half_width;
 
-    thr = (stage_get_course_id() == 25) ? 1.7f : 0.001f;
+    margin = (stage_get_course_id() == COURSE_LATERAL_SHIFT) ? 1.7f : 0.001f;
     *out_ratio = 0.0f;
     if (!stcoli_data) {
         return -1;
@@ -4480,55 +4481,55 @@ s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio) {
     is_open = stcoli_data->is_open;
     best = -1;
     if (stcoli_data->segment_grid) {
-        ix = fpscr_floorf((pos->x - stcoli_data->grid_x) / stcoli_data->grid_width);
-        iz = fpscr_floorf((pos->z - stcoli_data->grid_z) / stcoli_data->grid_depth);
-        if (ix < 0) {
-            ix = 0;
-        } else if (ix > stcoli_data->grid_columns - 1) {
-            ix = stcoli_data->grid_columns - 1;
+        column = fpscr_floorf((pos->x - stcoli_data->grid_x) / stcoli_data->grid_width);
+        row = fpscr_floorf((pos->z - stcoli_data->grid_z) / stcoli_data->grid_depth);
+        if (column < 0) {
+            column = 0;
+        } else if (column > stcoli_data->grid_columns - 1) {
+            column = stcoli_data->grid_columns - 1;
         }
-        if (iz < 0) {
-            iz = 0;
-        } else if (iz > stcoli_data->grid_rows - 1) {
-            iz = stcoli_data->grid_rows - 1;
+        if (row < 0) {
+            row = 0;
+        } else if (row > stcoli_data->grid_rows - 1) {
+            row = stcoli_data->grid_rows - 1;
         }
-        list = stcoli_data->segment_grid[ix + iz * stcoli_data->grid_columns];
-        if (!list) {
+        cell = stcoli_data->segment_grid[column + row * stcoli_data->grid_columns];
+        if (!cell) {
             return -1;
         }
     }
     course = stage_get_course_id();
-    excl = course == 29;
-    weighted = course != 8;
-    n = 0;
+    skip_lower_level = course == COURSE_DOUBLE_BRANCHES;
+    weighted = course != COURSE_LOOP_CROSS;
+    next_entry = 0;
     for (;;) {
         if (stcoli_data->segment_grid) {
-            id = list[n];
-            if (id < 0) {
+            sect = cell[next_entry];
+            if (sect < 0) {
                 break;
             }
         } else {
-            id = n;
-            if (n >= count) {
+            sect = next_entry;
+            if (next_entry >= count) {
                 break;
             }
         }
-        n++;
-        if (excl && ((id >= 0x6B && id <= 0xDE) || (id >= 0xF2 && id <= 0x131) ||
-                     (id >= 0x13 && id <= 0x24) || id == 0x25 || id == 0xF1)) {
+        next_entry++;
+        if (skip_lower_level && ((sect >= 0x6B && sect <= 0xDE) || (sect >= 0xF2 && sect <= 0x131) ||
+                     (sect >= 0x13 && sect <= 0x24) || sect == 0x25 || sect == 0xF1)) {
             continue;
         }
-        seg = &stcoli_data->segments[id];
-        cnt = seg->checkpoint_count;
-        if (cnt > 1) {
-            end = cnt - 1;
+        seg = &stcoli_data->segments[sect];
+        checkpoint_count = seg->checkpoint_count;
+        if (checkpoint_count > 1) {
+            end = checkpoint_count - 1;
             start = 1;
         } else {
             start = 0;
             end = 0;
         }
-        rec = seg->checkpoints;
-        for (i = start; i <= end; i++, rec++) {
+        checkpoint = seg->checkpoints;
+        for (i = start; i <= end; i++, checkpoint++) {
             register f32 n1z, n1y, n1x;
             register f32 z, y, x;
             register f32 n2z, n2y, n2x;
@@ -4537,65 +4538,65 @@ s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio) {
             x = pos->x;
             y = pos->y;
             z = pos->z;
-            n1x = rec->start_normal.x;
-            n1y = rec->start_normal.y;
-            n1z = rec->start_normal.z;
-            n2x = rec->end_normal.x;
-            n2y = rec->end_normal.y;
-            n2z = rec->end_normal.z;
+            n1x = checkpoint->start_normal.x;
+            n1y = checkpoint->start_normal.y;
+            n1z = checkpoint->start_normal.z;
+            n2x = checkpoint->end_normal.x;
+            n2y = checkpoint->end_normal.y;
+            n2z = checkpoint->end_normal.z;
             MATHUTIL_DOT_3(start_dot, x, y, z, n1x, n1y, n1z);
             MATHUTIL_DOT_3(end_dot, x, y, z, n2x, n2y, n2z);
-            start_dist = rec->start_distance + start_dot;
-            end_dist = rec->end_distance + end_dot;
-            if (id == 0) {
-                inside_end = -thr <= end_dist;
+            start_dist = checkpoint->start_distance + start_dot;
+            end_dist = checkpoint->end_distance + end_dot;
+            if (sect == 0) {
+                inside_end = -margin <= end_dist;
                 inside_start = z < 0.0f;
                 if (is_open) {
                     inside_start = 1;
                 }
-            } else if (id == count - 1) {
+            } else if (sect == count - 1) {
                 inside_end = z >= 0.0f;
-                inside_start = -thr <= start_dist;
-                if (is_open && stage_get_course_id() != 41) {
+                inside_start = -margin <= start_dist;
+                if (is_open && stage_get_course_id() != COURSE_STORY_5) {
                     inside_end = 1;
                 }
             } else {
-                inside_end = -thr <= end_dist;
-                inside_start = -thr <= start_dist;
+                inside_end = -margin <= end_dist;
+                inside_start = -margin <= start_dist;
             }
             if (inside_start && inside_end) {
-                psvec_sub_vec3(&rec->end, &rec->start, &d);
-                psvec_sub_vec3(&rec->start, pos, &e);
-                de = coli_vec_dot(&d, &e);
-                dd = vec3_len_sq(&d);
-                t = -de / dd;
+                psvec_sub_vec3(&checkpoint->end, &checkpoint->start, &along);
+                psvec_sub_vec3(&checkpoint->start, pos, &from_start);
+                along_dot = coli_vec_dot(&along, &from_start);
+                along_len_sq = vec3_len_sq(&along);
+                t = -along_dot / along_len_sq;
                 if ((*(u32 *)&t & 0x7F800000) == 0x7F800000) {
-                    closest = rec->start;
-                    dist = vec3_len(&e);
+                    closest = checkpoint->start;
+                    dist = vec3_len(&from_start);
                 } else if (0.0f <= t && t <= 1.0f) {
                     f32 s = t;
-                    psvec_scale(&d, s, &game_scene_work->scratchVec);
-                    psvec_add(&e, &game_scene_work->scratchVec, &e);
-                    psvec_add(&rec->start, &game_scene_work->scratchVec, &closest);
-                    dist = vec3_len(&e);
+                    psvec_scale(&along, s, &game_scene_work->scratchVec);
+                    psvec_add(&from_start, &game_scene_work->scratchVec, &from_start);
+                    psvec_add(&checkpoint->start, &game_scene_work->scratchVec, &closest);
+                    dist = vec3_len(&from_start);
                 } else {
-                    psvec_sub_vec3(&rec->end, pos, &f);
-                    ee = vec3_len_sq(&e);
-                    ff = vec3_len_sq(&f);
-                    if (ee < ff) {
-                        closest = rec->start;
-                        dist = mathutil_sqrt(ee);
+                    psvec_sub_vec3(&checkpoint->end, pos, &from_end);
+                    start_dist_sq = vec3_len_sq(&from_start);
+                    end_dist_sq = vec3_len_sq(&from_end);
+                    if (start_dist_sq < end_dist_sq) {
+                        closest = checkpoint->start;
+                        dist = mathutil_sqrt(start_dist_sq);
                     } else {
-                        closest = rec->end;
-                        dist = mathutil_sqrt(ff);
+                        closest = checkpoint->end;
+                        dist = mathutil_sqrt(end_dist_sq);
                     }
                 }
                 if (weighted) {
-                    wt = 0.5f * rec->width;
-                    dist -= wt;
+                    half_width = 0.5f * checkpoint->width;
+                    dist -= half_width;
                 }
                 if (best < 0 || dist < best_dist) {
-                    best = id;
+                    best = sect;
                     best_dist = dist;
                     *out_ratio = start_dist / (start_dist + end_dist);
                 }
@@ -4650,7 +4651,7 @@ s32 coli_find_sect_on_branch(Vec3 *pos, f32 *out_ratio, s32 index, s32 branch, V
     register f32 dot1;
     register f32 dot0;
 
-    thr = (stage_get_course_id() == 25) ? 1.7f : 0.001f;
+    thr = (stage_get_course_id() == COURSE_LATERAL_SHIFT) ? 1.7f : 0.001f;
     *out_ratio = 0.0f;
     if (out_pos != NULL) {
         *out_pos = *pos;
@@ -4712,7 +4713,7 @@ s32 coli_find_sect_on_branch(Vec3 *pos, f32 *out_ratio, s32 index, s32 branch, V
         } else if (cur == count - 1) {
             inside_end = z >= 0.0f;
             inside_start = -thr <= start_dist;
-            if (is_open && stage_get_course_id() != 41) {
+            if (is_open && stage_get_course_id() != COURSE_STORY_5) {
                 inside_end = 1;
             }
         } else {
@@ -4858,7 +4859,7 @@ s32 coli_check_in_sect(Vec3 *pos, s32 idx, s32 branch) {
     register f32 dot_b;
     register f32 dot_a;
 
-    if (stage_get_course_id() == 25) {
+    if (stage_get_course_id() == COURSE_LATERAL_SHIFT) {
         thresh = 1.7f;
     } else {
         thresh = 0.001f;
@@ -4898,7 +4899,7 @@ s32 coli_check_in_sect(Vec3 *pos, s32 idx, s32 branch) {
     } else if (idx == count - 1) {
         ok_b = pos->z >= 0.0f;
         ok_a = -thresh <= a;
-        if (is_open && stage_get_course_id() != 41) {
+        if (is_open && stage_get_course_id() != COURSE_STORY_5) {
             ok_b = 1;
         }
     } else {
@@ -4906,7 +4907,7 @@ s32 coli_check_in_sect(Vec3 *pos, s32 idx, s32 branch) {
         ok_a = -thresh <= a;
     }
     if (!ok_a || !ok_b) {
-        if (stage_get_course_id() == 7 && idx >= 32 && idx <= 43) {
+        if (stage_get_course_id() == COURSE_AERO_DIVE && idx >= 32 && idx <= 43) {
             if (checkpoint->start.z - 0.3f <= pos->z && pos->z <= checkpoint->end.z + thresh) {
                 return idx;
             }

@@ -1,3 +1,4 @@
+#include "game/course_id.h"
 #include "dol/av.h"
 #include "rel/main_rel/camera_api.h"
 #include "dolphin/gx/GXInternal.h"
@@ -80,7 +81,7 @@ void bg_por_update(void) {
     count = camera_get_view_count();
     for (index = 0; index < count; index++) {
         camera_setup_view(index);
-        if (stage_get_course_id() == 42) {
+        if (stage_get_course_id() == COURSE_STORY_6) {
             if (game_get_submode() != SMD_GAME_COURSE_VIEW) {
                 rain_update_view(&work->rain, index, 0.0f, work->view_distance[index], 30.0f);
             }
@@ -102,7 +103,7 @@ void bg_por_draw(void) {
     work = current_background.work;
     bg_por_queue_ship_trails(work, background_get_view_count_mask());
     background_draw_common();
-    if (stage_get_course_id() == 42) {
+    if (stage_get_course_id() == COURSE_STORY_6) {
         if (game_get_submode() != SMD_GAME_COURSE_VIEW) {
             rain_draw_view(
                 &work->rain,

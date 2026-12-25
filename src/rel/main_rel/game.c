@@ -1,3 +1,4 @@
+#include "game/course_id.h"
 #include "game/flag_bit.h"
 #include "game/replay_event_names.h"
 #include "sofdec/adxt.h"
@@ -5707,7 +5708,7 @@ void game_course_view_init(void) {
     event_set_level_skip_mask(-1);
     car_place_on_start_grid();
     switch (game_race_state.course_id) {
-case 31: case 32: case 33: case 34: case 35: case 36: {
+case COURSE_SCREW_DRIVE: case COURSE_METEOR_STREAM: case COURSE_CYLINDER_WAVE: case COURSE_THUNDER_ROAD: case COURSE_SPIRAL: case COURSE_SONIC_OVAL: {
 
     long_wait = 1;
 
@@ -5760,12 +5761,12 @@ void game_course_view_main(void)
     }
     if ((s8)game_course_view_waiting_for_bgm != 0) {
         switch (game_race_state.course_id) {
-        case 31:
-        case 32:
-        case 33:
-        case 34:
-        case 35:
-        case 36:
+        case COURSE_SCREW_DRIVE:
+        case COURSE_METEOR_STREAM:
+        case COURSE_CYLINDER_WAVE:
+        case COURSE_THUNDER_ROAD:
+        case COURSE_SPIRAL:
+        case COURSE_SONIC_OVAL:
             long_wait = 1;
             break;
         default:

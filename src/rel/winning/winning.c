@@ -1,3 +1,4 @@
+#include "game/course_id.h"
 #include "game/inline_math.h"
 #include "game/rand.h"
 #include "sofdec/adxt.h"
@@ -1660,7 +1661,7 @@ void winning_init_stage(void) {
     event_set("StageDisp", StageDisp, NULL, 7);
     event_set("BackGroundDisp", BackGroundDisp, NULL, 10);
     FogOff();
-    stage_load(50);
+    stage_load(COURSE_WINNING);
 }
 /* fzgx:end winning_init_stage */
 

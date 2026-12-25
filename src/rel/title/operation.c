@@ -1,5 +1,6 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "game/course_id.h"
 #include "game/replay_event_names.h"
 #include "rel/main_rel/sprite_api.h"
 #include "dol/mtx.h"
@@ -621,22 +622,22 @@ void license_card_update(void) {
     if (operation_start_timer == 1) {
         switch ((rand15() >> 8) % 6) {
         case 0:
-            course = 31;
+            course = COURSE_SCREW_DRIVE;
             break;
         case 1:
-            course = 32;
+            course = COURSE_METEOR_STREAM;
             break;
         case 2:
-            course = 33;
+            course = COURSE_CYLINDER_WAVE;
             break;
         case 3:
-            course = 34;
+            course = COURSE_THUNDER_ROAD;
             break;
         case 4:
-            course = 35;
+            course = COURSE_SPIRAL;
             break;
         default:
-            course = 36;
+            course = COURSE_SONIC_OVAL;
         }
         game_set_race_mode(6);
         game_init_race_state(0, 3, 1, course, 10, 15, 0);

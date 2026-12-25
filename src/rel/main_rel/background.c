@@ -1,3 +1,4 @@
+#include "game/course_id.h"
 #include "game/flag_bit.h"
 #include "game/float_constants.h"
 #include "game/skeleton.h"
@@ -1555,7 +1556,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
     gxutil_set_fog_enable(0);
     if (mtx == 0) {
         GXInvalidateTexAll();
-        if (stage_get_course_id() == 17 && camera_is_live_course_shot() != 0) {
+        if (stage_get_course_id() == COURSE_UNDULATION && camera_is_live_course_shot() != 0) {
             /* the pointer is re-read after the first struct store (it may alias) */
             model_sets_swapped = 1;
             keys_a[0].model = stcoli_data->model_sets[25].lods->model;
@@ -1835,7 +1836,7 @@ void background_setup_view(void) {
         mathutil_mtxA_from_mtxB();
         mathutil_mtxA_rigid_inv_tf_origin(&eye);
         mathutil_mtxA_pop();
-        if ((stage_get_course_id() == 14 && eye.y < 100.0f) || (stage_get_course_id() == 27 && eye.y < -401.0f)) {
+        if ((stage_get_course_id() == COURSE_DRIFT_HIGHWAY && eye.y < 100.0f) || (stage_get_course_id() == COURSE_ORDEAL && eye.y < -401.0f)) {
             underwater = 1;
         }
     }
@@ -1896,7 +1897,7 @@ void background_setup_view(void) {
         }
         draw_mask = coli_get_draw_area_flags(&pos, 0x7FFFFFFF);
         if (current_background.index == 4) {
-            if (stage_get_course_id() == 27) {
+            if (stage_get_course_id() == COURSE_ORDEAL) {
                 draw_mask &= 0x7FFFFFF9;
                 draw_mask |= underwater ? 4 : 2;
             } else {
@@ -2399,7 +2400,7 @@ void background_find_start_models(int course_id) {
     current_background.board_model = 0;
     current_background.grid_model = 0;
     table = board_rules;
-    if (course_id == 0x2b) {
+    if (course_id == COURSE_STORY_7) {
         table = board2_rules;
     }
     background_for_each_named_model(table, background_register_start_model);

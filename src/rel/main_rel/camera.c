@@ -1,3 +1,4 @@
+#include "game/course_id.h"
 #include "game/replay_event_names.h"
 #include "game/inline_math.h"
 #include "game/float_check.h"
@@ -1514,7 +1515,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                         tone = __OSf32tou8(rate);
 
                         pitch = tone + 0x39;
-                        if (info.course_id == 13) {
+                        if (info.course_id == COURSE_LONG_PIPE) {
                             pitch = tone + 0x32;
                         }
                         SndSendControlChange(1, 0x10, 0xb02d0000, 0x3d);

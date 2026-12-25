@@ -1,3 +1,4 @@
+#include "game/course_id.h"
 #include "game/flag_bit.h"
 #include "game/replay_event_names.h"
 #include "game/float_constants.h"
@@ -360,11 +361,11 @@ static inline void SetFlags(CpuLevel *p, f32 *v) {
     p->ignore_dash_plates = 0;
     p->ignore_recharge = 0;
     switch (p->course_id) {
-    case 33:
+    case COURSE_CYLINDER_WAVE:
         p->ignore_dash_plates = 1;
-    case 25:
-    case 27:
-    case 28:
+    case COURSE_LATERAL_SHIFT:
+    case COURSE_ORDEAL:
+    case COURSE_SLIM_LINE_SLITS:
         p->ignore_recharge = 1;
     }
 }
@@ -539,7 +540,7 @@ void enemy_ctrl_setup_cars(CarBody *racer) {
         racer++;
     }
     switch (enemy_ctrl_cpu_level.course_id) {
-    case 1:
+    case COURSE_TWIST_ROAD:
         class_id = enemy_ctrl_cpu_level.class_id;
         if (class_id == 2 || class_id == 3) {
             enemy_ctrl_cpu_level.boost_rate = 1.2 * (0.01 * enemy_ctrl_level_rates[class_id * 8 + 6]);
@@ -548,7 +549,7 @@ void enemy_ctrl_setup_cars(CarBody *racer) {
             enemy_ctrl_cpu_level.min_accel = 1.025 * (0.01 * enemy_ctrl_level_rates[enemy_ctrl_cpu_level.class_id * 8 + 2]);
         }
         break;
-    case 0x10:
+    case COURSE_SPLIT_OVAL:
         class_id = enemy_ctrl_cpu_level.class_id;
         if (class_id == 2 || class_id == 3) {
             enemy_ctrl_cpu_level.boost_rate = 1.1 * (0.01 * enemy_ctrl_level_rates[class_id * 8 + 6]);

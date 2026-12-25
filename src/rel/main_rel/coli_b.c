@@ -1,3 +1,4 @@
+#include "game/course_id.h"
 #include "game/flag_bit.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
@@ -1565,24 +1566,24 @@ s32 car_phys_calc_course_push(CarBody *body)
         flags |= 0x02000000;
     }
     switch (stage_get_course_id()) {
-    case 24:
+    case COURSE_TRIDENT:
         if (body->branch < 4) {
             flags |= 0x80000000 >> body->branch;
         }
         break;
-    case 16:
+    case COURSE_SPLIT_OVAL:
         id = *body->progress->sects;
         if (id >= 0x62 && id <= 0x77) {
             flags |= 0x80000000 >> body->branch;
         }
         break;
-    case 8:
+    case COURSE_LOOP_CROSS:
         id = *body->progress->sects;
         if ((id >= 0x22 && id <= 0x24) || (id >= 0x2D && id <= 0x2F)) {
             flags |= 0x80000000 >> body->branch;
         }
         break;
-    case 28:
+    case COURSE_SLIM_LINE_SLITS:
         id = *body->progress->sects;
         if ((id >= 0x77 && id <= 0x8E) || (id >= 0xAA && id <= 0xC4)) {
             flags |= 0x80000000 >> body->branch;
@@ -1615,7 +1616,7 @@ s32 car_phys_calc_course_push(CarBody *body)
         body->corner_override_latch = 0;
     }
     found = 0;
-    if ((stage_get_course_id() != 29 && stage_get_course_id() != 39) || hit == 0) {
+    if ((stage_get_course_id() != COURSE_DOUBLE_BRANCHES && stage_get_course_id() != COURSE_STORY_3) || hit == 0) {
         for (i = 0; i < 4; i++) {
             pair = body->track_queries[i];
             if (body->corner_override_latch != 0 || (pair->prev->flags & 0xF0000000) != 0xF0000000) {
@@ -2361,7 +2362,7 @@ s32 car_phys_probe_ground(CarBody *car)
     psvec_set(&cur, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     obj->ground_point = probe_end;
 
-    if (stage_get_course_id() == 0x24 || stage_get_course_id() == 0x25) {
+    if (stage_get_course_id() == COURSE_SONIC_OVAL || stage_get_course_id() == COURSE_STORY_1) {
         TrackQuery *g = obj->track_queries[0];
         TrackQuery *h;
         TrackQuery *j;
@@ -2390,7 +2391,7 @@ s32 car_phys_probe_ground(CarBody *car)
         dist = 20.0f + (dist - 2000.0f);
         if (dist <= 0.0f && !(obj->flags & 0x800)
             && (mgr->hits[3].flags & 0x1C00000) != 0 && (mode & 0x200000) != 0) {
-            if (!(mgr->hits[3].flags & 0x800000) || stage_get_course_id() != 15) {
+            if (!(mgr->hits[3].flags & 0x800000) || stage_get_course_id() != COURSE_CYLINDER_KNOT) {
                 dist = FLT_EPSILON;
             }
         }
@@ -3705,7 +3706,7 @@ void car_phys_update_hover_corner(CarBody *body, CarCorner *wheel) {
 
 static inline s32 car_phys_is_modulated_course(void) {
     s32 modulated = 1;
-    if (stage_get_course_id() != 36 && stage_get_course_id() != 37) {
+    if (stage_get_course_id() != COURSE_SONIC_OVAL && stage_get_course_id() != COURSE_STORY_1) {
         modulated = 0;
     }
     return modulated;
@@ -3764,7 +3765,7 @@ s32 car_phys_update_hover(CarBody *racer, Vec3 *normal) {
         }
     }
     /* course 15 (Cylinder Knot): contact is removed when every probe without ground hit static collision */
-    if (grounded != 0 && no_static == 0 && stage_get_course_id() == 15) {
+    if (grounded != 0 && no_static == 0 && stage_get_course_id() == COURSE_CYLINDER_KNOT) {
         grounded = 0;
         zero = 0.0f;
         one = 1.0f;
