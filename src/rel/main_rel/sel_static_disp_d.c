@@ -1311,7 +1311,7 @@ char *parts_get_car_name(s16 body, s16 cockpit, s16 booster, char *out, s16 lang
 
 /* REVIEW NOTE: inferred helpers, this one and parts_free_emblems. Each call site passes one part's row and the code of the
  * row has registers and a name table of its own. */
-static void parts_load_emblems(PartEmblem *emblems, s16 part, s16 mask) {
+static void parts_load_emblems(CarEmblemModel *emblems, s16 part, s16 mask) {
     s16 i;
     s16 j;
     char *names[75] = PART_FILES;
@@ -1329,14 +1329,14 @@ static void parts_load_emblems(PartEmblem *emblems, s16 part, s16 mask) {
             } else {
                 sprintf(buffer, "parts_%s_emb.gma", names[part]);
             }
-            emblems[j].texture = NULL;
-            emblems[j].model = archive_load_gma(buffer, emblems[j].texture);
+            emblems[j].textures = NULL;
+            emblems[j].model = archive_load_gma(buffer, emblems[j].textures);
             car_init_common_textures(emblems[j].model);
         }
     }
 }
 
-PartEmblem (*parts_load_car_emblems(PartEmblem (*emblems)[6], s16 *parts, s16 mask))[6] {
+CarEmblemModel (*parts_load_car_emblems(CarEmblemModel (*emblems)[6], s16 *parts, s16 mask))[6] {
     s16 i;
 
     archive_change_dir("vehicle_parts/");
@@ -1349,7 +1349,7 @@ PartEmblem (*parts_load_car_emblems(PartEmblem (*emblems)[6], s16 *parts, s16 ma
 /* fzgx:end parts_load_car_emblems */
 
 /* fzgx:begin parts_free_car_emblems */
-static inline void parts_free_emblems(PartEmblem *emblems) {
+static inline void parts_free_emblems(CarEmblemModel *emblems) {
     s16 i;
 
     for (i = 0; i < 3; i++) {
@@ -1357,14 +1357,14 @@ static inline void parts_free_emblems(PartEmblem *emblems) {
             av_load_free_model_archive(emblems[i].model);
             emblems[i].model = NULL;
         }
-        if (emblems[i].texture != NULL) {
-            av_load_free_texture_list(emblems[i].texture);
-            emblems[i].texture = NULL;
+        if (emblems[i].textures != NULL) {
+            av_load_free_texture_list(emblems[i].textures);
+            emblems[i].textures = NULL;
         }
     }
 }
 
-void parts_free_car_emblems(PartEmblem (*emblems)[6]) {
+void parts_free_car_emblems(CarEmblemModel (*emblems)[6]) {
     s16 i;
 
     for (i = 0; i < 3; i++) {

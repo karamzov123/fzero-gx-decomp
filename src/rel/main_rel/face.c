@@ -645,7 +645,6 @@ void Face(void *context) {
 
 extern f32 car_get_energy(u32);
 extern CarBody *car_get_body(int index);
-extern void av_disp_get_mtx_table(void);
 #ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_x(s16);
 #else

@@ -85,7 +85,6 @@ extern void skl_blend_to_motion(Skeleton *skeleton, const MotionRange *range, u3
 #endif
 extern void skl_aim_joint_at(Skeleton *skeleton, u32 joint, Vec3 *target);
 extern void av_load_free_texture_list(struct AvTextureList *textures);
-extern Mtx **av_disp_get_mtx_table(void);
 #include "game/pad_state.h"
 #include "game/game_main.h"
 #include "mathutil_data.h"

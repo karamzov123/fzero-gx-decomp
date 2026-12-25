@@ -157,4 +157,9 @@ void disc_error_set_poll_callback(void (*callback)(void));
 /* dol/av/mathutil_vec.c */
 void mathutil_mtx_nlerp_rotation(f32 t, f32 (*from_rows)[4], f32 (*to_rows)[4], f32 (*out)[4]);
 
+/* dol/av/avdisp.c */
+Mtx **av_disp_get_mtx_table(void);
+/* dol/av/game_main_disc.c */
+void disc_error_set_poll_callback(void (*callback)(void));
+
 #endif

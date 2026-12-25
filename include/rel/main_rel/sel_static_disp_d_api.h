@@ -9,10 +9,6 @@
 
 #define PART_KINDS 3u /* unsigned: retail compares the kind unsigned in every loop over the three */
 typedef struct {
-    void *model;
-    void *texture;
-} PartEmblem;
-typedef struct {
     s16 language;
     u32 code;
     char name[0x40];
@@ -41,7 +37,7 @@ char *parts_get_car_name(s16 body, s16 cockpit, s16 booster, char *out, s16 lang
 extern s32 parts_name_codes[77];
 extern NameCache parts_name_cache;
 
-void parts_free_car_emblems(PartEmblem (*emblems)[6]);
+void parts_free_car_emblems(CarEmblemModel (*emblems)[6]);
 
 void parts_copy_from_record(CarLoadEntry *entry, MachineRecord *record);
 

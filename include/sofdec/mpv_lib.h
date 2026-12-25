@@ -110,4 +110,9 @@ extern s16 *mpvvlc_mbai_p_0;
 extern s16 *mpvvlc_mbai_p_1;
 extern s16 *mpvvlc_p_mbtype;
 
+/* rel/movie_module/mpv_mc.c */
+void MPVMC08_ClearFuncTbl(MPVMCFunctionTable *param);
+/* rel/movie_module/mpv_mcy.c */
+void MPVMC16_ClearFuncTbl(MPVMCContext *context);
+
 #endif

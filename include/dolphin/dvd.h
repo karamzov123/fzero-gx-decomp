@@ -1,6 +1,7 @@
 #ifndef DOLPHIN_DVD_H
 #define DOLPHIN_DVD_H
 
+#include "dolphin/dvd/DVDPriv.h"
 #include "dolphin/os/OSThread.h"
 #include "dolphin/os/OSContext.h"
 #include "dolphin/os/OSInterrupt.h"
@@ -94,5 +95,19 @@ s32 DVDLowBreak(void);
 
 /* dol/dvd/dvd.c */
 u32 DVDInquiryAsync(DVDCommandBlock *block, void *addr, void *callback);
+
+/* dol/dvd/dvd.c */
+DVDDiskID *DVDGetCurrentDiskID(void);
+/* dol/dvd/dvdlow.c */
+BOOL DVDLowRead(void *addr, u32 length, u32 offset, DVDLowCallback callback);
+BOOL DVDLowSeek(u32 offset, DVDLowCallback callback);
+BOOL DVDLowWaitCoverClose(DVDLowCallback callback);
+BOOL DVDLowReadDiskID(DVDDiskID *diskID, DVDLowCallback callback);
+BOOL DVDLowStopMotor(DVDLowCallback callback);
+BOOL DVDLowRequestError(DVDLowCallback callback);
+BOOL DVDLowInquiry(DVDDriveInfo *info, DVDLowCallback callback);
+BOOL DVDLowAudioStream(u32 subcmd, u32 length, u32 offset, DVDLowCallback callback);
+BOOL DVDLowRequestAudioStatus(u32 subcmd, DVDLowCallback callback);
+BOOL DVDLowAudioBufferConfig(BOOL enable, u32 size, DVDLowCallback callback);
 
 #endif

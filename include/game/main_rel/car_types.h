@@ -275,7 +275,7 @@ typedef struct Car {
     u32 flags;
     struct Driver *drivers[3];  /* the driver who sits in it comes first (game/driver.h) */
     CarPart *parts;
-    void *emblem_models;
+    CarEmblemModel (*emblem_models)[6]; /* one row per part */
     u32 tex_size;
     f32 tex_percent;
     u32 vtx_num;

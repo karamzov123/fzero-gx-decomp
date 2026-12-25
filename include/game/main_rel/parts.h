@@ -13,6 +13,13 @@ typedef struct PartSelection {
     u8 pad_C[4];
 } PartSelection;
 
+/* The model that carries a machine's emblems, at one level of detail. A stock machine has one row of six,
+ * a custom machine one row per part. */
+typedef struct CarEmblemModel {
+    AvModelArchive *model;
+    struct AvTextureList *textures;
+} CarEmblemModel;
+
 /* Three 0x360-byte records per vehicle. car_load_race_cars assigns each machine
  * 0xA20 bytes of car_part_buffers. The loader fills the first four LODs. */
 typedef struct CarPart {

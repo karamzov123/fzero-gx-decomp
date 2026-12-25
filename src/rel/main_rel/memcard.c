@@ -294,7 +294,6 @@ extern void car_get_name(u8, s16, u32 *);
 extern char *car_get_name(s16, s16, char *);
 #define car_get_name(c, l, out) (car_get_name)((s16)(c), (l), (char *)(out))
 #endif
-extern DVDDiskID *DVDGetCurrentDiskID(void);
 extern void VISetPreRetraceCallback(void (*func)(void));
 #ifdef __MWERKS__
 extern int __CARDGetFontEncode(void);

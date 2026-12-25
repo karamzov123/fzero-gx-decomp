@@ -1,3 +1,4 @@
+#include "game/main_rel/parts.h"
 #include "dol/av.h"
 #include "game/car_color_list.h"
 #include "rel/main_rel/car_api.h"
@@ -82,11 +83,6 @@
 #include "rel/main_rel/shadowmap_api.h"
 #include "rel/main_rel/sprite_api.h"
 
-typedef struct {
-    void *model;
-    void *tex;
-} ListEntry;
-
 
 typedef struct CarCrashModel {
     void *model;
@@ -101,7 +97,7 @@ typedef struct CarCrashModel {
 
 typedef struct CarDebugTexObj CarDebugTexObj;
 
-extern void parts_load_car_emblems(void *, void *, s16);
+extern CarEmblemModel (*parts_load_car_emblems(CarEmblemModel (*emblems)[6], s16 *parts, s16 mask))[6];
 /* float first: car_update_progress loads t before index */
 s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void *context, s32 enable);
 extern void objput_draw_model(void *);
@@ -144,7 +140,7 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha);
 void car_draw_emblem_part_animated(void *car, u32 part, f32 alpha);
 void car_draw_emblem_part_placed(void *car, u32 part, f32 alpha);
 void car_draw_emblem_part(void *car, u32 part, f32 alpha);
-void *car_load_emblem_models(void *machine_record, s16 lod_mask);
+CarEmblemModel (*car_load_emblem_models(void *machine_record, s16 lod_mask))[6];
 void car_free_emblem_models(Car *car);
 uintptr_t car_get_emblem_work(u32 port);
 char *car_get_file_name(s16 car_type, char *name, s32 initialize);
@@ -167,8 +163,8 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies);
 void car_load_array(Car *cars, CarLoadEntry *entries, s8 count);
 s32 car_load_from_archive(s32 id, s32 mode, s32 use_common_name, void *car);
 void car_free_with_archive(s32 arc, void *car);
-void car_load_stock_emblem_models(void **p, s16 idx, s16 mask);
-void car_free_stock_emblem_models(uintptr_t models);
+void car_load_stock_emblem_models(CarEmblemModel *models, s16 idx, s16 mask);
+void car_free_stock_emblem_models(CarEmblemModel *models);
 void car_set_color(Car *car, s16 from, s16 to);
 void car_set_color_by_mask(Car *car, u8 fromMask, u8 toMask);
 s8 car_get_lod_model_count(Car *car, s8 lod);
@@ -828,13 +824,13 @@ static f32 depth_fade_far(f32 z, f64 absZ) {
 // Wrapper that calls objput_set_fog_enable with argument 0.
 
 void car_draw_body_emblem(Car *car) {
-    ListEntry *table;
+    CarEmblemModel *table;
     s8 index;
     void *value;
     f32 emblem_scale;
     Vec3 vec;
 
-    table = car->emblem_models;
+    table = *car->emblem_models;
     index = car->lod;
 
     if (table == 0) {
@@ -842,11 +838,11 @@ void car_draw_body_emblem(Car *car) {
     }
 
     if (car->flags & 0x04000000) {
-        value = ((AvModelArchive *)table[index].model)->entries[0].model;
+        value = table[index].model->entries[0].model;
     } else if (car->kind == CAR_FSTING) {
-        value = ((AvModelArchive *)table[index].model)->entries[1].model;
+        value = table[index].model->entries[1].model;
     } else {
-        value = ((AvModelArchive *)table[index].model)->entries[0].model;
+        value = table[index].model->entries[0].model;
     }
 
     psvec_set(&vec, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
@@ -889,11 +885,6 @@ static inline f32 car_clampf(f32 x, f32 low, f32 high) {
     return x;
 }
 
-typedef struct {
-    AvModelArchive *set;
-    u32 tex;
-} CarModelSetRef;
-
 /* depth fade of the current matrix's translation */
 static inline f32 car_calc_emblem_part_depth_scale(f32 z, f64 limit, f32 k) {
     Vec3 pos;
@@ -909,7 +900,7 @@ static inline void car_scale_mtxA(f32 fade) {
 }
 
 void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
-    CarModelSetRef (*models)[6];
+    CarEmblemModel (*models)[6];
     void *model;
     f32 lim;
     f32 t;
@@ -931,7 +922,7 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
         car_scale_mtxA(car_calc_emblem_part_depth_scale(mathutilData->mtxA[2][3], 0.15000000074505807, 0.05000000074505806f));
         gxutil_load_pos_nrm_mtxA();
         gxutil_load_pos_nrm_mtxA();
-        objput_draw_model_immediate(models[(s16)part][car->lod].set->entries[0].model);
+        objput_draw_model_immediate(models[(s16)part][car->lod].model->entries[0].model);
     } else if (car->kind == CAR_FSTING) {
         if (flags & 0x80000000) {
             Vec3 pos;
@@ -952,7 +943,7 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
         car_scale_mtxA(car_calc_emblem_part_depth_scale(mathutilData->mtxA[2][3], 0.15000000074505807, 0.05000000074505806f));
         gxutil_load_pos_nrm_mtxA();
         gxutil_load_pos_nrm_mtxA();
-        objput_draw_model_immediate(models[0][car->lod].set->entries[0].model);
+        objput_draw_model_immediate(models[0][car->lod].model->entries[0].model);
     } else if (car->kind == CAR_RAINP) {
         if (flags & 0xC0000000) {  /* fzgx-allow: A1 flag bits, not an address */
             Vec3 pos;
@@ -979,7 +970,7 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
         }
         if (car->lod == CARLOD_HI) {
             z = mathutilData->mtxA[2][3];
-            model = models[0][car->lod].set->entries[(s16)part].model;
+            model = models[0][car->lod].model->entries[(s16)part].model;
             car_scale_mtxA(car_calc_emblem_part_depth_scale(z, 0.12999999932944775, 0.029999999329447746f));
             gxutil_load_pos_nrm_mtxA();
         } else {
@@ -1012,12 +1003,12 @@ void car_draw_emblem_part(void *car, u32 part, f32 alpha) {
 /* fzgx:begin car_load_emblem_models */
 #include "game/pad.h"
 
-void *car_load_emblem_models(void *machine_record, s16 lod_mask) {
+CarEmblemModel (*car_load_emblem_models(void *machine_record, s16 lod_mask))[6] {
     MachineRecord *record = machine_record;
     u8 kind = record->entrant.car;
     s16 count;
     s32 size;
-    void *result;
+    CarEmblemModel (*result)[6];
 
     if (kind == 4) {
         count = 2;
@@ -1032,7 +1023,7 @@ void *car_load_emblem_models(void *machine_record, s16 lod_mask) {
         size = count * 0x30;
         result = alloc_from_heap(__OSCurrHeap, size, car_str_file, 0x1d5);
         mem_util_set(result, 0, size);
-        car_load_stock_emblem_models(result, record->car, lod_mask);
+        car_load_stock_emblem_models(*result, record->car, lod_mask);
         archive_change_dir(car_str_parent_dir);
     } else {
         s16 parts[3] = {0, 0, 0};
@@ -1066,7 +1057,7 @@ void car_free_emblem_models(Car *car) {
         if ((PPC_RLWNM(flags, shift, 31, 31) != 0)) {
             parts_free_car_emblems(car->emblem_models);
         } else {
-            car_free_stock_emblem_models((uintptr_t)car->emblem_models);
+            car_free_stock_emblem_models(*car->emblem_models);
         }
         alloc_free_to_heap(__OSCurrHeap, car->emblem_models, (const char *)(&car_str_file), 0x1F7);
         car->emblem_models = 0;
@@ -1816,22 +1807,22 @@ void car_free_with_archive(s32 arc, void *car) {
 /* fzgx:end car_free_with_archive */
 
 /* fzgx:begin car_load_stock_emblem_models */
-void car_load_stock_emblem_models(void **p, s16 idx, s16 mask)
+void car_load_stock_emblem_models(CarEmblemModel *models, s16 idx, s16 mask)
 {
     char buf[0x40];
     char name[0x40];
 
     char **tbl = (char **)car_file_names;
     s32 off = idx;
-    void **q;
+    CarEmblemModel *emblem;
     s16 i;
 
     strcpy(name, tbl[off]);
     archive_change_dir(name);
     for (i = 0; i < 3; i++) {
         s16 j = i;
-        q = p + i * 2;
-        if ((mask & (1 << j)) && q[0] == 0) {
+        emblem = models + i;
+        if ((mask & (1 << j)) && emblem->model == 0) {
             if (i != 0) {
                 strcpy(name, tbl[off]);
                 sprintf(buf, car_str_fmt_lod_emb_tpl, name, j + 1);
@@ -1839,7 +1830,7 @@ void car_load_stock_emblem_models(void **p, s16 idx, s16 mask)
                 strcpy(name, tbl[off]);
                 sprintf(buf, car_str_fmt_emb_tpl, name);
             }
-            q[1] = archive_load_tpl(buf);
+            emblem->textures = archive_load_tpl(buf);
             if (i != 0) {
                 strcpy(name, tbl[off]);
                 sprintf(buf, car_str_fmt_lod_emb_gma, name, j + 1);
@@ -1847,7 +1838,7 @@ void car_load_stock_emblem_models(void **p, s16 idx, s16 mask)
                 strcpy(name, tbl[off]);
                 sprintf(buf, car_str_fmt_emb_gma, name);
             }
-            q[0] = archive_load_gma(buf, q[1]);
+            emblem->model = archive_load_gma(buf, emblem->textures);
         }
     }
     archive_change_dir((car_str_parent_dir));
@@ -1855,23 +1846,18 @@ void car_load_stock_emblem_models(void **p, s16 idx, s16 mask)
 /* fzgx:end car_load_stock_emblem_models */
 
 /* fzgx:begin car_free_stock_emblem_models */
-typedef struct CarEmblemModel {
-    void *model;
-    void *tex;
-} CarEmblemModel;
-
-void car_free_stock_emblem_models(uintptr_t models) {
+void car_free_stock_emblem_models(CarEmblemModel *models) {
     CarEmblemModel *emblem;
     void *tex;
     void *model;
     {
         s32 i;
-        emblem = (CarEmblemModel *)models;
+        emblem = models;
         for (i = 0; (s16)i < 3; emblem++, i++) {
-            tex = emblem->tex;
+            tex = emblem->textures;
             if (tex != 0) {
                 av_load_free_texture_list(tex);
-                emblem->tex = 0;
+                emblem->textures = 0;
             }
             model = emblem->model;
             if (model != 0) {

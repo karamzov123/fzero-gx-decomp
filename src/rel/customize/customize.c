@@ -118,7 +118,7 @@ extern void parts_set_color_record(void *);
 #ifdef __MWERKS__
 extern void emb_projection_set_customize_selection(s16 category, MachineParts *part_models, MachinePart *selected_parts, u8 show_all); /* retail passes the category as s16 */
 #else
-extern void emb_projection_set_customize_selection(u8 category, MachineParts *part_models, MachinePart *selected_parts, u8 show_all);
+#include "rel/main_rel/bg_cas_c_api.h"
 #endif
 extern void car_map_init_fzcar_sel(s16 *, s16, void *, s16, s16);
 s32 game_progress_is_item_in_shop(s16); /* rel/main_rel/spline_d.c */

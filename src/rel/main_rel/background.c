@@ -121,7 +121,6 @@ extern void objput_draw_model(void *value);
 extern void background_draw_joint_model(void *model, void *skeleton, void *joint_indices);
 extern void *car_get_progress(s32 index);
 #include "mathutil_data.h"
-extern Mtx **av_disp_get_mtx_table(void);
 
 
 static BackgroundNameRule background_big_model_rules[] = {
