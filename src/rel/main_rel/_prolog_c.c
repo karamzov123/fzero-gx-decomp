@@ -1,5 +1,6 @@
 /* Timers and the three frame flags. A unit of its own: its .bss (0xD78..0xDA7) starts after the pad unit's unread
    tail object, and event_exec calls these small functions where MWCC would inline them from the same file. */
+#include "must_match.h"
 #include "types.h"
 #include "dolphin/os/OSTime.h"
 #include "version.h"
@@ -30,8 +31,9 @@ void timer_slot_start(u32 timer_index) {
  * declare the parameter the same way). Reading it through a cast of its address, `*(u32 *)&timer_index`, gives the same
  * bytes; plain `*&timer_index`, a pointer local, an old-style definition and a struct, union or enum parameter do not,
  * and neither does any optimization level (375 forms, 2026-12-24) or its address taken in compiled-out code (39 forms).
- * Nothing shows which form the original had. */
-u32 timer_slot_elapsed_us(volatile s32 timer_index) /* volatile: retail spills the slot index to the frame across OSGetTick */
+ * Pikmin's decompilation does the same for three functions of jaudio/bankdrv.c.
+ * Nothing shows which form the original had. Only the matching build has it (must_match.h). */
+u32 timer_slot_elapsed_us(MATCH_VOLATILE s32 timer_index) /* retail spills the slot index to the frame across OSGetTick */
 {
     return ((OSGetTick() - timer_slot_ticks[timer_index]) * 8) / (OS_TIMER_CLOCK / 125000);
 }

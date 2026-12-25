@@ -1,3 +1,4 @@
+#include "must_match.h"
 #include "game/race_mode.h"
 #include "game/sound_id.h"
 #include "game/main_rel/car_flags.h"
@@ -2413,8 +2414,9 @@ void sound_stream_fade(u32 flags, s32 frames) {
     f32 volume_range;
     s32 voice_step;
     /* WARNING: compiler-diff device, not original code: the volatile local. Retail stores the truncated step to the
-     * frame and loads it back; without volatile the function is two instructions short (630 plain forms and helpers tried). */
-    volatile s32 truncated_step;  /* fzgx-allow: S2 retail round-trips the float through a stack slot */
+     * frame and loads it back; without volatile the function is two instructions short (630 plain forms and helpers tried).
+     * Only the matching build has it (must_match.h); the value is the same without it. */
+    MATCH_VOLATILE s32 truncated_step;
     u8 *bank_step_ptr;
     s32 i;
     
