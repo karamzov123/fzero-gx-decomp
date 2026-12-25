@@ -75,7 +75,6 @@ void bg_san_load(void) {
 
 extern void bg_san_init_dust(BgSanWork *);
 extern void screen_effect_set_distort_tex(void *obj);
-extern void screen_effect_free_all(void);
 
 void bg_san_init(void) {
     BgSanWork *obj;
@@ -144,8 +143,6 @@ extern void screen_effect_set_image(u32, s32, void *);
 #else
 extern void screen_effect_set_image(u8, u8, void *);
 #endif
-extern void bg_san_init_sand_clouds(BgSanWork *obj, s32 unused);
-extern void bg_san_init_sand_clouds(BgSanWork *obj, s32 unused);
 
 // Places the sand clouds of every view.
 void bg_san_start(void) {
@@ -193,7 +190,6 @@ void bg_san_update(void) {
     }
     current_background.material_callbacks[0] = phys_append_shadow_tev_stage;
 }
-
 
 void bg_san_exit(void) {
     CourseFlag *flag;
@@ -252,7 +248,6 @@ void bg_san_get_creature_prev_pos(Vec3 *dst, s16 index) {
 
 typedef Vec3 Vec;
 
-extern u32 game_rand_seed;
 /* one step of the executable's random generator, game_rand_seed */
 void bg_san_spawn_dust(Vec *pos, f32 scale) {
     f32 size = 100.0f * scale;
@@ -329,13 +324,10 @@ void bg_san_update_dust(BgSanWork *obj) {
 	}
 }
 
-
 typedef struct {
     OrdTblNode node;
     BgSanDust *dust;
 } BgSanDustNode;
-
-
 
 void bg_san_draw_dust_particle(OrdTblNode *node);
 
@@ -363,7 +355,6 @@ void bg_san_draw_dust(BgSanWork *work) {
 }
 
 #include "rel/main_rel/background.h"
-
 
 /* Retail emits this conversion inline at each of its three call sites: bg_san_draw_dust_particle's
    172 instructions contain no call to a scaling helper, and the symbol does not exist in
@@ -421,7 +412,6 @@ void bg_san_draw_dust_particle(OrdTblNode *node) {
 
 #include "rel/main_rel/bg_lig.h"
 
-extern u32 game_rand_seed;
 #include "mathutil_data.h"
 /* SMB1 mathutil_mtxA_tf_vec / mathutil_vec_normalize_len (DOL mathutil asm) */
 
@@ -522,10 +512,6 @@ void bg_san_init_sand_clouds(BgSanWork *obj, s32 unused) {
 
 #include "rel/main_rel/bg_lig.h"
 #include "rel/main_rel/bg_lig.h"
-
-
-
-
 
 /* distance between two points */
 static inline f32 vec3_dist(Vec3 *a, Vec3 *b) {
@@ -656,8 +642,6 @@ void bg_san_draw_sand_clouds(BgSanWork *obj) {
 
 #include "rel/main_rel/background.h"
 
-
-
 /* Draws one sand cloud. */
 void bg_san_draw_sand_cloud(OrdTblNode *node) {
     Vec3 view_pos;
@@ -760,8 +744,6 @@ void bg_san_exit_spot_lights(BgSanWork *work) {
 }
 
 #include "rel/main_rel/bg_lig.h"
-
-
 
 void bg_san_update_spot_lights(BgSanWork *work, u32 view_count_mask) {
     s32 count = work->spots.count;
@@ -882,14 +864,9 @@ s32 bg_san_register_entry(s32 rule, CourseObject *object) {
     return 1;
 }
 
-
-
 /* one 0x44-byte node of the state's node array */
 
 /* one 0xC-byte link between two nodes */
-
-
-
 
 void bg_san_init_flag(CourseFlag *flag, void *model) {
     u32 *count;
@@ -1099,15 +1076,9 @@ void bg_san_init_flag(CourseFlag *flag, void *model) {
     }
 }
 
-
 /* one 0x44-byte node of the state's node array */
 
 /* one 0xC-byte link between two nodes */
-
-
-
-
-extern u32 game_rand_seed;
 
 /* one step of the executable's random generator, game_rand_seed, scaled to [0, 1]; returned as f64 so the
  * callers' scale and offset are applied in double precision, as retail does */

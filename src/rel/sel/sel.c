@@ -61,19 +61,14 @@
 /* __LINE__ of an allocation call after sel_update_car_map: the Japanese file is 19 lines shorter there. */
 #define SEL_LATE_LINE(n) VERSION_SELECT(n, n, (n) - 19)
 
-
 /* one cursor slot of a course entry: RaceSelectScreen.step selects the active one */
 
-
 /* one course entry of the table at SelState.screen_states */
-
-
 
 /* main_rel game state and interfaces */
 /* fzgx-allow: S2 volatile: the handles are written by callbacks queued through load_queue_call and run by load_update. */
 extern volatile u32 game_save_aram_cursors[8];
 #include "game/mode.h"
-
 
 #include "game/system_cursor.h"
 #include "game/story_progress.h"
@@ -224,7 +219,6 @@ MachineParts sel_player_custom_car_models[4];
 
 /* sel_setup_race */
 
-
 /* sel_course_init */
 typedef struct AdxSjdHandle AdxSjdHandle;
 
@@ -242,10 +236,8 @@ typedef struct ADX_AMP ADX_AMP;
 
 /* sel_course_init */
 
-
 /* sel_machine_init */
 typedef signed short s16;
-
 
 /* sel_machine_init */
 typedef unsigned char u8;
@@ -253,18 +245,13 @@ typedef unsigned char u8;
 /* sel_machine_init */
 typedef unsigned short u16;
 
-
 /* sel_machine_init */
-
-
 
 /* sel_unlock_magcard_car_cell */
 
 /* sel_init_custom_car_cells */
 
-
 /* sel_init_custom_car_cells */
-
 
 /* sel_setup_emblem_projection */
 
@@ -274,9 +261,7 @@ typedef signed char s8;
 /* sel_machine_main */
 typedef double f64;
 
-
 /* sel_assign_player_car */
-
 
 /* sel_caution_main */
 /* sel_update_mode_menu */
@@ -292,7 +277,6 @@ typedef struct {
 /* sel_update_car_map */
 
 #include "rel/sel/slot_kind.h"
-
 
 /* sel_reset_screen_state */
 
@@ -444,7 +428,6 @@ extern s32 memcard_enabled;
 extern u8 sel_record_course_id;
 extern u32 pad_si_types[4];
 extern int car_map_is_car_available(s16, CarMapCell *, s16, s16);
-extern u32 game_rand_seed;
 extern void sels_init_machine_config(u8 *, void *, void *, s32 *, void *, s32 *);
 s32 sel_changes_car_map;
 s32 sel_machine_leave_timer;
@@ -2159,7 +2142,6 @@ void sel_machine_main(void) {
     s32 next;
     s16 status;
 
-
     if (sel_next_screen == -1) {
         fade_is_active();
     }
@@ -3417,7 +3399,6 @@ void sel_config_main(void) {
 
 /* fzgx:begin sel_config_exit */
 
-
 void sel_config_exit(void) {
     s16 value;
     u32 flags;
@@ -4150,7 +4131,6 @@ void sel_caution_init(void) {
 
 /* fzgx:begin sel_caution_main */
 
-
 void sel_caution_main(void) {
     u32 slide_flags;
     int is_blocked;
@@ -4230,7 +4210,6 @@ void sel_card_all_init(void) {
 
 /* fzgx:begin sel_card_all_main */
 
-
 void sel_card_all_main(void) {
     u32 slide_flags_now;
     RaceSelect *st;
@@ -4291,7 +4270,6 @@ void sel_card_all_main(void) {
         }
     }
 }
-
 
 /* fzgx:end sel_card_all_main */
 
@@ -6097,7 +6075,6 @@ void sel_update_slide(void) {
         race_select.slide_flags = 0;
     }
 }
-
 
 SelScene sel_scenes[] = {
     { "SMD_SEL_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },

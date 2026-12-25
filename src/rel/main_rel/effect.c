@@ -66,7 +66,6 @@ typedef struct HboardTexture {
     void *image;
 } HboardTexture;
 
-
 /* _prologue */
 
 /* _prologue */
@@ -79,7 +78,6 @@ typedef struct HboardTexture {
 
 /* effect_init */
 
-
 /* Effect */
 
 /* effect_exit */
@@ -87,7 +85,6 @@ typedef struct HboardTexture {
 /* EffectDispBefore */
 
 /* EffectDispBefore */
-
 
 /* effect_spawn */
 
@@ -114,9 +111,6 @@ typedef struct HboardTexture {
 
 /* effect_draw_car_thunder01 */
 
-
-
-
 /* effect_draw_car_thunder01 */
 typedef struct {
     Vec3 pos;
@@ -125,10 +119,6 @@ typedef struct {
 
 /* effect_draw_car_thunder01 */
 /* effect_draw_car_thunder01 */
-
-
-
-
 
 /* effect_draw_car_thunder01 */
 
@@ -145,13 +135,6 @@ typedef struct {
 /* effect_update_rocket_start_e3scn */
 
 /* effect_init_rstart_e3scn_ptcl */
-
-
-
-
-
-
-
 
 /* effect_update_rstart_e3scn_ptcl */
 
@@ -198,7 +181,6 @@ typedef struct {
 #include "game/main_rel/effect_types.h"
 
 /* effect_init_car_front_thunder_out */
-
 
 /* effect_update_car_front_thunder_out */
 
@@ -257,7 +239,6 @@ typedef struct {
 /* effect_draw_car_spark */
 /* effect_init_car_thunder02 */
 
-
 /* effect_draw_car_thunder02 */
 
 /* effect_draw_car_thunder02 */
@@ -266,9 +247,7 @@ typedef struct {
 
 /* effect_draw_car_thunder02_node */
 
-
 /* effect_draw_car_thunder02_node */
-
 
 /* effect_draw_car_thunder02_node */
 
@@ -277,15 +256,11 @@ typedef struct { Vec3 pos; GXColor color; } Thunder02Vertex;
 
 /* effect_init_car_thunder03 */
 
-
 /* effect_update_car_thunder03 */
 
 /* effect_draw_car_thunder03 */
 
 /* effect_draw_car_thunder03 */
-
-
-
 
 /* effect_draw_car_emergency */
 
@@ -300,8 +275,6 @@ typedef struct { Vec3 pos; GXColor color; } Thunder02Vertex;
 /* effect_draw_bg_thunder01 */
 
 /* effect_draw_bg_thunder01 */
-
-
 
 /* effect_init_car_leaf */
 
@@ -319,14 +292,11 @@ typedef struct { Vec3 pos; GXColor color; } Thunder02Vertex;
 
 /* effect_draw_car_hitmark */
 
-
 /* effect_update_car_hitmark2 */
 
 /* effect_draw_car_hitmark2 */
 
 /* effect_draw_car_hitmark2 */
-
-
 
 /* effect_draw_car_hitmark2 */
 
@@ -350,8 +320,6 @@ typedef struct { Vec3 pos; GXColor color; } Thunder02Vertex;
 
 /* effect_init_hboard_plane_impl */
 
-
-
 /* effect_update_hboard_plane_impl */
 
 /* effect_draw_hboard_plane_distort_tex */
@@ -368,11 +336,9 @@ typedef struct { Vec3 pos; GXColor color; } Thunder02Vertex;
 
 /* effect_draw_car_water */
 
-
 /* effect_init_car_water_smoke */
 
 /* effect_draw_car_water_smoke */
-
 
 /* effect_init_car_spin_atk */
 
@@ -392,7 +358,6 @@ typedef struct { Vec3 pos; GXColor color; } Thunder02Vertex;
 
 /* effect_draw_car_spin_atk_node */
 
-
 /* effect_draw_car_spin_atk_node */
 struct SpinAtkTrailRow { Vec3 a[8]; };
 
@@ -400,12 +365,7 @@ struct SpinAtkTrailRow { Vec3 a[8]; };
 
 /* effect_draw_car_spin_atk_node */
 
-
 /* effect_draw_car_spin_atk_node */
-
-
-
-
 
 /* effect_init_car_break_smoke */
 
@@ -427,7 +387,6 @@ struct SpinAtkTrailRow { Vec3 a[8]; };
 
 /* effect_init_car_break_ball */
 
-
 /* effect_update_car_break_ball */
 
 /* effect_update_car_break_ball */
@@ -437,7 +396,6 @@ struct SpinAtkTrailRow { Vec3 a[8]; };
 /* effect_draw_car_break_ball */
 
 /* effect_draw_car_break_ball_node */
-
 
 /* effect_init_car_break_ball_bomb */
 
@@ -452,8 +410,6 @@ struct SpinAtkTrailRow { Vec3 a[8]; };
 /* effect_draw_car_break_ball_bomb_node */
 
 /* effect_draw_car_break_ball_bomb_node */
-
-
 
 /* effect_init_car_bomb_fire */
 
@@ -499,8 +455,6 @@ typedef struct {
 
 /* effect_draw_car_bomb_ctrl */
 
-
-
 /* effect_draw_car_bomb_ctrl */
 
 /* effect_init_car_dirt */
@@ -515,9 +469,7 @@ typedef struct {
 
 /* effect_update_car_bomb_missile */
 
-
 /* effect_draw_car_bomb_missile */
-
 
 /* effect_draw_car_bomb_missile */
 
@@ -544,7 +496,6 @@ extern void car_get_prev_pos(int, void *);
 extern void *car_get_data(s8);
 extern void mathutil_mtx_nlerp_rotation(f32 t, void *unused_second_arg, void *to_rows, void *out);
 #include "dol/boot_picture.h"
-extern u32 game_rand_seed;
 #include "game/game_main.h"
 #include "game/scene_work.h"
 #include "mathutil_data.h"
@@ -885,7 +836,6 @@ u32 effect_hboard_plane_count;
 u32 effect_car_water_count;
 s32 effect_bg_thunder01_fade_frames;
 s32 effect_bg_thunder01_flicker_frames;
-
 
 /* One step of the shared linear congruential generator: 15 random bits (the inlined form of effect_rand15). */
 static inline u16 effect_rand_step(void) {
@@ -2255,9 +2205,7 @@ FrontThunderOffset effect_car_front_thunder_shape[14] = {
     {1.03f, 14.0f}
 };
 
-
 /* effect_car_front_thunder_shape is a table of (y, z) offsets, 8 bytes per point. */
-
 
 void effect_draw_car_front_thunder(EffectObject *e) {
     FrontThunderOffset *wave;
@@ -2413,8 +2361,6 @@ f32 effect_car_front_thunder_out_shape[15][2] = {
     {8.8f, 12.0f}
 };
 
-
-
 void effect_draw_car_front_thunder_out(EffectObject *effect) {
     f32 red, green, blue;
     f32 *shape;
@@ -2528,7 +2474,6 @@ void effect_init_car_belt(EffectObject *self) {
 /* fzgx:end effect_init_car_belt */
 
 /* fzgx:begin effect_update_car_belt */
-
 
 void effect_update_car_belt(EffectObject *self) {
     f32 mtx[12];
@@ -2968,7 +2913,6 @@ void effect_update_car_spark(EffectObject *obj) {
 
 /* fzgx:begin effect_draw_car_spark */
 
-
 static inline void effect_extrapolate(Vec3 *out, Vec3 *prev, Vec3 *a) {
     f64 px, py, pz, ax, ay, az;
     px = 1.5 * prev->x;
@@ -2981,7 +2925,6 @@ static inline void effect_extrapolate(Vec3 *out, Vec3 *prev, Vec3 *a) {
     out->y = py - ay;
     out->z = pz - az;
 }
-
 
 /* The squared length of v, kept between 0.1 and 0.3. */
 static inline f32 effect_clamped_len_sq(Vec3 *v) {
@@ -3192,8 +3135,6 @@ void effect_draw_car_thunder02(EffectObject *object) {
 static BackgroundCurveKey effect_car_thunder02_curve_x[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
 static BackgroundCurveKey effect_car_thunder02_curve_y[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
 static BackgroundCurveKey effect_car_thunder02_curve_z[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
-
-
 
 void effect_draw_car_thunder02_node(OrdTblNode *node) {
     EffectObject *effect;
@@ -3672,8 +3613,6 @@ void effect_update_bg_thunder01(EffectObject *effect) {
 
 /* fzgx:begin effect_draw_bg_thunder01 */
 
-
-
 static inline void effect_bg_thunder01_vec_sub(Vec3 *out, Vec3 *a, Vec3 *b)
 {
     out->x = a->x - b->x;
@@ -3715,8 +3654,6 @@ static inline AvModel *effect_bg_thunder01_find_model(const char *name)
     }
     return (AvModel *)*res;
 }
-
-
 
 void effect_draw_bg_thunder01(EffectObject *effect)
 {
@@ -4479,8 +4416,6 @@ void effect_draw_hboard_plane_impl(void *effect) {
 /* fzgx:end effect_draw_hboard_plane_impl */
 
 /* fzgx:begin effect_draw_hboard_plane_distort_tex */
-
-
 
 void effect_draw_hboard_plane_distort_tex(void *effect)
 {
@@ -5833,7 +5768,6 @@ void effect_draw_car_break_ball_bomb(EffectObject *object) {
  * matrix base a named value, numbered ahead of the .rodata pool base, so MWCC gives effect r31 and the pool base
  * r30 as retail does. */
 
-
 void effect_draw_car_break_ball_bomb_node(OrdTblNode *event) {
     Vec3 view_pos;
     BgSprite light;
@@ -6122,7 +6056,6 @@ void effect_exit_car_bomb_ctrl(EffectObject *effect) {
 /* fzgx:begin effect_update_car_bomb_ctrl */
 
 #define EFFECT_GAME_RAND01() ((f32)rand15() / 32767.0f)
-
 
 static inline void effect_jitter_xy(f32 *v) {
     f32 x, y;

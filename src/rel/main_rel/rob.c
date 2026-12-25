@@ -55,7 +55,6 @@ typedef struct {
 #include "game/main_rel/rob_types.h"
 CHECK_SIZE(RobMotionQueue, 0x70);
 
-
 /* A .ltt file. */
 typedef struct RobLipFile {
     s32 count;
@@ -92,7 +91,6 @@ extern void av_load_free_texture_list(struct AvTextureList *textures);
 extern f32 (**av_disp_get_mtx_table(void))[4];
 extern void *av_disp_reset_model_mtxs(AvModel *model, void **table);
 #include "game/pad_state.h"
-extern u32 game_rand_seed;
 #include "game/game_main.h"
 #include "mathutil_data.h"
 #include "game/game_camera.h"

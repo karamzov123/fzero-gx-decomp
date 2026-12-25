@@ -54,13 +54,7 @@
 #include "game/rand.h"
 #include "rel/main_rel/task_manager.h"
 
-
-
 #include "game/mode.h"
-
-
-
-
 
 #include "game/system_cursor.h"
 extern u8 debug_save_buffer[];
@@ -68,11 +62,7 @@ extern s32 memcard_enabled;
 extern u32 ghost_title_exit_count;
 #include "game/sound_streams.h"
 
-extern u32 game_rand_seed;
 #include "game/game_main.h"
-
-
-
 
 #include "mathutil_data.h"
 #include "game/language.h"
@@ -99,7 +89,6 @@ extern s32 prog_update_question(void);
 extern s32 prog_update_question(void *);
 #define GAME_DATA_READY() prog_update_question(title_event_manager)
 #endif
-
 
 void title_demo_race_setup(RaceState *obj);
 
@@ -155,7 +144,6 @@ void title_sel50_60_init(void);
 void title_sel50_60_main(void);
 void title_sel50_60_exit(void);
 #endif
-
 
 SubmodeEntry title_scenes[] = {
     { "prog", title_prog_init, title_prog_main, title_prog_exit },
@@ -4842,7 +4830,6 @@ void title_demo_init(void) {
     bitmap_load(1);
     bitmap_load(3);
 }
-
 
 /* Demo length: the race, then the last 20 seconds. */
 #define DEMO_FRAMES (FRAMES(9840) + FRAMES(1200))

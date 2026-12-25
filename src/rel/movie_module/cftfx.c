@@ -5,7 +5,6 @@ typedef unsigned char CFTConvTable[256];
 
 typedef float CFTMtx3D[3][3];
 
-
 extern void CFT_BuildColorAdjTables(CFTConvTable luma, CFTConvTable chroma_u, CFTConvTable chroma_v);
 extern void CFT_InvertMtx3D(CFTMtx3D matrix, CFTMtx3D inverse);
 CFTMtx3D cft_rgb_yuv_coeff = {
@@ -22,16 +21,6 @@ extern void CFT_Mat3Mul(void *a, void *b, void *out);
 void CFT_MakeArgb8888ColAdjTbl(void *table);
 void CFT_MakeYcc422ColAdjTbl(void *table);
 void mwPlyCalcYccPlane(void *buffer, int width, int height, MwsYccPlane *output);
-extern CFTMtx3D cft_rgb_yuv_coeff;
-extern CFTMtx3D cft_rgb_yuv_ccir601;
-extern CFTConvTable cft_conv_y_itbl;
-extern CFTConvTable cft_conv_u_itbl;
-extern CFTConvTable cft_conv_v_itbl;
-extern float *cft_ptr_y__rgb;
-extern float *cft_ptr_cb_rgb;
-extern float *cft_ptr_cr_rgb;
-extern CFTMtx3D cft_yuv_rgb_coeff;
-extern CFTMtx3D cft_basic_ccir601;
 
 /* The functions are in reverse order because the unit is built with -inline auto,deferred, which emits them from the
  * last one to the first and lays .bss out the same way. With the objects in this order that gives retail's layout, as
@@ -45,10 +34,7 @@ float *cft_ptr_cr_rgb;
 CFTMtx3D cft_yuv_rgb_coeff;
 CFTMtx3D cft_basic_ccir601;
 
-
-
 /* --- rel/movie_module/CFTFX_Ycc420plnToAcbycr8888.c --- */
-
 
 static inline u32 cftPackEvenPixels(u32 luma, u16 chroma) {
     return (luma & 0xFF000000) | ((luma >> 8) & 0x0000FF00) | (((u32)chroma << 8) & 0x00FF0000) |
@@ -151,10 +137,8 @@ void CFTFX_Ycc420plnToAcbycr8888(const void *source, void *destination, s32 widt
     }
 }
 
-
 /* --- rel/movie_module/CFTFX_YToArgb8888Alpha.c --- */
 /* CFTFX_YToArgb8888Alpha, from the CC0 MK Deception decomp (cftfx.c) */
-
 
 void CFTFX_YToArgb8888Alpha(CFTYcc420Planar *source, CFTArgb8888Output *destination) {
     s32 block_y;
@@ -202,7 +186,6 @@ void CFTFX_YToArgb8888Alpha(CFTYcc420Planar *source, CFTArgb8888Output *destinat
         output += output_skip;
     }
 }
-
 
 /* --- rel/movie_module/CFTFX_YToArgb8888AlphaTbl.c --- */
 /* CFTFX_YToArgb8888AlphaTbl, from the CC0 MK Deception decomp (cftfx.c) */
@@ -268,12 +251,10 @@ u32 CFTFX_YToArgb8888AlphaTbl(CFTYcc420Planar *source, CFTArgb8888Output *destin
     return (u32)y_skip;
 }
 
-
 /* --- rel/movie_module/CFTFX_NoopA.c --- */
 // CFTFX_NoopA: empty in retail (single blr).
 void CFTFX_NoopA(void) {
 }
-
 
 /* --- rel/movie_module/CFTFX_Ycc420ToRgba8Tile.c --- */
 /* Packs the luma of every 4x4 pixel block through a table of 32-bit entries: the high halves go to the first 32 bytes
@@ -336,7 +317,6 @@ void CFTFX_Ycc420plnToZ32(CFTYcc420Planar *source, CFTZOutput *destination, u32 
     }
 }
 
-
 /* --- rel/movie_module/CFTFX_NoopB.c --- */
 /* Built with -use_lmw_stmw on, like every CRI unit of movie_module: retail saves 5 or more GPRs with stmw/lmw only. */
 
@@ -345,10 +325,8 @@ void CFTFX_Ycc420plnToZ32(CFTYcc420Planar *source, CFTZOutput *destination, u32 
 void CFTFX_NoopB(void) {
 }
 
-
 /* --- rel/movie_module/CFT_MakeYcc422ColAdjTbl.c --- */
 /* CFT_MakeYcc422ColAdjTbl, from the CC0 MK Deception decomp (cftfx.c) */
-
 
 #define CFT_CLIP255(value)    \
     if ((value) < 0.0f) {     \
@@ -357,7 +335,6 @@ void CFTFX_NoopB(void) {
     if ((value) > 255.0f) {   \
         (value) = 255.0f;     \
     }
-
 
 void CFT_MakeYcc422ColAdjTbl(void* table)
 {
@@ -401,10 +378,8 @@ void CFT_MakeYcc422ColAdjTbl(void* table)
     }
 }
 
-
 /* --- rel/movie_module/CFT_MakeArgb8888ColAdjTbl.c --- */
 /* CFT_MakeArgb8888ColAdjTbl, from the CC0 MK Deception decomp (cftfx.c) */
-
 
 void CFT_MakeArgb8888ColAdjTbl(void* buffer)
 {
@@ -430,24 +405,20 @@ void CFT_MakeArgb8888ColAdjTbl(void* buffer)
     }
 }
 
-
 /* --- rel/movie_module/CFTFX_NoopC.c --- */
 // CFTFX_NoopC: empty in retail (single blr).
 void CFTFX_NoopC(void) {
 }
-
 
 /* --- rel/movie_module/CFTFX_NoopD.c --- */
 // CFTFX_NoopD: empty in retail (single blr).
 void CFTFX_NoopD(void) {
 }
 
-
 /* --- rel/movie_module/CFTFX_NoopE.c --- */
 // CFTFX_NoopE: empty in retail (single blr).
 void CFTFX_NoopE(void) {
 }
-
 
 /* --- rel/movie_module/CFTFX_NoopF.c --- */
 // CFTFX_NoopF: empty in retail (single blr).

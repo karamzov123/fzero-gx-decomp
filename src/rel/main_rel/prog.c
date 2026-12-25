@@ -31,10 +31,8 @@
 
 /* A color. */
 
-
 extern u8 game_reset_saved_data[4];
 #include "game/game_main.h"
-extern GamePad pad_buttons[4];
 #include "game/mode.h"
 #include "game/pad_state.h"
 
@@ -50,7 +48,6 @@ extern GXRenderModeObj GXPal528IntDf;
 extern GXRenderModeObj GXEurgb60Hz480IntDf;
 extern u32 savedEuRgb60Mode;
 #endif
-
 
 void prog_draw_question(void);
 s32 prog_step_question(void);

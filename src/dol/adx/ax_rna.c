@@ -8,17 +8,12 @@
 #include "dolphin/ax.h"
 #include "sofdec/sj.h"
 
-
-
-
-
 // Hardware or OS state can change asynchronously.
 const char *const volatile axrna_build = "\nAXRNA Ver.1.02 Build:May  9 2003 17:10:58\n";
 static const char *const axrna_play_switch_names[] = {
     "OFF",
     "ON ",
 };
-
 
 // The retail code performs this read even though its value is discarded.
 
@@ -80,7 +75,6 @@ void AXRNA_SetBitPerSmpl(AXRNAHandle *handle, int bits) {
     if (handle == 0) { return; }
     handle->bits_per_sample = bits;
 }
-
 
 void MIXSetPan(AXVPB *voice, int pan);
 
@@ -176,7 +170,6 @@ void AXRNA_SetNumChan(AXRNAHandle *handle, int channels) {
 
 void AXRNA_ExecHndl(AXRNAHandle *handle);
 
-
 /* The five zero-initialized scalars come first in .bss, in definition order (initializers as in CRI's ax_rna.c). */
 u32 axrna_init_cnt = 0;
 u8 *axrna_zero_buffer = 0;
@@ -193,7 +186,6 @@ static inline int axrna_get_play_switch(const AXRNAHandle *handle) {
     }
     return (handle->switches >> 1) & 1;
 }
-
 
 /* AXRNA_DbgDump, as in CRI's ax_rna.c (MK Deception decomp, CC0), where it follows AXRNA_SetAdjsfreqFlg. Nothing in
  * this build calls it, so the link strips it. It is the only reader of the "OFF"/"ON " table, and its loads are the
@@ -221,14 +213,11 @@ void AXRNA_ExecServer(void) {
 
 void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 
-
-
 void axrna_end_flash(uintptr_t request_address);
 
 void axrna_end_trans(uintptr_t request_address);
 
 void axrna_update_play(AXRNAHandle *handle);
-
 
 static inline int axrna_get_transfer_switch(const AXRNAHandle *handle) {
     if (handle == 0) {
@@ -347,7 +336,6 @@ void axrna_end_flash(uintptr_t request_address) {
     }
 }
 
-
 /* --- dol/axrna_end_trans.c --- */
 /* --- dol/axrna_end_trans.c --- */
 void axrna_end_trans(uintptr_t request_address) {
@@ -367,8 +355,6 @@ void axrna_end_trans(uintptr_t request_address) {
         }
     }
 }
-
-
 
 static inline u32 axrna_get_voice_address(const AXVPB *voice) {
 #ifdef __MWERKS__
@@ -460,9 +446,6 @@ void AXSetVoiceState(AXVPB *voice, unsigned short state);
 
 void AXSetVoiceAddr(AXVPB *voice, AXPBADDR *address);
 
-
-
-
 static inline int axrna_get_play_switch_u2(const AXRNAHandle *handle) {
     if (handle == 0) {
         return -1;
@@ -520,7 +503,6 @@ void AXRNA_SetPlaySw(AXRNAHandle *handle, int enabled) {
 }
 
 /* --- dol/AXRNA_SetTransSw.c --- */
-
 
 static inline int axrna_get_transfer_switch_u2(AXRNAHandle *handle) {
     if (handle == 0) {
@@ -587,7 +569,6 @@ void AXRNA_SetTransSw(AXRNAHandle *handle, int enabled) {
     }
 }
 
-
 void RNARES_Destroy(void *);
 void AXFreeVoice(void *);
 extern void MIXReleaseChannel(void *);
@@ -616,7 +597,6 @@ void AXRNA_Destroy(AXRNAHandle *handle) {
     }
 }
 
-
 int axrna_default_source_type = 1;
 int axrna_pan_tbl[31] = {
     0, 4, 8, 12, 16, 20, 24, 28, 33, 37, 41, 45, 49, 53, 57, 64,
@@ -630,13 +610,10 @@ u32 RNARES_GetBufSize(RNAResource *resource);
 SJ *SJRBF_Create(void *buffer, int size, int extra);
 AXVPB *AXAcquireVoice(u32 priority, void (*callback)(void *), u32 user_context);
 void AXFreeVoice(void *);
-extern void AXSetVoiceSrcType(void *, s32);
-extern void AXSetVoiceSrc(void *, void *);
 void MIXInitChannel(AXVPB *voice, int mode, int input, int auxA, int auxB, int pan, int span, int fader);
 void MIXReleaseChannel(void *);
 void MIXSetPan(AXVPB *voice, int pan);
 void axrna_voice_drop(void *voice);
-
 
 static inline void axrna_set_source_type(AXRNAHandle *handle, int source_type) {
     if (handle != 0) {
@@ -830,11 +807,9 @@ AXRNAHandle *AXRNA_Create(SJ **inputs, s32 max_channels) {
     return handle;
 }
 
-
 /* --- dol/axrna_voice_drop.c --- */
 
 void MIXReleaseChannel(void *);
-
 
 void axrna_voice_drop(void *voice_data) {
     AXVPB *voice = voice_data;
@@ -855,15 +830,7 @@ void AXFreeVoice(void *);
 
 void MIXReleaseChannel(void *);
 
-
-
-
 void RNARES_Destroy(void *);
-
-
-
-extern u32 axrna_init_cnt;
-
 
 void AXRNA_Finish(void) {
     int i;
@@ -879,11 +846,7 @@ void AXRNA_Finish(void) {
     }
 }
 
-
 // Hardware or OS state can change asynchronously.
-
-
-
 
 void AXRNA_Init(void) {
     axrna_build;

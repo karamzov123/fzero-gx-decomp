@@ -28,21 +28,13 @@
 #include "rel/main_rel/game_api.h"
 #include "game/language.h"
 
-
 /* font_init */
-
-
-
-
-
-
 
 #include "game/main_rel/sprite_object.h"
 
 /* sprite_load_mask_stage */
 
 /* sprite_load_mask_stage */
-
 
 /* sprite_draw_quad */
 typedef struct DrawFields {
@@ -62,17 +54,8 @@ typedef struct DrawFields {
     void (*callback)(FontDrawPacket *, Vec3 *);
 } DrawFields;
 
-
-
-
-
-
 /* sprite_outline_callback */
 struct OutlineStyle { GXColor color; f32 x, y; };
-
-
-
-
 
 extern u16 bitmap_get_image_height(u32);
 extern s32 bitmap_get_image_format(u32);
@@ -167,7 +150,6 @@ void sprite_draw_window(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32
 void sprite_draw_text_in_frame(GXColor *color, f32 x, f32 y, f32 z, f32 s, f32 t, const char *text);
 void sprite_draw_text_in_window(GXColor *color, f32 x, f32 y, f32 z, f32 padding, f32 scale, const char *name);
 void sprite_draw_rank_icon(void *packet, u8 idx);
-extern char *ordinal_get_suffix_for_language(s32 number, s32 column);
 char *ordinal_get_suffix(u32 number);
 char *ordinal_lookup_suffix(u32 number, s32 column);
 void sprite_set_offset(s32 x, s32 y);
@@ -1152,7 +1134,6 @@ void sprite_draw_tiled(FontDrawPacket *obj, f32 dx, f32 dy) {
 #define SETUP(a,b,c,d) sprite_set_image_rect(&packet, *(u32 *)sprite_packet, (s16)(a), (s16)(b), (s16)(c), (s16)(d))
 
 #define DRAW() SprToBuf((FontDrawPacket *)&packet)
-
 
 void sprite_draw_nine_slice_tiled(void *sprite_packet, s32 border_width, s32 border_height, s32 width, s32 height) {
     FontDrawPacket *obj = sprite_packet;

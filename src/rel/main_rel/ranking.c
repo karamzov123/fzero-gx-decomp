@@ -20,11 +20,6 @@
 
 extern u8 ac_setup_magcard_state[8];
 
-
-extern s32 ranking_get_course_records(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
-extern TimeRecord ranking_top_record;
-
-
 /* --- Owned .data --- */
 char ranking_str_file_name[10] __attribute__((aligned(8))) = "ranking.c";
 char ranking_str_asterisks[9] __attribute__((aligned(4))) = "********";
@@ -878,16 +873,12 @@ void ranking_set_new_record_index(u32 value) {
     ranking_new_record_index = value;
 }
 
-
 typedef unsigned char u8;
 typedef unsigned short u16;
 
 typedef float f32;
 typedef double f64;
 
-
-
-extern void game_get_race_state(RaceState *);
 void ranking_set_new_record_name(char *name) {
     RaceState buf;
     TimeRecord *r;
@@ -1042,7 +1033,6 @@ void ac_setup_calibration_main(void) {
 
 void ac_setup_calibration_exit(void) {
 }
-
 
 // Forget all wheels and effects.
 void force_effect_init(void) {

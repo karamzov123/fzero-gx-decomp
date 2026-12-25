@@ -33,10 +33,6 @@ void bitmap_destroy_heap(s32 index);
 void *bitmap_get_image_info(u32 value);
 void bitmap_post_load_noop(void);
 
-extern u8 bitmap_lz_header[32];
-
-
-
 u8 bitmap_lz_header[32] __attribute__((aligned(32)));
 
 u8 bitmap_str_bitmap_c[0x9] = "bitmap.c";

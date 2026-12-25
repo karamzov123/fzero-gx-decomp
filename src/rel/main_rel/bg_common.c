@@ -62,8 +62,6 @@ typedef struct {
 
 extern BgCommonEventNames bg_common_replay_event_names;
 extern BackgroundNameRule bg_common_object_rules[8];
-extern StarterBoxFace starter_box_faces[6];
-extern StarterBoxVertex starter_box_vertices[8];
 
 #include "game/main_rel/rain.h"
 #include "dol/gx_state_cache.h"
@@ -79,10 +77,6 @@ extern StarterBoxVertex starter_box_vertices[8];
 #else
 #define BG_COMMON_LINE(usa) (usa)
 #endif
-
-
-
-
 
 typedef struct {
     Vec3 dir;
@@ -106,7 +100,6 @@ typedef struct {
     s16 rot_jerk;
 } StarterRecord;
 
-
 extern void bg_noise_setup_tev(AvMaterialCall *call);
 extern void sun_flare_draw_node(OrdTblNode *);
 extern void starter_load_compo(void);
@@ -119,9 +112,7 @@ extern void avline_set_line_width(u8 line_width);
 extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
 extern void avline_queue_seg_list(u16 n, void *src);
 extern u8 get_line_active;
-extern void *starter_compo_images[2];
 extern void load_free_slot_at(s32 addr, s32 free_locked);
-
 
 extern void start_gate_init(void);
 extern s32 bg_common_register_entry(u32 rule, CourseObject *object);
@@ -130,9 +121,7 @@ extern void bg_noise_init(void);
 extern void bg_noise_update(void);
 extern void start_gate_update(void);
 
-
 #include "game/main_rel/bg_common_types.h"
-
 
 extern void start_gate_update_view(void);
 
@@ -189,19 +178,16 @@ void bg_common_draw(void) {
     }
 }
 
-
 void spot_light_init_peek(SpotLight *light) {
     light->peek.count = light->point_count;
     light->peek.points = light->peek_points;
 }
-
 
 void spot_light_exit(SpotLight *light) {
     if (light->point_count != 0) {
         peek_z_remove_node(&light->peek);
     }
 }
-
 
 void spot_light_update_rot(SpotLight *light, u32 view_count_mask) {
     CourseObject *obj;
@@ -241,7 +227,6 @@ void spot_light_update_rot(SpotLight *light, u32 view_count_mask) {
         obj->rot_z = 182.04445f * bg_curve_eval(t, anim->rot[2].count, anim->rot[2].keys);
     }
 }
-
 
 /* bg_common.c .data 0x3F188..0x3F428 in retail order */
 u8 bg_common_str_overtake[0xC] __attribute__((aligned(8))) = {
@@ -318,7 +303,6 @@ char bg_common_str_bg_common_c[12] __attribute__((aligned(4))) = "bg_common.c";
 #ifndef GAME_MAIN_REL_BG_LIG_TYPES_H
 #define GAME_MAIN_REL_BG_LIG_TYPES_H
 
-
 #endif  // GAME_MAIN_REL_BG_LIG_TYPES_H
 #ifndef GAME_MAIN_REL_CAMERA_TYPES_H
 #define GAME_MAIN_REL_CAMERA_TYPES_H
@@ -328,12 +312,10 @@ char bg_common_str_bg_common_c[12] __attribute__((aligned(4))) = "bg_common.c";
 
 #endif  // GAME_VEC3_H
 
-
 #endif  // GAME_MAIN_REL_CAMERA_TYPES_H
 
 /* end game/main_rel/camera_types.h */
 /* game/vec3.h: inlined above */
-
 
 extern void objput_queue_model(void *);
 static inline f32 bg_common_vec_len_sq(const void *v)
@@ -344,7 +326,6 @@ static inline f32 bg_common_vec_len_sq(const void *v)
 
     return mathutil_sum_of_sq_3(x, y, z);
 }
-
 
 void spot_light_draw(SpotLight *light, u32 view_count_mask) {
     struct AvModel *model;
@@ -552,23 +533,11 @@ void bg_noise_update(void) {
     }
 }
 
-extern void sun_flare_draw_node(OrdTblNode *);
-extern void starter_load_compo(void);
-extern void starter_free_compo(void);
 #ifdef __MWERKS__
 extern void avline_set_line_width(s32 line_width);
 #else
 extern void avline_set_line_width(u8 line_width);
 #endif
-extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
-extern void avline_queue_seg_list(u16 n, void *src);
-extern u8 get_line_active;
-extern void *starter_compo_images[2];
-extern void load_free_slot_at(s32 addr, s32 free_locked);
-extern u32 bg_common_marker_object_ids[2];
-
-
-
 
 void bg_noise_setup_tev(AvMaterialCall *call) {
     f32 mtx[2][3];
@@ -599,8 +568,6 @@ void bg_noise_setup_tev(AvMaterialCall *call) {
     s.indTexMtxId++;
     call->tev = s;
 }
-
-
 
 void sun_flare_init(CourseFlare *flare, f32 target, u32 num) {
     s32 j;
@@ -640,12 +607,10 @@ void sun_flare_exit(CourseFlare *flare) {
     }
 }
 
-
 typedef struct CourseFlareNode {
     OrdTblNode node;
     CourseFlare *flare;
 } CourseFlareNode;
-
 
 void sun_flare_draw(CourseFlare *flare) {
     void *value;
@@ -664,9 +629,6 @@ void sun_flare_draw(CourseFlare *flare) {
 
 #include "mathutil_lc.h"
 #include "psvec.h"
-
-
-
 
 void sun_flare_draw_node(OrdTblNode *ord_node) {
     f32 zero;
@@ -897,30 +859,17 @@ void starter_init(void) {
 }
 
 #include "mathutil_lc.h"
-extern void bg_noise_setup_tev(AvMaterialCall *call);
-extern void sun_flare_draw_node(OrdTblNode *);
-extern void starter_load_compo(void);
-extern void starter_free_compo(void);
 #ifdef __MWERKS__
 extern void avline_set_line_width(s32 line_width);
 #else
 extern void avline_set_line_width(u8 line_width);
 #endif
-extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
-extern void avline_queue_seg_list(u16 n, void *src);
-extern u8 get_line_active;
-extern void *starter_compo_images[2];
-extern void load_free_slot_at(s32 addr, s32 free_locked);
-extern u32 bg_common_marker_object_ids[2];
 
-
-extern s32 starter_path_random;
 #include "mathutil_data.h"
 
 extern void camera_reset_viewport(int);
 extern u32 game_rand_seed;
 extern s32 camera_get_view_kind(s32);
-extern void camera_reset_viewport(int);
 void starter_calc_path(int index, int use_matrix);
 
 // Start of the course: pick the camera pattern and reset every player's record.
@@ -1031,34 +980,19 @@ void starter_calc_path(int index, int use_matrix) {
     camera_reset_viewport(id);
 }
 
-extern void bg_noise_setup_tev(AvMaterialCall *call);
-extern void sun_flare_draw_node(OrdTblNode *);
-extern void starter_load_compo(void);
-extern void starter_free_compo(void);
 #ifdef __MWERKS__
 extern void avline_set_line_width(s32 line_width);
 #else
 extern void avline_set_line_width(u8 line_width);
 #endif
-extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
-extern void avline_queue_seg_list(u16 n, void *src);
-extern u8 get_line_active;
-extern void *starter_compo_images[2];
-extern void load_free_slot_at(s32 addr, s32 free_locked);
-extern u32 bg_common_marker_object_ids[2];
 
 #ifndef GAME_MAIN_REL_BG_COMMON_TYPES_H
 #define GAME_MAIN_REL_BG_COMMON_TYPES_H
 
 #endif  // GAME_MAIN_REL_BG_COMMON_TYPES_H
 
-extern u32 game_rand_seed;
-extern s32 camera_get_view_kind(s32);
 extern u8 sound_starter_se_played;
-extern void starter_calc_path(int, int);
-extern void camera_reset_viewport(int);
 extern void starter_compo_read_done_callback(void);
-
 
 void Starter(void *countdown) {
     StarterRecord *rec;
@@ -1149,7 +1083,6 @@ void Starter(void *countdown) {
 
 #include "dolphin/types.h"
 #include "dolphin/GXVert.h"
-
 
 #include "game/game_main.h"
 
@@ -1310,21 +1243,11 @@ void start_gate_init(void) {
 void start_gate_update(void) {
 }
 
-extern void bg_noise_setup_tev(AvMaterialCall *call);
-extern void sun_flare_draw_node(OrdTblNode *);
-extern void starter_load_compo(void);
-extern void starter_free_compo(void);
 #ifdef __MWERKS__
 extern void avline_set_line_width(s32 line_width);
 #else
 extern void avline_set_line_width(u8 line_width);
 #endif
-extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
-extern void avline_queue_seg_list(u16 n, void *src);
-extern u8 get_line_active;
-extern void *starter_compo_images[2];
-extern void load_free_slot_at(s32 addr, s32 free_locked);
-extern u32 bg_common_marker_object_ids[2];
 
 extern void *car_get_progress(s32);
 
@@ -1411,7 +1334,6 @@ void start_gate_update_view(void) {
 extern void rain_get_view_axes(u32 view, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side);
 extern void rain_spawn_drop(RainMotion *, RainLine *, GXColor, GXColor, Vec3 *, Vec3 *, Vec3 *, Vec3 *);
 
-
 /* camera_get_view_count returns the number of views: the entry count per view */
 static inline u32 rain_get_view_drop_count(void) {
     u32 limit;
@@ -1472,11 +1394,8 @@ void rain_get_view_axes(u32 view, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
 #include "psvec_madd.h"
 #include "game/rand.h"
 
-extern u32 game_rand_seed;
 extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
-extern s8 camera_get_mode(void);
 extern s32 camera_is_view_driving(u8);
-
 
 static inline f32 rain_rand15_to_spread(s32 k) {
     return 2.5f * (k / 32767.0f) - 1.25f;
@@ -1518,14 +1437,6 @@ void rain_spawn_drop(RainMotion *entry, RainLine *p, GXColor col, GXColor col2, 
 }
 
 #include "psvec.h"
-
-extern u32 game_rand_seed;
-extern void camera_get_view_interest(u8 index, Vec3 *out);
-extern void camera_get_view_up(u8 index, Vec3 *out);
-extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
-extern s8 camera_get_mode(void);
-extern s32 camera_is_view_driving(u8);
-
 
 /* the body of rain_get_view_axes, which retail inlines here */
 static inline void rain_get_view_axes_inline(u32 id, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
@@ -1592,8 +1503,6 @@ static inline void rain_spawn_drop_inline(RainMotion *entry, RainLine *p, u8 *co
     }
 }
 
-
-
 void rain_update_view(RainWork *rain, s32 view, f32 t, f32 num, f32 den) {
     s32 dist_test;
     Vec3 pos;
@@ -1646,7 +1555,6 @@ void rain_update_view(RainWork *rain, s32 view, f32 t, f32 num, f32 den) {
     }
 }
 
-
 void rain_draw_view(RainWork *rain, f32 distance, f32 limit) {
     s32 view = camera_get_current_view();
     s32 depth = 4.0f * distance / limit + 12.0f;
@@ -1665,8 +1573,6 @@ extern void *load_get_start_addr(void *);
 
 /* local views of the two models this function reads from the common model list (scene_models[2]): a texture
  * count at 0x18 and 0x20-byte texture records from 0x40, each with a GXTexObj pointer at 0x8 and a flag at 0xD */
-
-
 
 void starter_load_compo(void) {
     char name[0x80];
@@ -1768,8 +1674,6 @@ void starter_free_compo(void) {
     load_free_slot_at(starter_compo_arc_addr, 1);
 }
 
-
-
 s32 starter_compo_decode_thread(void) {
     if (starter_compo_state == 2) {
         return 0;
@@ -1780,8 +1684,6 @@ s32 starter_compo_decode_thread(void) {
     starter_compo_state = 1;
     return 0;
 }
-
-extern s32 starter_compo_decode_thread(void);
 
 void starter_compo_read_done_callback(void) {
     if (OSIsThreadTerminated(&starter_compo_thread) == 0 || starter_compo_state == 2) {

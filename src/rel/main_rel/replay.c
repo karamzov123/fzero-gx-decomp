@@ -352,7 +352,6 @@ void replay_init_recording(void) {
 
 extern void replay_add_event(ReplayState *state, u8 index, u8 other_car_index, u8 kind, u8 rank);
 
-
 typedef struct {
 u16 event_count;
 u8 ranks[4];
@@ -379,10 +378,6 @@ u8 unused_bit_40 : 1;
 u8 unused_bit_80 : 1;
 #endif
 } ReplayFlagBits;
-extern s8 car_get_count(void);
-extern u8 car_get_rank(s32);
-extern u32 car_get_flags(int);
-extern u8 car_get_port(int);
 extern f32 car_get_course_gap(u32, s32);
 static inline int replay_is_recording_inline(void) {
     if (!(*(ReplayFlagBits *)&replay_flags) .active) {
@@ -411,7 +406,6 @@ static inline void replay_update_rank(ReplayState *state, ReplayRankTrack *track
         ((u8 *)track)[offset] = value;
     }
 }
-
 
 void ReplayInfoEncode(ReplayState *state) {
     ReplayRankTrack *track;
@@ -480,11 +474,7 @@ void ReplayInfoEncode(ReplayState *state) {
     }
 }
 
-extern void replay_add_event(ReplayState *state, u8 index, u8 other_car_index, u8 kind, u8 rank);
-
-
 extern u8 car_get_index_at_rank(int index);
-
 
 void replay_add_event(ReplayState *state, u8 index, u8 other_car_index, u8 kind, u8 rank) {
     ReplayEvent *event;
@@ -549,11 +539,6 @@ void replay_add_event(ReplayState *state, u8 index, u8 other_car_index, u8 kind,
         event->end[i] = event->begin[i];
     }
 }
-
-extern u8 car_get_port(int);
-extern u32 car_get_flags(int);
-extern u8 car_get_rank(s32 index);
-extern void replay_add_event(ReplayState *state, u8 index, u8 other_car_index, u8 kind, u8 rank);
 
 void replay_add_goal_events(void) {
     s32 index;
@@ -651,7 +636,6 @@ void ReplayInfoDecode(ReplayState *state) {
 }
 
 #include "dol/boot_picture.h"
-extern void game_get_race_state(RaceState *);
 extern void replay_write_bits(u8 *, u32 *, u32, u32, u32);
 extern void replay_write_f32(u8 *, u32 *, u32, f32);
 void replay_pack(void) {
@@ -809,7 +793,6 @@ void replay_write_f32(u8 *out, u32 *pos, u32 limit, f32 value) {
     }
 }
 
-
 u32 replay_read_bits(u8 *stream, u32 *bit_pos, u32 count) {
     u32 remaining;
     s32 result;
@@ -915,7 +898,6 @@ u32 replay_pick_random_seed(void) {
     }
     return tick;
 }
-
 
 static inline s32 read_bits(u8 *src, u32 *pos, s32 count) {
     s32 value = 0;

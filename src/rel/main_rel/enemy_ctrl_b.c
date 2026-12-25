@@ -42,7 +42,6 @@
 /* Race HUD image ids from 0x9420 up: the Japanese image table has one entry less ahead of them. */
 #define HUD_IMAGE(id) VERSION_SELECT(id, id, (id) - 1)
 
-
 typedef struct {
     u32 lap_time;
     u32 best_lap_time;
@@ -56,13 +55,7 @@ extern u32 sprite_wide_anchor_enabled;
 
 extern u32 sprite_wide_anchor_x;
 
-
 #include "game/story_progress.h"
-
-
-extern u32 face_heap;
-
-extern f32 hud_course_view_venue_x;
 
 #include "font.h"
 #include "lc_mtx.h"
@@ -105,8 +98,6 @@ typedef double f64;
 
 /* _prologue */
 
-
-
 /* _prologue */
 typedef struct {
 	s16 x;
@@ -137,31 +128,13 @@ typedef struct {
 /* _prologue */
 typedef void (*HudSplitDrawFunc)(s32, s32, s32);
 
-
-
-
-
-
-
-
-
-
-
-/* _prologue */
-
-
-
-
-
-
 /* _prologue */
 
 /* _prologue */
 
 /* _prologue */
 
-
-
+/* _prologue */
 
 /* _prologue */
 struct HudCourseMapMarkFade { s32 frames; u32 unused_word; };
@@ -169,14 +142,10 @@ struct HudCourseMapMarkFade { s32 frames; u32 unused_word; };
 /* _prologue */
 typedef Vec3 HudWorldPos;
 
-
-
 /* _prologue */
 
 /* hud_draw_view_split */
 typedef signed char s8;
-
-
 
 /* hud_draw_energy_meter */
 
@@ -197,8 +166,6 @@ typedef struct {
     GXColor color_add;
     GXColor color;
 } HudLapTimeRow;
-
-
 
 /* hud_draw_lap_time */
 union HudLapTimeColor {
@@ -228,16 +195,11 @@ struct HudLapTimeRowInput {
     GXColor color;
 };
 
-
 /* hud_draw_lap_count */
-
 
 /* hud_draw_course_view */
 
-
-
 /* hud_draw_course_map_marks */
-
 
 extern void game_get_race_state(void *out);
 extern u8 *game_get_goal_record(u8 index, f32 *max_speed, u8 *destroy_count);
@@ -254,52 +216,24 @@ extern u32 sprite_printf_outline(u32, u32, const char *, f32, ...);
 extern void sprite_calc_pulse_colors(u32, f32, u8, GXColor *, GXColor *);
 extern CarProgress *car_get_progress(s32 index);
 
-
 extern const f64 hud_int_to_double_bias;
 #include "game/game_main.h"
 
-
 void hud_draw_screen(void);
 void hud_draw_view(void);
-extern void hud_draw_view_1p(void);
-extern void hud_draw_view_split(void);
-extern void hud_draw_view_ac(void);
-extern void hud_draw_vertical_partition(void);
-extern void hud_draw_horizontal_partition(void);
-extern void hud_draw_player_mark(s16 x, s16 y, s16 z, s32 use_rac_images, f32 scale_x, f32 scale_y);
 extern s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag);
-extern void hud_draw_energy_meter(s32 car_index);
 void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y);
 extern void hud_update_energy_light(Sprite *self);
-extern void hud_draw_rank(int);
 void hud_draw_rank_split(s32 car_index, s32 x, s32 y);
-extern void hud_draw_rank_ac(int, int, int);
-extern void hud_draw_machine_stock(s32 car_index);
-extern void hud_draw_destroy_count(u32 car_index, u32 right_x, s32 y);
-extern void hud_draw_speed(int);
 void hud_draw_speed_split(s32 car_index, s32 x, s32 y);
-extern void hud_draw_lap_list(int, int);
 void hud_start_lap_list_scroll(u8 value);
-extern void hud_draw_lap_time_row(void *);
-extern void hud_draw_race_time(s32 x, s32 y, s32 minutes, s32 seconds, s32 ms);
 void hud_draw_split_dummy(s32 car_index, s32 x, s32 y);
 void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y);
 void hud_draw_player_number(s32 car_index, s32 x, s32 y);
-extern void hud_show_reverse_warning(int);
 extern void hud_update_reverse_warning(Sprite *object);
-extern void hud_draw_course_out(int);
-extern void hud_draw_story_gauges(void);
-extern void hud_draw_story_messages(void);
-extern void hud_draw_time_left(s32);
-extern u32 hud_draw_above_race_time_dummy(s32 x, s32 y);
-extern void hud_draw_live_icon(u32, u32);
-extern void hud_draw_course_view_venue(s16 unused, f32 value);
-extern void hud_draw_outlined_text(f32 x, f32 y, const char *text, f32 alpha);
 #if VERSION != VERSION_JPN
 extern void hud_draw_course_view_lap_count(u32 unused, s16 lap_count, f32 alpha);
 #endif
-extern void hud_draw_course_view_record(u32 unused1, s16 unused2, f32 farg0);
-extern void hud_draw_course_view(void);
 void hud_init(void);
 void hud_hide_all(void);
 void hud_set_lap_time(u32 index, u32 value);
@@ -2275,14 +2209,9 @@ static inline f32 hud_calc_count_shrink_scale(s32 n, f32 scale) {
     return n / 15.0f;
 }
 
-
 #define CURSET cur = shown_count;
 
-
-
-
 #define YDEC
-
 
 void hud_draw_story_gauges(void) {
     FontDrawPacket count_packet;

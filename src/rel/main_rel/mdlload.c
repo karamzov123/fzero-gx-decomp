@@ -32,8 +32,6 @@
 #include "mathutil_vec_distance_sq.h"
 #include "game/rand.h"
 
-
-extern u32 game_rand_seed;
 #include "game/game_main.h"
 #include "mathutil_data.h"
 #include "dol/gx_state_cache.h"
@@ -266,7 +264,6 @@ void mdlload_count_model(void *resource) {
 void bg_lig_load(void) {
 }
 
-
 void bg_lig_init(void) {
     BgLigWork *state = current_background.work;
 
@@ -362,8 +359,6 @@ s32 bg_lig_is_rain_hidden(void) {
     return coli_get_trigger_area_flags(&view_pos, 1);
 }
 
-
-
 void bg_lig_init_spot_lights(BgLigWork *work) {
     s32 count;
     SpotLight *light;
@@ -385,7 +380,6 @@ void bg_lig_exit_spot_lights(BgLigWork *work) {
         spot_light_exit(light);
     }
 }
-
 
 void bg_lig_update_spot_lights(BgLigWork *work, u32 view_count_mask) {
     s32 count;
@@ -418,7 +412,6 @@ void bg_lig_draw_spot_lights(BgLigWork *work, u32 view_count_mask) {
         spot_light_draw(light, view_count_mask);
     }
 }
-
 
 void bg_lig_spawn_random_thunder(void) {
     CourseFile **root;
@@ -649,8 +642,6 @@ void bg_lig_select_rain_road_drops(BgLigWork *work, u32 view) {
         ripples->levels[view] = -1;
     }
 }
-
-
 
 /* Callback stored by bg_lig_init_rain_road_textures in current_background.unk_2C[0]. Does nothing when the sel entry for camera_get_current_view's view is
  * -1, when state->unk_4->unk_15 is 2, or (unless it is 1) when the five state words equal the ones saved last time;

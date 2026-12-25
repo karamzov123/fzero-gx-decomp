@@ -105,23 +105,9 @@
 #include "minmax.h"
 #include "game/screen_capture_rect.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* game_update_replay_quit_confirm */
 
 /* game_update_replay_quit_confirm */
-
 
 /* game_update_replay_quit_confirm */
 
@@ -130,7 +116,6 @@
 /* game_save_race_result */
 
 /* game_save_race_result */
-
 
 /* game_save_race_result */
 
@@ -140,37 +125,27 @@
 
 /* game_calc_pilot_points */
 
-
-
 /* game_record_racer_result */
 
 /* game_record_racer_result */
 
 /* game_update_menu */
 
-
-
-
-
 /* car_status_check */
 
-
 /* game_init_stage */
 /* game_init_stage */
-
 
 /* game_init_stage */
 
 /* game_init_cars */
 
 /* game_init_cars */
-
 
 /* game_update_course_records */
 /* game_update_course_records */
 
 /* game_update_retired_racer */
-
 
 /* game_update_retired_racer */
 
@@ -184,30 +159,21 @@
 
 /* game_update_racer */
 
-
-
-/* game_control_racer */
-
-
 /* game_control_racer */
 
 /* game_control_racer */
 
+/* game_control_racer */
 
 /* start_countdown */
 
 /* game_pick_rival_cars */
-
-
 
 /* sound_init */
 
 /* game_init */
 
 /* game_course_intro_exit */
-
-
-
 
 /* game_customize_init */
 
@@ -218,11 +184,7 @@
 /* game_customize_init */
 typedef enum { GAME_SHIFT_SINGLE = 0, GAME_SHIFT_MULTI = 4 } GameShift;
 
-
 /* game_course_view_exit */
-
-
-
 
 /* game_race_start_exit */
 
@@ -230,23 +192,13 @@ typedef enum { GAME_SHIFT_SINGLE = 0, GAME_SHIFT_MULTI = 4 } GameShift;
 
 /* game_fail_result_exit */
 
-
-
 /* game_pilotpoint_main */
 
 /* game_set_rival_cars */
 
-
 /* game_calc_standings */
 
 /* game_draw_menu_widget_confirm */
-
-
-
-
-
-
-
 
 /* game_update_menu_widget */
 typedef struct {
@@ -284,7 +236,6 @@ extern void bitmap_preload(s32);
 extern void bitmap_destroy_heap(s32);
 extern u16 bitmap_get_image_height(u32);
 extern void sprite_reset_objects(void);
-extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void *callback_arg0, void *callback_arg1);
 #ifdef __MWERKS__
 extern u32 ScrefcSetMode(s32, const void *, s32);
 #else
@@ -388,8 +339,6 @@ extern volatile u32 game_save_aram_cursors[8]; /* fzgx-allow: S2 written by call
 extern u8 result_mode;
 #include "game/mode.h"
 
-
-
 #include "game/story_progress.h"
 extern u32 bitmap_chara_by_chara_id[44];
 extern LightPair light_scene_pair_course_05_21;
@@ -407,7 +356,6 @@ extern const u16 ranking_gp_prize_parts[4][5][2];
 extern const u16 ranking_special_parts[4];
 extern const u16 ranking_prize_parts[6][3];
 #include "dol/boot_picture.h"
-extern u32 game_rand_seed;
 /* The current heap handle of the DOL's allocator (a locked copy of the SDK's OSAlloc.c: OSInitAlloc = OSInitAlloc sets it
    to -1, OSSetCurrentHeap = OSSetCurrentHeap). The SDK declares its __OSCurrHeap with the same qualifier. Every real use is
    the load `lis; addi; lwz 0(rX)`. */
@@ -518,7 +466,6 @@ CarProgress *game_get_goal_record(u8 index, f32 *max_speed, u8 *destroy_count);
 u8 game_get_lap_count(void);
 u32 game_get_race_mode(void);
 s32 game_is_paused2(void);
-extern s32 game_is_pause_flag_set(void);
 s32 game_get_machine_stock(void);
 u8 game_get_course_id(void);
 u8 game_get_racer_car(u8 index);
@@ -545,9 +492,6 @@ void game_reset_arrow_timers(void);
 void yajirushi_disp(void *context);
 void game_set_pause_flag(u32 paused);
 s32 game_get_countdown_timer(void);
-extern s32 game_is_replay_enabled(void);
-extern int game_is_initialized(void);
-extern s32 game_is_rolling_start(void);
 u32 game_are_effects_disabled(void);
 void game_set_car_effects_enabled(s32 enabled);
 u32 game_are_car_effects_disabled(void);
@@ -577,15 +521,11 @@ u32 game_get_capture_aram_addr(void);
 u32 game_get_submode_frames(void);
 int game_is_restart_pending(void);
 
-
 /* Objects of other translation units that this file reads. */
 // hud_flags: .data size 0x10, referenced by 26 functions, shape {'object': 9}
 #include "game/replay_state.h"
 extern u32 rumble_event_id;
 #include "game/pad_state.h"
-extern u32 hud_flags[4];
-
-extern u8 game_first_title_demo;
 
 /* TU A .rodata starts with this constant (BD8). game_update_replay_quit_confirm and game_race_main copy it. */
 static const GXColor game_replay_fade_color = {0xFF, 0xFF, 0xFF, 0x00};
@@ -726,8 +666,6 @@ u16 game_view_end_timers[4];
 u8 game_finished_port_mask;
 s32 game_paused;
 s16 game_first_finished_camera_slot;
-extern TaskManager *game_ui_event_manager;
-extern s8 game_menu_cursor;
 GameMenuWidget game_confirm_widget;
 TicketMessage game_prize_message;
 u8 game_record_settings_changed;
@@ -741,7 +679,6 @@ RaceResult game_race_result;
 s16 game_next_mode;
 MachineEntrant *game_racer_entrants[0x22];
 MachineRecord game_machine_records[4];
-extern u16 game_time_limit_frame_counter;
 s32 game_view_end_timer_from_goal;
 TaskManager *game_main_event_manager;
 u16 *game_waited_view_end_timer;
@@ -753,8 +690,6 @@ u16 game_after_finish_frames;
 extern u16 game_after_finish_frames;
 #endif
 s32 game_step_blocks_pause_menu;
-extern s32 game_exit_requested;
-extern s32 game_gameover_started;
 u8 game_saved_race_places[30];
 u8 game_saved_destroy_counts[30];
 u16 game_menu_item_mask;
@@ -797,16 +732,9 @@ u32 game_random_seed;
 s32 game_going_next_stage;
 s32 game_going_to_settings;
 void (*game_setup_callback)(RaceState *);
-extern s32 game_restart_is_replay;
-extern s32 game_start_countdown_event;
-extern s32 game_starter_event;
-extern s32 game_starter_disp_event;
-extern s32 game_faces_active;
-extern s32 game_gap_countdown_frames;
 #if VERSION != VERSION_JPN
 extern u8 game_restart_pending;
 #endif
-extern s32 game_menu_blocked;
 u8 game_menu_ports[4];
 CarLoadEntry game_car_entries[30];
 s8 game_racer_cars[0x20];
@@ -833,20 +761,15 @@ u8 game_car_goal_flags[30];
 f32 game_energy_at_control;
 f32 game_energy_at_update;
 s32 game_countdown_started;
-extern u32 game_submode_frames;
 s32 game_pause_menu_open;
 u8 game_mission_display_state[4];
 u32 game_status_item_chosen;
 s8 game_preload_car_ids[0x1E];
 s16 game_count_up_event;
-extern u8 game_rival_car_count;
 GridSlot game_grid_slots[30];
-extern s8 game_course_view_exited;
-extern uintptr_t game_race_heap_block;
 s32 game_stage_objects_initialized;
 u32 game_time_count_counter;
 u8 game_race_end_reached;
-extern s32 game_submode_timer;
 s32 game_immediate_exit_requested;
 u32 game_main_heap;
 u32 game_capture_buffer_size;
@@ -863,7 +786,6 @@ s32 game_time_limit_set;
 void (*game_replay_event_reader)(void);
 void (*game_exit_callback)(RaceState *gs);
 u16 game_countdown_timer;
-extern u8 game_came_from_course_intro;
 s32 game_mini_stage_event;
 SelMachineConfig game_customize_machine_config;
 PlayerWait game_customize_player_states[4];

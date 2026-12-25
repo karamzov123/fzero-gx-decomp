@@ -38,12 +38,6 @@
 #include "game/rand.h"
 #include "game/main_rel/car_types.h"
 
-
-
-
-
-
-
 #include "game/game_main.h"
 #include "rel/main_rel/sound_api.h"
 #include "rel/main_rel/coli_api.h"
@@ -85,7 +79,6 @@ extern void effect_car_spawn_break_ball_bomb(EffectObject *car, void *ground_nor
 extern void effect_car_spawn_orange_hitmark2(EffectObject *car, f32 *axis, u32 frames, f32 size);
 extern void effect_car_spawn_break_smoke(EffectObject *car, Vec3 *dir, u32 random_skip, f32 base_scale, f32 target_scale);
 extern s16 effect_spawn_for_car_pool2(void *source);
-extern u32 game_rand_seed;
 #include "game/sound_slot.h"
 extern s16 effect_car_spawn_ufo(EffectObject *car);
 extern void effect_car_spawn_ufo_thunder02(EffectObject *car, Vec3 *ground_normal);
@@ -603,7 +596,6 @@ void effect_car_spawn_mine_hit(s32 id, Vec3 *pos, Vec3 *up, f32 scale) {
 void effect_car_colip_init(EffectObject *effect) {
     effect->view_count_mask = 0xffff;
 }
-
 
 static inline f32 effect_car_vec_dist(Vec3 *a, Vec3 *b) {
     return mathutil_sqrt(mathutil_vec_distance_sq(a, b));
@@ -1272,7 +1264,6 @@ void effect_car_spawn_jump_ptcl(EffectObject *car, Vec3 *side) {
     }
     return;
 }
- 
 
 #define RAND() ((f32)(u16)effect_rand15() / 32767.0f)
 
@@ -2140,7 +2131,6 @@ void effect_car_spawn_water_jump_ptcl(EffectObject *car, Vec3 *side) {
     }
     return;
 }
- 
 
 static inline f32 rand_unit(void) {
  return effect_rand15()/32767.0f;
@@ -2335,7 +2325,6 @@ void effect_car_spawn_story_explosion(void *car, void *ground_normal) {
     }
 }
 
-
 static inline f32 effect_clamp(f32 v, f32 lo, f32 hi) {
     f32 r;
     if (v < lo) {
@@ -2347,7 +2336,6 @@ static inline f32 effect_clamp(f32 v, f32 lo, f32 hi) {
     }
     return r;
 }
-
 
 void effect_car_spawn_explosion(EffectObject *self, void *ground_normal) {
     CarBody *data = self->user_data;
@@ -2630,7 +2618,6 @@ static inline f64 effect_car_bomb_fire_jitter(void) {
 
 #define EFFECT_CAR_BOMB_FIRE_SCALE(d) (10.0f * ((d) / 800.0f))
 
-
 void effect_car_spawn_bomb_fire(EffectObject *car, Vec3 *dir, u32 frames, f32 scale) {
     EffectObject work;
     u8 *owner;
@@ -2692,8 +2679,6 @@ void effect_car_spawn_bomb_fire(EffectObject *car, Vec3 *dir, u32 frames, f32 sc
 }
 
 #undef EFFECT_CAR_BOMB_FIRE_SCALE
- 
-
 
 // Spawns an orange hit mark: random position offset, velocity pushed along the
 // supplied axis, randomised size and colour.
@@ -2742,7 +2727,6 @@ void effect_car_spawn_orange_hitmark2(EffectObject *car, f32 *axis, u32 frames, 
         effect_spawn_for_car(&work);
     }
 }
-
 
 void effect_car_spawn_bomb_missiles(EffectObject *car, Vec3 *dir) {
     CarBody *body;
@@ -2844,7 +2828,6 @@ static void effect_car_stripped_two_hundred_range_constants(f32 *f) {
 
     f[0] = v[0] + v[1] + v[2] + v[3];
 }
-
 
 /* Matrix A lives in the locked cache: row-major 3x4, translation in column 3. */
 #define MTXA_ROW(r) ((f32 *)(LC_BASE + 0x10 * (r)))
@@ -2949,8 +2932,6 @@ s16 effect_car_spawn_ufo(EffectObject *car) {
     data.rot_vel.y = 0x100;
     return effect_spawn_for_car_pool2(&data);
 }
- 
-
 
 void effect_car_spawn_dirt(EffectObject *car)
 {

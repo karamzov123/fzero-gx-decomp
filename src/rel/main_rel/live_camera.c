@@ -52,20 +52,9 @@
 
 // live_camera_table: .bss size 0x4, 4 refs from live_camera.c
 
-
-extern LiveCameraEntry live_camera_mounted_shot_presets[20];
-
-extern LiveCameraSpot live_camera_offset_shot_positions[6];
-
 #include "game/race_result.h"
 
-extern u8 sound_bgm_sequence_started;
-
 #include "game/sound_streams.h"
-
-extern LiveCameraPreset live_camera_sweep_shot_presets[55];
-
-extern u32 live_camera_rival_car;
 
 // live_camera_shot_ease: .bss size 0x20, 2 refs from live_camera.c
 
@@ -75,33 +64,7 @@ extern u32 live_camera_rival_car;
 
 // live_camera_str_livecam_error: .data size 0xF, 1 refs from live_camera.c (own data block)
 
-
-
-
-
-
-
-
-
-
-
-
-
 typedef Vec3 LiveCameraVec;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 extern CarBody *car_get_body(int index);
 extern s8 car_get_count(void);
@@ -119,13 +82,11 @@ extern void live_camera_stop_shake(void);
 extern void live_camera_init_course_shot(LiveCamera *cam);
 extern void car_get_pos(int index, void *out);
 extern void coli_sweep_course(void *, void *, void *, void *, u32, void *, u32, void *, void *, void *);
-extern u8 live_camera_shot_change_delay;
 extern void live_camera_advance_table(LiveCamera *self);
 extern void live_camera_pick_next_shot(LiveCamera *camera);
 extern s8 camera_get_mode(void);
 extern CarProgress *car_get_progress(s32 index);
 extern void live_camera_update_shake(LiveCamera *camera);
-extern void live_camera_draw_bgm_select(f32 alpha);
 extern f32 car_get_speed(int index);
 extern void live_camera_init_offset_shot(LiveCamera *c);
 extern void live_camera_init_mounted_shot(LiveCamera *c);
@@ -140,15 +101,12 @@ extern void live_camera_update_rival_shot(LiveCamera *cam);
 extern void live_camera_update_course_shot(LiveCamera *cam);
 extern void live_camera_update_stage_shot(LiveCamera *cam);
 extern u32 pause_flags;
-extern u32 game_rand_seed;
 extern s8 camera_set_type(s8 type, u32 car_index);
 extern void car_get_body_mtx(int index, void *mtx);
 extern void car_get_ground_normal(int index, void *out);
 extern s32 coli_find_nearest_sect(void *pos, void *out_ratio);
 extern void camera_set_view_cut(u8 index);
 extern void live_camera_set_shake(s32 duration, const f32 *delta);
-extern f32 live_camera_cleared_f32_a;
-extern f32 live_camera_cleared_f32_b;
 extern void car_get_model_mtx(int index, void *out_mtx);
 extern void mathutil_mtx_nlerp_rotation(f32 t, void *from_rows, void *to_rows, void *asp);
 /* one livecam_N.bin record (0x28 bytes); live_camera_load_data loads them to live_camera_course_records */
@@ -840,7 +798,6 @@ void live_camera_error(LiveCamera *camera) {
     OSPanic((const char *)live_camera_str_live_camera_c, 0x34, (const char *)live_camera_str_livecam_error);
 }
 
-
 void live_camera_change_car(LiveCamera *camera) {
     s16 start_index;
     s32 step;
@@ -965,7 +922,6 @@ void live_camera_change_car(LiveCamera *camera) {
     camera_set_first_view_car(camera->car_index);
 }
 
-
 void live_camera_change_mode(LiveCamera *state) {
     u8 enabled;
 
@@ -1021,7 +977,6 @@ void live_camera_change_mode(LiveCamera *state) {
     state->flags &= ~0x00200000;
     camera_set_view_cut(0);
 }
-
 
 void live_camera_init_bgm_select(void) {
     s16 i;
@@ -1323,8 +1278,6 @@ void live_camera_draw_bgm_select(f32 alpha) {
     sprite_draw_nine_slice_margins(&packet, screen_is_wide() ? 940.0f : 650.0f, 36.0f, 0.0f, 0.0f, 3.0f, 3.0f);
 }
 
-
-
 void live_camera_init(LiveCamera *camera, s32 car_index, u32 use_table, f32 asp) {
     void * entry;
     void * course_ids;
@@ -1399,14 +1352,11 @@ void live_camera_init(LiveCamera *camera, s32 car_index, u32 use_table, f32 asp)
     }
 }
 
-
-
 // Start the current shot and mark the cut.
 void live_camera_init_shot(LiveCamera *context) {
     live_camera_shot_init_funcs[context->shot](context);
     camera_set_view_cut(0);
 }
-
 
 static void live_camera_override_next_shot(LiveCamera *camera) {
     CarProgress *obj;
@@ -1534,7 +1484,6 @@ void LiveCameraExec(LiveCamera *camera, f32 unused_value) {
         0.0f, 0.0f);
     frustum_get(&camera->frustum);
 }
-
 
 #if VERSION == VERSION_PAL
 #include "game/game_main.h"
@@ -1941,7 +1890,6 @@ void live_camera_advance_table(LiveCamera *self) {
     self->shot_changed = 0;
 }
 
-
 void live_camera_init_stage_shot(LiveCamera *shot) {
     LiveCameraKey *e;
     CameraState t;
@@ -1968,10 +1916,6 @@ void live_camera_init_stage_shot(LiveCamera *shot) {
     shot->roll = t.roll;
     shot->pers = t.pers;
 }
-
-
-
-
 
 void live_camera_update_stage_shot(LiveCamera *cam) {
     LiveCameraKey *key;
@@ -2455,8 +2399,6 @@ void live_camera_init_mounted_shot(LiveCamera *c)
     }
 }
 
-
-
 void live_camera_update_mounted_shot(LiveCamera *state) {
     f32 mtx[3][4];
     Vec3 pos;
@@ -2613,7 +2555,6 @@ static inline f32 live_camera_dist_sq(Vec3 *a, Vec3 *b) {
     return mathutil_sum_of_sq_3(x, y, z);
 }
 
-
 // Write a translation into the current (locked-cache) matrix.
 
 // Pick the car nearest to the viewed one, sit on it and look back at the viewed car.
@@ -2665,8 +2606,6 @@ void live_camera_init_rival_shot(LiveCamera *cam) {
     }
     cam->intr = target;
 }
-
-
 
 /* The point to track, falling back to the camera's own look-at point. */
 static inline Vec3 live_camera_get_point_or_interest(LiveCamera *cam, Vec3 *p) {

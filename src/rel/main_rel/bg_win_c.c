@@ -32,7 +32,6 @@
 
 #include "game/main_rel/bg_win_c_types.h"
 
-
 extern u8 game_time_over_view_mask;
 extern u8 game_energy_out_view_mask;
 extern u8 game_course_out_view_mask;
@@ -50,16 +49,10 @@ struct GameResultGapView {
 typedef struct { s32 x,y,w,h; } Strip;
 
 #include "rel/main_rel/task_manager.h"
-extern void ex_time_cnt(void *context);
-extern void count_down_event(void *context);
 extern void game_result_draw_view_messages(s32);
 extern void game_result_draw_view_end(s32 index, u32 flags);
 extern u16 bitmap_get_image_height(u32);
-extern void game_result_set_view_scissor_shift_x(const FontDrawPacket *, FontVertex *);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
-extern void game_result_draw_retire(int);
-extern void game_result_draw_goal(s32, s32);
-extern void game_result_draw_time_gap(struct GameResultGapView *player);
 
 f32 game_result_viewports[4][4];
 GameResultView game_result_views[4];
@@ -655,7 +648,6 @@ void game_result_hide_messages(s32 index) {
     game_result_views[index].flags |= 4;
 }
 
-
 void game_result_reset(void) {
     s32 i;
 
@@ -780,7 +772,6 @@ void game_result_show_time_extension(s32 index, void *manager) {
     game_result_views[index].time_extension_timer = 0xff;
 }
 
-
 /* REVIEW NOTE: game_result_init_banner, game_result_open_banner and game_result_draw_lap_time are inferred. Retail inlines them into
    game_result_draw_view_messages; their literals stay where their bodies are, ahead of game_result_draw_final_lap's and game_result_draw_time_gap's. */
 static void game_result_init_banner(FontDrawPacket *packet, s32 index, u32 image, f32 z) {
@@ -896,7 +887,6 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
         SprToBuf(&packet);
     }
 }
-
 
 static void game_result_draw_lap_time(GameResultView *player) {
     f32 fade;
@@ -1100,7 +1090,6 @@ void game_result_draw_view_messages(s32 view) {
  player->lap_list_rows = player->laps_done-row_blend;
  font_set_viewport_relative(0);
 }
-
 
 GameResultView *game_result_get_player_ptr(s32 index) {
     return &game_result_views[index];

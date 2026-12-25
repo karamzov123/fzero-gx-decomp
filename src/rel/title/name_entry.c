@@ -20,10 +20,7 @@
 #include "rel/main_rel/task_manager.h"
 #include "game/name_entry.h"
 
-
 #include "game/name_entry.h"
-
-
 
 #include "game/mode.h"
 #include "game/game_main.h"
@@ -33,7 +30,6 @@
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "font_color.h"
 #include "game/language.h"
-
 
 void title_name_entry_fixed_letter_task();
 /* Character pages of the name entry screen: the page title, then the letters of each case
@@ -756,14 +752,6 @@ void title_name_entry_main_task(void *context) {
 /* fzgx:begin title_name_entry_disp_main_task */
 /* Colors use a packed word at the font boundary and signed byte channels internally. */
 
-
-
-
-
-
-
-
-
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);
 #else
@@ -1045,9 +1033,6 @@ static void name_entry_set_name_if_empty(void) {
         title_name_entry_work->letter_index = i;
     }
 }
-extern void title_name_entry_line_task(NameEntryLine *line);
-extern void title_name_entry_main_task(void *context);
-extern void title_name_entry_disp_main_task(void *context);
 
 void title_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager, u8 port) {
     NameEntryLine *n;
@@ -1116,19 +1101,6 @@ void title_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager,
 /* fzgx:end title_name_entry_init */
 
 /* fzgx:begin title_name_entry_update */
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 s32 title_name_entry_update(void) {
     s32 bit;

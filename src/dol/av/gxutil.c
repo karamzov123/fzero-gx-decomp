@@ -70,8 +70,6 @@ u32 gxutil_vtx_attr_packed_sizes[21] __attribute__((aligned(4))) = {
 #define WAIT_GATHER_PIPE()
 #endif
 
-extern void gxutil_set_mat_color0(GXColor color);
-extern void gxutil_set_amb_color0(GXColor color);
 extern void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXStateColor color);
 extern void GXSetProjectionv(const f32 *projection);
 extern void GXBeginDisplayList(void *list, u32 size);

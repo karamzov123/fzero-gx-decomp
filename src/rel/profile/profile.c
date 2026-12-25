@@ -41,7 +41,6 @@
 #include "rel/profile/profile_shared.h"
 #include "rel/profile/profile_shared.h"
 
-
 #include "game/game_main.h"
 #include "game/mode.h"
 
@@ -3945,9 +3944,6 @@ char profile_str_rob_exec[8] = "RobExec";
 #include "types.h"
 #include "rel/profile/profile_state.h"
 #include "rel/profile/profile_shared.h"
-extern s32 profile_next_submode;
-extern s16 profile_pilot_list[41];
-extern s16 profile_pilot_count;
 #include "rel/profile/profile_modes.h"
 void profile_submode_init(void);
 void profile_mode_draw(void);
@@ -4036,9 +4032,6 @@ void _epilog(void) {
 #include "rel/profile/profile_modes.h"
 /* --- rel/profile/profile_submode_init.c --- */
 
-
-
-
 void profile_submode_init(void) {
     s32 index = mode_current_submode - PROFILE_MODE_TOP;
     rel_loader_submode_main = profile_submodes[index].update;
@@ -4047,8 +4040,6 @@ void profile_submode_init(void) {
 }
 
 /* --- rel/profile/profile_mode_main.c --- */
-
-
 
 void profile_mode_main(void) {
     profile_update_anim();
@@ -4067,7 +4058,6 @@ void profile_mode_main(void) {
 
 #include "rel/profile/profile_shared.h"
 
-
 void profile_mode_draw(void) {
     event_set_manager(profile_calc_event_manager);
     event_exec();
@@ -4082,8 +4072,6 @@ void profile_init_noop(void) {
 }
 
 /* --- rel/profile/profile_is_transition_running.c --- */
-
-
 
 s32 profile_is_transition_running(void) {
     if (profile_next_submode == -1) {
@@ -4102,8 +4090,6 @@ s32 profile_is_transition_running(void) {
 
 /* --- rel/profile/profile_update_anim.c --- */
 
-
-
 void profile_update_anim(void) {
     if (!(profile_state.anim_flags & 0x80000000)) {
         return;
@@ -4121,8 +4107,6 @@ void profile_update_anim(void) {
 }
 
 /* --- rel/profile/profile_rob_preload_done_callback.c --- */
-
-
 
 void * profile_rob_preload_done_callback(void) {
     profile_state.rob_load_state = 2;
@@ -4164,9 +4148,7 @@ static void profile_list_pilots(void) {
 
 /* --- rel/profile/profile_menu_init.c --- */
 
-
 #include "game/sound_streams.h"
-extern u32 profile_cleared_u32;
 
 void profile_menu_init(void) {
     event_set_manager(profile_disp_event_manager);
@@ -4189,8 +4171,6 @@ void profile_menu_init(void) {
 }
 
 /* --- rel/profile/profile_menu_main.c --- */
-
-
 
 void profile_menu_main(void) {
     s16 result;
@@ -4216,9 +4196,6 @@ void profile_menu_main(void) {
 }
 
 /* --- rel/profile/profile_menu_exit.c --- */
-
-
-
 
 void profile_menu_exit(void) {
     if (profile_disp_event_id != -1) {
@@ -4291,10 +4268,6 @@ s16 profile_update_menu(void) {
 #include "rel/profile/profile_shared.h"
 #include "rel/profile/profile_state.h"
 
-
-
-
-extern s16 profile_bio_line_count[4];
 #if VERSION == VERSION_JPN
 extern u8 *font_wrap_text(s32, s32, s32, u8 *, const char *, ...);
 #else
@@ -4305,7 +4278,6 @@ extern s16 sels_get_car_chara_id(s16);
 extern u8 *sels_get_rob_arc_path(s32, s32);
 extern s16 sels_get_partner_chara_id(s16, s16);
 extern void av_load_init_archive_textures(void *, void *);
-
 
 /* LOST CODE (docs/LOST_CODE.md): a helper shared with sel.c and customize.c is gone. Only its numbers are left.
    STRIPPED-FUNCTION STAND-IN, not original code. Layout stub for .rodata 0x4..0x2C: a zero word, 320/240
@@ -4325,8 +4297,6 @@ static void profile_layout_rodata_screen(f32 *o, u32 *w, u32 u) {
     o[6] = 2.0f;
     o[7] = u;
 }
-
-
 
 /* camera of the pilot page */
 static void profileSetPilotView(void) {
@@ -4477,18 +4447,8 @@ void profile_driver_init(void) {
 #include "rel/profile/profile_modes.h"
 #include "rel/profile/profile_state.h"
 
-
-
-
-
-
-
 extern s16 profile_update_driver(void);
-extern s16 sels_get_car_chara_id(s16);
-extern s16 sels_get_partner_chara_id(s16, s16);
-extern s16 sels_get_partner_num(s16);
 #define NEXT_INDEX(n) ((n) == 30 ? 0 : ((n) > 30 ? (n) : (n) + 1))
-
 
 static inline void profile_load_partner_robs(s16 index, struct ProfileState *state, int name) {
     s16 i;
@@ -4575,14 +4535,9 @@ void profile_set_scissor(const FontDrawPacket *packet, FontVertex *vertices);
 
 /* --- rel/profile/profile_driver_exit.c --- */
 
-
-
 /* save handles after the profile text data; retail addresses them off one base (data_0 + 0x80000) */
 
-
 #include "rel/profile/profile_shared.h"
-
-extern s16 sels_get_partner_num(s16);
 
 /* frees the robs of the pilot and the partners and removes their display tasks */
 static inline void profile_free_robs(s16 idx) {
@@ -4623,8 +4578,6 @@ void profile_driver_exit(void) {
 
 #include "game/pad.h"
 #include "rel/profile/profile_state.h"
-extern s16 profile_bio_line_count[4];
-extern char *profile_motion_names[8];
 s16 profile_update_driver(void) {
     s16 idx;
     s16 dir;
@@ -4709,9 +4662,6 @@ s16 profile_update_driver(void) {
 #include "rel/profile/profile_modes.h"
 
 /* --- rel/profile/profile_machine_init.c --- */
-extern u32 profile_cleared_u32;
-extern s32 profile_next_submode;
-extern void av_load_init_archive_textures(void *, void *);
 
 void profile_machine_init(void) {
     event_set_manager(profile_disp_event_manager);
@@ -4734,7 +4684,6 @@ void profile_machine_init(void) {
 }
 
 /* --- rel/profile/profile_machine_main.c --- */
-
 
 void profile_machine_main(void) {
     s16 v;
@@ -4763,10 +4712,6 @@ void profile_machine_main(void) {
 }
 
 /* --- rel/profile/profile_machine_exit.c --- */
-
-
-
-
 
 void profile_machine_exit(void) {
     Car *machine;
@@ -4837,8 +4782,6 @@ s16 profile_update_machine(void) {
 
 /* --- rel/profile/profile_movie_init.c --- */
 
-
-
 void profile_movie_init(void) {
     event_set_manager(profile_disp_event_manager);
     fade_begin(1, 15, profile_disp_event_manager);
@@ -4848,7 +4791,6 @@ void profile_movie_init(void) {
 }
 
 /* --- rel/profile/profile_movie_main.c --- */
-
 
 void profile_movie_main(void) {
     s16 r;
@@ -4872,9 +4814,6 @@ void profile_movie_main(void) {
 
 /* --- rel/profile/profile_movie_exit.c --- */
 
-
-
-
 void profile_movie_exit(void) {
     if (profile_disp_event_id != -1) {
         event_set_manager(profile_disp_event_manager);
@@ -4884,8 +4823,6 @@ void profile_movie_exit(void) {
 }
 
 /* --- rel/profile/profile_update_movie.c --- */
-
-
 
 s16 profile_update_movie(void) {
     if (PAD_BIT(pad_buttons[profile_state.port].pressed.buttons, 9)) {

@@ -11,8 +11,6 @@
 #include "rel/movie_module/mpv_state.h"
 #include "sofdec/mpv_context.h"
 
-extern u8 *mpv_clip_base;
-
 /* The library work (mpvlib_libwork): default conditions, flags and the handle table. */
 typedef struct MovieManager {
     intptr_t conditions[16];

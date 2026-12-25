@@ -54,10 +54,7 @@
 
 /* pilotpoint.c: the pilot point screen after a race (fze.pilotpoint.rel, one translation unit) */
 
-
 #include "game/game_main.h"
-
-
 
 #include "game/pad.h"
 #include "font_color.h"
@@ -77,13 +74,11 @@ extern f32 mathutil_sin(s32);
 
 #include "game/pilotpoint/pilotpoint_types.h"
 
-
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 #include "game/mode.h"
 
 #include "game/sound_streams.h"
-
 
 extern void bitmap_destroy_heap(int);
 extern void game_get_race_state(RaceState *);
@@ -95,9 +90,6 @@ extern int memcard_get_game_card_serial(s64 *serial);
 
 extern u8 pilotpoint_get_player_index(void);
 extern void pilotpoint_result_noop(void);
-
-
-
 
 /* Lap-rank sprite of one score category: name table, position and scale. */
 typedef struct PPScoreSprite {
@@ -136,12 +128,7 @@ extern u32 game_rand_seed;
 
 #include "game/part_info.h"
 
-
-
-
 extern void sels_disp_param_graph(s16 x, s16 y, s16 z, void *rec, s32 image, GXColor color, FontVertexCallback callback, f32 alpha);
-
-extern s32 memcard_enabled;
 
 /* one ticket reward: kind -1 ends the list; 0 machine part, 1 character, 2-4 parts, 5 BGM, 6 tickets */
 typedef struct PPReward {
@@ -3760,7 +3747,6 @@ extern void memcard_start_request(u8 kind, u8 slot, MemcardRequest *param);
 extern int memcard_has_succeeded(void);
 void pilotpoint_memcard_disp(void *context);
 
-
 void pilotpoint_machine_get_exit(void) {
     bitmap_free(151);
     bitmap_free(141);
@@ -4077,7 +4063,6 @@ void pilotpoint_memcard_disp(void *context) {
     }
 }
 /* fzgx:end pilotpoint_memcard_disp */
-
 
 void pilotpoint_draw_card_messages(f32);
 /* font.c defines it as void (s32); retail compares its f1 result with 500.0f */
@@ -4429,7 +4414,6 @@ void pilotpoint_gameover_main(void) {
 /* fzgx:end pilotpoint_gameover_main */
 
 /* fzgx:begin pilotpoint_gameover_exit */
-
 
 void pilotpoint_gameover_exit(void) {
 }
@@ -4955,7 +4939,6 @@ static inline GXColor with_alpha(GXColor c, f32 alpha) {
     c.a = 255.0f * alpha;
     return c;
 }
-
 
 /* Unknown retail objects: .rodata 0x4F4..0x514, nine colours. No code or data in any REL refers to them. */
 const GXColor pilotpoint_unused_green_white_colors[9] = {

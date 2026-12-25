@@ -43,13 +43,7 @@
 #include "rel/main_rel/driver_api.h"
 #include "game/chara_id.h"
 
-
-
-
-
-
 extern f32 mathutil_sin(s32);
-extern u32 game_rand_seed;
 #include "game/game_main.h"
 extern void mathutil_mtxA_rotate_x(s32);
 #ifdef __MWERKS__
@@ -692,7 +686,6 @@ void accessory_calc_normals(Accessory *context, u32 stride) {
 }
 
 /* model vertex, 0x40 bytes */
-
 
 static inline f32 accessory_calc_vec_dist_sq(Vec3 *a, Vec3 *b) {
     f32 dx = a->x;
@@ -1889,7 +1882,6 @@ void accessory_init_eri_o(Accessory *g) {
     }
 }
 
-
 void accessory_update_eri_o(Accessory *acc) {
  u32 move_idx;
  u32 clamp_idx;
@@ -1967,7 +1959,6 @@ void accessory_update_eri_o(Accessory *acc) {
  accessory_save_free_node_pos(acc);
  }
 }
-
 
 void accessory_init_eri_u(Accessory *obj) {
     u32 i;
@@ -2235,7 +2226,6 @@ void accessory_init_falcon_front_o(Accessory *obj) {
     }
 }
 #undef LINK
-
 
 void accessory_update_falcon_front_o(Accessory *acc) {
  Vec3 delta;
@@ -2812,7 +2802,6 @@ void accessory_init_james_jacket(Accessory *acc) {
     }
 }
 
-
 void accessory_update_james_jacket(Accessory *acc) {
  u32 clamp_idx;
  u32 li;
@@ -2879,7 +2868,6 @@ void accessory_update_james_jacket(Accessory *acc) {
  rope_skin(acc, vertices);
  }
 }
-
 
 /* How many columns of nodes an accessory has: 13, or fewer for a rob at lod 2.
  * REVIEW NOTE: inferred, no retail name shows it, but six functions make this choice (accessory_init_arrow_mant, accessory_update_arrow_mant,
@@ -3001,7 +2989,6 @@ void accessory_init_arrow_mant(Accessory *rope) {
     }
 }
 
-
 #define LINKFIX { \
  f32 inv; \
  f32 r; \
@@ -3023,7 +3010,6 @@ static inline f32 accessory_randf(f32 scale) {
 static inline f32 accessory_rand01(void) {
  return rand15() / 32767.0f;
 }
-
 
 void accessory_update_arrow_mant(Accessory *acc) {
  u32 li;
@@ -3173,9 +3159,7 @@ void accessory_update_arrow_mant(Accessory *acc) {
  }
 }
 
-
 #undef LINKFIX
-
 
 void accessory_init_shadow_mant(Accessory *obj) {
     u32 i;
@@ -3279,7 +3263,6 @@ void accessory_init_shadow_mant(Accessory *obj) {
         }
     }
 }
-
 
 void accessory_update_shadow_mant(Accessory *acc) {
  u32 wi;
@@ -3393,7 +3376,6 @@ void accessory_update_shadow_mant(Accessory *acc) {
  }
 }
 
-
 void accessory_init_boss_mant(Accessory *obj) {
     u32 i;
     u32 j;
@@ -3496,7 +3478,6 @@ void accessory_init_boss_mant(Accessory *obj) {
         }
     }
 }
-
 
 void accessory_update_boss_mant(Accessory *acc) {
  u32 wi;
@@ -3616,12 +3597,9 @@ void accessory_update_boss_mant(Accessory *acc) {
  }
 }
 
-
 #define game_player_car_count ((u8 *)&game_player_car_count)
 
-
 /* rel/main_rel/globals.h: inlined above */
-
 
 /* rel/main_rel/cloth.h: inlined above */
 
@@ -3772,7 +3750,6 @@ void accessory_update_boss_eri(Accessory *acc) {
  rope_skin(acc, vertices);
  }
 }
-
 
 void accessory_init_guster_jacket_o(Accessory *rope) {
     u32 i;
@@ -4434,7 +4411,6 @@ void accessory_init_jody_hair(Accessory *obj) {
 
 /* FILE-SCOPE */ typedef f32 JodyHairMtx[3][4];
 
-
 void accessory_update_jody_hair(Accessory *acc) {
  u32 i;
  SkeletonJoint *model;
@@ -4862,7 +4838,6 @@ void accessory_update_jack_hair(Accessory *rope) {
     }
 }
 
-
 /* (a - b) . (a - b): Super Monkey Ball's mathutil_vec_distance kernel without the sqrt. */
 
 static inline f32 accessory_calc_link_len_sq(AccessoryLink *l) {
@@ -5208,7 +5183,6 @@ void accessory_init_hige(Accessory *obj) {
     }
 }
 
-
 void accessory_update_hige(Accessory *rope) {
 
     ModelVertex *vertices;
@@ -5388,7 +5362,6 @@ void accessory_init_koshi(Accessory *rope) {
     }
 }
 
-
 void accessory_update_koshi(Accessory *acc) {
  ModelVertex *vertices;
  u32 li;
@@ -5477,8 +5450,6 @@ void accessory_update_koshi(Accessory *acc) {
  rope_skin(acc, vertices);
  }
 }
-
-
 
 void accessory_init_baba_jacket(Accessory *obj) {
     u32 div;
@@ -5597,7 +5568,6 @@ void accessory_init_baba_jacket(Accessory *obj) {
     }
 }
 
-
 void accessory_update_baba_jacket(Accessory *acc) {
  u32 li;
  AccessoryLink *l;
@@ -5659,7 +5629,6 @@ void accessory_update_baba_jacket(Accessory *acc) {
  rope_skin(acc, vertices);
  }
 }
-
 
 void accessory_init_neelsen_momo(Accessory *obj) {
     u32 node_idx;
@@ -5781,7 +5750,6 @@ void accessory_init_neelsen_momo(Accessory *obj) {
     }
 }
 
-
 void accessory_update_neelsen_momo(Accessory *acc) {
  u32 li;
  Vec3 delta;
@@ -5875,7 +5843,6 @@ void accessory_update_neelsen_momo(Accessory *acc) {
 }
 
 #undef SS
-
 
 void accessory_init_momo_sune(Accessory *obj) {
     u32 g;
@@ -6157,7 +6124,6 @@ void accessory_init_mrs_hair(Accessory *set) {
         }
     }
 }
-
 
 void accessory_update_mrs_hair(Accessory *acc) {
  ModelVertex *vertices;
@@ -6480,7 +6446,6 @@ void accessory_init_neelsen_camera(Accessory *obj) {
     obj->links[15].length = accessory_calc_node_dist_sq(&nodes[11], &nodes[12]);
 }
 
-
 #define SPHERE(CX, CY, CZ, RADIUS_SQ, RADIUS) { \
     Vec3 diffv; \
     Vec3 center; \
@@ -6646,7 +6611,6 @@ void accessory_update_neelsen_camera(Accessory *acc) {
 #undef SPHERE
 #undef OFFSET
 
-
 void accessory_init_don_mant(Accessory *obj) {
     u32 i;
     u32 j;
@@ -6763,7 +6727,6 @@ void accessory_init_don_mant(Accessory *obj) {
     }
 }
 
-
 void accessory_update_don_mant(Accessory *acc) {
  u32 li;
  AccessoryNode *move_node;
@@ -6851,7 +6814,6 @@ void accessory_update_don_mant(Accessory *acc) {
  rope_skin(acc, vertices);
  }
 }
-
 
 void accessory_init_sherlok_mant_u(Accessory *rope) {
     u32 i;
@@ -6973,7 +6935,6 @@ void accessory_init_sherlok_mant_u(Accessory *rope) {
     }
 }
 
-
 #define LINKFIX                                                   \
     {                                                             \
         f32 inv, r, wb, wa, fa, fb;                               \
@@ -6996,7 +6957,6 @@ static inline void accessory_calc_node_velocity_random(AccessoryNode *n, Vec3 *d
     psvec_scale_add(&n->vel, d, 0.2f, &n->vel);
     psvec_scale_add(&n->vel, random, 0.5f, &n->vel);
 }
-
 
 void accessory_update_sherlok_mant_u(Accessory *acc) {
 
@@ -7631,13 +7591,10 @@ void accessory_update_spade_mant(Accessory *r) {
     }
 }
 
-
 #undef mathutil_rsqrt_and_sqrt
 #undef BONE
 #undef MODELROOT
 #undef BONEID
-
-
 
 void accessory_init_daigoroh_jacket(Accessory *obj) {
     AccessoryNode *p;
@@ -7765,7 +7722,6 @@ void accessory_init_daigoroh_jacket(Accessory *obj) {
     }
 }
 
-
 void accessory_update_daigoroh_jacket(Accessory *acc) {
  u32 li;
  u32 vi;
@@ -7819,8 +7775,6 @@ void accessory_update_daigoroh_jacket(Accessory *acc) {
  rope_skin(acc, vertices);
  }
 }
-
-
 
 void accessory_init_lily_jacket(Accessory *obj) {
     u32 div;
@@ -7939,7 +7893,6 @@ void accessory_init_lily_jacket(Accessory *obj) {
     }
 }
 
-
 void accessory_update_lily_jacket(Accessory *acc) {
  u32 li;
  u32 vi;
@@ -7993,7 +7946,6 @@ void accessory_update_lily_jacket(Accessory *acc) {
  rope_skin(acc, vertices);
  }
 }
-
 
 void accessory_init_lily_eri(Accessory *data) {
     u32 i;
@@ -8050,7 +8002,6 @@ void accessory_init_lily_eri(Accessory *data) {
         }
     }
 }
-
 
 void accessory_update_lily_eri(Accessory *acc) {
  u32 pull_idx;
@@ -8125,7 +8076,6 @@ void accessory_update_lily_eri(Accessory *acc) {
  rope_skin(acc, vertices);
  }
 }
-
 
 void accessory_init_digiboy_momo(Accessory *obj) {
     u32 column;
@@ -8354,7 +8304,6 @@ void accessory_update_digiboy_momo(Accessory *acc) {
 
 #undef SS
 
-
 void accessory_init_jacket(Accessory *obj) {
     AccessoryNode *r;
     u32 k;
@@ -8536,7 +8485,6 @@ void accessory_update_jacket(Accessory *acc) {
  rope_skin(acc, vertices);
  }
 }
-
 
 void accessory_init_kataate(Accessory *obj) {
     f32 value;

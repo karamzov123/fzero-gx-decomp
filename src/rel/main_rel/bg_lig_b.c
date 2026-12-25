@@ -17,7 +17,6 @@
 #include "game/game_main.h"
 #include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/effect_api.h"
-extern u32 game_rand_seed;
 
 /* one step of the executable's random generator, game_rand_seed */
 /* a random number in 0..1 */
@@ -116,7 +115,6 @@ static inline Vec3 zero_vec(void) {
     Vec3 v = {0.0f, 0.0f, 0.0f};
     return v;
 }
-
 
 void bg_lig_spawn_smoke(Vec3 *pos, f32 scale) {
     EffectObject desc;

@@ -23,7 +23,6 @@
 #include "rel/main_rel/heap.h"
 #include "game/pad.h"
 #include "game/scene_work.h"
-extern GamePad pad_buttons[4];
 #include "ppc_intrinsics.h"
 #include "lc_mtx.h"
 #include "mathutil_distance_2d.h"
@@ -31,7 +30,6 @@ extern GamePad pad_buttons[4];
 #include "dol/avfile.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/replay_api.h"
-
 
 struct EnemyRoadProbe {
     u8 pad_0[0x30];
@@ -93,8 +91,6 @@ typedef struct {
     u8 unread_always_zero;
     u32 flags;
 } CpuParams;
-
-
 
 extern CarProgress *car_get_progress(s32 index);
 
@@ -295,7 +291,6 @@ u8 enemy_ctrl_worst_player_rank;
 f32 enemy_ctrl_best_player_distance;
 f32 enemy_ctrl_worst_player_distance;
 f32 enemy_ctrl_line_scale;
-
 
 void enemy_ctrl_setup_cars(CarBody *racer);
 void enemy_ctrl_reset_ai(void *body);

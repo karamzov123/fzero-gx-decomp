@@ -954,8 +954,6 @@ u8 JpegDecDecodeMcuRowTiled(THPDecoder *dec) {
 #include "ppc_intrinsics.h"
 #include "psvec_quant.h"
 
-extern const u8 jpeg_dec_zigzag_order[80];
-
 u32 JpegDecReadBits(THPDecoder *decoder, u32 count);
 s32 JpegDecDecodeHuffDc(THPDecoder *decoder, u8 index);
 s32 JpegDecDecodeHuffAc(THPDecoder *decoder, ThpHuffTab *table);

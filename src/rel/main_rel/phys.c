@@ -62,11 +62,9 @@
 #include "rel/main_rel/screen_effect_api.h"
 #include "rel/main_rel/avline_api.h"
 
-
 typedef float f32;
 
 typedef signed short s16;
-
 
 typedef unsigned char u8;
 
@@ -74,22 +72,15 @@ typedef unsigned long long u64;
 
 typedef unsigned short u16;
 
-
-
-
-
-
 typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } HitPoint;
 
-
 extern void avline_draw_strip_color(u16, void *, void *);
 extern void phys_split_vec(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, f32 side_scale);
 extern void phys_set_obj_alpha(f32 value, PhysObj *base);
-extern void phys_draw_hit_vecs(PhysObj *);
 extern f32 phys_get_obj_alpha(PhysObj *self);
 #include "game/game_main.h"
 extern void background_draw_object_range(void *objects, u32 first, u32 last, Vec3 *print);
@@ -102,11 +93,7 @@ extern u32 game_rand_seed;
 extern void phys_set_obj_rot(PhysObj *base, const void *value);
 extern void sound_play_se_at_pos(u32 sound_id, Vec3 *pos);
 extern CarBody *car_get_body(u32 index);
-extern s32 phys_collide_obj_pair(PhysObj *a, PhysObj *b);
-extern s32 phys_calc_cylinder_end_hit(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *push, Vec3 *out, f32 radius);
-extern void phys_calc_hit_vels(Vec3 *axis, Vec3 *vel_a, Vec3 *vel_b, Vec3 *out_a, Vec3 *out_b, f32 speed_a, f32 speed_b, f32 mass_a, f32 mass_b, f32 restitution, f32 unused);
 extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
-extern s16 phys_calc_cylinder_hit(Vec3 *prev_pos, Vec3 *pos, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *push, Vec3 *out, f32 radius, f32 height);
 extern void phys_set_obj_vel(PhysObj *object, Vec3 *source);
 extern void phys_set_obj_scale(PhysObj *base, void *value);
 extern void phys_set_obj_normal(PhysObj *base, const void *value);
@@ -120,32 +107,16 @@ extern void phys_set_obj_ang_vel(PhysObj *base, Vec3 *value);
 extern void phys_set_obj_air_drag(PhysObj *, f32);
 extern s16 phys_get_obj_count(s16);
 extern PhysObj *phys_get_obj(s16 type, s16 index);
-extern void phys_reset_obj(PhysObj *obj, u8 *str);
-extern void phys_copy_placements(void);
-extern void phys_init_obj(s16 type, s16 index, PhysObj * obj);
-extern void phys_place_objs_on_stage(void);
 extern void phys_set_obj_flags(PhysObj *base, u64 mask);
-extern void phys_alloc_tables(void);
 extern void phys_init_shadow_view(f32, f32);
 #include "game/story_progress.h"
-extern s32 phys_shadow_volumes_view_callback(void *context);
-extern void phys_draw_obj(PhysObj *);
 
 extern void sprite_draw_pixels_now(const FontDrawPacket *, u32, u16, u16, void *);
-extern void phys_move_obj_by_curves(PhysObj *obj);
-extern void phys_land_to_stand(PhysObj *obj, Vec3 *dir);
-extern void phys_collide_objs(PhysObj *obj, PhysObj *base, s16 limit);
 extern s8 car_get_count(void);
-extern s32 phys_collide_car(CarBody *car, PhysObj *obj);
-extern s32 phys_collide_stage(PhysObj *obj);
-extern void phys_calc_objs(PhysObj *objs, s16 count);
 extern void debug_text_set_pos(s16, s16);
-extern void phys_test_edit_params(PhysObj *objs, s16 count);
-extern void phys_test_calc_objs(PhysObj *objs, s16 count);
 extern u32 bg_common_marker_object_ids[2];
 extern AvModelArchive *background_model_archive;
 extern struct AvModel *phys_find_archive_model(AvModelArchive *table, const char* string);
-extern void phys_find_obj_placed_objects(PhysObj *obj);
 extern s16 phys_get_obj_id(PhysObj *base);
 extern s16 phys_get_obj_type(PhysObj *base);
 extern s16 phys_get_obj_sect(PhysObj *self);
@@ -165,8 +136,6 @@ extern void * phys_get_obj_ang_vel_ptr(PhysObj *base);
 extern f32 phys_get_obj_radius(PhysObj *base);
 extern f32 phys_get_obj_air_drag(PhysObj *base);
 extern void avline_draw_seg_color(Vec3 *a, Vec3 *b, u8 *c);
-extern void phys_test_draw_floor_grid(s16 a, s16 b, f32 w, f32 h);
-extern void phys_test_draw_menu(PhysObj *obj);
 
 char *phys_type_names[6] = {"PYLON", "FLAG0", "ROCK", "SROCK", "COIN", "ETANK"};
 
@@ -227,7 +196,6 @@ static inline f32 phys_dot(register f32 ax, register f32 ay, register f32 az, re
     return dot;
 }
 
-
 /* 1 if c is +1, -1 if it is -1 (within one ulp), else 0 */
 static s16 unit_sign(f32 c) {
     if (0.9999998807907104f <= c && 1.0000001192092896f >= c) {
@@ -261,7 +229,6 @@ static void phys_draw_color(u32 first) {
         objput_set_add_color(a,b,a,b);
     }
 }
-
 
 static inline void matrix_translation(Mtx34 *m) {
     mathutil_mtxA_get_translate_cols(&mathutilData->mtxA[0][0], &m->m[0][3], &m->m[1][3], &m->m[2][3]);
@@ -456,10 +423,7 @@ void phys_draw_obj_vecs(PhysObj *obj) {
 
 #include "game/vec3.h"
 
-
 #define FLAGS (obj->flags)
-
-
 
 void phys_draw_obj(PhysObj *obj) {
     void *obj_addr;
@@ -912,7 +876,6 @@ void phys_move_obj_by_curves(PhysObj *obj) {
     }
 }
 
-
 /* signed distance of p from the plane through point */
 static inline f32 plane_dist(Vec3 *p, Vec3 *point, Vec3 *normal) {
     Vec3 d;
@@ -1019,8 +982,6 @@ s32 phys_calc_cylinder_end_hit(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *n
     return 3;
 }
 
-
-
 static inline void phys_calc_plane_push(Vec3 *a, Vec3 *b, Vec3 *normal, Vec3 *push, f32 scale) {
     f32 dist;
     Vec3 d;
@@ -1028,7 +989,6 @@ static inline void phys_calc_plane_push(Vec3 *a, Vec3 *b, Vec3 *normal, Vec3 *pu
     dist = mathutil_vec_dot_prod(&d, normal);
     mathutil_vec_set_len(scale * dist, normal, push);
 }
-
 
 s16 phys_calc_cylinder_hit(Vec3 *prev_pos, Vec3 *pos, void *mtx, Vec3 *point, Vec3 *normal,
                Vec3 *push, Vec3 *out, f32 radius, f32 height) {
@@ -1172,9 +1132,7 @@ void phys_calc_hit_vels(Vec3 *axis, Vec3 *vel_a, Vec3 *vel_b, Vec3 *out_a, Vec3 
     psvec_add(&along_c, &side_c, out_b);
 }
 
-
 /* local view of one physics object */
-
 
 static inline BOOL phys_sweep_sphere(Vec3 *start, Vec3 *move, f32 radius, f32 *t) {
     f32 mx, my, mz;
@@ -1379,7 +1337,6 @@ s32 phys_collide_car(CarBody *car, PhysObj *obj) {
     return 1;
 }
 
-
 s32 phys_collide_stage(PhysObj *obj) {
     Vec3 cur;
     Vec3 prev;
@@ -1476,7 +1433,6 @@ s32 phys_collide_stage(PhysObj *obj) {
     return ret;
 }
 
-
 s32 phys_collide_obj_pair(PhysObj *a, PhysObj *b) {
     Vec3 n;
     Vec3 move;
@@ -1518,7 +1474,6 @@ s32 phys_collide_obj_pair(PhysObj *a, PhysObj *b) {
 }
 
 struct PhysObj;
-
 
 void phys_collide_objs(PhysObj *obj, PhysObj *base, s16 limit) {
     s16 index;
@@ -1943,8 +1898,6 @@ void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
 
 /* fzgx-tu: phys_place_objs_on_stage */
 
-
-
 void phys_place_objs_on_stage(void) {
     s16 n;
     PhysObj *obj;
@@ -2288,7 +2241,6 @@ void phys_free(void) {
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_for.h"
 
-
 void phys_restart(void) {
     phys_attr_all();
     phys_copy_placements();
@@ -2301,8 +2253,6 @@ void phys_restart(void) {
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/phys.h"
-
-
 
 void PhysObjDisp(void) {
     PhysObj *entry;
@@ -2329,7 +2279,6 @@ void PhysObjDisp(void) {
 }
 
 #include "game/main_rel/phys_types.h"
-
 
 void PhysObjPostDisp(void *context) {
 
@@ -2387,14 +2336,11 @@ void PhysObjPostDisp(void *context) {
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/phys.h"
 
-
 #include "psvec.h"
-
 
 /* local view of one physics object (0x1A8 bytes) */
 
 /* local view of a machine */
-
 
 static inline f32 phys_max0(f32 x) {
     if (x > 0.0f) {
@@ -2421,7 +2367,6 @@ static inline void phys_collide_cars(PhysObj *obj) {
         }
     }
 }
-
 
 void phys_calc_objs(PhysObj *objs, s16 count) {
     PhysObj *cur;
@@ -2582,7 +2527,6 @@ void phys_calc_objs(PhysObj *objs, s16 count) {
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/phys.h"
 
-
 void PhysObjCalc(void *context) {
     s16 i;
 
@@ -2682,13 +2626,11 @@ void phys_print_info(PhysObj *obj, s16 x, s16 y, Cb print) {
     }
 }
 
-
 #include "game/main_rel/phys_types.h"
 #include "types.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/phys.h"
-
 
 typedef struct {
     f32 screen_x;
@@ -2744,7 +2686,6 @@ void phys_print_flags_at_obj(void *obj, Cb print) {
 #include "game/main_rel/phys_types.h"
 #include "types.h"
 #include "rel/main_rel/phys.h"
-
 
 void phys_print_speed_at_obj(PhysObj *obj, void (*fmt)(const char *, ...))
 {
@@ -2822,7 +2763,6 @@ PhysObj *phys_get_obj(s16 type, s16 index) {
 
 /* fzgx-tu: phys_count_remaining_objs */
 
-
 static inline s16 phys_count_objs_with_flags(s16 type, u64 mask, u64 zero) {
  s32 i;
  s16 count = 0;
@@ -2877,7 +2817,6 @@ Vec3 *phys_get_obj_rot_ptr(PhysObj *self) {
 Vec3 *phys_get_obj_scale_ptr(PhysObj *self) {
     return &self->scale;
 }
-
 
 s32 phys_has_obj_flags(PhysObj *obj, u64 mask) {
     return (obj->flags & mask) ? 1 : 0;
@@ -2974,7 +2913,6 @@ void phys_set_obj_normal(PhysObj *base, const void *value) {
 void phys_set_obj_flags(PhysObj *obj, u64 mask) {
     obj->flags |= mask;
 }
-
 
 void phys_clear_obj_flags(PhysObj *obj, u64 mask) {
     obj->flags &= ~mask;
@@ -3086,12 +3024,10 @@ s16 phys_test_param_cursor = 0;
 #include "types.h"
 #include "psvec.h"
 
-
 /* local view of one physics object (0x1A8 bytes) */
 
 #include "game/pad.h"
 #include "game/rand.h"
-
 
 static inline void phys_test_place_obj_in_grid(PhysObj *e, f32 scale, s32 n) {
     e->pos.x = scale * (e->id % n) - 0.5f * scale * n;
@@ -3099,7 +3035,6 @@ static inline void phys_test_place_obj_in_grid(PhysObj *e, f32 scale, s32 n) {
     e->pos.z = scale * ((e->id % (n * n)) / n) - 0.5f * scale * n;
     mem_util_copy(&e->prev_pos, &e->pos, 0xC);
 }
-
 
 /* signed distance of p above the plane through o with normal n */
 static inline void phys_calc_signed_plane_dist(Vec3 *p, Vec3 *o, Vec3 *n, f32 *dist) {
@@ -3113,7 +3048,6 @@ static inline void phys_calc_signed_plane_dist(Vec3 *p, Vec3 *o, Vec3 *n, f32 *d
 static inline void phys_test_calc_floor_dist(PhysObj *e, Vec3 *n, f32 *dist) {
     phys_calc_signed_plane_dist(&e->pos, &phys_test_floor_pos, n, dist);
 }
-
 
 void phys_test_calc_objs(PhysObj *objs, s16 count) {
     Vec3 up = {0.0f, 1.0f, 0.0f}; /* unused; retail keeps its image */
@@ -3286,8 +3220,6 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/phys.h"
 
-
-
 void phys_test_edit_params(PhysObj *p, s16 count) {
     f32 f;
     s32 v;
@@ -3355,7 +3287,6 @@ void phys_test_edit_params(PhysObj *p, s16 count) {
 #define GAME_MAIN_REL_PHYS_TYPES_H
 
 #endif  // GAME_MAIN_REL_PHYS_TYPES_H
-
 
 void phys_test_draw_menu(PhysObj *obj) {
     const char *words[5] = {"e", "m", "u", "mu", "k"};
@@ -3538,7 +3469,6 @@ void phys_test_draw(void) {
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/phys.h"
 
-
 /* local view of pad_buttons */
 
 void phys_test_calc(void) {
@@ -3599,7 +3529,6 @@ void phys_test_calc(void) {
 
 #include "game/main_rel/phys_types.h"
 
-
 struct AvModel *phys_find_archive_model(AvModelArchive *table, const char* string) {
     AvModelEntry *entry;
     struct AvModel *best_value;
@@ -3643,7 +3572,6 @@ void phys_init_shadow_view(f32 width, f32 height) {
     render_view_alloc_image(view);
 }
 
-
 void phys_append_shadow_tev_stage(AvMaterialCall *call) {
     s16 i;
     Mtx work;
@@ -3667,7 +3595,6 @@ void phys_append_shadow_tev_stage(AvMaterialCall *call) {
 }
 
 #include "game/main_rel/phys_types.h"
-extern PhysShadowState phys_shadow;
 /* stcoli_data: .bss size 0x4, referenced by 77 functions, shape {'object': 259, 'pointer': 61} */
 
 static inline CourseObject *phys_find_placed_object(char *name) {

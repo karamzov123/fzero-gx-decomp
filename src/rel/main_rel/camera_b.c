@@ -29,26 +29,11 @@
 #include "rel/main_rel/driver_api.h"
 #include "rel/main_rel/screen_effect_api.h"
 
-
-
-
-
 typedef signed short s16;
 
 typedef unsigned char u8;
 
-
-
-
 typedef float f32;
-
-
-
-
-
-
-
-
 
 typedef struct CameraOutput {
     f32 y0;
@@ -67,28 +52,9 @@ typedef struct CameraOutput {
 #include "game/vec3.h"
 #include "game/mode.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 extern void *car_get_data(s8 index);
 extern f32 camera_update_uphill_blend(GameCamera *camera);
 extern void car_get_body_mtx(int index, void *mtx);
-extern void camera_get_view_preset(GameCamera *camera, CameraOutput *output);
 #ifdef __MWERKS__
 extern u16 car_get_port(int index);
 #else
@@ -122,9 +88,6 @@ extern void car_get_tilt_mtx(int index, void *mtx);
 #include "game/scene_work.h"
 extern u32 pause_flags;
 extern s8 car_get_camera_slot(s32 index);
-
-
-
 
 void camera_get_view_preset(GameCamera *camera, CameraOutput *output) {
     Car *target;
@@ -188,11 +151,6 @@ void camera_get_view_preset(GameCamera *camera, CameraOutput *output) {
 #endif  // GAME_VEC3_H
 
 #endif  // GAME_MAIN_REL_CAR_TYPES_H
-
-
-
-
-
 
 /* translate the locked-cache matrix A */
 
@@ -284,7 +242,6 @@ void camera_reset_view(GameCamera *cam, f32 asp) {
     }
     game_camera_stop_shake(((s32)camera_get_current_view()));
 }
-
 
 /* camera.c .data before GameCameraExec's jump table, in retail order */
 u8 camera_unused_ascending_bytes[0xC] = {
@@ -763,10 +720,6 @@ TransitionPreset camera_goal_move_presets[5] = {
 
 #include "mathutil_mtxA_set_translate.h"
 
-
-
-
-
 f32 camera_update_uphill_blend(GameCamera *self) {
     CarProgress *ent;
     s32 flag;
@@ -823,8 +776,6 @@ f32 camera_update_uphill_blend(GameCamera *self) {
 
 extern u32 car_get_flags(int);
 extern u16 car_get_restart_timer(int);
-
-
 
 void camera_update_view_state(GameCamera *obj) {
     s16 cur_state;
@@ -939,8 +890,6 @@ void camera_reset_goal_moves(GameCamera *camera) {
     camera_load_goal_move(camera);
 }
 
-
-
 // Advances the camera's transition state and updates its active view.
 void camera_update_goal_moves(GameCamera *camera) {
     if (camera->state_timer == 0) {
@@ -963,9 +912,6 @@ void camera_update_goal_moves(GameCamera *camera) {
 #else
 #define CAMERA_SCALE_FRAMES(x) (x)
 #endif
-
-
-
 
 void camera_load_goal_move(GameCamera *camera) {
     TransitionPreset *preset;

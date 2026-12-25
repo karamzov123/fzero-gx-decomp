@@ -436,14 +436,7 @@ void GXSetCullMode(GXCullMode mode);
 
 void GXSetCoPlanar(GXBool enable);
 
-extern GXRenderModeObj GXNtsc480IntDf;
 extern void GXSetProjectionv(f32 *);
-
-extern GXRenderModeObj GXMpal480IntDf;
-
-extern GXRenderModeObj GXPal528IntDf;
-
-extern GXRenderModeObj GXEurgb60Hz480IntDf;
 
 void GXSetDispCopySrc(u16 left, u16 top, u16 wd, u16 ht);
 
@@ -457,7 +450,6 @@ u32 GXSetDispCopyYScale(f32 vscale);
 
 void GXSetCopyClear(GXColor clear_clr, u32 clear_z);
 
-
 void GXSetDispCopyGamma(GXGamma gamma);
 
 void GXClearBoundingBox(void);
@@ -465,7 +457,6 @@ void GXClearBoundingBox(void);
 void GXClearVtxDesc(void);
 
 void GXSetArray(GXAttr attr, const void *base_ptr, u8 stride);
-
 
 void GXSetTexCoordGen2(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx,
                        GXBool normalize, u32 pt_texmtx);
@@ -539,24 +530,19 @@ void GXSetTevOrder(GXTevStageID stage, GXTexCoordID coord, GXTexMapID map, GXCha
 
 void GXSetNumTevStages(u8 nStages);
 
-
 GXTexRegionCallback GXSetTexRegionCallback(GXTexRegionCallback f);
 
 GXTlutRegionCallback GXSetTlutRegionCallback(GXTlutRegionCallback f);
 
-
 void GXLoadNrmMtxImm(f32 mtx[3][4], u32 id);
 
 void GXSetCurrentMtx(u32 id);
-
-
 
 void GXSetScissorBoxOffset(s32 x_off, s32 y_off);
 
 void GXSetClipMode(GXClipMode mode);
 
 void (*DVDLowClearCallback())(u32);
-
 
 GXTlutRegion *__GXDefaultTlutRegionCallback(u32 idx);
 

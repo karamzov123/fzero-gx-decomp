@@ -11,7 +11,6 @@
 #include "rel/main_rel/pad_analog.h"
 #include "rel/main_rel/heap.h"
 
-extern void event_free_current_node(void);
 extern void event_level_separator(void *context);
 extern void event_free_node(TaskManager *manager, TaskNode *node);
 

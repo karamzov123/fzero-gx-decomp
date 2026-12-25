@@ -24,17 +24,12 @@
 #include "game/language.h"
 #include "game/car_id.h"
 
-
-
 extern RenderView profile_render_views[2];
 extern ProfileMachineText *profile_machine_texts[41];
 extern Car profile_machines[41];
 extern s16 profile_pilot_list[41];
 extern s16 profile_pilot_count;
 extern s16 profile_bio_line_count[4];
-extern ProfileBiographyBuffer profile_bio_buffer;
-extern ProfileRect profile_scissor_rect;
-
 
 #include "game/name_tables.h"
 
@@ -1186,7 +1181,6 @@ void ProfileMenuDisp(void *context) {
     profile_draw_selection_footer(profile_state.car);
 }
 
-
 s32 profile_turntable_machine_view_callback(void *context) {
     struct ProfileState *obj = context;
     void *model;
@@ -1432,7 +1426,6 @@ u32 pilot;
     }
     return 0.05f * v;
 }
-
 
 s32 profile_machine_preview_view_callback(void *context) {
     struct ProfileState *obj = context;

@@ -12,7 +12,6 @@
 #include "version.h"
 #include "rel/main_rel/credit_line.h"
 #include "game/pad.h"
-extern GamePad pad_buttons[4];
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/ranking.h"
 
@@ -27,7 +26,6 @@ extern u8 ac_setup_magcard_state[8];
 extern void StaffRollDispScroll(void);
 extern void StaffRollDispPage(void);
 extern s32 StaffRollIsActive(void);
-
 
 extern u32 bg_win_gx_cleared_work[16];
 
@@ -129,17 +127,6 @@ void StaffRollStop(void) {
 }
 
 #include "font.h"
-
-
-
-extern u8 ac_setup_magcard_state[8];
-extern void StaffRollDispScroll(void);
-extern void StaffRollDispPage(void);
-extern s32 StaffRollIsActive(void);
-
-
-extern u32 bg_win_gx_cleared_work[16];
-
 
 enum { FONT_DRAW_FLAGS = 3u << 30 };
 void StaffRollDispScroll(void) {
@@ -282,17 +269,6 @@ font_set_color(line->color);
 }
 
 #include "font.h"
-
-
-
-extern u8 ac_setup_magcard_state[8];
-extern void StaffRollDispScroll(void);
-extern void StaffRollDispPage(void);
-extern s32 StaffRollIsActive(void);
-
-
-extern u32 bg_win_gx_cleared_work[16];
-
 
 #define FONT_DRAW_TEXT_FLAGS ((1U << 31) | (1U << 30))
 void StaffRollDispPage(void) {

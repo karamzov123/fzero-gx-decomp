@@ -18,18 +18,7 @@
 #include "game/flag_bit.h"
 #include "rel/main_rel/ranking_api.h"
 
-
-
-
-
 extern u8 pad_get_controller_kind(u32 port);
-extern u32 pad_calc_pressure(u16 *state, s8 *values, u32 flags);
-extern s8 pad_calc_signed_axis(u16 *state, PadAxes *axes, u32 binding, s8 previous);
-extern void pad_poll_raw(PADStatus *pads);
-extern void pad_update_analog_bits(u8 *values, u32 flags, u16 *result);
-extern void pad_update_controls(PadAxes *axes);
-extern void pad_update_repeat(void);
-
 
 /* Owned .rodata, .data, .bss for _prolog_b.c */
 const StickPoint pad_default_stick_gate[8] = {
@@ -90,7 +79,6 @@ LGHandle pad_wheel_handles[4] __attribute__((aligned(8))) = {
 };
 u8 pad_controller_kinds[8] __attribute__((aligned(8))) = { 1, 1, 1, 1, 0, 0, 0, 0 };
 
-
 u32 pad_reset_bits __attribute__((aligned(8))) = 0;
 u32 pad_recalibrate_bits = 0;
 u32 pad_si_types[4] __attribute__((aligned(8)));
@@ -111,14 +99,9 @@ GamePad pad_any_buttons __attribute__((aligned(8)));
 static u8 pad_reset_skip_polls;
 u8 pad_wheel_steering_on[8] __attribute__((aligned(8)));
 
-
 extern const struct PrologUnusedFloatView {
     f32 unused_float;
 } prolog_unused_float;
-
-
-
-
 
 /* layout primer: touches the .bss objects in retail order */
 
@@ -492,7 +475,6 @@ u32 pad_calc_pressure(u16 *state, s8 *values, u32 flags) {
 
 #endif  // GAME_MAIN_REL__PROLOG_TYPES_H
 
-
 const u8 pad_signed_axis_button_bits[8] = { 0x1F, 0x1E, 0x1D, 0x1C, 0x16, 0x17, 0x14, 0x15 };
 
 s8 pad_calc_signed_axis(u16 *state, PadAxes *axes, u32 binding, s8 previous) {
@@ -531,7 +513,6 @@ s8 pad_calc_signed_axis(u16 *state, PadAxes *axes, u32 binding, s8 previous) {
     return result;
 }
 
-
 PadAxes;
 
 /* Buttons per action: kind, then the bits of the rlwnm shift. */
@@ -540,7 +521,6 @@ static const u8 pad_action_buttons[10][3] = {
     { 1, 0x1F, 0x1E }, { 1, 0x1D, 0x1C }, { 1, 0x16, 0x17 }, { 1, 0x14, 0x15 }, { 0, 0x1F, 0x1E },
     { 0, 0x1D, 0x1C }, { 0, 0x1B, 0x1A }, { 0, 0x19, 0x18 }, { 0, 0x17, 0x16 }, { 0, 0x14, 0x15 },
 };
-
 
 /* REVIEW NOTE: pad_update_buttons, is_pressed, pad_update_analog and pad_update_replay are inferred. Retail inlines
    them, so only their code and the order in which they first use the .bss arrays and the 0.1 constant survive. */
@@ -850,7 +830,6 @@ void pad_update_controls(PadAxes *axes) {
 
 typedef signed char s8;
 
-
 typedef unsigned char u8;
 typedef unsigned short u16;
 
@@ -911,7 +890,6 @@ static void pad_update_replay(void) {
 }
 
 /* bit n of a mask word, as a rotate-and-mask */
-
 
 void pad_update_repeat(void) {
     GamePadRepeatView *bits;
@@ -1020,7 +998,6 @@ void pad_update_repeat(void) {
     }
 }
 
-
 void pad_init(void) {
     mem_util_set(pad_status, 0, sizeof(pad_status));
     mem_util_set(pad_raw_status, 0, sizeof(pad_raw_status));
@@ -1035,7 +1012,6 @@ void pad_init(void) {
     force_effect_init();
 }
 
-
 /* one pad as PADRead returns it (PADStatus) */
 
 /* one button word pair: the pad's buttons and the word pad_update_analog_bits derives from the pad */
@@ -1049,7 +1025,6 @@ void pad_init(void) {
 /* .bss 0xA88[port]: the 6-byte control record */
 
 /* .bss 0xBF0[port]: the eight stick and trigger values as floats */
-
 
 void pad_update(void) {
     u8 previous[4];
@@ -1134,9 +1109,6 @@ void pad_update(void) {
     }
 }
 
-
-
-
 void pad_poll_in_retrace(void) {
     u8 flag;
     u32 *q;
@@ -1144,7 +1116,6 @@ void pad_poll_in_retrace(void) {
     PADStatus out[4];
     LGStatus in[4];
 
-    
     flag = pad_polled_since_retrace;
     if (reset_is_requested() == 0) {
         pad_polled_since_retrace = 0;

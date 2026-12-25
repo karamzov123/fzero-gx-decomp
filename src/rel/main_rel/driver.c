@@ -36,8 +36,6 @@ typedef struct {
     char *reg_save_area;
 } DriverVaListState;
 
-
-
 #include "game/vec3.h"
 
 typedef Vec3 DriverVec;
@@ -58,10 +56,7 @@ extern void av_load_free_texture_list(void *value);
 extern void driver_draw(Driver *self, s32 enlarged);
 extern void driver_update(Driver *driver, CarBody *car);
 extern void driver_calc_mtxA_from_pose(DriverPose *pose, u32 joint);
-extern void debug_text_printf(const char *format, ...);
-extern void debug_text_set_color(u8 color_code);
 #include "mathutil_data.h"
-extern void driver_init_pose(Driver *obj, Skeleton *src, s8 kind, s8 type, Vec3 *seat);
 extern void **av_disp_get_mtx_table(void);
 extern void av_disp_reset_model_mtxs(AvModel *, void *);
 extern void driver_update_torso(Driver *driver, CarBody *veh);
@@ -212,7 +207,6 @@ void driver_free_for_car(Car *car) {
     }
 }
 
-
 void driver_update_for_car(Car *car) {
     s32 index;
 
@@ -224,7 +218,6 @@ void driver_update_for_car(Car *car) {
         }
     }
 }
-
 
 void driver_draw_for_car(Car *car, s32 enlarged) {
     s32 index;
@@ -484,7 +477,6 @@ void driver_calc_mtxA_from_pose(DriverPose *pose, u32 joint) {
         return;
     }
 }
-
 
 static inline s8 driver_get_joint_index(s32 c) {
 	const s8 *p = (const s8 *)&driver_joint_ids;
@@ -849,7 +841,6 @@ void debug_text_clear(void) {
     debug_print_init();
 }
 
-
 /* retail data of this TU that follows the driver_calc_mtxA_from_pose switch table */
 Vec3 driver_seat_positions[44] = {
     {0.0f, 0.62f, 1.085f},
@@ -1066,5 +1057,4 @@ Vec3 driver_cockpit_seat_offsets[25] = {
     {0.0f, 0.12f, 0.11f},
     {0.0f, 0.16f, -0.01f},
 };
-
 

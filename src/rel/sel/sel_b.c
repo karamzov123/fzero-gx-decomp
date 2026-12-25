@@ -103,7 +103,6 @@ extern u8 name_entry_pages_japanese[0xA0];
 
 extern u16 sel_course_decide_frames;
 
-
 extern u8 sel_max_car_num;
 
 extern u8 sel_str_file_sel[0x20];
@@ -123,7 +122,6 @@ extern u8 sel_garage_loaded_flags[0x10];
 extern RenderView sel_car_views[4];
 
 extern s8 sel_is_course_selectable[0x70];
-
 
 extern void *sel_main_event_manager;
 
@@ -145,9 +143,6 @@ extern s16 sel_custom_car_lod;
 
 extern u32 sel_game_data_loaded;
 
-
-
-
 #include "font.h"
 #include "rel/main_rel/globals.h"
 #include "sofdec/sj.h"
@@ -160,8 +155,6 @@ extern u32 sel_game_data_loaded;
 #include "game/vec3.h"
 #include "game/pad.h"
 #include "game/rand.h"
-
-
 
 /* sel_disp_vs_player_num_menu */
 /* sel_disp_class_menu */
@@ -319,28 +312,12 @@ extern s32 memcard_enabled;
 extern s16 sels_use_normal_car_map;
 #include "game/mode.h"
 
-
-
 #include "game/rep_memcard_tables.h"
 #include "game/game_main.h"
 
-
-
-extern void SelMagCardCheckDisp(void *context);
-extern void SelMagCardBuyDisp(void *context);
-extern void SelChallengerWaitDisp(void *context);
-extern void SelMagCardSucceedDisp(void *context);
-extern void SelModeDisp(void *context);
 extern void *sels_get_emb_projection(u8 slot);
-extern void SelComDisp(void *context);
-extern void SelChallengerStandbyDisp(void *context);
-extern void SelSinglecheckDisp(void *context);
 extern void sels_disp_menu_window(u32 x, u32 y, u32 full_width, u32 full_height, u32 flags, f32 z, f32 alpha);
-extern void sel_disp_vs_debug_text(RaceSelect *select);
 extern void sel_disp_ac_mode_menu(void);
-extern void sel_disp_vs_player_num_menu(void);
-extern void sel_disp_class_menu(void);
-extern void sel_disp_time_attack_menu(void);
 extern void sel_disp_mode_common(void);
 extern void SelS_DispSpriteBG(void);
 extern void sel_disp_mode_menu(void);
@@ -377,7 +354,6 @@ extern void sels_disp_car_ratings(s16 car, s16 player, s32 unavailable, f32 farg
 extern void sels_disp_car_ratings(s32 car, s16 player, s32 unavailable, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
 #endif
 extern void *car_get_name(s16 car, s16 language, void *name);
-extern void sel_disp_car_name_grid(RaceSelect *select, f32 x, f32 y, f32 sx, f32 sy);
 extern void sels_disp_bottom_clasps(void);
 extern void sel_disp_car_pilot_windows(void);
 extern void sels_disp_pilot_name(s16 x, s16 y, s32 align, s16 car, s32 unavailable, f32 scale_x, f32 scale_y);
@@ -408,8 +384,6 @@ extern s32 sel_pilot_view_callback(void *context);
 extern void sprite_add_mask(void *);
 extern void sprite_use_mask(void *obj);
 extern s32 sel_pilot_view_callback_ac(void *context);
-extern void sel_window_cover_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices);
-extern void sel_circle_cover_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices);
 extern void sel_disp_challenger_common(void);
 #ifdef __MWERKS__
 extern s32 vsprintf(void *s, const void *format, void *args);
@@ -418,7 +392,6 @@ extern int vsprintf(char *buf, const char *format, va_list args);
 #endif
 extern int sel_get_card_all_page(int state, int use_second_page, int is_available);
 extern void sel_disp_card_all_heading(const char *text);
-extern void sel_disp_card_all_frame(void);
 extern void sel_disp_card_all_dialog(s32 page, u32 slide_timer, s32 is_sliding_out, f32 alpha);
 extern void sel_disp_card_all_magcard_choice(s32 a, s32 b, s32 c);
 extern void sel_disp_card_all_message_box(s32 page, s32 slide_timer, s32 unused_value);
@@ -439,7 +412,6 @@ extern int sels_get_player_by_order(u32);
 #else
 extern int sels_get_player_by_order(u8);
 #endif
-extern u32 game_rand_seed;
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void car_draw(Car *, s8, Car *, s16, u8, f32);
 extern s16 sel_car_lod;
@@ -447,7 +419,6 @@ extern MachineParts sel_player_custom_car_models[4];
 extern void sels_set_unavailable_mul_color(void);
 extern void sels_reset_mul_color(void);
 extern int sel_is_course_owned(s16 value);
-extern void sel_disp_course_cursor(s32 x, s32 y, s32 w, s32 h, f32 alpha);
 extern void sel_disp_course_model(const RaceSelect *select, s32 x_offset);
 extern void sels_disp_course_difficulty(s16 course);
 extern void sels_disp_course_music_toggle(u8 course);
@@ -467,7 +438,6 @@ extern s32 sels_car_view_callback(void *ctx, f32 unused_value);
 extern void sels_disp_rob(s16 idx, Vec3 *eye, Vec3 *target, Rob *robs, Rob *partners, s32 mode);
 extern s32 sel_player_window_pilot_view_callback(void *context);
 extern u32 sel_magcard_load_state;
-extern void sel_disp_magcard_data_message(s16 x, s16 y);
 extern void sels_disp_pilot_name_japanese(s16 x, s16 y, f32 scaleX, f32 scaleY, s32 font, s16 machine, s16 language, s32 variant);
 extern void sel_disp_magcard_data_row(u32 x, u32 y, const struct SelCardDataRow *row, ...);
 extern void sel_disp_challenger_title(void);
@@ -475,7 +445,6 @@ extern void sel_disp_challenger_waiting(void);
 extern void sel_disp_challenger_entry(SelAcPlayer *entry);
 extern u16 sel_own_entry_y;
 extern u16 sel_own_entry_x;
-extern s32 sel_fill_card_all_dialog(s32 page, SelectDialog *dialog);
 extern void sel_disp_card_all_dialog_panel(const SelDialogPanel *dialog, f32 alpha);
 extern void sel_disp_card_all_panel_icon(s32 icon, s32 x, s32 y, s32 z, f32 alpha);
 extern void sprite_draw_nine_slice_margins(FontDrawPacket *, f32, f32, f32, f32, f32, f32);
@@ -958,7 +927,6 @@ void sel_disp_vs_player_num_menu(void) {
 
 /* fzgx:begin sel_disp_class_menu */
 
-
 void sel_disp_class_menu(void) {
     /* Unused initialized local: retail keeps its initializer (.rodata 0x98..0xA8, the values of sel_disp_vs_debug_text's options). */
     s16 options[8] = {0x11, 0x12, 0x13, 0x14, 0x15, 0x12, 0x13, 0x14};
@@ -1182,8 +1150,6 @@ void sel_disp_vs_debug_text(RaceSelect *select) {
 
 /* fzgx:begin SelModeDisp */
 
-
-
 void SelModeDisp(void *context) {
     s32 active;
     s32 is_master_unlocked;
@@ -1257,7 +1223,6 @@ void SelModeDisp(void *context) {
         sel_disp_mode_common();
     }
 }
-
 
 /* fzgx:end SelModeDisp */
 
@@ -1745,8 +1710,6 @@ void sel_disp_car_name_grid(RaceSelect *select, f32 x, f32 y, f32 sx, f32 sy) {
     s16 cy;
     static const GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
 
-    
-    
     font_set_z(2.0f);
     for (i = 0; i < sel_car_map_row_num; i++) {
         for (j = 0; j < sel_car_map_col_num; j++) {
@@ -1794,7 +1757,6 @@ void sel_disp_car_name_grid(RaceSelect *select, f32 x, f32 y, f32 sx, f32 sy) {
     }
     font_set_color(white);
 }
-
 
 /* LOST CODE (docs/LOST_CODE.md): a debug report about memory cards and pads is gone. Only its strings are left.
  * STRIPPED-FUNCTION STAND-IN, not original code (a stand-in the link strips).
@@ -2185,7 +2147,6 @@ void sel_disp_car_pilot_windows(void) {
         }
     }
 }
-
 
 static void sel_disp_wave_rings(void) {
     FontDrawPacket params;
@@ -2772,9 +2733,6 @@ void sel_noise_vertex_callback(const FontDrawPacket *packet, FontVertex *vertice
 
 /* fzgx:begin sel_car_map_view_callback */
 
-
-
-
 s32 sel_car_map_view_callback(void *context) {
     Vec3 *grid_pos = context;
     s16 id;
@@ -3154,8 +3112,6 @@ static void sel_disp_mode_panel(s16 x, s16 y, s16 z, s16 w, s16 h) {
     sprite_set_image_rect(&packet, packet.image, 68, 64, 8, 28);
     SprToBuf(&packet);
 }
-
-
 
 static inline f32 sel_clamp01(f32 value) {
     if (value < 0.0f) return 0.0f;
@@ -4289,7 +4245,6 @@ const char *const sel_ghost_option_names[5][6] = {
     {"Staff Ghost", "", "", "", "", "\x83X\x83^\x83" "b\x83t\x83S\x81[\x83X\x83g"},
 };
 
-
 void sel_disp_ac_ghost_choice(s32 blink) {
     RaceSelect *state;
     s32 i;
@@ -4568,7 +4523,6 @@ void sel_disp_ac_course_record(const RaceSelect *select, s32 x, s32 y) {
 /* fzgx:end sel_disp_ac_course_record */
 
 /* fzgx:begin sel_disp_left_right_arrows */
-
 
 void sel_disp_left_right_arrows(const RaceSelect *select, s32 y) {
     s16 move_time;
@@ -5469,7 +5423,6 @@ void SelChallengerWaitDisp(void *context) {
 char *sel_captions_waiting_new_challenger[6] = {"Waiting for a new challenger", "", "", "", "", "\x91\xCE\x90\xED\x8E\xD2\x82\xF0\x91\xD2\x82\xC1\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B"};
 char *sel_captions_waiting_new_challengers[6] = {"Waiting for new challengers", "", "", "", "", "\x91\xCE\x90\xED\x8E\xD2\x82\xF0\x91\xD2\x82\xC1\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B"};
 
-
 void sel_disp_challenger_common(void) {
     FontDrawPacket packet;
     SelAcPlayer entry;
@@ -5843,10 +5796,7 @@ char *sel_captions_race_participating[6] = {"Participating", NULL, NULL, NULL, N
 
 static inline const char *selection_string(char **table) {return table[main_language];}
 
-
-
 void sel_disp_ac_entry(SelAcPlayer *entry) {
-
 
     s32 y;
     s32 text_y;
@@ -5876,8 +5826,6 @@ void sel_disp_ac_entry(SelAcPlayer *entry) {
     static const GXColor color16 = {0xFF, 0xFF, 0xFF, 0x00};
     static const GXColor color17 = {0xA0, 0xFF, 0x00, 0xFF};
     static const GXColor color18 = {0xFF, 0xFF, 0xFF, 0x00};
-
-
 
     y = entry->slot;
 
@@ -7597,8 +7545,7 @@ void sel_disp_record_password_panel(TimeRecord *record) {
     /* Panel origin; the machine data row is placed relative to it, as in F-Zero AX. */
     f32 x0 = 38.0f;
     f32 y0 = 214.0f;
-    
-    
+
     if (record == 0) {
     balance = 0;
     time_ms = 0;

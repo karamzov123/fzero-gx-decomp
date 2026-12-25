@@ -42,27 +42,13 @@
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/enemy_ctrl_api.h"
 
-
-
-
-
-
-
 typedef float f32;
 
 typedef unsigned char u8;
 
-
-
-
-
-
 typedef struct { u8 head_and_flags[8]; u32 center_x,center_y,center_z; f32 radius; } ObjputModelView;
 
 typedef ObjputModelView ScreenEffectModelView;
-
-
-
 
 typedef struct {
     void *a;
@@ -72,9 +58,6 @@ typedef struct {
 } LoadArgs;
 
 typedef ObjputModelView ScreenEffectModelView;
-extern void stage_init_objects(void);
-extern void stage_init_fog(void);
-extern void stage_find_course_map_model(void);
 extern u8 stage_is_file_load_disabled(void);
 extern void av_load_free_texture_list(void *);
 extern intptr_t stage_select_lod_model(CourseModelSet *manager, u32 *out, s32 coarsest, f32 value);
@@ -99,7 +82,6 @@ extern void sprite_use_mask(void *obj);
 #ifdef __MWERKS__
 #else
 #endif
-extern void stage_draw_course_map_image(s32 large);
 extern void gxutil_set_projectionv(f32 *);
 extern AvModelArchive *background_model_archive;
 extern u32 av_disp_calc_tex_size(void *list);
@@ -113,8 +95,6 @@ extern f32 mathutil_sin(s16);
 extern f32 mathutil_sin(s32);
 #endif
 extern void *stage_get_last_lod_model(CourseModelSet *table);
-
-
 
 typedef struct StageFogPreset {
     s8 background;
@@ -265,7 +245,6 @@ static u32 stage_vtx_num;
 static u32 stage_select_spin_angle;
 static u32 stage_pad_0;
 
-
 #include "game/main_rel/car_types.h"
 /* game/vec3.h: inlined above */
 
@@ -380,9 +359,6 @@ void StageCalc(void *context) {
     }
 }
 
-
-
-
 void StageDisp(void *context) {
     CourseFile **coli;
     u32 i;
@@ -454,9 +430,6 @@ void StageDisp(void *context) {
     }
 }
 
-
-
-
 // Frees the stage files.
 void stage_unload(void) {
     background_unload();
@@ -505,12 +478,6 @@ void stage_find_course_map_model(void) {
         stage_find_course_map_in_archive(stage_model_archive);
     }
 }
-
-
-
-
-
-
 
 void stage_draw_course_map_image(s32 large) {
     FontDrawPacket packet;
@@ -609,11 +576,6 @@ void stage_draw_course_map_image(s32 large) {
     mathutil_set_screen_size(640.0f, 480.0f);
 }
 
-
-
-
-
-
 void stage_draw_course_map(void) {
     f32 mtx[3][4];
     f32 viewport[6];
@@ -656,9 +618,6 @@ void stage_draw_course_map(void) {
     }
 }
 
-
-
-
 void stage_init_objects(void) {
     u32 source_flags;
     CourseCellState *dst;
@@ -693,14 +652,6 @@ void stage_init_objects(void) {
         dst->flags |= src->flags;
     }
 }
-
-
-
-
-
-
-
-
 
 static inline void stage_reset_fog_channel(FogChannel *e) {
     e->key.enabled = 0;
@@ -748,10 +699,6 @@ void stage_init_fog(void) {
     }
     FogInit();
 }
-
-
-
-
 
 intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarsest, f32 scale) {
     AvModel *data;
@@ -1091,13 +1038,9 @@ void *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_flags,
     return ((void *)0) ;
 }
 
-
-
-
 intptr_t stage_select_lod_model_unit_scale(void *lod_table) {
     return stage_select_lod_model(lod_table, 0, 0, 1.0f);
 }
-
 
 void *stage_get_last_lod_model(CourseModelSet *table) {
     s32 index;
@@ -1115,10 +1058,6 @@ void *stage_get_last_lod_model(CourseModelSet *table) {
     return entry->model;
 }
 
-
-
-
-
 void stage_update_object_anims(void) {
     CourseFile **course_file;
     CourseCellState *dst;
@@ -1127,7 +1066,6 @@ void stage_update_object_anims(void) {
     BackgroundCurve *anim;
     f32 t;
     f32 len;
-
 
     course_file = &stcoli_data;
     dst = stcoli_cell_states;
@@ -1190,8 +1128,6 @@ void stage_update_object_anims(void) {
     }
 }
 
-
-
 // Transforms the centre of each object.
 void stage_calc_object_centers(void) {
     CourseCellState *entry;
@@ -1211,15 +1147,6 @@ void stage_calc_object_centers(void) {
         cell++;
     }
 }
-
-
-
-
-
-
-
-
-
 
 void stage_calc_fog_anim(f32 time) {
     BackgroundCurve *c;
@@ -1275,10 +1202,8 @@ void stage_calc_fog_anim(f32 time) {
     stage_course_fog.key.b = 255.0f * bg_curve_eval(t, c[4].count, c[4].keys);
 }
 
-
 #ifndef REL_MAIN_REL_SCREEN_EFFECT_H
 #define REL_MAIN_REL_SCREEN_EFFECT_H
-
 
 /* Non-owning section view; the original member objects keep their definitions. */
 
@@ -1289,7 +1214,6 @@ void stage_calc_fog_anim(f32 time) {
 // light_max_objects: .bss size 0x18, 5 refs from screen_effect.c
 
 // screen_effect_mode_images: .data size 0x108, 5 refs from screen_effect.c
-
 
 // stage_model_archive: .bss size 0x4, 4 refs from screen_effect.c
 
@@ -1362,9 +1286,6 @@ void stage_load(u32 course) {
     stage_state.frame = 0;
 }
 
-
-
-
 // Returns the loaded course number.
 s16 stage_get_course_id(void) {
     return stage_state.course_id;
@@ -1411,8 +1332,6 @@ void stage_unlock_files(s32 stage) {
     load_unlock_file(model_path);
     load_unlock_file(collision_path);
 }
-
-
 
 void stage_preload_select(s32 lock) {
     char text_a[0x20];
@@ -1474,16 +1393,7 @@ void stage_unload_select(void) {
     stage_state.course_id = -1;
 }
 
-
-
 #include "game/scene_work.h"
-
-
-
-
-
-
-
 
 static inline void stage_draw_select_models(void) {
     s32 i;
@@ -1587,7 +1497,6 @@ void stage_draw_select(s32 lit, s32 spin, u32 x, u32 y, u32 w, u32 h, f32 scale)
     GXSetViewport(viewport[0], viewport[1], viewport[2], viewport[3], viewport[4], viewport[5]);
     mathutil_mtx_copy(mtx, av_system_mathutil_data->mtxB);
 }
-
 
 /* LOST CODE (docs/LOST_CODE.md): the function that used these two strings is gone. Only the strings are left.
  * STRIPPED-FUNCTION STAND-IN, not original code: keeps two .data strings that no function in any region

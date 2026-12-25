@@ -161,7 +161,6 @@ CHECK_SIZE(CardTask, VERSION_SELECT(0xA0, 0xA0, 0x98));
 
 typedef void (*CARDCallback)(s32 chan, s32 result);
 
-
 /* memcard_start_request */
 /* One file of a list to delete. */
 typedef struct MemcardCheckEntry {
@@ -177,10 +176,7 @@ typedef struct MemcardCheckEntry {
 typedef void (*MemcardStartFunc)(MemcardRequest *request, CardTask *task);
 typedef void (*MemcardChannelFunc)(CardTask *task);
 
-
-
 /* memcard_update_save_sector_mode */
-
 
 /* the game's own file on the card */
 typedef struct MemcardSaveFile {
@@ -193,7 +189,6 @@ typedef struct MemcardGhostFile {
     u8 header[0x2060]; /* MemcardFile up to its data */
     GhostHeader ghost;
 } MemcardGhostFile;
-
 
 /* memcard_update_list_mode */
 typedef struct McReplayInfo {
@@ -235,7 +230,6 @@ typedef struct McReplayHeaderFields {
 /* memcard_update_delete_mode */
 /* memcard_draw_slot_select */
 
-
 /* memcard_draw */
 typedef struct {
     char *pad[0x25 * 6];
@@ -260,9 +254,6 @@ typedef struct {
     u8 course, race_mode, difficulty, car_type, is_custom, body_id, cockpit_id, booster_id;
 } McFileKey;
 
-
-
-
 /* memcard_draw_frame_left */
 typedef struct TimeParts {
     u32 unused;
@@ -274,7 +265,6 @@ typedef struct TimeParts {
     u32 wday;
     u32 yday;
 } TimeParts;
-
 
 /* memcard_draw_list_car_name */
 
@@ -291,7 +281,6 @@ typedef struct {
     s32 msec;
     s32 usec;
 } CalTime;
-
 
 /* memcard_finish_file_action */
 typedef struct McFileKeyWords {
@@ -320,7 +309,6 @@ extern char *parts_get_car_name(s16, s16, s16, char *, s16);
 #define parts_get_car_name(b, c, bo, out, l) (parts_get_car_name)((s16)(b), (s16)(c), (s16)(bo), (char *)(out), (l))
 #endif
 
-
 extern void bitmap_destroy_heap(u32);
 extern u16 bitmap_get_image_height(u32);
 extern s32 sprite_add_pixels(FontDrawPacket *, u32, u16, u16, void *);
@@ -335,7 +323,6 @@ extern char *car_get_name(s16, s16, char *);
 #endif
 extern const char *DVDGetCurrentDiskID(void);
 extern void VISetPreRetraceCallback(void (*func)(void));
-extern void VISetPostRetraceCallback(void (*func)(void));
 #ifdef __MWERKS__
 extern int __CARDGetFontEncode(void);
 #else
@@ -352,7 +339,6 @@ extern f32 mathutil_sin(s16);
 extern f32 mathutil_sin(s32);
 #endif
 #include "game/game_main.h"
-
 
 void memcard_init(void);
 void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param);
@@ -462,16 +448,12 @@ void memcard_skew_callback(const FontDrawPacket *packet, FontVertex *vertex);
 void memcard_draw_access_progress(void);
 void memcard_draw(void);
 u8 memcard_get_busy_slots(void);
-extern s32 memcard_get_result(void);
 s32 memcard_get_probe_result(u32 chan);
-extern int memcard_has_succeeded(void);
 void memcard_make_file_comment(s32 file_type, char *comment);
 void memcard_set_game_comment(void *comment);
 s32 memcard_is_writing(void);
-extern int memcard_is_card_inserted(s32 index);
 s32 memcard_is_card_available(s32 index);
 s32 memcard_has_corrupt_file(void);
-extern s32 memcard_has_error(void);
 void memcard_forget_game_card(void);
 int memcard_get_game_card_serial(s64 *serial);
 u32 memcard_get_save_timestamp(void);
@@ -562,7 +544,6 @@ enum {
     MEMCARD_SM_ATTRIBUTE,
     MEMCARD_SM_NONE = 0xFF
 };
-
 
 /* TU M data objects (mkdefs.py) */
 static const MemcardFileType memcard_file_types[6] = {
@@ -5205,7 +5186,6 @@ void memcard_update_save_sector_mode(CardTask *card_slot) {
     }
 }
 
-
 void memcard_start_load_mode(MemcardRequest *request, CardTask *card_slot) {
     CardTask *obj = card_slot;
     CardWork *child = obj->work;
@@ -6934,7 +6914,6 @@ rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
     }
 }
 
-
 void memcard_start_delete_mode(MemcardRequest *request, CardTask *task) {
     task->submode_request = MEMCARD_SM_MOUNT;
 }
@@ -7535,7 +7514,6 @@ void memcard_update_check_mode(CardTask *card_slot)
         memcard_last_result = s->work->result;
 }
 
-
 static inline void memcard_close_request(CardTask *c) {
     s32 r;
     if (c->workArea != 0) {
@@ -7737,7 +7715,6 @@ void memcard_update(void) {
     }
 }
 
-
 void memcard_replace_text(char *destination, const char *text, const char *placeholder, const char *replacement) {
     char buffer[0x400];
     char *match;
@@ -7861,7 +7838,6 @@ void memcard_draw_slot_select(void) {
     font_reset();
 }
 
-
 /* VIEWS */
 /* a message table row: one string per language */
 
@@ -7960,7 +7936,6 @@ void memcard_draw_format_query(void) {
     font_print("A");
     font_reset();
 }
-
 
 /* VIEWS */
 /* a message table row: one string per language */
@@ -8073,7 +8048,6 @@ void memcard_draw_overwrite_query(void) {
     font_print("A");
     font_reset();
 }
-
 
 void memcard_skew_callback(const FontDrawPacket *packet, FontVertex *vertex) {
     f32 value = vertex[0].x;
@@ -8419,7 +8393,6 @@ void memcard_draw_access_progress(void) {
     font_set_alpha(0.01f);
     font_printf("A");
 }
-
 
 /* VIEWS */
 #define memcard_pending_request (*(u8 (*)[0xA1])&memcard_pending_request)
@@ -9155,7 +9128,6 @@ int memcard_read_last_slot_space_info(void) {
     return 0;
 }
 
-
 /* VIEWS */
 void memcard_get_space_info(s32 file_type, u8 *out_exists, s32 *out_free_blocks, s32 *out_free_files) {
     *out_exists = (1 << file_type) & memcard_existing_files[memcard_space_slot];
@@ -9582,7 +9554,6 @@ void memcard_init_file_menu(MemcardFileMenu *menu) {
 
 /* VIEWS */
 
-
 static inline s8 memcard_get_slot_probe_result(s32 chan) {
 return memcard_slots[chan].probe_result;
 }
@@ -9955,7 +9926,6 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
     }
     return 2;
 }
-
 
 /* VIEWS */
 /* one save file in a card's directory listing */
@@ -11115,7 +11085,6 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
     memcard_file_menu_wave_frames++;
 }
 
-
 #undef MSG
 #undef WAVE
 #undef ROW_Y
@@ -11214,10 +11183,8 @@ void memcard_draw_tab(s32 x, s32 y, s32 width, s32 height, GXColor *color) {
     SprToBuf(&pkt);
 }
 
-
 /* MWCC may commute a constant to the left of a product; routing the product
  * through a helper keeps retail's operand order. */
-
 
 /* Draws a nine-slice style frame: left edge, bottom-left corner, bottom edge, then the
  * two halves of the top edge, then the interior fill. */
@@ -11322,9 +11289,7 @@ void memcard_draw_frame_left(s32 x, s32 y, s32 width, s32 height, GXColor *color
     SprToBuf(&packet);
 }
 
-
 /* VIEWS */
-
 
 void memcard_draw_frame_right(s32 frame_x, s32 frame_y, s32 frame_width, s32 frame_height, GXColor *frame_color)
 {
@@ -11418,7 +11383,6 @@ void memcard_draw_frame_right(s32 frame_x, s32 frame_y, s32 frame_width, s32 fra
 	SprToBuf(&p);
 }
 
-
 void memcard_draw_frame(s32 x, s32 y, s32 width, s32 height, u32 *tint) {
     FontDrawPacket packet;
 
@@ -11495,7 +11459,6 @@ void memcard_draw_car_icon(s32 index, s32 cell, s32 mode, s32 x, s32 y, f32 scal
     }
     SprToBuf(&packet);
 }
-
 
 static const f32 C_1C8 = 0.0f;
 
@@ -11703,7 +11666,6 @@ void memcard_draw_mode_difficulty(u8 a, u8 b, s32 x, s32 y, f32 scale) {
         }
     }
 }
-
 
 #undef X
 
@@ -11995,7 +11957,6 @@ void memcard_start_file_copy(MemcardFileMenu *menu, McFile *first, McFile *secon
     memcard_start_request(0, menu->card, &request);
 }
 
-
 void memcard_start_file_delete(MemcardFileMenu *object, McFile *data, void *unused2) {
     MemcardRequest local;
 
@@ -12133,7 +12094,6 @@ void memcard_add_copied_file(void *menu, McFile *file, McFile *src) {
 		mem_util_copy(file->info, src->info, val);
 	}
 }
-
 
 /* VIEWS */
 void memcard_remove_file_entry(uintptr_t menu, McFile *file, void *unused2) {

@@ -73,9 +73,6 @@ void bg_cas_load(void) {
     screen_effect_set_callback(obj->dice.effect_slot, bg_cas_draw_dice);
 }
 
-extern void bg_cas_init_coin_spawner(BgCasCoinSpawner *data);
-extern void bg_cas_start_coin_spawner(int *value);
-
 // Set up the stage again; the dice model is kept.
 void bg_cas_init(void) {
     s32 view_count;
@@ -187,7 +184,6 @@ void bg_cas_init_dice_views(BgCasWork *work) {
 }
 
 #include "game/vec3.h"
-
 
 #include "mathutil_data.h"
 #include "mathutil_vec_distance_sq.h"
@@ -326,7 +322,6 @@ BgCasCoinSpawner *bg_cas_get_coin_spawner(void) {
     return &bg_cas_coin_spawner;
 }
 
-
 void bg_cas_init_coin_spawner(BgCasCoinSpawner *data) {
     Vec3 first = {0.0f, 20.0f, 0.0f};
     Vec3 second = {20.0f, 0.0f, 0.0f};
@@ -347,12 +342,7 @@ void bg_cas_start_coin_spawner(int *value) {
     *value = 1;
 }
 
-
-extern u32 game_rand_seed;
-
-
 /* retail evaluates the float argument before the object at both call sites */
-
 
 static inline f32 bg_cas_clamp01(f32 x) {
     return CLAMP_LOW_FIRST(x, 0.0f, 1.0f);

@@ -32,12 +32,8 @@
 
 typedef Vec3 BgAurVec;
 
-
-
-
 #include "game/effect.h"
 
-extern u32 game_rand_seed;
 #include "game/game_main.h"
 extern f32 mathutil_sin(s32 angle);
 extern void *car_get_progress(s32 index);

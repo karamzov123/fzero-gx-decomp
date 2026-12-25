@@ -68,11 +68,6 @@
 #define SOUND_LINE(usa, jpn, pal) (usa)
 #endif
 
-
-
-
-
-
 typedef struct SoundPair {
     s8 hit_count;
     s8 idle_frames;
@@ -88,18 +83,12 @@ typedef struct ADX_AMP ADX_AMP;
 
 typedef struct LSCObject LSCObject;
 
-
-
 extern u32 AXInit(void);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void ADXM_SetupThrd(void *params);
 extern void ADXGC_SetupDvdFs(u32 *p);
 extern s32 SndInit(u32 externalMemory, u32 bankRamSize, u32 waveRamSize, u32 bankRam, u32 aram_base);
-extern void *sound_axfx_alloc(u32 size);
-extern void sound_axfx_free(void *ptr);
-extern void sound_adx_error_callback(void);
 extern void sound_snd_error_callback(void);
-extern void sound_ax_frame_callback(void);
 extern void sound_command_callback(void);
 extern void sound_send_system_command(u32 bank, u32 command, s32 command_value);
 extern void AXRegisterCallback(void (*callback)(void));
@@ -111,7 +100,6 @@ extern void SndSetErrorCallback(void (*callback)(s32, u32));
 extern void SndSetCommandCallback(void (*callback)(u32, u32));
 extern void SndUpdate(void);
 extern void sound_send_track_command(s32, u32, s32);
-extern void sound_scene_begin(void);
 extern s32 SndSendCommand(u32 value);
 extern s32 SndSendSystemCommand(u16 id, u32 command, s16 value);
 extern s32 SndSendControlChange(u32 bank, u32 part, u32 command, u32 setting);
@@ -172,9 +160,6 @@ extern void car_get_pos(s32 index, Vec3 *out);
 extern void car_get_prev_pos(int index, Vec3 *out);
 
 #include "game/sound_slot.h"
-
-
-
 
 #if VERSION == VERSION_PAL
 /* GFZP01 only: link-play state and event names, the first objects of the TU's .data. */
@@ -1424,10 +1409,6 @@ void sound_aram_init(void) {
     sound_is_initialized = 0;
 }
 
-
-
-
-
 void sound_system_init(void) {
     f32 fade_step;
     uintptr_t bank_mem;
@@ -1640,11 +1621,7 @@ void sound_system_restart(void) {
 #endif
 }
 
-
-
-
 /* volatile: the wait loop's start tick and flag; the flag is cleared by the sound_ax_frame_callback callback (sound_system_restart registers it) */
-
 
 /* Waits for the callback to clear the flag; after 100 ms, clears it, sets 0x6EAA5 and calls sound_system_restart. */
 /* Unless 0x6EAA5 is set: waits around sound_load_mode_bank, creates the two ADX players if missing, clears the voice
@@ -1811,7 +1788,6 @@ enum {
     SND_CMD_A0000400 = 0xA0000400,
     SND_CMD_FFFFFFFF = 0xFFFFFFFF
 };
-
 
 // Stops the looping sounds of the race.
 void sound_stop_race_sounds(void) {
@@ -2017,7 +1993,6 @@ void sound_unload_mode_bank(void) {
         break;
     }
 }
-
 
 void sound_reset_race(void) {
     s32 i;
@@ -2233,11 +2208,6 @@ void sound_play_course_bgm(u8 course_id) {
     }
 }
 
-
-
-
-
-
 typedef struct {
     s8 track;      /* number of the music file, -1 = none */
     u8 pad;
@@ -2337,10 +2307,6 @@ void sound_prepare_final_lap_bgm(u8 course_id)
     sound_pending_flags = flags | 0x20;
 }
 
-
-
-
-
 void sound_update_final_lap_bgm(void) {
     
     RaceState info;
@@ -2394,12 +2360,6 @@ void sound_update_final_lap_bgm(void) {
     }
     sound_command_received = 0;
 }
-
-
-
-
-
-
 
 void sound_stream_fade_update(void) {
     s32 vol;
@@ -2522,9 +2482,6 @@ void sound_stream_fade_update(void) {
     }
 }
 
-
-
-
 void sound_stream_fade(u32 flags, s32 frames) {
     s32 bank_step;
     f32 volume_range;
@@ -2610,9 +2567,6 @@ typedef struct {
     s16 booster_part;
 } SoundCarParts;
 
-
-
-
 const u32 sound_boost_se_by_car[41] __attribute__((aligned(8))) = {
     0xA9080F00U, 0xA9080600U, 0xA9080200U, 0xA9080800U, 0xA9080400U, 0xA9080300U, 0xA9080000U, 0xA9080900U, 0xA9080B00U, 0xA9081200U, 0xA9081A00U, 0xA9081100U, 0xA9081300U, 0xA9081B00U, 0xA9080C00U, 0xA9081C00U, 0xA9080500U, 0xA9080D00U, 0xA9081900U, 0xA9081500U, 0xA9081600U, 0xA9080E00U, 0xA9081000U, 0xA9081400U, 0xA9080100U, 0xA9080700U, 0xA9081800U, 0xA9081700U, 0xA9080A00U, 0xA9081D00U, 0xA9080000U, 0xA9081F00U, 0xA9082000U, 0xA9082100U, 0xA9082200U, 0xA9082300U, 0xA9082400U, 0xA9082500U, 0xA9082600U, 0xA9082800U, 0xA9082700U
 };
@@ -2654,11 +2608,6 @@ void sound_play_car_boost_se(s32 car, s32 use_common_se) {
         }
     }
 }
-
-
-
-
-
 
 static inline f32 sound_wall_hit_clamp(f32 x, f32 hi, f32 lo)
 {
@@ -2728,13 +2677,6 @@ void sound_play_car_wall_hit_se(s32 car, f32 power) {
         sound_wall_hits[id].hit_count = 0;
     }
 }
-
-
-
-
-
-
-
 
 void sound_update_car_pit_and_brake_sounds(void) {
     SoundSlot *tbl;
@@ -3305,7 +3247,6 @@ static inline f32 sound_doppler_clamp(f32 x, f32 lo, f32 hi) {
     return x;
 }
 
-
 void sound_calc_car_doppler_pitch(s32 index, u8 engine_pitch, u8 view, s8 *pitch, s8 *fine) {
     s32 closer;
     s32 faster;
@@ -3683,13 +3624,6 @@ void sound_update_retire_se(void) {
 
 void sound_update_noop(void) {
 }
-
-
-
-
-
-
-
 
 static inline f32 clamp_value(f32 x, f32 hi, f32 lo)
 {

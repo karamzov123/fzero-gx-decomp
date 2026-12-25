@@ -15,12 +15,7 @@
 
 extern void bitmap_cache_setup(int index, int flag);
 
-
 extern s16 bitmap_cache_touch(s16 value, BitmapCache *entry);
-
-extern s32 bitmap_cache_of_ctgr[0xBC];
-
-
 
 s32 bitmap_cache_of_ctgr[0xBC] __attribute__((aligned(8)));
 
@@ -189,7 +184,6 @@ s16 bitmap_cache_touch(s16 value, BitmapCache *entry) {
     return start;
 }
 
-
 void password_set_data(s32 time_ms, u8 car, u8 body, u8 cockpit, u8 booster, u8 balance, u8 course_id, const void *name, u64 player_id, u8 use_ax_car_number) {
     s32 i;
 
@@ -232,8 +226,6 @@ void password_set_data(s32 time_ms, u8 car, u8 body, u8 cockpit, u8 booster, u8 
         password_data.booster = 0;
     }
 }
-
-extern u32 game_rand_seed;
 
 static inline void password_seed_rand(u32 seed) {
     game_rand_seed = seed ^ 0xCAE87FB5;
@@ -550,7 +542,6 @@ void bg_win_gx_draw(void) {
 void bg_win_gx_noop(void) {
 }
 
-
 // Set the high flag on each ranking entry managed by the singleton.
 void bg_win_gx_hide_all(void) {
     s16 i;
@@ -624,10 +615,5 @@ s32 bg_win_gx_register_model(s32 kind, AvModelEntry *entry) {
     }
     return 1;
 }
-
-
-extern PasswordData password_data;
-
-
 
 PasswordData password_data __attribute__((aligned(8)));

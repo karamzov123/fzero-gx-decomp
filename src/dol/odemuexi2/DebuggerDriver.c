@@ -14,10 +14,6 @@ void DBClose(void) {
 void DBOpen(void) {
 }
 
-extern s32 DBWrite(const void *src, int size);
-
-
-
 // Hardware or OS state can change asynchronously.
 
 u8 db_exi2_send_count = 0x80U;
@@ -159,8 +155,6 @@ u32 DBInitInterrupts(void) {
     return __OSUnmaskInterrupts(64);
 }
 
-
-
 void DBInitComm(u32 *inputFlagPtr, u32 mtrCallback) {
     BOOL enabled = OSDisableInterrupts();
     db_exi2_input_flag_addr = (uintptr_t)&db_exi2_input_pending;
@@ -171,14 +165,12 @@ void DBInitComm(u32 *inputFlagPtr, u32 mtrCallback) {
     OSRestoreInterrupts(enabled);
 }
 
-
 void DBGHandler(s32 interrupt, void *context) {
     __PIRegs[0] = 0x1000;
     if (db_exi2_dbg_callback != 0) {
         ((void (*)(s16, void *))db_exi2_dbg_callback)(interrupt, context);
     }
 }
-
 
 void MWCallback(void) {
     db_exi2_input_pending = 1;
@@ -187,22 +179,11 @@ void MWCallback(void) {
     }
 }
 
-
 // Hardware or OS state can change asynchronously.
-
-
-
-
-
 
 BOOL DBGReadStatus(u32 *value) { return _DBGReadStatus(value); }
 
-
 // Hardware or OS state can change asynchronously.
-
-
-
-
 
 BOOL DBGWrite(u32 offset, const void *buffer, s32 size) {
     BOOL failed = 0;
@@ -226,12 +207,7 @@ BOOL DBGWrite(u32 offset, const void *buffer, s32 size) {
     return !((failed) != 0);
 }
 
-
 // Hardware or OS state can change asynchronously.
-
-
-
-
 
 BOOL DBGRead(u32 offset, u32 *buffer, s32 size) {
     BOOL failed = 0;
@@ -255,12 +231,7 @@ BOOL DBGRead(u32 offset, u32 *buffer, s32 size) {
     return !((failed) != 0);
 }
 
-
 // Hardware or OS state can change asynchronously.
-
-
-
-
 
 BOOL DBGReadMailbox(u32 *value) {
     BOOL failed = 0;
@@ -274,7 +245,6 @@ BOOL DBGReadMailbox(u32 *value) {
     failed |= !((DBGEXIDeselect()) != 0);
     return !((failed) != 0);
 }
-
 
 BOOL DBGEXIImm(void *buf, s32 len, u32 type) {
     u32 data;

@@ -45,13 +45,11 @@
 
 /* main_rel and DOL interfaces used by the movie module */
 
-
 typedef struct MovieCommand {
     s16 type;
     s16 param;
     s16 frames;
 } MovieCommand;
-
 
 typedef struct MovieSubtitle {
     s32 start;
@@ -70,24 +68,14 @@ typedef struct MovieMenuEntry {
 
 /* one pad's button words: held, trigger and repeat */
 
-
-
-
-
-
-
 #include "game/game_main.h"
 #include "game/mode.h"
-
-
 
 #include "game/system_cursor.h"
 #include "game/pad.h"
 #include "game/pad_state.h"
 #include "game/sound_streams.h"
 #include "rel/profile/profile_state.h"
-extern struct ProfileState profile_state;
-
 
 #include "rel/main_rel/task_manager.h"
 #include "game/rel_module.h"

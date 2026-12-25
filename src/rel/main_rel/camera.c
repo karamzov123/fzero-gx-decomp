@@ -103,7 +103,6 @@ s32 camera_preset0_track_on = 0;
 s8 camera_live_car_count = 0;
 u8 camera_pad_0[136];
 
-
 void camera_manager_create(TaskManager *exec_event_manager, TaskManager *disp_event_manager) {
     LiveCamera *allocated;
 
@@ -182,10 +181,6 @@ extern void camera_setup_car_views(s8);
 extern void camera_setup_live_views(s8);
 extern void camera_setup_fix_view(s8);
 extern void GameCameraExec(void *cam);
-
-
-
-
 
 static inline void add_exec_event(CameraManager *manager, s16 id) {
     manager->exec_events[manager->exec_event_count++] = id;
@@ -304,9 +299,6 @@ s8 camera_set_type(s8 type, u32 car_index) {
     return old;
 }
 
-
-
-
 void camera_reset_all_views(void) {
     GameCamera *entry;
     u32 count = 0;
@@ -387,7 +379,6 @@ void camera_reset_all_views(void) {
     }
 }
 
-
 u32 camera_get_view_count(void) {
     CameraManager *obj = camera_manager;
 
@@ -416,14 +407,8 @@ u32 camera_get_current_view(void) {
     return obj->current_view;
 }
 
-
-
-
-
 /* camera mode byte; retail reads it as a signed char */
 #define CAM_MODE (camera_manager->mode)
-
-
 
 /* REVIEW NOTE: the two setters are inferred. camera_setup_view reads the camera work pointer again for each
  * component and addresses the scale off the passed pointer, which plain stores through the global
@@ -686,7 +671,6 @@ void camera_setup_view(u32 view) {
     camera_update_car_sounds();
 }
 
-
 void camera_reset_viewport(s32 index) {
     f32 width;
     f32 height;
@@ -711,7 +695,6 @@ void CameraExec(void *context) {
 void CameraDisp(void *context) {
     live_camera_draw_hud(live_camera);
 }
-
 
 // Free the live camera, the game cameras and the manager.
 void camera_manager_destroy(void) {
@@ -788,12 +771,6 @@ s32 camera_get_view_kind(s32 value) {
     }
 }
 
-
-extern u8 free_camera_editor_open;
-
-
-extern f32 free_camera_ease[6];
-
 s32 camera_is_free_active(void) {
     // Reports the active camera object's top-bit flag, or zero when no object is active.
     if (camera_manager != 0) {
@@ -802,7 +779,6 @@ s32 camera_is_free_active(void) {
 
     return 0;
 }
-
 
 // Dispatches to the camera update routine selected by the returned camera state.
 void free_camera_update(void) {
@@ -874,13 +850,6 @@ s32 camera_is_sphere_visible(void *sphere_pos, f32 radius) {
 	return ret;
 }
 
-
-extern u8 free_camera_editor_open;
-
-
-extern f32 free_camera_ease[6];
-
-
 void camera_get_view_pos(u8 index, Vec3 *output) {
     GameCamera *entries;
     s8 mode;
@@ -902,7 +871,6 @@ void camera_get_view_pos(u8 index, Vec3 *output) {
         return;
     }
 }
-
 
 void camera_get_view_prev_pos(u8 index, Vec3 *output) {
     GameCamera *entries;
@@ -926,7 +894,6 @@ void camera_get_view_prev_pos(u8 index, Vec3 *output) {
     }
 }
 
-
 void camera_get_view_interest(u8 index, Vec3 *output) {
     GameCamera *entries;
     s8 mode;
@@ -949,7 +916,6 @@ void camera_get_view_interest(u8 index, Vec3 *output) {
     }
 }
 
-
 void camera_get_view_up(u8 index, Vec3 *output) {
     GameCamera *entries;
     s8 mode;
@@ -971,8 +937,6 @@ void camera_get_view_up(u8 index, Vec3 *output) {
         return;
     }
 }
-
-
 
 void camera_get_view_follow_mtx(u8 value, void *output) {
 
@@ -1015,7 +979,6 @@ s16 camera_get_3p_live_car(void) {
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
-
 s16 camera_get_view_car(s32 index) {
     CameraManager * state;
 {
@@ -1041,11 +1004,6 @@ s16 camera_get_view_car(s32 index) {
 }
     }
 }
-
-
-
-
-
 
 static inline void camera_step_view_car(u32 buttons, GameCamera *entries) {
     s16 old_index;
@@ -1107,8 +1065,6 @@ u32 camera_get_current_view_flags(void) {
     return camera_get_view_flags(value);
 }
 
-
-
 u32 camera_get_view_flags(u32 index) {
     
     CameraManager *obj;
@@ -1139,15 +1095,6 @@ default: {
 } break;
 }
 }
-
-
-
-
-
-
-
-
-
 
 void camera_set_view_cut(u8 index) {
     
@@ -1309,16 +1256,12 @@ s16 camera_get_view_preset_id(u32 index) {
     return game_camera_entries[(u8)index].view_preset;
 }
 
-
-
-
 void camera_update_car_sounds(void) {
     u32 camera_index;
     
     s8 status;
     u8 car_count;
 
-    
     car_count = car_get_count();
     camera_index = camera_manager->current_view;
     if (!(camera_manager != 0 && car_count != 0 && (sound_fade_flags & 0x20) == 0
@@ -1346,18 +1289,6 @@ void camera_update_car_sounds(void) {
 }
 
 f32 camera_car_sound_gains[8] = { 1.0f, 1.0f, 0.8f, 0.7f, 0.4f, 0.3f, 0.2f, 0.1f };
-
-
-
-
-extern void car_get_pos(s32, Vec3 *);
-extern f32 car_get_engine_speed(s32);
-extern void sound_play_car_engine_start_se(s32);
-
-extern s8 sound_car_slot_count;
-extern u32 sound_prev_car_flags[4];
-extern u8 sound_prev_car_laps[4];
-
 
 static inline f32 dist_sq(Vec3 *a, Vec3 *b) {
     f32 dx;
@@ -1757,9 +1688,6 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
     }
 }
 
-
-
-
 s32 camera_compare_car_dist(const u8 *lhs_index, const u8 *rhs_index) {
     f32 *dists_sq = sound_car_dists_sq;
     f32 lhs_value = dists_sq[*lhs_index];
@@ -1774,7 +1702,6 @@ s32 camera_compare_car_dist(const u8 *lhs_index, const u8 *rhs_index) {
     }
     return 1;
 }
-
 
 // Initializes camera entry selections and updates the camera mode from the available entries.
 void camera_setup_car_views(s8 type) {
@@ -1849,12 +1776,6 @@ void camera_setup_car_views(s8 type) {
     }
 }
 
-
-
-
-
-
-
 void camera_setup_live_views(s8 mode) {
     s32 i;
 
@@ -1878,20 +1799,6 @@ void camera_setup_live_views(s8 mode) {
         camera_manager->mode = 9;
     }
 }
-
-
-extern u8 free_camera_editor_open;
-
-
-extern f32 free_camera_ease[6];
-
-
-
-
-
-
-
-
 
 void camera_setup_fix_view(s8 type) {
     camera_manager->mode = 0xb;
@@ -1964,9 +1871,6 @@ s32 camera_get_viewport_scale(s32 view, f32 *scale_x, f32 *scale_y) {
     return 1;
 }
 
-
-
-
 // Marks the camera state active, accumulates a position delta, and tracks the highest value.
 void live_camera_set_shake(s32 duration, f32 *delta) {
     LiveCamera *state;
@@ -1987,7 +1891,6 @@ void live_camera_set_shake(s32 duration, f32 *delta) {
         state->shake_timer = duration;
     }
 }
-
 
 void live_camera_stop_shake(void) {
     LiveCamera *state;
@@ -2014,10 +1917,6 @@ void live_camera_stop_shake(void) {
     state->shake_intr_offset[1] = value;
     state->shake_intr_offset[2] = value;
 }
-
-
-
-
 
 // Updates the selected camera state with a movement delta and tracks its highest value.
 void game_camera_set_shake(s16 index, s16 car_index, s32 duration, f32 *delta) {
@@ -2051,7 +1950,6 @@ void game_camera_set_shake(s16 index, s16 car_index, s32 duration, f32 *delta) {
         camera->shake_timer = duration;
     }
 }
-
 
 void game_camera_stop_shake(s16 index) {
     GameCamera *entry;

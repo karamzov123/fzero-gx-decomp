@@ -15,16 +15,7 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/archive.h"
 
-extern s32 archive_enabled;
-extern s32 archive_disc_fallback;
 extern ARCHeader *archive_read(void *file, s32 compressed, s32 leave_gap);
-extern s32 ArchiveAllocARC(char *name, u32 leave_gap);
-extern void *archive_load_tpl_copy(void *path, void **out_copy, u32 *out_size);
-
-extern void ArchiveSetCurrent(intptr_t value);
-extern void archive_set_enabled(u32);
-extern void archive_change_dir(void *path);
-extern void *archive_load_tpl(void *path);
 
 /* fzgx:begin archive_get_data */
 u32 archive_saved_heap = 0xFFFFFFFF;

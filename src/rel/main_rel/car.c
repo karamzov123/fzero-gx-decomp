@@ -85,13 +85,7 @@ typedef struct {
 
 /* car_free_emblem_models */
 
-
-
-
-
 /* car_calc_load_size */
-
-
 
 /* car_preload */
 typedef struct {
@@ -102,15 +96,11 @@ typedef struct {
     u32 flags;
 } CarPreloadEntry;
 
-
 /* key -> texture slot pairs, 0xFFFF ends the list (av_load_init_external_textures) */
 typedef struct CarTexRemap {
     u16 key;
     u16 value;
 } CarTexRemap;
-
-
-
 
 /* car_load_data */
 typedef struct CarCrashModel {
@@ -118,23 +108,12 @@ typedef struct CarCrashModel {
     void *tex;
 } CarCrashModel;
 
-
-
-
-
-
 /* car_init_models */
 #include "game/effect.h"
 
 /* car_init_emblem_projection */
 
 /* CarCalc */
-
-
-
-
-
-
 
 /* CarUpdate, car_update_ranking: the race state (defined with car_update_ranking) */
 
@@ -145,14 +124,9 @@ struct CarGroundNormalOut {
     u32 z;
 };
 
-
-
 /* car_copy_time */
 
-
-
 /* car_update_ranking, CarUpdate */
-
 
 /* car_draw_model_tex_info */
 typedef struct CarDebugTexObj CarDebugTexObj;
@@ -168,7 +142,6 @@ typedef struct CarDbgRect {
     u32 value;
     u8 pad_1C[0x34];
 } CarDbgRect;
-
 
 extern void parts_load_car_emblems(void *, void *, s16);
 extern void parts_free_car_emblems(void *emblems);
@@ -324,7 +297,6 @@ f32 car_get_camera_follow_rate(int index);
 f32 car_get_camera_up_rate(int index);
 void car_get_prev_pos(int index, Vec3 *out);
 u8 car_get_count(void);
-extern s8 car_get_camera_slot(s32 index);
 u16 car_get_restart_timer(int index);
 u8 car_get_port(int index);
 s8 car_get_kind(s8 index);
@@ -338,7 +310,6 @@ s16 car_get_camera_road_up_flag(int index);
 Car *car_find_data_by_kind(int id);
 Car *car_get_data(s8 index);
 void *car_get_port_data(s32 port);
-extern void car_get_road_forward(s32 index, Vec3 *out);
 void car_get_road_up(int index, u32 *out);
 u8 car_get_destroy_count(u32 index);
 f32 car_calc_fade_alpha(CarBody *car);
@@ -451,8 +422,6 @@ void car_print_tex_list(struct AvTextureList *table);
 void car_draw_model_tex_info(AvModel *obj, s8 tex_index, s16 x, s16 y, u32 value, f32 scale);
 u32 car_get_kind_flags(s16 index);
 s16 car_get_cost(s16 index);
-extern s32 car_is_owned(s16 car_type);
-extern s32 car_is_available_as_rival(s16 index);
 s16 car_count_available_as_rival(void);
 void car_set_cpu_control(CarBody *car);
 void car_set_all_cpu_control(void);
@@ -872,7 +841,6 @@ static char car_str_fmt_pxl_percent[16] = "pxl (%2.2f)\n";
 
 /* fzgx:begin car_draw_body_emblem */
 #include "game/pad.h"
-extern GamePad pad_buttons[4];
 #include "mathutil_lc.h"
 /* Plain static helper that the retail link removed (strip.txt). Its literals are the only trace: .rodata 3528 f64 0.1,
    created after 7EB8C's 0.0f / 1.19e-7 and before 1.0f. Body inferred from the car_calc_emblem_depth_scale family below (no retail copy). */
@@ -885,7 +853,6 @@ static f32 depth_fade_far(f32 z, f64 absZ) {
     return 1.0f - result;
 }
 
- 
 /* car_test.c: the machine test scene (main.rel, one translation unit) */
 
 /* one model of a machine */
@@ -906,30 +873,11 @@ static f32 depth_fade_far(f32 z, f64 absZ) {
 
 #define DEG_TO_S16(deg) ((s16)(182.04445f * (deg)))
 
-
-
-
-
-
-
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
-
-
-
-
-
 
 // FogOff: main_rel .text:0x0007EAE8 size 0x24
 
 // Wrapper that calls objput_set_fog_enable with argument 0.
-
-
-
-
-
-
-
 
 void car_draw_body_emblem(Car *car) {
     ListEntry *table;
@@ -952,7 +900,6 @@ void car_draw_body_emblem(Car *car) {
     } else {
         value = ((AvModelArchive *)table[index].model)->entries[0].model;
     }
-
 
     psvec_set(&vec, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
 
@@ -1116,12 +1063,6 @@ void car_draw_emblem_part(void *car, u32 part, f32 alpha) {
 
 /* fzgx:begin car_load_emblem_models */
 #include "game/pad.h"
-extern GamePad pad_buttons[4];
-
-
-
-
-
 
 void *car_load_emblem_models(void *machine_record, s16 lod_mask) {
     MachineRecord *record = machine_record;
@@ -1595,8 +1536,6 @@ void car_preload_crash_models(void) {
     load_queue_file(car_str_crash_model_gma, 1);
 }
 /* fzgx:end car_preload_crash_models */
-
-
 
 /* fzgx:begin car_init_load_entry */
 void car_init_load_entry(s8 car_id, CarLoadEntry *entry) {
@@ -2159,7 +2098,6 @@ s32 car_compare_index(Car *a, Car *b) {
 /* fzgx:begin car_load_race_cars */
 /* car_get_common_file_name: the common file name of cars 0, 1 and 6 */
 
-
 static inline void car_load_entry_list(Car *car, CarLoadEntry **entry, s8 count) {
     s8 i;
 
@@ -2177,7 +2115,6 @@ static inline void car_load_entry_list(Car *car, CarLoadEntry **entry, s8 count)
     }
     archive_change_dir(car_str_parent_dir);
 }
-
 
 /* the part name of a seat entry, with its suffix */
 
@@ -2551,7 +2488,6 @@ void *car_get_machine_parameters(s16 port, s16 car_type, void *out) {
 }
 /* fzgx:end car_get_machine_parameters */
 
-
 /* fzgx:begin car_init_bodies */
 /* the name of a custom machine, built from its three parts */
 
@@ -2770,7 +2706,6 @@ void car_apply_wheel_input(CarBody *car)
 
 /* fzgx:begin CarCalc */
 #include "game/pad.h"
-extern GamePad pad_buttons[4];
 
 static inline void car_clear_input(CarBody *car) {
     car->steer = 0.0f;
@@ -3239,7 +3174,6 @@ static char *const car_color_and_lod_names[14] = {
     car_str_carlod_hi, car_str_carlod_mhi, car_str_carlod_mlow, car_str_carlod_low,
     car_str_carlod_crash, car_str_carlod_nodisp,
 };
-
 
 static inline f64 clamp_01(f32 x) {
     if (x < 0.0) {
@@ -4171,7 +4105,6 @@ u8 car_get_destroy_count(u32 index) {
 /* fzgx:begin car_calc_fade_alpha */
 #include "mathutil_lc.h"
 
-
 f32 car_calc_fade_alpha(CarBody *car) {
     f32 result;
     s8 slot;
@@ -4231,7 +4164,6 @@ f32 car_calc_fade_alpha(CarBody *car) {
     }
     return result;
 }
-
 
 /* fzgx:end car_calc_fade_alpha */
 
@@ -6621,7 +6553,6 @@ static f64 sign_of(f32 x) {
 }
 
 /* mathutilData: matrix A in the locked cache (LC_BASE, mathutil_lc.h) */
-
 
 static inline void car_find_player_rank_range(CarBody *racers) {
     s32 i;

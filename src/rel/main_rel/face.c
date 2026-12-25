@@ -50,7 +50,6 @@ extern u8 car_get_rank(u32);
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/effect_api.h"
 #include "game/car_id.h"
-extern s32 face_compare_rank(u8*, u8*);
 /* link state names: a static table of a header that many translation units include (unread here) */
 static char *face_link_state_names[45] = {
     "NON", "MASTER RECV", "MASTER SEND", "SLAVE SEND", "SLAVE RECV", "INIT", "TEST", "TESTEND", "SETUP",
@@ -64,7 +63,6 @@ u32 face_heap = -1; /* the face heap */
 static u32 face_prev_heap = -1; /* the heap that was current before it */
 
 /* fzgx:begin face_load */
-
 
 extern s8 car_get_kind(s8 index);
 extern void *car_get_data(s8 index);
@@ -217,7 +215,6 @@ void face_init(void) {
     FaceListEntry *obj;
     u8 idx;
 
-    
     face_switch_to_heap();
     face_entries = alloc_zeroed_from_heap(__OSCurrHeap, 6 * sizeof(*obj), "face.c", 0x15F);
     face_players_only = 0;
@@ -243,9 +240,6 @@ void face_init(void) {
 /* fzgx:end face_init */
 
 /* fzgx:begin face_preload */
-
-extern u8 car_get_count(void);
-
 
 void face_preload(u8 *racer_colors) {
     s32 color_bit;
@@ -318,11 +312,7 @@ void face_preload(u8 *racer_colors) {
 
 /* fzgx:begin face_load_all */
 
-
 extern u8 face_get_rank(u32);
-extern void face_switch_to_heap(void);
-extern void face_restore_heap(void);
-extern void av_load_free_texture_list(struct AvTextureList *list);
 
 void face_load_all(void) {
     FaceListEntry *obj;
@@ -479,12 +469,6 @@ void face_free_all(void) {
 /* fzgx:end face_free_all */
 
 /* fzgx:begin face_update_pos */
-extern void face_switch_to_heap(void);
-extern void av_load_free_texture_list(struct AvTextureList *list);
-extern void face_restore_heap(void);
-extern u32 car_get_flags(s32 value);
-extern u8 car_get_rank(u32);
-extern s32 face_compare_rank(u8*, u8*);
 
 void face_update_pos(FaceListEntry *o) {
     Vec3 d = { 0.0f, 0.0f, 0.0f };
@@ -531,9 +515,6 @@ void face_update_pos(FaceListEntry *o) {
 /* fzgx:end face_update_pos */
 
 /* fzgx:begin Face */
-
-extern void face_switch_to_heap(void);
-extern void face_restore_heap(void);
 
 void Face(void *context) {
     s8 index;
@@ -659,14 +640,9 @@ void Face(void *context) {
 /* fzgx:begin FaceDisp */
 #include "mathutil_mtxA_translate_col.h"
 
-
-
-
 #include "mathutil_data.h"
 #include "game/game_main.h"
 
-extern void face_switch_to_heap(void);
-extern void face_restore_heap(void);
 extern f32 car_get_energy(u32);
 extern CarBody *car_get_body(int index);
 extern void av_disp_get_mtx_table(void);
@@ -686,7 +662,6 @@ extern void mathutil_mtxA_rotate_z(s16);
 extern void mathutil_mtxA_rotate_z(s32);
 #endif
 extern void gxutil_set_projectionv(f32 *);
-
 
 /* REVIEW NOTE: face_set_projection and face_draw_model are inferred. Retail inlines both; the order of this unit's float
    literals (5, 0.1, 90000, 0, 1, then -0.02, 4e-5, 65536, 10430.378) is the order of their bodies. */

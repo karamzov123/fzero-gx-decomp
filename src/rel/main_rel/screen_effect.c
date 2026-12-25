@@ -26,11 +26,6 @@
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/sprite_api.h"
 
-
-
-
-
-
 typedef struct ScreenQuadRect {
     s16 x;
     s16 y;
@@ -64,7 +59,6 @@ typedef struct {
 } DepthGridCopyRect;
 
 typedef u8 TexBufferMipFlag;
-
 
 typedef enum ScreenEffectTexFmt {
     SCREEN_GX_TF_I4 = 0x0,
@@ -102,7 +96,6 @@ typedef enum ScreenEffectTexWrapMode {
     SCREEN_GX_MAX_TEXWRAPMODE,
 } ScreenEffectTexWrapMode;
 
-
 /* One of the eight screen effects, screen_effects. */
 typedef struct ScreenEffect {
     GXTexObj tex[5];
@@ -123,7 +116,6 @@ typedef struct ScreenEffect {
 CHECK_OFFSET(ScreenEffect, capture, 0xE8);
 CHECK_SIZE(ScreenEffect, 0x10C);
 
-
 typedef enum ScreenEffectTexFilterTag {
     SCREEN_GX_NEAR,
     SCREEN_GX_LINEAR,
@@ -141,7 +133,6 @@ typedef enum ScreenEffectAnisotropyTag {
     SCREEN_GX_ANISO_4,
     SCREEN_GX_MAX_ANISOTROPY,
 } ScreenEffectAnisotropy;
-
 
 extern void screen_effect_reset(ScreenEffect *effect);
 extern void screen_effect_load_tex_objs(ScreenEffect *effect);
@@ -178,7 +169,6 @@ extern void screen_effect_calc_image_sizes(ScreenEffect *obj);
 extern void screen_effect_alloc_image(ScreenEffect *effect, u8 index);
 extern void screen_effect_init_tex_obj(ScreenEffect *, u8);
 extern void screen_effect_image_noop(void);
-extern u32 game_rand_seed;
 extern void screen_effect_setup_noise_tev(void);
 extern void screen_effect_load_noise_mtx(void);
 extern void noise_update(ScreenEffect *work);
@@ -223,7 +213,6 @@ static BOOL sGridInit;
 static PeekZNode sGridNode;
 static PeekZPoint sGridElems[66];
 static u32 sGridDepth[66];
-
 
 extern char screen_effect_str_cant_double_create_heap[];
 
@@ -434,9 +423,6 @@ void *screen_effect_draw(ScreenEffect *effect)
     s32 id;
 
     f32 w;
-
-
-
 
     { const GXColor initial = {0xFF,0xFF,0xFF,0xFF}; kcolor = initial; }
     corners[3].x = 0.0f;
@@ -1763,7 +1749,6 @@ void screen_effect_load_noise_mtx(void) {
     GXLoadTexMtxImm(second, 30, 1);
 }
 
-extern u32 screen_effect_noise_type;
 char screen_effect_str_noise_update[] = "Error!:noise_update";
 void noise_update(ScreenEffect *work) {
     u16 shift;

@@ -133,130 +133,42 @@ s32 game_progress_is_car_owned_or_in_shop(s16); /* rel/main_rel/spline_d.c */
 void game_progress_set_car_owned(s16); /* rel/main_rel/spline_d.c */
 
 /* ---- the TU's .bss ---- */
-extern s32 customize_garage_save_requested;
-extern s32 customize_slot4_save_requested;
-extern s32 customize_game_save_requested;
-extern s32 customize_shop_purchase_done;
-extern void *customize_light_buffer;
-extern s16 customize_garage_anim_counter;
-extern u8 customize_return_dialog_open;
-extern u8 customize_save_parts_dialog_open;
-extern u8 customize_save_changes_dialog_open;
-extern u8 customize_clear_registration_dialog_open;
-extern CustomizePanel customize_panel;
-extern s32 customize_next_submode;
 extern MachineRecord customize_garage[4];
-extern u8 **customize_emblem_canvases;
-extern s16 customize_shop_top_choice;
-extern u32 customize_parts_lod_shift;
-extern TaskManager *customize_calc_event_manager;
-extern TaskManager *customize_disp_event_manager;
-extern MachineParts customize_garage_part_models[4];
-extern s32 customize_shown_tickets;
 /* the pending confirmation: a callback run with its argument once the save completes */
 typedef s32 (*CustomizeAfterSaveFn)(s16 *);
-extern CustomizeAfterSaveFn customize_after_save;
-extern s16 *customize_after_save_slot;
 /* the memory card dialog of customize_memcard_load_main (separate variables: retail addresses them off the .bss base) */
-extern u8 save_slot;
-extern u8 save_state;
-extern u8 save_previous_state;
-extern s32 save_frame;
-extern s32 save_attempts;
-extern u8 save_error;
-extern s32 save_free_blocks;
-extern s32 save_free_files;
 #if VERSION != VERSION_JPN
 extern s32 save_result;
 #endif
-extern u8 save_choice;
-extern s32 save_timer;
-extern s32 card_request_made;
-extern u8 card_request_is_game_save;
-extern u32 customize_cleared_u32;
 extern MachineRecord customize_record_before_edit; /* the record as it was on entry, to detect changes */
-extern s16 customize_menu_next_submode;
 /* the 7x7 machine select grid (car_map_init_fzcar_sel) */
-extern CarMapCell customize_car_map_cells[7][7];
-extern s16 customize_car_shop_map[42];
-extern s16 customize_fzcar_sel_map[42];
-extern s32 customize_car_bitmaps_loaded[45];
-extern u32 customize_cleared_garage_slots;
-extern u8 customize_dialog_choice;
 /* the customize screen camera (0xA0 bytes, the layout of bg_for.c's camera) */
-extern FixCamera customize_camera;
 extern CustomizeStockParts customize_part_models;
-extern CarLoadEntry customize_car_loads[41];
-extern s32 customize_cmd_code_applied;
-extern ShopItem customize_shop_items[44];
-extern s16 customize_shop_item_count;
-extern PartInfo customize_parts_by_kind[3][25];
-extern s16 customize_shop_part_count;
 extern Car *customize_emb_car_entry; /* the machine being painted, and its 0xA20-byte texture */
-extern CarPart *customize_emb_car_parts;
-extern s16 customize_owned_car_count;
-extern s16 customize_owned_cars[41];
-extern s16 customize_owned_car_list_count;
-extern s32 customize_parts_cust_dialog_active;
-extern s16 customize_prev_color_value;
 /* Unknown retail objects, not code steering: the word at .bss 0x14 and the 0x14C bytes at 0x7EC0C..0x7ED58 (the end of
    the section) are not read or written by any function of this module, and no relocation in the module refers to them.
    Known: both exist in all three regions at the same offsets and sizes, and the section is 332 bytes shorter without the
    tail and every later object is 4 bytes lower without the word. MWCC keeps an unused `= 0` definition in place among its
    neighbours and puts unused uninitialised objects after every used one, so they read like variables the shipped code no
    longer touches. Not known: their real types, split and names (the names here are invented). */
-extern s32 customize_bss_unused_14;
-extern u8 customize_bss_tail[0x14C];
 
 /* ---- the TU's .data ---- */
-extern s16 customize_menu_exit_delay[6];
-extern s32 customize_exit_submode;
-extern s32 customize_disp_event_id;
-extern u32 customize_memcard_disp_event[2];
-extern s16 customize_cursor_car;
-extern char *customize_confirm_return_unsaved_texts[6];
-extern char *customize_confirm_save_parts_texts[6];
-extern char *customize_confirm_save_color_texts[6];
-extern char *customize_confirm_save_changes_texts[6];
-extern char *customize_free_blocks_texts[6];
-extern char *customize_no_space_texts[6];
 #if VERSION != VERSION_JPN
 extern char *customize_card_corrupted_texts[6];
 #endif
-extern char *customize_card_damaged_texts[6];
-extern char *customize_insert_card_texts[6];
-extern char *customize_device_unsupported_texts[6];
-extern char *customize_select_slot_texts[6];
 #if VERSION != VERSION_JPN
 extern char *customize_continue_or_retry_texts[6];
 #endif
-extern char *customize_cannot_save_texts[6];
-extern char *customize_no_card_texts[6];
-extern char *customize_not_loaded_texts[6];
-extern char *customize_not_created_texts[6];
-extern char *customize_create_garage_data_texts[6];
-extern char *customize_press_a_when_ready_texts[6];
-extern char *customize_cancel_card_ops_texts[6];
-extern char *customize_press_a_texts[6];
-extern char *customize_yes_texts[6];
-extern char *customize_no_texts[6];
-extern const char *customize_card_slot_names[2][6];
-extern char *customize_confirm_clear_registration_texts[6];
 /* the shop's item table list (cmd_code_init) */
 typedef struct {
     s32 count;
     u32 **tables;
 } CustomizeCmdCodeList;
-extern CustomizeCmdCodeList customize_cmd_codes;
-extern s16 customize_car_load_lod_shift;
-extern s32 customize_vehicle_sel_archive;
-extern s32 customize_parts_archive;
 /* a scene: its name and its init, main and exit functions */
 typedef struct {
     char name[32];
     void (*func[3])(void);
 } CustomizeSubmode;
-extern CustomizeSubmode customize_submodes[21];
 /* a text menu entry (0x24 bytes): column, row, the next mode and the label */
 typedef struct {
     u8 column;
@@ -264,8 +176,6 @@ typedef struct {
     s16 submode;
     char label[0x20];
 } MenuEntry;
-extern MenuEntry customize_edit_car_menu[5];
-extern MenuEntry customize_garage_menu_entries[4];
 
 /* ---- this TU's functions ---- */
 void customize_set_parts_from_garage_slot(s16 garage_slot, s32 check_owned);
@@ -365,9 +275,6 @@ void customize_update_anim(void);
 #include "game/sound_streams.h" /* the sound state: its first word is the BGM stream handle */
 
 #include "game/mode.h"
-
-
-
 
 #include "game/system_cursor.h"
 
@@ -742,8 +649,6 @@ u8 **customize_emblem_canvases = NULL;
 
 /* ==== _prolog ==== */
 
-
-
 /* the garage camera's starting position and target */
 static const Vec3 camera_start_pos = {0.0f, 10.0f, 10.0f};
 static const Vec3 camera_start_target = {0.0f, 0.0f, 0.0f};
@@ -815,9 +720,6 @@ void _prolog(void) {
 }
 
 /* ==== customize_mode_main ==== */
-
-
-
 
 void customize_mode_main(void) {
     customize_main_noop();
@@ -943,7 +845,6 @@ CustomizeSubmode customize_submodes[21] = {
 
 /* ==== customize_submode_init ==== */
 
-
 void customize_submode_init(void) {
     CustomizeSubmode *scene;
     s16 index;
@@ -1023,9 +924,6 @@ static void message_position(s32 y) {
 }
 
 /* ==== customize_draw_yes_no ==== */
-
-
-
 
 CUSTOMIZE_LOCAL void customize_draw_yes_no(u8 *choice) {
     GXColor from = {0xA0, 0x50, 0x50, 0x00};
@@ -1947,8 +1845,6 @@ void customize_menu_init(void) {
 
 /* ==== customize_menu_main ==== */
 
-
-
 static inline s16 menu_step(s16 idx) {
     s16 d = 0;
 
@@ -2078,8 +1974,6 @@ void customize_load_fzcar_sel_data(void) {
 }
 
 /* ==== customize_fzcar_sel_init ==== */
-
-
 
 void customize_fzcar_sel_init(void) {
     s16 value, unused, lower, upper;
@@ -2371,7 +2265,6 @@ static inline void customize_init_part_infos(void) {
 }
 
 /* ==== customize_garage_init ==== */
-
 
 void customize_garage_init(void) {
     s16 i;
@@ -4034,7 +3927,6 @@ void customize_colch_menu_init(void) {
 }
 
 /* ==== customize_update_colch_menu ==== */
-
 
 /* one frame of the colour page: the analog shoulders change the part, up and down the channel, the stick and left and
  * right its value. F-Zero AX (GFZJ8P Rev C, customize module, 0x900074B4) has the same function; there too `part`, the

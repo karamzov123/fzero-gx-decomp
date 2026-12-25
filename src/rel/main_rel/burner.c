@@ -51,8 +51,6 @@ extern void sprite_draw_now(void *);
 
 #include "game/main_rel/burner_types.h"
 
-
-
 void burner_flame_init();
 void burner_flame_remove();
 void burner_flame_update();
@@ -121,8 +119,6 @@ void BurnerDisp(void *context) {
         obj = next;
     }
 }
-
-
 
 void burner_create_car_burners(CarBody *car, CarFmi *fmi) {
     BurnerObj obj;
@@ -269,7 +265,6 @@ void burner_flame_remove(void) {
 extern Car *car_get_data(s8 index);
 #include "game/mode.h"
 #include "mathutil_data.h"
-
 
 #include "game/effect.h"
 
@@ -459,31 +454,12 @@ void burner_flame_update(BurnerObj *obj) {
     }
 }
 
-
 typedef struct BurnerNode {
     OrdTblNode node;
     BurnerObj *burner;
 } BurnerNode;
 
-
-
-
-
 void burner_flame_draw_node(OrdTblNode *node);
-extern u32 burner_clear_color;
-extern u8 result_mode;
-extern void av_load_free_texture_list(struct AvTextureList *list);
-extern void av_load_free_model_archive(void *archive);
-extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void *callback_arg0, void *callback_arg1);
-
-extern f32 burner_flame_floats[16];
-
-extern void sprite_draw_now(void *);
-
-
-
-
-
 
 void burner_flame_queue(BurnerObj *b, BurnerType *type) {
     Vec3 p;
@@ -511,10 +487,7 @@ void burner_flame_queue(BurnerObj *b, BurnerType *type) {
     }
 }
 
-
-
 extern f32 burner_calc_near_camera_fade(CarBody *owner);
-
 
 #define LC_MTX ((f32 *)LC_BASE)
 
@@ -890,7 +863,6 @@ void burner_flame_draw_node(OrdTblNode *node) {
 
 void burner_flame_noop(void) {
 }
-
 
 static inline f32 clampz(f32 t)
 {

@@ -67,7 +67,6 @@
 #include "rel/main_rel/screen_effect_api.h"
 #include "rel/main_rel/camera_api.h"
 
-
 #include "game/main_rel/background_tables.h"
 #include "minmax.h"
 
@@ -77,7 +76,6 @@ typedef struct {
     u8 *joints;
 } BackgroundAnimModel;
 
-
 extern void load_unlock_file(char *path);
 extern AvModelArchive *background_model_archive;
 extern struct AvTextureList *background_texture_list;
@@ -86,18 +84,11 @@ extern void background_for_each_named_object(CourseObject *objects, s32 count, B
 extern void background_draw_start_grid(void);
 extern s32 background_is_3p_or_4p();
 
-
-
-
-
-
-
 typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } DrawMtxVec;
-
 
 extern void background_update_object_anims(CourseObject *obj, s32 count, s32 reset);
 extern void background_draw_objects(void *objects, s32 object_count);
@@ -115,10 +106,8 @@ extern void mathutil_mtxA_rotate_y(s32);
 extern u32 background_get_view_count_mask(void);
 extern u8 result_mode;
 extern void av_load_free_texture_list(void *textures);
-extern void background_draw_joint_model_func(AvModel *model, Skeleton *skeleton, u8 *indices);
 #include "game/scene_work.h"
 extern void car_get_pos(u32 index, void *out);
-extern u32 game_rand_seed;
 #include "game/game_main.h"
 #include "game/story_progress.h"
 extern void background_init_start_grid(void);
@@ -129,7 +118,6 @@ extern void background_free_model_files(void);
 extern u32 av_disp_calc_tex_size(void *list);
 extern void background_for_each_named_model(BackgroundNameRule *name_rules, NamedModelCallback callback);
 extern void background_find_start_models(int);
-extern void background_start_object_motion(CourseObjectSkeleton *, s32);
 extern u32 coli_find_nearest_sect(void *, void *);
 extern void mathutil_sin_cos_split(s32, f32 *, f32 *);
 extern void mathutil_mtxA_rotate_z(s32 angle);
@@ -1022,7 +1010,6 @@ void background_init_common(void) {
     background_for_each_named_object(stcoli_data->objects, stcoli_data->object_count, background_entry_rules[index], background_handlers[index].register_entry);
 }
 
-
 void background_start(void) {
     if (current_background.index > 0) {
         bg_common_start();
@@ -1559,7 +1546,6 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
 
 typedef struct BackgroundSweepPrevPos BackgroundSweepPrevPos;
 
-
 extern s32 coli_sweep_course(void *, BackgroundSweepPrevPos *, void *, void *, u32, void *, u32, void *, void *, void *);
 
 #define STATE (*state)
@@ -1877,7 +1863,6 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
 #undef SCALE_Y
 #undef SCALE_Z
 
-
 /* Builds the draw area mask placed objects are tested against (Big Blue swaps its above- and under-water
  * areas by camera height) and records the followed car and view for this frame.
  * REVIEW NOTE: the vec_set_xyz call is inferred. The counterpart in F-Zero AX (disc GFZJ8P Rev C, main.dol, 80008f78)
@@ -2016,7 +2001,6 @@ void background_setup_view(void) {
     }
 }
 
-
 void background_restore_ord_tbl(void) {
     game_scene_work->entries = current_background.saved_ord_entries;
     game_scene_work->maxEntries = current_background.saved_ord_max;
@@ -2140,7 +2124,6 @@ void *background_find_model(const char *name, s32 match_type) {
     return 0;
 }
 
-
 void background_for_each_named_model(BackgroundNameRule *name_rules, NamedModelCallback callback) {
     static AvModelArchive **tables[] = {&background_model_archive, NULL};
     s32 n;
@@ -2206,7 +2189,6 @@ void background_for_each_named_model(BackgroundNameRule *name_rules, NamedModelC
         p++;
     }
 }
-
 
 void background_for_each_named_object(CourseObject *objects, s32 object_count, BackgroundNameRule *name_rules, s32 (*filter)(s32, CourseObject *)) {
     s32 len;
@@ -2322,7 +2304,6 @@ void background_draw_joint_model(void *model, void *skeleton, void *joint_indice
     objput_draw_model_with_func((void (*)(void))background_draw_joint_model_func, model, skeleton, joint_indices);
 }
 
-
 /* looks up the entry named "M<n>" (n from byte 8 of the animator's +0xC record) in its skeleton's +0x24 table
  * and passes its index to skl_set_motion, index 0 when there is no such entry */
 static inline void background_start_named_motion(CourseObjectSkeleton *anim) {
@@ -2411,7 +2392,6 @@ void background_load_skeletons(CourseObject *obj, s32 count) {
     }
     av_file_change_dir("..");
 }
-
 
 void background_free_skeletons(CourseObject *items, s32 count) {
     s32 i;

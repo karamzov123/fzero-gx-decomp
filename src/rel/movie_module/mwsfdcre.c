@@ -14,11 +14,6 @@
 
 typedef struct SfdTransportInterface SfdTransportInterface;
 
-
-
-
-
-
 typedef struct MwsPictureUserWork {
     u8 header[0x40];
     u8 element_buffer[0x7C0];
@@ -40,7 +35,6 @@ extern int SFD_SetSupplySj(SfdHandle *sfd, SfdBufferSupply *supply);            
 extern int SFD_Stop(SfdHandle *sfd);                                      /* SFD_Stop */
 extern int SFD_Destroy(SfdHandle *sfd);                                      /* SFD_Destroy */
 extern SfdHandle *SFD_Create(SfdCreateConfig *create, const void *setup);           /* SFD_Create */
-extern int SFD_GetTrHn(SfdHandle *handle, int transport, void * *output);
 extern int SFD_SetCond(SfdHandle *sfd, int condition, intptr_t value);            /* SFD_SetCond */
 extern void MWSTM_Destroy(ADXStream *stream);                                  /* MWSTM_Destroy */
 extern ADXStream *MWSTM_Create(SJ *sj);                                       /* MWSTM_Create */
@@ -58,18 +52,6 @@ extern void MWSFPLY_SetFlowLimit(MwsPlayer *player);                            
 extern void MWSFSVR_SetHnSfdSvrFlg(MwsPlayer *player, int enabled);                     /* MWSFSVR_SetHnSfdSvrFlg */
 extern void MWSFSVR_SetHnMwplySvrFlg(MwsPlayer *player, int enabled);                     /* MWSFSVR_SetHnMwplySvrFlg */
 extern void MWSST_Destroy(MwsStHandle *sound);                                 /* MWSST_Destroy */
-extern void mwSfdVsync(void);
-extern int mwSfdExecSvrHndl(MwsPlayer *player);
-extern void mwSfdStartFname(MwsPlayer *player, const char *filename);
-extern void mwSfdStop(MwsPlayer *player);
-extern int mwSfdGetStat(MwsPlayer *player);
-extern void mwSfdGetTime(MwsPlayer *player, s32 *value, s32 *scale);
-extern void mwSfdSetOutVol(MwsPlayer *player, int volume);
-extern int mwSfdGetOutVol(MwsPlayer *player);
-extern void mwSfdSetOutPan(MwsPlayer *player, int channel, int pan);
-extern int mwSfdGetOutPan(MwsPlayer *player, int channel);
-extern void mwSfdStartSj(MwsPlayer *player, SJ *sj);
-extern void mwSfdStartMem(MwsPlayer *player, void *data, int size);
 
 static const SfdTransportSetup mwsfd_mps_trsetup = {{
     &SFD_tr_in_mem, &SFD_tr_sd_mps, &SFD_tr_vd_mpv, &SFD_tr_ad_adxt,

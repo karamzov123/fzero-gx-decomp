@@ -190,8 +190,6 @@ void GXLoadNrmMtxImm(const f32 mtx[3][4], u32 id) {
     WriteMTXPS3x3from3x4(mtx, &GXWGFifo);
 }
 
-extern void __GXSetMatrixIndex(GXAttr index);
-
 void GXSetCurrentMtx(u32 value) {
     SET_REG_FIELD(gx->matIdxA, 6, 0, value);
     __GXSetMatrixIndex(0);

@@ -24,8 +24,6 @@
 
 extern void game_progress_set_chapter_owned(u8, u8);
 extern s32 game_progress_is_chapter_owned(u8, u8);
-extern void game_progress_unscramble(u8 *, u8 *);
-extern void game_progress_scramble(GameProgress *, u8 *);
 extern void game_progress_set_car_owned(s16);
 extern s32 game_progress_is_car_owned(s16);
 extern void game_progress_add_car_to_shop(s16 value);
@@ -108,7 +106,6 @@ static void game_progress_print_shop_state(GameProgress *save) {
     }
 }
 #endif
-
 
 /* The German, French, Spanish and Italian columns are filled only in the PAL release. */
 #if VERSION == VERSION_PAL
@@ -676,8 +673,6 @@ char *game_progress_get_item_kind_name(s16 kind, s16 language, char *buffer) {
 
     return strcpy(buffer, names[kind][language]);
 }
-
-
 
 char *game_progress_get_item_name(s16 index, s16 language, char *buffer) {
     const char *names[44][6] = {    

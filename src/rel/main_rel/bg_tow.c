@@ -16,7 +16,6 @@
 #include "psvec.h"
 #include "game/rand.h"
 
-extern u32 game_rand_seed;
 #include "mathutil_data.h"
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/objput_api.h"

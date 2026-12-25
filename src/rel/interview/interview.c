@@ -97,17 +97,13 @@
 static inline s32 iv_time(const s32 *time) {
     return IV_UNPACK(*time);
 }
-extern u32 interview_board_rand_state;
 extern void interview_mode_main(void);
 extern void interview_mode_draw(void);
 extern void interview_submode_init(void);
-extern void interview_setup_ending_movie(void);
 extern void interview_finish_fade_out(void);
-extern void interview_begin_fade_out(void);
 extern void interview_menu_init(void);
 extern void interview_menu_main(void);
 extern void interview_menu_exit(void);
-extern void interview_update_state(void);
 extern void interview_update_question_menu(void);
 extern void interview_draw_question_menu(void);
 extern void interview_init(void);
@@ -120,11 +116,9 @@ extern void interview_exit_scene(void *calc_event_manager, void *disp_event_mana
 extern void interview_init_tv_logo(void);
 extern void interview_update_tv_logo(void);
 extern void tv_logo_disp(void *context);
-extern void interview_load_rob(s16 chara_id, s16 slot, s16 entry_index);
 extern void interview_load_robs(void);
 extern void interview_exec_robs(void);
 extern void interview_free_robs(void);
-extern void sp_winners_set(void *context);
 extern void interview_load_sp_winner(void);
 extern void interview_update_extra_models(void);
 extern void interview_draw_extra_models(void);
@@ -200,7 +194,6 @@ static inline s32 interview_is_ticket_message_shown(void) {
 #include "mathutil_data.h"
 #include "game/scene_work.h"
 #include "game/main_rel/course_work.h"
-extern void free_camera_update_by_pad(void);
 extern void camera_setup_view_mtx(void *);
 extern void frustum_set_camera(void *pos, void *rot, f32 fov, f32 aspect, f32 offsetX, f32 offsetY);
 
@@ -215,668 +208,9 @@ extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
 extern void GXInitLightColor(void *lt_obj, GXColor color);
 extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
 extern void light_load_obj(u8 *value, int index);
-extern void free_camera_set_marker_look(f32, f32);
-
 
 /* interview.c .data in retail order, up to the strings and switch tables of interview_update_debug and interview_draw_debug */
 
-extern InterviewCameraMove interview_camera_default[5];
-extern InterviewCameraMove interview_camera_gazelle_q01[4];
-extern InterviewCameraMove interview_camera_gazelle_q02[7];
-extern InterviewCameraMove interview_camera_gazelle_q03[5];
-extern InterviewCameraMove interview_camera_gazelle_q04[6];
-extern InterviewCameraMove interview_camera_gazelle_q05[8];
-extern InterviewCameraMove interview_camera_gazelle_q06[6];
-extern InterviewCameraMove interview_camera_gazelle_q07[8];
-extern InterviewCameraMove interview_camera_gazelle_q08[7];
-extern InterviewCameraMove interview_camera_gazelle_q09[7];
-extern InterviewCameraMove interview_camera_gazelle_q10[8];
-extern InterviewCameraMove interview_camera_gazelle_q11[9];
-extern InterviewCameraMove interview_camera_gazelle_q12[12];
-extern InterviewCameraMove interview_camera_gazelle_q13[9];
-extern InterviewCameraMove interview_camera_gazelle_q14[10];
-extern InterviewCameraMove interview_camera_gazelle_q15[9];
-extern InterviewCameraMove interview_camera_gazelle_q16[9];
-extern InterviewCameraMove interview_camera_jody_q01[7];
-extern InterviewCameraMove interview_camera_jody_q02[6];
-extern InterviewCameraMove interview_camera_jody_q03[7];
-extern InterviewCameraMove interview_camera_jody_q04[7];
-extern InterviewCameraMove interview_camera_jody_q05[6];
-extern InterviewCameraMove interview_camera_jody_q06[7];
-extern InterviewCameraMove interview_camera_jody_q07[9];
-extern InterviewCameraMove interview_camera_jody_q08[7];
-extern InterviewCameraMove interview_camera_jody_q09[7];
-extern InterviewCameraMove interview_camera_jody_q10[6];
-extern InterviewCameraMove interview_camera_jody_q11[7];
-extern InterviewCameraMove interview_camera_jody_q12[8];
-extern InterviewCameraMove interview_camera_jody_q13[8];
-extern InterviewCameraMove interview_camera_jody_q14[9];
-extern InterviewCameraMove interview_camera_jody_q15[6];
-extern InterviewCameraMove interview_camera_jody_q16[7];
-extern InterviewCameraMove interview_camera_stewart_q01[4];
-extern InterviewCameraMove interview_camera_stewart_q02[4];
-extern InterviewCameraMove interview_camera_stewart_q03[5];
-extern InterviewCameraMove interview_camera_stewart_q04[4];
-extern InterviewCameraMove interview_camera_stewart_q05[5];
-extern InterviewCameraMove interview_camera_stewart_q06[5];
-extern InterviewCameraMove interview_camera_stewart_q07[6];
-extern InterviewCameraMove interview_camera_stewart_q08[5];
-extern InterviewCameraMove interview_camera_stewart_q09[5];
-extern InterviewCameraMove interview_camera_stewart_q10[5];
-extern InterviewCameraMove interview_camera_stewart_q11[9];
-extern InterviewCameraMove interview_camera_stewart_q12[6];
-extern InterviewCameraMove interview_camera_stewart_q13[8];
-extern InterviewCameraMove interview_camera_stewart_q14[6];
-extern InterviewCameraMove interview_camera_stewart_q15[6];
-extern InterviewCameraMove interview_camera_stewart_q16[7];
-extern InterviewCameraMove interview_camera_baba_q01[7];
-extern InterviewCameraMove interview_camera_baba_q02[7];
-extern InterviewCameraMove interview_camera_baba_q03[8];
-extern InterviewCameraMove interview_camera_baba_q04[7];
-extern InterviewCameraMove interview_camera_baba_q05[11];
-extern InterviewCameraMove interview_camera_baba_q06[7];
-extern InterviewCameraMove interview_camera_baba_q07[6];
-extern InterviewCameraMove interview_camera_baba_q08[8];
-extern InterviewCameraMove interview_camera_baba_q09[8];
-extern InterviewCameraMove interview_camera_baba_q10[7];
-extern InterviewCameraMove interview_camera_baba_q11[9];
-extern InterviewCameraMove interview_camera_baba_q12[10];
-extern InterviewCameraMove interview_camera_baba_q13[9];
-extern InterviewCameraMove interview_camera_baba_q14[9];
-extern InterviewCameraMove interview_camera_baba_q15[10];
-extern InterviewCameraMove interview_camera_baba_q16[10];
-extern InterviewCameraMove interview_camera_goroh_q01[7];
-extern InterviewCameraMove interview_camera_goroh_q02[5];
-extern InterviewCameraMove interview_camera_goroh_q03[6];
-extern InterviewCameraMove interview_camera_goroh_q04[6];
-extern InterviewCameraMove interview_camera_goroh_q05[7];
-extern InterviewCameraMove interview_camera_goroh_q06[8];
-extern InterviewCameraMove interview_camera_goroh_q07[8];
-extern InterviewCameraMove interview_camera_goroh_q08[11];
-extern InterviewCameraMove interview_camera_goroh_q09[7];
-extern InterviewCameraMove interview_camera_goroh_q10[10];
-extern InterviewCameraMove interview_camera_goroh_q11[8];
-extern InterviewCameraMove interview_camera_goroh_q12[6];
-extern InterviewCameraMove interview_camera_goroh_q13[9];
-extern InterviewCameraMove interview_camera_goroh_q14[9];
-extern InterviewCameraMove interview_camera_goroh_q15[8];
-extern InterviewCameraMove interview_camera_goroh_q16[10];
-extern InterviewCameraMove interview_camera_pico_q01[6];
-extern InterviewCameraMove interview_camera_pico_q02[6];
-extern InterviewCameraMove interview_camera_pico_q03[8];
-extern InterviewCameraMove interview_camera_pico_q04[5];
-extern InterviewCameraMove interview_camera_pico_q05[7];
-extern InterviewCameraMove interview_camera_pico_q06[6];
-extern InterviewCameraMove interview_camera_pico_q07[6];
-extern InterviewCameraMove interview_camera_pico_q08[6];
-extern InterviewCameraMove interview_camera_pico_q09[6];
-extern InterviewCameraMove interview_camera_pico_q10[6];
-extern InterviewCameraMove interview_camera_pico_q11[5];
-extern InterviewCameraMove interview_camera_pico_q12[7];
-extern InterviewCameraMove interview_camera_pico_q13[6];
-extern InterviewCameraMove interview_camera_pico_q14[6];
-extern InterviewCameraMove interview_camera_pico_q15[8];
-extern InterviewCameraMove interview_camera_pico_q16[8];
-extern InterviewCameraMove interview_camera_falcon_q01[7];
-extern InterviewCameraMove interview_camera_falcon_q02[7];
-extern InterviewCameraMove interview_camera_falcon_q03[5];
-extern InterviewCameraMove interview_camera_falcon_q04[6];
-extern InterviewCameraMove interview_camera_falcon_q05[7];
-extern InterviewCameraMove interview_camera_falcon_q06[4];
-extern InterviewCameraMove interview_camera_falcon_q07[7];
-extern InterviewCameraMove interview_camera_falcon_q08[6];
-extern InterviewCameraMove interview_camera_falcon_q09[5];
-extern InterviewCameraMove interview_camera_falcon_q10[5];
-extern InterviewCameraMove interview_camera_falcon_q11[7];
-extern InterviewCameraMove interview_camera_falcon_q12[6];
-extern InterviewCameraMove interview_camera_falcon_q13[5];
-extern InterviewCameraMove interview_camera_falcon_q14[7];
-extern InterviewCameraMove interview_camera_falcon_q15[5];
-extern InterviewCameraMove interview_camera_falcon_q16[7];
-extern InterviewCameraMove interview_camera_octman_q01[9];
-extern InterviewCameraMove interview_camera_octman_q02[7];
-extern InterviewCameraMove interview_camera_octman_q03[6];
-extern InterviewCameraMove interview_camera_octman_q04[9];
-extern InterviewCameraMove interview_camera_octman_q05[7];
-extern InterviewCameraMove interview_camera_octman_q06[9];
-extern InterviewCameraMove interview_camera_octman_q07[11];
-extern InterviewCameraMove interview_camera_octman_q08[7];
-extern InterviewCameraMove interview_camera_octman_q09[7];
-extern InterviewCameraMove interview_camera_octman_q10[8];
-extern InterviewCameraMove interview_camera_octman_q11[6];
-extern InterviewCameraMove interview_camera_octman_q12[10];
-extern InterviewCameraMove interview_camera_octman_q13[6];
-extern InterviewCameraMove interview_camera_octman_q14[10];
-extern InterviewCameraMove interview_camera_octman_q15[8];
-extern InterviewCameraMove interview_camera_octman_q16[8];
-extern InterviewCameraMove interview_camera_ead_q01[6];
-extern InterviewCameraMove interview_camera_ead_q02[5];
-extern InterviewCameraMove interview_camera_ead_q03[6];
-extern InterviewCameraMove interview_camera_ead_q04[7];
-extern InterviewCameraMove interview_camera_ead_q05[7];
-extern InterviewCameraMove interview_camera_ead_q06[8];
-extern InterviewCameraMove interview_camera_ead_q07[10];
-extern InterviewCameraMove interview_camera_ead_q08[7];
-extern InterviewCameraMove interview_camera_ead_q09[7];
-extern InterviewCameraMove interview_camera_ead_q10[7];
-extern InterviewCameraMove interview_camera_ead_q11[13];
-extern InterviewCameraMove interview_camera_ead_q12[7];
-extern InterviewCameraMove interview_camera_ead_q13[7];
-extern InterviewCameraMove interview_camera_ead_q14[8];
-extern InterviewCameraMove interview_camera_ead_q15[9];
-extern InterviewCameraMove interview_camera_ead_q16[9];
-extern InterviewCameraMove interview_camera_james_q01[5];
-extern InterviewCameraMove interview_camera_james_q02[4];
-extern InterviewCameraMove interview_camera_james_q03[5];
-extern InterviewCameraMove interview_camera_james_q04[4];
-extern InterviewCameraMove interview_camera_james_q05[4];
-extern InterviewCameraMove interview_camera_james_q06[7];
-extern InterviewCameraMove interview_camera_james_q07[5];
-extern InterviewCameraMove interview_camera_james_q08[6];
-extern InterviewCameraMove interview_camera_james_q09[5];
-extern InterviewCameraMove interview_camera_james_q10[5];
-extern InterviewCameraMove interview_camera_james_q11[7];
-extern InterviewCameraMove interview_camera_james_q12[8];
-extern InterviewCameraMove interview_camera_james_q13[8];
-extern InterviewCameraMove interview_camera_james_q14[5];
-extern InterviewCameraMove interview_camera_james_q15[6];
-extern InterviewCameraMove interview_camera_james_q16[7];
-extern InterviewCameraMove interview_camera_billy_q01[8];
-extern InterviewCameraMove interview_camera_billy_q02[5];
-extern InterviewCameraMove interview_camera_billy_q03[5];
-extern InterviewCameraMove interview_camera_billy_q04[4];
-extern InterviewCameraMove interview_camera_billy_q05[5];
-extern InterviewCameraMove interview_camera_billy_q06[7];
-extern InterviewCameraMove interview_camera_billy_q07[8];
-extern InterviewCameraMove interview_camera_billy_q08[6];
-extern InterviewCameraMove interview_camera_billy_q09[7];
-extern InterviewCameraMove interview_camera_billy_q10[10];
-extern InterviewCameraMove interview_camera_billy_q11[11];
-extern InterviewCameraMove interview_camera_billy_q12[8];
-extern InterviewCameraMove interview_camera_billy_q13[12];
-extern InterviewCameraMove interview_camera_billy_q14[13];
-extern InterviewCameraMove interview_camera_billy_q15[13];
-extern InterviewCameraMove interview_camera_billy_q16[8];
-extern InterviewCameraMove interview_camera_kate_q01[4];
-extern InterviewCameraMove interview_camera_kate_q02[4];
-extern InterviewCameraMove interview_camera_kate_q03[5];
-extern InterviewCameraMove interview_camera_kate_q04[4];
-extern InterviewCameraMove interview_camera_kate_q05[4];
-extern InterviewCameraMove interview_camera_kate_q06[7];
-extern InterviewCameraMove interview_camera_kate_q07[5];
-extern InterviewCameraMove interview_camera_kate_q08[6];
-extern InterviewCameraMove interview_camera_kate_q09[5];
-extern InterviewCameraMove interview_camera_kate_q10[8];
-extern InterviewCameraMove interview_camera_kate_q11[9];
-extern InterviewCameraMove interview_camera_kate_q12[9];
-extern InterviewCameraMove interview_camera_kate_q13[9];
-extern InterviewCameraMove interview_camera_kate_q14[7];
-extern InterviewCameraMove interview_camera_kate_q15[8];
-extern InterviewCameraMove interview_camera_kate_q16[7];
-extern InterviewCameraMove interview_camera_zoda_q01[6];
-extern InterviewCameraMove interview_camera_zoda_q02[6];
-extern InterviewCameraMove interview_camera_zoda_q03[7];
-extern InterviewCameraMove interview_camera_zoda_q04[6];
-extern InterviewCameraMove interview_camera_zoda_q05[7];
-extern InterviewCameraMove interview_camera_zoda_q06[5];
-extern InterviewCameraMove interview_camera_zoda_q07[6];
-extern InterviewCameraMove interview_camera_zoda_q08[5];
-extern InterviewCameraMove interview_camera_zoda_q09[6];
-extern InterviewCameraMove interview_camera_zoda_q10[5];
-extern InterviewCameraMove interview_camera_zoda_q11[7];
-extern InterviewCameraMove interview_camera_zoda_q12[8];
-extern InterviewCameraMove interview_camera_zoda_q13[10];
-extern InterviewCameraMove interview_camera_zoda_q14[13];
-extern InterviewCameraMove interview_camera_zoda_q15[7];
-extern InterviewCameraMove interview_camera_zoda_q16[9];
-extern InterviewCameraMove interview_camera_jack_q01[5];
-extern InterviewCameraMove interview_camera_jack_q02[5];
-extern InterviewCameraMove interview_camera_jack_q03[6];
-extern InterviewCameraMove interview_camera_jack_q04[5];
-extern InterviewCameraMove interview_camera_jack_q05[6];
-extern InterviewCameraMove interview_camera_jack_q06[6];
-extern InterviewCameraMove interview_camera_jack_q07[7];
-extern InterviewCameraMove interview_camera_jack_q08[7];
-extern InterviewCameraMove interview_camera_jack_q09[7];
-extern InterviewCameraMove interview_camera_jack_q10[8];
-extern InterviewCameraMove interview_camera_jack_q11[7];
-extern InterviewCameraMove interview_camera_jack_q12[9];
-extern InterviewCameraMove interview_camera_jack_q13[7];
-extern InterviewCameraMove interview_camera_jack_q14[8];
-extern InterviewCameraMove interview_camera_jack_q15[7];
-extern InterviewCameraMove interview_camera_jack_q16[11];
-extern InterviewCameraMove interview_camera_rex_q01[4];
-extern InterviewCameraMove interview_camera_rex_q02[5];
-extern InterviewCameraMove interview_camera_rex_q03[5];
-extern InterviewCameraMove interview_camera_rex_q04[5];
-extern InterviewCameraMove interview_camera_rex_q05[5];
-extern InterviewCameraMove interview_camera_rex_q06[5];
-extern InterviewCameraMove interview_camera_rex_q07[5];
-extern InterviewCameraMove interview_camera_rex_q08[7];
-extern InterviewCameraMove interview_camera_rex_q09[8];
-extern InterviewCameraMove interview_camera_rex_q10[8];
-extern InterviewCameraMove interview_camera_rex_q11[9];
-extern InterviewCameraMove interview_camera_rex_q12[9];
-extern InterviewCameraMove interview_camera_rex_q13[6];
-extern InterviewCameraMove interview_camera_rex_q14[7];
-extern InterviewCameraMove interview_camera_rex_q15[9];
-extern InterviewCameraMove interview_camera_rex_q16[8];
-extern InterviewCameraMove interview_camera_gordon_q01[4];
-extern InterviewCameraMove interview_camera_gordon_q02[4];
-extern InterviewCameraMove interview_camera_gordon_q03[9];
-extern InterviewCameraMove interview_camera_gordon_q04[6];
-extern InterviewCameraMove interview_camera_gordon_q05[6];
-extern InterviewCameraMove interview_camera_gordon_q06[4];
-extern InterviewCameraMove interview_camera_gordon_q07[7];
-extern InterviewCameraMove interview_camera_gordon_q08[5];
-extern InterviewCameraMove interview_camera_gordon_q09[8];
-extern InterviewCameraMove interview_camera_gordon_q10[6];
-extern InterviewCameraMove interview_camera_gordon_q11[6];
-extern InterviewCameraMove interview_camera_gordon_q12[8];
-extern InterviewCameraMove interview_camera_gordon_q13[10];
-extern InterviewCameraMove interview_camera_gordon_q14[6];
-extern InterviewCameraMove interview_camera_gordon_q15[6];
-extern InterviewCameraMove interview_camera_gordon_q16[6];
-extern InterviewCameraMove interview_camera_guster_q01[5];
-extern InterviewCameraMove interview_camera_guster_q02[4];
-extern InterviewCameraMove interview_camera_guster_q03[5];
-extern InterviewCameraMove interview_camera_guster_q04[5];
-extern InterviewCameraMove interview_camera_guster_q05[7];
-extern InterviewCameraMove interview_camera_guster_q06[6];
-extern InterviewCameraMove interview_camera_guster_q07[8];
-extern InterviewCameraMove interview_camera_guster_q08[6];
-extern InterviewCameraMove interview_camera_guster_q09[5];
-extern InterviewCameraMove interview_camera_guster_q10[7];
-extern InterviewCameraMove interview_camera_guster_q11[7];
-extern InterviewCameraMove interview_camera_guster_q12[7];
-extern InterviewCameraMove interview_camera_guster_q13[6];
-extern InterviewCameraMove interview_camera_guster_q14[11];
-extern InterviewCameraMove interview_camera_guster_q15[8];
-extern InterviewCameraMove interview_camera_guster_q16[7];
-extern InterviewCameraMove interview_camera_beastman_q01[4];
-extern InterviewCameraMove interview_camera_beastman_q02[4];
-extern InterviewCameraMove interview_camera_beastman_q03[5];
-extern InterviewCameraMove interview_camera_beastman_q04[6];
-extern InterviewCameraMove interview_camera_beastman_q05[5];
-extern InterviewCameraMove interview_camera_beastman_q06[6];
-extern InterviewCameraMove interview_camera_beastman_q07[7];
-extern InterviewCameraMove interview_camera_beastman_q08[7];
-extern InterviewCameraMove interview_camera_beastman_q09[7];
-extern InterviewCameraMove interview_camera_beastman_q10[10];
-extern InterviewCameraMove interview_camera_beastman_q11[6];
-extern InterviewCameraMove interview_camera_beastman_q12[8];
-extern InterviewCameraMove interview_camera_beastman_q13[6];
-extern InterviewCameraMove interview_camera_beastman_q14[8];
-extern InterviewCameraMove interview_camera_beastman_q15[6];
-extern InterviewCameraMove interview_camera_beastman_q16[5];
-extern InterviewCameraMove interview_camera_leon_q01[8];
-extern InterviewCameraMove interview_camera_leon_q02[5];
-extern InterviewCameraMove interview_camera_leon_q03[6];
-extern InterviewCameraMove interview_camera_leon_q04[5];
-extern InterviewCameraMove interview_camera_leon_q05[8];
-extern InterviewCameraMove interview_camera_leon_q06[6];
-extern InterviewCameraMove interview_camera_leon_q07[13];
-extern InterviewCameraMove interview_camera_leon_q08[7];
-extern InterviewCameraMove interview_camera_leon_q09[7];
-extern InterviewCameraMove interview_camera_leon_q10[9];
-extern InterviewCameraMove interview_camera_leon_q11[8];
-extern InterviewCameraMove interview_camera_leon_q12[8];
-extern InterviewCameraMove interview_camera_leon_q13[6];
-extern InterviewCameraMove interview_camera_leon_q14[7];
-extern InterviewCameraMove interview_camera_leon_q15[7];
-extern InterviewCameraMove interview_camera_leon_q16[7];
-extern InterviewCameraMove interview_camera_arrow_q01[10];
-extern InterviewCameraMove interview_camera_arrow_q02[5];
-extern InterviewCameraMove interview_camera_arrow_q03[6];
-extern InterviewCameraMove interview_camera_arrow_q04[5];
-extern InterviewCameraMove interview_camera_arrow_q05[10];
-extern InterviewCameraMove interview_camera_arrow_q06[8];
-extern InterviewCameraMove interview_camera_arrow_q07[11];
-extern InterviewCameraMove interview_camera_arrow_q08[8];
-extern InterviewCameraMove interview_camera_arrow_q09[8];
-extern InterviewCameraMove interview_camera_arrow_q10[6];
-extern InterviewCameraMove interview_camera_arrow_q11[8];
-extern InterviewCameraMove interview_camera_arrow_q12[6];
-extern InterviewCameraMove interview_camera_arrow_q13[5];
-extern InterviewCameraMove interview_camera_arrow_q14[10];
-extern InterviewCameraMove interview_camera_arrow_q15[9];
-extern InterviewCameraMove interview_camera_arrow_q16[7];
-extern InterviewCameraMove interview_camera_mrs_q01[11];
-extern InterviewCameraMove interview_camera_mrs_q02[6];
-extern InterviewCameraMove interview_camera_mrs_q03[6];
-extern InterviewCameraMove interview_camera_mrs_q04[6];
-extern InterviewCameraMove interview_camera_mrs_q05[6];
-extern InterviewCameraMove interview_camera_mrs_q06[5];
-extern InterviewCameraMove interview_camera_mrs_q07[6];
-extern InterviewCameraMove interview_camera_mrs_q08[6];
-extern InterviewCameraMove interview_camera_mrs_q09[7];
-extern InterviewCameraMove interview_camera_mrs_q10[9];
-extern InterviewCameraMove interview_camera_mrs_q11[9];
-extern InterviewCameraMove interview_camera_mrs_q12[8];
-extern InterviewCameraMove interview_camera_mrs_q13[9];
-extern InterviewCameraMove interview_camera_mrs_q14[9];
-extern InterviewCameraMove interview_camera_mrs_q15[9];
-extern InterviewCameraMove interview_camera_mrs_q16[7];
-extern InterviewCameraMove interview_camera_shio_q01[4];
-extern InterviewCameraMove interview_camera_shio_q02[6];
-extern InterviewCameraMove interview_camera_shio_q03[6];
-extern InterviewCameraMove interview_camera_shio_q04[4];
-extern InterviewCameraMove interview_camera_shio_q05[7];
-extern InterviewCameraMove interview_camera_shio_q06[5];
-extern InterviewCameraMove interview_camera_shio_q07[9];
-extern InterviewCameraMove interview_camera_shio_q08[5];
-extern InterviewCameraMove interview_camera_shio_q09[7];
-extern InterviewCameraMove interview_camera_shio_q10[7];
-extern InterviewCameraMove interview_camera_shio_q11[7];
-extern InterviewCameraMove interview_camera_shio_q12[8];
-extern InterviewCameraMove interview_camera_shio_q13[6];
-extern InterviewCameraMove interview_camera_shio_q14[7];
-extern InterviewCameraMove interview_camera_shio_q15[7];
-extern InterviewCameraMove interview_camera_shio_q16[9];
-extern InterviewCameraMove interview_camera_neelsen_q01[6];
-extern InterviewCameraMove interview_camera_neelsen_q02[5];
-extern InterviewCameraMove interview_camera_neelsen_q03[5];
-extern InterviewCameraMove interview_camera_neelsen_q04[8];
-extern InterviewCameraMove interview_camera_neelsen_q05[6];
-extern InterviewCameraMove interview_camera_neelsen_q06[5];
-extern InterviewCameraMove interview_camera_neelsen_q07[7];
-extern InterviewCameraMove interview_camera_neelsen_q08[6];
-extern InterviewCameraMove interview_camera_neelsen_q09[5];
-extern InterviewCameraMove interview_camera_neelsen_q10[7];
-extern InterviewCameraMove interview_camera_neelsen_q11[7];
-extern InterviewCameraMove interview_camera_neelsen_q12[7];
-extern InterviewCameraMove interview_camera_neelsen_q13[7];
-extern InterviewCameraMove interview_camera_neelsen_q14[5];
-extern InterviewCameraMove interview_camera_neelsen_q15[11];
-extern InterviewCameraMove interview_camera_neelsen_q16[8];
-extern InterviewCameraMove interview_camera_michael_q01[4];
-extern InterviewCameraMove interview_camera_michael_q02[4];
-extern InterviewCameraMove interview_camera_michael_q03[5];
-extern InterviewCameraMove interview_camera_michael_q04[6];
-extern InterviewCameraMove interview_camera_michael_q05[7];
-extern InterviewCameraMove interview_camera_michael_q06[5];
-extern InterviewCameraMove interview_camera_michael_q07[7];
-extern InterviewCameraMove interview_camera_michael_q08[9];
-extern InterviewCameraMove interview_camera_michael_q09[8];
-extern InterviewCameraMove interview_camera_michael_q10[6];
-extern InterviewCameraMove interview_camera_michael_q11[8];
-extern InterviewCameraMove interview_camera_michael_q12[7];
-extern InterviewCameraMove interview_camera_michael_q13[9];
-extern InterviewCameraMove interview_camera_michael_q14[9];
-extern InterviewCameraMove interview_camera_michael_q15[7];
-extern InterviewCameraMove interview_camera_michael_q16[9];
-extern InterviewCameraMove interview_camera_blood_q01[7];
-extern InterviewCameraMove interview_camera_blood_q02[5];
-extern InterviewCameraMove interview_camera_blood_q03[8];
-extern InterviewCameraMove interview_camera_blood_q04[8];
-extern InterviewCameraMove interview_camera_blood_q05[6];
-extern InterviewCameraMove interview_camera_blood_q06[6];
-extern InterviewCameraMove interview_camera_blood_q07[7];
-extern InterviewCameraMove interview_camera_blood_q08[5];
-extern InterviewCameraMove interview_camera_blood_q09[10];
-extern InterviewCameraMove interview_camera_blood_q10[7];
-extern InterviewCameraMove interview_camera_blood_q11[7];
-extern InterviewCameraMove interview_camera_blood_q12[9];
-extern InterviewCameraMove interview_camera_blood_q13[7];
-extern InterviewCameraMove interview_camera_blood_q14[8];
-extern InterviewCameraMove interview_camera_blood_q15[8];
-extern InterviewCameraMove interview_camera_blood_q16[8];
-extern InterviewCameraMove interview_camera_tanaka_q01[5];
-extern InterviewCameraMove interview_camera_tanaka_q02[5];
-extern InterviewCameraMove interview_camera_tanaka_q03[7];
-extern InterviewCameraMove interview_camera_tanaka_q04[5];
-extern InterviewCameraMove interview_camera_tanaka_q05[10];
-extern InterviewCameraMove interview_camera_tanaka_q06[6];
-extern InterviewCameraMove interview_camera_tanaka_q07[12];
-extern InterviewCameraMove interview_camera_tanaka_q08[6];
-extern InterviewCameraMove interview_camera_tanaka_q09[6];
-extern InterviewCameraMove interview_camera_tanaka_q10[7];
-extern InterviewCameraMove interview_camera_tanaka_q11[9];
-extern InterviewCameraMove interview_camera_tanaka_q12[7];
-extern InterviewCameraMove interview_camera_tanaka_q13[7];
-extern InterviewCameraMove interview_camera_tanaka_q14[6];
-extern InterviewCameraMove interview_camera_tanaka_q15[7];
-extern InterviewCameraMove interview_camera_tanaka_q16[6];
-extern InterviewCameraMove interview_camera_draq_q01[6];
-extern InterviewCameraMove interview_camera_draq_q02[6];
-extern InterviewCameraMove interview_camera_draq_q03[6];
-extern InterviewCameraMove interview_camera_draq_q04[9];
-extern InterviewCameraMove interview_camera_draq_q05[7];
-extern InterviewCameraMove interview_camera_draq_q06[7];
-extern InterviewCameraMove interview_camera_draq_q07[7];
-extern InterviewCameraMove interview_camera_draq_q08[8];
-extern InterviewCameraMove interview_camera_draq_q09[7];
-extern InterviewCameraMove interview_camera_draq_q10[7];
-extern InterviewCameraMove interview_camera_draq_q11[8];
-extern InterviewCameraMove interview_camera_draq_q12[10];
-extern InterviewCameraMove interview_camera_draq_q13[8];
-extern InterviewCameraMove interview_camera_draq_q14[9];
-extern InterviewCameraMove interview_camera_draq_q15[6];
-extern InterviewCameraMove interview_camera_draq_q16[9];
-extern InterviewCameraMove interview_camera_roger_q01[5];
-extern InterviewCameraMove interview_camera_roger_q02[5];
-extern InterviewCameraMove interview_camera_roger_q03[8];
-extern InterviewCameraMove interview_camera_roger_q04[7];
-extern InterviewCameraMove interview_camera_roger_q05[10];
-extern InterviewCameraMove interview_camera_roger_q06[10];
-extern InterviewCameraMove interview_camera_roger_q07[7];
-extern InterviewCameraMove interview_camera_roger_q08[7];
-extern InterviewCameraMove interview_camera_roger_q09[7];
-extern InterviewCameraMove interview_camera_roger_q10[11];
-extern InterviewCameraMove interview_camera_roger_q11[7];
-extern InterviewCameraMove interview_camera_roger_q12[10];
-extern InterviewCameraMove interview_camera_roger_q13[9];
-extern InterviewCameraMove interview_camera_roger_q14[7];
-extern InterviewCameraMove interview_camera_roger_q15[7];
-extern InterviewCameraMove interview_camera_roger_q16[5];
-extern InterviewCameraMove interview_camera_clash_q01[5];
-extern InterviewCameraMove interview_camera_clash_q02[4];
-extern InterviewCameraMove interview_camera_clash_q03[6];
-extern InterviewCameraMove interview_camera_clash_q04[6];
-extern InterviewCameraMove interview_camera_clash_q05[6];
-extern InterviewCameraMove interview_camera_clash_q06[5];
-extern InterviewCameraMove interview_camera_clash_q07[6];
-extern InterviewCameraMove interview_camera_clash_q08[7];
-extern InterviewCameraMove interview_camera_clash_q09[7];
-extern InterviewCameraMove interview_camera_clash_q10[8];
-extern InterviewCameraMove interview_camera_clash_q11[10];
-extern InterviewCameraMove interview_camera_clash_q12[7];
-extern InterviewCameraMove interview_camera_clash_q13[8];
-extern InterviewCameraMove interview_camera_clash_q14[8];
-extern InterviewCameraMove interview_camera_clash_q15[8];
-extern InterviewCameraMove interview_camera_clash_q16[9];
-extern InterviewCameraMove interview_camera_shadow_q01[5];
-extern InterviewCameraMove interview_camera_shadow_q02[5];
-extern InterviewCameraMove interview_camera_shadow_q03[7];
-extern InterviewCameraMove interview_camera_shadow_q04[5];
-extern InterviewCameraMove interview_camera_shadow_q05[6];
-extern InterviewCameraMove interview_camera_shadow_q06[5];
-extern InterviewCameraMove interview_camera_shadow_q07[5];
-extern InterviewCameraMove interview_camera_shadow_q08[7];
-extern InterviewCameraMove interview_camera_shadow_q09[5];
-extern InterviewCameraMove interview_camera_shadow_q10[6];
-extern InterviewCameraMove interview_camera_shadow_q11[5];
-extern InterviewCameraMove interview_camera_shadow_q12[8];
-extern InterviewCameraMove interview_camera_shadow_q13[8];
-extern InterviewCameraMove interview_camera_shadow_q14[7];
-extern InterviewCameraMove interview_camera_shadow_q15[7];
-extern InterviewCameraMove interview_camera_shadow_q16[8];
-extern InterviewCameraMove interview_camera_boss_q01[6];
-extern InterviewCameraMove interview_camera_boss_q02[6];
-extern InterviewCameraMove interview_camera_boss_q03[6];
-extern InterviewCameraMove interview_camera_boss_q04[6];
-extern InterviewCameraMove interview_camera_boss_q05[11];
-extern InterviewCameraMove interview_camera_boss_q06[6];
-extern InterviewCameraMove interview_camera_boss_q07[10];
-extern InterviewCameraMove interview_camera_boss_q08[6];
-extern InterviewCameraMove interview_camera_boss_q09[5];
-extern InterviewCameraMove interview_camera_boss_q10[7];
-extern InterviewCameraMove interview_camera_boss_q11[9];
-extern InterviewCameraMove interview_camera_boss_q12[6];
-extern InterviewCameraMove interview_camera_boss_q13[10];
-extern InterviewCameraMove interview_camera_boss_q14[6];
-extern InterviewCameraMove interview_camera_boss_q15[6];
-extern InterviewCameraMove interview_camera_boss_q16[8];
-extern InterviewCameraMove interview_camera_don_q01[4];
-extern InterviewCameraMove interview_camera_don_q02[4];
-extern InterviewCameraMove interview_camera_don_q03[9];
-extern InterviewCameraMove interview_camera_don_q04[5];
-extern InterviewCameraMove interview_camera_don_q05[6];
-extern InterviewCameraMove interview_camera_don_q06[9];
-extern InterviewCameraMove interview_camera_don_q07[8];
-extern InterviewCameraMove interview_camera_don_q08[6];
-extern InterviewCameraMove interview_camera_don_q09[7];
-extern InterviewCameraMove interview_camera_don_q10[8];
-extern InterviewCameraMove interview_camera_don_q11[6];
-extern InterviewCameraMove interview_camera_don_q12[11];
-extern InterviewCameraMove interview_camera_don_q13[10];
-extern InterviewCameraMove interview_camera_don_q14[10];
-extern InterviewCameraMove interview_camera_don_q15[6];
-extern InterviewCameraMove interview_camera_don_q16[7];
-extern InterviewCameraMove interview_camera_digiboy_q01[6];
-extern InterviewCameraMove interview_camera_digiboy_q02[6];
-extern InterviewCameraMove interview_camera_digiboy_q03[7];
-extern InterviewCameraMove interview_camera_digiboy_q04[5];
-extern InterviewCameraMove interview_camera_digiboy_q05[6];
-extern InterviewCameraMove interview_camera_digiboy_q06[7];
-extern InterviewCameraMove interview_camera_digiboy_q07[8];
-extern InterviewCameraMove interview_camera_digiboy_q08[8];
-extern InterviewCameraMove interview_camera_digiboy_q09[7];
-extern InterviewCameraMove interview_camera_digiboy_q10[6];
-extern InterviewCameraMove interview_camera_digiboy_q11[8];
-extern InterviewCameraMove interview_camera_digiboy_q12[10];
-extern InterviewCameraMove interview_camera_digiboy_q13[8];
-extern InterviewCameraMove interview_camera_digiboy_q14[8];
-extern InterviewCameraMove interview_camera_digiboy_q15[8];
-extern InterviewCameraMove interview_camera_digiboy_q16[8];
-extern InterviewCameraMove interview_camera_dai_q01[9];
-extern InterviewCameraMove interview_camera_dai_q02[6];
-extern InterviewCameraMove interview_camera_dai_q03[5];
-extern InterviewCameraMove interview_camera_dai_q04[8];
-extern InterviewCameraMove interview_camera_dai_q05[11];
-extern InterviewCameraMove interview_camera_dai_q06[10];
-extern InterviewCameraMove interview_camera_dai_q07[12];
-extern InterviewCameraMove interview_camera_dai_q08[6];
-extern InterviewCameraMove interview_camera_dai_q09[6];
-extern InterviewCameraMove interview_camera_dai_q10[10];
-extern InterviewCameraMove interview_camera_dai_q11[12];
-extern InterviewCameraMove interview_camera_dai_q12[5];
-extern InterviewCameraMove interview_camera_dai_q13[12];
-extern InterviewCameraMove interview_camera_dai_q14[12];
-extern InterviewCameraMove interview_camera_dai_q15[11];
-extern InterviewCameraMove interview_camera_dai_q16[8];
-extern InterviewCameraMove interview_camera_spade_q01[5];
-extern InterviewCameraMove interview_camera_spade_q02[6];
-extern InterviewCameraMove interview_camera_spade_q03[7];
-extern InterviewCameraMove interview_camera_spade_q04[7];
-extern InterviewCameraMove interview_camera_spade_q05[6];
-extern InterviewCameraMove interview_camera_spade_q06[6];
-extern InterviewCameraMove interview_camera_spade_q07[7];
-extern InterviewCameraMove interview_camera_spade_q08[10];
-extern InterviewCameraMove interview_camera_spade_q09[7];
-extern InterviewCameraMove interview_camera_spade_q10[8];
-extern InterviewCameraMove interview_camera_spade_q11[8];
-extern InterviewCameraMove interview_camera_spade_q12[7];
-extern InterviewCameraMove interview_camera_spade_q13[7];
-extern InterviewCameraMove interview_camera_spade_q14[12];
-extern InterviewCameraMove interview_camera_spade_q15[7];
-extern InterviewCameraMove interview_camera_spade_q16[8];
-extern InterviewCameraMove interview_camera_daigoroh_q01[5];
-extern InterviewCameraMove interview_camera_daigoroh_q02[8];
-extern InterviewCameraMove interview_camera_daigoroh_q03[6];
-extern InterviewCameraMove interview_camera_daigoroh_q04[7];
-extern InterviewCameraMove interview_camera_daigoroh_q05[8];
-extern InterviewCameraMove interview_camera_daigoroh_q06[8];
-extern InterviewCameraMove interview_camera_daigoroh_q07[6];
-extern InterviewCameraMove interview_camera_daigoroh_q08[9];
-extern InterviewCameraMove interview_camera_daigoroh_q09[6];
-extern InterviewCameraMove interview_camera_daigoroh_q10[10];
-extern InterviewCameraMove interview_camera_daigoroh_q11[7];
-extern InterviewCameraMove interview_camera_daigoroh_q12[6];
-extern InterviewCameraMove interview_camera_daigoroh_q13[10];
-extern InterviewCameraMove interview_camera_daigoroh_q14[6];
-extern InterviewCameraMove interview_camera_daigoroh_q15[9];
-extern InterviewCameraMove interview_camera_daigoroh_q16[8];
-extern InterviewCameraMove interview_camera_prisia_q01[7];
-extern InterviewCameraMove interview_camera_prisia_q02[5];
-extern InterviewCameraMove interview_camera_prisia_q03[7];
-extern InterviewCameraMove interview_camera_prisia_q04[5];
-extern InterviewCameraMove interview_camera_prisia_q05[6];
-extern InterviewCameraMove interview_camera_prisia_q06[6];
-extern InterviewCameraMove interview_camera_prisia_q07[8];
-extern InterviewCameraMove interview_camera_prisia_q08[7];
-extern InterviewCameraMove interview_camera_prisia_q09[8];
-extern InterviewCameraMove interview_camera_prisia_q10[8];
-extern InterviewCameraMove interview_camera_prisia_q11[8];
-extern InterviewCameraMove interview_camera_prisia_q12[10];
-extern InterviewCameraMove interview_camera_prisia_q13[10];
-extern InterviewCameraMove interview_camera_prisia_q14[9];
-extern InterviewCameraMove interview_camera_prisia_q15[10];
-extern InterviewCameraMove interview_camera_prisia_q16[9];
-extern InterviewCameraMove interview_camera_lily_q01[4];
-extern InterviewCameraMove interview_camera_lily_q02[5];
-extern InterviewCameraMove interview_camera_lily_q03[5];
-extern InterviewCameraMove interview_camera_lily_q04[5];
-extern InterviewCameraMove interview_camera_lily_q05[6];
-extern InterviewCameraMove interview_camera_lily_q06[4];
-extern InterviewCameraMove interview_camera_lily_q07[6];
-extern InterviewCameraMove interview_camera_lily_q08[5];
-extern InterviewCameraMove interview_camera_lily_q09[6];
-extern InterviewCameraMove interview_camera_lily_q10[6];
-extern InterviewCameraMove interview_camera_lily_q11[5];
-extern InterviewCameraMove interview_camera_lily_q12[5];
-extern InterviewCameraMove interview_camera_lily_q13[6];
-extern InterviewCameraMove interview_camera_lily_q14[7];
-extern InterviewCameraMove interview_camera_lily_q15[7];
-extern InterviewCameraMove interview_camera_lily_q16[7];
-extern InterviewCameraMove interview_camera_pj_q01[4];
-extern InterviewCameraMove interview_camera_pj_q02[4];
-extern InterviewCameraMove interview_camera_pj_q03[6];
-extern InterviewCameraMove interview_camera_pj_q04[4];
-extern InterviewCameraMove interview_camera_pj_q05[7];
-extern InterviewCameraMove interview_camera_pj_q06[7];
-extern InterviewCameraMove interview_camera_pj_q07[6];
-extern InterviewCameraMove interview_camera_pj_q08[5];
-extern InterviewCameraMove interview_camera_pj_q09[6];
-extern InterviewCameraMove interview_camera_pj_q10[6];
-extern InterviewCameraMove interview_camera_pj_q11[8];
-extern InterviewCameraMove interview_camera_pj_q12[7];
-extern InterviewCameraMove interview_camera_pj_q13[6];
-extern InterviewCameraMove interview_camera_pj_q14[7];
-extern InterviewCameraMove interview_camera_pj_q15[7];
-extern InterviewCameraMove interview_camera_pj_q16[8];
-extern InterviewCameraMove interview_camera_qqq_q01[5];
-extern InterviewCameraMove interview_camera_qqq_q02[5];
-extern InterviewCameraMove interview_camera_qqq_q03[6];
-extern InterviewCameraMove interview_camera_qqq_q04[5];
-extern InterviewCameraMove interview_camera_qqq_q05[5];
-extern InterviewCameraMove interview_camera_qqq_q06[6];
-extern InterviewCameraMove interview_camera_qqq_q07[8];
-extern InterviewCameraMove interview_camera_qqq_q08[10];
-extern InterviewCameraMove interview_camera_qqq_q09[7];
-extern InterviewCameraMove interview_camera_qqq_q10[8];
-extern InterviewCameraMove interview_camera_qqq_q11[8];
-extern InterviewCameraMove interview_camera_qqq_q12[8];
-extern InterviewCameraMove interview_camera_qqq_q13[8];
-extern InterviewCameraMove interview_camera_qqq_q14[8];
-extern InterviewCameraMove interview_camera_qqq_q15[10];
-extern InterviewCameraMove interview_camera_qqq_q16[6];
-extern InterviewCameraMove interview_camera_sherlock_q01[5];
-extern InterviewCameraMove interview_camera_sherlock_q02[6];
-extern InterviewCameraMove interview_camera_sherlock_q03[6];
-extern InterviewCameraMove interview_camera_sherlock_q04[7];
-extern InterviewCameraMove interview_camera_sherlock_q05[6];
-extern InterviewCameraMove interview_camera_sherlock_q06[8];
-extern InterviewCameraMove interview_camera_sherlock_q07[8];
-extern InterviewCameraMove interview_camera_sherlock_q08[9];
-extern InterviewCameraMove interview_camera_sherlock_q09[8];
-extern InterviewCameraMove interview_camera_sherlock_q10[9];
-extern InterviewCameraMove interview_camera_sherlock_q11[13];
-extern InterviewCameraMove interview_camera_sherlock_q12[9];
-extern InterviewCameraMove interview_camera_sherlock_q13[8];
-extern InterviewCameraMove interview_camera_sherlock_q14[8];
-extern InterviewCameraMove interview_camera_sherlock_q15[7];
-extern InterviewCameraMove interview_camera_sherlock_q16[11];
 extern char interview_str_select_question_eng[18];
 extern char interview_str_select_question_ger_stub[12];
 extern char interview_str_select_question_fre_stub[12];
@@ -929,21 +263,6 @@ extern char interview_str_intro_master_eng[194];
 extern char interview_str_intro_novice_standard_eng[173];
 extern char interview_str_intro_novice_standard_fear_eng[173];
 extern char interview_str_intro_expert_master_fear_eng[146];
-extern char interview_str_question_01_congrats_win_jpn[32];
-extern char interview_str_question_02_why_racer_jpn[40];
-extern char interview_str_question_03_good_machine_jpn[32];
-extern char interview_str_question_04_victory_secret_jpn[44];
-extern char interview_str_question_05_message_rivals_jpn[28];
-extern char interview_str_question_06_message_tv_jpn[40];
-extern char interview_str_question_07_expert_win_jpn[52];
-extern char interview_str_question_08_plans_jpn[36];
-extern char interview_str_question_09_prize_money_jpn[44];
-extern char interview_str_question_10_autograph_jpn[24];
-extern char interview_str_question_11_jpn[16];
-extern char interview_str_question_12_jpn[16];
-extern char interview_str_question_13_jpn[16];
-extern char interview_str_question_14_jpn[16];
-extern char interview_str_question_15_jpn[16];
 extern char interview_str_congratulations_eng[18];
 extern char interview_str_congratulations_ger_stub[23];
 extern char interview_str_congratulations_fre_stub[23];
@@ -90770,7 +90089,6 @@ InterviewCameraMove interview_camera_sherlock_q16[11] = {
 }
 };
 
-
 InterviewScript *interview_load_scripts(u32 car);
 #define IV_SCRIPT(text) \
     {0, 0, 0, 0, {{0, ""}, {-1, ""}, {-1, ""}, {-1, ""}, {-1, ""}}, 0.0f, 0, "", 0, 0, "", 1.0f, 1.0f, "", (u8 *)text}
@@ -91682,10 +91000,6 @@ char *interview_class_names[6][4] = {
 #endif
 
 #endif
-extern char interview_str_color_black[6];
-extern char interview_str_color_gray[5];
-extern char interview_str_color_blue[5];
-extern char interview_str_color_white[7];
 
 char interview_str_color_black[6] = "BLACK";
 
@@ -91705,11 +91019,6 @@ extern char interview_str_language_fre[7];
 extern char interview_str_language_spa[8];
 extern char interview_str_language_ita[8];
 extern char interview_str_language_jpn[9];
-extern InterviewThresholds interview_timeline;
-extern char interview_str_motion_int_wait[9];
-extern char interview_str_motion_win_2nd[8];
-extern char interview_str_motion_win_3rd[8];
-extern char interview_str_motion_win_4th[8];
 
 #if VERSION == VERSION_JPN
 /* GFZJ01 names the cups and classes in one language */
@@ -91826,33 +91135,12 @@ char interview_str_motion_win_3rd[8] = "WIN_3RD";
 
 char interview_str_motion_win_4th[8] = "WIN_4TH";
 
-extern char interview_str_motion_int_wait[9];
-extern char interview_str_motion_win_2nd[8];
-extern char interview_str_motion_win_3rd[8];
-extern char interview_str_motion_win_4th[8];
 u8 *interview_place_motion_names[4] = {
     (u8 *)&interview_str_motion_int_wait,
     (u8 *)&interview_str_motion_win_2nd,
     (u8 *)&interview_str_motion_win_3rd,
     (u8 *)&interview_str_motion_win_4th
 };
-
-extern char interview_str_motion_int_01[7];
-extern char interview_str_motion_int_02[7];
-extern char interview_str_motion_int_03[7];
-extern char interview_str_motion_int_04[7];
-extern char interview_str_motion_int_05[7];
-extern char interview_str_motion_int_06[7];
-extern char interview_str_motion_int_07[7];
-extern char interview_str_motion_int_08[7];
-extern char interview_str_motion_int_09[7];
-extern char interview_str_motion_int_10[7];
-extern char interview_str_motion_int_11[7];
-extern char interview_str_motion_int_12[7];
-extern char interview_str_motion_int_13[7];
-extern char interview_str_motion_int_14[7];
-extern char interview_str_motion_int_15[7];
-extern char interview_str_motion_int_16[7];
 
 char interview_str_motion_int_01[7] = "INT_01";
 
@@ -91886,22 +91174,6 @@ char interview_str_motion_int_15[7] = "INT_15";
 
 char interview_str_motion_int_16[7] = "INT_16";
 
-extern char interview_str_motion_int_01[7];
-extern char interview_str_motion_int_02[7];
-extern char interview_str_motion_int_03[7];
-extern char interview_str_motion_int_04[7];
-extern char interview_str_motion_int_05[7];
-extern char interview_str_motion_int_06[7];
-extern char interview_str_motion_int_07[7];
-extern char interview_str_motion_int_08[7];
-extern char interview_str_motion_int_09[7];
-extern char interview_str_motion_int_10[7];
-extern char interview_str_motion_int_11[7];
-extern char interview_str_motion_int_12[7];
-extern char interview_str_motion_int_13[7];
-extern char interview_str_motion_int_14[7];
-extern char interview_str_motion_int_15[7];
-extern char interview_str_motion_int_16[7];
 u8 *interview_question_motion_names[16] = {
     (u8 *)&interview_str_motion_int_01,
     (u8 *)&interview_str_motion_int_02,
@@ -92667,16 +91939,12 @@ InterviewCameraMove *interview_camera_tracks[656] = {
     interview_camera_sherlock_q16
 };
 
-
 InterviewCameraMove interview_camera_opening[4] = {
     {420, 0.01f, {0x00000000, {777.056f, 90.271f, -53.761f}, {937.238f, 310.38f, -3.704f}, 55.0f, 0}, {0x00000000, {624.401f, -77.293f, 260.61f}, {762.896f, 29.964f, 472.764f}, 55.0f, 2048}, 3},
     {200, 0.006f, {0x00000000, {-1.397f, 1.087f, -2.976f}, {-0.228f, 0.512f, 0.003f}, 30.0f, 0}, {0x00000000, {0.231f, 0.664f, -3.252f}, {-0.468f, 0.512f, -0.026f}, 30.0f, 0}, 2},
     {200, 0.004f, {0x00000000, {-0.576f, 0.716f, -1.343f}, {-0.513f, 0.723f, 1.099f}, 23.0f, 0}, {0x00000000, {-0.576f, 0.716f, -1.343f}, {-0.513f, 0.723f, 1.099f}, 23.0f, 0}, 0},
     {-1, 0.004f, {0x00000000, {-0.576f, 0.716f, -1.343f}, {-0.513f, 0.723f, 1.099f}, 23.0f, 0}, {0x00000000, {-0.576f, 0.716f, -1.343f}, {-0.513f, 0.723f, 1.099f}, 23.0f, 0}, 0},
 };
-
-extern char interview_str_submode_menu[5];
-extern char interview_str_submode_interview[10];
 
 InterviewCameraMove interview_camera_closing[3] = {
     {229, 0.01f, {0x00000000, {-0.857f, 0.472f, -2.135f}, {-0.393f, 0.174f, -0.042f}, 55.0f, 0}, {0x00000000, {1.342f, 1.64f, -2.452f}, {-0.362f, 0.41f, 0.119f}, 42.0f, 0}, 3},
@@ -92688,15 +91956,6 @@ char interview_str_submode_menu[5] = "menu";
 
 char interview_str_submode_interview[10] = "interview";
 
-
-extern char interview_str_submode_menu[5];
-extern char interview_str_submode_interview[10];
-extern void interview_menu_exit(void);
-extern void interview_init(void);
-extern void interview_main(void);
-extern void interview_exit(void);
-extern void interview_menu_init(void);
-extern void interview_menu_main(void);
 InterviewSubmodeTable interview_submodes = {
     (u8 *)&interview_str_submode_menu,
     interview_menu_init,
@@ -92707,7 +91966,6 @@ InterviewSubmodeTable interview_submodes = {
     interview_main,
     interview_exit
 };
-
 
 /* interview.c .bss 0x000..0x370 in retail order */
 typedef struct {
@@ -92836,10 +92094,6 @@ static s16 interview_get_question(u8 kind, s16 row, s16 col, s16 i) {
 }
 #endif
 
-
-
-
-
 /* the camera origin; first object of the TU .rodata */
 static const Vec3 iv_origin = {0.0f, 0.0f, 0.0f};
 
@@ -92885,7 +92139,6 @@ void _prolog(void) {
     }
 }
 
-
 void _epilog(void) {
     screen_fade_set_alpha(0.0f);
     bitmap_free(140);
@@ -92895,7 +92148,6 @@ void _epilog(void) {
     event_set_manager(interview_disp_event_manager);
     event_exit();
 }
-
 
 void interview_mode_main(void) {
     if (interview_flags & 0x10000000) {
@@ -92909,7 +92161,6 @@ void interview_mode_main(void) {
         }
     }
 }
-
 
 void interview_mode_draw(void) {
     CameraState *state;
@@ -92955,7 +92206,6 @@ void interview_submode_init(void) {
     rel_loader_submode_exit = entry->submode_exit;
     entry->func();
 }
-
 
 void interview_setup_ending_movie(void) {
     RaceResultEntry *info;
@@ -93012,13 +92262,6 @@ void interview_setup_ending_movie(void) {
     cfg->kind = 1;
     mode_next = MD_MOVIE;
 }
-
-
-
-
-
-
-
 
 void interview_finish_fade_out(void) {
     InterviewCameraKey params;
@@ -93087,8 +92330,6 @@ void interview_finish_fade_out(void) {
         mode_next_submode = SMD_INT_MENU;
     }
 }
-
-
 
 void interview_begin_fade_out(void) {
     u8 flag;
@@ -93170,12 +92411,7 @@ void interview_begin_fade_out(void) {
     interview_prize_message_started = 0;
 }
 
-
-
-
-
 extern void game_get_race_state(RaceState *);
-
 
 void interview_menu_init(void) {
     RaceState race;
@@ -93221,11 +92457,7 @@ void interview_menu_init(void) {
     }
 }
 
-
 extern u8 game_menu_ports[4];
-
-
-
 
 /* rows of the debug menu; the last one, the language, is not in GFZJ01 */
 #define IV_ROWS VERSION_SELECT(5, 5, 4)
@@ -93444,8 +92676,6 @@ InterviewScript interview_intro_scripts_expert_master_fear = IV_SCRIPT("\\p0\\t1
 void interview_menu_exit(void) {
 }
 
-
-
 void interview_update_state(void) {
     u16 state;
     s32 limit;
@@ -93622,9 +92852,6 @@ void interview_update_state(void) {
     }
 }
 
-
-extern u8 game_menu_ports[4];
-
 /* retail computes the colour fades with separate fmul and fadd, never fmadd */
 void interview_update_question_menu(void) {
     s16 dir;
@@ -93702,7 +92929,6 @@ void interview_update_question_menu(void) {
         sound_se_play(0xA91A0400);
     }
 }
-
 
 /* a ternary clamp: retail pools its bounds 0.0 and 1.0 ahead of 10.0 and 0.9, which an inline helper does not */
 
@@ -93820,10 +93046,6 @@ void interview_draw_question_menu(void) {
     font_reset();
 }
 
-
-extern void free_camera_disable_control(void);
-
-
 /* resets the interview, loads the pilot's scripts and starts the camera */
 static void interview_start(void) {
     RaceResultEntry *winner;
@@ -93859,9 +93081,6 @@ void interview_init(void) {
         interview_start();
     }
 }
-
-
-extern u8 game_menu_ports[4];
 
 void interview_main(void) {
     if (interview_flags & 1) {
@@ -93899,11 +93118,9 @@ void interview_main(void) {
     }
 }
 
-
 void interview_exit(void) {
     interview_exit_scene(interview_calc_event_manager, interview_disp_event_manager);
 }
-
 
 void interview_init_scene(TaskManager *calc_event_manager, TaskManager *disp_event_manager) {
     RaceResultEntry *winner;
@@ -93967,7 +93184,6 @@ void interview_init_scene(TaskManager *calc_event_manager, TaskManager *disp_eve
     memcard_init_game_save();
 }
 
-
 void InterviewCalc(void *context) {
     if (interview_flags & (~0x7fffffff)) {
         interview_update_debug();
@@ -93998,8 +93214,6 @@ void InterviewCalc(void *context) {
 }
 
 /* .rodata objects of the retail TU through 0xF8, in retail order */
-
-
 
 void InterviewDisp(void *context) {
     free_camera_get();
@@ -94040,10 +93254,6 @@ void InterviewDisp(void *context) {
     }
     interview_draw_hud();
 }
-
-
-
-
 
 void interview_exit_scene(void *calc_event_manager, void *disp_event_manager) {
     ADXT_Stop(sound_streams->bgm);
@@ -94086,7 +93296,6 @@ static void interview_place(Vec3 *pos, s16 side) {
     }
 }
 
-
 void interview_init_tv_logo(void) {
     f32 value;
     InterviewTvLogo *data;
@@ -94099,9 +93308,6 @@ void interview_init_tv_logo(void) {
     data->scale = 0.00021f;
     data->part2_rot_y = -0x8000;
 }
-
-
-
 
 void interview_update_tv_logo(void) {
     f32 scale;
@@ -94210,9 +93416,6 @@ void tv_logo_disp(void *context) {
     objput_set_z_mode(1, 3, 1);
 }
 
-
-
-
 void interview_load_rob(s16 chara_id, s16 slot, s16 entry_index) {
     u32 mask;
     Rob *obj;
@@ -94285,8 +93488,6 @@ void interview_load_rob(s16 chara_id, s16 slot, s16 entry_index) {
     event_set("RobDispClip", RobDispClip, obj, 10);
 }
 
-
-
 /* F-Zero AX (disc GFZJ8P Rev C, fzD.interview.rel, address 90003a94) clears the slots with the same 16-bit counter
  * the loop over the two speakers uses. */
 void interview_load_robs(void) {
@@ -94337,8 +93538,6 @@ void interview_load_robs(void) {
     }
 }
 
-
-
 /* Places the two characters of interview_robs[0] and [1], and the rest of each one's crew.
  * F-Zero AX (disc GFZJ8P Rev C, fzD.interview.rel, address 90003c2c) keeps the slots of the second and third
  * racer in two halfword locals, the third computed from the second. GX supports it: retail takes the address of
@@ -94380,7 +93579,6 @@ void interview_exec_robs(void) {
     }
 }
 
-
 void interview_free_robs(void) {
     s32 i;
 
@@ -94395,12 +93593,9 @@ void interview_free_robs(void) {
     }
 }
 
-
 /* where interview_load_sp_winner starts each entry: its position, before the random offset, and its second vector */
 static const Vec3 k_iv_424c_start = {0.0f, 0.0f, 0.0f};
 static const Vec3 k_iv_424c_zero = {0.0f, 0.0f, 0.0f};
-
-extern u32 game_rand_seed;
 
 static inline s32 interview_rand15(u32 *seed) {
     *seed = *seed * 0x676A4B6B + 0x33CB;
@@ -94422,7 +93617,6 @@ void sp_winners_set(void *context) {
         robot->rot_y = 0x3000;
     }
 }
-
 
 /* local view of the 0x4E0-byte object interview_load_sp_winner allocates */
 
@@ -94511,8 +93705,6 @@ void interview_update_extra_models(void) {
         return;
 }
 
-
-
 void interview_draw_extra_models(void) {
     Vec3 translation;
     s32 chara_id = interview_robs[0]->character;
@@ -94563,7 +93755,6 @@ void interview_draw_extra_models(void) {
     }
 }
 
-
 void interview_free_sp_winner(void) {
     if ((interview_flags & 0x00400000) != 0 &&
         interview_sp_winner != 0) {
@@ -94572,7 +93763,6 @@ void interview_free_sp_winner(void) {
         interview_sp_winner = 0;
     }
 }
-
 
 void interview_init_stage(void) {
 
@@ -94595,9 +93785,6 @@ void interview_update_stage(void) {
 void interview_exit_stage(void) {
     stage_unload();
 }
-
-
-
 
 extern void car_load_data(CarLoadEntry *, Car *, s32);
 
@@ -94723,7 +93910,6 @@ static void interview_layout_rodata_floats(f32 *f) { f[0] = 9.0f; f[1] = 0.04f; 
 void interview_update_car(void) {
 }
 
-
 void interview_draw_car(void) {
     f32 scale = interview_car_scale;
     Mtx matrix;
@@ -94784,12 +93970,10 @@ void interview_free_car(void) {
     }
 }
 
-
 /* the interview_draw_car message */
 
 /* The interview objects and .bss that interview_update_debug (the debug menu input) and interview_draw_debug (its display) share */
 /* interview.c file-scope objects, in retail order: MWCC addresses them off one section base. */
-extern void free_camera_enable_control(void);
 
 /* Steps slot->motion by dir, wrapping at count (the entries of the slot's table), and passes a change on to rob_set_motion.
  * REVIEW NOTE: the order of the parameters is not known; interview_update_debug compiles the same for every order. The count is an
@@ -94999,9 +94183,6 @@ typedef signed long InterviewIndex;
 
 typedef unsigned long InterviewStringIndex;
 
-
-extern int free_camera_is_editor_open(void);
-
 static inline GXColor interview_get_debug_color(GXColor *array, InterviewIndex index) { return array[index]; }
 void interview_draw_debug(void) {
 
@@ -95087,7 +94268,6 @@ void interview_draw_debug(void) {
         }
     }
 }
-
 
 void interview_update_script(void) {
     InterviewScript *desc;
@@ -95215,8 +94395,6 @@ void interview_update_script(void) {
 }
 u32 interview_board_rand_state = 0xC7382A7EU;
 
-
-
 void interview_draw_script(void) {
     InterviewWork *globals = &interview_script_work;
     InterviewScript *script = globals->script;
@@ -95258,12 +94436,6 @@ void interview_draw_board(void) {
         interview_robs[0]->flags &= ~0x08000000;
     }
 }
-
-
-
-
-extern u32 interview_board_rand_state;
-extern u32 game_rand_seed;
 
 extern s32 sprite_draw_now(FontDrawPacket *);
 extern void *av_disp_reset_model_mtxs(AvModel *, void **);
@@ -95367,7 +94539,6 @@ void interview_draw_board_closeup(void) {
     }
 }
 
-
 void interview_update_clash_place(void) {
     InterviewWork *interview = &interview_script_work;
     InterviewScript *details = interview->script;
@@ -95391,7 +94562,6 @@ void interview_update_clash_place(void) {
         interview_robs[0]->rot_y = 0;
     }
 }
-
 
 void interview_raise_mike(InterviewWork *interview) {
     Rob *object = interview_robs[1];
@@ -95428,7 +94598,6 @@ void interview_chain_interviewer_motion(void *motion_name) {
             interview_mike_lower_pending = 0;
     }
 }
-
 
 void interview_blend_pilot_to_motion(u8 *motion_name, u8 wait_after, f32 blend_time) {
     Rob *object = interview_robs[0];
@@ -95482,8 +94651,6 @@ void interview_blend_pilot_to_motion(u8 *motion_name, u8 wait_after, f32 blend_t
     }
 }
 
-
-
 void interview_chain_pilot_motion(void *motion_name, f32 farg0) {
     Rob *object = interview_robs[0];
 
@@ -95505,7 +94672,6 @@ void interview_chain_pilot_motion(void *motion_name, f32 farg0) {
         interview_pilot_wait_pending = 0;
     }
 }
-
 
 void interview_lower_mike(InterviewWork *interview) {
     Rob *object = interview_robs[1];
@@ -95530,11 +94696,7 @@ void interview_lower_mike(InterviewWork *interview) {
     interview_mike_lower_pending = 1;
 }
 
-
 #include "sofdec/adxt.h"
-
-
-
 
 void interview_start_question_talk(InterviewWork *entry) {
     char buf[128];
@@ -95559,7 +94721,6 @@ void interview_start_question_talk(InterviewWork *entry) {
 }
 
 // Starts the talk of the pilot and the partners for the chosen question.
-
 
 void interview_start_answer_talk(InterviewWork *interview) {
     char name[0x80];
@@ -95594,8 +94755,6 @@ void interview_start_answer_talk(InterviewWork *interview) {
     sound_fade_flags &= ~0x2C;
     ADXT_SetOutVol(sound_streams->voice, interview_pilot_voice_volumes[pilot]);
 }
-
-
 
 void interview_start_reply_talk(InterviewWork *object) {
     InterviewScript *script;
@@ -95635,7 +94794,6 @@ void interview_start_reply_talk(InterviewWork *object) {
     ADXT_SetOutVol(sound_streams->voice, -20);
 }
 
-
 void interview_start_closing_talk(InterviewWork *object) {
     InterviewScript *script;
     const char *value;
@@ -95661,9 +94819,6 @@ void interview_start_closing_talk(InterviewWork *object) {
     rob_start_talk(interview_robs[1], value);
 }
 
-
-extern u32 game_rand_seed;
-
 void interview_start_script(InterviewWork *interview) {
     interview->frame = 0;
     interview->flags &= ~1;
@@ -95684,7 +94839,6 @@ void interview_stop_script(InterviewWork *self) {
     self->flags &= 1;
 }
 
-
 void mot_light_calc(void *context) {
 
     light_load_spec(&interview_light_pos.x);
@@ -95699,9 +94853,6 @@ void mot_light_calc(void *context) {
 
 void mot_light_disp(void *context) {
 }
-
-
-
 
 InterviewScript *interview_load_scripts(u32 car) {
     char buf[128];
@@ -95772,7 +94923,6 @@ InterviewScript *interview_load_scripts(u32 car) {
     return p;
 }
 
-
 void interview_start_camera(InterviewWork *interview) {
     Rob *state = interview_robs[0];
     InterviewCamera *child = &interview->camera;
@@ -95782,7 +94932,6 @@ void interview_start_camera(InterviewWork *interview) {
     child->chara_id = state->character;
     interview_start_camera_move(child);
 }
-
 
 static inline InterviewCameraMove *interview_get_camera_move(s32 set, s32 question, s32 index, u32 flag) {
     InterviewCameraMove *entry;
@@ -95840,7 +94989,6 @@ void interview_update_camera(InterviewWork *interview) {
     }
 }
 
-
 void interview_start_camera_move(InterviewCamera *child) {
     InterviewCameraKey from;
     InterviewScript *script;
@@ -95896,11 +95044,8 @@ void interview_start_camera_move(InterviewCamera *child) {
     child->roll = from.roll;
 }
 
-
 /* every .bss object above once, in order. Then retail .rodata 0x0-0x87, reusing the literals 1.0f (0x18),
  * 0.0f (0x20), 0.5f (0x3C), the int-to-float constants (0x60, 0x68) and 1.0 (0x80) in place */
-
-
 
 void interview_calc_camera(InterviewCamera *state) {
     InterviewCameraKey from;
@@ -95966,8 +95111,6 @@ void interview_calc_camera(InterviewCamera *state) {
     }
 }
 
-
-
 void interview_init_camera(void) {
     /* a local, so the negation stays a retail fneg of the pooled 1.2f */
     f32 z = 1.2f;
@@ -95985,7 +95128,6 @@ void interview_init_camera(void) {
     camera->pers = 30.0f;
     free_camera_set_marker_look(0.5f, 0.02f);
 }
-
 
 static inline f32 interview_clampf(f32 v, f32 lo, f32 hi) {
     if (v < lo) {
@@ -96105,9 +95247,7 @@ void interview_draw_thanks(f32 value) {
     SprToBuf(&params);
 }
 
-
 extern void sprite_draw_nine_slice_margins(void*, f32, f32, f32, f32, f32, f32);
-
 
 void interview_draw_subtitle_window(f32 x, f32 y, f32 width, f32 height) {
     FontDrawPacket params;
@@ -96129,9 +95269,6 @@ void interview_draw_subtitle_window(f32 x, f32 y, f32 width, f32 height) {
     }
 }
 
-
-
-
 void interview_draw_next_time(f32 value) {
     FontDrawPacket params;
 
@@ -96147,9 +95284,7 @@ void interview_draw_next_time(f32 value) {
     }
 }
 
-
 /* retail reads one byte (lbz), though symbols.txt types interview_master_class_new as 0x52 bytes */
-
 
 void interview_draw_diamond_cup_notice(f32 alpha) {
     FontDrawPacket packet;
@@ -96246,7 +95381,6 @@ void interview_draw_diamond_cup_notice(f32 alpha) {
 #endif
 }
 
-
 void interview_draw_master_class_notice(f32 alpha) {
     font_reset();
 #if VERSION == VERSION_PAL
@@ -96285,7 +95419,6 @@ void interview_draw_master_class_notice(f32 alpha) {
 #endif
 }
 
-
 // Draws the picture with the postal or web address, centred at x.
 void interview_draw_address(s16 x) {
     FontDrawPacket packet;
@@ -96300,7 +95433,6 @@ void interview_draw_address(s16 x) {
     packet.flags = 10;
     SprToBuf(&packet);
 }
-
 
 extern void sprite_add_mask(const FontDrawPacket *);
 extern void sprite_use_mask(void *);
@@ -96348,7 +95480,6 @@ void interview_draw_date_time(s16 x, s16 y) {
                    (s16)(time.hour - 12), time.min);
     }
 }
-
 
 void interview_draw_news_bar(void) {
     FontDrawPacket packet;
@@ -96456,9 +95587,6 @@ void interview_draw_news_bar(void) {
     }
     SprToBuf(&packet);
 }
-
-
-
 
 void interview_draw_scrolling_text(const char *text) {
     f32 width;

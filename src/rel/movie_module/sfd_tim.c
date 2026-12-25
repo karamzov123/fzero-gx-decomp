@@ -14,7 +14,6 @@ typedef struct SfdFrameTime {
     s32 scale;
 } SfdFrameTime;
 
-
 void sftim_Tc2Time59D(s32 rate, SfdTimeCode *timecode, s32 *value, s32 *scale);
 void sftim_Tc2Time29D(s32 rate, SfdTimeCode *timecode, s32 *value, s32 *scale);
 void sftim_Tc2Time23D(s32 rate, SfdTimeCode *timecode, s32 *value, s32 *scale);
@@ -22,7 +21,6 @@ void sftim_Tc2Time59N(s32 rate, SfdTimeCode *timecode, s32 *value, s32 *scale);
 void sftim_Tc2Time29N(s32 rate, SfdTimeCode *timecode, s32 *value, s32 *scale);
 void sftim_Tc2Time23N(s32 rate, SfdTimeCode *timecode, s32 *value, s32 *scale);
 void sftim_Tc2TimeN(s32 rate, SfdTimeCode *timecode, s32 *value, s32 *scale);
-extern int SFD_CmpTime(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale);
 s32 SFTIM_ChkRegularTime(SfdHandle *handle, s32 *value, s32 *scale);
 s32 sftim_GetTimeExtClock(SfdHandle *handle, s32 *value, s32 *scale);
 s32 sftim_GetTimeUfrm(SfdHandle *handle, s32 *value, s32 *scale);

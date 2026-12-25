@@ -25,17 +25,13 @@
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/background_api.h"
 
-
-
 void bg_fir_init_motes(BgFirWork *motes);
 void bg_fir_update_motes(BgFirWork *motes);
 void bg_fir_draw_motes(BgFirWork *obj);
 
-
 // bg_fir_load: empty in retail (single blr).
 void bg_fir_load(void) {
 }
-
 
 void bg_fir_init(void) {
     BgFirWork *motes = (BgFirWork *)current_background.work;
@@ -43,10 +39,8 @@ void bg_fir_init(void) {
     bg_fir_init_motes(motes);
 }
 
-
 void bg_fir_start(void) {
 }
-
 
 // Update the common background, then the motes (one view only).
 void bg_fir_update(void) {
@@ -59,10 +53,8 @@ void bg_fir_update(void) {
     }
 }
 
-
 void bg_fir_exit(void) {
 }
-
 
 void bg_fir_draw(void) {
     BgFirWork *obj = (BgFirWork *)current_background.work;
@@ -73,14 +65,8 @@ void bg_fir_draw(void) {
     }
 }
 
-
 void bg_fir_noop(void) {
 }
-
-
-extern u32 game_rand_seed;
-
-
 
 void bg_fir_init_motes(BgFirWork *motes) {
     s32 i;
@@ -115,10 +101,8 @@ void bg_fir_init_motes(BgFirWork *motes) {
     }
 }
 
-
 #include "game/vec3.h"
 
-extern u32 game_rand_seed;
 #include "mathutil_data.h"
 #include "game/scene_work.h"
 
@@ -218,20 +202,10 @@ void bg_fir_update_motes(BgFirWork *motes) {
     }
 }
 
-
-
 #ifndef GAME_MAIN_REL_CAMERA_TYPES_H
 #define GAME_MAIN_REL_CAMERA_TYPES_H
 
-
-
-
-
 #endif  // GAME_MAIN_REL_CAMERA_TYPES_H
-
-
-
-
 
 #ifdef __MWERKS__
 extern s16 mathutil_atan2(f32, f32);
@@ -243,8 +217,6 @@ extern void mathutil_mtxA_rotate_z(s16);
 #else
 extern void mathutil_mtxA_rotate_z(s32);
 #endif
-
-
 
 /* Eight dummy vertices that flush the previous draw state. */
 #define F65_DUMMY_QUADS()                                                   \
@@ -258,11 +230,6 @@ extern void mathutil_mtxA_rotate_z(s32);
 
 /* Byte view of the current colour: indexed access keeps &cur.g/&cur.b live. */
 #define CUR(i) (((u8 *)&cur)[i])
-
-
-
-
-
 
 /* fades from 1 by `rate` a frame once `speed` passes 1, down to `low` */
 static inline f32 bg_fir_calc_speed_fade(f32 speed, f32 rate, f32 low) {
@@ -467,11 +434,9 @@ void bg_fir_draw_motes(BgFirWork *obj) {
     }
 }
 
-
 s32 bg_fir_register_model(s32 kind, AvModelEntry *entry) {
     return 1;
 }
-
 
 s32 bg_fir_register_entry(s32 kind, CourseObject *object) {
     return 1;
