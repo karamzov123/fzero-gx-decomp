@@ -100,22 +100,22 @@ void pad_poll_raw(PADStatus *pads) {
     for (i = 0; i < 4; i++) {
         pad_si_types[i] = SIProbe(i);
         switch (pad_si_types[i]) {
-        case 0x08000000:
+        case SI_GC_STEERING:
             if (pad_wheel_handles[i] == LG_INVALID_HANDLE) {
                 LGOpen(i, &pad_wheel_handles[i]);
                 force_effect_init_wheel(pad_wheel_handles[i], i);
                 pad_controller_kinds[i] = 0;
             }
             break;
-        case 0x09000000:
-        case 0x88000000:
-        case 0x8B100000:
+        case SI_GC_CONTROLLER:
+        case SI_GC_RECEIVER:
+        case SI_GC_WAVEBIRD:
             if (pad_controller_kinds[i] != 1) {
                 pad_controller_kinds[i] = 1;
             }
             break;
         case 0x80:
-        case 0x8:
+        case SI_ERROR_NO_RESPONSE:
         default:
             if (pad_controller_kinds[i] != 0) {
                 if (pad_wheel_handles[i] != LG_INVALID_HANDLE) {

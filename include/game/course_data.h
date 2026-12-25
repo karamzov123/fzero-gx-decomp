@@ -193,9 +193,20 @@ typedef struct CourseObjectSkeleton {
     /* 0x0C */ CourseMotionRange *ranges;
 } CourseObjectSkeleton;
 
+/* CourseObject.flags */
+#define OBJECT_LAPS 0xE0  /* drawn only in some laps: background.lap_mask */
+#define OBJECT_TOWARD_VIEW 0x400  /* drawn nearer than it is */
+#define OBJECT_SKINNED 0x1000  /* loads a skeleton and its motions */
+#define OBJECT_MOVES 0x20000  /* keeps its last transform for the collision */
+#define OBJECT_TRIGGERED 0x40000  /* starts when a machine enters a trigger area */
+#define OBJECT_VISIBLE 0x800000  /* in this frame */
+#define OBJECT_MINE_HIT 0x20000000  /* a mine that a machine touched in this frame */
+#define OBJECT_MINE_SPENT 0x40000000  /* has gone off: burns like lava, another model */
+#define OBJECT_HIDDEN 0x80000000
+
 /* A placed object (0x40 bytes). */
 typedef struct CourseObject {
-    /* 0x00 */ u32 flags;
+    /* 0x00 */ u32 flags; /* OBJECT_*; the low bits choose the numbers of views */
     /* 0x04 */ u32 draw_area_mask;
     /* 0x08 */ CourseModelSet *models;
     /* 0x0C */ Vec3 pos;

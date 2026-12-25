@@ -3788,7 +3788,7 @@ u32 car_has_drifting_corner(u32 index) {
 
     car = &car_bodies[index];
     for (i = 0; i < 4; i++) {
-        if ((car->corners[i].flags & 0x4) != 0) {
+        if ((car->corners[i].flags & CORNER_SLIDING) != 0) {
             return 1;
         }
     }

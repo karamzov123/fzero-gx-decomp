@@ -172,6 +172,16 @@ void option_language_main(void);
 void option_language_exit(void);
 #endif
 
+/* option_pcust_state: the pages of the controller settings */
+#define PCUST_PRESS_A  0
+#define PCUST_LEAVE    1
+#define PCUST_LIST     2
+#define PCUST_BUTTON   3
+#define PCUST_WHEEL    4
+#define PCUST_DEFAULTS 5
+#define PCUST_ACCEPT   6
+#define PCUST_NO_PAD   7
+
 /* name_entry.c (the next translation unit of the module) */
 extern void option_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager, u8 port);
 s32 option_name_entry_update(void);
@@ -3145,14 +3155,14 @@ void option_pcust_draw_bindings(void) {
         option_pcust_drawn_row = option_pcust_row;
         option_blink_timer = 0;
     }
-    if ((u8)(option_pcust_state - 2) <= 2 || option_pcust_state == 5) {
+    if ((u8)(option_pcust_state - 2) <= 2 || option_pcust_state == PCUST_DEFAULTS) {
         if (option_pcust_row < 9) {
             y = 160.0 + 20.0 * (0.5 + option_pcust_row);
         } else {
             y = 10.0 + (160.0 + 20.0 * (0.5 + option_pcust_row));
         }
         width = VERSION_SELECT(500.0f, 536.0f, 400.0f);
-        if (option_pcust_state == 2) {
+        if (option_pcust_state == PCUST_LIST) {
             option_draw_cursor(320.0f, y, 0.1f, width, 0.0f, 0.8333333f);
         } else {
             option_draw_cursor_dim(320.0f, y, 0.1f, width, 0.0f, 0.8333333f);
@@ -3175,7 +3185,7 @@ void option_pcust_draw_bindings(void) {
             } else {
                 name = OPTION_ROW_TEXT(option_wheel_button_action_names[bit]);
             }
-            if (option_pcust_state == 3 && option_pcust_row == i) {
+            if (option_pcust_state == PCUST_BUTTON && option_pcust_row == i) {
                 font_set_vertex_callback_param(3.0f);
                 font_set_color((GXColor){0xD0, 0x80, 0x80, 0x00});
             }
@@ -3216,14 +3226,14 @@ void option_pcust_draw_bindings(void) {
                 font_set_z(0.05f);
             }
 #endif
-            if (option_pcust_state == 3 && option_pcust_row == i) {
+            if (option_pcust_state == PCUST_BUTTON && option_pcust_row == i) {
                 font_set_vertex_callback_param(5.0f);
                 font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
             }
         } else if (i == 9) {
             if (kind == 1) {
                 sel = 1;
-            } else if (option_pcust_state == 4) {
+            } else if (option_pcust_state == PCUST_WHEEL) {
                 sel = option_pcust_confirm_cursor;
             } else {
                 sel = 1 - option_pcust_wheel_steering_choice;
@@ -3233,7 +3243,7 @@ void option_pcust_draw_bindings(void) {
             if (kind == 1) {
                 static const GXColor c = {0x80, 0x80, 0x80, 0x00};
                 font_set_color(c);
-            } else if (option_pcust_state == 4 && option_pcust_row == i) {
+            } else if (option_pcust_state == PCUST_WHEEL && option_pcust_row == i) {
                 font_set_vertex_callback_param(3.0f);
                 font_set_color((GXColor){0xD0, 0x80, 0x80, 0x00});
             }
@@ -3250,7 +3260,7 @@ void option_pcust_draw_bindings(void) {
 #else
             font_printf("%s\x81\x63%s", option_captions_ax_controls[main_language], option_captions_on_off[sel][main_language]);
 #endif
-            if (kind == 1 || (option_pcust_state == 4 && option_pcust_row == i)) {
+            if (kind == 1 || (option_pcust_state == PCUST_WHEEL && option_pcust_row == i)) {
                 font_set_vertex_callback_param(5.0f);
                 font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
             }
@@ -3277,7 +3287,7 @@ void option_pcust_draw_bindings(void) {
             }
         } else if (i == 10) {
             font_set_pos(VERSION_SELECT(62.0f, 32.0f, 100.0f), 370.0f);
-            if (option_pcust_state == 5 && option_pcust_row == i) {
+            if (option_pcust_state == PCUST_DEFAULTS && option_pcust_row == i) {
                 font_set_vertex_callback_param(3.0f);
                 font_set_color((GXColor){0xD0, 0x80, 0x80, 0x00});
             }
@@ -3289,7 +3299,7 @@ void option_pcust_draw_bindings(void) {
 #endif
             font_print(option_captions_default_settings[main_language]);
 #endif
-            if (option_pcust_state == 5 && option_pcust_row == i) {
+            if (option_pcust_state == PCUST_DEFAULTS && option_pcust_row == i) {
                 font_set_vertex_callback_param(5.0f);
                 font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
             }
@@ -3681,14 +3691,14 @@ void option_pcust_disp(void *context) {
     font_set_align(TEXT_CENTER);
     OPTION_FONT_SHADOW();
     switch (option_pcust_state) {
-    case 0:
+    case PCUST_PRESS_A:
         flags = OPTION_GUIDE_A;
         str = option_captions_press_a_to_adjust[main_language];
         font_set_vertex_callback(sprite_outline_callback);
         font_set_vertex_callback_param(5.0f);
         option_draw_title(240.0f, 0.8f, option_captions_customize_controller[main_language]);
         break;
-    case 1:
+    case PCUST_LEAVE:
         if (option_pcust_changed == 0) {
             flags = 0;
             str = option_captions_please_wait[main_language];
@@ -3698,30 +3708,30 @@ void option_pcust_disp(void *context) {
             option_draw_confirm(option_pcust_confirm_cursor & 1, option_captions_save_changes[main_language]);
         }
         break;
-    case 2:
+    case PCUST_LIST:
         flags = OPTION_GUIDE_A;
         str = option_captions_choose_up_down[main_language];
         option_pcust_draw_bindings();
         break;
-    case 3:
-    case 4:
+    case PCUST_BUTTON:
+    case PCUST_WHEEL:
         flags = OPTION_GUIDE_AB;
         str = option_captions_change_controls[main_language];
         option_pcust_draw_bindings();
         break;
-    case 5:
+    case PCUST_DEFAULTS:
         flags = OPTION_GUIDE_AB;
         str = option_captions_choose_up_down[main_language];
         option_draw_confirm(option_pcust_confirm_cursor, option_captions_return_to_defaults[main_language]);
         option_pcust_draw_bindings();
         break;
-    case 6:
+    case PCUST_ACCEPT:
         flags = OPTION_GUIDE_AB;
         str = option_captions_choose_up_down[main_language];
         option_draw_confirm(option_pcust_confirm_cursor, option_captions_is_this_ok[main_language]);
         option_pcust_draw_bindings();
         break;
-    case 7:
+    case PCUST_NO_PAD:
         count = option_pcust_port;
         str = "";
         flags = 0;
@@ -3742,8 +3752,8 @@ void option_pcust_init(void) {
     option_disp_event = event_set("option_pcust_disp", option_pcust_disp, 0, 5);
     mem_util_copy(option_pcust_saved_config, pad_configs, sizeof(option_pcust_saved_config));
     memcpy(option_pcust_saved_wheel_settings, pad_wheel_steering_settings, sizeof(option_pcust_saved_wheel_settings));
-    option_pcust_state = 0;
-    option_pcust_next_state = 255;
+    option_pcust_state = PCUST_PRESS_A;
+    option_pcust_next_state = 0xFF;
     option_pcust_port = 0;
     option_pcust_changed = 0;
     option_next_submode = 0;
@@ -3826,11 +3836,11 @@ void option_pcust_main(void) {
         option_pcust_next_state = 0xFF;
     }
     switch (option_pcust_state) {
-    case 0:
+    case PCUST_PRESS_A:
         if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
             sound_se_play(SE_MENU_CANCEL);
             option_pcust_confirm_cursor = 0;
-            option_pcust_state = 1;
+            option_pcust_state = PCUST_LEAVE;
             return;
         }
         for (i = 0; i < 4; i++) {
@@ -3839,14 +3849,14 @@ void option_pcust_main(void) {
                 port = i;
                 option_pcust_row = 0;
                 option_pcust_port = i;
-                option_pcust_next_state = 2;
+                option_pcust_next_state = PCUST_LIST;
                 mem_util_copy(option_pcust_configs, pad_configs[port], sizeof(option_pcust_configs));
                 option_pcust_wheel_steering_choice = pad_wheel_steering_settings[port];
                 return;
             }
         }
         break;
-    case 1:
+    case PCUST_LEAVE:
         if (option_pcust_changed == 0) {
             option_next_submode = SMD_OPTION_CTRL_MENU;
             fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
@@ -3855,7 +3865,7 @@ void option_pcust_main(void) {
         option_pcust_confirm_cursor = option_step_selection(option_pcust_confirm_cursor, 0, 1, -1, 1);
         if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
             sound_se_play(SE_MENU_CANCEL);
-            option_pcust_next_state = 0;
+            option_pcust_next_state = PCUST_PRESS_A;
             return;
         }
         if (!PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
@@ -3863,12 +3873,12 @@ void option_pcust_main(void) {
         }
         sound_se_play(SE_MENU_DECIDE);
         switch (option_pcust_confirm_cursor) {
-        case 0:
+        case PCUST_PRESS_A:
             option_needs_save = 1;
             mem_util_copy(memcard_game_data.pad_cfg, pad_configs, sizeof(pad_configs));
             memcpy(memcard_game_data.wheel_steering_settings, pad_wheel_steering_settings, sizeof(pad_wheel_steering_settings));
             break;
-        case 1:
+        case PCUST_LEAVE:
             option_pcust_changed = 0;
             mem_util_copy(pad_configs, option_pcust_saved_config, sizeof(pad_configs));
             memcpy(pad_wheel_steering_settings, option_pcust_saved_wheel_settings, sizeof(pad_wheel_steering_settings));
@@ -3882,9 +3892,9 @@ void option_pcust_main(void) {
             fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
         }
         break;
-    case 2:
-        if (pad_si_types[option_pcust_port] & 0x48) {
-            option_pcust_next_state = 7;
+    case PCUST_LIST:
+        if (pad_si_types[option_pcust_port] & (SI_ERROR_NO_RESPONSE | SI_ERROR_UNKNOWN)) {
+            option_pcust_next_state = PCUST_NO_PAD;
             return;
         }
         old = option_pcust_row;
@@ -3900,37 +3910,37 @@ void option_pcust_main(void) {
             sound_se_play(SE_MENU_DECIDE);
             if (option_pcust_row == 10) {
                 option_pcust_confirm_cursor = 1;
-                option_pcust_next_state = 5;
+                option_pcust_next_state = PCUST_DEFAULTS;
                 return;
             }
             if (option_pcust_row == 9) {
                 option_pcust_confirm_cursor = 1 - option_pcust_wheel_steering_choice;
-                option_pcust_next_state = 4;
+                option_pcust_next_state = PCUST_WHEEL;
                 return;
             }
             option_pcust_controller_kind = pad_get_controller_kind(option_pcust_port);
             option_pcust_binding_bit = option_pcust_config_get_bit(option_pcust_configs, option_pcust_controller_kind, option_pcust_row);
-            option_pcust_next_state = 3;
+            option_pcust_next_state = PCUST_BUTTON;
             return;
         }
         if (PAD_BIT(pad_buttons[option_pcust_port].pressed.buttons, PAD_B)) {
             sound_se_play(SE_MENU_CANCEL);
             if (memcmp(option_pcust_configs, pad_configs[option_pcust_port], sizeof(option_pcust_configs)) == 0 &&
                 option_pcust_wheel_steering_choice == pad_wheel_steering_settings[option_pcust_port]) {
-                option_pcust_next_state = 0;
+                option_pcust_next_state = PCUST_PRESS_A;
                 return;
             }
             option_pcust_confirm_cursor = 0;
-            option_pcust_next_state = 6;
+            option_pcust_next_state = PCUST_ACCEPT;
             return;
         }
         break;
-    case 3:
-        if (pad_si_types[option_pcust_port] & 0x48) {
+    case PCUST_BUTTON:
+        if (pad_si_types[option_pcust_port] & (SI_ERROR_NO_RESPONSE | SI_ERROR_UNKNOWN)) {
             if (option_pcust_row != 10 && option_pcust_row != 9) {
                 opt_cfg_set_bit(option_pcust_configs, option_pcust_controller_kind, option_pcust_row, option_pcust_binding_bit);
             }
-            option_pcust_next_state = 7;
+            option_pcust_next_state = PCUST_NO_PAD;
             return;
         }
         type = pad_get_controller_kind(option_pcust_port);
@@ -3977,17 +3987,17 @@ void option_pcust_main(void) {
         if (PAD_BIT(pad_buttons[option_pcust_port].pressed.buttons, PAD_B)) {
             sound_se_play(SE_MENU_CANCEL);
             opt_cfg_set_bit(option_pcust_configs, type, option_pcust_row, option_pcust_binding_bit);
-            option_pcust_next_state = 2;
+            option_pcust_next_state = PCUST_LIST;
             return;
         }
         if (PAD_BIT(pad_buttons[option_pcust_port].pressed.buttons, PAD_A)) {
             sound_se_play(SE_MENU_DECIDE);
-            option_pcust_next_state = 2;
+            option_pcust_next_state = PCUST_LIST;
         }
         break;
-    case 4:
-        if (pad_si_types[option_pcust_port] & 0x48) {
-            option_pcust_next_state = 7;
+    case PCUST_WHEEL:
+        if (pad_si_types[option_pcust_port] & (SI_ERROR_NO_RESPONSE | SI_ERROR_UNKNOWN)) {
+            option_pcust_next_state = PCUST_NO_PAD;
             return;
         }
         if ((PAD_BIT(pad_buttons[option_pcust_port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[option_pcust_port].repeat.analog, PAD_STICK_LEFT)) && option_pcust_confirm_cursor == 1) {
@@ -3999,18 +4009,18 @@ void option_pcust_main(void) {
         }
         if (PAD_BIT(pad_buttons[option_pcust_port].pressed.buttons, PAD_B)) {
             sound_se_play(SE_MENU_CANCEL);
-            option_pcust_next_state = 2;
+            option_pcust_next_state = PCUST_LIST;
             return;
         }
         if (PAD_BIT(pad_buttons[option_pcust_port].pressed.buttons, PAD_A)) {
             sound_se_play(SE_MENU_DECIDE);
             option_pcust_wheel_steering_choice = 1 - option_pcust_confirm_cursor;
-            option_pcust_next_state = 2;
+            option_pcust_next_state = PCUST_LIST;
         }
         break;
-    case 5:
-        if (pad_si_types[option_pcust_port] & 0x48) {
-            option_pcust_next_state = 7;
+    case PCUST_DEFAULTS:
+        if (pad_si_types[option_pcust_port] & (SI_ERROR_NO_RESPONSE | SI_ERROR_UNKNOWN)) {
+            option_pcust_next_state = PCUST_NO_PAD;
             return;
         }
         if ((PAD_BIT(pad_buttons[option_pcust_port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[option_pcust_port].repeat.analog, PAD_STICK_LEFT)) && option_pcust_confirm_cursor == 1) {
@@ -4022,7 +4032,7 @@ void option_pcust_main(void) {
         }
         if (PAD_BIT(pad_buttons[option_pcust_port].pressed.buttons, PAD_B)) {
             sound_se_play(SE_MENU_CANCEL);
-            option_pcust_next_state = 2;
+            option_pcust_next_state = PCUST_LIST;
             return;
         }
         if (PAD_BIT(pad_buttons[option_pcust_port].pressed.buttons, PAD_A)) {
@@ -4034,18 +4044,18 @@ void option_pcust_main(void) {
                     option_pcust_wheel_steering_choice = 1;
                 }
             }
-            option_pcust_next_state = 2;
+            option_pcust_next_state = PCUST_LIST;
         }
         break;
-    case 6:
-        if (pad_si_types[option_pcust_port] & 0x48) {
-            option_pcust_next_state = 7;
+    case PCUST_ACCEPT:
+        if (pad_si_types[option_pcust_port] & (SI_ERROR_NO_RESPONSE | SI_ERROR_UNKNOWN)) {
+            option_pcust_next_state = PCUST_NO_PAD;
             return;
         }
         option_pcust_confirm_cursor = option_step_selection(option_pcust_confirm_cursor, 0, 1, option_pcust_port, 1);
         if (PAD_BIT(pad_buttons[option_pcust_port].pressed.buttons, PAD_B)) {
             sound_se_play(SE_MENU_CANCEL);
-            option_pcust_next_state = 2;
+            option_pcust_next_state = PCUST_LIST;
             return;
         }
         if (PAD_BIT(pad_buttons[option_pcust_port].pressed.buttons, PAD_A)) {
@@ -4056,21 +4066,21 @@ void option_pcust_main(void) {
                 pad_wheel_steering_settings[port] = option_pcust_wheel_steering_choice;
                 option_pcust_changed = 1;
             }
-            option_pcust_next_state = 0;
+            option_pcust_next_state = PCUST_PRESS_A;
         }
         break;
-    case 7:
+    case PCUST_NO_PAD:
         v = pad_si_types[option_pcust_port];
-        if (v & 0x48) {
+        if (v & (SI_ERROR_NO_RESPONSE | SI_ERROR_UNKNOWN)) {
             if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_A)) {
                 sound_se_play(SE_MENU_DECIDE);
-                option_pcust_state = 0;
+                option_pcust_state = PCUST_PRESS_A;
             }
             return;
         }
-        if (v == 0x09000000 || v == 0x88000000 || v == 0x8B100000 || v == 0x08000000) {
+        if (v == SI_GC_CONTROLLER || v == SI_GC_RECEIVER || v == SI_GC_WAVEBIRD || v == SI_GC_STEERING) {
             sound_se_play(SE_MENU_DECIDE);
-            option_pcust_state = 2;
+            option_pcust_state = PCUST_LIST;
         }
         break;
     }

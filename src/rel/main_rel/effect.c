@@ -497,11 +497,11 @@ void Effect(void *context) {
         effect_car_water_count = 0;
         timer_slot_start(9);
         for (count = 0xbe; count > 0; count--) {
-            if (entry->state != 0) {
+            if (entry->state != EFFECT_FREE) {
                 entry->timer -= 1;
-                if (entry->timer == 0 || entry->state == 3) {
+                if (entry->timer == 0 || entry->state == EFFECT_REMOVE) {
                     effect_exit_funcs[entry->type](entry);
-                    entry->state = 0;
+                    entry->state = EFFECT_FREE;
                 } else {
                     entry->prev_pos = entry->pos;
                     effect_update_funcs[entry->type](entry);
@@ -511,11 +511,11 @@ void Effect(void *context) {
         }
         entry = effect_pool2;
         for (count = 0xc8; count > 0; count--) {
-            if (entry->state != 0) {
+            if (entry->state != EFFECT_FREE) {
                 entry->timer -= 1;
-                if (entry->timer == 0 || entry->state == 3) {
+                if (entry->timer == 0 || entry->state == EFFECT_REMOVE) {
                     effect_exit_funcs[entry->type](entry);
-                    entry->state = 0;
+                    entry->state = EFFECT_FREE;
                 } else {
                     entry->prev_pos = entry->pos;
                     effect_update_funcs[entry->type](entry);
@@ -541,7 +541,7 @@ void effect_exit(void) {
     obj = effect_pool;
     index = 0;
     for (count = 0xbe; count > 0; count--, obj += 1) {
-        if (obj->state != 0) {
+        if (obj->state != EFFECT_FREE) {
             callback = effect_exit_funcs[obj->type];
             callback(obj);
             obj->state = index;
@@ -551,7 +551,7 @@ void effect_exit(void) {
     obj = effect_pool2;
     index = 0;
     for (count = 0xc8; count > 0; count--, obj += 1) {
-        if (obj->state != 0) {
+        if (obj->state != EFFECT_FREE) {
             callback = effect_exit_funcs[obj->type];
             callback(obj);
             obj->state = index;
@@ -594,7 +594,7 @@ void EffectDisp(void *context) {
     entry = effect_pool;
     if ((camera_get_current_view_flags() & 0x80000000) == 0) {
         for (count = 0xbe; count > 0; entry++, count--) {
-            if (entry->state != 0) {
+            if (entry->state != EFFECT_FREE) {
                 if ((entry->view_count_mask & mask) != 0) {
                     if ((entry->flags & 0x80000000) == 0) {
                         effect_draw_funcs[entry->type](entry);
@@ -604,7 +604,7 @@ void EffectDisp(void *context) {
         }
         entry = effect_pool2;
         for (count = 0xc8; count > 0; entry++, count--) {
-            if (entry->state != 0) {
+            if (entry->state != EFFECT_FREE) {
                 if ((entry->view_count_mask & mask) != 0) {
                     if ((entry->flags & 0x80000000) == 0) {
                         effect_draw_funcs[entry->type](entry);
@@ -614,12 +614,12 @@ void EffectDisp(void *context) {
         }
     } else {
         for (count = 0xbe; count > 0; entry++, count--) {
-            if (entry->state != 0) {
+            if (entry->state != EFFECT_FREE) {
                 if ((entry->view_count_mask & mask) != 0) {
                     if ((entry->flags & 0x80000000) == 0) {
                         if ((entry->flags & 0x08000000) != 0) {
                             effect_exit_funcs[entry->type](entry);
-                            entry->state = 0;
+                            entry->state = EFFECT_FREE;
                         } else {
                             if ((entry->flags & 0x70000000) != 0) {
                                 entry->prev_pos = entry->pos;
@@ -635,12 +635,12 @@ void EffectDisp(void *context) {
         }
         entry = effect_pool2;
         for (count = 0xc8; count > 0; entry++, count--) {
-            if (entry->state != 0) {
+            if (entry->state != EFFECT_FREE) {
                 if ((entry->view_count_mask & mask) != 0) {
                     if ((entry->flags & 0x80000000) == 0) {
                         if ((entry->flags & 0x08000000) != 0) {
                             effect_exit_funcs[entry->type](entry);
-                            entry->state = 0;
+                            entry->state = EFFECT_FREE;
                         } else {
                             if ((entry->flags & 0x70000000) != 0) {
                                 entry->prev_pos = entry->pos;
@@ -675,7 +675,7 @@ void EffectDispBefore(void *context) {
     count = 0xBE;
     effect = effect_pool;
     do {
-        if ((effect->type == ET_HBOARD_PLANE) && (effect->state != 0) && ((s32) effect->view_count_mask != 0) && !(effect->flags & 0x80000000)) {
+        if ((effect->type == ET_HBOARD_PLANE) && (effect->state != EFFECT_FREE) && ((s32) effect->view_count_mask != 0) && !(effect->flags & 0x80000000)) {
             effect_draw_hboard_plane_distort_tex(effect);
         }
         count -= 1;
@@ -684,7 +684,7 @@ void EffectDispBefore(void *context) {
     remaining = 0xC8;
     effect2 = effect_pool2;
     do {
-        if ((effect2->type == ET_HBOARD_PLANE) && (effect2->state != 0) && ((s32) effect2->view_count_mask != 0) && !(effect2->flags & 0x80000000)) {
+        if ((effect2->type == ET_HBOARD_PLANE) && (effect2->state != EFFECT_FREE) && ((s32) effect2->view_count_mask != 0) && !(effect2->flags & 0x80000000)) {
             effect_draw_hboard_plane_distort_tex(effect2);
         }
         remaining -= 1;
@@ -707,7 +707,7 @@ void EffectDispAfter(void *context) {
         count = 190;
         do {
             if (entry->type == ET_HBOARD_PLANE &&
-                entry->state != 0 &&
+                entry->state != EFFECT_FREE &&
                 entry->view_count_mask != (s16)0 &&
                 (entry->flags & ~0x7fffffff) == 0) {
                 effect_draw_hboard_plane_distort_ring(entry);
@@ -720,7 +720,7 @@ void EffectDispAfter(void *context) {
         count = 200;
         do {
             if (entry->type == ET_HBOARD_PLANE &&
-                entry->state != 0 &&
+                entry->state != EFFECT_FREE &&
                 entry->view_count_mask != (s16)0 &&
                 (entry->flags & ~0x7fffffff) == 0) {
                 effect_draw_hboard_plane_distort_ring(entry);
@@ -746,8 +746,8 @@ static inline s32 effect_alloc_slot(void) {
     s32 i;
 
     for (i = 0; i < 190; i++, p++) {
-        if (p->state == 0) {
-            p->state = 1;
+        if (p->state == EFFECT_FREE) {
+            p->state = EFFECT_NEW;
             return i;
         }
     }
@@ -767,7 +767,7 @@ s16 effect_spawn(const EffectObject *source) {
     }
     entry = effect_pool + i;
     memcpy(entry, source, sizeof(*entry));
-    entry->state = 1;
+    entry->state = EFFECT_NEW;
     entry->index = i;
     effect_init_funcs[entry->type](entry);
     entry->serial = effect_next_serial;
@@ -804,8 +804,8 @@ s16 effect_spawn_for_car_pool2(EffectObject *source) {
 
     obj = effect_pool2;
     for (i = 0; i < 0xbe; i++, obj++) {
-        if (obj->state == 0) {
-            obj->state = 1;
+        if (obj->state == EFFECT_FREE) {
+            obj->state = EFFECT_NEW;
             // Skip the exhaustion path when a free slot is found.
             goto slot_found;
         }
@@ -818,7 +818,7 @@ slot_found:
 
     obj = effect_pool2 + i;
     memcpy(obj, source, sizeof(EffectObject));
-    obj->state = 1;
+    obj->state = EFFECT_NEW;
     obj->index = i;
     effect_init_funcs[obj->type](obj);
     obj->serial = effect_next_serial;
@@ -883,7 +883,7 @@ void effect_reset(void) {
     effect = effects;
     count = 0xbe;
     for (; count > 0; count--, effect++) {
-        if (effect->state != 0) {
+        if (effect->state != EFFECT_FREE) {
             if (effect->type == ET_CAR_EFFECT) {
                 mem_util_set(&buffer1, 0, sizeof(buffer1));
                 buffer1.serial = effect->serial;
@@ -896,7 +896,7 @@ void effect_reset(void) {
                 mem_util_set(effect, 0, sizeof(EffectObject));
                 mem_util_copy(effect, &buffer1, sizeof(buffer1));
             } else if (effect->type != ET_CAR_COLIP) {
-                effect->state = 3;
+                effect->state = EFFECT_REMOVE;
                 effect->flags |= 1 << 31;
             }
         }
@@ -906,7 +906,7 @@ void effect_reset(void) {
     effect = effects;
     count = 0xc8;
     for (; count > 0; count--, effect++) {
-        if (effect->state != 0) {
+        if (effect->state != EFFECT_FREE) {
             if (effect->type == ET_CAR_EFFECT) {
                 mem_util_set(&buffer2, 0, sizeof(buffer2));
                 buffer2.serial = effect->serial;
@@ -919,7 +919,7 @@ void effect_reset(void) {
                 mem_util_set(effect, 0, sizeof(EffectObject));
                 mem_util_copy(effect, &buffer2, sizeof(buffer2));
             } else if (effect->type != ET_CAR_COLIP) {
-                effect->state = 3;
+                effect->state = EFFECT_REMOVE;
                 effect->flags |= 1 << 31;
             }
         }
@@ -1263,7 +1263,7 @@ void effect_update_car_thunder01(EffectObject *effect) {
     dist = mathutil_sqrt(mathutil_vec_distance_sq((Vec3 *)coords, &effect->pos));
 
     if (dist > 40.0f) {
-        effect->state = 3;
+        effect->state = EFFECT_REMOVE;
     } else if (dist > 20.0f) {
         effect->intensity *= 0.05f * (dist - 20.0f);
     }
@@ -1766,7 +1766,7 @@ void effect_init_car_front_thunder(EffectObject *obj) {
 
 /* fzgx:begin effect_update_car_front_thunder */
 void effect_update_car_front_thunder(EffectObject *effect) {
-    effect->state = 2;
+    effect->state = EFFECT_ACTIVE;
     if (effect->timer <= effect->per_type_int) {
         effect->per_type_short_a += 2;
         if (effect->per_type_short_a >= 14) {
@@ -1919,7 +1919,7 @@ void effect_init_car_front_thunder_out(EffectObject *effect) {
 
 /* fzgx:begin effect_update_car_front_thunder_out */
 void effect_update_car_front_thunder_out(EffectObject *effect) {
-    effect->state = 2;
+    effect->state = EFFECT_ACTIVE;
     effect->per_type_short_a += 2;
     if (effect->per_type_short_a >= 15) {
     effect->per_type_short_a = 15;
@@ -2213,13 +2213,13 @@ void effect_init_car_smoke(EffectObject *obj) {
 void effect_update_car_smoke(EffectObject *effect) {
     f32 t;
     s32 n;
-    effect->state = 2;
+    effect->state = EFFECT_ACTIVE;
     effect_smoke_count += 1;
     if (effect_smoke_count > 150) {
-        effect->state = 3;
+        effect->state = EFFECT_REMOVE;
     }
     if (camera_is_sphere_visible(&effect->pos.x, effect->scale) == 0) {
-        effect->state = 3;
+        effect->state = EFFECT_REMOVE;
     }
     t = 1.0f - effect->drag;
     effect->vel.x *= t;
@@ -2428,13 +2428,13 @@ void effect_update_car_spark(EffectObject *obj) {
     f32 len;
     f32 spin;
 
-    obj->state = 2;
+    obj->state = EFFECT_ACTIVE;
     if (obj->model != 0) {
         if (++effect_spark_leaf_count > 200) {
-            obj->state = 3;
+            obj->state = EFFECT_REMOVE;
         }
         if (camera_is_sphere_visible(&obj->pos, 4.0f) == 0) {
-            obj->state = 3;
+            obj->state = EFFECT_REMOVE;
         }
         obj->vel.y += -0.06f;
         mathutil_mtxA_from_rotate_y(obj->rot.y);
@@ -2741,7 +2741,7 @@ void effect_update_car_thunder02(EffectObject *effect) {
     if (!active) {
         t = mathutil_sqrt(mathutil_vec_distance_sq(&pos, &effect->end));
         if (t > 50.0f)
-            effect->state = 3;
+            effect->state = EFFECT_REMOVE;
         else if (t > 10.0f)
             fade_color(&effect->color, 0.025f * (t - 10.0f));
     }
@@ -3452,10 +3452,10 @@ void effect_update_car_leaf(EffectObject *obj) {
     f32 k;
 
     if (++effect_spark_leaf_count > 200) {
-        obj->state = 3;
+        obj->state = EFFECT_REMOVE;
     }
     if (camera_is_sphere_visible(&obj->pos, 4.0f) == 0) {
-        obj->state = 3;
+        obj->state = EFFECT_REMOVE;
     }
 
     obj->vel.x = obj->vel.x + (0.003 * grav->x);
@@ -4307,9 +4307,9 @@ void effect_update_car_water(EffectObject *effect) {
     GravityDir *grav = effect_gravity_dir_ptr;
     f32 factor;
     if ((s32)++effect_car_water_count > 50)
-        effect->state = 3;
+        effect->state = EFFECT_REMOVE;
     if (camera_is_sphere_visible(&effect->pos.x, 1.0f) == 0)
-        effect->state = 3;
+        effect->state = EFFECT_REMOVE;
     {
         effect->vel.x += 0.03 * grav->x;
         effect->vel.y += 0.03 * grav->y;
@@ -4408,13 +4408,13 @@ void effect_init_car_water_smoke(EffectObject *obj) {
 void effect_update_car_water_smoke(EffectObject *effect) {
     f32 t;
     s32 n;
-    effect->state = 2;
+    effect->state = EFFECT_ACTIVE;
     effect_smoke_count += 1;
     if (effect_smoke_count > 150) {
-        effect->state = 3;
+        effect->state = EFFECT_REMOVE;
     }
     if (camera_is_sphere_visible(&effect->pos.x, effect->scale) == 0) {
-        effect->state = 3;
+        effect->state = EFFECT_REMOVE;
     }
     t = 1.0f - effect->drag;
     effect->vel.x *= t;

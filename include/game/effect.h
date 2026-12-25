@@ -77,6 +77,12 @@ enum {
     ET_TMP024,
 };
 
+/* EffectObject.state */
+#define EFFECT_FREE 0
+#define EFFECT_NEW 1
+#define EFFECT_ACTIVE 2
+#define EFFECT_REMOVE 3  /* the next update removes it */
+
 /* An effect (0xE8 bytes). Spawners clear one on the stack, fill it and pass it to effect_spawn, effect_spawn_for_car or effect_spawn_for_car_pool2,
  * which copy it into one of effect.c's two arrays; the handlers of its type then update and draw it. Members without a
  * name are used differently by different handlers. */

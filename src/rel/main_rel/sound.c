@@ -2956,10 +2956,10 @@ u8 sound_calc_car_volume_and_pan(u32 index, s8 *pan, s8 *span, u8 *vol) {
 /* Number of the car's four units with bit 2 set. */
 #define SOUND_COUNT_DRIFT_CORNERS(n, car)                                   \
     n = 0;                                                         \
-    if ((((CarBody *)(car))->corners[0].flags & 0x4) != 0) { n = 1; } \
-    if ((((CarBody *)(car))->corners[1].flags & 0x4) != 0) { n++; }   \
-    if ((((CarBody *)(car))->corners[2].flags & 0x4) != 0) { n++; }   \
-    if ((((CarBody *)(car))->corners[3].flags & 0x4) != 0) { n++; }
+    if ((((CarBody *)(car))->corners[0].flags & CORNER_SLIDING) != 0) { n = 1; } \
+    if ((((CarBody *)(car))->corners[1].flags & CORNER_SLIDING) != 0) { n++; }   \
+    if ((((CarBody *)(car))->corners[2].flags & CORNER_SLIDING) != 0) { n++; }   \
+    if ((((CarBody *)(car))->corners[3].flags & CORNER_SLIDING) != 0) { n++; }
 
 void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u32 volume) {
 #if VERSION == VERSION_JPN
@@ -3013,7 +3013,7 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
                 point_count = 0;
                 car_body = car_get_body(car_id);
                 for (point = 0; point < 4; point++) {
-                    if ((car_body->corners[point].flags & 0x4) != 0) {
+                    if ((car_body->corners[point].flags & CORNER_SLIDING) != 0) {
                         point_count++;
                     }
                 }

@@ -868,7 +868,7 @@ void effect_car_spawn_thunder01(EffectObject *car_addr, Vec3 *ground_normal) {
     mathutil_mtxA_set_translate(&car->pos);
     count = 4;
     do {
-        if (!(wheel->flags & 2)) {
+        if (!(wheel->flags & CORNER_LIFTED)) {
             effect.pos = wheel->contact;
             mathutil_mtxA_rigid_inv_tf_point(&effect.pos, &effect.pos);
             effect.pos.x *= 2.0;
@@ -966,7 +966,7 @@ void effect_car_spawn_drift_ptcl(EffectObject *car, Vec3 *normal) {
     for (n = 4; n > 0; n--, corner++) {
         flags = corner->flags;
         flip = 0;
-        if ((flags & 2) != 0 || (flags & 4) == 0) continue;
+        if ((flags & CORNER_LIFTED) != 0 || (flags & CORNER_SLIDING) == 0) continue;
         d->x = corner->contact.x - corner->prev_pos.x;
         d->y = corner->contact.y - corner->prev_pos.y;
         d->z = corner->contact.z - corner->prev_pos.z;
@@ -1139,7 +1139,7 @@ void effect_car_spawn_jump_ptcl(EffectObject *car, Vec3 *side) {
     {
     n = 4;
     do {
-    if ((corner->flags & 0x2) == 0) {
+    if ((corner->flags & CORNER_LIFTED) == 0) {
     car_vel_x = car->vel.x;
     car_vel_y = car->vel.y;
     car_vel_z = car->vel.z;
@@ -1968,7 +1968,7 @@ void effect_car_spawn_water_jump_ptcl(EffectObject *car, Vec3 *side) {
     corner = &body->corners[0];
     n = 4;
     do {
-    if ((corner->flags & 0x2) == 0) {
+    if ((corner->flags & CORNER_LIFTED) == 0) {
     car_vel_x = car->vel.x;
     car_vel_y = car->vel.y;
     car_vel_z = car->vel.z;

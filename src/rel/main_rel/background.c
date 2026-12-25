@@ -1303,9 +1303,9 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
         s32 n;
 
         for (n = 0; n < count; n++) {
-            obj->flags &= ~0x60000000;
+            obj->flags &= ~(OBJECT_MINE_HIT | OBJECT_MINE_SPENT);
             anim = obj->anim;
-            if (anim && (obj->flags & 0x40000)) {
+            if (anim && (obj->flags & OBJECT_TRIGGERED)) {
                 anim->frame[0] = anim->frame[1] = anim->frame[2] = anim->frame[3] = -1;
             }
             list = obj->skeleton;
@@ -1323,22 +1323,22 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
     }
 
     for (i = 0; i < count; i++, obj++) {
-        if (count != 1 && (obj->flags & 0x20000)) {
+        if (count != 1 && (obj->flags & OBJECT_MOVES)) {
             mesh = obj->models->mesh;
             background_copy_object_transform(obj);
-            if (obj->flags & 0x20000000) {
-                obj->flags &= ~0x20000000;
-                obj->flags |= 0x40000000;
+            if (obj->flags & OBJECT_MINE_HIT) {
+                obj->flags &= ~OBJECT_MINE_HIT;
+                obj->flags |= OBJECT_MINE_SPENT;
             }
             if (mesh && (mesh->flags & COLI_MINES) && !(obj->anim_flags & current_background.difficulty_mask)) {
                 continue;
             }
         }
-        obj->flags &= ~0x800000;
+        obj->flags &= ~OBJECT_VISIBLE;
         if (!(obj->flags & mask)) {
             continue;
         }
-        bit = (obj->models->lods->model != 0) ? 0x800000 : 0;
+        bit = (obj->models->lods->model != 0) ? OBJECT_VISIBLE : 0;
         if (bit == 0 && !obj->models->mesh) {
             continue;
         }
@@ -1346,7 +1346,7 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
         list = obj->skeleton;
         if (count != 1) {
             done = 0;
-            if (obj->flags & 0x40000) {
+            if (obj->flags & OBJECT_TRIGGERED) {
                 if (current_background.steps[(obj->anim_flags >> 14) & 3] != 0) {
                     background_advance_anim_frames(anim->frame, anim->start, anim->end, 1, obj->anim_flags & 1);
                 }
@@ -1379,14 +1379,14 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
         if (list && list->skeleton) {
             car = current_background.car;
             if (car >= 0 && car < (s8)car_get_count() && view < 4) {
-                obj->flags &= ~0x800000;
+                obj->flags &= ~OBJECT_VISIBLE;
                 background_start_object_motion(list, 1);
                 if (background_update_playing_motion(list)) {
-                    obj->flags |= 0x800000;
+                    obj->flags |= OBJECT_VISIBLE;
                 } else {
                     background_start_object_motion(list, 0);
                     if (background_update_playing_motion(list)) {
-                        obj->flags |= 0x800000;
+                        obj->flags |= OBJECT_VISIBLE;
                     }
                 }
             }
@@ -1394,10 +1394,10 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
         if (!anim) {
             continue;
         }
-        if (obj->flags & 0x40000) {
+        if (obj->flags & OBJECT_TRIGGERED) {
             car2 = current_background.car;
-            if ((obj->flags & 0xE0) && !(obj->flags & current_background.lap_mask)) {
-                obj->flags &= ~0x800000;
+            if ((obj->flags & OBJECT_LAPS) && !(obj->flags & current_background.lap_mask)) {
+                obj->flags &= ~OBJECT_VISIBLE;
             } else if (car2 >= 0 && car2 < (s8)car_get_count() && view < 4) {
                 cur = &anim->frame[view];
                 if (*cur == -1) {
@@ -1407,14 +1407,14 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
                     }
                 }
                 if (*cur < 0) {
-                    obj->flags &= ~0x800000;
+                    obj->flags &= ~OBJECT_VISIBLE;
                 } else {
                     now = *cur;
                 }
             } else {
-                obj->flags &= ~0x800000;
+                obj->flags &= ~OBJECT_VISIBLE;
             }
-            if (!(obj->flags & 0x800000)) {
+            if (!(obj->flags & OBJECT_VISIBLE)) {
                 continue;
             }
         } else {
@@ -1440,13 +1440,13 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
         }
         if (anim->visible.keys &&
             bg_curve_eval_cursor(anim->visible.count, anim->visible.keys, &anim->visible.cursor[view], t) < 0.5) {
-            obj->flags &= ~0x800000;
+            obj->flags &= ~OBJECT_VISIBLE;
             continue;
         }
         if (anim->transparency.keys) {
             obj->transparency = bg_curve_eval_cursor(anim->transparency.count, anim->transparency.keys, &anim->transparency.cursor[view], t);
             if (obj->transparency >= 1.0) {
-                obj->flags &= ~0x800000;
+                obj->flags &= ~OBJECT_VISIBLE;
                 continue;
             }
         }
@@ -1482,7 +1482,7 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
     if (reset) {
         obj = first;
         for (i = 0; i < count; i++) {
-            if (obj->flags & 0x20000) {
+            if (obj->flags & OBJECT_MOVES) {
                 background_copy_object_transform(obj);
             }
             obj++;
@@ -1579,13 +1579,13 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
     object_index = first;
     wobble_offset = first_wobble_offset;
     for (; (s32)object_index <= (s32)last; wobble_offset += 0x1000, object_index++, objects++) {
-        if ((objects->flags & 0x40000) != 0 || objects->skeleton != 0)
+        if ((objects->flags & OBJECT_TRIGGERED) != 0 || objects->skeleton != 0)
             background_update_object_anims(objects, 1, 0);
         object_flags = objects->flags;
-        if ((object_flags & 0x800000) == 0) continue;
+        if ((object_flags & OBJECT_VISIBLE) == 0) continue;
         if ((objects->draw_area_mask & (*state).draw_area_mask) == 0) continue;
-        if ((object_flags & 0xE0) != 0 && (object_flags & (*state).lap_mask) == 0) continue;
-        if ((object_flags & 0x80000000) != 0) continue;
+        if ((object_flags & OBJECT_LAPS) != 0 && (object_flags & (*state).lap_mask) == 0) continue;
+        if ((object_flags & OBJECT_HIDDEN) != 0) continue;
         if (mtx != 0) {
             mathutil_mtxA_from_mtxB_mult_right(mtx);
             max_scale = 1.0f;
@@ -1637,11 +1637,11 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
             draw_alpha = 1.0f;
         }
         model = model;
-        if ((objects->flags & 0x40000000) != 0)
+        if ((objects->flags & OBJECT_MINE_SPENT) != 0)
             model = scene_models[SCENE_MODELS_RACE]->entries[32].model;
         if (model == 0) continue;
         draw_alpha = (f32)(draw_alpha * (1.0 - objects->transparency));
-        if ((objects->flags & 0x400) != 0)
+        if ((objects->flags & OBJECT_TOWARD_VIEW) != 0)
             background_pull_mtx_toward_view(&model->center, model->radius * max_scale);
         motion = objects->motion;
         skinned_flags = model->flags & 0xC;
@@ -2277,7 +2277,7 @@ void background_load_skeletons(CourseObject *obj, s32 count) {
     background_motions = alloc_zeroed_from_heap(__OSCurrHeap, 5 * sizeof(void *), "background.c", 0x8D3);
     background_skeletons = alloc_zeroed_from_heap(__OSCurrHeap, 5 * sizeof(void *), "background.c", 0x8D4);
     for (i = 0; i < count; i++, obj++) {
-        if ((obj->flags & 0x1000) && obj->skeleton != NULL) {
+        if ((obj->flags & OBJECT_SKINNED) && obj->skeleton != NULL) {
             for (j = 0; j < 5; j++) {
                 name = background_anim_models[j].name;
                 model_name = obj->models->lods->name;

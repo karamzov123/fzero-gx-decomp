@@ -1322,7 +1322,7 @@ f32 car_phys_apply_steer_torque(CarBody *body) {
     v = 1.0f;
     s = 0.25f;
     for (i = 0; i < 4; i++) {
-        if (body->corners[i].flags & 4) {
+        if (body->corners[i].flags & CORNER_SLIDING) {
             v -= s;
         }
     }
@@ -1452,10 +1452,10 @@ void car_phys_update_drift_flags(CarBody *self) {
     if ((flags & BODY_AIRBORNE) == 0) {
         if (self->engine_speed > 0.1f) {
             if ((flags & BODY_ACCEL_TAPPED) != 0) {
-                self->corners[0].flags &= ~4;
-                self->corners[1].flags &= ~4;
-                self->corners[2].flags &= ~4;
-                self->corners[3].flags &= ~4;
+                self->corners[0].flags &= ~CORNER_SLIDING;
+                self->corners[1].flags &= ~CORNER_SLIDING;
+                self->corners[2].flags &= ~CORNER_SLIDING;
+                self->corners[3].flags &= ~CORNER_SLIDING;
                 self->grip_timer = self->grip_frames;
             } else {
                 trigger = 0;
@@ -1467,18 +1467,18 @@ void car_phys_update_drift_flags(CarBody *self) {
                     trigger = 1;
                 }
                 if (trigger != 0) {
-                    self->corners[0].flags |= 4;
-                    self->corners[1].flags |= 4;
-                    self->corners[2].flags |= 4;
-                    self->corners[3].flags |= 4;
+                    self->corners[0].flags |= CORNER_SLIDING;
+                    self->corners[1].flags |= CORNER_SLIDING;
+                    self->corners[2].flags |= CORNER_SLIDING;
+                    self->corners[3].flags |= CORNER_SLIDING;
                 }
             }
         }
     } else {
-        self->corners[0].flags &= ~4;
-        self->corners[1].flags &= ~4;
-        self->corners[2].flags &= ~4;
-        self->corners[3].flags &= ~4;
+        self->corners[0].flags &= ~CORNER_SLIDING;
+        self->corners[1].flags &= ~CORNER_SLIDING;
+        self->corners[2].flags &= ~CORNER_SLIDING;
+        self->corners[3].flags &= ~CORNER_SLIDING;
     }
     flags = self->flags;
     if ((flags & BODY_DRIFTING) != 0 &&
@@ -1491,10 +1491,10 @@ void car_phys_update_drift_flags(CarBody *self) {
     if ((self->flags & BODY_DRIFTING) == 0) {
         return;
     }
-    self->corners[0].flags |= 0x10;
-    self->corners[1].flags |= 0x10;
-    self->corners[2].flags |= 0x10;
-    self->corners[3].flags |= 0x10;
+    self->corners[0].flags |= CORNER_DRIFT_INPUT;
+    self->corners[1].flags |= CORNER_DRIFT_INPUT;
+    self->corners[2].flags |= CORNER_DRIFT_INPUT;
+    self->corners[3].flags |= CORNER_DRIFT_INPUT;
 }
 /* fzgx:end car_phys_update_drift_flags */
 
@@ -1633,7 +1633,7 @@ s32 car_phys_calc_course_push(CarBody *body)
     corner = body->corners;
     for (i = 0; i < 4; i++, corner++) {
         if (found) {
-            corner->flags |= 0x20;
+            corner->flags |= CORNER_OFF_ROAD;
             masks[0] = 0;
             vecs[i][0].x = 0.0f;
             vecs[i][0].y = 0.0f;
@@ -1647,7 +1647,7 @@ s32 car_phys_calc_course_push(CarBody *body)
                 *refs[i][1] &= 0x0FFFFFFF;
             }
         } else {
-            corner->flags &= ~0x20;
+            corner->flags &= ~CORNER_OFF_ROAD;
             masks[3] = 0;
             if (refs[i][3] != NULL) {
                 *refs[i][3] &= ~4;
@@ -1935,10 +1935,10 @@ void car_phys_collide_course(CarBody *obj)
                 psvec_add(&impulse, &obj->momentum, &obj->momentum);
             }
             if (obj->wall_hit_timer == 0) {
-                obj->corners[0].flags |= 4;
-                obj->corners[1].flags |= 4;
-                obj->corners[2].flags |= 4;
-                obj->corners[3].flags |= 4;
+                obj->corners[0].flags |= CORNER_SLIDING;
+                obj->corners[1].flags |= CORNER_SLIDING;
+                obj->corners[2].flags |= CORNER_SLIDING;
+                obj->corners[3].flags |= CORNER_SLIDING;
             }
             obj->wall_hit_timer = 20;
         } else {
@@ -2225,7 +2225,7 @@ f32 car_phys_apply_corner_grip(CarBody *car, CarCorner *corner, f32 yaw_momentum
     Vec3 side_force;
     Vec3 force;
     f64 speed_kmh;
-    sliding = corner->flags & 4;
+    sliding = corner->flags & CORNER_SLIDING;
     psvec_sub(&corner->prev_pos, &corner->contact, &move);
     mathutil_mtxA_push();
     steer_turn = car->steer * car->steer_yaw_scale;
@@ -2243,7 +2243,7 @@ f32 car_phys_apply_corner_grip(CarBody *car, CarCorner *corner, f32 yaw_momentum
     speed_ratio = speed_kmh / 1000.0;
     side_move = move.x;
     full_grip = 0;
-    if (sliding == 0 && (corner->flags & 0x10) != 0) full_grip = 1;
+    if (sliding == 0 && (corner->flags & CORNER_DRIFT_INPUT) != 0) full_grip = 1;
     if (full_grip != 0 || car->grip_timer != 0) {
         grip_limit = 20.0f;
     } else {
@@ -2259,16 +2259,16 @@ f32 car_phys_apply_corner_grip(CarBody *car, CarCorner *corner, f32 yaw_momentum
                 grip_limit = car->drift_grip_limit;
         }
     }
-    if (PPC_FABS(side_move) < car->drift_grip_limit) corner->flags &= ~0x10;
+    if (PPC_FABS(side_move) < car->drift_grip_limit) corner->flags &= ~CORNER_DRIFT_INPUT;
     may_slide = 1;
     if (sliding == 0 && !(PPC_FABS(car->steer) > 0.7f)) may_slide = 0;
     if (PPC_FABS(side_move) > grip_limit && may_slide != 0) {
-        corner->flags |= 4;
+        corner->flags |= CORNER_SLIDING;
         if (side_move < 0.0f) grip_limit = -grip_limit;
         side_move = grip_limit;
     } else {
         if (PPC_FABS(side_move) < FLT_EPSILON) side_move = 0.0f;
-        corner->flags &= ~4;
+        corner->flags &= ~CORNER_SLIDING;
     }
     flags = car->flags;
     if ((flags & (BODY_SIDE_ATTACK | BODY_HIT_WALL | BODY_PUSHED | BODY_HIT_CAR)) != 0) side_move = 0.0f;
@@ -2284,7 +2284,7 @@ f32 car_phys_apply_corner_grip(CarBody *car, CarCorner *corner, f32 yaw_momentum
         side_force_mag = side_move * car->mass;
         if (grip_coef < 0.1f && car->grip_timer == 0) {
             corner_flags = corner->flags;
-            if ((corner_flags & 2) == 0 && (flags & BODY_BOOST_PRESSED) == 0) {
+            if ((corner_flags & CORNER_LIFTED) == 0 && (flags & BODY_BOOST_PRESSED) == 0) {
                 speed_min = 0.2f;
                 full_ratio = 1.0f;
                 recover_ratio = full_ratio - car->wall_hit_timer / 20.0f;
@@ -2295,7 +2295,7 @@ f32 car_phys_apply_corner_grip(CarBody *car, CarCorner *corner, f32 yaw_momentum
                     if (speed_ratio > speed_max) speed_clamped = speed_max;
                 }
                 drift_blend = ((speed_clamped - 0.2f) / 0.6f) * (grip_coef - 0.1f);
-                if ((corner_flags & 4) != 0) drift_blend = 0.0f;
+                if ((corner_flags & CORNER_SLIDING) != 0) drift_blend = 0.0f;
                 else {
                     base_ratio = 0.3f;
                     drift_blend *= base_ratio + (f64)0.7f * PPC_FABS(car->steer);
@@ -2309,7 +2309,7 @@ f32 car_phys_apply_corner_grip(CarBody *car, CarCorner *corner, f32 yaw_momentum
         psvec_scale(&side_force, side_force_mag, &side_force);
         mathutil_mtxA_tf_vec(&side_force, &world_force);
         psvec_add(&world_force, &corner->force, &corner->force);
-        if ((corner->flags & 4) != 0) side_force_mag *= 0.6f;
+        if ((corner->flags & CORNER_SLIDING) != 0) side_force_mag *= 0.6f;
         car->lateral_force += side_force_mag;
     }
     mathutil_mtxA_pop();
@@ -2707,10 +2707,10 @@ void car_phys_begin_frame(CarBody *body, u32 *out, Vec3 *normal) {
         part = (CarCorner *)(base + 0x244);
         car_phys_calc_corner_pos(body, part);
         if (part->flags & 4) {
-            body->corners[0].flags |= 4;
-            body->corners[1].flags |= 4;
-            body->corners[2].flags |= 4;
-            body->corners[3].flags |= 4;
+            body->corners[0].flags |= CORNER_SLIDING;
+            body->corners[1].flags |= CORNER_SLIDING;
+            body->corners[2].flags |= CORNER_SLIDING;
+            body->corners[3].flags |= CORNER_SLIDING;
         }
         base += 0x5c;
     }
@@ -3643,14 +3643,14 @@ void car_phys_update_hover_corner(CarBody *body, CarCorner *wheel) {
     mathutil_mtxA_tf_point_xyz(&wheel->contact, wheel->pos.x, wheel->pos.y - 2000.0f, wheel->pos.z);
 
     flags = wheel->flags;
-    if ((flags & 0x20) || (body->ground_proximity <= 0.0f && (flags & 2))) {
-        wheel->flags |= 8;
+    if ((flags & CORNER_OFF_ROAD) || (body->ground_proximity <= 0.0f && (flags & CORNER_LIFTED))) {
+        wheel->flags |= CORNER_NO_ROAD_BELOW;
         len = 0.0f;
     } else {
         node = car_get_progress(body->index);
         mathutil_mtxA_push();
         end = wheel->contact;
-        if ((coli_sweep_course(&end, &start, &frac, &wheel->hit_normal, 0x60005, node->in_sect,
+        if ((coli_sweep_course(&end, &start, &frac, &wheel->hit_normal, COLI_SECT_OF_START | COLI_SECT_GIVEN | COLI_WALLS | COLI_ROAD, node->in_sect,
                        node->sect_branch_count, 0, body->curve_cache, body)) != 0) {
             dist = vec3_distance(&wheel->contact, &start);
             dist = (1.0f - frac) * dist;
@@ -3662,24 +3662,24 @@ void car_phys_update_hover_corner(CarBody *body, CarCorner *wheel) {
         }
         mathutil_mtxA_pop();
         if (hit) {
-            wheel->flags &= ~8;
+            wheel->flags &= ~CORNER_NO_ROAD_BELOW;
             len = (dist - 2000.0f) + limit;
         } else {
-            wheel->flags |= 8;
+            wheel->flags |= CORNER_NO_ROAD_BELOW;
             len = 0.0f;
         }
     }
 
     if (len <= 0.0f) {
-        wheel->flags |= 2;
+        wheel->flags |= CORNER_LIFTED;
         wheel->compression = 0.0f;
         k = 0.0f;
         vec_set_xyz(&wheel->normal, 0.0f, 1.0f, 0.0f);
-        if (wheel->flags & 8) {
+        if (wheel->flags & CORNER_NO_ROAD_BELOW) {
             vec_set_xyz(&wheel->hit_normal, 0.0f, 1.0f, 0.0f);
         }
     } else {
-        wheel->flags &= ~2;
+        wheel->flags &= ~CORNER_LIFTED;
         if (len > limit) {
             excess = 0.5f * (len - wheel->compression);
             k = excess * body->mass;
@@ -3747,7 +3747,7 @@ s32 car_phys_update_hover(CarBody *racer, Vec3 *normal) {
         /* the pointer the modulated-road shape function reads */
         coli_get_state()->ctx = racer->track_queries[i];
         car_phys_update_hover_corner(racer, corner);
-        if (!(corner->flags & 2) || (modulated && !(corner->flags & 8) && racer->ground_proximity > 0.0f)) {
+        if (!(corner->flags & CORNER_LIFTED) || (modulated && !(corner->flags & CORNER_NO_ROAD_BELOW) && racer->ground_proximity > 0.0f)) {
             area = coli_get_state();
             /* slot 4 of the query area holds no hit: the probe met no static collision */
             if (game_scene_work->coli.hits[4].flags == 0) {
@@ -3761,7 +3761,7 @@ s32 car_phys_update_hover(CarBody *racer, Vec3 *normal) {
             }
             bit = 1 << i;
             probed |= bit;
-            if (!(corner->flags & 2)) {
+            if (!(corner->flags & CORNER_LIFTED)) {
                 grounded |= bit;
             }
         }
@@ -3773,7 +3773,7 @@ s32 car_phys_update_hover(CarBody *racer, Vec3 *normal) {
         one = 1.0f;
         for (i = 0; i < 4; i++) {
             corner = &racer->corners[i];
-            corner->flags |= 0xA;
+            corner->flags |= CORNER_LIFTED | CORNER_NO_ROAD_BELOW;
             corner->normal_force = zero;
             corner->compression = zero;
             vec_set_xyz(&corner->normal, zero, one, zero);
@@ -3817,7 +3817,7 @@ s32 car_phys_update_hover(CarBody *racer, Vec3 *normal) {
                     result = 1;
                     corner->hit_normal = up;
                     *normal = corner->hit_normal;
-                    if (!(corner->flags & 8)) {
+                    if (!(corner->flags & CORNER_NO_ROAD_BELOW)) {
                         corner->normal = up;
                         psvec_scale(&corner->normal, corner->normal_force, &corner->force);
                     }

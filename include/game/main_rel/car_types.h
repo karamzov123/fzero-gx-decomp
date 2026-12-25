@@ -73,9 +73,16 @@ typedef struct CurveCache {
     s32 cursors[10][9];
 } CurveCache;
 
+/* CarCorner.flags */
+#define CORNER_LIFTED 0x2  /* does not press on the ground */
+#define CORNER_SLIDING 0x4  /* lost its grip */
+#define CORNER_NO_ROAD_BELOW 0x8
+#define CORNER_DRIFT_INPUT 0x10  /* the driver asks for a drift: full grip until it slides */
+#define CORNER_OFF_ROAD 0x20  /* beside the road: lifted without a test */
+
 /* one of the four corners of a body (0x5C bytes) */
 typedef struct CarCorner {
-    u32 flags;      /* 2: in contact with the ground */
+    u32 flags;      /* CORNER_* */
     f32 cleared_float;
     Vec3 pos;
     Vec3 prev_pos;

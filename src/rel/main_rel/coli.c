@@ -872,7 +872,7 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
             if (!(obj->anim_flags & current_background.difficulty_mask)) {
                 continue;
             }
-            if (obj->flags & 0x40000000) {
+            if (obj->flags & OBJECT_MINE_SPENT) {
                 if (!(mask & COLI_LAVA)) {
                     continue;
                 }
@@ -914,12 +914,12 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
             quad = model->quads;
             for (j = 0; j < model->quad_count; j++, quad++) {
                 if (coli_path_touches_poly(&a, &b, (CoursePoly *)quad, 4, 2.5f)) {
-                    if (obj->flags & 0x40000000) {
+                    if (obj->flags & OBJECT_MINE_SPENT) {
                         result |= COLI_LAVA;
                     } else {
                         result |= COLI_MINES;
                         *end_pos = obj->pos;
-                        obj->flags |= 0x20000000;
+                        obj->flags |= OBJECT_MINE_HIT;
                     }
                     a = save2;
                 }
@@ -927,12 +927,12 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
             triangle = model->triangles;
             for (j = 0; j < model->triangle_count; j++, triangle++) {
                 if (coli_path_touches_poly(&a, &b, (CoursePoly *)triangle, 3, 2.5f)) {
-                    if (obj->flags & 0x40000000) {
+                    if (obj->flags & OBJECT_MINE_SPENT) {
                         result |= COLI_LAVA;
                     } else {
                         result |= COLI_MINES;
                         *end_pos = obj->pos;
-                        obj->flags |= 0x20000000;
+                        obj->flags |= OBJECT_MINE_HIT;
                     }
                     a = save2;
                 }

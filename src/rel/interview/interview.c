@@ -91,6 +91,20 @@
 #include "minmax.h"
 /* __LINE__ of the USA source; GFZP01 is 20 lines longer, GFZJ01 shorter by a growing amount */
 #define IV_LINE(n, jpn) VERSION_SELECT(n, (n) + 20, jpn)
+/* interview_state, in the order of the scene */
+#define IV_STATE_OPENING      0
+#define IV_STATE_LIVE_HEADER  1
+#define IV_STATE_BGM_FADE     2
+#define IV_STATE_INTRO_TALK   3
+#define IV_STATE_MENU_OPENS   4
+#define IV_STATE_MENU         5
+#define IV_STATE_ANSWER       6
+#define IV_STATE_ANSWERED     7
+#define IV_STATE_CLOSING      8
+#define IV_STATE_ENDING       9
+#define IV_STATE_THANKS       12
+#define IV_STATE_THANKS_DONE  13
+#define IV_STATE_FADE_OUT     16
 /* interview_state while the result panels are up */
 #define IV_STATE_RESULT VERSION_SELECT(12, 12, 11)
 /* GFZP01 passes packed script fields through tv_scale_frame_count; the other releases read them directly. */
@@ -92287,7 +92301,7 @@ void interview_finish_fade_out(void) {
     if ((interview_flags & INTERVIEW_AFTER_RACE) && ((state = interview_state) < 4 || (state > 5 && state < IV_STATE_RESULT))) {
         if (state < 4) {
             params = interview_camera_opening[2].from;
-            interview_state = 4;
+            interview_state = IV_STATE_MENU_OPENS;
             interview_timer = iv_time(&interview_timeline.opening_end_frame);
             sub = &interview_script_work.camera;
             sub->move = 2;
@@ -92297,7 +92311,7 @@ void interview_finish_fade_out(void) {
             rob_stop_talk(interview_robs[1]);
         } else {
             params = interview_camera_closing[1].to;
-            interview_state = 12;
+            interview_state = IV_STATE_THANKS;
             interview_end_timer = iv_time(&interview_timeline.thanks_frame);
             sub = &interview_script_work.camera;
             sub->roll = params.roll;
@@ -92318,7 +92332,7 @@ void interview_finish_fade_out(void) {
         cam->at = params.target;
         cam->roll = params.roll;
         cam->pers = params.fov;
-        if ((interview_flags & INTERVIEW_AFTER_RACE) && interview_state < 5 && sub->move >= 2) {
+        if ((interview_flags & INTERVIEW_AFTER_RACE) && interview_state < IV_STATE_MENU && sub->move >= 2) {
             actor = interview_robs[1];
             cam->pos.x = actor->pos.x;
             cam->pos.z = actor->pos.z - 1.0f;
@@ -92359,7 +92373,7 @@ void interview_begin_fade_out(void) {
         return;
     }
 
-    if (interview_state >= 4 && interview_state <= 5) {
+    if (interview_state >= IV_STATE_MENU_OPENS && interview_state <= IV_STATE_MENU) {
         return;
     }
     if (fade_is_active() != 0) {
@@ -92375,7 +92389,7 @@ void interview_begin_fade_out(void) {
         return;
     }
 
-    if (interview_flags & INTERVIEW_AFTER_RACE && interview_state < 4) {
+    if (interview_flags & INTERVIEW_AFTER_RACE && interview_state < IV_STATE_MENU_OPENS) {
         interview_flags |= INTERVIEW_FADES_OUT;
         ADXT_Stop(sound_streams->voice);
         fade_begin(SCREEN_FADE_OUT, 0x1e, interview_disp_event_manager);
@@ -92654,7 +92668,7 @@ static void interview_reset(void) {
     s32 kind;
 #endif
 
-    interview_state = 0;
+    interview_state = IV_STATE_OPENING;
     interview_timer = 0;
     interview_end_timer = -1;
     interview_question_count = 0;
@@ -92693,7 +92707,7 @@ void interview_update_state(void) {
         return;
     }
     interview_update_camera(&interview_script_work);
-    if (interview_state >= 4 && interview_state <= 5) {
+    if (interview_state >= IV_STATE_MENU_OPENS && interview_state <= IV_STATE_MENU) {
         subtitle_clear();
         interview_update_question_menu();
         interview_draw_question_menu();
@@ -92712,20 +92726,20 @@ void interview_update_state(void) {
         interview_question_menu_open = 0;
     }
     if (interview_timer == iv_time(&interview_timeline.opening_end_frame)) {
-        interview_state = 4;
+        interview_state = IV_STATE_MENU_OPENS;
     }
 #if VERSION != VERSION_JPN
     if (interview_end_timer == iv_time(&interview_timeline.thanks_frame)) {
-        interview_state = 12;
+        interview_state = IV_STATE_THANKS;
     }
 #endif
     if (interview_timer == iv_time(&interview_timeline.live_header_frame)) {
-        interview_state = 1;
+        interview_state = IV_STATE_LIVE_HEADER;
     }
     if (interview_timer == iv_time(&interview_timeline.bgm_fade_frame)) {
-        interview_state = 2;
+        interview_state = IV_STATE_BGM_FADE;
     }
-    if (interview_state >= 2 && interview_state <= 6) {
+    if (interview_state >= IV_STATE_BGM_FADE && interview_state <= IV_STATE_ANSWER) {
         interview_bgm_volume--;
         if (interview_bgm_volume < -95) {
             interview_bgm_volume = -95;
@@ -92770,7 +92784,7 @@ void interview_update_state(void) {
                 break;
             }
         }
-        interview_state = 3;
+        interview_state = IV_STATE_INTRO_TALK;
 #if VERSION == VERSION_JPN
         subtitle_set_pos(40, 360);
 #else
@@ -92785,7 +92799,7 @@ void interview_update_state(void) {
         }
 #endif
     }
-    if (interview_state >= 3 && interview_state < 4) {
+    if (interview_state >= IV_STATE_INTRO_TALK && interview_state < IV_STATE_MENU_OPENS) {
 #if VERSION != VERSION_JPN
         font_reset();
 #endif
@@ -92793,14 +92807,14 @@ void interview_update_state(void) {
         font_set_space_scale(0.5f);
         subtitle_update();
     }
-    if (interview_state == 7) {
+    if (interview_state == IV_STATE_ANSWERED) {
         interview_end_timer = 0;
-        interview_state = 8;
+        interview_state = IV_STATE_CLOSING;
         sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT;
         sound_stream_fade(SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT, 100);
     }
     if (interview_end_timer == iv_time(&interview_timeline.ending_frame)) {
-        interview_state = 9;
+        interview_state = IV_STATE_ENDING;
         subtitle_clear();
         sound_bgm_play(sound_streams->bgm, (u32)19);
         interview_bgm_volume = -75;
@@ -92826,11 +92840,11 @@ void interview_update_state(void) {
         if (interview_class == 3) {
             interview_begin_fade_out();
         }
-        interview_state = 13;
+        interview_state = IV_STATE_THANKS_DONE;
     }
     if (interview_end_timer == iv_time(&interview_timeline.fade_out_frame)) {
         interview_begin_fade_out();
-        interview_state = 16;
+        interview_state = IV_STATE_FADE_OUT;
     }
     state = interview_state;
     if (state >= 6 && state <= 8) {
@@ -92872,16 +92886,16 @@ void interview_update_question_menu(void) {
     kind = interview_result->entries[0].type;
     /* retail stores a float at 0x10C (stfs) and a halfword at 0x5C (sth), though symbols.txt types
      * the slice interview_master_class_new (now interview_robs+0x22) as byte data and interview_flags as 4-byte data */
-    if (interview_question_menu_alpha < 1.0f && interview_state == 4) {
+    if (interview_question_menu_alpha < 1.0f && interview_state == IV_STATE_MENU_OPENS) {
         interview_question_menu_open = 0;
         interview_question_menu_alpha += 0.02;
     }
-    if (interview_question_menu_alpha >= 1.0f && interview_state <= 5) {
+    if (interview_question_menu_alpha >= 1.0f && interview_state <= IV_STATE_MENU) {
         interview_question_menu_alpha = 1.0f;
-        interview_state = 5;
+        interview_state = IV_STATE_MENU;
         interview_question_menu_open = 1;
     }
-    if (interview_state == 6) {
+    if (interview_state == IV_STATE_ANSWER) {
         interview_question_menu_alpha -= 0.1;
         if (interview_question_menu_alpha < 0.0f) {
             interview_question_menu_alpha = 0.0f;
@@ -92934,7 +92948,7 @@ void interview_update_question_menu(void) {
         interview_script_work.question = n - 1;
         interview_start_script(&interview_script_work);
         game_progress_set_question_asked(interview_script_work.car, n - 1);
-        interview_state = 6;
+        interview_state = IV_STATE_ANSWER;
         sound_se_play(SE_INTERVIEW_DECIDE);
     }
 }
@@ -93324,7 +93338,7 @@ void interview_update_tv_logo(void) {
         return;
     }
     interview_tv_logo.active = 1;
-    if (interview_state == 0 && (interview_flags & INTERVIEW_AFTER_RACE)) {
+    if (interview_state == IV_STATE_OPENING && (interview_flags & INTERVIEW_AFTER_RACE)) {
         mathutil_tan(0x71c);
         interview_tv_logo.pos.x += 0.012 * -interview_tv_logo.pos.x;
         interview_tv_logo.pos.y += 0.015 * -interview_tv_logo.pos.y;
@@ -94936,9 +94950,9 @@ void interview_start_camera(InterviewWork *interview) {
 static inline InterviewCameraMove *interview_get_camera_move(s32 set, s32 question, s32 index, u32 flag) {
     InterviewCameraMove *entry;
 
-    if (flag && interview_state < 5) {
+    if (flag && interview_state < IV_STATE_MENU) {
         entry = interview_camera_opening;
-    } else if (flag && interview_state >= 9) {
+    } else if (flag && interview_state >= IV_STATE_ENDING) {
         entry = interview_camera_closing;
     } else {
         entry = (&interview_camera_tracks[set * 16])[question];
@@ -94984,8 +94998,8 @@ void interview_update_camera(InterviewWork *interview) {
         }
         interview_calc_camera(child);
         child->frames_left--;
-    } else if (interview_state == 6) {
-        interview_state = 7;
+    } else if (interview_state == IV_STATE_ANSWER) {
+        interview_state = IV_STATE_ANSWERED;
     }
 }
 
@@ -95102,7 +95116,7 @@ void interview_calc_camera(InterviewCamera *state) {
     camera->at = state->world_target;
     camera->roll = state->roll;
     camera->pers = state->fov;
-    if ((interview_flags & INTERVIEW_AFTER_RACE) && interview_state < 5 && state->move >= 2) {
+    if ((interview_flags & INTERVIEW_AFTER_RACE) && interview_state < IV_STATE_MENU && state->move >= 2) {
         Rob *rob = interview_robs[1];
 
         camera->pos.x = rob->pos.x;

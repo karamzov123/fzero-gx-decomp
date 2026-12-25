@@ -29,6 +29,15 @@
 #define CPU_COMBO_REQUEST 0x40000000
 #define CPU_BOOST_REQUEST 0x80000000
 
+/* CpuDriver.state, next_state */
+#define CPU_STATE_AHEAD 0  /* ahead of every player: holds back */
+#define CPU_STATE_NORMAL 1
+#define CPU_STATE_BEHIND 2  /* behind every player: catches up */
+#define CPU_STATE_TURN_BACK 3  /* stands across the road */
+#define CPU_STATE_HIT_WALL 4
+#define CPU_STATE_PASS 5  /* goes round target_car */
+#define CPU_STATE_ATTACK 6  /* spins into target_car */
+
 /* The state of the CPU driver of one machine (CarBody.cpu_driver, NULL for a player's machine). car.c allocates it;
  * enemy_ctrl.c and enemy_ctrl_d.c write the controls that car.c then reads as if they came from a pad. */
 typedef struct CpuDriver {

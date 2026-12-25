@@ -716,7 +716,7 @@ void enemy_ctrl_reset_ai(CarBody *body) {
     } else {
         car->cpu_takeover = 0;
     }
-    ai->state = 1;
+    ai->state = CPU_STATE_NORMAL;
     ai->target_car = 99;
     ai->start_delay = 255;
     ai->line_slack = 0.2 * (100.0 - (enemy_ctrl_cpu_level.precision_rate * (f32)(u32)enemy_ctrl_params[ai->param].precision));
@@ -770,11 +770,11 @@ static inline s16 cpu_find_slot(u32 zone) {
 
 static inline u8 cpu_wanted_state(CarProgress *prog) {
     if (enemy_ctrl_best_player_rank >= prog->rank) {
-        return 0;
+        return CPU_STATE_AHEAD;
     } else if (enemy_ctrl_worst_player_rank > prog->rank) {
-        return 1;
+        return CPU_STATE_NORMAL;
     } else {
-        return 2;
+        return CPU_STATE_BEHIND;
     }
 }
 
@@ -894,7 +894,7 @@ void EnemyControlMain(CarBody *car) {
     abs_angle = abs(angle);
 
     switch (ai->state) {
-    case 4:
+    case CPU_STATE_HIT_WALL:
         ai->timer--;
         if (car->flags & BODY_HIT_WALL) {
             ai->timer = 4;
@@ -904,11 +904,11 @@ void EnemyControlMain(CarBody *car) {
         }
         if (ai->timer == 0) {
             ai->flags |= CPU_CHOOSE_STATE;
-            ai->state = 1;
+            ai->state = CPU_STATE_NORMAL;
             ai->wall_hit_frames = 0;
         }
         break;
-    case 3:
+    case CPU_STATE_TURN_BACK:
         if (abs_angle < 0x3000 && ai->recover_timer == 0) {
             ai->target = CLAMP_LOW_FIRST(ai->lateral, -0.42, 0.42);
             ai->recover_timer = 120;
@@ -916,22 +916,22 @@ void EnemyControlMain(CarBody *car) {
         if (ai->recover_timer != 0) {
             ai->recover_timer--;
             if (ai->recover_timer == 0) {
-                ai->state = 1;
+                ai->state = CPU_STATE_NORMAL;
             }
         }
         break;
-    case 5:
-    case 6:
+    case CPU_STATE_PASS:
+    case CPU_STATE_ATTACK:
         if (!cpu_outside_ranges(prog->lap_distance)) {
             ai->timer = 0;
             ai->flags |= CPU_CHOOSE_STATE;
-            ai->state = 1;
+            ai->state = CPU_STATE_NORMAL;
             ai->target_car = 99;
         } else {
             ai->timer--;
             if (ai->timer == 0) {
                 ai->flags |= CPU_CHOOSE_STATE;
-                ai->state = 1;
+                ai->state = CPU_STATE_NORMAL;
                 ai->target_car = 99;
             }
         }
@@ -940,8 +940,8 @@ void EnemyControlMain(CarBody *car) {
 
     /* pick &a distance car to attack */
     switch (ai->state) {
-    case 3:
-    case 4:
+    case CPU_STATE_TURN_BACK:
+    case CPU_STATE_HIT_WALL:
         break;
     default:
         if (car->flags & BODY_HIT_WALL) {
@@ -952,7 +952,7 @@ void EnemyControlMain(CarBody *car) {
             }
             ai->timer = 4;
             ai->wall_hit_frames = 1;
-            ai->state = 4;
+            ai->state = CPU_STATE_HIT_WALL;
             ai->state_timer = 0;
         } else {
             if (abs_angle > 0x3800 && !((ai->flags / CPU_ON_OTHER_BRANCH) & 1)) {
@@ -961,10 +961,10 @@ void EnemyControlMain(CarBody *car) {
                 } else {
                     ai->target = -0.4f;
                 }
-                ai->state = 3;
+                ai->state = CPU_STATE_TURN_BACK;
                 ai->state_timer = 0;
             }
-            if (ai->state != 6 && !((ai->flags / CPU_IN_ZONE) & 1) && !(car->flags & BODY_AIRBORNE) && cpu_outside_ranges(prog->lap_distance)) {
+            if (ai->state != CPU_STATE_ATTACK && !((ai->flags / CPU_IN_ZONE) & 1) && !(car->flags & BODY_AIRBORNE) && cpu_outside_ranges(prog->lap_distance)) {
                 s8 count;
                 u32 best_index;
                 u32 best_kind;
@@ -1015,9 +1015,9 @@ void EnemyControlMain(CarBody *car) {
                     ai->state_timer = 0;
                     ai->timer = 60;
                     if (best_kind == 1) {
-                        ai->state = 5;
+                        ai->state = CPU_STATE_PASS;
                     } else {
-                        ai->state = 6;
+                        ai->state = CPU_STATE_ATTACK;
                     }
                     ai->target_car = best_index;
                     other = car_get_progress(best_index);
@@ -1035,9 +1035,9 @@ void EnemyControlMain(CarBody *car) {
 
     /* settle on the state the race position asks for */
     switch (ai->state) {
-    case 0:
-    case 1:
-    case 2:
+    case CPU_STATE_AHEAD:
+    case CPU_STATE_NORMAL:
+    case CPU_STATE_BEHIND:
         want = cpu_wanted_state(prog);
         if ((ai->flags / CPU_CHOOSE_STATE) & 1) {
             ai->flags &= ~CPU_CHOOSE_STATE;
@@ -1057,10 +1057,10 @@ void EnemyControlMain(CarBody *car) {
             ai->state_timer = 0;
         }
         break;
-    case 3:
-    case 4:
-    case 5:
-    case 6:
+    case CPU_STATE_TURN_BACK:
+    case CPU_STATE_HIT_WALL:
+    case CPU_STATE_PASS:
+    case CPU_STATE_ATTACK:
         break;
     }
 
@@ -1073,10 +1073,10 @@ void EnemyControlMain(CarBody *car) {
         ai->boost_wait_timer = 0xFF;
         ai->flags |= CPU_WAITS_FOR_START;
     }
-    if (!done && ai->state == 3) {
+    if (!done && ai->state == CPU_STATE_TURN_BACK) {
         done = 1;
     }
-    if (!done && ai->state == 6) {
+    if (!done && ai->state == CPU_STATE_ATTACK) {
         ai->target = scale * car_get_progress(ai->target_car)->rel_xpos;
         done = 1;
     }
@@ -1244,17 +1244,17 @@ void EnemyControlMain(CarBody *car) {
             if (z->type == 1) {
                 ai->flags &= ~CPU_TO_RECHARGE;
             }
-            if (ai->state == 5 || ai->state == 6) {
+            if (ai->state == CPU_STATE_PASS || ai->state == CPU_STATE_ATTACK) {
                 ai->timer = 0;
-                ai->state = 1;
+                ai->state = CPU_STATE_NORMAL;
                 ai->target_car = 99;
             }
         }
-        if (ai->state != 5) {
+        if (ai->state != CPU_STATE_PASS) {
             ai->target = best;
         }
     }
-    if (!done && ai->state == 5) {
+    if (!done && ai->state == CPU_STATE_PASS) {
         done = 1;
     }
     if (!done && ((ai->flags / CPU_IN_ZONE) & 1) && ai->zone_type == 1) {
@@ -1359,8 +1359,8 @@ void EnemyControlMain(CarBody *car) {
     }
 
     /* boost */
-    if (ai->state == 4 || (ai->state == 3 && ai->recover_timer == 0) ||
-        (ai->state == 6 && car_get_course_gap(car->index, ai->target_car) < 0.0) || ai->boost_wait_timer != 0 || ((ai->flags / CPU_NO_BOOST) & 1)) {
+    if (ai->state == CPU_STATE_HIT_WALL || (ai->state == CPU_STATE_TURN_BACK && ai->recover_timer == 0) ||
+        (ai->state == CPU_STATE_ATTACK && car_get_course_gap(car->index, ai->target_car) < 0.0) || ai->boost_wait_timer != 0 || ((ai->flags / CPU_NO_BOOST) & 1)) {
         boost = 0.0f;
     } else {
         none = 1;
@@ -1411,13 +1411,13 @@ void EnemyControlMain(CarBody *car) {
             boost = boost * ((car->energy / 20.0f) / (distance / (50.0 / 9.0)));
         }
         switch (ai->state) {
-        case 0:
+        case CPU_STATE_AHEAD:
             boost *= 0.8;
-        case 1:
+        case CPU_STATE_NORMAL:
             boost *= 0.8;
-        case 2:
-        case 5:
-        case 6:
+        case CPU_STATE_BEHIND:
+        case CPU_STATE_PASS:
+        case CPU_STATE_ATTACK:
             if (car->speed < 200.0) {
                 boost *= 2.0;
             } else if (car->speed < 400.0) {
@@ -1434,13 +1434,13 @@ void EnemyControlMain(CarBody *car) {
     }
 
     /* throttle */
-    if (ai->state == 3 && ai->recover_timer == 0) {
+    if (ai->state == CPU_STATE_TURN_BACK && ai->recover_timer == 0) {
         ai->brake = 1.0f;
     } else {
         ai->brake = 0.0f;
     }
     switch (ai->state) {
-    case 0:
+    case CPU_STATE_AHEAD:
         distance = prog->race_distance - enemy_ctrl_best_player_distance - 50.0;
         distance = CLAMP_LOW_FIRST(distance, 0.0, 300.0);
         if (enemy_ctrl_best_player_rank == prog->rank) {
@@ -1450,30 +1450,30 @@ void EnemyControlMain(CarBody *car) {
         }
         break;
     default:
-    case 1:
+    case CPU_STATE_NORMAL:
         ai->accel = enemy_ctrl_cpu_level.base_accel;
         break;
-    case 2:
+    case CPU_STATE_BEHIND:
         distance = enemy_ctrl_worst_player_distance - prog->race_distance - 50.0;
         distance = CLAMP_LOW_FIRST(distance, 0.0, 300.0);
         ai->accel = enemy_ctrl_cpu_level.base_accel + distance / 300.0 * (enemy_ctrl_cpu_level.max_accel - enemy_ctrl_cpu_level.base_accel);
         break;
-    case 4:
+    case CPU_STATE_HIT_WALL:
         ai->accel = 0.5f;
         break;
-    case 3:
+    case CPU_STATE_TURN_BACK:
         if (abs_angle < 0x4000) {
             ai->accel = enemy_ctrl_cpu_level.max_accel;
         } else {
             ai->accel = 0.0f;
         }
         break;
-    case 5:
+    case CPU_STATE_PASS:
         if (ai->accel < enemy_ctrl_cpu_level.min_accel) {
             ai->accel = enemy_ctrl_cpu_level.min_accel;
         }
         break;
-    case 6:
+    case CPU_STATE_ATTACK:
         if (car_get_course_gap(car->index, ai->target_car) > 0.0f) {
             ai->accel = enemy_ctrl_cpu_level.max_accel;
         } else {
@@ -1482,9 +1482,9 @@ void EnemyControlMain(CarBody *car) {
         break;
     }
     switch (ai->state) {
-    case 0:
-    case 1:
-    case 2:
+    case CPU_STATE_AHEAD:
+    case CPU_STATE_NORMAL:
+    case CPU_STATE_BEHIND:
         if ((ai->flags / CPU_FASTER) & 1) {
             ai->accel *= 1.1;
         } else if ((ai->flags / CPU_SLOWER) & 1) {
@@ -1558,7 +1558,7 @@ void EnemyControlMain(CarBody *car) {
         hi += base;
     }
     switch (ai->state) {
-    case 4:
+    case CPU_STATE_HIT_WALL:
         if (abs_angle < 0x2000) {
             ai->steer = 0.025 * enemy_ctrl_cpu_level.max_steer + fabs(ai->steer);
         } else {
@@ -1566,9 +1566,9 @@ void EnemyControlMain(CarBody *car) {
         }
         dir = side;
         break;
-    case 3:
+    case CPU_STATE_TURN_BACK:
     default:
-        if (ai->state == 3 && ai->recover_timer == 0) {
+        if (ai->state == CPU_STATE_TURN_BACK && ai->recover_timer == 0) {
             if (car->speed < 400.0) {
                 ai->steer = enemy_ctrl_cpu_level.max_steer;
                 dir = -side;
@@ -1593,12 +1593,12 @@ void EnemyControlMain(CarBody *car) {
         break;
     }
     switch (ai->state) {
-    case 4:
+    case CPU_STATE_HIT_WALL:
         ai->slide = enemy_ctrl_cpu_level.max_slide;
         break;
-    case 3:
+    case CPU_STATE_TURN_BACK:
     default:
-        if (ai->state == 3 && ai->recover_timer == 0) {
+        if (ai->state == CPU_STATE_TURN_BACK && ai->recover_timer == 0) {
             if (car->speed < 400.0) {
                 ai->slide = -enemy_ctrl_cpu_level.max_slide;
             } else {
@@ -1641,7 +1641,7 @@ void EnemyControlMain(CarBody *car) {
     } else {
         ai->pitch = 0.0f;
     }
-    if (ai->state == 6) {
+    if (ai->state == CPU_STATE_ATTACK) {
         ai->flags |= CPU_SPIN_REQUEST;
     }
     ai->steer = CLAMP_LOW_FIRST(ai->steer, -enemy_ctrl_cpu_level.max_steer, enemy_ctrl_cpu_level.max_steer);

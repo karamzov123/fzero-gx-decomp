@@ -1035,7 +1035,7 @@ void emblem_paste_disp(void *context) {
     }
     if (!(emb_paste_state.state & PASTE_LOAD)) {
         emb_paste_draw_machine_emblems();
-        if (emb_paste_garage[emb_paste_state.garage_slot].flags & 0x40000000) emb_paste_draw_parts_list(main_language);
+        if (emb_paste_garage[emb_paste_state.garage_slot].flags & MACHINE_FROM_PARTS) emb_paste_draw_parts_list(main_language);
         else if (emb_paste_garage[emb_paste_state.garage_slot].car == CAR_FSTING || emb_paste_garage[emb_paste_state.garage_slot].car == CAR_RAINP) emb_paste_draw_parts_list(main_language);
         emb_paste_draw_emblem_bank();
         emb_paste_draw_help();
@@ -1476,7 +1476,7 @@ void emb_paste_update_remove_confirm(void) {
             emb_paste_state.changed[emb_paste_state.emblem_index] = 1;
         mem_util_set(&emb_paste_record.emblems[emb_paste_state.emblem_index], 0, sizeof(MachineEmblem));
         mem_util_set(&emb_paste_work_record.emblems[emb_paste_state.emblem_index], 0, sizeof(MachineEmblem));
-        emb_paste_set_state(&emb_paste_state, 0x40000000);
+        emb_paste_set_state(&emb_paste_state, PASTE_SELECT_PLACE);
     }
 }
 
@@ -1639,7 +1639,7 @@ void emb_paste_update_apply(void) {
             mem_util_set(cur, 0, sizeof(MachineEmblem));
             emb_paste_update_emblem_count();
         } else {
-            cur->flags = 0x80000000;
+            cur->flags = EMBLEM_IN_USE;
             mem_util_copy(cur, work, sizeof(MachineEmblem));
             emb_paste_update_emblem_count();
         }
@@ -1652,7 +1652,7 @@ void emb_paste_update_apply(void) {
             mem_util_set(cur, 0, sizeof(MachineEmblem));
             emb_paste_state.changed[emb_paste_state.emblem_index] = 0;
             mem_util_copy(cur, work, sizeof(MachineEmblem));
-            cur->flags |= 0x80000000;
+            cur->flags |= EMBLEM_IN_USE;
             emb_paste_state.state = PASTE_SELECT_PLACE;
             emb_paste_state.changed[emb_paste_state.emblem_index] = 1;
             emb_paste_update_emblem_count();
@@ -2061,7 +2061,7 @@ void emb_paste_init(void) {
     emb_paste_state.disp_event = event_set("emblem_paste_disp", emblem_paste_disp, 0, 6);
     emb_paste_car = alloc_from_heap(__OSCurrHeap, sizeof(Car), "emb_paste_editor.c", VERSION_SELECT(0xA3B, 0xA81, 0xA20));
     mem_util_set(emb_paste_car, 0, sizeof(Car));
-    if (!(emb_paste_garage[emb_paste_state.garage_slot].flags & 0x40000000)) {
+    if (!(emb_paste_garage[emb_paste_state.garage_slot].flags & MACHINE_FROM_PARTS)) {
         emb_paste_state.car_archive = car_load_from_archive(emb_paste_garage[emb_paste_state.garage_slot].entrant.car, 0, 0, emb_paste_car);
         lod_mask = 1;
         if (emb_paste_garage[emb_paste_state.garage_slot].car == CAR_FSTING) {
