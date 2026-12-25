@@ -921,8 +921,8 @@ void ProfileMenuDisp(void *context) {
     profile_scissor_rect.y = (216.0f - (profile_scissor_rect.height / 2.0f)) * scale;
     state = &profile_state;
     flags = state->anim_flags;
-    active = flags & 0x80000000;
-    if (!active || !(flags & 0x10000000)) {
+    active = flags & PROFILE_ANIM_ACTIVE;
+    if (!active || !(flags & PROFILE_ANIM_OPEN)) {
         packet = sprite_default_packet;
         packet.image = BMP_GAR_ARROW_GROW;
         packet.x = 320.0f;
@@ -930,7 +930,7 @@ void ProfileMenuDisp(void *context) {
         packet.z = 200.0f;
         packet.flags = SPRITE_FLIP_Y | SPRITE_CENTER;
         packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
-        if (active && (flags & 0x60000000)) {
+        if (active && (flags & (PROFILE_ANIM_LEFT | PROFILE_ANIM_RIGHT))) {
             sine = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)profile_state.anim_timer / (f32)profile_state.anim_duration)));
             packet.scale_x *= 1.0f + 0.5f * sine;
             packet.scale_y *= 1.0f + 0.5f * sine;
@@ -986,12 +986,12 @@ void ProfileMenuDisp(void *context) {
     flags = state->anim_flags;
     portrait_scale = card_scale;
     alpha = card_scale;
-    if (flags & 0x80000000) {
+    if (flags & PROFILE_ANIM_ACTIVE) {
         f32 ratio = (f32)profile_state.anim_timer / (f32)profile_state.anim_duration;
-        if (flags & 0x10000000) {
+        if (flags & PROFILE_ANIM_OPEN) {
             alpha *= ratio;
             selected = profile_state.car;
-        } else if (flags & 0x60000000) {
+        } else if (flags & (PROFILE_ANIM_LEFT | PROFILE_ANIM_RIGHT)) {
             card_scale = 1.0f - 0.100000024f * ratio;
             alpha = 1.0f - 0.5f * ratio;
             portrait_scale = 1.0f - 0.33999997f * ratio;
@@ -1001,7 +1001,7 @@ void ProfileMenuDisp(void *context) {
                     break;
                 }
             }
-            if (flags & 0x40000000) {
+            if (flags & PROFILE_ANIM_RIGHT) {
                 offset = -102.0f * ratio;
                 selected = profile_state.car;
                 do {
@@ -1009,7 +1009,7 @@ void ProfileMenuDisp(void *context) {
                     last = profile_pilot_count - 1;
                     index = (next > last) ? 0 : ((next < 0) ? last : next);
                 } while (game_progress_is_car_owned(profile_pilot_list[index]) == 0);
-            } else if (flags & 0x20000000) {
+            } else if (flags & PROFILE_ANIM_LEFT) {
                 offset = 102.0f * ratio;
                 selected = profile_state.car;
                 do {
@@ -1037,12 +1037,12 @@ void ProfileMenuDisp(void *context) {
     card_scale = 0.9f;
     alpha = 0.5f;
     portrait_scale = 0.66f;
-    if (flags & 0x80000000) {
+    if (flags & PROFILE_ANIM_ACTIVE) {
         f32 ratio = (f32)profile_state.anim_timer / (f32)profile_state.anim_duration;
-        if (flags & 0x10000000) {
+        if (flags & PROFILE_ANIM_OPEN) {
             displacement *= ratio;
             alpha *= ratio;
-        } else if (flags & 0x20000000) {
+        } else if (flags & PROFILE_ANIM_LEFT) {
             card_scale += 0.100000024f * ratio;
             alpha += 0.5f * ratio;
             portrait_scale += 0.33999997f * ratio;
@@ -1059,7 +1059,7 @@ void ProfileMenuDisp(void *context) {
         displacement = 102.0f * position;
         alpha = 0.5f;
         portrait_scale = 0.66f;
-        if ((flags & 0x80000000) && (flags & 0x10000000)) {
+        if ((flags & PROFILE_ANIM_ACTIVE) && (flags & PROFILE_ANIM_OPEN)) {
             f32 ratio = (f32)profile_state.anim_timer / (f32)profile_state.anim_duration;
             displacement *= ratio;
             alpha *= ratio;
@@ -1072,7 +1072,7 @@ void ProfileMenuDisp(void *context) {
         position -= 1.0f;
         flags = state->anim_flags;
         displacement = 102.0f * position;
-        if ((flags & 0x80000000) && (flags & 0x10000000)) {
+        if ((flags & PROFILE_ANIM_ACTIVE) && (flags & PROFILE_ANIM_OPEN)) {
             f32 ratio = (f32)profile_state.anim_timer / (f32)profile_state.anim_duration;
             displacement *= ratio;
             alpha *= ratio;
@@ -1089,12 +1089,12 @@ void ProfileMenuDisp(void *context) {
     alpha = 0.5f;
     position = 1.0f;
     displacement = 102.0f * position;
-    if (flags & 0x80000000) {
+    if (flags & PROFILE_ANIM_ACTIVE) {
         f32 ratio = (f32)profile_state.anim_timer / (f32)profile_state.anim_duration;
-        if (flags & 0x10000000) {
+        if (flags & PROFILE_ANIM_OPEN) {
             displacement *= ratio;
             alpha *= ratio;
-        } else if (flags & 0x40000000) {
+        } else if (flags & PROFILE_ANIM_RIGHT) {
             card_scale += 0.100000024f * ratio;
             alpha += 0.5f * ratio;
             portrait_scale = 0.66f + 0.33999997f * ratio;
@@ -1110,7 +1110,7 @@ void ProfileMenuDisp(void *context) {
         flags = state->anim_flags;
         displacement = 102.0f * position;
         alpha = 0.5f;
-        if ((flags & 0x80000000) && (flags & 0x10000000)) {
+        if ((flags & PROFILE_ANIM_ACTIVE) && (flags & PROFILE_ANIM_OPEN)) {
             f32 ratio = (f32)profile_state.anim_timer / (f32)profile_state.anim_duration;
             displacement *= ratio;
             alpha *= ratio;
@@ -1123,7 +1123,7 @@ void ProfileMenuDisp(void *context) {
         position += 1.0f;
         flags = state->anim_flags;
         displacement = 102.0f * position;
-        if ((flags & 0x80000000) && (flags & 0x10000000)) {
+        if ((flags & PROFILE_ANIM_ACTIVE) && (flags & PROFILE_ANIM_OPEN)) {
             f32 ratio = (f32)profile_state.anim_timer / (f32)profile_state.anim_duration;
             displacement *= ratio;
             alpha *= ratio;
@@ -1163,7 +1163,7 @@ void ProfileMenuDisp(void *context) {
     SprToBuf(&packet);
     SelS_DispPolygonBG((void *)1);
     SelS_DispSpriteBG();
-    sels_disp_button_guide(VERSION_SELECT(0x28000000, 0x24000000, 0x28000000));
+    sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER);
     packet = sprite_default_packet;
     packet.image = BMP_PRO_TOP_PROFILES;
     packet.x = 47.0f;

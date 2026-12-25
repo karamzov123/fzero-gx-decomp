@@ -202,6 +202,13 @@ typedef struct CourseObjectSkeleton {
 #define OBJECT_VISIBLE 0x800000  /* in this frame */
 #define OBJECT_MINE_HIT 0x20000000  /* a mine that a machine touched in this frame */
 #define OBJECT_MINE_SPENT 0x40000000  /* has gone off: burns like lava, another model */
+#define OBJECT_SEMI_OPAQUE 0x80010  /* writes destination alpha 128 */
+#define OBJECT_NO_Z_WRITE 0x800
+#define OBJECT_UV_SCROLL 0x1E000  /* one bit per texture matrix */
+#define OBJECT_ALWAYS_IMMEDIATE 0x200000  /* not through the ordering table */
+#define OBJECT_IMMEDIATE_FIRST 0x400000  /* the opaque part now, the rest through the ordering table */
+#define OBJECT_ADD_COLOR 0x1000000
+#define OBJECT_LIGHTS 0xE000000  /* one bit per light callback */
 #define OBJECT_HIDDEN 0x80000000
 
 /* A placed object (0x40 bytes). */

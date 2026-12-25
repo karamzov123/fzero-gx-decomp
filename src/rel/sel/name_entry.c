@@ -882,7 +882,7 @@ void name_entry_disp_main_task(void *context) {
         } else {
             sels_disp_message_bar(sels_wait_messages[main_language]);
         }
-        sels_disp_button_guide(VERSION_SELECT(0x18000000U, 0x14000000U, 0x18000000U));
+        sels_disp_button_guide(GUIDE_DELETE | GUIDE_ENTER);
         packet = sprite_default_packet;
         packet.image = BMP_NAME_SHADOW;
         packet.x = 0.0f;

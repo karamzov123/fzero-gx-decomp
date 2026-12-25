@@ -1,3 +1,4 @@
+#include "game/button_guide.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
@@ -1109,10 +1110,10 @@ void sel_disp_mode_common(void) {
             font_set_pos(320.0f, 431.0f);
             font_printf(sel_get_message(0x18, (s16)main_language));
         } else {
-            sels_disp_button_guide(SEL_PAL(0x28000000, 0x24000000));
+            sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER);
         }
     } else {
-        sels_disp_button_guide(SEL_PAL(0x28000000, 0x24000000));
+        sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER);
     }
 }
 /* fzgx:end sel_disp_mode_common */
@@ -1503,10 +1504,10 @@ void SelCourseDisp(void *context) {
         switch (mode) {
         case 0:
 #if VERSION == VERSION_JPN
-            sels_disp_button_guide(0x28000000);
+            sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER);
 #else
-            if (state->flags & SELECT_START_AT_COURSE) sels_disp_button_guide(SEL_PAL(0x08000000, 0x04000000));
-            else sels_disp_button_guide(SEL_PAL(0x28000000, 0x24000000));
+            if (state->flags & SELECT_START_AT_COURSE) sels_disp_button_guide(GUIDE_ENTER);
+            else sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER);
 #endif
             sel_disp_cup_menu(&race_select);
             sel_disp_cup_title();
@@ -1517,11 +1518,11 @@ void SelCourseDisp(void *context) {
             if (flag == 0 && background_index_by_course[state->course] == 4) game_progress_is_music_owned(1);
             if (race_select.mode == RACE_MODE_TIME_ATTACK) {
                 u32 out;
-                if ((memcard_is_card_inserted(0) != 0 || memcard_is_card_inserted(1) != 0) && ghost_is_list_requested() != 0 && ghost_count_for_course() != 0) out = SEL_PAL(0x28C00000, 0x24200000);
-                else if (memcard_is_card_inserted(0) != 0 || memcard_is_card_inserted(1) != 0) out = SEL_PAL(0x28800000, 0x24400000);
-                else out = SEL_PAL(0x28000000, 0x24000000);
+                if ((memcard_is_card_inserted(0) != 0 || memcard_is_card_inserted(1) != 0) && ghost_is_list_requested() != 0 && ghost_count_for_course() != 0) out = GUIDE_RETURN | GUIDE_ENTER | SEL_PAL(GUIDE_LOAD_GHOST, 0) | GUIDE_SELECT_GHOST;
+                else if (memcard_is_card_inserted(0) != 0 || memcard_is_card_inserted(1) != 0) out = GUIDE_RETURN | GUIDE_ENTER | GUIDE_LOAD_GHOST;
+                else out = GUIDE_RETURN | GUIDE_ENTER;
                 sels_disp_button_guide(out);
-            } else sels_disp_button_guide(SEL_PAL(0x28000000, 0x24000000));
+            } else sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER);
             sel_disp_course_menu(&race_select, ready);
             sel_disp_course_title();
             sels_disp_message_bar(sel_get_message(6, (s16)main_language));
@@ -1772,7 +1773,7 @@ void sel_disp_car_map(void) {
     sel_disp_car_title();
     sels_disp_message_bar(sel_get_message(8, (s16)main_language));
     if (state->flags & SELECT_ONE_VIEW) {
-        flags = SEL_PAL(0x28000000, 0x24000000);
+        flags = GUIDE_RETURN | GUIDE_ENTER;
         if (memcard_is_card_inserted(0) != 0 || memcard_is_card_inserted(1) != 0) flags |= SEL_PAL(0x80000, 0x40000);
         sels_disp_button_guide(flags);
     }

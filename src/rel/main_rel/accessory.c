@@ -472,7 +472,7 @@ void accessory_create_for_rob(Rob *rob) {
             acc->part = j;
             acc->owner = obj;
             acc->model = vtx;
-            acc->flags = 2;
+            acc->flags = ACCESSORY_RESTART;
             acc->normal_model = nrm_model;
             acc->lod = obj->lod;
         }
@@ -866,7 +866,7 @@ void accessory_push_nodes_from_sphere(Accessory *self, s32 idx, f32 radius, f32 
         f32 dist_sq_center;
 
         /* retail keeps the skip flag test as a branch to the common increment tail */
-        if (!((*node).flags & 1)) {
+        if (!((*node).flags & ACCESSORY_NODE_FIXED)) {
             dx = (*node).pos.x - center.x;
             dy = (*node).pos.y;
             dy -= center.y;
@@ -921,7 +921,7 @@ void accessory_push_whole_from_sphere(Accessory *object, s32 joint_index, f32 ma
         n = 0;
         part = obj->nodes;
         for (i = 0; i < obj->node_count; i++, part++) {
-            if (!(part->flags & 1)) {
+            if (!(part->flags & ACCESSORY_NODE_FIXED)) {
                 n++;
                 sum.x += part->pos.x;
                 sum.y += part->pos.y;
@@ -943,7 +943,7 @@ void accessory_push_whole_from_sphere(Accessory *object, s32 joint_index, f32 ma
             sum.z *= margin;
             part = obj->nodes;
             for (i = 0; i < obj->node_count; i++, part++) {
-                if (!(part->flags & 1)) {
+                if (!(part->flags & ACCESSORY_NODE_FIXED)) {
                     part->pos.x += sum.x;
                     part->pos.y += sum.y;
                     part->pos.z += sum.z;
@@ -985,7 +985,7 @@ void accessory_rotate_from_sphere(Accessory *acc, s32 sphere_joint, s32 pivot_jo
     n = self->nodes;
     i = 0;
     while (i < self->node_count) {
-        if (!(n->flags & 1)) {
+        if (!(n->flags & ACCESSORY_NODE_FIXED)) {
             b = n->pos;
             dx = n->pos.x - v.x;
             c.x = dx;
@@ -1065,7 +1065,7 @@ static inline void accessory_push_nodes_from_sphere_sq(Accessory *w, s32 joint, 
     mathutil_mtxA_from_mtx(w->owner->slots[ROB_BODY].skeleton->joints[joint].mtx);
     mathutil_mtxA_tf_point(&center, &center);
     for (i = 0, n = w->nodes; i < w->node_count; i++, n++) {
-        if (!(n->flags & 1)) {
+        if (!(n->flags & ACCESSORY_NODE_FIXED)) {
             f32 dist_sq;
             f32 scale;
 
@@ -1090,7 +1090,7 @@ static inline void accessory_push_nodes_from_sphere_sq_skip_first_quarter(Access
     mathutil_mtxA_from_mtx(w->owner->slots[ROB_BODY].skeleton->joints[joint].mtx);
     mathutil_mtxA_tf_point(&center, &center);
     for (i = count / 4, n = w->nodes; i < count; i++, n++) {
-        if (!(n->flags & 1)) {
+        if (!(n->flags & ACCESSORY_NODE_FIXED)) {
             f32 dist_sq;
             f32 scale;
 
@@ -1154,7 +1154,7 @@ static inline void accessory_save_free_node_pos(Accessory *w) {
     Vec3 *dst;
 
     for (i = 0, n = w->nodes, dst = accessory_saved_node_pos; i < w->node_count; i++, n++) {
-        if (!(n->flags & 1)) {
+        if (!(n->flags & ACCESSORY_NODE_FIXED)) {
             *dst = n->pos;
             dst++;
         }
@@ -1186,7 +1186,7 @@ static inline void accessory_place_fixed_nodes(Accessory *w) {
     for (i = 0; i < w->node_count; i++, n++) {
         mathutil_mtxA_from_mtx(model->mtx);
         mathutil_mtxA_push();
-        if (n->flags & 1) {
+        if (n->flags & ACCESSORY_NODE_FIXED) {
             mathutil_mtxA_peek();
             mathutil_mtxA_tf_point(&n->rest, &n->pos);
         }
@@ -1224,8 +1224,8 @@ static inline void accessory_restart(Accessory *acc) {
     AccessoryNode *node;
 
     av_disp_get_effective_vertices(acc->model);
-    if (acc->flags & 2) {
-        acc->flags &= ~2;
+    if (acc->flags & ACCESSORY_RESTART) {
+        acc->flags &= ~ACCESSORY_RESTART;
         mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
         mathutil_mtxA_push();
         for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
@@ -1242,7 +1242,7 @@ static inline void accessory_fall(Accessory *acc) {
     AccessoryNode *node;
 
     for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
-        if (!(node->flags & 1)) {
+        if (!(node->flags & ACCESSORY_NODE_FIXED)) {
             node->prev = node->pos;
             node->pos.x += node->vel.x;
             node->pos.y += node->vel.y;
@@ -1279,12 +1279,12 @@ void accessory_init_gordon_eri_o(Accessory *acc) {
     {
     AccessoryNode *node = obj->nodes;
     for (i = 0; i < obj->node_count; i++, node++) {
-    if (node->flags & 1) {
+    if (node->flags & ACCESSORY_NODE_FIXED) {
     node->weight = -1.0f;
     node->flags = 0;
     } else {
     node->weight = 0.0f;
-    node->flags = 1;
+    node->flags = ACCESSORY_NODE_FIXED;
     }
     }
     }
@@ -1295,7 +1295,7 @@ void accessory_init_gordon_eri_o(Accessory *acc) {
     for (i = 0, front = obj->nodes; i < obj->node_count; i++, front++) {
     other = &obj->nodes[i] + 1;
     for (j_index = i + 1; j_index < obj->node_count; j_index++, other++) {
-    if ((front->flags & 1) && !(other->flags & 1)) {
+    if ((front->flags & ACCESSORY_NODE_FIXED) && !(other->flags & ACCESSORY_NODE_FIXED)) {
     accessory_swap(front, other, sizeof(AccessoryNode));
     }
     }
@@ -1471,7 +1471,7 @@ void accessory_update_gordon_eri_o(Accessory *acc) {
         g.y = -9.8f / 3600.0f;
         g.z = 0.0f;
         for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
+            if (!(move_node->flags & ACCESSORY_NODE_FIXED)) {
                 move_node->prev = move_node->pos;
                 move_node->pos.x += move_node->vel.x + g.x * 0.5f;
                 move_node->pos.y += move_node->vel.y + g.y * 0.5f;
@@ -1553,7 +1553,7 @@ void accessory_update_gordon_eri_o(Accessory *acc) {
         mathutil_mtxA_translate_z(0.025f);
         mathutil_mtxA_tf_point(&v, &v);
         for (first_sphere_idx = 0, first_sphere_node = acc->nodes; first_sphere_idx < acc->node_count; first_sphere_idx++, first_sphere_node++) {
-            if (!(first_sphere_node->flags & 1)) {
+            if (!(first_sphere_node->flags & ACCESSORY_NODE_FIXED)) {
                 f32 x;
                 f32 d;
                 f32 y;
@@ -1572,11 +1572,11 @@ void accessory_update_gordon_eri_o(Accessory *acc) {
                         first_sphere_neighbor = first_sphere_link->a;
                         first_sphere_link_end = first_sphere_link->b;
                         if (first_sphere_neighbor && first_sphere_link_end) {
-                            if (first_sphere_neighbor == first_sphere_node && (first_sphere_link_end->flags & 1)) {
+                            if (first_sphere_neighbor == first_sphere_node && (first_sphere_link_end->flags & ACCESSORY_NODE_FIXED)) {
                                 first_sphere_neighbor = first_sphere_link_end;
                                 break;
                             }
-                            if (first_sphere_link_end == first_sphere_node && (first_sphere_neighbor->flags & 1)) {
+                            if (first_sphere_link_end == first_sphere_node && (first_sphere_neighbor->flags & ACCESSORY_NODE_FIXED)) {
                                 break;
                             }
                             first_sphere_neighbor = NULL;
@@ -1629,7 +1629,7 @@ void accessory_update_gordon_eri_o(Accessory *acc) {
         mathutil_mtxA_translate_z(0.057f);
         mathutil_mtxA_tf_point(&v, &v);
         for (second_sphere_idx = 0, second_sphere_node = acc->nodes; second_sphere_idx < acc->node_count; second_sphere_idx++, second_sphere_node++) {
-            if (!(second_sphere_node->flags & 1)) {
+            if (!(second_sphere_node->flags & ACCESSORY_NODE_FIXED)) {
                 f32 x;
                 f32 d;
                 f32 y;
@@ -1648,11 +1648,11 @@ void accessory_update_gordon_eri_o(Accessory *acc) {
                         second_sphere_neighbor = second_sphere_link->a;
                         second_sphere_link_end = second_sphere_link->b;
                         if (second_sphere_neighbor && second_sphere_link_end) {
-                            if (second_sphere_neighbor == second_sphere_node && (second_sphere_link_end->flags & 1)) {
+                            if (second_sphere_neighbor == second_sphere_node && (second_sphere_link_end->flags & ACCESSORY_NODE_FIXED)) {
                                 second_sphere_neighbor = second_sphere_link_end;
                                 break;
                             }
-                            if (second_sphere_link_end == second_sphere_node && (second_sphere_neighbor->flags & 1)) {
+                            if (second_sphere_link_end == second_sphere_node && (second_sphere_neighbor->flags & ACCESSORY_NODE_FIXED)) {
                                 break;
                             }
                             second_sphere_neighbor = NULL;
@@ -1714,18 +1714,18 @@ void accessory_init_gordon_eri_u(Accessory *self) {
     accessory_init_nodes(self);
 
     for (i = 0, entry_i = self->nodes; i < self->node_count; i++, entry_i++) {
-        if (entry_i->flags & 1) {
+        if (entry_i->flags & ACCESSORY_NODE_FIXED) {
             entry_i->weight = -1.0f;
             entry_i->flags = 0;
         } else {
             entry_i->weight = 0.0f;
-            entry_i->flags = 1;
+            entry_i->flags = ACCESSORY_NODE_FIXED;
         }
     }
 
     for (i = 0, entry_i = self->nodes; i < self->node_count; i++, entry_i++) {
         for (j = i + 1, entry_j = self->nodes + i + 1; j < self->node_count; j++, entry_j++) {
-            if ((entry_i->flags & 1) && !(entry_j->flags & 1)) {
+            if ((entry_i->flags & ACCESSORY_NODE_FIXED) && !(entry_j->flags & ACCESSORY_NODE_FIXED)) {
                 accessory_swap(entry_i, entry_j, sizeof(AccessoryNode));
             }
         }
@@ -1775,7 +1775,7 @@ void accessory_update_gordon_eri_u(Accessory *self)
     n = 0;
     part = self->nodes;
     for (i = 0; i < self->node_count; i++, part++) {
-        if (part->flags & 1) {
+        if (part->flags & ACCESSORY_NODE_FIXED) {
             mathutil_mtxA_from_mtx(joint->mtx);
             mathutil_mtxA_tf_point(&part->rest, &part->pos);
         }
@@ -1812,19 +1812,19 @@ void accessory_init_eri_o(Accessory *acc) {
 
     p = acc->nodes;
     for (i = 0; i < acc->node_count; i++, p++) {
-        if (p->flags & 1) {
+        if (p->flags & ACCESSORY_NODE_FIXED) {
             p->weight = -1.0f;
             p->flags = 0;
         } else {
             p->weight = 0.0f;
-            p->flags = 1;
+            p->flags = ACCESSORY_NODE_FIXED;
         }
     }
 
     /* flagged nodes first */
     for (i = 0, a = acc->nodes; i < acc->node_count; i++, a++) {
         for (j = i + 1, p = &acc->nodes[i] + 1; j < acc->node_count; j++, p++) {
-            if ((a->flags & 1) && !(p->flags & 1)) {
+            if ((a->flags & ACCESSORY_NODE_FIXED) && !(p->flags & ACCESSORY_NODE_FIXED)) {
                 accessory_swap(a, p, sizeof(AccessoryNode));
             }
         }
@@ -1916,7 +1916,7 @@ void accessory_update_eri_o(Accessory *acc) {
     if (acc && acc->model) {
         accessory_restart(acc);
         for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
+            if (!(move_node->flags & ACCESSORY_NODE_FIXED)) {
                 move_node->prev = move_node->pos;
                 move_node->pos.y += move_node->vel.y - 0.0013611111376020642;
                 move_node->vel.y -= 0.0027222224f;
@@ -1934,7 +1934,7 @@ void accessory_update_eri_o(Accessory *acc) {
         }
         joint6 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
         for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
-            if (!(pull_node->flags & 1)) {
+            if (!(pull_node->flags & ACCESSORY_NODE_FIXED)) {
                 mathutil_mtxA_from_mtx(joint6->mtx);
                 mathutil_mtxA_tf_point(&pull_node->rest, &target);
                 dif.x = 0.5f * ((-0.25f / pull_node->weight) * (target.x - pull_node->pos.x));
@@ -1982,20 +1982,20 @@ void accessory_init_eri_u(Accessory *obj) {
     zero = 0.0f;
     a = obj->nodes;
     for (i = 0; i < obj->node_count; i++, a++) {
-        if ((a->flags & 1) != 0) {
+        if ((a->flags & ACCESSORY_NODE_FIXED) != 0) {
             a->weight = neg;
             a->flags = 0;
         } else {
             a->weight = zero;
-            a->flags = 1;
+            a->flags = ACCESSORY_NODE_FIXED;
         }
     }
     node_a = obj->nodes;
     for (i = 0; i < obj->node_count; i++, node_a++) {
         b = obj->nodes + i + 1;
         for (j = i + 1; j < obj->node_count; j++, b++) {
-            if ((node_a->flags & 1) != 0) {
-                if ((b->flags & 1) == 0) {
+            if ((node_a->flags & ACCESSORY_NODE_FIXED) != 0) {
+                if ((b->flags & ACCESSORY_NODE_FIXED) == 0) {
                     accessory_swap(node_a, b, sizeof(AccessoryNode));
                 }
             }
@@ -2048,7 +2048,7 @@ void accessory_update_eri_u(Accessory *self)
     n = 0;
     part = self->nodes;
     for (i = 0; i < self->node_count; i++, part++) {
-        if (part->flags & 1) {
+        if (part->flags & ACCESSORY_NODE_FIXED) {
             mathutil_mtxA_from_mtx(joint->mtx);
             mathutil_mtxA_tf_point(&part->rest, &part->pos);
         }
@@ -2154,12 +2154,12 @@ void accessory_init_falcon_front_o(Accessory *obj) {
         accessory_init_nodes(obj);
 
         for (i = 0, g = obj->nodes; i < obj->node_count; i++, g++) {
-            if (g->flags & 1) {
+            if (g->flags & ACCESSORY_NODE_FIXED) {
                 g->weight = -1.0f;
                 g->flags = 0;
             } else {
                 g->weight = 0.0f;
-                g->flags = 1;
+                g->flags = ACCESSORY_NODE_FIXED;
             }
         }
 
@@ -2246,7 +2246,7 @@ void accessory_update_falcon_front_o(Accessory *acc) {
     if (acc && acc->model) {
         accessory_restart(acc);
         for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
+            if (!(move_node->flags & ACCESSORY_NODE_FIXED)) {
                 move_node->prev = move_node->pos;
                 move_node->pos.x += move_node->vel.x;
                 move_node->pos.y += move_node->vel.y * -move_node->weight;
@@ -2324,12 +2324,12 @@ void accessory_init_falcon_front_u(Accessory *acc) {
     accessory_init_nodes(acc);
 
     for (i = 0, p = acc->nodes; i < acc->node_count; i++, p++) {
-        if (p->flags & 1) {
+        if (p->flags & ACCESSORY_NODE_FIXED) {
             p->weight = -1.0f;
             p->flags = 0;
         } else {
             p->weight = 0.0f;
-            p->flags = 1;
+            p->flags = ACCESSORY_NODE_FIXED;
         }
     }
 
@@ -2399,11 +2399,11 @@ void accessory_update_falcon_front_u(Accessory *self) {
     if (self != 0) {
         if (self->model != 0) {
             av_disp_get_effective_vertices(self->model);
-            if (self->flags & 2) {
+            if (self->flags & ACCESSORY_RESTART) {
                 AccessoryNode *item;
                 u32 i;
 
-                self->flags &= ~2;
+                self->flags &= ~ACCESSORY_RESTART;
                 mathutil_mtxA_from_mtx(self->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[self->part]].mtx);
                 mathutil_mtxA_push();
                 item = self->nodes;
@@ -2481,12 +2481,12 @@ void accessory_init_james_hair(Accessory *list) {
 
     a = list->nodes;
     for (i = 0; i < list->node_count; i++, a++) {
-        if (a->flags & 1) {
+        if (a->flags & ACCESSORY_NODE_FIXED) {
             a->weight = -1.0f;
             a->flags = 0;
         } else {
             a->weight = 0.0f;
-            a->flags = 1;
+            a->flags = ACCESSORY_NODE_FIXED;
         }
     }
 
@@ -2496,7 +2496,7 @@ void accessory_init_james_hair(Accessory *list) {
         AccessoryNode *b = list->nodes + i + 1;
         u32 j;
         for (j = i + 1; j < list->node_count; j++, b++) {
-            if (!(p->flags & 1) && (b->flags & 1)) {
+            if (!(p->flags & ACCESSORY_NODE_FIXED) && (b->flags & ACCESSORY_NODE_FIXED)) {
                 accessory_swap(p, b, sizeof(AccessoryNode));
             }
         }
@@ -2548,8 +2548,8 @@ void accessory_update_james_hair(Accessory *acc) {
     f32 limit;
     if (acc && acc->model) {
         av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
+        if (acc->flags & ACCESSORY_RESTART) {
+            acc->flags &= ~ACCESSORY_RESTART;
             mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
             mathutil_mtxA_push();
             p = acc->nodes;
@@ -2561,7 +2561,7 @@ void accessory_update_james_hair(Accessory *acc) {
         }
         falling_node = acc->nodes;
         for (falling_index = 0; falling_index < acc->node_count; falling_index++, falling_node++) {
-            if (!(falling_node->flags & 1)) {
+            if (!(falling_node->flags & ACCESSORY_NODE_FIXED)) {
                 falling_node->prev = falling_node->pos;
                 falling_node->pos.x += falling_node->vel.x;
                 falling_node->pos.y += falling_node->vel.y;
@@ -2577,7 +2577,7 @@ void accessory_update_james_hair(Accessory *acc) {
             for (k = 0; k < acc->node_count; k++, fixed_node++) {
                 mathutil_mtxA_from_mtx(base->mtx);
                 mathutil_mtxA_push();
-                if (fixed_node->flags & 1) {
+                if (fixed_node->flags & ACCESSORY_NODE_FIXED) {
                     mathutil_mtxA_peek();
                     mathutil_mtxA_tf_point(&fixed_node->rest, &fixed_node->pos);
                 }
@@ -2624,7 +2624,7 @@ void accessory_update_james_hair(Accessory *acc) {
             base = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
             q = acc->nodes;
             for (k = 0; k < acc->node_count; k++, q++) {
-                if (!(q->flags & 1)) {
+                if (!(q->flags & ACCESSORY_NODE_FIXED)) {
                     offset.x = q->pos.x - sphere_center.x;
                     offset.y = q->pos.y - sphere_center.y;
                     offset.z = q->pos.z - sphere_center.z;
@@ -2697,7 +2697,7 @@ void accessory_init_james_jacket(Accessory *acc) {
     {
     AccessoryNode *initial_p;
     for (i = 0, initial_p = acc->nodes; i < acc->node_count; i++, initial_p++) {
-        if (initial_p->flags & 1) {
+        if (initial_p->flags & ACCESSORY_NODE_FIXED) {
             initial_p->flags = 0;
             if (initial_p->pos.x > 0.015) {
                 initial_p->weight = -0.5f;
@@ -2708,7 +2708,7 @@ void accessory_init_james_jacket(Accessory *acc) {
             }
         } else {
             initial_p->weight = 0.0f;
-            initial_p->flags = 1;
+            initial_p->flags = ACCESSORY_NODE_FIXED;
             if (initial_p->pos.x > 0.045) {
                 initial_p->kind = 0;
             } else {
@@ -2836,7 +2836,7 @@ void accessory_update_james_jacket(Accessory *acc) {
     if (acc && acc->model) {
         accessory_restart(acc);
         for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
+            if (!(move_node->flags & ACCESSORY_NODE_FIXED)) {
                 move_node->prev = move_node->pos;
                 move_node->pos.x += move_node->vel.x;
                 move_node->pos.y += move_node->vel.y * -move_node->weight;
@@ -2913,11 +2913,11 @@ void accessory_init_arrow_mant(Accessory *rope) {
     accessory_init_nodes(rope);
 
     for (i = 0, n = rope->nodes; i < rope->node_count; i++, n++) {
-        if (n->flags & 1) {
+        if (n->flags & ACCESSORY_NODE_FIXED) {
             n->flags = 0;
             n->weight = -1.0f;
         } else {
-            n->flags = 1;
+            n->flags = ACCESSORY_NODE_FIXED;
             n->weight = 0.0f;
         }
     }
@@ -3051,12 +3051,12 @@ void accessory_update_arrow_mant(Accessory *acc) {
     if (acc && acc->model) {
         av_disp_get_effective_vertices(acc->model);
         n = accessory_get_column_num(acc->owner, 7);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
+        if (acc->flags & ACCESSORY_RESTART) {
+            acc->flags &= ~ACCESSORY_RESTART;
             accessory_reset_nodes_to_joint(acc);
         }
         for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
+            if (!(move_node->flags & ACCESSORY_NODE_FIXED)) {
                 move_node->prev = move_node->pos;
                 g = 0.0027222224f;
                 move_node->pos.y -= 0.5 * g;
@@ -3200,11 +3200,11 @@ void accessory_init_shadow_mant(Accessory *obj) {
 
         p = obj->nodes;
         for (i = 0; i < obj->node_count; i++, p++) {
-            if (p->flags & 1) {
+            if (p->flags & ACCESSORY_NODE_FIXED) {
                 p->flags = 0;
                 p->weight = -1.0f;
             } else {
-                p->flags = 1;
+                p->flags = ACCESSORY_NODE_FIXED;
                 p->weight = 0.0f;
             }
         }
@@ -3415,11 +3415,11 @@ void accessory_init_boss_mant(Accessory *obj) {
 
         p = obj->nodes;
         for (i = 0; i < obj->node_count; i++, p++) {
-            if (p->flags & 1) {
+            if (p->flags & ACCESSORY_NODE_FIXED) {
                 p->flags = 0;
                 p->weight = -1.0f;
             } else {
-                p->flags = 1;
+                p->flags = ACCESSORY_NODE_FIXED;
                 p->weight = 0.0f;
             }
         }
@@ -3640,18 +3640,18 @@ void accessory_init_boss_eri(Accessory *obj) {
     accessory_init_nodes(obj);
 
     for (i = 0, a = obj->nodes; i < obj->node_count; i++, a++) {
-        if (a->flags & 1) {
+        if (a->flags & ACCESSORY_NODE_FIXED) {
             a->weight = -1.0f;
             a->flags = 0;
         } else {
             a->weight = 0.0f;
-            a->flags = 1;
+            a->flags = ACCESSORY_NODE_FIXED;
         }
     }
 
     for (i = 0, a = obj->nodes; i < obj->node_count; i++, a++) {
         for (j = i + 1, b = obj->nodes + i + 1; j < obj->node_count; j++, b++) {
-            if ((a->flags & 1) && !(b->flags & 1)) {
+            if ((a->flags & ACCESSORY_NODE_FIXED) && !(b->flags & ACCESSORY_NODE_FIXED)) {
                 accessory_swap(a, b, sizeof(AccessoryNode));
             }
         }
@@ -3727,7 +3727,7 @@ void accessory_update_boss_eri(Accessory *acc) {
     if (acc && acc->model) {
         accessory_restart(acc);
         for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
+            if (!(move_node->flags & ACCESSORY_NODE_FIXED)) {
                 move_node->prev = move_node->pos;
                 move_node->pos.y += move_node->vel.y - 0.0013611111376020642;
                 move_node->vel.y -= 0.0027222224f;
@@ -3779,11 +3779,11 @@ void accessory_init_guster_jacket_o(Accessory *rope) {
     accessory_init_nodes(rope);
 
     for (i = 0, a = rope->nodes; i < rope->node_count; i++, a++) {
-        if (a->flags & 1) {
+        if (a->flags & ACCESSORY_NODE_FIXED) {
             a->flags = 0;
             a->weight = -1.0f;
         } else {
-            a->flags = 1;
+            a->flags = ACCESSORY_NODE_FIXED;
             a->weight = 0.0f;
         }
     }
@@ -3822,7 +3822,7 @@ void accessory_init_guster_jacket_o(Accessory *rope) {
     rows = rope->node_count / cols;
     for (i = 0, a = rope->nodes; i < rows; i++, a += cols) {
         for (m = 0, b = a; m < cols; m++, b++) {
-            if (b->flags & 1) {
+            if (b->flags & ACCESSORY_NODE_FIXED) {
                 b->weight = 0.0f;
             } else {
                 b->weight = (i + 1) / (f32)rows;
@@ -3877,7 +3877,7 @@ void accessory_update_guster_jacket_o(Accessory *acc) {
     integrationPoint = obj->nodes;
     for (i = 0; i < obj->node_count; i++, integrationPoint++) {
         AccessoryNode *p = integrationPoint;
-        if (!(p->flags & 1)) {
+        if (!(p->flags & ACCESSORY_NODE_FIXED)) {
              p->prev = p->pos;
             p->pos.x += p->vel.x;
             p->pos.y += p->vel.y;
@@ -3891,7 +3891,7 @@ void accessory_update_guster_jacket_o(Accessory *acc) {
     for (i = 0; i < obj->node_count; i++, points++) {
         mathutil_mtxA_from_mtx(joint->mtx);
         mathutil_mtxA_push();
-        if (points->flags & 1) {
+        if (points->flags & ACCESSORY_NODE_FIXED) {
             mathutil_mtxA_peek();
             mathutil_mtxA_tf_point(&points->rest, &points->pos);
         }
@@ -4036,11 +4036,11 @@ void accessory_init_scarf_belt(Accessory *obj) {
     if (obj != NULL) {
         accessory_init_nodes(obj);
         for (i = 0, e = obj->nodes; i < obj->node_count; i++, e++) {
-            if (e->flags & 1) {
+            if (e->flags & ACCESSORY_NODE_FIXED) {
                 e->flags = 0;
                 e->weight = -1.0f;
             } else {
-                e->flags = 1;
+                e->flags = ACCESSORY_NODE_FIXED;
                 e->weight = 0.0f;
             }
         }
@@ -4128,7 +4128,7 @@ void accessory_update_scarf_belt(Accessory *acc) {
     if (acc && acc->model) {
         accessory_restart(acc);
         for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
+            if (!(move_node->flags & ACCESSORY_NODE_FIXED)) {
                 move_node->prev = move_node->pos;
                 move_node->pos.x += move_node->vel.x;
                 move_node->pos.y += move_node->vel.y;
@@ -4141,7 +4141,7 @@ void accessory_update_scarf_belt(Accessory *acc) {
         for (fixed_idx = 0, fixed_node = acc->nodes; fixed_idx < acc->node_count; fixed_idx++, fixed_node++) {
             mathutil_mtxA_from_mtx(joint3->mtx);
             mathutil_mtxA_push();
-            if (fixed_node->flags & 1) {
+            if (fixed_node->flags & ACCESSORY_NODE_FIXED) {
                 mathutil_mtxA_peek();
                 mathutil_mtxA_tf_point(&fixed_node->rest, &fixed_node->pos);
             }
@@ -4210,7 +4210,7 @@ void accessory_update_scarf_belt(Accessory *acc) {
                 joint4 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
                 for (first_pull_idx = 0, first_pull_node = acc->nodes; first_pull_idx < 10;
                      first_pull_idx++, first_pull_node++) {
-                    if (!(first_pull_node->flags & 1)) {
+                    if (!(first_pull_node->flags & ACCESSORY_NODE_FIXED)) {
                         f32 dx, dy, dz;
                         mathutil_mtxA_from_mtx(joint4->mtx);
                         mathutil_mtxA_tf_point(&first_pull_node->rest, &target1);
@@ -4233,7 +4233,7 @@ void accessory_update_scarf_belt(Accessory *acc) {
                 joint5 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
                 for (second_pull_idx = 0, second_pull_node = acc->nodes; second_pull_idx < 10;
                      second_pull_idx++, second_pull_node++) {
-                    if (!(second_pull_node->flags & 1)) {
+                    if (!(second_pull_node->flags & ACCESSORY_NODE_FIXED)) {
                         f32 dx, dy, dz;
                         mathutil_mtxA_from_mtx(joint5->mtx);
                         mathutil_mtxA_tf_point(&second_pull_node->rest, &target2);
@@ -4328,13 +4328,13 @@ void accessory_update_earring(Accessory *acc) {
     if (acc && acc->model) {
         vertices = av_disp_get_effective_vertices(acc->model);
         for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
-            if (!(node->flags & 1)) {
+            if (!(node->flags & ACCESSORY_NODE_FIXED)) {
                 accessory_move_earring_node(node);
             }
         }
         bone = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
         for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
-            if (node->flags & 1) {
+            if (node->flags & ACCESSORY_NODE_FIXED) {
                 mathutil_mtxA_from_mtx(bone->mtx);
                 mathutil_mtxA_tf_point(&node->rest, &node->pos);
                 anchor = node;
@@ -4349,7 +4349,7 @@ void accessory_update_earring(Accessory *acc) {
             n = 0;
             mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
             for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
-                if (!(node->flags & 1)) {
+                if (!(node->flags & ACCESSORY_NODE_FIXED)) {
                     current.x += node->pos.x;
                     current.y += node->pos.y;
                     current.z += node->pos.z;
@@ -4375,14 +4375,14 @@ void accessory_update_earring(Accessory *acc) {
             mathutil_mtxA_to_mtx(matrix);
             mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
             for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++)
-                if (!(node->flags & 1))
+                if (!(node->flags & ACCESSORY_NODE_FIXED))
                     mathutil_mtxA_tf_point(&node->rest, &node->pos);
             mathutil_mtxA_from_identity();
             mathutil_mtxA_translate(&anchor->pos);
             mathutil_mtxA_mult_right(matrix);
             mathutil_mtxA_translate_xyz(-anchor->pos.x, -anchor->pos.y, -anchor->pos.z);
             for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++)
-                if (!(node->flags & 1))
+                if (!(node->flags & ACCESSORY_NODE_FIXED))
                     mathutil_mtxA_tf_point(&node->pos, &node->pos);
             damping = 0.8;
             spring = 0.2;
@@ -4444,7 +4444,7 @@ void accessory_update_jody_hair(Accessory *acc) {
     if (mode_current_submode != SMD_WIN_WINNING && acc && acc->model) {
         av_disp_get_effective_vertices(acc->model);
         for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
-            if (!(node->flags & 1)) {
+            if (!(node->flags & ACCESSORY_NODE_FIXED)) {
                 node->prev = node->pos;
                 node->pos.x += node->vel.x;
                 node->pos.y += node->vel.y;
@@ -4455,7 +4455,7 @@ void accessory_update_jody_hair(Accessory *acc) {
         }
         model = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
         for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
-            if (node->flags & 1) {
+            if (node->flags & ACCESSORY_NODE_FIXED) {
                 mathutil_mtxA_from_mtx(model->mtx);
                 mathutil_mtxA_tf_point(&node->rest, &node->pos);
                 root = node;
@@ -4473,7 +4473,7 @@ void accessory_update_jody_hair(Accessory *acc) {
             cnt = 0;
             mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
             for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
-                if (!(node->flags & 1)) {
+                if (!(node->flags & ACCESSORY_NODE_FIXED)) {
                     cnt++;
                     sum.x += node->pos.x;
                     sum.y += node->pos.y;
@@ -4503,7 +4503,7 @@ void accessory_update_jody_hair(Accessory *acc) {
             mathutil_mtxA_to_mtx(mtx);
             mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
             for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
-                if (!(node->flags & 1)) {
+                if (!(node->flags & ACCESSORY_NODE_FIXED)) {
                     mathutil_mtxA_tf_point(&node->rest, &node->pos);
                 }
             }
@@ -4512,7 +4512,7 @@ void accessory_update_jody_hair(Accessory *acc) {
             mathutil_mtxA_mult_right(mtx);
             mathutil_mtxA_translate_xyz(-root->pos.x, -root->pos.y, -root->pos.z);
             for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
-                if (!(node->flags & 1)) {
+                if (!(node->flags & ACCESSORY_NODE_FIXED)) {
                     mathutil_mtxA_tf_point(&node->pos, &node->pos);
                 }
             }
@@ -4605,7 +4605,7 @@ void accessory_update_jody_hair_b(Accessory *acc) {
     if (mode_current_submode != SMD_WIN_WINNING && acc && acc->model) {
         av_disp_get_effective_vertices(acc->model);
         for (i = 0, node = acc->nodes; i < (nodeCount = acc->node_count); i++, node++) {
-            if (!(node->flags & 1)) {
+            if (!(node->flags & ACCESSORY_NODE_FIXED)) {
                 node->prev = node->pos;
                 node->pos.x += node->vel.x;
                 node->pos.y += node->vel.y;
@@ -4616,7 +4616,7 @@ void accessory_update_jody_hair_b(Accessory *acc) {
         }
         bone = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
         for (i = 0, node = acc->nodes; i < nodeCount; i++, node++) {
-            if (node->flags & 1) {
+            if (node->flags & ACCESSORY_NODE_FIXED) {
                 mathutil_mtxA_from_mtx(bone->mtx);
                 mathutil_mtxA_tf_point(&node->rest, &node->pos);
                 mathutil_mtxA_from_identity();
@@ -4641,7 +4641,7 @@ void accessory_update_jody_hair_b(Accessory *acc) {
             sum = restSum;
             mathutil_mtxA_from_mtx(jointMtx);
             for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
-                if (!(node->flags & 1)) {
+                if (!(node->flags & ACCESSORY_NODE_FIXED)) {
                     count++;
                     sum.x += node->pos.x;
                     sum.y += node->pos.y;
@@ -4671,7 +4671,7 @@ void accessory_update_jody_hair_b(Accessory *acc) {
             mathutil_mtxA_to_mtx(swing);
             mathutil_mtxA_from_mtx(jointMtx);
             for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
-                if (!(node->flags & 1)) {
+                if (!(node->flags & ACCESSORY_NODE_FIXED)) {
                     mathutil_mtxA_tf_point(&node->rest, &node->pos);
                 }
             }
@@ -4680,7 +4680,7 @@ void accessory_update_jody_hair_b(Accessory *acc) {
             mathutil_mtxA_mult_right(swing);
             mathutil_mtxA_translate_xyz(-root->pos.x, -root->pos.y, -root->pos.z);
             for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
-                if (!(node->flags & 1)) {
+                if (!(node->flags & ACCESSORY_NODE_FIXED)) {
                     mathutil_mtxA_tf_point(&node->pos, &node->pos);
                 }
             }
@@ -4742,12 +4742,12 @@ void accessory_init_jack_hair(Accessory *obj) {
         accessory_init_nodes(obj);
         node = obj->nodes;
         for (i = 0; i < obj->node_count; i++, node++) {
-            if (node->flags & 1) {
+            if (node->flags & ACCESSORY_NODE_FIXED) {
                 node->weight = -1.0f;
                 node->flags = 0;
             } else {
                 node->weight = 0.0f;
-                node->flags = 1;
+                node->flags = ACCESSORY_NODE_FIXED;
             }
         }
         i = 0;
@@ -4755,7 +4755,7 @@ void accessory_init_jack_hair(Accessory *obj) {
         for (; i < obj->node_count; i++, flag_outer++) {
             flag_inner = obj->nodes + i + 1;
             for (swap_idx = i + 1; swap_idx < obj->node_count; swap_idx++, flag_inner++) {
-                if (!(flag_outer->flags & 1) && (flag_inner->flags & 1)) {
+                if (!(flag_outer->flags & ACCESSORY_NODE_FIXED) && (flag_inner->flags & ACCESSORY_NODE_FIXED)) {
                     accessory_swap(flag_outer, flag_inner, sizeof(AccessoryNode));
                 }
             }
@@ -4792,7 +4792,7 @@ static inline void accessory_move_free_nodes(Accessory *rope) {
     AccessoryNode *n;
 
     for (i = 0, n = rope->nodes; i < rope->node_count; i++, n++) {
-        if (!(n->flags & 1)) {
+        if (!(n->flags & ACCESSORY_NODE_FIXED)) {
             n->prev = n->pos;
             n->pos.x += n->vel.x;
             n->pos.y += n->vel.y;
@@ -4827,8 +4827,8 @@ void accessory_update_jack_hair(Accessory *rope) {
     if (rope != NULL && rope->model != NULL) {
         av_disp_get_effective_vertices(rope->model);
         strstr(accessory_vtx_names[rope->part], "JACK__HAIR_MID_vtx");
-        if (rope->flags & 2) {
-            rope->flags &= ~2;
+        if (rope->flags & ACCESSORY_RESTART) {
+            rope->flags &= ~ACCESSORY_RESTART;
             accessory_reset_nodes_to_joint(rope);
         }
 
@@ -4839,7 +4839,7 @@ void accessory_update_jack_hair(Accessory *rope) {
         node = rope->nodes;
         model = &rope->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[rope->part]];
         for (i = 0; i < rope->node_count; i++, node++) {
-            if (!(node->flags & 1)) {
+            if (!(node->flags & ACCESSORY_NODE_FIXED)) {
                 mathutil_mtxA_from_mtx(model->mtx);
                 mathutil_mtxA_tf_point(&node->rest, &world_point);
                 scale = -0.12f / node->weight;
@@ -4924,7 +4924,7 @@ void accessory_init_plisia_hair(Accessory *rope) {
         for (i = 0, n = rope->nodes; i < rope->node_count; i++, n++) {
             if (i < 12) {
                 n->weight = -0.5f;
-                n->flags = 1;
+                n->flags = ACCESSORY_NODE_FIXED;
             } else {
                 f32 t = (i / 6) / 17.0f;
                 n->weight = -t * t;
@@ -4956,7 +4956,7 @@ void accessory_init_plisia_hair(Accessory *rope) {
                 out->rest = out->pos;
                 if (idx == 0) {
                     out->weight = 0.0f;
-                    out->flags = 1;
+                    out->flags = ACCESSORY_NODE_FIXED;
                 } else {
                     out->weight = -0.7f * idx / rope->spine_count;
                     out->flags = 0;
@@ -5016,8 +5016,8 @@ void accessory_update_plisia_hair(Accessory *rope) {
     if (rope != NULL && rope->model != NULL) {
         av_disp_get_effective_vertices(rope->model);
         strstr(accessory_vtx_names[rope->part], "JACK__HAIR_MID_vtx");
-        if (rope->flags & 2) {
-            rope->flags &= ~2;
+        if (rope->flags & ACCESSORY_RESTART) {
+            rope->flags &= ~ACCESSORY_RESTART;
             joint1 = &rope->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[rope->part]];
             for (init_idx = 0, init_node = rope->nodes; init_idx < rope->node_count; init_idx++, init_node++) {
                 mathutil_mtxA_from_mtx(joint1->mtx);
@@ -5030,7 +5030,7 @@ void accessory_update_plisia_hair(Accessory *rope) {
         }
 
         for (move_idx = 0, move_node = rope->spine; move_idx < rope->spine_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
+            if (!(move_node->flags & ACCESSORY_NODE_FIXED)) {
                 move_node->prev = move_node->pos;
                 move_node->pos.x += move_node->vel.x;
                 move_node->pos.y += move_node->vel.y;
@@ -5042,13 +5042,13 @@ void accessory_update_plisia_hair(Accessory *rope) {
 
         joint4 = &rope->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[rope->part]];
         for (fixed_idx = 0, fixed_node = rope->nodes; fixed_idx < rope->node_count; fixed_idx++, fixed_node++) {
-            if (fixed_node->flags & 1) {
+            if (fixed_node->flags & ACCESSORY_NODE_FIXED) {
                 mathutil_mtxA_from_mtx(joint4->mtx);
                 mathutil_mtxA_tf_point(&fixed_node->rest, &fixed_node->pos);
             }
         }
         for (fixed_second_idx = 0, fixed_second_node = rope->spine; fixed_second_idx < rope->spine_count; fixed_second_idx++, fixed_second_node++) {
-            if (fixed_second_node->flags & 1) {
+            if (fixed_second_node->flags & ACCESSORY_NODE_FIXED) {
                 mathutil_mtxA_from_mtx(joint4->mtx);
                 mathutil_mtxA_tf_point(&fixed_second_node->rest, &fixed_second_node->pos);
             }
@@ -5079,7 +5079,7 @@ void accessory_update_plisia_hair(Accessory *rope) {
 
         joint7 = &rope->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[rope->part]];
         for (pull_idx = 0, pull_node = rope->spine; pull_idx < rope->spine_count; pull_idx++, pull_node++) {
-            if (!(pull_node->flags & 1)) {
+            if (!(pull_node->flags & ACCESSORY_NODE_FIXED)) {
                 mathutil_mtxA_from_mtx(joint7->mtx);
                 mathutil_mtxA_tf_point(&pull_node->rest, &world_point);
                 scale = (f32)pull_idx / rope->spine_count;
@@ -5096,7 +5096,7 @@ void accessory_update_plisia_hair(Accessory *rope) {
         joint8 = &rope->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[rope->part]];
         first = rope->nodes;
         for (first_free_index = 0; first_free_index < rope->node_count; first_free_index++, first++) {
-            if (!(first->flags & 1)) {
+            if (!(first->flags & ACCESSORY_NODE_FIXED)) {
                 break;
             }
         }
@@ -5147,12 +5147,12 @@ void accessory_init_hige(Accessory *obj) {
         accessory_init_nodes(obj);
         a = obj->nodes;
         for (i = 0; i < obj->node_count; i++, a++) {
-            if (a->flags & 1) {
+            if (a->flags & ACCESSORY_NODE_FIXED) {
                 a->weight = -1.0f;
                 a->flags = 0;
             } else {
                 a->weight = 0.0f;
-                a->flags = 1;
+                a->flags = ACCESSORY_NODE_FIXED;
             }
         }
         i = 0;
@@ -5160,7 +5160,7 @@ void accessory_init_hige(Accessory *obj) {
         for (; i < obj->node_count; i++, a++) {
             b = obj->nodes + i + 1;
             for (j = i + 1; j < obj->node_count; j++, b++) {
-                if (!(a->flags & 1) && (b->flags & 1)) {
+                if (!(a->flags & ACCESSORY_NODE_FIXED) && (b->flags & ACCESSORY_NODE_FIXED)) {
                     accessory_swap(a, b, sizeof(AccessoryNode));
                 }
             }
@@ -5224,7 +5224,7 @@ void accessory_update_hige(Accessory *rope) {
     spring_node = rope->nodes;
     model = &rope->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[rope->part]];
     for (spring_index = 0; spring_index < rope->node_count; spring_index++, spring_node++) {
-        if (!(spring_node->flags & 1)) {
+        if (!(spring_node->flags & ACCESSORY_NODE_FIXED)) {
             mathutil_mtxA_from_mtx(model->mtx);
             mathutil_mtxA_tf_point(&spring_node->rest, &world_point);
             scale = -0.25f / spring_node->weight;
@@ -5277,11 +5277,11 @@ void accessory_init_koshi(Accessory *rope) {
         accessory_init_nodes(rope);
 
         for (i = 0, a = rope->nodes; i < rope->node_count; i++, a++) {
-            if (a->flags & 1) {
+            if (a->flags & ACCESSORY_NODE_FIXED) {
                 a->flags = 0;
                 a->weight = -1.0f;
             } else {
-                a->flags = 1;
+                a->flags = ACCESSORY_NODE_FIXED;
                 a->weight = 0.0f;
             }
         }
@@ -5393,7 +5393,7 @@ void accessory_update_koshi(Accessory *acc) {
         }
         joint6 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
         for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
-            if (!(pull_node->flags & 1)) {
+            if (!(pull_node->flags & ACCESSORY_NODE_FIXED)) {
                 f32 kk;
                 f32 x;
                 f32 y;
@@ -5457,11 +5457,11 @@ void accessory_init_baba_jacket(Accessory *obj) {
         accessory_init_nodes(obj);
 
         for (i = 0, p = obj->nodes; i < obj->node_count; i++, p++) {
-            if (p->flags & 1) {
+            if (p->flags & ACCESSORY_NODE_FIXED) {
                 p->flags = 0;
                 p->weight = -1.0f;
             } else {
-                p->flags = 1;
+                p->flags = ACCESSORY_NODE_FIXED;
                 p->weight = 0.0f;
             }
         }
@@ -5639,12 +5639,12 @@ void accessory_init_neelsen_momo(Accessory *obj) {
     node_idx = 0;
     all_node = obj->nodes;
     for (; node_idx < obj->node_count; node_idx++, all_node++) {
-        if (all_node->flags & 1) {
+        if (all_node->flags & ACCESSORY_NODE_FIXED) {
             all_node->weight = -1.0f;
             all_node->flags = 0;
         } else {
             all_node->weight = 0.0f;
-            all_node->flags = 1;
+            all_node->flags = ACCESSORY_NODE_FIXED;
         }
     }
 
@@ -5750,7 +5750,7 @@ void accessory_update_neelsen_momo(Accessory *acc) {
     if (acc && acc->model) {
         accessory_restart(acc);
         for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
+            if (!(move_node->flags & ACCESSORY_NODE_FIXED)) {
                 accessory_get_random_vec(&random);
                 move_node->prev = move_node->pos;
                 move_node->pos.x += move_node->vel.x + 0.5 * random.x;
@@ -5777,7 +5777,7 @@ void accessory_update_neelsen_momo(Accessory *acc) {
         }
         joint6 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
         for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
-            if (!(pull_node->flags & 1)) {
+            if (!(pull_node->flags & ACCESSORY_NODE_FIXED)) {
                 f32 z, y, x;
                 mathutil_mtxA_from_mtx(joint6->mtx);
                 mathutil_mtxA_tf_point(&pull_node->rest, &target2);
@@ -5839,12 +5839,12 @@ void accessory_init_momo_sune(Accessory *obj) {
     i = 0;
     node = obj->nodes;
     for (; i < obj->node_count; i++, node++) {
-        if (node->flags & 1) {
+        if (node->flags & ACCESSORY_NODE_FIXED) {
             node->weight = -1.0f;
             node->flags = 0;
         } else {
             node->weight = 0.0f;
-            node->flags = 1;
+            node->flags = ACCESSORY_NODE_FIXED;
         }
     }
 
@@ -5941,7 +5941,7 @@ void accessory_update_momo_sune(Accessory *acc) {
     if (acc && acc->model) {
         accessory_restart(acc);
         for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
+            if (!(move_node->flags & ACCESSORY_NODE_FIXED)) {
                 accessory_get_random_vec(&random);
                 move_node->prev = move_node->pos;
                 move_node->pos.x += move_node->vel.x + 0.5 * random.x;
@@ -5968,7 +5968,7 @@ void accessory_update_momo_sune(Accessory *acc) {
         }
         joint6 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
         for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
-            if (!(pull_node->flags & 1)) {
+            if (!(pull_node->flags & ACCESSORY_NODE_FIXED)) {
                 f32 z, y, x;
                 mathutil_mtxA_from_mtx(joint6->mtx);
                 mathutil_mtxA_tf_point(&pull_node->rest, &target2);
@@ -6028,12 +6028,12 @@ void accessory_init_mrs_hair(Accessory *set) {
 
     node = set->nodes;
     for (i = 0; i < set->node_count; i++, node++) {
-        if (node->flags & 1) {
+        if (node->flags & ACCESSORY_NODE_FIXED) {
             node->weight = -1.0f;
             node->flags = 0;
         } else {
             node->weight = 0.0f;
-            node->flags = 1;
+            node->flags = ACCESSORY_NODE_FIXED;
         }
     }
 
@@ -6095,7 +6095,7 @@ void accessory_update_mrs_hair(Accessory *acc) {
         accessory_place_fixed_nodes(acc);
         joint6 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
         for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
-            if (!(pull_node->flags & 1)) {
+            if (!(pull_node->flags & ACCESSORY_NODE_FIXED)) {
                 mathutil_mtxA_from_mtx(joint6->mtx);
                 mathutil_mtxA_tf_point(&pull_node->rest, &target);
                 dif.x = (target.x - pull_node->pos.x) * (1.05f - 0.7 * PPC_FABS(pull_node->weight));
@@ -6157,29 +6157,29 @@ void accessory_init_neelsen_camera(Accessory *obj) {
 
     g = obj->nodes;
     for (i = 0; i < obj->node_count; i++, g++) {
-        if (g->flags & 1) {
+        if (g->flags & ACCESSORY_NODE_FIXED) {
             g->weight = -1.0f;
             g->flags = 0;
             g->kind = 1;
         } else if (g->pos.x > 0.12f) {
             g->weight = 0.0f;
-            g->flags = 1;
+            g->flags = ACCESSORY_NODE_FIXED;
             g->kind = 0;
         } else if (g->pos.x < 0.06f && g->pos.z > 0.01f) {
             g->weight = 0.0f;
-            g->flags = 1;
+            g->flags = ACCESSORY_NODE_FIXED;
             g->kind = 4;
         } else if (g->pos.x < 0.06f && g->pos.z < 0.01f) {
             g->weight = 0.0f;
-            g->flags = 1;
+            g->flags = ACCESSORY_NODE_FIXED;
             g->kind = 5;
         } else if (g->pos.z > 0.0f) {
             g->weight = 0.0f;
-            g->flags = 1;
+            g->flags = ACCESSORY_NODE_FIXED;
             g->kind = 2;
         } else {
             g->weight = 0.0f;
-            g->flags = 1;
+            g->flags = ACCESSORY_NODE_FIXED;
             g->kind = 3;
         }
     }
@@ -6388,7 +6388,7 @@ void accessory_init_neelsen_camera(Accessory *obj) {
     mathutil_mtxA_from_mtx(joints[1].mtx); \
     mathutil_mtxA_tf_point(&center, &center); \
     for (ki = 0, kn = acc->spine; ki < acc->spine_count; ki++, kn++) { \
-        if (!(kn->flags & 1)) { \
+        if (!(kn->flags & ACCESSORY_NODE_FIXED)) { \
             f32 r, s; \
             r = accessory_calc_link_delta_len_sq(&kn->pos, &center, &diffv); \
             if (r < RADIUS_SQ) { \
@@ -6454,8 +6454,8 @@ void accessory_update_neelsen_camera(Accessory *acc) {
 
     if (acc && acc->model) {
         av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
+        if (acc->flags & ACCESSORY_RESTART) {
+            acc->flags &= ~ACCESSORY_RESTART;
             joint1 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
             for (init_idx = 0, init_node = acc->nodes; init_idx < acc->node_count; init_idx++, init_node++) {
                 mathutil_mtxA_from_mtx(joint1->mtx);
@@ -6467,7 +6467,7 @@ void accessory_update_neelsen_camera(Accessory *acc) {
             }
         }
         for (move_idx = 0, move_node = acc->spine; move_idx < acc->spine_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
+            if (!(move_node->flags & ACCESSORY_NODE_FIXED)) {
                 move_node->prev = move_node->pos;
                 move_node->pos.x += move_node->vel.x;
                 move_node->pos.y += move_node->vel.y;
@@ -6478,7 +6478,7 @@ void accessory_update_neelsen_camera(Accessory *acc) {
         }
         joint3 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
         for (fixed_idx = 0, fixed_node = acc->spine; fixed_idx < acc->spine_count; fixed_idx++, fixed_node++) {
-            if (fixed_node->flags & 1) {
+            if (fixed_node->flags & ACCESSORY_NODE_FIXED) {
                 mathutil_mtxA_from_mtx(joint3->mtx);
                 mathutil_mtxA_tf_point(&fixed_node->rest, &fixed_node->pos);
             }
@@ -6563,11 +6563,11 @@ void accessory_init_don_mant(Accessory *obj) {
 
         p = obj->nodes;
         for (i = 0; i < obj->node_count; i++, p++) {
-            if (p->flags & 1) {
+            if (p->flags & ACCESSORY_NODE_FIXED) {
                 p->flags = 0;
                 p->weight = -1.0f;
             } else {
-                p->flags = 1;
+                p->flags = ACCESSORY_NODE_FIXED;
                 p->weight = 0.0f;
             }
         }
@@ -6763,11 +6763,11 @@ void accessory_init_sherlok_mant_u(Accessory *rope) {
     accessory_init_nodes(rope);
 
     for (i = 0, n = rope->nodes; i < rope->node_count; i++, n++) {
-        if (n->flags & 1) {
+        if (n->flags & ACCESSORY_NODE_FIXED) {
             n->flags = 0;
             n->weight = -1.0f;
         } else {
-            n->flags = 1;
+            n->flags = ACCESSORY_NODE_FIXED;
             n->weight = 0.0f;
         }
     }
@@ -6906,12 +6906,12 @@ void accessory_update_sherlok_mant_u(Accessory *acc) {
     if (acc && acc->model) {
     fmodel = av_disp_get_effective_vertices(acc->model);
     cols = accessory_get_column_num(acc->owner, 9);
-    if (acc->flags & 2) {
-        acc->flags &= ~2;
+    if (acc->flags & ACCESSORY_RESTART) {
+        acc->flags &= ~ACCESSORY_RESTART;
         accessory_reset_nodes_to_joint(acc);
     }
     for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
-        if (!(n->flags & 1)) {
+        if (!(n->flags & ACCESSORY_NODE_FIXED)) {
             n->prev = n->pos;
             psvec_add(&n->pos, &n->vel, &n->pos);
             n->pos.y -= 0.0013611111376020642;
@@ -7047,7 +7047,7 @@ void accessory_update_sherlok_mant_u(Accessory *acc) {
     }
     accessory_calc_normals(acc, cols);
     for (i = 0, k = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
-        if (!(n->flags & 1)) {
+        if (!(n->flags & ACCESSORY_NODE_FIXED)) {
             accessory_saved_node_pos[k] = n->pos;
             if (accessory_saved_node_pos[k].y < 0.0f) {
                 accessory_saved_node_pos[k].y = 0.0001f;
@@ -7095,11 +7095,11 @@ void accessory_init_sherlok_mant_o(Accessory *obj) {
     k = 0;
     g = obj->nodes;
     for (; k < obj->node_count; k++, g++) {
-        if (g->flags & 1) {
+        if (g->flags & ACCESSORY_NODE_FIXED) {
             g->flags = 0;
             g->weight = -1.0f;
         } else {
-            g->flags = 1;
+            g->flags = ACCESSORY_NODE_FIXED;
             g->weight = 0.0f;
         }
     }
@@ -7188,7 +7188,7 @@ void accessory_update_sherlok_mant_o(Accessory *self)
     n = 0;
     part = self->nodes;
     for (i = 0; i < self->node_count; i++, part++) {
-        if (part->flags & 1) {
+        if (part->flags & ACCESSORY_NODE_FIXED) {
             mathutil_mtxA_from_mtx(joint->mtx);
             mathutil_mtxA_tf_point(&part->rest, &part->pos);
         }
@@ -7222,11 +7222,11 @@ void accessory_init_spade_mant(Accessory *rope) {
     accessory_init_nodes(rope);
 
     for (i = 0, n = rope->nodes; i < rope->node_count; i++, n++) {
-        if (n->flags & 1) {
+        if (n->flags & ACCESSORY_NODE_FIXED) {
             n->flags = 0;
             n->weight = -1.0f;
         } else {
-            n->flags = 1;
+            n->flags = ACCESSORY_NODE_FIXED;
             n->weight = 0.0f;
         }
     }
@@ -7368,7 +7368,7 @@ void accessory_update_spade_mant(Accessory *acc) {
     accessory_restart(acc);
     ndiv = (acc->owner->lod == 2) ? 8 : 12;
     for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
-        if (!(n->flags & 1)) {
+        if (!(n->flags & ACCESSORY_NODE_FIXED)) {
             n->prev = n->pos;
             n->pos.x += n->vel.x;
             n->pos.y += n->vel.y;
@@ -7421,7 +7421,7 @@ void accessory_update_spade_mant(Accessory *acc) {
                     psvec_scale_add(&b->pos, &delta, mb, &b->pos);
                 }
                 if ((node->pos.y < 0.0f || b->pos.y < 0.0f) &&
-                    !(node->flags & 1) && !(b->flags & 1)) {
+                    !(node->flags & ACCESSORY_NODE_FIXED) && !(b->flags & ACCESSORY_NODE_FIXED)) {
                     f32 inv;
                     f32 rest, ma, mb, sum, weight_b, weight_a;
                     if (node->pos.y < 0.0f) node->pos.y = 1e-5f;
@@ -7512,11 +7512,11 @@ void accessory_init_daigoroh_jacket(Accessory *obj) {
 
         g = obj->nodes;
         for (i = 0; i < obj->node_count; i++, g++) {
-            if (g->flags & 1) {
+            if (g->flags & ACCESSORY_NODE_FIXED) {
                 g->flags = 0;
                 g->weight = -1.0f;
             } else {
-                g->flags = 1;
+                g->flags = ACCESSORY_NODE_FIXED;
                 g->weight = 0.0f;
             }
         }
@@ -7676,11 +7676,11 @@ void accessory_init_lily_jacket(Accessory *obj) {
         accessory_init_nodes(obj);
 
         for (i = 0, p = obj->nodes; i < obj->node_count; i++, p++) {
-            if (p->flags & 1) {
+            if (p->flags & ACCESSORY_NODE_FIXED) {
                 p->flags = 0;
                 p->weight = -1.0f;
             } else {
-                p->flags = 1;
+                p->flags = ACCESSORY_NODE_FIXED;
                 p->weight = 0.0f;
             }
         }
@@ -7978,12 +7978,12 @@ void accessory_init_digiboy_momo(Accessory *obj) {
     node_idx = 0;
     all_node = obj->nodes;
     for (; node_idx < obj->node_count; node_idx++, all_node++) {
-        if (all_node->flags & 1) {
+        if (all_node->flags & ACCESSORY_NODE_FIXED) {
             all_node->weight = -1.0f;
             all_node->flags = 0;
         } else {
             all_node->weight = 0.0f;
-            all_node->flags = 1;
+            all_node->flags = ACCESSORY_NODE_FIXED;
         }
     }
 
@@ -8002,7 +8002,7 @@ void accessory_init_digiboy_momo(Accessory *obj) {
     nodes = obj->nodes;
     scan_node = nodes;
     for (i = 0; i < obj->node_count; i++, scan_node++) {
-        if (scan_node->pos.x > 0.05f && (scan_node->flags & 1)) {
+        if (scan_node->pos.x > 0.05f && (scan_node->flags & ACCESSORY_NODE_FIXED)) {
             pb = scan_node;
             break;
         }
@@ -8100,7 +8100,7 @@ void accessory_update_digiboy_momo(Accessory *acc) {
     if (acc && acc->model) {
         accessory_restart(acc);
         for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
+            if (!(move_node->flags & ACCESSORY_NODE_FIXED)) {
                 accessory_get_random_vec(&random);
                 move_node->prev = move_node->pos;
                 move_node->pos.x += move_node->vel.x + 0.5 * random.x;
@@ -8127,7 +8127,7 @@ void accessory_update_digiboy_momo(Accessory *acc) {
         }
         joint6 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
         for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
-            if (!(pull_node->flags & 1)) {
+            if (!(pull_node->flags & ACCESSORY_NODE_FIXED)) {
                 f32 z, y, x;
                 mathutil_mtxA_from_mtx(joint6->mtx);
                 mathutil_mtxA_tf_point(&pull_node->rest, &target2);
@@ -8184,11 +8184,11 @@ void accessory_init_jacket(Accessory *obj) {
     accessory_init_nodes(obj);
 
     for (i = 0, row = obj->nodes; i < obj->node_count; i++, row++) {
-        if (row->flags & 1) {
+        if (row->flags & ACCESSORY_NODE_FIXED) {
             row->flags = 0;
             row->weight = -1.0f;
         } else {
-            row->flags = 1;
+            row->flags = ACCESSORY_NODE_FIXED;
             row->weight = 0.0f;
         }
     }
@@ -8362,12 +8362,12 @@ void accessory_update_kataate(Accessory *self) {
         s32 chara_id;
 
         av_disp_get_effective_vertices(self->model);
-        if (self->flags & 2) {
+        if (self->flags & ACCESSORY_RESTART) {
             AccessoryNode *item;
             u32 i;
             Rob *owner;
 
-            self->flags &= ~2;
+            self->flags &= ~ACCESSORY_RESTART;
             owner = self->owner;
             mathutil_mtxA_from_mtx(owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[self->part]].mtx);
             mathutil_mtxA_push();

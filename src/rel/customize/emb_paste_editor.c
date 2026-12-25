@@ -960,16 +960,16 @@ void emblem_paste_disp(void *context) {
     if (!(emb_paste_state.state & PASTE_PREVIEW)) {
         SelS_DispSpriteBG();
         if (emb_paste_state.state & PASTE_SELECT_PLACE) {
-            flags = VERSION_SELECT(0x28000000, 0x24000000, 0x28000000);
+            flags = GUIDE_RETURN | GUIDE_ENTER;
             if (emb_paste_has_changes()) flags |= VERSION_SELECT(0x100000, 0x80000, 0x100000);
             if (BIT_TEST_MSB(emb_paste_record.emblems[emb_paste_state.emblem_index].flags, 0 /* EMBLEM_IN_USE */)) flags |= VERSION_SELECT(0x20000, 0x10000, 0x20000);
             sels_disp_button_guide(flags);
         } else if (emb_paste_state.state & PASTE_APPLY) {
-            sels_disp_button_guide(0x20000000);
+            sels_disp_button_guide(GUIDE_RETURN);
         } else if (emb_paste_state.state & PASTE_SELECT_EMBLEM) {
-            sels_disp_button_guide(VERSION_SELECT(0x28040000, 0x24020000, 0x28040000));
+            sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER | GUIDE_SELECT_SLOT);
         } else {
-            sels_disp_button_guide(VERSION_SELECT(0x28000000, 0x24000000, 0x28000000));
+            sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER);
         }
 #if VERSION == VERSION_PAL
         if (emb_paste_state.state & PASTE_CONFIRM_REMOVE) {

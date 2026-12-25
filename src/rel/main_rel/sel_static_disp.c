@@ -1298,13 +1298,13 @@ void sels_disp_machine_config(SelMachineConfig *ctx) {
 
     if (work->flags & SELECT_ONE_VIEW) {
         if (mode_current == MD_GAME) {
-            sels_disp_button_guide(VERSION_SELECT(0x88000000, 0x84000000, 0x88000000));
+            sels_disp_button_guide(GUIDE_CHANGE_COLOR | GUIDE_ENTER);
         } else if (mode_current == MD_STORY) {
-            sels_disp_button_guide(VERSION_SELECT(0x08000000, 0x04000000, 0x08000000));
+            sels_disp_button_guide(GUIDE_ENTER);
         } else if (work->flags & SELECT_FOR_STORY) {
-            sels_disp_button_guide(VERSION_SELECT(0x28000000, 0x24000000, 0x28000000));
+            sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER);
         } else {
-            sels_disp_button_guide(VERSION_SELECT(0xA8000000, 0xA4000000, 0xA8000000));
+            sels_disp_button_guide(GUIDE_CHANGE_COLOR | GUIDE_RETURN | GUIDE_ENTER);
         }
     }
 
@@ -4198,7 +4198,7 @@ void SelS_MiniStageDisp(void *context) {
         story_title.z = 90.0f;
         story_title.flags = SPRITE_CENTER;
         SprToBuf(&story_title);
-        sels_disp_button_guide(VERSION_SELECT(0x28000000, 0x24000000, 0x28000000));
+        sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER);
         sels_disp_course_background(course_ptr[0], 0, 1);
         if (tempbyte == 2 || tempbyte == 4 || tempbyte == 5 || tempbyte == 6) {
             stage_scale = 1.1f;
@@ -4222,7 +4222,7 @@ void SelS_MiniStageDisp(void *context) {
     course_title.z = 90.0f;
     course_title.flags = SPRITE_CENTER;
     SprToBuf(&course_title);
-    sels_disp_button_guide(VERSION_SELECT(0x08000000, 0x04000000, 0x08000000));
+    sels_disp_button_guide(GUIDE_ENTER);
     sels_disp_next_course(course_ptr[0]);
     stage_draw_select(1, 1, (0.1f * screen_get_fb_width()), 0, (0.8f * screen_get_fb_width()),
                (0.8f * screen_get_xfb_height()), 1.3f);

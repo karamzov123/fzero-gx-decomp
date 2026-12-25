@@ -67,15 +67,15 @@ u32 option_card_files_update(void) {
 void OptionGhostDisp(void *context) {
     sels_disp_message_bar(option_card_files_state_captions[main_language]);
 #if VERSION == VERSION_JPN
-    sels_disp_button_guide(0x28000000);
+    sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER);
 #else
     if (memcard_get_busy_slots() || option_card_files_menu.state == 2) {
         sels_disp_button_guide(0);
     } else {
 #if VERSION == VERSION_PAL
-        sels_disp_button_guide(0x24000000);
+        sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER);
 #else
-        sels_disp_button_guide(0x28000000);
+        sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER);
 #endif
     }
 #endif

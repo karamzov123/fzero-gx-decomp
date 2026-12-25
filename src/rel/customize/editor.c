@@ -30,6 +30,11 @@
 #include "rel/main_rel/screen.h"
 #include "rel/main_rel/sprite_api.h"
 
+/* customize_editor_window.flags */
+#define EDITOR_WINDOW_OPEN 0x80000000  /* draws with the held button */
+#define EDITOR_WINDOW_WAIT_PRESS 0x40000000  /* opens, but waits for a new press */
+#define EDITOR_WINDOW_CLOSED 0x20000000
+
 extern void (*toolkit_tool_funcs[18])(EmblemEditor *);
 void customize_editor_clear_canvas_border(u8 *canvas);
 void customize_editor_draw_checkerboard(const FontDrawPacket *packet, FontVertex *vertices);
@@ -55,7 +60,7 @@ void customize_editor_init(void) {
     editor = emblem_maker_get_editor();
     editor->x = 0x20;
     editor->y = 0x20;
-    customize_editor_window.flags = 0x20000000;
+    customize_editor_window.flags = EDITOR_WINDOW_CLOSED;
     customize_editor_window.zoom = 1;
     customize_editor_window.hold = 0;
     customize_editor_window.page = 0;
@@ -69,12 +74,12 @@ void customize_editor_init(void) {
 }
 
 void customize_editor_open(void) {
-    customize_editor_window.flags = 0x80000000;
+    customize_editor_window.flags = EDITOR_WINDOW_OPEN;
 }
 
 void customize_editor_open_wait_press(void) {
     customize_editor_window.dragging = 0;
-    customize_editor_window.flags = 0x40000000;
+    customize_editor_window.flags = EDITOR_WINDOW_WAIT_PRESS;
 }
 
 void customize_editor_free_previews(void) {
@@ -97,23 +102,23 @@ void customize_editor_update(void) {
 
     editor = emblem_maker_get_editor();
     mem_util_set(customize_editor_window.preview[(customize_editor_window.page + 1) % 2], 0, 0x2000);
-    if (!(customize_editor_window.flags & 0x20000000)) {
+    if (!(customize_editor_window.flags & EDITOR_WINDOW_CLOSED)) {
         if (toolkit_get_tool() != 9 && toolkit_get_tool() != 10) {
             customize_editor_move_cursor();
         } else {
             editor->tool = toolkit_get_tool();
         }
-        if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_A)) && (customize_editor_window.flags & 0x40000000)) {
+        if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_A)) && (customize_editor_window.flags & EDITOR_WINDOW_WAIT_PRESS)) {
             editor = emblem_maker_get_editor();
             canvas = editor->canvas;
             editor->canvas = customize_editor_window.preview[(customize_editor_window.page + 1) % 2];
             editor->color = color_picker_get_color();
             toolkit_tool_funcs[0](editor);
             editor->canvas = canvas;
-            customize_editor_window.flags = 0x80000000;
+            customize_editor_window.flags = EDITOR_WINDOW_OPEN;
             return;
         }
-        if (PAD_BIT(pad_buttons[customize_editor_window.port].held.buttons, PAD_A) && (customize_editor_window.flags & 0x80000000)) {
+        if (PAD_BIT(pad_buttons[customize_editor_window.port].held.buttons, PAD_A) && (customize_editor_window.flags & EDITOR_WINDOW_OPEN)) {
             switch (editor->tool) {
             case 1:
                 editor->color = color_picker_get_color();
@@ -141,7 +146,7 @@ void customize_editor_update(void) {
 #endif
             }
         }
-        if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_A)) && (customize_editor_window.flags & 0x80000000)) {
+        if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_A)) && (customize_editor_window.flags & EDITOR_WINDOW_OPEN)) {
             editor->color = color_picker_get_color();
             switch (editor->tool) {
             case 2:
@@ -247,7 +252,7 @@ void customize_editor_update(void) {
         case 8:
             if (!customize_editor_window.dragging) {
                 customize_editor_window.dragging = 0;
-                customize_editor_window.flags = 0x20000000;
+                customize_editor_window.flags = EDITOR_WINDOW_CLOSED;
                 toolkit_set_selecting();
             } else {
                 customize_editor_window.dragging = 0;
@@ -261,7 +266,7 @@ void customize_editor_update(void) {
             /* fall through */
         default:
             customize_editor_window.dragging = 0;
-            customize_editor_window.flags = 0x20000000;
+            customize_editor_window.flags = EDITOR_WINDOW_CLOSED;
             toolkit_set_selecting2();
             break;
         }
@@ -284,7 +289,7 @@ void customize_editor_draw_window(s16 time) {
     s32 size;
 
     editor = emblem_maker_get_editor();
-    if (customize_editor_window.flags & 0x20000000) {
+    if (customize_editor_window.flags & EDITOR_WINDOW_CLOSED) {
         customize_editor_window.fade = CLAMP_LOW_FIRST(customize_editor_window.fade - 1, 0, 5);
     } else {
         customize_editor_window.fade = CLAMP_LOW_FIRST(customize_editor_window.fade + 1, 0, 5);
@@ -398,7 +403,7 @@ void customize_editor_draw_window(s16 time) {
     p.flags = SPRITE_CENTER;
     p.vertex_callback = sprite_load_pixels_callback;
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    if (!BIT_TEST_MSB(customize_editor_window.flags, 2)) {
+    if (!BIT_TEST_MSB(customize_editor_window.flags, 2 /* EDITOR_WINDOW_CLOSED */)) {
         if (color.r >= 8 || color.g >= 8 || color.b >= 8) {
             p.color.r = p.color.g = p.color.b = 255 - pulse;
         }
@@ -422,7 +427,7 @@ void customize_editor_draw_window(s16 time) {
     p.scale_y = 480.0f / 448.0f;
     p.flags = SPRITE_TOP_LEFT;
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    if (!BIT_TEST_MSB(customize_editor_window.flags, 2)) {
+    if (!BIT_TEST_MSB(customize_editor_window.flags, 2 /* EDITOR_WINDOW_CLOSED */)) {
         p.color.r = p.color.g = p.color.b = 255 - pulse * 2;
         p.color_add.r = p.color_add.g = p.color_add.b = pulse * 2;
     } else {

@@ -135,8 +135,8 @@ extern void customize_set_parts_from_garage_slot(s16 slot, s32 check);
 #endif
 void customize_emblem_paste_view_callback(EmbProjection *projection);
 /* The two screen-mode words of sels_disp_button_guide; GFZP01 passes 0x2400/0x2408 in place of 0x2800/0x2810. */
-#define TOOLKIT_B_MODE_A VERSION_SELECT(0x28000000, 0x24000000, 0x28000000)
-#define TOOLKIT_B_MODE_B VERSION_SELECT(0x28100000, 0x24080000, 0x28100000)
+#define TOOLKIT_GUIDE (GUIDE_RETURN | GUIDE_ENTER)
+#define TOOLKIT_GUIDE_SAVE (GUIDE_RETURN | GUIDE_ENTER | GUIDE_SAVE)
 
 /* GFZJ01 has no "BOOSTER" row (30) in the message table, so its ids from "Pilot" up are one lower. */
 #define TOOLKIT_B_MSG(id) VERSION_SELECT(id, id, (id) - 1)
@@ -2202,7 +2202,7 @@ void CD_PartsShopDisp(void *context) {
     }
     customize_draw_parts_shop_list(303, 316, 200);
     SelS_DispSpriteBG();
-    sels_disp_button_guide(TOOLKIT_B_MODE_A);
+    sels_disp_button_guide(TOOLKIT_GUIDE);
     pkt = sprite_default_packet;
     pkt.image = BMP_SHOP_TOP;
     pkt.x = 63.0f;
@@ -3014,9 +3014,9 @@ void CD_PartsSelDisp(void *context) {
     }
     SelS_DispSpriteBG();
     if (customize_is_garage_slot_changed(customize_state.garage_slot) == 1) {
-        sels_disp_button_guide(TOOLKIT_B_MODE_B);
+        sels_disp_button_guide(TOOLKIT_GUIDE_SAVE);
     } else {
-        sels_disp_button_guide(TOOLKIT_B_MODE_A);
+        sels_disp_button_guide(TOOLKIT_GUIDE);
     }
     packet = sprite_default_packet;
     packet.image = BMP_GAR_TOP;
@@ -3203,9 +3203,9 @@ void CD_ColChgDisp(void *context) {
     render_view_draw(&customize_render_views[0], customize_color_change_view_callback, NULL);
     SelS_DispSpriteBG();
     if (customize_is_garage_slot_changed(customize_state.garage_slot) == 1) {
-        sels_disp_button_guide(TOOLKIT_B_MODE_B);
+        sels_disp_button_guide(TOOLKIT_GUIDE_SAVE);
     } else {
-        sels_disp_button_guide(TOOLKIT_B_MODE_A);
+        sels_disp_button_guide(TOOLKIT_GUIDE);
     }
     sels_disp_message_bar_full(customize_get_message(TOOLKIT_B_MSG(45), customize_state.language));
     customize_draw_category_tabs(90, 90, 10, 151, 1);
@@ -3634,7 +3634,7 @@ void CD_CarShopDisp(void *context) {
     }
     SelS_DispPolygonBG((void *)1);
     SelS_DispSpriteBG();
-    sels_disp_button_guide(TOOLKIT_B_MODE_A);
+    sels_disp_button_guide(TOOLKIT_GUIDE);
     pkt = sprite_default_packet;
     pkt.image = BMP_SHOP_TOP;
     pkt.x = 63.0f;
@@ -3889,7 +3889,7 @@ void CD_FZCarSelDisp(void *context) {
     }
     SelS_DispPolygonBG((void *)1);
     SelS_DispSpriteBG();
-    sels_disp_button_guide(TOOLKIT_B_MODE_B);
+    sels_disp_button_guide(TOOLKIT_GUIDE_SAVE);
     sels_disp_message_bar_full(customize_get_message(TOOLKIT_B_MSG(42), customize_state.language));
     pkt = sprite_default_packet;
     pkt.image = BMP_GAR_TOP;
@@ -4003,7 +4003,7 @@ void CD_SaveNoSel(void *context) {
 #endif
     render_view_draw(&customize_render_views[0], customize_garage_view_callback, &customize_state.garage_slot);
     SelS_DispSpriteBG();
-    sels_disp_button_guide(TOOLKIT_B_MODE_A);
+    sels_disp_button_guide(TOOLKIT_GUIDE);
     sels_disp_message_bar_full(customize_get_message(TOOLKIT_B_MSG(43), customize_state.language));
     if (!(customize_garage[customize_state.garage_slot].flags & 0x80000000)) {
         if (customize_state.menu_level == 1 || ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_MENU_CLOSE))) {
@@ -4241,7 +4241,7 @@ void CD_ShopTopDisp(void *context) {
     }
     SelS_DispPolygonBG((void *)1);
     SelS_DispSpriteBG();
-    sels_disp_button_guide(TOOLKIT_B_MODE_A);
+    sels_disp_button_guide(TOOLKIT_GUIDE);
 }
 
 void CD_ItemShopDisp(void *context) {
@@ -4276,7 +4276,7 @@ void CD_ItemShopDisp(void *context) {
     }
     customize_draw_item_shop_list(303, 326, 200);
     SelS_DispSpriteBG();
-    sels_disp_button_guide(TOOLKIT_B_MODE_A);
+    sels_disp_button_guide(TOOLKIT_GUIDE);
     pkt = sprite_default_packet;
     pkt.image = BMP_SHOP_TOP;
     pkt.x = 63.0f;
@@ -4480,7 +4480,7 @@ void CustomizeMemcardDisp(void *context) {
     packet.z = 10.0f;
     packet.flags = SPRITE_CENTER;
     SprToBuf(&packet);
-    sels_disp_button_guide(TOOLKIT_B_MODE_A);
+    sels_disp_button_guide(TOOLKIT_GUIDE);
 #if VERSION == VERSION_JPN
     /* "Accessing the Memory Card." */
     sels_disp_message_bar_full("\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206\202\305\202\267\201B   ");
@@ -4510,7 +4510,7 @@ void CustomizeTopDisp(void *context) {
     }
     SelS_DispPolygonBG((void *)1);
     SelS_DispSpriteBG();
-    sels_disp_button_guide(TOOLKIT_B_MODE_A);
+    sels_disp_button_guide(TOOLKIT_GUIDE);
     pkt = sprite_default_packet;
     pkt.image = BMP_CUS_TOP_CUSTOMIZE;
     pkt.x = 167.0f;

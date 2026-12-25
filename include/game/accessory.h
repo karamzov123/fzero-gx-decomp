@@ -11,8 +11,14 @@
 #include "dol/av_model.h"
 
 /* A point of the cloth. */
+/* AccessoryNode.flags */
+#define ACCESSORY_NODE_FIXED 0x1  /* follows the skeleton; the others hang from it */
+
+/* Accessory.flags */
+#define ACCESSORY_RESTART 0x2  /* the next update puts the nodes back to their rest places */
+
 typedef struct AccessoryNode {
-    /* 0x00 */ u8 flags;            /* 1: fixed to the joint */
+    /* 0x00 */ u8 flags;            /* ACCESSORY_NODE_FIXED */
     /* 0x01 */ u8 kind;             /* the row or side it belongs to; the setup functions sort by it */
     /* 0x02 */ u8 vertex_count;
     /* 0x04 */ u16 vertices[4];     /* the vertices it moves */
@@ -34,7 +40,7 @@ typedef struct AccessoryLink {
 CHECK_SIZE(AccessoryLink, 0xC);
 
 typedef struct Accessory {
-    /* 0x00 */ u8 flags;            /* 2: put the nodes at rest first */
+    /* 0x00 */ u8 flags;            /* ACCESSORY_RESTART */
     /* 0x04 */ s32 lod;
     /* 0x08 */ u32 part;            /* which of the 98 parts */
     /* 0x0C */ Rob *owner;          /* NULL when the record is free */

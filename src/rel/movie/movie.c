@@ -1332,7 +1332,7 @@ void movie_mpeg_play_disp(void *context) {
 
 #endif
         SelS_DispSpriteBG();
-        sels_disp_button_guide(0x20000000);
+        sels_disp_button_guide(GUIDE_RETURN);
 #if VERSION == VERSION_PAL
         sels_disp_message_bar(playing[main_language]);
 #elif VERSION == VERSION_JPN

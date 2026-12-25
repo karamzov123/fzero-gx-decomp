@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_SEL_STATIC_DISP_API_H
 #define REL_MAIN_REL_SEL_STATIC_DISP_API_H
 
+#include "game/button_guide.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/machine_parameters.h"
 #include "font_callback.h"

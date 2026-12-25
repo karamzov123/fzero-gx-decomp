@@ -5453,7 +5453,7 @@ void story_mode_disp_chapter_select(void) {
 #endif
 
     SelS_DispSpriteBG();
-    sels_disp_button_guide(VERSION_SELECT(0x28000000, 0x24000000, 0x28000000));
+    sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER);
     switch (story_mode_select_step) {
     case 1:
 #if VERSION == VERSION_PAL

@@ -722,9 +722,9 @@ u8 option_confirm_drawn_cursor = 0xFFU;
 
 s16 option_confirm_drawn_submode = -1;
 
-/* Button guide flags of sels_disp_button_guide. PAL uses another guide entry for the A Button. */
-#define OPTION_GUIDE_A VERSION_SELECT(0x28000000, 0x24000000, 0x28000000)
-#define OPTION_GUIDE_AB VERSION_SELECT(0x48000000, 0x44000000, 0x48000000)
+/* Button guide flags of sels_disp_button_guide. */
+#define OPTION_GUIDE_A (GUIDE_RETURN | GUIDE_ENTER)
+#define OPTION_GUIDE_AB (GUIDE_CANCEL | GUIDE_ENTER)
 
 /* Print with a half-scale drop shadow, except in Japanese. The Japanese version has no other language. */
 #if VERSION == VERSION_JPN
@@ -1804,7 +1804,7 @@ void option_calib_disp(void *context) {
 #endif
 
     guide = option_captions_please_wait[main_language];
-    flags = 0x20000000;
+    flags = GUIDE_RETURN;
     font_reset();
     font_set_align(TEXT_CENTER);
     font_set_vertex_callback(sprite_outline_callback);
@@ -2325,7 +2325,7 @@ void option_rumble_disp(void *context) {
     case 1:
         help_text = option_captions_change_rumble_help[main_language];
         title_text = option_captions_change_rumble_title[main_language];
-        guide_buttons = 0x20000000;
+        guide_buttons = GUIDE_RETURN;
         break;
     case 2:
         help_text = option_captions_choose_up_down[main_language];
@@ -3686,7 +3686,7 @@ void option_pcust_disp(void *context) {
     u8 count;
     char buf[512];
     str = option_captions_please_wait[main_language];
-    flags = 0x20000000;
+    flags = GUIDE_RETURN;
     font_reset();
     font_set_align(TEXT_CENTER);
     OPTION_FONT_SHADOW();
@@ -5117,7 +5117,7 @@ void option_language_disp(void *context) {
     OPTION_FONT_SHADOW();
     option_draw_title(110.0f, 1.0f, option_language_title[main_language]);
     guide = option_captions_choose_up_down[main_language];
-    flags = main_language != option_language_before ? 0x0C000000 : OPTION_GUIDE_AB;
+    flags = main_language != option_language_before ? GUIDE_SAVE_CHANGES | GUIDE_ENTER : OPTION_GUIDE_AB;
     if (option_language_confirm != 0) {
         option_draw_confirm(option_language_confirm_index, option_captions_save_changes[main_language]);
     }

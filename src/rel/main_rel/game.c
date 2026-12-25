@@ -418,6 +418,22 @@ extern u32 rumble_event_id;
 /* TU A .rodata starts with this constant (BD8). game_update_replay_quit_confirm and game_race_main copy it. */
 static const GXColor game_replay_fade_color = {0xFF, 0xFF, 0xFF, 0x00};
 
+/* the items of the race menu, named in game_menu_item_names */
+#define RACE_MENU_CONTINUE 0x1
+#define RACE_MENU_LAST_RESULT 0x2
+#define RACE_MENU_NEXT_STAGE 0x4
+#define RACE_MENU_RETRY 0x8
+#define RACE_MENU_MISSION 0x10
+#define RACE_MENU_SETTINGS 0x20
+#define RACE_MENU_SELECT_COURSE 0x40
+#define RACE_MENU_REPLAY 0x80
+#define RACE_MENU_SAVE_REPLAY 0x100
+#define RACE_MENU_SAVE_GHOST 0x200
+#define RACE_MENU_STATUS 0x400
+#define RACE_MENU_FORCE_WIN 0x800
+#define RACE_MENU_RESET 0x1000
+#define RACE_MENU_QUIT 0x2000
+
 /* TU A .data (5730..6640): file-scope objects in retail order. String literals of the functions follow them. */
 char *game_replay_event_names[8] = REPLAY_EVENT_NAMES;
 char *game_link_state_names[45] = {
@@ -1980,10 +1996,10 @@ s32 game_open_menu(u32 flags, u8 kind) {
         game_race_state.race_update_paused = game_update_replay_quit_confirm;
     }
     if (game_race_state.machine_stock == 0 && game_race_state.mode == RACE_MODE_GRAND_PRIX) {
-        flags &= ~0x28;
+        flags &= ~(RACE_MENU_RETRY | RACE_MENU_SETTINGS);
     }
     if (game_race_state.flags & RACE_FLAG_PRACTICE) {
-        flags &= ~0x180;
+        flags &= ~(RACE_MENU_REPLAY | RACE_MENU_SAVE_REPLAY);
     }
     game_menu_item_mask = flags;
     game_menu_disabled_mask = 0;
@@ -2060,23 +2076,23 @@ s32 game_update_menu_input(void) {
     u16 held;
 
     decided = 0;
-    game_menu_disabled_mask &= ~0x300;
+    game_menu_disabled_mask &= ~(RACE_MENU_SAVE_REPLAY | RACE_MENU_SAVE_GHOST);
     if (game_menu_item_mask & 0x300) {
         if (memcard_is_card_inserted(0) == 0 && memcard_is_card_inserted(1) == 0) {
-            game_menu_disabled_mask |= 0x300;
+            game_menu_disabled_mask |= RACE_MENU_SAVE_REPLAY | RACE_MENU_SAVE_GHOST;
         } else {
             if (replay_can_be_saved() == 0 || game_record_settings_changed != 0) {
-                game_menu_disabled_mask |= 0x100;
+                game_menu_disabled_mask |= RACE_MENU_SAVE_REPLAY;
             }
             if (ghost_is_too_big_to_save() != 0 || game_ghost_too_big != 0) {
-                game_menu_disabled_mask |= 0x200;
+                game_menu_disabled_mask |= RACE_MENU_SAVE_GHOST;
                 game_ghost_too_big = 1;
             }
         }
     }
     if (game_menu_item_mask & 0x80) {
         if (replay_can_be_saved() == 0 || game_record_settings_changed != 0) {
-            game_menu_disabled_mask |= 0x80;
+            game_menu_disabled_mask |= RACE_MENU_REPLAY;
         }
     }
 
@@ -2103,13 +2119,13 @@ s32 game_update_menu_input(void) {
     if (PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, PAD_A) && !(game_menu_disabled_mask & (1 << game_menu_cursor))) {
         game_menu_choice = 1 << game_menu_cursor;
         decided = 1;
-        if (game_menu_choice == 1) {
+        if (game_menu_choice == RACE_MENU_CONTINUE) {
             sound_se_play_always(SE_DIALOG_CANCEL);
         } else {
             sound_se_play_always(SE_DIALOG_DECIDE);
         }
         switch (game_menu_choice) {
-        case 0x2000:
+        case RACE_MENU_QUIT:
             game_menu_confirm_shown = 1;
             decided = 0;
             game_menu_confirm_cursor = 1;
@@ -2129,27 +2145,27 @@ s32 game_update_menu_input(void) {
                 break;
             }
             break;
-        case 0x8:
+        case RACE_MENU_RETRY:
             if (game_submode < SMD_GAME_RACE_RESULT) {
                 decided = game_ask_menu_confirm(VERSION_SELECT("Starting race over.", "Starting race over.", "Retry race"));
             }
             break;
-        case 0x20:
+        case RACE_MENU_SETTINGS:
             if (game_submode < SMD_GAME_RACE_RESULT) {
                 decided = game_ask_menu_confirm(VERSION_SELECT("Entering Settings screen.", "Entering Settings screen.", "Goto setting"));
             }
             break;
-        case 0x40:
+        case RACE_MENU_SELECT_COURSE:
             decided = game_ask_menu_confirm(VERSION_SELECT("Entering Select Course screen.", "Entering Select Course screen.", "Select course"));
             break;
-        case 0x1000:
+        case RACE_MENU_RESET:
             decided = game_ask_menu_confirm("System reset");
             break;
         }
     } else {
         held = pad_buttons[game_menu_port].pressed.buttons;
-        if ((((held >> PAD_B) & 1) || ((held >> PAD_START) & 1)) && (game_menu_item_mask & 1)) {
-            game_menu_choice = 1;
+        if ((((held >> PAD_B) & 1) || ((held >> PAD_START) & 1)) && (game_menu_item_mask & RACE_MENU_CONTINUE)) {
+            game_menu_choice = RACE_MENU_CONTINUE;
             decided = 1;
             sound_se_play_always(SE_DIALOG_CANCEL);
         }
@@ -3210,27 +3226,27 @@ void game_open_result_menu(void)
     u8 mode;
     s32 r;
 
-    flags = 0x2028;
+    flags = RACE_MENU_RETRY | RACE_MENU_SETTINGS | RACE_MENU_QUIT;
     if (game_race_state.flags & RACE_FLAG_RECORDED) {
-        flags |= 0x180;
+        flags |= RACE_MENU_REPLAY | RACE_MENU_SAVE_REPLAY;
     }
     mode = game_race_state.mode;
     if (mode == 1) {
         if (game_is_final_gp_race(mode)) {
-            flags |= 2;
-            flags &= ~0x2000;
+            flags |= RACE_MENU_LAST_RESULT;
+            flags &= ~RACE_MENU_QUIT;
         } else {
-            flags |= 4;
+            flags |= RACE_MENU_NEXT_STAGE;
         }
-        flags &= ~0x28;
+        flags &= ~(RACE_MENU_RETRY | RACE_MENU_SETTINGS);
     } else {
-        flags |= 0x40;
+        flags |= RACE_MENU_SELECT_COURSE;
         if (mode == 2) {
-            flags |= 0x200;
+            flags |= RACE_MENU_SAVE_GHOST;
         }
     }
     if (mode == 5) {
-        flags &= ~0x180;
+        flags &= ~(RACE_MENU_REPLAY | RACE_MENU_SAVE_REPLAY);
     }
     game_menu_cursor = -1;
     r = game_open_menu(flags, 2);
@@ -3937,7 +3953,7 @@ static inline void game_goto_select(void) {
         return;
     }
     game_next_mode = 1;
-    race_select.flags |= 0x20;
+    race_select.flags |= SELECT_START_AT_COURSE;
     fade_begin(SCREEN_FADE_OUT, 0x1E, game_ui_event_manager);
     sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT;
     game_exit_requested = 1;
@@ -3974,7 +3990,7 @@ void game_update_pause_menu(void)
     }
     game_race_state.flags &= ~RACE_FLAG_PAUSED;
     switch (code) {
-    case 2:
+    case RACE_MENU_LAST_RESULT:
         if (game_exit_requested != 0) {
             return;
         }
@@ -3982,30 +3998,30 @@ void game_update_pause_menu(void)
         game_race_state.next_game_mode = 0xE;
         game_request_exit();
         return;
-    case 0x10:
+    case RACE_MENU_MISSION:
         game_mission_display_state[0] = 1;
         game_reopen_menu();
         return;
-    case 4:
+    case RACE_MENU_NEXT_STAGE:
         game_goto_next_stage();
         return;
-    case 8:
+    case RACE_MENU_RETRY:
         game_restart(0);
         return;
-    case 0x80:
+    case RACE_MENU_REPLAY:
         game_restart(1);
         return;
-    case 0x20:
+    case RACE_MENU_SETTINGS:
         game_goto_setting();
         return;
-    case 0x40:
+    case RACE_MENU_SELECT_COURSE:
         game_goto_select();
         return;
         return;
-    case 0x400:
+    case RACE_MENU_STATUS:
         game_status_item_chosen = 1;
         return;
-    case 0x800:
+    case RACE_MENU_FORCE_WIN:
         {
             u8 i;
 
@@ -4023,22 +4039,22 @@ void game_update_pause_menu(void)
         game_first_finished_camera_slot = 0;
         ghost_request_state(4);
         return;
-    case 0x1000:
+    case RACE_MENU_RESET:
         reset_force();
         return;
-    case 0x2000:
+    case RACE_MENU_QUIT:
         game_request_exit();
         return;
-    case 0x100:
+    case RACE_MENU_SAVE_REPLAY:
         replay_pack();
         rep_memcard_set_next_state(0);
         game_reopen_menu();
         return;
-    case 0x200:
+    case RACE_MENU_SAVE_GHOST:
         ghost_request_state(0xB);
         game_reopen_menu();
         return;
-    case 1:
+    case RACE_MENU_CONTINUE:
     case 3:
         break;
     }
@@ -4951,29 +4967,29 @@ static inline void game_set_menu_port_from_pad(void)
 static inline u32 game_get_pause_menu_items(void)
 {
     u32 f;
-    f = 0x2029;
+    f = RACE_MENU_CONTINUE | RACE_MENU_RETRY | RACE_MENU_SETTINGS | RACE_MENU_QUIT;
     switch (game_race_state.mode) {
     case RACE_MODE_GRAND_PRIX:
         if (game_race_state.flags & RACE_FLAG_SHOW_RESULTS) {
             if (game_race_state.race_index < 4) {
-                f |= 4;
+                f |= RACE_MENU_NEXT_STAGE;
             } else {
-                f |= 2;
-                f &= ~0x2000;
+                f |= RACE_MENU_LAST_RESULT;
+                f &= ~RACE_MENU_QUIT;
             }
-            f &= ~0x28;
+            f &= ~(RACE_MENU_RETRY | RACE_MENU_SETTINGS);
         }
         break;
     case RACE_MODE_TIME_ATTACK:
         if (game_race_state.mode == RACE_MODE_TIME_ATTACK) {
-            f |= 0x200;
+            f |= RACE_MENU_SAVE_GHOST;
         }
     default:
-        f |= 0x40;
+        f |= RACE_MENU_SELECT_COURSE;
         break;
     }
     if (game_race_state.flags & RACE_FLAG_RECORDED) {
-        f |= 0x180;
+        f |= RACE_MENU_REPLAY | RACE_MENU_SAVE_REPLAY;
     }
     return f;
 }
@@ -5054,16 +5070,16 @@ void game_mode_main(void)
         }
     } else {
         if (game_can_open_menu()) {
-            flags = 0x2029;
+            flags = RACE_MENU_CONTINUE | RACE_MENU_RETRY | RACE_MENU_SETTINGS | RACE_MENU_QUIT;
             if (game_race_state.flags & RACE_FLAG_IS_REPLAY) {
                 flags = game_get_pause_menu_items();
                 game_replay_menu_place();
             }
             if (game_race_state.mode == RACE_MODE_STORY) {
-                flags &= ~0x180;
-                flags |= 0x10;
+                flags &= ~(RACE_MENU_REPLAY | RACE_MENU_SAVE_REPLAY);
+                flags |= RACE_MENU_MISSION;
             } else if (game_race_state.mode != RACE_MODE_GRAND_PRIX) {
-                flags |= 0x40;
+                flags |= RACE_MENU_SELECT_COURSE;
             }
             if (game_open_menu(flags, 0) != 0) {
                 if (!(game_race_state.flags & RACE_FLAG_IS_REPLAY)) {
@@ -6386,7 +6402,7 @@ void game_race_result_main(void)
     event_set_manager(game_main_event_manager);
     game_hold_menu_cursor();
     switch (code) {
-    case 0x2:
+    case RACE_MENU_LAST_RESULT:
         if (game_exit_requested != 0) {
             break;
         }
@@ -6394,31 +6410,31 @@ void game_race_result_main(void)
         game_race_state.next_game_mode = 0xE;
         game_request_exit();
         break;
-    case 0x4:
+    case RACE_MENU_NEXT_STAGE:
         game_goto_next_stage();
         break;
-    case 0x8:
+    case RACE_MENU_RETRY:
         game_restart(0);
         break;
-    case 0x20:
+    case RACE_MENU_SETTINGS:
         game_goto_setting();
         break;
-    case 0x40:
+    case RACE_MENU_SELECT_COURSE:
         game_goto_select();
         break;
         break;
-    case 0x80:
+    case RACE_MENU_REPLAY:
         game_restart(1);
         break;
-    case 0x100:
+    case RACE_MENU_SAVE_REPLAY:
         replay_pack();
         rep_memcard_set_next_state(0);
         game_hold_menu_cursor();
         break;
-    case 0x2000:
+    case RACE_MENU_QUIT:
         game_request_exit();
         break;
-    case 0x200:
+    case RACE_MENU_SAVE_GHOST:
         ghost_request_state(0xB);
         break;
     }
@@ -6558,9 +6574,9 @@ void game_fail_result_main(void)
     }
     if (game_menu_cursor == -1 && game_submode_timer == 0) {
         ok = 1;
-        flags = 0x2028;
+        flags = RACE_MENU_RETRY | RACE_MENU_SETTINGS | RACE_MENU_QUIT;
         if (game_race_state.mode != RACE_MODE_STORY && game_race_state.mode != RACE_MODE_GRAND_PRIX) {
-            flags |= 0x40;
+            flags |= RACE_MENU_SELECT_COURSE;
         }
         for (j = 0; j < game_race_state.player_count; j++) {
             if (game_view_end_timers[j] != 0) {
@@ -6585,25 +6601,25 @@ void game_fail_result_main(void)
     }
     game_race_state.flags &= ~RACE_FLAG_PAUSED;
     switch (game_menu_kind == 1 ? game_menu_choice : -2) {
-    case 0x8:
+    case RACE_MENU_RETRY:
         game_restart(0);
         break;
-    case 0x20:
+    case RACE_MENU_SETTINGS:
         game_goto_setting();
         break;
-    case 0x40:
+    case RACE_MENU_SELECT_COURSE:
         game_goto_select();
         break;
         break;
-    case 0x80:
+    case RACE_MENU_REPLAY:
         game_restart(1);
         break;
-    case 0x100:
+    case RACE_MENU_SAVE_REPLAY:
         replay_pack();
         rep_memcard_set_next_state(0);
         game_hold_menu_cursor();
         break;
-    case 0x2000:
+    case RACE_MENU_QUIT:
         game_request_exit();
         break;
     }

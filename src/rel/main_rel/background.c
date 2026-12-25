@@ -1622,7 +1622,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
             }
             model = stage_select_lod_model_by_table(model_set, &lod_id, &draw_alpha, lod_table, max_scale);
         } else if ((*state).view_count >= 3) {
-            if (use_view_lod != 0 && (objects->flags & 0x200000) == 0 && (model_set->flags & 0x40) == 0) {
+            if (use_view_lod != 0 && (objects->flags & OBJECT_ALWAYS_IMMEDIATE) == 0 && (model_set->flags & 0x40) == 0) {
                 model = stage_select_lod_model_by_table(model_set, &lod_id, &draw_alpha, &background_lod_table_view_lod, max_scale);
             } else if ((model_set->flags & 0x41) != 0) {
                 model = stage_select_lod_model_with_fade(model_set, &lod_id, &draw_alpha, (*state).multi_view, max_scale);
@@ -1693,7 +1693,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
         if ((s32)first == 0) continue;
         gxutil_load_pos_nrm_mtxA();
         light_active = 0;
-        if ((objects->flags & 0xE000000) != 0) {
+        if ((objects->flags & OBJECT_LIGHTS) != 0) {
             for (slot_index = 0, light = light_table; slot_index < 3; slot_index++, light++) {
                 if (*light != 0 && ((BIT_TEST(objects->flags, slot_index + 25))) != 0) {
                     objput_set_material_callback(*light);
@@ -1702,7 +1702,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
             }
         }
         { GXColor *c;
-        if ((objects->flags & 0x1000000) != 0) {
+        if ((objects->flags & OBJECT_ADD_COLOR) != 0) {
             c = (GXColor *)color;
         } else {
             {
@@ -1713,7 +1713,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
         }
         objput_set_add_color_u8(c);
         }
-        if (motion != 0 && (objects->flags & 0x1E000) != 0) {
+        if (motion != 0 && (objects->flags & OBJECT_UV_SCROLL) != 0) {
             f32 factor = 0.016666668f;
             for (slot_index = 0; slot_index < 4; slot_index++) {
                 f32 *p = motion->uv_scroll[slot_index];
@@ -1727,11 +1727,11 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
             texture_active = 0;
             objput_load_or_clear_tex_mtxs(0);
         }
-        if ((objects->flags & 0x800) != 0) objput_set_z_mode(1, GX_LEQUAL, 0);
+        if ((objects->flags & OBJECT_NO_Z_WRITE) != 0) objput_set_z_mode(1, GX_LEQUAL, 0);
         objput_set_cull_radius_scale(max_scale);
         objput_set_alpha(draw_alpha);
         object_flags = objects->flags;
-        if ((object_flags & 0x400000) != 0) {
+        if ((object_flags & OBJECT_IMMEDIATE_FIRST) != 0) {
             objput_set_z_mode(1, GX_LEQUAL, 0);
             if (skinned_flags == 0) objput_draw_model_immediate(model);
             objput_set_z_mode(1, GX_LEQUAL, 1);
@@ -1744,7 +1744,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
                 objput_draw_model(model);
             }
             previous = 0;
-        } else if ((object_flags & 0x80010) != 0) {
+        } else if ((object_flags & OBJECT_SEMI_OPAQUE) != 0) {
             objput_set_dst_alpha(1, 128);
             if ((*state).ord_entries_halved != 0)
                 game_scene_work->depthOffset = -90000.0f;
@@ -1766,7 +1766,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
                 object_skeleton = objects->skeleton;
                 background_draw_joint_model(model, object_skeleton->skeleton, background_anim_models[object_skeleton->kind].joints);
                 previous = 0;
-            } else if ((objects->flags & 0x200000) != 0) {
+            } else if ((objects->flags & OBJECT_ALWAYS_IMMEDIATE) != 0) {
                 objput_draw_model_immediate(model);
                 previous = 0;
             } else if ((objects->models->flags & 0x20) != 0) {
@@ -1777,14 +1777,14 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
                 previous = 0;
             }
         }
-        if ((objects->flags & 0x1000000) != 0) {
+        if ((objects->flags & OBJECT_ADD_COLOR) != 0) {
             {
                 GXColor black = {0, 0, 0, 0};
                 zero_add_color_after = black;
             }
             objput_set_add_color_u8(&zero_add_color_after);
         }
-        if ((objects->flags & 0x800) != 0) objput_set_z_mode(1, GX_LEQUAL, 1);
+        if ((objects->flags & OBJECT_NO_Z_WRITE) != 0) objput_set_z_mode(1, GX_LEQUAL, 1);
         if (light_active != 0) objput_set_material_callback(0);
     }
     if (texture_active != 0) objput_load_or_clear_tex_mtxs(0);

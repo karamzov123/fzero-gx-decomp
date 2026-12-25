@@ -391,7 +391,7 @@ void replay_mode_menu_main(void) {
     SelS_DispSpriteBG();
     replay_mode_draw_title();
     sels_disp_message_bar(replay_mode_menu_messages[main_language]);
-    sels_disp_button_guide(VERSION_SELECT(0x28000000, 0x24000000, 0x28000000));
+    sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER);
     event_set_manager(replay_mode_event_manager);
     event_exec();
     if (rep_memcard_is_busy() == 0) {
