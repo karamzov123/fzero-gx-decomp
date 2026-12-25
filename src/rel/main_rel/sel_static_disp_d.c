@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "game/car_id.h"
 #include "game/machine_kinds.h"
 #include "game/load_command.h"
@@ -35,8 +36,6 @@ extern u8 __lower_map[];
 #include "msl/stdlib.h"
 #include "rel/main_rel/archive.h"
 #include "rel/main_rel/car_api.h"
-extern void av_load_free_texture_list(struct AvTextureList *list);
-extern void av_load_free_model_archive(void *archive);
 
 #include "game/part_info.h"
 

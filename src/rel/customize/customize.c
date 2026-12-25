@@ -117,7 +117,6 @@ extern void game_progress_add_music_to_shop(s32);
 int game_progress_is_part_in_shop(s16); /* rel/main_rel/spline_d.c */
 extern void parts_set_color_record(void *);
 #ifdef __MWERKS__
-extern void emb_projection_set_customize_selection(s16 category, MachineParts *part_models, MachinePart *selected_parts, u8 show_all); /* retail passes the category as s16 */
 #else
 #include "rel/main_rel/bg_cas_c_api.h"
 #endif

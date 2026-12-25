@@ -286,7 +286,7 @@ static void bg_aur_init_motes(BgAurMotes *motes) {
     }
 
     motes->density = 0.0f;
-    texture = ((MoteModel *)effect_models->entries[EFFECT_MODEL_20].model)->texture;
+    texture = ((MoteModel *)effect_models->entries[EFFECT_MODEL_CIR_GRAD_C_R1S1].model)->texture;
     motes->texture = texture;
     motes->texture2 = texture;
 

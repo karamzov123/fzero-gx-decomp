@@ -173,11 +173,11 @@ static inline int sfmps_ReadAll(SfdHandle *object) {
 
 int sfmps_ExecServerSub(SfdHandle *handle) {
     int result;
-    int term1 = SFBUF_GetTermFlg(handle, handle->transports[1].audio_output_buffer);
-    int term2 = SFBUF_GetTermFlg(handle, handle->transports[1].output_buffer);
-    int term3 = SFBUF_GetTermFlg(handle, handle->transports[1].user_output_buffer);
+    int audio_term = SFBUF_GetTermFlg(handle, handle->transports[1].audio_output_buffer);
+    int output_term = SFBUF_GetTermFlg(handle, handle->transports[1].output_buffer);
+    int user_term = SFBUF_GetTermFlg(handle, handle->transports[1].user_output_buffer);
 
-    if ((term1 & term2 & term3) == 1) {
+    if ((audio_term & output_term & user_term) == 1) {
         return 0;
     }
     result = sfmps_ReadAll(handle);
@@ -777,14 +777,14 @@ static inline int sfmps_IsPrepared(SfdHandle *handle) {
 }
 
 static inline void sfmps_ChkPrep(SfdHandle *handle) {
-    int prep1;
-    int prep2;
-    int prep3;
+    int output_prep;
+    int audio_prep;
+    int user_prep;
 
-    prep2 = SFBUF_GetPrepFlg(handle, handle->transports[1].audio_output_buffer);
-    prep1 = SFBUF_GetPrepFlg(handle, handle->transports[1].output_buffer);
-    prep3 = SFBUF_GetPrepFlg(handle, handle->transports[1].user_output_buffer);
-    if ((prep2 | prep1 | prep3) != 1) {
+    audio_prep = SFBUF_GetPrepFlg(handle, handle->transports[1].audio_output_buffer);
+    output_prep = SFBUF_GetPrepFlg(handle, handle->transports[1].output_buffer);
+    user_prep = SFBUF_GetPrepFlg(handle, handle->transports[1].user_output_buffer);
+    if ((audio_prep | output_prep | user_prep) != 1) {
         if (SFBUF_GetPrepFlg(handle, handle->transports[1].input_buffer) == 1) {
             if (sfmps_IsPrepared(handle)) {
                 SFBUF_SetPrepFlg(handle, handle->transports[1].audio_output_buffer, 1);

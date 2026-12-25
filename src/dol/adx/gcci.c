@@ -55,7 +55,6 @@ static volatile u32 sGcCiStartupWord;
 
 
 void gcci_rd_cbfn(s32 result, DVDFileInfo *file_info);
-s32 DVDClose(DVDFileInfo *fileInfo);
 s32 DVDOpen(const char *fileName, DVDFileInfo *fileInfo);
 #include "msl/string.h"
 

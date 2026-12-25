@@ -1,3 +1,4 @@
+#include "dolphin/os/OSInternal.h"
 #include "dol/db.h"
 #include "dolphin/os/OSError.h"
 #include "dolphin/os/OSInterrupt.h"
@@ -23,7 +24,6 @@ AT_EXTERN volatile OSContext *__OSFPUContext AT_ADDRESS(FZGX_ADDR___OSFPUContext
 
 void OSClearContext(register OSContext *context);
 
-extern __OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler);
 
 #ifdef __MWERKS__
 static asm void __OSLoadFPUContext(register u32 dummy, register OSContext *fpuContext) {

@@ -306,7 +306,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
     Vec3 light_pos;
     s32 i;
     object = light->object;
-    beam_model = effect_models->entries[EFFECT_MODEL_20].model;
+    beam_model = effect_models->entries[EFFECT_MODEL_CIR_GRAD_C_R1S1].model;
     light_color = light->color;
     if (((light->flags / SPOT_ON_OBJECT) & 1) != 0) {
         beam_length = object->scale.x;
@@ -429,7 +429,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
                 glow_excess = beam_dir.z - 0.6f;
                 factor = glow_gain * glow_excess;
                 glow_scale = 0.4f;
-                model = effect_models->entries[EFFECT_MODEL_23].model;
+                model = effect_models->entries[EFFECT_MODEL_CROSS_LIGHT_A_R1S1].model;
                 draw_size = glow_scale * (beam_radius * (1.0f + 20.0f * factor));
                 if (test_sphere_in_frustum(&model->center, draw_size) != 0) {
                     mathutil_mtxA_push();
@@ -446,7 +446,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
                     mathutil_mtxA_pop();
                 }
             }
-            model = effect_models->entries[EFFECT_MODEL_20].model;
+            model = effect_models->entries[EFFECT_MODEL_CIR_GRAD_C_R1S1].model;
             if (beam_dir.z > 0.85f) {
                 flare_excess = beam_dir.z - 0.85f;
                 unit = 1.0f;
@@ -503,7 +503,7 @@ void bg_noise_setup_tev(AvMaterialCall *call) {
     f32 v;
 
     s = call->tev;
-    gx_cache_load_tex_obj(effect_models->entries[EFFECT_MODEL_27].model->textureObjects, s.map);
+    gx_cache_load_tex_obj(effect_models->entries[EFFECT_MODEL_NOISE_A].model->textureObjects, s.map);
 
     scale = 2.0f * bg_noise_level;
     v = (EFFECT_RAND01() - 0.5) * CLAMP_LOW_FIRST(scale, 0.0, 3.0);
@@ -1112,27 +1112,27 @@ void StarterDisp(void *context) {
                         mathutil_mtxA_rotate_x((s16)(((game_frame_count % 300) << 16) / 300));
                         if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
                         gxutil_load_pos_nrm_mtxA();
-                        objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[1].model);
+                        objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[RACE_MODEL_NULL1].model);
                     }
                     mathutil_mtxA_peek();
                     mathutil_mtxA_rotate_x((s16)(-((game_frame_count % 300) << 16) / 300));
                     if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
                     gxutil_load_pos_nrm_mtxA();
-                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[2].model);
+                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[RACE_MODEL_NULL2].model);
                     mathutil_mtxA_peek();
                     mathutil_mtxA_rotate_x((s16)(-((game_frame_count % 100) << 16) / 100));
                     if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
                     gxutil_load_pos_nrm_mtxA();
-                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[3].model);
+                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[RACE_MODEL_NULL3].model);
                     mathutil_mtxA_peek();
                     mathutil_mtxA_rotate_x((s16)(((game_frame_count % 60) << 16) / 60));
                     if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
                     gxutil_load_pos_nrm_mtxA();
-                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[4].model);
+                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[RACE_MODEL_NULL4].model);
                     mathutil_mtxA_peek();
                     if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
                     gxutil_load_pos_nrm_mtxA();
-                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[5].model);
+                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[RACE_MODEL_NULL5].model);
                 }
                 if (pass == STARTER_PASS_NORMAL) {
                     mathutil_mtxA_from_identity();
@@ -1141,18 +1141,18 @@ void StarterDisp(void *context) {
                     mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * state->angle);
                     if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
                     gxutil_load_pos_nrm_mtxA();
-                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[6].model);
+                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[RACE_MODEL_NULL6].model);
                 } else if (pass == STARTER_PASS_CENTER) {
                     mathutil_mtxA_from_identity();
                     objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
                     mathutil_mtxA_peek();
                     mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * state->angle);
                     gxutil_load_pos_nrm_mtxA();
-                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[18].model);
+                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[RACE_MODEL_NULL7].model);
                     mathutil_mtxA_peek();
                     mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * state->angle);
                     gxutil_load_pos_nrm_mtxA();
-                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[7].model);
+                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[RACE_MODEL_CENTER].model);
                 } else if (pass == STARTER_PASS_MIRRORED) {
                     mathutil_mtxA_from_translate_xyz(1.0f, 0.0f, 0.0f);
                     mathutil_mtxA_scale_xyz(-1.0f, 1.0f, 1.0f);
@@ -1161,7 +1161,7 @@ void StarterDisp(void *context) {
                     mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * state->angle);
                     if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
                     gxutil_load_pos_nrm_mtxA();
-                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[6].model);
+                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[RACE_MODEL_NULL6].model);
                 }
                 mathutil_mtxA_pop();
                 if (pass == STARTER_PASS_MIRRORED) av_disp_set_cull_flip(0);
@@ -1240,9 +1240,9 @@ void start_gate_update_view(void) {
         model = panel1->models->lods->model;
         texture = (AvTexture *)(model + 1);
         if (game_get_lap_count() - 1 <= progress->line_cross_count && game_get_lap_count() != 0)
-            source = scene_models[SCENE_MODELS_RACE]->entries[12].model;
+            source = scene_models[SCENE_MODELS_RACE]->entries[RACE_MODEL_GATE_TEXTURE02].model;
         else
-            source = scene_models[SCENE_MODELS_RACE]->entries[11].model;
+            source = scene_models[SCENE_MODELS_RACE]->entries[RACE_MODEL_GATE_TEXTURE01].model;
         tex_objs = source->textureObjects;
         for (i = 0; i < model->textureCount; texture++, i++) {
             if (texture->replaceable == 1) texture->object = tex_objs;
@@ -1252,7 +1252,12 @@ void start_gate_update_view(void) {
     if (frame_object != 0) {
         AvModel *frame_model = frame_object->models->lods->model;
         AvTexture *frame_texture = (AvTexture *)(frame_model + 1);
-        u32 lap_entries[10] = { 17, 15, 14, 13, 19, 20, 27, 28, 29, 30 };
+        /* the gate texture for the laps to go: the last lap first */
+        u32 lap_entries[10] = {
+            RACE_MODEL_GATE_TEXTURE06, RACE_MODEL_GATE_TEXTURE05, RACE_MODEL_GATE_TEXTURE04, RACE_MODEL_GATE_TEXTURE03,
+            RACE_MODEL_GATE_TEXTURE07, RACE_MODEL_GATE_TEXTURE08, RACE_MODEL_GATE_TEXTURE09, RACE_MODEL_GATE_TEXTURE10,
+            RACE_MODEL_GATE_TEXTURE11, RACE_MODEL_GATE_TEXTURE12
+        };
 
         if (game_get_lap_count() >= 1) {
             if ((game_get_lap_count() - progress->line_cross_count - 1) < 0) index = 0;

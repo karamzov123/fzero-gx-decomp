@@ -290,7 +290,7 @@ void bg_por_draw_ship_trails(OrdTblNode *node) {
     ctx = ((BgPorTrailNode *)node)->view_count_mask;
     group = current_background.work;
     item = group->ships;
-    tex = effect_models->entries[EFFECT_MODEL_56].model->textureObjects;
+    tex = effect_models->entries[EFFECT_MODEL_VAPORTRAIL].model->textureObjects;
 
     mathutil_mtxA_from_mtxB();
     gxutil_load_pos_nrm_mtx(av_system_mathutil_data->mtxA, GX_PNMTX0);

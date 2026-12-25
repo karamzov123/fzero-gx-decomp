@@ -129,6 +129,9 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
 - **R7 (Names, 2026-12-24/25)**: `fn_named: 0`. Coded values, flags, table indices and argument values have names (images, fonts, sprites, sounds,
   collision, race, menu and object states), and functions with one-letter locals were renamed. What stays a number was read and is ordinary:
   timers, positions, sizes, random-number constants, hardware register fields, C-library type masks and the mode numbers of the story script.
+  Models are named by what the retail archives store (`game/scene_models.h`; `tools/consolidate/model_names.py` prints the names and
+  confirms the USA-to-Japan order of efcmdl.gma). That corrected four wrong names: the license card scene's "ring", "logo" and
+  "band" are `MEM_CARD`, `KYOUTAI` (the arcade cabinet) and `MARU` (a circle).
   One-letter names stay in vector, curve and colour arithmetic and where a macro of the same function expects them.
 - **R6 (Natural C, no devices)**: `devices: 4`, all documented and confined to the matching build (ASM_POLICY 3b, 2026-12-25; 24 on the morning of 2026-12-24), `lost_code: 45`, `cri_behaviour: 0`, `pragma_setters: 6` (2026-12-23; `hw_literals: 1` is a false positive in `camera_b.c:581`, retail s16 angle pair `0xE0000000`).
   2026-12-24: the 11 ADX markers of the suspected CRI compiler difference (four functions) count as devices, and

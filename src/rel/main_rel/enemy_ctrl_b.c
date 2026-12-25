@@ -704,12 +704,12 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
     FontDrawPacket head;
     s32 n;
     s16 result;
-    u32 img0;
-    u32 img1;
+    u32 mask_image;
+    u32 mark_image;
     s32 i;
-    u32 img2;
-    u32 img3;
-    u32 img4;
+    u32 back_image;
+    u32 shine_image;
+    u32 frame_image;
     s32 digits;
     FaceListEntry *obj;
     s16 dx;
@@ -723,11 +723,11 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
     f32 mark_scale;
 
     result = -1;
-    img0 = flag ? BMP_RAC_FACE_W : BMP_RES_FACE_W;
-    img1 = flag ? BMP_RAC_FACE_MARK : BMP_RES_FACE_MARK;
-    img2 = flag ? BMP_RAC_FACE_WAKU_BG : BMP_RES_FACE_WAKU_BG;
-    img3 = flag ? BMP_RAC_FACE_SHINE : BMP_RES_FACE_WAKU;
-    img4 = flag ? BMP_RAC_FACE_WAKU : BMP_RES_FACE_WAKU;
+    mask_image = flag ? BMP_RAC_FACE_W : BMP_RES_FACE_W;
+    mark_image = flag ? BMP_RAC_FACE_MARK : BMP_RES_FACE_MARK;
+    back_image = flag ? BMP_RAC_FACE_WAKU_BG : BMP_RES_FACE_WAKU_BG;
+    shine_image = flag ? BMP_RAC_FACE_SHINE : BMP_RES_FACE_WAKU;
+    frame_image = flag ? BMP_RAC_FACE_WAKU : BMP_RES_FACE_WAKU;
     digits = flag ? 11 : 20;
 
     if (camera_get_view_count() > 1) {
@@ -738,7 +738,7 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
     }
 
     head = sprite_default_packet;
-    head.image = img0;
+    head.image = mask_image;
     sprite_add_mask(&head);
 
     if (count > 6) {
@@ -768,12 +768,12 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
         draw_y = center_y + dy;
 
         packet = sprite_default_packet;
-        packet.image = img2;
+        packet.image = back_image;
         packet.x = draw_x;
         packet.y = draw_y;
         packet.z = i * 10 + 7;
-        packet.scale_x *= entries[i].size / bitmap_get_image_width(img2);
-        packet.scale_y *= entries[i].size / bitmap_get_image_height(img2);
+        packet.scale_x *= entries[i].size / bitmap_get_image_width(back_image);
+        packet.scale_y *= entries[i].size / bitmap_get_image_height(back_image);
         packet.flags = SPRITE_CENTER;
         SprToBuf(&packet);
 
@@ -789,12 +789,12 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
 
         if (active) {
             packet = sprite_default_packet;
-            packet.image = img1;
+            packet.image = mark_image;
             packet.x = draw_x;
             packet.y = draw_y;
             packet.z = i * 10 + 6;
-            packet.scale_x *= entries[i].size / bitmap_get_image_width(img2);
-            packet.scale_y *= entries[i].size / bitmap_get_image_height(img2);
+            packet.scale_x *= entries[i].size / bitmap_get_image_width(back_image);
+            packet.scale_y *= entries[i].size / bitmap_get_image_height(back_image);
             packet.color = hud_rank_faces_highlight_color;
             packet.alpha = 0.75 + 0.25 * mathutil_sin(65536.0f * (game_frame_count % 30) / 30.0f);
             packet.flags = SPRITE_CENTER;
@@ -814,22 +814,22 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
         }
 
         packet = sprite_default_packet;
-        packet.image = img3;
+        packet.image = shine_image;
         packet.x = draw_x;
         packet.y = draw_y;
         packet.z = i * 10 + 4;
-        packet.scale_x *= entries[i].size / bitmap_get_image_width(img2);
-        packet.scale_y *= entries[i].size / bitmap_get_image_height(img2);
+        packet.scale_x *= entries[i].size / bitmap_get_image_width(back_image);
+        packet.scale_y *= entries[i].size / bitmap_get_image_height(back_image);
         packet.flags = SPRITE_CENTER;
         SprToBuf(&packet);
 
         packet = sprite_default_packet;
-        packet.image = img4;
+        packet.image = frame_image;
         packet.x = draw_x;
         packet.y = draw_y;
         packet.z = i * 10 + 3;
-        packet.scale_x *= entries[i].size / bitmap_get_image_width(img2);
-        packet.scale_y *= entries[i].size / bitmap_get_image_height(img2);
+        packet.scale_x *= entries[i].size / bitmap_get_image_width(back_image);
+        packet.scale_y *= entries[i].size / bitmap_get_image_height(back_image);
         packet.flags = SPRITE_CENTER;
         if (active) {
             mark_scale = 2.0f * (2.0f * entries[i].size) / 255.0f;
@@ -2770,21 +2770,21 @@ void hud_draw_outlined_text(f32 x, f32 y, const char *text, f32 alpha) {
     s32 outline_x;
     s32 outline_y;
     FontDrawPacket packet;
-    GXColor color0;
-    GXColor color1;
-    GXColor color2;
-    GXColor color3;
+    GXColor outer_color;
+    GXColor middle_color;
+    GXColor inner_color;
+    GXColor fill_color;
 #if VERSION == VERSION_JPN
-    color0 = hud_outlined_text_outer_color;
-    color1 = hud_outlined_text_middle_color;
+    outer_color = hud_outlined_text_outer_color;
+    middle_color = hud_outlined_text_middle_color;
 #else
     outer_alpha = 0.2f * alpha;
-    color0 = hud_outlined_text_outer_color;
+    outer_color = hud_outlined_text_outer_color;
     middle_alpha = 0.25f * alpha;
-    color1 = hud_outlined_text_middle_color;
+    middle_color = hud_outlined_text_middle_color;
     inner_alpha = 0.3f * alpha;
 #endif
-    color2 = hud_outlined_text_inner_color;
+    inner_color = hud_outlined_text_inner_color;
     font_reset();
     font_set_align(TEXT_CENTER);
     font_enable_flags(SPRITE_TEXT_Z_STEP);
@@ -2798,27 +2798,27 @@ void hud_draw_outlined_text(f32 x, f32 y, const char *text, f32 alpha) {
         font_enable_flags(FONT_PROPORTIONAL);
     }
 #endif
-    font_set_color(color0);
+    font_set_color(outer_color);
     font_set_vertex_callback_param(0.21f);
     font_set_alpha(VERSION_SELECT(outer_alpha, outer_alpha, 0.3f * alpha));
     outline_x = x;
     outline_y = y;
     sprite_printf_outline(outline_x, outline_y, text, 4.0f);
-    font_set_color(color1);
+    font_set_color(middle_color);
     font_set_vertex_callback_param(0.17f);
     font_set_alpha(VERSION_SELECT(middle_alpha, middle_alpha, 0.4f * alpha));
     sprite_printf_outline(outline_x, outline_y, text, 3.0f);
-    font_set_color(color2);
+    font_set_color(inner_color);
     font_set_vertex_callback_param(0.12f);
     font_set_alpha(VERSION_SELECT(inner_alpha, inner_alpha, 0.7f * alpha));
     sprite_printf_outline(outline_x, outline_y, text, 2.0f);
-    color3 = hud_outlined_text_fill_color;
+    fill_color = hud_outlined_text_fill_color;
     packet = sprite_default_packet;
     packet.image = BMP_COM_GRADATION_CHIP;
     packet.rotation_z = -0x4000;
     packet.y = 1.0f;
     sprite_add_mask(&packet);
-    font_set_color(color3);
+    font_set_color(fill_color);
     font_set_vertex_callback_param(0.0f);
     font_set_alpha(alpha);
 #if VERSION != VERSION_JPN

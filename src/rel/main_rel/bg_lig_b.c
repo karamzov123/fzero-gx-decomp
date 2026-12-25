@@ -137,7 +137,7 @@ void bg_lig_spawn_smoke(Vec3 *pos, f32 scale) {
             rise = 0.09;
             rise *= scale;
             speed = rise;
-            desc.model = effect_models->entries[EFFECT_MODEL_45].model;
+            desc.model = effect_models->entries[EFFECT_MODEL_SMOKE_HI_CONT_A_R4S1].model;
             for (n = 1; n != 0; n--) {
                 desc.pos = *pos;
                 desc.pos.x += pos_range * (EFFECT_RAND01() - 0.5);

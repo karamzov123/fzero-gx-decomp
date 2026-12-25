@@ -998,7 +998,7 @@ void effect_car_spawn_drift_ptcl(EffectObject *car, Vec3 *normal) {
             effect.car_index = car->car_index;
             effect.type = ET_DRIFT_PTCL;
             effect.view_count_mask = DRAWN_IN_ONE_VIEW | DRAWN_IN_TWO_VIEWS;
-            effect.model = effect_models->entries[EFFECT_MODEL_29].model;
+            effect.model = effect_models->entries[EFFECT_MODEL_RENSFREA01].model;
         }
         /* the corner's movement, slowed and without its part along the corner's own normal */
         effect.vel.x = 0.93f * delta_ptr->x;
@@ -1155,7 +1155,7 @@ void effect_car_spawn_jump_ptcl(EffectObject *car, Vec3 *side) {
                     effect.car_index = car_index;
                     effect.type = ET_CAR_JUMP_PTCL;
                     effect.view_count_mask = DRAWN_IN_ONE_VIEW;
-                    effect.model = effect_models->entries[EFFECT_MODEL_20].model;
+                    effect.model = effect_models->entries[EFFECT_MODEL_CIR_GRAD_C_R1S1].model;
                 }
                 ftmp = 0.8f;
                 effect.vel.x = car->vel.x * ftmp;
@@ -1276,7 +1276,7 @@ void effect_car_spawn_belt(EffectObject *car) {
     belt.car_index = car->car_index;
     belt.type = ET_CAR_BELT;
     belt.view_count_mask = DRAWN_IN_ANY_VIEWS;
-    belt.model = effect_models->entries[EFFECT_MODEL_26].model;
+    belt.model = effect_models->entries[EFFECT_MODEL_F_FIELD_A].model;
     spread = 0.1f * vec3_len(&belt.vel);
     vel_ptr = &belt.vel;
     belt.vel.x = car->vel.x + (spread * (EFFECT_RAND01() - 0.5f));
@@ -1331,7 +1331,7 @@ void effect_car_spawn_belt(EffectObject *car) {
     belt.per_type_state = 1;
     while ((u8)count) {
         belt.timer = 10.0f + (10.0f * EFFECT_RAND01());
-        belt.model = effect_models->entries[EFFECT_MODEL_14].model;
+        belt.model = effect_models->entries[EFFECT_MODEL_CIR_GRAD_A_R1S1].model;
         belt.per_type_vec_a.x = 1.9f * (EFFECT_RAND01() - 0.5f);
         belt.per_type_vec_a.y = 0.8f + (0.4f * EFFECT_RAND01());
         belt.per_type_vec_a.z = 0.3f * (EFFECT_RAND01() - 0.5f);
@@ -1402,7 +1402,7 @@ void effect_car_spawn_smoke(EffectObject *car, Vec3 *dir, f32 energy) {
     work.car_index = car->car_index;
     work.type = ET_CAR_SMOKE;
     work.view_count_mask = DRAWN_IN_ANY_VIEWS;
-    work.model = effect_models->entries[EFFECT_MODEL_45].model;
+    work.model = effect_models->entries[EFFECT_MODEL_SMOKE_HI_CONT_A_R4S1].model;
     {
         Vec3 dir = {0.0f, 0.1f, 1.5f};
 
@@ -1581,7 +1581,7 @@ void effect_car_spawn_repair(EffectObject *car, f32 energy) {
     work.car_index = car->car_index;
     work.type = ET_CAR_REPAIR;
     work.view_count_mask = DRAWN_IN_ANY_VIEWS;
-    work.model = effect_models->entries[EFFECT_MODEL_17].model;
+    work.model = effect_models->entries[EFFECT_MODEL_CIR_GRAD_B_R1S1].model;
     work.flags |= EFFECT_CAR_ENTERED_PIT;
     car_get_effect_pos(car->car_index, &work.pos);
     work.scale = 4.0f;
@@ -1749,7 +1749,7 @@ EffectObject x;
 memset(&x, 0, sizeof(EffectObject));
 x.view_count_mask = DRAWN_IN_ONE_VIEW | DRAWN_IN_TWO_VIEWS;
 x.type = ET_CAR_HITMARK2;
-x.model = effect_models->entries[EFFECT_MODEL_29].model;
+x.model = effect_models->entries[EFFECT_MODEL_RENSFREA01].model;
 x.pos = *hit_pos;
 x.vel = *vel;
 x.pos.x -= x.vel.x;
@@ -1860,7 +1860,7 @@ static void effect_car_spawn_water(EffectObject *car, void *unused, u32 count) {
     work.car_index = car->car_index;
     work.type = ET_CAR_WATER;
     work.view_count_mask = DRAWN_IN_ONE_VIEW;
-    work.model = effect_models->entries[EFFECT_MODEL_20].model;
+    work.model = effect_models->entries[EFFECT_MODEL_CIR_GRAD_C_R1S1].model;
     work.timer = 10.0f + speed / 100.0f * EFFECT_RAND01();
     side = effect_rand15() % 2 ? -1.2f : 1.2f;
     side += effect_car_leaf_jitter(0.5f);
@@ -1982,7 +1982,7 @@ void effect_car_spawn_water_jump_ptcl(EffectObject *car, Vec3 *side) {
                             effect.car_index = car_index;
                             effect.type = ET_CAR_JUMP_PTCL;
                             effect.view_count_mask = DRAWN_IN_ONE_VIEW;
-                            effect.model = effect_models->entries[EFFECT_MODEL_20].model;
+                            effect.model = effect_models->entries[EFFECT_MODEL_CIR_GRAD_C_R1S1].model;
                         }
                         ftmp = 0.9f;
                         effect.vel.x = car->vel.x * ftmp;
@@ -2101,7 +2101,7 @@ void effect_car_spawn_water_smoke(EffectObject *car, void *ground_normal) {
     packet.car_index = car->car_index;
     packet.type = ET_CAR_WATER_SMOKE;
     packet.view_count_mask = DRAWN_IN_ONE_VIEW;
-    packet.model = effect_models->entries[EFFECT_MODEL_22].model;
+    packet.model = effect_models->entries[EFFECT_MODEL_CIR_WATER_A_R1S1].model;
     {
         static const Vec3 init = {0.0f, 0.1f, 1.5f};
         pos = init;
@@ -2414,11 +2414,11 @@ void effect_car_spawn_break_ptcl(EffectObject *car, Vec3 *dir, s32 count, u8 use
         debris.type = ET_CAR_BREAK_PTCL;
         debris.view_count_mask = DRAWN_IN_ANY_VIEWS;
         switch (rand15() % 5) {
-        case 0: debris.model = effect_models->entries[EFFECT_MODEL_57].model; break;
-        case 1: debris.model = effect_models->entries[EFFECT_MODEL_58].model; break;
-        case 2: debris.model = effect_models->entries[EFFECT_MODEL_59].model; break;
-        case 3: debris.model = effect_models->entries[EFFECT_MODEL_60].model; break;
-        case 4: debris.model = effect_models->entries[EFFECT_MODEL_61].model; break;
+        case 0: debris.model = effect_models->entries[EFFECT_MODEL_CAR_PARTS_01].model; break;
+        case 1: debris.model = effect_models->entries[EFFECT_MODEL_CAR_PARTS_02].model; break;
+        case 2: debris.model = effect_models->entries[EFFECT_MODEL_CAR_PARTS_03].model; break;
+        case 3: debris.model = effect_models->entries[EFFECT_MODEL_CAR_PARTS_04].model; break;
+        case 4: debris.model = effect_models->entries[EFFECT_MODEL_CAR_PARTS_05].model; break;
         }
         for (i = count; i > 0; i--) {
             f32 spread = 0.4f;
@@ -2483,7 +2483,7 @@ void effect_car_spawn_break_smoke(EffectObject *car, Vec3 *dir, u32 random_skip,
     smoke.type = ET_CAR_BREAK_SMOKE;
     smoke.view_count_mask = DRAWN_IN_ANY_VIEWS;
     /* Read the resource manager pointer once for this effect. */
-    smoke.model = (*slot)->entries[EFFECT_MODEL_41].model;
+    smoke.model = (*slot)->entries[EFFECT_MODEL_SMOKE_D].model;
     {
         Vec3 init = {0.0f, 0.1f, 1.5f};
         smoke_pos = init;
@@ -2586,9 +2586,9 @@ void effect_car_spawn_bomb_fire(EffectObject *car, Vec3 *dir, u32 frames, f32 sc
     work.car_index = car->car_index;
     work.type = ET_CAR_BOMB_FIRE;
     if (effect_rand15() % 2) {
-        work.model = effect_models->entries[EFFECT_MODEL_10].model;
+        work.model = effect_models->entries[EFFECT_MODEL_BAK_A_R4S1].model;
     } else {
-        work.model = effect_models->entries[EFFECT_MODEL_11].model;
+        work.model = effect_models->entries[EFFECT_MODEL_BAK_B_R4S1].model;
     }
     work.pos.x = car->pos.x + effect_car_bomb_fire_jitter();
     work.pos.y = car->pos.y + effect_car_bomb_fire_jitter();
@@ -2646,7 +2646,7 @@ void effect_car_spawn_orange_hitmark2(EffectObject *car, f32 *axis, u32 frames, 
     memset(&work, 0, sizeof(work));
     work.view_count_mask = DRAWN_IN_ANY_VIEWS;
     work.type = ET_CAR_HITMARK2;
-    work.model = effect_models->entries[EFFECT_MODEL_45].model;
+    work.model = effect_models->entries[EFFECT_MODEL_SMOKE_HI_CONT_A_R4S1].model;
 
     work.pos.x = car->pos.x + (2.0 * (EFFECT_RAND01() - 0.5));
     work.pos.y = car->pos.y + (2.0 * (EFFECT_RAND01() - 0.5));

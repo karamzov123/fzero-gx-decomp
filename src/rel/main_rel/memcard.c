@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
+#include "dolphin/vi.h"
 #include "game/car_id.h"
 #include "game/race_mode.h"
 #include "game/load_command.h"
@@ -261,7 +262,6 @@ extern void car_get_name(u8, s16, u32 *);
 extern char *car_get_name(s16, s16, char *);
 #define car_get_name(c, l, out) (car_get_name)((s16)(c), (l), (char *)(out))
 #endif
-extern void VISetPreRetraceCallback(void (*func)(void));
 #ifdef __MWERKS__
 extern int __CARDGetFontEncode(void);
 #else
@@ -8994,16 +8994,16 @@ void memcard_sort_files_by_type(MemcardFileMenu *unused) {
     s32 card;
     McFile *files;
     McFileKey *keys;
-    McFile file1;
-    McFile file5;
-    McFile file4;
-    McFile file3;
-    McFile file2;
-    McFileKey key1;
-    McFileKey key5;
-    McFileKey key4;
-    McFileKey key3;
-    McFileKey key2;
+    McFile ghost_file;
+    McFile older_replay_file;
+    McFile older_emblem_file;
+    McFile older_ghost_file;
+    McFile emblem_file;
+    McFileKey ghost_key;
+    McFileKey older_replay_key;
+    McFileKey older_emblem_key;
+    McFileKey older_ghost_key;
+    McFileKey emblem_key;
 
     for (card = 0; card < 2; card++) {
         files = memcard_files[card];
@@ -9020,12 +9020,12 @@ void memcard_sort_files_by_type(MemcardFileMenu *unused) {
         for (i = 0; i < count - 1; i++) {
             for (j = i + 1; j < count; j++) {
                 if (files[i].type != MEMCARD_FILE_GHOST && files[j].type == MEMCARD_FILE_GHOST) {
-                    file1 = files[i];
+                    ghost_file = files[i];
                     files[i] = files[j];
-                    files[j] = file1;
-                    key1 = keys[i];
+                    files[j] = ghost_file;
+                    ghost_key = keys[i];
                     keys[i] = keys[j];
-                    keys[j] = key1;
+                    keys[j] = ghost_key;
                 }
             }
         }
@@ -9040,12 +9040,12 @@ void memcard_sort_files_by_type(MemcardFileMenu *unused) {
         for (i = start; i < count - 1; i++) {
             for (j = i + 1; j < count; j++) {
                 if (files[i].type != MEMCARD_FILE_EMBLEM && files[j].type == MEMCARD_FILE_EMBLEM) {
-                    file2 = files[i];
+                    emblem_file = files[i];
                     files[i] = files[j];
-                    files[j] = file2;
-                    key2 = keys[i];
+                    files[j] = emblem_file;
+                    emblem_key = keys[i];
                     keys[i] = keys[j];
-                    keys[j] = key2;
+                    keys[j] = emblem_key;
                 }
             }
         }
@@ -9060,12 +9060,12 @@ void memcard_sort_files_by_type(MemcardFileMenu *unused) {
         for (i = 0; i < start - 1; i++) {
             for (j = i + 1; j < start; j++) {
                 if (files[i].time > files[j].time) {
-                    file3 = files[i];
+                    older_ghost_file = files[i];
                     files[i] = files[j];
-                    files[j] = file3;
-                    key3 = keys[i];
+                    files[j] = older_ghost_file;
+                    older_ghost_key = keys[i];
                     keys[i] = keys[j];
-                    keys[j] = key3;
+                    keys[j] = older_ghost_key;
                 }
             }
         }
@@ -9079,12 +9079,12 @@ void memcard_sort_files_by_type(MemcardFileMenu *unused) {
         for (i = start; i < start + n - 1; i++) {
             for (j = i + 1; j < start + n; j++) {
                 if (files[i].time > files[j].time) {
-                    file4 = files[i];
+                    older_emblem_file = files[i];
                     files[i] = files[j];
-                    files[j] = file4;
-                    key4 = keys[i];
+                    files[j] = older_emblem_file;
+                    older_emblem_key = keys[i];
                     keys[i] = keys[j];
-                    keys[j] = key4;
+                    keys[j] = older_emblem_key;
                 }
             }
         }
@@ -9099,12 +9099,12 @@ void memcard_sort_files_by_type(MemcardFileMenu *unused) {
         for (i = start; i < start + n - 1; i++) {
             for (j = i + 1; j < start + n; j++) {
                 if (files[i].time > files[j].time) {
-                    file5 = files[i];
+                    older_replay_file = files[i];
                     files[i] = files[j];
-                    files[j] = file5;
-                    key5 = keys[i];
+                    files[j] = older_replay_file;
+                    older_replay_key = keys[i];
                     keys[i] = keys[j];
-                    keys[j] = key5;
+                    keys[j] = older_replay_key;
                 }
             }
         }

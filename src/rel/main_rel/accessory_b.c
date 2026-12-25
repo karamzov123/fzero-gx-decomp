@@ -583,14 +583,14 @@ void check_draw_marker_tag(void *mtx, struct Vec3 *normal, char *text, void *mod
     }
     mathutil_mtxA_translate_xyz(0.0f, 1.0f, 0.0f);
     gxutil_load_pos_nrm_mtxA();
-    objput_draw_model(effect_models->entries[EFFECT_MODEL_7].model);
+    objput_draw_model(effect_models->entries[EFFECT_MODEL_ARROW].model);
     if (is_rival) {
         mathutil_mtxA_translate_xyz(0.0f, 1.0f, 0.0f);
         mathutil_mtxA_set_3x3_identity();
         mathutil_mtxA_scale_uniform(model_scale);
         mathutil_mtxA_scale_uniform(distance_scale);
         gxutil_load_pos_nrm_mtxA();
-        objput_draw_model(effect_models->entries[EFFECT_MODEL_9].model);
+        objput_draw_model(effect_models->entries[EFFECT_MODEL_COM2].model);
         mathutil_mtxA_translate_xyz(0.0f, 0.4f, 0.0f);
         if (model == 0) {
             return;

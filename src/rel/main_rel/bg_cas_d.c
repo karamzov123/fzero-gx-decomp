@@ -480,7 +480,7 @@ void bg_met_draw_comet_particles(BgMetComet *em_raw) {
     f32 shade;
 
     particle = em->particles;
-    obj = effect_models->entries[EFFECT_MODEL_45].model;
+    obj = effect_models->entries[EFFECT_MODEL_SMOKE_HI_CONT_A_R4S1].model;
     for (i = 0; i < 20; i++, particle++) {
         if (particle->life > 0) {
             size = particle->size;
@@ -536,7 +536,7 @@ void bg_met_init_motes(BgMetMotes *mote_field) {
     particle = mote_field->motes;
     rand_max = 32767.0f;
     box_size = 6.0f;
-    model = (MoteModel *)effect_models->entries[EFFECT_MODEL_20].model;
+    model = (MoteModel *)effect_models->entries[EFFECT_MODEL_CIR_GRAD_C_R1S1].model;
     unit = 1.0f;
     min_size = 0.02f;
     max_life = 15.0f;

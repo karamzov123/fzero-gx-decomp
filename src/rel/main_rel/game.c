@@ -7521,7 +7521,7 @@ void yajirushi_disp(void *context) {
                         }
                         objput_load_or_clear_tex_mtxs(1);
                         objput_set_tex_mtx(0, av_system_mathutil_data->scratchMtx);
-                        objput_draw_model_immediate(scene_models[SCENE_MODELS_RACE]->entries[33].model);
+                        objput_draw_model_immediate(scene_models[SCENE_MODELS_RACE]->entries[RACE_MODEL_YAJIRUSHI].model);
                         objput_load_or_clear_tex_mtxs(0);
                     }
                 }

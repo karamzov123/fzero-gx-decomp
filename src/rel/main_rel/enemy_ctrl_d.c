@@ -99,16 +99,16 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
     f32 pos;
     f32 saved;
     f32 lim;
-    s32 ahead29;
-    s32 near29;
-    s32 very_near29;
+    s32 is_ahead;
+    s32 is_within_50;
+    s32 is_within_25;
     s16 saved_kind;
     s32 j;
     s32 near;
     s32 far;
-    s32 near30;
-    s32 very_near30;
-    s32 ahead30;
+    s32 is_within_10;
+    s32 is_within_5;
+    s32 is_ahead_or_close;
     s16 saved_kind30;
     f64 race_gap;
     Vec3 base;
@@ -486,12 +486,12 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
         break;
     }
     case 29:
-        ahead29 = player->race_distance > self->race_distance;
+        is_ahead = player->race_distance > self->race_distance;
         race_gap = PPC_FABS(player->race_distance - self->race_distance);
-        near29 = race_gap < 50.0;
-        very_near29 = race_gap < 25.0;
+        is_within_50 = race_gap < 50.0;
+        is_within_25 = race_gap < 25.0;
         ai->brake = 0.0f;
-        if ((ahead29 && !very_near29) || (!ahead29 && !near29)) {
+        if ((is_ahead && !is_within_25) || (!is_ahead && !is_within_50)) {
             saved = ai->line_slack;
             ai->flags &= ~CPU_SCRIPTED;
             ai->line_slack = 0.0f;
@@ -505,11 +505,11 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
         if (body->flags & BODY_SPIN_ATTACK) {
             ai->accel = 1.3f;
             ai->lateral = player->rel_xpos / player->road.road_flat_width;
-        } else if (ahead29) {
+        } else if (is_ahead) {
             body->flags |= BODY_SPIN_ATTACK;
             ai->accel = 1.3f;
             ai->lateral = player->rel_xpos / player->road.road_flat_width;
-        } else if (near29 && !very_near29) {
+        } else if (is_within_50 && !is_within_25) {
             body->flags |= BODY_SPIN_ATTACK;
             ai->accel = 0.8f;
             ai->lateral = player->rel_xpos / player->road.road_flat_width;
@@ -532,10 +532,10 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
         f32 prev;
         prev = ai->line_slack;
         saved_kind30 = body->kind;
-        ahead30 = player->race_distance > self->race_distance - 5.0f;
+        is_ahead_or_close = player->race_distance > self->race_distance - 5.0f;
         race_gap = PPC_FABS(player->race_distance - self->race_distance);
-        near30 = race_gap < 10.0;
-        very_near30 = race_gap < 5.0;
+        is_within_10 = race_gap < 10.0;
+        is_within_5 = race_gap < 5.0;
         cpu_pedals(ai, 0.0f, ai->accel);
         ai->flags &= ~CPU_SCRIPTED;
         ai->flags |= CPU_NO_ATTACKS | CPU_SCRIPT_13;
@@ -562,11 +562,11 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
         ai->accel = mind(ai->accel, 1.3);
         ai->line_slack = prev;
         ai->flags |= CPU_SCRIPTED;
-        if (very_near30) {
+        if (is_within_5) {
             body->flags |= BODY_BOOSTING;
-        } else if (near30 && ai->mode != 33) {
+        } else if (is_within_10 && ai->mode != 33) {
             ai->lateral = player->rel_xpos / player->road.road_flat_width;
-            if (ahead30) {
+            if (is_ahead_or_close) {
                 body->flags |= BODY_BOOSTING | BODY_SIDE_ATTACK;
             } else {
                 body->flags |= BODY_SPIN_ATTACK;

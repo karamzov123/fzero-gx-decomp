@@ -191,11 +191,11 @@ static s32 operation_start_timer = 0;   /* scene countdown */
 static s32 license_card_page_changed = 0;
 static s32 license_card_frame = 0;   /* card page frame */
 static LicenseCardModel license_card_card;
-static LicenseCardModel license_card_ring_model;
+static LicenseCardModel license_card_memcard_model;
 static LicenseCardModel license_card_car_model;
-static LicenseCardModel license_card_logo_model;
+static LicenseCardModel license_card_cabinet_model;
 static s32 license_card_variations_blink;
-static s32 license_card_banner_blink;
+static s32 license_card_ax_exchange_blink;
 static s32 license_card_parts_exchange_active;
 static s32 license_card_parts_exchange_frames;
 static s32 operation_page_frames_left;   /* help page frame */
@@ -661,11 +661,11 @@ void license_card_update(void) {
         }
         operation_start_timer--;
         mem_util_set(&license_card_card, 0, sizeof(LicenseCardModel));
-        mem_util_set(&license_card_ring_model, 0, sizeof(LicenseCardModel));
+        mem_util_set(&license_card_memcard_model, 0, sizeof(LicenseCardModel));
         mem_util_set(&license_card_car_model, 0, sizeof(LicenseCardModel));
-        mem_util_set(&license_card_logo_model, 0, sizeof(LicenseCardModel));
+        mem_util_set(&license_card_cabinet_model, 0, sizeof(LicenseCardModel));
         license_card_variations_blink = 0;
-        license_card_banner_blink = 0;
+        license_card_ax_exchange_blink = 0;
         license_card_parts_exchange_active = 0;
         license_card_parts_exchange_frames = 0;
     } else {
@@ -1094,7 +1094,7 @@ void operation_watch_main(void) {
     CarProgress *save_g;
     OpCue *cue;
     s32 j;
-    void *model0, *model1, *model2, *model3, *model4, *model5, *model6, *model7;
+    void *accel_model, *boost_model, *boost_s_model, *box_model, *brake_model, *handle_model, *right_paddle_model, *left_paddle_model;
     f32 steer, pitch, slide, accel, brake;
     f32 scale;
     LightDef *src;
@@ -1186,15 +1186,15 @@ void operation_watch_main(void) {
     if (main_language == LANGUAGE_JAPANESE && !scene_models[SCENE_MODELS_OPERATION]) return;
     if (main_language != LANGUAGE_JAPANESE && !scene_models[SCENE_MODELS_OPERATION_US]) return;
     if (main_language == LANGUAGE_JAPANESE) {
-        model0 = scene_models[SCENE_MODELS_OPERATION]->entries[0].model; model1 = scene_models[SCENE_MODELS_OPERATION]->entries[2].model;
-        model2 = scene_models[SCENE_MODELS_OPERATION]->entries[3].model; model3 = scene_models[SCENE_MODELS_OPERATION]->entries[4].model;
-        model4 = scene_models[SCENE_MODELS_OPERATION]->entries[5].model; model5 = scene_models[SCENE_MODELS_OPERATION]->entries[6].model;
-        model6 = scene_models[SCENE_MODELS_OPERATION]->entries[12].model; model7 = scene_models[SCENE_MODELS_OPERATION]->entries[11].model;
+        accel_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_ACCEL].model; boost_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_BOOST].model;
+        boost_s_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_BOOST_S].model; box_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_BOX].model;
+        brake_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_BRAKE].model; handle_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_HANDLE].model;
+        right_paddle_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_PADDLE_R].model; left_paddle_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_PADDLE_L].model;
     } else {
-        model0 = scene_models[SCENE_MODELS_OPERATION_US]->entries[0].model; model1 = scene_models[SCENE_MODELS_OPERATION_US]->entries[2].model;
-        model2 = scene_models[SCENE_MODELS_OPERATION_US]->entries[3].model; model3 = scene_models[SCENE_MODELS_OPERATION_US]->entries[4].model;
-        model4 = scene_models[SCENE_MODELS_OPERATION_US]->entries[5].model; model5 = scene_models[SCENE_MODELS_OPERATION_US]->entries[6].model;
-        model6 = scene_models[SCENE_MODELS_OPERATION_US]->entries[12].model; model7 = scene_models[SCENE_MODELS_OPERATION_US]->entries[11].model;
+        accel_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_ACCEL].model; boost_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_BOOST].model;
+        boost_s_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_BOOST_S].model; box_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_BOX].model;
+        brake_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_BRAKE].model; handle_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_HANDLE].model;
+        right_paddle_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_PADDLE_R].model; left_paddle_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_PADDLE_L].model;
     }
     {
         f32 factor = 0.7f;
@@ -1226,20 +1226,20 @@ void operation_watch_main(void) {
     mathutil_mtxA_to_mtx(place_mtx.m);
     mathutil_mtxA_from_mtx(place_mtx.m);
     gxutil_load_pos_nrm_mtxA();
-    if (model3) objput_draw_model_immediate(model3);
+    if (box_model) objput_draw_model_immediate(box_model);
     objput_set_mul_color(1.0f, 1.0 - PPC_FABS(accel), 1.0 - PPC_FABS(accel), 1.0f);
     mathutil_mtxA_from_mtx(place_mtx.m);
     mathutil_mtxA_rotate_x(-10240.0f * accel);
     mathutil_mtxA_translate_xyz(1.8f, 0.0f, 0.0f);
     gxutil_load_pos_nrm_mtxA();
-    if (model0) objput_draw_model_immediate(model0);
+    if (accel_model) objput_draw_model_immediate(accel_model);
     objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
     objput_set_mul_color(1.0f, 1.0 - PPC_FABS(brake), 1.0 - PPC_FABS(brake), 1.0f);
     mathutil_mtxA_from_mtx(place_mtx.m);
     mathutil_mtxA_rotate_x(-10240.0f * brake);
     mathutil_mtxA_translate_xyz(-1.8f, 0.0f, 0.0f);
     gxutil_load_pos_nrm_mtxA();
-    if (model4) objput_draw_model_immediate(model4);
+    if (brake_model) objput_draw_model_immediate(brake_model);
     objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
     {
         static const Vec3 view_axis_init = {0.0f, 0.0f, 1.0f};
@@ -1262,18 +1262,18 @@ void operation_watch_main(void) {
     mathutil_mtxA_scale_uniform(10.0f * scale);
     mathutil_mtxA_to_mtx(place_mtx.m);
     gxutil_load_pos_nrm_mtxA();
-    if (model5) objput_draw_model_immediate(model5);
+    if (handle_model) objput_draw_model_immediate(handle_model);
     if (slide > 0.0f) objput_set_mul_color(1.0f, 1.0 - PPC_FABS(slide), 1.0 - PPC_FABS(slide), 1.0f);
     mathutil_mtxA_from_mtx(place_mtx.m);
     mathutil_mtxA_translate_xyz(1.1f, 0.0f, -0.51f);
     if (slide > 0.0f) mathutil_mtxA_rotate_y(4096.0f * slide);
-    if (model6) objput_draw_model_immediate(model6);
+    if (right_paddle_model) objput_draw_model_immediate(right_paddle_model);
     objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
     if (slide < 0.0f) objput_set_mul_color(1.0f, 1.0 - PPC_FABS(slide), 1.0 - PPC_FABS(slide), 1.0f);
     mathutil_mtxA_from_mtx(place_mtx.m);
     mathutil_mtxA_translate_xyz(-1.1f, 0.0f, -0.51f);
     if (slide < 0.0f) mathutil_mtxA_rotate_y(4096.0f * slide);
-    if (model7) objput_draw_model_immediate(model7);
+    if (left_paddle_model) objput_draw_model_immediate(left_paddle_model);
     objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
     if ((pad_new_requests[0] >> PAD_REQ_BOOST) & 1) operation_flash_frames = 5;
     if (operation_flash_frames > 0) {
@@ -1282,13 +1282,13 @@ void operation_watch_main(void) {
     }
     mathutil_mtxA_from_mtx(place_mtx.m);
     gxutil_load_pos_nrm_mtxA();
-    if (model1) objput_draw_model_immediate(model1);
+    if (boost_model) objput_draw_model_immediate(boost_model);
     mathutil_mtxA_from_mtx(place_mtx.m);
     gxutil_load_pos_nrm_mtxA();
     if (operation_flash_frames > 0) {
         objput_set_add_color(0.8f, 0.8f, 0.8f, 0.8f);
     }
-    objput_draw_model_immediate(model2);
+    objput_draw_model_immediate(boost_s_model);
     objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
     restore_perspective();
 }
@@ -1615,18 +1615,18 @@ void license_card_show_page_variations(void) {
         license_card_card.scale = bg_curve_eval(ratio, license_card_variations_curves[3].count, license_card_variations_curves[3].keys);
         license_card_card.x = first + (0.85 * (license_card_card.x - first));
     }
-    license_card_logo_model.x = -160.0f;
-    license_card_logo_model.y = 90.0f;
+    license_card_cabinet_model.x = -160.0f;
+    license_card_cabinet_model.y = 90.0f;
     if (operation_page_frames_left > operation_page_duration_frames - 60) {
         f = (operation_page_duration_frames - operation_page_frames_left) / 60.0f;
-        license_card_logo_model.scale = f;
-        license_card_logo_model.scale = f * f;
+        license_card_cabinet_model.scale = f;
+        license_card_cabinet_model.scale = f * f;
     } else if (operation_page_frames_left < 60) {
         f = operation_page_frames_left / 60.0f;
-        license_card_logo_model.scale = f;
-        license_card_logo_model.scale = f * f;
+        license_card_cabinet_model.scale = f;
+        license_card_cabinet_model.scale = f * f;
     } else {
-        license_card_logo_model.scale = 1.0f;
+        license_card_cabinet_model.scale = 1.0f;
     }
     license_card_variations_blink = 0;
     if (operation_page_frames_left < operation_page_duration_frames - 90 && operation_page_frames_left > operation_page_duration_frames - 180 &&
@@ -1790,9 +1790,9 @@ void license_card_show_page_password(void) {
     font_printf(operation_captions_get_password_by_time_attack[main_language]);
     font_set_vertex_callback(0);
     font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
-    license_card_logo_model.scale = 0.0f;
+    license_card_cabinet_model.scale = 0.0f;
     license_card_car_model.scale = 0.0f;
-    license_card_ring_model.scale = 0.0f;
+    license_card_memcard_model.scale = 0.0f;
     license_card_card.scale = 1.0f;
     license_card_card.x = 0.0f;
     license_card_card.y = 90.0f;
@@ -1844,18 +1844,18 @@ void license_card_show_page_internet_ranking(void) {
     license_card_draw_url(0, 0, 1.0f);
 }
 
-static inline void license_card_update_banner(LicenseCardModel *banner) {
-    banner->x = -160.0f;
-    banner->y = 90.0f;
+static inline void license_card_update_cabinet(LicenseCardModel *cabinet) {
+    cabinet->x = -160.0f;
+    cabinet->y = 90.0f;
     if (operation_page_frames_left > operation_page_duration_frames - 60) {
-        banner->scale = (operation_page_duration_frames - operation_page_frames_left) / 60.0f;
-        banner->scale *= banner->scale;
+        cabinet->scale = (operation_page_duration_frames - operation_page_frames_left) / 60.0f;
+        cabinet->scale *= cabinet->scale;
     } else {
-        banner->scale = 1.0f;
+        cabinet->scale = 1.0f;
     }
-    license_card_banner_blink = 0;
+    license_card_ax_exchange_blink = 0;
     if (operation_page_frames_left < operation_page_duration_frames - 90 && operation_page_frames_left > operation_page_duration_frames - 180 && operation_page_frames_left % 30 > 10) {
-        license_card_banner_blink = 1;
+        license_card_ax_exchange_blink = 1;
     }
 }
 
@@ -1901,15 +1901,15 @@ void license_card_show_page_ax_exchange(void) {
         base = bg_curve_eval(0.0f, license_card_ax_exchange_curves[0].count, license_card_ax_exchange_curves[0].keys);
         bg_curve_eval(0.0f, license_card_ax_exchange_curves[1].count, license_card_ax_exchange_curves[1].keys);
         bg_curve_eval(0.0f, license_card_ax_exchange_curves[2].count, license_card_ax_exchange_curves[2].keys);
-        license_card_ring_model.x = bg_curve_eval(curve_time, license_card_ax_exchange_curves[0].count, license_card_ax_exchange_curves[0].keys);
-        license_card_ring_model.y = bg_curve_eval(curve_time, license_card_ax_exchange_curves[1].count, license_card_ax_exchange_curves[1].keys);
-        license_card_ring_model.z = bg_curve_eval(curve_time, license_card_ax_exchange_curves[2].count, license_card_ax_exchange_curves[2].keys);
-        license_card_ring_model.scale = bg_curve_eval(curve_time, license_card_ax_exchange_curves[3].count, license_card_ax_exchange_curves[3].keys);
-        license_card_ring_model.x = base + 0.85 * (license_card_ring_model.x - base);
-        license_card_ring_model.y += 20.0f * curve_time;
+        license_card_memcard_model.x = bg_curve_eval(curve_time, license_card_ax_exchange_curves[0].count, license_card_ax_exchange_curves[0].keys);
+        license_card_memcard_model.y = bg_curve_eval(curve_time, license_card_ax_exchange_curves[1].count, license_card_ax_exchange_curves[1].keys);
+        license_card_memcard_model.z = bg_curve_eval(curve_time, license_card_ax_exchange_curves[2].count, license_card_ax_exchange_curves[2].keys);
+        license_card_memcard_model.scale = bg_curve_eval(curve_time, license_card_ax_exchange_curves[3].count, license_card_ax_exchange_curves[3].keys);
+        license_card_memcard_model.x = base + 0.85 * (license_card_memcard_model.x - base);
+        license_card_memcard_model.y += 20.0f * curve_time;
     }
 
-    license_card_update_banner(&license_card_logo_model);
+    license_card_update_cabinet(&license_card_cabinet_model);
 
     font_reset();
     if (main_language == LANGUAGE_JAPANESE) {
@@ -1965,9 +1965,9 @@ void license_card_show_page_machine_data(void) {
 void license_card_fade_to_internet_ranking(void) {
     if (operation_page_frames_left == operation_page_duration_frames / 2) {
         mem_util_set(&license_card_card, 0, sizeof(LicenseCardModel));
-        mem_util_set(&license_card_ring_model, 0, sizeof(LicenseCardModel));
+        mem_util_set(&license_card_memcard_model, 0, sizeof(LicenseCardModel));
         mem_util_set(&license_card_car_model, 0, sizeof(LicenseCardModel));
-        mem_util_set(&license_card_logo_model, 0, sizeof(LicenseCardModel));
+        mem_util_set(&license_card_cabinet_model, 0, sizeof(LicenseCardModel));
         camera_set_type(CAMERA_TYPE_LIVE, 0);
     }
     license_card_car_model.angle = game_frame_count * 512;
@@ -1977,9 +1977,9 @@ void license_card_fade_to_internet_ranking(void) {
 void license_card_fade_to_memcard(void) {
     if (operation_page_frames_left == operation_page_duration_frames / 2) {
         mem_util_set(&license_card_card, 0, sizeof(LicenseCardModel));
-        mem_util_set(&license_card_ring_model, 0, sizeof(LicenseCardModel));
+        mem_util_set(&license_card_memcard_model, 0, sizeof(LicenseCardModel));
         mem_util_set(&license_card_car_model, 0, sizeof(LicenseCardModel));
-        mem_util_set(&license_card_logo_model, 0, sizeof(LicenseCardModel));
+        mem_util_set(&license_card_cabinet_model, 0, sizeof(LicenseCardModel));
         camera_set_type(CAMERA_TYPE_LIVE, 0);
     }
     screen_fade_set_alpha(1.0f - (f32)PPC_FABS((f32)(operation_page_frames_left - operation_page_duration_frames / 2)) / (operation_page_duration_frames / 2));
@@ -2057,7 +2057,7 @@ void license_card_update_pages(void) {
         operation_page_duration_frames = 0;
         operation_page = -1;
     }
-    license_card_car_model.angle = license_card_card.angle = license_card_ring_model.angle = game_frame_count << 9;
+    license_card_car_model.angle = license_card_card.angle = license_card_memcard_model.angle = game_frame_count << 9;
     if (operation_page_frames_left > 0) {
         operation_page_frames_left--;
         idx = operation_page;
@@ -2127,9 +2127,9 @@ void OperationCardDisp(void *context) {
     void *booster;
     CarPart *car;
     AvModel *card;
-    AvModel *ring1;
-    AvModel *band;
-    AvModel *logo;
+    AvModel *memcard;
+    AvModel *circle;
+    AvModel *cabinet;
     f32 a;
     f32 b;
     f32 k;
@@ -2152,15 +2152,15 @@ void OperationCardDisp(void *context) {
         return;
     }
     if (main_language == LANGUAGE_JAPANESE) {
-        card = scene_models[SCENE_MODELS_OPERATION]->entries[8].model;
-        ring1 = scene_models[SCENE_MODELS_OPERATION]->entries[10].model;
-        logo = scene_models[SCENE_MODELS_OPERATION]->entries[7].model;
-        band = scene_models[SCENE_MODELS_OPERATION]->entries[9].model;
+        card = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_MAGCARD].model;
+        memcard = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_MEM_CARD].model;
+        cabinet = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_KYOUTAI].model;
+        circle = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_MARU].model;
     } else {
-        card = scene_models[SCENE_MODELS_OPERATION_US]->entries[8].model;
-        ring1 = scene_models[SCENE_MODELS_OPERATION_US]->entries[10].model;
-        logo = scene_models[SCENE_MODELS_OPERATION_US]->entries[7].model;
-        band = scene_models[SCENE_MODELS_OPERATION_US]->entries[9].model;
+        card = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_MAGCARD].model;
+        memcard = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_MEM_CARD].model;
+        cabinet = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_KYOUTAI].model;
+        circle = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_MARU].model;
     }
     GXGetProjectionv(projection);
     C_MTXOrtho(ortho, 0.0f, 448.0f, 0.0f, 640.0f, 0.0f, 100.0f);
@@ -2179,14 +2179,14 @@ void OperationCardDisp(void *context) {
     save_perspective();
     set_perspective(45.0f, get_aspect_ratio(), 0.001f, 100.0f);
     k = 0.01f / (240.0f / mathutil_tan(0x1000));
-    if (logo != 0) {
-        license_card_draw_model(&license_card_logo_model, logo, k, 1.5e-5f);
+    if (cabinet != 0) {
+        license_card_draw_model(&license_card_cabinet_model, cabinet, k, 1.5e-5f);
     }
     if (card != 0) {
         license_card_draw_model(&license_card_card, card, k, 6e-5f);
     }
-    if (ring1 != 0) {
-        license_card_draw_model(&license_card_ring_model, ring1, k, 5e-5f);
+    if (memcard != 0) {
+        license_card_draw_model(&license_card_memcard_model, memcard, k, 5e-5f);
     }
     if (license_card_parts_exchange_active != 0 && license_card_parts_exchange_frames <= 0) {
         car = license_card_car_b;
@@ -2213,14 +2213,14 @@ void OperationCardDisp(void *context) {
         objput_set_z_mode(1, GX_LEQUAL, 1);
         license_card_draw_machine(&license_card_car_model, car, k, &cockpit, &booster);
     }
-    if (band != 0) {
+    if (circle != 0) {
         k = 0.009f / (240.0f / mathutil_tan(0x1000));
         objput_set_z_mode(1, GX_ALWAYS, 1);
-        if (license_card_banner_blink != 0) {
-            license_card_draw_blinking_model(band, -177.0f, 108.0f, k);
+        if (license_card_ax_exchange_blink != 0) {
+            license_card_draw_blinking_model(circle, -177.0f, 108.0f, k);
         }
         if (license_card_variations_blink != 0) {
-            license_card_draw_blinking_model(band, -71.0f, 60.0f, k);
+            license_card_draw_blinking_model(circle, -71.0f, 60.0f, k);
         }
         objput_set_z_mode(1, GX_LEQUAL, 1);
     }
@@ -2300,9 +2300,9 @@ void operation_draw_pointer(s32 x, s32 y) {
 
     if ((main_language != LANGUAGE_JAPANESE || scene_models[SCENE_MODELS_OPERATION] != 0) && (main_language == LANGUAGE_JAPANESE || scene_models[SCENE_MODELS_OPERATION_US] != 0)) {
         if (main_language == LANGUAGE_JAPANESE) {
-            model = scene_models[SCENE_MODELS_OPERATION]->entries[1].model;
+            model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_ARROW].model;
         } else {
-            model = scene_models[SCENE_MODELS_OPERATION_US]->entries[1].model;
+            model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_ARROW].model;
         }
         objput_set_z_mode(1, GX_ALWAYS, 1);
         scale = 0.03f / (240.0f / mathutil_tan(0x1000));

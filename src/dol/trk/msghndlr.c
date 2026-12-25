@@ -20,7 +20,6 @@ typedef struct TRKReplyBuffer {
 
 #if VERSION == VERSION_PAL
 /* The PAL SDK's debugger also reads and writes audio RAM, which needs a 32-byte aligned buffer. */
-extern DSError TRKTargetAccessARAM(uintptr_t data, u32 start, u32 *length, BOOL read);
 #define MEMORY_BUFFER(name) u8 name[0x820] __attribute__((aligned(32)))
 #else
 #define MEMORY_BUFFER(name) u8 name[0x800]

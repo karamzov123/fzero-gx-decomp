@@ -1681,14 +1681,14 @@ static inline int rob_test_step_part_motion(Rob *rob, RobSlot *slot, s32 step) {
 void rob_test_exec(Rob *rob) {
     MotaPose first_channel_keys;
     s32 step;
-    s32 id148;
-    s32 id168;
+    s32 body_motion;
+    s32 right_hand_motion;
     u32 i;
     MotaPose other_channel_keys;
     char buf[0x40];
     RobSlot *slot;
     u16 ids[20];
-    s32 id188;
+    s32 left_hand_motion;
     s32 lines;
     CameraState *cam;
     s32 cur;
@@ -1913,21 +1913,21 @@ void rob_test_exec(Rob *rob) {
         part4_motion_id = 0;
         part5_motion_id = 0;
         part3_motion_id = 0;
-        id188 = 0;
-        id168 = 0;
-        id148 = 0;
+        left_hand_motion = 0;
+        right_hand_motion = 0;
+        body_motion = 0;
         for (i = 0; i < 20; i++) {
             ids[i] = 0;
         }
         if (same) {
             if (rob->slots[ROB_BODY].skeleton != NULL && rob->slots[ROB_BODY].motions != NULL) {
-                id148 = rob->slots[ROB_BODY].motion;
+                body_motion = rob->slots[ROB_BODY].motion;
             }
             if (rob->slots[ROB_HAND_R].skeleton != NULL && rob->slots[ROB_HAND_R].motions != NULL) {
-                id168 = rob->slots[ROB_HAND_R].motion;
+                right_hand_motion = rob->slots[ROB_HAND_R].motion;
             }
             if (rob->slots[ROB_HAND_L].skeleton != NULL && rob->slots[ROB_HAND_L].motions != NULL) {
-                id188 = rob->slots[ROB_HAND_L].motion;
+                left_hand_motion = rob->slots[ROB_HAND_L].motion;
             }
             if (rob->slots[ROB_FACE].skeleton != NULL && rob->slots[ROB_FACE].motions != NULL) {
                 part3_motion_id = rob->slots[ROB_FACE].motion;
@@ -1947,9 +1947,9 @@ void rob_test_exec(Rob *rob) {
         rob_free(rob);
         rob_load(rob, rob_test_chara_id, ROB_ALL_LODS, ROB_ALL_COLORS);
         if (same) {
-            rob_set_slot_motion(rob, ROB_BODY, id148);
-            rob_set_slot_motion(rob, ROB_HAND_R, id168);
-            rob_set_slot_motion(rob, ROB_HAND_L, id188);
+            rob_set_slot_motion(rob, ROB_BODY, body_motion);
+            rob_set_slot_motion(rob, ROB_HAND_R, right_hand_motion);
+            rob_set_slot_motion(rob, ROB_HAND_L, left_hand_motion);
             rob_set_slot_motion(rob, ROB_FACE, part3_motion_id);
             rob_set_slot_motion(rob, ROB_LIP, part4_motion_id);
             rob_set_slot_motion(rob, ROB_EYE, part5_motion_id);
@@ -2036,9 +2036,9 @@ void rob_test_exec_list_play(Rob *rob) {
     s32 move;
     s32 step;
     u32 i;
-    u32 id148;
-    u32 id168;
-    u32 id188;
+    u32 body_motion;
+    u32 right_hand_motion;
+    u32 left_hand_motion;
     u32 part3_motion_id;
     u32 part5_motion_id;
     u32 part4_motion_id;
@@ -2161,18 +2161,18 @@ void rob_test_exec_list_play(Rob *rob) {
         part4_motion_id = 0;
         part5_motion_id = 0;
         part3_motion_id = 0;
-        id188 = 0;
-        id168 = 0;
-        id148 = 0;
+        left_hand_motion = 0;
+        right_hand_motion = 0;
+        body_motion = 0;
         if (same_character) {
             if (rob->slots[ROB_BODY].skeleton != NULL && rob->slots[ROB_BODY].motions != NULL) {
-                id148 = rob->slots[ROB_BODY].motion;
+                body_motion = rob->slots[ROB_BODY].motion;
             }
             if (rob->slots[ROB_HAND_R].skeleton != NULL && rob->slots[ROB_HAND_R].motions != NULL) {
-                id168 = rob->slots[ROB_HAND_R].motion;
+                right_hand_motion = rob->slots[ROB_HAND_R].motion;
             }
             if (rob->slots[ROB_HAND_L].skeleton != NULL && rob->slots[ROB_HAND_L].motions != NULL) {
-                id188 = rob->slots[ROB_HAND_L].motion;
+                left_hand_motion = rob->slots[ROB_HAND_L].motion;
             }
             if (rob->slots[ROB_FACE].skeleton != NULL && rob->slots[ROB_FACE].motions != NULL) {
                 part3_motion_id = rob->slots[ROB_FACE].motion;
@@ -2192,9 +2192,9 @@ void rob_test_exec_list_play(Rob *rob) {
         rob_free(rob);
         rob_load(rob, rob_test_chara_id, ROB_ALL_LODS, ROB_ALL_COLORS);
         if (same_character) {
-            rob_set_slot_motion(rob, ROB_BODY, id148);
-            rob_set_slot_motion(rob, ROB_HAND_R, id168);
-            rob_set_slot_motion(rob, ROB_HAND_L, id188);
+            rob_set_slot_motion(rob, ROB_BODY, body_motion);
+            rob_set_slot_motion(rob, ROB_HAND_R, right_hand_motion);
+            rob_set_slot_motion(rob, ROB_HAND_L, left_hand_motion);
             rob_set_slot_motion(rob, ROB_FACE, part3_motion_id);
             rob_set_slot_motion(rob, ROB_LIP, part4_motion_id);
             rob_set_slot_motion(rob, ROB_EYE, part5_motion_id);

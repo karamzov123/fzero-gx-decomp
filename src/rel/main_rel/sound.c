@@ -95,36 +95,22 @@ typedef struct ADX_AMP ADX_AMP;
 
 typedef struct LSCObject LSCObject;
 
-extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
-extern void ADXGC_SetupDvdFs(u32 *p);
 extern void sound_snd_error_callback(void);
 extern void sound_command_callback(void);
 extern void sound_send_system_command(u32 bank, u32 command, s32 command_value);
 extern void AXRegisterCallback(void (*callback)(void));
-extern void ADXT_Init(void);
-extern void ADXT_SetOutputMono(s32 value);
-extern void ADXT_EntryErrFunc(void (*callback)(void *object, const char *message), void *object);
 extern void sound_send_track_command(s32, u32, s32);
 extern void sound_play_course_out_se(s32 value);
 extern s8 car_get_kind(s8 index);
-extern int ADXT_GetStat(ADXTHandle *adxt);
-extern s32 ADXT_GetStatPause(ADXTHandle *object);
-extern void ADXT_Pause(ADXTHandle *handle, s32 paused);
 #ifdef __MWERKS__
 #else
 #endif
 extern void sound_stream_fade_update(void);
-extern void ADXM_ExecMain(void);
 extern void sound_system_restart(void);
 #if VERSION == VERSION_PAL
 extern s32 sound_bank_area_sizes[16];
 extern s32 sound_wave_area_sizes[16];
 #endif
-extern void ADXT_SetOutVol(ADXTHandle *adxt, s32 volume);
-extern void ADXT_Stop(ADXTHandle *handle);
-extern void ADXT_Destroy(ADXTHandle *adxt);
-extern void ADXT_Finish(void);
-extern void ADXM_ShutdownThrd(void);
 extern void sound_load_mode_bank(void);
 extern void sound_update_car_landing_se(void);
 extern void sound_update_car_pit_and_brake_sounds(void);
@@ -144,7 +130,6 @@ extern f32 car_get_speed(s32 index);
 #include "game/part_info.h"
 extern CarBody *car_get_body(s32 index);
 extern void sound_stop_car_loop_sounds(void);
-extern s32 ADXT_GetOutVol(ADXTHandle *adxt);
 extern u32 car_get_flags2(u32 index);
 extern void car_get_pos(s32 index, Vec3 *out);
 extern void car_get_prev_pos(int index, Vec3 *out);

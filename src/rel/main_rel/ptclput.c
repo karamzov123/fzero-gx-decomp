@@ -133,7 +133,7 @@ void ptclput_draw(void) {
     gxutil_set_fog_enable(0);
     gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_CLEAR);
     if (ptclput_entry_count != 0) {
-        model = effect_models->entries[EFFECT_MODEL_20].model;
+        model = effect_models->entries[EFFECT_MODEL_CIR_GRAD_C_R1S1].model;
         gx_cache_load_tex_obj(model->textureObjects, GX_TEXMAP0);
     }
     for (i = 0; i < ptclput_entry_count; i++) {

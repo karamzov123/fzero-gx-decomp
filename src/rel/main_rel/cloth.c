@@ -210,7 +210,7 @@ void cloth_disp_task(void *context) {
     mathutil_mtxA_translate(&cam->at);
     mathutil_mtxA_scale_uniform(0.5f);
     gxutil_load_pos_nrm_mtxA();
-    objput_draw_model_immediate(common_models->entries[4].model);
+    objput_draw_model_immediate(common_models->entries[COMMON_MODEL_COLI_SPHERE].model);
     mathutil_mtxA_from_mtxB();
     gxutil_load_pos_nrm_mtxA();
     objput_draw_model_immediate(model);

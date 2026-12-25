@@ -1066,19 +1066,19 @@ void sels_free_player_robs(Rob *objs, Rob (*subObjs)[2], u32 rob_lod_mask, TaskM
 typedef unsigned short u16;
 
 static inline u32 sels_pick_rob_motion(s16 slot, Rob *car, const char **names, u32 index, RaceSelect *mgr) {
-    u8 table8[8] = { 0, 0, 0, 1, 0, 0, 0, 2 };
-    u8 table3[3] = { 1, 0, 2 };
+    u8 motion_order[8] = { 0, 0, 0, 1, 0, 0, 0, 2 };
+    u8 ax_motion_order[3] = { 1, 0, 2 };
     u32 cnt;
     if ((u8)index == 1) {
         index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[0]);
     } else {
         do {
             if (mgr->flags & SELECT_AX) {
-                index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[table3[sels_wait_motion_step[slot] % 3]]);
+                index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[ax_motion_order[sels_wait_motion_step[slot] % 3]]);
                 cnt = sels_wait_motion_step[slot] + 1;
                 sels_wait_motion_step[slot] = (cnt > 3) ? 0 : cnt;
             } else {
-                index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[table8[sels_wait_motion_step[slot] % 8]]);
+                index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[motion_order[sels_wait_motion_step[slot] % 8]]);
                 cnt = sels_wait_motion_step[slot] + 1;
                 sels_wait_motion_step[slot] = (cnt > 8) ? 0 : cnt;
             }

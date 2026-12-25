@@ -1,3 +1,4 @@
+#include "rel/main_rel/motasglist_b_api.h"
 #include "game/car_id.h"
 #include "game/main_rel/car_flags.h"
 #include "game/float_constants.h"
@@ -55,7 +56,6 @@ extern void driver_update_torso(Driver *driver, CarBody *veh);
 extern void driver_update_head(Driver *driver, CarBody *veh);
 extern void mathutil_mtxA_to_euler_zyx(void *self);
 extern void driver_update_arm(Driver *obj, CarBody *body, s32 side);
-extern void skl_set_mtxA_rot_from_x_axis(Vec3 *dir);
 
 DriverJointIds driver_joint_ids = {0x00, 0x01, 0x05, 0x07, 0x08, 0x0C, 0x0D, 0x10, 0x12, 0x17};
 

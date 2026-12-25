@@ -1189,7 +1189,7 @@ void effect_draw_carstab_srip01(EffectObject *effect) {
     f32 len;
     f32 t;
 
-    model = EFFECT_MODEL(EFFECT_MODEL_18);
+    model = EFFECT_MODEL(EFFECT_MODEL_CIR_GRAD_B_R2S1);
     mathutil_mtxA_from_mtxB_translate(&effect->pos);
     mathutil_mtxA_rotate_y(effect->rot.y);
     mathutil_mtxA_rotate_x(effect->rot.x);
@@ -1477,7 +1477,7 @@ void effect_update_rocket_start_e3scn(EffectObject *effect) {
     spawn.car_index = effect->car_index;
     spawn.type = ET_RSTART_E3SCN_RING;
     spawn.view_count_mask = DRAWN_IN_ANY_VIEWS;
-    spawn.model = EFFECT_MODEL(EFFECT_MODEL_36);
+    spawn.model = EFFECT_MODEL(EFFECT_MODEL_RING_C);
     spawn.pos = new_pos;
     spawn.per_type_vec_a = effect->per_type_vec_a;
     spawn.vel.x = dx;
@@ -1539,7 +1539,7 @@ void effect_update_rstart_e3scn_ptcl(EffectObject *effect) {
     spawn.car_index = effect->car_index;
     spawn.type = ET_RSTART_E3SCN_PTCLFRAG;
     spawn.view_count_mask = DRAWN_IN_ANY_VIEWS;
-    spawn.model = EFFECT_MODEL(EFFECT_MODEL_14);
+    spawn.model = EFFECT_MODEL(EFFECT_MODEL_CIR_GRAD_A_R1S1);
     spawn.pos = effect->pos;
     spawn.vel.x = 0.5f * effect->vel.x;
     spawn.vel.y = 0.5f * effect->vel.y;
@@ -1723,7 +1723,7 @@ void effect_draw_rstart_e3scn_ring(EffectObject *effect)
     if (test_sphere_in_frustum(&child->center, effect->scale) == 0) {
         return;
     }
-    entity = EFFECT_MODEL(EFFECT_MODEL_14);
+    entity = EFFECT_MODEL(EFFECT_MODEL_CIR_GRAD_A_R1S1);
     mathutil_mtxA_set_3x3_identity();
     model_scale = effect->scale / entity->radius;
     mathutil_mtxA_scale_uniform(model_scale * t);
@@ -2909,7 +2909,7 @@ void effect_draw_car_thunder02_node(OrdTblNode *node) {
     seed *= 0x41C64E6D;
     seed += 12345;
     random = ((seed >> 16) & 0x7FFF) / 32767.0f;
-    model = EFFECT_MODEL(EFFECT_MODEL_20);
+    model = EFFECT_MODEL(EFFECT_MODEL_CIR_GRAD_C_R1S1);
     base = 0.25f * effect->intensity;
     effect_rand_seed = seed;
     radius = 1.0f + base;
@@ -2955,7 +2955,7 @@ void effect_draw_car_thunder02_node(OrdTblNode *node) {
         bg_draw_sprite(&sprite);
     }
     if (effect->per_type_state == 1) {
-        quad_model = EFFECT_MODEL(EFFECT_MODEL_36);
+        quad_model = EFFECT_MODEL(EFFECT_MODEL_RING_C);
         mathutil_mtxA_from_mtxB_translate(&car_pos);
         mathutil_mtxA_set_3x3_rotate_y(effect->rot.y);
         mathutil_mtxA_rotate_x(effect->rot.x);
@@ -3097,7 +3097,7 @@ void effect_draw_car_thunder03(EffectObject *effect) {
     }
 
     pos = effect->pos;
-    model = EFFECT_MODEL(EFFECT_MODEL_36);
+    model = EFFECT_MODEL(EFFECT_MODEL_RING_C);
     mathutil_mtxA_from_mtxB_translate(&car_pos);
     mathutil_mtxA_set_3x3_rotate_y(effect->rot.y);
     mathutil_mtxA_rotate_x(effect->rot.x);
@@ -3113,7 +3113,7 @@ void effect_draw_car_thunder03(EffectObject *effect) {
     data.cull_radius = size;
     ptclput_add_quad(&data, model);
 
-    glow = EFFECT_MODEL(EFFECT_MODEL_20);
+    glow = EFFECT_MODEL(EFFECT_MODEL_CIR_GRAD_C_R1S1);
     base = 0.1f * effect->intensity;
     radius = 1.0f + base;
     half = 0.5f * base;
@@ -3983,7 +3983,7 @@ int effect_init_hboard_plane_impl(EffectObject *obj) {
     value = (random >> 16) & 0x7fff;
     obj->rot_vel.x = 4096.0f * (value / 32767.0f - 0.5f);
 
-    obj->model = EFFECT_MODEL(EFFECT_MODEL_38);
+    obj->model = EFFECT_MODEL(EFFECT_MODEL_RING_D_R1S1);
     return 1;
 }
 /* fzgx:end effect_init_hboard_plane_impl */
@@ -4722,7 +4722,7 @@ void effect_draw_car_spin_atk_node(OrdTblNode *node) {
         base_size = tenth * effect->intensity;
         trail_ratio = i / effect->per_type_int;
         faded_size = base_size * (unit - trail_ratio);
-        model = EFFECT_MODEL(EFFECT_MODEL_14);
+        model = EFFECT_MODEL(EFFECT_MODEL_CIR_GRAD_A_R1S1);
         seed = effect_rand_seed * rand_mul + 12345;
         random = (seed >> 16) & 0x7FFF;
         effect_rand_seed = seed;
@@ -5279,7 +5279,7 @@ void effect_draw_car_break_ball_node(OrdTblNode *node) {
     if (lod >= 3 && owner->camera_slot == -1) {
         return;
     }
-    model = EFFECT_MODEL(EFFECT_MODEL_36);
+    model = EFFECT_MODEL(EFFECT_MODEL_RING_C);
     mathutil_mtxA_from_mtxB_translate(&effect_pos);
     mathutil_mtxA_set_3x3_rotate_y(object->rot.y);
     mathutil_mtxA_rotate_x(object->rot.x);
@@ -5404,7 +5404,7 @@ void effect_draw_car_break_ball_bomb_node(OrdTblNode *event) {
     u8 b;
 
     effect = ((EffectNode *)event)->effect;
-    model = EFFECT_MODEL(EFFECT_MODEL_21);
+    model = EFFECT_MODEL(EFFECT_MODEL_CIR_GRAD_C_R2S1);
     base = 0.1f * effect->intensity;
     brightness = 255.0f * ((0.125f + (0.5f * base)) * (1.0f + EFFECT_RAND01()));
 
@@ -5605,7 +5605,7 @@ void effect_draw_car_ufo(EffectObject *this)
     alpha = (this->timer < 0x14) ? 0.05f * this->timer : 1.0f;
     mathutil_mtxA_from_translate_xyz(((game_frame_count % 30)) / 29.0f, 0.0f, 0.0f);
     mathutil_mtxA_to_mtx(buf);
-    model = EFFECT_MODEL(EFFECT_MODEL_62);
+    model = EFFECT_MODEL(EFFECT_MODEL_RESQ);
     mathutil_mtxA_from_mtxB_translate(&this->pos);
     mathutil_mtxA_mult_right(sub->body_mtx);
     mathutil_mtxA_rotate_y(this->rot.y);
@@ -5725,7 +5725,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
             effect.car_index = ctrl->car_index;
             effect.type = ET_CAR_BREAK_SMOKE;
             effect.view_count_mask = DRAWN_IN_ANY_VIEWS;
-            effect.model = EFFECT_MODEL(EFFECT_MODEL_41);
+            effect.model = EFFECT_MODEL(EFFECT_MODEL_SMOKE_D);
             effect.color.x = 255.0f;
             effect.color.y = 102.0f;
             effect.color.z = 0.0f;
@@ -5762,7 +5762,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
         memset(&effect, 0, sizeof(EffectObject));
         effect.type = ET_CAR_HITMARK2;
         effect.view_count_mask = DRAWN_IN_ANY_VIEWS;
-        effect.model = EFFECT_MODEL(EFFECT_MODEL_45);
+        effect.model = EFFECT_MODEL(EFFECT_MODEL_SMOKE_HI_CONT_A_R4S1);
         effect.pos.x = spawn_pos.x + (0.20000000298023224 * (EFFECT_RAND01() - 0.5));
         effect.pos.y = spawn_pos.y + (0.20000000298023224 * (EFFECT_RAND01() - 0.5));
         effect.pos.z = spawn_pos.z + (0.20000000298023224 * (EFFECT_RAND01() - 0.5));
@@ -5848,7 +5848,7 @@ void effect_draw_car_bomb_ctrl(EffectObject *effect) {
     AvModel *model;
     EffectObject *t = effect;
 
-    model = EFFECT_MODEL(EFFECT_MODEL_45);
+    model = EFFECT_MODEL(EFFECT_MODEL_SMOKE_HI_CONT_A_R4S1);
     offset = t->scale;
     mathutil_mtxA_from_mtxB_translate(&t->pos);
     mathutil_mtxA_set_3x3_identity();
@@ -5924,7 +5924,7 @@ void effect_draw_car_dirt(EffectObject *obj) {
     f32 s;
     AvModel *model;
 
-    model = EFFECT_MODEL(EFFECT_MODEL_36);
+    model = EFFECT_MODEL(EFFECT_MODEL_RING_C);
     car_get_body_mtx(obj->car_index, body_mtx);
     mathutil_mtxA_from_mtxB_translate(&obj->pos);
     mathutil_mtxA_mult_right(body_mtx);
@@ -5984,7 +5984,7 @@ void effect_update_car_bomb_missile(EffectObject *effect) {
     spawn.car_index = effect->car_index;
     spawn.type = ET_CAR_BOMB_MISSILE_SMOKE;
     spawn.view_count_mask = DRAWN_IN_ANY_VIEWS;
-    spawn.model = EFFECT_MODEL(EFFECT_MODEL_41);
+    spawn.model = EFFECT_MODEL(EFFECT_MODEL_SMOKE_D);
     for (i = 1; i > 0; i--) {
         spawn.pos = effect->pos;
         spawn.vel = effect->vel;
@@ -6024,7 +6024,7 @@ void effect_draw_car_bomb_missile(EffectObject *effect) {
     AvModel *model;
     EffectObject *t = effect;
 
-    model = EFFECT_MODEL(EFFECT_MODEL_10);
+    model = EFFECT_MODEL(EFFECT_MODEL_BAK_A_R4S1);
     offset = 0.3f * t->intensity;
     mathutil_mtxA_from_mtxB_translate(&t->pos);
     mathutil_mtxA_set_3x3_identity();

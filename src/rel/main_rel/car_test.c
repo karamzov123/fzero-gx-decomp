@@ -857,7 +857,7 @@ void car_test_update_lights(void) {
         mathutil_mtxA_translate(&v);
         gxutil_load_pos_nrm_mtxA();
         if (av_system_flags & AV_SYSTEM_EXTRA_MEM) {
-            av_disp_draw_model(common_models->entries[4].model);
+            av_disp_draw_model(common_models->entries[COMMON_MODEL_COLI_SPHERE].model);
         }
         /* a 20-point circle about each axis, closed by repeating the first point */
         for (i = 0; i < 20; i++) {

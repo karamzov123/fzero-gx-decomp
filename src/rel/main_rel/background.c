@@ -1641,7 +1641,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
         }
         model = model;
         if ((objects->flags & OBJECT_MINE_SPENT) != 0)
-            model = scene_models[SCENE_MODELS_RACE]->entries[32].model;
+            model = scene_models[SCENE_MODELS_RACE]->entries[RACE_MODEL_MINE01_MINE_BROKEN].model;
         if (model == 0) continue;
         draw_alpha = (f32)(draw_alpha * (1.0 - objects->transparency));
         if ((objects->flags & OBJECT_TOWARD_VIEW) != 0)

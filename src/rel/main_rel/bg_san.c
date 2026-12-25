@@ -376,7 +376,7 @@ void bg_san_draw_dust_particle(OrdTblNode *node) {
     AvModel *model;
 
     src = ((BgSanDustNode *)node)->dust;
-    model = effect_models->entries[EFFECT_MODEL_46].model;
+    model = effect_models->entries[EFFECT_MODEL_SMOKE_HI_CONT_B].model;
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_tf_point(&src->pos, &pos);
     mathutil_mtxA_from_translate(&pos);
@@ -657,7 +657,7 @@ void bg_san_draw_sand_cloud(OrdTblNode *node) {
     s16 fade;
 
     env = current_background.work;
-    scene = effect_models->entries[EFFECT_MODEL_46].model;
+    scene = effect_models->entries[EFFECT_MODEL_SMOKE_HI_CONT_B].model;
     src = ((BgSanSandCloudNode *)node)->cloud;
 
     mathutil_mtxA_from_mtxB();

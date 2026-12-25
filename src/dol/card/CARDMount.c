@@ -1,3 +1,4 @@
+#include "dolphin/os/OSRtc.h"
 #include "dolphin/os/OSAlarm.h"
 #include "dolphin/dsp.h"
 #include "dolphin/os/OSInterrupt.h"
@@ -12,7 +13,6 @@
 
 extern CARDControl __CARDBlock[2];
 
-extern OSSramEx *__OSLockSramEx();
 
 
 static u32 card_sector_size_table[8] = {

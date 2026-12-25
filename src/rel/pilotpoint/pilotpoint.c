@@ -423,7 +423,7 @@ s32 pilotpoint_result_frame = 0;
 s32 pilotpoint_result_row_y = 0;
 s32 pilotpoint_result_row_count = 0;
 void *pilotpoint_light_buffer = 0;
-AvModel *pilotpoint_machine_get_ring_model = NULL;
+AvModel *pilotpoint_machine_get_memcard_model = NULL;
 TaskManager *pilotpoint_calc_event_manager;
 TaskManager *pilotpoint_disp_event_manager;
 s32 pilotpoint_prepare_frame_width;
@@ -579,32 +579,18 @@ void pilotpoint_prepare_init(void) {
 /* fzgx:end pilotpoint_prepare_init */
 
 /* fzgx:begin pilotpoint_prepare_main */
+static inline void pilotpoint_draw_square(FontDrawPacket *packet, f32 x, f32 y, f32 size) {
+    packet->x = x;
+    packet->y = y;
+    sprite_draw_nine_slice(packet, size, size, 8.0f, 8.0f);
+}
+
 void pilotpoint_prepare_main(void) {
     f32 label_y;
     f32 label_x;
     f32 alpha;
-    f32 middle_corner;
-    f32 title_corner;
-    f32 lower_corner;
-    f32 bottom_corner;
     f64 fade_length;
     f32 max_alpha;
-    f32 left_size_1;
-    f32 left_size_2;
-    f32 left_size_3;
-    f32 left_size_4;
-    f32 left_size_5;
-    f32 left_size_6;
-    f32 left_size_7;
-    f32 left_size_8;
-    f32 right_size_1;
-    f32 right_size_2;
-    f32 right_size_3;
-    f32 right_size_4;
-    f32 right_size_5;
-    f32 right_size_6;
-    f32 wide_corner;
-    f32 right_size_8;
     FontDrawPacket packet;
 
     SelS_DispPolygonBG(NULL);
@@ -634,20 +620,16 @@ void pilotpoint_prepare_main(void) {
     }
     packet.x = 320.0f;
     packet.y = 216.0f;
-    middle_corner = 8.0f;
-    sprite_draw_nine_slice(&packet, pilotpoint_prepare_frame_width, pilotpoint_prepare_frame_height, middle_corner, middle_corner);
+    sprite_draw_nine_slice(&packet, pilotpoint_prepare_frame_width, pilotpoint_prepare_frame_height, 8.0f, 8.0f);
     packet.x = 320.0f;
     packet.y = 96.0f;
-    title_corner = 8.0f;
-    sprite_draw_nine_slice(&packet, pilotpoint_prepare_frame_width, 38.0f, title_corner, title_corner);
+    sprite_draw_nine_slice(&packet, pilotpoint_prepare_frame_width, 38.0f, 8.0f, 8.0f);
     packet.x = 320.0f;
     packet.y = 336.0f;
-    lower_corner = 8.0f;
-    sprite_draw_nine_slice(&packet, pilotpoint_prepare_frame_width, 38.0f, lower_corner, lower_corner);
+    sprite_draw_nine_slice(&packet, pilotpoint_prepare_frame_width, 38.0f, 8.0f, 8.0f);
     packet.x = 320.0f;
     packet.y = 380.0f;
-    bottom_corner = 8.0f;
-    sprite_draw_nine_slice(&packet, pilotpoint_prepare_frame_width, 38.0f, bottom_corner, bottom_corner);
+    sprite_draw_nine_slice(&packet, pilotpoint_prepare_frame_width, 38.0f, 8.0f, 8.0f);
     if (pilotpoint_prepare_frame_width == 396 && pilotpoint_prepare_frame_height == 190) {
         fade_length = 12.0;
         max_alpha = 1.0f;
@@ -657,70 +639,24 @@ void pilotpoint_prepare_main(void) {
             alpha = max_alpha;
         }
         packet.alpha = alpha;
-        packet.x = 99.0f;
-        packet.y = 96.0f;
-        left_size_1 = 30.0f;
-        sprite_draw_nine_slice(&packet, left_size_1, left_size_1, 8.0f, 8.0f);
-        packet.x = 99.0f;
-        packet.y = 140.0f;
-        left_size_2 = 30.0f;
-        sprite_draw_nine_slice(&packet, left_size_2, left_size_2, 8.0f, 8.0f);
-        packet.x = 99.0f;
-        packet.y = 178.0f;
-        left_size_3 = 30.0f;
-        sprite_draw_nine_slice(&packet, left_size_3, left_size_3, 8.0f, 8.0f);
-        packet.x = 99.0f;
-        packet.y = 216.0f;
-        left_size_4 = 30.0f;
-        sprite_draw_nine_slice(&packet, left_size_4, left_size_4, 8.0f, 8.0f);
-        packet.x = 99.0f;
-        packet.y = 254.0f;
-        left_size_5 = 30.0f;
-        sprite_draw_nine_slice(&packet, left_size_5, left_size_5, 8.0f, 8.0f);
-        packet.x = 99.0f;
-        packet.y = 292.0f;
-        left_size_6 = 30.0f;
-        sprite_draw_nine_slice(&packet, left_size_6, left_size_6, 8.0f, 8.0f);
-        packet.x = 99.0f;
-        packet.y = 336.0f;
-        left_size_7 = 30.0f;
-        sprite_draw_nine_slice(&packet, left_size_7, left_size_7, 8.0f, 8.0f);
-        packet.x = 99.0f;
-        packet.y = 380.0f;
-        left_size_8 = 30.0f;
-        sprite_draw_nine_slice(&packet, left_size_8, left_size_8, 8.0f, 8.0f);
-        packet.x = 541.0f;
-        packet.y = 96.0f;
-        right_size_1 = 30.0f;
-        sprite_draw_nine_slice(&packet, right_size_1, right_size_1, 8.0f, 8.0f);
-        packet.x = 541.0f;
-        packet.y = 140.0f;
-        right_size_2 = 30.0f;
-        sprite_draw_nine_slice(&packet, right_size_2, right_size_2, 8.0f, 8.0f);
-        packet.x = 541.0f;
-        packet.y = 178.0f;
-        right_size_3 = 30.0f;
-        sprite_draw_nine_slice(&packet, right_size_3, right_size_3, 8.0f, 8.0f);
-        packet.x = 541.0f;
-        packet.y = 216.0f;
-        right_size_4 = 30.0f;
-        sprite_draw_nine_slice(&packet, right_size_4, right_size_4, 8.0f, 8.0f);
-        packet.x = 541.0f;
-        packet.y = 254.0f;
-        right_size_5 = 30.0f;
-        sprite_draw_nine_slice(&packet, right_size_5, right_size_5, 8.0f, 8.0f);
-        packet.x = 541.0f;
-        packet.y = 292.0f;
-        right_size_6 = 30.0f;
-        sprite_draw_nine_slice(&packet, right_size_6, right_size_6, 8.0f, 8.0f);
+        pilotpoint_draw_square(&packet, 99.0f, 96.0f, 30.0f);
+        pilotpoint_draw_square(&packet, 99.0f, 140.0f, 30.0f);
+        pilotpoint_draw_square(&packet, 99.0f, 178.0f, 30.0f);
+        pilotpoint_draw_square(&packet, 99.0f, 216.0f, 30.0f);
+        pilotpoint_draw_square(&packet, 99.0f, 254.0f, 30.0f);
+        pilotpoint_draw_square(&packet, 99.0f, 292.0f, 30.0f);
+        pilotpoint_draw_square(&packet, 99.0f, 336.0f, 30.0f);
+        pilotpoint_draw_square(&packet, 99.0f, 380.0f, 30.0f);
+        pilotpoint_draw_square(&packet, 541.0f, 96.0f, 30.0f);
+        pilotpoint_draw_square(&packet, 541.0f, 140.0f, 30.0f);
+        pilotpoint_draw_square(&packet, 541.0f, 178.0f, 30.0f);
+        pilotpoint_draw_square(&packet, 541.0f, 216.0f, 30.0f);
+        pilotpoint_draw_square(&packet, 541.0f, 254.0f, 30.0f);
+        pilotpoint_draw_square(&packet, 541.0f, 292.0f, 30.0f);
         packet.x = 575.0f;
         packet.y = 336.0f;
-        wide_corner = 8.0f;
-        sprite_draw_nine_slice(&packet, 98.0f, 42.0f, wide_corner, wide_corner);
-        packet.x = 541.0f;
-        packet.y = 380.0f;
-        right_size_8 = 30.0f;
-        sprite_draw_nine_slice(&packet, right_size_8, right_size_8, 8.0f, 8.0f);
+        sprite_draw_nine_slice(&packet, 98.0f, 42.0f, 8.0f, 8.0f);
+        pilotpoint_draw_square(&packet, 541.0f, 380.0f, 30.0f);
         pilotpoint_prepare_fade_timer--;
     }
     if (pilotpoint_submode_timer < 0) {
@@ -3227,12 +3163,12 @@ void pilotpoint_machine_get_init(void) {
     if (main_language == LANGUAGE_JAPANESE) {
         scene_models_load(SCENE_MODELS_OPERATION);
         if (scene_models[SCENE_MODELS_OPERATION] != NULL) {
-            pilotpoint_machine_get_ring_model = scene_models[SCENE_MODELS_OPERATION]->entries[10].model;
+            pilotpoint_machine_get_memcard_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_MEM_CARD].model;
         }
     } else {
         scene_models_load(SCENE_MODELS_OPERATION_US);
         if (scene_models[SCENE_MODELS_OPERATION_US] != NULL) {
-            pilotpoint_machine_get_ring_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[10].model;
+            pilotpoint_machine_get_memcard_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_MEM_CARD].model;
         }
     }
 }
@@ -3311,7 +3247,7 @@ const GXColor pilotpoint_unused_color_teal = {0x00, 0x80, 0x80, 0xFF};
     mathutil_mtxA_translate(v); \
     mathutil_mtxA_scale_uniform(scale); \
     gxutil_load_pos_nrm_mtxA(); \
-    objput_draw_model_immediate(pilotpoint_machine_get_ring_model); \
+    objput_draw_model_immediate(pilotpoint_machine_get_memcard_model); \
     objput_set_z_mode(1, GX_LEQUAL, 1); \
     restore_perspective()
 
@@ -3596,7 +3532,7 @@ void pilotpoint_machine_get_main(void) {
             gxutil_load_pos_nrm_mtxA();
             objput_set_add_color(0.5f * wave, 0.5f * wave, 0.5f * wave, 0.0f);
             objput_set_alpha(1.0f - 0.2f * wave);
-            objput_draw_model_immediate(pilotpoint_machine_get_ring_model);
+            objput_draw_model_immediate(pilotpoint_machine_get_memcard_model);
             objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
             objput_set_z_mode(1, GX_LEQUAL, 1);
             restore_perspective();

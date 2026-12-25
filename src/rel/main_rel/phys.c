@@ -247,7 +247,7 @@ static inline void draw_vec(Vec3 *v, s16 *angles) {
         scale = phys_dir_scale(len);
         mathutil_mtxA_scale_xyz(1.0f, 1.0f, scale);
         gxutil_load_pos_nrm_mtxA();
-        objput_draw_model_immediate(common_models->entries[7].model);
+        objput_draw_model_immediate(common_models->entries[COMMON_MODEL_MINUS_Z_VECTOR].model);
     }
 }
 
@@ -265,10 +265,10 @@ void phys_draw_hit_vecs(PhysObj *obj) {
     Vec3 velocity_along;
     Vec3 momentum_across;
     Vec3 momentum_along;
-    s16 angles1[3];
-    s16 angles2[3];
-    s16 angles3[3];
-    s16 angles4[3];
+    s16 velocity_along_angles[3];
+    s16 velocity_across_angles[3];
+    s16 momentum_along_angles[3];
+    s16 momentum_across_angles[3];
 
     if (obj->hit_partner != 0) {
         flags = obj->flags;
@@ -298,10 +298,10 @@ void phys_draw_hit_vecs(PhysObj *obj) {
                    obj->speed, obj->speed);
         mathutil_mtxA_push();
         phys_draw_color(1);
-        draw_vec(&velocity_along, angles1);
+        draw_vec(&velocity_along, velocity_along_angles);
         mathutil_mtxA_pop();
         phys_draw_color(0);
-        draw_vec(&velocity_across, angles2);
+        draw_vec(&velocity_across, velocity_across_angles);
         objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
         if ((obj->flags & PHYS_HIT_CAR) != 0) {
             car = obj->hit_partner;
@@ -313,10 +313,10 @@ void phys_draw_hit_vecs(PhysObj *obj) {
             phys_split_vec(&car->momentum, (&delta2), (&momentum_along), (&momentum_across), car->speed, car->speed);
             mathutil_mtxA_push();
             phys_draw_color(1);
-            draw_vec(&momentum_along, angles3);
+            draw_vec(&momentum_along, momentum_along_angles);
             mathutil_mtxA_pop();
             phys_draw_color(0);
-            draw_vec(&momentum_across, angles4);
+            draw_vec(&momentum_across, momentum_across_angles);
             objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
         }
     }
@@ -324,9 +324,9 @@ void phys_draw_hit_vecs(PhysObj *obj) {
 
 void phys_draw_obj_vecs(PhysObj *obj) {
     Mtx34 matrix;
-    s16 angle1[3];
-    s16 angle2[3];
-    s16 angle3[3];
+    s16 velocity_angles[3];
+    s16 force_angles[3];
+    s16 ang_vel_angles[3];
     f32 magnitude;
     f32 scale;
     phys_set_obj_alpha(0.0f, obj);
@@ -337,14 +337,14 @@ void phys_draw_obj_vecs(PhysObj *obj) {
     mathutil_mtxA_from_mtxB_mult_right(matrix.m);
     magnitude = obj->speed;
     if (!phys_dir_tiny(magnitude)) {
-        mathutil_vec_to_euler(&obj->vel, angle1);
-        mathutil_mtxA_rotate_z(angle1[2]);
-        mathutil_mtxA_rotate_y(angle1[1]);
-        mathutil_mtxA_rotate_x(angle1[0]);
+        mathutil_vec_to_euler(&obj->vel, velocity_angles);
+        mathutil_mtxA_rotate_z(velocity_angles[2]);
+        mathutil_mtxA_rotate_y(velocity_angles[1]);
+        mathutil_mtxA_rotate_x(velocity_angles[0]);
         scale = phys_dir_scale(magnitude);
         mathutil_mtxA_scale_xyz(1.0f, 1.0f, scale);
         gxutil_load_pos_nrm_mtxA();
-        objput_draw_model_immediate(common_models->entries[7].model);
+        objput_draw_model_immediate(common_models->entries[COMMON_MODEL_MINUS_Z_VECTOR].model);
     }
     objput_set_add_color(1.0f, 1.0f, 0.0f, 1.0f);
     mathutil_mtxA_from_mtxB_mult_right(matrix.m);
@@ -360,14 +360,14 @@ void phys_draw_obj_vecs(PhysObj *obj) {
         magnitude = mathutil_sqrt(sum);
     }
     if (!phys_dir_tiny(magnitude)) {
-        mathutil_vec_to_euler(&obj->force, angle2);
-        mathutil_mtxA_rotate_z(angle2[2]);
-        mathutil_mtxA_rotate_y(angle2[1]);
-        mathutil_mtxA_rotate_x(angle2[0]);
+        mathutil_vec_to_euler(&obj->force, force_angles);
+        mathutil_mtxA_rotate_z(force_angles[2]);
+        mathutil_mtxA_rotate_y(force_angles[1]);
+        mathutil_mtxA_rotate_x(force_angles[0]);
         scale = phys_dir_scale(magnitude);
         mathutil_mtxA_scale_xyz(1.0f, 1.0f, scale);
         gxutil_load_pos_nrm_mtxA();
-        objput_draw_model_immediate(common_models->entries[7].model);
+        objput_draw_model_immediate(common_models->entries[COMMON_MODEL_MINUS_Z_VECTOR].model);
     }
     objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
     phys_draw_hit_vecs(obj);
@@ -388,14 +388,14 @@ void phys_draw_obj_vecs(PhysObj *obj) {
         magnitude = mathutil_sqrt(sum);
     }
     if (!phys_dir_tiny(magnitude)) {
-        mathutil_vec_to_euler(&obj->ang_vel, angle3);
-        mathutil_mtxA_rotate_z(angle3[2]);
-        mathutil_mtxA_rotate_y(angle3[1]);
-        mathutil_mtxA_rotate_x(angle3[0]);
+        mathutil_vec_to_euler(&obj->ang_vel, ang_vel_angles);
+        mathutil_mtxA_rotate_z(ang_vel_angles[2]);
+        mathutil_mtxA_rotate_y(ang_vel_angles[1]);
+        mathutil_mtxA_rotate_x(ang_vel_angles[0]);
         scale = phys_dir_scale(magnitude);
         mathutil_mtxA_scale_xyz(1.0f, 1.0f, scale);
         gxutil_load_pos_nrm_mtxA();
-        objput_draw_model_immediate(common_models->entries[7].model);
+        objput_draw_model_immediate(common_models->entries[COMMON_MODEL_MINUS_Z_VECTOR].model);
     }
     objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
     mathutil_mtxA_from_mtxB_mult_right(obj->mtx);
@@ -404,7 +404,7 @@ void phys_draw_obj_vecs(PhysObj *obj) {
     gxutil_load_pos_nrm_mtxA();
     objput_set_alpha(0.5f);
     objput_set_add_color(1.0f, 0.0f, 0.0f, 0.0f);
-    objput_draw_model_immediate(common_models->entries[4].model);
+    objput_draw_model_immediate(common_models->entries[COMMON_MODEL_COLI_SPHERE].model);
     objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
     mathutil_mtx_from_identity(matrix.m);
     mathutil_mtxA_from_translate(&obj->stage_hit_pos);
@@ -413,7 +413,7 @@ void phys_draw_obj_vecs(PhysObj *obj) {
     mathutil_mtxA_rotate_x(0xC000);
     mathutil_mtxA_scale_uniform(10.0f);
     gxutil_load_pos_nrm_mtxA();
-    objput_draw_model_immediate(common_models->entries[5].model);
+    objput_draw_model_immediate(common_models->entries[COMMON_MODEL_TRIANGLE_XY].model);
 }
 
 #include "game/vec3.h"
@@ -510,14 +510,14 @@ void phys_draw_obj(PhysObj *obj) {
                     mathutil_mtxA_scale_xyz(radius, obj->cylinder_height, radius);
                     gxutil_load_pos_nrm_mtxA();
                     objput_set_alpha(0.5f);
-                    objput_draw_model_immediate(common_models->entries[3].model);
+                    objput_draw_model_immediate(common_models->entries[COMMON_MODEL_COLI_CYLIN].model);
                     break;
                 case PHYS_SHAPE_SPHERE:
                 default:
                     mathutil_mtxA_scale_uniform(obj->radius);
                     gxutil_load_pos_nrm_mtxA();
                     objput_set_alpha(0.5f);
-                    objput_draw_model_immediate(common_models->entries[4].model);
+                    objput_draw_model_immediate(common_models->entries[COMMON_MODEL_COLI_SPHERE].model);
                     break;
                 }
             }
@@ -535,7 +535,7 @@ void phys_draw_obj(PhysObj *obj) {
                     mathutil_mtxA_rotate_x(angles[0]);
                     mathutil_mtxA_scale_xyz(1.0f, 1.0f, phys_dir_scale(length));
                     gxutil_load_pos_nrm_mtxA();
-                    objput_draw_model_immediate(common_models->entries[7].model);
+                    objput_draw_model_immediate(common_models->entries[COMMON_MODEL_MINUS_Z_VECTOR].model);
                 }
                 objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
             }

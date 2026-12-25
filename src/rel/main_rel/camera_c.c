@@ -258,7 +258,7 @@ void free_camera_draw(void) {
         gxutil_load_pos_nrm_mtxA();
         objput_set_alpha(free_camera_marker_alpha);
         if (av_system_flags & AV_SYSTEM_EXTRA_MEM) {
-            objput_draw_model(common_models->entries[4].model);
+            objput_draw_model(common_models->entries[COMMON_MODEL_COLI_SPHERE].model);
         }
     }
 }

@@ -119,7 +119,6 @@ BOOL EXIDma(s32 chan, void *buf, s32 len, u32 type, EXICallback callback) {
     return 1;
 }
 
-u32 OSGetConsoleType(void);
 
 static inline void CompleteTransfer(s32 chan) {
     EXIControl *exi = &Ecb[chan];

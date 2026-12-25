@@ -1681,12 +1681,12 @@ static const GXColor sels_polygon_bg_corner_color_3 = {0x16, 0x18, 0x46, 0xFF};
 
 void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     AvModelArchive **models;
-    AvModel *model_1;
+    AvModel *bg_model;
     u32 tex_frame;
-    AvModel *model_2;
+    AvModel *guide_model;
     f32 cam_pos_y;
     f32 cam_pos_z;
-    AvModel *model_0;
+    AvModel *arc_model;
     f32 spacing;
     f32 period2;
     f32 step2;
@@ -1699,12 +1699,12 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     s32 i;
     u32 frame;
     f32 base_z;
-    AvModel *model_3;
+    AvModel *octagon_model;
     s32 period2_frames;
     f32 phase;
     u32 frame2;
     f32 base_z2;
-    AvModel *model_4;
+    AvModel *square_model;
     s32 period3_frames;
     u32 image_a;
     u32 flags;
@@ -1736,8 +1736,8 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     model_pos.y = 0.3f;
     model_pos.z = 80.0f;
     model_scale.x = model_scale.y = model_scale.z = 0.2f;
-    model_1 = models[SCENE_MODELS_SEL]->entries[1].model;
-    model_center = model_1->center;
+    bg_model = models[SCENE_MODELS_SEL]->entries[SEL_MODEL_BG].model;
+    model_center = bg_model->center;
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_translate(&model_pos);
     mathutil_mtxA_scale(&model_scale);
@@ -1748,20 +1748,20 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     mathutil_mtxA_from_translate_xyz((tex_frame % -3000) / -3000.0f, (tex_frame % 4000) / 4000.0f, 0.0f);
     mathutil_mtxA_to_mtx(tex_mtx);
     av_material_set_tex_mtx(0, tex_mtx);
-    objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[1].model);
+    objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[SEL_MODEL_BG].model);
     model_pos.x = 0.0f;
     model_pos.y = 0.3f;
     model_pos.z = 80.0f;
     model_scale.x = model_scale.y = model_scale.z = 0.18f;
-    model_2 = models[SCENE_MODELS_SEL]->entries[2].model;
-    model_center = model_2->center;
+    guide_model = models[SCENE_MODELS_SEL]->entries[SEL_MODEL_GUIDE].model;
+    model_center = guide_model->center;
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_translate(&model_pos);
     mathutil_mtxA_scale(&model_scale);
     mathutil_mtxA_translate_neg(&model_center);
     gxutil_load_pos_nrm_mtxA();
     objput_set_alpha(1.0f);
-    objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[2].model);
+    objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[SEL_MODEL_GUIDE].model);
     cam_pos_y = 0.2f;
     cam_pos_z = -25.0f;
     camera.pos.y = cam_pos_y;
@@ -1775,8 +1775,8 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     model_pos.y = 0.06f;
     model_scale.y = model_scale.x = 0.16f;
     model_scale.z = 0.1f;
-    model_0 = models[SCENE_MODELS_SEL]->entries[0].model;
-    model_center = model_0->center;
+    arc_model = models[SCENE_MODELS_SEL]->entries[SEL_MODEL_ARC].model;
+    model_center = arc_model->center;
     if (reduced != 0) {
         count = 6.0f;
     } else {
@@ -1795,13 +1795,13 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
         mathutil_mtxA_translate_neg(&model_center);
         gxutil_load_pos_nrm_mtxA();
         objput_set_alpha(0.25f);
-        objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[0].model);
+        objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[SEL_MODEL_ARC].model);
     }
     model_pos.x = 4.2f;
     model_pos.y = 1.8f;
     model_scale.z = model_scale.y = model_scale.x = 0.2f;
-    model_3 = models[SCENE_MODELS_SEL]->entries[3].model;
-    model_center = model_3->center;
+    octagon_model = models[SCENE_MODELS_SEL]->entries[SEL_MODEL_OCTAGON].model;
+    model_center = octagon_model->center;
     count = reduced ? 8.0f : 25.0f;
     period2 = 64.0f;
     period2_frames = period2;
@@ -1817,7 +1817,7 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
         mathutil_mtxA_translate_neg(&model_center);
         gxutil_load_pos_nrm_mtxA();
         objput_set_alpha(0.25f);
-        objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[3].model);
+        objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[SEL_MODEL_OCTAGON].model);
         model_pos.x = -model_pos.x;
         mathutil_mtxA_from_mtxB();
         mathutil_mtxA_translate(&model_pos);
@@ -1825,7 +1825,7 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
         mathutil_mtxA_translate_neg(&model_center);
         gxutil_load_pos_nrm_mtxA();
         objput_set_alpha(0.25f);
-        objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[3].model);
+        objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[SEL_MODEL_OCTAGON].model);
         model_pos.y = -model_pos.y;
         mathutil_mtxA_from_mtxB();
         mathutil_mtxA_translate(&model_pos);
@@ -1833,7 +1833,7 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
         mathutil_mtxA_translate_neg(&model_center);
         gxutil_load_pos_nrm_mtxA();
         objput_set_alpha(0.25f);
-        objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[3].model);
+        objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[SEL_MODEL_OCTAGON].model);
         model_pos.x = -model_pos.x;
         mathutil_mtxA_from_mtxB();
         mathutil_mtxA_translate(&model_pos);
@@ -1841,15 +1841,15 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
         mathutil_mtxA_translate_neg(&model_center);
         gxutil_load_pos_nrm_mtxA();
         objput_set_alpha(0.25f);
-        objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[3].model);
+        objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[SEL_MODEL_OCTAGON].model);
     }
     model_pos.x = 0.0f;
     model_pos.y = -0.14f;
     model_scale.x = 0.56f;
     model_scale.y = 0.4f;
     model_scale.z = 0.5f;
-    model_4 = models[SCENE_MODELS_SEL]->entries[4].model;
-    model_center = model_4->center;
+    square_model = models[SCENE_MODELS_SEL]->entries[SEL_MODEL_SQUARE].model;
+    model_center = square_model->center;
     limit3 = reduced ? 0.0f : 20.0f;
     period3 = 160.0f;
     period3_frames = period3;
@@ -1862,7 +1862,7 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
         mathutil_mtxA_translate_neg(&model_center);
         gxutil_load_pos_nrm_mtxA();
         objput_set_alpha(0.25f);
-        objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[4].model);
+        objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[SEL_MODEL_SQUARE].model);
     }
     objput_set_z_mode(1, GX_LEQUAL, 1);
     set_perspective(old_fovy, old_aspect, old_near, old_far);

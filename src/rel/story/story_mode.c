@@ -5438,11 +5438,11 @@ s32 story_mode_game_exit(void) {
 
 /* fzgx:begin story_mode_disp_chapter_select */
 void story_mode_disp_chapter_select(void) {
-    FontDrawPacket pkt1;
-    FontDrawPacket pkt2;
-    FontDrawPacket pkt3;
-    FontDrawPacket pkt4;
-    FontDrawPacket pkt5;
+    FontDrawPacket title;
+    FontDrawPacket shade;
+    FontDrawPacket left_arrow;
+    FontDrawPacket right_arrow;
+    FontDrawPacket window;
     CameraState cam;
     s32 has_very_hard;
     s32 chapter = story_mode_progress->chapter;
@@ -5485,13 +5485,13 @@ void story_mode_disp_chapter_select(void) {
 #endif
         break;
     }
-    pkt1 = sprite_default_packet;
-    pkt1.image = BMP_STO_TOP;
-    pkt1.x = 167.0f;
-    pkt1.y = 38.0f;
-    pkt1.z = 90.0f;
-    pkt1.flags = SPRITE_CENTER;
-    SprToBuf(&pkt1);
+    title = sprite_default_packet;
+    title.image = BMP_STO_TOP;
+    title.x = 167.0f;
+    title.y = 38.0f;
+    title.z = 90.0f;
+    title.flags = SPRITE_CENTER;
+    SprToBuf(&title);
     SelS_DispPolygonBG(NULL);
     {
         Vec3 eye = {0.0f, 0.0f, -8.5f};
@@ -5516,18 +5516,18 @@ void story_mode_disp_chapter_select(void) {
     {
         static const GXColor black = {0, 0, 0, 0xFF};
 
-        pkt2 = sprite_default_packet;
+        shade = sprite_default_packet;
         sprite_clear_wide_anchor();
-        pkt2.image = BMP_WHITE_MASK8X8;
-        pkt2.x = 320.0f;
-        pkt2.y = 240.0f;
-        pkt2.scale_x *= 640.0f / bitmap_get_image_width(BMP_WHITE_MASK8X8);
-        pkt2.scale_y *= 480.0f / bitmap_get_image_height(pkt2.image);
-        pkt2.z = 220.0f;
-        pkt2.flags = SPRITE_CENTER;
-        pkt2.color = black;
-        pkt2.alpha = 0.3f;
-        sprite_draw_now(&pkt2);
+        shade.image = BMP_WHITE_MASK8X8;
+        shade.x = 320.0f;
+        shade.y = 240.0f;
+        shade.scale_x *= 640.0f / bitmap_get_image_width(BMP_WHITE_MASK8X8);
+        shade.scale_y *= 480.0f / bitmap_get_image_height(shade.image);
+        shade.z = 220.0f;
+        shade.flags = SPRITE_CENTER;
+        shade.color = black;
+        shade.alpha = 0.3f;
+        sprite_draw_now(&shade);
     }
     sprite_restore_wide_anchor();
     save_perspective();
@@ -5605,39 +5605,39 @@ void story_mode_disp_chapter_select(void) {
 #endif
     }
     if (chapter > 0) {
-        pkt3 = sprite_default_packet;
-        pkt3.image = BMP_STO_ARROW_02;
-        pkt3.x = 40.0f;
-        pkt3.y = 200.0f;
-        pkt3.flags = SPRITE_CENTER;
-        pkt3.scale_x = pkt3.scale_y = 1.0f + 0.5f * story_mode_select_arrow_timers[0] / 15.0f;
-        SprToBuf(&pkt3);
+        left_arrow = sprite_default_packet;
+        left_arrow.image = BMP_STO_ARROW_02;
+        left_arrow.x = 40.0f;
+        left_arrow.y = 200.0f;
+        left_arrow.flags = SPRITE_CENTER;
+        left_arrow.scale_x = left_arrow.scale_y = 1.0f + 0.5f * story_mode_select_arrow_timers[0] / 15.0f;
+        SprToBuf(&left_arrow);
     }
     if (chapter < 9 && game_progress_is_chapter_owned(0, chapter + 1)) {
-        pkt4 = sprite_default_packet;
-        pkt4.image = BMP_STO_ARROW_02;
-        pkt4.x = 600.0f;
-        pkt4.y = 200.0f;
-        pkt4.flags = SPRITE_CENTER;
-        pkt4.rotation_z = -32768;
-        pkt4.scale_x = pkt4.scale_y = 1.0f + 0.5f * story_mode_select_arrow_timers[1] / 15.0f;
-        SprToBuf(&pkt4);
+        right_arrow = sprite_default_packet;
+        right_arrow.image = BMP_STO_ARROW_02;
+        right_arrow.x = 600.0f;
+        right_arrow.y = 200.0f;
+        right_arrow.flags = SPRITE_CENTER;
+        right_arrow.rotation_z = -32768;
+        right_arrow.scale_x = right_arrow.scale_y = 1.0f + 0.5f * story_mode_select_arrow_timers[1] / 15.0f;
+        SprToBuf(&right_arrow);
     }
     {
         f32 xs[2][3] = {{224.0f, 416.0f, 0.0f}, {184.0f, 320.0f, 456.0f}};
 
         has_very_hard = game_progress_is_chapter_owned(2, chapter) ? 1 : 0;
-        pkt5 = sprite_default_packet;
-        pkt5.image = BMP_STO_WINDOW;
-        pkt5.x = 320.0f;
-        pkt5.y = 356.0f;
-        pkt5.flags = SPRITE_CENTER;
+        window = sprite_default_packet;
+        window.image = BMP_STO_WINDOW;
+        window.x = 320.0f;
+        window.y = 356.0f;
+        window.flags = SPRITE_CENTER;
         if (story_mode_window_open <= 100) {
-            pkt5.scale_x = 80.0f * story_mode_window_open / 100.0f;
-            pkt5.scale_y = 0.5f;
-            SprToBuf(&pkt5);
+            window.scale_x = 80.0f * story_mode_window_open / 100.0f;
+            window.scale_y = 0.5f;
+            SprToBuf(&window);
         } else {
-            sprite_draw_nine_slice_tiled(&pkt5, 640, 3, 640, (s32)(82.0f * ((story_mode_window_open - 100) / 100.0f)));
+            sprite_draw_nine_slice_tiled(&window, 640, 3, 640, (s32)(82.0f * ((story_mode_window_open - 100) / 100.0f)));
         }
         if (story_mode_window_open == STORY_WINDOW_OPEN) {
 #if VERSION == VERSION_PAL
@@ -5676,17 +5676,17 @@ void story_mode_disp_chapter_select(void) {
                     story_mode_disp_difficulty_button(BMP_STO_WAKU_G, VERSION_SELECT("HARD", names[main_language][1], "HARD"), story_mode_progress->difficulty == 1, xs[1][1], 345.0f);
                     story_mode_disp_difficulty_button(BMP_STO_WAKU_R, VERSION_SELECT("VERY HARD", names[main_language][2], "VERY HARD"), story_mode_progress->difficulty == 2, xs[1][2], 345.0f);
                 }
-                pkt5 = sprite_default_packet;
-                pkt5.x = xs[has_very_hard][story_mode_progress->difficulty];
-                pkt5.y = 345.0f;
-                pkt5.z -= 0.003f;
-                pkt5.flags = SPRITE_CENTER;
-                pkt5.alpha = 0.5f;
-                pkt5.image = BMP_STO_WAKU_LIGHT;
-                pkt5.color.r = 40.0f + 40.0f * mathutil_sin((16384.0f + 65536.0f * (story_mode_frame_count % 60) / 60.0f));
-                pkt5.color.g = 80.0f + 80.0f * mathutil_sin((16384.0f + 65536.0f * (story_mode_frame_count % 60) / 60.0f));
-                pkt5.color.b = 80.0f + 80.0f * mathutil_sin((16384.0f + 65536.0f * (story_mode_frame_count % 60) / 60.0f));
-                sprite_draw_nine_slice_tiled(&pkt5, 7, 7, 128, 24);
+                window = sprite_default_packet;
+                window.x = xs[has_very_hard][story_mode_progress->difficulty];
+                window.y = 345.0f;
+                window.z -= 0.003f;
+                window.flags = SPRITE_CENTER;
+                window.alpha = 0.5f;
+                window.image = BMP_STO_WAKU_LIGHT;
+                window.color.r = 40.0f + 40.0f * mathutil_sin((16384.0f + 65536.0f * (story_mode_frame_count % 60) / 60.0f));
+                window.color.g = 80.0f + 80.0f * mathutil_sin((16384.0f + 65536.0f * (story_mode_frame_count % 60) / 60.0f));
+                window.color.b = 80.0f + 80.0f * mathutil_sin((16384.0f + 65536.0f * (story_mode_frame_count % 60) / 60.0f));
+                sprite_draw_nine_slice_tiled(&window, 7, 7, 128, 24);
                 if (chapter > 0) {
                     font_reset();
                     font_set_type(FONT_ASC_18x18);

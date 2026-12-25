@@ -582,7 +582,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
         }
     }
 
-    emit = effect_models->entries[EFFECT_MODEL_17].model;
+    emit = effect_models->entries[EFFECT_MODEL_CIR_GRAD_B_R1S1].model;
     if (burner->strength > 1.0f) {
         mathutil_mtxA_from_mtxB();
         mathutil_mtxA_mult_right(burner->mtx);
@@ -613,7 +613,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
     }
 
     if ((1.0f + fwd.z) * burner->strength > 0.0f) {
-        emit = effect_models->entries[EFFECT_MODEL_14].model;
+        emit = effect_models->entries[EFFECT_MODEL_CIR_GRAD_A_R1S1].model;
         mathutil_mtxA_from_mtxB_translate(&burner->worldPos);
         mathutil_mtxA_set_3x3_identity();
         sprite_size = (1.7f * fade) * size;
@@ -649,7 +649,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
         strength = burner->strength;
         if (strength > 1.2f) {
             f32 excess = strength - 1.2f;
-            emit = effect_models->entries[EFFECT_MODEL_23].model;
+            emit = effect_models->entries[EFFECT_MODEL_CROSS_LIGHT_A_R1S1].model;
             mathutil_mtxA_from_mtxB_translate(&burner->worldPos);
             mathutil_mtxA_set_3x3_identity();
             sprite_size = 0.24f + 0.64f * fwd.z;
@@ -720,7 +720,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
             color_z = color.z;
             sprite_size = 0.11313709f * (1.0f + 0.9f * strength_left);
             sprite_size *= size;
-            trail_model = effect_models->entries[EFFECT_MODEL_45].model;
+            trail_model = effect_models->entries[EFFECT_MODEL_SMOKE_HI_CONT_A_R4S1].model;
             scaled_color.x = bright * (color.x * glow);
             scaled_color.y = bright * (color_y * glow);
             scaled_color.z = bright * (color_z * glow);
@@ -798,7 +798,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
                         mathutil_mtxA_tf_point(&burner->worldPos, &pos);
                         strength_left = burner->strength;
                         glow = 1.0f;
-                        trail_model = effect_models->entries[EFFECT_MODEL_45].model;
+                        trail_model = effect_models->entries[EFFECT_MODEL_SMOKE_HI_CONT_A_R4S1].model;
                         sprite_size = 0.11313709f * (1.0f + 0.9f * strength_left);
                         sprite_size *= size;
                         if (i < (s32)burner_trail_index) {

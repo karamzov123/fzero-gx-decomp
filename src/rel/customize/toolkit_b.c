@@ -1228,7 +1228,7 @@ s32 customize_item_shop_view_callback(void *context) {
     if (customize_shop_item_count > 0) {
         switch (item->kind) {
         case 0:
-            shape = (CustomizeShape *)scene_models[SCENE_MODELS_CUSTOM]->entries[4].model;
+            shape = (CustomizeShape *)scene_models[SCENE_MODELS_CUSTOM]->entries[CUSTOM_MODEL_SHOP_STORY].model;
             objput_load_or_clear_tex_mtxs(1);
             mathutil_mtx_from_identity(av_system_mathutil_data->scratchMtx);
             av_system_mathutil_data->scratchMtx[0][3] = (60.0f - game_frame_count % 120) / 60.0f;
@@ -1282,14 +1282,14 @@ s32 customize_item_shop_view_callback(void *context) {
             mathutil_mtxA_scale_uniform(0.5f);
             mathutil_mtxA_translate_xyz(0.0f, 0.2f * mathutil_sin(ANGLE_PER_DEGREE * (game_frame_count * 4 % 360)), 0.0f);
             gxutil_load_pos_nrm_mtxA();
-            objput_draw_model(scene_models[SCENE_MODELS_CUSTOM]->entries[2].model);
+            objput_draw_model(scene_models[SCENE_MODELS_CUSTOM]->entries[CUSTOM_MODEL_SHOP_SOUND].model);
 
             mathutil_mtxA_from_mtxB();
             mathutil_mtxA_rotate_x(0x2000);
             mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count * 3 % 360));
             mathutil_mtxA_scale_uniform(0.5f);
             gxutil_load_pos_nrm_mtxA();
-            objput_draw_model_at_entry(scene_models[SCENE_MODELS_CUSTOM]->entries[3].model, 1);
+            objput_draw_model_at_entry(scene_models[SCENE_MODELS_CUSTOM]->entries[CUSTOM_MODEL_SHOP_SOUND_R].model, 1);
             break;
         }
     }
@@ -1302,7 +1302,7 @@ void customize_draw_base(void) {
     CustomizeShape *shape;
     AvTexture *texture;
 
-    shape = (CustomizeShape *)scene_models[SCENE_MODELS_CUSTOM]->entries[0].model;
+    shape = (CustomizeShape *)scene_models[SCENE_MODELS_CUSTOM]->entries[CUSTOM_MODEL_BASE].model;
     texture = shape->textures;
     for (i = 0; i < shape->header.textureCount; i++, texture++) {
         if (texture->flags & AV_TEX_MATRIX) {
@@ -1630,7 +1630,7 @@ s32 customize_garage_view_callback(void *context) {
             mathutil_mtxA_scale_uniform(0.5f);
             mathutil_mtxA_translate_xyz(0.0f, 0.2f * mathutil_sin(ANGLE_PER_DEGREE * (game_frame_count * 4 % 360)), 0.0f);
             gxutil_load_pos_nrm_mtxA();
-            objput_draw_model(scene_models[SCENE_MODELS_CUSTOM]->entries[1].model);
+            objput_draw_model(scene_models[SCENE_MODELS_CUSTOM]->entries[CUSTOM_MODEL_POINT].model);
         } else if (record->flags & MACHINE_FROM_PARTS) {
             parts_set_color_record(record);
             mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count % 360));

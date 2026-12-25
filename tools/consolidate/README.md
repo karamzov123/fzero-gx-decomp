@@ -22,6 +22,7 @@ Run from the repository root; dry-run first.
 | `hostlink.py [--types] [--undefined]` | compiles every file for the host, links each module, and counts symbols that files declare with different types and symbols a port must supply |
 | `hostrun.py [AREA...]` | runs, on the host and with sanitizers, the code that needs no graphics, sound or console hardware, and compares it with references |
 | `hostgx.py` | records what the GX library and the drawing code write to the graphics FIFO on the host, decodes it strictly, and compares registers and vertices with the inputs |
+| `model_names.py [REGEX]` | prints the names a model archive of your own discs stores, by index and region: the evidence for `include/game/scene_models.h` |
 | `hostmodel.py [REGEX]` | loads every model and texture file of your own discs with the game's loader on a 64-bit little-endian host, with sanitizers, and compares the result with a separate reading of the file; `hostmodel_convert.py` is the converter, a reference for a port |
 | `proto_pairs.py [FILE...]` | lists prototypes written once for MWCC and once for other compilers; `hostlink.py` sees only the second form |
 | `vec_types.py` | replaces private x/y/z structs with the shared `Vec3` where the object stays the same |

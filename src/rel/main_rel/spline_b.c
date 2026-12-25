@@ -84,7 +84,7 @@ void bg_fir_init_motes(BgFirWork *motes) {
 
     motes->density = 0.0f;
     node = motes->motes;
-    model = (MoteModel *)effect_models->entries[EFFECT_MODEL_20].model;
+    model = (MoteModel *)effect_models->entries[EFFECT_MODEL_CIR_GRAD_C_R1S1].model;
     motes->texture = model->texture;
     motes->texture2 = model->texture;
 

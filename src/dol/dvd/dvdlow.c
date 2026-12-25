@@ -1,3 +1,4 @@
+#include "dolphin/dvd.h"
 #include "dolphin/dvd/DVDPriv.h"
 #include "dolphin/os/OSAlarm.h"
 #include "version.h"
@@ -56,7 +57,6 @@ BOOL DVDLowSeek(u32 offset, DVDLowCallback callback);
 void AlarmHandler_dvdlow(OSAlarm *alarm, OSContext *context);
 void AlarmHandlerForTimeout(OSAlarm *alarm, OSContext *context);
 void __DVDLowSetWAType(u32 type, u32 seekLocation);
-extern DVDDiskID *DVDGetCurrentDiskID(void);
 void SeekTwiceBeforeRead(void *addr, u32 length, u32 offset, DVDLowCallback callback);
 
 static inline BOOL ProcessNextCommand(void) {

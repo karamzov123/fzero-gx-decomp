@@ -25,7 +25,6 @@ typedef struct _ApploaderHeader {
 
 
 
-DVDDiskID *DVDGetCurrentDiskID();
 
 
 BOOL DVDReadAbsAsyncPrio(DVDCommandBlock *block, void *addr, s32 length, s32 offset, DVDCBCallback callback,

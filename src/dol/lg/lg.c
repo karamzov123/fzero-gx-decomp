@@ -4,6 +4,7 @@
  * literals like memory behind a pointer, which is the behaviour this file shows (a literal load is not hoisted out of a
  * loop, a state word is reloaded after a store to it). With it the plain source below gives retail's instructions in
  * all 37 functions. tools/download_tool.py installs it from the pinned mweppc release. */
+#include "dolphin/SISteering.h"
 #include "dolphin/si.h"
 #include "types.h"
 #include "dol/lg.h"
@@ -160,7 +161,6 @@ f32 lg_velocity_filter_coefs[10] __attribute__((aligned(8))) = {
 };
 s32 lg_velocity_filter_fixed[11];
 
-extern s32 SIResetSteeringAsync(u32 channel, void (*callback)(s32, s32));
 #ifdef __MWERKS__
 extern f64 pow(f32, f32);
 #else
