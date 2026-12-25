@@ -1795,7 +1795,11 @@ void emb_paste_update_save(void) {
             emb_paste_state.state = emb_paste_state_after_save;
         }
     } else {
-        CustomMemcardMain();
+#ifdef __MWERKS__
+        CustomMemcardMain(); /* the original passes no argument */
+#else
+        CustomMemcardMain(NULL);
+#endif
         emb_paste_save_polled = 1;
     }
 }

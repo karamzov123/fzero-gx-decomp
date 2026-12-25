@@ -1091,9 +1091,9 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
     if (height > (s32)min_height) {
         dst_height = height;
     }
-    raw_image_width = bitmap_get_image_width(*(u32 *)(sprite_packet));
+    raw_image_width = bitmap_get_image_width(sprite_packet->image);
     image_width = (u32)(raw_image_width & 0xFFFF);
-    raw_image_height = bitmap_get_image_height(*(u32 *)(sprite_packet));
+    raw_image_height = bitmap_get_image_height(sprite_packet->image);
     image_height_int = raw_image_height & 0xFFFF;
     flags = obj->flags;
     x_align = flags & 0x3;

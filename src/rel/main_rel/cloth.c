@@ -90,7 +90,7 @@ void cloth_update_spin_mode(void);
 
 void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     char buf[0x108];
-    u32 *obj;
+    AvModel *obj;
     u32 d;
     u32 idx;
 
@@ -111,8 +111,8 @@ void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     d = cloth_test_models[cloth_test_file_index].model_count;
     idx = (cloth_test_model_index + d) % d;
     cloth_test_model_index = idx;
-    obj = (u32 *)cloth_test_archive->entries[idx].model;
-    if (obj != 0 && (obj[1] & 0x10)) {
+    obj = cloth_test_archive->entries[idx].model;
+    if (obj != NULL && (obj->flags & AV_MODEL_EFFECTIVE)) {
         cloth_build_mesh(obj);
     }
 }

@@ -2626,7 +2626,7 @@ void memcard_enter_delete_tmp(CardTask *task) {
 
     strcpy(data, task->work->fileName);
     strcat(data, ".000");
-    ((u16 *)task->work)[1] = 0x12c;
+    task->work->timeout = 300;
     CARDDeleteAsync(task->chan, data, 0);
 }
 
