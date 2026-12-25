@@ -692,47 +692,58 @@ static void operation_order_page_constants(f64 *d, f32 *f, s32 i) {
     d[2] = i;
 }
 
+/* How far the caption of a page is from its place, and its position: it comes in from the left during the first 15 frames
+ * and leaves to the right during the last 15. */
+static inline f32 operation_calc_slide(s32 *x) {
+    f32 slide;
+
+    if (operation_page_frames_left < 15.0) {
+        slide = 1.0 - (f32)operation_page_frames_left / 15.0;
+        *x = 320.0f + (640.0f * slide);
+    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+        slide = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
+        *x = 320.0f - (640.0f * slide);
+    } else {
+        slide = 0.0f;
+        *x = 320;
+    }
+    return slide;
+}
+
+/* Starts the outlined caption of a page; Japanese text is drawn at full size. */
+static inline void operation_begin_caption(s32 x, f32 y, f32 alpha) {
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(x, y);
+    font_set_z(0.09f);
+    if (main_language == LANGUAGE_JAPANESE) {
+        font_set_scale(1.0f, 1.0f);
+    } else {
+        font_set_scale(0.8333333f, 0.8333333f);
+    }
+    font_set_alpha(alpha);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+}
+
 void operation_show_page_accelerator(void) {
     s32 n;
-    f64 sq;
+    f32 sq;
     f32 t;
-    f32 k;
 
     if (operation_page_frames_left == operation_page_duration_frames - 0x1e) {
         sound_se_play(0xA9120E00);
     }
-    if (operation_page_frames_left < 15.0) {
-        t = 1.0 - (f32)operation_page_frames_left / 15.0;
-        n = 320.0f + (640.0f * t);
-    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-        n = 320.0f - (640.0f * t);
-    } else {
-        t = 0.0f;
-        n = 320;
-    }
+    t = operation_calc_slide(&n);
     sq = (1.0f - t) * (1.0f - t);
-    font_reset();
-    font_enable_flags(0x8000u << 16);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
-    font_set_pos(n, 150.0f);
-    font_set_z(0.09f);
-    if (main_language == LANGUAGE_JAPANESE) {
-        k = 1.0f;
-        font_set_scale(k, k);
-    } else {
-        k = 0.8333333f;
-        font_set_scale(k, k);
-    }
-    font_set_alpha(sq);
-    font_begin_text_bounds();
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(5.0f);
+    operation_begin_caption(n, 150.0f, sq);
     font_printf(operation_text_accelerator[main_language]);
     font_set_vertex_callback(0);
     font_printf(operation_captions_speed_up[main_language]);
-    font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * (f32)sq}, 20.0f);
+    font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * sq}, 20.0f);
 }
 
 void operation_show_page_air_brake(void) {
@@ -744,33 +755,10 @@ void operation_show_page_air_brake(void) {
     if (operation_page_frames_left == operation_page_duration_frames - 1) {
         sound_se_play(0xA9120D00U);
     }
-    if (operation_page_frames_left < 15.0) {
-        slide = 1.0 - (f32)operation_page_frames_left / 15.0;
-        x = 320.0f + (640.0f * slide);
-    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-        slide = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-        x = 320.0f - (640.0f * slide);
-    } else {
-        slide = 0.0f;
-        x = 0x140;
-    }
+    slide = operation_calc_slide(&x);
     remaining = 1.0f - slide;
     alpha = remaining * remaining;
-    font_reset();
-    font_enable_flags(0x80000000U);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
-    font_set_pos(x, 150.0f);
-    font_set_z(0.09f);
-    if (main_language == LANGUAGE_JAPANESE) {
-        font_set_scale(1.0f, 1.0f);
-    } else {
-        font_set_scale(0.8333333f, 0.8333333f);
-    }
-    font_set_alpha(alpha);
-    font_begin_text_bounds();
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(5.0f);
+    operation_begin_caption(x, 150.0f, alpha);
     font_printf(operation_captions_air_brake[main_language]);
     font_set_vertex_callback(0);
     font_printf(operation_captions_slow_down[main_language]);
@@ -786,39 +774,13 @@ void operation_show_page_steering(void) {
     if (operation_page_frames_left == operation_page_duration_frames - 1) {
         sound_se_play(0xA9120A00);
     }
-    if (operation_page_frames_left < 15.0) {
-        t = 1.0 - (f32)operation_page_frames_left / 15.0;
-        x = 320.0f + (640.0f * t);
-    } else {
-        end = operation_page_duration_frames;
-        if (operation_page_frames_left > end - 15.0) {
-            t = 1.0 - (f32)(end - operation_page_frames_left) / 15.0;
-            x = 320.0f - (640.0f * t);
-        } else {
-            t = 0.0f;
-            x = 320;
-        }
-    }
+    t = operation_calc_slide(&x);
     sq = (1.0f - t) * (1.0f - t);
     end = operation_page_duration_frames;
     if (end > operation_page_frames_left && operation_page_frames_left > end - 180) {
         operation_draw_pointer(0x1B7, 0xB1);
     }
-    font_reset();
-    font_enable_flags(0x80000000);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
-    font_set_pos(x, 150.0f);
-    font_set_z(0.09f);
-    if (main_language == LANGUAGE_JAPANESE) {
-        font_set_scale(1.0f, 1.0f);
-    } else {
-        font_set_scale(0.8333333f, 0.8333333f);
-    }
-    font_set_alpha(sq);
-    font_begin_text_bounds();
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(5.0f);
+    operation_begin_caption(x, 150.0f, sq);
     font_printf(operation_captions_steering[main_language]);
     font_set_vertex_callback(0);
     font_printf(operation_captions_control_your_machine_with[main_language]);
@@ -846,21 +808,7 @@ void operation_show_page_dash_plate(void) {
     if (operation_page_duration_frames - 60 > operation_page_frames_left && operation_page_frames_left > operation_page_duration_frames - 180) {
         operation_draw_pointer(0x12e, 0xad);
     }
-    font_reset();
-    font_enable_flags(0x80000000);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
-    font_set_pos(x, 150.0f);
-    font_set_z(0.09f);
-    if (main_language == LANGUAGE_JAPANESE) {
-        font_set_scale(1.0f, 1.0f);
-    } else {
-        font_set_scale(0.8333333f, 0.8333333f);
-    }
-    font_set_alpha(alpha);
-    font_begin_text_bounds();
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(5.0f);
+    operation_begin_caption(x, 150.0f, alpha);
     font_printf(operation_captions_dash_plate[main_language]);
     font_set_vertex_callback(0);
     font_printf(operation_captions_speed_will_temporarily_increase[main_language]);
@@ -875,32 +823,9 @@ void operation_show_page_normal_turn(void) {
     if (operation_page_frames_left == operation_page_duration_frames - 1) {
         sound_se_play(0xA9120600);
     }
-    if (operation_page_frames_left < 15.0) {
-        t = 1.0 - (f32)operation_page_frames_left / 15.0;
-        x = 320.0f + (640.0f * t);
-    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-        x = 320.0f - (640.0f * t);
-    } else {
-        t = 0.0f;
-        x = 320;
-    }
+    t = operation_calc_slide(&x);
     a = (1.0f - t) * (1.0f - t);
-    font_reset();
-    font_enable_flags(1 << 31);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
-    font_set_pos(x, 150.0f);
-    font_set_z(0.09f);
-    if (main_language == LANGUAGE_JAPANESE) {
-        font_set_scale(1.0f, 1.0f);
-    } else {
-        font_set_scale(0.8333333f, 0.8333333f);
-    }
-    font_set_alpha(a);
-    font_begin_text_bounds();
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(5.0f);
+    operation_begin_caption(x, 150.0f, a);
     font_printf(operation_captions_normal_turn[main_language]);
     font_set_vertex_callback(0);
     font_printf(operation_captions_cornering_with_the_steering[main_language]);
@@ -915,32 +840,9 @@ void operation_show_page_slide_turn(void) {
     if (operation_page_frames_left == operation_page_duration_frames - 1) {
         sound_se_play(0xA9120800U);
     }
-    if (operation_page_frames_left < 15.0) {
-        slide = 1.0 - (f32)operation_page_frames_left / 15.0;
-        x = 320.0f + (640.0f * slide);
-    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-        slide = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-        x = 320.0f - (640.0f * slide);
-    } else {
-        slide = 0.0f;
-        x = 0x140;
-    }
+    slide = operation_calc_slide(&x);
     alpha = (1.0f - slide) * (1.0f - slide);
-    font_reset();
-    font_enable_flags(0x80000000U);
-    font_set_space_scale(0.5f);
-    font_set_align(9U);
-    font_set_pos(x, 150.0f);
-    font_set_z(0.09f);
-    if (main_language == LANGUAGE_JAPANESE) {
-        font_set_scale(1.0f, 1.0f);
-    } else {
-        font_set_scale(0.8333333f, 0.8333333f);
-    }
-    font_set_alpha(alpha);
-    font_begin_text_bounds();
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(5.0f);
+    operation_begin_caption(x, 150.0f, alpha);
     font_printf(operation_captions_slide_turn[main_language]);
     font_set_vertex_callback(0);
     font_printf(operation_captions_pull_the_paddle_while_cornering[main_language]);
@@ -954,16 +856,7 @@ void operation_show_page_drift_turn(void) {
     if (operation_page_frames_left == operation_page_duration_frames - 1) {
         sound_se_play(0xA9120900);
     }
-    if (operation_page_frames_left < 15.0) {
-        t = 1.0 - (f32)operation_page_frames_left / 15.0;
-        x = 320.0f + (640.0f * t);
-    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-        x = 320.0f - (640.0f * t);
-    } else {
-        t = 0.0f;
-        x = 320;
-    }
+    t = operation_calc_slide(&x);
     font_reset();
     t = (1.0f - t) * (1.0f - t);
     font_enable_flags(0x80000000);
@@ -993,29 +886,9 @@ void operation_show_page_booster(void) {
     f32 alpha;
     if (operation_page_frames_left == operation_page_duration_frames - 1)
         sound_se_play(0xA9120100);
-    if (operation_page_frames_left < 15.0) {
-        t = 1.0 - (f32)operation_page_frames_left / 15.0;
-        x = 320.0f + (640.0f * t);
-    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-        x = 320.0f - (640.0f * t);
-    } else {
-        t = 0.0f;
-        x = 320;
-    }
+    t = operation_calc_slide(&x);
     alpha = (1.0f - t) * (1.0f - t);
-    font_reset();
-    font_enable_flags(0x80000000);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
-    font_set_pos(x, 150.0f);
-    font_set_z(0.09f);
-    if (main_language == LANGUAGE_JAPANESE) font_set_scale(1.0f, 1.0f);
-    else font_set_scale(0.8333333f, 0.8333333f);
-    font_set_alpha(alpha);
-    font_begin_text_bounds();
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(5.0f);
+    operation_begin_caption(x, 150.0f, alpha);
     font_printf(operation_captions_booster[main_language]);
     font_set_vertex_callback(0);
     font_printf(operation_captions_the_speed_of_the_machine_will[main_language]);
@@ -1030,16 +903,7 @@ void operation_show_page_booster_energy(void) {
     if (operation_page_frames_left == operation_page_duration_frames - 1) {
         sound_se_play(0xA9120C00);
     }
-    if (operation_page_frames_left < 15.0) {
-        t = 1.0 - (f32)operation_page_frames_left / 15.0;
-        x = 320.0f + (640.0f * t);
-    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-        x = 320.0f - (640.0f * t);
-    } else {
-        t = 0.0f;
-        x = 320;
-    }
+    t = operation_calc_slide(&x);
     alpha = (1.0f - t) * (1.0f - t);
     font_reset();
     font_enable_flags(0x80000000);
@@ -1068,29 +932,9 @@ void operation_show_page_energy_meter(void) {
     f32 alpha;
     if (operation_page_frames_left == operation_page_duration_frames - 1)
         sound_se_play(0xA9120200);
-    if (operation_page_frames_left < 15.0) {
-        t = 1.0 - (f32)operation_page_frames_left / 15.0;
-        x = 320.0f + (640.0f * t);
-    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-        x = 320.0f - (640.0f * t);
-    } else {
-        t = 0.0f;
-        x = 320;
-    }
+    t = operation_calc_slide(&x);
     alpha = (1.0f - t) * (1.0f - t);
-    font_reset();
-    font_enable_flags(0x80000000);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
-    font_set_pos(x, 150.0f);
-    font_set_z(0.09f);
-    if (main_language == LANGUAGE_JAPANESE) font_set_scale(1.0f, 1.0f);
-    else font_set_scale(0.8333333f, 0.8333333f);
-    font_set_alpha(alpha);
-    font_begin_text_bounds();
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(5.0f);
+    operation_begin_caption(x, 150.0f, alpha);
     font_printf(operation_captions_energy_meter[main_language]);
     font_set_vertex_callback(0);
     font_printf(operation_captions_no_energy_no_boost[main_language]);
@@ -1105,29 +949,9 @@ void operation_show_page_pit(void) {
 
     if (operation_page_frames_left == operation_page_duration_frames - 1)
         sound_se_play(0xA9120300);
-    if (operation_page_frames_left < 15.0) {
-        t = 1.0 - (f32)operation_page_frames_left / 15.0;
-        x = 320.0f + (640.0f * t);
-    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-        x = 320.0f - (640.0f * t);
-    } else {
-        t = 0.0f;
-        x = 320;
-    }
+    t = operation_calc_slide(&x);
     alpha = (1.0f - t) * (1.0f - t);
-    font_reset();
-    font_enable_flags(0x80000000);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
-    font_set_pos(x, 150.0f);
-    font_set_z(0.09f);
-    if (main_language == LANGUAGE_JAPANESE) font_set_scale(1.0f, 1.0f);
-    else font_set_scale(0.8333333f, 0.8333333f);
-    font_set_alpha(alpha);
-    font_begin_text_bounds();
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(5.0f);
+    operation_begin_caption(x, 150.0f, alpha);
     font_printf(operation_captions_pit[main_language]);
     font_set_vertex_callback(0);
     font_printf(operation_captions_energy_can_be_replenished[main_language]);
@@ -1140,29 +964,9 @@ void operation_show_page_jump(void) {
     s32 x;
     f32 t;
     f32 alpha;
-    if (operation_page_frames_left < 15.0) {
-        t = 1.0 - (f32)operation_page_frames_left / 15.0;
-        x = 320.0f + (640.0f * t);
-    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-        x = 320.0f - (640.0f * t);
-    } else {
-        t = 0.0f;
-        x = 320;
-    }
+    t = operation_calc_slide(&x);
     alpha = (1.0f - t) * (1.0f - t);
-    font_reset();
-    font_enable_flags(0x80000000);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
-    font_set_pos(x, 150.0f);
-    font_set_z(0.09f);
-    if (main_language == LANGUAGE_JAPANESE) font_set_scale(1.0f, 1.0f);
-    else font_set_scale(0.8333333f, 0.8333333f);
-    font_set_alpha(alpha);
-    font_begin_text_bounds();
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(5.0f);
+    operation_begin_caption(x, 150.0f, alpha);
     font_printf(operation_captions_jump[main_language]);
     font_set_vertex_callback(0);
     font_printf(operation_captions_pull_or_press_the_steering_wheel[main_language]);
@@ -1761,6 +1565,21 @@ static char *operation_captions_keep_card_slot_clear[6] = {
     "/bc808080/\203\201\203\202\203\212\201[\203J\201[\203h\202\360\215\267\202\265\215\236\202\336\221O\202\311\203X\203\215\203b\203g\202\311\210\331\217\355\202\252\202\310\202\242\202\261\202\306\202\360\n\212m\224F\202\265\202\304\211\272\202\263\202\242\201B/bc5050a0/F-ZERO GX/bc808080/\210\310\212O\202\314\203f\201[\203^\202\360\n\223\374\202\352\202\310\202\242\202\305\216g\227p\202\267\202\351\202\261\202\306\202\360\220\204\217\247\202\265\202\334\202\267\201B\n\203v\203\214\203C\222\206\202\314\203J\201[\203h\202\314\224\262\202\253\215\267\202\265\202\315\201A\220\342\221\316\202\311\202\250\202\342\202\337\202\255\202\276\202\263\202\242\201B",
 };
 
+/* The same at the small size for every language. */
+static inline void operation_begin_small_caption(s32 x, f32 y, f32 alpha) {
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(x, y);
+    font_set_z(0.09f);
+    font_set_scale(0.8333333f, 0.8333333f);
+    font_set_alpha(alpha);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+}
+
 void license_card_show_page_variations(void) {
     f32 first;
     s32 x;
@@ -1770,28 +1589,9 @@ void license_card_show_page_variations(void) {
     if (operation_page_frames_left == operation_page_duration_frames - 1) {
         sound_se_play(0xA9100100);
     }
-    if (operation_page_frames_left < 15.0) {
-        t = 1.0 - (f32)operation_page_frames_left / 15.0;
-        x = 320.0f + (640.0f * t);
-    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-        x = 320.0f - (640.0f * t);
-    } else {
-        t = 0.0f;
-        x = 320;
-    }
+    t = operation_calc_slide(&x);
     ratio = (1.0f - t) * (1.0f - t);
-    font_reset();
-    font_enable_flags(0x80000000);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
-    font_set_pos(x, 345.0f);
-    font_set_z(0.09f);
-    font_set_scale(0.8333333f, 0.8333333f);
-    font_set_alpha(ratio);
-    font_begin_text_bounds();
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(5.0f);
+    operation_begin_small_caption(x, 345.0f, ratio);
     font_printf(operation_captions_card_variations[main_language]);
     font_set_vertex_callback(0);
     font_draw_frame((GXColor){255, 255, 255, 255.0f * ratio}, 20.0f);
@@ -1836,30 +1636,9 @@ void license_card_show_page_original_machine(void) {
     f32 sq;
     f32 base;
 
-    if (operation_page_frames_left < 15.0) {
-        t = 1.0 - (f32)operation_page_frames_left / 15.0;
-        x = 320.0f + (640.0f * t);
-    } else {
-        if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-            t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-            x = 320.0f - (640.0f * t);
-        } else {
-            t = 0.0f;
-            x = 320;
-        }
-    }
+    t = operation_calc_slide(&x);
     sq = (1.0f - t) * (1.0f - t);
-    font_reset();
-    font_enable_flags(0x80000000);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
-    font_set_pos(x, 345.0f);
-    font_set_z(0.09f);
-    font_set_scale(0.8333333f, 0.8333333f);
-    font_set_alpha(sq);
-    font_begin_text_bounds();
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(5.0f);
+    operation_begin_small_caption(x, 345.0f, sq);
     font_printf(operation_captions_get_original_machine[main_language]);
     font_set_vertex_callback(0);
     font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * sq}, 20.0f);
@@ -1907,17 +1686,7 @@ void license_card_show_page_pilot_points(void) {
         pos = 0x140;
     }
     t = (1.0f - t) * (1.0f - t);
-    font_reset();
-    font_enable_flags(0x80000000);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
-    font_set_pos(pos, 345.0f);
-    font_set_z(0.09f);
-    font_set_scale(0.8333333f, 0.8333333f);
-    font_set_alpha(t);
-    font_begin_text_bounds();
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(5.0f);
+    operation_begin_small_caption(pos, 345.0f, t);
     font_printf(operation_captions_earn_pilot_points[main_language]);
     font_set_vertex_callback(0);
     font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * t}, 20.0f);
@@ -1976,17 +1745,7 @@ void license_card_show_page_parts_exchange(void) {
     }
     t = 1.0f - t;
     opacity = t * t;
-    font_reset();
-    font_enable_flags(0x8000u << 16);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
-    font_set_pos(position, 345.0f);
-    font_set_z(0.09f);
-    font_set_scale(0.8333333f, 0.8333333f);
-    font_set_alpha(opacity);
-    font_begin_text_bounds();
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(5.0f);
+    operation_begin_small_caption(position, 345.0f, opacity);
     font_printf(operation_captions_exchange_pilot_points_for_parts[main_language]);
     font_set_vertex_callback(0);
     font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * opacity}, 20.0f);
@@ -2002,28 +1761,9 @@ void license_card_show_page_saved_data(void) {
     s32 x;
     f32 t;
     f32 alpha;
-    if (operation_page_frames_left < 15.0) {
-        t = 1.0 - (f32)operation_page_frames_left / 15.0;
-        x = 320.0f + (640.0f * t);
-    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-        x = 320.0f - (640.0f * t);
-    } else {
-        t = 0.0f;
-        x = 320;
-    }
+    t = operation_calc_slide(&x);
     alpha = (1.0f - t) * (1.0f - t);
-    font_reset();
-    font_enable_flags(0x80000000);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
-    font_set_pos(x, 345.0f);
-    font_set_z(0.09f);
-    font_set_scale(0.8333333f, 0.8333333f);
-    font_set_alpha(alpha);
-    font_begin_text_bounds();
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(5.0f);
+    operation_begin_small_caption(x, 345.0f, alpha);
     font_printf(operation_captions_save_other_information[main_language]);
     font_set_vertex_callback(0);
     font_draw_frame((GXColor){255, 255, 255, 255.0f * alpha}, 20.0f);
@@ -2041,28 +1781,9 @@ void license_card_show_page_password(void) {
     if (operation_page_frames_left == operation_page_duration_frames - 1) {
         sound_se_play(0xA9121600);
     }
-    if (operation_page_frames_left < 15.0) {
-        t = 1.0 - (f32)operation_page_frames_left / 15.0;
-        x = 320.0f + (640.0f * t);
-    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-        x = 320.0f - (640.0f * t);
-    } else {
-        t = 0.0f;
-        x = 320;
-    }
+    t = operation_calc_slide(&x);
     alpha = (1.0f - t) * (1.0f - t);
-    font_reset();
-    font_enable_flags(0x80000000);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
-    font_set_pos(x, 345.0f);
-    font_set_z(0.09f);
-    font_set_scale(0.8333333f, 0.8333333f);
-    font_set_alpha(alpha);
-    font_begin_text_bounds();
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(5.0f);
+    operation_begin_small_caption(x, 345.0f, alpha);
     font_printf(operation_captions_get_password_by_time_attack[main_language]);
     font_set_vertex_callback(0);
     font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
@@ -2112,17 +1833,7 @@ void license_card_show_page_internet_ranking(void) {
         }
     }
     alpha = (1.0f - blend) * (1.0f - blend);
-    font_reset();
-    font_enable_flags(0x80000000);
-    font_set_space_scale(0.5f);
-    font_set_align(9);
-    font_set_pos(text_x, 345.0f);
-    font_set_z(0.09f);
-    font_set_scale(0.8333333f, 0.8333333f);
-    font_set_alpha(alpha);
-    font_begin_text_bounds();
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(5.0f);
+    operation_begin_small_caption(text_x, 345.0f, alpha);
     font_printf(operation_captions_enter_password_on_website[main_language]);
     font_set_vertex_callback(0);
     font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
@@ -2156,16 +1867,7 @@ void license_card_show_page_ax_exchange(void) {
         sound_se_play(0xA9121000);
     }
 
-    if (operation_page_frames_left < 15.0) {
-        ratio = 1.0 - (f32)operation_page_frames_left / 15.0;
-        x = 320.0f + (640.0f * ratio);
-    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-        ratio = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-        x = 320.0f - (640.0f * ratio);
-    } else {
-        ratio = 0.0f;
-        x = 320;
-    }
+    ratio = operation_calc_slide(&x);
     fade = (1.0f - ratio) * (1.0f - ratio);
 
     font_reset();
@@ -2224,20 +1926,11 @@ void license_card_show_page_machine_data(void) {
     f32 t;
     f32 opacity;
     s32 x;
-    if (operation_page_frames_left < 15.0) {
-        t = 1.0 - (f32)operation_page_frames_left / 15.0;
-        x = 320.0f + (640.0f * t);
-    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-        x = 320.0f - (640.0f * t);
-    } else {
-        t = 0.0f;
-        x = 320;
-    }
+    t = operation_calc_slide(&x);
     t = 1.0f - t;
     opacity = t * t;
     font_reset();
-    font_enable_flags(1U << 31);
+    font_enable_flags(0x80000000);
     font_set_space_scale(0.5f);
     font_set_align(9);
     font_set_pos(x, 345.0f);
@@ -2260,7 +1953,7 @@ void license_card_show_page_machine_data(void) {
         font_set_scale(0.44f, 0.44f);
     }
     font_set_align(18);
-    font_enable_flags(1U << 31);
+    font_enable_flags(0x80000000);
     font_set_space_scale(0.5f);
     font_set_pos(591.0f, 289.0f);
     font_printf(operation_captions_keep_card_slot_clear[main_language]);

@@ -1206,6 +1206,61 @@ static inline void rope_skin(Accessory *w, ModelVertex *vertices) {
         }
     }
 }
+/* The speed of every node from its last two positions. */
+static inline void accessory_calc_all_velocities(Accessory *acc) {
+    AccessoryNode *node;
+    u32 i;
+
+    for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
+        node->vel.x = node->pos.x - node->prev.x;
+        node->vel.y = node->pos.y - node->prev.y;
+        node->vel.z = node->pos.z - node->prev.z;
+    }
+}
+
+/* Puts the nodes back to the joint when a restart was asked for. */
+static inline void accessory_restart(Accessory *acc) {
+    u32 i;
+    AccessoryNode *node;
+
+    av_disp_get_effective_vertices(acc->model);
+    if (acc->flags & 2) {
+        acc->flags &= ~2;
+        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+        mathutil_mtxA_push();
+        for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
+            mathutil_mtxA_peek();
+            mathutil_mtxA_tf_point(&node->rest, &node->pos);
+        }
+        mathutil_mtx_stack_drop();
+    }
+}
+
+/* Moves the free nodes by their speed and gravity. */
+static inline void accessory_fall(Accessory *acc) {
+    u32 i;
+    AccessoryNode *node;
+
+    for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
+        if (!(node->flags & 1)) {
+            node->prev = node->pos;
+            node->pos.x += node->vel.x;
+            node->pos.y += node->vel.y;
+            node->pos.z += node->vel.z;
+            node->pos.y -= 0.0013611111376020642;
+            node->vel.y -= 0.0027222224f;
+        }
+    }
+}
+
+/* Moves the vertices of the model to the nodes. */
+static inline void accessory_skin(Accessory *acc) {
+    ModelVertex *vertices = av_disp_get_effective_vertices(acc->model);
+
+    mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+    rope_skin(acc, vertices);
+}
+
 
 /* Gravity step of a rope node: half a step on the position, a full step on the velocity. Plain static: the
    module's -inline auto inlines it at every call and the vertex_idx drops the out-of-line copy. */
@@ -1380,7 +1435,6 @@ void accessory_init_gordon_eri_o(Accessory *acc) {
 
 void accessory_update_gordon_eri_o(Accessory *acc) {
     u32 clamp_idx;
-    ModelVertex *vertices;
     u32 first_sphere_idx;
     Vec3 v;
     SkeletonJoint *joint4;
@@ -1394,7 +1448,6 @@ void accessory_update_gordon_eri_o(Accessory *acc) {
     u32 li;
     AccessoryLink *l;
     AccessoryNode *a;
-    u32 vi;
     AccessoryNode *first_sphere_link_end;
     AccessoryNode *move_node;
     AccessoryNode *b;
@@ -1405,7 +1458,6 @@ void accessory_update_gordon_eri_o(Accessory *acc) {
     u32 first_sphere_link_idx;
     AccessoryNode *clamp_node;
     f32 len;
-    AccessoryNode *vn;
     Vec3 dif;
     Vec3 t;
     f32 r;
@@ -1414,11 +1466,7 @@ void accessory_update_gordon_eri_o(Accessory *acc) {
     SkeletonJoint *joints;
     f32 fb;
     if (acc && acc->model) {
-        av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
-            accessory_reset_nodes_to_joint(acc);
-        }
+        accessory_restart(acc);
         g.x = 0.0f;
         g.y = -9.8f / 3600.0f;
         g.z = 0.0f;
@@ -1647,15 +1695,9 @@ void accessory_update_gordon_eri_o(Accessory *acc) {
                 }
             }
         }
-        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
-            vn->vel.x = vn->pos.x - vn->prev.x;
-            vn->vel.y = vn->pos.y - vn->prev.y;
-            vn->vel.z = vn->pos.z - vn->prev.z;
-        }
+        accessory_calc_all_velocities(acc);
         accessory_save_free_node_pos(acc);
-        vertices = av_disp_get_effective_vertices(acc->model);
-        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-        rope_skin(acc, vertices);
+        accessory_skin(acc);
     }
 }
 
@@ -1718,7 +1760,6 @@ void accessory_update_gordon_eri_u(Accessory *self)
     s32 n;
     AccessoryNode *part;
     SkeletonJoint *joint;
-    ModelVertex *vertices;
     s32 j;
     AccessoryNode *delta;
 
@@ -1728,12 +1769,7 @@ void accessory_update_gordon_eri_u(Accessory *self)
     if (self->model == 0) {
         return;
     }
-    av_disp_get_effective_vertices(self->model);
-
-    if (self->flags & 2) {
-        self->flags &= ~2;
-        accessory_reset_nodes_to_joint(self);
-    }
+    accessory_restart(self);
 
     joint = &self->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[self->part]];
     n = 0;
@@ -1756,9 +1792,7 @@ void accessory_update_gordon_eri_u(Accessory *self)
         delta->vel.z = delta->pos.z - delta->prev.z;
     }
 
-    vertices = av_disp_get_effective_vertices(self->model);
-    mathutil_mtxA_from_mtx(self->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[self->part]].mtx);
-    rope_skin(self, vertices);
+    accessory_skin(self);
 }
 
 void accessory_init_eri_o(Accessory *g) {
@@ -1865,8 +1899,6 @@ void accessory_init_eri_o(Accessory *g) {
 void accessory_update_eri_o(Accessory *acc) {
     u32 move_idx;
     u32 clamp_idx;
-    u32 vi;
-    AccessoryNode *vn;
     Vec3 delta;
     u32 pull_idx;
     AccessoryNode *clamp_node;
@@ -1877,17 +1909,12 @@ void accessory_update_eri_o(Accessory *acc) {
     AccessoryNode *a;
     Vec3 dif;
     SkeletonJoint *joint6;
-    ModelVertex *vertices;
     f32 len;
     AccessoryNode *move_node;
     AccessoryNode *b;
     Vec3 target;
     if (acc && acc->model) {
-        av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
-            accessory_reset_nodes_to_joint(acc);
-        }
+        accessory_restart(acc);
         for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
             if (!(move_node->flags & 1)) {
                 move_node->prev = move_node->pos;
@@ -1931,14 +1958,8 @@ void accessory_update_eri_o(Accessory *acc) {
                 clamp_node->prev = clamp_node->pos;
             }
         }
-        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
-            vn->vel.x = vn->pos.x - vn->prev.x;
-            vn->vel.y = vn->pos.y - vn->prev.y;
-            vn->vel.z = vn->pos.z - vn->prev.z;
-        }
-        vertices = av_disp_get_effective_vertices(acc->model);
-        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-        rope_skin(acc, vertices);
+        accessory_calc_all_velocities(acc);
+        accessory_skin(acc);
         accessory_save_free_node_pos(acc);
     }
 }
@@ -2012,7 +2033,6 @@ void accessory_update_eri_u(Accessory *self)
     s32 n;
     AccessoryNode *part;
     SkeletonJoint *joint;
-    ModelVertex *vertices;
     s32 j;
     AccessoryNode *delta;
 
@@ -2022,12 +2042,7 @@ void accessory_update_eri_u(Accessory *self)
     if (self->model == 0) {
         return;
     }
-    av_disp_get_effective_vertices(self->model);
-
-    if (self->flags & 2) {
-        self->flags &= ~2;
-        accessory_reset_nodes_to_joint(self);
-    }
+    accessory_restart(self);
 
     joint = &self->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[self->part]];
     n = 0;
@@ -2050,9 +2065,7 @@ void accessory_update_eri_u(Accessory *self)
         delta->vel.z = delta->pos.z - delta->prev.z;
     }
 
-    vertices = av_disp_get_effective_vertices(self->model);
-    mathutil_mtxA_from_mtx(self->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[self->part]].mtx);
-    rope_skin(self, vertices);
+    accessory_skin(self);
 }
 
 // Initializes accessory data only when an accessory object is present.
@@ -2219,8 +2232,6 @@ void accessory_update_falcon_front_o(Accessory *acc) {
     u32 clamp_idx;
     AccessoryNode *clamp_node;
     AccessoryNode *b;
-    u32 vi;
-    ModelVertex *vertices;
     u32 pull_idx;
     AccessoryNode *pull_node;
     f32 len;
@@ -2229,16 +2240,11 @@ void accessory_update_falcon_front_o(Accessory *acc) {
     SkeletonJoint *joint5;
     Vec3 target;
     u32 ci;
-    AccessoryNode *vn;
     AccessoryNode *move_node;
     SkeletonJoint *joint6;
     AccessoryNode *cn;
     if (acc && acc->model) {
-        av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
-            accessory_reset_nodes_to_joint(acc);
-        }
+        accessory_restart(acc);
         for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
             if (!(move_node->flags & 1)) {
                 move_node->prev = move_node->pos;
@@ -2286,18 +2292,12 @@ void accessory_update_falcon_front_o(Accessory *acc) {
                 clamp_node->prev = clamp_node->pos;
             }
         }
-        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
-            vn->vel.x = vn->pos.x - vn->prev.x;
-            vn->vel.y = vn->pos.y - vn->prev.y;
-            vn->vel.z = vn->pos.z - vn->prev.z;
-        }
+        accessory_calc_all_velocities(acc);
         for (ci = 0, cn = acc->nodes; ci < acc->node_count; ci++, cn++) {
             dst = &accessory_saved_node_pos[ci];
             *dst = cn->pos;
         }
-        vertices = av_disp_get_effective_vertices(acc->model);
-        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-        rope_skin(acc, vertices);
+        accessory_skin(acc);
     }
 }
 
@@ -2825,7 +2825,6 @@ void accessory_update_james_jacket(Accessory *acc) {
     u32 vi;
     AccessoryNode *vn;
     AccessoryLink *l;
-    ModelVertex *vertices;
     Vec3 target;
     AccessoryNode *clamp_node;
     Vec3 random;
@@ -2835,11 +2834,7 @@ void accessory_update_james_jacket(Accessory *acc) {
     AccessoryNode *b;
     f32 len;
     if (acc && acc->model) {
-        av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
-            accessory_reset_nodes_to_joint(acc);
-        }
+        accessory_restart(acc);
         for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
             if (!(move_node->flags & 1)) {
                 move_node->prev = move_node->pos;
@@ -2884,9 +2879,7 @@ void accessory_update_james_jacket(Accessory *acc) {
             vn->vel.y += 0.5 * random.y;
             vn->vel.z += 0.5 * random.z;
         }
-        vertices = av_disp_get_effective_vertices(acc->model);
-        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-        rope_skin(acc, vertices);
+        accessory_skin(acc);
     }
 }
 
@@ -3300,8 +3293,6 @@ void accessory_update_shadow_mant(Accessory *acc) {
     AccessoryLink *l;
     AccessoryNode *a;
     u32 vi;
-    AccessoryNode *move_node;
-    u32 move_idx;
     AccessoryNode *vn;
     u32 pull_idx;
     AccessoryNode *pull_node;
@@ -3315,21 +3306,8 @@ void accessory_update_shadow_mant(Accessory *acc) {
     Vec3 target;
     f32 len;
     if (acc && acc->model) {
-        av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
-            accessory_reset_nodes_to_joint(acc);
-        }
-        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
-                move_node->prev = move_node->pos;
-                move_node->pos.x += move_node->vel.x;
-                move_node->pos.y += move_node->vel.y;
-                move_node->pos.z += move_node->vel.z;
-                move_node->pos.y -= 0.0013611111376020642;
-                move_node->vel.y -= 0.0027222224f;
-            }
-        }
+        accessory_restart(acc);
+        accessory_fall(acc);
         accessory_place_fixed_nodes(acc);
         for (k = 0; k < 4; k++) {
             for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
@@ -3530,8 +3508,6 @@ void accessory_update_boss_mant(Accessory *acc) {
     AccessoryLink *l;
     AccessoryNode *a;
     u32 vi;
-    AccessoryNode *move_node;
-    u32 move_idx;
     AccessoryNode *vn;
     u32 pull_idx;
     AccessoryNode *pull_node;
@@ -3545,21 +3521,8 @@ void accessory_update_boss_mant(Accessory *acc) {
     Vec3 target;
     f32 len;
     if (acc && acc->model) {
-        av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
-            accessory_reset_nodes_to_joint(acc);
-        }
-        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
-                move_node->prev = move_node->pos;
-                move_node->pos.x += move_node->vel.x;
-                move_node->pos.y += move_node->vel.y;
-                move_node->pos.z += move_node->vel.z;
-                move_node->pos.y -= 0.0013611111376020642;
-                move_node->vel.y -= 0.0027222224f;
-            }
-        }
+        accessory_restart(acc);
+        accessory_fall(acc);
         accessory_place_fixed_nodes(acc);
         for (k = 0; k < 4; k++) {
             for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
@@ -3754,22 +3717,15 @@ void accessory_update_boss_eri(Accessory *acc) {
     u32 clamp_idx;
     AccessoryLink *l;
     AccessoryNode *clamp_node;
-    u32 vi;
     AccessoryNode *a;
     SkeletonJoint *joint5;
     u32 move_idx;
     AccessoryNode *move_node;
-    AccessoryNode *vn;
     Vec3 dif;
     Vec3 target;
-    ModelVertex *vertices;
     AccessoryNode *b;
     if (acc && acc->model) {
-        av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
-            accessory_reset_nodes_to_joint(acc);
-        }
+        accessory_restart(acc);
         for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
             if (!(move_node->flags & 1)) {
                 move_node->prev = move_node->pos;
@@ -3800,14 +3756,8 @@ void accessory_update_boss_eri(Accessory *acc) {
                 clamp_node->prev = clamp_node->pos;
             }
         }
-        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
-            vn->vel.x = vn->pos.x - vn->prev.x;
-            vn->vel.y = vn->pos.y - vn->prev.y;
-            vn->vel.z = vn->pos.z - vn->prev.z;
-        }
-        vertices = av_disp_get_effective_vertices(acc->model);
-        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-        rope_skin(acc, vertices);
+        accessory_calc_all_velocities(acc);
+        accessory_skin(acc);
     }
 }
 
@@ -3923,11 +3873,7 @@ void accessory_update_guster_jacket_o(Accessory *acc) {
     u32 j;
     if (obj != 0) {
     if (obj->model != 0) {
-    av_disp_get_effective_vertices(obj->model);
-    if (obj->flags & 2) {
-        obj->flags &= ~2;
-        accessory_reset_nodes_to_joint(obj);
-    }
+    accessory_restart(obj);
     integrationPoint = obj->nodes;
     for (i = 0; i < obj->node_count; i++, integrationPoint++) {
         AccessoryNode *p = integrationPoint;
@@ -4180,11 +4126,7 @@ void accessory_update_scarf_belt(Accessory *acc) {
     u32 k;
     s32 chara_id2;
     if (acc && acc->model) {
-        av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
-            accessory_reset_nodes_to_joint(acc);
-        }
+        accessory_restart(acc);
         for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
             if (!(move_node->flags & 1)) {
                 move_node->prev = move_node->pos;
@@ -4878,7 +4820,6 @@ void accessory_update_jack_hair(Accessory *rope) {
     u32 i;
     AccessoryNode *n;
     SkeletonJoint *model;
-    ModelVertex *skin;
     f32 scale;
     Vec3 delta;
     Vec3 world_point;
@@ -4913,9 +4854,7 @@ void accessory_update_jack_hair(Accessory *rope) {
 
         accessory_calc_node_velocities(rope);
 
-        skin = av_disp_get_effective_vertices(rope->model);
-        mathutil_mtxA_from_mtx(rope->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[rope->part]].mtx);
-        rope_skin(rope, skin);
+        accessory_skin(rope);
     }
 }
 
@@ -5051,7 +4990,6 @@ void accessory_update_plisia_hair(Accessory *rope) {
     u32 vel_idx;
     AccessoryNode *fixed_node;
     SkeletonJoint *joint8;
-    ModelVertex *vertices;
     u32 pull_idx;
     SkeletonJoint *joint7;
     AccessoryNode *p;
@@ -5190,9 +5128,7 @@ void accessory_update_plisia_hair(Accessory *rope) {
             }
         }
 
-        vertices = av_disp_get_effective_vertices(rope->model);
-        mathutil_mtxA_from_mtx(rope->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[rope->part]].mtx);
-        rope_skin(rope, vertices);
+        accessory_skin(rope);
     }
 }
 
@@ -5266,15 +5202,12 @@ void accessory_init_hige(Accessory *obj) {
 
 void accessory_update_hige(Accessory *rope) {
 
-    ModelVertex *vertices;
     u32 i;
     AccessoryNode *node;
     SkeletonJoint *model;
     u32 j;
     AccessoryNode *spring_node;
     u32 spring_index;
-    AccessoryNode *move_node;
-    u32 move_index;
     AccessoryNode *velocity_node;
     u32 velocity_index;
     f32 scale;
@@ -5282,22 +5215,9 @@ void accessory_update_hige(Accessory *rope) {
     Vec3 world_point;
 
     if (rope != NULL && rope->model != NULL) {
-    av_disp_get_effective_vertices(rope->model);
-    if (rope->flags & 2) {
-        rope->flags &= ~2;
-        accessory_reset_nodes_to_joint(rope);
-    }
+    accessory_restart(rope);
 
-    for (move_index = 0, move_node = rope->nodes; move_index < rope->node_count; move_index++, move_node++) {
-        if (!(move_node->flags & 1)) {
-            move_node->prev = move_node->pos;
-            move_node->pos.x += move_node->vel.x;
-            move_node->pos.y += move_node->vel.y;
-            move_node->pos.z += move_node->vel.z;
-            move_node->pos.y -= 0.0013611111376020642;
-            move_node->vel.y -= 0.0027222224f;
-        }
-    }
+    accessory_fall(rope);
 
     accessory_place_fixed_nodes(rope);
 
@@ -5343,9 +5263,7 @@ void accessory_update_hige(Accessory *rope) {
         velocity_node->vel.z = 1.2f * (velocity_node->pos.z - velocity_node->prev.z);
     }
 
-    vertices = av_disp_get_effective_vertices(rope->model);
-    mathutil_mtxA_from_mtx(rope->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[rope->part]].mtx);
-    rope_skin(rope, vertices);
+    accessory_skin(rope);
     }
 }
 void accessory_init_koshi(Accessory *rope) {
@@ -5444,15 +5362,12 @@ void accessory_init_koshi(Accessory *rope) {
 }
 
 void accessory_update_koshi(Accessory *acc) {
-    ModelVertex *vertices;
     u32 li;
     u32 vi;
     u32 k;
     AccessoryNode *vn;
     AccessoryLink *l;
     AccessoryNode *a;
-    AccessoryNode *move_node;
-    u32 move_idx;
     u32 pull_idx;
     AccessoryNode *pull_node;
     SkeletonJoint *joint6;
@@ -5462,21 +5377,8 @@ void accessory_update_koshi(Accessory *acc) {
     Vec3 target;
     f32 len;
     if (acc && acc->model) {
-        av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
-            accessory_reset_nodes_to_joint(acc);
-        }
-        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
-                move_node->prev = move_node->pos;
-                move_node->pos.x += move_node->vel.x;
-                move_node->pos.y += move_node->vel.y;
-                move_node->pos.z += move_node->vel.z;
-                move_node->pos.y -= 0.0013611111376020642;
-                move_node->vel.y -= 0.0027222224f;
-            }
-        }
+        accessory_restart(acc);
+        accessory_fall(acc);
         accessory_place_fixed_nodes(acc);
         for (k = 0; k < 4; k++) {
             for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
@@ -5532,9 +5434,7 @@ void accessory_update_koshi(Accessory *acc) {
             vn->vel.y += 0.5 * random.y;
             vn->vel.z += 0.5 * random.z;
         }
-        vertices = av_disp_get_effective_vertices(acc->model);
-        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-        rope_skin(acc, vertices);
+        accessory_skin(acc);
     }
 }
 
@@ -5661,30 +5561,14 @@ void accessory_update_baba_jacket(Accessory *acc) {
     u32 k;
     f32 len;
     u32 vi;
-    AccessoryNode *move_node;
     AccessoryNode *vn;
     AccessoryNode *a;
-    u32 move_idx;
-    ModelVertex *vertices;
     AccessoryNode *b;
     Vec3 delta;
     Vec3 random;
     if (acc && acc->model) {
-        av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
-            accessory_reset_nodes_to_joint(acc);
-        }
-        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
-                move_node->prev = move_node->pos;
-                move_node->pos.x += move_node->vel.x;
-                move_node->pos.y += move_node->vel.y;
-                move_node->pos.z += move_node->vel.z;
-                move_node->pos.y -= 0.0013611111376020642;
-                move_node->vel.y -= 0.0027222224f;
-            }
-        }
+        accessory_restart(acc);
+        accessory_fall(acc);
         accessory_place_fixed_nodes(acc);
         for (k = 0; k < 8; k++) {
             for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
@@ -5719,9 +5603,7 @@ void accessory_update_baba_jacket(Accessory *acc) {
             vn->vel.y += 0.5 * random.y;
             vn->vel.z += 0.5 * random.z;
         }
-        vertices = av_disp_get_effective_vertices(acc->model);
-        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-        rope_skin(acc, vertices);
+        accessory_skin(acc);
     }
 }
 
@@ -5849,7 +5731,6 @@ void accessory_update_neelsen_momo(Accessory *acc) {
     u32 li;
     Vec3 delta;
     u32 pass;
-    u32 vi;
     u32 move_idx;
     Vec3 random;
     AccessoryLink *l;
@@ -5858,7 +5739,6 @@ void accessory_update_neelsen_momo(Accessory *acc) {
     u32 pull_idx;
     AccessoryNode *clamp_node;
     AccessoryNode *move_node;
-    ModelVertex *vertices;
     Vec3 dif;
     AccessoryNode *a;
     AccessoryNode *pull_node;
@@ -5867,13 +5747,8 @@ void accessory_update_neelsen_momo(Accessory *acc) {
     SkeletonJoint *joint6;
     AccessoryNode *b;
     Vec3 target;
-    AccessoryNode *vn;
     if (acc && acc->model) {
-        av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
-            accessory_reset_nodes_to_joint(acc);
-        }
+        accessory_restart(acc);
         for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
             if (!(move_node->flags & 1)) {
                 accessory_get_random_vec(&random);
@@ -5928,14 +5803,8 @@ void accessory_update_neelsen_momo(Accessory *acc) {
                 clamp_node->prev = clamp_node->pos;
             }
         }
-        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
-            vn->vel.x = vn->pos.x - vn->prev.x;
-            vn->vel.y = vn->pos.y - vn->prev.y;
-            vn->vel.z = vn->pos.z - vn->prev.z;
-        }
-        vertices = av_disp_get_effective_vertices(acc->model);
-        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-        rope_skin(acc, vertices);
+        accessory_calc_all_velocities(acc);
+        accessory_skin(acc);
     }
 }
 
@@ -6053,7 +5922,6 @@ void accessory_update_momo_sune(Accessory *acc) {
     u32 li;
     Vec3 delta;
     u32 pass;
-    u32 vi;
     u32 move_idx;
     Vec3 random;
     AccessoryLink *l;
@@ -6062,7 +5930,6 @@ void accessory_update_momo_sune(Accessory *acc) {
     u32 pull_idx;
     AccessoryNode *clamp_node;
     AccessoryNode *move_node;
-    ModelVertex *vertices;
     Vec3 dif;
     AccessoryNode *a;
     AccessoryNode *pull_node;
@@ -6071,13 +5938,8 @@ void accessory_update_momo_sune(Accessory *acc) {
     SkeletonJoint *joint6;
     AccessoryNode *b;
     Vec3 target;
-    AccessoryNode *vn;
     if (acc && acc->model) {
-        av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
-            accessory_reset_nodes_to_joint(acc);
-        }
+        accessory_restart(acc);
         for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
             if (!(move_node->flags & 1)) {
                 accessory_get_random_vec(&random);
@@ -6132,14 +5994,8 @@ void accessory_update_momo_sune(Accessory *acc) {
                 clamp_node->prev = clamp_node->pos;
             }
         }
-        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
-            vn->vel.x = vn->pos.x - vn->prev.x;
-            vn->vel.y = vn->pos.y - vn->prev.y;
-            vn->vel.z = vn->pos.z - vn->prev.z;
-        }
-        vertices = av_disp_get_effective_vertices(acc->model);
-        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-        rope_skin(acc, vertices);
+        accessory_calc_all_velocities(acc);
+        accessory_skin(acc);
     }
 }
 
@@ -6223,35 +6079,19 @@ void accessory_init_mrs_hair(Accessory *set) {
 }
 
 void accessory_update_mrs_hair(Accessory *acc) {
-    ModelVertex *vertices;
     SkeletonJoint *joint5;
     u32 clamp_idx;
     AccessoryNode *clamp_node;
     u32 vi;
     AccessoryNode *vn;
-    AccessoryNode *move_node;
-    u32 move_idx;
     u32 pull_idx;
     AccessoryNode *pull_node;
     SkeletonJoint *joint6;
     Vec3 dif;
     Vec3 target;
     if (acc && acc->model) {
-        av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
-            accessory_reset_nodes_to_joint(acc);
-        }
-        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
-                move_node->prev = move_node->pos;
-                move_node->pos.x += move_node->vel.x;
-                move_node->pos.y += move_node->vel.y;
-                move_node->pos.z += move_node->vel.z;
-                move_node->pos.y -= 0.0013611111376020642;
-                move_node->vel.y -= 0.0027222224f;
-            }
-        }
+        accessory_restart(acc);
+        accessory_fall(acc);
         accessory_place_fixed_nodes(acc);
         joint6 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
         for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
@@ -6285,9 +6125,7 @@ void accessory_update_mrs_hair(Accessory *acc) {
             vn->vel.y = 0.8f * (vn->pos.y - vn->prev.y);
             vn->vel.z = 0.8f * (vn->pos.z - vn->prev.z);
         }
-        vertices = av_disp_get_effective_vertices(acc->model);
-        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-        rope_skin(acc, vertices);
+        accessory_skin(acc);
     }
 }
 
@@ -6825,39 +6663,23 @@ void accessory_init_don_mant(Accessory *obj) {
 
 void accessory_update_don_mant(Accessory *acc) {
     u32 li;
-    AccessoryNode *move_node;
     u32 pull_idx;
     u32 k;
     u32 vi;
-    u32 move_idx;
     AccessoryNode *pull_node;
     AccessoryLink *l;
     Vec3 delta;
     AccessoryNode *vn;
     Vec3 random;
     AccessoryNode *a;
-    ModelVertex *vertices;
     SkeletonJoint *joint6;
     AccessoryNode *b;
     Vec3 push;
     Vec3 target;
     f32 len;
     if (acc && acc->model) {
-        av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
-            accessory_reset_nodes_to_joint(acc);
-        }
-        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
-                move_node->prev = move_node->pos;
-                move_node->pos.x += move_node->vel.x;
-                move_node->pos.y += move_node->vel.y;
-                move_node->pos.z += move_node->vel.z;
-                move_node->pos.y -= 0.0013611111376020642;
-                move_node->vel.y -= 0.0027222224f;
-            }
-        }
+        accessory_restart(acc);
+        accessory_fall(acc);
         accessory_place_fixed_nodes(acc);
         for (k = 0; k < 4; k++) {
             for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
@@ -6915,9 +6737,7 @@ void accessory_update_don_mant(Accessory *acc) {
             vn->vel.y += 0.5 * random.y;
             vn->vel.z += 0.5 * random.z;
         }
-        vertices = av_disp_get_effective_vertices(acc->model);
-        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-        rope_skin(acc, vertices);
+        accessory_skin(acc);
     }
 }
 
@@ -7355,7 +7175,6 @@ void accessory_update_sherlok_mant_o(Accessory *self)
     s32 n;
     AccessoryNode *part;
     SkeletonJoint *joint;
-    ModelVertex *vertices;
 
     if (self == 0) {
         return;
@@ -7363,12 +7182,7 @@ void accessory_update_sherlok_mant_o(Accessory *self)
     if (self->model == 0) {
         return;
     }
-    av_disp_get_effective_vertices(self->model);
-
-    if (self->flags & 2) {
-        self->flags &= ~2;
-        accessory_reset_nodes_to_joint(self);
-    }
+    accessory_restart(self);
 
     joint = &self->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[self->part]];
     n = 0;
@@ -7384,9 +7198,7 @@ void accessory_update_sherlok_mant_o(Accessory *self)
         }
     }
 
-    vertices = av_disp_get_effective_vertices(self->model);
-    mathutil_mtxA_from_mtx(self->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[self->part]].mtx);
-    rope_skin(self, vertices);
+    accessory_skin(self);
 }
 
 void accessory_init_spade_mant(Accessory *rope) {
@@ -7548,17 +7360,12 @@ void accessory_update_spade_mant(Accessory *r) {
     AccessoryLink *link;
     AccessoryNode *a, *b, *n;
     u32 i;
-    ModelVertex *vertices;
     u32 solve_iterations;
     u32 compress_count, pass, ndiv;
     f32 hip_x, hip_y, zero, thigh_x0, thigh_x1, shin_y0, shin_x1, shin_y1, outerx, lowx, lowy;
 
     if (r && r->model) {
-    av_disp_get_effective_vertices(r->model);
-    if (r->flags & 2) {
-        r->flags &= ~2;
-        accessory_reset_nodes_to_joint(r);
-    }
+    accessory_restart(r);
     ndiv = (r->owner->lod == 2) ? 8 : 12;
     for (i = 0, n = r->nodes; i < r->node_count; i++, n++) {
         if (!(n->flags & 1)) {
@@ -7676,9 +7483,7 @@ void accessory_update_spade_mant(Accessory *r) {
         n->vel.z += 0.5 * noise.z;
     }
     accessory_calc_normals(r, ndiv);
-    vertices = av_disp_get_effective_vertices(r->model);
-    mathutil_mtxA_from_mtx(r->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[r->part]].mtx);
-    rope_skin(r, vertices);
+    accessory_skin(r);
     }
 }
 
@@ -7818,27 +7623,11 @@ void accessory_update_daigoroh_jacket(Accessory *acc) {
     AccessoryNode *vn;
     u32 k;
     AccessoryNode *a;
-    AccessoryNode *move_node;
-    u32 move_idx;
-    ModelVertex *vertices;
     AccessoryNode *b;
     Vec3 random;
     if (acc && acc->model) {
-        av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
-            accessory_reset_nodes_to_joint(acc);
-        }
-        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
-                move_node->prev = move_node->pos;
-                move_node->pos.x += move_node->vel.x;
-                move_node->pos.y += move_node->vel.y;
-                move_node->pos.z += move_node->vel.z;
-                move_node->pos.y -= 0.0013611111376020642;
-                move_node->vel.y -= 0.0027222224f;
-            }
-        }
+        accessory_restart(acc);
+        accessory_fall(acc);
         accessory_place_fixed_nodes(acc);
         for (k = 0; k < 4; k++) {
             for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
@@ -7864,9 +7653,7 @@ void accessory_update_daigoroh_jacket(Accessory *acc) {
             vn->vel.y += 0.5 * random.y;
             vn->vel.z += 0.5 * random.z;
         }
-        vertices = av_disp_get_effective_vertices(acc->model);
-        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-        rope_skin(acc, vertices);
+        accessory_skin(acc);
     }
 }
 
@@ -7996,27 +7783,11 @@ void accessory_update_lily_jacket(Accessory *acc) {
     AccessoryNode *vn;
     u32 k;
     AccessoryNode *a;
-    AccessoryNode *move_node;
-    u32 move_idx;
-    ModelVertex *vertices;
     AccessoryNode *b;
     Vec3 random;
     if (acc && acc->model) {
-        av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
-            accessory_reset_nodes_to_joint(acc);
-        }
-        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
-                move_node->prev = move_node->pos;
-                move_node->pos.x += move_node->vel.x;
-                move_node->pos.y += move_node->vel.y;
-                move_node->pos.z += move_node->vel.z;
-                move_node->pos.y -= 0.0013611111376020642;
-                move_node->vel.y -= 0.0027222224f;
-            }
-        }
+        accessory_restart(acc);
+        accessory_fall(acc);
         accessory_place_fixed_nodes(acc);
         for (k = 0; k < 4; k++) {
             for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
@@ -8042,9 +7813,7 @@ void accessory_update_lily_jacket(Accessory *acc) {
             vn->vel.y += 0.5 * random.y;
             vn->vel.z += 0.5 * random.z;
         }
-        vertices = av_disp_get_effective_vertices(acc->model);
-        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-        rope_skin(acc, vertices);
+        accessory_skin(acc);
     }
 }
 
@@ -8118,14 +7887,9 @@ void accessory_update_lily_eri(Accessory *acc) {
     SkeletonJoint *joint6;
     Vec3 target2;
     Vec3 dif;
-    ModelVertex *vertices;
     Vec3 target;
     if (acc && acc->model) {
-        av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
-            accessory_reset_nodes_to_joint(acc);
-        }
+        accessory_restart(acc);
         for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
             accessory_get_random_vec(&random);
             move_node->prev = move_node->pos;
@@ -8176,9 +7940,7 @@ void accessory_update_lily_eri(Accessory *acc) {
             vn->vel.y = 0.98f * (vn->pos.y - vn->prev.y);
             vn->vel.z = 0.95f * (vn->pos.z - vn->prev.z);
         }
-        vertices = av_disp_get_effective_vertices(acc->model);
-        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-        rope_skin(acc, vertices);
+        accessory_skin(acc);
     }
 }
 
@@ -8319,7 +8081,6 @@ void accessory_update_digiboy_momo(Accessory *acc) {
     u32 li;
     Vec3 delta;
     u32 pass;
-    u32 vi;
     u32 move_idx;
     Vec3 random;
     AccessoryLink *l;
@@ -8328,7 +8089,6 @@ void accessory_update_digiboy_momo(Accessory *acc) {
     u32 pull_idx;
     AccessoryNode *clamp_node;
     AccessoryNode *move_node;
-    ModelVertex *vertices;
     Vec3 dif;
     AccessoryNode *a;
     AccessoryNode *pull_node;
@@ -8337,13 +8097,8 @@ void accessory_update_digiboy_momo(Accessory *acc) {
     SkeletonJoint *joint6;
     AccessoryNode *b;
     Vec3 target;
-    AccessoryNode *vn;
     if (acc && acc->model) {
-        av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
-            accessory_reset_nodes_to_joint(acc);
-        }
+        accessory_restart(acc);
         for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
             if (!(move_node->flags & 1)) {
                 accessory_get_random_vec(&random);
@@ -8398,14 +8153,8 @@ void accessory_update_digiboy_momo(Accessory *acc) {
                 clamp_node->prev = clamp_node->pos;
             }
         }
-        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
-            vn->vel.x = vn->pos.x - vn->prev.x;
-            vn->vel.y = vn->pos.y - vn->prev.y;
-            vn->vel.z = vn->pos.z - vn->prev.z;
-        }
-        vertices = av_disp_get_effective_vertices(acc->model);
-        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-        rope_skin(acc, vertices);
+        accessory_calc_all_velocities(acc);
+        accessory_skin(acc);
     }
 }
 
@@ -8529,30 +8278,14 @@ void accessory_update_jacket(Accessory *acc) {
     u32 k;
     f32 len;
     u32 vi;
-    AccessoryNode *move_node;
     AccessoryNode *vn;
     AccessoryNode *a;
-    u32 move_idx;
-    ModelVertex *vertices;
     AccessoryNode *b;
     Vec3 delta;
     Vec3 random;
     if (acc && acc->model) {
-        av_disp_get_effective_vertices(acc->model);
-        if (acc->flags & 2) {
-            acc->flags &= ~2;
-            accessory_reset_nodes_to_joint(acc);
-        }
-        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-            if (!(move_node->flags & 1)) {
-                move_node->prev = move_node->pos;
-                move_node->pos.x += move_node->vel.x;
-                move_node->pos.y += move_node->vel.y;
-                move_node->pos.z += move_node->vel.z;
-                move_node->pos.y -= 0.0013611111376020642;
-                move_node->vel.y -= 0.0027222224f;
-            }
-        }
+        accessory_restart(acc);
+        accessory_fall(acc);
         accessory_place_fixed_nodes(acc);
         for (k = 0; k < 4; k++) {
             for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
@@ -8593,9 +8326,7 @@ void accessory_update_jacket(Accessory *acc) {
             vn->vel.y += 0.5 * random.y;
             vn->vel.z += 0.5 * random.z;
         }
-        vertices = av_disp_get_effective_vertices(acc->model);
-        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-        rope_skin(acc, vertices);
+        accessory_skin(acc);
     }
 }
 
