@@ -2490,7 +2490,7 @@ void sound_stream_fade(u32 flags, s32 frames) {
     f32 volume_range;
     s32 voice_step;
     /* WARNING: compiler-diff device, not original code: the volatile local. Retail stores the truncated step to the
-     * frame and loads it back; without volatile the function is two instructions short (630 plain forms and helpers tried).
+     * frame and loads it back; without volatile it is short, or stores twice (1,800 forms).
      * Only the matching build has it (must_match.h); the value is the same without it. */
     MATCH_VOLATILE s32 truncated_step;
     u8 *bank_step_ptr;

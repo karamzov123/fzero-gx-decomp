@@ -165,6 +165,20 @@ declaration left. The timer has the same spill in F-Zero AX and in Super Monkey 
 the sound step also matches as an inline helper with a `volatile` local, the way MSL writes `sqrtf`. The AX main program has
 neither the sound step nor the scripted driving, so it cannot decide those two.
 
+Second pass over all three (2026-12-25, about 20,000 forms compiled):
+
+- **Sound step.** 1,150 forms with one-member structs, unions, arrays and mixed read and write types. Whole-aggregate copies get
+  the right size but store the value twice (6 words off); everything else is folded away, a `volatile` pointer to a plain
+  local included. Only a local declared `volatile`, in the function or in an inline helper, gives retail's single slot.
+- **Timer.** Besides `volatile`, only reading the parameter through a cast of its own address matches.
+- **Scripted driving.** The smallest dropped code that fits loads six floats and multiplies. Of seven library calls on 56 pairs
+  of points at five places, only the three squared-distance helpers fit. No order of the seven statements (5,040), alone or
+  with a combined scale-and-add kernel, and none of 3,456 such kernels matches without it.
+- Metrowerks' `math.h` has no rounding inline with a `volatile` integer, and a GitHub code search found no other use of the pattern.
+
+So the first two are probably what the original said, and the third stands for a real lost statement whose operands are unknown.
+They stay marked and counted until the owner decides otherwise or a source turns up.
+
 The fourth, `gxutil_set_fog_color`, was solved on 2026-12-25: `include/dol/gx_pipe.h`.
 
 Do not search these again without new evidence: the original source of a relative, a debug build, or a new fact about the

@@ -24,10 +24,10 @@ rebuilds every retail executable exactly, and that anyone could port (the recomp
 Rules that follow:
 
 - **Devices.** A device is anything that only steers MWCC (`WARNING: compiler-diff device, not original code`).
-  Zero is the aim. Four remain with no known natural form; `docs/ASM_POLICY.md` 3b documents them, and
-  `include/must_match.h` keeps the three that are in source out of every other compiler's build. They do not block
+  Zero is the aim. Three remain with no known natural form; `docs/ASM_POLICY.md` 3b documents them, and
+  `include/must_match.h` keeps them out of every other compiler's build. They do not block
   completion, but they always count: say "complete with 3 documented devices", never "no devices". No new device joins
-  them without its own search, marker and the owner's approval. Do not search the four again without new evidence.
+  them without its own search, marker and the owner's approval. Do not search them again without new evidence.
 - **Stand-ins** for functions the original linker stripped (`LOST CODE`, docs/LOST_CODE.md) are not devices (owner,
   2026-12-17). They are counted apart and replaced when evidence for the original appears.
 - **Never trade truth for a match or a name.** An unproved name, type, file boundary or compiler is written down as

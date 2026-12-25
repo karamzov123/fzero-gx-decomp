@@ -105,9 +105,6 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
     PhysObj *obj;
     f32 selfRatio;
     f32 player_ratio;
-#ifdef MUST_MATCH
-    f32 player_dist_sq;
-#endif
     f32 reach;
     f32 cos_side;
     f32 lensq;
@@ -183,11 +180,11 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
         player_ratio = player->rel_xpos / player->road.road_flat_width;
 #ifdef MUST_MATCH
         /* WARNING: compiler-diff device, not original code: this value is never read and the statement is inferred.
-         * Retail's registers and schedule show that the original computed something here with one of mathutil's
-         * assembly kernels and dropped it: MWCC removes such a value only after it has scheduled the code. A squared
-         * distance fits at every position before the pedals and with several pairs of points; which one the original
-         * used is unknown. Without it 29 words differ. Only the matching build has it (must_match.h). */
-        player_dist_sq = mathutil_vec_distance_sq(&body->pos, &player_body->pos);
+         * Retail's registers and schedule show that the original computed something here and dropped it. Of the library's
+         * vector calls only a squared distance between two points fits (six loads and a product; a dot product, cosine
+         * or square root does not), at any place before the pedals. Which two points is unknown: many pairs fit.
+         * Without it 29 words differ. Only the matching build has it (must_match.h). */
+        lensq = mathutil_vec_distance_sq(&body->pos, &player_body->pos);
 #endif
         cpu_pedals(ai, 0.0f, 1.0f);
         ai->line_slack = 0.0f;
