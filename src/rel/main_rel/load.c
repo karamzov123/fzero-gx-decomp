@@ -249,24 +249,24 @@ void load_update(void) {
         }
         switch (load_stream_kind) {
         case 0:
-            load_stream_work.slot->flags = 0x40000000;
+            load_stream_work.slot->flags = LOAD_SLOT_FILE;
             break;
         case 1:
-            load_stream_work.slot->flags = 0x50000000;
+            load_stream_work.slot->flags = LOAD_SLOT_LOCKED | LOAD_SLOT_FILE;
             break;
         case 2:
         case 4:
             if (!load_extend_archive(load_stream_work.slot, 0, load_stream_kind == 4)) {
                 OSPanic("load.c", 0x1C7, "ARAM archive extend error");
             }
-            load_stream_work.slot->flags = (load_stream_kind == 4) ? 0 : 0x4000000;
+            load_stream_work.slot->flags = (load_stream_kind == 4) ? 0 : LOAD_SLOT_ARCHIVE;
             break;
         case 3:
         case 5:
             if (!load_extend_archive(load_stream_work.slot, 1, load_stream_kind == 5)) {
                 OSPanic("load.c", 0x1D1, "ARAM archive extend error");
             }
-            load_stream_work.slot->flags = (load_stream_kind == 5) ? 0 : 0x14000000;
+            load_stream_work.slot->flags = (load_stream_kind == 5) ? 0 : LOAD_SLOT_LOCKED | LOAD_SLOT_ARCHIVE;
             break;
         }
         av_file_close(&load_stream_work.file);
@@ -298,7 +298,7 @@ int load_open(const char *name, LoadHandle *handle) {
 
     slot = load_slots;
     for (i = 0; i < 0x400; i++) {
-        if ((slot->flags & 0x40000000) != 0 && (slot->flags & 0x08000000) == 0 && slot->id == status) {
+        if ((slot->flags & LOAD_SLOT_FILE) != 0 && (slot->flags & LOAD_SLOT_NO_NAME) == 0 && slot->id == status) {
             handle->kind = 1;
             handle->slot = *slot;
             return 1;
@@ -463,7 +463,7 @@ LoadSlot *load_alloc_slot(u32 size) {
     slot = load_slots;
     slot += load_next_free_slot;
     load_next_free_slot = load_find_free_slot(load_next_free_slot);
-    slot->flags = 0x80000000;
+    slot->flags = LOAD_SLOT_LOADING;
     slot->addr = addr;
     slot->size = size;
     return slot;
@@ -497,7 +497,7 @@ int load_free_slots_in_range(u32 start, u32 size, u32 *out_end, s32 free_locked)
             if (slot->addr < start + size) {
                 end = slot->addr + slot->size;
                 if (end > start) {
-                    if (free_locked == 0 && (slot->flags & 0x10000000) != 0) {
+                    if (free_locked == 0 && (slot->flags & LOAD_SLOT_LOCKED) != 0) {
                         if (out_end != 0) {
                             *out_end = end;
                         }
@@ -538,7 +538,7 @@ s32 load_find_in_archives(const char *name, LoadSlot **out) {
     slot = load_slots;
     result = -1;
     for (i = 0; i < 0x400 && result == -1; i++, slot++) {
-        if ((slot->flags & 0x04000000) != 0) {
+        if ((slot->flags & LOAD_SLOT_ARCHIVE) != 0) {
             while (load_is_reading()) {
                 reset_exec();
             }
@@ -631,14 +631,14 @@ int load_extend_archive(LoadSlot *archive, s32 locked, s32 named) {
             slotAddr = entry->offset;
             slotSize = entry->size;
             slot = &load_slots[load_next_free_slot];
-            slot->flags = (locked ? 0x10000000 : 0) | 0x40000000;
+            slot->flags = (locked ? LOAD_SLOT_LOCKED : 0) | LOAD_SLOT_FILE;
             slot->addr = aram + slotAddr;
             slot->size = OSRoundUp32B(slotSize);
             if (named) {
                 load_get_archive_entry_path(&result, i, name, 0x40);
                 slot->id = av_file_path_to_entrynum(name);
             } else {
-                slot->flags |= 0x08000000;
+                slot->flags |= LOAD_SLOT_NO_NAME;
                 slot->id = i;
             }
             next = load_next_free_slot;
@@ -798,7 +798,7 @@ void load_cancel_all(void) {
 
     slot = load_slots;
     for (i = 0; i < 0x400;) {
-        if (slot->flags == 0x80000000) {
+        if (slot->flags == LOAD_SLOT_LOADING) {
             slot->flags = 0;
             load_aram_cursor = slot->addr;
         }
@@ -944,8 +944,8 @@ s32 load_unlock_file(const char *path) {
     value = av_file_path_to_entrynum(path);
     slot = load_slots;
     for (i = 0; i < 1024; i++, slot++) {
-        if ((slot->flags & 0x10000000) != 0 && slot->id == value) {
-            slot->flags &= ~0x10000000;
+        if ((slot->flags & LOAD_SLOT_LOCKED) != 0 && slot->id == value) {
+            slot->flags &= ~LOAD_SLOT_LOCKED;
             count++;
         }
     }
@@ -980,7 +980,7 @@ void load_free_unlocked_slots(void) {
     }
     slot = load_slots;
     for (i = 0; i < 0x400; i++, slot++) {
-        if (!(slot->flags & 0x10000000)) {
+        if (!(slot->flags & LOAD_SLOT_LOCKED)) {
             slot->flags = 0;
             if (i < load_next_free_slot) {
                 load_next_free_slot = i;
@@ -1015,7 +1015,7 @@ u32 load_calc_used_size(void) {
     total = 0;
     slot = load_slots;
     for (i = 0; i < 0x400; i++, slot++) {
-        if ((slot->flags & 0x64000000) != 0) {
+        if ((slot->flags & (LOAD_SLOT_FILE | 0x20000000 | LOAD_SLOT_ARCHIVE)) != 0) {
             total += slot->size;
         }
     }
@@ -1030,7 +1030,7 @@ u32 load_calc_locked_size(void) {
     total = 0;
     slot = load_slots;
     for (i = 0; i < 0x400; i++, slot++) {
-        if ((slot->flags & 0x10000000) != 0) {
+        if ((slot->flags & LOAD_SLOT_LOCKED) != 0) {
             total += slot->size;
         }
     }
@@ -1100,11 +1100,11 @@ void load_draw_aram_map(Vec3 *pos, f32 width, f32 height) {
     slot = load_slots;
     for (i = 0; i < 0x400; i++, slot++) {
         draw = 0;
-        if (slot->flags == 0x40000000) {
+        if (slot->flags == LOAD_SLOT_FILE) {
             GXColor color = { 0xFF, 0x00, 0x00, 0xFF };
             GXSetTevColor(GX_TEVREG0, color);
             draw = 1;
-        } else if (slot->flags == 0x50000000) {
+        } else if (slot->flags == (LOAD_SLOT_LOCKED | LOAD_SLOT_FILE)) {
             GXColor color = { 0xFF, 0x7F, 0xFF, 0xFF };
             GXSetTevColor(GX_TEVREG0, color);
             draw = 1;
@@ -1116,23 +1116,23 @@ void load_draw_aram_map(Vec3 *pos, f32 width, f32 height) {
             GXColor color = { 0x7F, 0x3F, 0x7F, 0xFF };
             GXSetTevColor(GX_TEVREG0, color);
             draw = 1;
-        } else if (slot->flags == 0x80000000) {
+        } else if (slot->flags == LOAD_SLOT_LOADING) {
             GXColor color = { 0xFF, 0xFF, 0x00, 0xFF };
             GXSetTevColor(GX_TEVREG0, color);
             draw = 1;
-        } else if (slot->flags == 0x04000000) {
+        } else if (slot->flags == LOAD_SLOT_ARCHIVE) {
             GXColor color = { 0x7F, 0x7F, 0x7F, 0xFF };
             GXSetTevColor(GX_TEVREG0, color);
             draw = 1;
-        } else if (slot->flags == 0x14000000) {
+        } else if (slot->flags == (LOAD_SLOT_ARCHIVE | LOAD_SLOT_LOCKED)) {
             GXColor color = { 0xFF, 0xFF, 0xFF, 0xFF };
             GXSetTevColor(GX_TEVREG0, color);
             draw = 1;
-        } else if (slot->flags == 0x48000000) {
+        } else if (slot->flags == (LOAD_SLOT_NO_NAME | LOAD_SLOT_FILE)) {
             GXColor color = { 0x4F, 0xFF, 0x4F, 0xFF };
             GXSetTevColor(GX_TEVREG0, color);
             draw = 1;
-        } else if (slot->flags == 0x58000000) {
+        } else if (slot->flags == (LOAD_SLOT_NO_NAME | LOAD_SLOT_LOCKED | LOAD_SLOT_FILE)) {
             GXColor color = { 0xAF, 0xFF, 0x4F, 0xFF };
             GXSetTevColor(GX_TEVREG0, color);
             draw = 1;

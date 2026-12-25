@@ -2502,7 +2502,7 @@ void ghost_disp_save_menu_init(void) {
     if (!memcard_get_busy_slots()) {
         memcard_init_file_lists();
         memcard_init_file_menu(&ghost_file_menu);
-        ghost_file_menu.flags = 4;
+        ghost_file_menu.flags = MEMCARD_LIST_GHOSTS;
         ghost_file_menu.options = (MEMCARD_ACTION_SAVE | MEMCARD_ACTION_DELETE);
         ghost_menu_cursor = 0;
         ghost_state_id = 13;

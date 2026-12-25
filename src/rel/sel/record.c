@@ -350,7 +350,7 @@ void record_erase_course(void) {
             MemcardRequest data;
             memset(&data, 0, sizeof(data));
             data.file_type = MEMCARD_FILE_GAME;
-            data.flags = 4;
+            data.flags = CARD_OVERWRITE;
             data.buffer = &memcard_game_data;
             data.comment = (char *)work;
             memcard_start_request(CARD_MODE_SAVE, CARD_SLOT_A, &data);

@@ -265,15 +265,15 @@ void profile_draw_selection_footer(s16 car) {
     f32 second_half_ratio;
     s16 height;
 
-    if (profile_state.anim_flags & 0x80000000) {
+    if (profile_state.anim_flags & PROFILE_ANIM_ACTIVE) {
         ratio = profile_state.anim_timer / (profile_state.anim_duration / 2.0f);
         first_half_ratio = CLAMP_LOW_FIRST(ratio, 0.0f, 1.0f);
         ratio = (profile_state.anim_timer - profile_state.anim_duration / 2.0f) / (profile_state.anim_duration / 2.0f);
         second_half_ratio = CLAMP_LOW_FIRST(ratio, 0.0f, 1.0f);
-        if (profile_state.anim_flags & 0x10000000) {
+        if (profile_state.anim_flags & PROFILE_ANIM_OPEN) {
             alpha = second_half_ratio;
             height = 32.0f + 28.0f * first_half_ratio;
-        } else if (profile_state.anim_flags & 0x08000000) {
+        } else if (profile_state.anim_flags & PROFILE_ANIM_CLOSE) {
             height = 32.0f + 28.0f * (1.0f - second_half_ratio);
             alpha = 1.0f - first_half_ratio;
         } else {
@@ -348,15 +348,15 @@ void profile_draw_machine_emblem_panel(s16 car, s16 x, s16 y) {
     f32 second_half_ratio;
     s16 height;
 
-    if (profile_state.anim_flags & 0x80000000) {
+    if (profile_state.anim_flags & PROFILE_ANIM_ACTIVE) {
         ratio = profile_state.anim_timer / (profile_state.anim_duration / 2.0f);
         first_half_ratio = CLAMP_LOW_FIRST(ratio, 0.0f, 1.0f);
         ratio = (profile_state.anim_timer - profile_state.anim_duration / 2.0f) / (profile_state.anim_duration / 2.0f);
         second_half_ratio = CLAMP_LOW_FIRST(ratio, 0.0f, 1.0f);
-        if (profile_state.anim_flags & 0x10000000) {
+        if (profile_state.anim_flags & PROFILE_ANIM_OPEN) {
             alpha = second_half_ratio;
             height = 32.0f + 44.0f * first_half_ratio;
-        } else if (profile_state.anim_flags & 0x08000000) {
+        } else if (profile_state.anim_flags & PROFILE_ANIM_CLOSE) {
             height = 32.0f + 44.0f * (1.0f - second_half_ratio);
             alpha = 1.0f - first_half_ratio;
         } else {
@@ -440,7 +440,7 @@ void profile_draw_pilot_bio_panel(s16 car) {
     profile_scissor_rect.y = 142.0f * t;
     profile_scissor_rect.x = 0;
     profile_scissor_rect.height = VERSION_SELECT(206, 206, 198);
-    if ((profile_state.anim_flags & 0x80000000) && (profile_state.anim_flags & 0x02000000)) {
+    if ((profile_state.anim_flags & PROFILE_ANIM_ACTIVE) && (profile_state.anim_flags & PROFILE_ANIM_BIO_SCROLL)) {
         progress = CLAMP_LOW_FIRST((f32)profile_state.anim_timer / profile_state.anim_duration, 0.0f, 1.0f);
         if (profile_state.anim_duration > 0) {
             offset = ((profile_state.bio_scroll_line - 1) * -22) - 22.0f * progress;
@@ -450,13 +450,13 @@ void profile_draw_pilot_bio_panel(s16 car) {
     } else {
         progress = 1.0f;
     }
-    if (profile_state.anim_flags & 0x80000000) {
-        if (profile_state.anim_flags & 0x10000000) {
+    if (profile_state.anim_flags & PROFILE_ANIM_ACTIVE) {
+        if (profile_state.anim_flags & PROFILE_ANIM_OPEN) {
             t = CLAMP_LOW_FIRST(profile_state.anim_timer / (profile_state.anim_duration / 2.0f), 0.0f, 1.0f);
             half = profile_state.anim_duration / 2.0f;
             height = 32.0f + 236.0f * t;
             alpha = CLAMP_LOW_FIRST((profile_state.anim_timer - half) / half, 0.0f, 1.0f);
-        } else if (profile_state.anim_flags & 0x08000000) {
+        } else if (profile_state.anim_flags & PROFILE_ANIM_CLOSE) {
             half = profile_state.anim_duration / 2.0f;
             t = CLAMP_LOW_FIRST((profile_state.anim_timer - half) / half, 0.0f, 1.0f);
             height = 32.0f + 236.0f * (1.0f - t);
@@ -651,13 +651,13 @@ void profile_draw_machine_specs_panel(s16 car, s16 x, s16 y)
         height += 12.0f;
     }
 #endif
-    if (profile_state.anim_flags & 0x80000000) {
-        if (profile_state.anim_flags & 0x10000000) {
+    if (profile_state.anim_flags & PROFILE_ANIM_ACTIVE) {
+        if (profile_state.anim_flags & PROFILE_ANIM_OPEN) {
             t = CLAMP_LOW_FIRST(profile_state.anim_timer / (profile_state.anim_duration / 2.0f), 0.0f, 1.0f);
             half = profile_state.anim_duration / 2.0f;
             h = 17.0f + SPEC_TEXT_HEIGHT * t;
             alpha = CLAMP_LOW_FIRST((profile_state.anim_timer - half) / half, 0.0f, 1.0f);
-        } else if (profile_state.anim_flags & 0x08000000) {
+        } else if (profile_state.anim_flags & PROFILE_ANIM_CLOSE) {
             half = profile_state.anim_duration / 2.0f;
             t = CLAMP_LOW_FIRST((profile_state.anim_timer - half) / half, 0.0f, 1.0f);
             h = 17.0f + SPEC_TEXT_HEIGHT * (1.0f - t);
@@ -1225,7 +1225,7 @@ void profile_draw_pilot_portrait_or_model(void) {
     FontDrawPacket packet;
     f32 fade;
 
-    if ((profile_state.anim_flags & 0x80000000) != 0 && (profile_state.anim_flags & 0x04000000) != 0) {
+    if ((profile_state.anim_flags & PROFILE_ANIM_ACTIVE) != 0 && (profile_state.anim_flags & PROFILE_ANIM_PILOT_FADE) != 0) {
         fade = clamp_unit(profile_state.anim_timer / (profile_state.anim_duration / 2.0f));
         packet = sprite_default_packet;
         packet.x = 440.0f;

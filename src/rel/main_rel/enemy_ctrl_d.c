@@ -145,13 +145,13 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
         enemy_ctrl_steer_to_lateral(ai, self);
         break;
     case 4:
-        ai->flags &= ~1;
-        ai->flags |= 0x10;
+        ai->flags &= ~CPU_SCRIPTED;
+        ai->flags |= CPU_NO_BOOST;
         EnemyControlMain(body);
-        ai->flags &= ~0x10;
+        ai->flags &= ~CPU_NO_BOOST;
         ai->accel *= 0.35f;
         body->flags &= ~(BODY_BOOSTING | BODY_BOOST_PRESSED);
-        ai->flags |= 1;
+        ai->flags |= CPU_SCRIPTED;
         break;
     case 5:
     case 6:
@@ -251,14 +251,14 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
         f32 prev;
         prev = ai->line_slack;
         ai->brake = 0.0f;
-        ai->flags &= ~1;
+        ai->flags &= ~CPU_SCRIPTED;
         switch (ai->mode) {
         case 14:
-            ai->flags |= 0x10;
+            ai->flags |= CPU_NO_BOOST;
         case 13:
-            ai->flags |= 8;
+            ai->flags |= CPU_SCRIPT_13;
         case 12:
-            ai->flags |= 4;
+            ai->flags |= CPU_NO_ATTACKS;
         }
         ai->line_slack = 0.0f;
         EnemyControlMain(body);
@@ -273,10 +273,10 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
         }
         ai->accel = mind(ai->accel, 1.3);
         ai->line_slack = prev;
-        ai->flags |= 1;
-        ai->flags &= ~4;
-        ai->flags &= ~8;
-        ai->flags &= ~0x10;
+        ai->flags |= CPU_SCRIPTED;
+        ai->flags &= ~CPU_NO_ATTACKS;
+        ai->flags &= ~CPU_SCRIPT_13;
+        ai->flags &= ~CPU_NO_BOOST;
         break;
     }
     case 15:
@@ -406,14 +406,14 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
     case 22:
     case 23:
         saved_kind = body->kind;
-        ai->flags &= ~1;
-        ai->flags |= 0x10;
+        ai->flags &= ~CPU_SCRIPTED;
+        ai->flags |= CPU_NO_BOOST;
         body->kind = body->index;
         EnemyControlMain(body);
         body->kind = saved_kind;
-        ai->flags &= ~0x10;
+        ai->flags &= ~CPU_NO_BOOST;
         body->flags &= ~(BODY_BOOSTING | BODY_BOOST_PRESSED);
-        ai->flags |= 1;
+        ai->flags |= CPU_SCRIPTED;
         break;
     case 24:
         if (PPC_FABS(self->rel_xpos / self->road.road_flat_width) < 0.35f) {
@@ -427,34 +427,34 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
     case 25: {
         f32 prev;
         prev = ai->line_slack;
-        ai->flags &= ~1;
-        ai->flags &= ~0x08000000;
+        ai->flags &= ~CPU_SCRIPTED;
+        ai->flags &= ~CPU_WAITS_FOR_START;
         ai->line_slack = 0.0f;
         EnemyControlMain(body);
         ai->accel *= 1.0 + 0.02 * level;
         ai->accel = mind(ai->accel, 1.3);
         ai->line_slack = prev;
-        ai->flags |= 1;
+        ai->flags |= CPU_SCRIPTED;
         break;
     }
     case 26: {
         f32 prev;
         prev = ai->line_slack;
-        ai->flags &= ~1;
-        ai->flags &= ~0x08000000;
+        ai->flags &= ~CPU_SCRIPTED;
+        ai->flags &= ~CPU_WAITS_FOR_START;
         ai->line_slack = 0.0f;
         EnemyControlMain(body);
         ai->accel *= 1.01f + 0.02 * level;
         ai->accel = mind(ai->accel, 1.3);
         ai->line_slack = prev;
-        ai->flags |= 1;
+        ai->flags |= CPU_SCRIPTED;
         break;
     }
     case 27: {
         f32 prev;
         prev = ai->line_slack;
-        ai->flags &= ~1;
-        ai->flags &= ~0x08000000;
+        ai->flags &= ~CPU_SCRIPTED;
+        ai->flags &= ~CPU_WAITS_FOR_START;
         ai->line_slack = 0.0f;
         EnemyControlMain(body);
         ai->accel *= 1.02f + 0.02 * level;
@@ -463,20 +463,20 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
         }
         ai->accel = mind(ai->accel, 1.3);
         ai->line_slack = prev;
-        ai->flags |= 1;
+        ai->flags |= CPU_SCRIPTED;
         break;
     }
     case 28: {
         f32 prev;
         prev = ai->line_slack;
-        ai->flags &= ~1;
-        ai->flags &= ~0x08000000;
+        ai->flags &= ~CPU_SCRIPTED;
+        ai->flags &= ~CPU_WAITS_FOR_START;
         ai->line_slack = 0.0f;
         EnemyControlMain(body);
         ai->accel *= 1.03f + 0.02 * level;
         ai->accel = mind(ai->accel, 1.3);
         ai->line_slack = prev;
-        ai->flags |= 1;
+        ai->flags |= CPU_SCRIPTED;
         break;
     }
     case 29:
@@ -487,13 +487,13 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
         ai->brake = 0.0f;
         if ((ahead29 && !very_near29) || (!ahead29 && !near29)) {
             saved = ai->line_slack;
-            ai->flags &= ~1;
+            ai->flags &= ~CPU_SCRIPTED;
             ai->line_slack = 0.0f;
             EnemyControlMain(body);
             ai->accel *= 1.1f + 0.05 * level;
             ai->accel = mind(ai->accel, 1.3);
             ai->line_slack = saved;
-            ai->flags |= 1;
+            ai->flags |= CPU_SCRIPTED;
             break;
         }
         if (body->flags & BODY_SPIN_ATTACK) {
@@ -531,15 +531,15 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
         near30 = d < 10.0;
         very_near30 = d < 5.0;
         cpu_pedals(ai, 0.0f, ai->accel);
-        ai->flags &= ~1;
-        ai->flags |= 0xC;
+        ai->flags &= ~CPU_SCRIPTED;
+        ai->flags |= CPU_NO_ATTACKS | CPU_SCRIPT_13;
         body->kind = 6;
         ai->line_slack = 0.0f;
         EnemyControlMain(body);
         body->kind = saved_kind30;
         switch (ai->mode) {
         case 33:
-            ai->flags |= 0x10;
+            ai->flags |= CPU_NO_BOOST;
         case 30:
             ai->accel *= 2.0f;
             break;
@@ -555,7 +555,7 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
         }
         ai->accel = mind(ai->accel, 1.3);
         ai->line_slack = prev;
-        ai->flags |= 1;
+        ai->flags |= CPU_SCRIPTED;
         if (very_near30) {
             body->flags |= BODY_BOOSTING;
         } else if (near30 && ai->mode != 33) {
@@ -592,7 +592,7 @@ void enemy_ctrl_steer_to_lateral(CpuDriver *ai, CarProgress *progress) {
     } else {
         v = 0.0f;
     }
-    if ((ai->flags >> 1) & 1) {
+    if ((ai->flags / CPU_IN_FORMATION) & 1) {
         ai->steer = ai->steer + 0.2f * (v - ai->steer);
     } else {
         ai->steer = v;

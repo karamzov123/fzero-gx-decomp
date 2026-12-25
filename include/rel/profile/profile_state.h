@@ -7,6 +7,22 @@
 #include "game/rob.h"
 #include "game/main_rel/car_types.h"
 
+/* ProfileState.flags */
+#define PROFILE_TAKES_INPUT 0x10000000  /* nothing sets it */
+#define PROFILE_KEEP_STATE 0x20000000  /* the scene comes back from the ending movie */
+#define PROFILE_TO_MOVIE 0x40000000
+#define PROFILE_EXIT 0x80000000
+
+/* ProfileState.anim_flags */
+#define PROFILE_ANIM_TAKES_INPUT 0x1
+#define PROFILE_ANIM_BIO_SCROLL 0x2000000
+#define PROFILE_ANIM_PILOT_FADE 0x4000000
+#define PROFILE_ANIM_CLOSE 0x8000000
+#define PROFILE_ANIM_OPEN 0x10000000
+#define PROFILE_ANIM_LEFT 0x20000000
+#define PROFILE_ANIM_RIGHT 0x40000000
+#define PROFILE_ANIM_ACTIVE 0x80000000
+
 /* one 0x4E8-byte record per player panel: a handle and task load_index, then the character (0x74 into the state) */
 struct ProfileSub {
     u8 *arc_path;

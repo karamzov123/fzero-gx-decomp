@@ -135,7 +135,7 @@ void rep_memcard_state_init(void) {
     memcard_init_file_menu(&rep_memcard_menu);
     replay = &rep_memcard_menu;
     mode = mode_current;
-    replay->flags = 0x20;
+    replay->flags = MEMCARD_LIST_REPLAYS;
     if (mode == MD_REPLAY) {
         replay->options = (MEMCARD_ACTION_LOAD | MEMCARD_ACTION_DELETE);
     } else {

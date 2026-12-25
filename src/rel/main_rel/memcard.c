@@ -8514,7 +8514,7 @@ static inline void memcard_read_serial(s32 chan, u64 *serial) {
 void memcard_init_file_menu(MemcardFileMenu *menu) {
     u64 *serial;
     mem_util_set(menu, 0, sizeof(*menu));
-    menu->state = 3;
+    menu->state = FILE_MENU_READ_REPLAYS;
     menu->mark_card = -1;
     menu->mark_index = -1;
     memcard_menu_buffer = 0;
@@ -8638,7 +8638,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
         st->result[0] = 0;
         st->card_present[0] = 0;
         st->prev_card_present[0] = 0;
-        st->state = 3;
+        st->state = FILE_MENU_READ_REPLAYS;
         st->hidden &= ~1;
         return 2;
     }
@@ -8651,7 +8651,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
         st->result[1] = 0;
         st->card_present[1] = 0;
         st->prev_card_present[1] = 0;
-        st->state = 3;
+        st->state = FILE_MENU_READ_REPLAYS;
         st->hidden &= ~1;
         return 2;
     }
@@ -8701,7 +8701,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
         return 2;
     }
 #endif
-    if (st->state != 1 && st->state != 2) {
+    if (st->state != FILE_MENU_LISTING && st->state != FILE_MENU_SPACE_WARNING) {
         st->prev_card_present[0] = st->card_present[0];
         if (memcard_is_card_available(0)) st->card_present[0] = 1;
         else st->card_present[0] = 0;
@@ -8718,7 +8718,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
                 st->card = 0;
                 st->sort = 255;
                 st->sort_request = 0;
-                st->state = 1;
+                st->state = FILE_MENU_LISTING;
                 st->hidden |= 1;
                 return 2;
             } else if (st->prev_card_present[0] == 1 && st->card_present[0] == 0) {
@@ -8726,7 +8726,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
                 st->listed_cards &= ~1;
                 st->result[0] = 0;
                 st->prev_card_present[0] = 0;
-                if (st->card == 0) st->state = 4;
+                if (st->card == 0) st->state = FILE_MENU_CHOOSE_FILE;
                 return 2;
             } else if (st->prev_card_present[0] == 1 && st->card_present[0] == 1) st->hidden &= ~1;
         }
@@ -8736,11 +8736,11 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
         st->result[0] = 0;
         st->card_present[0] = 0;
         st->prev_card_present[0] = 0;
-        st->state = 3;
+        st->state = FILE_MENU_READ_REPLAYS;
         st->hidden &= ~1;
         return 2;
     }
-    if (st->state != 1 && st->state != 2) {
+    if (st->state != FILE_MENU_LISTING && st->state != FILE_MENU_SPACE_WARNING) {
         st->prev_card_present[1] = st->card_present[1];
         if (memcard_is_card_available(1)) st->card_present[1] = 1;
         else st->card_present[1] = 0;
@@ -8757,7 +8757,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
                 st->card = 1;
                 st->sort = 255;
                 st->sort_request = 0;
-                st->state = 1;
+                st->state = FILE_MENU_LISTING;
                 st->hidden |= 1;
                 return 2;
             } else if (st->prev_card_present[1] == 1 && st->card_present[1] == 0) {
@@ -8765,7 +8765,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
                 st->listed_cards &= ~2;
                 st->result[1] = 0;
                 st->prev_card_present[1] = 0;
-                if (st->card == 1) st->state = 4;
+                if (st->card == 1) st->state = FILE_MENU_CHOOSE_FILE;
                 return 2;
             } else if (st->prev_card_present[1] == 1 && st->card_present[1] == 1) st->hidden &= ~1;
         }
@@ -8775,25 +8775,25 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
         st->result[1] = 0;
         st->card_present[1] = 0;
         st->prev_card_present[1] = 0;
-        st->state = 3;
+        st->state = FILE_MENU_READ_REPLAYS;
         st->hidden &= ~1;
         return 2;
     }
     switch (st->state) {
-    case 1:
+    case FILE_MENU_LISTING:
         if ((memcard_read_last_slot_space_info()) && mode_current != MD_REPLAY && (mode_current != MD_CUSTOMIZE || !(st->options & MEMCARD_ACTION_LOAD))) {
             memcard_file_menu_space_warning = 0;
-            st->state = 2;
-        } else st->state = 3;
+            st->state = FILE_MENU_SPACE_WARNING;
+        } else st->state = FILE_MENU_READ_REPLAYS;
         break;
-    case 2:
-        if (memcard_file_menu_space_warning != 0) st->state = 3;
+    case FILE_MENU_SPACE_WARNING:
+        if (memcard_file_menu_space_warning != 0) st->state = FILE_MENU_READ_REPLAYS;
         break;
-    case 3:
+    case FILE_MENU_READ_REPLAYS:
         {
             s32 j;
             for (j = 0; j < 127; j++) {
-                if (memcard_files[0][j].type == 5) {
+                if (memcard_files[0][j].type == MEMCARD_FILE_REPLAY) {
                     if (mode_current == MD_GAME)
                         mem_util_copy(&memcard_file_keys[0][j], memcard_files[0][j].info, 8);
                     else {
@@ -8810,7 +8810,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
                 }
             }
             for (j = 0; j < 127; j++) {
-                if (memcard_files[1][j].type == 5) {
+                if (memcard_files[1][j].type == MEMCARD_FILE_REPLAY) {
                     if (mode_current == MD_GAME)
                         mem_util_copy(&memcard_file_keys[1][j], memcard_files[1][j].info, 8);
                     else {
@@ -8827,9 +8827,9 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
                 }
             }
         }
-        st->state = 4;
+        st->state = FILE_MENU_CHOOSE_FILE;
         break;
-    case 4:
+    case FILE_MENU_CHOOSE_FILE:
         st->count[0] = 0;
         st->count[1] = 0;
         for (i = 0; i < 127; i++) {
@@ -8849,11 +8849,11 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
         if ((st->listed_cards & (1 << st->card)) && PAD_BIT(pressed, PAD_A)) {
             if (st->count[st->card] - 1 != st->cursor || (st->options & MEMCARD_ACTION_SAVE)) {
                 sound_se_play_always(SE_DIALOG_DECIDE);
-                st->state = 6;
+                st->state = FILE_MENU_CHOOSE_ACTION;
             }
         }
         break;
-    case 6: {
+    case FILE_MENU_CHOOSE_ACTION: {
             u32 pressed;
             pressed = 0;
             for (i = 0; i < 4; i++) if (st->options & (1 << i)) pressed++;
@@ -8861,7 +8861,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
                 st->mark_card = st->card;
                 st->mark_index = st->cursor;
                 st->action = st->options;
-                if (st->options & 0x10) st->state = 5;
+                if (st->options & 0x10) st->state = FILE_MENU_CHOOSE_TARGET;
                 else return 0;
                 break;
             }
@@ -8887,28 +8887,28 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
                 sound_se_play_always(SE_DIALOG_DECIDE);
                 st->mark_card = st->card;
                 st->mark_index = st->cursor;
-                if (st->action == MEMCARD_ACTION_COPY) st->state = 5;
+                if (st->action == MEMCARD_ACTION_COPY) st->state = FILE_MENU_CHOOSE_TARGET;
                 else if (st->action == MEMCARD_ACTION_DELETE) {
-                    st->state = 7;
+                    st->state = FILE_MENU_CONFIRM_DELETE;
                     memcard_delete_cursor = 1;
                 } else return 0;
             } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
                 sound_se_play_always(SE_DIALOG_CANCEL);
-                st->state = 4;
+                st->state = FILE_MENU_CHOOSE_FILE;
             }
             break;
         }
-    case 7:
+    case FILE_MENU_CONFIRM_DELETE:
         if ((pad_buttons[0].repeat.buttons & (1 << PAD_LEFT)) || (pad_buttons[0].repeat.analog & (1 << PAD_STICK_LEFT))) { memcard_delete_cursor = 0; sound_se_play_always(SE_DIALOG_MOVE); }
         if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) { memcard_delete_cursor = 1; sound_se_play_always(SE_DIALOG_MOVE); }
         if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) *(u8 *)(&memcard_delete_cursor) = 1;
         if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) || PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
             if (memcard_delete_cursor == 0) { sound_se_play_always(SE_DIALOG_DECIDE); return 0; }
             sound_se_play_always(SE_DIALOG_CANCEL);
-            st->state = 6;
+            st->state = FILE_MENU_CHOOSE_ACTION;
         }
         break;
-    case 5:
+    case FILE_MENU_CHOOSE_TARGET:
         if ((pad_buttons[0].repeat.buttons & (1 << PAD_LEFT)) || (pad_buttons[0].repeat.analog & (1 << PAD_STICK_LEFT))) { st->card = 0; sound_se_play_always(SE_DIALOG_MOVE); }
         if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) { st->card = 1; sound_se_play_always(SE_DIALOG_MOVE); }
         st->cursor = st->count[st->card] - 1;
@@ -8920,7 +8920,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
             st->cursor = st->mark_index;
             st->mark_card = -1;
             st->mark_index = -1;
-            st->state = 4;
+            st->state = FILE_MENU_CHOOSE_FILE;
         }
         break;
     case 8:
@@ -9539,7 +9539,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
 #if VERSION != VERSION_JPN
         if (MC_CORRUPT(*file) != 0 && index < menu->count[menu->card] - 1) {
             if (menu->cursor == index) {
-                if (menu->state != 6) {
+                if (menu->state != FILE_MENU_CHOOSE_ACTION) {
                     lit.r = 112.0 + (64.0 * WAVE(9));
                     lit.g = 112.0 + (64.0 * WAVE(9));
                     lit.b = 112.0 + (64.0 * WAVE(9));
@@ -9574,7 +9574,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
         }
 #endif
 
-        if (menu->state != 6) {
+        if (menu->state != FILE_MENU_CHOOSE_ACTION) {
             lit.r = 112.0 + (64.0 * WAVE(9));
             lit.g = 112.0 + (64.0 * WAVE(9));
             lit.b = 112.0 + (64.0 * WAVE(9));
@@ -9583,7 +9583,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             GXColor grey = {0x70, 0x70, 0x70, 0x00};
             lit = grey;
         }
-        if (menu->state == 5) {
+        if (menu->state == FILE_MENU_CHOOSE_TARGET) {
             if (i + first == menu->count[menu->card] - 1) {
                 memcard_draw_rect(0x40, (i * 19 + 120) - 3, 0x222, 0x18, (void *)&lit, 0.09f);
                 font_set_color((GXColor){0xFF, 0xFF, 0x40, 0x00});
@@ -9652,7 +9652,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             font_set_scale(0.7f, 0.7f);
             font_set_pos(64.0f, i * 19 + 120);
             if (!(menu->options & MEMCARD_ACTION_SAVE)) {
-                if ((menu->options & MEMCARD_ACTION_COPY) && menu->state == 5) {
+                if ((menu->options & MEMCARD_ACTION_COPY) && menu->state == FILE_MENU_CHOOSE_TARGET) {
                     GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
                     font_set_color(white);
                 } else {
@@ -9746,7 +9746,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
     font_set_align(TEXT_LEFT);
 
     /* the options panel of the selected file */
-    if (menu->state == 6) {
+    if (menu->state == FILE_MENU_CHOOSE_ACTION) {
         shown = 0;
         for (i = 0; i < 4; i++) {
             if (menu->options & (1 << i)) {
@@ -9982,7 +9982,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                 sels_disp_car_name_z(0x214, 0x172, SPRITE_CENTER, key->car_type, 0.65f, 0.65f, main_language, 0, 0, 0.060000002f);
             }
         } else if (!(menu->options & MEMCARD_ACTION_SAVE)) {
-            if ((menu->options & MEMCARD_ACTION_COPY) && menu->state == 5) {
+            if ((menu->options & MEMCARD_ACTION_COPY) && menu->state == FILE_MENU_CHOOSE_TARGET) {
                 font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
 #if VERSION == VERSION_JPN
                 font_printf("\220V\213K\202\311\203t\203@\203C\203\213\202\360\215\354\220\254\202\265\202\334\202\267\201B");

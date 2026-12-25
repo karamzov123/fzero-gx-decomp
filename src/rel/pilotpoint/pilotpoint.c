@@ -3667,7 +3667,7 @@ void pilotpoint_memcard_main(void) {
             cfg.file_type = MEMCARD_FILE_GAME;
             cfg.comment = (char *)comment;
             cfg.buffer = &memcard_game_data;
-            cfg.flags = 0xA004;
+            cfg.flags = CARD_OVERWRITE | CARD_QUIET | CARD_NO_ERRORS;
             memcard_start_request(CARD_MODE_SAVE, CARD_SLOT_B, &cfg);
             pilotpoint_memcard_save_requested = 1;
             return;

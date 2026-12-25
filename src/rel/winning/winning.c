@@ -1840,7 +1840,7 @@ void winning_run_load_cars(void) {
             cpu_driver->accel = 0.0f;
         }
         rcar->flags |= CAR_FLAG_NO_FLASH;
-        cpu_driver->flags |= 2;
+        cpu_driver->flags |= CPU_IN_FORMATION;
         switch (j) {
         case 0:
             cpu_driver->mode = 0x22;

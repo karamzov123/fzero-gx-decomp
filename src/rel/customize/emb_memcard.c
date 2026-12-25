@@ -56,7 +56,7 @@ s32 emb_memcard_next_state = -1;
 void emb_memcard_init_save(void) {
     memcard_init_file_lists();
     memcard_init_file_menu(&emb_memcard_menu);
-    emb_memcard_menu.flags |= 0x10;
+    emb_memcard_menu.flags |= MEMCARD_LIST_EMBLEMS;
     emb_memcard_menu.options = (MEMCARD_ACTION_SAVE | MEMCARD_ACTION_DELETE);
     emb_memcard_next_state = EMB_MEMCARD_WAIT;
     emb_memcard_canvas_index = emblem_maker_get_canvas_index() & 0xff;
@@ -66,7 +66,7 @@ void emb_memcard_init_save(void) {
 void emb_memcard_init_load(void) {
     memcard_init_file_lists();
     memcard_init_file_menu(&emb_memcard_menu);
-    emb_memcard_menu.flags |= 0x10;
+    emb_memcard_menu.flags |= MEMCARD_LIST_EMBLEMS;
 #if VERSION == VERSION_JPN
     emb_memcard_menu.options = MEMCARD_ACTION_LOAD;
 #else

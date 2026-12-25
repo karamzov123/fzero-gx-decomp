@@ -5531,7 +5531,7 @@ void sel_gamedata_load_init(void) {
 
     mem_util_set(&data, 0, sizeof(data));
     data.file_type = MEMCARD_FILE_GAME;
-    data.flags = 0x2004;
+    data.flags = CARD_OVERWRITE | CARD_QUIET;
     data.buffer = &memcard_game_data;
     memcard_start_request(CARD_MODE_LOAD, CARD_SLOT_AUTO, &data);
 }
@@ -5559,7 +5559,7 @@ void sel_custdata_load_init(void) {
 
     mem_util_set(&local, 0, sizeof(local));
     local.file_type = MEMCARD_FILE_GARAGE;
-    local.flags = 0x2004;
+    local.flags = CARD_OVERWRITE | CARD_QUIET;
     local.buffer = &sel_custom_car_records[4];
     memcard_start_request(CARD_MODE_LOAD, CARD_SLOT_B, &local);
 }

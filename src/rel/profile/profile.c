@@ -3764,13 +3764,13 @@ void _prolog(void) {
     rel_loader_mode_draw = profile_mode_draw;
     rel_loader_submode_init = profile_submode_init;
     mode_next_submode = PROFILE_MODE_MENU;
-    if (!(profile_state.flags & 0x20000000)) {
+    if (!(profile_state.flags & PROFILE_KEEP_STATE)) {
         mem_util_set(&profile_state, 0, sizeof(profile_state));
         profile_state.port = race_select.port;
         profile_state.language = main_language;
         profile_state.car = -1;
     } else {
-        profile_state.flags &= ~0x20000000;
+        profile_state.flags &= ~PROFILE_KEEP_STATE;
         mode_next_submode = PROFILE_MODE_DRIVER;
     }
     profile_state.rob_load_state = 0;
@@ -4042,11 +4042,11 @@ void profile_submode_init(void) {
 void profile_mode_main(void) {
     profile_update_anim();
     if (profile_is_transition_running() == 0 && fade_is_active() == 0) {
-        if ((profile_state.flags & 0x80000000) != 0) {
-            profile_state.flags &= ~0x80000000;
+        if ((profile_state.flags & PROFILE_EXIT) != 0) {
+            profile_state.flags &= ~PROFILE_EXIT;
             mode_next = MD_SEL;
-        } else if ((profile_state.flags & 0x40000000) != 0) {
-            profile_state.flags &= ~0x40000000;
+        } else if ((profile_state.flags & PROFILE_TO_MOVIE) != 0) {
+            profile_state.flags &= ~PROFILE_TO_MOVIE;
             mode_next = MD_MOVIE;
         }
     }
@@ -4069,9 +4069,9 @@ s32 profile_is_transition_running(void) {
     if (profile_next_submode == -1) {
         fade_is_active();
     }
-    if ((profile_state.anim_flags & 0x80000000) != 0 &&
-        (profile_state.anim_flags & 0x1) == 0 &&
-        (profile_state.flags & 0x10000000) == 0) {
+    if ((profile_state.anim_flags & PROFILE_ANIM_ACTIVE) != 0 &&
+        (profile_state.anim_flags & PROFILE_ANIM_TAKES_INPUT) == 0 &&
+        (profile_state.flags & PROFILE_TAKES_INPUT) == 0) {
         return 1;
     }
     if (fade_is_active()) {
@@ -4081,7 +4081,7 @@ s32 profile_is_transition_running(void) {
 }
 
 void profile_update_anim(void) {
-    if (!(profile_state.anim_flags & 0x80000000)) {
+    if (!(profile_state.anim_flags & PROFILE_ANIM_ACTIVE)) {
         return;
     }
     profile_state.anim_timer += profile_state.anim_step;
@@ -4147,8 +4147,8 @@ void profile_menu_init(void) {
         profile_state.car = CAR_BFALCON;
     }
     profile_state.anim_flags = 0;
-    profile_state.anim_flags |= 0x80000000;
-    profile_state.anim_flags |= 0x10000000;
+    profile_state.anim_flags |= PROFILE_ANIM_ACTIVE;
+    profile_state.anim_flags |= PROFILE_ANIM_OPEN;
     profile_state.anim_step = 1;
     profile_state.anim_timer = 0;
     profile_state.anim_duration = 15;
@@ -4171,7 +4171,7 @@ void profile_menu_main(void) {
             profile_cleared_u32 = 0;
         }
         if (result == -1) {
-            profile_state.flags |= 0x80000000;
+            profile_state.flags |= PROFILE_EXIT;
         }
         if (result == 1) {
             profile_next_submode = PROFILE_MODE_DRIVER;
@@ -4208,16 +4208,16 @@ s16 profile_update_menu(void) {
         sound_se_play(SE_MENU_MOVE);
         if (v < 0) {
             profile_state.anim_flags = 0;
-            profile_state.anim_flags |= 0x80000000;
+            profile_state.anim_flags |= PROFILE_ANIM_ACTIVE;
             profile_state.anim_step = v;
-            profile_state.anim_flags |= 0x20000001;
+            profile_state.anim_flags |= PROFILE_ANIM_TAKES_INPUT | PROFILE_ANIM_LEFT;
             profile_state.anim_timer = 0;
             profile_state.anim_duration = v * 5;
         } else {
             profile_state.anim_flags = 0;
-            profile_state.anim_flags |= 0x80000000;
+            profile_state.anim_flags |= PROFILE_ANIM_ACTIVE;
             profile_state.anim_step = v;
-            profile_state.anim_flags |= 0x40000001;
+            profile_state.anim_flags |= PROFILE_ANIM_TAKES_INPUT | PROFILE_ANIM_RIGHT;
             profile_state.anim_timer = 0;
             profile_state.anim_duration = v * 5;
         }
@@ -4412,8 +4412,8 @@ void profile_driver_init(void) {
     bitmap_load(profile_car_bitmap_ids[profile_state.car]);
     profileSetPilotView();
     profile_state.anim_flags = 0;
-    profile_state.anim_flags |= 0x80000000;
-    profile_state.anim_flags |= 0x10000000;
+    profile_state.anim_flags |= PROFILE_ANIM_ACTIVE;
+    profile_state.anim_flags |= PROFILE_ANIM_OPEN;
     profile_state.anim_step = 1;
     profile_state.anim_timer = 0;
     profile_state.anim_duration = 15;
@@ -4459,8 +4459,8 @@ void profile_driver_main(void) {
         profile_load_partner_robs(index, &profile_state, name);
         profile_state.rob_load_state = 4;
         profile_state.anim_flags = 0;
-        profile_state.anim_flags |= 0x80000000;
-        profile_state.anim_flags |= 0x04000001;
+        profile_state.anim_flags |= PROFILE_ANIM_ACTIVE;
+        profile_state.anim_flags |= PROFILE_ANIM_TAKES_INPUT | PROFILE_ANIM_PILOT_FADE;
         profile_state.anim_step = 1;
         profile_state.anim_timer = 0;
         profile_state.anim_duration = 120;
@@ -4477,9 +4477,9 @@ void profile_driver_main(void) {
     if (res != 0) {
         fade_begin(SCREEN_FADE_OUT, 15, profile_disp_event_manager);
         profile_state.anim_flags = 0;
-        profile_state.anim_flags |= 0x80000000;
+        profile_state.anim_flags |= PROFILE_ANIM_ACTIVE;
         profile_cleared_u32 = 0;
-        profile_state.anim_flags |= 0x08000000;
+        profile_state.anim_flags |= PROFILE_ANIM_CLOSE;
         profile_state.anim_step = 1;
         profile_state.anim_timer = 0;
         profile_state.anim_duration = 15;
@@ -4491,7 +4491,7 @@ void profile_driver_main(void) {
         profile_next_submode = PROFILE_MODE_MACHINE;
     } else if (res == 2) {
         profile_setup_ending_movie(&profile_state);
-        profile_state.flags |= 0x40000000;
+        profile_state.flags |= PROFILE_TO_MOVIE;
     }
 }
 
@@ -4612,11 +4612,11 @@ s16 profile_update_driver(void) {
         profile_state.bio_scroll_line = 0;
     }
     if (prev != profile_state.bio_scroll_line) {
-        if ((profile_state.anim_flags & 0x80000000) == 0) {
+        if ((profile_state.anim_flags & PROFILE_ANIM_ACTIVE) == 0) {
             profile_state.anim_step = dir;
             profile_state.anim_flags = 0;
-            profile_state.anim_flags |= 0x80000000;
-            profile_state.anim_flags |= 0x02000001;
+            profile_state.anim_flags |= PROFILE_ANIM_ACTIVE;
+            profile_state.anim_flags |= PROFILE_ANIM_TAKES_INPUT | PROFILE_ANIM_BIO_SCROLL;
             profile_state.anim_timer = 0;
             profile_state.anim_duration = dir * 5;
         }
@@ -4651,8 +4651,8 @@ void profile_machine_init(void) {
     car_init_common_textures(profile_machines[profile_state.car].lods[profile_state.rob_lod_mask].info);
     bitmap_load(profile_car_bitmap_ids[profile_state.car]);
     profile_state.anim_flags = 0;
-    profile_state.anim_flags |= 0x80000000;
-    profile_state.anim_flags |= 0x10000000;
+    profile_state.anim_flags |= PROFILE_ANIM_ACTIVE;
+    profile_state.anim_flags |= PROFILE_ANIM_OPEN;
     profile_state.anim_step = 1;
     profile_state.anim_timer = 0;
     profile_state.anim_duration = 15;
@@ -4671,9 +4671,9 @@ void profile_machine_main(void) {
             if (v != 0) {
                 fade_begin(SCREEN_FADE_OUT, 15, profile_disp_event_manager);
                 profile_state.anim_flags = 0;
-                profile_state.anim_flags |= 0x80000000;
+                profile_state.anim_flags |= PROFILE_ANIM_ACTIVE;
                 profile_cleared_u32 = 0;
-                profile_state.anim_flags |= 0x08000000;
+                profile_state.anim_flags |= PROFILE_ANIM_CLOSE;
                 profile_state.anim_step = 1;
                 profile_state.anim_timer = 0;
                 profile_state.anim_duration = 15;

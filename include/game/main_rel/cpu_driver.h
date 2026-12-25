@@ -4,6 +4,31 @@
 #include "types.h"
 #include "layout_check.h"
 
+/* CpuDriver.flags; car.c takes the requests for buttons */
+#define CPU_SCRIPTED 0x1  /* CpuDriver.mode decides */
+#define CPU_IN_FORMATION 0x2  /* the winning run */
+#define CPU_NO_ATTACKS 0x4
+#define CPU_SCRIPT_13 0x8  /* modes 13 and 14 set it; nothing reads it */
+#define CPU_NO_BOOST 0x10
+#define CPU_SLOWER 0x4000  /* from its parameters */
+#define CPU_FASTER 0x8000  /* from its parameters */
+#define CPU_ON_OTHER_BRANCH 0x10000
+#define CPU_BOOST_AGAIN 0x20000  /* when the boost that runs is over */
+#define CPU_FAR_OFF_LINE 0x40000
+#define CPU_SHARP_TURN 0x80000
+#define CPU_SPIN_REQUEST 0x100000
+#define CPU_STRONG_BOOST 0x200000  /* its machine, like the next three */
+#define CPU_TIGHT_SLIDE 0x400000
+#define CPU_VERY_SLIPPERY 0x800000
+#define CPU_SLIPPERY 0x1000000
+#define CPU_CHOOSE_STATE 0x2000000
+#define CPU_TO_RECHARGE 0x4000000
+#define CPU_WAITS_FOR_START 0x8000000
+#define CPU_IN_ZONE 0x10000000
+#define CPU_NEW_RACE 0x20000000
+#define CPU_COMBO_REQUEST 0x40000000
+#define CPU_BOOST_REQUEST 0x80000000
+
 /* The state of the CPU driver of one machine (CarBody.cpu_driver, NULL for a player's machine). car.c allocates it;
  * enemy_ctrl.c and enemy_ctrl_d.c write the controls that car.c then reads as if they came from a pad. */
 typedef struct CpuDriver {

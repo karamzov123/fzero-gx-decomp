@@ -611,12 +611,12 @@ void EnemyTotalControlMain(CarBody *cars) {
             continue;
         }
         cpu = cars[i].cpu_driver;
-        if ((cpu->flags >> 27) & 1) {
+        if ((cpu->flags / CPU_WAITS_FOR_START) & 1) {
             cpu->start_hold_timer--;
             if (cpu->start_hold_timer == 0 ||
                 (cpu->start_hold_timer < 120 &&
                  cpu_rand() < 273)) {
-                cpu->flags &= ~0x08000000;
+                cpu->flags &= ~CPU_WAITS_FOR_START;
                 cpu->start_hold_timer = 0;
             }
         }
@@ -626,7 +626,7 @@ void EnemyTotalControlMain(CarBody *cars) {
         progress = car_get_progress(i);
         if (cpu->next_lane != 0xFF) {
             enemy_ctrl_cpu_pairs->frames_off_line[i] = 0;
-            cpu->flags &= ~0x10000;
+            cpu->flags &= ~CPU_ON_OTHER_BRANCH;
             if (cpu->saved_lane == 0xFF) {
                 cpu->saved_lane = cpu->lane;
             }
@@ -635,10 +635,10 @@ void EnemyTotalControlMain(CarBody *cars) {
         } else if (progress->branch_record_count > 1 && progress->branch != cpu->lane % (progress->branch_record_count - 1) + 1) {
             car = car_get_body(i);
             enemy_ctrl_cpu_pairs->frames_off_line[i]++;
-            cpu->flags |= 0x10000;
+            cpu->flags |= CPU_ON_OTHER_BRANCH;
             if (enemy_ctrl_cpu_pairs->frames_off_line[i] > 60 || (car->flags & BODY_AIRBORNE) || (car->flags & BODY_HIT_WALL)) {
                 enemy_ctrl_cpu_pairs->frames_off_line[i] = 0;
-                cpu->flags &= ~0x10000;
+                cpu->flags &= ~CPU_ON_OTHER_BRANCH;
                 if (cpu->saved_lane == 0xFF) {
                     cpu->saved_lane = cpu->lane;
                 } else if (cpu->saved_lane == progress->branch - 1) {
@@ -646,9 +646,9 @@ void EnemyTotalControlMain(CarBody *cars) {
                 }
                 cpu->lane = progress->branch - 1;
             }
-        } else if (!((cpu->flags >> 26) & 1)) {
+        } else if (!((cpu->flags / CPU_TO_RECHARGE) & 1)) {
             enemy_ctrl_cpu_pairs->frames_off_line[i] = 0;
-            cpu->flags &= ~0x10000;
+            cpu->flags &= ~CPU_ON_OTHER_BRANCH;
             if (cpu->saved_lane != 0xFF && progress->branch_record_count == 1) {
                 cpu->lane = cpu->saved_lane;
                 cpu->saved_lane = 0xFF;
@@ -712,7 +712,7 @@ void enemy_ctrl_reset_ai(CarBody *body) {
         ai->param = id;
     }
     if (car->cpu_takeover == 0) {
-        ai->flags |= 0x20000000;
+        ai->flags |= CPU_NEW_RACE;
     } else {
         car->cpu_takeover = 0;
     }
@@ -724,15 +724,15 @@ void enemy_ctrl_reset_ai(CarBody *body) {
     clamped = clamp_value(slack);
     ai->line_slack = (f32)clamped;
     if (car->slip_scale > 1.0)
-        ai->flags |= 0x1000000;
+        ai->flags |= CPU_SLIPPERY;
     if (car->slip_scale > 1.6)
-        ai->flags |= 0x800000;
+        ai->flags |= CPU_VERY_SLIPPERY;
     if (car->slide_yaw_scale < 21.0)
-        ai->flags |= 0x400000;
+        ai->flags |= CPU_TIGHT_SLIDE;
     if (car->boost_power > 15.0)
-        ai->flags |= 0x200000;
-    ai->flags = (ai->flags & ~0x8000) | ((enemy_ctrl_params[ai->param].flags >> 14) & 0x8000);
-    ai->flags = (ai->flags & ~0x4000) | ((enemy_ctrl_params[ai->param].flags >> 14) & 0x4000);
+        ai->flags |= CPU_STRONG_BOOST;
+    ai->flags = (ai->flags & ~CPU_FASTER) | ((enemy_ctrl_params[ai->param].flags >> 14) & CPU_FASTER);
+    ai->flags = (ai->flags & ~CPU_SLOWER) | ((enemy_ctrl_params[ai->param].flags >> 14) & CPU_SLOWER);
     ai->zone = 255;
     ai->zone_type = 255;
     ai->lane = enemy_ctrl_params[ai->param].lane;
@@ -840,7 +840,7 @@ void EnemyControlMain(CarBody *car) {
     }
 
     /* waiting on the grid */
-    if ((*(u32 *)ai >> 29) & 1 && (car->flags & BODY_START_HOLD)) {
+    if ((*(u32 *)ai / CPU_NEW_RACE) & 1 && (car->flags & BODY_START_HOLD)) {
         if (ai->start_delay == 0xFF) {
             ai->start_delay = (s32)(cpu_rand() * 120) / 32767;
             cpu_deal_slots(car, car->cpu_driver);
@@ -855,11 +855,11 @@ void EnemyControlMain(CarBody *car) {
         }
         return;
     }
-    if (ai->flags & 1) {
+    if (ai->flags & CPU_SCRIPTED) {
         enemy_ctrl_update_scripted_mode(car);
         return;
     }
-    if ((ai->flags >> 1) & 1) {
+    if ((ai->flags / CPU_IN_FORMATION) & 1) {
         enemy_ctrl_update_formation(car);
         return;
     }
@@ -903,7 +903,7 @@ void EnemyControlMain(CarBody *car) {
             }
         }
         if (ai->timer == 0) {
-            ai->flags |= 0x2000000;
+            ai->flags |= CPU_CHOOSE_STATE;
             ai->state = 1;
             ai->wall_hit_frames = 0;
         }
@@ -924,13 +924,13 @@ void EnemyControlMain(CarBody *car) {
     case 6:
         if (!cpu_outside_ranges(prog->lap_distance)) {
             ai->timer = 0;
-            ai->flags |= 0x2000000;
+            ai->flags |= CPU_CHOOSE_STATE;
             ai->state = 1;
             ai->target_car = 99;
         } else {
             ai->timer--;
             if (ai->timer == 0) {
-                ai->flags |= 0x2000000;
+                ai->flags |= CPU_CHOOSE_STATE;
                 ai->state = 1;
                 ai->target_car = 99;
             }
@@ -945,8 +945,8 @@ void EnemyControlMain(CarBody *car) {
         break;
     default:
         if (car->flags & BODY_HIT_WALL) {
-            if (((ai->flags >> 28) & 1) && ai->zone_type != 1) {
-                ai->flags &= ~0x10000000;
+            if (((ai->flags / CPU_IN_ZONE) & 1) && ai->zone_type != 1) {
+                ai->flags &= ~CPU_IN_ZONE;
                 ai->zone = 0xFF;
                 ai->zone_type = 0xFF;
             }
@@ -955,7 +955,7 @@ void EnemyControlMain(CarBody *car) {
             ai->state = 4;
             ai->state_timer = 0;
         } else {
-            if (abs_angle > 0x3800 && !((ai->flags >> 16) & 1)) {
+            if (abs_angle > 0x3800 && !((ai->flags / CPU_ON_OTHER_BRANCH) & 1)) {
                 if (ai->lateral < 0.0) {
                     ai->target = 0.4f;
                 } else {
@@ -964,7 +964,7 @@ void EnemyControlMain(CarBody *car) {
                 ai->state = 3;
                 ai->state_timer = 0;
             }
-            if (ai->state != 6 && !((ai->flags >> 28) & 1) && !(car->flags & BODY_AIRBORNE) && cpu_outside_ranges(prog->lap_distance)) {
+            if (ai->state != 6 && !((ai->flags / CPU_IN_ZONE) & 1) && !(car->flags & BODY_AIRBORNE) && cpu_outside_ranges(prog->lap_distance)) {
                 s8 count;
                 u32 best_index;
                 u32 best_kind;
@@ -1011,7 +1011,7 @@ void EnemyControlMain(CarBody *car) {
                         best_kind = kind;
                     }
                 }
-                if (best_index != 99 && !((ai->flags >> 2) & 1)) {
+                if (best_index != 99 && !((ai->flags / CPU_NO_ATTACKS) & 1)) {
                     ai->state_timer = 0;
                     ai->timer = 60;
                     if (best_kind == 1) {
@@ -1039,8 +1039,8 @@ void EnemyControlMain(CarBody *car) {
     case 1:
     case 2:
         want = cpu_wanted_state(prog);
-        if ((ai->flags >> 25) & 1) {
-            ai->flags &= ~0x2000000;
+        if ((ai->flags / CPU_CHOOSE_STATE) & 1) {
+            ai->flags &= ~CPU_CHOOSE_STATE;
             ai->state = want;
             ai->state_timer = 0;
         } else if (want != *(u8 *)&ai->state) {
@@ -1065,13 +1065,13 @@ void EnemyControlMain(CarBody *car) {
     }
 
     /* choose the lateral distance */
-    if ((ai->flags >> 29) & 1) {
+    if ((ai->flags / CPU_NEW_RACE) & 1) {
         ai->target = ai->lateral;
         done = 1;
-        ai->flags &= ~0x20000000;
+        ai->flags &= ~CPU_NEW_RACE;
         ai->start_hold_timer = 180;
         ai->boost_wait_timer = 0xFF;
-        ai->flags |= 0x8000000;
+        ai->flags |= CPU_WAITS_FOR_START;
     }
     if (!done && ai->state == 3) {
         done = 1;
@@ -1098,29 +1098,29 @@ void EnemyControlMain(CarBody *car) {
         done = 1;
         ai->target = aim * scale;
     }
-    if (!done && ((ai->flags >> 27) & 1)) {
+    if (!done && ((ai->flags / CPU_WAITS_FOR_START) & 1)) {
         done = 1;
     }
     if (ai->cooldown != 0) {
         ai->cooldown--;
     }
     if (!done && ai->cooldown == 0) {
-        if (car->energy < enemy_ctrl_params[ai->param].min_energy && !cpu_bit(ai->flags, 28) && enemy_ctrl_cpu_level.ignore_recharge == 0 && !(ai->flags & 0x14000000)) {
+        if (car->energy < enemy_ctrl_params[ai->param].min_energy && !cpu_bit(ai->flags, 28) && enemy_ctrl_cpu_level.ignore_recharge == 0 && !(ai->flags & (CPU_IN_ZONE | CPU_TO_RECHARGE))) {
             for (zone = enemy_ctrl_cpu_zones; zone->end > -1.0; zone++) {
                 if (zone->type != 1 || zone->end < prog->lap_distance) {
                     continue;
                 }
                 if (zone->group == ai->lane % (prog->branch_record_count - 1) + 1) {
-                    ai->flags |= 0x4000000;
+                    ai->flags |= CPU_TO_RECHARGE;
                 } else if (prog->branch_record_count <= 1) {
                     ai->next_lane = zone->group - 1;
-                    ai->flags |= 0x4000000;
+                    ai->flags |= CPU_TO_RECHARGE;
                     break;
                 }
             }
         }
-        if (car->energy > 95.0 && ((ai->flags >> 26) & 1)) {
-            ai->flags &= ~0x4000000;
+        if (car->energy > 95.0 && ((ai->flags / CPU_TO_RECHARGE) & 1)) {
+            ai->flags &= ~CPU_TO_RECHARGE;
         }
 
         best = ai->target;
@@ -1132,7 +1132,7 @@ void EnemyControlMain(CarBody *car) {
             if (prog->branch != 0 && z->group != prog->branch) {
                 continue;
             }
-            if (((*(u32 *)ai >> 20) & 1) && z->type != 1) {
+            if (((*(u32 *)ai / CPU_SPIN_REQUEST) & 1) && z->type != 1) {
                 continue;
             }
             if (z->start - 150.0 > prog->lap_distance) {
@@ -1170,7 +1170,7 @@ void EnemyControlMain(CarBody *car) {
                     }
                     distance = lo + (hi - lo) * (cpu_rand() / 32767.0f);
                 }
-                if ((ai->flags >> 28) & 1) {
+                if ((ai->flags / CPU_IN_ZONE) & 1) {
                     if (ai->zone_type == 3 || fabs(ai->lateral - distance) < fabs(ai->lateral - best)) {
                         best = distance;
                         ai->zone = zi;
@@ -1225,7 +1225,7 @@ void EnemyControlMain(CarBody *car) {
                     continue;
                 }
                 distance = 0.5 * (z->right + z->left);
-                if ((ai->flags >> 28) & 1) {
+                if ((ai->flags / CPU_IN_ZONE) & 1) {
                     if (ai->zone_type == 1) {
                         continue;
                     }
@@ -1240,9 +1240,9 @@ void EnemyControlMain(CarBody *car) {
             best = distance;
             ai->zone = zi;
             ai->zone_type = z->type;
-            ai->flags |= 0x10000000;
+            ai->flags |= CPU_IN_ZONE;
             if (z->type == 1) {
-                ai->flags &= ~0x4000000;
+                ai->flags &= ~CPU_TO_RECHARGE;
             }
             if (ai->state == 5 || ai->state == 6) {
                 ai->timer = 0;
@@ -1257,12 +1257,12 @@ void EnemyControlMain(CarBody *car) {
     if (!done && ai->state == 5) {
         done = 1;
     }
-    if (!done && ((ai->flags >> 28) & 1) && ai->zone_type == 1) {
+    if (!done && ((ai->flags / CPU_IN_ZONE) & 1) && ai->zone_type == 1) {
         done = 1;
         zone = &enemy_ctrl_cpu_zones[ai->zone];
         if ((prog->branch != 0 && zone->group != prog->branch) || car->energy > 99.0 || zone->end < prog->lap_distance ||
             ((prog->road.m_search & 0x400000) && fabs(ai->lateral) > 0.25)) {
-            ai->flags &= ~0x10000000;
+            ai->flags &= ~CPU_IN_ZONE;
             ai->zone = 0xFF;
             ai->zone_type = 0xFF;
             done = 0;
@@ -1272,16 +1272,16 @@ void EnemyControlMain(CarBody *car) {
     /* steer along the course line */
     if (!done) {
         use_line = 1;
-        if (((ai->flags >> 28) & 1) && ai->zone_type == 3) {
+        if (((ai->flags / CPU_IN_ZONE) & 1) && ai->zone_type == 3) {
             slot = cpu_find_slot(ai->zone);
             zone = &enemy_ctrl_cpu_zones[ai->zone];
             if (!(prog->road.m_search & 0x1400000) && fabs(ai->lateral) > fabs(ai->prev_lateral) && fabs(ai->lateral) > 0.4 && !(car->flags & BODY_AIRBORNE)) {
-                ai->flags &= ~0x10000000;
+                ai->flags &= ~CPU_IN_ZONE;
                 ai->zone = 0xFF;
                 ai->zone_type = 0xFF;
                 ai->cooldown = 5;
             } else if ((prog->branch != 0 && zone->group != prog->branch) || zone->start < prog->lap_distance) {
-                ai->flags &= ~0x10000000;
+                ai->flags &= ~CPU_IN_ZONE;
                 ai->zone = 0xFF;
                 ai->zone_type = 0xFF;
             } else {
@@ -1360,7 +1360,7 @@ void EnemyControlMain(CarBody *car) {
 
     /* boost */
     if (ai->state == 4 || (ai->state == 3 && ai->recover_timer == 0) ||
-        (ai->state == 6 && car_get_course_gap(car->index, ai->target_car) < 0.0) || ai->boost_wait_timer != 0 || ((ai->flags >> 4) & 1)) {
+        (ai->state == 6 && car_get_course_gap(car->index, ai->target_car) < 0.0) || ai->boost_wait_timer != 0 || ((ai->flags / CPU_NO_BOOST) & 1)) {
         boost = 0.0f;
     } else {
         none = 1;
@@ -1426,7 +1426,7 @@ void EnemyControlMain(CarBody *car) {
                 boost *= 1.25;
             }
             boost *= enemy_ctrl_cpu_level.boost_rate;
-            if ((ai->flags >> 21) & 1) {
+            if ((ai->flags / CPU_STRONG_BOOST) & 1) {
                 boost *= 1.5;
             }
             break;
@@ -1485,14 +1485,14 @@ void EnemyControlMain(CarBody *car) {
     case 0:
     case 1:
     case 2:
-        if ((ai->flags >> 15) & 1) {
+        if ((ai->flags / CPU_FASTER) & 1) {
             ai->accel *= 1.1;
-        } else if ((ai->flags >> 14) & 1) {
+        } else if ((ai->flags / CPU_SLOWER) & 1) {
             ai->accel *= 0.9;
         }
         break;
     }
-    if (!((ai->flags >> 24) & 1) || (car->flags & (BODY_HIT_WALL | BODY_PUSHED | BODY_HIT_CAR))) {
+    if (!((ai->flags / CPU_SLIPPERY) & 1) || (car->flags & (BODY_HIT_WALL | BODY_PUSHED | BODY_HIT_CAR))) {
         if (((s32)car_has_drifting_corner(car->index)) != 0) {
             if (ai->blink > 254) {
                 ai->blink = 253;
@@ -1504,20 +1504,20 @@ void EnemyControlMain(CarBody *car) {
             boost = 0.0f;
         }
     }
-    if ((ai->flags >> 23) & 1) {
-        ai->flags |= 0x40000000;
+    if ((ai->flags / CPU_VERY_SLIPPERY) & 1) {
+        ai->flags |= CPU_COMBO_REQUEST;
     }
     if (boost < FLT_EPSILON) {
-        ai->flags &= ~0x20000;
+        ai->flags &= ~CPU_BOOST_AGAIN;
     } else if (car->energy > enemy_ctrl_params[ai->param].min_energy) {
-        if (car->boost_timer == 0 && ((ai->flags >> 17) & 1)) {
-            ai->flags |= 0x80000000;
-            ai->flags &= ~0x20000;
+        if (car->boost_timer == 0 && ((ai->flags / CPU_BOOST_AGAIN) & 1)) {
+            ai->flags |= CPU_BOOST_REQUEST;
+            ai->flags &= ~CPU_BOOST_AGAIN;
         } else if (cpu_rand() / 32767.0f < boost) {
             if (car->boost_timer != 0) {
-                ai->flags |= 0x20000;
+                ai->flags |= CPU_BOOST_AGAIN;
             } else {
-                ai->flags |= 0x80000000;
+                ai->flags |= CPU_BOOST_REQUEST;
             }
         }
     }
@@ -1526,24 +1526,24 @@ void EnemyControlMain(CarBody *car) {
     base = 0.0f;
     lo = 8.0f;
     hi = 20.0f;
-    if ((*(u32 *)ai >> 22) & 1) {
+    if ((*(u32 *)ai / CPU_TIGHT_SLIDE) & 1) {
         lo = lo * (0.8 * car->slide_yaw_scale / 20.0);
     }
-    if ((ai->flags >> 18) & 1) {
+    if ((ai->flags / CPU_FAR_OFF_LINE) & 1) {
         if (dist < lo) {
-            ai->flags &= ~0x40000;
+            ai->flags &= ~CPU_FAR_OFF_LINE;
         }
     } else if (dist > 20.0f) {
-        ai->flags |= 0x40000;
+        ai->flags |= CPU_FAR_OFF_LINE;
     }
-    if ((ai->flags >> 19) & 1) {
+    if ((ai->flags / CPU_SHARP_TURN) & 1) {
         if (abs_angle < 0x600) {
-            ai->flags &= ~0x80000;
+            ai->flags &= ~CPU_SHARP_TURN;
         }
     } else if (abs_angle > 0x2000) {
-        ai->flags |= 0x80000;
+        ai->flags |= CPU_SHARP_TURN;
     }
-    if (!((ai->flags >> 28) & 1)) {
+    if (!((ai->flags / CPU_IN_ZONE) & 1)) {
         base = ai->line_slack;
         if (!(prog->road.m_search & 0x1400000)) {
             f64 used = road_width * fabs(ai->lateral);
@@ -1575,7 +1575,7 @@ void EnemyControlMain(CarBody *car) {
             } else {
                 ai->steer = 0.0f;
             }
-        } else if ((ai->flags >> 18) & 1) {
+        } else if ((ai->flags / CPU_FAR_OFF_LINE) & 1) {
             if (dist > hi) {
                 ai->steer = enemy_ctrl_cpu_level.max_steer;
                 dir = side;
@@ -1606,7 +1606,7 @@ void EnemyControlMain(CarBody *car) {
             }
             break;
         }
-        if ((ai->flags >> 19) & 1) {
+        if ((ai->flags / CPU_SHARP_TURN) & 1) {
             if (abs_angle > 0x1000) {
                 ai->slide = enemy_ctrl_cpu_level.max_slide;
             } else {
@@ -1620,7 +1620,7 @@ void EnemyControlMain(CarBody *car) {
         } else {
             ai->slide = enemy_ctrl_cpu_level.max_slide;
         }
-        if (!((ai->flags >> 19) & 1) && ahead > 50.0) {
+        if (!((ai->flags / CPU_SHARP_TURN) & 1) && ahead > 50.0) {
             f32 fade = 1.3 + -0.006 * ahead;
 
             ai->slide *= CLAMP_LOW_FIRST(fade, 0.1, 1.0);
@@ -1642,7 +1642,7 @@ void EnemyControlMain(CarBody *car) {
         ai->pitch = 0.0f;
     }
     if (ai->state == 6) {
-        ai->flags |= 0x100000;
+        ai->flags |= CPU_SPIN_REQUEST;
     }
     ai->steer = CLAMP_LOW_FIRST(ai->steer, -enemy_ctrl_cpu_level.max_steer, enemy_ctrl_cpu_level.max_steer);
     ai->pitch = CLAMP_LOW_FIRST(ai->pitch, -1.0, 1.0);
@@ -1665,15 +1665,15 @@ void enemy_ctrl_apply_ai_output(CarBody *self) {
 
     if (data->flags >> 31) {
         self->flags |= BODY_BOOST_PRESSED;
-        data->flags &= ~(1 << 31);
+        data->flags &= ~CPU_BOOST_REQUEST;
     }
-    if ((data->flags >> 30) & 1) {
+    if ((data->flags / CPU_COMBO_REQUEST) & 1) {
         self->flags |= BODY_COMBO_PRESSED;
-        data->flags &= ~(1 << 30);
+        data->flags &= ~CPU_COMBO_REQUEST;
     }
-    if ((data->flags >> 20) & 1) {
+    if ((data->flags / CPU_SPIN_REQUEST) & 1) {
         self->flags |= BODY_SPIN_ATTACK;
-        data->flags &= ~(1 << 20);
+        data->flags &= ~CPU_SPIN_REQUEST;
     }
 }
 

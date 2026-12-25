@@ -207,7 +207,7 @@ void _prolog(void) {
         screen_fade_set_alpha(0.0f);
     } else {
         fade_begin(SCREEN_FADE_IN, 0xF, sStaffRollDispEventManager);
-        profile_state.flags |= 0x20000000;
+        profile_state.flags |= PROFILE_KEEP_STATE;
     }
     sPlayer = 0;
     sPrevDiscErrorBeginCallback = disc_error_set_begin_callback(movie_pause_for_disc_error);
