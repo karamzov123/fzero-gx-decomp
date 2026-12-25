@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_OBJPUT_API_H
 #define REL_MAIN_REL_OBJPUT_API_H
 
+#include "dolphin/gx/GXStruct.h"
 #include "dol/av_model.h"
 #include "dol/av_callback.h"
 #include "types.h"
@@ -32,5 +33,7 @@ void objput_queue_model_at_entry(AvModel *obj, s32 index);
 void objput_draw_model_geometry(AvModel *obj);
 void objput_draw_model_culled_mtxA(AvModel *obj);
 void objput_draw_model_culled(AvModel *obj);
+
+void objput_set_add_color_u8(GXColor *color);
 
 #endif

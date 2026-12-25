@@ -25,7 +25,6 @@ typedef struct AdxmCallbackPair {
 extern void SVM_SetCbLock(SVMCallbackFunction function, void *object);
 extern void SVM_SetCbUnlock(SVMCallbackFunction function, void *object);
 extern void SVM_SetCbBdr(int server_id, SVMCallbackFunction function, void *object);
-extern void SVM_SetCbErr(void (*)(void *, const char *), void *);
 
 /* volatile: ADXM_SetupThrd reads the pointer without using it, so that the linker keeps the string */
 const char *const volatile adxm_build = "\nADXGC Ver.1.21 Build:May  9 2003 17:11:17\n";

@@ -41,7 +41,6 @@ extern s32 atoi(u8 *text);
 #if VERSION == VERSION_PAL
 #endif
 extern f64 atof(u8 *text);
-extern void bitmap_destroy_heap(s32 index);
 #ifdef __MWERKS__
 #else
 #endif

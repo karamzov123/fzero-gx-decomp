@@ -48,6 +48,7 @@
 #include "game/car_id.h"
 #include "minmax.h"
 #include "rel/main_rel/camera_api.h"
+#include "dolphin/gx/GXInternal.h"
 /* Emblem paste editor (retail file name "emb_paste_editor.c", __FILE__ of its allocations): pastes saved
  * emblems onto the selected machine's parts in the garage. */
 
@@ -138,12 +139,6 @@ extern void car_draw(Car *car, s8 a, Car *b, s16 c, u8 d, f32 x);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void objput_draw_model(void *);
 extern void light_load_spec(Vec3 *);
-extern void GXInitLightPos(GXLightObj *, f32, f32, f32);
-extern void GXInitLightDir(GXLightObj *, f32, f32, f32);
-extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
-extern void GXInitLightColor(GXLightObj *lt_obj, GXColor color);
-extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
-extern void light_load_obj(GXLightObj *, int);
 #include "rel/main_rel/task_manager.h"
 extern void car_free_emblem_models(Car *);
 

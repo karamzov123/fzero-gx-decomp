@@ -92,7 +92,6 @@ typedef struct GhostPartIds {
 
 
 void ghost_draw_cars(void);
-extern void bitmap_destroy_heap(s32);
 #include "rel/main_rel/task_manager.h"
 void GhostCalc(void *context);
 void GhostDisp(void *context);

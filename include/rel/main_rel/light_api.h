@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_LIGHT_API_H
 #define REL_MAIN_REL_LIGHT_API_H
 
+#include "dolphin/gx/GXLightObj.h"
 #include "game/light.h"
 #include "types.h"
 
@@ -55,5 +56,7 @@ extern LightPair light_car_pair_17_mute_city;
 extern LightPair light_car_pair_18_mute_city;
 extern LightPair light_car_pair_19_phantom_road;
 extern LightPair light_car_pair_20_mute_city;
+
+void light_load_obj(GXLightObj *obj, u32 mask);
 
 #endif

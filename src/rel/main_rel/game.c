@@ -138,7 +138,6 @@ extern void sels_update_player_wait(PlayerWait *);
 extern void sels_set_machine_records(void *);
 extern void sels_exit_mini_stage(TaskManager *manager, s32 *task);
 extern void parts_copy_from_record(CarLoadEntry *, MachineRecord *);
-extern void bitmap_destroy_heap(s32);
 extern void sprite_reset_objects(void);
 #ifdef __MWERKS__
 extern u32 ScrefcSetMode(s32, const void *, s32);
@@ -204,8 +203,6 @@ extern void sound_se_play_always(u32 sound_id);
 extern void sound_send_track_command(int track, u32 command, int command_value);
 extern void sound_send_system_command(int bank, u32 command, int command_value);
 extern void sound_countdown_play(s32);
-extern void enemy_ctrl_init(void *);
-extern void EnemyTotalControlMain(CarBody *cars);
 #ifdef __MWERKS__
 extern void replay_alloc(u8 humans, u8 *ports);
 #else
@@ -228,7 +225,6 @@ extern void replay_pack(void);
 extern u32 replay_get_frame(void);
 extern u32 replay_get_total_frames(void);
 extern u8 replay_can_be_saved(void);
-extern void av_load_init_archive_textures(void *, void *);
 extern u8 live_camera_bgm_reset_request;
 #include "game/sound_streams.h"
 #include "game/sound_slot.h"

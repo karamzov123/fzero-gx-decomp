@@ -80,7 +80,6 @@ extern void mathutil_mtxA_rotate_y(s32);
 
 #include "game/sound_streams.h"
 
-extern void bitmap_destroy_heap(int);
 #include "game/pad_state.h"
 extern s32 memcard_enabled;
 extern int memcard_get_game_card_serial(s64 *serial);
@@ -125,7 +124,6 @@ extern u32 game_rand_seed;
 
 #include "game/part_info.h"
 
-extern void sels_disp_param_graph(s16 x, s16 y, s16 z, void *rec, s32 image, GXColor color, FontVertexCallback callback, f32 alpha);
 
 /* one ticket reward: kind -1 ends the list; 0 machine part, 1 character, 2-4 parts, 5 BGM, 6 tickets */
 typedef struct PPReward {

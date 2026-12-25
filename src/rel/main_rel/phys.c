@@ -79,7 +79,6 @@ typedef struct {
     f32 z;
 } HitPoint;
 
-extern void avline_draw_strip_color(u16, void *, void *);
 extern void phys_split_vec(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, f32 side_scale);
 extern void phys_set_obj_alpha(f32 value, PhysObj *base);
 extern f32 phys_get_obj_alpha(PhysObj *self);
@@ -92,7 +91,6 @@ extern void phys_print_speed_at_obj(PhysObj *, void (*)(const char *, ...));
 extern u32 game_rand_seed;
 extern void phys_set_obj_rot(PhysObj *base, const void *value);
 extern CarBody *car_get_body(u32 index);
-extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 extern void phys_set_obj_vel(PhysObj *object, Vec3 *source);
 extern void phys_set_obj_scale(PhysObj *base, void *value);
 extern void phys_set_obj_normal(PhysObj *base, const void *value);

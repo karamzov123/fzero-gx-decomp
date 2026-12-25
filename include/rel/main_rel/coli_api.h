@@ -38,4 +38,6 @@ void coli_draw_surface_strip(void *self, void *frame, f32 t);
 void coli_draw_cylinder_road(void *entity, Vec3 *scale, f32 t);
 s32 coli_pass_time_extension_gate(Vec3 *end, Vec3 *start, u32 *mask);
 
+s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
+
 #endif

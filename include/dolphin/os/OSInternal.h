@@ -1,6 +1,7 @@
 #ifndef DOLPHIN_OS_OSINTERNAL_H
 #define DOLPHIN_OS_OSINTERNAL_H
 
+#include "dolphin/os/OSError.h"
 #include "dolphin/os/OSTime.h"
 #include "dolphin/os/OSContext.h"
 #include "dolphin/os/OSInterrupt.h"
@@ -47,5 +48,9 @@ extern OSTime __OSStartTime;
 extern BOOL __OSIsGcam;
 extern void *__OSSavedRegionEnd;
 extern void *__OSSavedRegionStart;
+
+/* dol/os/OS.c */
+__OSExceptionHandler __OSGetExceptionHandler(__OSException exception);
+__OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler);
 
 #endif

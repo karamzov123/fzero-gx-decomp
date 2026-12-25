@@ -85,9 +85,6 @@ void SndKillVoice(u32 voiceIndex);
 extern s32 SndCalcPitchBend(u8, u8, u8);
 extern s32 SndAllocVoice(u8);
 extern f64 log10(f64);
-extern void AXSetVoiceAdpcmLoop(void *, AXPBADPCMLOOP *);
-extern void AXSetVoiceAddr(void *, AXPBADDR *);
-extern void AXSetVoiceAdpcm(void *, AXPBADPCM *);
 extern void AXSetVoiceSrcType(void *, s32);
 #if VERSION == VERSION_PAL
 extern void AXSetVoiceLpf(void *, SndLpf *);

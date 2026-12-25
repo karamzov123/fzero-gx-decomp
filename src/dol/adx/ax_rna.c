@@ -123,7 +123,6 @@ void AXRNA_SetOutVol(AXRNAHandle *handle, s32 volume) {
 }
 
 extern void AXSetVoiceSrcType(void *, s32);
-extern void AXSetVoiceSrc(AXVPB *p, AXPBSRC *src);
 
 void AXRNA_SetSfreq(AXRNAHandle *p, s32 rate) {
     AXPBSRC src;

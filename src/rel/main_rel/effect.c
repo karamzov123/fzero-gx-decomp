@@ -111,7 +111,6 @@ extern void avline_draw_strip_vtx(u16, void *);
 extern s32 avline_add_buffered(u16, u16, void *);
 extern void car_get_ground_normal(int index, Vec3 *out);
 extern void car_get_pos(int, void *);
-extern void car_get_prev_pos(int index, Vec3 *out);
 extern void *car_get_data(s8);
 extern void mathutil_mtx_nlerp_rotation(f32 t, void *unused_second_arg, void *to_rows, void *out);
 #include "dol/boot_picture.h"

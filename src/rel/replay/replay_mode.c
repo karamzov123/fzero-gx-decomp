@@ -62,7 +62,6 @@ extern u32 game_run_frame(void);
 #include "rel/main_rel/enemy_ctrl_api.h"
 #include "rel/main_rel/replay_api.h"
 
-extern void bitmap_destroy_heap(s32 index);
 #ifdef __MWERKS__
 #else
 #define rep_memcard_exit() (rep_memcard_exit)()

@@ -1,6 +1,8 @@
 #ifndef REL_MAIN_REL_SEL_STATIC_DISP_API_H
 #define REL_MAIN_REL_SEL_STATIC_DISP_API_H
 
+#include "dolphin/gx/GXStruct.h"
+#include "game/machine_parameters.h"
 #include "font_callback.h"
 #include "game/emb_projection.h"
 #include "game/main_rel/car_types.h"
@@ -78,5 +80,7 @@ void sels_disp_weight_class(f32 z, f32 size, f32 alpha, s32 weight, s32 x, s32 y
 void sels_disp_weight_class_fit(f32 z, f32 size, f32 width, f32 alpha, s32 weight, s32 x, s32 y, s32 align, FontVertexCallback callback);
 EmbProjection *sels_get_emb_projection(u8 slot);
 Car *sels_get_emblem_car_model(u8 slot);
+
+void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GXColor tint, FontVertexCallback callback, f32 alpha);
 
 #endif

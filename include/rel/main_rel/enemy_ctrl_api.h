@@ -52,4 +52,8 @@ void enemy_ctrl_apply_ai_output(CarBody *self);
 extern f32 enemy_ctrl_line_step;
 extern f32 enemy_ctrl_line_scale;
 
+void enemy_ctrl_init(CarBody *cars);
+void EnemyTotalControlMain(CarBody *cars);
+void EnemyControlMain(CarBody *car);
+
 #endif

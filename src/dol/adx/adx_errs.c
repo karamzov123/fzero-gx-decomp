@@ -44,7 +44,6 @@ void ADXERR_ItoA2(int first_number, int second_number, signed char* string, int 
                 4 - strlen((const char*)string));
 }
 
-extern void SVM_SetCbErr(void (*)(void *, const char *), void *);
 void ADXERR_CallErrFunc2(const char *message1, const char *message2) {
     strncpy(adxerr_msg, message1, 255);
     strncat(adxerr_msg, message2, 255);

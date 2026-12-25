@@ -134,4 +134,9 @@ void disc_error_set_poll_callback(void (*callback)(void));
 /* dol/av/mathutil_vec.c */
 void mathutil_mtxA_nlerp_rotation(f32 t, f32 (*mtx)[4]);
 
+/* dol/av/avload.c */
+void av_load_init_archive_textures(AvModelArchive *archive, struct AvTextureList *textures);
+/* dol/av/game_main_disc.c */
+void disc_error_set_poll_callback(void (*callback)(void));
+
 #endif

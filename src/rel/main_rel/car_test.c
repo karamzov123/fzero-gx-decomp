@@ -23,6 +23,7 @@
 
 
 #include "game/main_rel/car_test_types.h"
+#include "dolphin/gx/GXInternal.h"
 
 
 
@@ -60,14 +61,7 @@ void car_draw_emblem_part_common(void *car, u32 part, u32 flags, f32 alpha);
 
 
 
-extern void avline_draw_strip_color(u16 n, Vec3 *pts, GXColor *c);
 extern void light_load_spec(Vec3 *v);
-extern void GXInitLightPos(GXLightObj *lt, f32 x, f32 y, f32 z);
-extern void GXInitLightDir(GXLightObj *lt, f32 x, f32 y, f32 z);
-extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
-extern void GXInitLightColor(GXLightObj *lt_obj, GXColor color);
-extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
-extern void light_load_obj(GXLightObj *lt, s32 id);
 
 /* fzgx:begin car_test_init */
 /* Screens, in the order of mode_names. */

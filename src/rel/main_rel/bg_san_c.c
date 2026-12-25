@@ -265,10 +265,6 @@ s32 bg_por_last_car = -1;
 
 extern CarProgress *car_get_progress(s32);
 
-extern u32 GXGetTexObjFmt(void *);
-extern u16 GXGetTexObjHeight(void *);
-extern u16 GXGetTexObjWidth(void *);
-extern u32 GXGetTexObjData(void *);
 void bg_por_draw_ship_trails(OrdTblNode *node) {
     Vec3 mid;
     Vec3 b;

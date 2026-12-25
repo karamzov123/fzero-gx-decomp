@@ -57,10 +57,6 @@ extern void MIXInitChannel(void *, u32, s32, s32, s32, s16, s16, s32);
 #else
 extern void MIXInitChannel(void *, u32, int, int, int, int, int, int);
 #endif
-extern void AXSetVoiceSrc(void *, AXPBSRC *);
-extern void AXSetVoiceAdpcmLoop(void *, AXPBADPCMLOOP *);
-extern void AXSetVoiceAddr(void *, AXPBADDR *);
-extern void AXSetVoiceAdpcm(void *, AXPBADPCM *);
 extern void AXSetVoiceSrcType(void *, s32);
 extern void MIXSetInput(void *, s32);
 #ifdef __MWERKS__

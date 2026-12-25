@@ -80,6 +80,7 @@
 
 #include "game/winning/winning_types.h"
 #include "rel/main_rel/get_line_api.h"
+#include "dolphin/gx/GXInternal.h"
 
 typedef struct ResultAnimation {
     f32 ease;
@@ -112,7 +113,6 @@ extern u8 game_menu_ports[4];
 
 #include "rel/main_rel/task_manager.h"
 #include "minmax.h"
-extern void light_load_obj(GXLightObj *, int);
 extern void light_load_spec(Vec3 *);
 extern void car_create_update_event(u32 *, TaskManager *, void *);
 extern Car *car_get_data(s8);
@@ -124,13 +124,6 @@ extern void sound_stream_fade(s32, s16);
 #else
 extern void sound_stream_fade(u32, s32);
 #endif
-extern void enemy_ctrl_init(void *);
-extern void EnemyTotalControlMain(CarBody *cars);
-extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
-extern void GXInitLightPos(GXLightObj *, f32, f32, f32);
-extern void GXInitLightDir(GXLightObj *, f32, f32, f32);
-extern void GXInitLightColor(GXLightObj *, GXColor);
-extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
 
 void winning_mode_main(void);
 void winning_mode_draw(void);

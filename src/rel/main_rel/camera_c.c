@@ -16,6 +16,7 @@
 #include "mathutil_vec_distance_sq.h"
 #include "psvec.h"
 #include "dol/av.h"
+#include "dol/render.h"
 
 /* The free debug camera and its key editor: fly the camera with the sticks, store two keys and
  * play them back (NORMAL, EASE_OUT, EASE_IN_OUT), print them as table rows for the camera data.
@@ -40,7 +41,6 @@ typedef struct {
 #include "font_color.h"
 #include "rel/main_rel/objput_api.h"
 
-extern void mathutil_mtxA_from_look_dir(void *position, void *up, void *dir);
 #ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_x(s16);
 #else

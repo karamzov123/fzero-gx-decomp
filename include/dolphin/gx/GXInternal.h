@@ -166,4 +166,16 @@ extern __GXFifoObj *gx_gp_fifo;
 /* dol/gx/GXTransform.c */
 void GXSetProjection(const Mtx44 proj, GXProjectionType type);
 
+/* dol/gx/GXLight.c */
+void GXInitLightColor(GXLightObj *lt_obj, GXColor color);
+void GXInitLightPos(GXLightObj *lt_obj, f32 x, f32 y, f32 z);
+void GXInitLightDir(GXLightObj *lt_obj, f32 nx, f32 ny, f32 nz);
+void GXInitLightSpot(GXLightObj *lt_obj, f32 cutoff, GXSpotFn spot_func);
+void GXInitLightDistAttn(GXLightObj *lt_obj, f32 ref_dist, f32 ref_br, GXDistAttnFn dist_func);
+/* dol/gx/GXTexture.c */
+u16 GXGetTexObjHeight(const GXTexObj *obj);
+u16 GXGetTexObjWidth(const GXTexObj *obj);
+u32 GXGetTexObjFmt(const GXTexObj *obj);
+u32 GXGetTexObjData(const GXTexObj *obj);
+
 #endif

@@ -84,7 +84,6 @@ extern void skl_blend_to_motion(Skeleton *skeleton, const MotionRange *range, u1
 extern void skl_blend_to_motion(Skeleton *skeleton, const MotionRange *range, u32 motion, u16 blend, u32 flags);
 #endif
 extern void skl_aim_joint_at(Skeleton *skeleton, u32 joint, Vec3 *target);
-extern void av_load_init_archive_textures(AvModelArchive *archive, struct AvTextureList *textures);
 extern void av_load_free_texture_list(struct AvTextureList *textures);
 extern f32 (**av_disp_get_mtx_table(void))[4];
 extern void *av_disp_reset_model_mtxs(AvModel *model, void **table);

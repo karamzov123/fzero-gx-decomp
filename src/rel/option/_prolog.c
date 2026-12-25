@@ -88,7 +88,6 @@ typedef struct OptionLabel {
 } OptionLabel;
 
 #include "rel/main_rel/task_manager.h"
-extern void bitmap_destroy_heap(u32);
 #ifdef __MWERKS__
 /* render_util.c takes both colours by value. option_blink_color passes on its own parameters without the copies MWCC
  * makes for that, and its callers store the result as one word, so the prototype here has pointers and a word; by the EABI

@@ -96,7 +96,6 @@ extern s32 sels_stock_car_ratings[41][3];
 extern s16 customize_owned_car_count;
 extern s16 customize_owned_cars[41];
 extern s16 customize_owned_car_list_count;
-extern void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GXColor color, FontVertexCallback callback, f32 alpha);
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);
 #else

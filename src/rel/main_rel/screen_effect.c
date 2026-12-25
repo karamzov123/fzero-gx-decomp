@@ -178,10 +178,6 @@ extern s16 mathutil_atan(f32);
 #endif
 extern f32 mathutil_sin(s32);
 extern s16 mathutil_asin(f32 x);
-extern u32 GXGetTexObjFmt(void *obj);
-extern u16 GXGetTexObjHeight(GXTexObj *obj);
-extern u16 GXGetTexObjWidth(GXTexObj *obj);
-extern u32 GXGetTexObjData(GXTexObj *obj);
 extern u8 screen_effect_depth_to_alpha(u32);
 extern void screen_effect_check_image_index(u8 slot, u8 index);
 extern s32 av_frame_wait_draw_done(void);

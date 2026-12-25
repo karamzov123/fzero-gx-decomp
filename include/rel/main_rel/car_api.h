@@ -164,4 +164,6 @@ void car_print_tex_list(struct AvTextureList *table);
 s8 car_get_loaded_lod(Car *car, s8 level);
 void *car_get_garage_record(CarBody *obj);
 
+void car_get_prev_pos(int index, Vec3 *out);
+
 #endif

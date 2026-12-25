@@ -1,6 +1,7 @@
 #ifndef DOL_RENDER_H
 #define DOL_RENDER_H
 
+#include "game/vec3.h"
 #include "types.h"
 #include "game/mtx34.h"
 #include "dolphin/gx/GXStruct.h"
@@ -23,5 +24,8 @@ s32 tv_scale_frame_count(u32 frames);
 /* dol/render/render_clear.c */
 extern GXColor render_clear_color;
 extern s32 render_clear_color_claimed;
+
+/* dol/render/render_util.c */
+void mathutil_mtxA_from_look_dir(Vec3 *position, Vec3 *up, Vec3 *dir);
 
 #endif

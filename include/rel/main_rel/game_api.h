@@ -103,4 +103,6 @@ CarProgress *game_get_goal_record(u8 index, f32 *max_speed, u8 *destroy_count);
 void game_get_race_state(RaceState *out);
 void game_request_start(void (*setup)(RaceState *), u8 hosted);
 
+void game_request_start(void (*setup)(RaceState *), u8 hosted);
+
 #endif

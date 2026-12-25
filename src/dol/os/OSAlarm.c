@@ -10,9 +10,8 @@
 #include <dolphin/os/OSInterrupt.h>
 #include <dolphin/os/OSReset.h>
 #include <dolphin/os/OSTime.h>
+#include "dolphin/os/OSInternal.h"
 
-extern void *__OSGetExceptionHandler(u8 exception);
-extern void *__OSSetExceptionHandler(u8 exception, void *handler);
 static void DecrementerExceptionHandler(register __OSException exception, register OSContext *context);
 
 struct OSAlarmQueue {

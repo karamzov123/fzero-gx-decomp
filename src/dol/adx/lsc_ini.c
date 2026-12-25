@@ -10,7 +10,6 @@ LSCObject lsc_obj[16];
 const char *const volatile lsc_build = "\nLSC/GC Ver.2.11 Build:May  9 2003 17:09:53\n";
 
 extern void LSC_Destroy(void *);
-extern void LSC_EntryErrFunc(void (*)(void *, const char *), void *);
 void LSC_Finish(void) {
     u8 local[16];
     int i;

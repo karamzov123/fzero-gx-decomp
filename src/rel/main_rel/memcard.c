@@ -287,7 +287,6 @@ extern char *parts_get_car_name(s16, s16, s16, char *, s16);
 #define parts_get_car_name(b, c, bo, out, l) (parts_get_car_name)((s16)(b), (s16)(c), (s16)(bo), (char *)(out), (l))
 #endif
 
-extern void bitmap_destroy_heap(u32);
 
 #ifdef __MWERKS__
 extern void car_get_name(u8, s16, u32 *);

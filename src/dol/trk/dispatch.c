@@ -24,8 +24,6 @@ enum {
 static const char trk_str_dispatch_command[] __attribute__((aligned(16))) = "Dispatch command 0x%08x\n";
 static const char trk_str_dispatch_complete[] __attribute__((aligned(4))) = "Dispatch complete err = %ld\n";
 
-extern u32 TRKAppendBuffer_ui8(void *buffer, const u8 *data, int count);
-extern u32 TRKDoSetOption(void *message);
 
 
 static inline void TRKSetBufferUsed(TRKBuffer *msg, BOOL state);

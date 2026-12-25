@@ -7,8 +7,6 @@ typedef union {
 } EndianTest;
 
 BOOL gTRKBigEndian __attribute__((aligned(8)));
-extern u32 TRKInitializeEventQueue(void);
-extern u32 TRKInitializeMessageBuffers(void);
 
 static inline int TRKInitializeEndian(void) {
     EndianTest endian;

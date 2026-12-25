@@ -1,6 +1,7 @@
 #ifndef DOL_TRK_H
 #define DOL_TRK_H
 
+#include "dol/trk/ds_error.h"
 #include "dol/trk/circle_buffer.h"
 #include "msl/file.h"
 #include "dol/trk/trk_buffer.h"
@@ -171,5 +172,24 @@ extern void *gTRKInputPendingPtr;
 extern u32 gTRKFramingState[6];
 /* dol/trk/targimpl.c */
 extern u8 gTRKRestoreFlags[9];
+
+/* dol/trk/msgbuf.c */
+DSError TRKInitializeMessageBuffers(void);
+DSError TRKAppendBuffer_ui8(TRKBuffer *buffer, const u8 *data, int count);
+DSError TRKAppendBuffer(TRKBuffer *msg, const void *data, size_t length);
+DSError TRKReadBuffer(TRKBuffer *msg, void *data, size_t length);
+DSError TRKReadBuffer_ui8(TRKBuffer *buffer, u8 *data, int count);
+DSError TRKAppendBuffer1_ui64(TRKBuffer *buffer, const u64 data);
+DSError TRKReadBuffer1_ui64(TRKBuffer *buffer, u64 *data);
+DSError TRKAppendBuffer_ui32(TRKBuffer *buffer, const u32 *data, int count);
+DSError TRKReadBuffer_ui32(TRKBuffer *buffer, u32 *data, int count);
+/* dol/trk/msghndlr.c */
+DSError TRKDoSetOption(TRKBuffer *message);
+/* dol/trk/nubevent.c */
+DSError TRKInitializeEventQueue(void);
+/* dol/trk/targimpl.c */
+DSError TRKTargetAccessDefault(u32 firstRegister, u32 lastRegister, TRKBuffer *b, size_t *registersLengthPtr, BOOL read);
+DSError TRKTargetAccessExtended1(u32 firstRegister, u32 lastRegister, TRKBuffer *b, size_t *registersLengthPtr, BOOL read);
+DSError TRKTargetAccessARAM(uintptr_t data, u32 start, u32 *length, BOOL read);
 
 #endif

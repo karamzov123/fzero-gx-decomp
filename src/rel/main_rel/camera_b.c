@@ -29,6 +29,7 @@
 #include "rel/main_rel/driver_api.h"
 #include "rel/main_rel/screen_effect_api.h"
 #include "rel/main_rel/alloc_api.h"
+#include "rel/main_rel/coli_api.h"
 
 typedef signed short s16;
 
@@ -79,8 +80,6 @@ extern void camera_reset_goal_moves(GameCamera *);
 extern void camera_update_goal_moves(GameCamera *);
 extern u16 car_get_restart_timer(int index);
 extern void car_get_ground_normal(int index, Vec3 *out);
-extern void mathutil_mtxA_from_look_dir(void *,void *,void *);
-extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 extern void car_get_prev_pos(s32 index, Vec3 *out);
 extern void camera_load_goal_move(GameCamera *camera);
 extern void camera_blend_goal_move(GameCamera *cam);

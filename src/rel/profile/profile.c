@@ -43,6 +43,7 @@
 
 #include "game/game_main.h"
 #include "game/mode.h"
+#include "dol/av.h"
 
 extern void profile_menu_init(void);
 extern void profile_menu_main(void);
@@ -4277,7 +4278,6 @@ extern s16 sels_get_partner_num(s16);
 extern s16 sels_get_car_chara_id(s16);
 extern u8 *sels_get_rob_arc_path(s32, s32);
 extern s16 sels_get_partner_chara_id(s16, s16);
-extern void av_load_init_archive_textures(void *, void *);
 
 /* LOST CODE (docs/LOST_CODE.md): a helper shared with sel.c and customize.c is gone. Only its numbers are left.
    STRIPPED-FUNCTION STAND-IN, not original code. Layout stub for .rodata 0x4..0x2C: a zero word, 320/240

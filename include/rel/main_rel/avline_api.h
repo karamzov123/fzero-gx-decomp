@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_AVLINE_API_H
 #define REL_MAIN_REL_AVLINE_API_H
 
+#include "game/vec3.h"
 #include "game/main_rel/avline_types.h"
 #include "types.h"
 
@@ -11,5 +12,7 @@ void avline_free_pool(void);
 void avline_reset_pool(void);
 void avline_flush_buffered(void);
 void avline_queue_seg_list(u16 n, AvVertex *src);
+
+void avline_draw_strip_color(u16 n, Vec3 *verts, GXColor *color);
 
 #endif

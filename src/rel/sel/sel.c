@@ -92,7 +92,6 @@ extern u8 sel_half_size_views[0x18];
 extern s32 car_map_find_car(s16 *, s16 *, s16, u32, CarMapCell *, s16, s16);
 extern u32 load_queue_set_stream_buffer(uintptr_t buffer, u32 size);
 extern void sels_update_player_wait(void *);
-extern void bitmap_destroy_heap(s32);
 
 /* functions of this file used before their definition */
 void sel_main(void);
@@ -395,7 +394,6 @@ extern u8 link_get_own_index(void);
 extern void link_get_player_car(u8, s8 *, s8 *);
 extern u8 link_get_record_index(u8);
 extern s32 sels_update_machine_config(void *, void *, void *, void *, void *, s32 *, s32);
-extern void av_load_init_archive_textures(void *, void *);
 #include "game/scene_models.h"
 Rob sel_pilots[4];    /* the mode of each player */
 extern void av_load_free_texture_list(void *);

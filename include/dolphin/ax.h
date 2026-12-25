@@ -305,4 +305,10 @@ void __AXSetPBDefault(AXVPB* p);
 /* dol/ax/DSPCode.c */
 extern u16 axDspSlaveLength;
 
+/* dol/ax/AXVPB.c */
+void AXSetVoiceSrc(AXVPB* p, AXPBSRC* src_);
+void AXSetVoiceAdpcmLoop(AXVPB* p, AXPBADPCMLOOP* adpcmloop);
+void AXSetVoiceAddr(AXVPB* p, AXPBADDR* addr);
+void AXSetVoiceAdpcm(AXVPB* p, AXPBADPCM* adpcm);
+
 #endif

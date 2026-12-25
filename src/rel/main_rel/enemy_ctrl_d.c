@@ -19,10 +19,10 @@
 
 #include "game/story_progress.h"
 #include "minmax.h"
+#include "rel/main_rel/enemy_ctrl_api.h"
 extern u32 game_rand_seed;
 extern CarProgress *car_get_progress(s32 index);
 extern void enemy_ctrl_steer_to_lateral(CpuDriver *ai, CarProgress *progress);
-extern void EnemyControlMain(CarBody *car);
 /* fzgx:begin enemy_ctrl_update_scripted_mode */
 typedef struct {
     f32 lateral;

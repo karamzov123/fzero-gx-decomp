@@ -19,4 +19,6 @@ void bitmap_reload_all(void);
 void bitmap_preload(s32 index);
 u16 bitmap_get_image_height(u32 value);
 
+void bitmap_destroy_heap(s32 index);
+
 #endif

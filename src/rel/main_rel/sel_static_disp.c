@@ -59,6 +59,7 @@
 #include "game/language.h"
 #include "game/car_id.h"
 #include "rel/main_rel/custom_memcard_api.h"
+#include "rel/main_rel/sel_static_disp_api.h"
 
 typedef Vec3 SelVec3;
 
@@ -5022,7 +5023,6 @@ void sels_disp_own_player_name(void *ctx) {
 }
 
 extern void sels_get_car_params(s16, s16, void *);
-extern void sels_disp_param_graph(s16, s16, s16, MachineParameterRecord *, s32, GXColor, FontVertexCallback, f32);
 
 // Draws nothing when the car is unavailable.
 static const GXColor sels_car_param_graph_color = {0xFF, 0xFF, 0x00, 0x00};

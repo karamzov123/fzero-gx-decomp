@@ -126,10 +126,8 @@ extern void parts_load_car_emblems(void *, void *, s16);
 extern void parts_free_car_emblems(void *emblems);
 /* float first: car_update_progress loads t before index */
 extern f32 coli_calc_point_lineseg_distance(Vec3 *, Vec3 *, Vec3 *, Vec3 *);
-extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void *context, s32 enable);
 extern void objput_draw_model(void *);
-extern void objput_set_add_color_u8(GXColor *);
 extern void shadowmap_render(void *);
 extern void shadowmap_update(void *);
 extern f32 get_perspective_tan(void);
@@ -146,7 +144,6 @@ extern void driver_update_for_car(Car *);
 extern void driver_draw_for_car(Car *, s32);
 extern void debug_text_printf(const char *format, ...);
 extern void debug_text_set_pos(s16, s16);
-extern void EnemyControlMain(CarBody *car);
 extern void render_draw_texture_preview(void *texture, void *rect);
 extern s16 mathutil_mtxA_get_z_axis_yaw(void);
 extern s32 av_frame_wait_draw_done(void);

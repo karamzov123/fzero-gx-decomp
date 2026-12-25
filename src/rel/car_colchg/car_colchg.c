@@ -25,6 +25,7 @@
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/driver_api.h"
 #include "game/language.h"
+#include "dolphin/gx/GXInternal.h"
 
 /* car_colchg.c: the machine color-change test scene (fze.car_colchg.rel, one translation unit) */
 
@@ -66,12 +67,6 @@ extern ColorEntry *car_color_lists[];
 extern void car_free_stock_array(void *);
 extern void car_draw(Car *, s8, Car *, s16, u8, f32);
 extern void light_load_spec(Vec3 *);
-extern void GXInitLightPos(GXLightObj *, f32, f32, f32);
-extern void GXInitLightDir(GXLightObj *, f32, f32, f32);
-extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
-extern void GXInitLightColor(GXLightObj *, GXColor);
-extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
-extern void light_load_obj(GXLightObj *, int);
 extern void car_load_array(void *, CarLoadEntry *, s8);
 
 void colchg_mode_main(void);

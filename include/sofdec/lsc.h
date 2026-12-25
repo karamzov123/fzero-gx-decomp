@@ -74,4 +74,7 @@ void lsc_ExecHndl(LSCObject *lsc);
 extern LSCObject lsc_obj[16];
 extern const char *const volatile lsc_build;
 
+/* dol/adx/lsc_err.c */
+void LSC_EntryErrFunc(LscErrFn callback, void *object);
+
 #endif

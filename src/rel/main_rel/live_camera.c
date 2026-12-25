@@ -56,6 +56,7 @@
 
 #include "game/sound_streams.h"
 #include "rel/main_rel/alloc_api.h"
+#include "rel/main_rel/coli_api.h"
 
 // live_camera_shot_ease: .bss size 0x20, 2 refs from live_camera.c
 
@@ -102,7 +103,6 @@ extern void live_camera_update_stage_shot(LiveCamera *cam);
 extern s8 camera_set_type(s8 type, u32 car_index);
 extern void car_get_body_mtx(int index, void *mtx);
 extern void car_get_ground_normal(int index, Vec3 *out);
-extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 extern void camera_set_view_cut(u8 index);
 extern void live_camera_set_shake(s32 duration, const f32 *delta);
 extern void car_get_model_mtx(int index, void *out_mtx);

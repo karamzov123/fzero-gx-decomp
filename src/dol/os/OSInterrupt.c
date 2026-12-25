@@ -6,10 +6,10 @@
 #include <dolphin/os/OSError.h>
 #include <dolphin/os/OSInterrupt.h>
 #include "ppc_intrinsics.h"
-extern void *__OSSetExceptionHandler(u8 exception, void *handler);
 #include <dolphin/types.h>
 #include "dolphin/hw_regs.h"
 #include <dolphin/os/OSTime.h>
+#include "dolphin/os/OSInternal.h"
 
 /* Dolphin SDK os/OSInterrupt.c. The MSR[EE] accessors and the external interrupt entry are
  * CodeWarrior asm functions in the original (mfmsr/mtmsr, no compiler frame). The

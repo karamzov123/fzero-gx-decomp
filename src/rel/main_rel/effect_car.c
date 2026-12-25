@@ -43,6 +43,7 @@
 #include "rel/main_rel/coli_api.h"
 #include "rel/main_rel/phys_api.h"
 #include "rel/main_rel/car_api.h"
+#include "dol/render.h"
 extern s32 camera_is_sphere_visible(void *, f32);
 extern void effect_car_spawn_smoke(EffectObject *car, Vec3 *dir, f32 energy);
 extern void effect_car_spawn_thunder03(EffectObject *car, Vec3 *ground_normal, f32 energy);
@@ -66,7 +67,6 @@ extern void effect_car_spawn_thunder01(EffectObject *car_addr, void *ground_norm
 extern void effect_car_spawn_drift_ptcl(EffectObject *car, Vec3 *normal);
 extern void effect_car_spawn_jump_ptcl(EffectObject *car, Vec3 *side);
 extern void effect_car_spawn_spin_atk(EffectObject *car);
-extern void car_get_prev_pos(int, void *);
 extern void effect_car_spawn_sparks(EffectObject *source, Vec3 *dir, f32 strength, f32 spread);
 extern s16 effect_spawn_for_car(const void *source);
 extern s16 camera_get_view_preset_id(u32 index);
@@ -84,7 +84,6 @@ extern void effect_car_spawn_ufo_thunder02(EffectObject *car, Vec3 *ground_norma
 extern void effect_car_spawn_bomb_fire(EffectObject *car, Vec3 *vel, u32 count, f32 scale);
 extern void effect_car_spawn_bomb_missiles(EffectObject *car, Vec3 *dir);
 extern void effect_car_spawn_break_ptcl(void *car, Vec3 *dir, s32 count, u8 use_pool2);
-extern void mathutil_mtxA_from_look_dir(void *position, void *up, void *dir);
 extern void effect_car_spawn_spark_burst(EffectObject *source, Vec3 *dir, f32 strength, f32 spread);
 extern void game_camera_set_shake(s16 index, s16 mode, s32 value, const f32 *delta);
 

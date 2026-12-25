@@ -25,4 +25,7 @@ void SVM_LockType3(void);
 void SVM_Unlock(void);
 void SVM_Lock(void);
 
+/* dol/adx/svm.c */
+void SVM_SetCbErr(SVMErrorFunction function, void *object);
+
 #endif
