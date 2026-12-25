@@ -1,0 +1,164 @@
+#ifndef GAME_SOUND_ID_H
+#define GAME_SOUND_ID_H
+
+/* Sound effect commands for sound_se_play(). Retail has no names for them: these say what the game plays each for. The
+ * ones chosen from a table or by a number (the boost of each machine, the places of a race) are not listed. */
+/* Secrets. */
+#define SE_COMMAND_CODE 0xA9000400              /* a hidden button sequence worked */
+#define SE_REWARD_GAINED 0xA9000800
+
+/* Menus: select screens, customize, option, title. */
+#define SE_MENU_MOVE 0xA9010000
+#define SE_MENU_DECIDE 0xA9010100
+#define SE_MENU_CANCEL 0xA9010200
+#define SE_MENU_TICK 0xA9010300                 /* a value counts or a bar fills */
+#define SE_RESULT_NEXT 0xA9010400
+#define SE_RESULT_SCROLL 0xA9010500
+#define SE_WINDOW_OPEN 0xA9010600
+#define SE_POINTS_COUNT 0xA9010700
+#define SE_POINTS_COUNT_END 0xA9010800
+#define SE_POINTS_ROW_APPEAR 0xA9010900
+#define SE_SCORE_COUNT 0xA9010A00
+#define SE_SCORE_COUNT_END 0xA9010B00
+#define SE_TIME_RUNNING_OUT 0xA9010C00          /* each of the last five seconds */
+#define SE_NAME_ENTRY_LETTER 0xA9010F00
+
+/* Dialogs over the game: pause menu, memory card, yes or no. */
+#define SE_DIALOG_CANCEL 0xA9011000
+#define SE_DIALOG_DECIDE 0xA9011100
+#define SE_PAUSE 0xA9011200
+#define SE_DIALOG_MOVE 0xA9011300
+#define SE_SHOP_REFUSED 0xA9011400
+#define SE_STORY_FAILED 0xA9011500
+#define SE_STORY_CLEAR 0xA9011600
+#define SE_PRIZE_MESSAGE 0xA9011700
+
+/* Race announcements. */
+#define SE_CALL_THREE 0xA9060000
+#define SE_CALL_TWO 0xA9060100
+#define SE_CALL_ONE 0xA9060200
+#define SE_CALL_GO 0xA9060300
+#define SE_CALL_REVERSE 0xA9061800
+#define SE_CALL_GOAL 0xA9062200
+#define SE_CALL_GHOST_BEATEN 0xA9064E00         /* ghost_get_result() 1 */
+#define SE_CALL_GHOST_LOST 0xA9064F00           /* ghost_get_result() 3 */
+#define SE_CALL_RETIRE 0xA9065100
+#define SE_CALL_COURSE_OUT 0xA9072100
+#define SE_CALL_ENERGY_OUT 0xA9072200
+#define SE_CALL_TARGET_MISSED 0xA9072A00        /* also when the pilot point garage opens */
+#define SE_CALL_BOOST_OK 0xA9061600
+#define SE_CALL_FINAL_LAP 0xA9061700
+#define SE_CALL_TIME_EXTENSION 0xA9061A00
+#define SE_CALL_RESTART 0xA9061C00
+#define SE_CALL_IMPRESSIVE_1 0xA9064900
+#define SE_CALL_IMPRESSIVE_2 0xA9064A00
+#define SE_CALL_RESULT 0xA9070000
+#define SE_CALL_TIME_UNRANKED 0xA9071F00
+#define SE_CALL_TIME_RANKING 0xA9072000
+
+/* Race effects; sound.c plays the machine ones when a flag of the body changes. */
+#define SE_WALL_HIT_LIGHT 0xA9090000
+#define SE_HIT_MEDIUM 0xA9090200                /* a wall or another machine */
+#define SE_SROCK_HIT 0xA9090400                 /* PHYS_TYPE_SROCK */
+#define SE_WALL_HIT_HARD 0xA9090500
+#define SE_HIT_HARDEST 0xA9090600
+#define SE_LANDING_CPU 0xA9090700
+#define SE_LANDING 0xA9090800
+#define SE_BOOST_COMMON 0xA9090B00
+#define SE_RECHARGE_START 0xA9090C00
+#define SE_RECHARGE_END 0xA9090D00
+#define SE_SPIN_ATTACK 0xA9090E00
+#define SE_LOW_ENERGY 0xA9090F00
+#define SE_ENGINE_START 0xA9091000
+#define SE_ENERGY_OUT 0xA9091100
+#define SE_LAUNCHED 0xA9091300
+#define SE_ENGINE_KICK 0xA9091400
+#define SE_AIR_BRAKE_START 0xA9091500
+#define SE_AIR_BRAKE_END 0xA9091600
+#define SE_COUNTDOWN 0xA9091A00
+#define SE_SLIDE_START 0xA9091B00
+#define SE_SLIDE_END 0xA9091C00
+#define SE_SIDE_ATTACK 0xA9091D00
+#define SE_TIME_LIMIT 0xA9092700                /* each of the last ten seconds */
+#define SE_DRIFT 0xA9092900
+#define SE_DAMAGE_SPARKS 0xA9092A00
+#define SE_ROCK_HIT 0xA9093100
+#define SE_OBJECT_BOUNCE 0xA90A0000             /* a course object on a curve changes direction */
+#define SE_OBJECT_BOUNCE_NEAR 0xA90A0100
+#define SE_OBJECT_BOUNCE_BIG 0xA90A0200
+#define SE_OBJECT_BOUNCE_BIG_NEAR 0xA90A0300
+#define SE_STORY_GET_1 0xA90A0400
+#define SE_STORY_GET_2 0xA90A0500
+#define SE_STORY_TIMER 0xA90A0600
+#define SE_MACHINE_LOST 0xA9091200
+#define SE_START_GRID 0xA9091700
+#define SE_STARTER_MOVE 0xA9091800
+#define SE_STARTER_LEAVE 0xA9091900
+#define SE_LAP 0xA9092000
+#define SE_MACHINE_DESTROYED 0xA9092100
+#define SE_RESTART_1 0xA9092200                 /* restart_timer 179 */
+#define SE_RESTART_2 0xA9092300                 /* 170 */
+#define SE_RESTART_3 0xA9092400                 /* the machine is set down */
+#define SE_RESTART_4 0xA9092500                 /* 20 */
+#define SE_RESTART_5 0xA9092600                 /* 0 */
+#define SE_BONUS_GAINED 0xA9092800
+#define SE_EXPLOSION_SMALL 0xA9092E00
+#define SE_EXPLOSION_FAR 0xA9092F00
+#define SE_EXPLOSION 0xA9093000
+#define SE_PYLON_HIT 0xA9093200
+#define SE_JUMP_PLATE 0xA90A0700
+
+/* Announcements of the title and select screens. */
+#define SE_CALL_NAME_ENTRY 0xA9100000
+#define SE_CALL_LICENSE_CARD 0xA9100100
+#define SE_CALL_AX_RACE 0xA9100200
+#define SE_CALL_AX_TIME_ATTACK 0xA9100300
+#define SE_CALL_PILOTPOINT_PREPARE 0xA9110000
+#define SE_CALL_PILOT_RANK_UP 0xA9110100
+#define SE_CALL_POINTS_NOTICE 0xA9110200
+#define SE_CALL_POINTS_REACHED 0xA9110300
+#define SE_CALL_PARTS_EXCHANGED 0xA9110400
+#define SE_CALL_GAME_OVER 0xA9110600
+#define SE_GUIDE_BOOSTER 0xA9120100
+#define SE_GUIDE_ENERGY_METER 0xA9120200
+#define SE_GUIDE_PIT 0xA9120300
+#define SE_CALL_MACHINE_CONFIG 0xA9120500
+#define SE_GUIDE_NORMAL_TURN 0xA9120600
+#define SE_GUIDE_SLIDE_TURN 0xA9120800
+#define SE_GUIDE_DRIFT_TURN 0xA9120900
+#define SE_GUIDE_STEERING 0xA9120A00
+#define SE_GUIDE_BOOSTER_ENERGY 0xA9120C00
+#define SE_GUIDE_AIR_BRAKE 0xA9120D00
+#define SE_GUIDE_ACCELERATOR 0xA9120E00
+#define SE_GUIDE_AX_EXCHANGE 0xA9121000
+#define SE_CALL_CAUTION 0xA9121500
+#define SE_GUIDE_PASSWORD 0xA9121600
+#define SE_CALL_TITLE_RANKING 0xA9121C00
+#define SE_CALL_CARD_ALL 0xA9121E00
+#define SE_CALL_SORT_0 0xA9121800               /* the ranking order chosen */
+#define SE_CALL_SORT_2 0xA9121900
+#define SE_CALL_SORT_1 0xA9121A00
+#define SE_CALL_LICENSE_CARD_DATA 0xA9122000
+#define SE_CALL_CHALLENGER_STANDBY 0xA9122100
+#define SE_CALL_MACHINE_SELECT 0xA9122600
+#define SE_CALL_PASSWORD 0xA9122800
+
+/* F-Zero AX screens and the emblem editor. */
+#define SE_GAME_OVER_STOP 0xA9150000
+#define SE_GAME_OVER_STEP 0xA9150100
+#define SE_REWARD_SHOWN 0xA9150200
+#define SE_PILOT_RANK_UP 0xA9150300
+#define SE_TOOLKIT_DECIDE 0xA9150400
+#define SE_TOOLKIT_CANCEL 0xA9150500
+#define SE_TOOLKIT_MOVE 0xA9150600
+#define SE_TOOLKIT_VALUE 0xA9150700
+
+/* Interview and winning run. */
+#define SE_WINNING_RUN_1 0xA91A0000
+#define SE_WINNING_RUN_2 0xA91A0200
+#define SE_INTERVIEW_DECIDE 0xA91A0400
+#define SE_INTERVIEW_MOVE 0xA91A0500
+#define SE_UNLOCK_NOTICE_1 0xA91A0600
+#define SE_UNLOCK_NOTICE_2 0xA91A0700
+
+#endif

@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/hud_flag.h"
@@ -225,7 +226,7 @@ StoryTrigger story_mode_chapter1_race_triggers[VERSION_SELECT(78, 78, 75)] = {
     {SCRIPT_WHILE, IF_OBJECT, OBJECT_HIT_BY_CAR, 1, -1},
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 1, 22},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_GET},
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA90A0400},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_GET_1},
         {SCRIPT_DO, DO_HUD_SOURCE, HUD_SOURCE_TIMER, 1},
         {SCRIPT_DO, DO_HUD_SOURCE, HUD_SOURCE_TARGET, 0},
     {SCRIPT_WHILE, IF_TIMER, 1, COMPARE_EQ, 0},
@@ -255,7 +256,7 @@ StoryTrigger story_mode_chapter1_race_triggers[VERSION_SELECT(78, 78, 75)] = {
 #if VERSION != VERSION_JPN
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_CLEAR_TIME},
 #endif
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9011600},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_CLEAR},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 2},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RESULT, STORY_RESULT_CLEAR},
@@ -292,7 +293,7 @@ StoryTrigger story_mode_chapter1_race_triggers[VERSION_SELECT(78, 78, 75)] = {
 #endif
         {SCRIPT_DO, DO_SOUND, SOUND_FADE_OUT, 0xA0},
         {SCRIPT_DO, DO_SOUND, SOUND_MUSIC, 0x27},
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9011500},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_FAILED},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 1},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RESULT, STORY_RESULT_FAIL},
@@ -502,7 +503,7 @@ StoryTrigger story_mode_chapter2_race_triggers[VERSION_SELECT(194, 194, 191)] = 
 #if VERSION != VERSION_JPN
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_CLEAR_TIME},
 #endif
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9011600},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_CLEAR},
         {SCRIPT_DO, DO_CAMERA, 0, 4},
         {SCRIPT_DO, DO_FADE, FADE_TO_BLACK, 0, 0, 0, 0.016666668f},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 2},
@@ -536,7 +537,7 @@ StoryTrigger story_mode_chapter2_race_triggers[VERSION_SELECT(194, 194, 191)] = 
 #endif
         {SCRIPT_DO, DO_SOUND, SOUND_FADE_OUT, 0xA0},
         {SCRIPT_DO, DO_SOUND, SOUND_MUSIC, 0x27},
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9011500},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_FAILED},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 1},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RESULT, STORY_RESULT_FAIL},
@@ -1269,7 +1270,7 @@ StoryTrigger story_mode_chapter3_race_triggers[VERSION_SELECT(687, 687, 684)] = 
 #if VERSION != VERSION_JPN
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_CLEAR_TIME},
 #endif
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9011600},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_CLEAR},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 2},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RESULT, STORY_RESULT_CLEAR},
@@ -1300,7 +1301,7 @@ StoryTrigger story_mode_chapter3_race_triggers[VERSION_SELECT(687, 687, 684)] = 
 #endif
         {SCRIPT_DO, DO_SOUND, SOUND_FADE_OUT, 0xA0},
         {SCRIPT_DO, DO_SOUND, SOUND_MUSIC, 0x27},
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9011500},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_FAILED},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 1},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RESULT, STORY_RESULT_FAIL},
@@ -2202,7 +2203,7 @@ StoryTrigger story_mode_chapter4_race_triggers[VERSION_SELECT(830, 827, 827)] = 
 #if VERSION != VERSION_JPN
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_CLEAR_TIME},
 #endif
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9011600},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_CLEAR},
         {SCRIPT_DO, DO_CAMERA, 0, 4},
         {SCRIPT_DO, DO_FADE, FADE_TO_BLACK, 0, 0, 0, 0.016666668f},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 2},
@@ -2235,7 +2236,7 @@ StoryTrigger story_mode_chapter4_race_triggers[VERSION_SELECT(830, 827, 827)] = 
 #endif
         {SCRIPT_DO, DO_SOUND, SOUND_FADE_OUT, 0xA0},
         {SCRIPT_DO, DO_SOUND, SOUND_MUSIC, 0x27},
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9011500},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_FAILED},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 1},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RESULT, STORY_RESULT_FAIL},
@@ -2317,7 +2318,7 @@ StoryTrigger story_mode_chapter5_race_triggers[VERSION_SELECT(99, 99, 93)] = {
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 1, 22},
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 2, 150},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_GET},
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA90A0500},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_GET_2},
         {SCRIPT_DO, DO_HUD_SOURCE, HUD_SOURCE_TIMER, 1},
         {SCRIPT_DO, DO_HUD_SOURCE, HUD_SOURCE_TARGET, 1},
     {SCRIPT_WHILE, IF_DIFFICULTY, COMPARE_EQ, DIFFICULTY_NORMAL},
@@ -2380,7 +2381,7 @@ StoryTrigger story_mode_chapter5_race_triggers[VERSION_SELECT(99, 99, 93)] = {
 #if VERSION != VERSION_JPN
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_CLEAR_TIME},
 #endif
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9011600},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_CLEAR},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 2},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RESULT, STORY_RESULT_CLEAR},
@@ -2403,7 +2404,7 @@ StoryTrigger story_mode_chapter5_race_triggers[VERSION_SELECT(99, 99, 93)] = {
 #endif
         {SCRIPT_DO, DO_SOUND, SOUND_FADE_OUT, 0xA0},
         {SCRIPT_DO, DO_SOUND, SOUND_MUSIC, 0x27},
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9011500},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_FAILED},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 1},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RESULT, STORY_RESULT_FAIL},
@@ -2931,7 +2932,7 @@ StoryTrigger story_mode_chapter6_race_triggers[VERSION_SELECT(468, 468, 465)] = 
 #if VERSION != VERSION_JPN
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_CLEAR_TIME},
 #endif
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9011600},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_CLEAR},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 2},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RESULT, STORY_RESULT_CLEAR},
@@ -2959,37 +2960,37 @@ StoryTrigger story_mode_chapter6_race_triggers[VERSION_SELECT(468, 468, 465)] = 
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 2, 240},
     {SCRIPT_ONCE, IF_TIMER, 2, COMPARE_EQ, 240},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_DANGER},
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9092700},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_TIME_LIMIT},
         {SCRIPT_DO, DO_HUD_SOURCE, HUD_SOURCE_TIMER, 2},
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 4, 0},
     {SCRIPT_ONCE, IF_TIMER, 2, COMPARE_EQ, 192},
         {SCRIPT_DO, DO_FLAGS, FLAGS_CLEAR, (intptr_t)hud_flags, HUD_STORY_DANGER},
     {SCRIPT_ONCE, IF_TIMER, 2, COMPARE_EQ, 180},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_DANGER},
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9092700},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_TIME_LIMIT},
     {SCRIPT_ONCE, IF_TIMER, 2, COMPARE_EQ, 132},
         {SCRIPT_DO, DO_FLAGS, FLAGS_CLEAR, (intptr_t)hud_flags, HUD_STORY_DANGER},
     {SCRIPT_ONCE, IF_TIMER, 2, COMPARE_EQ, 120},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_DANGER},
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9092700},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_TIME_LIMIT},
     {SCRIPT_ONCE, IF_TIMER, 2, COMPARE_EQ, 72},
         {SCRIPT_DO, DO_FLAGS, FLAGS_CLEAR, (intptr_t)hud_flags, HUD_STORY_DANGER},
     {SCRIPT_WHILE, IF_TIMER, 3, COMPARE_EQ, 0},
     {SCRIPT_WHILE, IF_TIMER, 2, COMPARE_LT, 0},
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 3, 30},
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA90A0600},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_TIMER},
     {SCRIPT_WHILE, IF_TIMER, 4, COMPARE_EQ, 0},
     {SCRIPT_WHILE, IF_TIMER, 2, COMPARE_GT, 180},
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 4, 15},
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA90A0600},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_TIMER},
     {SCRIPT_WHILE, IF_TIMER, 4, COMPARE_EQ, 0},
     {SCRIPT_WHILE, IF_TIMER, 2, COMPARE_GT, 120},
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 4, 10},
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA90A0600},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_TIMER},
     {SCRIPT_WHILE, IF_TIMER, 4, COMPARE_EQ, 0},
     {SCRIPT_WHILE, IF_TIMER, 2, COMPARE_GT, 60},
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 4, 6},
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA90A0600},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_TIMER},
     {SCRIPT_ONCE, IF_TIMER, 2, COMPARE_GE, 0},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_COUNTDOWN},
     {SCRIPT_ONCE, IF_TIMER, 2, COMPARE_EQ, 60},
@@ -3009,7 +3010,7 @@ StoryTrigger story_mode_chapter6_race_triggers[VERSION_SELECT(468, 468, 465)] = 
 #endif
         {SCRIPT_DO, DO_SOUND, SOUND_FADE_OUT, 0xA0},
         {SCRIPT_DO, DO_SOUND, SOUND_MUSIC, 0x27},
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9011500},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_FAILED},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 1},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RESULT, STORY_RESULT_FAIL},
@@ -3206,7 +3207,7 @@ StoryTrigger story_mode_chapter7_race_triggers[VERSION_SELECT(114, 114, 111)] = 
 #if VERSION != VERSION_JPN
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_CLEAR_TIME},
 #endif
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9011600},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_CLEAR},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 2},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RESULT, STORY_RESULT_CLEAR},
@@ -3236,7 +3237,7 @@ StoryTrigger story_mode_chapter7_race_triggers[VERSION_SELECT(114, 114, 111)] = 
 #endif
         {SCRIPT_DO, DO_SOUND, SOUND_FADE_OUT, 0xA0},
         {SCRIPT_DO, DO_SOUND, SOUND_MUSIC, 0x27},
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9011500},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_FAILED},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 1},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RESULT, STORY_RESULT_FAIL},
@@ -3424,7 +3425,7 @@ StoryTrigger story_mode_chapter8_race_triggers[VERSION_SELECT(169, 169, 166)] = 
 #if VERSION != VERSION_JPN
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_CLEAR_TIME},
 #endif
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9011600},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_CLEAR},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 2},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RESULT, STORY_RESULT_CLEAR},
@@ -3453,7 +3454,7 @@ StoryTrigger story_mode_chapter8_race_triggers[VERSION_SELECT(169, 169, 166)] = 
 #endif
         {SCRIPT_DO, DO_SOUND, SOUND_FADE_OUT, 0xA0},
         {SCRIPT_DO, DO_SOUND, SOUND_MUSIC, 0x27},
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9011500},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_FAILED},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 1},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RESULT, STORY_RESULT_FAIL},
@@ -3513,7 +3514,7 @@ StoryTrigger story_mode_chapter9_race_triggers[VERSION_SELECT(47, 47, 44)] = {
 #if VERSION != VERSION_JPN
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_CLEAR_TIME},
 #endif
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9011600},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_CLEAR},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 2},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RESULT, STORY_RESULT_CLEAR},
@@ -3542,7 +3543,7 @@ StoryTrigger story_mode_chapter9_race_triggers[VERSION_SELECT(47, 47, 44)] = {
 #endif
         {SCRIPT_DO, DO_SOUND, SOUND_FADE_OUT, 0xA0},
         {SCRIPT_DO, DO_SOUND, SOUND_MUSIC, 0x27},
-        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, 0xA9011500},
+        {SCRIPT_DO, DO_SOUND, SOUND_EFFECT, SE_STORY_FAILED},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 1},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RESULT, STORY_RESULT_FAIL},
@@ -4655,7 +4656,7 @@ void story_mode_sel_scn_main(void) {
                 story_mode_select_arrow_timers[1] = 0;
             }
             if (delta != 0) {
-                sound_se_play(0xA9010000);
+                sound_se_play(SE_MENU_MOVE);
             }
             story_mode_progress->chapter += delta;
             if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_A) && game_progress_is_chapter_owned(0, story_mode_progress->chapter) != 0) {
@@ -4665,14 +4666,14 @@ void story_mode_sel_scn_main(void) {
                     for (story_mode_progress->difficulty = 0; story_mode_progress->difficulty < 2 && game_progress_is_chapter_cleared(story_mode_progress->difficulty, story_mode_progress->chapter) != 0;
                          story_mode_progress->difficulty++) {
                     }
-                    sound_se_play(0xA9010100);
+                    sound_se_play(SE_MENU_DECIDE);
                 } else {
                     story_mode_progress->difficulty = 0;
                     story_mode_select_step = 3;
                     story_mode_wait_timer = 0x20;
                     story_mode_window_open_speed = -10;
                     fade_begin(0, 0x1E, story_mode_draw_event_manager);
-                    sound_se_play(0xA9010100);
+                    sound_se_play(SE_MENU_DECIDE);
                     sound_fade_flags |= 0x24;
                 }
 #if VERSION == VERSION_JPN
@@ -4685,7 +4686,7 @@ void story_mode_sel_scn_main(void) {
                 story_mode_wait_timer = 0x20;
                 fade_begin(0, 0x1E, story_mode_draw_event_manager);
                 story_mode_next_select_step = 4;
-                sound_se_play(0xA9010200);
+                sound_se_play(SE_MENU_CANCEL);
                 sound_fade_flags |= 0x24;
             }
             break;
@@ -4694,19 +4695,19 @@ void story_mode_sel_scn_main(void) {
                 story_mode_progress->difficulty < 2 && game_progress_is_chapter_owned(story_mode_progress->difficulty + 1, story_mode_progress->chapter) != 0) {
                 story_mode_progress->difficulty++;
                 story_mode_frame_count = 0;
-                sound_se_play(0xA9010000);
+                sound_se_play(SE_MENU_MOVE);
             } else if ((PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, PAD_STICK_LEFT)) &&
                        story_mode_progress->difficulty > 0 && game_progress_is_chapter_owned(story_mode_progress->difficulty - 1, story_mode_progress->chapter) != 0) {
                 story_mode_progress->difficulty--;
                 story_mode_frame_count = 0;
-                sound_se_play(0xA9010000);
+                sound_se_play(SE_MENU_MOVE);
             }
             if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_A)) {
                 story_mode_select_step = 3;
                 story_mode_wait_timer = 0x20;
                 story_mode_window_open_speed = -10;
                 fade_begin(0, 0x1E, story_mode_draw_event_manager);
-                sound_se_play(0xA9010100);
+                sound_se_play(SE_MENU_DECIDE);
                 story_mode_frame_count = 0;
                 sound_fade_flags |= 0x24;
 #if VERSION == VERSION_JPN
@@ -4717,7 +4718,7 @@ void story_mode_sel_scn_main(void) {
 #endif
                 story_mode_window_open_speed = -10;
                 story_mode_next_select_step = 1;
-                sound_se_play(0xA9010200);
+                sound_se_play(SE_MENU_CANCEL);
             }
             break;
         }
@@ -4871,7 +4872,7 @@ void story_mode_mission_main(void) {
             story_mode_window_open_speed = -10;
             story_mode_select_step = 3;
             fade_begin(0, 0x1E, story_mode_draw_event_manager);
-            sound_se_play(0xA9010100);
+            sound_se_play(SE_MENU_DECIDE);
 #if VERSION != VERSION_JPN
             return;
 #endif
@@ -4881,7 +4882,7 @@ void story_mode_mission_main(void) {
             story_mode_window_open_speed = -10;
             story_mode_select_step = 4;
             fade_begin(0, 0x1E, story_mode_draw_event_manager);
-            sound_se_play(0xA9010200);
+            sound_se_play(SE_MENU_CANCEL);
         }
     }
 }

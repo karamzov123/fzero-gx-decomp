@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
 #include "game/course_id.h"
@@ -2470,11 +2471,11 @@ void background_draw_start_grid(void) {
 #if VERSION == VERSION_JPN
         /* GFZJ01 has no game_is_rolling_start gate on this trigger. */
         if (3.0 == x && game_get_submode() == SMD_GAME_RACE_START) {
-            sound_se_play(0xa9091700);
+            sound_se_play(SE_START_GRID);
         }
 #else
         if (3.0 == x && game_get_submode() == SMD_GAME_RACE_START && game_is_rolling_start() == 0) {
-            sound_se_play(0xa9091700);
+            sound_se_play(SE_START_GRID);
         }
 #endif
     } else {

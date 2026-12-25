@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
@@ -183,7 +184,7 @@ u8 record_update(void) {
 
     flags = pad_buttons[0].pressed.buttons;
     if (((flags >> 11) & 1) != 0) {
-        sound_se_play(0xA9011100);
+        sound_se_play(SE_DIALOG_DECIDE);
         record_dialog_init();
         record_is_dialog_open = 1;
     }
@@ -297,7 +298,7 @@ u8 record_dialog_update(void) {
         (pad_buttons[0].repeat.analog & 1)) {
         if (record_dialog_choice == 1) {
             record_dialog_choice = 0;
-            sound_se_play(0xA9011300);
+            sound_se_play(SE_DIALOG_MOVE);
         }
     }
 
@@ -305,12 +306,12 @@ u8 record_dialog_update(void) {
         (((pad_buttons[0].repeat.analog >> 1) & 1))) {
         if (record_dialog_choice == 0) {
             record_dialog_choice = 1;
-            sound_se_play(0xA9011300);
+            sound_se_play(SE_DIALOG_MOVE);
         }
     }
 
     if (((pad_buttons[0].pressed.buttons >> 8) & 1)) {
-        sound_se_play(0xA9011100);
+        sound_se_play(SE_DIALOG_DECIDE);
         if (record_dialog_choice == 0) {
             return 1;
         }
@@ -320,7 +321,7 @@ u8 record_dialog_update(void) {
     }
 
     if (((pad_buttons[0].pressed.buttons >> 9) & 1)) {
-        sound_se_play(0xA9011000);
+        sound_se_play(SE_DIALOG_CANCEL);
         return 2;
     }
 

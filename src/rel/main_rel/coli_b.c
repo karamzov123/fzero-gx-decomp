@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "game/main_rel/car_flags.h"
 #include "game/course_id.h"
 #include "game/flag_bit.h"
@@ -939,11 +940,11 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
         if (b_takes_damage && !car_b->collide_damage_timer && car_phys_take_damage(car_b,damage)) destroyed_b = 1;
         if (destroyed_a) {
             car_phys_reward_destroy(car_b);
-            if (car_b->camera_slot != -1 && !(car_b->flags & (BODY_CPU | BODY_CPU_CONTROL))) sound_se_play(0xa9092100);
+            if (car_b->camera_slot != -1 && !(car_b->flags & (BODY_CPU | BODY_CPU_CONTROL))) sound_se_play(SE_MACHINE_DESTROYED);
         }
         if (destroyed_b) {
             car_phys_reward_destroy(car_a);
-            if (car_a->camera_slot != -1 && !(car_a->flags & (BODY_CPU | BODY_CPU_CONTROL))) sound_se_play(0xa9092100);
+            if (car_a->camera_slot != -1 && !(car_a->flags & (BODY_CPU | BODY_CPU_CONTROL))) sound_se_play(SE_MACHINE_DESTROYED);
         }
         RumbleSetUnlessRetired(car_b->port,(void *)4,(void *)12);
         damage = damage0+damage;
@@ -989,7 +990,7 @@ int car_phys_check_restart(CarBody *self, int force) {
             } else
 #endif
             if (self->camera_slot != -1 && !(self->flags & (BODY_CPU | BODY_CPU_CONTROL))) {
-                sound_se_play(0xA9072100);
+                sound_se_play(SE_CALL_COURSE_OUT);
             }
             self->out_se_played = 1;
         }
@@ -997,7 +998,7 @@ int car_phys_check_restart(CarBody *self, int force) {
         test = self->flags & BODY_ENERGY_OUT;
         if (test && self->out_se_played == 0 && !(self->flags & BODY_FINISHED)) {
             if (self->camera_slot != -1 && !(self->flags & (BODY_CPU | BODY_CPU_CONTROL))) {
-                sound_se_play(0xA9072200);
+                sound_se_play(SE_CALL_ENERGY_OUT);
             }
             self->out_se_played = 1;
         }
@@ -1125,9 +1126,9 @@ void car_phys_end_frame(CarBody *car) {
                 }
                 car->flags2 |= BODY2_EXPLODED;
                 if (game_total_frame_count + car->index == 0) {
-                    sound_se_play(0xA9092E00);
+                    sound_se_play(SE_EXPLOSION_SMALL);
                     if (car->camera_slot != -1 && !(car->flags & (BODY_CPU | BODY_CPU_CONTROL))) {
-                        sound_se_play(0xA9091200);
+                        sound_se_play(SE_MACHINE_LOST);
                     }
                 }
             } else if (speed < 100.0f) {
@@ -4008,9 +4009,9 @@ void car_phys_update_wreck(CarBody *body) {
                 }
             }
             if (game_total_frame_count + body->index == 0) {
-                sound_se_play(0xa9092e00);
+                sound_se_play(SE_EXPLOSION_SMALL);
                 if ((s8)(u8)body->camera_slot != -1 && !(body->flags & (BODY_CPU | BODY_CPU_CONTROL))) {
-                    sound_se_play(0xa9091200);
+                    sound_se_play(SE_MACHINE_LOST);
                 }
             }
         }
@@ -4129,33 +4130,33 @@ s32 car_phys_update_restart(CarBody *body) {
         body->restart_timer--;
         if (body->restart_timer == 179 && body->camera_slot != -1) {
             if ((body->flags & (BODY_CPU | BODY_CPU_CONTROL)) == 0) {
-                sound_se_play(0xA9092200);
+                sound_se_play(SE_RESTART_1);
             }
         }
         if (body->restart_timer == 170 && body->camera_slot != -1) {
             if ((body->flags & (BODY_CPU | BODY_CPU_CONTROL)) == 0) {
-                sound_se_play(0xA9092300);
+                sound_se_play(SE_RESTART_2);
             }
         }
         if (body->restart_timer == 20 && body->camera_slot != -1) {
             if ((body->flags & (BODY_CPU | BODY_CPU_CONTROL)) == 0) {
-                sound_se_play(0xA9092500);
+                sound_se_play(SE_RESTART_4);
             }
         }
         if (body->restart_timer == 0) {
             if (body->camera_slot != -1) {
                 if ((body->flags & (BODY_CPU | BODY_CPU_CONTROL)) == 0) {
-                    sound_se_play(0xA9092600);
+                    sound_se_play(SE_RESTART_5);
                 }
             }
             if (body->camera_slot != -1) {
                 if ((body->flags & (BODY_CPU | BODY_CPU_CONTROL)) == 0) {
-                    sound_se_play(0xA9092400);
+                    sound_se_play(SE_RESTART_3);
                 }
             }
             if (body->camera_slot != -1) {
                 if ((body->flags & (BODY_CPU | BODY_CPU_CONTROL)) == 0) {
-                    sound_se_play(0xA9061C00);
+                    sound_se_play(SE_CALL_RESTART);
                 }
             }
         }
@@ -4171,7 +4172,7 @@ s32 car_phys_update_restart(CarBody *body) {
             mathutil_mtxA_pop();
             if (body->camera_slot != -1) {
                 if ((body->flags & (BODY_CPU | BODY_CPU_CONTROL)) == 0) {
-                    sound_se_play(0xA9092400);
+                    sound_se_play(SE_RESTART_3);
                 }
             }
         }
@@ -4187,7 +4188,7 @@ s32 car_phys_update_restart(CarBody *body) {
                 if (timer < 150.0) {
                     if (timer == 149.0 && body->camera_slot != -1) {
                         if ((body->flags & (BODY_CPU | BODY_CPU_CONTROL)) == 0) {
-                            sound_se_play(0xA9091200);
+                            sound_se_play(SE_MACHINE_LOST);
                         }
                     }
                     timer = body->restart_timer;

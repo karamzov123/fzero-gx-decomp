@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/flag_bit.h"
@@ -256,7 +257,7 @@ void emblem_maker_calc(void *context) {
                 }
             }
             if ((pad_buttons[emblem_maker_editor.port].pressed.buttons >> 4) & 1) {
-                sound_se_play(0xA9150600);
+                sound_se_play(SE_TOOLKIT_MOVE);
                 toolkit_cycle_pen_size();
             }
         }

@@ -12,4 +12,8 @@ enum {
     RACE_MODE_NO_RECORD = 6, /* demos, replays, practice with a lap count, a time attack that no longer counts */
 };
 
+/* RaceSelect.mode only: the F-Zero AX menu. */
+#define SELECT_MODE_AX_RACE 9
+#define SELECT_MODE_AX_TIME_ATTACK 10
+
 #endif

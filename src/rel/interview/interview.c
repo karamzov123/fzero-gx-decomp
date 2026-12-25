@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
@@ -92800,12 +92801,12 @@ void interview_update_state(void) {
         sound_fade_flags &= ~0x20;
         ADXT_SetOutVol(sound_streams->voice, -999);
         sound_send_system_command(VERSION_SELECT(3, 1, 3), 0xA0100000, 127);
-        sound_se_play(0xA91A0600);
+        sound_se_play(SE_UNLOCK_NOTICE_1);
     }
     limit = iv_time(&interview_timeline.unlock_notice_frame);
     if (interview_end_timer == limit + 40 &&
         (interview_diamond_cup_new != 0 || interview_master_class_new != 0)) {
-        sound_se_play(0xA91A0700);
+        sound_se_play(SE_UNLOCK_NOTICE_2);
     }
     if (interview_end_timer == iv_time(&interview_timeline.thanks_end_frame)) {
         if (interview_class == 3) {
@@ -92877,12 +92878,12 @@ void interview_update_question_menu(void) {
          PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, PAD_STICK_UP)) &&
         interview_question_menu_open) {
         dir = -1;
-        sound_se_play(0xA91A0500);
+        sound_se_play(SE_INTERVIEW_MOVE);
     } else if ((PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.buttons, PAD_DOWN) ||
                 PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, PAD_STICK_DOWN)) &&
                interview_question_menu_open) {
         dir = 1;
-        sound_se_play(0xA91A0500);
+        sound_se_play(SE_INTERVIEW_MOVE);
     } else {
         dir = 0;
     }
@@ -92920,7 +92921,7 @@ void interview_update_question_menu(void) {
         interview_start_script(&interview_script_work);
         game_progress_set_question_asked(interview_script_work.car, n - 1);
         interview_state = 6;
-        sound_se_play(0xA91A0400);
+        sound_se_play(SE_INTERVIEW_DECIDE);
     }
 }
 

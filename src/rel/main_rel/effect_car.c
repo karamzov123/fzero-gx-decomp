@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "game/main_rel/car_flags.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
@@ -209,9 +210,9 @@ void effect_car_update(EffectObject *effect) {
     }
     if (data->restart_timer) {
 #if VERSION == VERSION_JPN
-        sound_play_se_at_pos(0xa9092e00, &effect->pos);
+        sound_play_se_at_pos(SE_EXPLOSION_SMALL, &effect->pos);
 #else
-        if (!(game_total_frame_count & 0xf)) sound_se_play(0xa9092e00);
+        if (!(game_total_frame_count & 0xf)) sound_se_play(SE_EXPLOSION_SMALL);
 #endif
         effect_car_spawn_ufo_effects(effect,&ground_normal,data->restart_timer);
         if (data->restart_timer < 180) return;
@@ -484,7 +485,7 @@ void effect_car_spawn_mine_hit(s32 id, Vec3 *pos, Vec3 *up, f32 scale) {
     Vec3 normal;
     f32 spread;
 
-    sound_play_se_at_pos(0xA9092F00, pos);
+    sound_play_se_at_pos(SE_EXPLOSION_FAR, pos);
     memset(&effect, 0, sizeof(effect));
     car_get_body_mtx(id, mtx);
     car_get_pos(id, &carPos);
@@ -2230,14 +2231,14 @@ void effect_car_update_wreck(EffectObject *car, void *ground_normal) {
                 effect_car_spawn_break_smoke(car, ground_normal, 1U, 0.1f, 30.0f);
                 effect_car_spawn_spark_burst(car, ground_normal, 0.3f, 0.8f);
                 if (body->camera_slot >= 0) {
-                    sound_play_se_at_pos(0xA9092A00U, &car->pos);
+                    sound_play_se_at_pos(SE_DAMAGE_SPARKS, &car->pos);
                 }
             }
         } else if (body->camera_slot != -1) {
             rnd = effect_rand15();
             if ((rnd % 5) == 0) {
                 if (body->camera_slot >= 0) {
-                    sound_play_se_at_pos(0xA9092A00U, &car->pos);
+                    sound_play_se_at_pos(SE_DAMAGE_SPARKS, &car->pos);
                 }
                 effect_car_spawn_thunder02(car, ground_normal, 100.0f);
             }
@@ -2302,9 +2303,9 @@ void effect_car_spawn_explosion(EffectObject *self, Vec3 *ground_normal) {
         mathutil_vec_set_len(3.0f, &shake, &shake);
         game_camera_set_shake(data->camera_slot, data->index,
                               72.0f * (1.0f + RAND01()), (const f32 *)(const Vec3 *)(&shake));
-        sound_se_play(0xA9093000);
+        sound_se_play(SE_EXPLOSION);
     } else {
-        sound_play_se_at_pos(0xA9092F00, &self->pos);
+        sound_play_se_at_pos(SE_EXPLOSION_FAR, &self->pos);
     }
     effect_car_spawn_bomb_fire(self, ground_normal, 0x37, 5.7f);
     effect_car_spawn_break_ptcl(self, ground_normal, 0x14, 1);

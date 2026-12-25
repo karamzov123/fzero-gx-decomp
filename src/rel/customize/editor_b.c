@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/flag_bit.h"
@@ -75,7 +76,7 @@ void color_picker_handle_input(void) {
                 color_picker.cur.g = color_picker.custom_color[1];
                 color_picker.cur.b = color_picker.custom_color[2];
                 color_picker.prev = color_picker_palette[color_picker.cursor];
-                sound_se_play(0xA9150600);
+                sound_se_play(SE_TOOLKIT_MOVE);
                 color_picker.saved_cursor = color_picker.cursor;
                 color_picker.cursor = 2;
                 color_picker.flags = 0x80000000;
@@ -83,7 +84,7 @@ void color_picker_handle_input(void) {
             } else {
                 color_picker.flags = 0x40000000;
                 color_picker.prev = color_picker_palette[color_picker.cursor];
-                sound_se_play(0xA9150600);
+                sound_se_play(SE_TOOLKIT_MOVE);
                 color_picker.cursor -= 4;
                 color_picker.color_blend = 0.0f;
                 color_picker_set_color(color_picker_palette[color_picker.cursor]);
@@ -93,7 +94,7 @@ void color_picker_handle_input(void) {
             if (color_picker.cursor + 4 < 16) {
                 color_picker.flags = 0x40000000;
                 color_picker.prev = color_picker_palette[color_picker.cursor];
-                sound_se_play(0xA9150600);
+                sound_se_play(SE_TOOLKIT_MOVE);
                 color_picker.cursor += 4;
                 color_picker.color_blend = 0.0f;
             }
@@ -103,7 +104,7 @@ void color_picker_handle_input(void) {
             if (color_picker.cursor % 4 != 0) {
                 color_picker.flags = 0x40000000;
                 color_picker.prev = color_picker_palette[color_picker.cursor];
-                sound_se_play(0xA9150600);
+                sound_se_play(SE_TOOLKIT_MOVE);
                 color_picker.color_blend = 0.0f;
                 color_picker.cursor--;
             }
@@ -113,7 +114,7 @@ void color_picker_handle_input(void) {
             if (color_picker.cursor % 4 != 3) {
                 color_picker.flags = 0x40000000;
                 color_picker.prev = color_picker_palette[color_picker.cursor];
-                sound_se_play(0xA9150600);
+                sound_se_play(SE_TOOLKIT_MOVE);
                 color_picker.color_blend = 0.0f;
                 color_picker.cursor++;
             }
@@ -124,7 +125,7 @@ void color_picker_handle_input(void) {
             color_picker.hold = 0;
             if (color_picker.cursor - 1 >= 0) {
                 color_picker.flags = 0x80000000;
-                sound_se_play(0xA9150600);
+                sound_se_play(SE_TOOLKIT_MOVE);
                 color_picker.cursor--;
             }
             color_picker_set_color((GXColor){color_picker.custom_color[0], color_picker.custom_color[1], color_picker.custom_color[2], 255});
@@ -132,7 +133,7 @@ void color_picker_handle_input(void) {
         if (((pad_buttons[color_picker.port].repeat.analog >> 6) & 1)) {
             color_picker.hold = 0;
             color_picker.cursor++;
-            sound_se_play(0xA9150600);
+            sound_se_play(SE_TOOLKIT_MOVE);
             if (color_picker.cursor >= 3) {
                 color_picker.cursor = color_picker.saved_cursor;
                 color_picker.flags = 0x40000000;
@@ -168,7 +169,7 @@ void color_picker_handle_input(void) {
                 color_picker.hold = 0;
             }
             if (color_picker.custom_color[color_picker.cursor] != 0 && color_picker.custom_color[color_picker.cursor] != 255 && old != color_picker.custom_color[color_picker.cursor]) {
-                sound_se_play(0xA9150700);
+                sound_se_play(SE_TOOLKIT_VALUE);
             }
         }
     }

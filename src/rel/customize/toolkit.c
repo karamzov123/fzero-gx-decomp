@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/flag_bit.h"
@@ -178,7 +179,7 @@ void toolkit_update(void) {
     }
 
     if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_A)) {
-        sound_se_play(0xA9150400);
+        sound_se_play(SE_TOOLKIT_DECIDE);
         id = toolkit_tools[toolkit_state.cursor].id;
         toolkit_state.tool = id;
         if (id == 6) {
@@ -196,7 +197,7 @@ void toolkit_update(void) {
             customize_editor_open();
         }
     } else if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_B)) {
-        sound_se_play(0xA9150500);
+        sound_se_play(SE_TOOLKIT_CANCEL);
         toolkit_set_selecting2();
         toolkit_state.flags |= 0x40000000;
         editor->flags |= 0x10000000;
@@ -208,24 +209,24 @@ void toolkit_update(void) {
     if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_LEFT)) {
         if (toolkit_state.cursor % 3 != 0) {
             toolkit_state.cursor--;
-            sound_se_play(0xA9150600);
+            sound_se_play(SE_TOOLKIT_MOVE);
         }
     }
     if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_RIGHT)) {
         if (toolkit_state.cursor % 3 < 2) {
-            sound_se_play(0xA9150600);
+            sound_se_play(SE_TOOLKIT_MOVE);
             toolkit_state.cursor++;
         }
     }
     if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_UP)) {
         if (toolkit_state.cursor - 3 >= 0) {
-            sound_se_play(0xA9150600);
+            sound_se_play(SE_TOOLKIT_MOVE);
             toolkit_state.cursor -= 3;
         }
     }
     if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_DOWN)) {
         if (toolkit_state.cursor + 3 < 18) {
-            sound_se_play(0xA9150600);
+            sound_se_play(SE_TOOLKIT_MOVE);
             toolkit_state.cursor += 3;
         }
     }
@@ -751,25 +752,25 @@ void toolkit_use_redo(EmblemEditor *editor) {
 void toolkit_use_close_editor(EmblemEditor *editor) {
     if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_LEFT)) {
         if (!toolkit_state.yes) {
-            sound_se_play(0xA9010000);
+            sound_se_play(SE_MENU_MOVE);
         }
         toolkit_state.yes = 1;
     }
     if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_RIGHT)) {
         if (toolkit_state.yes) {
-            sound_se_play(0xA9010000);
+            sound_se_play(SE_MENU_MOVE);
         }
         toolkit_state.yes = 0;
     }
     if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_A) && toolkit_state.yes) {
-        sound_se_play(0xA9150400);
+        sound_se_play(SE_TOOLKIT_DECIDE);
         toolkit_state.mode = 0x40000000;
         toolkit_state.tool = 0;
         emblem_maker_request_quit();
         toolkit_state.yes = 0;
     }
     if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_B) || (!toolkit_state.yes && PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_A))) {
-        sound_se_play(0xA9150500);
+        sound_se_play(SE_TOOLKIT_CANCEL);
         toolkit_state.mode = 0x40000000;
         toolkit_state.tool = 0;
         toolkit_state.flags &= ~0x40000000;
@@ -780,20 +781,20 @@ void toolkit_use_close_editor(EmblemEditor *editor) {
 void toolkit_use_clear(EmblemEditor *editor) {
     if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_LEFT)) {
         if (!toolkit_state.yes) {
-            sound_se_play(0xA9010000);
+            sound_se_play(SE_MENU_MOVE);
         }
         toolkit_state.yes = 1;
     }
     if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_RIGHT)) {
         if (toolkit_state.yes) {
-            sound_se_play(0xA9010000);
+            sound_se_play(SE_MENU_MOVE);
         }
         toolkit_state.yes = 0;
     }
     if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_A) && toolkit_state.yes) {
         GXColor clear = {0, 0, 0, 0};
 
-        sound_se_play(0xA9150400);
+        sound_se_play(SE_TOOLKIT_DECIDE);
         toolkit_state.mode = 0x40000000;
         toolkit_state.tool = 0;
         emblem_canvas_fill_rect(emblem_maker_get_canvas(), 0, 0, 64, 64, clear);
@@ -801,7 +802,7 @@ void toolkit_use_clear(EmblemEditor *editor) {
         emblem_maker_push_undo();
     }
     if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_B) || (!toolkit_state.yes && PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_A))) {
-        sound_se_play(0xA9150500);
+        sound_se_play(SE_TOOLKIT_CANCEL);
         toolkit_state.mode = 0x40000000;
         toolkit_state.tool = 0;
     }
@@ -819,23 +820,23 @@ void toolkit_use_load_sample(EmblemEditor *editor) {
     if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_LEFT)) {
         if (SAMPLE_QUESTION()) {
             if (!toolkit_state.yes) {
-                sound_se_play(0xA9010000);
+                sound_se_play(SE_MENU_MOVE);
             }
             toolkit_state.yes = 1;
         } else if (toolkit_state.sample_col != 0) {
-            sound_se_play(0xA9150600);
+            sound_se_play(SE_TOOLKIT_MOVE);
             toolkit_state.sample_col--;
         }
     }
     if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_RIGHT)) {
         if (SAMPLE_QUESTION()) {
             if (toolkit_state.yes) {
-                sound_se_play(0xA9010000);
+                sound_se_play(SE_MENU_MOVE);
             }
             toolkit_state.yes = 0;
         } else if (toolkit_state.sample_col < 4) {
             if (toolkit_state.sample_top + toolkit_state.sample_row * 5 + toolkit_state.sample_col + 1 < emblem_maker_get_sample_count()) {
-                sound_se_play(0xA9150600);
+                sound_se_play(SE_TOOLKIT_MOVE);
                 toolkit_state.sample_col++;
             }
         }
@@ -843,10 +844,10 @@ void toolkit_use_load_sample(EmblemEditor *editor) {
     if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_UP)) {
         if (!SAMPLE_QUESTION()) {
             if (toolkit_state.sample_row != 0) {
-                sound_se_play(0xA9150600);
+                sound_se_play(SE_TOOLKIT_MOVE);
                 toolkit_state.sample_row--;
             } else if (toolkit_state.sample_top - 5 >= 0) {
-                sound_se_play(0xA9150600);
+                sound_se_play(SE_TOOLKIT_MOVE);
                 toolkit_state.arrow_down = 10;
                 toolkit_state.arrow_up = 0;
                 toolkit_state.sample_top -= 5;
@@ -857,10 +858,10 @@ void toolkit_use_load_sample(EmblemEditor *editor) {
         if (!SAMPLE_QUESTION()) {
             if (toolkit_state.sample_top + 20 < emblem_maker_get_sample_count()) {
                 if (toolkit_state.sample_row < 3) {
-                    sound_se_play(0xA9150600);
+                    sound_se_play(SE_TOOLKIT_MOVE);
                     toolkit_state.sample_row++;
                 } else {
-                    sound_se_play(0xA9150600);
+                    sound_se_play(SE_TOOLKIT_MOVE);
                     toolkit_state.arrow_up = 10;
                     toolkit_state.arrow_down = 0;
                     toolkit_state.sample_top += 5;
@@ -870,7 +871,7 @@ void toolkit_use_load_sample(EmblemEditor *editor) {
                 }
             } else if (toolkit_state.sample_row < 3) {
                 if (toolkit_state.sample_col + (toolkit_state.sample_row + 1) * 5 + toolkit_state.sample_top < emblem_maker_get_sample_count()) {
-                    sound_se_play(0xA9150600);
+                    sound_se_play(SE_TOOLKIT_MOVE);
                     toolkit_state.sample_row++;
                 }
             }
@@ -892,7 +893,7 @@ void toolkit_use_load_sample(EmblemEditor *editor) {
             toolkit_state.tool = 0;
             toolkit_state.yes = 0;
             emblem_maker_push_undo();
-            sound_se_play(0xA9150400);
+            sound_se_play(SE_TOOLKIT_DECIDE);
         } else {
             toolkit_state.flags &= ~0x40000000;
             toolkit_state.yes = 0;
@@ -904,7 +905,7 @@ void toolkit_use_load_sample(EmblemEditor *editor) {
             toolkit_state.yes = 0;
         } else {
             toolkit_state.yes = 0;
-            sound_se_play(0xA9150500);
+            sound_se_play(SE_TOOLKIT_CANCEL);
             toolkit_state.mode = 0x40000000;
             toolkit_state.tool = 0;
         }

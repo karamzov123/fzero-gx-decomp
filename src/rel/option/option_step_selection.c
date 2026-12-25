@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "types.h"
 #include "rel/main_rel/sound_se.h"
 #include "game/pad.h"
@@ -41,6 +42,6 @@ s32 option_step_selection(u32 value, u32 min, u32 max, s32 port, u32 is_horizont
         else if (mid > max) res = min;
         else res = mid;
     }
-    if (value != res) sound_se_play(0xA9010000);
+    if (value != res) sound_se_play(SE_MENU_MOVE);
     return res;
 }

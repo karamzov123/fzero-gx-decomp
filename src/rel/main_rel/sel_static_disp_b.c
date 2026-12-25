@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/race_state.h"
@@ -1306,7 +1307,7 @@ void result_draw_list(s32 list_kind, u8 *course) {
     row->x_offset = is_not_total_ranking(list_kind) ? 0 : 10;
     row->anim_frame = game_anim_frame_count - result_anim_start_frame;
     if (row->anim_frame == 16) {
-        sound_se_play(0xA9010600);
+        sound_se_play(SE_WINDOW_OPEN);
     }
 
     for (i = -row->rows_above; i < result_page_rows + row->rows_below; i++) {

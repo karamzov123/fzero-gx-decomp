@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
@@ -1066,14 +1067,14 @@ void live_camera_update_bgm_select(void) {
                 live_camera_bgm_change_delay = 60;
                 live_camera_bgm_select_alpha = 2.0f;
                 live_camera_bgm_scroll_x = live_camera_bgm_title_spacing;
-                sound_se_play(0xA9010600);
+                sound_se_play(SE_WINDOW_OPEN);
             }
             if ((pad_buttons[0].repeat.analog >> 8) & 1) {
                 live_camera_bgm_choice--;
                 live_camera_bgm_change_delay = 60;
                 live_camera_bgm_select_alpha = 2.0f;
                 live_camera_bgm_scroll_x = -live_camera_bgm_title_spacing;
-                sound_se_play(0xA9010600);
+                sound_se_play(SE_WINDOW_OPEN);
             }
         }
         if (live_camera_bgm_change_delay != 0) {

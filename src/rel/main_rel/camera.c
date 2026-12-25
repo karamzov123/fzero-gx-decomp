@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "game/main_rel/car_flags.h"
 #include "game/course_id.h"
 #include "game/replay_event_names.h"
@@ -1474,7 +1475,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                 }
                 if (((car_get_surface_flags(id) / SURFACE_JUMP_PLATE) & 1) && car_get_speed(id) > 850.0f &&
                     !(sound_car_slots[me].flags & 4)) {
-                    sound_se_play(0xa90a0700);
+                    sound_se_play(SE_JUMP_PLATE);
                     sound_car_slots[me].flags |= 4;
                 } else {
                     sound_car_slots[me].flags &= ~4;
@@ -1624,7 +1625,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
             }
             if (((car_get_surface_flags(sound_cars_by_distance[n]) >> 26) & 1) && car_get_speed(sound_cars_by_distance[n]) > 850.0f &&
                 !(sound_car_slots[slot].flags & 4)) {
-                sound_se_play(0xa90a0700);
+                sound_se_play(SE_JUMP_PLATE);
                 sound_car_slots[slot].flags |= 4;
             } else {
                 sound_car_slots[slot].flags &= ~4;

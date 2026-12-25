@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
 #include "game/course_id.h"
@@ -839,11 +840,11 @@ void phys_move_obj_by_curves(PhysObj *obj) {
             if (dist_sq < 1000000.0f) {
                 slope_delta = next_slope-slope;
                 if (slope_delta > 5.0f && dist_sq < 250000.0f) {
-                    if (obj->scale.x > 20.0f) sound_play_se_at_pos(0xA90A0300, &obj->pos);
-                    else sound_play_se_at_pos(0xA90A0100, &obj->pos);
+                    if (obj->scale.x > 20.0f) sound_play_se_at_pos(SE_OBJECT_BOUNCE_BIG_NEAR, &obj->pos);
+                    else sound_play_se_at_pos(SE_OBJECT_BOUNCE_NEAR, &obj->pos);
                 } else {
-                    if (slope_delta > 5.0f && obj->scale.x > 20.0f) sound_play_se_at_pos(0xA90A0200, &obj->pos);
-                    else sound_play_se_at_pos(0xA90A0000, &obj->pos);
+                    if (slope_delta > 5.0f && obj->scale.x > 20.0f) sound_play_se_at_pos(SE_OBJECT_BOUNCE_BIG, &obj->pos);
+                    else sound_play_se_at_pos(SE_OBJECT_BOUNCE, &obj->pos);
                 }
             }
         }
@@ -1260,20 +1261,20 @@ s32 phys_collide_car(CarBody *car, PhysObj *obj) {
     }
     switch (obj->type) {
     case PHYS_TYPE_PYLON:
-        sound_se_play(0xA9093200);
+        sound_se_play(SE_PYLON_HIT);
         break;
     case PHYS_TYPE_SROCK:
         if (car->flags & BODY_CPU) {
-            sound_play_car_slot_se(1, 0xA9090400);
+            sound_play_car_slot_se(1, SE_SROCK_HIT);
         } else {
-            sound_play_car_slot_se(0, 0xA9090400);
+            sound_play_car_slot_se(0, SE_SROCK_HIT);
         }
         break;
     case PHYS_TYPE_ROCK:
         if (car->flags & BODY_CPU) {
-            sound_play_car_slot_se(1, 0xA9093100);
+            sound_play_car_slot_se(1, SE_ROCK_HIT);
         } else {
-            sound_play_car_slot_se(0, 0xA9093100);
+            sound_play_car_slot_se(0, SE_ROCK_HIT);
         }
         break;
     }

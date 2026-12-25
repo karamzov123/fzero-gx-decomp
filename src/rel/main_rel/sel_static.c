@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "game/flag_bit.h"
 #include "rel/main_rel/bg_lig_api.h"
 #include "rel/main_rel/game_api.h"
@@ -284,11 +285,11 @@ void sels_select_car_color(s16 idx, RaceSelect *obj, PlayerWait *slots)
         if (PAD_BIT(pad_buttons[idx].pressed.analog, PAD_CSTICK_LEFT)) {
             t = sel + 1;
             sel = WRAP(t, 0, 3);
-            sound_se_play(0xA9010000);
+            sound_se_play(SE_MENU_MOVE);
         } else if (PAD_BIT(pad_buttons[idx].pressed.analog, PAD_CSTICK_RIGHT)) {
             t = sel - 1;
             sel = WRAP(t, 0, 3);
-            sound_se_play(0xA9010000);
+            sound_se_play(SE_MENU_MOVE);
         }
     } else {
         for (i = 0; (t = i) <= 3; i++) {
@@ -307,7 +308,7 @@ void sels_select_car_color(s16 idx, RaceSelect *obj, PlayerWait *slots)
             sel = WRAP(t, 0, 3);
         }
         if (sel != old) {
-            sound_se_play(0xA9010000);
+            sound_se_play(SE_MENU_MOVE);
         }
     }
 
@@ -450,7 +451,7 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
                 PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) &&
                 (!(race_select.flags & 0x40000000) || (race_select.flags & 0x4000))) {
                 if (mode_current == MD_SEL) {
-                    sound_se_play(0xA9010200);
+                    sound_se_play(SE_MENU_CANCEL);
                 }
                 return -1;
             }
@@ -461,7 +462,7 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
                 (!(race_select.flags & 0x40000000) || (race_select.flags & 0x4000))) {
                 sels_set_player_rob_motion(i, id, rob, partner_rob, 0, sels_wait_motion_names, 3);
                 sels_clear_player_state(st);
-                sound_se_play(0xA9010200);
+                sound_se_play(SE_MENU_CANCEL);
                 sels_set_player_decision(i, 8, 0);
             } else if (st->state == 2) {
                 if (ignore_loading != 0 || load_is_busy() == 0) {
@@ -517,7 +518,7 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
                 sels_start_rob_decide_motion(i, id, rob, partner_rob, st);
                 sels_set_player_decision(i, 7, 1);
                 if (link_is_off() || !link_stub_zero_b()) {
-                    sound_se_play(0xA9010100);
+                    sound_se_play(SE_MENU_DECIDE);
                 }
             }
         }
@@ -1378,10 +1379,10 @@ void sels_update_course_music(s16 course) {
     if ((background_indices[course_id] == 1 || background_indices[course_id] == 17) && game_progress_is_music_owned(0)) {
         if (sels_is_z_pressed(&race_select)) {
             if ((sels_music_0_on = (sels_music_0_on != 1))) {
-                lab_t0 = 0xA9010100;
+                lab_t0 = SE_MENU_DECIDE;
                 sound_se_play(lab_t0);
             } else {
-                lab_t0 = 0xA9010000;
+                lab_t0 = SE_MENU_MOVE;
                 sound_se_play(lab_t0);
             }
         }
@@ -1391,10 +1392,10 @@ void sels_update_course_music(s16 course) {
     if (background_indices[course_id] == 4 && game_progress_is_music_owned(1)) {
         if (sels_is_z_pressed(&race_select)) {
             if ((sels_music_1_on = (sels_music_1_on != 1))) {
-                lab_t0 = 0xA9010100;
+                lab_t0 = SE_MENU_DECIDE;
                 sound_se_play(lab_t0);
             } else {
-                lab_t0 = 0xA9010000;
+                lab_t0 = SE_MENU_MOVE;
                 sound_se_play(lab_t0);
             }
         }

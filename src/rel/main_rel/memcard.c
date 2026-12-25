@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
+#include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/replay_event_names.h"
@@ -1993,7 +1994,7 @@ void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param) {
 
 static inline int memcard_poll_slot_confirm(void) {
     if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
-        sound_se_play_always(0xA9011100);
+        sound_se_play_always(SE_DIALOG_DECIDE);
         return 1;
     }
     return 0;
@@ -2094,11 +2095,11 @@ void memcard_update_slot_select(void) {
     } else if (memcard_slot_answer == 0) {
         input = &pad_buttons[0];
         if (((input->repeat.buttons & 1) || (input->repeat.analog & 1)) && memcard_slot_cursor == 1) {
-            sound_se_play_always(0xA9011300);
+            sound_se_play_always(SE_DIALOG_MOVE);
             memcard_slot_cursor = 0;
         } else if ((PAD_BIT(input->repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) &&
                    memcard_slot_cursor == 0) {
-            sound_se_play_always(0xA9011300);
+            sound_se_play_always(SE_DIALOG_MOVE);
             memcard_slot_cursor = 1;
         }
         memcard_slot_answer = memcard_poll_slot_confirm();
@@ -2553,17 +2554,17 @@ void memcard_update_format_query(CardTask *task) {
         if ((PAD_BIT(pad_buttons[0].repeat.buttons, PAD_LEFT) != 0 ||
              PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT) != 0) &&
             state->selection == 1) {
-            sound_se_play_always(0xA9011300);
+            sound_se_play_always(SE_DIALOG_MOVE);
             state->selection = 0;
         } else if ((PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) != 0 ||
                     PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT) != 0) &&
                    state->selection == 0) {
-            sound_se_play_always(0xA9011300);
+            sound_se_play_always(SE_DIALOG_MOVE);
             state->selection = 1;
         }
 
         if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) != 0) {
-            sound_se_play_always(0xA9011100);
+            sound_se_play_always(SE_DIALOG_DECIDE);
             value = 1;
         } else {
             value = 0;
@@ -2709,17 +2710,17 @@ void memcard_update_overwrite_query(CardTask *task) {
         if ((PAD_BIT(pad_buttons[0].repeat.buttons, PAD_LEFT) != 0 ||
              PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT) != 0) &&
             state->selection == 1) {
-            sound_se_play_always(0xA9011300);
+            sound_se_play_always(SE_DIALOG_MOVE);
             state->selection = 0;
         } else if ((PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) != 0 ||
                     PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT) != 0) &&
                    state->selection == 0) {
-            sound_se_play_always(0xA9011300);
+            sound_se_play_always(SE_DIALOG_MOVE);
             state->selection = 1;
         }
 
         if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) != 0) {
-            sound_se_play_always(0xA9011100);
+            sound_se_play_always(SE_DIALOG_DECIDE);
             value = 1;
         } else {
             value = 0;
@@ -7295,15 +7296,15 @@ void memcard_draw_access_progress(void) {
         memcard_progress_sounds = 0;
     }
     if (phase1 >= 1.0f && !(memcard_progress_sounds & 1)) {
-        sound_se_play_always(0xA9010300);
+        sound_se_play_always(SE_MENU_TICK);
         memcard_progress_sounds |= 1;
     }
     if (phase2 >= 1.0f && !(memcard_progress_sounds & 2)) {
-        sound_se_play_always(0xA9010300);
+        sound_se_play_always(SE_MENU_TICK);
         memcard_progress_sounds |= 2;
     }
     if (phase3 >= 1.0f && !(memcard_progress_sounds & 4)) {
-        sound_se_play_always(0xA9010300);
+        sound_se_play_always(SE_MENU_TICK);
         memcard_progress_sounds |= 4;
     }
     if (phase3 < 1.0f) {
@@ -7318,7 +7319,7 @@ void memcard_draw_access_progress(void) {
     } else {
         f32 alpha;
         if (++memcard_access_fade_timer == 10) {
-            sound_se_play_always(0xA9010B00);
+            sound_se_play_always(SE_SCORE_COUNT_END);
         }
         alpha = CLAMP_LOW_FIRST(memcard_access_fade_timer / 10.0f, 0.0f, 1.0f);
         memcard_begin_skewed_text();
@@ -7542,7 +7543,7 @@ void memcard_draw(void) {
         }
     }
     if (memcard_slot_cursor != 0xff && memcard_slot_cursor != 2) {
-        if (memcard_slot_select_slide_timer <= 10) { if (memcard_slot_select_slide_timer == 0) { sound_se_play_always(0xA9010600); } t = (f32)(memcard_slot_select_slide_timer) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } memcard_slot_select_slide_timer++ ;
+        if (memcard_slot_select_slide_timer <= 10) { if (memcard_slot_select_slide_timer == 0) { sound_se_play_always(SE_WINDOW_OPEN); } t = (f32)(memcard_slot_select_slide_timer) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } memcard_slot_select_slide_timer++ ;
         memcard_draw_slot_select();
         color = slot_select_white ;
         color.a = 0xff;
@@ -7621,7 +7622,7 @@ void memcard_draw(void) {
         }
     }
     if ((status0 = memcard_slots[0].submode) == MEMCARD_SM_FORMAT_QUERY || (status1 = memcard_slots[1].submode) == MEMCARD_SM_FORMAT_QUERY) {
-        if (memcard_format_query_slide_timer <= 10) { if (memcard_format_query_slide_timer == 0) { sound_se_play_always(0xA9010600); } t = (f32)(memcard_format_query_slide_timer) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } memcard_format_query_slide_timer++ ;
+        if (memcard_format_query_slide_timer <= 10) { if (memcard_format_query_slide_timer == 0) { sound_se_play_always(SE_WINDOW_OPEN); } t = (f32)(memcard_format_query_slide_timer) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } memcard_format_query_slide_timer++ ;
         running = memcard_is_request_running(memcard_slots);
         if (running != 0) {
             font_set_pos(320.0f , 120.0f );
@@ -7632,7 +7633,7 @@ void memcard_draw(void) {
     }
     memcard_format_query_slide_timer = 0;
     if (status0 == MEMCARD_SM_OVERWRITE_QUERY || status1 == MEMCARD_SM_OVERWRITE_QUERY) {
-        if (memcard_overwrite_query_slide_timer <= 10) { if (memcard_overwrite_query_slide_timer == 0) { sound_se_play_always(0xA9010600); } t = (f32)(memcard_overwrite_query_slide_timer) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } memcard_overwrite_query_slide_timer++ ;
+        if (memcard_overwrite_query_slide_timer <= 10) { if (memcard_overwrite_query_slide_timer == 0) { sound_se_play_always(SE_WINDOW_OPEN); } t = (f32)(memcard_overwrite_query_slide_timer) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } memcard_overwrite_query_slide_timer++ ;
         running = memcard_is_request_running(memcard_slots);
         if (running != 0) {
             CardTask *cur = (memcard_slots[0].submode == MEMCARD_SM_OVERWRITE_QUERY) ? &memcard_slots [0] : &memcard_slots [1];
@@ -7653,7 +7654,7 @@ void memcard_draw(void) {
     }
     memcard_overwrite_query_slide_timer = 0;
     if ((memcard_slots[0].flags | memcard_slots[1].flags) & 2) {
-        if (memcard_access_slide_timer[0] <= 10) { if (memcard_access_slide_timer[0] == 0) { sound_se_play_always(0xA9010600); } t = (f32)(memcard_access_slide_timer[0]) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } memcard_access_slide_timer[0]++ ;
+        if (memcard_access_slide_timer[0] <= 10) { if (memcard_access_slide_timer[0] == 0) { sound_se_play_always(SE_WINDOW_OPEN); } t = (f32)(memcard_access_slide_timer[0]) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } memcard_access_slide_timer[0]++ ;
         running = memcard_is_request_running(memcard_slots);
         if (running != 0) {
             font_set_pos(320.0f , 120.0f );
@@ -7691,7 +7692,7 @@ void memcard_draw(void) {
     }
     memcard_shown_message_rows [0] = ids[0];
     memcard_shown_message_rows [1] = ids[1];
-    if (memcard_message_slide_timer <= 10) { if (memcard_message_slide_timer == 0) { sound_se_play_always(0xA9010600); } t = (f32)(memcard_message_slide_timer) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } memcard_message_slide_timer++ ;
+    if (memcard_message_slide_timer <= 10) { if (memcard_message_slide_timer == 0) { sound_se_play_always(SE_WINDOW_OPEN); } t = (f32)(memcard_message_slide_timer) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } memcard_message_slide_timer++ ;
     running = memcard_is_request_running(memcard_slots);
     if (running != 0) {
         font_set_pos(320.0f , 120.0f );
@@ -8831,17 +8832,17 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
         }
         st->count[0]++;
         st->count[1]++;
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) { st->cursor--; sound_se_play_always(0xA9011300); }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) { st->cursor++; sound_se_play_always(0xA9011300); }
-        if ((pad_buttons[0].repeat.buttons & 1) || (pad_buttons[0].repeat.analog & 1)) { st->card = 0; sound_se_play_always(0xA9011300); }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) { st->card = 1; sound_se_play_always(0xA9011300); }
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) { st->cursor--; sound_se_play_always(SE_DIALOG_MOVE); }
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) { st->cursor++; sound_se_play_always(SE_DIALOG_MOVE); }
+        if ((pad_buttons[0].repeat.buttons & 1) || (pad_buttons[0].repeat.analog & 1)) { st->card = 0; sound_se_play_always(SE_DIALOG_MOVE); }
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) { st->card = 1; sound_se_play_always(SE_DIALOG_MOVE); }
         n = st->count[st->card];
         st->cursor = (st->cursor + n) % n;
         pressed = pad_buttons[0].pressed.buttons;
-        if (PAD_BIT(pressed, PAD_B)) { sound_se_play_always(0xA9011000); return 1; }
+        if (PAD_BIT(pressed, PAD_B)) { sound_se_play_always(SE_DIALOG_CANCEL); return 1; }
         if ((st->listed_cards & (1 << st->card)) && PAD_BIT(pressed, PAD_A)) {
             if (st->count[st->card] - 1 != st->cursor || (st->options & 1)) {
-                sound_se_play_always(0xA9011100);
+                sound_se_play_always(SE_DIALOG_DECIDE);
                 st->state = 6;
             }
         }
@@ -8858,8 +8859,8 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
                 else return 0;
                 break;
             }
-            if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) { st->option_cursor--; sound_se_play_always(0xA9011300); }
-            if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) { st->option_cursor++; sound_se_play_always(0xA9011300); }
+            if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) { st->option_cursor--; sound_se_play_always(SE_DIALOG_MOVE); }
+            if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) { st->option_cursor++; sound_se_play_always(SE_DIALOG_MOVE); }
             if (st->option_cursor < 0) st->option_cursor = 0;
             if (st->option_cursor > pressed - 1) st->option_cursor = pressed - 1;
             rank = 0;
@@ -8877,7 +8878,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
                 st->cursor < st->count[st->card] - 1) st->action = 8;
 #endif
             if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
-                sound_se_play_always(0xA9011100);
+                sound_se_play_always(SE_DIALOG_DECIDE);
                 st->mark_card = st->card;
                 st->mark_index = st->cursor;
                 if (st->action == 4) st->state = 5;
@@ -8886,29 +8887,29 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
                     memcard_delete_cursor = 1;
                 } else return 0;
             } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
-                sound_se_play_always(0xA9011000);
+                sound_se_play_always(SE_DIALOG_CANCEL);
                 st->state = 4;
             }
             break;
         }
     case 7:
-        if ((pad_buttons[0].repeat.buttons & 1) || (pad_buttons[0].repeat.analog & 1)) { memcard_delete_cursor = 0; sound_se_play_always(0xA9011300); }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) { memcard_delete_cursor = 1; sound_se_play_always(0xA9011300); }
+        if ((pad_buttons[0].repeat.buttons & 1) || (pad_buttons[0].repeat.analog & 1)) { memcard_delete_cursor = 0; sound_se_play_always(SE_DIALOG_MOVE); }
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) { memcard_delete_cursor = 1; sound_se_play_always(SE_DIALOG_MOVE); }
         if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) *(u8 *)(&memcard_delete_cursor) = 1;
         if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) || PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
-            if (memcard_delete_cursor == 0) { sound_se_play_always(0xA9011100); return 0; }
-            sound_se_play_always(0xA9011000);
+            if (memcard_delete_cursor == 0) { sound_se_play_always(SE_DIALOG_DECIDE); return 0; }
+            sound_se_play_always(SE_DIALOG_CANCEL);
             st->state = 6;
         }
         break;
     case 5:
-        if ((pad_buttons[0].repeat.buttons & 1) || (pad_buttons[0].repeat.analog & 1)) { st->card = 0; sound_se_play_always(0xA9011300); }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) { st->card = 1; sound_se_play_always(0xA9011300); }
+        if ((pad_buttons[0].repeat.buttons & 1) || (pad_buttons[0].repeat.analog & 1)) { st->card = 0; sound_se_play_always(SE_DIALOG_MOVE); }
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) { st->card = 1; sound_se_play_always(SE_DIALOG_MOVE); }
         st->cursor = st->count[st->card] - 1;
         if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
-            if (st->card != st->mark_card || st->cursor != st->mark_index) { sound_se_play_always(0xA9011100); return 0; }
+            if (st->card != st->mark_card || st->cursor != st->mark_index) { sound_se_play_always(SE_DIALOG_DECIDE); return 0; }
         } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
-            sound_se_play_always(0xA9011000);
+            sound_se_play_always(SE_DIALOG_CANCEL);
             st->card = st->mark_card;
             st->cursor = st->mark_index;
             st->mark_card = -1;

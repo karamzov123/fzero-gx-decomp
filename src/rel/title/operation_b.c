@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/race_mode.h"
@@ -109,7 +110,7 @@ void title_ranking_screen_update(void) {
         return;
     }
     if (title_ranking_was_operated == 0 && title_ranking_frames_left == 989.0) {
-        sound_se_play(0xA9121C00);
+        sound_se_play(SE_CALL_TITLE_RANKING);
     }
     if (title_ranking_was_operated == 0) {
         curve = title_ranking_frames_left < 795.0 ? (f32)(title_ranking_frames_left - 795.0) / 15.0

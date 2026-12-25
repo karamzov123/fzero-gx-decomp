@@ -1,3 +1,5 @@
+#include "game/race_mode.h"
+#include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
@@ -542,7 +544,7 @@ void pilotpoint_prepare_init(void) {
     race_select.flags = old_flags | 0x40000000;
     sels_set_time_limit(539);
     race_select.flags = old_flags;
-    sound_se_play(0xA9110000);
+    sound_se_play(SE_CALL_PILOTPOINT_PREPARE);
 }
 /* fzgx:end pilotpoint_prepare_init */
 
@@ -787,7 +789,7 @@ void pilotpoint_result_point_init(void) {
     }
     race_select.ghost_choice = 0;
     pilotpoint_result_row_count = 0;
-    mask = (race_select.mode == 9) ? 1 : 2;
+    mask = (race_select.mode == SELECT_MODE_AX_RACE) ? 1 : 2;
     for (i = 0, row = pilotpoint_score_rows; i < 14; i++, row++) {
         score = &pilotpoint_score_counters[row->index];
         if (score->cur + score->remaining != 0 || row->hide_if_zero == 0) {
@@ -961,7 +963,7 @@ void pilotpoint_result_point_main(void) {
     frame.y = 380.0f;
     sprite_draw_nine_slice(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
 
-    mask = (race_select.mode == 9) ? 1 : 2;
+    mask = (race_select.mode == SELECT_MODE_AX_RACE) ? 1 : 2;
     font_reset();
     font_enable_flags(FONT_PROPORTIONAL);
     font_set_space_scale(0.5f);
@@ -1058,7 +1060,7 @@ void pilotpoint_result_point_main(void) {
             }
             if (t > 0.0f && sprite->x != -1 && sprite->y != -1) {
                 if (t < 1.0f) {
-                    sound_se_play(0xA9010900);
+                    sound_se_play(SE_POINTS_ROW_APPEAR);
                 }
                 if (row->index == 13 && scores[13].cur <= 0) {
                     font_set_color((GXColor){0xFF, 0x80, 0x80, 0xFF});
@@ -1094,7 +1096,7 @@ void pilotpoint_result_point_main(void) {
                             score->cur += score->remaining;
                             scores[11].cur += score->remaining;
                             if (score->step != 0 || score->remaining != 0) {
-                                sound_se_play(0xA9010B00);
+                                sound_se_play(SE_SCORE_COUNT_END);
                             }
                             score->remaining = 0;
                             score->step = 0;
@@ -1102,14 +1104,14 @@ void pilotpoint_result_point_main(void) {
                             score->cur += score->step;
                             scores[11].cur += score->step;
                             score->remaining -= score->step;
-                            sound_se_play(0xA9010A00);
+                            sound_se_play(SE_SCORE_COUNT);
                         }
                     } else {
                         if (score->remaining >= score->step) {
                             score->cur += score->remaining;
                             scores[11].cur += score->remaining;
                             if (score->step != 0 || score->remaining != 0) {
-                                sound_se_play(0xA9010B00);
+                                sound_se_play(SE_SCORE_COUNT_END);
                             }
                             score->remaining = 0;
                             score->step = 0;
@@ -1117,7 +1119,7 @@ void pilotpoint_result_point_main(void) {
                             score->cur += score->step;
                             scores[11].cur += score->step;
                             score->remaining -= score->step;
-                            sound_se_play(0xA9010A00);
+                            sound_se_play(SE_SCORE_COUNT);
                         }
                     }
                 }
@@ -1143,7 +1145,7 @@ void pilotpoint_result_point_main(void) {
                 bank[12].cur += scores[11].cur;
                 pilotpoint_points += scores[11].cur;
                 if (scores[11].step != 0 || scores[11].cur != 0) {
-                    sound_se_play(0xA9010800);
+                    sound_se_play(SE_POINTS_COUNT_END);
                 }
                 scores[11].step = 0;
                 scores[11].cur = 0;
@@ -1151,14 +1153,14 @@ void pilotpoint_result_point_main(void) {
                 bank[12].cur += scores[11].step;
                 scores[11].cur -= scores[11].step;
                 pilotpoint_points += scores[11].step;
-                sound_se_play(0xA9010700);
+                sound_se_play(SE_POINTS_COUNT);
             }
         } else {
             if (scores[11].cur >= scores[11].step) {
                 bank[12].cur += scores[11].cur;
                 pilotpoint_points += scores[11].cur;
                 if (scores[11].step != 0 || scores[11].cur != 0) {
-                    sound_se_play(0xA9010800);
+                    sound_se_play(SE_POINTS_COUNT_END);
                 }
                 scores[11].step = 0;
                 scores[11].cur = 0;
@@ -1166,7 +1168,7 @@ void pilotpoint_result_point_main(void) {
                 bank[12].cur += scores[11].step;
                 scores[11].cur -= scores[11].step;
                 pilotpoint_points += scores[11].step;
-                sound_se_play(0xA9010700);
+                sound_se_play(SE_POINTS_COUNT);
             }
         }
     }
@@ -1177,7 +1179,7 @@ void pilotpoint_result_point_main(void) {
 
     if (pilotpoint_result_frame >= 90.0 + pilotpoint_count_end_frame && pilotpoint_rank_up_timer > 0) {
         if (pilotpoint_rank_up_timer == 240) {
-            sound_se_play(0xA9150300);
+            sound_se_play(SE_PILOT_RANK_UP);
         }
         pilotpoint_rank_up_timer--;
         pilotpoint_result_frame--;
@@ -1772,7 +1774,7 @@ u32 pilotpoint_garage_control(void) {
     old = sel->cursor;
     if (pilotpoint_garage_intro_shown == 1) {
         if (((pad_buttons[0].pressed.buttons >> 8) & 1) || pilotpoint_garage_intro_timer > 300) {
-            sound_se_play(0xA9010100);
+            sound_se_play(SE_MENU_DECIDE);
             pilotpoint_garage_intro_shown = 0;
             pilotpoint_garage_intro_timer = 0;
         }
@@ -1806,12 +1808,12 @@ u32 pilotpoint_garage_control(void) {
         sel->cursor = 0;
     }
     pilotpoint_exchange.flags = (pilotpoint_exchange.offers[sel->cursor].flags & 4) ? (pilotpoint_exchange.flags | 0x80000000) : (pilotpoint_exchange.flags & 0x7FFFFFFF);
-    if (sel->cursor != old) sound_se_play(0xA9010000);
+    if (sel->cursor != old) sound_se_play(SE_MENU_MOVE);
     if ((pad_buttons[0].pressed.buttons >> 8) & 1) {
         parent = sel->cursor;
         if (pilotpoint_exchange.offers[parent].flags & 4) {
             result = 1;
-            sound_se_play(0xA9010200);
+            sound_se_play(SE_MENU_CANCEL);
         } else if (pilotpoint_can_afford_offer(pilotpoint_exchange.offers[parent].flags) == 1) {
             pilotpoint_exchange.offers[parent].flags |= 0x40;
             while (pilotpoint_exchange.offers[parent].flags & 2) parent--;
@@ -1820,7 +1822,7 @@ u32 pilotpoint_garage_control(void) {
             pilotpoint_exchange.flags &= ~0x60000000;
             if (pilotpoint_exchange.offers[sel->cursor].flags & 8) {
                 pilotpoint_exchange.flags |= 0x40000000;
-                sound_se_play(0xA9110400);
+                sound_se_play(SE_CALL_PARTS_EXCHANGED);
             }
             if (pilotpoint_exchange.offers[sel->cursor].flags & 16) {
                 pilotpoint_exchange.flags |= 0x20000000;
@@ -2956,7 +2958,7 @@ void pilotpoint_garage_init(void) {
     sound_bgm_play(sound_streams->bgm, 15);
     pilotpoint_garage_intro_shown = 1;
     pilotpoint_garage_intro_timer = 0;
-    sound_se_play(0xA9072A00);
+    sound_se_play(SE_CALL_TARGET_MISSED);
 }
 /* fzgx:end pilotpoint_garage_init */
 
@@ -3408,7 +3410,7 @@ void pilotpoint_machine_get_main(void) {
             pilotpoint_draw_ticket_frame(10);
         }
         if (pp_frame == 10 && pilotpoint_rewards[pp_reward].kind != -1) {
-            sound_se_play(0xA9150200);
+            sound_se_play(SE_REWARD_SHOWN);
         }
         if (pilotpoint_rewards[pp_reward].kind != -1) {
             font_set_pos(383.0f, 321.0f);
@@ -3429,7 +3431,7 @@ void pilotpoint_machine_get_main(void) {
                 if (pp_frame >= 105 && pp_frame < 125) {
                     game_progress_set_tickets(game_progress_get_tickets() + 1);
                     font_printf("\x81\x40%9u\n", game_progress_get_tickets());
-                    sound_se_play(0xA9010700);
+                    sound_se_play(SE_POINTS_COUNT);
                 } else if (pp_frame >= 125) {
                     font_printf("\x81\x40%9u\n", game_progress_get_tickets());
                 } else {
@@ -3548,7 +3550,7 @@ void pilotpoint_machine_get_main(void) {
                 pkt.color_add.r = c;
             }
             if (pp_frame == 51) {
-                sound_se_play(0xA9000800);
+                sound_se_play(SE_REWARD_GAINED);
             }
             SprToBuf(&pkt);
         }
@@ -3956,7 +3958,7 @@ void pilotpoint_password_init(void) {
     pilotpoint_submode_timer = 480;
     ax_get_dummy_course_record(ax_get_course_index(race_select.course), &pilotpoint_password_record);
     password_encode();
-    sound_se_play(0xA9122800);
+    sound_se_play(SE_CALL_PASSWORD);
 }
 /* fzgx:end pilotpoint_password_init */
 
@@ -4166,12 +4168,12 @@ void pilotpoint_gameover_main(void) {
     sels_disp_ac_card_icons();
     sels_disp_ac_button_guide(0, 1);
     if (pilotpoint_submode_timer == 336.0) {
-        sound_se_play(0xA9150100);
+        sound_se_play(SE_GAME_OVER_STEP);
     } else if (pilotpoint_submode_timer == 318.0) {
-        sound_se_play(0xA9150100);
+        sound_se_play(SE_GAME_OVER_STEP);
     } else if (pilotpoint_submode_timer == 306.0) {
-        sound_se_play(0xA9150000);
-        sound_se_play(0xA9110600);
+        sound_se_play(SE_GAME_OVER_STOP);
+        sound_se_play(SE_CALL_GAME_OVER);
     }
     if (pilotpoint_submode_timer > 336.0) {
         t = (f32)(366.0 - pilotpoint_submode_timer) / 29.0;
@@ -4447,7 +4449,7 @@ void pilotpoint_draw_pilot_rank_up(s32 frames_left) {
         sprite_draw_nine_slice(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
     } else if (frames_left > 18.0) {
         if (222.0 == frames_left) {
-            sound_se_play(0xA9110100);
+            sound_se_play(SE_CALL_PILOT_RANK_UP);
         }
         pkt.x = 320.0f;
         pkt.y = 224.0f;
@@ -4565,7 +4567,7 @@ void pilotpoint_draw_points_reached(s32 frames_left) {
         sprite_draw_nine_slice(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
     } else if (frames_left > 18.0) {
         if (222.0 == frames_left) {
-            sound_se_play(0xA9110300);
+            sound_se_play(SE_CALL_POINTS_REACHED);
         }
         pkt.x = 320.0f;
         pkt.y = 224.0f;
@@ -4635,7 +4637,7 @@ static inline void pilotpoint_draw_new_title(s32 frames_left, char **texts) {
         sprite_draw_nine_slice(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
     } else if (frames_left > 18.0) {
         if (222.0 == frames_left) {
-            sound_se_play(0xA9110200);
+            sound_se_play(SE_CALL_POINTS_NOTICE);
         }
         pkt.x = 320.0f;
         pkt.y = 224.0f;
@@ -4805,7 +4807,7 @@ void pilotpoint_draw_card_messages(f32 alpha) {
 u8 pilotpoint_has_password(void) {
     AxCourseRecord rec;
 
-    if (race_select.mode == 9) {
+    if (race_select.mode == SELECT_MODE_AX_RACE) {
         return 0;
     }
     ax_get_dummy_course_record(ax_get_course_index(race_select.course), &rec);

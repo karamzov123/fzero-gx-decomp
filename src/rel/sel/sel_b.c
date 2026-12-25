@@ -3680,7 +3680,7 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
 
     color = bannerColor;
     panel_x = 38;
-    if (race_select.mode != RACE_MODE_TIME_ATTACK && race_select.mode != 10 && sel_course_enlarge_timer != 0) {
+    if (race_select.mode != RACE_MODE_TIME_ATTACK && race_select.mode != SELECT_MODE_AX_TIME_ATTACK && sel_course_enlarge_timer != 0) {
         panel_x += (60 - sel_course_enlarge_timer) << 1;
         panel_x = panel_x <= 168 ? panel_x : 168;
     }
@@ -3777,7 +3777,7 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
         font_set_scale(0.72f, 0.72f);
         font_printf("%02d;%02d<%03d", (best.record.time >> 20) & 255, (best.record.time >> 12) & 255, best.record.time & 4095);
 
-        if (race_select.mode == 10) {
+        if (race_select.mode == SELECT_MODE_AX_TIME_ATTACK) {
             u32 packed;
             s32 time, limit;
 
@@ -3833,9 +3833,9 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
         font_printf("%d", sel_ax_course_lap_counts[ax_get_course_index(sel_ac_course_id)][0]);
     }
 
-    if (select->mode == 9) {
+    if (select->mode == SELECT_MODE_AX_RACE) {
         sel_disp_ac_entries();
-    } else if (select->mode == 10) {
+    } else if (select->mode == SELECT_MODE_AX_TIME_ATTACK) {
         sel_disp_ac_ghost_choice(select->decision_step[0] != 6);
         sel_disp_ac_course_record(select, 350, 146);
     }
@@ -4183,7 +4183,7 @@ void sel_disp_ac_course_record(const RaceSelect *select, s32 x, s32 y) {
     static const GXColor green = {0x00, 0xFF, 0x00, 0xFF};
     static const GXColor green2 = {0x00, 0xFF, 0x00, 0xFF};
 
-    if (select->mode != 9 || sel_course_decide_frames == 0) {
+    if (select->mode != SELECT_MODE_AX_RACE || sel_course_decide_frames == 0) {
         packet = sprite_default_packet;
         packet.image = BMP_COM_WAKU;
         packet.x = x;

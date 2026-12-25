@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
@@ -728,8 +729,8 @@ void winning_run_init(void) {
     winning_reset_result_page();
     bg_win_gx_hide_podium();
     ADXT_Pause(sound_streams->bgm, 0);
-    SndSendCommand(0xA91A0000);
-    SndSendCommand(0xA91A0200);
+    SndSendCommand(SE_WINNING_RUN_1);
+    SndSendCommand(SE_WINNING_RUN_2);
 }
 /* fzgx:end winning_run_init */
 
@@ -938,13 +939,13 @@ void winning_run_update(void) {
             if (winning_frame == winning_timeline.thanks_frame + 60) {
                 ADXT_SetOutVol(sound_streams->voice, 0);
                 SndSendSystemCommand(VERSION_SELECT(3, 1, 3), 0xA0100000, 0x7F);
-                sound_se_play(0xA91A0600);
+                sound_se_play(SE_UNLOCK_NOTICE_1);
             }
         } else {
             winning_thanks_light_scale = 0.0f;
         }
         if (winning_frame == winning_timeline.unlock_notice_frame + 40 && (winning_diamond_cup_unlocked || winning_master_class_unlocked)) {
-            sound_se_play(0xA91A0700);
+            sound_se_play(SE_UNLOCK_NOTICE_2);
         }
         if (winning_frame >= winning_timeline.unlock_notice_frame && winning_diamond_cup_unlocked) {
             message_shown = game_prize_message.active;

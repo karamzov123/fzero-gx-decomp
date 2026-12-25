@@ -1204,7 +1204,7 @@ void sels_disp_machine_config_ac(SelMachineConfig *ctx) {
     s16 player;
     s16 car;
 
-    is_ax_record = race_select.mode == 10;
+    is_ax_record = race_select.mode == SELECT_MODE_AX_TIME_ATTACK;
     sels_disp_time_left();
     font_reset();
     if ((race_select.flags & 0x80000000) == 0) {

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
+#include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/inline_math.h"
@@ -4204,7 +4205,7 @@ s16 profile_update_menu(void) {
         v++;
     }
     if (v != 0) {
-        sound_se_play(0xA9010000);
+        sound_se_play(SE_MENU_MOVE);
         if (v < 0) {
             profile_state.anim_flags = 0;
             profile_state.anim_flags |= 0x80000000;
@@ -4233,11 +4234,11 @@ s16 profile_update_menu(void) {
         profile_state.car = profile_pilot_list[found];
     }
     if (PAD_BIT(pad_buttons[idx].pressed.buttons, PAD_B)) {
-        sound_se_play(0xA9010200);
+        sound_se_play(SE_MENU_CANCEL);
         return -1;
     }
     if (PAD_BIT(pad_buttons[idx].pressed.buttons, PAD_A)) {
-        sound_se_play(0xA9010100);
+        sound_se_play(SE_MENU_DECIDE);
         return 1;
     }
     return 0;
@@ -4568,15 +4569,15 @@ s16 profile_update_driver(void) {
     idx = profile_state.port;
     dir = 0;
     if (PAD_BIT(pad_buttons[idx].pressed.buttons, PAD_B)) {
-        sound_se_play(0xA9010200);
+        sound_se_play(SE_MENU_CANCEL);
         return -1;
     }
     if (PAD_BIT(pad_buttons[idx].pressed.buttons, PAD_X)) {
-        sound_se_play(0xA9010100);
+        sound_se_play(SE_MENU_DECIDE);
         return 1;
     }
     if (PAD_BIT(pad_buttons[idx].pressed.buttons, PAD_Y) && game_progress_is_ending_movie_unlocked(profile_state.car) == 1) {
-        sound_se_play(0xA9010100);
+        sound_se_play(SE_MENU_DECIDE);
         return 2;
     }
     if (PAD_BIT(pad_buttons[idx].repeat.analog, PAD_TRIGGER_L)) {
@@ -4588,7 +4589,7 @@ s16 profile_update_driver(void) {
     sel = profile_state.color + dir;
     profile_state.color = (sel > 3) ? 0 : ((sel < 0) ? 3 : sel);
     if (dir != 0) {
-        sound_se_play(0xA9010000);
+        sound_se_play(SE_MENU_MOVE);
     }
     max = profile_bio_line_count[0] - 10;
     prev = profile_state.bio_scroll_line;
@@ -4619,7 +4620,7 @@ s16 profile_update_driver(void) {
             profile_state.anim_timer = 0;
             profile_state.anim_duration = dir * 5;
         }
-        sound_se_play(0xA9010000);
+        sound_se_play(SE_MENU_MOVE);
     }
     if (profile_state.rob_load_state == 4) {
         rob = &profile_state.pilot.rob;
@@ -4720,7 +4721,7 @@ s16 profile_update_machine(void) {
     profile_state.rot_x = wrapIndex(profile_state.rot_x + pad_axes[idx].held.stickY / 20, 0x168);
     profile_state.eye.z = clampf(profile_state.eye.z + pad_axis_values[idx].substickY / 2.0f, -30.0f, -6.0f);
     if (PAD_BIT(pad_buttons[idx].pressed.buttons, PAD_Z)) {
-        sound_se_play(0xA9010000);
+        sound_se_play(SE_MENU_MOVE);
         profile_state.panels_hidden = profile_state.panels_hidden != 1;
     }
     if (PAD_BIT(pad_buttons[idx].repeat.analog, PAD_TRIGGER_L)) {
@@ -4731,10 +4732,10 @@ s16 profile_update_machine(void) {
     }
     if (dir != 0) {
         profile_state.color = wrapIndex(profile_state.color + dir, 3);
-        sound_se_play(0xA9010000);
+        sound_se_play(SE_MENU_MOVE);
     }
     if (PAD_BIT(pad_buttons[idx].pressed.buttons, PAD_B)) {
-        sound_se_play(0xA9010000 + 0x200);
+        sound_se_play(SE_MENU_MOVE + 0x200);
         return -1;
     }
     return 0;

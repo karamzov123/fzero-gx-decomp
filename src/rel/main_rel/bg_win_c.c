@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/race_state.h"
 #include "game/hud_flag.h"
@@ -335,14 +336,14 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             work = 1;
             id = BMP_RAC_IMPRESSIVE;
             if (game_is_sound_enabled()) {
-                if (end_timer == 420) sound_se_play(0xA9064900);
-                if (end_timer == 360) sound_se_play(0xA9064A00);
+                if (end_timer == 420) sound_se_play(SE_CALL_IMPRESSIVE_1);
+                if (end_timer == 360) sound_se_play(SE_CALL_IMPRESSIVE_2);
             }
         } else if (bad && record2 < game_race_state.target_time) {
             work = 0;
         } else if (current > record2) {
             work = 0;
-            if (game_is_sound_enabled() && end_timer == 420) sound_se_play(0xA9072A00);
+            if (game_is_sound_enabled() && end_timer == 420) sound_se_play(SE_CALL_TARGET_MISSED);
         } else {
             work = 0;
         }
@@ -799,7 +800,7 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
     f32 offset;
     FontDrawPacket packet;
     if (player->final_lap_timer == 255) {
-        if (game_is_sound_enabled() != 0) sound_se_play(0xA9061700);
+        if (game_is_sound_enabled() != 0) sound_se_play(SE_CALL_FINAL_LAP);
         player->final_lap_timer = 120;
     }
     packet = sprite_default_packet;
@@ -1012,8 +1013,8 @@ void game_result_draw_view_messages(s32 view) {
         if (player->time_extension_timer != 0) {
             if (player->time_extension_timer == 255) {
                 if (game_is_sound_enabled()) {
-                    sound_se_play(0xA9061A00);
-                    sound_se_play(0xA9092800);
+                    sound_se_play(SE_CALL_TIME_EXTENSION);
+                    sound_se_play(SE_BONUS_GAINED);
                 }
                 player->time_extension_timer = 120;
             }
@@ -1044,7 +1045,7 @@ void game_result_draw_view_messages(s32 view) {
             } else if (player->boost_timer) {
                 if (player->boost_timer == 255) {
                     if (game_is_sound_enabled())
-                        sound_se_play(0xA9061600);
+                        sound_se_play(SE_CALL_BOOST_OK);
                     player->boost_timer = 120;
                 }
                 game_result_init_banner(&boost_packet, index, BMP_RAC_BOOST, 0.001f);

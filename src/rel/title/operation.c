@@ -1,5 +1,6 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/hud_flag.h"
@@ -741,7 +742,7 @@ void operation_show_page_accelerator(void) {
     f32 t;
 
     if (operation_page_frames_left == operation_page_duration_frames - 0x1e) {
-        sound_se_play(0xA9120E00);
+        sound_se_play(SE_GUIDE_ACCELERATOR);
     }
     t = operation_calc_slide(&n);
     sq = (1.0f - t) * (1.0f - t);
@@ -759,7 +760,7 @@ void operation_show_page_air_brake(void) {
     s32 x;
 
     if (operation_page_frames_left == operation_page_duration_frames - 1) {
-        sound_se_play(0xA9120D00U);
+        sound_se_play(SE_GUIDE_AIR_BRAKE);
     }
     slide = operation_calc_slide(&x);
     remaining = 1.0f - slide;
@@ -778,7 +779,7 @@ void operation_show_page_steering(void) {
     s32 end;
 
     if (operation_page_frames_left == operation_page_duration_frames - 1) {
-        sound_se_play(0xA9120A00);
+        sound_se_play(SE_GUIDE_STEERING);
     }
     t = operation_calc_slide(&x);
     sq = (1.0f - t) * (1.0f - t);
@@ -827,7 +828,7 @@ void operation_show_page_normal_turn(void) {
     f32 t;
     f32 a;
     if (operation_page_frames_left == operation_page_duration_frames - 1) {
-        sound_se_play(0xA9120600);
+        sound_se_play(SE_GUIDE_NORMAL_TURN);
     }
     t = operation_calc_slide(&x);
     a = (1.0f - t) * (1.0f - t);
@@ -844,7 +845,7 @@ void operation_show_page_slide_turn(void) {
     s32 x;
 
     if (operation_page_frames_left == operation_page_duration_frames - 1) {
-        sound_se_play(0xA9120800U);
+        sound_se_play(SE_GUIDE_SLIDE_TURN);
     }
     slide = operation_calc_slide(&x);
     alpha = (1.0f - slide) * (1.0f - slide);
@@ -860,7 +861,7 @@ void operation_show_page_drift_turn(void) {
     s32 x;
 
     if (operation_page_frames_left == operation_page_duration_frames - 1) {
-        sound_se_play(0xA9120900);
+        sound_se_play(SE_GUIDE_DRIFT_TURN);
     }
     t = operation_calc_slide(&x);
     font_reset();
@@ -891,7 +892,7 @@ void operation_show_page_booster(void) {
     f32 t;
     f32 alpha;
     if (operation_page_frames_left == operation_page_duration_frames - 1)
-        sound_se_play(0xA9120100);
+        sound_se_play(SE_GUIDE_BOOSTER);
     t = operation_calc_slide(&x);
     alpha = (1.0f - t) * (1.0f - t);
     operation_begin_caption(x, 150.0f, alpha);
@@ -907,7 +908,7 @@ void operation_show_page_booster_energy(void) {
     f32 alpha;
     s32 x;
     if (operation_page_frames_left == operation_page_duration_frames - 1) {
-        sound_se_play(0xA9120C00);
+        sound_se_play(SE_GUIDE_BOOSTER_ENERGY);
     }
     t = operation_calc_slide(&x);
     alpha = (1.0f - t) * (1.0f - t);
@@ -937,7 +938,7 @@ void operation_show_page_energy_meter(void) {
     f32 t;
     f32 alpha;
     if (operation_page_frames_left == operation_page_duration_frames - 1)
-        sound_se_play(0xA9120200);
+        sound_se_play(SE_GUIDE_ENERGY_METER);
     t = operation_calc_slide(&x);
     alpha = (1.0f - t) * (1.0f - t);
     operation_begin_caption(x, 150.0f, alpha);
@@ -954,7 +955,7 @@ void operation_show_page_pit(void) {
     f32 t, alpha;
 
     if (operation_page_frames_left == operation_page_duration_frames - 1)
-        sound_se_play(0xA9120300);
+        sound_se_play(SE_GUIDE_PIT);
     t = operation_calc_slide(&x);
     alpha = (1.0f - t) * (1.0f - t);
     operation_begin_caption(x, 150.0f, alpha);
@@ -1593,7 +1594,7 @@ void license_card_show_page_variations(void) {
     f32 ratio;
     f32 f;
     if (operation_page_frames_left == operation_page_duration_frames - 1) {
-        sound_se_play(0xA9100100);
+        sound_se_play(SE_CALL_LICENSE_CARD);
     }
     t = operation_calc_slide(&x);
     ratio = (1.0f - t) * (1.0f - t);
@@ -1785,7 +1786,7 @@ void license_card_show_page_password(void) {
     s32 ca;
     s32 x;
     if (operation_page_frames_left == operation_page_duration_frames - 1) {
-        sound_se_play(0xA9121600);
+        sound_se_play(SE_GUIDE_PASSWORD);
     }
     t = operation_calc_slide(&x);
     alpha = (1.0f - t) * (1.0f - t);
@@ -1870,7 +1871,7 @@ void license_card_show_page_ax_exchange(void) {
     f32 base;
 
     if (operation_page_frames_left == operation_page_duration_frames - 1) {
-        sound_se_play(0xA9121000);
+        sound_se_play(SE_GUIDE_AX_EXCHANGE);
     }
 
     ratio = operation_calc_slide(&x);

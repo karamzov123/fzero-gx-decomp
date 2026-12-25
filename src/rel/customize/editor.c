@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/flag_bit.h"
@@ -237,7 +238,7 @@ void customize_editor_update(void) {
         break;
     }
     if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_B))) {
-        sound_se_play(0xA9150500);
+        sound_se_play(SE_TOOLKIT_CANCEL);
         switch (editor->tool) {
         case 3:
         case 4:

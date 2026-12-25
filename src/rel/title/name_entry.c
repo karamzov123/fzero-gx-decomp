@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "dol/av.h"
@@ -273,7 +274,7 @@ void title_name_entry_fixed_letter_task(struct NameEntryLetter *letter)
     case 2:
         if (p->timer == 0) {
             p->timer = 4;
-            sound_se_play(0xA9010100);
+            sound_se_play(SE_MENU_DECIDE);
         }
         ph = p->color;
         {
@@ -539,7 +540,7 @@ void title_name_entry_main_task(void *context) {
     if (PAD_BIT(pad_buttons[title_name_entry_work->port].pressed.buttons, PAD_START)) {
         if (page->cursor == page->count - 1) {
             title_name_entry_work->flags |= 0x20000000;
-            sound_se_play(0xA9010F00);
+            sound_se_play(SE_NAME_ENTRY_LETTER);
         } else {
             NameEntryPage *page_iter;
 
@@ -550,12 +551,12 @@ void title_name_entry_main_task(void *context) {
             for (i = 0; i < title_name_entry_work->page_count; i++, page_iter++) {
                 page_iter->cursor = page_iter->count - 1;
             }
-            sound_se_play(0xA9010F00);
+            sound_se_play(SE_NAME_ENTRY_LETTER);
         }
     } else if (PAD_BIT(pad_buttons[title_name_entry_work->port].pressed.buttons, PAD_A) && title_name_entry_resume_requested == 0) {
         if (page->cursor == page->count - 1) {
             title_name_entry_work->flags |= 0x20000000;
-            sound_se_play(0xA9010F00);
+            sound_se_play(SE_NAME_ENTRY_LETTER);
         } else {
             pos = title_name_entry_work->letter_index;
             added = 1;
@@ -726,25 +727,25 @@ void title_name_entry_main_task(void *context) {
         title_name_entry_work->dial_pulse_timer = 12;
     }
     if (added) {
-        sound_se_play(0xA9010F00);
+        sound_se_play(SE_NAME_ENTRY_LETTER);
     }
     if (erased) {
-        sound_se_play(0xA9010200);
+        sound_se_play(SE_MENU_CANCEL);
     }
     if (changed) {
-        sound_se_play(0xA9010000);
+        sound_se_play(SE_MENU_MOVE);
     }
     if (PAD_BIT(pad_buttons[title_name_entry_work->port].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[title_name_entry_work->port].repeat.analog, PAD_STICK_UP) ||
         PAD_BIT(pad_buttons[title_name_entry_work->port].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[title_name_entry_work->port].repeat.analog, PAD_STICK_DOWN)) {
-        sound_se_play(0xA9010000);
+        sound_se_play(SE_MENU_MOVE);
     }
     if (PAD_BIT(pad_buttons[title_name_entry_work->port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[title_name_entry_work->port].repeat.analog, PAD_STICK_LEFT) ||
         PAD_BIT(pad_buttons[title_name_entry_work->port].repeat.analog, PAD_TRIGGER_L) || PAD_BIT(pad_buttons[title_name_entry_work->port].repeat.buttons, PAD_RIGHT) ||
         PAD_BIT(pad_buttons[title_name_entry_work->port].repeat.analog, PAD_STICK_RIGHT) || PAD_BIT(pad_buttons[title_name_entry_work->port].repeat.analog, PAD_TRIGGER_R)) {
-        sound_se_play(0xA9010000);
+        sound_se_play(SE_MENU_MOVE);
     }
     if (title_name_entry_resume_requested != 0) {
-        sound_se_play(0xA9010200);
+        sound_se_play(SE_MENU_CANCEL);
         FLAG_CLEAR(title_name_entry_work->flags, 31);
     }
     title_name_entry_resume_requested = 0;
@@ -1093,7 +1094,7 @@ void title_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager,
         first_page->cursor = 0; /* each pass clears the first page, not page i */
     }
     title_name_entry_work->cursor_x = 0x62;
-    sound_se_play(0xa9100000U);
+    sound_se_play(SE_CALL_NAME_ENTRY);
     title_name_entry_closing = 0;
     title_name_entry_resume_requested = 0;
 }
@@ -1122,7 +1123,7 @@ s32 title_name_entry_update(void) {
         return 1;
     }
     if (FLAG_BIT(title_name_entry_work->flags, 29) || FLAG_BIT(title_name_entry_work->flags, 28)) {
-        sound_se_play(0xA9010100);
+        sound_se_play(SE_MENU_DECIDE);
         FLAG_CLEAR(title_name_entry_work->flags, 29);
         FLAG_CLEAR(title_name_entry_work->flags, 28);
         title_name_entry_work->flags |= 0x80000000;

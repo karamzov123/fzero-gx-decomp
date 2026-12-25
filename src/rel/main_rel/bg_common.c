@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
 #include "game/race_state.h"
@@ -987,7 +988,7 @@ void Starter(void *countdown) {
                 rec->pos.z = rec->mid.z;
                 rec->angle = (-20.0f * elapsed + 15.0f * rest) / span;
                 if (sound_starter_se_played == 0) {
-                    sound_se_play(0xA9091800);
+                    sound_se_play(SE_STARTER_MOVE);
                     sound_starter_se_played = 1;
                 }
                 break;
@@ -1001,7 +1002,7 @@ void Starter(void *countdown) {
                 rec->pos.y = (rec->mid.y * elapsed + rec->end.y * rest) / span;
                 rec->pos.z = (rec->mid.z * elapsed + rec->end.z * rest) / span;
                 rec->rot_y = rec->rot_vel * rest + (rest * (rec->rot_accel * rest)) / 2 + (rest * (rest * (rec->rot_jerk * rest))) / 6;
-                sound_se_play(0xA9091900);
+                sound_se_play(SE_STARTER_LEAVE);
                 break;
             }
             now = *frames_left;

@@ -1,3 +1,4 @@
+#include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
@@ -1376,8 +1377,8 @@ void ghost_update_select_menu(void)
             }
         }
         marked = index;
-        if (ghost_is_selected(index) == 0) sound_se_play(0xA9011100);
-        else sound_se_play(0xA9011000);
+        if (ghost_is_selected(index) == 0) sound_se_play(SE_DIALOG_DECIDE);
+        else sound_se_play(SE_DIALOG_CANCEL);
         if (ghost_is_selected(marked) == 0) {
             int activeCount = 0;
             for (i = 0; i < 127; i++) {
@@ -1388,10 +1389,10 @@ void ghost_update_select_menu(void)
         ghost_toggle_selected(marked);
     }
     if (((pad_buttons[0].repeat.buttons >> 3) & 1) || ((pad_buttons[0].repeat.analog >> 3) & 1)) {
-        sound_se_play(0xA9011300);
+        sound_se_play(SE_DIALOG_MOVE);
         ghost_menu_cursor = (ghost_menu_cursor + count - 1) % count;
     } else if (((pad_buttons[0].repeat.buttons >> 2) & 1) || ((pad_buttons[0].repeat.analog >> 2) & 1)) {
-        sound_se_play(0xA9011300);
+        sound_se_play(SE_DIALOG_MOVE);
         ghost_menu_cursor = (ghost_menu_cursor + count + 1) % count;
     }
     cursor = ghost_menu_cursor;
