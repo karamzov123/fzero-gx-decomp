@@ -323,6 +323,10 @@ typedef struct CourseVolume {
     /* 0x20 */ u32 flags;
 } CourseVolume;
 
+/* CourseSpawn.flags */
+#define SPAWN_FLAG0 0x40000000 /* a physics object PHYS_TYPE_FLAG0 */
+#define SPAWN_ETANK 0x80000000 /* a physics object PHYS_TYPE_ETANK */
+
 /* A placed effect or physics object. */
 typedef struct CourseSpawn {
     /* 0x00 */ Vec3 pos;

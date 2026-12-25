@@ -1,3 +1,4 @@
+#include "sofdec/adx_status.h"
 #include "sofdec/adx_lib.h"
 #include "types.h"
 #include "dolphin/os/OSInterrupt.h"
@@ -19,13 +20,13 @@ static inline void lsc_StatRead(LSCObject *lsc) {
 
     info = &lsc->stream_info[lsc->read_position];
     state = ADXSTM_GetStat(lsc->stream);
-    if (state == 4) {
-        lsc->state = 3;
-    } else if (state == 2) {
+    if (state == ADXSTM_STATUS_ERROR) {
+        lsc->state = LSC_STATUS_ERROR;
+    } else if (state == ADXSTM_STATUS_READING) {
         info->read_sectors = ADXSTM_Tell(lsc->stream);
-    } else if (state == 3) {
+    } else if (state == ADXSTM_STATUS_END) {
         info->read_sectors = lsc->file_sectors;
-        info->state = 2;
+        info->state = LSC_STREAM_END;
     }
 }
 
@@ -50,7 +51,7 @@ static inline void lsc_StatEnd(LSCObject *lsc) {
 
         if (lsc->stream_count <= 0) {
             LSC_CallStatFunc();
-            lsc->state = 1;
+            lsc->state = LSC_STATUS_WAIT;
         }
 
         if (lsc->loop == 1) {
@@ -82,25 +83,25 @@ static inline void lsc_StatWait(LSCObject *lsc) {
         lsc->reading = 1;
     }
 
-    info->state = 1;
+    info->state = LSC_STREAM_READING;
 }
 
 void lsc_ExecHndl(LSCObject *lsc) {
     if (lsc->paused == 1) {
         return;
     }
-    if (lsc->state != 2) {
+    if (lsc->state != LSC_STATUS_READING) {
         return;
     }
     if (lsc->stream_count <= 0) {
         return;
     }
 
-    if (lsc->stream_info[lsc->read_position].state == 1) {
+    if (lsc->stream_info[lsc->read_position].state == ADXSTM_STATUS_STOP) {
         lsc_StatRead(lsc);
     }
 
-    if (lsc->stream_info[lsc->read_position].state == 2) {
+    if (lsc->stream_info[lsc->read_position].state == ADXSTM_STATUS_READING) {
         lsc_StatEnd(lsc);
     }
 

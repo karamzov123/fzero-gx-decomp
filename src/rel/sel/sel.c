@@ -1,3 +1,4 @@
+#include "game/cup.h"
 #include "game/load_command.h"
 #include "game/sound_id.h"
 #include "game/main_rel/car_flags.h"
@@ -1225,7 +1226,7 @@ void sel_course_init(void) {
         }
     }
     st2 = &race_select;
-    if (st2->cup == 5) {
+    if (st2->cup == CUP_AX) {
         while ((st2->index_in_cup == 5 && !game_progress_is_course_owned(0)) ||
                (st2->index_in_cup != 5 && !game_progress_is_course_owned(st2->index_in_cup + 1))) {
             v = st2->index_in_cup + 1;
@@ -2316,9 +2317,9 @@ void sel_record_main(void) {
     if (memcard_get_busy_slots() != 0) {
         return;
     }
-    if (((u16)code == 0 && cup == 1) || ((u16)code == 1 && cup == 2) ||
-        ((u16)code == 2 && cup == 3) || ((u16)code == 3 && cup == 4) ||
-        ((u16)code == 4 && cup == 5)) {
+    if (((u16)code == 0 && cup == CUP_RUBY) || ((u16)code == 1 && cup == CUP_SAPPHIRE) ||
+        ((u16)code == 2 && cup == CUP_EMERALD) || ((u16)code == 3 && cup == CUP_DIAMOND) ||
+        ((u16)code == 4 && cup == CUP_AX)) {
         if (memcard_get_game_card_serial(&result) != 0) {
             race_select.screen_states->show_password = 1;
         }
@@ -4673,32 +4674,32 @@ void sel_update_class_menu(RaceSelect *state) {
 /* fzgx:begin sel_is_cup_available */
 inline int sel_is_cup_available(s16 cup) {
     if ((race_select.flags & SELECT_DEBUG) != 0) {
-        if (cup == 0) {
+        if (cup == CUP_NONE) {
             return 1;
         }
-        if (cup >= 1 && cup <= 3) {
+        if (cup >= CUP_RUBY && cup <= CUP_EMERALD) {
             return 1;
         }
-        if (cup == 4) {
+        if (cup == CUP_DIAMOND) {
             if (game_progress_is_diamond_cup_unlocked() != 0) {
                 return 1;
             }
         }
-        if (cup == 5) {
+        if (cup == CUP_AX) {
             if (game_progress_is_ax_cup_unlocked(race_select.mode == RACE_MODE_GRAND_PRIX) != 0) {
                 return 1;
             }
         }
     } else {
-        if (cup >= 1 && cup <= 3) {
+        if (cup >= CUP_RUBY && cup <= CUP_EMERALD) {
             return 1;
         }
-        if (cup == 4) {
+        if (cup == CUP_DIAMOND) {
             if (game_progress_is_diamond_cup_unlocked() != 0) {
                 return 1;
             }
         }
-        if (cup == 5) {
+        if (cup == CUP_AX) {
             if (game_progress_is_ax_cup_unlocked(race_select.mode == RACE_MODE_GRAND_PRIX) != 0) {
                 return 1;
             }
@@ -4759,7 +4760,7 @@ static inline void sel_cursor_step(RaceSelect *cursor, s32 dir) {
     s32 next;
     s32 skip;
     move_ = dir;
-    if (cursor->cup == 0) {
+    if (cursor->cup == CUP_NONE) {
         /* flat list 0..0x6E, skipping locked entries */
         fmove = dir;
         next = cursor->course;
@@ -4789,7 +4790,7 @@ static inline void sel_cursor_step(RaceSelect *cursor, s32 dir) {
             if (cursor->course == -1 && move_ == 0) {
                 move_ = 1;
             }
-            if (cursor->cup == 5 &&
+            if (cursor->cup == CUP_AX &&
                 ((cursor->index_in_cup == 5 && game_progress_is_course_owned(0) == 0) ||
                  (cursor->index_in_cup != 5 && game_progress_is_course_owned(cursor->index_in_cup + 1) == 0))) {
                 skip = 1;

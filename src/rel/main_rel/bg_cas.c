@@ -356,9 +356,9 @@ static inline void bg_cas_fade_coins(void) {
     f32 rem;
     f32 t;
 
-    n = phys_get_obj_count(4);
+    n = phys_get_obj_count(PHYS_TYPE_COIN);
     for (coin_idx = 0; coin_idx < n; coin_idx++) {
-        coin = phys_get_obj(4, coin_idx);
+        coin = phys_get_obj(PHYS_TYPE_COIN, coin_idx);
         if (!phys_has_obj_flags(coin, 3)) {
             coin->age++;
         }
@@ -414,7 +414,7 @@ static inline void bg_cas_spawn_coins(s16 n) {
 
     count = 0;
     for (coin_index = count; coin_index < n; coin_index++) {
-        coin = phys_get_obj(4, coin_index);
+        coin = phys_get_obj(PHYS_TYPE_COIN, coin_index);
         if (phys_has_obj_flags(coin, 3) && count < bg_cas_coin_spawner.spawn_max && phys_count_remaining_objs(4) < bg_cas_coin_spawner.coin_max) {
             Vec3 out;
             Vec3 coin_pos_offset;
@@ -439,13 +439,13 @@ void bg_cas_update_coins(void) {
     f32 v;
     f32 base;
 
-    n = phys_get_obj_count(4);
+    n = phys_get_obj_count(PHYS_TYPE_COIN);
     {
         Vec3 up = {0.0f, 1.0f, 0.0f};
 
         base = 0.0f;
         for (coin_index = 0; coin_index < n; coin_index++) {
-            coin = phys_get_obj(4, coin_index);
+            coin = phys_get_obj(PHYS_TYPE_COIN, coin_index);
             if (phys_has_obj_flags(coin, 0x20)) {
                 v = 0.99f * coin->radius * coin->scale.x;
                 if (coin->pos.y < base + v) {
@@ -467,7 +467,7 @@ void bg_cas_update_coins(void) {
             bg_cas_coin_spawner.active = 0;
         }
 
-        n = phys_get_obj_count(4);
+        n = phys_get_obj_count(PHYS_TYPE_COIN);
         if (game_frame_count % bg_cas_coin_spawner.interval == 0) {
             bg_cas_spawn_coins(n);
         }

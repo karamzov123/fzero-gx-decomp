@@ -10,6 +10,28 @@
 
 typedef void (*DSPCallback)(void *task);
 
+/* DSPTaskInfo.state */
+enum {
+    DSP_TASK_STATE_INIT = 0,
+    DSP_TASK_STATE_RUN = 1,
+    DSP_TASK_STATE_YIELD = 2,
+    DSP_TASK_STATE_DONE = 3,
+};
+
+/* DSPTaskInfo.flags */
+#define DSP_TASK_FLAG_ATTACHED 0x1 /* in the list of tasks */
+#define DSP_TASK_FLAG_CANCEL 0x2 /* ends at its next yield */
+
+/* the mails between the task scheduler and the DSP */
+#define DSP_MAIL_INIT 0xDCD10000 /* from the DSP: the task has started */
+#define DSP_MAIL_RESUME 0xDCD10001
+#define DSP_MAIL_YIELD 0xDCD10002
+#define DSP_MAIL_DONE 0xDCD10003
+#define DSP_MAIL_REQUEST 0xDCD10004
+#define DSP_MAIL_CONTINUE 0xCDD10003 /* to the DSP: go on with the same task */
+#define DSP_MAIL_NEXT_TASK 0xCDD10001 /* the addresses of another task follow */
+#define DSP_MAIL_NO_TASK 0xCDD10002
+
 typedef struct STRUCT_DSP_TASK {
     vu32 state;
     vu32 priority;

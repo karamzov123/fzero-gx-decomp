@@ -212,7 +212,7 @@ int mfCiReqRd(void *mfci, int nsct, void *buf) {
         return 0;
     }
     if (nsct == 0) {
-        handle->status = 1;
+        handle->status = MFCI_STATUS_COMPLETE;
         return 0;
     }
 
@@ -223,13 +223,13 @@ int mfCiReqRd(void *mfci, int nsct, void *buf) {
     offset = handle->sector_position * handle->sector_length;
     length = handle->request_sectors * handle->sector_length;
     if (length == 0) {
-        handle->status = 1;
+        handle->status = MFCI_STATUS_COMPLETE;
         SVM_Unlock();
         return 0;
     }
     handle->source_offset = offset;
     handle->request_length = length;
-    handle->status = 2;
+    handle->status = MFCI_STATUS_TRANSFERRING;
 
     address = mfci_get_adr_size(handle->filename, &file_size);
     rest = file_size - handle->source_offset;
@@ -238,7 +238,7 @@ int mfCiReqRd(void *mfci, int nsct, void *buf) {
     memset((u8 *)buf + length, 0, handle->request_length - length);
     handle->transfer_length = handle->request_sectors * handle->sector_length;
     handle->sector_position += handle->request_sectors;
-    handle->status = 1;
+    handle->status = MFCI_STATUS_COMPLETE;
     SVM_Unlock();
     return handle->request_sectors;
 }

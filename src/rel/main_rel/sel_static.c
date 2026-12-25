@@ -1,3 +1,4 @@
+#include "game/shop_music.h"
 #include "game/sound_id.h"
 #include "game/flag_bit.h"
 #include "rel/main_rel/bg_lig_api.h"
@@ -1376,7 +1377,7 @@ void sels_update_course_music(s16 course) {
     s32 lab_t0;
     course_id = (s16)course;
     background_indices = background_index_by_course;
-    if ((background_indices[course_id] == 1 || background_indices[course_id] == 17) && game_progress_is_music_owned(0)) {
+    if ((background_indices[course_id] == BACKGROUND_MUT || background_indices[course_id] == BACKGROUND_COM) && game_progress_is_music_owned(MUSIC_MUTE_CITY)) {
         if (sels_is_z_pressed(&race_select)) {
             if ((sels_music_0_on = (sels_music_0_on != 1))) {
                 lab_t0 = SE_MENU_DECIDE;
@@ -1389,7 +1390,7 @@ void sels_update_course_music(s16 course) {
     } else {
         sels_music_0_on = 0;
     }
-    if (background_indices[course_id] == 4 && game_progress_is_music_owned(1)) {
+    if (background_indices[course_id] == BACKGROUND_BIG && game_progress_is_music_owned(MUSIC_BIG_BLUE)) {
         if (sels_is_z_pressed(&race_select)) {
             if ((sels_music_1_on = (sels_music_1_on != 1))) {
                 lab_t0 = SE_MENU_DECIDE;

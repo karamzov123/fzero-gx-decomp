@@ -1,3 +1,4 @@
+#include "sofdec/adx_status.h"
 #include "types.h"
 #include "msl/string.h"
 #include "sofdec/adx_basic.h"
@@ -57,7 +58,7 @@ void ADXB_ExecOneAuUlaw(AdxBasicDecoder *d) {
     u8 *input = (u8 *)dp->input;
     u16 *pcm, *left, *right;
     s32 i, count;
-    if (d->status == 1 && ADXPD_GetStat(d->expander) == 0) {
+    if (d->status == ADXB_STATUS_START && ADXPD_GetStat(d->expander) == ADXPD_STATUS_STOP) {
         d->get_write_info(d->get_write_object, &dp->write_position, &dp->room, &dp->loop_samples);
         count = dp->pcm_size - dp->write_position;
         if (count > dp->room)
@@ -78,11 +79,11 @@ void ADXB_ExecOneAuUlaw(AdxBasicDecoder *d) {
         }
         d->decoded_samples = count;
         d->decoded_data_length = count * d->channel_count;
-        d->status = 2;
+        d->status = ADXB_STATUS_DECODING;
     }
-    if (d->status == 2) {
+    if (d->status == ADXB_STATUS_DECODING) {
         d->add_write_info(d->add_write_object, d->decoded_data_length, d->decoded_samples);
-        d->status = 3;
+        d->status = ADXB_STATUS_DONE;
     }
 }
 
@@ -93,7 +94,7 @@ void ADXB_ExecOneAu8(AdxBasicDecoder *d) {
     s32 i, count;
     dp = &d->decode;
     input = (u8 *)dp->input;
-    if (d->status == 1 && ADXPD_GetStat(d->expander) == 0) {
+    if (d->status == ADXB_STATUS_START && ADXPD_GetStat(d->expander) == ADXPD_STATUS_STOP) {
         d->get_write_info(d->get_write_object, &dp->write_position, &dp->room, &dp->loop_samples);
         count = dp->pcm_size - dp->write_position;
         if (count > dp->room)
@@ -114,11 +115,11 @@ void ADXB_ExecOneAu8(AdxBasicDecoder *d) {
         }
         d->decoded_samples = count;
         d->decoded_data_length = count * d->channel_count;
-        d->status = 2;
+        d->status = ADXB_STATUS_DECODING;
     }
-    if (d->status == 2) {
+    if (d->status == ADXB_STATUS_DECODING) {
         d->add_write_info(d->add_write_object, d->decoded_data_length, d->decoded_samples);
-        d->status = 3;
+        d->status = ADXB_STATUS_DONE;
     }
 }
 
@@ -130,7 +131,7 @@ void ADXB_ExecOneAu16(AdxBasicDecoder *d) {
     s32 i, count;
     dp = &d->decode;
     input = (u16 *)dp->input;
-    if (d->status == 1 && ADXPD_GetStat(d->expander) == 0) {
+    if (d->status == ADXB_STATUS_START && ADXPD_GetStat(d->expander) == ADXPD_STATUS_STOP) {
         d->get_write_info(d->get_write_object, &dp->write_position, &dp->room, &dp->loop_samples);
         count = dp->pcm_size - dp->write_position;
         if (count > dp->room)
@@ -154,11 +155,11 @@ void ADXB_ExecOneAu16(AdxBasicDecoder *d) {
         }
         d->decoded_samples = count;
         d->decoded_data_length = d->channel_count * (count * 2);
-        d->status = 2;
+        d->status = ADXB_STATUS_DECODING;
     }
-    if (d->status == 2) {
+    if (d->status == ADXB_STATUS_DECODING) {
         d->add_write_info(d->add_write_object, d->decoded_data_length, d->decoded_samples);
-        d->status = 3;
+        d->status = ADXB_STATUS_DONE;
     }
 }
 
@@ -203,7 +204,7 @@ s32 ADXB_DecodeHeaderAu(AdxBasicDecoder *d, u8 *input, s32 length) {
     d->decode.pcm_size = d->pcm_size;
     d->decode.pcm_distance = d->pcm_distance;
     d->total_decoded_samples = d->current_write_position = 0;
-    d->format_type = 4;
+    d->format_type = ADX_FORMAT_AU;
     d->codec_type = codec;
     return data_length;
 }

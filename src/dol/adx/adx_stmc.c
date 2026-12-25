@@ -1,3 +1,4 @@
+#include "sofdec/adx_status.h"
 #include "sofdec/adx_lib.h"
 #include "types.h"
 #include "msl/string.h"
@@ -13,10 +14,6 @@ typedef void (*SJErrorCallback)(void *object, int error);
 
 
 enum {
-    ADXSTM_STATUS_STOP = 1,
-    ADXSTM_STATUS_READING = 2,
-    ADXSTM_STATUS_END = 3,
-    ADXSTM_STATUS_ERROR = 4,
     ADXSTM_MAX_SECTORS = 0xFFFFF,
     ADXSTM_SECTOR_SIZE = 0x800,
     ADXSTM_NUM_OBJECTS = 40
@@ -230,7 +227,7 @@ void adxstmf_stat_exec(ADXStream *stream) {
 
     SVM_Lock();
     if (stream->read_active == 1) {
-        if (file_status == 1) {
+        if (file_status == CVFS_STATUS_COMPLETE) {
             stream->read_active = 0;
             SVM_Unlock();
 
@@ -259,7 +256,7 @@ void adxstmf_stat_exec(ADXStream *stream) {
             return;
         }
 
-        if (file_status == 3) {
+        if (file_status == CVFS_STATUS_ERROR) {
             stream->read_active = 0;
             SVM_Unlock();
             sj->interface->unget_chunk(sj, 0, &stream->request_chunk);

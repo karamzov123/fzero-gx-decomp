@@ -1,3 +1,4 @@
+#include "sofdec/adx_status.h"
 #include "types.h"
 #include "byte_order.h"
 #include "msl/string.h"
@@ -53,7 +54,7 @@ void ADXB_ExecOneWav4(AdxBasicDecoder *decoder) {
     s32 count;
     params = &decoder->decode;
     input = (const u8 *)params->input;
-    if (decoder->status == 1 && ADXPD_GetStat(decoder->expander) == 0) {
+    if (decoder->status == ADXB_STATUS_START && ADXPD_GetStat(decoder->expander) == ADXPD_STATUS_STOP) {
         decoder->get_write_info(decoder->get_write_object, &params->write_position, &params->room,
                                 &params->loop_samples);
         count = params->pcm_size - params->write_position;
@@ -78,12 +79,12 @@ void ADXB_ExecOneWav4(AdxBasicDecoder *decoder) {
         }
         decoder->decoded_samples = count;
         decoder->decoded_data_length = count * 2 * decoder->channel_count;
-        decoder->status = 2;
+        decoder->status = ADXB_STATUS_DECODING;
     }
-    if (decoder->status == 2) {
+    if (decoder->status == ADXB_STATUS_DECODING) {
         decoder->add_write_info(decoder->add_write_object, decoder->decoded_data_length,
                                 decoder->decoded_samples);
-        decoder->status = 3;
+        decoder->status = ADXB_STATUS_DONE;
     }
 }
 
@@ -97,7 +98,7 @@ void ADXB_ExecOneWav8(AdxBasicDecoder *decoder) {
     s32 count;
     params = &decoder->decode;
     input = (const u8 *)params->input;
-    if (decoder->status == 1 && ADXPD_GetStat(decoder->expander) == 0) {
+    if (decoder->status == ADXB_STATUS_START && ADXPD_GetStat(decoder->expander) == ADXPD_STATUS_STOP) {
         decoder->get_write_info(decoder->get_write_object, &params->write_position, &params->room,
                                 &params->loop_samples);
         count = params->pcm_size - params->write_position;
@@ -122,12 +123,12 @@ void ADXB_ExecOneWav8(AdxBasicDecoder *decoder) {
         }
         decoder->decoded_samples = count;
         decoder->decoded_data_length = count * decoder->channel_count;
-        decoder->status = 2;
+        decoder->status = ADXB_STATUS_DECODING;
     }
-    if (decoder->status == 2) {
+    if (decoder->status == ADXB_STATUS_DECODING) {
         decoder->add_write_info(decoder->add_write_object, decoder->decoded_data_length,
                                 decoder->decoded_samples);
-        decoder->status = 3;
+        decoder->status = ADXB_STATUS_DONE;
     }
 }
 
@@ -138,7 +139,7 @@ void ADXB_ExecOneWav16(AdxBasicDecoder *decoder) {
     s32 i;
     s32 count;
     input = decoder->decode.input;
-    if (decoder->status == 1 && ADXPD_GetStat(decoder->expander) == 0) {
+    if (decoder->status == ADXB_STATUS_START && ADXPD_GetStat(decoder->expander) == ADXPD_STATUS_STOP) {
         decoder->get_write_info(decoder->get_write_object, &decoder->decode.write_position,
                                 &decoder->decode.room, &decoder->decode.loop_samples);
         count = decoder->decode.pcm_size - decoder->decode.write_position;
@@ -164,12 +165,12 @@ void ADXB_ExecOneWav16(AdxBasicDecoder *decoder) {
         }
         decoder->decoded_samples = count;
         decoder->decoded_data_length = count * 2 * decoder->channel_count;
-        decoder->status = 2;
+        decoder->status = ADXB_STATUS_DECODING;
     }
-    if (decoder->status == 2) {
+    if (decoder->status == ADXB_STATUS_DECODING) {
         decoder->add_write_info(decoder->add_write_object, decoder->decoded_data_length,
                                 decoder->decoded_samples);
-        decoder->status = 3;
+        decoder->status = ADXB_STATUS_DONE;
     }
 }
 
@@ -201,7 +202,7 @@ s32 ADXB_DecodeHeaderWav(AdxBasicDecoder *decoder, u8 *input, s32 length) {
     decoder->decode.pcm_distance = decoder->pcm_distance;
     decoder->current_write_position = 0;
     decoder->total_decoded_samples = 0;
-    decoder->format_type = 1;
+    decoder->format_type = ADX_FORMAT_WAV;
     return local;
 }
 

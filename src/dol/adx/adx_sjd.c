@@ -1,3 +1,4 @@
+#include "sofdec/adx_status.h"
 #include "sofdec/sj.h"
 #include "sofdec/adx_lib.h"
 #include "types.h"
@@ -34,7 +35,7 @@ s32 ADXSJD_GetDefPan(AdxSjdHandle *handle, s32 channel) {
     s32 result;
     s32 ainf_length, default_pan;
     ainf_length = ADXB_GetAinfLen(handle->decoder);
-    if (ainf_length > 0 && (handle->status == 2 || handle->status == 3)) {
+    if (ainf_length > 0 && (handle->status == ADXSJD_STATUS_DECODING || handle->status == ADXSJD_STATUS_INPUT_END)) {
         default_pan = ADXB_GetDefPan(handle->decoder, channel);
         result = default_pan;
     } else {
@@ -47,7 +48,7 @@ s32 ADXSJD_GetDefOutVol(AdxSjdHandle *handle) {
     s32 result;
     s32 ainf_length, default_volume;
     ainf_length = ADXB_GetAinfLen(handle->decoder);
-    if (ainf_length > 0 && (handle->status == 2 || handle->status == 3)) {
+    if (ainf_length > 0 && (handle->status == ADXSJD_STATUS_DECODING || handle->status == ADXSJD_STATUS_INPUT_END)) {
         default_volume = ADXB_GetDefOutVol(handle->decoder);
         result = default_volume;
     } else {
@@ -187,20 +188,20 @@ static inline void adxsjd_rawexec_end(AdxSjdHandle *handle) {
 static inline void adxsjd_decode(AdxSjdHandle *handle) {
     AdxBasicDecoder *decoder;
 
-    if (handle->status == 2) {
+    if (handle->status == ADXSJD_STATUS_DECODING) {
         decoder = handle->decoder;
-        if (ADXB_GetStat(decoder) == 0) {
+        if (ADXB_GetStat(decoder) == ADXB_STATUS_STOP) {
             adxsjd_decexec_start(handle);
         }
         ADXB_ExecHndl(decoder);
-        if (ADXB_GetStat(decoder) == 3) {
+        if (ADXB_GetStat(decoder) == ADXB_STATUS_DONE) {
             adxsjd_decexec_end(handle);
         }
-        if (decoder->format_type == 10 || decoder->format_type == 20 ||
+        if (decoder->format_type == ADX_FORMAT_AHX || decoder->format_type == 20 ||
             decoder->format_type == 11 || decoder->format_type == 15) {
             adxsjd_rawexec_end(handle);
         }
-    } else if (handle->status == 1) {
+    } else if (handle->status == ADXSJD_STATUS_HEADER) {
         adxsjd_decode_prep(handle);
     }
 }
@@ -238,19 +239,19 @@ void adxsjd_decexec_start(AdxSjdHandle *handle) {
     }
     if (handle->wait_for_input == 1) {
         if (input_stream->interface->get_num_data(input_stream, 1) == 0) {
-            handle->status = 3;
+            handle->status = ADXSJD_STATUS_INPUT_END;
             return;
         }
     }
     input_stream->interface->get_chunk(input_stream, 1, 0x7FFFFFFF, &handle->input_chunk);
-    if (ADXB_GetFormat(decoder) == 0 && handle->input_chunk.len >= 2 &&
+    if (ADXB_GetFormat(decoder) == ADX_FORMAT_ADX && handle->input_chunk.len >= 2 &&
         (u16)BE_S16(*(s16 *)handle->input_chunk.data) == 0x8001) {
-        handle->status = 3;
+        handle->status = ADXSJD_STATUS_INPUT_END;
         input_stream->interface->unget_chunk(input_stream, 1, &handle->input_chunk);
         return;
     }
     if (handle->decode_position >= ADXB_GetTotalNumSmpl(handle->decoder)) {
-        handle->status = 3;
+        handle->status = ADXSJD_STATUS_INPUT_END;
         input_stream->interface->unget_chunk(input_stream, 1, &handle->input_chunk);
         return;
     }
@@ -263,7 +264,7 @@ void adxsjd_decexec_start(AdxSjdHandle *handle) {
         input_stream->interface->unget_chunk(input_stream, 1, &handle->input_chunk);
         return;
     }
-    if (ADXB_GetFormat(decoder) == 0xA) {
+    if (ADXB_GetFormat(decoder) == ADX_FORMAT_AHX) {
         input_stream->interface->unget_chunk(input_stream, 1, &handle->input_chunk);
     }
     ADXB_EntryData(decoder, handle->input_chunk.data, handle->input_chunk.len);
@@ -318,30 +319,30 @@ void adxsjd_decode_prep(AdxSjdHandle *adxt) {
     if (hdrlen < 0) {
         sj->interface->unget_chunk(sj, 1, &ck);
         ADXERR_CallErrFunc2("E03010901 ADXB_DecodeHeader: ", "Can not decode this file format.");
-        adxt->status = 4;
+        adxt->status = ADXSJD_STATUS_ERROR;
         return;
     }
     adxt->header_length = hdrlen;
-    if (ADXB_GetFormat(adxb) == 4) {
+    if (ADXB_GetFormat(adxb) == ADX_FORMAT_AU) {
         adxt->wait_for_input = 1;
     }
-    if (ADXB_GetFormat(adxb) == 2) {
+    if (ADXB_GetFormat(adxb) == ADX_FORMAT_SPSD) {
         memcpy(adxt->spsd_info, ck.data, (ck.len < 0x40) ? ck.len : 0x40);
     }
     fmt = ADXB_GetFormat(adxb);
-    if (fmt == 10 || fmt == 11 || fmt == 20 || fmt == 15) {
+    if (fmt == ADX_FORMAT_AHX || fmt == 11 || fmt == 20 || fmt == 15) {
         sj->interface->unget_chunk(sj, 1, &ck);
     } else {
         SJ_SplitChunk(&ck, hdrlen, &ck, &ck2);
         sj->interface->put_chunk(sj, 0, &ck);
         sj->interface->unget_chunk(sj, 1, &ck2);
     }
-    adxt->status = 2;
+    adxt->status = ADXSJD_STATUS_DECODING;
 }
 
 void ADXSJD_Stop(AdxSjdHandle *handle) {
     ADXB_Stop(handle->decoder);
-    handle->status = 0;
+    handle->status = ADXSJD_STATUS_STOP;
 }
 
 void ADXSJD_Start(AdxSjdHandle *handle) {
@@ -354,7 +355,7 @@ void ADXSJD_Start(AdxSjdHandle *handle) {
     handle->trap_count = 0;
     handle->trap_data_length = 0;
     handle->wait_for_input = 0;
-    handle->status = 1;
+    handle->status = ADXSJD_STATUS_HEADER;
 }
 
 // ADXSJD_TermSupply: empty in retail (single blr).
@@ -420,7 +421,7 @@ AdxSjdHandle *ADXSJD_Create(SJ *input, s32 channel_count, SJ **output) {
     for (index = 0; index < channel_count; index++) {
         handle->output[index] = output[index];
     }
-    handle->status = 0;
+    handle->status = ADXSJD_STATUS_STOP;
     handle->header_length = 0;
     handle->decoded_samples = 0;
     handle->decoded_data_length = 0;

@@ -1,3 +1,4 @@
+#include "sofdec/adx_status.h"
 #include "sofdec/lsc.h"
 #include "types.h"
 #include "byte_order.h"
@@ -7,12 +8,6 @@
 
 enum {
     ADXT_MAX_HANDLES = 16,
-    ADXT_STATUS_STOP = 0,
-    ADXT_STATUS_DECODING_HEADER = 1,
-    ADXT_STATUS_BUFFERING = 2,
-    ADXT_STATUS_PLAYING = 3,
-    ADXT_STATUS_DRAINING = 4,
-    ADXT_STATUS_PLAY_END = 5,
     ADXT_STREAM_TYPE_MEMORY = 2,
     ADXT_STREAM_TYPE_SJ = 3,
     ADXT_STREAM_TYPE_LINKED = 4,
@@ -412,7 +407,7 @@ int ADXT_GetNumChan(ADXTHandle *adxt) {
         ADXERR_CallErrFunc1(adxt_get_channels_error);
         return -1;
     }
-    if (adxt->status >= 2) {
+    if (adxt->status >= ADXT_STATUS_BUFFERING) {
         return ADXSJD_GetNumChan(adxt->decoder);
     }
     return 0;
@@ -423,7 +418,7 @@ int ADXT_GetSfreq(ADXTHandle *adxt) {
         ADXERR_CallErrFunc1(adxt_get_frequency_error);
         return -1;
     }
-    if (adxt->status >= 2) {
+    if (adxt->status >= ADXT_STATUS_BUFFERING) {
         return ADXSJD_GetSfreq(adxt->decoder);
     }
     return 0;
@@ -437,7 +432,7 @@ s32 ADXT_GetNumSmpl(ADXTHandle *adxt) {
         ADXERR_CallErrFunc1("E02080817 ADXT_GetNumSmpl: parameter error");
         return -1;
     }
-    if (adxt->status >= 2) {
+    if (adxt->status >= ADXT_STATUS_BUFFERING) {
         return ADXSJD_GetTotalNumSmpl(adxt->decoder);
     }
     return 0;
@@ -468,12 +463,12 @@ static inline s32 adxt_GetNumSmplObuf(ADXTHandle *handle) {
 
 static inline void adxt_GetTimeSub(ADXTHandle *handle, s32 *count, s32 *scale) {
     s32 status = handle->status;
-    if (status == 3 || status == 4) {
+    if (status == ADXT_STATUS_PLAYING || status == ADXT_STATUS_DRAINING) {
         s32 decoded;
         *scale = ADXSJD_GetSfreq(handle->decoder);
         decoded = ADXSJD_GetDecNumSmpl(handle->decoder);
         *count = handle->linked_decoded_samples + (decoded - (ADXRNA_GetNumData(handle->rna) + adxt_GetNumSmplObuf(handle)));
-    } else if (status == 5) {
+    } else if (status == ADXT_STATUS_PLAY_END) {
         *count = ADXSJD_GetTotalNumSmpl(handle->decoder);
         *scale = ADXSJD_GetSfreq(handle->decoder);
         *count = *count * (16 / ADXSJD_GetOutBps(handle->decoder));
@@ -501,7 +496,7 @@ void ADXT_GetTime(ADXTHandle *handle, s32 *count, s32 *scale) {
     }
     adxt_time_diff = 0.0f;
     status = handle->status;
-    if (status == 3 || status == 4) {
+    if (status == ADXT_STATUS_PLAYING || status == ADXT_STATUS_DRAINING) {
         if (handle->paused == 0) {
             *count = handle->playback_time + (adxt_vsync_cnt - handle->playback_start_vsync) * 100;
         } else {
@@ -521,7 +516,7 @@ void ADXT_GetTime(ADXTHandle *handle, s32 *count, s32 *scale) {
             handle->playback_time = (adxt_time_unit * ((f32)now_count / now_scale));
             handle->playback_start_vsync = adxt_vsync_cnt;
         }
-    } else if (status == 5) {
+    } else if (status == ADXT_STATUS_PLAY_END) {
         now_count = ADXSJD_GetTotalNumSmpl(handle->decoder);
         now_scale = ADXSJD_GetSfreq(handle->decoder);
         now_count = now_count * (16 / ADXSJD_GetOutBps(handle->decoder));

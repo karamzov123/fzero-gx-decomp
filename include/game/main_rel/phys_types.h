@@ -72,6 +72,12 @@ enum {
     PHYS_TYPE_ETANK,
 };
 
+/* PhysObj.shape, for collisions */
+enum {
+    PHYS_SHAPE_SPHERE,
+    PHYS_SHAPE_CYLINDER,
+};
+
 /* One 0x1A8-byte entry of the six physics tables at phys_pylon_objs. Every phys.c view of it (the
  * collision, landing, hit and debug blocks) is this record. */
 typedef struct PhysObj {

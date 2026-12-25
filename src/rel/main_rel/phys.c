@@ -497,14 +497,14 @@ void phys_draw_obj(PhysObj *obj) {
     if ((obj->flags & PHYS_COLI_DISP) != 0) {
         mathutil_mtxA_from_mtxB_mult_right(obj->mtx);
         switch (obj->shape) {
-        case 1:
+        case PHYS_SHAPE_CYLINDER:
             radius = obj->cylinder_radius;
             mathutil_mtxA_scale_xyz(radius, obj->cylinder_height, radius);
             gxutil_load_pos_nrm_mtxA();
             objput_set_alpha(0.5f);
             objput_draw_model_immediate(common_models->entries[3].model);
             break;
-        case 0:
+        case PHYS_SHAPE_SPHERE:
         default:
             mathutil_mtxA_scale_uniform(obj->radius);
             gxutil_load_pos_nrm_mtxA();
@@ -725,7 +725,7 @@ void phys_land_to_stand(PhysObj *obj, Vec3 *dir) {
         return;
     }
     switch (obj->shape) {
-    case 1:
+    case PHYS_SHAPE_CYLINDER:
         if ((obj->flags & PHYS_OUTOF_CLIP) != 0) {
             Vec3 axisA = { 0.0f, 1.0f, 0.0f };
             Vec3 axisB = { 1.0f, 0.0f, 0.0f };
@@ -1343,7 +1343,7 @@ s32 phys_collide_stage(PhysObj *obj) {
     obj->sects[0] = coli_find_nearest_sect(&cur, &info);
     obj->sects[1] = obj->sects[2] = obj->sects[3] = obj->sects[0];
     switch (obj->shape) {
-    case 1:
+    case PHYS_SHAPE_CYLINDER:
         if (obj->sects[0] >= 0 &&
             coli_sweep_course(&cur, &prev, &t, &hit_normal, 1, &obj->sects[0],
                        stcoli_data->segments[obj->sects[0]].checkpoint_count, 0, 0, 0) != 0) {
@@ -1366,7 +1366,7 @@ s32 phys_collide_stage(PhysObj *obj) {
             phys_bounce_obj(obj, &obj->stage_hit_normal, 0.05f * obj->restitution);
         }
         break;
-    case 0:
+    case PHYS_SHAPE_SPHERE:
     default:
         if (obj->sects[0] >= 0 &&
             coli_sweep_course(&cur, &prev, &t, &hit_normal, 5, &obj->sects[0],
@@ -1592,7 +1592,7 @@ void phys_find_obj_placed_objects(PhysObj *obj) {
     work = current_background.work;
     if ((obj->flags & PHYS_OBEY_BG_OP) != 0) {
         switch (background_index_by_course[stage_get_course_id()]) {
-        case 1:
+        case BACKGROUND_MUT:
             switch (obj->type) {
             case PHYS_TYPE_FLAG0:
                 result = (work)->pod_object;
@@ -1602,9 +1602,9 @@ void phys_find_obj_placed_objects(PhysObj *obj) {
                 break;
             }
             break;
-        case 13:
+        case BACKGROUND_CAS:
             switch (obj->type) {
-            case 4:
+            case PHYS_TYPE_COIN:
                 result = ((BgCasWork *)work)->coin_object;
                 break;
             default:
@@ -1612,9 +1612,9 @@ void phys_find_obj_placed_objects(PhysObj *obj) {
                 break;
             }
             break;
-        case 6:
+        case BACKGROUND_LIG:
             switch (obj->type) {
-            case 5:
+            case PHYS_TYPE_ETANK:
                 result = ((BgLigWork *)work)->object_index;
                 break;
             default:
@@ -1628,10 +1628,10 @@ void phys_find_obj_placed_objects(PhysObj *obj) {
         }
         if (result == -1) {
             switch (obj->type) {
-            case 1:
+            case PHYS_TYPE_FLAG0:
                 result = bg_common_marker_object_ids[0];
                 break;
-            case 5:
+            case PHYS_TYPE_ETANK:
                 result = bg_common_marker_object_ids[1];
                 break;
             default:
@@ -1645,7 +1645,7 @@ void phys_find_obj_placed_objects(PhysObj *obj) {
             obj->extra_placed_object_indices[2] = -1;
             obj->extra_placed_object_indices[3] = -1;
             switch (obj->type) {
-            case 5:
+            case PHYS_TYPE_ETANK:
                 strcpy(buf, "LIGS_ENEBALL01");
                 for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { result = i; break; } } ;
                 strcpy(buf, "LIGS_ENERING01_A_LOD");
@@ -1655,7 +1655,7 @@ void phys_find_obj_placed_objects(PhysObj *obj) {
                 strcpy(buf, "LIGS_ENERING03_A_LOD");
                 for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[2] = i; break; } } ;
                 break;
-            case 1:
+            case PHYS_TYPE_FLAG0:
                 strcpy(buf, "POD");
                 for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { result = i; break; } } ;
                 strcpy(buf, "ENELING01");
@@ -1665,7 +1665,7 @@ void phys_find_obj_placed_objects(PhysObj *obj) {
                 strcpy(buf, "ENEFLASH01");
                 for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[2] = i; break; } } ;
                 break;
-            case 4:
+            case PHYS_TYPE_COIN:
                 strcpy(buf, "COIN");
                 for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { result = i; break; } } ;
                 break;
@@ -1677,7 +1677,7 @@ void phys_find_obj_placed_objects(PhysObj *obj) {
             obj->placed_object_index = result;
             entry = &stcoli_data->objects[obj->placed_object_index];
             switch (obj->type) {
-            case 4:
+            case PHYS_TYPE_COIN:
                 entry->models->flags |= 0x20;
                 break;
             }
@@ -1961,10 +1961,10 @@ void phys_copy_placements(void) {
     mem_util_set(counts, 0, sizeof(counts));
     rec = stcoli_data->spawns;
     for (i = 0; i < n; i++, rec++) {
-        if (rec->flags & 0x40000000) {
-            type = 1;
-        } else if (rec->flags & 0x80000000) {
-            type = 5;
+        if (rec->flags & SPAWN_FLAG0) {
+            type = PHYS_TYPE_FLAG0;
+        } else if (rec->flags & SPAWN_ETANK) {
+            type = PHYS_TYPE_ETANK;
         } else {
             continue;
         }
@@ -1987,7 +1987,7 @@ void phys_copy_placements(void) {
             group = (mode_current == MD_STORY) ? (u8)story_progress.difficulty : 0;
             for (j = 0; j < stcoli_data->story_object_count; j++, story++) {
                 if ((story->group & 0xFU) == group) {
-                    obj = phys_get_obj(1, counts[1]);
+                    obj = phys_get_obj(PHYS_TYPE_FLAG0, counts[1]);
                     mem_util_copy(&obj->pos, &story->pos, 12);
                     mem_util_copy(&obj->prev_pos, &story->pos, 12);
                     mem_util_copy(&obj->scale, &story->scale, 12);
@@ -2001,7 +2001,7 @@ void phys_copy_placements(void) {
         } else {
             mathutil_mtxA_push();
             for (k = 0; k < stcoli_data->story_object_count; k++, story++) {
-                obj = phys_get_obj(2, k);
+                obj = phys_get_obj(PHYS_TYPE_ROCK, k);
                 curves = story->anim;
                 obj->placed_object_index = story->group;
                 obj->curve_frame = -story->delay * 20;
@@ -2080,9 +2080,9 @@ static inline void phys_hide_casino_coins(void) {
     s16 i;
 
     switch (background_index_by_course[stage_get_course_id()]) {
-    case 13:
-        for (i = 0; i < phys_get_obj_count(4); i++) {
-            phys_set_obj_flags(phys_get_obj(4, i), 3);
+    case BACKGROUND_CAS:
+        for (i = 0; i < phys_get_obj_count(PHYS_TYPE_COIN); i++) {
+            phys_set_obj_flags(phys_get_obj(PHYS_TYPE_COIN, i), 3);
         }
         break;
     }
@@ -2098,7 +2098,7 @@ static inline void phys_count_etank_placements(void) {
     phys_etank_count = i = 0;
     trigger = stcoli_data->spawns;
     for (; i < n; i++, trigger++) {
-        if (trigger->flags & 0x80000000) {
+        if (trigger->flags & SPAWN_ETANK) {
             phys_etank_count++;
         }
     }
@@ -2127,7 +2127,7 @@ static inline s32 phys_count_story_placements(void) {
 
 void phys_init(void) {
     switch (background_index_by_course[stage_get_course_id()]) {
-    case 13:
+    case BACKGROUND_CAS:
         phys_coin_count = bg_cas_get_coin_spawner()->coin_max;
         break;
     }
@@ -2145,7 +2145,7 @@ void phys_init(void) {
     phys_init_all();
     phys_place_objs_on_stage();
     phys_hide_casino_coins();
-    if (phys_get_obj_count(2) != 0) {
+    if (phys_get_obj_count(PHYS_TYPE_ROCK) != 0) {
         phys_init_shadow_view(320.0f, 224.0f);
         phys_shadow.flags |= 0x80000000;
     } else {
@@ -2696,17 +2696,17 @@ static void phys_print_vec(const char *name, Vec3 *v, void (*fmt)(const char *, 
 s16 phys_get_obj_count(s16 type) {
 
     switch (type) {
-    case 0:
+    case PHYS_TYPE_PYLON:
         return phys_pylon_count;
-    case 1:
+    case PHYS_TYPE_FLAG0:
         return phys_flag0_count;
-    case 2:
+    case PHYS_TYPE_ROCK:
         return phys_rock_count;
-    case 3:
+    case PHYS_TYPE_SROCK:
         return phys_srock_count;
-    case 4:
+    case PHYS_TYPE_COIN:
         return phys_coin_count;
-    case 5:
+    case PHYS_TYPE_ETANK:
         return phys_etank_count;
     default:
         return -1;
@@ -2716,17 +2716,17 @@ s16 phys_get_obj_count(s16 type) {
 PhysObj *phys_get_obj(s16 type, s16 index) {
 
     switch (type) {
-    case 0:
+    case PHYS_TYPE_PYLON:
         return &phys_pylon_objs[index];
-    case 1:
+    case PHYS_TYPE_FLAG0:
         return &phys_flag0_objs[index];
-    case 2:
+    case PHYS_TYPE_ROCK:
         return &phys_rock_objs[index];
-    case 3:
+    case PHYS_TYPE_SROCK:
         return &phys_srock_objs[index];
-    case 4:
+    case PHYS_TYPE_COIN:
         return &phys_coin_objs[index];
-    case 5:
+    case PHYS_TYPE_ETANK:
         return &phys_etank_objs[index];
     default:
         return 0;

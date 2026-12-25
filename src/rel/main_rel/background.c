@@ -1837,7 +1837,7 @@ void background_setup_view(void) {
         target = -1;
     }
     underwater = 0;
-    if (current_background.index == 4) {
+    if (current_background.index == BACKGROUND_BIG) {
         mathutil_mtxA_push();
         mathutil_mtxA_from_mtxB();
         mathutil_mtxA_rigid_inv_tf_origin(&eye);
@@ -1902,7 +1902,7 @@ void background_setup_view(void) {
             background_last_draw_areas[slot] = group;
         }
         draw_mask = coli_get_draw_area_flags(&pos, 0x7FFFFFFF);
-        if (current_background.index == 4) {
+        if (current_background.index == BACKGROUND_BIG) {
             if (stage_get_course_id() == COURSE_ORDEAL) {
                 draw_mask &= 0x7FFFFFF9;
                 draw_mask |= underwater ? 4 : 2;

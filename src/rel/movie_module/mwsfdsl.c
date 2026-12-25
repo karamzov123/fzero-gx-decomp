@@ -1,3 +1,4 @@
+#include "sofdec/adx_status.h"
 #include "sofdec/mwsfd.h"
 #include "sofdec/lsc.h"
 #include "sofdec/sfd_lib.h"
@@ -142,7 +143,7 @@ const char *mwPlyGetSlFname(MwsPlayer *player, int index) {
 }
 
 int MWSFLSC_IsFsStatErr(LSCObject *loader) {
-    return LSC_GetStat(loader) == 3;
+    return LSC_GetStat(loader) == LSC_STATUS_ERROR;
 }
 
 void MWSFLSC_SetFlowLimit(MwsPlayer *player, int limit) {

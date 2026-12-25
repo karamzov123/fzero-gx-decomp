@@ -1,3 +1,4 @@
+#include "sofdec/adx_status.h"
 #include "must_match.h"
 #include "game/race_mode.h"
 #include "game/sound_id.h"
@@ -2095,7 +2096,7 @@ void sound_play_bgm_sequence(u32 sequence) {
     if (sound_streams == NULL || (u8)sequence >= 0x2D || sound_bgm_sequence_started != 0) {
         return;
     }
-    if (ADXT_GetStat(sound_streams->bgm) == 3) {
+    if (ADXT_GetStat(sound_streams->bgm) == ADXT_STATUS_PLAYING) {
         if ((u8)sequence < 0x29) {
             v = sound_bgm_sequence_ids[(u8)sequence];
         } else if ((u8)sequence == 0x29) {
@@ -2211,7 +2212,7 @@ void sound_prepare_final_lap_bgm(u8 course_id)
     if (replay_is_playing() != 0) {
         return;
     }
-    if (ADXT_GetStat(sound_streams->bgm) != 3) {
+    if (ADXT_GetStat(sound_streams->bgm) != ADXT_STATUS_PLAYING) {
         return;
     }
 
@@ -3566,14 +3567,14 @@ void sound_set_command_received(u8 value) {
 void sound_streams_pause(void) {
     if (sound_streams != 0) {
         if (sound_streams->bgm != 0 &&
-            ADXT_GetStat(sound_streams->bgm) == 3) {
+            ADXT_GetStat(sound_streams->bgm) == ADXT_STATUS_PLAYING) {
             if (ADXT_GetStatPause(sound_streams->bgm) == 0) {
                 ADXT_Pause(sound_streams->bgm, 1);
             }
         }
 
         if (sound_streams->voice != 0 &&
-            ADXT_GetStat(sound_streams->voice) == 3) {
+            ADXT_GetStat(sound_streams->voice) == ADXT_STATUS_PLAYING) {
             if (ADXT_GetStatPause(sound_streams->voice) == 0) {
                 ADXT_Pause(sound_streams->voice, 1);
             }
@@ -3597,14 +3598,14 @@ void sound_streams_pause(void) {
 void sound_streams_resume(void) {
     if (sound_streams != NULL) {
         if (sound_streams->bgm != NULL &&
-            ADXT_GetStat(sound_streams->bgm) == 3 &&
+            ADXT_GetStat(sound_streams->bgm) == ADXT_STATUS_PLAYING &&
             ADXT_GetStatPause(sound_streams->bgm) != 0) {
             ADXT_Pause(sound_streams->bgm, 0);
         }
 
         if (game_is_initialized() == 0 || sound_final_lap_bgm_is_pending == 0) {
             if (sound_streams->voice != NULL &&
-                ADXT_GetStat(sound_streams->voice) == 3 &&
+                ADXT_GetStat(sound_streams->voice) == ADXT_STATUS_PLAYING &&
                 ADXT_GetStatPause(sound_streams->voice) != 0) {
                 ADXT_Pause(sound_streams->voice, 0);
             }

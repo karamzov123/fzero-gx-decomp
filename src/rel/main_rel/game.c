@@ -1,3 +1,4 @@
+#include "game/cup.h"
 #include "game/screen_effect_mode.h"
 #include "game/machine_kinds.h"
 #include "game/result_mode.h"
@@ -4153,8 +4154,8 @@ void game_pick_rival_cars(s8 *arr, s8 start, s8 total, s32 from_select) {
         mask |= 1ULL << sels_get_stock_car(arr[i]);
     }
 
-    if ((from_select == 0 && game_race_state.mode == RACE_MODE_GRAND_PRIX && game_race_state.cup == 5) ||
-        (from_select == 1 && race_select.mode == RACE_MODE_GRAND_PRIX && race_select.cup == 5)) {
+    if ((from_select == 0 && game_race_state.mode == RACE_MODE_GRAND_PRIX && game_race_state.cup == CUP_AX) ||
+        (from_select == 1 && race_select.mode == RACE_MODE_GRAND_PRIX && race_select.cup == CUP_AX)) {
         k = start;
         for (j = 0; j < 41; j++) {
             if ((car_get_kind_flags(j) & CAR_KIND_AX) && k < total) {

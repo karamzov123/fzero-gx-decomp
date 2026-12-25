@@ -111,8 +111,8 @@ s32 DSPCheckInit(void) {
 DSPTaskInfo *DSPAddTask(DSPTaskInfo *task) {
     BOOL enabled = OSDisableInterrupts();
     __DSP_insert_task(task);
-    task->state = 0;
-    task->flags = 1;
+    task->state = DSP_TASK_STATE_INIT;
+    task->flags = DSP_TASK_FLAG_ATTACHED;
     OSRestoreInterrupts(enabled);
     if (task == __DSP_first_task) {
         __DSP_boot_task(task);
@@ -122,7 +122,7 @@ DSPTaskInfo *DSPAddTask(DSPTaskInfo *task) {
 
 DSPTaskInfo *DSPCancelTask(DSPTaskInfo *task) {
     BOOL enabled = OSDisableInterrupts();
-    task->flags |= 2;
+    task->flags |= DSP_TASK_FLAG_CANCEL;
     OSRestoreInterrupts(enabled);
     return task;
 }
@@ -138,7 +138,7 @@ DSPTaskInfo *DSPAssertTask(DSPTaskInfo *task) {
     if (task->priority < __DSP_curr_task->priority) {
         dsp_asserted_task = task;
         dsp_asserted_task_pending = 1;
-        if (__DSP_curr_task->state == 1) {
+        if (__DSP_curr_task->state == DSP_TASK_STATE_RUN) {
             BOOL inner = OSDisableInterrupts();
             __DSPRegs[5] = (__DSPRegs[5] & ~0xA8) | 2;
             OSRestoreInterrupts(inner);

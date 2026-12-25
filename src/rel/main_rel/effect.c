@@ -1,3 +1,4 @@
+#include "rel/main_rel/course_background.h"
 #include "game/game_camera.h"
 #include "rel/main_rel/coli_api.h"
 #include "dolphin/gx/GXEnum.h"
@@ -2344,7 +2345,7 @@ void effect_update_car_repair(EffectObject *effect)
         effect->color.y = (85.0f * random) / 255.0f;
         effect->color.z = 0.0f;
     }
-    if (current_background.index == 6) {
+    if (current_background.index == BACKGROUND_LIG) {
         effect->color.x *= 0.2f;
         effect->color.y *= 0.2f;
         effect->color.z *= 0.2f;
@@ -3065,7 +3066,7 @@ void effect_update_car_thunder03(EffectObject *effect) {
     effect->color.x = (255.0f * (0.5f * (1.0f + t))) / 255.0f;
     effect->color.y = (85.0f * t) / 255.0f;
     effect->color.z = 0.0f;
-    if (current_background.index == 6) {
+    if (current_background.index == BACKGROUND_LIG) {
         effect->color.x *= 0.2f;
         effect->color.y *= 0.2f;
         effect->color.z *= 0.2f;

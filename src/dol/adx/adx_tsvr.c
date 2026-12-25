@@ -1,3 +1,4 @@
+#include "sofdec/adx_status.h"
 #include "sofdec/adx_lib.h"
 #include "sofdec/lsc.h"
 #include "types.h"
@@ -7,21 +8,10 @@
 #include "sofdec/sj.h"
 
 enum {
-    ADXT_STATUS_DECODING_HEADER = 1,
-    ADXT_STATUS_BUFFERING = 2,
-    ADXT_STATUS_PLAYING = 3,
-    ADXT_STATUS_DRAINING = 4,
-    ADXT_STATUS_END = 5,
-    ADXT_STATUS_ERROR = 6,
     ADXT_STREAM_TYPE_FILE = 0,
     ADXT_STREAM_TYPE_RANGE = 1,
     ADXT_STREAM_TYPE_MEMORY = 2,
     ADXT_STREAM_TYPE_SJ = 3,
-    ADXSJD_STATUS_HEADER_READY = 2,
-    ADXSJD_STATUS_INPUT_END = 3,
-    ADXSTM_STATUS_READING = 2,
-    ADXSTM_STATUS_END = 3,
-    ADXSTM_STATUS_ERROR = 4,
     ADXT_SECTOR_SIZE = 0x800,
     ADXT_MIN_PLAY_DATA = 0x40
 };
@@ -106,7 +96,7 @@ static inline void adxt_stat_decend(ADXTHandle *adxt, u32 *g) {
     g[0] = ADXRNA_GetNumData(adxt->rna);
     if (ADXRNA_GetNumData(adxt->rna) <= 0) {
         ADXRNA_SetPlaySw(adxt->rna, 0);
-        adxt->status = ADXT_STATUS_END;
+        adxt->status = ADXT_STATUS_PLAY_END;
     }
 }
 
@@ -127,7 +117,7 @@ void ADXT_ExecHndl(ADXTHandle *adxt) {
         }
 
         if (adxt->stream != NULL) {
-            if (ADXT_GetStat(adxt) != 0) {
+            if (ADXT_GetStat(adxt) != ADXT_STATUS_STOP) {
                 switch (adxt->stream_type) {
                 case ADXT_STREAM_TYPE_FILE:
                 case ADXT_STREAM_TYPE_RANGE:
@@ -150,7 +140,7 @@ void ADXT_ExecHndl(ADXTHandle *adxt) {
             }
         }
         if (adxt->linked_stream_controller != NULL) {
-            if (LSC_GetStat(adxt->linked_stream_controller) == 3) {
+            if (LSC_GetStat(adxt->linked_stream_controller) == LSC_STATUS_ERROR) {
                 adxt->error_code = -1;
                 adxt->status = ADXT_STATUS_ERROR;
             }
@@ -187,7 +177,7 @@ void adxt_stat_decinfo(ADXTHandle *adxt) {
                     adxt->pending_offset_sectors, adxt->pending_file_sectors);
         adxt->pending_stream_start = 0;
     }
-    if (ADXSJD_GetStat(sjd) != 2) {
+    if (ADXSJD_GetStat(sjd) != ADXSJD_STATUS_DECODING) {
         return;
     }
     nch = ADXSJD_GetNumChan(sjd);
@@ -259,7 +249,7 @@ void adxt_stat_decinfo(ADXTHandle *adxt) {
         ADXRNA_SetStmHdInfo(adxt->rna, spsd_info);
     }
     ADXRNA_SetTransSw(adxt->rna, 1);
-    adxt->status = 2;
+    adxt->status = ADXT_STATUS_BUFFERING;
 }
 
 void adxt_nlp_trap_entry(void *object) {
@@ -319,7 +309,7 @@ void adxt_nlp_trap_entry(void *object) {
     ADXSJD_Stop(decoder);
     ADXSJD_Start(decoder);
     ADXSJD_ExecHndl(decoder);
-    if (ADXSJD_GetStat(decoder) != 2) {
+    if (ADXSJD_GetStat(decoder) != ADXSJD_STATUS_DECODING) {
         handle->link_enabled = 0;
         return;
     }

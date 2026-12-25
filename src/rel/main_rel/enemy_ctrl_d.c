@@ -176,8 +176,8 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
         cpu_pedals(ai, 0.0f, 1.0f);
         ai->line_slack = 0.0f;
         ai->lateral = -0.1f;
-        for (i = 0; i < phys_get_obj_count(2); i++) {
-            obj = phys_get_obj(2, i);
+        for (i = 0; i < phys_get_obj_count(PHYS_TYPE_ROCK); i++) {
+            obj = phys_get_obj(PHYS_TYPE_ROCK, i);
             psvec_scale(phys_get_obj_vel_ptr(obj), 2.0f, &ofs);
             psvec_add(phys_get_obj_pos_ptr(obj), &ofs, &pt);
             pt.y = 1e-5f + base.y;

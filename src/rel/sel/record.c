@@ -1,3 +1,4 @@
+#include "game/cup.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
@@ -123,7 +124,7 @@ void record_init(void) {
 
     for (i = 0; i < 6; i++) {
         course = sels_get_cup_course(state->cup, i);
-        if (state->cup == 5) {
+        if (state->cup == CUP_AX) {
             if ((i == 5 && game_progress_is_course_owned(0) == 0) || (i != 5 && game_progress_is_course_owned(i + 1) == 0)) {
                 course = -1;
             }

@@ -1,3 +1,4 @@
+#include "sofdec/adx_status.h"
 #include "sofdec/adx_lib.h"
 #include "types.h"
 #include "msl/string.h"
@@ -151,7 +152,7 @@ void LSC_ExecServer(void) {
 static inline void lsc_ResetEntries(LSCObject *lsc) {
     if (lsc == NULL) {
         LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
-    } else if (lsc->state == 0) {
+    } else if (lsc->state == LSC_STATUS_STOP) {
         lsc->write_position = 0;
         lsc->read_position = 0;
         lsc->stream_count = 0;
@@ -163,8 +164,8 @@ void LSC_Stop(LSCObject *lsc) {
         LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
         return;
     }
-    if (lsc->state != 0) {
-        lsc->state = 0;
+    if (lsc->state != LSC_STATUS_STOP) {
+        lsc->state = LSC_STATUS_STOP;
         if (lsc->stream != NULL && lsc->reading == 1) {
             ADXSTM_Stop(lsc->stream);
             lsc->reading = 0;
@@ -183,13 +184,13 @@ void LSC_Start(LSCObject *lsc) {
         return;
     }
     LSC_LockCrs(&critical_state);
-    if (lsc->state != 0) {
+    if (lsc->state != LSC_STATUS_STOP) {
         LSC_Stop(lsc);
     }
     if (lsc->stream_count > 0) {
-        lsc->state = 2;
+        lsc->state = LSC_STATUS_READING;
     } else {
-        lsc->state = 1;
+        lsc->state = LSC_STATUS_WAIT;
     }
     LSC_UnlockCrs(&critical_state);
 }
@@ -231,13 +232,13 @@ s32 LSC_EntryFileRange(LSCObject *lsc, const char *filename, void *directory, s3
     info->offset = offset;
     info->sector_count = sector_count;
     info->directory = directory;
-    info->state = 0;
+    info->state = LSC_STREAM_WAIT;
     info->read_sectors = 0;
 
     lsc->stream_count++;
     lsc->write_position = (lsc->write_position + 1) % 16;
-    if (lsc->state == 1) {
-        lsc->state = 2;
+    if (lsc->state == LSC_STATUS_WAIT) {
+        lsc->state = LSC_STATUS_READING;
     }
     return stream_id;
 }
@@ -288,7 +289,7 @@ LSCObject *LSC_Create(SJ *sj) {
         LSC_CallErrFunc("E0002: Not enough instance (LSC_Create)\n");
     } else {
         lsc->sj = sj;
-        lsc->state = 0;
+        lsc->state = LSC_STATUS_STOP;
         lsc->buffer_size = sj->interface->get_num_data(sj, 0) + sj->interface->get_num_data(sj, 1);
         lsc->minimum_buffer_size = lsc->buffer_size * 8 / 10;
         for (i = 0; i < LSC_MAX_STREAMS; i++) {

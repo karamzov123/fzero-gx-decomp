@@ -1,3 +1,4 @@
+#include "game/shop_music.h"
 #include "game/load_command.h"
 #include "game/sound_id.h"
 #include "game/sprite_flags.h"
@@ -982,13 +983,13 @@ void live_camera_init_bgm_select(void) {
     live_camera_bgm_ids[n] = 41;
     sprintf(live_camera_bgm_titles[n], live_camera_str_brain_cleaner);
     live_camera_bgm_choice = live_camera_bgm_num++;
-    if (game_progress_is_music_owned(0)) {
+    if (game_progress_is_music_owned(MUSIC_MUTE_CITY)) {
         n = live_camera_bgm_num;
         live_camera_bgm_ids[n] = 42;
         sprintf(live_camera_bgm_titles[n], live_camera_str_mute_city_cover);
         live_camera_bgm_num++;
     }
-    if (game_progress_is_music_owned(1)) {
+    if (game_progress_is_music_owned(MUSIC_BIG_BLUE)) {
         n = live_camera_bgm_num;
         live_camera_bgm_ids[n] = 43;
         sprintf(live_camera_bgm_titles[n], live_camera_str_big_blue_cover);

@@ -1,3 +1,5 @@
+#include "game/shop_music.h"
+#include "game/cup.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
@@ -4349,7 +4351,7 @@ void sels_disp_next_course(u8 course) {
             }
         }
         idx = sels_get_cup_course(group, i);
-        if (race_select.cup == 0) {
+        if (race_select.cup == CUP_NONE) {
             idx = race_select.course;
         }
         icon = background_venue_ids[background_index_by_course[idx]];
@@ -6098,8 +6100,8 @@ void sels_disp_course_music_toggle(u8 course) {
     }
     table = background_index_by_course;
     idx = course;
-    if (table[idx] == 1 || table[idx] == 17) {
-        if (game_progress_is_music_owned(0)) {
+    if (table[idx] == BACKGROUND_MUT || table[idx] == BACKGROUND_COM) {
+        if (game_progress_is_music_owned(MUSIC_MUTE_CITY)) {
             owned = 1;
             if (sels_music_0_on == 1) {
                 on = 1;
@@ -6108,8 +6110,8 @@ void sels_disp_course_music_toggle(u8 course) {
             }
         }
     }
-    if (table[idx] == 4) {
-        if (game_progress_is_music_owned(1)) {
+    if (table[idx] == BACKGROUND_BIG) {
+        if (game_progress_is_music_owned(MUSIC_BIG_BLUE)) {
             owned = 1;
             if (sels_music_1_on == 1) {
                 on = 1;

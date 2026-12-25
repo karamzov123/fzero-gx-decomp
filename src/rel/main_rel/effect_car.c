@@ -1,3 +1,4 @@
+#include "rel/main_rel/course_background.h"
 #include "game/sound_id.h"
 #include "game/main_rel/car_flags.h"
 #include "game/float_constants.h"
@@ -254,7 +255,7 @@ void effect_car_update(EffectObject *effect) {
     } else if (effect->per_type_int < 150.0f) {
         if (game_frame_count & 1) effect->per_type_int++;
     }
-    if (current_background.index == 10) {
+    if (current_background.index == BACKGROUND_FOR) {
         a = PPC_FABS(car_get_progress(id)->rel_xpos);
         intensity = effect_car_clamp(0.0f, 10.0f, (a / 2.0f) - 8.0f);
         bits = coli_get_trigger_area_flags(&effect->pos,0x1f8);
@@ -265,7 +266,7 @@ void effect_car_update(EffectObject *effect) {
         else if (bits & 128) effect_car_spawn_leaves(effect, &ground_normal,(s32)intensity);
         else if (bits & 256) effect_car_spawn_leaves(effect, &ground_normal,(s32)intensity);
     }
-    if (current_background.index == 4) {
+    if (current_background.index == BACKGROUND_BIG) {
         car_get_progress(id);
         if (coli_get_trigger_area_flags(&effect->pos,1) & 1) {
             effect_car_spawn_water_jump_ptcl(effect,&side);

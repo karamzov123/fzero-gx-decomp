@@ -4,6 +4,14 @@
 #include "sofdec/adx_basic.h"
 #include "ppc_intrinsics.h"
 
+/* AdxSjeHandle.status */
+enum {
+    ADXSJE_STATUS_STOP = 0,
+    ADXSJE_STATUS_HEADER = 1,
+    ADXSJE_STATUS_ENCODING = 2,
+    ADXSJE_STATUS_END = 3,
+};
+
 enum {
     ADXSJE_MAX_HANDLES = 8,
     ADXSJE_MAX_CHANNELS = 2,
@@ -184,13 +192,13 @@ static inline void adxsje_header_exec(AdxSjeHandle *encoder) {
     for (channel = 0; channel < encoder->channel_count; channel++) {
         adxsje_initialize_filter_coefficients(encoder, encoder->filter[channel]);
     }
-    encoder->status = 2;
+    encoder->status = ADXSJE_STATUS_ENCODING;
 }
 
 void ADXSJE_ExecHndl(AdxSjeHandle *encoder) {
-    if (encoder->status == 1) {
+    if (encoder->status == ADXSJE_STATUS_HEADER) {
         adxsje_header_exec(encoder);
-    } else if (encoder->status == 2) {
+    } else if (encoder->status == ADXSJE_STATUS_ENCODING) {
         adxsje_encode_exec(encoder);
     }
 }
@@ -212,7 +220,7 @@ void adxsje_encode_exec(AdxSjeHandle *encoder) {
         encoder->stopped = 1;
     }
     if (adxsje_write_end_code(encoder) > 0) {
-        encoder->status = 3;
+        encoder->status = ADXSJE_STATUS_END;
     }
 }
 
@@ -250,7 +258,7 @@ void ADXSJE_Start(AdxSjeHandle *encoder) {
     encoder->output_length = 0;
     encoder->sample_position = 0;
     encoder->stopped = 0;
-    encoder->status = 1;
+    encoder->status = ADXSJE_STATUS_HEADER;
 }
 
 static inline void adxsje_destroy_filter(struct AdxSjePredictorFilter *filter) {
@@ -337,7 +345,7 @@ AdxSjeHandle* ADXSJE_Create(s32 input_count, struct SJ** input, struct SJ* outpu
         encoder->input[index] = input[index];
     }
     encoder->output = output;
-    encoder->status = 0;
+    encoder->status = ADXSJE_STATUS_STOP;
     encoder->data_length = 0;
     encoder->output_length = 0;
     encoder->sample_position = 0;

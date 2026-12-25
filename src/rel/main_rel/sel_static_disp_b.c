@@ -1,3 +1,4 @@
+#include "game/cup.h"
 #include "rel/main_rel/sel_static_disp_b_api.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
@@ -308,11 +309,11 @@ void result_draw_race_mode_label(u32 unused, s32 pos_y, u32 view) {
         switch (game_race_state.mode) {
         case RACE_MODE_GRAND_PRIX:
             switch (game_race_state.cup) {
-            case RACE_MODE_GRAND_PRIX: mode = 0; break;
-            case RACE_MODE_TIME_ATTACK: mode = 1; break;
-            case RACE_MODE_PRACTICE: mode = 2; break;
-            case 4: mode = 3; break;
-            case RACE_MODE_STORY: mode = 4; break;
+            case CUP_RUBY: mode = 0; break;
+            case CUP_SAPPHIRE: mode = 1; break;
+            case CUP_EMERALD: mode = 2; break;
+            case CUP_DIAMOND: mode = 3; break;
+            case CUP_AX: mode = 4; break;
             default: mode = 0; break;
             }
             break;

@@ -1,3 +1,4 @@
+#include "game/cup.h"
 #include "game/result_mode.h"
 #include "game/sound_id.h"
 #include "game/race_state.h"
@@ -1079,7 +1080,7 @@ void result_ranking_update_input(s16 port, u8 *sel, s32 allow_sort) {
         if (dir != 0) {
             for (index += dir; index >= 0 && index <= 5; index += dir) {
                 result = sels_get_cup_course(cup, index);
-                if (cup == 5 && ((index == 5 && !game_progress_is_course_owned(0)) || (index != 5 && !game_progress_is_course_owned(index + 1)))) {
+                if (cup == CUP_AX && ((index == 5 && !game_progress_is_course_owned(0)) || (index != 5 && !game_progress_is_course_owned(index + 1)))) {
                     result = -1;
                 }
                 if (result != -1) {

@@ -1,3 +1,4 @@
+#include "sofdec/adx_status.h"
 #include "sofdec/adx_lib.h"
 #include "types.h"
 #include "msl/string.h"
@@ -8,10 +9,10 @@ s32 adxpd_odd_block;
 AdxXpnd adxpd_obj[16];
 
 void ADXPD_ExecHndl(AdxXpnd *decoder) {
-    if (decoder->status == 1) {
-        decoder->status = 2;
+    if (decoder->status == ADXPD_STATUS_START) {
+        decoder->status = ADXPD_STATUS_DECODING;
     }
-    if (decoder->status == 2) {
+    if (decoder->status == ADXPD_STATUS_DECODING) {
         if (decoder->params.channel_count == 1) {
             decoder->num_decoded_blocks = ADX_DecodeMono4(
                 decoder->params.input, decoder->params.num_blocks, decoder->params.output_left,
@@ -27,7 +28,7 @@ void ADXPD_ExecHndl(AdxXpnd *decoder) {
                 adxpd_odd_block = 1;
             }
         }
-        decoder->status = 3;
+        decoder->status = ADXPD_STATUS_DONE;
     }
 }
 
@@ -36,25 +37,25 @@ s32 ADXPD_GetNumBlk(AdxXpnd *expander) {
 }
 
 void ADXPD_Reset(AdxXpnd *expander) {
-    if (expander->status == 3) {
-        expander->status = 0;
+    if (expander->status == ADXPD_STATUS_DONE) {
+        expander->status = ADXPD_STATUS_STOP;
     }
 }
 
 void ADXPD_Stop(AdxXpnd *expander) {
-    expander->status = 0;
+    expander->status = ADXPD_STATUS_STOP;
     memset(expander->delay, 0, sizeof(expander->delay));
 }
 
 void ADXPD_Start(AdxXpnd *expander) {
-    if (expander->status == 0) {
+    if (expander->status == ADXPD_STATUS_STOP) {
         expander->num_decoded_blocks = 0;
-        expander->status = 1;
+        expander->status = ADXPD_STATUS_START;
     }
 }
 
 s32 ADXPD_EntrySte(AdxXpnd *expander, const s8 *input, s32 num_blocks, s16 *output_left, s16 *output_right) {
-    if (expander->status == 0) {
+    if (expander->status == ADXPD_STATUS_STOP) {
         expander->params.channel_count = 2;
         expander->params.input = input;
         expander->params.num_blocks = num_blocks;
@@ -66,7 +67,7 @@ s32 ADXPD_EntrySte(AdxXpnd *expander, const s8 *input, s32 num_blocks, s16 *outp
 }
 
 s32 ADXPD_EntryMono(AdxXpnd *expander, const s8 *input, s32 num_blocks, s16 *output) {
-    if (expander->status == 0) {
+    if (expander->status == ADXPD_STATUS_STOP) {
         expander->params.channel_count = 1;
         expander->params.input = input;
         expander->params.num_blocks = num_blocks;
@@ -136,7 +137,7 @@ AdxXpnd *ADXPD_Create(void) {
     decoder->used = 1;
     decoder->index = index;
     decoder->mode = 0;
-    decoder->status = 0;
+    decoder->status = ADXPD_STATUS_STOP;
     ADX_GetCoefficient(500, 44100, &decoder->coefficients[0], &decoder->coefficients[1]);
     memset(decoder->delay, 0, sizeof(decoder->delay));
     return decoder;

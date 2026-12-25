@@ -1,3 +1,5 @@
+#include "game/shop_music.h"
+#include "game/cup.h"
 #include "game/button_guide.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
@@ -1390,7 +1392,7 @@ static void sel_disp_debug_course_select(RaceSelect *select) {
         font_set_scale(0.5f, 0.7f);
         font_printf("\n\n");
         font_printf("%s", sel_menu_names[rows[select->cup]][main_language]);
-        if (select->cup == 0) {
+        if (select->cup == CUP_NONE) {
             font_printf("\n");
         } else {
             font_printf("[%d]\n", select->index_in_cup);
@@ -1514,8 +1516,8 @@ void SelCourseDisp(void *context) {
             sels_disp_message_bar(sel_get_message(5, (s16)main_language));
             break;
         case 1:
-            flag = (background_index_by_course[state->course] == 1 || background_index_by_course[state->course] == 0x11) && (game_progress_is_music_owned(0) != 0);
-            if (flag == 0 && background_index_by_course[state->course] == 4) game_progress_is_music_owned(1);
+            flag = (background_index_by_course[state->course] == BACKGROUND_MUT || background_index_by_course[state->course] == BACKGROUND_COM) && (game_progress_is_music_owned(MUSIC_MUTE_CITY) != 0);
+            if (flag == 0 && background_index_by_course[state->course] == BACKGROUND_BIG) game_progress_is_music_owned(MUSIC_BIG_BLUE);
             if (race_select.mode == RACE_MODE_TIME_ATTACK) {
                 u32 out;
                 if ((memcard_is_card_inserted(0) != 0 || memcard_is_card_inserted(1) != 0) && ghost_is_list_requested() != 0 && ghost_count_for_course() != 0) out = GUIDE_RETURN | GUIDE_ENTER | SEL_PAL(GUIDE_LOAD_GHOST, 0) | GUIDE_SELECT_GHOST;
@@ -3501,12 +3503,12 @@ void sel_disp_course_menu(RaceSelect *input, u32 draw_model) {
     race_setup = &race_select;
     selected = 0;
     has_extra_course = 0;
-    if (race_setup->cup == 5 && game_progress_is_course_owned(0) != 0) {
+    if (race_setup->cup == CUP_AX && game_progress_is_course_owned(0) != 0) {
         has_extra_course = 1;
     }
     has_sixth_course = (u32)((-has_extra_course) | has_extra_course) >> 31;
     course_count = (has_sixth_course + 5) & 0xFF;
-    if (race_setup->cup == 0) {
+    if (race_setup->cup == CUP_NONE) {
         group = 1;
         selected = 0;
     } else {
@@ -3548,7 +3550,7 @@ void sel_disp_course_menu(RaceSelect *input, u32 draw_model) {
     }
     }
     course_id = sels_get_cup_course(group, (s16)i);
-    if (race_setup->cup == 0) {
+    if (race_setup->cup == CUP_NONE) {
     course_id = race_select.course;
     }
     venue_id = background_venue_ids[background_index_by_course[course_id]];
@@ -7291,7 +7293,7 @@ s32 sel_has_record_course_in_dir(s32 direction) {
 
         while (current >= 0 && current <= 5) {
             result = sels_get_cup_course(cup, current);
-            if (cup == 5 &&
+            if (cup == CUP_AX &&
                 ((current == 5 && game_progress_is_course_owned(0) == 0) ||
                  (current != 5 && game_progress_is_course_owned((u8)(current + 1)) == 0))) {
                 result = -1;
@@ -7452,17 +7454,17 @@ void sel_disp_record_password_panel(TimeRecord *record) {
     sels_find_cup_course(sel_record_course_id, &cup, &index_in_cup);
     time_class = 0;
     switch (cup) {
-    case 3:
+    case CUP_EMERALD:
         switch (index_in_cup) {
         case 2: case 3: case 4: time_class = 1; break;
         }
         break;
-    case 4:
+    case CUP_DIAMOND:
         switch (index_in_cup) {
         case 0: case 3: time_class = 1; break;
         }
         break;
-    case 5:
+    case CUP_AX:
         switch (index_in_cup) {
         case 3: time_class = 1; break;
         case 4: time_class = 2; break;

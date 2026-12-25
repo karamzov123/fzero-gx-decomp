@@ -1,3 +1,4 @@
+#include "sofdec/adx_status.h"
 #include "sofdec/adxt.h"
 #include "sofdec/muldiv.h"
 #include "sofdec/sfd_lib.h"
@@ -255,7 +256,7 @@ static SfdSeeAudio *sfadxt_GetSeek(SfdHandle *handle, SfadxtWork *work) {
 static int sfadxt_IsDecoded(ADXTHandle *decoder) {
     int status = ADXT_GetStat(decoder);
 
-    if (status == 0 || status == 1) {
+    if (status == ADXT_STATUS_STOP || status == ADXT_STATUS_DECODING_HEADER) {
         return 0;
     }
     return 1;

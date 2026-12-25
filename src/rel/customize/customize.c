@@ -1,3 +1,4 @@
+#include "game/shop_music.h"
 #include "game/machine_kinds.h"
 #include "game/load_command.h"
 #include "game/sound_id.h"
@@ -2866,13 +2867,13 @@ void customize_apply_cmd_code(u32 value) {
         if (game_progress_is_music_in_shop(1) == 0) {
             game_progress_set_music_new(1);
         }
-        game_progress_add_music_to_shop(1);
+        game_progress_add_music_to_shop(MUSIC_BIG_BLUE);
         break;
     case 9:
         if (game_progress_is_music_in_shop(0) == 0) {
             game_progress_set_music_new(0);
         }
-        game_progress_add_music_to_shop(0);
+        game_progress_add_music_to_shop(MUSIC_MUTE_CITY);
         break;
     }
 }

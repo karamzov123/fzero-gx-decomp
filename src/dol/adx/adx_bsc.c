@@ -1,3 +1,4 @@
+#include "sofdec/adx_status.h"
 #include "sofdec/adx_lib.h"
 #include "types.h"
 #include "byte_order.h"
@@ -162,17 +163,17 @@ s16 *adxb_DefGetWr(AdxBasicDecoder *decoder, s32 *write_position, s32 *writable_
 void ADXB_ExecHndl(AdxBasicDecoder *decoder) {
     s16 format_type;
     format_type = decoder->format_type;
-    if (format_type == 0) {
+    if (format_type == ADX_FORMAT_ADX) {
         ADXB_ExecOneAdx(decoder);
-    } else if (format_type == 10) {
+    } else if (format_type == ADX_FORMAT_AHX) {
         ADXB_ExecOneAhx(decoder);
-    } else if (format_type == 2) {
+    } else if (format_type == ADX_FORMAT_SPSD) {
         ADXB_ExecOneSpsd(decoder);
-    } else if (format_type == 3) {
+    } else if (format_type == ADX_FORMAT_AIFF) {
         ADXB_ExecOneAiff(decoder);
-    } else if (format_type == 4) {
+    } else if (format_type == ADX_FORMAT_AU) {
         ADXB_ExecOneAu(decoder);
-    } else if (format_type == 1) {
+    } else if (format_type == ADX_FORMAT_WAV) {
         ADXB_ExecOneWav(decoder);
     }
 }
@@ -299,21 +300,21 @@ static inline void adxb_FinishDecode(AdxBasicDecoder *base) {
     }
     ADXPD_Reset(base->expander);
     base->add_write_info(base->add_write_object, base->decoded_data_length, base->decoded_samples);
-    base->status = 3;
+    base->status = ADXB_STATUS_DONE;
 }
 
 void ADXB_ExecOneAdx(AdxBasicDecoder *base) {
     AdxDecodeParams *params = &base->decode;
 
-    if (base->status == 1 && ADXPD_GetStat(base->expander) == 0) {
+    if (base->status == ADXB_STATUS_START && ADXPD_GetStat(base->expander) == ADXPD_STATUS_STOP) {
         base->get_write_info(base->get_write_object, &params->write_position, &params->room,
                              &params->loop_samples);
         adxb_EvokeDecode(base);
-        base->status = 2;
+        base->status = ADXB_STATUS_DECODING;
     }
-    if (base->status == 2) {
+    if (base->status == ADXB_STATUS_DECODING) {
         ADXPD_ExecHndl(base->expander);
-        if (ADXPD_GetStat(base->expander) == 3) {
+        if (ADXPD_GetStat(base->expander) == ADXPD_STATUS_DONE) {
             adxb_FinishDecode(base);
         }
     }
@@ -328,28 +329,28 @@ s32 ADXB_GetDecDtLen(AdxBasicDecoder *decoder) {
 }
 
 void ADXB_Reset(AdxBasicDecoder *decoder) {
-    if (decoder->status == 3) {
+    if (decoder->status == ADXB_STATUS_DONE) {
         ADXPD_Reset(decoder->expander);
         decoder->current_write_position = 0;
-        decoder->status = 0;
+        decoder->status = ADXB_STATUS_STOP;
     }
 }
 
 void ADXB_Stop(AdxBasicDecoder *decoder) {
     ADXPD_Stop(decoder->expander);
-    decoder->status = 0;
+    decoder->status = ADXB_STATUS_STOP;
 }
 
 void ADXB_Start(AdxBasicDecoder *decoder) {
-    if (decoder->status != 0) {
+    if (decoder->status != ADXB_STATUS_STOP) {
         return;
     }
-    decoder->status = 1;
+    decoder->status = ADXB_STATUS_START;
 }
 
 void ADXB_EntryData(AdxBasicDecoder *decoder, const u8 *input, s32 length) {
     s32 bytes_per_sample;
-    if (decoder->format_type == 0) {
+    if (decoder->format_type == ADX_FORMAT_ADX) {
         decoder->decode.input = (const u16 *)input;
         decoder->decode.input_blocks = length / (s32)decoder->block_length;
         decoder->cleared_74 = 0;
@@ -423,10 +424,10 @@ s32 ADXB_GetBlkSmpl(AdxBasicDecoder *decoder) {
 }
 
 s32 ADXB_GetOutBps(AdxBasicDecoder *decoder) {
-    if (decoder->format_type == 0) {
+    if (decoder->format_type == ADX_FORMAT_ADX) {
         return 0x10;
     }
-    if (decoder->format_type == 2) {
+    if (decoder->format_type == ADX_FORMAT_SPSD) {
         if (decoder->codec_type == 2) {
             return 4;
         }
@@ -435,7 +436,7 @@ s32 ADXB_GetOutBps(AdxBasicDecoder *decoder) {
         }
         return 0x10;
     }
-    if (decoder->format_type == 1) {
+    if (decoder->format_type == ADX_FORMAT_WAV) {
         return decoder->codec_type == 2 ? 4 : 0x10;
     }
     return 0x10;
@@ -573,7 +574,7 @@ s32 ADXB_DecodeHeaderAdx(AdxBasicDecoder *decoder, u8 *input, s32 length) {
         base->bits_per_sample = 8;
         base->block_length = base->channel_count * 0xC0;
         base->samples_per_block = 0x60;
-        base->format_type = 10;
+        base->format_type = ADX_FORMAT_AHX;
         base->coefficient = 0;
         base->loop_count = 0;
         base->loop_type = 0;
@@ -606,7 +607,7 @@ s32 ADXB_DecodeHeaderAdx(AdxBasicDecoder *decoder, u8 *input, s32 length) {
                              &base->loop_end_sample, &base->loop_end_offset);
         ADX_DecodeInfoAinf(input, length, &decoder->ainf_length, decoder->ainf,
                     &decoder->default_out_volume, decoder->default_pan);
-        base->format_type = 0;
+        base->format_type = ADX_FORMAT_ADX;
     }
     base->decode.channel_count = base->channel_count;
     base->decode.block_size = base->block_length;

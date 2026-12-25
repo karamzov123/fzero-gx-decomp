@@ -1,3 +1,5 @@
+#include "rel/main_rel/course_background.h"
+#include "game/main_rel/phys_types.h"
 #include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
 #include "game/race_state.h"
@@ -2161,7 +2163,7 @@ void hud_draw_story_gauges(void) {
         count_packet.y = 24.0f;
         SprToBuf(&count_packet);
 
-        a = phys_get_obj_count(1);
+        a = phys_get_obj_count(PHYS_TYPE_FLAG0);
         d = a - phys_count_remaining_objs(1);
         scale = 1.0f;
         shown_count = d;
@@ -2682,49 +2684,49 @@ void hud_draw_course_view_venue(s16 unused, f32 value) {
     FontDrawPacket packet;
 
     switch (current_background.index) {
-    case 0:
+    case BACKGROUND_NONE:
         break;
-    case 1:
-    case 17:
-    case 18:
+    case BACKGROUND_MUT:
+    case BACKGROUND_COM:
+    case BACKGROUND_COM_S:
         index = 0;
         break;
-    case 2:
-    case 3:
+    case BACKGROUND_POR:
+    case BACKGROUND_POR_S:
         index = 1;
         break;
-    case 4:
-    case 5:
+    case BACKGROUND_BIG:
+    case BACKGROUND_BIG_S:
         index = 2;
         break;
-    case 6:
-    case 7:
+    case BACKGROUND_LIG:
+    case BACKGROUND_LIG_S:
         index = 3;
         break;
-    case 8:
-    case 9:
+    case BACKGROUND_SAN:
+    case BACKGROUND_SAN_S:
         index = 4;
         break;
-    case 10:
+    case BACKGROUND_FOR:
         index = 5;
         break;
-    case 11:
-    case 12:
+    case BACKGROUND_FIR:
+    case BACKGROUND_FIR_S:
         index = 6;
         break;
-    case 13:
+    case BACKGROUND_CAS:
         index = 7;
         break;
-    case 14:
+    case BACKGROUND_MET:
         index = 8;
         break;
-    case 15:
+    case BACKGROUND_TOW:
         index = 9;
         break;
-    case 16:
+    case BACKGROUND_ELE:
         index = 10;
         break;
-    case 19:
+    case BACKGROUND_RAI:
         index = 11;
         break;
     }

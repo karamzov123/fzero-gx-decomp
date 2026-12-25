@@ -1,3 +1,4 @@
+#include "game/cup.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
@@ -2358,10 +2359,10 @@ void winning_draw_results(void) {
             alpha = clampf((winning_frame - 300) / 60.0f, 0.0f, 1.0f);
         }
         switch (cup) {
-        case 1: image = BMP_SELGF_CUP_ICON_A; break;
-        case 2: image = BMP_SELGF_CUP_ICON_B; break;
-        case 3: image = BMP_SELGF_CUP_ICON_C; break;
-        case 4: image = BMP_SELGF_CUP_ICON_D; break;
+        case CUP_RUBY: image = BMP_SELGF_CUP_ICON_A; break;
+        case CUP_SAPPHIRE: image = BMP_SELGF_CUP_ICON_B; break;
+        case CUP_EMERALD: image = BMP_SELGF_CUP_ICON_C; break;
+        case CUP_DIAMOND: image = BMP_SELGF_CUP_ICON_D; break;
         default: image = BMP_SELGF_CUP_ICON_E; break;
         }
         sprite_save_wide_anchor();
@@ -2485,18 +2486,18 @@ void winning_draw_results(void) {
 #endif
             } else {
                 switch (background_index_by_course[sels_get_cup_course(cup,winning_result_page)]) {
-                case 1: case 17: case 18: icon = 0; break;
-                case 2: case 3: icon = 1; break;
-                case 4: case 5: icon = 2; break;
-                case 6: case 7: icon = 3; break;
-                case 8: case 9: icon = 4; break;
-                case 10: icon = 5; break;
-                case 11: case 12: icon = 6; break;
-                case 13: icon = 7; break;
-                case 14: icon = 8; break;
-                case 15: icon = 9; break;
-                case 16: icon = 10; break;
-                case 19: icon = 11; break;
+                case BACKGROUND_MUT: case BACKGROUND_COM: case BACKGROUND_COM_S: icon = 0; break;
+                case BACKGROUND_POR: case BACKGROUND_POR_S: icon = 1; break;
+                case BACKGROUND_BIG: case BACKGROUND_BIG_S: icon = 2; break;
+                case BACKGROUND_LIG: case BACKGROUND_LIG_S: icon = 3; break;
+                case BACKGROUND_SAN: case BACKGROUND_SAN_S: icon = 4; break;
+                case BACKGROUND_FOR: icon = 5; break;
+                case BACKGROUND_FIR: case BACKGROUND_FIR_S: icon = 6; break;
+                case BACKGROUND_CAS: icon = 7; break;
+                case BACKGROUND_MET: icon = 8; break;
+                case BACKGROUND_TOW: icon = 9; break;
+                case BACKGROUND_ELE: icon = 10; break;
+                case BACKGROUND_RAI: icon = 11; break;
                 }
                 course_packet = sprite_default_packet;
                 course_packet.image = BMP_VIEW_AREA;
@@ -2591,10 +2592,10 @@ void winning_draw_results(void) {
             }
             if (winning_result_page == 5 && i == 1) {
                 switch (cup) {
-                case 1: cup_image = BMP_SELGF_CUP_ICON_A; break;
-                case 2: cup_image = BMP_SELGF_CUP_ICON_B; break;
-                case 3: cup_image = BMP_SELGF_CUP_ICON_C; break;
-                case 4: cup_image = BMP_SELGF_CUP_ICON_D; break;
+                case CUP_RUBY: cup_image = BMP_SELGF_CUP_ICON_A; break;
+                case CUP_SAPPHIRE: cup_image = BMP_SELGF_CUP_ICON_B; break;
+                case CUP_EMERALD: cup_image = BMP_SELGF_CUP_ICON_C; break;
+                case CUP_DIAMOND: cup_image = BMP_SELGF_CUP_ICON_D; break;
                 default: cup_image = BMP_SELGF_CUP_ICON_E; break;
                 }
                 sprite_save_wide_anchor();
