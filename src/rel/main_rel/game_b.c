@@ -1,3 +1,4 @@
+#include "dol/av_system_flags.h"
 #include "game/load_command.h"
 #include "rel/main_rel/alloc_api.h"
 #include "rel/main_rel/mdlload_api.h"
@@ -51,7 +52,7 @@ void *scene_models_alloc(u32 size) {
 void scene_models_load_common(void) {
     AvAllocFn previous;
     struct AvTextureList *decoded_data;
-    if ((av_system_flags & 1) == 0) {
+    if ((av_system_flags & AV_SYSTEM_EXTRA_MEM) == 0) {
         common_model_textures = 0;
         common_models = 0;
         return;

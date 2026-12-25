@@ -37,6 +37,13 @@
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/replay_api.h"
 
+/* CpuZone.type, CpuDriver.zone_type */
+enum {
+    CPU_ZONE_RECHARGE = 1,
+    CPU_ZONE_DASH_PLATE = 3,
+    CPU_ZONE_NONE = 255,
+};
+
 #include "game/main_rel/enemy_ctrl_types.h"
 
 typedef struct {
@@ -391,7 +398,7 @@ static inline void cpu_init_slots(s32 index) {
     f32 sect_param;
     k = index;
     for (e = enemy_ctrl_cpu_zones; e->end > -1.0; index++, e++) {
-        if (e->type == 1) {
+        if (e->type == CPU_ZONE_RECHARGE) {
             continue;
         }
         left = e->left;
@@ -734,7 +741,7 @@ void enemy_ctrl_reset_ai(CarBody *body) {
     ai->flags = (ai->flags & ~CPU_FASTER) | ((enemy_ctrl_params[ai->param].flags >> 14) & CPU_FASTER);
     ai->flags = (ai->flags & ~CPU_SLOWER) | ((enemy_ctrl_params[ai->param].flags >> 14) & CPU_SLOWER);
     ai->zone = 255;
-    ai->zone_type = 255;
+    ai->zone_type = CPU_ZONE_NONE;
     ai->lane = enemy_ctrl_params[ai->param].lane;
     ai->saved_lane = 255;
     ai->next_lane = 255;
@@ -945,10 +952,10 @@ void EnemyControlMain(CarBody *car) {
         break;
     default:
         if (car->flags & BODY_HIT_WALL) {
-            if (((ai->flags / CPU_IN_ZONE) & 1) && ai->zone_type != 1) {
+            if (((ai->flags / CPU_IN_ZONE) & 1) && ai->zone_type != CPU_ZONE_RECHARGE) {
                 ai->flags &= ~CPU_IN_ZONE;
                 ai->zone = 0xFF;
-                ai->zone_type = 0xFF;
+                ai->zone_type = CPU_ZONE_NONE;
             }
             ai->timer = 4;
             ai->wall_hit_frames = 1;
@@ -1107,7 +1114,7 @@ void EnemyControlMain(CarBody *car) {
     if (!done && ai->cooldown == 0) {
         if (car->energy < enemy_ctrl_params[ai->param].min_energy && !cpu_bit(ai->flags, 28) && enemy_ctrl_cpu_level.ignore_recharge == 0 && !(ai->flags & (CPU_IN_ZONE | CPU_TO_RECHARGE))) {
             for (zone = enemy_ctrl_cpu_zones; zone->end > -1.0; zone++) {
-                if (zone->type != 1 || zone->end < prog->lap_distance) {
+                if (zone->type != CPU_ZONE_RECHARGE || zone->end < prog->lap_distance) {
                     continue;
                 }
                 if (zone->group == ai->lane % (prog->branch_record_count - 1) + 1) {
@@ -1132,13 +1139,13 @@ void EnemyControlMain(CarBody *car) {
             if (prog->branch != 0 && z->group != prog->branch) {
                 continue;
             }
-            if (((*(u32 *)ai / CPU_SPIN_REQUEST) & 1) && z->type != 1) {
+            if (((*(u32 *)ai / CPU_SPIN_REQUEST) & 1) && z->type != CPU_ZONE_RECHARGE) {
                 continue;
             }
             if (z->start - 150.0 > prog->lap_distance) {
                 continue;
             }
-            if (z->type == 1 && !cpu_bit(ai->flags, 28)) {
+            if (z->type == CPU_ZONE_RECHARGE && !cpu_bit(ai->flags, 28)) {
                 if (enemy_ctrl_cpu_level.ignore_recharge != 0) {
                     continue;
                 }
@@ -1171,7 +1178,7 @@ void EnemyControlMain(CarBody *car) {
                     distance = lo + (hi - lo) * (cpu_rand() / 32767.0f);
                 }
                 if ((ai->flags / CPU_IN_ZONE) & 1) {
-                    if (ai->zone_type == 3 || fabs(ai->lateral - distance) < fabs(ai->lateral - best)) {
+                    if (ai->zone_type == CPU_ZONE_DASH_PLATE || fabs(ai->lateral - distance) < fabs(ai->lateral - best)) {
                         best = distance;
                         ai->zone = zi;
                         ai->zone_type = z->type;
@@ -1179,10 +1186,10 @@ void EnemyControlMain(CarBody *car) {
                     continue;
                 }
             } else {
-                if (z->type != 3) {
+                if (z->type != CPU_ZONE_DASH_PLATE) {
                     continue;
                 }
-                if (ai->zone_type == 1) {
+                if (ai->zone_type == CPU_ZONE_RECHARGE) {
                     continue;
                 }
                 if (enemy_ctrl_cpu_level.ignore_dash_plates != 0) {
@@ -1226,7 +1233,7 @@ void EnemyControlMain(CarBody *car) {
                 }
                 distance = 0.5 * (z->right + z->left);
                 if ((ai->flags / CPU_IN_ZONE) & 1) {
-                    if (ai->zone_type == 1) {
+                    if (ai->zone_type == CPU_ZONE_RECHARGE) {
                         continue;
                     }
                     if (fabs(ai->lateral - distance) < fabs(ai->lateral - best)) {
@@ -1241,7 +1248,7 @@ void EnemyControlMain(CarBody *car) {
             ai->zone = zi;
             ai->zone_type = z->type;
             ai->flags |= CPU_IN_ZONE;
-            if (z->type == 1) {
+            if (z->type == CPU_ZONE_RECHARGE) {
                 ai->flags &= ~CPU_TO_RECHARGE;
             }
             if (ai->state == CPU_STATE_PASS || ai->state == CPU_STATE_ATTACK) {
@@ -1257,14 +1264,14 @@ void EnemyControlMain(CarBody *car) {
     if (!done && ai->state == CPU_STATE_PASS) {
         done = 1;
     }
-    if (!done && ((ai->flags / CPU_IN_ZONE) & 1) && ai->zone_type == 1) {
+    if (!done && ((ai->flags / CPU_IN_ZONE) & 1) && ai->zone_type == CPU_ZONE_RECHARGE) {
         done = 1;
         zone = &enemy_ctrl_cpu_zones[ai->zone];
         if ((prog->branch != 0 && zone->group != prog->branch) || car->energy > 99.0 || zone->end < prog->lap_distance ||
             ((prog->road.m_search & 0x400000) && fabs(ai->lateral) > 0.25)) {
             ai->flags &= ~CPU_IN_ZONE;
             ai->zone = 0xFF;
-            ai->zone_type = 0xFF;
+            ai->zone_type = CPU_ZONE_NONE;
             done = 0;
         }
     }
@@ -1272,18 +1279,18 @@ void EnemyControlMain(CarBody *car) {
     /* steer along the course line */
     if (!done) {
         use_line = 1;
-        if (((ai->flags / CPU_IN_ZONE) & 1) && ai->zone_type == 3) {
+        if (((ai->flags / CPU_IN_ZONE) & 1) && ai->zone_type == CPU_ZONE_DASH_PLATE) {
             slot = cpu_find_slot(ai->zone);
             zone = &enemy_ctrl_cpu_zones[ai->zone];
             if (!(prog->road.m_search & 0x1400000) && fabs(ai->lateral) > fabs(ai->prev_lateral) && fabs(ai->lateral) > 0.4 && !(car->flags & BODY_AIRBORNE)) {
                 ai->flags &= ~CPU_IN_ZONE;
                 ai->zone = 0xFF;
-                ai->zone_type = 0xFF;
+                ai->zone_type = CPU_ZONE_NONE;
                 ai->cooldown = 5;
             } else if ((prog->branch != 0 && zone->group != prog->branch) || zone->start < prog->lap_distance) {
                 ai->flags &= ~CPU_IN_ZONE;
                 ai->zone = 0xFF;
-                ai->zone_type = 0xFF;
+                ai->zone_type = CPU_ZONE_NONE;
             } else {
                 mathutil_mtxA_rigid_inv_tf_point(&car->pos, &a);
                 mathutil_mtxA_rigid_inv_tf_point(&enemy_ctrl_cpu_slots[slot].pos, &b);
@@ -1367,7 +1374,7 @@ void EnemyControlMain(CarBody *car) {
         first = 1;
         distance = 10000000.0f;
         for (zone = enemy_ctrl_cpu_zones; zone->end > -1.0; zone++) {
-            if (zone->type != 1) {
+            if (zone->type != CPU_ZONE_RECHARGE) {
                 continue;
             }
             if (zone->group != 0 && prog->branch != 0 && zone->group != prog->branch) {

@@ -1,3 +1,4 @@
+#include "game/controller_kind.h"
 #include "game/main_rel/car_flags.h"
 #include "game/replay_event_names.h"
 #include "game/camera_tables.h"
@@ -324,7 +325,7 @@ void GameCameraExec(GameCamera *cam) {
         is_wheel = 0;
     } else {
         switch (pad_get_controller_kind(port) & 0xFF) {
-        case 2: case 3: case 4: is_wheel = 1; break;
+        case CONTROLLER_WHEEL: case CONTROLLER_WHEEL_TWO_AXES: case CONTROLLER_WHEEL_4: is_wheel = 1; break;
         default: is_wheel = 0; break;
         }
     }

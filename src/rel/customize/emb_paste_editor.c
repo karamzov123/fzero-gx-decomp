@@ -921,7 +921,7 @@ static inline void draw_part(void) {
     s8 lod;
 
     lod = emb_paste_car->lod = CARLOD_HI;
-    if (emb_paste_car->flags & 0x04000000) {
+    if (emb_paste_car->flags & CAR_FLAG_CUSTOM) {
         void *first = NULL;
         void *second = NULL;
         Vec3 origin = {0.0f, 0.0f, 0.0f};
@@ -1221,7 +1221,7 @@ s16 emb_paste_count_emblems(MachineEmblem *entry) {
     i = 0;
 
     while (i < 4) {
-        if (entry->flags & (1u << 31)) {
+        if (entry->flags & EMBLEM_IN_USE) {
             count++;
         }
         entry++;
@@ -2100,7 +2100,7 @@ void emb_paste_init(void) {
             parts_load_cars(&parts, emb_paste_part_models, 1);
         }
         emb_paste_car->parts = emb_paste_part_models;
-        emb_paste_car->flags |= 0x04000000;
+        emb_paste_car->flags |= CAR_FLAG_CUSTOM;
         for (i = 0; i < 4; i++) {
             emb_paste_get_facing_mask_params(5, (u8)emb_paste_garage[emb_paste_state.garage_slot].emblems[i].part, emb_paste_garage[emb_paste_state.garage_slot].parts[emb_paste_garage[emb_paste_state.garage_slot].emblems[i].part].id, &emb_paste_garage[emb_paste_state.garage_slot].emblems[i].facing_mask_scale, &emb_paste_garage[emb_paste_state.garage_slot].emblems[i].facing_mask_offset);
         }
@@ -2113,7 +2113,7 @@ void emb_paste_init(void) {
     emb_paste_projection_work.render = emb_projection_draw_depth_part;
     emb_paste_projection_work.draw = emb_projection_draw_part_placed;
     emb_paste_projection_work.should_skip = 0;
-    emb_paste_projection_work.flags = 0x20000000;
+    emb_paste_projection_work.flags = PROJECTION_ALWAYS;
     for (i = 0; i < 2; i++) {
         emb_paste_emblem_banks[i].images = alloc_from_heap(__OSCurrHeap, 0x80 * sizeof(void *), "emb_paste_editor.c", VERSION_SELECT(0xA87, 0xACD, 0xA6C));
         emb_paste_emblem_banks[i].present = alloc_from_heap(__OSCurrHeap, 0x80, "emb_paste_editor.c", VERSION_SELECT(0xA88, 0xACE, 0xA6D));
@@ -2229,7 +2229,7 @@ void emb_paste_exit(void) {
     emb_paste_camera.roll = 0;
     camera_setup_view_mtx((void *)&emb_paste_camera);
 
-    if (emb_paste_car->flags & 0x04000000) {
+    if (emb_paste_car->flags & CAR_FLAG_CUSTOM) {
         parts_free_cars(emb_paste_car->parts, 1);
         car_free_emblem_models(emb_paste_car);
         alloc_free_to_heap(__OSCurrHeap, emb_paste_car->parts, "emb_paste_editor.c", VERSION_SELECT(0xB46, 0xB8C, 0xB2B));

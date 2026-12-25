@@ -913,7 +913,7 @@ void ghost_setup_race(s32 is_replay) {
                     ghost_cars[i]->lod = CARLOD_MLOW;
                 }
                 ghost_cars[i]->parts = ghost_parts_cars[i];
-                ghost_cars[i]->flags = 0x4000000;
+                ghost_cars[i]->flags = CAR_FLAG_CUSTOM;
                 ghost_cars[i]->archive_id = -1;
             } else {
                 if (ghost_cars[i] != NULL) {
@@ -2012,7 +2012,7 @@ void ghost_disp_race(void) {
             }
             if (ghost_cars[i] != NULL) {
                 mathutil_mtxA_to_mtx(mtx.m);
-                if (ghost_cars[i]->flags & 0x4000000) {
+                if (ghost_cars[i]->flags & CAR_FLAG_CUSTOM) {
                     if (ghost_cars[i]->parts == NULL) {
                         return;
                     }
@@ -2231,7 +2231,7 @@ void ghost_draw_cars(void) {
             if (ghost_cars[i] != NULL) {
                 model = ghost_cars[i]->lod;
                 mathutil_mtxA_to_mtx(base_mtx.m);
-                if (ghost_cars[i]->flags & 0x4000000) {
+                if (ghost_cars[i]->flags & CAR_FLAG_CUSTOM) {
                     if (ghost_cars[i]->parts == NULL) {
                         return;
                     }

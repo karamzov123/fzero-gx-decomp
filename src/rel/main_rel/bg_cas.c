@@ -1,3 +1,4 @@
+#include "game/course_data.h"
 #include "game/screen_effect_mode.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/inline_math.h"
@@ -500,7 +501,7 @@ s32 bg_cas_register_entry(s32 rule, CourseObject *value) {
             cursor++;
             work->coin_object++;
         }
-        value->flags |= 0x80000000;
+        value->flags |= OBJECT_HIDDEN;
         break;
     }
 
@@ -508,7 +509,7 @@ s32 bg_cas_register_entry(s32 rule, CourseObject *value) {
         BgCasDice *dice = &work->dice;
         dice->objects[dice->count] = value;
         dice->count++;
-        value->flags |= 0x80000000;
+        value->flags |= OBJECT_HIDDEN;
         if (dice->count >= 0x10) {
             OSPanic("bg_cas.c", 0x2f2, "DICE OVER!");
         }

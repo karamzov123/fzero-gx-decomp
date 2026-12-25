@@ -47,6 +47,22 @@
 #include "dolphin/ar.h"
 #include "minmax.h"
 
+/* sBgmMode */
+enum {
+    MOVIE_BGM_NONE = 0,
+    MOVIE_BGM_IN = 1,
+    MOVIE_BGM_IN_AT_END = 2, /* when the movie ends */
+    MOVIE_BGM_OUT = 3,
+    MOVIE_BGM_RESUME = 4,
+};
+
+/* sFadeMode */
+enum {
+    MOVIE_FADE_NONE = 0,
+    MOVIE_FADE_IN = 1,
+    MOVIE_FADE_OUT = 2,
+};
+
 /* main_rel and DOL interfaces used by the movie module */
 
 /* MovieCommand.type, by the words of the scripts */
@@ -133,7 +149,7 @@ static MwsPlayer *sPlayer = NULL;     /* 0x00 */
 static s32 sBgmId = 0;                  /* 0x04 */
 static s32 sBgmWait = 0;                /* 0x08 */
 static s32 sBgmFade = 0;                /* 0x0C */
-static s8 sBgmMode = 0;                 /* 0x10 */
+static s8 sBgmMode = MOVIE_BGM_NONE;                 /* 0x10 */
 static s8 sBgmSync = 0;                 /* 0x11 */
 static u8 sBufIndex = 0;                /* 0x12 */
 static s8 sLineCount = 0;               /* 0x13 */
@@ -424,7 +440,7 @@ void movie_mpeg_main(void) {
 
     if (sMode == 1 || sMode == 0) {
         flags = 0;
-        if (sFadeMode == 1) {
+        if (sFadeMode == MOVIE_FADE_IN) {
 #if VERSION != VERSION_JPN
             z = 0;
 #endif
@@ -844,7 +860,7 @@ void movie_mpeg_play_init(void) {
 
     pending = 0;
     GXInvalidateTexAll();
-    sFadeMode = 0;
+    sFadeMode = MOVIE_FADE_NONE;
     sFade = 1.0f;
     sFadeStep = 0.0f;
     sTexSizeY = OSRoundUp32B(GXGetTexBufferSize(sWidth, sHeight, GX_TF_I8, 0, 0));
@@ -991,7 +1007,7 @@ void movie_mpeg_play_init(void) {
     event_set_manager(sPlayDispEventManager);
     event_set("movie_mpeg_play_disp", movie_mpeg_play_disp, 0, 1);
     av_system_set_deflicker(sDeflicker);
-    sFadeMode = 0;
+    sFadeMode = MOVIE_FADE_NONE;
     sFade = 1.0f;
     sFadeStep = 0.0f;
     sStaffRoll = 0;
@@ -1065,21 +1081,21 @@ void movie_mpeg_play_main(void *context) {
             break;
         case MOVIE_CMD_PLAY:
             sPlayer->interface->start_fname(sPlayer, sMovieFiles[sCmdIndex]);
-            sFadeMode = 1;
+            sFadeMode = MOVIE_FADE_IN;
             sFade = 0.0f;
             sFadeStep = 0.016666668f;
             sMode = 1;
             sAdvance = 0;
             break;
         case MOVIE_CMD_BMP:
-            sFadeMode = 1;
+            sFadeMode = MOVIE_FADE_IN;
             sFade = 0.0f;
             sFadeStep = 0.016666668f;
             sTimer = command->frames;
             sAdvance = 0;
             break;
         case MOVIE_CMD_CAPTURE:
-            sFadeMode = 1;
+            sFadeMode = MOVIE_FADE_IN;
             sFade = 0.0f;
             sFadeStep = 0.016666668f;
             sTimer = command->frames;
@@ -1093,7 +1109,7 @@ void movie_mpeg_play_main(void *context) {
         case MOVIE_CMD_BGM_END:
             sBgmId = 49;
             sBgmSync = 1;
-            sBgmMode = 4;
+            sBgmMode = MOVIE_BGM_RESUME;
             sound_bgm_play(sound_streams->bgm, 49);
             ADXT_Pause(sound_streams->bgm, 1);
             sBgmWait = 0;
@@ -1101,20 +1117,20 @@ void movie_mpeg_play_main(void *context) {
         case MOVIE_CMD_BGM_IN_MOVIE:
             sBgmId = 40;
             sBgmSync = 1;
-            sBgmMode = 2;
+            sBgmMode = MOVIE_BGM_IN_AT_END;
             sBgmWait = command->param;
             sBgmFade = command->frames;
             break;
         case MOVIE_CMD_BGM_IN:
             sBgmId = 40;
             sBgmSync = 0;
-            sBgmMode = 1;
+            sBgmMode = MOVIE_BGM_IN;
             sBgmWait = command->param;
             sBgmFade = command->frames;
             break;
         case MOVIE_CMD_BGM_OUT:
             sBgmSync = 0;
-            sBgmMode = 3;
+            sBgmMode = MOVIE_BGM_OUT;
             sBgmWait = command->param;
             sBgmFade = command->frames;
             break;
@@ -1141,7 +1157,7 @@ void movie_mpeg_play_main(void *context) {
         break;
     case MOVIE_CMD_BMP:
         if (sTimer == 60) {
-            sFadeMode = 2;
+            sFadeMode = MOVIE_FADE_OUT;
             sFade = 1.0f;
             sFadeStep = 0.016666668f;
         }
@@ -1153,7 +1169,7 @@ void movie_mpeg_play_main(void *context) {
         break;
     case MOVIE_CMD_CAPTURE:
         if (sTimer == 60) {
-            sFadeMode = 2;
+            sFadeMode = MOVIE_FADE_OUT;
             sFade = 1.0f;
             sFadeStep = 0.016666668f;
         }
@@ -1228,50 +1244,50 @@ void movie_mpeg_play_main(void *context) {
             }
             movie_mwPlyRelCurFrm_func(sPlayer);
             if (sFrame.movie_frame_number >= movie_mwPlyGetMaxFrameCount_func(sPlayer) - command->frames - 30 && !sFadeMode) {
-                sFadeMode = 2;
+                sFadeMode = MOVIE_FADE_OUT;
                 sFade = 1.0f;
                 sFadeStep = 0.016666668f;
             }
         }
         break;
     }
-    if (sBgmMode != 0 && (!sBgmSync || sPlayer->interface->get_stat(sPlayer) == 2)) {
-        if (sBgmMode == 2) {
+    if (sBgmMode != MOVIE_BGM_NONE && (!sBgmSync || sPlayer->interface->get_stat(sPlayer) == 2)) {
+        if (sBgmMode == MOVIE_BGM_IN_AT_END) {
             if (sFrame.movie_frame_number >= movie_mwPlyGetMaxFrameCount_func(sPlayer) - sBgmWait / 2) {
                 sound_fade_flags |= SOUND_FADE_BGM_IN;
                 sound_stream_fade(SOUND_FADE_BGM_IN, sBgmFade);
                 sound_bgm_play(sound_streams->bgm, (u8)sBgmId);
-                sBgmMode = 0;
+                sBgmMode = MOVIE_BGM_NONE;
             }
         } else if (sBgmWait > 0) {
             sBgmWait--;
         } else if (sBgmWait == 0) {
             switch (sBgmMode) {
-            case 1:
+            case MOVIE_BGM_IN:
                 sound_fade_flags |= SOUND_FADE_BGM_IN;
                 sound_stream_fade(SOUND_FADE_BGM_IN, sBgmFade);
                 sound_bgm_play(sound_streams->bgm, (u8)sBgmId);
                 break;
-            case 3:
+            case MOVIE_BGM_OUT:
                 sound_fade_flags |= SOUND_FADE_BGM_OUT;
                 sound_stream_fade(SOUND_FADE_BGM_OUT, sBgmFade);
                 break;
-            case 4:
+            case MOVIE_BGM_RESUME:
                 ADXT_Pause(sound_streams->bgm, 0);
                 break;
             }
-            sBgmMode = 0;
+            sBgmMode = MOVIE_BGM_NONE;
         }
     }
     switch (sFadeMode) {
-    case 1:
+    case MOVIE_FADE_IN:
         if (sFade + sFadeStep < 1.0f) {
             if (command->type != MOVIE_CMD_PLAY || sPlayer->interface->get_stat(sPlayer) == 2) {
                 sFade += sFadeStep;
             }
         } else {
             sFade = 1.0f;
-            sFadeMode = 0;
+            sFadeMode = MOVIE_FADE_NONE;
         }
         if (sVolume == -1 && sMode == 1) {
             sPlayer->interface->set_out_vol(sPlayer, 0);
@@ -1279,12 +1295,12 @@ void movie_mpeg_play_main(void *context) {
             sPlayer->interface->set_out_vol(sPlayer, sVolume - 999);
         }
         break;
-    case 2:
+    case MOVIE_FADE_OUT:
         if (sFade - sFadeStep > 0.0f) {
             sFade -= sFadeStep;
         } else {
             sFade = 0.0f;
-            sFadeMode = 0;
+            sFadeMode = MOVIE_FADE_NONE;
             if (sMode == 1) {
                 movie_mpeg_stop();
             }

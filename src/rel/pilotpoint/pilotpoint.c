@@ -133,7 +133,19 @@ extern u8 pilotpoint_has_password(void);
 #include "game/part_info.h"
 
 
-/* one ticket reward: kind -1 ends the list; 0 machine part, 1 character, 2-4 parts, 5 BGM, 6 tickets */
+/* PPReward.kind; the three parts are in the order of the part kinds */
+enum {
+    REWARD_COURSE,
+    REWARD_MACHINE,
+    REWARD_BODY,
+    REWARD_COCKPIT,
+    REWARD_BOOSTER,
+    REWARD_MUSIC,
+    REWARD_TICKETS,
+    REWARD_LIST_END = -1,
+};
+
+/* one reward that is shown */
 typedef struct PPReward {
     s16 kind;
     u8 id;
@@ -733,9 +745,9 @@ void pilotpoint_result_point_init(void) {
     pilotpoint_score_counters[0].cur = player->place_points / 10 * 10;
     pilotpoint_score_counters[1].cur = player->destroy_points / 10 * 10;
     pilotpoint_score_counters[2].cur = player->total_time_points / 10 * 10;
-    if (race.mode == 2) {
+    if (race.mode == RACE_MODE_TIME_ATTACK) {
         rank = ranking_get_new_record_index() + 1;
-        if (rank == 0 || (race.flags & 0x1000) == 0) {
+        if (rank == 0 || (race.flags & RACE_FLAG_SHOW_RESULTS) == 0) {
             pilotpoint_score_counters[3].cur = 0;
         } else if (rank == 1) {
             pilotpoint_score_counters[3].cur = 5000;
@@ -769,7 +781,7 @@ void pilotpoint_result_point_init(void) {
     } else {
         pilotpoint_score_counters[8].cur = 0;
     }
-    if (race.mode == 2) {
+    if (race.mode == RACE_MODE_TIME_ATTACK) {
         if (ghost_get_staff_result() == 1 && player->race_places[0] != 254) {
             pilotpoint_score_counters[9].cur = 50000;
         } else {
@@ -779,7 +791,7 @@ void pilotpoint_result_point_init(void) {
         pilotpoint_score_counters[9].cur = 0;
     }
     pilotpoint_score_counters[10].cur = player->special_points / 10 * 10;
-    if (race.mode == 2 && ghost_get_staff_result() == 0 && ghost_get_result() == 1) {
+    if (race.mode == RACE_MODE_TIME_ATTACK && ghost_get_staff_result() == 0 && ghost_get_result() == 1) {
         if (race_select.ghost_choice == 3) {
             pilotpoint_score_counters[10].cur += 3000;
         } else if (race_select.ghost_choice == 2) {
@@ -3167,29 +3179,29 @@ void pilotpoint_machine_get_init(void) {
 
     n = 0;
     tick = OSGetTick() % 6;
-    pilotpoint_rewards[n].kind = 0;
+    pilotpoint_rewards[n].kind = REWARD_COURSE;
     pilotpoint_rewards[n].id = 0x20;
     pilotpoint_rewards[n].image = pilotpoint_reward_kind0_images[tick];
     n += pilotpoint_rewards[n].image != BMP_ITEM_COURSE00;
 
-    pilotpoint_rewards[(s16)n].kind = 1;
+    pilotpoint_rewards[(s16)n].kind = REWARD_MACHINE;
     pilotpoint_rewards[(s16)n].id = OSGetTick() % 10 + 0x1F;
     pilotpoint_rewards[(s16)n].image = pilotpoint_reward_kind1_images[pilotpoint_rewards[(s16)n].id - 0x1F];
     n += 1;
 
-    n += pilotpoint_add_part_rewards(n, 2, 0);
-    n += pilotpoint_add_part_rewards(n, 3, 1);
-    n += pilotpoint_add_part_rewards(n, 4, 2);
+    n += pilotpoint_add_part_rewards(n, REWARD_BODY, 0);
+    n += pilotpoint_add_part_rewards(n, REWARD_COCKPIT, 1);
+    n += pilotpoint_add_part_rewards(n, REWARD_BOOSTER, 2);
 
-    pilotpoint_rewards[(s16)n].kind = 5;
+    pilotpoint_rewards[(s16)n].kind = REWARD_MUSIC;
     pilotpoint_rewards[(s16)n].id = 0;
     pilotpoint_rewards[(s16)n].image = BMP_ITEM_MUSIC;
     game_progress_reset_shop_music_to_mute_city();
     n = (s16)n + 1;
-    pilotpoint_rewards[(s16)n].kind = 6;
+    pilotpoint_rewards[(s16)n].kind = REWARD_TICKETS;
     pilotpoint_rewards[(s16)n].id = 0;
     pilotpoint_rewards[(s16)n].image = BMP_ITEM_TICKET;
-    pilotpoint_rewards[(s16)n + 1].kind = 0xFFFF;
+    pilotpoint_rewards[(s16)n + 1].kind = REWARD_LIST_END;
     pilotpoint_rewards[(s16)n + 1].id = 0xFF;
     pilotpoint_rewards[(s16)n + 1].image = 0xFFFF;
 
@@ -3364,7 +3376,7 @@ void pilotpoint_machine_get_main(void) {
             pp_closed = 1;
         }
     }
-    if (pilotpoint_rewards[pp_reward].kind == -1 || pp_skip != 0) {
+    if (pilotpoint_rewards[pp_reward].kind == REWARD_LIST_END || pp_skip != 0) {
         if (pp_fade > 0.1f) {
             Vec3 eye = {0.02f, -8.8f, -60.0f};
             u8 n;
@@ -3402,27 +3414,27 @@ void pilotpoint_machine_get_main(void) {
             pp_frame++;
             return;
         }
-        if (pp_frame >= 65 || (pp_frame < 45 && pilotpoint_rewards[pp_reward].kind != -1)) {
+        if (pp_frame >= 65 || (pp_frame < 45 && pilotpoint_rewards[pp_reward].kind != REWARD_LIST_END)) {
             PILOTPOINT_DRAW_RING_MODEL(&eye, 0.23f);
         }
-        if (pilotpoint_rewards[pp_reward].kind != -1) {
+        if (pilotpoint_rewards[pp_reward].kind != REWARD_LIST_END) {
             pp_first = 0;
             pilotpoint_draw_name_frame(1.0f);
             pilotpoint_draw_ticket_frame(10);
         }
-        if (pp_frame == 10 && pilotpoint_rewards[pp_reward].kind != -1) {
+        if (pp_frame == 10 && pilotpoint_rewards[pp_reward].kind != REWARD_LIST_END) {
             sound_se_play(SE_REWARD_SHOWN);
         }
-        if (pilotpoint_rewards[pp_reward].kind != -1) {
+        if (pilotpoint_rewards[pp_reward].kind != REWARD_LIST_END) {
             font_set_pos(383.0f, 321.0f);
             font_set_scale(0.6f, 0.7f);
             font_enable_flags(FONT_PROPORTIONAL);
             font_set_space_scale(0.5f);
             font_printf("Tickets");
         }
-        if (pilotpoint_rewards[pp_reward].kind != -1) {
+        if (pilotpoint_rewards[pp_reward].kind != REWARD_LIST_END) {
             font_set_space_scale(1.0f);
-            if (pilotpoint_rewards[pp_reward].kind != 6) {
+            if (pilotpoint_rewards[pp_reward].kind != REWARD_TICKETS) {
                 font_set_pos(381.0f, 324.0f);
                 font_set_scale(0.55f, 0.55f);
                 font_printf("\x81\x40%9u\n", game_progress_get_tickets());
@@ -3440,7 +3452,7 @@ void pilotpoint_machine_get_main(void) {
                 }
             }
         }
-        if (pilotpoint_rewards[pp_reward].kind != -1) {
+        if (pilotpoint_rewards[pp_reward].kind != REWARD_LIST_END) {
             s16 kind = pilotpoint_rewards[pp_reward].kind;
 
             pkt.image = pilotpoint_rewards[pp_reward].image;
@@ -3448,15 +3460,15 @@ void pilotpoint_machine_get_main(void) {
             pkt.y = 140.0f;
             pkt.z = 10.0f;
             pkt.flags = SPRITE_CENTER;
-            if (kind < 2 || kind > 4) {
+            if (kind < REWARD_BODY || kind > REWARD_BOOSTER) {
                 if (pp_frame < 25 && pp_frame >= 10) {
                     pkt.scale_x = pkt.scale_y = 0.1f + 0.06f * (pp_frame - 10);
                 } else if (pp_frame >= 10 && pp_frame < 65) {
                     pkt.scale_x = pkt.scale_y = 1.0f;
-                } else if (pp_frame < 80 && pp_frame >= 65 && kind != 6) {
+                } else if (pp_frame < 80 && pp_frame >= 65 && kind != REWARD_TICKETS) {
                     pkt.scale_x = pkt.scale_y = 1.0f - 0.06f * (pp_frame - 65);
                 }
-                if (kind == 6) {
+                if (kind == REWARD_TICKETS) {
                     if (pp_frame >= 150 && pp_frame < 165) {
                         pkt.scale_x = pkt.scale_y = 1.0f - 0.06f * (pp_frame - 150);
                         SprToBuf(&pkt);
@@ -3610,10 +3622,10 @@ void pilotpoint_machine_get_main(void) {
                 break;
             }
         }
-        if ((pp_frame == 105 && pilotpoint_rewards[pp_reward].kind != 6) || pp_frame == 225) {
+        if ((pp_frame == 105 && pilotpoint_rewards[pp_reward].kind != REWARD_TICKETS) || pp_frame == 225) {
             pp_frame = 10;
             pp_reward++;
-        } else if (pilotpoint_rewards[pp_reward].kind != -1) {
+        } else if (pilotpoint_rewards[pp_reward].kind != REWARD_LIST_END) {
             pp_frame++;
         }
     }
@@ -4626,7 +4638,7 @@ static inline void pilotpoint_draw_new_title(s32 frames_left, char **texts) {
 
     pkt = sprite_default_packet;
     pkt.image = BMP_SELAC_DATA_WAKU2;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     pkt.z = 0.09f;
     if (frames_left > 222.0) {
         f32 alpha = (f32)(240 - frames_left) / 18.0;
@@ -4667,7 +4679,7 @@ static inline void pilotpoint_draw_new_title(s32 frames_left, char **texts) {
                 f32 square = 1.0f - t;
                 f32 scale;
 
-                pkt.flags = 10;
+                pkt.flags = SPRITE_CENTER;
                 square *= square;
                 pkt.alpha = square;
                 scale = 1.0f + 2.0f * t;

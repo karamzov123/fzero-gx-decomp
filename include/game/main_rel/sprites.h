@@ -11,18 +11,23 @@ typedef struct BackgroundQuad {
     f32 half_size;
     f32 cull_radius;
     f32 mtx[3][4];
-    u32 flags; /* 1: outside the view, 2: the height is the radius, 4: always drawn */
+    u32 flags; /* SPRITE3D_* */
     GXColor color;
 } BackgroundQuad;
 
 CHECK_SIZE(BackgroundQuad, 0x40);
+
+/* BackgroundQuad.flags; BgSprite.flags has only the first */
+#define SPRITE3D_OUTSIDE_VIEW 0x1
+#define SPRITE3D_RADIUS_IS_HEIGHT 0x2
+#define SPRITE3D_ALWAYS_DRAWN 0x4
 
 /* A quad that faces the camera. */
 typedef struct BgSprite {
     Vec3 pos;
     f32 size;
     s16 rotZ;
-    u16 flags; /* 1: outside the view */
+    u16 flags; /* SPRITE3D_* */
     GXColor color;
 } BgSprite;
 

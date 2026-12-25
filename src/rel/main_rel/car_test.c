@@ -1,3 +1,4 @@
+#include "dol/av_system_flags.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/float_constants.h"
@@ -21,6 +22,10 @@
 #include "game/pad.h"
 #include "game/main_rel/car_types.h"
 #include "game/car_id.h"
+
+/* CarTest.flags */
+#define CAR_TEST_LOW_MEMORY 0x40000000  /* the models do not fit into the heap */
+#define CAR_TEST_NO_TEXTURES 0x80000000
 
 /* car_test.c: the machine test scene (main.rel, one translation unit) */
 
@@ -103,7 +108,7 @@ void car_test_init(Car *cars, s8 fits_in_memory) {
     car_test_scene->bg_color = bg_color;
     car_test_scene->lights = lights;
     if (fits_in_memory == 0) {
-        car_test_scene->flags |= 0x40000000;
+        car_test_scene->flags |= CAR_TEST_LOW_MEMORY;
     }
     font_set_shadow(2, 2, 1.0f);
     font_enable_shadow();
@@ -191,7 +196,7 @@ void car_test_draw_car(Car *car) {
     Line3 x_axis_line, y_axis_line, z_axis_line;
     s16 i, k;
 
-    if (car_test_scene->flags & 0x40000000) {
+    if (car_test_scene->flags & CAR_TEST_LOW_MEMORY) {
         return;
     }
     count = car->lods[car_test_scene->lod].info->count;
@@ -233,7 +238,7 @@ void car_test_draw_car(Car *car) {
             u8 *c = car_test_scene->lights->color;
             av_material_set_specular_scale(c[0] / 255.0f, c[1] / 255.0f, c[2] / 255.0f);
         }
-        av_material_set_texture_enable((u32)PPC_CNTLZW(car_test_scene->flags & 0x80000000) >> 5);
+        av_material_set_texture_enable((u32)PPC_CNTLZW(car_test_scene->flags & CAR_TEST_NO_TEXTURES) >> 5);
         mathutil_mtxA_push();
         mathutil_mtxA_from_translate(&car->body->pos);
         mathutil_mtxA_to_mtx(car->body->mtx);
@@ -290,7 +295,7 @@ void car_test_draw_hud(CarTest *test) {
     s8 car = test->car;
     s8 i;
 
-    if (test->flags & 0x40000000) {
+    if (test->flags & CAR_TEST_LOW_MEMORY) {
         font_set_pos(160.0f, 100.0f);
         font_printf("\x82\xad\x82\xe9\x82\xdc\x83\x54\x83\x43\x83\x59\x82\xaa\x82\xa8\x82\xa8\x82\xab\x82\xb7\x82\xac\x82\xc4\x83\x71\x81\x5b\x83\x76\n"
                    "\x82\xb1\x82\xa6\x82\xbf\x82\xe1\x82\xa2\x82\xdc\x82\xb5\x82\xbd\x81\x49\n");
@@ -530,7 +535,7 @@ void car_test_update(CarTest *test) {
     dy = 0;
     tex_step = 0;
     dx = 0;
-    if (car_test_scene->flags & 0x40000000) {
+    if (car_test_scene->flags & CAR_TEST_LOW_MEMORY) {
         return;
     }
     switch (test->mode) {
@@ -630,7 +635,7 @@ void car_test_update(CarTest *test) {
             test->channel = 0;
         }
         if (PAD_BIT(pad_buttons[1].pressed.buttons, PAD_Z)) {
-            test->flags ^= 0x80000000;
+            test->flags ^= CAR_TEST_NO_TEXTURES;
         }
         dlod = 0;
         if (PAD_BIT(pad_buttons[1].held.buttons, PAD_Y)) {
@@ -692,7 +697,7 @@ void car_test_update(CarTest *test) {
             break;
         }
         if (PAD_BIT(pad_buttons[1].pressed.buttons, PAD_Z)) {
-            test->flags ^= 0x80000000;
+            test->flags ^= CAR_TEST_NO_TEXTURES;
             return;
         }
         break;
@@ -797,7 +802,7 @@ void car_test_update_lights(void) {
     Vec3 pts[21];
     s8 i;
 
-    if (car_test_scene->flags & 0x40000000) {
+    if (car_test_scene->flags & CAR_TEST_LOW_MEMORY) {
         return;
     }
     if (PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_LEFT)) {
@@ -851,7 +856,7 @@ void car_test_update_lights(void) {
         avline_draw_seg_color(&origin, &v, &green);
         mathutil_mtxA_translate(&v);
         gxutil_load_pos_nrm_mtxA();
-        if (av_system_flags & 1) {
+        if (av_system_flags & AV_SYSTEM_EXTRA_MEM) {
             av_disp_draw_model(common_models->entries[4].model);
         }
         /* a 20-point circle about each axis, closed by repeating the first point */

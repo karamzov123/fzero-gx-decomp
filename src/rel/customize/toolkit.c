@@ -1,3 +1,4 @@
+#include "game/customize/emblem_types.h"
 #include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
@@ -726,7 +727,7 @@ void toolkit_use_zoom(EmblemEditor *editor) {
 void toolkit_use_undo(EmblemEditor *editor) {
     if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_A)) {
         if (!emblem_maker_is_undo_oldest()) {
-            emblem_maker_undo_redo(0x80000000);
+            emblem_maker_undo_redo(EMBLEM_UNDO);
         }
     }
     if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_B)) {
@@ -739,7 +740,7 @@ void toolkit_use_undo(EmblemEditor *editor) {
 void toolkit_use_redo(EmblemEditor *editor) {
     if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_A)) {
         if (!emblem_maker_is_undo_newest()) {
-            emblem_maker_undo_redo(0x40000000);
+            emblem_maker_undo_redo(EMBLEM_REDO);
         }
     }
     if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_B)) {

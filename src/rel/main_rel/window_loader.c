@@ -1,3 +1,4 @@
+#include "dol/av_system_flags.h"
 #include "dol/av.h"
 #include "rel/main_rel/alloc_api.h"
 #include "dolphin/os/OSInternal.h"
@@ -44,7 +45,7 @@ void window_load_rel(void* path, FaceWindowModule* output) {
     Allocated* object;
     s32 size;
 
-    if ((av_system_flags & 0x8) == 0) {
+    if ((av_system_flags & AV_SYSTEM_DEV_CONSOLE) == 0) {
         return;
     }
     output->data = 0;

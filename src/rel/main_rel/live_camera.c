@@ -1926,14 +1926,14 @@ void live_camera_update_stage_shot(LiveCamera *cam) {
         from = key->from;
         to = key->to;
         switch (key->ease_mode) {
-        case 0:
+        case CAMERA_EASE_NONE:
             t = 1.0 - (f32)cam->timer / (s32)LIVECAM_SCALE_FRAMES(key->duration);
             mathutil_vec_lerp(&from.pos, &to.pos, &cam->pos, t);
             mathutil_vec_lerp(&from.at, &to.at, &cam->intr, t);
             cam->pers = from.pers + (t * (to.pers - from.pers));
             cam->roll = from.roll + (s16)(t * (to.roll - from.roll));
             break;
-        case 3:
+        case CAMERA_EASE_IN_OUT:
             live_camera_shot_ease.remaining -= 1.0f;
             if (live_camera_shot_ease.remaining < live_camera_shot_ease.total / 2.0f) {
                 live_camera_shot_ease.speed -= live_camera_shot_ease.accel;
@@ -1946,7 +1946,7 @@ void live_camera_update_stage_shot(LiveCamera *cam) {
             cam->pers = from.pers + (t * (to.pers - from.pers));
             cam->roll = from.roll + (s16)(t * (to.roll - from.roll));
             break;
-        case 2:
+        case CAMERA_EASE_OUT:
             mathutil_vec_lerp(&cam->pos, &to.pos, &cam->pos, key->rate);
             mathutil_vec_lerp(&cam->intr, &to.at, &cam->intr, key->rate);
             cam->pers = cam->pers + (key->rate * (to.pers - cam->pers));

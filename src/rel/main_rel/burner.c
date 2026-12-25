@@ -43,6 +43,13 @@ extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void av_load_free_model_archive(void *archive);
 extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void *callback_arg0, void *callback_arg1);
 
+/* state of a burner flame */
+enum {
+    BURNER_NORMAL = 0,
+    BURNER_BOOST = 1, /* while the machine boosts */
+    BURNER_BURST = 2, /* one long burst */
+};
+
 #include "game/scene_work.h"
 extern f32 burner_flame_floats[16];
 #include "font.h"
@@ -255,7 +262,7 @@ void burner_unlink(BurnerObj *obj) {
 void burner_flame_init(BurnerObj *obj) {
     CarBody *owner = obj->owner;
 
-    obj->state = 0;
+    obj->state = BURNER_NORMAL;
     obj->curColor = obj->color;
     obj->frame = effect_rand15() & 1;
     mathutil_mtxA_from_translate(&owner->pos);
@@ -320,21 +327,21 @@ void burner_flame_update(BurnerObj *obj) {
     cur = obj->state;
     ratio = cnt / 900.0f;
     switch (cur) {
-    case 0:
+    case BURNER_NORMAL:
         if (boost_flag != 0) {
-            obj->state = 1;
+            obj->state = BURNER_BOOST;
             obj->strength *= 2.0f;
             if (obj->strength > 10.0f) {
                 obj->strength = 10.0f;
             }
         }
         if (long_burst_flag != 0) {
-            obj->state = 2;
+            obj->state = BURNER_BURST;
         }
         if (i == 0) {
             break;
         }
-        if (obj->state == 2) {
+        if (obj->state == BURNER_BURST) {
             scale = 0.8 * ratio;
             old = obj->strength;
             v = old * (1.0 + scale);
@@ -370,14 +377,14 @@ void burner_flame_update(BurnerObj *obj) {
         entry.color.z = 0.003921569f * obj->color.z;
         effect_spawn(&entry);
         break;
-    case 2:
+    case BURNER_BURST:
         if (i == 0) {
-            obj->state = 0;
+            obj->state = BURNER_NORMAL;
         }
         break;
-    case 1:
+    case BURNER_BOOST:
         if (boost_flag == 0) {
-            obj->state = 0;
+            obj->state = BURNER_NORMAL;
         }
         break;
     }
@@ -411,7 +418,7 @@ void burner_flame_update(BurnerObj *obj) {
         goal_strength *= 2.0f;
     }
     if (i != 0) {
-        if (obj->state == 2) {
+        if (obj->state == BURNER_BURST) {
             scale = 0.8 * ratio;
             goal_strength = goal_strength * (1.0 + scale);
         } else {

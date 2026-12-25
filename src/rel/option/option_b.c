@@ -1,3 +1,4 @@
+#include "game/memcard_request.h"
 #include "types.h"
 #include "version.h"
 #include "game/memcard_menu.h"
@@ -36,9 +37,9 @@ s32 option_card_files_frame_result;  /* result of the frame */
 void option_card_files_init(void) {
     memcard_init_file_lists();
     memcard_init_file_menu(&option_card_files_menu);
-    option_card_files_menu.flags = 4;
-    option_card_files_menu.flags |= 0x10;
-    option_card_files_menu.flags |= 0x20;
+    option_card_files_menu.flags = MEMCARD_LIST_GHOSTS;
+    option_card_files_menu.flags |= MEMCARD_LIST_EMBLEMS;
+    option_card_files_menu.flags |= MEMCARD_LIST_REPLAYS;
     option_card_files_menu.options = 0xc;
     option_card_files_next_state = 0;
 }

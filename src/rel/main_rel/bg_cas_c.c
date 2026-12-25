@@ -393,7 +393,7 @@ void emb_projection_draw_part_at_origin(EmbProjection *projector, EmbProjectionV
     persistent = view;
     value = projector->car;
     mathutil_mtxA_to_mtx(local);
-    if (persistent->emblem != 0 && (persistent->emblem->flags & ~0x7fffffffU) != 0) {
+    if (persistent->emblem != 0 && (persistent->emblem->flags & EMBLEM_IN_USE) != 0) {
         result = objput_set_draw_callback(emb_projection_draw_callback);
         part = persistent->emblem->part;
         if (part == 0) {
@@ -416,7 +416,7 @@ void emb_projection_draw_part_placed(EmbProjection *projector, EmbProjectionView
     persistent = view;
     value = projector->car;
     mathutil_mtxA_to_mtx(local);
-    if (persistent->emblem != 0 && (persistent->emblem->flags & ~0x7fffffffU) != 0) {
+    if (persistent->emblem != 0 && (persistent->emblem->flags & EMBLEM_IN_USE) != 0) {
         result = objput_set_draw_callback(emb_projection_draw_callback);
         part = persistent->emblem->part;
         if (part == 0) {
@@ -619,9 +619,9 @@ u8 emb_projection_setup_machine(MachineRecord *src, EmbProjection *ctx) {
             break;
         }
         tex = ctx->views[i].emblem;
-        if (tex != NULL && (tex->flags & 0x80000000)) {
+        if (tex != NULL && (tex->flags & EMBLEM_IN_USE)) {
             if (0.0f == tex->size_x || 0.0f == tex->size_y) {
-                tex->flags &= 0x7FFFFFFF;
+                tex->flags &= ~EMBLEM_IN_USE;
             } else {
                 emb_projection_draw_depth_map(ctx, &ctx->views[i]);
             }

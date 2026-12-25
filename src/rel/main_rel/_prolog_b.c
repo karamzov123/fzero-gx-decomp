@@ -1,3 +1,4 @@
+#include "game/controller_kind.h"
 #include "game/replay_event_names.h"
 #include "game/float_constants.h"
 #include "rel/main_rel/reset_api.h"
@@ -104,25 +105,25 @@ void pad_poll_raw(PADStatus *pads) {
             if (pad_wheel_handles[i] == LG_INVALID_HANDLE) {
                 LGOpen(i, &pad_wheel_handles[i]);
                 force_effect_init_wheel(pad_wheel_handles[i], i);
-                pad_controller_kinds[i] = 0;
+                pad_controller_kinds[i] = CONTROLLER_NONE;
             }
             break;
         case SI_GC_CONTROLLER:
         case SI_GC_RECEIVER:
         case SI_GC_WAVEBIRD:
-            if (pad_controller_kinds[i] != 1) {
-                pad_controller_kinds[i] = 1;
+            if (pad_controller_kinds[i] != CONTROLLER_PAD) {
+                pad_controller_kinds[i] = CONTROLLER_PAD;
             }
             break;
         case 0x80:
         case SI_ERROR_NO_RESPONSE:
         default:
-            if (pad_controller_kinds[i] != 0) {
+            if (pad_controller_kinds[i] != CONTROLLER_NONE) {
                 if (pad_wheel_handles[i] != LG_INVALID_HANDLE) {
                     force_effect_remove_wheel(i);
                     pad_wheel_handles[i] = LG_INVALID_HANDLE;
                 }
-                pad_controller_kinds[i] = 0;
+                pad_controller_kinds[i] = CONTROLLER_NONE;
             }
             break;
         }
@@ -133,9 +134,9 @@ void pad_poll_raw(PADStatus *pads) {
         for (i = 0; i < 4; i++) {
             if (src[i].err != LG_ERR_NO_CONTROLLER) {
                 if (src[i].flags & 8) {
-                    pad_controller_kinds[i] = 3;
+                    pad_controller_kinds[i] = CONTROLLER_WHEEL_TWO_AXES;
                 } else {
-                    pad_controller_kinds[i] = 2;
+                    pad_controller_kinds[i] = CONTROLLER_WHEEL;
                 }
                 pads[i].button = src[i].buttons;
                 pads[i].stickX = src[i].wheel;
@@ -749,7 +750,7 @@ void pad_update_controls(PadAxes *axes) {
         }
         out->triggerLeft = CLAMP_LOW_FIRST(pad->triggerLeft - 16, 0, 184) * 0.54347825f;
         out->triggerRight = CLAMP_LOW_FIRST(pad->triggerRight - 16, 0, 184) * 0.54347825f;
-        if (pad_controller_kinds[i] == 2 || pad_controller_kinds[i] == 3) {
+        if (pad_controller_kinds[i] == CONTROLLER_WHEEL || pad_controller_kinds[i] == CONTROLLER_WHEEL_TWO_AXES) {
             out->stickX = clamp_wheel_axis(pad->stickX, &pad_axis_max_ranges[i], &pad_axis_dead_zones[i]);
             out->stickY = 0;
             out->substickX = 0;
@@ -948,7 +949,7 @@ void pad_update_repeat(void) {
                     if (analog_pressed) {
                         *repeat_timer = 20;
                     } else if (level >= 30 && level >= old) {
-                        if (pad_controller_kinds[i] == 1) {
+                        if (pad_controller_kinds[i] == CONTROLLER_PAD) {
                             *repeat_timer = (level * -4 + 340) / 13;
                         } else {
                             *repeat_timer = (level * -17 + 1350) / 42;

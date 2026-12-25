@@ -1,3 +1,4 @@
+#include "game/course_data.h"
 #include "game/load_command.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
@@ -199,7 +200,7 @@ void spot_light_update_rot(SpotLight *light, u32 view_count_mask) {
     }
     t = current_background.frames_f32[0] - anim->start;
     len = anim->end - anim->start;
-    if (obj->anim_flags & 1) {
+    if (obj->anim_flags & ANIM_NO_REPEAT) {
         if (t > len) {
             t = len;
         }
@@ -1259,8 +1260,8 @@ void start_gate_update_view(void) {
         }
     }
     panel2 = start_gate_state.panel2_object;
-    if (panel2 != 0 && (panel2->flags & 0x80000000) == 0) {
-        if (progress->line_cross_count == 0 || camera_get_view_count() != 1) panel2->flags |= 0x80000000;
+    if (panel2 != 0 && (panel2->flags & OBJECT_HIDDEN) == 0) {
+        if (progress->line_cross_count == 0 || camera_get_view_count() != 1) panel2->flags |= OBJECT_HIDDEN;
         if (start_gate_state.countdown_frame <= 22) panel2->rot_x = 16384;
         else if (start_gate_state.countdown_frame <= 60) panel2->rot_x = ((60 - start_gate_state.countdown_frame) << 14) / 38;
         else panel2->rot_x = 0;
@@ -1631,7 +1632,7 @@ s32 bg_common_register_entry(s32 rule, CourseObject *object) {
 
     switch (rule) {
     case 0:
-        object->flags |= 0x08000000;
+        object->flags |= OBJECT_LIGHT(2);
         break;
     case 1:
         start_gate_state.frame_object = object;
@@ -1642,7 +1643,7 @@ s32 bg_common_register_entry(s32 rule, CourseObject *object) {
     case 4:
         start_gate_state.panel2_object = object;
         object->matrix = 0;
-        object->flags &= 0x7FFFFFFF;
+        object->flags &= ~OBJECT_HIDDEN;
         break;
     case 5:
         counter = &bg_common_marker_object_ids[0];

@@ -1,3 +1,4 @@
+#include "game/course_data.h"
 #include "rel/main_rel/bg_cas_b_api.h"
 #include "dol/mathutil_angle.h"
 #include "dol/av.h"
@@ -149,17 +150,17 @@ s32 bg_big_register_entry(s32 mode, CourseObject *object) {
     manager = current_background.work;
     switch (mode) {
     case 0:
-        object->flags |= 0x02000000;
+        object->flags |= OBJECT_LIGHT(0);
         break;
     case 1:
-        object->flags |= 0x02000000;
+        object->flags |= OBJECT_LIGHT(0);
         break;
     case 2:
     case 3:
-        object->flags |= 0x02000000;
+        object->flags |= OBJECT_LIGHT(0);
         break;
     case 4:
-        object->flags |= 0x04000000;
+        object->flags |= OBJECT_LIGHT(1);
         if (manager->count < 0x1e) {
             BgBigPool *entry = &manager->entries[manager->count];
             Vec3 values = {0.0f, 1.0f, 0.0f};

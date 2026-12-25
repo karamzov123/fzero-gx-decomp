@@ -215,6 +215,9 @@ typedef struct CourseObjectSkeleton {
 #define OBJECT_IMMEDIATE_FIRST 0x400000  /* the opaque part now, the rest through the ordering table */
 #define OBJECT_ADD_COLOR 0x1000000
 #define OBJECT_LIGHTS 0xE000000  /* one bit per light callback */
+#define OBJECT_LIGHT(n) (0x2000000 << (n))  /* n: 0 to 2 */
+#define OBJECT_WOBBLES 0x100000  /* swings around its place */
+#define OBJECT_BILLBOARD 0x300  /* turns to the camera: the two bits are the mode */
 #define OBJECT_HIDDEN 0x80000000
 
 /* A placed object (0x40 bytes). */
@@ -322,6 +325,11 @@ typedef struct CourseVolume {
     /* 0x14 */ Vec3 size;
     /* 0x20 */ u32 flags;
 } CourseVolume;
+
+/* anim_flags of a course object and of its skeleton */
+#define ANIM_NO_REPEAT 0x1  /* stays at the last frame */
+#define ANIM_SHIFTED 0x80  /* starts later by current_background.anim_time_offset */
+#define ANIM_CLOCK_SHIFT 14  /* the two highest bits choose the clock */
 
 /* CourseSpawn.flags */
 #define SPAWN_FLAG0 0x40000000 /* a physics object PHYS_TYPE_FLAG0 */

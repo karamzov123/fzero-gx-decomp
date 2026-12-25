@@ -1350,24 +1350,24 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
         if (count != 1) {
             done = 0;
             if (obj->flags & OBJECT_TRIGGERED) {
-                if (current_background.steps[(obj->anim_flags >> 14) & 3] != 0) {
-                    background_advance_anim_frames(anim->frame, anim->start, anim->end, 1, obj->anim_flags & 1);
+                if (current_background.steps[(obj->anim_flags >> ANIM_CLOCK_SHIFT) & 3] != 0) {
+                    background_advance_anim_frames(anim->frame, anim->start, anim->end, 1, obj->anim_flags & ANIM_NO_REPEAT);
                 }
                 done = 1;
             }
             if (list) {
                 entry = list->ranges;
                 for (j = 0; j < list->count; j++, entry++) {
-                    if (current_background.steps[(obj->anim_flags >> 14) & 3] != 0) {
+                    if (current_background.steps[(obj->anim_flags >> ANIM_CLOCK_SHIFT) & 3] != 0) {
                         if (list->ranges->lo == 0 && list->ranges->hi == 0) {
                             if (list->skeleton) {
                                 frame = (s32)list->skeleton->motion.frame + 1;
                                 entry->frame[0] = entry->frame[1] = entry->frame[2] = entry->frame[3] = frame;
                             }
                         } else if (anim) {
-                            background_advance_anim_frames(entry->frame, anim->start, anim->end, entry->trigger_area, obj->anim_flags & 1);
+                            background_advance_anim_frames(entry->frame, anim->start, anim->end, entry->trigger_area, obj->anim_flags & ANIM_NO_REPEAT);
                         } else {
-                            background_advance_anim_frames(entry->frame, entry->lo, entry->hi, entry->trigger_area, obj->anim_flags & 1);
+                            background_advance_anim_frames(entry->frame, entry->lo, entry->hi, entry->trigger_area, obj->anim_flags & ANIM_NO_REPEAT);
                         }
                     }
                 }
@@ -1421,11 +1421,11 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
                 continue;
             }
         } else {
-            now = current_background.frames_f32[(obj->anim_flags >> 14) & 3];
+            now = current_background.frames_f32[(obj->anim_flags >> ANIM_CLOCK_SHIFT) & 3];
         }
         t = now - anim->start;
         len = anim->end - anim->start;
-        if (obj->anim_flags & 1) {
+        if (obj->anim_flags & ANIM_NO_REPEAT) {
             if (t > len) {
                 t = len;
             }
@@ -1434,7 +1434,7 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
         }
         t += anim->start;
         t /= 60.0f;
-        if (obj->anim_flags & 0x80) {
+        if (obj->anim_flags & ANIM_SHIFTED) {
             if (mode_current == MD_STORY && hud_story_source.anim_time_offset != 0) {
                 current_background.anim_time_offset -= *hud_story_source.anim_time_offset;
                 hud_story_source.anim_time_offset = 0;
@@ -1593,7 +1593,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
             mathutil_mtxA_from_mtxB_mult_right(mtx);
             max_scale = 1.0f;
         } else {
-            if ((object_flags & 0x100000) != 0) {
+            if ((object_flags & OBJECT_WOBBLES) != 0) {
                 mathutil_sin_cos_split((s16)(wobble_offset + ((*state).wobble_phase << 8)), &wobble_sin, &wobble_cos);
                 mathutil_mtxA_from_mtxB_translate_xyz(wobble_sin, 0.0f, wobble_cos);
             } else {
@@ -1613,7 +1613,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
                compiler) so the conditional result is copied into max_scale */
             max_scale = MAX(MAX(objects->scale.x, objects->scale.y), objects->scale.z);
             billboard_flags = objects->flags;
-            if ((billboard_flags & 0x300) != 0) background_apply_billboard((billboard_flags >> 8) & 3);
+            if ((billboard_flags & OBJECT_BILLBOARD) != 0) background_apply_billboard((billboard_flags >> 8) & 3);
         }
         model_set = objects->models;
         if ((model_set->flags & 0x100) != 0) {

@@ -1,3 +1,4 @@
+#include "game/controller_kind.h"
 #include "game/rumble.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
@@ -1142,12 +1143,12 @@ void option_menu_exit(void) {
 static void option_calib_set_kind(s32 port) {
     switch (pad_get_controller_kind(port)) {
     default:
-    case 1:
+    case CONTROLLER_PAD:
         option_calib_is_wheel = 0;
         break;
-    case 2:
-    case 3:
-    case 4:
+    case CONTROLLER_WHEEL:
+    case CONTROLLER_WHEEL_TWO_AXES:
+    case CONTROLLER_WHEEL_4:
         option_calib_is_wheel = 1;
         break;
     }
@@ -3921,7 +3922,7 @@ void option_pcust_main(void) {
         }
         old = option_pcust_row;
         option_pcust_row = option_step_selection(old, 0, 10, option_pcust_port, 0);
-        if (option_pcust_row == 9 && pad_get_controller_kind(option_pcust_port) == 1) {
+        if (option_pcust_row == 9 && pad_get_controller_kind(option_pcust_port) == CONTROLLER_PAD) {
             if (old > option_pcust_row) {
                 option_pcust_row--;
             } else {

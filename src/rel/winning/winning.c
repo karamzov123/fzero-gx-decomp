@@ -421,7 +421,7 @@ void winning_menu_init(void) {
         winning_flags &= ~(WINNING_AX_ENDING | WINNING_AX_FIRST | WINNING_FIRST | WINNING_SECOND | WINNING_THIRD | WINNING_NOT_PLACED | WINNING_VS_BATTLE);
         winning_flags |= WINNING_RUN;
         winning_class = game_get_class();
-        if (winning_result->flags & 2) {
+        if (winning_result->flags & RACE_RESULT_VS_BATTLE) {
             winning_flags |= WINNING_VS_BATTLE;
             winning_winner_count = winning_result->player_count;
         } else {
@@ -1781,9 +1781,9 @@ void winning_run_load_cars(void) {
         entry->lod_mask = 1 << CARLOD_MHI;
         if (entry->car >= 41) {
             machine = racers[slot].machine;
-            if (machine != NULL && (machine->flags & 0x80000000)) {
+            if (machine != NULL && (machine->flags & MACHINE_IN_USE)) {
                 mem_util_set(&entry->parts, 0, sizeof(entry->parts));
-                if (machine->flags & 0x40000000) {
+                if (machine->flags & MACHINE_FROM_PARTS) {
                     winning_has_custom_machine = 1;
                     if (slot == 0) {
                         if (game_progress_is_diamond_cup_new()) {

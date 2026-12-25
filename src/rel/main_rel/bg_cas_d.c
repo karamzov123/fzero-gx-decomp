@@ -353,7 +353,7 @@ void bg_met_draw_comets(BgMetWork *owner) {
                     sprite.color.g = cg * comet->alpha;
                     sprite.color.b = cb * comet->alpha;
                     sprite.color.a = 0xFF;
-                    sprite.flags |= 4;
+                    sprite.flags |= SPRITE3D_ALWAYS_DRAWN;
                 }
                 bg_met_setup_sprite_tev(0, 1);
                 gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_CLEAR);
@@ -467,7 +467,7 @@ void bg_met_update_comet_particles(BgMetComet *em) {
     (P)->color.g = 255.0f * g * A; \
     (P)->color.b = 255.0f * b * A; \
     (P)->color.a = 0xff; \
-    (P)->flags |= 4; \
+    (P)->flags |= SPRITE3D_ALWAYS_DRAWN; \
     (P)->cull_radius = Z; \
 } while (0)
 
@@ -984,7 +984,7 @@ s32 bg_met_register_model(s32 index, AvModelEntry *entry) {
 s32 bg_met_register_entry(s32 rule, CourseObject *object) {
     switch (rule) {
     case 0:
-        object->flags |= 0x1000000;
+        object->flags |= OBJECT_ADD_COLOR;
         break;
     }
 
@@ -1044,7 +1044,7 @@ s32 bg_mut_register_entry(s32 rule, CourseObject *object) {
             entry->pod_object += 1;
             cursor++;
         }
-        object->flags |= 1u << 31;
+        object->flags |= OBJECT_HIDDEN;
         break;
     default:
         break;

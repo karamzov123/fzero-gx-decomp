@@ -1,3 +1,4 @@
+#include "game/course_data.h"
 #include "dolphin/gx/GXEnum.h"
 #include "dolphin/gx/GXInternal.h"
 #include "game/vec3.h"
@@ -68,26 +69,26 @@ s32 bg_lig_register_entry(s32 rule, CourseObject *object) {
         }
         break;
     case 5:
-        object->flags |= 0x01000000;
+        object->flags |= OBJECT_ADD_COLOR;
         break;
     case 6:
         if ((s32)camera_get_view_count() <= 2) {
-            object->flags |= 0x02000000;
+            object->flags |= OBJECT_LIGHT(0);
             ripples->scale_s = 0x1b;
             ripples->scale_t = 0x28;
         } else {
-            object->flags &= ~0x02000000;
+            object->flags &= ~OBJECT_LIGHT(0);
         }
         break;
     case 7:
     case 8:
     case 9:
         if ((s32)camera_get_view_count() <= 2) {
-            object->flags |= 0x02000000;
+            object->flags |= OBJECT_LIGHT(0);
             ripples->scale_s = 0x18;
             ripples->scale_t = 0x18;
         } else {
-            object->flags &= ~0x02000000;
+            object->flags &= ~OBJECT_LIGHT(0);
         }
         break;
     case 10:
@@ -97,7 +98,7 @@ s32 bg_lig_register_entry(s32 rule, CourseObject *object) {
             scan++;
             work->object_index++;
         }
-        object->flags |= 0x80000000;
+        object->flags |= OBJECT_HIDDEN;
         break;
     default:
         break;

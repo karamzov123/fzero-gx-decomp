@@ -1,3 +1,4 @@
+#include "dol/av_system_flags.h"
 #include "game/mtx34.h"
 #include "rel/main_rel/get_line_api.h"
 #include "game/game_camera.h"
@@ -99,7 +100,7 @@ void free_camera_init(Vec3 *pos, Vec3 *at, s16 roll, f32 pers) {
     free_camera_editor_open = 0;
     free_camera_playing = 0;
     free_camera_play.counter = 0;
-    free_camera_play.ease_mode = 0;
+    free_camera_play.ease_mode = CAMERA_EASE_NONE;
     free_camera_play.total = 200;
     free_camera_play.rate = 0.01f;
 }
@@ -256,7 +257,7 @@ void free_camera_draw(void) {
         objput_set_cull_radius_scale(free_camera_marker_scale);
         gxutil_load_pos_nrm_mtxA();
         objput_set_alpha(free_camera_marker_alpha);
-        if (av_system_flags & 1) {
+        if (av_system_flags & AV_SYSTEM_EXTRA_MEM) {
             objput_draw_model(common_models->entries[4].model);
         }
     }
@@ -351,7 +352,7 @@ void free_camera_update_playback(void) {
     f32 t;
 
     switch (free_camera_play.ease_mode) {
-    case 0:
+    case CAMERA_EASE_NONE:
         t = (f32)free_camera_play.counter / free_camera_play.total;
         mathutil_vec_lerp(&from.pos, &to.pos, &free_camera.pos, t);
         mathutil_vec_lerp(&from.at, &to.at, &free_camera.at, t);
@@ -361,7 +362,7 @@ void free_camera_update_playback(void) {
             free_camera_playing = 0;
         }
         break;
-    case 3:
+    case CAMERA_EASE_IN_OUT:
         free_camera_ease.remaining -= 1.0f;
         if (free_camera_ease.remaining < free_camera_ease.total / 2.0f) {
             free_camera_ease.speed -= free_camera_ease.accel;
@@ -378,7 +379,7 @@ void free_camera_update_playback(void) {
             free_camera_playing = 0;
         }
         break;
-    case 2:
+    case CAMERA_EASE_OUT:
         mathutil_vec_lerp(&free_camera.pos, &to.pos, &free_camera.pos, free_camera_play.rate);
         mathutil_vec_lerp(&free_camera.at, &to.at, &free_camera.at, free_camera_play.rate);
         free_camera.pers += free_camera_play.rate * (to.pers - free_camera.pers);
@@ -450,20 +451,20 @@ void free_camera_editor_input(void) {
     if ((s32)free_camera_editor_item == 7 && dir != 0) {
         free_camera_playing = 1;
         free_camera_before_play = free_camera;
-        free_camera_play.ease_mode = 0;  /* NORMAL */
+        free_camera_play.ease_mode = CAMERA_EASE_NONE;
         free_camera_begin_playback();
     }
     if ((s32)free_camera_editor_item == 8 && dir != 0) {
         free_camera_playing = 1;
         free_camera_before_play = free_camera;
-        free_camera_play.ease_mode = 3;  /* EASE_IN_OUT */
+        free_camera_play.ease_mode = CAMERA_EASE_IN_OUT;
         free_camera_start_ease(0.0f, 1.0f, free_camera_play.total);
         free_camera_begin_playback();
     }
     if ((s32)free_camera_editor_item == 9 && dir != 0) {
         free_camera_playing = 1;
         free_camera_before_play = free_camera;
-        free_camera_play.ease_mode = 2;  /* EASE_OUT */
+        free_camera_play.ease_mode = CAMERA_EASE_OUT;
         free_camera_begin_playback();
     }
     if ((s32)free_camera_editor_item == 10 && dir != 0) {

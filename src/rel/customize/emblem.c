@@ -25,6 +25,9 @@
 #include "font.h"
 #include "game/language.h"
 
+/* flags of emblem_maker_undo_entries */
+#define UNDO_ENTRY_FREE 0x20000000  /* never written, or lost from the ring */
+
 #include "game/customize/emblem_types.h"
 
 #include "game/game_main.h"
@@ -547,10 +550,10 @@ void emblem_maker_alloc_undo(void) {
 }
 
 void emblem_maker_undo_redo(u32 flags) {
-    if (!((flags & 0x80000000) | (flags & 0x40000000))) {
+    if (!((flags & EMBLEM_UNDO) | (flags & EMBLEM_REDO))) {
         return;
     }
-    if (flags & 0x40000000) {
+    if (flags & EMBLEM_REDO) {
         flags = 0; /* retail clears the request before the second test */
         if (emblem_maker_editor.undo_pos + 1 == 128) {
             emblem_maker_editor.undo_pos = 0;
@@ -558,14 +561,14 @@ void emblem_maker_undo_redo(u32 flags) {
             emblem_maker_editor.undo_pos++;
         }
     }
-    if (flags & 0x80000000) {
+    if (flags & EMBLEM_UNDO) {
         if (emblem_maker_editor.undo_pos - 1 < 0) {
             emblem_maker_editor.undo_pos = 127;
         } else {
             emblem_maker_editor.undo_pos--;
         }
     }
-    if (emblem_maker_undo_entries[emblem_maker_editor.undo_pos].flags & 0x20000000) {
+    if (emblem_maker_undo_entries[emblem_maker_editor.undo_pos].flags & UNDO_ENTRY_FREE) {
         return;
     }
     mem_util_copy(emblem_maker_editor.canvas, emblem_maker_undo_entries[emblem_maker_editor.undo_pos].canvas, 0x2000);
@@ -641,7 +644,7 @@ void emblem_maker_push_undo(void) {
         emblem_maker_editor.undo_oldest = 0;
     }
     if (emblem_maker_undo_entries[emblem_maker_editor.undo_pos].restore_skip_gate < 0x2000 && emblem_maker_undo_entries[emblem_maker_editor.undo_pos].restore_skip_gate != 0) {
-        emblem_maker_undo_entries[emblem_maker_editor.undo_pos].flags = 0x20000000;
+        emblem_maker_undo_entries[emblem_maker_editor.undo_pos].flags = UNDO_ENTRY_FREE;
     }
     emblem_maker_undo_entries[emblem_maker_editor.undo_pos].x = emblem_maker_editor.x;
     emblem_maker_undo_entries[emblem_maker_editor.undo_pos].y = emblem_maker_editor.y;

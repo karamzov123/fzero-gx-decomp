@@ -1,3 +1,4 @@
+#include "game/main_rel/sprites.h"
 #include "game/screen_effect_mode.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/float_constants.h"
@@ -387,7 +388,7 @@ void bg_san_draw_dust_particle(OrdTblNode *node) {
     obj.color.g = scale_to_byte((u8)src->color.y, 1.0f);
     obj.color.b = scale_to_byte((u8)src->color.z, 1.0f);
     obj.color.a = 0xFF;
-    obj.flags |= 2;
+    obj.flags |= SPRITE3D_RADIUS_IS_HEIGHT;
     obj.cull_radius = 2.0 * obj.half_size;
     handle = model->textureObjects;
     gx_cache_set_num_chans(0);
@@ -693,7 +694,7 @@ void bg_san_draw_sand_cloud(OrdTblNode *node) {
         return;
     }
 
-    packet.flags |= 2;
+    packet.flags |= SPRITE3D_RADIUS_IS_HEIGHT;
     packet.cull_radius = 2.0 * packet.half_size;
     view = scene->textureObjects;
     gx_cache_set_num_chans(0);

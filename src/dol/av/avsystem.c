@@ -1,4 +1,5 @@
 /* AV system: locked-cache blocks, arenas, render mode and GX start-up. */
+#include "dol/av_system_flags.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dolphin/os/OSInternal.h"
 #include "dol/av.h"
@@ -92,7 +93,7 @@ void av_system_init_lc(s32 useLC) {
     if (useLC) {
         LCEnable();
         av_system_lc_base = LC_BASE;
-        av_system_flags |= 2;
+        av_system_flags |= AV_SYSTEM_LOCKED_CACHE;
     } else {
         av_system_lc_base = (uintptr_t)av_system_alloc_from_arena(0x4000);
     }
@@ -179,11 +180,11 @@ void av_system_init_arena(void) {
         physical_size = OSGetPhysicalMemSize();
     }
     if (physical_size > 0x01800000U) {
-        flags = av_system_flags | 8;
+        flags = av_system_flags | AV_SYSTEM_DEV_CONSOLE;
         av_system_flags = flags;
         if (av_system_keep_full_arena == 0) {
             av_system_extra_mem_top = arena_hi;
-            av_system_flags = flags | 1;
+            av_system_flags = flags | AV_SYSTEM_EXTRA_MEM;
             arena_hi -= simulated_size + 0xFE800000;
             av_system_extra_mem_bottom = arena_hi;
         } else {
@@ -260,7 +261,7 @@ void av_system_set_single_frame_buffer(u32 enable) {
     if ((s32)enable == 0) {
         return;
     }
-    av_system_flags = (av_system_flags | 48);
+    av_system_flags = (av_system_flags | AV_SYSTEM_ONE_FRAME_BUFFER | AV_SYSTEM_NO_BUFFER_SWAP);
 }
 
 void av_system_init_gx(u32 use_second_fifo, u32 fifo_size, u32 use_dst_alpha) {
@@ -275,7 +276,7 @@ void av_system_init_gx(u32 use_second_fifo, u32 fifo_size, u32 use_dst_alpha) {
     front_buffer = av_system_alloc_from_arena(frame_buffer_size);
     flush_size = OSRoundUp32B(frame_buffer_size);
     DCFlushRange(front_buffer, flush_size);
-    if ((av_system_flags & 0x10) == 0) {
+    if ((av_system_flags & AV_SYSTEM_ONE_FRAME_BUFFER) == 0) {
         back_buffer = av_system_alloc_from_arena(frame_buffer_size);
         DCFlushRange(back_buffer, flush_size);
     }
@@ -284,14 +285,14 @@ void av_system_init_gx(u32 use_second_fifo, u32 fifo_size, u32 use_dst_alpha) {
     fifo_obj = GXInit(fifo_mem, fifo_size);
     av_system_display->fifos[0] = fifo_obj;
     if ((s32)use_second_fifo != 0) {
-        av_system_flags = (av_system_flags | 4);
+        av_system_flags = (av_system_flags | AV_SYSTEM_SECOND_FIFO);
         av_system_display->fifos[1] = &av_system_second_fifo;
         fifo_mem = av_system_alloc_from_arena(fifo_size);
         GXInitFifoBase(&av_system_second_fifo, fifo_mem, fifo_size);
         GXInitFifoPtrs(&av_system_second_fifo, fifo_mem, fifo_mem);
     }
     av_system_display->frameBuffers[0] = front_buffer;
-    if ((av_system_flags & 0x10) != 0) {
+    if ((av_system_flags & AV_SYSTEM_ONE_FRAME_BUFFER) != 0) {
         av_system_display->frameBuffers[1] = front_buffer;
     } else {
         av_system_display->frameBuffers[1] = back_buffer;
@@ -383,7 +384,7 @@ void av_system_init_mtx_stack(u32 count, s32 locked) {
     }
     mathutil_mtxA_from_identity();
     mathutil_mtxA_to_mtxB();
-    if (locked != 0 && !(av_system_flags & 2)) {
+    if (locked != 0 && !(av_system_flags & AV_SYSTEM_LOCKED_CACHE)) {
         locked = 0;
     }
     if (locked != 0) {

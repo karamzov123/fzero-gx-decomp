@@ -1,3 +1,4 @@
+#include "game/controller_kind.h"
 #include "game/machine_kinds.h"
 #include "game/load_command.h"
 #include "dolphin/gx/GXEnum.h"
@@ -2594,24 +2595,24 @@ void CarCalc(CarBody *car) {
                 car->flags |= BODY_BOOST_PRESSED;
             }
             switch (car->controller_kind) {
-            case 1:
+            case CONTROLLER_PAD:
                 car_apply_pad_input(car);
                 break;
-            case 2:
+            case CONTROLLER_WHEEL:
                 if (pad_wheel_steering_on[car->port] != 0) {
                     car_apply_wheel_input(car);
                 } else {
                     car_apply_pad_input(car);
                 }
                 break;
-            case 3:
+            case CONTROLLER_WHEEL_TWO_AXES:
                 if (pad_wheel_steering_on[car->port] != 0) {
                     car_apply_wheel_input(car);
                 } else {
                     car_apply_pad_input(car);
                 }
                 break;
-            case 4:
+            case CONTROLLER_WHEEL_4:
                 car_apply_wheel_input(car);
                 break;
             default:

@@ -1,3 +1,4 @@
+#include "game/course_data.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
@@ -598,7 +599,7 @@ void bg_aur_reset_elevator_motion(BgAurWork *work) {
             elev->pos = work->top_height_max;
             elev->speed = 0.0f;
             elev->arrived = 0.0f;
-            *flags |= (1 << 31);
+            *flags |= OBJECT_HIDDEN;
         }
         if (elev->is_tower_base != 0) {
             elev->pos = 0.0f;
@@ -615,7 +616,7 @@ void bg_aur_reset_elevator_motion(BgAurWork *work) {
             elev->scroll_speed[2] = 0.0f;
         }
         if (elev->is_box != 0) {
-            *flags &= 0x7FFFFFFF;
+            *flags &= ~OBJECT_HIDDEN;
         }
     }
 }
@@ -740,10 +741,10 @@ void bg_aur_update_elevators(BgAurWork *work) {
                 }
             }
             if (elev->is_top_or_colony) {
-                obj->flags &= 0x7FFFFFFF;
+                obj->flags &= ~OBJECT_HIDDEN;
             }
             if (elev->is_box) {
-                obj->flags |= 0x80000000;
+                obj->flags |= OBJECT_HIDDEN;
             }
         }
     }
@@ -769,7 +770,7 @@ void bg_aur_restore_elevator_objects(BgAurWork *work) {
 
         if (elev->is_top_or_colony != 0) {
             obj->pos.y = elev->base;
-            obj->flags |= 1 << 31;
+            obj->flags |= OBJECT_HIDDEN;
         }
         if (elev->is_tower_base != 0 || elev->is_cargo != 0) {
             f32 scale = 60.0f;
@@ -780,7 +781,7 @@ void bg_aur_restore_elevator_objects(BgAurWork *work) {
             }
         }
         if (elev->is_box != 0) {
-            obj->flags &= ~(1 << 31);
+            obj->flags &= ~OBJECT_HIDDEN;
         }
     }
 }
