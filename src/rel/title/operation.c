@@ -205,9 +205,8 @@ static s32 operation_pause_cue_timer;
 static u8 operation_unused_20_bytes[0x14];  /* not referenced by any retail function */
 
 /* Link states and race events (debug names; nothing in the REL reads them). */
-char title_str_non[4] = "NON";
 static char *title_link_state_names[45] = {
-    title_str_non,
+    "NON",
     "MASTER RECV",
     "MASTER SEND",
     "SLAVE SEND",
@@ -265,32 +264,82 @@ static char *operation_captions_speed_up[6] = {"speed up.\n", "", "", "", "", "\
 static char *operation_captions_air_brake[6] = {"AIR BRAKE\n", "", "", "", "", "\203G\203A\203u\203\214\201[\203L\n"};
 static char *operation_captions_slow_down[6] = {"slow down.\n", "", "", "", "", "\214\270\221\254\202\265\202\334\202\267\201B\n"};
 static char *operation_captions_steering[6] = {"STEERING\n", "", "", "", "", "\203X\203e\203A\203\212\203\223\203O\n"};
-static char *operation_captions_control_your_machine_with[6] = {"Control your machine with\n", "", "", "", "", "\203X\203e\203A\203\212\203\223\203O\202\306\203A\203N\203Z\203\213\202\305\203}\203V\203\223\202\360\n"};
-static char *operation_captions_the_steering_wheel_and_the_accelerator[6] = {"the steering wheel and the accelerator.\n", "", "", "", "", "\203R\203\223\203g\203\215\201[\203\213\202\265\202\304\202\255\202\276\202\263\202\242\201B\n"};
+static char *operation_captions_control_your_machine_with[6] = {
+    "Control your machine with\n", "", "", "", "",
+    "\203X\203e\203A\203\212\203\223\203O\202\306\203A\203N\203Z\203\213\202\305\203}\203V\203\223\202\360\n",
+};
+static char *operation_captions_the_steering_wheel_and_the_accelerator[6] = {
+    "the steering wheel and the accelerator.\n", "", "", "", "",
+    "\203R\203\223\203g\203\215\201[\203\213\202\265\202\304\202\255\202\276\202\263\202\242\201B\n",
+};
 static char *operation_captions_dash_plate[6] = {"DASH PLATE\n", "", "", "", "", "\203_\203b\203V\203\205\203v\203\214\201[\203g\n"};
-static char *operation_captions_speed_will_temporarily_increase[6] = {"Speed will temporarily increase\n", "", "", "", "", "\222\312\211\337\202\267\202\351\202\306\203X\203s\201[\203h\202\252\210\352\216\236\223I\202\311\203A\203b\203v\202\265\202\334\202\267\n"};
+static char *operation_captions_speed_will_temporarily_increase[6] = {
+    "Speed will temporarily increase\n", "", "", "", "",
+    "\222\312\211\337\202\267\202\351\202\306\203X\203s\201[\203h\202\252\210\352\216\236\223I\202\311\203A\203b\203v\202\265\202\334\202\267\n",
+};
 static char *operation_captions_when_passing_over_a_dash_plate[6] = {"when passing over a dash plate.\n", "", "", "", "", ""};
 static char *operation_captions_normal_turn[6] = {"NORMAL TURN\n", "", "", "", "", "\203m\201[\203}\203\213\203^\201[\203\223\n"};
-static char *operation_captions_cornering_with_the_steering[6] = {"Cornering with the steering.\n", "", "", "", "", "\203X\203e\203A\203\212\203\223\203O\202\276\202\257\202\314\203R\201[\203i\203\212\203\223\203O\202\305\202\267\201B\n"};
+static char *operation_captions_cornering_with_the_steering[6] = {
+    "Cornering with the steering.\n", "", "", "", "",
+    "\203X\203e\203A\203\212\203\223\203O\202\276\202\257\202\314\203R\201[\203i\203\212\203\223\203O\202\305\202\267\201B\n",
+};
 static char *operation_captions_slide_turn[6] = {"SLIDE TURN\n", "", "", "", "", "\203X\203\211\203C\203h\203^\201[\203\223\n"};
-static char *operation_captions_pull_the_paddle_while_cornering[6] = {"Pull the paddle while cornering.\n", "", "", "", "", "\203R\201[\203i\203\212\203\223\203O\222\206\202\311\203p\203h\203\213\203\214\203o\201[\202\360\210\370\202\253\202\334\202\267\201B\n"};
+static char *operation_captions_pull_the_paddle_while_cornering[6] = {
+    "Pull the paddle while cornering.\n", "", "", "", "",
+    "\203R\201[\203i\203\212\203\223\203O\222\206\202\311\203p\203h\203\213\203\214\203o\201[\202\360\210\370\202\253\202\334\202\267\201B\n",
+};
 static char *operation_captions_drift_turn[6] = {"DRIFT TURN\n", "", "", "", "", "\203h\203\212\203t\203g\203^\201[\203\223\n"};
-static char *operation_captions_brake_before_you_enter_the_curve[6] = {"Brake before you enter the curve with the accelerator\n", "", "", "", "", "\203R\201[\203i\201[\202\314\216\350\221O\202\305\203A\203N\203Z\203\213\202\360\223\245\202\361\202\276\202\334\202\334\n"};
-static char *operation_captions_stepped_on_then_turn_the_steering[6] = {"stepped on, then turn the steering wheel.\n", "", "", "", "", "\203u\203\214\201[\203L\202\360\214y\202\255\223\245\202\335\202\310\202\252\202\347\203X\203e\203A\203\212\203\223\203O\202\360\220\330\202\350\202\334\202\267\n"};
+static char *operation_captions_brake_before_you_enter_the_curve[6] = {
+    "Brake before you enter the curve with the accelerator\n", "", "", "", "",
+    "\203R\201[\203i\201[\202\314\216\350\221O\202\305\203A\203N\203Z\203\213\202\360\223\245\202\361\202\276\202\334\202\334\n",
+};
+static char *operation_captions_stepped_on_then_turn_the_steering[6] = {
+    "stepped on, then turn the steering wheel.\n", "", "", "", "",
+    "\203u\203\214\201[\203L\202\360\214y\202\255\223\245\202\335\202\310\202\252\202\347\203X\203e\203A\203\212\203\223\203O\202\360\220\330\202\350\202\334\202\267\n",
+};
 static char *operation_captions_booster[6] = {"BOOSTER\n", "", "", "", "", "\203u\201[\203X\203g\n"};
-static char *operation_captions_the_speed_of_the_machine_will[6] = {"The speed of the machine will instantly\n", "", "", "", "", "2\216\374\226\332\202\251\202\347\216g\227p\211\302\224\\\202\305\202\267\201B\n"};
-static char *operation_captions_increase_by_pressing_the_boost_button[6] = {"increase by pressing the boost button once.\n", "", "", "", "", "\217u\212\324\223I\202\311\203X\203s\201[\203h\202\252\203A\203b\203v\202\265\202\334\202\267\201B\n"};
-static char *operation_captions_use_the_booster_as_many_times[6] = {"Use the booster as many times as you want;\n", "", "", "", "", "\203u\201[\203X\203^\201[\202\311\211\361\220\224\220\247\214\300\202\315\202\240\202\350\202\334\202\271\202\361\202\252\201A\n"};
-static char *operation_captions_however_usage_depletes_the_energy[6] = {"however, usage depletes the energy.\n", "", "", "", "", "\216g\227p\202\267\202\351\202\306\203G\203l\203\213\203M\201[\202\360\217\301\224\357\202\265\202\334\202\267\201B\n"};
+static char *operation_captions_the_speed_of_the_machine_will[6] = {
+    "The speed of the machine will instantly\n", "", "", "", "",
+    "2\216\374\226\332\202\251\202\347\216g\227p\211\302\224\\\202\305\202\267\201B\n",
+};
+static char *operation_captions_increase_by_pressing_the_boost_button[6] = {
+    "increase by pressing the boost button once.\n", "", "", "", "",
+    "\217u\212\324\223I\202\311\203X\203s\201[\203h\202\252\203A\203b\203v\202\265\202\334\202\267\201B\n",
+};
+static char *operation_captions_use_the_booster_as_many_times[6] = {
+    "Use the booster as many times as you want;\n", "", "", "", "",
+    "\203u\201[\203X\203^\201[\202\311\211\361\220\224\220\247\214\300\202\315\202\240\202\350\202\334\202\271\202\361\202\252\201A\n",
+};
+static char *operation_captions_however_usage_depletes_the_energy[6] = {
+    "however, usage depletes the energy.\n", "", "", "", "",
+    "\216g\227p\202\267\202\351\202\306\203G\203l\203\213\203M\201[\202\360\217\301\224\357\202\265\202\334\202\267\201B\n",
+};
 static char *operation_captions_energy_meter[6] = {"ENERGY METER\n", "", "", "", "", "\203G\203i\203W\201[\203\201\201[\203^\201[\n"};
-static char *operation_captions_no_energy_no_boost[6] = {"No energy, no boost.\n", "", "", "", "", "\203G\203l\203\213\203M\201[\202\252" "0\202\311\202\310\202\351\202\306\203u\201[\203X\203^\201[\202\315\n"};
-static char *operation_captions_energy_zero_cannot_use[6] = {"", "", "", "", "", "\216g\227p\202\305\202\253\202\334\202\271\202\361\201B\n"};
+static char *operation_captions_no_energy_no_boost[6] = {
+    "No energy, no boost.\n", "", "", "", "",
+    "\203G\203l\203\213\203M\201[\202\252" "0\202\311\202\310\202\351\202\306\203u\201[\203X\203^\201[\202\315\n",
+};
+static char *operation_captions_energy_zero_cannot_use[6] = {
+    "", "", "", "", "", "\216g\227p\202\305\202\253\202\334\202\271\202\361\201B\n",
+};
 static char *operation_captions_pit[6] = {"PIT\n", "", "", "", "", "\203s\203b\203g\n"};
-static char *operation_captions_energy_can_be_replenished[6] = {"Energy can be replenished\n", "", "", "", "", "\203s\203b\203g\203G\203\212\203A\202\360\221\226\215s\202\267\202\351\202\306\n"};
-static char *operation_captions_by_traveling_through_the_pit_area[6] = {"by traveling through the pit area.\n", "", "", "", "", "\203G\203l\203\213\203M\201[\202\252\211\361\225\234\202\265\202\334\202\267\201B\n"};
+static char *operation_captions_energy_can_be_replenished[6] = {
+    "Energy can be replenished\n", "", "", "", "",
+    "\203s\203b\203g\203G\203\212\203A\202\360\221\226\215s\202\267\202\351\202\306\n",
+};
+static char *operation_captions_by_traveling_through_the_pit_area[6] = {
+    "by traveling through the pit area.\n", "", "", "", "",
+    "\203G\203l\203\213\203M\201[\202\252\211\361\225\234\202\265\202\334\202\267\201B\n",
+};
 static char *operation_captions_jump[6] = {"JUMP\n", "", "", "", "", "\203W\203\203\203\223\203v\n"};
-static char *operation_captions_pull_or_press_the_steering_wheel[6] = {"Pull or press the steering wheel to\n", "", "", "", "", "\203X\203e\203A\203\212\203\223\203O\202\314\217\343\211\272\202\305\224\362\213\227\227\243\202\342\n"};
-static char *operation_captions_adjust_your_leap_and_landing_point[6] = {"adjust your leap and landing point.\n", "", "", "", "", "\222\205\222n\222n\223_\202\360\203R\203\223\203g\203\215\201[\203\213\202\305\202\253\202\334\202\267\201B"};
+static char *operation_captions_pull_or_press_the_steering_wheel[6] = {
+    "Pull or press the steering wheel to\n", "", "", "", "",
+    "\203X\203e\203A\203\212\203\223\203O\202\314\217\343\211\272\202\305\224\362\213\227\227\243\202\342\n",
+};
+static char *operation_captions_adjust_your_leap_and_landing_point[6] = {
+    "adjust your leap and landing point.\n", "", "", "", "",
+    "\222\205\222n\222n\223_\202\360\203R\203\223\203g\203\215\201[\203\213\202\305\202\253\202\334\202\267\201B",
+};
 
 #include "game/race_result.h"
 
@@ -1668,16 +1717,49 @@ static s32 license_card_page_durations[11] = {480, 480, 480, 480, 480, 30, 300, 
 static s32 license_card_page_count = 11;
 
 /* Card page text: English, German, French, Spanish, Italian, Japanese. */
-static char *operation_captions_card_variations[6] = {"A total of 40 + alpha card variations.", "", "", "", "", "\203J\201[\203h\202\315\221S\225\224\202\305" "41\216\355\227\336+\203\277\201B\n"};
-static char *operation_captions_get_original_machine[6] = {"You will get an original machine\nas you create the F-ZERO LICENSE CARD.", "", "", "", "", "/bcff8040/F-ZERO \203\211\203C\203Z\203\223\203X\203J\201[\203h/bcffffff/\202\360\215\354\220\254\202\267\202\351\202\306\n/bcffff00/\203I\203\212\203W\203i\203\213\203}\203V\203\223/bcffffff/\202\252\202\340\202\347\202\246\202\334\202\267\201B\n"};
-static char *operation_captions_earn_pilot_points[6] = {"You will earn the Pilot Points by playing\nwith your F-ZERO LICENSE CARD.", "", "", "", "", "\203J\201[\203h\202\360\216g\202\301\202\304\203v\203\214\203C\202\267\202\351\202\306\n/bcff8040/\203p\203C\203\215\203b\203g\203|\203C\203\223\203g/bcffffff/\202\252\223\374\202\350\202\334\202\267\201B"};
-static char *operation_captions_exchange_pilot_points_for_parts[6] = {"Collect and exchange the Pilot Points\nfor parts items to build\nyour own custom machine.", "", "", "", "", "\202\261\202\314\203|\203C\203\223\203g\202\360\217W\202\337\202\351\202\306/bcff8040/\203p\201[\203c\202\314\214\360\212\267/bcffffff/\202\252\202\305\202\253\202\334\202\267\201B\n\216\251\225\252\202\276\202\257\202\314\203}\203V\203\223\202\311\203J\203X\203^\203}\203C\203Y\202\265\202\304\202\255\202\276\202\263\202\242\201B"};
-static char *operation_captions_save_other_information[6] = {"You can save other information like\npilot rank earnings and racing data.", "", "", "", "", "\202\261\202\314\221\274\202\311\202\340\203p\203C\203\215\203b\203g\203\211\203\223\203N\202\314\212l\223\276\202\342\n\203v\203\214\203C\203f\201[\203^\202\360\203Z\201[\203u\202\267\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\201B"};
-static char *operation_captions_get_password_by_time_attack[6] = {"You will get your password\nby playing the Time Attack Mode\nwith your F-ZERO LICENSE CARD.", "", "", "", "", "F-ZERO\203\211\203C\203Z\203\223\203X\203J\201[\203h\202\360\216g\227p\202\265\202\304\n/bcff8040/\203^\203C\203\200\203A\203^\203b\203N\203\202\201[\203h/bcffffff/\202\360\203v\203\214\203C\202\267\202\351\202\306\n/bcffff00/\203p\203X\203\217\201[\203h/bcffffff/\202\252\225\\\216\246\202\263\202\352\202\334\202\267\201B"};
-static char *operation_captions_enter_password_on_website[6] = {"Enter your password at the\nF-ZERO official website to join\nthe Internet Ranking!", "", "", "", "", "F-ZERO\214\366\216\256\203y\201[\203W\202\305\203p\203X\203\217\201[\203h\202\360\223\374\227\315\202\267\202\352\202\316\201A\n/bcff8040/\203C\203\223\203^\201[\203l\203b\203g\203\211\203\223\203L\203\223\203O/bcffffff/\202\311\216Q\211\301\202\305\202\253\202\334\202\267\201B"};
-static char *operation_captions_exchange_data_with_ax[6] = {"You can exchange your F-ZERO GX data\nwith F-ZERO AX by using\nthe NINTENDO GAMECUBE Memory Card.", "", "", "", "", "/bcff8040/\203j\203\223\203e\203\223\203h\201[\203Q\201[\203\200\203L\203\205\201[\203u\227p\203\\\203t\203g\nF-ZERO GX/bcffffff/\202\314\203f\201[\203^\202\314\223\374\202\301\202\275\203\201\203\202\203\212\201[\203J\201[\203h\202\360\n\216g\227p\202\267\202\351\202\306\201A/bcffff00/F-ZERO AX/bcffffff/\202\306\n\230A\223\256\202\305\202\253\202\334\202\267\201B"};
-static char *operation_captions_load_machine_data_from_card[6] = {"You can load your F-ZERO GX machine data\nfrom your Memory Card and you can\nalso download the F-ZERO AX machine data\nto your Memory Card.", "", "", "", "", "\203\201\203\202\203\212\201[\203J\201[\203h\202\360\221}\223\374\202\267\202\351\202\306\201A/bcff8040/\203j\203\223\203e\203\223\203h\201[\n\203Q\201[\203\200\203L\203\205\201[\203u\227p\203\\\203t\203gF-ZERO GX/bcffffff/\202\314\n\203}\203V\203\223\203f\201[\203^\202\314\203\215\201[\203h\202\342/bcffff00/F-ZERO AX/bcffffff/\202\314\n\203X\203y\203V\203\203\203\213\203f\201[\203^\202\360\203_\203E\203\223\203\215\201[\203h\202\305\202\253\202\334\202\267\201B"};
-static char *operation_captions_keep_card_slot_clear[6] = {"Please make sure there is no foreign object in the\nslot, before you insert the Memory Card. Memory\nCards without F-ZERO GX game data can not be\nused. Do not touch the Memory Card during the game\nplay. It can damage the file. It is recommended to\nsave only the F-ZERO GX data in the Memory Card.", "", "", "", "", "/bc808080/\203\201\203\202\203\212\201[\203J\201[\203h\202\360\215\267\202\265\215\236\202\336\221O\202\311\203X\203\215\203b\203g\202\311\210\331\217\355\202\252\202\310\202\242\202\261\202\306\202\360\n\212m\224F\202\265\202\304\211\272\202\263\202\242\201B/bc5050a0/F-ZERO GX/bc808080/\210\310\212O\202\314\203f\201[\203^\202\360\n\223\374\202\352\202\310\202\242\202\305\216g\227p\202\267\202\351\202\261\202\306\202\360\220\204\217\247\202\265\202\334\202\267\201B\n\203v\203\214\203C\222\206\202\314\203J\201[\203h\202\314\224\262\202\253\215\267\202\265\202\315\201A\220\342\221\316\202\311\202\250\202\342\202\337\202\255\202\276\202\263\202\242\201B"};
+static char *operation_captions_card_variations[6] = {
+    "A total of 40 + alpha card variations.", "", "", "", "",
+    "\203J\201[\203h\202\315\221S\225\224\202\305" "41\216\355\227\336+\203\277\201B\n",
+};
+static char *operation_captions_get_original_machine[6] = {
+    "You will get an original machine\nas you create the F-ZERO LICENSE CARD.", "", "", "", "",
+    "/bcff8040/F-ZERO \203\211\203C\203Z\203\223\203X\203J\201[\203h/bcffffff/\202\360\215\354\220\254\202\267\202\351\202\306\n/bcffff00/\203I\203\212\203W\203i\203\213\203}\203V\203\223/bcffffff/\202\252\202\340\202\347\202\246\202\334\202\267\201B\n",
+};
+static char *operation_captions_earn_pilot_points[6] = {
+    "You will earn the Pilot Points by playing\nwith your F-ZERO LICENSE CARD.", "", "", "", "",
+    "\203J\201[\203h\202\360\216g\202\301\202\304\203v\203\214\203C\202\267\202\351\202\306\n/bcff8040/\203p\203C\203\215\203b\203g\203|\203C\203\223\203g/bcffffff/\202\252\223\374\202\350\202\334\202\267\201B",
+};
+static char *operation_captions_exchange_pilot_points_for_parts[6] = {
+    "Collect and exchange the Pilot Points\nfor parts items to build\nyour own custom machine.", "", "", "", "",
+    "\202\261\202\314\203|\203C\203\223\203g\202\360\217W\202\337\202\351\202\306/bcff8040/\203p\201[\203c\202\314\214\360\212\267/bcffffff/\202\252\202\305\202\253\202\334\202\267\201B\n\216\251\225\252\202\276\202\257\202\314\203}\203V\203\223\202\311\203J\203X\203^\203}\203C\203Y\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+};
+static char *operation_captions_save_other_information[6] = {
+    "You can save other information like\npilot rank earnings and racing data.", "", "", "", "",
+    "\202\261\202\314\221\274\202\311\202\340\203p\203C\203\215\203b\203g\203\211\203\223\203N\202\314\212l\223\276\202\342\n\203v\203\214\203C\203f\201[\203^\202\360\203Z\201[\203u\202\267\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\201B",
+};
+static char *operation_captions_get_password_by_time_attack[6] = {
+    "You will get your password\nby playing the Time Attack Mode\nwith your F-ZERO LICENSE CARD.", "", "", "", "",
+    "F-ZERO\203\211\203C\203Z\203\223\203X\203J\201[\203h\202\360\216g\227p\202\265\202\304\n/bcff8040/\203^\203C\203\200\203A\203^\203b\203N\203\202\201[\203h/bcffffff/\202\360\203v\203\214\203C\202\267\202\351\202\306\n/bcffff00/\203p\203X\203\217\201[\203h/bcffffff/\202\252\225\\\216\246\202\263\202\352\202\334\202\267\201B",
+};
+static char *operation_captions_enter_password_on_website[6] = {
+    "Enter your password at the\nF-ZERO official website to join\nthe Internet Ranking!", "", "", "", "",
+    "F-ZERO\214\366\216\256\203y\201[\203W\202\305\203p\203X\203\217\201[\203h\202\360\223\374\227\315\202\267\202\352\202\316\201A\n/bcff8040/\203C\203\223\203^\201[\203l\203b\203g\203\211\203\223\203L\203\223\203O/bcffffff/\202\311\216Q\211\301\202\305\202\253\202\334\202\267\201B",
+};
+static char *operation_captions_exchange_data_with_ax[6] = {
+    "You can exchange your F-ZERO GX data\nwith F-ZERO AX by using\nthe NINTENDO GAMECUBE Memory Card.", "", "", "",
+    "",
+    "/bcff8040/\203j\203\223\203e\203\223\203h\201[\203Q\201[\203\200\203L\203\205\201[\203u\227p\203\\\203t\203g\nF-ZERO GX/bcffffff/\202\314\203f\201[\203^\202\314\223\374\202\301\202\275\203\201\203\202\203\212\201[\203J\201[\203h\202\360\n\216g\227p\202\267\202\351\202\306\201A/bcffff00/F-ZERO AX/bcffffff/\202\306\n\230A\223\256\202\305\202\253\202\334\202\267\201B",
+};
+static char *operation_captions_load_machine_data_from_card[6] = {
+    "You can load your F-ZERO GX machine data\nfrom your Memory Card and you can\nalso download the F-ZERO AX machine data\nto your Memory Card.",
+    "", "", "", "",
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\360\221}\223\374\202\267\202\351\202\306\201A/bcff8040/\203j\203\223\203e\203\223\203h\201[\n\203Q\201[\203\200\203L\203\205\201[\203u\227p\203\\\203t\203gF-ZERO GX/bcffffff/\202\314\n\203}\203V\203\223\203f\201[\203^\202\314\203\215\201[\203h\202\342/bcffff00/F-ZERO AX/bcffffff/\202\314\n\203X\203y\203V\203\203\203\213\203f\201[\203^\202\360\203_\203E\203\223\203\215\201[\203h\202\305\202\253\202\334\202\267\201B",
+};
+static char *operation_captions_keep_card_slot_clear[6] = {
+    "Please make sure there is no foreign object in the\nslot, before you insert the Memory Card. Memory\nCards without F-ZERO GX game data can not be\nused. Do not touch the Memory Card during the game\nplay. It can damage the file. It is recommended to\nsave only the F-ZERO GX data in the Memory Card.",
+    "", "", "", "",
+    "/bc808080/\203\201\203\202\203\212\201[\203J\201[\203h\202\360\215\267\202\265\215\236\202\336\221O\202\311\203X\203\215\203b\203g\202\311\210\331\217\355\202\252\202\310\202\242\202\261\202\306\202\360\n\212m\224F\202\265\202\304\211\272\202\263\202\242\201B/bc5050a0/F-ZERO GX/bc808080/\210\310\212O\202\314\203f\201[\203^\202\360\n\223\374\202\352\202\310\202\242\202\305\216g\227p\202\267\202\351\202\261\202\306\202\360\220\204\217\247\202\265\202\334\202\267\201B\n\203v\203\214\203C\222\206\202\314\203J\201[\203h\202\314\224\262\202\253\215\267\202\265\202\315\201A\220\342\221\316\202\311\202\250\202\342\202\337\202\255\202\276\202\263\202\242\201B",
+};
 
 void license_card_show_page_variations(void) {
     f32 first;

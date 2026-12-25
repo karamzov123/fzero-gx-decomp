@@ -21,8 +21,6 @@ enum {
     kDSStop = 0x1A
 };
 
-static const char trk_str_dispatch_command[] __attribute__((aligned(16))) = "Dispatch command 0x%08x\n";
-static const char trk_str_dispatch_complete[] __attribute__((aligned(4))) = "Dispatch complete err = %ld\n";
 
 
 
@@ -36,7 +34,7 @@ BOOL TRKDispatchMessage(TRKBuffer *buffer) {
     s32 result = 0x500;
 
     TRKSetBufferPosition(buffer, 0);
-    MWTRACE(1, trk_str_dispatch_command, buffer->data[4]);
+    MWTRACE(1, "Dispatch command 0x%08x\n", buffer->data[4]);
     switch (buffer->data[4]) {
     case kDSConnect:
         result = TRKDoConnect(buffer);
@@ -81,6 +79,6 @@ BOOL TRKDispatchMessage(TRKBuffer *buffer) {
         result = TRKDoSetOption(buffer);
         break;
     }
-    MWTRACE(1, trk_str_dispatch_complete, result);
+    MWTRACE(1, "Dispatch complete err = %ld\n", result);
     return result;
 }

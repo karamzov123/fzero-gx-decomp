@@ -553,55 +553,52 @@ static u8 memcard_game_save_cancelled[84];
 static u32 memcard_unused_u32_04040400 = 67371008;
 static char *memcard_replay_event_names[8] = REPLAY_EVENT_NAMES;
 #if VERSION != VERSION_JPN
-static char memcard_path_emb_e_bin[20] = "./memcard/emb_e.bin";
 #endif
 #if VERSION == VERSION_PAL
-static char memcard_path_emb_g_bin[] = "./memcard/emb_g.bin";
-static char memcard_path_emb_f_bin[] = "./memcard/emb_f.bin";
-static char memcard_path_emb_s_bin[] = "./memcard/emb_s.bin";
-static char memcard_path_emb_i_bin[] = "./memcard/emb_i.bin";
 #endif
-static char memcard_path_emb_bin[20] = "./memcard/emb.bin";
 #if VERSION == VERSION_JPN
 static char *memcard_emblem_file_paths[6] = {
-    memcard_path_emb_bin, memcard_path_emb_bin, memcard_path_emb_bin, memcard_path_emb_bin, memcard_path_emb_bin, memcard_path_emb_bin,
+    "./memcard/emb.bin", "./memcard/emb.bin", "./memcard/emb.bin", "./memcard/emb.bin", "./memcard/emb.bin", "./memcard/emb.bin",
 };
 #else
-static char *memcard_emblem_file_paths[6] = {memcard_path_emb_e_bin, VERSION_SELECT(memcard_path_emb_e_bin, memcard_path_emb_g_bin, memcard_path_emb_e_bin), VERSION_SELECT(memcard_path_emb_e_bin, memcard_path_emb_f_bin, memcard_path_emb_e_bin), VERSION_SELECT(memcard_path_emb_e_bin, memcard_path_emb_s_bin, memcard_path_emb_e_bin), VERSION_SELECT(memcard_path_emb_e_bin, memcard_path_emb_i_bin, memcard_path_emb_e_bin), memcard_path_emb_bin};
+static char *memcard_emblem_file_paths[6] = {
+    "./memcard/emb_e.bin", VERSION_SELECT("./memcard/emb_e.bin", "./memcard/emb_g.bin", "./memcard/emb_e.bin"),
+    VERSION_SELECT("./memcard/emb_e.bin", "./memcard/emb_f.bin", "./memcard/emb_e.bin"),
+    VERSION_SELECT("./memcard/emb_e.bin", "./memcard/emb_s.bin", "./memcard/emb_e.bin"),
+    VERSION_SELECT("./memcard/emb_e.bin", "./memcard/emb_i.bin", "./memcard/emb_e.bin"), "./memcard/emb.bin",
+};
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_path_gho_e_bin[20] = "./memcard/gho_e.bin";
 #endif
 #if VERSION == VERSION_PAL
-static char memcard_path_gho_g_bin[] = "./memcard/gho_g.bin";
-static char memcard_path_gho_f_bin[] = "./memcard/gho_f.bin";
-static char memcard_path_gho_s_bin[] = "./memcard/gho_s.bin";
-static char memcard_path_gho_i_bin[] = "./memcard/gho_i.bin";
 #endif
-static char memcard_path_gho_bin[20] = "./memcard/gho.bin";
 #if VERSION == VERSION_JPN
 static char *memcard_ghost_file_paths[6] = {
-    memcard_path_gho_bin, memcard_path_gho_bin, memcard_path_gho_bin, memcard_path_gho_bin, memcard_path_gho_bin, memcard_path_gho_bin,
+    "./memcard/gho.bin", "./memcard/gho.bin", "./memcard/gho.bin", "./memcard/gho.bin", "./memcard/gho.bin", "./memcard/gho.bin",
 };
 #else
-static char *memcard_ghost_file_paths[6] = {memcard_path_gho_e_bin, VERSION_SELECT(memcard_path_gho_e_bin, memcard_path_gho_g_bin, memcard_path_gho_e_bin), VERSION_SELECT(memcard_path_gho_e_bin, memcard_path_gho_f_bin, memcard_path_gho_e_bin), VERSION_SELECT(memcard_path_gho_e_bin, memcard_path_gho_s_bin, memcard_path_gho_e_bin), VERSION_SELECT(memcard_path_gho_e_bin, memcard_path_gho_i_bin, memcard_path_gho_e_bin), memcard_path_gho_bin};
+static char *memcard_ghost_file_paths[6] = {
+    "./memcard/gho_e.bin", VERSION_SELECT("./memcard/gho_e.bin", "./memcard/gho_g.bin", "./memcard/gho_e.bin"),
+    VERSION_SELECT("./memcard/gho_e.bin", "./memcard/gho_f.bin", "./memcard/gho_e.bin"),
+    VERSION_SELECT("./memcard/gho_e.bin", "./memcard/gho_s.bin", "./memcard/gho_e.bin"),
+    VERSION_SELECT("./memcard/gho_e.bin", "./memcard/gho_i.bin", "./memcard/gho_e.bin"), "./memcard/gho.bin",
+};
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_path_rep_e_bin[20] = "./memcard/rep_e.bin";
 #endif
 #if VERSION == VERSION_PAL
-static char memcard_path_rep_g_bin[] = "./memcard/rep_g.bin";
-static char memcard_path_rep_f_bin[] = "./memcard/rep_f.bin";
-static char memcard_path_rep_s_bin[] = "./memcard/rep_s.bin";
-static char memcard_path_rep_i_bin[] = "./memcard/rep_i.bin";
 #endif
-static char memcard_path_rep_bin[20] = "./memcard/rep.bin";
 #if VERSION == VERSION_JPN
 static char *memcard_replay_file_paths[6] = {
-    memcard_path_rep_bin, memcard_path_rep_bin, memcard_path_rep_bin, memcard_path_rep_bin, memcard_path_rep_bin, memcard_path_rep_bin,
+    "./memcard/rep.bin", "./memcard/rep.bin", "./memcard/rep.bin", "./memcard/rep.bin", "./memcard/rep.bin", "./memcard/rep.bin",
 };
 #else
-static char *memcard_replay_file_paths[6] = {memcard_path_rep_e_bin, VERSION_SELECT(memcard_path_rep_e_bin, memcard_path_rep_g_bin, memcard_path_rep_e_bin), VERSION_SELECT(memcard_path_rep_e_bin, memcard_path_rep_f_bin, memcard_path_rep_e_bin), VERSION_SELECT(memcard_path_rep_e_bin, memcard_path_rep_s_bin, memcard_path_rep_e_bin), VERSION_SELECT(memcard_path_rep_e_bin, memcard_path_rep_i_bin, memcard_path_rep_e_bin), memcard_path_rep_bin};
+static char *memcard_replay_file_paths[6] = {
+    "./memcard/rep_e.bin", VERSION_SELECT("./memcard/rep_e.bin", "./memcard/rep_g.bin", "./memcard/rep_e.bin"),
+    VERSION_SELECT("./memcard/rep_e.bin", "./memcard/rep_f.bin", "./memcard/rep_e.bin"),
+    VERSION_SELECT("./memcard/rep_e.bin", "./memcard/rep_s.bin", "./memcard/rep_e.bin"),
+    VERSION_SELECT("./memcard/rep_e.bin", "./memcard/rep_i.bin", "./memcard/rep_e.bin"), "./memcard/rep.bin",
+};
 #endif
 #if VERSION == VERSION_JPN
 /* Unknown retail object: the Japanese executable keeps this caption table, and nothing in it reads the table */
@@ -1619,55 +1616,21 @@ static char *memcard_captions[VERSION_SELECT(113, 120, 113)][6] = {memcard_capti
 };
 #endif
 static s32 memcard_message_slide_timer = 100;
-static char memcard_str_memmode_save[16] = "MEMMODE_SAVE";
-static char memcard_str_memmode_save_sector[20] = "MEMMODE_SAVE_SECTOR";
-static char memcard_str_memmode_load[16] = "MEMMODE_LOAD";
-static char memcard_str_memmode_list[16] = "MEMMODE_LIST";
-static char memcard_str_memmode_list_and_load[24] = "MEMMODE_LIST_AND_LOAD";
-static char memcard_str_memmode_delete[16] = "MEMMODE_DELETE";
-static char memcard_str_memmode_check[16] = "MEMMODE_CHECK";
-static char *memcard_mode_names[8] = {memcard_str_memmode_save, memcard_str_memmode_save_sector, memcard_str_memmode_load, memcard_str_memmode_list, memcard_str_memmode_list_and_load, memcard_str_memmode_delete, memcard_str_memmode_check, 0};
-static char memcard_str_memsub_halt[12] = "MEMSUB_HALT";
-static char memcard_str_memsub_error[16] = "MEMSUB_ERROR";
-static char memcard_str_memsub_nosave_exit[20] = "MEMSUB_NOSAVE_EXIT";
-static char memcard_str_memsub_mount[16] = "MEMSUB_MOUNT";
-static char memcard_str_memsub_check[16] = "MEMSUB_CHECK";
-static char memcard_str_memsub_format_query[20] = "MEMSUB_FORMAT_QUERY";
-static char memcard_str_memsub_format[16] = "MEMSUB_FORMAT";
-static char memcard_str_memsub_get_serial[20] = "MEMSUB_GET_SERIAL";
-static char memcard_str_memsub_delete_tmp[20] = "MEMSUB_DELETE_TMP";
-static char memcard_str_memsub_check_free[20] = "MEMSUB_CHECK_FREE";
-static char memcard_str_memsub_check_exist[20] = "MEMSUB_CHECK_EXIST";
-static char memcard_str_memsub_overwrite_query[24] = "MEMSUB_OVERWRITE_QUERY";
-static char memcard_str_memsub_delete_file[20] = "MEMSUB_DELETE_FILE";
-static char memcard_str_memsub_create_tmp[20] = "MEMSUB_CREATE_TMP";
-static char memcard_str_memsub_get_stat[16] = "MEMSUB_GET_STAT";
-static char memcard_str_memsub_save_tmp[16] = "MEMSUB_SAVE_TMP";
-static char memcard_str_memsub_set_stat[16] = "MEMSUB_SET_STAT";
-static char memcard_str_memsub_delete_old[20] = "MEMSUB_DELETE_OLD";
-static char memcard_str_memsub_rename[16] = "MEMSUB_RENAME";
-static char memcard_str_memsub_check_free_last[24] = "MEMSUB_CHECK_FREE_LAST";
-static char memcard_str_memsub_save_end[16] = "MEMSUB_SAVE_END";
-static char memcard_str_memsub_noload_exit[20] = "MEMSUB_NOLOAD_EXIT";
-static char memcard_str_memsub_format_end[20] = "MEMSUB_FORMAT_END";
-static char memcard_str_memsub_load_file[20] = "MEMSUB_LOAD_FILE";
-static char memcard_str_memsub_load_end[16] = "MEMSUB_LOAD_END";
-static char memcard_str_memsub_get_list[16] = "MEMSUB_GET_LIST";
-static char memcard_str_memsub_list_end[16] = "MEMSUB_LIST_END";
-static char memcard_str_memsub_nolist_exit[20] = "MEMSUB_NOLIST_EXIT";
-static char memcard_str_memsub_delete_name[20] = "MEMSUB_DELETE_NAME";
-static char memcard_str_memsub_delete_end[20] = "MEMSUB_DELETE_END";
-static char memcard_str_memsub_nodel_exit[20] = "MEMSUB_NODEL_EXIT";
-static char memcard_str_memsub_nofile_checkfree[24] = "MEMSUB_NOFILE_CHECKFREE";
-static char memcard_str_memsub_noload_exit_nomsg[28] = "MEMSUB_NOLOAD_EXIT_NOMSG";
-static char memcard_str_memsub_get_list_middle[24] = "MEMSUB_GET_LIST_MIDDLE";
-static char memcard_str_memsub_check_end[20] = "MEMSUB_CHECK_END";
-static char memcard_str_memsub_get_list_nobar[24] = "MEMSUB_GET_LIST_NOBAR";
-static char memcard_str_memsub_save_sector_tmp[24] = "MEMSUB_SAVE_SECTOR_TMP";
-static char memcard_str_memsub_save_header_tmp[24] = "MEMSUB_SAVE_HEADER_TMP";
-static char memcard_str_memsub_encoding[16] = "MEMSUB_ENCODING";
-static char memcard_str_memsub_attribute[20] = "MEMSUB_ATTRIBUTE";
-static char *memcard_submode_names[41] = {memcard_str_memsub_halt, memcard_str_memsub_error, memcard_str_memsub_nosave_exit, memcard_str_memsub_mount, memcard_str_memsub_check, memcard_str_memsub_format_query, memcard_str_memsub_format, memcard_str_memsub_get_serial, memcard_str_memsub_delete_tmp, memcard_str_memsub_check_free, memcard_str_memsub_check_exist, memcard_str_memsub_overwrite_query, memcard_str_memsub_delete_file, memcard_str_memsub_create_tmp, memcard_str_memsub_get_stat, memcard_str_memsub_save_tmp, memcard_str_memsub_set_stat, memcard_str_memsub_delete_old, memcard_str_memsub_rename, memcard_str_memsub_check_free_last, memcard_str_memsub_save_end, memcard_str_memsub_noload_exit, memcard_str_memsub_format_end, memcard_str_memsub_load_file, memcard_str_memsub_load_end, memcard_str_memsub_get_list, memcard_str_memsub_list_end, memcard_str_memsub_nolist_exit, memcard_str_memsub_delete_name, memcard_str_memsub_delete_end, memcard_str_memsub_nodel_exit, memcard_str_memsub_nofile_checkfree, memcard_str_memsub_noload_exit_nomsg, memcard_str_memsub_get_list_middle, memcard_str_memsub_check_end, memcard_str_memsub_get_list_nobar, memcard_str_memsub_save_sector_tmp, memcard_str_memsub_save_header_tmp, memcard_str_memsub_encoding, memcard_str_memsub_attribute, 0};
+static char *memcard_mode_names[8] = {
+    "MEMMODE_SAVE", "MEMMODE_SAVE_SECTOR", "MEMMODE_LOAD", "MEMMODE_LIST", "MEMMODE_LIST_AND_LOAD", "MEMMODE_DELETE",
+    "MEMMODE_CHECK", 0,
+};
+static char *memcard_submode_names[41] = {
+    "MEMSUB_HALT", "MEMSUB_ERROR", "MEMSUB_NOSAVE_EXIT", "MEMSUB_MOUNT", "MEMSUB_CHECK", "MEMSUB_FORMAT_QUERY",
+    "MEMSUB_FORMAT", "MEMSUB_GET_SERIAL", "MEMSUB_DELETE_TMP", "MEMSUB_CHECK_FREE", "MEMSUB_CHECK_EXIST",
+    "MEMSUB_OVERWRITE_QUERY", "MEMSUB_DELETE_FILE", "MEMSUB_CREATE_TMP", "MEMSUB_GET_STAT", "MEMSUB_SAVE_TMP",
+    "MEMSUB_SET_STAT", "MEMSUB_DELETE_OLD", "MEMSUB_RENAME", "MEMSUB_CHECK_FREE_LAST", "MEMSUB_SAVE_END",
+    "MEMSUB_NOLOAD_EXIT", "MEMSUB_FORMAT_END", "MEMSUB_LOAD_FILE", "MEMSUB_LOAD_END", "MEMSUB_GET_LIST",
+    "MEMSUB_LIST_END", "MEMSUB_NOLIST_EXIT", "MEMSUB_DELETE_NAME", "MEMSUB_DELETE_END", "MEMSUB_NODEL_EXIT",
+    "MEMSUB_NOFILE_CHECKFREE", "MEMSUB_NOLOAD_EXIT_NOMSG", "MEMSUB_GET_LIST_MIDDLE", "MEMSUB_CHECK_END",
+    "MEMSUB_GET_LIST_NOBAR", "MEMSUB_SAVE_SECTOR_TMP", "MEMSUB_SAVE_HEADER_TMP", "MEMSUB_ENCODING",
+    "MEMSUB_ATTRIBUTE", 0,
+};
 #if VERSION == VERSION_JPN
 static MemcardStartFunc memcard_mode_start_funcs[8] = {
     memcard_start_save_mode, memcard_start_save_sector_mode, memcard_start_load_mode, memcard_start_list_mode, memcard_start_list_and_load_mode, memcard_start_delete_mode,

@@ -11,11 +11,7 @@
 // bitmap_records: .data size 0x1D60 (188 x 0x28)
 #include "rel/main_rel/bitmap_resource.h"
 
-// bitmap_str_bitmap_c: .data size 0x9, 7 refs from bitmap.c (own data block)
-extern u8 bitmap_str_bitmap_c[0x9];
 
-// bitmap_str_ctgr_is_wrong: .data size 0x19, 4 refs from bitmap.c (own data block)
-extern u8 bitmap_str_ctgr_is_wrong[0x19];
 
 // font_furigana_markup: .bss size 0x4, 0 refs from bitmap.c
 extern s32 font_furigana_markup;
@@ -29,7 +25,5 @@ extern u16 font_chars[];
 // font_furigana_visible: .data size 0x4, 0 refs from bitmap.c
 extern s32 font_furigana_visible;
 
-// bitmap_str_heap_id_is_wrong: .data size 0x1A, 1 refs from bitmap.c (own data block)
-extern u8 bitmap_str_heap_id_is_wrong[0x1A];
 
 #endif  // REL_MAIN_REL_BITMAP_H

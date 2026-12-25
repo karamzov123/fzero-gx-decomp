@@ -405,90 +405,18 @@ static u16 car_lod_draw_times[30][5];
 static struct { AvModelArchive *list; void *texture; } car_story_models;
 
 /* TU A .data (1F1D8..209C0), retail order */
-static char car_code_str_rgaze[8] = "RGAZE";
-static char car_code_str_wcat[8] = "WCAT";
-static char car_code_str_gfox[8] = "GFOX";
-static char car_code_str_itiger[8] = "ITIGER";
-static char car_code_str_fsting[8] = "FSTING";
-static char car_code_str_wgoose[8] = "WGOOSE";
-static char car_code_str_bfalcon[8] = "BFALCON";
-static char car_code_str_dclaw[8] = "DCLAW";
-static char car_code_str_gstar[8] = "GSTAR";
-static char car_code_str_lwy[4] = "LWY";
-static char car_code_str_mwolf[8] = "MWOLF";
-static char car_code_str_spira[8] = "SPIRA";
-static char car_code_str_danc[8] = "DANC";
-static char car_code_str_arobin[8] = "AROBIN";
-static char car_code_str_bfang[8] = "BFANG";
-static char car_code_str_sphan[8] = "SPHAN";
-static char car_code_str_gpan[8] = "GPAN";
-static char car_code_str_hspeed[8] = "HSPEED";
-static char car_code_str_sang[8] = "SANG";
-static char car_code_str_kmete[8] = "KMETE";
-static char car_code_str_qmete[8] = "QMETE";
-static char car_code_str_tnori[8] = "TNORI";
-static char car_code_str_nthun[8] = "NTHUN";
-static char car_code_str_wboar[8] = "WBOAR";
-static char car_code_str_hhawk[8] = "HHAWK";
-static char car_code_str_wwasp[8] = "WWASP";
-static char car_code_str_mty[4] = "MTY";
-static char car_code_str_mhurr[8] = "MHURR";
-static char car_code_str_cbear[8] = "CBEAR";
-static char car_code_str_bbull[8] = "BBULL";
-static char car_code_str_darks[8] = "DARKS";
-static char car_code_str_fats[8] = "FATS";
-static char car_code_str_scarp[8] = "SCARP";
-static char car_code_str_pinks[8] = "PINKS";
-static char car_code_str_mgull[8] = "MGULL";
-static char car_code_str_srat[8] = "SRAT";
-static char car_code_str_smoon[8] = "SMOON";
-static char car_code_str_prabbit[8] = "PRABBIT";
-static char car_code_str_gtaxi[8] = "GTAXI";
-static char car_code_str_rrock[8] = "RROCK";
-static char car_code_str_rainp[8] = "RAINP";
-char *car_code_names[41] = {car_code_str_rgaze, car_code_str_wcat, car_code_str_gfox, car_code_str_itiger, car_code_str_fsting, car_code_str_wgoose, car_code_str_bfalcon, car_code_str_dclaw, car_code_str_gstar, car_code_str_lwy, car_code_str_mwolf, car_code_str_spira, car_code_str_danc, car_code_str_arobin, car_code_str_bfang, car_code_str_sphan, car_code_str_gpan, car_code_str_hspeed, car_code_str_sang, car_code_str_kmete, car_code_str_qmete, car_code_str_tnori, car_code_str_nthun, car_code_str_wboar, car_code_str_hhawk, car_code_str_wwasp, car_code_str_mty, car_code_str_mhurr, car_code_str_cbear, car_code_str_bbull, car_code_str_darks, car_code_str_fats, car_code_str_scarp, car_code_str_pinks, car_code_str_mgull, car_code_str_srat, car_code_str_smoon, car_code_str_prabbit, car_code_str_gtaxi, car_code_str_rrock, car_code_str_rainp};
-static char car_file_str_rgaze[8] = "rgaze";
-static char car_file_str_wcat[8] = "wcat";
-static char car_file_str_gfox[8] = "gfox";
-static char car_file_str_itiger[8] = "itiger";
-static char car_file_str_fsting[8] = "fsting";
-static char car_file_str_wgoose[8] = "wgoose";
-static char car_file_str_bfalcon[8] = "bfalcon";
-static char car_file_str_dclaw[8] = "dclaw";
-static char car_file_str_gstar[8] = "gstar";
-static char car_file_str_lwy[4] = "lwy";
-static char car_file_str_mwolf[8] = "mwolf";
-static char car_file_str_spira[8] = "spira";
-static char car_file_str_danc[8] = "danc";
-static char car_file_str_arobin[8] = "arobin";
-static char car_file_str_bfang[8] = "bfang";
-static char car_file_str_sphan[8] = "sphan";
-static char car_file_str_gpan[8] = "gpan";
-static char car_file_str_hspeed[8] = "hspeed";
-static char car_file_str_sang[8] = "sang";
-static char car_file_str_kmete[8] = "kmete";
-static char car_file_str_qmete[8] = "qmete";
-static char car_file_str_tnori[8] = "tnori";
-static char car_file_str_nthun[8] = "nthun";
-static char car_file_str_wboar[8] = "wboar";
-static char car_file_str_hhawk[8] = "hhawk";
-static char car_file_str_wwasp[8] = "wwasp";
-static char car_file_str_mty[4] = "mty";
-static char car_file_str_mhurr[8] = "mhurr";
-static char car_file_str_cbear[8] = "cbear";
-static char car_file_str_bbull[8] = "bbull";
-static char car_file_str_darks[8] = "darks";
-static char car_file_str_fats[8] = "fats";
-static char car_file_str_scarp[8] = "scarp";
-static char car_file_str_pinks[8] = "pinks";
-static char car_file_str_mgull[8] = "mgull";
-static char car_file_str_srat[8] = "srat";
-static char car_file_str_smoon[8] = "smoon";
-static char car_file_str_prabbit[8] = "prabbit";
-static char car_file_str_gtaxi[8] = "gtaxi";
-static char car_file_str_rrock[8] = "rrock";
-static char car_file_str_rainp[8] = "rainp";
-static char *car_file_names[41] = {car_file_str_rgaze, car_file_str_wcat, car_file_str_gfox, car_file_str_itiger, car_file_str_fsting, car_file_str_wgoose, car_file_str_bfalcon, car_file_str_dclaw, car_file_str_gstar, car_file_str_lwy, car_file_str_mwolf, car_file_str_spira, car_file_str_danc, car_file_str_arobin, car_file_str_bfang, car_file_str_sphan, car_file_str_gpan, car_file_str_hspeed, car_file_str_sang, car_file_str_kmete, car_file_str_qmete, car_file_str_tnori, car_file_str_nthun, car_file_str_wboar, car_file_str_hhawk, car_file_str_wwasp, car_file_str_mty, car_file_str_mhurr, car_file_str_cbear, car_file_str_bbull, car_file_str_darks, car_file_str_fats, car_file_str_scarp, car_file_str_pinks, car_file_str_mgull, car_file_str_srat, car_file_str_smoon, car_file_str_prabbit, car_file_str_gtaxi, car_file_str_rrock, car_file_str_rainp};
+char *car_code_names[41] = {
+    "RGAZE", "WCAT", "GFOX", "ITIGER", "FSTING", "WGOOSE", "BFALCON", "DCLAW", "GSTAR", "LWY", "MWOLF", "SPIRA",
+    "DANC", "AROBIN", "BFANG", "SPHAN", "GPAN", "HSPEED", "SANG", "KMETE", "QMETE", "TNORI", "NTHUN", "WBOAR",
+    "HHAWK", "WWASP", "MTY", "MHURR", "CBEAR", "BBULL", "DARKS", "FATS", "SCARP", "PINKS", "MGULL", "SRAT", "SMOON",
+    "PRABBIT", "GTAXI", "RROCK", "RAINP",
+};
+static char *car_file_names[41] = {
+    "rgaze", "wcat", "gfox", "itiger", "fsting", "wgoose", "bfalcon", "dclaw", "gstar", "lwy", "mwolf", "spira",
+    "danc", "arobin", "bfang", "sphan", "gpan", "hspeed", "sang", "kmete", "qmete", "tnori", "nthun", "wboar",
+    "hhawk", "wwasp", "mty", "mhurr", "cbear", "bbull", "darks", "fats", "scarp", "pinks", "mgull", "srat", "smoon",
+    "prabbit", "gtaxi", "rrock", "rainp",
+};
 static void (*car_part_mtx_funcs[41])(Car *) = {car_calc_part_mtxs_rgaze, car_calc_part_mtxs_wcat, car_calc_part_mtxs_gfox, car_calc_part_mtxs_itiger, car_calc_part_mtxs_fsting, car_calc_part_mtxs_wgoose, car_calc_part_mtxs_bfalcon, car_calc_part_mtxs_dclaw, car_calc_part_mtxs_gstar, car_calc_part_mtxs_lwy, car_calc_part_mtxs_mwolf, car_calc_part_mtxs_spira, car_calc_part_mtxs_danc, car_calc_part_mtxs_arobin, car_calc_part_mtxs_bfang, car_calc_part_mtxs_sphan, car_calc_part_mtxs_gpan, car_calc_part_mtxs_hspeed, car_calc_part_mtxs_sang, car_calc_part_mtxs_kmete, car_calc_part_mtxs_qmete, car_calc_part_mtxs_tnori, car_calc_part_mtxs_nthun, car_calc_part_mtxs_wboar, car_calc_part_mtxs_hhawk, car_calc_part_mtxs_wwasp, car_calc_part_mtxs_mty, car_calc_part_mtxs_mhurr, car_calc_part_mtxs_cbear, car_calc_part_mtxs_bbull, car_calc_part_mtxs_darks, car_calc_part_mtxs_fats, car_calc_part_mtxs_scarp, car_calc_part_mtxs_pinks, car_calc_part_mtxs_mgull, car_calc_part_mtxs_srat, car_calc_part_mtxs_smoon, car_calc_part_mtxs_prabbit, car_calc_part_mtxs_gtaxi, car_calc_part_mtxs_rrock, car_calc_part_mtxs_rainp};
 static ColorEntry car_color_list_rgaze[1] = {{-1}};
 static ColorEntry car_color_list2_rgaze[1] = {{-1}};
@@ -588,51 +516,16 @@ static ColorEntry car_color_list2_rrock[1] = {{-1}};
 static ColorEntry car_color_list_rainp[1] = {{-1}};
 static ColorEntry car_color_list2_rainp[1] = {{-1}};
 ColorEntry *car_color_lists[82] = {car_color_list_rgaze, car_color_list_wcat, car_color_list_gfox, car_color_list_itiger, car_color_list_fsting, car_color_list_wgoose, car_color_list_bfalcon, car_color_list_dclaw, car_color_list_gstar, car_color_list_lwy, car_color_list_mwolf, car_color_list_spira, car_color_list_danc, car_color_list_arobin, car_color_list_bfang, car_color_list_sphan, car_color_list_gpan, car_color_list_hspeed, car_color_list_sang, car_color_list_kmete, car_color_list_qmete, car_color_list_tnori, car_color_list_nthun, car_color_list_wboar, car_color_list_hhawk, car_color_list_wwasp, car_color_list_mty, car_color_list_mhurr, car_color_list_cbear, car_color_list_bbull, car_color_list_darks, car_color_list_fats, car_color_list_scarp, car_color_list_pinks, car_color_list_mgull, car_color_list_srat, car_color_list_smoon, car_color_list_prabbit, car_color_list_gtaxi, car_color_list_rrock, car_color_list_rainp, car_color_list2_rgaze, car_color_list2_wcat, car_color_list2_gfox, car_color_list2_itiger, car_color_list2_fsting, car_color_list2_wgoose, car_color_list2_bfalcon, car_color_list2_dclaw, car_color_list2_gstar, car_color_list2_lwy, car_color_list2_mwolf, car_color_list2_spira, car_color_list2_danc, car_color_list2_arobin, car_color_list2_bfang, car_color_list2_sphan, car_color_list2_gpan, car_color_list2_hspeed, car_color_list2_sang, car_color_list2_kmete, car_color_list2_qmete, car_color_list2_tnori, car_color_list2_nthun, car_color_list2_wboar, car_color_list2_hhawk, car_color_list2_wwasp, car_color_list2_mty, car_color_list2_mhurr, car_color_list2_cbear, car_color_list2_bbull, car_color_list2_darks, car_color_list2_fats, car_color_list2_scarp, car_color_list2_pinks, car_color_list2_mgull, car_color_list2_srat, car_color_list2_smoon, car_color_list2_prabbit, car_color_list2_gtaxi, car_color_list2_rrock, car_color_list2_rainp};
-static char car_link_state_str_non[4] = "NON";
-static char car_link_state_str_master_recv[12] = "MASTER RECV";
-static char car_link_state_str_master_send[12] = "MASTER SEND";
-static char car_link_state_str_slave_send[12] = "SLAVE SEND";
-static char car_link_state_str_slave_recv[12] = "SLAVE RECV";
-static char car_link_state_str_init[8] = "INIT";
-static char car_link_state_str_test[8] = "TEST";
-static char car_link_state_str_testend[8] = "TESTEND";
-static char car_link_state_str_setup[8] = "SETUP";
-static char car_link_state_str_setup_done[12] = "SETUP_DONE";
-static char car_link_state_str_setup_counter[16] = "SETUP_COUNTER";
-static char car_link_state_str_setup_cnt_done[16] = "SETUP_CNT_DONE";
-static char car_link_state_str_unlink[8] = "UNLINK";
-static char car_link_state_str_coin[8] = "COIN";
-static char car_link_state_str_entry_wait[12] = "ENTRY_WAIT";
-static char car_link_state_str_challenger[12] = "CHALLENGER";
-static char car_link_state_str_challenger_ok[16] = "CHALLENGER_OK";
-static char car_link_state_str_entry[8] = "ENTRY";
-static char car_link_state_str_entry_ok[12] = "ENTRY_OK";
-static char car_link_state_str_singlecheck[12] = "SINGLECHECK";
-static char car_link_state_str_singlecheck_ok[16] = "SINGLECHECK_OK";
-static char car_link_state_str_course[8] = "COURSE";
-static char car_link_state_str_course_ok[12] = "COURSE_OK";
-static char car_link_state_str_course_data[12] = "COURSE_DATA";
-static char car_link_state_str_course_data_ok[16] = "COURSE_DATA_OK";
-static char car_link_state_str_machine[8] = "MACHINE";
-static char car_link_state_str_machine_ok[12] = "MACHINE_OK";
-static char car_link_state_str_config[8] = "CONFIG";
-static char car_link_state_str_config_ok[12] = "CONFIG_OK";
-static char car_link_state_str_counteradjust[16] = "COUNTERADJUST";
-static char car_link_state_str_linkwait[12] = "LINKWAIT";
-static char car_link_state_str_linkwaitok[12] = "LINKWAITOK";
-static char car_link_state_str_linksel[8] = "LINKSEL";
-static char car_link_state_str_linkdeliverystart[20] = "LINKDELIVERYSTART";
-static char car_link_state_str_linkdelivery[16] = "LINKDELIVERY";
-static char car_link_state_str_linkdeliveryok[16] = "LINKDELIVERYOK";
-static char car_link_state_str_linkselok[12] = "LINKSELOK";
-static char car_link_state_str_courseview[12] = "COURSEVIEW";
-static char car_link_state_str_courseview_ok[16] = "COURSEVIEW_OK";
-static char car_link_state_str_linkreq[8] = "LINKREQ";
-static char car_link_state_str_linkstandby[12] = "LINKSTANDBY";
-static char car_link_state_str_linkok[8] = "LINKOK";
-static char car_link_state_str_link[8] = "LINK";
-static char car_link_state_str_pause[8] = "PAUSE";
-static void *car_link_state_names[50] = {(void *)0x4552524F, (void *)0x52000000, car_link_state_str_non, car_link_state_str_master_recv, car_link_state_str_master_send, car_link_state_str_slave_send, car_link_state_str_slave_recv, car_link_state_str_init, car_link_state_str_test, car_link_state_str_testend, car_link_state_str_setup, car_link_state_str_setup_done, car_link_state_str_setup_counter, car_link_state_str_setup_cnt_done, car_link_state_str_unlink, car_link_state_str_coin, car_link_state_str_entry_wait, car_link_state_str_challenger, car_link_state_str_challenger_ok, car_link_state_str_entry, car_link_state_str_entry_ok, car_link_state_str_singlecheck, car_link_state_str_singlecheck_ok, car_link_state_str_course, car_link_state_str_course_ok, car_link_state_str_course_data, car_link_state_str_course_data_ok, car_link_state_str_machine, car_link_state_str_machine_ok, car_link_state_str_config, car_link_state_str_config_ok, car_link_state_str_counteradjust, car_link_state_str_linkwait, car_link_state_str_linkwaitok, car_link_state_str_linksel, car_link_state_str_linkdeliverystart, car_link_state_str_linkdelivery, car_link_state_str_linkdeliveryok, car_link_state_str_linkselok, car_link_state_str_courseview, car_link_state_str_courseview_ok, car_link_state_str_linkreq, car_link_state_str_linkstandby, car_link_state_str_linkok, car_link_state_str_link, car_link_state_str_pause, car_link_state_names, (void *)0x10507, (void *)0x80C0D10, (void *)0x12170000};  /* fzgx-allow: A2 retail table words, not addresses */
+static char *car_link_state_names[45] = {
+    "NON", "MASTER RECV", "MASTER SEND", "SLAVE SEND", "SLAVE RECV", "INIT", "TEST", "TESTEND", "SETUP",
+    "SETUP_DONE", "SETUP_COUNTER", "SETUP_CNT_DONE", "UNLINK", "COIN", "ENTRY_WAIT", "CHALLENGER",
+    "CHALLENGER_OK", "ENTRY", "ENTRY_OK", "SINGLECHECK", "SINGLECHECK_OK", "COURSE", "COURSE_OK", "COURSE_DATA",
+    "COURSE_DATA_OK", "MACHINE", "MACHINE_OK", "CONFIG", "CONFIG_OK", "COUNTERADJUST", "LINKWAIT", "LINKWAITOK",
+    "LINKSEL", "LINKDELIVERYSTART", "LINKDELIVERY", "LINKDELIVERYOK", "LINKSELOK", "COURSEVIEW",
+    "COURSEVIEW_OK", "LINKREQ", "LINKSTANDBY", "LINKOK", "LINK", "PAUSE", "ERROR"
+};
+/* small ids in ascending order; nothing reads them */
+static u8 car_unread_ids[12] = {0, 1, 5, 7, 8, 12, 13, 16, 18, 23, 0, 0};
 static char *car_replay_event_names[8] = REPLAY_EVENT_NAMES;
 static u8 car_unread_4_bytes[4] = {0x06, 0x08, 0x00, 0x00};
 static f32 car_skip_draw_screen_size = 5.0f;

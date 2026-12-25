@@ -4,8 +4,6 @@
 /* sfx_set.c (CRI SFX): the settings of a handle. */
 
 /* The two SFX tag strings share this TU's read-only pool. */
-const char sfx_str_sfxz_tag[] __attribute__((aligned(8))) = "SFXZ";
-const char sfx_str_sfxinfe_tag[] __attribute__((aligned(8))) = "SFXINFE";
 
 
 void SFX_SetCompoMode(SFXHandle *handle, s32 mode) {
@@ -35,7 +33,7 @@ void SFX_SetTagInf(SFXHandle *handle, void *data, s32 size) {
     handle->tag_size = size;
     source.data = data;
     source.len = size;
-    if (SJ_SearchTag(&source, sfx_str_sfxz_tag, sfx_str_sfxinfe_tag, &found) == 0) {
+    if (SJ_SearchTag(&source, "SFXZ", "SFXINFE", &found) == 0) {
         SFXZ_ParseTagInfo(depth, 0, 0);
     } else {
         SFXZ_ParseTagInfo(depth, found.data, found.len);

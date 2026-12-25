@@ -2129,9 +2129,7 @@ u8 option_rumble_drawn_cursor = 0xFFU;
 s16 option_rumble_drawn_screen_state = -1;
 
 #if VERSION != VERSION_JPN
-char option_str_format_player_dots[10] = "%s%d\201c   ";
 
-char option_str_format_player_dots_value[9] = "%s%d\201c%s";
 #endif
 
 void option_rumble_draw_list(u32 cursor, char *caption) {
@@ -2181,7 +2179,7 @@ void option_rumble_draw_list(u32 cursor, char *caption) {
 #else
         if (main_language != LANGUAGE_JAPANESE) {
             font_set_z(0.205f);
-            sprintf(buf, option_str_format_player_dots, option_captions_controller[main_language], i + 1, text);
+            sprintf(buf, "%s%d\201c   ", option_captions_controller[main_language], i + 1, text);
             font_printf(option_str_format_s, buf);
             font_set_z(0.105000004f);
 #if VERSION == VERSION_PAL
@@ -2211,7 +2209,7 @@ void option_rumble_draw_list(u32 cursor, char *caption) {
             font_set_scale(0.8f, 0.8f);
 #endif
         } else {
-            sprintf(buf, option_str_format_player_dots_value, option_captions_controller[main_language], i + 1, text);
+            sprintf(buf, "%s%d\201c%s", option_captions_controller[main_language], i + 1, text);
             font_printf(option_str_format_s, buf);
         }
 #endif
@@ -3126,7 +3124,7 @@ void option_pcust_draw_bindings(void) {
                 OPTION_ROW_TEXT(option_controller_kind_names[kind]));
     }
 #else
-    sprintf(buf, option_str_format_player_dots_value, option_captions_controller_socket[main_language], option_pcust_port + 1,
+    sprintf(buf, "%s%d\201c%s", option_captions_controller_socket[main_language], option_pcust_port + 1,
             OPTION_ROW_TEXT(option_controller_kind_names[kind]));
 #endif
     sprite_draw_text_in_window(NULL, 320.0f, 100.0f, 0.05f, 48.0f, 0.8333333f, buf);

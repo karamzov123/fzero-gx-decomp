@@ -32,13 +32,12 @@ void DBInit(void) {
     DBVerbose = 1;
 }
 
-static char db_str_exception_destination[] __attribute__((aligned(16))) = "DBExceptionDestination\n";
 
 void __DBExceptionDestinationAux(void) {
     u32 *contextAddr = (u32 *)0xC0; /* fzgx-allow: A2 zero-page context pointer */
     void *exception_context = (void *)(*contextAddr + 0x80000000);
 
-    OSReport(db_str_exception_destination);
+    OSReport("DBExceptionDestination\n");
     OSDumpContext(exception_context);
     PPCHalt();
 }

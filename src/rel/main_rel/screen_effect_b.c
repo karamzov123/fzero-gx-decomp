@@ -206,7 +206,6 @@ CourseMapCamera stage_course_map_cameras[46] __attribute__((aligned(8))) = {
     {30.0f, {2685.91f, 3580.75f, -2473.1f}, {864.345f, -24.278f, -771.26f}},
 };
 
-static char str_grid[8] = "GRID";
 
 static u8 stage_file_load_disabled __attribute__((aligned(32))) = 0;
 static u8 stage_skip_background_load = 0;
@@ -1207,7 +1206,7 @@ static void stage_calc_select_bounds(void) {
     count = 0;
     for (i = 0; i < stage_model_archive->count; i++) {
         model = stage_model_archive->entries[i].model;
-        if (strstr(stage_model_archive->entries[i].name, str_grid) == 0) {
+        if (strstr(stage_model_archive->entries[i].name, "GRID") == 0) {
             radius = MAX(model->radius, radius);
             count++;
             psvec_add(sum, &model->center, sum);
@@ -1373,7 +1372,7 @@ static inline void stage_draw_select_models(void) {
     for (i = 0; i < (u32)stage_model_archive->count; i++) {
         model = stage_model_archive->entries[i].model;
         if (mode_current == MD_CUSTOMIZE) {
-            if (strstr(stage_model_archive->entries[i].name, str_grid) == 0) {
+            if (strstr(stage_model_archive->entries[i].name, "GRID") == 0) {
                 objput_set_mul_color(0.99607843f, 0.8f, 0.9411765f, 0.9f);
                 objput_draw_model_immediate(model);
                 objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);

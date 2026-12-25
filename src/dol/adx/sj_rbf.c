@@ -339,10 +339,9 @@ void SJRBF_Init(void) {
     SJCRS_Unlock();
 }
 
-static const char sjrbf_str_error[] = "SJRBF Error";
 
 void SJRBF_Error(void *object, int error) {
-    SJERR_CallErr(sjrbf_str_error);
+    SJERR_CallErr("SJRBF Error");
 }
 
 SJRingBuffer sjrbf_obj[256];

@@ -26,7 +26,6 @@ static char invalidShortName[] __attribute__((aligned(8))) =
     "is a temporary restriction and will be removed soon\n";
 static char fileNotFound[] __attribute__((aligned(8))) = "Warning: DVDOpen(): file '%s' was not found under %s.\n";
 static char readAsyncOutOfRange[] __attribute__((aligned(4))) = "DVDReadAsync(): specified area is out of the file  ";
-static char readOutOfRange[] __attribute__((aligned(4))) = "DVDRead(): specified area is out of the file  ";
 
 int tolower(int c);
 BOOL DVDReadAbsAsyncPrio(DVDCommandBlock *block, void *addr, s32 length, s32 offset,
@@ -275,10 +274,10 @@ s32 DVDReadPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, s32 p
     BOOL enabled;
     s32 retVal;
     if (!((0 <= offset) && (offset < fileInfo->length))) {
-        OSPanic("dvdfs.c", VERSION_SELECT(812, 816, 812), readOutOfRange);
+        OSPanic("dvdfs.c", VERSION_SELECT(812, 816, 812), "DVDRead(): specified area is out of the file  ");
     }
     if (!((0 <= offset + length) && (offset + length < fileInfo->length + 32))) {
-        OSPanic("dvdfs.c", VERSION_SELECT(818, 822, 818), readOutOfRange);
+        OSPanic("dvdfs.c", VERSION_SELECT(818, 822, 818), "DVDRead(): specified area is out of the file  ");
     }
     block = &fileInfo->cb;
     result =

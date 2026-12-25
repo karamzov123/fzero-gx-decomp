@@ -208,13 +208,8 @@ s16 live_camera_bgm_change_delay = 0x3C;
 #if VERSION == VERSION_PAL
 /* GFZP01 localises the camera names: five languages (EN, DE, FR, ES, IT) per message, and a table
  * of six slots per mode (the sixth repeats English), indexed by the language number. */
-char live_camera_str_game_camera_en[12] = "Game camera";
-char live_camera_str_game_camera_de[12] = "Spielkamera";
-char live_camera_str_game_camera_fr[14] = "Camera de jeu";
-char live_camera_str_game_camera_es[17] = "C\xE1mara del juego";
-char live_camera_str_game_camera_it[17] = "Visuale di gioco";
 char *live_camera_game_camera_names[6] = {
-    live_camera_str_game_camera_en, live_camera_str_game_camera_de, live_camera_str_game_camera_fr, live_camera_str_game_camera_es, live_camera_str_game_camera_it,
+    "Game camera", "Spielkamera", "Camera de jeu", "C\xE1mara del juego", "Visuale di gioco",
 };
 char live_camera_str_auto_camera_en[12] = "Auto camera";
 char live_camera_str_auto_camera_de[12] = "Auto-Kamera";

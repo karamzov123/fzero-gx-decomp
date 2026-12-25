@@ -14,8 +14,6 @@ extern u32 sound_active_voice_count;
 // sound_is_paused: .bss size 0x1, 9 refs from sound.c
 extern u8 sound_is_paused;
 
-// sound_str_file: .data size 0x8, 5 refs from sound.c (own data block)
-extern char sound_str_file[8];
 
 // sound_track_volumes: .data size 0xC4, 5 refs from sound.c
 extern s16 sound_track_volumes[0x62];

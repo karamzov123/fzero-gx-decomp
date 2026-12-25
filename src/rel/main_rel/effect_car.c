@@ -88,7 +88,6 @@ extern void effect_car_spawn_break_ptcl(EffectObject *car, Vec3 *dir, s32 count,
 extern void effect_car_spawn_spark_burst(EffectObject *source, Vec3 *dir, f32 strength, f32 spread);
 extern void game_camera_set_shake(s16 index, s16 mode, s32 value, const f32 *delta);
 
-char effect_car_str_effect_car_c[] = "effect_car.c";
 s8 effect_car_unread_view_rows[0x60];
 
 void effect_car_init(EffectObject *effect) {
@@ -101,7 +100,7 @@ void effect_car_init(EffectObject *effect) {
 {
     u8 *base;
     base = effect->user_data;
-    effect->model = alloc_zeroed_from_heap(__OSCurrHeap, 0x300, effect_car_str_effect_car_c, 0xc7);
+    effect->model = alloc_zeroed_from_heap(__OSCurrHeap, 0x300, "effect_car.c", 0xc7);
     car_get_pos(effect->car_index, &effect->pos);
     memset(&entry, 0, sizeof(EffectObject));
     entry.car_index = effect->car_index;
@@ -121,7 +120,7 @@ void effect_car_init(EffectObject *effect) {
 
 // Frees the model buffer of the effect.
 void effect_car_exit(EffectObject *effect) {
-    alloc_free_to_heap(__OSCurrHeap, effect->model, effect_car_str_effect_car_c, 0xe2);
+    alloc_free_to_heap(__OSCurrHeap, effect->model, "effect_car.c", 0xe2);
 }
 /* Clamp x to [lo, hi]. */
 static inline f32 effect_car_clamp(f32 lo, f32 hi, f32 x) {

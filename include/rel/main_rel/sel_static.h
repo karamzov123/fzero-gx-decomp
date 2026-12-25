@@ -47,6 +47,5 @@ extern CarColorSets sels_car_color_sets;
 extern struct MachineRecord *sels_machine_records;
 extern const char *sels_wait_motion_names[3];
 extern char sels_str_task_machine_config_disp[23];
-extern char sels_str_task_mini_stage_disp[19];
 
 #endif  // REL_MAIN_REL_SEL_STATIC_H

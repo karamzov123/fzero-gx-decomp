@@ -7,7 +7,6 @@
 #include "dol/trk/trk_buffer.h"
 
 TRKBuffer gTRKMsgBufs[3] __attribute__((aligned(8)));
-const char trk_str_no_buffer_available[29] = "ERROR : No buffer available\n";
 extern u32 lbl_80095678[];
 
 DSError TRKReadBuffer(TRKBuffer *msg, void *data, size_t length);
@@ -143,7 +142,7 @@ int TRKGetFreeBuffer(int *id, TRKBuffer **buffer) {
         i++;
     }
     if (error == 0x300) {
-        usr_puts_serial(trk_str_no_buffer_available);
+        usr_puts_serial("ERROR : No buffer available\n");
     }
     return error;
 }

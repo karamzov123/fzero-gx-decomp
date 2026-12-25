@@ -17,7 +17,6 @@
 
 volatile u32 som_sync_buffer_size = 0x10000;  /* fzgx-allow: S2 retail keeps the load order */
 volatile u32 som_async_buffer_size = 0x8000;  /* fzgx-allow: S2 retail keeps the load order */
-char som_str_som_c[] = "som.c";
 
 
 
@@ -307,8 +306,8 @@ static inline void som_close_stream(LoadHandle *file, void **buffers) {
     som_wait_for_read();
 #endif
     load_close(file);
-    alloc_free_to_heap(__OSCurrHeap, buffers[1], som_str_som_c, 0x277);
-    alloc_free_to_heap(__OSCurrHeap, buffers[0], som_str_som_c, 0x278);
+    alloc_free_to_heap(__OSCurrHeap, buffers[1], "som.c", 0x277);
+    alloc_free_to_heap(__OSCurrHeap, buffers[0], "som.c", 0x278);
 }
 
 /* LZSS decoder: 4 KB ring buffer, 12-bit offsets, 4-bit lengths (threshold 2). */
@@ -350,15 +349,15 @@ SomResult som_decode_lzss_stream(SomSource *source, const LoadHandle *handle) {
     }
 #endif
 
-    buffers[0] = alloc_from_heap(__OSCurrHeap, som_async_buffer_size, som_str_som_c, 0x243);
-    buffers[1] = alloc_from_heap(__OSCurrHeap, som_async_buffer_size, som_str_som_c, 0x244);
+    buffers[0] = alloc_from_heap(__OSCurrHeap, som_async_buffer_size, "som.c", 0x243);
+    buffers[1] = alloc_from_heap(__OSCurrHeap, som_async_buffer_size, "som.c", 0x244);
 #ifndef __MWERKS__
     if (buffers[0] == NULL || buffers[1] == NULL) {
         if (buffers[0] != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, buffers[0], som_str_som_c, 0x278);
+            alloc_free_to_heap(__OSCurrHeap, buffers[0], "som.c", 0x278);
         }
         if (buffers[1] != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, buffers[1], som_str_som_c, 0x277);
+            alloc_free_to_heap(__OSCurrHeap, buffers[1], "som.c", 0x277);
         }
         load_close(&file);
         return 0;

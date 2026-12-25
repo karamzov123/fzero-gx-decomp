@@ -353,8 +353,7 @@ void sels_select_car_color(s16 idx, RaceSelect *obj, PlayerWait *slots)
 /* fzgx:end sels_select_car_color */
 
 /* fzgx:begin sels_update_machine_config_players */
-char sels_str_sel_wait[] = "SEL_WAIT";
-const char *sels_wait_motion_names[] = { sels_str_sel_wait, "SEL_WAIT_01", "SEL_WAIT_02" };
+const char *sels_wait_motion_names[] = { "SEL_WAIT", "SEL_WAIT_01", "SEL_WAIT_02" };
 
 const char *sel_static_link_state_names[] = {
     "NON",
@@ -421,9 +420,6 @@ char allocFull[] = "sels_rob_arc_alloc: load_rob is full.\n";
 char getIdNull[] = "sels_rob_arc_get_id: Pointer is NULL.\n";
 char freeNull[] = "sels_rob_arc_free: Pointer is NULL.\n";
 u32 sels_wait_motion_step[4] = { 0, 1, 2, 3 };
-char sels_str_sel_end[] = "SEL_END";
-char sels_str_sel_dec[] = "SEL_DEC";
-char sels_str_task_mini_stage_disp[] = "SelS_MiniStageDisp";
 
 #include "game/pad.h"
 
@@ -1144,7 +1140,7 @@ int sels_start_rob_end_motion(PlayerWait *wait, struct DecideRobs *rob_pair) {
                 robs->partner_robs[i].flags |= 0x80000000;
             }
         } else {
-            motion = strtable_find(&robs->first->slots[ROB_BODY].skeleton->motions->names, sels_str_sel_end);
+            motion = strtable_find(&robs->first->slots[ROB_BODY].skeleton->motions->names, "SEL_END");
             rob_set_motion(robs->first, &robs->first->slots[ROB_BODY], motion);
             for (i=0; i<sels_get_partner_num(sels_get_chara_car(robs->first->character)); i++) {
                 rob_set_motion(&robs->partner_robs[i], &robs->partner_robs[i].slots[ROB_BODY], motion);
@@ -1165,7 +1161,7 @@ void sels_start_rob_decide_motion(s16 player, s16 car, Rob *rob, Rob *partners, 
     Skeleton *skeleton;
     s32 flags;
 
-    motion_name = sels_str_sel_dec;
+    motion_name = "SEL_DEC";
 
     flags = race_select.flags;
 
@@ -1348,7 +1344,7 @@ s32 sels_get_time_left(void) {
 void sels_init_mini_stage(TaskManager *manager, s32 *result, u32 level, u8 *course) {
     stage_load_select(*course);
     event_set_manager(manager);
-    *result = event_set(sels_str_task_mini_stage_disp, SelS_MiniStageDisp, course, level);
+    *result = event_set("SelS_MiniStageDisp", SelS_MiniStageDisp, course, level);
 }
 /* fzgx:end sels_init_mini_stage */
 

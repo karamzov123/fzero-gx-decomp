@@ -289,7 +289,6 @@ f32 screen_effect_glow_scale_y = 1.0f;
 u8 screen_effect_noise_size[4] = {0x08,0x00,0x00,0x00};
 u8 screen_effect_str_screen_effect_c[] = "screen_effect.c";
 char screen_effect_str_cant_double_create_heap[] = "Can't Double Create Heap\n";
-char screen_effect_str_wrong_value[] = "Error! : Wrong Value.";
 void screen_effect_check_image_index(u8 slot, u8 index) {
     u32 slot_index;
     s32 mode;
@@ -308,7 +307,7 @@ void screen_effect_check_image_index(u8 slot, u8 index) {
         valid = image_index <= last_index;
         if (valid != 0U && mode != 0) return;
     }
-    OSPanic((const char *)screen_effect_str_screen_effect_c, 394, screen_effect_str_wrong_value);
+    OSPanic((const char *)screen_effect_str_screen_effect_c, 394, "Error! : Wrong Value.");
 }
 
 void screen_effect_init(void) {
@@ -1176,7 +1175,6 @@ void *screen_effect_draw(ScreenEffect *effect)
         break;
     }
 }
-u8 screen_effect_str_draw_quad_st_wrong[] = "Error!: draw_quad   (s,t) is wrong\n";
 
 static inline BOOL is_in_unit_range(f32 v) {
     if (v > 1.0f) {
@@ -1203,7 +1201,7 @@ void draw_quad(const Vec3 *corners, const ScreenCaptureRect *rect, ScreenRect *c
 
     for (i = 0; i < 4; i++) {
         if (!is_in_unit_range(s[i]) || !is_in_unit_range(t[i])) {
-            OSPanic((const char *)screen_effect_str_screen_effect_c, SCREEN_EFFECT_LINE(1939), (const char *)screen_effect_str_draw_quad_st_wrong);
+            OSPanic((const char *)screen_effect_str_screen_effect_c, SCREEN_EFFECT_LINE(1939), "Error!: draw_quad   (s,t) is wrong\n");
         }
     }
 
@@ -1325,7 +1323,6 @@ void screen_effect_capture(s32 after_draw) {
         GXInvalidateTexAll();
     }
 }
-char screen_effect_str_set_mode_manager_full[] = "Error!: ScrefcSetMode   Manager is Full\n";
 
 void screen_effect_capture_image(ScreenEffect *effect, u32 index) {
     u32 image_index = index & 0xFF;
@@ -1353,7 +1350,7 @@ u8 ScrefcSetMode(s32 mode, const ScreenCaptureRect *rect, s32 alloc_images) {
             goto found;  /* fzgx-allow: S1 retail falls from the exhausted loop straight into OSPanic */
         }
     }
-    OSPanic((const char *)screen_effect_str_screen_effect_c, SCREEN_EFFECT_LINE(2169), screen_effect_str_set_mode_manager_full);
+    OSPanic((const char *)screen_effect_str_screen_effect_c, SCREEN_EFFECT_LINE(2169), "Error!: ScrefcSetMode   Manager is Full\n");
 found:
     screen_effect_reset(effect);
     effect->mode = mode;
@@ -1406,7 +1403,6 @@ void screen_effect_reset(ScreenEffect *effect) {
     effect->image_borrowed[4] = 0;
 }
 
-u8 screen_effect_str_set_locsize_copy_size_0[] = "Error!: ScrefcSetModeLocsize   Copy size is zero.\n";
 f32 ScrefcSetModeLocsize(ScreenEffect *effect, const ScreenCaptureRect *rect) {
     s32 a;
     s32 b;
@@ -1415,7 +1411,7 @@ f32 ScrefcSetModeLocsize(ScreenEffect *effect, const ScreenCaptureRect *rect) {
     s16 height;
     if (rect != NULL) {
         if (rect->width <= 1 || rect->height <= 1) {
-            OSPanic((const char *)screen_effect_str_screen_effect_c, SCREEN_EFFECT_LINE(2262), (const char *)screen_effect_str_set_locsize_copy_size_0);
+            OSPanic((const char *)screen_effect_str_screen_effect_c, SCREEN_EFFECT_LINE(2262), "Error!: ScrefcSetModeLocsize   Copy size is zero.\n");
         }
         effect->capture = *rect;
     } else {
@@ -1710,7 +1706,6 @@ void screen_effect_load_noise_mtx(void) {
     GXLoadTexMtxImm(second, 30, 1);
 }
 
-char screen_effect_str_noise_update[] = "Error!:noise_update";
 void noise_update(ScreenEffect *work) {
     u16 shift;
     s32 i;
@@ -1730,7 +1725,7 @@ void noise_update(ScreenEffect *work) {
         }
     }
     if (shift == 0) {
-        OSPanic((const char *)screen_effect_str_screen_effect_c, SCREEN_EFFECT_LINE(2847), screen_effect_str_noise_update);
+        OSPanic((const char *)screen_effect_str_screen_effect_c, SCREEN_EFFECT_LINE(2847), "Error!:noise_update");
     }
 
     for (y = 0; y < 64; y++) {
@@ -1886,7 +1881,7 @@ void screen_effect_draw_depth_grid(const Vec3 *corners, const ScreenCaptureRect 
 
     for (i = 0; i < 4; i++) {
         if (!is_in_unit_range(s[i]) || !is_in_unit_range(t[i])) {
-            OSPanic((const char *)screen_effect_str_screen_effect_c, SCREEN_EFFECT_LINE(3108), (const char *)screen_effect_str_draw_quad_st_wrong);
+            OSPanic((const char *)screen_effect_str_screen_effect_c, SCREEN_EFFECT_LINE(3108), "Error!: draw_quad   (s,t) is wrong\n");
         }
     }
 

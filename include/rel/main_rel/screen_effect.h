@@ -70,8 +70,6 @@ extern u32 screen_effect_prev_heap;
 // light_scene_def_null: .data size 0x34, 0 refs from screen_effect.c
 extern LightDef light_scene_def_null;
 
-// screen_effect_str_draw_quad_st_wrong: .data size 0x24, 2 refs from screen_effect.c (own data block)
-extern u8 screen_effect_str_draw_quad_st_wrong[0x24];
 
 // stage_texture_list: .bss size 0x4, 2 refs from screen_effect.c
 extern struct AvTextureList *stage_texture_list;
@@ -79,8 +77,6 @@ extern struct AvTextureList *stage_texture_list;
 // light_menu_def: .data size 0x34, 1 refs from screen_effect.c (own data block)
 extern LightDef light_menu_def;
 
-// screen_effect_str_set_locsize_copy_size_0: .data size 0x33, 1 refs from screen_effect.c (own data block)
-extern u8 screen_effect_str_set_locsize_copy_size_0[0x33];
 
 
 #endif  // REL_MAIN_REL_SCREEN_EFFECT_H

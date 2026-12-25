@@ -194,10 +194,9 @@ const char *sound_link_state_names[45] = {
 };
 const char *sound_replay_event_names[8] = REPLAY_EVENT_NAMES;
 #endif
-char sound_str_adv_ac_path[24] = "/snd/adx_bgm/adv_ac.adx";
 
 const char *sound_track_paths[0x61] = {
-    sound_str_adv_ac_path,
+    "/snd/adx_bgm/adv_ac.adx",
     "/snd/adx_bgm/adv_gc.adx",
     "/snd/adx_bgm/bblue.adx",
     "/snd/adx_bgm/cardcheck.adx",
@@ -1250,34 +1249,25 @@ char *sound_voice_paths[947] = {
     "snd/ahx/zoda_9.ahx"
 };
 
-char sound_str_pack_bin_path_0[25] = "/snd/normal_se/PACK0.bin";
 
-char sound_str_pack_bin_path_1[25] = "/snd/normal_se/PACK1.bin";
 
-char sound_str_pack_bin_path_2[25] = "/snd/normal_se/PACK2.bin";
-char sound_str_pack_bin_path_3[25] = "/snd/normal_se/PACK3.bin";
 SoundPackPaths sound_pack_bin_paths = {
-    sound_str_pack_bin_path_0,
-    sound_str_pack_bin_path_1,
-    sound_str_pack_bin_path_2,
-    sound_str_pack_bin_path_3
+    "/snd/normal_se/PACK0.bin",
+    "/snd/normal_se/PACK1.bin",
+    "/snd/normal_se/PACK2.bin",
+    "/snd/normal_se/PACK3.bin"
 };
 #if VERSION == VERSION_PAL
 /* GFZP01 only: one table-file path per language pack and two 0x40-byte settings blocks. */
-char sound_str_pack_tbl_path_0[25] = "/snd/normal_se/PACK0.tbl";
-char sound_str_pack_tbl_path_1[25] = "/snd/normal_se/PACK1.tbl";
-char sound_str_pack_tbl_path_2[25] = "/snd/normal_se/PACK2.tbl";
-char sound_str_pack_tbl_path_3[25] = "/snd/normal_se/PACK3.tbl";
 SoundPackPaths sound_pack_tbl_paths = {
-    sound_str_pack_tbl_path_0,
-    sound_str_pack_tbl_path_1,
-    sound_str_pack_tbl_path_2,
-    sound_str_pack_tbl_path_3
+    "/snd/normal_se/PACK0.tbl",
+    "/snd/normal_se/PACK1.tbl",
+    "/snd/normal_se/PACK2.tbl",
+    "/snd/normal_se/PACK3.tbl"
 };
 s32 sound_bank_area_sizes[16] = {0x10000, 0x10000};
 s32 sound_wave_area_sizes[16] = {0x7A140, 0x635F00};
 #endif
-char sound_str_file[8] = "sound.c";
 /* sound.c .bss 6EA98..6F520 in retail order */
 u32 sound_cleared_first_word = 0;
 u32 sound_saved_heap = 0;
@@ -1346,7 +1336,7 @@ void *sound_axfx_alloc(u32 size) {
     void *result;
 
     sound_saved_heap = OSSetCurrentHeap(alloc_get_system_heap());
-    result = alloc_from_heap(__OSCurrHeap, size, sound_str_file, SOUND_LINE(0x94, 0x92, 185));
+    result = alloc_from_heap(__OSCurrHeap, size, "sound.c", SOUND_LINE(0x94, 0x92, 185));
     OSSetCurrentHeap(sound_saved_heap);
     return result;
 }
@@ -1354,7 +1344,7 @@ void *sound_axfx_alloc(u32 size) {
 // Frees to the system heap for the AXFX library.
 void sound_axfx_free(void *ptr) {
     sound_saved_heap = OSSetCurrentHeap(alloc_get_system_heap());
-    alloc_free_to_heap(__OSCurrHeap, ptr, sound_str_file, SOUND_LINE(0x9c, 0x9a, 193));
+    alloc_free_to_heap(__OSCurrHeap, ptr, "sound.c", SOUND_LINE(0x9c, 0x9a, 193));
     OSSetCurrentHeap(sound_saved_heap);
 }
 
@@ -1414,7 +1404,7 @@ void sound_system_init(void) {
     sound_cleared_on_system_init_u8 = 0;
     sound_scene_is_active = 0;
     alloc_switch_to_system_heap();
-    bank_mem = (uintptr_t)alloc_from_heap(__OSCurrHeap, 0x28000, sound_str_file, SOUND_LINE(0xf4, 0xf0, 281));
+    bank_mem = (uintptr_t)alloc_from_heap(__OSCurrHeap, 0x28000, "sound.c", SOUND_LINE(0xf4, 0xf0, 281));
     sound_bank_mem = bank_mem;
     bank_aram = ARAlloc(0x6be000);
     sound_bank_aram = bank_aram;
@@ -1429,7 +1419,7 @@ void sound_system_init(void) {
     system_heap = alloc_get_system_heap();
     SndSetFxHeap(system_heap);
 #endif
-    sound_streams = alloc_from_heap(__OSCurrHeap, sizeof(SoundStreams), sound_str_file, SOUND_LINE(0x10b, 0x107, 305));
+    sound_streams = alloc_from_heap(__OSCurrHeap, sizeof(SoundStreams), "sound.c", SOUND_LINE(0x10b, 0x107, 305));
     mem_util_set(sound_streams, 0, sizeof(SoundStreams));
     sound_streams->bgm = ADXT_Create(2, sound_streams->bgm_work, sizeof(sound_streams->bgm_work));
     sound_streams->voice = ADXT_Create(2, sound_streams->voice_work, sizeof(sound_streams->voice_work));
@@ -1492,7 +1482,7 @@ void sound_system_shutdown(void) {
     sound_wait_callback();
     SndFreeBank(0);
     alloc_switch_to_system_heap();
-    alloc_free_to_heap(__OSCurrHeap, (void *)sound_bank_mem, sound_str_file, SOUND_LINE(0x1BF, 0x1BD, 485));
+    alloc_free_to_heap(__OSCurrHeap, (void *)sound_bank_mem, "sound.c", SOUND_LINE(0x1BF, 0x1BD, 485));
     alloc_restore_heap();
     SndExit();
     ARFree(&sound_bank_aram);
@@ -1537,7 +1527,7 @@ void sound_system_shutdown(void) {
     ADXT_Finish();
 #endif
     ADXM_ShutdownThrd();
-    alloc_free_to_heap(__OSCurrHeap, sound_streams, sound_str_file, SOUND_LINE(0x1DA, 0x1D8, 516));
+    alloc_free_to_heap(__OSCurrHeap, sound_streams, "sound.c", SOUND_LINE(0x1DA, 0x1D8, 516));
     sound_streams = NULL;
     alloc_restore_heap();
     AXARTQuit();
@@ -1809,16 +1799,16 @@ static inline void sound_load_bank_files(const char *bin_path, const char *tbl_p
     DVDOpen(tbl_path, &info_tbl);
     len_bin = info_bin.length;
     len_tbl = OSRoundUp32B(info_tbl.length);
-    buf_bin = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(len_bin), sound_str_file, SOUND_LINE(766, 757, 815));
-    buf_tbl = alloc_from_heap(__OSCurrHeap, len_tbl, sound_str_file, SOUND_LINE(766, 757, 816));
+    buf_bin = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(len_bin), "sound.c", SOUND_LINE(766, 757, 815));
+    buf_tbl = alloc_from_heap(__OSCurrHeap, len_tbl, "sound.c", SOUND_LINE(766, 757, 816));
     if (buf_bin && buf_tbl) {
         disc_read_sync(&info_bin, buf_bin, OSRoundUp32B(len_bin), 0);
         disc_read_sync(&info_tbl, buf_tbl, len_tbl, 0);
         DVDClose(&info_bin);
         DVDClose(&info_tbl);
         SndLoadBankAndWaves(buf_tbl, buf_bin, slot);
-        alloc_free_to_heap(__OSCurrHeap, buf_bin, sound_str_file, SOUND_LINE(791, 782, 849));
-        alloc_free_to_heap(__OSCurrHeap, buf_tbl, sound_str_file, SOUND_LINE(791, 782, 850));
+        alloc_free_to_heap(__OSCurrHeap, buf_bin, "sound.c", SOUND_LINE(791, 782, 849));
+        alloc_free_to_heap(__OSCurrHeap, buf_tbl, "sound.c", SOUND_LINE(791, 782, 850));
     }
     SndAttachBank(slot);
 }
@@ -1872,70 +1862,70 @@ void sound_load_mode_bank(void) {
     case MD_ACSETUP:
         DVDOpen(sound_pack_bin_paths.pack0, &mode7_pack0_file);
         mode7_pack0_length = mode7_pack0_file.length;
-        mode7_pack0_buffer = alloc_from_heap(__OSCurrHeap, mode7_pack0_length = OSRoundUp32B(mode7_pack0_length), sound_str_file, SOUND_LINE(766, 757, 766));
+        mode7_pack0_buffer = alloc_from_heap(__OSCurrHeap, mode7_pack0_length = OSRoundUp32B(mode7_pack0_length), "sound.c", SOUND_LINE(766, 757, 766));
         if (mode7_pack0_buffer) {
             disc_read_sync(&mode7_pack0_file, mode7_pack0_buffer, mode7_pack0_length, 0);
             DVDClose(&mode7_pack0_file);
             SndLoadBank(mode7_pack0_buffer, 0);
-            alloc_free_to_heap(__OSCurrHeap, mode7_pack0_buffer, sound_str_file, SOUND_LINE(791, 782, 791));
+            alloc_free_to_heap(__OSCurrHeap, mode7_pack0_buffer, "sound.c", SOUND_LINE(791, 782, 791));
         }
         SndSendFxCommand(0xA4000000, 0);
         break;
     case MD_TITLE:
         DVDOpen(sound_pack_bin_paths.pack0, &mode10_pack0_file);
         mode10_pack0_length = mode10_pack0_file.length;
-        mode10_pack0_buffer = alloc_from_heap(__OSCurrHeap, mode10_pack0_length = OSRoundUp32B(mode10_pack0_length), sound_str_file, SOUND_LINE(766, 757, 766));
+        mode10_pack0_buffer = alloc_from_heap(__OSCurrHeap, mode10_pack0_length = OSRoundUp32B(mode10_pack0_length), "sound.c", SOUND_LINE(766, 757, 766));
         if (mode10_pack0_buffer) {
             disc_read_sync(&mode10_pack0_file, mode10_pack0_buffer, mode10_pack0_length, 0);
             DVDClose(&mode10_pack0_file);
             SndLoadBank(mode10_pack0_buffer, 0);
-            alloc_free_to_heap(__OSCurrHeap, mode10_pack0_buffer, sound_str_file, SOUND_LINE(791, 782, 791));
+            alloc_free_to_heap(__OSCurrHeap, mode10_pack0_buffer, "sound.c", SOUND_LINE(791, 782, 791));
         }
         SndSendFxCommand(0xA4000000, 0);
         break;
     case MD_GAME: case MD_MOVIE: case MD_STORY: case MD_REPLAY:
         DVDOpen(sound_pack_bin_paths.pack1, &pack1_file);
         pack1_length = pack1_file.length;
-        pack1_buffer = alloc_from_heap(__OSCurrHeap, pack1_length = OSRoundUp32B(pack1_length), sound_str_file, SOUND_LINE(766, 757, 766));
+        pack1_buffer = alloc_from_heap(__OSCurrHeap, pack1_length = OSRoundUp32B(pack1_length), "sound.c", SOUND_LINE(766, 757, 766));
         if (pack1_buffer) {
             disc_read_sync(&pack1_file, pack1_buffer, pack1_length, 0);
             DVDClose(&pack1_file);
             SndLoadBank(pack1_buffer, 1);
-            alloc_free_to_heap(__OSCurrHeap, pack1_buffer, sound_str_file, SOUND_LINE(791, 782, 791));
+            alloc_free_to_heap(__OSCurrHeap, pack1_buffer, "sound.c", SOUND_LINE(791, 782, 791));
         }
         break;
     case MD_SEL: case MD_CUSTOMIZE: case MD_PILOTPOINT:
         DVDOpen(sound_pack_bin_paths.pack2, &pack2_file);
         pack2_length = pack2_file.length;
-        pack2_buffer = alloc_from_heap(__OSCurrHeap, pack2_length = OSRoundUp32B(pack2_length), sound_str_file, SOUND_LINE(766, 757, 766));
+        pack2_buffer = alloc_from_heap(__OSCurrHeap, pack2_length = OSRoundUp32B(pack2_length), "sound.c", SOUND_LINE(766, 757, 766));
         if (pack2_buffer) {
             disc_read_sync(&pack2_file, pack2_buffer, pack2_length, 0);
             DVDClose(&pack2_file);
             SndLoadBank(pack2_buffer, 2);
-            alloc_free_to_heap(__OSCurrHeap, pack2_buffer, sound_str_file, SOUND_LINE(791, 782, 791));
+            alloc_free_to_heap(__OSCurrHeap, pack2_buffer, "sound.c", SOUND_LINE(791, 782, 791));
         }
         break;
     case MD_TEST:
         if (mode_current_submode == SMD_TEST_SOUND) break;
         DVDOpen(sound_pack_bin_paths.pack3, &mode4_pack3_file);
         mode4_pack3_length = mode4_pack3_file.length;
-        mode4_pack3_buffer = alloc_from_heap(__OSCurrHeap, mode4_pack3_length = OSRoundUp32B(mode4_pack3_length), sound_str_file, SOUND_LINE(766, 757, 766));
+        mode4_pack3_buffer = alloc_from_heap(__OSCurrHeap, mode4_pack3_length = OSRoundUp32B(mode4_pack3_length), "sound.c", SOUND_LINE(766, 757, 766));
         if (mode4_pack3_buffer) {
             disc_read_sync(&mode4_pack3_file, mode4_pack3_buffer, mode4_pack3_length, 0);
             DVDClose(&mode4_pack3_file);
             SndLoadBank(mode4_pack3_buffer, 3);
-            alloc_free_to_heap(__OSCurrHeap, mode4_pack3_buffer, sound_str_file, SOUND_LINE(791, 782, 791));
+            alloc_free_to_heap(__OSCurrHeap, mode4_pack3_buffer, "sound.c", SOUND_LINE(791, 782, 791));
         }
         break;
     case MD_WINNING: case MD_INTERVIEW:
         DVDOpen(sound_pack_bin_paths.pack3, &pack3_file);
         pack3_length = pack3_file.length;
-        pack3_buffer = alloc_from_heap(__OSCurrHeap, pack3_length = OSRoundUp32B(pack3_length), sound_str_file, SOUND_LINE(766, 757, 766));
+        pack3_buffer = alloc_from_heap(__OSCurrHeap, pack3_length = OSRoundUp32B(pack3_length), "sound.c", SOUND_LINE(766, 757, 766));
         if (pack3_buffer) {
             disc_read_sync(&pack3_file, pack3_buffer, pack3_length, 0);
             DVDClose(&pack3_file);
             SndLoadBank(pack3_buffer, 3);
-            alloc_free_to_heap(__OSCurrHeap, pack3_buffer, sound_str_file, SOUND_LINE(791, 782, 791));
+            alloc_free_to_heap(__OSCurrHeap, pack3_buffer, "sound.c", SOUND_LINE(791, 782, 791));
         }
         break;
     }

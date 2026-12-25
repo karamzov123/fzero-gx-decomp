@@ -20,8 +20,6 @@ extern int SFTRN_Finish(SfdTransportRegistry *registry);
 extern int SFTRN_Init(SfdTransportRegistry *registry, const SfdTransportRegistry *source);
 extern void UTY_MemsetDword(void *destination, u32 value, u32 count);
 
-const char sfd_version_string[] = "\nCRI SFD/GC Ver.1.852 Build:May  9 2003 15:19:20\n\0"
-                                 "Append: MW2407 GC05Sep2002Patch3\n";
 
 int sflib_handle_size = 0;
 SfdHandle *sflib_last_handle = 0;
@@ -54,7 +52,8 @@ int SFD_Init(SfdLibraryConfig *config) {
     int i;
 
     sflib_handle_size = sizeof(SfdHandle);
-    sfd_version_pointer = sfd_version_string;
+    sfd_version_pointer = "\nCRI SFD/GC Ver.1.852 Build:May  9 2003 15:19:20\n\0"
+                                 "Append: MW2407 GC05Sep2002Patch3\n";
     SJRBF_Init();
     UTY_MemsetDword(&SFLIB_libwork, 0, sizeof(SFLIB_libwork) / sizeof(u32));
     MEM_Copy(SFLIB_libwork.default_conditions, SFPLY_cond_dfl, sizeof(SFLIB_libwork.default_conditions));

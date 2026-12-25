@@ -34,10 +34,6 @@ typedef struct {
 u32 alloc_pad_0 = 0;
 u32 alloc_pad_1 = 0;
 u32 alloc_prev_heap = -1;
-char alloc_str_size_is_0[] = "Alloc: warning : allocate size is 0.\n";
-char alloc_str_cannot_free[] = "Cannot free memory.";
-char alloc_str_not_enough_delay_elem[] = "Not enought [free delay elem].";
-static char alloc_str_alloc_c[] = "alloc.c";
 
 s32 alloc_main_heap;
 int alloc_system_heap;
@@ -93,7 +89,7 @@ void *alloc_from_heap(int heap, s32 size, const char *file, int line) {
     void *allocation;
 
     if (size == 0) {
-        OSReport(alloc_str_size_is_0);
+        OSReport("Alloc: warning : allocate size is 0.\n");
         return NULL;
     }
     allocation = OSAllocFromHeapFileLine(heap, size, file, line);
@@ -115,7 +111,7 @@ void *alloc_zeroed_from_heap(int heap, s32 size, const char *file, int line) {
 
 void alloc_free_to_heap(int heap, void *allocation, const char *file, int line) {
     if (allocation == NULL) {
-        OSPanic(file, line, alloc_str_cannot_free);
+        OSPanic(file, line, "Cannot free memory.");
     }
     OSFreeToHeapFileLine(heap, allocation, file, line);
 }
@@ -127,11 +123,11 @@ void alloc_free_delayed(int heap, void *allocation, u32 frames, const char *file
     DelayFreeEntry *entry;
 
     if (allocation == NULL) {
-        OSPanic(file, line, alloc_str_cannot_free);
+        OSPanic(file, line, "Cannot free memory.");
     }
     if (frames == 0) {
         if (allocation == NULL) {
-            OSPanic(file, line, alloc_str_cannot_free);
+            OSPanic(file, line, "Cannot free memory.");
         }
         OSFreeToHeapFileLine(heap, allocation, file, line);
     }
@@ -146,7 +142,7 @@ void alloc_free_delayed(int heap, void *allocation, u32 frames, const char *file
         entry++;
     }
     if (remaining == 0) {
-        OSPanic(file, line, alloc_str_not_enough_delay_elem);
+        OSPanic(file, line, "Not enought [free delay elem].");
     }
     entry->heap = heap;
     entry->frames = frames;
@@ -199,9 +195,9 @@ void alloc_update_delayed_frees(void) {
                 ptr = entry->ptr;
                 heap = entry->heap;
                 if (ptr == NULL) {
-                    OSPanic(alloc_str_alloc_c, 0x15b, alloc_str_cannot_free);
+                    OSPanic("alloc.c", 0x15b, "Cannot free memory.");
                 }
-                OSFreeToHeapFileLine(heap, ptr, alloc_str_alloc_c, 0x15b);
+                OSFreeToHeapFileLine(heap, ptr, "alloc.c", 0x15b);
                 entry->ptr = NULL;
             }
         }

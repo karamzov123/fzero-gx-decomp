@@ -169,7 +169,6 @@ extern const u8 EndofProgramInstruction[4];
 extern u8 TRK_Use_BBA;
 /* dol/trk/msgbuf.c */
 extern TRKBuffer gTRKMsgBufs[3];
-extern const char trk_str_no_buffer_available[29];
 /* dol/trk/serpoll.c */
 extern void *gTRKInputPendingPtr;
 extern u32 gTRKFramingState[6];

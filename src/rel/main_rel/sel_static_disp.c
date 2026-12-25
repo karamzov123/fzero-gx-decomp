@@ -281,10 +281,9 @@ void sels_disp_own_player_name(SelMachineConfig *ctx);
 EmbProjection *sels_get_emb_projection(u8 slot);
 /* Imported data, string literals restored by tools/consolidate/data_strings.py; provenance in state/dataimports/. */
 
-char sels_str_non[4] = "NON";
 
 char *sels_link_state_names[45] = {
-    sels_str_non,
+    "NON",
     "MASTER RECV",
     "MASTER SEND",
     "SLAVE SEND",
@@ -883,9 +882,7 @@ char sels_str_format_d[3] = "%d";
 extern void sels_disp_machine_config_ac(SelMachineConfig *ctx);
 extern void sels_disp_machine_config(SelMachineConfig *ctx);
 
-char sels_str_null[] = "NULL\n";
 /* Shift-JIS: カラー. */
-char sels_str_debug_player_color[] = "%dP \x83\x4A\x83\x89\x81\x5B[%d]\n";
 
 u32 sels_music_toggle_time;
 Car *sels_emblem_car_models[8];
@@ -943,7 +940,7 @@ void sels_disp_rob(s16 idx, Vec3 eye, Vec3 target, Rob *robs, Rob *partners, s32
 
     cur = &robs[idx];
     if (0 == cur) {
-        OSReport(sels_str_null);
+        OSReport("NULL\n");
         return;
     }
 
@@ -1284,7 +1281,7 @@ void sels_disp_machine_config(SelMachineConfig *ctx) {
                     }
                 }
                 font_set_pos(320.0f, (i * 24 + 100));
-                font_printf(sels_str_debug_player_color, i + 1, bit);
+                font_printf("%dP \x83\x4A\x83\x89\x81\x5B[%d]\n", i + 1, bit);
             }
         }
     }
@@ -1429,20 +1426,12 @@ void sels_disp_machine_config(SelMachineConfig *ctx) {
     }
 }
 
-extern char sels_str_default_name_ushiroyubi[];
-extern char sels_str_default_name_ushirogami[];
-extern char sels_str_default_name_nyangirasu[];
-extern char sels_str_default_name_susan_kumiko[];
-extern char sels_str_default_title_ss_license[];
-extern char sels_str_default_title_master_license[];
-extern char sels_str_default_title_pilot_candidate[];
-extern char sels_str_default_title_32_license[];
 
 void sels_disp_other_player_names(void) {
     FontDrawPacket packet;
     char buf[17];
-    const char *default_names[4] = {sels_str_default_name_ushiroyubi, sels_str_default_name_ushirogami, sels_str_default_name_nyangirasu, sels_str_default_name_susan_kumiko};
-    const char *default_titles[4] = {sels_str_default_title_ss_license, sels_str_default_title_master_license, sels_str_default_title_pilot_candidate, sels_str_default_title_32_license};
+    const char *default_names[4] = {"\202\244\202\265\202\353\202\344\202\321\202\263\202\263\202\352", "\202\244\202\265\202\353\202\252\202\335\202\320\202\251\202\352", "\201\364\202\311\202\341\202\361\202\254\202\347\202\267\201\364", "\203X\201[\203U\203\223\201\232\202\255\202\335\202\261"};
+    const char *default_titles[4] = {"\202r\202r\213\211\203\211\203C\203Z\203\223\203X", "\203}\203X\203^\201[\203\211\203C\203Z\203\223\203X", "\203p\203C\203\215\203b\203g\214\363\225\342\220\266", "\202R\202Q\213\211\203\211\203C\203Z\203\223\203X"};
     s32 x;
     s32 text_x;
     s32 i;
@@ -1497,27 +1486,16 @@ void sels_disp_other_player_names(void) {
 
 /* Imported data, string literals restored by tools/consolidate/data_strings.py; provenance in state/dataimports/. */
 
-char sels_str_default_name_ushiroyubi[20] = "\202\244\202\265\202\353\202\344\202\321\202\263\202\263\202\352\000\000\000";
 
-char sels_str_default_name_ushirogami[20] = "\202\244\202\265\202\353\202\252\202\335\202\320\202\251\202\352\000\000\000";
 
-char sels_str_default_name_nyangirasu[20] = "\201\364\202\311\202\341\202\361\202\254\202\347\202\267\201\364\000\000\000";
 
-char sels_str_default_name_susan_kumiko[20] = "\203X\201[\203U\203\223\201\232\202\255\202\335\202\261\000\000\000";
 
-char sels_str_default_title_ss_license[20] = "\202r\202r\213\211\203\211\203C\203Z\203\223\203X\000\000\000";
 
-char sels_str_default_title_master_license[20] = "\203}\203X\203^\201[\203\211\203C\203Z\203\223\203X\000";
 
-char sels_str_default_title_pilot_candidate[20] = "\203p\203C\203\215\203b\203g\214\363\225\342\220\266\000\000\000";
 
-char sels_str_default_title_32_license[20] = "\202R\202Q\213\211\203\211\203C\203Z\203\223\203X\000\000\000";
 
-char sels_str_file_sel_static_disp[18] = "sel_static_disp.c";
 
-char sels_str_error_disp_tatebou[27] = "Error!:sels_disp_tatebou \n";
 
-char sels_str_error_disp_tatebou_kagi[32] = "Error!:sels_disp_tatebou_kagi \n";
 
 void sels_disp_tatebou(s32 left, s32 top, u8 page) {
     s32 y_offsets[2][4] = {{44, 158, 245, 378}, {16, 158, 228, 378}};
@@ -1529,7 +1507,7 @@ void sels_disp_tatebou(s32 left, s32 top, u8 page) {
     s32 *entry;
 
     if (page >= 2U) {
-        OSPanic((const char *)(&sels_str_file_sel_static_disp), 0x3E9, (const char *)(&sels_str_error_disp_tatebou));
+        OSPanic("sel_static_disp.c", 0x3E9, "Error!:sels_disp_tatebou \n");
     }
 
     image = 0x9D03;
@@ -1574,7 +1552,7 @@ void sels_disp_tatebou_kagi(s32 x, s32 y, u32 side) {
     acc = 0;
 
     if ((u8)side >= 2) {
-        OSPanic(sels_str_file_sel_static_disp, 0x427, sels_str_error_disp_tatebou_kagi);
+        OSPanic("sel_static_disp.c", 0x427, "Error!:sels_disp_tatebou_kagi \n");
     }
 
     sel = raw & 0xff;
@@ -3210,9 +3188,9 @@ void sels_disp_accel_graph(f32 value, s32 x, s32 y, s32 w, s32 h, s16 car, s16 i
     slot = index;
 #if VERSION == VERSION_JPN
     /* Japan's buffers come from the heap, their sizes the counts of their elements */
-    px = xs = alloc_zeroed_from_heap(__OSCurrHeap, 302, sels_str_file_sel_static_disp, 3071);
-    py = ys = alloc_zeroed_from_heap(__OSCurrHeap, 302, sels_str_file_sel_static_disp, 3072);
-    pc = colors = alloc_zeroed_from_heap(__OSCurrHeap, 602, sels_str_file_sel_static_disp, 3073);
+    px = xs = alloc_zeroed_from_heap(__OSCurrHeap, 302, "sel_static_disp.c", 3071);
+    py = ys = alloc_zeroed_from_heap(__OSCurrHeap, 302, "sel_static_disp.c", 3072);
+    pc = colors = alloc_zeroed_from_heap(__OSCurrHeap, 602, "sel_static_disp.c", 3073);
 #else
     px = xs;
     py = ys;
@@ -3287,9 +3265,9 @@ void sels_disp_accel_graph(f32 value, s32 x, s32 y, s32 w, s32 h, s16 car, s16 i
     gxutil_set_fog_enable(0);
     gx_cache_set_cull_mode(2);
 #if VERSION == VERSION_JPN
-    alloc_free_to_heap(__OSCurrHeap, xs, sels_str_file_sel_static_disp, 3201);
-    alloc_free_to_heap(__OSCurrHeap, ys, sels_str_file_sel_static_disp, 3202);
-    alloc_free_to_heap(__OSCurrHeap, colors, sels_str_file_sel_static_disp, 3203);
+    alloc_free_to_heap(__OSCurrHeap, xs, "sel_static_disp.c", 3201);
+    alloc_free_to_heap(__OSCurrHeap, ys, "sel_static_disp.c", 3202);
+    alloc_free_to_heap(__OSCurrHeap, colors, "sel_static_disp.c", 3203);
 #endif
 }
 
@@ -3846,7 +3824,6 @@ char sels_str_format_s[3] = "%s";
 char sels_str_next_course_jpn[] = "\216\237\202\314\203R\201[\203X\202\315%s\202\305\202\267\201B";
 #endif
 f32 sels_next_course_scale = 1.0f;
-char sels_str_format_1d[4] = "%1d";
 
 #if VERSION == VERSION_PAL
 s32 sels_disp_button_guide_text(s32 draw, s32 x, s32 y, s32 width, s32 height, const char* text)
@@ -4490,14 +4467,14 @@ void sels_disp_time_left(void) {
         sels_set_time_left_color(color);
         font_set_z(13.0f);
         tens_digit = tens & 0xFF;
-        font_printf(sels_str_format_1d, tens_digit);
+        font_printf("%1d", tens_digit);
         font_set_type(38);
         font_set_pos(561.0f, 35.0f);
         sels_set_time_left_color(normal);
         font_set_z(11.0f);
         glow_alpha = 0.3f + (0.4f * pulse_sin);
         font_set_alpha(glow_alpha);
-        font_printf(sels_str_format_1d, tens_digit);
+        font_printf("%1d", tens_digit);
         font_reset();
         font_set_pos(599.0f, 35.0f);
         font_set_align(9);
@@ -4505,13 +4482,13 @@ void sels_disp_time_left(void) {
         sels_set_time_left_color(color);
         font_set_z(13.0f);
         ones_digit = ones & 0xFF;
-        font_printf(sels_str_format_1d, ones_digit);
+        font_printf("%1d", ones_digit);
         font_set_type(38);
         font_set_pos(599.0f, 35.0f);
         sels_set_time_left_color(normal);
         font_set_z(11.0f);
         font_set_alpha(glow_alpha);
-        font_printf(sels_str_format_1d, ones_digit);
+        font_printf("%1d", ones_digit);
     }
 }
 
@@ -5226,7 +5203,7 @@ void sels_alloc_emb_projection(u8 slot_arg) {
     u32 selected_slot = slot_arg & 0xFF;
 
     sels_emb_projections[selected_slot] =
-        alloc_from_heap(__OSCurrHeap, sizeof(EmbProjection), sels_str_file_sel_static_disp, VERSION_SELECT(5369, 5412, 5343));
+        alloc_from_heap(__OSCurrHeap, sizeof(EmbProjection), "sel_static_disp.c", VERSION_SELECT(5369, 5412, 5343));
     emb_projection_init(sels_emb_projections[selected_slot], 1);
 }
 
@@ -5242,7 +5219,7 @@ void sels_free_emb_projections(void) {
     for (i = 0; i < 8U; i += 1) {
         proj = sels_emb_projections[i];
         if (proj != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, proj, (const char *)(&sels_str_file_sel_static_disp), VERSION_SELECT(5387, 5430, 5361));
+            alloc_free_to_heap(__OSCurrHeap, proj, "sel_static_disp.c", VERSION_SELECT(5387, 5430, 5361));
         }
         sels_emb_projections[i] = NULL;
             }
@@ -5266,7 +5243,7 @@ void sels_alloc_emblem_car_model(u8 slot_arg) {
     Car **car_models = sels_emblem_car_models;
 
     car_models[slot] =
-        alloc_from_heap(__OSCurrHeap, sizeof(Car), sels_str_file_sel_static_disp, VERSION_SELECT(5416, 5459, 5390));
+        alloc_from_heap(__OSCurrHeap, sizeof(Car), "sel_static_disp.c", VERSION_SELECT(5416, 5459, 5390));
     mem_util_set(car_models[slot], 0, sizeof(Car));
 }
 
@@ -5284,7 +5261,7 @@ void sels_free_emblem_car_models(void) {
             if (sels_emblem_car_models[slot]->emblem_models != 0) {
                 car_free_emblem_models(sels_emblem_car_models[slot]);
             }
-            alloc_free_to_heap(__OSCurrHeap, sels_emblem_car_models[slot], sels_str_file_sel_static_disp, VERSION_SELECT(5438, 5481, 5412));
+            alloc_free_to_heap(__OSCurrHeap, sels_emblem_car_models[slot], "sel_static_disp.c", VERSION_SELECT(5438, 5481, 5412));
         }
         sels_emblem_car_models[slot] = 0;
     }

@@ -217,21 +217,14 @@ void spot_light_update_rot(SpotLight *light, u32 view_count_mask) {
 /* bg_common.c .data 0x3F188..0x3F428 in retail order */
 static char *bg_common_replay_event_names[8] = REPLAY_EVENT_NAMES;
 u32 bg_common_unread_three[2] = {3, 0};
-char bg_common_str_noise[7] __attribute__((aligned(8))) = "_NOISE";
-char bg_common_str_gatewaku01[11] __attribute__((aligned(8))) = "GATEWAKU01";
-char bg_common_str_gatewaku02[11] __attribute__((aligned(4))) = "GATEWAKU02";
-char bg_common_str_gatepanel01[12] __attribute__((aligned(8))) = "GATEPANEL01";
-char bg_common_str_gatepanel02[12] __attribute__((aligned(4))) = "GATEPANEL02";
-char bg_common_str_flag[5] __attribute__((aligned(8))) = "FLAG";
-char bg_common_str_repairpoint[12] __attribute__((aligned(8))) = "REPAIRPOINT";
 BackgroundNameRule bg_common_object_rules[8] __attribute__((aligned(4))) = {
-    { 2, bg_common_str_noise },
-    { 0, bg_common_str_gatewaku01 },
-    { 0, bg_common_str_gatewaku02 },
-    { 0, bg_common_str_gatepanel01 },
-    { 0, bg_common_str_gatepanel02 },
-    { 0, bg_common_str_flag },
-    { 0, bg_common_str_repairpoint },
+    { 2, "_NOISE" },
+    { 0, "GATEWAKU01" },
+    { 0, "GATEWAKU02" },
+    { 0, "GATEPANEL01" },
+    { 0, "GATEPANEL02" },
+    { 0, "FLAG" },
+    { 0, "REPAIRPOINT" },
     { 3, 0 }
 };
 void *starter_compo_images[0x2] __attribute__((aligned(4))) = {
@@ -255,7 +248,6 @@ Vec3 starter_box_vertices[8] __attribute__((aligned(4))) = {
     { -22.3f, -7.0f, 14.6f },
     { -22.3f, -7.0f, -6.7f }
 };
-char bg_common_str_bg_common_c[12] __attribute__((aligned(4))) = "bg_common.c";
 
 #include "mathutil.h"
 #include "mathutil_lc.h"
@@ -375,7 +367,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
                     mathutil_mtxA_pop();
                     segment_count++;
                     if (segment_count > 100) {
-                        OSPanic(bg_common_str_bg_common_c, 505, "SPOT LIGHT DISP OVER(length/width)");
+                        OSPanic("bg_common.c", 505, "SPOT LIGHT DISP OVER(length/width)");
                     }
                 }
             }
@@ -1530,7 +1522,7 @@ void starter_load_compo(void) {
         sprintf(name, "jpeg/compo/compo%03d.jpg", i + 1);
         if (load_open(name, &info) == 0) {
             OSReport("file '%s' ", name);
-            OSPanic(bg_common_str_bg_common_c, BG_COMMON_LINE(0x83A), "is not in ARAM");
+            OSPanic("bg_common.c", BG_COMMON_LINE(0x83A), "is not in ARAM");
         }
         starter_compo_sizes[i] = load_get_size(&info);
         starter_compo_aram_addrs[i] = (u32)(uintptr_t)load_get_start_addr(&info);
@@ -1543,17 +1535,17 @@ void starter_load_compo(void) {
         OSReport("already allocated jpeg_decode_ram!\n");
     } else {
         starter_compo_jpeg =
-            (uintptr_t)alloc_from_heap(__OSCurrHeap, starter_compo_max_jpeg_size, bg_common_str_bg_common_c, BG_COMMON_LINE(0x847));
+            (uintptr_t)alloc_from_heap(__OSCurrHeap, starter_compo_max_jpeg_size, "bg_common.c", BG_COMMON_LINE(0x847));
     }
     size = GXGetTexBufferSize(0x80, 0x80, 6, 0, 0);
     starter_compo_image_size = size;
     if (starter_compo_images[0] != 0 || starter_compo_images[1] != 0 || starter_compo_jpeg_work != 0) {
         OSReport("already allocated jpeg_buff!\n");
     } else {
-        starter_compo_images[0] = alloc_zeroed_from_heap(__OSCurrHeap, size, bg_common_str_bg_common_c, BG_COMMON_LINE(0x84F));
+        starter_compo_images[0] = alloc_zeroed_from_heap(__OSCurrHeap, size, "bg_common.c", BG_COMMON_LINE(0x84F));
         starter_compo_images[1] =
-            alloc_zeroed_from_heap(__OSCurrHeap, starter_compo_image_size, bg_common_str_bg_common_c, BG_COMMON_LINE(0x850));
-        starter_compo_jpeg_work = (uintptr_t)alloc_zeroed_from_heap(__OSCurrHeap, 0x4000, bg_common_str_bg_common_c, BG_COMMON_LINE(0x851));
+            alloc_zeroed_from_heap(__OSCurrHeap, starter_compo_image_size, "bg_common.c", BG_COMMON_LINE(0x850));
+        starter_compo_jpeg_work = (uintptr_t)alloc_zeroed_from_heap(__OSCurrHeap, 0x4000, "bg_common.c", BG_COMMON_LINE(0x851));
     }
     starter_compo_image_index = 0;
     starter_compo_tex_obj_count = 0;
@@ -1586,15 +1578,15 @@ void starter_free_compo(void) {
     }
 
     data = starter_compo_images;
-    alloc_free_to_heap(__OSCurrHeap, data[1], (const char *)(*(u8 (*)[12])&bg_common_str_bg_common_c), BG_COMMON_LINE(0x8a5));
-    alloc_free_to_heap(__OSCurrHeap, data[0], (const char *)(*(u8 (*)[12])&bg_common_str_bg_common_c), BG_COMMON_LINE(0x8a6));
+    alloc_free_to_heap(__OSCurrHeap, data[1], (const char *)(*(u8 (*)[12])"bg_common.c"), BG_COMMON_LINE(0x8a5));
+    alloc_free_to_heap(__OSCurrHeap, data[0], (const char *)(*(u8 (*)[12])"bg_common.c"), BG_COMMON_LINE(0x8a6));
 
     data[1] = 0;
     data[0] = 0;
-    alloc_free_to_heap(__OSCurrHeap, (void *)starter_compo_jpeg_work, (const char *)(*(u8 (*)[12])&bg_common_str_bg_common_c), BG_COMMON_LINE(0x8a9));
+    alloc_free_to_heap(__OSCurrHeap, (void *)starter_compo_jpeg_work, (const char *)(*(u8 (*)[12])"bg_common.c"), BG_COMMON_LINE(0x8a9));
 
     starter_compo_jpeg_work = 0;
-    alloc_free_to_heap(__OSCurrHeap, (void *)starter_compo_jpeg, (const char *)(*(u8 (*)[12])&bg_common_str_bg_common_c), BG_COMMON_LINE(0x8ab));
+    alloc_free_to_heap(__OSCurrHeap, (void *)starter_compo_jpeg, (const char *)(*(u8 (*)[12])"bg_common.c"), BG_COMMON_LINE(0x8ab));
     starter_compo_jpeg = 0;
     load_cancel_all();
 
