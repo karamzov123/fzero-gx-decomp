@@ -339,13 +339,13 @@ void archive_free_file_data(void *file_data) {
 /* fzgx:end archive_free_file_data */
 
 /* fzgx:begin archive_load_tpl */
-void *archive_load_tpl(void *path) {
+struct AvTextureList *archive_load_tpl(const char *path) {
     return archive_load_tpl_copy(path, 0, 0);
 }
 /* fzgx:end archive_load_tpl */
 
 /* fzgx:begin archive_load_tpl_copy */
-void *archive_load_tpl_copy(void *path, void **out_copy, u32 *out_size) {
+struct AvTextureList *archive_load_tpl_copy(const char *path, void **out_copy, u32 *out_size) {
     void *ret;
     void *lookup;
     void *tpl_data;
@@ -388,13 +388,13 @@ void *archive_load_tpl_copy(void *path, void **out_copy, u32 *out_size) {
 /* fzgx:end archive_load_tpl_copy */
 
 /* fzgx:begin archive_load_gma */
-void *archive_load_gma(const char *path, void *texture) {
-    return archive_load_gma_copy(path, texture, 0, 0);
+AvModelArchive *archive_load_gma(const char *path, struct AvTextureList *textures) {
+    return archive_load_gma_copy(path, textures, 0, 0);
 }
 /* fzgx:end archive_load_gma */
 
 /* fzgx:begin archive_load_gma_copy */
-void *archive_load_gma_copy(const char *path, void *texture, void **copy, u32 *size) {
+AvModelArchive *archive_load_gma_copy(const char *path, struct AvTextureList *textures, void **copy, u32 *size) {
     ARCFileInfo file_info;
     ARCFileInfo length_info;
     void *file_data;
@@ -418,16 +418,16 @@ void *archive_load_gma_copy(const char *path, void *texture, void **copy, u32 *s
                     mem_util_copy(*copy, file_data, *size);
                     model_data = *copy;
                 }
-                return mdlload_model_archive_from_memory(model_data, 0, texture);
+                return mdlload_model_archive_from_memory(model_data, 0, textures);
             }
-            return mdlload_model_archive_from_memory(file_data, 0, texture);
+            return mdlload_model_archive_from_memory(file_data, 0, textures);
         }
         if (archive_disc_fallback != 0) {
-            return mdlload_model_archive(path, texture);
+            return mdlload_model_archive(path, textures);
         }
         return 0;
     }
-    return mdlload_model_archive(path, texture);
+    return mdlload_model_archive(path, textures);
 }
 
 /* fzgx:end archive_load_gma_copy */

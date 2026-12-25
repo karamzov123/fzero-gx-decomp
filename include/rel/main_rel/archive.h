@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_ARCHIVE_H
 #define REL_MAIN_REL_ARCHIVE_H
 
+#include "dol/av_model_archive.h"
 #include "types.h"
 #include "dolphin/arc.h"
 #include "rel/main_rel/globals.h"
@@ -38,10 +39,10 @@ s32 archive_try_alloc_read(void *path, void *out_data);
 u32 archive_get_file_size(void *path);
 void archive_change_dir(void *path);
 void archive_free_file_data(void *file_data);
-void *archive_load_tpl(void *path);
-void *archive_load_tpl_copy(void *path, void **out_copy, u32 *out_size);
-void *archive_load_gma(const char *path, void *texture);
-void *archive_load_gma_copy(const char *path, void *texture, void **copy, u32 *size);
+struct AvTextureList *archive_load_tpl(const char *path);
+struct AvTextureList *archive_load_tpl_copy(const char *path, void **out_copy, u32 *out_size);
+AvModelArchive *archive_load_gma(const char *path, struct AvTextureList *textures);
+AvModelArchive *archive_load_gma_copy(const char *path, struct AvTextureList *textures, void **copy, u32 *size);
 u32 archive_set_saved_heap(u32 value);
 u32 archive_take_saved_heap(void);
 

@@ -47,7 +47,7 @@ extern u8 som_lz_header[32];
 /* SMB1 mathutil_mtxA_tf_vec (DOL mathutil asm) */
 extern void car_get_ground_normal(s32 car_index, Vec3 *out);
 
-void *mdlload_count_archive_models(AvModelArchive *model);
+AvModelArchive *mdlload_count_archive_models(AvModelArchive *model);
 void mdlload_count_model(void *resource);
 void bg_lig_init_spot_lights(BgLigWork *work);
 void bg_lig_exit_spot_lights(BgLigWork *work);
@@ -73,15 +73,15 @@ s32 bg_lig_rain_road_last_tex_mtx;
 s32 bg_lig_rain_road_last_tev_stage;
 s32 bg_lig_rain_road_last_ind_stage;
 
-void *mdlload_model_archive(const char *path, void *texture) {
-    return mdlload_count_archive_models(av_load_model_archive(path, texture));
+AvModelArchive *mdlload_model_archive(const char *path, struct AvTextureList *textures) {
+    return mdlload_count_archive_models(av_load_model_archive(path, textures));
 }
 
-void *mdlload_model_archive_from_memory(void *data, void *base, void *texture) {
-    return mdlload_count_archive_models(av_load_model_archive_from_memory(data, base, texture));
+AvModelArchive *mdlload_model_archive_from_memory(void *data, AvModelArchive *archive, struct AvTextureList *textures) {
+    return mdlload_count_archive_models(av_load_model_archive_from_memory(data, archive, textures));
 }
 
-void *mdlload_model_archive_lz(void *name, void *textures) {
+AvModelArchive *mdlload_model_archive_lz(const char *path, struct AvTextureList *textures) {
     LoadHandle local;
     u32 size1;
     u32 size0;
@@ -90,7 +90,7 @@ void *mdlload_model_archive_lz(void *name, void *textures) {
     void *buffer0;
     AvModelArchive *object;
 
-    if (load_open(name, &local) == 0) {
+    if (load_open(path, &local) == 0) {
         return 0;
     }
     if (load_read(&local, som_lz_header, 32, 0) < 0) {
@@ -124,14 +124,14 @@ void *mdlload_model_archive_lz(void *name, void *textures) {
 }
 
 // Reads the size from the header and decodes the .lz straight from the file.
-void *mdlload_model_archive_lz_unbuffered(void *name, void *textures) {
+AvModelArchive *mdlload_model_archive_lz_unbuffered(const char *path, struct AvTextureList *textures) {
     LoadHandle buffer;
     u32 data_size;
     AvModelArchive *result;
     u32 aligned_size;
     void *data;
 
-    if (load_open(name, &buffer) == 0) {
+    if (load_open(path, &buffer) == 0) {
         return 0;
     }
     if (load_read(&buffer, som_lz_header, 32, 0) < 0) {
@@ -150,22 +150,22 @@ void *mdlload_model_archive_lz_unbuffered(void *name, void *textures) {
         return 0;
     }
 
-    som_decode_file_async(name, result);
+    som_decode_file_async(path, result);
     DCFlushRange(result, aligned_size);
     result = av_load_model_archive_from_memory(result, data, textures);
     result->flags &= ~AV_MODEL_ARCHIVE_CALLER_STORAGE;
     return mdlload_count_archive_models(result);
 }
 
-void *mdlload_texture_list(void *name) {
-    return av_load_texture_list(name);
+struct AvTextureList *mdlload_texture_list(const char *path) {
+    return av_load_texture_list(path);
 }
 
-void *mdlload_texture_list_from_memory(void *data, void *base) {
+struct AvTextureList *mdlload_texture_list_from_memory(void *data, void *base) {
     return av_load_texture_list_from_memory(data, base);
 }
 
-void *mdlload_texture_list_lz(void *name) {
+struct AvTextureList *mdlload_texture_list_lz(const char *path) {
     LoadHandle file;
     u32 size2;
     u32 size;
@@ -174,7 +174,7 @@ void *mdlload_texture_list_lz(void *name) {
     void *data;
     struct AvTextureList *result;
 
-    if (load_open(name, &file) == 0) {
+    if (load_open(path, &file) == 0) {
         return 0;
     }
     if (load_read(&file, som_lz_header, 0x20, 0) < 0) {
@@ -209,7 +209,7 @@ void *mdlload_texture_list_lz(void *name) {
     return result;
 }
 
-void *mdlload_texture_list_lz_unbuffered(void *name) {
+struct AvTextureList *mdlload_texture_list_lz_unbuffered(const char *path) {
     LoadHandle buffer;
     AvTextureFile *aligned;
     u32 size;
@@ -217,7 +217,7 @@ void *mdlload_texture_list_lz_unbuffered(void *name) {
     u32 first_header_word;
     u32 unpacked_size;
 
-    if (load_open(name, &buffer) == 0) {
+    if (load_open(path, &buffer) == 0) {
         return 0;
     }
     if (load_read(&buffer, som_lz_header, 32, 0) < 0) {
@@ -236,14 +236,14 @@ void *mdlload_texture_list_lz_unbuffered(void *name) {
         return 0;
     }
 
-    som_decode_file_async(name, aligned);
+    som_decode_file_async(path, aligned);
     DCFlushRange(aligned, size);
     list = av_load_texture_list_from_memory(aligned, list);
     list->flags = 0;
     return list;
 }
 
-void *mdlload_count_archive_models(AvModelArchive *model) {
+AvModelArchive *mdlload_count_archive_models(AvModelArchive *model) {
     s32 index;
 
     if (model != 0 && model > OSGetArenaHi()) {

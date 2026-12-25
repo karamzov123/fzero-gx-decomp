@@ -5,12 +5,12 @@
 #include "dol/av_model_archive.h"
 
 /* rel/main_rel/mdlload.c */
-void *mdlload_model_archive_lz(void *name, void *textures);
-void *mdlload_model_archive_lz_unbuffered(void *name, void *textures);
-void *mdlload_texture_list(void *name);
-void *mdlload_texture_list_from_memory(void *data, void *base);
-void *mdlload_texture_list_lz(void *name);
-void *mdlload_texture_list_lz_unbuffered(void *name);
+AvModelArchive *mdlload_model_archive_lz(const char *path, struct AvTextureList *textures);
+AvModelArchive *mdlload_model_archive_lz_unbuffered(const char *path, struct AvTextureList *textures);
+struct AvTextureList *mdlload_texture_list(const char *path);
+struct AvTextureList *mdlload_texture_list_from_memory(void *data, void *base);
+struct AvTextureList *mdlload_texture_list_lz(const char *path);
+struct AvTextureList *mdlload_texture_list_lz_unbuffered(const char *path);
 void bg_lig_load(void);
 void bg_lig_init(void);
 void bg_lig_start(void);
