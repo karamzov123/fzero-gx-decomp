@@ -2719,6 +2719,24 @@ static inline void game_replay_release(void)
     event_set_manager(manager);
 }
 
+/* Ends the faces shown over the race. */
+static inline void game_free_faces(void) {
+    if (game_faces_active != 0) {
+        event_set_manager(game_main_event_manager);
+        if (game_face_event != -1) {
+            event_remove(game_face_event);
+            game_face_event = -1;
+        }
+        event_set_manager(game_draw_event_manager);
+        if (game_face_disp_events[0] != -1) {
+            event_remove(game_face_disp_events[0]);
+            game_face_disp_events[0] = -1;
+        }
+        face_free_all();
+        game_faces_active = 0;
+    }
+}
+
 void setting_gap(void *context)
 {
     GameStepFn func;
@@ -2730,20 +2748,7 @@ void setting_gap(void *context)
         camera_set_type(0, 0);
         phys_restart();
         ghost_setup_race(0);
-        if (game_faces_active != 0) {
-            event_set_manager(game_main_event_manager);
-            if (game_face_event != -1) {
-                event_remove(game_face_event);
-                game_face_event = -1;
-            }
-            event_set_manager(game_draw_event_manager);
-            if (game_face_disp_events[0] != -1) {
-                event_remove(game_face_disp_events[0]);
-                game_face_disp_events[0] = -1;
-            }
-            face_free_all();
-            game_faces_active = 0;
-        }
+        game_free_faces();
         game_race_state.race_frames = 0;
         if (game_race_exit_pending != 0) {
             func = game_race_state.race_exit;
@@ -2824,20 +2829,7 @@ void next_stage_gap(void *context)
         camera_set_type(0, 0);
         phys_restart();
         ghost_setup_race(0);
-        if (game_faces_active != 0) {
-            event_set_manager(game_main_event_manager);
-            if (game_face_event != -1) {
-                event_remove(game_face_event);
-                game_face_event = -1;
-            }
-            event_set_manager(game_draw_event_manager);
-            if (game_face_disp_events[0] != -1) {
-                event_remove(game_face_disp_events[0]);
-                game_face_disp_events[0] = -1;
-            }
-            face_free_all();
-            game_faces_active = 0;
-        }
+        game_free_faces();
         game_race_state.race_frames = 0;
         if (game_race_exit_pending != 0) {
             func = game_race_state.race_exit;
@@ -2928,20 +2920,7 @@ void GameRestart_gap(s32 is_replay)
         camera_set_type(0, 0);
         phys_restart();
         ghost_setup_race(is_replay);
-        if (game_faces_active != 0) {
-            event_set_manager(game_main_event_manager);
-            if (game_face_event != -1) {
-                event_remove(game_face_event);
-                game_face_event = -1;
-            }
-            event_set_manager(game_draw_event_manager);
-            if (game_face_disp_events[0] != -1) {
-                event_remove(game_face_disp_events[0]);
-                game_face_disp_events[0] = -1;
-            }
-            face_free_all();
-            game_faces_active = 0;
-        }
+        game_free_faces();
         game_race_state.race_frames = 0;
         if (game_race_exit_pending != 0) {
             func = game_race_state.race_exit;
@@ -5305,6 +5284,30 @@ void game_mode_draw(void)
 /* fzgx:end game_mode_draw */
 
 /* fzgx:begin game_exit */
+/* Ends the tasks of the computer-driven cars. */
+static inline void game_remove_enemies(void) {
+    event_set_manager(game_main_event_manager);
+    if (game_enemy_control_event != 0) {
+        event_remove(game_enemy_control_event);
+        game_enemy_control_event = 0;
+    }
+    event_set_manager(game_draw_event_manager);
+    if (game_enemy_draw_event != 0) {
+        event_remove(game_enemy_draw_event);
+        game_enemy_draw_event = 0;
+    }
+    enemy_ctrl_set_enabled(0);
+}
+
+static inline void game_stage_release(void)
+{
+    u32 saved;
+
+    saved = OSSetCurrentHeap(game_race_sub_heap);
+    stage_unload();
+    OSSetCurrentHeap(saved);
+}
+
 void game_exit(void) {
     u32 saved;
 
@@ -5339,20 +5342,7 @@ void game_exit(void) {
             camera_manager_destroy();
             alloc_free_to_heap(__OSCurrHeap, game_light_buffer, "game.c", VERSION_SELECT(6148, 6161, 6101));
             game_light_buffer = 0;
-            if (game_faces_active != 0) {
-                event_set_manager(game_main_event_manager);
-                if (game_face_event != -1) {
-                    event_remove(game_face_event);
-                    game_face_event = -1;
-                }
-                event_set_manager(game_draw_event_manager);
-                if (game_face_disp_events[0] != -1) {
-                    event_remove(game_face_disp_events[0]);
-                    game_face_disp_events[0] = -1;
-                }
-                face_free_all();
-                game_faces_active = 0;
-            }
+            game_free_faces();
             saved = OSSetCurrentHeap(game_race_heap);
             car_exit();
             burner_exit();
@@ -5366,20 +5356,8 @@ void game_exit(void) {
         }
         rep_memcard_exit();
         enemy_ctrl_free();
-        event_set_manager(game_main_event_manager);
-        if (game_enemy_control_event != 0) {
-            event_remove(game_enemy_control_event);
-            game_enemy_control_event = 0;
-        }
-        event_set_manager(game_draw_event_manager);
-        if (game_enemy_draw_event != 0) {
-            event_remove(game_enemy_draw_event);
-            game_enemy_draw_event = 0;
-        }
-        enemy_ctrl_set_enabled(0);
-        saved = OSSetCurrentHeap(game_race_sub_heap);
-        stage_unload();
-        OSSetCurrentHeap(saved);
+        game_remove_enemies();
+        game_stage_release();
         scene_models_free(SCENE_MODELS_RACE);
         phys_free();
         event_set_manager(game_draw_event_manager);
@@ -6098,14 +6076,27 @@ void game_race_start_main(void)
 /* fzgx:end game_race_start_main */
 
 /* fzgx:begin game_race_start_exit */
-void game_race_start_exit(void) {
-    u32 v;
+/* Ends the tasks of the stage: its calculation, its light and its drawing. */
+static inline void game_remove_stage_events(void) {
+    event_set_manager(game_main_event_manager);
+    event_remove(game_stage_calc_event);
+    event_remove(game_background_calc_event);
+    event_remove(game_phys_obj_calc_event);
+    event_set_manager(game_draw_event_manager);
+    event_remove(game_calc_light_event);
+    event_remove(game_calc_light_late_event);
+    event_remove(game_car_calc_light_event);
+    event_remove(game_fog_event);
+    event_remove(game_stage_disp_event);
+    event_remove(game_background_disp_event);
+    event_remove(game_phys_obj_disp_event);
+    event_remove(game_phys_obj_post_disp_event);
+    event_remove(game_phys_shadow_event);
+    event_remove(game_yajirushi_disp_event);
+}
 
-    if ((s32)game_story_ghost_start_event != -1) {
-        event_set_manager(game_draw_event_manager);
-        event_remove(game_story_ghost_start_event);
-    }
-    debug_text_clear();
+/* The end of a race: when the next stage or the settings follow, everything loaded for the stage goes. */
+static inline void game_leave_stage(void) {
     if (game_going_next_stage != 0) {
         game_going_to_settings = 1;
     }
@@ -6118,41 +6109,26 @@ void game_race_start_exit(void) {
         game_race_state.max_speed_point_min = 0x5DC;
         rep_memcard_exit();
         enemy_ctrl_free();
-        event_set_manager(game_main_event_manager);
-        if (game_enemy_control_event != 0) {
-            event_remove(game_enemy_control_event);
-            game_enemy_control_event = 0;
-        }
-        event_set_manager(game_draw_event_manager);
-        if (game_enemy_draw_event != 0) {
-            event_remove(game_enemy_draw_event);
-            game_enemy_draw_event = 0;
-        }
-        enemy_ctrl_set_enabled(0);
-        v = OSSetCurrentHeap(game_race_sub_heap);
-        stage_unload();
-        OSSetCurrentHeap(v);
+        game_remove_enemies();
+        game_stage_release();
         scene_models_free(SCENE_MODELS_RACE);
         phys_free();
-        event_set_manager(game_main_event_manager);
-        event_remove(game_stage_calc_event);
-        event_remove(game_background_calc_event);
-        event_remove(game_phys_obj_calc_event);
-        event_set_manager(game_draw_event_manager);
-        event_remove(game_calc_light_event);
-        event_remove(game_calc_light_late_event);
-        event_remove(game_car_calc_light_event);
-        event_remove(game_fog_event);
-        event_remove(game_stage_disp_event);
-        event_remove(game_background_disp_event);
-        event_remove(game_phys_obj_disp_event);
-        event_remove(game_phys_obj_post_disp_event);
-        event_remove(game_phys_shadow_event);
-        event_remove(game_yajirushi_disp_event);
+        game_remove_stage_events();
     }
     if (game_going_next_stage != 0) {
         game_race_state.race_index++;
     }
+}
+
+void game_race_start_exit(void) {
+    u32 v;
+
+    if ((s32)game_story_ghost_start_event != -1) {
+        event_set_manager(game_draw_event_manager);
+        event_remove(game_story_ghost_start_event);
+    }
+    debug_text_clear();
+    game_leave_stage();
     if (game_next_submode != SMD_GAME_RACE) {
         event_set_manager(game_main_event_manager);
         if (game_start_countdown_event != -1) {
@@ -6323,15 +6299,6 @@ void game_race_main(void)
 
 /* fzgx:begin game_race_exit */
 /* Release of the stage data under its heap. Retail has it inlined in game_race_exit, game_race_result_exit and game_fail_result_exit. */
-static inline void game_stage_release(void)
-{
-    u32 saved;
-
-    saved = OSSetCurrentHeap(game_race_sub_heap);
-    stage_unload();
-    OSSetCurrentHeap(saved);
-}
-
 void game_race_exit(void) {
 
     event_set_manager(game_main_event_manager);
@@ -6355,51 +6322,7 @@ void game_race_exit(void) {
         }
     }
     debug_text_clear();
-    if (game_going_next_stage != 0) {
-        game_going_to_settings = 1;
-    }
-    if (game_going_to_settings != 0) {
-        game_restore_race_places();
-        game_race_state.target_time = 0;
-        game_race_state.booster_point_min = 0;
-        game_race_state.booster_point_step = 0;
-        game_race_state.pilot_point_rate_level = 0;
-        game_race_state.max_speed_point_min = 0x5DC;
-        rep_memcard_exit();
-        enemy_ctrl_free();
-        event_set_manager(game_main_event_manager);
-        if (game_enemy_control_event != 0) {
-            event_remove(game_enemy_control_event);
-            game_enemy_control_event = 0;
-        }
-        event_set_manager(game_draw_event_manager);
-        if (game_enemy_draw_event != 0) {
-            event_remove(game_enemy_draw_event);
-            game_enemy_draw_event = 0;
-        }
-        enemy_ctrl_set_enabled(0);
-        game_stage_release();
-        scene_models_free(SCENE_MODELS_RACE);
-        phys_free();
-        event_set_manager(game_main_event_manager);
-        event_remove(game_stage_calc_event);
-        event_remove(game_background_calc_event);
-        event_remove(game_phys_obj_calc_event);
-        event_set_manager(game_draw_event_manager);
-        event_remove(game_calc_light_event);
-        event_remove(game_calc_light_late_event);
-        event_remove(game_car_calc_light_event);
-        event_remove(game_fog_event);
-        event_remove(game_stage_disp_event);
-        event_remove(game_background_disp_event);
-        event_remove(game_phys_obj_disp_event);
-        event_remove(game_phys_obj_post_disp_event);
-        event_remove(game_phys_shadow_event);
-        event_remove(game_yajirushi_disp_event);
-    }
-    if (game_going_next_stage != 0) {
-        game_race_state.race_index++;
-    }
+    game_leave_stage();
 }
 /* fzgx:end game_race_exit */
 
@@ -6702,65 +6625,8 @@ void game_race_result_exit(void)
         game_save_race_places();
         game_award_gp_prizes();
     }
-    if (game_going_next_stage != 0) {
-        game_going_to_settings = 1;
-    }
-    if (game_going_to_settings != 0) {
-        game_restore_race_places();
-        game_race_state.target_time = 0;
-        game_race_state.booster_point_min = 0;
-        game_race_state.booster_point_step = 0;
-        game_race_state.pilot_point_rate_level = 0;
-        game_race_state.max_speed_point_min = 1500;
-        rep_memcard_exit();
-        enemy_ctrl_free();
-        event_set_manager(game_main_event_manager);
-        if (game_enemy_control_event != 0) {
-            event_remove(game_enemy_control_event);
-            game_enemy_control_event = 0;
-        }
-        event_set_manager(game_draw_event_manager);
-        if (game_enemy_draw_event != 0) {
-            event_remove(game_enemy_draw_event);
-            game_enemy_draw_event = 0;
-        }
-        enemy_ctrl_set_enabled(0);
-        game_stage_release();
-        scene_models_free(SCENE_MODELS_RACE);
-        phys_free();
-        event_set_manager(game_main_event_manager);
-        event_remove(game_stage_calc_event);
-        event_remove(game_background_calc_event);
-        event_remove(game_phys_obj_calc_event);
-        event_set_manager(game_draw_event_manager);
-        event_remove(game_calc_light_event);
-        event_remove(game_calc_light_late_event);
-        event_remove(game_car_calc_light_event);
-        event_remove(game_fog_event);
-        event_remove(game_stage_disp_event);
-        event_remove(game_background_disp_event);
-        event_remove(game_phys_obj_disp_event);
-        event_remove(game_phys_obj_post_disp_event);
-        event_remove(game_phys_shadow_event);
-        event_remove(game_yajirushi_disp_event);
-    }
-    if (game_going_next_stage != 0) {
-        game_race_state.race_index++;
-    }
-    if (game_faces_active != 0) {
-        event_set_manager(game_main_event_manager);
-        if (game_face_event != -1) {
-            event_remove(game_face_event);
-            game_face_event = -1;
-        }
-        event_set_manager(game_draw_event_manager);
-        if (game_face_disp_events[0] != -1) {
-            event_remove(game_face_disp_events[0]);
-            game_face_disp_events[0] = -1;
-        }
-        face_free_all();
-        game_faces_active = 0;
-    }
+    game_leave_stage();
+    game_free_faces();
     game_race_state.flags &= ~0x01000000;
     if (game_saved_sound_enabled != 0) {
         game_race_state.flags |= 0x00100000;
@@ -6910,51 +6776,7 @@ void game_fail_result_exit(void) {
     RumbleStopAll();
     game_race_state.flags &= ~0x2000;
     debug_text_clear();
-    if (game_going_next_stage != 0) {
-        game_going_to_settings = 1;
-    }
-    if (game_going_to_settings != 0) {
-        game_restore_race_places();
-        game_race_state.target_time = 0;
-        game_race_state.booster_point_min = 0;
-        game_race_state.booster_point_step = 0;
-        game_race_state.pilot_point_rate_level = 0;
-        game_race_state.max_speed_point_min = 0x5DC;
-        rep_memcard_exit();
-        enemy_ctrl_free();
-        event_set_manager(game_main_event_manager);
-        if (game_enemy_control_event != 0) {
-            event_remove(game_enemy_control_event);
-            game_enemy_control_event = 0;
-        }
-        event_set_manager(game_draw_event_manager);
-        if (game_enemy_draw_event != 0) {
-            event_remove(game_enemy_draw_event);
-            game_enemy_draw_event = 0;
-        }
-        enemy_ctrl_set_enabled(0);
-        game_stage_release();
-        scene_models_free(SCENE_MODELS_RACE);
-        phys_free();
-        event_set_manager(game_main_event_manager);
-        event_remove(game_stage_calc_event);
-        event_remove(game_background_calc_event);
-        event_remove(game_phys_obj_calc_event);
-        event_set_manager(game_draw_event_manager);
-        event_remove(game_calc_light_event);
-        event_remove(game_calc_light_late_event);
-        event_remove(game_car_calc_light_event);
-        event_remove(game_fog_event);
-        event_remove(game_stage_disp_event);
-        event_remove(game_background_disp_event);
-        event_remove(game_phys_obj_disp_event);
-        event_remove(game_phys_obj_post_disp_event);
-        event_remove(game_phys_shadow_event);
-        event_remove(game_yajirushi_disp_event);
-    }
-    if (game_going_next_stage != 0) {
-        game_race_state.race_index++;
-    }
+    game_leave_stage();
 }
 /* fzgx:end game_fail_result_exit */
 
