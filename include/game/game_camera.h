@@ -29,6 +29,15 @@ typedef struct ViewportScale {
     f32 y;
 } ViewportScale;
 
+/* flags of a GameCamera, a LiveCamera or the free camera */
+#define CAMERA_CUT 0x80000000  /* the view jumped in this frame: nothing is blended with the frame before */
+/* LiveCamera.flags */
+#define LIVE_CAMERA_KEEP_SHOT 0x200000  /* a chosen shot, until hold_timer ends */
+#define LIVE_CAMERA_SHOT_CHANGED 0x100000  /* nothing reads it */
+#define LIVE_CAMERA_LISTED_COURSE 0x80000  /* the course is one of live_camera_course_ids */
+/* CameraManager.flags */
+#define CAMERA_MANAGER_FREE 0x80000000  /* the free camera has the screen; nothing sets it */
+
 /* CameraManager.mode: how the views share the screen */
 #define VIEWS_ONE 0
 #define VIEWS_TWO_STACKED 1  /* one above the other */

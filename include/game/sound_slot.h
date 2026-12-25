@@ -3,6 +3,13 @@
 
 #include "types.h"
 
+/* SoundSlot.flags */
+#define SOUND_SLOT_NEW_CAR 0x1  /* the slot has changed its car in this frame */
+#define SOUND_SLOT_GLIDE_PITCH 0x2  /* the engine pitch moves in steps of 4 */
+#define SOUND_SLOT_JUMP_PLATE 0x4  /* the jump plate has sounded */
+#define SOUND_SLOT_AIR 0x8  /* the wind of a machine in the air sounds */
+#define SOUND_SLOT_DRIFT 0x10  /* the drift sounds */
+
 /* A machine heard by one of the four players. camera.c picks the machine and its level, sound.c plays it. */
 typedef struct SoundSlot {
     u8 flags;

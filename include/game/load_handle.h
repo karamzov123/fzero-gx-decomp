@@ -8,6 +8,7 @@
 #define LOAD_SLOT_ARCHIVE 0x4000000
 #define LOAD_SLOT_NO_NAME 0x8000000  /* id is a number, not a file */
 #define LOAD_SLOT_LOCKED 0x10000000
+#define LOAD_SLOT_UNUSED_KIND 0x20000000  /* only the debug view knows it */
 #define LOAD_SLOT_FILE 0x40000000
 #define LOAD_SLOT_LOADING 0x80000000
 

@@ -83,6 +83,18 @@ enum {
 #define EFFECT_ACTIVE 2
 #define EFFECT_REMOVE 3  /* the next update removes it */
 
+/* EffectObject.flags */
+#define EFFECT_NOT_DRAWN 0x80000000
+#define EFFECT_HAS_PREV_POS 0x70000000  /* any of the three: after a camera cut prev_pos is set to pos */
+#define EFFECT_IS_SPARK 0x40000000  /* one of them */
+#define EFFECT_ENDS_ON_CUT 0x8000000  /* nothing sets it */
+#define EFFECT_CAR_ENTERED_PIT 0x40000  /* the car was outside a pit area; of a repair effect: still in it */
+#define EFFECT_THUNDER_ONE_GLOW 0x10000  /* flickers at one end only */
+#define EFFECT_THUNDER_STRONG 0x8000  /* nothing reads it */
+#define EFFECT_HALF_SIZE 0x4000
+#define EFFECT_CAR_CAN_SPIN 0x2000  /* the spin attack effect can start; of that effect: the attack goes on */
+#define EFFECT_NO_GROUND 0x1000  /* sparks fall through; nothing sets it */
+
 /* An effect (0xE8 bytes). Spawners clear one on the stack, fill it and pass it to effect_spawn, effect_spawn_for_car or effect_spawn_for_car_pool2,
  * which copy it into one of effect.c's two arrays; the handlers of its type then update and draw it. Members without a
  * name are used differently by different handlers. */

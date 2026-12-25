@@ -1,3 +1,4 @@
+#include "game/game_camera.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
@@ -1877,7 +1878,7 @@ void background_setup_view(void) {
             }
         }
         if (camera_is_live_course_shot() != 0) {
-            if (camera_get_current_view_flags() & 0x80000000) {
+            if (camera_get_current_view_flags() & CAMERA_CUT) {
                 background_last_car_pos[slot] = pos;
                 background_last_draw_areas[slot] = group;
             } else if (live_camera_get_course_record_kind() == 3) {

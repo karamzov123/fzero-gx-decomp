@@ -948,7 +948,7 @@ void live_camera_change_mode(LiveCamera *state) {
     }
 
     state->timer = 0;
-    state->flags &= ~0x00200000;
+    state->flags &= ~LIVE_CAMERA_KEEP_SHOT;
     camera_set_view_cut(0);
 }
 
@@ -1266,7 +1266,7 @@ void live_camera_init(LiveCamera *camera, s32 car_index, u32 use_table, f32 asp)
     live_camera_hud_active = 0;
     live_camera_cleared_u8 = 0;
     live_camera_course_record_kind = 0;
-    camera->flags = camera->flags & 0xFFF7FFFF;
+    camera->flags = camera->flags & ~LIVE_CAMERA_LISTED_COURSE;
     i = 0;
     entry = course_ids;
     do {
@@ -1274,7 +1274,7 @@ void live_camera_init(LiveCamera *camera, s32 car_index, u32 use_table, f32 asp)
     course = course_id;
     course = (s16)course;
     if (*(s32 *)(entry) == (intptr_t)course) {
-    camera->flags = camera->flags | 0x80000;
+    camera->flags = camera->flags | LIVE_CAMERA_LISTED_COURSE;
     }
     i++;
     entry = (s32 *)entry + 1;
@@ -1296,7 +1296,7 @@ void live_camera_init(LiveCamera *camera, s32 car_index, u32 use_table, f32 asp)
     camera->type_select = 0;
     camera->timer = 210;
     camera->shot_time = 0;
-    camera->flags = camera->flags & 0xFFDFFFFF;
+    camera->flags = camera->flags & ~LIVE_CAMERA_KEEP_SHOT;
     camera->asp = asp;
     camera->roll = 0;
     camera->prev_pos = camera->pos;
@@ -1345,7 +1345,7 @@ static void live_camera_override_next_shot(LiveCamera *camera) {
                     camera->next_shot = 1;
                 else
                     camera->next_shot = 3;
-                camera->flags &= 0xFFDFFFFF;
+                camera->flags &= ~LIVE_CAMERA_KEEP_SHOT;
             }
             if (stage_get_course_id() != COURSE_MOBIUS_RING)
                 return;
@@ -1358,7 +1358,7 @@ static void live_camera_override_next_shot(LiveCamera *camera) {
                     camera->next_shot = 1;
                 else
                     camera->next_shot = 3;
-                camera->flags &= 0xFFDFFFFF;
+                camera->flags &= ~LIVE_CAMERA_KEEP_SHOT;
             }
         }
     }
@@ -1369,7 +1369,7 @@ void LiveCameraExec(LiveCamera *camera, f32 unused_value) {
     u8 mode;
     u16 shot_time;
     S16Vec3 rotation;
-    camera->flags &= 0x7FFFFFFF;
+    camera->flags &= ~CAMERA_CUT;
     camera->prev_pos = camera->pos;
     timer = camera->timer;
     if (timer != 0)
@@ -1402,7 +1402,7 @@ void LiveCameraExec(LiveCamera *camera, f32 unused_value) {
         if (mode == 0) {
             shot_time = camera->shot_time;
             camera->shot_time += 1;
-            camera->flags &= 0xFFDFFFFF;
+            camera->flags &= ~LIVE_CAMERA_KEEP_SHOT;
             if (sound_is_command_received()) {
                 if (live_camera_shot_change_delay)
                     live_camera_shot_change_delay--;
@@ -1422,7 +1422,7 @@ void LiveCameraExec(LiveCamera *camera, f32 unused_value) {
                 if (!((f64)(u32)camera->timer > 210.0))
                     break;
             }
-            if (!(camera->flags & 0x00200000))
+            if (!(camera->flags & LIVE_CAMERA_KEEP_SHOT))
                 live_camera_pick_next_shot(camera);
         }
         break;
@@ -1715,7 +1715,7 @@ void live_camera_pick_next_shot(LiveCamera *camera) {
     u32 skip_flags;
     s32 car_rnd;
     mode_or_shot = camera->mode;
-    if (mode_or_shot == 1 && (camera->flags & 0x80000) != 0) {
+    if (mode_or_shot == 1 && (camera->flags & LIVE_CAMERA_LISTED_COURSE) != 0) {
         mode_or_shot = 4;
         camera->next_shot = mode_or_shot;
         timer = camera->timer;
@@ -1727,7 +1727,7 @@ void live_camera_pick_next_shot(LiveCamera *camera) {
         return;
     } else {
         if (mode_or_shot == 0) {
-            if ((camera->flags & 0x80000) == 0) {
+            if ((camera->flags & LIVE_CAMERA_LISTED_COURSE) == 0) {
                 rnd = game_rand_seed * 0x676A4B6B + 13259;
                 game_rand_seed = rnd;
                 camera->next_shot = (s32)((rnd >> 16) & 0x7FFF) % 4;
@@ -1765,7 +1765,7 @@ void live_camera_pick_next_shot(LiveCamera *camera) {
                 camera->next_shot = 4;
             }
             if (camera->next_shot == 4) {
-                if ((camera->flags & 0x80000) == 0) {
+                if ((camera->flags & LIVE_CAMERA_LISTED_COURSE) == 0) {
                     camera->next_shot = 3;
                 }
                 if (camera->mode == 2) {
@@ -2032,7 +2032,7 @@ void live_camera_init_course_shot(LiveCamera *cam) {
             cam->shot_changed = 1;
         }
         cam->next_shot_preset = live_camera_course_record;
-        cam->flags |= 0x200000;
+        cam->flags |= LIVE_CAMERA_KEEP_SHOT;
     }
     car_get_pos(cam->car_index, &target);
     car_get_ground_normal(cam->car_index, &cam->up_vec);
@@ -2146,7 +2146,7 @@ void live_camera_update_course_shot(LiveCamera *cam) {
         if (cam->hold_timer != 0) {
             cam->hold_timer -= live_camera_time_step;
             if (cam->hold_timer == 0) {
-                cam->flags &= ~0x200000;
+                cam->flags &= ~LIVE_CAMERA_KEEP_SHOT;
             }
         }
         nrec = live_camera_course_record_num;
@@ -2182,7 +2182,7 @@ void live_camera_update_course_shot(LiveCamera *cam) {
             cam->shot_changed = 1;
         }
         point = live_camera_course_record;
-        if (point != cam->shot_preset && !(cam->flags & 0x200000)) {
+        if (point != cam->shot_preset && !(cam->flags & LIVE_CAMERA_KEEP_SHOT)) {
             cam->next_shot_preset = point;
         }
         break;

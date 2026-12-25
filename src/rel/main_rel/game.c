@@ -121,6 +121,11 @@
 
 typedef enum { GAME_SHIFT_SINGLE = 0, GAME_SHIFT_MULTI = 4 } GameShift;
 
+/* GameMenuWidget.flags */
+#define MENU_WIDGET_OPEN 0x1
+#define MENU_WIDGET_DECIDED 0x2
+#define MENU_WIDGET_CANCELLED 0x4
+
 typedef struct {
     u8 state;
     u8 answer;
@@ -826,7 +831,7 @@ s32 game_update_replay_quit_confirm(void) {
     if (fade_is_active() != 0) {
         return 4;
     }
-    if (game_confirm_widget.flags & 1) {
+    if (game_confirm_widget.flags & MENU_WIDGET_OPEN) {
         if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[game_menu_port].repeat.analog, PAD_STICK_LEFT)) {
             game_confirm_widget.answer = 0;
         } else if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[game_menu_port].repeat.analog, PAD_STICK_RIGHT)) {
@@ -845,9 +850,9 @@ s32 game_update_replay_quit_confirm(void) {
             }
             if (cancel || confirm) {
                 if (cancel) {
-                    game_confirm_widget.flags |= 4;
+                    game_confirm_widget.flags |= MENU_WIDGET_CANCELLED;
                 } else if (confirm) {
-                    game_confirm_widget.flags |= 2;
+                    game_confirm_widget.flags |= MENU_WIDGET_DECIDED;
                     if (game_submode == SMD_GAME_RACE) {
                         event_set_manager(game_ui_event_manager);
                         event_set("replay_exit_gap", (TaskCallback)replay_exit_gap, 0, 0xD);
@@ -1557,7 +1562,7 @@ s32 game_update_finish_wait(void)
     game_menu_cursor = -1;
     if ((game_race_state.flags & (RACE_FLAG_IS_REPLAY | RACE_FLAG_RECORDED)) == (RACE_FLAG_IS_REPLAY | RACE_FLAG_RECORDED)) {
         game_race_state.race_update_paused = 0;
-        game_confirm_widget.flags &= 0xFE;
+        game_confirm_widget.flags &= (u8)~MENU_WIDGET_OPEN;
     }
 
     if ((sound_race_bgm_pending) != 0 && game_view_end_timer_from_goal != 0) {
@@ -1615,12 +1620,15 @@ s32 game_update_finish_wait(void)
 u16 game_after_finish_frames = 0;
 #endif
 
-/* What a step of the race mode asks for: 4 keeps the pause menu closed, 2 ends the game. */
+/* what a step of the race mode asks for */
+#define RACE_STEP_DONE 1  /* the rest of the game's step is left out */
+#define RACE_STEP_ENDS_GAME 2
+#define RACE_STEP_BLOCKS_PAUSE 4  /* the pause menu stays closed */
 static inline void game_apply_step_flags(u32 flags) {
-    if (flags & 4) {
+    if (flags & RACE_STEP_BLOCKS_PAUSE) {
         game_step_blocks_pause_menu = 1;
     }
-    if (flags & 2) {
+    if (flags & RACE_STEP_ENDS_GAME) {
         game_request_exit();
     }
 }
@@ -1637,7 +1645,7 @@ void to_gameover_event(void *context) {
             if (object->race_exit != 0) {
                 result = object->race_exit(object);
                 game_apply_step_flags(result);
-                if (result & 1) {
+                if (result & RACE_STEP_DONE) {
                     return;
                 }
             }
@@ -2209,7 +2217,7 @@ void game_menu_disp(void *context) {
     s32 w;
 
     if (game_menu_widget != NULL) {
-        keep = (game_menu_widget->flags & 1) != 0;
+        keep = (game_menu_widget->flags & MENU_WIDGET_OPEN) != 0;
         GameMenuWidgetDisp(game_menu_widget);
         if (keep == 0 && game_menu_widget->open == 0.0f) {
             game_menu_widget = NULL;
@@ -2777,7 +2785,7 @@ static inline void game_call_race_exit(void) {
         if (func != NULL) {
             flags = func(&game_race_state);
             game_apply_step_flags(flags);
-            if (flags & 1) {
+            if (flags & RACE_STEP_DONE) {
                 return;
             }
         }
@@ -3912,7 +3920,7 @@ s32 game_check_race_end(RaceState *race) {
         return -1;
     }
 
-    if ((flags & 0x04000000) == 0 && game_race_state.race_frames > 0x57030) {
+    if ((flags & RACE_FLAG_PRACTICE) == 0 && game_race_state.race_frames > 0x57030) {
         game_race_state.flags |= RACE_FLAG_SLOW_DOWN;
         return -1;
     }
@@ -4486,7 +4494,7 @@ void game_init_race_objects(void) {
     event_set_manager(game_ui_event_manager);
     event_set("game_menu_disp", game_menu_disp, 0, 30);
     game_init_menu_widget(&game_confirm_widget);
-    game_confirm_widget.flags &= ~1;
+    game_confirm_widget.flags &= ~MENU_WIDGET_OPEN;
     event_set("GameMenuWidgetDisp", (TaskCallback)GameMenuWidgetDisp, &game_confirm_widget, 30);
     game_reset_prize_message();
     event_set("disp_fail_record", disp_fail_record, 0, 1);
@@ -4614,7 +4622,7 @@ void game_setup_race_start(void)
     if (game_race_state.race_setup != NULL) {
         result = game_race_state.race_setup(&game_race_state);
         game_apply_step_flags(result);
-        if (result & 1) {
+        if (result & RACE_STEP_DONE) {
             return;
         }
     }
@@ -5035,7 +5043,7 @@ void game_mode_main(void)
     if (game_race_state.race_update != NULL) {
         result = game_race_state.race_update(&game_race_state);
         game_apply_step_flags(result);
-        if (result & 1) {
+        if (result & RACE_STEP_DONE) {
             return;
         }
     }
@@ -5044,7 +5052,7 @@ void game_mode_main(void)
         if (game_race_state.race_update_paused != NULL) {
             result = game_race_state.race_update_paused();
             game_apply_step_flags(result);
-            if (result & 1) {
+            if (result & RACE_STEP_DONE) {
                 return;
             }
         }
@@ -5105,7 +5113,7 @@ void game_mode_main(void)
         if (game_race_state.race_exit != NULL) {
             result = game_race_state.race_exit();
             game_apply_step_flags(result);
-            if (result & 1) {
+            if (result & RACE_STEP_DONE) {
                 return;
             }
         }
@@ -5899,7 +5907,7 @@ void game_race_start_init(void)
         if (func != NULL) {
             flags = func(&game_race_state);
             game_apply_step_flags(flags);
-            if (flags & 1) {
+            if (flags & RACE_STEP_DONE) {
                 return;
             }
         }
@@ -5972,7 +5980,7 @@ void game_race_start_main(void)
         if (func != NULL) {
             flags = func(&game_race_state);
             game_apply_step_flags(flags);
-            if (flags & 1) {
+            if (flags & RACE_STEP_DONE) {
                 return;
             }
         }
@@ -6158,7 +6166,7 @@ void game_race_main(void)
     if (game_race_state.race_main != NULL) {
         result = game_race_state.race_main(&game_race_state);
         game_apply_step_flags(result);
-        if (result & 1) {
+        if (result & RACE_STEP_DONE) {
             return;
         }
     }
@@ -6299,7 +6307,7 @@ void game_race_result_init(void)
             game_menu_cursor = -1;
             game_race_state.race_update_paused = 0;
             game_init_menu_widget(&game_confirm_widget);
-            game_confirm_widget.flags &= ~1;
+            game_confirm_widget.flags &= ~MENU_WIDGET_OPEN;
         }
     } else if (!(game_race_state.flags & RACE_FLAG_PRACTICE)) {
         switch (game_race_state.mode) {
@@ -6375,7 +6383,7 @@ void game_race_result_main(void)
     if (game_race_state.race_result_main != NULL) {
         result = game_race_state.race_result_main(&game_race_state);
         game_apply_step_flags(result);
-        if (result & 1) {
+        if (result & RACE_STEP_DONE) {
             return;
         }
     }
@@ -6552,7 +6560,7 @@ void game_fail_result_main(void)
     if (game_race_state.fail_result_main != NULL) {
         result = game_race_state.fail_result_main(&game_race_state);
         game_apply_step_flags(result);
-        if (result & 1) {
+        if (result & RACE_STEP_DONE) {
             return;
         }
     }
@@ -7261,7 +7269,7 @@ void game_preload_racer_car_archives(void) {
     for (i = 0; i < game_race_state.racer_count; i++) {
         flags = game_car_entries[i].flags;
         mode = 0;
-        if (flags & 0x100000) {
+        if (flags & CAR_FLAG_COMMON_FILES) {
             mode = 1;
         }
 
@@ -7861,7 +7869,7 @@ void game_init_menu_widget(GameMenuWidget *obj) {
     obj->y = 240.0f;
     obj->width = 200.0f;
     obj->height = 200.0f;
-    obj->flags |= 1;
+    obj->flags |= MENU_WIDGET_OPEN;
 }
 /* fzgx:end game_init_menu_widget */
 
@@ -7881,12 +7889,12 @@ void game_update_menu_widget(GameMenuWidget *obj) {
         sound_se_play_always(SE_DIALOG_MOVE);
         obj->last_answer = obj->answer;
     }
-    if (obj->flags & 2) {
+    if (obj->flags & MENU_WIDGET_DECIDED) {
         sound_se_play_always(SE_DIALOG_DECIDE);
-        obj->flags &= ~3;
-    } else if (obj->flags & 4) {
+        obj->flags &= ~(MENU_WIDGET_OPEN | MENU_WIDGET_DECIDED);
+    } else if (obj->flags & MENU_WIDGET_CANCELLED) {
         sound_se_play_always(SE_DIALOG_CANCEL);
-        obj->flags &= ~5;
+        obj->flags &= ~(MENU_WIDGET_OPEN | MENU_WIDGET_CANCELLED);
     }
 }
 /* fzgx:end game_update_menu_widget */
@@ -7901,7 +7909,7 @@ void GameMenuWidgetDisp(GameMenuWidget *obj) {
     s32 frameHeight;
     FontDrawPacket packet;
 
-    if (obj->flags & 1) {
+    if (obj->flags & MENU_WIDGET_OPEN) {
         if (obj->open < 0.92f) {
             obj->open += 0.08f;
         } else {

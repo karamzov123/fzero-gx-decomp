@@ -213,13 +213,13 @@ static void car_phys_restart(CarBody *obj)
 
     timer = obj->restart_timer;
     energy = obj->energy;
-    bit = obj->flags& 1;
+    bit = obj->flags & BODY_CAN_RESTART;
     count = obj->restart_count;
     mathutil_mtxA_push();
     mathutil_mtxA_from_mtx(obj->restart_target_mtx);
     car_phys_reset(obj, 0);
     obj->restart_timer = timer;
-    obj->flags|= 0x400;
+    obj->flags |= BODY_RUNNING;
     obj->run_frames = 60;
     obj->restart_count = count + 1;
     obj->flags|= bit;
@@ -430,13 +430,13 @@ void car_phys_set_params(CarBody *self, MachineParameterRecord *source) {
     self->boost_duration = source->boost_duration;
     self->side_speed_drag = source->side_speed_drag;
     self->engine_speed_loss = source->engine_speed_loss;
-    if (source->body_flags & 1) {
+    if (source->body_flags & MACHINE_NO_DRIFT_CAMERA) {
         self->flags |= BODY_NO_DRIFT_CAMERA;
     } else {
         self->flags &= ~BODY_NO_DRIFT_CAMERA;
     }
-    if (source->body_flags & 2) {
-        self->flags |= 1u << 31;
+    if (source->body_flags & MACHINE_PART_FLAG_2) {
+        self->flags |= BODY_PART_FLAG_2;
     } else {
         self->flags &= ~BODY_PART_FLAG_2;
     }
@@ -1565,7 +1565,7 @@ s32 car_phys_calc_course_push(CarBody *body)
     b = car_get_followed_sect(body->index);
     flags = COLI_ROADSIDE | COLI_SECT_GIVEN | COLI_WALLS | COLI_ROAD;
     if (a < 0 || a == b) {
-        flags |= 0x02000000;
+        flags |= COLI_ROAD_FROM_BEHIND;
     }
     switch (stage_get_course_id()) {
     case COURSE_TRIDENT:
@@ -1621,7 +1621,7 @@ s32 car_phys_calc_course_push(CarBody *body)
     if ((stage_get_course_id() != COURSE_DOUBLE_BRANCHES && stage_get_course_id() != COURSE_STORY_3) || hit == 0) {
         for (i = 0; i < 4; i++) {
             pair = body->track_queries[i];
-            if (body->corner_override_latch != 0 || (pair->prev->flags & 0xF0000000) != 0xF0000000) {
+            if (body->corner_override_latch != 0 || (pair->prev->flags & COLI_BRANCHES) != COLI_BRANCHES) {
                 if (!(body->flags & BODY_AIRBORNE) && body->ground_proximity > FLT_EPSILON) {
                     body->corner_override_latch = 1;
                 }
@@ -2319,7 +2319,7 @@ f32 car_phys_apply_corner_grip(CarBody *car, CarCorner *corner, f32 yaw_momentum
         car_phys_apply_torque(car, &corner->pos, &corner->force);
     force_ptr = &force;
     mathutil_mtxA_rigid_inv_tf_vec(force_ptr, force_ptr);
-    if (sliding != 0 && (car->flags& 0x02000000) == 0) yaw_momentum *= car->drift_torque_scale;
+    if (sliding != 0 && (car->flags & BODY_HIT_CAR) == 0) yaw_momentum *= car->drift_torque_scale;
     prev_yaw_momentum = car->angular_momentum.y;
     car->angular_momentum.y = prev_yaw_momentum - (0.125f * yaw_momentum);
     return prev_yaw_momentum;
@@ -2706,7 +2706,7 @@ void car_phys_begin_frame(CarBody *body, u32 *out, Vec3 *normal) {
     for (i = 0; i < 4; i++) {
         part = (CarCorner *)(base + 0x244);
         car_phys_calc_corner_pos(body, part);
-        if (part->flags & 4) {
+        if (part->flags & CORNER_SLIDING) {
             body->corners[0].flags |= CORNER_SLIDING;
             body->corners[1].flags |= CORNER_SLIDING;
             body->corners[2].flags |= CORNER_SLIDING;
@@ -2728,7 +2728,7 @@ void car_phys_begin_frame(CarBody *body, u32 *out, Vec3 *normal) {
     q = (u8 *)body;
     all_airborne = 1;
     for (j = 0; j < 4; j++) {
-        if (!(((CarCorner *)(base2 + 0x244))->flags & 2)) {
+        if (!(((CarCorner *)(base2 + 0x244))->flags & CORNER_LIFTED)) {
             all_airborne = 0;
         }
         car_phys_set_sweep_start(body, (BodyPoint *)(q + 0x3B4));
@@ -3309,7 +3309,7 @@ void car_phys_calc_draw_mtx(CarBody *body)
         psvec_scale(&jitter, 0.15f * t, &jitter);
         mathutil_mtxA_translate(&jitter);
     }
-    if (car_get_data(body->index)->flags & 0x100000) {
+    if (car_get_data(body->index)->flags & CAR_FLAG_COMMON_FILES) {
         index = body->kind;
         mathutil_mtxA_scale_uniform(index >= 2 ? 1.0f : car_enlarged_scales[index * 2]);
     }
@@ -3724,7 +3724,7 @@ s32 car_phys_update_hover(CarBody *racer, Vec3 *normal) {
     s32 modulated;
     s32 result;
     s32 i;
-    s32 strip_hits;
+    s32 wall_hits;
     CarCorner *corner;
     u32 grounded;
     u32 probed;
@@ -3741,7 +3741,7 @@ s32 car_phys_update_hover(CarBody *racer, Vec3 *normal) {
     probed = 0;
     grounded = 0;
     quad = NULL;
-    strip_hits = 0;
+    wall_hits = 0;
     for (i = 0, corner = racer->corners; i < 4; i++, corner++) {
         entry[i] = 4;
         /* the pointer the modulated-road shape function reads */
@@ -3754,9 +3754,9 @@ s32 car_phys_update_hover(CarBody *racer, Vec3 *normal) {
                 no_static++;
             }
             flags = area->hits[3].flags;
-            if (flags & 0xC00) {
-                strip_hits++;
-            } else if (flags & 0x3E00000) {
+            if (flags & (ROAD_LEFT_WALL | ROAD_RIGHT_WALL)) {
+                wall_hits++;
+            } else if (flags & (ROAD_MODULATED | ROAD_CAPSULE | ROAD_OPEN_CYLINDER | ROAD_CYLINDER | ROAD_FLAT)) {
                 entry[i] = area->hits[3].branch;
             }
             bit = 1 << i;
@@ -3824,7 +3824,7 @@ s32 car_phys_update_hover(CarBody *racer, Vec3 *normal) {
                 }
             }
         }
-        if (strip_hits >= 3) {
+        if (wall_hits >= 3) {
             racer->surface_flags |= SURFACE_LAVA;
             racer->flags2 |= BODY2_TOUCHED_LAVA;
         }

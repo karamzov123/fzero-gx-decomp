@@ -754,6 +754,10 @@ void car_draw_body_emblem(Car *car, f32 alpha) {
 }
 /* fzgx:end car_draw_body_emblem */
 
+/* car_draw_emblem_part_common(): flags */
+#define EMBLEM_PART_MOVING 0x80000000  /* on a part that turns or opens */
+#define EMBLEM_PART_PLACED 0x40000000  /* on a part at its place on the machine */
+
 /* fzgx:begin car_draw_emblem_part_common */
 /* 0 when |z| is below epsilon or z is not below the limit, else 1 + k / z. */
 static inline f32 car_calc_emblem_depth_scale(f32 z, f64 absZ, f64 limit, f32 k) {
@@ -793,7 +797,7 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
 
     models = car->emblem_models;
     if (car->flags & CAR_FLAG_CUSTOM) {
-        if (flags & 0x40000000) {
+        if (flags & EMBLEM_PART_PLACED) {
             model = NULL;
             if ((s16)part == 1) {
                 model = parts_get_cockpit_point(car->parts);
@@ -807,7 +811,7 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
         gxutil_load_pos_nrm_mtxA();
         objput_draw_model_immediate(models[(s16)part][car->lod].model->entries[0].model);
     } else if (car->kind == CAR_FSTING) {
-        if (flags & 0x80000000) {
+        if (flags & EMBLEM_PART_MOVING) {
             Vec3 pos;
 
             mem_util_copy(&pos, &car->fmi.joints[0].pos, sizeof(Vec3));
@@ -817,7 +821,7 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
                 lim = clampf(-lim * car->body->angular_momentum.y / 256.0f, -lim, lim);
                 mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * lim);
             }
-        } else if (flags & 0x40000000) {
+        } else if (flags & EMBLEM_PART_PLACED) {
             Vec3 pos;
 
             mem_util_copy(&pos, &car->fmi.joints[0].pos, sizeof(Vec3));
@@ -828,13 +832,13 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
         gxutil_load_pos_nrm_mtxA();
         objput_draw_model_immediate(models[0][car->lod].model->entries[0].model);
     } else if (car->kind == CAR_RAINP) {
-        if (flags & 0xC0000000) {  /* fzgx-allow: A1 flag bits, not an address */
+        if (flags & (EMBLEM_PART_MOVING | EMBLEM_PART_PLACED)) {
             Vec3 pos;
 
             mem_util_copy(&pos, &car->fmi.joints[(s16)part - 1].pos, sizeof(Vec3));
             mathutil_mtxA_translate(&pos);
         }
-        if (flags & 0x80000000) {
+        if (flags & EMBLEM_PART_MOVING) {
             t = 0.0f;
             if (car->body != NULL) {
                 if (car->body->flags & (BODY_BOOSTING | BODY_BOOST_PRESSED)) {
@@ -867,13 +871,13 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
 
 /* fzgx:begin car_draw_emblem_part_animated */
 void car_draw_emblem_part_animated(Car *car, u32 part, f32 alpha) {
-    car_draw_emblem_part_common(car, part, 0x80000000, alpha); // retail sentinel
+    car_draw_emblem_part_common(car, part, EMBLEM_PART_MOVING, alpha);
 }
 /* fzgx:end car_draw_emblem_part_animated */
 
 /* fzgx:begin car_draw_emblem_part_placed */
 void car_draw_emblem_part_placed(Car *car, u32 part, f32 alpha) {
-    car_draw_emblem_part_common(car, part, 0x40000000, alpha); // retail sentinel
+    car_draw_emblem_part_common(car, part, EMBLEM_PART_PLACED, alpha);
 }
 /* fzgx:end car_draw_emblem_part_placed */
 
@@ -1054,7 +1058,7 @@ static inline s8 car_has_data(Car *car) {
     if (car == 0) {
         return 0;
     }
-    if ((car->flags & 0x4000000) != 0 && car->parts->textures != 0) {
+    if ((car->flags & CAR_FLAG_CUSTOM) != 0 && car->parts->textures != 0) {
         return 1;
     }
     for (i = 0; i < 4; i++) {
@@ -1216,7 +1220,7 @@ static inline s32 load_all(CarLoadEntry *list, s8 count) {
         sub = 0;
         flag = 0;
         id = entry->car;
-        if (entry->flags & 0x100000) {
+        if (entry->flags & CAR_FLAG_COMMON_FILES) {
             flag = 1;
         }
         strcpy(buf, names[id]);
@@ -1469,7 +1473,7 @@ static inline void car_load_custom_parts(CarLoadEntry *entry, Car *car) {
     archive_change_dir(car_str_parent_dir);
     archive_change_dir(car_str_vehicle_dir);
     for (n = 0; n < 8; n++) {
-        if ((entry->color_mask & (1 << n)) && !(car->flags & 0x400000)) {
+        if ((entry->color_mask & (1 << n)) && !(car->flags & CAR_FLAG_LOADED)) {
             car->cv = n;
         }
     }
@@ -2443,6 +2447,10 @@ void car_set_race_active(s32 enabled) {
 }
 /* fzgx:end car_set_race_active */
 
+/* CarBody.side_attack_tap: the side of the last tap and, in the low digit, the frames left for the second */
+#define SIDE_TAP_LEFT 0x10
+#define SIDE_TAP_RIGHT 0x20
+
 /* fzgx:begin car_apply_wheel_input */
 static inline void car_ramp_slide_up(CarBody *car, f32 a, f32 b, f32 limit)
 {
@@ -2470,7 +2478,7 @@ void car_apply_wheel_input(CarBody *car)
     s32 idx;
     f32 slide_input;
     u8 b;
-    u32 flags;
+    u32 tap;
 
     idx = car->port;
     slide_input = pad_analog[idx].slide;
@@ -2478,7 +2486,7 @@ void car_apply_wheel_input(CarBody *car)
     if ((pad_controls[idx].requests >> PAD_REQ_SLIDE_BOTH) & 1) {
         a = car->steer;
         if (PPC_FABS(a) > 0.5 && PPC_FABS(a - car->prev_steer) > 0.20000000298023224) {
-            car->flags|= 8;
+            car->flags |= BODY_SPIN_ATTACK;
         }
     }
     if (slide_input > 0.1f) {
@@ -2488,18 +2496,18 @@ void car_apply_wheel_input(CarBody *car)
     } else {
         car->slide *= 0.9f;
     }
-    flags = 0;
+    tap = 0;
     if (slide_input < -0.1f) {
-        flags |= 0x10;
+        tap |= SIDE_TAP_LEFT;
     }
     if (slide_input > 0.1f) {
-        flags |= 0x20;
+        tap |= SIDE_TAP_RIGHT;
     }
-    if (flags == 0x10 || flags == 0x20) {
+    if (tap == SIDE_TAP_LEFT || tap == SIDE_TAP_RIGHT) {
         b = car->side_attack_tap;
-        if ((b & 0xf0) == flags) {
+        if ((b & 0xf0) == tap) {
             if ((b & 0xf) < 9) {
-                car->flags|= 0x20000;
+                car->flags |= BODY_SIDE_ATTACK;
                 if (slide_input > 0.0f) {
                     car->side_attack_dir = 1;
                 } else {
@@ -2507,14 +2515,14 @@ void car_apply_wheel_input(CarBody *car)
                 }
                 car->side_attack_kick = 0.49f * slide_input;
             } else {
-                car->side_attack_tap = flags | 0xa;
+                car->side_attack_tap = tap | 0xa;
             }
         } else {
-            car->side_attack_tap = flags | 0xa;
+            car->side_attack_tap = tap | 0xa;
         }
     }
     if (car->brake > 0.1f && car->brake_frames < 0x1e) {
-        car->flags|= 0x1000;
+        car->flags |= BODY_COMBO_PRESSED;
     }
     car->flags2 |= BODY2_WHEEL_INPUT;
 }
@@ -2535,7 +2543,7 @@ static inline void car_apply_pad_input(CarBody *car) {
     car->slide = pad_analog[car->port].slide;
     car->steer *= PPC_FABS(car->steer);
     if ((pad_controls[car->port].requests >> PAD_REQ_SLIDE_BOTH) & 1) {
-        car->flags |= 0x1000;
+        car->flags |= BODY_COMBO_PRESSED;
     }
     car->flags2 &= ~4;
 }
@@ -3015,14 +3023,14 @@ void CarDisp(Car *car) {
 
     flags = car->flags;
     body = car->body;
-    if (flags & 0x1000000) {
+    if (flags & CAR_FLAG_GONE) {
         return;
     }
     idx = car->lod;
     if (idx == 5) {
         return;
     }
-    if (flags & 0x4000000) {
+    if (flags & CAR_FLAG_CUSTOM) {
         target = car->parts->lods[idx]->entries->model;
     } else {
         target = *car->lods[idx].models;
@@ -3148,12 +3156,12 @@ void CarUpdate(RaceState *race) {
     u8 rank;
     forced = 0;
     flags = race->flags;
-    bit = flags & 0x200000;
-    wasSet = (flags >> 21) & 1;
+    bit = flags & RACE_FLAG_NO_RULES;
+    wasSet = (flags / RACE_FLAG_NO_RULES) & 1;
     if (race != NULL) {
-        if (flags & 0x20) {
+        if (flags & RACE_FLAG_NO_PROGRESS) {
             race = NULL;
-        } else if (!(flags & 0x4000) || bit) {
+        } else if (!(flags & RACE_FLAG_COUNTDOWN) || bit) {
             forced = 1;
             race->flags |= RACE_FLAG_NO_RULES;
         }
@@ -6974,7 +6982,7 @@ void SetAllCarLOD(void *context) {
         limit = 600;
         break;
     }
-    if ((info.flags & 0x4000) && (game_get_submode() == SMD_GAME_RACE_START || game_get_countdown_timer() > 0)) {
+    if ((info.flags & RACE_FLAG_COUNTDOWN) && (game_get_submode() == SMD_GAME_RACE_START || game_get_countdown_timer() > 0)) {
         car_skip_draw_screen_size = 8.0f;
     } else {
         car_skip_draw_screen_size = 5.0f;

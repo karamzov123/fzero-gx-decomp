@@ -28,7 +28,8 @@ int coli_is_sect_range_without_merge(int a, int b, int c);
 #define COLI_OUT_OF_COURSE 0x100
 #define COLI_CRASH 0x200
 #define COLI_CRASH_IN_VIEW 0x400  /* its polygons depend on the number of views */
-#define COLI_OBJECTS 0x2800  /* solid objects */
+#define COLI_SOLID 0x800
+#define COLI_OBJECTS 0x2800  /* solid objects: COLI_SOLID and a second list */
 #define COLI_AIR_OBJECTS 0x1000  /* solid for a machine in the air */
 #define COLI_ALL_OBJECTS 0x3800
 #define COLI_MINES 0x4000
@@ -39,6 +40,8 @@ int coli_is_sect_range_without_merge(int a, int b, int c);
 #define COLI_BOTH_SIDES 0x400000  /* polygons count from behind too */
 #define COLI_KEEP_FRAMES 0x800000  /* fills coli.probes */
 #define COLI_ROADSIDE 0x1000000  /* the slopes beside the road */
+#define COLI_ROAD_FROM_BEHIND 0x2000000  /* a start already behind the road surface counts too */
+#define COLI_BRANCHES 0xF0000000  /* with the COLI_ROADSIDE bit set: only these parallel roads, 0x80000000 >> branch */
 
 u32 coli_get_trigger_area_flags(void *pos, u32 mask);
 u32 coli_get_draw_area_flags(Vec3 *pos, u32 mask);

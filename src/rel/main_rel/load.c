@@ -1015,7 +1015,7 @@ u32 load_calc_used_size(void) {
     total = 0;
     slot = load_slots;
     for (i = 0; i < 0x400; i++, slot++) {
-        if ((slot->flags & (LOAD_SLOT_FILE | 0x20000000 | LOAD_SLOT_ARCHIVE)) != 0) {
+        if ((slot->flags & (LOAD_SLOT_FILE | LOAD_SLOT_UNUSED_KIND | LOAD_SLOT_ARCHIVE)) != 0) {
             total += slot->size;
         }
     }
@@ -1108,11 +1108,11 @@ void load_draw_aram_map(Vec3 *pos, f32 width, f32 height) {
             GXColor color = { 0xFF, 0x7F, 0xFF, 0xFF };
             GXSetTevColor(GX_TEVREG0, color);
             draw = 1;
-        } else if (slot->flags == 0x20000000) {
+        } else if (slot->flags == LOAD_SLOT_UNUSED_KIND) {
             GXColor color = { 0x7F, 0x00, 0x00, 0xFF };
             GXSetTevColor(GX_TEVREG0, color);
             draw = 1;
-        } else if (slot->flags == 0x30000000) {
+        } else if (slot->flags == (LOAD_SLOT_UNUSED_KIND | LOAD_SLOT_LOCKED)) {
             GXColor color = { 0x7F, 0x3F, 0x7F, 0xFF };
             GXSetTevColor(GX_TEVREG0, color);
             draw = 1;

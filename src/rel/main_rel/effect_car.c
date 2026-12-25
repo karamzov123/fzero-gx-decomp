@@ -234,13 +234,13 @@ void effect_car_update(EffectObject *effect) {
     if (lod >= 5 && data->camera_slot == -1) return;
     if (data->energy < 25.0f && !is_wrecked) effect_car_spawn_smoke(effect,&ground_normal,data->energy);
     if ((car_get_surface_flags(id) / SURFACE_PIT) & 1) {
-        if ((effect->flags >> 18) & 1) {
+        if ((effect->flags / EFFECT_CAR_ENTERED_PIT) & 1) {
             effect_car_spawn_repair(effect,data->energy);
             effect_car_spawn_thunder03(effect,&ground_normal,data->energy);
-            effect->flags &= ~0x40000;
+            effect->flags &= ~EFFECT_CAR_ENTERED_PIT;
         }
     } else {
-        effect->flags |= 0x40000;
+        effect->flags |= EFFECT_CAR_ENTERED_PIT;
     }
     if (lod >= 3 && !(flags & BODY_BOOSTING) && data->camera_slot == -1) return;
     mask = flags & BODY_BOOSTING;
@@ -293,9 +293,9 @@ void effect_car_update(EffectObject *effect) {
         effect_car_spawn_jump_ptcl(effect,&side);
     }
     if ((flags & BODY_SPIN_ATTACK) || (flags & BODY_SIDE_ATTACK)) {
-        if ((effect->flags >> 13) & 1) effect_car_spawn_spin_atk(effect);
-        effect->flags &= ~0x2000;
-    } else effect->flags |= 0x2000;
+        if ((effect->flags / EFFECT_CAR_CAN_SPIN) & 1) effect_car_spawn_spin_atk(effect);
+        effect->flags &= ~EFFECT_CAR_CAN_SPIN;
+    } else effect->flags |= EFFECT_CAR_CAN_SPIN;
     if (flags & BODY_HIT_WALL) bg_noise_set_level(0.15f);
 }
 // Stub function that immediately returns.
@@ -432,9 +432,9 @@ void effect_car_spawn_car_hit(s8 car_a, s8 car_b) {
         effect.type = ET_CAR_THUNDER01;
         effect.view_count_mask = 1;
         if (effectType == 2) {
-            effect.flags |= 0x8000;
+            effect.flags |= EFFECT_THUNDER_STRONG;
         } else {
-            effect.flags |= 0x10000;
+            effect.flags |= EFFECT_THUNDER_ONE_GLOW;
         }
         effect.pos = posA;
         scale = 0.7f + 0.4f * EFFECT_RAND01();
@@ -517,7 +517,7 @@ void effect_car_spawn_mine_hit(s32 id, Vec3 *pos, Vec3 *up, f32 scale) {
     effect.car_index = id;
     effect.type = ET_CAR_THUNDER01;
     effect.view_count_mask = 1;
-    effect.flags |= 0x10000;
+    effect.flags |= EFFECT_THUNDER_ONE_GLOW;
     effect.pos = *pos;
     {
         f32 s = 0.7f + 0.4f * EFFECT_RAND01();
@@ -624,7 +624,7 @@ void effect_car_colip_update(EffectObject *effect) {
     if (source == NULL) {
         return;
     }
-    if (car_get_data(effect->car_index)->flags & 0x1000000) {
+    if (car_get_data(effect->car_index)->flags & CAR_FLAG_GONE) {
         return;
     }
     prev = effect->pos;
@@ -695,7 +695,7 @@ void effect_car_colip_update(EffectObject *effect) {
         thunder.car_index = effect->car_index;
         thunder.type = ET_CAR_THUNDER01;
         thunder.view_count_mask = 1;
-        thunder.flags |= 0x8000;
+        thunder.flags |= EFFECT_THUNDER_STRONG;
         if (effect->per_type_state & 2) {
             n = (effect_rand15() & 1) + 3;
             effect->per_type_state &= ~2;
@@ -1025,7 +1025,7 @@ void effect_car_spawn_drift_ptcl(EffectObject *car, Vec3 *normal) {
             effect.vel.z = effect.vel.z + normal->z * k;
         }
         if (n == 3 || n == 4) {
-            effect.flags |= 0x4000;
+            effect.flags |= EFFECT_HALF_SIZE;
         }
         end = corner->contact;
         start = corner->prev_pos;
@@ -1548,7 +1548,7 @@ void effect_car_spawn_thunder03(EffectObject *car, Vec3 *ground_normal, f32 ener
     thunder.car_index = car->car_index;
     thunder.type = ET_CAR_THUNDER03;
     thunder.view_count_mask = 65535;
-    thunder.flags |= 0x40000;
+    thunder.flags |= EFFECT_CAR_ENTERED_PIT;
     if (camera_get_view_count() >= 2 || car->car_index != camera_get_current_view_car()) count = 1;
     else count = 3;
     while (count) {
@@ -1583,7 +1583,7 @@ void effect_car_spawn_repair(EffectObject *car, f32 energy) {
     work.type = ET_CAR_REPAIR;
     work.view_count_mask = 0xffff;
     work.model = effect_models->entries[EFFECT_MODEL_17].model;
-    work.flags |= 0x40000;
+    work.flags |= EFFECT_CAR_ENTERED_PIT;
     car_get_effect_pos(car->car_index, &work.pos);
     work.scale = 4.0f;
     work.per_type_short_c = 0;
@@ -2152,9 +2152,9 @@ void effect_car_spawn_spin_atk(EffectObject *car) {
     data.car_index = car->car_index;
     data.type = ET_CAR_SPIN_ATK;
     data.view_count_mask = 0xffff;
-    data.flags |= 0x2000;
+    data.flags |= EFFECT_CAR_CAN_SPIN;
 
-    if (result & 8) {
+    if (result & BODY_SPIN_ATTACK) {
         data.user_data = car->model;
         data.per_type_vec_a.z = 2.5f;
         effect_spawn_for_car(&data);

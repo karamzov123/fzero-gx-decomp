@@ -4,6 +4,10 @@
 #include "types.h"
 #include "game/vec3.h"
 
+/* MachineParameters.body_flags */
+#define MACHINE_NO_DRIFT_CAMERA 0x1
+#define MACHINE_PART_FLAG_2 0x2  /* nothing reads it */
+
 /* A machine's handling parameters. Custom parts use the same record; parts_calc_car_parameters combines three of them into one. */
 typedef struct MachineParameterRecord {
     const char *name;

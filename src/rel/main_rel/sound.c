@@ -3046,23 +3046,23 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
             if (sound_scene_is_active != 0) {
                 SndSendTrackCommand(6, 0xA5100000, volume & 0xFF); /* fzgx-allow: A2 sound command code */
             }
-            sound_car_slots[slot].flags |= 8;
+            sound_car_slots[slot].flags |= SOUND_SLOT_AIR;
         }
         prev_flags = sound_prev_car_flags[slot];
-        if ((prev_flags & 0x2) == 0 || ((flags & 0x80) != 0 && (prev_flags & 0x80) == 0) || ((flags & 0x800) != 0 && (prev_flags & 0x800) == 0)) {
-            if ((sound_car_slots[slot].flags & 0x8) != 0) {
+        if ((prev_flags & BODY_AIRBORNE) == 0 || ((flags & BODY_ENERGY_OUT) != 0 && (prev_flags & BODY_ENERGY_OUT) == 0) || ((flags & BODY_OUT_OF_COURSE) != 0 && (prev_flags & BODY_OUT_OF_COURSE) == 0)) {
+            if ((sound_car_slots[slot].flags & SOUND_SLOT_AIR) != 0) {
                 if (sound_scene_is_active != 0) {
                     SndSendTrackCommand(6, 0xA6000000, 0); /* fzgx-allow: A2 sound command code */
                 }
                 if (sound_scene_is_active != 0) {
                     SndSendTrackCommand(6, 0xA5100000, 0); /* fzgx-allow: A2 sound command code */
                 }
-                sound_car_slots[slot].flags &= ~8;
+                sound_car_slots[slot].flags &= ~SOUND_SLOT_AIR;
             }
         }
     }
 #if VERSION != VERSION_JPN
-    is_out = flags & 0x80;
+    is_out = flags & BODY_ENERGY_OUT;
     if (is_out != 0) {
         return;
     }
@@ -3100,18 +3100,18 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
         volume = ((level < 1) ? 1 : ((level > 127) ? 127 : level)) & 0xFF;
                 if (
 #if VERSION == VERSION_JPN
-            (flags & 0x80) != 0
+            (flags & BODY_ENERGY_OUT) != 0
 #else
             is_out != 0
 #endif
-            && (sound_car_slots[slot].flags & 0x10) != 0) {
+            && (sound_car_slots[slot].flags & SOUND_SLOT_DRIFT) != 0) {
             if (sound_scene_is_active != 0) {
                 SndSendTrackCommand(7, 0xA6000000, 0); /* fzgx-allow: A2 sound command code */
             }
             if (sound_scene_is_active != 0) {
                 SndSendTrackCommand(7, 0xA5100000, 0); /* fzgx-allow: A2 sound command code */
             }
-            sound_car_slots[slot].flags &= ~16;
+            sound_car_slots[slot].flags &= ~SOUND_SLOT_DRIFT;
             return;
         }
         drift_volume = sound_car_slots[slot].vol;
@@ -3121,15 +3121,15 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
         if (sound_scene_is_active != 0) {
             SndSendTrackCommand(7, 0xA5100000, volume); /* fzgx-allow: A2 sound command code */
         }
-        sound_car_slots[slot].flags |= 16;
-    } else if ((sound_car_slots[slot].flags & 0x10) != 0) {
+        sound_car_slots[slot].flags |= SOUND_SLOT_DRIFT;
+    } else if ((sound_car_slots[slot].flags & SOUND_SLOT_DRIFT) != 0) {
         if (sound_scene_is_active != 0) {
             SndSendTrackCommand(7, 0xA6000000, 0); /* fzgx-allow: A2 sound command code */
         }
         if (sound_scene_is_active != 0) {
             SndSendTrackCommand(7, 0xA5100000, 0); /* fzgx-allow: A2 sound command code */
         }
-        sound_car_slots[slot].flags &= ~16;
+        sound_car_slots[slot].flags &= ~SOUND_SLOT_DRIFT;
     }
 }
 
@@ -3202,7 +3202,7 @@ void sound_calc_car_doppler_pitch(s32 index, u8 engine_pitch, u8 view, s8 *pitch
     bend = (bend - base) / 1.0594631;
     bend = 0.01f * bend;
     bend = clampf(bend, -3.0f, 32.0f);
-    if (closer | (sound_car_slots[index].flags & 1)) {
+    if (closer | (sound_car_slots[index].flags & SOUND_SLOT_NEW_CAR)) {
         sound_car_slots[index].pitch = bend;
     } else {
         bend = sound_car_slots[index].pitch;

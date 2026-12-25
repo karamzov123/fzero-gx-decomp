@@ -1,3 +1,4 @@
+#include "game/game_camera.h"
 #include "rel/main_rel/coli_api.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
@@ -592,11 +593,11 @@ void EffectDisp(void *context) {
     }
 
     entry = effect_pool;
-    if ((camera_get_current_view_flags() & 0x80000000) == 0) {
+    if ((camera_get_current_view_flags() & CAMERA_CUT) == 0) {
         for (count = 0xbe; count > 0; entry++, count--) {
             if (entry->state != EFFECT_FREE) {
                 if ((entry->view_count_mask & mask) != 0) {
-                    if ((entry->flags & 0x80000000) == 0) {
+                    if ((entry->flags & EFFECT_NOT_DRAWN) == 0) {
                         effect_draw_funcs[entry->type](entry);
                     }
                 }
@@ -606,7 +607,7 @@ void EffectDisp(void *context) {
         for (count = 0xc8; count > 0; entry++, count--) {
             if (entry->state != EFFECT_FREE) {
                 if ((entry->view_count_mask & mask) != 0) {
-                    if ((entry->flags & 0x80000000) == 0) {
+                    if ((entry->flags & EFFECT_NOT_DRAWN) == 0) {
                         effect_draw_funcs[entry->type](entry);
                     }
                 }
@@ -616,12 +617,12 @@ void EffectDisp(void *context) {
         for (count = 0xbe; count > 0; entry++, count--) {
             if (entry->state != EFFECT_FREE) {
                 if ((entry->view_count_mask & mask) != 0) {
-                    if ((entry->flags & 0x80000000) == 0) {
-                        if ((entry->flags & 0x08000000) != 0) {
+                    if ((entry->flags & EFFECT_NOT_DRAWN) == 0) {
+                        if ((entry->flags & EFFECT_ENDS_ON_CUT) != 0) {
                             effect_exit_funcs[entry->type](entry);
                             entry->state = EFFECT_FREE;
                         } else {
-                            if ((entry->flags & 0x70000000) != 0) {
+                            if ((entry->flags & EFFECT_HAS_PREV_POS) != 0) {
                                 entry->prev_pos = entry->pos;
                             }
                             if (entry->type == ET_CAR_SPIN_ATK) {
@@ -637,12 +638,12 @@ void EffectDisp(void *context) {
         for (count = 0xc8; count > 0; entry++, count--) {
             if (entry->state != EFFECT_FREE) {
                 if ((entry->view_count_mask & mask) != 0) {
-                    if ((entry->flags & 0x80000000) == 0) {
-                        if ((entry->flags & 0x08000000) != 0) {
+                    if ((entry->flags & EFFECT_NOT_DRAWN) == 0) {
+                        if ((entry->flags & EFFECT_ENDS_ON_CUT) != 0) {
                             effect_exit_funcs[entry->type](entry);
                             entry->state = EFFECT_FREE;
                         } else {
-                            if ((entry->flags & 0x70000000) != 0) {
+                            if ((entry->flags & EFFECT_HAS_PREV_POS) != 0) {
                                 entry->prev_pos = entry->pos;
                             }
                             if (entry->type == ET_CAR_SPIN_ATK) {
@@ -675,7 +676,7 @@ void EffectDispBefore(void *context) {
     count = 0xBE;
     effect = effect_pool;
     do {
-        if ((effect->type == ET_HBOARD_PLANE) && (effect->state != EFFECT_FREE) && ((s32) effect->view_count_mask != 0) && !(effect->flags & 0x80000000)) {
+        if ((effect->type == ET_HBOARD_PLANE) && (effect->state != EFFECT_FREE) && ((s32) effect->view_count_mask != 0) && !(effect->flags & EFFECT_NOT_DRAWN)) {
             effect_draw_hboard_plane_distort_tex(effect);
         }
         count -= 1;
@@ -709,7 +710,7 @@ void EffectDispAfter(void *context) {
             if (entry->type == ET_HBOARD_PLANE &&
                 entry->state != EFFECT_FREE &&
                 entry->view_count_mask != (s16)0 &&
-                (entry->flags & ~0x7fffffff) == 0) {
+                (entry->flags & EFFECT_NOT_DRAWN) == 0) {
                 effect_draw_hboard_plane_distort_ring(entry);
             }
             count--;
@@ -722,7 +723,7 @@ void EffectDispAfter(void *context) {
             if (entry->type == ET_HBOARD_PLANE &&
                 entry->state != EFFECT_FREE &&
                 entry->view_count_mask != (s16)0 &&
-                (entry->flags & ~0x7fffffff) == 0) {
+                (entry->flags & EFFECT_NOT_DRAWN) == 0) {
                 effect_draw_hboard_plane_distort_ring(entry);
             }
             count--;
@@ -844,7 +845,7 @@ void effect_free_type(s32 type) {
         for (count = 0xbe; count > 0; count--) {
             if (obj->state && obj->type == type) {
                 table[obj->type](obj);
-                obj->flags |= 0x8000 << 16;
+                obj->flags |= EFFECT_NOT_DRAWN;
                 obj->state = zero;
             }
             obj++;
@@ -862,7 +863,7 @@ void effect_free_type(s32 type) {
         for (count = 0xc8; count > 0; count--) {
             if (obj->state && obj->type == type) {
                 table[obj->type](obj);
-                obj->flags |= 0x8000 << 16;
+                obj->flags |= EFFECT_NOT_DRAWN;
                 obj->state = zero;
             }
             obj++;
@@ -897,7 +898,7 @@ void effect_reset(void) {
                 mem_util_copy(effect, &buffer1, sizeof(buffer1));
             } else if (effect->type != ET_CAR_COLIP) {
                 effect->state = EFFECT_REMOVE;
-                effect->flags |= 1 << 31;
+                effect->flags |= EFFECT_NOT_DRAWN;
             }
         }
     }
@@ -920,7 +921,7 @@ void effect_reset(void) {
                 mem_util_copy(effect, &buffer2, sizeof(buffer2));
             } else if (effect->type != ET_CAR_COLIP) {
                 effect->state = EFFECT_REMOVE;
-                effect->flags |= 1 << 31;
+                effect->flags |= EFFECT_NOT_DRAWN;
             }
         }
     }
@@ -1132,7 +1133,7 @@ void effect_draw_drift_ptcl(EffectObject *effect)
         memset(&sprite, 0, sizeof(sprite));
         mathutil_mtxA_to_mtx(sprite.mtx);
         sprite.half_size = 8.0f * size;
-        if ((effect->flags >> 14) & 1) {
+        if ((effect->flags / EFFECT_HALF_SIZE) & 1) {
             sprite.half_size = sprite.half_size / 2.0f;
         }
         sprite.color.r = 255.0f * effect->color.x;
@@ -1428,11 +1429,11 @@ void effect_draw_car_thunder01(EffectObject *effect) {
     radii[1] = size * CLAMP_LOW_FIRST(-0.3f * game_scene_work->scratchVec.z * pers_tan, 0.2f, 1.5f);
 
     for (i = 0; i <= 1; i++) {
-        if (i == 1 && ((effect->flags >> 16) & 1)) {
+        if (i == 1 && ((effect->flags / EFFECT_THUNDER_ONE_GLOW) & 1)) {
             return;
         }
         if (test_sphere_in_frustum(&pts[i], radii[i])) {
-            if ((effect->flags >> 16) & 1) {
+            if ((effect->flags / EFFECT_THUNDER_ONE_GLOW) & 1) {
                 f32 s = car_get_speed(effect->car_index);
                 f32 k = CLAMP_LOW_FIRST(s / 250.0f + (i == 0 ? 0.2f : 0.5f), 1.0f, 2.0f);
                 radius = k * radii[i] * (0.6 + (0.4 * EFFECT_RAND01()));
@@ -2326,10 +2327,10 @@ void effect_update_car_repair(EffectObject *effect)
     s32 camera;
     f32 random;
     f32 scale;
-    if (((car_get_surface_flags(effect->car_index) >> 27) & 1) && ((effect->flags >> 18) & 1)) {
+    if (((car_get_surface_flags(effect->car_index) / SURFACE_PIT) & 1) && ((effect->flags / EFFECT_CAR_ENTERED_PIT) & 1)) {
         effect->timer++;
     } else {
-        effect->flags &= ~0x40000;
+        effect->flags &= ~EFFECT_CAR_ENTERED_PIT;
     }
     car_get_effect_pos(effect->car_index, &effect->pos);
     camera = car_get_camera_slot(effect->car_index);
@@ -2401,7 +2402,7 @@ void effect_init_car_spark(EffectObject *self) {
         self->rot.z = effect_rand15();
         self->scale = init_scale;
     }
-    self->flags |= 0x40000000;
+    self->flags |= EFFECT_IS_SPARK;
 }
 /* fzgx:end effect_init_car_spark */
 
@@ -2492,7 +2493,7 @@ void effect_update_car_spark(EffectObject *obj) {
         obj->pos.x += obj->vel.x;
         obj->pos.y += obj->vel.y;
         obj->pos.z += obj->vel.z;
-        if (((obj->flags >> 12) & 1) == 0) {
+        if (((obj->flags / EFFECT_NO_GROUND) & 1) == 0) {
             mathutil_mtxA_set_3x3(obj->mtx);
             effect_set_translation(obj);
             mathutil_mtxA_rigid_inv_tf_point(&obj->pos, &pos);
@@ -2551,7 +2552,7 @@ void effect_draw_car_spark(EffectObject *effect) {
     AvModel *model;
     s32 timer;
 
-    if (camera_get_current_view_flags() & 0x80000000) {
+    if (camera_get_current_view_flags() & CAMERA_CUT) {
         return;
     }
     if (effect->model != NULL) {
@@ -2606,7 +2607,7 @@ void effect_draw_car_spark(EffectObject *effect) {
             } else {
                 t = 1.5 + (3.0 + t);
             }
-            if ((effect->flags >> 12) & 1) {
+            if ((effect->flags / EFFECT_NO_GROUND) & 1) {
                 t *= 2.0f;
             }
             avline_set_line_width(6.0f * t);
@@ -3004,12 +3005,12 @@ void effect_update_car_thunder03(EffectObject *effect) {
     CarBody *owner;
     f32 t;
 
-    if (((car_get_surface_flags(effect->car_index) >> 27) & 1) && ((effect->flags >> 18) & 1)) {
+    if (((car_get_surface_flags(effect->car_index) / SURFACE_PIT) & 1) && ((effect->flags / EFFECT_CAR_ENTERED_PIT) & 1)) {
         effect->timer++;
     } else {
         effect->rot_vel.x *= 0.98f;
         effect->rot_vel.y *= 0.98f;
-        effect->flags &= ~0x40000;
+        effect->flags &= ~EFFECT_CAR_ENTERED_PIT;
     }
 
     owner = car_get_body(effect->car_index);
@@ -4548,12 +4549,12 @@ void effect_update_car_spin_atk(EffectObject *e) {
 
     flags = car_get_flags(e->car_index);
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    if (((flags & BODY_SPIN_ATTACK) || (flags & BODY_SIDE_ATTACK)) && BIT_TEST_MSB(e->flags, 18)) {
+    if (((flags & BODY_SPIN_ATTACK) || (flags & BODY_SIDE_ATTACK)) && BIT_TEST_MSB(e->flags, 18 /* EFFECT_CAR_CAN_SPIN */)) {
         e->timer++;
     } else {
         e->rot_vel.x *= 0.98f;
         e->rot_vel.y *= 0.98f;
-        e->flags &= ~0x2000;
+        e->flags &= ~EFFECT_CAR_CAN_SPIN;
     }
 
     car_get_pos(e->car_index, &pos);
