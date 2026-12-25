@@ -63,12 +63,6 @@ const ASMTemplate trk_spr_stub_template = {0x60000000, 0x60000000, 0x60000000, 0
 const ASMTemplate trk_ps_stub_template = {0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000};
 const ASMTemplate trk_fp_stub_template = {0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000};
 
-extern DSError TRKSuppAccessFile(u32 file_handle, u8 *data, u32 *count, DSIOResult *io_result, BOOL need_reply, BOOL read);
-extern DSError TRKAppendBuffer_ui8(TRKBuffer *buffer, const u8 *data, int count);
-extern DSError TRKAppendBuffer1_ui64(TRKBuffer *buffer, const u64 data);
-extern DSError TRKReadBuffer1_ui64(TRKBuffer *buffer, u64 *data);
-extern DSError TRKAppendBuffer_ui32(TRKBuffer *buffer, const u32 *data, int count);
-extern DSError TRKReadBuffer_ui32(TRKBuffer *buffer, u32 *data, int count);
 
 u8 gTRKSaveState[148];
 void TRKPostInterruptEvent(void);
