@@ -1129,7 +1129,7 @@ static inline u32 sels_pick_rob_motion(s16 slot, Rob *car, const char **names, u
 void sels_set_player_rob_motion(s16 slot, s16 id, Rob *rob, Rob *others, s32 only_at_end, const char **names, u32 name_num) {
     RaceSelect *mgr;
     s16 i;
-    if (id == -1 || rob == (0) ) {
+    if (id == -1 || rob == NULL) {
         return;
     }
     mgr = &race_select;

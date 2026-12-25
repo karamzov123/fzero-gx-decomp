@@ -585,7 +585,7 @@ void effect_car_spawn_mine_hit(s32 id, Vec3 *pos, Vec3 *up, f32 scale) {
     }
     {
         f32 k = effect_car_clamp(0.1f, 1.0f, scale);
-        if (camera_get_view_preset_id((u8)(car_get_body(id))->camera_slot) != 0) {
+        if (camera_get_view_preset_id((u8)car_get_body(id)->camera_slot) != 0) {
             effect_car_spawn_hitmark2(&carPos, &vel, k);
         }
     }
@@ -633,7 +633,7 @@ void effect_car_colip_update(EffectObject *effect) {
     if (source == NULL) {
         return;
     }
-    if ((car_get_data(effect->car_index))->flags & 0x1000000) {
+    if (car_get_data(effect->car_index)->flags & 0x1000000) {
         return;
     }
     prev = effect->pos;
@@ -778,7 +778,7 @@ void effect_car_colip_update(EffectObject *effect) {
     if (power > 0.5f && speed > 0.5f && (car_get_flags(effect->car_index) & 0x800000)) {
         f32 s = power / 4.0f;
         s = CLAMP_LOW_FIRST(s, 0.5f, 1.0f);
-        if (camera_get_view_preset_id((u8)(car_get_body(effect->car_index))->camera_slot) != 0) {
+        if (camera_get_view_preset_id((u8)car_get_body(effect->car_index)->camera_slot) != 0) {
             effect_car_spawn_hitmark2(&effect->pos, &delta, s);
         }
     }

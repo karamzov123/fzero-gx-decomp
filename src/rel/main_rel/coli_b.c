@@ -3299,7 +3299,7 @@ void car_phys_calc_draw_mtx(CarBody *m)
         psvec_scale(&jitter, 0.15f * t, &jitter);
         mathutil_mtxA_translate(&jitter);
     }
-    if ((car_get_data(m->index))->flags & 0x100000) {
+    if (car_get_data(m->index)->flags & 0x100000) {
         index = m->kind;
         mathutil_mtxA_scale_uniform(index >= 2 ? 1.0f : car_enlarged_scales[index * 2]);
     }

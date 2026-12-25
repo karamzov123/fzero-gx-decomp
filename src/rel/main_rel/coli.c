@@ -2825,7 +2825,7 @@ maxV = 0.0f;
 cfg = entity->curves;
 for (i = 0; i < 9; i++) {
 shape = *(SurfaceCurveKey **)((u8 *)cfg + shapes[i]);
-if (shape != (0) ) {
+if (shape != NULL) {
 t = shape->time;
 n = *(u32 *)((u8 *)cfg + counts[i]);
 if (minV > t) {

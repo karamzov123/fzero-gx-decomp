@@ -3267,9 +3267,9 @@ void CarUpdate(RaceState *race) {
     flags = race->flags;
     bit = flags & 0x200000;
     wasSet = (flags >> 21) & 1;
-    if (race != (0) ) {
+    if (race != NULL) {
         if (flags & 0x20) {
-            race = (0) ;
+            race = NULL;
         } else if (!(flags & 0x4000) || bit) {
             forced = 1;
             race->flags |= 0x200000;
@@ -3306,7 +3306,7 @@ void CarUpdate(RaceState *race) {
     if (!forced && car_race_inactive == 0) {
         for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
             CarProgress *info = car->progress;
-            if (!(car->flags & 0x08010000) && race != (0) ) {
+            if (!(car->flags & 0x08010000) && race != NULL) {
                 s32 ok = info->lap >= race->lap_count;
                 ok &= car_race_inactive == 0 && !(race->flags & 0x40);
                 if (ok) {
@@ -3319,7 +3319,7 @@ void CarUpdate(RaceState *race) {
             car->energy = 100.0f;
         }
     }
-    if (race != (0) ) {
+    if (race != NULL) {
         car_init_ranking_callback(race);
         car_init_ranking_callback = car_update_ranking;
         race->course_map_mark_mask = 0;
@@ -3343,13 +3343,13 @@ void CarUpdate(RaceState *race) {
             }
         }
     }
-    if (car_update_callback != (0) ) {
+    if (car_update_callback != NULL) {
         for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
             car_update_callback(car);
         }
     }
     car_race_inactive = car_race_inactive_copy != 0;
-    if (race != (0) && wasSet == 0) {
+    if (race != NULL && wasSet == 0) {
         race->flags &= ~0x200000;
     }
 }

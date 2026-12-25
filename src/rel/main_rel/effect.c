@@ -1332,7 +1332,7 @@ void effect_draw_car_thunder01(EffectObject *effect) {
     s32 n;
     s16 count;
 
-    if ((car_get_data(effect->car_index))->lod >= 5) {
+    if (car_get_data(effect->car_index)->lod >= 5) {
         CarBody *owner = car_get_body(effect->car_index);
         if (owner->camera_slot == -1 || camera_is_view_driving((u8)owner->camera_slot) == 0 ||
             camera_get_view_preset_id((u8)owner->camera_slot) != 0) {
@@ -3012,7 +3012,7 @@ void effect_draw_car_thunder03(EffectObject *effect) {
     f32 dist;
 
     car_get_effect_pos(effect->car_index, &car_pos);
-    lod = (car_get_data(effect->car_index))->lod;
+    lod = car_get_data(effect->car_index)->lod;
     player = car_get_body(effect->car_index);
     if (lod >= 3 && player->camera_slot == -1) {
         return;
@@ -5249,7 +5249,7 @@ void effect_draw_car_break_ball_node(OrdTblNode *node) {
 
     object = ((EffectNode *)node)->effect;
     car_get_effect_pos(object->car_index, &effect_pos);
-    lod = (car_get_data(object->car_index))->lod;
+    lod = car_get_data(object->car_index)->lod;
     owner = car_get_body(object->car_index);
     if (lod >= 3 && owner->camera_slot == -1) {
         return;
@@ -5742,9 +5742,9 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
         randvz = EFFECT_RAND01();
         effect.vel.z += (f64)(spread * (randvz - 0.5));
         velocity_factor = car_speed / 2500.0f;
-        effect.vel.x += (&normal)->x * velocity_factor;
-        effect.vel.y += (&normal)->y * velocity_factor;
-        effect.vel.z += (&normal)->z * velocity_factor;
+        effect.vel.x += normal.x * velocity_factor;
+        effect.vel.y += normal.y * velocity_factor;
+        effect.vel.z += normal.z * velocity_factor;
         effect.pos.x = px - effect.vel.x;
         effect.pos.y = py - effect.vel.y;
         effect.pos.z = pz - effect.vel.z;

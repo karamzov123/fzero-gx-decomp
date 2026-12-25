@@ -579,7 +579,7 @@ void replay_init_playback(void) {
     }
     for (i = 0; i < 4; i++) {
         if (replay_state.active[i] != 0) {
-            (car_get_body(i))->port = state->buffer->index;
+            car_get_body(i)->port = state->buffer->index;
             state->buffer->index++;
         }
         replay_state.repeat[i] = 0;
