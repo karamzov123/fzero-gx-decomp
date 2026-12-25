@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "rel/main_rel/ghost_api.h"
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/camera_api.h"
@@ -405,10 +406,10 @@ void CheckDisp(void *context) {
         angle = mathutil_atan2(v.y - 0.2f * m, v.x) + 0x4000;
     }
     packet = sprite_default_packet;
-    if (bitmap_is_loaded(0x94)) {
-        packet.image = VERSION_SELECT(0x944F, 0x944F, 0x944E);
-    } else if (bitmap_is_loaded(0x97)) {
-        packet.image = VERSION_SELECT(0x9732, 0x9732, 0x9731);
+    if (bitmap_is_loaded(IMAGE_GROUP_RAC)) {
+        packet.image = BMP_RAC_CHECK;
+    } else if (bitmap_is_loaded(IMAGE_GROUP_RES)) {
+        packet.image = BMP_RES_CHECK;
     }
     if ((s32)packet.image != 0) {
         static const GXColor color = {0xFF, 0x88, 0x33, 0x88};

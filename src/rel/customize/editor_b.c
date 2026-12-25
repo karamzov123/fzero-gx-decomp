@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/flag_bit.h"
 #include "dol/mathutil_angle.h"
 #include "dol/av.h"
@@ -229,7 +230,7 @@ void color_picker_draw(s16 time) {
     color_picker.color_blend = CLAMP_LOW_FIRST(color_picker.color_blend + 0.1f, 0.0f, 1.0f);
 
     pkt = sprite_default_packet;
-    pkt.image = IMAGE_ID(0x8609);
+    pkt.image = BMP_EMB_WAKU_05;
     pkt.x = 456.0f;
     pkt.y = 86.0f;
     pkt.z = 75.0f;
@@ -237,7 +238,7 @@ void color_picker_draw(s16 time) {
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = IMAGE_ID(0x860B);
+    pkt.image = BMP_EMB_COLOR_CUSTOM;
     pkt.x = 474.0f;
     pkt.y = 141.0f;
     pkt.z = 60.0f;
@@ -250,7 +251,7 @@ void color_picker_draw(s16 time) {
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = IMAGE_ID(0x860A);
+    pkt.image = BMP_EMB_COLOR_16;
     pkt.x = 474.0f;
     pkt.y = 294.0f;
     pkt.z = 60.0f;
@@ -263,7 +264,7 @@ void color_picker_draw(s16 time) {
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = IMAGE_ID(0x8634);
+    pkt.image = BMP_EMB_MAIN_COLOR;
     pkt.x = 564.0f;
     pkt.y = 91.0f;
     pkt.z = 40.0f;
@@ -285,7 +286,7 @@ void color_picker_draw(s16 time) {
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = IMAGE_ID(0x860D);
+    pkt.image = BMP_EMB_CUSTOM_COLOR;
     pkt.x = 565.0f;
     pkt.y = 152.0f;
     pkt.z = 50.0f;
@@ -300,7 +301,7 @@ void color_picker_draw(s16 time) {
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = 0x8600;
+    pkt.image = BMP_EMB_ARROW;
     for (i = 0; i < 3; i++) {
         pkt.x = color_picker.custom_color[i] * 124 / 255 + 479;
         pkt.y = i * 40 + 203;
@@ -311,7 +312,7 @@ void color_picker_draw(s16 time) {
 
     if (color_picker.flags & 0x40000000) {
         pkt = sprite_default_packet;
-        pkt.image = IMAGE_ID(0x8635);
+        pkt.image = BMP_EMB_SELECTOR_16;
         pkt.x = 474 + (color_picker.cursor % 4) * 33 + (color_picker.cursor % 4) / 2;
         pkt.y = (color_picker.cursor / 4) * 24 + 297;
         pkt.z = 40.0f;
@@ -322,7 +323,7 @@ void color_picker_draw(s16 time) {
 
     if ((color_picker.flags & 0x80000000) && color_picker.cursor < 3) {
         pkt = sprite_default_packet;
-        pkt.image = IMAGE_ID(0x8636);
+        pkt.image = BMP_EMB_SELECTOR_C;
         pkt.x = 472.0f;
         pkt.y = color_picker.cursor * 40 + 186;
         pkt.z = 40.0f;
@@ -336,7 +337,7 @@ void color_picker_draw(s16 time) {
     }
 
     pkt = sprite_default_packet;
-    pkt.image = IMAGE_ID(0x863A);
+    pkt.image = BMP_EMB_W;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++) {
             pkt.x = 482 + j * 33 + j / 2;
@@ -380,7 +381,7 @@ void color_picker_draw(s16 time) {
     font_printf("B%3u", color_picker.custom_color[2]);
 #endif
 
-    pkt.image = IMAGE_ID(0x863A);
+    pkt.image = BMP_EMB_W;
     pkt.z = 30.0f;
     pkt.scale_x = 0.5f;
     pkt.scale_y = 1.5f;
@@ -411,7 +412,7 @@ void color_picker_draw(s16 time) {
     }
 
     pkt = sprite_default_packet;
-    pkt.image = 0x8601;
+    pkt.image = BMP_EMB_C;
     pkt.x = 594.0f;
     pkt.y = 92.0f;
     pkt.z = 30.0f;

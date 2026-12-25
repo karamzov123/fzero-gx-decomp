@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/race_mode.h"
 #include "game/course_id.h"
 #include "rel/main_rel/sel_static_disp_c_api.h"
@@ -99,9 +100,9 @@ void title_ranking_screen_update(void) {
         ranking_load_course(title_ranking_course);
         title_ranking_frames_left = 1020;
         title_ranking_was_operated = 0;
-        bitmap_load(149);
-        bitmap_load(151);
-        bitmap_load(152);
+        bitmap_load(IMAGE_GROUP_RANK);
+        bitmap_load(IMAGE_GROUP_RES);
+        bitmap_load(IMAGE_GROUP_RESAC);
     }
     if (title_ranking_start_timer-- > 0) {
         return;
@@ -156,9 +157,9 @@ void title_ranking_screen_update(void) {
 }
 
 void title_ranking_screen_exit(void) {
-    bitmap_free(149);
-    bitmap_free(152);
-    bitmap_free(151);
+    bitmap_free(IMAGE_GROUP_RANK);
+    bitmap_free(IMAGE_GROUP_RESAC);
+    bitmap_free(IMAGE_GROUP_RES);
     ranking_free();
     result_ranking_exit();
 }

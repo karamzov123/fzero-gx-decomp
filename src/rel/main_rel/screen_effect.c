@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/screen_rect.h"
 #include "dolphin/gx/GXInternal.h"
 #include "game/mtx34.h"

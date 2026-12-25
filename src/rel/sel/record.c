@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "rel/main_rel/spline_api.h"
 #include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/sel_static_disp_c_api.h"
@@ -139,9 +140,9 @@ void record_init(void) {
     result_ranking_init();
     ranking_alloc();
     ranking_load_course(sel_record_course_id);
-    bitmap_load(0x91);
-    bitmap_load(0x97);
-    bitmap_load(0x99);
+    bitmap_load(IMAGE_GROUP_PAS);
+    bitmap_load(IMAGE_GROUP_RES);
+    bitmap_load(IMAGE_GROUP_RESGC);
 
     for (i = 0; i < 6; i++) {
         course = sels_get_cup_course(state->cup, i);
@@ -204,9 +205,9 @@ void record_exit(void) {
             }
         }
     }
-    bitmap_free(0x99);
-    bitmap_free(0x97);
-    bitmap_free(0x91);
+    bitmap_free(IMAGE_GROUP_RESGC);
+    bitmap_free(IMAGE_GROUP_RES);
+    bitmap_free(IMAGE_GROUP_PAS);
     ranking_free();
     result_ranking_exit();
 }
@@ -219,7 +220,7 @@ static void record_draw_dialog_box(const char *str, s32 y) {
     FontDrawPacket packet;
 
     packet = sprite_default_packet;
-    packet.image = 2;
+    packet.image = BMP_COM_WINDOW;
     packet.x = 320.0f;
     packet.y = 240.0f;
     packet.z = 0.1f;
@@ -386,7 +387,7 @@ void record_draw(void) {
     }
     if (record_is_dialog_open != 0) {
         packet = sprite_default_packet;
-        packet.image = 2;
+        packet.image = BMP_COM_WINDOW;
         packet.x = 320.0f;
         packet.y = 240.0f;
         packet.z = 0.1f;

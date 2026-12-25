@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/flag_bit.h"
 #include "rel/main_rel/alloc_api.h"
 #include "rel/main_rel/custom_memcard_api.h"
@@ -161,7 +162,7 @@ void emblem_maker_init(void) {
     color_picker_init();
     emblem_maker_alloc_undo();
     emblem_maker_canvases = &emblem_maker_editor.canvas;
-    bitmap_load(0x86);
+    bitmap_load(IMAGE_GROUP_EMB);
     sound_bgm_play_new(sound_streams->bgm, 8);
     emblem_maker_editor.canvas = alloc_from_heap(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x94, 0x94, 0x96));
     mem_util_set(emblem_maker_editor.canvas, 0, 0x2000);
@@ -211,7 +212,7 @@ void emblem_maker_exit(void) {
         }
     }
     alloc_free_to_heap(__OSCurrHeap, emblem_maker_samples, "emblem.c", VERSION_SELECT(0xd8, 0xd8, 0xda));
-    bitmap_free(0x86);
+    bitmap_free(IMAGE_GROUP_EMB);
 }
 
 void emblem_maker_main(void) {
@@ -326,7 +327,7 @@ void emblem_maker_disp(void *context) {
     }
 
     pkt = sprite_default_packet;
-    pkt.image = VERSION_SELECT(0x8606, 0x8606, 0x8605);
+    pkt.image = BMP_EMB_TOP;
     pkt.x = 165.0f;
     pkt.y = 38.0f;
     pkt.z = 50.0f;
@@ -371,7 +372,7 @@ void emblem_maker_draw_help(void) {
     u8 i;
 
     pkt = sprite_default_packet;
-    pkt.image = 0xc;
+    pkt.image = BMP_COM_WAKU;
     pkt.x = 320.0f;
     pkt.y = 240.0f;
     pkt.z = 10.0f;
@@ -382,7 +383,7 @@ void emblem_maker_draw_help(void) {
     font_set_align(1);
     font_set_scale(0.8f, 0.8f);
     pkt = sprite_default_packet;
-    pkt.image = VERSION_SELECT(0x8602, 0x8602, 0x863F);
+    pkt.image = BMP_EMB_CONT;
     pkt.x = 148.0f;
     pkt.y = 148.0f;
     pkt.z = 9.0f;

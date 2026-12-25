@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/race_mode.h"
 #include "game/rand.h"
 #include "rel/main_rel/alloc_api.h"
@@ -341,7 +342,7 @@ static void replay_mode_draw_title(void) {
     FontDrawPacket packet;
 
     packet = sprite_default_packet;
-    packet.image = VERSION_SELECT(0x9604, 0x9604, 0x9602);
+    packet.image = BMP_REP_TOP_REPLAY;
     packet.x = 167.0f;
     packet.y = 38.0f;
     packet.z = 90.0f;
@@ -367,8 +368,8 @@ void replay_mode_menu_init(void) {
     sound_scene_begin();
     sound_bgm_play(sound_streams->bgm, 0x2E);
     replay_mode_leave_timer = 0xF;
-    bitmap_create_heap(2);
-    bitmap_cache_open(2, 0);
+    bitmap_create_heap(IMAGE_GROUP_ADVAC);
+    bitmap_cache_open(IMAGE_GROUP_ADVAC, 0);
 }
 /* fzgx:end replay_mode_menu_init */
 
@@ -420,8 +421,8 @@ void replay_mode_menu_main(void) {
 
 /* fzgx:begin replay_mode_menu_exit */
 void replay_mode_menu_exit(void) {
-    bitmap_cache_close(2);
-    bitmap_destroy_heap(2);
+    bitmap_cache_close(IMAGE_GROUP_ADVAC);
+    bitmap_destroy_heap(IMAGE_GROUP_ADVAC);
     sound_scene_end();
     load_free_mode_bitmaps(mode_current);
     scene_models_free(SCENE_MODELS_SEL);

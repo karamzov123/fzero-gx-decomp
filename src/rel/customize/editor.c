@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/flag_bit.h"
 #include "rel/customize/toolkit_api.h"
 #include "rel/customize/editor_b_api.h"
@@ -303,7 +304,7 @@ void customize_editor_draw_window(s16 time) {
     }
 
     p = sprite_default_packet;
-    p.image = VERSION_SELECT(0x863A, 0x863A, 0x8639);
+    p.image = BMP_EMB_W;
     p.x = 192.0f;
     p.y = 105.0f;
     p.z = 90.0f;
@@ -315,7 +316,7 @@ void customize_editor_draw_window(s16 time) {
     SprToBuf(&p);
 
     p = sprite_default_packet;
-    p.image = VERSION_SELECT(0x8607, 0x8607, 0x8606);
+    p.image = BMP_EMB_WAKU04;
     p.x = 184.0f;
     p.y = 86.0f;
     p.z = 100.0f;
@@ -329,7 +330,7 @@ void customize_editor_draw_window(s16 time) {
     }
 
     p = sprite_default_packet;
-    p.image = VERSION_SELECT(0x8605, 0x8605, 0x8604);
+    p.image = BMP_EMB_SELECTOR_L;
     p.x = 175.0f;
     p.y = 88.0f;
     p.z = 90.0f;
@@ -353,7 +354,7 @@ void customize_editor_draw_window(s16 time) {
     SprToBuf(&p);
 
     p = sprite_default_packet;
-    p.image = VERSION_SELECT(0x8603, 0x8603, 0x8602);
+    p.image = BMP_EMB_CURSOR;
     p.x = 202 + (half_w + (editor->x - x)) * customize_editor_window.zoom * 4 + customize_editor_window.zoom * 2;
     p.y = 94 + (half_h + (editor->y - y)) * customize_editor_window.zoom * 4 + customize_editor_window.zoom * 2;
     p.z = 29.0f;
@@ -549,7 +550,7 @@ void customize_editor_draw_grid(s16 x, s16 y) {
     width = 0x40 / customize_editor_window.zoom;
     count = 0x100 / width - 1;
     p = sprite_default_packet;
-    p.image = 12;
+    p.image = BMP_COM_WAKU;
     p.flags = 5;
     p.z = 28.0f;
     p.color_add = (GXColor){0xFF, 0xFF, 0xFF, 0xFF};

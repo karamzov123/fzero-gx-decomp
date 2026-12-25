@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/replay_event_names.h"
 #include "game/inline_math.h"
 #include "rel/main_rel/spline_api.h"
@@ -1398,7 +1399,7 @@ void ghost_update_select_menu(void)
     if (count > 7) {
         if (ghost_menu_top > 0) {
             arrow = sprite_default_packet;
-            arrow.image = 0x9A00;
+            arrow.image = BMP_SEL_ARROW;
             arrow.x = 524.0f;
             arrow.y = 84.0f;
             arrow.flags = 10;
@@ -1411,7 +1412,7 @@ void ghost_update_select_menu(void)
         }
         if (ghost_menu_top < count - 7) {
             arrow = sprite_default_packet;
-            arrow.image = 0x9A00;
+            arrow.image = BMP_SEL_ARROW;
             arrow.x = 524.0f;
             arrow.y = 336.0f;
             arrow.flags = 10;
@@ -1424,7 +1425,7 @@ void ghost_update_select_menu(void)
         }
     }
     selection = sprite_default_packet;
-    selection.image = 18;
+    selection.image = BMP_WHITE_MASK8X8;
     selection.scale_x = 23.7f;
     selection.scale_y = 4.26f;
     selection.x = 419.0f;
@@ -1474,7 +1475,7 @@ void ghost_update_select_menu(void)
                     font_printf("%02d:%02d:%03d", (staff_index >> 20) & 255, (staff_index >> 12) & 255, staff_index & 4095);
                     if (ghost_is_staff_ghost_beaten(race_select.course)) {
                         badge = sprite_default_packet;
-                        badge.image = 0xA107;
+                        badge.image = BMP_SELGF_LEVEL;
                         badge.flags = 10;
                         badge.u0 = 0.5f;
                         badge.u1 = 0.75f;
@@ -2483,8 +2484,8 @@ void ghost_disp_save_start(void) {
         ghost_file_menu.card = 0;
         ghost_state_id = 0xC;
         if (mode_current != MD_GAME) {
-            bitmap_create_heap(2);
-            bitmap_cache_open(2, 0);
+            bitmap_create_heap(IMAGE_GROUP_ADVAC);
+            bitmap_cache_open(IMAGE_GROUP_ADVAC, 0);
         }
     }
 }
@@ -2531,8 +2532,8 @@ void ghost_disp_save_menu(void) {
         }
     }
     ghost_state_id = ghost_saved_state;
-    bitmap_cache_close(2);
-    bitmap_destroy_heap(2);
+    bitmap_cache_close(IMAGE_GROUP_ADVAC);
+    bitmap_destroy_heap(IMAGE_GROUP_ADVAC);
 }
 
 void ghost_calc_save_fill(void) {
@@ -2655,8 +2656,8 @@ void ghost_disp_save_end(void) {
     ghost_state_id = ghost_saved_state;
     memcard_free_file_menu(&ghost_file_menu);
     memcard_free_file_lists();
-    bitmap_cache_close(2);
-    bitmap_destroy_heap(2);
+    bitmap_cache_close(IMAGE_GROUP_ADVAC);
+    bitmap_destroy_heap(IMAGE_GROUP_ADVAC);
 }
 
 

@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "rel/main_rel/spline_api.h"
@@ -101,35 +102,35 @@ char *profile_texts[17][6] = {
 
 /* Portrait image ids per pilot: one per costume. */
 u32 profile_pilot_portrait_images[44][4] = {
-    { 0x6500, 0x6501, 0x6502, 0x6503 }, { 0x6D00, 0x6D01, 0x6D02, 0x6D03 }, { 0x8000, 0x8001, 0x8002, 0x8003 },
-    { 0x5800, 0x5801, 0x5802, 0x5803 }, { 0x6900, 0x6901, 0x6902, 0x6903 }, { 0x7500, 0x7501, 0x7502, 0x7503 },
-    { 0x6400, 0x6401, 0x6402, 0x6403 }, { 0x7400, 0x7401, 0x7402, 0x7403 }, { 0x6300, 0x6301, 0x6302, 0x6303 },
-    { 0x6C00, 0x6C01, 0x6C02, 0x6C03 }, { 0x5A00, 0x5A01, 0x5A02, 0x5A03 }, { 0x6E00, 0x6E01, 0x6E02, 0x6E03 },
-    { 0x8200, 0x8201, 0x8202, 0x8203 }, { 0x6B00, 0x6B01, 0x6B02, 0x6B03 }, { 0x7900, 0x7901, 0x7902, 0x7903 },
-    { 0x6800, 0x6801, 0x6802, 0x6803 }, { 0x6A00, 0x6A01, 0x6A02, 0x6A03 }, { 0x5900, 0x5901, 0x5902, 0x5903 },
-    { 0x6F00, 0x6F01, 0x6F02, 0x6F03 }, { 0x5700, 0x5701, 0x5702, 0x5703 }, { 0x7200, 0x7201, 0x7202, 0x7203 },
-    { 0x7E00, 0x7E01, 0x7E02, 0x7E03 }, { 0x7300, 0x7301, 0x7302, 0x7303 }, { 0x7100, 0x7101, 0x7102, 0x7103 },
-    { 0x5B00, 0x5B01, 0x5B02, 0x5B03 }, { 0x8100, 0x8101, 0x8102, 0x8103 }, { 0x6200, 0x6201, 0x6202, 0x6203 },
-    { 0x7A00, 0x7A01, 0x7A02, 0x7A03 }, { 0x5D00, 0x5D01, 0x5D02, 0x5D03 }, { 0x7C00, 0x7C01, 0x7C02, 0x7C03 },
-    { 0x5C00, 0x5C01, 0x5C02, 0x5C03 }, { 0x6100, 0x6101, 0x6102, 0x6103 }, { 0x6000, 0x6001, 0x6002, 0x6003 },
-    { 0x5E00, 0x5E01, 0x5E02, 0x5E03 }, { 0x7F00, 0x7F01, 0x7F02, 0x7F03 }, { 0x5F00, 0x5F01, 0x5F02, 0x5F03 },
-    { 0x7700, 0x7701, 0x7702, 0x7703 }, { 0x7000, 0x7001, 0x7002, 0x7003 }, { 0x7600, 0x7601, 0x7602, 0x7603 },
-    { 0x7800, 0x7801, 0x7802, 0x7803 }, { 0x7D00, 0x7D01, 0x7D02, 0x7D03 }, { 0x6700, 0x6701, 0x6702, 0x6703 },
-    { 0x7B00, 0x7B01, 0x7B02, 0x7B03 }, { 0x6600, 0x6601, 0x6602, 0x6603 },
+    { BMP_CHARA_GAZELLE0, BMP_CHARA_GAZELLE1, BMP_CHARA_GAZELLE2, BMP_CHARA_GAZELLE3 }, { BMP_CHARA_JODY0, BMP_CHARA_JODY1, BMP_CHARA_JODY2, BMP_CHARA_JODY3 }, { BMP_CHARA_STEWART0, BMP_CHARA_STEWART1, BMP_CHARA_STEWART2, BMP_CHARA_STEWART3 },
+    { BMP_CHARA_BABA0, BMP_CHARA_BABA1, BMP_CHARA_BABA2, BMP_CHARA_BABA3 }, { BMP_CHARA_GOROH0, BMP_CHARA_GOROH1, BMP_CHARA_GOROH2, BMP_CHARA_GOROH3 }, { BMP_CHARA_PICO0, BMP_CHARA_PICO1, BMP_CHARA_PICO2, BMP_CHARA_PICO3 },
+    { BMP_CHARA_FALCON0, BMP_CHARA_FALCON1, BMP_CHARA_FALCON2, BMP_CHARA_FALCON3 }, { BMP_CHARA_OCTMAN0, BMP_CHARA_OCTMAN1, BMP_CHARA_OCTMAN2, BMP_CHARA_OCTMAN3 }, { BMP_CHARA_EAD0, BMP_CHARA_EAD1, BMP_CHARA_EAD2, BMP_CHARA_EAD3 },
+    { BMP_CHARA_JAMES0, BMP_CHARA_JAMES1, BMP_CHARA_JAMES2, BMP_CHARA_JAMES3 }, { BMP_CHARA_BILLY0, BMP_CHARA_BILLY1, BMP_CHARA_BILLY2, BMP_CHARA_BILLY3 }, { BMP_CHARA_KATE0, BMP_CHARA_KATE1, BMP_CHARA_KATE2, BMP_CHARA_KATE3 },
+    { BMP_CHARA_ZODA0, BMP_CHARA_ZODA1, BMP_CHARA_ZODA2, BMP_CHARA_ZODA3 }, { BMP_CHARA_JACK0, BMP_CHARA_JACK1, BMP_CHARA_JACK2, BMP_CHARA_JACK3 }, { BMP_CHARA_REX0, BMP_CHARA_REX1, BMP_CHARA_REX2, BMP_CHARA_REX3 },
+    { BMP_CHARA_GORDON0, BMP_CHARA_GORDON1, BMP_CHARA_GORDON2, BMP_CHARA_GORDON3 }, { BMP_CHARA_GUSTER0, BMP_CHARA_GUSTER1, BMP_CHARA_GUSTER2, BMP_CHARA_GUSTER3 }, { BMP_CHARA_BEASTMAN0, BMP_CHARA_BEASTMAN1, BMP_CHARA_BEASTMAN2, BMP_CHARA_BEASTMAN3 },
+    { BMP_CHARA_LEON0, BMP_CHARA_LEON1, BMP_CHARA_LEON2, BMP_CHARA_LEON3 }, { BMP_CHARA_ARROW0, BMP_CHARA_ARROW1, BMP_CHARA_ARROW2, BMP_CHARA_ARROW3 }, { BMP_CHARA_MRS0, BMP_CHARA_MRS1, BMP_CHARA_MRS2, BMP_CHARA_MRS3 },
+    { BMP_CHARA_SHIO0, BMP_CHARA_SHIO1, BMP_CHARA_SHIO2, BMP_CHARA_SHIO3 }, { BMP_CHARA_NEELSEN0, BMP_CHARA_NEELSEN1, BMP_CHARA_NEELSEN2, BMP_CHARA_NEELSEN3 }, { BMP_CHARA_MICHAEL0, BMP_CHARA_MICHAEL1, BMP_CHARA_MICHAEL2, BMP_CHARA_MICHAEL3 },
+    { BMP_CHARA_BLOOD0, BMP_CHARA_BLOOD1, BMP_CHARA_BLOOD2, BMP_CHARA_BLOOD3 }, { BMP_CHARA_TANAKA0, BMP_CHARA_TANAKA1, BMP_CHARA_TANAKA2, BMP_CHARA_TANAKA3 }, { BMP_CHARA_DRAQ0, BMP_CHARA_DRAQ1, BMP_CHARA_DRAQ2, BMP_CHARA_DRAQ3 },
+    { BMP_CHARA_ROGER0, BMP_CHARA_ROGER1, BMP_CHARA_ROGER2, BMP_CHARA_ROGER3 }, { BMP_CHARA_CLASH0, BMP_CHARA_CLASH1, BMP_CHARA_CLASH2, BMP_CHARA_CLASH3 }, { BMP_CHARA_SHADOW0, BMP_CHARA_SHADOW1, BMP_CHARA_SHADOW2, BMP_CHARA_SHADOW3 },
+    { BMP_CHARA_BOSS0, BMP_CHARA_BOSS1, BMP_CHARA_BOSS2, BMP_CHARA_BOSS3 }, { BMP_CHARA_DON0, BMP_CHARA_DON1, BMP_CHARA_DON2, BMP_CHARA_DON3 }, { BMP_CHARA_DIGIBOY0, BMP_CHARA_DIGIBOY1, BMP_CHARA_DIGIBOY2, BMP_CHARA_DIGIBOY3 },
+    { BMP_CHARA_DAI0, BMP_CHARA_DAI1, BMP_CHARA_DAI2, BMP_CHARA_DAI3 }, { BMP_CHARA_SPADE0, BMP_CHARA_SPADE1, BMP_CHARA_SPADE2, BMP_CHARA_SPADE3 }, { BMP_CHARA_DAIGOROH0, BMP_CHARA_DAIGOROH1, BMP_CHARA_DAIGOROH2, BMP_CHARA_DAIGOROH3 },
+    { BMP_CHARA_PRISIA0, BMP_CHARA_PRISIA1, BMP_CHARA_PRISIA2, BMP_CHARA_PRISIA3 }, { BMP_CHARA_LILY0, BMP_CHARA_LILY1, BMP_CHARA_LILY2, BMP_CHARA_LILY3 }, { BMP_CHARA_PJ0, BMP_CHARA_PJ1, BMP_CHARA_PJ2, BMP_CHARA_PJ3 },
+    { BMP_CHARA_QQQ0, BMP_CHARA_QQQ1, BMP_CHARA_QQQ2, BMP_CHARA_QQQ3 }, { BMP_CHARA_SHERLOCK0, BMP_CHARA_SHERLOCK1, BMP_CHARA_SHERLOCK2, BMP_CHARA_SHERLOCK3 }, { BMP_CHARA_GOMA0, BMP_CHARA_GOMA1, BMP_CHARA_GOMA2, BMP_CHARA_GOMA3 },
+    { BMP_CHARA_SAN0, BMP_CHARA_SAN1, BMP_CHARA_SAN2, BMP_CHARA_SAN3 }, { BMP_CHARA_GEN0, BMP_CHARA_GEN1, BMP_CHARA_GEN2, BMP_CHARA_GEN3 },
 };
 
 /* Machine emblem image ids per pilot. */
 u32 profile_machine_emblem_images[41] = {
-    0x4A00, 0x5400, 0x3800, 0x3E00, 0x3700, 0x5500, 0x3000, 0x3500, 0x3A00, 0x4000, 0x4400,
-    0x5000, 0x3300, 0x2E00, 0x3100, 0x4F00, 0x3900, 0x3D00, 0x4C00, 0x3F00, 0x4800, 0x5200,
-    0x4500, 0x5300, 0x3C00, 0x5600, 0x4300, 0x4200, 0x3200, 0x2F00, 0x3400, 0x3600, 0x4D00,
-    0x4600, 0x4100, 0x5100, 0x4E00, 0x4700, 0x3B00, 0x4B00, 0x4900,
+    BMP_SEL_CARNAME_RGAZE, BMP_SEL_CARNAME_WCAT, BMP_SEL_CARNAME_GFOX, BMP_SEL_CARNAME_ITIGER, BMP_SEL_CARNAME_FSTING, BMP_SEL_CARNAME_WGOOSE, BMP_SEL_CARNAME_BFALCON, BMP_SEL_CARNAME_DCLAW, BMP_SEL_CARNAME_GSTAR, BMP_SEL_CARNAME_LWY, BMP_SEL_CARNAME_MWOLF,
+    BMP_SEL_CARNAME_SPIRA, BMP_SEL_CARNAME_DANC, BMP_SEL_CARNAME_AROBIN, BMP_SEL_CARNAME_BFANG, BMP_SEL_CARNAME_SPHAN, BMP_SEL_CARNAME_GPAN, BMP_SEL_CARNAME_HSPEED, BMP_SEL_CARNAME_SANG, BMP_SEL_CARNAME_KMETE, BMP_SEL_CARNAME_QMETE, BMP_SEL_CARNAME_TNORI,
+    BMP_SEL_CARNAME_NTHUN, BMP_SEL_CARNAME_WBOAR, BMP_SEL_CARNAME_HHAWK, BMP_SEL_CARNAME_WWASP, BMP_SEL_CARNAME_MTY, BMP_SEL_CARNAME_MHURR, BMP_SEL_CARNAME_CBEAR, BMP_SEL_CARNAME_BBULL, BMP_SEL_CARNAME_DARKS, BMP_SEL_CARNAME_FATS, BMP_SEL_CARNAME_SCARP,
+    BMP_SEL_CARNAME_PINKS, BMP_SEL_CARNAME_MGULL, BMP_SEL_CARNAME_SRAT, BMP_SEL_CARNAME_SMOON, BMP_SEL_CARNAME_PRABBIT, BMP_SEL_CARNAME_GTAXI, BMP_SEL_CARNAME_RROCK, BMP_SEL_CARNAME_RAINP,
 };
 
 /* The shared window images are numbered differently in the Japanese release. */
-#define IMAGE_TITLE_BAR VERSION_SELECT(0x9305, 0x9305, 0x9304)
-#define IMAGE_PANEL VERSION_SELECT(0x9306, 0x9306, 0x9305)
-#define IMAGE_SCROLL_ARROWS VERSION_SELECT(0x9300, 0x9300, 0x9306)
+#define IMAGE_TITLE_BAR BMP_PRO_TOP
+#define IMAGE_PANEL BMP_PRO_WAKU
+#define IMAGE_SCROLL_ARROWS BMP_PRO_NEXT
 
 static inline char *profile_caption(char **row, s32 language) {
     return row[language];
@@ -669,7 +670,7 @@ void profile_draw_machine_specs_panel(s16 car, s16 x, s16 y)
         alpha = 1.0f;
     }
     packet = sprite_default_packet;
-    packet.image = 12;
+    packet.image = BMP_COM_WAKU;
 #if VERSION == VERSION_JPN
     left = 616.0f - width;
     packet.x = left + shift;
@@ -753,7 +754,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     FontDrawPacket packet;
 
     packet = sprite_default_packet;
-    packet.image = 0x8919;
+    packet.image = BMP_GAR_PILOT_BASE;
     packet.x = (s16)x;
     packet.y = (s16)y;
     packet.z = (s16)z;
@@ -765,7 +766,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     packet.scale_y *= scale;
     SprToBuf(&packet);
     packet = sprite_default_packet;
-    packet.image = 0x8919;
+    packet.image = BMP_GAR_PILOT_BASE;
     packet.x = (s16)x;
     packet.y = (s16)y;
     packet.z = (s16)z;
@@ -777,7 +778,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     packet.scale_y *= scale;
     SprToBuf(&packet);
     packet = sprite_default_packet;
-    packet.image = 0x8919;
+    packet.image = BMP_GAR_PILOT_BASE;
     packet.x = (s16)x;
     packet.y = (s16)y;
     packet.z = (s16)z;
@@ -789,7 +790,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     packet.scale_y *= scale;
     SprToBuf(&packet);
     packet = sprite_default_packet;
-    packet.image = 0x8919;
+    packet.image = BMP_GAR_PILOT_BASE;
     packet.x = (s16)x;
     packet.y = (s16)y;
     packet.z = (s16)z;
@@ -815,7 +816,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     SprToBuf(&packet);
     number = profile_pilot_number(car);
     packet = sprite_default_packet;
-    packet.image = 0x891A;
+    packet.image = BMP_GAR_PILOT_NUM;
     packet.x = profile_float(x) - 37.0f * scale;
     top = profile_float(y) - 74.0f * scale;
     packet.y = top;
@@ -831,7 +832,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     SprToBuf(&packet);
     number = profile_pilot_number(car);
     packet = sprite_default_packet;
-    packet.image = 0x891A;
+    packet.image = BMP_GAR_PILOT_NUM;
     packet.x = (s16)x - 26.0f * scale;
     packet.y = top;
     packet.z = (s16)z;
@@ -922,7 +923,7 @@ void ProfileMenuDisp(void *context) {
     active = flags & 0x80000000;
     if (!active || !(flags & 0x10000000)) {
         packet = sprite_default_packet;
-        packet.image = 0x890D;
+        packet.image = BMP_GAR_ARROW_GROW;
         packet.x = 320.0f;
         packet.y = 122.0f;
         packet.z = 200.0f;
@@ -936,7 +937,7 @@ void ProfileMenuDisp(void *context) {
         }
         SprToBuf(&packet);
         packet = sprite_default_packet;
-        packet.image = 0x890D;
+        packet.image = BMP_GAR_ARROW_GROW;
         packet.x = 320.0f;
         packet.y = 304.0f;
         packet.z = 200.0f;
@@ -950,7 +951,7 @@ void ProfileMenuDisp(void *context) {
         }
         SprToBuf(&packet);
         packet = sprite_default_packet;
-        packet.image = 0x8900;
+        packet.image = BMP_GAR_ARROW;
         packet.x = 40.0f;
         packet.y = 216.0f;
         packet.z = 200.0f;
@@ -964,7 +965,7 @@ void ProfileMenuDisp(void *context) {
         }
         SprToBuf(&packet);
         packet = sprite_default_packet;
-        packet.image = 0x8900;
+        packet.image = BMP_GAR_ARROW;
         packet.x = 600.0f;
         packet.y = 216.0f;
         packet.z = 200.0f;
@@ -1150,12 +1151,12 @@ void ProfileMenuDisp(void *context) {
     font_set_alpha(1.0f);
     font_printf(profile_texts[2][state->language]);
     packet = sprite_default_packet;
-    packet.image = 18;
+    packet.image = BMP_WHITE_MASK8X8;
     packet.x = 69.0f;
     packet.y = 95.0f;
     packet.z = 10.0f;
     packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
-    packet.scale_x = 504.0f / bitmap_get_image_width(18);
+    packet.scale_x = 504.0f / bitmap_get_image_width(BMP_WHITE_MASK8X8);
     packet.scale_y = 2.0f / bitmap_get_image_height(packet.image);
     packet.alpha = 0.6f;
     SprToBuf(&packet);
@@ -1163,7 +1164,7 @@ void ProfileMenuDisp(void *context) {
     SelS_DispSpriteBG();
     sels_disp_button_guide(VERSION_SELECT(0x28000000, 0x24000000, 0x28000000));
     packet = sprite_default_packet;
-    packet.image = VERSION_SELECT(0x9301, 0x9301, 0x9300);
+    packet.image = BMP_PRO_TOP_PROFILES;
     packet.x = 47.0f;
     packet.y = 16.0f;
     packet.z = 10.0f;

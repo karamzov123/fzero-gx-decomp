@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/flag_bit.h"
 #include "dol/av.h"
 #include "dol/gx_state_cache.h"
@@ -383,65 +384,65 @@ void emb_paste_draw_machine_emblems(void) {
     }
     if (x + 169 >= 0) {
         pkt = sprite_default_packet;
-        pkt.image = 0x8924;
+        pkt.image = BMP_GAR_DATA_WAKU_E;
         pkt.x = x + 25;
         pkt.y = 68.0f;
         pkt.z = 20.0f;
         pkt.flags = 5;
-        sprite_set_image_rect(&pkt, 0x8924, 0, 0, 144, 28);
+        sprite_set_image_rect(&pkt, BMP_GAR_DATA_WAKU_E, 0, 0, 144, 28);
         SprToBuf(&pkt);
     }
     if (x + 313 >= 0) {
         pkt = sprite_default_packet;
-        pkt.image = 0x8924;
+        pkt.image = BMP_GAR_DATA_WAKU_E;
         pkt.x = x + 169;
         pkt.y = 68.0f;
         pkt.z = 20.0f;
         pkt.flags = 5;
         pkt.flags = 0x80005;
-        sprite_set_image_rect(&pkt, 0x8924, 0, 0, 144, 28);
+        sprite_set_image_rect(&pkt, BMP_GAR_DATA_WAKU_E, 0, 0, 144, 28);
         SprToBuf(&pkt);
     }
     if (x + 169 >= 0) {
         pkt = sprite_default_packet;
-        pkt.image = 0x8924;
+        pkt.image = BMP_GAR_DATA_WAKU_E;
         pkt.x = x + 25;
         pkt.y = 96.0f;
         pkt.z = 20.0f;
         pkt.flags = 5;
-        sprite_set_image_rect(&pkt, 0x8924, 0, 29, 144, 2);
+        sprite_set_image_rect(&pkt, BMP_GAR_DATA_WAKU_E, 0, 29, 144, 2);
         pkt.scale_y = 1.36f;
         SprToBuf(&pkt);
     }
     if (x + 313 >= 0) {
         pkt = sprite_default_packet;
-        pkt.image = 0x8924;
+        pkt.image = BMP_GAR_DATA_WAKU_E;
         pkt.x = x + 169;
         pkt.y = 96.0f;
         pkt.z = 20.0f;
         pkt.flags = 0x80005;
-        sprite_set_image_rect(&pkt, 0x8924, 0, 29, 144, 2);
+        sprite_set_image_rect(&pkt, BMP_GAR_DATA_WAKU_E, 0, 29, 144, 2);
         pkt.scale_y = 1.36f;
         SprToBuf(&pkt);
     }
     if (x + 169 >= 0) {
         pkt = sprite_default_packet;
-        pkt.image = 0x8924;
+        pkt.image = BMP_GAR_DATA_WAKU_E;
         pkt.x = x + 25;
         pkt.y = 161.0f;
         pkt.z = 20.0f;
         pkt.flags = 5;
-        sprite_set_image_rect(&pkt, 0x8924, 0, 32, 144, 12);
+        sprite_set_image_rect(&pkt, BMP_GAR_DATA_WAKU_E, 0, 32, 144, 12);
         SprToBuf(&pkt);
     }
     if (x + 313 >= 0) {
         pkt = sprite_default_packet;
-        pkt.image = 0x8924;
+        pkt.image = BMP_GAR_DATA_WAKU_E;
         pkt.x = x + 169;
         pkt.y = 161.0f;
         pkt.z = 20.0f;
         pkt.flags = 0x80005;
-        sprite_set_image_rect(&pkt, 0x8924, 0, 32, 144, 12);
+        sprite_set_image_rect(&pkt, BMP_GAR_DATA_WAKU_E, 0, 32, 144, 12);
         SprToBuf(&pkt);
     }
     for (i = 0; i < 4; i++) {
@@ -463,7 +464,7 @@ void emb_paste_draw_machine_emblems(void) {
             if (emb_paste_record.emblems[i].flags & 0x80000000) {
                 sprite_add_pixels(&pkt, 5, 64, 64, emb_paste_record.emblems[i].image);
             } else {
-                pkt.image = 0x8916;
+                pkt.image = BMP_GAR_NEW_DATA;
                 pkt.scale_x = fade / 10.0f;
                 pkt.scale_y = fade / 10.0f;
                 SprToBuf(&pkt);
@@ -473,8 +474,8 @@ void emb_paste_draw_machine_emblems(void) {
     left = emb_paste_state.emblem_index * 69 + 21;
     right = emb_paste_state.emblem_index * 69 + 77;
     pkt = sprite_default_packet;
-    pkt.image = 0x890B;
-    if (left + x + bitmap_get_image_width(0x890B) >= 0) {
+    pkt.image = BMP_GAR_SELECTOR;
+    if (left + x + bitmap_get_image_width(BMP_GAR_SELECTOR) >= 0) {
         pkt.x = left + x;
         pkt.y = 86.0f;
         pkt.z = 10.0f;
@@ -482,7 +483,7 @@ void emb_paste_draw_machine_emblems(void) {
         pkt.flags = 5;
         SprToBuf(&pkt);
     }
-    if (right + x + bitmap_get_image_width(0x890B) >= 0) {
+    if (right + x + bitmap_get_image_width(BMP_GAR_SELECTOR) >= 0) {
         pkt.x = right + x;
         pkt.y = 86.0f;
         pkt.z = 10.0f;
@@ -491,7 +492,7 @@ void emb_paste_draw_machine_emblems(void) {
         pkt.flags |= 0x80000;
         SprToBuf(&pkt);
     }
-    if (left + x + bitmap_get_image_width(0x890B) >= 0) {
+    if (left + x + bitmap_get_image_width(BMP_GAR_SELECTOR) >= 0) {
         pkt.x = left + x;
         pkt.y = 139.0f;
         pkt.z = 10.0f;
@@ -499,7 +500,7 @@ void emb_paste_draw_machine_emblems(void) {
         pkt.flags = 0x100005;
         SprToBuf(&pkt);
     }
-    if (right + x + bitmap_get_image_width(0x890B) >= 0) {
+    if (right + x + bitmap_get_image_width(BMP_GAR_SELECTOR) >= 0) {
         pkt.x = right + x;
         pkt.y = 139.0f;
         pkt.z = 10.0f;
@@ -507,9 +508,9 @@ void emb_paste_draw_machine_emblems(void) {
         pkt.flags |= 0x80000;
         SprToBuf(&pkt);
     }
-    if (x + 38 + bitmap_get_image_width(0x8914) >= 0) {
+    if (x + 38 + bitmap_get_image_width(BMP_GAR_EMB_DATA) >= 0) {
         pkt = sprite_default_packet;
-        pkt.image = 0x8914;
+        pkt.image = BMP_GAR_EMB_DATA;
         pkt.x = x + 38;
         pkt.y = 75.0f;
         pkt.z = 10.0f;
@@ -534,32 +535,32 @@ void emb_paste_draw_parts_list(s16 language) {
         x = 31.2f * CLAMP_LOW_FIRST(emb_paste_state.slide_timer - 5, 0, 10) - 312.0f;
     }
     pkt = sprite_default_packet;
-    pkt.image = 0x8918;
+    pkt.image = BMP_GAR_PARTS_SELECT;
     pkt.x = x + 38;
     pkt.y = 185.0f;
     pkt.z = 15.0f;
     pkt.flags = 5;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 12;
+    pkt.image = BMP_COM_WAKU;
     pkt.x = x + 30;
     pkt.y = 180.0f;
     pkt.z = 20.0f;
     pkt.flags = 5;
     sprite_draw_nine_slice_margins(&pkt, 276.0f, 116.0f, 7.0f, 7.0f, 7.0f, 7.0f);
     pkt = sprite_default_packet;
-    pkt.image = 0x8921;
+    pkt.image = BMP_GAR_DATA_WAKU_2;
     pkt.x = x + 32;
     pkt.y = 205.0f;
     pkt.z = 15.0f;
-    sprite_set_image_rect(&pkt, 12, 7, 22, 2, 2);
+    sprite_set_image_rect(&pkt, BMP_COM_WAKU, 7, 22, 2, 2);
     pkt.scale_x = 11.4f;
     pkt.flags = 5;
     SprToBuf(&pkt);
     if (emb_paste_garage[emb_paste_state.garage_slot].entrant.part_count > 1) {
         if ((emb_paste_record.emblems[emb_paste_state.emblem_index].flags & 0x80000000) || (emb_paste_state.state & 0x18000000)) {
             pkt = sprite_default_packet;
-            pkt.image = 0x891E;
+            pkt.image = BMP_GAR_W;
             pkt.x = x + 32;
             pkt.y = emb_paste_state.part_index * 25 + 214;
             pkt.z = 15.0f;
@@ -695,7 +696,7 @@ static void emb_paste_draw_confirm(PasteState *state3_2) {
     fade = state3_2->confirm_timer;
     if (fade > 0) {
         packet2 = sprite_default_packet;
-        packet2.image = 12;
+        packet2.image = BMP_COM_WAKU;
         packet2.x = 320.0f;
         packet2.y = 240.0f;
         packet2.z = 5.0f;
@@ -735,48 +736,48 @@ void emb_paste_draw_emblem_bank(void) {
         fade = CLAMP_LOW_FIRST(emb_paste_state.slide_timer - 15, 0, 15);
     }
     pkt = sprite_default_packet;
-    pkt.image = 0x8925;
+    pkt.image = BMP_GAR_DATA_WAKU_E_2;
     pkt.x = x + 24.0f;
     pkt.y = 302.0f;
     pkt.z = 70.0f;
     pkt.flags = 5;
-    sprite_set_image_rect(&pkt, 0x8925, 0, 0, 296, 28);
+    sprite_set_image_rect(&pkt, BMP_GAR_DATA_WAKU_E_2, 0, 0, 296, 28);
     SprToBuf(&pkt);
     pkt.x = x + 320.0f;
     pkt.flags |= 0x80000;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8925;
+    pkt.image = BMP_GAR_DATA_WAKU_E_2;
     pkt.x = x + 24.0f;
     pkt.y = 330.0f;
     pkt.z = 70.0f;
     pkt.flags = 5;
-    sprite_set_image_rect(&pkt, 0x8925, 0, 28, 296, 8);
+    sprite_set_image_rect(&pkt, BMP_GAR_DATA_WAKU_E_2, 0, 28, 296, 8);
     pkt.scale_y = 1.27f;
     SprToBuf(&pkt);
     pkt.x = x + 320.0f;
     pkt.flags |= 0x80000;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8925;
+    pkt.image = BMP_GAR_DATA_WAKU_E_2;
     pkt.x = x + 24.0f;
     pkt.y = 390.0f;
     pkt.z = 70.0f;
     pkt.flags = 5;
-    sprite_set_image_rect(&pkt, 0x8925, 0, 36, 296, 12);
+    sprite_set_image_rect(&pkt, BMP_GAR_DATA_WAKU_E_2, 0, 36, 296, 12);
     SprToBuf(&pkt);
     pkt.x = x + 320.0f;
     pkt.flags |= 0x80000;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8915;
+    pkt.image = BMP_GAR_EMB_SELECT;
     pkt.x = x + 38;
     pkt.y = 308.0f;
     pkt.z = 60.0f;
     pkt.flags = 5;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x891C;
+    pkt.image = BMP_GAR_SLOT_A;
     pkt.x = x + 405;
     pkt.y = 308.0f;
     pkt.z = 60.0f;
@@ -785,7 +786,7 @@ void emb_paste_draw_emblem_bank(void) {
     pkt.flags = 5;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x891D;
+    pkt.image = BMP_GAR_SLOT_B;
     pkt.x = x + 510;
     pkt.y = 308.0f;
     pkt.z = 60.0f;
@@ -794,7 +795,7 @@ void emb_paste_draw_emblem_bank(void) {
     pkt.flags = 5;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x891B;
+    pkt.image = BMP_GAR_SAMPLE;
     pkt.x = x + 300;
     pkt.y = 308.0f;
     pkt.z = 60.0f;
@@ -804,7 +805,7 @@ void emb_paste_draw_emblem_bank(void) {
     SprToBuf(&pkt);
     if (emb_paste_state.state & 0x8000000) {
         pkt = sprite_default_packet;
-        pkt.image = 0x890B;
+        pkt.image = BMP_GAR_SELECTOR;
         pkt.x = emb_paste_state.bank_column * 62 + 31 + x;
         pkt.y = 320.0f;
         pkt.z = 60.0f;
@@ -823,7 +824,7 @@ void emb_paste_draw_emblem_bank(void) {
         SprToBuf(&pkt);
     }
     pkt = sprite_default_packet;
-    pkt.image = 0x8901;
+    pkt.image = BMP_GAR_ARROW_B;
     pkt.x = x + 30;
     pkt.y = 360.0f;
     pkt.z = 30.0f;
@@ -863,7 +864,7 @@ void emb_paste_draw_emblem_bank(void) {
         pkt.scale_y = 0.9375f * CLAMP_LOW_FIRST(fade - column, 0, 15) / CLAMP_LOW_FIRST(15 - column, 0, 15);
         pkt.rotation_z = (fade - column) * 65535 / (f32)(15 - column);
         if (!emb_paste_emblem_banks[emb_paste_state.bank].images || !emb_paste_emblem_banks[emb_paste_state.bank].images[i] || !emb_paste_emblem_banks[emb_paste_state.bank].present[i]) {
-            pkt.image = 0x8917;
+            pkt.image = BMP_GAR_NO_DATA_2;
             SprToBuf(&pkt);
         } else {
             sprite_add_pixels(&pkt, 5, 64, 64, emb_paste_emblem_banks[emb_paste_state.bank].images[i]);
@@ -964,7 +965,7 @@ void emblem_paste_disp(void *context) {
         sels_disp_message_bar_full(emb_paste_get_state_text(main_language, emb_paste_state.state));
 #endif
         packet1 = sprite_default_packet;
-        packet1.image = 0x890c;
+        packet1.image = BMP_GAR_TOP;
         packet1.flags = 5;
         packet1.x = 95.0f;
         packet1.y = 17.0f;
@@ -1034,7 +1035,7 @@ void emb_paste_draw_help(void) {
 #endif
     x = -(CLAMP_LOW_FIRST(emb_paste_state.slide_timer, -15, 0) * 62 + 930);
     packet = sprite_default_packet;
-    packet.image = 0x8927;
+    packet.image = BMP_GAR_DATA_WAKU_E_4;
     packet.x = x + 82;
     packet.y = 354.0f;
     packet.z = 30.0f;
@@ -1042,9 +1043,9 @@ void emb_paste_draw_help(void) {
     sprite_draw_nine_slice_tiled(&packet, 7, 0, 104, 104);
     if (emb_paste_state.bank < 3) {
         packet = sprite_default_packet;
-        if (emb_paste_state.bank == 0) packet.image = 0x891c;
-        else if (emb_paste_state.bank == 1) packet.image = 0x891d;
-        else if (emb_paste_state.bank == 2) packet.image = 0x891b;
+        if (emb_paste_state.bank == 0) packet.image = BMP_GAR_SLOT_A;
+        else if (emb_paste_state.bank == 1) packet.image = BMP_GAR_SLOT_B;
+        else if (emb_paste_state.bank == 2) packet.image = BMP_GAR_SAMPLE;
         packet.x = x + 38;
         packet.y = 310.0f;
         packet.z = 20.0f;
@@ -1062,18 +1063,18 @@ void emb_paste_draw_help(void) {
         sprite_add_pixels(&packet, 5, 64, 64, emb_paste_work_record.emblems[emb_paste_state.emblem_index].image);
     }
     packet = sprite_default_packet;
-    packet.image = 12;
+    packet.image = BMP_COM_WAKU;
     packet.x = x + 375;
     packet.y = 365.0f;
     packet.z = 30.0f;
     packet.flags = 10;
     sprite_draw_nine_slice_tiled(&packet, 7, 7, 468, 74);
     packet = sprite_default_packet;
-    packet.image = 12;
+    packet.image = BMP_COM_WAKU;
     packet.x = 143.0f + x;
     packet.y = 365.0f;
     packet.z = 20.0f;
-    sprite_set_image_rect(&packet, 12, 7, 22, 2, 2);
+    sprite_set_image_rect(&packet, BMP_COM_WAKU, 7, 22, 2, 2);
     packet.scale_x = 19.2999f;
     packet.flags = 5;
     SprToBuf(&packet);

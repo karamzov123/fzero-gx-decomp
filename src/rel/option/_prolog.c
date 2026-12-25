@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/flag_bit.h"
 #include "rel/main_rel/sprite_api.h"
 #include "dol/av.h"
@@ -726,7 +727,7 @@ s16 option_confirm_drawn_submode = -1;
 void option_common_disp(void *context) {
     FontDrawPacket packet;
     packet = sprite_default_packet;
-    packet.image = 0x9004;
+    packet.image = BMP_OPT_TOP_OPTION;
     packet.x = 167.0f;
     packet.y = 38.0f;
     packet.z = 0.5f;
@@ -739,7 +740,7 @@ static void option_draw_cursor(f32 x, f32 y, f32 z, f32 w, f32 h, f32 scale) {
     FontDrawPacket packet;
 
     packet = sprite_default_packet;
-    packet.image = 0x12;
+    packet.image = BMP_WHITE_MASK8X8;
     packet.x = x;
     packet.y = y;
     packet.z = z;
@@ -756,7 +757,7 @@ static void option_draw_cursor_dim(f32 x, f32 y, f32 z, f32 w, f32 h, f32 scale)
     FontDrawPacket packet;
 
     packet = sprite_default_packet;
-    packet.image = 0x12;
+    packet.image = BMP_WHITE_MASK8X8;
     packet.x = x;
     packet.y = y;
     packet.z = z;
@@ -773,7 +774,7 @@ static void option_draw_mark(f32 x, f32 y, f32 z, f32 w) {
     FontDrawPacket packet;
 
     packet = sprite_default_packet;
-    packet.image = 0x12;
+    packet.image = BMP_WHITE_MASK8X8;
     packet.x = x;
     packet.y = y;
     packet.z = z;
@@ -927,8 +928,8 @@ void _prolog(void) {
     rel_loader_submode_init = option_submode_init;
     scene_models_load(SCENE_MODELS_SEL);
     load_mode_bitmaps(3);
-    bitmap_create_heap(2);
-    bitmap_cache_open(2, 0);
+    bitmap_create_heap(IMAGE_GROUP_ADVAC);
+    bitmap_cache_open(IMAGE_GROUP_ADVAC, 0);
     if (sound_streams != 0) {
         if (sound_streams->bgm == 0) {
             sound_streams->bgm = ADXT_Create(2, sound_streams->bgm_work, 0x25124);
@@ -993,8 +994,8 @@ void option_mode_draw(void) {
 
 void _epilog(void) {
     screen_fade_set_alpha(0.0f);
-    bitmap_cache_close(2);
-    bitmap_destroy_heap(2);
+    bitmap_cache_close(IMAGE_GROUP_ADVAC);
+    bitmap_destroy_heap(IMAGE_GROUP_ADVAC);
     load_free_mode_bitmaps(3);
     scene_models_free(SCENE_MODELS_SEL);
     timer_clear_unread_flag();
@@ -1455,7 +1456,7 @@ static inline void draw_marker(f32 ox, f32 x, f32 y) {
     packet.y = y;
     packet.z = 0.03f;
     packet.flags = 10;
-    packet.image = 0;
+    packet.image = BMP_COM_CURSOR;
     SprToBuf(&packet);
 }
 
@@ -3302,7 +3303,7 @@ void option_pcust_draw_bindings(void) {
     switch (kind) {
     case 1:
     default:
-        p.image = 0x9000;
+        p.image = BMP_OPT_CONT;
         p.x = 140.0f;
         p.y = 144.0f;
         p.z = 0.35f;
@@ -3321,35 +3322,35 @@ void option_pcust_draw_bindings(void) {
             switch (n) {
             case 31:
             case 30:
-                p.image = 0x9006;
+                p.image = BMP_OPT_CONT_JUJI;
                 p.x = 89.0f;
                 p.y = 127.0f;
                 break;
             case 29:
-                p.image = 0x9005;
+                p.image = BMP_OPT_CONT_A;
                 p.x = 176.0f;
                 p.y = 88.0f;
                 p.scale_x = 0.6f;
                 break;
             case 28:
-                p.image = 0x9008;
+                p.image = BMP_OPT_CONT_X;
                 p.x = 231.0f;
                 p.y = 67.0f;
                 break;
             case 27:
             case 26:
-                p.image = 0x9005;
+                p.image = BMP_OPT_CONT_A;
                 p.x = 55.0f;
                 p.y = 76.0f;
                 break;
             case 25:
             case 24:
-                p.image = 0x9005;
+                p.image = BMP_OPT_CONT_A;
                 p.x = 168.0f;
                 p.y = 126.0f;
                 break;
             case 23:
-                p.image = 0x9007;
+                p.image = BMP_OPT_CONT_LR;
                 p.x = 47.0f;
                 p.y = 24.0f;
                 break;
@@ -3366,17 +3367,17 @@ void option_pcust_draw_bindings(void) {
             p.scale_x = 1.0f;
             switch (n) {
             case 29:
-                p.image = 0x9005;
+                p.image = BMP_OPT_CONT_A;
                 p.x = 204.0f;
                 p.y = 74.0f;
                 break;
             case 28:
-                p.image = 0x9009;
+                p.image = BMP_OPT_CONT_Y;
                 p.x = 197.0f;
                 p.y = 48.0f;
                 break;
             case 23:
-                p.image = 0x9007;
+                p.image = BMP_OPT_CONT_LR;
                 p.x = 211.0f;
                 p.y = 24.0f;
                 p.flags |= 0x80000;
@@ -3395,33 +3396,33 @@ void option_pcust_draw_bindings(void) {
             case 30:
             case 29:
             case 28:
-                p.image = 0x9006;
+                p.image = BMP_OPT_CONT_JUJI;
                 p.x = 89.0f;
                 p.y = 127.0f;
                 break;
             case 27:
-                p.image = 0x900A;
+                p.image = BMP_OPT_CONT_Z;
                 p.x = 211.0f;
                 p.y = 26.0f;
                 break;
             case 23:
-                p.image = 0x9005;
+                p.image = BMP_OPT_CONT_A;
                 p.x = 204.0f;
                 p.y = 74.0f;
                 break;
             case 22:
-                p.image = 0x9005;
+                p.image = BMP_OPT_CONT_A;
                 p.x = 176.0f;
                 p.y = 88.0f;
                 p.scale_x = 0.6f;
                 break;
             case 21:
-                p.image = 0x9008;
+                p.image = BMP_OPT_CONT_X;
                 p.x = 231.0f;
                 p.y = 67.0f;
                 break;
             case 20:
-                p.image = 0x9009;
+                p.image = BMP_OPT_CONT_Y;
                 p.x = 197.0f;
                 p.y = 48.0f;
                 break;
@@ -3429,7 +3430,7 @@ void option_pcust_draw_bindings(void) {
             case 18:
             case 17:
             case 16:
-                p.image = 0x9005;
+                p.image = BMP_OPT_CONT_A;
                 p.x = 55.0f;
                 p.y = 76.0f;
                 break;
@@ -3437,17 +3438,17 @@ void option_pcust_draw_bindings(void) {
             case 14:
             case 13:
             case 12:
-                p.image = 0x9005;
+                p.image = BMP_OPT_CONT_A;
                 p.x = 168.0f;
                 p.y = 126.0f;
                 break;
             case 11:
-                p.image = 0x9007;
+                p.image = BMP_OPT_CONT_LR;
                 p.x = 47.0f;
                 p.y = 24.0f;
                 break;
             case 10:
-                p.image = 0x9007;
+                p.image = BMP_OPT_CONT_LR;
                 p.x = 211.0f;
                 p.y = 24.0f;
                 p.flags |= 0x80000;
@@ -3465,19 +3466,19 @@ void option_pcust_draw_bindings(void) {
     case 2:
     case 3:
         if (kind == 2) {
-            p.image = 0x9002;
+            p.image = BMP_OPT_HANDLE;
             p.x = 192.0f;
             p.y = 142.0f;
             p.z = 0.35f;
             SprToBuf(&p);
         } else {
-            p.image = 0x9002;
+            p.image = BMP_OPT_HANDLE;
             p.x = 87.125f;
             p.y = 173.0f;
             p.z = 0.35f;
             p.scale_x = p.scale_y = 0.85f;
             SprToBuf(&p);
-            p.image = 0x9003;
+            p.image = BMP_OPT_PEDAL;
             p.x = 328.515f;
             p.y = 173.0f;
             p.z = 0.35f;
@@ -3497,29 +3498,29 @@ void option_pcust_draw_bindings(void) {
             switch (n) {
             case 31:
             case 30:
-                p.image = 0x900D;
+                p.image = BMP_OPT_HANDLE_JUJI;
                 p.x = 59.0f;
                 p.y = 134.0f;
                 break;
             case 27:
-                p.image = 0x900C;
+                p.image = BMP_OPT_HANDLE_HANDLE;
                 p.x = 128.0f;
                 p.y = 128.0f;
                 p.flags = 11;
                 break;
             case 29:
-                p.image = 0x900B;
+                p.image = BMP_OPT_HANDLE_A;
                 p.x = 194.0f;
                 p.y = 141.0f;
                 p.scale_x = 0.6f;
                 break;
             case 28:
-                p.image = 0x900F;
+                p.image = BMP_OPT_HANDLE_X;
                 p.x = 189.0f;
                 p.y = 108.0f;
                 break;
             case 23:
-                p.image = 0x900E;
+                p.image = BMP_OPT_HANDLE_LR;
                 p.x = 60.0f;
                 p.y = 135.0f;
                 break;
@@ -3536,24 +3537,24 @@ void option_pcust_draw_bindings(void) {
             p.scale_x = 1.0f;
             switch (n) {
             case 27:
-                p.image = 0x900C;
+                p.image = BMP_OPT_HANDLE_HANDLE;
                 p.x = 128.0f;
                 p.y = 128.0f;
                 p.flags = 0x80009;
                 break;
             case 29:
-                p.image = 0x900B;
+                p.image = BMP_OPT_HANDLE_A;
                 p.x = 189.0f;
                 p.y = 123.0f;
                 break;
             case 28:
-                p.image = 0x900F;
+                p.image = BMP_OPT_HANDLE_X;
                 p.x = 174.0f;
                 p.y = 128.0f;
                 p.rotation_z = -0x4000;
                 break;
             case 23:
-                p.image = 0x900E;
+                p.image = BMP_OPT_HANDLE_LR;
                 p.x = 196.0f;
                 p.y = 135.0f;
                 p.flags |= 0x80000;
@@ -3569,13 +3570,13 @@ void option_pcust_draw_bindings(void) {
         } else {
             switch (n) {
             case 19:
-                p.image = 0x900C;
+                p.image = BMP_OPT_HANDLE_HANDLE;
                 p.x = 128.0f;
                 p.y = 128.0f;
                 p.flags = 11;
                 break;
             case 18:
-                p.image = 0x900C;
+                p.image = BMP_OPT_HANDLE_HANDLE;
                 p.x = 128.0f;
                 p.y = 128.0f;
                 p.flags = 0x80009;
@@ -3584,45 +3585,45 @@ void option_pcust_draw_bindings(void) {
             case 30:
             case 29:
             case 28:
-                p.image = 0x900D;
+                p.image = BMP_OPT_HANDLE_JUJI;
                 p.x = 59.0f;
                 p.y = 134.0f;
                 break;
             case 27:
-                p.image = 0x900B;
+                p.image = BMP_OPT_HANDLE_A;
                 p.x = 63.0f;
                 p.y = 111.0f;
                 p.scale_x = 0.55f;
                 break;
             case 23:
-                p.image = 0x900B;
+                p.image = BMP_OPT_HANDLE_A;
                 p.x = 189.0f;
                 p.y = 123.0f;
                 break;
             case 22:
-                p.image = 0x900B;
+                p.image = BMP_OPT_HANDLE_A;
                 p.x = 194.0f;
                 p.y = 141.0f;
                 p.scale_x = 0.6f;
                 break;
             case 21:
-                p.image = 0x900F;
+                p.image = BMP_OPT_HANDLE_X;
                 p.x = 189.0f;
                 p.y = 108.0f;
                 break;
             case 20:
-                p.image = 0x900F;
+                p.image = BMP_OPT_HANDLE_X;
                 p.x = 174.0f;
                 p.y = 128.0f;
                 p.rotation_z = -0x4000;
                 break;
             case 11:
-                p.image = 0x900E;
+                p.image = BMP_OPT_HANDLE_LR;
                 p.x = 60.0f;
                 p.y = 135.0f;
                 break;
             case 10:
-                p.image = 0x900E;
+                p.image = BMP_OPT_HANDLE_LR;
                 p.x = 196.0f;
                 p.y = 135.0f;
                 p.flags |= 0x80000;
@@ -3641,22 +3642,22 @@ void option_pcust_draw_bindings(void) {
             p.scale_x = p.scale_y = 0.85f;
             if (option_pcust_row < 4) {
                 if (n == 22) {
-                    p.image = 0x9011;
+                    p.image = BMP_OPT_PEDAL_B;
                     p.x = 479.815f;
                     p.y = 233.35f;
                     SprToBuf(&p);
-                    p.image = 0x9010;
+                    p.image = BMP_OPT_PEDAL_A;
                     p.x = 394.815f;
                     p.y = 226.55f;
                     SprToBuf(&p);
                 }
             } else if (n == 9) {
-                p.image = 0x9011;
+                p.image = BMP_OPT_PEDAL_B;
                 p.x = 479.815f;
                 p.y = 233.35f;
                 SprToBuf(&p);
             } else if (n == 8) {
-                p.image = 0x9010;
+                p.image = BMP_OPT_PEDAL_A;
                 p.x = 394.815f;
                 p.y = 226.55f;
                 SprToBuf(&p);

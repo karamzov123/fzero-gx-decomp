@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/flag_bit.h"
 #include "dolphin/card.h"
 #include "rel/main_rel/sprite_api.h"
@@ -682,9 +683,9 @@ void _prolog(void) {
         render_view_init(&customize_render_views[j], screen_get_fb_width(), screen_get_xfb_height());
         render_view_alloc_image(&customize_render_views[j]);
     }
-    bitmap_load(0x9A);
-    bitmap_load(0xA0);
-    bitmap_load(0x89);
+    bitmap_load(IMAGE_GROUP_SEL);
+    bitmap_load(IMAGE_GROUP_SELFA);
+    bitmap_load(IMAGE_GROUP_GAR);
     scene_models_load(SCENE_MODELS_SEL);
     scene_models_load(SCENE_MODELS_CUSTOM);
     customize_light_buffer = alloc_from_heap(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "customize.c", VERSION_SELECT(0x40F, 0x436, 0x3F6));
@@ -761,8 +762,8 @@ void _epilog(void) {
     for (i = 0; i < 4; i++) {
         render_view_free_image(&customize_render_views[i]);
     }
-    bitmap_free(0x9A);
-    bitmap_free(0x89);
+    bitmap_free(IMAGE_GROUP_SEL);
+    bitmap_free(IMAGE_GROUP_GAR);
     scene_models_free(SCENE_MODELS_SEL);
     scene_models_free(SCENE_MODELS_CUSTOM);
     mem_util_set(&customize_garage, 0, 0x20700);
@@ -1108,8 +1109,8 @@ void customize_memcard_load_init(void) {
     custom_memcard_init(customize_calc_event_manager, customize_disp_event_manager);
     event_set_manager(customize_disp_event_manager);
     customize_memcard_disp_event[0] = event_set("CustomizeMemcardDisp", CustomizeMemcardDisp, 0, 8);
-    bitmap_load(0x85);
-    bitmap_load(0xa1);
+    bitmap_load(IMAGE_GROUP_CUS);
+    bitmap_load(IMAGE_GROUP_SELGF);
     save_state = 0;
     save_previous_state = 0xff;
     save_frame = 0;
@@ -1524,8 +1525,8 @@ void customize_memcard_load_exit(void) {
         customize_memcard_disp_event[0] = -1;
     }
     if (customize_state.flags & 0x80000000) {
-        bitmap_load(0x85);
-        bitmap_load(0xa1);
+        bitmap_load(IMAGE_GROUP_CUS);
+        bitmap_load(IMAGE_GROUP_SELGF);
     }
     customize_state.flags &= 0x02ffffff;
 }
@@ -1568,7 +1569,7 @@ void customize_exit_kept_submode(void) {
             customize_disp_event_id = -1;
         }
     } else if (customize_state.flags & 0x01000000) {
-        bitmap_free(0xA3);
+        bitmap_free(IMAGE_GROUP_SHOP);
         if (customize_disp_event_id != -1) {
             event_set_manager(customize_disp_event_manager);
             event_remove(customize_disp_event_id);
@@ -1601,7 +1602,7 @@ void customize_memcard_save_init(void) {
         customize_load_garage_machines();
         customize_disp_event_id = event_set("CD_SaveNoSel", CD_SaveNoSel, 0, 8);
     } else if ((flags & 0x01000000) && customize_disp_event_id == -1) {
-        bitmap_load(163);
+        bitmap_load(IMAGE_GROUP_SHOP);
         customize_disp_event_id = event_set("CD_ShopTopDisp", CD_ShopTopDisp, 0, 8);
     }
 }
@@ -1766,8 +1767,8 @@ void customize_menu_init(void) {
     }
     sound_bgm_play_new(sound_streams->bgm, 46);
     customize_next_submode = -1;
-    bitmap_load(133);
-    bitmap_load(161);
+    bitmap_load(IMAGE_GROUP_CUS);
+    bitmap_load(IMAGE_GROUP_SELGF);
 }
 
 /* ==== customize_menu_main ==== */
@@ -1849,55 +1850,55 @@ void customize_menu_exit(void) {
         event_remove(customize_disp_event_id);
         customize_disp_event_id = -1;
     }
-    bitmap_free(0x85);
-    bitmap_free(0xa1);
+    bitmap_free(IMAGE_GROUP_CUS);
+    bitmap_free(IMAGE_GROUP_SELGF);
 }
 
 /* ==== customize_load_fzcar_sel_data ==== */
 
 void customize_load_fzcar_sel_data(void) {
     customize_load_car_models();
-    bitmap_load(0x4a);
-    bitmap_load(0x54);
-    bitmap_load(0x38);
-    bitmap_load(0x3e);
-    bitmap_load(0x37);
-    bitmap_load(0x55);
-    bitmap_load(0x30);
-    bitmap_load(0x35);
-    bitmap_load(0x3a);
-    bitmap_load(0x40);
-    bitmap_load(0x44);
-    bitmap_load(0x50);
-    bitmap_load(0x33);
-    bitmap_load(0x2e);
-    bitmap_load(0x31);
-    bitmap_load(0x4f);
-    bitmap_load(0x39);
-    bitmap_load(0x3d);
-    bitmap_load(0x4c);
-    bitmap_load(0x3f);
-    bitmap_load(0x48);
-    bitmap_load(0x52);
-    bitmap_load(0x45);
-    bitmap_load(0x53);
-    bitmap_load(0x3c);
-    bitmap_load(0x56);
-    bitmap_load(0x43);
-    bitmap_load(0x42);
-    bitmap_load(0x32);
-    bitmap_load(0x2f);
-    bitmap_load(0x34);
-    bitmap_load(0x36);
-    bitmap_load(0x4d);
-    bitmap_load(0x46);
-    bitmap_load(0x41);
-    bitmap_load(0x51);
-    bitmap_load(0x4e);
-    bitmap_load(0x47);
-    bitmap_load(0x3b);
-    bitmap_load(0x4b);
-    bitmap_load(0x49);
+    bitmap_load(IMAGE_GROUP_CARNAME_RGAZE);
+    bitmap_load(IMAGE_GROUP_CARNAME_WCAT);
+    bitmap_load(IMAGE_GROUP_CARNAME_GFOX);
+    bitmap_load(IMAGE_GROUP_CARNAME_ITIGER);
+    bitmap_load(IMAGE_GROUP_CARNAME_FSTING);
+    bitmap_load(IMAGE_GROUP_CARNAME_WGOOSE);
+    bitmap_load(IMAGE_GROUP_CARNAME_BFALCON);
+    bitmap_load(IMAGE_GROUP_CARNAME_DCLAW);
+    bitmap_load(IMAGE_GROUP_CARNAME_GSTAR);
+    bitmap_load(IMAGE_GROUP_CARNAME_LWY);
+    bitmap_load(IMAGE_GROUP_CARNAME_MWOLF);
+    bitmap_load(IMAGE_GROUP_CARNAME_SPIRA);
+    bitmap_load(IMAGE_GROUP_CARNAME_DANC);
+    bitmap_load(IMAGE_GROUP_CARNAME_AROBIN);
+    bitmap_load(IMAGE_GROUP_CARNAME_BFANG);
+    bitmap_load(IMAGE_GROUP_CARNAME_SPHAN);
+    bitmap_load(IMAGE_GROUP_CARNAME_GPAN);
+    bitmap_load(IMAGE_GROUP_CARNAME_HSPEED);
+    bitmap_load(IMAGE_GROUP_CARNAME_SANG);
+    bitmap_load(IMAGE_GROUP_CARNAME_KMETE);
+    bitmap_load(IMAGE_GROUP_CARNAME_QMETE);
+    bitmap_load(IMAGE_GROUP_CARNAME_TNORI);
+    bitmap_load(IMAGE_GROUP_CARNAME_NTHUN);
+    bitmap_load(IMAGE_GROUP_CARNAME_WBOAR);
+    bitmap_load(IMAGE_GROUP_CARNAME_HHAWK);
+    bitmap_load(IMAGE_GROUP_CARNAME_WWASP);
+    bitmap_load(IMAGE_GROUP_CARNAME_MTY);
+    bitmap_load(IMAGE_GROUP_CARNAME_MHURR);
+    bitmap_load(IMAGE_GROUP_CARNAME_CBEAR);
+    bitmap_load(IMAGE_GROUP_CARNAME_BBULL);
+    bitmap_load(IMAGE_GROUP_CARNAME_DARKS);
+    bitmap_load(IMAGE_GROUP_CARNAME_FATS);
+    bitmap_load(IMAGE_GROUP_CARNAME_SCARP);
+    bitmap_load(IMAGE_GROUP_CARNAME_PINKS);
+    bitmap_load(IMAGE_GROUP_CARNAME_MGULL);
+    bitmap_load(IMAGE_GROUP_CARNAME_SRAT);
+    bitmap_load(IMAGE_GROUP_CARNAME_SMOON);
+    bitmap_load(IMAGE_GROUP_CARNAME_PRABBIT);
+    bitmap_load(IMAGE_GROUP_CARNAME_GTAXI);
+    bitmap_load(IMAGE_GROUP_CARNAME_RROCK);
+    bitmap_load(IMAGE_GROUP_CARNAME_RAINP);
 }
 
 /* ==== customize_fzcar_sel_init ==== */
@@ -2062,47 +2063,47 @@ void customize_fzcar_sel_main(void) {
 
 void customize_free_fzcar_sel_data(void) {
     customize_free_car_models();
-    bitmap_free(0x4a);
-    bitmap_free(0x54);
-    bitmap_free(0x38);
-    bitmap_free(0x3e);
-    bitmap_free(0x37);
-    bitmap_free(0x55);
-    bitmap_free(0x30);
-    bitmap_free(0x35);
-    bitmap_free(0x3a);
-    bitmap_free(0x40);
-    bitmap_free(0x44);
-    bitmap_free(0x50);
-    bitmap_free(0x33);
-    bitmap_free(0x2e);
-    bitmap_free(0x31);
-    bitmap_free(0x4f);
-    bitmap_free(0x39);
-    bitmap_free(0x3d);
-    bitmap_free(0x4c);
-    bitmap_free(0x3f);
-    bitmap_free(0x48);
-    bitmap_free(0x52);
-    bitmap_free(0x45);
-    bitmap_free(0x53);
-    bitmap_free(0x3c);
-    bitmap_free(0x56);
-    bitmap_free(0x43);
-    bitmap_free(0x42);
-    bitmap_free(0x32);
-    bitmap_free(0x2f);
-    bitmap_free(0x34);
-    bitmap_free(0x36);
-    bitmap_free(0x4d);
-    bitmap_free(0x46);
-    bitmap_free(0x41);
-    bitmap_free(0x51);
-    bitmap_free(0x4e);
-    bitmap_free(0x47);
-    bitmap_free(0x3b);
-    bitmap_free(0x4b);
-    bitmap_free(0x49);
+    bitmap_free(IMAGE_GROUP_CARNAME_RGAZE);
+    bitmap_free(IMAGE_GROUP_CARNAME_WCAT);
+    bitmap_free(IMAGE_GROUP_CARNAME_GFOX);
+    bitmap_free(IMAGE_GROUP_CARNAME_ITIGER);
+    bitmap_free(IMAGE_GROUP_CARNAME_FSTING);
+    bitmap_free(IMAGE_GROUP_CARNAME_WGOOSE);
+    bitmap_free(IMAGE_GROUP_CARNAME_BFALCON);
+    bitmap_free(IMAGE_GROUP_CARNAME_DCLAW);
+    bitmap_free(IMAGE_GROUP_CARNAME_GSTAR);
+    bitmap_free(IMAGE_GROUP_CARNAME_LWY);
+    bitmap_free(IMAGE_GROUP_CARNAME_MWOLF);
+    bitmap_free(IMAGE_GROUP_CARNAME_SPIRA);
+    bitmap_free(IMAGE_GROUP_CARNAME_DANC);
+    bitmap_free(IMAGE_GROUP_CARNAME_AROBIN);
+    bitmap_free(IMAGE_GROUP_CARNAME_BFANG);
+    bitmap_free(IMAGE_GROUP_CARNAME_SPHAN);
+    bitmap_free(IMAGE_GROUP_CARNAME_GPAN);
+    bitmap_free(IMAGE_GROUP_CARNAME_HSPEED);
+    bitmap_free(IMAGE_GROUP_CARNAME_SANG);
+    bitmap_free(IMAGE_GROUP_CARNAME_KMETE);
+    bitmap_free(IMAGE_GROUP_CARNAME_QMETE);
+    bitmap_free(IMAGE_GROUP_CARNAME_TNORI);
+    bitmap_free(IMAGE_GROUP_CARNAME_NTHUN);
+    bitmap_free(IMAGE_GROUP_CARNAME_WBOAR);
+    bitmap_free(IMAGE_GROUP_CARNAME_HHAWK);
+    bitmap_free(IMAGE_GROUP_CARNAME_WWASP);
+    bitmap_free(IMAGE_GROUP_CARNAME_MTY);
+    bitmap_free(IMAGE_GROUP_CARNAME_MHURR);
+    bitmap_free(IMAGE_GROUP_CARNAME_CBEAR);
+    bitmap_free(IMAGE_GROUP_CARNAME_BBULL);
+    bitmap_free(IMAGE_GROUP_CARNAME_DARKS);
+    bitmap_free(IMAGE_GROUP_CARNAME_FATS);
+    bitmap_free(IMAGE_GROUP_CARNAME_SCARP);
+    bitmap_free(IMAGE_GROUP_CARNAME_PINKS);
+    bitmap_free(IMAGE_GROUP_CARNAME_MGULL);
+    bitmap_free(IMAGE_GROUP_CARNAME_SRAT);
+    bitmap_free(IMAGE_GROUP_CARNAME_SMOON);
+    bitmap_free(IMAGE_GROUP_CARNAME_PRABBIT);
+    bitmap_free(IMAGE_GROUP_CARNAME_GTAXI);
+    bitmap_free(IMAGE_GROUP_CARNAME_RROCK);
+    bitmap_free(IMAGE_GROUP_CARNAME_RAINP);
 }
 
 /* ==== customize_fzcar_sel_exit ==== */
@@ -2630,7 +2631,7 @@ void customize_shop_top_init(void) {
     fade_begin(1, 15, customize_disp_event_manager);
     customize_cleared_u32 = 0;
     customize_next_submode = -1;
-    bitmap_load(163);
+    bitmap_load(IMAGE_GROUP_SHOP);
     sound_bgm_play_new(sound_streams->bgm, 15);
     cmd_code_init(&customize_cmd_codes);
 }
@@ -2726,7 +2727,7 @@ void customize_shop_top_exit(void) {
             event_remove(customize_disp_event_id);
             customize_disp_event_id = -1;
         }
-        bitmap_free(0xa3);
+        bitmap_free(IMAGE_GROUP_SHOP);
     }
 }
 
@@ -2878,7 +2879,7 @@ void customize_item_shop_init(void) {
     if (customize_shop_item_count > 0 && customize_shop_items[customize_panel.index].kind == 1) {
         stage_load_select(customize_shop_items[customize_panel.index].content_id);
     }
-    bitmap_load(0xA3);
+    bitmap_load(IMAGE_GROUP_SHOP);
     customize_shop_purchase_done = 0;
 }
 
@@ -2984,7 +2985,7 @@ void customize_item_shop_exit(void) {
         customize_disp_event_id = -1;
     }
 
-    bitmap_free(0xa3);
+    bitmap_free(IMAGE_GROUP_SHOP);
 }
 
 /* ==== customize_group_parts_by_kind ==== */
@@ -3069,7 +3070,7 @@ void customize_shop_menu_init(void) {
             customize_panel.scroll--;
         }
     }
-    bitmap_load(0xA3);
+    bitmap_load(IMAGE_GROUP_SHOP);
     customize_shop_purchase_done = 0;
 }
 
@@ -3180,7 +3181,7 @@ void customize_shop_menu_exit(void) {
         customize_disp_event_id = -1;
     }
 
-    bitmap_free(163);
+    bitmap_free(IMAGE_GROUP_SHOP);
 }
 
 /* ==== customize_machine_name_init ==== */
@@ -3260,93 +3261,93 @@ void customize_get_visible_range(s16 *first, s16 *last, int row_count) {
 /* ==== customize_load_pilot_bitmaps ==== */
 
 void customize_load_pilot_bitmaps(void) {
-    bitmap_load(0x65);
-    bitmap_load(0x6d);
-    bitmap_load(0x80);
-    bitmap_load(0x58);
-    bitmap_load(0x69);
-    bitmap_load(0x75);
-    bitmap_load(0x64);
-    bitmap_load(0x74);
-    bitmap_load(0x63);
-    bitmap_load(0x6c);
-    bitmap_load(0x5a);
-    bitmap_load(0x6e);
-    bitmap_load(0x82);
-    bitmap_load(0x6b);
-    bitmap_load(0x79);
-    bitmap_load(0x68);
-    bitmap_load(0x6a);
-    bitmap_load(0x59);
-    bitmap_load(0x6f);
-    bitmap_load(0x57);
-    bitmap_load(0x72);
-    bitmap_load(0x7e);
-    bitmap_load(0x73);
-    bitmap_load(0x71);
-    bitmap_load(0x5b);
-    bitmap_load(0x81);
-    bitmap_load(0x62);
-    bitmap_load(0x7a);
-    bitmap_load(0x5d);
-    bitmap_load(0x7c);
-    bitmap_load(0x5c);
-    bitmap_load(0x61);
-    bitmap_load(0x60);
-    bitmap_load(0x5e);
-    bitmap_load(0x7f);
-    bitmap_load(0x5f);
-    bitmap_load(0x77);
-    bitmap_load(0x70);
-    bitmap_load(0x76);
-    bitmap_load(0x78);
-    bitmap_load(0x7d);
+    bitmap_load(IMAGE_GROUP_CHA_GAZELLE);
+    bitmap_load(IMAGE_GROUP_CHA_JODY);
+    bitmap_load(IMAGE_GROUP_CHA_STEWART);
+    bitmap_load(IMAGE_GROUP_CHA_BABA);
+    bitmap_load(IMAGE_GROUP_CHA_GOROH);
+    bitmap_load(IMAGE_GROUP_CHA_PICO);
+    bitmap_load(IMAGE_GROUP_CHA_FALCON);
+    bitmap_load(IMAGE_GROUP_CHA_OCTMAN);
+    bitmap_load(IMAGE_GROUP_CHA_EAD);
+    bitmap_load(IMAGE_GROUP_CHA_JAMES);
+    bitmap_load(IMAGE_GROUP_CHA_BILLY);
+    bitmap_load(IMAGE_GROUP_CHA_KATE);
+    bitmap_load(IMAGE_GROUP_CHA_ZODA);
+    bitmap_load(IMAGE_GROUP_CHA_JACK);
+    bitmap_load(IMAGE_GROUP_CHA_REX);
+    bitmap_load(IMAGE_GROUP_CHA_GORDON);
+    bitmap_load(IMAGE_GROUP_CHA_GUSTER);
+    bitmap_load(IMAGE_GROUP_CHA_BEASTMAN);
+    bitmap_load(IMAGE_GROUP_CHA_LEON);
+    bitmap_load(IMAGE_GROUP_CHA_ARROW);
+    bitmap_load(IMAGE_GROUP_CHA_MRS);
+    bitmap_load(IMAGE_GROUP_CHA_SHIO);
+    bitmap_load(IMAGE_GROUP_CHA_NEELSEN);
+    bitmap_load(IMAGE_GROUP_CHA_MICHAEL);
+    bitmap_load(IMAGE_GROUP_CHA_BLOOD);
+    bitmap_load(IMAGE_GROUP_CHA_TANAKA);
+    bitmap_load(IMAGE_GROUP_CHA_DRAQ);
+    bitmap_load(IMAGE_GROUP_CHA_ROGER);
+    bitmap_load(IMAGE_GROUP_CHA_CLASH);
+    bitmap_load(IMAGE_GROUP_CHA_SHADOW);
+    bitmap_load(IMAGE_GROUP_CHA_BOSS);
+    bitmap_load(IMAGE_GROUP_CHA_DON);
+    bitmap_load(IMAGE_GROUP_CHA_DIGIBOY);
+    bitmap_load(IMAGE_GROUP_CHA_DAI);
+    bitmap_load(IMAGE_GROUP_CHA_SPADE);
+    bitmap_load(IMAGE_GROUP_CHA_DAIGOROH);
+    bitmap_load(IMAGE_GROUP_CHA_PRISIA);
+    bitmap_load(IMAGE_GROUP_CHA_LILY);
+    bitmap_load(IMAGE_GROUP_CHA_PJ);
+    bitmap_load(IMAGE_GROUP_CHA_QQQ);
+    bitmap_load(IMAGE_GROUP_CHA_SHERLOCK);
 }
 
 /* ==== customize_free_pilot_bitmaps ==== */
 
 void customize_free_pilot_bitmaps(void) {
-    bitmap_free(0x65);
-    bitmap_free(0x6d);
-    bitmap_free(0x80);
-    bitmap_free(0x58);
-    bitmap_free(0x69);
-    bitmap_free(0x75);
-    bitmap_free(0x64);
-    bitmap_free(0x74);
-    bitmap_free(0x63);
-    bitmap_free(0x6c);
-    bitmap_free(0x5a);
-    bitmap_free(0x6e);
-    bitmap_free(0x82);
-    bitmap_free(0x6b);
-    bitmap_free(0x79);
-    bitmap_free(0x68);
-    bitmap_free(0x6a);
-    bitmap_free(0x59);
-    bitmap_free(0x6f);
-    bitmap_free(0x57);
-    bitmap_free(0x72);
-    bitmap_free(0x7e);
-    bitmap_free(0x73);
-    bitmap_free(0x71);
-    bitmap_free(0x5b);
-    bitmap_free(0x81);
-    bitmap_free(0x62);
-    bitmap_free(0x7a);
-    bitmap_free(0x5d);
-    bitmap_free(0x7c);
-    bitmap_free(0x5c);
-    bitmap_free(0x61);
-    bitmap_free(0x60);
-    bitmap_free(0x5e);
-    bitmap_free(0x7f);
-    bitmap_free(0x5f);
-    bitmap_free(0x77);
-    bitmap_free(0x70);
-    bitmap_free(0x76);
-    bitmap_free(0x78);
-    bitmap_free(0x7d);
+    bitmap_free(IMAGE_GROUP_CHA_GAZELLE);
+    bitmap_free(IMAGE_GROUP_CHA_JODY);
+    bitmap_free(IMAGE_GROUP_CHA_STEWART);
+    bitmap_free(IMAGE_GROUP_CHA_BABA);
+    bitmap_free(IMAGE_GROUP_CHA_GOROH);
+    bitmap_free(IMAGE_GROUP_CHA_PICO);
+    bitmap_free(IMAGE_GROUP_CHA_FALCON);
+    bitmap_free(IMAGE_GROUP_CHA_OCTMAN);
+    bitmap_free(IMAGE_GROUP_CHA_EAD);
+    bitmap_free(IMAGE_GROUP_CHA_JAMES);
+    bitmap_free(IMAGE_GROUP_CHA_BILLY);
+    bitmap_free(IMAGE_GROUP_CHA_KATE);
+    bitmap_free(IMAGE_GROUP_CHA_ZODA);
+    bitmap_free(IMAGE_GROUP_CHA_JACK);
+    bitmap_free(IMAGE_GROUP_CHA_REX);
+    bitmap_free(IMAGE_GROUP_CHA_GORDON);
+    bitmap_free(IMAGE_GROUP_CHA_GUSTER);
+    bitmap_free(IMAGE_GROUP_CHA_BEASTMAN);
+    bitmap_free(IMAGE_GROUP_CHA_LEON);
+    bitmap_free(IMAGE_GROUP_CHA_ARROW);
+    bitmap_free(IMAGE_GROUP_CHA_MRS);
+    bitmap_free(IMAGE_GROUP_CHA_SHIO);
+    bitmap_free(IMAGE_GROUP_CHA_NEELSEN);
+    bitmap_free(IMAGE_GROUP_CHA_MICHAEL);
+    bitmap_free(IMAGE_GROUP_CHA_BLOOD);
+    bitmap_free(IMAGE_GROUP_CHA_TANAKA);
+    bitmap_free(IMAGE_GROUP_CHA_DRAQ);
+    bitmap_free(IMAGE_GROUP_CHA_ROGER);
+    bitmap_free(IMAGE_GROUP_CHA_CLASH);
+    bitmap_free(IMAGE_GROUP_CHA_SHADOW);
+    bitmap_free(IMAGE_GROUP_CHA_BOSS);
+    bitmap_free(IMAGE_GROUP_CHA_DON);
+    bitmap_free(IMAGE_GROUP_CHA_DIGIBOY);
+    bitmap_free(IMAGE_GROUP_CHA_DAI);
+    bitmap_free(IMAGE_GROUP_CHA_SPADE);
+    bitmap_free(IMAGE_GROUP_CHA_DAIGOROH);
+    bitmap_free(IMAGE_GROUP_CHA_PRISIA);
+    bitmap_free(IMAGE_GROUP_CHA_LILY);
+    bitmap_free(IMAGE_GROUP_CHA_PJ);
+    bitmap_free(IMAGE_GROUP_CHA_QQQ);
+    bitmap_free(IMAGE_GROUP_CHA_SHERLOCK);
 }
 
 /* ==== customize_load_parts_cust_data ==== */
@@ -4166,48 +4167,48 @@ void customize_car_shop_menu_init(void) {
     }
 
     customize_next_submode = -1;
-    bitmap_load(0x4A);
-    bitmap_load(0x54);
-    bitmap_load(0x38);
-    bitmap_load(0x3E);
-    bitmap_load(0x37);
-    bitmap_load(0x55);
-    bitmap_load(0x30);
-    bitmap_load(0x35);
-    bitmap_load(0x3A);
-    bitmap_load(0x40);
-    bitmap_load(0x44);
-    bitmap_load(0x50);
-    bitmap_load(0x33);
-    bitmap_load(0x2E);
-    bitmap_load(0x31);
-    bitmap_load(0x4F);
-    bitmap_load(0x39);
-    bitmap_load(0x3D);
-    bitmap_load(0x4C);
-    bitmap_load(0x3F);
-    bitmap_load(0x48);
-    bitmap_load(0x52);
-    bitmap_load(0x45);
-    bitmap_load(0x53);
-    bitmap_load(0x3C);
-    bitmap_load(0x56);
-    bitmap_load(0x43);
-    bitmap_load(0x42);
-    bitmap_load(0x32);
-    bitmap_load(0x2F);
-    bitmap_load(0x34);
-    bitmap_load(0x36);
-    bitmap_load(0x4D);
-    bitmap_load(0x46);
-    bitmap_load(0x41);
-    bitmap_load(0x51);
-    bitmap_load(0x4E);
-    bitmap_load(0x47);
-    bitmap_load(0x3B);
-    bitmap_load(0x4B);
-    bitmap_load(0x49);
-    bitmap_load(0xA3);
+    bitmap_load(IMAGE_GROUP_CARNAME_RGAZE);
+    bitmap_load(IMAGE_GROUP_CARNAME_WCAT);
+    bitmap_load(IMAGE_GROUP_CARNAME_GFOX);
+    bitmap_load(IMAGE_GROUP_CARNAME_ITIGER);
+    bitmap_load(IMAGE_GROUP_CARNAME_FSTING);
+    bitmap_load(IMAGE_GROUP_CARNAME_WGOOSE);
+    bitmap_load(IMAGE_GROUP_CARNAME_BFALCON);
+    bitmap_load(IMAGE_GROUP_CARNAME_DCLAW);
+    bitmap_load(IMAGE_GROUP_CARNAME_GSTAR);
+    bitmap_load(IMAGE_GROUP_CARNAME_LWY);
+    bitmap_load(IMAGE_GROUP_CARNAME_MWOLF);
+    bitmap_load(IMAGE_GROUP_CARNAME_SPIRA);
+    bitmap_load(IMAGE_GROUP_CARNAME_DANC);
+    bitmap_load(IMAGE_GROUP_CARNAME_AROBIN);
+    bitmap_load(IMAGE_GROUP_CARNAME_BFANG);
+    bitmap_load(IMAGE_GROUP_CARNAME_SPHAN);
+    bitmap_load(IMAGE_GROUP_CARNAME_GPAN);
+    bitmap_load(IMAGE_GROUP_CARNAME_HSPEED);
+    bitmap_load(IMAGE_GROUP_CARNAME_SANG);
+    bitmap_load(IMAGE_GROUP_CARNAME_KMETE);
+    bitmap_load(IMAGE_GROUP_CARNAME_QMETE);
+    bitmap_load(IMAGE_GROUP_CARNAME_TNORI);
+    bitmap_load(IMAGE_GROUP_CARNAME_NTHUN);
+    bitmap_load(IMAGE_GROUP_CARNAME_WBOAR);
+    bitmap_load(IMAGE_GROUP_CARNAME_HHAWK);
+    bitmap_load(IMAGE_GROUP_CARNAME_WWASP);
+    bitmap_load(IMAGE_GROUP_CARNAME_MTY);
+    bitmap_load(IMAGE_GROUP_CARNAME_MHURR);
+    bitmap_load(IMAGE_GROUP_CARNAME_CBEAR);
+    bitmap_load(IMAGE_GROUP_CARNAME_BBULL);
+    bitmap_load(IMAGE_GROUP_CARNAME_DARKS);
+    bitmap_load(IMAGE_GROUP_CARNAME_FATS);
+    bitmap_load(IMAGE_GROUP_CARNAME_SCARP);
+    bitmap_load(IMAGE_GROUP_CARNAME_PINKS);
+    bitmap_load(IMAGE_GROUP_CARNAME_MGULL);
+    bitmap_load(IMAGE_GROUP_CARNAME_SRAT);
+    bitmap_load(IMAGE_GROUP_CARNAME_SMOON);
+    bitmap_load(IMAGE_GROUP_CARNAME_PRABBIT);
+    bitmap_load(IMAGE_GROUP_CARNAME_GTAXI);
+    bitmap_load(IMAGE_GROUP_CARNAME_RROCK);
+    bitmap_load(IMAGE_GROUP_CARNAME_RAINP);
+    bitmap_load(IMAGE_GROUP_SHOP);
     customize_shop_purchase_done = 0;
 }
 
@@ -4323,48 +4324,48 @@ void customize_car_shop_menu_exit(void) {
     }
     customize_free_car_models();
     customize_remove_disp_event();
-    bitmap_free(74);
-    bitmap_free(84);
-    bitmap_free(56);
-    bitmap_free(62);
-    bitmap_free(55);
-    bitmap_free(85);
-    bitmap_free(48);
-    bitmap_free(53);
-    bitmap_free(58);
-    bitmap_free(64);
-    bitmap_free(68);
-    bitmap_free(80);
-    bitmap_free(51);
-    bitmap_free(46);
-    bitmap_free(49);
-    bitmap_free(79);
-    bitmap_free(57);
-    bitmap_free(61);
-    bitmap_free(76);
-    bitmap_free(63);
-    bitmap_free(72);
-    bitmap_free(82);
-    bitmap_free(69);
-    bitmap_free(83);
-    bitmap_free(60);
-    bitmap_free(86);
-    bitmap_free(67);
-    bitmap_free(66);
-    bitmap_free(50);
-    bitmap_free(47);
-    bitmap_free(52);
-    bitmap_free(54);
-    bitmap_free(77);
-    bitmap_free(70);
-    bitmap_free(65);
-    bitmap_free(81);
-    bitmap_free(78);
-    bitmap_free(71);
-    bitmap_free(59);
-    bitmap_free(75);
-    bitmap_free(73);
-    bitmap_free(163);
+    bitmap_free(IMAGE_GROUP_CARNAME_RGAZE);
+    bitmap_free(IMAGE_GROUP_CARNAME_WCAT);
+    bitmap_free(IMAGE_GROUP_CARNAME_GFOX);
+    bitmap_free(IMAGE_GROUP_CARNAME_ITIGER);
+    bitmap_free(IMAGE_GROUP_CARNAME_FSTING);
+    bitmap_free(IMAGE_GROUP_CARNAME_WGOOSE);
+    bitmap_free(IMAGE_GROUP_CARNAME_BFALCON);
+    bitmap_free(IMAGE_GROUP_CARNAME_DCLAW);
+    bitmap_free(IMAGE_GROUP_CARNAME_GSTAR);
+    bitmap_free(IMAGE_GROUP_CARNAME_LWY);
+    bitmap_free(IMAGE_GROUP_CARNAME_MWOLF);
+    bitmap_free(IMAGE_GROUP_CARNAME_SPIRA);
+    bitmap_free(IMAGE_GROUP_CARNAME_DANC);
+    bitmap_free(IMAGE_GROUP_CARNAME_AROBIN);
+    bitmap_free(IMAGE_GROUP_CARNAME_BFANG);
+    bitmap_free(IMAGE_GROUP_CARNAME_SPHAN);
+    bitmap_free(IMAGE_GROUP_CARNAME_GPAN);
+    bitmap_free(IMAGE_GROUP_CARNAME_HSPEED);
+    bitmap_free(IMAGE_GROUP_CARNAME_SANG);
+    bitmap_free(IMAGE_GROUP_CARNAME_KMETE);
+    bitmap_free(IMAGE_GROUP_CARNAME_QMETE);
+    bitmap_free(IMAGE_GROUP_CARNAME_TNORI);
+    bitmap_free(IMAGE_GROUP_CARNAME_NTHUN);
+    bitmap_free(IMAGE_GROUP_CARNAME_WBOAR);
+    bitmap_free(IMAGE_GROUP_CARNAME_HHAWK);
+    bitmap_free(IMAGE_GROUP_CARNAME_WWASP);
+    bitmap_free(IMAGE_GROUP_CARNAME_MTY);
+    bitmap_free(IMAGE_GROUP_CARNAME_MHURR);
+    bitmap_free(IMAGE_GROUP_CARNAME_CBEAR);
+    bitmap_free(IMAGE_GROUP_CARNAME_BBULL);
+    bitmap_free(IMAGE_GROUP_CARNAME_DARKS);
+    bitmap_free(IMAGE_GROUP_CARNAME_FATS);
+    bitmap_free(IMAGE_GROUP_CARNAME_SCARP);
+    bitmap_free(IMAGE_GROUP_CARNAME_PINKS);
+    bitmap_free(IMAGE_GROUP_CARNAME_MGULL);
+    bitmap_free(IMAGE_GROUP_CARNAME_SRAT);
+    bitmap_free(IMAGE_GROUP_CARNAME_SMOON);
+    bitmap_free(IMAGE_GROUP_CARNAME_PRABBIT);
+    bitmap_free(IMAGE_GROUP_CARNAME_GTAXI);
+    bitmap_free(IMAGE_GROUP_CARNAME_RROCK);
+    bitmap_free(IMAGE_GROUP_CARNAME_RAINP);
+    bitmap_free(IMAGE_GROUP_SHOP);
 }
 
 void customize_remove_changed_part_emblems(MachineRecord *record, MachineRecord *saved) {

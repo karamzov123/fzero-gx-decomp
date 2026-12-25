@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/screen_rect.h"
 #include "game/float_constants.h"
 #include "dol/av.h"
@@ -609,7 +610,7 @@ void customize_draw_custom_car_spec(s16 id, s16 body, s16 cockpit, s16 booster, 
     TOOLKIT_B_LABEL(0x1B);
 
     packet = sprite_default_packet;
-    packet.image = 0x8903;
+    packet.image = BMP_GAR_DATA;
     packet.x = 320.0f;
     packet.y = 362.0f;
     packet.z = 200.0f;
@@ -635,7 +636,7 @@ void customize_draw_custom_car_spec(s16 id, s16 body, s16 cockpit, s16 booster, 
     TOOLKIT_B_WEIGHT(weight);
 
     icon = sprite_default_packet;
-    icon.image = 0x890F;
+    icon.image = BMP_GAR_CIRCLE;
     row = id / 6;
     col = id % 6;
     icon.x = 0.007843138f + col / 6.0f;
@@ -645,7 +646,7 @@ void customize_draw_custom_car_spec(s16 id, s16 body, s16 cockpit, s16 booster, 
     sprite_add_mask(&icon);
 
     packet = sprite_default_packet;
-    packet.image = 0xA000;
+    packet.image = BMP_SELFA_FACE;
     packet.flags = 10;
     sprite_set_cell_grid(0, 0, 0x78, 0x78, 6, 7);
     sprite_set_cell(&packet, packet.image, col, row);
@@ -664,7 +665,7 @@ void customize_draw_custom_car_spec(s16 id, s16 body, s16 cockpit, s16 booster, 
 
     {
         FontColor color1 = {0xFF, 0xFF, 0x00, 0x00};
-        sels_disp_param_graph(0x1FB, 0x16A, 100, &desc, 0x8906, color1, callback, 0.3f * alpha);
+        sels_disp_param_graph(0x1FB, 0x16A, 100, &desc, BMP_GAR_GRAPH, color1, callback, 0.3f * alpha);
     }
 }
 
@@ -725,19 +726,19 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
             font_set_alpha(alpha);
             font_printf(customize_get_message(0xF, language));
         }
-        toolkit_b_draw_bar_part(&packet, 0x891F, 320.0f, 362.0f, 200.0f, 0xF, alpha, callback);
-        toolkit_b_draw_bar_part(&packet, 0x891F, 320.0f, 362.0f, 200.0f, 0x8000D, alpha, callback);
-        toolkit_b_draw_bar_part(&packet, 0x891F, 320.0f, 362.0f, 200.0f, 0x100007, alpha, callback);
-        toolkit_b_draw_bar_part(&packet, 0x891F, 320.0f, 362.0f, 200.0f, 0x180005, alpha, callback);
-        toolkit_b_draw_bar_part(&packet, 0x890A, 320.0f, 334.0f, 100.0f, 6, alpha, callback);
+        toolkit_b_draw_bar_part(&packet, BMP_GAR_DATA_2, 320.0f, 362.0f, 200.0f, 0xF, alpha, callback);
+        toolkit_b_draw_bar_part(&packet, BMP_GAR_DATA_2, 320.0f, 362.0f, 200.0f, 0x8000D, alpha, callback);
+        toolkit_b_draw_bar_part(&packet, BMP_GAR_DATA_2, 320.0f, 362.0f, 200.0f, 0x100007, alpha, callback);
+        toolkit_b_draw_bar_part(&packet, BMP_GAR_DATA_2, 320.0f, 362.0f, 200.0f, 0x180005, alpha, callback);
+        toolkit_b_draw_bar_part(&packet, BMP_GAR_NO_DATA, 320.0f, 334.0f, 100.0f, 6, alpha, callback);
     } else {
         u32 images[41] = {
-            0x4A00, 0x5400, 0x3800, 0x3E00, 0x3700, 0x5500, 0x3000, 0x3500,
-            0x3A00, 0x4000, 0x4400, 0x5000, 0x3300, 0x2E00, 0x3100, 0x4F00,
-            0x3900, 0x3D00, 0x4C00, 0x3F00, 0x4800, 0x5200, 0x4500, 0x5300,
-            0x3C00, 0x5600, 0x4300, 0x4200, 0x3200, 0x2F00, 0x3400, 0x3600,
-            0x4D00, 0x4600, 0x4100, 0x5100, 0x4E00, 0x4700, 0x3B00, 0x4B00,
-            0x4900,
+            BMP_SEL_CARNAME_RGAZE, BMP_SEL_CARNAME_WCAT, BMP_SEL_CARNAME_GFOX, BMP_SEL_CARNAME_ITIGER, BMP_SEL_CARNAME_FSTING, BMP_SEL_CARNAME_WGOOSE, BMP_SEL_CARNAME_BFALCON, BMP_SEL_CARNAME_DCLAW,
+            BMP_SEL_CARNAME_GSTAR, BMP_SEL_CARNAME_LWY, BMP_SEL_CARNAME_MWOLF, BMP_SEL_CARNAME_SPIRA, BMP_SEL_CARNAME_DANC, BMP_SEL_CARNAME_AROBIN, BMP_SEL_CARNAME_BFANG, BMP_SEL_CARNAME_SPHAN,
+            BMP_SEL_CARNAME_GPAN, BMP_SEL_CARNAME_HSPEED, BMP_SEL_CARNAME_SANG, BMP_SEL_CARNAME_KMETE, BMP_SEL_CARNAME_QMETE, BMP_SEL_CARNAME_TNORI, BMP_SEL_CARNAME_NTHUN, BMP_SEL_CARNAME_WBOAR,
+            BMP_SEL_CARNAME_HHAWK, BMP_SEL_CARNAME_WWASP, BMP_SEL_CARNAME_MTY, BMP_SEL_CARNAME_MHURR, BMP_SEL_CARNAME_CBEAR, BMP_SEL_CARNAME_BBULL, BMP_SEL_CARNAME_DARKS, BMP_SEL_CARNAME_FATS,
+            BMP_SEL_CARNAME_SCARP, BMP_SEL_CARNAME_PINKS, BMP_SEL_CARNAME_MGULL, BMP_SEL_CARNAME_SRAT, BMP_SEL_CARNAME_SMOON, BMP_SEL_CARNAME_PRABBIT, BMP_SEL_CARNAME_GTAXI, BMP_SEL_CARNAME_RROCK,
+            BMP_SEL_CARNAME_RAINP,
         };
 
 #if VERSION != VERSION_JPN
@@ -818,7 +819,7 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
         font_set_pos(TOOLKIT_B_LABEL_X, 359.0f);
         TOOLKIT_B_LABEL(0x1B);
 
-        toolkit_b_draw_bar_part(&packet, 0x8903, 320.0f, 362.0f, 200.0f, 10, alpha, callback);
+        toolkit_b_draw_bar_part(&packet, BMP_GAR_DATA, 320.0f, 362.0f, 200.0f, 10, alpha, callback);
 
         font_reset();
         font_enable_shadow();
@@ -834,7 +835,7 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
         TOOLKIT_B_WEIGHT(weight);
 
         icon = sprite_default_packet;
-        icon.image = 0x890F;
+        icon.image = BMP_GAR_CIRCLE;
         col = id % 6;
         row = id / 6;
         icon.x = 0.007843138f + col / 6.0f;
@@ -844,7 +845,7 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
         sprite_add_mask(&icon);
 
         packet = sprite_default_packet;
-        packet.image = 0xA000;
+        packet.image = BMP_SELFA_FACE;
         packet.flags = 10;
         sprite_set_cell_grid(0, 0, 0x78, 0x78, 6, 7);
         sprite_set_cell(&packet, packet.image, col, row);
@@ -863,7 +864,7 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
 
         {
             FontColor color1 = {0xFF, 0xFF, 0x00, 0x00};
-            sels_disp_param_graph(0x1FB, 0x16A, 100, &desc, 0x8906, color1, callback, 0.3f * alpha);
+            sels_disp_param_graph(0x1FB, 0x16A, 100, &desc, BMP_GAR_GRAPH, color1, callback, 0.3f * alpha);
         }
     }
 }
@@ -935,7 +936,7 @@ void customize_draw_garage_menu(s16 kind) {
     customize_scissor_rect.height = height * scale;
 
     sprite = sprite_default_packet;
-    sprite.image = 0x8929;
+    sprite.image = BMP_GAR_WINDOW;
     sprite.x = 320.0f;
     sprite.y = 215.0f;
     sprite.z = 100.0f;
@@ -957,10 +958,10 @@ void customize_draw_garage_menu(s16 kind) {
 
     switch (kind) {
     case 0:
-        toolkit_b_setup_sprite(&sprite, 0x8920, 180.0f, 215.0f, 90.0f);
+        toolkit_b_setup_sprite(&sprite, BMP_GAR_DATA_WAKU, 180.0f, 215.0f, 90.0f);
         sprite_draw_nine_slice(&sprite, 240.0f, 44.0f, 8.0f, 8.0f);
 
-        toolkit_b_setup_sprite(&sprite, 0x8913, 180.0f, 215.0f, 89.9f);
+        toolkit_b_setup_sprite(&sprite, BMP_GAR_DATA_WAKU_LIGHT, 180.0f, 215.0f, 89.9f);
         sprite.alpha = 0.5f;
         if (customize_state.choice[customize_state.menu_level] == 0) {
             toolkit_b_pulse_color(&sprite);
@@ -969,10 +970,10 @@ void customize_draw_garage_menu(s16 kind) {
         }
         sprite_draw_nine_slice(&sprite, 240.0f, 44.0f, 7.0f, 7.0f);
 
-        toolkit_b_setup_sprite(&sprite, 0x8920, 460.0f, 215.0f, 90.0f);
+        toolkit_b_setup_sprite(&sprite, BMP_GAR_DATA_WAKU, 460.0f, 215.0f, 90.0f);
         sprite_draw_nine_slice(&sprite, 240.0f, 44.0f, 8.0f, 8.0f);
 
-        toolkit_b_setup_sprite(&sprite, 0x8913, 460.0f, 215.0f, 89.9f);
+        toolkit_b_setup_sprite(&sprite, BMP_GAR_DATA_WAKU_LIGHT, 460.0f, 215.0f, 89.9f);
         sprite.alpha = 0.5f;
         if (customize_state.choice[customize_state.menu_level] == 1) {
             toolkit_b_pulse_color(&sprite);
@@ -1029,13 +1030,13 @@ void customize_draw_garage_menu(s16 kind) {
         break;
     case 1:
     case 2:
-        toolkit_b_setup_sprite(&sprite, 0x8920, 100.0f, 216.0f, 90.0f);
+        toolkit_b_setup_sprite(&sprite, BMP_GAR_DATA_WAKU, 100.0f, 216.0f, 90.0f);
         if (kind == 2) {
             sprite.alpha = 0.2f;
         }
         sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
 
-        toolkit_b_setup_sprite(&sprite, 0x8913, 100.0f, 216.0f, 89.9f);
+        toolkit_b_setup_sprite(&sprite, BMP_GAR_DATA_WAKU_LIGHT, 100.0f, 216.0f, 89.9f);
         sprite.alpha = 0.5f;
         if (kind == 2) {
             sprite.alpha = 0.2f;
@@ -1047,13 +1048,13 @@ void customize_draw_garage_menu(s16 kind) {
         }
         sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
 
-        toolkit_b_setup_sprite(&sprite, 0x8920, 250.0f, 216.0f, 90.0f);
+        toolkit_b_setup_sprite(&sprite, BMP_GAR_DATA_WAKU, 250.0f, 216.0f, 90.0f);
         if (kind == 2) {
             sprite.alpha = 0.2f;
         }
         sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
 
-        toolkit_b_setup_sprite(&sprite, 0x8913, 250.0f, 216.0f, 89.9f);
+        toolkit_b_setup_sprite(&sprite, BMP_GAR_DATA_WAKU_LIGHT, 250.0f, 216.0f, 89.9f);
         sprite.alpha = 0.5f;
         if (kind == 2) {
             sprite.alpha = 0.2f;
@@ -1065,10 +1066,10 @@ void customize_draw_garage_menu(s16 kind) {
         }
         sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
 
-        toolkit_b_setup_sprite(&sprite, 0x8920, 400.0f, 216.0f, 90.0f);
+        toolkit_b_setup_sprite(&sprite, BMP_GAR_DATA_WAKU, 400.0f, 216.0f, 90.0f);
         sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
 
-        toolkit_b_setup_sprite(&sprite, 0x8913, 400.0f, 216.0f, 89.9f);
+        toolkit_b_setup_sprite(&sprite, BMP_GAR_DATA_WAKU_LIGHT, 400.0f, 216.0f, 89.9f);
         sprite.alpha = 0.5f;
         if (customize_state.choice[customize_state.menu_level] == 2) {
             toolkit_b_pulse_color(&sprite);
@@ -1077,10 +1078,10 @@ void customize_draw_garage_menu(s16 kind) {
         }
         sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
 
-        toolkit_b_setup_sprite(&sprite, 0x8920, 550.0f, 216.0f, 90.0f);
+        toolkit_b_setup_sprite(&sprite, BMP_GAR_DATA_WAKU, 550.0f, 216.0f, 90.0f);
         sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
 
-        toolkit_b_setup_sprite(&sprite, 0x8913, 550.0f, 216.0f, 89.9f);
+        toolkit_b_setup_sprite(&sprite, BMP_GAR_DATA_WAKU_LIGHT, 550.0f, 216.0f, 89.9f);
         sprite.alpha = 0.5f;
         if (customize_state.choice[customize_state.menu_level] == 3) {
             toolkit_b_pulse_color(&sprite);
@@ -1703,7 +1704,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
     customize_get_visible_range(&first, &last, 6);
 
     pkt = sprite_default_packet;
-    pkt.image = 0xA321;
+    pkt.image = BMP_SHOP_DATA_WAKU_2;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
@@ -1711,7 +1712,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
     sprite_draw_nine_slice_margins(&pkt, 547.0f, 173.0f, 7.0f, 7.0f, 23.0f, 7.0f);
     if (first > 0) {
         pkt = sprite_default_packet;
-        pkt.image = 0xA317;
+        pkt.image = BMP_SHOP_ARROW_GROW;
         pkt.x = 223.0f;
         pkt.y = 257.0f;
         pkt.z = 10.0f;
@@ -1727,7 +1728,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
     }
     if (last < customize_shop_part_count - 1) {
         pkt = sprite_default_packet;
-        pkt.image = 0xA317;
+        pkt.image = BMP_SHOP_ARROW_GROW;
         pkt.x = 223.0f;
         pkt.y = 395.0f;
         pkt.z = 10.0f;
@@ -1847,7 +1848,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
         }
         if (i == customize_panel.index) {
             pkt = sprite_default_packet;
-            pkt.image = 0xA31E;
+            pkt.image = BMP_SHOP_W;
             pkt.x = x - 271;
             pkt.y = scroll + (y - 51 + i * 20);
             pkt.z = 12.0f;
@@ -1861,7 +1862,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
         }
         if (is_new) {
             pkt = sprite_default_packet;
-            pkt.image = 0xA30B;
+            pkt.image = BMP_SHOP_NEW;
             pkt.x = x - 269;
             pkt.y = scroll + (y - 45 + i * 20);
             pkt.z = 10.0f;
@@ -1882,15 +1883,15 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
         pkt = sprite_default_packet;
         switch (kind) {
         case 0:
-            pkt.image = 0xA316;
+            pkt.image = BMP_SHOP_WAKU_Y;
             font_printf(customize_get_message(26, language));
             break;
         case 1:
-            pkt.image = 0xA314;
+            pkt.image = BMP_SHOP_WAKU_M;
             font_printf(customize_get_message(28, language));
             break;
         case 2:
-            pkt.image = 0xA313;
+            pkt.image = BMP_SHOP_WAKU_G;
             font_printf(customize_get_message(TOOLKIT_B_MSG_BOOSTER, language));
             break;
         }
@@ -1923,7 +1924,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
 
         if (owned) {
             pkt = sprite_default_packet;
-            pkt.image = 0xA30F;
+            pkt.image = BMP_SHOP_SOLDOUT;
             pkt.x = x + 233;
             pkt.y = scroll + (y - 39 + i * 20);
             pkt.z = 10.0f;
@@ -1932,7 +1933,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
             SprToBuf(&pkt);
         } else {
             pkt = sprite_default_packet;
-            pkt.image = 0xA302;
+            pkt.image = BMP_SHOP_CARD;
             pkt.x = x + 204;
             pkt.y = row_y = scroll + (y - 48 + i * 20);
             pkt.z = 10.0f;
@@ -1944,7 +1945,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
             cost = CLAMP_LOW_FIRST(cost, 0, 99);
             digit = cost / 10 % 10;
             pkt = sprite_default_packet;
-            pkt.image = 0xA31F;
+            pkt.image = BMP_SHOP_ASC_S;
             pkt.x = x + 236;
             pkt.y = row_y;
             pkt.z = 10.0f;
@@ -1955,7 +1956,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
             SprToBuf(&pkt);
 
             pkt = sprite_default_packet;
-            pkt.image = 0xA31F;
+            pkt.image = BMP_SHOP_ASC_S;
             pkt.x = x + 248;
             pkt.y = row_y;
             pkt.z = 10.0f;
@@ -1996,7 +1997,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
     customize_get_visible_range(&first, &last, 5);
 
     pkt = sprite_default_packet;
-    pkt.image = 0xA321;
+    pkt.image = BMP_SHOP_DATA_WAKU_2;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
@@ -2004,7 +2005,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
     sprite_draw_nine_slice_margins(&pkt, 547.0f, 153.0f, 7.0f, 7.0f, 23.0f, 7.0f);
     if (first > 0) {
         pkt = sprite_default_packet;
-        pkt.image = 0xA317;
+        pkt.image = BMP_SHOP_ARROW_GROW;
         pkt.x = 223.0f;
         pkt.y = 277.0f;
         pkt.z = 10.0f;
@@ -2020,7 +2021,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
     }
     if (last < customize_shop_item_count - 1) {
         pkt = sprite_default_packet;
-        pkt.image = 0xA317;
+        pkt.image = BMP_SHOP_ARROW_GROW;
         pkt.x = 223.0f;
         pkt.y = 395.0f;
         pkt.z = 10.0f;
@@ -2060,7 +2061,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
         }
         if (i == customize_panel.index) {
             pkt = sprite_default_packet;
-            pkt.image = 0xA31E;
+            pkt.image = BMP_SHOP_W;
             pkt.x = x - 271;
             pkt.y = scroll + (y - 40 + i * 20);
             pkt.z = 12.0f;
@@ -2075,7 +2076,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
         }
         if (is_new) {
             pkt = sprite_default_packet;
-            pkt.image = 0xA30B;
+            pkt.image = BMP_SHOP_NEW;
             pkt.x = x - 269;
             pkt.y = scroll + (y - 35 + i * 20);
             pkt.z = 10.0f;
@@ -2096,16 +2097,16 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
         pkt = sprite_default_packet;
         switch (kind) {
         case 0:
-            pkt.image = 0xA315;
+            pkt.image = BMP_SHOP_WAKU_R;
             break;
         case 1:
-            pkt.image = 0xA313;
+            pkt.image = BMP_SHOP_WAKU_G;
             break;
         case 2:
-            pkt.image = 0xA312;
+            pkt.image = BMP_SHOP_WAKU_B;
             break;
         case 3:
-            pkt.image = 0xA314;
+            pkt.image = BMP_SHOP_WAKU_M;
             break;
         }
         TOOLKIT_B_PRINT(game_progress_get_item_kind_name(kind, language, text), 73.0f);
@@ -2125,7 +2126,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
 
         if (owned) {
             pkt = sprite_default_packet;
-            pkt.image = 0xA30F;
+            pkt.image = BMP_SHOP_SOLDOUT;
             pkt.x = x + 233;
             pkt.y = scroll + (y - 29 + i * 20);
             pkt.z = 10.0f;
@@ -2134,7 +2135,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
             SprToBuf(&pkt);
         } else {
             pkt = sprite_default_packet;
-            pkt.image = 0xA302;
+            pkt.image = BMP_SHOP_CARD;
             pkt.x = x + 204;
             pkt.y = row_y = scroll + (y - 38 + i * 20);
             pkt.z = 10.0f;
@@ -2146,7 +2147,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
             cost = CLAMP_LOW_FIRST(cost, 0, 99);
             digit = cost / 10 % 10;
             pkt = sprite_default_packet;
-            pkt.image = 0xA31F;
+            pkt.image = BMP_SHOP_ASC_S;
             pkt.x = x + 236;
             pkt.y = row_y;
             pkt.z = 10.0f;
@@ -2157,7 +2158,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
             SprToBuf(&pkt);
 
             pkt = sprite_default_packet;
-            pkt.image = 0xA31F;
+            pkt.image = BMP_SHOP_ASC_S;
             pkt.x = x + 248;
             pkt.y = row_y;
             pkt.z = 10.0f;
@@ -2201,7 +2202,7 @@ void CD_PartsShopDisp(void *context) {
     SelS_DispSpriteBG();
     sels_disp_button_guide(TOOLKIT_B_MODE_A);
     pkt = sprite_default_packet;
-    pkt.image = 0xA310;
+    pkt.image = BMP_SHOP_TOP;
     pkt.x = 63.0f;
     pkt.y = 16.0f;
     pkt.z = 10.0f;
@@ -2219,7 +2220,7 @@ void customize_draw_scroll_bar(s16 x, s16 y, s16 z, f32 width, f32 height, f32 p
     bottom = height - 4.0f;
     travel = bottom - 24.0f;
     pkt = sprite_default_packet;
-    pkt.image = 0x8921;
+    pkt.image = BMP_GAR_DATA_WAKU_2;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
@@ -2227,7 +2228,7 @@ void customize_draw_scroll_bar(s16 x, s16 y, s16 z, f32 width, f32 height, f32 p
     sprite_draw_nine_slice_margins(&pkt, width, height, 7.0f, 7.0f, 23.0f, 7.0f);
     size = travel * CLAMP_LOW_FIRST(length, 0.0f, 1.0f);
     pkt = sprite_default_packet;
-    pkt.image = 0x8902;
+    pkt.image = BMP_GAR_CURSOR;
     pkt.x = x;
     offset = CLAMP_LOW_FIRST(24.0f + travel * CLAMP_LOW_FIRST(position, 0.0f, 1.0f), 24.0f + size / 2.0f, bottom - size / 2.0f);
     pkt.y = y + offset;
@@ -2248,7 +2249,7 @@ void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
         s16 labels[4] = {23, 24, 25, TOOLKIT_B_MSG(31)};
 
         pkt = sprite_default_packet;
-        pkt.image = 0x8904;
+        pkt.image = BMP_GAR_DATA_WAKU_4;
         pkt.x = x + i * step;
         pkt.y = y;
         pkt.z = z;
@@ -2259,7 +2260,7 @@ void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
         sprite_draw_nine_slice(&pkt, 127.0f, 40.0f, 8.0f, 8.0f);
         if (customize_panel.category == i) {
             pkt = sprite_default_packet;
-            pkt.image = 0x8913;
+            pkt.image = BMP_GAR_DATA_WAKU_LIGHT;
             pkt.x = x + i * step;
             pkt.y = y;
             pkt.z = z - 0.1f;
@@ -2399,7 +2400,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
     customize_scissor_rect.height = 127.0f * scale;
 
     pkt = sprite_default_packet;
-    pkt.image = 0x8921;
+    pkt.image = BMP_GAR_DATA_WAKU_2;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
@@ -2487,7 +2488,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
     customize_get_visible_range(&first, &last, 6);
     if (first > 0) {
         pkt = sprite_default_packet;
-        pkt.image = 0x890D;
+        pkt.image = BMP_GAR_ARROW_GROW;
         pkt.x = 181.0f;
         pkt.y = 152.0f;
         pkt.z = 10.0f;
@@ -2503,7 +2504,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
     }
     if (last < customize_panel.choices[customize_panel.category].count - 1) {
         pkt = sprite_default_packet;
-        pkt.image = 0x890D;
+        pkt.image = BMP_GAR_ARROW_GROW;
         pkt.x = 181.0f;
         pkt.y = 297.0f;
         pkt.z = 10.0f;
@@ -2525,7 +2526,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         grade = customize_part_infos[item].grade;
         if (item == customize_panel.parts[customize_panel.category].id) {
             pkt = sprite_default_packet;
-            pkt.image = 0x891E;
+            pkt.image = BMP_GAR_W;
             pkt.x = x - 137;
             pkt.y = scroll + (y - 57 + i * 23);
             pkt.z = 11.0f;
@@ -2583,7 +2584,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     f32 ratio;
 
     pkt = sprite_default_packet;
-    pkt.image = 0x8919;
+    pkt.image = BMP_GAR_PILOT_BASE;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
@@ -2595,7 +2596,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     pkt.scale_y *= scale;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8919;
+    pkt.image = BMP_GAR_PILOT_BASE;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
@@ -2607,7 +2608,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     pkt.scale_y *= scale;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8919;
+    pkt.image = BMP_GAR_PILOT_BASE;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
@@ -2619,7 +2620,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     pkt.scale_y *= scale;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8919;
+    pkt.image = BMP_GAR_PILOT_BASE;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
@@ -2656,7 +2657,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
 
     number = car == CAR_DARKS ? 0 : car > 30 ? car : car + 1;
     pkt = sprite_default_packet;
-    pkt.image = 0x891A;
+    pkt.image = BMP_GAR_PILOT_NUM;
     pkt.x = x - 37.0f * scale;
     pkt.y = y - 74.0f * scale;
     pkt.z = z;
@@ -2673,7 +2674,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
 
     number = car == CAR_DARKS ? 0 : car > 30 ? car : car + 1;
     pkt = sprite_default_packet;
-    pkt.image = 0x891A;
+    pkt.image = BMP_GAR_PILOT_NUM;
     pkt.x = x - 26.0f * scale;
     pkt.y = y - 74.0f * scale;
     pkt.z = z;
@@ -2791,7 +2792,7 @@ void CD_PartsSelDisp(void *context) {
         SelS_DispPolygonBG((void *)1);
         if (!((customize_state.status & 0x80000000) && (customize_state.status & 0x01000000))) {
             packet = sprite_default_packet;
-            packet.image = 0x890D;
+            packet.image = BMP_GAR_ARROW_GROW;
             packet.x = 320.0f;
             packet.y = 122.0f;
             packet.z = 200.0f;
@@ -2806,7 +2807,7 @@ void CD_PartsSelDisp(void *context) {
             SprToBuf(&packet);
 
             packet = sprite_default_packet;
-            packet.image = 0x890D;
+            packet.image = BMP_GAR_ARROW_GROW;
             packet.x = 320.0f;
             packet.y = 304.0f;
             packet.z = 200.0f;
@@ -2821,7 +2822,7 @@ void CD_PartsSelDisp(void *context) {
             SprToBuf(&packet);
 
             packet = sprite_default_packet;
-            packet.image = 0x8900;
+            packet.image = BMP_GAR_ARROW;
             packet.x = 40.0f;
             packet.y = 216.0f;
             packet.z = 200.0f;
@@ -2836,7 +2837,7 @@ void CD_PartsSelDisp(void *context) {
             SprToBuf(&packet);
 
             packet = sprite_default_packet;
-            packet.image = 0x8900;
+            packet.image = BMP_GAR_ARROW;
             packet.x = 600.0f;
             packet.y = 216.0f;
             packet.z = 200.0f;
@@ -3016,7 +3017,7 @@ void CD_PartsSelDisp(void *context) {
         sels_disp_button_guide(TOOLKIT_B_MODE_A);
     }
     packet = sprite_default_packet;
-    packet.image = 0x890C;
+    packet.image = BMP_GAR_TOP;
     packet.x = 95.0f;
     packet.y = 16.0f;
     packet.z = 10.0f;
@@ -3060,7 +3061,7 @@ void customize_draw_color_sliders(s16 x, s16 y, s16 z) {
     color = customize_panel.parts[customize_panel.category].colors[customize_panel.sel[customize_panel.category]];
 
     pkt = sprite_default_packet;
-    pkt.image = 0x8904;
+    pkt.image = BMP_GAR_DATA_WAKU_4;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
@@ -3068,7 +3069,7 @@ void customize_draw_color_sliders(s16 x, s16 y, s16 z) {
     sprite_draw_nine_slice_margins(&pkt, 278.0f, 116.0f, 8.0f, 8.0f, 30.0f, 8.0f);
 
     pkt = sprite_default_packet;
-    pkt.image = 0x8910;
+    pkt.image = BMP_GAR_COLORCHANGE;
     pkt.x = 34.0f;
     pkt.y = 195.0f;
     pkt.z = z - 10;
@@ -3076,7 +3077,7 @@ void customize_draw_color_sliders(s16 x, s16 y, s16 z) {
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = 0x8912;
+    pkt.image = BMP_GAR_DATA_WAKU_3;
     pkt.x = 270.0f;
     pkt.y = 202.0f;
     pkt.z = front;
@@ -3085,7 +3086,7 @@ void customize_draw_color_sliders(s16 x, s16 y, s16 z) {
 
     pkt = sprite_default_packet;
     back = 1.0f + front;
-    pkt.image = 0x12;
+    pkt.image = BMP_WHITE_MASK8X8;
     pkt.x = 270.0f;
     pkt.y = 202.0f;
     pkt.z = back;
@@ -3100,7 +3101,7 @@ void customize_draw_color_sliders(s16 x, s16 y, s16 z) {
         s16 names[3] = {TOOLKIT_B_MSG(35), TOOLKIT_B_MSG(36), TOOLKIT_B_MSG(37)};
 
         pkt = sprite_default_packet;
-        pkt.image = 0x8912;
+        pkt.image = BMP_GAR_DATA_WAKU_3;
         pkt.x = 204.0f;
         pkt.y = i * 24 + 238;
         pkt.z = front;
@@ -3108,7 +3109,7 @@ void customize_draw_color_sliders(s16 x, s16 y, s16 z) {
         sprite_draw_nine_slice(&pkt, 172.0f, 12.0f, 3.0f, 3.0f);
 
         pkt = sprite_default_packet;
-        pkt.image = 0x12;
+        pkt.image = BMP_WHITE_MASK8X8;
         pkt.x = 204.0f;
         pkt.y = i * 24 + 238;
         pkt.z = back;
@@ -3156,7 +3157,7 @@ void customize_draw_color_sliders(s16 x, s16 y, s16 z) {
         font_printf(" %3d\n", level);
 
         pkt = sprite_default_packet;
-        pkt.image = 0x8911;
+        pkt.image = BMP_GAR_CURSOR_2;
         pkt.x = 117.0f + 166.0f * level / 255.0f;
         pkt.y = i * 24 + 244;
         pkt.z = front;
@@ -3165,7 +3166,7 @@ void customize_draw_color_sliders(s16 x, s16 y, s16 z) {
 
         if (i == customize_panel.channel) {
             pkt = sprite_default_packet;
-            pkt.image = 0x891E;
+            pkt.image = BMP_GAR_W;
             pkt.x = 29.0f;
             pkt.y = i * 24 + 228;
             pkt.z = z - 1;
@@ -3211,7 +3212,7 @@ void CD_ColChgDisp(void *context) {
     weight = customize_part_infos[item].weight;
     grade = customize_part_infos[item].grade;
     pkt = sprite_default_packet;
-    pkt.image = 0x8904;
+    pkt.image = BMP_GAR_DATA_WAKU_4;
     pkt.x = 27.0f;
     pkt.y = 122.0f;
     pkt.z = 200.0f;
@@ -3327,7 +3328,7 @@ void CD_ColChgDisp(void *context) {
 
     customize_draw_color_sliders(166, 248, 200);
     pkt = sprite_default_packet;
-    pkt.image = 0x890C;
+    pkt.image = BMP_GAR_TOP;
     pkt.x = 95.0f;
     pkt.y = 16.0f;
     pkt.z = 10.0f;
@@ -3361,7 +3362,7 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
 
     if (unavailable) {
         pkt = sprite_default_packet;
-        pkt.image = 0xA324;
+        pkt.image = BMP_SHOP_QUESTION;
         pkt.x = x;
         pkt.y = y - 10;
         pkt.z = z + 1;
@@ -3376,7 +3377,7 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
         cost = CLAMP_LOW_FIRST(cost, 0, 99);
 
         pkt = sprite_default_packet;
-        pkt.image = 0xA302;
+        pkt.image = BMP_SHOP_CARD;
         pkt.x = x - 27;
         pkt.y = y + 16;
         pkt.z = z + 1;
@@ -3390,7 +3391,7 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
 
         digit = cost / 10 % 10;
         pkt = sprite_default_packet;
-        pkt.image = 0xA31F;
+        pkt.image = BMP_SHOP_ASC_S;
         pkt.x = x + 3;
         pkt.y = y + 16;
         pkt.z = z + 1;
@@ -3405,7 +3406,7 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
 
         cost = cost % 10;
         pkt = sprite_default_packet;
-        pkt.image = 0xA31F;
+        pkt.image = BMP_SHOP_ASC_S;
         pkt.x = x + 15;
         pkt.y = y + 16;
         pkt.z = z + 1;
@@ -3421,7 +3422,7 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
 
     if (is_new) {
         pkt = sprite_default_packet;
-        pkt.image = 0xA30C;
+        pkt.image = BMP_SHOP_NEW_LIGHT;
         pkt.x = x;
         pkt.y = y - 10;
         pkt.z = z + 1;
@@ -3437,7 +3438,7 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
         SprToBuf(&pkt);
 
         pkt = sprite_default_packet;
-        pkt.image = 0xA30B;
+        pkt.image = BMP_SHOP_NEW;
         pkt.x = x;
         pkt.y = y - 10;
         pkt.z = back;
@@ -3452,7 +3453,7 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
 
     if (owned) {
         pkt = sprite_default_packet;
-        pkt.image = 0xA30F;
+        pkt.image = BMP_SHOP_SOLDOUT;
         pkt.x = x;
         pkt.y = y - 10;
         pkt.z = back;
@@ -3467,10 +3468,10 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
 
     if (left) {
         pkt = sprite_default_packet;
-        pkt.image = 0xA323;
+        pkt.image = BMP_SHOP_DATA_WAKU_C;
         pkt.x = x - 26;
         if (left > 1) {
-            pkt.image = 0xA322;
+            pkt.image = BMP_SHOP_DATA_WAKU_A;
             pkt.x = x - 28;
         }
         pkt.y = y - 36;
@@ -3486,10 +3487,10 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
 
     if (right) {
         pkt = sprite_default_packet;
-        pkt.image = 0xA323;
+        pkt.image = BMP_SHOP_DATA_WAKU_C;
         pkt.x = x + 26;
         if (right > 1) {
-            pkt.image = 0xA322;
+            pkt.image = BMP_SHOP_DATA_WAKU_A;
             pkt.x = x + 28;
         }
         pkt.y = y - 36;
@@ -3633,7 +3634,7 @@ void CD_CarShopDisp(void *context) {
     SelS_DispSpriteBG();
     sels_disp_button_guide(TOOLKIT_B_MODE_A);
     pkt = sprite_default_packet;
-    pkt.image = 0xA310;
+    pkt.image = BMP_SHOP_TOP;
     pkt.x = 63.0f;
     pkt.y = 16.0f;
     pkt.z = 10.0f;
@@ -3646,14 +3647,14 @@ void CD_CarShopDisp(void *context) {
     customize_get_visible_range(&first, &last, 3);
     if (first > 0 || ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end < 0)) {
         pkt = sprite_default_packet;
-        pkt.image = 0xA30D;
+        pkt.image = BMP_SHOP_NEXT;
         pkt.x = 320.0f;
         pkt.y = 69.0f;
         pkt.z = 85.0f;
         pkt.scale_x = pkt.scale_y = 1.0f;
         pkt.alpha = 1.0f;
         pkt.flags = 10;
-        sprite_set_image_rect(&pkt, 0xA30D, 0, 0, 20, 12);
+        sprite_set_image_rect(&pkt, BMP_SHOP_NEXT, 0, 0, 20, 12);
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end < 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
@@ -3664,14 +3665,14 @@ void CD_CarShopDisp(void *context) {
     }
     if (last < last_row || ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end > 0)) {
         pkt = sprite_default_packet;
-        pkt.image = 0xA30D;
+        pkt.image = BMP_SHOP_NEXT;
         pkt.x = 320.0f;
         pkt.y = 309.0f;
         pkt.z = 85.0f;
         pkt.scale_x = pkt.scale_y = 1.0f;
         pkt.alpha = 1.0f;
         pkt.flags = 10;
-        sprite_set_image_rect(&pkt, 0xA30D, 20, 0, 20, 12);
+        sprite_set_image_rect(&pkt, BMP_SHOP_NEXT, 20, 0, 20, 12);
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end > 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
@@ -3689,12 +3690,12 @@ void CD_CarShopDisp(void *context) {
             unavailable = (customize_car_map_cells[i][col].flags & 0x80000000) ? 1 : 0;
             owned = (customize_car_map_cells[i][col].flags & 0x08000000) ? 1 : 0;
             is_new = game_progress_is_car_new(id);
-            icon = 0xA305;
+            icon = BMP_SHOP_DATA_WAKU_B;
             if (owned == 1) {
                 is_new = 0;
             }
             if (car_get_kind_flags(id) & 0x10000000) {
-                icon = 0xA306;
+                icon = BMP_SHOP_DATA_WAKU_B_2;
             }
             if (id != -1 && !(customize_car_map_cells[i][col].flags & 0x40000000)) {
                 x = 74 + col * 82;
@@ -3711,7 +3712,7 @@ void CD_CarShopDisp(void *context) {
                 }
                 customize_draw_car_shop_cell(x, y + offset, 90, car_get_cost(id), id, unavailable, is_new, owned, icon, left, right);
                 if (id == customize_cursor_car) {
-                    customize_draw_selector(x, y - 10 + offset, 81, 0xA30E);
+                    customize_draw_selector(x, y - 10 + offset, 81, BMP_SHOP_SELECTOR);
                 }
             }
         }
@@ -3742,7 +3743,7 @@ void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavail
 
     if (unavailable) {
         pkt = sprite_default_packet;
-        pkt.image = 0x892A;
+        pkt.image = BMP_GAR_QUESTION;
         pkt.x = x;
         pkt.y = y;
         pkt.z = z + 1;
@@ -3757,7 +3758,7 @@ void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavail
 
     if (is_new) {
         pkt = sprite_default_packet;
-        pkt.image = 0x8908;
+        pkt.image = BMP_GAR_NEW_LIGHT;
         pkt.x = x;
         pkt.y = y;
         pkt.z = z + 1;
@@ -3772,7 +3773,7 @@ void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavail
         SprToBuf(&pkt);
 
         pkt = sprite_default_packet;
-        pkt.image = 0x8907;
+        pkt.image = BMP_GAR_NEW;
         pkt.x = x;
         pkt.y = y;
         pkt.z = back;
@@ -3787,10 +3788,10 @@ void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavail
 
     if (left) {
         pkt = sprite_default_packet;
-        pkt.image = 0x8923;
+        pkt.image = BMP_GAR_DATA_WAKU_C;
         pkt.x = x - 26;
         if (left > 1) {
-            pkt.image = 0x8922;
+            pkt.image = BMP_GAR_DATA_WAKU_A;
             pkt.x = x - 28;
         }
         pkt.y = y - 36;
@@ -3806,10 +3807,10 @@ void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavail
 
     if (right) {
         pkt = sprite_default_packet;
-        pkt.image = 0x8923;
+        pkt.image = BMP_GAR_DATA_WAKU_C;
         pkt.x = x + 26;
         if (right > 1) {
-            pkt.image = 0x8922;
+            pkt.image = BMP_GAR_DATA_WAKU_A;
             pkt.x = x + 28;
         }
         pkt.y = y - 36;
@@ -3889,7 +3890,7 @@ void CD_FZCarSelDisp(void *context) {
     sels_disp_button_guide(TOOLKIT_B_MODE_B);
     sels_disp_message_bar_full(customize_get_message(TOOLKIT_B_MSG(42), customize_state.language));
     pkt = sprite_default_packet;
-    pkt.image = 0x890C;
+    pkt.image = BMP_GAR_TOP;
     pkt.x = 95.0f;
     pkt.y = 16.0f;
     pkt.z = 10.0f;
@@ -3902,14 +3903,14 @@ void CD_FZCarSelDisp(void *context) {
     customize_get_visible_range(&first, &last, 3);
     if (first > 0 || ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end < 0)) {
         pkt = sprite_default_packet;
-        pkt.image = 0x8909;
+        pkt.image = BMP_GAR_NEXT;
         pkt.x = 320.0f;
         pkt.y = 69.0f;
         pkt.z = 85.0f;
         pkt.scale_x = pkt.scale_y = 1.0f;
         pkt.alpha = 1.0f;
         pkt.flags = 10;
-        sprite_set_image_rect(&pkt, 0x8909, 0, 0, 20, 12);
+        sprite_set_image_rect(&pkt, BMP_GAR_NEXT, 0, 0, 20, 12);
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end < 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
@@ -3920,14 +3921,14 @@ void CD_FZCarSelDisp(void *context) {
     }
     if (last < last_row || ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end > 0)) {
         pkt = sprite_default_packet;
-        pkt.image = 0x8909;
+        pkt.image = BMP_GAR_NEXT;
         pkt.x = 320.0f;
         pkt.y = 309.0f;
         pkt.z = 85.0f;
         pkt.scale_x = pkt.scale_y = 1.0f;
         pkt.alpha = 1.0f;
         pkt.flags = 10;
-        sprite_set_image_rect(&pkt, 0x8909, 20, 0, 20, 12);
+        sprite_set_image_rect(&pkt, BMP_GAR_NEXT, 20, 0, 20, 12);
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end > 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
@@ -3955,9 +3956,9 @@ void CD_FZCarSelDisp(void *context) {
                 } else {
                     right = 1;
                 }
-                customize_draw_car_select_cell(x, y + offset, 90, id, unavailable, 0, 0x8905, left, right);
+                customize_draw_car_select_cell(x, y + offset, 90, id, unavailable, 0, BMP_GAR_DATA_WAKU_B, left, right);
                 if (id == customize_cursor_car) {
-                    customize_draw_selector(x, y + offset, 81, 0x890B);
+                    customize_draw_selector(x, y + offset, 81, BMP_GAR_SELECTOR);
                 }
             }
         }
@@ -4032,7 +4033,7 @@ void CD_SaveNoSel(void *context) {
     }
 
     pkt = sprite_default_packet;
-    pkt.image = 0x890C;
+    pkt.image = BMP_GAR_TOP;
     pkt.x = 95.0f;
     pkt.y = 16.0f;
     pkt.z = 10.0f;
@@ -4067,14 +4068,14 @@ void customize_draw_tickets(s16 x, s16 y, s16 z, s16 step, s32 amount) {
     customize_shown_tickets = MAX(customize_shown_tickets - 1, amount);
 
     pkt = sprite_default_packet;
-    pkt.image = 0xA302;
+    pkt.image = BMP_SHOP_CARD;
     pkt.x = x - 50;
     pkt.y = y;
     pkt.z = z - 1;
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = 0xA311;
+    pkt.image = BMP_SHOP_TOP_WAKU;
     pkt.x = x - 63;
     pkt.y = y - 15;
     pkt.z = z;
@@ -4082,7 +4083,7 @@ void customize_draw_tickets(s16 x, s16 y, s16 z, s16 step, s32 amount) {
 
     digit = customize_shown_tickets % 10;
     pkt = sprite_default_packet;
-    pkt.image = 0xA300;
+    pkt.image = BMP_SHOP_ASC;
     pkt.x = x + step * 3 + 3;
     pkt.y = y;
     pkt.z = z - 2;
@@ -4092,7 +4093,7 @@ void customize_draw_tickets(s16 x, s16 y, s16 z, s16 step, s32 amount) {
 
     digit = customize_shown_tickets / 10 % 10;
     pkt = sprite_default_packet;
-    pkt.image = 0xA300;
+    pkt.image = BMP_SHOP_ASC;
     pkt.x = x + step * 2 + 3;
     pkt.y = y;
     pkt.z = z - 2;
@@ -4102,7 +4103,7 @@ void customize_draw_tickets(s16 x, s16 y, s16 z, s16 step, s32 amount) {
 
     digit = customize_shown_tickets / 100 % 10;
     pkt = sprite_default_packet;
-    pkt.image = 0xA300;
+    pkt.image = BMP_SHOP_ASC;
     pkt.x = x + step + 3;
     pkt.y = y;
     pkt.z = z - 2;
@@ -4112,7 +4113,7 @@ void customize_draw_tickets(s16 x, s16 y, s16 z, s16 step, s32 amount) {
 
     digit = customize_shown_tickets / 1000 % 10;
     pkt = sprite_default_packet;
-    pkt.image = 0xA300;
+    pkt.image = BMP_SHOP_ASC;
     pkt.x = x + 3;
     pkt.y = y;
     pkt.z = z - 2;
@@ -4122,7 +4123,7 @@ void customize_draw_tickets(s16 x, s16 y, s16 z, s16 step, s32 amount) {
 
     digit = customize_shown_tickets / 10000 % 10;
     pkt = sprite_default_packet;
-    pkt.image = 0xA300;
+    pkt.image = BMP_SHOP_ASC;
     pkt.x = x - step + 3;
     pkt.y = y;
     pkt.z = z - 2;
@@ -4152,7 +4153,7 @@ void CD_ShopTopDisp(void *context) {
 
     language = customize_state.language;
     sprite = sprite_default_packet;
-    sprite.image = 0xA310;
+    sprite.image = BMP_SHOP_TOP;
     sprite.x = 63.0f;
     sprite.y = 17.0f;
     sprite.z = 10.0f;
@@ -4160,12 +4161,12 @@ void CD_ShopTopDisp(void *context) {
     customize_draw_tickets(552, 25, 5, 15, game_progress.tickets);
     for (i = 0; i < 3; i++) {
         s32 selected = customize_shop_top_choice == i ? 1 : 0;
-        u32 icons[3] = {0xA309, 0xA307, 0xA308};
-        u32 titles[3] = {0xA31C, 0xA318, 0xA31A};
-        u32 glows[3] = {0xA31D, 0xA319, 0xA31B};
+        u32 icons[3] = {BMP_SHOP_ICON_MACHINE, BMP_SHOP_ICON_CUSTOM, BMP_SHOP_ICON_ITEM};
+        u32 titles[3] = {BMP_SHOP_MACHINE, BMP_SHOP_CUSTOM, BMP_SHOP_ITEM};
+        u32 glows[3] = {BMP_SHOP_MACHINE_B, BMP_SHOP_CUSTOM_B, BMP_SHOP_ITEM_B};
 
         frame = sprite_default_packet;
-        frame.image = 0xA31E;
+        frame.image = BMP_SHOP_W;
         frame.x = 317.0f;
         frame.y = (s16)(138 + i * 98);
         frame.z = 200.0f;
@@ -4174,7 +4175,7 @@ void CD_ShopTopDisp(void *context) {
         SprToBuf(&frame);
 
         frame = sprite_default_packet;
-        frame.image = 0xA30A;
+        frame.image = BMP_SHOP_MODE_WAKU;
         frame.x = 317.0f;
         frame.y = (s16)(138 + i * 98);
         frame.z = 199.0f;
@@ -4182,7 +4183,7 @@ void CD_ShopTopDisp(void *context) {
         sprite_draw_nine_slice_tiled(&frame, 30, 28, 460, 84);
 
         sprite = sprite_default_packet;
-        sprite.image = 0xA320;
+        sprite.image = BMP_SHOP_DATA_WAKU;
         sprite.x = 131.0f;
         sprite.y = 112 + i * 98;
         sprite.z = 190.0f;
@@ -4275,7 +4276,7 @@ void CD_ItemShopDisp(void *context) {
     SelS_DispSpriteBG();
     sels_disp_button_guide(TOOLKIT_B_MODE_A);
     pkt = sprite_default_packet;
-    pkt.image = 0xA310;
+    pkt.image = BMP_SHOP_TOP;
     pkt.x = 63.0f;
     pkt.y = 16.0f;
     pkt.z = 10.0f;
@@ -4331,7 +4332,7 @@ void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected) {
         return;
     }
     pkt = sprite_default_packet;
-    pkt.image = 18;
+    pkt.image = BMP_WHITE_MASK8X8;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
@@ -4349,7 +4350,7 @@ void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = 0xA109;
+    pkt.image = BMP_SELGF_MODE_WAKU;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z - 1;
@@ -4359,16 +4360,16 @@ void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     pkt = sprite_default_packet;
     switch (item) {
     case 0:
-        pkt.image = 0x8506;
+        pkt.image = BMP_CUS_ASC_GARAGE;
         break;
     case 1:
-        pkt.image = 0x8504;
+        pkt.image = BMP_CUS_ASC_EMBLEM;
         break;
     case 2:
-        pkt.image = 0x8508;
+        pkt.image = BMP_CUS_ASC_SHOP;
         break;
     default:
-        pkt.image = 0x8506;
+        pkt.image = BMP_CUS_ASC_GARAGE;
         break;
     }
     pkt.x = left + 90;
@@ -4380,16 +4381,16 @@ void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     pkt = sprite_default_packet;
     switch (item) {
     case 0:
-        pkt.image = 0x8507;
+        pkt.image = BMP_CUS_ASC_GARAGE_S;
         break;
     case 1:
-        pkt.image = 0x8505;
+        pkt.image = BMP_CUS_ASC_EMBLEM_S;
         break;
     case 2:
-        pkt.image = 0x8509;
+        pkt.image = BMP_CUS_ASC_SHOP_S;
         break;
     default:
-        pkt.image = 0x8507;
+        pkt.image = BMP_CUS_ASC_GARAGE_S;
         break;
     }
     pkt.x = left + 90;
@@ -4431,16 +4432,16 @@ void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     pkt = sprite_default_packet;
     switch (item) {
     case 0:
-        pkt.image = 0x8501;
+        pkt.image = BMP_CUS_ICON_GARAGE;
         break;
     case 1:
-        pkt.image = 0x8500;
+        pkt.image = BMP_CUS_ICON_EMBLEM;
         break;
     case 2:
-        pkt.image = 0x8502;
+        pkt.image = BMP_CUS_ICON_SHOP;
         break;
     default:
-        pkt.image = 0x8501;
+        pkt.image = BMP_CUS_ICON_GARAGE;
         break;
     }
     pkt.x = left + 90;
@@ -4450,7 +4451,7 @@ void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = 12;
+    pkt.image = BMP_COM_WAKU;
     pkt.x = left + 90;
     pkt.y = top + 154;
     pkt.z = z - 2;
@@ -4471,7 +4472,7 @@ void CustomizeMemcardDisp(void *context) {
     SelS_DispSpriteBG();
     sels_disp_button_guide(0);
     packet = sprite_default_packet;
-    packet.image = 0x8503;
+    packet.image = BMP_CUS_TOP_CUSTOMIZE;
     packet.x = 167.0f;
     packet.y = 38.0f;
     packet.z = 10.0f;
@@ -4509,7 +4510,7 @@ void CustomizeTopDisp(void *context) {
     SelS_DispSpriteBG();
     sels_disp_button_guide(TOOLKIT_B_MODE_A);
     pkt = sprite_default_packet;
-    pkt.image = 0x8503;
+    pkt.image = BMP_CUS_TOP_CUSTOMIZE;
     pkt.x = 167.0f;
     pkt.y = 38.0f;
     pkt.z = 10.0f;

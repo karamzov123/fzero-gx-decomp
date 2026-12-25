@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "dol/av.h"
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/_prolog_d_api.h"
@@ -358,7 +359,7 @@ void option_name_entry_fixed_letter_task(struct NameEntryLetter *letter)
             font_set_scale(scale_d, scale_d);
         }
         packet = sprite_default_packet;
-        packet.image = 0x8F09;
+        packet.image = BMP_NAME_POINT;
         packet.x = p->x;
         packet.y = p->y;
         packet.z = 0.13f;
@@ -539,7 +540,7 @@ void option_name_entry_line_task(NameEntryLine *line) {
     while (mark != NULL) {
         offset = (mark - text) / 2 - (strlen(text) - 1) / 4;
         packet = sprite_default_packet;
-        packet.image = 0x8F0E;
+        packet.image = BMP_NAME_END_LIGHT;
         packet.x = line->offset_x + 320 + offset * line->glyph_size;
         if (PPC_ABS(offset) > 0) {
             sign = 1;
@@ -850,7 +851,7 @@ void option_name_entry_disp_main_task(void *context) {
         SelS_DispSpriteBG();
         if (mode_current != MD_OPTION) {
             packet = sprite_default_packet;
-            packet.image = 0x8F0C;
+            packet.image = BMP_NAME_TOP_NAMEENTRY;
             packet.x = 167.0f;
             packet.y = 38.0f;
             packet.z = 0.5f;
@@ -881,7 +882,7 @@ void option_name_entry_disp_main_task(void *context) {
         }
         sels_disp_button_guide(VERSION_SELECT(0x18000000U, 0x14000000U, 0x18000000U));
         packet = sprite_default_packet;
-        packet.image = 0x8F0A;
+        packet.image = BMP_NAME_SHADOW;
         packet.x = 0.0f;
         packet.y = 68.0f;
         packet.z = 10.2f;
@@ -890,7 +891,7 @@ void option_name_entry_disp_main_task(void *context) {
         packet.flags |= 0x80000;
         SprToBuf(&packet);
         packet = sprite_default_packet;
-        packet.image = 0x8F08;
+        packet.image = BMP_NAME_MOYO;
         packet.x = 140.0f;
         packet.y = 98.0f;
         packet.z = 0.19f;
@@ -899,21 +900,21 @@ void option_name_entry_disp_main_task(void *context) {
         packet.flags |= 0x80000;
         SprToBuf(&packet);
         packet = sprite_default_packet;
-        packet.image = 0x8F05;
+        packet.image = BMP_NAME_MONITOR;
         packet.x = 320.0f;
         packet.y = 178.0f;
         packet.z = 0.18f;
         packet.flags = 0xA;
         SprToBuf(&packet);
         packet = sprite_default_packet;
-        packet.image = 0x8F06;
+        packet.image = BMP_NAME_MONITOR_METAL;
         packet.x = 320.0f;
         packet.y = 178.0f;
         packet.z = 0.17f;
         packet.flags = 0xA;
         SprToBuf(&packet);
         packet = sprite_default_packet;
-        packet.image = 0x8F0B;
+        packet.image = BMP_NAME_SQUARE;
         slot_index = 0;
         slot_x = 0x62;
         packet.y = 352.0f;
@@ -925,7 +926,7 @@ void option_name_entry_disp_main_task(void *context) {
             slot_x += 0x38;
         } while (slot_index < 8);
         packet = sprite_default_packet;
-        packet.image = 0x8F07;
+        packet.image = BMP_NAME_MONITOR_MOYO;
         packet.x = 320.0f;
         packet.y = 178.0f;
         packet.z = 0.15f;
@@ -940,7 +941,7 @@ void option_name_entry_disp_main_task(void *context) {
         packet.x = 320.0f;
         packet.z = 0.14f;
         packet.flags = 0xA;
-        packet.image = 0x8F0D;
+        packet.image = BMP_NAME_UP;
         packet.y = 110.0f;
         {
             u32 v = option_name_entry_work->up_arrow_timer;
@@ -949,7 +950,7 @@ void option_name_entry_disp_main_task(void *context) {
         }
         SprToBuf(&packet);
         packet.y = 250.0f;
-        packet.image = 0x8F02;
+        packet.image = BMP_NAME_DOWN;
         {
             u32 v = option_name_entry_work->down_arrow_timer;
             packet.color_add = (GXColor){v * 0x10, v * 0x10, v * 0x10, 0};
@@ -961,7 +962,7 @@ void option_name_entry_disp_main_task(void *context) {
         packet.z = 0.14f;
         packet.x = 250.0f;
         packet.flags = 0xA;
-        packet.image = 0x8F04;
+        packet.image = BMP_NAME_LR;
         {
             u32 v = option_name_entry_work->left_arrow_timer;
             packet.color_add = (GXColor){v * 0x10, v * 0x10, v * 0x10, 0};
@@ -979,7 +980,7 @@ void option_name_entry_disp_main_task(void *context) {
         if (option_name_entry_work->letter_index != 7 || option_name_entry_work->last_char == 0) {
             packet = sprite_default_packet;
             packet.y = 378.0f;
-            packet.image = 0x8F09;
+            packet.image = BMP_NAME_POINT;
             packet.z = 0.13f;
             cursor_scale = 1.1 + 0.25 * mathutil_sin((game_frame_count << 8) & 0xFF00);
             packet.flags = 0xA;
@@ -996,12 +997,12 @@ void option_name_entry_disp_main_task(void *context) {
         }
         if (!FLAG_BIT(option_name_entry_work->flags, 31)) {
             packet = sprite_default_packet;
-            packet.image = 0x8F00;
+            packet.image = BMP_NAME_CURSOR_TOP;
             packet.x = option_name_entry_work->cursor_x;
             packet.y = 346.0f;
             packet.z = 0.12f;
             SprToBuf(&packet);
-            packet.image = 0x8F01;
+            packet.image = BMP_NAME_CURSOR_UNDER;
             packet.y = 397.0f;
             SprToBuf(&packet);
         }
@@ -1032,7 +1033,7 @@ void option_name_entry_disp_main_task(void *context) {
 #endif
         font_print((const char *)buf);
         packet = sprite_default_packet;
-        packet.image = 0x8F03;
+        packet.image = BMP_NAME_GUIDE;
         packet.x = 118.0f;
         packet.y = 118.0f;
         packet.z = 0.19f;
@@ -1107,10 +1108,10 @@ void option_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager
     option_name_entry_work->disp_manager = disp_manager;
     event_set_manager(main_manager);
     option_name_entry_work->main_task = event_set("name_entry_main", option_name_entry_main_task, 0, 0xa);
-    bitmap_load(0x8f);
+    bitmap_load(IMAGE_GROUP_NAME);
     if (mode_current != MD_SEL) {
-        bitmap_load(0x9a);
-        bitmap_load(0x9e);
+        bitmap_load(IMAGE_GROUP_SEL);
+        bitmap_load(IMAGE_GROUP_SELAC);
         scene_models_load(SCENE_MODELS_SEL);
     }
     event_set_manager(disp_manager);
@@ -1211,14 +1212,14 @@ void option_name_entry_exit(void) {
     event_set_manager(option_name_entry_work->main_manager);
     event_remove(option_name_entry_work->main_task);
     debug_text_clear();
-    bitmap_free(143);
+    bitmap_free(IMAGE_GROUP_NAME);
 
     if (mode_current != MD_SEL) {
         if (mode_current != MD_OPTION) {
             scene_models_free(SCENE_MODELS_SEL);
-            bitmap_free(154);
+            bitmap_free(IMAGE_GROUP_SEL);
         }
-        bitmap_free(158);
+        bitmap_free(IMAGE_GROUP_SELAC);
     }
 
     event_set_manager(option_name_entry_work->disp_manager);

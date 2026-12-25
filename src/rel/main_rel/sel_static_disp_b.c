@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/race_mode.h"
 #include "rel/main_rel/enemy_ctrl_b_api.h"
 #include "rel/main_rel/ranking_api.h"
@@ -324,7 +325,7 @@ void result_draw_race_mode_label(u32 unused, s32 pos_y, u32 view) {
     }
 
     packet = sprite_default_packet;
-    packet.image = 0x9901;
+    packet.image = BMP_RESGC_ASC_CUP;
     sprite_set_cell_grid(0, 0, 0xA0, 0x10, 1, 8);
     sprite_set_cell(&packet, packet.image, 0, mode);
     packet.x = 596.0f;
@@ -493,7 +494,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
         if (game_race_state.mode == RACE_MODE_TIME_ATTACK) {
             if (rank == 0) {
                 packet = sprite_default_packet;
-                upper_image = IMAGE_ID(0x9730);
+                upper_image = BMP_RES_ASC_RANK;
                 packet.flags = 6;
                 packet.image = upper_image;
                 sprite_set_image_rect(&packet, upper_image, 0, 0, 116, 32);
@@ -502,7 +503,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
                 packet.y = 224.0f;
                 SprToBuf(&packet);
                 packet = sprite_default_packet;
-                image = IMAGE_ID(0x9730);
+                image = BMP_RES_ASC_RANK;
                 packet.flags = 6;
                 packet.image = image;
                 sprite_set_image_rect(&packet, image, 0, 32, 160, 32);
@@ -512,7 +513,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
                 SprToBuf(&packet);
             } else {
                 packet = sprite_default_packet;
-                single_image = IMAGE_ID(0x9730);
+                single_image = BMP_RES_ASC_RANK;
                 packet.flags = 6;
                 packet.image = single_image;
                 sprite_set_image_rect(&packet, single_image, 0, 64, 160, 32);
@@ -552,7 +553,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
             }
             record_suffix_cell = suffix & 0xFF;
             packet = sprite_default_packet;
-            packet.image = 0x9705;
+            packet.image = BMP_RES_ASC_TH;
             sprite_set_cell_grid(0, 0, 24, 24, 2, 2);
             suffix_x = (s32)(rank_x - 4);
             suffix_y = rank_y + 8;
@@ -564,7 +565,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
                        ((record_suffix_cell >> 1) & 0x7F));
             SprToBuf((&packet));
             packet = sprite_default_packet;
-            label_image = IMAGE_ID(0x9730);
+            label_image = BMP_RES_ASC_RANK;
             packet.image = label_image;
             sprite_set_image_rect(&packet, label_image, 116, 0, 44, 32);
             label_x = (s32)(rank_x + 26);
@@ -601,7 +602,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
             }
             suffix_cell = suffix & 0xFF;
             packet = sprite_default_packet;
-            packet.image = 0x9705;
+            packet.image = BMP_RES_ASC_TH;
             sprite_set_cell_grid(0, 0, 24, 24, 2, 2);
             packet.x = (s32)rank_x + rank_width - 4.0f;
             packet.y = (s32)(pos_y + 7);
@@ -633,7 +634,7 @@ void result_draw_destroy_count(u32 pos_x, u32 pos_y, u32 view) {
     if (ones >= 6) {
         for (i = 6; i <= ones; i++) {
             packet = sprite_default_packet;
-            packet.image = IMAGE_ID(0x9713);
+            packet.image = BMP_RES_ENEMY_ICON_S;
             packet.x = (f32)(s32)pos_x - (f32)((i - 1) % 5) * size;
             packet.y = (f32)(s32)pos_y;
             packet.flags = 15;
@@ -646,7 +647,7 @@ void result_draw_destroy_count(u32 pos_x, u32 pos_y, u32 view) {
     if (ones >= 1) {
         for (j = 1; j <= ones; j++) {
             packet = sprite_default_packet;
-            packet.image = IMAGE_ID(0x9713);
+            packet.image = BMP_RES_ENEMY_ICON_S;
             packet.x = (f32)(s32)pos_x - (f32)((j - 1) % 5) * size;
             packet.y = (f32)(s32)pos_y;
             packet.flags = 15;
@@ -659,7 +660,7 @@ void result_draw_destroy_count(u32 pos_x, u32 pos_y, u32 view) {
     if (tens >= 1) {
         for (i = 0; i < tens; i++) {
             packet = sprite_default_packet;
-            packet.image = IMAGE_ID(0x9712);
+            packet.image = BMP_RES_ENEMY_ICON;
             packet.x = (f32)((s32)pos_x - i * 12);
             packet.y = (f32)(s32)pos_y;
             packet.flags = 15;
@@ -741,7 +742,7 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
     window_args.count1 = 6;
     result_draw_window((void *)&window_args);
     packet = sprite_default_packet;
-    image = 0x9903;
+    image = BMP_RESGC_ASC_TIME;
     packet.image = image;
     sprite_set_image_rect(&packet, image, 0, 108, 96, 36);
     packet.x = x + 22;
@@ -766,7 +767,7 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
                 }
                 result_draw_time_text(pos_x + 332, y1, view, e->min, e->sec, e->ms, lap_color);
                 packet = sprite_default_packet;
-                image = 0x9903;
+                image = BMP_RESGC_ASC_TIME;
                 packet.image = image;
                 sprite_set_image_rect(&packet, image, 0, 36, 96, 36);
                 packet.x = x + 22;
@@ -790,7 +791,7 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
     } else {
         cur = &obj->best_lap_time;
         packet = sprite_default_packet;
-        image = 0x9900;
+        image = BMP_RES_ASC_TIME_BEST;
         packet.image = image;
         packet.x = x + 22;
         packet.y = y + 7;
@@ -801,12 +802,12 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
     e = &obj->total_time;
     result_draw_time_text(pos_x + 332, pos_y + 179, view, e->min, e->sec, e->ms, total_time_color);
     packet = sprite_default_packet;
-    packet.image = 18;
+    packet.image = BMP_WHITE_MASK8X8;
     packet.x = x + 1;
     packet.y = y + 176;
     packet.z = 54.0f;
     packet.color = total_bar_color;
-    packet.scale_x *= 343.0f / bitmap_get_image_width(18);
+    packet.scale_x *= 343.0f / bitmap_get_image_width(BMP_WHITE_MASK8X8);
     packet.scale_y *= 30.0f / bitmap_get_image_height(packet.image);
     frame = game_anim_frame_count;
     scale = 65536.0f;
@@ -911,8 +912,8 @@ void result_draw_max_speed(s32 x, s32 y, s32 idx) {
     color.a = 0xff;
 
     packet = sprite_default_packet;
-    packet.image = 0x9903;
-    sprite_set_image_rect(&packet, 0x9903, 0, 0x90, 0x60, 0x24);
+    packet.image = BMP_RESGC_ASC_TIME;
+    sprite_set_image_rect(&packet, BMP_RESGC_ASC_TIME, 0, 0x90, 0x60, 0x24);
     packet.x = x + 0x1a;
     packet.y = y + 0xe;
     packet.z = 30.0f;
@@ -924,13 +925,13 @@ void result_draw_max_speed(s32 x, s32 y, s32 idx) {
     font_set_type(0x13);
     font_enable_flags(0x80000000);
     font_set_align(2);
-    font_set_pos((x + 0x14c - bitmap_get_image_width(0x9904)), (y + 0x10));
+    font_set_pos((x + 0x14c - bitmap_get_image_width(BMP_RESGC_ASC_TIME_UNIT)), (y + 0x10));
     font_set_color(color);
     font_set_scale(0.75f, 0.75f);
     font_printf("%4d", (s32)game_goal_record_max_speeds[idx]);
 
     packet = sprite_default_packet;
-    packet.image = 0x9904;
+    packet.image = BMP_RESGC_ASC_TIME_UNIT;
     packet.x = x + 0x14c;
     packet.y = y + 0x17;
     packet.z = 30.0f;
@@ -969,7 +970,7 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
     if (game_race_state.mode == RACE_MODE_GRAND_PRIX || game_race_state.mode == RACE_MODE_NO_RECORD) {
     if (game_race_state.racer_count > 1) {
     packet = sprite_default_packet;
-    packet.image = face_is_players_only() ? 0x9707 : 0x9706;
+    packet.image = face_is_players_only() ? BMP_RES_ASC_VS : BMP_RES_ASC_TOP;
     packet.x = (f32)pos_x;
     packet.y = (f32)(pos_y + 2);
     packet.z = 5.0f;
@@ -992,7 +993,7 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
             strncpy(name, player_names[i], 16);
             license_name = license_names[i];
             packet = sprite_default_packet;
-            packet.image = 12;
+            packet.image = BMP_COM_WAKU;
             packet.flags = 6;
             packet.x = center_x;
             packet.y = 10.0f + center_y;
@@ -1034,12 +1035,12 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
     if ((u32)i < slot_count) {
     for (; i < slot_count; i++) {
             packet = sprite_default_packet;
-            packet.image = IMAGE_ID(0x9735);
+            packet.image = BMP_RES_FACE_COVER;
             packet.x = (f32)(pos_x + 22 + i * 88);
             packet.y = (f32)(pos_y + 30);
             packet.z = 10.0f;
             SprToBuf(&packet);
-            packet.image = IMAGE_ID(0x9714);
+            packet.image = BMP_RES_FACE_WAKU;
             packet.x = (f32)(pos_x + 18 + i * 88);
             packet.y = (f32)(pos_y + 26);
             packet.z = 2.0f;
@@ -1047,7 +1048,7 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
     }
     }
     packet = sprite_default_packet;
-    packet.image = IMAGE_ID(0x9726);
+    packet.image = BMP_RES_WINDOW;
     sprite_set_image_rect(&packet, packet.image, 0, 0, 22, bitmap_get_image_height(packet.image));
     packet.x = 44.0f;
     packet.y = (f32)(pos_y + 64);
@@ -1057,7 +1058,7 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
     separator_count = face_is_players_only() ? 3 : 5;
     for (i = 0; i < separator_count; i++) {
         packet = sprite_default_packet;
-        packet.image = 0x9709;
+        packet.image = BMP_RES_CENTER;
         sprite_set_image_rect(&packet, packet.image, 0, 0, 20, bitmap_get_image_height(packet.image));
         packet.x = (f32)(144 + i * 88);
         packet.y = (f32)(pos_y + 64);
@@ -1067,7 +1068,7 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
         SprToBuf(&packet);
     }
     packet = sprite_default_packet;
-    packet.image = IMAGE_ID(0x9726);
+    packet.image = BMP_RES_WINDOW;
     sprite_set_image_rect(&packet, packet.image, 110, 0, 22, bitmap_get_image_height(packet.image));
     if (face_is_players_only() != 0)
         packet.x = 399.0f;
@@ -1080,10 +1081,10 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
     if (face_is_players_only() != 0) {
         packet = sprite_default_packet;
         if (active_face == 0) {
-            packet.image = 0x980A;
+            packet.image = BMP_RESAC_ICON_WIN;
             sprite_calc_pulse_colors(60, 0.85f, 50, &packet.color_add, &packet.color);
         } else {
-            packet.image = 0x9808;
+            packet.image = BMP_RESAC_ICON_LOSE;
         }
         packet.x = 510.0f;
         packet.y = (f32)(pos_y + 64);
@@ -1113,14 +1114,14 @@ void result_draw_window(const ResultWindowArgs *args) {
     FontDrawPacket packet;
 
     packet = sprite_default_packet;
-    packet.image = IMAGE_ID(0x970C);
+    packet.image = BMP_RES_DATA_WAKU;
     packet.x = args->x;
     packet.y = args->y;
     packet.z = 48.0f;
     sprite_draw_nine_slice_tiled(&packet, 0x28, 0x10, args->frame_width, args->frame_height);
     if (args->frame_height > 0x38) {
         packet = sprite_default_packet;
-        packet.image = IMAGE_ID(0x970F);
+        packet.image = BMP_RES_DATA_WAKU_DECO;
         packet.z = 46.0f;
         packet.flags = 10;
         packet.x = args->x + 5;
@@ -1143,7 +1144,7 @@ void result_draw_window(const ResultWindowArgs *args) {
         SprToBuf(&packet);
     }
     packet = sprite_default_packet;
-    packet.image = IMAGE_ID(0x970D);
+    packet.image = BMP_RES_DATA_WAKU_BG;
     packet.x = args->x + (args->frame_width - args->fill_width) / 2;
     packet.y = args->y + (args->frame_height - args->fill_height) / 2;
     packet.z = 55.0f;
@@ -1265,7 +1266,7 @@ void result_draw_list(s32 list_kind, u8 *course) {
         row->course = course[0];
     }
     packet = sprite_default_packet;
-    packet.image = IMAGE_ID(0x9437);
+    packet.image = BMP_RAC_FACE_W;
     sprite_add_mask(&packet);
     result_draw_list_header(list_kind, row);
 
@@ -1481,7 +1482,7 @@ void result_draw_list_header(s32 list_kind, const ResultRow *row) {
         }
         sels_find_cup_course(row->course, &cup, &index);
         packet = sprite_default_packet;
-        packet.image = 0x9800;
+        packet.image = BMP_RESAC_AREA;
         sprite_set_cell_grid(0, 0, 36, 36, 6, 1);
         sprite_set_cell(&packet, packet.image, index, 0);
         packet.x = 112.0f;
@@ -1489,7 +1490,7 @@ void result_draw_list_header(s32 list_kind, const ResultRow *row) {
         packet.z = 5.0f;
         SprToBuf(&packet);
         packet = sprite_default_packet;
-        packet.image = 0x9806;
+        packet.image = BMP_RESAC_COURSE;
         sprite_set_cell_grid(0, 0, 36, 36, 6, 1);
         sprite_set_cell(&packet, packet.image, index, 0);
         packet.x = 492.0f;
@@ -1497,14 +1498,14 @@ void result_draw_list_header(s32 list_kind, const ResultRow *row) {
         packet.z = 5.0f;
         SprToBuf(&packet);
         packet = sprite_default_packet;
-        packet.image = in_4_5_6_9_10(list_kind) ? 0x9803 : 0x9804;
+        packet.image = in_4_5_6_9_10(list_kind) ? BMP_RESAC_ASC_TIME : BMP_RESAC_ASC_TOTAL;
         packet.x = 320.0f;
         packet.y = 33.0f;
         packet.z = 10.0f;
         packet.flags = 6;
         SprToBuf(&packet);
         packet = sprite_default_packet;
-        packet.image = 0x980B;
+        packet.image = BMP_RESAC_PLATE_2;
         packet.x = 320.0f;
         packet.y = 19.0f;
         packet.z = 20.0f;
@@ -1530,7 +1531,7 @@ void result_draw_title(s32 list_kind, u32 index) {
 
     total = 0;
     packet = sprite_default_packet;
-    packet.image = IMAGE_ID(0x9909);
+    packet.image = BMP_RESGC_PLATE;
     packet.x = 320.0f;
     packet.y = 24.0f;
     packet.z = 50.0f;
@@ -1627,23 +1628,23 @@ void result_draw_row_background(s32 list_kind, const ResultRow *row) {
     s32 i;
 
     packet = row->packet[0];
-    packet.image = IMAGE_ID(0x9723);
+    packet.image = BMP_RES_SIDE;
     packet.x = 32 + row->x_offset + row->rank_slide_x;
     packet.y = row->draw_y;
     packet.z = 50.0f;
-    sprite_set_image_rect(&packet, IMAGE_ID(0x9723), 0, 0, 18, 48);
+    sprite_set_image_rect(&packet, BMP_RES_SIDE, 0, 0, 18, 48);
     SprToBuf(&packet);
 
     packet = row->packet[1];
-    packet.image = IMAGE_ID(0x9723);
+    packet.image = BMP_RES_SIDE;
     packet.x = row->detail_slide_x + 590;
     packet.y = row->draw_y;
     packet.z = 50.0f;
-    sprite_set_image_rect(&packet, IMAGE_ID(0x9723), 18, 0, 18, 48);
+    sprite_set_image_rect(&packet, BMP_RES_SIDE, 18, 0, 18, 48);
     SprToBuf(&packet);
 
     packet = row->packet[0];
-    packet.image = 0x9709;
+    packet.image = BMP_RES_CENTER;
     packet.y = row->draw_y;
     packet.z = 50.0f;
     for (i = 0; i < 3; i++) {
@@ -1652,7 +1653,7 @@ void result_draw_row_background(s32 list_kind, const ResultRow *row) {
     }
 
     packet = row->packet[1];
-    packet.image = 0x9709;
+    packet.image = BMP_RES_CENTER;
     packet.y = row->draw_y;
     packet.z = 50.0f;
     for (j = 3; j < 10; j++) {
@@ -1680,21 +1681,21 @@ void result_draw_row_background(s32 list_kind, const ResultRow *row) {
     }
 
     packet = row->packet[1];
-    packet.image = 0x970A;
+    packet.image = BMP_RES_CENTER_MIZO;
     packet.x = row->detail_slide_x + 250;
     packet.y = row->draw_y;
     packet.z = 50.0f;
     SprToBuf(&packet);
 
     packet = row->packet[1];
-    packet.image = 0x970A;
+    packet.image = BMP_RES_CENTER_MIZO;
     packet.x = row->detail_slide_x + 370;
     packet.y = row->draw_y;
     packet.z = 50.0f;
     SprToBuf(&packet);
 
     packet = row->packet[1];
-    packet.image = 0x970A;
+    packet.image = BMP_RES_CENTER_MIZO;
     packet.x = row->detail_slide_x + 490;
     packet.y = row->draw_y;
     packet.z = 50.0f;
@@ -1719,12 +1720,12 @@ void result_draw_row_rank(s32 unused, const ResultRow *row) {
     b = row->rank_slide_x;
     c = row->draw_y;
 
-    pkt.image = IMAGE_ID(0x973E);
+    pkt.image = BMP_RES_RANK_ASC;
     pkt.x = a + 0x37 + b;
     pkt.y = c + 4;
     pkt.z = 47.0f;
 
-    sprite_set_cell(&pkt, IMAGE_ID(0x973E), (v % 10), (v / 10));
+    sprite_set_cell(&pkt, BMP_RES_RANK_ASC, (v % 10), (v / 10));
     SprToBuf(&pkt);
 }
 /* fzgx:end result_draw_row_rank */
@@ -1745,7 +1746,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
 
     if (in_8_9_10(list_kind) || in_4_5_6_9_10(list_kind)) {
         packet = obj->packet[2];
-        packet.image = IMAGE_ID(0x9718);
+        packet.image = BMP_RES_MONITOR_L;
         packet.x = x;
         packet.y = y;
         packet.z = 46.0f;
@@ -1754,7 +1755,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
     }
 
     packet = obj->packet[2];
-    packet.image = IMAGE_ID(0x9719);
+    packet.image = BMP_RES_MONITOR_SCREEN;
     packet.x = x;
     packet.y = y;
     packet.z = 45.0f;
@@ -1762,7 +1763,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
     SprToBuf(&packet);
 
     packet = obj->packet[2];
-    packet.image = IMAGE_ID(0x9717);
+    packet.image = BMP_RES_MONITOR;
     packet.x = x;
     packet.y = y;
     packet.z = 40.0f;
@@ -1770,8 +1771,8 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
     SprToBuf(&packet);
 
     {
-        u32 pilot_images[4] = {IMAGE_ID(0x9736), IMAGE_ID(0x9737), IMAGE_ID(0x9738), IMAGE_ID(0x9739)};
-        u32 machine_images[4] = {IMAGE_ID(0x973A), IMAGE_ID(0x973B), IMAGE_ID(0x973C), IMAGE_ID(0x973D)};
+        u32 pilot_images[4] = {BMP_RES_MONITOR_FACE_CV0, BMP_RES_MONITOR_FACE_CV1, BMP_RES_MONITOR_FACE_CV2, BMP_RES_MONITOR_FACE_CV3};
+        u32 machine_images[4] = {BMP_RES_MONITOR_VEHICLE_CV0, BMP_RES_MONITOR_VEHICLE_CV1, BMP_RES_MONITOR_VEHICLE_CV2, BMP_RES_MONITOR_VEHICLE_CV3};
 
         if (in_4_5_6_9_10(list_kind)) {
             idx = 0;
@@ -1826,7 +1827,7 @@ void result_draw_row_player_icon(s32 list_kind, const ResultRow *row) {
         return;
     }
     packet = row->packet[2];
-    packet.image = IMAGE_ID(0x9907);
+    packet.image = BMP_RESGC_LOOP;
     packet.x = row->monitor_slide_x + 0x8A;
     packet.y = row->draw_y + 3;
     packet.z = 41.0f;
@@ -1844,11 +1845,11 @@ void result_draw_row_player_icon(s32 list_kind, const ResultRow *row) {
         show = game_race_state.player_count > row->racer;
     }
     if (show) {
-        packet.image = IMAGE_ID(0x971E);
+        packet.image = BMP_RES_PLAYER;
         sprite_set_cell_grid(0, 0, 0x18, 0x14, 2, 2);
         sprite_set_cell(&packet, packet.image, (row->racer % 2), (row->racer / 2));
     } else {
-        packet.image = IMAGE_ID(0x971F);
+        packet.image = BMP_RES_PLAYER_CPU;
         sprite_set_cell_grid(0, 0, 0x18, 0x14, 2, 2);
         sprite_set_cell(&packet, packet.image, (row->index % 2), (row->index / 2 % 2));
         if (result_page_rows > 4) {
@@ -1871,7 +1872,7 @@ void result_draw_row_player_icon(s32 list_kind, const ResultRow *row) {
 /* REVIEW NOTE: the enum is inferred. Retail keeps this image id in a register of its own, loaded before the two
  * coordinates; MWCC does that for a local of an enum type and folds an integer one into the store. */
 typedef enum {
-    IMAGE_NAME_BOX = IMAGE_ID(0x9724)
+    IMAGE_NAME_BOX = BMP_RES_SLIDE
 } ImageId;
 
 static inline BOOL is_valid_part_id(u32 c) {
@@ -2175,8 +2176,8 @@ void result_draw_row_race_points(s32 list_kind, ResultRow *obj) {
     font_print(buf);
     width = font_get_max_width(buf);
     packet = result_points_font_packet;
-    packet.image = 0x9905;
-    sprite_set_image_rect(&packet, 0x9905, 100, 0, 10, 16);
+    packet.image = BMP_RESGC_ASC_Y;
+    sprite_set_image_rect(&packet, BMP_RESGC_ASC_Y, 100, 0, 10, 16);
     packet.x = x - width;
     packet.y = y;
     packet.z = 47.0f;
@@ -2198,14 +2199,14 @@ void result_draw_row_balance(s32 list_kind, const ResultRow *row) {
 
     if (in_4_5_6_9_10(list_kind)) {
         packet = result_points_font_packet;
-        packet.image = IMAGE_ID(0x971D);
+        packet.image = BMP_RES_PARA;
         packet.x = x;
         packet.y = y;
         packet.z = 46.0f;
         SprToBuf(&packet);
         packet = result_points_font_packet;
-        packet.image = VERSION_SELECT(0x970B, 0x970B, 0x973E);
-        packet.x = (x - 4) + (f32)row->balance * (bitmap_get_image_width(IMAGE_ID(0x971D)) - 2) / 100.0f;
+        packet.image = BMP_RES_DATA_ARROW;
+        packet.x = (x - 4) + (f32)row->balance * (bitmap_get_image_width(BMP_RES_PARA) - 2) / 100.0f;
         packet.y = y - 10;
         packet.z = 45.0f;
         SprToBuf(&packet);
@@ -2222,7 +2223,7 @@ void result_draw_row_value(s32 list_kind, const ResultRow *row) {
     u8 diff;
 
     packet = result_points_font_packet;
-    packet.image = 0x9700;
+    packet.image = BMP_RES_ARROW;
     packet.x = 0x1AB + row->x_offset + row->detail_slide_x;
     packet.y = row->draw_y + 14;
     if (list_kind == 3) {
@@ -2263,7 +2264,7 @@ void result_draw_row_value(s32 list_kind, const ResultRow *row) {
             case 1:
                 sprintf(buf, "%04d", row->max_speed);
                 packet = result_points_font_packet;
-                packet.image = 0x9704;
+                packet.image = BMP_RES_ASC_KMH;
                 packet.x = row->detail_slide_x + (row->x_offset + 0x205);
                 packet.y = row->draw_y + 21;
                 packet.z = 47.0f;
@@ -2293,7 +2294,7 @@ void result_draw_row_value(s32 list_kind, const ResultRow *row) {
         font_set_z(47.0f);
         font_printf("%04d", row->total_points);
         packet = result_points_font_packet;
-        packet.image = IMAGE_ID(0x9721);
+        packet.image = BMP_RES_PTS;
         packet.x = 0x42 + x + row->detail_slide_x;
         packet.y = row->draw_y + 15;
         packet.z = 47.0f;
@@ -2305,11 +2306,11 @@ void result_draw_row_value(s32 list_kind, const ResultRow *row) {
             packet.z = 40.0f;
             packet.alpha = game_anim_frame_count % 60 > 30 ? 1.0f : 0.0f;
             if (row->rank < row->prev_rank) {
-                packet.image = 0x9702;
+                packet.image = BMP_RES_ARROW_UP;
                 SprToBuf(&packet);
                 diff = row->prev_rank - row->rank;
             } else {
-                packet.image = 0x9701;
+                packet.image = BMP_RES_ARROW_DOWN;
                 SprToBuf(&packet);
                 diff = row->rank - row->prev_rank;
             }
@@ -2336,13 +2337,13 @@ void result_draw_row_win_count(s32 list_kind, const ResultRow *row) {
 
     if (list_kind == 3 && (n = row->win_count) >= 1) {
         packet = result_points_font_packet;
-        packet.image = IMAGE_ID(0x9908);
+        packet.image = BMP_RESGC_MEDAL;
         packet.x = x;
         packet.y = y;
         packet.z = 46.0f;
         SprToBuf(&packet);
         packet = result_points_font_packet;
-        packet.image = IMAGE_ID(0x990C);
+        packet.image = BMP_RESGC_V;
         packet.x = x + 11;
         packet.y = y + 12;
         packet.z = 45.0f;
@@ -2385,15 +2386,15 @@ void result_draw_course_records(s32 list_kind, const ResultRow *row) {
 
     if (in_4_5_6_9_10(list_kind)) {
         packet = sprite_default_packet;
-        packet.image = IMAGE_ID(0x9726);
-        sprite_set_image_rect(&packet, IMAGE_ID(0x9726), 0, 0, 87, 40);
+        packet.image = BMP_RES_WINDOW;
+        sprite_set_image_rect(&packet, BMP_RES_WINDOW, 0, 0, 87, 40);
         packet.x = 74.0f;
         packet.y = 92.0f;
         packet.z = 60.0f;
         SprToBuf(&packet);
         for (i = 0, pos = 161; i < 9; i++, pos += 40) {
             packet = sprite_default_packet;
-            packet.image = IMAGE_ID(0x9726);
+            packet.image = BMP_RES_WINDOW;
             sprite_set_image_rect(&packet, packet.image, 47, 0, 40, 40);
             packet.x = pos;
             packet.y = 92.0f;
@@ -2401,8 +2402,8 @@ void result_draw_course_records(s32 list_kind, const ResultRow *row) {
             SprToBuf(&packet);
         }
         packet = sprite_default_packet;
-        packet.image = IMAGE_ID(0x9726);
-        sprite_set_image_rect(&packet, IMAGE_ID(0x9726), 87, 0, 45, 40);
+        packet.image = BMP_RES_WINDOW;
+        sprite_set_image_rect(&packet, BMP_RES_WINDOW, 87, 0, 45, 40);
         packet.x = pos;
         packet.y = 92.0f;
         packet.z = 60.0f;
@@ -2426,7 +2427,7 @@ void result_draw_course_records(s32 list_kind, const ResultRow *row) {
             font_set_pos((speed_x + 89), 105.0f);
             font_print(buf);
             packet = sprite_default_packet;
-            packet.image = 0x9704;
+            packet.image = BMP_RES_ASC_KMH;
             packet.x = speed_x + 156;
             packet.y = 110.0f;
             SprToBuf(&packet);
@@ -2448,7 +2449,7 @@ void result_draw_scroll_arrows(s32 list_kind, f32 scroll_target, s32 page_rows, 
     if (game_anim_frame_count - result_anim_start_frame >= result_list_scroll_end && list_kind != 5) {
         if (scroll_target < (result_list_count - page_rows)) {
             packet = sprite_default_packet;
-            packet.image = IMAGE_ID(0x971C);
+            packet.image = BMP_RES_NEXT;
             sprite_set_image_rect(&packet, packet.image, 20, 0, 20, 12);
             packet.x = 302.0f;
             {
@@ -2462,7 +2463,7 @@ void result_draw_scroll_arrows(s32 list_kind, f32 scroll_target, s32 page_rows, 
         }
         if (scroll_target > 0.0f) {
             packet = sprite_default_packet;
-            packet.image = IMAGE_ID(0x971C);
+            packet.image = BMP_RES_NEXT;
             sprite_set_image_rect(&packet, packet.image, 0, 0, 20, 12);
             packet.x = 302.0f;
             packet.y = (f32)(top - 16 + up_offset);

@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/screen_rect.h"
 #include "game/float_constants.h"
 #include "rel/main_rel/sprite_api.h"
@@ -378,9 +379,9 @@ u32 pilotpoint_pilot_lod_mask = 0x40000000;
 u32 pilotpoint_pilot_color_mask = 0x80000000;
 s32 pilotpoint_garage_disp_event = -1;
 s32 pilotpoint_rob_events[6] = {-1, -1, -1, -1, -1, -1};
-u32 pilotpoint_reward_kind0_images[6] = {0x8D00, 0x8D01, 0x8D02, 0x8D03, 0x8D04, 0x8D05};
-u32 pilotpoint_reward_part_images[3] = {0x8D12, 0x8D11, 0x8D13};
-u32 pilotpoint_reward_kind1_images[10] = {0x8D06, 0x8D07, 0x8D08, 0x8D09, 0x8D0A, 0x8D0B, 0x8D0C, 0x8D0D, 0x8D0E, 0x8D0F};
+u32 pilotpoint_reward_kind0_images[6] = {BMP_ITEM_COURSE00, BMP_ITEM_COURSE01, BMP_ITEM_COURSE02, BMP_ITEM_COURSE03, BMP_ITEM_COURSE04, BMP_ITEM_COURSE05};
+u32 pilotpoint_reward_part_images[3] = {BMP_ITEM_PART01, BMP_ITEM_PART00, BMP_ITEM_PART02};
+u32 pilotpoint_reward_kind1_images[10] = {BMP_ITEM_MACHINE00, BMP_ITEM_MACHINE01, BMP_ITEM_MACHINE02, BMP_ITEM_MACHINE03, BMP_ITEM_MACHINE04, BMP_ITEM_MACHINE05, BMP_ITEM_MACHINE06, BMP_ITEM_MACHINE07, BMP_ITEM_MACHINE08, BMP_ITEM_MACHINE09};
 
 s32 pilotpoint_submode_timer = 0;
 s32 pilotpoint_result_skipped = 0;
@@ -458,10 +459,10 @@ void _prolog(void) {
     event_set("LightMain", LightMain, pilotpoint_light_buffer, 2);
 
     scene_models_load(SCENE_MODELS_SEL);
-    bitmap_create_heap(2);
+    bitmap_create_heap(IMAGE_GROUP_ADVAC);
     load_mode_bitmaps(13);
     load_mode_bitmaps(1);
-    bitmap_cache_open(2, 0);
+    bitmap_cache_open(IMAGE_GROUP_ADVAC, 0);
 
     mode_next_submode = SMD_PP_PREPARE;
     screen_fade_set_alpha(0.0f);
@@ -481,10 +482,10 @@ void _epilog(void) {
     event_exit();
     event_set_manager(pilotpoint_disp_event_manager);
     event_exit();
-    bitmap_cache_close(2);
+    bitmap_cache_close(IMAGE_GROUP_ADVAC);
     load_free_mode_bitmaps(1);
     load_free_mode_bitmaps(13);
-    bitmap_destroy_heap(2);
+    bitmap_destroy_heap(IMAGE_GROUP_ADVAC);
     scene_models_free(SCENE_MODELS_SEL);
     sound_scene_end();
     alloc_free_to_heap(__OSCurrHeap, pilotpoint_light_buffer, "pilotpoint.c", 860);
@@ -580,14 +581,14 @@ void pilotpoint_prepare_main(void) {
     packet = sprite_default_packet;
     label_x = 167.0f;
     label_y = 38.0f;
-    packet.image = 0x9205;
+    packet.image = BMP_PIL_TOP_POINTS;
     packet.x = label_x;
     packet.y = label_y;
     packet.z = 90.0f;
     packet.flags = 10;
     SprToBuf(&packet);
     packet = sprite_default_packet;
-    packet.image = 0x9E2B;
+    packet.image = BMP_SELAC_DATA_WAKU2;
     packet.flags = 10;
     pilotpoint_prepare_frame_height += pilotpoint_prepare_frame_height_step;
     if (pilotpoint_prepare_frame_height > 190) {
@@ -888,14 +889,14 @@ void pilotpoint_result_point_main(void) {
     sels_disp_ac_button_guide(0x1000000, 1);
     sels_disp_message_bar_full(pilotpoint_help_message_texts[main_language]);
     pkt = sprite_default_packet;
-    pkt.image = 0x9205;
+    pkt.image = BMP_PIL_TOP_POINTS;
     pkt.x = 167.0f;
     pkt.y = 38.0f;
     pkt.z = 90.0f;
     pkt.flags = 10;
     SprToBuf(&pkt);
     frame = sprite_default_packet;
-    frame.image = 0x9E2B;
+    frame.image = BMP_SELAC_DATA_WAKU2;
     frame.flags = 10;
     frame.x = 320.0f;
     frame.y = 96.0f;
@@ -993,7 +994,7 @@ void pilotpoint_result_point_main(void) {
     font_set_pos(400.0f, 96.0f);
     font_printf_fit_width(108.0f, "%s", pilotpoint_old_title);
     pkt = sprite_default_packet;
-    pkt.image = 0x9500;
+    pkt.image = BMP_RANK_ICON;
     sprite_set_cell_grid(0, 0, 20, 20, 10, 4);
     sprite_set_cell(&pkt, pkt.image, pilotpoint_old_rank % 10, pilotpoint_old_rank / 10);
     pkt.x = 388.0f;
@@ -1015,7 +1016,7 @@ void pilotpoint_result_point_main(void) {
     font_set_pos(400.0f, 96.0f);
     font_printf_fit_width(108.0f, "%s", pilotpoint_new_title);
     pkt = sprite_default_packet;
-    pkt.image = 0x9500;
+    pkt.image = BMP_RANK_ICON;
     sprite_set_cell_grid(0, 0, 20, 20, 10, 4);
     sprite_set_cell(&pkt, pkt.image, pilotpoint_new_rank % 10, pilotpoint_new_rank / 10);
     pkt.x = 388.0f;
@@ -2098,7 +2099,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
         pkt.x = x - 52;
         pkt.y = y - 43;
         pkt.z = z;
-        pkt.image = 0x8403;
+        pkt.image = BMP_CONF_SELECTOR_W;
         pkt.color = magenta;
         SprToBuf(&pkt);
         pkt = sprite_default_packet;
@@ -2106,14 +2107,14 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
         pkt.x = x - 52;
         pkt.y = y - 43;
         pkt.z = z - 1;
-        pkt.image = 0x8402;
+        pkt.image = BMP_CONF_SELECTOR;
         pkt.color = white;
         SprToBuf(&pkt);
         pkt.flags = 0x80007;
         pkt.x = x + 52;
         pkt.y = y - 43;
         pkt.z = z;
-        pkt.image = 0x8403;
+        pkt.image = BMP_CONF_SELECTOR_W;
         pkt.color = magenta;
         SprToBuf(&pkt);
         pkt = sprite_default_packet;
@@ -2121,7 +2122,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
         pkt.x = x + 52;
         pkt.y = y - 43;
         pkt.z = z - 1;
-        pkt.image = 0x8402;
+        pkt.image = BMP_CONF_SELECTOR;
         pkt.color = white;
         SprToBuf(&pkt);
         pkt = sprite_default_packet;
@@ -2129,7 +2130,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
         pkt.x = x - 52;
         pkt.y = y + 43;
         pkt.z = z;
-        pkt.image = 0x8403;
+        pkt.image = BMP_CONF_SELECTOR_W;
         pkt.color = magenta;
         SprToBuf(&pkt);
         pkt = sprite_default_packet;
@@ -2137,7 +2138,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
         pkt.x = x - 52;
         pkt.y = y + 43;
         pkt.z = z - 1;
-        pkt.image = 0x8402;
+        pkt.image = BMP_CONF_SELECTOR;
         pkt.color = white;
         SprToBuf(&pkt);
         pkt = sprite_default_packet;
@@ -2145,7 +2146,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
         pkt.x = x + 52;
         pkt.y = y + 43;
         pkt.z = z;
-        pkt.image = 0x8403;
+        pkt.image = BMP_CONF_SELECTOR_W;
         pkt.color = magenta;
         SprToBuf(&pkt);
         pkt = sprite_default_packet;
@@ -2153,13 +2154,13 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
         pkt.x = x + 52;
         pkt.y = y + 43;
         pkt.z = z - 1;
-        pkt.image = 0x8402;
+        pkt.image = BMP_CONF_SELECTOR;
         pkt.color = white;
         SprToBuf(&pkt);
         return;
     }
     pkt = sprite_default_packet;
-    pkt.image = 0x8403;
+    pkt.image = BMP_CONF_SELECTOR_W;
     sprite_set_image_rect(&pkt, pkt.image, 0, 0, 24, 20);
     pkt.flags = 0x5;
     pkt.x = x - 111;
@@ -2168,7 +2169,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
     pkt.color = magenta;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8403;
+    pkt.image = BMP_CONF_SELECTOR_W;
     sprite_set_image_rect(&pkt, pkt.image, 24, 0, 8, 20);
     pkt.flags = 0x5;
     pkt.x = x - 87;
@@ -2178,7 +2179,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
     pkt.color = magenta;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8402;
+    pkt.image = BMP_CONF_SELECTOR;
     sprite_set_image_rect(&pkt, pkt.image, 24, 0, 8, 20);
     pkt.flags = 0x5;
     pkt.x = x - 87;
@@ -2188,7 +2189,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
     pkt.color = white;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8402;
+    pkt.image = BMP_CONF_SELECTOR;
     sprite_set_image_rect(&pkt, pkt.image, 0, 0, 24, 20);
     pkt.flags = 0x5;
     pkt.x = x - 111;
@@ -2197,7 +2198,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
     pkt.color = white;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8403;
+    pkt.image = BMP_CONF_SELECTOR_W;
     sprite_set_image_rect(&pkt, pkt.image, 0, 0, 24, 20);
     pkt.flags = 0x80007;
     pkt.x = x + 111;
@@ -2206,7 +2207,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
     pkt.color = magenta;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8403;
+    pkt.image = BMP_CONF_SELECTOR_W;
     sprite_set_image_rect(&pkt, pkt.image, 24, 0, 8, 20);
     pkt.flags = 0x80007;
     pkt.x = x + 87;
@@ -2216,7 +2217,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
     pkt.color = magenta;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8402;
+    pkt.image = BMP_CONF_SELECTOR;
     sprite_set_image_rect(&pkt, pkt.image, 24, 0, 8, 20);
     pkt.flags = 0x80007;
     pkt.x = x + 87;
@@ -2226,7 +2227,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
     pkt.color = white;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8402;
+    pkt.image = BMP_CONF_SELECTOR;
     sprite_set_image_rect(&pkt, pkt.image, 0, 0, 24, 20);
     pkt.flags = 0x80007;
     pkt.x = x + 111;
@@ -2235,7 +2236,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
     pkt.color = white;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8403;
+    pkt.image = BMP_CONF_SELECTOR_W;
     sprite_set_image_rect(&pkt, pkt.image, 0, 0, 24, 20);
     pkt.flags = 0x10000D;
     pkt.x = x - 111;
@@ -2244,7 +2245,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
     pkt.color = magenta;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8403;
+    pkt.image = BMP_CONF_SELECTOR_W;
     sprite_set_image_rect(&pkt, pkt.image, 24, 0, 8, 20);
     pkt.flags = 0x10000D;
     pkt.x = x - 87;
@@ -2254,7 +2255,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
     pkt.color = magenta;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8402;
+    pkt.image = BMP_CONF_SELECTOR;
     sprite_set_image_rect(&pkt, pkt.image, 24, 0, 8, 20);
     pkt.flags = 0x10000D;
     pkt.x = x - 87;
@@ -2264,7 +2265,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
     pkt.color = white;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8402;
+    pkt.image = BMP_CONF_SELECTOR;
     sprite_set_image_rect(&pkt, pkt.image, 0, 0, 24, 20);
     pkt.flags = 0x10000D;
     pkt.x = x - 111;
@@ -2273,7 +2274,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
     pkt.color = white;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8403;
+    pkt.image = BMP_CONF_SELECTOR_W;
     sprite_set_image_rect(&pkt, pkt.image, 0, 0, 24, 20);
     pkt.flags = 0x18000F;
     pkt.x = x + 111;
@@ -2282,7 +2283,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
     pkt.color = magenta;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8403;
+    pkt.image = BMP_CONF_SELECTOR_W;
     sprite_set_image_rect(&pkt, pkt.image, 24, 0, 8, 20);
     pkt.flags = 0x18000F;
     pkt.x = x + 87;
@@ -2292,7 +2293,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
     pkt.color = magenta;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8402;
+    pkt.image = BMP_CONF_SELECTOR;
     sprite_set_image_rect(&pkt, pkt.image, 24, 0, 8, 20);
     pkt.flags = 0x18000F;
     pkt.x = x + 87;
@@ -2302,7 +2303,7 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
     pkt.color = white;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x8402;
+    pkt.image = BMP_CONF_SELECTOR;
     sprite_set_image_rect(&pkt, pkt.image, 0, 0, 24, 20);
     pkt.flags = 0x18000F;
     pkt.x = x + 111;
@@ -2566,7 +2567,7 @@ void pilotpoint_draw_pilot_view(void) {
     GXColor magenta = {0xFF, 0x00, 0xFF, 0xFF};
     GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
     s = sprite_default_packet;
-    s.image = 18;
+    s.image = BMP_WHITE_MASK8X8;
     s.flags = 10;
     s.x = 321.0f;
     s.y = 356.0f;
@@ -2634,7 +2635,7 @@ static inline void draw_selected_graph(s16 x, s16 y, MachineParameterRecord *rec
     a = pilotpoint_get_preview_part_models()[a][0].index;
     b = pilotpoint_get_preview_part_models()[b][1].index;
     c = pilotpoint_get_preview_part_models()[c][2].index;
-    sels_disp_param_graph(x + 0x4B, y + 0x4B, 10, parts_calc_car_parameters(a, b, c, rec), 0x8401, color, 0, 0.3f);
+    sels_disp_param_graph(x + 0x4B, y + 0x4B, 10, parts_calc_car_parameters(a, b, c, rec), BMP_CONF_GRAPH, color, 0, 0.3f);
 }
 
 void pilotpoint_draw_machine_specs(s16 x, s16 y) {
@@ -2697,7 +2698,7 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
     font_printf("%s", parts_get_grade_name(info1.grade, text, main_language));
     pkt = sprite_default_packet;
-    pkt.image = 0x9A0C;
+    pkt.image = BMP_SEL_SETTING_ARROW_B;
     pkt.x = x + 0xE6;
     pkt.y = y + 0x3E;
     pkt.scale_x *= 0.5f;
@@ -2721,7 +2722,7 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
     font_printf("%s", parts_get_grade_name(info1.grade, text, main_language));
     pkt = sprite_default_packet;
-    pkt.image = 0x9A0C;
+    pkt.image = BMP_SEL_SETTING_ARROW_B;
     pkt.x = x + 0xE6;
     pkt.y = y + 0x4F;
     pkt.scale_x *= 0.5f;
@@ -2745,7 +2746,7 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
     font_printf("%s", parts_get_grade_name(info1.grade, text, main_language));
     pkt = sprite_default_packet;
-    pkt.image = 0x9A0C;
+    pkt.image = BMP_SEL_SETTING_ARROW_B;
     pkt.x = x + 0xE6;
     pkt.y = y + 0x60;
     pkt.scale_x *= 0.5f;
@@ -2797,7 +2798,7 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     bought_body = pilotpoint_get_preview_part_models()[bought_body][0].index;
     bought_cockpit = pilotpoint_get_preview_part_models()[bought_cockpit][1].index;
     bought_booster = pilotpoint_get_preview_part_models()[bought_booster][2].index;
-    sels_disp_param_graph(x + 0x4B, y + 0x4B, 11, parts_calc_car_parameters(bought_body, bought_cockpit, bought_booster, &disp), 0x8401, active_color, 0, 0.3f);
+    sels_disp_param_graph(x + 0x4B, y + 0x4B, 11, parts_calc_car_parameters(bought_body, bought_cockpit, bought_booster, &disp), BMP_CONF_GRAPH, active_color, 0, 0.3f);
 }
 /* fzgx:end pilotpoint_draw_machine_specs */
 
@@ -2819,7 +2820,7 @@ static void pilotpoint_draw_machine_view(void) {
     static const GXColor pink = {0xFF, 0x00, 0xFF, 0xFF};
     GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
     s = sprite_default_packet;
-    s.image = 0x8404;
+    s.image = BMP_CONF_W;
     s.flags = 10;
     s.x = 492.0f;
     s.y = 322.0f;
@@ -2871,7 +2872,7 @@ void pilotpoint_garage_disp(void *context) {
     pilotpoint_calc_garage_intro(&box_width, &text_scale, &box_scale, &text_alpha);
     if (0.0f != box_scale) {
         packet = sprite_default_packet;
-        packet.image = 0x8407;
+        packet.image = BMP_CONF_WAKU_POINT;
         packet.x = 320.0f;
         packet.y = 240.0f;
         packet.z = 0.01f;
@@ -2895,13 +2896,13 @@ void pilotpoint_garage_disp(void *context) {
     pilotpoint_draw_offer_text(24,73);
     pilotpoint_draw_offers(24,73);
     packet = sprite_default_packet;
-    packet.image = 0x8406;
+    packet.image = BMP_CONF_WAKU_PARTS;
     packet.x = 24.0f;
     packet.y = 73.0f;
     packet.z = 90.0f;
     SprToBuf(&packet);
     points_packet = sprite_default_packet;
-    points_packet.image = 0x8407;
+    points_packet.image = BMP_CONF_WAKU_POINT;
     points_packet.x = 368.0f;
     points_packet.y = 193.0f;
     points_packet.z = 90.0f;
@@ -2916,19 +2917,19 @@ void pilotpoint_garage_disp(void *context) {
     pilotpoint_draw_machine_view();
     pilotpoint_draw_machine_specs(20,257);
     packet = sprite_default_packet;
-    packet.image = 0x8400;
+    packet.image = BMP_CONF_WAKU_GRAPH;
     packet.x = 20.0f;
     packet.y = 257.0f;
     packet.z = 90.0f;
     SprToBuf(&packet);
     packet = sprite_default_packet;
-    packet.image = 0x8405;
+    packet.image = BMP_CONF_WAKU_DATA;
     packet.x = 176.0f;
     packet.y = 239.0f;
     packet.z = 90.0f;
     SprToBuf(&packet);
     packet = sprite_default_packet;
-    packet.image = 0x9203;
+    packet.image = BMP_PIL_TOP_CONFIG;
     packet.x = 167.0f;
     packet.y = 38.0f;
     packet.z = 90.0f;
@@ -3155,8 +3156,8 @@ void pilotpoint_machine_get_init(void) {
     s32 n;
     u8 tick;
 
-    bitmap_load(0x8D);
-    bitmap_load(0x97);
+    bitmap_load(IMAGE_GROUP_ITEM);
+    bitmap_load(IMAGE_GROUP_RES);
     mem_util_set(pilotpoint_rewards, 0xFF, sizeof(pilotpoint_rewards));
 
     n = 0;
@@ -3164,7 +3165,7 @@ void pilotpoint_machine_get_init(void) {
     pilotpoint_rewards[n].kind = 0;
     pilotpoint_rewards[n].id = 0x20;
     pilotpoint_rewards[n].image = pilotpoint_reward_kind0_images[tick];
-    n += pilotpoint_rewards[n].image != 0x8D00;
+    n += pilotpoint_rewards[n].image != BMP_ITEM_COURSE00;
 
     pilotpoint_rewards[(s16)n].kind = 1;
     pilotpoint_rewards[(s16)n].id = OSGetTick() % 10 + 0x1F;
@@ -3177,12 +3178,12 @@ void pilotpoint_machine_get_init(void) {
 
     pilotpoint_rewards[(s16)n].kind = 5;
     pilotpoint_rewards[(s16)n].id = 0;
-    pilotpoint_rewards[(s16)n].image = 0x8D10;
+    pilotpoint_rewards[(s16)n].image = BMP_ITEM_MUSIC;
     game_progress_reset_shop_music_to_mute_city();
     n = (s16)n + 1;
     pilotpoint_rewards[(s16)n].kind = 6;
     pilotpoint_rewards[(s16)n].id = 0;
-    pilotpoint_rewards[(s16)n].image = 0x8D15;
+    pilotpoint_rewards[(s16)n].image = BMP_ITEM_TICKET;
     pilotpoint_rewards[(s16)n + 1].kind = 0xFFFF;
     pilotpoint_rewards[(s16)n + 1].id = 0xFF;
     pilotpoint_rewards[(s16)n + 1].image = 0xFFFF;
@@ -3229,7 +3230,7 @@ static void pilotpoint_draw_name_frame(f32 scale) {
     FontDrawPacket pkt;
 
     pkt = sprite_default_packet;
-    pkt.image = 0xC;
+    pkt.image = BMP_COM_WAKU;
     pkt.x = 320.0f;
     pkt.y = 402.0f;
     pkt.z = 10.0f;
@@ -3241,7 +3242,7 @@ static void pilotpoint_draw_message_frame(f32 scale, f32 y) {
     FontDrawPacket pkt;
 
     pkt = sprite_default_packet;
-    pkt.image = 0xC;
+    pkt.image = BMP_COM_WAKU;
     pkt.x = 320.0f;
     pkt.y = y;
     pkt.z = 10.0f;
@@ -3257,7 +3258,7 @@ static void pilotpoint_draw_ticket_frame(s16 n) {
     FontDrawPacket pkt;
 
     pkt = sprite_default_packet;
-    pkt.image = 0xC;
+    pkt.image = BMP_COM_WAKU;
     pkt.x = 449.0f;
     pkt.y = 329.0f;
     pkt.z = 10.0f;
@@ -3512,7 +3513,7 @@ void pilotpoint_machine_get_main(void) {
 
             dir = pp_reward % 2 == 0 ? 100 : -100;
             t = pp_frame - 25;
-            pkt.image = 0x8D14;
+            pkt.image = BMP_ITEM_SHINE;
             pkt.x = 320.0f + dir * mathutil_sin(32768.0f * (t / 20.0f));
             pkt.y = 140.0f + 10.0f * t;
             pkt.z = 7.0f;
@@ -3527,7 +3528,7 @@ void pilotpoint_machine_get_main(void) {
             pkt.flags = 0xA;
             SprToBuf(&pkt);
         } else if (pp_frame < 65 && pp_frame >= 45) {
-            pkt.image = 0x8D14;
+            pkt.image = BMP_ITEM_SHINE;
             pkt.x = 320.0f;
             pkt.y = 340.0f;
             pkt.z = 7.0f;
@@ -3623,8 +3624,8 @@ extern int memcard_has_succeeded(void);
 void pilotpoint_memcard_disp(void *context);
 
 void pilotpoint_machine_get_exit(void) {
-    bitmap_free(151);
-    bitmap_free(141);
+    bitmap_free(IMAGE_GROUP_RES);
+    bitmap_free(IMAGE_GROUP_ITEM);
     if (main_language == LANGUAGE_JAPANESE) {
         scene_models_free(SCENE_MODELS_OPERATION);
     } else {
@@ -3635,7 +3636,7 @@ void pilotpoint_machine_get_exit(void) {
 
 /* fzgx:begin pilotpoint_memcard_init */
 void pilotpoint_memcard_init(void) {
-    bitmap_load(151);
+    bitmap_load(IMAGE_GROUP_RES);
     sels_set_time_limit(4800);
     event_set_manager(pilotpoint_disp_event_manager);
     pilotpoint_memcard_disp_event = event_set("pilotpoint_memcard_disp", pilotpoint_memcard_disp, 0, 8);
@@ -3676,7 +3677,7 @@ void pilotpoint_memcard_main(void) {
 
 /* fzgx:begin pilotpoint_memcard_exit */
 void pilotpoint_memcard_exit(void) {
-    bitmap_free(151);
+    bitmap_free(IMAGE_GROUP_RES);
     event_set_manager(pilotpoint_disp_event_manager);
     event_remove(pilotpoint_memcard_disp_event);
 }
@@ -4006,7 +4007,7 @@ void pilotpoint_draw_password(void) {
     wave = 0.15f * mathutil_sin(game_frame_count * 0x444);
 
     pkt = sprite_default_packet;
-    pkt.image = 0x9105;
+    pkt.image = BMP_PAS_WAKU;
     pkt.x = 48.0f - dx;
     pkt.y = 87.0f;
     pkt.z = 0.101f;
@@ -4014,7 +4015,7 @@ void pilotpoint_draw_password(void) {
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = 0x9104;
+    pkt.image = BMP_PAS_W;
     pkt.x = 320.0f - dx;
     pkt.y = 153.0f;
     pkt.z = 0.099f;
@@ -4026,7 +4027,7 @@ void pilotpoint_draw_password(void) {
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = 0x9104;
+    pkt.image = BMP_PAS_W;
     pkt.x = 320.0f - dx;
     pkt.y = 153.0f;
     pkt.z = 0.099f;
@@ -4038,14 +4039,14 @@ void pilotpoint_draw_password(void) {
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = 0x9102;
+    pkt.image = BMP_PAS_GRAPH;
     pkt.x = 346.0f - dx;
     pkt.y = 217.0f;
     pkt.flags = 10;
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = 0x9103;
+    pkt.image = BMP_PAS_GRAPH_ARROW;
     pkt.x = (346.0f + ((v - 50) * 15 / 50)) - dx;
     pkt.y = 217.0f;
     pkt.flags = 10;
@@ -4053,7 +4054,7 @@ void pilotpoint_draw_password(void) {
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = 0x9100;
+    pkt.image = BMP_PAS_AREA;
     sprite_set_image_rect(&pkt, pkt.image, 0, course * 36, bitmap_get_image_width(pkt.image), 36);
     pkt.x = 228.0f - dx;
     pkt.y = 105.0f;
@@ -4064,7 +4065,7 @@ void pilotpoint_draw_password(void) {
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = 0x9101;
+    pkt.image = BMP_PAS_COURSE;
     sprite_set_image_rect(&pkt, pkt.image, 0, course * 28, bitmap_get_image_width(pkt.image), 28);
     pkt.x = 466.0f - dx;
     pkt.y = 105.0f;
@@ -4075,7 +4076,7 @@ void pilotpoint_draw_password(void) {
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
-    pkt.image = 0x9106;
+    pkt.image = BMP_PAS_VEHICLE_CV0;
     sprite_set_cell_grid(0, 0, 64, 64, 6, 7);
     i = CLAMP_LOW_FIRST(car, 0, 41);
     sprite_set_cell(&pkt, pkt.image, i % 6, i / 6);
@@ -4173,14 +4174,14 @@ void pilotpoint_gameover_main(void) {
     if (pilotpoint_submode_timer > 336.0) {
         t = (f32)(366.0 - pilotpoint_submode_timer) / 29.0;
         pkt = sprite_default_packet;
-        pkt.image = 0x9208;
+        pkt.image = BMP_PIL_GATE_TOP;
         pkt.x = 320.0f;
         pkt.flags = 14;
         y = t * (224.0f * t * t);
         pkt.y = y;
         SprToBuf(&pkt);
         pkt = sprite_default_packet;
-        pkt.image = 0x9207;
+        pkt.image = BMP_PIL_GATE_BOTTOM;
         pkt.x = 320.0f;
         pkt.y = 448.0f - y;
         pkt.flags = 6;
@@ -4190,14 +4191,14 @@ void pilotpoint_gameover_main(void) {
         t = mathutil_sin(16384.0f + 32768.0f * t);
         t = PPC_FABS(t);
         pkt = sprite_default_packet;
-        pkt.image = 0x9208;
+        pkt.image = BMP_PIL_GATE_TOP;
         pkt.x = 320.0f;
         y = 204.0f + 20.0f * t;
         pkt.y = y;
         pkt.flags = 14;
         SprToBuf(&pkt);
         pkt = sprite_default_packet;
-        pkt.image = 0x9207;
+        pkt.image = BMP_PIL_GATE_BOTTOM;
         pkt.x = 320.0f;
         pkt.y = 448.0f - y;
         pkt.flags = 6;
@@ -4207,30 +4208,30 @@ void pilotpoint_gameover_main(void) {
         pkt.x = 320.0f;
         pkt.y = 224.0f;
         pkt.flags = 14;
-        pkt.image = 0x9208;
+        pkt.image = BMP_PIL_GATE_TOP;
         SprToBuf(&pkt);
         pkt.flags = 6;
-        pkt.image = 0x9207;
+        pkt.image = BMP_PIL_GATE_BOTTOM;
         SprToBuf(&pkt);
     } else if (pilotpoint_submode_timer > 300) {
         pkt = sprite_default_packet;
         pkt.x = dx + 320;
         pkt.y = dy + 224;
         pkt.flags = 14;
-        pkt.image = 0x9208;
+        pkt.image = BMP_PIL_GATE_TOP;
         SprToBuf(&pkt);
         pkt.flags = 6;
-        pkt.image = 0x9207;
+        pkt.image = BMP_PIL_GATE_BOTTOM;
         SprToBuf(&pkt);
     } else {
         pkt = sprite_default_packet;
         pkt.x = 320.0f;
         pkt.y = 224.0f;
         pkt.flags = 14;
-        pkt.image = 0x9208;
+        pkt.image = BMP_PIL_GATE_TOP;
         SprToBuf(&pkt);
         pkt.flags = 6;
-        pkt.image = 0x9207;
+        pkt.image = BMP_PIL_GATE_BOTTOM;
         SprToBuf(&pkt);
     }
     if (game_mode_frame_count == 66.0) {
@@ -4250,7 +4251,7 @@ void pilotpoint_gameover_main(void) {
     font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
     pilotpoint_draw_card_messages(alpha);
     pkt = sprite_default_packet;
-    pkt.image = 0x9201;
+    pkt.image = BMP_PIL_GAMEOVER;
     pkt.x = 320.0f;
     pkt.y = 224.0f;
     pkt.flags = 10;
@@ -4296,13 +4297,13 @@ void pilotpoint_dest_main(void) {
     pkt.x = 320.0f;
     pkt.y = 224.0f;
     pkt.flags = 14;
-    pkt.image = 0x9208;
+    pkt.image = BMP_PIL_GATE_TOP;
     SprToBuf(&pkt);
     pkt.flags = 6;
-    pkt.image = 0x9207;
+    pkt.image = BMP_PIL_GATE_BOTTOM;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x9201;
+    pkt.image = BMP_PIL_GAMEOVER;
     pkt.x = 320.0f;
     pkt.y = 224.0f;
     pkt.flags = 10;
@@ -4430,7 +4431,7 @@ void pilotpoint_draw_pilot_rank_up(s32 frames_left) {
     f32 t;
 
     pkt = sprite_default_packet;
-    pkt.image = 0x9E2B;
+    pkt.image = BMP_SELAC_DATA_WAKU2;
     pkt.flags = 10;
     pkt.z = 0.09f;
     if (frames_left > 222.0) {
@@ -4464,9 +4465,9 @@ void pilotpoint_draw_pilot_rank_up(s32 frames_left) {
             t *= 2.0f;
             pkt = sprite_default_packet;
 #if VERSION == VERSION_JPN
-            pkt.image = 0x944C;
+            pkt.image = BMP_RAC_LIGHT;
 #else
-            pkt.image = 0x944D;
+            pkt.image = BMP_RAC_LIGHT;
 #endif
             pkt.x = 320.0f;
             pkt.y = 264.0f;
@@ -4481,7 +4482,7 @@ void pilotpoint_draw_pilot_rank_up(s32 frames_left) {
             font_set_pos(320.0f, 264.0f);
             font_printf("%s", pilotpoint_old_title);
             pkt = sprite_default_packet;
-            pkt.image = 0x9500;
+            pkt.image = BMP_RANK_ICON;
             sprite_set_cell_grid(0, 0, 20, 20, 10, 4);
             sprite_set_cell(&pkt, pkt.image, pilotpoint_old_rank % 10, pilotpoint_old_rank / 10);
             pkt.x = 230.0f;
@@ -4500,7 +4501,7 @@ void pilotpoint_draw_pilot_rank_up(s32 frames_left) {
             font_set_style(0);
             font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
             pkt = sprite_default_packet;
-            pkt.image = 0x9500;
+            pkt.image = BMP_RANK_ICON;
             sprite_set_cell_grid(0, 0, 20, 20, 10, 4);
             sprite_set_cell(&pkt, pkt.image, pilotpoint_new_rank % 10, pilotpoint_new_rank / 10);
             pkt.x = 230.0f;
@@ -4514,7 +4515,7 @@ void pilotpoint_draw_pilot_rank_up(s32 frames_left) {
         font_set_vertex_callback(sprite_outline_callback);
         font_set_vertex_callback_param(5.0f);
         pkt = sprite_default_packet;
-        pkt.image = 0x9202;
+        pkt.image = BMP_PIL_GREAT;
         pkt.z = 0.07f;
         pkt.x = 320.0f;
         pkt.y = 179.0f;
@@ -4549,7 +4550,7 @@ void pilotpoint_draw_points_reached(s32 frames_left) {
     FontDrawPacket pkt;
 
     pkt = sprite_default_packet;
-    pkt.image = 0x9E2B;
+    pkt.image = BMP_SELAC_DATA_WAKU2;
     pkt.flags = 10;
     pkt.z = 0.09f;
     if (frames_left > 222.0) {
@@ -4578,7 +4579,7 @@ void pilotpoint_draw_points_reached(s32 frames_left) {
         font_set_vertex_callback(sprite_outline_callback);
         font_set_vertex_callback_param(5.0f);
         pkt = sprite_default_packet;
-        pkt.image = 0x9200;
+        pkt.image = BMP_PIL_CONG;
         pkt.z = 0.07f;
         pkt.x = 320.0f;
         pkt.y = 179.0f;
@@ -4619,7 +4620,7 @@ static inline void pilotpoint_draw_new_title(s32 frames_left, char **texts) {
     FontDrawPacket pkt;
 
     pkt = sprite_default_packet;
-    pkt.image = 0x9E2B;
+    pkt.image = BMP_SELAC_DATA_WAKU2;
     pkt.flags = 10;
     pkt.z = 0.09f;
     if (frames_left > 222.0) {
@@ -4648,7 +4649,7 @@ static inline void pilotpoint_draw_new_title(s32 frames_left, char **texts) {
         font_set_vertex_callback(sprite_outline_callback);
         font_set_vertex_callback_param(5.0f);
         pkt = sprite_default_packet;
-        pkt.image = 0x9206;
+        pkt.image = BMP_PIL_WONDER;
         pkt.x = 320.0f;
         pkt.y = 179.0f;
         {
@@ -4749,7 +4750,7 @@ void pilotpoint_draw_card_messages(f32 alpha) {
         font_begin_text_bounds();
     } else {
         pkt = sprite_default_packet;
-        pkt.image = 0x9E2B;
+        pkt.image = BMP_SELAC_DATA_WAKU2;
         pkt.x = 320.0f;
         pkt.y = 375.0f;
         pkt.z = 0.08f;

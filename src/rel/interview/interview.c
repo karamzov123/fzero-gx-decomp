@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/inline_math.h"
 #include "dolphin/gx/GXLightObj.h"
 #include "rel/main_rel/camera_c_api.h"
@@ -92104,8 +92105,8 @@ void _prolog(void) {
     interview_disp_event_manager = alloc_from_heap(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "interview.c", IV_LINE(0x241, 0x23a));
     event_init(interview_calc_event_manager, 0x80);
     event_init(interview_disp_event_manager, 0x80);
-    bitmap_load(0x8C);
-    bitmap_load(0xA1);
+    bitmap_load(IMAGE_GROUP_INT);
+    bitmap_load(IMAGE_GROUP_SELGF);
     interview_timer = 0;
     interview_end_timer = -1;
     interview_exit_delay = 0x1E;
@@ -92139,8 +92140,8 @@ void _prolog(void) {
 
 void _epilog(void) {
     screen_fade_set_alpha(0.0f);
-    bitmap_free(140);
-    bitmap_free(161);
+    bitmap_free(IMAGE_GROUP_INT);
+    bitmap_free(IMAGE_GROUP_SELGF);
     event_set_manager(interview_calc_event_manager);
     event_exit();
     event_set_manager(interview_disp_event_manager);
@@ -93019,7 +93020,7 @@ void interview_draw_question_menu(void) {
     packet.y = 180.0f;
     packet.z = 10.0f;
     packet.flags = 6;
-    packet.image = 2;
+    packet.image = BMP_COM_WINDOW;
     packet.alpha = interview_question_menu_alpha;
     if (width < 200.0f) {
         width = 200.0f;
@@ -94441,7 +94442,7 @@ void interview_draw_board_closeup(void) {
     static const GXColor k_iv_shadow_black = {0, 0, 0, 0xFF};
 
     params = sprite_default_packet;
-    params.image = 18;
+    params.image = BMP_WHITE_MASK8X8;
     if (screen_is_wide()) {
         params.x = 106.0f;
         params.y = 175.0f;
@@ -95199,19 +95200,19 @@ void interview_draw_thanks(f32 value) {
     params.x = 320.0f;
     params.y = 240.0f;
     params.z = 20.0f;
-    params.image = 0x8c04;
+    params.image = BMP_INT_THANKS;
     params.flags = 10;
     params.alpha = value;
     SprToBuf(&params);
 
     params.z = 10.0f;
-    params.image = 0x8c06;
+    params.image = BMP_INT_LIGHT;
     interview_set_thanks_light_scale(&params, 2.0f);
     params.alpha = params.scale_y / 2.0f;
     SprToBuf(&params);
 
     params.z = 30.0f;
-    params.image = 0x8c06;
+    params.image = BMP_INT_LIGHT;
     params.color = k_iv_849c_color;
     interview_set_thanks_light_scale(&params, 3.0f);
     params.alpha = params.scale_y / 3.0f;
@@ -95264,7 +95265,7 @@ void interview_draw_diamond_cup_notice(f32 alpha) {
     sprite_save_wide_anchor();
     sprite_set_wide_anchor(320);
     packet = sprite_default_packet;
-    packet.image = 0xA105;
+    packet.image = BMP_SELGF_CUP_ICON_D;
     packet.x = 320.0f;
     packet.y = 238.0f + offset;
     packet.z = 3.0f;
@@ -95394,7 +95395,7 @@ void interview_draw_address(s16 x) {
     FontDrawPacket packet;
 
     packet = sprite_default_packet;
-    packet.image = 0x8C00;
+    packet.image = BMP_INT_ADRESS;
     packet.x = x;
     packet.y = 412.0f;
     packet.z = 2.0f;
@@ -95408,10 +95409,10 @@ void interview_draw_address(s16 x) {
 void interview_draw_live_header(void) {
     FontDrawPacket packet;
     packet = sprite_default_packet;
-    packet.image = 0x8C07;
+    packet.image = BMP_INT_LIVE_ALPHA;
     sprite_add_mask(&packet);
     packet = sprite_default_packet;
-    packet.image = 0x8C02;
+    packet.image = BMP_INT_LIVE;
     packet.x = 0.0f;
     packet.y = 25.0f;
     packet.z = 5.0f;
@@ -95419,7 +95420,7 @@ void interview_draw_live_header(void) {
     sprite_use_mask(&packet);
     SprToBuf(&packet);
     packet = sprite_default_packet;
-    packet.image = 0x8C01;
+    packet.image = BMP_INT_ASC_LIVE;
     packet.x = 24.0f;
     packet.y = 26.0f;
     packet.z = 3.0f;
@@ -95454,7 +95455,7 @@ void interview_draw_news_bar(void) {
     char text[1024];
 
     packet = sprite_default_packet;
-    packet.image = 0x8C09;
+    packet.image = BMP_INT_W;
     packet.x = 0.0f;
     packet.y = 410.0f;
     packet.z = 5.0f;
@@ -95468,7 +95469,7 @@ void interview_draw_news_bar(void) {
     SprToBuf(&packet);
 
     packet = sprite_default_packet;
-    packet.image = 0x8C05;
+    packet.image = BMP_INT_BAR;
     packet.x = 0.0f;
     packet.y = 410.0f;
     packet.z = 4.0f;
@@ -95542,7 +95543,7 @@ void interview_draw_news_bar(void) {
     interview_draw_scrolling_text(text);
 
     packet = sprite_default_packet;
-    packet.image = 0x8C05;
+    packet.image = BMP_INT_BAR;
     packet.x = 0.0f;
     packet.y = 448.0f;
     packet.z = 4.0f;
@@ -95581,7 +95582,7 @@ void interview_draw_scrolling_text(const char *text) {
         static const GXColor k_iv_shadow_black = {0, 0, 0, 0xFF};
 
         params = sprite_default_packet;
-        params.image = 5;
+        params.image = BMP_COM_GRADATION_CHIP;
         params.x = -8.0f;
         params.y = 450.0f;
         params.color = k_iv_shadow_black;
@@ -95597,7 +95598,7 @@ void interview_draw_scrolling_text(const char *text) {
         static const GXColor k_iv_shadow_black = {0, 0, 0, 0xFF};
 
         params = sprite_default_packet;
-        params.image = 5;
+        params.image = BMP_COM_GRADATION_CHIP;
         params.x = -8.0f;
         params.y = 450.0f;
         params.color = k_iv_shadow_black;

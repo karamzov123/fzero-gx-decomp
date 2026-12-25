@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "rel/main_rel/font_api.h"
 #include "dol/mtx.h"
 #include "game/mtx34.h"
@@ -1996,7 +1997,7 @@ void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32
     FontDrawPacket packet;
 
     packet = sprite_default_packet;
-    packet.image = 0x12;
+    packet.image = BMP_WHITE_MASK8X8;
     packet.x = x;
     packet.y = y;
     packet.z = z;
@@ -2006,7 +2007,7 @@ void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32
     SprToBuf(&packet);
 
     packet = sprite_default_packet;
-    packet.image = 0x12;
+    packet.image = BMP_WHITE_MASK8X8;
     packet.x = x;
     packet.y = y;
     packet.z = z;
@@ -2016,7 +2017,7 @@ void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32
     SprToBuf(&packet);
 
     packet = sprite_default_packet;
-    packet.image = 0x12;
+    packet.image = BMP_WHITE_MASK8X8;
     packet.x = x;
     packet.y = y + height;
     packet.z = z;
@@ -2027,7 +2028,7 @@ void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32
     SprToBuf(&packet);
 
     packet = sprite_default_packet;
-    packet.image = 0x12;
+    packet.image = BMP_WHITE_MASK8X8;
     packet.x = x + width;
     packet.y = y;
     packet.z = z;
@@ -2097,7 +2098,7 @@ void sprite_draw_frame(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32 
 {
     FontDrawPacket packet = sprite_default_packet;
 
-    packet.image = 12;
+    packet.image = BMP_COM_WAKU;
     packet.x = x;
     packet.y = y;
     packet.z = z;
@@ -2114,7 +2115,7 @@ void sprite_draw_frame(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32 
 void sprite_draw_window(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32 z) {
     FontDrawPacket params = sprite_default_packet;
 
-    params.image = 2;
+    params.image = BMP_COM_WINDOW;
     params.x = x;
     params.y = y;
     params.z = z;
@@ -2148,7 +2149,7 @@ void sprite_draw_text_in_frame(GXColor *color, f32 x, f32 y, f32 z, f32 margin, 
     width = padding + width;
     height = padding + font_get_height(text);
     packet = sprite_default_packet;
-    packet.image = 12;
+    packet.image = BMP_COM_WAKU;
     packet.x = x;
     packet.y = y;
     packet.z = z;
@@ -2180,7 +2181,7 @@ void sprite_draw_text_in_window(GXColor *color, f32 x, f32 y, f32 z, f32 padding
     {
         FontDrawPacket rec = sprite_default_packet;
 
-        rec.image = 2;
+        rec.image = BMP_COM_WINDOW;
         rec.x = x;
         rec.y = y;
         rec.z = z;

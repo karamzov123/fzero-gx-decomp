@@ -1,5 +1,7 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "game/hud_flag.h"
+#include "game/image_id.h"
 #include "game/race_mode.h"
 #include "game/course_id.h"
 #include "game/replay_event_names.h"
@@ -507,7 +509,7 @@ void operation_race_setup(RaceState *race_state) {
     race->flags |= 0x800000;
     operation_race_setup_cleared = 0;
     previous_heap = OSSetCurrentHeap(game_get_race_heap());
-    bitmap_load(148);
+    bitmap_load(IMAGE_GROUP_RAC);
     OSSetCurrentHeap(previous_heap);
 }
 
@@ -549,7 +551,7 @@ void operation_race_exit(RaceState *state) {
     u32 race_heap, previous_heap;
     race_heap = game_get_race_heap();
     previous_heap = OSSetCurrentHeap(race_heap);
-    bitmap_free(148);
+    bitmap_free(IMAGE_GROUP_RAC);
     OSSetCurrentHeap(previous_heap);
     operation_watch_exit();
 }
@@ -559,7 +561,7 @@ void license_card_race_exit(RaceState *state) {
 
     race_heap = game_get_race_heap();
     previous_heap = OSSetCurrentHeap(race_heap);
-    bitmap_free(148);
+    bitmap_free(IMAGE_GROUP_RAC);
     if (license_card_car_a != 0) {
         parts_free_car(license_card_car_a);
         alloc_free_to_heap(__OSCurrHeap, license_card_car_a, "operation.c", 1035);
@@ -1131,7 +1133,7 @@ void operation_watch_main(void) {
         mode_next_submode = SMD_TITLE_RANKING;
         return;
     }
-    hud_flags[0] |= 0x40000000;
+    hud_flags[0] |= HUD_ENERGY;
     hud_draw_energy_meter_for_operation(0);
     if (operation_frame > 3 && operation_guide_music_started == 0) {
         sound_bgm_play(sound_streams->bgm, 0x34);
@@ -1997,7 +1999,7 @@ void license_card_update_pages(void) {
 
     game_get_race_state(&race);
     pkt = sprite_default_packet;
-    pkt.image = 0x12;
+    pkt.image = BMP_WHITE_MASK8X8;
     {
         static const GXColor clear = { 0x00, 0x00, 0x00, 0x00 };
         pkt.color = clear;

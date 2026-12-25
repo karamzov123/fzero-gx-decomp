@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/race_mode.h"
 #include "game/course_id.h"
 #include "game/flag_bit.h"
@@ -484,30 +485,30 @@ void _prolog(void) {
     camera_manager_create(sel_main_event_manager, sel_draw_event_manager);
     scene_models_load(SCENE_MODELS_SEL);
     if (state->flags & 0x40000000) {
-        bitmap_create_heap(2);
+        bitmap_create_heap(IMAGE_GROUP_ADVAC);
         load_mode_bitmaps(mode_current);
         load_cancel_all();
         load_free_all_slots();
         load_queue_reset_aram_cursor();
-        bitmap_cache_open(1, 0);
-        bitmap_cache_open(2, 0);
-        bitmap_cache_open(3, 0);
+        bitmap_cache_open(IMAGE_GROUP_ADV, 0);
+        bitmap_cache_open(IMAGE_GROUP_ADVAC, 0);
+        bitmap_cache_open(IMAGE_GROUP_ADVGC, 0);
     } else if (state->flags & 0x02000000) {
-        bitmap_load(0x9A);
-        bitmap_load(0x9B);
-        bitmap_load(0x30);
+        bitmap_load(IMAGE_GROUP_SEL);
+        bitmap_load(IMAGE_GROUP_SEL1P);
+        bitmap_load(IMAGE_GROUP_CARNAME_BFALCON);
     } else {
-        bitmap_create_heap(2);
-        bitmap_load(0x9A);
-        bitmap_load(0x9B);
-        bitmap_load(0x9D);
-        bitmap_load(0xA1);
-        bitmap_load(0x9C);
-        bitmap_load(0xA2);
+        bitmap_create_heap(IMAGE_GROUP_ADVAC);
+        bitmap_load(IMAGE_GROUP_SEL);
+        bitmap_load(IMAGE_GROUP_SEL1P);
+        bitmap_load(IMAGE_GROUP_SEL4P);
+        bitmap_load(IMAGE_GROUP_SELGF);
+        bitmap_load(IMAGE_GROUP_SEL1W);
+        bitmap_load(IMAGE_GROUP_SELTA);
         load_cancel_all();
         load_free_all_slots();
         load_queue_reset_aram_cursor();
-        bitmap_cache_open(2, 1);
+        bitmap_cache_open(IMAGE_GROUP_ADVAC, 1);
     }
     sprite_set_wide_anchor(0x140);
     if (!(state->flags & 0x02000000) && !(state->flags & 0x80000000)) {
@@ -521,10 +522,10 @@ void _prolog(void) {
         if (!(state->flags & 0x20)) {
             scene_models_preload(SCENE_MODELS_SEL);
             scene_models_preload(SCENE_MODELS_STORY);
-            bitmap_preload(0x9A);
-            bitmap_preload(0x9B);
-            bitmap_preload(0xBA);
-            bitmap_preload(0xA0);
+            bitmap_preload(IMAGE_GROUP_SEL);
+            bitmap_preload(IMAGE_GROUP_SEL1P);
+            bitmap_preload(IMAGE_GROUP_STO);
+            bitmap_preload(IMAGE_GROUP_SELFA);
         }
         load_queue_reset_stream_buffer();
         sel_stream_buffer_free_queued = 1;
@@ -744,21 +745,21 @@ void _epilog(void) {
 
     sound_scene_end();
     if (race_select.flags & 0x40000000) {
-        bitmap_cache_close(3);
-        bitmap_cache_close(2);
-        bitmap_cache_close(1);
+        bitmap_cache_close(IMAGE_GROUP_ADVGC);
+        bitmap_cache_close(IMAGE_GROUP_ADVAC);
+        bitmap_cache_close(IMAGE_GROUP_ADV);
         load_free_mode_bitmaps(mode_current);
-        bitmap_destroy_heap(2);
+        bitmap_destroy_heap(IMAGE_GROUP_ADVAC);
     } else {
-        bitmap_cache_close(2);
-        bitmap_free(0xa2);
-        bitmap_free(0x9c);
-        bitmap_free(0xa1);
-        bitmap_free(0x9d);
-        bitmap_free(0x9b);
-        bitmap_free(0x9a);
-        bitmap_free(0x95);
-        bitmap_destroy_heap(2);
+        bitmap_cache_close(IMAGE_GROUP_ADVAC);
+        bitmap_free(IMAGE_GROUP_SELTA);
+        bitmap_free(IMAGE_GROUP_SEL1W);
+        bitmap_free(IMAGE_GROUP_SELGF);
+        bitmap_free(IMAGE_GROUP_SEL4P);
+        bitmap_free(IMAGE_GROUP_SEL1P);
+        bitmap_free(IMAGE_GROUP_SEL);
+        bitmap_free(IMAGE_GROUP_RANK);
+        bitmap_destroy_heap(IMAGE_GROUP_ADVAC);
     }
     scene_models_free(SCENE_MODELS_SEL);
     if (mode_next == MD_GAME) {
@@ -1233,7 +1234,7 @@ void sel_course_init(void) {
     sel_validate_course_cursor(&race_select);
     if (race_select.mode != RACE_MODE_GRAND_PRIX) {
         load_queue_reset_aram_cursor();
-        bitmap_cache_open(3, 0);
+        bitmap_cache_open(IMAGE_GROUP_ADVGC, 0);
     }
     sel_next_screen = -1;
     sels_set_time_limit(0x2D0);
@@ -1679,8 +1680,8 @@ void sel_course_main(void) {
                             sel_course_pending_step = 0;
                             sel_rewind_screen_step(&race_select, mode_current_submode);
                             load_queue_reset_aram_cursor();
-                            bitmap_cache_close(3);
-                            bitmap_cache_open(3, 0);
+                            bitmap_cache_close(IMAGE_GROUP_ADVGC);
+                            bitmap_cache_open(IMAGE_GROUP_ADVGC, 0);
                         }
                     }
                     break;
@@ -1702,7 +1703,7 @@ void sel_course_exit(void) {
         race_select.mode = -1;
     }
     if (race_select.mode != RACE_MODE_GRAND_PRIX) {
-        bitmap_cache_close(3);
+        bitmap_cache_close(IMAGE_GROUP_ADVGC);
     }
     sel_wait_for_loads();
     ghost_store_selected();
@@ -1734,7 +1735,7 @@ void sel_machine_init(void) {
     s16 mode;
     s64 result;
     count = 4;
-    bitmap_free(159);
+    bitmap_free(IMAGE_GROUP_SELAF);
     select = &race_select;
     if (!(select->flags & 0x80000000) && mode_prev_submode != SMD_SEL_CUST_LOAD) {
         sel_load_vehicle_archive(sel_car_models);
@@ -1820,7 +1821,7 @@ void sel_machine_init(void) {
                 }
             }
             if (select->flags & 0x100) {
-                bitmap_load(160);
+                bitmap_load(IMAGE_GROUP_SELFA);
             }
         }
         sel_load_custom_car_parts(sel_custom_car_models, sel_player_custom_car_models);
@@ -2197,7 +2198,7 @@ void sel_machine_exit(void) {
         sels_free_views(sel_car_views, n);
         sels_free_views(sel_car_map_view, 1);
         if (select->flags & 0x100) {
-            bitmap_free(0xa0);
+            bitmap_free(IMAGE_GROUP_SELFA);
         }
     }
 
@@ -2237,8 +2238,8 @@ void sel_start_your_engine_init(void) {
     fade_begin(1, sel_fade_frames, sel_draw_event_manager);
     sel_screen_frame_counter = 0;
     sel_next_screen = -1;
-    bitmap_load(0x8b);
-    bitmap_load(0xa1);
+    bitmap_load(IMAGE_GROUP_GRA);
+    bitmap_load(IMAGE_GROUP_SELGF);
     game_preload_car_archives();
 }
 /* fzgx:end sel_start_your_engine_init */
@@ -2274,7 +2275,7 @@ void sel_start_your_engine_main(void) {
 /* fzgx:begin sel_start_your_engine_exit */
 void sel_start_your_engine_exit(void) {
     sel_wait_for_loads();
-    bitmap_free(0x8b);
+    bitmap_free(IMAGE_GROUP_GRA);
     if ((sel_disp_event) != -1) {
         event_set_manager(sel_draw_event_manager);
         event_remove(sel_disp_event);
@@ -2662,10 +2663,10 @@ void sel_config_init(void) {
         load_set_lock_new_slots(1);
         scene_models_preload_effects();
         scene_models_preload(SCENE_MODELS_RACE);
-        bitmap_preload(0xBA);
-        bitmap_preload(0xBB);
+        bitmap_preload(IMAGE_GROUP_STO);
+        bitmap_preload(IMAGE_GROUP_VIEW);
         car_preload_crash_models();
-        bitmap_preload(0x94);
+        bitmap_preload(IMAGE_GROUP_RAC);
         load_set_lock_new_slots(0);
         load_queue_call(sel_store_aram_cursor, &game_save_aram_cursors[3]);
     } else {
@@ -2678,7 +2679,7 @@ void sel_config_init(void) {
         game_save_aram_cursors[2] = game_save_aram_cursors[1];
         scene_models_preload_effects();
         scene_models_preload(SCENE_MODELS_RACE);
-        bitmap_preload(0xBB);
+        bitmap_preload(IMAGE_GROUP_VIEW);
         load_queue_call(sel_store_aram_cursor, &game_save_aram_cursors[3]);
     }
     load_queue_reset_stream_buffer();
@@ -3860,7 +3861,7 @@ void sel_challenger_wait_init(void) {
     race_select.screen_states->opponent_waiting = 0;
     sel_next_screen = -1;
     sound_bgm_play_new(sound_streams->bgm, 0x1f);
-    bitmap_load(2);
+    bitmap_load(IMAGE_GROUP_ADVAC);
 }
 /* fzgx:end sel_challenger_wait_init */
 
@@ -3899,7 +3900,7 @@ void sel_challenger_wait_main(void) {
 
 /* fzgx:begin sel_challenger_wait_exit */
 void sel_challenger_wait_exit(void) {
-    bitmap_free(2);
+    bitmap_free(IMAGE_GROUP_ADVAC);
     if ((sel_disp_event) != -1) {
         event_set_manager(sel_draw_event_manager);
         event_remove(sel_disp_event);
@@ -5149,10 +5150,10 @@ s16 sel_update_car_map(RaceSelect *setup) {
             } else {
                 stage = sels_get_cup_course(race_select.cup, 0);
                 scene_models_preload_effects();
-                bitmap_preload(0xBB);
-                bitmap_preload(0x9A);
-                bitmap_preload(0x9B);
-                bitmap_preload(0xA1);
+                bitmap_preload(IMAGE_GROUP_VIEW);
+                bitmap_preload(IMAGE_GROUP_SEL);
+                bitmap_preload(IMAGE_GROUP_SEL1P);
+                bitmap_preload(IMAGE_GROUP_SELGF);
                 scene_models_preload(SCENE_MODELS_SEL);
                 sprintf(tpl, "stage/selst%02d.tpl.lz", stage);
                 sprintf(gma, "stage/selst%02d.gma.lz", stage);

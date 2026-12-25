@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/screen.h"
 #include "dolphin/gx/GXInternal.h"
@@ -365,50 +366,50 @@ u16 font_chars[FONT_TABLE_COUNT] = {
 #endif
 u16 font_empty_char_list[2] = {0, 0};
 FontInfo font_table[44] = {
-    {0x201, 28, 24, 0x30, 0x3A, 11, 1, 0.09090909f, 1.0f, 0.0032467532f, 0.041666668f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0x205, 28, 24, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.007142857f, 0.020833334f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0xF, 8, 16, 0x20, 0x7A, 16, 6, 0.0625f, 0.125f, 0.0078125f, 0.0078125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0xE, 12, 12, 0x0, 0x7F, 16, 8, 0.0625f, 0.125f, 0.0052083335f, 0.010416667f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0x7, 12, 14, 0x41, 0x5A, 8, 4, 0.125f, 0.25f, 0.010416667f, 0.017857144f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0x8, 18, 18, 0x20, FONT_P(0x73, 0x7A), 12, 7, 0.083333336f, 0.140625f, 0.0046296297f, 0.0078125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0x8, 18, 18, 0x20, FONT_P(0x73, 0x7A), 12, 7, 0.083333336f, 0.140625f, 0.0046296297f, 0.0078125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0x3, 12, 16, 0x20, 0x7A, 12, 8, 0.083333336f, 0.125f, 0.0069444445f, 0.0078125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0x4, 24, 24, 0x20, FONT_P(0x7A, 0x7C), 12, 8, 0.083333336f, 0.125f, 0.0034722222f, 0.0052083335f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0x890E, 8, 10, 0x41, 0x5A, 8, 4, 0.125f, 0.25f, 0.015625f, 0.025f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {FONT_J(0x944E, 0x944D), 24, 32, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.008333334f, 0.010416667f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {FONT_J(0x9452, 0x9451), 24, 24, 0x31, 0x36, 3, 2, 0.33333334f, 0.5f, 0.013888889f, 0.020833334f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {FONT_J(0x9427, 0x9426), 44, 56, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0045454544f, 0.008928572f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {FONT_J(0x9428, 0x9427), 16, 20, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0125f, 0.025f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {FONT_J(0x9433, 0x9432), 20, 20, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.01f, 0.016666668f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {FONT_J(0x942C, 0x942B), 24, 32, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.008333334f, 0.015625f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {FONT_J(0x942E, 0x942D), 60, 52, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0033333334f, 0.009615385f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {FONT_J(0x943D, 0x943C), 72, 64, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0027777778f, 0.0078125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0x9703, 16, 20, 0x30, 0x3B, 12, 1, 0.083333336f, 1.0f, 0.0052083335f, 0.05f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {FONT_J(0x9731, 0x9730), 24, 32, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.008333334f, 0.010416667f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {FONT_J(0x9733, 0x9732), 24, 24, 0x31, 0x36, 3, 2, 0.33333334f, 0.5f, 0.013888889f, 0.020833334f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {FONT_J(0x971A, 0x9719), 18, 20, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0046296297f, 0.0125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {FONT_J(0x971B, 0x971A), 12, 12, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0069444445f, 0.020833334f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {FONT_J(0x972D, 0x972C), 32, 36, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.00625f, 0.013888889f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {FONT_J(0x972E, 0x972D), 40, 44, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.005f, 0.011363637f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0x9811, 32, 24, 0x30, 0x3C, 5, 3, 0.2f, 0.33333334f, 0.00625f, 0.013888889f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0x9902, 8, 12, 0x30, 0x39, 10, 1, 0.1f, 1.0f, 0.0125f, 0.083333336f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0x9905, 10, 16, 0x30, 0x39, 10, 1, 0.08928572f, 1.0f, 0.008928572f, 0.0625f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {FONT_J(0x9906, 0x990D), 12, 26, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0069444445f, 0.009615385f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {FONT_J(0x990A, 0x9909), 24, 32, 0x41, 0x5A, 10, 3, 0.1f, 0.33333334f, 0.004166667f, 0.010416667f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {FONT_J(0x990B, 0x990A), 12, 16, 0x41, 0x5A, 10, 4, 0.1f, 0.25f, 0.008333334f, 0.015625f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {FONT_J(0x990D, 0x990C), 8, 12, 0x30, 0x39, 10, 1, 0.1f, 1.0f, 0.0125f, 0.083333336f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {FONT_J(0x9725, 0x9724), 20, 20, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.01f, 0.016666668f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0x9A1E, 16, 16, 0x41, 0x5A, 8, 4, 0.125f, 0.25f, 0.0078125f, 0.015625f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0x9A26, 16, 16, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0125f, 0.03125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0x9A07, 12, 26, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0069444445f, 0.009615385f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0x9E29, 24, 16, 0x30, 0x3C, 5, 3, 0.2f, 0.33333334f, 0.008333334f, 0.020833334f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0x9E22, 40, 52, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.005f, 0.009615385f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0x9E27, 56, 68, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0035714286f, 0.007352941f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0x9F0A, 32, 24, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.00625f, 0.020833334f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0xBB02, 48, 36, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.004166667f, 0.013888889f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
-    {0xBB04, 32, 24, 0x30, 0x3C, 5, 3, 0.2f, 0.33333334f, 0.00625f, 0.013888889f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_ADVAC_CREDIT_NUM, 28, 24, 0x30, 0x3A, 11, 1, 0.09090909f, 1.0f, 0.0032467532f, 0.041666668f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_ADVAC_START_NUM, 28, 24, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.007142857f, 0.020833334f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_ASC_BALL8X16_02, 8, 16, 0x20, 0x7A, 16, 6, 0.0625f, 0.125f, 0.0078125f, 0.0078125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_ASC12X12, 12, 12, 0x0, 0x7F, 16, 8, 0.0625f, 0.125f, 0.0052083335f, 0.010416667f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_ASC_14X16, 12, 14, 0x41, 0x5A, 8, 4, 0.125f, 0.25f, 0.010416667f, 0.017857144f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_ASC_18X18, 18, 18, 0x20, FONT_P(0x73, 0x7A), 12, 7, 0.083333336f, 0.140625f, 0.0046296297f, 0.0078125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_ASC_18X18, 18, 18, 0x20, FONT_P(0x73, 0x7A), 12, 7, 0.083333336f, 0.140625f, 0.0046296297f, 0.0078125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_ASC_SEL12X16, 12, 16, 0x20, 0x7A, 12, 8, 0.083333336f, 0.125f, 0.0069444445f, 0.0078125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_ASC_SEL24X24, 24, 24, 0x20, FONT_P(0x7A, 0x7C), 12, 8, 0.083333336f, 0.125f, 0.0034722222f, 0.0052083335f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_GAR_ASC_8X10, 8, 10, 0x41, 0x5A, 8, 4, 0.125f, 0.25f, 0.015625f, 0.025f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RAC_ASC_TIME_NUM, 24, 32, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.008333334f, 0.010416667f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RAC_FACE_NUM, 24, 24, 0x31, 0x36, 3, 2, 0.33333334f, 0.5f, 0.013888889f, 0.020833334f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RAC_RANK_NUM, 44, 56, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0045454544f, 0.008928572f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RAC_RANK_NUM_S, 16, 20, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0125f, 0.025f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RAC_VS_RANK_NUM, 20, 20, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.01f, 0.016666668f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RAC_SPEED_NUM, 24, 32, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.008333334f, 0.015625f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RAC_TIME_AC, 60, 52, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0033333334f, 0.009615385f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RAC_TIME_AC_S, 72, 64, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0027777778f, 0.0078125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RES_ASC, 16, 20, 0x30, 0x3B, 12, 1, 0.083333336f, 1.0f, 0.0052083335f, 0.05f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RES_ASC_TIME_NUM, 24, 32, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.008333334f, 0.010416667f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RES_FACE_NUM, 24, 24, 0x31, 0x36, 3, 2, 0.33333334f, 0.5f, 0.013888889f, 0.020833334f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RES_NAME_ASC, 18, 20, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0046296297f, 0.0125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RES_NAME_ASC_S, 12, 12, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0069444445f, 0.020833334f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RES_TIME_NUM, 32, 36, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.00625f, 0.013888889f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RES_TIME_NUM_S, 40, 44, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.005f, 0.011363637f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RESAC_NUM, 32, 24, 0x30, 0x3C, 5, 3, 0.2f, 0.33333334f, 0.00625f, 0.013888889f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RESGC_ASC_SS, 8, 12, 0x30, 0x39, 10, 1, 0.1f, 1.0f, 0.0125f, 0.083333336f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RESGC_ASC_Y, 10, 16, 0x30, 0x39, 10, 1, 0.08928572f, 1.0f, 0.008928572f, 0.0625f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RESGC_CUSTOM_FONT, 12, 26, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0069444445f, 0.009615385f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RESGC_PLATE_ASC, 24, 32, 0x41, 0x5A, 10, 3, 0.1f, 0.33333334f, 0.004166667f, 0.010416667f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RESGC_PLATE_ASC_S, 12, 16, 0x41, 0x5A, 10, 4, 0.1f, 0.25f, 0.008333334f, 0.015625f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RESGC_V_ASC, 8, 12, 0x30, 0x39, 10, 1, 0.1f, 1.0f, 0.0125f, 0.083333336f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_RES_VS_RANK_NUM, 20, 20, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.01f, 0.016666668f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_SEL_NAME_ASC, 16, 16, 0x41, 0x5A, 8, 4, 0.125f, 0.25f, 0.0078125f, 0.015625f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_SEL_WEIGHT_NUM, 16, 16, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0125f, 0.03125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_SEL_CUSTOM_FONT, 12, 26, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0069444445f, 0.009615385f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_SELAC_DATA_NUM, 24, 16, 0x30, 0x3C, 5, 3, 0.2f, 0.33333334f, 0.008333334f, 0.020833334f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_SELAC_TIME_NUM, 40, 52, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.005f, 0.009615385f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_SELAC_TIME_NUM_S, 56, 68, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0035714286f, 0.007352941f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_SELAF_COIN_NUM, 32, 24, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.00625f, 0.020833334f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_VIEW_LAP_NUM, 48, 36, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.004166667f, 0.013888889f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_VIEW_NUM, 32, 24, 0x30, 0x3C, 5, 3, 0.2f, 0.33333334f, 0.00625f, 0.013888889f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
     {0xFFFFFFFF, 24, 24, 0x0, 0x0, 1, 1, 1.0f, 1.0f, 0.041666668f, 0.041666668f, "asc_24x24", 0x120, font_chars, font_char_slots, 1.0f},
-    {FONT_J(0x9603, 0x9607), 24, 32, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.008333334f, 0.015625f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {BMP_REP_SPEED_NUM, 24, 32, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.008333334f, 0.015625f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
 };
 char *font_type_names[44] = {
     "FONT_ADVAC_CREDIT_NUM",
@@ -3065,7 +3066,7 @@ void font_draw_window_at_z(FontColor fill_color, f32 z, f32 padding) {
         x = (left+right)/2.0f;
         y = (top+bottom)/2.0f;
         a = fill_color.a;
-        draw.image = 2;
+        draw.image = BMP_COM_WINDOW;
         draw.x = x;
         draw.y = y;
         draw.z = z;
@@ -3116,7 +3117,7 @@ void font_draw_highlight(FontColor color, f32 z, f32 ofs) {
     h = PPC_ABS((top - bottom));
     s = sprite_default_packet;
     s.z = z;
-    s.image = 18;
+    s.image = BMP_WHITE_MASK8X8;
     s.alpha = 0.1882353f;
     s.flags = 10;
     s.color = c;

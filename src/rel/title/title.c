@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/race_mode.h"
 #include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/game_api.h"
@@ -219,7 +220,7 @@ u32 title_unused_six_words[6];
 static void draw_press_start_image(void) {
     FontDrawPacket packet;
     packet = sprite_default_packet;
-    packet.image = 0x102;
+    packet.image = BMP_ADV_START;
     sprite_set_image_rect(&packet, packet.image, 0, TEX_HEIGHT(packet.image) * 3, TEX_WIDTH(packet.image), TEX_HEIGHT(packet.image));
     packet.x = 320.0f;
     packet.y = 362.0f;
@@ -336,7 +337,7 @@ static void draw_logo(f32 alpha) {
     FontDrawPacket packet;
     sprite_set_wide_anchor(320);
     packet = sprite_default_packet;
-    packet.image = 0x300;
+    packet.image = BMP_ADVGC_LOGO_GC;
     packet.x = 320.0f;
     packet.y = 120.0f;
     packet.z = 2.0f;
@@ -349,7 +350,7 @@ static void draw_logo(f32 alpha) {
     packet.vertex_callback = title_logo_fire_callback;
     SprToBuf(&packet);
     packet.flags &= ~0x4000000;
-    packet.image = 0x302;
+    packet.image = BMP_ADVGC_LOGO_GC_W;
     packet.alpha = 0.75f * alpha;
     packet.z = 3.0f;
     SprToBuf(&packet);
@@ -362,12 +363,12 @@ static void draw_copyright(void) {
     FontDrawPacket packet;
     sprite_set_wide_anchor(96);
     packet = sprite_default_packet;
-    packet.image = 0x100;
+    packet.image = BMP_ADV_CHOSAKU;
     packet.x = 16.0f;
     packet.y = 464.0f;
     packet.z = 0.01f;
     packet.flags = 13;
-    sprite_set_image_rect(&packet, 0x100, 0, 0, 250, 34);
+    sprite_set_image_rect(&packet, BMP_ADV_CHOSAKU, 0, 0, 250, 34);
     SprToBuf(&packet);
     sprite_clear_wide_anchor();
     sprite_set_wide_anchor(544);
@@ -608,7 +609,7 @@ void title_logo_init(void) {
     char name[0x20];
 
     if (mode_prev_submode != SMD_TITLE_RATING) {
-        bitmap_load(0x8E);
+        bitmap_load(IMAGE_GROUP_LOGO);
     }
     title_logo_frames_left = 30;
     if (game_first_boot == 0) {
@@ -640,8 +641,8 @@ void title_logo_init(void) {
         s8 i;
         load_free_all_slots();
         load_queue_reset_aram_cursor();
-        bitmap_preload(1);
-        bitmap_preload(3);
+        bitmap_preload(IMAGE_GROUP_ADV);
+        bitmap_preload(IMAGE_GROUP_ADVGC);
         stage_preload(title_demo_course, 0);
         background_preload(title_demo_course, 0);
         car_preload_common_textures();
@@ -655,18 +656,18 @@ void title_logo_init(void) {
         scene_models_preload(SCENE_MODELS_RACE);
     } else {
         load_free_all_slots();
-        bitmap_preload(1);
-        bitmap_preload(0x87);
+        bitmap_preload(IMAGE_GROUP_ADV);
+        bitmap_preload(IMAGE_GROUP_END);
         load_queue_file("movie/story00.txt", 1);
         load_queue_file("movie/story01A.txt", 1);
         load_queue_file("vehicle/vehicle_sel.arc.lz", 1);
         scene_models_preload(SCENE_MODELS_SEL);
-        bitmap_preload(0x9A);
-        bitmap_preload(0x9B);
-        bitmap_preload(0x9D);
-        bitmap_preload(0xA1);
-        bitmap_preload(0x9C);
-        bitmap_preload(0xA2);
+        bitmap_preload(IMAGE_GROUP_SEL);
+        bitmap_preload(IMAGE_GROUP_SEL1P);
+        bitmap_preload(IMAGE_GROUP_SEL4P);
+        bitmap_preload(IMAGE_GROUP_SELGF);
+        bitmap_preload(IMAGE_GROUP_SEL1W);
+        bitmap_preload(IMAGE_GROUP_SELTA);
     }
     screen_fade_set_alpha(0.0f);
     sound_mode_init();
@@ -4704,8 +4705,8 @@ typedef struct {
 
 static const TitleLogoLine title_logo_lines[4][2] = {
     { { -2, 0, 0 }, { -2, 0, 0 } },
-    { { 0x8E00, 6, 0x63 }, { 0x8E01, 6, 0x100 } },
-    { { 0x8E03, 10, 0xF0 }, { -1, 0, 0 } },
+    { { BMP_LOGO_NINTENDO, 6, 0x63 }, { BMP_LOGO_SEGA, 6, 0x100 } },
+    { { BMP_LOGO_AV, 10, 0xF0 }, { -1, 0, 0 } },
     { { -1, 0, 0 }, { -1, 0, 0 } },
 };
 
@@ -4813,15 +4814,15 @@ void title_logo_exit(void) {
     title_shows_press_start = 0;
     title_logo_fading_out = 0;
     debug_text_clear();
-    bitmap_free(0x8E);
+    bitmap_free(IMAGE_GROUP_LOGO);
     sound_mode_exit();
 }
 
 void title_demo_init(void) {
     title_scene_is_ending = 0;
     title_demo_menu_files_queued = 0.0f;
-    bitmap_load(1);
-    bitmap_load(3);
+    bitmap_load(IMAGE_GROUP_ADV);
+    bitmap_load(IMAGE_GROUP_ADVGC);
 }
 
 /* Demo length: the race, then the last 20 seconds. */
@@ -4911,12 +4912,12 @@ void title_demo_main(void) {
     if (!title_demo_menu_files_queued) {
         load_queue_file("vehicle/vehicle_sel.arc.lz", 1);
         scene_models_preload(SCENE_MODELS_SEL);
-        bitmap_preload(0x9A);
-        bitmap_preload(0x9B);
-        bitmap_preload(0x9D);
-        bitmap_preload(0xA1);
-        bitmap_preload(0x9C);
-        bitmap_preload(0xA2);
+        bitmap_preload(IMAGE_GROUP_SEL);
+        bitmap_preload(IMAGE_GROUP_SEL1P);
+        bitmap_preload(IMAGE_GROUP_SEL4P);
+        bitmap_preload(IMAGE_GROUP_SELGF);
+        bitmap_preload(IMAGE_GROUP_SEL1W);
+        bitmap_preload(IMAGE_GROUP_SELTA);
         title_demo_menu_files_queued = 1.0f;
     }
 }

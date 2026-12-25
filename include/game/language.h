@@ -20,8 +20,4 @@ enum {
 #define EUROPEAN_TEXT(de, fr, es, it) "", "", "", ""
 #endif
 
-/* An image number in this release. Japan lacks one image in each of the groups 0x86.., 0x94.. and 0xA1.., so the
- * numbers after it are one lower there. Use it only for those later numbers. */
-#define IMAGE_ID(id) VERSION_SELECT(id, id, (id) - 1)
-
 #endif

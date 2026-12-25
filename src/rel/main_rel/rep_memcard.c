@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/interview_script.h"
 #include "rel/main_rel/spline_api.h"
 #include "dol/render.h"
@@ -141,8 +142,8 @@ void rep_memcard_state_init(void) {
         replay->options = 9;
     }
     if (mode != MD_GAME) {
-        bitmap_create_heap(2);
-        bitmap_cache_open(2, 0);
+        bitmap_create_heap(IMAGE_GROUP_ADVAC);
+        bitmap_cache_open(IMAGE_GROUP_ADVAC, 0);
     }
     rep_memcard_next_state = REP_MEMCARD_WAIT;
 }
@@ -156,8 +157,8 @@ void rep_memcard_state_wait(void) {
     } else if (result == 1) {
         rep_memcard_next_state = REP_MEMCARD_FINISH;
         rep_memcard_canceled = 1;
-        bitmap_cache_close(2);
-        bitmap_destroy_heap(2);
+        bitmap_cache_close(IMAGE_GROUP_ADVAC);
+        bitmap_destroy_heap(IMAGE_GROUP_ADVAC);
     } else {
         memcard_draw_file_menu(&rep_memcard_menu);
     }
@@ -221,8 +222,8 @@ void rep_memcard_state_finish(void) {
         rep_memcard_data_size = 0;
     }
     memcard_free_file_lists();
-    bitmap_cache_close(2);
-    bitmap_destroy_heap(2);
+    bitmap_cache_close(IMAGE_GROUP_ADVAC);
+    bitmap_destroy_heap(IMAGE_GROUP_ADVAC);
     rep_memcard_prev_state = -1;
     rep_memcard_state = -1;
     rep_memcard_next_state = -1;

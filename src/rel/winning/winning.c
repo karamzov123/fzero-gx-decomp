@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/course_id.h"
 #include "game/inline_math.h"
 #include "game/rand.h"
@@ -240,8 +241,8 @@ void _prolog(void) {
     event_init(winning_calc_event_manager, 0x80);
     event_init(winning_disp_event_manager, 0x80);
     load_mode_bitmaps(0xE);
-    bitmap_load(0x8C);
-    bitmap_load(0xBB);
+    bitmap_load(IMAGE_GROUP_INT);
+    bitmap_load(IMAGE_GROUP_VIEW);
     winning_flags = 0;
     winning_flags |= 0x40000000;
     winning_frame = 0;
@@ -268,8 +269,8 @@ void _epilog(void) {
     event_set_manager(winning_disp_event_manager);
     event_exit();
     load_free_mode_bitmaps(0xE);
-    bitmap_free(0x8C);
-    bitmap_free(0xBB);
+    bitmap_free(IMAGE_GROUP_INT);
+    bitmap_free(IMAGE_GROUP_VIEW);
     alloc_free_to_heap(__OSCurrHeap, winning_calc_event_manager, "winning.c", 0x192);
     alloc_free_to_heap(__OSCurrHeap, winning_disp_event_manager, "winning.c", 0x193);
 }
@@ -893,12 +894,12 @@ void winning_run_update(void) {
             packet.x = 320.0f;
             packet.y = 240.0f;
             packet.z = 20.0f;
-            packet.image = 0x8C04;
+            packet.image = BMP_INT_THANKS;
             packet.flags = 0xA;
             packet.alpha = fade;
             SprToBuf(&packet);
 
-            packet.image = 0x8C06;
+            packet.image = BMP_INT_LIGHT;
             packet.z = 10.0f;
             if (winning_frame > winning_timeline.thanks_frame + 20) {
                 packet.scale_x = 2.0f * winning_thanks_light_scale;
@@ -914,7 +915,7 @@ void winning_run_update(void) {
             SprToBuf(&packet);
 
             packet.z = 30.0f;
-            packet.image = 0x8C06;
+            packet.image = BMP_INT_LIGHT;
             {
                 static const GXColor gold = {0xFF, 0xC8, 0x00, 0xFF};
                 packet.color = gold;
@@ -2336,11 +2337,11 @@ void winning_draw_results(void) {
             alpha = clampf((winning_frame - 300) / 60.0f, 0.0f, 1.0f);
         }
         switch (cup) {
-        case 1: image = 0xA102; break;
-        case 2: image = 0xA103; break;
-        case 3: image = 0xA104; break;
-        case 4: image = 0xA105; break;
-        default: image = 0xA106; break;
+        case 1: image = BMP_SELGF_CUP_ICON_A; break;
+        case 2: image = BMP_SELGF_CUP_ICON_B; break;
+        case 3: image = BMP_SELGF_CUP_ICON_C; break;
+        case 4: image = BMP_SELGF_CUP_ICON_D; break;
+        default: image = BMP_SELGF_CUP_ICON_E; break;
         }
         sprite_save_wide_anchor();
         sprite_set_wide_anchor(320);
@@ -2380,7 +2381,7 @@ void winning_draw_results(void) {
         packet.y = 240.0f;
         packet.z = 20.0f;
         packet.flags = 10;
-        packet.image = 2;
+        packet.image = BMP_COM_WINDOW;
         packet.alpha = alpha;
         sprite_draw_nine_slice_tiled(&packet, 18, 45, 940, 234);
     }
@@ -2477,8 +2478,8 @@ void winning_draw_results(void) {
                 case 19: icon = 11; break;
                 }
                 course_packet = sprite_default_packet;
-                course_packet.image = 0xBB00;
-                sprite_set_image_rect(&course_packet, course_packet.image, 0, icon * 36, bitmap_get_image_width(0xBB00), 36);
+                course_packet.image = BMP_VIEW_AREA;
+                sprite_set_image_rect(&course_packet, course_packet.image, 0, icon * 36, bitmap_get_image_width(BMP_VIEW_AREA), 36);
                 course_packet.x = row_x;
                 course_packet.y = coord;
                 course_packet.flags = 6;
@@ -2561,7 +2562,7 @@ void winning_draw_results(void) {
                 packet.y = 240.0f + panel_y_offset;
                 packet.z = 20.0f;
                 packet.flags = 10;
-                packet.image = 2;
+                packet.image = BMP_COM_WINDOW;
                 alpha = PPC_FABS(winning_result_rows[0].anim.x - 320.0f) / 320.0;
                 alpha = clampf(1.0f - alpha, 0.0f, 1.0f);
                 packet.alpha = alpha;
@@ -2569,11 +2570,11 @@ void winning_draw_results(void) {
             }
             if (winning_result_page == 5 && i == 1) {
                 switch (cup) {
-                case 1: cup_image = 0xA102; break;
-                case 2: cup_image = 0xA103; break;
-                case 3: cup_image = 0xA104; break;
-                case 4: cup_image = 0xA105; break;
-                default: cup_image = 0xA106; break;
+                case 1: cup_image = BMP_SELGF_CUP_ICON_A; break;
+                case 2: cup_image = BMP_SELGF_CUP_ICON_B; break;
+                case 3: cup_image = BMP_SELGF_CUP_ICON_C; break;
+                case 4: cup_image = BMP_SELGF_CUP_ICON_D; break;
+                default: cup_image = BMP_SELGF_CUP_ICON_E; break;
                 }
                 sprite_save_wide_anchor();
                 sprite_set_wide_anchor(320);
@@ -2635,7 +2636,7 @@ void winning_draw_diamond_cup_unlocked(f32 alpha) {
     sprite_save_wide_anchor();
     sprite_set_wide_anchor(320);
     packet = sprite_default_packet;
-    packet.image = 0xA105;
+    packet.image = BMP_SELGF_CUP_ICON_D;
     packet.x = 320.0f;
     packet.y = 238.0f + offset;
     packet.z = 3.0f;

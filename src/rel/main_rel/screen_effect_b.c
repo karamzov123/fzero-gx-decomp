@@ -1,3 +1,5 @@
+#include "game/hud_flag.h"
+#include "game/image_id.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "game/course_data.h"
@@ -488,7 +490,7 @@ void stage_draw_course_map_image(s32 large) {
 
     if (large != 0) {
         packet = sprite_default_packet;
-        packet.image = VERSION_SELECT(0x9458, 0x9458, 0x9457);
+        packet.image = BMP_RAC_4P_MASK;
         packet.x = 320.0f;
         packet.y = 240.0f;
         packet.z += 0.03f;
@@ -575,12 +577,12 @@ void stage_draw_course_map(void) {
         view_count = 0;
         camera_mode = camera_get_mode();
         if (camera_mode == 0) {
-            if ((hud_flags[0] >> 23) & 1) {
+            if (HUD_SHOWS(0, HUD_COURSE_MAP)) {
                 view_count = 1;
             }
         } else if (camera_mode == 7 || (camera_mode == 6 && camera_get_3p_layout() == 4)) {
             for (i = 0; i < camera_get_view_count(); i++) {
-                if ((hud_flags[i] >> 23) & 1) {
+                if (HUD_SHOWS(i, HUD_COURSE_MAP)) {
                     view_count = camera_get_view_count();
                 }
             }

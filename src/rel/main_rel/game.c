@@ -1,3 +1,5 @@
+#include "game/hud_flag.h"
+#include "game/image_id.h"
 #include "game/race_mode.h"
 #include "game/course_id.h"
 #include "game/flag_bit.h"
@@ -1196,7 +1198,7 @@ void disp_fail_record(void *context) {
     packet.z = 0.0008f;
     packet.flags = 0xA;
     packet.alpha = alpha;
-    packet.image = 2;
+    packet.image = BMP_COM_WINDOW;
     sprite_draw_nine_slice_tiled(&packet, (s32)(18.0f * grow), (s32)(45.0f * grow), (s32)((50.0f + width) * open),
                (s32)((45.0f + height) * open));
 }
@@ -1365,7 +1367,7 @@ void disp_ticket_message(void *context) {
     packet.z = 0.0008f;
     packet.flags = 10;
     packet.alpha = box->open;
-    packet.image = 2;
+    packet.image = BMP_COM_WINDOW;
     sprite_draw_nine_slice_tiled(&packet, (u32)(18.0f * fade), (u32)(45.0f * fade), w, h);
 }
 /* fzgx:end disp_ticket_message */
@@ -1673,10 +1675,10 @@ static void game_draw_replay_strip(void)
     FontDrawPacket packet;
 
     packet = sprite_default_packet;
-    if (bitmap_is_loaded(0x94) != 0) {
-        packet.image = VERSION_SELECT(0x942A, 0x942A, 0x9429);
-    } else if (bitmap_is_loaded(0x97) != 0) {
-        packet.image = VERSION_SELECT(0x9722, 0x9722, 0x9721);
+    if (bitmap_is_loaded(IMAGE_GROUP_RAC) != 0) {
+        packet.image = BMP_RAC_REPLAY;
+    } else if (bitmap_is_loaded(IMAGE_GROUP_RES) != 0) {
+        packet.image = BMP_RES_REPLAY;
     } else {
         return;
     }
@@ -2283,7 +2285,7 @@ void game_menu_disp(void *context) {
         packet.y = (game_menu_y + height) - 50.0f;
         packet.z = 0.0008f;
         packet.flags = 10;
-        packet.image = 2;
+        packet.image = BMP_COM_WINDOW;
         packet.alpha = game_menu_open_amount * (1.0f - game_menu_confirm_fade);
         if (width < 180.0f) {
             width = 180.0f;
@@ -2801,9 +2803,9 @@ static inline void game_swap_result_bitmaps(void) {
             car = car_get_data(0);
         }
         bitmap_free_keep_heap(bitmap_chara_by_chara_id[sels_get_car_chara_id(car->kind)]);
-        bitmap_free_keep_heap(0x97);
-        bitmap_free_keep_heap(0x99);
-        bitmap_load_to_heap(0x94, 1);
+        bitmap_free_keep_heap(IMAGE_GROUP_RES);
+        bitmap_free_keep_heap(IMAGE_GROUP_RESGC);
+        bitmap_load_to_heap(IMAGE_GROUP_RAC, 1);
     }
 }
 
@@ -4744,7 +4746,7 @@ void game_init(void) {
     face_get_heap();
     mode = mode_current;
     if (mode == MD_REPLAY) {
-        bitmap_load(150);
+        bitmap_load(IMAGE_GROUP_REP);
     } else {
         load_mode_bitmaps(mode);
     }
@@ -5285,10 +5287,10 @@ void game_exit(void) {
         av_material_set_specular_attn(0);
         screen_effect_free_all();
         if (mode_current == MD_REPLAY) {
-            bitmap_free(150);
+            bitmap_free(IMAGE_GROUP_REP);
         } else {
             bitmap_free_all_in_heap(1);
-            bitmap_destroy_heap(1);
+            bitmap_destroy_heap(IMAGE_GROUP_ADV);
         }
         sprite_reset_objects();
         set_perspective(game_saved_fov, game_saved_aspect, game_saved_near, game_saved_far);
@@ -5367,24 +5369,24 @@ void game_course_intro_init(void) {
     game_wait_for_loads();
     load_free_all_slots();
     load_queue_reset_aram_cursor();
-    bitmap_preload(0x9A);
-    bitmap_preload(0x9B);
-    bitmap_preload(0xA1);
+    bitmap_preload(IMAGE_GROUP_SEL);
+    bitmap_preload(IMAGE_GROUP_SEL1P);
+    bitmap_preload(IMAGE_GROUP_SELGF);
     scene_models_preload(SCENE_MODELS_SEL);
     game_wait_for_loads();
     saved = OSSetCurrentHeap(game_race_sub_heap);
-    bitmap_load(0x9A);
+    bitmap_load(IMAGE_GROUP_SEL);
     if (game_one_player()) {
-        bitmap_load(0x9B);
+        bitmap_load(IMAGE_GROUP_SEL1P);
     } else {
-        bitmap_load(0x9D);
+        bitmap_load(IMAGE_GROUP_SEL4P);
     }
-    bitmap_load(0xA1);
+    bitmap_load(IMAGE_GROUP_SELGF);
     bitmap_load(game_get_venue_bitmap_id(game_race_state.course_id));
     scene_models_load(SCENE_MODELS_SEL);
     sels_init_mini_stage(game_draw_event_manager, &game_mini_stage_event, 7, &game_race_state.course_id);
     OSSetCurrentHeap(saved);
-    bitmap_cache_open_in_heap(2, 0, 1);
+    bitmap_cache_open_in_heap(IMAGE_GROUP_ADVAC, 0, 1);
     event_set_level_skip_mask(-0x89);
     game_preload_customize_files();
     sound_bgm_play(sound_streams->bgm, 0x2D);
@@ -5421,18 +5423,18 @@ void game_course_intro_exit(void)
     u32 saved;
 
     debug_text_clear();
-    bitmap_cache_close(2);
+    bitmap_cache_close(IMAGE_GROUP_ADVAC);
     saved = OSSetCurrentHeap(game_race_sub_heap);
     sels_exit_mini_stage(game_draw_event_manager, &game_mini_stage_event);
     scene_models_free(SCENE_MODELS_SEL);
-    bitmap_free(0xa1);
+    bitmap_free(IMAGE_GROUP_SELGF);
     bitmap_free(game_get_venue_bitmap_id(game_race_state.course_id));
     if (game_one_player()) {
-        bitmap_free(0x9b);
+        bitmap_free(IMAGE_GROUP_SEL1P);
     } else {
-        bitmap_free(0x9d);
+        bitmap_free(IMAGE_GROUP_SEL4P);
     }
-    bitmap_free(0x9a);
+    bitmap_free(IMAGE_GROUP_SEL);
     OSSetCurrentHeap(saved);
     game_wait_for_loads();
     if (game_race_mode == RACE_MODE_GRAND_PRIX) {
@@ -5521,15 +5523,15 @@ void game_customize_init(void) {
     sels_init_machine_config(&game_customize_machine_config, game_main_event_manager, game_draw_event_manager,
                 game_machine_config_rob_events, game_machine_config_partner_events,
                 &game_machine_config_disp_event);
-    bitmap_load(0x9A);
+    bitmap_load(IMAGE_GROUP_SEL);
     if (single) {
-        bitmap_load(0x9B);
+        bitmap_load(IMAGE_GROUP_SEL1P);
     } else {
-        bitmap_load(0x9D);
+        bitmap_load(IMAGE_GROUP_SEL4P);
     }
     scene_models_load(SCENE_MODELS_SEL);
     OSSetCurrentHeap(saved);
-    bitmap_cache_open_in_heap(2, 0, 1);
+    bitmap_cache_open_in_heap(IMAGE_GROUP_ADVAC, 0, 1);
     game_wait_for_loads();
     if (game_came_from_course_intro != 0) {
         load_queue_call(game_save_aram_cursor, &game_save_aram_cursors[0]);
@@ -5584,7 +5586,7 @@ void game_customize_main(void) {
         game_submode_timer = 1;
         fade_begin(0, 30, game_ui_event_manager);
         sound_fade_flags |= 0x2C;
-        bitmap_preload(0x94);
+        bitmap_preload(IMAGE_GROUP_RAC);
     }
 }
 /* fzgx:end game_customize_main */
@@ -5665,16 +5667,16 @@ void game_customize_exit(void) {
         }
     }
 
-    bitmap_cache_close(2);
-    bitmap_free(0xA1);
+    bitmap_cache_close(IMAGE_GROUP_ADVAC);
+    bitmap_free(IMAGE_GROUP_SELGF);
     save2 = OSSetCurrentHeap(game_race_sub_heap);
     scene_models_free(SCENE_MODELS_SEL);
     if (single) {
-        bitmap_free(0x9B);
+        bitmap_free(IMAGE_GROUP_SEL1P);
     } else {
-        bitmap_free(0x9D);
+        bitmap_free(IMAGE_GROUP_SEL4P);
     }
-    bitmap_free(0x9A);
+    bitmap_free(IMAGE_GROUP_SEL);
     OSSetCurrentHeap(save2);
     debug_text_clear();
     if (game_going_to_settings != 0) {
@@ -5738,7 +5740,7 @@ default: {
     game_course_view_waiting_for_bgm = 1;
     ADXT_Pause(streams->bgm, 1);
     if (game_race_state.mode == RACE_MODE_GRAND_PRIX) {
-    bitmap_load_to_heap(187, 1);
+    bitmap_load_to_heap(IMAGE_GROUP_VIEW, 1);
     }
 }
 /* fzgx:end game_course_view_init */
@@ -5861,12 +5863,12 @@ void game_race_start_init(void)
         hud_init();
         if (game_race_state.mode == RACE_MODE_PRACTICE) {
             for (j = 0; j < camera_get_view_count(); j++) {
-                hud_flags[j] &= ~0x04000000;
+                hud_flags[j] &= ~HUD_LAP_COUNT;
             }
         }
         if (game_race_state.racer_count == 1) {
             for (j = 0; j < camera_get_view_count(); j++) {
-                hud_flags[j] &= ~0x20000000;
+                hud_flags[j] &= ~HUD_RANK;
             }
         }
     }
@@ -5897,8 +5899,8 @@ void game_race_start_init(void)
         replay_state.frame = 0;
     }
     if (mode_current != MD_TITLE && mode_current != MD_REPLAY) {
-        bitmap_free_keep_heap(0xBB);
-        bitmap_load_to_heap(0x94, 1);
+        bitmap_free_keep_heap(IMAGE_GROUP_VIEW);
+        bitmap_load_to_heap(IMAGE_GROUP_RAC, 1);
     }
     ghost_setup_race(1);
     if (!(game_race_state.flags & 1)) {
@@ -6299,15 +6301,15 @@ void game_race_result_init(void)
             break;
         }
     }
-    if (mode_current != MD_TITLE && mode_current != MD_REPLAY && bitmap_is_loaded(0x97) == 0) {
+    if (mode_current != MD_TITLE && mode_current != MD_REPLAY && bitmap_is_loaded(IMAGE_GROUP_RES) == 0) {
         car = car_get_port_data((s8)car_get_own_player_index());
         if (car == NULL) {
             car = car_get_data(0);
         }
         v = sels_get_car_chara_id(car->kind);
-        bitmap_free_keep_heap(0x94);
-        bitmap_load_to_heap(0x97, 1);
-        bitmap_load_to_heap(0x99, 1);
+        bitmap_free_keep_heap(IMAGE_GROUP_RAC);
+        bitmap_load_to_heap(IMAGE_GROUP_RES, 1);
+        bitmap_load_to_heap(IMAGE_GROUP_RESGC, 1);
         bitmap_load_to_heap(bitmap_chara_by_chara_id[v], 1);
     }
     car_set_debug_enabled(0);
@@ -6631,9 +6633,9 @@ void game_over_init(void) {
 
     game_race_state.flags |= 0x8;
     sound_fade_flags |= 0x2c;
-    bitmap_free_keep_heap(0x94);
+    bitmap_free_keep_heap(IMAGE_GROUP_RAC);
 
-    bitmap_load_to_heap(0x8a, 1);
+    bitmap_load_to_heap(IMAGE_GROUP_GOV, 1);
     event_set_manager(game_draw_event_manager);
     event_set_level_skip_mask(0x20000);
     event_set_manager(game_main_event_manager);
@@ -6689,10 +6691,10 @@ void game_over_main(void)
 #endif
 
     packet = sprite_default_packet;
-    packet.image = 0x12;
+    packet.image = BMP_WHITE_MASK8X8;
     packet.x = 320.0f;
     packet.y = 240.0f;
-    packet.scale_x = packet.scale_x * (640.0f / bitmap_get_image_width(0x12));
+    packet.scale_x = packet.scale_x * (640.0f / bitmap_get_image_width(BMP_WHITE_MASK8X8));
     packet.scale_y = packet.scale_y * (480.0f / bitmap_get_image_height(packet.image));
     {
         GXColor color = {0x00, 0x00, 0x00, 0x00};
@@ -6705,7 +6707,7 @@ void game_over_main(void)
     SprToBuf(&packet);
 
     packet = sprite_default_packet;
-    packet.image = 0x8A01;
+    packet.image = BMP_GOV_LIGHT_2;
     packet.x = 320.0f;
     packet.y = 240.0f;
     packet.scale_x *= 6.5f;
@@ -6721,7 +6723,7 @@ void game_over_main(void)
     SprToBuf(&packet);
 
     packet = sprite_default_packet;
-    packet.image = 0x8A00;
+    packet.image = BMP_GOV_GAMEOVER;
     packet.x = 320.0f;
     packet.y = 240.0f;
     packet.flags = 10;
@@ -6747,7 +6749,7 @@ void game_over_exit(void) {
     event_set_level_skip_mask(0);
     event_set_manager(game_draw_event_manager);
     event_set_level_skip_mask(0);
-    bitmap_free_keep_heap(0x8a);
+    bitmap_free_keep_heap(IMAGE_GROUP_GOV);
     debug_text_clear();
 }
 /* fzgx:end game_over_exit */
@@ -7918,7 +7920,7 @@ void GameMenuWidgetDisp(GameMenuWidget *obj) {
     packet.y = obj->y;
     packet.z = obj->z;
     packet.flags = 10;
-    packet.image = 2;
+    packet.image = BMP_COM_WINDOW;
     packet.alpha = obj->open;
     frameWidth = 3.0f * (18.0f * obj->open);
     frameHeight = 3.0f * (45.0f * obj->open);

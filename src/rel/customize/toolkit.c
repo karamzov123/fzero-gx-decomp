@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/flag_bit.h"
 #include "dol/mathutil_angle.h"
 #include "dol/av.h"
@@ -70,24 +71,24 @@ void toolkit_use_save_emblem(EmblemEditor *editor);
 void toolkit_use_close_editor(EmblemEditor *editor);
 
 Tool toolkit_tools[18] = {
-    {0, IMAGE_ID(0x8629), IMAGE_ID(0x8617), 0},
-    {1, IMAGE_ID(0x8624), IMAGE_ID(0x8612), 0},
-    {2, IMAGE_ID(0x8628), IMAGE_ID(0x8616), 0},
-    {3, IMAGE_ID(0x8625), IMAGE_ID(0x8613), 0},
-    {4, IMAGE_ID(0x8620), IMAGE_ID(0x860E), 0},
-    {5, IMAGE_ID(0x8631), IMAGE_ID(0x861D), 0},
-    {6, IMAGE_ID(0x8627), IMAGE_ID(0x8615), 0},
-    {7, IMAGE_ID(0x8621), IMAGE_ID(0x860F), 0},
-    {8, IMAGE_ID(0x8632), IMAGE_ID(0x861E), 0},
-    {9, IMAGE_ID(0x862E), IMAGE_ID(0x861A), 0},
-    {10, IMAGE_ID(0x862D), IMAGE_ID(0x8619), 0},
-    {11, IMAGE_ID(0x862F), IMAGE_ID(0x861B), 0},
-    {12, IMAGE_ID(0x8622), IMAGE_ID(0x8610), 0},
-    {13, IMAGE_ID(0x8633), IMAGE_ID(0x861F), 0},
-    {14, IMAGE_ID(0x862C), IMAGE_ID(0x8618), 0},
-    {15, IMAGE_ID(0x8626), IMAGE_ID(0x8614), 0},
-    {16, IMAGE_ID(0x8630), IMAGE_ID(0x861C), 0},
-    {17, IMAGE_ID(0x8623), IMAGE_ID(0x8611), 0},
+    {0, BMP_EMB_ICON_PEN, BMP_EMB_ICON_B_PEN, 0},
+    {1, BMP_EMB_ICON_ERASER, BMP_EMB_ICON_B_ERASER, 0},
+    {2, BMP_EMB_ICON_PAINT, BMP_EMB_ICON_B_PAINT, 0},
+    {3, BMP_EMB_ICON_LINE, BMP_EMB_ICON_B_LINE, 0},
+    {4, BMP_EMB_ICON_CIRCLE, BMP_EMB_ICON_B_CIRCLE, 0},
+    {5, BMP_EMB_ICON_SQUARE, BMP_EMB_ICON_B_SQUARE, 0},
+    {6, BMP_EMB_ICON_LOUPE, BMP_EMB_ICON_B_LOUPE, 0},
+    {7, BMP_EMB_ICON_CIRCLE_F, BMP_EMB_ICON_B_CIRCLE_F, 0},
+    {8, BMP_EMB_ICON_SQUARE_F, BMP_EMB_ICON_B_SQUARE_F, 0},
+    {9, BMP_EMB_ICON_ROUND, BMP_EMB_ICON_B_ROUND, 0},
+    {10, BMP_EMB_ICON_REFLECT, BMP_EMB_ICON_B_REFLECT, 0},
+    {11, BMP_EMB_ICON_SAMPLE, BMP_EMB_ICON_B_SAMPLE, 0},
+    {12, BMP_EMB_ICON_CLEAR, BMP_EMB_ICON_B_CLEAR, 0},
+    {13, BMP_EMB_ICON_UNDO, BMP_EMB_ICON_B_UNDO, 0},
+    {14, BMP_EMB_ICON_REDO, BMP_EMB_ICON_B_REDO, 0},
+    {15, BMP_EMB_ICON_LOAD, BMP_EMB_ICON_B_LOAD, 0},
+    {16, BMP_EMB_ICON_SAVE, BMP_EMB_ICON_B_SAVE, 0},
+    {17, BMP_EMB_ICON_END, BMP_EMB_ICON_B_END, 0},
 };
 
 void (*toolkit_tool_funcs[18])(EmblemEditor *) = {
@@ -258,7 +259,7 @@ void toolkit_draw(s16 time) {
     }
 
     p = sprite_default_packet;
-    p.image = IMAGE_ID(0x863E);
+    p.image = BMP_EMB_WAKU_01;
     p.x = 24.0f;
     p.y = 86.0f;
     p.z = 100.0f;
@@ -266,7 +267,7 @@ void toolkit_draw(s16 time) {
     SprToBuf(&p);
     for (i = 0; i < 6; i++) {
         p = sprite_default_packet;
-        p.image = IMAGE_ID(0x8608);
+        p.image = BMP_EMB_WAKU_02;
         p.x = 24.0f;
         p.y = i * 46 + 113;
         p.z = 100.0f;
@@ -274,21 +275,21 @@ void toolkit_draw(s16 time) {
         SprToBuf(&p);
     }
     p = sprite_default_packet;
-    p.image = IMAGE_ID(0x863F);
+    p.image = BMP_EMB_WAKU_03;
     p.x = 24.0f;
     p.y = 385.0f;
     p.z = 100.0f;
     p.flags = 5;
     SprToBuf(&p);
     p = sprite_default_packet;
-    p.image = IMAGE_ID(0x863B);
+    p.image = BMP_EMB_WAKU_LINE_01;
     p.x = 170.0f;
     p.y = 104.0f;
     p.z = 100.0f;
     p.flags = 5;
     SprToBuf(&p);
     p = sprite_default_packet;
-    p.image = IMAGE_ID(0x860C);
+    p.image = BMP_EMB_COMMAND;
     p.x = 40.0f;
     p.y = 96.0f;
     p.z = 90.0f;
@@ -299,7 +300,7 @@ void toolkit_draw(s16 time) {
     xoff = toolkit_state.cursor % 3 * 48;
     yoff = toolkit_state.cursor / 3 * 46;
     p = sprite_default_packet;
-    p.image = IMAGE_ID(0x8604);
+    p.image = BMP_EMB_SELECTOR;
     p.x = xoff + 19;
     p.y = yoff + 104;
     p.alpha = 0.5f + toolkit_state.fade / 20.0f;
@@ -395,7 +396,7 @@ void toolkit_draw(s16 time) {
     /* "Is it OK to quit?" */
     if (toolkit_get_tool() == 17) {
         p = sprite_default_packet;
-        p.image = 12;
+        p.image = BMP_COM_WAKU;
         p.x = 320.0f;
         p.y = 248.0f;
         p.z = 20.0f;
@@ -425,7 +426,7 @@ void toolkit_draw(s16 time) {
     /* "OK to erase the emblem?" */
     if (toolkit_get_tool() == 12) {
         p = sprite_default_packet;
-        p.image = 12;
+        p.image = BMP_COM_WAKU;
         p.x = 320.0f;
         p.y = 248.0f;
         p.z = 20.0f;
@@ -462,7 +463,7 @@ void toolkit_draw(s16 time) {
     /* the list of samples */
     if (toolkit_get_tool() == 11) {
         p = sprite_default_packet;
-        p.image = 12;
+        p.image = BMP_COM_WAKU;
         p.x = 320.0f;
         p.y = 240.0f;
         p.z = 25.0f;
@@ -490,7 +491,7 @@ void toolkit_draw(s16 time) {
         xoff = toolkit_state.sample_col * 75;
         yoff = toolkit_state.sample_row * 72;
         p = sprite_default_packet;
-        p.image = IMAGE_ID(0x8604);
+        p.image = BMP_EMB_SELECTOR;
         p.x = xoff + 125;
         p.y = yoff + 86;
         p.z = 20.0f;
@@ -518,7 +519,7 @@ void toolkit_draw(s16 time) {
             p = sprite_default_packet;
             p.scale_y = p.scale_x = 1.0f + pulse;
             p.alpha = 1.0f - pulse;
-            p.image = 0x8901;
+            p.image = BMP_GAR_ARROW_B;
             p.x = 320.0f;
             p.y = 81.0f;
             p.z = 20.0f;
@@ -534,7 +535,7 @@ void toolkit_draw(s16 time) {
             p = sprite_default_packet;
             p.scale_y = p.scale_x = 1.0f + pulse;
             p.alpha = 1.0f - pulse;
-            p.image = 0x8901;
+            p.image = BMP_GAR_ARROW_B;
             p.x = 320.0f;
             p.y = 399.0f;
             p.z = 20.0f;
@@ -550,7 +551,7 @@ void toolkit_draw(s16 time) {
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (BIT_TEST_MSB(toolkit_state.flags, 1)) {
             p = sprite_default_packet;
-            p.image = 12;
+            p.image = BMP_COM_WAKU;
             p.x = 320.0f;
             p.y = 248.0f;
             p.z = 18.0f;

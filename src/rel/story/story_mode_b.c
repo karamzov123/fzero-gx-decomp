@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/flag_bit.h"
 #include "game/inline_math.h"
 #include "rel/main_rel/car_api.h"
@@ -224,13 +225,13 @@ void Scenario_Disp(void *context) {
         static const GXColor black = {0, 0, 0, 0};
 
         packet = sprite_default_packet;
-        packet.image = 18;
+        packet.image = BMP_WHITE_MASK8X8;
         packet.x = 0.0f;
         packet.y = 0.0f;
         packet.z = 300.0f;
         packet.flags = 5;
-        packet.scale_x *= 640.0f / bitmap_get_image_width(18);
-        packet.scale_y *= 480.0f / bitmap_get_image_width(18);
+        packet.scale_x *= 640.0f / bitmap_get_image_width(BMP_WHITE_MASK8X8);
+        packet.scale_y *= 480.0f / bitmap_get_image_width(BMP_WHITE_MASK8X8);
         packet.color = black;
         packet.alpha = scenario_fade_alphas;
         SprToBuf(&packet);
@@ -244,13 +245,13 @@ void Scenario_Disp(void *context) {
     for (i = 0; i < 2; i++) {
         if (scenario_fade_modes[i] != 0) {
             packet = sprite_default_packet;
-            packet.image = 18;
+            packet.image = BMP_WHITE_MASK8X8;
             packet.x = 0.0f;
             packet.y = 0.0f;
             packet.z = 300.0f - i;
             packet.flags = 5;
-            packet.scale_x *= 640.0f / bitmap_get_image_width(18);
-            packet.scale_y *= 480.0f / bitmap_get_image_width(18);
+            packet.scale_x *= 640.0f / bitmap_get_image_width(BMP_WHITE_MASK8X8);
+            packet.scale_y *= 480.0f / bitmap_get_image_width(BMP_WHITE_MASK8X8);
             packet.color = scenario_fade_colors[i];
             packet.alpha = scenario_fade_alphas[i];
             SprToBuf(&packet);

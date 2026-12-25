@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "dol/arc.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/av.h"
@@ -1147,8 +1148,8 @@ void load_draw_aram_map(Vec3 *pos, f32 width, f32 height) {
 
 /* Loads bitmap 0 into the arena and marks the three bitmap heaps as not made. */
 void load_init_bitmaps(void) {
-    bitmap_load_to_arena(0);
-    bitmap_store_images_ptr(0);
+    bitmap_load_to_arena(IMAGE_GROUP_COM);
+    bitmap_store_images_ptr(IMAGE_GROUP_COM);
     bitmap_heaps[0].heap = -1;
     bitmap_heaps[1].heap = -1;
     bitmap_heaps[2].heap = -1;

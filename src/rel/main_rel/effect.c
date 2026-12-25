@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/flag_bit.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"

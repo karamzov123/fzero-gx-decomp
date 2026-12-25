@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "rel/main_rel/ranking_b_api.h"
 #include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/_prolog_c_api.h"
@@ -367,13 +368,13 @@ void movie_mpeg_init(void) {
     sPal50 = OSGetEuRgb60Mode() != 1;
 #endif
     if (sBackground) {
-        bitmap_load(0x9a);
-        bitmap_load(0x9b);
-        bitmap_load(0x93);
+        bitmap_load(IMAGE_GROUP_SEL);
+        bitmap_load(IMAGE_GROUP_SEL1P);
+        bitmap_load(IMAGE_GROUP_PRO);
         scene_models_load(SCENE_MODELS_SEL);
     }
     if (sLogo) {
-        bitmap_load(1);
+        bitmap_load(IMAGE_GROUP_ADV);
     }
 #if VERSION != VERSION_JPN
     sSubtitles = sLanguage == 0 ? (s8)game_progress_is_subtitles_on() : 1;
@@ -468,13 +469,13 @@ void movie_mpeg_main(void) {
 /* fzgx:begin movie_mpeg_exit */
 void movie_mpeg_exit(void) {
     if (sBackground != 0) {
-        bitmap_free(154);
-        bitmap_free(155);
-        bitmap_free(147);
+        bitmap_free(IMAGE_GROUP_SEL);
+        bitmap_free(IMAGE_GROUP_SEL1P);
+        bitmap_free(IMAGE_GROUP_PRO);
         scene_models_free(SCENE_MODELS_SEL);
     }
     if (sLogo != 0) {
-        bitmap_free(1);
+        bitmap_free(IMAGE_GROUP_ADV);
     }
 }
 /* fzgx:end movie_mpeg_exit */
@@ -503,9 +504,9 @@ void movie_test_init(void) {
     sSubtitles = 1;
 #endif
     system_cursor.selected = 0;
-    bitmap_load(154);
-    bitmap_load(155);
-    bitmap_load(147);
+    bitmap_load(IMAGE_GROUP_SEL);
+    bitmap_load(IMAGE_GROUP_SEL1P);
+    bitmap_load(IMAGE_GROUP_PRO);
     scene_models_load(SCENE_MODELS_SEL);
     screen_fade_set_alpha(0.0f);
 }
@@ -760,9 +761,9 @@ void movie_test_exit(void) {
     if (sMode != -2) {
         movie_mpeg_play_exit();
     }
-    bitmap_free(154);
-    bitmap_free(155);
-    bitmap_free(147);
+    bitmap_free(IMAGE_GROUP_SEL);
+    bitmap_free(IMAGE_GROUP_SEL1P);
+    bitmap_free(IMAGE_GROUP_PRO);
     scene_models_free(SCENE_MODELS_SEL);
 }
 /* fzgx:end movie_test_exit */
@@ -1337,7 +1338,7 @@ void movie_mpeg_play_disp(void *context) {
         sels_disp_message_bar("Now Playing a Movie. ");
 #endif
         title = sprite_default_packet;
-        title.image = VERSION_SELECT(0x9301, 0x9301, 0x9300);
+        title.image = BMP_PRO_TOP_PROFILES;
         title.x = 167.0f;
         title.y = 38.0f;
         title.z = 90.0f;
@@ -1348,25 +1349,25 @@ void movie_mpeg_play_disp(void *context) {
     if (sLogo != 0) {
         sprite_set_wide_anchor(16);
         logo = sprite_default_packet;
-        logo.image = 256;
+        logo.image = BMP_ADV_CHOSAKU;
         logo.x = 16.0f;
         logo.y = 464.0f;
         logo.z = 0.01f;
         logo.flags = 13;
         logo.alpha = sFade;
-        sprite_set_image_rect(&logo, 256, 0, 0, 250, 34);
+        sprite_set_image_rect(&logo, BMP_ADV_CHOSAKU, 0, 0, 250, 34);
         SprToBuf(&logo);
         sprite_clear_wide_anchor();
         sprite_set_wide_anchor(624);
         logo = sprite_default_packet;
-        logo.image = 257;
+        logo.image = BMP_ADV_LOGO_GC_S;
         logo.x = 616.0f;
         logo.y = 424.0f;
         logo.z = 2.0f;
         logo.flags = 7;
         logo.alpha = sFade;
         SprToBuf(&logo);
-        logo.image = 259;
+        logo.image = BMP_ADV_LOGO_GC_W_S;
         logo.alpha = 0.75f * sFade;
         logo.z = 3.0f;
         SprToBuf(&logo);
@@ -1394,7 +1395,7 @@ void movie_mpeg_play_disp(void *context) {
         picture.x = (s16)x;
         picture.y = (480.0f * (s16)y) / screenH;
         picture.z += 0.1f;
-        picture.image = 18;
+        picture.image = BMP_WHITE_MASK8X8;
         picture.scale_x *= width;
         picture.scale_y *= ((480.0f * (h * sScaleY)) / screenH) / 8.0f;
         picture.color = (GXColor){0, 0, 0, 255};
@@ -1405,7 +1406,7 @@ void movie_mpeg_play_disp(void *context) {
             picture.x = (s16)x;
             picture.scale_x *= (sWidth * sScaleX) / 320.0f;
             picture.scale_y *= ((480.0f * (sHeight * sScaleY)) / screenH) / 240.0f;
-            picture.image = entry->param + 0x8701;
+            picture.image = entry->param + BMP_END_MV_00;
             sprite_draw_now(&picture);
         } else if (entry->type == 4) {
             if (entry->param < game_get_capture_count()) {
@@ -1521,7 +1522,7 @@ void movie_mpeg_play_disp(void *context) {
     fade.scale_x = (sWidth * sScaleX) / 8.0f;
     fade.scale_y = ((480.0f * (sHeight * sScaleY)) / screenH) / 8.0f;
     fade.flags = 5;
-    fade.image = 18;
+    fade.image = BMP_WHITE_MASK8X8;
     fade.color = (GXColor){0, 0, 0, 0};
     fade.alpha = 1.0f - sFade;
     sprite_draw_now(&fade);

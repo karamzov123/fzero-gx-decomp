@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
+#include "game/image_id.h"
 #include "game/replay_event_names.h"
 #include "dol/av.h"
 #include "rel/main_rel/replay_api.h"
@@ -1188,13 +1189,13 @@ static char memcard_caption_delete_end_fra[] = VERSION_SELECT("DELETE_END FRA", 
 static char memcard_caption_delete_end_spa[] = VERSION_SELECT("DELETE_END SPA", "Se ha borrado 1 archivo de\ndatos FILE de la Memory Card\n(tarjeta de memoria) insertada\n en la SLOT. ", "DELETE_END SPA");
 static char memcard_caption_delete_end_ita[] = VERSION_SELECT("DELETE_END ITA", "Cancellato 1 file di dati\n FILE della Memory Card\n (Scheda Memoria) nello SLOT.", "DELETE_END ITA");
 static char memcard_caption_delete_end_jpn[40] = "SLOT\202\314FILE\203f\201[\203^\202\360\202P\202\302\217\301[\202\257]\202\265\202\334\202\265\202\275\201B";
-static char memcard_caption_format_now[VERSION_SELECT(16, 16, 16)] = VERSION_SELECT("NOW FORMATTING", "NOW FORMATTING", "Now formatting");
+static char memcard_caption_format_now[16] = VERSION_SELECT("NOW FORMATTING", "NOW FORMATTING", "Now formatting");
 static char memcard_caption_format_now_ger[] = VERSION_SELECT("FORMAT_NOW GER", "FORMATIERVORGANG...", "FORMAT_NOW GER");
 static char memcard_caption_format_now_fra[] = VERSION_SELECT("FORMAT_NOW FRA", "FORMATAGE EN  COURS", "FORMAT_NOW FRA");
 static char memcard_caption_format_now_spa[] = VERSION_SELECT("FORMAT_NOW SPA", "FORMATEANDO...", "FORMAT_NOW SPA");
 static char memcard_caption_format_now_ita[] = VERSION_SELECT("FORMAT_NOW ITA", "FORMATTAZIONE IN CORSO", "FORMAT_NOW ITA");
 static char memcard_caption_format_now_jpn[16] = "NOW FORMATTING";
-static char memcard_caption_save_now[VERSION_SELECT(12, 12, 12)] = VERSION_SELECT("NOW SAVING", "NOW SAVING", "Now saving");
+static char memcard_caption_save_now[12] = VERSION_SELECT("NOW SAVING", "NOW SAVING", "Now saving");
 static char memcard_caption_save_now_ger[] = VERSION_SELECT("SAVE_NOW GER", "SPEICHERVORGANG...", "SAVE_NOW GER");
 static char memcard_caption_save_now_fra[] = VERSION_SELECT("SAVE_NOW FRA", "SAUVEGARDE EN COURS", "SAVE_NOW FRA");
 static char memcard_caption_save_now_spa[] = VERSION_SELECT("SAVE_NOW SPA", "GUARDANDO...", "SAVE_NOW SPA");
@@ -1206,7 +1207,7 @@ static char memcard_caption_list_now_fra[] = VERSION_SELECT("LIST_NOW FRA", "CRE
 static char memcard_caption_list_now_spa[] = VERSION_SELECT("LIST_NOW SPA", "CREANDO LISTA...", "LIST_NOW SPA");
 static char memcard_caption_list_now_ita[] = VERSION_SELECT("LIST_NOW ITA", "PREPARAZIONE LISTA", "LIST_NOW ITA");
 static char memcard_caption_list_now_jpn[16] = "NOW MAKING LIST";
-static char memcard_caption_check_now[VERSION_SELECT(16, 16, 16)] = VERSION_SELECT("NOW CHECKING", "NOW CHECKING", " Now checking");
+static char memcard_caption_check_now[16] = VERSION_SELECT("NOW CHECKING", "NOW CHECKING", " Now checking");
 static char memcard_caption_check_now_ger[16] = "LIST_NOW GER";
 static char memcard_caption_check_now_fra[16] = "LIST_NOW FRA";
 static char memcard_caption_check_now_spa[16] = "LIST_NOW SPA";
@@ -1316,7 +1317,7 @@ static char memcard_caption_ghost_data_spa[] = "Datos de nave fantasma";
 static char memcard_caption_ghost_data_ita[] = "Dati fantasma";
 #endif
 static char memcard_caption_ghost_data_jpn[12] = "\203S\201[\203X\203g";
-static char memcard_caption_custom[VERSION_SELECT(8, 8, 8)] = VERSION_SELECT("Garage", "Garage", "Custom");
+static char memcard_caption_custom[8] = VERSION_SELECT("Garage", "Garage", "Custom");
 static char memcard_caption_custom_ger[] = VERSION_SELECT("Custom GER", "Fuhrpark", "Custom GER");
 static char memcard_caption_custom_fra[] = VERSION_SELECT("Custom FRA", "Donn\351es du garage", "Custom FRA");
 static char memcard_caption_custom_spa[] = VERSION_SELECT("Custom SPA", "Datos del garaje", "Custom SPA");
@@ -7342,14 +7343,14 @@ void memcard_draw_access_progress(void) {
     font_set_pos(center_x - 125.0 - 45.0, 310.0f);
     font_printf("PHASE1");
     packet = sprite_default_packet;
-    packet.image = 11;
+    packet.image = BMP_COM_READ_WAKU;
     packet.x = center_x;
     packet.y = 310.0f;
     packet.flags = 10;
     packet.z = 0.09f;
     sprite_draw_nine_slice(&packet, 258.0f, 17.0f, 8.0f, 8.0f);
     packet = sprite_default_packet;
-    packet.image = 16;
+    packet.image = BMP_COM_READ_BAR;
     packet.x = center_x - 125.0;
     packet.y = 310.0f;
     packet.flags = 9;
@@ -7381,14 +7382,14 @@ void memcard_draw_access_progress(void) {
     font_set_pos(center_x - 125.0 - 45.0, 340.0f);
     font_printf("PHASE2");
     packet = sprite_default_packet;
-    packet.image = 11;
+    packet.image = BMP_COM_READ_WAKU;
     packet.x = center_x;
     packet.y = 340.0f;
     packet.flags = 10;
     packet.z = 0.09f;
     sprite_draw_nine_slice(&packet, 258.0f, 17.0f, 8.0f, 8.0f);
     packet = sprite_default_packet;
-    packet.image = 16;
+    packet.image = BMP_COM_READ_BAR;
     packet.x = center_x - 125.0;
     packet.y = 340.0f;
     packet.flags = 9;
@@ -7420,14 +7421,14 @@ void memcard_draw_access_progress(void) {
     font_set_pos(center_x - 125.0 - 45.0, 370.0f);
     font_printf("PHASE3");
     packet = sprite_default_packet;
-    packet.image = 11;
+    packet.image = BMP_COM_READ_WAKU;
     packet.x = center_x;
     packet.y = 370.0f;
     packet.flags = 10;
     packet.z = 0.09f;
     sprite_draw_nine_slice(&packet, 258.0f, 17.0f, 8.0f, 8.0f);
     packet = sprite_default_packet;
-    packet.image = 16;
+    packet.image = BMP_COM_READ_BAR;
     packet.x = center_x - 125.0;
     packet.y = 370.0f;
     packet.flags = 9;
@@ -9068,8 +9069,8 @@ void memcard_free_file_menu(MemcardFileMenu *unused) {
         memcard_menu_buffer = 0;
     }
     if (mode_current != MD_GAME) {
-        bitmap_cache_close(2);
-        bitmap_destroy_heap(2);
+        bitmap_cache_close(IMAGE_GROUP_ADVAC);
+        bitmap_destroy_heap(IMAGE_GROUP_ADVAC);
     }
 }
 
@@ -10024,7 +10025,7 @@ void memcard_draw_tab(s32 x, s32 y, s32 width, s32 height, GXColor *color) {
         h = 0;
     }
     pkt = sprite_default_packet;
-    pkt.image = 12;
+    pkt.image = BMP_COM_WAKU;
     pkt.color_add = *color;
     pkt.z = 0.11f;
 
@@ -10120,7 +10121,7 @@ void memcard_draw_frame_left(s32 x, s32 y, s32 width, s32 height, GXColor *color
         inner_height = 0;
     }
     packet = sprite_default_packet;
-    packet.image = 0xC;
+    packet.image = BMP_COM_WAKU;
     packet.color_add = *color;
     packet.z = 0.11f;
     packet.u0 = 0.0f;
@@ -10221,7 +10222,7 @@ void memcard_draw_frame_right(s32 frame_x, s32 frame_y, s32 frame_width, s32 fra
     }
     p = sprite_default_packet;
 
-    p.image = 12;
+    p.image = BMP_COM_WAKU;
     p.color_add = *frame_color;
     p.z = 0.11f;
     p.scale_x = 0.33333334;
@@ -10300,7 +10301,7 @@ void memcard_draw_frame(s32 x, s32 y, s32 width, s32 height, u32 *tint) {
     FontDrawPacket packet;
 
     packet = sprite_default_packet;
-    packet.image = 0xC;
+    packet.image = BMP_COM_WAKU;
     packet.color_add = *(GXColor *)tint;
     packet.z = 0.07f;
     packet.x = x;
@@ -10313,7 +10314,7 @@ void memcard_draw_rect(s32 x, s32 y, s32 width, s32 height, u32 *color, f32 z) {
     f32 oneEighth;
 
     data = sprite_default_packet;
-    data.image = 0xC;
+    data.image = BMP_COM_WAKU;
     data.color_add = *(GXColor *)color;
     data.z = z;
     data.x = x;
@@ -10340,15 +10341,15 @@ void memcard_draw_car_icon(s32 index, s32 cell, s32 mode, s32 x, s32 y, f32 scal
     if (state != MD_REPLAY && (u16)(state - MD_GAME) > MD_OPTION - MD_GAME) {
         return;
     }
-    if (state == MD_GAME && bitmap_is_loaded(0x97) == 0) {
+    if (state == MD_GAME && bitmap_is_loaded(IMAGE_GROUP_RES) == 0) {
         return;
     }
     n = index >= 41 ? 41 : index;
     packet = sprite_default_packet;
     if (mode_current == MD_OPTION || mode_current == MD_REPLAY) {
-        packet.image = 0x9012;
+        packet.image = BMP_OPT_MONITOR_VEHICLE_CV0;
     } else {
-        packet.image = VERSION_SELECT(0x973A, 0x973A, 0x9739);
+        packet.image = BMP_RES_MONITOR_VEHICLE_CV0;
     }
     row = n / 6;
     col = n - row * 6;
@@ -10492,7 +10493,7 @@ void memcard_draw_scroll_bar(s32 x, s32 y, f32 z, f32 width, f32 height, f32 scr
     track_bottom = height - 4.0f;
     track_height = track_bottom - 4.0f;
     dst = sprite_default_packet;
-    dst.image = 12;
+    dst.image = BMP_COM_WAKU;
     dst.x = (s16)bar_left;
     dst.y = (s16)bar_top;
     dst.z = z;
@@ -11299,7 +11300,7 @@ s32 memcard_update_game_save(void) {
     sprite_set_wide_anchor(560);
     phase = (game_total_frame_count % 40) / 40.0f;
     packet = sprite_default_packet;
-    packet.image = 1;
+    packet.image = BMP_COM_ICON_MEMCA;
     packet.x = 580.0f;
     packet.y = y;
     packet.scale_x = 1.0f;
@@ -11309,7 +11310,7 @@ s32 memcard_update_game_save(void) {
 
     packet = sprite_default_packet;
     {
-    packet.image = 10;
+    packet.image = BMP_COM_ICON_MEMCA_ARROW2;
     packet.x = 565.0f;
     packet.y = y + 20;
     packet.scale_x = 0.7f;
@@ -11325,7 +11326,7 @@ s32 memcard_update_game_save(void) {
 
     packet = sprite_default_packet;
     {
-    packet.image = 9;
+    packet.image = BMP_COM_ICON_MEMCA_ARROW;
     packet.x = 555.0f;
     packet.y = y + 20;
     packet.scale_x = 0.4f;
@@ -11342,7 +11343,7 @@ s32 memcard_update_game_save(void) {
 
     packet = sprite_default_packet;
     {
-    packet.image = 9;
+    packet.image = BMP_COM_ICON_MEMCA_ARROW;
     packet.x = 545.0f;
     packet.y = y + 20;
     packet.scale_x = 0.4f;
@@ -11359,7 +11360,7 @@ s32 memcard_update_game_save(void) {
 
     packet = sprite_default_packet;
     {
-    packet.image = 9;
+    packet.image = BMP_COM_ICON_MEMCA_ARROW;
     packet.x = 535.0f;
     packet.y = y + 20;
     packet.scale_x = 0.4f;
@@ -11394,7 +11395,7 @@ s32 memcard_update_game_save(void) {
         font_printf(memcard_get_caption(MEMCARD_CAPTION_SAVING));
     }
     packet = sprite_default_packet;
-    packet.image = 18;
+    packet.image = BMP_WHITE_MASK8X8;
     packet.x = 570.0f;
     packet.y = y + 18;
     packet.flags = 10;
@@ -11403,24 +11404,24 @@ s32 memcard_update_game_save(void) {
     sprite_draw_nine_slice(&packet, 120.0f, 50.0f, 2.0f, 2.0f);
 
     packet = sprite_default_packet;
-    packet.image = 5;
+    packet.image = BMP_COM_GRADATION_CHIP;
     packet.x = 510.0f;
     packet.y = y + 18;
     packet.flags = 11;
     packet.color = (GXColor){0x00, 0x00, 0x00, 0xFF};
-    packet.scale_x *= 24.0f / bitmap_get_image_width(5);
+    packet.scale_x *= 24.0f / bitmap_get_image_width(BMP_COM_GRADATION_CHIP);
     packet.scale_y *= 50.0f / bitmap_get_image_height(packet.image);
     packet.alpha = 0.5f;
     SprToBuf(&packet);
 
     packet = sprite_default_packet;
-    packet.image = 5;
+    packet.image = BMP_COM_GRADATION_CHIP;
     packet.x = 654.0f;
     packet.y = y + 18;
     packet.flags = 9;
     packet.rotation_z = -32768;
     packet.color = (GXColor){0x00, 0x00, 0x00, 0xFF};
-    packet.scale_x *= 24.0f / bitmap_get_image_width(5);
+    packet.scale_x *= 24.0f / bitmap_get_image_width(BMP_COM_GRADATION_CHIP);
     packet.scale_y *= 50.0f / bitmap_get_image_height(packet.image);
     packet.alpha = 0.5f;
     SprToBuf(&packet);
@@ -11429,7 +11430,7 @@ s32 memcard_update_game_save(void) {
     sprite_set_wide_anchor(320);
 
     packet = sprite_default_packet;
-    packet.image = 18;
+    packet.image = BMP_WHITE_MASK8X8;
     packet.x = 320.0f;
     packet.y = y + 18;
     packet.flags = 10;

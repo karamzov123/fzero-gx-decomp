@@ -1,3 +1,5 @@
+#include "game/hud_flag.h"
+#include "game/image_id.h"
 #include "game/race_mode.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
@@ -263,7 +265,7 @@ void hud_draw_screen(void) {
         }
     }
 
-    if (bitmap_is_loaded(0x94) == 0) {
+    if (bitmap_is_loaded(IMAGE_GROUP_RAC) == 0) {
         return;
     }
 
@@ -322,7 +324,7 @@ void hud_draw_view(void) {
         return;
     }
 
-    if (bitmap_is_loaded(0x94) != 0) {
+    if (bitmap_is_loaded(IMAGE_GROUP_RAC) != 0) {
         if (race_select.flags & 0x40000000) {
             hud_draw_view_ac();
         } else if (camera_get_view_count() == 1) {
@@ -509,8 +511,8 @@ void hud_draw_vertical_partition(void) {
     s32 positions[12] = {28, 35, 62, 69, 218, 225, 252, 259, 408, 415, 442, 449};
     u32 i;
     packet = sprite_default_packet;
-    packet.image = IMAGE_ID(0x9457);
-    sprite_set_image_rect(&packet, IMAGE_ID(0x9457), 0, 0, 4, 8);
+    packet.image = BMP_RAC_PARTITION;
+    sprite_set_image_rect(&packet, BMP_RAC_PARTITION, 0, 0, 4, 8);
     packet.scale_x *= 120.0f;
     packet.x = 320.0f;
     packet.y = 240.0f;
@@ -520,7 +522,7 @@ void hud_draw_vertical_partition(void) {
     SprToBuf(&packet);
     for (i = 0; i < 12; i++) {
         packet = sprite_default_packet;
-        packet.image = IMAGE_ID(0x9457);
+        packet.image = BMP_RAC_PARTITION;
         sprite_set_image_rect(&packet, packet.image, 4, 0, 4, 8);
         packet.x = 320.0f;
         packet.y = positions[i];
@@ -538,8 +540,8 @@ void hud_draw_horizontal_partition(void) {
     s32 positions[12] = {28, 35, 62, 69, 298, 305, 332, 339, 568, 575, 602, 609};
     u32 i;
     packet = sprite_default_packet;
-    packet.image = IMAGE_ID(0x9457);
-    sprite_set_image_rect(&packet, IMAGE_ID(0x9457), 0, 0, 4, 8);
+    packet.image = BMP_RAC_PARTITION;
+    sprite_set_image_rect(&packet, BMP_RAC_PARTITION, 0, 0, 4, 8);
     packet.scale_x *= 160.0f;
     packet.x = 320.0f;
     packet.y = 240.0f;
@@ -548,7 +550,7 @@ void hud_draw_horizontal_partition(void) {
     SprToBuf(&packet);
     for (i = 0; i < 12; i++) {
         packet = sprite_default_packet;
-        packet.image = IMAGE_ID(0x9457);
+        packet.image = BMP_RAC_PARTITION;
         sprite_set_image_rect(&packet, packet.image, 4, 0, 4, 8);
         packet.x = positions[i];
         packet.y = 240.0f;
@@ -586,13 +588,13 @@ void hud_draw_player_mark(s16 x, s16 y, s16 z, s32 use_rac_images, f32 scale_x, 
     GXColor tint;
     FontDrawPacket packet;
     tint = hud_player_mark_color;
-    image = IMAGE_ID(0x9729);
+    image = BMP_RES_MARK_PLAYER;
     if (use_rac_images != 0) {
-        image = IMAGE_ID(0x9438);
+        image = BMP_RAC_MARK_PLAYER;
     }
-    tint_image = IMAGE_ID(0x972A);
+    tint_image = BMP_RES_MARK_PLAYER_W;
     if (use_rac_images != 0) {
-        tint_image = IMAGE_ID(0x9439);
+        tint_image = BMP_RAC_MARK_PLAYER_W;
     }
     offset = 0.3f * (8.0f * scale_x);
     packet = sprite_default_packet;
@@ -719,11 +721,11 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
     f32 mark_scale;
 
     result = -1;
-    img0 = flag ? IMAGE_ID(0x9437) : IMAGE_ID(0x9728);
-    img1 = flag ? IMAGE_ID(0x944C) : IMAGE_ID(0x972F);
-    img2 = flag ? IMAGE_ID(0x9454) : IMAGE_ID(0x9734);
-    img3 = flag ? IMAGE_ID(0x9453) : IMAGE_ID(0x9714);
-    img4 = flag ? 0x9418 : IMAGE_ID(0x9714);
+    img0 = flag ? BMP_RAC_FACE_W : BMP_RES_FACE_W;
+    img1 = flag ? BMP_RAC_FACE_MARK : BMP_RES_FACE_MARK;
+    img2 = flag ? BMP_RAC_FACE_WAKU_BG : BMP_RES_FACE_WAKU_BG;
+    img3 = flag ? BMP_RAC_FACE_SHINE : BMP_RES_FACE_WAKU;
+    img4 = flag ? BMP_RAC_FACE_WAKU : BMP_RES_FACE_WAKU;
     digits = flag ? 11 : 20;
 
     if (camera_get_view_count() > 1) {
@@ -836,7 +838,7 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
 
         if (obj->car_index == game_get_rival_car_index()) {
             packet = sprite_default_packet;
-            packet.image = 0x9407;
+            packet.image = BMP_RAC_ASC_RIVAL;
             packet.x = px;
             packet.y = 29.0f + py;
             packet.z = i * 10 + 2;
@@ -885,7 +887,7 @@ void hud_draw_energy_meter(s32 car_index) {
     lap_time = actor->lap_times[1].min * 60000 + actor->lap_times[1].sec * 1000 + actor->lap_times[1].ms;
     width = 0.5f * ((lap_time != 0 && !(game_race_state.flags & 0x10)) ? race_time - lap_time : 9999);
     obj = car_index;
-    full = bitmap_get_image_width(0x9416) * car_get_energy(obj) / 100.0f;
+    full = bitmap_get_image_width(BMP_RAC_ENERGY_POW) * car_get_energy(obj) / 100.0f;
     flag = width < full - 16.0f;
     alpha = 1.0f;
     if (!(hud_flags[camera_get_current_view()] >> 30 & 1)) {
@@ -909,13 +911,13 @@ void hud_draw_energy_meter(s32 car_index) {
     }
 
     packet = sprite_default_packet;
-    packet.image = 0x9400;
+    packet.image = BMP_RAC_ASC_ENERGY;
     packet.x = 569.0f;
     packet.y = 50.0f;
     sprite_draw_in_viewport(&packet);
 
     packet = sprite_default_packet;
-    packet.image = 0x9417;
+    packet.image = BMP_RAC_ENERGY_WAKU;
     packet.x = 480.0f;
     packet.y = 24.0f;
     packet.z = 50.0f;
@@ -923,13 +925,13 @@ void hud_draw_energy_meter(s32 car_index) {
 
     if (actor->lap + 1 >= 2 || (game_race_state.flags & 0x10)) {
         packet = sprite_default_packet;
-        packet.image = 0x9416;
+        packet.image = BMP_RAC_ENERGY_POW;
         if (flag) {
             value = (width + 16) * car_get_energy(obj) / 100.0f;
         } else {
             value = full;
         }
-        sprite_set_image_rect(&packet, packet.image, 0, 0, value, bitmap_get_image_height(0x9416));
+        sprite_set_image_rect(&packet, packet.image, 0, 0, value, bitmap_get_image_height(BMP_RAC_ENERGY_POW));
         packet.x = 484.0f;
         packet.y = 28.0f;
         packet.color_add = add;
@@ -941,7 +943,7 @@ void hud_draw_energy_meter(s32 car_index) {
     }
 
     packet = sprite_default_packet;
-    packet.image = IMAGE_ID(0x9436);
+    packet.image = BMP_RAC_ENERGY_W;
     packet.x = 484.0f;
     packet.y = 28.0f;
     packet.scale_x *= full / bitmap_get_image_width(packet.image);
@@ -960,16 +962,16 @@ void hud_draw_energy_meter(s32 car_index) {
     sprite_draw_in_viewport(&packet);
 
     packet = sprite_default_packet;
-    packet.image = IMAGE_ID(0x9451);
+    packet.image = BMP_RAC_ENERGY_WAKU_SHINE;
     packet.x = 484.0f;
     packet.y = 28.0f;
-    packet.scale_x *= bitmap_get_image_width(0x9416) / bitmap_get_image_width(packet.image);
+    packet.scale_x *= bitmap_get_image_width(BMP_RAC_ENERGY_POW) / bitmap_get_image_width(packet.image);
     packet.z = 35.0f;
     sprite_draw_in_viewport(&packet);
 
     if (flag) {
         packet = sprite_default_packet;
-        packet.image = IMAGE_ID(0x9450);
+        packet.image = BMP_RAC_ENERGY_SHINE;
         packet.x = width + 484;
         packet.y = 28.0f;
         packet.z = 30.0f;
@@ -989,7 +991,7 @@ void hud_draw_energy_meter(s32 car_index) {
     if (sprite == NULL) {
         return;
     }
-    sprite->packet.image = 0x9410;
+    sprite->packet.image = BMP_RAC_ENERGY_LIGHT1;
     sprite->packet.x = 472.0f;
     sprite->packet.y = 12.0f;
     sprite->packet.z = 28.0f;
@@ -1027,7 +1029,7 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
     lap_time = actor->lap_times[1].min * 60000 + actor->lap_times[1].sec * 1000 + actor->lap_times[1].ms;
     width = 0.5f * (lap_time != 0 ? race_time - lap_time : 9999);
     obj = car_index;
-    full = bitmap_get_image_width(0x9416) * car_get_energy(obj) / 100.0f;
+    full = bitmap_get_image_width(BMP_RAC_ENERGY_POW) * car_get_energy(obj) / 100.0f;
     flag = width < full - 16.0f;
     alpha = 1.0f;
     if (!(hud_flags[camera_get_current_view()] >> 30 & 1)) {
@@ -1048,22 +1050,22 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
     }
 
     packet = sprite_default_packet;
-    packet.image = 0x9400;
+    packet.image = BMP_RAC_ASC_ENERGY;
     packet.x = x + 89;
     packet.y = y + 22;
     SprToBuf(&packet);
 
     packet = sprite_default_packet;
-    packet.image = 0x9417;
-    sprite_set_image_rect(&packet, packet.image, 0, 0, bitmap_get_image_width(0x9417), 10);
+    packet.image = BMP_RAC_ENERGY_WAKU;
+    sprite_set_image_rect(&packet, packet.image, 0, 0, bitmap_get_image_width(BMP_RAC_ENERGY_WAKU), 10);
     packet.x = x;
     packet.y = y;
     packet.z = 50.0f;
     SprToBuf(&packet);
 
     packet = sprite_default_packet;
-    packet.image = 0x9417;
-    sprite_set_image_rect(&packet, packet.image, 0, 14, bitmap_get_image_width(0x9417), 10);
+    packet.image = BMP_RAC_ENERGY_WAKU;
+    sprite_set_image_rect(&packet, packet.image, 0, 14, bitmap_get_image_width(BMP_RAC_ENERGY_WAKU), 10);
     packet.x = x;
     packet.y = y + 10;
     packet.z = 51.0f;
@@ -1071,13 +1073,13 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
 
     if (actor->lap + 1 >= 2) {
         packet = sprite_default_packet;
-        packet.image = 0x9416;
+        packet.image = BMP_RAC_ENERGY_POW;
         if (flag) {
             value = (width + 16) * car_get_energy(obj) / 100.0f;
         } else {
             value = full;
         }
-        sprite_set_image_rect(&packet, packet.image, 0, 0, value, bitmap_get_image_height(0x9416));
+        sprite_set_image_rect(&packet, packet.image, 0, 0, value, bitmap_get_image_height(BMP_RAC_ENERGY_POW));
         packet.x = x + 4;
         packet.y = y + 4;
         packet.color_add = add;
@@ -1090,7 +1092,7 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
     }
 
     packet = sprite_default_packet;
-    packet.image = IMAGE_ID(0x9436);
+    packet.image = BMP_RAC_ENERGY_W;
     packet.x = x + 4;
     packet.y = y + 4;
     packet.scale_x *= full / bitmap_get_image_width(packet.image);
@@ -1109,17 +1111,17 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
     SprToBuf(&packet);
 
     packet = sprite_default_packet;
-    packet.image = IMAGE_ID(0x9451);
+    packet.image = BMP_RAC_ENERGY_WAKU_SHINE;
     packet.x = x + 4;
     packet.y = y + 4;
-    packet.scale_x *= bitmap_get_image_width(0x9416) / bitmap_get_image_width(packet.image);
+    packet.scale_x *= bitmap_get_image_width(BMP_RAC_ENERGY_POW) / bitmap_get_image_width(packet.image);
     packet.scale_y *= 12.0f / bitmap_get_image_height(packet.image);
     packet.z = 35.0f;
     SprToBuf(&packet);
 
     if (flag) {
         packet = sprite_default_packet;
-        packet.image = IMAGE_ID(0x9450);
+        packet.image = BMP_RAC_ENERGY_SHINE;
         packet.x = x + 4 + width;
         packet.y = y + 4;
         packet.z = 30.0f;
@@ -1140,7 +1142,7 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
     if (sprite == NULL) {
         return;
     }
-    sprite->packet.image = 0x9410;
+    sprite->packet.image = BMP_RAC_ENERGY_LIGHT1;
     sprite->packet.x = x - 8;
     sprite->packet.y = y - 12;
     sprite->packet.z = 28.0f;
@@ -1156,7 +1158,7 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
 
 /* fzgx:begin hud_update_energy_light */
 void hud_update_energy_light(Sprite *self) {
-    u32 images[7] = {0x940F, 0x9410, 0x9411, 0x9412, 0x9413, 0x9414, 0x9415};
+    u32 images[7] = {BMP_RAC_ENERGY_LIGHT0, BMP_RAC_ENERGY_LIGHT1, BMP_RAC_ENERGY_LIGHT2, BMP_RAC_ENERGY_LIGHT3, BMP_RAC_ENERGY_LIGHT4, BMP_RAC_ENERGY_LIGHT5, BMP_RAC_ENERGY_LIGHT6};
 
     if (self->state < 14) {
         self->packet.image = images[self->state / 2];
@@ -1193,12 +1195,12 @@ void hud_draw_rank(int car_index) {
     font_set_viewport_relative(1);
     font_printf("%02d", max);
     local = sprite_default_packet;
-    local.image = IMAGE_ID(0x9429);
+    local.image = BMP_RAC_RANK_NUM_SLASH;
     local.x = 321.0f;
     local.y = 80.0f;
     sprite_draw_in_viewport(&local);
     local = sprite_default_packet;
-    local.image = 0x9405;
+    local.image = BMP_RAC_ASC_POS;
     local.x = 275.0f;
     local.y = 80.0f;
     sprite_draw_in_viewport(&local);
@@ -1215,7 +1217,7 @@ void hud_draw_rank_split(s32 car_index, s32 x, s32 y) {
 
     if (((hud_flags[camera_get_current_view()] >> 29) & 1) != 0) {
         s32 t = car_get_rank(car_index) + 1;
-        u32 suffix_images[4] = {0x9408, 0x9404, 0x9406, 0x9409};
+        u32 suffix_images[4] = {BMP_RAC_ASC_ST, BMP_RAC_ASC_ND, BMP_RAC_ASC_RD, BMP_RAC_ASC_TH};
 
         font_reset();
         font_set_type(12);
@@ -1273,12 +1275,12 @@ void hud_draw_rank_ac(int car_index, int x, int y) {
     font_set_viewport_relative(1);
     font_printf("%02d", max);
     local = sprite_default_packet;
-    local.image = IMAGE_ID(0x9429);
+    local.image = BMP_RAC_RANK_NUM_SLASH;
     local.x = x + 0x4e;
     local.y = y + 0x1a;
     sprite_draw_in_viewport(&local);
     local = sprite_default_packet;
-    local.image = 0x9405;
+    local.image = BMP_RAC_ASC_POS;
     local.x = x + 0x4e;
     local.y = y + 0xd;
     sprite_draw_in_viewport(&local);
@@ -1299,12 +1301,12 @@ void hud_draw_machine_stock(s32 car_index) {
         return;
     }
     pat = sprite_default_packet;
-    pat.image = IMAGE_ID(0x942D);
+    pat.image = BMP_RAC_STOCK_ICON;
     pat.x = 24.0f;
     pat.y = 432.0f;
     sprite_draw_in_viewport(&pat);
     {
-        u32 digit_images[10] = {IMAGE_ID(0x9440), IMAGE_ID(0x9441), IMAGE_ID(0x9442), IMAGE_ID(0x9443), IMAGE_ID(0x9444), IMAGE_ID(0x9445), IMAGE_ID(0x9446), IMAGE_ID(0x9447), IMAGE_ID(0x9448), IMAGE_ID(0x9449)};
+        u32 digit_images[10] = {BMP_RAC_TIME_NUM0, BMP_RAC_TIME_NUM1, BMP_RAC_TIME_NUM2, BMP_RAC_TIME_NUM3, BMP_RAC_TIME_NUM4, BMP_RAC_TIME_NUM5, BMP_RAC_TIME_NUM6, BMP_RAC_TIME_NUM7, BMP_RAC_TIME_NUM8, BMP_RAC_TIME_NUM9};
 
         pat = sprite_default_packet;
         pat.y = 432.0f;
@@ -1312,7 +1314,7 @@ void hud_draw_machine_stock(s32 car_index) {
             pat.image = digit_images[id / (s32)pow(10.0, i) % 10];
             pat.x = 64 - 22 * i;
             sprite_draw_in_viewport(&pat);
-            pat.image = IMAGE_ID(0x9430);
+            pat.image = BMP_RAC_TIME_NUM_BASE;
             pat.z += 0.01f;
             sprite_draw_in_viewport(&pat);
         }
@@ -1354,7 +1356,7 @@ void hud_draw_destroy_count(u32 car_index, u32 right_x, s32 y) {
         count = 30;
     }
     if (count / 10 > 0) {
-        pkt.image = 0x940D;
+        pkt.image = BMP_RAC_ENEMY_ICON;
         for (i = 0; i < count / 10; i++) {
             pkt.x = 616 - i * 18;
             pkt.flags = 7;
@@ -1362,7 +1364,7 @@ void hud_draw_destroy_count(u32 car_index, u32 right_x, s32 y) {
         }
         pkt.y += 23.0f;
     }
-    pkt.image = 0x940E;
+    pkt.image = BMP_RAC_ENEMY_ICON_S;
     for (i = 0; i < count % 10; i++) {
         pkt.x = 616 - i * 17;
         pkt.flags = 7;
@@ -1385,7 +1387,7 @@ void hud_draw_speed(int car_index) {
         font_set_viewport_relative(1U);
         font_printf("%4d", speed);
         packet = sprite_default_packet;
-        packet.image = 0x9401;
+        packet.image = BMP_RAC_ASC_KMH;
         packet.x = 588.0f;
         packet.y = 443.0f;
         sprite_draw_in_viewport(&packet);
@@ -1407,7 +1409,7 @@ void hud_draw_speed_split(s32 car_index, s32 x, s32 y) {
         font_set_spacing(1.0f, 0.0f);
         font_printf("%4d", speed);
         packet = sprite_default_packet;
-        packet.image = 0x9401;
+        packet.image = BMP_RAC_ASC_KMH;
         packet.x = x + 0x45;
         packet.y = y + 0xA;
         SprToBuf(&packet);
@@ -1543,12 +1545,12 @@ void hud_draw_lap_time(u32 pos_x, u32 pos_y, u32 view) {
 
     if (((hud_flags[camera_get_current_view()] >> 24) & 1) != 0) {
         msg = sprite_default_packet;
-        msg.image = 0x9402;
+        msg.image = BMP_RAC_ASC_LAP;
         msg.x = 560.0f;
         msg.y = (s32)pos_y;
         sprite_draw_in_viewport(&msg);
         msg = sprite_default_packet;
-        msg.image = 0x940A;
+        msg.image = BMP_RAC_ASC_TIME;
         msg.x = 586.0f;
         msg.y = (s32)pos_y;
         sprite_draw_in_viewport(&msg);
@@ -1588,7 +1590,7 @@ static inline f32 hud_transparency_to_alpha(u8 a) {
 
 void hud_draw_lap_time_row(HudLapTimeRow *row) {
     FontDrawPacket packet;
-    u32 digit_images[10] = {IMAGE_ID(0x9440), IMAGE_ID(0x9441), IMAGE_ID(0x9442), IMAGE_ID(0x9443), IMAGE_ID(0x9444), IMAGE_ID(0x9445), IMAGE_ID(0x9446), IMAGE_ID(0x9447), IMAGE_ID(0x9448), IMAGE_ID(0x9449)};
+    u32 digit_images[10] = {BMP_RAC_TIME_NUM0, BMP_RAC_TIME_NUM1, BMP_RAC_TIME_NUM2, BMP_RAC_TIME_NUM3, BMP_RAC_TIME_NUM4, BMP_RAC_TIME_NUM5, BMP_RAC_TIME_NUM6, BMP_RAC_TIME_NUM7, BMP_RAC_TIME_NUM8, BMP_RAC_TIME_NUM9};
     f32 advances[12] = {22.0f, 16.0f, 25.0f, 22.0f, 22.0f, 10.0f, 22.0f, 22.0f, 10.0f, 22.0f, 22.0f, 22.0f};
     s32 i;
     s32 lap = row->lap;
@@ -1622,20 +1624,20 @@ void hud_draw_lap_time_row(HudLapTimeRow *row) {
             case 9: packet.image = digit_images[(time & 4095) / 100]; break;
             case 10: packet.image = digit_images[((time & 4095) / 10) % 10]; break;
             case 11: packet.image = digit_images[(time & 4095) % 10]; break;
-            case 5: packet.image = IMAGE_ID(0x943E); break;
-            case 8: packet.image = IMAGE_ID(0x943F); break;
-            default: packet.image = IMAGE_ID(0x9440); break;
+            case 5: packet.image = BMP_RAC_TIME_CHON; break;
+            case 8: packet.image = BMP_RAC_TIME_CHON2; break;
+            default: packet.image = BMP_RAC_TIME_NUM0; break;
             }
             packet.alpha = row->alpha;
             SprToBuf(&packet);
-            if ((s32)packet.image == IMAGE_ID(0x943E) || (s32)packet.image == IMAGE_ID(0x943F)) {
-                packet.image = IMAGE_ID(0x942F);
+            if ((s32)packet.image == BMP_RAC_TIME_CHON || (s32)packet.image == BMP_RAC_TIME_CHON2) {
+                packet.image = BMP_RAC_TIME_CHON_BASE;
                 packet.z += 0.01f;
                 packet.color = (GXColor){0xFF, 0xFF, 0xFF, 0};
                 packet.alpha = hud_transparency_to_alpha(row->color.a);
                 sprite_draw_in_viewport(&packet);
             } else {
-                packet.image = IMAGE_ID(0x9430);
+                packet.image = BMP_RAC_TIME_NUM_BASE;
                 packet.z += 0.01f;
                 packet.color = (GXColor){0xFF, 0xFF, 0xFF, 0};
                 packet.alpha = hud_transparency_to_alpha(row->color.a);
@@ -1649,7 +1651,7 @@ void hud_draw_lap_time_row(HudLapTimeRow *row) {
 /* fzgx:begin hud_draw_race_time */
 void hud_draw_race_time(s32 x, s32 y, s32 minutes, s32 seconds, s32 ms) {
     FontDrawPacket packet;
-    u32 digit_images[10] = {IMAGE_ID(0x9440), IMAGE_ID(0x9441), IMAGE_ID(0x9442), IMAGE_ID(0x9443), IMAGE_ID(0x9444), IMAGE_ID(0x9445), IMAGE_ID(0x9446), IMAGE_ID(0x9447), IMAGE_ID(0x9448), IMAGE_ID(0x9449)};
+    u32 digit_images[10] = {BMP_RAC_TIME_NUM0, BMP_RAC_TIME_NUM1, BMP_RAC_TIME_NUM2, BMP_RAC_TIME_NUM3, BMP_RAC_TIME_NUM4, BMP_RAC_TIME_NUM5, BMP_RAC_TIME_NUM6, BMP_RAC_TIME_NUM7, BMP_RAC_TIME_NUM8, BMP_RAC_TIME_NUM9};
     s32 view;
     view = camera_get_current_view();
     if (((hud_flags[view] >> 25) & 1) != 0) {
@@ -1658,59 +1660,59 @@ void hud_draw_race_time(s32 x, s32 y, s32 minutes, s32 seconds, s32 ms) {
         packet.image = digit_images[(minutes / 10) % 10];
         packet.x = (f32)x;
         sprite_draw_in_viewport(&packet);
-        packet.image = IMAGE_ID(0x9430);
+        packet.image = BMP_RAC_TIME_NUM_BASE;
         packet.z += 0.01f;
         sprite_draw_in_viewport(&packet);
         packet.image = digit_images[minutes % 10];
         packet.x = (f32)(x + 22);
         sprite_draw_in_viewport(&packet);
-        packet.image = IMAGE_ID(0x9430);
+        packet.image = BMP_RAC_TIME_NUM_BASE;
         packet.z += 0.01f;
         sprite_draw_in_viewport(&packet);
-        packet.image = IMAGE_ID(0x943e);
+        packet.image = BMP_RAC_TIME_CHON;
         packet.x = (f32)(x + 44);
         sprite_draw_in_viewport(&packet);
-        packet.image = IMAGE_ID(0x942f);
+        packet.image = BMP_RAC_TIME_CHON_BASE;
         packet.z += 0.01f;
         sprite_draw_in_viewport(&packet);
         packet.image = digit_images[(seconds / 10) % 10];
         packet.x = (f32)(x + 54);
         sprite_draw_in_viewport(&packet);
-        packet.image = IMAGE_ID(0x9430);
+        packet.image = BMP_RAC_TIME_NUM_BASE;
         packet.z += 0.01f;
         sprite_draw_in_viewport(&packet);
         packet.image = digit_images[seconds % 10];
         packet.x = (f32)(x + 78);
         sprite_draw_in_viewport(&packet);
-        packet.image = IMAGE_ID(0x9430);
+        packet.image = BMP_RAC_TIME_NUM_BASE;
         packet.z += 0.01f;
         sprite_draw_in_viewport(&packet);
-        packet.image = IMAGE_ID(0x943f);
+        packet.image = BMP_RAC_TIME_CHON2;
         packet.x = (f32)(x + 98);
         sprite_draw_in_viewport(&packet);
-        packet.image = IMAGE_ID(0x942f);
+        packet.image = BMP_RAC_TIME_CHON_BASE;
         packet.z += 0.01f;
         sprite_draw_in_viewport(&packet);
         packet.image = digit_images[(ms / 100) % 10];
         packet.x = (f32)(x + 108);
         sprite_draw_in_viewport(&packet);
-        packet.image = IMAGE_ID(0x9430);
+        packet.image = BMP_RAC_TIME_NUM_BASE;
         packet.z += 0.01f;
         sprite_draw_in_viewport(&packet);
         packet.image = digit_images[(ms / 10) % 10];
         packet.x = (f32)(x + 130);
         sprite_draw_in_viewport(&packet);
-        packet.image = IMAGE_ID(0x9430);
+        packet.image = BMP_RAC_TIME_NUM_BASE;
         packet.z += 0.01f;
         sprite_draw_in_viewport(&packet);
         packet.image = digit_images[ms % 10];
         packet.x = (f32)(x + 152);
         sprite_draw_in_viewport(&packet);
-        packet.image = IMAGE_ID(0x9430);
+        packet.image = BMP_RAC_TIME_NUM_BASE;
         packet.z += 0.01f;
         sprite_draw_in_viewport(&packet);
         packet = sprite_default_packet;
-        packet.image = 0x940a;
+        packet.image = BMP_RAC_ASC_TIME;
         packet.x = 586.0f;
         packet.y = (f32)y;
         sprite_draw_in_viewport(&packet);
@@ -1727,7 +1729,7 @@ void hud_draw_split_dummy(s32 car_index, s32 x, s32 y) {
 /* fzgx:begin hud_draw_lap_count */
 void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
     s32 i;
-    u32 digit_images[10] = {IMAGE_ID(0x9440), IMAGE_ID(0x9441), IMAGE_ID(0x9442), IMAGE_ID(0x9443), IMAGE_ID(0x9444), IMAGE_ID(0x9445), IMAGE_ID(0x9446), IMAGE_ID(0x9447), IMAGE_ID(0x9448), IMAGE_ID(0x9449)};
+    u32 digit_images[10] = {BMP_RAC_TIME_NUM0, BMP_RAC_TIME_NUM1, BMP_RAC_TIME_NUM2, BMP_RAC_TIME_NUM3, BMP_RAC_TIME_NUM4, BMP_RAC_TIME_NUM5, BMP_RAC_TIME_NUM6, BMP_RAC_TIME_NUM7, BMP_RAC_TIME_NUM8, BMP_RAC_TIME_NUM9};
     FontDrawPacket packet;
     s32 v;
 
@@ -1740,10 +1742,10 @@ void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
             packet.x = x;
             packet.y = y;
             sprite_draw_in_viewport((FontDrawPacket *)(void *)(&packet));
-            packet.image = IMAGE_ID(0x9430);
+            packet.image = BMP_RAC_TIME_NUM_BASE;
             packet.z += 0.01f;
             SprToBuf(&packet);
-            packet.image = 0x941E;
+            packet.image = BMP_RAC_LAP_SLASH;
             packet.x = x + 22;
             packet.y = y;
             sprite_draw_in_viewport((FontDrawPacket *)(void *)(&packet));
@@ -1752,10 +1754,10 @@ void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
             packet.x = x + 34;
             packet.y = y;
             sprite_draw_in_viewport((FontDrawPacket *)(void *)(&packet));
-            packet.image = IMAGE_ID(0x9430);
+            packet.image = BMP_RAC_TIME_NUM_BASE;
             packet.z += 0.01f;
             SprToBuf(&packet);
-            packet.image = 0x9402;
+            packet.image = BMP_RAC_ASC_LAP;
             packet.x = x + 30;
             packet.y = y + 26;
             sprite_draw_in_viewport((FontDrawPacket *)(void *)(&packet));
@@ -1767,7 +1769,7 @@ void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
             packet.y = y;
             packet.scale_x *= 0.8f;
             sprite_draw_in_viewport((FontDrawPacket *)(void *)(&packet));
-            packet.image = IMAGE_ID(0x9430);
+            packet.image = BMP_RAC_TIME_NUM_BASE;
             packet.z += 0.01f;
             SprToBuf(&packet);
             v = lap % 10;
@@ -1775,10 +1777,10 @@ void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
             packet.x = x + 1;
             packet.y = y;
             sprite_draw_in_viewport((FontDrawPacket *)(void *)(&packet));
-            packet.image = IMAGE_ID(0x9430);
+            packet.image = BMP_RAC_TIME_NUM_BASE;
             packet.z += 0.01f;
             SprToBuf(&packet);
-            packet.image = 0x941E;
+            packet.image = BMP_RAC_LAP_SLASH;
             packet.x = x + 20;
             packet.y = y;
             sprite_draw_in_viewport((FontDrawPacket *)(void *)(&packet));
@@ -1787,7 +1789,7 @@ void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
             packet.x = x + 31;
             packet.y = y;
             sprite_draw_in_viewport((FontDrawPacket *)(void *)(&packet));
-            packet.image = IMAGE_ID(0x9430);
+            packet.image = BMP_RAC_TIME_NUM_BASE;
             packet.z += 0.01f;
             SprToBuf(&packet);
             v = lap_count % 10;
@@ -1795,10 +1797,10 @@ void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
             packet.x = x + 48;
             packet.y = y;
             sprite_draw_in_viewport((FontDrawPacket *)(void *)(&packet));
-            packet.image = IMAGE_ID(0x9430);
+            packet.image = BMP_RAC_TIME_NUM_BASE;
             packet.z += 0.01f;
             SprToBuf(&packet);
-            packet.image = 0x9402;
+            packet.image = BMP_RAC_ASC_LAP;
             packet.x = x + 41;
             packet.y = y + 26;
             packet.scale_x = 1.0f;
@@ -1811,7 +1813,7 @@ void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
 /* fzgx:begin hud_draw_lap_count_split */
 void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y) {
     FontDrawPacket packet;
-    u32 digit_images[10] = {IMAGE_ID(0x9440), IMAGE_ID(0x9441), IMAGE_ID(0x9442), IMAGE_ID(0x9443), IMAGE_ID(0x9444), IMAGE_ID(0x9445), IMAGE_ID(0x9446), IMAGE_ID(0x9447), IMAGE_ID(0x9448), IMAGE_ID(0x9449)};
+    u32 digit_images[10] = {BMP_RAC_TIME_NUM0, BMP_RAC_TIME_NUM1, BMP_RAC_TIME_NUM2, BMP_RAC_TIME_NUM3, BMP_RAC_TIME_NUM4, BMP_RAC_TIME_NUM5, BMP_RAC_TIME_NUM6, BMP_RAC_TIME_NUM7, BMP_RAC_TIME_NUM8, BMP_RAC_TIME_NUM9};
     s32 lap_number;
     s32 lap_total;
 
@@ -1826,14 +1828,14 @@ void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y) {
             packet.scale_x *= 16.0f / bitmap_get_image_width(packet.image);
             packet.scale_y *= 20.0f / bitmap_get_image_height(packet.image);
             SprToBuf(&packet);
-            packet.image = IMAGE_ID(0x9430);
+            packet.image = BMP_RAC_TIME_NUM_BASE;
             packet.z += 0.01f;
             SprToBuf(&packet);
             packet = sprite_default_packet;
-            packet.image = 0x941E;
+            packet.image = BMP_RAC_LAP_SLASH;
             packet.x = x + 0x12;
             packet.y = y;
-            packet.scale_x *= 10.0f / bitmap_get_image_width(0x941E);
+            packet.scale_x *= 10.0f / bitmap_get_image_width(BMP_RAC_LAP_SLASH);
             packet.scale_y *= 20.0f / bitmap_get_image_height(packet.image);
             SprToBuf(&packet);
             packet = sprite_default_packet;
@@ -1843,11 +1845,11 @@ void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y) {
             packet.scale_x *= 16.0f / bitmap_get_image_width(packet.image);
             packet.scale_y *= 20.0f / bitmap_get_image_height(packet.image);
             SprToBuf(&packet);
-            packet.image = IMAGE_ID(0x9430);
+            packet.image = BMP_RAC_TIME_NUM_BASE;
             packet.z += 0.01f;
             SprToBuf(&packet);
             packet = sprite_default_packet;
-            packet.image = 0x9402;
+            packet.image = BMP_RAC_ASC_LAP;
             packet.x = x + 0x2D;
             packet.y = y + 9;
             SprToBuf(&packet);
@@ -1860,21 +1862,21 @@ void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y) {
         packet.scale_x *= 16.0f / bitmap_get_image_width(packet.image);
         packet.scale_y *= 20.0f / bitmap_get_image_height(packet.image);
         SprToBuf(&packet);
-        packet.image = IMAGE_ID(0x9430);
+        packet.image = BMP_RAC_TIME_NUM_BASE;
         packet.z += 0.01f;
         SprToBuf(&packet);
         packet.image = digit_images[lap_number % 10];
         packet.x = x - 0xD;
         packet.y = y;
         SprToBuf(&packet);
-        packet.image = IMAGE_ID(0x9430);
+        packet.image = BMP_RAC_TIME_NUM_BASE;
         packet.z += 0.01f;
         SprToBuf(&packet);
         packet = sprite_default_packet;
-        packet.image = 0x941E;
+        packet.image = BMP_RAC_LAP_SLASH;
         packet.x = x + 2;
         packet.y = y;
-        packet.scale_x *= 10.0f / bitmap_get_image_width(0x941E);
+        packet.scale_x *= 10.0f / bitmap_get_image_width(BMP_RAC_LAP_SLASH);
         packet.scale_y *= 20.0f / bitmap_get_image_height(packet.image);
         SprToBuf(&packet);
         packet = sprite_default_packet;
@@ -1884,18 +1886,18 @@ void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y) {
         packet.scale_x *= 16.0f / bitmap_get_image_width(packet.image);
         packet.scale_y *= 20.0f / bitmap_get_image_height(packet.image);
         SprToBuf(&packet);
-        packet.image = IMAGE_ID(0x9430);
+        packet.image = BMP_RAC_TIME_NUM_BASE;
         packet.z += 0.01f;
         SprToBuf(&packet);
         packet.image = digit_images[lap_total % 10];
         packet.x = x + 0x1C;
         packet.y = y;
         SprToBuf(&packet);
-        packet.image = IMAGE_ID(0x9430);
+        packet.image = BMP_RAC_TIME_NUM_BASE;
         packet.z += 0.01f;
         SprToBuf(&packet);
         packet = sprite_default_packet;
-        packet.image = 0x9402;
+        packet.image = BMP_RAC_ASC_LAP;
         packet.x = x + 0x2D;
         packet.y = y + 9;
         SprToBuf(&packet);
@@ -1913,7 +1915,7 @@ void hud_draw_player_number(s32 car_index, s32 x, s32 y) {
     s32 view;
     view = camera_get_current_view();
     packet = sprite_default_packet;
-    packet.image = IMAGE_ID(0x9421);
+    packet.image = BMP_RAC_PLAYER;
     sprite_set_cell_grid(0, 0, 24, 20, 2, 2);
     packet.x = x;
     packet.y = y;
@@ -1923,7 +1925,7 @@ void hud_draw_player_number(s32 car_index, s32 x, s32 y) {
     SprToBuf(&packet);
     packet = sprite_default_packet;
     number_x = x + 12;
-    packet.image = IMAGE_ID(0x9422);
+    packet.image = BMP_RAC_PLAYER_CIRCLE;
     number_y = y + 10;
     packet.x = number_x;
     packet.y = number_y;
@@ -1961,7 +1963,7 @@ void hud_show_reverse_warning(int car_index) {
         return;
     }
 
-    sprite->packet.image = IMAGE_ID(0x9435);
+    sprite->packet.image = BMP_REVERSE;
     sprite->packet.x = 320.0f;
     sprite->packet.y = 240.0f;
     sprite->packet.z = 999.0f;
@@ -2046,7 +2048,7 @@ void hud_draw_course_out(int car_index) {
         n = car_get_restart_timer(car_index);
         if (n > 0x14 && n < 0xAA) {
             pkt = sprite_default_packet;
-            pkt.image = 0x940C;
+            pkt.image = BMP_RAC_COURSEOUT;
             pkt.z = 999.0f;
             if (camera_get_view_count() == 1) {
                 scale = 1.0f;
@@ -2151,7 +2153,7 @@ void hud_draw_story_gauges(void) {
             sprite_set_wide_anchor(0xA0);
         }
         count_packet = sprite_default_packet;
-        count_packet.image = 0xBA0D;
+        count_packet.image = BMP_STO_FLAG;
         count_packet.x = 108.0f;
         count_packet.y = 24.0f;
         SprToBuf(&count_packet);
@@ -2169,7 +2171,7 @@ void hud_draw_story_gauges(void) {
         }
         cur = shown_count;
         count_packet = sprite_default_packet;
-        count_packet.image = 0xBA1D;
+        count_packet.image = BMP_STO_ASC_2;
         sprite_set_image_rect(&count_packet, count_packet.image, (s8)(cur / 10) * 18, 0, 18, 24);
         count_packet.x = 133.0f;
         count_packet.y = 36.0f;
@@ -2181,7 +2183,7 @@ void hud_draw_story_gauges(void) {
         SprToBuf(&count_packet);
 
         count_packet = sprite_default_packet;
-        count_packet.image = 0xBA1D;
+        count_packet.image = BMP_STO_ASC_2;
         sprite_set_image_rect(&count_packet, count_packet.image, (s8)(cur % 10) * 18, 0, 18, 24);
         count_packet.x = 149.0f;
         count_packet.y = 36.0f;
@@ -2193,7 +2195,7 @@ void hud_draw_story_gauges(void) {
         SprToBuf(&count_packet);
 
         count_packet = sprite_default_packet;
-        count_packet.image = 0xBA1D;
+        count_packet.image = BMP_STO_ASC_2;
         sprite_set_image_rect(&count_packet, count_packet.image, (s8)(a / 10) * 18, 0, 18, 24);
         count_packet.x = 181.0f;
         count_packet.y = 36.0f;
@@ -2202,7 +2204,7 @@ void hud_draw_story_gauges(void) {
         SprToBuf(&count_packet);
 
         count_packet = sprite_default_packet;
-        count_packet.image = 0xBA1D;
+        count_packet.image = BMP_STO_ASC_2;
         sprite_set_image_rect(&count_packet, count_packet.image, (s8)(a % 10) * 18, 0, 18, 24);
         count_packet.x = 197.0f;
         count_packet.y = 36.0f;
@@ -2211,7 +2213,7 @@ void hud_draw_story_gauges(void) {
         SprToBuf(&count_packet);
 
         count_packet = sprite_default_packet;
-        count_packet.image = 0xBA1E;
+        count_packet.image = BMP_STO_ASC_SLASH;
         count_packet.x = 168.0f;
         count_packet.y = 26.0f;
         count_packet.color = hud_story_slash_color;
@@ -2233,28 +2235,28 @@ void hud_draw_story_gauges(void) {
         }
 
         speed_packet = sprite_default_packet;
-        speed_packet.image = 0xBA10;
+        speed_packet.image = BMP_STO_METER_WAKU;
         speed_packet.x = 30.0f;
         speed_packet.y = 117.0f;
         speed_packet.z -= 0.01f;
         SprToBuf(&speed_packet);
 
         speed_packet = sprite_default_packet;
-        speed_packet.image = 0xBA14;
+        speed_packet.image = BMP_STO_SKELETON;
         speed_packet.x = 24.0f;
         speed_packet.y = 432.0f;
         speed_packet.z -= 0.05f;
         SprToBuf(&speed_packet);
 
         speed_packet = sprite_default_packet;
-        speed_packet.image = 0xBA0F;
+        speed_packet.image = BMP_STO_METER;
         speed_packet.x = 34.0f;
         speed_packet.y = 121.0f;
         speed_packet.z -= 0.02f;
         SprToBuf(&speed_packet);
 
         speed_packet = sprite_default_packet;
-        speed_packet.image = 0xBA20;
+        speed_packet.image = BMP_STO_METER_SHINE;
         speed_packet.x = 34.0f;
         speed_packet.y = 121.0f;
         speed_packet.z -= 0.03f;
@@ -2269,13 +2271,13 @@ void hud_draw_story_gauges(void) {
         }
 
         speed_packet = sprite_default_packet;
-        speed_packet.image = 0xBA02;
+        speed_packet.image = BMP_STO_ARROW;
         speed_packet.x = 19.0f;
         speed_packet.y = y - 5.0f;
         SprToBuf(&speed_packet);
 
         speed_packet = sprite_default_packet;
-        speed_packet.image = 0xBA02;
+        speed_packet.image = BMP_STO_ARROW;
         speed_packet.x = 49.0f;
         speed_packet.y = y - 5.0f;
         speed_packet.rotation_z = -0x8000;
@@ -2283,21 +2285,21 @@ void hud_draw_story_gauges(void) {
         SprToBuf(&speed_packet);
 
         speed_packet = sprite_default_packet;
-        speed_packet.image = 0xBA1B;
+        speed_packet.image = BMP_STO_METER_LINE;
         speed_packet.x = 30.0f;
         speed_packet.y = y;
         speed_packet.z -= 0.04f;
         SprToBuf(&speed_packet);
 
         speed_packet = sprite_default_packet;
-        speed_packet.image = 0xBA07;
+        speed_packet.image = BMP_STO_ASC_KMH;
         speed_packet.x = 131.0f;
         speed_packet.y = y - 4.0f;
         SprToBuf(&speed_packet);
 
         for (i = 0; (i < 5 && n > 0) || (i == 0 && n <= 0); i++) {
             speed_packet = sprite_default_packet;
-            speed_packet.image = 0xBA04;
+            speed_packet.image = BMP_STO_ASC;
             sprite_set_image_rect(&speed_packet, speed_packet.image, (s8)(n % 10) * 20, 0, 20, 20);
             speed_packet.x = 110.0f - 18.0f * i;
             speed_packet.y = y - 13.0f;
@@ -2307,7 +2309,7 @@ void hud_draw_story_gauges(void) {
 
         for (i = 0; i < 3 && m > 0; i++) {
             speed_packet = sprite_default_packet;
-            speed_packet.image = 0xBA05;
+            speed_packet.image = BMP_STO_ASC_02;
             sprite_set_image_rect(&speed_packet, speed_packet.image, (s8)(m % 10) * 12, 0, 12, 12);
             speed_packet.x = 83.0f - 12.0f * i;
             speed_packet.y = 439.0f;
@@ -2317,7 +2319,7 @@ void hud_draw_story_gauges(void) {
         }
 
         speed_packet = sprite_default_packet;
-        speed_packet.image = 0xBA00;
+        speed_packet.image = BMP_STO_900;
         speed_packet.x = 95.0f;
         speed_packet.y = 445.0f;
         SprToBuf(&speed_packet);
@@ -2344,7 +2346,7 @@ void hud_draw_story_gauges(void) {
         c = v;
 
         distance_packet = sprite_default_packet;
-        distance_packet.image = 0xBA13;
+        distance_packet.image = BMP_STO_REST;
         distance_packet.x = x0;
         distance_packet.y = y0;
         distance_packet.scale_x *= s;
@@ -2352,7 +2354,7 @@ void hud_draw_story_gauges(void) {
         SprToBuf(&distance_packet);
 
         distance_packet = sprite_default_packet;
-        distance_packet.image = 0xBA08;
+        distance_packet.image = BMP_STO_ASC_M;
         distance_packet.x = x0 + 130.0f * s;
         distance_packet.y = y0 + 9.0f * s;
         distance_packet.scale_x *= s;
@@ -2361,7 +2363,7 @@ void hud_draw_story_gauges(void) {
 
         for (j = 0; (j < 5 && c > 0) || (j == 0 && c <= 0); j++) {
             distance_packet = sprite_default_packet;
-            distance_packet.image = 0xBA04;
+            distance_packet.image = BMP_STO_ASC;
             sprite_set_image_rect(&distance_packet, distance_packet.image, (s8)(c % 10) * 20, 0, 20, 20);
             distance_packet.y = y0;
             t = 109.0f - 19.0f * j;
@@ -2418,7 +2420,7 @@ void hud_draw_story_messages(void) {
             t = time / 15.0f;
         }
         packet = sprite_default_packet;
-        packet.image = 0xBA0E;
+        packet.image = BMP_STO_GET;
         x0 = xs[slot];
         y0 = ys[slot];
         packet.x = x0 + t * (320.0f - x0);
@@ -2431,7 +2433,7 @@ void hud_draw_story_messages(void) {
 
     if ((hud_flags[camera_get_current_view()] >> 10) & 1) {
         packet = sprite_default_packet;
-        packet.image = 0xBA0B;
+        packet.image = BMP_STO_DANGER;
         packet.x = 320.0f;
         packet.y = 240.0f;
         if ((hud_flags[camera_get_current_view()] >> 3) & 1) {
@@ -2443,7 +2445,7 @@ void hud_draw_story_messages(void) {
 
     if ((hud_flags[camera_get_current_view()] >> 7) & 1) {
         packet = sprite_default_packet;
-        packet.image = 0xBA15;
+        packet.image = BMP_STO_TIMEUP;
         packet.x = 320.0f;
         packet.y = 240.0f;
         packet.flags = 10;
@@ -2472,7 +2474,7 @@ void hud_draw_story_messages(void) {
         m = n % 60;
         packet = sprite_default_packet;
         v = (m > 30) ? m - 30 : 0;
-        packet.image = 0xBA0A;
+        packet.image = BMP_STO_COUNT;
         packet.x = 320.0f;
         packet.y = 240.0f;
         packet.z -= 0.01f;
@@ -2491,7 +2493,7 @@ void hud_draw_story_messages(void) {
         if (hud_story_source.timer != NULL) {
             n = *hud_story_source.timer;
         }
-        packet2.image = 0xBA09;
+        packet2.image = BMP_STO_CLEAR;
         if (n > 105.0) {
             t = (f32)(n - 105.0) / 15.0f;
             packet2.flags = 10;
@@ -2526,7 +2528,7 @@ void hud_draw_story_messages(void) {
         if (hud_story_source.timer != NULL) {
             n = *hud_story_source.timer;
         }
-        packet3.image = 0xBA0C;
+        packet3.image = BMP_STO_FAILED;
         if (n > 105.0) {
             t = (f32)(n - 105.0) / 15.0f;
             packet3.flags = 10;
@@ -2565,7 +2567,7 @@ void hud_draw_story_messages(void) {
 
     if ((hud_flags[camera_get_current_view()] >> 4) & 1) {
         packet = sprite_default_packet;
-        packet.image = 0xBA01;
+        packet.image = BMP_STO_ACCELON;
         packet.x = 320.0f;
         packet.y = 240.0f;
         packet.flags = 10;
@@ -2631,7 +2633,7 @@ void hud_draw_time_left(s32 unused_seconds) {
                 font_printf("%1d", seconds % 10);
             }
             packet = sprite_default_packet;
-            packet.image = 0x940A;
+            packet.image = BMP_RAC_ASC_TIME;
             packet.x = 262.0f;
             packet.y = 80.0f;
             SprToBuf(&packet);
@@ -2657,7 +2659,7 @@ void hud_draw_live_icon(u32 x, u32 y) {
     sprite_set_wide_anchor(640);
     packet = sprite_default_packet;
     icon_x = (s32)(x + 304);
-    image = 0x941C;
+    image = BMP_RAC_ICON_LIVE;
     packet.image = image;
     icon_y = (s32)(y - 11);
     packet.x = icon_x;
@@ -2725,7 +2727,7 @@ void hud_draw_course_view_venue(s16 unused, f32 value) {
     }
 
     packet = sprite_default_packet;
-    packet.image = 0xBB00;
+    packet.image = BMP_VIEW_AREA;
     sprite_set_image_rect(&packet, packet.image, 0, (36 * index), bitmap_get_image_width(packet.image), 36);
 
     d = (232.0f - hud_course_view_venue_x) * 0.04;
@@ -2810,7 +2812,7 @@ void hud_draw_outlined_text(f32 x, f32 y, const char *text, f32 alpha) {
     sprite_printf_outline(outline_x, outline_y, text, 2.0f);
     color3 = hud_outlined_text_fill_color;
     packet = sprite_default_packet;
-    packet.image = 5;
+    packet.image = BMP_COM_GRADATION_CHIP;
     packet.rotation_z = -0x4000;
     packet.y = 1.0f;
     sprite_add_mask(&packet);
@@ -2863,7 +2865,7 @@ void hud_draw_course_view_lap_count(u32 unused, s16 lap_count, f32 alpha) {
     }
 #endif
     packet = sprite_default_packet;
-    packet.image = 0xBB01;
+    packet.image = BMP_VIEW_LAP;
     packet.alpha = alpha;
     packet.flags = 10;
     packet.x = 529 - (s16)image_offset_x;
@@ -2913,7 +2915,7 @@ void hud_draw_course_view_record(u32 unused1, s16 unused2, f32 alpha) {
     ranking_get_course_records(game_race_state.course_id, &best.record, &max_speed.record, &best_lap.record);
     time = best.record.time;
     packet = sprite_default_packet;
-    packet.image = 0xBB03;
+    packet.image = BMP_VIEW_ASC_RECORD;
     cell_height = bitmap_get_image_height(0xBB03U) / 3;
     sprite_set_cell_grid(0, 0, bitmap_get_image_width(packet.image), cell_height, 1, 3);
     sprite_set_cell(&packet, packet.image, 0U, 0U);
@@ -2923,7 +2925,7 @@ void hud_draw_course_view_record(u32 unused1, s16 unused2, f32 alpha) {
     packet.z = 2.0f;
     SprToBuf(&packet);
     packet = sprite_default_packet;
-    packet.image = 0xBB03;
+    packet.image = BMP_VIEW_ASC_RECORD;
     row2_cell_height = bitmap_get_image_height(0xBB03U) / 3;
     sprite_set_cell_grid(0, 0, bitmap_get_image_width(packet.image), row2_cell_height, 1, 3);
     sprite_set_cell(&packet, packet.image, 0U, 2U);
@@ -3078,7 +3080,7 @@ void hud_draw_course_map_marks(f32 fov, f32 x, f32 y) {
     f32 tan_half_fov;
     tan_half_fov = mathutil_tan((s32)(ANGLE_PER_DEGREE * (0.5f * fov)));
     packet = sprite_default_packet;
-    packet.image = IMAGE_ID(0x9425);
+    packet.image = BMP_RAC_POS_4P;
     sprite_set_cell_grid(0, 0, 16, 14, 2, 5);
     race = &game_race_state;
     mark_mask = race->course_map_mark_mask;
@@ -3099,7 +3101,7 @@ void hud_draw_course_map_marks(f32 fov, f32 x, f32 y) {
             packet = sprite_default_packet;
             cycle = game_frame_count >> 5;
             order = i + (mark_count - cycle % mark_count);
-            packet.image = IMAGE_ID(0x9425);
+            packet.image = BMP_RAC_POS_4P;
             fade_level = 1.0f - hud_course_map_mark_fade.frames / 60.0f;
             packet.color_add.r = 255.0f * fade_level;
             packet.color_add.g = 255.0f * fade_level;
@@ -3128,7 +3130,7 @@ void hud_draw_course_map_marks(f32 fov, f32 x, f32 y) {
             phase *= 0.01;
             sprite_set_cell_grid(0, 0, 8, 14, 4, 5);
             packet = sprite_default_packet;
-            packet.image = IMAGE_ID(0x9425);
+            packet.image = BMP_RAC_POS_4P;
             sprite_set_cell(&packet, packet.image, 2, 2);
             packet.z = sprite_default_packet.z - phase;
             mathutil_mtxA_project_to_screen(point, &ghost_screen_pos, tan_half_fov);
@@ -3138,7 +3140,7 @@ void hud_draw_course_map_marks(f32 fov, f32 x, f32 y) {
             SprToBuf(&packet);
             packet = sprite_default_packet;
             cell_index = ghost_index + 3;
-            packet.image = IMAGE_ID(0x9425);
+            packet.image = BMP_RAC_POS_4P;
             cell_x = cell_index & 3;
             cell_y = (cell_index >> 2) + 2;
             sprite_set_cell(&packet, packet.image, cell_x, cell_y);

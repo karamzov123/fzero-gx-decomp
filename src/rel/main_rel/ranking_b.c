@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "rel/main_rel/alloc_api.h"
 #include "rel/main_rel/_prolog_d_api.h"
 #include "rel/main_rel/ranking_d_api.h"
@@ -206,9 +207,9 @@ font_set_color(line->color);
                 packet.y = pos;
                 packet.z = 0.1f;
                 packet.flags = 5;
-                packet.image = 0x100;
+                packet.image = BMP_ADV_CHOSAKU;
                 packet.alpha = alpha;
-                sprite_set_image_rect(&packet,0x100,0,0,120,16);
+                sprite_set_image_rect(&packet,BMP_ADV_CHOSAKU,0,0,120,16);
                 SprToBuf(&packet);
                 break;
             }
@@ -218,9 +219,9 @@ font_set_color(line->color);
                 packet.y = pos;
                 packet.z = 0.1f;
                 packet.flags = 5;
-                packet.image = 0x100;
+                packet.image = BMP_ADV_CHOSAKU;
                 packet.alpha = alpha;
-                sprite_set_image_rect(&packet,0x100,0,18,248,16);
+                sprite_set_image_rect(&packet,BMP_ADV_CHOSAKU,0,18,248,16);
                 SprToBuf(&packet);
                 break;
             }
@@ -230,7 +231,7 @@ font_set_color(line->color);
                 packet.y = pos;
                 packet.z = 0.1f;
                 packet.flags = 5;
-                packet.image = 0x8700;
+                packet.image = BMP_END_HARDWARE;
                 packet.alpha = alpha;
                 SprToBuf(&packet);
                 break;
@@ -332,9 +333,9 @@ void StaffRollDispPage(void) {
                     packet.y = y;
                     packet.z = 0.1f;
                     packet.flags = 10;
-                    packet.image = 0x100;
+                    packet.image = BMP_ADV_CHOSAKU;
                     packet.alpha = alpha;
-                    sprite_set_image_rect(&packet, 0x100, 0, 0, 0x78, 0x10);
+                    sprite_set_image_rect(&packet, BMP_ADV_CHOSAKU, 0, 0, 0x78, 0x10);
                     SprToBuf(&packet);
                     break;
                 }
@@ -344,9 +345,9 @@ void StaffRollDispPage(void) {
                     packet.y = y;
                     packet.z = 0.1f;
                     packet.flags = 10;
-                    packet.image = 0x100;
+                    packet.image = BMP_ADV_CHOSAKU;
                     packet.alpha = alpha;
-                    sprite_set_image_rect(&packet, 0x100, 0, 0x12, 0xF8, 0x10);
+                    sprite_set_image_rect(&packet, BMP_ADV_CHOSAKU, 0, 0x12, 0xF8, 0x10);
                     SprToBuf(&packet);
                     break;
                 }
@@ -356,7 +357,7 @@ void StaffRollDispPage(void) {
                     packet.y = y;
                     packet.z = 0.1f;
                     packet.flags = 10;
-                    packet.image = 0x8700;
+                    packet.image = BMP_END_HARDWARE;
                     packet.alpha = alpha;
                     SprToBuf(&packet);
                     break;

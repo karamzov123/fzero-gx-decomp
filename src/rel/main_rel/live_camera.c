@@ -1,3 +1,4 @@
+#include "game/image_id.h"
 #include "game/course_id.h"
 #include "game/replay_event_names.h"
 #include "game/inline_math.h"
@@ -122,20 +123,6 @@ typedef struct {
 } LiveCamRecord;
 
 #include "game/camera_ease.h"
-
-/* Texture ids of the live-camera overlay: GFZJ01 packs its own texture table (0x9605, 0x9606,
-   0x9601, 0x945A where the other builds use 0x9607, 0x9601, 0x9602, 0x941F). */
-#if VERSION == VERSION_JPN
-#define LIVECAM_IMAGE_BGM_FRAME 0x9605
-#define LIVECAM_IMAGE_A12 0x9606
-#define LIVECAM_IMAGE_B12 0x9601
-#define LIVECAM_IMAGE_B 0x945A
-#else
-#define LIVECAM_IMAGE_BGM_FRAME 0x9607
-#define LIVECAM_IMAGE_A12 0x9601
-#define LIVECAM_IMAGE_B12 0x9602
-#define LIVECAM_IMAGE_B 0x941F
-#endif
 
 /* The source line numbers live_camera_load_data hands to its allocator: GFZP01's live_camera.c is 0x45 lines
    longer before them (the localised camera-name tables). */
@@ -1221,7 +1208,7 @@ void live_camera_draw_bgm_select(f32 alpha) {
         GXColor color = {0x00, 0x00, 0x00, 0xFF};
 
         packet = sprite_default_packet;
-        packet.image = 5;
+        packet.image = BMP_COM_GRADATION_CHIP;
         packet.x = 320.0f - live_camera_bgm_title_spacing / 2.0f;
         packet.y = 62.0f;
         packet.color = color;
@@ -1238,7 +1225,7 @@ void live_camera_draw_bgm_select(f32 alpha) {
         GXColor color = {0x00, 0x00, 0x00, 0xFF};
 
         packet = sprite_default_packet;
-        packet.image = 5;
+        packet.image = BMP_COM_GRADATION_CHIP;
         packet.x = 320.0f - live_camera_bgm_title_spacing / 2.0f;
         packet.y = 62.0f;
         packet.color = color;
@@ -1253,7 +1240,7 @@ void live_camera_draw_bgm_select(f32 alpha) {
         SprToBuf(&packet);
     }
     packet = sprite_default_packet;
-    packet.image = LIVECAM_IMAGE_BGM_FRAME;
+    packet.image = BMP_REP_WINDOW;
     packet.x = 320.0f;
     packet.y = 62.0f;
     packet.z = 3.0f;
@@ -1554,7 +1541,7 @@ void live_camera_draw_hud(LiveCamera *hud) {
         font_printf(live_camera_str_format_4d, value);
 
         packet1 = sprite_default_packet;
-        packet1.image = (mode_current == MD_REPLAY) ? LIVECAM_IMAGE_A12 : 0x9401;
+        packet1.image = (mode_current == MD_REPLAY) ? BMP_REP_ASC_KMH : BMP_RAC_ASC_KMH;
         packet1.x = 588.0f;
         packet1.y = 443.0f;
         packet1.alpha = alpha;
@@ -1563,7 +1550,7 @@ void live_camera_draw_hud(LiveCamera *hud) {
 
         alpha = live_camera_hud_alpha[2];
         packet2 = sprite_default_packet;
-        packet2.image = (mode_current == MD_REPLAY) ? LIVECAM_IMAGE_B12 : LIVECAM_IMAGE_B;
+        packet2.image = (mode_current == MD_REPLAY) ? BMP_REP_LOGO_GC_S : BMP_RAC_LOGO_GC_S;
         sprite_save_wide_anchor();
         sprite_set_wide_anchor(0x220);
         packet2.x = 480.0f;
