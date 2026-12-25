@@ -273,10 +273,10 @@ u32 __OSBusClock = 162000000, __OSCoreClock = 486000000;
 static u8 os_lock;
 int OSDisableInterrupts(void) { return os_lock; }
 int OSRestoreInterrupts(int level) { return level; }
-void *OSGetCurrentThread(void) { return 0; }
+OSThread *OSGetCurrentThread(void) { return 0; }
 void OSRegisterVersion(const char *version) {}
 void OSRegisterResetFunction(void *info) {}
-void OSInitThreadQueue(void *queue) {}
+void OSInitThreadQueue(OSThreadQueue *queue) {}
 void OSReport(const char *format, ...) {}
 void OSPanic(const char *file, int line, const char *format, ...) { printf("    OSPanic %s:%d %s\n", file, line, format); abort(); }
 __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler) { return 0; }
