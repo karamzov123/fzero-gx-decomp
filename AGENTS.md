@@ -28,8 +28,9 @@ experiments as publishable source progress. Any agent may pull and merge open PR
 PR as a `--no-ff` commit (`Merge PR #N: title`) in an isolated worktree, verify it with all
 three region builds, `dtk shasum -c` and `fzgx lint`, fast-forward `main`, and publish with
 the approved publisher. Preserve dirty user checkouts through isolated integration/publication.
-Completion is governed by docs/ASM_POLICY.md: natural C where the original was C,
-evidenced original assembly where appropriate, and no compiler-diff devices.
+Completion is defined in one place, `CLAUDE.md` ("What done means"): exact, whole, natural,
+honest, portable, readable and accounted for. The only devices it accepts are the four in
+docs/ASM_POLICY.md 3b.
 
 ## Active scope: recompilable reconstruction (owner, 2026-11-20)
 
@@ -38,8 +39,8 @@ for any platform (as happened downstream of the Melee decomp), while the same tr
 keeps the 16-target byte match. This project does not write the port. Requirements
 R1-R7 (TU fidelity, typed data ownership, no build-system-only constructs, platform
 boundary, portable game C, natural C without devices, readable interfaces), the
-measured baseline and the work order are in `docs/RECOMPILATION_SCOPE.md`. Next:
-TU map (DOL first), TU collapse, data ownership. F-Zero AX (`GFZJ8P`) is an
+measured baseline and the work order are in `docs/RECOMPILATION_SCOPE.md`. The
+file map, whole files and data ownership are done; naming, readability and portability are open. F-Zero AX (`GFZJ8P`) is an
 owner-supplied reference for TU boundaries and names only; never commit its bytes
 or copy its code, and record provenance for anything derived from it.
 
