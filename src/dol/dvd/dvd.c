@@ -23,6 +23,20 @@ typedef volatile s32 vs32; /* fzgx-allow: S2 SDK asynchronous state */
 
 #include "dolphin/os/OSBootInfo.h"
 
+/* ResumeFromHere: where a stopped command goes on */
+#define RESUME_WRONG_DISK 1
+#define RESUME_RETRY 2
+#define RESUME_NO_DISK 3
+#define RESUME_COVER_OPEN 4
+#define RESUME_ERROR 5
+#define RESUME_DISK_CHANGED 6
+#define RESUME_MOTOR_STOPPED 7
+
+/* the first byte of a drive error */
+#define DRIVE_COVER_OPEN 0x1000000
+#define DRIVE_DISK_CHANGED 0x2000000
+#define DRIVE_NO_DISK 0x3000000
+
 /* The error path uses the linker-backed alias of the DI register bank. */
 extern vu32 __DVDRegs[16];
 typedef void (*DVDOptionalCommandChecker)(DVDCommandBlock *block, DVDLowCallback cb);
@@ -134,7 +148,7 @@ static inline BOOL CheckCancel(u32 resume) {
         dvd_canceling = 0;
         finished = executing;
         executing = &DummyCommandBlock;
-        finished->state = 10;
+        finished->state = DVD_STATE_CANCELED;
         if (finished->callback) {
             finished->callback(-3, finished);
         }
@@ -183,15 +197,15 @@ void stateReadingFST(void) {
 void cbForStateReadingFST(u32 intType) {
     CommandBlock *old;
 
-    if (intType == 16) {
-        executing->state = -1;
+    if (intType == DVD_INTTYPE_TIMEOUT) {
+        executing->state = DVD_STATE_FATAL_ERROR;
         stateTimeout();
-    } else if ((intType & 1) != 0) {
+    } else if ((intType & DVD_INTTYPE_TC) != 0) {
         dvd_num_internal_retry = 0;
         __DVDFSInit();
         old = executing;
         executing = &DummyCommandBlock;
-        old->state = 0;
+        old->state = DVD_STATE_END;
         if (old->callback != 0) {
             old->callback(0, old);
         }
@@ -204,9 +218,9 @@ void cbForStateReadingFST(u32 intType) {
 void cbForStateError(u32 intType) {
     DVDCommandBlock *block;
 
-    if (intType == 16) {
+    if (intType == DVD_INTTYPE_TIMEOUT) {
         block = executing;
-        block->state = -1;
+        block->state = DVD_STATE_FATAL_ERROR;
         stateTimeout();
     } else {
         __DVDPrintFatalMessage();
@@ -262,7 +276,7 @@ int CategorizeError(u32 value) {
 
     dvd_last_error = masked;
     if (masked - 0x30000 == 0x1100 ||
-        executing->command == 5) {
+        executing->command == DVD_COMMAND_READID) {
         return 2;
     }
     return 3;
@@ -273,13 +287,13 @@ void cbForStateGettingError(u32 intType) {
     u32 status;
     u32 errorCategory;
     u32 resume;
-    if (intType == 16) {
-        executing->state = -1;
+    if (intType == DVD_INTTYPE_TIMEOUT) {
+        executing->state = DVD_STATE_FATAL_ERROR;
         stateTimeoutInline();
         return;
     }
-    if (intType & 2) {
-        executing->state = -1;
+    if (intType & DVD_INTTYPE_DE) {
+        executing->state = DVD_STATE_FATAL_ERROR;
         stateError(0x1234567);
         return;
     }
@@ -287,21 +301,21 @@ void cbForStateGettingError(u32 intType) {
     status = error & 0xff000000;
     errorCategory = CategorizeError(error);
     if (errorCategory == 1) {
-        executing->state = -1;
+        executing->state = DVD_STATE_FATAL_ERROR;
         stateError(error);
         return;
     }
     if ((errorCategory == 2) || (errorCategory == 3)) {
         resume = 0;
     } else {
-        if (status == 0x01000000)
-            resume = 4;
-        else if (status == 0x02000000)
-            resume = 6;
-        else if (status == 0x03000000)
-            resume = 3;
+        if (status == DRIVE_COVER_OPEN)
+            resume = RESUME_COVER_OPEN;
+        else if (status == DRIVE_DISK_CHANGED)
+            resume = RESUME_DISK_CHANGED;
+        else if (status == DRIVE_NO_DISK)
+            resume = RESUME_NO_DISK;
         else
-            resume = 5;
+            resume = RESUME_ERROR;
     }
     if (CheckCancel(resume))
         return;
@@ -318,32 +332,32 @@ void cbForStateGettingError(u32 intType) {
         }
         return;
     }
-    if (status == 0x01000000) {
-        executing->state = 5;
+    if (status == DRIVE_COVER_OPEN) {
+        executing->state = DVD_STATE_COVER_OPEN;
         stateMotorStopped();
         return;
-    } else if (status == 0x02000000) {
-        executing->state = 3;
+    } else if (status == DRIVE_DISK_CHANGED) {
+        executing->state = DVD_STATE_COVER_CLOSED;
         stateCoverClosed();
         return;
-    } else if (status == 0x03000000) {
-        executing->state = 4;
+    } else if (status == DRIVE_NO_DISK) {
+        executing->state = DVD_STATE_NO_DISK;
         stateMotorStopped();
         return;
     } else {
-        executing->state = -1;
+        executing->state = DVD_STATE_FATAL_ERROR;
         stateError(0x1234567);
         return;
     }
 }
 
 void cbForUnrecoveredError(u32 intType) {
-    if (intType == 0x10) {
-        executing->state = -1;
+    if (intType == DVD_INTTYPE_TIMEOUT) {
+        executing->state = DVD_STATE_FATAL_ERROR;
         __DVDStoreErrorCode(0x01234568);
         DVDReset();
         cbForStateError(0);
-    } else if (intType & 1) {
+    } else if (intType & DVD_INTTYPE_TC) {
         stateGoToRetry();
     } else {
         DVDLowRequestError(cbForUnrecoveredErrorRetry);
@@ -351,14 +365,14 @@ void cbForUnrecoveredError(u32 intType) {
 }
 
 void cbForUnrecoveredErrorRetry(u32 intType) {
-    if (intType == 0x10) {
-        executing->state = -1;
+    if (intType == DVD_INTTYPE_TIMEOUT) {
+        executing->state = DVD_STATE_FATAL_ERROR;
         __DVDStoreErrorCode(0x01234568);
         DVDReset();
         cbForStateError(0);
     } else {
-        executing->state = -1;
-        if (intType & 2) {
+        executing->state = DVD_STATE_FATAL_ERROR;
+        if (intType & DVD_INTTYPE_DE) {
             __DVDStoreErrorCode(0x01234567);
             DVDLowStopMotor(cbForStateError);
         } else {
@@ -373,33 +387,33 @@ void stateGoToRetry(void) {
 }
 
 void cbForStateGoToRetry(u32 intType) {
-    if (intType == 16) {
-        executing->state = -1;
+    if (intType == DVD_INTTYPE_TIMEOUT) {
+        executing->state = DVD_STATE_FATAL_ERROR;
         stateTimeoutInline();
         return;
     }
-    if (intType & 2) {
-        executing->state = -1;
+    if (intType & DVD_INTTYPE_DE) {
+        executing->state = DVD_STATE_FATAL_ERROR;
         stateError(0x1234567);
         return;
     }
     dvd_num_internal_retry = 0;
-    if ((CurrCommand == 4) || (CurrCommand == 5) ||
-        (CurrCommand == 13) || (CurrCommand == 15)) {
+    if ((CurrCommand == DVD_COMMAND_BSREAD) || (CurrCommand == DVD_COMMAND_READID) ||
+        (CurrCommand == DVD_COMMAND_AUDIO_BUFFER_CONFIG) || (CurrCommand == DVD_COMMAND_BS_CHANGE_DISK)) {
         ResetRequired = 1;
     }
     if (!CheckCancel(2)) {
-        executing->state = 11;
+        executing->state = DVD_STATE_RETRY;
         stateMotorStopped();
     }
 }
 
 void stateCheckID(void) {
     switch (CurrCommand) {
-    case 3:
+    case DVD_COMMAND_CHANGE_DISK:
         if (DVDCompareDiskID(&CurrDiskID, executing->id)) {
             memcpy(IDShouldBe, &CurrDiskID, 0x20);
-            executing->state = 1;
+            executing->state = DVD_STATE_BUSY;
             DCInvalidateRange(&BB2.bootFilePosition, 0x20);
             dvd_last_state = (stateFunc)stateCheckID2a;
             stateCheckID2a(executing);
@@ -427,12 +441,12 @@ void stateCheckID2a(DVDCommandBlock *block) {
 }
 
 void cbForStateCheckID2a(u32 intType) {
-    if (intType == 0x10) {
-        executing->state = -1;
+    if (intType == DVD_INTTYPE_TIMEOUT) {
+        executing->state = DVD_STATE_FATAL_ERROR;
         __DVDStoreErrorCode(0x01234568);
         DVDReset();
         cbForStateError(0);
-    } else if (intType & 1) {
+    } else if (intType & DVD_INTTYPE_TC) {
         dvd_num_internal_retry = 0;
         stateCheckID2(executing);
     } else {
@@ -445,30 +459,30 @@ void stateCheckID2(DVDCommandBlock *block) {
 }
 
 void cbForStateCheckID1(u32 intType) {
-    if (intType == 16) {
-        executing->state = -1;
+    if (intType == DVD_INTTYPE_TIMEOUT) {
+        executing->state = DVD_STATE_FATAL_ERROR;
         stateTimeoutInline();
         return;
     }
-    if (intType & 2) {
-        executing->state = -1;
+    if (intType & DVD_INTTYPE_DE) {
+        executing->state = DVD_STATE_FATAL_ERROR;
         stateError(0x1234567);
         return;
     }
     dvd_num_internal_retry = 0;
     if (!CheckCancel(1)) {
-        executing->state = 6;
+        executing->state = DVD_STATE_WRONG_DISK;
         stateMotorStopped();
     }
 }
 
 void cbForStateCheckID2(u32 intType) {
-    if (intType == 0x10) {
-        executing->state = -1;
+    if (intType == DVD_INTTYPE_TIMEOUT) {
+        executing->state = DVD_STATE_FATAL_ERROR;
         __DVDStoreErrorCode(0x01234568);
         DVDReset();
         cbForStateError(0);
-    } else if (intType & 1) {
+    } else if (intType & DVD_INTTYPE_TC) {
         dvd_num_internal_retry = 0;
         dvd_last_state = (stateFunc)stateReadingFST;
         if (bootInfo->FSTMaxLength < BB2.FSTLength) {
@@ -484,15 +498,15 @@ void cbForStateCheckID2(u32 intType) {
 }
 
 void cbForStateCheckID3(u32 intType) {
-    if (intType == 16) {
-        executing->state = -1;
+    if (intType == DVD_INTTYPE_TIMEOUT) {
+        executing->state = DVD_STATE_FATAL_ERROR;
         stateTimeoutInline();
         return;
     }
-    if (intType & 1) {
+    if (intType & DVD_INTTYPE_TC) {
         dvd_num_internal_retry = 0;
         if (!CheckCancel(0)) {
-            executing->state = 1;
+            executing->state = DVD_STATE_BUSY;
             stateBusy(executing);
         }
     } else {
@@ -511,10 +525,10 @@ void stateCoverClosed() {
 
     DVDCommandBlock *finished;
     switch (CurrCommand) {
-    case 5:
-    case 4:
-    case 13:
-    case 15:
+    case DVD_COMMAND_READID:
+    case DVD_COMMAND_BSREAD:
+    case DVD_COMMAND_AUDIO_BUFFER_CONFIG:
+    case DVD_COMMAND_BS_CHANGE_DISK:
         __DVDClearWaitingQueue();
         finished = executing;
         executing = &(DummyCommandBlock);
@@ -536,12 +550,12 @@ void stateCoverClosed_CMD(DVDCommandBlock *block) {
 }
 
 void cbForStateCoverClosed(u32 intType) {
-    if (intType == 0x10) {
-        executing->state = -1;
+    if (intType == DVD_INTTYPE_TIMEOUT) {
+        executing->state = DVD_STATE_FATAL_ERROR;
         __DVDStoreErrorCode(0x01234568);
         DVDReset();
         cbForStateError(0);
-    } else if (intType & 1) {
+    } else if (intType & DVD_INTTYPE_TC) {
         dvd_num_internal_retry = 0;
         stateCheckID();
     } else {
@@ -557,12 +571,12 @@ void cbForStateMotorStopped(u32 intType) {
     DVDCommandBlock *finished;
 
     __DIRegs[1] = 0;
-    executing->state = 3;
+    executing->state = DVD_STATE_COVER_CLOSED;
     switch (CurrCommand) {
-    case 5:
-    case 4:
-    case 13:
-    case 15:
+    case DVD_COMMAND_READID:
+    case DVD_COMMAND_BSREAD:
+    case DVD_COMMAND_AUDIO_BUFFER_CONFIG:
+    case DVD_COMMAND_BS_CHANGE_DISK:
         __DVDClearWaitingQueue();
         finished = executing;
         executing = &(DummyCommandBlock);
@@ -584,10 +598,10 @@ static inline void stateCoverClosed_inline(void) {
 
     DVDCommandBlock *finished;
     switch (CurrCommand) {
-    case 5:
-    case 4:
-    case 13:
-    case 15:
+    case DVD_COMMAND_READID:
+    case DVD_COMMAND_BSREAD:
+    case DVD_COMMAND_AUDIO_BUFFER_CONFIG:
+    case DVD_COMMAND_BS_CHANGE_DISK:
         __DVDClearWaitingQueue();
         finished = executing;
         executing = &(DummyCommandBlock);
@@ -618,7 +632,7 @@ void stateReady() {
     }
     executing = __DVDPopWaitingQueue();
     if (FatalErrorFlag) {
-        executing->state = -1;
+        executing->state = DVD_STATE_FATAL_ERROR;
         finished = executing;
         executing = &(DummyCommandBlock);
         if (finished->callback) {
@@ -630,32 +644,32 @@ void stateReady() {
     CurrCommand = executing->command;
     if (ResumeFromHere) {
         switch (ResumeFromHere) {
-        case 2:
-            executing->state = 11;
+        case RESUME_RETRY:
+            executing->state = DVD_STATE_RETRY;
             stateMotorStoppedInline();
             break;
-        case 3:
-            executing->state = 4;
+        case RESUME_NO_DISK:
+            executing->state = DVD_STATE_NO_DISK;
             stateMotorStoppedInline();
             break;
-        case 4:
-            executing->state = 5;
+        case RESUME_COVER_OPEN:
+            executing->state = DVD_STATE_COVER_OPEN;
             stateMotorStoppedInline();
             break;
-        case 1:
-        case 7:
-        case 6:
-            executing->state = 3;
+        case RESUME_WRONG_DISK:
+        case RESUME_MOTOR_STOPPED:
+        case RESUME_DISK_CHANGED:
+            executing->state = DVD_STATE_COVER_CLOSED;
             stateCoverClosed_inline();
             break;
-        case 5:
-            executing->state = -1;
+        case RESUME_ERROR:
+            executing->state = DVD_STATE_FATAL_ERROR;
             stateError(CancelLastError);
             break;
         }
         ResumeFromHere = 0;
     } else {
-        executing->state = 1;
+        executing->state = DVD_STATE_BUSY;
         stateBusy(executing);
     }
 }
@@ -664,17 +678,17 @@ void stateBusy(DVDCommandBlock *block) {
     DVDCommandBlock *finished;
     dvd_last_state = stateBusy;
     switch (block->command) {
-    case 5:
+    case DVD_COMMAND_READID:
         __DIRegs[1] = __DIRegs[1];
         block->currTransferSize = sizeof(DVDDiskID);
         DVDLowReadDiskID(block->addr, cbForStateBusy);
         break;
-    case 1:
-    case 4:
+    case DVD_COMMAND_READ:
+    case DVD_COMMAND_BSREAD:
         if (!block->length) {
             finished = executing;
             executing = &DummyCommandBlock;
-            finished->state = 0;
+            finished->state = DVD_STATE_END;
             if (finished->callback) {
                 finished->callback(0, finished);
             }
@@ -689,17 +703,17 @@ void stateBusy(DVDCommandBlock *block) {
                         cbForStateBusy);
         }
         break;
-    case 2:
+    case DVD_COMMAND_SEEK:
         __DIRegs[1] = __DIRegs[1];
         DVDLowSeek(block->offset, cbForStateBusy);
         break;
-    case 3:
+    case DVD_COMMAND_CHANGE_DISK:
         DVDLowStopMotor(cbForStateBusy);
         break;
-    case 15:
+    case DVD_COMMAND_BS_CHANGE_DISK:
         DVDLowStopMotor(cbForStateBusy);
         break;
-    case 6:
+    case DVD_COMMAND_INITSTREAM:
         __DIRegs[1] = __DIRegs[1];
         if (dvd_auto_finishing) {
             executing->currTransferSize = 0;
@@ -709,36 +723,36 @@ void stateBusy(DVDCommandBlock *block) {
             DVDLowAudioStream(0, block->length, block->offset, cbForStateBusy);
         }
         break;
-    case 7:
+    case DVD_COMMAND_CANCELSTREAM:
         __DIRegs[1] = __DIRegs[1];
         DVDLowAudioStream(0x10000, 0, 0, cbForStateBusy);
         break;
-    case 8:
+    case DVD_COMMAND_STOP_STREAM_AT_END:
         __DIRegs[1] = __DIRegs[1];
         dvd_auto_finishing = 1;
         DVDLowAudioStream(0, 0, 0, cbForStateBusy);
         break;
-    case 9:
+    case DVD_COMMAND_REQUEST_AUDIO_ERROR:
         __DIRegs[1] = __DIRegs[1];
         DVDLowRequestAudioStatus(0, cbForStateBusy);
         break;
-    case 10:
+    case DVD_COMMAND_REQUEST_PLAY_ADDR:
         __DIRegs[1] = __DIRegs[1];
         DVDLowRequestAudioStatus(0x10000, cbForStateBusy);
         break;
-    case 11:
+    case DVD_COMMAND_REQUEST_START_ADDR:
         __DIRegs[1] = __DIRegs[1];
         DVDLowRequestAudioStatus(0x20000, cbForStateBusy);
         break;
-    case 12:
+    case DVD_COMMAND_REQUEST_LENGTH:
         __DIRegs[1] = __DIRegs[1];
         DVDLowRequestAudioStatus(0x30000, cbForStateBusy);
         break;
-    case 13:
+    case DVD_COMMAND_AUDIO_BUFFER_CONFIG:
         __DIRegs[1] = __DIRegs[1];
         DVDLowAudioBufferConfig(block->offset, block->length, cbForStateBusy);
         break;
-    case 14:
+    case DVD_COMMAND_INQUIRY:
         __DIRegs[1] = __DIRegs[1];
         block->currTransferSize = sizeof(DVDDriveInfo);
         DVDLowInquiry(block->addr, cbForStateBusy);
@@ -760,7 +774,7 @@ static inline BOOL IsImmCommandWithResult(u32 command) {
         0x2E20200AU, 0x00000000U
     };
     u32 i;
-    if (command == 9 || command == 10 || command == 11 || command == 12) {
+    if (command == DVD_COMMAND_REQUEST_AUDIO_ERROR || command == DVD_COMMAND_REQUEST_PLAY_ADDR || command == DVD_COMMAND_REQUEST_START_ADDR || command == DVD_COMMAND_REQUEST_LENGTH) {
         return 1;
     }
     for (i = 0; i < 3; i++) {
@@ -772,7 +786,7 @@ static inline BOOL IsImmCommandWithResult(u32 command) {
 
 static inline BOOL IsDmaCommand(u32 command) {
     u32 i;
-    if (command == 1 || command == 4 || command == 5 || command == 14)
+    if (command == DVD_COMMAND_READ || command == DVD_COMMAND_BSREAD || command == DVD_COMMAND_READID || command == DVD_COMMAND_INQUIRY)
         return 1;
     for (i = 0; i < sizeof(ImmCommand) / sizeof(ImmCommand[0]); i++) {
         if (command == ImmCommand[i])
@@ -783,36 +797,36 @@ static inline BOOL IsDmaCommand(u32 command) {
 
 void cbForStateBusy(u32 intType) {
     DVDCommandBlock *finished;
-    if (intType == 16) {
-        executing->state = -1;
+    if (intType == DVD_INTTYPE_TIMEOUT) {
+        executing->state = DVD_STATE_FATAL_ERROR;
         stateTimeoutInline();
         return;
     }
-    if ((CurrCommand == 3) || (CurrCommand == 15)) {
-        if (intType & 2) {
-            executing->state = -1;
+    if ((CurrCommand == DVD_COMMAND_CHANGE_DISK) || (CurrCommand == DVD_COMMAND_BS_CHANGE_DISK)) {
+        if (intType & DVD_INTTYPE_DE) {
+            executing->state = DVD_STATE_FATAL_ERROR;
             stateError(0x1234567);
             return;
         }
         dvd_num_internal_retry = 0;
-        if (CurrCommand == 15) {
+        if (CurrCommand == DVD_COMMAND_BS_CHANGE_DISK) {
             ResetRequired = 1;
         }
         if (CheckCancel(7)) {
             return;
         }
-        executing->state = 7;
+        executing->state = DVD_STATE_MOTOR_STOPPED;
         stateMotorStoppedInline();
         return;
     }
     if (IsDmaCommand(CurrCommand)) {
         executing->transferredSize += executing->currTransferSize - __DIRegs[6];
     }
-    if (intType & 8) {
+    if (intType & DVD_INTTYPE_BR) {
         dvd_canceling = 0;
         finished = executing;
         executing = &DummyCommandBlock;
-        finished->state = 10;
+        finished->state = DVD_STATE_CANCELED;
         if (finished->callback)
             (*finished->callback)(-3, finished);
         if (dvd_cancel_callback)
@@ -820,7 +834,7 @@ void cbForStateBusy(u32 intType) {
         stateReady();
         return;
     }
-    if (intType & 1) {
+    if (intType & DVD_INTTYPE_TC) {
         dvd_num_internal_retry = 0;
         if (CheckCancel(0))
             return;
@@ -831,31 +845,31 @@ void cbForStateBusy(u32 intType) {
             }
             finished = executing;
             executing = &DummyCommandBlock;
-            finished->state = 0;
+            finished->state = DVD_STATE_END;
             if (finished->callback) {
                 (finished->callback)((s32)finished->transferredSize, finished);
             }
             stateReady();
         } else if (IsImmCommandWithResult(CurrCommand)) {
             s32 result;
-            if ((CurrCommand == 11) || (CurrCommand == 10)) {
+            if ((CurrCommand == DVD_COMMAND_REQUEST_START_ADDR) || (CurrCommand == DVD_COMMAND_REQUEST_PLAY_ADDR)) {
                 result = (s32)(__DIRegs[8] << 2);
             } else {
                 result = (s32)__DIRegs[8];
             }
             finished = executing;
             executing = &DummyCommandBlock;
-            finished->state = 0;
+            finished->state = DVD_STATE_END;
             if (finished->callback) {
                 (finished->callback)(result, finished);
             }
             stateReady();
-        } else if (CurrCommand == 6) {
+        } else if (CurrCommand == DVD_COMMAND_INITSTREAM) {
             if (executing->currTransferSize == 0) {
                 if (__DIRegs[8] & 1) {
                     finished = executing;
                     executing = &DummyCommandBlock;
-                    finished->state = 9;
+                    finished->state = DVD_STATE_IGNORED;
                     if (finished->callback) {
                         (finished->callback)(-2, finished);
                     }
@@ -869,7 +883,7 @@ void cbForStateBusy(u32 intType) {
             } else {
                 finished = executing;
                 executing = &DummyCommandBlock;
-                finished->state = 0;
+                finished->state = DVD_STATE_END;
                 if (finished->callback) {
                     (finished->callback)(0, finished);
                 }
@@ -878,27 +892,27 @@ void cbForStateBusy(u32 intType) {
         } else {
             finished = executing;
             executing = &DummyCommandBlock;
-            finished->state = 0;
+            finished->state = DVD_STATE_END;
             if (finished->callback) {
                 (finished->callback)(0, finished);
             }
             stateReady();
         }
     } else {
-        if (CurrCommand == 14) {
-            executing->state = -1;
+        if (CurrCommand == DVD_COMMAND_INQUIRY) {
+            executing->state = DVD_STATE_FATAL_ERROR;
             stateError(0x01234567);
             return;
         }
-        if ((CurrCommand == 1 || CurrCommand == 4 || CurrCommand == 5 ||
-             CurrCommand == 14) &&
+        if ((CurrCommand == DVD_COMMAND_READ || CurrCommand == DVD_COMMAND_BSREAD || CurrCommand == DVD_COMMAND_READID ||
+             CurrCommand == DVD_COMMAND_INQUIRY) &&
             (executing->transferredSize == executing->length)) {
             if (CheckCancel(0)) {
                 return;
             }
             finished = executing;
             executing = &DummyCommandBlock;
-            finished->state = 0;
+            finished->state = DVD_STATE_END;
             if (finished->callback) {
                 (finished->callback)((s32)finished->transferredSize, finished);
             }
@@ -914,12 +928,12 @@ static inline BOOL issueCommand(s32 prio, DVDCommandBlock *block) {
     BOOL result;
 
     if (autoInvalidation != 0 &&
-        (block->command == 1 || block->command == 4 || block->command == 5 || block->command == 0xe)) {
+        (block->command == DVD_COMMAND_READ || block->command == DVD_COMMAND_BSREAD || block->command == DVD_COMMAND_READID || block->command == 0xe)) {
         DCInvalidateRange(block->addr, block->length);
     }
 
     level = OSDisableInterrupts();
-    block->state = 2;
+    block->state = DVD_STATE_WAITING;
     result = __DVDPushWaitingQueue(prio, block);
 
     if (executing == NULL && PauseFlag == 0) {
@@ -1008,7 +1022,7 @@ s32 DVDGetCommandBlockStatus(const DVDCommandBlock *block) {
     BOOL enabled;
     s32 retVal;
     enabled = OSDisableInterrupts();
-    if (block->state == 3) {
+    if (block->state == DVD_STATE_COVER_CLOSED) {
         retVal = 1;
     } else {
         retVal = block->state;
@@ -1064,37 +1078,37 @@ BOOL DVDCancelAsync(DVDCommandBlock *block, DVDCBCallback callback) {
     DVDCommandBlock *finished;
     enabled = OSDisableInterrupts();
     switch (block->state) {
-    case -1:
-    case 0:
-    case 10:
+    case DVD_STATE_FATAL_ERROR:
+    case DVD_STATE_END:
+    case DVD_STATE_CANCELED:
         if (callback)
             (*callback)(0, block);
         break;
-    case 1:
+    case DVD_STATE_BUSY:
         if (dvd_canceling) {
             OSRestoreInterrupts(enabled);
             return 0;
         }
         dvd_canceling = 1;
         dvd_cancel_callback = callback;
-        if (block->command == 4 || block->command == 1) {
+        if (block->command == DVD_COMMAND_BSREAD || block->command == DVD_COMMAND_READ) {
             DVDLowBreak();
         }
         break;
-    case 2:
+    case DVD_STATE_WAITING:
         __DVDDequeueWaitingQueue(block);
-        block->state = 10;
+        block->state = DVD_STATE_CANCELED;
         if (block->callback)
             (block->callback)(-3, block);
         if (callback)
             (*callback)(0, block);
         break;
-    case 3:
+    case DVD_STATE_COVER_CLOSED:
         switch (block->command) {
-        case 5:
-        case 4:
-        case 13:
-        case 15:
+        case DVD_COMMAND_READID:
+        case DVD_COMMAND_BSREAD:
+        case DVD_COMMAND_AUDIO_BUFFER_CONFIG:
+        case DVD_COMMAND_BS_CHANGE_DISK:
             if (callback)
                 (*callback)(0, block);
             break;
@@ -1108,28 +1122,28 @@ BOOL DVDCancelAsync(DVDCommandBlock *block, DVDCBCallback callback) {
             break;
         }
         break;
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 11:
+    case DVD_STATE_NO_DISK:
+    case DVD_STATE_COVER_OPEN:
+    case DVD_STATE_WRONG_DISK:
+    case DVD_STATE_MOTOR_STOPPED:
+    case DVD_STATE_RETRY:
         old = DVDLowClearCallback();
         if (old != cbForStateMotorStopped) {
             OSRestoreInterrupts(enabled);
             return 0;
         }
-        if (block->state == 4)
-            ResumeFromHere = 3;
-        if (block->state == 5)
-            ResumeFromHere = 4;
-        if (block->state == 6)
-            ResumeFromHere = 1;
-        if (block->state == 11)
-            ResumeFromHere = 2;
-        if (block->state == 7)
-            ResumeFromHere = 7;
+        if (block->state == DVD_STATE_NO_DISK)
+            ResumeFromHere = RESUME_NO_DISK;
+        if (block->state == DVD_STATE_COVER_OPEN)
+            ResumeFromHere = RESUME_COVER_OPEN;
+        if (block->state == DVD_STATE_WRONG_DISK)
+            ResumeFromHere = RESUME_WRONG_DISK;
+        if (block->state == DVD_STATE_RETRY)
+            ResumeFromHere = RESUME_RETRY;
+        if (block->state == DVD_STATE_MOTOR_STOPPED)
+            ResumeFromHere = RESUME_MOTOR_STOPPED;
         executing = &DummyCommandBlock;
-        block->state = 10;
+        block->state = DVD_STATE_CANCELED;
         if (block->callback) {
             (block->callback)(-3, block);
         }
@@ -1155,12 +1169,12 @@ s32 DVDCancel(DVDCommandBlock *block) {
     interrupt_state = OSDisableInterrupts();
     for (;;) {
         state = block->state;
-        if ((u32)(state + 1) <= 1 || state == 10) {
+        if ((u32)(state + 1) <= 1 || state == DVD_STATE_CANCELED) {
             break;
         }
-        if (state == 3) {
+        if (state == DVD_STATE_COVER_CLOSED) {
             command = block->command;
-            if ((command - 4) <= 1 || command == 13 || command == 15) {
+            if ((command - 4) <= 1 || command == DVD_COMMAND_AUDIO_BUFFER_CONFIG || command == DVD_COMMAND_BS_CHANGE_DISK) {
                 break;
             }
         }
@@ -1185,36 +1199,36 @@ BOOL DVDCheckDisk(void) {
     u32 coverReg;
     enabled = OSDisableInterrupts();
     if (FatalErrorFlag) {
-        state = -1;
+        state = DVD_STATE_FATAL_ERROR;
     } else if (PausingFlag) {
-        state = 8;
+        state = DVD_STATE_PAUSING;
     } else {
         if (executing == (DVDCommandBlock *)0) {
-            state = 0;
+            state = DVD_STATE_END;
         } else if (executing == &DummyCommandBlock) {
-            state = 0;
+            state = DVD_STATE_END;
         } else {
             state = executing->state;
         }
     }
     switch (state) {
-    case 1:
-    case 9:
-    case 10:
-    case 2:
+    case DVD_STATE_BUSY:
+    case DVD_STATE_IGNORED:
+    case DVD_STATE_CANCELED:
+    case DVD_STATE_WAITING:
         retVal = 1;
         break;
-    case -1:
-    case 11:
-    case 7:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
+    case DVD_STATE_FATAL_ERROR:
+    case DVD_STATE_RETRY:
+    case DVD_STATE_MOTOR_STOPPED:
+    case DVD_STATE_COVER_CLOSED:
+    case DVD_STATE_NO_DISK:
+    case DVD_STATE_COVER_OPEN:
+    case DVD_STATE_WRONG_DISK:
         retVal = 0;
         break;
-    case 0:
-    case 8:
+    case DVD_STATE_END:
+    case DVD_STATE_PAUSING:
         coverReg = __DIRegs[1];
         if (((coverReg >> 2) & 1) || (coverReg & 1)) {
             retVal = 0;

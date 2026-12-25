@@ -147,7 +147,7 @@ void SIInterruptHandler(__OSInterrupt interrupt, OSContext *context) {
         sr = __SIRegs[14];
         sr &= 0xf000000 >> (8 * chan);
         __SIRegs[14] = sr;
-        if (Type[chan] == 0x0080 && !SIIsChanBusy(chan)) {
+        if (Type[chan] == SI_ERROR_BUSY && !SIIsChanBusy(chan)) {
             static u32 cmdTypeAndStatus;
             SITransfer(chan, &cmdTypeAndStatus, 1, &Type[chan], 3, GetTypeCallback,
                        (((65) * (((u32)__OSBusClock / 4) / 125000)) / 8));
@@ -331,8 +331,8 @@ u32 SIGetStatus(s32 chan) {
     chanShift = 8 * (4 - 1 - chan);
     sr >>= chanShift;
     if (sr & 0x0008) {
-        if (!(Type[chan] & 0x0080)) {
-            Type[chan] = 0x0008;
+        if (!(Type[chan] & SI_ERROR_BUSY)) {
+            Type[chan] = SI_ERROR_NO_RESPONSE;
         }
     }
     OSRestoreInterrupts(enabled);
@@ -492,37 +492,37 @@ void GetTypeCallback(s32 chan, u32 error, OSContext *context) {
     chanBit = 0x80000000 >> chan;
     fix = (BOOL)(__PADFixBits & chanBit);
     __PADFixBits &= ~chanBit;
-    if ((error & (0x0001 | 0x0002 | 0x0008 | 0x0004)) || (type & 0x18000000u) != 0x08000000u ||
-        !(type & 0x80000000) || (type & 0x04000000)) {
+    if ((error & (SI_ERROR_UNDER_RUN | SI_ERROR_OVER_RUN | SI_ERROR_NO_RESPONSE | SI_ERROR_COLLISION)) || (type & SI_TYPE_MASK) != SI_TYPE_GC ||
+        !(type & SI_GC_WIRELESS) || (type & SI_WIRELESS_IR)) {
         OSSetWirelessID(chan, 0);
         CallTypeAndStatusCallback(chan, Type[chan]);
         return;
     }
     id = (u32)(OSGetWirelessID(chan) << 8);
     if (fix && (id & 0x00100000)) {
-        cmdFixDevice[chan] = 0x4Eu << 24 | (id & (0x000f0000 | 0x00c0ff00)) | 0x00100000;
-        Type[chan] = 0x0080;
+        cmdFixDevice[chan] = 0x4Eu << 24 | (id & SI_WIRELESS_TYPE_ID) | 0x00100000;
+        Type[chan] = SI_ERROR_BUSY;
         SITransfer(chan, &cmdFixDevice[chan], 3, &Type[chan], 3, GetTypeCallback, 0);
         return;
     }
-    if (type & 0x00100000) {
-        if ((id & (0x000f0000 | 0x00c0ff00)) != (type & (0x000f0000 | 0x00c0ff00))) {
+    if (type & SI_WIRELESS_FIX_ID) {
+        if ((id & SI_WIRELESS_TYPE_ID) != (type & SI_WIRELESS_TYPE_ID)) {
             if (!(id & 0x00100000)) {
-                id = type & (0x000f0000 | 0x00c0ff00);
+                id = type & SI_WIRELESS_TYPE_ID;
                 id |= 0x00100000;
                 OSSetWirelessID(chan, (u16)((id >> 8) & 0xffff));
             }
             cmdFixDevice[chan] = 0x4E << 24 | id;
-            Type[chan] = 0x0080;
+            Type[chan] = SI_ERROR_BUSY;
             SITransfer(chan, &cmdFixDevice[chan], 3, &Type[chan], 3, GetTypeCallback, 0);
             return;
         }
-    } else if (type & 0x40000000) {
-        id = type & (0x000f0000 | 0x00c0ff00);
+    } else if (type & SI_WIRELESS_RECEIVED) {
+        id = type & SI_WIRELESS_TYPE_ID;
         id |= 0x00100000;
         OSSetWirelessID(chan, (u16)((id >> 8) & 0xffff));
         cmdFixDevice[chan] = 0x4E << 24 | id;
-        Type[chan] = 0x0080;
+        Type[chan] = SI_ERROR_BUSY;
         SITransfer(chan, &cmdFixDevice[chan], 3, &Type[chan], 3, GetTypeCallback, 0);
         return;
     } else {
@@ -540,20 +540,20 @@ u32 SIGetType(s32 chan) {
     type = Type[chan];
     diff = __OSGetSystemTime() - TypeTime[chan];
     if (Si.poll & (0x80 >> chan)) {
-        if (type != 0x0008) {
+        if (type != SI_ERROR_NO_RESPONSE) {
             TypeTime[chan] = __OSGetSystemTime();
             OSRestoreInterrupts(enabled);
             return type;
         } else {
-            type = Type[chan] = 0x0080;
+            type = Type[chan] = SI_ERROR_BUSY;
         }
-    } else if (diff <= ((50) * (((u32)__OSBusClock / 4) / 1000)) && type != 0x0008) {
+    } else if (diff <= ((50) * (((u32)__OSBusClock / 4) / 1000)) && type != SI_ERROR_NO_RESPONSE) {
         OSRestoreInterrupts(enabled);
         return type;
     } else if (diff <= ((75) * (((u32)__OSBusClock / 4) / 1000))) {
-        Type[chan] = 0x0080;
+        Type[chan] = SI_ERROR_BUSY;
     } else {
-        type = Type[chan] = 0x0080;
+        type = Type[chan] = SI_ERROR_BUSY;
     }
     TypeTime[chan] = __OSGetSystemTime();
     SITransfer(chan, &cmdTypeAndStatus, 1, &Type[chan], 3, GetTypeCallback,
@@ -567,7 +567,7 @@ u32 SIGetTypeAsync(s32 chan, SITypeAndStatusCallback callback) {
     u32 type;
     enabled = OSDisableInterrupts();
     type = SIGetType(chan);
-    if (Type[chan] & 0x0080) {
+    if (Type[chan] & SI_ERROR_BUSY) {
         int i;
         for (i = 0; i < 4; ++i) {
             if (TypeCallback[chan][i] == callback) {
@@ -593,12 +593,12 @@ u32 SIDecodeType(u32 type) {
         return 0x0008;
     }
     if (error & (0x0001 | 0x0002 | 0x0004 | 0x0040)) {
-        return 0x0040;
+        return SI_ERROR_UNKNOWN;
     }
     if (error) {
         return 0x0080;
     }
-    if ((type & 0x18000000u) == 0x00000000u) {
+    if ((type & SI_TYPE_MASK) == 0x00000000u) {
         switch (type & 0xffff0000) {
         case (0x00000000u | 0x05000000):
         case (0x00000000u | 0x00010000):
@@ -608,32 +608,32 @@ u32 SIDecodeType(u32 type) {
             return type & 0xffff0000;
             break;
         }
-        return 0x0040;
+        return SI_ERROR_UNKNOWN;
     }
-    if ((type & 0x18000000u) != 0x08000000u) {
-        return 0x0040;
+    if ((type & SI_TYPE_MASK) != SI_TYPE_GC) {
+        return SI_ERROR_UNKNOWN;
     }
     switch (type & 0xffff0000) {
-    case (0x08000000u | 0x01000000):
+    case (SI_TYPE_GC | SI_GC_STANDARD):
     case (0x08000000u | 0x00000000):
         return type & 0xffff0000;
         break;
     }
-    if ((type & 0xffe00000) == (0x08000000u | 0x00200000)) {
-        return (0x08000000u | 0x00200000);
+    if ((type & 0xffe00000) == (SI_TYPE_GC | SI_WIRELESS_ORIGIN)) {
+        return (SI_TYPE_GC | SI_WIRELESS_ORIGIN);
     }
-    if ((type & 0x80000000) && !(type & 0x04000000)) {
-        if ((type & (0x08000000u | 0x80000000 | 0x01000000 | 0x02000000 | 0x00100000)) ==
-            (0x08000000u | 0x80000000 | 0x01000000 | 0x02000000 | 0x00100000)) {
-            return (0x08000000u | 0x80000000 | 0x01000000 | 0x02000000 | 0x00100000);
-        } else if (!(type & 0x02000000)) {
-            return (0x08000000u | 0x80000000);
+    if ((type & SI_GC_WIRELESS) && !(type & SI_WIRELESS_IR)) {
+        if ((type & (SI_TYPE_GC | SI_GC_WIRELESS | SI_GC_STANDARD | SI_WIRELESS_STATE | SI_WIRELESS_FIX_ID)) ==
+            (SI_TYPE_GC | SI_GC_WIRELESS | SI_GC_STANDARD | SI_WIRELESS_STATE | SI_WIRELESS_FIX_ID)) {
+            return (SI_TYPE_GC | SI_GC_WIRELESS | SI_GC_STANDARD | SI_WIRELESS_STATE | SI_WIRELESS_FIX_ID);
+        } else if (!(type & SI_WIRELESS_STATE)) {
+            return (SI_TYPE_GC | SI_GC_WIRELESS);
         }
     }
-    if ((type & (0x08000000u | 0x01000000)) == (0x08000000u | 0x01000000)) {
-        return (0x08000000u | 0x01000000);
+    if ((type & (SI_TYPE_GC | SI_GC_STANDARD)) == (SI_TYPE_GC | SI_GC_STANDARD)) {
+        return (SI_TYPE_GC | SI_GC_STANDARD);
     }
-    return 0x0040;
+    return SI_ERROR_UNKNOWN;
 }
 
 u32 SIProbe(s32 chan) { return SIDecodeType(SIGetType(chan)); }

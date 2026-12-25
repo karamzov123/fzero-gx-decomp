@@ -163,14 +163,14 @@ void UpdateOrigin(s32 chan) {
     origin->substickX -= 128;
     origin->substickY -= 128;
     if (XPatchBits & chanBit) {
-        if (64 < origin->stickX && (SIGetType(chan) & 0xffff0000) == (0x08000000u | 0x01000000)) {
+        if (64 < origin->stickX && (SIGetType(chan) & 0xffff0000) == (SI_TYPE_GC | SI_GC_STANDARD)) {
             origin->stickX = 0;
         }
     }
 }
 
 void PADOriginCallback(s32 chan, u32 error, OSContext *context) {
-    if (!(error & (0x0001 | 0x0002 | 0x0008 | 0x0004))) {
+    if (!(error & (SI_ERROR_UNDER_RUN | SI_ERROR_OVER_RUN | SI_ERROR_NO_RESPONSE | SI_ERROR_COLLISION))) {
         UpdateOrigin(ResettingChan);
         PADEnable(ResettingChan);
     }
@@ -180,7 +180,7 @@ void PADOriginCallback(s32 chan, u32 error, OSContext *context) {
 void PADOriginUpdateCallback(s32 chan, u32 error, OSContext *context) {
     if (!(EnabledBits & (0x80000000 >> chan)))
         return;
-    if (!(error & (0x0001 | 0x0002 | 0x0008 | 0x0004)))
+    if (!(error & (SI_ERROR_UNDER_RUN | SI_ERROR_OVER_RUN | SI_ERROR_NO_RESPONSE | SI_ERROR_COLLISION)))
         UpdateOrigin(chan);
     if (error & 0x0008) {
         PADDisable(chan);
@@ -188,7 +188,7 @@ void PADOriginUpdateCallback(s32 chan, u32 error, OSContext *context) {
 }
 
 void PADProbeCallback(s32 chan, u32 error, OSContext *context) {
-    if (!(error & (0x0001 | 0x0002 | 0x0008 | 0x0004))) {
+    if (!(error & (SI_ERROR_UNDER_RUN | SI_ERROR_OVER_RUN | SI_ERROR_NO_RESPONSE | SI_ERROR_COLLISION))) {
         PADEnable(ResettingChan);
         WaitingBits |= 0x80000000u >> ResettingChan;
     }
@@ -204,13 +204,13 @@ void PADTypeAndStatusCallback(s32 chan, u32 type) {
     error = type & 0xFF;
     recalibrate = RecalibrateBits & chanBit;
     RecalibrateBits &= ~chanBit;
-    if (error & (0x0001 | 0x0002 | 0x0008 | 0x0004)) {
+    if (error & (SI_ERROR_UNDER_RUN | SI_ERROR_OVER_RUN | SI_ERROR_NO_RESPONSE | SI_ERROR_COLLISION)) {
         DoReset();
         return;
     }
     type &= ~0xFF;
     Type[ResettingChan] = type;
-    if ((type & 0x18000000u) != 0x08000000u || !(type & 0x01000000)) {
+    if ((type & SI_TYPE_MASK) != SI_TYPE_GC || !(type & SI_GC_STANDARD)) {
         DoReset();
         return;
     }
@@ -219,7 +219,7 @@ void PADTypeAndStatusCallback(s32 chan, u32 type) {
         DoReset();
         return;
     }
-    if (!(type & 0x80000000) || (type & 0x04000000)) {
+    if (!(type & SI_GC_WIRELESS) || (type & SI_WIRELESS_IR)) {
         if (recalibrate) {
             rc = SITransfer(ResettingChan, &CmdCalibrate, 3, &Origin[ResettingChan], 10, PADOriginCallback,
                             0);
@@ -227,8 +227,8 @@ void PADTypeAndStatusCallback(s32 chan, u32 type) {
             rc = SITransfer(ResettingChan, &CmdReadOrigin, 1, &Origin[ResettingChan], 10, PADOriginCallback,
                             0);
         }
-    } else if ((type & 0x00100000) && (type & 0x00080000) == 0x00000000 && !(type & 0x00040000)) {
-        if (type & 0x40000000) {
+    } else if ((type & SI_WIRELESS_FIX_ID) && (type & SI_WIRELESS_CONT_MASK) == 0x00000000 && !(type & SI_WIRELESS_LITE)) {
+        if (type & SI_WIRELESS_RECEIVED) {
             rc = SITransfer(ResettingChan, &CmdReadOrigin, 1, &Origin[ResettingChan], 10, PADOriginCallback,
                             0);
         } else {
@@ -252,9 +252,9 @@ void PADReceiveCheckCallback(s32 chan, u32 type) {
         type &= ~0xFF;
         WaitingBits &= ~chanBit;
         CheckingBits &= ~chanBit;
-        if (!(error & (0x0001 | 0x0002 | 0x0008 | 0x0004)) && (type & 0x80000000) &&
-            (type & 0x00100000) && (type & 0x40000000) && !(type & 0x04000000) &&
-            (type & 0x00080000) == 0x00000000 && !(type & 0x00040000)) {
+        if (!(error & (SI_ERROR_UNDER_RUN | SI_ERROR_OVER_RUN | SI_ERROR_NO_RESPONSE | SI_ERROR_COLLISION)) && (type & SI_GC_WIRELESS) &&
+            (type & SI_WIRELESS_FIX_ID) && (type & SI_WIRELESS_RECEIVED) && !(type & SI_WIRELESS_IR) &&
+            (type & SI_WIRELESS_CONT_MASK) == 0x00000000 && !(type & SI_WIRELESS_LITE)) {
             SITransfer(chan, &CmdReadOrigin, 1, &Origin[chan], 10, PADOriginUpdateCallback, 0);
         } else {
             PADDisable(chan);
@@ -611,7 +611,7 @@ void SPEC2_MakeStatus(s32 chan, PADStatus *status, u32 data[2]) {
     status->substickX -= 128;
     status->substickY -= 128;
 #if VERSION == VERSION_PAL
-    if (((Type[chan] & 0xffff0000) == (0x08000000u | 0x01000000)) && ((status->button & 0x0080) ^ 0x0080)) {
+    if (((Type[chan] & 0xffff0000) == (SI_TYPE_GC | SI_GC_STANDARD)) && ((status->button & 0x0080) ^ 0x0080)) {
         BarrelBits |= (0x80000000 >> chan);
         status->stickX = 0;
         status->stickY = 0;

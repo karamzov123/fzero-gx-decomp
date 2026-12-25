@@ -840,7 +840,7 @@ void disc_error_check(void) {
     shown = 0;
     do {
         status = DVDGetDriveStatus();
-        if (status != -1) {
+        if (status != DVD_STATE_FATAL_ERROR) {
 #if VERSION != VERSION_JPN
             disc_error_in_poll_callback = 1;
 #endif
@@ -850,19 +850,19 @@ void disc_error_check(void) {
 #endif
         }
         switch (status) {
-        case 4:
+        case DVD_STATE_NO_DISK:
             msg = 1;
             break;
-        case 5:
+        case DVD_STATE_COVER_OPEN:
             msg = 0;
             break;
-        case 6:
+        case DVD_STATE_WRONG_DISK:
             msg = 2;
             break;
-        case 11:
+        case DVD_STATE_RETRY:
             msg = 3;
             break;
-        case -1:
+        case DVD_STATE_FATAL_ERROR:
             msg = 4;
             break;
         default:
@@ -870,7 +870,7 @@ void disc_error_check(void) {
                 msg = 5;
             }
             break;
-        case 0:
+        case DVD_STATE_END:
             msg = -1;
             break;
         }

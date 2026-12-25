@@ -9,6 +9,45 @@
 #include "types.h"
 #include <dolphin/types.h>
 
+/* DVDCommandBlock.state */
+#define DVD_STATE_FATAL_ERROR (-1)
+#define DVD_STATE_END 0
+#define DVD_STATE_BUSY 1
+#define DVD_STATE_WAITING 2
+#define DVD_STATE_COVER_CLOSED 3
+#define DVD_STATE_NO_DISK 4
+#define DVD_STATE_COVER_OPEN 5
+#define DVD_STATE_WRONG_DISK 6
+#define DVD_STATE_MOTOR_STOPPED 7
+#define DVD_STATE_PAUSING 8
+#define DVD_STATE_IGNORED 9
+#define DVD_STATE_CANCELED 10
+#define DVD_STATE_RETRY 11
+
+/* DVDCommandBlock.command */
+#define DVD_COMMAND_READ 1
+#define DVD_COMMAND_SEEK 2
+#define DVD_COMMAND_CHANGE_DISK 3
+#define DVD_COMMAND_BSREAD 4
+#define DVD_COMMAND_READID 5
+#define DVD_COMMAND_INITSTREAM 6
+#define DVD_COMMAND_CANCELSTREAM 7
+#define DVD_COMMAND_STOP_STREAM_AT_END 8
+#define DVD_COMMAND_REQUEST_AUDIO_ERROR 9
+#define DVD_COMMAND_REQUEST_PLAY_ADDR 10
+#define DVD_COMMAND_REQUEST_START_ADDR 11
+#define DVD_COMMAND_REQUEST_LENGTH 12
+#define DVD_COMMAND_AUDIO_BUFFER_CONFIG 13
+#define DVD_COMMAND_INQUIRY 14
+#define DVD_COMMAND_BS_CHANGE_DISK 15
+
+/* what a DVDLowCallback is told */
+#define DVD_INTTYPE_TC 0x1  /* transfer complete */
+#define DVD_INTTYPE_DE 0x2  /* drive error */
+#define DVD_INTTYPE_CVR 0x4  /* cover */
+#define DVD_INTTYPE_BR 0x8  /* break */
+#define DVD_INTTYPE_TIMEOUT 0x10
+
 typedef struct DVDDiskID {
     char gameName[4];
     char company[2];

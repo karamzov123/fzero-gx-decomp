@@ -66,7 +66,7 @@ void __fstLoad(void) {
     bb2 = (DVDBB2 *)OSRoundUp32B(bb2Buf);
     DVDReset();
     DVDReadDiskID(&block, idTmp, cb);
-    while (DVDGetDriveStatus() != 0)
+    while (DVDGetDriveStatus() != DVD_STATE_END)
         ;
     bootInfo->FSTLocation = bb2->FSTAddress;
     bootInfo->FSTMaxLength = bb2->FSTMaxLength;
