@@ -1688,10 +1688,10 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     f32 cam_pos_z;
     AvModel *arc_model;
     f32 spacing;
-    f32 period2;
+    f32 step_period;
     f32 step2;
     f32 limit3;
-    f32 period3;
+    f32 drift_period;
     f32 v14b;
     f32 period;
     f32 count;
@@ -1700,12 +1700,12 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     u32 frame;
     f32 base_z;
     AvModel *octagon_model;
-    s32 period2_frames;
+    s32 step_period_frames;
     f32 phase;
     u32 frame2;
     f32 base_z2;
     AvModel *square_model;
-    s32 period3_frames;
+    s32 drift_period_frames;
     u32 image_a;
     u32 flags;
     u32 image_b;
@@ -1803,13 +1803,13 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     octagon_model = models[SCENE_MODELS_SEL]->entries[SEL_MODEL_OCTAGON].model;
     model_center = octagon_model->center;
     count = reduced ? 8.0f : 25.0f;
-    period2 = 64.0f;
-    period2_frames = period2;
+    step_period = 64.0f;
+    step_period_frames = step_period;
     step2 = 3.2f;
     for (i = 0; i < count; i++) {
         frame2 = game_frame_count;
         base_z2 = (i - 5) * step2;
-        phase = (frame2 % period2_frames) / period2;
+        phase = (frame2 % step_period_frames) / step_period;
         model_pos.z = base_z2 - (step2 * phase);
         mathutil_mtxA_from_mtxB();
         mathutil_mtxA_translate(&model_pos);
@@ -1851,11 +1851,11 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     square_model = models[SCENE_MODELS_SEL]->entries[SEL_MODEL_SQUARE].model;
     model_center = square_model->center;
     limit3 = reduced ? 0.0f : 20.0f;
-    period3 = 160.0f;
-    period3_frames = period3;
+    drift_period = 160.0f;
+    drift_period_frames = drift_period;
     v14b = 4.0f;
     for (i = 0; i < limit3; i++) {
-        model_pos.z = (i - 5) * pow(v14b, 1.5) - ((game_frame_count % period3_frames) / period3) * pow(v14b, 1.5);
+        model_pos.z = (i - 5) * pow(v14b, 1.5) - ((game_frame_count % drift_period_frames) / drift_period) * pow(v14b, 1.5);
         mathutil_mtxA_from_mtxB();
         mathutil_mtxA_translate(&model_pos);
         mathutil_mtxA_scale(&model_scale);

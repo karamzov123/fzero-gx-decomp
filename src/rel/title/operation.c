@@ -520,8 +520,8 @@ void operation_race_setup(RaceState *race_state) {
 
 void license_card_race_setup(RaceState *race_state) {
     RaceState *race = race_state;
-    PartSelection parts1;
-    PartSelection parts0;
+    PartSelection car_a_parts;
+    PartSelection car_b_parts;
     u32 previous_heap;
 
     race->race_update = operation_race_update;
@@ -537,17 +537,17 @@ void license_card_race_setup(RaceState *race_state) {
     previous_heap = OSSetCurrentHeap(game_get_race_heap());
     license_card_car_a = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(MachineParts), "operation.c", 985);
     license_card_car_b = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(MachineParts), "operation.c", 986);
-    parts1.lod_mask = 1 << CARLOD_MHI;
-    parts1.indices[0] = 7;
-    parts1.indices[1] = 31;
-    parts1.indices[2] = 50;
-    parts0.lod_mask = 1 << CARLOD_MHI;
-    parts0.indices[0] = 7;
-    parts0.indices[1] = 27;
-    parts0.indices[2] = 59;
+    car_a_parts.lod_mask = 1 << CARLOD_MHI;
+    car_a_parts.indices[0] = 7;
+    car_a_parts.indices[1] = 31;
+    car_a_parts.indices[2] = 50;
+    car_b_parts.lod_mask = 1 << CARLOD_MHI;
+    car_b_parts.indices[0] = 7;
+    car_b_parts.indices[1] = 27;
+    car_b_parts.indices[2] = 59;
     av_file_change_dir("vehicle_parts/");
-    parts_load_car(&parts1, license_card_car_a);
-    parts_load_car(&parts0, license_card_car_b);
+    parts_load_car(&car_a_parts, license_card_car_a);
+    parts_load_car(&car_b_parts, license_card_car_b);
     av_file_change_dir("..");
     OSSetCurrentHeap(previous_heap);
 }

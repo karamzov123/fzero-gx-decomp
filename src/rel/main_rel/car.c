@@ -2860,8 +2860,8 @@ s8 car_is_seen_from_behind(CarBody *obj) {
     Vec3 view_pos;
     Vec3 interest;
     Vec3 front_point;
-    Vec3 delta0;
-    Vec3 delta1;
+    Vec3 view_to_interest;
+    Vec3 car_to_front;
     u32 index;
     f32 result;
 
@@ -2869,7 +2869,7 @@ s8 car_is_seen_from_behind(CarBody *obj) {
     camera_get_view_pos((u8)(index), &view_pos);
     camera_get_view_interest((u8)(index), &interest);
 
-    psvec_sub(&interest.x, &view_pos.x, &delta0.x);
+    psvec_sub(&interest.x, &view_pos.x, &view_to_interest.x);
     mathutil_mtxA_from_mtx(obj->mtx);
 
     {
@@ -2877,8 +2877,8 @@ s8 car_is_seen_from_behind(CarBody *obj) {
         mathutil_mtxA_tf_point(&basis, &front_point);
     }
 
-    psvec_sub(&front_point.x, &obj->pos.x, &delta1.x);
-    result = mathutil_vec_cos_between(&delta0, &delta1);
+    psvec_sub(&front_point.x, &obj->pos.x, &car_to_front.x);
+    result = mathutil_vec_cos_between(&view_to_interest, &car_to_front);
     return result > 0.8f;
 }
 /* fzgx:end car_is_seen_from_behind */

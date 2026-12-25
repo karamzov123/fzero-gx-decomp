@@ -73,7 +73,16 @@ enum {
 
 
 typedef struct ResultCarWindowArgs {
- s32 x,y,frame_width,frame_height,fill_width,fill_height; u32 *list0; s32 count0; u32 *list1; s32 count1;
+    s32 x;
+    s32 y;
+    s32 frame_width;
+    s32 frame_height;
+    s32 fill_width;
+    s32 fill_height;
+    u32 *x_spans; /* the edges of the pieces of the window's image */
+    s32 x_span_count;
+    u32 *y_spans;
+    s32 y_span_count;
 } ResultCarWindowArgs;
 
 
@@ -385,10 +394,10 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
     window_args.frame_height = 278;
     window_args.fill_width = 180;
     window_args.fill_height = 270;
-    window_args.list0 = x_spans;
-    window_args.count0 = 4;
-    window_args.list1 = y_spans;
-    window_args.count1 = 6;
+    window_args.x_spans = x_spans;
+    window_args.x_span_count = 4;
+    window_args.y_spans = y_spans;
+    window_args.y_span_count = 6;
     result_draw_window((void *)&window_args);
     car_view = car_get_port_data((s8)view);
     if (!car_view) {
@@ -755,10 +764,10 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
         window_args.frame_height = 222;
         window_args.fill_width = 340;
         window_args.fill_height = 208;
-        window_args.list0 = x_spans;
-        window_args.count0 = 4;
-        window_args.list1 = y_spans;
-        window_args.count1 = 6;
+        window_args.x_spans = x_spans;
+        window_args.x_span_count = 4;
+        window_args.y_spans = y_spans;
+        window_args.y_span_count = 6;
         result_draw_window((void *)&window_args);
         packet = sprite_default_packet;
         image = BMP_RESGC_ASC_TIME;
@@ -908,8 +917,8 @@ static void draw_time_placeholder(u32 x, u32 y, u32 min, u32 sec, u32 msec) {
 
 void result_draw_max_speed(s32 x, s32 y, s32 idx) {
     GXColor color;
-    u32 list0[4] = {0x1a, 0x23, 0x13c, 0x145};
-    u32 list1[2] = {0x18, 0x21};
+    u32 x_spans[4] = {0x1a, 0x23, 0x13c, 0x145};
+    u32 y_spans[2] = {0x18, 0x21};
     ResultCarWindowArgs args;
     FontDrawPacket packet;
 
@@ -919,10 +928,10 @@ void result_draw_max_speed(s32 x, s32 y, s32 idx) {
     args.frame_height = 0x34;
     args.fill_width = 0x154;
     args.fill_height = 0x2a;
-    args.list0 = list0;
-    args.count0 = 4;
-    args.list1 = list1;
-    args.count1 = 2;
+    args.x_spans = x_spans;
+    args.x_span_count = 4;
+    args.y_spans = y_spans;
+    args.y_span_count = 2;
     result_draw_window((void *)&args);
 
     color.r = 0xa0;

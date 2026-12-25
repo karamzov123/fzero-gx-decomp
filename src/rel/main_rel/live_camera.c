@@ -1476,8 +1476,8 @@ void LiveCameraExec(LiveCamera *camera, f32 unused_value) {
 void live_camera_draw_hud(LiveCamera *hud) {
     f32 alpha;
     s32 value;
-    FontDrawPacket packet1;
-    FontDrawPacket packet2;
+    FontDrawPacket unit_packet;
+    FontDrawPacket logo_packet;
 
     if (replay_is_playing() != 0 && hud->next_shot != LIVE_SHOT_STAGE && game_is_menu_open() == 0) {
         live_camera_hud_active = 1;
@@ -1552,23 +1552,23 @@ void live_camera_draw_hud(LiveCamera *hud) {
         font_set_alpha(alpha);
         font_printf(live_camera_str_format_4d, value);
 
-        packet1 = sprite_default_packet;
-        packet1.image = (mode_current == MD_REPLAY) ? BMP_REP_ASC_KMH : BMP_RAC_ASC_KMH;
-        packet1.x = 588.0f;
-        packet1.y = 443.0f;
-        packet1.alpha = alpha;
-        SprToBuf(&packet1);
+        unit_packet = sprite_default_packet;
+        unit_packet.image = (mode_current == MD_REPLAY) ? BMP_REP_ASC_KMH : BMP_RAC_ASC_KMH;
+        unit_packet.x = 588.0f;
+        unit_packet.y = 443.0f;
+        unit_packet.alpha = alpha;
+        SprToBuf(&unit_packet);
         sprite_restore_wide_anchor();
 
         alpha = live_camera_hud_alpha[2];
-        packet2 = sprite_default_packet;
-        packet2.image = (mode_current == MD_REPLAY) ? BMP_REP_LOGO_GC_S : BMP_RAC_LOGO_GC_S;
+        logo_packet = sprite_default_packet;
+        logo_packet.image = (mode_current == MD_REPLAY) ? BMP_REP_LOGO_GC_S : BMP_RAC_LOGO_GC_S;
         sprite_save_wide_anchor();
         sprite_set_wide_anchor(0x220);
-        packet2.x = 480.0f;
-        packet2.y = 430.0f;
-        packet2.alpha = alpha;
-        SprToBuf(&packet2);
+        logo_packet.x = 480.0f;
+        logo_packet.y = 430.0f;
+        logo_packet.alpha = alpha;
+        SprToBuf(&logo_packet);
         sprite_restore_wide_anchor();
     }
 }

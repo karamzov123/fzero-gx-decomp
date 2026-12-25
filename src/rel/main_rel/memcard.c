@@ -1869,8 +1869,8 @@ void memcard_init(void)
 
 void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param) {
     CardTask *entry;
-    s32 has0;
-    s32 has1;
+    s32 card_in_a;
+    s32 card_in_b;
     s32 v;
 
     if (param->file_type == MEMCARD_FILE_GAME) {
@@ -1891,15 +1891,15 @@ void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param) {
         }
         {
             CardTask *pair = memcard_slots;
-            has0 = pair[0].probe_result != CARD_RESULT_NOCARD;
-            has1 = pair[1].probe_result != CARD_RESULT_NOCARD;
-            if (has0 && !has1) {
+            card_in_a = pair[0].probe_result != CARD_RESULT_NOCARD;
+            card_in_b = pair[1].probe_result != CARD_RESULT_NOCARD;
+            if (card_in_a && !card_in_b) {
                 memcard_last_slot = 0;
                 entry = pair;
                 break;
             }
         }
-        if (has1 && !has0) {
+        if (card_in_b && !card_in_a) {
             memcard_last_slot = 1;
             entry = memcard_slots;
             entry += 1;
@@ -6795,8 +6795,8 @@ void memcard_update(void) {
     u32 slot;
     CardTask *task;
     s32 sectorSize;
-    s32 ready0;
-    s32 ready1;
+    s32 slot_a_ready;
+    s32 slot_b_ready;
     u32 stick;
 
     card = memcard_slots;
@@ -6817,20 +6817,20 @@ void memcard_update(void) {
     /* is a card in slot A / slot B usable (ready or busy)? */
     state = memcard_slots[0].probe_result;
     if (state == 0 || state == CARD_RESULT_BUSY) {
-        ready0 = 1;
+        slot_a_ready = 1;
     } else {
-        ready0 = 0;
+        slot_a_ready = 0;
     }
     state = memcard_slots[1].probe_result;
     if (state == 0 || state == CARD_RESULT_BUSY) {
-        ready1 = 1;
+        slot_b_ready = 1;
     } else {
-        ready1 = 0;
+        slot_b_ready = 0;
     }
-    if (ready0 == 0 && memcard_last_slot == 0) {
+    if (slot_a_ready == 0 && memcard_last_slot == 0) {
         memcard_last_slot = 5;
     }
-    if (ready1 == 0 && memcard_last_slot == 1) {
+    if (slot_b_ready == 0 && memcard_last_slot == 1) {
         memcard_last_slot = 5;
     }
 

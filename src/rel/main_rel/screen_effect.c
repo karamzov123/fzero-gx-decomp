@@ -1550,8 +1550,8 @@ void screen_effect_init_glow(s32 mode) {
 }
 
 void screen_effect_draw_glow(void) {
-    s32 lab_t1;
-    s32 lab_t2;
+    s32 color_a;
+    s32 dst_factor;
     f32 half, half_width, half_height, tex_s0, tex_t0, tex_s1, tex_t1;
     u32 efb_height;
     f32 zero, quad_min, screen_width, screen_height;
@@ -1578,14 +1578,14 @@ void screen_effect_draw_glow(void) {
     gx_cache_set_tev_swap_mode(GX_TEVSTAGE1, GX_TEV_SWAP0, GX_TEV_SWAP0);
     gx_cache_set_tev_order(GX_TEVSTAGE1, GX_TEXCOORD0, GX_TEXMAP1, GX_COLOR_NULL);
     gx_cache_set_tev_kalpha_sel(GX_TEVSTAGE1, GX_TEV_KASEL_1);
-    lab_t1 = 15;
-    gx_cache_set_tev_color_in(GX_TEVSTAGE1, lab_t1, GX_CC_CPREV, GX_CC_TEXC, GX_CC_ZERO);
+    color_a = GX_CC_ZERO;
+    gx_cache_set_tev_color_in(GX_TEVSTAGE1, color_a, GX_CC_CPREV, GX_CC_TEXC, GX_CC_ZERO);
     gx_cache_set_tev_color_op(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     gx_cache_set_tev_alpha_in(GX_TEVSTAGE1, GX_CA_KONST, GX_CA_ZERO, GX_CA_APREV, GX_CA_ZERO);
     gx_cache_set_tev_alpha_op(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     gxutil_set_fog_enable(0);
-    lab_t2 = 5;
-    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_ONE, lab_t2, GX_LO_CLEAR);
+    dst_factor = GX_BL_INVSRCALPHA;
+    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_ONE, dst_factor, GX_LO_CLEAR);
     gx_cache_set_cull_mode(GX_CULL_BACK);
     half = 0.5f;
     half_width = half * screen_effect_glow_scale_x;

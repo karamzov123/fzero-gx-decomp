@@ -1935,8 +1935,8 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
     f32 y;
     f32 x;
     f32 scale;
-    void *sel0;
-    void *sel1;
+    void *cockpit;
+    void *booster;
     s16 body_slot;
     s16 cockpit_slot;
     s16 booster_slot;
@@ -1968,8 +1968,8 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
     mathutil_mtxA_rotate_x(0x2000);
     mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count % 360));
 
-    sel0 = 0;
-    sel1 = 0;
+    cockpit = 0;
+    booster = 0;
     pilotpoint_get_preview_part_slots(&body_slot, &cockpit_slot, &booster_slot);
 
     if (pilotpoint_preview_part_models[body_slot][0].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(0), PART_BODY, PART_AX)) {
@@ -1977,7 +1977,7 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
     } else {
         parts_set_color_record(&pilotpoint_preview_record);
     }
-    parts_draw_body(pilotpoint_preview_part_models[body_slot], &sel0, &sel1, pilotpoint_part_lod, 1.0f);
+    parts_draw_body(pilotpoint_preview_part_models[body_slot], &cockpit, &booster, pilotpoint_part_lod, 1.0f);
     mathutil_mtxA_push();
 
     if (((MachineParts *)pilotpoint_preview_part_models)[cockpit_slot][1].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(1), PART_COCKPIT, PART_AX)) {
@@ -1985,7 +1985,7 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
     } else {
         parts_set_color_record(&pilotpoint_preview_record);
     }
-    parts_draw_cockpit(pilotpoint_preview_part_models[cockpit_slot], sel0, pilotpoint_part_lod, 1.0f);
+    parts_draw_cockpit(pilotpoint_preview_part_models[cockpit_slot], cockpit, pilotpoint_part_lod, 1.0f);
     mathutil_mtxA_peek();
 
     if (((MachineParts *)pilotpoint_preview_part_models)[booster_slot][2].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(2), PART_BOOSTER, PART_AX)) {
@@ -1993,7 +1993,7 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
     } else {
         parts_set_color_record(&pilotpoint_preview_record);
     }
-    parts_draw_booster(pilotpoint_preview_part_models[booster_slot], sel1, pilotpoint_part_lod, 1.0f);
+    parts_draw_booster(pilotpoint_preview_part_models[booster_slot], booster, pilotpoint_part_lod, 1.0f);
     mathutil_mtx_stack_drop();
     return 0;
 }
@@ -2388,16 +2388,16 @@ void pilotpoint_set_offer_pilot_scissor(void) {
 /* An offer can be bought if its cost is within the point limit. */
 
 void pilotpoint_draw_offers(s16 x, s16 y) {
-    s16 cnt0;
-    s16 cnt1;
+    s16 part_count;
+    s16 pilot_count;
     f32 scale;
     FontDrawPacket spr;
     s16 i;
     f32 savedY;
     u32 flags;
 
-    cnt0 = 0;
-    cnt1 = 0;
+    part_count = 0;
+    pilot_count = 0;
     scale = screen_get_xfb_height() / 480.0f;
     pilotpoint_offer_pilot_scissor.x = x + 0x202;
     pilotpoint_offer_pilot_scissor.y = (y + 16) * scale;
@@ -2431,16 +2431,16 @@ void pilotpoint_draw_offers(s16 x, s16 y) {
             if (parts_get_kind(pilotpoint_exchange.offers[i].id) == PART_COCKPIT) {
                 spr.y += 7.0f;
             }
-            render_view_draw_as_sprite(&pilotpoint_offer_part_views[cnt0], &spr, pilotpoint_offer_part_view_callback, &cnt0);
+            render_view_draw_as_sprite(&pilotpoint_offer_part_views[part_count], &spr, pilotpoint_offer_part_view_callback, &part_count);
             spr.y = savedY;
-            cnt0++;
+            part_count++;
         }
         if (pilotpoint_exchange.offers[i].flags & OFFER_PILOT) {
             spr.x = x + 0x221;
             spr.flags |= SPRITE_CALLBACK;
             spr.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))pilotpoint_set_offer_pilot_scissor;
-            render_view_draw_as_sprite(&pilotpoint_offer_pilot_views[cnt1], &spr, pilotpoint_offer_pilot_view_callback, &cnt1);
-            cnt1++;
+            render_view_draw_as_sprite(&pilotpoint_offer_pilot_views[pilot_count], &spr, pilotpoint_offer_pilot_view_callback, &pilot_count);
+            pilot_count++;
         }
         if (i == pilotpoint_exchange.cursor) {
             if (pilotpoint_exchange.offers[i].flags & OFFER_EXIT) {
@@ -2614,8 +2614,8 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     FontDrawPacket pkt;
     char text[0x40];
     char name[0x40];
-    PartInfo info0;
-    PartInfo info1;
+    PartInfo preview_info;
+    PartInfo bought_info;
     s16 weight;
     s16 preview_body, preview_cockpit, preview_booster;
     s16 bought_body, bought_cockpit, bought_booster;
@@ -2652,21 +2652,21 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     font_set_style(2);
     font_set_scale(0.5f, 0.5f);
 
-    parts_get_info(preview_body, &info0);
+    parts_get_info(preview_body, &preview_info);
     weight = 0;
-    weight += info0.weight;
+    weight += preview_info.weight;
     font_set_pos(x + 0x9E, y + 0x3E);
     font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     font_printf(pilotpoint_get_text(GARAGE_TEXT_BODY, 0));
     font_set_pos(x + 0xF2, y + 0x3E);
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
-    font_printf("%s", parts_get_grade_name(info0.grade, text, main_language));
-    parts_get_info(bought_body, &info1);
+    font_printf("%s", parts_get_grade_name(preview_info.grade, text, main_language));
+    parts_get_info(bought_body, &bought_info);
     font_set_pos(x + 0xDC, y + 0x3E);
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
-    font_printf("%s", parts_get_grade_name(info1.grade, text, main_language));
+    font_printf("%s", parts_get_grade_name(bought_info.grade, text, main_language));
     pkt = sprite_default_packet;
     pkt.image = BMP_SEL_SETTING_ARROW_B;
     pkt.x = x + 0xE6;
@@ -2677,20 +2677,20 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     SprToBuf(&pkt);
     font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
 
-    parts_get_info(preview_booster, &info0);
-    weight += info0.weight;
+    parts_get_info(preview_booster, &preview_info);
+    weight += preview_info.weight;
     font_set_pos(x + 0x9E, y + 0x4F);
     font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     font_printf(pilotpoint_get_text(GARAGE_TEXT_BOOST, 0));
     font_set_pos(x + 0xF2, y + 0x4F);
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
-    font_printf("%s", parts_get_grade_name(info0.grade, text, main_language));
-    parts_get_info(bought_booster, &info1);
+    font_printf("%s", parts_get_grade_name(preview_info.grade, text, main_language));
+    parts_get_info(bought_booster, &bought_info);
     font_set_pos(x + 0xDC, y + 0x4F);
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
-    font_printf("%s", parts_get_grade_name(info1.grade, text, main_language));
+    font_printf("%s", parts_get_grade_name(bought_info.grade, text, main_language));
     pkt = sprite_default_packet;
     pkt.image = BMP_SEL_SETTING_ARROW_B;
     pkt.x = x + 0xE6;
@@ -2701,20 +2701,20 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     SprToBuf(&pkt);
     font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
 
-    parts_get_info(preview_cockpit, &info0);
-    weight += info0.weight;
+    parts_get_info(preview_cockpit, &preview_info);
+    weight += preview_info.weight;
     font_set_pos(x + 0x9E, y + 0x60);
     font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     font_printf(pilotpoint_get_text(GARAGE_TEXT_GRIP, 0));
     font_set_pos(x + 0xF2, y + 0x60);
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
-    font_printf("%s", parts_get_grade_name(info0.grade, text, main_language));
-    parts_get_info(bought_cockpit, &info1);
+    font_printf("%s", parts_get_grade_name(preview_info.grade, text, main_language));
+    parts_get_info(bought_cockpit, &bought_info);
     font_set_pos(x + 0xDC, y + 0x60);
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
-    font_printf("%s", parts_get_grade_name(info1.grade, text, main_language));
+    font_printf("%s", parts_get_grade_name(bought_info.grade, text, main_language));
     pkt = sprite_default_packet;
     pkt.image = BMP_SEL_SETTING_ARROW_B;
     pkt.x = x + 0xE6;

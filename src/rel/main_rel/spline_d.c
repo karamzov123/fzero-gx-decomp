@@ -1141,28 +1141,28 @@ void game_progress_init_course_records(u32 cup, u32 course_index, CourseRecords 
     s32 i;
     s32 k;
     u32 packed;
-    u32 min0;
-    u32 sec0;
-    u32 min1;
-    u32 sec1;
+    u32 race_min;
+    u32 race_sec;
+    u32 lap_min;
+    u32 lap_sec;
 
     packed = ghost_get_staff_time(cup, course_index);
-    min1 = min0 = (packed >> 20) & 0xFF;
-    sec1 = sec0 = (packed >> 12) & 0xFF;
-    min0 *= 4;
-    sec0 *= 4;
-    min1 *= 1.5;
-    sec1 *= 1.5;
+    lap_min = race_min = (packed >> 20) & 0xFF;
+    lap_sec = race_sec = (packed >> 12) & 0xFF;
+    race_min *= 4;
+    race_sec *= 4;
+    lap_min *= 1.5;
+    lap_sec *= 1.5;
     for (k = 0; k < 5; k++) {
-        if (sec0 >= 60) {
-            sec0 -= 60;
-            min0++;
+        if (race_sec >= 60) {
+            race_sec -= 60;
+            race_min++;
         }
     }
     for (k = 0; k < 3; k++) {
-        if (sec1 >= 60) {
-            sec1 -= 60;
-            min1++;
+        if (lap_sec >= 60) {
+            lap_sec -= 60;
+            lap_min++;
         }
     }
 
@@ -1185,8 +1185,8 @@ void game_progress_init_course_records(u32 cup, u32 course_index, CourseRecords 
     table->best_lap.booster = 0xFF;
 
     for (i = 0; i < 10; i++) {
-        table->ranking[i].time = (min0 << 20) | (sec0 << 12);
-        table->ranking[i].lap = (min1 << 20) | (sec1 << 12);
+        table->ranking[i].time = (race_min << 20) | (race_sec << 12);
+        table->ranking[i].lap = (lap_min << 20) | (lap_sec << 12);
         table->ranking[i].car = game_default_record_car_ids[i];
         table->ranking[i].speed = 0;
         table->ranking[i].balance = 50;
@@ -1203,15 +1203,15 @@ void game_progress_init_course_records(u32 cup, u32 course_index, CourseRecords 
             strncpy(table->ranking[i].name, game_default_record_driver_names_latin[i], 16);
         }
 #endif
-        sec0++;
-        if (sec0 >= 60) {
-            min0++;
-            sec0 -= 60;
+        race_sec++;
+        if (race_sec >= 60) {
+            race_min++;
+            race_sec -= 60;
         }
-        sec1++;
-        if (sec1 >= 60) {
-            min1++;
-            sec1 -= 60;
+        lap_sec++;
+        if (lap_sec >= 60) {
+            lap_min++;
+            lap_sec -= 60;
         }
     }
 }

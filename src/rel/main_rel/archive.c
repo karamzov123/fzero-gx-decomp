@@ -336,22 +336,22 @@ struct AvTextureList *archive_load_tpl_copy(const char *path, void **out_copy, u
     struct AvTextureList *ret;
     AvTextureFile *lookup;
     AvTextureFile *tpl_data;
-    ARCFileInfo info1;
-    ARCFileInfo info2;
+    ARCFileInfo tpl_info;
+    ARCFileInfo size_info;
 
     if (archive_enabled != 0) {
-        if (ARCOpen(&archive_table.entries[archive_current_id].handle, path, &info1) != 0) {
-            lookup = ARCGetStartAddrInMem(&info1);
+        if (ARCOpen(&archive_table.entries[archive_current_id].handle, path, &tpl_info) != 0) {
+            lookup = ARCGetStartAddrInMem(&tpl_info);
         } else {
             lookup = 0;
         }
         tpl_data = lookup;
         if (lookup != 0) {
             if (out_copy != 0 && out_size != 0) {
-                if (ARCOpen(&archive_table.entries[archive_current_id].handle, path, &info2) == 0) {
+                if (ARCOpen(&archive_table.entries[archive_current_id].handle, path, &size_info) == 0) {
                     OSPanic("archive.c", 0x1be, "archive_open_start_addr: Can't ARCOpen.");
                 }
-                *out_size = ARCGetLength(&info2);
+                *out_size = ARCGetLength(&size_info);
                 if (*out_size != 0) {
                     *out_copy = alloc_zeroed_from_heap(__OSCurrHeap, *out_size,
                         "archive.c", 0x1fc);
