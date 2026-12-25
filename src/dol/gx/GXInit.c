@@ -11,26 +11,26 @@
 #include <dolphin/os/OSReset.h>
 #include <dolphin/os/OSTime.h>
 
-void GXInitFifoBase(GXFifoObj *fifo, void *base, u32 size);
-void GXSetCPUFifo(GXFifoObj *fifo);
-void GXSetGPFifo(GXFifoObj *fifo);
-GXBreakPtCallback GXSetBreakPtCallback(GXBreakPtCallback callback);
-GXDrawSyncCallback GXSetDrawSyncCallback(GXDrawSyncCallback callback);
-GXDrawDoneCallback GXSetDrawDoneCallback(GXDrawDoneCallback callback);
-void GXInitTexCacheRegion(GXTexRegion* region, u8 is_32b_mipmap, u32 tmem_even, GXTexCacheSize size_even, u32 tmem_odd, GXTexCacheSize size_odd);
-void GXInitTlutRegion(GXTlutRegion* region, u32 tmem_addr, GXTlutSize tlut_size);
-u32 GXGetTexObjFmt(void *obj);
+extern void GXInitFifoBase(GXFifoObj *fifo, void *base, u32 size);
+extern void GXSetCPUFifo(GXFifoObj *fifo);
+extern void GXSetGPFifo(GXFifoObj *fifo);
+extern GXBreakPtCallback GXSetBreakPtCallback(GXBreakPtCallback callback);
+extern GXDrawSyncCallback GXSetDrawSyncCallback(GXDrawSyncCallback callback);
+extern GXDrawDoneCallback GXSetDrawDoneCallback(GXDrawDoneCallback callback);
+extern void GXInitTexCacheRegion(GXTexRegion* region, u8 is_32b_mipmap, u32 tmem_even, GXTexCacheSize size_even, u32 tmem_odd, GXTexCacheSize size_odd);
+extern void GXInitTlutRegion(GXTlutRegion* region, u32 tmem_addr, GXTlutSize tlut_size);
+extern u32 GXGetTexObjFmt(void *obj);
 void GXInitTexObj(GXTexObj *obj, void *image_ptr, u16 width, u16 height, GXTexFmt format, GXTexWrapMode wrap_s,
                   GXTexWrapMode wrap_t, GXBool mipmap);
-void GXLoadTexObj(GXTexObj *obj, GXTexMapID id);
-GXBool GXGetTexObjMipMap(const GXTexObj *to);
-void GXSetMisc(GXMiscToken token, u32 val);
-void __GXFifoInit(void);
-void __GXAbort(void);
-void __GXFlushTextureState(void);
-void __GXPEInit(void);
-void __GXSetIndirectMask(u32 mask);
-void __GXSetTmemConfig(u32 config);
+extern void GXLoadTexObj(GXTexObj *obj, GXTexMapID id);
+extern GXBool GXGetTexObjMipMap(const GXTexObj *to);
+extern void GXSetMisc(GXMiscToken token, u32 val);
+extern void __GXFifoInit(void);
+extern void __GXAbort(void);
+extern void __GXFlushTextureState(void);
+extern void __GXPEInit(void);
+extern void __GXSetIndirectMask(u32 mask);
+extern void __GXSetTmemConfig(u32 config);
 
 /* The SDK defines this assembly function at this place (CC0 zeldaret/tp, libs/dolphin/src/gx/GXInit.c). Nothing calls it
  * and the linker strips it. MWCC 1.2.5 leaves the peephole pass off after an assembly function, which is how the rest
@@ -407,140 +407,140 @@ GXFifoObj *GXInit(void *base, u32 size) {
 
 void __GXInitGX();
 
-void GXSetIndTexCoordScale(GXIndTexStageID ind_state, GXIndTexScale scale_s, GXIndTexScale scale_t);
+extern void GXSetIndTexCoordScale(GXIndTexStageID ind_state, GXIndTexScale scale_s, GXIndTexScale scale_t);
 
-void GXSetNumIndStages(u8 nIndStages);
+extern void GXSetNumIndStages(u8 nIndStages);
 
-void GXSetTevDirect(GXTevStageID tev_stage);
+extern void GXSetTevDirect(GXTevStageID tev_stage);
 
-void GXPokeAlphaMode(GXCompare func, u8 threshold);
+extern void GXPokeAlphaMode(GXCompare func, u8 threshold);
 
-void GXPokeAlphaRead(GXAlphaReadMode mode);
+extern void GXPokeAlphaRead(GXAlphaReadMode mode);
 
-void GXPokeAlphaUpdate(GXBool update_enable);
+extern void GXPokeAlphaUpdate(GXBool update_enable);
 
 void GXPokeBlendMode(GXBlendMode type, GXBlendFactor src_factor, GXBlendFactor dst_factor,
                      GXLogicOp op);
 
-void GXPokeColorUpdate(GXBool update_enable);
+extern void GXPokeColorUpdate(GXBool update_enable);
 
-void GXPokeDstAlpha(GXBool enable, u8 alpha);
+extern void GXPokeDstAlpha(GXBool enable, u8 alpha);
 
-void GXPokeDither(GXBool dither);
+extern void GXPokeDither(GXBool dither);
 
-void GXPokeZMode(GXBool compare_enable, GXCompare func, GXBool update_enable);
+extern void GXPokeZMode(GXBool compare_enable, GXCompare func, GXBool update_enable);
 
-void GXSetScissor(u32 left, u32 top, u32 wd, u32 ht);
+extern void GXSetScissor(u32 left, u32 top, u32 wd, u32 ht);
 
-void GXSetCullMode(GXCullMode mode);
+extern void GXSetCullMode(GXCullMode mode);
 
-void GXSetCoPlanar(GXBool enable);
+extern void GXSetCoPlanar(GXBool enable);
 
 extern void GXSetProjectionv(f32 *);
 
-void GXSetDispCopySrc(u16 left, u16 top, u16 wd, u16 ht);
+extern void GXSetDispCopySrc(u16 left, u16 top, u16 wd, u16 ht);
 
-void GXSetDispCopyDst(u16 wd, u16 ht);
+extern void GXSetDispCopyDst(u16 wd, u16 ht);
 
-void GXSetDispCopyFrame2Field(GXCopyMode mode);
+extern void GXSetDispCopyFrame2Field(GXCopyMode mode);
 
-void GXSetCopyClamp(GXFBClamp clamp);
+extern void GXSetCopyClamp(GXFBClamp clamp);
 
-u32 GXSetDispCopyYScale(f32 vscale);
+extern u32 GXSetDispCopyYScale(f32 vscale);
 
-void GXSetCopyClear(GXColor clear_clr, u32 clear_z);
+extern void GXSetCopyClear(GXColor clear_clr, u32 clear_z);
 
-void GXSetDispCopyGamma(GXGamma gamma);
+extern void GXSetDispCopyGamma(GXGamma gamma);
 
-void GXClearBoundingBox(void);
+extern void GXClearBoundingBox(void);
 
-void GXClearVtxDesc(void);
+extern void GXClearVtxDesc(void);
 
-void GXSetArray(GXAttr attr, const void *base_ptr, u8 stride);
+extern void GXSetArray(GXAttr attr, const void *base_ptr, u8 stride);
 
 void GXSetTexCoordGen2(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx,
                        GXBool normalize, u32 pt_texmtx);
 
-void GXSetNumTexGens(u8 nTexGens);
+extern void GXSetNumTexGens(u8 nTexGens);
 
 static inline void GXSetTexCoordGen(GXTexCoordID dst_coord, GXTexGenType func,
                                     GXTexGenSrc src_param, u32 mtx) {
     GXSetTexCoordGen2(dst_coord, func, src_param, mtx, ((GXBool)0), GX_PTIDENTITY);
 }
 
-void GXSetLineWidth(u8 width, GXTexOffset texOffsets);
+extern void GXSetLineWidth(u8 width, GXTexOffset texOffsets);
 
-void GXSetPointSize(u8 pointSize, GXTexOffset texOffsets);
+extern void GXSetPointSize(u8 pointSize, GXTexOffset texOffsets);
 
-void GXEnableTexOffsets(GXTexCoordID coord, u8 line_enable, u8 point_enable);
+extern void GXEnableTexOffsets(GXTexCoordID coord, u8 line_enable, u8 point_enable);
 
-void GXSetChanAmbColor(GXChannelID chan, GXColor amb_color);
+extern void GXSetChanAmbColor(GXChannelID chan, GXColor amb_color);
 
-void GXSetChanMatColor(GXChannelID chan, GXColor mat_color);
+extern void GXSetChanMatColor(GXChannelID chan, GXColor mat_color);
 
-void GXSetNumChans(u8 nChans);
+extern void GXSetNumChans(u8 nChans);
 
 void GXSetChanCtrl(GXChannelID chan, GXBool enable, GXColorSrc amb_src, GXColorSrc mat_src,
                  u32 light_mask, GXDiffuseFn diff_fn, GXAttnFn attn_fn);
 
-void GXSetGPMetric(GXPerf0 perf0, GXPerf1 perf1);
+extern void GXSetGPMetric(GXPerf0 perf0, GXPerf1 perf1);
 
-void GXClearGPMetric(void);
+extern void GXClearGPMetric(void);
 
-void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color);
+extern void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color);
 
-void GXSetFogRangeAdj(GXBool enable, u16 center, GXFogAdjTable *table);
+extern void GXSetFogRangeAdj(GXBool enable, u16 center, GXFogAdjTable *table);
 
-void GXSetBlendMode(s32 type, s32 src_factor, s32 dst_factor, s32 op);
+extern void GXSetBlendMode(s32 type, s32 src_factor, s32 dst_factor, s32 op);
 
-void GXSetColorUpdate(u8 enable);
+extern void GXSetColorUpdate(u8 enable);
 
-void GXSetAlphaUpdate(u8 enable);
+extern void GXSetAlphaUpdate(u8 enable);
 
-void GXSetZMode(u8 compare_enable, s32 func, u8 update_enable);
+extern void GXSetZMode(u8 compare_enable, s32 func, u8 update_enable);
 
-void GXSetZCompLoc(GXBool before_tex);
+extern void GXSetZCompLoc(GXBool before_tex);
 
-void GXSetPixelFmt(GXPixelFmt pix_fmt, GXZFmt16 z_fmt);
+extern void GXSetPixelFmt(GXPixelFmt pix_fmt, GXZFmt16 z_fmt);
 
-void GXSetDither(u8 enable);
+extern void GXSetDither(u8 enable);
 
-void GXSetDstAlpha(u8 enable, u8 alpha);
+extern void GXSetDstAlpha(u8 enable, u8 alpha);
 
-void GXSetFieldMask(GXBool odd_mask, GXBool even_mask);
+extern void GXSetFieldMask(GXBool odd_mask, GXBool even_mask);
 
-void GXSetFieldMode(GXBool field_mode, GXBool half_aspect_ratio);
+extern void GXSetFieldMode(GXBool field_mode, GXBool half_aspect_ratio);
 
-void GXSetTevOp(GXTevStageID id, GXTevMode mode);
+extern void GXSetTevOp(GXTevStageID id, GXTevMode mode);
 
-void GXSetTevKColorSel(GXTevStageID stage, GXTevKColorSel sel);
+extern void GXSetTevKColorSel(GXTevStageID stage, GXTevKColorSel sel);
 
-void GXSetTevKAlphaSel(GXTevStageID stage, GXTevKAlphaSel sel);
+extern void GXSetTevKAlphaSel(GXTevStageID stage, GXTevKAlphaSel sel);
 
-void GXSetTevSwapMode(GXTevStageID stage, GXTevSwapSel ras_sel, GXTevSwapSel tex_sel);
+extern void GXSetTevSwapMode(GXTevStageID stage, GXTevSwapSel ras_sel, GXTevSwapSel tex_sel);
 
 void GXSetTevSwapModeTable(GXTevSwapSel table, GXTevColorChan red, GXTevColorChan green,
                            GXTevColorChan blue, GXTevColorChan alpha);
 
-void GXSetAlphaCompare(GXCompare comp0, u8 ref0, GXAlphaOp op, GXCompare comp1, u8 ref1);
+extern void GXSetAlphaCompare(GXCompare comp0, u8 ref0, GXAlphaOp op, GXCompare comp1, u8 ref1);
 
-void GXSetZTexture(GXZTexOp op, GXTexFmt fmt, u32 bias);
+extern void GXSetZTexture(GXZTexOp op, GXTexFmt fmt, u32 bias);
 
-void GXSetTevOrder(GXTevStageID stage, GXTexCoordID coord, GXTexMapID map, GXChannelID color);
+extern void GXSetTevOrder(GXTevStageID stage, GXTexCoordID coord, GXTexMapID map, GXChannelID color);
 
-void GXSetNumTevStages(u8 nStages);
+extern void GXSetNumTevStages(u8 nStages);
 
-GXTexRegionCallback GXSetTexRegionCallback(GXTexRegionCallback f);
+extern GXTexRegionCallback GXSetTexRegionCallback(GXTexRegionCallback f);
 
-GXTlutRegionCallback GXSetTlutRegionCallback(GXTlutRegionCallback f);
+extern GXTlutRegionCallback GXSetTlutRegionCallback(GXTlutRegionCallback f);
 
-void GXLoadNrmMtxImm(f32 mtx[3][4], u32 id);
+extern void GXLoadNrmMtxImm(f32 mtx[3][4], u32 id);
 
-void GXSetCurrentMtx(u32 id);
+extern void GXSetCurrentMtx(u32 id);
 
-void GXSetScissorBoxOffset(s32 x_off, s32 y_off);
+extern void GXSetScissorBoxOffset(s32 x_off, s32 y_off);
 
-void GXSetClipMode(GXClipMode mode);
+extern void GXSetClipMode(GXClipMode mode);
 
 void (*DVDLowClearCallback())(u32);
 

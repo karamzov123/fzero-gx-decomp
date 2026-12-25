@@ -7,17 +7,17 @@
 
 extern const intptr_t SFPLY_cond_dfl[102];
 
-void SFBUF_Finish(int *work);
-void SFBUF_Init(int *work);
-void SFHDS_Finish(void);
-void SFHDS_Init(void);
-int SFD_Destroy(SfdHandle *handle);
-void SFPLY_Init(void);
-void SFTIM_Init(SfdTimerLibraryWork *work, s32 vsync_frequency);
-void SFTIM_Finish(SfdTimerLibraryWork *work);
-int SFTRN_Finish(SfdTransportRegistry *registry);
-int SFTRN_Init(SfdTransportRegistry *registry, const SfdTransportRegistry *source);
-void UTY_MemsetDword(void *destination, u32 value, u32 count);
+extern void SFBUF_Finish(int *work);
+extern void SFBUF_Init(int *work);
+extern void SFHDS_Finish(void);
+extern void SFHDS_Init(void);
+extern int SFD_Destroy(SfdHandle *handle);
+extern void SFPLY_Init(void);
+extern void SFTIM_Init(SfdTimerLibraryWork *work, s32 vsync_frequency);
+extern void SFTIM_Finish(SfdTimerLibraryWork *work);
+extern int SFTRN_Finish(SfdTransportRegistry *registry);
+extern int SFTRN_Init(SfdTransportRegistry *registry, const SfdTransportRegistry *source);
+extern void UTY_MemsetDword(void *destination, u32 value, u32 count);
 
 const char sfd_version_string[] = "\nCRI SFD/GC Ver.1.852 Build:May  9 2003 15:19:20\n\0"
                                  "Append: MW2407 GC05Sep2002Patch3\n";

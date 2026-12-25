@@ -12,9 +12,9 @@
 
 typedef struct AdxSjeHandle AdxSjeHandle;
 
-SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size);
+extern SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size);
 
-SJ *SJMEM_Create(void *buffer, int buffer_size);
+extern SJ *SJMEM_Create(void *buffer, int buffer_size);
 
 
 

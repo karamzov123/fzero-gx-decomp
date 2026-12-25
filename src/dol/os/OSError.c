@@ -30,7 +30,7 @@ typedef __va_list va_list;
 
 
 
-int vprintf(const char *, va_list);
+extern int vprintf(const char *, va_list);
 
 
 

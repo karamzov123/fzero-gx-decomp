@@ -3,7 +3,7 @@
 #include "msl/string.h"
 #include "runtime/va_list.h"
 
-int vsprintf(char *output, const char *format, __va_list args);
+extern int vsprintf(char *output, const char *format, __va_list args);
 
 typedef void (*SVMCallbackFunction)(void *object);
 

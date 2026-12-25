@@ -15,18 +15,18 @@ typedef struct SfmpsLibWork {
 
 #define SFMPS_WORK(handle) ((SfmpsWork *)(handle)->transports[1].context)
 
-int SFBUF_GetWTot(SfdHandle *handle, int index);                        /* SFBUF_GetWTot */
-int SFBUF_GetRTot(SfdHandle *handle, int index);                        /* SFBUF_GetRTot */
-int SFBUF_RingAddRead(SfdHandle *handle, int index, int amount);            /* SFBUF_RingAddRead */
-int SFBUF_RingAddWrite(SfdHandle *handle, int index, int amount, int value); /* SFBUF_RingAddWrite */
-int SFBUF_RingGetRead(SfdHandle *handle, int index, SfdBufferTransfer *transfer); /* SFBUF_RingGetRead */
-int SFBUF_RingGetWrite(SfdHandle *handle, int index, SfdBufferTransfer *transfer); /* SFBUF_RingGetWrite */
-void SFBUF_GetUoch(SfdHandle *handle, int index, int channel, SfdBufferChannel *output); /* SFBUF_GetUoch */
+extern int SFBUF_GetWTot(SfdHandle *handle, int index);                        /* SFBUF_GetWTot */
+extern int SFBUF_GetRTot(SfdHandle *handle, int index);                        /* SFBUF_GetRTot */
+extern int SFBUF_RingAddRead(SfdHandle *handle, int index, int amount);            /* SFBUF_RingAddRead */
+extern int SFBUF_RingAddWrite(SfdHandle *handle, int index, int amount, int value); /* SFBUF_RingAddWrite */
+extern int SFBUF_RingGetRead(SfdHandle *handle, int index, SfdBufferTransfer *transfer); /* SFBUF_RingGetRead */
+extern int SFBUF_RingGetWrite(SfdHandle *handle, int index, SfdBufferTransfer *transfer); /* SFBUF_RingGetWrite */
+extern void SFBUF_GetUoch(SfdHandle *handle, int index, int channel, SfdBufferChannel *output); /* SFBUF_GetUoch */
 int SFCON_IsSystemEndcodeSkip(SfdHandle *handle);                                   /* SFCON_IsSystemEndcodeSkip */
 int SFCON_IsEndcodeSkip(SfdHandle *handle);                                   /* SFCON_IsEndcodeSkip */
-void SFHDS_ReprocessHdr(SfdHandle *handle);
+extern void SFHDS_ReprocessHdr(SfdHandle *handle);
 int SFHDS_SetHdr(SfdHandle *handle, int stream_index, const u8 *data, int size, int *header_flag);
-int SFPTS_WritePtsQue(SfdHandle *handle, int index, SfdPtsEntry *entry);    /* SFPTS_WritePtsQue */
+extern int SFPTS_WritePtsQue(SfdHandle *handle, int index, SfdPtsEntry *entry);    /* SFPTS_WritePtsQue */
 
 int SFMPS_Init(SfdHandle *handle);
 int SFMPS_Finish(SfdHandle *handle);

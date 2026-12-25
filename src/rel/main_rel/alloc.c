@@ -16,7 +16,7 @@
 #include "rel/main_rel/objput_api.h"
 
 u32 alloc_pause_wait_frames[2];
-void game_get_race_state(RaceState *);
+extern void game_get_race_state(RaceState *);
 extern void fade_stop(void);
 extern f32 fade_calc_alpha(FadeWork *);
 extern void fade_set_transparent(void);

@@ -9,7 +9,7 @@
 
 
 
-u32 DSPReadMailFromDSP(void);
+extern u32 DSPReadMailFromDSP(void);
 
 
 void __DSP_exec_task(DSPTaskInfo *, DSPTaskInfo *);
@@ -259,7 +259,7 @@ typedef struct STRUCT_DSP_TASK_u1 {
 
 
 
-u32 DSPReadMailFromDSP(void);
+extern u32 DSPReadMailFromDSP(void);
 
 
 struct DSPTaskMessages {

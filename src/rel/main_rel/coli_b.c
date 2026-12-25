@@ -72,8 +72,8 @@ extern void *car_get_data(s8 index);
 
 #include "game/scene_work.h"
 #include "mathutil_data.h"
-void coli_test_flat_road(void);
-s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
+extern void coli_test_flat_road(void);
+extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 void car_phys_init(CarBody *obj, MachineParameterRecord *desc);
 void car_phys_sim_accel(MachineParameterRecord *ctrl, f32 *engine_speed, f32 *speed);
 void car_phys_apply_balance(MachineParameterRecord *p, f32 balance);

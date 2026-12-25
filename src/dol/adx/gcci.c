@@ -58,9 +58,9 @@ GcCiObject gcci_obj[GCCI_MAX_HANDLES];
 static volatile u32 sGcCiStartupWord;
 
 
-s32 DVDGetTransferredSize(DVDFileInfo *fileinfo);
+extern s32 DVDGetTransferredSize(DVDFileInfo *fileinfo);
 void gcci_rd_cbfn(s32 result, DVDFileInfo *file_info);
-s32 DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, void (*callback)(s32, DVDFileInfo *), s32 prio);
+extern s32 DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, void (*callback)(s32, DVDFileInfo *), s32 prio);
 s32 DVDClose(DVDFileInfo *fileInfo);
 s32 DVDOpen(const char *fileName, DVDFileInfo *fileInfo);
 #include "msl/string.h"

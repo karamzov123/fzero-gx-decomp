@@ -173,11 +173,11 @@ void option_language_exit(void);
 #endif
 
 /* name_entry.c (the next translation unit of the module) */
-void option_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager, u8 port);
+extern void option_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager, u8 port);
 s32 option_name_entry_update(void);
-void option_name_entry_exit(void);
-void option_name_entry_get_name(u8 *dest);
-void option_name_entry_resume(void);
+extern void option_name_entry_exit(void);
+extern void option_name_entry_get_name(u8 *dest);
+extern void option_name_entry_resume(void);
 /* .bss, in address order. Zero-initialized definitions keep their source order. */
 u16 option_disp_event = 0;
 u8 option_blink_timer = 0;

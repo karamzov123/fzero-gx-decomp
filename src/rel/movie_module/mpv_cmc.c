@@ -1,8 +1,8 @@
 #include "types.h"
 #include "sofdec/mpv_context.h"
 
-void MPVMC16_ClearFuncTbl(MPVMCContext *context);
-void MPVMC08_ClearFuncTbl(MPVMCFunction functions[4]);
+extern void MPVMC16_ClearFuncTbl(MPVMCContext *context);
+extern void MPVMC08_ClearFuncTbl(MPVMCFunction functions[4]);
 
 void MPVCMC_InitSecondaryBlocks(MPVContext *context) {
     u8 *destination;

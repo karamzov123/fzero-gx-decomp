@@ -76,7 +76,7 @@ void AXRNA_SetBitPerSmpl(AXRNAHandle *handle, int bits) {
     handle->bits_per_sample = bits;
 }
 
-void MIXSetPan(AXVPB *voice, int pan);
+extern void MIXSetPan(AXVPB *voice, int pan);
 
 extern int axrna_pan_tbl[31];
 
@@ -210,7 +210,7 @@ void AXRNA_ExecServer(void) {
     }
 }
 
-void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
+extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 
 void axrna_end_flash(uintptr_t request_address);
 
@@ -442,7 +442,7 @@ int AXRNA_GetNumData(AXRNAHandle *handle) {
 void AXRNA_SetPlaySw(AXRNAHandle *handle, int enabled);
 
 
-void AXSetVoiceAddr(AXVPB *voice, AXPBADDR *address);
+extern void AXSetVoiceAddr(AXVPB *voice, AXPBADDR *address);
 
 static inline int axrna_get_play_switch_u2(const AXRNAHandle *handle) {
     if (handle == 0) {
@@ -567,8 +567,8 @@ void AXRNA_SetTransSw(AXRNAHandle *handle, int enabled) {
     }
 }
 
-void RNARES_Destroy(void *);
-void AXFreeVoice(void *);
+extern void RNARES_Destroy(void *);
+extern void AXFreeVoice(void *);
 extern void MIXReleaseChannel(void *);
 
 void AXRNA_Destroy(AXRNAHandle *handle) {
@@ -602,15 +602,15 @@ int axrna_pan_tbl[31] = {
 };
 
 RNAResource *RNARES_Create(void);
-void RNARES_Destroy(void *);
-u32 RNARES_GetBuf(RNAResource *resource);
-u32 RNARES_GetBufSize(RNAResource *resource);
-SJ *SJRBF_Create(void *buffer, int size, int extra);
+extern void RNARES_Destroy(void *);
+extern u32 RNARES_GetBuf(RNAResource *resource);
+extern u32 RNARES_GetBufSize(RNAResource *resource);
+extern SJ *SJRBF_Create(void *buffer, int size, int extra);
 AXVPB *AXAcquireVoice(u32 priority, void (*callback)(void *), u32 user_context);
-void AXFreeVoice(void *);
-void MIXInitChannel(AXVPB *voice, int mode, int input, int auxA, int auxB, int pan, int span, int fader);
-void MIXReleaseChannel(void *);
-void MIXSetPan(AXVPB *voice, int pan);
+extern void AXFreeVoice(void *);
+extern void MIXInitChannel(AXVPB *voice, int mode, int input, int auxA, int auxB, int pan, int span, int fader);
+extern void MIXReleaseChannel(void *);
+extern void MIXSetPan(AXVPB *voice, int pan);
 void axrna_voice_drop(void *voice);
 
 static inline void axrna_set_source_type(AXRNAHandle *handle, int source_type) {
@@ -807,7 +807,7 @@ AXRNAHandle *AXRNA_Create(SJ **inputs, s32 max_channels) {
 
 /* --- dol/axrna_voice_drop.c --- */
 
-void MIXReleaseChannel(void *);
+extern void MIXReleaseChannel(void *);
 
 void axrna_voice_drop(void *voice_data) {
     AXVPB *voice = voice_data;
@@ -824,11 +824,11 @@ void axrna_voice_drop(void *voice_data) {
     }
 }
 
-void AXFreeVoice(void *);
+extern void AXFreeVoice(void *);
 
-void MIXReleaseChannel(void *);
+extern void MIXReleaseChannel(void *);
 
-void RNARES_Destroy(void *);
+extern void RNARES_Destroy(void *);
 
 void AXRNA_Finish(void) {
     int i;

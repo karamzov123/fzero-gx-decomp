@@ -15,7 +15,7 @@
 
 extern CARDControl __CARDBlock[2];
 
-OSSramEx *__OSLockSramEx();
+extern OSSramEx *__OSLockSramEx();
 
 
 /* --- dol/IsCard.c --- */
@@ -113,7 +113,7 @@ s32 CARDProbeEx(s32 chan, s32 *memSize, s32 *sectorSize) {
 
 /* --- dol/DoMount.c --- */
 
-OSSramEx *__OSLockSramEx();
+extern OSSramEx *__OSLockSramEx();
 
 static u32 card_latency_table[8] = {
     0x00000004U, 0x00000008U, 0x00000010U, 0x00000020U, 0x00000040U, 0x00000080U, 0x00000100U, 0x00000200U

@@ -54,7 +54,7 @@ extern void car_draw_model_tex_info(CarModel *, u8, s16, s16, u32, f32);
 extern u32 av_disp_calc_tex_size(struct AvTextureList *);
 
 extern void car_free_array(void *, s8);
-void car_draw_emblem_part_common(void *car, u32 part, u32 flags, f32 alpha);
+extern void car_draw_emblem_part_common(void *car, u32 part, u32 flags, f32 alpha);
 
 /* degrees to the 0x10000-per-turn angle unit; folds to an int constant (315 gives 0xE000) */
 #define DEG_TO_S16(deg) ((s16)(182.04445f * (deg)))

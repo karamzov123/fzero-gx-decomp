@@ -19,12 +19,12 @@ typedef struct _ApploaderHeader {
     u32 reserved2;
 } ApploaderHeader;
 
-void DVDInit();
+extern void DVDInit();
 
 
 
 
-BOOL DVDCancelStreamAsync(DVDCommandBlock *block, DVDCBCallback callback);
+extern BOOL DVDCancelStreamAsync(DVDCommandBlock *block, DVDCBCallback callback);
 
 DVDDiskID *DVDGetCurrentDiskID();
 
@@ -57,7 +57,7 @@ BOOL os_reboot_prepared;
 void *os_save_region_end;
 void *os_save_region_start;
 
-void __OSDoHotReset(int);
+extern void __OSDoHotReset(int);
 
 static inline void ReadApploader(OSTime time1) {
     if (DVDCheckDisk() == 0 || OSGetTime() - time1 > ((u32)__OSBusClock / 4)) {

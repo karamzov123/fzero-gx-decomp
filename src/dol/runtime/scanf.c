@@ -54,9 +54,9 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
                 va_list arg);
 int __StringRead(void *context, int character, int action);
 
-void *__va_arg(va_list v_list, u8 type);
+extern void *__va_arg(va_list v_list, u8 type);
 
-int mbtowc(wchar_t *pwc, const char *s, size_t n);
+extern int mbtowc(wchar_t *pwc, const char *s, size_t n);
 
 extern f128 __strtold(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
                         int *chars_scanned, int *overflow);

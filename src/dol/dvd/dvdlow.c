@@ -57,7 +57,7 @@ BOOL DVDLowSeek(u32 offset, DVDLowCallback callback);
 void AlarmHandler_dvdlow(OSAlarm *alarm, OSContext *context);
 void AlarmHandlerForTimeout(OSAlarm *alarm, OSContext *context);
 void __DVDLowSetWAType(u32 type, u32 seekLocation);
-DVDDiskID *DVDGetCurrentDiskID(void);
+extern DVDDiskID *DVDGetCurrentDiskID(void);
 void SeekTwiceBeforeRead(void *addr, u32 length, u32 offset, DVDLowCallback callback);
 
 static inline BOOL ProcessNextCommand(void) {
@@ -239,7 +239,7 @@ void Read(void *addr, u32 length, u32 offset, DVDLowCallback callback) {
 }
 
 void __DVDLowSetWAType(u32 type, u32 seekLocation);
-DVDDiskID *DVDGetCurrentDiskID(void);
+extern DVDDiskID *DVDGetCurrentDiskID(void);
 void SeekTwiceBeforeRead(void *addr, u32 length, u32 offset, DVDLowCallback callback) {
     u32 newOffset = offset & ~0x7FFF;
     if (!newOffset) {
