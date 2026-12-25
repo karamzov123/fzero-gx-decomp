@@ -321,4 +321,3 @@ void cmd_code_poll_pads(void) {
 s32 calc_mul_sub_add(s32 a, s32 b, s32 c, s32 d) {
     return a * b - c + d;
 }
-

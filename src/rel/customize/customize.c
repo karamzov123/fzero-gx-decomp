@@ -4454,4 +4454,3 @@ void customize_update_anim(void) {
         customize_state.status = 0;
     }
 }
-

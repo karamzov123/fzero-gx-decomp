@@ -36,7 +36,6 @@
 #include "game/race_select.h"
 #include "game/emb_projection.h"
 #include "game/main_rel/car_types.h"
-#include "game/main_rel/car_types.h"
 #include "game/game_progress.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/rob.h"
@@ -84,8 +83,6 @@ enum {
 #include "rel/customize/toolkit_render.h"
 /* sel.h without the objects this TU defines */
 
-#include "types.h"
-#include "rel/sel/globals.h"
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/screen.h"
 #include "rel/main_rel/sel_static_api.h"
@@ -3221,7 +3218,7 @@ void sel_disp_cup_menu(RaceSelect *state) {
 
     lang = (main_language == LANGUAGE_JAPANESE) ? LANGUAGE_ENGLISH : main_language;
     cup = state->cup;
-    
+
     cup_index = sel_clamp_cup(cup);
     mode = state->mode;
     if (mode < 0) {
@@ -5984,7 +5981,7 @@ void sel_disp_challenger_title(void) {
 }
 
 void SelCardAllDisp(void *context) {
-    
+
     s32 old_page;
     s32 index;
     f32 progress;

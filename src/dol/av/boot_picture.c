@@ -217,4 +217,3 @@ s32 boot_picture_busy_wait(void) {
     return 0;
 }
 #endif
-

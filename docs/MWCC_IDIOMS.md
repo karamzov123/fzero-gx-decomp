@@ -1622,6 +1622,15 @@ statement that emits an instruction but does not name reg disables splitting for
 different allocation; an empty `asm { }` does nothing. The statement that names reg is the register write itself:
 with the two pipe stores in an inline assembly helper (`include/dol/gx_pipe.h`) the file matches in all regions without a flag (2026-12-25).
 
+### An enum parameter of an inlined function keeps its own register (mwsfdsfx.c, GC/2.0)
+
+MWCC substitutes the argument of an inlined call into the body when both have the same type. An `int` passed to an enum parameter is not
+substituted: the parameter stays a variable with a low number, which takes conflicts off the values that live across it.
+MWSFSFX_CnvFrmInfToSfx was 45 words off with `int` parameters (its string base had 32 conflicts, over the limit of 29) and had been
+built with `-opt nopropagation`; three enum parameters bring it to 2 words. `unsigned`, `long`, `short` and `const int` change nothing.
+Look for a type name in the messages: this file's own error text says "MwsfdBufFmt value is invalid".
+A local assigned more than once is not substituted either: one pointer reused for each plane gave the last 2 words.
+
 ### `#pragma always_inline on` replaces the two inline limits (mpvabdec.c, GC/1.3.2)
 
 MWCC does not expand a function declared `inline` that exceeds `inline_max_size` / `inline_max_total_size`, whatever the

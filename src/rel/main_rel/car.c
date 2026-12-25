@@ -929,7 +929,7 @@ CarEmblemModel (*car_load_emblem_models(void *machine_record, s16 lod_mask))[6] 
     }
     return result;
 }
- 
+
 #undef DEG_TO_S16
 
 void car_free_emblem_models(Car *car) {

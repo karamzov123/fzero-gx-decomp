@@ -1,3 +1,4 @@
+#include "rel/main_rel/camera_b_api.h"
 #include "dol/snd_message.h"
 #include "game/sound_slot.h"
 #include "rel/main_rel/coli_api.h"
@@ -69,7 +70,6 @@ extern u32 sound_prev_car_flags[4];
 extern u8 sound_prev_car_laps[4];
 extern u8 sound_cars_by_distance[];
 #include "rel/main_rel/task_manager.h"
-extern void camera_reset_view(void *, f32);
 extern u8 sound_calc_car_volume_and_pan(u32 index, s8 *, s8 *, u8 *);
 #ifdef __MWERKS__
 extern void sound_update_car_air_and_drift_sounds(u32, u32, u8, u8);
@@ -170,7 +170,6 @@ u8 camera_get_3p_layout(void) {
     return value;
 }
 
-extern void GameCameraExec(void *cam);
 
 static inline void add_exec_event(CameraManager *manager, s16 id) {
     manager->exec_events[manager->exec_event_count++] = id;
@@ -271,7 +270,7 @@ s8 camera_set_type(s8 type, u32 car_index) {
         }
         camera_reset_view(camera, f);
         event_set_manager(camera_manager->exec_event_manager);
-        add_exec_event(camera_manager, event_set("GameCameraExec", GameCameraExec, camera, 0x14));
+        add_exec_event(camera_manager, event_set("GameCameraExec", (TaskCallback)GameCameraExec, camera, 0x14));
     }
 
     if (flag) {
@@ -1055,7 +1054,7 @@ u32 camera_get_current_view_flags(void) {
 }
 
 u32 camera_get_view_flags(u32 index) {
-    
+
     CameraManager *obj;
     s8 mode;
 
@@ -1075,18 +1074,18 @@ u32 camera_get_view_flags(u32 index) {
     switch (mode) {
 case VIEWS_LIVE: case VIEWS_LIVE_AND_INSET: {
         return live_camera->flags;
-    
+
 } break;
 default: {
 
         return game_camera_entries[index].flags;
-    
+
 } break;
 }
 }
 
 void camera_set_view_cut(u8 index) {
-    
+
     s8 mode;
 
     mathutil_mtx_copy(av_system_mathutil_data->mtxB, game_scene_work->prev_view_mtx);
@@ -1247,7 +1246,7 @@ s16 camera_get_view_preset_id(u32 index) {
 
 void camera_update_car_sounds(void) {
     u32 camera_index;
-    
+
     s8 status;
     u8 car_count;
 
@@ -1957,4 +1956,3 @@ LiveCamera *live_camera_get(void) {
 GameCamera *game_camera_get(void) {
     return game_camera_entries;
 }
-

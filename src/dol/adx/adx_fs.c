@@ -168,4 +168,3 @@ void ADXF_Close(ADXFFile *file) {
         adxf_SetCmdHstry(3, 1, file, -1, -1);
     }
 }
-

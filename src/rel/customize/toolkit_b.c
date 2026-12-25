@@ -4627,4 +4627,3 @@ void customize_draw_emblem_paste_view(MachineRecord *colors, EmbProjection *proj
     }
     render_view_draw(&customize_render_views[0], (RenderViewCallback)customize_emblem_paste_view_callback, projection);
 }
-

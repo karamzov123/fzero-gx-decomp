@@ -24,7 +24,6 @@
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "game/vec3.h"
-#include "game/main_rel/car_types.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/driver_api.h"
 #include "game/language.h"

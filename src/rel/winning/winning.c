@@ -78,7 +78,6 @@
 
 #include "game/game_camera.h"
 #include "game/race_result.h"
-#include "game/main_rel/course_work.h"
 #include "game/rob.h"
 #include "font_color.h"
 #include "rel/main_rel/perspective.h"
@@ -107,7 +106,6 @@ typedef struct ResultAnimationRow {
 
 #include "game/game_main.h"
 #include "game/pad_state.h"
-#include "game/pad.h"
 extern u8 game_menu_ports[4];
 #include "game/sound_streams.h"
 #include "game/mode.h"

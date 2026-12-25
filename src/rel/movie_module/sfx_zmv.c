@@ -341,4 +341,3 @@ s32 SFXZ_IsZclipSet(const SFXZObject *object) {
     }
     return result;
 }
-

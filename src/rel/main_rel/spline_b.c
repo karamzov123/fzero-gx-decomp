@@ -23,7 +23,6 @@
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
 #include "game/rand.h"
-#include "game/main_rel/course_work.h"
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/background_api.h"
 #include "mathutil_data.h"

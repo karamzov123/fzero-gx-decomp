@@ -244,7 +244,7 @@ typedef struct {
 #include "rel/sel/slot_kind.h"
 
 typedef struct {
-    u32 flags;  
+    u32 flags;
     u8 pad_4[0xC];
 } SelAfterMemcardFlags;
 

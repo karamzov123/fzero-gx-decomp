@@ -227,4 +227,3 @@ void DCT_FsriInitScanTbl(const signed char source[64], signed char destination[6
         destination[index] = dctFsriScanIndex(source[index]);
     }
 }
-

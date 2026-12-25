@@ -405,4 +405,3 @@ void CFTFX_NoopE(void) {
 // CFTFX_NoopF: empty in retail (single blr).
 void CFTFX_NoopF(void) {
 }
-

@@ -248,4 +248,3 @@ restore_mmu_regs:
 #else
 void TRKRestoreExtended1Block(void) {  }
 #endif
-

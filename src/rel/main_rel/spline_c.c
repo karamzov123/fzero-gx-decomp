@@ -24,8 +24,6 @@
 #include "game/game_main.h"
 #endif
 
-#include "types.h"
-#include "rel/main_rel/globals.h"
 #include "rel/main_rel/light.h"
 #include "psvec.h"
 #include "rel/main_rel/spline_api.h"

@@ -226,4 +226,3 @@ void debug_print_enable(void) {
 void debug_print_disable(void) {
     debug_print_enabled = 0;
 }
-

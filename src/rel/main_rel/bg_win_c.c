@@ -702,7 +702,7 @@ void game_result_request_second_gap(TaskManager *manager) {
 }
 
 void game_result_show_second_gap(void) {
-    
+
     u8 laps_done = game_race_state.second_laps_done;
     s32 index = game_result_lap_leaders[(laps_done - 1) % 4];
     TaskManager *value = game_result_second_gap_manager;
@@ -937,7 +937,7 @@ void game_result_draw_time_gap(GameResultView *player) {
     f32 height_scale;
     f32 width_scale;
     time = player->time_gap_timer;
-    
+
     positive = 1;
     if (time > 45) {
         fade = (f32)(s32)(60 - time) / 15.0f;
@@ -1100,4 +1100,3 @@ void game_result_draw_view_messages(s32 view) {
 GameResultView *game_result_get_player_ptr(s32 index) {
     return &game_result_views[index];
 }
-

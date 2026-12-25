@@ -10,7 +10,6 @@
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
-#include "game/main_rel/course_work.h"
 #include "rel/main_rel/ranking.h"
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/memcard_api.h"

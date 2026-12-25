@@ -368,4 +368,3 @@ u32 mmu_secondary_hash(uintptr_t value) {
     result = ((((value >> 12) & 0xffff) ^ (result & 0x7ffff)) << 6);
     return (result ^ 0x01ff0000) ^ 0xffc0;
 }
-

@@ -29,7 +29,6 @@
 #include "psvec.h"
 #include "rel/main_rel/bg_cas.h"
 #include "dol/av_model.h"
-#include "game/main_rel/course_work.h"
 #include "game/vec3.h"
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
@@ -1017,4 +1016,3 @@ s32 bg_mut_register_entry(s32 rule, CourseObject *object) {
     }
     return 1;
 }
-

@@ -94294,7 +94294,7 @@ void interview_update_script(void) {
 
     work = &interview_script_work;
     desc = work->script;
-    
+
     if (!(interview_flags & INTERVIEW_AFTER_RACE)) {
         interview_update_camera(work);
     }
@@ -94709,7 +94709,7 @@ void interview_lower_mike(InterviewWork *interview) {
 
 void interview_start_question_talk(InterviewWork *work) {
     char buf[128];
-    
+
     const char *name = rob_chara_file_names[sels_get_car_chara_id(interview_robs[0]->character)];
     s16 index = work->question;
 

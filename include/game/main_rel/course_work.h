@@ -10,8 +10,6 @@
 #include "game/course_data.h"
 #include "game/motes.h"
 #include "game/main_rel/rain.h"
-#include "game/course_data.h"
-#include "game/motes.h"
 #include "game/vec3.h"
 #include "game/mtx34.h"
 #include "dol/av_model.h"

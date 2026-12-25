@@ -13,7 +13,6 @@
 
 extern void mpvhdec_DecSlice(MPVContext *context, SJ *stream);
 
-#include "sofdec/mpv.h"
 extern int mpvhdec_ParseSeqUserData(MPVContext *context, const u8 *data, int length);
 
 static void (*const mpvhdec_tbl_768[5])(MPVContext *, SJ *) = {

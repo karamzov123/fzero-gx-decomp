@@ -481,4 +481,3 @@ s32 mathutil_strn_equal(const char *a, const char *b, s32 n) {
     return 1;
 }
 #endif
-

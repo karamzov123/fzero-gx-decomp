@@ -36,7 +36,6 @@
 #include "game/mode.h"
 #include "game/pad_state.h"
 
-#include "game/pad.h"
 
 #include "rel/main_rel/task_manager.h"
 #include "dol/gx_state_cache.h"

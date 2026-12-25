@@ -24,7 +24,6 @@
 #include "minmax.h"
 #include "game/main_rel/car_progress.h"
 #include "rel/main_rel/ord_tbl_api.h"
-#include "game/main_rel/car_progress.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/mode.h"
 #include "fpscr.h"
@@ -1670,4 +1669,3 @@ s32 bg_common_register_entry(s32 rule, CourseObject *object) {
 void bg_noise_set_level(f32 level) {
     bg_noise_level = level;
 }
-

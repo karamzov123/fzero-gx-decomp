@@ -23,7 +23,6 @@
 #include "rel/main_rel/task_manager.h"
 #include "game/name_entry.h"
 
-#include "game/name_entry.h"
 
 #include "game/mode.h"
 #include "game/game_main.h"

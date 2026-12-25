@@ -989,4 +989,3 @@ void replay_unpack_header(u8 *stream, u8 *course_id, u8 *cars, u8 *human_count, 
     }
     *human_count = total;
 }
-

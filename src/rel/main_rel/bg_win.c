@@ -6,7 +6,6 @@
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
-#include "game/main_rel/course_work.h"
 #include "ppc_intrinsics.h"
 
 /* String-resource layout shared by the endian conversion and name lookup.

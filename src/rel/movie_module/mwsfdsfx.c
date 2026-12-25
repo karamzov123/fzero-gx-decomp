@@ -8,16 +8,39 @@
 /* mwsfdsfx.c (CRI MWPLY): frame conversion (SFX) and additional information of the player. The
  * library is compiled with deferred inlining, so this file is in the opposite order of the retail
  * code. The calls that retail does not keep are marked: their messages are in the retail .rodata of
- * this file, the conversion calls that they make are not recoverable.
- * Build setting: the file is compiled with -opt nopropagation (units.json), as the CC0 MK Deception
- * decompilation builds its copy of this CRI file (owner decision, 2026-12-14). */
+ * this file, the conversion calls that they make are not recoverable. */
 
-void MWSFSFX_CnvFrmInfToSfx(MwsPlayer *object, MwsFrame *frame, SFXFrameInfo *sfx_frame);
+/* The kinds of values that the converters below take. MwsfdBufFmt is named in a message of this file; the other names are ours.
+ * That they are enums is visible in the code: with int parameters MWSFSFX_CnvFrmInfToSfx gets other registers. */
+typedef enum MwsfdBufFmt {
+    MWSFD_BUFFMT_MACROBLOCK = 1,
+    MWSFD_BUFFMT_2,
+    MWSFD_BUFFMT_PLANE
+} MwsfdBufFmt;
+
+typedef enum MwsfdPicStruct {
+    MWSFD_PICSTRUCT_TOP_FIELD = 1,
+    MWSFD_PICSTRUCT_BOTTOM_FIELD,
+    MWSFD_PICSTRUCT_FRAME
+} MwsfdPicStruct;
+
+typedef enum MwsfdChromaFmt {
+    MWSFD_CHROMAFMT_420 = 1,
+    MWSFD_CHROMAFMT_422,
+    MWSFD_CHROMAFMT_444
+} MwsfdChromaFmt;
+
+typedef enum MwsfdChromaPos {
+    MWSFD_CHROMAPOS_0,
+    MWSFD_CHROMAPOS_1
+} MwsfdChromaPos;
+
+void MWSFSFX_CnvFrmInfToSfx(MwsPlayer *player, MwsFrame *frame, SFXFrameInfo *output);
 void mwsftag_GetAinfFromSj(MwsPlayer *player);
-static int mwsfsfx_ConvBufFmt(int format);
-static int mwsfsfx_ConvPicStruct(int structure);
-static int mwsfsfx_ConvChromaFmt(int format);
-static int mwsfsfx_ConvChromaPos(int position);
+static int mwsfsfx_ConvBufFmt(MwsfdBufFmt format);
+static int mwsfsfx_ConvPicStruct(MwsfdPicStruct structure);
+static int mwsfsfx_ConvChromaFmt(MwsfdChromaFmt format);
+static int mwsfsfx_ConvChromaPos(MwsfdChromaPos position);
 static void mwsftag_SetSfxTag(MwsPlayer *player);
 
 /* MWSFSFX_Init */
@@ -53,36 +76,33 @@ static inline void mwsfsfx_SetPln(SFXPlaneBuffer *plane, void *pixels, int width
     plane->height = height;
 }
 
-/* Why this file needs -opt nopropagation (units.json; measured with tools/capture/capture_native.py,
- * GC/1.3.2): with propagation on, 5 inlined-parameter vregs of MWSFSFX_CnvFrmInfToSfx fold into anonymous temps > v49,
- * raising @stringBase0's Pass-1 simplify degree from p1deg=23 to p1deg=32 (>= K=29), so it moves to Pass 2 and takes
- * r31 ahead of sfx_frame/object (45 words; same on GC/1.3..2.5). */
-void MWSFSFX_CnvFrmInfToSfx(MwsPlayer *object, MwsFrame *frame, SFXFrameInfo *sfx_frame) {
-    SFXFrameInfo *output = sfx_frame;
-    MwsPlayer *player = object;
+void MWSFSFX_CnvFrmInfToSfx(MwsPlayer *player, MwsFrame *frame, SFXFrameInfo *output) {
     s32 tag_size;
     void *tag_data;
     MwsYccPlane plane;
     int width;
     int height;
+    void *pixels;
+    int chroma_pitch;
 
     output->format = mwsfsfx_ConvBufFmt(frame->buffer_format);
     width = frame->width;
     height = frame->height;
     output->frame_width = width;
     output->frame_height = height;
-    if (frame->buffer_format != 3) {
-        mwsfsfx_SetPln(&output->y, frame->buffer, width, height);
+    if (frame->buffer_format != MWSFD_BUFFMT_PLANE) {
+        pixels = frame->buffer;
+        mwsfsfx_SetPln(&output->y, pixels, width, height);
     } else {
-        void *cb;
-        int cb_pitch;
-
         mwPlyCalcYccPlaneFromBuf(frame->buffer, width, height, &plane);
-        mwsfsfx_SetPln(&output->y, plane.y, plane.y_pitch, height);
-        cb = plane.cb;
-        cb_pitch = plane.cb_pitch;
-        mwsfsfx_SetPln(&output->cb, cb, cb_pitch, height);
-        mwsfsfx_SetPln(&output->cr, plane.cr, plane.cr_pitch, height);
+        pixels = plane.y;
+        mwsfsfx_SetPln(&output->y, pixels, plane.y_pitch, height);
+        pixels = plane.cb;
+        chroma_pitch = plane.cb_pitch;
+        mwsfsfx_SetPln(&output->cb, pixels, chroma_pitch, height);
+        pixels = plane.cr;
+        chroma_pitch = plane.cr_pitch;
+        mwsfsfx_SetPln(&output->cr, pixels, chroma_pitch, height);
     }
     output->frame_number = frame->movie_frame_number;
     SFX_GetTagInf(player->sfx, &tag_data, &tag_size);
@@ -99,17 +119,17 @@ void MWSFSFX_CnvFrmInfToSfx(MwsPlayer *object, MwsFrame *frame, SFXFrameInfo *sf
     output->chroma_position_v = mwsfsfx_ConvChromaPos(player->chroma_position_v);
 }
 
-static int mwsfsfx_ConvBufFmt(int format) {
+static int mwsfsfx_ConvBufFmt(MwsfdBufFmt format) {
     int result;
 
     switch (format) {
-    case 1:
+    case MWSFD_BUFFMT_MACROBLOCK:
         result = 1;
         break;
-    case 2:
+    case MWSFD_BUFFMT_2:
         result = 2;
         break;
-    case 3:
+    case MWSFD_BUFFMT_PLANE:
         result = 3;
         break;
     default:
@@ -120,17 +140,17 @@ static int mwsfsfx_ConvBufFmt(int format) {
     return result;
 }
 
-static int mwsfsfx_ConvPicStruct(int structure) {
+static int mwsfsfx_ConvPicStruct(MwsfdPicStruct structure) {
     int result = 3;
 
     switch (structure) {
-    case 1:
+    case MWSFD_PICSTRUCT_TOP_FIELD:
         result = 1;
         break;
-    case 2:
+    case MWSFD_PICSTRUCT_BOTTOM_FIELD:
         result = 2;
         break;
-    case 3:
+    case MWSFD_PICSTRUCT_FRAME:
         result = 3;
         break;
     default:
@@ -140,17 +160,17 @@ static int mwsfsfx_ConvPicStruct(int structure) {
     return result;
 }
 
-static int mwsfsfx_ConvChromaFmt(int format) {
+static int mwsfsfx_ConvChromaFmt(MwsfdChromaFmt format) {
     int result = 1;
 
     switch (format) {
-    case 1:
+    case MWSFD_CHROMAFMT_420:
         result = 1;
         break;
-    case 2:
+    case MWSFD_CHROMAFMT_422:
         result = 2;
         break;
-    case 3:
+    case MWSFD_CHROMAFMT_444:
         result = 3;
         break;
     default:
@@ -160,14 +180,14 @@ static int mwsfsfx_ConvChromaFmt(int format) {
     return result;
 }
 
-static int mwsfsfx_ConvChromaPos(int position) {
+static int mwsfsfx_ConvChromaPos(MwsfdChromaPos position) {
     int result = 1;
 
     switch (position) {
-    case 0:
+    case MWSFD_CHROMAPOS_0:
         result = 0;
         break;
-    case 1:
+    case MWSFD_CHROMAPOS_1:
         result = 1;
         break;
     default:

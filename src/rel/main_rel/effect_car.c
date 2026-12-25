@@ -22,7 +22,6 @@
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
-#include "game/main_rel/course_work.h"
 #include "rel/main_rel/effect_car.h"
 #include "game/vec3.h"
 #include "rel/main_rel/car.h"

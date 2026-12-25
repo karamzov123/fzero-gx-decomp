@@ -612,4 +612,3 @@ s32 SFH_AnlyFtrGopM(SFHHandle *handle, u8 stream_id, s32 *result) {
     if (*result > 0x3F) *result = -1;
     return 1;
 }
-

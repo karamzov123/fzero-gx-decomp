@@ -43,8 +43,6 @@
 #include "version.h"
 #include "font.h"
 #include "rel/profile/profile_state.h"
-#include "rel/profile/profile_modes.h"
-#include "rel/profile/profile_shared.h"
 #include "rel/profile/profile_shared.h"
 
 #include "game/game_main.h"

@@ -5102,7 +5102,7 @@ typedef struct {
 } WeightClass;
 
 char *sels_get_weight_class_text(f32 weight, s16 language, char *buffer) {
-    WeightClass classes[5] = {    
+    WeightClass classes[5] = {
 #if VERSION != VERSION_PAL
         {2800, {sels_caption_very_heavy_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_very_heavy_load_jpn}},
         {1800, {sels_caption_heavy_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_heavy_load_jpn}},
@@ -5511,7 +5511,7 @@ char sels_caption_master_jpn[0xc] = "\203}\203X\203^\201[";
 
 void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practice, f32 z) {
     /* the words of the settings; Japan's table has no With and Without */
-    char *values[VERSION_SELECT(9, 9, 7)][6] = {    
+    char *values[VERSION_SELECT(9, 9, 7)][6] = {
 #if VERSION != VERSION_PAL
         {sels_caption_live_camera, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_live_camera_jpn},
         {sels_caption_course_map, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_course_map_jpn},
@@ -5538,7 +5538,7 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
         {sels_caption_free_run, sels_caption_free_run_ger, sels_caption_free_run_fra, sels_caption_free_run_spa, sels_caption_free_run_ita, sels_caption_free_run_jpn},
 #endif
     };
-    char *labels[9][6] = {    
+    char *labels[9][6] = {
 #if VERSION != VERSION_PAL
         {sels_caption_lap_s, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_lap_count_jpn},
         {sels_caption_handicap, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_handicap_jpn},
@@ -5568,7 +5568,7 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
         {sels_caption_ok, sels_caption_ok_ger, sels_caption_ok, sels_caption_ok_spa, sels_caption_ok_ita, sels_caption_ok},
 #endif
     };
-    char *class_names[4][6] = {    
+    char *class_names[4][6] = {
         {sels_caption_novice, sels_caption_novice_ger, sels_caption_novice_fra, sels_caption_novice_spa, sels_caption_novice_ita, sels_caption_novice_jpn},
 #if VERSION != VERSION_PAL
         {sels_caption_standard, sels_caption_standard_ger, sels_caption_standard_fra, sels_caption_standard_spa, sels_caption_standard_ita, sels_caption_standard_jpn},

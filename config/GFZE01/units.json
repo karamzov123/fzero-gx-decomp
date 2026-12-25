@@ -11426,9 +11426,7 @@
       "-str",
       "reuse,readonly",
       "-inline",
-      "auto,deferred",
-      "-opt",
-      "nopropagation"
+      "auto,deferred"
     ]
   },
   {

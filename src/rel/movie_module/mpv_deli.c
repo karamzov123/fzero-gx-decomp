@@ -115,4 +115,3 @@ u8 *MPV_SearchDelim(const u8 *data, s32 size, u32 mask) {
     }
     return 0;
 }
-

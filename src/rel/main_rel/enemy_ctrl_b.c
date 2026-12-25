@@ -27,7 +27,6 @@
 #include "game/vec3.h"
 #include "game/main_rel/car_progress.h"
 #include "game/game_progress.h"
-#include "game/main_rel/car_progress.h"
 #include "game/mode.h"
 #include "dolphin/gx/GXStruct.h"
 #include "msl/math.h"

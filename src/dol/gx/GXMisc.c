@@ -50,7 +50,7 @@ void GXFlush(void) {
     if (gx->dirtyState) {
         __GXSetDirtyState();
     }
-    
+
     GX_WRITE_U32(0);
     GX_WRITE_U32(0);
     GX_WRITE_U32(0);

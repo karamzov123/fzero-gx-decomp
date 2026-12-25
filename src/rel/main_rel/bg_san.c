@@ -362,7 +362,7 @@ void bg_san_draw_dust(BgSanWork *work) {
    symbols.txt. A plain `static` would emit it out of line and add 28 bytes of .text,
    which is what failed the 16-target link. */
 static inline u8 scale_to_byte(f32 value, f32 scale) {
-	return value * scale;
+    return value * scale;
 }
 
 static inline void bg_san_setup_particle_tev(void) {

@@ -173,7 +173,7 @@ void GXInitTexObj(GXTexObj* obj, void* image_ptr, u16 width, u16 height, GXTexFm
         } else {
             maxLOD = 31 - PPC_CNTLZW(height);
         }
-    
+
         lmax = 16.0f * maxLOD;
         SET_REG_FIELD(t->mode1, 8, 8, lmax);
     } else {

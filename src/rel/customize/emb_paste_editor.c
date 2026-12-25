@@ -2347,4 +2347,3 @@ void customize_emb_mem_main(void) {
 
 void customize_emb_mem_exit(void) {
 }
-

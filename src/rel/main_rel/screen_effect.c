@@ -1519,7 +1519,7 @@ void screen_effect_image_noop(void) {
 }
 
 void screen_effect_init_glow(s32 mode) {
-    
+
     if (mode == SCREEN_EFFECT_GLOW_RANDOM) {
         u32 v;
         u32 r;

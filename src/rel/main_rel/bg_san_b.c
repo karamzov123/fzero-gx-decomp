@@ -10,12 +10,10 @@
 #include "dol/mathutil.h"
 #include "game/vec3.h"
 #include "rel/main_rel/globals.h"
-#include "game/main_rel/course_work.h"
 #include "rel/main_rel/bg_san.h"
 
 struct MaterialCallbackArg;
 
-#include "rel/main_rel/bg_san.h"
 #include "rel/main_rel/background_api.h"
 #include "minmax.h"
 

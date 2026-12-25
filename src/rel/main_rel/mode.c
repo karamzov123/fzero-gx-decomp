@@ -302,7 +302,7 @@ static inline void mode_exit_current(void) {
 }
 
 void mode_update(void) {
-    
+
     s16 x;
 
     if (mode_next != -1) {

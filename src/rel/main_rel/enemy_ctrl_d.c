@@ -11,7 +11,6 @@
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "game/vec3.h"
-#include "game/main_rel/car_progress.h"
 #include "game/main_rel/phys_types.h"
 #include "mathutil.h"
 #include "mathutil_vec_cross_prod.h"

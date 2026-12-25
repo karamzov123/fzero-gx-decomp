@@ -1,3 +1,4 @@
+#include "rel/main_rel/camera_b_api.h"
 #include "game/character_joint.h"
 #include "game/controller_kind.h"
 #include "game/main_rel/car_flags.h"
@@ -44,7 +45,6 @@ typedef unsigned char u8;
 
 typedef float f32;
 
-#include "game/vec3.h"
 #include "game/mode.h"
 
 extern void *car_get_data(s8 index);

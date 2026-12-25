@@ -65,7 +65,6 @@
 
 #include "game/game_main.h"
 
-#include "game/pad.h"
 #include "font_color.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/screen.h"
@@ -2750,11 +2749,11 @@ static inline void pilotpoint_calc_garage_intro(s16 *box_width, f32 *scale, f32 
         break;
     }
     if (pilotpoint_garage_intro_shown != 0) {
-        
+
         *box_scale = CLAMP_LOW_FIRST(pilotpoint_garage_intro_timer / 10.0f, 0.0f, 1.0f);
         *textAlpha = CLAMP_LOW_FIRST((pilotpoint_garage_intro_timer - 10.0f) / 20.0f, 0.0f, 1.0f);
     } else {
-        
+
         *box_scale = 1.0f - CLAMP_LOW_FIRST((pilotpoint_garage_intro_timer - 10.0f) / 20.0f, 0.0f, 1.0f);
         *textAlpha = 1.0f - CLAMP_LOW_FIRST(pilotpoint_garage_intro_timer / 10.0f, 0.0f, 1.0f);
     }

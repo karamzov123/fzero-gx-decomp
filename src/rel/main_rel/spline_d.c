@@ -608,7 +608,7 @@ void game_progress_set_tickets(u32 value) {
     game_progress.tickets = value;
 }
 void game_progress_get_item(s16 index, ShopItem *dst) {
-    ShopItem items[44] = {    
+    ShopItem items[44] = {
         {0, 0, 99, -1, -1},
         {1, 0, 99, -1, -1},
         {2, 0, 20, -1, -1},
@@ -658,7 +658,7 @@ void game_progress_get_item(s16 index, ShopItem *dst) {
     mem_util_copy(dst, &items[index], sizeof(ShopItem));
 }
 char *game_progress_get_item_kind_name(s16 kind, s16 language, char *buffer) {
-    const char *names[4][6] = {    
+    const char *names[4][6] = {
         {"Story", EUROPEAN_TEXT("Story", "Aventure", "Historia", "Storia"), "\203X\203g\201[\203\212\201["},
         {"Course", EUROPEAN_TEXT("Strecke", "Course", "Circuito", "Pista"), "\203R\201[\203X"},
         {"Ghost", EUROPEAN_TEXT("Geist", "Fant\364me", "Fantasma", "Fantasma"), "\203S\201[\203X\203g"},
@@ -669,7 +669,7 @@ char *game_progress_get_item_kind_name(s16 kind, s16 language, char *buffer) {
 }
 
 char *game_progress_get_item_name(s16 index, s16 language, char *buffer) {
-    const char *names[44][6] = {    
+    const char *names[44][6] = {
         {"Prologue Black Shadow's Disgrace", EUROPEAN_TEXT("Prolog Black Shadows Schande", "Prologue La disgr\342ce de Black Shadow", "Pr\363logo Black Shadow cae en desgracia", "Prologo La vergogna di Black Shadow"), "\203U\203X\203g\201[\203\212\201[\203I\203u\203L\203\203\203v\203e\203\223\203t\203@\203\213\203R\203\223 \203v\203\215\203\215\201[\203O"},
         {"Chapter 1 Captain Falcon Trains", EUROPEAN_TEXT("Kapitel 1 Captain Falcons Training", "Chapitre 1 L'entra\356nement de Captain Falcon", "Cap\355tulo 1 El Captain Falcon se entrena", "Capitolo 1 Captain Falcon si allena"), "\221\3461\230b \203L\203\203\203v\203e\203\223\203t\203@\203\213\203R\203\223\202\314\223\301\214P"},
         {"Chapter 2 Goroh: The Vengeful Samurai", EUROPEAN_TEXT("Kapitel 2 Goroh: Der rachs\374chtige Samurai", "Chapitre 2 Goroh: le samoura\357 vindicatif", "Cap\355tulo 2 Goroh: el samurai rencoroso", "Capitolo 2 Goroh: il samurai vendicativo"), "\221\3462\230b \225\234\217Q\202\314\203T\203\200\203\211\203C\203S\203\215\201["},

@@ -20,9 +20,6 @@ extern void bg_big_init_water_layers(u8);
 extern void bg_big_init_water_tex_mtxs(u8);
 extern void bg_big_init_water_motion(u8);
 
-#include "types.h"
-#include "game/vec3.h"
-#include "rel/main_rel/globals.h"
 
 #include "game/main_rel/bg_cas_b_types.h"
 

@@ -18,7 +18,8 @@ What still differs, measured 2026-12-23:
 - cftyp422_ppc.c: no `deferred`. Its two whole-function asm converters would be emitted ahead of the compiled functions.
 - _prolog.c: no flags. `-use_lmw_stmw on` changes 295 of its words and `deferred` its function order; it also matches with the settings
   of the other game RELs (GC/2.5 `-fp_contract off`).
-- mwsfdsfx.c: `-opt nopropagation`. dct_fsri.c: GC/2.5, see below.
+- dct_fsri.c: GC/2.5, see below. (mwsfdsfx.c needed `-opt nopropagation` until 2026-12-25; its source was wrong: the converters take
+  enums, and one pointer local serves all planes.)
 
 ADX and AHX share one setting (GC/1.3.2cri, the compiler model below). They match with plain automatic inlining, except adx_mgc.c and ahx_bits.c, which need `deferred`. Most of
 their files also match with `deferred` when their functions are reversed.

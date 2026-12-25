@@ -250,7 +250,7 @@ void GXSetChanCtrl(GXChannelID chan, GXBool enable, GXColorSrc amb_src, GXColorS
     SET_REG_FIELD(reg, 1, 1, enable);
     SET_REG_FIELD(reg, 1, 0, mat_src);
     SET_REG_FIELD(reg, 1, 6, amb_src);
-    
+
     SET_REG_FIELD(reg, 2, 7, (attn_fn == 0) ? 0 : diff_fn);
     SET_REG_FIELD(reg, 1, 9, (attn_fn != 2));
     SET_REG_FIELD(reg, 1, 10, (attn_fn != 0));
@@ -259,7 +259,7 @@ void GXSetChanCtrl(GXChannelID chan, GXBool enable, GXColorSrc amb_src, GXColorS
     SET_REG_FIELD_MASK(reg, 4, 11, (light_mask >> 4) & 0xF);
 
     GX_WRITE_XF_REG(idx + 14, reg);
-    
+
     if (chan == GX_COLOR0A0) {
         GX_WRITE_XF_REG(16, reg);
     } else if (chan == GX_COLOR1A1) {

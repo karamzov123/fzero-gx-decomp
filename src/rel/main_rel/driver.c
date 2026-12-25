@@ -1035,4 +1035,3 @@ Vec3 driver_cockpit_seat_offsets[25] = {
     {0.0f, 0.12f, 0.11f},
     {0.0f, 0.16f, -0.01f},
 };
-

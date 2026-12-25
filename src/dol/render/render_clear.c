@@ -61,4 +61,3 @@ void render_reset_clear_color(s32 force) {
     }
     render_clear_color_claimed = 0;
 }
-

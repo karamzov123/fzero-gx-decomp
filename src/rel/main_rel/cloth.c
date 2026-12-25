@@ -657,4 +657,3 @@ void cloth_update_spin_mode(void) {
         }
     }
 }
-

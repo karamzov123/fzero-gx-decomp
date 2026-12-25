@@ -19,10 +19,8 @@
 #include "game/scene_work.h"
 #include "game/main_rel/car_types.h"
 #include "game/main_rel/cpu_driver.h"
-#include "game/main_rel/car_types.h"
 #include "game/main_rel/car_progress.h"
 #include "types.h"
-#include "game/main_rel/car_progress.h"
 #include "game/mode.h"
 #include "game/load_handle.h"
 #include "rel/main_rel/load_api.h"
@@ -30,7 +28,6 @@
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "game/pad.h"
-#include "game/scene_work.h"
 #include "ppc_intrinsics.h"
 #include "lc_mtx.h"
 #include "mathutil_distance_2d.h"
@@ -1695,4 +1692,3 @@ void enemy_ctrl_set_enabled(u8 value) {
 u8 enemy_ctrl_unused_bytes_9_to_13[8] __attribute__((aligned(8))) = {
     0x09U, 0x0AU, 0x0BU, 0x0CU, 0x0DU, 0x00U, 0x00U, 0x00U
 };
-

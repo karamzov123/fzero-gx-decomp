@@ -40,7 +40,6 @@
 #include "game/main_rel/course_work.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
-#include "game/main_rel/course_work.h"
 #include "rel/main_rel/background_curve.h"
 #include "game/pad.h"
 #include "rel/main_rel/phys.h"

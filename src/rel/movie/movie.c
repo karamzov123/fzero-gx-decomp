@@ -114,7 +114,6 @@ typedef struct MovieMenuEntry {
 #include "rel/profile/profile_state.h"
 
 #include "rel/main_rel/task_manager.h"
-#include "game/rel_module.h"
 #if VERSION == VERSION_PAL
 /* PAL only: copies a string, turning each \ooo escape into its character */
 extern void decode_octal_escapes(const char *, char *);

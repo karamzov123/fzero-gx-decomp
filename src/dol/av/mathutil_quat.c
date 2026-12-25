@@ -188,4 +188,3 @@ void mathutil_quat_slerp(Quat *dest, Quat *from, Quat *to, f32 t) {
     dest->z = from_weight * from->z + to_weight * bz;
     dest->w = from_weight * from->w + to_weight * bw;
 }
-

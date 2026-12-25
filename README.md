@@ -17,7 +17,7 @@
 
 A **complete, 100% matching, recompilable decompilation** of **F-Zero GX** (2003) for the Nintendo GameCube.
 
-**Congratulations to everyone who contributed!** All 16 retail executables now rebuild byte for byte at **100.0% code and 100.0% data** across **USA (`GFZE01`), PAL (`GFZP01`), and Japan (`GFZJ01`)**, and the source is ready to recompile ([docs/RECOMPILATION_SCOPE.md](docs/RECOMPILATION_SCOPE.md)); four documented compiler workarounds remain, all kept out of other compilers' builds ([docs/ASM_POLICY.md](docs/ASM_POLICY.md) 3b). All **507** C files compile and all **16** modules link on a 64-bit host.
+**Congratulations to everyone who contributed!** All 16 retail executables now rebuild byte for byte at **100.0% code and 100.0% data** across **USA (`GFZE01`), PAL (`GFZP01`), and Japan (`GFZJ01`)**, and the source is ready to recompile ([docs/RECOMPILATION_SCOPE.md](docs/RECOMPILATION_SCOPE.md)); one documented compiler workaround remains, kept out of other compilers' builds ([docs/ASM_POLICY.md](docs/ASM_POLICY.md) 3b). All **507** C files compile and all **16** modules link on a 64-bit host.
 
 > [!IMPORTANT]
 > This repository does **not** contain any copyrighted game assets, binary dumps, or ROM files. A legally obtained copy of the retail game is required to extract the original targets and build the project.
@@ -30,8 +30,8 @@ A **complete, 100% matching, recompilable decompilation** of **F-Zero GX** (2003
 |---|---|
 | **Retail parity** | **16 / 16** executables byte-identical (`100.0%` code, `100.0%` data) across `GFZE01` (`7,351` fns), `GFZP01` (`7,421` fns), and `GFZJ01` (`7,376` fns) |
 | **TU & data fidelity (R1–R3)** | `277 / 277` DOL TUs & `212 / 212` REL TU files as single units; `8` hand-owned typed data-only TUs; `0` primers, pool maps, `noprologue` blocks, or layout scaffolding |
-| **64-bit host build (R4–R5)** | **507 / 507** C files compile and **16 / 16** modules link under 64-bit GCC `-std=c11`; `0` hardware literals, intrinsics, `addr_to_int`, `unk_views`, `ptr_to_int`, `decl_census` conflicts, `callargs` losses, or real `views64`/`sizes64` bugs |
-| **Natural C & naming (R6–R7)** | `0 / 7,384` `fn_` functions remaining; `4` documented compiler workarounds (code that only steers the compiler) and `45` marked stand-ins for functions the retail link removed remain ([docs/BACKLOG.md](docs/BACKLOG.md)); the CRI libraries are built with an inferred compiler ([docs/CRI_COMPILER.md](docs/CRI_COMPILER.md)); `0` lint findings |
+| **64-bit host build (R4–R5)** | **508 / 508** C files compile and **16 / 16** modules link under 64-bit GCC `-std=c11`; `0` hardware literals, intrinsics, `addr_to_int`, `unk_views`, `ptr_to_int`, `decl_census` conflicts, `callargs` losses, or real `views64`/`sizes64` bugs |
+| **Natural C & naming (R6–R7)** | `0 / 7,384` `fn_` functions remaining; `1` documented compiler workaround (code that only steers the compiler) and `45` marked stand-ins for functions the retail link removed remain ([docs/BACKLOG.md](docs/BACKLOG.md)); the CRI libraries are built with an inferred compiler ([docs/CRI_COMPILER.md](docs/CRI_COMPILER.md)); `0` lint findings |
 
 ### Targets Verified (`16 files OK`)
 
@@ -58,8 +58,7 @@ Now that matching and recompilation readiness are complete, **pull requests are 
 
 - **1:1 header architecture:** About 1,850 `extern` declarations are left in `src/`. Those that repeat a header's prototype stay because retail's caller was compiled with another type; most of the rest are forward declarations within a file.
 - **Structs, enums & readability:** Move reusable `.c`-local struct definitions into `include/`, and clean up decompiler-era control flow into idiomatic C.
-- **Uniform build flags & compiler floors:** Consolidate redundant per-unit compiler/flag overrides in `config/GFZE01/units.json` into library/module defaults, and investigate the 80 `#ifdef __MWERKS__` prototype pairs. One documented compiler-diff device remains (`docs/ASM_POLICY.md` 3b).
-- **Shiftability & non-matching CI:** Add automated shiftable-build checks proving that adding code or growing structs links cleanly without hidden offset assumptions.
+- **The last compiler workaround:** one inferred line in `enemy_ctrl_d.c` ([docs/ASM_POLICY.md](docs/ASM_POLICY.md) 3b) and 45 stand-ins for stripped functions ([docs/LOST_CODE.md](docs/LOST_CODE.md)) can be replaced when evidence for the original turns up.
 - **Port-discovered fixes:** Upstream any 64-bit, endianness, or undefined-behavior fixes uncovered while running the game on a host.
 
 Every PR must keep the 16-target hash check, `fzgx lint`, and all three region builds green. See [CONTRIBUTING.md](CONTRIBUTING.md), [docs/CODING_RULES.md](docs/CODING_RULES.md), and [docs/ASM_POLICY.md](docs/ASM_POLICY.md).

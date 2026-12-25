@@ -203,4 +203,3 @@ void emb_memcard_state_finish(void) {
     emb_memcard_state = -1;
     emb_memcard_next_state = -1;
 }
-

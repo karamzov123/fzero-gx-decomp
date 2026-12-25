@@ -53,7 +53,6 @@
 #include "game/vec3.h"
 #include "mathutil_vec_distance_sq.h"
 #include "rel/main_rel/car_test.h"
-#include "game/main_rel/car_types.h"
 #include "version.h"
 
 /* Sound bank passed to the bank calls: GFZP01 uses bank 1 where the other releases use 2 or 3. */
@@ -1368,7 +1367,7 @@ void sound_system_init(void) {
     u32 bank_aram;
     u32 system_heap;
     u32 sound_mode;
-    
+
     AIInit(0);
 #if VERSION != VERSION_JPN
     sound_is_disabled = 0;
@@ -2308,7 +2307,7 @@ void sound_prepare_final_lap_bgm(u8 course_id)
 }
 
 void sound_update_final_lap_bgm(void) {
-    
+
     RaceState info;
     CarProgress *progress;
     s32 id;
@@ -2493,7 +2492,7 @@ void sound_stream_fade(u32 flags, s32 frames) {
     volatile s32 truncated_step; /* retail reads the step back from its stack slot */
     u8 *bank_step_ptr;
     s32 i;
-    
+
     if (frames > 0) {
         if (flags & SOUND_FADE_BGM_IN) {
             sound_fade_flags &= ~SOUND_FADE_BGM_OUT;
@@ -2614,7 +2613,7 @@ static inline f32 sound_wall_hit_clamp(f32 x, f32 hi, f32 lo)
     return CLAMP_LOW_FIRST(x, lo, hi);
 }
 void sound_play_car_wall_hit_se(s32 car, f32 power) {
-    
+
     s32 id = car;
     u8 snd;
     s32 i;

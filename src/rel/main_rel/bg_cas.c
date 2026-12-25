@@ -9,7 +9,6 @@
 #include "dol/av.h"
 #include "minmax.h"
 #include "game/main_rel/phys_types.h"
-#include "game/main_rel/phys_types.h"
 #include "game/main_rel/course_work.h"
 #include "types.h"
 #include "game/mode.h"
@@ -26,7 +25,6 @@
 #include "rel/main_rel/spline.h"
 #include "psvec.h"
 #include "rel/main_rel/bg_cas.h"
-#include "game/main_rel/course_work.h"
 
 extern void bg_cas_init_coin_spawner(BgCasCoinSpawner *data);
 extern void bg_cas_start_coin_spawner(int *value);

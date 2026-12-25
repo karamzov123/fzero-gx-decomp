@@ -546,7 +546,7 @@ void ghost_load(TaskManager *calc_manager, TaskManager *draw_manager, u8 race_ty
 }
 
 void GhostCalc(void *context) {
-    
+
     s32 next;
     if (ghost_active == 0) return;
     if (fade_is_active() != 0) return;
@@ -1114,7 +1114,7 @@ void ghost_clear_race_ghosts(void) {
 static void ghost_standin_clear_selected(void) { ghost_selected.bits_0_31 = 0; }
 
 void ghost_start_list_load(void) {
-    
+
     GhostFrame **entry = ghost_list_frames;
     s32 i;
     MemcardRequest local;
@@ -2666,7 +2666,7 @@ void ghost_calc_save_error(void) {
 }
 
 void ghost_disp_save_error(void) {
-    
+
     ghost_draw_cars();
 
     if ((pad_buttons[0].pressed.buttons >> PAD_A) & 1) {
@@ -3710,4 +3710,3 @@ u32 ghost_get_staff_time(u32 cup, u32 index) {
     }
     return ghost_staff_times[(cup - 1) * 6 + index];
 }
-
