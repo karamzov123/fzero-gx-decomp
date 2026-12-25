@@ -2108,9 +2108,8 @@ static inline void effect_mtxA_translate_by_pos(EffectObject *effect) {
  mathutil_mtxA_translate(&effect->pos);
 }
 
-#define CLAMP255(v) ((v) < 0.0 ? 0.0 : (v) > 255.0 ? 255.0 : (v))
 
-#define COLORS(R) { d.color.r=(u8)CLAMP255(1.5*(u32)(R)); d.color.g=(u8)CLAMP255(1.5*(u32)d.color.g); d.color.b=(u8)CLAMP255(1.5*(u32)d.color.b); }
+#define COLORS(R) { d.color.r=(u8)CLAMP_LOW_FIRST(1.5*(u32)(R), 0.0, 255.0); d.color.g=(u8)CLAMP_LOW_FIRST(1.5*(u32)d.color.g, 0.0, 255.0); d.color.b=(u8)CLAMP_LOW_FIRST(1.5*(u32)d.color.b, 0.0, 255.0); }
 
 void effect_draw_car_belt(EffectObject *effect) {
     AvModel *model;

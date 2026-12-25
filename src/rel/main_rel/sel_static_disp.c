@@ -3321,7 +3321,7 @@ int sels_is_player_decided(s16 player) {
 void sels_disp_other_car_views(SelMachineConfig *ctx) {
     FontDrawPacket packet = sprite_default_packet;
     s16 i;
-    s16 var_r29;
+    s16 view;
 
     ctx->cam_pos.x = 0.5f;
     ctx->cam_pos.y = -4.5f;
@@ -3353,7 +3353,7 @@ void sels_disp_other_car_views(SelMachineConfig *ctx) {
     packet.y = 294.0f;
 
     i = 0;
-    var_r29 = 1;
+    view = 1;
     for (; i < 4; i++) {
         if (!(u8)link_is_player_present((u8)i)) {
             continue;
@@ -3362,12 +3362,12 @@ void sels_disp_other_car_views(SelMachineConfig *ctx) {
             continue;
         }
 
-        packet.x = (var_r29 - 1) * 87 + 66;
-        render_view_init(&ctx->car_views[var_r29], 140, 100);
-        ctx->car_views[var_r29].fov_y = 3.0e1f;
+        packet.x = (view - 1) * 87 + 66;
+        render_view_init(&ctx->car_views[view], 140, 100);
+        ctx->car_views[view].fov_y = 3.0e1f;
         ctx->link_index = i;
-        render_view_draw_as_sprite(&ctx->car_views[var_r29], &packet, (RenderViewCallback)sels_car_view_callback, ctx);
-        var_r29++;
+        render_view_draw_as_sprite(&ctx->car_views[view], &packet, (RenderViewCallback)sels_car_view_callback, ctx);
+        view++;
     }
 }
 

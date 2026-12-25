@@ -136,7 +136,6 @@ Toolkit toolkit_state;
 u8 *toolkit_work_canvas; /* a second canvas, for the rotations and the memory card */
 u8 toolkit_memcard_idle[8];
 
-#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 #define PAD pad_buttons[toolkit_state.port]
 
 static inline void toolkit_reset(Toolkit *toolkit) {

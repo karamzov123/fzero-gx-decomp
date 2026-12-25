@@ -515,11 +515,6 @@ void free_camera_editor_input(void) {
 /* one past the camera keys: an item without a value */
 #define END_ADDR ((void *)&free_camera_no_value)
 
-/* the field address is advanced through a byte pointer so the offset stays on the
- * address variable (retail: addi r3, r3, 0xc; lfs f1, 0x0(r3)) */
-#define ADVANCE(off) p = (void *)((u8 *)p + (off))
-#define FIELD(type) (*(type *)p)
-
 #define SELECT_COLOR(n) \
     if ((s32)free_camera_editor_item == (n)) font_set_color(colors[0]); else font_set_color(colors[2])
 
@@ -560,13 +555,11 @@ void free_camera_editor_draw(void) {
         SELECT_COLOR(4);
         font_print("\x83Z\x83" "b\x83g \x83J\x83\x81\x83\x89" "B\n");  /* Shift-JIS: "set camera B" */
         SELECT_COLOR(5);
-        p = &free_camera_play;
-        ADVANCE(12);
-        PRINT_VALUE2("\x91\xAC\x93x %1.3f\n", FIELD(f32));  /* Shift-JIS: "speed %1.3f" */
+        p = &free_camera_play.rate;
+        PRINT_VALUE2("\x91\xAC\x93x %1.3f\n", *(f32 *)p);  /* Shift-JIS: "speed %1.3f" */
         SELECT_COLOR(6);
-        p = &free_camera_play;
-        ADVANCE(8);
-        PRINT_VALUE2("\x83R\x83} %3d\n", FIELD(u32));  /* Shift-JIS: "frames %3d" */
+        p = &free_camera_play.total;
+        PRINT_VALUE2("\x83R\x83} %3d\n", *(u32 *)p);  /* Shift-JIS: "frames %3d" */
         SELECT_COLOR(7);
         font_print("NORMAL      : PLAY\n");
         SELECT_COLOR(8);
@@ -597,77 +590,59 @@ void free_camera_editor_draw(void) {
         p = &free_camera_play;
         PRINT_VALUE("TIMER:%d\n", free_camera_play.counter);
         SELECT_COLOR(21);
-        p = &free_camera;
-        ADVANCE(28);
-        PRINT_VALUE(" pers:%5.3f", FIELD(f32));
+        p = &free_camera.pers;
+        PRINT_VALUE(" pers:%5.3f", *(f32 *)p);
         SELECT_COLOR(22);
-        p = &free_camera;
-        ADVANCE(32);
-        PRINT_VALUE(" zang:%04hx\n", FIELD(s16));
+        p = &free_camera.roll;
+        PRINT_VALUE(" zang:%04hx\n", *(s16 *)p);
         SELECT_COLOR(23);
-        p = free_camera_keys;
-        ADVANCE(4);
-        PRINT_VALUE("\x83J\x83\x81\x83\x89" "A x:%5.3f", FIELD(f32));  /* Shift-JIS: "camera A x:%5.3f" */
+        p = &free_camera_keys[0].pos.x;
+        PRINT_VALUE("\x83J\x83\x81\x83\x89" "A x:%5.3f", *(f32 *)p);  /* Shift-JIS: "camera A x:%5.3f" */
         SELECT_COLOR(24);
-        p = free_camera_keys;
-        ADVANCE(8);
-        PRINT_VALUE(" y:%5.3f", FIELD(f32));
+        p = &free_camera_keys[0].pos.y;
+        PRINT_VALUE(" y:%5.3f", *(f32 *)p);
         SELECT_COLOR(25);
-        p = free_camera_keys;
-        ADVANCE(12);
-        PRINT_VALUE(" z:%5.3f\n", FIELD(f32));
+        p = &free_camera_keys[0].pos.z;
+        PRINT_VALUE(" z:%5.3f\n", *(f32 *)p);
         SELECT_COLOR(26);
-        p = free_camera_keys;
-        ADVANCE(16);
-        PRINT_VALUE("\x81@\x81@\x81@  x:%5.3f", FIELD(f32));  /* Shift-JIS: three ideographic spaces, "x:%5.3f" */
+        p = &free_camera_keys[0].at.x;
+        PRINT_VALUE("\x81@\x81@\x81@  x:%5.3f", *(f32 *)p);  /* Shift-JIS: three ideographic spaces, "x:%5.3f" */
         SELECT_COLOR(27);
-        p = free_camera_keys;
-        ADVANCE(20);
-        PRINT_VALUE(" y:%5.3f", FIELD(f32));
+        p = &free_camera_keys[0].at.y;
+        PRINT_VALUE(" y:%5.3f", *(f32 *)p);
         SELECT_COLOR(28);
-        p = free_camera_keys;
-        ADVANCE(24);
-        PRINT_VALUE(" z:%5.3f\n", FIELD(f32));
+        p = &free_camera_keys[0].at.z;
+        PRINT_VALUE(" z:%5.3f\n", *(f32 *)p);
         SELECT_COLOR(29);
-        p = free_camera_keys;
-        ADVANCE(28);
-        PRINT_VALUE("  pers:%5.3f\n", FIELD(f32));
+        p = &free_camera_keys[0].pers;
+        PRINT_VALUE("  pers:%5.3f\n", *(f32 *)p);
         SELECT_COLOR(30);
-        p = free_camera_keys;
-        ADVANCE(32);
-        PRINT_VALUE("  zang:%04hx\n", FIELD(s16));
+        p = &free_camera_keys[0].roll;
+        PRINT_VALUE("  zang:%04hx\n", *(s16 *)p);
         SELECT_COLOR(31);
-        p = free_camera_keys;
-        ADVANCE(40);
-        PRINT_VALUE("\x83J\x83\x81\x83\x89" "B x:%5.3f", FIELD(f32));  /* Shift-JIS: "camera B x:%5.3f" */
+        p = &free_camera_keys[1].pos.x;
+        PRINT_VALUE("\x83J\x83\x81\x83\x89" "B x:%5.3f", *(f32 *)p);  /* Shift-JIS: "camera B x:%5.3f" */
         SELECT_COLOR(32);
-        p = free_camera_keys;
-        ADVANCE(44);
-        PRINT_VALUE(" y:%5.3f", FIELD(f32));
+        p = &free_camera_keys[1].pos.y;
+        PRINT_VALUE(" y:%5.3f", *(f32 *)p);
         SELECT_COLOR(33);
-        p = free_camera_keys;
-        ADVANCE(48);
-        PRINT_VALUE(" z:%5.3f\n", FIELD(f32));
+        p = &free_camera_keys[1].pos.z;
+        PRINT_VALUE(" z:%5.3f\n", *(f32 *)p);
         SELECT_COLOR(34);
-        p = free_camera_keys;
-        ADVANCE(52);
-        PRINT_VALUE("\x81@\x81@\x81@  x:%5.3f", FIELD(f32));  /* Shift-JIS: three ideographic spaces, "x:%5.3f" */
+        p = &free_camera_keys[1].at.x;
+        PRINT_VALUE("\x81@\x81@\x81@  x:%5.3f", *(f32 *)p);  /* Shift-JIS: three ideographic spaces, "x:%5.3f" */
         SELECT_COLOR(35);
-        p = free_camera_keys;
-        ADVANCE(56);
-        PRINT_VALUE(" y:%5.3f", FIELD(f32));
+        p = &free_camera_keys[1].at.y;
+        PRINT_VALUE(" y:%5.3f", *(f32 *)p);
         SELECT_COLOR(36);
-        p = free_camera_keys;
-        ADVANCE(60);
-        PRINT_VALUE(" z:%5.3f\n", FIELD(f32));
+        p = &free_camera_keys[1].at.z;
+        PRINT_VALUE(" z:%5.3f\n", *(f32 *)p);
         SELECT_COLOR(37);
-        p = free_camera_keys;
-        ADVANCE(64);
-        PRINT_VALUE("  pers:%5.3f\n", FIELD(f32));
+        p = &free_camera_keys[1].pers;
+        PRINT_VALUE("  pers:%5.3f\n", *(f32 *)p);
         SELECT_COLOR(38);
-        p = free_camera_keys;
-        ADVANCE(68);
-        PRINT_VALUE("  zang:%04hx\n", FIELD(s16));
+        p = &free_camera_keys[1].roll;
+        PRINT_VALUE("  zang:%04hx\n", *(s16 *)p);
     }
 }
 

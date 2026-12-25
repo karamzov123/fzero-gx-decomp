@@ -2537,21 +2537,15 @@ void accessory_init_james_hair(Accessory *list) {
     list->nodes[groups * 3].weight = -1.0f;
 }
 
-#define BASE(r) (&r->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[r->part]])
-
-#define SETMAT(b) mathutil_mtxA_from_mtx(b->mtx)
-
-#define TRANS(a,b) mathutil_mtxA_tf_point((a),(b))
-
 void accessory_update_james_hair(Accessory *acc) {
-    AccessoryNode *p_r2;
-    u32 i_r2;
-    AccessoryNode *p_r3;
-    f32 len_r2;
-    f32 scale_r2;
-    u32 i_r3;
-    AccessoryNode *p_r4;
-    u32 i_r4;
+    AccessoryNode *falling_node;
+    u32 falling_index;
+    AccessoryNode *fixed_node;
+    f32 head_len_sq;
+    f32 head_scale;
+    u32 group_index;
+    AccessoryNode *moved_node;
+    u32 moved_index;
     AccessoryNode *group;
     AccessoryNode *p;
     u32 i;
@@ -2566,36 +2560,36 @@ void accessory_update_james_hair(Accessory *acc) {
         av_disp_get_effective_vertices(acc->model);
         if (acc->flags & 2) {
             acc->flags &= ~2;
-            SETMAT(BASE(acc));
+            mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
             mathutil_mtxA_push();
             p = acc->nodes;
             for (i = 0; i < acc->node_count; i++, p++) {
                 mathutil_mtxA_peek();
-                TRANS(&p->rest, &p->pos);
+                mathutil_mtxA_tf_point(&p->rest, &p->pos);
             }
             mathutil_mtx_stack_drop();
         }
-        p_r2 = acc->nodes;
-        for (i_r2 = 0; i_r2 < acc->node_count; i_r2++, p_r2++) {
-            if (!(p_r2->flags & 1)) {
-                p_r2->prev = p_r2->pos;
-                p_r2->pos.x += p_r2->vel.x;
-                p_r2->pos.y += p_r2->vel.y;
-                p_r2->pos.z += p_r2->vel.z;
-                p_r2->pos.y = (p_r2->pos.y - 0.0013611111376020642);
-                p_r2->vel.y -= 0.0027222224f;
+        falling_node = acc->nodes;
+        for (falling_index = 0; falling_index < acc->node_count; falling_index++, falling_node++) {
+            if (!(falling_node->flags & 1)) {
+                falling_node->prev = falling_node->pos;
+                falling_node->pos.x += falling_node->vel.x;
+                falling_node->pos.y += falling_node->vel.y;
+                falling_node->pos.z += falling_node->vel.z;
+                falling_node->pos.y = (falling_node->pos.y - 0.0013611111376020642);
+                falling_node->vel.y -= 0.0027222224f;
             }
         }
         {
             u32 k;
-            base = BASE(acc);
-            p_r3 = acc->nodes;
-            for (k = 0; k < acc->node_count; k++, p_r3++) {
-                SETMAT(base);
+            base = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+            fixed_node = acc->nodes;
+            for (k = 0; k < acc->node_count; k++, fixed_node++) {
+                mathutil_mtxA_from_mtx(base->mtx);
                 mathutil_mtxA_push();
-                if (p_r3->flags & 1) {
+                if (fixed_node->flags & 1) {
                     mathutil_mtxA_peek();
-                    TRANS(&p_r3->rest, &p_r3->pos);
+                    mathutil_mtxA_tf_point(&fixed_node->rest, &fixed_node->pos);
                 }
                 mathutil_mtx_stack_drop();
             }
@@ -2604,12 +2598,12 @@ void accessory_update_james_hair(Accessory *acc) {
             u32 k;
             AccessoryNode *q;
             SkeletonJoint *base_joint;
-            base_joint = BASE(acc);
+            base_joint = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
             q = acc->nodes;
             limit = 0.0001f;
             for (k = 0; k < acc->node_count; k++, q++) {
-                SETMAT(base_joint);
-                TRANS(&q->rest, &rest_pos);
+                mathutil_mtxA_from_mtx(base_joint->mtx);
+                mathutil_mtxA_tf_point(&q->rest, &rest_pos);
                 dx = q->pos.x - rest_pos.x;
                 offset.x = dx;
                 dy = q->pos.y - rest_pos.y;
@@ -2632,43 +2626,43 @@ void accessory_update_james_hair(Accessory *acc) {
             sphere_center = zero;
             mathutil_mtxA_from_mtx(joints[5].mtx);
             mathutil_mtxA_translate_z(0.049f);
-            TRANS(&sphere_center, &sphere_center);
+            mathutil_mtxA_tf_point(&sphere_center, &sphere_center);
         }
         {
             u32 k;
             AccessoryNode *q;
-            base = BASE(acc);
+            base = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
             q = acc->nodes;
             for (k = 0; k < acc->node_count; k++, q++) {
                 if (!(q->flags & 1)) {
                     offset.x = q->pos.x - sphere_center.x;
                     offset.y = q->pos.y - sphere_center.y;
                     offset.z = q->pos.z - sphere_center.z;
-                    len_r2 = mathutil_sum_of_sq_3(offset.x, offset.y, offset.z);
-                    if (len_r2 < 0.0025000002f) {
-                        scale_r2 = 0.05f / mathutil_sqrt(len_r2);
-                        q->pos.x = sphere_center.x + offset.x * scale_r2;
-                        q->pos.y = sphere_center.y + offset.y * scale_r2;
-                        q->pos.z = sphere_center.z + offset.z * scale_r2;
+                    head_len_sq = mathutil_sum_of_sq_3(offset.x, offset.y, offset.z);
+                    if (head_len_sq < 0.0025000002f) {
+                        head_scale = 0.05f / mathutil_sqrt(head_len_sq);
+                        q->pos.x = sphere_center.x + offset.x * head_scale;
+                        q->pos.y = sphere_center.y + offset.y * head_scale;
+                        q->pos.z = sphere_center.z + offset.z * head_scale;
                     }
                 }
             }
         }
         group = acc->nodes;
-        for (i_r3 = 0; i_r3 < (acc->node_count - 1) / 3; i_r3++, group += 3) {
-            SETMAT(base);
-            TRANS(&group->rest, &offset);
+        for (group_index = 0; group_index < (acc->node_count - 1) / 3; group_index++, group += 3) {
+            mathutil_mtxA_from_mtx(base->mtx);
+            mathutil_mtxA_tf_point(&group->rest, &offset);
             group->prev = offset;
             offset.x = group->pos.x - offset.x;
             offset.y = group->pos.y - offset.y;
             offset.z = group->pos.z - offset.z;
-            SETMAT(base);
-            TRANS(&group[1].rest, &group[1].pos);
+            mathutil_mtxA_from_mtx(base->mtx);
+            mathutil_mtxA_tf_point(&group[1].rest, &group[1].pos);
             group[1].pos.x += offset.x;
             group[1].pos.y += offset.y;
             group[1].pos.z += offset.z;
-            SETMAT(base);
-            TRANS(&group[2].rest, &group[2].pos);
+            mathutil_mtxA_from_mtx(base->mtx);
+            mathutil_mtxA_tf_point(&group[2].rest, &group[2].pos);
             group[2].pos.x += offset.x;
             group[2].pos.y += offset.y;
             group[2].pos.z += offset.z;
@@ -2678,14 +2672,14 @@ void accessory_update_james_hair(Accessory *acc) {
         }
         group->prev = group->pos;
         vel_scale = -0.125f;
-        p_r4 = acc->nodes;
-        for (i_r4 = 0; i_r4 < acc->node_count; i_r4++, p_r4++) {
-            p_r4->vel.x = (vel_scale / p_r4->weight) * (p_r4->pos.x - p_r4->prev.x);
-            p_r4->vel.y = (vel_scale / p_r4->weight) * (p_r4->pos.y - p_r4->prev.y);
-            p_r4->vel.z = (vel_scale / p_r4->weight) * (p_r4->pos.z - p_r4->prev.z);
+        moved_node = acc->nodes;
+        for (moved_index = 0; moved_index < acc->node_count; moved_index++, moved_node++) {
+            moved_node->vel.x = (vel_scale / moved_node->weight) * (moved_node->pos.x - moved_node->prev.x);
+            moved_node->vel.y = (vel_scale / moved_node->weight) * (moved_node->pos.y - moved_node->prev.y);
+            moved_node->vel.z = (vel_scale / moved_node->weight) * (moved_node->pos.z - moved_node->prev.z);
         }
         vertices = av_disp_get_effective_vertices(acc->model);
-        SETMAT(BASE(acc));
+        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
         {
             AccessoryNode *q;
             s32 l;
@@ -5927,10 +5921,9 @@ void accessory_update_neelsen_momo(Accessory *acc) {
                 f32 z, y, x;
                 mathutil_mtxA_from_mtx(joint6->mtx);
                 mathutil_mtxA_tf_point(&pull_node->rest, &target2);
-#define SS (1.0 - PPC_FABS(pull_node->weight))
-                x = 0.35f * (target2.x - pull_node->pos.x) * SS;
-                y = 0.35f * (target2.y - pull_node->pos.y) * SS;
-                z = 0.35f * (target2.z - pull_node->pos.z) * SS;
+                x = 0.35f * (target2.x - pull_node->pos.x) * (1.0 - PPC_FABS(pull_node->weight));
+                y = 0.35f * (target2.y - pull_node->pos.y) * (1.0 - PPC_FABS(pull_node->weight));
+                z = 0.35f * (target2.z - pull_node->pos.z) * (1.0 - PPC_FABS(pull_node->weight));
                 pull_node->pos.x += x;
                 pull_node->pos.y += y;
                 pull_node->pos.z += z;
@@ -5961,7 +5954,6 @@ void accessory_update_neelsen_momo(Accessory *acc) {
     }
 }
 
-#undef SS
 
 void accessory_init_momo_sune(Accessory *obj) {
     u32 g;
@@ -6133,10 +6125,9 @@ void accessory_update_momo_sune(Accessory *acc) {
                 f32 z, y, x;
                 mathutil_mtxA_from_mtx(joint6->mtx);
                 mathutil_mtxA_tf_point(&pull_node->rest, &target2);
-#define SS (1.0 - PPC_FABS(pull_node->weight))
-                x = 0.35f * (target2.x - pull_node->pos.x) * SS;
-                y = 0.35f * (target2.y - pull_node->pos.y) * SS;
-                z = 0.35f * (target2.z - pull_node->pos.z) * SS;
+                x = 0.35f * (target2.x - pull_node->pos.x) * (1.0 - PPC_FABS(pull_node->weight));
+                y = 0.35f * (target2.y - pull_node->pos.y) * (1.0 - PPC_FABS(pull_node->weight));
+                z = 0.35f * (target2.z - pull_node->pos.z) * (1.0 - PPC_FABS(pull_node->weight));
                 pull_node->pos.x += x;
                 pull_node->pos.y += y;
                 pull_node->pos.z += z;
@@ -6167,7 +6158,6 @@ void accessory_update_momo_sune(Accessory *acc) {
     }
 }
 
-#undef SS
 
 static inline void accessory_vec_sub(Vec3 *a, Vec3 *b, Vec3 *out) {
     out->x = a->x - b->x;
@@ -6283,10 +6273,9 @@ void accessory_update_mrs_hair(Accessory *acc) {
             if (!(pull_node->flags & 1)) {
                 mathutil_mtxA_from_mtx(joint6->mtx);
                 mathutil_mtxA_tf_point(&pull_node->rest, &target);
-#define KK (1.0499999523162842 - 0.7 * PPC_FABS(pull_node->weight))
-                dif.x = (target.x - pull_node->pos.x) * KK;
+                dif.x = (target.x - pull_node->pos.x) * (1.05f - 0.7 * PPC_FABS(pull_node->weight));
                 dif.y = 0.76 * (target.y - pull_node->pos.y);
-                dif.z = (target.z - pull_node->pos.z) * KK;
+                dif.z = (target.z - pull_node->pos.z) * (1.05f - 0.7 * PPC_FABS(pull_node->weight));
                 pull_node->pos.x += dif.x;
                 pull_node->pos.y += dif.y;
                 pull_node->pos.z += dif.z;
@@ -6316,7 +6305,6 @@ void accessory_update_mrs_hair(Accessory *acc) {
         rope_skin(acc, vertices);
     }
 }
-#undef KK
 
 void accessory_init_neelsen_camera(Accessory *obj) {
     u32 i;
@@ -8414,10 +8402,9 @@ void accessory_update_digiboy_momo(Accessory *acc) {
                 f32 z, y, x;
                 mathutil_mtxA_from_mtx(joint6->mtx);
                 mathutil_mtxA_tf_point(&pull_node->rest, &target2);
-#define SS (1.0 - PPC_FABS(pull_node->weight))
-                x = 0.35f * (target2.x - pull_node->pos.x) * SS;
-                y = 0.35f * (target2.y - pull_node->pos.y) * SS;
-                z = 0.35f * (target2.z - pull_node->pos.z) * SS;
+                x = 0.35f * (target2.x - pull_node->pos.x) * (1.0 - PPC_FABS(pull_node->weight));
+                y = 0.35f * (target2.y - pull_node->pos.y) * (1.0 - PPC_FABS(pull_node->weight));
+                z = 0.35f * (target2.z - pull_node->pos.z) * (1.0 - PPC_FABS(pull_node->weight));
                 pull_node->pos.x += x;
                 pull_node->pos.y += y;
                 pull_node->pos.z += z;
@@ -8448,7 +8435,6 @@ void accessory_update_digiboy_momo(Accessory *acc) {
     }
 }
 
-#undef SS
 
 void accessory_init_jacket(Accessory *obj) {
     AccessoryNode *r;

@@ -388,7 +388,7 @@ extern s16 mathutil_acos(f32);
 
 void bg_por_draw_ship_trail(BgPorShipTrail *ship_trail, u32 view_count_mask) {
     BgPorShipTrail *self = ship_trail;
-    s32 v3_r2;
+    s32 step;
     CourseObject *source;
     BgPorRibbon *trail;
     s32 i;
@@ -445,8 +445,8 @@ void bg_por_draw_ship_trail(BgPorShipTrail *ship_trail, u32 view_count_mask) {
             s32 lower_index = (trail->head + 1) % 128;
             Vec3 lower_side = { 0.5f, 0.0f, 0.0f };
             Vec3 lower_cross, lower_offset, lower_view_pos;
-            for (v3_r2 = 0; v3_r2 < 15; v3_r2++) {
-                lower_t = v3_r2 / 14.0f;
+            for (step = 0; step < 15; step++) {
+                lower_t = step / 14.0f;
                 camera_get_view_pos(camera_get_current_view(), &lower_view_pos);
                 lower_next = lower_index;
                 lower_index = (lower_index + 8) % 128;

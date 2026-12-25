@@ -1479,8 +1479,6 @@ void emb_paste_update_remove_confirm(void) {
 #define PAD pad_buttons[emb_paste_state.port]
 #define BANK emb_paste_emblem_banks[emb_paste_state.bank]
 #define ENTRY emb_paste_work_record.emblems[emb_paste_state.emblem_index]
-#undef CLAMP
-#define CLAMP(x, lo, hi) (((x) < (lo)) ? (lo) : (((x) > (hi)) ? (hi) : (x)))
 
 void emb_paste_update_select_emblem(void) {
     if (emb_paste_state.bank_column + emb_paste_state.bank_scroll + 1 > BANK.count) {
@@ -1590,8 +1588,6 @@ void emb_paste_update_overwrite_confirm(void) {
 }
 
 
-#undef CLAMP
-#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 
 static inline void emb_paste_update_emblem_count(void) {
     s16 i;
@@ -1883,8 +1879,6 @@ void emb_paste_copy_part_emblems(s16 skip_index, s16 part, MachineEmblem *src, M
 }
 
 
-#undef CLAMP
-#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 
 
 /* REVIEW NOTE: F-Zero AX (disc GFZJ8P Rev C, fzD.customize.rel 0x9001BFEC) does not call the vector setter in its version of
