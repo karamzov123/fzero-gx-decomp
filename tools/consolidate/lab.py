@@ -76,7 +76,7 @@ def order(L,text,fn,secs=60,seed=1,batch=160):
     a,b=next((p,q) for p,q in ft.functions(x) if q>=h)
     d=[]
     for i in range(a+1,b):
-        if _re.match(r'\s*(?:(?:const|struct|register|volatile) )*\w+ [\w \*,\[\]]+;$',x[i]) and not _re.match(r'\s*(return|goto|break)\b',x[i]): d.append(i)
+        if _re.match(r'\s*(?:(?:const|struct|register|volatile) )*\w+ [\w \*,\[\]()]+;$',x[i]) and not _re.match(r'\s*(return|goto|break)\b',x[i]): d.append(i)
         elif x[i].strip() and not x[i].strip().startswith('/*'): break
     best=(words(L.try_(text),fn),list(range(len(d)))); pool=[best]; seen=set(); end=time.time()+secs
     def build(o):

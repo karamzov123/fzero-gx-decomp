@@ -142,7 +142,7 @@ extern void interview_draw_board(void);
 extern void interview_draw_board_closeup(void);
 extern void interview_update_clash_place(void);
 extern void interview_chain_interviewer_motion(void *motion_name);
-extern void interview_blend_pilot_to_motion(u8 *motion_name, u8 wait_after, f32 blend_time);
+extern void interview_blend_pilot_to_motion(char *motion_name, u8 wait_after, f32 blend_time);
 extern void interview_chain_pilot_motion(void *motion_name, f32 blend_time);
 extern void mot_light_calc(void *context);
 extern void mot_light_disp(void *context);
@@ -90115,25 +90115,25 @@ char interview_str_select_question_spa_stub[12] = "Select(SPA)";
 char interview_str_select_question_ita_stub[12] = "Select(ITA)";
 #endif
 
-u32 interview_str_select_question_jpn[6] = { 0x8EBF96E2U, 0x82F09149U, 0x82F182C5U, 0x82AD82BEU, 0x82B382A2U, 0x00000000U };
+char interview_str_select_question_jpn[24] = "\216\277\226\342\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242";
 #if VERSION == VERSION_PAL
-u8 *interview_select_question_texts[6] = {
-    (u8 *)&interview_str_select_question_eng,
-    (u8 *)&interview_str_select_question_ger,
-    (u8 *)&interview_str_select_question_fre,
-    (u8 *)&interview_str_select_question_spa,
-    (u8 *)&interview_str_select_question_ita,
-    (u8 *)&interview_str_select_question_jpn
+char *interview_select_question_texts[6] = {
+    interview_str_select_question_eng,
+    interview_str_select_question_ger,
+    interview_str_select_question_fre,
+    interview_str_select_question_spa,
+    interview_str_select_question_ita,
+    interview_str_select_question_jpn
 };
 #endif
 #if VERSION != VERSION_PAL
-u8 *interview_select_question_texts[6] = {
-    (u8 *)&interview_str_select_question_eng,
-    (u8 *)&interview_str_select_question_ger_stub,
-    (u8 *)&interview_str_select_question_fre_stub,
-    (u8 *)&interview_str_select_question_spa_stub,
-    (u8 *)&interview_str_select_question_ita_stub,
-    (u8 *)&interview_str_select_question_jpn
+char *interview_select_question_texts[6] = {
+    interview_str_select_question_eng,
+    interview_str_select_question_ger_stub,
+    interview_str_select_question_fre_stub,
+    interview_str_select_question_spa_stub,
+    interview_str_select_question_ita_stub,
+    interview_str_select_question_jpn
 };
 #endif
 
@@ -90161,51 +90161,51 @@ char interview_str_champion_spa_stub[14] = "Champion(SPA)";
 char interview_str_champion_ita_stub[14] = "Champion(ITA)";
 #endif
 
-u32 interview_str_champion_jpn[8] = { 0x82AA2046U, 0x2D5A4552U, 0x4F204752U, 0x414E4420U, 0x50524958U, 0x20918D8DU, 0x8797448FU, 0x9F814200U };
+char interview_str_champion_jpn[32] = "\202\252 F-ZERO GRAND PRIX \221\215\215\207\227D\217\237\201B";
 #if VERSION == VERSION_PAL
-u8 *interview_champion_texts[6] = {
-    (u8 *)&interview_str_champion_eng,
-    (u8 *)&interview_str_champion_ger,
-    (u8 *)&interview_str_champion_fre,
-    (u8 *)&interview_str_champion_spa,
-    (u8 *)&interview_str_champion_ita,
-    (u8 *)&interview_str_champion_jpn
+char *interview_champion_texts[6] = {
+    interview_str_champion_eng,
+    interview_str_champion_ger,
+    interview_str_champion_fre,
+    interview_str_champion_spa,
+    interview_str_champion_ita,
+    interview_str_champion_jpn
 };
 char interview_str_topics_eng[7] = "Topics";
 char interview_str_topics_ger[7] = "Themen";
 char interview_str_topics_fre[7] = "Sujets";
 char interview_str_topics_spa[6] = "Temas";
 char interview_str_topics_ita[10] = "Argomento";
-u8 *interview_topics_labels_pal[6] = {
-    (u8 *)&interview_str_topics_eng,
-    (u8 *)&interview_str_topics_ger,
-    (u8 *)&interview_str_topics_fre,
-    (u8 *)&interview_str_topics_spa,
-    (u8 *)&interview_str_topics_ita,
-    (u8 *)&interview_str_topics_eng
+char *interview_topics_labels_pal[6] = {
+    interview_str_topics_eng,
+    interview_str_topics_ger,
+    interview_str_topics_fre,
+    interview_str_topics_spa,
+    interview_str_topics_ita,
+    interview_str_topics_eng
 };
 char interview_str_headline_eng[14] = "Headline News";
 char interview_str_headline_ger[13] = "Schlagzeilen";
 char interview_str_headline_fre[25] = "Informations principales";
 char interview_str_headline_spa[10] = "Titulares";
 char interview_str_headline_ita[22] = "Notizia straordinaria";
-u8 *interview_headline_labels_pal[6] = {
-    (u8 *)&interview_str_headline_eng,
-    (u8 *)&interview_str_headline_ger,
-    (u8 *)&interview_str_headline_fre,
-    (u8 *)&interview_str_headline_spa,
-    (u8 *)&interview_str_headline_ita,
-    (u8 *)&interview_str_headline_eng
+char *interview_headline_labels_pal[6] = {
+    interview_str_headline_eng,
+    interview_str_headline_ger,
+    interview_str_headline_fre,
+    interview_str_headline_spa,
+    interview_str_headline_ita,
+    interview_str_headline_eng
 };
 #endif
 #if VERSION != VERSION_PAL
-u8 *interview_champion_texts[6] = {
-    (u8 *)&interview_str_champion_eng,
-    (u8 *)&interview_str_champion_ger_stub,
-    (u8 *)&interview_str_champion_fre_stub,
-    (u8 *)&interview_str_champion_spa_stub,
-    (u8 *)&interview_str_champion_ita_stub,
-    (u8 *)&interview_str_champion_jpn
+char *interview_champion_texts[6] = {
+    interview_str_champion_eng,
+    interview_str_champion_ger_stub,
+    interview_str_champion_fre_stub,
+    interview_str_champion_spa_stub,
+    interview_str_champion_ita_stub,
+    interview_str_champion_jpn
 };
 #endif
 
@@ -90281,85 +90281,85 @@ char interview_str_news_cosmo_elevator_jpn[72] = "\201ECOSMO TERMINAL\202\314\20
     "\203\211\203u\203\213\201B\350\246\220\316\202\314\217\325\223\313\202\252\214\264\210\366\202"
     "\251\201H\000";
 
-u32 interview_str_news_spectators_jpn[13] = { 0x81458DA1U, 0x89F182CCU, 0x462D5A45U, 0x524F834FU, 0x83898393U, 0x8376838AU, 0x81418ACFU, 0x8B7193AEU, 0x88F59094U, 0x3289AD90U, 0x6C82F093U, 0xCB946A81U, 0x42000000U };
+char interview_str_news_spectators_jpn[52] = "\201E\215\241\211\361\202\314F-ZERO\203O\203\211\203\223\203v\203\212\201A\212\317\213q\223\256\210\365\220\2242\211\255\220l\202\360\223\313\224j\201B";
 #if VERSION == VERSION_PAL
-u8 *interview_news_texts_1[36] = {
-    (u8 *)&interview_str_news_carnival_eng,
-    (u8 *)&interview_str_news_big_blue_eng,
-    (u8 *)&interview_str_news_lightning_eng,
-    (u8 *)&interview_str_news_green_plant_eng,
-    (u8 *)&interview_str_news_cosmo_elevator_eng,
-    (u8 *)&interview_str_news_spectators_eng,
-    (u8 *)&interview_str_news_carnival_ger,
-    (u8 *)&interview_str_news_big_blue_ger,
-    (u8 *)&interview_str_news_lightning_ger,
-    (u8 *)&interview_str_news_green_plant_ger,
-    (u8 *)&interview_str_news_cosmo_elevator_ger,
-    (u8 *)&interview_str_news_spectators_ger,
-    (u8 *)&interview_str_news_carnival_fre,
-    (u8 *)&interview_str_news_big_blue_fre,
-    (u8 *)&interview_str_news_lightning_fre,
-    (u8 *)&interview_str_news_green_plant_fre,
-    (u8 *)&interview_str_news_cosmo_elevator_fre,
-    (u8 *)&interview_str_news_spectators_fre,
-    (u8 *)&interview_str_news_carnival_spa,
-    (u8 *)&interview_str_news_big_blue_spa,
-    (u8 *)&interview_str_news_lightning_spa,
-    (u8 *)&interview_str_news_green_plant_spa,
-    (u8 *)&interview_str_news_cosmo_elevator_spa,
-    (u8 *)&interview_str_news_spectators_spa,
-    (u8 *)&interview_str_news_carnival_ita,
-    (u8 *)&interview_str_news_big_blue_ita,
-    (u8 *)&interview_str_news_lightning_ita,
-    (u8 *)&interview_str_news_green_plant_ita,
-    (u8 *)&interview_str_news_cosmo_elevator_ita,
-    (u8 *)&interview_str_news_spectators_ita,
-    (u8 *)&interview_str_news_carnival_jpn,
-    (u8 *)&interview_str_news_big_blue_jpn,
-    (u8 *)&interview_str_news_lightning_jpn,
-    (u8 *)&interview_str_news_green_plant_jpn,
-    (u8 *)&interview_str_news_cosmo_elevator_jpn,
-    (u8 *)&interview_str_news_spectators_jpn
+char *interview_news_texts_1[36] = {
+    interview_str_news_carnival_eng,
+    interview_str_news_big_blue_eng,
+    interview_str_news_lightning_eng,
+    interview_str_news_green_plant_eng,
+    interview_str_news_cosmo_elevator_eng,
+    interview_str_news_spectators_eng,
+    interview_str_news_carnival_ger,
+    interview_str_news_big_blue_ger,
+    interview_str_news_lightning_ger,
+    interview_str_news_green_plant_ger,
+    interview_str_news_cosmo_elevator_ger,
+    interview_str_news_spectators_ger,
+    interview_str_news_carnival_fre,
+    interview_str_news_big_blue_fre,
+    interview_str_news_lightning_fre,
+    interview_str_news_green_plant_fre,
+    interview_str_news_cosmo_elevator_fre,
+    interview_str_news_spectators_fre,
+    interview_str_news_carnival_spa,
+    interview_str_news_big_blue_spa,
+    interview_str_news_lightning_spa,
+    interview_str_news_green_plant_spa,
+    interview_str_news_cosmo_elevator_spa,
+    interview_str_news_spectators_spa,
+    interview_str_news_carnival_ita,
+    interview_str_news_big_blue_ita,
+    interview_str_news_lightning_ita,
+    interview_str_news_green_plant_ita,
+    interview_str_news_cosmo_elevator_ita,
+    interview_str_news_spectators_ita,
+    interview_str_news_carnival_jpn,
+    interview_str_news_big_blue_jpn,
+    interview_str_news_lightning_jpn,
+    interview_str_news_green_plant_jpn,
+    interview_str_news_cosmo_elevator_jpn,
+    interview_str_news_spectators_jpn
 };
 #endif
 #if VERSION != VERSION_PAL
-u8 *interview_news_texts_1[36] = {
-    (u8 *)&interview_str_news_carnival_eng,
-    (u8 *)&interview_str_news_big_blue_eng,
-    (u8 *)&interview_str_news_lightning_eng,
-    (u8 *)&interview_str_news_green_plant_eng,
-    (u8 *)&interview_str_news_cosmo_elevator_eng,
-    (u8 *)&interview_str_news_spectators_eng,
-    (u8 *)&interview_str_stub_ger,
-    (u8 *)&interview_str_stub_ger,
-    (u8 *)&interview_str_stub_ger,
-    (u8 *)&interview_str_stub_ger,
-    (u8 *)&interview_str_stub_ger,
-    (u8 *)&interview_str_stub_ger,
-    (u8 *)&interview_str_stub_fre,
-    (u8 *)&interview_str_stub_fre,
-    (u8 *)&interview_str_stub_fre,
-    (u8 *)&interview_str_stub_fre,
-    (u8 *)&interview_str_stub_fre,
-    (u8 *)&interview_str_stub_fre,
-    (u8 *)&interview_str_stub_spa,
-    (u8 *)&interview_str_stub_spa,
-    (u8 *)&interview_str_stub_spa,
-    (u8 *)&interview_str_stub_spa,
-    (u8 *)&interview_str_stub_spa,
-    (u8 *)&interview_str_stub_spa,
-    (u8 *)&interview_str_stub_ita,
-    (u8 *)&interview_str_stub_ita,
-    (u8 *)&interview_str_stub_ita,
-    (u8 *)&interview_str_stub_ita,
-    (u8 *)&interview_str_stub_ita,
-    (u8 *)&interview_str_stub_ita,
-    (u8 *)&interview_str_news_carnival_jpn,
-    (u8 *)&interview_str_news_big_blue_jpn,
-    (u8 *)&interview_str_news_lightning_jpn,
-    (u8 *)&interview_str_news_green_plant_jpn,
-    (u8 *)&interview_str_news_cosmo_elevator_jpn,
-    (u8 *)&interview_str_news_spectators_jpn
+char *interview_news_texts_1[36] = {
+    interview_str_news_carnival_eng,
+    interview_str_news_big_blue_eng,
+    interview_str_news_lightning_eng,
+    interview_str_news_green_plant_eng,
+    interview_str_news_cosmo_elevator_eng,
+    interview_str_news_spectators_eng,
+    interview_str_stub_ger,
+    interview_str_stub_ger,
+    interview_str_stub_ger,
+    interview_str_stub_ger,
+    interview_str_stub_ger,
+    interview_str_stub_ger,
+    interview_str_stub_fre,
+    interview_str_stub_fre,
+    interview_str_stub_fre,
+    interview_str_stub_fre,
+    interview_str_stub_fre,
+    interview_str_stub_fre,
+    interview_str_stub_spa,
+    interview_str_stub_spa,
+    interview_str_stub_spa,
+    interview_str_stub_spa,
+    interview_str_stub_spa,
+    interview_str_stub_spa,
+    interview_str_stub_ita,
+    interview_str_stub_ita,
+    interview_str_stub_ita,
+    interview_str_stub_ita,
+    interview_str_stub_ita,
+    interview_str_stub_ita,
+    interview_str_news_carnival_jpn,
+    interview_str_news_big_blue_jpn,
+    interview_str_news_lightning_jpn,
+    interview_str_news_green_plant_jpn,
+    interview_str_news_cosmo_elevator_jpn,
+    interview_str_news_spectators_jpn
 };
 #endif
 
@@ -90411,73 +90411,73 @@ char interview_str_news_best_grand_prix_jpn[68] = "\201EF-ZERO\216\300\215s\203v
     "\203\211\203\223\203v\203\212\202\276\202\301\202\275\201v\202\306\203R\203\201\203\223\203g\201"
     "B\000\000\000";
 
-u32 interview_str_news_space_dynamics_jpn[18] = { 0x81458358U, 0x8379815BU, 0x8358835FU, 0x83438369U, 0x837E834EU, 0x83588ED0U, 0x8141462DU, 0x5A45524FU, 0x837D8356U, 0x83939770U, 0x82CC9056U, 0x8C5E8347U, 0x83938357U, 0x83938A4AU, 0x94AD8C76U, 0x89E682F0U, 0x94AD955CU, 0x81420000U };
+char interview_str_news_space_dynamics_jpn[72] = "\201E\203X\203y\201[\203X\203_\203C\203i\203~\203N\203X\216\320\201AF-ZERO\203}\203V\203\223\227p\202\314\220V\214^\203G\203\223\203W\203\223\212J\224\255\214v\211\346\202\360\224\255\225\\\201B";
 #if VERSION == VERSION_PAL
-u8 *interview_news_texts_2[30] = {
-    (u8 *)&interview_str_news_aeropolis_computer_eng,
-    (u8 *)&interview_str_news_black_hole_eng,
-    (u8 *)&interview_str_news_galaxy_dog_eng,
-    (u8 *)&interview_str_news_best_grand_prix_eng,
-    (u8 *)&interview_str_news_space_dynamics_eng,
-    (u8 *)&interview_str_news_aeropolis_computer_ger,
-    (u8 *)&interview_str_news_black_hole_ger,
-    (u8 *)&interview_str_news_galaxy_dog_ger,
-    (u8 *)&interview_str_news_best_grand_prix_ger,
-    (u8 *)&interview_str_news_space_dynamics_ger,
-    (u8 *)&interview_str_news_aeropolis_computer_fre,
-    (u8 *)&interview_str_news_black_hole_fre,
-    (u8 *)&interview_str_news_galaxy_dog_fre,
-    (u8 *)&interview_str_news_best_grand_prix_fre,
-    (u8 *)&interview_str_news_space_dynamics_fre,
-    (u8 *)&interview_str_news_aeropolis_computer_spa,
-    (u8 *)&interview_str_news_black_hole_spa,
-    (u8 *)&interview_str_news_galaxy_dog_spa,
-    (u8 *)&interview_str_news_best_grand_prix_spa,
-    (u8 *)&interview_str_news_space_dynamics_spa,
-    (u8 *)&interview_str_news_aeropolis_computer_ita,
-    (u8 *)&interview_str_news_black_hole_ita,
-    (u8 *)&interview_str_news_galaxy_dog_ita,
-    (u8 *)&interview_str_news_best_grand_prix_ita,
-    (u8 *)&interview_str_news_space_dynamics_ita,
-    (u8 *)&interview_str_news_aeropolis_computer_jpn,
-    (u8 *)&interview_str_news_black_hole_jpn,
-    (u8 *)&interview_str_news_galaxy_dog_jpn,
-    (u8 *)&interview_str_news_best_grand_prix_jpn,
-    (u8 *)&interview_str_news_space_dynamics_jpn
+char *interview_news_texts_2[30] = {
+    interview_str_news_aeropolis_computer_eng,
+    interview_str_news_black_hole_eng,
+    interview_str_news_galaxy_dog_eng,
+    interview_str_news_best_grand_prix_eng,
+    interview_str_news_space_dynamics_eng,
+    interview_str_news_aeropolis_computer_ger,
+    interview_str_news_black_hole_ger,
+    interview_str_news_galaxy_dog_ger,
+    interview_str_news_best_grand_prix_ger,
+    interview_str_news_space_dynamics_ger,
+    interview_str_news_aeropolis_computer_fre,
+    interview_str_news_black_hole_fre,
+    interview_str_news_galaxy_dog_fre,
+    interview_str_news_best_grand_prix_fre,
+    interview_str_news_space_dynamics_fre,
+    interview_str_news_aeropolis_computer_spa,
+    interview_str_news_black_hole_spa,
+    interview_str_news_galaxy_dog_spa,
+    interview_str_news_best_grand_prix_spa,
+    interview_str_news_space_dynamics_spa,
+    interview_str_news_aeropolis_computer_ita,
+    interview_str_news_black_hole_ita,
+    interview_str_news_galaxy_dog_ita,
+    interview_str_news_best_grand_prix_ita,
+    interview_str_news_space_dynamics_ita,
+    interview_str_news_aeropolis_computer_jpn,
+    interview_str_news_black_hole_jpn,
+    interview_str_news_galaxy_dog_jpn,
+    interview_str_news_best_grand_prix_jpn,
+    interview_str_news_space_dynamics_jpn
 };
 #endif
 #if VERSION != VERSION_PAL
-u8 *interview_news_texts_2[30] = {
-    (u8 *)&interview_str_news_aeropolis_computer_eng,
-    (u8 *)&interview_str_news_black_hole_eng,
-    (u8 *)&interview_str_news_galaxy_dog_eng,
-    (u8 *)&interview_str_news_best_grand_prix_eng,
-    (u8 *)&interview_str_news_space_dynamics_eng,
-    (u8 *)&interview_str_stub_ger,
-    (u8 *)&interview_str_stub_ger,
-    (u8 *)&interview_str_stub_ger,
-    (u8 *)&interview_str_stub_ger,
-    (u8 *)&interview_str_stub_ger,
-    (u8 *)&interview_str_stub_fre,
-    (u8 *)&interview_str_stub_fre,
-    (u8 *)&interview_str_stub_fre,
-    (u8 *)&interview_str_stub_fre,
-    (u8 *)&interview_str_stub_fre,
-    (u8 *)&interview_str_stub_spa,
-    (u8 *)&interview_str_stub_spa,
-    (u8 *)&interview_str_stub_spa,
-    (u8 *)&interview_str_stub_spa,
-    (u8 *)&interview_str_stub_spa,
-    (u8 *)&interview_str_stub_ita,
-    (u8 *)&interview_str_stub_ita,
-    (u8 *)&interview_str_stub_ita,
-    (u8 *)&interview_str_stub_ita,
-    (u8 *)&interview_str_stub_ita,
-    (u8 *)&interview_str_news_aeropolis_computer_jpn,
-    (u8 *)&interview_str_news_black_hole_jpn,
-    (u8 *)&interview_str_news_galaxy_dog_jpn,
-    (u8 *)&interview_str_news_best_grand_prix_jpn,
-    (u8 *)&interview_str_news_space_dynamics_jpn
+char *interview_news_texts_2[30] = {
+    interview_str_news_aeropolis_computer_eng,
+    interview_str_news_black_hole_eng,
+    interview_str_news_galaxy_dog_eng,
+    interview_str_news_best_grand_prix_eng,
+    interview_str_news_space_dynamics_eng,
+    interview_str_stub_ger,
+    interview_str_stub_ger,
+    interview_str_stub_ger,
+    interview_str_stub_ger,
+    interview_str_stub_ger,
+    interview_str_stub_fre,
+    interview_str_stub_fre,
+    interview_str_stub_fre,
+    interview_str_stub_fre,
+    interview_str_stub_fre,
+    interview_str_stub_spa,
+    interview_str_stub_spa,
+    interview_str_stub_spa,
+    interview_str_stub_spa,
+    interview_str_stub_spa,
+    interview_str_stub_ita,
+    interview_str_stub_ita,
+    interview_str_stub_ita,
+    interview_str_stub_ita,
+    interview_str_stub_ita,
+    interview_str_news_aeropolis_computer_jpn,
+    interview_str_news_black_hole_jpn,
+    interview_str_news_galaxy_dog_jpn,
+    interview_str_news_best_grand_prix_jpn,
+    interview_str_news_space_dynamics_jpn
 };
 #endif
 
@@ -90529,73 +90529,73 @@ char interview_str_news_sand_ocean_show_jpn[68] = "\201E\203h\203L\203\205\203\2
     "SAND OCEAN\213I\215s\201v\201A\215\241\226\35110\216\236\202\251\202\347\225\372\221\227\201B"
     "\000";
 
-u32 interview_str_news_viewer_rating_jpn[13] = { 0x8145462DU, 0x5A45524FU, 0x834F8389U, 0x83938376U, 0x838A82CCU, 0x8F758AD4U, 0x8DC58D82U, 0x8E8B92AEU, 0x97A68141U, 0x39338193U, 0x82F08B4CU, 0x985E8142U, 0x00000000U };
+char interview_str_news_viewer_rating_jpn[52] = "\201EF-ZERO\203O\203\211\203\223\203v\203\212\202\314\217u\212\324\215\305\215\202\216\213\222\256\227\246\201A93\201\223\202\360\213L\230^\201B";
 #if VERSION == VERSION_PAL
-u8 *interview_news_texts_3[30] = {
-    (u8 *)&interview_str_news_bloody_chain_eng,
-    (u8 *)&interview_str_news_kate_album_eng,
-    (u8 *)&interview_str_news_jack_book_eng,
-    (u8 *)&interview_str_news_sand_ocean_show_eng,
-    (u8 *)&interview_str_news_viewer_rating_eng,
-    (u8 *)&interview_str_news_bloody_chain_ger,
-    (u8 *)&interview_str_news_kate_album_ger,
-    (u8 *)&interview_str_news_jack_book_ger,
-    (u8 *)&interview_str_news_sand_ocean_show_ger,
-    (u8 *)&interview_str_news_viewer_rating_ger,
-    (u8 *)&interview_str_news_bloody_chain_fre,
-    (u8 *)&interview_str_news_kate_album_fre,
-    (u8 *)&interview_str_news_jack_book_fre,
-    (u8 *)&interview_str_news_sand_ocean_show_fre,
-    (u8 *)&interview_str_news_viewer_rating_fre,
-    (u8 *)&interview_str_news_bloody_chain_spa,
-    (u8 *)&interview_str_news_kate_album_spa,
-    (u8 *)&interview_str_news_jack_book_spa,
-    (u8 *)&interview_str_news_sand_ocean_show_spa,
-    (u8 *)&interview_str_news_viewer_rating_spa,
-    (u8 *)&interview_str_news_bloody_chain_ita,
-    (u8 *)&interview_str_news_kate_album_ita,
-    (u8 *)&interview_str_news_jack_book_ita,
-    (u8 *)&interview_str_news_sand_ocean_show_ita,
-    (u8 *)&interview_str_news_viewer_rating_ita,
-    (u8 *)&interview_str_news_bloody_chain_jpn,
-    (u8 *)&interview_str_news_kate_album_jpn,
-    (u8 *)&interview_str_news_jack_book_jpn,
-    (u8 *)&interview_str_news_sand_ocean_show_jpn,
-    (u8 *)&interview_str_news_viewer_rating_jpn
+char *interview_news_texts_3[30] = {
+    interview_str_news_bloody_chain_eng,
+    interview_str_news_kate_album_eng,
+    interview_str_news_jack_book_eng,
+    interview_str_news_sand_ocean_show_eng,
+    interview_str_news_viewer_rating_eng,
+    interview_str_news_bloody_chain_ger,
+    interview_str_news_kate_album_ger,
+    interview_str_news_jack_book_ger,
+    interview_str_news_sand_ocean_show_ger,
+    interview_str_news_viewer_rating_ger,
+    interview_str_news_bloody_chain_fre,
+    interview_str_news_kate_album_fre,
+    interview_str_news_jack_book_fre,
+    interview_str_news_sand_ocean_show_fre,
+    interview_str_news_viewer_rating_fre,
+    interview_str_news_bloody_chain_spa,
+    interview_str_news_kate_album_spa,
+    interview_str_news_jack_book_spa,
+    interview_str_news_sand_ocean_show_spa,
+    interview_str_news_viewer_rating_spa,
+    interview_str_news_bloody_chain_ita,
+    interview_str_news_kate_album_ita,
+    interview_str_news_jack_book_ita,
+    interview_str_news_sand_ocean_show_ita,
+    interview_str_news_viewer_rating_ita,
+    interview_str_news_bloody_chain_jpn,
+    interview_str_news_kate_album_jpn,
+    interview_str_news_jack_book_jpn,
+    interview_str_news_sand_ocean_show_jpn,
+    interview_str_news_viewer_rating_jpn
 };
 #endif
 #if VERSION != VERSION_PAL
-u8 *interview_news_texts_3[30] = {
-    (u8 *)&interview_str_news_bloody_chain_eng,
-    (u8 *)&interview_str_news_kate_album_eng,
-    (u8 *)&interview_str_news_jack_book_eng,
-    (u8 *)&interview_str_news_sand_ocean_show_eng,
-    (u8 *)&interview_str_news_viewer_rating_eng,
-    (u8 *)&interview_str_stub_ger,
-    (u8 *)&interview_str_stub_ger,
-    (u8 *)&interview_str_stub_ger,
-    (u8 *)&interview_str_stub_ger,
-    (u8 *)&interview_str_stub_ger,
-    (u8 *)&interview_str_stub_fre,
-    (u8 *)&interview_str_stub_fre,
-    (u8 *)&interview_str_stub_fre,
-    (u8 *)&interview_str_stub_fre,
-    (u8 *)&interview_str_stub_fre,
-    (u8 *)&interview_str_stub_spa,
-    (u8 *)&interview_str_stub_spa,
-    (u8 *)&interview_str_stub_spa,
-    (u8 *)&interview_str_stub_spa,
-    (u8 *)&interview_str_stub_spa,
-    (u8 *)&interview_str_stub_ita,
-    (u8 *)&interview_str_stub_ita,
-    (u8 *)&interview_str_stub_ita,
-    (u8 *)&interview_str_stub_ita,
-    (u8 *)&interview_str_stub_ita,
-    (u8 *)&interview_str_news_bloody_chain_jpn,
-    (u8 *)&interview_str_news_kate_album_jpn,
-    (u8 *)&interview_str_news_jack_book_jpn,
-    (u8 *)&interview_str_news_sand_ocean_show_jpn,
-    (u8 *)&interview_str_news_viewer_rating_jpn
+char *interview_news_texts_3[30] = {
+    interview_str_news_bloody_chain_eng,
+    interview_str_news_kate_album_eng,
+    interview_str_news_jack_book_eng,
+    interview_str_news_sand_ocean_show_eng,
+    interview_str_news_viewer_rating_eng,
+    interview_str_stub_ger,
+    interview_str_stub_ger,
+    interview_str_stub_ger,
+    interview_str_stub_ger,
+    interview_str_stub_ger,
+    interview_str_stub_fre,
+    interview_str_stub_fre,
+    interview_str_stub_fre,
+    interview_str_stub_fre,
+    interview_str_stub_fre,
+    interview_str_stub_spa,
+    interview_str_stub_spa,
+    interview_str_stub_spa,
+    interview_str_stub_spa,
+    interview_str_stub_spa,
+    interview_str_stub_ita,
+    interview_str_stub_ita,
+    interview_str_stub_ita,
+    interview_str_stub_ita,
+    interview_str_stub_ita,
+    interview_str_news_bloody_chain_jpn,
+    interview_str_news_kate_album_jpn,
+    interview_str_news_jack_book_jpn,
+    interview_str_news_sand_ocean_show_jpn,
+    interview_str_news_viewer_rating_jpn
 };
 #endif
 
@@ -90624,7 +90624,9 @@ char interview_str_intro_spa_stub[27] = "\\p0\\t1\\l\\s1.0SPANISH TEST\n";
 char interview_str_intro_ita_stub[27] = "\\p0\\t1\\l\\s1.0ITALIAN TEST\n";
 #endif
 
-u32 interview_str_intro_expert_jpn[33] = { 0x5C70305CU, 0x74315C6CU, 0x5C73312EU, 0x3082B182U, 0xEA82A982U, 0xE7836083U, 0x83839383U, 0x73834983U, 0x9382C993U, 0xCB5B82C6U, 0x82C25D8CU, 0x825B82B0U, 0x82AB5D83U, 0x43839383U, 0x5E837283U, 0x85815B82U, 0xB782E982U, 0xBC81490AU, 0x5C70305CU, 0x74323130U, 0x5C6C5C73U, 0x312E3083U, 0x60838383U, 0x93837383U, 0x49839381U, 0x495C7432U, 0x36308343U, 0x8393835EU, 0x83728385U, 0x815B82A2U, 0x82A282A9U, 0x82C83F0AU, 0x00000000U };
+char interview_str_intro_expert_jpn[132] =
+    "\\p0\\t1\\l\\s1.0\202\261\202\352\202\251\202\347\203`\203\203\203\223\203s\203I\203\223\202\311\223\313[\202\306\202\302]\214\202[\202\260\202\253]\203C\203\223\203^\203r\203\205\201[\202\267\202\351\202\274\201I\n"
+    "\\p0\\t210\\l\\s1.0\203`\203\203\203\223\203s\203I\203\223\201I\\t260\203C\203\223\203^\203r\203\205\201[\202\242\202\242\202\251\202\310?\n";
 InterviewScript interview_intro_scripts_expert[6] = {
     IV_SCRIPT(interview_str_intro_expert_eng),
     IV_SCRIPT(VERSION_SELECT(interview_str_intro_ger_stub, interview_str_intro_expert_ger, interview_str_intro_ger_stub)),
@@ -90644,7 +90646,10 @@ char interview_str_intro_master_fre[175] = "\\p0\\t1\\l\\s0.8F-ZERO TV, le plais
 char interview_str_intro_master_spa[236] = "\\p0\\t1\\l\\s0.8F-ZERO TV, que os ha retransmitido toda la emoci\363n\nde la competici\363n carrera tras carrera,\n\\p0\\t240\\los presenta ahora una entrevista con la elite del \nGrand Prix.\\p0\\t400\\l\\s0.8Muy bien, me gustar\355a hacer una pregunta...\n";
 char interview_str_intro_master_ita[137] = "\\p0\\t1\\l\\s0.8Ecco un\201faltra intervista da F-ZERO TV, \nche vi ha mostrato tutte le corse pi\371 infuocate. \\p0\\t400\\l\\s0.8Via alle domande.\n";
 #endif
-u32 interview_str_intro_master_jpn[44] = { 0x5C70305CU, 0x74315C6CU, 0x5C73312EU, 0x30944D5BU, 0x82CB82C1U, 0x5D90ED5BU, 0x82B982F1U, 0x5D82F082U, 0xA891975BU, 0x82A882ADU, 0x5D82E882U, 0xB582C482U, 0xAB82BD46U, 0x2D5A4552U, 0x4F205456U, 0x81490A5CU, 0x70305C74U, 0x3236305CU, 0x6C5C7331U, 0x2E3082B1U, 0x82EA82A9U, 0x82E78360U, 0x83838393U, 0x83738349U, 0x839382C9U, 0x83438393U, 0x835E8372U, 0x8385815BU, 0x82B782E9U, 0x82BC8149U, 0x0A5C7030U, 0x5C743433U, 0x305C6C5CU, 0x73312E30U, 0x82BB82EAU, 0x82B682E1U, 0x82A082B3U, 0x82C182BBU, 0x82AD95B7U, 0x5B82AB5DU, 0x82A282C4U, 0x82DD82E6U, 0x82A48149U, 0x0A000000U };
+char interview_str_intro_master_jpn[176] =
+    "\\p0\\t1\\l\\s1.0\224M[\202\313\202\301]\220\355[\202\271\202\361]\202\360\202\250\221\227[\202\250\202\255]\202\350\202\265\202\304\202\253\202\275F-ZERO TV\201I\n"
+    "\\p0\\t260\\l\\s1.0\202\261\202\352\202\251\202\347\203`\203\203\203\223\203s\203I\203\223\202\311\203C\203\223\203^\203r\203\205\201[\202\267\202\351\202\274\201I\n"
+    "\\p0\\t430\\l\\s1.0\202\273\202\352\202\266\202\341\202\240\202\263\202\301\202\273\202\255\225\267[\202\253]\202\242\202\304\202\335\202\346\202\244\201I\n";
 InterviewScript interview_intro_scripts_master[6] = {
     IV_SCRIPT(interview_str_intro_master_eng),
     IV_SCRIPT(VERSION_SELECT(interview_str_intro_ger_stub, interview_str_intro_master_ger, interview_str_intro_ger_stub)),
@@ -90699,7 +90704,9 @@ char interview_str_intro_expert_master_fear_fre[175] = "\\p0\\t1\\l\\s0.8A pr\35
 char interview_str_intro_expert_master_fear_spa[158] = "\\p0\\t1\\l\\s0.8A continuaci\363n, en F-ZERO TV arriesgaremos nuestras \nvidas para entrevistar al campe\363n.\\p0\\t360\\l\\s0.8Campe\363n,\\t460 \277podr\355amos preguntarte algo\077";
 char interview_str_intro_expert_master_fear_ita[137] = "\\p0\\t1\\l\\s0.8Su F-ZERO TV, stiamo rischiando la vita per intervistare \nil campione.\\p0\\t360\\l\\s0.8Campione,\\t460 hai un minuto per noi\077\n";
 #endif
-u32 interview_str_intro_expert_master_fear_jpn[37] = { 0x5C70305CU, 0x74315C6CU, 0x5C73312EU, 0x30462D5AU, 0x45524F20U, 0x545682AAU, 0x96BD5B82U, 0xA282CC82U, 0xBF5D82AAU, 0x82AF82CCU, 0x83438393U, 0x835E8372U, 0x8385815BU, 0x82F082A8U, 0x91975B82U, 0xA882AD5DU, 0x82E882B7U, 0x82E982BCU, 0x0A5C7030U, 0x5C743430U, 0x305C6C5CU, 0x73312E30U, 0x83608383U, 0x83938373U, 0x83498393U, 0x82B782DCU, 0x82C882A2U, 0x82AF82C7U, 0x5C743436U, 0x30834381U, 0x41834383U, 0x93835E83U, 0x72838581U, 0x5B82A282U, 0xA282A982U, 0xC881630AU, 0x00000000U };
+char interview_str_intro_expert_master_fear_jpn[148] =
+    "\\p0\\t1\\l\\s1.0F-ZERO TV\202\252\226\275[\202\242\202\314\202\277]\202\252\202\257\202\314\203C\203\223\203^\203r\203\205\201[\202\360\202\250\221\227[\202\250\202\255]\202\350\202\267\202\351\202\274\n"
+    "\\p0\\t400\\l\\s1.0\203`\203\203\203\223\203s\203I\203\223\202\267\202\334\202\310\202\242\202\257\202\307\\t460\203C\201A\203C\203\223\203^\203r\203\205\201[\202\242\202\242\202\251\202\310\201c\n";
 InterviewScript interview_intro_scripts_expert_master_fear[6] = {
     IV_SCRIPT(interview_str_intro_expert_master_fear_eng),
     IV_SCRIPT(VERSION_SELECT(interview_str_intro_ger_stub, interview_str_intro_expert_master_fear_ger, interview_str_intro_ger_stub)),
@@ -90748,24 +90755,24 @@ char interview_str_question_14_jpn[16] = "14\224\324\226\332\202\314\216\277\226
 
 char interview_str_question_15_jpn[16] = "15\224\324\226\332\202\314\216\277\226\342\000\000\000";
 
-u32 interview_str_question_16_jpn[4] = { 0x313694D4U, 0x96DA82CCU, 0x8EBF96E2U, 0x00000000U };
-u8 *interview_default_question_texts[16] = {
-    (u8 *)&interview_str_question_01_congrats_win_jpn,
-    (u8 *)&interview_str_question_02_why_racer_jpn,
-    (u8 *)&interview_str_question_03_good_machine_jpn,
-    (u8 *)&interview_str_question_04_victory_secret_jpn,
-    (u8 *)&interview_str_question_05_message_rivals_jpn,
-    (u8 *)&interview_str_question_06_message_tv_jpn,
-    (u8 *)&interview_str_question_07_expert_win_jpn,
-    (u8 *)&interview_str_question_08_plans_jpn,
-    (u8 *)&interview_str_question_09_prize_money_jpn,
-    (u8 *)&interview_str_question_10_autograph_jpn,
-    (u8 *)&interview_str_question_11_jpn,
-    (u8 *)&interview_str_question_12_jpn,
-    (u8 *)&interview_str_question_13_jpn,
-    (u8 *)&interview_str_question_14_jpn,
-    (u8 *)&interview_str_question_15_jpn,
-    (u8 *)&interview_str_question_16_jpn
+char interview_str_question_16_jpn[16] = "16\224\324\226\332\202\314\216\277\226\342";
+char *interview_default_question_texts[16] = {
+    interview_str_question_01_congrats_win_jpn,
+    interview_str_question_02_why_racer_jpn,
+    interview_str_question_03_good_machine_jpn,
+    interview_str_question_04_victory_secret_jpn,
+    interview_str_question_05_message_rivals_jpn,
+    interview_str_question_06_message_tv_jpn,
+    interview_str_question_07_expert_win_jpn,
+    interview_str_question_08_plans_jpn,
+    interview_str_question_09_prize_money_jpn,
+    interview_str_question_10_autograph_jpn,
+    interview_str_question_11_jpn,
+    interview_str_question_12_jpn,
+    interview_str_question_13_jpn,
+    interview_str_question_14_jpn,
+    interview_str_question_15_jpn,
+    interview_str_question_16_jpn
 };
 
 #if VERSION != VERSION_JPN
@@ -90776,13 +90783,13 @@ char interview_str_congratulations_ger[13] = "GL\334CKWUNSCH!";
 char interview_str_congratulations_fre[16] = "F\351licitations!!";
 char interview_str_congratulations_spa[16] = "\241\241FELICIDADES!!";
 char interview_str_congratulations_ita[17] = "CONGRATULAZIONI!";
-u8 *interview_congratulations_texts[6] = {
-    (u8 *)&interview_str_congratulations_eng,
-    (u8 *)&interview_str_congratulations_ger,
-    (u8 *)&interview_str_congratulations_fre,
-    (u8 *)&interview_str_congratulations_spa,
-    (u8 *)&interview_str_congratulations_ita,
-    (u8 *)&interview_str_congratulations_eng
+char *interview_congratulations_texts[6] = {
+    interview_str_congratulations_eng,
+    interview_str_congratulations_ger,
+    interview_str_congratulations_fre,
+    interview_str_congratulations_spa,
+    interview_str_congratulations_ita,
+    interview_str_congratulations_eng
 };
 #endif
 #if VERSION != VERSION_PAL
@@ -90814,24 +90821,24 @@ char interview_str_you_got_ger[1] = "";
 char interview_str_you_got_fre[31] = "VOUS AVEZ TERMINE LA CATEGORIE";
 char interview_str_you_got_spa[21] = "\241TIENES LA CATEGOR\315A";
 char interview_str_you_got_ita[19] = "OTTENUTA CATEGORIA";
-u8 *interview_you_got_texts[6] = {
-    (u8 *)&interview_str_you_got_eng,
-    (u8 *)&interview_str_you_got_ger,
-    (u8 *)&interview_str_you_got_fre,
-    (u8 *)&interview_str_you_got_spa,
-    (u8 *)&interview_str_you_got_ita,
-    (u8 *)&interview_str_you_got_eng
+char *interview_you_got_texts[6] = {
+    interview_str_you_got_eng,
+    interview_str_you_got_ger,
+    interview_str_you_got_fre,
+    interview_str_you_got_spa,
+    interview_str_you_got_ita,
+    interview_str_you_got_eng
 };
 char interview_str_class_suffix_eng[8] = " CLASS!";
 char interview_str_class_suffix_ger[24] = "-KLASSE\nFREIGESCHALTET!";
 char interview_str_class_suffix_fre[2] = "!";
-u8 *interview_class_suffix_texts[6] = {
-    (u8 *)&interview_str_class_suffix_eng,
-    (u8 *)&interview_str_class_suffix_ger,
-    (u8 *)&interview_str_class_suffix_fre,
-    (u8 *)&interview_str_class_suffix_fre,
-    (u8 *)&interview_str_class_suffix_fre,
-    (u8 *)&interview_str_class_suffix_eng
+char *interview_class_suffix_texts[6] = {
+    interview_str_class_suffix_eng,
+    interview_str_class_suffix_ger,
+    interview_str_class_suffix_fre,
+    interview_str_class_suffix_fre,
+    interview_str_class_suffix_fre,
+    interview_str_class_suffix_eng
 };
 #endif
 #if VERSION != VERSION_PAL
@@ -91132,11 +91139,11 @@ char interview_str_motion_win_3rd[8] = "WIN_3RD";
 
 char interview_str_motion_win_4th[8] = "WIN_4TH";
 
-u8 *interview_place_motion_names[4] = {
-    (u8 *)&interview_str_motion_int_wait,
-    (u8 *)&interview_str_motion_win_2nd,
-    (u8 *)&interview_str_motion_win_3rd,
-    (u8 *)&interview_str_motion_win_4th
+char *interview_place_motion_names[4] = {
+    interview_str_motion_int_wait,
+    interview_str_motion_win_2nd,
+    interview_str_motion_win_3rd,
+    interview_str_motion_win_4th
 };
 
 char interview_str_motion_int_01[7] = "INT_01";
@@ -91171,23 +91178,23 @@ char interview_str_motion_int_15[7] = "INT_15";
 
 char interview_str_motion_int_16[7] = "INT_16";
 
-u8 *interview_question_motion_names[16] = {
-    (u8 *)&interview_str_motion_int_01,
-    (u8 *)&interview_str_motion_int_02,
-    (u8 *)&interview_str_motion_int_03,
-    (u8 *)&interview_str_motion_int_04,
-    (u8 *)&interview_str_motion_int_05,
-    (u8 *)&interview_str_motion_int_06,
-    (u8 *)&interview_str_motion_int_07,
-    (u8 *)&interview_str_motion_int_08,
-    (u8 *)&interview_str_motion_int_09,
-    (u8 *)&interview_str_motion_int_10,
-    (u8 *)&interview_str_motion_int_11,
-    (u8 *)&interview_str_motion_int_12,
-    (u8 *)&interview_str_motion_int_13,
-    (u8 *)&interview_str_motion_int_14,
-    (u8 *)&interview_str_motion_int_15,
-    (u8 *)&interview_str_motion_int_16
+char *interview_question_motion_names[16] = {
+    interview_str_motion_int_01,
+    interview_str_motion_int_02,
+    interview_str_motion_int_03,
+    interview_str_motion_int_04,
+    interview_str_motion_int_05,
+    interview_str_motion_int_06,
+    interview_str_motion_int_07,
+    interview_str_motion_int_08,
+    interview_str_motion_int_09,
+    interview_str_motion_int_10,
+    interview_str_motion_int_11,
+    interview_str_motion_int_12,
+    interview_str_motion_int_13,
+    interview_str_motion_int_14,
+    interview_str_motion_int_15,
+    interview_str_motion_int_16
 };
 
 #if VERSION == VERSION_JPN
@@ -91953,15 +91960,9 @@ char interview_str_submode_menu[5] = "menu";
 
 char interview_str_submode_interview[10] = "interview";
 
-InterviewSubmodeTable interview_submodes = {
-    (u8 *)&interview_str_submode_menu,
-    interview_menu_init,
-    interview_menu_main,
-    interview_menu_exit,
-    (u8 *)&interview_str_submode_interview,
-    interview_init,
-    interview_main,
-    interview_exit
+SubmodeEntry interview_submodes[2] = {
+    {interview_str_submode_menu, interview_menu_init, interview_menu_main, interview_menu_exit},
+    {interview_str_submode_interview, interview_init, interview_main, interview_exit},
 };
 
 /* interview.c .bss 0x000..0x370 in retail order */
@@ -92187,21 +92188,14 @@ const GXColor interview_question_color_initial = {0x80, 0x80, 0x80, 0x00};
 
 typedef void (*InterviewFunc)(void);
 
-typedef struct InterviewSubmodeEntry {
-    u32 name;
-    InterviewFunc func;
-    InterviewFunc submode_main;
-    InterviewFunc submode_exit;
-} InterviewSubmodeEntry;
-
 void interview_submode_init(void) {
-    InterviewSubmodeEntry *entry;
+    SubmodeEntry *entry;
 
-    entry = (InterviewSubmodeEntry *)&interview_submodes;
+    entry = interview_submodes;
     entry += mode_current_submode - SMD_INT_MENU;
-    rel_loader_submode_main = entry->submode_main;
-    rel_loader_submode_exit = entry->submode_exit;
-    entry->func();
+    rel_loader_submode_main = entry->main;
+    rel_loader_submode_exit = entry->exit;
+    entry->init();
 }
 
 void interview_setup_ending_movie(void) {
@@ -92962,7 +92956,7 @@ void interview_draw_question_menu(void) {
     text = "\216\277[\202\265\202\302]\226\342[\202\340\202\361]\202\360\221I[\202\246\202\347]\202\361\202\305\202\255\202\276\202\263\202\242";
 #else
     if (interview_language == LANGUAGE_JAPANESE) {
-        title_width = font_get_max_width((char *)interview_str_select_question_jpn);
+        title_width = font_get_max_width(interview_str_select_question_jpn);
         text = "\216\277[\202\265\202\302]\226\342[\202\340\202\361]\202\360\221I[\202\246\202\347]\202\361\202\305\202\255\202\276\202\263\202\242";
     } else {
         text = ((char **)interview_select_question_texts)[interview_language];
@@ -93006,7 +93000,7 @@ void interview_draw_question_menu(void) {
         }
 #endif
         if (record->question[0] == 0) {
-            text = ((char **)interview_default_question_texts)[n - 1];
+            text = interview_default_question_texts[n - 1];
         } else {
             for (p = record->question; *p != '<' && *p != 0; p++) {
             }
@@ -93440,7 +93434,7 @@ void interview_load_rob(s16 chara_id, s16 slot, s16 entry_index) {
     rob_load(obj, chara_id, 0x80000000, mask);
 
     if (entry_index == 0) {
-        rob_set_motion_by_name(obj, &obj->slots[ROB_BODY], ((char **)&interview_place_motion_names)[entry_index]);
+        rob_set_motion_by_name(obj, &obj->slots[ROB_BODY], interview_place_motion_names[entry_index]);
     } else {
         switch (interview_pilot_mike_types[interview_robs[0]->character]) {
         case 3:
@@ -94267,8 +94261,8 @@ void interview_update_script(void) {
     InterviewWork *obj;
     s16 i;
     s16 cue_frame;
-    u8 *text;
-    u8 *str;
+    char *text;
+    char *str;
     u8 *p;
     f32 blend_time;
 
@@ -94314,10 +94308,10 @@ void interview_update_script(void) {
             text = desc->cues[4].motion;
             break;
         }
-        if (*text == 0) {
-            str = ((u8 **)(&interview_question_motion_names))[obj->question];
+        if (*(u8 *)text == 0) {
+            str = interview_question_motion_names[obj->question];
         } else {
-            for (p = text; *p != '<' && *p != 0; p++) {
+            for (p = (u8 *)text; *p != '<' && *p != 0; p++) {
             }
             *p = 0;
             str = text;
@@ -94590,7 +94584,7 @@ void interview_chain_interviewer_motion(void *motion_name) {
     }
 }
 
-void interview_blend_pilot_to_motion(u8 *motion_name, u8 wait_after, f32 blend_time) {
+void interview_blend_pilot_to_motion(char *motion_name, u8 wait_after, f32 blend_time) {
     Rob *object = interview_robs[0];
     s16 car;
 
@@ -94599,9 +94593,9 @@ void interview_blend_pilot_to_motion(u8 *motion_name, u8 wait_after, f32 blend_t
 
     switch (sels_get_partner_num(car)) {
     case 2:
-        rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], (const char *)motion_name, blend_time);
-        rob_blend_to_motion_by_name(interview_robs[2], &interview_robs[2]->slots[ROB_BODY], (const char *)motion_name, blend_time);
-        rob_blend_to_motion_by_name(interview_robs[3], &interview_robs[3]->slots[ROB_BODY], (const char *)motion_name, blend_time);
+        rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], motion_name, blend_time);
+        rob_blend_to_motion_by_name(interview_robs[2], &interview_robs[2]->slots[ROB_BODY], motion_name, blend_time);
+        rob_blend_to_motion_by_name(interview_robs[3], &interview_robs[3]->slots[ROB_BODY], motion_name, blend_time);
         object->pos.x = 0.0f;
         object->pos.y = 0.0f;
         object->pos.z = 0.0f;
@@ -94619,8 +94613,8 @@ void interview_blend_pilot_to_motion(u8 *motion_name, u8 wait_after, f32 blend_t
         }
         break;
     case 1:
-        rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], (const char *)motion_name, blend_time);
-        rob_blend_to_motion_by_name(interview_robs[2], &interview_robs[2]->slots[ROB_BODY], (const char *)motion_name, blend_time);
+        rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], motion_name, blend_time);
+        rob_blend_to_motion_by_name(interview_robs[2], &interview_robs[2]->slots[ROB_BODY], motion_name, blend_time);
         object->pos.x = 0.0f;
         object->pos.y = 0.0f;
         object->pos.z = 0.0f;
@@ -94632,7 +94626,7 @@ void interview_blend_pilot_to_motion(u8 *motion_name, u8 wait_after, f32 blend_t
         }
         break;
     case 0:
-        rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], (const char *)motion_name, blend_time);
+        rob_blend_to_motion_by_name(object, &object->slots[ROB_BODY], motion_name, blend_time);
         object->pos.x = 0.0f;
         object->pos.y = 0.0f;
         object->pos.z = 0.0f;

@@ -4250,9 +4250,9 @@ void effect_setup_hboard_plane_tev(void *distort_tex) {
 
     buf = boot_picture_image_ptr;
     GXGetViewportv(viewport);
-    w = (s32)(2[viewport]) >> 1;
-    h = (s32)(3[viewport]) >> 1;
-    gx_cache_set_tex_copy_src((s32)(0[viewport]), (s32)(1[viewport]), (s32)(2[viewport]), (s32)(3[viewport]));
+    w = (s32)viewport[2] >> 1;
+    h = (s32)viewport[3] >> 1;
+    gx_cache_set_tex_copy_src((s32)viewport[0], (s32)viewport[1], (s32)viewport[2], (s32)viewport[3]);
     gx_cache_set_tex_copy_dst(w, h, 4, 1);
     GXCopyTex(buf, 0);
     GXInitTexObj(&screen_tex, buf, w, h, 4, 0, 0, 0);
@@ -4266,12 +4266,12 @@ void effect_setup_hboard_plane_tev(void *distort_tex) {
     mathutil_mtxA_from_identity();
     {
         f32 hh = -0.5f;
-        f32 t = hh * 1[proj];
+        f32 t = hh * proj[1];
         hh = 0.5f;
         av_system_mathutil_data->mtxA[0][0] = t;
-        av_system_mathutil_data->mtxA[0][2] = hh + (hh * 2[proj]);
-        av_system_mathutil_data->mtxA[1][1] = hh * 3[proj];
-        av_system_mathutil_data->mtxA[1][2] = hh + (hh * 4[proj]);
+        av_system_mathutil_data->mtxA[0][2] = hh + (hh * proj[2]);
+        av_system_mathutil_data->mtxA[1][1] = hh * proj[3];
+        av_system_mathutil_data->mtxA[1][2] = hh + (hh * proj[4]);
     }
     mathutil_mtxA_to_mtx(mtx);
     mathutil_mtxA_pop();

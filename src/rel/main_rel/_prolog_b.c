@@ -31,9 +31,7 @@ const PadConfig pad_default_config = {
     0x0010, 0x0004, 0x0020, 0x8000, 0x00200000, 0x00100000, 0x80000000, 0x80000000, 0x00000800,
 };
 
-u8 main_replay_event_str_overtake[12] __attribute__((aligned(8))) = {
-    0x4FU, 0x56U, 0x45U, 0x52U, 0x54U, 0x41U, 0x4BU, 0x45U, 0x00U, 0x00U, 0x00U, 0x00U
-};
+char main_replay_event_str_overtake[12] __attribute__((aligned(8))) = "OVERTAKE";
 char main_replay_event_str_jump[5] __attribute__((aligned(4))) = "JUMP";
 char main_replay_event_str_enemyhit[9] __attribute__((aligned(4))) = "ENEMYHIT";
 char main_replay_event_str_wallhit[8] __attribute__((aligned(8))) = "WALLHIT";
@@ -41,18 +39,18 @@ char main_replay_event_str_sidebyside[11] __attribute__((aligned(8))) = "SIDEBYS
 char main_replay_event_str_start[6] __attribute__((aligned(4))) = "START";
 char main_replay_event_str_goal[5] __attribute__((aligned(4))) = "GOAL";
 struct {
-    u8 *names[8];
+    char *names[8];
     u32 pad[6];
 } main_replay_event_names __attribute__((aligned(8))) = {
     {
-    (u8 *)&main_replay_event_str_overtake,
-    (u8 *)&main_replay_event_str_jump,
-    (u8 *)&main_replay_event_str_enemyhit,
-    (u8 *)&main_replay_event_str_wallhit,
-    (u8 *)&main_replay_event_str_sidebyside,
-    (u8 *)&main_replay_event_str_start,
-    (u8 *)&main_replay_event_str_goal,
-    (u8 *)"LAP",
+    main_replay_event_str_overtake,
+    main_replay_event_str_jump,
+    main_replay_event_str_enemyhit,
+    main_replay_event_str_wallhit,
+    main_replay_event_str_sidebyside,
+    main_replay_event_str_start,
+    main_replay_event_str_goal,
+    "LAP",
     },
     {0},
 };

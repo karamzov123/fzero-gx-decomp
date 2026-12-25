@@ -1775,7 +1775,7 @@ void sprite_gradient_callback(const FontDrawPacket *packet, FontVertex *vertices
             obj == 0) {
             return;
         }
-        gx_cache_load_tex_obj((((u8 *)obj->textures + ((value & 0xff) << 5))), 1);
+        gx_cache_load_tex_obj(&obj->textures[value & 0xff], 1);
     }
     gx_cache_set_num_tex_gens(2);
     gx_cache_set_num_tev_stages(2);

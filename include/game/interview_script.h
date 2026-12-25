@@ -6,7 +6,7 @@
 /* One scripted line of the interview. The dlg/*_int.bin files hold arrays of these records too (interview_load_scripts). */
 typedef struct {
     s16 frame;
-    u8 motion[0x12];
+    char motion[0x12];
     f32 blend_time;
 } InterviewCue;
 typedef struct {

@@ -1290,7 +1290,6 @@ void hud_draw_rank_ac(int car_index, int x, int y) {
 void hud_draw_machine_stock(s32 car_index) {
     FontDrawPacket pat;
     s32 id;
-    s32 off;
     s32 i;
 
     id = game_get_machine_stock();
@@ -1310,9 +1309,9 @@ void hud_draw_machine_stock(s32 car_index) {
 
         pat = sprite_default_packet;
         pat.y = 432.0f;
-        for (i = 0, off = 0; i <= 1; i++, off += 0x16) {
+        for (i = 0; i <= 1; i++) {
             pat.image = digit_images[id / (s32)pow(10.0, i) % 10];
-            pat.x = 0x40 - off;
+            pat.x = 64 - 22 * i;
             sprite_draw_in_viewport(&pat);
             pat.image = HUD_IMAGE(0x9430);
             pat.z += 0.01f;

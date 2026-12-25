@@ -49,8 +49,8 @@
 #include "rel/main_rel/sound_api.h"
 
 typedef struct {
-    u32 head;
-    u8 *names[8];
+    char lap[4];
+    char *names[8];
     u32 tail[2];
 } BgCommonEventNames;
 
@@ -221,9 +221,7 @@ void spot_light_update_rot(SpotLight *light, u32 view_count_mask) {
 }
 
 /* bg_common.c .data 0x3F188..0x3F428 in retail order */
-u8 bg_common_str_overtake[0xC] __attribute__((aligned(8))) = {
-    0x4FU, 0x56U, 0x45U, 0x52U, 0x54U, 0x41U, 0x4BU, 0x45U, 0x00U, 0x00U, 0x00U, 0x00U
-};
+char bg_common_str_overtake[12] __attribute__((aligned(8))) = "OVERTAKE";
 char bg_common_str_jump[5] __attribute__((aligned(4))) = "JUMP";
 char bg_common_str_enemyhit[9] __attribute__((aligned(4))) = "ENEMYHIT";
 char bg_common_str_wallhit[8] __attribute__((aligned(8))) = "WALLHIT";
@@ -231,16 +229,16 @@ char bg_common_str_sidebyside[11] __attribute__((aligned(8))) = "SIDEBYSIDE";
 char bg_common_str_start[6] __attribute__((aligned(4))) = "START";
 char bg_common_str_goal[5] __attribute__((aligned(4))) = "GOAL";
 BgCommonEventNames bg_common_replay_event_names __attribute__((aligned(4))) = {
-    0x4C415000U,
+    "LAP",
     {
-    (u8 *)&bg_common_str_overtake,
-    (u8 *)&bg_common_str_jump,
-    (u8 *)&bg_common_str_enemyhit,
-    (u8 *)&bg_common_str_wallhit,
-    (u8 *)&bg_common_str_sidebyside,
-    (u8 *)&bg_common_str_start,
-    (u8 *)&bg_common_str_goal,
-    (u8 *)&bg_common_replay_event_names,
+    bg_common_str_overtake,
+    bg_common_str_jump,
+    bg_common_str_enemyhit,
+    bg_common_str_wallhit,
+    bg_common_str_sidebyside,
+    bg_common_str_start,
+    bg_common_str_goal,
+    bg_common_replay_event_names.lap,
     },
     { 0x00000003U, 0x00000000U },
 };

@@ -803,30 +803,20 @@ void accessory_free_for_rob(Rob *rob) {
 
 void accessory_free(Accessory *acc) {
     AvModel *model;
-    intptr_t vertex_address;
-    s32 source_offset;
-    s32 vertex_index;
-    u8 *source_address;
+    u32 *vertex_count;
+    ModelVertex *vertices;
+    s32 i;
     Vec3 *positions;
     AccessoryNode *nodes;
     AccessoryLink *links;
     AccessoryNode *nodes2;
-    void * vertex_count_ptr;
-    intptr_t vertex_base;
     if (acc != NULL) {
         model = acc->model;
         if (model != NULL) {
-            vertex_count_ptr = av_disp_get_effective_header(model);
-            vertex_base = (intptr_t)av_disp_get_effective_vertices(model);
-            vertex_address = vertex_base;
-            vertex_index = 0;
-            source_offset = 0;
-            while (vertex_index < *(u32 *)(vertex_count_ptr)) {
-                vertex_index++;
-                source_address = (u8 *)acc->rest_vertices + source_offset;
-                *(Vec3 *)vertex_address = *(Vec3 *)source_address;
-                source_offset += 12;
-                vertex_address += 64;
+            vertex_count = av_disp_get_effective_header(model);
+            vertices = av_disp_get_effective_vertices(model);
+            for (i = 0; i < *vertex_count; i++) {
+                vertices[i].pos = acc->rest_vertices[i];
             }
         }
     }

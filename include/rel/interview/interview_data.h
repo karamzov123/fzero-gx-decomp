@@ -1,6 +1,7 @@
 #ifndef REL_INTERVIEW_DATA_H
 #define REL_INTERVIEW_DATA_H
 
+#include "game/mode.h"
 #include "types.h"
 #include "rel/interview/camera_track.h"
 
@@ -25,23 +26,13 @@ typedef struct {
     s32 fade_out_frame;
 } InterviewThresholds;
 
-typedef struct {
-    u8 *menu_name;
-    void (*at_4)(void);
-    void (*at_8)(void);
-    void (*at_C)(void);
-    u8 *interview_name;
-    void (*at_14)(void);
-    void (*at_18)(void);
-    void (*at_1C)(void);
-} InterviewSubmodeTable;
 
 extern InterviewThresholds interview_timeline;
-extern u8 *interview_place_motion_names[4];
-extern u8 *interview_question_motion_names[16];
+extern char *interview_place_motion_names[4];
+extern char *interview_question_motion_names[16];
 extern InterviewCameraMove *interview_camera_tracks[656];
 extern InterviewCameraMove interview_camera_opening[4];
 extern InterviewCameraMove interview_camera_closing[3];
-extern InterviewSubmodeTable interview_submodes;
+extern SubmodeEntry interview_submodes[2];
 
 #endif

@@ -3367,25 +3367,19 @@ static inline void ghost_read_aram(GhostData *buf, u32 addr, u32 len) {
 
 
 void ghost_read_selected(void) {
-    GhostData **entry;
-    u32 addr;
     GhostData *buffer;
     u32 i;
 
-    entry = ghost_records;
-    addr = 0xf24000;
     for (i = 0; i < ghost_loaded_count[0]; i++) {
-        if (*entry != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, *entry, "ghost.c", GHOST_LINE(0x12a7));
+        if (ghost_records[i] != NULL) {
+            alloc_free_to_heap(__OSCurrHeap, ghost_records[i], "ghost.c", GHOST_LINE(0x12a7));
         }
-        *entry = alloc_zeroed_from_heap(__OSCurrHeap, 0x3ec0, "ghost.c", GHOST_LINE(0x12a9));
-        ghost_read_aram(*entry, addr, 0x3ec0);
-        buffer = *entry;
+        ghost_records[i] = alloc_zeroed_from_heap(__OSCurrHeap, 0x3ec0, "ghost.c", GHOST_LINE(0x12a9));
+        ghost_read_aram(ghost_records[i], 0xf24000 + i * 0x3ec0, 0x3ec0);
+        buffer = ghost_records[i];
         OSReport("car_type1: %d\n", buffer->header.car);
         OSReport("name1: %s\n", buffer->header.name);
         OSReport("frame1: %d\n", buffer->header.frame_num);
-        entry++;
-        addr += 0x3ec0;
     }
 }
 

@@ -4754,7 +4754,7 @@ void coli_calc_mtxA_on_road(ColiProbe *obj, s32 point_only, Vec3 *out, f32 pos, 
     }
     if (point_only) {
         mtx = LC_MTXA;
-        psvec_set(out, 2[mtx][3], 1[mtx][3], 0[mtx][3]);
+        psvec_set(out, mtx[2][3], mtx[1][3], mtx[0][3]);
     }
 }
 

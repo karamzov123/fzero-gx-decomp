@@ -136,27 +136,16 @@ void sels_init_car_color_sets(void) {
 
 /* fzgx:begin sels_init_machine_config */
 void sels_init_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, s32 (*partner_events)[2], s32 *disp_event) {
-    s32 *rob_event;
+    s16 i;
     s16 view_num;
     u32 height;
-    s32 (*partner_event)[2];
-    s32 state_offset;
-    s16 i;
 
-    rob_event = rob_events;
-    partner_event = partner_events;
-    i = 0;
-    state_offset = 0;
-    while (i < 4) {
-        (*rob_event) = -1;
-        (*partner_event)[0] = -1;
-        (*partner_event)[1] = -1;
-        sels_clear_player_state((PlayerWait *)((u8 *)ctx->player_states + state_offset));
-        rob_event++;
-        partner_event++;
-        state_offset += sizeof(PlayerWait);
-        i += 1;
-            }
+    for (i = 0; i < 4; i++) {
+        rob_events[i] = -1;
+        partner_events[i][0] = -1;
+        partner_events[i][1] = -1;
+        sels_clear_player_state(&ctx->player_states[i]);
+    }
     if (!(race_select.flags & 0x80000000)) {
         view_num = 4;
         if (race_select.flags & 0x20000000) {
@@ -959,27 +948,13 @@ static inline void sels_set_partner_rob_events(s16 id, Rob *robs, s32 *handles, 
 void sels_load_player_robs(Rob *robs, Rob (*partners)[2], u32 mask, TaskManager *manager,
                  s32 *events, s32 (*childHandles)[2], s32 priority, u32 mask2,
                  s32 tracked, const char **names, u32 count) {
-    s32 slotOffset;
-    Rob *rob;
-    s32 *event;
-    Rob (*partner_rob)[2];
-    s32 (*partner_event)[2];
-    u32 level;
     u32 player_lod_mask;
     s16 player;
     s16 id;
     s32 chara_id;
-    slotOffset = 0;
-    rob = robs;
-    event = events;
-    partner_rob = partners;
-    partner_event = childHandles;
-    level = priority;
 
-    player = 0;
-
-    while (player < 4) {
-        id = ((MachineMenuSlot *)((u8 *)&race_select + slotOffset))->car;
+    for (player = 0; player < 4; player++) {
+        id = race_select.players[player].car;
         player_lod_mask = mask;
         if (id != -1) {
             if (id == 33 && mask > 0x10000000) {
@@ -990,24 +965,17 @@ void sels_load_player_robs(Rob *robs, Rob (*partners)[2], u32 mask, TaskManager 
             }
             chara_id = sels_get_car_chara_id(id);
             if (tracked) {
-                sels_rob_arc_alloc(chara_id, player_lod_mask, rob);
-                rob_load(rob, chara_id, player_lod_mask, mask2);
+                sels_rob_arc_alloc(chara_id, player_lod_mask, &robs[player]);
+                rob_load(&robs[player], chara_id, player_lod_mask, mask2);
             } else {
-                rob_load_without_arc(rob, chara_id, player_lod_mask, mask2);
+                rob_load_without_arc(&robs[player], chara_id, player_lod_mask, mask2);
             }
             event_set_manager(manager);
-            *event = event_set(robExec, RobExec, rob, level);
-            sels_load_partner_robs(id, *partner_rob, player_lod_mask, mask2, tracked);
-            sels_set_partner_rob_events(id, *partner_rob, *partner_event, level, manager);
-            sels_set_player_rob_motion(player, id, rob, *partner_rob, 0, names, 1);
+            events[player] = event_set(robExec, RobExec, &robs[player], priority);
+            sels_load_partner_robs(id, partners[player], player_lod_mask, mask2, tracked);
+            sels_set_partner_rob_events(id, partners[player], childHandles[player], priority, manager);
+            sels_set_player_rob_motion(player, id, &robs[player], partners[player], 0, names, 1);
         }
-
-        slotOffset += sizeof(MachineMenuSlot);
-        rob++;
-        event++;
-        partner_rob++;
-        partner_event++;
-        player++;
     }
 }
 /* fzgx:end sels_load_player_robs */

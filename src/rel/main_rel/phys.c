@@ -2554,8 +2554,8 @@ void phys_print_info(PhysObj *obj, s16 x, s16 y, Cb print) {
         fv = (f32 *)phys_get_obj_rot_ptr(obj);
         print("rot : ");
         print("%5.3f ", fv[0]);
-        print("%5.3f ", 1[fv]);
-        print("%5.3f\n", 2[fv]);
+        print("%5.3f ", fv[1]);
+        print("%5.3f\n", fv[2]);
         print("r   : %5.3f\n", phys_get_obj_radius(obj));
         fv = (f32 *)phys_get_obj_scale_ptr(obj);
         print("scl : ");

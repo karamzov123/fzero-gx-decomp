@@ -129,7 +129,6 @@ void motasglist_free(MotaList *list) {
     MotaKey *next_key_buffer;
     Skeleton *owned_skeleton;
     u16 list_flags;
-    s32 offset;
     MotaMotion *next_node;
     s32 i;
     MotaMotion *node;
@@ -137,8 +136,7 @@ void motasglist_free(MotaList *list) {
     list_flags = list->flags;
     if (list_flags & MOTA_ARRAY) {
         if (!(list_flags & MOTA_FILE)) {
-            offset = 0;
-            for (i = 0; i < list->motion_count; offset += 0x34, i += 1) {
+            for (i = 0; i < list->motion_count; i++) {
                 entry_key_ranges = list->motions[i].key_ranges;
                 if (entry_key_ranges != NULL) {
                     alloc_free_to_heap(__OSCurrHeap, entry_key_ranges, "motasglist.c", 0x123);
