@@ -505,8 +505,8 @@ void operation_race_setup(RaceState *race_state) {
     race->check_race_end = operation_race_check_end;
     race->race_start_init = operation_race_start;
     camera_set_type(0, 0);
-    race->flags |= 513;
-    race->flags |= 0x800000;
+    race->flags |= RACE_FLAG_SKIP_INTRO | RACE_FLAG_SKIP_COURSE_VIEW;
+    race->flags |= RACE_FLAG_RECORDED;
     operation_race_setup_cleared = 0;
     previous_heap = OSSetCurrentHeap(game_get_race_heap());
     bitmap_load(IMAGE_GROUP_RAC);
@@ -523,10 +523,10 @@ void license_card_race_setup(RaceState *race_state) {
     race->race_update_paused = operation_race_update_paused;
     race->check_race_end = operation_race_check_end;
     race->race_start_init = operation_race_start;
-    race->flags |= 513;
-    race->flags = (race->flags | 0x200000) | 256;
-    race->flags |= 32768;
-    race->flags |= 0x1000000;
+    race->flags |= RACE_FLAG_SKIP_INTRO | RACE_FLAG_SKIP_COURSE_VIEW;
+    race->flags = (race->flags | RACE_FLAG_NO_RULES) | 256;
+    race->flags |= RACE_FLAG_NO_RETIRE;
+    race->flags |= RACE_FLAG_NO_EFFECTS;
     operation_race_setup_cleared = 0;
     camera_set_type(1, 0);
     previous_heap = OSSetCurrentHeap(game_get_race_heap());

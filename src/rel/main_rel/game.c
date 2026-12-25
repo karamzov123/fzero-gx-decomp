@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/hud_flag.h"
 #include "game/image_id.h"
 #include "game/race_mode.h"
@@ -699,7 +700,7 @@ static void game_debug_scenario(s32 cup) {
 
 void dummy_count_up(void *context) {
     u32 *frame_count = context;
-    if (game_submode != SMD_GAME_RACE || (game_race_state.flags & 0x800)) {
+    if (game_submode != SMD_GAME_RACE || (game_race_state.flags & RACE_FLAG_IS_REPLAY)) {
         return;
     }
 #if VERSION != VERSION_JPN
@@ -781,7 +782,7 @@ uintptr_t replay_exit_gap(void) {
     uintptr_t result = fade_is_active();
     if ((intptr_t)result == 0) {
         game_next_submode = SMD_GAME_RACE_RESULT;
-        game_race_state.flags |= 0x1000;
+        game_race_state.flags |= RACE_FLAG_SHOW_RESULTS;
         game_view_end_timers[0] = 0;
         game_finished_port_mask |= 1;
         game_paused = 0;
@@ -1093,7 +1094,7 @@ void disp_fail_record(void *context) {
 
     count = 0;
     message = -1;
-    if (!(game_race_state.flags & 0x800000) || (replay_can_be_saved() != 0 && game_record_settings_changed == 0)) {
+    if (!(game_race_state.flags & RACE_FLAG_RECORDED) || (replay_can_be_saved() != 0 && game_record_settings_changed == 0)) {
         game_replay_fail_shown = 0;
     } else {
         if (game_fail_message_timer == 0) {
@@ -1455,7 +1456,7 @@ static void game_save_vs_result(void)
     GamePlayer *player;
     s32 idx;
 
-    if (game_race_state.flags & 0x00400000) {
+    if (game_race_state.flags & RACE_FLAG_RESULT_SAVED) {
         return;
     }
     game_calc_standings();
@@ -1473,7 +1474,7 @@ static void game_save_vs_result(void)
     game_race_result.player_count = game_race_state.player_count;
     game_race_result.flags |= 2;
     game_race_result.next_game_mode = game_race_state.next_game_mode;
-    game_race_state.flags |= 0x00400000;
+    game_race_state.flags |= RACE_FLAG_RESULT_SAVED;
     game_next_mode = 0xE;
 }
 
@@ -1485,7 +1486,7 @@ void game_save_race_result(s32 finished)
     RaceResultEntry *e;
     GamePlayer *player;
 
-    if (game_race_state.flags & 0x00400000) {
+    if (game_race_state.flags & RACE_FLAG_RESULT_SAVED) {
         return;
     }
     game_calc_standings();
@@ -1514,7 +1515,7 @@ void game_save_race_result(s32 finished)
     game_race_result.flags = 0;
     if (finished != 0) {
         game_race_result.next_game_mode = game_race_state.next_game_mode;
-        game_race_state.flags |= 0x00400000;
+        game_race_state.flags |= RACE_FLAG_RESULT_SAVED;
     }
 }
 
@@ -1534,7 +1535,7 @@ s32 game_update_finish_wait(void)
     s32 view_count;
 
     game_menu_cursor = -1;
-    if ((game_race_state.flags & 0x800800) == 0x800800) {
+    if ((game_race_state.flags & (RACE_FLAG_IS_REPLAY | RACE_FLAG_RECORDED)) == (RACE_FLAG_IS_REPLAY | RACE_FLAG_RECORDED)) {
         game_race_state.race_update_paused = 0;
         game_confirm_widget.flags &= 0xFE;
     }
@@ -1739,7 +1740,7 @@ void game_calc_pilot_points(GamePlayer *player, CarBody *racer) {
     s32 flag;
 
     val_e = player->race_places[game_race_state.race_index];
-    flag = racer->flags & 0x10000;
+    flag = racer->flags & BODY_FINISHED;
     rate = 1.0f + (0.25f * game_race_state.pilot_point_rate_level);
     player->total_time_points = 0;
 
@@ -1824,10 +1825,10 @@ void game_calc_pilot_points(GamePlayer *player, CarBody *racer) {
         }
 
         player->special_points = 0;
-        if ((racer->flags2 & 1) == 0) {
+        if ((racer->flags2 & BODY2_USED_PIT) == 0) {
             player->special_points += 1000;
         }
-        if ((racer->flags & 0x80) != 0) {
+        if ((racer->flags & BODY_ENERGY_OUT) != 0) {
             player->special_points += 500;
         }
         if (racer->kind >= 41) {
@@ -1894,7 +1895,7 @@ void game_record_racer_result(CarBody *racer) {
     } else {
         player->race_destroy_counts[st->race_index] = racer->destroy_count;
     }
-    if (!(racer->flags & 0x10000)) {
+    if (!(racer->flags & BODY_FINISHED)) {
         player->race_places[st->race_index] = 0xFE;
         if (game_race_state.mode != RACE_MODE_VS_BATTLE) {
             player->race_points[st->race_index] = 0;
@@ -1968,7 +1969,7 @@ s32 game_open_menu(u32 flags, u8 kind) {
     if (game_menu_cursor != -1) {
         return 0;
     }
-    if (kind == 0 && (game_race_state.flags & 0x800)) {
+    if (kind == 0 && (game_race_state.flags & RACE_FLAG_IS_REPLAY)) {
         game_init_menu_widget(&game_confirm_widget);
         game_confirm_widget.text = bg_win_translate_string(VERSION_SELECT("Quitting Replay. OK?", "Quitting Replay. OK?", "Exit replay"));
         game_confirm_widget.state = 2;
@@ -1978,7 +1979,7 @@ s32 game_open_menu(u32 flags, u8 kind) {
     if (game_race_state.machine_stock == 0 && game_race_state.mode == RACE_MODE_GRAND_PRIX) {
         flags &= ~0x28;
     }
-    if (game_race_state.flags & 0x04000000) {
+    if (game_race_state.flags & RACE_FLAG_PRACTICE) {
         flags &= ~0x180;
     }
     game_menu_item_mask = flags;
@@ -2497,13 +2498,13 @@ void car_status_check(void *context) {
     default:
         return;
     }
-    if (game_race_state.flags & 0x800) {
+    if (game_race_state.flags & RACE_FLAG_IS_REPLAY) {
         return;
     }
     sum = game_scene_work->race_min;
     sum += game_scene_work->race_sec;
     sum += game_scene_work->race_ms;
-    if (!(car->flags & 0x10000)) {
+    if (!(car->flags & BODY_FINISHED)) {
         car_get_machine_parameters(car->port, car->kind, &loc);
         if (game_racer_entrants[0] != NULL) {
             t = game_racer_entrants[0]->balance;
@@ -2644,7 +2645,7 @@ void game_init_stage(void)
     game_random_seed = rand15();
     game_going_next_stage = 0;
     game_going_to_settings = 0;
-    game_race_state.flags &= ~0x4000;
+    game_race_state.flags &= ~RACE_FLAG_COUNTDOWN;
     if (game_setup_callback != NULL) {
         game_setup_callback(&game_race_state);
     }
@@ -2702,7 +2703,7 @@ static inline void game_replay_release(void)
     TaskManager *manager;
 
     manager = event_get_manager();
-    if ((game_race_state.flags & 0x00800000) && replay_state.task != 0) {
+    if ((game_race_state.flags & RACE_FLAG_RECORDED) && replay_state.task != 0) {
         if (replay_is_recording() != 0) {
             replay_add_goal_events();
         }
@@ -2716,7 +2717,7 @@ static inline void game_replay_release(void)
         RumbleEnd();
         rumble_event_id = 0;
     }
-    if (game_race_state.flags & 0x00800000) {
+    if (game_race_state.flags & RACE_FLAG_RECORDED) {
         if (game_restart_is_replay != 0) {
             replay_set_mode(1);
         } else {
@@ -2890,10 +2891,10 @@ void GameRestart_gap(s32 is_replay)
     u32 flags;
 
     if (--game_gap_countdown_frames == 0) {
-        old = game_race_state.flags & 0x200;
-        game_race_state.flags |= 0x200;
-        skip_course_view = (game_race_state.flags & 0x201) != 0;
-        game_race_state.flags &= ~0x200;
+        old = game_race_state.flags & RACE_FLAG_SKIP_COURSE_VIEW;
+        game_race_state.flags |= RACE_FLAG_SKIP_COURSE_VIEW;
+        skip_course_view = (game_race_state.flags & (RACE_FLAG_SKIP_INTRO | RACE_FLAG_SKIP_COURSE_VIEW)) != 0;
+        game_race_state.flags &= ~RACE_FLAG_SKIP_COURSE_VIEW;
         game_race_state.flags |= old;
         game_next_submode = SMD_GAME_COURSE_VIEW + skip_course_view;
         game_replay_release();
@@ -3207,7 +3208,7 @@ void game_open_result_menu(void)
     s32 r;
 
     flags = 0x2028;
-    if (game_race_state.flags & 0x800000) {
+    if (game_race_state.flags & RACE_FLAG_RECORDED) {
         flags |= 0x180;
     }
     mode = game_race_state.mode;
@@ -3286,13 +3287,13 @@ void game_update_retired_racer(CarBody *racer, s32 port) {
     if (racer->camera_slot != -1) {
         mask = 1 << racer->camera_slot;
         cause = 0xFF;
-        if (racer->flags & 0x10000000) {
+        if (racer->flags & BODY_TIME_UP) {
             game_time_over_view_mask |= mask;
             cause = 2;
-        } else if (racer->flags & 0x80) {
+        } else if (racer->flags & BODY_ENERGY_OUT) {
             game_energy_out_view_mask |= mask;
             cause = 0;
-        } else if (racer->flags & 0x800) {
+        } else if (racer->flags & BODY_OUT_OF_COURSE) {
             game_course_out_view_mask |= mask;
             cause = 1;
         }
@@ -3316,7 +3317,7 @@ void game_update_retired_racer(CarBody *racer, s32 port) {
     }
     if (port != -1) {
         game_retired_port_mask |= 1 << port;
-        if (racer->flags2 & 0x10) {
+        if (racer->flags2 & BODY2_WRECKED) {
             if (++racer->retired_rumble_timer > 60) {
                 racer->retired_rumble_timer = 60;
                 game_rumble_off_port_mask |= 1 << port;
@@ -3324,7 +3325,7 @@ void game_update_retired_racer(CarBody *racer, s32 port) {
         }
     }
     if (racer->index < game_race_state.player_count) {
-        racer->flags |= 0x08000000;
+        racer->flags |= BODY_RETIRED;
     }
     game_record_racer_result(racer);
 }
@@ -3337,11 +3338,11 @@ int game_check_racer_retired(CarBody* obj) {
     f32 fv;
     s32 flags;
 
-    if (!(game_race_state.flags & 0x00008000)) {
+    if (!(game_race_state.flags & RACE_FLAG_NO_RETIRE)) {
         if (obj->flags & 0x08000000) {
             return 1;
         }
-        if (obj->flags2 & 0x00000010) {
+        if (obj->flags2 & BODY2_WRECKED) {
             return 1;
         }
         flags = obj->flags;
@@ -3365,7 +3366,7 @@ int game_check_racer_retired(CarBody* obj) {
         }
     }
 
-    if ((game_race_state.flags & 0x00040000) && game_race_state.time_limit_frames == 0) {
+    if ((game_race_state.flags & RACE_FLAG_TIME_LIMIT) && game_race_state.time_limit_frames == 0) {
         fv = obj->speed;
         if (game_time_limit_frame_counter < 0x12c) {
             lim = 1.0f;
@@ -3414,7 +3415,7 @@ void game_record_racer_lap(CarBody *racer, u32 port) {
     lap = progress->lap;
 
     if (racer->camera_slot != -1) {
-        if (lap == 1 && (game_race_state.flags & 0x10) == 0) {
+        if (lap == 1 && (game_race_state.flags & RACE_FLAG_BOOST_FROM_START) == 0) {
             game_result_show_boost(camera_slot, game_main_event_manager);
         }
         if (lap == (game_race_state.lap_count - 1) && game_race_state.mode != RACE_MODE_PRACTICE) {
@@ -3436,7 +3437,7 @@ void game_record_racer_lap(CarBody *racer, u32 port) {
     }
     if (game_race_state.race_frames <= 0x50000 + 0x6ff4) {
 #if VERSION != VERSION_JPN
-        if ((racer->flags & 0x08000000) != 0) {
+        if ((racer->flags & BODY_RETIRED) != 0) {
             total_time = 0;
         }
 #endif
@@ -3479,7 +3480,7 @@ static void game_goal_slot(CarBody *racer)
             } else {
                 game_view_end_timers[racer->camera_slot] = 480;
             }
-            if (!(racer->flags & 0x4000000)) {
+            if (!(racer->flags & BODY_CPU_CONTROL)) {
                 car_set_cpu_control(racer);
             }
             {
@@ -3508,7 +3509,7 @@ static void game_goal_slot(CarBody *racer)
 
 static void game_goal_flag(CarBody *racer)
 {
-    if (!(game_race_state.flags & 0x800)) {
+    if (!(game_race_state.flags & RACE_FLAG_IS_REPLAY)) {
         game_car_goal_flags[racer->index] = 1;
     }
 }
@@ -3523,11 +3524,11 @@ void game_update_racer(CarBody *racer) {
     ForceEffectCarState status;
 
     idx = racer->port;
-    if (idx != -1 && !(game_race_state.flags & 0x800)) {
+    if (idx != -1 && !(game_race_state.flags & RACE_FLAG_IS_REPLAY)) {
         status.flags = 0;
         status.engine_wave_index = racer->kind % 5;
         status.local_momentum_y = 0.0f;
-        a = (racer->flags & 0x400) &&
+        a = (racer->flags & BODY_RUNNING) &&
             !(game_rumble_off_port_mask & (1 << idx));
         b = 0;
         if (a) {
@@ -3543,7 +3544,7 @@ void game_update_racer(CarBody *racer) {
         }
 #endif
         if (VERSION_SELECT(c, c, b)) {
-            if (racer->flags & 0x8000) {
+            if (racer->flags & BODY_START_HOLD) {
                 status.flags |= FORCE_CAR_FULL_ENGINE;
             } else {
                 status.flags &= ~FORCE_CAR_FULL_ENGINE;
@@ -3553,24 +3554,24 @@ void game_update_racer(CarBody *racer) {
             status.lateral_force = racer->lateral_force;
             status.angular_momentum_y = racer->angular_momentum.y;
             status.engine_speed = racer->engine_speed;
-            if (racer->flags & 0x400040) {
+            if (racer->flags & (BODY_BOOST_PRESSED | BODY_ON_BOOST_PLATE)) {
                 status.flags |= FORCE_CAR_BOOSTED;
             }
-            if (racer->flags & 0x10) {
+            if (racer->flags & BODY_LANDED) {
                 status.flags |= FORCE_CAR_LANDED;
                 status.local_momentum_y = racer->local_momentum.y;
             }
-            if (racer->flags & 0x2800000) {
+            if (racer->flags & (BODY_HIT_WALL | BODY_HIT_CAR)) {
                 status.flags |= FORCE_CAR_HIT;
             }
-            if ((racer->surface_flags >> 29) & 1) {
+            if ((racer->surface_flags / SURFACE_DIRT) & 1) {
                 status.flags |= FORCE_CAR_ON_DIRT;
             }
-            if (racer->flags & 0x80) {
-                if (racer->flags & 0x40000000) {
+            if (racer->flags & BODY_ENERGY_OUT) {
+                if (racer->flags & BODY_CRASHED) {
                     status.flags |= FORCE_CAR_CRASHED;
                 }
-                if (!(racer->flags2 & 0x10) && racer->wreck_frames == 0xEF) {
+                if (!(racer->flags2 & BODY2_WRECKED) && racer->wreck_frames == 0xEF) {
                     status.flags |= FORCE_CAR_EXPLODED;
                 }
                 status.flags |= FORCE_CAR_WRECKED;
@@ -3580,19 +3581,19 @@ void game_update_racer(CarBody *racer) {
         }
         force_effect_set_car_state(racer->port, &status);
         force_effect_update(racer->port);
-        if (game_race_state.mode == RACE_MODE_TIME_ATTACK && !(racer->flags & 0x10000)) {
+        if (game_race_state.mode == RACE_MODE_TIME_ATTACK && !(racer->flags & BODY_FINISHED)) {
             if (!(game_energy_at_control < racer->energy) &&
                 100.0f == racer->energy && racer->boost_drain_timer != 0 &&
-                !(racer->surface_flags & 0x8000000)) {
-                racer->flags2 |= 0x40;
+                !(racer->surface_flags & SURFACE_PIT)) {
+                racer->flags2 |= BODY2_ENERGY_CHEAT;
             }
         }
     }
 
-    if (!(game_race_state.flags & 0x200000)) {
+    if (!(game_race_state.flags & RACE_FLAG_NO_RULES)) {
         s32 player = racer->port;
 
-        if (racer->flags & 0x10000) {
+        if (racer->flags & BODY_FINISHED) {
             game_goal_slot(racer);
             if (player != -1) {
                 u8 mask = 1 << player;
@@ -3604,13 +3605,13 @@ void game_update_racer(CarBody *racer) {
                 force_effect_reset(player);
             }
             game_goal_flag(racer);
-            racer->flags |= 1;
+            racer->flags |= BODY_CAN_RESTART;
             game_record_racer_result(racer);
         } else if (game_check_racer_retired(racer)) {
             game_update_retired_racer(racer, player);
         } else {
             CarProgress *info = racer->progress;
-            if (!(racer->flags & 0x8000200) && (game_race_state.flags & 0x40000)) {
+            if (!(racer->flags & (BODY_CPU | BODY_RETIRED)) && (game_race_state.flags & RACE_FLAG_TIME_LIMIT)) {
                 u32 n = car_get_time_extension_gate_count(racer->index);
                 u32 q;
                 u32 rem;
@@ -3635,7 +3636,7 @@ void game_update_racer(CarBody *racer) {
                     }
                 }
             }
-            if (racer->flags & 0x40000) {
+            if (racer->flags & BODY_LAP_DONE) {
                 game_record_racer_lap(racer, player);
             }
             if (racer->camera_slot != -1) {
@@ -3644,9 +3645,9 @@ void game_update_racer(CarBody *racer) {
             }
         }
 
-        if (game_race_state.mode == RACE_MODE_TIME_ATTACK && !(racer->flags & 0x10000)) {
+        if (game_race_state.mode == RACE_MODE_TIME_ATTACK && !(racer->flags & BODY_FINISHED)) {
 #if VERSION != VERSION_JPN
-            if (racer->flags2 & 0x40) {
+            if (racer->flags2 & BODY2_ENERGY_CHEAT) {
                 game_race_state.mode = RACE_MODE_NO_RECORD;
             }
 #endif
@@ -3654,7 +3655,7 @@ void game_update_racer(CarBody *racer) {
         }
         if (racer->port != -1 && game_race_state.mode == RACE_MODE_GRAND_PRIX) {
             u8 k = racer->destroy_count / 5;
-            if (!(game_race_state.flags & 0x800) && game_race_state.destroy_bonus_stocks == 0) {
+            if (!(game_race_state.flags & RACE_FLAG_IS_REPLAY) && game_race_state.destroy_bonus_stocks == 0) {
                 u8 d = k - game_race_state.destroy_bonus_stocks;
                 game_race_state.destroy_bonus_stocks = k;
                 game_race_state.machine_stock += d;
@@ -3663,7 +3664,7 @@ void game_update_racer(CarBody *racer) {
                 }
             }
         }
-        if (!(game_race_state.flags & 0x20)) {
+        if (!(game_race_state.flags & RACE_FLAG_NO_PROGRESS)) {
             u8 finished;
             u8 retired;
             RaceState *sub;
@@ -3714,63 +3715,63 @@ void game_control_racer(CarBody *body) {
     s32 freeze = 0;
     s16 kind, port;
     s16 i;
-    if (!(game_race_state.flags & 0x10) && body->progress->lap < 1)
-        body->flags &= ~0x40;
+    if (!(game_race_state.flags & RACE_FLAG_BOOST_FROM_START) && body->progress->lap < 1)
+        body->flags &= ~BODY_BOOST_PRESSED;
     if (game_race_state.control_racer)
         game_race_state.control_racer(&game_race_state, body);
     if (game_race_state.time_limit_frames)
-        body->flags &= ~0x10000000;
+        body->flags &= ~BODY_TIME_UP;
     if (game_race_state.mode == RACE_MODE_TIME_ATTACK) {
-        if (!(body->flags & 0x10000) && (body->energy > 100.0f || body->energy > game_energy_at_update))
-            body->flags2 |= 0x40;
+        if (!(body->flags & BODY_FINISHED) && (body->energy > 100.0f || body->energy > game_energy_at_update))
+            body->flags2 |= BODY2_ENERGY_CHEAT;
         game_energy_at_control = body->energy;
     }
-    if ((game_race_state.flags & 0x40000) && !game_race_state.time_limit_frames && !(body->flags & 0x200)) {
+    if ((game_race_state.flags & RACE_FLAG_TIME_LIMIT) && !game_race_state.time_limit_frames && !(body->flags & BODY_CPU)) {
         if (body->speed < 1.0f)
             body->steer = 0.0f;
         body->pitch = 0.0f;
         body->brake = 0.5f;
         body->slide = 0.0f;
         body->accel = 0.0f;
-        body->flags &= 0xfff7dfff;
-        body->flags &= 0xfffdfff7;
-        body->flags |= 0x10000000;
-    } else if ((game_race_state.flags & 0x80) && !(body->flags & 0x200)) {
+        body->flags &= ~(BODY_ACCEL_TAPPED | BODY_ENGINE_KICK);
+        body->flags &= ~(BODY_SPIN_ATTACK | BODY_SIDE_ATTACK);
+        body->flags |= BODY_TIME_UP;
+    } else if ((game_race_state.flags & RACE_FLAG_STOP_CARS) && !(body->flags & BODY_CPU)) {
         if (body->speed < 1.0f)
             body->steer = 0.0f;
         body->pitch = 0.0f;
         body->brake = 1.0f;
         body->slide = 0.0f;
         body->accel = 0.0f;
-        body->flags &= 0xfff7dfff;
-        body->flags &= 0xfffdfff7;
+        body->flags &= ~(BODY_ACCEL_TAPPED | BODY_ENGINE_KICK);
+        body->flags &= ~(BODY_SPIN_ATTACK | BODY_SIDE_ATTACK);
     } else if (game_submode <= SMD_GAME_RACE_START) {
         body->steer = 0.0f;
         body->pitch = 0.0f;
         body->slide = 0.0f;
-        if (game_race_state.flags & 0x100) {
+        if (game_race_state.flags & RACE_FLAG_ROLLING_START) {
             freeze = 1;
-            if (!(body->flags & 0x20000000))
+            if (!(body->flags & BODY_NOT_RANKED))
                 body->accel = 0.6f;
             body->brake = 0.0f;
-            body->flags &= 0xfff7dfbf;
-            body->flags &= 0xfffdfff7;
+            body->flags &= ~(BODY_BOOST_PRESSED | BODY_ACCEL_TAPPED | BODY_ENGINE_KICK);
+            body->flags &= ~(BODY_SPIN_ATTACK | BODY_SIDE_ATTACK);
         }
-    } else if (game_race_state.flags & 0x80000) {
+    } else if (game_race_state.flags & RACE_FLAG_SLOW_DOWN) {
         body->steer = 0.0f;
         body->pitch = 0.0f;
         body->brake = 0.3f;
         body->slide = 0.0f;
         body->accel = 0.0f;
-        body->flags &= 0xfff7dfff;
-        body->flags &= 0xfffdfff7;
+        body->flags &= ~(BODY_ACCEL_TAPPED | BODY_ENGINE_KICK);
+        body->flags &= ~(BODY_SPIN_ATTACK | BODY_SIDE_ATTACK);
     }
 #if VERSION != VERSION_JPN
-    if (game_race_state.mode == RACE_MODE_TIME_ATTACK && !(body->flags & 0x10000) && (body->flags2 & 0x40))
+    if (game_race_state.mode == RACE_MODE_TIME_ATTACK && !(body->flags & BODY_FINISHED) && (body->flags2 & BODY2_ENERGY_CHEAT))
         game_race_state.mode = RACE_MODE_NO_RECORD;
 #endif
     if (body->port != -1 && game_countdown_started && !body->controller_kind) {
-        if (game_race_state.flags & 0x800000) {
+        if (game_race_state.flags & RACE_FLAG_RECORDED) {
             if (!replay_is_playing()) {
                 body->controller_kind = pad_get_controller_kind(body->port);
                 replay_state.controller_kinds[body->index] = body->controller_kind;
@@ -3784,7 +3785,7 @@ void game_control_racer(CarBody *body) {
             pad_wheel_steering_on[body->index] = pad_wheel_steering_settings[body->index];
             body->controller_kind = pad_get_controller_kind(body->port);
         }
-    } else if (!(game_race_state.flags & 0x800) && game_countdown_started && body->port != -1) {
+    } else if (!(game_race_state.flags & RACE_FLAG_IS_REPLAY) && game_countdown_started && body->port != -1) {
         s8 controller_kind = pad_get_controller_kind(body->port);
         if (controller_kind && body->controller_kind != controller_kind) {
             game_record_settings_changed = 1;
@@ -3802,7 +3803,7 @@ void game_control_racer(CarBody *body) {
         }
     }
     car_get_machine_parameters(port, kind, &in);
-    if (freeze && !(body->flags & 0x4000000)) {
+    if (freeze && !(body->flags & BODY_CPU_CONTROL)) {
         body->accel_power = in.accel_power;
         body->top_speed_factor = in.top_speed_factor;
     } else {
@@ -3817,18 +3818,18 @@ void game_control_racer(CarBody *body) {
             car_phys_apply_balance(&in, v);
         }
     }
-    if (game_race_state.flags & 0x20000) {
+    if (game_race_state.flags & RACE_FLAG_HANDICAP) {
         CarProgress *progress = game_race_state.records[0];
-        if (!(body->flags & 0x4000200)) {
+        if (!(body->flags & (BODY_CPU | BODY_CPU_CONTROL))) {
             apply_handicap(&in, body, game_get_race_distance(progress) - game_get_race_distance(body->progress));
         }
     }
-    if (!(body->flags & 0x4000000) && !freeze)
+    if (!(body->flags & BODY_CPU_CONTROL) && !freeze)
         car_phys_set_params(body, &in);
-    if (game_race_state.flags & 0x8000)
-        body->flags |= 1;
+    if (game_race_state.flags & RACE_FLAG_NO_RETIRE)
+        body->flags |= BODY_CAN_RESTART;
     if (game_car_goal_flags[body->index] && game_submode == SMD_GAME_RACE_RESULT)
-        body->flags |= 1;
+        body->flags |= BODY_CAN_RESTART;
 }
 /* fzgx:end game_control_racer */
 
@@ -3869,7 +3870,7 @@ s32 game_check_race_end(RaceState *race) {
         limit = race->active_player_count;
         if (limit <= count) {
             if (game_view_end_timer_from_goal != 0) {
-                game_race_state.flags |= 0x10000;
+                game_race_state.flags |= RACE_FLAG_ENDED_BY_GOAL;
             }
             return 1;
         }
@@ -3892,7 +3893,7 @@ s32 game_check_race_end(RaceState *race) {
     }
 
     if ((flags & 0x04000000) == 0 && game_race_state.race_frames > 0x57030) {
-        game_race_state.flags |= 0x80000;
+        game_race_state.flags |= RACE_FLAG_SLOW_DOWN;
         return -1;
     }
     return 0;
@@ -3912,7 +3913,7 @@ static inline void game_reopen_menu(void) {
     if (game_menu_choice == -2) {
         return;
     }
-    game_race_state.flags |= 2;
+    game_race_state.flags |= RACE_FLAG_PAUSED;
     for (j = 13; j > 0; j--) {
         if (game_menu_choice & (1 << j)) {
             game_menu_cursor = j;
@@ -3958,7 +3959,7 @@ void game_update_pause_menu(void)
     if (game_menu_kind != 0) {
         return;
     }
-    if (!(game_race_state.flags & 0x800)) {
+    if (!(game_race_state.flags & RACE_FLAG_IS_REPLAY)) {
         game_pause_menu_open = 1;
     }
     code = -2;
@@ -3968,7 +3969,7 @@ void game_update_pause_menu(void)
     if (code == -2) {
         return;
     }
-    game_race_state.flags &= ~2;
+    game_race_state.flags &= ~RACE_FLAG_PAUSED;
     switch (code) {
     case 2:
         if (game_exit_requested != 0) {
@@ -4015,7 +4016,7 @@ void game_update_pause_menu(void)
         game_goal_view_mask |= 1;
         game_finished_port_mask |= 1;
         game_paused = 0;
-        game_race_state.flags |= 0x1000;
+        game_race_state.flags |= RACE_FLAG_SHOW_RESULTS;
         game_first_finished_camera_slot = 0;
         ghost_request_state(4);
         return;
@@ -4038,7 +4039,7 @@ void game_update_pause_menu(void)
     case 3:
         break;
     }
-    if ((game_race_state.flags & 0x00800000) && !(game_race_state.flags & 0x800)) {
+    if ((game_race_state.flags & RACE_FLAG_RECORDED) && !(game_race_state.flags & RACE_FLAG_IS_REPLAY)) {
         replay_resume();
     }
     game_paused = 0;
@@ -4054,14 +4055,14 @@ void start_countdown(void *context) {
     if (ghost_is_loading() != 0) {
         return;
     }
-    if (!(game_race_state.flags & 0x800) && game_menu_cursor != -1) {
+    if (!(game_race_state.flags & RACE_FLAG_IS_REPLAY) && game_menu_cursor != -1) {
         return;
     }
     if (--*timer != 0) {
         if (*timer > 60 && *timer < 240) {
             event_set_level_skip_mask(0);
-            game_race_state.flags |= 0x4000;
-            if (game_race_state.flags & 0x800000) {
+            game_race_state.flags |= RACE_FLAG_COUNTDOWN;
+            if (game_race_state.flags & RACE_FLAG_RECORDED) {
                 if (*timer == 239) {
                     replay_start();
                     game_countdown_started = 1;
@@ -4085,7 +4086,7 @@ void start_countdown(void *context) {
             event_remove(game_starter_disp_event);
         }
         game_starter_disp_event = -1;
-        if (game_race_state.flags & 0x10) {
+        if (game_race_state.flags & RACE_FLAG_BOOST_FROM_START) {
             for (i = 0; i < game_race_state.player_count; i++) {
                 s8 v = car_get_body(i)->camera_slot;
                 if (v != -1) {
@@ -4281,7 +4282,7 @@ void time_count_dec(void *context) {
     if (game_is_paused() == 0) {
         switch (game_submode) {
         case SMD_GAME_RACE:
-            if ((game_race_state.flags & 0x00000800) == 0) {
+            if ((game_race_state.flags & RACE_FLAG_IS_REPLAY) == 0) {
                 if (game_race_state.mode == RACE_MODE_TIME_ATTACK) {
                     u32 value = -(*count);
 
@@ -4420,7 +4421,7 @@ void game_init_race_objects(void) {
     effect_init();
     event_set_manager(game_main_event_manager);
     game_count_up_event = event_set("dummy_count_up", dummy_count_up, &game_race_state.dummy_frame_count, 13);
-    if (!(game_race_state.flags & 0x1000000)) {
+    if (!(game_race_state.flags & RACE_FLAG_NO_EFFECTS)) {
         event_set_manager(game_main_event_manager);
         event_set("Effect", Effect, 0, 11);
         event_set_manager(game_draw_event_manager);
@@ -4504,16 +4505,16 @@ void game_reset_race(void) {
     game_race_state.leader_laps_done = 0;
     game_race_state.second_laps_done = 0;
     game_race_state.course_map_mark_mask = 0;
-    game_race_state.flags &= 0xFFF7BF59;
+    game_race_state.flags &= ~(RACE_FLAG_PAUSED | RACE_FLAG_SUSPENDED | RACE_FLAG_NO_PROGRESS | RACE_FLAG_STOP_CARS | RACE_FLAG_COUNTDOWN | RACE_FLAG_SLOW_DOWN);
     game_result_reset();
     result_mode = 0;
-    if (!(game_race_state.flags & 0x800)) {
+    if (!(game_race_state.flags & RACE_FLAG_IS_REPLAY)) {
         game_init_race_standings();
     }
     for (i = 0; i < game_race_state.racer_count; i++) {
         game_race_state.rank_order[car_get_rank(i)] = i;
     }
-    if (!(game_race_state.flags & 0x800)) {
+    if (!(game_race_state.flags & RACE_FLAG_IS_REPLAY)) {
         for (i = 0; i < game_race_state.racer_count; i++) {
             game_car_goal_flags[i] = 0;
         }
@@ -4549,7 +4550,7 @@ void game_setup_race_start(void)
         face_get_heap();
     }
     rumble_event_id = 0;
-    if (game_race_state.flags & 0x00800000) {
+    if (game_race_state.flags & RACE_FLAG_RECORDED) {
         if (mode_current != MD_TITLE && mode_current != MD_REPLAY && replay_is_playing() == 0) {
             event_set_manager(game_main_event_manager);
             RumbleInit();
@@ -4560,20 +4561,20 @@ void game_setup_race_start(void)
         RumbleInit();
         rumble_event_id = event_set("RumbleMain", RumbleMain, 0, 0x1F);
     }
-    game_race_state.flags &= ~0x800;
-    if (game_race_state.flags & 0x00800000) {
+    game_race_state.flags &= ~RACE_FLAG_IS_REPLAY;
+    if (game_race_state.flags & RACE_FLAG_RECORDED) {
         if (replay_is_playing() != 0) {
-            game_race_state.flags |= 0x800;
+            game_race_state.flags |= RACE_FLAG_IS_REPLAY;
             if (mode_current == MD_REPLAY) {
                 game_first_finished_camera_slot = 0;
             }
             camera_set_type(1, game_first_finished_camera_slot);
         } else {
-            game_race_state.flags &= ~0x1800;
+            game_race_state.flags &= ~(RACE_FLAG_IS_REPLAY | RACE_FLAG_SHOW_RESULTS);
             game_ghost_too_big = 0;
         }
     } else {
-        game_race_state.flags &= ~0x1800;
+        game_race_state.flags &= ~(RACE_FLAG_IS_REPLAY | RACE_FLAG_SHOW_RESULTS);
     }
     event_set_manager(game_main_event_manager);
     car_reset_cpu_drivers();
@@ -4584,7 +4585,7 @@ void game_setup_race_start(void)
     } else {
         car_set_grid_race_state(NULL);
     }
-    if (!(game_race_state.flags & 0x100)) {
+    if (!(game_race_state.flags & RACE_FLAG_ROLLING_START)) {
         car_place_on_start_grid();
     } else {
         car_place_on_start_grid_at_speed(1000.0f);
@@ -4597,7 +4598,7 @@ void game_setup_race_start(void)
             return;
         }
     }
-    if (!(game_race_state.flags & 0x100)) {
+    if (!(game_race_state.flags & RACE_FLAG_ROLLING_START)) {
         car_set_all_start_hold();
     }
     game_reset_race();
@@ -4632,7 +4633,7 @@ void game_setup_race_start(void)
     game_scene_work->race_ms = 0;
     game_rumble_off_port_mask = 0;
     mode_set_draw_before_exit(1);
-    game_race_state.flags &= 0xFFF7BF59;
+    game_race_state.flags &= ~(RACE_FLAG_PAUSED | RACE_FLAG_SUSPENDED | RACE_FLAG_NO_PROGRESS | RACE_FLAG_STOP_CARS | RACE_FLAG_COUNTDOWN | RACE_FLAG_SLOW_DOWN);
     game_race_state.surviving_racer_count = game_race_state.racer_count;
     game_race_state.goal_racer_count = 0;
     game_race_state.goal_player_count = 0;
@@ -4646,9 +4647,9 @@ void game_setup_race_start(void)
     if (game_race_state.mode != RACE_MODE_GRAND_PRIX) {
         st->race_index = 0;
     }
-    if (!(game_race_state.flags & 1)) {
+    if (!(game_race_state.flags & RACE_FLAG_SKIP_INTRO)) {
         event_set_manager(game_main_event_manager);
-        if (!(game_race_state.flags & 0x100)) {
+        if (!(game_race_state.flags & RACE_FLAG_ROLLING_START)) {
             event_set_level_skip_mask(0x2C0);
         } else {
             event_set_level_skip_mask(0);
@@ -4792,18 +4793,18 @@ void game_init(void) {
     game_ended = 0;
     switch (game_race_mode) {
     case RACE_MODE_PRACTICE:
-        game_race_state.flags |= 0x04008050;
+        game_race_state.flags |= RACE_FLAG_BOOST_FROM_START | RACE_FLAG_ENDLESS | RACE_FLAG_NO_RETIRE | RACE_FLAG_PRACTICE;
         break;
     case 4:
-        game_race_state.flags |= 0x40;
+        game_race_state.flags |= RACE_FLAG_ENDLESS;
         break;
     case RACE_MODE_GRAND_PRIX:
     case RACE_MODE_TIME_ATTACK:
-        game_race_state.flags |= 0x00800000;
+        game_race_state.flags |= RACE_FLAG_RECORDED;
         break;
     }
     if (game_time_limit_set != 0) {
-        game_race_state.flags |= 0x40000;
+        game_race_state.flags |= RACE_FLAG_TIME_LIMIT;
     } else {
         game_race_state.time_limit_frames = 0;
         game_race_state.time_limit_table[1] = 0;
@@ -4818,9 +4819,9 @@ void game_init(void) {
     game_standings_reset_enabled = 1;
     game_race_state.flags |= game_start_flags;
     if (mode_current_submode == SMD_TITLE_CARD) {
-        game_race_state.flags |= 0x01000000;
+        game_race_state.flags |= RACE_FLAG_NO_EFFECTS;
     }
-    if ((game_race_state.flags & 0x00800000) && game_player_car_count != 0 &&
+    if ((game_race_state.flags & RACE_FLAG_RECORDED) && game_player_car_count != 0 &&
         game_race_mode != RACE_MODE_STORY) {
         replay_alloc(game_player_car_count, game_menu_ports);
         if (mode_current == MD_REPLAY || mode_current_submode == SMD_TITLE_OPERATION) {
@@ -4834,14 +4835,14 @@ void game_init(void) {
     av_file_change_dir("game");
     av_file_change_dir("..");
     if (game_is_hosted == 0) {
-        game_race_state.flags |= 0x100000;
+        game_race_state.flags |= RACE_FLAG_SOUND;
     }
     game_race_state.flags &= game_start_flags_keep_mask;
     game_init_race_objects();
     /* first phase request: 0x28 race start or 0x27 course view, else 0x25 course intro */
     if (game_race_state.player_count == 0 || game_race_mode != RACE_MODE_GRAND_PRIX) {
         game_init_stage();
-        if (game_race_state.flags & 0x201) {
+        if (game_race_state.flags & (RACE_FLAG_SKIP_INTRO | RACE_FLAG_SKIP_COURSE_VIEW)) {
             game_next_submode = SMD_GAME_RACE_START;
         } else {
             game_next_submode = SMD_GAME_COURSE_VIEW;
@@ -4905,15 +4906,15 @@ static inline s32 game_can_open_menu(void)
         return 0;
     }
 #if VERSION != VERSION_JPN
-    if (game_race_state.flags & 0x08000000) {
+    if (game_race_state.flags & RACE_FLAG_NO_PAUSE) {
         return 0;
     }
 #endif
-    if ((game_race_state.flags & 0x800) && game_submode <= SMD_GAME_RACE_START) {
+    if ((game_race_state.flags & RACE_FLAG_IS_REPLAY) && game_submode <= SMD_GAME_RACE_START) {
         return 0;
     }
     if (game_is_start_pressed() == 0) {
-        if (game_race_state.flags & 0x400) {
+        if (game_race_state.flags & RACE_FLAG_A_PAUSES) {
             if (game_is_a_pressed() == 0) {
                 return 0;
             }
@@ -4950,7 +4951,7 @@ static inline u32 game_get_pause_menu_items(void)
     f = 0x2029;
     switch (game_race_state.mode) {
     case RACE_MODE_GRAND_PRIX:
-        if (game_race_state.flags & 0x1000) {
+        if (game_race_state.flags & RACE_FLAG_SHOW_RESULTS) {
             if (game_race_state.race_index < 4) {
                 f |= 4;
             } else {
@@ -4968,7 +4969,7 @@ static inline u32 game_get_pause_menu_items(void)
         f |= 0x40;
         break;
     }
-    if (game_race_state.flags & 0x00800000) {
+    if (game_race_state.flags & RACE_FLAG_RECORDED) {
         f |= 0x180;
     }
     return f;
@@ -5029,19 +5030,19 @@ void game_mode_main(void)
         }
         if (ghost_is_saving() == 0 && rep_memcard_is_busy() == 0) {
             if (game_reopen_pause_menu != 0) {
-                if (game_race_state.flags & 0x00800000) {
+                if (game_race_state.flags & RACE_FLAG_RECORDED) {
                     replay_resume();
                 }
                 game_reopen_pause_menu = 0;
                 game_pause_menu_open = 1;
             } else if (game_step_blocks_pause_menu == 0) {
                 game_update_pause_menu();
-            } else if (game_race_state.flags & 2) {
+            } else if (game_race_state.flags & RACE_FLAG_PAUSED) {
                 game_pause_menu_open = 1;
             }
-        } else if (game_race_state.flags & 0x800) {
+        } else if (game_race_state.flags & RACE_FLAG_IS_REPLAY) {
             if (game_reopen_pause_menu == 0) {
-                if (game_race_state.flags & 0x00800000) {
+                if (game_race_state.flags & RACE_FLAG_RECORDED) {
                     replay_pause();
                 }
                 game_reopen_pause_menu = 1;
@@ -5051,7 +5052,7 @@ void game_mode_main(void)
     } else {
         if (game_can_open_menu()) {
             flags = 0x2029;
-            if (game_race_state.flags & 0x800) {
+            if (game_race_state.flags & RACE_FLAG_IS_REPLAY) {
                 flags = game_get_pause_menu_items();
                 game_replay_menu_place();
             }
@@ -5062,17 +5063,17 @@ void game_mode_main(void)
                 flags |= 0x40;
             }
             if (game_open_menu(flags, 0) != 0) {
-                if (!(game_race_state.flags & 0x800)) {
+                if (!(game_race_state.flags & RACE_FLAG_IS_REPLAY)) {
                     game_paused = 1;
                     game_set_menu_port_from_pad();
-                    if (game_race_state.flags & 0x00800000) {
+                    if (game_race_state.flags & RACE_FLAG_RECORDED) {
                         replay_pause();
                     }
                     game_pause_menu_open = 1;
-                    game_race_state.flags |= 2;
+                    game_race_state.flags |= RACE_FLAG_PAUSED;
                     sound_stop_race_sounds();
                 }
-                if (game_race_state.flags & 0x00100000) {
+                if (game_race_state.flags & RACE_FLAG_SOUND) {
                     sound_se_play_always(0xA9011200);
                 }
             }
@@ -5099,7 +5100,7 @@ void game_mode_main(void)
     if (game_pause_menu_open != 0 || game_gap_countdown_frames != 0) {
         return;
     }
-    if (game_race_state.flags & 4) {
+    if (game_race_state.flags & RACE_FLAG_SUSPENDED) {
         return;
     }
     /* Debug button test whose body was removed from the retail build. Retail tests bit 10 of the held buttons and then
@@ -5111,7 +5112,7 @@ void game_mode_main(void)
     }
     if (game_next_submode != -1) {
         if (game_next_submode == SMD_GAME_TOP) {
-            if (game_race_state.flags & 0x201) {
+            if (game_race_state.flags & (RACE_FLAG_SKIP_INTRO | RACE_FLAG_SKIP_COURSE_VIEW)) {
                 game_next_submode = SMD_GAME_RACE_START;
             } else {
                 game_next_submode = SMD_GAME_COURSE_VIEW;
@@ -5150,7 +5151,7 @@ void game_mode_draw(void)
     if (paused == 0) {
         event_set_manager(game_main_event_manager);
         event_exec();
-        if ((game_race_state.flags & 0x800000) && replay_state.catch_up_frames != 0) {
+        if ((game_race_state.flags & RACE_FLAG_RECORDED) && replay_state.catch_up_frames != 0) {
             value = event_get_run_mask();
             event_set_run_mask(1);
             debug_print_disable();
@@ -5189,8 +5190,8 @@ void game_mode_draw(void)
         event_exec();
         camera_reset_viewport(i);
     }
-    if ((game_race_state.flags & 0x800000) && game_submode < SMD_GAME_RACE_RESULT &&
-        (game_race_state.flags & 0x800) && mode_current != MD_REPLAY && mode_current != MD_TITLE) {
+    if ((game_race_state.flags & RACE_FLAG_RECORDED) && game_submode < SMD_GAME_RACE_RESULT &&
+        (game_race_state.flags & RACE_FLAG_IS_REPLAY) && mode_current != MD_REPLAY && mode_current != MD_TITLE) {
         game_draw_replay_strip();
     }
     hud_draw_screen();
@@ -5244,7 +5245,7 @@ void game_exit(void) {
         }
         ghost_free();
         if (game_stage_objects_initialized != 0) {
-            if (game_race_state.flags & 0x800000) {
+            if (game_race_state.flags & RACE_FLAG_RECORDED) {
                 replay_pause();
             }
             camera_set_wide_pers_level(0);
@@ -5260,7 +5261,7 @@ void game_exit(void) {
             OSDestroyHeap(game_race_heap);
             alloc_free_to_heap(__OSCurrHeap, (void *)game_race_heap_block, "game.c", VERSION_SELECT(5986, 5999, 5939));
             effect_exit();
-            if (mode_current != MD_TITLE && mode_current != MD_REPLAY && !(game_race_state.flags & 0x400000)) {
+            if (mode_current != MD_TITLE && mode_current != MD_REPLAY && !(game_race_state.flags & RACE_FLAG_RESULT_SAVED)) {
                 mem_util_set(game_machine_records, 0, sizeof(game_machine_records));
             }
         }
@@ -5279,9 +5280,9 @@ void game_exit(void) {
         alloc_free_to_heap(__OSCurrHeap, game_ui_event_manager, "game.c", VERSION_SELECT(7345, 7358, 7294));
         alloc_free_to_heap(__OSCurrHeap, game_main_event_manager, "game.c", VERSION_SELECT(7346, 7359, 7295));
         alloc_free_to_heap(__OSCurrHeap, game_draw_event_manager, "game.c", VERSION_SELECT(7347, 7360, 7296));
-        if (game_race_state.flags & 0x800000) {
+        if (game_race_state.flags & RACE_FLAG_RECORDED) {
             replay_free();
-            game_race_state.flags &= ~0x800000;
+            game_race_state.flags &= ~RACE_FLAG_RECORDED;
         }
         sound_scene_end();
         av_material_set_specular_attn(0);
@@ -5313,7 +5314,7 @@ void game_exit(void) {
         game_is_hosted = 0;
         game_initialized = 0;
         ranking_free();
-        if (game_race_state.flags & 0x400000) {
+        if (game_race_state.flags & RACE_FLAG_RESULT_SAVED) {
             mode_next_submode = SMD_WIN_WINNING;
         }
     }
@@ -5344,10 +5345,10 @@ static inline void game_reset_session(void) {
     event_set_level_skip_mask(0xBFFFFFF6);
     hud_hide_all();
     game_menu_cursor = -1;
-    game_race_state.flags &= ~0x17800;
+    game_race_state.flags &= ~(RACE_FLAG_IS_REPLAY | RACE_FLAG_SHOW_RESULTS | RACE_FLAG_FAILED | RACE_FLAG_COUNTDOWN | RACE_FLAG_ENDED_BY_GOAL);
     game_restart_is_replay = 0;
     game_paused = 0;
-    game_race_state.flags &= 0xFFF7BF59;
+    game_race_state.flags &= ~(RACE_FLAG_PAUSED | RACE_FLAG_SUSPENDED | RACE_FLAG_NO_PROGRESS | RACE_FLAG_STOP_CARS | RACE_FLAG_COUNTDOWN | RACE_FLAG_SLOW_DOWN);
     if (game_race_state.mode == RACE_MODE_GRAND_PRIX) {
         car_get_body(0)->camera_slot = 0;
         for (i = 1; i < car_get_count(); i++) {
@@ -5543,8 +5544,8 @@ void game_customize_init(void) {
         game_came_from_course_intro = 0;
     }
     game_reset_session();
-    if (game_race_state.flags & 0x100000) {
-        game_race_state.flags &= ~0x100000;
+    if (game_race_state.flags & RACE_FLAG_SOUND) {
+        game_race_state.flags &= ~RACE_FLAG_SOUND;
         game_saved_sound_enabled = 1;
     } else {
         game_saved_sound_enabled = 0;
@@ -5572,7 +5573,7 @@ void game_customize_main(void) {
     if (fade_is_active() == 0) {
         if (game_submode_timer == 1) {
             game_wait_for_loads();
-            if (game_race_state.flags & 0x201) {
+            if (game_race_state.flags & (RACE_FLAG_SKIP_INTRO | RACE_FLAG_SKIP_COURSE_VIEW)) {
                 game_next_submode = SMD_GAME_RACE_START;
             } else {
                 game_next_submode = SMD_GAME_COURSE_VIEW;
@@ -5695,7 +5696,7 @@ void game_customize_exit(void) {
     camera_set_type(0, 0);
     emb_projection_reset_view_counts();
     if (game_saved_sound_enabled != 0) {
-        game_race_state.flags |= 0x100000;
+        game_race_state.flags |= RACE_FLAG_SOUND;
     }
 }
 /* fzgx:end game_customize_exit */
@@ -5857,7 +5858,7 @@ void game_race_start_init(void)
     sound_enable_car_sounds();
     live_camera_bgm_reset_request = 1;
     game_setup_race_start();
-    if (game_race_state.flags & 0x800) {
+    if (game_race_state.flags & RACE_FLAG_IS_REPLAY) {
         hud_hide_all();
     } else {
         hud_init();
@@ -5886,7 +5887,7 @@ void game_race_start_init(void)
     }
     game_submode_timer = 0x3C;
     event_set_manager(game_main_event_manager);
-    if (game_race_state.flags & 0x00800000) {
+    if (game_race_state.flags & RACE_FLAG_RECORDED) {
         if (replay_is_playing() != 0) {
             replay_state.task = event_set("ReplayInfoDecode", ReplayInfoDecode, &replay_state, 0);
             replay_init_playback();
@@ -5903,7 +5904,7 @@ void game_race_start_init(void)
         bitmap_load_to_heap(IMAGE_GROUP_RAC, 1);
     }
     ghost_setup_race(1);
-    if (!(game_race_state.flags & 1)) {
+    if (!(game_race_state.flags & RACE_FLAG_SKIP_INTRO)) {
         game_countdown_timer = 0x1A4;
         load_set_lock_new_slots(1);
         starter_init();
@@ -5956,7 +5957,7 @@ void game_race_start_main(void)
             }
         }
         sound_prepare_final_lap_bgm(game_race_state.course_id);
-        if (game_countdown_timer < 0x3C || (game_race_state.flags & 1)) {
+        if (game_countdown_timer < 0x3C || (game_race_state.flags & RACE_FLAG_SKIP_INTRO)) {
             game_next_submode = SMD_GAME_RACE;
         }
     }
@@ -6038,7 +6039,7 @@ void game_race_start_exit(void) {
     game_leave_stage();
     if (game_next_submode != SMD_GAME_RACE) {
         game_remove_starter();
-        if (game_race_state.flags & 0x800000) {
+        if (game_race_state.flags & RACE_FLAG_RECORDED) {
             replay_pause();
         }
     }
@@ -6065,7 +6066,7 @@ static inline void game_update_time_limit(void)
 {
     s32 flag;
 
-    if (game_race_state.flags & 0x40000) {
+    if (game_race_state.flags & RACE_FLAG_TIME_LIMIT) {
         flag = 1;
         if (game_race_state.active_player_count == 0) {
             flag = 0;
@@ -6115,7 +6116,7 @@ void game_race_main(void)
         camera_change_view_car();
     }
     game_update_time_limit();
-    if ((game_race_state.flags & 0x800) && fade_is_active() == 0) {
+    if ((game_race_state.flags & RACE_FLAG_IS_REPLAY) && fade_is_active() == 0) {
         replay_get_total_frames();
         limit = replay_get_total_frames();
         if ((replay_get_frame() >= limit || replay_state.desynced != 0) && game_submode == SMD_GAME_RACE) {
@@ -6190,7 +6191,7 @@ void game_race_main(void)
 void game_race_exit(void) {
 
     game_remove_starter();
-    if (game_race_state.flags & 0x800000) {
+    if (game_race_state.flags & RACE_FLAG_RECORDED) {
         if (game_next_submode != SMD_GAME_RACE_RESULT) {
             replay_pause();
         }
@@ -6241,13 +6242,13 @@ void game_race_result_init(void)
     }
     RumbleStopAll();
 #endif
-    if (game_race_state.flags & 0x00100000) {
-        game_race_state.flags &= ~0x00100000;
+    if (game_race_state.flags & RACE_FLAG_SOUND) {
+        game_race_state.flags &= ~RACE_FLAG_SOUND;
         game_saved_sound_enabled = 1;
     } else {
         game_saved_sound_enabled = 0;
     }
-    if (game_race_state.flags & 0x00800000) {
+    if (game_race_state.flags & RACE_FLAG_RECORDED) {
         if (replay_state.task != 0) {
             if (replay_is_recording() != 0) {
                 replay_add_goal_events();
@@ -6269,8 +6270,8 @@ void game_race_result_init(void)
     fade_set_color((GXColor){0x00, 0x00, 0x00, 0x00});
     fade_begin(1, 0x1E, game_ui_event_manager);
     game_result_input_frames = 0;
-    game_race_state.flags |= 0x1000;
-    if (game_race_state.flags & 0x800) {
+    game_race_state.flags |= RACE_FLAG_SHOW_RESULTS;
+    if (game_race_state.flags & RACE_FLAG_IS_REPLAY) {
         if (game_is_hosted != 0) {
             game_request_exit();
         } else {
@@ -6280,7 +6281,7 @@ void game_race_result_init(void)
             game_init_menu_widget(&game_confirm_widget);
             game_confirm_widget.flags &= ~1;
         }
-    } else if (!(game_race_state.flags & 0x04000000)) {
+    } else if (!(game_race_state.flags & RACE_FLAG_PRACTICE)) {
         switch (game_race_state.mode) {
         case RACE_MODE_VS_BATTLE:
             game_award_vs_points();
@@ -6313,7 +6314,7 @@ void game_race_result_init(void)
         bitmap_load_to_heap(bitmap_chara_by_chara_id[v], 1);
     }
     car_set_debug_enabled(0);
-    game_result_input_delay_frames = (game_race_state.flags & 0x800) ? 0 : 0x3C;
+    game_result_input_delay_frames = (game_race_state.flags & RACE_FLAG_IS_REPLAY) ? 0 : 0x3C;
 }
 /* fzgx:end game_race_result_init */
 
@@ -6330,7 +6331,7 @@ static inline void game_hold_menu_cursor(void)
     if (mask == -2) {
         return;
     }
-    game_race_state.flags |= 2;
+    game_race_state.flags |= RACE_FLAG_PAUSED;
     for (i = 13; i > 0; i--) {
         if (mask & (1 << i)) {
             game_menu_cursor = i;
@@ -6372,10 +6373,10 @@ void game_race_result_main(void)
     }
     code = game_menu_kind == 2 ? game_menu_choice : -2;
     if (ghost_is_saving() != 0 || rep_memcard_is_busy() != 0) {
-        game_race_state.flags |= 2;
+        game_race_state.flags |= RACE_FLAG_PAUSED;
         return;
     }
-    game_race_state.flags &= ~2;
+    game_race_state.flags &= ~RACE_FLAG_PAUSED;
     if (code == -2) {
         return;
     }
@@ -6475,16 +6476,16 @@ void game_race_result_exit(void)
     event_set_manager(game_main_event_manager);
     car_restore_all_player_control();
     debug_text_clear();
-    if (!(game_race_state.flags & 0x800)) {
+    if (!(game_race_state.flags & RACE_FLAG_IS_REPLAY)) {
         game_fill_unfinished_places();
         game_save_race_places();
         game_award_gp_prizes();
     }
     game_leave_stage();
     game_free_faces();
-    game_race_state.flags &= ~0x01000000;
+    game_race_state.flags &= ~RACE_FLAG_NO_EFFECTS;
     if (game_saved_sound_enabled != 0) {
-        game_race_state.flags |= 0x00100000;
+        game_race_state.flags |= RACE_FLAG_SOUND;
     }
 }
 /* fzgx:end game_race_result_exit */
@@ -6497,9 +6498,9 @@ void game_fail_result_init(void) {
     if (game_race_state.mode != RACE_MODE_STORY) {
         hud_hide_all();
     }
-    game_race_state.flags |= 0x2000;
+    game_race_state.flags |= RACE_FLAG_FAILED;
     event_set_manager(game_main_event_manager);
-    if (game_race_state.flags & 0x800000) {
+    if (game_race_state.flags & RACE_FLAG_RECORDED) {
         if (replay_state.task != 0) {
             if (replay_is_recording() != 0) {
                 replay_add_goal_events();
@@ -6576,10 +6577,10 @@ void game_fail_result_main(void)
         return;
     }
     if (ghost_is_saving() != 0 || rep_memcard_is_busy() != 0) {
-        game_race_state.flags |= 2;
+        game_race_state.flags |= RACE_FLAG_PAUSED;
         return;
     }
-    game_race_state.flags &= ~2;
+    game_race_state.flags &= ~RACE_FLAG_PAUSED;
     switch (game_menu_kind == 1 ? game_menu_choice : -2) {
     case 0x8:
         game_restart(0);
@@ -6614,7 +6615,7 @@ void game_fail_result_exit(void) {
         force_effect_reset(i);
     }
     RumbleStopAll();
-    game_race_state.flags &= ~0x2000;
+    game_race_state.flags &= ~RACE_FLAG_FAILED;
     debug_text_clear();
     game_leave_stage();
 }
@@ -6631,7 +6632,7 @@ void game_over_init(void) {
     game_submode_timer = 0;
     hud_hide_all();
 
-    game_race_state.flags |= 0x8;
+    game_race_state.flags |= RACE_FLAG_HIDE_RESULTS;
     sound_fade_flags |= 0x2c;
     bitmap_free_keep_heap(IMAGE_GROUP_RAC);
 
@@ -6781,7 +6782,7 @@ void game_ticket_init(void) {
     fade_begin(1, 0x1e, game_ui_event_manager);
     game_submode_timer = 0;
     hud_hide_all();
-    game_race_state.flags |= 8;
+    game_race_state.flags |= RACE_FLAG_HIDE_RESULTS;
     sound_fade_flags |= 0x2c;
 }
 /* fzgx:end game_ticket_init */
@@ -6975,7 +6976,7 @@ void game_set_race_mode(u8 value) {
 s32 game_is_paused(void) {
     s32 result = 0;
 
-    if (game_paused != 0 || (game_race_state.flags & 2) != 0 || game_pause_menu_open != 0) {
+    if (game_paused != 0 || (game_race_state.flags & RACE_FLAG_PAUSED) != 0 || game_pause_menu_open != 0) {
         if (game_initialized != 0) {
             result = 1;
         }
@@ -7015,7 +7016,7 @@ int game_run_frame(void) {
 
     game_mode_main();
     timer_set_main_done();
-    if ((game_race_state.flags & 4) == 0) {
+    if ((game_race_state.flags & RACE_FLAG_SUSPENDED) == 0) {
         game_mode_draw();
     }
 
@@ -7068,7 +7069,7 @@ u32 game_get_race_mode(void) {
 s32 game_is_paused2(void) {
     s32 result = 0;
 
-    if (game_paused != 0 || (game_race_state.flags & 2) != 0 || game_pause_menu_open != 0) {
+    if (game_paused != 0 || (game_race_state.flags & RACE_FLAG_PAUSED) != 0 || game_pause_menu_open != 0) {
         if (game_initialized != 0) {
             result = 1;
         }
@@ -7082,7 +7083,7 @@ s32 game_is_pause_flag_set(void) {
     if (game_initialized == 0) {
         return 0;
     }
-    return (game_race_state.flags & 2) ? 1 : 0;
+    return (game_race_state.flags & RACE_FLAG_PAUSED) ? 1 : 0;
 }
 /* fzgx:end game_is_pause_flag_set */
 
@@ -7330,7 +7331,7 @@ u32 game_get_submode_timer(void) {
 // Selects the mode-specific byte from the shared game state.
 
 u32 game_get_surviving_racer_count(void) {
-    if (game_race_state.flags & 0x00008000) {
+    if (game_race_state.flags & RACE_FLAG_NO_RETIRE) {
         return game_race_state.racer_count;
     }
     return game_race_state.surviving_racer_count;
@@ -7382,7 +7383,7 @@ u32 game_get_player_count(void) {
 // Returns whether race sounds are on.
 
 s32 game_is_sound_enabled(void) {
-    if ((game_race_state.flags & 0x00100000) != 0 ||
+    if ((game_race_state.flags & RACE_FLAG_SOUND) != 0 ||
         mode_current == MD_REPLAY) {
         return 1;
     }
@@ -7435,7 +7436,7 @@ void yajirushi_disp(void *context) {
         e = camera_get_game_view_car((u8)id);
         if (e != -1) {
             body = car_get_body(e);
-            if (body != 0 && (body->flags & 0x800) == 0) {
+            if (body != 0 && (body->flags & BODY_OUT_OF_COURSE) == 0) {
                 progress = car_get_progress(e);
                 if (progress != 0) {
                     mathutil_mtxA_from_mtx(body->body_mtx);
@@ -7491,9 +7492,9 @@ void yajirushi_disp(void *context) {
 /* fzgx:begin game_set_pause_flag */
 void game_set_pause_flag(u32 paused) {
     u32 flags;
-    flags = game_race_state.flags & 0xFFFFFFFD;
+    flags = game_race_state.flags & ~RACE_FLAG_PAUSED;
     if ((s32)paused != 0) {
-    flags = game_race_state.flags | 2;
+    flags = game_race_state.flags | RACE_FLAG_PAUSED;
     }
     game_race_state.flags = flags;
 }
@@ -7507,7 +7508,7 @@ s32 game_get_countdown_timer(void) {
 
 /* fzgx:begin game_is_replay_enabled */
 s32 game_is_replay_enabled(void) {
-    return game_race_state.flags & 0x00800000;
+    return game_race_state.flags & RACE_FLAG_RECORDED;
 }
 /* fzgx:end game_is_replay_enabled */
 
@@ -7519,13 +7520,13 @@ int game_is_initialized(void) {
 
 /* fzgx:begin game_is_rolling_start */
 s32 game_is_rolling_start(void) {
-    return game_race_state.flags & 0x100;
+    return game_race_state.flags & RACE_FLAG_ROLLING_START;
 }
 /* fzgx:end game_is_rolling_start */
 
 /* fzgx:begin game_are_effects_disabled */
 u32 game_are_effects_disabled(void) {
-    return game_race_state.flags & 0x01000000;
+    return game_race_state.flags & RACE_FLAG_NO_EFFECTS;
 }
 /* fzgx:end game_are_effects_disabled */
 
@@ -7534,8 +7535,8 @@ u32 game_are_effects_disabled(void) {
 
 void game_set_car_effects_enabled(s32 enabled) {
     game_race_state.flags = enabled != 0
-        ? game_race_state.flags & ~0x02000000
-        : game_race_state.flags | 0x02000000;
+        ? game_race_state.flags & ~RACE_FLAG_NO_CAR_EFFECTS
+        : game_race_state.flags | RACE_FLAG_NO_CAR_EFFECTS;
 }
 /* fzgx:end game_set_car_effects_enabled */
 
@@ -7543,7 +7544,7 @@ void game_set_car_effects_enabled(s32 enabled) {
 // Returns whether the car effects are switched off.
 
 u32 game_are_car_effects_disabled(void) {
-    return game_race_state.flags & 0x02000000;
+    return game_race_state.flags & RACE_FLAG_NO_CAR_EFFECTS;
 }
 /* fzgx:end game_are_car_effects_disabled */
 

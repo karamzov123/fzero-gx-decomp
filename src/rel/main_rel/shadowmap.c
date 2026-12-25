@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "dol/gx_state_cache.h"
 #include "dol/av.h"
 #include "dol/mtx.h"
@@ -231,7 +232,7 @@ void shadowmap_update(ShadowMap *entry) {
     Vec3 axis_z;
     target = entry->target;
     entry->flags &= ~3;
-    if (target->flags & 0x8000) {
+    if (target->flags & BODY_START_HOLD) {
         dist = 20.0f;
     } else {
         dist = target->ground_proximity;
@@ -316,7 +317,7 @@ void shadowmap_update(ShadowMap *entry) {
         alpha = 1.0f;
     }
     entry->alpha = alpha;
-    if (target->flags & 0x8000) {
+    if (target->flags & BODY_START_HOLD) {
         entry->alpha = 1.0f;
     }
 }

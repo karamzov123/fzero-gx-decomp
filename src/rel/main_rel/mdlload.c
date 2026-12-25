@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/float_constants.h"
 #include "rel/main_rel/camera_api.h"
 #include "dolphin/gx/GXInternal.h"
@@ -347,7 +348,7 @@ s32 bg_lig_is_rain_hidden(void) {
 
     car_index = camera_get_current_view_car();
     if (car_index != -1 && camera_is_view_driving(camera_get_current_view()) != 0 &&
-        (car_get_flags(car_index) & 0x20) != 0) {
+        (car_get_flags(car_index) & BODY_BOOSTING) != 0) {
         return 1;
     }
 
@@ -624,7 +625,7 @@ void bg_lig_select_rain_road_drops(BgLigWork *work, u32 view) {
     s32 i;
 
     car_index = camera_get_current_view_car();
-    if (car_index != -1 && camera_is_view_driving(view) && (car_get_flags(car_index) & 0x20)) {
+    if (car_index != -1 && camera_is_view_driving(view) && (car_get_flags(car_index) & BODY_BOOSTING)) {
         ripples->levels[view] = -1;
         return;
     }

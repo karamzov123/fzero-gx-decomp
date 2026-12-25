@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
 #include "game/course_id.h"
 #include "game/inline_math.h"
@@ -697,7 +698,7 @@ void winning_run_init(void) {
             car->accel = 0.0f;
             cpu_driver->accel = 0.0f;
             car->start_charge = 0.0f;
-            car->flags |= 0x100000 | 0x8001;
+            car->flags |= BODY_LAUNCHED | 0x8001;
         }
     }
     if (winning_flags & 2) {
@@ -755,7 +756,7 @@ void winning_run_update(void) {
 
     if (winning_flags & 4) {
         for (first_car = winning_run_cars, first_index = 0; (s16)first_index < winning_car_count; ++first_index, ++first_car) {
-            first_car->flags |= 0x100000;
+            first_car->flags |= BODY_LAUNCHED;
             if (winning_frame <= 350) {
                 first_car->accel = 0.0f;
                 first_car->start_charge = 0.0f;
@@ -763,13 +764,13 @@ void winning_run_update(void) {
         }
         if (winning_frame == 1) {
             for (car = winning_run_cars, index = 0; index < winning_winner_count; ++index, ++car) {
-                car->flags |= 0x400;
+                car->flags |= BODY_RUNNING;
             }
             winning_input_enabled = 1;
         }
         if (winning_frame == 350) {
             for (car = winning_run_cars, index = 0; index < winning_car_count; ++index, ++car) {
-                car->flags &= ~0x8000;
+                car->flags &= ~BODY_START_HOLD;
             }
             winning_flags |= 0x40000000;
         }
@@ -810,7 +811,7 @@ void winning_run_update(void) {
         }
     } else if (winning_flags & 2) {
         for (car = winning_run_cars, index = 0; index < winning_car_count; ++index, ++car) {
-            car->flags |= 0x100000;
+            car->flags |= BODY_LAUNCHED;
             if (winning_frame <= 350) {
                 car->accel = 0.0f;
                 car->start_charge = 0.0f;
@@ -818,12 +819,12 @@ void winning_run_update(void) {
         }
         if (winning_frame == 1) {
             for (car = winning_run_cars, index = 0; index < winning_winner_count; ++index, ++car) {
-                car->flags |= 0x400;
+                car->flags |= BODY_RUNNING;
             }
         }
         if (winning_frame == 350) {
             for (car = winning_run_cars, index = 0; index < winning_car_count; ++index, ++car) {
-                car->flags &= ~0x8000;
+                car->flags &= ~BODY_START_HOLD;
             }
             winning_flags |= 0x40000000;
         }

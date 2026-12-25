@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/course_id.h"
 #include "dol/av.h"
 #include "rel/main_rel/camera_api.h"
@@ -341,7 +342,7 @@ void bg_por_draw_ship_trails(OrdTblNode *node) {
             CarProgress *cam;
 
             car_get_pos(car, &pos);
-            if (car_get_flags(car) & 0x800) {
+            if (car_get_flags(car) & BODY_OUT_OF_COURSE) {
                 pos = bg_por_last_car_pos[camera_get_current_view()];
             } else if (camera_is_live_course_shot() != 0) {
                 if (camera_get_current_view_flags() & 0x80000000) {

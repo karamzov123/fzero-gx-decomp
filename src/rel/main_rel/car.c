@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/race_mode.h"
 #include "game/course_id.h"
 #include "game/replay_event_names.h"
@@ -835,8 +836,8 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
         if (flags & 0x80000000) {
             t = 0.0f;
             if (car->body != NULL) {
-                if (car->body->flags & 0x60) {
-                    rate = 180.0f / ((car->body->flags & 0x600000) ? 44.0f : 89.0f);
+                if (car->body->flags & (BODY_BOOSTING | BODY_BOOST_PRESSED)) {
+                    rate = 180.0f / ((car->body->flags & (BODY_PLATE_BOOST | BODY_ON_BOOST_PLATE)) ? 44.0f : 89.0f);
                     angle = (angle = rate * car->body->boost_timer) < 0.0f ? 0.0f : (angle > 180.0f ? 180.0f : angle);
                     t = mathutil_sin(DEG_TO_S16((s16)angle));
                 }
@@ -1860,7 +1861,7 @@ void car_set_calc_callback(CarHook hook) {
 void car_set_all_start_hold(void) {
     s32 i;
     for (i = 0; i < car_body_count; i++) {
-        car_bodies[i].flags |= 0x8000;
+        car_bodies[i].flags |= BODY_START_HOLD;
     }
 }
 /* fzgx:end car_set_all_start_hold */
@@ -1870,7 +1871,7 @@ void car_clear_all_start_hold(void) {
     s32 i;
 
     for (i = 0; i < car_body_count; i++) {
-        car_bodies[i].flags &= 0xFFFF7FFF;
+        car_bodies[i].flags &= ~BODY_START_HOLD;
     }
 }
 /* fzgx:end car_clear_all_start_hold */
@@ -2385,7 +2386,7 @@ CarBody *car_init_bodies(TaskManager *manager, TaskManager *unused, CarLoadEntry
         event_set(car_str_car_calc, (TaskCallback)CarCalc, car, 7);
         event_clear_create_mask();
         if (car->port == -1) {
-            car->flags |= 0x04000200;
+            car->flags |= BODY_CPU | BODY_CPU_CONTROL;
             car->cpu_driver = alloc_from_heap(__OSCurrHeap, sizeof(CpuDriver), car_str_file, 0x919);
             car->cpu_driver->heap = __OSCurrHeap;
             car->cpu_takeover = 0;
@@ -2394,7 +2395,7 @@ CarBody *car_init_bodies(TaskManager *manager, TaskManager *unused, CarLoadEntry
             event_set(car_str_enemy_control_main, (TaskCallback)EnemyControlMain, car, 3);
             event_clear_create_mask();
         } else {
-            car->flags &= 0xFBFFFDFF;
+            car->flags &= ~(BODY_CPU | BODY_CPU_CONTROL);
             car->cpu_driver = 0;
             car_player_count++;
         }
@@ -2514,7 +2515,7 @@ void car_apply_wheel_input(CarBody *car)
     if (car->brake > 0.1f && car->brake_frames < 0x1e) {
         car->flags|= 0x1000;
     }
-    car->flags2 |= 4;
+    car->flags2 |= BODY2_WHEEL_INPUT;
 }
 /* fzgx:end car_apply_wheel_input */
 
@@ -2543,9 +2544,9 @@ void CarCalc(CarBody *car) {
 
     car->side_attack_dir = 0;
     car->side_attack_kick = 0.0f;
-    if (car->flags & 0x80) {
+    if (car->flags & BODY_ENERGY_OUT) {
         car_clear_input(car);
-    } else if (car->flags & 0x4000000) {
+    } else if (car->flags & BODY_CPU_CONTROL) {
         enemy_ctrl_apply_ai_output(car);
         if (car_debug_enabled != 0 && ((pad_buttons[1].pressed.buttons >> 10) & 1)) {
             car_restore_all_player_control();
@@ -2563,7 +2564,7 @@ void CarCalc(CarBody *car) {
             car->accel = pad_analog[port].accel;
             car->brake = pad_analog[port].brake;
             if (((pad_controls[port].requests >> 7) & 1) && PPC_FABS(car->steer) > 0.8f) {
-                car->flags |= 0x20000;
+                car->flags |= BODY_SIDE_ATTACK;
                 car->side_attack_kick = 0.4f * car->steer;
                 if (car->steer > 0.0f) {
                     car->side_attack_dir = 1;
@@ -2571,15 +2572,15 @@ void CarCalc(CarBody *car) {
                     car->side_attack_dir = -1;
                 }
             }
-            if (!(car->flags & 0x8000) && car->run_frames > 60 && ((pad_controls[port].requests >> 5) & 1) &&
+            if (!(car->flags & BODY_START_HOLD) && car->run_frames > 60 && ((pad_controls[port].requests >> 5) & 1) &&
                 PPC_FABS(car->steer) > 0.2f) {
-                car->flags |= 8;
+                car->flags |= BODY_SPIN_ATTACK;
             }
             if ((pad_new_requests[port] >> 2) & 1) {
-                car->flags |= 0x2000;
+                car->flags |= BODY_ACCEL_TAPPED;
             }
             if ((pad_new_requests[port] >> 6) & 1) {
-                car->flags |= 0x40;
+                car->flags |= BODY_BOOST_PRESSED;
             }
             switch (car->controller_kind) {
             case 1:
@@ -2609,7 +2610,7 @@ void CarCalc(CarBody *car) {
         }
     }
     if (car_race_inactive != 0) {
-        car->flags |= 1;
+        car->flags |= BODY_CAN_RESTART;
     }
     if (car_calc_callback != 0) {
         car_calc_callback(car);
@@ -3073,7 +3074,7 @@ void CarDisp(Car *car) {
     } else {
         scale = car_calc_fade_alpha(body);
     }
-    if (car_uses_story_model != 0 && body->index == 0 && !(body->flags & 0x80)) {
+    if (car_uses_story_model != 0 && body->index == 0 && !(body->flags & BODY_ENERGY_OUT)) {
         car_draw_story_model(body->mtx);
     }
     if (0.0f != scale) {
@@ -3153,7 +3154,7 @@ void CarUpdate(RaceState *race) {
             race = NULL;
         } else if (!(flags & 0x4000) || bit) {
             forced = 1;
-            race->flags |= 0x200000;
+            race->flags |= RACE_FLAG_NO_RULES;
         }
     }
     for (i = 0; i < car_body_count; i++) {
@@ -3172,7 +3173,7 @@ void CarUpdate(RaceState *race) {
         }
     }
     for (car = car_bodies, j = 0; j < car_body_count; j++, car++) {
-        if (car->flags2 & 8) {
+        if (car->flags2 & BODY2_UPDATED) {
             mathutil_mtxA_from_mtx(car->body_mtx);
             mathutil_mtxA_set_translate(&car->pos);
             car_phys_collide_course(car);
@@ -3187,9 +3188,9 @@ void CarUpdate(RaceState *race) {
     if (!forced && car_race_inactive == 0) {
         for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
             CarProgress *info = car->progress;
-            if (!(car->flags & 0x08010000) && race != NULL) {
+            if (!(car->flags & (BODY_FINISHED | BODY_RETIRED)) && race != NULL) {
                 s32 ok = info->lap >= race->lap_count;
-                ok &= car_race_inactive == 0 && !(race->flags & 0x40);
+                ok &= car_race_inactive == 0 && !(race->flags & RACE_FLAG_ENDLESS);
                 if (ok) {
                     car_phys_finish_race(car);
                 }
@@ -3207,7 +3208,7 @@ void CarUpdate(RaceState *race) {
         best = car_body_count;
         for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
             slot = -1;
-            if (!(car->flags & 0x20000000)) {
+            if (!(car->flags & BODY_NOT_RANKED)) {
                 if (i < (game_get_player_count())) {
                     slot = i;
                 } else {
@@ -3231,7 +3232,7 @@ void CarUpdate(RaceState *race) {
     }
     car_race_inactive = car_race_inactive_copy != 0;
     if (race != NULL && wasSet == 0) {
-        race->flags &= ~0x200000;
+        race->flags &= ~RACE_FLAG_NO_RULES;
     }
 }
 /* fzgx:end CarUpdate */
@@ -3566,7 +3567,7 @@ void car_reset_cpu_drivers(void) {
 
     car = car_bodies;
     for (i = 0; i < car_body_count; i++, car++) {
-        if (car->flags & 0x04000000) {
+        if (car->flags & BODY_CPU_CONTROL) {
             enemy_ctrl_reset_ai(car);
         }
     }
@@ -3927,7 +3928,7 @@ f32 car_calc_fade_alpha(CarBody *car) {
     result = 1.0f;
     camera = (u8)car->camera_slot;
     if (camera_is_view_driving(camera) != 0) {
-        if (car->flags & 0x10000) {
+        if (car->flags & BODY_FINISHED) {
             result = 1.0f;
         } else if (camera_get_current_view() == car->camera_slot) {
             if (camera_get_view_preset_id((u8)car->camera_slot) != 0 && camera_get_view_preset_id((u8)car->camera_slot) != 1) {
@@ -3986,7 +3987,7 @@ void car_set_flash_add_color(CarBody *car) {
     f64 d;
     u32 frame;
 
-    if (car != NULL && !(car->flags & 0x20000000)) {
+    if (car != NULL && !(car->flags & BODY_NOT_RANKED)) {
         idx = (s8)car->index;
         if (idx < car_body_count && car_records != NULL) {
             machine = &car_records[idx];
@@ -4002,7 +4003,7 @@ void car_set_flash_add_color(CarBody *car) {
                 t = (s32)(game_frame_count % period) / (f32)period;
                 objput_set_add_color(CLAMP_LOW_FIRST(t, 0.1f, 0.3f), 0.0f, 0.0f, 0.0f);
             }
-            if (car->flags & 0x2800000) {
+            if (car->flags & (BODY_HIT_WALL | BODY_HIT_CAR)) {
                 timer = car_hit_flash_timers;
                 timer[car->index] = 18;
             }
@@ -4537,12 +4538,12 @@ void car_calc_part_mtxs_rainp(Car *car) {
     Vec3 v;
 
     angle = 0.0f;
-    if (car->body != NULL && (car->body->flags & 0x60)) {
+    if (car->body != NULL && (car->body->flags & (BODY_BOOSTING | BODY_BOOST_PRESSED))) {
         CarBody *body = car->body;
         f32 r;
         f32 scale;
 
-        scale = (body->flags & 0x600000) ? 44.0f : 89.0f;
+        scale = (body->flags & (BODY_PLATE_BOOST | BODY_ON_BOOST_PLATE)) ? 44.0f : 89.0f;
         r = CLAMP_LOW_FIRST((180.0f / scale) * body->boost_timer, 0.0f, 180.0f);
         angle = mathutil_sin(DEG_TO_S16(r));
     }
@@ -5019,7 +5020,7 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
             side_offset = side_offset - (f64)(side_offset * PPC_FABS((2.0f * between) - 1.0f));
         }
     }
-    mathutil_mtxA_translate_xyz(side_offset, (mode_current == MD_STORY && !(car->flags & 0x400)) ? 0.1f : 1.0f, 0.0f);
+    mathutil_mtxA_translate_xyz(side_offset, (mode_current == MD_STORY && !(car->flags & BODY_RUNNING)) ? 0.1f : 1.0f, 0.0f);
 }
 
 /* fzgx:end car_calc_mtxA_from_course_pos */
@@ -5180,15 +5181,15 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
     if (reset != 0) {
         keep_restart = 0;
         use_followed = 1;
-    } else if (car->flags2 & 8) {
-        keep_restart = car->flags & 2;
+    } else if (car->flags2 & BODY2_UPDATED) {
+        keep_restart = car->flags & BODY_AIRBORNE;
         use_followed = car->ground_proximity > 0.0f;
     } else {
         keep_restart = 1;
         use_followed = 0;
     }
     warp = 0;
-    if (reset == 0 && !(car->flags & 0x10000) && progress->lap_times[0].frames < 360000 && race != NULL &&
+    if (reset == 0 && !(car->flags & BODY_FINISHED) && progress->lap_times[0].frames < 360000 && race != NULL &&
         race->race_frames != 0) {
         progress->lap_times[0].frames++;
     }
@@ -5216,7 +5217,7 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
         if (use_followed != 0 && car->ground_sect >= 0) {
             progress->nearest_sects[0] = car->ground_sect;
             progress->nearest_ratios[0] = car->ground_ratio;
-            if (!(car->flags & 0x20000000) && progress->followed_sects[0] < progress->nearest_sects[0]) {
+            if (!(car->flags & BODY_NOT_RANKED) && progress->followed_sects[0] < progress->nearest_sects[0]) {
                 followed_checkpoint = stcoli_data->segments[progress->followed_sects[0]].checkpoints;
                 nearest_checkpoint = stcoli_data->segments[progress->nearest_sects[0]].checkpoints;
                 followed_dist = followed_checkpoint->track_start + (progress->followed_ratios[0] * (followed_checkpoint->track_end - followed_checkpoint->track_start));
@@ -5316,7 +5317,7 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
 
     if ((progress->followed_sects[0] < 0 || car_is_out_of_course(car, progress->followed_sects, count)) &&
         (progress->nearest_sects[0] < 0 || car_is_out_of_course(car, progress->nearest_sects, count))) {
-        car->flags |= 0x800;
+        car->flags |= BODY_OUT_OF_COURSE;
     }
 
     frame = coli_get_state();
@@ -5330,7 +5331,7 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
     progress->branch = branch;
     memcpy(&progress->road, &frame->probes[branch], sizeof(ColiProbe));
 
-    if (!(car->flags & 0x20002)) {
+    if (!(car->flags & (BODY_AIRBORNE | BODY_SIDE_ATTACK))) {
         mathutil_mtxA_push();
         mathutil_mtxA_set_3x3(car->body_mtx);
         mtx = &mathutilData->mtxA[0][0];
@@ -5372,7 +5373,7 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
         progress->reverse_timer = 0;
     }
 
-    if (!(car->flags & 0x08000000)) {
+    if (!(car->flags & BODY_RETIRED)) {
         prev_distance = progress->lap_distance;
         progress->course_length = *stcoli_data->length;
         if (progress->followed_sects[0] < 0) {
@@ -5456,7 +5457,7 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
             }
         }
 
-        if (line_direction != 0 && !(car->flags & 0x10000) && (car->flags2 & 8) && progress->restart_sect >= 0) {
+        if (line_direction != 0 && !(car->flags & BODY_FINISHED) && (car->flags2 & BODY2_UPDATED) && progress->restart_sect >= 0) {
             frame_part = 0.0f;
             if (line_direction > 0) {
                 progress->line_cross_count++;
@@ -5520,7 +5521,7 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
                     progress->lap_times[0].frames++;
                 }
                 progress->gate_mask = -1;
-                car->flags |= 0x40000;
+                car->flags |= BODY_LAP_DONE;
             }
         }
         if (progress->lap == progress->line_cross_count) {
@@ -5538,10 +5539,10 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
     if (warp != 0 && line_direction >= 0) {
         car_phys_crash(car);
     }
-    if (car->flags2 & 8) {
+    if (car->flags2 & BODY2_UPDATED) {
         progress->prev_pos = car->pos;
     }
-    if (!(car->flags & 0x800) && warp == 0 && keep_restart == 0 && (restart = car->progress) != NULL) {
+    if (!(car->flags & BODY_OUT_OF_COURSE) && warp == 0 && keep_restart == 0 && (restart = car->progress) != NULL) {
         for (i = 0; i < 4; i++) {
             restart->restart_sects[i] = restart->sects[i];
             restart->restart_ratios[i] = restart->sect_ratios[i];
@@ -5658,13 +5659,13 @@ void car_update_ranking(RaceState *race) {
         car_goal_count = 0;
         for (i = 0; i < car_body_count; i++) {
             u32 flags = car_bodies[car_index_at_rank[i]].flags;
-            if (flags & 0x20000000) {
+            if (flags & BODY_NOT_RANKED) {
                 group[i] = 3;
-            } else if (flags & 0x10000) {
+            } else if (flags & BODY_FINISHED) {
                 group[i] = 0;
                 car_surviving_count++;
                 car_goal_count++;
-            } else if ((race != NULL && (race->flags & 0x8000)) || !(flags & 0x08000000)) {
+            } else if ((race != NULL && (race->flags & RACE_FLAG_NO_RETIRE)) || !(flags & BODY_RETIRED)) {
                 group[i] = 1;
                 car_surviving_count++;
             } else {
@@ -6804,12 +6805,12 @@ void car_set_cpu_control(CarBody *car) {
 
     // Allocates the state of the CPU driver; without memory the car stays under player control.
     value = car->flags;
-    car->flags = value | 0x04000000;
+    car->flags = value | BODY_CPU_CONTROL;
     car->cpu_driver = alloc_from_heap(__OSCurrHeap, sizeof(CpuDriver), car_str_file, VERSION_SELECT(0x1CB0, 0x1CB0, 0x1CAC));
     cpu_driver = car->cpu_driver;
     if (cpu_driver == NULL) {
         value = car->flags;
-        car->flags = value & 0xFBFFFFFF;
+        car->flags = value & ~BODY_CPU_CONTROL;
     } else {
         cpu_driver->heap = __OSCurrHeap;
         car->cpu_takeover = 1;
@@ -6830,13 +6831,13 @@ void car_set_all_cpu_control(void) {
 
     car = car_bodies;
     for (i = 0; i < car_body_count; i++, car++) {
-        if (car->flags & 0x04000000) {
+        if (car->flags & BODY_CPU_CONTROL) {
             continue;
         }
-        car->flags |= 0x04000000;
+        car->flags |= BODY_CPU_CONTROL;
         car->cpu_driver = alloc_from_heap(__OSCurrHeap, sizeof(CpuDriver), car_str_file, VERSION_SELECT(0x1cb0, 0x1cb0, 0x1cac));
         if (car->cpu_driver == 0) {
-            car->flags &= ~0x04000000;
+            car->flags &= ~BODY_CPU_CONTROL;
             continue;
         }
         car->cpu_driver->heap = __OSCurrHeap;
@@ -6866,7 +6867,7 @@ void car_restore_all_player_control(void) {
         if (*pending != 0xff) {
             object = &car_bodies[*pending];
             flags = object->flags;
-            flags &= 0xfbffffff;
+            flags &= ~BODY_CPU_CONTROL;
             object->flags = flags;
             object->port = i;
             if (object->cpu_driver != 0) {

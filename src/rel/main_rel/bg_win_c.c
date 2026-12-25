@@ -1,3 +1,4 @@
+#include "game/race_state.h"
 #include "game/hud_flag.h"
 #include "game/image_id.h"
 #include "game/race_mode.h"
@@ -62,7 +63,7 @@ void GameResultDisp(void *context) {
 
     index = camera_get_current_view();
     mask = 1 << index;
-    if ((game_race_state.flags & 0x00000800) != 0) {
+    if ((game_race_state.flags & RACE_FLAG_IS_REPLAY) != 0) {
         return;
     }
 
@@ -90,7 +91,7 @@ void GameResultDisp(void *context) {
         }
     }
 
-    if ((game_race_state.flags & 0x8) != 0) {
+    if ((game_race_state.flags & RACE_FLAG_HIDE_RESULTS) != 0) {
         return;
     }
 
@@ -98,7 +99,7 @@ void GameResultDisp(void *context) {
         game_result_draw_view_end(index, mask);
     }
 
-    if ((game_race_state.flags & 0x1000) == 0) {
+    if ((game_race_state.flags & RACE_FLAG_SHOW_RESULTS) == 0) {
         return;
     }
     if (bitmap_is_loaded(IMAGE_GROUP_RES) == 0) {
@@ -217,9 +218,9 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
     s32 otherY;
     s32 id;
 
-    if (game_race_state.flags & 0x1000) return;
+    if (game_race_state.flags & RACE_FLAG_SHOW_RESULTS) return;
     if (game_race_state.mode == RACE_MODE_TIME_ATTACK) start = 0;
-    else if (game_race_state.flags & 0x4000000) start = 0;
+    else if (game_race_state.flags & RACE_FLAG_PRACTICE) start = 0;
     else start = 300;
 
     entry = &game_race_state.players[car_get_body(view)->index];
@@ -503,7 +504,7 @@ void game_result_draw_retire(int end_timer) {
 
     s = sprite_default_packet;
 
-    if (game_race_state.flags & 0x8000) {
+    if (game_race_state.flags & RACE_FLAG_NO_RETIRE) {
         return;
     }
 
@@ -562,7 +563,7 @@ void game_result_draw_view_end(s32 index, u32 flags) {
         return;
     }
 
-    if (game_race_state.flags & 0x1000) {
+    if (game_race_state.flags & RACE_FLAG_SHOW_RESULTS) {
         game_result_views[index].retire_shown = 0;
     } else {
         game_result_views[index].retire_shown = 1;

@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
 #include "game/replay_event_names.h"
 #include "game/inline_math.h"
@@ -1721,12 +1722,12 @@ void ghost_calc_race(void) {
     } else {
         ghost_buffer_free_ratio = 1.0f - record_size / 16000.0f;
         car = car_get_body(0);
-        if ((car->flags & 4) != 0) {
+        if ((car->flags & BODY_LONG_AIRBORNE) != 0) {
             ghost_airborne_frames++;
         } else {
             ghost_airborne_frames = 0;
         }
-        if ((car->flags & 8) != 0) {
+        if ((car->flags & BODY_SPIN_ATTACK) != 0) {
             ghost_spin_attack_frames++;
         } else if (ghost_spin_attack_frames != 0) {
             ghost_spin_attack_frames = 0;
@@ -1735,7 +1736,7 @@ void ghost_calc_race(void) {
             *ghost_run_next_keep_flag = 1;
         } else {
             car_flags = car->flags;
-            if ((car_flags & 4) != 0 && (s32)ghost_airborne_frames < 3) {
+            if ((car_flags & BODY_LONG_AIRBORNE) != 0 && (s32)ghost_airborne_frames < 3) {
                 for (frame = ghost_run_time - 14; frame < ghost_run_time - 10; frame++) {
                     if ((s32)frame > 0) {
                         *(u8 *)(((uintptr_t)ghost_run_keep_flags) + frame) = 1;
@@ -1744,7 +1745,7 @@ void ghost_calc_race(void) {
                 ghost_run_keep_next_frame = 1;
                 *ghost_run_next_keep_flag = 1;
             } else {
-                if ((car_flags & 0x800000) != 0 || (car_flags & 0x10) != 0) {
+                if ((car_flags & BODY_HIT_WALL) != 0 || (car_flags & BODY_LANDED) != 0) {
                     momentum_len = mathutil_sqrt(vec3_len_sq(&car->momentum));
                     {
                     f64 speed = momentum_len / car->mass;
@@ -1817,7 +1818,7 @@ packed_flag:
                     mem_util_set(&ghost_car_bodies[i], 0, sizeof(CarBody));
                 }
             }
-            if ((car->flags & 0x40000) != 0) {
+            if ((car->flags & BODY_LAP_DONE) != 0) {
                 s32 currentLap;
                 if ((s8)ghost_previous_lap != (currentLap = ghost_player_lap)) {
                     lap_count = ghost_lap_count;
@@ -3176,7 +3177,7 @@ void ghost_update_car_body(CarBody *body, s32 index, Vec3 *pos, Vec3 *prev_pos, 
     }
 
     body->pos = *pos;
-    body->flags = 0x400;
+    body->flags = BODY_RUNNING;
     mathutil_mtx_copy(mtx, body->body_mtx);
     body->camera_slot = 0;
 
@@ -3702,7 +3703,7 @@ void StoryGhostStartDisp(void) {
                 ghost_car_bodies[1].kind = ghost_cars[0]->kind;
             }
             ghost_car_bodies[1].pos = pos;
-            ghost_car_bodies[1].flags = 0x400;
+            ghost_car_bodies[1].flags = BODY_RUNNING;
             mathutil_mtxA_from_identity();
             mathutil_mtxA_to_mtx(ghost_car_bodies[1].body_mtx);
             ghost_car_bodies[1].camera_slot = 0;

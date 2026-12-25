@@ -263,7 +263,7 @@ StoryTrigger story_mode_chapter1_race_triggers[VERSION_SELECT(78, 78, 75)] = {
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 7, 120},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 0x20000000},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 0, 3},
-        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, 0x80080},
+        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, RACE_FLAG_STOP_CARS | RACE_FLAG_SLOW_DOWN},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_TIME_UP},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_EVENTS, 1},
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 7, 120},
@@ -277,7 +277,7 @@ StoryTrigger story_mode_chapter1_race_triggers[VERSION_SELECT(78, 78, 75)] = {
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_EVENTS, 1},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 1},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
-        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, 0x80080},
+        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, RACE_FLAG_STOP_CARS | RACE_FLAG_SLOW_DOWN},
         {SCRIPT_DO, DO_FLAGS, FLAGS_CLEAR, (intptr_t)hud_flags, HUD_TIME_LEFT},
         {SCRIPT_DO, DO_FLAGS, FLAGS_CLEAR, (intptr_t)hud_flags, HUD_STORY_TIME_UP},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_FAILED},
@@ -522,7 +522,7 @@ StoryTrigger story_mode_chapter2_race_triggers[VERSION_SELECT(194, 194, 191)] = 
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 7, 0},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 1},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
-        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, 0x80080},
+        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, RACE_FLAG_STOP_CARS | RACE_FLAG_SLOW_DOWN},
         {SCRIPT_DO, DO_FLAGS, FLAGS_CLEAR, (intptr_t)hud_flags, HUD_TIME_LEFT},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_FAILED},
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 6, 120},
@@ -1286,7 +1286,7 @@ StoryTrigger story_mode_chapter3_race_triggers[VERSION_SELECT(687, 687, 684)] = 
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 7, 0},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 1},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
-        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, 0x80080},
+        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, RACE_FLAG_STOP_CARS | RACE_FLAG_SLOW_DOWN},
         {SCRIPT_DO, DO_FLAGS, FLAGS_CLEAR, (intptr_t)hud_flags, HUD_TIME_LEFT},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_FAILED},
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 6, 120},
@@ -1403,7 +1403,7 @@ StoryTrigger story_mode_chapter4_start_triggers[6] = {
 
 StoryTrigger story_mode_chapter4_race_triggers[VERSION_SELECT(830, 827, 827)] = {
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_ALWAYS, 1},
-        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, 0x10},
+        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, RACE_FLAG_BOOST_FROM_START},
         {SCRIPT_DO, DO_FLAGS, FLAGS_CLEAR, (intptr_t)hud_flags, HUD_MACHINE_STOCK | HUD_LAP_TIME},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_DISTANCE | HUD_STORY_ACCEL_ON},
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 1, 30},
@@ -2222,7 +2222,7 @@ StoryTrigger story_mode_chapter4_race_triggers[VERSION_SELECT(830, 827, 827)] = 
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 7, 0},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 1},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
-        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, 0x80080},
+        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, RACE_FLAG_STOP_CARS | RACE_FLAG_SLOW_DOWN},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_FAILED},
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 6, 120},
         {SCRIPT_DO, DO_HUD_SOURCE, HUD_SOURCE_TIMER, 6},
@@ -2388,7 +2388,7 @@ StoryTrigger story_mode_chapter5_race_triggers[VERSION_SELECT(99, 99, 93)] = {
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 7, 120},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 1},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
-        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, 0x80080},
+        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, RACE_FLAG_STOP_CARS | RACE_FLAG_SLOW_DOWN},
         {SCRIPT_DO, DO_FLAGS, FLAGS_CLEAR, (intptr_t)hud_flags, HUD_TIME_LEFT},
         {SCRIPT_DO, DO_FLAGS, FLAGS_CLEAR, (intptr_t)hud_flags, HUD_STORY_TIME_UP},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_FAILED},
@@ -2590,7 +2590,7 @@ StoryTrigger story_mode_chapter6_race_triggers[VERSION_SELECT(468, 468, 465)] = 
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_ACCEL_ON},
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 1, 30},
     {SCRIPT_ONCE, IF_RACING},
-        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, 0x10},
+        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, RACE_FLAG_BOOST_FROM_START},
         {SCRIPT_DO, DO_FLAGS, FLAGS_CLEAR, (intptr_t)hud_flags, HUD_STORY_ACCEL_ON},
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 1, 0},
     {SCRIPT_ONCE, IF_DIFFICULTY, COMPARE_EQ, DIFFICULTY_NORMAL},
@@ -2996,7 +2996,7 @@ StoryTrigger story_mode_chapter6_race_triggers[VERSION_SELECT(468, 468, 465)] = 
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 7, 120},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 1},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
-        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, 0x80080},
+        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, RACE_FLAG_STOP_CARS | RACE_FLAG_SLOW_DOWN},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_FAILED},
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 6, 120},
         {SCRIPT_DO, DO_HUD_SOURCE, HUD_SOURCE_TIMER, 6},
@@ -3198,7 +3198,7 @@ StoryTrigger story_mode_chapter7_race_triggers[VERSION_SELECT(114, 114, 111)] = 
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 6, 120},
         {SCRIPT_DO, DO_HUD_SOURCE, HUD_SOURCE_TIMER, 6},
         {SCRIPT_DO, DO_CPU_TAKES_OVER, 1},
-        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, 0x80},
+        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, RACE_FLAG_STOP_CARS},
         {SCRIPT_DO, DO_FLAGS, FLAGS_CLEAR, (intptr_t)hud_flags, HUD_TIME_LEFT},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_CLEAR},
 #if VERSION != VERSION_JPN
@@ -3222,7 +3222,7 @@ StoryTrigger story_mode_chapter7_race_triggers[VERSION_SELECT(114, 114, 111)] = 
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 7, 0},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 1},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
-        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, 0x80080},
+        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, RACE_FLAG_STOP_CARS | RACE_FLAG_SLOW_DOWN},
         {SCRIPT_DO, DO_FLAGS, FLAGS_CLEAR, (intptr_t)hud_flags, HUD_TIME_LEFT},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_FAILED},
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 6, 120},
@@ -3440,7 +3440,7 @@ StoryTrigger story_mode_chapter8_race_triggers[VERSION_SELECT(169, 169, 166)] = 
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 7, 0},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 1},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
-        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, 0x80080},
+        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, RACE_FLAG_STOP_CARS | RACE_FLAG_SLOW_DOWN},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_FAILED},
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 6, 120},
         {SCRIPT_DO, DO_HUD_SOURCE, HUD_SOURCE_TIMER, 6},
@@ -3506,7 +3506,7 @@ StoryTrigger story_mode_chapter9_race_triggers[VERSION_SELECT(47, 47, 44)] = {
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 6, 120},
         {SCRIPT_DO, DO_HUD_SOURCE, HUD_SOURCE_TIMER, 6},
         {SCRIPT_DO, DO_CPU_TAKES_OVER, 1},
-        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, 0x80},
+        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, RACE_FLAG_STOP_CARS},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_CLEAR},
 #if VERSION != VERSION_JPN
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_CLEAR_TIME},
@@ -3529,7 +3529,7 @@ StoryTrigger story_mode_chapter9_race_triggers[VERSION_SELECT(47, 47, 44)] = {
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 7, 0},
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_FLAGS_EVENTS, 1, 1},
     {SCRIPT_ONCE, IF_TIMER, 7, COMPARE_EQ, 0},
-        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, 0x80080},
+        {SCRIPT_DO, DO_FLAGS, FLAGS_SET, SCRIPT_FLAGS_RACE, RACE_FLAG_STOP_CARS | RACE_FLAG_SLOW_DOWN},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_FAILED},
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 6, 120},
         {SCRIPT_DO, DO_HUD_SOURCE, HUD_SOURCE_TIMER, 6},
@@ -5286,11 +5286,11 @@ void story_mode_game_set_steps(RaceState *race) {
     story_mode_scenario_ended = 0;
     race->race_start_init = story_mode_game_race_start_init;
     race->race_setup = story_mode_game_setup;
-    race->flags |= 0x100000;
+    race->flags |= RACE_FLAG_SOUND;
     if (story_mode_first_race_start != 0) {
         story_mode_first_race_start = 0;
     } else {
-        race->flags |= 0x200;
+        race->flags |= RACE_FLAG_SKIP_COURSE_VIEW;
     }
 }
 /* fzgx:end story_mode_game_set_steps */
@@ -5317,7 +5317,7 @@ s32 story_mode_game_race_start_init(RaceState *race) {
     race->check_race_end = story_mode_game_check_result;
     race->race_exit = story_mode_game_exit;
     camera_set_type(0, 0);
-    race->flags |= 8;
+    race->flags |= RACE_FLAG_HIDE_RESULTS;
     story_mode_remove_scenario_events();
     if (story_mode_chapter->triggers[2] != NULL) {
         Scenario_Init(&story_mode_scenario_context, story_mode_chapter->triggers[2], race);
@@ -5368,7 +5368,7 @@ s32 story_mode_game_check_result(RaceState *race) {
 /* fzgx:begin story_mode_game_fail_result_main */
 s32 story_mode_game_fail_result_main(RaceState *race) {
     if (story_mode_scenario_ended == 0) {
-        race->flags |= 0x80000;
+        race->flags |= RACE_FLAG_SLOW_DOWN;
     }
     return 0;
 }

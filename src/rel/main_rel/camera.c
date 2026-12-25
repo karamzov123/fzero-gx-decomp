@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/course_id.h"
 #include "game/replay_event_names.h"
 #include "game/inline_math.h"
@@ -1425,7 +1426,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
             if (level != 0) {
                 slotA = 0;
                 slotB = 0;
-                if (flags & 0x880) {
+                if (flags & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE)) {
                     sound_send_track_command(me, 0xa5100000, 0);
                     sound_send_track_command(me, 0xa6000000, 0);
                 } else {
@@ -1434,21 +1435,21 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                     sound_send_track_command(me, 0xa6000000, engine_pitch);
                 }
                 for (k = 0; k < numCams; k++) {
-                    if (sound_car_slots[k].id != 0xff && !(car_get_flags(sound_car_slots[k].id) & 0x80) &&
+                    if (sound_car_slots[k].id != 0xff && !(car_get_flags(sound_car_slots[k].id) & BODY_ENERGY_OUT) &&
                         ((car_get_surface_flags(sound_car_slots[k].id) >> 29) & 1)) {
                         slotA = k;
                         break;
                     }
                 }
                 for (k = 0; k < numCams; k++) {
-                    if (sound_car_slots[k].id != 0xff && !(car_get_flags(sound_car_slots[k].id) & 0x80) &&
+                    if (sound_car_slots[k].id != 0xff && !(car_get_flags(sound_car_slots[k].id) & BODY_ENERGY_OUT) &&
                         ((car_get_surface_flags(sound_car_slots[k].id) >> 25) & 1)) {
                         slotB = k;
                         break;
                     }
                 }
                 if (slotA == me) {
-                    if (((car_get_surface_flags(id) >> 29) & 1) && !(flags & 0x80)) {
+                    if (((car_get_surface_flags(id) / SURFACE_DIRT) & 1) && !(flags & BODY_ENERGY_OUT)) {
                         sound_send_track_command(4, 0xa5100000, level);
                         sound_send_track_command(4, 0xa6000000, engine_pitch);
 #if VERSION == VERSION_JPN
@@ -1460,7 +1461,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                     }
                 }
                 if (slotB == me) {
-                    if (((car_get_surface_flags(id) >> 25) & 1) && !(flags & 0x80)) {
+                    if (((car_get_surface_flags(id) / SURFACE_LAVA) & 1) && !(flags & BODY_ENERGY_OUT)) {
                         sound_send_track_command(5, 0xa5100000, level);
                         sound_send_track_command(5, 0xa6000000, engine_pitch);
 #if VERSION == VERSION_JPN
@@ -1471,7 +1472,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                         sound_send_track_command(5, 0xa6000000, 0);
                     }
                 }
-                if (((car_get_surface_flags(id) >> 26) & 1) && car_get_speed(id) > 850.0f &&
+                if (((car_get_surface_flags(id) / SURFACE_JUMP_PLATE) & 1) && car_get_speed(id) > 850.0f &&
                     !(sound_car_slots[me].flags & 4)) {
                     sound_se_play(0xa90a0700);
                     sound_car_slots[me].flags |= 4;
@@ -1610,7 +1611,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
         sound_play_car_event_se(sound_cars_by_distance[n], slot);
         sound_play_car_engine_start_se(sound_cars_by_distance[n]);
         flags = car_get_flags(sound_cars_by_distance[n]);
-        if (gain != 0 && !(flags & 0x880)) {
+        if (gain != 0 && !(flags & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE))) {
 #if VERSION != VERSION_JPN
             if (((game_total_frame_count + m) & 3) == 0)
 #endif

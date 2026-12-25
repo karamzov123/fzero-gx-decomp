@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/course_id.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
@@ -1208,7 +1209,7 @@ s32 phys_collide_car(CarBody *car, PhysObj *obj) {
         }
     }
     spin_attack = 0;
-    if ((car->flags & 8) && (flags & PHYS_CARHIT_VANISH) != 0) {
+    if ((car->flags & BODY_SPIN_ATTACK) && (flags & PHYS_CARHIT_VANISH) != 0) {
         spin_attack = 1;
     }
     radius = 0.99f * obj->radius * obj->scale.x + 2.0f * (spin_attack ? 2.0f : 1.0f);
@@ -1246,7 +1247,7 @@ s32 phys_collide_car(CarBody *car, PhysObj *obj) {
     obj->hit_partner = car;
     obj->hit_car_mask |= 1 << car->index;
     if ((obj->flags & PHYS_CARHIT_VANISH) != 0) {
-        if ((car->flags & 0x200) == 0) {
+        if ((car->flags & BODY_CPU) == 0) {
             obj->flags |= PHYS_NODISP | PHYS_NOCALC | PHYS_GET;
         }
         return 1;
@@ -1261,14 +1262,14 @@ s32 phys_collide_car(CarBody *car, PhysObj *obj) {
         sound_se_play(0xA9093200);
         break;
     case PHYS_TYPE_SROCK:
-        if (car->flags & 0x200) {
+        if (car->flags & BODY_CPU) {
             sound_play_car_slot_se(1, 0xA9090400);
         } else {
             sound_play_car_slot_se(0, 0xA9090400);
         }
         break;
     case PHYS_TYPE_ROCK:
-        if (car->flags & 0x200) {
+        if (car->flags & BODY_CPU) {
             sound_play_car_slot_se(1, 0xA9093100);
         } else {
             sound_play_car_slot_se(0, 0xA9093100);

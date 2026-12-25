@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
 #include "game/flag_bit.h"
 #include "game/inline_math.h"
@@ -305,7 +306,7 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
         s32 value = (s32)trigger->second_operand;
         switch (trigger->first_operand) {
         case WRECKED_CAR:
-            if (car_get_body(value)->flags & 0x80) result = 1;
+            if (car_get_body(value)->flags & BODY_ENERGY_OUT) result = 1;
             break;
         case WRECKED_BY_PLAYER:
             if (car_get_body(scenario_player_car)->destroy_count >= value) result = 1;

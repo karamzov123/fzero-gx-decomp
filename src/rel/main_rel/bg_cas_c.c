@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/flag_bit.h"
 #include "dol/av.h"
 #include "dol/gx_state_cache.h"
@@ -655,7 +656,7 @@ s32 emb_projection_can_draw_car(EmbProjection *projector) {
         return 0;
     }
     body = car->body;
-    if (body != 0 && (body->flags2 & 0x10) != 0) {
+    if (body != 0 && (body->flags2 & BODY2_WRECKED) != 0) {
         return 0;
     }
     return 1;
@@ -745,7 +746,7 @@ void emb_projection_draw_on_car(EmbProjection *projector, EmbProjectionView *vie
     }
     if (index == 0) {
         car_draw_body_emblem(racer, value);
-    } else if (racer->flags & 0x04000000) {
+    } else if (racer->flags & BODY_CPU_CONTROL) {
         car_draw_emblem_part_placed(racer, part, value);
     } else {
         car_draw_emblem_part_animated(racer, part, value);
@@ -783,7 +784,7 @@ void emb_projection_draw_part(EmbProjection *projector, EmbProjectionView *view)
         objput_set_dst_alpha(1, 0xFF);
         if (index == 0) {
             car_draw_body_emblem(racer, value);
-        } else if (racer->flags & 0x04000000) {
+        } else if (racer->flags & BODY_CPU_CONTROL) {
             car_draw_emblem_part_placed(racer, part, value);
         } else {
             car_draw_emblem_part_animated(racer, part, value);

@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/replay_event_names.h"
 #include "game/camera_tables.h"
 #include "game/float_constants.h"
@@ -367,11 +368,11 @@ void GameCameraExec(GameCamera *cam) {
                 angle = angle + (cam->uphill_blend * (preset.view[2].pitch - angle)) / 2.0;
             }
             k = rate_clamp90(FOVRATE90(speed));
-            if (car_flags & 0x400040) {
+            if (car_flags & (BODY_BOOST_PRESSED | BODY_ON_BOOST_PLATE)) {
                 cam->boost_pers = scale_clamp90(cam->pers, 1.35f, 80.0f, 108.0f);
                 if (camera_get_mode() == 1)
                     cam->boost_pers = scale_clamp90(cam->pers, 1.2f, cam->pers, 90.0f);
-            } else if ((car_flags & 0x20) && cam->view_preset != 3) {
+            } else if ((car_flags & BODY_BOOSTING) && cam->view_preset != 3) {
                 if (cam->boost_frames < 20) cam->boost_frames++;
                 if (cam->boost_frames > 10) {
                     if (cam->prev_speed < speed)
@@ -402,10 +403,10 @@ void GameCameraExec(GameCamera *cam) {
             cam->offset.z = (f32)(cam->offset.z + ((offset_z) - cam->offset.z) * 0.15);
             cam->pitch = cam->pitch + 0.15 * (angle - cam->pitch);
             camera_get_car_move((u8)cam->car_index, &car_move);
-            if (!is_wheel && (s32)car_has_drifting_corner(cam->car_index) == 1 && cam->view_preset != 0 && !(car_flags & 0x100)) {
+            if (!is_wheel && (s32)car_has_drifting_corner(cam->car_index) == 1 && cam->view_preset != 0 && !(car_flags & BODY_NO_DRIFT_CAMERA)) {
                 mathutil_mtxA_from_look_dir(&cam->pos, &cam->up_vec, &car_move);
                 mathutil_mtxA_to_mtx(goal_mtx);
-            } else if ((car_flags & 2) && cam->view_preset != 0 && 0.0f == car_body->ground_proximity) {
+            } else if ((car_flags & BODY_AIRBORNE) && cam->view_preset != 0 && 0.0f == car_body->ground_proximity) {
                 mathutil_mtxA_set_3x3(car_mtx);
                 mathutil_mtxA_rigid_inv_tf_vec(&car_move, &car_move);
                 mathutil_vec_to_euler(&car_move, move_angles);
@@ -450,7 +451,7 @@ void GameCameraExec(GameCamera *cam) {
                 { Vec3 up = {0.0f, 1.0f, 0.0f}; up_goal = up; }
                 mathutil_mtxA_tf_vec(&up_goal, &up_goal);
             }
-            airborne = car_flags & 2;
+            airborne = car_flags & BODY_AIRBORNE;
             k = 0.1f;
             if (airborne) k = 0.3f;
             k *= car_get_camera_up_rate(cam->car_index);
@@ -584,7 +585,7 @@ void GameCameraExec(GameCamera *cam) {
             }
         }
     case 5:
-        if (!(car_body->flags2 & 0x10))
+        if (!(car_body->flags2 & BODY2_WRECKED))
             mathutil_vec_lerp(&cam->intr, &car_pos, &cam->intr, 0.2f );
         game_camera_update_shake(cam);
         break;
@@ -755,16 +756,16 @@ void camera_update_view_state(GameCamera *obj) {
     port = car_get_port(obj->car_index);
     camera_slot = car_get_camera_slot(obj->car_index);
     cur_state = camera_get_view_state(camera_slot);
-    if ((mode_current != MD_STORY) && (car_get_flags(obj->car_index) & 0x10000)) {
+    if ((mode_current != MD_STORY) && (car_get_flags(obj->car_index) & BODY_FINISHED)) {
         camera_set_view_state(camera_slot, 2);
         return;
     }
-    if (!(car_get_flags(obj->car_index) & 1)) {
-        if (car_get_flags(obj->car_index) & 0x800) {
+    if (!(car_get_flags(obj->car_index) & BODY_CAN_RESTART)) {
+        if (car_get_flags(obj->car_index) & BODY_OUT_OF_COURSE) {
             camera_set_view_state(camera_slot, 5);
             return;
         }
-        if (car_get_flags(obj->car_index) & 0x80) {
+        if (car_get_flags(obj->car_index) & BODY_ENERGY_OUT) {
             return;
         }
     }
@@ -808,7 +809,7 @@ void camera_update_view_preset(GameCamera *cam) {
         camera_set_view_preset_id(camera, 5);
     } else if (1 == state->restart_timer) {
         camera_set_view_preset_id(camera, cam->saved_view_preset);
-    } else if (car_get_flags(cam->car_index) & 0x80) {
+    } else if (car_get_flags(cam->car_index) & BODY_ENERGY_OUT) {
         camera_set_view_preset_id(camera, 5);
     } else {
         cam->saved_view_preset = value;

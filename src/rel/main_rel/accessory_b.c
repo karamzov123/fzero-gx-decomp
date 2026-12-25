@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
 #include "rel/main_rel/ghost_api.h"
 #include "dol/gx_state_cache.h"
@@ -187,10 +188,10 @@ void CheckDisp(void *context) {
     if (0.0f == dist) {
         return;
     }
-    if (car_get_flags(id) & 0x10880) {
+    if (car_get_flags(id) & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE | BODY_FINISHED)) {
         return;
     }
-    if (car_get_flags(target) & 0x8000880) {
+    if (car_get_flags(target) & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE | BODY_RETIRED)) {
         return;
     }
     count = game_get_surviving_racer_count();
@@ -471,7 +472,7 @@ void check_draw_overhead_tags(void) {
             mode = story_progress.show_rank_tags;
         for (i = 0; i < race.racer_count; i++) {
             body = car_get_body(i);
-            if (body->flags & 0x8000880)
+            if (body->flags & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE | BODY_RETIRED))
                 continue;
             progress = (u8 *)body->progress;
             if (body->camera_slot != -1 && camera_get_current_view() == body->camera_slot)
@@ -482,7 +483,7 @@ void check_draw_overhead_tags(void) {
                 if (idx == -1 && !is_rival)
                     continue;
             }
-            if (body->flags & 0x10000)
+            if (body->flags & BODY_FINISHED)
                 continue;
             car_get_ground_normal(i, &ground_normal);
             if (idx != -1) {

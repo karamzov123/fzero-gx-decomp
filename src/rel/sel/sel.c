@@ -1,3 +1,4 @@
+#include "game/race_state.h"
 #include "game/image_id.h"
 #include "game/race_mode.h"
 #include "game/course_id.h"
@@ -832,7 +833,7 @@ void sel_setup_race(void) {
             game_set_race_mode(RACE_MODE_PRACTICE);
         } else {
             game_set_race_mode(RACE_MODE_NO_RECORD);
-            game_set_start_flags(0x4000010);
+            game_set_start_flags(RACE_FLAG_BOOST_FROM_START | RACE_FLAG_PRACTICE);
         }
         game_clear_start_flags(0x20000);
         break;
@@ -860,12 +861,12 @@ void sel_setup_race(void) {
             }
             camera_set_3p_layout(sel);
             if (race_select.handicap_on == 1) {
-                game_set_start_flags(0x20000);
+                game_set_start_flags(RACE_FLAG_HANDICAP);
             } else {
                 game_clear_start_flags(0x20000);
             }
             if (race_select.vs_restore_on == 1) {
-                game_set_start_flags(0x8000);
+                game_set_start_flags(RACE_FLAG_NO_RETIRE);
             } else {
                 game_clear_start_flags(0x8000);
             }
@@ -873,7 +874,7 @@ void sel_setup_race(void) {
             lap_count = race_select.practice_lap_num;
             car_count_or_course = (race_select.cpu_num + race_select.player_num) & 0xFF;
             if (race_select.practice_restore_on == 1) {
-                game_set_start_flags(0x8000);
+                game_set_start_flags(RACE_FLAG_NO_RETIRE);
             } else {
                 game_clear_start_flags(0x8000);
             }

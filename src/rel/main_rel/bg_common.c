@@ -1,3 +1,5 @@
+#include "game/main_rel/car_flags.h"
+#include "game/race_state.h"
 #include "game/replay_event_names.h"
 #include "rel/main_rel/spline.h"
 #include "game/float_constants.h"
@@ -961,8 +963,8 @@ void Starter(void *countdown) {
                 if (now > bounds[phase]) break;
             }
             camera_setup_view(j);
-            if ((car_get_flags(camera_get_current_view_car()) & 0x8000) == 0) {
-                if ((game_race_state.flags & 0x100) != 0 && game_get_submode() == SMD_GAME_RACE_START)
+            if ((car_get_flags(camera_get_current_view_car()) & BODY_START_HOLD) == 0) {
+                if ((game_race_state.flags & RACE_FLAG_ROLLING_START) != 0 && game_get_submode() == SMD_GAME_RACE_START)
                     starter_calc_path(j, 1);
                 else
                     starter_calc_path(j, 0);

@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/inline_math.h"
 #include "game/skeleton.h"
 #include "rel/main_rel/camera_api.h"
@@ -297,10 +298,10 @@ void burner_flame_update(BurnerObj *obj) {
     p = obj->owner;
     i = 0;
     flags = p->flags;
-    short_burst_flag = flags & 0x80000;
+    short_burst_flag = flags & BODY_ENGINE_KICK;
     prevPos = obj->worldPos;
-    boost_flag = flags & 0x20;
-    long_burst_flag = flags & 0x100000;
+    boost_flag = flags & BODY_BOOSTING;
+    long_burst_flag = flags & BODY_LAUNCHED;
     if (short_burst_flag != 0) {
         obj->burstTimer = 0x1e;
     }

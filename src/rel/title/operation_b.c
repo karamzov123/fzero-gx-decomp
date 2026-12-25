@@ -56,10 +56,10 @@ void title_ranking_race_setup(RaceState *race) {
     race->race_update_paused = title_ranking_race_update_paused;
     race->check_race_end = title_ranking_race_check_end;
     race->race_start_init = title_ranking_race_start;
-    race->flags |= 513;
-    race->flags = (race->flags | 0x200000) | 256;
-    race->flags |= 32768;
-    race->flags |= 0x1000000;
+    race->flags |= RACE_FLAG_SKIP_INTRO | RACE_FLAG_SKIP_COURSE_VIEW;
+    race->flags = (race->flags | RACE_FLAG_NO_RULES) | 256;
+    race->flags |= RACE_FLAG_NO_RETIRE;
+    race->flags |= RACE_FLAG_NO_EFFECTS;
     camera_set_type(1, 0);
 }
 

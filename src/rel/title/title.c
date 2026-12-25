@@ -420,13 +420,13 @@ s32 title_demo_race_update(RaceState *race) {
         title_demo_frames_left = FRAMES(title_steps[title_demo_step].wait);
     }
     if (title_steps[title_demo_step].cmd == 6) {
-        race->flags &= ~4;
+        race->flags &= ~RACE_FLAG_SUSPENDED;
         return 2;
     }
     if (title_steps[title_demo_step].cmd == 0) {
-        race->flags &= ~4;
+        race->flags &= ~RACE_FLAG_SUSPENDED;
     } else {
-        race->flags |= 4;
+        race->flags |= RACE_FLAG_SUSPENDED;
         font_reset();
         font_set_align(9);
         font_enable_shadow();

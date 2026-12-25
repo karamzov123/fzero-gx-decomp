@@ -179,11 +179,11 @@ void replay_mode_read_replay(void) {
     game_set_player_entrants(n, replay_mode_entrants);
     game_request_start(replay_mode_race_setup, 1);
     if (flag != 0) {
-        game_set_start_flags(0x20000);
+        game_set_start_flags(RACE_FLAG_HANDICAP);
     } else {
         game_clear_start_flags(0x20000);
     }
-    game_set_start_flags(0x800000);
+    game_set_start_flags(RACE_FLAG_RECORDED);
 }
 /* fzgx:end replay_mode_read_replay */
 

@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "dolphin/pad.h"
 #include "types.h"
 #include "dol/mem_util.h"
@@ -98,7 +99,7 @@ void RumbleSetUnlessRetired(int port, void *kind, void *frames) {
 
     value = car_get_port_car_index((s8)port);
     if (value >= 0) {
-        switch (car_get_flags2(value) & 0x10) {
+        switch (car_get_flags2(value) & BODY2_WRECKED) {
         case 0:
             RumbleSet(port, (intptr_t)kind, (intptr_t)frames);
             break;

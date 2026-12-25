@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/course_id.h"
 #include "game/flag_bit.h"
 #include "game/float_constants.h"
@@ -1888,7 +1889,7 @@ void background_setup_view(void) {
         } else if (((s32)camera_is_fix_mode()) != 0) {
             vec_set_xyz(&pos, 0.0f, 1.0f, -0.1f);
             group = stcoli_data->segments->track != NULL ? stcoli_data->segments->track->draw_area_flags : 0;
-        } else if (restart_timer == 0 && (flags & 0x800)) {
+        } else if (restart_timer == 0 && (flags & BODY_OUT_OF_COURSE)) {
             pos = background_last_car_pos[slot];
             group = background_last_draw_areas[slot];
         } else {

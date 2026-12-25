@@ -1,3 +1,4 @@
+#include "game/race_state.h"
 #include "game/image_id.h"
 #include "game/race_mode.h"
 #include "rel/main_rel/enemy_ctrl_b_api.h"
@@ -297,7 +298,7 @@ void result_draw_race_mode_label(u32 unused, s32 pos_y, u32 view) {
     FontDrawPacket packet;
     s32 mode;
 
-    if (game_race_state.flags & 0x04000000) {
+    if (game_race_state.flags & RACE_FLAG_PRACTICE) {
         mode = 7;
     } else {
         switch (game_race_state.mode) {

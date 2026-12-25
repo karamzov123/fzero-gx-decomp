@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
 #include "game/flag_bit.h"
 #include "game/float_constants.h"
@@ -4545,7 +4546,7 @@ void effect_update_car_spin_atk(EffectObject *e) {
 
     flags = car_get_flags(e->car_index);
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    if (((flags & 0x8) || (flags & 0x20000)) && BIT_TEST_MSB(e->flags, 18)) {
+    if (((flags & BODY_SPIN_ATTACK) || (flags & BODY_SIDE_ATTACK)) && BIT_TEST_MSB(e->flags, 18)) {
         e->timer++;
     } else {
         e->rot_vel.x *= 0.98f;

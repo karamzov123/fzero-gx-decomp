@@ -3,6 +3,7 @@
 
 #include "game/main_rel/car_progress.h"
 #include "types.h"
+#include "version.h"
 #include "layout_check.h"
 #include "game/vec3.h"
 #include "game/race_result.h"
@@ -16,6 +17,38 @@ struct CarBody;
 typedef struct RaceState RaceState;
 typedef s32 (*GameStepFn)(RaceState *race);
 typedef s32 (*GameModeFn)(RaceState *race);
+
+/* RaceState.flags, named by what game.c does with them. */
+#define RACE_FLAG_SKIP_INTRO 0x1        /* no course view and no countdown */
+#define RACE_FLAG_PAUSED 0x2            /* paused without the pause menu */
+#define RACE_FLAG_SUSPENDED 0x4         /* the mode neither runs nor draws */
+#define RACE_FLAG_HIDE_RESULTS 0x8
+#define RACE_FLAG_BOOST_FROM_START 0x10 /* otherwise from the second lap on */
+#define RACE_FLAG_NO_PROGRESS 0x20      /* laps, goals and retirements do not count */
+#define RACE_FLAG_ENDLESS 0x40          /* the last lap does not finish the race */
+#define RACE_FLAG_STOP_CARS 0x80        /* cars brake fully until they stand */
+#define RACE_FLAG_ROLLING_START 0x100
+#define RACE_FLAG_SKIP_COURSE_VIEW 0x200
+#define RACE_FLAG_A_PAUSES 0x400 /* the A button pauses as well; nothing sets it */
+#define RACE_FLAG_IS_REPLAY 0x800
+#define RACE_FLAG_SHOW_RESULTS 0x1000
+#define RACE_FLAG_FAILED 0x2000
+#define RACE_FLAG_COUNTDOWN 0x4000 /* the countdown has begun */
+#define RACE_FLAG_NO_RETIRE 0x8000
+#define RACE_FLAG_ENDED_BY_GOAL 0x10000
+#define RACE_FLAG_HANDICAP 0x20000 /* cars behind the leader get faster */
+#define RACE_FLAG_TIME_LIMIT 0x40000
+#define RACE_FLAG_SLOW_DOWN 0x80000 /* cars brake gently */
+#define RACE_FLAG_SOUND 0x100000
+#define RACE_FLAG_NO_RULES 0x200000 /* cars run, but nobody finishes or loses energy */
+#define RACE_FLAG_RESULT_SAVED 0x400000
+#define RACE_FLAG_RECORDED 0x800000 /* the race is recorded for a replay, or played from one */
+#define RACE_FLAG_NO_EFFECTS 0x1000000
+#define RACE_FLAG_NO_CAR_EFFECTS 0x2000000
+#define RACE_FLAG_PRACTICE 0x4000000
+#if VERSION != VERSION_JPN
+#define RACE_FLAG_NO_PAUSE 0x8000000
+#endif
 
 struct RaceState {
     u32 flags;

@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/replay_event_names.h"
 #include "game/inline_math.h"
 #include "dol/sasnd.h"
@@ -1669,7 +1670,7 @@ void sound_update_race(void) {
     for (i = 0; i < sound_car_slot_count; slot++, i++) {
         id = slot->id;
         flags = car_get_flags(id);
-        if (!(flags & 0x800000)) {
+        if (!(flags & BODY_HIT_WALL)) {
             s8 *count;
             SoundPair *pair;
             pair = &sound_wall_hits[id];
@@ -1680,7 +1681,7 @@ void sound_update_race(void) {
                 *count = 10;
             }
         }
-        if (!(flags & 0x2000000)) {
+        if (!(flags & BODY_HIT_CAR)) {
             s8 *count;
             SoundPair *pair;
             pair = &sound_car_hits[id];
@@ -1778,7 +1779,7 @@ void sound_enable_car_sounds(void) {
     sound_car_sounds_enabled = 1;
     sound_prev_recharge_car_count = 0;
     for (i = 0; i < 4; i++) {
-        sound_prev_car_flags[i] &= ~0x80;
+        sound_prev_car_flags[i] &= ~BODY_ENERGY_OUT;
     }
 }
 
@@ -2260,7 +2261,7 @@ void sound_update_final_lap_bgm(void) {
         id = info.rank_order[i];
         flags = car_get_flags(id);
         entry = info.records[i];
-        if (!(flags & 0x200)) {
+        if (!(flags & BODY_CPU)) {
             break;
         }
     }
@@ -2279,7 +2280,7 @@ void sound_update_final_lap_bgm(void) {
         ADXT_Pause(sound_streams->voice, 0);
         flags = sound_pending_flags;
         sound_final_lap_bgm_is_pending = 0;
-        sound_pending_flags = flags & ~0x20;
+        sound_pending_flags = flags & ~BODY_BOOSTING;
     }
     sound_command_received = 0;
 }
@@ -2611,8 +2612,8 @@ void sound_update_car_pit_and_brake_sounds(void) {
         for (i = 0; i < n; i++) {
             id = tbl[i].id;
             flags = car_get_flags(id);
-            if (id != 0xFF && !(flags & 0x280)) {
-                if ((car_get_surface_flags(id) >> 27) & 1) {
+            if (id != 0xFF && !(flags & (BODY_ENERGY_OUT | BODY_CPU))) {
+                if ((car_get_surface_flags(id) / SURFACE_PIT) & 1) {
                     if (!(sound_fade_flags & 0x20)) {
                         SndSendControlChange(1, 7, 0xB0070000, tbl[i].volume);
                     }
@@ -2700,8 +2701,8 @@ void sound_play_car_engine_start_se(u32 car) {
     s32 i;
     if (game_is_sound_enabled() != 0) {
         for (i = 0; i < sound_car_slot_count; i++) {
-            if (id == sound_car_slots[i].id && sound_car_slots[i].se_volume != 0 && (car_get_flags(id) & 0x400) != 0 &&
-                (sound_prev_car_flags[i] & 0x400) == 0 && sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
+            if (id == sound_car_slots[i].id && sound_car_slots[i].se_volume != 0 && (car_get_flags(id) & BODY_RUNNING) != 0 &&
+                (sound_prev_car_flags[i] & BODY_RUNNING) == 0 && sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
                 SndSendCommand(0xA9091000);
             }
         }
@@ -2726,25 +2727,25 @@ void sound_play_car_event_se(u32 car_index, u32 slot) {
     flags2 = car_get_flags2(car);
 
     if (sound_car_slots[slot].se_volume != 0) {
-        if ((flags & 0x8) && !(sound_prev_car_flags[slot] & 0x8)) {
+        if ((flags & BODY_SPIN_ATTACK) && !(sound_prev_car_flags[slot] & BODY_SPIN_ATTACK)) {
             sound_play_se_if_free(0xA9090E00);
-        } else if ((flags & 0x20000) && !(sound_prev_car_flags[slot] & 0x20000)) {
+        } else if ((flags & BODY_SIDE_ATTACK) && !(sound_prev_car_flags[slot] & BODY_SIDE_ATTACK)) {
             sound_play_se_if_free(0xA9091D00);
-        } else if ((flags & 0x80) && !(sound_prev_car_flags[slot] & 0x80) && !(flags & 0x200)) {
+        } else if ((flags & BODY_ENERGY_OUT) && !(sound_prev_car_flags[slot] & BODY_ENERGY_OUT) && !(flags & BODY_CPU)) {
             sound_play_se_if_free(0xA9091100);
         }
 
-        if (flags & 0x100000) {
+        if (flags & BODY_LAUNCHED) {
             sound_play_se_if_free(0xA9091300);
-        } else if (flags & 0x80000) {
+        } else if (flags & BODY_ENGINE_KICK) {
             sound_play_se_if_free(0xA9091400);
         }
 
-        if (flags & 0x200) {
+        if (flags & BODY_CPU) {
             return;
         }
 
-        if ((flags & 0x10000) && !(sound_prev_car_flags[slot] & 0x10000)) {
+        if ((flags & BODY_FINISHED) && !(sound_prev_car_flags[slot] & BODY_FINISHED)) {
             sound_play_se_if_free(0xA9091C00);
             sound_play_se_if_free(0xA9091600);
         }
@@ -2759,7 +2760,7 @@ void sound_play_car_event_se(u32 car_index, u32 slot) {
         }
     }
 
-    if ((flags & 0x80) && !(sound_prev_car_flags[slot] & 0x80)) {
+    if ((flags & BODY_ENERGY_OUT) && !(sound_prev_car_flags[slot] & BODY_ENERGY_OUT)) {
         sound_play_se_if_free(0xA9091C00);
         sound_play_se_if_free(0xA9091600);
         sound_prev_roll_angles[slot] = 0;
@@ -2783,7 +2784,7 @@ void sound_update_car_landing_se(void) {
     for (i = 0; i < sound_car_slot_count; i++) {
         id = sound_car_slots[i].id;
         flags = car_get_flags(id);
-        if ((flags & 0x10) && car_get_speed(id) > 5.0f) {
+        if ((flags & BODY_LANDED) && car_get_speed(id) > 5.0f) {
             volume = sound_car_slots[i].se_volume;
             if (volume != 0) {
                 pair = &sound_car_landings[id];
@@ -2791,7 +2792,7 @@ void sound_update_car_landing_se(void) {
 #if VERSION == VERSION_PAL
                     SndSendControlChange(1, 0x10, 0xB0270000, volume);
 #endif
-                    if (flags & 0x200) {
+                    if (flags & BODY_CPU) {
                         SndSendControlChange(1, 0x10, 0xB0270000, volume);
                         if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
                             SndSendCommand(0xA9090700);
@@ -2839,7 +2840,7 @@ void sound_play_car_low_energy_se(s32 car, s32 counter) {
     if (game_is_sound_enabled() != 0) {
         switch (counter) {
         case 0:
-            if ((car_get_flags(car) & 0x280) == 0) {
+            if ((car_get_flags(car) & (BODY_ENERGY_OUT | BODY_CPU)) == 0) {
                 for (counter = 0; counter < sound_car_slot_count; counter++) {
                     if (car == sound_car_slots[counter].id && sound_car_slots[counter].se_volume != 0) {
                         SndSendControlChange(1, 0x10, 0xB0270000, sound_car_slots[counter].se_volume);
@@ -2997,7 +2998,7 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
     if ((u32)view_count > 1) {
         for (i = 0; i < view_count; i++) {
             car_id = sound_car_slots[i].id;
-            if ((u32)car_id != 255 && (car_get_flags(car_id) & 0x2) != 0) {
+            if ((u32)car_id != 255 && (car_get_flags(car_id) & BODY_AIRBORNE) != 0) {
                 air_slot = i;
                 break;
             }
@@ -3218,13 +3219,13 @@ void sound_play_reverse_and_lap_se(u32 car, u8 unused_value, CarProgress *state)
     flags = car_get_flags(car);
     car_get_body(car);
 
-    if (!(flags & 0x00010880)) {
+    if (!(flags & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE | BODY_FINISHED))) {
         if (state->is_reverse && state->reverse_changed &&
             !(sound_is_paused) && sound_active_voice_count <= 0x2D) {
             SndSendCommand(0xA9061800);
         }
 
-        if ((flags & 0x00040000) &&
+        if ((flags & BODY_LAP_DONE) &&
             !(sound_is_paused) && sound_active_voice_count <= 0x2D) {
             SndSendCommand(0xA9092000);
         }

@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/rand.h"
 #include "rel/main_rel/rep_memcard_api.h"
 #include "game/main_rel/live_camera_types.h"
@@ -123,7 +124,7 @@ void replay_update_input(PadControl *inputs, u8 *out, u8 *mask) {
             replay_input_end = replay_state.buffer->end = replay_state.buffer->index;
         } else if ((flags >> 2) & 1) {
             for (i = 0; i < 4; i++) {
-                if (replay_state.active[i] == 0 || (car_get_flags(i) & 0x04000000)) {
+                if (replay_state.active[i] == 0 || (car_get_flags(i) & BODY_CPU_CONTROL)) {
                     continue;
                 }
                 replay_find_prev_input(&base[replay_state.buffer->index], &entry, i);
@@ -446,13 +447,13 @@ void ReplayInfoEncode(ReplayState *state) {
         if (!active) {
             continue;
         }
-        if (car_flags & 0x10000) {
+        if (car_flags & BODY_FINISHED) {
             state->done[i] = 1;
             replay_add_event(state, i, i, 6, value);
-        } else if (car_flags & 0x40000) {
+        } else if (car_flags & BODY_LAP_DONE) {
             replay_add_event(state, i, i, 7, value);
         } else if (has_port) {
-            if (car_flags & 0x2000000) {
+            if (car_flags & BODY_HIT_CAR) {
                 car_get_pos(i, &pos);
                 k = i;
                 for (j = i + 1; j < count; j++) {
@@ -464,7 +465,7 @@ void ReplayInfoEncode(ReplayState *state) {
                         }
                     }
                 }
-            } else if (car_flags & 0x800000) {
+            } else if (car_flags & BODY_HIT_WALL) {
                 replay_add_event(state, i, i, 3, value);
             } else {
                 replay_update_rank(state, track, count, i, value);
@@ -550,7 +551,7 @@ void replay_add_goal_events(void) {
         if (index < game_race_state.racer_count &&
             (s8)car_get_port(index) != -1 &&
             replay_state.done[index] == 0 &&
-            (car_get_flags(index) & 0x10000) != 0) {
+            (car_get_flags(index) & BODY_FINISHED) != 0) {
             replay_add_event(&replay_state, index, index, 6, car_get_rank(index));
         }
     }

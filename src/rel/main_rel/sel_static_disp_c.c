@@ -1,3 +1,4 @@
+#include "game/race_state.h"
 #include "game/race_mode.h"
 #include "rel/main_rel/ranking_api.h"
 #include "rel/main_rel/spline_api.h"
@@ -450,7 +451,7 @@ void result_init(void) {
 void GameResultCtrl(void *context) {
     s32 flag = 1;
 
-    if ((game_race_state.flags & 0x8) == 0 && (game_race_state.flags & 0x1000) != 0) {
+    if ((game_race_state.flags & RACE_FLAG_HIDE_RESULTS) == 0 && (game_race_state.flags & RACE_FLAG_SHOW_RESULTS) != 0) {
         if (game_result_input_delay_frames != 0) {
             flag = 0;
         } else {
@@ -649,7 +650,7 @@ void result_time_main(void) {
     if (!PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
         return;
     }
-    if ((game_race_state.flags & 0x4000000) != 0) {
+    if ((game_race_state.flags & RACE_FLAG_PRACTICE) != 0) {
         if (game_race_state.racer_count >= 2) {
             open_race_places(7);
         } else {

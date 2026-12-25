@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "dol/av.h"
 #include "dol/mtx.h"
 #include "game/main_rel/face_types.h"
@@ -548,7 +549,7 @@ void Face(void *context) {
             if (entry->shake_timer != 0) {
                 entry->shake_timer--;
             }
-            if ((car_get_flags(entry->car_index) & 0x2800000) && game_get_submode() == SMD_GAME_RACE) {
+            if ((car_get_flags(entry->car_index) & (BODY_HIT_WALL | BODY_HIT_CAR)) && game_get_submode() == SMD_GAME_RACE) {
                 entry->shake_timer = 10;
             }
             if (entry->shown_rank != entry->rank) {
@@ -833,7 +834,7 @@ FaceListEntry *face_find_by_rank(s32 player) {
     for (i = 0; i < face_entry_count; i++) {
         if (player == face_entries[i].shown_rank) {
             if (game_get_submode() == 0x29 &&
-                (car_get_flags(face_entries[i].car_index) & 0x20000880) != 0) {
+                (car_get_flags(face_entries[i].car_index) & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE | BODY_NOT_RANKED)) != 0) {
                 return 0;
             }
             return &face_entries[i];

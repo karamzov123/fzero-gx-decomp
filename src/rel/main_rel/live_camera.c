@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
 #include "game/course_id.h"
 #include "game/replay_event_names.h"
@@ -844,7 +845,7 @@ void live_camera_change_car(LiveCamera *camera) {
     camera->selected_car_index = camera->car_index;
 
     flags = car_get_flags(camera->car_index);
-    if ((flags & 0x800) && !(flags & 1)) {
+    if ((flags & BODY_OUT_OF_COURSE) && !(flags & BODY_CAN_RESTART)) {
         start_index = camera->car_index;
         do {
             car_get_body(camera->car_index)->camera_slot = -1;
@@ -863,7 +864,7 @@ void live_camera_change_car(LiveCamera *camera) {
             if (camera->car_index < 0) {
                 camera->car_index = car_get_count() - 1;
             }
-        } while ((car_get_flags(camera->car_index) & 0x800) && start_index != camera->car_index);
+        } while ((car_get_flags(camera->car_index) & BODY_OUT_OF_COURSE) && start_index != camera->car_index);
 
         if (camera->car_index >= car_get_count()) {
             camera->car_index = 0;
@@ -1786,7 +1787,7 @@ void live_camera_pick_next_shot(LiveCamera *camera) {
         rnd = rand15();
         car_rnd = rnd;
         camera->car_index = car_rnd % car_get_count();
-        if ((car_get_flags(camera->car_index) & 0x1) == 0) {
+        if ((car_get_flags(camera->car_index) & BODY_CAN_RESTART) == 0) {
             skip_flags = 0x8000880;
             if ((car_get_flags(camera->car_index) & skip_flags) != 0) {
                 first_car = camera->car_index;

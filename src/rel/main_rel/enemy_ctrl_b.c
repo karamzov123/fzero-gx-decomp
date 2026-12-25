@@ -1,3 +1,5 @@
+#include "game/main_rel/car_flags.h"
+#include "game/race_state.h"
 #include "game/hud_flag.h"
 #include "game/image_id.h"
 #include "game/race_mode.h"
@@ -260,7 +262,7 @@ void hud_draw_screen(void) {
 
     for (i = 0, p = hud_flags; i < 4; i++, p++) {
         x = *p;
-        if (x & 1) {
+        if (x & HUD_TOGGLE) {
             *p = ~x;
         }
     }
@@ -302,7 +304,7 @@ void hud_draw_screen(void) {
         s32 t;
         s32 q;
 
-        if (game_race_state.flags & 0x40000) {
+        if (game_race_state.flags & RACE_FLAG_TIME_LIMIT) {
             t = 0x63;
             q = (game_race_state.time_limit_frames + 0x3b) / 60;
             if (q < 0x63) {
@@ -885,12 +887,12 @@ void hud_draw_energy_meter(s32 car_index) {
     actor = car_get_progress(car_index);
     race_time = actor->race_time.min * 60000 + actor->race_time.sec * 1000 + actor->race_time.ms;
     lap_time = actor->lap_times[1].min * 60000 + actor->lap_times[1].sec * 1000 + actor->lap_times[1].ms;
-    width = 0.5f * ((lap_time != 0 && !(game_race_state.flags & 0x10)) ? race_time - lap_time : 9999);
+    width = 0.5f * ((lap_time != 0 && !(game_race_state.flags & RACE_FLAG_BOOST_FROM_START)) ? race_time - lap_time : 9999);
     obj = car_index;
     full = bitmap_get_image_width(BMP_RAC_ENERGY_POW) * car_get_energy(obj) / 100.0f;
     flag = width < full - 16.0f;
     alpha = 1.0f;
-    if (!(hud_flags[camera_get_current_view()] >> 30 & 1)) {
+    if (!HUD_SHOWS(camera_get_current_view(), HUD_ENERGY)) {
         return;
     }
     if (actor == NULL) {
@@ -923,7 +925,7 @@ void hud_draw_energy_meter(s32 car_index) {
     packet.z = 50.0f;
     sprite_draw_in_viewport(&packet);
 
-    if (actor->lap + 1 >= 2 || (game_race_state.flags & 0x10)) {
+    if (actor->lap + 1 >= 2 || (game_race_state.flags & RACE_FLAG_BOOST_FROM_START)) {
         packet = sprite_default_packet;
         packet.image = BMP_RAC_ENERGY_POW;
         if (flag) {
@@ -978,13 +980,13 @@ void hud_draw_energy_meter(s32 car_index) {
         sprite_draw_in_viewport(&packet);
     }
 
-    if (!(hud_flags[camera_get_current_view()] >> 20 & 1)) {
+    if (!HUD_SHOWS(camera_get_current_view(), HUD_ENERGY_LIGHT)) {
         return;
     }
-    if (!(car_get_flags(obj) & 0x40)) {
+    if (!(car_get_flags(obj) & BODY_BOOST_PRESSED)) {
         return;
     }
-    if (car_get_flags(obj) & 0x800) {
+    if (car_get_flags(obj) & BODY_OUT_OF_COURSE) {
         return;
     }
     sprite = sprite_alloc_object();
@@ -1032,7 +1034,7 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
     full = bitmap_get_image_width(BMP_RAC_ENERGY_POW) * car_get_energy(obj) / 100.0f;
     flag = width < full - 16.0f;
     alpha = 1.0f;
-    if (!(hud_flags[camera_get_current_view()] >> 30 & 1)) {
+    if (!HUD_SHOWS(camera_get_current_view(), HUD_ENERGY)) {
         return;
     }
     if (flag) {
@@ -1129,13 +1131,13 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
         SprToBuf(&packet);
     }
 
-    if (!(hud_flags[camera_get_current_view()] >> 20 & 1)) {
+    if (!HUD_SHOWS(camera_get_current_view(), HUD_ENERGY_LIGHT)) {
         return;
     }
-    if (!(car_get_flags(obj) & 0x40)) {
+    if (!(car_get_flags(obj) & BODY_BOOST_PRESSED)) {
         return;
     }
-    if (car_get_flags(obj) & 0x800) {
+    if (car_get_flags(obj) & BODY_OUT_OF_COURSE) {
         return;
     }
     sprite = sprite_alloc_object();
@@ -1175,7 +1177,7 @@ void hud_draw_rank(int car_index) {
     s32 rank;
     s32 max;
 
-    if (((hud_flags[camera_get_current_view()] >> 29) & 1) == 0) {
+    if (!HUD_SHOWS(camera_get_current_view(), HUD_RANK)) {
         return;
     }
     rank = car_get_rank(car_index) + 1;
@@ -1215,7 +1217,7 @@ void hud_draw_rank_split(s32 car_index, s32 x, s32 y) {
     s32 m;
     s32 n;
 
-    if (((hud_flags[camera_get_current_view()] >> 29) & 1) != 0) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_RANK)) {
         s32 t = car_get_rank(car_index) + 1;
         u32 suffix_images[4] = {BMP_RAC_ASC_ST, BMP_RAC_ASC_ND, BMP_RAC_ASC_RD, BMP_RAC_ASC_TH};
 
@@ -1257,7 +1259,7 @@ void hud_draw_rank_ac(int car_index, int x, int y) {
     s32 rank;
     s32 max;
 
-    if (((hud_flags[camera_get_current_view()] >> 29) & 1) == 0) {
+    if (!HUD_SHOWS(camera_get_current_view(), HUD_RANK)) {
         return;
     }
     rank = car_get_rank(car_index) + 1;
@@ -1297,7 +1299,7 @@ void hud_draw_machine_stock(s32 car_index) {
     if (id == -1) {
         return;
     }
-    if (((hud_flags[camera_get_current_view()] >> 0x1CU) & 1) == 0) {
+    if (!HUD_SHOWS(camera_get_current_view(), HUD_MACHINE_STOCK)) {
         return;
     }
     pat = sprite_default_packet;
@@ -1340,10 +1342,10 @@ void hud_draw_destroy_count(u32 car_index, u32 right_x, s32 y) {
     FontDrawPacket pkt;
 
     count = car_get_destroy_count(car_index);
-    if (((hud_flags[camera_get_current_view()] >> 21) & 1) == 0) {
+    if (!HUD_SHOWS(camera_get_current_view(), HUD_DESTROY_COUNT)) {
         return;
     }
-    if ((hud_flags[camera_get_current_view()] >> 24) & 1) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_LAP_TIME)) {
         ypos = (y + (150.0f +
                                (22.0f *
                                      CLAMP_LOW_FIRST(game_result_get_lap_list_rows((camera_get_current_view())), 0.0f, 4.0f))));
@@ -1379,7 +1381,7 @@ void hud_draw_speed(int car_index) {
     s32 speed;
 
     speed = car_get_speed(car_index);
-    if (((hud_flags[camera_get_current_view()]) >> 0x1BU) & 1) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_SPEED)) {
         font_reset();
         font_set_type(0xF);
         font_set_pos(484.0f, 424.0f);
@@ -1401,7 +1403,7 @@ void hud_draw_speed_split(s32 car_index, s32 x, s32 y) {
     s32 speed;
 
     speed = car_get_speed(car_index);
-    if (((hud_flags[camera_get_current_view()]) >> 0x1BU) & 1) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_SPEED)) {
         font_reset();
         font_set_type(0xF);
         font_set_pos(x, y);
@@ -1444,7 +1446,7 @@ void hud_draw_lap_list(int x, int y) {
 
     scale = 1.0f;
     color = hud_lap_list_last_color;
-    if ((hud_flags[camera_get_current_view()] >> 24) & 1) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_LAP_TIME)) {
         list = game_result_get_player_ptr(camera_get_current_view());
         entry = &hud_lap_times[camera_get_current_view()];
         alpha = 1.0f - list->lap_time_timer / 15.0f;
@@ -1543,7 +1545,7 @@ void hud_draw_lap_time(u32 pos_x, u32 pos_y, u32 view) {
     HudLapTimeRow out;
     FontDrawPacket msg;
 
-    if (((hud_flags[camera_get_current_view()] >> 24) & 1) != 0) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_LAP_TIME)) {
         msg = sprite_default_packet;
         msg.image = BMP_RAC_ASC_LAP;
         msg.x = 560.0f;
@@ -1654,7 +1656,7 @@ void hud_draw_race_time(s32 x, s32 y, s32 minutes, s32 seconds, s32 ms) {
     u32 digit_images[10] = {BMP_RAC_TIME_NUM0, BMP_RAC_TIME_NUM1, BMP_RAC_TIME_NUM2, BMP_RAC_TIME_NUM3, BMP_RAC_TIME_NUM4, BMP_RAC_TIME_NUM5, BMP_RAC_TIME_NUM6, BMP_RAC_TIME_NUM7, BMP_RAC_TIME_NUM8, BMP_RAC_TIME_NUM9};
     s32 view;
     view = camera_get_current_view();
-    if (((hud_flags[view] >> 25) & 1) != 0) {
+    if (HUD_SHOWS(view, HUD_RACE_TIME)) {
         packet = sprite_default_packet;
         packet.y = (f32)(y + 14);
         packet.image = digit_images[(minutes / 10) % 10];
@@ -1734,7 +1736,7 @@ void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
     s32 v;
 
     i = camera_get_current_view();
-    if (((hud_flags[i] >> 26) & 1) != 0) {
+    if (HUD_SHOWS(i, HUD_LAP_COUNT)) {
         if (lap_count < 10) {
             packet = sprite_default_packet;
             v = lap % 10;
@@ -1819,7 +1821,7 @@ void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y) {
 
     lap_number = (car_get_progress(car_index))->lap + 1;
     lap_total = game_get_lap_count();
-    if ((hud_flags[camera_get_current_view()] >> 26) & 1) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_LAP_COUNT)) {
         if (lap_total < 10) {
             packet = sprite_default_packet;
             packet.image = digit_images[lap_number % 10];
@@ -1943,7 +1945,7 @@ void hud_show_reverse_warning(int car_index) {
     f32 factor;
 
     index = camera_get_current_view();
-    if (((hud_flags[index] >> 19) & 1) == 0) {
+    if (!HUD_SHOWS(index, HUD_REVERSE_WARNING)) {
         return;
     }
 
@@ -2026,7 +2028,7 @@ void hud_update_reverse_warning(Sprite *object) {
             if (target->is_reverse == 0) {
                 object->active = 0;
             }
-            if ((car_get_flags(car_index) & 0x10010880) != 0) {
+            if ((car_get_flags(car_index) & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE | BODY_FINISHED | BODY_TIME_UP)) != 0) {
                 object->active = 0;
             }
         }
@@ -2044,7 +2046,7 @@ void hud_draw_course_out(int car_index) {
     f32 scale;
     f32 step;
     f32 count;
-    if (!(car_get_flags(car_index) & 0x10010080)) {
+    if (!(car_get_flags(car_index) & (BODY_ENERGY_OUT | BODY_FINISHED | BODY_TIME_UP))) {
         n = car_get_restart_timer(car_index);
         if (n > 0x14 && n < 0xAA) {
             pkt = sprite_default_packet;
@@ -2148,7 +2150,7 @@ void hud_draw_story_gauges(void) {
     }
     hud_draw_time_left(n);
 
-    if ((hud_flags[camera_get_current_view()] >> 14) & 1) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_STORY_COUNT)) {
         if (camera_get_view_count() == 1) {
             sprite_set_wide_anchor(0xA0);
         }
@@ -2221,7 +2223,7 @@ void hud_draw_story_gauges(void) {
         sprite_clear_wide_anchor();
     }
 
-    if ((hud_flags[camera_get_current_view()] >> 13) & 1) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_STORY_SPEED)) {
         n = 0;
         m = 800;
         if (camera_get_view_count() == 1) {
@@ -2326,7 +2328,7 @@ void hud_draw_story_gauges(void) {
         sprite_clear_wide_anchor();
     }
 
-    if ((hud_flags[camera_get_current_view()] >> 12) & 1) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_STORY_DISTANCE)) {
         v = 0.0f;
         if (camera_get_view_count() == 1) {
             sprite_set_wide_anchor(0xA0);
@@ -2399,7 +2401,7 @@ void hud_draw_story_messages(void) {
     f32 c;
     f32 scale;
 
-    if ((hud_flags[camera_get_current_view()] >> 11) & 1) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_STORY_GET)) {
         f32 time = 0.0f;
         s32 slot = 0;
         f32 xs[2] = {149.0f, 480.0f};
@@ -2431,19 +2433,19 @@ void hud_draw_story_messages(void) {
         SprToBuf(&packet);
     }
 
-    if ((hud_flags[camera_get_current_view()] >> 10) & 1) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_STORY_DANGER)) {
         packet = sprite_default_packet;
         packet.image = BMP_STO_DANGER;
         packet.x = 320.0f;
         packet.y = 240.0f;
-        if ((hud_flags[camera_get_current_view()] >> 3) & 1) {
+        if (HUD_SHOWS(camera_get_current_view(), HUD_STORY_COUNTDOWN)) {
             packet.y -= 44.0f;
         }
         packet.flags = 10;
         SprToBuf(&packet);
     }
 
-    if ((hud_flags[camera_get_current_view()] >> 7) & 1) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_STORY_TIME_UP)) {
         packet = sprite_default_packet;
         packet.image = BMP_STO_TIMEUP;
         packet.x = 320.0f;
@@ -2452,21 +2454,21 @@ void hud_draw_story_messages(void) {
         SprToBuf(&packet);
     }
 
-    if ((hud_flags[camera_get_current_view()] >> 6) & 1) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_STORY_YOU_LOSE)) {
         font_reset();
         font_set_pos(320.0f, 240.0f);
         font_set_align(9);
         font_printf("YOU LOSE!");
     }
 
-    if ((hud_flags[camera_get_current_view()] >> 5) & 1) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_STORY_BOMB)) {
         font_reset();
         font_set_pos(320.0f, 240.0f);
         font_set_align(9);
         font_printf("BOMB!");
     }
 
-    if ((hud_flags[camera_get_current_view()] >> 3) & 1) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_STORY_COUNTDOWN)) {
         n = 0;
         if (hud_story_source.timer != NULL) {
             n = *hud_story_source.timer;
@@ -2487,7 +2489,7 @@ void hud_draw_story_messages(void) {
         SprToBuf(&packet);
     }
 
-    if ((hud_flags[camera_get_current_view()] >> 9) & 1) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_STORY_CLEAR)) {
         packet2 = sprite_default_packet;
         n = 0;
         if (hud_story_source.timer != NULL) {
@@ -2522,7 +2524,7 @@ void hud_draw_story_messages(void) {
         }
     }
 
-    if ((hud_flags[camera_get_current_view()] >> 8) & 1) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_STORY_FAILED)) {
         packet3 = sprite_default_packet;
         n = 0;
         if (hud_story_source.timer != NULL) {
@@ -2546,7 +2548,7 @@ void hud_draw_story_messages(void) {
     }
 
 #if VERSION != VERSION_JPN
-    if ((hud_flags[camera_get_current_view()] >> 1) & 1) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_STORY_CLEAR_TIME)) {
         rec = game_get_goal_record(car_get_own_player_index(), &goal_max_speed, &destroy_count);
         font_reset();
         font_set_type(5);
@@ -2565,7 +2567,7 @@ void hud_draw_story_messages(void) {
     }
 #endif
 
-    if ((hud_flags[camera_get_current_view()] >> 4) & 1) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_STORY_ACCEL_ON)) {
         packet = sprite_default_packet;
         packet.image = BMP_STO_ACCELON;
         packet.x = 320.0f;
@@ -2585,9 +2587,9 @@ void hud_draw_time_left(s32 unused_seconds) {
     s32 is_low;
     s32 seconds;
 
-    if (((hud_flags[camera_get_current_view()]) >> 17) & 1) {
+    if (HUD_SHOWS(camera_get_current_view(), HUD_TIME_LEFT)) {
         game_get_race_state(&game_race_state);
-        if (game_race_state.flags & 0x40000) {
+        if (game_race_state.flags & RACE_FLAG_TIME_LIMIT) {
             is_low = 0;
             seconds = CLAMP_LOW_FIRST((game_race_state.time_limit_frames + 0x3B) / 60, 0, 0x3E7);
             if (seconds < 0xA) {
@@ -2644,7 +2646,7 @@ void hud_draw_time_left(s32 unused_seconds) {
 
 /* fzgx:begin hud_draw_above_race_time_dummy */
 u32 hud_draw_above_race_time_dummy(s32 x, s32 y) {
-    u32 bit = (hud_flags[camera_get_current_view()] >> 16) & 1;
+    u32 bit = HUD_SHOWS(camera_get_current_view(), HUD_ABOVE_RACE_TIME);
     return bit ? 0 : 0;
 }
 /* fzgx:end hud_draw_above_race_time_dummy */
@@ -3022,7 +3024,7 @@ void hud_init(void) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        hud_flags[i] = 0xFFFB8004;
+        hud_flags[i] = HUD_RACE_DEFAULT;
         hud_lap_times[i].lap_time = 0;
         hud_lap_times[i].best_lap_time = 0;
         hud_lap_times[i].list_scroll_timer = 0;
