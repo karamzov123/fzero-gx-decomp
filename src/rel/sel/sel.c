@@ -2214,8 +2214,7 @@ void sel_machine_exit(void) {
         submode = (*(s16 (*)[4])&mode_current_submode);
         offset = 0;
         while (i < 4) {
-            sels_clear_player_state((PlayerWait *)((u8 *)s->screen_states + (*submode - 0xe) * 0x94 + offset + 0x24));
-            offset += 0x1c;
+            sels_clear_player_state(&s->screen_states[*submode - 0xe].player_states[i]);
             i++;
         }
     }
@@ -5571,8 +5570,9 @@ void sel_advance_screen_step(RaceSelect *object, int index) {
 
 /* fzgx:begin sel_rewind_screen_step */
 void sel_rewind_screen_step(RaceSelect *self, int index) {
-    s16 *value = (s16 *)(((u8 *)self->screen_states) + (s16)(index - 0xe) * 0x94 + 0x14);
-    (*value)--;
+    RaceSelectScreen *screen = &self->screen_states[(s16)(index - 14)];
+
+    screen->step--;
 }
 /* fzgx:end sel_rewind_screen_step */
 

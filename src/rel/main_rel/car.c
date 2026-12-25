@@ -2000,9 +2000,9 @@ void car_get_port_cars(void *out) {
 /* fzgx:begin car_set_port_and_camera_slot */
 void car_set_port_and_camera_slot(s8 car_index, s8 port, s8 camera_slot) {
     if (port != -1) {
-        *((u8 *)&car_pending_port_cars + port) = car_index;
+        car_pending_port_cars[port] = car_index;
     }
-    *((u8 *)&car_pending_camera_cars + camera_slot) = car_index;
+    car_pending_camera_cars[camera_slot] = car_index;
 }
 /* fzgx:end car_set_port_and_camera_slot */
 

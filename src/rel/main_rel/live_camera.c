@@ -1300,7 +1300,7 @@ void live_camera_init(LiveCamera *camera, s32 car_index, u32 use_table, f32 asp)
     camera->flags = (camera->flags | 0x80000);
     }
     i++;
-    entry = (((u8 *)entry + 4));
+    entry = (s32 *)entry + 1;
     } while (i < 26);
     if ((s32)use_table != 0) {
     camera->mode = 6;

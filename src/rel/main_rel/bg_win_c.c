@@ -786,7 +786,7 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
     u32 time;
     f32 zoom;
     f32 *uv;
-    void *flags_ptr;
+    u32 *flags_ptr;
     f32 remain;
     f32 offset_y;
     f32 sine_limit;
@@ -825,7 +825,7 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
         uv = uvs;
         flags_ptr = colors;
         for (i = 0; i < 4; i++) {
-            quad_flags = *(u32 *)flags_ptr;
+            quad_flags = *flags_ptr;
             packet.u0 = uv[0];
             packet.v0 = uv[1];
             packet.u1 = uv[2];
@@ -840,7 +840,7 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
             packet.y = sprite_to_viewport_y((150.0f) - offset_y);
             SprToBuf(&packet);
             uv += 4;
-            flags_ptr = (u8 *)flags_ptr + 4;
+            flags_ptr++;
         }
 }
     } else {

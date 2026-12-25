@@ -1085,17 +1085,6 @@ void Starter(void *countdown) {
 #include "game/game_main.h"
 
 extern u32 camera_get_current_view_kind(void);
-typedef struct StarterState {
-    Vec3 pos;            /* 0x00 (0) */
-    u8 pad_0C[0x3C];
-    Mtx mtx;       /* 0x48 (72) */
-    f32 angle;          /* 0x78 (120) */
-    u8 pad_7C[3];
-    u8 hidden;          /* 0x7F (127) */
-    s16 rot_y;          /* 0x80 (128) */
-    u8 pad_82[6];
-} StarterState;
-
 /* StarterDisp's draw passes: the race.gma NULL1-NULL6 parts, the same mirrored in x, then NULL7 and CENTER (not with
  * four players). */
 enum {
@@ -1108,13 +1097,13 @@ void StarterDisp(void *context) {
     Vec3 *vertices;
     StarterBoxFace *face;
     AvModelArchive **models;
-    StarterState *state;
+    StarterRecord *state;
     s32 is_four_view;
     s32 pass;
     s32 i;
     Vec3 loc[4];
 
-    state = (StarterState *)((u8 *)starter_states + camera_get_current_view() * 136);
+    state = &starter_states[camera_get_current_view()];
     is_four_view = 0;
     if (state->hidden == 0 && (s16)camera_get_current_view_kind() == 1) {
     switch (replay_is_playing()) {
@@ -1122,7 +1111,7 @@ void StarterDisp(void *context) {
     if ((u32)camera_get_view_count() == 4) is_four_view = 1;
     light_apply_set(0);
     mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate(&state->pos);
+    mathutil_mtxA_translate((Vec3 *)state->pos);
     mathutil_mtxA_rotate_y(state->rot_y);
     mathutil_mtxA_mult_right(state->mtx);
     gxutil_load_pos_nrm_mtxA();
@@ -1152,7 +1141,7 @@ void StarterDisp(void *context) {
     models = scene_models;
     for (pass = STARTER_PASS_NORMAL; pass <= (is_four_view ? STARTER_PASS_MIRRORED : STARTER_PASS_CENTER); pass++) {
         mathutil_mtxA_from_mtxB();
-        mathutil_mtxA_translate(&state->pos);
+        mathutil_mtxA_translate((Vec3 *)state->pos);
         mathutil_mtxA_rotate_y(state->rot_y);
         mathutil_mtxA_mult_right(state->mtx);
         if (pass == STARTER_PASS_MIRRORED) {

@@ -97,9 +97,9 @@ void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     cloth_test_file_index = 0;
     cloth_test_textures = 0;
     cloth_test_archive = 0;
-    sprintf(buf, "test_model/%s/%s.tpl", ((u8 *)cloth_test_models) + 4, ((u8 *)cloth_test_models) + 4);
+    sprintf(buf, "test_model/%s/%s.tpl", cloth_test_models[0].name, cloth_test_models[0].name);
     cloth_test_textures = av_load_texture_list(buf);
-    sprintf(buf, "test_model/%s/%s.gma", ((u8 *)cloth_test_models) + cloth_test_file_index * 0x104 + 4, ((u8 *)cloth_test_models) + cloth_test_file_index * 0x104 + 4);
+    sprintf(buf, "test_model/%s/%s.gma", cloth_test_models[cloth_test_file_index].name, cloth_test_models[cloth_test_file_index].name);
     cloth_test_archive = av_load_model_archive(buf, cloth_test_textures);
     GXInvalidateTexAll();
     event_set_manager(calc_manager);
@@ -107,7 +107,7 @@ void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     event_set_manager(disp_manager);
     event_set("ClothDisp", cloth_disp_task, 0, 5);
     cloth_test_mode = 1;
-    d = *(u32 *)(((u8 *)cloth_test_models) + cloth_test_file_index * 0x104);
+    d = cloth_test_models[cloth_test_file_index].model_count;
     idx = (cloth_test_model_index + d) % d;
     cloth_test_model_index = idx;
     obj = (u32 *)cloth_test_archive->entries[idx].model;

@@ -479,13 +479,13 @@ void parts_free_cars(CarPart *parts, s16 count) {
 /* fzgx:begin parts_get_cockpit_point */
 /* A part's record of the body: where the cockpit and the booster go.
  * REVIEW NOTE: inferred helper. The two functions below are the same but for the offset. */
-static inline Vec3 *parts_find_body_point(CarPart *parts, int offset) {
-    void *found = NULL;
+static inline Vec3 *parts_find_body_point(CarPart *parts, int joint) {
+    Vec3 *found = NULL;
     s16 i;
 
     for (i = 0; i < PART_KINDS; i++) {
         if (parts_get_kind(parts[i].index) == PART_BODY) {
-            found = (u8 *)&parts[i] + offset;
+            found = &parts[i].fmi.joints[joint].pos;
             break;
         }
     }
@@ -493,13 +493,13 @@ static inline Vec3 *parts_find_body_point(CarPart *parts, int offset) {
 }
 
 Vec3 *parts_get_cockpit_point(CarPart *parts) {
-    return parts_find_body_point(parts, 0x23C);
+    return parts_find_body_point(parts, 1);
 }
 /* fzgx:end parts_get_cockpit_point */
 
 /* fzgx:begin parts_get_booster_point */
 Vec3 *parts_get_booster_point(CarPart *parts) {
-    return parts_find_body_point(parts, 0x228);
+    return parts_find_body_point(parts, 0);
 }
 /* fzgx:end parts_get_booster_point */
 

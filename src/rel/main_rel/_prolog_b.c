@@ -1184,7 +1184,7 @@ void pad_reset_configs(void) {
 }
 
 u8 pad_get_controller_kind(u32 port) {
-    return *((u8 *)&pad_controller_kinds + port);
+    return pad_controller_kinds[port];
 }
 
 void pad_clear_pending_buttons(void) {

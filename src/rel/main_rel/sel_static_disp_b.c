@@ -362,7 +362,6 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
  s32 port;
  s32 car_id;
  s16 chara_id;
- u32 chara_offset;
  s8 lod;
  u8 *garage_record;
  LightDef *q;
@@ -395,7 +394,6 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
  font_set_z(40.0f);
  font_printf("NAME:");
  font_set_pos(x+15,y+32);
- chara_offset=chara_id * sizeof(u32);
  font_print(rob_chara_names[chara_id]);
  font_set_pos(x+15,y+54);
  font_printf("MACHINE");
@@ -439,7 +437,7 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
  if(raw_color<0) color=0; else { color=3; if(raw_color<=3) color=raw_color; }
  }
  packet=sprite_default_packet;
- packet.image=(s16)color|(*(u32 *)((u8 *)bitmap_chara_by_chara_id+chara_offset)<<8);
+ packet.image=(s16)color|(bitmap_chara_by_chara_id[chara_id]<<8);
  packet.x=x+96;
  packet.y=y+11;
  packet.z=10.0f;
@@ -2413,7 +2411,7 @@ void result_draw_course_records(s32 list_kind, const ResultRow *row) {
         packet.y = 92.0f;
         packet.z = 60.0f;
         SprToBuf(&packet);
-        ranking_get_course_records(*((u8 *)row + 0x34), &best.record, &max_speed.record, &best_lap.record);
+        ranking_get_course_records(row->course, &best.record, &max_speed.record, &best_lap.record);
         if (result_ranking_sort == 0) { time_x = -1; speed_x = 115; lap_x = 319; }
         if (result_ranking_sort == 1) { time_x = 101; speed_x = -1; lap_x = 326; }
         if (result_ranking_sort == 2) { time_x = 106; speed_x = 341; lap_x = -1; }

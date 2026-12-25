@@ -11709,13 +11709,13 @@ void memcard_start_file_action(MemcardFileMenu *obj) {
     memcard_saved_file_time = (s64)time / OS_TIMER_CLOCK;
 
     if (obj->card != -1 && obj->cursor != -1) {
-        first = (u8 *)memcard_files + obj->card * sizeof(memcard_files[0]) + obj->cursor * sizeof(McFile);
+        first = &memcard_files[obj->card][obj->cursor];
     } else {
         first = 0;
     }
 
     if (obj->mark_card != -1 && obj->mark_index != -1) {
-        second = (u8 *)memcard_files + obj->mark_card * sizeof(memcard_files[0]) + obj->mark_index * sizeof(McFile);
+        second = &memcard_files[obj->mark_card][obj->mark_index];
     } else {
         second = 0;
     }

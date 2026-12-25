@@ -1980,13 +1980,12 @@ s32 pilotpoint_offer_pilot_view_callback(void *context) {
     obj->pos.y = 0.0f;
     obj->pos.z = 0.0f;
     rob_draw(obj);
-    for (i = 0, off = 0; i < sels_get_partner_num(id); i++) {
-        obj = (Rob *)((u8 *)obj + off + sizeof(*obj));
+    for (i = 0; i < sels_get_partner_num(id); i++) {
+        obj = obj + i + 1;
         obj->pos.x = 0.0f;
         obj->pos.y = 0.0f;
         obj->pos.z = 0.0f;
         rob_draw(obj);
-        off += sizeof(*obj);
     }
     return 0;
 }
@@ -2122,13 +2121,12 @@ s32 pilotpoint_preview_pilot_view_callback(void *context) {
     obj->pos.y = 0.0f;
     obj->pos.z = 0.0f;
     rob_draw(obj);
-    for (i = 0, off = 0; i < sels_get_partner_num(id); i++) {
-        obj = (Rob *)((u8 *)obj + off + sizeof(*obj));
+    for (i = 0; i < sels_get_partner_num(id); i++) {
+        obj = obj + i + 1;
         obj->pos.x = 0.0f;
         obj->pos.y = 0.0f;
         obj->pos.z = 0.0f;
         rob_draw(obj);
-        off += sizeof(*obj);
     }
     return 0;
 }

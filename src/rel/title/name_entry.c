@@ -1127,10 +1127,10 @@ s32 title_name_entry_update(void) {
         FLAG_CLEAR(title_name_entry_work->flags, 29);
         FLAG_CLEAR(title_name_entry_work->flags, 28);
         title_name_entry_work->flags |= 0x80000000;
-        if (name_entry_censor_name((u8 *)title_name_entry_work + 0x28) != 0) {
+        if (name_entry_censor_name(title_name_entry_work->name) != 0) {
             bit = 0;
             title_name_entry_work->flags |= 0x40000000;
-            while (((u8 *)title_name_entry_work)[0x28 + bit * 2] != 0) {
+            while (title_name_entry_work->name[bit * 2] != 0) {
                 title_name_entry_work->erase_bits |= 0x80000000 >> bit;
                 bit++;
             }

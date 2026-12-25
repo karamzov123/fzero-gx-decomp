@@ -152,11 +152,11 @@ void sels_init_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, 
     state_offset = 0;
     while (i < 4) {
         (*rob_event) = -1;
-        (*(s32 *)(partner_event)) = -1;
+        ((PartnerEventPair *)partner_event)->event_0 = -1;
         ((PartnerEventPair *)partner_event)->event_1 = -1;
         sels_clear_player_state((PlayerWait *)((u8 *)ctx->player_states + state_offset));
-        rob_event = (s32 *)((u8 *)(rob_event) + 4);
-        partner_event = ((u8 *)(partner_event) + 8);
+        rob_event++;
+        partner_event = (PartnerEventPair *)partner_event + 1;
         state_offset += sizeof(PlayerWait);
         i += 1;
             }

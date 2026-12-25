@@ -1593,7 +1593,7 @@ static const GXColor hud_lap_time_add_color = {0, 0, 0, 0};
 static const GXColor hud_lap_time_color = {0xFF, 0xFF, 0xFF, 0};
 
 void hud_draw_lap_time(u32 pos_x, u32 pos_y, u32 view) {
-	HudLapTimeState *p = (HudLapTimeState *)((u8 *)&hud_lap_times + view * 12);
+	HudLapTimeState *p = &hud_lap_times[view];
 	struct HudLapTimeRowParams out;
 	FontDrawPacket msg;
 
