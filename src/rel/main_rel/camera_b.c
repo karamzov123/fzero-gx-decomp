@@ -1,3 +1,4 @@
+#include "game/float_check.h"
 #include "rel/main_rel/frustum_api.h"
 #include "dol/render.h"
 #include "dol/mathutil_angle.h"
@@ -287,9 +288,6 @@ static GameCameraPose camera_view_input_offsets[12] = {
     {{1.5f, 2.0f, -3.8f}, {-0.2f, 1.6f, 0.0f}, 0, 0},
 };
 
-static inline int bad90(f32 x) {
-return (*(u32 *)&x & 0x7F800000) == 0x7F800000;
-}
 static inline f32 scale_clamp90(f32 v, f32 k, f32 lo, f32 hi) { return CLAMP_LOW_FIRST(v * k, lo, hi); }
 /* Courses 0x21 and 0x57 use the special side offsets. */
 static inline s32 special_course90(void) {
@@ -372,7 +370,7 @@ void GameCameraExec(GameCamera *cam) {
             camera_update_view_preset(cam);
             camera_get_view_preset(cam, &preset);
             fovt = CLAMP_LOW_FIRST(speed, 0.0f, 1500.0f);
-            if (bad90(fovt)) fovt = 0.0f;
+            if (float_is_nonfinite(fovt)) fovt = 0.0f;
             fovt /= 1500.0f;
             fovAdd = 53.0f * (f32)(fovt * fovt);
             offset_y = preset.y0 + (fovt * (preset.y1 - preset.y0));
@@ -664,8 +662,8 @@ void GameCameraExec(GameCamera *cam) {
     if (mathutil_vec_is_nan_or_inf((f32 *)&cam->pos)) { debug_text_puts("NaN cam_pos\n"); bad = 1; }
     if (mathutil_vec_is_nan_or_inf((f32 *)&cam->up_vec)) { debug_text_puts("NaN cam_up_vec\n"); bad = 1; }
     if (mathutil_vec_is_nan_or_inf((f32 *)&cam->intr)) { debug_text_puts("NaN cam_intr\n"); bad = 1; }
-    if (bad90(cam->pers)) { debug_text_puts("NaN cam_pers\n"); bad = 1; }
-    if (bad90(cam->asp)) { debug_text_puts("NaN cam_asp\n"); bad = 1; }
+    if (float_is_nonfinite(cam->pers)) { debug_text_puts("NaN cam_pers\n"); bad = 1; }
+    if (float_is_nonfinite(cam->asp)) { debug_text_puts("NaN cam_asp\n"); bad = 1; }
     if (bad) {
         mathutil_mtx_from_identity(cam->cam_mtx);
         mathutil_mtx_from_identity(cam->cam_old_mtx);

@@ -1,3 +1,4 @@
+#include "game/float_check.h"
 #include "dol/av.h"
 #include "minmax.h"
 #include "types.h"
@@ -22,11 +23,8 @@ f32 get_aspect_ratio(void) {
 }
 
 void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far) {
-    f32 bits;
-
     fovy = CLAMP_LOW_FIRST(fovy, 0.5, 135.0);
-    bits = fovy;
-    if (((*(u32 *)&bits & 0x7F800000) - 0x7F800000) == 0) {
+    if (float_is_nonfinite(fovy)) {
         fovy = 55.0f;
     }
     gxutil_set_perspective(fovy, aspect, near, far);

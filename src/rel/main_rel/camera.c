@@ -1,3 +1,4 @@
+#include "game/float_check.h"
 #include "dol/av.h"
 #include "dol/render.h"
 #include "rel/main_rel/game_api.h"
@@ -415,7 +416,6 @@ void camera_setup_view(u32 view) {
     f32 near_clip;
     CameraState *free_cam;
     GameCamera *entry;
-    f32 pers_check, asp_check;
     S16Vec3 angles;
 
     if (CAM_MODE == 11) return;
@@ -620,8 +620,8 @@ void camera_setup_view(u32 view) {
         frustum = &entry->frustum;
     }
     if (mathutil_vec_is_nan_or_inf(cam_pos) != 0 || mathutil_mtx_is_nan_or_inf(cam_mtx) != 0 ||
-        (pers_check = view_pers, (*(u32 *)&pers_check & 0x7F800000) == 0x7F800000) ||
-        (asp_check = view_asp, (*(u32 *)&asp_check & 0x7F800000) == 0x7F800000)) {
+        float_is_nonfinite(view_pers) ||
+        float_is_nonfinite(view_asp)) {
         OSReport("camera.c: NaN check error!\n");
         OSReport("  mode: %2d\n", CAM_MODE);
         OSReport("  loop: %2d\n", view);

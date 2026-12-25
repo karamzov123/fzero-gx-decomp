@@ -2301,8 +2301,9 @@ void ghost_calc_finish(void)
     u32 ptime;
     u32 rtime;
     u32 i;
-    union { u8 *slot; Car **objs; } cursor;
-    union { CarPart **items; CarBody *ghost; } otherCursor;
+    Car **cars;
+    CarPart **parts;
+    CarBody *bodies;
     s32 j;
     s32 count;
     s32 f;
@@ -2312,10 +2313,8 @@ void ghost_calc_finish(void)
             ghost_next_state = 0;
         } else {
             i = 0;
-            cursor.slot = (u8 *)ghost_draw_mtxs;
             for (; i < 5; i++) {
-                mem_util_set(cursor.slot, 0, 0x30);
-                cursor.slot += 0x30;
+                mem_util_set(&ghost_draw_mtxs[i], 0, sizeof(Mtx34));
             }
             if (mode_current == MD_STORY) {
                 if ((s32)ghost_story_index >= 0 && (s32)ghost_run_failed == 0) {
@@ -2405,31 +2404,31 @@ void ghost_calc_finish(void)
             if (body != NULL) {
                 ghost_run_car = body->kind;
             }
-            cursor.objs = ghost_cars;
-            otherCursor.items = ghost_parts_cars;
+            cars = ghost_cars;
+            parts = ghost_parts_cars;
             {
                 for (i = 0; i < 5; i++) {
-                    if (cursor.objs[i] != NULL) {
-                        if (cursor.objs[i]->archive_id != -1) {
-                            ArchiveFreeARC(cursor.objs[i]->archive_id);
-                            cursor.objs[i]->archive_id = -1;
+                    if (cars[i] != NULL) {
+                        if (cars[i]->archive_id != -1) {
+                            ArchiveFreeARC(cars[i]->archive_id);
+                            cars[i]->archive_id = -1;
                         }
-                        car_free(cursor.objs[i]);
-                        alloc_free_to_heap(__OSCurrHeap, cursor.objs[i], "ghost.c", GHOST_LINE(0xd89));
+                        car_free(cars[i]);
+                        alloc_free_to_heap(__OSCurrHeap, cars[i], "ghost.c", GHOST_LINE(0xd89));
                         sprintf(objName, "carobj[%d]\n", i);
-                        cursor.objs[i] = NULL;
+                        cars[i] = NULL;
                     }
-                    if (otherCursor.items[i] != NULL) {
-                        parts_free_car(otherCursor.items[i]);
-                        alloc_free_to_heap(__OSCurrHeap, otherCursor.items[i], "ghost.c", GHOST_LINE(0xd93));
+                    if (parts[i] != NULL) {
+                        parts_free_car(parts[i]);
+                        alloc_free_to_heap(__OSCurrHeap, parts[i], "ghost.c", GHOST_LINE(0xd93));
                         sprintf(itemName, "pcarobj[%d]\n", i);
-                        otherCursor.items[i] = NULL;
+                        parts[i] = NULL;
                     }
                 }
             }
-            otherCursor.ghost = ghost_car_bodies;
+            bodies = ghost_car_bodies;
             for (i = 0; i < ghost_count; i++) {
-                burner_free_car_burners(&otherCursor.ghost[i]);
+                burner_free_car_burners(&bodies[i]);
             }
             ghost_next_state = 0;
         }

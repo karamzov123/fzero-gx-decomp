@@ -1,3 +1,4 @@
+#include "game/float_check.h"
 #include "game/main_rel/parts.h"
 #include "dol/av.h"
 #include "game/car_color_list.h"
@@ -5542,10 +5543,6 @@ static s32 car_is_out_of_course(CarBody *car, s32 *cp, s32 count) {
 
 /* exponent all ones (inf or NaN); the negated != keeps a value-context result in its own register (retail r20) */
 
-static inline s32 is_finite(f32 x) {
-    return (*(s32 *)&x & 0x7F800000) != 0x7F800000;
-}
-
 void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
     CarProgress *p;
     ColiState *frame;
@@ -5800,14 +5797,14 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
                     psvec_sub(&v[q[2]], &v[q[3]], &other_edge);
                     mathutil_vec_cross_prod(&nrm, &other_edge, &nrm);
                     len = mathutil_vec_normalize_len(&nrm);
-                    if (is_finite(len)) {
+                    if (float_is_finite(len)) {
                         u.x = av_system_mathutil_data->mtxA[0][2];
                         u.y = av_system_mathutil_data->mtxA[1][2];
                         u.z = av_system_mathutil_data->mtxA[2][2];
                         mathutil_vec_cross_prod(&nrm, &u, &w);
-                        bad = !is_finite(mathutil_vec_normalize_len(&w));
+                        bad = !float_is_finite(mathutil_vec_normalize_len(&w));
                         mathutil_vec_cross_prod(&w, &nrm, &u);
-                        bad |= !is_finite(mathutil_vec_normalize_len(&u));
+                        bad |= !float_is_finite(mathutil_vec_normalize_len(&u));
                         if (!bad) {
                             m = av_system_mathutil_data->mtxA[0];
                             m[0] = w.x;
@@ -6343,7 +6340,7 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
                     fa = PPC_FABS(za);
                     fb = PPC_FABS(zb);
                     t = fb / (fa + fb);
-                    if (!is_finite(t)) {
+                    if (!float_is_finite(t)) {
                         t = 0.0f;
                     } else if (t < 0.0f) {
                         t = 0.0f;

@@ -1,3 +1,4 @@
+#include "game/float_check.h"
 #include "rel/main_rel/coli_api.h"
 #include "rel/main_rel/stcoli_api.h"
 #include "rel/main_rel/coli_b_api.h"
@@ -213,10 +214,6 @@ static s32 cell_index(CourseCell *cell, f32 x, f32 z) {
 
 /* Plane d, normal, then `count` vertices followed by `count` edge normals. */
 
-static inline s32 FZGX_NONFINITE(f32 f) {
-    return (*(u32 *)&f & 0x7F800000) == 0x7F800000;
-}
-
 s32 coli_sweep_sphere_poly(Vec3 *pos, Vec3 *start, Vec3 *dir, f32 *outT,
                CoursePoly *poly, s32 count, u32 flags, f32 radius) {
     Vec3 *edges[5];
@@ -244,11 +241,11 @@ s32 coli_sweep_sphere_poly(Vec3 *pos, Vec3 *start, Vec3 *dir, f32 *outT,
     dist = coli_vec_dot(n, pos);
     dist += poly->distance;
     tIn = dist / denom;
-    if (1.0f < tIn || FZGX_NONFINITE(tIn)) {
+    if (1.0f < tIn || float_is_nonfinite(tIn)) {
         return 0;
     }
     tOut = (dist - radius) / denom;
-    if (tOut < 0.0f || FZGX_NONFINITE(tOut)) {
+    if (tOut < 0.0f || float_is_nonfinite(tOut)) {
         return 0;
     }
     if (tIn < 0.0f) {
@@ -437,10 +434,6 @@ static inline void hit_reset(ColiContact *h) {
     h->t = -1.0f;
 }
 
-static inline s32 is_nonfinite(f32 f) {
-    return (*(u32 *)&f & 0x7F800000) == 0x7F800000;
-}
-
 static inline s32 ray_poly(Vec3 *pos, Vec3 *dir, CoursePoly *poly, s32 count, f32 *outT) {
     Vec3 hit;
     f32 dist;
@@ -468,7 +461,7 @@ static inline s32 ray_poly(Vec3 *pos, Vec3 *dir, CoursePoly *poly, s32 count, f3
     pz = pos->z;
     dist = coli_dot(nx, ny, nz, px, py, pz);
     t = (poly->distance + dist) / denom;
-    if (t < 0.0f || 1.0f < t || is_nonfinite(t)) {
+    if (t < 0.0f || 1.0f < t || float_is_nonfinite(t)) {
         return 0;
     }
     psvec_scale_add(pos, dir, -t, &hit);
@@ -743,7 +736,7 @@ s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags
     if (w->flags) {
         psvec_sub_vec3(&end_copy, hitPos, &game_scene_work->scratchVec);
         scale = mathutil_vec_cos_between_unchecked(&game_scene_work->scratchVec, hitNrm);
-        if (!is_nonfinite(scale)) {
+        if (!float_is_nonfinite(scale)) {
             psvec_scale(&game_scene_work->scratchVec, scale, &game_scene_work->scratchVec);
         }
         if (w->flags & 0x3804) {
@@ -2182,7 +2175,6 @@ int coli_test_road_wall(Vec3 *end, Vec3 *start, Vec3 *end_local, Vec3 *start_loc
     f32 limit;
     Vec3 position;
     Vec3 normal;
-    union { f32 f; u32 u; } bits;
     s32 i;
     f32 half;
     f32 height;
@@ -2209,8 +2201,7 @@ int coli_test_road_wall(Vec3 *end, Vec3 *start, Vec3 *end_local, Vec3 *start_loc
     }
     if (hit) {
         t = (start_local->x + half_side) / (start_local->x - end_local->x);
-        bits.f = t;
-        if ((bits.u & 0x7F800000) != 0x7F800000 &&
+        if (float_is_finite(t) &&
             (!check_height || fabsf(start_local->y + (t * (end_local->y - start_local->y))) <= limit)) {
             hit = 1;
         } else {
@@ -2291,13 +2282,6 @@ int coli_test_road_wall(Vec3 *end, Vec3 *start, Vec3 *end_local, Vec3 *start_loc
 /* fzgx:begin coli_test_flat_road */
 
 #define LC ((f32 *)LC_BASE)
-
-static inline int coli_flat_road_is_finite(f32 x)
-{
-    union { f32 f; u32 u; } bits;
-    bits.f = x;
-    return (bits.u & 0x7F800000) != 0x7F800000;
-}
 
 static inline int coli_flat_road_match(TrackQuery *ctx, CourseTrackNode *seg, s32 id)
 {
@@ -2474,16 +2458,16 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNo
     in = coli_flat_road_match(ctx, seg, id);
     if (!((-w > local_start.x && -w > local_end.x) || (w < local_start.x && w < local_end.x))) {
         t = local_start.y / (local_start.y - local_end.y);
-        if (local_start.y >= 0.0f && below && coli_flat_road_is_finite(t)) {
+        if (local_start.y >= 0.0f && below && float_is_finite(t)) {
             seen |= 0x20000000;
             if (up->flags == 0 || t < up->t) hit = 0x20000000;
         } else if (local_start.y >= local_end.y) {
-            if (t <= 1.0f && 0.0f <= t && coli_flat_road_is_finite(t)) {
+            if (t <= 1.0f && 0.0f <= t && float_is_finite(t)) {
                 seen |= 0x20000000;
                 if (up->flags == 0 || t < up->t) hit = 0x20000000;
             }
         } else if (has_ctx && !in) {
-            if (t <= 1.0f && 0.0f <= t && coli_flat_road_is_finite(t)) {
+            if (t <= 1.0f && 0.0f <= t && float_is_finite(t)) {
                 seen |= 0x02000000;
                 if (down->flags == 0 || t < down->t) hit = 0x02000000;
             }
@@ -2633,7 +2617,7 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNo
         v.x -= 0.5f;
         if (end->x >= v.x) {
             plane_t = (start->x - v.x) / (start->x - end->x);
-            if (!coli_flat_road_is_finite(plane_t)) plane_t = 0.0f;
+            if (!float_is_finite(plane_t)) plane_t = 0.0f;
             if (PPC_FABSF(start->y + (plane_t * (end->y - start->y)) - v.y) <= seg->left_height) {
                 c = &game_scene_work->coli.contacts[game_scene_work->coli.num_contacts];
                 c->flags = 0;
@@ -2685,13 +2669,6 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNo
 /* fzgx:begin coli_test_roadside_slope */
 
 #define LC ((f32 *)LC_BASE)
-
-static inline int coli_roadside_slope_is_finite(f32 x)
-{
-    union { f32 f; u32 u; } bits;
-    bits.f = x;
-    return (bits.u & 0x7F800000) != 0x7F800000;
-}
 
 static inline void coli_roadside_slope_axis_y(Vec3 *out, f32 scale)
 {
@@ -2748,7 +2725,7 @@ void coli_test_roadside_slope(Vec3 *end, Vec3 *start, CourseTrackNode *node, f32
     }
     if (0.0f >= a.y) {
         t = b.y / (b.y - a.y);
-        if (!coli_roadside_slope_is_finite(t)) {
+        if (!float_is_finite(t)) {
             t = 0.0f;
         }
         psvec_sub_vec3(&a, &b, &d);
@@ -2860,13 +2837,6 @@ game_scene_work->coli.surface_flags |= entity->flags & 0x1E0000;
 /* fzgx:begin coli_test_modulated_road */
 
 #define LC ((f32 *)LC_BASE)
-
-static inline int coli_modulated_road_is_finite(f32 x)
-{
-    union { f32 f; u32 u; } bits;
-    bits.f = x;
-    return (bits.u & 0x7F800000) != 0x7F800000;
-}
 
 static inline int coli_modulated_road_match(TrackQuery *ctx, CourseTrackNode *seg, s32 id)
 {
@@ -3053,16 +3023,16 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
     in = coli_modulated_road_match(ctx, seg, id);
     if (!((-0.5f > local_start.x && -0.5f > local_end.x) || (0.5f < local_start.x && 0.5f < local_end.x))) {
         t = (local_start.y - h) / (local_start.y - local_end.y);
-        if (local_start.y >= h && below && coli_modulated_road_is_finite(t)) {
+        if (local_start.y >= h && below && float_is_finite(t)) {
             seen |= 0x20000000;
             if (up->flags == 0 || t < up->t) hit = 0x20000000;
         } else if (local_start.y >= local_end.y) {
-            if (t <= 1.0f && 0.0f <= t && coli_modulated_road_is_finite(t)) {
+            if (t <= 1.0f && 0.0f <= t && float_is_finite(t)) {
                 seen |= 0x20000000;
                 if (up->flags == 0 || t < up->t) hit = 0x20000000;
             }
         } else if (has_ctx && !in) {
-            if (t <= 1.0f && 0.0f <= t && coli_modulated_road_is_finite(t)) {
+            if (t <= 1.0f && 0.0f <= t && float_is_finite(t)) {
                 seen |= 0x02000000;
                 if (down->flags == 0 || t < down->t) hit = 0x02000000;
             }
@@ -3209,11 +3179,6 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
 /* the current matrix (mtxA) lives in the locked cache */
 
 /* retail evaluates the float argument first; the definition passes it through unnamed */
-
-static inline int coli_tilted_walls_is_finite(f32 x)
-{
-    return (*(u32 *)&x & 0x7F800000) != 0x7F800000;
-}
 
 /* both points in the current frame, x divided by scale[0] */
 
@@ -3457,19 +3422,19 @@ void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, CourseTr
 
     if (!((-0.5f > pb.x && -0.5f > pa.x) || (0.5f < pb.x && 0.5f < pa.x))) {
         t = (pb.y - h) / (pb.y - pa.y);
-        if (pb.y >= h && below && coli_tilted_walls_is_finite(t)) {
+        if (pb.y >= h && below && float_is_finite(t)) {
             seen |= 0x20000000;
             if (contact1->flags == 0 || t < contact1->t) {
                 hit = 0x20000000;
             }
         } else if (pb.y >= pa.y) {
-            if (t <= 1.0f && 0.0f <= t && coli_tilted_walls_is_finite(t)) {
+            if (t <= 1.0f && 0.0f <= t && float_is_finite(t)) {
                 seen |= 0x20000000;
                 if (contact1->flags == 0 || t < contact1->t) {
                     hit = 0x20000000;
                 }
             }
-        } else if (has_ctx && !ok && t <= 1.0f && 0.0f <= t && coli_tilted_walls_is_finite(t)) {
+        } else if (has_ctx && !ok && t <= 1.0f && 0.0f <= t && float_is_finite(t)) {
             seen |= 0x02000000;
             if (contact0->flags == 0 || t < contact0->t) {
                 hit = 0x02000000;
@@ -3663,11 +3628,6 @@ static inline f32 dot2(Vec3 *a, Vec3 *b)
     return (a->x * b->x) + (a->y * b->y);
 }
 
-static inline int finite(f32 x)
-{
-    return ((*(u32 *)&x & 0x7F800000) - 0x7F800000) != 0;
-}
-
 static inline int allowed(TrackQuery *ctx, CourseTrackNode *seg, s32 id, int side)
 {
     s32 index;
@@ -3809,16 +3769,16 @@ void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode 
     c = dot2(&start_local, &start_local) - 0.25f;
     if ((b * b) - (a * c) >= 0.0f) {
         root = mathutil_sqrt((b * b) - (a * c));
-        if (finite(root)) {
+        if (float_is_finite(root)) {
             root = sign * root;
             t = -(b + root) / a;
-            if (0.0f <= t && t <= 1.0f && finite(t)) {
+            if (0.0f <= t && t <= 1.0f && float_is_finite(t)) {
                 crossed |= 0x20000000;
                 if (second->flags == 0 || t < second->t) found = 0x20000000;
             }
             if (test2 && !ok[0] && !FLAG_BIT(found, 29)) {
                 t = -(b - root) / a;
-                if (0.0f <= t && t <= 1.0f && finite(t)) {
+                if (0.0f <= t && t <= 1.0f && float_is_finite(t)) {
                     crossed |= 0x02000000;
                     if (contact->flags == 0 || t < contact->t) found = 0x02000000;
                 }
@@ -3877,7 +3837,7 @@ void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode 
         if (radial) {
             dist = coli_vec_distance(start, &contact->point);
             t = dist / coli_vec_distance(start, end);
-            if (!finite(t)) t = 0.0f;
+            if (!float_is_finite(t)) t = 0.0f;
         }
         contact->t = t;
         contact->flags = bit0 ? 0x01000001 : 0x01000000;
@@ -3924,11 +3884,6 @@ void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode 
 static inline f32 coli_open_cylinder_dot_xy(Vec3 *a, Vec3 *b)
 {
     return (a->x * b->x) + (a->y * b->y);
-}
-
-static inline int coli_open_cylinder_is_finite(f32 x)
-{
-    return ((*(u32 *)&x & 0x7F800000) - 0x7F800000) != 0;
 }
 
 static inline f32 coli_open_cylinder_scale_y(CourseTrackNode *seg, f32 t)
@@ -4109,14 +4064,14 @@ void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrack
         if (PPC_FABS(q.x) <= radius * node_scale->x) {
             t = (start_unscaled.y - y) / (start_unscaled.y - end_unscaled.y);
             if (start_unscaled.y >= end_unscaled.y) {
-                if (0.0f <= t && t <= 1.0f && coli_open_cylinder_is_finite(t)) {
+                if (0.0f <= t && t <= 1.0f && float_is_finite(t)) {
                     hit = 1;
                 } else if (end_unscaled.y <= y && y <= start_unscaled.y) {
                     t = 0.0f;
                     hit = 1;
                 }
             } else if (test_back && !ok[0]) {
-                if (0.0f <= t && t <= 1.0f && coli_open_cylinder_is_finite(t)) {
+                if (0.0f <= t && t <= 1.0f && float_is_finite(t)) {
                     hit_inner = 1;
                 } else if (end_unscaled.y >= y && y >= start_unscaled.y) {
                     t = 0.0f;
@@ -4130,13 +4085,13 @@ void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrack
         c = coli_open_cylinder_dot_xy(&start_local, &start_local) - 0.25f;
         if ((b * b) - (a * c) >= 0.0f) {
             root = mathutil_sqrt((b * b) - (a * c));
-            if (coli_open_cylinder_is_finite(root)) {
+            if (float_is_finite(root)) {
                 root = sign * root;
                 t = -(b + root) / a;
-                if (0.0f <= t && t <= 1.0f && (second->flags == 0 || t < second->t) && coli_open_cylinder_is_finite(t)) hit = 1;
+                if (0.0f <= t && t <= 1.0f && (second->flags == 0 || t < second->t) && float_is_finite(t)) hit = 1;
                 if (test_back && !hit && !ok[0]) {
                     t = -(b - root) / a;
-                    if (0.0f <= t && t <= 1.0f && (contact->flags == 0 || t < contact->t) && coli_open_cylinder_is_finite(t)) {
+                    if (0.0f <= t && t <= 1.0f && (contact->flags == 0 || t < contact->t) && float_is_finite(t)) {
                         hit_inner = 1;
                     }
                 }
@@ -4204,7 +4159,7 @@ void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrack
         } else {
             nx = p.x / node_scale->x;
             ny = p.y / node_scale->y;
-            if (!coli_open_cylinder_is_finite(ny)) {
+            if (!float_is_finite(ny)) {
                 nx = 0.0f;
                 ny = outside ? 1.0f : -1.0f;
             }
@@ -4236,7 +4191,7 @@ void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrack
         if (radial) {
             dist = coli_vec_distance(start, &target->point);
             t = dist / coli_vec_distance(start, end);
-            if (!coli_open_cylinder_is_finite(t)) t = 0.0f;
+            if (!float_is_finite(t)) t = 0.0f;
         }
         target->t = t;
         target->flags = outside ? 0x00800001 : 0x00800000;
@@ -4265,13 +4220,6 @@ void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrack
 #define COLI_DEG_TO_S16(deg) ((deg) * 65536.0f / 360.0f)
 
 #define LC ((f32 *)LC_BASE)
-
-static inline int coli_capsule_road_is_finite(f32 x)
-{
-    union { f32 f; u32 u; } bits;
-    bits.f = x;
-    return (bits.u & 0x7F800000) != 0x7F800000;
-}
 
 static inline void coli_capsule_road_axis_y(Vec3 *out, f32 scale)
 {
@@ -4437,11 +4385,11 @@ void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *
         disc = (db * db) - (da * rb);
         if (disc >= zero) {
             s = mathutil_sqrt(disc);
-            if (coli_capsule_road_is_finite(s)) {
+            if (float_is_finite(s)) {
                 t = -(db + (sgn * s)) / da;
                 if (zero <= t && t <= 1.0f) {
                     if (c->flags == 0 || t < c->t) {
-                        if (coli_capsule_road_is_finite(t)) found = 1;
+                        if (float_is_finite(t)) found = 1;
                     }
                 }
             }
@@ -4515,7 +4463,7 @@ void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *
             if (!((-0.5f > b.x && -0.5f > a.x) || (0.5f < b.x && 0.5f < a.x))) {
                 cross_t = b.y / (b.y - a.y);
                 if (c->flags == 0 || cross_t < c->t) {
-                    if (coli_capsule_road_is_finite(cross_t)) found2 = 1;
+                    if (float_is_finite(cross_t)) found2 = 1;
                 }
             }
         }
@@ -4625,10 +4573,6 @@ u32 coli_get_draw_area_flags(Vec3 *pos, u32 mask) {
 /* fzgx:end coli_get_draw_area_flags */
 
 /* fzgx:begin coli_calc_point_lineseg_distance */
-static inline BOOL coli_point_lineseg_is_finite(f32 v) {
- return (*(u32 *)&v & 0x7f800000) != 0x7f800000;
-}
-
 f32 coli_calc_point_lineseg_distance(Vec3 *point, Vec3 *start, Vec3 *end, Vec3 *closest) {
  f32 t;
  Vec3 d, a, b;
@@ -4636,7 +4580,7 @@ f32 coli_calc_point_lineseg_distance(Vec3 *point, Vec3 *start, Vec3 *end, Vec3 *
  psvec_sub(end,start,&d);
  psvec_sub(start,point,&a);
  t = -coli_vec_dot(&d, &a) / coli_vec_sq_len(&d);
- if (!coli_point_lineseg_is_finite(t)) {
+ if (!float_is_finite(t)) {
   *closest = *start;
   return coli_vec_len(&a);
  }
@@ -4661,11 +4605,7 @@ f32 coli_calc_point_lineseg_distance(Vec3 *point, Vec3 *start, Vec3 *end, Vec3 *
 /* fzgx:begin coli_calc_lineseg_lineseg_distance_sq */
 /* Treat an infinite/NaN result as zero (exponent field all ones). */
 
-static inline BOOL coli_lineseg_lineseg_is_finite(f32 v) {
-    return (*(u32 *)&v & 0x7F800000) != 0x7F800000;
-}
-
-#define COLI_LINESEG_LINESEG_IS_FINITE(v) coli_lineseg_lineseg_is_finite(v)
+#define COLI_LINESEG_LINESEG_IS_FINITE(v) float_is_finite(v)
 
 /* Closest points between segments p1-p2 and p3-p4; returns their squared distance. */
 
@@ -5233,7 +5173,7 @@ s32 coli_find_sect_at_distance(f32 *out, f32 x, s32 start) {
     loc[0] = 0;
     loc[1] = -1;
     t = x;
-    if ((((*(u32 *)&t) & 0x7F800000) - 0x7F800000) == 0) {
+    if (float_is_nonfinite(t)) {
         return 0;
     }
     while (x < 0.0f) {

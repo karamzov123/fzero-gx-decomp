@@ -1,3 +1,4 @@
+#include "game/float_check.h"
 #include "game/main_rel/live_camera_types.h"
 #include "dol/mathutil_angle.h"
 #include "dol/mathutil_quat.h"
@@ -3768,9 +3769,7 @@ s32 car_phys_update_hover(CarBody *racer, Vec3 *normal) {
         psvec_sub(&racer->corners[quad->corners[2]].contact, &racer->corners[quad->corners[3]].contact, &edge);
         mathutil_vec_cross_prod(&up, &edge, &up);
         {
-            union { f32 f; u32 u; } len_bits;
-            len_bits.f = mathutil_vec_normalize_len(&up);
-            if ((len_bits.u & 0x7F800000) != 0x7F800000) {
+            if (float_is_finite(mathutil_vec_normalize_len(&up))) {
                 for (i = 0, c = racer->corners; i < 4; i++, c++) {
                     result = 1;
                     c->hit_normal = up;
@@ -4020,10 +4019,6 @@ void car_phys_update_car_ahead_dir(CarBody *self, CarBody *other, f32 distance) 
 /* Unknown retail object: .rodata BAC, 9990.0f and -10.0f, no retail reader */
 const f32 stcoli_unknown_BAC[2] = {9990.0f, -10.0f};
 
-static inline int car_phys_is_nonfinite(f32 x) {
-    return (*(u32 *)&x & 0x7F800000) == 0x7F800000;
-}
-
 f32 car_phys_calc_contact_axis(CarBody *obj, ContactAxisResult *out, Vec3 *src) {
     Vec3 local;
     f32 m;
@@ -4068,7 +4063,7 @@ f32 car_phys_calc_contact_axis(CarBody *obj, ContactAxisResult *out, Vec3 *src) 
     mathutil_vec_normalize_len(&out->axis);
 
     x = obj->momentum.x;
-    if (car_phys_is_nonfinite(x) || car_phys_is_nonfinite(y = obj->momentum.y) || car_phys_is_nonfinite(z = obj->momentum.z)) {
+    if (float_is_nonfinite(x) || float_is_nonfinite(y = obj->momentum.y) || float_is_nonfinite(z = obj->momentum.z)) {
         out->speed = 0.0f;
     } else {
         out->speed = mathutil_sqrt(mathutil_sum_of_sq_3(x, y, z)) / obj->mass;
