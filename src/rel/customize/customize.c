@@ -824,24 +824,24 @@ static void customize_set_after_save(CustomizeAfterSaveFn callback) {
 s32 customize_mark_garage_slot_stock(s16 *index) {
     u32 *flags = &customize_garage[*index].flags;
 
-    *flags |= 0x80000000;
-    *flags &= 0xBFFFFFFF;
+    *flags |= MACHINE_IN_USE;
+    *flags &= ~MACHINE_FROM_PARTS;
     return 0;
 }
 
 s32 customize_mark_garage_slot_custom(s16 *index) {
     u32 *flags = &customize_garage[*index].flags;
 
-    *flags |= 0x80000000;
-    *flags |= 0x40000000;
+    *flags |= MACHINE_IN_USE;
+    *flags |= MACHINE_FROM_PARTS;
     return 0;
 }
 
 s32 customize_mark_garage_slot_empty(s16 *index) {
     u32 *flags = &customize_garage[*index].flags;
 
-    *flags &= 0xbfffffffu;
-    *flags &= 0x7fffffffu;
+    *flags &= ~MACHINE_FROM_PARTS;
+    *flags &= ~MACHINE_IN_USE;
     return 0;
 }
 
@@ -2639,7 +2639,7 @@ void customize_load_car_models(void) {
         car_init_load_entry(i, &customize_car_loads[i]);
         customize_car_loads[i].index = i;
         customize_car_loads[i].color_mask = 0;
-        customize_car_loads[i].color_mask |= 0x10;
+        customize_car_loads[i].color_mask |= CAR_COLOR_SV(0);
         customize_car_loads[i].lod_mask = 1 << customize_car_load_lod_shift;
     }
     customize_vehicle_sel_archive = archive_load("vehicle/vehicle_sel.arc.lz");
@@ -3892,7 +3892,7 @@ void customize_colch_menu_init(void) {
     customize_emb_car_parts = alloc_from_heap(__OSCurrHeap, sizeof(MachineParts), "customize.c", VERSION_SELECT(0x1090, 0x10B5, 0x1046));
     customize_clear_emb_car();
     mem_util_copy(customize_emb_car_entry->parts, customize_garage_part_models[i], sizeof(MachineParts));
-    customize_emb_car_entry->flags = 0x04000000;
+    customize_emb_car_entry->flags = CAR_FLAG_CUSTOM;
     record = &customize_garage[i];
     customize_emb_car_entry->emblem_models = car_load_emblem_models(record, 2);
     customize_garage_projections[i].count = 4;
@@ -4452,7 +4452,7 @@ void customize_setup_emb_projection(void) {
     for (i = 0; i < 3; i++) {
         mem_util_copy(&customize_emb_car_parts[i], &customize_part_models.machines[record->parts[i].id - i * 25][i], sizeof(CarPart));
     }
-    customize_emb_car_entry->flags = 0x4000000;
+    customize_emb_car_entry->flags = CAR_FLAG_CUSTOM;
     customize_emb_car_entry->emblem_models = car_load_emblem_models(record, 2);
     customize_garage_projections[idx].count = 4;
     customize_emb_car_entry->lod = CARLOD_MHI;

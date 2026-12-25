@@ -1505,7 +1505,7 @@ static void game_save_vs_result(void)
     game_race_result.flags |= RACE_RESULT_VS_BATTLE;
     game_race_result.next_game_mode = game_race_state.next_game_mode;
     game_race_state.flags |= RACE_FLAG_RESULT_SAVED;
-    game_next_mode = 0xE;
+    game_next_mode = MD_WINNING;
 }
 
 void game_save_race_result(s32 finished)
@@ -2091,7 +2091,7 @@ s32 game_update_menu_input(void) {
 
     decided = 0;
     game_menu_disabled_mask &= ~(RACE_MENU_SAVE_REPLAY | RACE_MENU_SAVE_GHOST);
-    if (game_menu_item_mask & 0x300) {
+    if (game_menu_item_mask & (RACE_MENU_SAVE_REPLAY | RACE_MENU_SAVE_GHOST)) {
         if (memcard_is_card_inserted(0) == 0 && memcard_is_card_inserted(1) == 0) {
             game_menu_disabled_mask |= RACE_MENU_SAVE_REPLAY | RACE_MENU_SAVE_GHOST;
         } else {
@@ -2104,7 +2104,7 @@ s32 game_update_menu_input(void) {
             }
         }
     }
-    if (game_menu_item_mask & 0x80) {
+    if (game_menu_item_mask & RACE_MENU_REPLAY) {
         if (replay_can_be_saved() == 0 || game_record_settings_changed != 0) {
             game_menu_disabled_mask |= RACE_MENU_REPLAY;
         }
@@ -3255,11 +3255,11 @@ void game_open_result_menu(void)
         flags &= ~(RACE_MENU_RETRY | RACE_MENU_SETTINGS);
     } else {
         flags |= RACE_MENU_SELECT_COURSE;
-        if (mode == 2) {
+        if (mode == RACE_MODE_TIME_ATTACK) {
             flags |= RACE_MENU_SAVE_GHOST;
         }
     }
-    if (mode == 5) {
+    if (mode == RACE_MODE_STORY) {
         flags &= ~(RACE_MENU_REPLAY | RACE_MENU_SAVE_REPLAY);
     }
     game_menu_cursor = -1;
@@ -4009,7 +4009,7 @@ void game_update_pause_menu(void)
             return;
         }
         game_save_race_result(1);
-        game_race_state.next_game_mode = 0xE;
+        game_race_state.next_game_mode = MD_WINNING;
         game_request_exit();
         return;
     case RACE_MENU_MISSION:
@@ -6212,7 +6212,7 @@ void game_race_main(void)
         }
         break;
     case -2:
-        game_race_state.next_game_mode = 10;
+        game_race_state.next_game_mode = MD_TITLE;
         game_request_exit();
         break;
     }
@@ -6421,7 +6421,7 @@ void game_race_result_main(void)
             break;
         }
         game_save_race_result(1);
-        game_race_state.next_game_mode = 0xE;
+        game_race_state.next_game_mode = MD_WINNING;
         game_request_exit();
         break;
     case RACE_MENU_NEXT_STAGE:
@@ -6797,7 +6797,7 @@ void game_pilotpoint_init(void) {
 /* fzgx:begin game_pilotpoint_main */
 void game_pilotpoint_main(void) {
     if (game_exit_requested == 0) {
-        game_next_mode = 0xD;
+        game_next_mode = MD_PILOTPOINT;
         sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT;
         game_exit_requested = 1;
     }

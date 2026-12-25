@@ -1,3 +1,4 @@
+#include "dol/av_texture_flags.h"
 #include "dolphin/gx/GXEnum.h"
 #include "dol/av.h"
 #include "dolphin/gx/GXInternal.h"
@@ -83,7 +84,7 @@ AvModel *av_load_single_model(const char *path, struct AvTextureList *textures) 
     av_load_read_func(handle, model, size, 0);
     av_load_close_func(handle);
     av_load_after_close_func(handle);
-    if (*(u32 *)model != 0x47434D46) {
+    if (*(u32 *)model != 'GCMF') {
         OSReport("invalid model format<%s>\n", path);
         return NULL;
     }
@@ -214,7 +215,7 @@ void av_load_init_external_textures(AvModelArchive *archive, struct AvTextureLis
         if (model != NULL) {
             layers = (AvTexture *)(model + 1);
             for (j = 0; j < model->textureCount; j++) {
-                if (layers[j].flags & 0x200000) {
+                if (layers[j].flags & AV_TEX_EXTERNAL) {
                     index = swap_texture(layers[j].index, swaps);
                     layers[j].object = (GXTexObj *)model->textureObjects + j;
                     av_load_init_tex_obj(&layers[j], textures->entries + index, textures);
@@ -328,7 +329,7 @@ GXTexObj *av_load_create_tex_objs(struct AvTextureList *list) {
         if (max_lod == 0xFF) {
             max_lod = 0;
         }
-        GXInitTexObj(&objs[i], (u8 *)list->file + tex->imageOffset, tex->width, tex->height, tex->flags & 0x1F, GX_REPEAT, GX_REPEAT,
+        GXInitTexObj(&objs[i], (u8 *)list->file + tex->imageOffset, tex->width, tex->height, tex->flags & AV_TEXTURE_FORMAT, GX_REPEAT, GX_REPEAT,
                      max_lod != 0);
         GXInitTexObjLOD(&objs[i], max_lod != 0 ? 5 : 3, GX_LINEAR, 0.0f, max_lod, 0.0f, 0, 1, GX_ANISO_1);
     }
@@ -423,7 +424,7 @@ void av_load_init_tex_obj(AvTexture *layer, AvTextureFileEntry *tex, struct AvTe
     s32 mag_filter;
 
     image = (u8 *)textures->file + tex->imageOffset;
-    if (tex->flags & 0x100) {
+    if (tex->flags & AV_TEXTURE_EMPTY) {
         OSReport("invalid texture!\n");
         layer->object = NULL;
         return;
@@ -465,7 +466,7 @@ void av_load_init_tex_obj(AvTexture *layer, AvTextureFileEntry *tex, struct AvTe
     if (tex->maxLod != -1 && tex->maxLod < max_lod) {
         max_lod = tex->maxLod;
     }
-    format = tex->flags & 0x1F;
+    format = tex->flags & AV_TEXTURE_FORMAT;
     switch (format) {
     case GX_TF_I4:
     case GX_TF_CMPR:

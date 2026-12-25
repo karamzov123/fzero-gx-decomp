@@ -2714,7 +2714,7 @@ void effect_car_spawn_bomb_missiles(EffectObject *car, Vec3 *dir) {
     body = car->user_data;
     memset(&missile, 0, sizeof(EffectObject));
     car_index = car->car_index;
-    type = 35;
+    type = ET_CAR_BOMB_MISSILE;
     missile.car_index = car_index;
     missile.type = type;
     count = 3;

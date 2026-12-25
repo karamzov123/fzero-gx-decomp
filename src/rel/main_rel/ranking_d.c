@@ -559,7 +559,7 @@ void bg_win_gx_show_ground(void) {
     BgWinGxWork *obj = current_background.work;
 
     for (i = 0; i < obj->ground_count; i++) {
-        obj->ground_objects[i]->flags &= 0x7fffffff;
+        obj->ground_objects[i]->flags &= ~OBJECT_HIDDEN;
     }
 }
 
@@ -568,7 +568,7 @@ void bg_win_gx_show_podium(void) {
     BgWinGxWork *obj = current_background.work;
 
     for (i = 0; i < obj->podium_count; i++) {
-        obj->podium_objects[i]->flags &= 0x7fffffff;
+        obj->podium_objects[i]->flags &= ~OBJECT_HIDDEN;
     }
 }
 

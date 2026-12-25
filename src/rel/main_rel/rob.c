@@ -1112,7 +1112,7 @@ void rob_init(Rob *rob, s32 chara_id, u32 mask, u32 mask2) {
         archive_set_enabled(0);
     }
     if (mask == 0) {
-        mask = 0x80000000;
+        mask = ROB_LOD_MASK(0);
     }
     rob->motion_list = 0;
     rob->motion_list_file = 0;
@@ -1132,7 +1132,7 @@ void rob_init(Rob *rob, s32 chara_id, u32 mask, u32 mask2) {
         rob->lod = 4;
     } else {
         rob->lod = 0;
-        mask = 0x80000000;
+        mask = ROB_LOD_MASK(0);
     }
     rob->lod_mask = mask;
     if (mask2 >> 31) {
@@ -1145,7 +1145,7 @@ void rob_init(Rob *rob, s32 chara_id, u32 mask, u32 mask2) {
         rob->color = 3;
     } else {
         rob->color = 0;
-        mask2 = 0x80000000;
+        mask2 = ROB_COLOR_MASK(0);
     }
     rob->color_mask = mask2;
     rob->prev_lod = rob->lod;
@@ -1222,7 +1222,7 @@ void rob_init(Rob *rob, s32 chara_id, u32 mask, u32 mask2) {
         rob->accessories[k] = slot;
     }
     rob_load_skeletons(rob);
-    if (mode_current == MD_WINNING && mask == 0x10000000) {
+    if (mode_current == MD_WINNING && mask == ROB_LOD_MASK(3)) {
         sprintf(buf, "%s_win.mta", name);
     } else {
         sprintf(buf, "%s_test.mta", name);
@@ -2514,7 +2514,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
             mathutil_mtxA_rotate_z(-0x8000);
             mathutil_mtxA_rotate_y(0x560B);
             mathutil_mtxA_rotate_x(0x8000);
-        } else if ((node->flags & 0xC) && part->joints != NULL) {
+        } else if ((node->flags & (AV_MODEL_STITCHED | AV_MODEL_SKINNED)) && part->joints != NULL) {
             if (strstr(part->model_name, "BODY") != NULL ||
                 strstr(part->model_name, rob_str_part_c_hara) != NULL) {
                 skeleton = rob->slots[ROB_BODY].skeleton;
@@ -2559,7 +2559,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
                 }
                 *o = &joint->mtx;
             }
-        } else if (node->flags & 0xC) {
+        } else if (node->flags & (AV_MODEL_STITCHED | AV_MODEL_SKINNED)) {
             av_disp_reset_model_mtxs(node, 0);
         }
         if (strstr(part->model_name, "KATAATE") != NULL) {
@@ -3280,7 +3280,7 @@ void rob_load_skeletons(Rob *rob) {
             skl_init(skl_file, (SkeletonJoint *)(skl_file + 1), rob->slots[ROB_HAND_L].skeleton_file);
             skl_set_mirror_table(rob->slots[ROB_HAND_L].skeleton, rob_handl_mirror_table);
             skl_file = rob->slots[ROB_HAND_L].skeleton;
-            skl_file->flags |= 2;
+            skl_file->flags |= SKELETON_MIRRORED;
         }
     }
     face_lod_mask = lod_mask & ~0x3fffffffU;

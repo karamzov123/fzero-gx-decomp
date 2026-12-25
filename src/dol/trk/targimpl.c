@@ -775,7 +775,7 @@ s32 TRKTargetInterrupt(TRKEvent *event) {
                 MWTRACE(1, (u32)"TargetDoStep()\n");
                 stepType = gTRKStepStatus.type;
                 p_cpu->Extended1.MSR = p_cpu->Extended1.MSR | 0x400;
-                if (stepType == 0 || stepType == 16) {
+                if (stepType == TRK_STEP_COUNT || stepType == TRK_STEP_COUNT + 16) {
                     gTRKStepStatus.count--;
                 }
                 gTRKState.isStopped = 0;

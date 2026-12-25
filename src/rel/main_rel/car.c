@@ -3051,7 +3051,7 @@ void CarDisp(Car *car) {
     if (car_is_in_dark_area[body->index] != 0) {
         mode = stage_get_course_id();
         color = *(GXColor *)background_course_lights[background_index_by_course[mode]]->light->ambient;
-        if (mode == 40) {
+        if (mode == COURSE_STORY_4) {
             if (car_dark_fade_timers[body->index] < 15) {
                 car_dark_fade_timers[body->index]++;
             }
@@ -3069,7 +3069,7 @@ void CarDisp(Car *car) {
         objput_set_ambient_color(color.r / 255.0f, color.g / 255.0f, color.b / 255.0f);
     } else {
         mode = stage_get_course_id();
-        if (mode == 40 && car_dark_fade_timers[body->index] > 0) {
+        if (mode == COURSE_STORY_4 && car_dark_fade_timers[body->index] > 0) {
             car_dark_fade_timers[body->index]--;
             t = car_dark_fade_timers[body->index];
             t = clamp_01(t / 15.0f);

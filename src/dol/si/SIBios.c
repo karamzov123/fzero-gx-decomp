@@ -485,7 +485,7 @@ void GetTypeCallback(s32 chan, u32 error, OSContext *context) {
     u32 chanBit;
     BOOL fix;
     u32 id;
-    Type[chan] &= ~0x0080;
+    Type[chan] &= ~SI_ERROR_BUSY;
     Type[chan] |= error;
     TypeTime[chan] = __OSGetSystemTime();
     type = Type[chan];

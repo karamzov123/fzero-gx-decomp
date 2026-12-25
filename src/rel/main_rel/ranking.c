@@ -841,7 +841,7 @@ void ranking_filter_and_sort(u8 car_filter, u8 sort_key) {
     ranking_new_record_found = 0;
     ranking_new_record_index = -1;
     game_get_race_state(&buf);
-    if (buf.flags & 0x1000) {
+    if (buf.flags & RACE_FLAG_SHOW_RESULTS) {
         time = &buf.new_record;
         entry = ranking_entries[0];
         for (i = 9; i >= 0; i--) {
@@ -887,7 +887,7 @@ void ranking_set_new_record_name(char *name) {
     strncpy(ranking_player_name, name, 0x10);
     ranking_player_name[0x10] = 0;
     game_get_race_state(&buf);
-    if (buf.flags & 0x1000) {
+    if (buf.flags & RACE_FLAG_SHOW_RESULTS) {
         time = &buf.new_record;
         list = ranking_entries[0];
         for (i = 9; i >= 0; i--) {

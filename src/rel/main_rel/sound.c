@@ -1,3 +1,4 @@
+#include "game/game_camera.h"
 #include "sofdec/adx_status.h"
 #include "must_match.h"
 #include "game/race_mode.h"
@@ -2252,7 +2253,7 @@ void sound_update_final_lap_bgm(void) {
         return;
     }
     game_get_race_state(&info);
-    if (sel_secret_course_music != 0 || sels_music_0_on != 0 || sels_music_1_on != 0 || info.mode == 3 ||
+    if (sel_secret_course_music != 0 || sels_music_0_on != 0 || sels_music_1_on != 0 || info.mode == RACE_MODE_PRACTICE ||
         info.mode == 4 || info.lap_count == 1) {
         return;
     }
@@ -3033,7 +3034,7 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
     }
     body = car_get_body(car_index);
     if (plays_air != 0) {
-        if (car_get_speed(car_index) > 5.0f && game_is_sound_enabled() != 0 && (flags & 0x880) == 0 && (flags & 0x2) != 0) {
+        if (car_get_speed(car_index) > 5.0f && game_is_sound_enabled() != 0 && (flags & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE)) == 0 && (flags & BODY_AIRBORNE) != 0) {
             pitch = body->air_pitch;
             if (pitch < 0.0f) {
                 air_level_f = 30.0f - (-0.6f * pitch);
@@ -3187,7 +3188,7 @@ void sound_calc_car_doppler_pitch(s32 index, u8 engine_pitch, u8 view, s8 *pitch
 
     view_car = camera_get_current_view_car();
     camera_mode = camera_get_mode();
-    if (view_car == id && camera_mode != 9) {
+    if (view_car == id && camera_mode != VIEWS_LIVE) {
         scale = 1.0f;
     } else if (faster) {
         scale = 1.0f;

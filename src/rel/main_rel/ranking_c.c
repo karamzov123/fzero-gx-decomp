@@ -135,7 +135,7 @@ void bg_rai_update(void) {
             slot->model->rot_y = slot->model->rot_y + damp * -slot->model->rot_y;
             slot->model->rot_z = slot->model->rot_z + damp * -slot->model->rot_z;
         }
-        slot->model->flags &= 0xFEFFFFFF;
+        slot->model->flags &= ~OBJECT_ADD_COLOR;
         if (slot->active != 0 && (data->lap == 1 || data->lap >= 3)) {
             if (slot->cooldown != 0) {
                 slot->cooldown--;

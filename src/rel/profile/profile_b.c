@@ -1246,7 +1246,7 @@ void profile_draw_pilot_portrait_or_model(void) {
         SprToBuf(&packet);
         return;
     }
-    if (profile_state.rob_load_state == 4) {
+    if (profile_state.rob_load_state == PROFILE_ROB_READY) {
         packet = sprite_default_packet;
         packet.x = 440.0f;
         packet.y = 484.0f;

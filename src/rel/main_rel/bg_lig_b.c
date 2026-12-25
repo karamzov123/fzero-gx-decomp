@@ -51,7 +51,7 @@ void bg_lig_spawn_thunder(Vec3 *a, Vec3 *b, s16 kind) {
     }
     memset(&desc, 0, sizeof(desc));
     desc.car_index = 0;
-    desc.type = 0x13;
+    desc.type = ET_BG_THUNDER01;
     desc.view_count_mask = DRAWN_IN_ANY_VIEWS;
     desc.end = *a;
     desc.per_type_vec_a = *b;
@@ -132,7 +132,7 @@ void bg_lig_spawn_smoke(Vec3 *pos, f32 scale) {
             }
             memset(&desc, 0, sizeof(desc));
             desc.car_index = 0;
-            desc.type = 13;
+            desc.type = ET_CAR_SMOKE;
             desc.view_count_mask = DRAWN_IN_ANY_VIEWS;
             rise = 0.09;
             rise *= scale;

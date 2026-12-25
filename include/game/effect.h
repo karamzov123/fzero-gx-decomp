@@ -98,7 +98,7 @@ enum {
 #define EFFECT_THUNDER_STRONG 0x8000  /* nothing reads it */
 #define EFFECT_HALF_SIZE 0x4000
 #define EFFECT_CAR_CAN_SPIN 0x2000  /* the spin attack effect can start; of that effect: the attack goes on */
-#define EFFECT_NO_GROUND 0x1000  /* sparks fall through; nothing sets it */
+#define EFFECT_NO_GROUND 0x1000  /* sparks fall through the ground */
 
 /* An effect (0xE8 bytes). Spawners clear one on the stack, fill it and pass it to effect_spawn, effect_spawn_for_car or effect_spawn_for_car_pool2,
  * which copy it into one of effect.c's two arrays; the handlers of its type then update and draw it. Members without a

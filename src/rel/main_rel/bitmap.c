@@ -1,3 +1,4 @@
+#include "dol/av_texture_flags.h"
 #include "game/load_command.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dolphin/os/OSInternal.h"
@@ -138,8 +139,8 @@ s32 bitmap_load_common(BitmapResource *record, s32 heap_id, s32 to_arena, s32 al
         entry = &dst->info[i];
         flags = entry->flags;
         data = hdr + entry->offset;
-        if ((flags & 0x100) == 0 && entry->width != 0 && entry->height != 0)
-            GXInitTexObj((GXTexObj *)dst->textures[i], data, entry->width, entry->height, (GXTexFmt)(flags & 0x1F),
+        if ((flags & AV_TEXTURE_EMPTY) == 0 && entry->width != 0 && entry->height != 0)
+            GXInitTexObj((GXTexObj *)dst->textures[i], data, entry->width, entry->height, (GXTexFmt)(flags & AV_TEXTURE_FORMAT),
                          GX_CLAMP, GX_CLAMP, 0);
     }
     GXInvalidateTexAll();
@@ -427,7 +428,7 @@ s32 bitmap_get_image_format(u32 value) {
     BitmapImageInfo *bitmap = bitmap_get_image_info(value);
 
     if (bitmap != 0) {
-        return bitmap->flags & 0x1F;
+        return bitmap->flags & AV_TEXTURE_FORMAT;
     }
     return 0;
 }

@@ -1147,8 +1147,8 @@ void sel_disp_ac_mode_menu(void) {
     selected = 0;
     item = &race_select.screen_states[(s16)(mode_current_submode - SMD_SEL_MODE)];
     kind = item->cursors[item->step].value;
-    if (kind == 9) selected = 1;
-    else if (kind == 10) selected = 0;
+    if (kind == SELECT_MODE_AX_RACE) selected = 1;
+    else if (kind == SELECT_MODE_AX_TIME_ATTACK) selected = 0;
     sels_disp_time_left();
     sel_disp_mode_title();
     sels_disp_message_bar(sel_get_message(4, (s16)main_language));
@@ -5461,7 +5461,7 @@ void sel_disp_card_all_frame(void) {
     top_y = 44.0f;
     top_z = 400.0f;
     top_image = BMP_SEL_DECO;
-    top_flags = 0x100007;
+    top_flags = SPRITE_FLIP_Y | SPRITE_TOP_RIGHT;
     packet.image = top_image;
     packet.x = top_x;
     packet.y = top_y;
@@ -6713,7 +6713,7 @@ static inline void sel_draw_panel_icon(FontDrawPacket *packet, const FontDrawPac
     packet->image = BMP_SELAF_ICON;
     sprite_set_cell_grid(0, 0, 48, 48, 5, 1);
     sprite_set_cell(packet, packet->image, col, 0);
-    packet->flags = 10;
+    packet->flags = SPRITE_CENTER;
     SprToBuf(packet);
 }
 
@@ -6734,7 +6734,7 @@ static inline void sel_draw_panel_pulse(FontDrawPacket *packet, const FontDrawPa
     *packet = *base;
     packet->image = BMP_SELAF_ARROW_B;
     packet->alpha *= 0.5f + (f32)((f32)(0.5f * (1.0f + mathutil_sin((s32)(65536.0f * (f32)(game_frame_count % 120) / 120.0f)))) / 2.0f);
-    packet->flags = 10;
+    packet->flags = SPRITE_CENTER;
     SprToBuf(packet);
 }
 

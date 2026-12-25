@@ -1977,7 +1977,7 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
         coast_scale, speed_ratio;
     f32 start_charge, charge_left, boost_thrust, prev_boost_thrust;
     s32 boost_frames;
-    if ((flags & 0x80) && car->wreck_timer < 120) {
+    if ((flags & BODY_ENERGY_OUT) && car->wreck_timer < 120) {
         status_word = car->brake_frames;
         if (status_word > 60) {
             car->accel = 0.0f;
@@ -1994,10 +1994,10 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
         if (accel < 0.0f || car->brake > 0.0f)
             accel = 0.0f;
     }
-    if (!(flags & 0x400) && accel < 0.3f)
+    if (!(flags & BODY_RUNNING) && accel < 0.3f)
         accel = 0.0f;
     if (accel > FLT_EPSILON) {
-        if (!(flags & 0x400)) {
+        if (!(flags & BODY_RUNNING)) {
             car->flags |= BODY_RUNNING;
             car->run_frames = 1;
         }
@@ -2017,7 +2017,7 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
                 car->start_charge = 0.0f;
             if (!(car->flags & BODY_START_HOLD))
                 car->engine_speed = 0.0f;
-        } else if (flags & 0x8000)
+        } else if (flags & BODY_START_HOLD)
             car->engine_speed = 0.0f;
     }
     status_word = car->flags;
@@ -2130,7 +2130,7 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
         status_word = car->flags;
         if (status_word & (BODY_ON_BOOST_PLATE | BODY_BOOST_PRESSED))
             response = 0.0f;
-        else if (status_word & 0x20) {
+        else if (status_word & BODY_BOOSTING) {
             if (mass > 1000.0f)
                 response *= 0.5f;
             else
@@ -2184,13 +2184,13 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
             car->thrust_cut_timer++;
     }
     status_word = car->flags;
-    if (status_word & 0x80) {
+    if (status_word & BODY_ENERGY_OUT) {
         speed_ratio = car->speed / 100.0f;
         if (speed_ratio > 1.0f)
             speed_ratio = 1.0f;
         drive_term = drive_term * (0.2f - (0.15f * speed_ratio));
     }
-    if (status_word & 0x200020) {
+    if (status_word & (BODY_PLATE_BOOST | BODY_BOOSTING)) {
         if (car->mass > 1000.0f)
             drive_term = 1600.0f * drive_term;
         else

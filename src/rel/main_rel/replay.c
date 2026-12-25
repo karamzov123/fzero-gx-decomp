@@ -674,7 +674,7 @@ void replay_pack(void) {
     replay_write_bits(stream, bit_pos, race.racer_count, 5, 0x8C000);
     replay_write_bits(stream, bit_pos, race_select.class_id, 3, 0x8C000);
     replay_write_bits(stream, bit_pos, race.mode, 2, 0x8C000);
-    replay_write_bits(stream, bit_pos, ((race.flags & 0x20000) != 0), 1, 0x8C000);
+    replay_write_bits(stream, bit_pos, ((race.flags & RACE_FLAG_HANDICAP) != 0), 1, 0x8C000);
     replay_write_bits(stream, bit_pos, race.lap_count, 7, 0x8C000);
     human_count = 0;
     for (i = 0; i < race.racer_count; i++) {
@@ -690,7 +690,7 @@ void replay_pack(void) {
     record_flags = ((MachineRecord *)(records + record_offset))->flags;
     records_again = (u8 *)(game_get_machine_records_ptr());
     OSReport("%x %x %d\n", ((MachineRecord *)(records_again + record_offset))->flags, 0x80000000, record_flags);
-    has_record = (record_flags & 0x80000000) != 0;
+    has_record = (record_flags & MACHINE_IN_USE) != 0;
     replay_write_bits(stream, bit_pos, has_record, 1, 0x8C000);
     if (has_record != 0) {
     index = 0;

@@ -2288,7 +2288,7 @@ void emb_paste_get_part_bounds(Car *self, u8 index, Vec3 *lo, Vec3 *hi) {
     }
 
     kind = self->kind;
-    if (kind == 4) {
+    if (kind == CAR_FSTING) {
         if (index != 0) {
             bounds = &emb_paste_car_bounds[43];
             *lo = bounds->lo;
@@ -2301,7 +2301,7 @@ void emb_paste_get_part_bounds(Car *self, u8 index, Vec3 *lo, Vec3 *hi) {
         return;
     }
 
-    if (kind == 0x28) {
+    if (kind == CAR_RAINP) {
         *lo = emb_paste_car_bounds[index + 40].lo;
         *hi = emb_paste_car_bounds[index + 40].hi;
         return;

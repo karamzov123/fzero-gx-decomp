@@ -949,7 +949,7 @@ for(i=first;i<=end;i++) {
         flags=car_get_flags(index);
         car_place_on_course(car,y,z,1.0f,x,-1);
         car_init_ranking_without_race();
-        car->flags=flags|(car->flags&0x400);
+        car->flags=flags|(car->flags & BODY_RUNNING);
         break;
     }
     case 13: {
@@ -970,7 +970,7 @@ for(i=first;i<=end;i++) {
         coli_get_road_point(coli_get_state()->probes,z,&pos);
         car_place_on_course(car,y,pos.x,pos.y,pos.z,entry);
         car_init_ranking_without_race();
-        car->flags=flags|(car->flags&0x400);
+        car->flags=flags|(car->flags & BODY_RUNNING);
         break;
     }
     case 14: {

@@ -503,7 +503,7 @@ void driver_draw(Driver *self, s32 enlarged) {
                 mathutil_mtxA_scale_uniform(driver_custom_car_scales[self->chara_id]);
             }
             ok = 1;
-            if ((rec->flags & 0xC) != 0 && part->joints != NULL) {
+            if ((rec->flags & (AV_MODEL_STITCHED | AV_MODEL_SKINNED)) != 0 && part->joints != NULL) {
                 s32 j;
                 for (j = 0; j < rec->matrixCount; j++) {
                     const s8 *str = (const s8 *)part->joints;
@@ -511,7 +511,7 @@ void driver_draw(Driver *self, s32 enlarged) {
                     s8 idx = driver_get_joint_index(c);
                     out[j] = &self->joints[idx];
                 }
-            } else if ((rec->flags & 0xC) != 0) {
+            } else if ((rec->flags & (AV_MODEL_STITCHED | AV_MODEL_SKINNED)) != 0) {
                 av_disp_reset_model_mtxs(rec, 0);
             } else {
                 ok = 0;

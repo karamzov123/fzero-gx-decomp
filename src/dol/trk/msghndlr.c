@@ -69,7 +69,7 @@ static inline void TRKReplyOK(void) {
     TRKReplyBuffer reply;
 
     memset(&reply, 0, sizeof(reply));
-    reply.flag = 0x80;
+    reply.flag = TRK_MSG_REPLY_ACK;
     reply.length = sizeof(reply);
     reply.status = 0;
     TRKWriteUARTN(&reply, sizeof(reply));
@@ -147,7 +147,7 @@ s32 TRKDoReadMemory(TRKBuffer *buffer) {
     MWTRACE(1, "ReadMemory (0x%02x) : 0x%08x 0x%08x 0x%08x\n", request->command, start, length, options);
 
     if (options & 2) {
-        return TRKStandardACK(buffer, 0x80, TRK_REPLY_UnsupportedOptionError);
+        return TRKStandardACK(buffer, TRK_MSG_REPLY_ACK, TRK_REPLY_UnsupportedOptionError);
     }
 
     transferred = length;
@@ -167,7 +167,7 @@ s32 TRKDoReadMemory(TRKBuffer *buffer) {
         memset(&reply, 0, sizeof(reply));
         reply.status = result;
         reply.length = transferred + sizeof(reply);
-        reply.flag = 0x80;
+        reply.flag = TRK_MSG_REPLY_ACK;
         TRKAppendBuffer(buffer, &reply, sizeof(reply));
 #if VERSION == VERSION_PAL
         if (options & 0x40) {
@@ -200,7 +200,7 @@ s32 TRKDoReadMemory(TRKBuffer *buffer) {
             replyError = TRK_REPLY_CWDSError;
             break;
         }
-        return TRKStandardACK(buffer, 0x80, replyError);
+        return TRKStandardACK(buffer, TRK_MSG_REPLY_ACK, replyError);
     }
     return TRKSendACK(buffer);
 }
@@ -221,7 +221,7 @@ s32 TRKDoWriteMemory(TRKBuffer *buffer) {
     MWTRACE(1, "WriteMemory (0x%02x) : 0x%08x 0x%08x 0x%08x\n", request->command, start, length, options);
 
     if (options & 2) {
-        return TRKStandardACK(buffer, 0x80, TRK_REPLY_UnsupportedOptionError);
+        return TRKStandardACK(buffer, TRK_MSG_REPLY_ACK, TRK_REPLY_UnsupportedOptionError);
     }
 
     transferred = length;
@@ -243,7 +243,7 @@ s32 TRKDoWriteMemory(TRKBuffer *buffer) {
 
         memset(&reply, 0, sizeof(reply));
         reply.length = sizeof(reply);
-        reply.flag = 0x80;
+        reply.flag = TRK_MSG_REPLY_ACK;
         reply.status = result;
         result = TRKAppendBuffer(buffer, &reply, sizeof(reply));
     }
@@ -269,7 +269,7 @@ s32 TRKDoWriteMemory(TRKBuffer *buffer) {
             replyError = TRK_REPLY_CWDSError;
             break;
         }
-        return TRKStandardACK(buffer, 0x80, replyError);
+        return TRKStandardACK(buffer, TRK_MSG_REPLY_ACK, replyError);
     }
     return TRKSendACK(buffer);
 }
@@ -280,9 +280,9 @@ s32 TRKDoReadRegisters(TRKBuffer *buffer) {
     TRKReplyBuffer reply;
     size_t access_length;
     if (*(u16 *)&buffer->data[12] > *(u16 *)&buffer->data[16]) {
-        return TRKStandardACK(buffer, 0x80, TRK_REPLY_InvalidRegisterRange);
+        return TRKStandardACK(buffer, TRK_MSG_REPLY_ACK, TRK_REPLY_InvalidRegisterRange);
     }
-    reply.flag = 128;
+    reply.flag = TRK_MSG_REPLY_ACK;
     *(u32 *)&reply = 1128;
     TRKResetBuffer(buffer, 0);
     MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", buffer->length);
@@ -310,7 +310,7 @@ s32 TRKDoReadRegisters(TRKBuffer *buffer) {
         case 1798: replyError = TRK_REPLY_OSError; break;
         default: replyError = TRK_REPLY_CWDSError; break;
         }
-        return TRKStandardACK(buffer, 0x80, replyError);
+        return TRKStandardACK(buffer, TRK_MSG_REPLY_ACK, replyError);
     }
     return TRKSendACK(buffer);
 }
@@ -331,7 +331,7 @@ s32 TRKDoWriteRegisters(TRKBuffer *buffer) {
     TRKSetBufferPosition(self, 0);
 
     if (first_register > last_register) {
-        return TRKStandardACK(buffer, 0x80, TRK_REPLY_InvalidRegisterRange);
+        return TRKStandardACK(buffer, TRK_MSG_REPLY_ACK, TRK_REPLY_InvalidRegisterRange);
     }
 
     TRKSetBufferPosition(self, 0x40);
@@ -359,7 +359,7 @@ s32 TRKDoWriteRegisters(TRKBuffer *buffer) {
     if (result == 0) {
         memset(&ack_reply, 0, 0x40);
         ack_reply.length = 0x40;
-        ack_reply.flag = 0x80;
+        ack_reply.flag = TRK_MSG_REPLY_ACK;
         ack_reply.status = result;
         result = TRKAppendBuffer(self, &ack_reply, 0x40);
     }
@@ -392,7 +392,7 @@ s32 TRKDoWriteRegisters(TRKBuffer *buffer) {
             break;
         }
 
-        return TRKStandardACK(buffer, 0x80, result);
+        return TRKStandardACK(buffer, TRK_MSG_REPLY_ACK, result);
     }
 
     return TRKSendACK(self);
@@ -408,10 +408,10 @@ s32 TRKDoContinue(TRKBuffer *message) {
 
     MWTRACE(1, "DoContinue\n");
     if (!TRKTargetStopped()) {
-        return TRKStandardACK(message, 0x80, TRK_REPLY_NotStopped);
+        return TRKStandardACK(message, TRK_MSG_REPLY_ACK, TRK_REPLY_NotStopped);
     }
 
-    TRKStandardACK(message, 0x80, TRK_REPLY_NoError);
+    TRKStandardACK(message, TRK_MSG_REPLY_ACK, TRK_REPLY_NoError);
     return TRKTargetContinue();
 }
 
@@ -430,23 +430,23 @@ s32 TRKDoStep(TRKBuffer *buffer) {
     case 16:
         count = buffer->data[12];
         if (count < 1) {
-            return TRKStandardACK(buffer, 0x80, TRK_REPLY_ParameterError);
+            return TRKStandardACK(buffer, TRK_MSG_REPLY_ACK, TRK_REPLY_ParameterError);
         }
         break;
     case 1:
     case 17:
         pc_or_result = TRKTargetGetPC();
         if (pc_or_result < rangeStart || pc_or_result > rangeEnd) {
-            return TRKStandardACK(buffer, 0x80, TRK_REPLY_ParameterError);
+            return TRKStandardACK(buffer, TRK_MSG_REPLY_ACK, TRK_REPLY_ParameterError);
         }
         break;
     default:
-        return TRKStandardACK(buffer, 0x80, TRK_REPLY_UnsupportedOptionError);
+        return TRKStandardACK(buffer, TRK_MSG_REPLY_ACK, TRK_REPLY_UnsupportedOptionError);
     }
     if (!TRKTargetStopped()) {
-        return TRKStandardACK(buffer, 0x80, TRK_REPLY_NotStopped);
+        return TRKStandardACK(buffer, TRK_MSG_REPLY_ACK, TRK_REPLY_NotStopped);
     }
-    TRKStandardACK(buffer, 0x80, TRK_REPLY_NoError);
+    TRKStandardACK(buffer, TRK_MSG_REPLY_ACK, TRK_REPLY_NoError);
     pc_or_result = 0;
     switch (option) {
     case 0:
@@ -483,7 +483,7 @@ s32 TRKDoStop(TRKBuffer *message) {
         break;
     }
 
-    TRKStandardACK(message, 0x80, type);
+    TRKStandardACK(message, TRK_MSG_REPLY_ACK, type);
     return 0;
 }
 
@@ -501,7 +501,7 @@ DSError TRKDoSetOption(TRKBuffer *message) {
         SetUseSerialIO(enable);
     }
     memset(&reply, 0, sizeof(reply));
-    reply.flag = 0x80;
+    reply.flag = TRK_MSG_REPLY_ACK;
     reply.length = sizeof(reply);
     reply.status = 0;
     TRKWriteUARTN(&reply, sizeof(reply));

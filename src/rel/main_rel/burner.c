@@ -366,7 +366,7 @@ void burner_flame_update(BurnerObj *obj) {
             break;
         }
         memset(&entry, 0, sizeof(entry));
-        entry.type = 6;
+        entry.type = ET_ROCKET_START_E3SCN;
         id = p->index;
         entry.car_index = id;
         car_get_model_mtx(id, av_system_mathutil_data->mtxA);

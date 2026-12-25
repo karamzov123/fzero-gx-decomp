@@ -337,7 +337,7 @@ void face_load_all(void) {
             }
         } else {
             face_entry_count = 0;
-            mask = 0x20000880;
+            mask = BODY_NOT_RANKED | BODY_OUT_OF_COURSE | BODY_ENERGY_OUT;
             for (n = 0; (u32)n < face_car_num; n++) {
                 if ((car_get_flags(n) & mask) == 0) {
                     face_entry_count++;

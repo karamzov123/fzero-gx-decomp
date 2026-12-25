@@ -251,7 +251,7 @@ void hud_draw_screen(void) {
         return;
     }
 
-    if (((mode_current == 2)) && game_get_submode() == SMD_GAME_COURSE_VIEW) {
+    if (((mode_current == MD_GAME)) && game_get_submode() == SMD_GAME_COURSE_VIEW) {
         hud_draw_course_view();
     } else {
         hud_course_view_venue_x = 632.0f;
@@ -639,7 +639,7 @@ void hud_draw_player_mark(s16 x, s16 y, s16 z, s32 use_rac_images, f32 scale_x, 
     packet.flags = SPRITE_FLIP_X | SPRITE_BOTTOM_LEFT;
     SprToBuf(&packet);
     packet = sprite_default_packet;
-    top_right_flags = 0x80000 + 13;
+    top_right_flags = SPRITE_FLIP_X | SPRITE_BOTTOM_LEFT;
     top_right_tint_z = tint_z;
     packet.image = tint_image;
     packet.x = right_x;
@@ -662,7 +662,7 @@ void hud_draw_player_mark(s16 x, s16 y, s16 z, s32 use_rac_images, f32 scale_x, 
     packet.flags = SPRITE_FLIP_Y | SPRITE_TOP_RIGHT;
     SprToBuf(&packet);
     packet = sprite_default_packet;
-    bottom_left_flags = 0x100007;
+    bottom_left_flags = SPRITE_FLIP_Y | SPRITE_TOP_RIGHT;
     bottom_left_tint_z = tint_z;
     packet.image = tint_image;
     packet.x = left_x;
@@ -684,7 +684,7 @@ void hud_draw_player_mark(s16 x, s16 y, s16 z, s32 use_rac_images, f32 scale_x, 
     packet.flags = SPRITE_FLIP_X | SPRITE_FLIP_Y | SPRITE_TOP_LEFT;
     SprToBuf(&packet);
     packet = sprite_default_packet;
-    bottom_right_flags = 0x180000 + 5;
+    bottom_right_flags = SPRITE_FLIP_X | SPRITE_FLIP_Y | SPRITE_TOP_LEFT;
     bottom_right_tint_z = tint_z;
     packet.image = tint_image;
     packet.x = right_x;
@@ -3015,7 +3015,7 @@ void hud_draw_course_view(void) {
     hud_draw_course_view_course_name(alpha);
     sprite_set_wide_anchor(0x220);
     hud_draw_course_view_lap_count(flag, value, alpha);
-    if (setup.mode == 2) {
+    if (setup.mode == RACE_MODE_TIME_ATTACK) {
         hud_draw_course_view_record(flag, b, alpha);
     }
     sprite_clear_wide_anchor();

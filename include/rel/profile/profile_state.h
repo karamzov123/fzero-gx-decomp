@@ -14,6 +14,14 @@
 #define PROFILE_EXIT 0x80000000
 
 /* ProfileState.anim_flags */
+/* profile_state.rob_load_state */
+enum {
+    PROFILE_ROB_NONE = 0,
+    PROFILE_ROB_LOADING = 1,
+    PROFILE_ROB_READ = 2, /* the files are in memory */
+    PROFILE_ROB_READY = 4,
+};
+
 #define PROFILE_ANIM_TAKES_INPUT 0x1
 #define PROFILE_ANIM_BIO_SCROLL 0x2000000
 #define PROFILE_ANIM_PILOT_FADE 0x4000000

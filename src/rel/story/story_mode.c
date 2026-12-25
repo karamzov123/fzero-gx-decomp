@@ -4832,7 +4832,7 @@ void story_mode_mission_init(void) {
     fade_begin(SCREEN_FADE_IN, 0x1E, story_mode_draw_event_manager);
     load_entry.car = story_mode_progress->car;
     load_entry.lod_mask = 1 << CARLOD_MHI;
-    load_entry.color_mask = 0x10;
+    load_entry.color_mask = CAR_COLOR_SV(0);
     bitmap_preload(IMAGE_GROUP_CARNAME_BFALCON);
     av_file_change_dir("vehicle");
     load_queue_file("carcmntex.tpl", LOAD_CMD_FILE);
@@ -5357,7 +5357,7 @@ s32 story_mode_game_update(RaceState *race) {
     s32 ret = 0;
 
     story_mode_race_flags = race->flags;
-    story_mode_is_paused = story_mode_race_flags & 2;
+    story_mode_is_paused = story_mode_race_flags & RACE_FLAG_PAUSED;
     if (story_mode_quit_request != 0) {
         ret = 2;
     }

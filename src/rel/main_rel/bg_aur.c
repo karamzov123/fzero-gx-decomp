@@ -189,9 +189,9 @@ void bg_aur_spawn_sparks(BgAurVec *pos, BgAurVec *vel) {
     }
 
     memset(&p, 0, sizeof(p));
-    p.type = 15;
+    p.type = ET_CAR_SPARK;
     p.view_count_mask = DRAWN_IN_ANY_VIEWS;
-    p.flags |= 0x1000;
+    p.flags |= EFFECT_NO_GROUND;
     for (i = 2; i != 0; i--) {
         bg_aur_copy_vec(pos, &p.pos);
         p.timer = 0.5f * (60.0f * bg_aur_random_range(0.2f, 0.8f));

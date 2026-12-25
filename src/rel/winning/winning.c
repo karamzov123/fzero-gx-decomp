@@ -1223,7 +1223,7 @@ void winning_load_winner_rob(s16 id, s16 slot, s16 index, u32 lod_mask) {
     }
     winning_winner_robs[slot] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Rob), "winning.c", 0x719);
     rob = winning_winner_robs[slot];
-    if (lod_mask == 0x30000000 || lod_mask == 0x30000000) {
+    if (lod_mask == (ROB_LOD_MASK(2) | ROB_LOD_MASK(3)) || lod_mask == (ROB_LOD_MASK(2) | ROB_LOD_MASK(3))) {
         if (winning_flags & WINNING_VS_BATTLE) {
             rob_load_without_arc(rob, id, lod_mask, color);
         } else {

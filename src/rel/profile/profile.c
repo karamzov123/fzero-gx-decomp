@@ -46,14 +46,6 @@
 #include "rel/profile/profile_shared.h"
 #include "rel/profile/profile_shared.h"
 
-/* profile_state.rob_load_state */
-enum {
-    PROFILE_ROB_NONE = 0,
-    PROFILE_ROB_LOADING = 1,
-    PROFILE_ROB_READ = 2, /* the files are in memory */
-    PROFILE_ROB_READY = 4,
-};
-
 #include "game/game_main.h"
 #include "game/mode.h"
 #include "dol/av.h"
@@ -4120,7 +4112,7 @@ static void profileLoadMachine(s16 index) {
     mem_util_set(&params, 0, sizeof(params));
     params.car = index;
     params.lod_mask = 0;
-    params.color_mask = 15;
+    params.color_mask = CAR_COLOR_CV(0) | CAR_COLOR_CV(1) | CAR_COLOR_CV(2) | CAR_COLOR_CV(3);
     params.index = index;
     archive_change_dir(profile_str_vehicle_dir);
     car_load(&params, &profile_machines[index]);

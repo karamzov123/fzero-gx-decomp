@@ -10,6 +10,8 @@ typedef enum TRKFileCommand {
     TRK_MSG_POSITION_FILE = 0xD4
 } TRKFileCommand;
 
+#define TRK_MSG_REPLY_ACK 0x80
+
 /* type of a notification */
 enum {
     TRK_NOTIFY_STOPPED = 0x90,

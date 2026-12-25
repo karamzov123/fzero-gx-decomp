@@ -948,7 +948,7 @@ s16 camera_get_3p_live_car(void) {
     CameraManager *state = camera_manager;
 
     // Return the camera output only when the state is active and ready.
-    if (state->mode == 6) {
+    if (state->mode == VIEWS_THREE_AND_LIVE) {
         if (camera_get_current_view() == 3) {
             return live_camera->car_index;
         }
@@ -1016,7 +1016,7 @@ void camera_change_view_car(void) {
     if (state == 0) {
         return;
     }
-    if (state->mode != 0) {
+    if (state->mode != VIEWS_ONE) {
         return;
     }
     camera_step_view_car(pad_buttons[0].pressed.buttons, game_camera_entries);
@@ -1188,9 +1188,9 @@ s32 camera_is_car_viewed(u8 car_index) {
     }
 
     for (i = 0; i < obj->view_count; i++) {
-        if ((i == 0 && (obj->mode == 9 || obj->mode == 10)) || (i == 3 && obj->mode == 6)) {
+        if ((i == 0 && (obj->mode == VIEWS_LIVE || obj->mode == VIEWS_LIVE_AND_INSET)) || (i == 3 && obj->mode == VIEWS_THREE_AND_LIVE)) {
             value = live_camera->car_index;
-        } else if (i == 1 && obj->mode == 10) {
+        } else if (i == 1 && obj->mode == VIEWS_LIVE_AND_INSET) {
             value = game_camera_entries[0].car_index;
         } else {
             value = game_camera_entries[i].car_index;

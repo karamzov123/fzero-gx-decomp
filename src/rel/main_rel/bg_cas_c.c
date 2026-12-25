@@ -1,3 +1,4 @@
+#include "game/game_camera.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
 #include "game/flag_bit.h"
@@ -325,7 +326,7 @@ void EmbProjectionDummyObjPutMain(EmbProjection *projection) {
             ok = 0;
         } else {
             cur = emb_projection_view_counts[car->index];
-            if ((s16)status == 2 && state == 6) {
+            if ((s16)status == 2 && state == VIEWS_THREE_AND_LIVE) {
                 live_car = camera_get_3p_live_car();
                 if (!(live_car == car->index)) {
                     ok = 0;

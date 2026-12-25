@@ -169,7 +169,7 @@ OSThread *OSGetCurrentThread(void) {
 }
 
 BOOL OSIsThreadTerminated(OSThread *thread) {
-    return thread->state == 8 || thread->state == 0 ? 1 : 0;
+    return thread->state == OS_THREAD_STATE_MORIBUND || thread->state == 0 ? 1 : 0;
 }
 
 s32 OSDisableScheduler(void) {

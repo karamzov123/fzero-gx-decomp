@@ -1232,7 +1232,7 @@ void game_progress_set_view_preset(s32 value) {
 
     if (mode_current == MD_GAME) {
         game_get_race_state(&race);
-        if ((race.flags & 0x800) == 0) {
+        if ((race.flags & RACE_FLAG_IS_REPLAY) == 0) {
             game_progress_extra->view_preset = value;
         }
     } else {

@@ -573,7 +573,7 @@ s32 load_find_in_archives(const char *name, LoadSlot **out) {
                 key = slot->addr + ((ARCEntry *)(load_stream_buffer + hdr->fstStart))[result].parentOrPosition;
                 tab = load_slots;
                 for (n = 0; n < 0x400; n++, tab++) {
-                    if ((tab->flags & 0x48000000) == 0x48000000 && tab->addr == key) {
+                    if ((tab->flags & (LOAD_SLOT_FILE | LOAD_SLOT_NO_NAME)) == (LOAD_SLOT_FILE | LOAD_SLOT_NO_NAME) && tab->addr == key) {
                         *out = tab;
                         break;
                     }

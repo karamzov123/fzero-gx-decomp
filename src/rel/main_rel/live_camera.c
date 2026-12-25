@@ -1774,7 +1774,7 @@ void live_camera_pick_next_shot(LiveCamera *camera) {
                     camera->next_shot = (camera->shot + 1) % 3;
                 }
             }
-            if (camera_get_mode() == 6) {
+            if (camera_get_mode() == VIEWS_THREE_AND_LIVE) {
                 if (camera->next_shot == LIVE_SHOT_SWEEP) {
                     camera->next_shot = (camera->next_shot + 1) % 3;
                 }
@@ -1787,12 +1787,12 @@ void live_camera_pick_next_shot(LiveCamera *camera) {
     } else {
         camera->timer = 210;
     }
-    if (camera_get_mode() == 6) {
+    if (camera_get_mode() == VIEWS_THREE_AND_LIVE) {
         rnd = rand15();
         car_rnd = rnd;
         camera->car_index = car_rnd % car_get_count();
         if ((car_get_flags(camera->car_index) & BODY_CAN_RESTART) == 0) {
-            skip_flags = 0x8000880;
+            skip_flags = BODY_RETIRED | BODY_OUT_OF_COURSE | BODY_ENERGY_OUT;
             if ((car_get_flags(camera->car_index) & skip_flags) != 0) {
                 first_car = camera->car_index;
                 do {

@@ -92155,7 +92155,7 @@ void _prolog(void) {
 #endif
     if (mode_prev == MD_TITLE) {
         memset(interview_result, 0, sizeof(RaceResult));
-        state->entries[0].type = 6;
+        state->entries[0].type = CAR_BFALCON;
         state->entries[0].car = CAR_BFALCON;
         state->entries[0].color = 1;
     }
@@ -92629,8 +92629,8 @@ void interview_menu_main(void) {
         }
     }
     debug_text_set_color(0xFF);
-    if ((winner->type == 35 && interview_class == 2) ||
-        (winner->type == 8 && interview_class == 3)) {
+    if ((winner->type == CAR_SRAT && interview_class == 2) ||
+        (winner->type == CAR_GSTAR && interview_class == 3)) {
         interview_flags |= INTERVIEW_SPECIAL_WINNER;
     } else {
         interview_flags &= ~INTERVIEW_SPECIAL_WINNER;

@@ -425,7 +425,7 @@ s32 skl_has_ik_parent_rot_keys(SkeletonJoint *joints, SkeletonJoint *joint) {
 
     entry = &joints[joint->parent];
     count = 0;
-    while (!(entry->flags & 2)) {
+    while (!(entry->flags & JOINT_LIMB_ROOT)) {
         if (count == 2) {
             break;
         }
@@ -985,7 +985,7 @@ void skl_solve_ik(Skeleton *skeleton, SkeletonJoint *joint) {
             x = a;
             h = 0.0f;
         }
-        if (!(chain[0]->flags & 8)) {
+        if (!(chain[0]->flags & JOINT_BEND_BACK)) {
             h = -h;
         }
         mathutil_mtxA_tf_vec_xyz(&w, x, h, 0.0f);

@@ -1,4 +1,5 @@
 /* Model display: matrix palettes, display-list drawing and model archives. */
+#include "dol/av_texture_flags.h"
 #include "game/mtx34.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/av.h"
@@ -294,7 +295,7 @@ u32 av_disp_calc_tex_size(AvTextureList *list) {
 
     for (i = 0; i < list->count; i++) {
         entry = &list->entries[i];
-        if ((entry->flags & 0x100) == 0) {
+        if ((entry->flags & AV_TEXTURE_EMPTY) == 0) {
             maxLod = av_load_calc_max_lod(entry->width, entry->height);
             if (maxLod == -1) {
                 maxLod = 0;
@@ -302,7 +303,7 @@ u32 av_disp_calc_tex_size(AvTextureList *list) {
             if (entry->maxLod != -1 && entry->maxLod < maxLod) {
                 maxLod = entry->maxLod;
             }
-            total += GXGetTexBufferSize(entry->width, entry->height, entry->flags & 0x1F, maxLod != 0, maxLod);
+            total += GXGetTexBufferSize(entry->width, entry->height, entry->flags & AV_TEXTURE_FORMAT, maxLod != 0, maxLod);
         }
     }
     return total;

@@ -1,3 +1,4 @@
+#include "game/game_camera.h"
 #include "game/load_command.h"
 #include "game/sprite_flags.h"
 #include "game/hud_flag.h"
@@ -578,11 +579,11 @@ void stage_draw_course_map(void) {
     if ((mode_current == MD_GAME || mode_current == MD_STORY) && stage_course_map_model != 0) {
         view_count = 0;
         camera_mode = camera_get_mode();
-        if (camera_mode == 0) {
+        if (camera_mode == VIEWS_ONE) {
             if (HUD_SHOWS(0, HUD_COURSE_MAP)) {
                 view_count = 1;
             }
-        } else if (camera_mode == 7 || (camera_mode == 6 && camera_get_3p_layout() == 4)) {
+        } else if (camera_mode == VIEWS_THREE || (camera_mode == VIEWS_THREE_AND_LIVE && camera_get_3p_layout() == 4)) {
             for (i = 0; i < camera_get_view_count(); i++) {
                 if (HUD_SHOWS(i, HUD_COURSE_MAP)) {
                     view_count = camera_get_view_count();
