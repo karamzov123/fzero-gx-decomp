@@ -2276,8 +2276,8 @@ void customize_garage_init(void) {
 s16 customize_update_garage(void) {
     s16 player = customize_state.controller;
     s16 dir;
-    s16 lo;
-    s16 hi;
+    s16 first_choice;
+    s16 last_choice;
     s16 result = 0;
     s16 prev = -1;
     s16 old;
@@ -2301,17 +2301,17 @@ s16 customize_update_garage(void) {
         if (prev != -1) {
             s16 angles[4] = {0, 1, 2, 3};
             s16 from;
-            s16 to;
+            s16 target_angle;
 
             from = angles[prev] * 90;
-            to = angles[customize_state.garage_slot] * 90;
-            if (dir < 0 && from < to) {
+            target_angle = angles[customize_state.garage_slot] * 90;
+            if (dir < 0 && from < target_angle) {
                 from += 360;
             }
-            if (dir > 0 && from > to) {
-                to += 360;
+            if (dir > 0 && from > target_angle) {
+                target_angle += 360;
             }
-            customize_start_anim((dir * 5), from, to, CUSTOMIZE_ANIM_TURN_GARAGE);
+            customize_start_anim((dir * 5), from, target_angle, CUSTOMIZE_ANIM_TURN_GARAGE);
             return 0;
         }
         if (PAD_BIT(pad_buttons[player].pressed.buttons, PAD_A)) {
@@ -2325,16 +2325,16 @@ s16 customize_update_garage(void) {
         break;
     case 1:
         if (!(customize_garage[customize_state.garage_slot].flags & MACHINE_IN_USE)) {
-            lo = 0;
-            hi = 1;
+            first_choice = 0;
+            last_choice = 1;
         } else {
-            lo = 0;
-            hi = 3;
+            first_choice = 0;
+            last_choice = 3;
             if (!(customize_garage[customize_state.garage_slot].flags & MACHINE_FROM_PARTS)) {
-                lo = 2;
+                first_choice = 2;
             }
         }
-        customize_state.choice[customize_state.menu_level] = CLAMP_LOW_FIRST(customize_state.choice[customize_state.menu_level], lo, hi);
+        customize_state.choice[customize_state.menu_level] = CLAMP_LOW_FIRST(customize_state.choice[customize_state.menu_level], first_choice, last_choice);
         old = customize_state.choice[customize_state.menu_level];
         dir = 0;
         if (PAD_BIT(pad_buttons[player].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[player].repeat.analog, PAD_STICK_LEFT)) {
@@ -2343,7 +2343,7 @@ s16 customize_update_garage(void) {
         if (PAD_BIT(pad_buttons[player].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[player].repeat.analog, PAD_STICK_RIGHT)) {
             dir++;
         }
-        customize_state.choice[customize_state.menu_level] = CLAMP_LOW_FIRST(customize_state.choice[customize_state.menu_level] + dir, lo, hi);
+        customize_state.choice[customize_state.menu_level] = CLAMP_LOW_FIRST(customize_state.choice[customize_state.menu_level] + dir, first_choice, last_choice);
         if (old != customize_state.choice[customize_state.menu_level]) {
             sound_se_play(SE_MENU_MOVE);
         }
@@ -4190,10 +4190,10 @@ void customize_colch_menu_exit(void) {
 
 void customize_car_shop_menu_init(void) {
     s16 port;
-    s16 lo;
-    s16 hi;
-    s16 a;
-    s16 b;
+    s16 first_row;
+    s16 last_row;
+    s16 column;
+    s16 row;
 
     port = customize_state.controller;
     customize_load_car_models();
@@ -4211,13 +4211,13 @@ void customize_car_shop_menu_init(void) {
         customize_cursor_car = 1;
     } else {
         do {
-            car_map_find_car(&a, &b, customize_cursor_car, 0, customize_car_map_cells[0], 7, 7);
-            lo = -customize_panel.scroll;
-            hi = lo + 2;
-            if (a < lo || a > hi) {
+            car_map_find_car(&column, &row, customize_cursor_car, 0, customize_car_map_cells[0], 7, 7);
+            first_row = -customize_panel.scroll;
+            last_row = first_row + 2;
+            if (column < first_row || column > last_row) {
                 customize_panel.scroll--;
             }
-        } while (a < lo || a > hi);
+        } while (column < first_row || column > last_row);
     }
 
     customize_next_submode = -1;
@@ -4275,10 +4275,10 @@ s16 customize_update_car_shop_menu(void) {
     s16 i;
     s16 row;
     s16 col;
-    s16 lo;
-    s16 hi;
+    s16 first_row;
+    s16 last_row;
     u32 money;
-    s16 id;
+    s16 car;
     s16 cost;
     s16 row2;
     s16 col2;
@@ -4325,22 +4325,22 @@ s16 customize_update_car_shop_menu(void) {
         sound_se_play(SE_MENU_MOVE);
     }
     car_map_find_car(&row, &col, customize_cursor_car, 0, customize_car_map_cells[0], 7, 7);
-    lo = -customize_panel.scroll;
-    hi = lo + 2;
-    if (row < lo || row > hi) {
+    first_row = -customize_panel.scroll;
+    last_row = first_row + 2;
+    if (row < first_row || row > last_row) {
         customize_start_anim(dy, 0, dy * 10, CUSTOMIZE_ANIM_ROWS);
         customize_panel.scroll -= dy;
     }
 
     if (PAD_BIT(pad_buttons[port].pressed.buttons, PAD_A)) {
-        id = customize_cursor_car;
-        cost = car_get_cost(id);
-        if (game_progress_is_car_owned_or_in_shop(id) != 0 && game_progress_is_car_owned(id) == 0 &&
+        car = customize_cursor_car;
+        cost = car_get_cost(car);
+        if (game_progress_is_car_owned_or_in_shop(car) != 0 && game_progress_is_car_owned(car) == 0 &&
             (money = game_progress.tickets) >= cost) {
             game_progress.tickets = money - cost;
-            game_progress_set_car_owned(id);
+            game_progress_set_car_owned(car);
             customize_game_save_requested = 1;
-            car_map_find_car(&row2, &col2, id, 0, customize_car_map_cells[0], 7, 7);
+            car_map_find_car(&row2, &col2, car, 0, customize_car_map_cells[0], 7, 7);
             customize_car_map_cells[row2][col2].flags |= CELL_OWNED;
             sound_se_play(SE_MENU_DECIDE);
             customize_shop_purchase_done = 1;

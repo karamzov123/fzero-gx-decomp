@@ -1879,14 +1879,14 @@ s32 pilotpoint_offer_part_view_callback(void *context) {
     s16 kind;
     Vec3 *at;
     Vec3 rot;
-    s32 v;
-    s32 q;
+    s32 view;
+    s32 row;
     u32 ang;
 
-    v = *view_index;
-    q = v / pilotpoint_offer_part_set_count;
-    kind = q;
-    slot = v - q * pilotpoint_offer_part_set_count + 1;
+    view = *view_index;
+    row = view / pilotpoint_offer_part_set_count;
+    kind = row;
+    slot = view - row * pilotpoint_offer_part_set_count + 1;
 
     eye = &pilotpoint_camera.pos;
     mem_util_set(eye, 0, sizeof(Vec3));
@@ -1984,9 +1984,9 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
     f32 scale;
     void *sel0;
     void *sel1;
-    s16 a;
-    s16 b;
-    s16 c;
+    s16 body_slot;
+    s16 cockpit_slot;
+    s16 booster_slot;
 
     mem_util_set(&pilotpoint_camera.pos, 0, sizeof(Vec3));
     mem_util_set(&pilotpoint_camera.at, 0, sizeof(Vec3));
@@ -2017,30 +2017,30 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
 
     sel0 = 0;
     sel1 = 0;
-    pilotpoint_get_preview_part_slots(&a, &b, &c);
+    pilotpoint_get_preview_part_slots(&body_slot, &cockpit_slot, &booster_slot);
 
-    if (pilotpoint_preview_part_models[a][0].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(0), 0, 0x80000000)) {
+    if (pilotpoint_preview_part_models[body_slot][0].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(0), 0, 0x80000000)) {
         parts_set_color_record(game_get_machine_records_ptr() + pilotpoint_get_player_index());
     } else {
         parts_set_color_record(&pilotpoint_preview_record);
     }
-    parts_draw_body(pilotpoint_preview_part_models[a], &sel0, &sel1, pilotpoint_part_lod, 1.0f);
+    parts_draw_body(pilotpoint_preview_part_models[body_slot], &sel0, &sel1, pilotpoint_part_lod, 1.0f);
     mathutil_mtxA_push();
 
-    if (((MachineParts *)pilotpoint_preview_part_models)[b][1].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(1), 1, 0x80000000)) {
+    if (((MachineParts *)pilotpoint_preview_part_models)[cockpit_slot][1].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(1), 1, 0x80000000)) {
         parts_set_color_record(game_get_machine_records_ptr() + pilotpoint_get_player_index());
     } else {
         parts_set_color_record(&pilotpoint_preview_record);
     }
-    parts_draw_cockpit(pilotpoint_preview_part_models[b], sel0, pilotpoint_part_lod, 1.0f);
+    parts_draw_cockpit(pilotpoint_preview_part_models[cockpit_slot], sel0, pilotpoint_part_lod, 1.0f);
     mathutil_mtxA_peek();
 
-    if (((MachineParts *)pilotpoint_preview_part_models)[c][2].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(2), 2, 0x80000000)) {
+    if (((MachineParts *)pilotpoint_preview_part_models)[booster_slot][2].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(2), 2, 0x80000000)) {
         parts_set_color_record(game_get_machine_records_ptr() + pilotpoint_get_player_index());
     } else {
         parts_set_color_record(&pilotpoint_preview_record);
     }
-    parts_draw_booster(pilotpoint_preview_part_models[c], sel1, pilotpoint_part_lod, 1.0f);
+    parts_draw_booster(pilotpoint_preview_part_models[booster_slot], sel1, pilotpoint_part_lod, 1.0f);
     mathutil_mtx_stack_drop();
     return 0;
 }
@@ -3552,15 +3552,15 @@ void pilotpoint_machine_get_main(void) {
             pkt.flags = SPRITE_CENTER;
             if (pp_frame < 65) {
                 s32 k = pp_frame - 45;
-                u8 c;
+                u8 glow;
 
                 pkt.scale_x = pkt.scale_y = 0.01f + 0.1f * k;
                 pkt.alpha = 1.0f - 0.05f * k;
-                c = 12.75f * k;
+                glow = 12.75f * k;
                 pkt.color_add.a = 0;
-                pkt.color_add.b = c;
-                pkt.color_add.g = c;
-                pkt.color_add.r = c;
+                pkt.color_add.b = glow;
+                pkt.color_add.g = glow;
+                pkt.color_add.r = glow;
             }
             if (pp_frame == 51) {
                 sound_se_play(SE_REWARD_GAINED);
@@ -3568,7 +3568,7 @@ void pilotpoint_machine_get_main(void) {
             SprToBuf(&pkt);
         }
         if (pp_frame >= 45 && pp_frame < 65) {
-            f32 s = mathutil_sin(32768.0f * ((s16)(pp_frame - 45) / 20.0f));
+            f32 wave = mathutil_sin(32768.0f * ((s16)(pp_frame - 45) / 20.0f));
 
             save_perspective();
             set_perspective(45.0f, get_aspect_ratio(), 0.001f, 100.0f);
@@ -3577,22 +3577,22 @@ void pilotpoint_machine_get_main(void) {
             mathutil_mtxA_translate(&eye);
             mathutil_mtxA_scale_uniform(0.23f);
             gxutil_load_pos_nrm_mtxA();
-            objput_set_add_color(0.5f * s, 0.5f * s, 0.5f * s, 0.0f);
-            objput_set_alpha(1.0f - 0.2f * s);
+            objput_set_add_color(0.5f * wave, 0.5f * wave, 0.5f * wave, 0.0f);
+            objput_set_alpha(1.0f - 0.2f * wave);
             objput_draw_model_immediate(pilotpoint_machine_get_ring_model);
             objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
             objput_set_z_mode(1, GX_LEQUAL, 1);
             restore_perspective();
         }
         if (pp_frame >= 25) {
-            f32 sc = 0.2f * (pp_frame - 25);
+            f32 text_scale = 0.2f * (pp_frame - 25);
             char buf[64];
 
             font_set_align(TEXT_CENTER | TEXT_MIDDLE);
-            if (sc >= 1.0f) {
-                sc = 1.0f;
+            if (text_scale >= 1.0f) {
+                text_scale = 1.0f;
             }
-            font_set_scale(sc, sc);
+            font_set_scale(text_scale, text_scale);
             font_set_pos(320.0f, 402.0f);
             switch (pilotpoint_rewards[pp_reward].kind) {
             case 0:

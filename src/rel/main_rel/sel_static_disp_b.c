@@ -719,7 +719,7 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
     CarTime *cur;
     s32 i;
     CarProgress *obj;
-    CarTime *e;
+    CarTime *lap_time;
     u32 image;
     f32 scale;
     s32 frame;
@@ -778,13 +778,13 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
         last = count - 1;
         for (i = 0; i < (s32)count; i++) {
             if (i < 5) {
-                e = &obj->lap_times[1] + (last - i);
-                if (e->frames == obj->best_lap_time.frames && e->frac == obj->best_lap_time.frac) {
+                lap_time = &obj->lap_times[1] + (last - i);
+                if (lap_time->frames == obj->best_lap_time.frames && lap_time->frac == obj->best_lap_time.frac) {
                     lap_color = best_lap_color;
                 } else {
                     lap_color = normal_color;
                 }
-                result_draw_time_text(pos_x + 332, y1, view, e->min, e->sec, e->ms, lap_color);
+                result_draw_time_text(pos_x + 332, y1, view, lap_time->min, lap_time->sec, lap_time->ms, lap_color);
                 packet = sprite_default_packet;
                 image = BMP_RESGC_ASC_TIME;
                 packet.image = image;
@@ -818,8 +818,8 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
         SprToBuf(&packet);
         result_draw_time_text(pos_x + 332, pos_y + 18, view, cur->min, cur->sec, cur->ms, best_lap_only_color);
     }
-    e = &obj->total_time;
-    result_draw_time_text(pos_x + 332, pos_y + 179, view, e->min, e->sec, e->ms, total_time_color);
+    lap_time = &obj->total_time;
+    result_draw_time_text(pos_x + 332, pos_y + 179, view, lap_time->min, lap_time->sec, lap_time->ms, total_time_color);
     packet = sprite_default_packet;
     packet.image = BMP_WHITE_MASK8X8;
     packet.x = x + 1;
@@ -1724,27 +1724,27 @@ void result_draw_row_background(s32 list_kind, const ResultRow *row) {
 
 /* fzgx:begin result_draw_row_rank */
 void result_draw_row_rank(s32 unused, const ResultRow *row) {
-    s32 c;
-    s32 b;
-    s32 a;
-    s32 v;
+    s32 draw_y;
+    s32 slide_x;
+    s32 x_offset;
+    s32 rank;
     FontDrawPacket pkt;
 
     sprite_set_cell_grid(0, 0, 0x24, 0x28, 0xa, 4);
 
     pkt = result_rank_font_packet;
 
-    v = row->index;
-    a = row->x_offset;
-    b = row->rank_slide_x;
-    c = row->draw_y;
+    rank = row->index;
+    x_offset = row->x_offset;
+    slide_x = row->rank_slide_x;
+    draw_y = row->draw_y;
 
     pkt.image = BMP_RES_RANK_ASC;
-    pkt.x = a + 0x37 + b;
-    pkt.y = c + 4;
+    pkt.x = x_offset + 0x37 + slide_x;
+    pkt.y = draw_y + 4;
     pkt.z = 47.0f;
 
-    sprite_set_cell(&pkt, BMP_RES_RANK_ASC, (v % 10), (v / 10));
+    sprite_set_cell(&pkt, BMP_RES_RANK_ASC, (rank % 10), (rank / 10));
     SprToBuf(&pkt);
 }
 /* fzgx:end result_draw_row_rank */

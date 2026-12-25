@@ -111,22 +111,22 @@ volatile u32 game_save_aram_cursors[8]; /* fzgx-allow: S2 handle slots written b
 
 void sels_init_car_color_sets(void) {
     u32 tbl[4] = {0x000000FFU, 0x8020C0FFU, 0xC08020FFU, 0x2080C0FFU};
-    s16 g, r;
-    u32 b;
-    s16 a;
-    s16 i, k, l, j;
+    s16 green, red;
+    u32 blue;
+    s16 alpha;
+    s16 i, k, layer, j;
 
     i = 0;
     for (; i < 4; i++) {
         for (j = 0; j < 4; j++) {
             for (k = 0; k < 3; k++) {
-                for (l = 0; l < 1; l++) {
-                    a = (game_get_machine_records_ptr()[i].parts[k].colors[l]) & 0xFF;
-                    r = (u8)((tbl[j] >> 24) + ((game_get_machine_records_ptr()[i].parts[k].colors[l]) >> 24));
-                    g = (u8)(((tbl[j] >> 16) & 0xFF) + (((game_get_machine_records_ptr()[i].parts[k].colors[l]) >> 16) & 0xFF));
-                    b = ((tbl[j] >> 8) & 0xFF) + (((game_get_machine_records_ptr()[i].parts[k].colors[l]) >> 8) & 0xFF);
-                    *(&sels_car_color_sets.colors[i][j][k] + l) =
-                        a | ((r << 24) | (g << 16) | ((b << 8) & 0xFF00));
+                for (layer = 0; layer < 1; layer++) {
+                    alpha = (game_get_machine_records_ptr()[i].parts[k].colors[layer]) & 0xFF;
+                    red = (u8)((tbl[j] >> 24) + ((game_get_machine_records_ptr()[i].parts[k].colors[layer]) >> 24));
+                    green = (u8)(((tbl[j] >> 16) & 0xFF) + (((game_get_machine_records_ptr()[i].parts[k].colors[layer]) >> 16) & 0xFF));
+                    blue = ((tbl[j] >> 8) & 0xFF) + (((game_get_machine_records_ptr()[i].parts[k].colors[layer]) >> 8) & 0xFF);
+                    *(&sels_car_color_sets.colors[i][j][k] + layer) =
+                        alpha | ((red << 24) | (green << 16) | ((blue << 8) & 0xFF00));
                 }
             }
         }

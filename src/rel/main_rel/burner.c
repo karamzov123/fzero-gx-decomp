@@ -299,9 +299,9 @@ void burner_flame_update(BurnerObj *obj) {
     s32 i;
     Car *car;
     Car *booster_car;
-    s16 id;
+    s16 car_index;
     f32 old;
-    f32 v;
+    f32 strength;
 
     p = obj->owner;
     i = 0;
@@ -344,16 +344,16 @@ void burner_flame_update(BurnerObj *obj) {
         if (obj->state == BURNER_BURST) {
             scale = 0.8 * ratio;
             old = obj->strength;
-            v = old * (1.0 + scale);
-            obj->strength = v;
+            strength = old * (1.0 + scale);
+            obj->strength = strength;
         } else {
             scale = 0.1 * ratio;
             old = obj->strength;
-            v = old * (1.0 + scale);
-            obj->strength = v;
+            strength = old * (1.0 + scale);
+            obj->strength = strength;
         }
-        v = obj->strength;
-        if (v > 10.0f) {
+        strength = obj->strength;
+        if (strength > 10.0f) {
             obj->strength = 10.0f;
         }
         if ((short_burst_flag | long_burst_flag) == 0) {
@@ -367,9 +367,9 @@ void burner_flame_update(BurnerObj *obj) {
         }
         memset(&entry, 0, sizeof(entry));
         entry.type = ET_ROCKET_START_E3SCN;
-        id = p->index;
-        entry.car_index = id;
-        car_get_model_mtx(id, av_system_mathutil_data->mtxA);
+        car_index = p->index;
+        entry.car_index = car_index;
+        car_get_model_mtx(car_index, av_system_mathutil_data->mtxA);
         mathutil_mtxA_tf_point(&obj->pos, &entry.pos);
         entry.per_type_vec_a = obj->pos;
         entry.color.x = 0.003921569f * obj->color.x;
@@ -407,8 +407,8 @@ void burner_flame_update(BurnerObj *obj) {
     f32 goal_strength;
     goal_strength = p->engine_speed;
     if (mode_current != MD_WINNING) {
-        v = p->accel;
-        accel = CLAMP_LOW_FIRST(v, 0.0, 1.0);
+        strength = p->accel;
+        accel = CLAMP_LOW_FIRST(strength, 0.0, 1.0);
         goal_strength = goal_strength * accel;
     }
     if (p->restart_timer != 0) {
@@ -427,11 +427,11 @@ void burner_flame_update(BurnerObj *obj) {
         }
     }
     old = obj->strength;
-    v = 0.15f * (goal_strength - old);
+    strength = 0.15f * (goal_strength - old);
 }
-    obj->strength = old + v;
-    v = obj->strength;
-    if (v > 10.0f) {
+    obj->strength = old + strength;
+    strength = obj->strength;
+    if (strength > 10.0f) {
         obj->strength = 10.0f;
     }
     obj->angle = (u16)effect_rand15() - 0x8000;
@@ -441,14 +441,14 @@ void burner_flame_update(BurnerObj *obj) {
         tgt = obj->color;
     }
     old = obj->curColor.x;
-    v = 0.1f * (tgt.x - old);
-    obj->curColor.x = old + v;
+    strength = 0.1f * (tgt.x - old);
+    obj->curColor.x = old + strength;
     old = obj->curColor.y;
-    v = 0.11f * (tgt.y - old);
-    obj->curColor.y = old + v;
+    strength = 0.11f * (tgt.y - old);
+    obj->curColor.y = old + strength;
     old = obj->curColor.z;
-    v = 0.12f * (tgt.z - old);
-    obj->curColor.z = old + v;
+    strength = 0.12f * (tgt.z - old);
+    obj->curColor.z = old + strength;
     obj->worldPos = newPos;
     obj->vel = delta;
     obj->worldDir = new_dir;

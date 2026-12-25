@@ -52,12 +52,12 @@ void peek_z_exec(void) {
 
 /* Projects camera-space points to clamped screen coordinates. */
 void project_points_to_screen(s32 count, const Vec3 *src, PeekZPoint *dst) {
-    Vec3 p;
+    Vec3 point;
     f32 proj[7];
     f32 vp[6];
     f32 halfW, halfH;
-    f32 dxmax, dymax, cx, cy, xmax, ymax;
-    f32 nx, ny;
+    f32 dxmax, dymax, center_x, center_y, xmax, ymax;
+    f32 clip_x, clip_y;
     f32 t;
     s32 i;
 
@@ -65,43 +65,43 @@ void project_points_to_screen(s32 count, const Vec3 *src, PeekZPoint *dst) {
     GXGetViewportv(vp);
     halfW = 0.5f * vp[2];
     halfH = 0.5f * vp[3];
-    cx = vp[0] + halfW;
-    cy = vp[1] + halfH;
+    center_x = vp[0] + halfW;
+    center_y = vp[1] + halfH;
     xmax = (vp[0] + vp[2]) - 1.0f;
     ymax = (vp[1] + vp[3]) - 1.0f;
-    dxmax = xmax - cx;
-    dymax = ymax - cy;
+    dxmax = xmax - center_x;
+    dymax = ymax - center_y;
 
     for (i = 0; i < count; i++) {
-        p = src[i];
+        point = src[i];
         dst[i].depth = 0x1000000;
-        if (p.z < 0.0f) {
-            t = 1.0f / p.z;
-            ny = proj[4] + t * (p.y * proj[3]);
-            nx = proj[2] + t * (p.x * proj[1]);
-            nx = 0.5f * (1.0f + nx);
-            p.x = vp[0] + vp[2] * (1.0f - nx);
-            p.y = vp[1] + vp[3] * (0.5f * (1.0f + ny));
-            if (p.x < vp[0]) {
-                t = (vp[0] - cx) / (p.x - cx);
-                p.x = vp[0];
-                p.y = cy + t * (p.y - cy);
-            } else if (p.x > xmax) {
-                t = dxmax / (p.x - cx);
-                p.x = xmax;
-                p.y = cy + t * (p.y - cy);
+        if (point.z < 0.0f) {
+            t = 1.0f / point.z;
+            clip_y = proj[4] + t * (point.y * proj[3]);
+            clip_x = proj[2] + t * (point.x * proj[1]);
+            clip_x = 0.5f * (1.0f + clip_x);
+            point.x = vp[0] + vp[2] * (1.0f - clip_x);
+            point.y = vp[1] + vp[3] * (0.5f * (1.0f + clip_y));
+            if (point.x < vp[0]) {
+                t = (vp[0] - center_x) / (point.x - center_x);
+                point.x = vp[0];
+                point.y = center_y + t * (point.y - center_y);
+            } else if (point.x > xmax) {
+                t = dxmax / (point.x - center_x);
+                point.x = xmax;
+                point.y = center_y + t * (point.y - center_y);
             }
-            if (p.y < vp[1]) {
-                t = (vp[1] - cy) / (p.y - cy);
-                p.y = vp[1];
-                p.x = cx + t * (p.x - cx);
-            } else if (p.y > ymax) {
-                t = dymax / (p.y - cy);
-                p.y = ymax;
-                p.x = cx + t * (p.x - cx);
+            if (point.y < vp[1]) {
+                t = (vp[1] - center_y) / (point.y - center_y);
+                point.y = vp[1];
+                point.x = center_x + t * (point.x - center_x);
+            } else if (point.y > ymax) {
+                t = dymax / (point.y - center_y);
+                point.y = ymax;
+                point.x = center_x + t * (point.x - center_x);
             }
-            dst[i].x = p.x;
-            dst[i].y = p.y;
+            dst[i].x = point.x;
+            dst[i].y = point.y;
             dst[i].depth = 0;
         }
     }

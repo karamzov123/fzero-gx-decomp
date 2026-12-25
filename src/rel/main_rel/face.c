@@ -477,40 +477,40 @@ void face_free_all(void) {
 /* fzgx:begin face_update_pos */
 
 void face_update_pos(FaceListEntry *face) {
-    Vec3 d = { 0.0f, 0.0f, 0.0f };
-    f32 tz;
-    f32 tx;
-    f32 ty;
-    f32 s;
+    Vec3 target_offset = { 0.0f, 0.0f, 0.0f };
+    f32 target_z;
+    f32 target_x;
+    f32 target_y;
+    f32 shake;
     u32 lab_v;
 
     lab_v = face->hop_timer;
     if (lab_v != 0) {
         if (lab_v > 35 && lab_v < 40) {
-            d.y = 0.08f;
+            target_offset.y = 0.08f;
         }
         if (lab_v > 25 && lab_v < 30) {
-            d.y = 0.08f;
+            target_offset.y = 0.08f;
         }
         if (lab_v < 20) {
-            d.y = 0.08f;
+            target_offset.y = 0.08f;
         }
     }
-    face->pos.x += d.x;
-    face->pos.y -= d.y;
-    face->pos.z -= d.z;
+    face->pos.x += target_offset.x;
+    face->pos.y -= target_offset.y;
+    face->pos.z -= target_offset.z;
     if (face->hop_timer != 0) {
         face->pos.x += 0.1 * -face->pos.x;
         face->pos.y += 0.1 * -face->pos.y;
         face->pos.z += 0.1 * (1.8f - face->pos.z);
     } else if (face->shake_timer != 0) {
-        s = face->shake_timer / 10.0f;
-        tx = 0.5 * (s * (EFFECT_RAND01() - 0.5));
-        ty = s * (EFFECT_RAND01() - 0.5);
-        tz = 1.8f + s * (EFFECT_RAND01() - 0.5);
-        face->pos.x += 0.2 * (tx - face->pos.x);
-        face->pos.y += 0.2 * (ty - face->pos.y);
-        face->pos.z += 0.2 * (tz - face->pos.z);
+        shake = face->shake_timer / 10.0f;
+        target_x = 0.5 * (shake * (EFFECT_RAND01() - 0.5));
+        target_y = shake * (EFFECT_RAND01() - 0.5);
+        target_z = 1.8f + shake * (EFFECT_RAND01() - 0.5);
+        face->pos.x += 0.2 * (target_x - face->pos.x);
+        face->pos.y += 0.2 * (target_y - face->pos.y);
+        face->pos.z += 0.2 * (target_z - face->pos.z);
     } else {
         face->pos.x += 0.1 * -face->pos.x;
         face->pos.y += 0.1 * -face->pos.y;
@@ -693,11 +693,11 @@ static void face_draw_model(void *model, u32 id) {
         if (game_get_submode() == SMD_GAME_RACE) {
             CarBody *racer = car_get_body(id);
             u32 seed;
-            f32 a;
-            f32 b;
+            f32 share_x;
+            f32 share_y;
             f32 k;
-            f32 rx;
-            f32 ry;
+            f32 angle_x;
+            f32 angle_y;
 
             if (racer->spin_angle != 0) {
                 if (racer->spin_dir != 0) {
@@ -708,12 +708,12 @@ static void face_draw_model(void *model, u32 id) {
             }
             seed = *(u32 *)&racer->momentum.x ^ *(u32 *)&racer->momentum.y ^ *(u32 *)&racer->momentum.z;
             k = 4e-5f * racer->drag;
-            a = ((seed ^ *(u32 *)&racer->angular_momentum.y) & 0xFFFF) / 65536.0f;
-            b = ((seed ^ *(u32 *)&racer->angular_momentum.x) & 0xFFFF) / 65536.0f;
-            rx = k * a;
-            ry = k * b;
-            mathutil_mtxA_rotate_x((s16)(10430.378f * rx) * 2);
-            mathutil_mtxA_rotate_y((s16)(10430.378f * ry) * 2);
+            share_x = ((seed ^ *(u32 *)&racer->angular_momentum.y) & 0xFFFF) / 65536.0f;
+            share_y = ((seed ^ *(u32 *)&racer->angular_momentum.x) & 0xFFFF) / 65536.0f;
+            angle_x = k * share_x;
+            angle_y = k * share_y;
+            mathutil_mtxA_rotate_x((s16)(10430.378f * angle_x) * 2);
+            mathutil_mtxA_rotate_y((s16)(10430.378f * angle_y) * 2);
         }
         gxutil_load_pos_nrm_mtxA();
         objput_draw_model_immediate(model);
@@ -729,10 +729,10 @@ void FaceDisp(void *context) {
     f32 saved[3][4];
     f32 viewport[6];
     f32 proj[7];
-    u32 sx;
-    u32 sy;
-    u32 sw;
-    u32 sh;
+    u32 scissor_x;
+    u32 scissor_y;
+    u32 scissor_w;
+    u32 scissor_h;
     void *model;
     s32 i;
     FaceListEntry *face;
@@ -745,7 +745,7 @@ void FaceDisp(void *context) {
         face_switch_to_heap();
         mathutil_mtx_copy(av_system_mathutil_data->mtxB, saved);
         GXGetViewportv(viewport);
-        GXGetScissor(&sx, &sy, &sw, &sh);
+        GXGetScissor(&scissor_x, &scissor_y, &scissor_w, &scissor_h);
         GXGetProjectionv(proj);
         frustum_save();
         gx_cache_set_z_mode(1, GX_ALWAYS, 0);
@@ -802,7 +802,7 @@ void FaceDisp(void *context) {
         frustum_restore();
         mathutil_mtx_copy(saved, av_system_mathutil_data->mtxB);
         GXSetViewport(viewport[0], viewport[1], viewport[2], viewport[3], viewport[4], viewport[5]);
-        gx_cache_set_scissor(sx, sy, sw, sh);
+        gx_cache_set_scissor(scissor_x, scissor_y, scissor_w, scissor_h);
         gxutil_set_projectionv(proj);
         face_restore_heap();
     }

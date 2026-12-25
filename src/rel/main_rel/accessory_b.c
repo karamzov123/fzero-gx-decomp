@@ -153,7 +153,7 @@ void CheckDisp(void *context) {
     s32 player;
     f32 dist;
     u32 target;
-    s32 id;
+    s32 car_index;
     s16 angle;
     s32 count;
     f32 rel_xpos_diff;
@@ -164,13 +164,13 @@ void CheckDisp(void *context) {
     f32 dummy;
     f32 inv_aspect;
     Vec3 pos;
-    Vec3 v;
+    Vec3 view_pos;
     f32 inv;
     f32 y;
     f32 x;
-    f32 sx;
-    f32 sy;
-    f32 m;
+    f32 screen_x;
+    f32 screen_y;
+    f32 largest;
     f32 size;
     f32 persp_inv_tan;
     FontDrawPacket packet;
@@ -179,7 +179,7 @@ void CheckDisp(void *context) {
     player = camera_get_current_view();
     dist = check_behind_dists[player];
     target = check_behind_cars[player];
-    id = camera_get_view_car(player);
+    car_index = camera_get_view_car(player);
     if (camera_is_view_driving(player) == 0) {
         return;
     }
@@ -190,19 +190,19 @@ void CheckDisp(void *context) {
     if (0.0f == dist) {
         return;
     }
-    if (car_get_flags(id) & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE | BODY_FINISHED)) {
+    if (car_get_flags(car_index) & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE | BODY_FINISHED)) {
         return;
     }
     if (car_get_flags(target) & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE | BODY_RETIRED)) {
         return;
     }
     count = game_get_surviving_racer_count();
-    if (car_get_rank(id) + 1 >= count) {
+    if (car_get_rank(car_index) + 1 >= count) {
         return;
     }
     target_rel_xpos = car_get_progress(target)->rel_xpos;
     {
-        CarProgress *car = car_get_progress(id);
+        CarProgress *car = car_get_progress(car_index);
         rel_xpos_diff = target_rel_xpos - car->rel_xpos;
         tilt = car->yaw_on_road;
     }
@@ -226,18 +226,18 @@ void CheckDisp(void *context) {
     mathutil_mtxA_from_mtxB_translate(&pos);
     mathutil_mtxA_set_3x3_identity();
     mathutil_mtxA_translate_y_at(&mathutilData->mtxA[0][0], 0.2f);
-    psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
-    if (v.z > -1.0f) {
-        v.z = -1.0f;
+    psvec_set(&view_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
+    if (view_pos.z > -1.0f) {
+        view_pos.z = -1.0f;
     }
-    inv = -1.0f / v.z;
-    sx = inv_aspect * (inv * (v.x * persp_inv_tan));
-    sy = inv * (v.y * persp_inv_tan);
+    inv = -1.0f / view_pos.z;
+    screen_x = inv_aspect * (inv * (view_pos.x * persp_inv_tan));
+    screen_y = inv * (view_pos.y * persp_inv_tan);
     mode = camera_get_mode();
     y = 445.0f;
     switch (mode) {
     case 0:
-        x = 320.0f + 20.0f * sx;
+        x = 320.0f + 20.0f * screen_x;
         if (x < 15.0f) {
             x = 15.0f;
         } else if (x > 625.0f) {
@@ -248,21 +248,21 @@ void CheckDisp(void *context) {
         switch (player) {
         case 0:
             {
-                f32 t = 320.0f + 90.0f * sx;
+                f32 t = 320.0f + 90.0f * screen_x;
                 x = CLAMP_LOW_FIRST(t, 15.0f, 625.0f);
             }
             y = 225.0f;
             break;
         case 1:
             {
-                f32 t = 320.0f + 90.0f * sx;
+                f32 t = 320.0f + 90.0f * screen_x;
                 x = CLAMP_LOW_FIRST(t, 15.0f, 625.0f);
             }
             break;
         }
         break;
     case 2:
-        x = 10.0f * sx;
+        x = 10.0f * screen_x;
         switch (player) {
         case 0:
             x += 160.0f;
@@ -286,21 +286,21 @@ void CheckDisp(void *context) {
         switch (player) {
         case 0:
             {
-                f32 t = 320.0f + 20.0f * sx;
+                f32 t = 320.0f + 20.0f * screen_x;
                 x = CLAMP_LOW_FIRST(t, 15.0f, 625.0f);
             }
             y = 225.0f;
             break;
         case 1:
             {
-                f32 t = 160.0f + 10.0f * sx;
+                f32 t = 160.0f + 10.0f * screen_x;
                 x = CLAMP_LOW_FIRST(t, 10.0f, 310.0f);
             }
             scale = 0.5f;
             break;
         case 2:
             {
-                f32 t = 480.0f + 10.0f * sx;
+                f32 t = 480.0f + 10.0f * screen_x;
                 x = CLAMP_LOW_FIRST(t, 330.0f, 630.0f);
             }
             scale = 0.5f;
@@ -311,21 +311,21 @@ void CheckDisp(void *context) {
         switch (player) {
         case 1:
             {
-                f32 t = 320.0f + 20.0f * sx;
+                f32 t = 320.0f + 20.0f * screen_x;
                 x = CLAMP_LOW_FIRST(t, 15.0f, 625.0f);
             }
             y = 225.0f;
             break;
         case 0:
             {
-                f32 t = 160.0f + 10.0f * sx;
+                f32 t = 160.0f + 10.0f * screen_x;
                 x = CLAMP_LOW_FIRST(t, 10.0f, 310.0f);
             }
             scale = 0.5f;
             break;
         case 2:
             {
-                f32 t = 480.0f + 10.0f * sx;
+                f32 t = 480.0f + 10.0f * screen_x;
                 x = CLAMP_LOW_FIRST(t, 330.0f, 630.0f);
             }
             scale = 0.5f;
@@ -336,21 +336,21 @@ void CheckDisp(void *context) {
         switch (player) {
         case 2:
             {
-                f32 t = 320.0f + 20.0f * sx;
+                f32 t = 320.0f + 20.0f * screen_x;
                 x = CLAMP_LOW_FIRST(t, 15.0f, 625.0f);
             }
             y = 225.0f;
             break;
         case 0:
             {
-                f32 t = 160.0f + 10.0f * sx;
+                f32 t = 160.0f + 10.0f * screen_x;
                 x = CLAMP_LOW_FIRST(t, 10.0f, 310.0f);
             }
             scale = 0.5f;
             break;
         case 1:
             {
-                f32 t = 480.0f + 10.0f * sx;
+                f32 t = 480.0f + 10.0f * screen_x;
                 x = CLAMP_LOW_FIRST(t, 330.0f, 630.0f);
             }
             scale = 0.5f;
@@ -359,7 +359,7 @@ void CheckDisp(void *context) {
         break;
     case 6:
     case 8:
-        x = 20.0f * sx;
+        x = 20.0f * screen_x;
         scale = 0.5f;
         switch (player) {
         case 0:
@@ -399,14 +399,14 @@ void CheckDisp(void *context) {
         }
         break;
     }
-    m = MAX(PPC_FABS(sx), PPC_FABS(sy));
-    if (m > 0.8f) {
-        f32 k = 0.8f / m;
-        v.x *= k;
-        v.y *= k;
-        angle = mathutil_atan2(v.y - 0.2f * k, v.x) + 0x4000;
+    largest = MAX(PPC_FABS(screen_x), PPC_FABS(screen_y));
+    if (largest > 0.8f) {
+        f32 k = 0.8f / largest;
+        view_pos.x *= k;
+        view_pos.y *= k;
+        angle = mathutil_atan2(view_pos.y - 0.2f * k, view_pos.x) + 0x4000;
     } else {
-        angle = mathutil_atan2(v.y - 0.2f * m, v.x) + 0x4000;
+        angle = mathutil_atan2(view_pos.y - 0.2f * largest, view_pos.x) + 0x4000;
     }
     packet = sprite_default_packet;
     if (bitmap_is_loaded(IMAGE_GROUP_RAC)) {

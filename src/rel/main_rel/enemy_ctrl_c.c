@@ -127,11 +127,11 @@ void efb_peek_draw(void) {
     s32 y0;
     s32 cols;
     s32 rows;
-    s32 hw;
-    s32 hh;
+    s32 half_cols;
+    s32 half_rows;
     s32 y;
     u32 argb;
-    GXColor c;
+    GXColor color;
 
     cols = efb_peek_state.cols;
     rows = efb_peek_state.rows;
@@ -139,19 +139,19 @@ void efb_peek_draw(void) {
     y0 = efb_peek_state.draw_y;
     cell_w = efb_peek_state.cell_size;
     cell_h = efb_peek_state.cell_size;
-    hw = cols / 2;
-    hh = rows / 2;
+    half_cols = cols / 2;
+    half_rows = rows / 2;
     draw2d_begin();
-    for (i = -hw; i <= hw; i++) {
-        for (j = -hh; j <= hh; j++) {
+    for (i = -half_cols; i <= half_cols; i++) {
+        for (j = -half_rows; j <= half_rows; j++) {
             if (((efb_peek_state.x + i) > 639.0f ? 0 : (efb_peek_state.x + i) >= 0)
                 && ((y = efb_peek_state.y + j) > screen_get_xfb_height() - 1 ? 0 : y >= 0)) {
                 GXPeekARGB(efb_peek_state.x + i, y, &argb);
-                c.a = (argb & 0xFF000000) >> 24;
-                c.r = (argb & 0xFF0000) >> 16;
-                c.g = (argb & 0xFF00) >> 8;
-                c.b = argb & 0xFF;
-                draw2d_rect_fill(x0 + i * cell_w + 1, y0 + j * cell_h + 1, cell_w - 1, cell_h - 1, c);
+                color.a = (argb & 0xFF000000) >> 24;
+                color.r = (argb & 0xFF0000) >> 16;
+                color.g = (argb & 0xFF00) >> 8;
+                color.b = argb & 0xFF;
+                draw2d_rect_fill(x0 + i * cell_w + 1, y0 + j * cell_h + 1, cell_w - 1, cell_h - 1, color);
                 if (i == 0 && j == 0) {
                     static const GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
                     draw2d_rect_outline(x0 - 1, y0 - 1, cell_w + 2, cell_h + 2, white);
@@ -161,8 +161,8 @@ void efb_peek_draw(void) {
     }
     {
         static const GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-        draw2d_rect_outline(efb_peek_state.x - hw - 1,
-                   480.0f * (efb_peek_state.y - hh - 1) / screen_get_xfb_height(),
+        draw2d_rect_outline(efb_peek_state.x - half_cols - 1,
+                   480.0f * (efb_peek_state.y - half_rows - 1) / screen_get_xfb_height(),
                    cols + 2,
                    480.0f * (rows + 2) / screen_get_xfb_height(),
                    white);

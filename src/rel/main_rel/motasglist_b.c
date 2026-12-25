@@ -906,28 +906,28 @@ void skl_set_mtxA_rot_from_x_axis(Vec3 *dir) {
 
 void skl_rotate_mtxA_x_axis_to(Vec3 *target) {
     Vec3 src;
-    Vec3 v;
-    Quat q;
-    Mtx34 m;
-    Quat *p;
+    Vec3 translation;
+    Quat turn;
+    Mtx34 old_mtx;
+    Quat *mtx_rows;
 
-    p = (Quat *)av_system_mathutil_data;
-    src.x = p[0].x;
-    src.y = p[1].x;
-    src.z = p[2].x;
+    mtx_rows = (Quat *)av_system_mathutil_data;
+    src.x = mtx_rows[0].x;
+    src.y = mtx_rows[1].x;
+    src.z = mtx_rows[2].x;
 
-    mathutil_mtxA_to_mtx(m.m);
+    mathutil_mtxA_to_mtx(old_mtx.m);
 
-    psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3],
+    psvec_set(&translation, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3],
         mathutilData->mtxA[0][3]);
 
-    mathutil_quat_from_two_vecs(&q, &src, target);
-    mathutil_mtxA_from_quat(&q);
-    mathutil_mtxA_mult_right(m.m);
+    mathutil_quat_from_two_vecs(&turn, &src, target);
+    mathutil_mtxA_from_quat(&turn);
+    mathutil_mtxA_mult_right(old_mtx.m);
 
-    mathutilData->mtxA[0][3] = v.x;
-    mathutilData->mtxA[1][3] = v.y;
-    mathutilData->mtxA[2][3] = v.z;
+    mathutilData->mtxA[0][3] = translation.x;
+    mathutilData->mtxA[1][3] = translation.y;
+    mathutilData->mtxA[2][3] = translation.z;
 }
 
 /* skl_set_mtxA_rot_from_x_axis, which MWCC inlines here */

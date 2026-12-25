@@ -160,14 +160,14 @@ void bg_tow_update_search(BgTowWork *work) {
     int count;
     int i;
     s32 car;
-    Vec3 v;
-    Vec3 d;
+    Vec3 car_pos;
+    Vec3 move;
     f32 follow_rate;
     f32 up_dist;
     f32 ahead_dist;
     f32 max_step;
     f32 len;
-    f32 s;
+    f32 move_scale;
     f32 dx;
     f32 dy;
     f32 dz;
@@ -184,7 +184,7 @@ void bg_tow_update_search(BgTowWork *work) {
         camera_setup_view(i);
         car = camera_get_current_view_car();
         if (car == -1) {
-            v = (Vec3){0.0f, 0.0f, 0.0f};
+            car_pos = (Vec3){0.0f, 0.0f, 0.0f};
             search->dir[i] = (Vec3){0.0f, 0.0f, 1.0f};
             search->up[i] = (Vec3){0.0f, 1.0f, 0.0f};
             search->road_forward[i] = (Vec3){0.0f, 0.0f, 1.0f};
@@ -193,7 +193,7 @@ void bg_tow_update_search(BgTowWork *work) {
             mathutil_mtx_from_identity(search->look_mtx[i]);
         } else {
             mathutil_mtxA_push();
-            car_get_pos(car, &v);
+            car_get_pos(car, &car_pos);
             car_get_body_mtx(car, av_system_mathutil_data->mtxA);
             mathutilData->mtxA[0][3] = 0.0f;
             mathutilData->mtxA[1][3] = 0.0f;
@@ -206,7 +206,7 @@ void bg_tow_update_search(BgTowWork *work) {
             search->up[i].z = av_system_mathutil_data->mtxA[2][1];
             mathutil_mtxA_to_mtx(search->car_mtx[i]);
             car_get_road_forward(car, &search->road_forward[i]);
-            mathutil_mtxA_from_view_look_at_up(&v, &search->up[i], &search->pos[i]);
+            mathutil_mtxA_from_view_look_at_up(&car_pos, &search->up[i], &search->pos[i]);
             mathutilData->mtxA[0][3] = 0.0f;
             mathutilData->mtxA[1][3] = 0.0f;
             mathutilData->mtxA[2][3] = 0.0f;
@@ -214,23 +214,23 @@ void bg_tow_update_search(BgTowWork *work) {
             mathutil_mtxA_to_mtx(search->look_mtx[i]);
             mathutil_mtxA_pop();
         }
-        search->target[i].x = v.x + search->road_forward[i].x * ahead_dist + search->up[i].x * up_dist;
-        search->target[i].y = v.y + search->road_forward[i].y * ahead_dist + search->up[i].y * up_dist;
-        search->target[i].z = v.z + search->road_forward[i].z * ahead_dist + search->up[i].z * up_dist;
+        search->target[i].x = car_pos.x + search->road_forward[i].x * ahead_dist + search->up[i].x * up_dist;
+        search->target[i].y = car_pos.y + search->road_forward[i].y * ahead_dist + search->up[i].y * up_dist;
+        search->target[i].z = car_pos.z + search->road_forward[i].z * ahead_dist + search->up[i].z * up_dist;
         dx = (search->target[i].x - search->pos[i].x) * follow_rate;
-        d.x = dx;
+        move.x = dx;
         dy = (search->target[i].y - search->pos[i].y) * follow_rate;
-        d.y = dy;
+        move.y = dy;
         dz = (search->target[i].z - search->pos[i].z) * follow_rate;
-        d.z = dz;
+        move.z = dz;
         len = mathutil_sqrt(mathutil_sum_of_sq_3(dx, dy, dz));
         if (len > max_step) {
-            s = max_step / len;
-            d.x *= s;
-            d.y *= s;
-            d.z *= s;
+            move_scale = max_step / len;
+            move.x *= move_scale;
+            move.y *= move_scale;
+            move.z *= move_scale;
         }
-        psvec_add(&search->pos[i].x, &d.x, &search->pos[i].x);
+        psvec_add(&search->pos[i].x, &move.x, &search->pos[i].x);
     }
 }
 

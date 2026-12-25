@@ -2201,28 +2201,28 @@ void sprite_draw_text_in_window(GXColor *color, f32 x, f32 y, f32 z, f32 padding
 /* fzgx:begin sprite_draw_rank_icon */
 /* The packet arrives untyped and is copied into a typed local. */
 void sprite_draw_rank_icon(void *packet, u8 idx) {
-    u32 p;
+    u32 image;
     s16 w;
     s16 h;
-    f32 ih;
-    f32 iw;
+    f32 inv_height;
+    f32 inv_width;
     s16 x;
     s16 y;
     FontDrawPacket *obj;
     obj = packet;
-    p = obj->image;
+    image = obj->image;
     x = (idx % 10) * 20;
     y = (idx / 10) * 20;
-    h = bitmap_get_image_height(p);
-    w = bitmap_get_image_width(p);
-    iw = 1.0f / w;
-    ih = 1.0f / h;
-    obj->scale_x = obj->scale_x * (20.0f * iw);
-    obj->scale_y = obj->scale_y * (20.0f * ih);
-    obj->u0 = x * iw;
-    obj->v0 = y * ih;
-    obj->u1 = iw * (x + 20);
-    obj->v1 = ih * (y + 20);
+    h = bitmap_get_image_height(image);
+    w = bitmap_get_image_width(image);
+    inv_width = 1.0f / w;
+    inv_height = 1.0f / h;
+    obj->scale_x = obj->scale_x * (20.0f * inv_width);
+    obj->scale_y = obj->scale_y * (20.0f * inv_height);
+    obj->u0 = x * inv_width;
+    obj->v0 = y * inv_height;
+    obj->u1 = inv_width * (x + 20);
+    obj->v1 = inv_height * (y + 20);
     SprToBuf(obj);
 }
 

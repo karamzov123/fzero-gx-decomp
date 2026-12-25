@@ -116,12 +116,12 @@ u32 sample_lz_decode(void *src, void *dst) {
 
 
 u32 *sample_lz_decode_impl(SampleLzArgs *args) {
-    u8 c;
+    u8 byte;
     s32 k;
     u32 size;
-    s32 r;
+    s32 ring_pos;
     void (*callback)(u32 size);
-    u8 *p;
+    u8 *in;
     u8 *dst;
     u8 *out;
     s32 j;
@@ -139,45 +139,45 @@ u32 *sample_lz_decode_impl(SampleLzArgs *args) {
     if (end == 0 || size == 0) {
         return NULL;
     }
-    p = src + 8;
+    in = src + 8;
     dst = out;
     for (i = 0; i < N - F; i++) {
         text_buf[i] = 0;
     }
-    r = N - F;
+    ring_pos = N - F;
     flags = 0;
     for (;;) {
         if (((flags >>= 1) & 0x100) == 0) {
-            if (p - src >= end) {
+            if (in - src >= end) {
                 break;
             }
-            flags = *p++ | 0xFF00;
+            flags = *in++ | 0xFF00;
         }
         if (flags & 1) {
-            if (p - src >= end) {
+            if (in - src >= end) {
                 break;
             }
-            c = *p++;
-            *dst++ = c;
-            text_buf[r++] = c;
-            r &= N - 1;
+            byte = *in++;
+            *dst++ = byte;
+            text_buf[ring_pos++] = byte;
+            ring_pos &= N - 1;
         } else {
-            if (p - src >= end) {
+            if (in - src >= end) {
                 break;
             }
-            i = p[0];
-            if (p + 1 - src >= end) {
+            i = in[0];
+            if (in + 1 - src >= end) {
                 break;
             }
-            j = p[1];
-            p += 2;
+            j = in[1];
+            in += 2;
             i |= (j & 0xF0) << 4;
             j = (j & 0x0F) + THRESHOLD;
             for (k = 0; k <= j; k++) {
-                c = text_buf[(i + k) & (N - 1)];
-                *dst++ = c;
-                text_buf[r++] = c;
-                r &= N - 1;
+                byte = text_buf[(i + k) & (N - 1)];
+                *dst++ = byte;
+                text_buf[ring_pos++] = byte;
+                ring_pos &= N - 1;
             }
         }
     }

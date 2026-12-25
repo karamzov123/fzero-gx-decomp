@@ -717,10 +717,10 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
     FaceListEntry *obj;
     s16 dx;
     s16 dy;
-    s16 px;
-    s16 py;
-    s32 cx;
-    s32 cy;
+    s16 draw_x;
+    s16 draw_y;
+    s32 center_x;
+    s32 center_y;
     s32 active;
     f32 range;
     f32 mark_scale;
@@ -765,15 +765,15 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
             dx = 0;
             dy = 0;
         }
-        cx = entries[i].x + entries[i].size / 2;
-        cy = entries[i].y + entries[i].size / 2;
-        px = cx + dx;
-        py = cy + dy;
+        center_x = entries[i].x + entries[i].size / 2;
+        center_y = entries[i].y + entries[i].size / 2;
+        draw_x = center_x + dx;
+        draw_y = center_y + dy;
 
         packet = sprite_default_packet;
         packet.image = img2;
-        packet.x = px;
-        packet.y = py;
+        packet.x = draw_x;
+        packet.y = draw_y;
         packet.z = i * 10 + 7;
         packet.scale_x *= entries[i].size / bitmap_get_image_width(img2);
         packet.scale_y *= entries[i].size / bitmap_get_image_height(img2);
@@ -793,8 +793,8 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
         if (active) {
             packet = sprite_default_packet;
             packet.image = img1;
-            packet.x = px;
-            packet.y = py;
+            packet.x = draw_x;
+            packet.y = draw_y;
             packet.z = i * 10 + 6;
             packet.scale_x *= entries[i].size / bitmap_get_image_width(img2);
             packet.scale_y *= entries[i].size / bitmap_get_image_height(img2);
@@ -806,8 +806,8 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
 
         if (obj != NULL && obj->texture != NULL) {
             packet = sprite_default_packet;
-            packet.x = px;
-            packet.y = py;
+            packet.x = draw_x;
+            packet.y = draw_y;
             packet.z = i * 10 + 5;
             packet.scale_x *= entries[i].size / 64;
             packet.scale_y *= entries[i].size / 64;
@@ -818,8 +818,8 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
 
         packet = sprite_default_packet;
         packet.image = img3;
-        packet.x = px;
-        packet.y = py;
+        packet.x = draw_x;
+        packet.y = draw_y;
         packet.z = i * 10 + 4;
         packet.scale_x *= entries[i].size / bitmap_get_image_width(img2);
         packet.scale_y *= entries[i].size / bitmap_get_image_height(img2);
@@ -828,8 +828,8 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
 
         packet = sprite_default_packet;
         packet.image = img4;
-        packet.x = px;
-        packet.y = py;
+        packet.x = draw_x;
+        packet.y = draw_y;
         packet.z = i * 10 + 3;
         packet.scale_x *= entries[i].size / bitmap_get_image_width(img2);
         packet.scale_y *= entries[i].size / bitmap_get_image_height(img2);
@@ -837,15 +837,15 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
         if (active) {
             mark_scale = 2.0f * (2.0f * entries[i].size) / 255.0f;
             sprite_calc_pulse_colors(60, 0.85f, 50, &packet.color_add, &packet.color);
-            hud_draw_player_mark(px, py, i * 10 + 5, flag, mark_scale, mark_scale);
+            hud_draw_player_mark(draw_x, draw_y, i * 10 + 5, flag, mark_scale, mark_scale);
         }
         SprToBuf(&packet);
 
         if (obj->car_index == game_get_rival_car_index()) {
             packet = sprite_default_packet;
             packet.image = BMP_RAC_ASC_RIVAL;
-            packet.x = px;
-            packet.y = 29.0f + py;
+            packet.x = draw_x;
+            packet.y = 29.0f + draw_y;
             packet.z = i * 10 + 2;
             packet.flags = SPRITE_CENTER;
             SprToBuf(&packet);
@@ -1215,9 +1215,9 @@ void hud_draw_rank(int car_index) {
 /* fzgx:begin hud_draw_rank_split */
 void hud_draw_rank_split(s32 car_index, s32 x, s32 y) {
     FontDrawPacket pkt;
-    s32 g;
-    s32 f;
-    s32 m;
+    s32 is_th;
+    s32 is_teen;
+    s32 last_two_digits;
     s32 n;
 
     if (HUD_SHOWS(camera_get_current_view(), HUD_RANK)) {
@@ -1230,22 +1230,22 @@ void hud_draw_rank_split(s32 car_index, s32 x, s32 y) {
         font_set_pos(x, y);
         font_printf("%1d", t);
         pkt = sprite_default_packet;
-        f = 0;
-        m = t % 100;
-        if (m >= 10 && t % 100 <= 20) {
-            f = 1;
+        is_teen = 0;
+        last_two_digits = t % 100;
+        if (last_two_digits >= 10 && t % 100 <= 20) {
+            is_teen = 1;
         }
-        if (f != 0) {
+        if (is_teen != 0) {
             n = 3;
         } else {
-            g = 0;
-            if (m % 10 >= 4 || m % 10 == 0) {
-                g = 1;
+            is_th = 0;
+            if (last_two_digits % 10 >= 4 || last_two_digits % 10 == 0) {
+                is_th = 1;
             }
-            if (g != 0) {
+            if (is_th != 0) {
                 n = 3;
             } else {
-                n = m % 10 - 1;
+                n = last_two_digits % 10 - 1;
             }
         }
         pkt.image = suffix_images[n];

@@ -3022,12 +3022,12 @@ static inline void phys_test_calc_floor_dist(PhysObj *e, Vec3 *n, f32 *dist) {
 
 void phys_test_calc_objs(PhysObj *objs, s16 count) {
     Vec3 up = {0.0f, 1.0f, 0.0f}; /* unused; retail keeps its image */
-    PhysObj *p;
+    PhysObj *obj;
     PhysObj *mover;
     PhysObj *collider;
     PhysObj *lander;
-    PhysObj *q;
-    PhysObj *e;
+    PhysObj *moved;
+    PhysObj *reset_obj;
     s16 j;
     s16 i;
     Vec3 sphere_push;
@@ -3035,7 +3035,7 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
     f32 mtx[3][4];
     s16 res;
     f32 dist;
-    f32 r;
+    f32 reach;
     Vec3 *n;
     s32 touch;
 
@@ -3043,31 +3043,31 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
         return;
     }
 
-    for (p = objs, i = 0; i < count; p++, i++) {
-        phys_begin_step(p);
-        if ((p->flags & PHYS_NOCALC) == 0) {
-            p->flags &= ~PHYS_DISPVEC;
-            p->flags &= ~PHYS_DISP_NORMAL;
-            p->flags &= ~PHYS_COLI_DISP;
+    for (obj = objs, i = 0; i < count; obj++, i++) {
+        phys_begin_step(obj);
+        if ((obj->flags & PHYS_NOCALC) == 0) {
+            obj->flags &= ~PHYS_DISPVEC;
+            obj->flags &= ~PHYS_DISP_NORMAL;
+            obj->flags &= ~PHYS_COLI_DISP;
         }
     }
 
-    for (e = objs, j = 0; j < count; e++, j++) {
-        if ((e->flags & PHYS_NOCALC) == 0) {
+    for (reset_obj = objs, j = 0; j < count; reset_obj++, j++) {
+        if ((reset_obj->flags & PHYS_NOCALC) == 0) {
             if ((pad_buttons[0].held.analog >> PAD_TRIGGER_L) & 1) {
-                phys_reset_obj(e, (u8 *)"Favpwr");
-                phys_test_place_obj_in_grid(e, 3.0f * (e->radius * e->scale.x), 5);
-                e->vel.z = (rand15() % 10) / 50.0f;
-                e->vel.y = (rand15() % 10) / 50.0f;
-                e->vel.x = (rand15() % 10) / 50.0f;
-                e->flags &= ~PHYS_NOGRAVITY;
-                e->ang_vel.x = 0.017453292f * (rand15() % 20 + 1);
-                e->ang_vel.y = 0.017453292f * (rand15() % 20 + 1);
-                e->ang_vel.z = 0.017453292f * (rand15() % 20 + 1);
+                phys_reset_obj(reset_obj, (u8 *)"Favpwr");
+                phys_test_place_obj_in_grid(reset_obj, 3.0f * (reset_obj->radius * reset_obj->scale.x), 5);
+                reset_obj->vel.z = (rand15() % 10) / 50.0f;
+                reset_obj->vel.y = (rand15() % 10) / 50.0f;
+                reset_obj->vel.x = (rand15() % 10) / 50.0f;
+                reset_obj->flags &= ~PHYS_NOGRAVITY;
+                reset_obj->ang_vel.x = 0.017453292f * (rand15() % 20 + 1);
+                reset_obj->ang_vel.y = 0.017453292f * (rand15() % 20 + 1);
+                reset_obj->ang_vel.z = 0.017453292f * (rand15() % 20 + 1);
             } else if ((pad_buttons[1].held.buttons >> PAD_Y) & 1) {
-                phys_reset_obj(e, (u8 *)"Favpwr");
-                e->flags |= PHYS_NOGRAVITY;
-                phys_test_place_obj_in_grid(e, 3.0f * (e->radius * e->scale.x), 5);
+                phys_reset_obj(reset_obj, (u8 *)"Favpwr");
+                reset_obj->flags |= PHYS_NOGRAVITY;
+                phys_test_place_obj_in_grid(reset_obj, 3.0f * (reset_obj->radius * reset_obj->scale.x), 5);
                 if (phys_test_cannon_state != 0) {
                     phys_test_cannon_state = 0;
                 }
@@ -3112,12 +3112,12 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
             mathutil_mtxA_rotate_z(ANGLE_PER_DEGREE * phys_test_floor_angle);
             mathutil_mtxA_to_mtx(mtx);
             n = &phys_test_floor_normal;
-            r = lander->radius * lander->scale.x;
+            reach = lander->radius * lander->scale.x;
             phys_test_calc_floor_dist(lander, n, &dist);
-            if (dist > r) {
+            if (dist > reach) {
                 touch = 0;
             } else {
-                psvec_scale(n, r - dist, &sphere_push);
+                psvec_scale(n, reach - dist, &sphere_push);
                 touch = 1;
             }
             if (touch == 1) {
@@ -3139,28 +3139,28 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
         }
     }
 
-    for (q = objs, i = 0; i < count; q++, i++) {
-        if ((q->flags & PHYS_NOCALC) != 0) {
+    for (moved = objs, i = 0; i < count; moved++, i++) {
+        if ((moved->flags & PHYS_NOCALC) != 0) {
             continue;
         }
-        if ((q->flags & PHYS_STOP) == 0) {
-            mem_util_copy(&q->prev_pos, &q->pos, 12);
-            q->speed = mathutil_sqrt(vec3_len_sq(&q->vel));
-            if (PPC_FABS(q->speed) < FLT_EPSILON) {
-                q->flags |= PHYS_STAY;
-                phys_set_obj_vel(q, 0);
+        if ((moved->flags & PHYS_STOP) == 0) {
+            mem_util_copy(&moved->prev_pos, &moved->pos, 12);
+            moved->speed = mathutil_sqrt(vec3_len_sq(&moved->vel));
+            if (PPC_FABS(moved->speed) < FLT_EPSILON) {
+                moved->flags |= PHYS_STAY;
+                phys_set_obj_vel(moved, 0);
             } else {
-                q->flags &= ~PHYS_STAY;
-                psvec_add(&q->pos, &q->vel, &q->pos);
+                moved->flags &= ~PHYS_STAY;
+                psvec_add(&moved->pos, &moved->vel, &moved->pos);
             }
-            psvec_add(&q->rot, &q->ang_vel, &q->rot);
+            psvec_add(&moved->rot, &moved->ang_vel, &moved->rot);
         }
-        mathutil_mtxA_from_translate(&q->pos);
-        mathutil_mtxA_rotate_z(10430.378f * q->rot.z);
-        mathutil_mtxA_rotate_y(10430.378f * q->rot.y);
-        mathutil_mtxA_rotate_x(10430.378f * q->rot.x);
-        mathutil_mtxA_scale(&q->scale);
-        mathutil_mtxA_to_mtx(q->mtx);
+        mathutil_mtxA_from_translate(&moved->pos);
+        mathutil_mtxA_rotate_z(10430.378f * moved->rot.z);
+        mathutil_mtxA_rotate_y(10430.378f * moved->rot.y);
+        mathutil_mtxA_rotate_x(10430.378f * moved->rot.x);
+        mathutil_mtxA_scale(&moved->scale);
+        mathutil_mtxA_to_mtx(moved->mtx);
     }
 }
 

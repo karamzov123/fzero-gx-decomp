@@ -1373,7 +1373,7 @@ void option_calib_draw_panel(u16 depth, s32 left, GXColor border, GXColor fill, 
     f32 x;
     f32 y;
     f32 z;
-    f32 zz;
+    f32 frame_z;
     f32 x1;
     f32 halfW;
     f32 x0;
@@ -1401,27 +1401,27 @@ void option_calib_draw_panel(u16 depth, s32 left, GXColor border, GXColor fill, 
     x0 = x - halfW;
     /* height becomes the top edge, halfW the right edge */
     height = (y - frameH) - height;
-    zz = 0.01f + z;
+    frame_z = 0.01f + z;
     x1 = x + halfW;
-    GXPosition3f32(x0, height, zz);
-    GXPosition3f32(x1, height, zz);
-    GXPosition3f32(x1, y - frameH, zz);
-    GXPosition3f32(x0, y - frameH, zz);
+    GXPosition3f32(x0, height, frame_z);
+    GXPosition3f32(x1, height, frame_z);
+    GXPosition3f32(x1, y - frameH, frame_z);
+    GXPosition3f32(x0, y - frameH, frame_z);
     gx_cache_set_line_width(10, GX_TO_ZERO);
 
     GXSetTevColor(GX_TEVREG0, border);
     GXBegin(GX_LINES, GX_VTXFMT7, 2);
-    GXPosition3f32(x0, height, zz);
-    GXPosition3f32(x1, height, zz);
+    GXPosition3f32(x0, height, frame_z);
+    GXPosition3f32(x1, height, frame_z);
     GXBegin(GX_LINES, GX_VTXFMT7, 2);
-    GXPosition3f32(x1, height, zz);
-    GXPosition3f32(x1, y - frameH, zz);
+    GXPosition3f32(x1, height, frame_z);
+    GXPosition3f32(x1, y - frameH, frame_z);
     GXBegin(GX_LINES, GX_VTXFMT7, 2);
-    GXPosition3f32(x1, y - frameH, zz);
-    GXPosition3f32(x0, y - frameH, zz);
+    GXPosition3f32(x1, y - frameH, frame_z);
+    GXPosition3f32(x0, y - frameH, frame_z);
     GXBegin(GX_LINES, GX_VTXFMT7, 2);
-    GXPosition3f32(x0, y - frameH, zz);
-    GXPosition3f32(x0, height, zz);
+    GXPosition3f32(x0, y - frameH, frame_z);
+    GXPosition3f32(x0, height, frame_z);
     font_set_pos(x, 5.0f + height);
     font_print(text);
 
@@ -3124,7 +3124,7 @@ static GXColor option_blink_color(GXColor from, GXColor to, f32 t) {
 void option_pcust_draw_bindings(void) {
     u32 i;
     u32 kind;
-    u32 v;
+    u32 binding_mask;
     u32 bit;
     char *name;
     u8 sel;
@@ -3133,7 +3133,7 @@ void option_pcust_draw_bindings(void) {
     f32 y;
     char buf[256];
     f32 width;
-    FontDrawPacket p;
+    FontDrawPacket packet;
 
     {
         GXColor bg = {0xFF, 0xFF, 0xFF, 0xA0};
@@ -3195,8 +3195,8 @@ void option_pcust_draw_bindings(void) {
     OPTION_FONT_SHADOW();
     for (i = 0; i < 11; i++) {
         if (i < 9) {
-            v = option_pcust_get_binding_mask(kind, i);
-            bit = 31 - PPC_CNTLZW(v);
+            binding_mask = option_pcust_get_binding_mask(kind, i);
+            bit = 31 - PPC_CNTLZW(binding_mask);
             if (i < 4) {
                 if (kind == 1) {
                     name = OPTION_ROW_TEXT(option_pad_axis_action_names[bit]);
@@ -3332,99 +3332,99 @@ void option_pcust_draw_bindings(void) {
         }
     }
 
-    v = option_pcust_get_binding_mask(kind, option_pcust_row);
-    bit = 31 - PPC_CNTLZW(v);
+    binding_mask = option_pcust_get_binding_mask(kind, option_pcust_row);
+    bit = 31 - PPC_CNTLZW(binding_mask);
     n = 31 - bit;
-    p = sprite_default_packet;
+    packet = sprite_default_packet;
     switch (kind) {
     case 1:
     default:
-        p.image = BMP_OPT_CONT;
-        p.x = 140.0f;
-        p.y = 144.0f;
-        p.z = 0.35f;
-        p.scale_x = p.scale_y = 1.40625f;
-        SprToBuf(&p);
+        packet.image = BMP_OPT_CONT;
+        packet.x = 140.0f;
+        packet.y = 144.0f;
+        packet.z = 0.35f;
+        packet.scale_x = packet.scale_y = 1.40625f;
+        SprToBuf(&packet);
         draw = 1;
-        p.flags = SPRITE_CENTER;
-        p.scale_x = 1.0f;
-        p.z = 0.3f;
+        packet.flags = SPRITE_CENTER;
+        packet.scale_x = 1.0f;
+        packet.z = 0.3f;
         {
             static const GXColor from = {0x00, 0xFF, 0xFF, 0x00};
             static const GXColor to = {0x00, 0x80, 0x80, 0x00};
-            SET_BLINK_COLOR(p.color, from, to, 1.0f);
+            SET_BLINK_COLOR(packet.color, from, to, 1.0f);
         }
         if (option_pcust_row < 4) {
             switch (n) {
             case 31:
             case 30:
-                p.image = BMP_OPT_CONT_JUJI;
-                p.x = 89.0f;
-                p.y = 127.0f;
+                packet.image = BMP_OPT_CONT_JUJI;
+                packet.x = 89.0f;
+                packet.y = 127.0f;
                 break;
             case 29:
-                p.image = BMP_OPT_CONT_A;
-                p.x = 176.0f;
-                p.y = 88.0f;
-                p.scale_x = 0.6f;
+                packet.image = BMP_OPT_CONT_A;
+                packet.x = 176.0f;
+                packet.y = 88.0f;
+                packet.scale_x = 0.6f;
                 break;
             case 28:
-                p.image = BMP_OPT_CONT_X;
-                p.x = 231.0f;
-                p.y = 67.0f;
+                packet.image = BMP_OPT_CONT_X;
+                packet.x = 231.0f;
+                packet.y = 67.0f;
                 break;
             case 27:
             case 26:
-                p.image = BMP_OPT_CONT_A;
-                p.x = 55.0f;
-                p.y = 76.0f;
+                packet.image = BMP_OPT_CONT_A;
+                packet.x = 55.0f;
+                packet.y = 76.0f;
                 break;
             case 25:
             case 24:
-                p.image = BMP_OPT_CONT_A;
-                p.x = 168.0f;
-                p.y = 126.0f;
+                packet.image = BMP_OPT_CONT_A;
+                packet.x = 168.0f;
+                packet.y = 126.0f;
                 break;
             case 23:
-                p.image = BMP_OPT_CONT_LR;
-                p.x = 47.0f;
-                p.y = 24.0f;
+                packet.image = BMP_OPT_CONT_LR;
+                packet.x = 47.0f;
+                packet.y = 24.0f;
                 break;
             default:
                 draw = 0;
                 break;
             }
             if (draw) {
-                option_place_gc_pad_icon(&p);
-                SprToBuf(&p);
+                option_place_gc_pad_icon(&packet);
+                SprToBuf(&packet);
             }
-            p.flags = SPRITE_CENTER;
+            packet.flags = SPRITE_CENTER;
             draw = 1;
-            p.scale_x = 1.0f;
+            packet.scale_x = 1.0f;
             switch (n) {
             case 29:
-                p.image = BMP_OPT_CONT_A;
-                p.x = 204.0f;
-                p.y = 74.0f;
+                packet.image = BMP_OPT_CONT_A;
+                packet.x = 204.0f;
+                packet.y = 74.0f;
                 break;
             case 28:
-                p.image = BMP_OPT_CONT_Y;
-                p.x = 197.0f;
-                p.y = 48.0f;
+                packet.image = BMP_OPT_CONT_Y;
+                packet.x = 197.0f;
+                packet.y = 48.0f;
                 break;
             case 23:
-                p.image = BMP_OPT_CONT_LR;
-                p.x = 211.0f;
-                p.y = 24.0f;
-                p.flags |= SPRITE_FLIP_X;
+                packet.image = BMP_OPT_CONT_LR;
+                packet.x = 211.0f;
+                packet.y = 24.0f;
+                packet.flags |= SPRITE_FLIP_X;
                 break;
             default:
                 draw = 0;
                 break;
             }
             if (draw) {
-                option_place_gc_pad_icon(&p);
-                SprToBuf(&p);
+                option_place_gc_pad_icon(&packet);
+                SprToBuf(&packet);
             }
         } else {
             switch (n) {
@@ -3432,271 +3432,271 @@ void option_pcust_draw_bindings(void) {
             case 30:
             case 29:
             case 28:
-                p.image = BMP_OPT_CONT_JUJI;
-                p.x = 89.0f;
-                p.y = 127.0f;
+                packet.image = BMP_OPT_CONT_JUJI;
+                packet.x = 89.0f;
+                packet.y = 127.0f;
                 break;
             case 27:
-                p.image = BMP_OPT_CONT_Z;
-                p.x = 211.0f;
-                p.y = 26.0f;
+                packet.image = BMP_OPT_CONT_Z;
+                packet.x = 211.0f;
+                packet.y = 26.0f;
                 break;
             case 23:
-                p.image = BMP_OPT_CONT_A;
-                p.x = 204.0f;
-                p.y = 74.0f;
+                packet.image = BMP_OPT_CONT_A;
+                packet.x = 204.0f;
+                packet.y = 74.0f;
                 break;
             case 22:
-                p.image = BMP_OPT_CONT_A;
-                p.x = 176.0f;
-                p.y = 88.0f;
-                p.scale_x = 0.6f;
+                packet.image = BMP_OPT_CONT_A;
+                packet.x = 176.0f;
+                packet.y = 88.0f;
+                packet.scale_x = 0.6f;
                 break;
             case 21:
-                p.image = BMP_OPT_CONT_X;
-                p.x = 231.0f;
-                p.y = 67.0f;
+                packet.image = BMP_OPT_CONT_X;
+                packet.x = 231.0f;
+                packet.y = 67.0f;
                 break;
             case 20:
-                p.image = BMP_OPT_CONT_Y;
-                p.x = 197.0f;
-                p.y = 48.0f;
+                packet.image = BMP_OPT_CONT_Y;
+                packet.x = 197.0f;
+                packet.y = 48.0f;
                 break;
             case 19:
             case 18:
             case 17:
             case 16:
-                p.image = BMP_OPT_CONT_A;
-                p.x = 55.0f;
-                p.y = 76.0f;
+                packet.image = BMP_OPT_CONT_A;
+                packet.x = 55.0f;
+                packet.y = 76.0f;
                 break;
             case 15:
             case 14:
             case 13:
             case 12:
-                p.image = BMP_OPT_CONT_A;
-                p.x = 168.0f;
-                p.y = 126.0f;
+                packet.image = BMP_OPT_CONT_A;
+                packet.x = 168.0f;
+                packet.y = 126.0f;
                 break;
             case 11:
-                p.image = BMP_OPT_CONT_LR;
-                p.x = 47.0f;
-                p.y = 24.0f;
+                packet.image = BMP_OPT_CONT_LR;
+                packet.x = 47.0f;
+                packet.y = 24.0f;
                 break;
             case 10:
-                p.image = BMP_OPT_CONT_LR;
-                p.x = 211.0f;
-                p.y = 24.0f;
-                p.flags |= SPRITE_FLIP_X;
+                packet.image = BMP_OPT_CONT_LR;
+                packet.x = 211.0f;
+                packet.y = 24.0f;
+                packet.flags |= SPRITE_FLIP_X;
                 break;
             default:
                 draw = 0;
                 break;
             }
             if (draw) {
-                option_place_gc_pad_icon(&p);
-                SprToBuf(&p);
+                option_place_gc_pad_icon(&packet);
+                SprToBuf(&packet);
             }
         }
         break;
     case 2:
     case 3:
         if (kind == 2) {
-            p.image = BMP_OPT_HANDLE;
-            p.x = 192.0f;
-            p.y = 142.0f;
-            p.z = 0.35f;
-            SprToBuf(&p);
+            packet.image = BMP_OPT_HANDLE;
+            packet.x = 192.0f;
+            packet.y = 142.0f;
+            packet.z = 0.35f;
+            SprToBuf(&packet);
         } else {
-            p.image = BMP_OPT_HANDLE;
-            p.x = 87.125f;
-            p.y = 173.0f;
-            p.z = 0.35f;
-            p.scale_x = p.scale_y = 0.85f;
-            SprToBuf(&p);
-            p.image = BMP_OPT_PEDAL;
-            p.x = 328.515f;
-            p.y = 173.0f;
-            p.z = 0.35f;
-            p.scale_x = p.scale_y = 0.85f;
-            SprToBuf(&p);
+            packet.image = BMP_OPT_HANDLE;
+            packet.x = 87.125f;
+            packet.y = 173.0f;
+            packet.z = 0.35f;
+            packet.scale_x = packet.scale_y = 0.85f;
+            SprToBuf(&packet);
+            packet.image = BMP_OPT_PEDAL;
+            packet.x = 328.515f;
+            packet.y = 173.0f;
+            packet.z = 0.35f;
+            packet.scale_x = packet.scale_y = 0.85f;
+            SprToBuf(&packet);
         }
         draw = 1;
-        p.flags = SPRITE_CENTER;
-        p.scale_x = 1.0f;
-        p.z = 0.3f;
+        packet.flags = SPRITE_CENTER;
+        packet.scale_x = 1.0f;
+        packet.z = 0.3f;
         {
             static const GXColor from = {0x00, 0xFF, 0xFF, 0x00};
             static const GXColor to = {0x00, 0x80, 0x80, 0x00};
-            SET_BLINK_COLOR(p.color, from, to, 1.0f);
+            SET_BLINK_COLOR(packet.color, from, to, 1.0f);
         }
         if (option_pcust_row < 4) {
             switch (n) {
             case 31:
             case 30:
-                p.image = BMP_OPT_HANDLE_JUJI;
-                p.x = 59.0f;
-                p.y = 134.0f;
+                packet.image = BMP_OPT_HANDLE_JUJI;
+                packet.x = 59.0f;
+                packet.y = 134.0f;
                 break;
             case 27:
-                p.image = BMP_OPT_HANDLE_HANDLE;
-                p.x = 128.0f;
-                p.y = 128.0f;
-                p.flags = SPRITE_RIGHT;
+                packet.image = BMP_OPT_HANDLE_HANDLE;
+                packet.x = 128.0f;
+                packet.y = 128.0f;
+                packet.flags = SPRITE_RIGHT;
                 break;
             case 29:
-                p.image = BMP_OPT_HANDLE_A;
-                p.x = 194.0f;
-                p.y = 141.0f;
-                p.scale_x = 0.6f;
+                packet.image = BMP_OPT_HANDLE_A;
+                packet.x = 194.0f;
+                packet.y = 141.0f;
+                packet.scale_x = 0.6f;
                 break;
             case 28:
-                p.image = BMP_OPT_HANDLE_X;
-                p.x = 189.0f;
-                p.y = 108.0f;
+                packet.image = BMP_OPT_HANDLE_X;
+                packet.x = 189.0f;
+                packet.y = 108.0f;
                 break;
             case 23:
-                p.image = BMP_OPT_HANDLE_LR;
-                p.x = 60.0f;
-                p.y = 135.0f;
+                packet.image = BMP_OPT_HANDLE_LR;
+                packet.x = 60.0f;
+                packet.y = 135.0f;
                 break;
             default:
                 draw = 0;
                 break;
             }
             if (draw) {
-                OPTION_PLACE_CONTROLLER_ICON(p, kind);
-                SprToBuf(&p);
+                OPTION_PLACE_CONTROLLER_ICON(packet, kind);
+                SprToBuf(&packet);
             }
-            p.flags = SPRITE_CENTER;
+            packet.flags = SPRITE_CENTER;
             draw = 1;
-            p.scale_x = 1.0f;
+            packet.scale_x = 1.0f;
             switch (n) {
             case 27:
-                p.image = BMP_OPT_HANDLE_HANDLE;
-                p.x = 128.0f;
-                p.y = 128.0f;
-                p.flags = SPRITE_FLIP_X | SPRITE_LEFT;
+                packet.image = BMP_OPT_HANDLE_HANDLE;
+                packet.x = 128.0f;
+                packet.y = 128.0f;
+                packet.flags = SPRITE_FLIP_X | SPRITE_LEFT;
                 break;
             case 29:
-                p.image = BMP_OPT_HANDLE_A;
-                p.x = 189.0f;
-                p.y = 123.0f;
+                packet.image = BMP_OPT_HANDLE_A;
+                packet.x = 189.0f;
+                packet.y = 123.0f;
                 break;
             case 28:
-                p.image = BMP_OPT_HANDLE_X;
-                p.x = 174.0f;
-                p.y = 128.0f;
-                p.rotation_z = -0x4000;
+                packet.image = BMP_OPT_HANDLE_X;
+                packet.x = 174.0f;
+                packet.y = 128.0f;
+                packet.rotation_z = -0x4000;
                 break;
             case 23:
-                p.image = BMP_OPT_HANDLE_LR;
-                p.x = 196.0f;
-                p.y = 135.0f;
-                p.flags |= SPRITE_FLIP_X;
+                packet.image = BMP_OPT_HANDLE_LR;
+                packet.x = 196.0f;
+                packet.y = 135.0f;
+                packet.flags |= SPRITE_FLIP_X;
                 break;
             default:
                 draw = 0;
                 break;
             }
             if (draw) {
-                OPTION_PLACE_CONTROLLER_ICON(p, kind);
-                SprToBuf(&p);
+                OPTION_PLACE_CONTROLLER_ICON(packet, kind);
+                SprToBuf(&packet);
             }
         } else {
             switch (n) {
             case 19:
-                p.image = BMP_OPT_HANDLE_HANDLE;
-                p.x = 128.0f;
-                p.y = 128.0f;
-                p.flags = SPRITE_RIGHT;
+                packet.image = BMP_OPT_HANDLE_HANDLE;
+                packet.x = 128.0f;
+                packet.y = 128.0f;
+                packet.flags = SPRITE_RIGHT;
                 break;
             case 18:
-                p.image = BMP_OPT_HANDLE_HANDLE;
-                p.x = 128.0f;
-                p.y = 128.0f;
-                p.flags = SPRITE_FLIP_X | SPRITE_LEFT;
+                packet.image = BMP_OPT_HANDLE_HANDLE;
+                packet.x = 128.0f;
+                packet.y = 128.0f;
+                packet.flags = SPRITE_FLIP_X | SPRITE_LEFT;
                 break;
             case 31:
             case 30:
             case 29:
             case 28:
-                p.image = BMP_OPT_HANDLE_JUJI;
-                p.x = 59.0f;
-                p.y = 134.0f;
+                packet.image = BMP_OPT_HANDLE_JUJI;
+                packet.x = 59.0f;
+                packet.y = 134.0f;
                 break;
             case 27:
-                p.image = BMP_OPT_HANDLE_A;
-                p.x = 63.0f;
-                p.y = 111.0f;
-                p.scale_x = 0.55f;
+                packet.image = BMP_OPT_HANDLE_A;
+                packet.x = 63.0f;
+                packet.y = 111.0f;
+                packet.scale_x = 0.55f;
                 break;
             case 23:
-                p.image = BMP_OPT_HANDLE_A;
-                p.x = 189.0f;
-                p.y = 123.0f;
+                packet.image = BMP_OPT_HANDLE_A;
+                packet.x = 189.0f;
+                packet.y = 123.0f;
                 break;
             case 22:
-                p.image = BMP_OPT_HANDLE_A;
-                p.x = 194.0f;
-                p.y = 141.0f;
-                p.scale_x = 0.6f;
+                packet.image = BMP_OPT_HANDLE_A;
+                packet.x = 194.0f;
+                packet.y = 141.0f;
+                packet.scale_x = 0.6f;
                 break;
             case 21:
-                p.image = BMP_OPT_HANDLE_X;
-                p.x = 189.0f;
-                p.y = 108.0f;
+                packet.image = BMP_OPT_HANDLE_X;
+                packet.x = 189.0f;
+                packet.y = 108.0f;
                 break;
             case 20:
-                p.image = BMP_OPT_HANDLE_X;
-                p.x = 174.0f;
-                p.y = 128.0f;
-                p.rotation_z = -0x4000;
+                packet.image = BMP_OPT_HANDLE_X;
+                packet.x = 174.0f;
+                packet.y = 128.0f;
+                packet.rotation_z = -0x4000;
                 break;
             case 11:
-                p.image = BMP_OPT_HANDLE_LR;
-                p.x = 60.0f;
-                p.y = 135.0f;
+                packet.image = BMP_OPT_HANDLE_LR;
+                packet.x = 60.0f;
+                packet.y = 135.0f;
                 break;
             case 10:
-                p.image = BMP_OPT_HANDLE_LR;
-                p.x = 196.0f;
-                p.y = 135.0f;
-                p.flags |= SPRITE_FLIP_X;
+                packet.image = BMP_OPT_HANDLE_LR;
+                packet.x = 196.0f;
+                packet.y = 135.0f;
+                packet.flags |= SPRITE_FLIP_X;
                 break;
             default:
                 draw = 0;
                 break;
             }
             if (draw) {
-                OPTION_PLACE_CONTROLLER_ICON(p, kind);
-                SprToBuf(&p);
+                OPTION_PLACE_CONTROLLER_ICON(packet, kind);
+                SprToBuf(&packet);
             }
         }
         if (kind != 2) {
-            p.flags = SPRITE_CENTER;
-            p.scale_x = p.scale_y = 0.85f;
+            packet.flags = SPRITE_CENTER;
+            packet.scale_x = packet.scale_y = 0.85f;
             if (option_pcust_row < 4) {
                 if (n == 22) {
-                    p.image = BMP_OPT_PEDAL_B;
-                    p.x = 479.815f;
-                    p.y = 233.35f;
-                    SprToBuf(&p);
-                    p.image = BMP_OPT_PEDAL_A;
-                    p.x = 394.815f;
-                    p.y = 226.55f;
-                    SprToBuf(&p);
+                    packet.image = BMP_OPT_PEDAL_B;
+                    packet.x = 479.815f;
+                    packet.y = 233.35f;
+                    SprToBuf(&packet);
+                    packet.image = BMP_OPT_PEDAL_A;
+                    packet.x = 394.815f;
+                    packet.y = 226.55f;
+                    SprToBuf(&packet);
                 }
             } else if (n == 9) {
-                p.image = BMP_OPT_PEDAL_B;
-                p.x = 479.815f;
-                p.y = 233.35f;
-                SprToBuf(&p);
+                packet.image = BMP_OPT_PEDAL_B;
+                packet.x = 479.815f;
+                packet.y = 233.35f;
+                SprToBuf(&packet);
             } else if (n == 8) {
-                p.image = BMP_OPT_PEDAL_A;
-                p.x = 394.815f;
-                p.y = 226.55f;
-                SprToBuf(&p);
+                packet.image = BMP_OPT_PEDAL_A;
+                packet.x = 394.815f;
+                packet.y = 226.55f;
+                SprToBuf(&packet);
             }
         }
         break;
@@ -4975,26 +4975,26 @@ void option_save_wait_exit(void) {
 
 void option_name_to_half_width(u8 *name) {
     u8 name_copy[32];
-    u8 *p;
+    u8 *cursor;
     u8 *out;
 
     if (main_language != LANGUAGE_JAPANESE) {
         strcpy((char *)name_copy, (char *)name);
-        p = name_copy;
+        cursor = name_copy;
         out = name;
-        while (*p != 0) {
-            u32 c = *p;
-            if (OPTION_IS_ONE_BYTE(c)) {
-                *out = *p;
-                p++;
+        while (*cursor != 0) {
+            u32 first_byte = *cursor;
+            if (OPTION_IS_ONE_BYTE(first_byte)) {
+                *out = *cursor;
+                cursor++;
                 out++;
             } else {
-                u8 *q = option_find_half_width_char(p);
-                if (q != 0) {
-                    *out = *q;
+                u8 *half_width = option_find_half_width_char(cursor);
+                if (half_width != 0) {
+                    *out = *half_width;
                     out++;
                 }
-                p += 2;
+                cursor += 2;
             }
         }
         *out = 0;

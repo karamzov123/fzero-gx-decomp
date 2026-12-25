@@ -874,14 +874,14 @@ void starter_calc_path(int index, int use_matrix) {
     static const f32 start_high_up = 29.5f;
     static const f32 end_dir = 140.0f;
     static const f32 end_up = 109.5f;
-    u32 id;
+    u32 view;
     StarterRecord *state;
     s32 car;
     Vec3 pos;
-    f32 a;
-    f32 b;
+    f32 along_dir;
+    f32 along_up;
 
-    id = index;
+    view = index;
     camera_setup_view(index);
     car = camera_get_current_view_car();
     state = &starter_states[index];
@@ -912,28 +912,28 @@ void starter_calc_path(int index, int use_matrix) {
 
     switch (starter_path_random % 2) {
     case 0:
-        a = start_far_dir;
-        b = mid_up;
+        along_dir = start_far_dir;
+        along_up = mid_up;
         break;
     case 1:
     default:
-        a = mid_dir;
-        b = start_high_up;
+        along_dir = mid_dir;
+        along_up = start_high_up;
         break;
     }
 
-    state->start.x = pos.x + state->basis.dir.x * a + state->basis.up.x * b;
-    state->start.y = pos.y + state->basis.dir.y * a + state->basis.up.y * b;
-    state->start.z = pos.z + state->basis.dir.z * a + state->basis.up.z * b;
+    state->start.x = pos.x + state->basis.dir.x * along_dir + state->basis.up.x * along_up;
+    state->start.y = pos.y + state->basis.dir.y * along_dir + state->basis.up.y * along_up;
+    state->start.z = pos.z + state->basis.dir.z * along_dir + state->basis.up.z * along_up;
     state->mid.x = pos.x + mid_dir * state->basis.dir.x + mid_up * state->basis.up.x;
     state->mid.y = pos.y + mid_dir * state->basis.dir.y + mid_up * state->basis.up.y;
     state->mid.z = pos.z + mid_dir * state->basis.dir.z + mid_up * state->basis.up.z;
-    a = end_dir;
-    b = end_up;
-    state->end.x = pos.x + state->basis.dir.x * a + state->basis.up.x * b;
-    state->end.y = pos.y + state->basis.dir.y * a + state->basis.up.y * b;
-    state->end.z = pos.z + state->basis.dir.z * a + state->basis.up.z * b;
-    camera_reset_viewport(id);
+    along_dir = end_dir;
+    along_up = end_up;
+    state->end.x = pos.x + state->basis.dir.x * along_dir + state->basis.up.x * along_up;
+    state->end.y = pos.y + state->basis.dir.y * along_dir + state->basis.up.y * along_up;
+    state->end.z = pos.z + state->basis.dir.z * along_dir + state->basis.up.z * along_up;
+    camera_reset_viewport(view);
 }
 
 #ifdef __MWERKS__

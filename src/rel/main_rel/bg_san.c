@@ -1097,7 +1097,7 @@ void bg_san_update_flag(CourseFlag *flag, AvModel *model, s32 index) {
     CourseFlagNode *node;
     f32 len;
     Vec3 delta;
-    Vec3 *dp = &delta;
+    Vec3 *delta_ptr = &delta;
     f32 inv;
     f32 rest_len;
     f32 weight_a;
@@ -1124,28 +1124,28 @@ void bg_san_update_flag(CourseFlag *flag, AvModel *model, s32 index) {
                 a = link->a;
                 b = link->b;
                 if (a != NULL && b != NULL) {
-                    dp->x = a->pos.x - b->pos.x;
-                    dp->y = a->pos.y - b->pos.y;
-                    dp->z = a->pos.z - b->pos.z;
-                    len = mathutil_sum_of_sq_3(dp->x, dp->y, dp->z);
+                    delta_ptr->x = a->pos.x - b->pos.x;
+                    delta_ptr->y = a->pos.y - b->pos.y;
+                    delta_ptr->z = a->pos.z - b->pos.z;
+                    len = mathutil_sum_of_sq_3(delta_ptr->x, delta_ptr->y, delta_ptr->z);
                     if (len - 0.0001f > link->rest_len_sq) {
                         inv = mathutil_rsqrt_and_sqrt(len, &len);
                         rest_len = mathutil_sqrt(link->rest_len_sq);
                         len = inv * (len - rest_len);
-                        dp->x *= len;
-                        dp->y *= len;
-                        dp->z *= len;
+                        delta_ptr->x *= len;
+                        delta_ptr->y *= len;
+                        delta_ptr->z *= len;
                         weight_a = a->weight;
                         weight_b = b->weight;
                         rest_len = 1.0f / (weight_a + weight_b);
                         share_a = weight_a * rest_len;
                         share_b = weight_b * rest_len;
-                        a->pos.x -= dp->x * share_a;
-                        a->pos.y -= dp->y * share_a;
-                        a->pos.z -= dp->z * share_a;
-                        b->pos.x += dp->x * share_b;
-                        b->pos.y += dp->y * share_b;
-                        b->pos.z += dp->z * share_b;
+                        a->pos.x -= delta_ptr->x * share_a;
+                        a->pos.y -= delta_ptr->y * share_a;
+                        a->pos.z -= delta_ptr->z * share_a;
+                        b->pos.x += delta_ptr->x * share_b;
+                        b->pos.y += delta_ptr->y * share_b;
+                        b->pos.z += delta_ptr->z * share_b;
                     }
                 }
             }

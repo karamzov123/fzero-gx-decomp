@@ -347,8 +347,8 @@ void effect_car_spawn_car_hit(s8 car_a, s8 car_b) {
     Vec3 upB;
     Vec3 dir;
     Vec3 rel;
-    CarBody *pa;
-    CarBody *pb;
+    CarBody *body_a;
+    CarBody *body_b;
     Car *carA;
     Car *carB;
     f32 speed_sq;
@@ -357,17 +357,17 @@ void effect_car_spawn_car_hit(s8 car_a, s8 car_b) {
     f32 scale;
     f32 k;
     s32 effectType;
-    s32 id;
+    s32 sound_car;
 
-    pa = car_get_body(car_a);
-    pb = car_get_body(car_b);
+    body_a = car_get_body(car_a);
+    body_b = car_get_body(car_b);
     carA = car_get_data(car_a);
     carB = car_get_data(car_b);
     {
         s32 lod = carA->lod;
         if (carA->flags & CAR_FLAG_GONE) return;
         if (carB->flags & CAR_FLAG_GONE) return;
-        if (lod >= 3 && pa->camera_slot == -1) return;
+        if (lod >= 3 && body_a->camera_slot == -1) return;
     }
 
     memset(&effect, 0, sizeof(effect));
@@ -409,8 +409,8 @@ void effect_car_spawn_car_hit(s8 car_a, s8 car_b) {
     posA.z += dir.z;
     speed_sq = 3.0f * speed_sq;
     intensity = CLAMP_LOW_FIRST(speed_sq, 0.01f, 0.6f);
-    id = car_a;
-    sound_play_car_hit_se(id, intensity);
+    sound_car = car_a;
+    sound_play_car_hit_se(sound_car, intensity);
     effect.pos = posA;
     effect.vel = velA;
     effect.car_index = car_a;
@@ -429,11 +429,11 @@ void effect_car_spawn_car_hit(s8 car_a, s8 car_b) {
     for (effectType = 1; effectType < 2; effectType++) {
         memset(&effect, 0, sizeof(effect));
         if (effect_car_vec_is_longer(&velA, &velB)) {
-            id = car_a;
+            sound_car = car_a;
         } else {
-            id = car_b;
+            sound_car = car_b;
         }
-        effect.car_index = id;
+        effect.car_index = sound_car;
         effect.type = ET_CAR_THUNDER01;
         effect.view_count_mask = DRAWN_IN_ONE_VIEW;
         if (effectType == 2) {
@@ -473,8 +473,8 @@ void effect_car_spawn_car_hit(s8 car_a, s8 car_b) {
         effect_spawn_for_car(&effect);
     }
     if (speed_sq <= 0.5f) return;
-    if (camera_get_view_preset_id((u8)pa->camera_slot) == 0) return;
-    if (camera_get_view_preset_id((u8)pb->camera_slot) == 0) return;
+    if (camera_get_view_preset_id((u8)body_a->camera_slot) == 0) return;
+    if (camera_get_view_preset_id((u8)body_b->camera_slot) == 0) return;
     k = CLAMP_LOW_FIRST(speed_sq / 4.0f, 0.1f, 1.0f);
     effect_car_spawn_hitmark2(&posA, &velA, k);
     effect_car_spawn_hitmark2(&posB, &velB, k);
@@ -937,8 +937,8 @@ void effect_car_spawn_drift_ptcl(EffectObject *car, Vec3 *normal) {
     f32 length;
     f32 power;
     f32 rest;
-    f32 t;
-    f32 u;
+    f32 end_share;
+    f32 start_share;
     f32 k;
     u32 flags;
     register f32 dz;
@@ -958,7 +958,7 @@ void effect_car_spawn_drift_ptcl(EffectObject *car, Vec3 *normal) {
     Vec3 delta;
     Vec3 end;
     Vec3 start;
-    Vec3 *d = &delta;
+    Vec3 *delta_ptr = &delta;
 
     total = 0.0f;
     mathutil_mtx_copy(car->mtx, mtx);
@@ -972,12 +972,12 @@ void effect_car_spawn_drift_ptcl(EffectObject *car, Vec3 *normal) {
         flags = corner->flags;
         flip = 0;
         if ((flags & CORNER_LIFTED) != 0 || (flags & CORNER_SLIDING) == 0) continue;
-        d->x = corner->contact.x - corner->prev_pos.x;
-        d->y = corner->contact.y - corner->prev_pos.y;
-        d->z = corner->contact.z - corner->prev_pos.z;
-        dx = d->x;
-        dy = d->y;
-        dz = d->z;
+        delta_ptr->x = corner->contact.x - corner->prev_pos.x;
+        delta_ptr->y = corner->contact.y - corner->prev_pos.y;
+        delta_ptr->z = corner->contact.z - corner->prev_pos.z;
+        dx = delta_ptr->x;
+        dy = delta_ptr->y;
+        dz = delta_ptr->z;
         nx = normal->x;
         ny = normal->y;
         nz = normal->z;
@@ -1002,9 +1002,9 @@ void effect_car_spawn_drift_ptcl(EffectObject *car, Vec3 *normal) {
             effect.model = effect_models->entries[EFFECT_MODEL_29].model;
         }
         /* the corner's movement, slowed and without its part along the corner's own normal */
-        effect.vel.x = 0.93f * d->x;
-        effect.vel.y = 0.93f * d->y;
-        effect.vel.z = 0.93f * d->z;
+        effect.vel.x = 0.93f * delta_ptr->x;
+        effect.vel.y = 0.93f * delta_ptr->y;
+        effect.vel.z = 0.93f * delta_ptr->z;
         dot = effect.vel.x * corner->hit_normal.x;
         dot = PPC_FMADDS(effect.vel.y, corner->hit_normal.y, dot);
         dot = PPC_FMADDS(effect.vel.z, corner->hit_normal.z, dot);
@@ -1044,14 +1044,14 @@ void effect_car_spawn_drift_ptcl(EffectObject *car, Vec3 *normal) {
             count = 1;
         }
         for (i = 0; i < count; i++) {
-            t = rest / length;
-            u = 1.0f - t;
+            end_share = rest / length;
+            start_share = 1.0f - end_share;
             effect.timer = 60.0f * (0.05f + 0.08f * (power * EFFECT_RAND01()));
             /* The interpolated position is overwritten by the copy of `end` right after it; retail (and AX) store
              * both. */
-            effect.pos.x = end.x * t + start.x * u;
-            effect.pos.y = end.y * t + start.y * u;
-            effect.pos.z = end.z * t + start.z * u;
+            effect.pos.x = end.x * end_share + start.x * start_share;
+            effect.pos.y = end.y * end_share + start.y * start_share;
+            effect.pos.z = end.z * end_share + start.z * start_share;
             effect.pos = end;
             effect.pos.x = effect.pos.x + 0.8f * (EFFECT_RAND01() - 0.5f);
             effect.pos.y = effect.pos.y + 0.8f * (EFFECT_RAND01() - 0.5f);

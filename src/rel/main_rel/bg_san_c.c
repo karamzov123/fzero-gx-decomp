@@ -121,34 +121,34 @@ void bg_por_noop(void) {
 }
 
 void bg_por_init_ship_trails(BgPorWork *obj) {
-    BgPorShipTrail *e = obj->ships;
+    BgPorShipTrail *trail = obj->ships;
     if (camera_get_view_count() < 2) {
         f32 one;
         f32 zero;
-        CourseObject *s;
+        CourseObject *ship;
         s32 n;
         zero = 0.0f;
         one = 1.0f;
         n = obj->ship_count;
         for (; n > 0; n--) {
             s32 i;
-            BgPorTrailPoint *p;
+            BgPorTrailPoint *point;
             /* Retail resets the ribbon of the first ship every time, not that of `e`. */
-            s = e->ship;
+            ship = trail->ship;
             obj->ships[0].ribbon.head = 0;
             obj->ships[0].ribbon.tex_t = zero;
-            for (i = 128, p = obj->ships[0].ribbon.upper; i != 0; i--, p++) {
-                p->pos = s->pos;
-                p->tex_t = zero;
+            for (i = 128, point = obj->ships[0].ribbon.upper; i != 0; i--, point++) {
+                point->pos = ship->pos;
+                point->tex_t = zero;
             }
-            for (i = 128, p = obj->ships[0].ribbon.lower; i != 0; i--, p++) {
-                p->pos = s->pos;
-                p->tex_t = zero;
+            for (i = 128, point = obj->ships[0].ribbon.lower; i != 0; i--, point++) {
+                point->pos = ship->pos;
+                point->tex_t = zero;
             }
-            e->pos = s->pos;
-            e->age = 0;
-            e->alpha = one;
-            e++;
+            trail->pos = ship->pos;
+            trail->age = 0;
+            trail->alpha = one;
+            trail++;
         }
     }
 }

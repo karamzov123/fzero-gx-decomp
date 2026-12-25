@@ -92,7 +92,7 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
 #ifdef MUST_MATCH
     f32 player_dist_sq;
 #endif
-    f32 r;
+    f32 reach;
     f32 cos_side;
     f32 lensq;
     f32 len2;
@@ -110,11 +110,11 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
     s32 very_near30;
     s32 ahead30;
     s16 saved_kind30;
-    f64 d;
+    f64 race_gap;
     Vec3 base;
     Vec3 scaled;
     Vec3 ofs;
-    Vec3 pt;
+    Vec3 obj_pos;
     Vec3 diff;
     Vec3 cross;
 
@@ -179,27 +179,27 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
         for (i = 0; i < phys_get_obj_count(PHYS_TYPE_ROCK); i++) {
             obj = phys_get_obj(PHYS_TYPE_ROCK, i);
             psvec_scale(phys_get_obj_vel_ptr(obj), 2.0f, &ofs);
-            psvec_add(phys_get_obj_pos_ptr(obj), &ofs, &pt);
-            pt.y = 1e-5f + base.y;
-            lensq = mathutil_vec_distance_sq(&pt, &base);
-            r = 10.0f + phys_get_obj_radius(obj) * phys_get_obj_scale_ptr(obj)->x;
-            if (lensq < r * r) {
-                psvec_sub(&pt, &base, &diff);
+            psvec_add(phys_get_obj_pos_ptr(obj), &ofs, &obj_pos);
+            obj_pos.y = 1e-5f + base.y;
+            lensq = mathutil_vec_distance_sq(&obj_pos, &base);
+            reach = 10.0f + phys_get_obj_radius(obj) * phys_get_obj_scale_ptr(obj)->x;
+            if (lensq < reach * reach) {
+                psvec_sub(&obj_pos, &base, &diff);
                 mathutil_vec_cross_prod(&self->road.up, &self->road.forward, &cross);
                 cos_side = mathutil_vec_cos_between(&cross, &diff);
                 len2 = vec3_len_sq(&diff);
-                r -= mathutil_sqrt(len2 * (1.0f - cos_side * cos_side / len2));
+                reach -= mathutil_sqrt(len2 * (1.0f - cos_side * cos_side / len2));
                 pos = self->rel_xpos / self->road.road_flat_width;
                 if (cos_side < 0.0f) {
-                    ai->lateral = pos - r / self->road.road_flat_width;
+                    ai->lateral = pos - reach / self->road.road_flat_width;
                 } else {
-                    ai->lateral = pos + r / self->road.road_flat_width;
+                    ai->lateral = pos + reach / self->road.road_flat_width;
                 }
                 pos = self->rel_xpos / self->road.road_flat_width;
                 if (cos_side < 0.0f) {
-                    ai->lateral = pos - r / self->road.road_flat_width;
+                    ai->lateral = pos - reach / self->road.road_flat_width;
                 } else {
-                    ai->lateral = pos + r / self->road.road_flat_width;
+                    ai->lateral = pos + reach / self->road.road_flat_width;
                 }
                 found = 1;
                 ai->accel = 1.0f + 0.05f * (ai->mode - 5);
@@ -359,8 +359,8 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
                     ai->brake = 1.0f;
                 }
             } else {
-                r = 0.95f * car_get_speed(0);
-                if (car_get_speed(body->index) > r && car_get_speed(body->index) > 600.0f) {
+                reach = 0.95f * car_get_speed(0);
+                if (car_get_speed(body->index) > reach && car_get_speed(body->index) > 600.0f) {
                     ai->accel = 0.0f;
                     ai->brake = 100.0f * -ai->accel;
                 } else if (ai->accel > -0.1f &&
@@ -486,9 +486,9 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
     }
     case 29:
         ahead29 = player->race_distance > self->race_distance;
-        d = PPC_FABS(player->race_distance - self->race_distance);
-        near29 = d < 50.0;
-        very_near29 = d < 25.0;
+        race_gap = PPC_FABS(player->race_distance - self->race_distance);
+        near29 = race_gap < 50.0;
+        very_near29 = race_gap < 25.0;
         ai->brake = 0.0f;
         if ((ahead29 && !very_near29) || (!ahead29 && !near29)) {
             saved = ai->line_slack;
@@ -532,9 +532,9 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
         prev = ai->line_slack;
         saved_kind30 = body->kind;
         ahead30 = player->race_distance > self->race_distance - 5.0f;
-        d = PPC_FABS(player->race_distance - self->race_distance);
-        near30 = d < 10.0;
-        very_near30 = d < 5.0;
+        race_gap = PPC_FABS(player->race_distance - self->race_distance);
+        near30 = race_gap < 10.0;
+        very_near30 = race_gap < 5.0;
         cpu_pedals(ai, 0.0f, ai->accel);
         ai->flags &= ~CPU_SCRIPTED;
         ai->flags |= CPU_NO_ATTACKS | CPU_SCRIPT_13;

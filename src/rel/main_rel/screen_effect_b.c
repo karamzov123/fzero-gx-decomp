@@ -1127,57 +1127,57 @@ void stage_calc_object_centers(void) {
 }
 
 void stage_calc_fog_anim(f32 time) {
-    BackgroundCurve *c;
-    f32 hi;
-    f32 lo;
+    BackgroundCurve *curves;
+    f32 last_time;
+    f32 first_time;
     f32 t;
     f32 len;
 
-    c = stcoli_data->fog_curves;
-    lo = main_float_max;
-    hi = 0.0f;
-    if (lo > c[0].keys[0].time) {
-        lo = c[0].keys[0].time;
+    curves = stcoli_data->fog_curves;
+    first_time = main_float_max;
+    last_time = 0.0f;
+    if (first_time > curves[0].keys[0].time) {
+        first_time = curves[0].keys[0].time;
     }
-    if (hi < c[0].keys[c[0].count - 1].time) {
-        hi = c[0].keys[c[0].count - 1].time;
+    if (last_time < curves[0].keys[curves[0].count - 1].time) {
+        last_time = curves[0].keys[curves[0].count - 1].time;
     }
-    if (lo > c[1].keys[0].time) {
-        lo = c[1].keys[0].time;
+    if (first_time > curves[1].keys[0].time) {
+        first_time = curves[1].keys[0].time;
     }
-    if (hi < c[1].keys[c[1].count - 1].time) {
-        hi = c[1].keys[c[1].count - 1].time;
+    if (last_time < curves[1].keys[curves[1].count - 1].time) {
+        last_time = curves[1].keys[curves[1].count - 1].time;
     }
-    if (lo > c[2].keys[0].time) {
-        lo = c[2].keys[0].time;
+    if (first_time > curves[2].keys[0].time) {
+        first_time = curves[2].keys[0].time;
     }
-    if (hi < c[2].keys[c[2].count - 1].time) {
-        hi = c[2].keys[c[2].count - 1].time;
+    if (last_time < curves[2].keys[curves[2].count - 1].time) {
+        last_time = curves[2].keys[curves[2].count - 1].time;
     }
-    if (lo > c[3].keys[0].time) {
-        lo = c[3].keys[0].time;
+    if (first_time > curves[3].keys[0].time) {
+        first_time = curves[3].keys[0].time;
     }
-    if (hi < c[3].keys[c[3].count - 1].time) {
-        hi = c[3].keys[c[3].count - 1].time;
+    if (last_time < curves[3].keys[curves[3].count - 1].time) {
+        last_time = curves[3].keys[curves[3].count - 1].time;
     }
-    if (lo > c[4].keys[0].time) {
-        lo = c[4].keys[0].time;
+    if (first_time > curves[4].keys[0].time) {
+        first_time = curves[4].keys[0].time;
     }
-    if (hi < c[4].keys[c[4].count - 1].time) {
-        hi = c[4].keys[c[4].count - 1].time;
+    if (last_time < curves[4].keys[curves[4].count - 1].time) {
+        last_time = curves[4].keys[curves[4].count - 1].time;
     }
-    lo *= 60.0f;
-    hi *= 60.0f;
-    t = time - lo;
-    len = hi - lo;
+    first_time *= 60.0f;
+    last_time *= 60.0f;
+    t = time - first_time;
+    len = last_time - first_time;
     t -= len * fpscr_floor(t / len);
-    t += lo;
+    t += first_time;
     t /= 60.0f;
-    stage_course_fog.key.start = bg_curve_eval(t, c[0].count, c[0].keys);
-    stage_course_fog.key.end = bg_curve_eval(t, c[1].count, c[1].keys);
-    stage_course_fog.key.r = 255.0f * bg_curve_eval(t, c[2].count, c[2].keys);
-    stage_course_fog.key.g = 255.0f * bg_curve_eval(t, c[3].count, c[3].keys);
-    stage_course_fog.key.b = 255.0f * bg_curve_eval(t, c[4].count, c[4].keys);
+    stage_course_fog.key.start = bg_curve_eval(t, curves[0].count, curves[0].keys);
+    stage_course_fog.key.end = bg_curve_eval(t, curves[1].count, curves[1].keys);
+    stage_course_fog.key.r = 255.0f * bg_curve_eval(t, curves[2].count, curves[2].keys);
+    stage_course_fog.key.g = 255.0f * bg_curve_eval(t, curves[3].count, curves[3].keys);
+    stage_course_fog.key.b = 255.0f * bg_curve_eval(t, curves[4].count, curves[4].keys);
 }
 
 #ifndef REL_MAIN_REL_SCREEN_EFFECT_H
@@ -1414,10 +1414,10 @@ void stage_draw_select(s32 lit, s32 spin, u32 x, u32 y, u32 w, u32 h, f32 scale)
     f32 viewport[6];
     Vec3 at;
     Vec3 eye;
-    u32 sx;
-    u32 sy;
-    u32 sw;
-    u32 sh;
+    u32 scissor_x;
+    u32 scissor_y;
+    u32 scissor_w;
+    u32 scissor_h;
     s32 angle;
     f32 radius;
     f32 half_fov;
@@ -1441,7 +1441,7 @@ void stage_draw_select(s32 lit, s32 spin, u32 x, u32 y, u32 w, u32 h, f32 scale)
     }
     mathutil_mtx_copy(av_system_mathutil_data->mtxB, mtx);
     GXGetViewportv(viewport);
-    GXGetScissor(&sx, &sy, &sw, &sh);
+    GXGetScissor(&scissor_x, &scissor_y, &scissor_w, &scissor_h);
     save_perspective();
     frustum_save();
     angle = (s16)stage_select_spin_angle + 0x4000;
@@ -1468,7 +1468,7 @@ void stage_draw_select(s32 lit, s32 spin, u32 x, u32 y, u32 w, u32 h, f32 scale)
     stage_draw_select_model(spin);
     frustum_restore();
     restore_perspective();
-    gx_cache_set_scissor(sx, sy, sw, sh);
+    gx_cache_set_scissor(scissor_x, scissor_y, scissor_w, scissor_h);
     GXSetViewport(viewport[0], viewport[1], viewport[2], viewport[3], viewport[4], viewport[5]);
     mathutil_mtx_copy(mtx, av_system_mathutil_data->mtxB);
 }

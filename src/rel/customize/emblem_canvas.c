@@ -52,36 +52,36 @@ void emblem_canvas_init(u16 width, u16 height, u8 bits_per_pixel, u32 format) {
  * The local order and the two-byte texel buffer follow F-Zero AX (GFZJ8P Rev C, customize module, 0x90009640). */
 void emblem_canvas_set_pixel(u8 *canvas, s16 x, s16 y, GXColor color) {
     s16 offset;
-    s16 blk;
-    s16 bw;
-    s16 bx;
-    s16 by;
-    s16 px;
-    s16 py;
+    s16 tile;
+    s16 tiles_per_row;
+    s16 tile_x;
+    s16 tile_y;
+    s16 in_tile_x;
+    s16 in_tile_y;
     u8 texel[2];
 
     switch (emblem_canvas_format) {
     case GX_TF_RGB565:
-        bx = x / 4;
-        by = y / 4;
-        px = x % 4;
-        py = y % 4;
-        bw = emblem_canvas_width / 4;
-        blk = bx + by * bw;
-        offset = blk * 32 + (px + py * 4) * 2;
+        tile_x = x / 4;
+        tile_y = y / 4;
+        in_tile_x = x % 4;
+        in_tile_y = y % 4;
+        tiles_per_row = emblem_canvas_width / 4;
+        tile = tile_x + tile_y * tiles_per_row;
+        offset = tile * 32 + (in_tile_x + in_tile_y * 4) * 2;
         texel[0] = RGB565(color.r, color.g, color.b) >> 8;
         texel[1] = RGB565(color.r, color.g, color.b) & 0xFF;
         memset(&canvas[offset], texel[0], 1);
         memset(&canvas[offset + 1], texel[1], 1);
         break;
     case GX_TF_RGB5A3:
-        bx = x >> 2;
-        by = y >> 2;
-        px = x & 3;
-        py = y & 3;
-        bw = emblem_canvas_width >> 2;
-        blk = bx + by * bw;
-        offset = blk * 32 + (px + py * 4) * 2;
+        tile_x = x >> 2;
+        tile_y = y >> 2;
+        in_tile_x = x & 3;
+        in_tile_y = y & 3;
+        tiles_per_row = emblem_canvas_width >> 2;
+        tile = tile_x + tile_y * tiles_per_row;
+        offset = tile * 32 + (in_tile_x + in_tile_y * 4) * 2;
         canvas[offset] = (u16)RGB5A3(color.r, color.g, color.b, color.a) >> 8;
         canvas[offset + 1] = RGB5A3(color.r, color.g, color.b, color.a);
         break;
@@ -99,11 +99,11 @@ GXColor emblem_canvas_get_pixel(u8 *canvas, s16 x, s16 y) {
     s16 tileY;
     s16 tilesW;
     s16 tile;
-    s16 px;
-    s16 py;
+    s16 in_tile_x;
+    s16 in_tile_y;
     s16 offset;
-    u8 hi;
-    u8 lo;
+    u8 high_byte;
+    u8 low_byte;
 
     switch (emblem_canvas_format) {
     case GX_TF_RGB565:
@@ -111,12 +111,12 @@ GXColor emblem_canvas_get_pixel(u8 *canvas, s16 x, s16 y) {
         tileY = y / 4;
         tilesW = (emblem_canvas_width + 1) / 4;
         tile = tileX + tileY * tilesW;
-        px = x % 4;
-        py = y % 4;
-        hi = canvas[offset = tile * 32 + (px + py * 4) * 2];
-        lo = canvas[offset + 1];
-        pix = hi << 8;
-        pix |= lo;
+        in_tile_x = x % 4;
+        in_tile_y = y % 4;
+        high_byte = canvas[offset = tile * 32 + (in_tile_x + in_tile_y * 4) * 2];
+        low_byte = canvas[offset + 1];
+        pix = high_byte << 8;
+        pix |= low_byte;
         color.r = ((pix & 0xF800) >> 8) | (pix & 7);
         color.g = ((pix & 0x7E0) >> 3) | (pix & 3);
         color.b = ((pix & 0x1F) << 3) | (pix & 7);
@@ -126,9 +126,9 @@ GXColor emblem_canvas_get_pixel(u8 *canvas, s16 x, s16 y) {
         tileY = y / 4;
         tilesW = (emblem_canvas_width + 1) / 4;
         tile = tileX + tileY * tilesW;
-        px = x % 4;
-        py = y % 4;
-        offset = tile * 32 + (px + py * 4) * 2;
+        in_tile_x = x % 4;
+        in_tile_y = y % 4;
+        offset = tile * 32 + (in_tile_x + in_tile_y * 4) * 2;
         memcpy(&pix, &canvas[offset], 2);
         if (pix & 0x8000) {
             color.a = 0xFF;

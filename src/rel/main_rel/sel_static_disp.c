@@ -3045,64 +3045,64 @@ void sels_disp_player_window_2p(s32 x, s32 y, s32 idx) {
 
 void sels_disp_player_window_4p(s32 x, s32 y, s32 idx) {
     u8 t;
-    s32 tx;
+    s32 text_x;
     s32 col;
-    s32 tc;
+    s32 slot;
     s32 row;
-    s32 ty;
-    s16 v;
-    FontDrawPacket p;
+    s32 text_y;
+    s16 car;
+    FontDrawPacket packet;
 
-    v = race_select.players[idx].car;
+    car = race_select.players[idx].car;
     t = sels_get_player_order(idx);
 
-    p = sprite_default_packet;
-    tc = t;
-    p.image = BMP_SEL4P_WAKU_DATA;
-    p.x = x;
-    p.y = y;
-    p.z = 100 - tc;
-    SprToBuf(&p);
+    packet = sprite_default_packet;
+    slot = t;
+    packet.image = BMP_SEL4P_WAKU_DATA;
+    packet.x = x;
+    packet.y = y;
+    packet.z = 100 - slot;
+    SprToBuf(&packet);
     sprite_set_cell_grid(0, 0, 24, 20, 2, 2);
 
-    p = sprite_default_packet;
-    p.image = BMP_SEL4P_PLAYER;
-    p.x = x + 18;
-    p.y = y + 18;
-    p.z = 80.0f;
-    p.flags = SPRITE_CENTER;
-    col = tc % 2;
+    packet = sprite_default_packet;
+    packet.image = BMP_SEL4P_PLAYER;
+    packet.x = x + 18;
+    packet.y = y + 18;
+    packet.z = 80.0f;
+    packet.flags = SPRITE_CENTER;
+    col = slot % 2;
     row = t / 2;
-    sprite_set_cell(&p, BMP_SEL4P_PLAYER, col, row);
-    SprToBuf(&p);
+    sprite_set_cell(&packet, BMP_SEL4P_PLAYER, col, row);
+    SprToBuf(&packet);
 
-    p = sprite_default_packet;
-    p.image = BMP_SEL4P_DECO_KEY;
-    p.x = x + 7;
-    p.y = y + 33;
-    p.z = 80.0f;
-    SprToBuf(&p);
+    packet = sprite_default_packet;
+    packet.image = BMP_SEL4P_DECO_KEY;
+    packet.x = x + 7;
+    packet.y = y + 33;
+    packet.z = 80.0f;
+    SprToBuf(&packet);
 
-    sels_disp_car_name_z(x + 36, y + 18, SPRITE_LEFT, v, 0.87f, 0.87f, LANGUAGE_ENGLISH, idx, 0, 6.0f);
-    sels_disp_car_ratings_row(x + 16, y + 42, v, idx);
+    sels_disp_car_name_z(x + 36, y + 18, SPRITE_LEFT, car, 0.87f, 0.87f, LANGUAGE_ENGLISH, idx, 0, 6.0f);
+    sels_disp_car_ratings_row(x + 16, y + 42, car, idx);
 
     font_reset();
     font_set_align(TEXT_RIGHT | TEXT_MIDDLE);
     font_set_type(FONT_ASC_14x16);
     font_set_spacing(-4.0f, 0.0f);
     font_set_z(10.0f);
-    tx = col * 301;
-    font_set_pos(tx + 312, ty = row * 201 + 242);
+    text_x = col * 301;
+    font_set_pos(text_x + 312, text_y = row * 201 + 242);
     font_print("    COLOR    OK");
 
     font_reset();
     font_set_align(TEXT_RIGHT | TEXT_MIDDLE);
     font_set_z(1.0f);
     font_set_scale(0.75f, 0.75f);
-    font_set_pos(tx + 218, ty);
+    font_set_pos(text_x + 218, text_y);
     font_print("\203\241\203\257");
     font_set_z(1.0f);
-    font_set_pos(tx + 290, ty);
+    font_set_pos(text_x + 290, text_y);
     font_print("\203\237");
 }
 
@@ -3169,9 +3169,9 @@ void sels_disp_accel_graph(f32 value, s32 x, s32 y, s32 w, s32 h, s16 car, s16 i
     f32 car_speed;
     GXColor color;
     s32 i;
-    s16 *px;
-    s16 *py;
-    GXColor *pc;
+    s16 *next_x;
+    s16 *next_y;
+    GXColor *next_color;
     s32 frame;
     s32 slot;
     s32 decided;
@@ -3183,13 +3183,13 @@ void sels_disp_accel_graph(f32 value, s32 x, s32 y, s32 w, s32 h, s16 car, s16 i
     slot = index;
 #if VERSION == VERSION_JPN
     /* Japan's buffers come from the heap, their sizes the counts of their elements */
-    px = xs = alloc_zeroed_from_heap(__OSCurrHeap, 302, "sel_static_disp.c", 3071);
-    py = ys = alloc_zeroed_from_heap(__OSCurrHeap, 302, "sel_static_disp.c", 3072);
-    pc = colors = alloc_zeroed_from_heap(__OSCurrHeap, 602, "sel_static_disp.c", 3073);
+    next_x = xs = alloc_zeroed_from_heap(__OSCurrHeap, 302, "sel_static_disp.c", 3071);
+    next_y = ys = alloc_zeroed_from_heap(__OSCurrHeap, 302, "sel_static_disp.c", 3072);
+    next_color = colors = alloc_zeroed_from_heap(__OSCurrHeap, 602, "sel_static_disp.c", 3073);
 #else
-    px = xs;
-    py = ys;
-    pc = colors;
+    next_x = xs;
+    next_y = ys;
+    next_color = colors;
 #endif
     if (race_select.flags & SELECT_AX) {
         slot = 0;
@@ -3228,12 +3228,12 @@ void sels_disp_accel_graph(f32 value, s32 x, s32 y, s32 w, s32 h, s16 car, s16 i
                 }
             }
             color.a = 0xA0;
-            *px++ = x + i * w / 750;
-            *py++ = y + h;
-            *pc++ = color;
-            *px++ = x + i * w / 750;
-            *py++ = (y + h) - (f32)h * speed / 6.0f;
-            *pc++ = color;
+            *next_x++ = x + i * w / 750;
+            *next_y++ = y + h;
+            *next_color++ = color;
+            *next_x++ = x + i * w / 750;
+            *next_y++ = (y + h) - (f32)h * speed / 6.0f;
+            *next_color++ = color;
         }
     }
     gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
@@ -5012,15 +5012,15 @@ void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32
     f32 dx;
     f32 dz;
     f32 t;
-    f32 a;
-    f32 b;
-    f32 d;
+    f32 accel_term;
+    f32 speed_term;
+    f32 accel_deviation;
     f32 len;
     f32 weight;
     f32 h;      /* the bar's level */
     f32 left;
     f32 right;
-    f32 g;
+    f32 steer_term;
     f32 w;      /* weight term, then the bottom level */
 
     color = tint;
@@ -5031,17 +5031,17 @@ void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32
     t = 1.0f + 5.0f * (1.0f - t);
     h = clampf(t, 0.0f, 5.0f);
 
-    d = 0.45f - rec->accel_power;
-    b = rec->top_speed_factor - 0.1f;
-    a = d;
-    if (d < 0.0f) {
-        a *= 0.25f;
-        b *= 0.75f;
+    accel_deviation = 0.45f - rec->accel_power;
+    speed_term = rec->top_speed_factor - 0.1f;
+    accel_term = accel_deviation;
+    if (accel_deviation < 0.0f) {
+        accel_term *= 0.25f;
+        speed_term *= 0.75f;
     }
-    a += 1.0f;
-    b += 1.0f;
-    a = b * a - 1.0f;
-    t = 0.5f + 2.5f * a;
+    accel_term += 1.0f;
+    speed_term += 1.0f;
+    accel_term = speed_term * accel_term - 1.0f;
+    t = 0.5f + 2.5f * accel_term;
     t = clampf(t, 0.1f, 1.0f);
     left = t;
     if (t < 0.5f) {
@@ -5052,11 +5052,11 @@ void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32
     dx = 0.5f * (rec->corner_pos[0].x + rec->corner_pos[2].x);
     dz = 0.5f * (rec->corner_pos[2].z - rec->corner_pos[0].z);
     w = (rec->weight - 700.0f) / 1700.0f;
-    g = 1.0f + (rec->steer_torque - 70.0f) / 130.0f;
+    steer_term = 1.0f + (rec->steer_torque - 70.0f) / 130.0f;
     len = mathutil_sqrt(dx * dx + dz * dz);
     weight = rec->weight;
     len = weight * len / 9000.0f;
-    w = clampf(0.8f * (g - w - len), 0.0f, 1.0f);
+    w = clampf(0.8f * (steer_term - w - len), 0.0f, 1.0f);
     w *= 5.0f;
 
     t = (weight - 200.0f) / 2800.0f;

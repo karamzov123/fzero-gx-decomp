@@ -4136,13 +4136,13 @@ void start_countdown(void *context) {
 void game_pick_rival_cars(s8 *arr, s8 start, s8 total, s32 from_select) {
     u64 mask = 0;
     s32 flag = 0;
-    s16 r;
+    s16 car;
     s16 k;
     s16 j;
-    s16 m;
+    s16 swap_index;
     s16 i;
-    s16 a;
-    s16 b;
+    s16 first;
+    s16 second;
     s32 t;
 
     if (total > car_count_available_as_rival()) {
@@ -4168,13 +4168,13 @@ void game_pick_rival_cars(s8 *arr, s8 start, s8 total, s32 from_select) {
                 }
             }
         }
-        for (m = 0; m < 30; m++) {
-            a = rand15() % k;
-            b = rand15() % k;
-            if (a >= start && b >= start && a != b) {
-                t = arr[a];
-                arr[a] = arr[b];
-                arr[b] = t;
+        for (swap_index = 0; swap_index < 30; swap_index++) {
+            first = rand15() % k;
+            second = rand15() % k;
+            if (first >= start && second >= start && first != second) {
+                t = arr[first];
+                arr[first] = arr[second];
+                arr[second] = t;
             }
         }
         start = k;
@@ -4182,11 +4182,11 @@ void game_pick_rival_cars(s8 *arr, s8 start, s8 total, s32 from_select) {
 
     for (k = start; k < total; k++) {
         do {
-            r = rand15() % 41;
-        } while ((flag ? 0 : (mask & (1ULL << r))) != 0 || car_is_available_as_rival(r) == 0);
+            car = rand15() % 41;
+        } while ((flag ? 0 : (mask & (1ULL << car))) != 0 || car_is_available_as_rival(car) == 0);
         game_racer_car_flags[k] = 0;
-        arr[k] = r;
-        mask |= 1ULL << r;
+        arr[k] = car;
+        mask |= 1ULL << car;
     }
 }
 /* fzgx:end game_pick_rival_cars */
@@ -7454,43 +7454,43 @@ void game_reset_arrow_timers(void) {
 #include "mathutil_mtxA_z_axis_scaled.h"
 
 void yajirushi_disp(void *context) {
-    s16 e;
+    s16 car_index;
     CarBody *body;
-    u32 id;
+    u32 view;
     CarProgress *progress;
     s32 cnt;
     u16 arrow_timer;
-    s32 d;
-    s16 xa;
-    s16 ya;
+    s32 fade_frame;
+    s16 pitch;
+    s16 yaw;
     Vec3 vec;
 
     if (camera_is_free_active() == 0 && (s16)camera_get_current_view_kind() == 1 && game_submode < SMD_GAME_RACE_RESULT) {
-        id = camera_get_current_view();
-        e = camera_get_game_view_car((u8)id);
-        if (e != -1) {
-            body = car_get_body(e);
+        view = camera_get_current_view();
+        car_index = camera_get_game_view_car((u8)view);
+        if (car_index != -1) {
+            body = car_get_body(car_index);
             if (body != 0 && (body->flags & BODY_OUT_OF_COURSE) == 0) {
-                progress = car_get_progress(e);
+                progress = car_get_progress(car_index);
                 if (progress != 0) {
                     mathutil_mtxA_from_mtx(body->body_mtx);
                     mathutil_mtxA_z_axis_scaled(&vec, -1.0f);
                     if (body->restart_timer == 0 &&
                         mathutil_vec_cos_between_unchecked(&vec, &progress->road.forward) < 0.5) {
-                        if (game_arrow_timers[id] < 110) {
-                            game_arrow_timers[id] += 1;
+                        if (game_arrow_timers[view] < 110) {
+                            game_arrow_timers[view] += 1;
                         }
-                    } else if (game_arrow_timers[id] != 0) {
-                        game_arrow_timers[id] -= 1;
+                    } else if (game_arrow_timers[view] != 0) {
+                        game_arrow_timers[view] -= 1;
                     }
-                    arrow_timer = game_arrow_timers[id];
-                    d = arrow_timer - 60;
-                    if (d < 0) {
+                    arrow_timer = game_arrow_timers[view];
+                    fade_frame = arrow_timer - 60;
+                    if (fade_frame < 0) {
                         cnt = 0;
                     } else {
                         cnt = 20;
-                        if (d <= 20) {
-                            cnt = d;
+                        if (fade_frame <= 20) {
+                            cnt = fade_frame;
                         }
                     }
                     if (cnt != 0) {
@@ -7498,12 +7498,12 @@ void yajirushi_disp(void *context) {
                         psvec_add(&body->pos, &vec.x, &vec.x);
                         mathutil_mtxA_from_mtxB();
                         mathutil_mtxA_tf_point(&vec, &vec);
-                        mathutil_vec_to_pitch_yaw(&vec, &xa, &ya);
+                        mathutil_vec_to_pitch_yaw(&vec, &pitch, &yaw);
                         mathutil_mtxA_from_translate_xyz(0.0f, (game_frame_count % 15) / 14.0f, 0.0f);
                         mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
                         mathutil_mtxA_from_translate_xyz(0.0f, -0.1f, -2.0f);
-                        mathutil_mtxA_rotate_y(ya);
-                        mathutil_mtxA_rotate_x(xa);
+                        mathutil_mtxA_rotate_y(yaw);
+                        mathutil_mtxA_rotate_x(pitch);
                         mathutil_mtxA_rigid_inv_tf_origin(&vec);
                         mathutil_mtxA_rotate_z((s16)-mathutil_atan2(vec.x, vec.y));
                         gxutil_load_pos_nrm_mtxA();

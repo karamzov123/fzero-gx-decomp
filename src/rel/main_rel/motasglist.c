@@ -85,31 +85,31 @@ MotaList *motasglist_create(MotaFile *file) {
         MotaKeyRange *ranges = (MotaKeyRange *)((u8 *)src_file + src_file->key_ranges);
         const MotaFileGroup *e = (const MotaFileGroup *)((u8 *)src_file + src_file->groups);
         for (i = 0; i < src_file->group_count; i++) {
-            MotaGroup *d = &out->groups[i];
-            d->name = out->names + e[i].name;
-            d->motions = out->motions + e[i].first;
-            d->count = e[i].count;
-            d->current = 0;
+            MotaGroup *group = &out->groups[i];
+            group->name = out->names + e[i].name;
+            group->motions = out->motions + e[i].first;
+            group->count = e[i].count;
+            group->current = 0;
         }
         for (i = 0; i < src_file->motion_count; i++) {
-            MotaMotion *d = &out->motions[k = i];
-            d->copied_00 = s[k].copied_00;
-            d->copied_04 = s[k].copied_04;
-            d->copied_05 = s[k].copied_05;
-            d->copied_06 = s[k].copied_06;
-            d->copied_08 = s[k].copied_08;
-            d->copied_0A = s[k].copied_0A;
-            d->copied_0C = s[k].copied_0C;
-            d->copied_0E = s[k].copied_0E;
-            d->copied_float_14 = s[k].copied_float_10;
-            d->copied_float_18 = s[k].copied_float_14;
-            d->name = s[k].name;
-            d->copied_20 = s[k].copied_18;
-            d->copied_24 = s[k].copied_20;
-            d->cleared_10 = 0;
-            d->next = 0;
-            d->cleared_2C = 0;
-            d->key_ranges = ranges + k * src_file->slot_count;
+            MotaMotion *group = &out->motions[k = i];
+            group->copied_00 = s[k].copied_00;
+            group->copied_04 = s[k].copied_04;
+            group->copied_05 = s[k].copied_05;
+            group->copied_06 = s[k].copied_06;
+            group->copied_08 = s[k].copied_08;
+            group->copied_0A = s[k].copied_0A;
+            group->copied_0C = s[k].copied_0C;
+            group->copied_0E = s[k].copied_0E;
+            group->copied_float_14 = s[k].copied_float_10;
+            group->copied_float_18 = s[k].copied_float_14;
+            group->name = s[k].name;
+            group->copied_20 = s[k].copied_18;
+            group->copied_24 = s[k].copied_20;
+            group->cleared_10 = 0;
+            group->next = 0;
+            group->cleared_2C = 0;
+            group->key_ranges = ranges + k * src_file->slot_count;
         }
     }
     return out;

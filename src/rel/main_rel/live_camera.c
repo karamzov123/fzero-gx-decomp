@@ -2574,11 +2574,11 @@ static inline Vec3 live_camera_get_point_or_interest(LiveCamera *cam, Vec3 *p) {
 void live_camera_update_rival_shot(LiveCamera *cam) {
     Mtx mtx;
     Vec3 target;
-    Vec3 pt;
-    Vec3 up;
+    Vec3 rival_pos;
+    Vec3 normal;
     Vec3 offset;
-    Vec3 a;
-    Vec3 b;
+    Vec3 high_offset;
+    Vec3 low_offset;
     Vec3 pos;
     Vec3 out;
     s16 rot[4];
@@ -2589,9 +2589,9 @@ void live_camera_update_rival_shot(LiveCamera *cam) {
     f64 h;
 
     car_get_pos(cam->car_index, &target);
-    car_get_pos(live_camera_rival_car, &pt);
+    car_get_pos(live_camera_rival_car, &rival_pos);
     car_get_body_mtx(live_camera_rival_car, mtx);
-    dist_sq = vec3_distance_sq(&target, &pt);
+    dist_sq = vec3_distance_sq(&target, &rival_pos);
     mathutil_mtx_nlerp_rotation(0.2f, cam->follow_mtx, mtx, cam->follow_mtx);
 
     switch (cam->mode) {
@@ -2631,7 +2631,7 @@ void live_camera_update_rival_shot(LiveCamera *cam) {
 
     switch (cam->shot_preset) {
     case 0:
-        mathutil_mtxA_set_translate(&pt);
+        mathutil_mtxA_set_translate(&rival_pos);
         mathutil_mtxA_set_3x3(mtx);
         {
             Vec3 v = {0.0f, 2.5f, 5.0f};
@@ -2643,25 +2643,25 @@ void live_camera_update_rival_shot(LiveCamera *cam) {
     case 1:
     case 3:
     case 4:
-        mathutil_mtxA_set_translate(&pt);
+        mathutil_mtxA_set_translate(&rival_pos);
         mathutil_mtxA_set_3x3(mtx);
-        mathutil_calc_look_at_euler(&pt, &target, rot);
+        mathutil_calc_look_at_euler(&rival_pos, &target, rot);
         mathutil_mtxA_rotate_y(rot[1]);
         mathutil_mtxA_rotate_x(rot[0]);
         t = CLAMP_LOW_FIRST(dist_sq / 1000.0, 0.0, 1.0);
         {
             Vec3 v = {0.0f, 0.0f, -3.0f};
-            a = v;
+            high_offset = v;
         }
-        a.y = 2.5 + t;
-        offset = a;
+        high_offset.y = 2.5 + t;
+        offset = high_offset;
         if (cam->shot_preset == 3) {
             Vec3 v = {0.0f, 0.0f, 0.0f};
-            b = v;
+            low_offset = v;
             h = t / 2.0;
-            b.y = h - 0.3;
-            b.z = 2.0 + t;
-            offset = b;
+            low_offset.y = h - 0.3;
+            low_offset.z = 2.0 + t;
+            offset = low_offset;
         }
         if (cam->shot_preset == 4) {
             Vec3 v = {0.0f, -0.3f, 1.0f};
@@ -2671,19 +2671,19 @@ void live_camera_update_rival_shot(LiveCamera *cam) {
         cam->pers = 55.0f;
         break;
     default:
-        mathutil_mtxA_from_translate(&pt);
-        cam->pos = pt;
+        mathutil_mtxA_from_translate(&rival_pos);
+        cam->pos = rival_pos;
         cam->pers = 55.0f;
         break;
     }
 
     cam->intr = target;
-    car_get_ground_normal(live_camera_rival_car, &up);
-    live_camera_ease_vec_slow(&cam->up_vec, &up, live_camera_time_step);
+    car_get_ground_normal(live_camera_rival_car, &normal);
+    live_camera_ease_vec_slow(&cam->up_vec, &normal, live_camera_time_step);
     cam->roll = -mathutil_atan2(cam->up_vec.x, cam->up_vec.y);
     mathutil_mtxA_push();
     handle = coli_find_nearest_sect(&cam->pos, &info);
-    pos = live_camera_get_point_or_interest(cam, &pt);
+    pos = live_camera_get_point_or_interest(cam, &rival_pos);
     coli_sweep_course(&cam->pos, &pos, &info, &out, COLI_ROAD | COLI_WALLS | COLI_SECT_OF_START, &handle, 1, 0, 0, 0);
     mathutil_mtxA_pop();
 }

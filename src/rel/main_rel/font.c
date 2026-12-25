@@ -641,7 +641,7 @@ void TEXSprPut_Sub(const FontDrawPacket *sprite) {
     static const Vec3 initialV3 = {0.0f, 0.0f, 0.0f};
     FontColor addColor;
     FontColor color;
-    u32 id;
+    u32 image;
     f32 x;
     f32 y;
     f32 z;
@@ -649,8 +649,8 @@ void TEXSprPut_Sub(const FontDrawPacket *sprite) {
     f32 height;
     f32 u0;
     f32 u1;
-    f32 t0;
-    f32 t1;
+    f32 v0;
+    f32 v1;
     f64 half;
 
     v[0] = initialV0;
@@ -658,12 +658,12 @@ void TEXSprPut_Sub(const FontDrawPacket *sprite) {
     v[2] = initialV2;
     v[3] = initialV3;
     sprite_set_projection(flags & SPRITE_PERSPECTIVE);
-    id = sprite->image;
+    image = sprite->image;
     z = -sprite->z;
 {
     FontInfo *font;
-    font = &font_table[(id >> 16) & 0xFF];
-    texId = id & 0xFFFF;
+    font = &font_table[(image >> 16) & 0xFF];
+    texId = image & 0xFFFF;
     x = sprite->x;
     width = font->width;
     y = sprite->y;
@@ -743,8 +743,8 @@ void TEXSprPut_Sub(const FontDrawPacket *sprite) {
 
     u0 = sprite->u0;
     u1 = sprite->u1;
-    t0 = sprite->v0;
-    t1 = sprite->v1;
+    v0 = sprite->v0;
+    v1 = sprite->v1;
     if (sprite->flags & SPRITE_CALLBACK) {
         if (sprite->vertex_callback != NULL) {
             sprite->vertex_callback(sprite, (FontVertex *)v);
@@ -755,13 +755,13 @@ void TEXSprPut_Sub(const FontDrawPacket *sprite) {
 
     GXBegin(GX_QUADS, GX_VTXFMT7, 4);
     GXPosition3f32(v[0].x, v[0].y, z);
-    GXTexCoord2f32(u0, t0);
+    GXTexCoord2f32(u0, v0);
     GXPosition3f32(v[1].x, v[1].y, z);
-    GXTexCoord2f32(u1, t0);
+    GXTexCoord2f32(u1, v0);
     GXPosition3f32(v[3].x, v[3].y, z);
-    GXTexCoord2f32(u1, t1);
+    GXTexCoord2f32(u1, v1);
     GXPosition3f32(v[2].x, v[2].y, z);
-    GXTexCoord2f32(u0, t1);
+    GXTexCoord2f32(u0, v1);
 
     if (sprite->flags & SPRITE_CALLBACK) {
         sprite_setup_gx();
@@ -2246,14 +2246,14 @@ f32 font_measure(s32 mode, const char *str) {
     s32 doLines;
     s32 doMax;
     s32 newline;
-    u8 *s;
+    u8 *text;
     s32 lines;
-    u8 *cp;
+    u8 *cursor;
     u32 c;
-    u16 ch;
+    u16 raw_char;
     s32 n;
 
-    s = (u8 *)str;
+    text = (u8 *)str;
     p = &font_state;
     maxWidth = 0.0f;
     width = -p->spacing;
@@ -2267,7 +2267,7 @@ f32 font_measure(s32 mode, const char *str) {
     doMax = 0;
     newline = 0;
 
-    if (s == NULL && font_null_text_seen[0] == 0) {
+    if (text == NULL && font_null_text_seen[0] == 0) {
         font_null_text_seen[0] = 1;
         return maxWidth;
     }
@@ -2294,16 +2294,16 @@ f32 font_measure(s32 mode, const char *str) {
 
     i = 0;
     font = &font_table[font_state.font];
-    for (; (ch = *(cp = s + i)) != 0; i++) {
+    for (; (raw_char = *(cursor = text + i)) != 0; i++) {
         state = &font_state;
-        c = ch;
+        c = raw_char;
 #if VERSION == VERSION_PAL
         if (state->flags & FONT_UPPERCASE) {
             c = font_to_upper(c);
         }
 #else
         if ((state->flags & FONT_UPPERCASE) && (u16)c >= 'a' && (u16)c <= 'z') {
-            c = ch - 0x20;
+            c = raw_char - 0x20;
         }
 #endif
         if (newline) {
@@ -2315,18 +2315,18 @@ f32 font_measure(s32 mode, const char *str) {
         }
         if ((u16)c < 0x80) {
             if (font->image == -1) {
-                c = font_parse_char_code(cp);
+                c = font_parse_char_code(cursor);
                 if ((u16)c >= 0x80) {
                     i += 6;
                 } else {
-                    if ((u16)c == '/' && (s8)(n = font_parse_tag(cp, 0)) != 0) {
+                    if ((u16)c == '/' && (s8)(n = font_parse_tag(cursor, 0)) != 0) {
                         i += (s8)n;
                         continue;
                     }
                     c = font_ascii_to_sjis(c);
                 }
                 if (font_furigana_markup != 0 && (u16)c == '[') {
-                    while (s[i] != ']') {
+                    while (text[i] != ']') {
                         i++;
                     }
                     continue;
@@ -2352,12 +2352,12 @@ f32 font_measure(s32 mode, const char *str) {
                     adv = font_get_char_advance(c, state, font) & 0xFFFF;
                 }
             } else {
-                if ((u16)c == '/' && (s8)(n = font_parse_tag(cp, 0)) != 0) {
+                if ((u16)c == '/' && (s8)(n = font_parse_tag(cursor, 0)) != 0) {
                     i += (s8)n;
                     continue;
                 }
                 if (font_furigana_markup != 0 && (u16)c == '[') {
-                    while (s[i] != ']') {
+                    while (text[i] != ']') {
                         i++;
                     }
                     continue;
@@ -2380,7 +2380,7 @@ f32 font_measure(s32 mode, const char *str) {
         } else if ((u16)c >= 0xA0) {
             u32 base;
 
-            base = font_get_base_code(cp, state->font);
+            base = font_get_base_code(cursor, state->font);
             if (font->image != -1 && (base == ' ' || base < font->first || base > font->last)) {
                 adv = font_get_char_advance(' ', state, font) & 0xFFFF;
                 continue;
@@ -2394,7 +2394,7 @@ f32 font_measure(s32 mode, const char *str) {
             }
         } else {
             i++;
-            c = (u16)(((u16)c << 8) | s[i]);
+            c = (u16)(((u16)c << 8) | text[i]);
             if (doWidth) {
                 adv = font_get_char_advance(c, state, font) & 0xFFFF;
             }
@@ -2402,7 +2402,7 @@ f32 font_measure(s32 mode, const char *str) {
 #else
         } else {
             i++;
-            c = (u16)(((u16)c << 8) | s[i]);
+            c = (u16)(((u16)c << 8) | text[i]);
             if (doWidth) {
                 adv = font_get_char_advance(c, state, font) & 0xFFFF;
             }
@@ -3297,11 +3297,11 @@ u8 *font_wrap_text(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out,
     s16 i;
     u8 *q;
     s16 start;
-    u8 *p;
+    u8 *cursor;
     s16 len;
     s32 hyphen;
     s32 flag;
-    u8 c;
+    u8 first_byte;
     s16 count;
 #if VERSION == VERSION_PAL
     s16 single;
@@ -3312,13 +3312,13 @@ u8 *font_wrap_text(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out,
     PPC_VA_END(args);
     q = line;
     i = 0;
-    while ((c = *(p = text + i)) != 0) {
+    while ((first_byte = *(cursor = text + i)) != 0) {
         start = i;
         hyphen = 0;
         flag = 0;
-        if (c < 0x80) {
+        if (first_byte < 0x80) {
             if (kinsoku == 1) {
-                if (strncmp((char *)p, ".", 1) == 0 || strncmp((char *)p, ",", 1) == 0) {
+                if (strncmp((char *)cursor, ".", 1) == 0 || strncmp((char *)cursor, ",", 1) == 0) {
                     *q++ = text[i++];
                     flag = 1;
                 }
@@ -3332,8 +3332,8 @@ u8 *font_wrap_text(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out,
             }
         } else {
             if (kinsoku == 1) {
-                if (strncmp((char *)p, "\201B", 2) == 0 || strncmp((char *)p, "\201A", 2) == 0 ||
-                    strncmp((char *)p, "\201v", 2) == 0) {
+                if (strncmp((char *)cursor, "\201B", 2) == 0 || strncmp((char *)cursor, "\201A", 2) == 0 ||
+                    strncmp((char *)cursor, "\201v", 2) == 0) {
                     q[0] = text[i++];
                     flag = 1;
                     q[1] = text[i++];
@@ -3395,9 +3395,9 @@ u8 *font_wrap_text(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out,
                 if (flag == 1) {
                     start++;
                 }
-                c = text[start];
-                if (!(__ctype_map[c] & 6)) {
-                    *q++ = c;
+                first_byte = text[start];
+                if (!(__ctype_map[first_byte] & 6)) {
+                    *q++ = first_byte;
                     start++;
                 }
             } else {

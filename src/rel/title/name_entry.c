@@ -203,12 +203,12 @@ void title_name_entry_fixed_letter_task(struct NameEntryLetter *letter)
 {
     struct NameEntryLetter *p;
     u8 name[4];
-    GXColor ph;
+    GXColor highlight;
     FontDrawPacket packet;
-    f32 f;
+    f32 fade;
     u32 t;
     u32 bit_index;
-    s32 e;
+    s32 sign;
     p = letter;
     if (title_name_entry_closing != 0) {
         alloc_free_to_heap(__OSCurrHeap, p, "name_entry.c", VERSION_SELECT(251, 351, 251));
@@ -240,22 +240,22 @@ void title_name_entry_fixed_letter_task(struct NameEntryLetter *letter)
         {
             u16 cur_x = p->x;
             s32 delta_x = p->target_x - cur_x;
-            f64 dd = 0.21 * delta_x;
-            if ((s32)dd != 0) {
-                p->x = cur_x + dd;
+            f64 step = 0.21 * delta_x;
+            if ((s32)step != 0) {
+                p->x = cur_x + step;
             } else {
-                e = title_name_entry_sign(delta_x);
-                p->x += e;
+                sign = title_name_entry_sign(delta_x);
+                p->x += sign;
             }
             {
                 u16 cur_y = p->y;
                 s32 delta_y = p->target_y - cur_y;
-                dd = 0.21 * delta_y;
-                if ((s32)dd != 0) {
-                    p->y = cur_y + dd;
+                step = 0.21 * delta_y;
+                if ((s32)step != 0) {
+                    p->y = cur_y + step;
                 } else {
-                    e = title_name_entry_sign(delta_y);
-                    p->y += e;
+                    sign = title_name_entry_sign(delta_y);
+                    p->y += sign;
                 }
             }
         }
@@ -276,20 +276,20 @@ void title_name_entry_fixed_letter_task(struct NameEntryLetter *letter)
             p->timer = 4;
             sound_se_play(SE_MENU_DECIDE);
         }
-        ph = p->color;
+        highlight = p->color;
         {
             f32 quarter = 0.25f;
-            f = p->timer * quarter;
+            fade = p->timer * quarter;
             {
-                ph.r += (255 - ph.r) * f;
-                ph.g += (255 - ph.g) * f;
-                ph.b += (255 - ph.b) * f;
+                highlight.r += (255 - highlight.r) * fade;
+                highlight.g += (255 - highlight.g) * fade;
+                highlight.b += (255 - highlight.b) * fade;
             }
         }
-        font_set_color(ph);
+        font_set_color(highlight);
         font_set_pos(p->x, p->y);
         {
-            f64 scale_d = 1.6666666666666667 * (1.0 + 0.5 * f);
+            f64 scale_d = 1.6666666666666667 * (1.0 + 0.5 * fade);
             font_set_scale(scale_d, scale_d);
         }
         packet = sprite_default_packet;
@@ -297,7 +297,7 @@ void title_name_entry_fixed_letter_task(struct NameEntryLetter *letter)
         packet.x = p->x;
         packet.y = p->y;
         packet.z = 0.13f;
-        packet.scale_x = packet.scale_y = 1.5 + 2.0 * f;
+        packet.scale_x = packet.scale_y = 1.5 + 2.0 * fade;
         packet.flags = SPRITE_CENTER;
         SprToBuf(&packet);
         if (p->timer == 1) {

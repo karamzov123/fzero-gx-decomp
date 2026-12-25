@@ -107,7 +107,7 @@ void shadowmap_render(ShadowMap *map) {
     f32 scale;
     s32 i;
     Vec3 *vec;
-    f32 ax, ay, az;
+    f32 abs_x, abs_y, abs_z;
     Mtx44 ortho;
     Mtx view;
     f32 viewport[6];
@@ -140,13 +140,13 @@ void shadowmap_render(ShadowMap *map) {
     GXGetProjectionv(proj);
 
     if (flag) {
-        ax = PPC_FABS(target->ground_normal.x);
-        ay = PPC_FABS(target->ground_normal.y);
-        az = PPC_FABS(target->ground_normal.z);
-        if (ax <= ay && ax <= az) {
+        abs_x = PPC_FABS(target->ground_normal.x);
+        abs_y = PPC_FABS(target->ground_normal.y);
+        abs_z = PPC_FABS(target->ground_normal.z);
+        if (abs_x <= abs_y && abs_x <= abs_z) {
             axisX = (Vec3){1.0f, 0.0f, 0.0f};
             vec = &axisX;
-        } else if (ay <= az && ay <= ax) {
+        } else if (abs_y <= abs_z && abs_y <= abs_x) {
             axisY = (Vec3){0.0f, 1.0f, 0.0f};
             vec = &axisY;
         } else {

@@ -4543,49 +4543,49 @@ void car_calc_part_mtxs_rrock(Car *object) {
 #define DEG_TO_S16(deg) (ANGLE_PER_DEGREE * (s16)(deg))
 
 void car_calc_part_mtxs_rainp(Car *car) {
-    s16 a;
-    s16 b;
-    s16 c;
+    s16 left_part;
+    s16 right_part;
+    s16 body_part;
     f32 angle;
-    Vec3 v;
+    Vec3 joint_pos;
 
     angle = 0.0f;
     if (car->body != NULL && (car->body->flags & (BODY_BOOSTING | BODY_BOOST_PRESSED))) {
         CarBody *body = car->body;
-        f32 r;
+        f32 degrees;
         f32 scale;
 
         scale = (body->flags & (BODY_PLATE_BOOST | BODY_ON_BOOST_PLATE)) ? 44.0f : 89.0f;
-        r = CLAMP_LOW_FIRST((180.0f / scale) * body->boost_timer, 0.0f, 180.0f);
-        angle = mathutil_sin(DEG_TO_S16(r));
+        degrees = CLAMP_LOW_FIRST((180.0f / scale) * body->boost_timer, 0.0f, 180.0f);
+        angle = mathutil_sin(DEG_TO_S16(degrees));
     }
     switch (car->lod) {
     case 0:
-        a = 1;
-        b = 2;
-        c = 0;
+        left_part = 1;
+        right_part = 2;
+        body_part = 0;
         break;
     case 1:
     case 2:
     case 3:
-        a = 0;
-        b = 1;
-        c = 2;
+        left_part = 0;
+        right_part = 1;
+        body_part = 2;
         break;
     }
-    mem_util_copy(&v, &car->fmi.joints[0], 12);
-    mathutil_mtxA_from_translate(&v);
+    mem_util_copy(&joint_pos, &car->fmi.joints[0], 12);
+    mathutil_mtxA_from_translate(&joint_pos);
     mathutil_mtxA_rotate_y(DEG_TO_S16(360.0f - 60.0f * angle));
-    mathutil_mtxA_to_mtx(car->part_mtxs[a]);
-    mem_util_copy(&v, &car->fmi.joints[1], 12);
-    mathutil_mtxA_from_translate(&v);
+    mathutil_mtxA_to_mtx(car->part_mtxs[left_part]);
+    mem_util_copy(&joint_pos, &car->fmi.joints[1], 12);
+    mathutil_mtxA_from_translate(&joint_pos);
     mathutil_mtxA_rotate_y(DEG_TO_S16(60.0f * angle));
-    mathutil_mtxA_to_mtx(car->part_mtxs[b]);
+    mathutil_mtxA_to_mtx(car->part_mtxs[right_part]);
     if (car->body != NULL && car->lod == CARLOD_HI && car->fmi.part_count - 1 >= 2) {
-        mem_util_copy(&v, &car->fmi.joints[2], 12);
-        mathutil_mtxA_from_translate(&v);
+        mem_util_copy(&joint_pos, &car->fmi.joints[2], 12);
+        mathutil_mtxA_from_translate(&joint_pos);
         mathutil_mtxA_rotate_z((8192.0f * -car->body->steer));
-        mathutil_mtxA_to_mtx(car->part_mtxs[c]);
+        mathutil_mtxA_to_mtx(car->part_mtxs[body_part]);
     }
 }
 #undef DEG_TO_S16
@@ -6506,10 +6506,10 @@ void car_print_tex_list(struct AvTextureList *table) {
 /* fzgx:begin car_draw_model_tex_info */
 void car_draw_model_tex_info(AvModel *obj, s8 tex_index, s16 x, s16 y, u32 value, f32 scale) {
     AvTexture *entries;
-    AvTexture *e;
+    AvTexture *texture;
     s8 i;
-    f32 cx;
-    f32 cy;
+    f32 center_x;
+    f32 center_y;
     f32 t;
     RenderRect rect;
     u32 image_ptr;
@@ -6521,8 +6521,8 @@ void car_draw_model_tex_info(AvModel *obj, s8 tex_index, s16 x, s16 y, u32 value
     u8 has_mipmap;
 
     entries = (AvTexture *)(obj + 1);
-    cx = (x - 320.0f) / 320.0f;
-    cy = (y - 240.0f) / 240.0f;
+    center_x = (x - 320.0f) / 320.0f;
+    center_y = (y - 240.0f) / 240.0f;
 
     rect.mode = (pad_any_buttons.held.buttons >> PAD_Y) & 1;
     mem_util_set(&rect, 0, sizeof(rect));
@@ -6532,29 +6532,29 @@ void car_draw_model_tex_info(AvModel *obj, s8 tex_index, s16 x, s16 y, u32 value
     if (obj != NULL && entries != NULL) {
         debug_text_printf("%2d/%2d\n", tex_index + 1, obj->textureCount);
     }
-    e = entries;
-    for (i = 0; i < obj->textureCount; e++, i++) {
+    texture = entries;
+    for (i = 0; i < obj->textureCount; texture++, i++) {
         if (i != tex_index) {
             continue;
         }
-        if (e != NULL) {
-            debug_text_printf("texno[%2d]\n", e->index);
+        if (texture != NULL) {
+            debug_text_printf("texno[%2d]\n", texture->index);
         }
-        if (e == NULL || e->object == NULL) {
+        if (texture == NULL || texture->object == NULL) {
             debug_text_printf("NULL\n");
-        } else if (e->flags & AV_TEX_EXTERNAL) {
+        } else if (texture->flags & AV_TEX_EXTERNAL) {
             debug_text_printf("CmnTex\n");
         } else {
-            GXGetTexObjAll(e->object, &image_ptr, &width, &height, &tex_format, &wrap_s, &wrap_t, &has_mipmap);
-            rect.right = cx;
-            rect.bottom = cy;
+            GXGetTexObjAll(texture->object, &image_ptr, &width, &height, &tex_format, &wrap_s, &wrap_t, &has_mipmap);
+            rect.right = center_x;
+            rect.bottom = center_y;
             t = scale * ((f32)width / height);
-            rect.left = cx + MIN(t, scale);
+            rect.left = center_x + MIN(t, scale);
             t = scale * ((f32)height / width);
-            rect.top = cy + MIN(t, scale);
+            rect.top = center_y + MIN(t, scale);
             rect.z = -1.0f;
             debug_text_printf("%3dX%3d\n", width, height);
-            render_draw_texture_preview(e->object, &rect);
+            render_draw_texture_preview(texture->object, &rect);
         }
     }
 }

@@ -6047,13 +6047,13 @@ void memcard_update_list_and_load_mode(CardTask *ctx) {
                 ctx->submode_request = MEMCARD_SM_ERROR;
                 break;
             case CARD_RESULT_READY: {
-                MemcardFile *a;
+                MemcardFile *loaded_file;
                 CardWork *swap_work;
                 ctx->submode_request = MEMCARD_SM_LOAD_FILE;
                 swap_work = ctx->work;
-                a = swap_work->buffer;
+                loaded_file = swap_work->buffer;
                 swap_work->buffer = swap_work->fileBuffer;
-                swap_work->fileBuffer = a;
+                swap_work->fileBuffer = loaded_file;
                 memcard_buffers_swapped = 1;
                 break;
             }
@@ -6074,21 +6074,21 @@ void memcard_update_list_and_load_mode(CardTask *ctx) {
             case CARD_RESULT_NOPERM:
             case CARD_RESULT_NOFILE:
             case CARD_RESULT_NOCARD: {
-                MemcardFile *a;
+                MemcardFile *loaded_file;
                 CardWork *swap_work;
                 ctx->submode_request = MEMCARD_SM_ERROR;
                 swap_work = ctx->work;
-                a = swap_work->buffer;
+                loaded_file = swap_work->buffer;
                 swap_work->buffer = swap_work->fileBuffer;
-                swap_work->fileBuffer = a;
+                swap_work->fileBuffer = loaded_file;
                 memcard_buffers_swapped = 0;
                 break;
             }
             case CARD_RESULT_READY: {
-                u16 r;
+                u16 crc;
                 w = ctx->work;
-                r = (u32)memcard_calc_crc16(&w->buffer->type, w->size - 2);
-                if (ctx->work->buffer->checksum != r ||
+                crc = (u32)memcard_calc_crc16(&w->buffer->type, w->size - 2);
+                if (ctx->work->buffer->checksum != crc ||
                     (ctx->work->buffer->type == MEMCARD_FILE_REPLAY &&
                      ctx->work->buffer->version != memcard_file_types[5].version)) {
                     ctx->submode_request = MEMCARD_SM_GET_LIST_MIDDLE;
@@ -6126,12 +6126,12 @@ rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
                     ctx->submode_request = MEMCARD_SM_DELETE_TMP;
                 }
                 {
-                    MemcardFile *a;
+                    MemcardFile *loaded_file;
                     CardWork *swap_work;
                     swap_work = ctx->work;
-                    a = swap_work->buffer;
+                    loaded_file = swap_work->buffer;
                     swap_work->buffer = swap_work->fileBuffer;
-                    swap_work->fileBuffer = a;
+                    swap_work->fileBuffer = loaded_file;
                     memcard_buffers_swapped = 0;
                 }
                 break;
@@ -6181,23 +6181,23 @@ rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
                 ctx->submode_request = MEMCARD_SM_ERROR;
                 break;
             case CARD_RESULT_READY: {
-                MemcardGhostFile *dc;
+                MemcardGhostFile *ghost_file;
                 rec = (McFile *)w->buffer + ctx->entry_count - 1;
                 ctx->submode_request = MEMCARD_SM_GET_LIST_MIDDLE;
-                dc = (MemcardGhostFile *)ctx->work->fileBuffer;
+                ghost_file = (MemcardGhostFile *)ctx->work->fileBuffer;
                 if (mode_current == MD_GAME) {
                     if (rec->type == MEMCARD_FILE_GHOST) {
-                        hdr10.car = dc->ghost.car;
-                        hdr10.course = dc->ghost.course;
-                        hdr10.time_min = dc->ghost.total_time.min;
-                        hdr10.time_sec = dc->ghost.total_time.sec;
-                        hdr10.time_ms = dc->ghost.total_time.ms;
-                        hdr10.has_parts = dc->ghost.has_parts;
-                        hdr10.body_part = dc->ghost.body;
-                        hdr10.cockpit_part = dc->ghost.cockpit;
-                        hdr10.booster_part = dc->ghost.booster;
-                        if (dc != 0) {
-                            alloc_free_to_heap(__OSCurrHeap, dc, "memcard.c", MC_LINE(0x19aa));
+                        hdr10.car = ghost_file->ghost.car;
+                        hdr10.course = ghost_file->ghost.course;
+                        hdr10.time_min = ghost_file->ghost.total_time.min;
+                        hdr10.time_sec = ghost_file->ghost.total_time.sec;
+                        hdr10.time_ms = ghost_file->ghost.total_time.ms;
+                        hdr10.has_parts = ghost_file->ghost.has_parts;
+                        hdr10.body_part = ghost_file->ghost.body;
+                        hdr10.cockpit_part = ghost_file->ghost.cockpit;
+                        hdr10.booster_part = ghost_file->ghost.booster;
+                        if (ghost_file != 0) {
+                            alloc_free_to_heap(__OSCurrHeap, ghost_file, "memcard.c", MC_LINE(0x19aa));
                             ctx->work->fileBuffer = 0;
                         }
                         if (rec->info != 0) {
@@ -6208,7 +6208,7 @@ rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
                         mem_util_copy(rec->info, &hdr10, 0x0a);
                     } else if (rec->type == MEMCARD_FILE_REPLAY) {
                         if (rec->info != 0) {
-                            replay_unpack_header(&dc->ghost.car, &out.course_id, out.cars, &out.human_count, &out.race_mode,
+                            replay_unpack_header(&ghost_file->ghost.car, &out.course_id, out.cars, &out.human_count, &out.race_mode,
                                        &out.class_id, &out.racer_count, out.has_records, out.parts[0]);
                             replay_info.course = out.course_id;
                             replay_info.race_mode = out.race_mode;
@@ -6229,7 +6229,7 @@ rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
                         mem_util_copy(rec->info, &replay_info, 8);
                     }
                 } else {
-                    mem_util_copy(rec->info, &dc->ghost.car, ctx->work->dataSize);
+                    mem_util_copy(rec->info, &ghost_file->ghost.car, ctx->work->dataSize);
                     if (ctx->work->fileBuffer != 0) {
                         alloc_free_to_heap(__OSCurrHeap, ctx->work->fileBuffer, "memcard.c", MC_LINE(0x19d9));
                         ctx->work->fileBuffer = 0;
@@ -10218,11 +10218,11 @@ void memcard_draw_frame_left(s32 x, s32 y, s32 width, s32 height, GXColor *color
 
 void memcard_draw_frame_right(s32 frame_x, s32 frame_y, s32 frame_width, s32 frame_height, GXColor *frame_color) {
     s32 w = frame_width - 8;
-    s32 x0 = frame_x;
-    s32 y0 = frame_y;
+    s32 left = frame_x;
+    s32 top = frame_y;
     s32 h = frame_height - 16;
-    f32 ws, hs;
-    FontDrawPacket p;
+    f32 scale_w, scale_h;
+    FontDrawPacket packet;
 
     if (w < 0) {
         w = 0;
@@ -10230,81 +10230,81 @@ void memcard_draw_frame_right(s32 frame_x, s32 frame_y, s32 frame_width, s32 fra
     if (h < 0) {
         h = 0;
     }
-    p = sprite_default_packet;
+    packet = sprite_default_packet;
 
-    p.image = BMP_COM_WAKU;
-    p.color_add = *frame_color;
-    p.z = 0.11f;
-    p.scale_x = 0.33333334;
-    p.u0 = 0.33333334;
-    p.u1 = 0.6666667;
-    p.v0 = 0.0;
-    p.v1 = 0.33333334;
-    p.x = x0;
-    p.y = y0;
-    p.scale_y = 0.33333334;
-    ws = w / 8.0f;
-    p.scale_x *= ws;
-    SprToBuf(&p);
+    packet.image = BMP_COM_WAKU;
+    packet.color_add = *frame_color;
+    packet.z = 0.11f;
+    packet.scale_x = 0.33333334;
+    packet.u0 = 0.33333334;
+    packet.u1 = 0.6666667;
+    packet.v0 = 0.0;
+    packet.v1 = 0.33333334;
+    packet.x = left;
+    packet.y = top;
+    packet.scale_y = 0.33333334;
+    scale_w = w / 8.0f;
+    packet.scale_x *= scale_w;
+    SprToBuf(&packet);
 
-    w = x0 + w;
-    p.u0 = 0.6666667;
-    p.u1 = 1.0;
-    p.v0 = 0.0;
-    p.v1 = 0.33333334;
-    p.x = w;
-    p.y = y0;
-    p.scale_x = 0.33333334;
-    p.scale_y = 0.33333334;
-    SprToBuf(&p);
+    w = left + w;
+    packet.u0 = 0.6666667;
+    packet.u1 = 1.0;
+    packet.v0 = 0.0;
+    packet.v1 = 0.33333334;
+    packet.x = w;
+    packet.y = top;
+    packet.scale_x = 0.33333334;
+    packet.scale_y = 0.33333334;
+    SprToBuf(&packet);
 
-    p.u0 = 0.6666667;
-    p.u1 = 1.0;
-    p.scale_y = 0.33333334;
-    p.v0 = 0.33333334;
-    p.v1 = 0.6666667;
-    p.x = w;
-    p.y = y0 + 8;
-    p.scale_x = 0.33333334;
-    hs = h / 8.0f;
-    p.scale_y *= hs;
-    SprToBuf(&p);
+    packet.u0 = 0.6666667;
+    packet.u1 = 1.0;
+    packet.scale_y = 0.33333334;
+    packet.v0 = 0.33333334;
+    packet.v1 = 0.6666667;
+    packet.x = w;
+    packet.y = top + 8;
+    packet.scale_x = 0.33333334;
+    scale_h = h / 8.0f;
+    packet.scale_y *= scale_h;
+    SprToBuf(&packet);
 
-    h = (y0 + 8) + h;
-    p.u0 = 0.6666667;
-    p.u1 = 1.0;
-    p.v0 = 0.6666667;
-    p.v1 = 1.0;
-    p.x = w;
-    p.y = h;
-    p.scale_x = 0.33333334;
-    p.scale_y = 0.33333334;
-    SprToBuf(&p);
+    h = (top + 8) + h;
+    packet.u0 = 0.6666667;
+    packet.u1 = 1.0;
+    packet.v0 = 0.6666667;
+    packet.v1 = 1.0;
+    packet.x = w;
+    packet.y = h;
+    packet.scale_x = 0.33333334;
+    packet.scale_y = 0.33333334;
+    SprToBuf(&packet);
 
-    p.scale_x = 0.33333334;
-    p.u0 = 0.33333334;
-    p.u1 = 0.6666667;
-    p.v0 = 0.6666667;
-    p.v1 = 1.0;
+    packet.scale_x = 0.33333334;
+    packet.u0 = 0.33333334;
+    packet.u1 = 0.6666667;
+    packet.v0 = 0.6666667;
+    packet.v1 = 1.0;
     {
-        p.x = (f32)x0;
+        packet.x = (f32)left;
     }
-    p.y = h;
-	p.scale_y = 0.33333334;
-	p.scale_x *= ws;
-	SprToBuf(&p);
+    packet.y = h;
+	packet.scale_y = 0.33333334;
+	packet.scale_x *= scale_w;
+	SprToBuf(&packet);
 
-	p.scale_x = 0.33333334;
-	p.scale_y = 0.33333334;
-	p.u0 = 0.33333334;
-	p.u1 = 0.6666667;
-	p.v0 = 0.33333334;
-	p.v1 = 0.6666667;
-	p.x = x0;
-	p.y = y0 + 8;
-	p.scale_x *= ws;
-	p.scale_y *= hs;
-	SprToBuf(&p);
+	packet.scale_x = 0.33333334;
+	packet.scale_y = 0.33333334;
+	packet.u0 = 0.33333334;
+	packet.u1 = 0.6666667;
+	packet.v0 = 0.33333334;
+	packet.v1 = 0.6666667;
+	packet.x = left;
+	packet.y = top + 8;
+	packet.scale_x *= scale_w;
+	packet.scale_y *= scale_h;
+	SprToBuf(&packet);
 }
 
 void memcard_draw_frame(s32 x, s32 y, s32 width, s32 height, u32 *tint) {

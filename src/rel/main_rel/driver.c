@@ -658,15 +658,15 @@ void driver_update_arm(Driver *obj, CarBody *body, s32 side) {
     DriverVec dir;
     DriverVec bend;
     DriverVec mid;
-    f32 a;
-    f32 b;
+    f32 local_turn;
+    f32 body_turn;
     f32 offset_x;
     MtxPtr mtx;
     DriverVec *ofs;
     s32 first_joint;
     s32 second_joint;
     MtxPtr second_mtx;
-    f32 v;
+    f32 steer;
     f32 r1sq;
     f32 x;
     f32 y;
@@ -675,9 +675,9 @@ void driver_update_arm(Driver *obj, CarBody *body, s32 side) {
     f32 dist;
 
     if (body != NULL) {
-        v = body->steer;
+        steer = body->steer;
     } else {
-        v = 0.0f;
+        steer = 0.0f;
     }
     if (side != 0) {
         mtx = obj->mtx[1];
@@ -685,12 +685,12 @@ void driver_update_arm(Driver *obj, CarBody *body, s32 side) {
         ofs = &obj->hand_offset[0];
         first_joint = 3;
         second_joint = 4;
-        if (v > 0.0f) {
-            a = v;
-            b = 0.0f;
+        if (steer > 0.0f) {
+            local_turn = steer;
+            body_turn = 0.0f;
         } else {
-            a = 0.0f;
-            b = v;
+            local_turn = 0.0f;
+            body_turn = steer;
         }
     } else {
         mtx = obj->mtx[2];
@@ -698,26 +698,26 @@ void driver_update_arm(Driver *obj, CarBody *body, s32 side) {
         ofs = &obj->hand_offset[1];
         first_joint = 5;
         second_joint = 6;
-        if (v > 0.0f) {
-            a = 0.0f;
-            b = v;
+        if (steer > 0.0f) {
+            local_turn = 0.0f;
+            body_turn = steer;
         } else {
-            a = v;
-            b = 0.0f;
+            local_turn = steer;
+            body_turn = 0.0f;
         }
     }
 
     mathutil_mtxA_push();
-    mathutil_mtxA_rotate_x((s32)(ANGLE_PER_DEGREE * (25.0f * b)));
+    mathutil_mtxA_rotate_x((s32)(ANGLE_PER_DEGREE * (25.0f * body_turn)));
     mathutil_mtxA_mult_right(mtx);
-    mathutil_mtxA_rotate_x((s32)(ANGLE_PER_DEGREE * (25.0f * a)));
+    mathutil_mtxA_rotate_x((s32)(ANGLE_PER_DEGREE * (25.0f * local_turn)));
     mtx = obj->joints[first_joint];
     mathutil_mtxA_to_mtx(mtx);
 
     mathutil_mtxA_from_identity();
     mathutil_mtxA_set_translate(ofs);
     mathutil_mtxA_translate_x(offset_x);
-    mathutil_mtxA_rotate_z((ANGLE_PER_DEGREE * (-60.0f * v)));
+    mathutil_mtxA_rotate_z((ANGLE_PER_DEGREE * (-60.0f * steer)));
     mathutil_mtxA_translate_xyz(-offset_x, 0.0f, 0.02f);
     psvec_set(&tip.x, MTXA[2][3], MTXA[1][3], MTXA[0][3]);
     second_mtx = obj->joints[second_joint];

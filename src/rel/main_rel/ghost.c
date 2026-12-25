@@ -707,9 +707,9 @@ void ghost_setup_race(s32 is_replay) {
     char name[0x20];
     PartSelection parts;
     f32 max_speed;
-    u32 a;
-    u32 b;
-    u32 c;
+    u32 packed_x;
+    u32 packed_y;
+    u32 packed_z;
     u32 last_x_packed;
     u32 last_y_packed;
     u32 last_z_packed;
@@ -718,7 +718,7 @@ void ghost_setup_race(s32 is_replay) {
     u8 slot;
     u32 idx;
     u32 time;
-    s32 ok;
+    s32 usable;
     u8 *marks;
     u32 marked;
     u32 i;
@@ -745,15 +745,15 @@ void ghost_setup_race(s32 is_replay) {
             rec = game_get_goal_record(0, &max_speed, &destroy_count);
             slot = ghost_count;
             time = rec->total_time.sec * 1000 + rec->total_time.min * 60000 + rec->total_time.ms;
-            ok = 0;
+            usable = 0;
             if (slot >= 5 && ghost_last_is_own_run == 0) {
-                ok = 0;
+                usable = 0;
             } else if (ghost_last_is_own_run == 0) {
-                ok = 1;
+                usable = 1;
             } else if (time < ghost_goal_times[slot - 1] && ghost_last_is_own_run != 0) {
-                ok = 1;
+                usable = 1;
             }
-            if (ok) {
+            if (usable) {
                 marked = 0;
                 marks = ghost_run_keep_flags;
                 for (i = 0; i < ghost_run_frame_num; i++) {
@@ -845,10 +845,10 @@ void ghost_setup_race(s32 is_replay) {
                     acc = 0.0f;
                     for (i = 0; i < ghost_frame_nums[slot2] - 1; i++) {
                         ghost_frame_times[slot2][i] = acc;
-                        ghost_unpack_pos(recs[i].pos_packed, &a, &b, &c);
-                        ghost_xs[slot2][i] = ghost_unpack_float(&a);
-                        ghost_ys[slot2][i] = ghost_unpack_float(&b);
-                        ghost_zs[slot2][i] = ghost_unpack_float(&c);
+                        ghost_unpack_pos(recs[i].pos_packed, &packed_x, &packed_y, &packed_z);
+                        ghost_xs[slot2][i] = ghost_unpack_float(&packed_x);
+                        ghost_ys[slot2][i] = ghost_unpack_float(&packed_y);
+                        ghost_zs[slot2][i] = ghost_unpack_float(&packed_z);
                         ghost_pitches[slot2][i] = recs[i].pitch;
                         ghost_yaws[slot2][i] = recs[i].yaw;
                         ghost_rolls[slot2][i] = recs[i].roll;
@@ -3154,17 +3154,17 @@ void ghost_make_quats(u32 count, Quat *quats, const u8 *pitch,
     }
 
     for (k = 0; k < count - 1; k++) {
-        f32 a;
-        f32 b;
-        f32 c;
-        f32 d;
+        f32 dot_x;
+        f32 dot_y;
+        f32 dot_z;
+        f32 dot_w;
         f32 dot;
 
-        a = current->x * next->x;
-        b = current->y * next->y;
-        c = current->z * next->z;
-        d = current->w * next->w;
-        dot = a + b + c + d;
+        dot_x = current->x * next->x;
+        dot_y = current->y * next->y;
+        dot_z = current->z * next->z;
+        dot_w = current->w * next->w;
+        dot = dot_x + dot_y + dot_z + dot_w;
         if (dot < 0.0f) {
             next->x = -next->x;
             next->y = -next->y;

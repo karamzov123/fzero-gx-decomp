@@ -541,17 +541,17 @@ void emb_projection_draw_preview_quad(MachineEmblem *emblem, f32 draw_scale) {
     depth_scale = emb_projection_lerp_depth(depth_scale) / emb_projection_near;
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     {
-        f32 a = depth_scale * left;
-        f32 c = depth_scale * top;
-        f32 d = depth_scale * right;
-        f32 b = depth_scale * bottom;
-        GXPosition3f32(a, b, 0.0f);
+        f32 x0 = depth_scale * left;
+        f32 y0 = depth_scale * top;
+        f32 x1 = depth_scale * right;
+        f32 y1 = depth_scale * bottom;
+        GXPosition3f32(x0, y1, 0.0f);
         GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(a, c, 0.0f);
+        GXPosition3f32(x0, y0, 0.0f);
         GXTexCoord2f32(0.0f, 1.0f);
-        GXPosition3f32(d, c, 0.0f);
+        GXPosition3f32(x1, y0, 0.0f);
         GXTexCoord2f32(1.0f, 1.0f);
-        GXPosition3f32(d, b, 0.0f);
+        GXPosition3f32(x1, y1, 0.0f);
         GXTexCoord2f32(1.0f, 0.0f);
     }
 }
