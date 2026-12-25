@@ -117,6 +117,15 @@ void bg_big_exit_dummy(BgBigWork *work) {
     camera_get_view_count();
 }
 
+/* the objects by name: indices into background_big_model_rules (background.c) */
+enum {
+    BIG_MODEL_OCE_LIGHTMAP_A,
+    BIG_MODEL_OCE_WAVE_PAT_B,
+    BIG_MODEL_OCE_NAMI,
+    BIG_MODEL_OCN_POOL,
+    BIG_MODEL_BIGBLUE_RENZ_FREA01
+};
+
 s32 bg_big_register_model(s32 mode, AvModelEntry *entry) {
     BgBigWork *dest;
     AvModel *obj;
@@ -126,13 +135,13 @@ s32 bg_big_register_model(s32 mode, AvModelEntry *entry) {
     dest = current_background.work;
     val = obj->textureObjects;
     switch (mode) {
-    case 1:
+    case BIG_MODEL_OCE_WAVE_PAT_B:
         dest->water_tex = val;
         break;
-    case 3:
+    case BIG_MODEL_OCN_POOL:
         dest->unread_radius = obj->radius;
         break;
-    case 4:
+    case BIG_MODEL_BIGBLUE_RENZ_FREA01:
         dest->flare.model = obj;
         break;
     }
@@ -144,22 +153,35 @@ s32 bg_big_register_model(s32 mode, AvModelEntry *entry) {
 
 
 
+/* the objects by name: indices into background_big_entry_rules (background.c) */
+enum {
+    BIG_ENTRY_LTMP,
+    BIG_ENTRY_LTMP2,
+    BIG_ENTRY_OCE_CASCADE,
+    BIG_ENTRY_OCE_C27_CASCADE,
+    BIG_ENTRY_OCN_POOL,
+    BIG_ENTRY_CUBE_GATE_A_LOD,
+    BIG_ENTRY_CUBE_B_A_LOD,
+    BIG_ENTRY_CUBE_D_A_LOD,
+    BIG_ENTRY_BIGBLUE_SUN01
+};
+
 s32 bg_big_register_entry(s32 mode, CourseObject *object) {
     BgBigWork *manager;
 
     manager = current_background.work;
     switch (mode) {
-    case 0:
+    case BIG_ENTRY_LTMP:
         object->flags |= OBJECT_LIGHT(0);
         break;
-    case 1:
+    case BIG_ENTRY_LTMP2:
         object->flags |= OBJECT_LIGHT(0);
         break;
-    case 2:
-    case 3:
+    case BIG_ENTRY_OCE_CASCADE:
+    case BIG_ENTRY_OCE_C27_CASCADE:
         object->flags |= OBJECT_LIGHT(0);
         break;
-    case 4:
+    case BIG_ENTRY_OCN_POOL:
         object->flags |= OBJECT_LIGHT(1);
         if (manager->count < 0x1e) {
             BgBigPool *entry = &manager->entries[manager->count];
@@ -182,7 +204,7 @@ s32 bg_big_register_entry(s32 mode, CourseObject *object) {
             entry->max_scale = MAX(object->scale.x, MAX(object->scale.y, object->scale.z));
         }
         break;
-    case 8:
+    case BIG_ENTRY_BIGBLUE_SUN01:
         manager->flare.object = object;
         break;
     }

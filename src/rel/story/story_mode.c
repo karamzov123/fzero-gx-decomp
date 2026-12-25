@@ -4356,7 +4356,8 @@ TaskManager *story_mode_main_event_manager;
 TaskManager *story_mode_draw_event_manager;
 s32 story_mode_first_race_start;
 s32 story_mode_is_paused;
-s32 story_mode_window_open;
+#define STORY_WINDOW_OPEN 200
+s32 story_mode_window_open; /* 0 (closed) to STORY_WINDOW_OPEN */
 s32 story_mode_window_open_speed;
 s32 story_mode_select_step;
 s32 story_mode_select_arrow_timers[2];
@@ -4612,8 +4613,8 @@ void story_mode_sel_scn_main(void) {
     }
     if (story_mode_window_open_speed != 0) {
         story_mode_window_open += story_mode_window_open_speed;
-        if (story_mode_window_open > 200) {
-            story_mode_window_open = 200;
+        if (story_mode_window_open > STORY_WINDOW_OPEN) {
+            story_mode_window_open = STORY_WINDOW_OPEN;
             story_mode_window_open_speed = 0;
         } else if (story_mode_window_open < 0) {
             story_mode_window_open = 0;
@@ -4772,7 +4773,7 @@ static inline void movie_params_init(void) {
     movie_display.skip_mask = MOVIE_SKIP_A | MOVIE_SKIP_B | MOVIE_SKIP_START;
     movie_display.furigana = 1;
     movie_display.background = 0;
-    movie_display.kind = 0;
+    movie_display.kind = MOVIE_KIND_MOVIE;
     movie_display.width = 640;
     movie_display.height = 336;
     movie_display.x = 0;
@@ -4851,8 +4852,8 @@ void story_mode_mission_main(void) {
     story_mode_disp_mission();
     if (story_mode_window_open_speed != 0) {
         story_mode_window_open += story_mode_window_open_speed;
-        if (story_mode_window_open > 200) {
-            story_mode_window_open = 200;
+        if (story_mode_window_open > STORY_WINDOW_OPEN) {
+            story_mode_window_open = STORY_WINDOW_OPEN;
             story_mode_window_open_speed = 0;
             story_mode_mission_scroll_y = 360;
             story_mode_mission_scroll_speed = -4;
@@ -5221,7 +5222,7 @@ void story_mode_ending_init(void) {
     movie_display.language = main_language;
     movie_display.furigana = 1;
     movie_display.background = 0;
-    movie_display.kind = 0;
+    movie_display.kind = MOVIE_KIND_MOVIE;
     movie_display.width = 640;
     movie_display.height = 336;
     movie_display.x = 0;
@@ -5239,7 +5240,7 @@ void story_mode_ending_init(void) {
     movie_display.y = 0;
     movie_display.language = -1;
     movie_display.furigana = 0;
-    movie_display.kind = 2;
+    movie_display.kind = MOVIE_KIND_STAFF_ROLL;
     movie_display.volume = 0;
     movie_display.skip_mask = MOVIE_SKIP_START;
     if (story_progress.save_state != STORY_SAVE_WANTED || story_mode_progress->difficulty > 0) {
@@ -5637,7 +5638,7 @@ void story_mode_disp_chapter_select(void) {
         } else {
             sprite_draw_nine_slice_tiled(&pkt5, 640, 3, 640, (s32)(82.0f * ((story_mode_window_open - 100) / 100.0f)));
         }
-        if (story_mode_window_open == 200) {
+        if (story_mode_window_open == STORY_WINDOW_OPEN) {
 #if VERSION == VERSION_PAL
             char *names[5][3] = {
                 {"NORMAL", "HARD", "VERY HARD"},
@@ -5788,7 +5789,7 @@ void story_mode_disp_mission(void) {
     } else {
         sprite_draw_nine_slice_tiled(&pkt, 640, 3, 640, (s32)(136.0f * ((story_mode_window_open - 100) / 100.0f)));
     }
-    if (story_mode_window_open != 200) {
+    if (story_mode_window_open != STORY_WINDOW_OPEN) {
         return;
     }
     pkt = sprite_default_packet;

@@ -960,17 +960,24 @@ void bg_met_setup_sprite_tev(int use_texture_color, int use_texture_alpha) {
 }
 
 
+/* the objects by name: indices into background_met_model_rules (background.c) */
+enum {
+    MET_MODEL_MET_COMET02,
+    MET_MODEL_EFF_ROCKFIRE_A_R2S1,
+    MET_MODEL_EFF_ROCKFIRE_B_R2S1
+};
+
 s32 bg_met_register_model(s32 index, AvModelEntry *entry) {
     BgMetWork *obj = current_background.work;
 
     switch (index) {
-    case 0:
+    case MET_MODEL_MET_COMET02:
         obj->comet_model = entry->model;
         break;
-    case 1:
+    case MET_MODEL_EFF_ROCKFIRE_A_R2S1:
         obj->path_trail_model = entry->model;
         break;
-    case 2:
+    case MET_MODEL_EFF_ROCKFIRE_B_R2S1:
         obj->sky_trail_model = entry->model;
         break;
     default:
@@ -981,9 +988,14 @@ s32 bg_met_register_model(s32 index, AvModelEntry *entry) {
 }
 
 
+/* the objects by name: indices into background_met_entry_rules (background.c) */
+enum {
+    MET_ENTRY_MET_BIGSTAR01
+};
+
 s32 bg_met_register_entry(s32 rule, CourseObject *object) {
     switch (rule) {
-    case 0:
+    case MET_ENTRY_MET_BIGSTAR01:
         object->flags |= OBJECT_ADD_COLOR;
         break;
     }
@@ -1031,13 +1043,18 @@ s32 bg_mut_register_model(s32 kind, AvModelEntry *entry) {
 }
 
 
+/* the objects by name: index into background_flag_entry_rules (background.c) */
+enum {
+    MUT_ENTRY_FLAG
+};
+
 s32 bg_mut_register_entry(s32 rule, CourseObject *object) {
     BgMutWork *entry;
     CourseObject *cursor;
 
     entry = current_background.work;
     switch (rule) {
-    case 0:
+    case MUT_ENTRY_FLAG:
         cursor = stcoli_data->objects;
         entry->pod_object = 0;
         while (cursor != object) {

@@ -322,18 +322,25 @@ void bg_for_spawn_smoke(void) {
 
 #include "rel/main_rel/bg_san.h"
 
+/* the objects by name: indices into background_for_model_rules (background.c) */
+enum {
+    FOR_MODEL_FOR_EFF_HA01,
+    FOR_MODEL_FOR_RENZ_FREA,
+    FOR_MODEL_FOR_EFF_GRNLIG
+};
+
 s32 bg_for_register_model(s32 value, AvModelEntry *entry) {
     BgForWork *obj;
 
     obj = current_background.work;
     switch (value) {
-    case 0:
+    case FOR_MODEL_FOR_EFF_HA01:
         obj->leaf_model = entry->model;
         break;
-    case 1:
+    case FOR_MODEL_FOR_RENZ_FREA:
         obj->flare.model = entry->model;
         break;
-    case 2:
+    case FOR_MODEL_FOR_EFF_GRNLIG:
         obj->green_light_model = entry->model;
         break;
     }

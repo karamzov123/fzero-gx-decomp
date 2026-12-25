@@ -475,11 +475,16 @@ void bg_cas_update_coins(void) {
     }
 }
 
+/* the objects by name: indices into background_cas_model_rules (background.c) */
+enum {
+    CAS_MODEL_DICE
+};
+
 s32 bg_cas_register_model(s32 rule, AvModelEntry *entry) {
     BgCasWork *work = current_background.work;
 
     switch (rule) {
-    case 0:
+    case CAS_MODEL_DICE:
         work->dice_model = entry->model;
         break;
     default:
@@ -490,11 +495,17 @@ s32 bg_cas_register_model(s32 rule, AvModelEntry *entry) {
     return 1;
 }
 
+/* the objects by name: indices into background_cas_entry_rules (background.c) */
+enum {
+    CAS_ENTRY_COIN,
+    CAS_ENTRY_DICE
+};
+
 s32 bg_cas_register_entry(s32 rule, CourseObject *value) {
     BgCasWork *work = current_background.work;
 
     switch (rule) {
-    case 0: {
+    case CAS_ENTRY_COIN: {
         CourseObject *cursor = stcoli_data->objects;
         work->coin_object = 0;
         while (cursor != value) {
@@ -505,7 +516,7 @@ s32 bg_cas_register_entry(s32 rule, CourseObject *value) {
         break;
     }
 
-    case 1: {
+    case CAS_ENTRY_DICE: {
         BgCasDice *dice = &work->dice;
         dice->objects[dice->count] = value;
         dice->count++;

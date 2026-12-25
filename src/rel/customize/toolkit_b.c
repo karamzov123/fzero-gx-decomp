@@ -124,6 +124,12 @@ void customize_draw_selector(s16 x, s16 y, s16 z, s32 image);
 s32 customize_car_select_view_callback(void *context);
 void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavailable, s16 is_new, u32 icon, s16 left, s16 right);
 s32 customize_garage_view_callback(void *context);
+/* what the garage slot holds: customize_draw_garage_menu() */
+enum {
+    GARAGE_MENU_EMPTY,
+    GARAGE_MENU_FROM_PARTS,
+    GARAGE_MENU_STOCK /* a stock machine: the second choice is dimmed */
+};
 void customize_draw_garage_menu(s16 kind);
 /* The original calls here leave out the second argument, the flag every other caller but one sets to 1: r4 holds
  * whatever was last in it. A host build passes the 1. */
@@ -1034,14 +1040,14 @@ void customize_draw_garage_menu(s16 kind) {
     case 1:
     case 2:
         toolkit_b_setup_sprite(&sprite, BMP_GAR_DATA_WAKU, 100.0f, 216.0f, 90.0f);
-        if (kind == 2) {
+        if (kind == GARAGE_MENU_STOCK) {
             sprite.alpha = 0.2f;
         }
         sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
 
         toolkit_b_setup_sprite(&sprite, BMP_GAR_DATA_WAKU_LIGHT, 100.0f, 216.0f, 89.9f);
         sprite.alpha = 0.5f;
-        if (kind == 2) {
+        if (kind == GARAGE_MENU_STOCK) {
             sprite.alpha = 0.2f;
         }
         if (customize_state.choice[customize_state.menu_level] == 0) {
@@ -1052,14 +1058,14 @@ void customize_draw_garage_menu(s16 kind) {
         sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
 
         toolkit_b_setup_sprite(&sprite, BMP_GAR_DATA_WAKU, 250.0f, 216.0f, 90.0f);
-        if (kind == 2) {
+        if (kind == GARAGE_MENU_STOCK) {
             sprite.alpha = 0.2f;
         }
         sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
 
         toolkit_b_setup_sprite(&sprite, BMP_GAR_DATA_WAKU_LIGHT, 250.0f, 216.0f, 89.9f);
         sprite.alpha = 0.5f;
-        if (kind == 2) {
+        if (kind == GARAGE_MENU_STOCK) {
             sprite.alpha = 0.2f;
         }
         if (customize_state.choice[customize_state.menu_level] == 1) {
@@ -1120,7 +1126,7 @@ void customize_draw_garage_menu(s16 kind) {
         } else {
             font_set_vertex_callback(sprite_outline_callback);
         }
-        if (kind == 2) {
+        if (kind == GARAGE_MENU_STOCK) {
             font_set_alpha(0.2f);
         }
         TOOLKIT_B_PRINT(customize_get_message(11, customize_state.language), 133.0f);
@@ -1131,7 +1137,7 @@ void customize_draw_garage_menu(s16 kind) {
         }
         font_set_pos(250.0f, 216.0f);
         font_set_z(80.0f);
-        if (kind == 2) {
+        if (kind == GARAGE_MENU_STOCK) {
             font_set_alpha(0.2f);
         }
         TOOLKIT_B_PRINT(customize_get_message(12, customize_state.language), 133.0f);
@@ -4008,13 +4014,13 @@ void CD_SaveNoSel(void *context) {
     sels_disp_message_bar_full(customize_get_message(TOOLKIT_B_MSG(43), customize_state.language));
     if (!(customize_garage[customize_state.garage_slot].flags & MACHINE_IN_USE)) {
         if (customize_state.menu_level == 1 || ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_MENU_CLOSE))) {
-            customize_draw_garage_menu(0);
+            customize_draw_garage_menu(GARAGE_MENU_EMPTY);
         }
     } else if (customize_state.menu_level == 1 || ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_MENU_CLOSE))) {
         if (!(customize_garage[customize_state.garage_slot].flags & MACHINE_FROM_PARTS)) {
-            customize_draw_garage_menu(2);
+            customize_draw_garage_menu(GARAGE_MENU_STOCK);
         } else {
-            customize_draw_garage_menu(1);
+            customize_draw_garage_menu(GARAGE_MENU_FROM_PARTS);
         }
     } else if (customize_state.menu_level == 2) {
         s16 answers[2] = {2, 1};

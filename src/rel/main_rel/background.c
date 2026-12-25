@@ -131,167 +131,167 @@ extern CarProgress *car_get_progress(s32 index);
 
 
 static BackgroundNameRule background_big_model_rules[] = {
-    {1, "OCE_LIGHTMAP_A"},
-    {1, "OCE_WAVE_PAT_B"},
-    {0, "OCE_NAMI_"},
-    {0, "OCN_POOL"},
-    {0, "BIGBLUE_RENZ_FREA01"},
-    {3, NULL},
+    {NAME_IS, "OCE_LIGHTMAP_A"},
+    {NAME_IS, "OCE_WAVE_PAT_B"},
+    {NAME_BEGINS_WITH, "OCE_NAMI_"},
+    {NAME_BEGINS_WITH, "OCN_POOL"},
+    {NAME_BEGINS_WITH, "BIGBLUE_RENZ_FREA01"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_big_entry_rules[] = {
-    {2, "_ltmp"},
-    {2, "_ltmp2"},
-    {0, "OCE_CASCADE_"},
-    {0, "OCE_C27_CASCADE"},
-    {0, "OCN_POOL"},
-    {0, "CUBE_GATE_A_LOD"},
-    {0, "CUBE_B_A_LOD"},
-    {0, "CUBE_D_A_LOD"},
-    {0, "BIGBLUE_SUN01"},
-    {3, NULL},
+    {NAME_ENDS_WITH, "_ltmp"},
+    {NAME_ENDS_WITH, "_ltmp2"},
+    {NAME_BEGINS_WITH, "OCE_CASCADE_"},
+    {NAME_BEGINS_WITH, "OCE_C27_CASCADE"},
+    {NAME_BEGINS_WITH, "OCN_POOL"},
+    {NAME_BEGINS_WITH, "CUBE_GATE_A_LOD"},
+    {NAME_BEGINS_WITH, "CUBE_B_A_LOD"},
+    {NAME_BEGINS_WITH, "CUBE_D_A_LOD"},
+    {NAME_BEGINS_WITH, "BIGBLUE_SUN01"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_lig_model_rules[] = {
-    {1, "___"},
-    {3, NULL},
+    {NAME_IS, "___"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_lig_entry_rules[] = {
-    {0, "PATLAMP_A"},
-    {0, "PATLAMP_B"},
-    {0, "PATLAMP_C"},
-    {0, "PATLAMP_D"},
-    {0, "BNS_SKY_KUMO_"},
-    {0, "LIG_GROUND_A"},
-    {0, "C08_RAINROAD"},
-    {0, "C09_RAINROAD"},
-    {0, "C23_RAINROAD"},
-    {0, "C34_RAINROAD"},
-    {0, "REPAIRPOINT"},
-    {3, NULL},
+    {NAME_BEGINS_WITH, "PATLAMP_A"},
+    {NAME_BEGINS_WITH, "PATLAMP_B"},
+    {NAME_BEGINS_WITH, "PATLAMP_C"},
+    {NAME_BEGINS_WITH, "PATLAMP_D"},
+    {NAME_BEGINS_WITH, "BNS_SKY_KUMO_"},
+    {NAME_BEGINS_WITH, "LIG_GROUND_A"},
+    {NAME_BEGINS_WITH, "C08_RAINROAD"},
+    {NAME_BEGINS_WITH, "C09_RAINROAD"},
+    {NAME_BEGINS_WITH, "C23_RAINROAD"},
+    {NAME_BEGINS_WITH, "C34_RAINROAD"},
+    {NAME_BEGINS_WITH, "REPAIRPOINT"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_empty_model_rules[] = {
-    {3, NULL},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_flag_entry_rules[] = {
-    {0, "FLAG"},
-    {3, NULL},
+    {NAME_BEGINS_WITH, "FLAG"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_for_model_rules[] = {
-    {1, "FOR_EFF_HA01"},
-    {0, "FOR_RENZ_FREA"},
-    {0, "FOR_EFF_GRNLIG"},
-    {3, NULL},
+    {NAME_IS, "FOR_EFF_HA01"},
+    {NAME_BEGINS_WITH, "FOR_RENZ_FREA"},
+    {NAME_BEGINS_WITH, "FOR_EFF_GRNLIG"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_for_entry_rules[] = {
-    {0, "FOR_SUN"},
-    {0, "PATLAMP_A"},
-    {0, "PATLAMP_B"},
-    {0, "PATLAMP_C"},
-    {0, "PATLAMP_D"},
-    {3, NULL},
+    {NAME_BEGINS_WITH, "FOR_SUN"},
+    {NAME_BEGINS_WITH, "PATLAMP_A"},
+    {NAME_BEGINS_WITH, "PATLAMP_B"},
+    {NAME_BEGINS_WITH, "PATLAMP_C"},
+    {NAME_BEGINS_WITH, "PATLAMP_D"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_por_model_rules[] = {
-    {1, "___"},
-    {3, NULL},
+    {NAME_IS, "___"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_por_entry_rules[] = {
-    {0, "S_SHIP"},
-    {3, NULL},
+    {NAME_BEGINS_WITH, "S_SHIP"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_san_model_rules[] = {
-    {1, "SAN_WAVE_PAT_M"},
-    {1, "SAN_WAVE_PAT_S"},
-    {1, "GOROFRAG_vtx"},
-    {1, "GOROFRAG2_vtx"},
-    {3, NULL},
+    {NAME_IS, "SAN_WAVE_PAT_M"},
+    {NAME_IS, "SAN_WAVE_PAT_S"},
+    {NAME_IS, "GOROFRAG_vtx"},
+    {NAME_IS, "GOROFRAG2_vtx"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_san_entry_rules[] = {
-    {0, "PATLAMP_A"},
-    {0, "PATLAMP_B"},
-    {0, "PATLAMP_C"},
-    {0, "PATLAMP_D"},
-    {3, NULL},
+    {NAME_BEGINS_WITH, "PATLAMP_A"},
+    {NAME_BEGINS_WITH, "PATLAMP_B"},
+    {NAME_BEGINS_WITH, "PATLAMP_C"},
+    {NAME_BEGINS_WITH, "PATLAMP_D"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_fir_model_rules[] = {
-    {3, NULL},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_fir_entry_rules[] = {
-    {3, NULL},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_cas_model_rules[] = {
-    {0, "DICE"},
-    {3, NULL},
+    {NAME_BEGINS_WITH, "DICE"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_cas_entry_rules[] = {
-    {0, "COIN"},
-    {0, "DICE"},
-    {3, NULL},
+    {NAME_BEGINS_WITH, "COIN"},
+    {NAME_BEGINS_WITH, "DICE"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_met_model_rules[] = {
-    {1, "MET_COMET02"},
-    {1, "EFF_ROCKFIRE_A_R2S1"},
-    {1, "EFF_ROCKFIRE_B_R2S1"},
-    {3, NULL},
+    {NAME_IS, "MET_COMET02"},
+    {NAME_IS, "EFF_ROCKFIRE_A_R2S1"},
+    {NAME_IS, "EFF_ROCKFIRE_B_R2S1"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_met_entry_rules[] = {
-    {0, "MET_BIGSTAR01"},
-    {3, NULL},
+    {NAME_BEGINS_WITH, "MET_BIGSTAR01"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_ele_model_rules[] = {
-    {3, NULL},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_ele_entry_rules[] = {
-    {0, "PATLAMP_A"},
-    {0, "PATLAMP_B"},
-    {0, "PATLAMP_C"},
-    {0, "PATLAMP_D"},
-    {0, "ELV_TOP"},
-    {0, "ELV_COLONY"},
-    {0, "ELV_TOWERBASE01_A_LOD"},
-    {0, "ELV_CARGO01_A_LOD"},
-    {0, "ELV_BOX01_A_LOD"},
-    {3, NULL},
+    {NAME_BEGINS_WITH, "PATLAMP_A"},
+    {NAME_BEGINS_WITH, "PATLAMP_B"},
+    {NAME_BEGINS_WITH, "PATLAMP_C"},
+    {NAME_BEGINS_WITH, "PATLAMP_D"},
+    {NAME_BEGINS_WITH, "ELV_TOP"},
+    {NAME_BEGINS_WITH, "ELV_COLONY"},
+    {NAME_BEGINS_WITH, "ELV_TOWERBASE01_A_LOD"},
+    {NAME_BEGINS_WITH, "ELV_CARGO01_A_LOD"},
+    {NAME_BEGINS_WITH, "ELV_BOX01_A_LOD"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_tow_model_rules[] = {
-    {0, "WINDOW01"},
-    {3, NULL},
+    {NAME_BEGINS_WITH, "WINDOW01"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_tow_entry_rules[] = {
-    {0, "WINDOW01"},
-    {0, "SEARCH01"},
-    {0, "SEARCH_ARM01"},
-    {0, "SEARCH_ARM02"},
-    {0, "SCAMPOINT01"},
-    {0, "FLASH01"},
-    {3, NULL},
+    {NAME_BEGINS_WITH, "WINDOW01"},
+    {NAME_BEGINS_WITH, "SEARCH01"},
+    {NAME_BEGINS_WITH, "SEARCH_ARM01"},
+    {NAME_BEGINS_WITH, "SEARCH_ARM02"},
+    {NAME_BEGINS_WITH, "SCAMPOINT01"},
+    {NAME_BEGINS_WITH, "FLASH01"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_rai_model_rules[] = {
-    {3, NULL},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_rai_entry_rules[] = {
-    {0, "CUBE"},
-    {3, NULL},
+    {NAME_BEGINS_WITH, "CUBE"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_win_gx_model_rules[] = {
-    {0, "FTV_LOGO"},
-    {1, "FTV_RING"},
-    {1, "FTV_RING_F"},
-    {0, "FTV_EARTH"},
-    {1, "FTV_RING_T"},
-    {3, NULL},
+    {NAME_BEGINS_WITH, "FTV_LOGO"},
+    {NAME_IS, "FTV_RING"},
+    {NAME_IS, "FTV_RING_F"},
+    {NAME_BEGINS_WITH, "FTV_EARTH"},
+    {NAME_IS, "FTV_RING_T"},
+    {NAME_RULES_END, NULL},
 };
 static BackgroundNameRule background_win_gx_entry_rules[] = {
-    {0, "CARDISP"},
-    {0, "GALDISP"},
-    {0, "WINNER01"},
-    {0, "WINNER02"},
-    {0, "WINNER03"},
-    {0, "WINNER04"},
-    {0, "HYOUSYOUSPOT"},
-    {0, "HYOUSYOU"},
-    {0, "MUT_GROUND"},
-    {0, "MUT_STARS"},
-    {0, "MUT_CITY_LIGHTS"},
-    {3, NULL},
+    {NAME_BEGINS_WITH, "CARDISP"},
+    {NAME_BEGINS_WITH, "GALDISP"},
+    {NAME_BEGINS_WITH, "WINNER01"},
+    {NAME_BEGINS_WITH, "WINNER02"},
+    {NAME_BEGINS_WITH, "WINNER03"},
+    {NAME_BEGINS_WITH, "WINNER04"},
+    {NAME_BEGINS_WITH, "HYOUSYOUSPOT"},
+    {NAME_BEGINS_WITH, "HYOUSYOU"},
+    {NAME_BEGINS_WITH, "MUT_GROUND"},
+    {NAME_BEGINS_WITH, "MUT_STARS"},
+    {NAME_BEGINS_WITH, "MUT_CITY_LIGHTS"},
+    {NAME_RULES_END, NULL},
 };
 BackgroundState current_background __attribute__((aligned(32))) = {0, {0x80, 0x80, 0x80, 0x00}};
 GXColor background_add_colors[21] = {
@@ -2093,13 +2093,13 @@ void background_for_each_named_model(BackgroundNameRule *name_rules, NamedModelC
             rule = name_rules;
             for (idx = 0; rule->name != 0; idx++, rule++) {
                 switch (rule->type) {
-                case 0:
+                case NAME_BEGINS_WITH:
                     res = mathutil_strn_equal(s, rule->name, strlen(rule->name));
                     break;
-                case 1:
+                case NAME_IS:
                     res = mathutil_str_equal(s, rule->name);
                     break;
-                case 2: {
+                case NAME_ENDS_WITH: {
                     s32 len = strlen(rule->name);
                     if (len > slen) {
                         res = 0;
@@ -2149,13 +2149,13 @@ void background_for_each_named_object(CourseObject *objects, s32 object_count, B
         while (rule->name != NULL) {
             s32 ok;
             switch (rule->type) {
-            case 0:
+            case NAME_BEGINS_WITH:
                 ok = mathutil_strn_equal(name, rule->name, strlen(rule->name));
                 break;
-            case 1:
+            case NAME_IS:
                 ok = mathutil_str_equal(name, rule->name);
                 break;
-            case 2: {
+            case NAME_ENDS_WITH: {
                 s32 l = strlen(rule->name);
                 if (l > len) {
                     ok = 0;

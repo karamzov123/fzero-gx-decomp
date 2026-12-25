@@ -790,6 +790,20 @@ s32 bg_aur_register_model(s32 kind, AvModelEntry *entry) {
     return 1;
 }
 
+
+/* the objects by name: indices into background_ele_entry_rules (background.c) */
+enum {
+    AUR_ENTRY_PATLAMP_A,
+    AUR_ENTRY_PATLAMP_B,
+    AUR_ENTRY_PATLAMP_C,
+    AUR_ENTRY_PATLAMP_D,
+    AUR_ENTRY_ELV_TOP,
+    AUR_ENTRY_ELV_COLONY,
+    AUR_ENTRY_ELV_TOWERBASE01_A_LOD,
+    AUR_ENTRY_ELV_CARGO01_A_LOD,
+    AUR_ENTRY_ELV_BOX01_A_LOD
+};
+
 s32 bg_aur_register_entry(s32 type, CourseObject *obj) {
     BgAurWork *work;
     BgAurElev *elev;
@@ -799,7 +813,7 @@ s32 bg_aur_register_entry(s32 type, CourseObject *obj) {
     }
     work = current_background.work;
     switch (type) {
-    case 0:
+    case AUR_ENTRY_PATLAMP_A:
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_BLUE;
         work->spots.lights[work->spots.count].object = obj;
@@ -808,7 +822,7 @@ s32 bg_aur_register_entry(s32 type, CourseObject *obj) {
             OSPanic("bg_aur.c", 0x542, "SPOT LIGHT OVER!");
         }
         break;
-    case 1:
+    case AUR_ENTRY_PATLAMP_B:
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_RED;
         work->spots.lights[work->spots.count].object = obj;
@@ -817,7 +831,7 @@ s32 bg_aur_register_entry(s32 type, CourseObject *obj) {
             OSPanic("bg_aur.c", 0x549, "SPOT LIGHT OVER!");
         }
         break;
-    case 2:
+    case AUR_ENTRY_PATLAMP_C:
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_BLUE;
         work->spots.lights[work->spots.count].flags |= SPOT_NO_FADE;
@@ -827,7 +841,7 @@ s32 bg_aur_register_entry(s32 type, CourseObject *obj) {
             OSPanic("bg_aur.c", 0x551, "SPOT LIGHT OVER!");
         }
         break;
-    case 3:
+    case AUR_ENTRY_PATLAMP_D:
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_RED;
         work->spots.lights[work->spots.count].flags |= SPOT_NO_FADE;
@@ -837,21 +851,21 @@ s32 bg_aur_register_entry(s32 type, CourseObject *obj) {
             OSPanic("bg_aur.c", 0x559, "SPOT LIGHT OVER!");
         }
         break;
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
+    case AUR_ENTRY_ELV_TOP:
+    case AUR_ENTRY_ELV_COLONY:
+    case AUR_ENTRY_ELV_TOWERBASE01_A_LOD:
+    case AUR_ENTRY_ELV_CARGO01_A_LOD:
+    case AUR_ENTRY_ELV_BOX01_A_LOD:
         elev = &work->elevs[work->elev_count];
         obj->matrix = 0;
         elev->obj = obj;
-        if (type == 4 || type == 5) {
+        if (type == AUR_ENTRY_ELV_TOP || type == AUR_ENTRY_ELV_COLONY) {
             elev->is_top_or_colony = 1;
-        } else if (type == 6) {
+        } else if (type == AUR_ENTRY_ELV_TOWERBASE01_A_LOD) {
             elev->is_tower_base = 1;
-        } else if (type == 7) {
+        } else if (type == AUR_ENTRY_ELV_CARGO01_A_LOD) {
             elev->is_cargo = 1;
-        } else if (type == 8) {
+        } else if (type == AUR_ENTRY_ELV_BOX01_A_LOD) {
             elev->is_box = 1;
         }
         if (work->setup == 0) {

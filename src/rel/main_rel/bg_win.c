@@ -19,18 +19,33 @@
 
 BgWinStrings bg_win_strings;
 
+/* the objects by name: indices into background_win_gx_entry_rules (background.c) */
+enum {
+    WIN_ENTRY_CARDISP,
+    WIN_ENTRY_GALDISP,
+    WIN_ENTRY_WINNER01,
+    WIN_ENTRY_WINNER02,
+    WIN_ENTRY_WINNER03,
+    WIN_ENTRY_WINNER04,
+    WIN_ENTRY_HYOUSYOUSPOT,
+    WIN_ENTRY_HYOUSYOU,
+    WIN_ENTRY_MUT_GROUND,
+    WIN_ENTRY_MUT_STARS,
+    WIN_ENTRY_MUT_CITY_LIGHTS
+};
+
 s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {
     BgWinGxWork *obj;
 
     obj = current_background.work;
     switch (kind) {
-    case 0:
+    case WIN_ENTRY_CARDISP:
         obj->positions[WIN_POS_UNREAD] = entry->pos;
         break;
-    case 1:
+    case WIN_ENTRY_GALDISP:
         obj->positions[WIN_POS_OTHER_ROBS] = entry->pos;
         break;
-    case 2:
+    case WIN_ENTRY_WINNER01:
         entry->matrix = 0;
         obj->positions[WIN_POS_FIRST_PLACE] = entry->pos;
         obj->place_objects[0] = entry;
@@ -39,7 +54,7 @@ s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {
         }
         obj->podium_count++;
         break;
-    case 3:
+    case WIN_ENTRY_WINNER02:
         entry->matrix = 0;
         obj->positions[WIN_POS_SECOND_PLACE] = entry->pos;
         obj->place_objects[1] = entry;
@@ -48,7 +63,7 @@ s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {
         }
         obj->podium_count++;
         break;
-    case 4:
+    case WIN_ENTRY_WINNER03:
         entry->matrix = 0;
         obj->positions[WIN_POS_THIRD_PLACE] = entry->pos;
         obj->place_objects[2] = entry;
@@ -57,7 +72,7 @@ s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {
         }
         obj->podium_count++;
         break;
-    case 5:
+    case WIN_ENTRY_WINNER04:
         entry->matrix = 0;
         obj->place_objects[3] = entry;
         if (obj->podium_count < 20) {
@@ -65,20 +80,20 @@ s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {
         }
         obj->podium_count++;
         break;
-    case 6:
+    case WIN_ENTRY_HYOUSYOUSPOT:
         if (obj->podium_spot_count < 5) {
             obj->podium_spot_objects[obj->podium_spot_count] = entry;
         }
         obj->podium_spot_count++;
-    case 7:
+    case WIN_ENTRY_HYOUSYOU:
         if (obj->podium_count < 20) {
             obj->podium_objects[obj->podium_count] = entry;
         }
         obj->podium_count++;
         break;
-    case 8:
-    case 9:
-    case 10:
+    case WIN_ENTRY_MUT_GROUND:
+    case WIN_ENTRY_MUT_STARS:
+    case WIN_ENTRY_MUT_CITY_LIGHTS:
         if (obj->ground_count < 20) {
             obj->ground_objects[obj->ground_count] = entry;
         }

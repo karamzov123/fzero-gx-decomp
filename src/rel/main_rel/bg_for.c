@@ -14,14 +14,23 @@
 
 FixCamera fix_camera_pose;
 
+/* the objects by name: indices into background_for_entry_rules (background.c) */
+enum {
+    FOR_ENTRY_FOR_SUN,
+    FOR_ENTRY_PATLAMP_A,
+    FOR_ENTRY_PATLAMP_B,
+    FOR_ENTRY_PATLAMP_C,
+    FOR_ENTRY_PATLAMP_D
+};
+
 s32 bg_for_register_entry(s32 type, CourseObject *data) {
     BgForWork *work = current_background.work;
 
     switch (type) {
-    case 0:
+    case FOR_ENTRY_FOR_SUN:
         work->flare.object = data;
         break;
-    case 1:
+    case FOR_ENTRY_PATLAMP_A:
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_BLUE;
         work->spots.lights[work->spots.count].object = data;
@@ -30,7 +39,7 @@ s32 bg_for_register_entry(s32 type, CourseObject *data) {
             OSPanic("bg_for.c", 0x21D, "SPOT LIGHT OVER!");
         }
         break;
-    case 2:
+    case FOR_ENTRY_PATLAMP_B:
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_RED;
         work->spots.lights[work->spots.count].object = data;
@@ -39,7 +48,7 @@ s32 bg_for_register_entry(s32 type, CourseObject *data) {
             OSPanic("bg_for.c", 0x224, "SPOT LIGHT OVER!");
         }
         break;
-    case 3:
+    case FOR_ENTRY_PATLAMP_C:
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_BLUE;
         work->spots.lights[work->spots.count].flags |= SPOT_NO_FADE;
@@ -49,7 +58,7 @@ s32 bg_for_register_entry(s32 type, CourseObject *data) {
             OSPanic("bg_for.c", 0x22C, "SPOT LIGHT OVER!");
         }
         break;
-    case 4:
+    case FOR_ENTRY_PATLAMP_D:
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_RED;
         work->spots.lights[work->spots.count].flags |= SPOT_NO_FADE;

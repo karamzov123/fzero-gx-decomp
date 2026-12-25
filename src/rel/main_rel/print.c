@@ -140,13 +140,15 @@ void debug_print_set_color_code(u8 value) {
     debug_print_entry.color_code = value;
 }
 
+#define DEBUG_PRINT_IN_PIXELS 0x2 /* x and y are pixels, otherwise character cells */
+
 void debug_print_set_pos_in_cells(u32 col, u32 row) {
     u8 flags;
     flags = (*(&debug_print_entry)).flags;
     (*(&debug_print_entry)).x = col;
     (*(&debug_print_entry)).y = row;
     (*(&debug_print_entry)).cursor_x = 0;
-    (*(&debug_print_entry)).flags = flags & 0xFFFFFFFD;
+    (*(&debug_print_entry)).flags = flags & ~DEBUG_PRINT_IN_PIXELS;
 }
 
 // Set the two values and mark the shared state as ready.
@@ -157,7 +159,7 @@ void debug_print_set_pos(u16 x, u16 y) {
     debug_print_entry.x = x;
     debug_print_entry.y = y;
     debug_print_entry.cursor_x = 0;
-    debug_print_entry.flags |= 2;
+    debug_print_entry.flags |= DEBUG_PRINT_IN_PIXELS;
 }
 
 

@@ -1204,33 +1204,33 @@ static inline BOOL is_time_attack_result(s32 list_kind) {
     return r;
 }
 
-static inline BOOL in_4_5_9(s32 list_kind) {
+static inline BOOL is_times_list(s32 list_kind) {
     BOOL r = TRUE;
-    if (!is_time_attack_result(list_kind) && list_kind != 9) r = FALSE;
+    if (!is_time_attack_result(list_kind) && list_kind != RESULT_LIST_UNUSED_TIMES) r = FALSE;
     return r;
 }
 
-static inline BOOL in_4_5_9_10(s32 list_kind) {
+static inline BOOL is_times_or_title_list(s32 list_kind) {
     BOOL r = TRUE;
-    if (!in_4_5_9(list_kind) && list_kind != RESULT_LIST_TITLE_RANKING) r = FALSE;
+    if (!is_times_list(list_kind) && list_kind != RESULT_LIST_TITLE_RANKING) r = FALSE;
     return r;
 }
 
 static inline BOOL is_time_attack_list(s32 list_kind) {
     BOOL r = TRUE;
-    if (!in_4_5_9_10(list_kind) && list_kind != RESULT_LIST_RECORDS) r = FALSE;
+    if (!is_times_or_title_list(list_kind) && list_kind != RESULT_LIST_RECORDS) r = FALSE;
     return r;
 }
 
-static inline BOOL in_8_9(s32 list_kind) {
+static inline BOOL is_unused_list(s32 list_kind) {
     BOOL r = TRUE;
-    if (!((u32)(list_kind - 8) <= 1)) r = FALSE;
+    if (!((u32)(list_kind - RESULT_LIST_UNUSED_RACE) <= 1)) r = FALSE;
     return r;
 }
 
-static inline BOOL in_8_9_10(s32 list_kind) {
+static inline BOOL is_unused_or_title_list(s32 list_kind) {
     BOOL r = TRUE;
-    if (!in_8_9(list_kind) && list_kind != RESULT_LIST_TITLE_RANKING) r = FALSE;
+    if (!is_unused_list(list_kind) && list_kind != RESULT_LIST_TITLE_RANKING) r = FALSE;
     return r;
 }
 
@@ -1242,7 +1242,7 @@ static inline BOOL is_grand_prix_list(s32 list_kind) {
 
 static inline BOOL is_race_result_list(s32 list_kind) {
     BOOL r = FALSE;
-    if (list_kind == RESULT_LIST_RACE || list_kind == RESULT_LIST_VS_RACE || list_kind == 8 || list_kind == RESULT_LIST_PRACTICE) r = TRUE;
+    if (list_kind == RESULT_LIST_RACE || list_kind == RESULT_LIST_VS_RACE || list_kind == RESULT_LIST_UNUSED_RACE || list_kind == RESULT_LIST_PRACTICE) r = TRUE;
     return r;
 }
 
@@ -1299,7 +1299,7 @@ void result_draw_list(s32 list_kind, u8 *course) {
         row->rows_below = 1;
         row->up_arrow_offset = -2;
         row->down_arrow_offset = -4;
-    } else if (in_8_9_10(list_kind)) {
+    } else if (is_unused_or_title_list(list_kind)) {
         row->top = 0x68;
         row->row_height = 0x41;
         row->rows_above = 1;
@@ -1343,7 +1343,7 @@ void result_draw_list(s32 list_kind, u8 *course) {
             row->body = entry->body;
             row->cockpit = entry->cockpit;
             row->booster = entry->booster;
-        } else if (in_8_9_10(list_kind)) {
+        } else if (is_unused_or_title_list(list_kind)) {
             if (!in_range(row, game_race_state.racer_count - 1)) {
                 continue;
             }
@@ -1459,7 +1459,7 @@ void result_draw_list_header(s32 list_kind, const ResultRow *row) {
     s16 index;
     FontDrawPacket packet;
 
-    if (in_8_9_10(list_kind)) {
+    if (is_unused_or_title_list(list_kind)) {
         width = 0;
         font_reset();
         font_enable_flags(FONT_PROPORTIONAL);
@@ -1632,7 +1632,7 @@ void result_draw_title(s32 list_kind, u32 index) {
 /* fzgx:begin result_draw_row_background */
 /* one results row (layout shared with result_draw_list's ResultRow) */
 
-static inline BOOL in_1_3(s32 list_kind) {
+static inline BOOL is_total_list(s32 list_kind) {
     BOOL r = FALSE;
     if (list_kind == RESULT_LIST_GP_TOTAL || list_kind == RESULT_LIST_VS_TOTAL) {
         r = TRUE;
@@ -1678,7 +1678,7 @@ void result_draw_row_background(s32 list_kind, const ResultRow *row) {
     packet.z = 50.0f;
     for (j = 3; j < 10; j++) {
         packet.x = 50 + row->x_offset + j * 20 + row->detail_slide_x;
-        if (j == 9 && in_1_3(list_kind)) {
+        if (j == 9 && is_total_list(list_kind)) {
             sub = packet;
             sprite_set_image_rect(&sub, packet.image, 0, 0, 10, 48);
             SprToBuf(&sub);
@@ -1764,7 +1764,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
     x = (obj->x_offset + 0x78) + obj->monitor_slide_x;
     y = obj->draw_y + 0x17;
 
-    if (in_8_9_10(list_kind) || is_time_attack_list(list_kind)) {
+    if (is_unused_or_title_list(list_kind) || is_time_attack_list(list_kind)) {
         packet = obj->packet[2];
         packet.image = BMP_RES_MONITOR_L;
         packet.x = x;
@@ -1837,13 +1837,13 @@ void result_draw_row_player_icon(s32 list_kind, const ResultRow *row) {
     FontDrawPacket packet;
     s32 show;
     show = FALSE;
-    if (list_kind == 8 || list_kind == RESULT_LIST_VS_RACE || list_kind == RESULT_LIST_VS_TOTAL) {
+    if (list_kind == RESULT_LIST_UNUSED_RACE || list_kind == RESULT_LIST_VS_RACE || list_kind == RESULT_LIST_VS_TOTAL) {
         show = TRUE;
     }
     if (!show) {
         return;
     }
-    if (in_8_9_10(list_kind)) {
+    if (is_unused_or_title_list(list_kind)) {
         return;
     }
     packet = row->packet[2];
@@ -1917,7 +1917,7 @@ void result_draw_row_car_name(s32 list_kind, ResultRow *entry) {
 
     x = entry->detail_slide_x + 160;
     y = entry->draw_y + 37;
-    if (in_8_9_10(list_kind) || is_time_attack_list(list_kind)) {
+    if (is_unused_or_title_list(list_kind) || is_time_attack_list(list_kind)) {
         s32 packetIY, packetIX;
         ImageId packetImage;
         packet = entry->packet[1];
@@ -2106,7 +2106,7 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
         font_set_type(FONT_RES_NAME_ASC);
         font_enable_flags(FONT_PROPORTIONAL);
         font_set_vertex_callback(result_set_right_scissor_skew);
-        if (in_8_9_10(list_kind) || is_time_attack_list(list_kind)) {
+        if (is_unused_or_title_list(list_kind) || is_time_attack_list(list_kind)) {
             font_set_pos((row->x_offset + 166 + row->detail_slide_x), (row->draw_y + 11));
         } else if (is_grand_prix_list(list_kind)) {
             font_set_pos((row->x_offset + 150 + row->detail_slide_x), (row->draw_y + 13));
@@ -2146,9 +2146,9 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
 /* fzgx:end result_draw_row_name */
 
 /* fzgx:begin result_draw_row_race_points */
-static inline BOOL in_2_3_8(s32 list_kind) {
+static inline BOOL is_versus_list(s32 list_kind) {
     BOOL r = FALSE;
-    if (list_kind == 8 || list_kind == RESULT_LIST_VS_RACE || list_kind == RESULT_LIST_VS_TOTAL) {
+    if (list_kind == RESULT_LIST_UNUSED_RACE || list_kind == RESULT_LIST_VS_RACE || list_kind == RESULT_LIST_VS_TOTAL) {
         r = TRUE;
     }
     return r;
@@ -2162,10 +2162,10 @@ void result_draw_row_race_points(s32 list_kind, ResultRow *obj) {
     FontDrawPacket packet;
     char buf[0x100];
 
-    if (!in_2_3_8(list_kind) && !is_grand_prix_list(list_kind)) {
+    if (!is_versus_list(list_kind) && !is_grand_prix_list(list_kind)) {
         return;
     }
-    if (!in_1_3(list_kind)) {
+    if (!is_total_list(list_kind)) {
         return;
     }
     if (obj->place == 0xFF) {
@@ -2188,7 +2188,7 @@ void result_draw_row_race_points(s32 list_kind, ResultRow *obj) {
     } else {
         value = obj->race_points[0];
     }
-    if (in_2_3_8(list_kind)) {
+    if (is_versus_list(list_kind)) {
         sprintf(buf, "%02d", CLAMP_LOW_FIRST(value, 0, 99));
     } else {
         sprintf(buf, "%03d", CLAMP_LOW_FIRST(value, 0, 999));
@@ -2253,7 +2253,7 @@ void result_draw_row_value(s32 list_kind, const ResultRow *row) {
     SprToBuf(&packet);
     x = list_kind == RESULT_LIST_VS_TOTAL ? 445 : 455;
     y = row->draw_y + 12;
-    if (!in_1_3(list_kind) && row->place == 0xFF) {
+    if (!is_total_list(list_kind) && row->place == 0xFF) {
         font_reset();
         font_set_type(FONT_RES_NAME_ASC);
         font_enable_flags(FONT_PROPORTIONAL);
@@ -2263,7 +2263,7 @@ void result_draw_row_value(s32 list_kind, const ResultRow *row) {
         font_set_scale(0.8f, 1.0f);
         font_set_spacing(-1.0f, 0.0f);
         font_print("RUNNING");
-    } else if (!in_1_3(list_kind) && row->place == 0xFE) {
+    } else if (!is_total_list(list_kind) && row->place == 0xFE) {
         font_reset();
         font_set_type(FONT_RES_NAME_ASC);
         font_enable_flags(FONT_PROPORTIONAL);

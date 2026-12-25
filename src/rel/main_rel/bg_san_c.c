@@ -503,11 +503,16 @@ s32 bg_por_register_model(s32 kind, AvModelEntry *entry) {
     return 0;
 }
 
+/* the objects by name: indices into background_por_entry_rules (background.c) */
+enum {
+    POR_ENTRY_S_SHIP
+};
+
 s32 bg_por_register_entry(s32 kind, CourseObject *source) {
     BgPorWork *work = current_background.work;
 
     switch (kind) {
-    case 0:
+    case POR_ENTRY_S_SHIP:
         if (work->ship_count < 20) {
             work->ships[work->ship_count].ship = source;
             work->ship_count++;

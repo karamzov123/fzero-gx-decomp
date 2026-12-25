@@ -4323,7 +4323,7 @@ static void profile_setup_ending_movie(struct ProfileState *state) {
     movie_display.width = 640;
     movie_display.height = 336;
     movie_display.skip_mask = MOVIE_SKIP_A | MOVIE_SKIP_B | MOVIE_SKIP_START;
-    movie_display.kind = 0;
+    movie_display.kind = MOVIE_KIND_MOVIE;
     movie_display.x = 0;
     movie_display.y = 0;
     movie_display.scale_x = 1.0f;

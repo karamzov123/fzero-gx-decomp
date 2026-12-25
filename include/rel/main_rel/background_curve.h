@@ -5,8 +5,14 @@
 
 /* Animation curves: a list of keys in time order (background_b.c, background_c.c). */
 
+/* BackgroundCurveKey.type: how the curve goes on to the next key; any other value is a Hermite curve */
+enum {
+    BG_KEY_CONSTANT,
+    BG_KEY_LINEAR
+};
+
 typedef struct {
-    s32 type; /* 0: constant, 1: linear, otherwise Hermite */
+    s32 type;
     f32 time;
     f32 value;
     f32 tanIn;

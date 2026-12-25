@@ -10,6 +10,13 @@
 #define MOVIE_SKIP_B 0x2
 #define MOVIE_SKIP_START 0x4
 
+/* MovieDisplay.kind */
+enum {
+    MOVIE_KIND_MOVIE,
+    MOVIE_KIND_CREDITS,      /* the lines of the credits tests */
+    MOVIE_KIND_STAFF_ROLL    /* the story movies in a small window beside the staff roll */
+};
+
 typedef struct MovieDisplay {
     /* +0x00 */ s8 language;   /* subtitle language, -1 for none */
     /* +0x01 */ s8 furigana;

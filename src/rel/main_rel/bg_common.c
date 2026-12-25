@@ -231,14 +231,14 @@ void spot_light_update_rot(SpotLight *light, u32 view_count_mask) {
 static char *bg_common_replay_event_names[8] = REPLAY_EVENT_NAMES;
 u32 bg_common_unread_three[2] = {3, 0};
 BackgroundNameRule bg_common_object_rules[8] __attribute__((aligned(4))) = {
-    { 2, "_NOISE" },
-    { 0, "GATEWAKU01" },
-    { 0, "GATEWAKU02" },
-    { 0, "GATEPANEL01" },
-    { 0, "GATEPANEL02" },
-    { 0, "FLAG" },
-    { 0, "REPAIRPOINT" },
-    { 3, 0 }
+    {NAME_ENDS_WITH, "_NOISE" },
+    {NAME_BEGINS_WITH, "GATEWAKU01" },
+    {NAME_BEGINS_WITH, "GATEWAKU02" },
+    {NAME_BEGINS_WITH, "GATEPANEL01" },
+    {NAME_BEGINS_WITH, "GATEPANEL02" },
+    {NAME_BEGINS_WITH, "FLAG" },
+    {NAME_BEGINS_WITH, "REPAIRPOINT" },
+    {NAME_RULES_END, 0 }
 };
 void *starter_compo_images[0x2] __attribute__((aligned(4))) = {
     0x00000000U, 0x00000000U
@@ -1633,26 +1633,37 @@ void starter_compo_read_done_callback(uintptr_t request) {
     OSResumeThread(&starter_compo_thread);
 }
 
+/* the objects by name: indices into bg_common_object_rules */
+enum {
+    COMMON_ENTRY_NOISE,
+    COMMON_ENTRY_GATEWAKU01,
+    COMMON_ENTRY_GATEWAKU02,
+    COMMON_ENTRY_GATEPANEL01,
+    COMMON_ENTRY_GATEPANEL02,
+    COMMON_ENTRY_FLAG,
+    COMMON_ENTRY_REPAIRPOINT
+};
+
 s32 bg_common_register_entry(s32 rule, CourseObject *object) {
     u32 *counter;
     CourseObject *entry;
 
     switch (rule) {
-    case 0:
+    case COMMON_ENTRY_NOISE:
         object->flags |= OBJECT_LIGHT(2);
         break;
-    case 1:
+    case COMMON_ENTRY_GATEWAKU01:
         start_gate_state.frame_object = object;
         break;
-    case 3:
+    case COMMON_ENTRY_GATEPANEL01:
         start_gate_state.panel1_object = object;
         break;
-    case 4:
+    case COMMON_ENTRY_GATEPANEL02:
         start_gate_state.panel2_object = object;
         object->matrix = 0;
         object->flags &= ~OBJECT_HIDDEN;
         break;
-    case 5:
+    case COMMON_ENTRY_FLAG:
         counter = &bg_common_marker_object_ids[0];
         entry = stcoli_data->objects;
         *counter = 0;
@@ -1661,7 +1672,7 @@ s32 bg_common_register_entry(s32 rule, CourseObject *object) {
             *counter = *counter + 1;
         }
         break;
-    case 6:
+    case COMMON_ENTRY_REPAIRPOINT:
         counter = &bg_common_marker_object_ids[1];
         entry = stcoli_data->objects;
         *counter = 0;

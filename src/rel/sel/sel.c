@@ -3420,13 +3420,13 @@ void sel_magcard_data_init(void) {
             mask = 1U << 31;
             break;
         case 1:
-            mask = 0x40000000;
+            mask = ROB_COLOR_MASK(1);
             break;
         case 2:
-            mask = 0x20000000;
+            mask = ROB_COLOR_MASK(2);
             break;
         case 3:
-            mask = 0x10000000;
+            mask = ROB_COLOR_MASK(3);
             break;
         default:
             mask = 1U << 31;

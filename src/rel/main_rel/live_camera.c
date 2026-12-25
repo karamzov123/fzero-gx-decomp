@@ -1728,7 +1728,7 @@ void live_camera_pick_next_shot(LiveCamera *camera) {
     s32 car_rnd;
     mode_or_shot = camera->mode;
     if (mode_or_shot == 1 && (camera->flags & LIVE_CAMERA_LISTED_COURSE) != 0) {
-        mode_or_shot = 4;
+        mode_or_shot = LIVE_SHOT_COURSE;
         camera->next_shot = mode_or_shot;
         timer = camera->timer;
         if (timer > 210.0) {

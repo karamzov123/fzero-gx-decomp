@@ -21,6 +21,21 @@
 
 
 
+/* the objects by name: indices into background_lig_entry_rules (background.c) */
+enum {
+    LIG_ENTRY_PATLAMP_A,
+    LIG_ENTRY_PATLAMP_B,
+    LIG_ENTRY_PATLAMP_C,
+    LIG_ENTRY_PATLAMP_D,
+    LIG_ENTRY_BNS_SKY_KUMO,
+    LIG_ENTRY_LIG_GROUND_A,
+    LIG_ENTRY_C08_RAINROAD,
+    LIG_ENTRY_C09_RAINROAD,
+    LIG_ENTRY_C23_RAINROAD,
+    LIG_ENTRY_C34_RAINROAD,
+    LIG_ENTRY_REPAIRPOINT
+};
+
 s32 bg_lig_register_entry(s32 rule, CourseObject *object) {
     BgLigWork *work;
     RainRippleWork *ripples;
@@ -30,7 +45,7 @@ s32 bg_lig_register_entry(s32 rule, CourseObject *object) {
     ripples = &work->ripples;
 
     switch (rule) {
-    case 0:
+    case LIG_ENTRY_PATLAMP_A:
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_BLUE;
         work->spots.lights[work->spots.count].object = object;
@@ -39,7 +54,7 @@ s32 bg_lig_register_entry(s32 rule, CourseObject *object) {
             OSPanic("bg_lig.c", 0x577, "SPOT LIGHT OVER!");
         }
         break;
-    case 1:
+    case LIG_ENTRY_PATLAMP_B:
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_RED;
         work->spots.lights[work->spots.count].object = object;
@@ -48,7 +63,7 @@ s32 bg_lig_register_entry(s32 rule, CourseObject *object) {
             OSPanic("bg_lig.c", 0x57e, "SPOT LIGHT OVER!");
         }
         break;
-    case 2:
+    case LIG_ENTRY_PATLAMP_C:
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_BLUE;
         work->spots.lights[work->spots.count].flags |= SPOT_NO_FADE;
@@ -58,7 +73,7 @@ s32 bg_lig_register_entry(s32 rule, CourseObject *object) {
             OSPanic("bg_lig.c", 0x586, "SPOT LIGHT OVER!");
         }
         break;
-    case 3:
+    case LIG_ENTRY_PATLAMP_D:
         work->spots.lights[work->spots.count].flags |= SPOT_ON_OBJECT;
         work->spots.lights[work->spots.count].flags |= SPOT_RED;
         work->spots.lights[work->spots.count].flags |= SPOT_NO_FADE;
@@ -68,10 +83,10 @@ s32 bg_lig_register_entry(s32 rule, CourseObject *object) {
             OSPanic("bg_lig.c", 0x58e, "SPOT LIGHT OVER!");
         }
         break;
-    case 5:
+    case LIG_ENTRY_LIG_GROUND_A:
         object->flags |= OBJECT_ADD_COLOR;
         break;
-    case 6:
+    case LIG_ENTRY_C08_RAINROAD:
         if ((s32)camera_get_view_count() <= 2) {
             object->flags |= OBJECT_LIGHT(0);
             ripples->scale_s = 0x1b;
@@ -80,9 +95,9 @@ s32 bg_lig_register_entry(s32 rule, CourseObject *object) {
             object->flags &= ~OBJECT_LIGHT(0);
         }
         break;
-    case 7:
-    case 8:
-    case 9:
+    case LIG_ENTRY_C09_RAINROAD:
+    case LIG_ENTRY_C23_RAINROAD:
+    case LIG_ENTRY_C34_RAINROAD:
         if ((s32)camera_get_view_count() <= 2) {
             object->flags |= OBJECT_LIGHT(0);
             ripples->scale_s = 0x18;
@@ -91,7 +106,7 @@ s32 bg_lig_register_entry(s32 rule, CourseObject *object) {
             object->flags &= ~OBJECT_LIGHT(0);
         }
         break;
-    case 10:
+    case LIG_ENTRY_REPAIRPOINT:
         scan = stcoli_data->objects;
         work->object_index = 0;
         while (scan != object) {

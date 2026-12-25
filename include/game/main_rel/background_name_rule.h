@@ -3,6 +3,12 @@
 
 #include "types.h"
 
+/* BackgroundNameRule.type */
+#define NAME_BEGINS_WITH 0
+#define NAME_IS 1
+#define NAME_ENDS_WITH 2
+#define NAME_RULES_END 3
+
 /* Which course objects a background handler takes: how the name is compared, and the name. */
 typedef struct BackgroundNameRule {
     s32 type;

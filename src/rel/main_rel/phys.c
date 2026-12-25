@@ -156,6 +156,12 @@ PhysObj *phys_coin_objs = NULL;
 s16 phys_coin_count = 0;
 PhysObj *phys_etank_objs = NULL;
 s16 phys_etank_count = 0;
+/* phys_test_cannon_state */
+enum {
+    TEST_CANNON_HOLDS, /* the object waits at the cannon */
+    TEST_CANNON_FIRES,
+    TEST_CANNON_FIRED
+};
 s16 phys_test_cannon_state;
 Vec3 phys_test_floor_normal;
 Vec3 phys_test_cannon_pos;
@@ -1374,6 +1380,7 @@ s32 phys_collide_stage(PhysObj *obj) {
         if (obj->sects[0] >= 0 &&
             coli_sweep_course(&cur, &prev, &t, &hit_normal, COLI_WALLS | COLI_ROAD, &obj->sects[0],
                        stcoli_data->segments[obj->sects[0]].checkpoint_count, 0, 0, 0) != 0) {
+            /* never true: this hit holds ROAD_* flags, so a sphere does not bounce off the road or its walls */
             if ((coli_state->hits[3].flags & COLI_WALLS) != 0) {
                 phys_bounce_obj(obj, &hit_normal, 0.05f * obj->restitution);
             }
@@ -3068,8 +3075,8 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
                 phys_reset_obj(reset_obj, (u8 *)"Favpwr");
                 reset_obj->flags |= PHYS_NOGRAVITY;
                 phys_test_place_obj_in_grid(reset_obj, 3.0f * (reset_obj->radius * reset_obj->scale.x), 5);
-                if (phys_test_cannon_state != 0) {
-                    phys_test_cannon_state = 0;
+                if (phys_test_cannon_state != TEST_CANNON_HOLDS) {
+                    phys_test_cannon_state = TEST_CANNON_HOLDS;
                 }
             }
         }
@@ -3085,13 +3092,13 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
         phys_advance(mover);
     }
 
-    if (phys_test_cannon_state == 0) {
+    if (phys_test_cannon_state == TEST_CANNON_HOLDS) {
         phys_set_obj_vel(objs, 0);
         phys_set_obj_pos(objs, &phys_test_cannon_pos);
-    } else if (phys_test_cannon_state == 1) {
+    } else if (phys_test_cannon_state == TEST_CANNON_FIRES) {
         mathutil_vec_set_len(-phys_test_launch_speed, &phys_test_cannon_pos, &phys_test_launch_vel);
         phys_set_obj_vel(objs, &phys_test_launch_vel);
-        phys_test_cannon_state = 2;
+        phys_test_cannon_state = TEST_CANNON_FIRED;
     }
 
     for (collider = objs, i = 0; i < count; collider++, i++) {
@@ -3378,7 +3385,7 @@ void phys_test_draw(void) {
         GXColor *color;
         mathutil_mtxA_from_mtxB();
         color = &red_color;
-        if (phys_test_cannon_state == 2) {
+        if (phys_test_cannon_state == TEST_CANNON_FIRED) {
             color = &cyan_color;
         }
         {
@@ -3455,10 +3462,10 @@ void phys_test_calc(void) {
         mathutil_mtxA_tf_point(&offset, &phys_test_cannon_pos);
     }
     if (PAD_BIT(pad_buttons[1].pressed.buttons, PAD_A)) {
-        phys_test_cannon_state = 1;
+        phys_test_cannon_state = TEST_CANNON_FIRES;
     }
     if (PAD_BIT(pad_buttons[1].pressed.buttons, PAD_B)) {
-        phys_test_cannon_state = 0;
+        phys_test_cannon_state = TEST_CANNON_HOLDS;
     }
     if (PAD_BIT(pad_buttons[1].held.analog, PAD_TRIGGER_R)) {
         phys_test_launch_speed += 0.1f;

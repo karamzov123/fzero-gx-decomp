@@ -181,12 +181,6 @@ static s16 sPosX;           /* 0x4E */
 static s16 sPosY;           /* 0x50 */
 static f32 sScaleX;         /* 0x54 */
 static f32 sScaleY;         /* 0x58 */
-/* sKind */
-enum {
-    MOVIE_KIND_MOVIE,
-    MOVIE_KIND_CREDITS,      /* the lines of the credits tests */
-    MOVIE_KIND_STAFF_ROLL    /* the story movies in a small window beside the staff roll */
-};
 static s8 sKind;            /* 0x5C */
 static s8 sLanguage;        /* 0x5D */
 static s8 sFurigana;        /* 0x5E */

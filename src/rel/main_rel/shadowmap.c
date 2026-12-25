@@ -126,14 +126,14 @@ void shadowmap_render(ShadowMap *map) {
     target = map->target;
     flag = (map->flags >> 1) & 1;
 
-    if (!(flag != 0 || (flag == 0 && (map->state & 1) == 0))) {
+    if (!(flag != 0 || (flag == 0 && (map->state & SHADOW_DRAWN_ONCE) == 0))) {
         return;
     }
-    map->state &= ~3;
+    map->state &= ~(SHADOW_DRAWN_ONCE | SHADOW_DRAWN_ALWAYS);
     if (flag) {
-        map->state |= 2;
+        map->state |= SHADOW_DRAWN_ALWAYS;
     } else {
-        map->state |= 1;
+        map->state |= SHADOW_DRAWN_ONCE;
     }
 
     GXGetViewportv(viewport);

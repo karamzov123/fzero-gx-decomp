@@ -6167,7 +6167,7 @@ void title_movie_init(void) {
     movie_display.language = main_language;
     movie_display.furigana = 1;
     movie_display.background = 0;
-    movie_display.kind = 0;
+    movie_display.kind = MOVIE_KIND_MOVIE;
     movie_display.width = 640;
     movie_display.height = 336;
     movie_display.x = 0;

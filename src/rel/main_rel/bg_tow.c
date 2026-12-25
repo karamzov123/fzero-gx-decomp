@@ -296,11 +296,16 @@ void bg_tow_draw_search_parts(BgTowWork *work, const Vec3 *offset, void *rotatio
     }
 }
 
+/* the objects by name: indices into background_tow_model_rules (background.c) */
+enum {
+    TOW_MODEL_WINDOW01
+};
+
 s32 bg_tow_register_model(s32 kind, AvModelEntry *entry) {
     BgTowWork *work = current_background.work;
 
     switch (kind) {
-    case 0:
+    case TOW_MODEL_WINDOW01:
         work->model = entry->model;
         break;
     default:
@@ -310,12 +315,22 @@ s32 bg_tow_register_model(s32 kind, AvModelEntry *entry) {
     return 1;
 }
 
+/* the objects by name: indices into background_tow_entry_rules (background.c) */
+enum {
+    TOW_ENTRY_WINDOW01,
+    TOW_ENTRY_SEARCH01,
+    TOW_ENTRY_SEARCH_ARM01,
+    TOW_ENTRY_SEARCH_ARM02,
+    TOW_ENTRY_SCAMPOINT01,
+    TOW_ENTRY_FLASH01
+};
+
 s32 bg_tow_register_entry(s32 kind, CourseObject *obj) {
     BgTowWork *work = current_background.work;
     BgTowSearch *search;
 
     switch (kind) {
-    case 0:
+    case TOW_ENTRY_WINDOW01:
         obj->flags |= OBJECT_HIDDEN;
         work->windows[work->windowCount] = obj;
         work->window_tex_s[work->windowCount] = -0.95f + 0.981f * rand_unit();
@@ -332,17 +347,17 @@ s32 bg_tow_register_entry(s32 kind, CourseObject *obj) {
             OSPanic("bg_tow.c", 482, "WINDOW NUM OVER!");
         }
         break;
-    case 1:
+    case TOW_ENTRY_SEARCH01:
         obj->flags |= OBJECT_HIDDEN;
         work->search.main = obj;
         break;
-    case 2:
-    case 3:
-    case 5:
+    case TOW_ENTRY_SEARCH_ARM01:
+    case TOW_ENTRY_SEARCH_ARM02:
+    case TOW_ENTRY_FLASH01:
         search = &work->search;
         obj->flags |= OBJECT_HIDDEN;
         search->parts[search->partCount] = obj;
-        if (kind == 5) {
+        if (kind == TOW_ENTRY_FLASH01) {
             search->isFlash[search->partCount] = 1;
         } else {
             search->isFlash[search->partCount] = 0;
@@ -352,7 +367,7 @@ s32 bg_tow_register_entry(s32 kind, CourseObject *obj) {
             OSPanic("bg_tow.c", 510, "BG_TOW_SEARCH OTHER NUM OVER\n");
         }
         break;
-    case 4:
+    case TOW_ENTRY_SCAMPOINT01:
         search = &work->search;
         mathutil_mtxA_from_translate(&obj->pos);
         mathutil_mtxA_rotate_z(obj->rot_z);

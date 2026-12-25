@@ -790,24 +790,32 @@ void bg_san_draw_spot_lights(BgSanWork *work, u32 view_count_mask) {
     }
 }
 
+/* the objects by name: indices into background_san_model_rules (background.c) */
+enum {
+    SAN_MODEL_SAN_WAVE_PAT_M,
+    SAN_MODEL_SAN_WAVE_PAT_S,
+    SAN_MODEL_GOROFRAG_VTX,
+    SAN_MODEL_GOROFRAG2_VTX
+};
+
 s32 bg_san_register_model(s32 index, AvModelEntry *entry) {
     AvModel *data = entry->model;
     BgSanWork *state = current_background.work;
     void *value = data->textureObjects;
 
     switch (index) {
-    case 0:
+    case SAN_MODEL_SAN_WAVE_PAT_M:
         state->distort_texture = value;
         break;
-    case 1:
+    case SAN_MODEL_SAN_WAVE_PAT_S:
         state->unread_texture = value;
         break;
-    case 2:
+    case SAN_MODEL_GOROFRAG_VTX:
         if (state->flag_model_a == 0) {
             state->flag_model_a = data;
         }
         break;
-    case 3:
+    case SAN_MODEL_GOROFRAG2_VTX:
         if (state->flag_model_b == 0) {
             state->flag_model_b = data;
         }
@@ -817,11 +825,19 @@ s32 bg_san_register_model(s32 index, AvModelEntry *entry) {
     return 1;
 }
 
+/* the objects by name: indices into background_san_entry_rules (background.c) */
+enum {
+    SAN_ENTRY_PATLAMP_A,
+    SAN_ENTRY_PATLAMP_B,
+    SAN_ENTRY_PATLAMP_C,
+    SAN_ENTRY_PATLAMP_D
+};
+
 s32 bg_san_register_entry(s32 rule, CourseObject *object) {
     BgSanWork *base = current_background.work;
 
     switch (rule) {
-    case 0:
+    case SAN_ENTRY_PATLAMP_A:
         base->spots.lights[base->spots.count].flags |= SPOT_ON_OBJECT;
         base->spots.lights[base->spots.count].flags |= SPOT_BLUE;
         base->spots.lights[base->spots.count].object = object;
@@ -830,7 +846,7 @@ s32 bg_san_register_entry(s32 rule, CourseObject *object) {
             OSPanic("bg_san.c", 0x4E7, "SPOT LIGHT OVER!");
         }
         break;
-    case 1:
+    case SAN_ENTRY_PATLAMP_B:
         base->spots.lights[base->spots.count].flags |= SPOT_ON_OBJECT;
         base->spots.lights[base->spots.count].flags |= SPOT_RED;
         base->spots.lights[base->spots.count].object = object;
@@ -839,7 +855,7 @@ s32 bg_san_register_entry(s32 rule, CourseObject *object) {
             OSPanic("bg_san.c", 0x4EE, "SPOT LIGHT OVER!");
         }
         break;
-    case 2:
+    case SAN_ENTRY_PATLAMP_C:
         base->spots.lights[base->spots.count].flags |= SPOT_ON_OBJECT;
         base->spots.lights[base->spots.count].flags |= SPOT_BLUE;
         base->spots.lights[base->spots.count].flags |= SPOT_NO_FADE;
@@ -849,7 +865,7 @@ s32 bg_san_register_entry(s32 rule, CourseObject *object) {
             OSPanic("bg_san.c", 0x4F6, "SPOT LIGHT OVER!");
         }
         break;
-    case 3:
+    case SAN_ENTRY_PATLAMP_D:
         base->spots.lights[base->spots.count].flags |= SPOT_ON_OBJECT;
         base->spots.lights[base->spots.count].flags |= SPOT_RED;
         base->spots.lights[base->spots.count].flags |= SPOT_NO_FADE;
