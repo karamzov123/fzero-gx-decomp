@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "game/float_check.h"
 #include "rel/main_rel/coli_api.h"
@@ -1806,18 +1807,18 @@ void coli_apply_node_curves(CourseTrackNode *node, f32 *node_scale, CurveCache *
             c = node->rot.z;
         }
         if (0.0f != c) {
-            if (((s32)(182.04445f * c) & 0xFFFF) != 0) {
-                mathutil_mtxA_rotate_z((s16)(u16)(s32)(182.04445f * c));
+            if (((s32)(ANGLE_PER_DEGREE * c) & 0xFFFF) != 0) {
+                mathutil_mtxA_rotate_z((s16)(u16)(s32)(ANGLE_PER_DEGREE * c));
             }
         }
         if (0.0f != b) {
-            if (((s32)(182.04445f * b) & 0xFFFF) != 0) {
-                mathutil_mtxA_rotate_y((s16)(u16)(s32)(182.04445f * b));
+            if (((s32)(ANGLE_PER_DEGREE * b) & 0xFFFF) != 0) {
+                mathutil_mtxA_rotate_y((s16)(u16)(s32)(ANGLE_PER_DEGREE * b));
             }
         }
         if (0.0f != a) {
-            if (((s32)(182.04445f * a) & 0xFFFF) != 0) {
-                mathutil_mtxA_rotate_x((s16)(u16)(s32)(182.04445f * a));
+            if (((s32)(ANGLE_PER_DEGREE * a) & 0xFFFF) != 0) {
+                mathutil_mtxA_rotate_x((s16)(u16)(s32)(ANGLE_PER_DEGREE * a));
             }
         }
         if (curves->keys[TRACK_SCALE_X] != NULL) {
@@ -1873,18 +1874,18 @@ void coli_apply_node_curves(CourseTrackNode *node, f32 *node_scale, CurveCache *
             c = node->rot.z;
         }
         if (0.0f != c) {
-            if (((s32)(182.04445f * c) & 0xFFFF) != 0) {
-                mathutil_mtxA_rotate_z((s16)(u16)(s32)(182.04445f * c));
+            if (((s32)(ANGLE_PER_DEGREE * c) & 0xFFFF) != 0) {
+                mathutil_mtxA_rotate_z((s16)(u16)(s32)(ANGLE_PER_DEGREE * c));
             }
         }
         if (0.0f != a) {
-            if (((s32)(182.04445f * a) & 0xFFFF) != 0) {
-                mathutil_mtxA_rotate_y((s16)(u16)(s32)(182.04445f * a));
+            if (((s32)(ANGLE_PER_DEGREE * a) & 0xFFFF) != 0) {
+                mathutil_mtxA_rotate_y((s16)(u16)(s32)(ANGLE_PER_DEGREE * a));
             }
         }
         if (0.0f != b) {
-            if (((s32)(182.04445f * b) & 0xFFFF) != 0) {
-                mathutil_mtxA_rotate_x((s16)(u16)(s32)(182.04445f * b));
+            if (((s32)(ANGLE_PER_DEGREE * b) & 0xFFFF) != 0) {
+                mathutil_mtxA_rotate_x((s16)(u16)(s32)(ANGLE_PER_DEGREE * b));
             }
         }
         if (curves->keys[TRACK_SCALE_X] != NULL) {

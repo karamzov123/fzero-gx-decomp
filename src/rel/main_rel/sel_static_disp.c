@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "game/mtx34.h"
 #include "game/main_rel/ax_course_record.h"
@@ -1020,7 +1021,7 @@ u16 sels_car_view_angle[4];
 static inline void sels_update_car_view_angle(u32 index, s32 decided)
 {
     if (decided == 0) {
-        sels_car_view_angle[index] = 182.04445f * (game_frame_count % 360);
+        sels_car_view_angle[index] = ANGLE_PER_DEGREE * (game_frame_count % 360);
     } else {
         u16 *slot = &sels_car_view_angle[index];
         s32 angle = *slot;

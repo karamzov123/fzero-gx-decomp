@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "rel/main_rel/reset_api.h"
 #include "rel/main_rel/game_api.h"
 #include "dolphin/si.h"
@@ -246,7 +247,7 @@ void pad_clamp_stick_gate(s8 *outX, s8 *outY, StickPoint *gate, StickRange *dz) 
         s32 q;
         s32 c;
         s32 sign;
-        if (PPC_FABS(det) < 1.1920928955078125e-7) {
+        if (PPC_FABS(det) < FLT_EPSILON) {
             continue;
         }
         inv = 1.0f / det;
@@ -614,7 +615,7 @@ static inline void stick_to_gate(s8 *outX, s8 *outY, StickPoint *gate, StickRang
         s32 q;
         s32 c;
         s32 sign;
-        if (PPC_FABS(det) < 1.1920928955078125e-7) {
+        if (PPC_FABS(det) < FLT_EPSILON) {
             continue;
         }
         inv = 1.0f / det;

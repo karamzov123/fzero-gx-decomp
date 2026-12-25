@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "game/main_rel/live_camera_types.h"
 #include "rel/main_rel/coli_api.h"
@@ -195,7 +196,7 @@ static s16 unit_sign(f32 c) {
 
 /* a direction vector shorter than this has no usable angles */
 static BOOL phys_dir_tiny(f32 len) {
-    return PPC_FABS(len) < 1.1920928955078125e-7;
+    return PPC_FABS(len) < FLT_EPSILON;
 }
 
 /* draw scale of a direction vector: its length times 5, clamped to 0..5 */
@@ -459,7 +460,7 @@ void phys_draw_obj(PhysObj *obj) {
         mathutil_mtxA_from_mtx(obj->mtx);
         if (obj->type == PHYS_TYPE_ETANK || obj->type == PHYS_TYPE_FLAG0) {
             degrees = (game_frame_count * 6) % 360;
-            deg_to_angle = 182.04445f;
+            deg_to_angle = ANGLE_PER_DEGREE;
             mathutil_mtxA_rotate_y(deg_to_angle * (u32)degrees);
         }
         mathutil_mtxA_to_mtx(mtx.m);
@@ -710,9 +711,9 @@ void phys_bounce_obj(PhysObj *obj, Vec3 *dir, f32 min_speed) {
 }
 
 static inline s16 phys_sign_with_epsilon(f32 v) {
-    if (v < -1.1920929e-7f) {
+    if (v < -FLT_EPSILON) {
         return -1;
-    } else if (v > 1.1920929e-7f) {
+    } else if (v > FLT_EPSILON) {
         return 1;
     }
     return 0;
@@ -750,9 +751,9 @@ void phys_land_to_stand(PhysObj *obj, Vec3 *dir) {
             mathutil_quat_from_two_vecs(&quat, &out, dir);
             mathutil_mtxA_from_quat(&quat);
             mathutil_mtxA_to_euler_zyx(&angles);
-            rot.x = 9.58738e-5f * angles.angle_x;
-            rot.y = 9.58738e-5f * angles.angle_y;
-            rot.z = 9.58738e-5f * angles.angle_z;
+            rot.x = RADIANS_PER_ANGLE * angles.angle_x;
+            rot.y = RADIANS_PER_ANGLE * angles.angle_y;
+            rot.z = RADIANS_PER_ANGLE * angles.angle_z;
             phys_set_obj_rot(obj, &rot);
         } else {
             Vec3 side[1];
@@ -796,9 +797,9 @@ void phys_land_to_stand(PhysObj *obj, Vec3 *dir) {
             mathutil_quat_from_two_vecs(&quat, &out, dir);
             mathutil_mtxA_from_quat(&quat);
             mathutil_mtxA_to_euler_zyx(&angles);
-            rot.x = 9.58738e-5f * angles.angle_x;
-            rot.y = 9.58738e-5f * angles.angle_y;
-            rot.z = 9.58738e-5f * angles.angle_z;
+            rot.x = RADIANS_PER_ANGLE * angles.angle_x;
+            rot.y = RADIANS_PER_ANGLE * angles.angle_y;
+            rot.z = RADIANS_PER_ANGLE * angles.angle_z;
             psvec_scale(&rot, 0.1f, &obj->ang_vel);
         }
         break;
@@ -818,18 +819,18 @@ void phys_move_obj_by_curves(PhysObj *obj) {
     if (obj->curve_frame < 0) time = 0.0f;
     mathutil_mtxA_push();
     mathutil_mtxA_from_translate(obj->curve_base_pos);
-    mathutil_mtxA_rotate_z(182.04445f * obj->curve_base_rot->z);
-    mathutil_mtxA_rotate_y(182.04445f * obj->curve_base_rot->y);
-    mathutil_mtxA_rotate_x(182.04445f * obj->curve_base_rot->x);
+    mathutil_mtxA_rotate_z(ANGLE_PER_DEGREE * obj->curve_base_rot->z);
+    mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * obj->curve_base_rot->y);
+    mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * obj->curve_base_rot->x);
     mathutil_mtxA_translate_xyz(bg_curve_eval(time, curves[3].count, curves[3].keys), bg_curve_eval(time, curves[4].count, curves[4].keys), bg_curve_eval(time, curves[5].count, curves[5].keys));
-    mathutil_mtxA_rotate_z(182.04445f * bg_curve_eval(time, curves[2].count, curves[2].keys));
-    mathutil_mtxA_rotate_y(182.04445f * bg_curve_eval(time, curves[1].count, curves[1].keys));
-    mathutil_mtxA_rotate_x(182.04445f * bg_curve_eval(time, curves[0].count, curves[0].keys));
+    mathutil_mtxA_rotate_z(ANGLE_PER_DEGREE * bg_curve_eval(time, curves[2].count, curves[2].keys));
+    mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * bg_curve_eval(time, curves[1].count, curves[1].keys));
+    mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * bg_curve_eval(time, curves[0].count, curves[0].keys));
     psvec_set(&obj->pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     mathutil_mtxA_to_euler_zyx(&angles);
-    obj->rot.x = 9.58738e-5f * angles.angle_x;
-    obj->rot.y = 9.58738e-5f * angles.angle_y;
-    obj->rot.z = 9.58738e-5f * angles.angle_z;
+    obj->rot.x = RADIANS_PER_ANGLE * angles.angle_x;
+    obj->rot.y = RADIANS_PER_ANGLE * angles.angle_y;
+    obj->rot.z = RADIANS_PER_ANGLE * angles.angle_z;
     mathutil_mtxA_pop();
     if ((obj->flags & PHYS_STOP) == 0) obj->curve_frame++;
     if (mode_current == MD_STORY && obj->type == PHYS_TYPE_ROCK) {
@@ -997,7 +998,7 @@ s16 phys_calc_cylinder_hit(Vec3 *prev_pos, Vec3 *pos, void *mtx, Vec3 *point, Ve
     }
     mathutil_mtxA_rigid_inv_tf_vec(normal, &nrm);
     cosv = mathutil_vec_cos_between(&up, &nrm);
-    if (PPC_FABS(cosv) < 1.1920928955078125e-7) {
+    if (PPC_FABS(cosv) < FLT_EPSILON) {
         mem_util_set(out, 0, 12);
         mathutil_vec_set_len(-radius, normal, &off);
         psvec_add(prev_pos, &off, &offset_prev_pos);
@@ -1027,9 +1028,9 @@ s16 phys_calc_cylinder_hit(Vec3 *prev_pos, Vec3 *pos, void *mtx, Vec3 *point, Ve
         dd = -dotPoint;
         side = (dd + dot_prev) * (dd + dot_pos);
         }
-        if (side < -1.1920929e-7f) {
+        if (side < -FLT_EPSILON) {
             sign = -1;
-        } else if (side > 1.1920929e-7f) {
+        } else if (side > FLT_EPSILON) {
             sign = 1;
         } else {
             sign = 0;
@@ -1123,7 +1124,7 @@ static inline BOOL phys_sweep_sphere(Vec3 *start, Vec3 *move, f32 radius, f32 *t
     my = move->y;
     mz = move->z;
     a = mathutil_sum_of_sq_3(mx, my, mz);
-    if (a < 1.1920929e-7f) {
+    if (a < FLT_EPSILON) {
         return FALSE;
     }
     sx = start->x;
@@ -1978,9 +1979,9 @@ void phys_copy_placements(void) {
         mem_util_copy(&obj->prev_pos, &rec->pos, 12);
         mem_util_copy(&obj->scale, &rec->scale, 12);
         mem_util_copy(&obj->home_pos, &rec->pos, 12);
-        obj->rot.x = 9.58738e-5f * rec->rot_x;
-        obj->rot.y = 9.58738e-5f * rec->rot_y;
-        obj->rot.z = 9.58738e-5f * rec->rot_z;
+        obj->rot.x = RADIANS_PER_ANGLE * rec->rot_x;
+        obj->rot.y = RADIANS_PER_ANGLE * rec->rot_y;
+        obj->rot.z = RADIANS_PER_ANGLE * rec->rot_z;
         obj->flags |= PHYS_BY_COLIDATA;
         cp[type]++;
     }
@@ -2014,14 +2015,14 @@ void phys_copy_placements(void) {
                 obj->curve_base_rot = &story->rot;
                 obj->curve_base_pos = &story->pos;
                 mathutil_mtxA_from_translate(&story->pos);
-                mathutil_mtxA_rotate_z(182.04445f * story->rot.z);
-                mathutil_mtxA_rotate_y(182.04445f * story->rot.y);
-                mathutil_mtxA_rotate_x(182.04445f * story->rot.x);
+                mathutil_mtxA_rotate_z(ANGLE_PER_DEGREE * story->rot.z);
+                mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * story->rot.y);
+                mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * story->rot.x);
                 mathutil_mtxA_translate_xyz(bg_curve_eval(0.0f, curves[3].count, curves[3].keys), bg_curve_eval(0.0f, curves[4].count, curves[4].keys),
                              bg_curve_eval(0.0f, curves[5].count, curves[5].keys));
-                mathutil_mtxA_rotate_z(182.04445f * bg_curve_eval(0.0f, curves[2].count, curves[2].keys));
-                mathutil_mtxA_rotate_y(182.04445f * bg_curve_eval(0.0f, curves[1].count, curves[1].keys));
-                mathutil_mtxA_rotate_x(182.04445f * bg_curve_eval(0.0f, curves[0].count, curves[0].keys));
+                mathutil_mtxA_rotate_z(ANGLE_PER_DEGREE * bg_curve_eval(0.0f, curves[2].count, curves[2].keys));
+                mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * bg_curve_eval(0.0f, curves[1].count, curves[1].keys));
+                mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * bg_curve_eval(0.0f, curves[0].count, curves[0].keys));
                 obj->scale.x = story->scale.x * story->size.x;
                 obj->scale.y = story->scale.y * story->size.y;
                 obj->scale.z = story->scale.z * story->size.z;
@@ -2029,9 +2030,9 @@ void phys_copy_placements(void) {
                 mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &obj->pos);
                 obj->prev_pos = obj->pos;
                 mathutil_mtxA_to_euler_zyx( (BgForMatrixAngles *)(s16 *)(angles));
-                obj->rot.x = 9.58738e-5f * angles[0];
-                obj->rot.y = 9.58738e-5f * angles[1];
-                obj->rot.z = 9.58738e-5f * angles[2];
+                obj->rot.x = RADIANS_PER_ANGLE * angles[0];
+                obj->rot.y = RADIANS_PER_ANGLE * angles[1];
+                obj->rot.z = RADIANS_PER_ANGLE * angles[2];
             }
             mathutil_mtxA_pop();
         }
@@ -2433,7 +2434,7 @@ void phys_calc_objs(PhysObj *objs, s16 count) {
         if ((obj->flags & PHYS_STOP) == 0) {
             mem_util_copy(&obj->prev_pos, &obj->pos, 12);
             obj->speed = mathutil_sqrt(vec3_len_sq(&obj->vel));
-            if (PPC_FABS(obj->speed) < 1.1920928955078125e-7) {
+            if (PPC_FABS(obj->speed) < FLT_EPSILON) {
                 obj->flags |= PHYS_STAY;
                 phys_set_obj_vel(obj, 0);
             } else {
@@ -2679,7 +2680,7 @@ void phys_print_speed_at_obj(PhysObj *obj, void (*fmt)(const char *, ...))
     } else if (fmt == debug_text_printf) {
         debug_text_set_pos(a, b);
     }
-    if (PPC_FABSF(obj->speed) < 1.1920928955078125e-7) {
+    if (PPC_FABSF(obj->speed) < (f64)FLT_EPSILON) {
         return;
     }
     fmt("%2.2f Km/H\n", 216.0 * obj->speed);
@@ -3135,7 +3136,7 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
         }
         if (lander->shape != 1) {
             mathutil_mtxA_from_translate(&phys_test_floor_pos);
-            mathutil_mtxA_rotate_z(182.04445f * phys_test_floor_angle);
+            mathutil_mtxA_rotate_z(ANGLE_PER_DEGREE * phys_test_floor_angle);
             mathutil_mtxA_to_mtx(mtx);
             n = &phys_test_floor_normal;
             r = lander->radius * lander->scale.x;
@@ -3172,7 +3173,7 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
         if ((q->flags & PHYS_STOP) == 0) {
             mem_util_copy(&q->prev_pos, &q->pos, 12);
             q->speed = mathutil_sqrt(vec3_len_sq(&q->vel));
-            if (PPC_FABS(q->speed) < 1.1920928955078125e-7) {
+            if (PPC_FABS(q->speed) < FLT_EPSILON) {
                 q->flags |= PHYS_STAY;
                 phys_set_obj_vel(q, 0);
             } else {
@@ -3398,7 +3399,7 @@ void phys_test_draw(void) {
 
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_translate(&phys_test_floor_pos);
-    mathutil_mtxA_rotate_z(182.04445f * phys_test_floor_angle);
+    mathutil_mtxA_rotate_z(ANGLE_PER_DEGREE * phys_test_floor_angle);
     gxutil_load_pos_nrm_mtxA();
     phys_test_draw_floor_grid(100, 100, 1000.0f, 1000.0f);
     {
@@ -3454,7 +3455,7 @@ void phys_test_calc(void) {
     phys_test_floor_angle += 5.0f * pad_axis_values[1].stickX;
     phys_test_floor_angle = (phys_test_floor_angle + 360) % 360;
     mathutil_mtxA_from_translate(&phys_test_floor_pos);
-    mathutil_mtxA_rotate_z(182.04445f * phys_test_floor_angle);
+    mathutil_mtxA_rotate_z(ANGLE_PER_DEGREE * phys_test_floor_angle);
     mathutil_mtxA_to_mtx(mtx);
     mathutil_mtxA_from_mtx(mtx);
     mathutil_mtxA_tf_vec(&up, &phys_test_floor_normal);

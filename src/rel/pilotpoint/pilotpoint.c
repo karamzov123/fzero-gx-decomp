@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "rel/main_rel/sprite_api.h"
 #include "game/main_rel/ax_course_record.h"
 #include "rel/main_rel/spline_c_api.h"
@@ -1916,7 +1917,7 @@ s32 pilotpoint_offer_part_view_callback(void *context) {
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_rotate_x(0x2000);
     ang = game_frame_count % 360;
-    mathutil_mtxA_rotate_y(182.04445f * ang);
+    mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * ang);
     {
         static const Vec3 zero = {0.0f, 0.0f, 0.0f};
         void *cockpit_out = 0;
@@ -2029,7 +2030,7 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
 
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_rotate_x(0x2000);
-    mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+    mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count % 360));
 
     sel0 = 0;
     sel1 = 0;

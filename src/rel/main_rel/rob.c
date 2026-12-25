@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "sofdec/adx_lib.h"
 #include "rel/main_rel/camera_c_api.h"
 #include "rel/winning/winning_api.h"
@@ -2561,9 +2562,9 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
             mathutil_mtxA_pop();
         }
         mathutil_mtxA_translate(&part->pos);
-        mathutil_mtxA_rotate_z(182.04445f * part->rot_z);
-        mathutil_mtxA_rotate_y(182.04445f * part->rot_y);
-        mathutil_mtxA_rotate_x(182.04445f * part->rot_x);
+        mathutil_mtxA_rotate_z(ANGLE_PER_DEGREE * part->rot_z);
+        mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * part->rot_y);
+        mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * part->rot_x);
         if (strstr(part->model_name, rob_acce_suffix_str_katana) != NULL &&
             (strstr(strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion), "INT_")) != NULL) {
             av_disp_reset_model_mtxs(node, 0);
@@ -3927,7 +3928,7 @@ void rob_test_focus_camera(Rob *rob) {
     mathutil_mtxA_tf_vec_xyz(&up, 0.0f, 1.0f, 0.0f);
     get_perspective(&fovy, 0, 0, &far);
 
-    f31_val = mathutil_tan(0.5f * fovy * 182.04445f);
+    f31_val = mathutil_tan(0.5f * fovy * ANGLE_PER_DEGREE);
 
     mathutil_mtxA_push();
     joint = rob->slots[ROB_BODY].skeleton->joints;

@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "rel/main_rel/camera_api.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/av_material.h"
@@ -393,9 +394,9 @@ void bg_lig_update_spot_lights(BgLigWork *work, u32 view_count_mask) {
             light->color.y = 0.0f;
             light->color.z = 0.0f;
         } else {
-            light->color.x = PPC_FABS(mathutil_sin((182.04445f * game_frame_count)));
-            light->color.y = PPC_FABS(mathutil_sin((0.5 * (182.04445f * game_frame_count))));
-            light->color.z = PPC_FABS(mathutil_sin((2.0 * (182.04445f * game_frame_count))));
+            light->color.x = PPC_FABS(mathutil_sin((ANGLE_PER_DEGREE * game_frame_count)));
+            light->color.y = PPC_FABS(mathutil_sin((0.5 * (ANGLE_PER_DEGREE * game_frame_count))));
+            light->color.z = PPC_FABS(mathutil_sin((2.0 * (ANGLE_PER_DEGREE * game_frame_count))));
         }
         spot_light_update_rot(light, view_count_mask);
     }

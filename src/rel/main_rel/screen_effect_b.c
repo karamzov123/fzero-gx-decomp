@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "game/course_data.h"
 #include "dol/av.h"
@@ -704,7 +705,7 @@ intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarses
     depth = -center.z;
     origin_depth = -av_system_mathutil_data->mtxA[2][3];
     if ((lod_table->flags & 2) != 0) {
-        if (origin_depth < 1.1920929e-7f) {
+        if (origin_depth < FLT_EPSILON) {
             index = 0;
         } else {
             for (index = 0; index < lod_table->count; index++, node++) {
@@ -714,7 +715,7 @@ intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarses
             }
         }
     } else {
-        if (depth < 1.1920929e-7f) {
+        if (depth < FLT_EPSILON) {
             index = 0;
         } else {
             diameter = 2.0f * data->radius;
@@ -790,7 +791,7 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
     depth = -pos.z;
     dist = -av_system_mathutil_data->mtxA[2][3];
     if (tbl->flags & 2) {
-        if (dist < 1.1920929e-7f) {
+        if (dist < FLT_EPSILON) {
             i = 0;
         } else {
             for (i = 0; i < tbl->count; i++, e++) {
@@ -816,7 +817,7 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
             }
         }
     } else {
-        if (depth < 1.1920929e-7f) {
+        if (depth < FLT_EPSILON) {
             i = 0;
         } else {
             f32 factorB = 2.0f * obj->radius;
@@ -929,7 +930,7 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
         dist -= obj->radius;
     }
     if (tbl->flags & 2) {
-        if (dist < 1.1920929e-7f) {
+        if (dist < FLT_EPSILON) {
             i = 0;
         } else {
             for (i = 0; i < tbl->count; i++, e++) {
@@ -955,7 +956,7 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
             }
         }
     } else {
-        if (depth < 1.1920929e-7f) {
+        if (depth < FLT_EPSILON) {
             i = 0;
         } else {
             f32 factorB = 2.0f * obj->radius;
@@ -1056,15 +1057,15 @@ void stage_update_object_anims(void) {
             t /= 60.0f;
             if (anim[0].keys != 0) {
                 dst->previous_rot_x = dst->rot_x;
-                dst->rot_x = 182.04445f * bg_curve_eval(t, anim[0].count, anim[0].keys);
+                dst->rot_x = ANGLE_PER_DEGREE * bg_curve_eval(t, anim[0].count, anim[0].keys);
             }
             if (anim[1].keys != 0) {
                 dst->previous_rot_y = dst->rot_y;
-                dst->rot_y = 182.04445f * bg_curve_eval(t, anim[1].count, anim[1].keys);
+                dst->rot_y = ANGLE_PER_DEGREE * bg_curve_eval(t, anim[1].count, anim[1].keys);
             }
             if (anim[2].keys != 0) {
                 dst->previous_rot_z = dst->rot_z;
-                dst->rot_z = 182.04445f * bg_curve_eval(t, anim[2].count, anim[2].keys);
+                dst->rot_z = ANGLE_PER_DEGREE * bg_curve_eval(t, anim[2].count, anim[2].keys);
             }
             if (anim[3].keys != 0) {
                 dst->previous_offset.x = dst->pos.x - src->origin.x;

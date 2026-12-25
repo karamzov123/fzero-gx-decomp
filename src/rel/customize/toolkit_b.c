@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "dol/av.h"
 #include "game/shop_item.h"
 #include "rel/main_rel/sprite_api.h"
@@ -1186,12 +1187,12 @@ s32 customize_parts_shop_view_callback(void *context) {
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_translate_xyz(0.0f, -0.5f, 0.0f);
     mathutil_mtxA_rotate_x(0x2000);
-    mathutil_mtxA_rotate_y(182.04445f * (360 - game_frame_count % 360));
+    mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (360 - game_frame_count % 360));
     customize_draw_base();
 
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_rotate_x(0x2000);
-    mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+    mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count % 360));
     objput_set_alpha(customize_garage_anim_counter / 10.0f);
     {
         void *cockpit = NULL;
@@ -1231,7 +1232,7 @@ s32 customize_item_shop_view_callback(void *context) {
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_translate_xyz(0.0f, -0.5f, 0.0f);
     mathutil_mtxA_rotate_x(0x2000);
-    mathutil_mtxA_rotate_y(182.04445f * (360 - game_frame_count % 360));
+    mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (360 - game_frame_count % 360));
     customize_draw_base();
 
     if (customize_shop_item_count > 0) {
@@ -1257,9 +1258,9 @@ s32 customize_item_shop_view_callback(void *context) {
 
             mathutil_mtxA_from_mtxB();
             mathutil_mtxA_rotate_x(0x2000);
-            mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+            mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count % 360));
             mathutil_mtxA_scale_uniform(0.5f);
-            mathutil_mtxA_translate_xyz(0.0f, 0.2f * mathutil_sin(182.04445f * (game_frame_count * 4 % 360)), 0.0f);
+            mathutil_mtxA_translate_xyz(0.0f, 0.2f * mathutil_sin(ANGLE_PER_DEGREE * (game_frame_count * 4 % 360)), 0.0f);
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model(&shape->header);
             break;
@@ -1271,7 +1272,7 @@ s32 customize_item_shop_view_callback(void *context) {
         case 2:
             mathutil_mtxA_from_mtxB();
             mathutil_mtxA_rotate_x(0x2000);
-            mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+            mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count % 360));
             gxutil_load_pos_nrm_mtxA();
             id = ghost_get_staff_car_type(item->ghost_course_id);
             machine = &customize_car_models[id];
@@ -1287,15 +1288,15 @@ s32 customize_item_shop_view_callback(void *context) {
             mathutil_mtxA_from_mtxB();
             mathutil_mtxA_rotate_x(0x2000);
             mathutil_mtxA_rotate_y(0x8000);
-            mathutil_mtxA_scale_uniform(1.0f + 0.05f * mathutil_sin(182.04445f * (game_frame_count * 4 % 360)));
+            mathutil_mtxA_scale_uniform(1.0f + 0.05f * mathutil_sin(ANGLE_PER_DEGREE * (game_frame_count * 4 % 360)));
             mathutil_mtxA_scale_uniform(0.5f);
-            mathutil_mtxA_translate_xyz(0.0f, 0.2f * mathutil_sin(182.04445f * (game_frame_count * 4 % 360)), 0.0f);
+            mathutil_mtxA_translate_xyz(0.0f, 0.2f * mathutil_sin(ANGLE_PER_DEGREE * (game_frame_count * 4 % 360)), 0.0f);
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model(scene_models[SCENE_MODELS_CUSTOM]->entries[2].model);
 
             mathutil_mtxA_from_mtxB();
             mathutil_mtxA_rotate_x(0x2000);
-            mathutil_mtxA_rotate_y(182.04445f * (game_frame_count * 3 % 360));
+            mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count * 3 % 360));
             mathutil_mtxA_scale_uniform(0.5f);
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model_at_entry(scene_models[SCENE_MODELS_CUSTOM]->entries[3].model, 1);
@@ -1317,7 +1318,7 @@ void customize_draw_base(void) {
         if (texture->flags & 0x20000) {
             objput_load_or_clear_tex_mtxs(1);
             mathutil_mtx_from_identity(av_system_mathutil_data->scratchMtx);
-            av_system_mathutil_data->scratchMtx[0][3] = 1.0f - mathutil_sin((s32)(182.04445f * (game_frame_count % 180)) + 0x4000);
+            av_system_mathutil_data->scratchMtx[0][3] = 1.0f - mathutil_sin((s32)(ANGLE_PER_DEGREE * (game_frame_count % 180)) + 0x4000);
             objput_set_tex_mtx(0, av_system_mathutil_data->scratchMtx);
         }
     }
@@ -1351,12 +1352,12 @@ s32 customize_parts_select_view_callback(void *context) {
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_translate_xyz(0.0f, -0.5f, 0.0f);
     mathutil_mtxA_rotate_x(0x2000);
-    mathutil_mtxA_rotate_y(182.04445f * (360 - game_frame_count % 360));
+    mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (360 - game_frame_count % 360));
     customize_draw_base();
 
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_rotate_x(0x2000);
-    mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+    mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count % 360));
     mathutil_mtxA_to_mtx(mtx);
     for (i = 0; i < 25; i++) {
         if (customize_panel.variants[0] == i) {
@@ -1435,12 +1436,12 @@ s32 customize_color_change_view_callback(void *context) {
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_translate_xyz(0.0f, -0.5f, 0.0f);
     mathutil_mtxA_rotate_x(0x2000);
-    mathutil_mtxA_rotate_y(182.04445f * (360 - game_frame_count % 360));
+    mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (360 - game_frame_count % 360));
     customize_draw_base();
 
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_rotate_x(0x2000);
-    mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+    mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count % 360));
     mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
     parts_set_color_record(&customize_garage[index]);
     parts_draw_car(customize_garage_part_models[index], customize_parts_lod_shift, 1.0f);
@@ -1488,9 +1489,9 @@ s32 customize_car_shop_view_callback(void *context) {
             pos.x += col * width - 6.0f * (0.5f * width);
             pos.z += row * depth - 5.0f * (0.5f * depth);
             mathutil_mtxA_from_translate(&pos);
-            mathutil_mtxA_rotate_x(182.04445f * (315.0f - 2.0f * pos.z));
+            mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * (315.0f - 2.0f * pos.z));
             if (customize_cursor_car == id && dim != 1) {
-                mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+                mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count % 360));
                 mathutil_mtxA_scale_uniform(1.3f);
             } else {
                 mathutil_mtxA_rotate_y(0x6000);
@@ -1556,9 +1557,9 @@ s32 customize_car_select_view_callback(void *context) {
             pos.x += col * width - 6.0f * (0.5f * width);
             pos.z += row * depth - 5.0f * (0.5f * depth);
             mathutil_mtxA_from_translate(&pos);
-            mathutil_mtxA_rotate_x(182.04445f * (315.0f - 2.0f * pos.z));
+            mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * (315.0f - 2.0f * pos.z));
             if (customize_cursor_car == id) {
-                mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+                mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count % 360));
                 mathutil_mtxA_scale_uniform(1.3f);
             } else {
                 mathutil_mtxA_rotate_y(0x6000);
@@ -1621,13 +1622,13 @@ s32 customize_garage_view_callback(void *context) {
         pos.y = 0.0f;
         angle = start + order[i] * 90;
         angle %= 360;
-        bin_angle = 182.04445f * angle;
+        bin_angle = ANGLE_PER_DEGREE * angle;
         pos.x = -radius * mathutil_sin(bin_angle);
         pos.z = -radius * mathutil_sin((s32)bin_angle + 0x4000);
         mathutil_mtxA_from_mtxB();
         pos.y -= 0.5f;
         mathutil_mtxA_translate(&pos);
-        mathutil_mtxA_rotate_y(182.04445f * (360 - game_frame_count % 360));
+        mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (360 - game_frame_count % 360));
         customize_draw_base();
 
         mathutil_mtxA_from_mtxB();
@@ -1635,14 +1636,14 @@ s32 customize_garage_view_callback(void *context) {
         record = &customize_garage[i];
         if (!(record->flags & 0x80000000)) {
             mathutil_mtxA_rotate_y(0x82D8);
-            mathutil_mtxA_scale_uniform(1.0f + 0.05f * mathutil_sin(182.04445f * (game_frame_count * 4 % 360)));
+            mathutil_mtxA_scale_uniform(1.0f + 0.05f * mathutil_sin(ANGLE_PER_DEGREE * (game_frame_count * 4 % 360)));
             mathutil_mtxA_scale_uniform(0.5f);
-            mathutil_mtxA_translate_xyz(0.0f, 0.2f * mathutil_sin(182.04445f * (game_frame_count * 4 % 360)), 0.0f);
+            mathutil_mtxA_translate_xyz(0.0f, 0.2f * mathutil_sin(ANGLE_PER_DEGREE * (game_frame_count * 4 % 360)), 0.0f);
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model(scene_models[SCENE_MODELS_CUSTOM]->entries[1].model);
         } else if (record->flags & 0x40000000) {
             parts_set_color_record(record);
-            mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+            mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count % 360));
             mathutil_mtxA_to_mtx(mtx);
             objput_set_alpha(customize_garage_anim_counter / 10.0f);
             parts_draw_car(customize_garage_part_models[i], customize_parts_lod_shift, 1.0f);
@@ -1659,7 +1660,7 @@ s32 customize_garage_view_callback(void *context) {
                 }
             }
         } else {
-            mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+            mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count % 360));
             car_draw(&customize_garage_car_models[i], 1, &customize_garage_car_models[i], 0, 4, 1.0f);
             emblem_count = record->entrant.emblem_count;
             if (emblem_count != 0 && emblem_count <= 4) {
@@ -1741,7 +1742,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
         pkt.flags = 10;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end < 0) {
-            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
+            wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
@@ -1757,7 +1758,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
         pkt.flags = 0x10000A;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end > 0) {
-            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
+            wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
@@ -2034,7 +2035,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
         pkt.flags = 10;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end < 0) {
-            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
+            wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
@@ -2050,7 +2051,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
         pkt.flags = 0x10000A;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end > 0) {
-            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
+            wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
@@ -2517,7 +2518,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         pkt.flags = 10;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end < 0) {
-            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
+            wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
@@ -2533,7 +2534,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         pkt.flags = 0x10000A;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end > 0) {
-            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
+            wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
@@ -2821,7 +2822,7 @@ void CD_PartsSelDisp(void *context) {
             packet.flags = 0x0010000A;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
             if ((customize_state.status & 0x80000000) && (customize_state.status & 0x06000000)) {
-                pulse = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
+                pulse = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
                 packet.scale_x *= 1.0f + 0.5f * pulse;
                 packet.scale_y *= 1.0f + 0.5f * pulse;
                 packet.alpha = 1.0f - 0.5f * pulse;
@@ -2836,7 +2837,7 @@ void CD_PartsSelDisp(void *context) {
             packet.flags = 0x0000000A;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
             if ((customize_state.status & 0x80000000) && (customize_state.status & 0x06000000)) {
-                pulse = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
+                pulse = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
                 packet.scale_x *= 1.0f + 0.5f * pulse;
                 packet.scale_y *= 1.0f + 0.5f * pulse;
                 packet.alpha = 1.0f - 0.5f * pulse;
@@ -2851,7 +2852,7 @@ void CD_PartsSelDisp(void *context) {
             packet.flags = 0x0008000A;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
             if ((customize_state.status & 0x80000000) && (customize_state.status & 0x06000000)) {
-                pulse = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
+                pulse = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
                 packet.scale_x *= 1.0f + 0.3f * pulse;
                 packet.scale_y *= 1.0f + 0.3f * pulse;
                 packet.alpha = 1.0f - 0.5f * pulse;
@@ -2866,7 +2867,7 @@ void CD_PartsSelDisp(void *context) {
             packet.flags = 0x0000000A;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
             if ((customize_state.status & 0x80000000) && (customize_state.status & 0x06000000)) {
-                pulse = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
+                pulse = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
                 packet.scale_x *= 1.0f + 0.3f * pulse;
                 packet.scale_y *= 1.0f + 0.3f * pulse;
                 packet.alpha = 1.0f - 0.5f * pulse;
@@ -3449,8 +3450,8 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
         pkt.y = y - 10;
         pkt.z = z + 1;
         pkt.flags = 10;
-        pkt.rotation_z = 182.04445f * (game_frame_count % 360);
-        pulse = 0.125f * mathutil_sin(182.04445f * (game_frame_count * 2 % 360));
+        pkt.rotation_z = ANGLE_PER_DEGREE * (game_frame_count % 360);
+        pulse = 0.125f * mathutil_sin(ANGLE_PER_DEGREE * (game_frame_count * 2 % 360));
         pkt.scale_x = pkt.scale_y = 1.0f + pulse;
         if (clip != NULL) {
             pkt.vertex_callback = clip;
@@ -3678,7 +3679,7 @@ void CD_CarShopDisp(void *context) {
         pkt.flags = 10;
         sprite_set_image_rect(&pkt, 0xA30D, 0, 0, 20, 12);
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end < 0) {
-            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
+            wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
@@ -3696,7 +3697,7 @@ void CD_CarShopDisp(void *context) {
         pkt.flags = 10;
         sprite_set_image_rect(&pkt, 0xA30D, 20, 0, 20, 12);
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end > 0) {
-            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
+            wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
@@ -3785,8 +3786,8 @@ void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavail
         pkt.y = y;
         pkt.z = z + 1;
         pkt.flags = 10;
-        pkt.rotation_z = 182.04445f * (game_frame_count % 360);
-        pkt.scale_x = pkt.scale_y = 1.0f + 0.125f * mathutil_sin(182.04445f * (game_frame_count * 2 % 360));
+        pkt.rotation_z = ANGLE_PER_DEGREE * (game_frame_count % 360);
+        pkt.scale_x = pkt.scale_y = 1.0f + 0.125f * mathutil_sin(ANGLE_PER_DEGREE * (game_frame_count * 2 % 360));
         if (clip != NULL) {
             pkt.vertex_callback = clip;
             pkt.flags |= 0x04000000;
@@ -3934,7 +3935,7 @@ void CD_FZCarSelDisp(void *context) {
         pkt.flags = 10;
         sprite_set_image_rect(&pkt, 0x8909, 0, 0, 20, 12);
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end < 0) {
-            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
+            wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
@@ -3952,7 +3953,7 @@ void CD_FZCarSelDisp(void *context) {
         pkt.flags = 10;
         sprite_set_image_rect(&pkt, 0x8909, 20, 0, 20, 12);
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end > 0) {
-            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
+            wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
@@ -4063,8 +4064,8 @@ void CD_SaveNoSel(void *context) {
 
     scale = screen_get_xfb_height() / 480.0f;
     turn = PPC_FABS((f32)(customize_state.anim_end - customize_state.anim_pos)) / 90.0;
-    open = PPC_FABS(mathutil_sin((s32)(182.04445f * (180.0f * turn)) + 0x4000));
-    fade = PPC_FABS(mathutil_sin(182.04445f * (90.0f * turn)));
+    open = PPC_FABS(mathutil_sin((s32)(ANGLE_PER_DEGREE * (180.0f * turn)) + 0x4000));
+    fade = PPC_FABS(mathutil_sin(ANGLE_PER_DEGREE * (90.0f * turn)));
     customize_slot_scissor_rect.width = 640;
     customize_slot_scissor_rect.x = 320.0f - customize_slot_scissor_rect.width / 2.0f;
     customize_slot_scissor_rect.height = 100.0f * open;
@@ -4564,12 +4565,12 @@ void customize_emblem_paste_view_callback(EmbProjection *projection) {
     angle = 0;
     angle %= 360;
     pos.y = 0.0f;
-    pos.x = -distance * mathutil_sin(182.04445f * angle);
-    pos.z = -distance * mathutil_sin((s32)(182.04445f * angle) + 0x4000);
+    pos.x = -distance * mathutil_sin(ANGLE_PER_DEGREE * angle);
+    pos.z = -distance * mathutil_sin((s32)(ANGLE_PER_DEGREE * angle) + 0x4000);
     mathutil_mtxA_from_mtxB();
     pos.y -= 0.5f;
     mathutil_mtxA_translate(&pos);
-    mathutil_mtxA_rotate_y(182.04445f * (360 - game_frame_count % 360));
+    mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (360 - game_frame_count % 360));
     av_disp_set_alpha(1.0f - CLAMP_LOW_FIRST(-customize_emblem_paste_view_frame, 0, 15) / 15.0f);
     if (customize_emblem_paste_view_frame >= -1) {
         customize_draw_base();
@@ -4579,13 +4580,13 @@ void customize_emblem_paste_view_callback(EmbProjection *projection) {
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_translate(&pos);
     if (entry->flags & 0x04000000) {
-        mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+        mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count % 360));
         mathutil_mtxA_to_mtx(mtx);
         parts_draw_car(entry->parts, 0, 1.0f);
         mathutil_mtxA_from_mtx(mtx);
         EmbProjectionDummyObjPutMain(projection);
     } else {
-        mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+        mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count % 360));
         car_draw(entry, 0, entry, 0, 4, 1.0f);
         EmbProjectionDummyObjPutMain(projection);
     }

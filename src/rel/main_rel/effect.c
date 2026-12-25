@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "rel/main_rel/camera_api.h"
 #include "dol/av.h"
@@ -2271,7 +2272,7 @@ void effect_draw_car_smoke(EffectObject *self)
     scale = s->scale;
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_tf_point(&s->pos, &v);
-    if (v.z > -1.1920929e-7f) { return; }
+    if (v.z > -FLT_EPSILON) { return; }
     d = 240.0f * ((2.0f * obj->radius) * scale) / (-v.z * get_perspective_tan());
     fade = 1.0f;
     if (d < 100.0f) { return; }
@@ -4989,7 +4990,7 @@ void effect_draw_smoke_node(OrdTblNode *draw_node) {
     mathutil_mtxA_tf_point(&obj->pos, &pos);
     scale = obj->scale / 10.0f;
     model = obj->model;
-    if (pos.z > -1.1920929e-7f)
+    if (pos.z > -FLT_EPSILON)
         return;
     ratio = get_perspective_tan();
     ratio = (240.0f * ((2.0f * model->radius) * scale)) / (-pos.z * ratio);
@@ -5691,7 +5692,7 @@ void effect_update_car_ufo(EffectObject *eff) {
     car_get_pos(eff->car_index, &pos);
     car_get_body_mtx(eff->car_index, mtx);
     if (moving != 0) {
-        bob = 0.3 * mathutil_sin(182.04445f * game_frame_count);
+        bob = 0.3 * mathutil_sin(ANGLE_PER_DEGREE * game_frame_count);
         mathutil_mtxA_set_3x3(mtx);
         /* set the current matrix's translation */
         {
@@ -5713,7 +5714,7 @@ void effect_update_car_ufo(EffectObject *eff) {
         eff->rot_vel.y *= 0.98;
         eff->rot_vel.z *= 0.98;
     }
-    eff->rot.x = 768.0f * mathutil_sin(182.04445f * game_frame_count);
+    eff->rot.x = 768.0f * mathutil_sin(ANGLE_PER_DEGREE * game_frame_count);
     eff->rot.y += eff->rot_vel.y;
     eff->rot.z += eff->rot_vel.z;
     mathutil_mtxA_to_mtx(eff->mtx);

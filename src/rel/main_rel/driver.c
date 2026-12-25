@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "runtime/va_list.h"
 #include "dolphin/vi.h"
 #include "rel/main_rel/_prolog_b_api.h"
@@ -600,9 +601,9 @@ void driver_update_torso(Driver *driver, CarBody *veh)
         }
         driver->roll += 0.2f * (roll - driver->roll);
     }
-    mathutil_mtxA_rotate_z((182.04445f * driver->pitch));
-    mathutil_mtxA_rotate_y((s32)(182.04445f * driver->yaw));
-    mathutil_mtxA_rotate_x((s32)(182.04445f * driver->roll));
+    mathutil_mtxA_rotate_z((ANGLE_PER_DEGREE * driver->pitch));
+    mathutil_mtxA_rotate_y((s32)(ANGLE_PER_DEGREE * driver->yaw));
+    mathutil_mtxA_rotate_x((s32)(ANGLE_PER_DEGREE * driver->roll));
     mathutil_mtxA_to_mtx(driver->joints[1]);
 }
 
@@ -637,9 +638,9 @@ void driver_update_head(Driver *driver, CarBody *veh) {
         driver->head_roll = driver->head_roll + 0.1f * (roll - driver->head_roll);
     }
     mathutil_mtxA_mult_right(driver->mtx[3]);
-    mathutil_mtxA_rotate_x((s32)(182.04445f * (0.75f * driver->yaw)));
-    mathutil_mtxA_rotate_y((s32)(182.04445f * driver->pitch));
-    mathutil_mtxA_rotate_z((182.04445f * driver->head_roll));
+    mathutil_mtxA_rotate_x((s32)(ANGLE_PER_DEGREE * (0.75f * driver->yaw)));
+    mathutil_mtxA_rotate_y((s32)(ANGLE_PER_DEGREE * driver->pitch));
+    mathutil_mtxA_rotate_z((ANGLE_PER_DEGREE * driver->head_roll));
     mathutil_mtxA_to_mtx(driver->joints[2]);
     mathutil_mtxA_pop();
 }
@@ -706,16 +707,16 @@ void driver_update_arm(Driver *obj, CarBody *body, s32 side) {
     }
 
     mathutil_mtxA_push();
-    mathutil_mtxA_rotate_x((s32)(182.04445f * (25.0f * b)));
+    mathutil_mtxA_rotate_x((s32)(ANGLE_PER_DEGREE * (25.0f * b)));
     mathutil_mtxA_mult_right(mtx);
-    mathutil_mtxA_rotate_x((s32)(182.04445f * (25.0f * a)));
+    mathutil_mtxA_rotate_x((s32)(ANGLE_PER_DEGREE * (25.0f * a)));
     mtx = obj->joints[first_joint];
     mathutil_mtxA_to_mtx(mtx);
 
     mathutil_mtxA_from_identity();
     mathutil_mtxA_set_translate(ofs);
     mathutil_mtxA_translate_x(offset_x);
-    mathutil_mtxA_rotate_z((182.04445f * (-60.0f * v)));
+    mathutil_mtxA_rotate_z((ANGLE_PER_DEGREE * (-60.0f * v)));
     mathutil_mtxA_translate_xyz(-offset_x, 0.0f, 0.02f);
     psvec_set(&tip.x, MTXA[2][3], MTXA[1][3], MTXA[0][3]);
     second_mtx = obj->joints[second_joint];

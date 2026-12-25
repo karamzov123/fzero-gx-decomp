@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "game/mtx34.h"
 #include "game/main_rel/background_name_rule.h"
@@ -219,13 +220,13 @@ void spot_light_update_rot(SpotLight *light, u32 view_count_mask) {
     t += anim->start;
     t /= 60.0f;
     if (anim->rot[0].keys != 0) {
-        obj->rot_x = 182.04445f * bg_curve_eval(t, anim->rot[0].count, anim->rot[0].keys);
+        obj->rot_x = ANGLE_PER_DEGREE * bg_curve_eval(t, anim->rot[0].count, anim->rot[0].keys);
     }
     if (anim->rot[1].keys != 0) {
-        obj->rot_y = 182.04445f * bg_curve_eval(t, anim->rot[1].count, anim->rot[1].keys);
+        obj->rot_y = ANGLE_PER_DEGREE * bg_curve_eval(t, anim->rot[1].count, anim->rot[1].keys);
     }
     if (anim->rot[2].keys != 0) {
-        obj->rot_z = 182.04445f * bg_curve_eval(t, anim->rot[2].count, anim->rot[2].keys);
+        obj->rot_z = ANGLE_PER_DEGREE * bg_curve_eval(t, anim->rot[2].count, anim->rot[2].keys);
     }
 }
 
@@ -1169,7 +1170,7 @@ void StarterDisp(void *context) {
             mathutil_mtxA_from_identity();
             objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
             mathutil_mtxA_peek();
-            mathutil_mtxA_rotate_x(182.04445f * state->angle);
+            mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * state->angle);
             if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[6].model);
@@ -1177,11 +1178,11 @@ void StarterDisp(void *context) {
             mathutil_mtxA_from_identity();
             objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
             mathutil_mtxA_peek();
-            mathutil_mtxA_rotate_x(182.04445f * state->angle);
+            mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * state->angle);
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[18].model);
             mathutil_mtxA_peek();
-            mathutil_mtxA_rotate_x(182.04445f * state->angle);
+            mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * state->angle);
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[7].model);
         } else if (pass == STARTER_PASS_MIRRORED) {
@@ -1189,7 +1190,7 @@ void StarterDisp(void *context) {
             mathutil_mtxA_scale_xyz(-1.0f, 1.0f, 1.0f);
             objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
             mathutil_mtxA_peek();
-            mathutil_mtxA_rotate_x(182.04445f * state->angle);
+            mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * state->angle);
             if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[6].model);

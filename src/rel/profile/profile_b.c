@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "rel/main_rel/spline_api.h"
 #include "dol/mathutil_angle.h"
@@ -522,7 +523,7 @@ void profile_draw_pilot_bio_panel(s16 car) {
     font_set_spacing(0.0f, 7.0f);
     font_print(profile_bio_buffer.biographies[car][profile_state.language]);
     if (profile_state.bio_scroll_line != 0) {
-        pulse = mathutil_sin(182.04445f * (180.0f * progress));
+        pulse = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * progress));
         if (profile_state.anim_duration > 0) {
             pulse = 0.0f;
         }
@@ -539,7 +540,7 @@ void profile_draw_pilot_bio_panel(s16 car) {
         SprToBuf(&packet);
     }
     if (profile_bio_line_count[0] - 10 - profile_state.bio_scroll_line > 0) {
-        pulse = mathutil_sin(182.04445f * (180.0f * progress));
+        pulse = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * progress));
         if (profile_state.anim_duration < 0) {
             pulse = 0.0f;
         }
@@ -929,7 +930,7 @@ void ProfileMenuDisp(void *context) {
         packet.flags = 0x10000A;
         packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
         if (active && (flags & 0x60000000)) {
-            sine = mathutil_sin(182.04445f * (180.0f * RATIO()));
+            sine = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * RATIO()));
             packet.scale_x *= 1.0f + 0.5f * sine;
             packet.scale_y *= 1.0f + 0.5f * sine;
             packet.alpha = 1.0f - (0.5f * sine);
@@ -943,7 +944,7 @@ void ProfileMenuDisp(void *context) {
         packet.flags = 10;
         packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
         if ((state->anim_flags & 0x80000000) && (state->anim_flags & 0x60000000)) {
-            sine = mathutil_sin(182.04445f * (180.0f * RATIO()));
+            sine = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * RATIO()));
             packet.scale_x *= 1.0f + 0.5f * sine;
             packet.scale_y *= 1.0f + 0.5f * sine;
             packet.alpha = 1.0f - (0.5f * sine);
@@ -957,7 +958,7 @@ void ProfileMenuDisp(void *context) {
         packet.flags = 0x8000A;
         packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
         if ((state->anim_flags & 0x80000000) && (state->anim_flags & 0x60000000)) {
-            sine = mathutil_sin(182.04445f * (180.0f * RATIO()));
+            sine = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * RATIO()));
             packet.scale_x *= 1.0f + 0.3f * sine;
             packet.scale_y *= 1.0f + 0.3f * sine;
             packet.alpha = 1.0f - 0.5f * sine;
@@ -971,7 +972,7 @@ void ProfileMenuDisp(void *context) {
         packet.flags = 10;
         packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
         if ((state->anim_flags & 0x80000000) && (state->anim_flags & 0x60000000)) {
-            sine = mathutil_sin(182.04445f * (180.0f * RATIO()));
+            sine = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * RATIO()));
             packet.scale_x *= 1.0f + 0.3f * sine;
             packet.scale_y *= 1.0f + 0.3f * sine;
             packet.alpha = 1.0f - 0.5f * sine;
@@ -1179,8 +1180,8 @@ s32 profile_turntable_machine_view_callback(void *context) {
     mathutil_mtxA_to_mtxB();
     CalcSingleLight(&light_menu_def);
     mathutil_mtxA_from_identity();
-    mathutil_mtxA_rotate_x((s32)(182.04445f * obj->rot_x));
-    mathutil_mtxA_rotate_y((s32)(182.04445f * (game_frame_count % 360)));
+    mathutil_mtxA_rotate_x((s32)(ANGLE_PER_DEGREE * obj->rot_x));
+    mathutil_mtxA_rotate_y((s32)(ANGLE_PER_DEGREE * (game_frame_count % 360)));
     mathutil_mtxA_scale_uniform(2.0f);
     mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
     mathutil_mtxA_from_mtxB_mult_right(av_system_mathutil_data->scratchMtx);
@@ -1418,8 +1419,8 @@ s32 profile_machine_preview_view_callback(void *context) {
     mathutil_mtxA_to_mtxB();
     CalcSingleLight(&light_menu_def);
     mathutil_mtxA_from_identity();
-    mathutil_mtxA_rotate_x((s32)(182.04445f * obj->rot_x));
-    mathutil_mtxA_rotate_y((s32)(182.04445f * obj->rot_y));
+    mathutil_mtxA_rotate_x((s32)(ANGLE_PER_DEGREE * obj->rot_x));
+    mathutil_mtxA_rotate_y((s32)(ANGLE_PER_DEGREE * obj->rot_y));
     mathutil_mtxA_translate(&offset);
     mathutil_mtxA_scale_uniform(2.0f);
     mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);

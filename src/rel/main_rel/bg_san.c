@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "game/main_rel/model_vertex.h"
 #include "rel/main_rel/alloc_api.h"
@@ -761,11 +762,11 @@ void bg_san_update_spot_lights(BgSanWork *work, u32 view_count_mask) {
             light->color.z = y;
         } else {
             light->color.x = PPC_FABS(mathutil_sin(
-                (game_frame_count * 182.04445f)));
+                (game_frame_count * ANGLE_PER_DEGREE)));
             light->color.y = PPC_FABS(mathutil_sin(
-                (game_frame_count * 182.04445f * 0.5)));
+                (game_frame_count * ANGLE_PER_DEGREE * 0.5)));
             light->color.z = PPC_FABS(mathutil_sin(
-                (game_frame_count * 182.04445f * 2.0)));
+                (game_frame_count * ANGLE_PER_DEGREE * 2.0)));
         }
 
         spot_light_update_rot(light, view_count_mask);

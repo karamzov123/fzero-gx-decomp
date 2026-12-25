@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "dol/mtx.h"
 #include "rel/main_rel/car_api.h"
 #include "dol/mathutil_angle.h"
@@ -149,11 +150,11 @@ void bg_for_update_spot_lights(BgForWork *container, u32 view_count_mask) {
             entry->color.z = 0.0f;
         } else {
             entry->color.x = PPC_FABS(mathutil_sin(
-                (182.04445f * game_frame_count)));
+                (ANGLE_PER_DEGREE * game_frame_count)));
             entry->color.y = PPC_FABS(mathutil_sin(
-                ((((game_frame_count) * 182.04445f) * 0.5))));
+                ((((game_frame_count) * ANGLE_PER_DEGREE) * 0.5))));
             entry->color.z = PPC_FABS(mathutil_sin(
-                (2.0 * (182.04445f * game_frame_count))));
+                (2.0 * (ANGLE_PER_DEGREE * game_frame_count))));
         }
         spot_light_update_rot(entry, saved_arg);
     }

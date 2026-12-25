@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "dol/mathutil_angle.h"
 #include "types.h"
 #include "dol/mathutil.h"
@@ -55,24 +56,24 @@ void frustum_set_camera(FrustumVec *pos, FrustumAngles *rot, f32 fov, f32 aspect
     game_scene_work->frustum.offsetY = offsetY;
 
     if (0.0f == offsetY) {
-        s32 t = (s16)(182.04445f * fov);
+        s32 t = (s16)(ANGLE_PER_DEGREE * fov);
         top = -t / 2;
         bottom = t / 2;
     } else {
-        tanHalf = mathutil_tan(182.04445f * (0.5f * fov));
+        tanHalf = mathutil_tan(ANGLE_PER_DEGREE * (0.5f * fov));
         top = -mathutil_atan(tanHalf * (1.0 - offsetY));
         bottom = mathutil_atan(tanHalf * (1.0 + offsetY));
     }
 
     if (0.0f == offsetX) {
-        s16 x = mathutil_atan(aspect * mathutil_tan(182.04444885253906 * (0.5 * fov)));
+        s16 x = mathutil_atan(aspect * mathutil_tan(ANGLE_PER_DEGREE * (0.5 * fov)));
         s32 t = (s16)(x * 2);
         left = t / 2;
         right = -t / 2;
     } else {
         f32 s;
         if (0.0f == offsetY) {
-            s = aspect * mathutil_tan(182.04445f * (0.5f * fov));
+            s = aspect * mathutil_tan(ANGLE_PER_DEGREE * (0.5f * fov));
         } else {
             s = tanHalf * aspect;
         }

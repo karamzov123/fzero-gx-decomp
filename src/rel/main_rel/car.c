@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "game/float_check.h"
 #include "game/main_rel/parts.h"
@@ -789,7 +790,7 @@ static char car_str_fmt_pxl_percent[16] = "pxl (%2.2f)\n";
    created after 7EB8C's 0.0f / 1.19e-7 and before 1.0f. Body inferred from the car_calc_emblem_depth_scale family below (no retail copy). */
 static f32 depth_fade_far(f32 z, f64 absZ) {
     f32 result = 0.0f;
-    if (absZ < 1.1920928955078125e-7)
+    if (absZ < FLT_EPSILON)
         return result;
     if (z < 0.1)
         result = z;
@@ -814,7 +815,7 @@ static f32 depth_fade_far(f32 z, f64 absZ) {
 
 /* degrees to the 0x10000-per-turn angle unit; folds to an int constant (315 gives 0xE000) */
 
-#define DEG_TO_S16(deg) ((s16)(182.04445f * (deg)))
+#define DEG_TO_S16(deg) ((s16)(ANGLE_PER_DEGREE * (deg)))
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
@@ -848,7 +849,7 @@ void car_draw_body_emblem(Car *car, f32 alpha) {
 
     emblem_scale = 0.0f;
 
-    if (PPC_FABSF(mathutilData->mtxA[2][3]) < 1.1920928955078125e-7) {
+    if (PPC_FABSF(mathutilData->mtxA[2][3]) < (f64)FLT_EPSILON) {
         emblem_scale = 0.0f;
     } else if (mathutilData->mtxA[2][3] < 0.15000000074505807) {
         emblem_scale = 1.0f + 0.05f / mathutilData->mtxA[2][3];
@@ -866,7 +867,7 @@ void car_draw_body_emblem(Car *car, f32 alpha) {
 /* 0 when |z| is below epsilon or z is not below the limit, else 1 + k / z. */
 static inline f32 car_calc_emblem_depth_scale(f32 z, f64 absZ, f64 limit, f32 k) {
     f32 result = 0.0f;
-    if (absZ < 1.1920928955078125e-7) {
+    if (absZ < FLT_EPSILON) {
         result = 0.0f;
     } else if (z < limit) {
         result = 1.0f + k / z;
@@ -923,7 +924,7 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
             if (car->body != NULL) {
                 lim = 30.0f;
                 lim = clampf(-lim * car->body->angular_momentum.y / 256.0f, -lim, lim);
-                mathutil_mtxA_rotate_y(182.04445f * lim);
+                mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * lim);
             }
         } else if (flags & 0x40000000) {
             Vec3 pos;
@@ -953,9 +954,9 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
                 rate = 60.0f;
                 if ((s16)part == 1) {
                     angle = t * rate;
-                    mathutil_mtxA_rotate_y(182.04445f * (s16)(360.0f - angle));
+                    mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (s16)(360.0f - angle));
                 } else {
-                    mathutil_mtxA_rotate_y(182.04445f * (s16)(t * rate));
+                    mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (s16)(t * rate));
                 }
             }
         }
@@ -2780,7 +2781,7 @@ s8 car_calc_lod(Car *car, f32 scale)
         return 5;
     }
     mathutil_mtxA_tf_point(&object->center, &vector);
-    if (vector.z > -1.1920929e-7f) {
+    if (vector.z > -FLT_EPSILON) {
         return level;
     }
     depth = -vector.z * get_perspective_tan();
@@ -2854,7 +2855,7 @@ f32 car_calc_screen_size(Car *obj, s16 index, u8 is_custom, f32 value) {
     mathutil_mtxA_from_mtxB_mult_right(obj->body->mtx);
     mathutil_mtxA_tf_point(&model->center, &result);
 
-    if (result.z > (-1.1920929e-7f)) {
+    if (result.z > (-FLT_EPSILON)) {
         return (1000.0f);
     }
 
@@ -4217,7 +4218,7 @@ void car_draw_main_model(Car *car, s8 index, f32 alpha) {
         } else if (flag) {
             objput_load_or_clear_tex_mtxs(1);
             mathutil_mtx_from_identity(av_system_mathutil_data->scratchMtx);
-            av_system_mathutil_data->scratchMtx[1][3] = mathutil_sin(((int)((game_frame_count % 180) * 182.04445f) + 0x4000));
+            av_system_mathutil_data->scratchMtx[1][3] = mathutil_sin(((int)((game_frame_count % 180) * ANGLE_PER_DEGREE) + 0x4000));
             objput_set_tex_mtx(0, av_system_mathutil_data->scratchMtx);
         }
     }
@@ -4475,7 +4476,7 @@ void car_calc_part_mtxs_fsting(Car *object) {
     mathutil_mtxA_from_translate(&first_pos);
 
     if (object->body != 0) {
-        mathutil_mtxA_rotate_y(182.04445f * CLAMP_LOW_FIRST(-30.0f * object->body->angular_momentum.y / 256.0f, -30.0f, 30.0f));
+        mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * CLAMP_LOW_FIRST(-30.0f * object->body->angular_momentum.y / 256.0f, -30.0f, 30.0f));
     }
 
     mathutil_mtxA_to_mtx(object->part_mtxs[0]);
@@ -5374,7 +5375,7 @@ void car_calc_part_mtxs_rrock(Car *object) {
 /* fzgx:begin car_calc_part_mtxs_rainp */
 /* degrees to binary angle units (65536 / 360) */
 
-#define DEG_TO_S16(deg) (182.04445f * (s16)(deg))
+#define DEG_TO_S16(deg) (ANGLE_PER_DEGREE * (s16)(deg))
 
 void car_calc_part_mtxs_rainp(Car *car) {
     s16 a;
@@ -7928,7 +7929,7 @@ void car_draw_story_model(void *mtx) {
                 mathutil_mtxA_peek();
                 if (i) {
                     u32 *q = &game_frame_count;
-                    mathutil_mtxA_rotate_y((182.04445f * (*q % 360)));
+                    mathutil_mtxA_rotate_y((ANGLE_PER_DEGREE * (*q % 360)));
                 }
                 gxutil_load_pos_nrm_mtxA();
                 objput_draw_model(car_story_models.list->entries[i].model);

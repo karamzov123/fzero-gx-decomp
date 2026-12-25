@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "dol/mathutil_angle.h"
 #include "game/mtx34.h"
@@ -526,7 +527,7 @@ void skl_apply_blend_and_scale(Skeleton *skeleton) {
     if (skeleton->blend_frame < skeleton->blend_length) {
         t = skeleton->blend_frame / skeleton->blend_length;
         if (skeleton->flags & 0xC00) {
-            t = mathutil_sin((182.04445f * (90.0f * t)));
+            t = mathutil_sin((ANGLE_PER_DEGREE * (90.0f * t)));
             if (skeleton->flags & 0x800) {
                 t *= t;
             }
@@ -706,9 +707,9 @@ void skl_calc_joint(Skeleton *skeleton, SkeletonJoint *joint, s32 previous) {
         vec_set_xyz(&rot, 0.0f, 0.0f, 0.0f);
         mathutil_mtxA_mult_right(joint->bone_mtx);
         if ((skeleton->flags & 2) != 0) {
-            mathutil_mtxA_rotate_z((182.04445f * (joint->mirror->rot_z * 45)));
-            mathutil_mtxA_rotate_y((182.04445f * (joint->mirror->rot_y * 45)));
-            mathutil_mtxA_rotate_x((182.04445f * (joint->mirror->rot_x * 45)));
+            mathutil_mtxA_rotate_z((ANGLE_PER_DEGREE * (joint->mirror->rot_z * 45)));
+            mathutil_mtxA_rotate_y((ANGLE_PER_DEGREE * (joint->mirror->rot_y * 45)));
+            mathutil_mtxA_rotate_x((ANGLE_PER_DEGREE * (joint->mirror->rot_x * 45)));
         }
         if ((joint->flags & 1) != 0) {
             mathutil_mtxA_to_mtx(joint->mtx);
@@ -720,9 +721,9 @@ void skl_calc_joint(Skeleton *skeleton, SkeletonJoint *joint, s32 previous) {
                 if ((joint->mirror->flags & 16) != 0) rot.y = -rot.y;
                 if ((joint->mirror->flags & 32) != 0) rot.z = -rot.z;
             }
-            mathutil_mtxA_rotate_z((182.04445f * rot.z));
-            mathutil_mtxA_rotate_y((182.04445f * rot.y));
-            mathutil_mtxA_rotate_x((182.04445f * rot.x));
+            mathutil_mtxA_rotate_z((ANGLE_PER_DEGREE * rot.z));
+            mathutil_mtxA_rotate_y((ANGLE_PER_DEGREE * rot.y));
+            mathutil_mtxA_rotate_x((ANGLE_PER_DEGREE * rot.x));
         } else if ((joint->flags & 4) == 0) {
             mathutil_mtxA_mult_right(joint->rest_mtx);
         }
@@ -792,9 +793,9 @@ void skl_calc_joint_lerp_frames(Skeleton *skeleton, SkeletonJoint *joint, u16 fr
             rot.x = -rot.x;
             rot.y = -rot.y;
         }
-        mathutil_mtxA_rotate_z((182.04445f * rot.z));
-        mathutil_mtxA_rotate_y((182.04445f * rot.y));
-        mathutil_mtxA_rotate_x((182.04445f * rot.x));
+        mathutil_mtxA_rotate_z((ANGLE_PER_DEGREE * rot.z));
+        mathutil_mtxA_rotate_y((ANGLE_PER_DEGREE * rot.y));
+        mathutil_mtxA_rotate_x((ANGLE_PER_DEGREE * rot.x));
     } else {
         mathutil_mtxA_mult_right(joint->rest_mtx);
     }
@@ -963,7 +964,7 @@ void skl_solve_ik(Skeleton *skeleton, SkeletonJoint *joint) {
         }
         chain[n++] = node;
     }
-    if (n == 0 || (n == 1 && chain[0]->length > 1.1920929e-7f)) {
+    if (n == 0 || (n == 1 && chain[0]->length > FLT_EPSILON)) {
         chain[n++] = node;
     }
     mathutil_mtxA_from_mtx(node->mtx);

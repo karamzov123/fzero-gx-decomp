@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "game/skeleton.h"
 #include "rel/main_rel/car_api.h"
 #include "dol/av.h"
@@ -1460,13 +1461,13 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
             obj->scale.z = bg_curve_eval_cursor(anim->scale[2].count, anim->scale[2].keys, &anim->scale[2].cursor[view], t);
         }
         if (anim->rot[0].keys) {
-            obj->rot_x = 182.04445f * bg_curve_eval_cursor(anim->rot[0].count, anim->rot[0].keys, &anim->rot[0].cursor[view], t);
+            obj->rot_x = ANGLE_PER_DEGREE * bg_curve_eval_cursor(anim->rot[0].count, anim->rot[0].keys, &anim->rot[0].cursor[view], t);
         }
         if (anim->rot[1].keys) {
-            obj->rot_y = 182.04445f * bg_curve_eval_cursor(anim->rot[1].count, anim->rot[1].keys, &anim->rot[1].cursor[view], t);
+            obj->rot_y = ANGLE_PER_DEGREE * bg_curve_eval_cursor(anim->rot[1].count, anim->rot[1].keys, &anim->rot[1].cursor[view], t);
         }
         if (anim->rot[2].keys) {
-            obj->rot_z = 182.04445f * bg_curve_eval_cursor(anim->rot[2].count, anim->rot[2].keys, &anim->rot[2].cursor[view], t);
+            obj->rot_z = ANGLE_PER_DEGREE * bg_curve_eval_cursor(anim->rot[2].count, anim->rot[2].keys, &anim->rot[2].cursor[view], t);
         }
         if (anim->pos[0].keys) {
             obj->pos.x = bg_curve_eval_cursor(anim->pos[0].count, anim->pos[0].keys, &anim->pos[0].cursor[view], t);
@@ -2478,7 +2479,7 @@ void background_draw_start_grid(void) {
         if (x > keys[4].time) {
             current_background.start_board_active = 0;
         }
-        angle = (s16)(bg_curve_eval(x, 5, keys) * 182.04445f);
+        angle = (s16)(bg_curve_eval(x, 5, keys) * ANGLE_PER_DEGREE);
 #if VERSION == VERSION_JPN
         /* GFZJ01 has no game_is_rolling_start gate on this trigger. */
         if (3.0 == x && (s16)game_get_submode() == SMD_GAME_RACE_START) {

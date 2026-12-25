@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "game/float_check.h"
 #include "dol/av.h"
 #include "minmax.h"
@@ -32,7 +33,7 @@ void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far) {
     current_perspective.near = near;
     current_perspective.far = far;
     current_perspective.aspect = aspect;
-    current_perspective.tan = mathutil_tan((182.04444885253906 * (0.5 * fovy)));
+    current_perspective.tan = mathutil_tan((ANGLE_PER_DEGREE * (0.5 * fovy)));
     current_perspective.invTan = 1.0 / current_perspective.tan;
 }
 

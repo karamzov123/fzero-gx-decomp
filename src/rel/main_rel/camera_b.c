@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "game/float_check.h"
 #include "rel/main_rel/frustum_api.h"
 #include "dol/render.h"
@@ -445,7 +446,7 @@ void GameCameraExec(GameCamera *cam) {
                 mathutil_mtx_copy(car_mtx, goal_mtx);
             }
             mathutil_mtxA_from_mtx(goal_mtx);
-            mathutil_mtxA_rotate_y((s32)(182.04445f * (s16)(s32)(0.4f * car_body->draw_yaw)));
+            mathutil_mtxA_rotate_y((s32)(ANGLE_PER_DEGREE * (s16)(s32)(0.4f * car_body->draw_yaw)));
             mathutil_mtxA_to_mtx(goal_mtx);
             k = (((f32)(speed / 5000.0f)) < 0.05) ? 0.05 : ((f32)(speed / 5000.0f)) > 0.12 ? (0.12) : ((f32)(speed / 5000.0f));
             k *= car_get_camera_follow_rate(cam->car_index);

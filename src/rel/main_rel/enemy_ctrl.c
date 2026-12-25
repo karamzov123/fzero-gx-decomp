@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "dol/av.h"
 #include "rel/main_rel/coli_api.h"
 #include "rel/main_rel/car_api.h"
@@ -1511,7 +1512,7 @@ void EnemyControlMain(CarBody *car) {
     if ((ai->flags >> 23) & 1) {
         ai->flags |= 0x40000000;
     }
-    if (boost < 1.1920929e-7f) {
+    if (boost < FLT_EPSILON) {
         ai->flags &= ~0x20000;
     } else if (car->energy > enemy_ctrl_params[ai->param].min_energy) {
         if (car->boost_timer == 0 && ((ai->flags >> 17) & 1)) {

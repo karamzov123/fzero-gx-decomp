@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/sel/sel_api.h"
@@ -2445,10 +2446,10 @@ void sel_disp_car_cursors(void) {
                 scale.y = sel_car_map_scale.y;
             }
             pos.z = 0.5f + 0.01f * (depth_order + 1);
-            rot = 182.04445f * (360 - (s16)(0.5f * game_frame_count) % 360);
+            rot = ANGLE_PER_DEGREE * (360 - (s16)(0.5f * game_frame_count) % 360);
             if (*state != 0) {
                 s16 ang = MIN(180, (game_frame_count - race_select.decision_time[i]) * 8);
-                f32 s = mathutil_sin(182.04445f * ang);
+                f32 s = mathutil_sin(ANGLE_PER_DEGREE * ang);
                 f32 size = 1.0f + 0.4f * s;
 
                 if (ang >= 180) {
@@ -2482,7 +2483,7 @@ void sel_disp_car_cursors(void) {
             }
             SprToBuf(&packet);
 
-            rot = 182.04445f * ((s16)(3.427f * game_frame_count) % 360);
+            rot = ANGLE_PER_DEGREE * ((s16)(3.427f * game_frame_count) % 360);
             if (*state != 0) {
                 rot = 0;
             } else {
@@ -2738,9 +2739,9 @@ s32 sel_car_map_view_callback(void *context) {
                 t = (f32)game_mode_frame_count / 60.0f;
                 mathutil_mtxA_scale_uniform(CLAMP_LOW_FIRST(t, 0.0f, 1.0f));
             }
-            mathutil_mtxA_rotate_x((s32)(182.04445f * (315.0f - 2.0f * cur.z)));
+            mathutil_mtxA_rotate_x((s32)(ANGLE_PER_DEGREE * (315.0f - 2.0f * cur.z)));
             if (mask != 0 && flag != 1) {
-                mathutil_mtxA_rotate_y((s32)(182.04445f * (f32)(game_frame_count % 360)));
+                mathutil_mtxA_rotate_y((s32)(ANGLE_PER_DEGREE * (f32)(game_frame_count % 360)));
                 mathutil_mtxA_scale_uniform(1.3f);
             } else {
                 mathutil_mtxA_rotate_y(0x6000);
@@ -4431,7 +4432,7 @@ void sel_disp_left_right_arrows(const RaceSelect *select, s32 y) {
         elapsed_angle = (game_frame_count - (s16)move_time) * 21;
         angle = 180;
         if (elapsed_angle <= 180) angle = elapsed_angle;
-        pulse = mathutil_sin((s32)(182.04445f * (f32)angle));
+        pulse = mathutil_sin((s32)(ANGLE_PER_DEGREE * (f32)angle));
         sel_disp_side_arrow(38, y, sel_left_right_arrow_side == 1 ? pulse : 0.0f, 1);
         sel_disp_side_arrow(38, y, sel_left_right_arrow_side == 0 ? pulse : 0.0f, 0);
     }
@@ -4782,9 +4783,9 @@ s32 sel_pilot_view_callback_ac(void *context) {
     } else {
         e = table;
     }
-    pos.x = e->dist * -mathutil_sin((s32)(182.04445f * e->angle));
+    pos.x = e->dist * -mathutil_sin((s32)(ANGLE_PER_DEGREE * e->angle));
     pos.y = e->pos_y;
-    pos.z = e->dist * -mathutil_sin((s16)((s32)(182.04445f * e->angle) + 0x4000));
+    pos.z = e->dist * -mathutil_sin((s16)((s32)(ANGLE_PER_DEGREE * e->angle) + 0x4000));
     intr.x = e->intr_x;
     intr.y = e->intr_y;
     intr.z = 0.0f;

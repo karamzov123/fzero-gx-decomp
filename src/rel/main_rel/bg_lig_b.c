@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "minmax.h"
 #include "version.h"
 #include "game/scene_models.h"
@@ -97,7 +98,7 @@ void bg_lig_b_stripped_spawner_a(Vec3 *out_up, Vec3 *out_zero, f64 *out_d, f32 *
     out_f[4] = 21.0f;
     out_d[3] = 0.04;
     out_f[5] = 0.08f;
-    out_d[4] = 182.04444885253906;
+    out_d[4] = ANGLE_PER_DEGREE;
     out_d[5] = 1.5;
 }
 
@@ -160,7 +161,7 @@ void bg_lig_spawn_smoke(Vec3 *pos, f32 scale) {
                 desc.color.z = 255.0f * tint / 255.0f;
                 desc.end.x = 0.05 + 0.02 * RAND();
                 desc.end.y = 0.2f;
-                desc.per_type_short_a = 182.04444885253906 * (RAND() - 0.5);
+                desc.per_type_short_a = ANGLE_PER_DEGREE * (RAND() - 0.5);
                 effect_spawn(&desc);
             }
         }

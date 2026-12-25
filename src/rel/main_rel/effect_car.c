@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "game/main_rel/live_camera_types.h"
 #include "game/mtx34.h"
@@ -653,7 +654,7 @@ void effect_car_colip_update(EffectObject *effect) {
         s32 stop = 0;
         if (effect->per_type_int != 0) {
             effect->per_type_int--;
-            if (power <= 1.1920929e-7f) {
+            if (power <= FLT_EPSILON) {
                 stop = 1;
             }
         } else if (power < 0.1f || speed < 1.0f) {
@@ -1368,10 +1369,10 @@ void effect_car_spawn_belt(EffectObject *car) {
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
  * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x2EBC..0x2EE4 in retail order (strip_allow.txt). */
 static void effect_car_stripped_angle_color_constants(f32 *f, f64 *d) {
-    f[0] = 182.04445f;
+    f[0] = ANGLE_PER_DEGREE;
     f[1] = 0.5647059f;
     f[2] = 0.6901961f;
-    d[0] = 182.04444885253906;
+    d[0] = ANGLE_PER_DEGREE;
     d[1] = 5.0;
     d[2] = 0.61;
     f[3] = 16384.0f;

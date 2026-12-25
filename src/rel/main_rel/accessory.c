@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "dol/av.h"
 #include "dol/mathutil_quat.h"
@@ -523,7 +524,7 @@ void accessory_update_for_rob(Rob *owner) {
             model = &entry->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[entry->part]];
             accessory_is_settling = 0;
             range = owner->slots[ROB_BODY].skeleton;
-            if (PPC_FABS(range->motion.frame - range->motion.speed) <= 1.1920928955078125e-7) {
+            if (PPC_FABS(range->motion.frame - range->motion.speed) <= FLT_EPSILON) {
                 a = accessory_zero_vec;
                 b = a;
                 mathutil_mtxA_from_mtx(model->mtx);
@@ -1341,7 +1342,7 @@ void accessory_init_gordon_eri_o(Accessory *acc) {
     link_node_b = obj->links[i].b;
     a_weight = link_node_a->weight;
     if (a_weight >= zero && (b_weight = link_node_b->weight) < zero) {
-    if (a_weight < 1.1920929e-7f) {
+    if (a_weight < FLT_EPSILON) {
     new_weight = -2.0f;
     } else {
     new_weight = 2.0f * -a_weight;
@@ -1353,7 +1354,7 @@ void accessory_init_gordon_eri_o(Accessory *acc) {
     b_weight_rev = link_node_b->weight;
     zero_rev = 0.0f;
     if (b_weight_rev >= zero_rev && a_weight < zero_rev) {
-    if (b_weight_rev < 1.1920929e-7f) {
+    if (b_weight_rev < FLT_EPSILON) {
     new_weight = -2.0f;
     } else {
     new_weight = 2.0f * -b_weight_rev;
@@ -2185,7 +2186,7 @@ void accessory_init_falcon_front_o(Accessory *obj) {
 
         for (i = 0; i < 4; i++) {
             for (j = 0; j < 4; j++) {
-                if (1.1920929e-7f + obj->nodes[i * 4 + j].weight < 0.0f) {
+                if (FLT_EPSILON + obj->nodes[i * 4 + j].weight < 0.0f) {
                     obj->nodes[i * 4 + j].weight = -accessory_pow_int((8.0 - (i + j)), 2.0f);
                     obj->nodes[i * 4 + j].weight *= 0.00390625f;
                 }
@@ -2351,7 +2352,7 @@ void accessory_init_falcon_front_u(Accessory *g) {
             na = g->links[i].a;
             nb = g->links[i].b;
             if (na->weight >= 0.0f && nb->weight < 0.0f) {
-                if (na->weight < 1.1920929e-7f) {
+                if (na->weight < FLT_EPSILON) {
                     t = -2.0f;
                 } else {
                     t = 2.0f * -na->weight;
@@ -2360,7 +2361,7 @@ void accessory_init_falcon_front_u(Accessory *g) {
                     nb->weight = t;
                 }
             } else if (nb->weight >= 0.0f && na->weight < 0.0f) {
-                if (nb->weight < 1.1920929e-7f) {
+                if (nb->weight < FLT_EPSILON) {
                     t = -2.0f;
                 } else {
                     t = 2.0f * -nb->weight;
@@ -2529,7 +2530,7 @@ void accessory_init_james_hair(Accessory *list) {
     for (i = 0; i < groups; i++) {
         neg = -(f32)i;
         for (n = 0; n < 3; n++) {
-            if (1.1920929e-7f + list->nodes[i * 3 + n].weight < 0.0f) {
+            if (FLT_EPSILON + list->nodes[i * 3 + n].weight < 0.0f) {
                 list->nodes[i * 3 + n].weight = neg / groups;
             }
         }
@@ -4847,7 +4848,7 @@ void accessory_init_jack_hair(Accessory *obj) {
         for (i = 0; i < n; i++) {
             for (j = 0; j < per; j++) {
                 idx = i * per + j;
-                if (1.1920929e-7f + obj->nodes[idx].weight < 0.0f) {
+                if (FLT_EPSILON + obj->nodes[idx].weight < 0.0f) {
                     obj->nodes[idx].weight = -(f32)i / n;
                 }
             }
@@ -5267,7 +5268,7 @@ void accessory_init_hige(Accessory *obj) {
         for (i = 0; i < n; i++) {
             for (j = 0; j < 4; j++) {
                 idx = i * 4 + j;
-                if (1.1920929e-7f + obj->nodes[idx].weight < 0.0f) {
+                if (FLT_EPSILON + obj->nodes[idx].weight < 0.0f) {
                     obj->nodes[idx].weight = -accessory_pow_int(i, 2.0f);
                     obj->nodes[idx].weight /= accessory_pow_int(n, 2.0f);
                     obj->nodes[idx].weight *= 0.75f;

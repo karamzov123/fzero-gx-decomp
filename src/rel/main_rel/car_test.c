@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "dol/av.h"
 #include "dol/mathutil_angle.h"
 #include "dolphin/gx/GXLightObj.h"
@@ -56,7 +57,7 @@ extern void car_free_array(void *, s8);
 extern void car_draw_emblem_part_common(void *car, u32 part, u32 flags, f32 alpha);
 
 /* degrees to the 0x10000-per-turn angle unit; folds to an int constant (315 gives 0xE000) */
-#define DEG_TO_S16(deg) ((s16)(182.04445f * (deg)))
+#define DEG_TO_S16(deg) ((s16)(ANGLE_PER_DEGREE * (deg)))
 
 
 
@@ -224,7 +225,7 @@ void car_test_draw_car(Car *car) {
         }
         mathutil_mtxA_translate(&car->body->pos);
         if (car_test_scene->mode == CAR_TEST_MODE_ALL_DISP) {
-            mathutil_mtxA_rotate_y((182.04445f * (game_frame_count % 360)));
+            mathutil_mtxA_rotate_y((ANGLE_PER_DEGREE * (game_frame_count % 360)));
         }
         {
             u8 *c = car_test_scene->lights->color;
@@ -908,7 +909,7 @@ void car_test_update_lights(void) {
         /* a 20-point circle about each axis, closed by repeating the first point */
         for (i = 0; i < 20; i++) {
             mathutil_mtxA_from_identity();
-            mathutil_mtxA_rotate_y(182.04445f * (i * 360 / 20));
+            mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (i * 360 / 20));
             mathutil_mtxA_rotate_z(car_test_scene->lights->rot_z);
             mathutil_mtxA_tf_point(&w, &pts[i]);
         }
@@ -918,7 +919,7 @@ void car_test_update_lights(void) {
         for (i = 0; i < 20; i++) {
             mathutil_mtxA_from_identity();
             mathutil_mtxA_rotate_y(car_test_scene->lights->rot_y);
-            mathutil_mtxA_rotate_z(182.04445f * (i * 360 / 20));
+            mathutil_mtxA_rotate_z(ANGLE_PER_DEGREE * (i * 360 / 20));
             mathutil_mtxA_tf_point(&w, &pts[i]);
         }
         memcpy(&pts[20], &pts[0], sizeof(Vec3));

@@ -1,3 +1,4 @@
+#include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "rel/main_rel/enemy_ctrl_b_api.h"
 #include "rel/main_rel/enemy_ctrl_c_api.h"
@@ -3117,7 +3118,7 @@ void hud_draw_course_map_marks(f32 fov, f32 x, f32 y) {
     HudWorldPos *point;
     f32 phase;
     f32 tan_half_fov;
-    tan_half_fov = mathutil_tan((s32)(182.04445f * (0.5f * fov)));
+    tan_half_fov = mathutil_tan((s32)(ANGLE_PER_DEGREE * (0.5f * fov)));
     packet = sprite_default_packet;
     packet.image = HUD_IMAGE(0x9425);
     sprite_set_cell_grid(0, 0, 16, 14, 2, 5);
