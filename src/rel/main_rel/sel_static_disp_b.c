@@ -653,8 +653,8 @@ void result_draw_destroy_count(u32 pos_x, u32 pos_y, u32 view) {
             packet.x = (f32)(s32)pos_x - (f32)((i - 1) % 5) * size;
             packet.y = (f32)(s32)pos_y;
             packet.flags = 15;
-            packet.scale_x *= size / (f32)bitmap_get_image_width(packet.image);
-            packet.scale_y *= size / (f32)bitmap_get_image_width(packet.image);
+            packet.scale_x *= size / bitmap_get_image_width(packet.image);
+            packet.scale_y *= size / bitmap_get_image_width(packet.image);
             SprToBuf(&packet);
         }
         pos_y = (s32)((s32)pos_y - 15.0f);
@@ -666,8 +666,8 @@ void result_draw_destroy_count(u32 pos_x, u32 pos_y, u32 view) {
             packet.x = (f32)(s32)pos_x - (f32)((j - 1) % 5) * size;
             packet.y = (f32)(s32)pos_y;
             packet.flags = 15;
-            packet.scale_x *= size / (f32)bitmap_get_image_width(packet.image);
-            packet.scale_y *= size / (f32)bitmap_get_image_width(packet.image);
+            packet.scale_x *= size / bitmap_get_image_width(packet.image);
+            packet.scale_y *= size / bitmap_get_image_width(packet.image);
             SprToBuf(&packet);
         }
         pos_y = (s32)((s32)pos_y - 15.0f);
@@ -679,8 +679,8 @@ void result_draw_destroy_count(u32 pos_x, u32 pos_y, u32 view) {
             packet.x = (f32)((s32)pos_x - i * 12);
             packet.y = (f32)(s32)pos_y;
             packet.flags = 15;
-            packet.scale_x *= size / (f32)bitmap_get_image_width(packet.image);
-            packet.scale_y *= size / (f32)bitmap_get_image_width(packet.image);
+            packet.scale_x *= size / bitmap_get_image_width(packet.image);
+            packet.scale_y *= size / bitmap_get_image_width(packet.image);
             SprToBuf(&packet);
         }
     }
@@ -882,7 +882,7 @@ void result_draw_time_text(u32 pos_x, u32 pos_y, u32 view, u32 min, u32 sec, u32
 
     font_reset();
     font_set_type(0x13);
-    font_enable_flags((u32)0x8000 << 16);
+    font_enable_flags(0x8000 << 16);
     font_set_align(2);
     font_set_color(color);
     font_set_spacing(-2.0f, 0.0f);
@@ -1046,7 +1046,7 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
     }
     active_face = hud_draw_rank_faces(face_bounds, entry_count, 0);
     slot_count = face_is_players_only() ? 4 : 6;
-    i = (u8)entry_count;
+    i = entry_count;
     if ((u32)i < slot_count) {
     for (; i < slot_count; i++) {
             packet = sprite_default_packet;
@@ -1435,8 +1435,8 @@ BOOL result_is_row_highlighted(s32 list_kind, s32 *row) {
     }
     if (in_4_5_6_9_10(list_kind)) {
         r = 0;
-        if ((s32)((u32)ranking_has_new_record()) != 0) {
-            if (row[8] == (s32)((u32)ranking_get_new_record_index())) {
+        if ((s32)(ranking_has_new_record()) != 0) {
+            if (row[8] == (s32)(ranking_get_new_record_index())) {
                 r = 1;
             }
         }
@@ -2006,7 +2006,7 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
         font_set_z(48.0f);
         name_buf[16] = 0;
         strncpy(name_buf, row->record_name, 16);
-        if (result_mode == 6 && row->index == (s32)((u32)ranking_get_new_record_index())) {
+        if (result_mode == 6 && row->index == (s32)(ranking_get_new_record_index())) {
             if (result_name_entry_full != 0) {
                 length = strlen(name_buf);
             } else {
@@ -2025,7 +2025,7 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
                 ptr += 2;
             }
         }
-        if (result_mode == 6 && row->index == (s32)((u32)ranking_get_new_record_index())) {
+        if (result_mode == 6 && row->index == (s32)(ranking_get_new_record_index())) {
             font_set_color((GXColor){0xFF, 0xFF, 0x00, 0xFF});
             font_set_add_color((GXColor){0x00, 255.0f * mathutil_sin((s16)(game_anim_frame_count << 8)), 255.0f * mathutil_sin((s16)(game_anim_frame_count << 8)), 0x00});
             if (result_name_entry_full != 0) {
@@ -2039,7 +2039,7 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
             }
         }
         font_print(name_buf);
-        if (result_mode == 6 && row->index == (s32)((u32)ranking_get_new_record_index())) {
+        if (result_mode == 6 && row->index == (s32)(ranking_get_new_record_index())) {
 #if VERSION == VERSION_USA
             const char *page_names[4][6] = {
                 { "Capital Letters", "GER Capital Letters", "FRE Capital Letters", "SPA Capital Letters", "ITA Capital Letters", "\x89p\x90\x94" },
@@ -2074,14 +2074,14 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
                         page_names[CLAMP_LOW_FIRST(result_name_entry_page, 0, sizeof(page_names) / sizeof(page_names[0]) - 1)]);
 #else
                 page = result_name_entry_page;
-                sprintf(prompt_buf, help_formats[(s32)main_language], page_names[CLAMP_LOW_FIRST(page, 0, 3)][(s32)main_language]);
+                sprintf(prompt_buf, help_formats[main_language], page_names[CLAMP_LOW_FIRST(page, 0, 3)][main_language]);
 #endif
             }
             font_reset();
             font_enable_flags(0x80000000);
             font_set_space_scale(0.5f);
 #if VERSION != VERSION_JPN
-            if ((s32)main_language != LANGUAGE_JAPANESE) {
+            if (main_language != LANGUAGE_JAPANESE) {
                 prompt = prompt_buf;
                 prompt_x = row->x_offset + 158;
                 prompt_y = row->draw_y + 46;
@@ -2131,7 +2131,7 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
             list_kind = row->index == 0;
         } else if (in_4_5_6_9_10(list_kind)) {
             list_kind = 0;
-            if ((s32)((u32)ranking_has_new_record()) != 0 && row->index == (s32)((u32)ranking_get_new_record_index())) list_kind = 1;
+            if ((s32)(ranking_has_new_record()) != 0 && row->index == (s32)(ranking_get_new_record_index())) list_kind = 1;
         } else {
             list_kind = row->racer < game_race_state.player_count;
         }

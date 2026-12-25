@@ -666,7 +666,7 @@ s32 mpvhdec_DecPicHeader(MPVContext *ctx, SJ *stream) {
         } else {
             current <<= 9;
         }
-        if (ctx->chunk.len <= (s32)(((u8 *)(p - 2) + ((shift + 7) >> 3)) - ctx->chunk.data)) {
+        if (ctx->chunk.len <= (((u8 *)(p - 2) + ((shift + 7) >> 3)) - ctx->chunk.data)) {
             return -3;
         }
     }
@@ -693,7 +693,7 @@ int mpvhdec_ReadUserData(MPVContext *context, const u8 *data, int length) {
     delimiter_offset = 4;
     index = context->user_data_index;
     while (delimiter_offset < length - 3) {
-        if ((int)MPV_CheckDelim(data + delimiter_offset) != 0) {
+        if (MPV_CheckDelim(data + delimiter_offset) != 0) {
             break;
         }
         delimiter_offset++;
@@ -765,7 +765,7 @@ int mpvhdec_ParseSeqUserData(MPVContext *context, const u8 *data, int length) {
             context->stc_code_1 = atoi((const char *)current + 0x18);
             context->stc_code_2 = atoi((const char *)current + 0x20);
         }
-        if (((int)MPV_CheckDelim( (const u8 *)(const unsigned char *)(current))) != 0) {
+        if ((MPV_CheckDelim( (const u8 *)(const unsigned char *)(current))) != 0) {
             break;
         }
         offset++;

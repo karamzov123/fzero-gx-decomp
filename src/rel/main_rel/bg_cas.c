@@ -69,7 +69,7 @@ void bg_cas_load(void) {
     ScreenCaptureRect capture = {0, 0, 640, 480, 0, 0, 1};
     BgCasWork *obj = current_background.work;
 
-    obj->dice.effect_slot = (u8)ScrefcSetMode(35, &capture, 0);
+    obj->dice.effect_slot = ScrefcSetMode(35, &capture, 0);
     screen_effect_set_image(obj->dice.effect_slot, 0, boot_picture_image_ptr);
     screen_effect_set_callback(obj->dice.effect_slot, bg_cas_draw_dice);
 }

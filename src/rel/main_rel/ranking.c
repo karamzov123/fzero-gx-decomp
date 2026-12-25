@@ -1249,9 +1249,9 @@ void force_effect_update_cornering(ForceEffectWheel *wheel) {
     negative = force < 0.0f;
     magnitude = PPC_FABS(force);
     if (magnitude > 30.0f) {
-        magnitude = (f32)(1.5f * (magnitude - 30.0f)) + 30.0f;
+        magnitude = (1.5f * (magnitude - 30.0f)) + 30.0f;
         if (magnitude > 170.0f) {
-            magnitude = (f32)(0.5f * (magnitude - 170.0f)) + 170.0f;
+            magnitude = (0.5f * (magnitude - 170.0f)) + 170.0f;
             if (magnitude > 248.0f) magnitude = 248.0f;
         }
     }

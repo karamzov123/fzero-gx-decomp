@@ -982,7 +982,7 @@ void sels_disp_rob(s16 idx, Vec3 eye, Vec3 target, Rob *robs, Rob *partners, s32
     }
 
     p = &partners[idx * 2];
-    for (i = 0; i < (s16)sels_get_partner_num(e); i++) {
+    for (i = 0; i < sels_get_partner_num(e); i++) {
         if (p != 0) {
             p->pos.x = 0.0f;
             p->pos.y = 0.0f;
@@ -1067,8 +1067,8 @@ s32 sels_car_view_callback(SelMachineConfig *ctx, f32 unused_value)
         }
     }
     select = &race_select;
-    if ((select->flags & 0x40000000) && !(u8)link_is_off()) {
-        if (ctx->link_index != (u8)link_get_own_index()) {
+    if ((select->flags & 0x40000000) && !link_is_off()) {
+        if (ctx->link_index != link_get_own_index()) {
             link_get_player_car(ctx->link_index, &link_car, &link_color);
             if ((s8)link_car != -1) {
                 color_index = link_color;
@@ -1081,10 +1081,10 @@ s32 sels_car_view_callback(SelMachineConfig *ctx, f32 unused_value)
     mathutil_mtxA_from_view_look_at_roll(&ctx->cam_pos, &ctx->cam_intr, 0);
     mathutil_mtxA_to_mtxB();
     CalcSingleLight(&light_menu_def);
-    if ((select->flags & 0x40000000) && !(u8)link_is_off()) {
+    if ((select->flags & 0x40000000) && !link_is_off()) {
         angle_index = ctx->link_index;
         is_decided = 0;
-        if (angle_index == (u8)link_get_own_index()) {
+        if (angle_index == link_get_own_index()) {
             s16 decided;
             if (mode_current == MD_SEL) {
                 decided = race_select.screen_states[mode_current_submode - SMD_SEL_MODE].player_states[0].state;
@@ -1123,7 +1123,7 @@ s32 sels_car_view_callback(SelMachineConfig *ctx, f32 unused_value)
         entry = sels_get_machine_records();
         if (entry == game_get_machine_records_ptr()) {
             if ((select->flags & 0x40000000)) {
-                if ((u8)link_is_off()) index = slot_index;
+                if (link_is_off()) index = slot_index;
                 else index = link_get_record_index(ctx->link_index);
             } else index = slot_index;
         }
@@ -1315,7 +1315,7 @@ void sels_disp_machine_config(SelMachineConfig *ctx) {
         index = sel;
         car = race_select.players[index].car;
         sels_disp_bottom_frame_1p(0, 0, 0, 0.0f);
-        sels_disp_car_name(0xE7, 0x16E - ((s32)main_language == LANGUAGE_JAPANESE ? 0 : (car > 0x28 ? 4 : 7)), 6, car, LANGUAGE_ENGLISH, *(s16 *)ctx, 0, 1.0f, 1.0f);
+        sels_disp_car_name(0xE7, 0x16E - (main_language == LANGUAGE_JAPANESE ? 0 : (car > 0x28 ? 4 : 7)), 6, car, LANGUAGE_ENGLISH, *(s16 *)ctx, 0, 1.0f, 1.0f);
         sels_disp_car_name_translated(0xE7, 0x163, 0.5f, 0.5f, 1, car, main_language, *(s16 *)ctx, 0);
         sels_disp_car_weight((u8)(sel), 0, 0);
         sels_disp_car_ratings(car, (u8)(sel), 0, 395.0f, 354.0f, 113.0f, 1.0f,
@@ -1454,7 +1454,7 @@ void sels_disp_other_player_names(void) {
 
     name = buf;
     for (i = 0, n = 0, k = 0, x = 24, text_x = 67; i < 4; i++) {
-        if (i == (u8)link_get_own_index()) {
+        if (i == link_get_own_index()) {
             n++;
             k++;
         } else if (link_is_player_present(i) != 0) {
@@ -1846,7 +1846,7 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     period = 53.333332f;
     period_frames = period;
     spacing = 4.0f;
-    for (i = 0; (f32)i < count; i++) {
+    for (i = 0; i < count; i++) {
     frame = game_frame_count;
     base_z = (i - 5) * spacing;
     model_pos.z = base_z - (spacing * ((frame % period_frames) / period));
@@ -1868,7 +1868,7 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     period2 = 64.0f;
     period2_frames = period2;
     step2 = 3.2f;
-    for (i = 0; (f32)i < count; i++) {
+    for (i = 0; i < count; i++) {
     frame2 = game_frame_count;
     base_z2 = (i - 5) * step2;
     phase = (frame2 % period2_frames) / period2;
@@ -1972,8 +1972,8 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     packet.alpha = 0.5f;
     sprite_draw_now( (&packet));
     }
-    is_wide = (s32)screen_is_wide();
-    if ((s8)is_wide != 0) {
+    is_wide = screen_is_wide();
+    if (is_wide != 0) {
     sprite_clear_wide_anchor();
     /* full-screen image stretched to 640x480 */
     packet = sprite_default_packet;
@@ -2028,10 +2028,10 @@ void SelS_DispSpriteBG(void) {
     p.z = 300.0f;
     SprToBuf(&p);
 
-    if ((s8)screen_is_wide() != 0) {
+    if (screen_is_wide() != 0) {
         p = sprite_default_packet;
         p.image = 0x9A06;
-        sprite_set_image_rect(&p, p.image, 0, 0, ((((u32)bitmap_get_image_width(p.image)) >> 1) & 0x7FFF),
+        sprite_set_image_rect(&p, p.image, 0, 0, (((bitmap_get_image_width(p.image)) >> 1) & 0x7FFF),
                               bitmap_get_image_height(p.image));
         p.x = -107.0f;
         p.y = 0.0f;
@@ -2040,8 +2040,8 @@ void SelS_DispSpriteBG(void) {
 
         p = sprite_default_packet;
         p.image = 0x9A06;
-        sprite_set_image_rect(&p, p.image, ((((u32)bitmap_get_image_width(p.image)) >> 1) & 0x7FFF), 0,
-                              ((((u32)bitmap_get_image_width(p.image)) >> 1) & 0x7FFF),
+        sprite_set_image_rect(&p, p.image, (((bitmap_get_image_width(p.image)) >> 1) & 0x7FFF), 0,
+                              (((bitmap_get_image_width(p.image)) >> 1) & 0x7FFF),
                               bitmap_get_image_height(p.image));
         p.x = 747.0f;
         p.y = 0.0f;
@@ -2051,7 +2051,7 @@ void SelS_DispSpriteBG(void) {
 
         p = sprite_default_packet;
         p.image = 0x9A03;
-        sprite_set_image_rect(&p, p.image, 0, 0, ((((u32)bitmap_get_image_width(p.image)) >> 1) & 0x7FFF),
+        sprite_set_image_rect(&p, p.image, 0, 0, (((bitmap_get_image_width(p.image)) >> 1) & 0x7FFF),
                               bitmap_get_image_height(p.image));
         p.x = -107.0f;
         p.y = 421.0f;
@@ -2061,8 +2061,8 @@ void SelS_DispSpriteBG(void) {
 
         p = sprite_default_packet;
         p.image = 0x9A03;
-        sprite_set_image_rect(&p, p.image, ((((u32)bitmap_get_image_width(p.image)) >> 1) & 0x7FFF), 0,
-                              ((((u32)bitmap_get_image_width(p.image)) >> 1) & 0x7FFF),
+        sprite_set_image_rect(&p, p.image, (((bitmap_get_image_width(p.image)) >> 1) & 0x7FFF), 0,
+                              (((bitmap_get_image_width(p.image)) >> 1) & 0x7FFF),
                               bitmap_get_image_height(p.image));
         p.x = 747.0f;
         p.y = 421.0f;
@@ -2087,14 +2087,14 @@ void sels_disp_bottom_frame_1p(s32 draw_side_images, s32 alternate, s32 wide_sid
     if (draw_side_images != 0) {
         packet = sprite_default_packet;
         packet.image = 0x9C02;
-        packet.x = (s8)screen_is_wide() ? 0x48 : 0x58;
+        packet.x = screen_is_wide() ? 0x48 : 0x58;
         packet.y = 366.0f;
         packet.z = 65.0f;
         packet.flags = 0xA;
         SprToBuf(&packet);
         packet = sprite_default_packet;
         packet.image = 0x9C03;
-        packet.x = 640.0f - ((s8)screen_is_wide() ? 0x48 : 0x58);
+        packet.x = 640.0f - (screen_is_wide() ? 0x48 : 0x58);
         packet.y = 366.0f;
         packet.z = 65.0f;
         packet.flags = 0xA;
@@ -2102,14 +2102,14 @@ void sels_disp_bottom_frame_1p(s32 draw_side_images, s32 alternate, s32 wide_sid
         if (hide_side_overlays < 0.5f) {
             packet = sprite_default_packet;
             packet.image = 0x9C00;
-            packet.x = ((s8)screen_is_wide() ? 0x48 : 0x58) - 0x39;
+            packet.x = (screen_is_wide() ? 0x48 : 0x58) - 0x39;
             packet.y = 366.0f;
             packet.z = 75.0f;
             packet.flags = 9;
             SprToBuf(&packet);
             packet = sprite_default_packet;
             packet.image = 0x9C01;
-            packet.x = ((s8)screen_is_wide() ? 0x48 : 0x58) + 0x3A;
+            packet.x = (screen_is_wide() ? 0x48 : 0x58) + 0x3A;
             packet.y = 366.0f;
             packet.z = 76.0f;
             packet.flags = 0xB;
@@ -2117,7 +2117,7 @@ void sels_disp_bottom_frame_1p(s32 draw_side_images, s32 alternate, s32 wide_sid
             packet = sprite_default_packet;
             packet.image = 0x9C00;
             packet.x = 27.0f +
-                       ((640.0f - ((s8)screen_is_wide() ? 0x48 : 0x58)) -
+                       ((640.0f - (screen_is_wide() ? 0x48 : 0x58)) -
                         84.0f);
             packet.y = 366.0f;
             packet.z = 75.0f;
@@ -2126,7 +2126,7 @@ void sels_disp_bottom_frame_1p(s32 draw_side_images, s32 alternate, s32 wide_sid
             packet = sprite_default_packet;
             packet.image = 0x9C01;
             packet.x = 142.0f +
-                       ((640.0f - ((s8)screen_is_wide() ? 0x48 : 0x58)) -
+                       ((640.0f - (screen_is_wide() ? 0x48 : 0x58)) -
                         84.0f);
             packet.y = 366.0f;
             packet.z = 76.0f;
@@ -2134,7 +2134,7 @@ void sels_disp_bottom_frame_1p(s32 draw_side_images, s32 alternate, s32 wide_sid
             SprToBuf(&packet);
         }
     }
-    if ((s8)screen_is_wide() != 0) {
+    if (screen_is_wide() != 0) {
         if (wide_sides != 0) {
             packet = sprite_default_packet;
             packet.image = 0x9B02;
@@ -2916,7 +2916,7 @@ void sels_disp_message_bar_sized(const char *message, s32 ac_mode) {
 #endif
     font_set_clip_enabled(1);
     font_set_clip_rect(left, top, (s16)right - left, height);
-    if ((s32)main_language != LANGUAGE_JAPANESE) {
+    if (main_language != LANGUAGE_JAPANESE) {
         font_set_space_scale(0.5f);
         font_enable_flags(0x80000000);
     }
@@ -2924,7 +2924,7 @@ void sels_disp_message_bar_sized(const char *message, s32 ac_mode) {
 #if VERSION == VERSION_PAL
     scroll_period += 100.0f;
 #else
-    if ((s32)main_language != LANGUAGE_JAPANESE && scroll_period > 200.0f) {
+    if (main_language != LANGUAGE_JAPANESE && scroll_period > 200.0f) {
         font_set_scale(0.53333336f, 0.6666667f);
         scroll_period = font_get_max_width(message);
     }
@@ -3169,7 +3169,7 @@ void sels_accel_graph_vertex_callback(const FontDrawPacket *packet, FontVertex *
     car = base->players[index].car;
 
     if (base->flags & 0x40000000) {
-        if ((u8)link_is_off() == 0) {
+        if (link_is_off() == 0) {
             s8 a;
             s8 b;
 
@@ -3356,10 +3356,10 @@ void sels_disp_other_car_views(SelMachineConfig *ctx) {
     i = 0;
     view = 1;
     for (; i < 4; i++) {
-        if (!(u8)link_is_player_present((u8)i)) {
+        if (!link_is_player_present((u8)i)) {
             continue;
         }
-        if (i == (u8)link_get_own_index()) {
+        if (i == link_get_own_index()) {
             continue;
         }
 
@@ -3403,11 +3403,11 @@ void sels_disp_car_view_1p(SelMachineConfig *self) {
         packet.scale_y *= 2.0f;
     }
 
-    self->link_index = (u8)link_get_own_index();
+    self->link_index = link_get_own_index();
     render_view_init(self->car_views, 0x230, 0x190);
     self->car_views->fov_y = 30.0f;
     if ((race_select.flags & 0x40000000) != 0) {
-        self->link_index = (u8)link_get_own_index();
+        self->link_index = link_get_own_index();
     }
     render_view_draw_as_sprite(self->car_views, &packet, (RenderViewCallback)sels_car_view_callback, self);
 }
@@ -3726,9 +3726,9 @@ void sels_disp_button_guide(u32 buttons) {
         textHeight = 15;
 #else
 #if VERSION == VERSION_PAL
-        textWidth = text_widths[(s32)main_language];
+        textWidth = text_widths[main_language];
 #endif
-        textHeight = text_heights[(s32)main_language];
+        textHeight = text_heights[main_language];
 #endif
         start = 320 - totalWidth / 2;
         remaining = buttons;
@@ -3760,7 +3760,7 @@ void sels_disp_button_guide(u32 buttons) {
 #if VERSION == VERSION_JPN
             width += 10;
 #else
-            width += gaps[(s32)main_language];
+            width += gaps[main_language];
 #endif
             bitMask = 0x80000000U >> bit;
             remaining &= ~bitMask;
@@ -3768,7 +3768,7 @@ void sels_disp_button_guide(u32 buttons) {
 #if VERSION == VERSION_JPN
         width -= 10;
 #else
-        width -= gaps[(s32)main_language];
+        width -= gaps[main_language];
 #endif
         if (pass == 0) totalWidth = width;
     }
@@ -3967,7 +3967,7 @@ s32 sels_disp_ac_control_icon(s32 draw, s32 x, s32 y, u8 button) {
     GXColor first_color;
     GXColor second_color;
     s16 image_width;
-    if ((s32)draw != 0) {
+    if (draw != 0) {
         first_color = sels_ac_control_icon_first_half_dark_color;
         second_color = sels_ac_control_icon_second_half_dark_color;
         packet = sprite_default_packet;
@@ -4244,7 +4244,7 @@ void SelS_MiniStageDisp(void *context) {
         stage_draw_select(1, 1, left * screen_get_fb_width(), top, width * screen_get_fb_width(),
                    (screen_get_xfb_height() - top) - 10.0f, stage_scale);
 #if VERSION == VERSION_JPN
-        sprintf(buf, sels_str_format_s, hints[(s8)tempbyte]);
+        sprintf(buf, sels_str_format_s, hints[tempbyte]);
 #else
         sprintf(buf, sels_str_format_s, hints[tempbyte][main_language]);
 #endif
@@ -4320,7 +4320,7 @@ void sels_disp_next_course(u8 course) {
                 sels_next_course_scroll = 40.0f;
             }
             if ((((s32)game_get_submode_frames()) > 75) ? 0 : (((s32)game_get_submode_frames()) >= 60)) {
-                tick = ((s32)game_get_submode_frames()) - 60;
+                tick = (game_get_submode_frames()) - 60;
                 /* the frame number becomes the angle in place, as `t` does in sels_disp_param_graph */
                 t = tick % 30;
                 t = 65536.0f * t / 30.0f;
@@ -5677,7 +5677,7 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
     originX = x + 21 - (s16)width / 2;
     originY = y + 21 - (s16)height / 2;
 #if VERSION != VERSION_JPN
-    if ((s32)main_language != LANGUAGE_JAPANESE) scale = 0.73333335f;
+    if (main_language != LANGUAGE_JAPANESE) scale = 0.73333335f;
 #endif
     if ((race_select.slide_flags & 0x80000000) && (race_select.slide_flags & 0x20)) {
         half = race_select.slide_end / 2.0f;
@@ -5758,7 +5758,7 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
         font_set_pos(value_x, originY);
         font_set_align(1);
 #if VERSION == VERSION_PAL
-        if ((s32)main_language != LANGUAGE_JAPANESE) {
+        if (main_language != LANGUAGE_JAPANESE) {
             font_set_space_scale(0.5f);
         }
 #endif
@@ -6088,7 +6088,7 @@ void sels_disp_course_difficulty(s16 course) {
     font_set_scale(0.75f, 0.75f);
     font_set_pos(VERSION_SELECT(220.0f, 320.0f, 273.0f), 300.0f);
 #if VERSION == VERSION_JPN
-    if ((s32)main_language == LANGUAGE_JAPANESE) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_print(sels_caption_difficulty_jpn);
     } else {
         font_enable_flags(0x80000000);

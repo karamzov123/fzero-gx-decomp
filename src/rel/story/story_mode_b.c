@@ -767,7 +767,7 @@ void Scenario_RunAction(StoryContext *context, StoryTrigger *trigger) {
     }
     case 6:
         game_set_player_cars(1, scenario_player_cars, scenario_player_colors, scenario_player_load_flags);
-        game_set_rival_cars((u8)(scenario_racer_count - 1), scenario_rival_cars, scenario_rival_colors,
+        game_set_rival_cars((scenario_racer_count - 1), scenario_rival_cars, scenario_rival_colors,
                             scenario_rival_load_flags);
         break;
     case 7: {
@@ -780,20 +780,20 @@ void Scenario_RunAction(StoryContext *context, StoryTrigger *trigger) {
         switch (op) {
         case 0:
             if (value != -1) {
-                s32 group = (s16)index;
+                s32 group = index;
                 PhysObj *obj = phys_get_obj(group, value);
-                obj->flags |= (u32)extra;
+                obj->flags |= extra;
             } else {
                 s16 k;
                 for (k = 0; k < phys_get_obj_count(index); k++) {
                     PhysObj *obj = phys_get_obj(index, k);
-                    obj->flags |= (u32)extra;
+                    obj->flags |= extra;
                 }
             }
             break;
         case 1:
             if(value!=-1) {
-                s32 group=(s16)index;
+                s32 group=index;
                 PhysObj *obj=phys_get_obj(group,value);
                 obj->flags |= (u64)extra << 32;
             } else {
@@ -805,7 +805,7 @@ for(k=0;k<phys_get_obj_count(index);k++) {
             break;
         case 2:
             if(value!=-1) {
-                s32 group=(s16)index;
+                s32 group=index;
                 clear_object_flags(phys_get_obj(group,value),0,extra);
             }
             else {
@@ -816,7 +816,7 @@ for(k=0;k<phys_get_obj_count(index);k++) {
             break;
         case 3:
             if(value!=-1) {
-                s32 group=(s16)index;
+                s32 group=index;
                 clear_object_flags(phys_get_obj(group,value),extra,0);
             }
             else {

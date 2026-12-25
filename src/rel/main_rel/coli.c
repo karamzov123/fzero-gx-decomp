@@ -1303,7 +1303,7 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
         }
         if (flags & 0x20000) {
             tmpItem = item;
-            result = ((int)coli_walk_to_sect(point, &tmpRatio, index, &tmpItem, 1));
+            result = (coli_walk_to_sect(point, &tmpRatio, index, &tmpItem, 1));
             if (result < 0) {
                 ratio = coli_get_sect_ratio(point, index, item);
             } else {
@@ -1312,7 +1312,7 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
                 item = tmpItem;
             }
         } else {
-            index = ((int)coli_walk_to_sect(point, &ratio, index, &item, 0));
+            index = (coli_walk_to_sect(point, &ratio, index, &item, 0));
         }
         if (index < 0) {
             if (ctx) coli_skip(ctx);
@@ -4755,7 +4755,7 @@ void coli_calc_mtxA_on_road(ColiProbe *obj, s32 point_only, Vec3 *out, f32 pos, 
                     mathutil_mtxA_rotate_z_s_c(0.0f, -1.0f);
                 }
             } else {
-                pos = (pos - (sign * half)) / (poolHalf - (f64)(2.0 * half));
+                pos = (pos - (sign * half)) / (poolHalf - (2.0 * half));
                 mathutil_mtxA_translate_x(poolHalf * (sign * obj->capsule_flat_width));
                 mathutil_mtxA_rotate_z(32768.0f * pos);
                 mathutil_mtxA_translate_y(0.5 * -obj->capsule_diameter);
@@ -4803,7 +4803,7 @@ int coli_find_sect_near_start(Vec3 *pos, f32 *out) {
             index = object->segment_count - 1;
         }
         do {
-            result = ((int)coli_find_sect_on_branch(pos, &value, index--, 0, 0));
+            result = (coli_find_sect_on_branch(pos, &value, index--, 0, 0));
         } while (result < 0 && index >= 0);
         if (result < 0) {
             result = 0;
@@ -5203,7 +5203,7 @@ s32 coli_follow_sect_or_keep(Vec3 *point, f32 *ratio, s32 index) {
     int status;
 
     local = 0;
-    status = ((int)coli_walk_to_sect(point, ratio, index, (void *)&local, 0));
+    status = (coli_walk_to_sect(point, ratio, index, (void *)&local, 0));
     if (status < 0) {
         local = 0;
         *ratio = coli_get_sect_ratio(point, index, 0);

@@ -737,8 +737,8 @@ void accessory_init_nodes(Accessory *obj) {
 
     count = av_disp_get_effective_header(model);
     verts = av_disp_get_effective_vertices(model);
-    obj->nodes = alloc_zeroed_from_heap(__OSCurrHeap, (u32)(*count * sizeof(AccessoryNode)), "accessory.c", (s32)998);
-    obj->rest_vertices = alloc_zeroed_from_heap(__OSCurrHeap, (u32)(*count * sizeof(Vec3)), "accessory.c", (s32)999);
+    obj->nodes = alloc_zeroed_from_heap(__OSCurrHeap, (*count * sizeof(AccessoryNode)), "accessory.c", 998);
+    obj->rest_vertices = alloc_zeroed_from_heap(__OSCurrHeap, (*count * sizeof(Vec3)), "accessory.c", 999);
     for (i = 0; i < *count; i++) {
         obj->rest_vertices[i] = verts->pos;
         verts++;
@@ -3731,7 +3731,7 @@ void accessory_init_boss_eri(Accessory *obj) {
 
     n = obj->node_count / 2;
     obj->link_count = (((n - 1)) << 1) + n;
-    obj->links = alloc_zeroed_from_heap(__OSCurrHeap, (u32)(obj->link_count * sizeof(AccessoryLink)), "accessory.c", (s32)0x1330);
+    obj->links = alloc_zeroed_from_heap(__OSCurrHeap, (obj->link_count * sizeof(AccessoryLink)), "accessory.c", 0x1330);
 
     count = 0;
     for (i = 0, a = obj->nodes; i < obj->node_count - 1; i++, a++) {

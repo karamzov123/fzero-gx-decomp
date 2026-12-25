@@ -1025,7 +1025,7 @@ int sfmpv_DecodeHeader(SfdHandle *handle, SJCK *chunk, SJ *stream, int flag) {
     MPV_SetPicUsrBuf(decoder, work->picture_user.current, work->picture_user.element_size);
     before = SJRBF_GetFlowCnt(stream, 0, 1);
     error = MPVHDEC_DecHeader(decoder, stream);
-    consumed = (int)SJRBF_GetFlowCnt(stream, 0, 1) - before;
+    consumed = SJRBF_GetFlowCnt(stream, 0, 1) - before;
     error = sfmpv_ChkDecRet(handle, error, consumed, 0xFF000F04);
     SFBUF_AddRtotSj(handle, handle->transports[2].input_buffer, consumed);
     if (error != 0) {

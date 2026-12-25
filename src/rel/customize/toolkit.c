@@ -343,7 +343,7 @@ void toolkit_draw(s16 time) {
             } else {
                 toolkit_tools[index].fade = CLAMP_LOW_FIRST(toolkit_tools[index].fade - 1, 0, 40);
             }
-            p.alpha = 0.5f + (f32)toolkit_tools[index].fade / 80.0f;
+            p.alpha = 0.5f + toolkit_tools[index].fade / 80.0f;
             p.color.r = 255;
             p.color.g = 255;
             p.color.b = 255;
@@ -362,7 +362,7 @@ void toolkit_draw(s16 time) {
                 } else {
                     toolkit_tools[index].fade = CLAMP_LOW_FIRST(toolkit_tools[index].fade - 1, 0, 40);
                 }
-                p.alpha = 0.5f + (f32)toolkit_tools[index].fade / 80.0f;
+                p.alpha = 0.5f + toolkit_tools[index].fade / 80.0f;
             } else {
                 if (toolkit_state.cursor == i * 3 + j) {
                     p.alpha = time / 15.0f;

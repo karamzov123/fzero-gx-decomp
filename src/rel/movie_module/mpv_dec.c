@@ -116,7 +116,7 @@ void mpvdec_DecodeIMacroblocks(MPVContext *context, SJ *stream) {
                 value = context->macroblock_index - old;
             }
         }
-        if ((u32)(value + 0x10000) == 0xFFFE) {
+        if ((value + 0x10000) == 0xFFFE) {
             break;
         }
         if (context->macroblock_type & 0x10) {
@@ -254,20 +254,20 @@ void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
                 continue;
             }
             if (increment == 36) {
-                delta = (u32)-2;
+                delta = -2;
             } else {
                 context->macroblock_index += increment;
                 context->macroblock_type = (u32)descriptor >> 10;
                 if (context->macroblock_index >
                     context->last_macroblock_index) {
-                    delta = (u32)-2;
+                    delta = -2;
                 } else {
                     delta = context->macroblock_index - old_index;
                 }
             }
             break;
         }
-        if (delta == (u32)-2) {
+        if (delta == -2) {
             break;
         }
         if (!first_macroblock && delta > 1) {
@@ -500,7 +500,7 @@ s32 mpvdec_MotionSub(MPVBitReader *state, MPVMotionInfo *motion, s32 *out, s32 *
                     bits <<= r_size;
                 }
                 delta = (motion->limit - 1) - residual;
-                scaled_code = (s32)((u32)motion_code << r_size);
+                scaled_code = (motion_code << r_size);
                 if (scaled_code > 0) {
                     motion_code = scaled_code - delta;
                 } else {
@@ -508,7 +508,7 @@ s32 mpvdec_MotionSub(MPVBitReader *state, MPVMotionInfo *motion, s32 *out, s32 *
                 }
             }
             motion_code += *base;
-            *out = (s32)((u32)motion_code << shift) >> shift;
+            *out = (s32)(motion_code << shift) >> shift;
             *base = *out;
         }
         if (motion->full_pel != 0) {
@@ -585,20 +585,20 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
                 continue;
             }
             if (increment == 36) {
-                delta = (u32)-2;
+                delta = -2;
             } else {
                 context->macroblock_index += increment;
                 context->macroblock_type = (u32)descriptor >> 10;
                 if (context->macroblock_index >
                     context->last_macroblock_index) {
-                    delta = (u32)-2;
+                    delta = -2;
                 } else {
                     delta = context->macroblock_index - old_index;
                 }
             }
             break;
         }
-        if (delta == (u32)-2) {
+        if (delta == -2) {
             break;
         }
         if (!first_macroblock && delta > 1) {
@@ -869,7 +869,7 @@ void mpvdec_DecodeDMacroblocks(MPVContext *context, SJ *stream) {
                 value = context->macroblock_index - old;
             }
         }
-        if ((u32)(value + 0x10000) == 0xFFFE) {
+        if ((value + 0x10000) == 0xFFFE) {
             break;
         }
         context->bit_reader.bits = bit_window;

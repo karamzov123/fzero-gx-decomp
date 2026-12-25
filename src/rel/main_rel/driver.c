@@ -426,7 +426,7 @@ void driver_calc_mtxA_from_pose(DriverPose *pose, u32 joint) {
         mathutil_mtxA_set_3x3_rotate_z((s16) (-0x4000 - (pose->upper_arm_rot.z + 0x4000)));
         mathutil_mtxA_rotate_y(pose->upper_arm_rot.y);
         mathutil_mtxA_rotate_x((s16) (-0x4000 - (pose->upper_arm_rot.x + 0x4000)));
-        av_system_mathutil_data->mtxA[0][3] = (f32) -pose->upper_arm_offset.x;
+        av_system_mathutil_data->mtxA[0][3] = -pose->upper_arm_offset.x;
         av_system_mathutil_data->mtxA[1][3] = pose->upper_arm_offset.y;
         av_system_mathutil_data->mtxA[2][3] = pose->upper_arm_offset.z;
         return;
@@ -434,7 +434,7 @@ void driver_calc_mtxA_from_pose(DriverPose *pose, u32 joint) {
         mathutil_mtxA_set_3x3_rotate_z((s16) (0x4000 - (pose->forearm_rot.z - 0x4000)));
         mathutil_mtxA_rotate_y(pose->forearm_rot.y);
         mathutil_mtxA_rotate_x((s16) (0x4000 - (pose->forearm_rot.x - 0x4000)));
-        av_system_mathutil_data->mtxA[0][3] = (f32) -pose->forearm_offset.x;
+        av_system_mathutil_data->mtxA[0][3] = -pose->forearm_offset.x;
         av_system_mathutil_data->mtxA[1][3] = pose->forearm_offset.y;
         av_system_mathutil_data->mtxA[2][3] = pose->forearm_offset.z;
         return;
@@ -447,7 +447,7 @@ void driver_calc_mtxA_from_pose(DriverPose *pose, u32 joint) {
         mathutil_mtxA_set_3x3_rotate_z((s16) (0x4000 - (pose->leg_rot.z - 0x4000)));
         mathutil_mtxA_rotate_y(pose->leg_rot.y);
         mathutil_mtxA_rotate_x((s16) (0x4000 - (pose->leg_rot.x - 0x4000)));
-        av_system_mathutil_data->mtxA[0][3] = (f32) -pose->leg_offset.x;
+        av_system_mathutil_data->mtxA[0][3] = -pose->leg_offset.x;
         av_system_mathutil_data->mtxA[1][3] = pose->leg_offset.y;
         av_system_mathutil_data->mtxA[2][3] = pose->leg_offset.z;
         return;

@@ -74,7 +74,7 @@ void bg_fir_init_motes(BgFirWork *motes) {
     Mote *node;
     MoteModel *model;
 
-    if ((u32)camera_get_view_count() < 2) {
+    if (camera_get_view_count() < 2) {
         motes->active = 1;
     } else {
         motes->active = 0;
@@ -393,7 +393,7 @@ void bg_fir_draw_motes(BgFirWork *obj) {
                         mathutil_mtxA_from_translate(&pos);
                         mathutil_mtxA_rotate_z(angle);
                         mathutil_mtxA_scale_xyz(len / width, 1.0f, 1.0f);
-                        mathutil_mtxA_rotate_z((s16)-angle);
+                        mathutil_mtxA_rotate_z(-angle);
                         mathutil_mtxA_translate_neg(&pos);
                         mathutil_mtxA_tf_point(&quad[0], &quad[0]);
                         mathutil_mtxA_tf_point(&quad[1], &quad[1]);

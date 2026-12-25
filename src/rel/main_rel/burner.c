@@ -255,7 +255,7 @@ void burner_flame_init(BurnerObj *obj) {
 
     obj->state = 0;
     obj->curColor = obj->color;
-    obj->frame = (u32)effect_rand15() & 1;
+    obj->frame = effect_rand15() & 1;
     mathutil_mtxA_from_translate(&owner->pos);
     mathutil_mtxA_mult_right(owner->body_mtx);
     mathutil_mtxA_tf_point(&obj->pos, &obj->worldPos);
@@ -729,9 +729,9 @@ void burner_flame_draw_node(OrdTblNode *node) {
             while (rem > 0.0f) {
                 mathutil_mtxA_tf_point(&pos, &b->trail[burner_trail_index][n]);
                 pp->pos = pos;
-                pp->pos.x += 0.2f * ((u16)effect_rand15() / 32767.0f - 0.5f);
-                pp->pos.y += 0.2f * ((u16)effect_rand15() / 32767.0f - 0.5f);
-                pp->pos.z += 0.2f * ((u16)effect_rand15() / 32767.0f - 0.5f);
+                pp->pos.x += 0.2f * (effect_rand15() / 32767.0f - 0.5f);
+                pp->pos.y += 0.2f * (effect_rand15() / 32767.0f - 0.5f);
+                pp->pos.z += 0.2f * (effect_rand15() / 32767.0f - 0.5f);
                 pp->size = 0.70710677f * sz;
                 pp->rotZ = ang;
                 if (rem < 4.0f) {
@@ -821,9 +821,9 @@ void burner_flame_draw_node(OrdTblNode *node) {
                             }
                             {
                                 mathutil_mtxA_tf_point(older, &pp->pos);
-                                pp->pos.x += 0.15f * ((u16)effect_rand15() / 32767.0f - 0.5f);
-                                pp->pos.y += 0.15f * ((u16)effect_rand15() / 32767.0f - 0.5f);
-                                pp->pos.z += 0.15f * ((u16)effect_rand15() / 32767.0f - 0.5f);
+                                pp->pos.x += 0.15f * (effect_rand15() / 32767.0f - 0.5f);
+                                pp->pos.y += 0.15f * (effect_rand15() / 32767.0f - 0.5f);
+                                pp->pos.z += 0.15f * (effect_rand15() / 32767.0f - 0.5f);
                                 pp->size = 0.70710677f * sz * clampf(2.0f * dist_sq, 0.1f, 1.0f);
                                 pp->rotZ = ang;
                                 if (rem < 4.0f) {

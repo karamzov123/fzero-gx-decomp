@@ -193,7 +193,7 @@ void CheckDisp(void *context) {
         return;
     }
     count = game_get_surviving_racer_count();
-    if ((u8)car_get_rank(id) + 1 >= count) {
+    if (car_get_rank(id) + 1 >= count) {
         return;
     }
     target_rel_xpos = car_get_progress(target)->rel_xpos;

@@ -412,7 +412,7 @@ AvModelArchive *archive_load_gma_copy(const char *path, struct AvTextureList *te
                 if (ARCOpen(&archive_table.entries[archive_current_id].handle, path, &length_info) == 0) {
                     OSPanic(archive_str_archive_c, 0x1BE, archive_str_open_cant_arcopen);
                 }
-                *size = (u32)ARCGetLength(&length_info);
+                *size = ARCGetLength(&length_info);
                 if (*size != 0) {
                     *copy = alloc_zeroed_from_heap(__OSCurrHeap, *size, archive_str_archive_c, 0x22A);
                     mem_util_copy(*copy, file_data, *size);

@@ -410,7 +410,7 @@ void hud_draw_view_1p(void) {
             offset = 0x25;
         hud_draw_race_time(0x1bc, offset + 0x43, progress->race_time.min,
             progress->race_time.sec, progress->race_time.ms);
-        hud_draw_lap_time(0x269, offset + 0x6e, ((int)camera_get_current_view()));
+        hud_draw_lap_time(0x269, offset + 0x6e, (camera_get_current_view()));
         hud_draw_lap_list(0x269, offset + 0x96);
         hud_draw_destroy_count(car_index, 0x268, offset);
         sprite_clear_wide_anchor();
@@ -443,7 +443,7 @@ void hud_draw_view_split(void) {
     f32 y;
     s32 car_index;
     car_index = camera_get_current_view_car();
-    idx = ((s32)camera_get_current_view());
+    idx = (camera_get_current_view());
     if (car_index == -1 || car_index < 0) {
         Vec3 *v = &offsets[2][idx];
         if (camera_get_3p_layout() == 3) {
@@ -513,18 +513,18 @@ void hud_draw_view_ac(void) {
         return;
     }
     if (camera_get_view_count() == 1) {
-        sprite_set_wide_anchor( (int)(0x60));
+        sprite_set_wide_anchor( 0x60);
     }
     hud_draw_rank_ac(car_index, 0x18, 0x19c);
     sprite_clear_wide_anchor();
     if (camera_get_view_count() == 1) {
-        sprite_set_wide_anchor( (int)(0x140));
+        sprite_set_wide_anchor( 0x140);
     }
     hud_show_reverse_warning(car_index);
     hud_draw_course_out(car_index);
     sprite_clear_wide_anchor();
     if (camera_get_view_count() == 1) {
-        sprite_set_wide_anchor( (int)(0x220));
+        sprite_set_wide_anchor( 0x220);
     }
     value = 0;
     hud_draw_energy_meter(car_index);
@@ -533,10 +533,10 @@ void hud_draw_view_ac(void) {
     if ((hud_draw_above_race_time_dummy(0x268, 0x43) & 0xff) != 0) {
         value = 0x25;
     }
-    hud_draw_race_time(0x1bc, value + 0x43, (u8)(progress->race_time.min), (u8)(progress->race_time.sec), (u16)(progress->race_time.ms));
-    hud_draw_lap_time(0x269, value + 0x6e, ((int)camera_get_current_view()));
+    hud_draw_race_time(0x1bc, value + 0x43, (u8)(progress->race_time.min), (u8)(progress->race_time.sec), progress->race_time.ms);
+    hud_draw_lap_time(0x269, value + 0x6e, (camera_get_current_view()));
     hud_draw_lap_list(0x269, value + 0x96);
-    hud_draw_destroy_count( (int)(car_index), (int)(0x268), value);
+    hud_draw_destroy_count( car_index, 0x268, value);
     sprite_clear_wide_anchor();
 }
 /* fzgx:end hud_draw_view_ac */
@@ -790,8 +790,8 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
             dy = 0;
         } else if (obj->hop_timer == 0 && obj->shake_timer != 0) {
             range = 7.0 * (obj->shake_timer / 10.0f);
-            dx = range * ((u16)effect_rand15() / 32767.0f - 0.5);
-            dy = range * ((u16)effect_rand15() / 32767.0f - 0.5);
+            dx = range * (effect_rand15() / 32767.0f - 0.5);
+            dy = range * (effect_rand15() / 32767.0f - 0.5);
         } else {
             dx = 0;
             dy = 0;
@@ -1383,7 +1383,7 @@ void hud_draw_destroy_count(u32 car_index, u32 right_x, s32 y) {
     if ((hud_flags[camera_get_current_view()] >> 24) & 1) {
         ypos = (y + (150.0f +
                                (22.0f *
-                                     CLAMP_LOW_FIRST(game_result_get_lap_list_rows(((s32)camera_get_current_view())), 0.0f, 4.0f))));
+                                     CLAMP_LOW_FIRST(game_result_get_lap_list_rows((camera_get_current_view())), 0.0f, 4.0f))));
     } else {
         ypos = y + 0x6c;
     }
@@ -1636,19 +1636,19 @@ void hud_draw_lap_time_row(void *row) {
     packet = sprite_default_packet;
     packet.x = sprite_to_viewport_x(((struct HudLapTimeRowInput *)row)->x);
     packet.y = sprite_to_viewport_y(((struct HudLapTimeRowInput *)row)->y);
-    packet.scale_x = ((struct HudLapTimeRowInput *)row)->alpha * ((struct HudLapTimeRowInput *)row)->scale_x * ((u32)camera_get_view_count() == 1 ? 1.0f : 0.8f);
-    packet.scale_y = ((struct HudLapTimeRowInput *)row)->scale_y * ((u32)camera_get_view_count() == 1 ? 1.0f : 0.8f);
+    packet.scale_x = ((struct HudLapTimeRowInput *)row)->alpha * ((struct HudLapTimeRowInput *)row)->scale_x * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
+    packet.scale_y = ((struct HudLapTimeRowInput *)row)->scale_y * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
     packet.flags = 5;
     packet.alpha = ((struct HudLapTimeRowInput *)row)->alpha;
     packet.color_add = ((struct HudLapTimeRowInput *)row)->color_add;
-    if ((u32)camera_get_view_count() > 1) {
+    if (camera_get_view_count() > 1) {
         if (camera_get_current_view() & 1) packet.x -= 9.0f;
         else packet.x += 5.0f;
     }
     if (lap == -1) first = 3;
     else if (lap < 9) first = 1;
     for (i = 11; i >= first; i--) {
-        packet.x -= (((struct HudLapTimeRowInput *)row)->scale_x * (((struct HudLapTimeRowInput *)row)->alpha * advances[i]) * ((u32)camera_get_view_count() == 1 ? 1.0f : 0.8f));
+        packet.x -= (((struct HudLapTimeRowInput *)row)->scale_x * (((struct HudLapTimeRowInput *)row)->alpha * advances[i]) * (camera_get_view_count() == 1 ? 1.0f : 0.8f));
         if (i != 2) {
             packet.color = ((struct HudLapTimeRowInput *)row)->color;
             switch (i) {
@@ -1690,7 +1690,7 @@ void hud_draw_race_time(s32 x, s32 y, s32 minutes, s32 seconds, s32 ms) {
     FontDrawPacket packet;
     u32 digit_images[10] = {HUD_IMAGE(0x9440), HUD_IMAGE(0x9441), HUD_IMAGE(0x9442), HUD_IMAGE(0x9443), HUD_IMAGE(0x9444), HUD_IMAGE(0x9445), HUD_IMAGE(0x9446), HUD_IMAGE(0x9447), HUD_IMAGE(0x9448), HUD_IMAGE(0x9449)};
     s32 view;
-    view = ((s32)camera_get_current_view());
+    view = (camera_get_current_view());
     if (((hud_flags[view] >> 25) & 1) != 0) {
         packet = sprite_default_packet;
         packet.y = (f32)(y + 14);
@@ -2108,19 +2108,19 @@ void hud_draw_course_out(int car_index) {
                 if (i < 6) {
                     if (d > 0 && d < 0xA) {
                         pkt.flags = 9;
-                        pkt.x = 320.0f - (f32)((bitmap_get_image_width(pkt.image) >> 1U) & 0x7FFF);
+                        pkt.x = 320.0f - ((bitmap_get_image_width(pkt.image) >> 1U) & 0x7FFF);
                     } else {
                         pkt.flags = 0xB;
-                        pkt.x = 320.0f + (f32)((bitmap_get_image_width(pkt.image) >> 1U) & 0x7FFF);
+                        pkt.x = 320.0f + ((bitmap_get_image_width(pkt.image) >> 1U) & 0x7FFF);
                     }
                 } else if (d > 0 && d < 0xA) {
                     pkt.flags = 0xB;
-                    pkt.x = 320.0f + (f32)((bitmap_get_image_width(pkt.image) >> 1U) & 0x7FFF);
+                    pkt.x = 320.0f + ((bitmap_get_image_width(pkt.image) >> 1U) & 0x7FFF);
                 } else {
                     pkt.flags = 9;
-                    pkt.x = 320.0f - (f32)((bitmap_get_image_width(pkt.image) >> 1U) & 0x7FFF);
+                    pkt.x = 320.0f - ((bitmap_get_image_width(pkt.image) >> 1U) & 0x7FFF);
                 }
-                pkt.y = (f32)y + (240.0f - (f32)((bitmap_get_image_height(pkt.image) >> 1U) & 0x7FFF));
+                pkt.y = (f32)y + (240.0f - ((bitmap_get_image_height(pkt.image) >> 1U) & 0x7FFF));
                 if (d > 0 && d < 0xA) {
                     pkt.scale_x *= mathutil_sqrt(10.0f / (f32)(d + 1));
                     pkt.alpha = (f32)d / 10.0f;
@@ -2830,7 +2830,7 @@ void hud_draw_outlined_text(f32 x, f32 y, const char *text, f32 alpha) {
 #if VERSION == VERSION_JPN
     font_set_spacing(-2.0f, 0.0f);
 #else
-    if ((s32)main_language == LANGUAGE_JAPANESE) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_spacing(-2.0f, 0.0f);
     } else {
         font_enable_flags(0x80000000);
@@ -2890,7 +2890,7 @@ void hud_draw_course_view_lap_count(u32 unused, s16 lap_count, f32 alpha) {
 #if VERSION == VERSION_JPN
     image_offset_x = lap_count >= 10 ? 50 : 0;
 #else
-    if ((s32)main_language == LANGUAGE_JAPANESE) {
+    if (main_language == LANGUAGE_JAPANESE) {
         if (lap_count >= 10) {
             image_offset_x = 50;
         } else {
@@ -2915,7 +2915,7 @@ void hud_draw_course_view_lap_count(u32 unused, s16 lap_count, f32 alpha) {
 #if VERSION == VERSION_JPN
     text_offset_x = lap_count >= 10 ? 27 : 0;
 #else
-    if ((s32)main_language == LANGUAGE_JAPANESE) {
+    if (main_language == LANGUAGE_JAPANESE) {
         if (lap_count >= 10) {
             text_offset_x = 27;
         } else {
@@ -3165,7 +3165,7 @@ void hud_draw_course_map_marks(f32 fov, f32 x, f32 y) {
     for (ghost_index = 0; ghost_index < ghost_get_count(); ghost_index++) {
         point = (ghost_get_pos(ghost_index));
         if (point) {
-            phase = ((game_frame_count - ((ghost_index * 60U) >> 1)) % ((((u32)ghost_get_count()) * 60U) >> 1));
+            phase = ((game_frame_count - ((ghost_index * 60U) >> 1)) % (((ghost_get_count()) * 60U) >> 1));
             phase /= ((((u32)ghost_get_count()) * 60U) >> 1);
             phase *= 0.01;
             sprite_set_cell_grid(0, 0, 8, 14, 4, 5);

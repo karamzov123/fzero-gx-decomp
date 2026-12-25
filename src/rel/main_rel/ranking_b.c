@@ -88,7 +88,7 @@ void StaffRollMain(void *context) {
         }
     }
 
-    if ((s32)StaffRollIsActive() == 0) {
+    if (StaffRollIsActive() == 0) {
         event_finish_current();
     }
 }
@@ -341,8 +341,8 @@ void StaffRollDispPage(void) {
                 }
                 case 3: {
                     FontDrawPacket packet = sprite_default_packet;
-                    packet.x = (f32)x;
-                    packet.y = (f32)y;
+                    packet.x = x;
+                    packet.y = y;
                     packet.z = 0.1f;
                     packet.flags = 10;
                     packet.image = 0x100;
@@ -353,8 +353,8 @@ void StaffRollDispPage(void) {
                 }
                 case 4: {
                     FontDrawPacket packet = sprite_default_packet;
-                    packet.x = (f32)x;
-                    packet.y = (f32)y;
+                    packet.x = x;
+                    packet.y = y;
                     packet.z = 0.1f;
                     packet.flags = 10;
                     packet.image = 0x100;
@@ -365,8 +365,8 @@ void StaffRollDispPage(void) {
                 }
                 case 5: {
                     FontDrawPacket packet = sprite_default_packet;
-                    packet.x = (f32)x;
-                    packet.y = (f32)y;
+                    packet.x = x;
+                    packet.y = y;
                     packet.z = 0.1f;
                     packet.flags = 10;
                     packet.image = 0x8700;

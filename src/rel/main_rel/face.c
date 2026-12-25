@@ -89,7 +89,7 @@ s32 face_load(u8 car_index) {
     sid = (s8)car_index;
     stock_car = sels_get_stock_car(car_get_kind(sid));
     ptr = car_get_data(sid);
-    chara_name = rob_chara_file_names[(s16)sels_get_car_chara_id(stock_car)];
+    chara_name = rob_chara_file_names[sels_get_car_chara_id(stock_car)];
     f = ptr->cv;
     color_variant = f;
     color_variant %= 4;
@@ -254,7 +254,7 @@ void face_preload(u8 *racer_colors) {
     load_queue_file("face_gma.arc", 3);
     load_queue_file("face_tpl.arc", 3);
     for (i = 0; i < (s8)car_get_count(); i++, racer_colors++) {
-        chara_name = rob_chara_file_names[(s16)sels_get_car_chara_id((s8)sels_get_stock_car(car_get_kind(i)))];
+        chara_name = rob_chara_file_names[sels_get_car_chara_id((s8)sels_get_stock_car(car_get_kind(i)))];
         car_get_data(i);
         color_bit = 31 - PPC_CNTLZW((s8)*racer_colors);
         color_variant = color_bit;
@@ -266,7 +266,7 @@ void face_preload(u8 *racer_colors) {
     }
 
     if (mode_current == MD_STORY) {
-        chapter = (u8)story_progress.chapter;
+        chapter = story_progress.chapter;
         switch (chapter) {
         case 3:
             sprintf(story_path, "falcon_face_st3.gma");
@@ -398,7 +398,7 @@ void face_load_all(void) {
                     return;
                 }
                 lim = face_entry_count - 1;
-                if ((s32)(res & 0xFF) <= lim && (u32)count <= lim) {
+                if ((res & 0xFF) <= lim && (u32)count <= lim) {
                     u32 v = res;
                     obj->shown_rank = v;
                     obj->rank = v;
@@ -498,9 +498,9 @@ void face_update_pos(FaceListEntry *o) {
         o->pos.z += 0.1 * (1.8f - o->pos.z);
     } else if (o->shake_timer != 0) {
         s = o->shake_timer / 10.0f;
-        tx = 0.5 * (s * ((u16)effect_rand15() / 32767.0f - 0.5));
-        ty = s * ((u16)effect_rand15() / 32767.0f - 0.5);
-        tz = 1.8f + s * ((u16)effect_rand15() / 32767.0f - 0.5);
+        tx = 0.5 * (s * (effect_rand15() / 32767.0f - 0.5));
+        ty = s * (effect_rand15() / 32767.0f - 0.5);
+        tz = 1.8f + s * (effect_rand15() / 32767.0f - 0.5);
         o->pos.x += 0.2 * (tx - o->pos.x);
         o->pos.y += 0.2 * (ty - o->pos.y);
         o->pos.z += 0.2 * (tz - o->pos.z);

@@ -238,7 +238,7 @@ void game_progress_add_ax_cars_to_shop(void) {
     }
 }
 enum {
-    SIGN_BIT = (u32)1 << 31
+    SIGN_BIT = 1 << 31
 };
 
 void game_progress_add_non_ax_parts_to_shop(void) {
@@ -255,7 +255,7 @@ void game_progress_add_ax_parts_to_shop(void) {
     s16 i;
 
     for (i = 0; i < 75; i++) {
-        if (parts_get_flags(i) & ((u32)1 << 31)) {
+        if (parts_get_flags(i) & (1 << 31)) {
             if (!(parts_get_flags(i) & 0x10000000)) {
                 game_progress_add_part_to_shop(i);
             }

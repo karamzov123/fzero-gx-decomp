@@ -2084,7 +2084,7 @@ static inline void phys_init_all(void) {
 static inline void phys_hide_casino_coins(void) {
     s16 i;
 
-    switch (background_index_by_course[(s16)stage_get_course_id()]) {
+    switch (background_index_by_course[stage_get_course_id()]) {
     case 13:
         for (i = 0; i < phys_get_obj_count(4); i++) {
             phys_set_obj_flags(phys_get_obj(4, i), 3);
@@ -2131,13 +2131,13 @@ static inline s32 phys_count_story_placements(void) {
 }
 
 void phys_init(void) {
-    switch (background_index_by_course[(s16)stage_get_course_id()]) {
+    switch (background_index_by_course[stage_get_course_id()]) {
     case 13:
         phys_coin_count = bg_cas_get_coin_spawner()->coin_max;
         break;
     }
     phys_count_etank_placements();
-    if ((s16)stage_get_course_id() == 37) {
+    if (stage_get_course_id() == 37) {
         phys_flag0_count = phys_count_story_placements();
         phys_rock_count = 0;
     } else {
@@ -2520,7 +2520,7 @@ void phys_print_info(PhysObj *obj, s16 x, s16 y, Cb print) {
     char hit_str[0x20];
 
     if ((uintptr_t)print == (uintptr_t)font_printf) {
-        font_set_pos((s16)x, (s16)y);
+        font_set_pos(x, y);
         font_set_scale(0.4f, 0.4f);
     } else {
         if ((uintptr_t)print == (uintptr_t)debug_text_printf) {
@@ -2651,7 +2651,7 @@ void phys_print_flags_at_obj(PhysObj *obj, Cb print) {
         const char *tab[47] = {"NODISP", "NOCALC", "INFO", "NOGRAVITY", "NOCOLI_CAR", "NOCOLI_STG", "NOCOLI_PHYS", "DISPVEC", "NOAIR", "INFCAR", "CARHIT_VANISH", "BY_COLIDATA", "FLG_INFO", "STOP", "CHK_BYCOL", "LAND", "UPD_LOAD_NRM", "ID_SECT_DISP", "NOSENT", "SENT", "COLI_DISP", "DISP_VELOCITY", "DISP_NORMAL", "NOCOLI_SENT", "USE_TRNSL", "OBEY_BG_OP", "DIF_SECT_OK", "STABLE", "STAY", "HIT_PHYS", "HIT_STG", "HIT_CAR", "LAND2STAND", "COLI_P_CAR", "OUTOF_CLIP", "GET", "OBEY_STCOLI", "USE_SHADOW", "IGN_UPVEC", "DMG_CAR", "LATE_VANISH", "RIVIVE", "EFFECT", "POST_BG", "FLG2", "FLG1", "FLG0"};
 
         if (print == font_printf) {
-            font_set_pos((s16)x, (s16)y);
+            font_set_pos(x, y);
             font_set_scale(0.4f, 0.4f);
         } else if (print == debug_text_printf) {
             debug_text_set_pos(x, y);
@@ -3685,7 +3685,7 @@ s32 phys_shadow_volumes_view_callback(void *context) {
             base = (Vec3){0.0f, 0.0f, 1.0f};
             size = p->scale.x * p->radius;
             depth = 2.0f * size;
-            camera_get_view_pos((u8)car->camera_slot, &delta);
+            camera_get_view_pos(car->camera_slot, &delta);
             psvec_sub(&p->pos, &delta, &delta);
             delta.y = 0.0f;
             mathutil_mtxA_rotate_x(0x4000);

@@ -538,7 +538,7 @@ void bg_noise_setup_tev(AvMaterialCall *call) {
     gx_cache_load_tex_obj((effect_models->entries[EFFECT_MODEL_27].model)->textureObjects, s.map);
 
     scale = 2.0f * bg_noise_level;
-    v = ((u16)effect_rand15() / 32767.0f - 0.5) * CLAMP_LOW_FIRST(scale, 0.0, 3.0);
+    v = (effect_rand15() / 32767.0f - 0.5) * CLAMP_LOW_FIRST(scale, 0.0, 3.0);
     mtx[0][0] = v;
     mtx[0][1] = 0.0f;
     mtx[0][2] = 0.0f;
@@ -1097,7 +1097,7 @@ void StarterDisp(void *context) {
     if (state->hidden == 0 && (s16)camera_get_current_view_kind() == 1) {
     switch (replay_is_playing()) {
     case 0:
-    if ((u32)camera_get_view_count() == 4) is_four_view = 1;
+    if (camera_get_view_count() == 4) is_four_view = 1;
     light_apply_set(0);
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_translate((Vec3 *)state->pos);
@@ -1300,7 +1300,7 @@ void start_gate_update_view(void) {
     }
     panel2 = start_gate_state.panel2_object;
     if (panel2 != 0 && (panel2->flags & 0x80000000) == 0) {
-        if (progress->line_cross_count == 0 || (u32)camera_get_view_count() != 1) panel2->flags |= 0x80000000;
+        if (progress->line_cross_count == 0 || camera_get_view_count() != 1) panel2->flags |= 0x80000000;
         if (start_gate_state.countdown_frame <= 22) panel2->rot_x = 16384;
         else if (start_gate_state.countdown_frame <= 60) panel2->rot_x = ((60 - start_gate_state.countdown_frame) << 14) / 38;
         else panel2->rot_x = 0;
@@ -1538,7 +1538,7 @@ void rain_draw_view(RainWork *rain, f32 distance, f32 limit) {
         mathutil_mtxA_from_mtxB();
         avline_set_line_width(depth);
         avline_set_blend(1, 4, 5, 0);
-        avline_queue_seg_list((s32)((u16)(rain->lines_per_view * 2)), &rain->lines[view * rain->lines_per_view]);
+        avline_queue_seg_list(((u16)(rain->lines_per_view * 2)), &rain->lines[view * rain->lines_per_view]);
         avline_set_line_width(6);
     }
 }

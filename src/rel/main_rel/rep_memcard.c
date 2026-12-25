@@ -455,7 +455,7 @@ u8 *subtitle_read_command(u8 *text) {
             text++;
         }
 #if VERSION == VERSION_PAL
-        obj->wait = (s16)tv_scale_frame_count((s32)(60.0f * value));
+        obj->wait = (s16)tv_scale_frame_count((60.0f * value));
 #else
         obj->wait = (s16)(60.0f * value);
 #endif

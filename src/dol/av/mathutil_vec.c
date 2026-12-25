@@ -313,7 +313,7 @@ void mathutil_mtxA_project_to_screen(const Vec3 *point, Vec3 *screen_pos, f32 pe
 
     mathutil_mtxA_tf_point(point, screen_pos);
     view_z = screen_pos->z;
-    if (PPC_FABSF(view_z) > 1.1920928955078125e-07) {
+    if (PPC_FABSF(view_z) > 1.1920928955078125e-7) {
         factor = mathutil_screen_half_height / (view_z * perspective_tan);
         offset_x = -screen_pos->x * factor;
         screen_pos->x = mathutil_screen_half_width + offset_x;
@@ -335,7 +335,7 @@ void mathutil_mtxA_project_to_screen_culled(const Vec3 *point, Vec3 *screen_pos,
 
     mathutil_mtxA_tf_point(point, screen_pos);
     view_z = screen_pos->z;
-    if (PPC_FABSF(view_z) > 1.1920928955078125e-07) {
+    if (PPC_FABSF(view_z) > 1.1920928955078125e-7) {
         factor = mathutil_screen_half_height / (view_z * perspective_tan);
         offset_x = -screen_pos->x * factor;
         screen_pos->x = mathutil_screen_half_width + offset_x;
@@ -359,7 +359,7 @@ void mathutil_mtxA_project_to_ndc(const Vec3 *point, Vec3 *ndc_pos, f32 perspect
 
     mathutil_mtxA_tf_point(point, ndc_pos);
     view_z = ndc_pos->z;
-    if (PPC_FABSF(view_z) > 1.1920928955078125e-07) {
+    if (PPC_FABSF(view_z) > 1.1920928955078125e-7) {
         factor = -1.0f / (view_z * perspective_tan);
         ndc_pos->x = factor * (ndc_pos->x * (2.0f * mathutil_screen_half_height / (2.0f * mathutil_screen_half_width)));
         ndc_pos->y *= factor;

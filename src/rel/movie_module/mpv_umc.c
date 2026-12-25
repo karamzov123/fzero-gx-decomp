@@ -189,7 +189,7 @@ void MPVUMC_ReconstructForward(MPVContext *context) {
     dst->blocks[1].destination = context->output.chroma1 + offsets.chroma;
     dst->blocks[2].destination = context->output.luma + offsets.luma;
     dst->blocks[3].destination = dst->blocks[2].destination + 8;
-    dst->blocks[4].destination = dst->blocks[2].destination + ((s32)context->output.luma_stride << 3);
+    dst->blocks[4].destination = dst->blocks[2].destination + (context->output.luma_stride << 3);
     dst->blocks[5].destination = dst->blocks[4].destination + 8;
     MPVUMC_AddResidualBlocks(sources, dst, context->cbp_mask);
 }
@@ -204,7 +204,7 @@ void MPVUMC_ReconstructBackward(MPVContext *context) {
     dst->blocks[1].destination = context->output.chroma1 + offsets.chroma;
     dst->blocks[2].destination = context->output.luma + offsets.luma;
     dst->blocks[3].destination = dst->blocks[2].destination + 8;
-    dst->blocks[4].destination = dst->blocks[2].destination + ((s32)context->output.luma_stride << 3);
+    dst->blocks[4].destination = dst->blocks[2].destination + (context->output.luma_stride << 3);
     dst->blocks[5].destination = dst->blocks[4].destination + 8;
     MPVUMC_AddResidualBlocks(sources, dst, context->cbp_mask);
 }
@@ -222,7 +222,7 @@ void MPVUMC_ReconstructBidirect(MPVContext *context) {
         dst->blocks[1].destination = context->output.chroma1 + offsets.chroma;
         dst->blocks[2].destination = context->output.luma + offsets.luma;
         dst->blocks[3].destination = dst->blocks[2].destination + 8;
-        dst->blocks[4].destination = dst->blocks[2].destination + ((s32)context->output.luma_stride << 3);
+        dst->blocks[4].destination = dst->blocks[2].destination + (context->output.luma_stride << 3);
         dst->blocks[5].destination = dst->blocks[4].destination + 8;
         MPVUMC_AverageAddResidualBlocks(sources, dst, context->cbp_mask);
     }

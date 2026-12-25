@@ -984,7 +984,7 @@ void BackGroundCalc(void *context) {
         current_background.steps[i] = 0;
         switch (i) {
         case 1:
-            if ((s16)game_get_submode() != SMD_GAME_COURSE_VIEW) {
+            if (game_get_submode() != SMD_GAME_COURSE_VIEW) {
                 current_background.steps[i] = 1;
             }
             break;
@@ -1007,7 +1007,7 @@ void BackGroundCalc(void *context) {
     bg_common_update();
     if (current_background.index > 0) {
         background_get_view_count_mask();
-        if ((s32)background_is_3p_or_4p() == 0) {
+        if (background_is_3p_or_4p() == 0) {
             background_handlers[current_background.index].update();
             return;
         }
@@ -1043,7 +1043,7 @@ void BackGroundDisp(void *context) {
     background_lod_entries_view_lod[0].threshold = far;
     background_lod_entries_view_lod[1].threshold = near;
     bg_common_draw();
-    if (current_background.index > 0 && (background_get_view_count_mask(), (s32)background_is_3p_or_4p() == 0)) {
+    if (current_background.index > 0 && (background_get_view_count_mask(), background_is_3p_or_4p() == 0)) {
         background_handlers[current_background.index].draw();
     } else {
         background_draw_common();
@@ -1428,7 +1428,7 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
                 t = len;
             }
         } else {
-            t -= (f32)(len * fpscr_floor(t / len));
+            t -= (len * fpscr_floor(t / len));
         }
         t += anim->start;
         t /= 60.0f;
@@ -1657,7 +1657,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
             mathutil_mtxA_push();
             creature_skeleton = objects->skeleton;
             if (creature_skeleton->kind == 1) {
-                if ((s16)creature_count < 4) {
+                if (creature_count < 4) {
                     mathutil_mtxA_push();
                     mathutil_mtxA_mult_right(objects->skeleton->skeleton->joints[29].mtx);
                     psvec_set(&creature_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
@@ -1672,7 +1672,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
                     mathutil_mtxA_pop();
                 }
             } else if (creature_skeleton->kind == 3) {
-                if ((s16)creature_count < 4) {
+                if (creature_count < 4) {
                     mathutil_mtxA_push();
                     mathutil_mtxA_mult_right(objects->skeleton->skeleton->joints[5].mtx);
                     psvec_set(&creature_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
@@ -1839,7 +1839,7 @@ void background_setup_view(void) {
     u32 off;
 
     view_count = camera_get_view_count();
-    slot = ((s32)camera_get_current_view());
+    slot = (camera_get_current_view());
     target = camera_get_current_view_car();
     background_view_car = target;
     if (target == 0xFF) {
@@ -1857,7 +1857,7 @@ void background_setup_view(void) {
     }
     bits = 0x80;
     if (target >= 0 && target < (s8)car_get_count()) {
-        t = ((s32)car_get_lap(target)) + 1;
+        t = (car_get_lap(target)) + 1;
         if (t <= 1) {
             bits = 0x20;
         } else if (t == 2) {
@@ -1927,7 +1927,7 @@ void background_setup_view(void) {
         draw_mask = 0x80000000;
     }
     current_background.lap_mask = bits;
-    current_background.view_count_mask = (u32)background_get_view_count_mask();
+    current_background.view_count_mask = background_get_view_count_mask();
     data = &current_background;
     data->draw_area_mask = draw_mask;
     data->multi_view = data->view_count > 1;
@@ -2209,7 +2209,7 @@ u32 background_get_view_count_mask(void) {
         result = 1;
     }
 
-    if (mode == 1 && (s16)game_get_submode() == SMD_GAME_RACE_RESULT &&
+    if (mode == 1 && game_get_submode() == SMD_GAME_RACE_RESULT &&
         result_mode != 0xa && result_mode != 0x8) {
         result = 2;
     }
@@ -2431,7 +2431,7 @@ void background_init_start_grid(void) {
     value = 0.0f;
     current_background.start_board_active = 1;
     if (mode_current == MD_STORY) {
-        current_background.grid_car_count = (s8)car_get_count();
+        current_background.grid_car_count = car_get_count();
     } else {
         current_background.grid_car_count = 0x1e;
     }
@@ -2482,11 +2482,11 @@ void background_draw_start_grid(void) {
         angle = (s16)(bg_curve_eval(x, 5, keys) * ANGLE_PER_DEGREE);
 #if VERSION == VERSION_JPN
         /* GFZJ01 has no game_is_rolling_start gate on this trigger. */
-        if (3.0 == x && (s16)game_get_submode() == SMD_GAME_RACE_START) {
+        if (3.0 == x && game_get_submode() == SMD_GAME_RACE_START) {
             sound_se_play(0xa9091700);
         }
 #else
-        if (3.0 == x && (s16)game_get_submode() == SMD_GAME_RACE_START && game_is_rolling_start() == 0) {
+        if (3.0 == x && game_get_submode() == SMD_GAME_RACE_START && game_is_rolling_start() == 0) {
             sound_se_play(0xa9091700);
         }
 #endif

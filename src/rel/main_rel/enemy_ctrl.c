@@ -336,7 +336,7 @@ static void cpu_deal_slots(CarBody *car, CpuDriver *ai) {
         if (threshold < cpu_rand()) {
             slot->mask &= ~((u32)0x80000000 >> car->index);
         } else {
-            slot->mask |= (u32)0x80000000 >> car->index;
+            slot->mask |= 0x80000000 >> car->index;
         }
     }
 }
@@ -725,7 +725,7 @@ void enemy_ctrl_reset_ai(CarBody *body) {
     ai->state = 1;
     ai->target_car = 99;
     ai->start_delay = 255;
-    ai->line_slack = 0.2 * (100.0 - (f32)(enemy_ctrl_cpu_level.precision_rate * (f32)(u32)enemy_ctrl_params[ai->param].precision));
+    ai->line_slack = 0.2 * (100.0 - (enemy_ctrl_cpu_level.precision_rate * (f32)(u32)enemy_ctrl_params[ai->param].precision));
     slack = ai->line_slack;
     clamped = clamp_value(slack);
     ai->line_slack = (f32)clamped;
@@ -990,7 +990,7 @@ void EnemyControlMain(CarBody *car) {
                     if (enemy_ctrl_cpu_pairs->branch[car->index] != enemy_ctrl_cpu_pairs->branch[i]) {
                         continue;
                     }
-                    gap = car_get_course_gap((s32)car->index, i);
+                    gap = car_get_course_gap(car->index, i);
                     if (fabs(best_dist) < fabs(gap)) {
                         continue;
                     }
@@ -1365,7 +1365,7 @@ void EnemyControlMain(CarBody *car) {
 
     /* boost */
     if (ai->state == 4 || (ai->state == 3 && ai->recover_timer == 0) ||
-        (ai->state == 6 && car_get_course_gap((s32)car->index, ai->target_car) < 0.0) || ai->boost_wait_timer != 0 || ((ai->flags >> 4) & 1)) {
+        (ai->state == 6 && car_get_course_gap(car->index, ai->target_car) < 0.0) || ai->boost_wait_timer != 0 || ((ai->flags >> 4) & 1)) {
         boost = 0.0f;
     } else {
         none = 1;
@@ -1479,7 +1479,7 @@ void EnemyControlMain(CarBody *car) {
         }
         break;
     case 6:
-        if (car_get_course_gap((s32)car->index, ai->target_car) > 0.0f) {
+        if (car_get_course_gap(car->index, ai->target_car) > 0.0f) {
             ai->accel = enemy_ctrl_cpu_level.max_accel;
         } else {
             ai->accel = 0.0f;
@@ -1670,15 +1670,15 @@ void enemy_ctrl_apply_ai_output(CarBody *self) {
 
     if (data->flags >> 31) {
         self->flags |= 0x40;
-        data->flags &= ~((u32)1 << 31);
+        data->flags &= ~(1 << 31);
     }
     if ((data->flags >> 30) & 1) {
         self->flags |= 0x1000;
-        data->flags &= ~((u32)1 << 30);
+        data->flags &= ~(1 << 30);
     }
     if ((data->flags >> 20) & 1) {
         self->flags |= 0x8;
-        data->flags &= ~((u32)1 << 20);
+        data->flags &= ~(1 << 20);
     }
 }
 

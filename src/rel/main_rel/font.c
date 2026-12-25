@@ -2321,7 +2321,7 @@ f32 font_measure(s32 mode, const char *str) {
                     }
                     c = font_ascii_to_sjis(c);
                 }
-                if ((s32)font_furigana_markup != 0 && (u16)c == '[') {
+                if (font_furigana_markup != 0 && (u16)c == '[') {
                     while (s[i] != ']') {
                         i++;
                     }
@@ -2352,7 +2352,7 @@ f32 font_measure(s32 mode, const char *str) {
                     i += (s8)n;
                     continue;
                 }
-                if ((s32)font_furigana_markup != 0 && (u16)c == '[') {
+                if (font_furigana_markup != 0 && (u16)c == '[') {
                     while (s[i] != ']') {
                         i++;
                     }
@@ -2405,7 +2405,7 @@ f32 font_measure(s32 mode, const char *str) {
         }
 #endif
         if (doWidth) {
-            width += p->spacing + (f32)(state->scale_x * (adv * font->scale));
+            width += p->spacing + (state->scale_x * (adv * font->scale));
         } else if (doCount) {
             count++;
         }
@@ -2654,7 +2654,7 @@ void font_test_main(u32 unused0, u32 unused1, u32 unused2) {
         }
     }
     if ((p_d58->repeat.buttons & 1) != 0) {
-        if ((s8)--viewer->font < 0) {
+        if (--viewer->font < 0) {
             viewer->font = 43;
         }
     }
@@ -2682,7 +2682,7 @@ void font_test_main(u32 unused0, u32 unused1, u32 unused2) {
             }
         }
         if (((p_d58->repeat.buttons >> 3) & 1) != 0) {
-            if ((s8)--viewer->page < 0) {
+            if (--viewer->page < 0) {
                 viewer->page = max_page;
             }
         }

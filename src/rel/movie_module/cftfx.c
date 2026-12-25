@@ -207,31 +207,31 @@ u32 CFTFX_YToArgb8888AlphaTbl(CFTYcc420Planar *source, CFTArgb8888Output *destin
             row2 = (u8 *)(y_stride - 4);
             row3 = row2;
             row4 = row2;
-            alpha01 = (((u32)(table)[y[0] & 0xFF] & 0xFF) << 24);
-            alpha01 |= (u32)(table)[y[1] & 0xFF] << 8;
-            alpha23 = (((u32)(table)[y[2] & 0xFF] & 0xFF) << 24);
-            alpha23 |= (u32)(table)[((y) += 4)[-1] & 0xFF] << 8;
+            alpha01 = ((table[y[0] & 0xFF] & 0xFF) << 24);
+            alpha01 |= table[y[1] & 0xFF] << 8;
+            alpha23 = ((table[y[2] & 0xFF] & 0xFF) << 24);
+            alpha23 |= table[((y) += 4)[-1] & 0xFF] << 8;
             output[0] &= BE32(alpha01 | 0x00FF00FF);
             output[1] &= BE32(alpha23 | 0x00FF00FF);
             row2 += (uintptr_t)(y + 4) - 4;
-            alpha01 = (((u32)(table)[row2[0] & 0xFF] & 0xFF) << 24);
-            alpha01 |= (u32)(table)[row2[1] & 0xFF] << 8;
-            alpha23 = (((u32)(table)[row2[2] & 0xFF] & 0xFF) << 24);
-            alpha23 |= (u32)(table)[((row2) += 4)[-1] & 0xFF] << 8;
+            alpha01 = ((table[row2[0] & 0xFF] & 0xFF) << 24);
+            alpha01 |= table[row2[1] & 0xFF] << 8;
+            alpha23 = ((table[row2[2] & 0xFF] & 0xFF) << 24);
+            alpha23 |= table[((row2) += 4)[-1] & 0xFF] << 8;
             (output + 2)[0] &= BE32(alpha01 | 0x00FF00FF);
             (output + 2)[1] &= BE32(alpha23 | 0x00FF00FF);
             row3 += (uintptr_t)(row2 + 4) - 4;
-            alpha01 = (((u32)(table)[row3[0] & 0xFF] & 0xFF) << 24);
-            alpha01 |= (u32)(table)[row3[1] & 0xFF] << 8;
-            alpha23 = (((u32)(table)[row3[2] & 0xFF] & 0xFF) << 24);
-            alpha23 |= (u32)(table)[((row3) += 4)[-1] & 0xFF] << 8;
+            alpha01 = ((table[row3[0] & 0xFF] & 0xFF) << 24);
+            alpha01 |= table[row3[1] & 0xFF] << 8;
+            alpha23 = ((table[row3[2] & 0xFF] & 0xFF) << 24);
+            alpha23 |= table[((row3) += 4)[-1] & 0xFF] << 8;
             (output + 4)[0] &= BE32(alpha01 | 0x00FF00FF);
             (output + 4)[1] &= BE32(alpha23 | 0x00FF00FF);
             row4 += (uintptr_t)(row3 + 4) - 4;
-            alpha01 = (((u32)(table)[row4[0] & 0xFF] & 0xFF) << 24);
-            alpha01 |= (u32)(table)[row4[1] & 0xFF] << 8;
-            alpha23 = (((u32)(table)[row4[2] & 0xFF] & 0xFF) << 24);
-            alpha23 |= (u32)(table)[((row4) += 4)[-1] & 0xFF] << 8;
+            alpha01 = ((table[row4[0] & 0xFF] & 0xFF) << 24);
+            alpha01 |= table[row4[1] & 0xFF] << 8;
+            alpha23 = ((table[row4[2] & 0xFF] & 0xFF) << 24);
+            alpha23 |= table[((row4) += 4)[-1] & 0xFF] << 8;
             (output + 6)[0] &= BE32(alpha01 | 0x00FF00FF);
             (output + 6)[1] &= BE32(alpha23 | 0x00FF00FF);
             row3 = (u8 *)(y_stride - 4);
@@ -242,7 +242,7 @@ u32 CFTFX_YToArgb8888AlphaTbl(CFTYcc420Planar *source, CFTArgb8888Output *destin
         y += y_skip;
         output = (u32 *)((u8 *)output + output_skip);
     }
-    return (u32)y_skip;
+    return y_skip;
 }
 
 // CFTFX_NoopA: empty in retail (single blr).

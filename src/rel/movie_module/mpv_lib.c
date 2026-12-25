@@ -60,16 +60,16 @@ static inline s32 mpv_chk_env(void) {
     u32 block_size = 0x340;
     u32 handle_size = sizeof(MPVContext);
     if ((block_size & 0x1F) != 0) {
-        return MPV_ReportError(0, (s32)0xFF03FF01);
+        return MPV_ReportError(0, 0xFF03FF01);
     }
     if (MPVVLC_IsVlcSizErr() != 0) {
-        return MPV_ReportError(0, (s32)0xFF03FF03);
+        return MPV_ReportError(0, 0xFF03FF03);
     }
     if (handle_size > MPV_SLOT_SIZE) {
-        return MPV_ReportError(0, (s32)0xFF03FF01);
+        return MPV_ReportError(0, 0xFF03FF01);
     }
     if (mpv_default_conditions.magic != 0x5A5A5A5A) {
-        return MPV_ReportError(0, (s32)0xFF03FF02);
+        return MPV_ReportError(0, 0xFF03FF02);
     }
     return 0;
 }
@@ -107,7 +107,7 @@ s32 MPV_Init(s32 max_handles, void *work_buf) {
     mpv_version = mpv_version_string;
     err = mpv_chk_env();
     if (err != 0) {
-        if (err == (s32)0xFF03FF05) {
+        if (err == 0xFF03FF05) {
             return err;
         }
         while (1) {
@@ -129,7 +129,7 @@ s32 MPV_Init(s32 max_handles, void *work_buf) {
     mpv_library_work.hid2 = hid2;
 
     buf = (uintptr_t)work_buf;
-    if ((s32)mpv_library_work.use_alias != 0) {
+    if (mpv_library_work.use_alias != 0) {
         buf |= 0x02000000;
     }
     aligned = OSRoundUp32B(buf);
@@ -161,7 +161,7 @@ s32 MPV_Init(s32 max_handles, void *work_buf) {
 
     mpv_init_clip(((MPVCacheWork *)lc_buf)->clip);
 
-    n = (s32)mpv_library_work.count;
+    n = mpv_library_work.count;
     obj = mpv_library_work.objects;
     for (i = 0; i < n; i++) {
         obj->state = 1;

@@ -37,9 +37,9 @@ void peek_z_exec(void) {
         point = node->points;
         for (count = node->count; count > 0; count--, point++) {
             if (point->depth == 0) {
-                GXPeekZ((u16)point->x, (u16)point->y, &point->depth);
+                GXPeekZ(point->x, point->y, &point->depth);
                 GXPokeAlphaRead(2);
-                GXPeekARGB((u16)point->x, (u16)point->y, &result);
+                GXPeekARGB(point->x, point->y, &result);
                 point->alpha = (result >> 24);
             }
         }

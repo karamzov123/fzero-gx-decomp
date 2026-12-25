@@ -137,7 +137,7 @@ void cloth_calc_task(void *context) {
         cloth_test_state ^= 1;
     }
     if (PAD_BIT(pad_any_buttons.pressed.buttons, 3)) {
-        cloth_test_mode = ((u32)cloth_test_mode + 4) % 3;
+        cloth_test_mode = (cloth_test_mode + 4) % 3;
         if (obj->flags & 0x10) {
             u32 i;
             u32 j;
@@ -150,7 +150,7 @@ void cloth_calc_task(void *context) {
             }
         }
     } else if (PAD_BIT(pad_any_buttons.pressed.buttons, 2)) {
-        cloth_test_mode = ((u32)cloth_test_mode + 2) % 3;
+        cloth_test_mode = (cloth_test_mode + 2) % 3;
         if (obj->flags & 0x10) {
             u32 i;
             u32 j;

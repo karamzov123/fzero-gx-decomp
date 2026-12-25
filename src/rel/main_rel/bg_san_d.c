@@ -273,7 +273,7 @@ void bg_for_draw_green_light(OrdTblNode *node) {
         sign = -1;
     }
     side_cos = mathutil_vec_cos_between_unchecked(&side, &dir);
-    wave = 0.85f + (f32)(0.15f * mathutil_sin(65536.0f * (game_frame_count % 60) / 60.0f));
+    wave = 0.85f + (0.15f * mathutil_sin(65536.0f * (game_frame_count % 60) / 60.0f));
     base = 0.0f;
     size = base + (f64)(wave / 2.0f * PPC_FABS(d));
     scale = size * obj->green_light_fade[view] / 30.0f;
@@ -285,7 +285,7 @@ void bg_for_draw_green_light(OrdTblNode *node) {
     objput_set_mul_color(scale, scale, scale, 1.0f);
     av_material_set_blend_override(1, 1);
     x = -(sign * (side_cos + lateral / 60.0f));
-    mathutil_mtxA_from_scale_xyz(1.0 / (1.0 + (f64)(3.0 * PPC_FABS(x))), 1.0f, 1.0f);
+    mathutil_mtxA_from_scale_xyz(1.0 / (1.0 + (3.0 * PPC_FABS(x))), 1.0f, 1.0f);
     t = (x > 0.0f) ? 0.0f : -(3.0f * x);
     mathutil_mtxA_translate_x(t);
     gx_cache_set_alpha_update(0);

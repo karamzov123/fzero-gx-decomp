@@ -862,8 +862,8 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
             remain_sq = (unit - ratio) * (unit - ratio);
             rise = (90.0f) * remain_sq;
             packet.y -= rise;
-            zoom = unit + (f32)((2.0f) * remain_sq);
-            packet.scale_x = (f32)((1.5f) * zoom) * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
+            zoom = unit + ((2.0f) * remain_sq);
+            packet.scale_x = ((1.5f) * zoom) * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
             packet.scale_y = zoom * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
         }
         SprToBuf(&packet);
@@ -1024,7 +1024,7 @@ void game_result_draw_view_messages(s32 view) {
             extension_packet.scale_y = scale_y;
             if (extension_time > 90) {
                 extension_sin = mathutil_sin((s16)((120 - extension_time) * 1092));
-                extension_cos = mathutil_sqrt(1.0f - (f32)(extension_sin * extension_sin));
+                extension_cos = mathutil_sqrt(1.0f - (extension_sin * extension_sin));
                 extension_packet.scale_y *= extension_cos;
                 brightness = 255.0f * extension_sin;
                 extension_packet.color_add.b = brightness;

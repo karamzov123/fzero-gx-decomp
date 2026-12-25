@@ -169,7 +169,7 @@ void replay_find_prev_input(ReplayInput *value, ReplayInput **cursor, u8 index) 
     ReplayInput *entry;
 
     // Move backward through replay entries until the requested flag or boundary is found.
-    target = (s32)((u8)(index | 4));
+    target = ((u8)(index | 4));
     inputs = replay_state.buffer->inputs;
     *cursor = value;
 
@@ -194,7 +194,7 @@ u8 replay_find_next_input(ReplayInput *value, ReplayInput **cursor, u8 index_u8)
     u8 raw;
     u8 flags;
 
-    target = (s32)((u8)(index | 4));
+    target = ((u8)(index | 4));
     inputs = replay_state.buffer->inputs;
 
     if (replay_state.at_first_input != 0) {

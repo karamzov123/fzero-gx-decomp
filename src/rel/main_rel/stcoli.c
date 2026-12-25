@@ -73,7 +73,7 @@ static inline AvModel *stcoli_find_model(CourseModelLod *elem, AvModelArchive **
             continue;
         }
         k = 0;
-        for (; k < (s32)(*tab[0])->count; k++) {
+        for (; k < (*tab[0])->count; k++) {
             name = (u8 *)(*tab[0])->entries[k].name;
             isMV = 0;
             if (name[0] == 'M' && name[1] == 'V' && name[2] == '_') {

@@ -100,19 +100,19 @@ void spline_init(u32 count, f32 *times, f32 *points, f32 *coefs) {
         slope[i + 1] = (points[i + 1] - points[i]) / diff[i];
     }
 
-    coefs[1] = (slope[2] - slope[1]) - (f32)(diff[0] * coefs[0]);
+    coefs[1] = (slope[2] - slope[1]) - (diff[0] * coefs[0]);
     slope[1] = 2.0f * (times[2] - times[0]);
 
     for (i = 1; i < count - 2; i++) {
         f32 q = diff[i] / slope[i];
-        coefs[i + 1] = (slope[i + 2] - slope[i + 1]) - (f32)(q * coefs[i]);
-        slope[i + 1] = (f32)(2.0f * (times[i + 2] - times[i])) - (f32)(q * diff[i]);
+        coefs[i + 1] = (slope[i + 2] - slope[i + 1]) - (q * coefs[i]);
+        slope[i + 1] = (2.0f * (times[i + 2] - times[i])) - (q * diff[i]);
     }
 
-    coefs[count - 2] -= (f32)(diff[count - 2] * coefs[count - 1]);
+    coefs[count - 2] -= (diff[count - 2] * coefs[count - 1]);
 
     for (i = count - 2; i > 0; i--) {
-        coefs[i] = (coefs[i] - (f32)(diff[i] * coefs[i + 1])) / slope[i];
+        coefs[i] = (coefs[i] - (diff[i] * coefs[i + 1])) / slope[i];
     }
 
     alloc_free_to_heap(__OSCurrHeap, diff, "spline.c", 0x4c);
@@ -140,7 +140,7 @@ void spline_squad_eval(Quat *out, u32 count, f32 value, f32 *times, Quat *q) {
     }
 
     /* Before the first key index is -1: the console reads times[-1], so a 64-bit machine must not zero-extend it. */
-    lower = times[(s32)index];
+    lower = times[index];
     upper = times[index + 1];
     ratio = (value - lower) / (upper - lower);
 

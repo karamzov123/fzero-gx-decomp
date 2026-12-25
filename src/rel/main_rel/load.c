@@ -533,7 +533,7 @@ int load_free_slots_in_range(u32 start, u32 size, u32 *out_end, s32 free_locked)
                         return 0;
                     }
                     slot->flags = 0;
-                    if (total == (u32)-1) {
+                    if (total == -1) {
                         total = 0;
                     }
                     total += slot->size;
@@ -767,7 +767,7 @@ u32 load_free_slot_at(u32 addr, s32 free_locked) {
         load_cancel_all();
     }
     result = load_free_slots_in_range(addr, 1, NULL, free_locked);
-    if (result == (u32)-1) {
+    if (result == -1) {
         result = 0;
     }
     return result;

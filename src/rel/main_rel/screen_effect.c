@@ -1275,7 +1275,7 @@ void screen_effect_capture(s32 after_draw) {
     if (after_draw != 0) {
         for (i = 0; i < 8U; i += 1) {
             one_shot_effect = &screen_effects[i];
-            if ((s32) one_shot_effect->mode == 0x25) {
+            if (one_shot_effect->mode == 0x25) {
                 DCInvalidateRange(one_shot_effect->images[0], one_shot_effect->image_sizes[0]);
                 screen_effect_capture_image(one_shot_effect, 0U);
                 screen_effect_free(one_shot_effect);
@@ -1462,7 +1462,7 @@ f32 ScrefcSetModeLocsize(ScreenEffect *effect, const ScreenCaptureRect *rect) {
         effect->capture.half_size = 0;
     }
     effect->copy_x = effect->capture.x;
-    effect->copy_y = (s32)((f32)(effect->capture.y * (s32)((screen_get_xfb_height()) & 0xFFFF)) / 480.0f);
+    effect->copy_y = (s32)((effect->capture.y * ((screen_get_xfb_height()) & 0xFFFF)) / 480.0f);
     a = effect->copy_x;
     a = a - (((a & 1) ^ ((u32)a >> 31)) - ((u32)a >> 31));
     effect->copy_x = a;
@@ -1549,7 +1549,7 @@ void screen_effect_set_capture_disabled(u8 slot, u8 value) {
     ScreenEffect *obj =
         &screen_effects[slot];
 
-    if ((s32)obj->mode != 0) {
+    if (obj->mode != 0) {
         obj->capture_disabled = value;
     }
 }

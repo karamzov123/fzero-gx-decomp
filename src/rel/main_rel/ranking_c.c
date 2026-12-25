@@ -198,7 +198,7 @@ no_wrap:
                 data->next++;
             }
         }
-        if ((s32)data->next >= data->count) data->next = 0;
+        if (data->next >= data->count) data->next = 0;
     }
     {
         GXColor color = {100, 100, 100, 0};

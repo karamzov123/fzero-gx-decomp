@@ -121,13 +121,13 @@ void CFT_InvertMtx3D(CFTMtx3D matrix, CFTMtx3D inverse) {
 }
 
 static inline u32 cftPackEvenPixels(u32 luma, u16 chroma) {
-    return (luma & 0xFF000000) | ((luma >> 8) & 0x0000FF00) | (((u32)chroma << 8) & 0x00FF0000) |
-           ((u32)chroma >> 8);
+    return (luma & 0xFF000000) | ((luma >> 8) & 0x0000FF00) | ((chroma << 8) & 0x00FF0000) |
+           (chroma >> 8);
 }
 
 static inline u32 cftPackOddPixels(u32 luma, u16 chroma) {
     return ((luma << 16) & 0xFF000000) | ((luma << 8) & 0x0000FF00) |
-           (((u32)chroma << 16) & 0x00FF0000) | ((u32)chroma & 0xFF);
+           ((chroma << 16) & 0x00FF0000) | (chroma & 0xFF);
 }
 
 void CFT_Mat3Mul(CFTMtx3D a, CFTMtx3D b, CFTMtx3D out) {

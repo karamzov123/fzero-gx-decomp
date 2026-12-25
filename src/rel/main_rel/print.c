@@ -93,7 +93,7 @@ void debug_print_draw_kind(int kind) {
     sprite_save_wide_anchor();
     sprite_clear_wide_anchor();
 
-    for (i = 0; i < (int)debug_print_entry_count; i++) {
+    for (i = 0; i < debug_print_entry_count; i++) {
         if ((u8)kind == debug_print_entries[i].kind) {
             if (((debug_print_entries[i].flags >> 1) & 1) != 0) {
                 font_set_pos_and_home_x(

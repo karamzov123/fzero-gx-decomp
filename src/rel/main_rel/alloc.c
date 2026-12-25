@@ -75,7 +75,7 @@ s32 alloc_recreate_main_heap(void) {
     OSGetArenaLo();
     bitmap_free_and_reset_sprites(188);
     for (heap = alloc_system_heap + 1; heap < 8; heap++) {
-        if ((u32)OSGetHeapSize(heap) != 0xFFFFFFFF) {
+        if (OSGetHeapSize(heap) != 0xFFFFFFFF) {
             OSDestroyHeap(heap);
         }
     }

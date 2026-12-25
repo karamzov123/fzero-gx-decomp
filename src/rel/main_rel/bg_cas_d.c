@@ -257,8 +257,8 @@ void bg_met_update_comets(BgMetWork *group) {
             em->pos.x += em->vel.x;
             em->pos.y += em->vel.y;
             em->pos.z += em->vel.z;
-            em->rot_x = (s16)(em->rot_x + em->spin_x);
-            em->rot_y = (s16)(em->rot_y + em->spin_y);
+            em->rot_x = (em->rot_x + em->spin_x);
+            em->rot_y = (em->rot_y + em->spin_y);
             em->prev = em->pos;
             if (em->life >= 0x3C) {
                 if (em->alpha < 1.0f) {
@@ -529,7 +529,7 @@ void bg_met_init_motes(BgMetMotes *mote_field) {
     f32 max_life;
     f32 zero;
     u32 rand_value;
-    if ((u32)camera_get_view_count() < 2) {
+    if (camera_get_view_count() < 2) {
         mote_field->active = 1;
     } else {
         mote_field->active = 0;
@@ -633,34 +633,34 @@ void bg_met_update_motes(BgMetMotes *mote_field) {
     particle = mote_field->motes;
     for (i = 20; i > 0; i--) {
         if (mote_count > i && particle->life == 0) {
-            particle->pos.x = 6.0f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f);
-            particle->pos.y = 6.0f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f);
-            particle->pos.z = 6.0f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f);
+            particle->pos.x = 6.0f * ((effect_rand15() & 0xFFFF) / 32767.0f);
+            particle->pos.y = 6.0f * ((effect_rand15() & 0xFFFF) / 32767.0f);
+            particle->pos.z = 6.0f * ((effect_rand15() & 0xFFFF) / 32767.0f);
             particle->prev = particle->pos;
-            particle->vel.x = -0.075f + 0.4f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f - 0.5f);
-            particle->vel.y = -0.1f + 0.4f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f - 0.5f);
+            particle->vel.x = -0.075f + 0.4f * ((effect_rand15() & 0xFFFF) / 32767.0f - 0.5f);
+            particle->vel.y = -0.1f + 0.4f * ((effect_rand15() & 0xFFFF) / 32767.0f - 0.5f);
             zero = 0.0f;
-            particle->vel.z = zero + 0.4f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f - 0.5f);
+            particle->vel.z = zero + 0.4f * ((effect_rand15() & 0xFFFF) / 32767.0f - 0.5f);
             particle->alpha = zero;
-            particle->size = 0.02f * (1.0f + (f32)(effect_rand15() & 0xFFFF) / 32767.0f);
-            particle->base_size = 0.02f * (1.0f + (f32)(effect_rand15() & 0xFFFF) / 32767.0f);
+            particle->size = 0.02f * (1.0f + (effect_rand15() & 0xFFFF) / 32767.0f);
+            particle->base_size = 0.02f * (1.0f + (effect_rand15() & 0xFFFF) / 32767.0f);
             particle->size = particle->base_size;
-            particle->life = (s32)(30.0f + 180.0f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f));
+            particle->life = (s32)(30.0f + 180.0f * ((effect_rand15() & 0xFFFF) / 32767.0f));
         }
         if (particle->life > 0) {
             speed = mathutil_sqrt(vec3_len_sq(&particle->vel));
-            particle->size = particle->base_size * (1.0f - (1.0f / (1.0f + 2.5f * speed)) * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f));
-            particle->vel.x += 0.04f * (speed * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f - 0.5f));
-            particle->vel.y += 0.04f * (speed * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f - 0.5f));
-            particle->vel.z += 0.04f * (speed * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f - 0.5f));
+            particle->size = particle->base_size * (1.0f - (1.0f / (1.0f + 2.5f * speed)) * ((effect_rand15() & 0xFFFF) / 32767.0f));
+            particle->vel.x += 0.04f * (speed * ((effect_rand15() & 0xFFFF) / 32767.0f - 0.5f));
+            particle->vel.y += 0.04f * (speed * ((effect_rand15() & 0xFFFF) / 32767.0f - 0.5f));
+            particle->vel.z += 0.04f * (speed * ((effect_rand15() & 0xFFFF) / 32767.0f - 0.5f));
             particle->vel.y -= 0.0005f;
             approach(&particle->vel.x, -0.15f, 0.04f);
             approach(&particle->vel.y, -0.2f, 0.04f);
             approach(&particle->vel.z, 0.0f, 0.04f);
             particle->prev = particle->pos;
-            particle->pos.x += particle->vel.x + 0.05f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f - 0.5f);
-            particle->pos.y += particle->vel.y + 0.05f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f - 0.5f);
-            particle->pos.z += particle->vel.z + 0.05f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f - 0.5f);
+            particle->pos.x += particle->vel.x + 0.05f * ((effect_rand15() & 0xFFFF) / 32767.0f - 0.5f);
+            particle->pos.y += particle->vel.y + 0.05f * ((effect_rand15() & 0xFFFF) / 32767.0f - 0.5f);
+            particle->pos.z += particle->vel.z + 0.05f * ((effect_rand15() & 0xFFFF) / 32767.0f - 0.5f);
             box_size = 6.0f;
             box_min = 0.0f;
             while (particle->pos.x < box_min) {

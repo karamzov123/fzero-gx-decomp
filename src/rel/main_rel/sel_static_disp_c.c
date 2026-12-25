@@ -431,12 +431,12 @@ char *result_get_wide_char(u8 *c) {
             return &wide_lower[i * 2];
         }
     }
-    for (i = 0; i < (s32)sizeof(ascii_symbols); i++) {
+    for (i = 0; i < sizeof(ascii_symbols); i++) {
         if (*c == ascii_symbols[i]) {
             return &wide_symbols[i * 2];
         }
     }
-    for (i = 0; i < (s32)sizeof(ascii_digits); i++) {
+    for (i = 0; i < sizeof(ascii_digits); i++) {
         if (*c == ascii_digits[i]) {
             return &wide_digits[i * 2];
         }
@@ -601,7 +601,7 @@ static void scroll_to_place(s32 series) {
     } else if (*target >= LIST_COUNT() - result_page_rows) {
         *target = LIST_COUNT() - result_page_rows;
     }
-    *pos = (f32)LIST_COUNT() - (f32)result_page_rows;
+    *pos = LIST_COUNT() - (f32)result_page_rows;
 }
 
 /* Show the player's place at once. */
@@ -727,7 +727,7 @@ void result_list_update_scroll(u8 count, s32 ease_scroll, u32 start_delay, u32 e
     if (elapsed > start_delay) {
         if (elapsed >= result_list_scroll_end) {
             *pos += 0.2f * (*target - *pos);
-            *pos = CLAMP_LOW_FIRST(*pos, 0.0f, (f32)(result_list_count - result_page_rows));
+            *pos = CLAMP_LOW_FIRST(*pos, 0.0f, (result_list_count - result_page_rows));
             n = *target;
             x = *pos;
             near = ((x > n + 0.1f) ? 0 : ((x < (n) - 0.1f) ? 0 : 1));
@@ -762,7 +762,7 @@ void result_list_update_scroll(u8 count, s32 ease_scroll, u32 start_delay, u32 e
                 }
             }
             x = *pos;
-            *pos = CLAMP_LOW_FIRST(x, 0.0f, (f32)(result_list_count - result_page_rows));
+            *pos = CLAMP_LOW_FIRST(x, 0.0f, (result_list_count - result_page_rows));
             if ((s32)result_list_previous_scroll != (s32)*pos) {
                 sound_se_play(0xA9010500U);
             }
@@ -772,7 +772,7 @@ void result_list_update_scroll(u8 count, s32 ease_scroll, u32 start_delay, u32 e
             near = ((x > n + 0.1f) ? 0 : ((x < (n) - 0.1f) ? 0 : 1));
             if (near != 0) {
                 *pos = (f32)n;
-                elapsed = (u32)result_list_scroll_end;
+                elapsed = result_list_scroll_end;
                 result_anim_start_frame = game_anim_frame_count - elapsed;
             }
         }
@@ -1695,8 +1695,8 @@ s32 name_entry_censor_name(u8 *name) {
             if (name_entry_japanese_matches[k] == 0) {
                 continue;
             }
-            buf[0] = (u8)ng_words_japanese[k][j * 2];
-            buf[1] = (u8)ng_words_japanese[k][j * 2 + 1];
+            buf[0] = ng_words_japanese[k][j * 2];
+            buf[1] = ng_words_japanese[k][j * 2 + 1];
             kana = (u8 *)strstr(hiragana, (char *)buf);
             if (kana == NULL) {
                 if (!(p[0] == (u8)ng_words_japanese[k][j * 2] && p[1] == (u8)ng_words_japanese[k][j * 2 + 1])) {

@@ -377,7 +377,7 @@ void bg_san_draw_dust_particle(OrdTblNode *node) {
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_tf_point(&src->pos, &pos);
     mathutil_mtxA_from_translate(&pos);
-    mathutil_mtxA_rotate_z((s16)src->angle);
+    mathutil_mtxA_rotate_z(src->angle);
     memset(&obj, 0, 0x40);
     mathutil_mtxA_to_mtx(obj.mtx);
     obj.half_size = 0.70710677f * src->size;
@@ -504,7 +504,7 @@ void bg_san_spawn_sand_cloud(BgSanSandCloud *e, u32 index) {
 void bg_san_init_sand_clouds(BgSanWork *obj, s32 unused) {
     s32 i;
 
-    if ((u32)camera_get_view_count() < 2) {
+    if (camera_get_view_count() < 2) {
         for (i = 0; i < 15; i++) {
             bg_san_spawn_sand_cloud(&obj->clouds[i], 0);
         }
@@ -551,7 +551,7 @@ void bg_san_update_sand_clouds(BgSanWork *obj, u32 index) {
     if (car < 0) {
         return;
     }
-    if ((u32)camera_get_view_count() >= 2) {
+    if (camera_get_view_count() >= 2) {
         return;
     }
     speed = car_get_speed(car);
@@ -614,7 +614,7 @@ void bg_san_draw_sand_clouds(BgSanWork *obj) {
     f32 factor;
     BgSanSandCloudNode *node;
 
-    if ((u32)camera_get_view_count() >= 2) {
+    if (camera_get_view_count() >= 2) {
         return;
     }
     if (obj->cloud_brightness < 0.1f) {

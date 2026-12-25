@@ -1479,7 +1479,7 @@ void customize_memcard_load_main(void) {
         break;
     case 19:
         if (!memcard_get_busy_slots()) {
-            if ((s32)memcard_get_result() == 0) mode_next_submode = SMD_CUST_GARAGE;
+            if (memcard_get_result() == 0) mode_next_submode = SMD_CUST_GARAGE;
             else save_state = 0;
         }
         break;
@@ -1724,9 +1724,9 @@ void customize_memcard_save_main(void) {
 /* ==== customize_memcard_save_exit ==== */
 
 void customize_memcard_save_exit(void) {
-    if ((s32)memcard_has_error() == 1 && card_request_is_game_save == 0 || card_request_made == 0) {
+    if (memcard_has_error() == 1 && card_request_is_game_save == 0 || card_request_made == 0) {
         mem_util_copy(&customize_garage[customize_state.garage_slot], &customize_record_before_edit, sizeof(MachineRecord));
-    } else if ((s32)memcard_has_error() != 0 && card_request_is_game_save != 0) {
+    } else if (memcard_has_error() != 0 && card_request_is_game_save != 0) {
         sync_game_progress_save();
     } else {
         if (customize_after_save != 0) {
@@ -2333,7 +2333,7 @@ s16 customize_update_garage(void) {
             if (dir > 0 && from > to) {
                 to += 360;
             }
-            customize_start_anim((s16)(dir * 5), from, to, 0x40000000);
+            customize_start_anim((dir * 5), from, to, 0x40000000);
             return 0;
         }
         if (PAD_BIT(pad_buttons[player].pressed.buttons, 8)) {

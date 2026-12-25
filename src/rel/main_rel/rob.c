@@ -4214,8 +4214,8 @@ void rob_draw_meka_fire(Rob *rob, Skeleton *skeleton) {
             mathutil_mtxA_translate(&p[order[draw_i]].pos);
         }
         mathutil_mtxA_set_3x3_identity();
-        mathutil_mtxA_scale_xyz(scale * (2.5f + (f32)(0.4f * (rand15() / 32767.0f))),
-                    scale * (1.4f + (f32)(0.5f * (rand15() / 32767.0f))), 1.0f);
+        mathutil_mtxA_scale_xyz(scale * (2.5f + (0.4f * (rand15() / 32767.0f))),
+                    scale * (1.4f + (0.5f * (rand15() / 32767.0f))), 1.0f);
         gxutil_load_pos_nrm_mtxA();
         if (draw_i == 0) index = ord_tbl_get_entry_index(ord_tbl_get_entry_for_pos(&model->center));
         if (index + draw_i < 0x1000) objput_queue_model_at_entry(model, index + draw_i);

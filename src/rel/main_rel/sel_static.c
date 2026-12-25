@@ -713,8 +713,8 @@ void sels_load_custom_car_models(MachineParts *parts, MachineRecord *records, s3
     obj = parts;
     mask = 1 << lod;
     for (i = 0; i < 4; i++) {
-        if (((entry->flags & ((u32)1 << 31)) != 0) &&
-            ((entry->flags & ((u32)1 << 30)) != 0)) {
+        if (((entry->flags & (1 << 31)) != 0) &&
+            ((entry->flags & (1 << 30)) != 0)) {
             parts_load_custom_car(entry, *obj, mask);
         }
         entry++;
@@ -1269,7 +1269,7 @@ s16 sels_get_cup_course_num(s16 value) {
     count = 0;
     if (value == 5) {
         for (i = 0; i < 6; i++) {
-            if ((s32)game_progress_is_course_owned(i) != 0) {
+            if (game_progress_is_course_owned(i) != 0) {
                 count++;
             }
         }

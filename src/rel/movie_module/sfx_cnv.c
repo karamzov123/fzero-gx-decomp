@@ -319,7 +319,7 @@ void sfxcnv_CnvAlphaYcc420plnToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, 
         second_destination.plane.pitch = handle->output_pitch;
     }
 
-    if (((s32)SFX_GetCcirFx()) == 1) {
+    if ((SFX_GetCcirFx()) == 1) {
         CFTFX_YToArgb8888AlphaTbl(&second_source, &second_destination, handle->work_buffers[0]);
     }
     else {

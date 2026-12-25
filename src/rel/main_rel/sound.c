@@ -2496,7 +2496,7 @@ void sound_stream_fade(u32 flags, s32 frames) {
             volume_range = 400.0f + (s32)ADXT_GetOutVol(sound_streams->voice);
             sound_voice_fade_step = volume_range / frames;
             if (flags & 0x40) {
-                voice_step = (s32)(ADXT_GetOutVol(sound_streams->voice) + 600) / frames;
+                voice_step = (ADXT_GetOutVol(sound_streams->voice) + 600) / frames;
                 sound_voice_fade_step = voice_step;
                 truncated_step = sound_voice_fade_step;
                 sound_voice_fade_step = truncated_step;
@@ -2535,7 +2535,7 @@ void sound_se_play_always(u32 sound_id) {
 // Forwards the sound event while sound processing is enabled.
 void sound_send_track_command(s32 track, u32 command, s32 command_value) {
     if (sound_scene_is_active != 0) {
-        SndSendTrackCommand(track, (s32)command, command_value);
+        SndSendTrackCommand(track, command, command_value);
     }
 }
 
@@ -2674,7 +2674,7 @@ void sound_update_car_pit_and_brake_sounds(void) {
     brake_pad_count = 0;
 
     if (game_is_sound_enabled() != 0) {
-        n = (s32)game_get_player_count();
+        n = game_get_player_count();
         tbl = sound_car_slots;
         for (i = 0; i < n; i++) {
             id = tbl[i].id;
@@ -2825,10 +2825,10 @@ void sound_play_car_event_se(u32 car_index, u32 slot) {
         }
 
         obj = (car_get_body(car));
-        if (PPC_ABS((s32)obj->slide_roll_angle) >= 100 && sound_prev_roll_angles[slot] == 0 && speed > 100.0f) {
+        if (PPC_ABS(obj->slide_roll_angle) >= 100 && sound_prev_roll_angles[slot] == 0 && speed > 100.0f) {
             PLAY_SE(0xA9091B00);
             sound_prev_roll_angles[slot] = obj->slide_roll_angle;
-        } else if (PPC_ABS((s32)obj->slide_roll_angle) < 100 && sound_prev_roll_angles[slot] != 0) {
+        } else if (PPC_ABS(obj->slide_roll_angle) < 100 && sound_prev_roll_angles[slot] != 0) {
             PLAY_SE(0xA9091C00);
             sound_prev_roll_angles[slot] = 0;
         }
@@ -3014,7 +3014,7 @@ u8 sound_calc_car_volume_and_pan(u32 index, s8 *pan, s8 *span, u8 *vol) {
     *vol = __OSf32tou8(fade);
 
     if (PPC_ABS(yaw) < 0x4000) {
-        *pan = (s8)(0.0039f * (f32)(-yaw));
+        *pan = (s8)(0.0039f * -yaw);
     } else if (yaw > 0) {
         *pan = (s8)(0.0039f * (f32)(-(0x8000 - yaw)));
     } else {
@@ -3113,9 +3113,9 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
         if (car_get_speed(car_index) > 5.0f && game_is_sound_enabled() != 0 && (flags & 0x880) == 0 && (flags & 0x2) != 0) {
             pitch = body->air_pitch;
             if (pitch < 0.0f) {
-                air_level_f = 30.0f - (f32)(-0.6f * pitch);
+                air_level_f = 30.0f - (-0.6f * pitch);
             } else {
-                air_level_f = 30.0f + (f32)(1.6166667f * pitch);
+                air_level_f = 30.0f + (1.6166667f * pitch);
             }
             air_level = __OSf32tou8(air_level_f);
             if (sound_scene_is_active != 0) {
@@ -3147,7 +3147,7 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
 #endif
     SOUND_COUNT_DRIFT_CORNERS(drift_point_count, body);
     if (drift_point_count != 0) {
-        drift_level = 127.0f * car_drift_amounts[(u32)car_index];
+        drift_level = 127.0f * car_drift_amounts[car_index];
         target_volume = __OSf32tou8(drift_level);
         drift_volume = sound_car_slots[slot].vol;
         if (drift_volume < target_volume) {
@@ -3231,9 +3231,9 @@ void sound_calc_car_doppler_pitch(s32 index, u8 engine_pitch, u8 view, s8 *pitch
     Vec3 prev_cam;
 
     id = sound_car_slots[index].id;
-    car_get_pos((u8)id, &pos);
+    car_get_pos(id, &pos);
     car_get_prev_pos(id, &prev_pos);
-    speed = car_get_speed((u8)id);
+    speed = car_get_speed(id);
     camera_get_view_pos(view, &cam);
     camera_get_view_prev_pos(view, &prev_cam);
 
@@ -3555,9 +3555,9 @@ void sound_play_course_out_se(s32 value) {
         return;
     }
 
-    car = (s8)value;
+    car = value;
     car = car_get_kind(car);
-    sound_resource = sound_course_out_se_by_car[(s8)car];
+    sound_resource = sound_course_out_se_by_car[car];
 
     SndSendControlChange(1, 0x10, 0xB0270000, 0x7F);
     if (sound_resource != 0 && sound_is_paused == 0 &&

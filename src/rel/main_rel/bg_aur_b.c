@@ -179,7 +179,7 @@ void parts_color_callback(AvMaterialCall *call) {
 }
 
 u32 parts_get_color_byte(u32 value, s16 index) {
-    u32 result = (u32)-1;
+    u32 result = -1;
 
     switch (index) {
     case 0:
@@ -201,13 +201,13 @@ u32 parts_get_color_byte(u32 value, s16 index) {
 void parts_set_color_byte(u32 *value, s16 index, int byte) {
     switch (index) {
     case 0:
-        *value = (*value & 0x00FFFFFF) | ((u32)byte << 24);
+        *value = (*value & 0x00FFFFFF) | (byte << 24);
         break;
     case 1:
-        *value = (*value & 0xFF00FFFF) | ((u32)byte << 16);
+        *value = (*value & 0xFF00FFFF) | (byte << 16);
         break;
     case 2:
-        *value = (*value & 0xFFFF00FF) | ((u32)byte << 8);
+        *value = (*value & 0xFFFF00FF) | (byte << 8);
         break;
     case 3:
         *value = (*value & 0xFFFFFF00) | byte;

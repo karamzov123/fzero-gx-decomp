@@ -214,7 +214,7 @@ void _prolog(void) {
 
 /* fzgx:begin movie_mode_main */
 void movie_mode_main(void) {
-    if ((s32)system_cursor.countdown > 0) {
+    if (system_cursor.countdown > 0) {
         system_cursor.countdown -= 1;
     }
 }
@@ -1169,7 +1169,7 @@ void movie_mpeg_play_main(void *context) {
             if (start > sFrame.movie_frame_number || sFrame.movie_frame_number >= end) {
                 continue;
             }
-            textY = ((s8)screen_is_wide() ? 360 : 334);
+            textY = (screen_is_wide() ? 360 : 334);
             maxDuration = MAX(duration, maxDuration);
 #if VERSION != VERSION_JPN
             if (!sSubtitles) {
@@ -1385,7 +1385,7 @@ void movie_mpeg_play_disp(void *context) {
         SprToBuf(&logo);
         sprite_clear_wide_anchor();
     }
-    if ((s8)screen_is_wide() != 0) {
+    if (screen_is_wide() != 0) {
         screenW = 640.0f;
         screenH = 360.0f;
     } else {
@@ -1399,9 +1399,9 @@ void movie_mpeg_play_disp(void *context) {
     case 4:
         sprite_save_wide_anchor();
         sprite_clear_wide_anchor();
-        x = sPosX + (f32)((screenW - (s16)(sWidth * sScaleX)) / 2.0f);
+        x = sPosX + ((screenW - (s16)(sWidth * sScaleX)) / 2.0f);
         h = sHeight;
-        y = sPosY + (f32)((screenH - (s16)(h * sScaleX)) / 2.0f);
+        y = sPosY + ((screenH - (s16)(h * sScaleX)) / 2.0f);
         picture = sprite_default_packet;
         width = (sWidth * sScaleX) / 8.0f;
         picture.x = (s16)x;
@@ -1507,13 +1507,13 @@ void movie_mpeg_play_disp(void *context) {
             gx_cache_set_cull_mode(2);
             GXBegin(128, 0, 4);
             h = sHeight;
-            left = sPosX + (f32)((screenW - (sWidth * sScaleX)) / 2.0f);
-            top = sPosY + (f32)((screenH - (f32)(h * sScaleX)) / 2.0f);
+            left = sPosX + ((screenW - (sWidth * sScaleX)) / 2.0f);
+            top = sPosY + ((screenH - (h * sScaleX)) / 2.0f);
             right = left + (sWidth * sScaleX);
             GXPosition3f32(right, top, FIFO_Z);
             GXTexCoord2u16(1, 0);
             GX_WRITE_F32(right);
-            bottom = top + (f32)(h * sScaleY);
+            bottom = top + (h * sScaleY);
             GX_WRITE_F32(bottom);
             GX_WRITE_F32(FIFO_Z);
             GXTexCoord2u16(1, 1);
@@ -1528,8 +1528,8 @@ void movie_mpeg_play_disp(void *context) {
     sprite_save_wide_anchor();
     sprite_clear_wide_anchor();
     fade = sprite_default_packet;
-    fade.x = (s16)(sPosX + (f32)((screenW - (s16)(sWidth * sScaleX)) / 2.0f));
-    fade.y = (480.0f * (s16)(sPosY + (f32)((screenH - (s16)(sHeight * sScaleX)) / 2.0f))) / screenH;
+    fade.x = (s16)(sPosX + ((screenW - (s16)(sWidth * sScaleX)) / 2.0f));
+    fade.y = (480.0f * (s16)(sPosY + ((screenH - (s16)(sHeight * sScaleX)) / 2.0f))) / screenH;
     fade.z = 0.10001f;
     fade.scale_x = (sWidth * sScaleX) / 8.0f;
     fade.scale_y = ((480.0f * (sHeight * sScaleY)) / screenH) / 8.0f;

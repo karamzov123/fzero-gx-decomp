@@ -245,7 +245,7 @@ void car_test_draw_car(Car *car) {
             k = 0;
             for (; i < count; i++) {
                 if (((1 << i) & car_test_scene->disp_masks[car_test_scene->car]) && i != 0) {
-                    if ((s16)k > car->fmi.part_count - 1) {
+                    if (k > car->fmi.part_count - 1) {
                         break;
                     }
                     if (strstr(car->lods[car_test_scene->lod].info->entries[i].name, "pos_")

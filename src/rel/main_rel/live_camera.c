@@ -1040,7 +1040,7 @@ void live_camera_update_bgm_select(void) {
     if (10 == mode_current) {
         sound_play_bgm_sequence(live_camera_bgm_playing & 0xFF);
     } else {
-        if (12 == mode_current || (s32)replay_is_playing() != 0) {
+        if (12 == mode_current || replay_is_playing() != 0) {
             track = live_camera_bgm_playing;
             switch (track - 41) {
             case 1:
@@ -1054,7 +1054,7 @@ void live_camera_update_bgm_select(void) {
             }
         }
     }
-    if (live_camera_hud_active != 0 && game_is_menu_open() == 0 && (s32)replay_is_playing() != 0) {
+    if (live_camera_hud_active != 0 && game_is_menu_open() == 0 && replay_is_playing() != 0) {
         if (live_camera_bgm_reset_request != 0) {
             live_camera_bgm_wanted = 41;
             live_camera_bgm_reset_request = 0;
@@ -1341,7 +1341,7 @@ void live_camera_init(LiveCamera *camera, s32 car_index, u32 use_table, f32 asp)
     sound_bgm_play(sound_streams->bgm, 1);
     sound_play_bgm_sequence(live_camera_bgm_playing & 0xFF);
     } else {
-    if ((s32)replay_is_playing() != 0 && (s32)use_table == 0) {
+    if (replay_is_playing() != 0 && (s32)use_table == 0) {
     camera->mode = 0;
     }
     }
@@ -1365,7 +1365,7 @@ static void live_camera_override_next_shot(LiveCamera *camera) {
             if (obj->road.m_search & 0x01000000) {
                 if ((obj->road.m_search & 1) && stage_get_course_id() != 35)
                     return;
-                if ((u16)effect_rand15() % 2)
+                if (effect_rand15() % 2)
                     camera->next_shot = 1;
                 else
                     camera->next_shot = 3;
@@ -1378,7 +1378,7 @@ static void live_camera_override_next_shot(LiveCamera *camera) {
             if (obj->lap_distance < 1800.0f)
                 return;
             {
-                if ((u16)effect_rand15() % 2)
+                if (effect_rand15() % 2)
                     camera->next_shot = 1;
                 else
                     camera->next_shot = 3;
@@ -1502,7 +1502,7 @@ void live_camera_draw_hud(LiveCamera *hud) {
 #if VERSION != VERSION_PAL
         font_set_type(6);
 #endif
-        font_enable_flags((u32)0xC0 << 24);  /* colour/flag word, not an address */
+        font_enable_flags(0xC0 << 24);  /* colour/flag word, not an address */
         font_set_align(9);
         font_set_space_scale(0.5f);
         font_set_pos(320.0f, 32.0f);
@@ -1812,21 +1812,21 @@ void live_camera_pick_next_shot(LiveCamera *camera) {
     if (camera_get_mode() == 6) {
         rnd = rand15();
         car_rnd = rnd;
-        camera->car_index = (car_rnd % (s8)car_get_count());
+        camera->car_index = (car_rnd % car_get_count());
         if ((car_get_flags(camera->car_index) & 0x1) == 0) {
             skip_flags = 0x8000880;
             if ((car_get_flags(camera->car_index) & skip_flags) != 0) {
                 first_car = camera->car_index;
                 do {
                     camera->car_index++;
-                    if (camera->car_index >= (s8)car_get_count()) {
+                    if (camera->car_index >= car_get_count()) {
                         camera->car_index = 0;
                     }
                     if (camera->car_index < 0) {
-                        camera->car_index = (s8)car_get_count() - 1;
+                        camera->car_index = car_get_count() - 1;
                     }
-                } while ((car_get_flags(camera->car_index) & skip_flags) != 0 && (s32)first_car != camera->car_index);
-                if ((s32)first_car == camera->car_index) {
+                } while ((car_get_flags(camera->car_index) & skip_flags) != 0 && first_car != camera->car_index);
+                if (first_car == camera->car_index) {
                     camera_set_forced_view_count(1);
                     camera_set_first_view_car(camera->car_index);
                     camera_set_type(0, 0);
@@ -1952,7 +1952,7 @@ void live_camera_update_stage_shot(LiveCamera *cam) {
             t = 1.0 - (f32)cam->timer / (s32)LIVECAM_SCALE_FRAMES(key->duration);
             mathutil_vec_lerp(&from.pos, &to.pos, &cam->pos, t);
             mathutil_vec_lerp(&from.at, &to.at, &cam->intr, t);
-            cam->pers = from.pers + (f32)(t * (to.pers - from.pers));
+            cam->pers = from.pers + (t * (to.pers - from.pers));
             cam->roll = from.roll + (s16)(t * (to.roll - from.roll));
             break;
         case 3:
@@ -1965,13 +1965,13 @@ void live_camera_update_stage_shot(LiveCamera *cam) {
             t = (live_camera_shot_ease.t += live_camera_shot_ease.speed);
             mathutil_vec_lerp(&from.pos, &to.pos, &cam->pos, t);
             mathutil_vec_lerp(&from.at, &to.at, &cam->intr, t);
-            cam->pers = from.pers + (f32)(t * (to.pers - from.pers));
+            cam->pers = from.pers + (t * (to.pers - from.pers));
             cam->roll = from.roll + (s16)(t * (to.roll - from.roll));
             break;
         case 2:
             mathutil_vec_lerp(&cam->pos, &to.pos, &cam->pos, key->rate);
             mathutil_vec_lerp(&cam->intr, &to.at, &cam->intr, key->rate);
-            cam->pers = cam->pers + (f32)(key->rate * (to.pers - cam->pers));
+            cam->pers = cam->pers + (key->rate * (to.pers - cam->pers));
             cam->roll = cam->roll + (s32)(key->rate * (to.roll - cam->roll));
             break;
         }
@@ -2102,9 +2102,9 @@ void live_camera_init_course_shot(LiveCamera *cam) {
 static const Vec3 live_camera_zero = {0.0f, 0.0f, 0.0f};
 
 static inline void live_camera_ease_vec_slow(Vec3 *cur, Vec3 *target, f32 t) {
-    cur->x = cur->x + (f32)(t * (0.01f * (target->x - cur->x)));
-    cur->y = cur->y + (f32)(t * (0.01f * (target->y - cur->y)));
-    cur->z = cur->z + (f32)(t * (0.01f * (target->z - cur->z)));
+    cur->x = cur->x + (t * (0.01f * (target->x - cur->x)));
+    cur->y = cur->y + (t * (0.01f * (target->y - cur->y)));
+    cur->z = cur->z + (t * (0.01f * (target->z - cur->z)));
 }
 /* Shakes the camera when it passes close to the point at distance d. The two scratch vectors belong to the caller's frame. */
 static void live_camera_shake_if_near(f32 d, Vec3 *noise, Vec3 *shake) {
@@ -2222,9 +2222,9 @@ void live_camera_update_course_shot(LiveCamera *cam) {
         cam->intr = target;
         d = mathutil_vec_distance_sq(&cam->pos, &target);
         if (d > live_camera_prev_car_dist_sq) {
-            cam->pers = cam->pers + (f64)(0.02 * (65.0 - cam->pers) * PPC_ABS(live_camera_time_step));
+            cam->pers = cam->pers + (0.02 * (65.0 - cam->pers) * PPC_ABS(live_camera_time_step));
         } else if (d != live_camera_prev_car_dist_sq) {
-            cam->pers = cam->pers + (f64)(0.05 * (10.0 - cam->pers) * PPC_ABS(live_camera_time_step));
+            cam->pers = cam->pers + (0.05 * (10.0 - cam->pers) * PPC_ABS(live_camera_time_step));
         }
         live_camera_prev_car_dist_sq = d;
         break;
@@ -2260,14 +2260,14 @@ void live_camera_update_course_shot(LiveCamera *cam) {
             break;
         }
         if (rec->kind == 1) {
-            cam->pers = cam->pers + (f64)(0.05 * (4.0 - cam->pers) * PPC_ABS(live_camera_time_step));
+            cam->pers = cam->pers + (0.05 * (4.0 - cam->pers) * PPC_ABS(live_camera_time_step));
             if (cam->pers <= 4.0) {
                 cam->pers = 4.0f;
             }
         } else if (d > live_camera_min_car_dist_sq) {
-            cam->pers = cam->pers + (f64)(0.05 * (65.0 - cam->pers) * PPC_ABS(live_camera_time_step));
+            cam->pers = cam->pers + (0.05 * (65.0 - cam->pers) * PPC_ABS(live_camera_time_step));
         } else {
-            cam->pers = cam->pers + (f64)(0.05 * (10.0 - cam->pers) * PPC_ABS(live_camera_time_step));
+            cam->pers = cam->pers + (0.05 * (10.0 - cam->pers) * PPC_ABS(live_camera_time_step));
         }
         break;
     }
@@ -2284,9 +2284,9 @@ static inline void live_camera_set_offset_roll_pers(LiveCamera *c, LiveCameraSpo
     c->pers = 55.0f;
 }
 static inline void live_camera_ease_vec(Vec3 *cur, Vec3 *target, f32 t) {
-    cur->x = cur->x + (f32)(t * (0.05f * (target->x - cur->x)));
-    cur->y = cur->y + (f32)(t * (0.05f * (target->y - cur->y)));
-    cur->z = cur->z + (f32)(t * (0.05f * (target->z - cur->z)));
+    cur->x = cur->x + (t * (0.05f * (target->x - cur->x)));
+    cur->y = cur->y + (t * (0.05f * (target->y - cur->y)));
+    cur->z = cur->z + (t * (0.05f * (target->z - cur->z)));
 }
 void live_camera_init_offset_shot(LiveCamera *c)
 {
@@ -2551,7 +2551,7 @@ void live_camera_init_rival_shot(LiveCamera *cam) {
     f32 dist_sq;
     u32 i;
 
-    if ((s8)car_get_count() == 1) {
+    if (car_get_count() == 1) {
         live_camera_pick_next_shot(cam);
     }
     if (cam->mode == 5 || cam->mode <= 1 || cam->mode == 2) {
@@ -2559,11 +2559,11 @@ void live_camera_init_rival_shot(LiveCamera *cam) {
     }
     car_get_pos(cam->car_index, &target);
     if (cam->car_index == (s32)live_camera_rival_car) {
-        live_camera_rival_car = (s32)(live_camera_rival_car + 1) % (s8)car_get_count();
+        live_camera_rival_car = (s32)(live_camera_rival_car + 1) % car_get_count();
     }
     car_get_pos(live_camera_rival_car, &point);
     best = vec3_distance_sq(&point, &target);
-    for (i = 0; i < (s8)car_get_count(); i++) {
+    for (i = 0; i < car_get_count(); i++) {
         if (i != cam->car_index) {
             car_get_pos(i, &point);
             dist_sq = vec3_distance_sq(&point, &target);

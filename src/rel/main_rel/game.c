@@ -1370,7 +1370,7 @@ void disp_ticket_message(void *context) {
     h = box->height * scale;
     packet = sprite_default_packet;
     packet.x = box->x;
-    packet.y = (box->y - 10) + (f32)(0.5f * box->height);
+    packet.y = (box->y - 10) + (0.5f * box->height);
     packet.z = 0.0008f;
     packet.flags = 10;
     packet.alpha = box->open;
@@ -1736,7 +1736,7 @@ void game_calc_pilot_points(GamePlayer *player, CarBody *racer) {
 
     val_e = player->race_places[game_race_state.race_index];
     flag = racer->flags & 0x10000;
-    rate = 1.0f + (f32)(0.25f * game_race_state.pilot_point_rate_level);
+    rate = 1.0f + (0.25f * game_race_state.pilot_point_rate_level);
     player->total_time_points = 0;
 
     if (val_e == 0xFE || val_e == 0xFF) {
@@ -3783,12 +3783,12 @@ static void apply_handicap(MachineParameterRecord *in, CarBody *r, f32 diff) {
     if (diff > 3000.0f)
         diff = 3000.0f;
     diff *= 0.00033333333f;
-    in->top_speed_factor += (f32)(1.1f * diff);
-    in->accel_power += (f32)(0.3f * diff);
-    in->grip_limit += (f32)(0.3f * (in->grip_limit * diff));
-    in->damage_scale -= (f32)(0.7f * (in->damage_scale * diff));
-    in->boost_power += (f32)(0.2f * (in->boost_power * diff));
-    r->boost_drain_scale = 1.0f - (f32)(0.2f * diff);
+    in->top_speed_factor += (1.1f * diff);
+    in->accel_power += (0.3f * diff);
+    in->grip_limit += (0.3f * (in->grip_limit * diff));
+    in->damage_scale -= (0.7f * (in->damage_scale * diff));
+    in->boost_power += (0.2f * (in->boost_power * diff));
+    r->boost_drain_scale = 1.0f - (0.2f * diff);
 }
 
 void game_control_racer(CarBody *r) {
@@ -7052,7 +7052,7 @@ void game_over_main(void)
         packet.color = color;
     }
     packet.flags = 10;
-    packet.alpha = CLAMP_LOW_FIRST(0.25f * ((s32)game_submode_timer - 240) / 60.0f, 0.0f, 1.0f);
+    packet.alpha = CLAMP_LOW_FIRST(0.25f * (game_submode_timer - 240) / 60.0f, 0.0f, 1.0f);
     packet.z = 60.0f;
     SprToBuf(&packet);
 
@@ -7068,7 +7068,7 @@ void game_over_main(void)
         packet.color = color;
     }
     packet.flags = 10;
-    packet.alpha = CLAMP_LOW_FIRST(0.25f * ((s32)game_submode_timer - 240) / 60.0f, 0.0f, 1.0f);
+    packet.alpha = CLAMP_LOW_FIRST(0.25f * (game_submode_timer - 240) / 60.0f, 0.0f, 1.0f);
     packet.z = 50.0f;
     SprToBuf(&packet);
 
@@ -7077,7 +7077,7 @@ void game_over_main(void)
     packet.x = 320.0f;
     packet.y = 240.0f;
     packet.flags = 10;
-    packet.alpha = CLAMP_LOW_FIRST(0.5f * ((s32)game_submode_timer - 60) / 60.0f, 0.0f, 1.0f);
+    packet.alpha = CLAMP_LOW_FIRST(0.5f * (game_submode_timer - 60) / 60.0f, 0.0f, 1.0f);
     packet.z = 40.0f;
     SprToBuf(&packet);
 
@@ -7986,7 +7986,7 @@ int game_is_diamond_cup_earned(void) {
     int won_class2;
     int won_class3;
 
-    if ((int)game_progress_is_diamond_cup_unlocked() != 0) {
+    if (game_progress_is_diamond_cup_unlocked() != 0) {
         return 1;
     }
     for (i = 0; i < 3; i++) {
@@ -8334,7 +8334,7 @@ s32 game_get_rival_car_index(void) {
 
 /* fzgx:begin game_is_menu_open */
 s32 game_is_menu_open(void) {
-    return (s8)game_menu_cursor != -1;
+    return game_menu_cursor != -1;
 }
 /* fzgx:end game_is_menu_open */
 

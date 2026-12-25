@@ -1970,7 +1970,7 @@ void car_set_calc_callback(CarHook hook) {
 /* fzgx:begin car_set_all_start_hold */
 void car_set_all_start_hold(void) {
     s32 i;
-    for (i = 0; i < (s8)car_body_count; i++) {
+    for (i = 0; i < car_body_count; i++) {
         car_bodies[i].flags |= 0x8000;
     }
 }
@@ -1980,7 +1980,7 @@ void car_set_all_start_hold(void) {
 void car_clear_all_start_hold(void) {
     s32 i;
 
-    for (i = 0; i < (s8)car_body_count; i++) {
+    for (i = 0; i < car_body_count; i++) {
         car_bodies[i].flags &= 0xFFFF7FFF;
     }
 }
@@ -2791,7 +2791,7 @@ s8 car_calc_lod(Car *car, f32 scale)
     if (camera_get_current_viewport_scale(&viewport_scale_x, &viewport_scale_y)) {
         screen_size *= viewport_scale_y;
     }
-    if ((s8)screen_is_wide()) {
+    if (screen_is_wide()) {
         screen_size *= 0.75f;
     }
     {
@@ -3003,7 +3003,7 @@ void *car_get_garage_record(CarBody *obj) {
 
 /* fzgx:begin car_get_port_cpu_car_index */
 u8 car_get_port_cpu_car_index(s16 index) {
-    return car_port_cpu_car_indexes[(s16)index];
+    return car_port_cpu_car_indexes[index];
 }
 /* fzgx:end car_get_port_cpu_car_index */
 
@@ -3319,7 +3319,7 @@ void CarUpdate(RaceState *race) {
         for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
             slot = -1;
             if (!(car->flags & 0x20000000)) {
-                if (i < ((u32)game_get_player_count())) {
+                if (i < (game_get_player_count())) {
                     slot = i;
                 } else {
                     rank = car->progress->rank;
@@ -3475,7 +3475,7 @@ s32 car_compare_grid_order(s16 *a, s16 *b) {
         return (data + entry_b->index * sizeof(GamePlayer))[index] -
                (data + entry_a->index * sizeof(GamePlayer))[index];
     }
-    return (s8)entry_a->port - (s8)entry_b->port;
+    return entry_a->port - entry_b->port;
 }
 /* fzgx:end car_compare_grid_order */
 
@@ -3676,7 +3676,7 @@ void car_reset_cpu_drivers(void) {
     CarBody *car;
 
     car = car_bodies;
-    for (i = 0; i < (s8)car_body_count; i++, car++) {
+    for (i = 0; i < car_body_count; i++, car++) {
         if (car->flags & 0x04000000) {
             enemy_ctrl_reset_ai(car);
         }
@@ -4037,15 +4037,15 @@ f32 car_calc_fade_alpha(CarBody *car) {
 
     result = 1.0f;
     camera = (u8)car->camera_slot;
-    if ((s32)camera_is_view_driving(camera) != 0) {
+    if (camera_is_view_driving(camera) != 0) {
         if (car->flags & 0x10000) {
             result = 1.0f;
-        } else if ((u32)camera_get_current_view() == car->camera_slot) {
+        } else if (camera_get_current_view() == car->camera_slot) {
             if (camera_get_view_preset_id((u8)car->camera_slot) != 0 && camera_get_view_preset_id((u8)car->camera_slot) != 1) {
                 result = 1.0f;
             } else {
                 slot = car->index;
-                if (slot < (s8)car_body_count && car_records != NULL) {
+                if (slot < car_body_count && car_records != NULL) {
                     entry = &car_records[slot];
                 } else {
                     entry = NULL;
@@ -5600,7 +5600,7 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
     cp = p->restart_sect;
     frac = p->restart_ratio;
     sa = stcoli_data->segments[cp].checkpoints;
-    dist = sa->track_start + (f32)(frac * (sa->track_end - sa->track_start));
+    dist = sa->track_start + (frac * (sa->track_end - sa->track_start));
     if (p->lap > p->restart_lap || p->line_cross_count > p->restart_line_cross_count) {
         dist = 5.0f;
         cp = coli_find_sect_at_distance(&frac, dist, cp);
@@ -5666,7 +5666,7 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
                 frac = 0.0f;
                 cp = next;
                 sa = stcoli_data->segments[cp].checkpoints;
-                dist = sa->track_start + (f32)(frac * (sa->track_end - sa->track_start));
+                dist = sa->track_start + (frac * (sa->track_end - sa->track_start));
                 break;
             }
         }
@@ -5681,13 +5681,13 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
         frac = 0.0f;
         cp = 0x40;
         sa = stcoli_data->segments[0x40].checkpoints;
-        dist = sa->track_start + (f32)(frac * (sa->track_end - sa->track_start));
+        dist = sa->track_start + (frac * (sa->track_end - sa->track_start));
     }
     if (stage_get_course_id() == 0x23 && (cp == 0x90 || (cp == 0x91 && frac < 0.1f))) {
         frac = 0.1f;
         cp = 0x91;
         sa = stcoli_data->segments[0x91].checkpoints;
-        dist = sa->track_start + (f32)(frac * (sa->track_end - sa->track_start));
+        dist = sa->track_start + (frac * (sa->track_end - sa->track_start));
     }
     if (stage_get_course_id() == 9) {
         f32 tbl[4][2] = {{16361.0f, 16361.0f}, {16661.0f, 16661.0f}, {16961.0f, 16961.0f}, {17261.0f, 17261.0f}};
@@ -5696,7 +5696,7 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
             if (tbl[j][0] - 10.0f < dist && 10.0f + tbl[j][1] > dist) {
                 cp = coli_find_sect_at_distance(&frac, 10.0f + tbl[j][1], cp);
                 sa = stcoli_data->segments[cp].checkpoints;
-                dist = sa->track_start + (f32)(frac * (sa->track_end - sa->track_start));
+                dist = sa->track_start + (frac * (sa->track_end - sa->track_start));
             }
         }
     }
@@ -5708,7 +5708,7 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
             if (tbl[k][0] - 10.0f < dist && 10.0f + tbl[k][1] > dist) {
                 cp = coli_find_sect_at_distance(&frac, 10.0f + tbl[k][1], cp);
                 sa = stcoli_data->segments[cp].checkpoints;
-                dist = sa->track_start + (f32)(frac * (sa->track_end - sa->track_start));
+                dist = sa->track_start + (frac * (sa->track_end - sa->track_start));
             }
         }
     }
@@ -5868,7 +5868,7 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
             } else if (t > 1.0f) {
                 t = 1.0f;
             }
-            x = x - (f64)(x * PPC_FABS((f32)(2.0f * t) - 1.0f));
+            x = x - (f64)(x * PPC_FABS((2.0f * t) - 1.0f));
         }
     }
     mathutil_mtxA_translate_xyz(x, (mode_current == MD_STORY && !(car->flags & 0x400)) ? 0.1f : 1.0f, 0.0f);
@@ -6061,7 +6061,7 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
             if (stage_get_course_id() == 0x2A) {
                 p->followed_sects[0] = coli_find_nearest_sect(&p->followed_pos, p->followed_ratios);
             } else {
-                p->followed_sects[0] = ((s32)coli_find_sect_near_start(&p->followed_pos, p->followed_ratios));
+                p->followed_sects[0] = (coli_find_sect_near_start(&p->followed_pos, p->followed_ratios));
             }
         }
         p->needs_sect_search = 0;
@@ -6075,8 +6075,8 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
             if (!(car->flags & 0x20000000) && p->followed_sects[0] < p->nearest_sects[0]) {
                 sa = stcoli_data->segments[p->followed_sects[0]].checkpoints;
                 sb = stcoli_data->segments[p->nearest_sects[0]].checkpoints;
-                a = sa->track_start + (f32)(p->followed_ratios[0] * (sa->track_end - sa->track_start));
-                b = sb->track_start + (f32)(p->nearest_ratios[0] * (sb->track_end - sb->track_start));
+                a = sa->track_start + (p->followed_ratios[0] * (sa->track_end - sa->track_start));
+                b = sb->track_start + (p->nearest_ratios[0] * (sb->track_end - sb->track_start));
                 diff = b - a - mathutil_sqrt(mathutil_vec_distance_sq(&p->followed_pos, &car->pos));
                 if (stage_get_course_id() == 3) {
                     if (diff > 1500.0f) {
@@ -6239,7 +6239,7 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
                 branch = 0;
             }
             sa = &car_get_sect_table()[p->followed_sects[branch]].checkpoints[branch];
-            p->lap_distance = sa->track_start + (f32)(p->followed_ratios[branch] * (sa->track_end - sa->track_start));
+            p->lap_distance = sa->track_start + (p->followed_ratios[branch] * (sa->track_end - sa->track_start));
         }
         cur = p->lap_distance;
         changed = car_has_new_line_crossing(p);
@@ -6387,7 +6387,7 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
         if (stcoli_data->is_open != 0) {
             p->race_distance = p->lap_distance;
         } else {
-            p->race_distance = p->lap_distance + (f32)(p->course_length * p->line_cross_count);
+            p->race_distance = p->lap_distance + (p->course_length * p->line_cross_count);
         }
     }
 
@@ -7465,9 +7465,9 @@ void render_view_alloc_image(RenderView *view) {
         }
         view->image = alloc_zeroed_from_heap(
             __OSCurrHeap,
-            (u32)(GXGetTexBufferSize(view->copy_width, view->copy_height, view->format, 0, 0)),
+            (GXGetTexBufferSize(view->copy_width, view->copy_height, view->format, 0, 0)),
             (const char *)&car_str_file,
-            (u32)VERSION_SELECT(0x1bfc, 0x1bfc, 0x1bf8));
+            VERSION_SELECT(0x1bfc, 0x1bfc, 0x1bf8));
     }
 }
 /* fzgx:end render_view_alloc_image */
@@ -7671,9 +7671,9 @@ void car_set_cpu_control(CarBody *car) {
         car->cpu_takeover = 1;
         enemy_ctrl_reset_ai_wrapper(car);
         event_set_create_mask(1);
-        car_port_ai_events[(s8)car->port] = event_set(car_str_enemy_control_main, (TaskCallback)EnemyControlMain, car, 3);
+        car_port_ai_events[car->port] = event_set(car_str_enemy_control_main, (TaskCallback)EnemyControlMain, car, 3);
         event_clear_create_mask();
-        car_port_cpu_car_indexes[(s8)car->port] = car->index;
+        car_port_cpu_car_indexes[car->port] = car->index;
         car->port = -1;
     }
 }
@@ -7699,7 +7699,7 @@ void car_set_all_cpu_control(void) {
         car->cpu_takeover = 1;
         enemy_ctrl_reset_ai_wrapper(car);
         event_set_create_mask(1);
-        car_port_ai_events[car->port] = (u32)event_set(car_str_enemy_control_main, (TaskCallback)EnemyControlMain, car, 3);
+        car_port_ai_events[car->port] = event_set(car_str_enemy_control_main, (TaskCallback)EnemyControlMain, car, 3);
         event_clear_create_mask();
         car_port_cpu_car_indexes[car->port] = car->index;
         car->port = -1;
@@ -7925,7 +7925,7 @@ void car_draw_story_model(void *mtx) {
         mathutil_mtxA_push();
         {
             s16 i;
-            for (i = 0; i < (s32)car_story_models.list->count; i++) {
+            for (i = 0; i < car_story_models.list->count; i++) {
                 mathutil_mtxA_peek();
                 if (i) {
                     u32 *q = &game_frame_count;

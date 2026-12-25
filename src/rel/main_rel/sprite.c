@@ -895,14 +895,14 @@ s32 sprite_add_pixels(const FontDrawPacket *obj, u32 format, u16 width, u16 heig
 
     entry = &sprite_buf[index];
     mem_util_copy(entry, obj, sizeof(FontDrawPacket));
-    entry->flags |= (u32)1 << 23;
+    entry->flags |= 1 << 23;
     entry->format = format;
     entry->width = width;
     entry->height = height;
     entry->pixels = pixels;
 
     if (sprite_wide_anchor_enabled != 0) {
-        entry->flags |= (u32)1 << 27;
+        entry->flags |= 1 << 27;
         entry->wide_anchor_x = sprite_wide_anchor_x;
     }
 
@@ -1167,17 +1167,17 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
     FontDrawPacket packet;
     u16 raw_image_width;
     u16 raw_image_height;
-    positive_mask = ((s32)((-border_width) & ~border_width) >> 31);
+    positive_mask = (((-border_width) & ~border_width) >> 31);
     corner_width = (border_width & positive_mask);
     min_width = (corner_width << 1);
-    corner_height = (border_height & ((s32)((-border_height) & ~border_height) >> 31));
+    corner_height = (border_height & (((-border_height) & ~border_height) >> 31));
     dst_width = min_width;
-    if ((s32)width > (s32)min_width) {
+    if (width > (s32)min_width) {
         dst_width = width;
     }
     min_height = (corner_height << 1);
     dst_height = min_height;
-    if ((s32)height > (s32)min_height) {
+    if (height > (s32)min_height) {
         dst_height = height;
     }
     raw_image_width = bitmap_get_image_width(*(u32 *)(sprite_packet));
@@ -1254,7 +1254,7 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
         for (i = 0; i < count; i++) {
             COPY();
             SETUP(corner_width, 0, src_center_width, corner_height);
-            posX = innerX + (f32)(i * src_center_width);
+            posX = innerX + (i * src_center_width);
             packet.x = posX;
             packet.y = y;
             packet.flags &= ~15;
@@ -1266,10 +1266,10 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
             packet.flags &= ~15;
             DRAW();
         }
-        remainderX = inner_width - (f32)(src_center_width * count);
+        remainderX = inner_width - (src_center_width * count);
         COPY();
         SETUP(corner_width, 0, remainderX, corner_height);
-        posRX = innerX + (f32)(i * src_center_width);
+        posRX = innerX + (i * src_center_width);
         packet.x = posRX;
         packet.y = y;
         packet.flags &= ~15;
@@ -1289,7 +1289,7 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
         for (iY = 0; iY < countY; iY++) {
             COPY();
             SETUP(0, corner_height, corner_width, src_center_height);
-            posY = innerY + (f32)(iY * src_center_height);
+            posY = innerY + (iY * src_center_height);
             packet.x = left_x;
             packet.y = posY;
             packet.flags &= ~15;
@@ -1301,10 +1301,10 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
             packet.flags &= ~15;
             DRAW();
         }
-        remainderY = inner_height - (f32)(src_center_height * countY);
+        remainderY = inner_height - (src_center_height * countY);
         COPY();
         SETUP(0, corner_height, corner_width, remainderY);
-        posRY = innerY + (f32)(iY * src_center_height);
+        posRY = innerY + (iY * src_center_height);
         packet.x = left_x;
         packet.y = posRY;
         packet.flags &= ~15;
@@ -1576,7 +1576,7 @@ f32 sprite_get_wide_x(s32 value) {
     s32 base;
     f32 scaled;
 
-    if ((s8)screen_is_wide() && sprite_wide_anchor_enabled != 0) {
+    if (screen_is_wide() && sprite_wide_anchor_enabled != 0) {
         base = sprite_wide_anchor_x;
         scaled = (value - base) * 0.75f;
         return base + scaled;
@@ -1589,7 +1589,7 @@ f32 sprite_get_wide_x(s32 value) {
 // A width, times 0.75 on a wide screen with the wide anchor on.
 
 f32 sprite_get_wide_width(s32 value) {
-    if ((s8)screen_is_wide() && sprite_wide_anchor_enabled != 0) {
+    if (screen_is_wide() && sprite_wide_anchor_enabled != 0) {
         return 0.75f * value;
     }
 
@@ -1814,7 +1814,7 @@ void sprite_printf_outline(s32 x, s32 y, const char *format, f32 depth, ...) {
     }
 
 #if VERSION != VERSION_JPN
-    if ((s32)(main_language) != LANGUAGE_JAPANESE) {
+    if (main_language != LANGUAGE_JAPANESE) {
         font_set_pos(x, (y + 3));
         font_set_vertex_callback(sprite_round_outline_bottom_callback);
         font_set_z(0.5f + depth);
@@ -2129,7 +2129,7 @@ void sprite_draw_window(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32
     params.y = y;
     params.z = z;
     if (color != NULL) {
-        params.alpha = (f64)color->a / 255.0;
+        params.alpha = color->a / 255.0;
         params.color = *color;
     }
     params.flags = 10;

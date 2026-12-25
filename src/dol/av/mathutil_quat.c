@@ -14,7 +14,7 @@
 #include "mathutil_data.h"
 
 
-static int vec_is_zero(f32 length_squared) { return length_squared < 1.1920929e-07f; }
+static int vec_is_zero(f32 length_squared) { return length_squared < 1.1920929e-7f; }
 
 void mathutil_mtxA_to_quat(Quat *quat) {
     f32 q[4];
@@ -120,7 +120,7 @@ void mathutil_quat_from_two_vecs(Quat *quat, Vec3 *from, Vec3 *to) {
         ay = from->x;
         az = -from->y;
         ax = 0.0f;
-        if (mathutil_sqrt(from->x * from->x + az * az) < 1e-06) {
+        if (mathutil_sqrt(from->x * from->x + az * az) < 1e-6) {
             ax = -from->z;
             ay = 0.0f;
             az = from->x;
@@ -175,7 +175,7 @@ void mathutil_quat_slerp(Quat *dest, Quat *from, Quat *to, f32 t) {
         bz = -bz;
         bw = -bw;
     }
-    if (1.0f - dot > 1e-06) {
+    if (1.0f - dot > 1e-6) {
         ang = acos(dot);
         s = sin(ang);
         from_weight = 1.0f - t;

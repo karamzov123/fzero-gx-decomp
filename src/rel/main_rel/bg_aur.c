@@ -597,7 +597,7 @@ void bg_aur_reset_elevator_motion(BgAurWork *work) {
             elev->pos = work->top_height_max;
             elev->speed = 0.0f;
             elev->arrived = 0.0f;
-            *flags |= ((u32)1 << 31);
+            *flags |= (1 << 31);
         }
         if (elev->is_tower_base != 0) {
             elev->pos = 0.0f;
@@ -768,7 +768,7 @@ void bg_aur_restore_elevator_objects(BgAurWork *work) {
 
         if (elev->is_top_or_colony != 0) {
             obj->pos.y = elev->base;
-            obj->flags |= (u32)1 << 31;
+            obj->flags |= 1 << 31;
         }
         if (elev->is_tower_base != 0 || elev->is_cargo != 0) {
             f32 scale = 60.0f;
@@ -779,7 +779,7 @@ void bg_aur_restore_elevator_objects(BgAurWork *work) {
             }
         }
         if (elev->is_box != 0) {
-            obj->flags &= ~((u32)1 << 31);
+            obj->flags &= ~(1 << 31);
         }
     }
 }

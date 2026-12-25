@@ -1399,7 +1399,7 @@ static void stage_draw_select_model(s32 spin) {
         if (spin == 0) {
             alpha = (stage_select_spin_angle & 0x3F) / 63.0f;
         }
-        mathutil_mtxA_rotate_y((s16)(stage_select_spin_angle + 0x4000));
+        mathutil_mtxA_rotate_y((stage_select_spin_angle + 0x4000));
         mathutil_mtxA_translate_xyz(-stage_select_bounds[0], -stage_select_bounds[1], -stage_select_bounds[2]);
         objput_set_alpha(alpha);
         gxutil_load_pos_nrm_mtxA();

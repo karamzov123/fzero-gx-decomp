@@ -164,7 +164,7 @@ void DCT_FsriIdctMask(DctFsriParams *ctx, s32 mask) {
                 } else {
                     v = (s16)(0.5f + dc);
                 }
-                w = ((u32)v << 16) | (v & 0xFFFF);
+                w = (v << 16) | (v & 0xFFFF);
                 out[31] = w;
                 out[30] = w;
                 out[29] = w;

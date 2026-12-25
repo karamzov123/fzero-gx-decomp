@@ -294,7 +294,7 @@ void camera_reset_all_views(void) {
     f32 scale;
     reset = 0;
 
-    switch ((s8)camera_manager->mode) {
+    switch (camera_manager->mode) {
     case 0:
         count = 1;
         break;
@@ -371,10 +371,10 @@ u32 camera_get_view_count(void) {
     if (obj == 0) {
         return 0;
     }
-    if ((s8)obj->mode == 0xB) {
+    if (obj->mode == 0xB) {
         return 1;
     }
-    if ((obj->flags & ((u32)1 << 31)) != 0) {
+    if ((obj->flags & (1 << 31)) != 0) {
         return 1;
     }
     return obj->view_count;
@@ -645,7 +645,7 @@ void camera_setup_view(u32 view) {
     if (view_pers < 5.0f) near_clip *= 100.0;
     else if (view_pers < 15.0f) near_clip *= 50.0;
     else if (view_pers < 30.0f) near_clip *= 10.0;
-    if ((s8)screen_is_wide() != 0) {
+    if (screen_is_wide() != 0) {
         switch (camera_wide_pers_level) {
         case 0: break;
         case 1: view_pers *= 0.8660254f; break;
@@ -709,13 +709,13 @@ u32 camera_get_current_view_kind(void) {
 
     if (camera == 0) {
         status = 0;
-    } else if ((camera->flags & ((u32)1 << 31)) != 0) {
+    } else if ((camera->flags & (1 << 31)) != 0) {
         status = 0;
     } else {
         status = camera->current_view;
     }
 
-    return ((u32)camera_get_view_kind(status));
+    return (camera_get_view_kind(status));
 }
 
 s32 camera_get_view_kind(s32 value) {
@@ -725,7 +725,7 @@ s32 camera_get_view_kind(s32 value) {
     if (camera == 0) {
         return -1;
     }
-    if ((camera->flags & ((u32)1 << 31)) != 0) {
+    if ((camera->flags & (1 << 31)) != 0) {
         return 0;
     }
 
@@ -811,10 +811,10 @@ s32 camera_is_sphere_visible(void *sphere_pos, f32 radius) {
     mathutil_mtxA_push();
     for (i = 0; i < camera_manager->view_count; i++) {
         if ((i == 0 && (camera_manager->mode == 9 || camera_manager->mode == 10)) ||
-            (i == 3 && (s32)camera_manager->mode == 6)) {
+            (i == 3 && camera_manager->mode == 6)) {
             sel = live_camera->cam_mtx;
             a = &live_camera->frustum;
-        } else if (i == 1 && (s32)camera_manager->mode == 10) {
+        } else if (i == 1 && camera_manager->mode == 10) {
             sel = game_camera_entries->cam_mtx;
             a = &game_camera_entries->frustum;
         } else {
@@ -951,7 +951,7 @@ s16 camera_get_3p_live_car(void) {
     CameraManager *state = camera_manager;
 
     // Return the camera output only when the state is active and ready.
-    if ((s8)state->mode == 6) {
+    if (state->mode == 6) {
         if (camera_get_current_view() == 3) {
             return live_camera->car_index;
         }
@@ -972,7 +972,7 @@ s16 camera_get_view_car(s32 index) {
         return -1;
     }
 
-    if ((state->flags & ((u32)1 << 31)) != 0) {
+    if ((state->flags & (1 << 31)) != 0) {
         return -1;
     }
 
@@ -1019,7 +1019,7 @@ void camera_change_view_car(void) {
     if (state == 0) {
         return;
     }
-    if ((s8)state->mode != 0) {
+    if (state->mode != 0) {
         return;
     }
     camera_step_view_car(pad_buttons[0].pressed.buttons, game_camera_entries);
@@ -1039,7 +1039,7 @@ u32 camera_get_current_view_flags(void) {
 
     if (state == 0) {
         value = 0;
-    } else if ((state->flags & ((u32)1 << 31)) != 0) {
+    } else if ((state->flags & (1 << 31)) != 0) {
         value = 0;
     } else {
         value = state->current_view;
@@ -1087,14 +1087,14 @@ void camera_set_view_cut(u8 index) {
     if (camera_manager == 0) {
         OSPanic("camera.c", 0x564, "CMN is NULL in camera.c");
     }
-    if ((camera_manager->flags & ((u32)1 << 31)) != 0) {
-        free_camera_get()->flags |= ((u32)1 << 31);
+    if ((camera_manager->flags & (1 << 31)) != 0) {
+        free_camera_get()->flags |= (1 << 31);
     }
     mode = camera_manager->mode;
     switch (mode) {
     case 9:
     case 10:
-        live_camera->flags |= ((u32)1 << 31);
+        live_camera->flags |= (1 << 31);
         break;
     default: {
         /* The entry's flag byte takes the low byte of the bit-31 flag (0): retail keeps the
@@ -1111,11 +1111,11 @@ s32 camera_is_view_driving(u8 index) {
     if (state == 0) {
         return 0;
     }
-    if ((state->flags & ((u32)1 << 31)) != 0) {
+    if ((state->flags & (1 << 31)) != 0) {
         return 0;
     }
 
-    switch ((s8)state->mode) {
+    switch (state->mode) {
     case 9:
     case 10:
         return 0;
@@ -1131,10 +1131,10 @@ u32 camera_is_fix_mode(void) {
     if (state == 0) {
         return 0;
     }
-    if ((state->flags & ((u32)1 << 31)) != 0) {
+    if ((state->flags & (1 << 31)) != 0) {
         return 0;
     }
-    return (s8)state->mode == 0x0B;
+    return state->mode == 0x0B;
 }
 
 s32 camera_is_live_course_shot(void) {
@@ -1142,11 +1142,11 @@ s32 camera_is_live_course_shot(void) {
     if (state == 0) {
         return 0;
     }
-    if ((state->flags & ((u32)1 << 31)) != 0) {
+    if ((state->flags & (1 << 31)) != 0) {
         return 0;
     }
 
-    switch ((s8)state->mode) {
+    switch (state->mode) {
     case 9:
     case 10:
         if (live_camera->shot == 4) {
@@ -1164,11 +1164,11 @@ s32 camera_is_live_stage_shot(void) {
     if (state == 0) {
         return 0;
     }
-    if ((state->flags & ((u32)1 << 31)) != 0) {
+    if ((state->flags & (1 << 31)) != 0) {
         return 0;
     }
 
-    switch ((s8)state->mode) {
+    switch (state->mode) {
     case 9:
     case 10:
         if (live_camera->shot == 5) {
@@ -1191,9 +1191,9 @@ s32 camera_is_car_viewed(u8 car_index) {
     }
 
     for (i = 0; i < obj->view_count; i++) {
-        if ((i == 0 && ((s8)obj->mode == 9 || (s8)obj->mode == 10)) || (i == 3 && (s8)obj->mode == 6)) {
+        if ((i == 0 && (obj->mode == 9 || obj->mode == 10)) || (i == 3 && obj->mode == 6)) {
             value = live_camera->car_index;
-        } else if (i == 1 && (s8)obj->mode == 10) {
+        } else if (i == 1 && obj->mode == 10) {
             value = game_camera_entries[0].car_index;
         } else {
             value = game_camera_entries[i].car_index;
@@ -1685,7 +1685,7 @@ void camera_setup_car_views(s8 type) {
     } else
 #endif
     for (i = 0; i < count; i++) {
-        s8 index = ((s8)car_get_camera_slot(i));
+        s8 index = (car_get_camera_slot(i));
 
         if (index != -1) {
             found++;
@@ -1793,7 +1793,7 @@ s32 camera_get_current_viewport_scale(f32 *scale_x, f32 *scale_y) {
     obj = camera_manager;
     if (obj == 0) {
         view = 0;
-    } else if ((obj->flags & ((u32)1 << 31)) != 0) {
+    } else if ((obj->flags & (1 << 31)) != 0) {
         view = 0;
     } else {
         view = obj->current_view;

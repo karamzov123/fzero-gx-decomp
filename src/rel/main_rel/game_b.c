@@ -140,7 +140,7 @@ void offset_table_relocate(RelocData *raw) {
     u32 count = data->count;
     u32 i = 0;
 
-    if (count & ((u32)1 << 31)) {
+    if (count & (1 << 31)) {
         return;
     }
 
@@ -148,7 +148,7 @@ void offset_table_relocate(RelocData *raw) {
         values[i] += (uintptr_t)data;
     }
 
-    data->count |= ((u32)1 << 31);
+    data->count |= (1 << 31);
 }
 
 char *strtable_get(StringTable *table, u32 index) {

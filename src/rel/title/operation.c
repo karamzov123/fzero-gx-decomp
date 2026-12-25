@@ -837,7 +837,7 @@ void operation_show_page_normal_turn(void) {
     }
     a = (1.0f - t) * (1.0f - t);
     font_reset();
-    font_enable_flags((u32)1 << 31);
+    font_enable_flags(1 << 31);
     font_set_space_scale(0.5f);
     font_set_align(9);
     font_set_pos(x, 150.0f);

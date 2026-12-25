@@ -9,7 +9,7 @@ s32 UTY_MulDivRound(s32 a, s32 b, s32 c) {
     }
     return (s32)floor(
         0.5
-        + (f64)a * (f64)b / (f64)c);
+        + a * (f64)b / c);
 }
 
 unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor) {

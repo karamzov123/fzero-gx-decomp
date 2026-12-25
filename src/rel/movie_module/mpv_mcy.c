@@ -16,7 +16,7 @@ void MPVMC16_OneRef1p(MPVMCContext *context) {
     case 0: {
         s32 stride = context->reference_stride;
         double *d = (double *)context->destination;
-        u32 pitch = (u32)stride & ~7;
+        u32 pitch = stride & ~7;
         const u8 *p;
         double even_left, even_right, odd_left, odd_right;
         even_left = ((const double *)s)[0];
@@ -104,7 +104,7 @@ void MPVMC16_OneRef1p(MPVMCContext *context) {
         s32 stride = context->reference_stride;
         s32 i;
         u32 *d = (u32 *)context->destination;
-        u32 pitch = (u32)stride & ~3;
+        u32 pitch = stride & ~3;
         const u8 *p = s;
         u32 src_word_a, src_word_b, src_word_c, src_word_d;
         for (i = 0; i < 8; i++) {
@@ -147,7 +147,7 @@ void MPVMC16_OneRef1p(MPVMCContext *context) {
             src_word_b = BE32(*(const u32 *)(p + 6));
             src_word_c = BE32(*(const u32 *)(p + 10));
             right_half = BE16(*(const u16 *)(p + 14));
-            p += (u32)stride & ~1;
+            p += stride & ~1;
             left_half = (left_half << 16) | (src_word_a >> 16);
             src_word_a = (src_word_a << 16) | (src_word_b >> 16);
             src_word_b = (src_word_b << 16) | (src_word_c >> 16);
@@ -563,7 +563,7 @@ void MPVMC16_OneRefHV2(MPVMCContext *context) {
         pixel_sum_c = (u32)ref0_pixel_b + ref0_pixel_c + ref1_pixel_b + ref1_pixel_c + 2;
         ref0_pixel_a = reference0[12];
         ref1_pixel_a = reference1[12];
-        pixel_sum_d = (u32)ref0_pixel_c + ref0_pixel_a + ref1_pixel_c + ref1_pixel_a + 2;
+        pixel_sum_d = ref0_pixel_c + ref0_pixel_a + ref1_pixel_c + ref1_pixel_a + 2;
         ref0_pixel_b = reference0[13];
         ref1_pixel_b = reference1[13];
         pixel_sum_e = (u32)ref0_pixel_a + ref0_pixel_b + ref1_pixel_a + ref1_pixel_b + 2;
