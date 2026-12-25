@@ -76,9 +76,10 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     the name entry's eighth letter was two separate fields. Original faults, kept for MWCC and corrected for a host: `memcard_draw`
     reads `memcard_slots[2]` when both slots have a message (`SLOT_OVERWRITES`), and two window loops read a seventh step from an array of six.
     The Japanese host build did not compile (`hud_draw_course_view_lap_count` is static there); CI now checks the syntax of all three regions.
-  - **Locals read before they are set (2026-12-25): 8 original faults given a host value.** gcc lists 136 candidates over the three regions. Reading them
-    left eight that a reachable path can hit: `spot_light_draw` (lights with `SPOT_NO_FADE`), `effect_draw_car_belt`, `effect_draw_rstart_e3scn_ring`, `CalcLights`
-    with no lights, `SndSetFx` with an effect on AUX B only, `SFXZ_MakeZ16Table`/`SFXZ_MakeZ32Table` without Z data, and the two venue icons. `HOST_INIT`
+  - **Locals read before they are set (2026-12-25): 10 original faults given a host value.** gcc lists 136 candidates over the three regions. Reading them
+    left ten that a reachable path can hit: `spot_light_draw` (lights with `SPOT_NO_FADE`), `effect_draw_car_belt`, `effect_draw_rstart_e3scn_ring`, `CalcLights`
+    with no lights, `SndSetFx` with an effect on AUX B only, `SFXZ_MakeZ16Table`/`SFXZ_MakeZ32Table` without Z data, the two venue icons, `car_load_data`
+    without a texture file and `sfmpv_DecodeOneUnit` on a slice. `HOST_INIT`
     (`must_match.h`) gives them a value on a host and nothing under MWCC. The other candidates are switches that cover every value the game stores, or
     values that are not used afterwards. `sample_lz_decode_impl` returned the address of a local; on a host that local is static.
   - **Tables stored as raw bytes (`tools/consolidate/padded_tables.py`, 2026-12-23): 12 -> 0.** A recovered struct with `u8 pad[N]` whose

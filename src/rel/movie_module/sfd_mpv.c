@@ -1,3 +1,4 @@
+#include "must_match.h"
 #include "sofdec/mpv_lib.h"
 #include "sofdec/mcp_not.h"
 #include "sofdec/memsetd.h"
@@ -726,7 +727,7 @@ int sfmpv_DecodeOneUnit(SfdHandle *handle, int active_size, int delimiter_type, 
     SfdMpvFrameWork *work;
     SfdTimerState *timer = &handle->timer_state;
     SJ *stream;
-    SJCK chunk;
+    SJCK chunk HOST_INIT({0}); /* not set for a slice */
     int result;
     int buffer;
 

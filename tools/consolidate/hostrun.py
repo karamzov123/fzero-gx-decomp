@@ -50,7 +50,6 @@ ALLOWED = [     # sanitizer reports of groups that pass: a listed fault of the o
 KNOWN = {       # what each line a known group prints has to match
     'math: quaternion between opposite vectors': 'rotates a vector onto its opposite: ',
     'spline: cubic spline with two keys': r'heap-buffer-overflow at spline_init src/rel/main_rel/spline\.c',
-    'lz: sample_lz_decode (sample) on a retail file': r"src/rel/sample/_prolog\.c:\d+(:\d+: runtime error: load of null pointer|$)",
     'arc: the same archive in disc byte order': r'OSPanic arc\.c:\d+ .*bad archive format',
     'saves: ghost position of zero': r'0\.0 packs to \w+, more than its 21 bits',
 }

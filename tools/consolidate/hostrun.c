@@ -807,7 +807,7 @@ int main(int argc, char **argv) {
     out = mmap(NULL, reference_size, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0); /* outlives the child */
     run("lz: som_decode_mem (main_rel) on a retail file", som);
     run("lz: what som_decode_mem unpacked", unpacked);
-    run_known("lz: sample_lz_decode (sample) on a retail file", sample, "the original returns the address of its own local");
+    run("lz: sample_lz_decode (sample) on a retail file", sample);
     run("lz: what sample_lz_decode unpacked", unpacked);
     return 0;
 }

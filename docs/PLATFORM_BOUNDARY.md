@@ -124,11 +124,14 @@ splitting `.sfd` files, the sound driver, memory card access, pad input.
 ## Faults of the original game that a port has to guard
 
 These are in the retail code, so the matching source keeps them. The GameCube survives them; another machine may crash or hang.
+The source already handles some for a host build, and they are not in the table: locals that are read before they are set (`HOST_INIT` in
+`must_match.h`), `memcard_draw`'s read of a third card slot (`SLOT_OVERWRITES`), the seventh step of two window loops, and the address of a
+local that `sample_lz_decode_impl` returns.
 
 | Function | Fault | What a port does |
 |---|---|---|
 | `accessory_create_for_rob` (`accessory.c`) | Uses the accessory after the pool returned NULL | Skip when the pool is full |
-| `car_load_data` (`car.c`) | `texture` is unset when no texture file was found | Start it at NULL and test it |
+| `car_load_data` (`car.c`) | Uses `texture` when no texture file was found; a host build starts it at NULL | Test it |
 | `av_disp_draw_model_translucent` (`avdisp.c`) | On a skinned model it draws the opaque materials' strips with the translucent materials. No shipped model on the discs looked at has both kinds and is skinned | Step over the opaque materials' strips first |
 | `av_disp_draw_effective_material` (`avdisp.c`) | When the draw callback skips a material, the next one draws the skipped one's strips. No callback the game installs skips a material of a skinned model | Advance `list` on that path too |
 | `av_material_setup` (`avmaterial.c`) | With both a multiply and an add colour, a material that has exactly one stage more than the one before it loses the multiply colour: the add branch notes its stage in `multiplyStage` | Note it in `addStage` |
@@ -136,9 +139,6 @@ These are in the retail code, so the matching source keeps them. The GameCube su
 | `gxutil_set_fog` (`gxutil.c`) | Set while fog is off, it turns fog on, and `gxutil_set_fog_enable(0)` and `gxutil_set_material_fog_enable(0)` then do nothing | Note the fog kind in `fog_reg` |
 | `gxutil_get_vertex_size` (`gxutil.c`) | Counts 4 bytes for the fourth texture coordinate of vertex format 1, which has 8; the game asks only for format 0 | Correct the size table |
 | `TEXSprPut_Sub` (`font.c`) | Colour plus added colour wraps above 255; `sprite_draw_quad` limits it. The console's picture shows the wrap (a new record name reaches it) | Optional: limit it to 255, which changes that picture |
-| `memcard_draw` (`memcard.c`) | With both slots selected it reads `memcard_slots[2]` and follows `work` untested | Test the slot and `work` |
-| `sample_lz_decode_impl` (`sample/_prolog.c`) | Returns the address of its own local | Return the value |
-| `sfmpv_DecodeOneUnit` (`sfd_mpv.c`) | `chunk` is unset on the slice path | Clear it first |
 | `SndReleaseVoice` (`sasnd_voice.c`) | Divides by a release count that can be 0; PowerPC does not trap | Use 1 for 0, as the PAL build does |
 | `SndExecSeqCommand` (`sasnd_seq.c`) | Writes `seq[127]` when all 16 players are busy | Drop the command |
 | `ghost_store_selected`, `ghost_disp_decode_selected`, `ghost_decode_file`, `ghost_read_selected` (`ghost.c`) | Use `frame_num`, `car` and the part numbers of a ghost file untested, and print `name` as a string | When a ghost is loaded, reject `frame_num` of 0 or above `GHOST_MAX_FRAMES` and unknown cars or parts, and terminate `name` |

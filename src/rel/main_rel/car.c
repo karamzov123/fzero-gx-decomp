@@ -1,3 +1,4 @@
+#include "must_match.h"
 #include "game/character_joint.h"
 #include "game/controller_kind.h"
 #include "game/machine_kinds.h"
@@ -1493,7 +1494,7 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
     u8 n;
     s16 i;
     u8 slot;
-    struct AvTextureList *texture;
+    struct AvTextureList *texture HOST_INIT(NULL);
     s32 common;
     AvModelArchive *model;
     CarModel **list;
