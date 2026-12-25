@@ -3053,10 +3053,11 @@ static inline u32 option_pcust_get_binding_mask(s32 kind, s32 field) {
 
 /* Icon placement on the controller picture: the GameCube pad is drawn at 1.40625x from (140, 144). */
 
-#define OPTION_PLACE_GC_PAD_ICON(p)                                 \
-    (p).x = 140.0 + 1.40625 * (p).x;                          \
-    (p).y = 144.0 + 1.40625 * (p).y;                          \
-    p.scale_x = p.scale_y = 1.40625 * p.scale_x
+static inline void option_place_gc_pad_icon(FontDrawPacket *p) {
+    p->x = 140.0 + 1.40625 * p->x;
+    p->y = 144.0 + 1.40625 * p->y;
+    p->scale_x = p->scale_y = 1.40625 * p->scale_x;
+}
 
 #define OPTION_PLACE_CONTROLLER_ICON(p, kind)                              \
     if (kind == 2) {                                        \
@@ -3374,7 +3375,7 @@ void option_pcust_draw_bindings(void) {
                 break;
             }
             if (draw) {
-                OPTION_PLACE_GC_PAD_ICON(p);
+                option_place_gc_pad_icon(&p);
                 SprToBuf(&p);
             }
             p.flags = 10;
@@ -3402,7 +3403,7 @@ void option_pcust_draw_bindings(void) {
                 break;
             }
             if (draw) {
-                OPTION_PLACE_GC_PAD_ICON(p);
+                option_place_gc_pad_icon(&p);
                 SprToBuf(&p);
             }
         } else {
@@ -3473,7 +3474,7 @@ void option_pcust_draw_bindings(void) {
                 break;
             }
             if (draw) {
-                OPTION_PLACE_GC_PAD_ICON(p);
+                option_place_gc_pad_icon(&p);
                 SprToBuf(&p);
             }
         }

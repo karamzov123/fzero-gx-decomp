@@ -741,7 +741,9 @@ void enemy_ctrl_reset_ai(CarBody *body) {
 
 #define fabs(x) PPC_FABS(x)
 
-#define SIGN(x) ((x) > 0.0 ? 1.0 : ((x) < 0.0 ? -1.0 : 0.0))
+static inline f64 enemy_ctrl_sign(f64 x) {
+    return x > 0.0 ? 1.0 : (x < 0.0 ? -1.0 : 0.0);
+}
 
 
 static inline s32 cpu_bit(u32 mask, s32 n) {
@@ -1326,7 +1328,7 @@ void EnemyControlMain(CarBody *car) {
             b.z = d.z * (1.0 - t) + b.z * t;
         }
         dist = b.x;
-        side = SIGN(dist);
+        side = enemy_ctrl_sign(dist);
         dist = fabs(dist);
         angle = -mathutil_atan2(a.x - b.x, mathutil_distance_2d(a.y, a.z, b.y, b.z));
         dir = angle > 0 ? 1 : (angle < 0 ? -1 : 0);
@@ -1348,7 +1350,7 @@ void EnemyControlMain(CarBody *car) {
                 off = off_l;
             }
         }
-        side = SIGN(off);
+        side = enemy_ctrl_sign(off);
         dist = fabs(off);
         ahead = 0.0f;
     }

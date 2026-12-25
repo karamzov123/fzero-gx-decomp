@@ -1544,11 +1544,12 @@ s32 ghost_is_list_requested(void) {
 /* the retail TU's .data up to this function's last string: MWCC addresses it off one section base */
 
 
-#define FREE_BUF(arr, line)                                         \
-    if (arr[i] != NULL) {                                           \
-        alloc_free_to_heap(__OSCurrHeap, arr[i], "ghost.c", line);           \
-        arr[i] = NULL;                                              \
+static inline void ghost_free_buffer(void **buffer, s32 line) {
+    if (*buffer != NULL) {
+        alloc_free_to_heap(__OSCurrHeap, *buffer, "ghost.c", line);
+        *buffer = NULL;
     }
+}
 
 void ghost_store_selected(void)
 {
@@ -1573,15 +1574,15 @@ void ghost_store_selected(void)
     }
 
     for (i = 0; i < 5; i++) {
-        FREE_BUF(ghost_frame_times, GHOST_LINE(0x85a))
-        FREE_BUF(ghost_xs, GHOST_LINE(0x85b))
-        FREE_BUF(ghost_ys, GHOST_LINE(0x85c))
-        FREE_BUF(ghost_zs, GHOST_LINE(0x85d))
-        FREE_BUF(ghost_pitches, GHOST_LINE(0x85e))
-        FREE_BUF(ghost_yaws, GHOST_LINE(0x85f))
-        FREE_BUF(ghost_rolls, GHOST_LINE(0x860))
-        FREE_BUF(ghost_laps, GHOST_LINE(0x861))
-        FREE_BUF(ghost_lap_progress, GHOST_LINE(0x862))
+        ghost_free_buffer((void **)&ghost_frame_times[i], GHOST_LINE(0x85a));
+        ghost_free_buffer((void **)&ghost_xs[i], GHOST_LINE(0x85b));
+        ghost_free_buffer((void **)&ghost_ys[i], GHOST_LINE(0x85c));
+        ghost_free_buffer((void **)&ghost_zs[i], GHOST_LINE(0x85d));
+        ghost_free_buffer((void **)&ghost_pitches[i], GHOST_LINE(0x85e));
+        ghost_free_buffer((void **)&ghost_yaws[i], GHOST_LINE(0x85f));
+        ghost_free_buffer((void **)&ghost_rolls[i], GHOST_LINE(0x860));
+        ghost_free_buffer((void **)&ghost_laps[i], GHOST_LINE(0x861));
+        ghost_free_buffer((void **)&ghost_lap_progress[i], GHOST_LINE(0x862));
         sprintf(textB, "save_\?\?\?[%d]\n", i);
     }
 
@@ -1628,7 +1629,6 @@ void ghost_store_selected(void)
     ghost_clear_selected();
 }
 
-#undef FREE_BUF
 
 void ghost_calc_idle(void) {
 }

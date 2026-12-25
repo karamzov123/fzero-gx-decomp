@@ -2416,12 +2416,11 @@ static inline void dialog_input(s16 ctrl) {
 }
 
 /* draws the confirm dialog: the question with the current save slot name, and the yes and no under it */
-#define DIALOG_DRAW(MSGTBL)                                  \
-    do {                                                     \
-        CUSTOMIZE_CONFIRM_PANEL();                           \
-        customize_draw_card_dialog_text((MSGTBL)[main_language], 220.0f); \
-        customize_draw_yes_no(&customize_dialog_choice);                          \
-    } while (0)
+static inline void customize_draw_dialog(char **texts) {
+    CUSTOMIZE_CONFIRM_PANEL();
+    customize_draw_card_dialog_text(texts[main_language], 220.0f);
+    customize_draw_yes_no(&customize_dialog_choice);
+}
 
 /* the shared exit of results 1 to 5: next mode, then emb_projection_disable_draw and fade_begin */
 static inline void result_exit(s32 next) {
@@ -2458,7 +2457,7 @@ void customize_garage_main(void) {
     }
 
     if (customize_clear_registration_dialog_open != 0) {
-        DIALOG_DRAW(customize_confirm_clear_registration_texts);
+        customize_draw_dialog(customize_confirm_clear_registration_texts);
         dialog_input(port);
         if (PAD_BIT(pad_buttons[port].pressed.buttons, 8) || PAD_BIT(pad_buttons[port].pressed.buttons, 9)) {
             customize_clear_registration_dialog_open = 0;
@@ -3699,7 +3698,7 @@ void customize_parts_cust_main(void) {
             }
             customize_return_dialog_open = 0;
         }
-        DIALOG_DRAW(customize_confirm_return_unsaved_texts);
+        customize_draw_dialog(customize_confirm_return_unsaved_texts);
     } else if (customize_save_parts_dialog_open != 0) {
         dialog_input(ctrl);
         if (PAD_BIT(pad_buttons[ctrl].pressed.buttons, 8) || PAD_BIT(pad_buttons[ctrl].pressed.buttons, 9)) {
@@ -3718,7 +3717,7 @@ void customize_parts_cust_main(void) {
             }
             customize_save_parts_dialog_open = 0;
         }
-        DIALOG_DRAW(customize_confirm_save_parts_texts);
+        customize_draw_dialog(customize_confirm_save_parts_texts);
     } else if (customize_save_changes_dialog_open != 0) {
         dialog_input(ctrl);
         if (PAD_BIT(pad_buttons[ctrl].pressed.buttons, 8) || PAD_BIT(pad_buttons[ctrl].pressed.buttons, 9)) {
@@ -3737,7 +3736,7 @@ void customize_parts_cust_main(void) {
             }
             customize_save_changes_dialog_open = 0;
         }
-        DIALOG_DRAW(customize_confirm_save_changes_texts);
+        customize_draw_dialog(customize_confirm_save_changes_texts);
     } else {
         customize_parts_cust_dialog_active = 0;
         if (customize_next_submode == -1) {
@@ -4029,7 +4028,6 @@ s32 customize_update_colch_menu(void) {
 
 /* ==== customize_colch_menu_main ==== */
 
-#undef DIALOG_DRAW
 
 /* Draws the dialog text MSG with the current save slot name. */
 #define DIALOG_DRAW(MSGTBL)                             \

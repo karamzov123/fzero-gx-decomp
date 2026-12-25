@@ -160,11 +160,12 @@ static void bg_win_c_standin_draw_constants(FontColor *color, f32 *out, f32 x) {
     out[19] = x + 8.0f;
 }
 
-#define CONVERT(p) \
-    (p).scale_x = sprite_to_viewport_width((p).scale_x); \
-    (p).scale_y = sprite_to_viewport_height((p).scale_y); \
-    (p).x = sprite_to_viewport_x((p).x); \
-    p.y = sprite_to_viewport_y(p.y)
+static inline void bg_win_convert_to_viewport(FontDrawPacket *p) {
+    p->scale_x = sprite_to_viewport_width(p->scale_x);
+    p->scale_y = sprite_to_viewport_height(p->scale_y);
+    p->x = sprite_to_viewport_x(p->x);
+    p->y = sprite_to_viewport_y(p->y);
+}
 
 #define SET_COLOR(p, v) (p).color_add.r = (p).color_add.g = (p).color_add.b = (v)
 
@@ -256,7 +257,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.scale_x *= stretch;
             p.scale_y /= stretch;
             SET_COLOR(p, ((255.0f * growth) / 10.0f));
-            CONVERT(p);
+            bg_win_convert_to_viewport(&p);
             SprToBuf(&p);
         } else {
             p = sprite_default_packet;
@@ -264,7 +265,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.x = 320.0f;
             p.y = y;
             p.flags = 10;
-            CONVERT(p);
+            bg_win_convert_to_viewport(&p);
             p.alpha = fade;
             SprToBuf(&p);
         }
@@ -305,7 +306,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
                 }
                 p.scale_x *= zoom;
                 p.scale_y *= zoom;
-                CONVERT(p);
+                bg_win_convert_to_viewport(&p);
                 p.vertex_callback = game_result_set_view_scissor_shift_x;
                 (p.vertex_callback_param = (sprite_to_viewport_width(strips[i].h * mathutil_tan(0xAAA)) + (view * 1000000)));
                 p.flags = 0x400000A;
@@ -365,7 +366,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
                 SET_COLOR(p, ((255.0f * stretch4) / 10.0f));
                 p.alpha = 1.0f - stretch4 / 20.0f;
             }
-            CONVERT(p);
+            bg_win_convert_to_viewport(&p);
             p.vertex_callback = game_result_set_view_scissor;
             (p.vertex_callback_param = view);
             SprToBuf(&p);
@@ -394,7 +395,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.scale_y *= scale;
             p.alpha = fade5;
             p.flags = 0x400000B;
-            CONVERT(p);
+            bg_win_convert_to_viewport(&p);
             p.vertex_callback = game_result_set_view_scissor;
             (p.vertex_callback_param = view);
             SprToBuf(&p);
@@ -409,7 +410,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.scale_y *= scale;
             p.alpha = fade5;
             p.flags = 0x4000005;
-            CONVERT(p);
+            bg_win_convert_to_viewport(&p);
             p.vertex_callback = game_result_set_view_scissor;
             (p.vertex_callback_param = view);
             SprToBuf(&p);
@@ -424,7 +425,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.scale_y *= scale;
             p.alpha = fade5;
             p.flags = 0x400000B;
-            CONVERT(p);
+            bg_win_convert_to_viewport(&p);
             p.vertex_callback = game_result_set_view_scissor;
             (p.vertex_callback_param = view);
             SprToBuf(&p);
@@ -439,7 +440,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.scale_y *= scale;
             p.alpha = fade5;
             p.flags = 0x4000005;
-            CONVERT(p);
+            bg_win_convert_to_viewport(&p);
             p.vertex_callback = game_result_set_view_scissor;
             (p.vertex_callback_param = view);
             SprToBuf(&p);
@@ -455,7 +456,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.scale_x *= stretch5;
             p.scale_y *= scale;
             p.flags = 0x400000A;
-            CONVERT(p);
+            bg_win_convert_to_viewport(&p);
             p.vertex_callback = game_result_set_view_scissor;
             (p.vertex_callback_param = view);
             SprToBuf(&p);
@@ -470,7 +471,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.scale_x *= stretch5;
             p.scale_y *= scale;
             p.flags = 0x400000B;
-            CONVERT(p);
+            bg_win_convert_to_viewport(&p);
             p.vertex_callback = game_result_set_view_scissor;
             (p.vertex_callback_param = view);
             SprToBuf(&p);
@@ -485,7 +486,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.scale_y *= scale;
             p.alpha = fade5;
             p.flags = 0x4000005;
-            CONVERT(p);
+            bg_win_convert_to_viewport(&p);
             p.vertex_callback = game_result_set_view_scissor;
             (p.vertex_callback_param = view);
             SprToBuf(&p);
@@ -493,7 +494,6 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
     }
 }
 
-#undef CONVERT
 #undef SET_COLOR
 
 void game_result_draw_retire(int end_timer) {

@@ -2708,6 +2708,68 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
 }
 /* fzgx:end rob_draw_common */
 
+/* Starts motion on a slot; the body also moves the motion list to it and starts the matching motion of every other slot. */
+static inline void rob_start_motion(Rob *rob, RobSlot *slot, u32 motion) {
+    MotaList *list;
+    s32 value;
+    MotaGroup *group;
+
+    if (slot == &rob->slots[ROB_BODY]) {
+        list = rob->motion_list;
+        rob_apply_root_motion(rob);
+        if (list != 0) {
+            value = rob_find_motasglist_item(list, 0, strtable_get(&slot->skeleton->motions->names, motion & 0xffff));
+            if (value < 0) {
+                value = 0;
+            }
+            list->group = 0;
+            if ((s32)list->group_count > 0) {
+                group = list->groups;
+            } else {
+                group = list->extra_groups + -list->extra_group_base;
+            }
+            group->current = (u16)value;
+        }
+        rob_set_part_motions(rob, strtable_get(&slot->motions->names, motion & 0xffff));
+    }
+    skl_set_motion(slot->skeleton, 0, motion & 0xffff);
+    slot->motion = motion;
+}
+
+/* The same, blending from the current motion over blend frames. */
+static inline void rob_start_blend(Rob *rob, RobSlot *slot, u32 motion, f32 blend) {
+    MotaList *list;
+    s32 value;
+    MotaGroup *group;
+    u16 flags;
+
+    flags = 0;
+    if (slot == &rob->slots[ROB_BODY]) {
+        list = rob->motion_list;
+        if (list != 0) {
+            value = rob_find_motasglist_item(list, 0, strtable_get(&slot->skeleton->motions->names, motion & 0xffff));
+            if (value < 0) {
+                value = 0;
+            }
+            list->group = 0;
+            if ((s32)list->group_count > 0) {
+                group = list->groups;
+            } else {
+                group = list->extra_groups + -list->extra_group_base;
+            }
+            group->current = (u16)value;
+        }
+        rob_blend_part_motions(rob, strtable_get(&slot->motions->names, motion & 0xffff), blend);
+    }
+    if (blend > 50.0f) {
+        flags |= 0xc0;
+    } else {
+        flags |= 0x60;
+    }
+    skl_blend_to_motion(slot->skeleton, 0, motion, blend, flags);
+    slot->motion = motion;
+}
+
 /* fzgx:begin rob_set_motion */
 void rob_set_motion(Rob *rob, RobSlot *slot, s32 motion) {
     MotaList *list;
@@ -2739,35 +2801,12 @@ void rob_set_motion(Rob *rob, RobSlot *slot, s32 motion) {
 
 /* fzgx:begin rob_set_motion_by_name */
 void rob_set_motion_by_name(Rob *rob, RobSlot *slot, const char *name) {
-    s32 value;
-    MotaList *list;
-    s32 result;
-    MotaGroup *group;
+    u32 id = strtable_find(&slot->skeleton->motions->names, name);
 
-    result = strtable_find(&slot->skeleton->motions->names, name);
-    if (result + 0x10000u == 0xffff) {
-        result = 0;
+    if (id == -1) {
+        id = 0;
     }
-    if (slot == &rob->slots[ROB_BODY]) {
-        list = rob->motion_list;
-        rob_apply_root_motion(rob);
-        if (list != 0) {
-            value = rob_find_motasglist_item(list, 0, strtable_get(&slot->skeleton->motions->names, result & 0xffff));
-            if (value < 0) {
-                value = 0;
-            }
-            list->group = 0;
-            if ((s32)list->group_count > 0) {
-                group = list->groups;
-            } else {
-                group = list->extra_groups + -list->extra_group_base;
-            }
-            group->current = (u16)value;
-        }
-        rob_set_part_motions(rob, strtable_get(&slot->motions->names, result & 0xffff));
-    }
-    skl_set_motion(slot->skeleton, 0, result & 0xffff);
-    slot->motion = (u16)result;
+    rob_start_motion(rob, slot, id);
 }
 /* fzgx:end rob_set_motion_by_name */
 
@@ -2775,48 +2814,12 @@ void rob_set_motion_by_name(Rob *rob, RobSlot *slot, const char *name) {
 // Starts the named motion on a slot, blending from the current one over the given number of frames.
 
 void rob_blend_to_motion_by_name(Rob *rob, RobSlot *slot, const char *name, f32 blend) {
-    u16 flags;
-    u32 id;
-    u16 short_value;
-    MotaList *list;
-    MotaGroup *group;
-    s32 value;
+    u32 id = strtable_find(&slot->skeleton->motions->names, name);
 
-    id = strtable_find(&slot->skeleton->motions->names, name);
-    if (id + 0x10000 == 0xffff) {
+    if (id == -1) {
         id = 0;
     }
-
-    flags = 0;
-    if (slot == &rob->slots[ROB_BODY]) {
-        list = rob->motion_list;
-        if (list != 0) {
-            value = rob_find_motasglist_item(list, 0, strtable_get(&slot->skeleton->motions->names, id));
-            if (value < 0) {
-                value = 0;
-            }
-
-            short_value = value;
-            list->group = 0;
-            if ((s32)list->group_count > 0) {
-                group = list->groups;
-            } else {
-                group = list->extra_groups + -list->extra_group_base;
-            }
-            group->current = short_value;
-        }
-
-        rob_blend_part_motions(rob, strtable_get(&slot->motions->names, id), blend);
-    }
-
-    if (blend > 50.0f) {
-        flags |= 0xc0;
-    } else {
-        flags |= 0x60;
-    }
-
-    skl_blend_to_motion(slot->skeleton, 0, id, blend, flags);
-    slot->motion = id;
+    rob_start_blend(rob, slot, id, blend);
 }
 /* fzgx:end rob_blend_to_motion_by_name */
 
@@ -2831,32 +2834,6 @@ static inline char *rob_get_acce_motion_suffix(PartEntry *tbl, u32 n, u32 chara_
     return 0;
 }
 
-/* Sets motion ID on a part; the body part also moves the motasglist to it. */
-
-#define APPLY(S, ID, F) \
-    do { \
-        if (S == &rob->slots[ROB_BODY]) { \
-            MotaList *list = rob->motion_list; s32 value; MotaGroup *group; \
-            rob_apply_root_motion(rob); \
-            if (list != 0) { \
-                value = rob_find_motasglist_item(list, 0, strtable_get(&S->skeleton->motions->names, (ID) & 0xffff)); \
-                if (value < 0) { \
-                    value = 0; \
-                } \
-                list->group = 0; \
-                if ((s32)list->group_count > 0) { \
-                    group = list->groups; \
-                } else { \
-                    group = list->extra_groups + -list->extra_group_base; \
-                } \
-                group->current = (u16)value; \
-            } \
-            rob_set_part_motions(rob, strtable_get(&S->motions->names, (ID) & 0xffff)); \
-        } \
-        skl_set_motion(S->skeleton, 0, (ID) & 0xffff); \
-        S->motion = ID; \
-        S->own_motion = F; \
-    } while (0)
 
 void rob_set_part_motions(Rob *rob, const char *name) {
     char buf[0x40];
@@ -2874,14 +2851,17 @@ void rob_set_part_motions(Rob *rob, const char *name) {
         sprintf(buf, "%s_TE_RM", name);
         id = strtable_find(&sa->skeleton->motions->names, buf);
         if (id != -1) {
-            APPLY(sa, id, 1);
+            rob_start_motion(rob, sa, id);
+            sa->own_motion = 1;
         } else {
             strcpy(buf, "TE_RM");
             id = strtable_find(&sa->skeleton->motions->names, buf);
             if (id == -1) {
-                APPLY(sa, 0, 0);
+                rob_start_motion(rob, sa, 0);
+                sa->own_motion = 0;
             } else {
-                APPLY(sa, id, 1);
+                rob_start_motion(rob, sa, id);
+                sa->own_motion = 1;
             }
         }
     }
@@ -2891,14 +2871,16 @@ void rob_set_part_motions(Rob *rob, const char *name) {
         sprintf(buf, "%s_TE_R", name);
         id = strtable_find(&sb->skeleton->motions->names, buf);
         if (id != -1) {
-            APPLY(sb, id, 1);
+            rob_start_motion(rob, sb, id);
+            sb->own_motion = 1;
         } else {
             strcpy(buf, "TE_R");
             id = strtable_find(&sb->skeleton->motions->names, buf);
             if (id == -1) {
                 id = 0;
             }
-            APPLY(sb, id, 0);
+            rob_start_motion(rob, sb, id);
+            sb->own_motion = 0;
         }
     }
 
@@ -2912,9 +2894,11 @@ void rob_set_part_motions(Rob *rob, const char *name) {
         }
         id = strtable_find(&sc->skeleton->motions->names, buf);
         if (id != -1) {
-            APPLY(sc, id, 1);
+            rob_start_motion(rob, sc, id);
+            sc->own_motion = 1;
         } else {
-            APPLY(sc, 0, 0);
+            rob_start_motion(rob, sc, 0);
+            sc->own_motion = 0;
         }
     }
 
@@ -2923,9 +2907,11 @@ void rob_set_part_motions(Rob *rob, const char *name) {
         sprintf(buf, "%s_LIP", name);
         id = strtable_find(&sd->skeleton->motions->names, buf);
         if (id != -1) {
-            APPLY(sd, id, 1);
+            rob_start_motion(rob, sd, id);
+            sd->own_motion = 1;
         } else {
-            APPLY(sd, 0, 0);
+            rob_start_motion(rob, sd, 0);
+            sd->own_motion = 0;
         }
     }
 
@@ -2934,9 +2920,11 @@ void rob_set_part_motions(Rob *rob, const char *name) {
         sprintf(buf, "%s_EYE", name);
         id = strtable_find(&se->skeleton->motions->names, buf);
         if (id != -1) {
-            APPLY(se, id, 1);
+            rob_start_motion(rob, se, id);
+            se->own_motion = 1;
         } else {
-            APPLY(se, 0, 0);
+            rob_start_motion(rob, se, 0);
+            se->own_motion = 0;
         }
     }
 
@@ -2948,74 +2936,24 @@ void rob_set_part_motions(Rob *rob, const char *name) {
                 sprintf(buf, "%s_%s", name, suffix_copy);
                 id = strtable_find(&slot->skeleton->motions->names, buf);
                 if (id != -1) {
-                    APPLY(slot, id, 1);
+                    rob_start_motion(rob, slot, id);
+                    slot->own_motion = 1;
                 } else {
-                    APPLY(slot, 0, 0);
+                    rob_start_motion(rob, slot, 0);
+                    slot->own_motion = 0;
                 }
             }
         }
     }
 }
-#undef APPLY
 /* fzgx:end rob_set_part_motions */
 
 /* fzgx:begin rob_blend_part_motions */
-/* Sets motion ID on a part; the body part also moves the motasglist to it. */
 
-#define APPLY(S, ID, F) \
-    do { \
-        if (S == &rob->slots[ROB_BODY]) { \
-            MotaList *list = rob->motion_list; s32 value; MotaGroup *group; \
-            rob_apply_root_motion(rob); \
-            if (list != 0) { \
-                value = rob_find_motasglist_item(list, 0, strtable_get(&S->skeleton->motions->names, (ID) & 0xffff)); \
-                if (value < 0) { \
-                    value = 0; \
-                } \
-                list->group = 0; \
-                if ((s32)list->group_count > 0) { \
-                    group = list->groups; \
-                } else { \
-                    group = list->extra_groups + -list->extra_group_base; \
-                } \
-                group->current = (u16)value; \
-            } \
-            rob_set_part_motions(rob, strtable_get(&S->motions->names, (ID) & 0xffff)); \
-        } \
-        skl_set_motion(S->skeleton, 0, (ID) & 0xffff); \
-        S->motion = ID; \
-        S->own_motion = F; \
-    } while (0)
-
-#define APPLYF(S, ID, F) \
-    do { flags = 0; \
-        if (S == &rob->slots[ROB_BODY]) { \
-            MotaList *list = rob->motion_list; s32 value; MotaGroup *group; \
-            if (list != 0) { \
-                value = rob_find_motasglist_item(list, 0, strtable_get(&S->skeleton->motions->names, (ID) & 0xffff)); \
-                if (value < 0) { \
-                    value = 0; \
-                } \
-                list->group = 0; \
-                if ((s32)list->group_count > 0) { \
-                    group = list->groups; \
-                } else { \
-                    group = list->extra_groups + -list->extra_group_base; \
-                } \
-                group->current = (u16)value; \
-            } \
-            rob_blend_part_motions(rob, strtable_get(&S->motions->names, (ID) & 0xffff), blend); \
-        } \
-        if (blend > 50.0f) flags |= 0xc0; else flags |= 0x60; \
-        skl_blend_to_motion(S->skeleton, 0, ID, blend, flags); \
-        S->motion = ID; \
-        S->own_motion = F; \
-    } while (0)
 
 void rob_blend_part_motions(Rob *rob, const char *name, f32 blend) {
     char buf[0x40];
     u8 suffix_copy[0x40];
-    u16 flags;
     u32 id;
     RobSlot *sc;
     RobSlot *sd;
@@ -3029,13 +2967,15 @@ void rob_blend_part_motions(Rob *rob, const char *name, f32 blend) {
         sprintf(buf, "%s_TE_RM", name);
         id = strtable_find(&sa->skeleton->motions->names, buf);
         if (id != -1) {
-            APPLYF(sa, id, 1);
+            rob_start_blend(rob, sa, id, blend);
+            sa->own_motion = 1;
         } else {
             u32 fallback;
             strcpy(buf, "TE_RM");
             fallback = strtable_find(&sa->skeleton->motions->names, buf);
             if (fallback == -1) fallback = 0;
-            APPLYF(sa, fallback, 0);
+            rob_start_blend(rob, sa, fallback, blend);
+            sa->own_motion = 0;
         }
     }
 
@@ -3044,7 +2984,8 @@ void rob_blend_part_motions(Rob *rob, const char *name, f32 blend) {
         sprintf(buf, "%s_TE_R", name);
         id = strtable_find(&sb->skeleton->motions->names, buf);
         if (id != -1) {
-            APPLYF(sb, id, 1);
+            rob_start_blend(rob, sb, id, blend);
+            sb->own_motion = 1;
         } else {
             u32 fallback;
             strcpy(buf, "TE_R");
@@ -3052,7 +2993,8 @@ void rob_blend_part_motions(Rob *rob, const char *name, f32 blend) {
             if (fallback == -1) {
                 fallback = 0;
             }
-            APPLYF(sb, fallback, 0);
+            rob_start_blend(rob, sb, fallback, blend);
+            sb->own_motion = 0;
         }
     }
 
@@ -3066,9 +3008,11 @@ void rob_blend_part_motions(Rob *rob, const char *name, f32 blend) {
         }
         id = strtable_find(&sc->skeleton->motions->names, buf);
         if (id != -1) {
-            APPLY(sc, id, 1);
+            rob_start_motion(rob, sc, id);
+            sc->own_motion = 1;
         } else {
-            APPLY(sc, 0, 0);
+            rob_start_motion(rob, sc, 0);
+            sc->own_motion = 0;
         }
     }
 
@@ -3077,9 +3021,11 @@ void rob_blend_part_motions(Rob *rob, const char *name, f32 blend) {
         sprintf(buf, "%s_LIP", name);
         id = strtable_find(&sd->skeleton->motions->names, buf);
         if (id != -1) {
-            APPLY(sd, id, 1);
+            rob_start_motion(rob, sd, id);
+            sd->own_motion = 1;
         } else {
-            APPLY(sd, 0, 0);
+            rob_start_motion(rob, sd, 0);
+            sd->own_motion = 0;
         }
     }
 
@@ -3088,9 +3034,11 @@ void rob_blend_part_motions(Rob *rob, const char *name, f32 blend) {
         sprintf(buf, "%s_EYE", name);
         id = strtable_find(&se->skeleton->motions->names, buf);
         if (id != -1) {
-            APPLY(se, id, 1);
+            rob_start_motion(rob, se, id);
+            se->own_motion = 1;
         } else {
-            APPLY(se, 0, 0);
+            rob_start_motion(rob, se, 0);
+            se->own_motion = 0;
         }
     }
 
@@ -3102,16 +3050,16 @@ void rob_blend_part_motions(Rob *rob, const char *name, f32 blend) {
                 sprintf(buf, "%s_%s", name, suffix_copy);
                 id = strtable_find(&slot->skeleton->motions->names, buf);
                 if (id != -1) {
-                    APPLY(slot, id, 1);
+                    rob_start_motion(rob, slot, id);
+                    slot->own_motion = 1;
                 } else {
-                    APPLY(slot, 0, 0);
+                    rob_start_motion(rob, slot, 0);
+                    slot->own_motion = 0;
                 }
             }
         }
     }
 }
-#undef APPLY
-#undef APPLYF
 /* fzgx:end rob_blend_part_motions */
 
 /* fzgx:begin rob_get_motion_name */

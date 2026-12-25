@@ -764,7 +764,10 @@ void car_phys_update(CarBody *b) {
 /* fzgx:end car_phys_update */
 
 /* fzgx:begin car_phys_collide_cars */
-#define CLEAR_PAIR() do { car_a->collision_ignore_mask &= ~(0x80000000U >> car_b->index); car_b->collision_ignore_mask &= ~(0x80000000U >> car_a->index); } while (0)
+static inline void coli_ignore_no_more(CarBody *car_a, CarBody *car_b) {
+    car_a->collision_ignore_mask &= ~(0x80000000U >> car_b->index);
+    car_b->collision_ignore_mask &= ~(0x80000000U >> car_a->index);
+}
 
 s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
     f32 bounce_a, bounce_b, cos_a, cos_b, impulse_scale_a, impulse_scale_b, mass_a, mass_b, power_a, power_b, scratch, other_scratch, distance, moved, axis_depth, speed_b, damage;
@@ -795,7 +798,7 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
     } else { radius_b = car_b->collision_radius; mass_b = car_b->mass; }
     distance = vec3_distance(&car_a->pos, &car_b->pos);
     if (distance > radius_b + (radius_a + (car_a->speed/216.0 + car_b->speed/216.0))) {
-        CLEAR_PAIR();
+        coli_ignore_no_more(car_a, car_b);
         return 0;
     }
     car_phys_update_car_ahead_dir(car_a,car_b,distance);
@@ -815,7 +818,7 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
         mathutil_vec_set_len((13.88888888888889*mass_b), &car_b->momentum, &momentum_b);
     } else { start_b = car_b->frame_start_pos; momentum_b = car_b->momentum; }
     if (!car_phys_sweep_spheres(&start_a,&car_a->pos,&start_b,&car_b->pos,&hit_time,&no_motion,radius_a,radius_b)) {
-        if (!no_motion) { CLEAR_PAIR(); }
+        if (!no_motion) { coli_ignore_no_more(car_a, car_b); }
         return 0;
     }
     other_scratch = radius_a+radius_b;
@@ -828,7 +831,7 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
     if (colliding) {
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (PPC_RLWNM(car_a->collision_ignore_mask, (car_b->index+1)&31, 31, 31) || PPC_RLWNM(car_b->collision_ignore_mask, (car_a->index+1)&31, 31, 31)) colliding = 0;
-    } else { CLEAR_PAIR(); }
+    } else { coli_ignore_no_more(car_a, car_b); }
     if (colliding) {
         psvec_sub(&hit_pos_b,&hit_pos_a,&normal);
         mathutil_vec_normalize_len(&normal);
@@ -1009,7 +1012,6 @@ int car_phys_check_restart(CarBody *self, int force) {
     }
     return result;
 }
-#undef CLEAR_PAIR
 /* fzgx:end car_phys_check_restart */
 
 /* fzgx:begin car_phys_end_frame */

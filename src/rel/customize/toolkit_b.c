@@ -683,19 +683,20 @@ void customize_draw_custom_car_spec(s16 id, s16 a, s16 b, s16 c, FontVertexCallb
     case 5: grade = 9; break; \
     }
 
-#define BAR(IMG, X, Y, Z, FLAGS) \
-    packet = sprite_default_packet; \
-    packet.image = IMG; \
-    packet.x = X; \
-    packet.y = Y; \
-    packet.z = Z; \
-    packet.flags = FLAGS; \
-    if (callback != NULL) { \
-        packet.vertex_callback = callback; \
-        packet.flags |= 0x04000000; \
-    } \
-    packet.alpha = alpha; \
-    SprToBuf(&packet);
+static inline void toolkit_b_draw_bar_part(FontDrawPacket *packet, u32 image, f32 x, f32 y, f32 z, u32 flags, f32 alpha, FontVertexCallback callback) {
+    *packet = sprite_default_packet;
+    packet->image = image;
+    packet->x = x;
+    packet->y = y;
+    packet->z = z;
+    packet->flags = flags;
+    if (callback != NULL) {
+        packet->vertex_callback = callback;
+        packet->flags |= 0x04000000;
+    }
+    packet->alpha = alpha;
+    SprToBuf(packet);
+}
 
 void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
     MachineParameterRecord desc;
@@ -729,11 +730,11 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
             font_set_alpha(alpha);
             font_printf(customize_get_message(0xF, language));
         }
-        BAR(0x891F, 320.0f, 362.0f, 200.0f, 0xF)
-        BAR(0x891F, 320.0f, 362.0f, 200.0f, 0x8000D)
-        BAR(0x891F, 320.0f, 362.0f, 200.0f, 0x100007)
-        BAR(0x891F, 320.0f, 362.0f, 200.0f, 0x180005)
-        BAR(0x890A, 320.0f, 334.0f, 100.0f, 6)
+        toolkit_b_draw_bar_part(&packet, 0x891F, 320.0f, 362.0f, 200.0f, 0xF, alpha, callback);
+        toolkit_b_draw_bar_part(&packet, 0x891F, 320.0f, 362.0f, 200.0f, 0x8000D, alpha, callback);
+        toolkit_b_draw_bar_part(&packet, 0x891F, 320.0f, 362.0f, 200.0f, 0x100007, alpha, callback);
+        toolkit_b_draw_bar_part(&packet, 0x891F, 320.0f, 362.0f, 200.0f, 0x180005, alpha, callback);
+        toolkit_b_draw_bar_part(&packet, 0x890A, 320.0f, 334.0f, 100.0f, 6, alpha, callback);
     } else {
         u32 images[41] = {
             0x4A00, 0x5400, 0x3800, 0x3E00, 0x3700, 0x5500, 0x3000, 0x3500,
@@ -822,7 +823,7 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
         font_set_pos(TOOLKIT_B_LABEL_X, 359.0f);
         TOOLKIT_B_LABEL(0x1B);
 
-        BAR(0x8903, 320.0f, 362.0f, 200.0f, 10)
+        toolkit_b_draw_bar_part(&packet, 0x8903, 320.0f, 362.0f, 200.0f, 10, alpha, callback);
 
         font_reset();
         font_enable_shadow();
@@ -873,28 +874,25 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
 }
 
 #undef SET_RATING_GRADE
-#undef BAR
 
-#define SETUP_SPRITE(id, xv, yv, zv)                                          \
-    do {                                                                      \
-        sprite = sprite_default_packet;                                           \
-        sprite.image = id;                                                   \
-        sprite.x = xv;                                                      \
-        sprite.y = yv;                                                      \
-        sprite.z = zv;                                                      \
-        sprite.flags = 10;                                                    \
-        if (!screen_is_wide()) {                                                  \
-            sprite.vertex_callback = customize_set_scissor;                                         \
-            sprite.flags |= 0x04000000;                                       \
-        }                                                                     \
-    } while (0)
+static inline void toolkit_b_setup_sprite(FontDrawPacket *sprite, u32 image, f32 x, f32 y, f32 z) {
+    *sprite = sprite_default_packet;
+    sprite->image = image;
+    sprite->x = x;
+    sprite->y = y;
+    sprite->z = z;
+    sprite->flags = 10;
+    if (!screen_is_wide()) {
+        sprite->vertex_callback = customize_set_scissor;
+        sprite->flags |= 0x04000000;
+    }
+}
 
-#define SET_COLOR()                                                           \
-    do {                                                                      \
-        sprite.color.r = 40.0f + 40.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);                   \
-        sprite.color.g = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);                   \
-        sprite.color.b = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);                   \
-    } while (0)
+static inline void toolkit_b_pulse_color(FontDrawPacket *sprite) {
+    sprite->color.r = 40.0f + 40.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
+    sprite->color.g = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
+    sprite->color.b = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
+}
 
 void customize_draw_garage_menu(s16 kind) {
     FontDrawPacket sprite;
@@ -964,25 +962,25 @@ void customize_draw_garage_menu(s16 kind) {
 
     switch (kind) {
     case 0:
-        SETUP_SPRITE(0x8920, 180.0f, 215.0f, 90.0f);
+        toolkit_b_setup_sprite(&sprite, 0x8920, 180.0f, 215.0f, 90.0f);
         sprite_draw_nine_slice(&sprite, 240.0f, 44.0f, 8.0f, 8.0f);
 
-        SETUP_SPRITE(0x8913, 180.0f, 215.0f, 89.9f);
+        toolkit_b_setup_sprite(&sprite, 0x8913, 180.0f, 215.0f, 89.9f);
         sprite.alpha = 0.5f;
         if (customize_state.choice[customize_state.menu_level] == 0) {
-            SET_COLOR();
+            toolkit_b_pulse_color(&sprite);
         } else {
             sprite.color = (GXColor){0, 0, 0, 0};
         }
         sprite_draw_nine_slice(&sprite, 240.0f, 44.0f, 7.0f, 7.0f);
 
-        SETUP_SPRITE(0x8920, 460.0f, 215.0f, 90.0f);
+        toolkit_b_setup_sprite(&sprite, 0x8920, 460.0f, 215.0f, 90.0f);
         sprite_draw_nine_slice(&sprite, 240.0f, 44.0f, 8.0f, 8.0f);
 
-        SETUP_SPRITE(0x8913, 460.0f, 215.0f, 89.9f);
+        toolkit_b_setup_sprite(&sprite, 0x8913, 460.0f, 215.0f, 89.9f);
         sprite.alpha = 0.5f;
         if (customize_state.choice[customize_state.menu_level] == 1) {
-            SET_COLOR();
+            toolkit_b_pulse_color(&sprite);
         } else {
             sprite.color = (GXColor){0, 0, 0, 0};
         }
@@ -1036,61 +1034,61 @@ void customize_draw_garage_menu(s16 kind) {
         break;
     case 1:
     case 2:
-        SETUP_SPRITE(0x8920, 100.0f, 216.0f, 90.0f);
+        toolkit_b_setup_sprite(&sprite, 0x8920, 100.0f, 216.0f, 90.0f);
         if (kind == 2) {
             sprite.alpha = 0.2f;
         }
         sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
 
-        SETUP_SPRITE(0x8913, 100.0f, 216.0f, 89.9f);
+        toolkit_b_setup_sprite(&sprite, 0x8913, 100.0f, 216.0f, 89.9f);
         sprite.alpha = 0.5f;
         if (kind == 2) {
             sprite.alpha = 0.2f;
         }
         if (customize_state.choice[customize_state.menu_level] == 0) {
-            SET_COLOR();
+            toolkit_b_pulse_color(&sprite);
         } else {
             sprite.color = (GXColor){0, 0, 0, 0};
         }
         sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
 
-        SETUP_SPRITE(0x8920, 250.0f, 216.0f, 90.0f);
+        toolkit_b_setup_sprite(&sprite, 0x8920, 250.0f, 216.0f, 90.0f);
         if (kind == 2) {
             sprite.alpha = 0.2f;
         }
         sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
 
-        SETUP_SPRITE(0x8913, 250.0f, 216.0f, 89.9f);
+        toolkit_b_setup_sprite(&sprite, 0x8913, 250.0f, 216.0f, 89.9f);
         sprite.alpha = 0.5f;
         if (kind == 2) {
             sprite.alpha = 0.2f;
         }
         if (customize_state.choice[customize_state.menu_level] == 1) {
-            SET_COLOR();
+            toolkit_b_pulse_color(&sprite);
         } else {
             sprite.color = (GXColor){0, 0, 0, 0};
         }
         sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
 
-        SETUP_SPRITE(0x8920, 400.0f, 216.0f, 90.0f);
+        toolkit_b_setup_sprite(&sprite, 0x8920, 400.0f, 216.0f, 90.0f);
         sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
 
-        SETUP_SPRITE(0x8913, 400.0f, 216.0f, 89.9f);
+        toolkit_b_setup_sprite(&sprite, 0x8913, 400.0f, 216.0f, 89.9f);
         sprite.alpha = 0.5f;
         if (customize_state.choice[customize_state.menu_level] == 2) {
-            SET_COLOR();
+            toolkit_b_pulse_color(&sprite);
         } else {
             sprite.color = (GXColor){0, 0, 0, 0};
         }
         sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
 
-        SETUP_SPRITE(0x8920, 550.0f, 216.0f, 90.0f);
+        toolkit_b_setup_sprite(&sprite, 0x8920, 550.0f, 216.0f, 90.0f);
         sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
 
-        SETUP_SPRITE(0x8913, 550.0f, 216.0f, 89.9f);
+        toolkit_b_setup_sprite(&sprite, 0x8913, 550.0f, 216.0f, 89.9f);
         sprite.alpha = 0.5f;
         if (customize_state.choice[customize_state.menu_level] == 3) {
-            SET_COLOR();
+            toolkit_b_pulse_color(&sprite);
         } else {
             sprite.color = (GXColor){0, 0, 0, 0};
         }
@@ -1159,8 +1157,6 @@ void customize_draw_garage_menu(s16 kind) {
     }
 }
 
-#undef SETUP_SPRITE
-#undef SET_COLOR
 
 s32 customize_parts_shop_view_callback(void *context) {
     PartInfo *item;
@@ -1665,11 +1661,12 @@ s32 customize_garage_view_callback(void *context) {
 }
 
 /* The style every list on these pages is written in. */
-#define TEXT_STYLE() \
-    font_reset(); \
-    font_enable_flags(0x80000000); \
-    font_set_style(2); \
-    font_set_scale(0.5f, 0.5f)
+static inline void toolkit_b_set_text_style(void) {
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_style(2);
+    font_set_scale(0.5f, 0.5f);
+}
 
 #define TEXT_COLOR(r, g, b, a) \
     do { \
@@ -1757,13 +1754,13 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
     }
 
     scroll = 20.0f * customize_panel.scroll;
-    TEXT_STYLE();
+    toolkit_b_set_text_style();
     font_set_pos(x - 137, y - 82);
     font_set_z(10.0f);
     font_set_vertex_callback_param(1.0f);
     TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
     font_printf(customize_get_message(22, language));
-    TEXT_STYLE();
+    toolkit_b_set_text_style();
 #if VERSION == VERSION_PAL
     font_set_pos(x + 30, y - 82);
 #else
@@ -1773,7 +1770,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
     font_set_vertex_callback_param(1.0f);
     TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
     font_printf(customize_get_message(TOOLKIT_B_MSG(32), language));
-    TEXT_STYLE();
+    toolkit_b_set_text_style();
 #if VERSION == VERSION_JPN
     font_set_pos(x + 98, y - 82);
 #elif VERSION == VERSION_PAL
@@ -1829,7 +1826,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
         break;
     }
 #endif
-    TEXT_STYLE();
+    toolkit_b_set_text_style();
 #if VERSION == VERSION_JPN
     font_set_pos(x + 207, y - 82);
 #else
@@ -1915,19 +1912,19 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
         pkt.vertex_callback = customize_set_scissor;
         sprite_draw_nine_slice(&pkt, 80.0f, 16.0f, 6.0f, 6.0f);
 
-        TEXT_STYLE();
+        toolkit_b_set_text_style();
         font_set_pos(x - 153, row_y = scroll + (y - 47 + i * 20));
         font_set_z(10.0f);
         font_set_vertex_callback(customize_set_scissor_outline);
         font_set_vertex_callback_param(1.0f);
         font_printf("%s", parts_get_name(id, text, language));
-        TEXT_STYLE();
+        toolkit_b_set_text_style();
         font_set_pos(x + 19, row_y);
         font_set_z(10.0f);
         font_set_vertex_callback(customize_set_scissor_outline);
         font_set_vertex_callback_param(1.0f);
         font_printf("%4dkg", weight);
-        TEXT_STYLE();
+        toolkit_b_set_text_style();
         font_set_pos(x + 105, row_y);
         font_set_z(10.0f);
         font_set_vertex_callback(customize_set_scissor_outline);
@@ -2050,13 +2047,13 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
     }
 
     scroll = 20.0f * customize_panel.scroll;
-    TEXT_STYLE();
+    toolkit_b_set_text_style();
     font_set_pos(x - 153, y - 72);
     font_set_z(10.0f);
     font_set_vertex_callback_param(1.0f);
     TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
     font_printf(customize_get_message(21, language));
-    TEXT_STYLE();
+    toolkit_b_set_text_style();
     font_set_pos(x + 204, y - 72);
     font_set_z(10.0f);
     font_set_vertex_callback_param(1.0f);
@@ -2130,7 +2127,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
         pkt.vertex_callback = customize_set_scissor;
         sprite_draw_nine_slice(&pkt, 80.0f, 16.0f, 6.0f, 6.0f);
 
-        TEXT_STYLE();
+        toolkit_b_set_text_style();
         font_set_pos(x - 153, scroll + (y - 37 + i * 20));
         font_set_z(10.0f);
         font_set_vertex_callback(customize_set_scissor_outline);

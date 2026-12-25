@@ -2363,12 +2363,13 @@ void result_draw_row_win_count(s32 list_kind, const ResultRow *row) {
 /* Shared literal pool layout of the TU (result_rank_font_packet .. +0x54C): tables and
    the literals this function reads, in retail order. */
 
-#define FONT_SETUP(n)            \
-    font_reset();                \
-    font_set_type(n);               \
-    font_enable_flags(0x80000000);      \
-    font_set_space_scale(0.5f);            \
-    font_set_scale(0.8f, 0.8f)
+static inline void sels_setup_result_font(s32 type) {
+    font_reset();
+    font_set_type(type);
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_scale(0.8f, 0.8f);
+}
 
 void result_draw_course_records(s32 list_kind, const ResultRow *row) {
 
@@ -2411,17 +2412,17 @@ void result_draw_course_records(s32 list_kind, const ResultRow *row) {
         if (result_ranking_sort == 0) { time_x = -1; speed_x = 115; lap_x = 319; }
         if (result_ranking_sort == 1) { time_x = 101; speed_x = -1; lap_x = 326; }
         if (result_ranking_sort == 2) { time_x = 106; speed_x = 341; lap_x = -1; }
-        if (time_x != -1) { FONT_SETUP(21); font_set_pos((f32)time_x, 105.0f); font_printf("TOTAL TIME"); }
-        if (speed_x != -1) { FONT_SETUP(21); font_set_pos((f32)speed_x, 105.0f); font_printf("MAX SPEED"); }
-        if (lap_x != -1) { FONT_SETUP(21); font_set_pos((f32)lap_x, 105.0f); font_printf("BEST LAP"); }
+        if (time_x != -1) { sels_setup_result_font(21); font_set_pos((f32)time_x, 105.0f); font_printf("TOTAL TIME"); }
+        if (speed_x != -1) { sels_setup_result_font(21); font_set_pos((f32)speed_x, 105.0f); font_printf("MAX SPEED"); }
+        if (lap_x != -1) { sels_setup_result_font(21); font_set_pos((f32)lap_x, 105.0f); font_printf("BEST LAP"); }
         if (time_x != -1) {
-            FONT_SETUP(18);
+            sels_setup_result_font(18);
             sprintf(buf, "%02d:%02d;%03d", (best.record.time >> 20) & 255, (best.record.time >> 12) & 255, best.record.time & 4095);
             font_set_pos((time_x + 106), 105.0f);
             font_print(buf);
         }
         if (speed_x != -1) {
-            FONT_SETUP(18);
+            sels_setup_result_font(18);
             sprintf(buf, "  %04d", max_speed.record.speed);
             font_set_pos((speed_x + 89), 105.0f);
             font_print(buf);
@@ -2432,7 +2433,7 @@ void result_draw_course_records(s32 list_kind, const ResultRow *row) {
             SprToBuf(&packet);
         }
         if (lap_x != -1) {
-            FONT_SETUP(18);
+            sels_setup_result_font(18);
             sprintf(buf, "%02d:%02d;%03d", (best_lap.record.lap >> 20) & 255, (best_lap.record.lap >> 12) & 255, best_lap.record.lap & 4095);
             font_set_pos((lap_x + 101), 105.0f);
             font_print(buf);
@@ -2482,7 +2483,6 @@ void result_set_right_scissor_skew(const FontDrawPacket *packet, FontVertex *ver
     vertices[1].x += increment;
     result_set_right_scissor(packet, vertices);
 }
-#undef FONT_SETUP
 /* fzgx:end result_set_right_scissor_skew */
 
 /* fzgx:begin result_set_right_scissor_outline */
