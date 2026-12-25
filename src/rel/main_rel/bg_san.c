@@ -246,10 +246,9 @@ void bg_san_get_creature_prev_pos(Vec3 *dst, s16 index) {
     *dst = work->creature_prev_pos[index];
 }
 
-typedef Vec3 Vec;
 
 /* one step of the executable's random generator, game_rand_seed */
-void bg_san_spawn_dust(Vec *pos, f32 scale) {
+void bg_san_spawn_dust(Vec3 *pos, f32 scale) {
     f32 size = 100.0f * scale;
     f32 speed = 3.0f * scale;
     BgSanWork *work = current_background.work;

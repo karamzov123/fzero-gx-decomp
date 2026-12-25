@@ -3,6 +3,14 @@
 
 #include "types.h"
 
+typedef struct {
+	s16 x;
+	s16 y;
+	f32 size;
+	s16 number_x;
+	s16 number_y;
+} HudRankFaceEntry;
+
 /* rel/main_rel/enemy_ctrl_b.c */
 void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y);
 void hud_draw_rank_split(s32 car_index, s32 x, s32 y);

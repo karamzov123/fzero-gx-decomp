@@ -3,6 +3,8 @@
 
 #include "types.h"
 
+typedef void (*SVMCallbackFunction)(void *object);
+
 typedef void (*SVMErrorFunction)(void *object, const char *message);
 typedef int (*SVMServerFunction)(void *object);
 

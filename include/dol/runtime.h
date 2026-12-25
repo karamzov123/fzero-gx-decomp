@@ -4,6 +4,9 @@
 #include "msl/decimal.h"
 #include "types.h"
 
+typedef void (*ExitFunction)(void);
+typedef int (*BsearchCompareFunc)(const void *, const void *);
+
 /* dol/runtime/GCN_Mem_Alloc.c */
 void *__sys_alloc(u32 size);
 void __sys_free(void *block);

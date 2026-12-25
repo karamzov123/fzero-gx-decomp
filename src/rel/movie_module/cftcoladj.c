@@ -1,3 +1,4 @@
+#include "sofdec/cft.h"
 #include "sofdec/cft_ycc.h"
 #include "types.h"
 /* Built with -use_lmw_stmw on, like every CRI unit of movie_module: retail saves 5 or more GPRs with stmw/lmw only. */
@@ -15,8 +16,6 @@
 /* --- rel/movie_module/CFTFX_YToArgb8888AlphaTbl.c --- */
 /* CFTFX_YToArgb8888AlphaTbl, from the CC0 MK Deception decomp (cftfx.c) */
 
-typedef float CFTMtx3D[3][3];
-typedef unsigned char CFTConvTable[256];
 extern void CFT_MakeInvConvTableCustom(CFTConvTable luma, CFTConvTable chroma_u,
                                        CFTConvTable chroma_v);
 
@@ -27,9 +26,6 @@ extern void CFT_MakeInvConvTableCustom(CFTConvTable luma, CFTConvTable chroma_u,
 
 
 /* --- rel/movie_module/CFT_Mat3Mul.c --- */
-typedef struct Matrix3 {
-    f32 m[9];
-} Matrix3;
 
 /* --- rel/movie_module/CFT_InvertMtx3D.c --- */
 void CFT_InvertMtx3D(CFTMtx3D matrix, CFTMtx3D inverse);

@@ -5,6 +5,28 @@
 #include "game/machine_parameters.h"
 #include "game/main_rel/parts.h"
 
+#define PART_KINDS 3u /* unsigned: retail compares the kind unsigned in every loop over the three */
+typedef struct {
+    u8 index_bytes[2];
+    s16 car;
+    u8 lod_mask_and_color[8];
+    u32 flags;
+    s16 parts[PART_KINDS];
+} PartsGameEntry;
+typedef struct {
+    void *model;
+    void *texture;
+} PartEmblem;
+typedef struct {
+    s16 language;
+    u32 code;
+    char name[0x40];
+} NameCacheEntry;
+typedef struct {
+    s16 next;
+    NameCacheEntry entries[20];
+} NameCache;
+
 /* rel/main_rel/sel_static_disp_d.c */
 s16 parts_get_random_flagged(s16 kind, u32 required_mask, u32 forbidden_mask);
 u32 parts_get_flags(s16 index);

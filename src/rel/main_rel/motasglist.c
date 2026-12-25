@@ -1,3 +1,4 @@
+#include "rel/main_rel/motasglist_api.h"
 #include "rel/main_rel/game_b_api.h"
 #include "dolphin/os_address.h"
 #include "types.h"
@@ -6,23 +7,6 @@
 #include "msl/math.h"
 
 /* A .mal file; the offsets count from its start. */
-typedef struct MotaFile {
-    u8 unused_00[4];
-    u16 motion_count;
-    u8 group_count;
-    u8 unused_byte;
-    u32 motions;
-    u32 key_ranges;
-    u16 key_count;
-    u16 unused_12;
-    u32 keys;
-    u32 copied_18;
-    u32 names;
-    u8 character;
-    u8 slot_count;
-    u16 flags;
-    u32 groups;
-} MotaFile;
 
 typedef struct MotaFileMotion {
     u16 copied_00;

@@ -39,7 +39,7 @@ struct AdxSjePredictorFilter {
     struct AdxSjeIirFilter* iir_filter;
 };
 
-typedef struct AdxSjeHandle {
+struct AdxSjeHandle {
     s8 used;
     s8 status;
     s8 input_count;
@@ -93,7 +93,8 @@ typedef struct AdxSjeHandle {
     s16 ainf_pan_right;
     s8 reserved_byte;
     u8 reserved_tail_byte;
-} AdxSjeHandle;
+};
+
 
 s32 adxsje_output_header(AdxSjeHandle *, SJ *);
 s32 adxsje_write_end_code(AdxSjeHandle *);

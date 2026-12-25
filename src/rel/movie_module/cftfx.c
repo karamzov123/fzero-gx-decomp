@@ -1,9 +1,8 @@
+#include "sofdec/cft.h"
 #include "types.h"
 #include "byte_order.h"
 #include "sofdec/cft_ycc.h"
-typedef unsigned char CFTConvTable[256];
 
-typedef float CFTMtx3D[3][3];
 
 extern void CFT_BuildColorAdjTables(CFTConvTable luma, CFTConvTable chroma_u, CFTConvTable chroma_v);
 extern void CFT_InvertMtx3D(CFTMtx3D matrix, CFTMtx3D inverse);

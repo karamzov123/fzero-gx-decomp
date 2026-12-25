@@ -2,6 +2,12 @@
 #define REL_MAIN_REL_STCOLI_API_H
 
 #include "types.h"
+#include "dol/av_model_archive.h"
+
+typedef struct {
+    AvModelArchive *archive;
+    u32 unused_word;
+} ColiModelSet;
 
 /* rel/main_rel/stcoli.c */
 void stcoli_load(s32 course, s32 load_skeletons);

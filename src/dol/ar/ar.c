@@ -1,3 +1,4 @@
+#include "dolphin/ar.h"
 #include "dolphin/os/OSInternal.h"
 #include "dolphin/os/OSInterrupt.h"
 #include "dolphin/base/PPCArch.h"
@@ -13,7 +14,6 @@
 #include <dolphin/os/OSCache.h>
 
 
-typedef void (*ARCallback)(void);
 
 static ARCallback __AR_Callback;
 static u32 __AR_Size;

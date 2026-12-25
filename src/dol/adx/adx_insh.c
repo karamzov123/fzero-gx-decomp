@@ -10,7 +10,6 @@
 
 /* --- dol/ADXT_InsertHdrSfa.c --- */
 
-typedef struct AdxSjeHandle AdxSjeHandle;
 
 extern SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size);
 

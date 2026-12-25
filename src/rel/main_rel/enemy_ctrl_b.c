@@ -1,3 +1,4 @@
+#include "rel/main_rel/enemy_ctrl_b_api.h"
 #include "rel/main_rel/enemy_ctrl_c_api.h"
 #include "game/main_rel/face_types.h"
 #include "game/main_rel/bg_win_c_types.h"
@@ -99,13 +100,6 @@ typedef double f64;
 /* _prologue */
 
 /* _prologue */
-typedef struct {
-	s16 x;
-	s16 y;
-	f32 size;
-	s16 number_x;
-	s16 number_y;
-} HudRankFaceEntry;
 
 /* _prologue */
 

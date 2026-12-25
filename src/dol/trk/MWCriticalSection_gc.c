@@ -3,9 +3,6 @@
 #include "dolphin/os/OSInterrupt.h"
 
 
-struct MWCriticalSection {
-    u32 interrupt_state;
-};
 
 // MWInitializeCriticalSection: empty in retail (single blr).
 void MWInitializeCriticalSection(void *section) {

@@ -15,48 +15,7 @@
 #include "dolphin/dvd.h"
 #include "dolphin/ax.h"
 
-#if VERSION == VERSION_PAL
-/* Header of a bank file: "gcax", then "DTPK" for a sound bank or "PCMD" for its wave data. 1.30
- * keeps the two in separate files, and a loaded bank keeps its header. */
-typedef struct SndFileHeader {
-    u32 magic;
-    u32 type;
-    u32 version;
-    u32 size; /* of the data after the first 0x20 bytes */
-    u8 pad_10[0x34];
-    u32 loadedId;
-    u8 pad_48;
-    u8 slotCount;
-    u8 pad_4A[2];
-    u8 bankId;
-    u8 fxBankId;
-    u8 pad_4E[2];
-    u32 copiedWordA;
-    u32 copiedWordB;
-} SndFileHeader;
-#else
-/* sound bank file header: magics "gcax" and "DTPK" at +0x0, "TBLD" at +0xA4 */
-typedef struct SndFileHeader {
-    u32 magic;
-    u32 type;
-    u32 version;
-    u8 pad_C[0x98];
-    u32 tableMagic;
-    u8 pad_A8[4];
-    u32 bankDataSize;
-    u8 pad_B0[0x10];
-    u32 bankAreaSize;
-    u32 tableLoadedId;
-    u8 pad_C8;
-    u8 slotCount;
-    u8 pad_CA[2];
-    u8 bankId;
-    u8 fxBankId;
-    u8 pad_CE[2];
-    u32 tableCopiedWordA;
-    u32 tableCopiedWordB;
-} SndFileHeader;
-
+#if VERSION != VERSION_PAL
 /* the block after the TBLD data: magic "PCMD" at +0x4 */
 typedef struct SndFileChunk {
     u32 magic;

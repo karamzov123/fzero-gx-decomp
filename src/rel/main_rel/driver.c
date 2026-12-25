@@ -1,3 +1,4 @@
+#include "dolphin/vi.h"
 #include "rel/main_rel/_prolog_b_api.h"
 #include "rel/main_rel/mdlload_api.h"
 #include "dol/mathutil_angle.h"
@@ -46,7 +47,6 @@ typedef Vec3 DriverVec;
 
 typedef DriverVaListState VsprintfVaList;
 
-typedef void (*VIRetraceCallback)(u32 retraceCount);
 
 extern VIRetraceCallback VISetPreRetraceCallback(VIRetraceCallback callback);
 extern VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback callback);

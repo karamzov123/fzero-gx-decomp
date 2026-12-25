@@ -5,16 +5,7 @@
 #include "dolphin/os/OSThread.h"
 #include "sofdec/adx_lib.h"
 
-typedef struct ADXMThreadParams {
-    s32 lock_priority;
-    s32 safe_priority;
-    s32 vsync_priority;
-    s32 fs_priority;
-    s32 main_priority;
-    s32 mwidle_priority;
-} ADXMThreadParams;
 
-typedef void (*SVMCallbackFunction)(void *object);
 typedef void (*AdxmIdleCallback)(u32);
 
 typedef struct AdxmCallbackPair {

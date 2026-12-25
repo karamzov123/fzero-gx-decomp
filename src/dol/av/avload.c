@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dolphin/ar.h"
 #include "dolphin/os_address.h"
@@ -12,15 +13,14 @@
 
 
 struct DVDFileInfo *(*av_load_get_handle_func)(void);
-s32 (*av_load_open_func)(const char *path, struct DVDFileInfo *file);
+BOOL (*av_load_open_func)(const char *path, struct DVDFileInfo *file);
 u32 (*av_load_get_size_func)(struct DVDFileInfo *file);
 s32 (*av_load_read_func)(struct DVDFileInfo *file, void *buffer, s32 length, s32 offset);
-s32 (*av_load_close_func)(struct DVDFileInfo *file);
+BOOL (*av_load_close_func)(struct DVDFileInfo *file);
 void (*av_load_after_close_func)(struct DVDFileInfo *file);
 AvAllocFn av_load_alloc_func;
 AvFreeFn av_load_free_func;
 
-extern void av_support_init_layer_texture(AvTexture *layer, struct AvTextureList *textures);
 
 void av_load_panic(const char *format, const char *name);
 u32 av_load_calc_max_lod(u32 width, u32 height);
@@ -35,12 +35,6 @@ void av_load_set_file_funcs(AvFileCallbacks *callbacks) {
     av_load_after_close_func = callbacks->release;
 }
 
-extern struct DVDFileInfo *av_support_default_get_handle(void);
-extern s32 av_support_default_open(const char *path, struct DVDFileInfo *file);
-extern u32 av_support_default_get_size(struct DVDFileInfo *file);
-extern s32 av_support_default_read(struct DVDFileInfo *file, void *buffer, s32 length, s32 offset);
-extern s32 av_support_default_close(struct DVDFileInfo *file);
-extern void av_support_default_after_close(struct DVDFileInfo *file);
 
 void av_load_reset_file_funcs(void) {
     av_load_get_handle_func = av_support_default_get_handle;
@@ -63,8 +57,6 @@ AvFreeFn av_load_set_free_func(AvFreeFn release) {
     return previous;
 }
 
-extern void *av_support_default_alloc(u32 size);
-extern void av_support_default_free(void *ptr);
 
 void av_load_reset_mem_funcs(void) {
     av_load_alloc_func = av_support_default_alloc;
@@ -193,10 +185,6 @@ AvModel *av_load_find_model(AvModelArchive *archive, const char *name) {
 }
 
 /* one texture number and the one that replaces it; 0xFFFF ends a list */
-typedef struct AvTextureSwap {
-    u16 key;
-    u16 value;
-} AvTextureSwap;
 
 static inline u16 swap_texture(u16 index, AvTextureSwap *swaps) {
     s32 n = 0;

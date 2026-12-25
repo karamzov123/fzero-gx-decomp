@@ -5,7 +5,6 @@
 
 extern int vsprintf(char *output, const char *format, __va_list args);
 
-typedef void (*SVMCallbackFunction)(void *object);
 
 struct SVMServerCallback {
     SVMServerFunction function;

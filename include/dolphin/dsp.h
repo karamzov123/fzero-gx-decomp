@@ -5,6 +5,8 @@
 #include "dolphin/os/OSInterrupt.h"
 #include "types.h"
 #include <dolphin/os/OSTime.h>
+#include "dolphin/os/OSTime.h"
+#include "dolphin/types.h"
 
 typedef void (*DSPCallback)(void *task);
 

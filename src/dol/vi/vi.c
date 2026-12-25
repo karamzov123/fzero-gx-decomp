@@ -1,4 +1,5 @@
 /* Dolphin SDK VI library: vi.c (build of Sep  5 2002). */
+#include "dolphin/vi.h"
 #include "dolphin/os/OSInternal.h"
 #include "dolphin/os/OSRtc.h"
 #include "dolphin/os/OSInterrupt.h"
@@ -31,7 +32,6 @@ typedef volatile u64 vu64; // fzgx-allow: S2 SDK asynchronous state
 #define VI_EURGB60 5
 #define VI_GCA 6
 
-typedef void (*VIRetraceCallback)(u32 retraceCount);
 
 typedef struct timing_s {
     u8 equ;

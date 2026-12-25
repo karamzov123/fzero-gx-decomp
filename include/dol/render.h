@@ -6,6 +6,18 @@
 #include "game/mtx34.h"
 #include "dolphin/gx/GXStruct.h"
 
+typedef struct RenderRect {
+    f32 z;
+    f32 left;
+    f32 top;
+    f32 right;
+    f32 bottom;
+    s32 mode;
+    GXColor color;
+    s32 show_corners;
+    Vec3 corners[4];
+} RenderRect;
+
 /* dol/render/render_clear.c */
 void render_clear_screen_black(void);
 void render_claim_clear_color(GXColor color);
@@ -19,7 +31,7 @@ GXColor color_pulse_at_frame(GXColor from, GXColor to, f32 speed, s32 counter);
 GXColor color_pulse(GXColor from, GXColor to, f32 speed);
 void render_fill_view(GXColor *color);
 void mathutil_mtx_quat_slerp(void *first, f32 amount, void *second, void *out);
-s32 tv_scale_frame_count(u32 frames);
+s32 tv_scale_frame_count(s32 frames);
 
 /* dol/render/render_clear.c */
 extern GXColor render_clear_color;

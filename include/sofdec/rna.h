@@ -5,6 +5,8 @@
 #include "sofdec/adxt.h"
 #include "sofdec/sj.h"
 
+typedef void (*RNAErrCallback)(void *object, const char *message);
+
 /* dol/adx/ax_rna.c */
 void AXRNA_SetAdjsfreqFlg(AXRNAHandle *handle, int enabled);
 int AXRNA_DiscardData(AXRNAHandle *handle, int samples);

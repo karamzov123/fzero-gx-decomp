@@ -1,3 +1,4 @@
+#include "rel/main_rel/car_api.h"
 #include "rel/main_rel/coli_api.h"
 #include "rel/main_rel/burner_api.h"
 #include "game/mtx34.h"
@@ -84,13 +85,6 @@ typedef struct {
     void *tex;
 } ListEntry;
 
-typedef struct {
-    s16 index;
-    s16 id;
-    u32 lod_mask;
-    u8 color_mask;
-    u32 flags;
-} CarPreloadEntry;
 
 /* key -> texture slot pairs, 0xFFFF ends the list (av_load_init_external_textures) */
 typedef struct CarTexRemap {

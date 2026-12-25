@@ -859,7 +859,6 @@ void AXRNA_Init(void) {
 /* --- dol/AXRNA_EntryErrFunc.c --- */
 /* --- dol/AXRNA_EntryErrFunc.c --- */
 /* --- dol/AXRNA_EntryErrFunc.c --- */
-typedef void (*RNAErrCallback)(void *object, const char *message);
 
 extern void RNAERR_EntryErrFunc(RNAErrCallback callback, void *object);
 

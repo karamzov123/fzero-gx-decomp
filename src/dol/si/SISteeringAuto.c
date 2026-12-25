@@ -11,11 +11,6 @@ struct SIResponse {
     u32 input_low;
 };
 
-struct SIOutput {
-    u16 buttons;
-    u8 data[6];
-    s8 status;
-};
 
 u32 si_steering_enabled_bits;
 uintptr_t si_steering_sampling_callback;

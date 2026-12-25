@@ -1,3 +1,4 @@
+#include "dol/render.h"
 #include "dol/av.h"
 #include "game/mtx34.h"
 #include "dol/mathutil_angle.h"
@@ -23,17 +24,6 @@ typedef union FloatBits {
     u32 u;
 } FloatBits;
 
-typedef struct RenderRect {
-    f32 z;
-    f32 left;
-    f32 top;
-    f32 right;
-    f32 bottom;
-    s32 mode;
-    GXColor color;
-    s32 show_corners;
-    Vec3 corners[4];
-} RenderRect;
 
 extern GXColor render_clear_color;
 extern s32 render_clear_color_claimed;
@@ -475,7 +465,7 @@ void mathutil_mtx_quat_slerp(void *first, f32 amount, void *second, void *out) {
 }
 
 #if VERSION == VERSION_USA
-s32 tv_scale_frame_count(u32 frames) {
+s32 tv_scale_frame_count(s32 frames) {
     return frames;
 }
 #elif VERSION == VERSION_PAL

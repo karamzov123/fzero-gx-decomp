@@ -3,6 +3,9 @@
 
 #include "types.h"
 
+typedef void (*AISCallback)(u32 count);
+typedef void (*AIDCallback)();
+
 /* dol/ai/ai.c */
 void AIInitDMA(uintptr_t addr, u32 length);
 void AIStartDMA(void);

@@ -20,7 +20,6 @@
 
 #include "mathutil_data.h"
 
-typedef Vec3 MotVec3;
 
 
 
@@ -47,14 +46,14 @@ void skl_apply_blend_and_scale(Skeleton *skeleton);
 void skl_calc_joint(Skeleton *skeleton, SkeletonJoint *joint, s32 previous);
 void skl_calc_joint_lerp_frames(Skeleton *skeleton, SkeletonJoint *joint, u16 frame_a, u16 frame_b, f32 t);
 s32 skl_eval_tracks(Vec3 *out, SkeletonJoint *joint, u16 track, f32 frame, s32 previous);
-void skl_set_mtxA_rot_from_x_axis(MotVec3 *dir);
+void skl_set_mtxA_rot_from_x_axis(Vec3 *dir);
 void skl_rotate_mtxA_x_axis_to(Vec3 *target);
 void skl_solve_ik(Skeleton *skeleton, SkeletonJoint *joint);
 
 #define MTXA ((f32 *)(LC_BASE + 0x0))
 
 /* squared length of a vector */
-static inline f32 skl_vec_len_sq(const MotVec3 *v) {
+static inline f32 skl_vec_len_sq(const Vec3 *v) {
     f32 x = v->x;
     f32 y = v->y;
     f32 z = v->z;
@@ -62,7 +61,7 @@ static inline f32 skl_vec_len_sq(const MotVec3 *v) {
     return mathutil_sum_of_sq_3(x, y, z);
 }
 
-static inline void skl_set_vec_one(MotVec3 *v) {
+static inline void skl_set_vec_one(Vec3 *v) {
     v->x = 1.0f;
     v->y = 1.0f;
     v->z = 1.0f;
@@ -78,7 +77,7 @@ typedef struct JointFile {
 } JointFile;
 
 void skl_init(Skeleton *skeleton, SkeletonJoint *joints, u16 *file) {
-    MotVec3 *v;
+    Vec3 *v;
     u8 *p;
     u32 i;
     u32 length;
@@ -522,9 +521,9 @@ void skl_apply_blend_and_scale(Skeleton *skeleton) {
     s32 i;
     SkeletonJoint *parent;
     f32 t;
-    MotVec3 selected_offset;
+    Vec3 selected_offset;
     f32 mtx[3][4];
-    MotVec3 vec;
+    Vec3 vec;
     Quat blend_quat;
     Quat target_quat;
     f32 base;
@@ -658,9 +657,9 @@ void skl_calc_joint(Skeleton *skeleton, SkeletonJoint *joint, s32 previous) {
     u16 parent_index;
     SkeletonJoint *source = joint;
     const JointMirror *mirror;
-    MotVec3 scale;
-    MotVec3 rot;
-    MotVec3 pos;
+    Vec3 scale;
+    Vec3 rot;
+    Vec3 pos;
     {
         f32 frame;
         if (previous != 0) {
@@ -755,11 +754,11 @@ void skl_calc_joint(Skeleton *skeleton, SkeletonJoint *joint, s32 previous) {
  * and z share one constant, so its code fits plain stores as well. With the members stored directly 8 rows differ; a
  * setter written in C fits here as well. */
 void skl_calc_joint_lerp_frames(Skeleton *skeleton, SkeletonJoint *joint, u16 frame_a, u16 frame_b, f32 t) {
-    MotVec3 scale;
-    MotVec3 rot;
-    MotVec3 scale_a;
-    MotVec3 pos;
-    MotVec3 start;
+    Vec3 scale;
+    Vec3 rot;
+    Vec3 scale_a;
+    Vec3 pos;
+    Vec3 start;
     u16 parent;
 
     parent = joint->parent;
@@ -890,10 +889,10 @@ s32 skl_eval_tracks(Vec3 *out, SkeletonJoint *joint, u16 track, f32 frame, s32 p
     return result;
 }
 
-void skl_set_mtxA_rot_from_x_axis(MotVec3 *dir) {
-    MotVec3 side;
-    MotVec3 up;
-    MotVec3 *pu = &up;
+void skl_set_mtxA_rot_from_x_axis(Vec3 *dir) {
+    Vec3 side;
+    Vec3 up;
+    Vec3 *pu = &up;
 
     pu->x = av_system_mathutil_data->mtxA[0][2];
     pu->y = av_system_mathutil_data->mtxA[1][2];
@@ -913,8 +912,8 @@ void skl_set_mtxA_rot_from_x_axis(MotVec3 *dir) {
 }
 
 void skl_rotate_mtxA_x_axis_to(Vec3 *target) {
-    MotVec3 src;
-    MotVec3 v;
+    Vec3 src;
+    Vec3 v;
     Quat q;
     Mtx34 m;
     Quat *p;
@@ -942,10 +941,10 @@ void skl_rotate_mtxA_x_axis_to(Vec3 *target) {
 /* retail translates mtxA in place (each fmadds result in its LC column register) */
 void skl_solve_ik(Skeleton *skeleton, SkeletonJoint *joint) {
     SkeletonJoint *chain[3];
-    MotVec3 v;
-    MotVec3 w;
-    MotVec3 p;
-    MotVec3 *pp = &p;
+    Vec3 v;
+    Vec3 w;
+    Vec3 p;
+    Vec3 *pp = &p;
     SkeletonJoint *nodes;
     SkeletonJoint *node;
     SkeletonJoint *root;

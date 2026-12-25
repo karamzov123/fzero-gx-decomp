@@ -653,10 +653,10 @@ void objput_set_file_funcs(void) {
     AvFileCallbacks callbacks;
 
     callbacks.getHandle = (struct DVDFileInfo *(*)(void))objput_get_handle;
-    callbacks.open = (s32 (*)(const char *, struct DVDFileInfo *))load_open;
+    callbacks.open = (BOOL (*)(const char *, struct DVDFileInfo *))load_open;
     callbacks.getSize = (u32 (*)(struct DVDFileInfo *))load_get_size;
     callbacks.read = (s32 (*)(struct DVDFileInfo *, void *, s32, s32))load_read;
-    callbacks.close = (s32 (*)(struct DVDFileInfo *))load_close;
+    callbacks.close = (BOOL (*)(struct DVDFileInfo *))load_close;
     callbacks.release = (void (*)(struct DVDFileInfo *))objput_after_close;
     av_load_set_file_funcs(&callbacks);
 }

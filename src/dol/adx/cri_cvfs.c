@@ -1,9 +1,9 @@
+#include "sofdec/adx_lib.h"
 #include "msl/stdio.h"
 #include "dol/cri_cvfs.h"
 #include "msl/string.h"
 
 
-typedef struct CvFsObject CvFsObject;
 
 struct CvFsObject {
     CvFsInterface* interface;

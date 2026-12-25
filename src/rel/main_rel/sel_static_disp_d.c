@@ -1,3 +1,4 @@
+#include "rel/main_rel/sel_static_disp_d_api.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/bg_aur_b_api.h"
 #include "rel/main_rel/mdlload_api.h"
@@ -39,21 +40,11 @@ extern void objput_draw_model(void *value);
 
 /* Which of the three parts of a machine a part is; part numbers 0-24, 25-49 and 50-74. */
 enum { PART_BODY, PART_COCKPIT, PART_BOOSTER };
-#define PART_KINDS 3u /* unsigned: retail compares the kind unsigned in every loop over the three */
 
 #include "game/part_info.h"
 
 /* The last 20 machine names made, with the part code and language of each. */
-typedef struct {
-    s16 language;
-    u32 code;
-    char name[0x40];
-} NameCacheEntry;
 
-typedef struct {
-    s16 next;
-    NameCacheEntry entries[20];
-} NameCache;
 
 u32 parts_get_flags(s16 part);
 void parts_draw_body_common(CarPart *parts, void **cockpit, void **booster, s16 lod, int immediate, f32 alpha);
@@ -1019,13 +1010,6 @@ s16 parts_get_kind(s16 part) {
 /* fzgx:end parts_get_kind */
 
 /* fzgx:begin parts_copy_from_record */
-typedef struct {
-    u8 index_bytes[2];
-    s16 car;
-    u8 lod_mask_and_color[8];
-    u32 flags;
-    s16 parts[PART_KINDS];
-} PartsGameEntry;
 
 void parts_copy_from_record(PartsGameEntry *entry, MachineRecord *record) {
     s16 i;
@@ -1324,10 +1308,6 @@ char *parts_get_car_name(s16 body, s16 cockpit, s16 booster, char *out, s16 lang
 /* fzgx:end parts_get_car_name */
 
 /* fzgx:begin parts_load_car_emblems */
-typedef struct {
-    void *model;
-    void *texture;
-} PartEmblem;
 
 /* REVIEW NOTE: inferred helpers, this one and parts_free_emblems. Each call site passes one part's row and the code of the
  * row has registers and a name table of its own. */

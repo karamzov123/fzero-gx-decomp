@@ -4,6 +4,12 @@
 #include "types.h"
 #include "layout_check.h"
 
+typedef struct AXFXChorusBufferUpdate {
+    u32 *left;
+    u32 *right;
+    u32 *surround;
+} AXFXChorusBufferUpdate;
+
 /* The AXFX library's effect states. The caller owns the storage, so a library user needs the real types: they hold
  * pointers and are larger on a 64-bit host. The four-channel (DPL2) reverb is only in the PAL disc's newer SDK.
  * The reverb and delay layouts follow zeldaret/tp (CC0, state/sdkimports/licenses/tp.txt). */

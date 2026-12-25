@@ -8,6 +8,20 @@
 #include "sofdec/adxt.h"
 #include "types.h"
 
+typedef void (*ADXStreamEosCallback)(void *object);
+typedef ADX_AMP *ADXAMP;
+typedef struct CvFsObject CvFsObject;
+typedef struct AdxSjeHandle AdxSjeHandle;
+typedef void (*AdxErrCallback)(void *, const char *);
+typedef struct ADXMThreadParams {
+    s32 lock_priority;
+    s32 safe_priority;
+    s32 vsync_priority;
+    s32 fs_priority;
+    s32 main_priority;
+    s32 mwidle_priority;
+} ADXMThreadParams;
+
 /* dol/adx/adx_crs.c */
 void ADXCRS_Unlock(void);
 void ADXCRS_Lock(void);

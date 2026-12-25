@@ -9,6 +9,18 @@
 #include "dolphin/os/OSModule.h"
 #include "types.h"
 
+typedef struct Cell {
+    struct Cell *prev;
+    struct Cell *next;
+    long size;
+    u8 pad_C[0x14];
+} Cell;
+typedef struct HeapDesc {
+    long size;
+    Cell *free;
+    Cell *allocated;
+} HeapDesc;
+
 /* dol/os/OS.c */
 void __OSFPRInit(void);
 void OSInit(void);

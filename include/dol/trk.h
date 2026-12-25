@@ -7,6 +7,11 @@
 #include "dol/trk/trk_buffer.h"
 #include "types.h"
 
+struct MWCriticalSection {
+    u32 interrupt_state;
+};
+typedef int DSIOResult;
+
 /* dol/trk/MWCriticalSection_gc.c */
 void MWInitializeCriticalSection(void *section);
 /* dol/trk/MWTrace.c */

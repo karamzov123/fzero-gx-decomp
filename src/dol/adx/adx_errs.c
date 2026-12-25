@@ -1,10 +1,10 @@
+#include "sofdec/adx_lib.h"
 #include "sofdec/svm.h"
 #include "types.h"
 #include "msl/string.h"
 
 /* ADXERR_ItoA2, from the CC0 MK Deception decomp (adx_errs.c) */
 
-typedef void (*AdxErrCallback)(void *, const char *);
 static AdxErrCallback adxerr_func = 0;
 static void *adxerr_obj = 0;
 static signed char adxerr_tmp[32];

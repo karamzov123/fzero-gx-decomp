@@ -6,11 +6,6 @@
 #include <stddef.h>
 #endif
 
-typedef struct AXFXChorusBufferUpdate {
-    u32 *left;
-    u32 *right;
-    u32 *surround;
-} AXFXChorusBufferUpdate;
 
 extern void *(*__AXFXAlloc)(u32);
 extern u32 (*__AXFXFree)(void *);

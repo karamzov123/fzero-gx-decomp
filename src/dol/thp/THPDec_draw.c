@@ -8,17 +8,7 @@
 #include "gqr.h"
 #include "thp_decoder.h"
 
-typedef struct JpegInfo {
-    u16 width;
-    u16 height;
-    u32 format;
-} JpegInfo;
 
-typedef struct JpegInfoWH {
-    u16 width;
-    u16 height;
-    u32 format;
-} JpegInfoWH;
 
 typedef struct ProfRec {
     u32 t0_start;

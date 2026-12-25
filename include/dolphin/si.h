@@ -5,6 +5,12 @@
 #include <dolphin/os/OSInterrupt.h>
 #include <dolphin/os/OSTime.h>
 
+struct SIOutput {
+    u16 buttons;
+    u8 data[6];
+    s8 status;
+};
+
 #define SI_ERROR_NO_RESPONSE 0x0008
 #define SI_ERROR_UNKNOWN 0x0040
 

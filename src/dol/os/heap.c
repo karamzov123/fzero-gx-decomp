@@ -1,3 +1,4 @@
+#include "dolphin/os/OSInternal.h"
 #include "types.h"
 #include "dolphin/os/OSError.h"
 #include "dolphin/os/OSAlloc.h"
@@ -9,21 +10,10 @@
 #define InRange(cell, arenaStart, arenaEnd) ((uintptr_t)arenaStart <= (uintptr_t)cell) && ((uintptr_t)cell < (uintptr_t)arenaEnd)
 #define OFFSET(n, a) (((uintptr_t)(n)) & ((a) - 1))
 
-typedef struct Cell {
-    struct Cell *prev;
-    struct Cell *next;
-    long size;
-    u8 pad_C[0x14];
-} Cell;
 
 #define HEADERSIZE ((sizeof(Cell) + ALIGNMENT - 1) & ~(ALIGNMENT - 1))
 #define MINOBJSIZE (HEADERSIZE + ALIGNMENT)
 
-typedef struct HeapDesc {
-    long size;
-    Cell *free;
-    Cell *allocated;
-} HeapDesc;
 
 typedef struct HeapContext {
     int currHeap;

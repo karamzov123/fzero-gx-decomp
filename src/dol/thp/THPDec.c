@@ -1,6 +1,6 @@
+#include "dol/thp.h"
 #include "thp_decoder.h"
 
-typedef THPDecoder ThpDec;
 
 const u8 jpeg_dec_zigzag_order[80] __attribute__((aligned(16))) = {
     0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5,

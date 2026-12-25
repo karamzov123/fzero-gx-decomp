@@ -57,10 +57,10 @@ struct DVDFileInfo;
 /* How avload.c reads a file: the game installs its own set over the plain DVD one. */
 typedef struct AvFileCallbacks {
     struct DVDFileInfo *(*getHandle)(void);
-    s32 (*open)(const char *path, struct DVDFileInfo *file);
+    BOOL (*open)(const char *path, struct DVDFileInfo *file);
     u32 (*getSize)(struct DVDFileInfo *file);
     s32 (*read)(struct DVDFileInfo *file, void *buffer, s32 length, s32 offset);
-    s32 (*close)(struct DVDFileInfo *file);
+    BOOL (*close)(struct DVDFileInfo *file);
     void (*release)(struct DVDFileInfo *file);
 } AvFileCallbacks;
 

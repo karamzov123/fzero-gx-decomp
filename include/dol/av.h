@@ -11,6 +11,11 @@
 #include "dol/av_model_archive.h"
 #include "types.h"
 
+typedef struct AvTextureSwap {
+    u16 key;
+    u16 value;
+} AvTextureSwap;
+
 /* dol/av/avcopy.c */
 void av_copy_init(void);
 void av_copy_memcpy_lc(u8 *dst, u8 *src, u32 nBytes);

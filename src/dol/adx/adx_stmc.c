@@ -11,7 +11,6 @@ typedef void (*SJErrorCallback)(void *object, int error);
 
 
 
-typedef struct CvFsObject CvFsObject;
 
 enum {
     ADXSTM_STATUS_STOP = 1,
@@ -23,7 +22,6 @@ enum {
     ADXSTM_NUM_OBJECTS = 40
 };
 
-typedef void (*ADXStreamEosCallback)(void *object);
 
 /* The ADX 6.14 stream: the later library's layout without its cached sector count. */
 typedef struct ADXStream {

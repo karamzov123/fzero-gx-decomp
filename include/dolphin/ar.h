@@ -3,6 +3,8 @@
 
 #include "types.h"
 
+typedef void (*ARCallback)(void);
+
 /* ARAM DMA request queue (ARQ), Dolphin SDK names. */
 #ifndef FZGX_TYPEDEF_ARQRequest
 #define FZGX_TYPEDEF_ARQRequest

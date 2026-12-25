@@ -5,6 +5,8 @@
 #include "types.h"
 #include "dolphin/types.h"
 
+typedef void (*VIRetraceCallback)(u32 retraceCount);
+
 void VIFlush(void);
 void VIWaitForRetrace(void);
 u32 VIGetRetraceCount(void);

@@ -233,29 +233,7 @@ typedef volatile u32 vu32;
 
 typedef s64 OSTime;
 
-typedef void (*DSPCallback)(void *task);
 
-typedef struct STRUCT_DSP_TASK_u1 {
-    vu32 state;
-    vu32 priority;
-    vu32 flags;
-    u16 *iram_mmem_addr;
-    u32 iram_length;
-    u32 iram_addr;
-    u16 *dram_mmem_addr;
-    u32 dram_length;
-    u32 dram_addr;
-    u16 dsp_init_vector;
-    u16 dsp_resume_vector;
-    DSPCallback init_cb;
-    DSPCallback res_cb;
-    DSPCallback done_cb;
-    DSPCallback req_cb;
-    struct STRUCT_DSP_TASK_u1 *next;
-    struct STRUCT_DSP_TASK_u1 *prev;
-    OSTime t_context;
-    OSTime t_task;
-} DSPTaskInfo_u1;
 
 
 
@@ -283,7 +261,7 @@ struct DSPTaskMessages dsp_task_messages __attribute__((aligned(8))) = {
 };
 
 
-void __DSP_boot_task(DSPTaskInfo_u1 *task) {
+void __DSP_boot_task(DSPTaskInfo *task) {
 // Hardware or OS state can change asynchronously.
     volatile u32 mail;
     while (!DSPCheckMailFromDSP())

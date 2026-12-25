@@ -1,3 +1,4 @@
+#include "rel/main_rel/stcoli_api.h"
 #include "dol/av.h"
 #include "rel/main_rel/background_api.h"
 #include "dolphin/gx/GXPriv.h"
@@ -26,10 +27,6 @@
 
 
 
-typedef struct {
-    AvModelArchive *archive;
-    u32 unused_word;
-} ColiModelSet;
 
 
 

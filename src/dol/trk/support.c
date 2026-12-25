@@ -4,7 +4,6 @@
 #include "types.h"
 #include "msl/string.h"
 
-typedef int DSIOResult;
 
 typedef enum TRKFileCommand {
     TRK_MSG_WRITE_FILE = 0xD0,

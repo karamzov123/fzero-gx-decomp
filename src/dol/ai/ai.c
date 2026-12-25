@@ -1,3 +1,4 @@
+#include "dol/ai.h"
 #include "dolphin/os/OSInternal.h"
 #include "dolphin/os/OSInterrupt.h"
 #include <types.h>
@@ -8,8 +9,6 @@
 #include <dolphin/types.h>
 #include "dolphin/hw_regs.h"
 
-typedef void (*AISCallback)(u32 count);
-typedef void (*AIDCallback)();
 
 
 void __AI_SRC_INIT(void);

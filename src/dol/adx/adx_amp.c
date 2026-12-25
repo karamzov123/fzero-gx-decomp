@@ -24,7 +24,6 @@ typedef struct ADX_AMP {
     s32 frm_no;
 } ADX_AMP;
 
-typedef ADX_AMP *ADXAMP;
 
 
 void ADXAMP_SetSfreq(ADXAMP amp, s32 sfreq) {
