@@ -10,7 +10,6 @@
 extern BOOL DVDCompareDiskID(DVDDiskID *id1, DVDDiskID *id2);
 
 
-extern BOOL DVDCompareDiskID(DVDDiskID *id1, DVDDiskID *id2);
 
 u32 dvd_fatal_func;
 

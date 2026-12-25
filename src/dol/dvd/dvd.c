@@ -74,16 +74,6 @@ DVDCommandBlock *executing;
 typedef DVDCommandBlock CommandBlock;
 
 BOOL DVDCompareDiskID(const DVDDiskID *id1, const DVDDiskID *id2);
-extern BOOL DVDLowRead(void *addr, u32 length, u32 offset, DVDLowCallback callback);
-extern BOOL DVDLowSeek(u32 offset, DVDLowCallback callback);
-extern BOOL DVDLowWaitCoverClose(DVDLowCallback callback);
-extern BOOL DVDLowReadDiskID(DVDDiskID *diskID, DVDLowCallback callback);
-extern BOOL DVDLowStopMotor(DVDLowCallback callback);
-extern BOOL DVDLowRequestError(DVDLowCallback callback);
-extern BOOL DVDLowInquiry(DVDDriveInfo *info, DVDLowCallback callback);
-extern BOOL DVDLowAudioStream(u32 subcmd, u32 length, u32 offset, DVDLowCallback callback);
-extern BOOL DVDLowRequestAudioStatus(u32 subcmd, DVDLowCallback callback);
-extern BOOL DVDLowAudioBufferConfig(BOOL enable, u32 size, DVDLowCallback callback);
 void stateReadingFST(void);
 void cbForStateReadingFST(u32 intType);
 void cbForStateError(u32 intType);

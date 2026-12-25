@@ -29,9 +29,6 @@ typedef struct ProfRec {
 } ProfRec;
 
 extern ProfRec jpeg_dec_profile_records[];
-extern u8 JpegDecReadHuffTables(THPDecoder *);
-extern u8 JpegDecReadFrameHeader(THPDecoder *);
-extern u8 JpegDecReadQuantTables(THPDecoder *);
 #ifdef __MWERKS__
 extern u8 JpegDecReadScanHeader(THPDecoder *);
 #else

@@ -160,7 +160,6 @@ f32 lg_velocity_filter_coefs[10] __attribute__((aligned(8))) = {
 };
 s32 lg_velocity_filter_fixed[11];
 
-extern u32 SIReadSteering(u32 channel, SISteeringReport *response);
 extern s32 SIResetSteeringAsync(u32 channel, void (*callback)(s32, s32));
 #ifdef __MWERKS__
 extern f64 pow(f32, f32);

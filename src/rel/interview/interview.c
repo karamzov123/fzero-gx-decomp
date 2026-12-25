@@ -237,13 +237,11 @@ static inline s32 interview_is_ticket_message_shown(void) {
 #define INTERVIEW_DEBUG_VIEW 0x80000000
 extern void frustum_set_camera(void *pos, void *rot, f32 fov, f32 aspect, f32 offsetX, f32 offsetY);
 
-extern void light_load_spec(Vec3 *spec);
 extern void GXInitLightPos(GXLightObj *lt_obj, f32 x, f32 y, f32 z);
 extern void GXInitLightDir(GXLightObj *lt_obj, f32 nx, f32 ny, f32 nz);
 extern void GXInitLightSpot(GXLightObj *lt_obj, f32 cutoff, GXSpotFn spot_func);
 extern void GXInitLightColor(GXLightObj *lt_obj, GXColor color);
 extern void GXInitLightDistAttn(GXLightObj *lt_obj, f32 ref_dist, f32 ref_br, GXDistAttnFn dist_func);
-extern void light_load_obj(GXLightObj *obj, u32 mask);
 
 /* interview.c .data in retail order, up to the strings and switch tables of interview_update_debug and interview_draw_debug */
 
