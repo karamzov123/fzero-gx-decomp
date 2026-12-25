@@ -38,7 +38,7 @@ Rules that follow:
 - **Report** matched, natural C and devices remaining, plus whatever above is still open.
 
 We do not write the port. Requirements R1-R7 are in `docs/RECOMPILATION_SCOPE.md`. The file map, whole files and data
-ownership are done; what is open is naming, readability and portability (`docs/BACKLOG.md`).
+ownership are done, and so are naming, readability and portability as far as the evidence goes (`docs/BACKLOG.md`).
 
 **Delivery.** The owner gives standing authorization to commit and publish every verified progress batch without asking
 again, through the approved `tools/fleet_integrator.py` publisher and its unchanged gates. First

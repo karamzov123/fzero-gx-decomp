@@ -3299,12 +3299,12 @@ void sound_play_reverse_and_lap_se(u32 car, u8 unused_value, CarProgress *state)
 
     if (!(flags & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE | BODY_FINISHED))) {
         if (state->is_reverse && state->reverse_changed &&
-            !(sound_is_paused) && sound_active_voice_count <= 0x2D) {
+            !sound_is_paused && sound_active_voice_count <= 0x2D) {
             SndSendCommand(SE_CALL_REVERSE);
         }
 
         if ((flags & BODY_LAP_DONE) &&
-            !(sound_is_paused) && sound_active_voice_count <= 0x2D) {
+            !sound_is_paused && sound_active_voice_count <= 0x2D) {
             SndSendCommand(SE_LAP);
         }
     }

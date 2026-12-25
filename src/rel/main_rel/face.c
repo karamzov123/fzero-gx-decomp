@@ -31,6 +31,7 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/face.h"
 #include "dol/av_model_archive.h"
+#include "game/float_constants.h"
 
 /* flags of the entries of face_entries */
 #define FACE_UNUSED_FLAG 0x40000000  /* only cleared */
@@ -686,8 +687,8 @@ static void face_draw_model(void *model, u32 id) {
             share_y = ((seed ^ *(u32 *)&racer->angular_momentum.x) & 0xFFFF) / 65536.0f;
             angle_x = k * share_x;
             angle_y = k * share_y;
-            mathutil_mtxA_rotate_x((s16)(10430.378f * angle_x) * 2);
-            mathutil_mtxA_rotate_y((s16)(10430.378f * angle_y) * 2);
+            mathutil_mtxA_rotate_x((s16)(ANGLE_PER_RADIAN * angle_x) * 2);
+            mathutil_mtxA_rotate_y((s16)(ANGLE_PER_RADIAN * angle_y) * 2);
         }
         gxutil_load_pos_nrm_mtxA();
         objput_draw_model_immediate(model);

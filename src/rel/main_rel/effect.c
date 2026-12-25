@@ -3471,15 +3471,15 @@ void effect_update_car_turbo_end(EffectObject *effect) {
     effect->pos.z += effect->vel.z;
 
     k = 512.0f / effect->scale;
-    (&effect->rot_vel.x)[0] += (s32)(k * (effect->vel.x + effect->vel.y));
-    (&effect->rot_vel.x)[1] += (s32)(k * (effect->vel.y + effect->vel.z));
-    (&effect->rot_vel.x)[2] += (s32)(k * (effect->vel.z + effect->vel.x));
-    (&effect->rot_vel.x)[0] -= (&effect->rot_vel.x)[0] >> 5;
-    (&effect->rot_vel.x)[1] -= (&effect->rot_vel.x)[1] >> 5;
-    (&effect->rot_vel.x)[2] -= (&effect->rot_vel.x)[2] >> 5;
-    effect->rot.x += (&effect->rot_vel.x)[0];
-    effect->rot.y += (&effect->rot_vel.x)[1];
-    effect->rot.z += (&effect->rot_vel.x)[2];
+    effect->rot_vel.x += (s32)(k * (effect->vel.x + effect->vel.y));
+    effect->rot_vel.y += (s32)(k * (effect->vel.y + effect->vel.z));
+    effect->rot_vel.z += (s32)(k * (effect->vel.z + effect->vel.x));
+    effect->rot_vel.x -= effect->rot_vel.x >> 5;
+    effect->rot_vel.y -= effect->rot_vel.y >> 5;
+    effect->rot_vel.z -= effect->rot_vel.z >> 5;
+    effect->rot.x += effect->rot_vel.x;
+    effect->rot.y += effect->rot_vel.y;
+    effect->rot.z += effect->rot_vel.z;
 
     if (effect->per_type_int > 20) {
         effect->per_type_int = 0;

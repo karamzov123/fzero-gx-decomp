@@ -1,4 +1,4 @@
-# Backlog: what is open, and why
+# Backlog: what stays, and why
 
 The current list of open work and the blocker of each item. History and evidence live in
 [TU_COLLAPSE.md](TU_COLLAPSE.md); this file only names what is left. Counts come from
@@ -22,7 +22,7 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
 | main_rel | `src/rel/main_rel/machine_table.c` | Typed `MachineParameterRecord` table |
 | movie_module | `src/rel/movie_module/sfd_mpv_tables.c` | Typed video time tables; a separate file by measurement (in `sfd_mpv.c` they are reached through the section base, 55 lines differ) |
 
-## Open R5–R7 items
+## R1–R7: state and rules
 
 **Current verified baseline (`uv run tools/scope_metrics.py`, 2026-12-25):**
 - **R1 (TU fidelity)**: DONE (`rel_tu_files_multi_unit: 0`, `rel_tu_files_one_unit: 212/212`, `dol_tus_one_unit: 277/277`, `noprologue: 0`).

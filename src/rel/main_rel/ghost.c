@@ -1319,7 +1319,7 @@ void ghost_update_select_menu(void) {
         hasStaff = 0;
         count = 0;
     }
-    if ((ghost_list_requested) != 0) {
+    if (ghost_list_requested != 0) {
         for (i = 0; i < 127; i++) {
             if (race_select.course == ghost_list[i].course) count++;
         }

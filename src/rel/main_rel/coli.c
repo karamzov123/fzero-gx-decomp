@@ -2771,10 +2771,10 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
     mathutil_mtxA_pop();
     {
         CourseTrackCurves *child = seg->curves;
-        BackgroundCurveKey *keys = child->keys[7];
+        BackgroundCurveKey *keys = child->keys[TRACK_POS_Y];
         if (keys != NULL) {
             first = keys[0].time;
-            span = keys[child->counts[7] - 1].time - first;
+            span = keys[child->counts[TRACK_POS_Y] - 1].time - first;
             if (search_flags & COLI_SECT_OF_MIDDLE) {
                 place = 0.5f * (local_start.x + local_end.x);
             } else if (search_flags & COLI_SECT_OF_START) {
@@ -2782,7 +2782,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
             } else {
                 place = local_end.x;
             }
-            h = bg_curve_eval(first + ((0.5f + place) * span), child->counts[7], keys);
+            h = bg_curve_eval(first + ((0.5f + place) * span), child->counts[TRACK_POS_Y], keys);
         } else {
             h = seg->pos.y;
         }
@@ -2903,7 +2903,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
         mathutil_mtxA_push();
         saved_end_y = local_end.y;
         saved_start_y = local_start.y;
-        lift = child->keys[7] != NULL ? child->keys[7]->value : seg->pos.y;
+        lift = child->keys[TRACK_POS_Y] != NULL ? child->keys[TRACK_POS_Y]->value : seg->pos.y;
         lift *= scale->y;
         mathutil_mtxA_translate_y(lift);
         local_end.y -= lift;
@@ -2920,7 +2920,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
     }
     if (seg->flags & ROAD_RIGHT_WALL) {
         CourseTrackCurves *child = seg->curves;
-        lift2 = child->keys[7] != NULL ? child->keys[7][child->counts[7] - 1].value : seg->pos.y;
+        lift2 = child->keys[TRACK_POS_Y] != NULL ? child->keys[TRACK_POS_Y][child->counts[TRACK_POS_Y] - 1].value : seg->pos.y;
         lift2 *= scale->y;
         mathutil_mtxA_translate_y(lift2);
         local_end.y -= lift2;
@@ -4995,8 +4995,8 @@ void coli_draw_open_cylinder_road(CourseTrackNode *entity, f32 *scale, f32 time)
     if (entity->child_count == 1) {
         child = entity->children;
         src = child->curves;
-        if (src->keys[1] != NULL) {
-            t = bg_curve_eval(time, src->counts[1], src->keys[1]);
+        if (src->keys[TRACK_SCALE_Y] != NULL) {
+            t = bg_curve_eval(time, src->counts[TRACK_SCALE_Y], src->keys[TRACK_SCALE_Y]);
         } else {
             t = child->scale.y;
         }
@@ -5033,14 +5033,14 @@ void coli_draw_capsule_road(CourseTrackNode *obj, Vec3 *scale, f32 t) {
     Vec3 buf[18];
 
     anim = obj->curves;
-    if (anim->keys[6] != NULL) {
-        value = bg_curve_eval(t, anim->counts[6], anim->keys[6]);
+    if (anim->keys[TRACK_POS_X] != NULL) {
+        value = bg_curve_eval(t, anim->counts[TRACK_POS_X], anim->keys[TRACK_POS_X]);
     } else {
         value = obj->pos.x;
     }
     width = PPC_FABS(value * (2.0f * scale->x));
-    if (anim->keys[1] != NULL) {
-        value = bg_curve_eval(t, anim->counts[1], anim->keys[1]);
+    if (anim->keys[TRACK_SCALE_Y] != NULL) {
+        value = bg_curve_eval(t, anim->counts[TRACK_SCALE_Y], anim->keys[TRACK_SCALE_Y]);
     } else {
         value = obj->scale.y;
     }

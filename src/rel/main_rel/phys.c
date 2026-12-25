@@ -2001,9 +2001,9 @@ void phys_copy_placements(void) {
                     mem_util_copy(&obj->pos, &story->pos, 12);
                     mem_util_copy(&obj->prev_pos, &story->pos, 12);
                     mem_util_copy(&obj->scale, &story->scale, 12);
-                    obj->rot.x = 0.017453292f * story->rot.x;
-                    obj->rot.y = 0.017453292f * story->rot.y;
-                    obj->rot.z = 0.017453292f * story->rot.z;
+                    obj->rot.x = RADIANS_PER_DEGREE * story->rot.x;
+                    obj->rot.y = RADIANS_PER_DEGREE * story->rot.y;
+                    obj->rot.z = RADIANS_PER_DEGREE * story->rot.z;
                     obj->flags |= PHYS_BY_COLIDATA;
                     counts[1]++;
                 }
@@ -2471,9 +2471,9 @@ void phys_calc_objs(PhysObj *objs, s16 count) {
             }
         }
         mathutil_mtxA_from_translate(&obj->pos);
-        mathutil_mtxA_rotate_z(10430.378f * obj->rot.z);
-        mathutil_mtxA_rotate_y(10430.378f * obj->rot.y);
-        mathutil_mtxA_rotate_x(10430.378f * obj->rot.x);
+        mathutil_mtxA_rotate_z(ANGLE_PER_RADIAN * obj->rot.z);
+        mathutil_mtxA_rotate_y(ANGLE_PER_RADIAN * obj->rot.y);
+        mathutil_mtxA_rotate_x(ANGLE_PER_RADIAN * obj->rot.x);
         mathutil_mtxA_scale(&obj->scale);
         mathutil_mtxA_to_mtx(obj->mtx);
     }
@@ -3014,9 +3014,9 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
                 reset_obj->vel.y = (rand15() % 10) / 50.0f;
                 reset_obj->vel.x = (rand15() % 10) / 50.0f;
                 reset_obj->flags &= ~PHYS_NOGRAVITY;
-                reset_obj->ang_vel.x = 0.017453292f * (rand15() % 20 + 1);
-                reset_obj->ang_vel.y = 0.017453292f * (rand15() % 20 + 1);
-                reset_obj->ang_vel.z = 0.017453292f * (rand15() % 20 + 1);
+                reset_obj->ang_vel.x = RADIANS_PER_DEGREE * (rand15() % 20 + 1);
+                reset_obj->ang_vel.y = RADIANS_PER_DEGREE * (rand15() % 20 + 1);
+                reset_obj->ang_vel.z = RADIANS_PER_DEGREE * (rand15() % 20 + 1);
             } else if ((pad_buttons[1].held.buttons >> PAD_Y) & 1) {
                 phys_reset_obj(reset_obj, (u8 *)"Favpwr");
                 reset_obj->flags |= PHYS_NOGRAVITY;
@@ -3109,9 +3109,9 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
             psvec_add(&moved->rot, &moved->ang_vel, &moved->rot);
         }
         mathutil_mtxA_from_translate(&moved->pos);
-        mathutil_mtxA_rotate_z(10430.378f * moved->rot.z);
-        mathutil_mtxA_rotate_y(10430.378f * moved->rot.y);
-        mathutil_mtxA_rotate_x(10430.378f * moved->rot.x);
+        mathutil_mtxA_rotate_z(ANGLE_PER_RADIAN * moved->rot.z);
+        mathutil_mtxA_rotate_y(ANGLE_PER_RADIAN * moved->rot.y);
+        mathutil_mtxA_rotate_x(ANGLE_PER_RADIAN * moved->rot.x);
         mathutil_mtxA_scale(&moved->scale);
         mathutil_mtxA_to_mtx(moved->mtx);
     }

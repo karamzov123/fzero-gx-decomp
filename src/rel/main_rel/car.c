@@ -6116,9 +6116,9 @@ void render_view_init(RenderView *view, u16 width, u16 height) {
     view->copy_width = width;
     view->copy_height = height;
     if (sel_half_size_views[0] != 0) {
-        view->format = 5;
+        view->format = GX_TF_RGB5A3;
     } else {
-        view->format = 6;
+        view->format = GX_TF_RGBA8;
     }
     view->clear = 1;
     if (sel_half_size_views[0] != 0) {
@@ -6127,7 +6127,7 @@ void render_view_init(RenderView *view, u16 width, u16 height) {
         view->mipmap = 0;
     }
     w = view->mipmap;
-    if ((w) != 0) {
+    if (w != 0) {
         view->texture_width = view->copy_width >> 1;
         view->texture_height = view->copy_height >> 1;
     } else {
@@ -6135,7 +6135,7 @@ void render_view_init(RenderView *view, u16 width, u16 height) {
         view->texture_height = view->copy_height;
     }
     view->z_compare = 1;
-    view->z_function = 7;
+    view->z_function = GX_ALWAYS;
     view->z_update = 0;
     view->fov_y = 55.0f;
     view->aspect = (0.93333334f * width) / height;

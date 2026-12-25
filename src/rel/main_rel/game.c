@@ -1557,7 +1557,7 @@ s32 game_update_finish_wait(void)
         game_confirm_widget.flags &= (u8)~MENU_WIDGET_OPEN;
     }
 
-    if ((sound_race_bgm_pending) != 0 && game_view_end_timer_from_goal != 0) {
+    if (sound_race_bgm_pending != 0 && game_view_end_timer_from_goal != 0) {
         if (game_race_mode == RACE_MODE_STORY) {
             sound_bgm_play(sound_streams->bgm, TRACK_MISSIONCLEAR);
         } else {

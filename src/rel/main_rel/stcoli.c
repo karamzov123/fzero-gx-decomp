@@ -109,32 +109,32 @@ void stcoli_adjust_node_ptrs(CourseTrackNode *node, intptr_t base) {
     }
 
     curves = node->curves;
-    if (curves->keys[0] != 0) {
-        curves->keys[0] = (BackgroundCurveKey *)((u8 *)curves->keys[0] + base);
+    if (curves->keys[TRACK_SCALE_X] != 0) {
+        curves->keys[TRACK_SCALE_X] = (BackgroundCurveKey *)((u8 *)curves->keys[TRACK_SCALE_X] + base);
     }
-    if (curves->keys[1] != 0) {
-        curves->keys[1] = (BackgroundCurveKey *)((u8 *)curves->keys[1] + base);
+    if (curves->keys[TRACK_SCALE_Y] != 0) {
+        curves->keys[TRACK_SCALE_Y] = (BackgroundCurveKey *)((u8 *)curves->keys[TRACK_SCALE_Y] + base);
     }
-    if (curves->keys[2] != 0) {
-        curves->keys[2] = (BackgroundCurveKey *)((u8 *)curves->keys[2] + base);
+    if (curves->keys[TRACK_SCALE_Z] != 0) {
+        curves->keys[TRACK_SCALE_Z] = (BackgroundCurveKey *)((u8 *)curves->keys[TRACK_SCALE_Z] + base);
     }
-    if (curves->keys[3] != 0) {
-        curves->keys[3] = (BackgroundCurveKey *)((u8 *)curves->keys[3] + base);
+    if (curves->keys[TRACK_ROT_X] != 0) {
+        curves->keys[TRACK_ROT_X] = (BackgroundCurveKey *)((u8 *)curves->keys[TRACK_ROT_X] + base);
     }
-    if (curves->keys[4] != 0) {
-        curves->keys[4] = (BackgroundCurveKey *)((u8 *)curves->keys[4] + base);
+    if (curves->keys[TRACK_ROT_Y] != 0) {
+        curves->keys[TRACK_ROT_Y] = (BackgroundCurveKey *)((u8 *)curves->keys[TRACK_ROT_Y] + base);
     }
-    if (curves->keys[5] != 0) {
-        curves->keys[5] = (BackgroundCurveKey *)((u8 *)curves->keys[5] + base);
+    if (curves->keys[TRACK_ROT_Z] != 0) {
+        curves->keys[TRACK_ROT_Z] = (BackgroundCurveKey *)((u8 *)curves->keys[TRACK_ROT_Z] + base);
     }
-    if (curves->keys[6] != 0) {
-        curves->keys[6] = (BackgroundCurveKey *)((u8 *)curves->keys[6] + base);
+    if (curves->keys[TRACK_POS_X] != 0) {
+        curves->keys[TRACK_POS_X] = (BackgroundCurveKey *)((u8 *)curves->keys[TRACK_POS_X] + base);
     }
-    if (curves->keys[7] != 0) {
-        curves->keys[7] = (BackgroundCurveKey *)((u8 *)curves->keys[7] + base);
+    if (curves->keys[TRACK_POS_Y] != 0) {
+        curves->keys[TRACK_POS_Y] = (BackgroundCurveKey *)((u8 *)curves->keys[TRACK_POS_Y] + base);
     }
-    if (curves->keys[8] != 0) {
-        curves->keys[8] = (BackgroundCurveKey *)((u8 *)curves->keys[8] + base);
+    if (curves->keys[TRACK_POS_Z] != 0) {
+        curves->keys[TRACK_POS_Z] = (BackgroundCurveKey *)((u8 *)curves->keys[TRACK_POS_Z] + base);
     }
 
     if (node->child_count > 0) {

@@ -2809,7 +2809,7 @@ void car_phys_apply_angular_momentum(CarBody *body, Vec3 *src, f32 bias)
     v.z /= body->inertia_z;
     len = vec3_len((Vec3 *)&v);
 
-    mathutil_quat_from_axis_angle(&v, (Vec3 *)&v, 10430.378f * len);
+    mathutil_quat_from_axis_angle(&v, (Vec3 *)&v, ANGLE_PER_RADIAN * len);
     mathutil_mtxA_push();
     mathutil_mtxA_from_quat(&v);
     mathutil_mtxA_to_mtx(mtx.m);
@@ -3152,9 +3152,9 @@ void car_phys_calc_draw_mtx(CarBody *body)
     LC[11] = 0.0f;
     mathutil_mtxA_to_mtx(body->body_mtx);
     car_phys_calc_tilt_mtx(body);
-    mathutil_mtxA_rotate_z(10430.378f * (body->wreck_angular_momentum_sum.z / body->inertia_z));
-    mathutil_mtxA_rotate_y(10430.378f * (body->wreck_angular_momentum_sum.y / body->inertia_y));
-    mathutil_mtxA_rotate_x(10430.378f * (body->wreck_angular_momentum_sum.x / body->inertia_x));
+    mathutil_mtxA_rotate_z(ANGLE_PER_RADIAN * (body->wreck_angular_momentum_sum.z / body->inertia_z));
+    mathutil_mtxA_rotate_y(ANGLE_PER_RADIAN * (body->wreck_angular_momentum_sum.y / body->inertia_y));
+    mathutil_mtxA_rotate_x(ANGLE_PER_RADIAN * (body->wreck_angular_momentum_sum.x / body->inertia_x));
     mathutil_mtxA_push();
     if (body->flags2 & BODY2_WRECK_TUMBLES) {
         mathutil_mtxA_from_mtx(body->mtx);
@@ -3168,7 +3168,7 @@ void car_phys_calc_draw_mtx(CarBody *body)
         speed = vec3_len(&body->momentum) / body->mass / 4.62962962962963;
         scale = body->slide_yaw_scale / 15.0f;
         body->slide_roll_angle = ANGLE_PER_DEGREE * (scale * (-5.0f * body->slide_roll * speed));
-        angle = (s16)(10430.378f * (speed * (4.5f * (body->angular_momentum.y / body->inertia_y))));
+        angle = (s16)(ANGLE_PER_RADIAN * (speed * (4.5f * (body->angular_momentum.y / body->inertia_y))));
         angle += body->slide_roll_angle;
         grip = 1.0f - PPC_ABS(angle) / 3640.0f;
         if (grip < 0.0f) {
@@ -3186,8 +3186,8 @@ void car_phys_calc_draw_mtx(CarBody *body)
         } else if (a < -0.5f) {
             a = -0.5f;
         }
-        mathutil_mtxA_rotate_x(10430.378f * pitch);
-        angle += (s16)(10430.378f * -a);
+        mathutil_mtxA_rotate_x(ANGLE_PER_RADIAN * pitch);
+        angle += (s16)(ANGLE_PER_RADIAN * -a);
         if (angle > 0x238E) {
             angle = 0x238E;
         } else if (angle < -0x238E) {
@@ -3213,8 +3213,8 @@ void car_phys_calc_draw_mtx(CarBody *body)
     amp = 6e-5f * body->drag;
     hash = FLOAT_BITS(body->momentum.z) ^ (FLOAT_BITS(body->momentum.x) ^ FLOAT_BITS(body->momentum.y));
     t = amp * ((u16)(hash ^ FLOAT_BITS(body->angular_momentum.x)) / 65536.0f);
-    mathutil_mtxA_rotate_z(10430.378f * (amp * ((u16)(hash ^ FLOAT_BITS(body->angular_momentum.y)) / 65536.0f)));
-    mathutil_mtxA_rotate_x(10430.378f * t);
+    mathutil_mtxA_rotate_z(ANGLE_PER_RADIAN * (amp * ((u16)(hash ^ FLOAT_BITS(body->angular_momentum.y)) / 65536.0f)));
+    mathutil_mtxA_rotate_x(ANGLE_PER_RADIAN * t);
     if (body->flags & BODY_BOOSTING) {
         f32 w = body->tilt_impulse_z;
         if (w < 0.0f) {

@@ -1041,7 +1041,7 @@ void sel_mode_main(void) {
     if (sel_is_input_blocked()) {
         return;
     }
-    if ((sel_next_screen) != -1) {
+    if (sel_next_screen != -1) {
         v = sel_next_screen;
         sel_next_screen = -1;
         mode_next_submode = v;
@@ -2006,10 +2006,10 @@ void sel_machine_main(void) {
     if (sel_is_input_blocked()) {
         return;
     }
-    if ((sel_next_screen) != -1) {
+    if (sel_next_screen != -1) {
         mode_next_submode = sel_next_screen;
         sel_next_screen = -1;
-        if ((sel_changes_car_map) != -1) {
+        if (sel_changes_car_map != -1) {
             sel_changes_car_map = -1;
             sels_use_normal_car_map = !sels_use_normal_car_map;
         }
@@ -2062,7 +2062,7 @@ void sel_machine_main(void) {
                 }
             }
         }
-        if ((sel_next_screen) != -1) {
+        if (sel_next_screen != -1) {
             return;
         }
     }
@@ -2214,7 +2214,7 @@ void sel_start_your_engine_main(void) {
 void sel_start_your_engine_exit(void) {
     sel_wait_for_loads();
     bitmap_free(IMAGE_GROUP_GRA);
-    if ((sel_disp_event) != -1) {
+    if (sel_disp_event != -1) {
         event_set_manager(sel_draw_event_manager);
         event_remove(sel_disp_event);
         sel_disp_event = -1;
@@ -2290,7 +2290,7 @@ void sel_record_main(void) {
 }
 
 void sel_record_exit(void) {
-    if ((sel_disp_event) != -1) {
+    if (sel_disp_event != -1) {
         event_set_manager(sel_draw_event_manager);
         event_remove(sel_disp_event);
         sel_disp_event = -1;
@@ -2470,7 +2470,7 @@ void sel_com_main(void) {
 }
 
 void sel_com_exit(void) {
-    if ((sel_disp_event) != -1) {
+    if (sel_disp_event != -1) {
         event_set_manager(sel_draw_event_manager);
         event_remove(sel_disp_event);
         sel_disp_event = -1;
@@ -2977,7 +2977,7 @@ void sel_config_main(void) {
     if (sel_is_input_blocked()) {
         return;
     }
-    if ((sel_next_screen) != -1) {
+    if (sel_next_screen != -1) {
         s32 v = sel_next_screen;
 
         sel_next_screen = -1;
@@ -3228,7 +3228,7 @@ void sel_magcard_main(void) {
 }
 
 void sel_magcard_exit(void) {
-    if ((sel_disp_event) != -1) {
+    if (sel_disp_event != -1) {
         event_set_manager(sel_draw_event_manager);
         event_remove(sel_disp_event);
         sel_disp_event = -1;
@@ -3385,7 +3385,7 @@ void sel_magcard_data_main(void) {
     if (sel_is_input_blocked()) {
         return;
     }
-    if ((sel_next_screen) != -1) {
+    if (sel_next_screen != -1) {
         s32 v = sel_next_screen;
 
         sel_next_screen = -1;
@@ -3605,7 +3605,7 @@ void sel_mag_name_input_main(void) {
     }
 
     if (is_blocked == 0) {
-        if ((sel_next_screen) != -1) {
+        if (sel_next_screen != -1) {
             s32 next_screen = sel_next_screen;
             sel_next_screen = -1;
             mode_next_submode = next_screen;
@@ -3627,7 +3627,7 @@ void sel_mag_name_input_main(void) {
 
 void sel_mag_name_input_exit(void) {
     name_entry_exit();
-    if ((sel_disp_event) != -1) {
+    if (sel_disp_event != -1) {
         event_set_manager(sel_draw_event_manager);
         event_remove(sel_disp_event);
         sel_disp_event = -1;
@@ -3655,7 +3655,7 @@ void sel_challenger_standby_main(void) {
     }
 
     if (!sel_is_input_blocked()) {
-        if ((sel_next_screen) != -1) {
+        if (sel_next_screen != -1) {
             s16 value = sel_next_screen;
             sel_next_screen = -1;
             mode_next_submode = value;
@@ -3702,7 +3702,7 @@ u8 sel_is_challenger_standby_done(void) {
 }
 
 void sel_challenger_standby_exit(void) {
-    if ((sel_disp_event) != -1) {
+    if (sel_disp_event != -1) {
         event_set_manager(sel_draw_event_manager);
         event_remove(sel_disp_event);
         sel_disp_event = -1;
@@ -3757,7 +3757,7 @@ void sel_challenger_wait_main(void) {
 
 void sel_challenger_wait_exit(void) {
     bitmap_free(IMAGE_GROUP_ADVAC);
-    if ((sel_disp_event) != -1) {
+    if (sel_disp_event != -1) {
         event_set_manager(sel_draw_event_manager);
         event_remove(sel_disp_event);
         sel_disp_event = -1;
@@ -3808,7 +3808,7 @@ void sel_caution_main(void) {
 }
 
 void sel_caution_exit(void) {
-    if ((sel_disp_event) != -1) {
+    if (sel_disp_event != -1) {
         event_set_manager(sel_draw_event_manager);
         event_remove(sel_disp_event);
         sel_disp_event = -1;
@@ -3854,7 +3854,7 @@ void sel_card_all_main(void) {
         fade_is_active();
     }
     if (!sel_is_input_blocked()) {
-        if ((sel_next_screen) != -1) {
+        if (sel_next_screen != -1) {
             s32 value = sel_next_screen;
             sel_next_screen = -1;
             mode_next_submode = value;
@@ -5210,7 +5210,7 @@ u8 sel_is_game_data_load_started(void) {
 void memcard_load_calc(void *context) {
     MemcardRequest request;
     if (memcard_get_busy_slots() != 0) return;
-    if ((memcard_enabled) != 0 && memcard_is_card_inserted(1) != 0) {
+    if (memcard_enabled != 0 && memcard_is_card_inserted(1) != 0) {
         if (BIT_TEST_MSB(sel_memcard_load_flags, 4)) return;
         if (BIT_TEST_MSB(sel_memcard_load_flags, 5)) return;
         if ((s32)sel_memcard_load_flags == 0) {
@@ -5388,7 +5388,7 @@ void sel_singlecheck_main(void) {
 }
 
 void sel_singlecheck_exit(void) {
-    if ((sel_disp_event) != -1) {
+    if (sel_disp_event != -1) {
         event_set_manager(sel_draw_event_manager);
         event_remove(sel_disp_event);
         sel_disp_event = -1;

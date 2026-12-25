@@ -1306,7 +1306,7 @@ void live_camera_init(LiveCamera *camera, s32 car_index, u32 use_table, f32 asp)
         camera->mode = LIVE_MODE_AUTO;
         live_camera_bgm_wanted = 42;
         sound_bgm_sequence_started = 0;
-        if ((live_camera_bgm_playing) != 42) {
+        if (live_camera_bgm_playing != 42) {
             live_camera_bgm_playing = 42;
         }
         sound_bgm_play(sound_streams->bgm, TRACK_ADV_GC);
