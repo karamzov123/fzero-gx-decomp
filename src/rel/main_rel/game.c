@@ -3550,10 +3550,10 @@ static void game_goal_flag(CarBody *racer)
 
 void game_update_racer(CarBody *racer) {
     s8 idx;
-    s32 a;
-    s32 b;
+    s32 port_rumbles;
+    s32 rumble_enabled;
 #if VERSION != VERSION_JPN
-    s32 c;
+    s32 rumbles_now;
 #endif
     ForceEffectCarState status;
 
@@ -3562,22 +3562,22 @@ void game_update_racer(CarBody *racer) {
         status.flags = 0;
         status.engine_wave_index = racer->kind % 5;
         status.local_momentum_y = 0.0f;
-        a = (racer->flags & BODY_RUNNING) &&
+        port_rumbles = (racer->flags & BODY_RUNNING) &&
             !(game_rumble_off_port_mask & (1 << idx));
-        b = 0;
-        if (a) {
+        rumble_enabled = 0;
+        if (port_rumbles) {
             /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if ((BIT_TEST(memcard_game_data.rumble_mask, racer->port))) {
-                b = 1;
+                rumble_enabled = 1;
             }
         }
 #if VERSION != VERSION_JPN
-        c = 0;
-        if (b && game_submode != SMD_GAME_RACE_RESULT) {
-            c = 1;
+        rumbles_now = 0;
+        if (rumble_enabled && game_submode != SMD_GAME_RACE_RESULT) {
+            rumbles_now = 1;
         }
 #endif
-        if (VERSION_SELECT(c, c, b)) {
+        if (VERSION_SELECT(rumbles_now, rumbles_now, rumble_enabled)) {
             if (racer->flags & BODY_START_HOLD) {
                 status.flags |= FORCE_CAR_FULL_ENGINE;
             } else {
@@ -3647,23 +3647,23 @@ void game_update_racer(CarBody *racer) {
             CarProgress *info = racer->progress;
             if (!(racer->flags & (BODY_CPU | BODY_RETIRED)) && (game_race_state.flags & RACE_FLAG_TIME_LIMIT)) {
                 u32 n = car_get_time_extension_gate_count(racer->index);
-                u32 q;
+                u32 loop;
                 u32 rem;
                 RaceState *sub = &game_race_state;
                 if (sub->time_extension_gate_count < n) {
-                    s32 v;
-                    q = n >> 2;
+                    s32 extension;
+                    loop = n >> 2;
                     rem = n & 3;
-                    if (q >= sub->time_limit_laps) {
-                        q = sub->time_limit_laps - 1;
+                    if (loop >= sub->time_limit_laps) {
+                        loop = sub->time_limit_laps - 1;
                     }
-                    v = game_race_state.time_limit_table[rem + 1] - game_race_state.time_extension_decrease * q * 60;
-                    if (v < 0) {
-                        v = 0;
+                    extension = game_race_state.time_limit_table[rem + 1] - game_race_state.time_extension_decrease * loop * 60;
+                    if (extension < 0) {
+                        extension = 0;
                     }
-                    if (v != 0) {
+                    if (extension != 0) {
                         sub->time_extension_gate_count = n;
-                        game_race_state.time_limit_frames += v;
+                        game_race_state.time_limit_frames += extension;
                         if (racer->camera_slot != -1) {
                             game_result_show_time_extension(racer->camera_slot, game_main_event_manager);
                         }
@@ -3690,10 +3690,10 @@ void game_update_racer(CarBody *racer) {
         if (racer->port != -1 && game_race_state.mode == RACE_MODE_GRAND_PRIX) {
             u8 k = racer->destroy_count / 5;
             if (!(game_race_state.flags & RACE_FLAG_IS_REPLAY) && game_race_state.destroy_bonus_stocks == 0) {
-                u8 d = k - game_race_state.destroy_bonus_stocks;
+                u8 stocks_won = k - game_race_state.destroy_bonus_stocks;
                 game_race_state.destroy_bonus_stocks = k;
-                game_race_state.machine_stock += d;
-                if (d) {
+                game_race_state.machine_stock += stocks_won;
+                if (stocks_won) {
                     sound_se_play(SE_BONUS_GAINED);
                 }
             }

@@ -1531,27 +1531,27 @@ s32 car_phys_calc_course_push(CarBody *body)
     Vec3 sum0;
     Vec3 sum1;
     u32 mask;
-    u32 *mp;
-    u32 v;
+    u32 *row_mask;
+    u32 wall_sides;
     s32 hit;
     s32 k;
-    s32 a;
-    s32 b;
+    s32 nearest_sect;
+    s32 followed_sect;
     s32 i;
     s32 j;
     s32 found;
     f32 len1;
     f32 len0;
-    s32 id;
-    BodyPoint *c;
+    s32 sect;
+    BodyPoint *nearest_point;
     TrackResult *result;
     u32 flags;
     CarCorner *corner;
     TrackQuery *pair;
     BodyPoint *point;
-    s32 ok;
+    s32 pushed;
     SceneWork *scene;
-    BodyPoint *cc;
+    BodyPoint *body_point;
     f32 dist;
     u32 *refs[4][4];
     f32 best;
@@ -1562,10 +1562,10 @@ s32 car_phys_calc_course_push(CarBody *body)
         mask |= COLI_AIR_OBJECTS | COLI_CRASH_IN_VIEW | COLI_CRASH | COLI_OUT_OF_COURSE;
     }
     hit = car_phys_sweep_center(body, &body->body_points[0].sweep_start, NULL, mask, &center_push, &swept_center);
-    a = car_get_nearest_sect(body->index);
-    b = car_get_followed_sect(body->index);
+    nearest_sect = car_get_nearest_sect(body->index);
+    followed_sect = car_get_followed_sect(body->index);
     flags = COLI_ROADSIDE | COLI_SECT_GIVEN | COLI_WALLS | COLI_ROAD;
-    if (a < 0 || a == b) {
+    if (nearest_sect < 0 || nearest_sect == followed_sect) {
         flags |= COLI_ROAD_FROM_BEHIND;
     }
     switch (stage_get_course_id()) {
@@ -1575,25 +1575,25 @@ s32 car_phys_calc_course_push(CarBody *body)
         }
         break;
     case COURSE_SPLIT_OVAL:
-        id = *body->progress->sects;
-        if (id >= 0x62 && id <= 0x77) {
+        sect = *body->progress->sects;
+        if (sect >= 0x62 && sect <= 0x77) {
             flags |= 0x80000000 >> body->branch;
         }
         break;
     case COURSE_LOOP_CROSS:
-        id = *body->progress->sects;
-        if ((id >= 0x22 && id <= 0x24) || (id >= 0x2D && id <= 0x2F)) {
+        sect = *body->progress->sects;
+        if ((sect >= 0x22 && sect <= 0x24) || (sect >= 0x2D && sect <= 0x2F)) {
             flags |= 0x80000000 >> body->branch;
         }
         break;
     case COURSE_SLIM_LINE_SLITS:
-        id = *body->progress->sects;
-        if ((id >= 0x77 && id <= 0x8E) || (id >= 0xAA && id <= 0xC4)) {
+        sect = *body->progress->sects;
+        if ((sect >= 0x77 && sect <= 0x8E) || (sect >= 0xAA && sect <= 0xC4)) {
             flags |= 0x80000000 >> body->branch;
         }
         break;
     }
-    mp = masks;
+    row_mask = masks;
     masks[0] = 0;
     masks[1] = 0;
     masks[2] = 0;
@@ -1668,18 +1668,18 @@ s32 car_phys_calc_course_push(CarBody *body)
             }
         }
     }
-    v = 0;
+    wall_sides = 0;
     for (i = 0; i < 4; i++) {
         if (BIT_TEST_MSB(masks[0], i)) {
-            v |= *refs[i][0];
+            wall_sides |= *refs[i][0];
         }
     }
-    v &= 0xC000;
-    if (v == 0xC000) {
-        v = 0;
+    wall_sides &= 0xC000;
+    if (wall_sides == 0xC000) {
+        wall_sides = 0;
     }
     for (i = 0; i < 4; i++) {
-        body->track_queries[i]->prev->wall_side_flags = v;
+        body->track_queries[i]->prev->wall_side_flags = wall_sides;
     }
     for (i = 0; i < 4; i++) {
         psvec_add(&vecs[i][0], &vecs[i][2], &body->body_points[i].push);
@@ -1690,7 +1690,7 @@ s32 car_phys_calc_course_push(CarBody *body)
         mathutil_mtxA_push();
         mathutil_mtxA_rigid_invert();
         /* retail steps the vecs column (i) after mp, apart from the lo/hi row (j) */
-        for (j = 0, i = 0; j < 3; j++, mp++, i++) {
+        for (j = 0, i = 0; j < 3; j++, row_mask++, i++) {
             lo[j].x = 0.0f;
             hi[j].x = 0.0f;
             lo[j].y = 0.0f;
@@ -1701,7 +1701,7 @@ s32 car_phys_calc_course_push(CarBody *body)
                 car_phys_add_bounds(&center_push, &lo[j], &hi[j]);
             }
             for (k = 0; k < 4; k++) {
-                if (BIT_TEST_MSB(*mp, k)) {
+                if (BIT_TEST_MSB(*row_mask, k)) {
                     car_phys_add_bounds(&vecs[k][i], &lo[j], &hi[j]);
                 }
             }
@@ -1718,31 +1718,31 @@ s32 car_phys_calc_course_push(CarBody *body)
     if (hit) {
         psvec_sub(&swept_center, &body->course_push, &game_scene_work->scratchVec);
         scene = game_scene_work;
-        cc = body->body_points;
-        for (i = 0; i < 4; i++, cc++) {
-            dist = mathutil_vec_distance_sq(&scene->scratchVec, &cc->world_pos);
+        body_point = body->body_points;
+        for (i = 0; i < 4; i++, body_point++) {
+            dist = mathutil_vec_distance_sq(&scene->scratchVec, &body_point->world_pos);
             if (i == 0 || best > dist) {
                 nearest = i;
                 best = dist;
             }
         }
-        c = &body->body_points[nearest];
-        if (c->push.x == 0.0f && c->push.y == 0.0f && c->push.z == 0.0f) {
-            c->push = center_push;
+        nearest_point = &body->body_points[nearest];
+        if (nearest_point->push.x == 0.0f && nearest_point->push.y == 0.0f && nearest_point->push.z == 0.0f) {
+            nearest_point->push = center_push;
         }
     }
     if (masks[3]) {
         body->surface_flags |= SURFACE_LAVA;
         body->flags2 |= BODY2_TOUCHED_LAVA;
     }
-    ok = hit || (masks[0] && (hi[0].x != 0.0f || hi[0].y != 0.0f || hi[0].z != 0.0f || lo[0].x != 0.0f ||
+    pushed = hit || (masks[0] && (hi[0].x != 0.0f || hi[0].y != 0.0f || hi[0].z != 0.0f || lo[0].x != 0.0f ||
                               lo[0].y != 0.0f || lo[0].z != 0.0f));
-    if (!ok) {
+    if (!pushed) {
         return 0;
     }
-    ok = masks[1] && (hi[1].x != 0.0f || hi[1].y != 0.0f || hi[1].z != 0.0f || lo[1].x != 0.0f ||
+    pushed = masks[1] && (hi[1].x != 0.0f || hi[1].y != 0.0f || hi[1].z != 0.0f || lo[1].x != 0.0f ||
                       lo[1].y != 0.0f || lo[1].z != 0.0f);
-    if (!ok) {
+    if (!pushed) {
         return 1;
     }
     psvec_add(&hi[0], &lo[0], &sum0);
@@ -3857,30 +3857,30 @@ static inline f32 away_from_zero(f32 t, f32 min) {
 }
 
 void car_phys_apply_start_shake(CarBody *self) {
-    u32 h;
-    u32 a, b;
-    f32 fb, fa;
+    u32 hash;
+    u32 random_x, random_z;
+    f32 z_offset, x_share;
     Vec3 push;
-    Vec3 v;
-    Vec3 r;
-    Vec3 w;
+    Vec3 arm;
+    Vec3 torque;
+    Vec3 local_push;
 
-    a = FLOAT_BITS(self->pos.x) ^ FLOAT_BITS(self->pos.y);
-    h = FLOAT_BITS(self->pos.z) ^ a;
-    h = h ^ FLOAT_BITS(self->engine_speed);
-    a = (h ^ FLOAT_BITS(self->angular_momentum.x)) & 0xFFFF;
-    b = (h ^ FLOAT_BITS(self->angular_momentum.y)) & 0xFFFF;
-    fa = (2.0f * (a / 65536.0f)) - 1.0f;
-    fb = 0.5f + (1.5f * (b / 65536.0f));
-    v.x = away_from_zero(fa, 0.5f);
+    random_x = FLOAT_BITS(self->pos.x) ^ FLOAT_BITS(self->pos.y);
+    hash = FLOAT_BITS(self->pos.z) ^ random_x;
+    hash = hash ^ FLOAT_BITS(self->engine_speed);
+    random_x = (hash ^ FLOAT_BITS(self->angular_momentum.x)) & 0xFFFF;
+    random_z = (hash ^ FLOAT_BITS(self->angular_momentum.y)) & 0xFFFF;
+    x_share = (2.0f * (random_x / 65536.0f)) - 1.0f;
+    z_offset = 0.5f + (1.5f * (random_z / 65536.0f));
+    arm.x = away_from_zero(x_share, 0.5f);
     push.x = 0.0f;
     push.y = 0.016203703703703703 * self->mass;
     push.z = 0.0f;
-    v.y = 0.0f;
-    v.z = fb;
-    mathutil_mtxA_rigid_inv_tf_vec(&push, &w);
-    mathutil_vec_cross_prod(&v, &w, &r);
-    psvec_add(&self->angular_momentum.x, &r.x, &self->angular_momentum.x);
+    arm.y = 0.0f;
+    arm.z = z_offset;
+    mathutil_mtxA_rigid_inv_tf_vec(&push, &local_push);
+    mathutil_vec_cross_prod(&arm, &local_push, &torque);
+    psvec_add(&self->angular_momentum.x, &torque.x, &self->angular_momentum.x);
 }
 /* fzgx:end car_phys_apply_start_shake */
 

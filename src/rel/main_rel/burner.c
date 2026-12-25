@@ -519,7 +519,7 @@ static inline void burner_limit_max(f32 *v, f32 hi) {
 void burner_flame_draw_node(OrdTblNode *node) {
     BurnerObj *burner = ((BurnerNode *)node)->burner;
     s16 ang;
-    AvModel *em;
+    AvModel *trail_model;
     CarBody *owner = burner->owner;
     s32 i;
     Vec3 pos;
@@ -529,7 +529,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
     f32 size;
     f32 bright;
     f32 strength;
-    f32 sz;
+    f32 sprite_size;
     f32 t;
     f32 fade;
     f32 pers_tan;
@@ -587,28 +587,28 @@ void burner_flame_draw_node(OrdTblNode *node) {
         mathutil_mtxA_from_mtxB();
         mathutil_mtxA_mult_right(burner->mtx);
         mathutil_mtxA_translate(&burner->pos);
-        sz = size * ((0.8f + 1.6000001f / burner->strength) * fade);
+        sprite_size = size * ((0.8f + 1.6000001f / burner->strength) * fade);
         if (owner->kind == CAR_FSTING) {
-            sz *= 0.6f;
+            sprite_size *= 0.6f;
         }
-        if (test_sphere_in_frustum(&emit->center, sz)) {
-            BgSprite p;
-            Vec3 c;
+        if (test_sphere_in_frustum(&emit->center, sprite_size)) {
+            BgSprite sprite;
+            Vec3 scaled_color;
             gx_cache_load_tex_obj(emit->textureObjects, GX_TEXMAP0);
-            p.flags = 0;
-            p.pos = emit->center;
-            p.size = 0.70710677f * sz;
-            p.rotZ = burner->angle;
+            sprite.flags = 0;
+            sprite.pos = emit->center;
+            sprite.size = 0.70710677f * sprite_size;
+            sprite.rotZ = burner->angle;
             t = burner->strength - 1.0f;
             burner_limit_max(&t, 1.0f);
-            c.x = bright * (color.x * t);
-            c.y = bright * (color.y * t);
-            c.z = bright * (color.z * t);
-            p.color.r = __OSf32tou8(c.x);
-            p.color.g = __OSf32tou8(c.y);
-            p.color.b = __OSf32tou8(c.z);
-            p.color.a = 255;
-            bg_draw_sprite(&p);
+            scaled_color.x = bright * (color.x * t);
+            scaled_color.y = bright * (color.y * t);
+            scaled_color.z = bright * (color.z * t);
+            sprite.color.r = __OSf32tou8(scaled_color.x);
+            sprite.color.g = __OSf32tou8(scaled_color.y);
+            sprite.color.b = __OSf32tou8(scaled_color.z);
+            sprite.color.a = 255;
+            bg_draw_sprite(&sprite);
         }
     }
 
@@ -616,73 +616,73 @@ void burner_flame_draw_node(OrdTblNode *node) {
         emit = effect_models->entries[EFFECT_MODEL_14].model;
         mathutil_mtxA_from_mtxB_translate(&burner->worldPos);
         mathutil_mtxA_set_3x3_identity();
-        sz = (1.7f * fade) * size;
+        sprite_size = (1.7f * fade) * size;
         if (owner->kind == CAR_FSTING) {
-            sz *= 0.6f;
+            sprite_size *= 0.6f;
         }
-        if (test_sphere_in_frustum(&emit->center, sz)) {
-            BgSprite p;
-            Vec3 c;
+        if (test_sphere_in_frustum(&emit->center, sprite_size)) {
+            BgSprite sprite;
+            Vec3 scaled_color;
             z = LC_MTX[11];
             psvec_set(&pos, z, LC_MTX[7], LC_MTX[3]);
             burner_pull_to_camera(z, 1.7f);
             gx_cache_load_tex_obj(emit->textureObjects, GX_TEXMAP0);
-            p.flags = 0;
-            p.pos = emit->center;
-            p.size = 0.70710677f * sz;
-            p.rotZ = 0;
+            sprite.flags = 0;
+            sprite.pos = emit->center;
+            sprite.size = 0.70710677f * sprite_size;
+            sprite.rotZ = 0;
             t = burner->strength;
             burner_limit_max(&t, 1.0f);
             t = t * (0.5f * (1.0f + fwd.z));
-            c.x = bright * (color.x * t);
-            c.y = bright * (color.y * t);
-            c.z = bright * (color.z * t);
-            p.color.r = __OSf32tou8(c.x);
-            p.color.g = __OSf32tou8(c.y);
-            p.color.b = __OSf32tou8(c.z);
-            p.color.a = 255;
-            bg_draw_sprite(&p);
+            scaled_color.x = bright * (color.x * t);
+            scaled_color.y = bright * (color.y * t);
+            scaled_color.z = bright * (color.z * t);
+            sprite.color.r = __OSf32tou8(scaled_color.x);
+            sprite.color.g = __OSf32tou8(scaled_color.y);
+            sprite.color.b = __OSf32tou8(scaled_color.z);
+            sprite.color.a = 255;
+            bg_draw_sprite(&sprite);
         }
     }
 
     if (fwd.z > 0.0f) {
         strength = burner->strength;
         if (strength > 1.2f) {
-            f32 ex = strength - 1.2f;
+            f32 excess = strength - 1.2f;
             emit = effect_models->entries[EFFECT_MODEL_23].model;
             mathutil_mtxA_from_mtxB_translate(&burner->worldPos);
         mathutil_mtxA_set_3x3_identity();
-            sz = 0.24f + 0.64f * fwd.z;
+            sprite_size = 0.24f + 0.64f * fwd.z;
             psvec_set(&pos, LC_MTX[11], LC_MTX[7], LC_MTX[3]);
             if (pos.z < 0.0f) {
-                sz = pers_tan * (sz * (-0.2f * pos.z));
-                if (test_sphere_in_frustum(&emit->center, sz)) {
-                    BgSprite p;
-                    Vec3 c;
+                sprite_size = pers_tan * (sprite_size * (-0.2f * pos.z));
+                if (test_sphere_in_frustum(&emit->center, sprite_size)) {
+                    BgSprite sprite;
+                    Vec3 scaled_color;
                     z = pos.z;
                     burner_pull_to_camera(z, 2.0f);
                     gx_cache_load_tex_obj(emit->textureObjects, GX_TEXMAP0);
-                    p.flags = 0;
-                    p.pos = emit->center;
-                    p.size = 0.70710677f * sz;
-                    t = (2.0f * ex) / (-0.2f * pos.z);
+                    sprite.flags = 0;
+                    sprite.pos = emit->center;
+                    sprite.size = 0.70710677f * sprite_size;
+                    t = (2.0f * excess) / (-0.2f * pos.z);
                     burner_limit_max(&t, 0.5f);
                     t *= fwd.z;
                     t = t * (0.5f + 0.5f * (burner->frame & 1));
-                    c.x = bright * (color.x * t);
-                    c.y = bright * (color.y * t);
-                    c.z = bright * (color.z * t);
-                    p.color.r = __OSf32tou8(c.x);
-                    p.color.g = __OSf32tou8(c.y);
-                    p.color.b = __OSf32tou8(c.z);
-                    p.color.a = 255;
+                    scaled_color.x = bright * (color.x * t);
+                    scaled_color.y = bright * (color.y * t);
+                    scaled_color.z = bright * (color.z * t);
+                    sprite.color.r = __OSf32tou8(scaled_color.x);
+                    sprite.color.g = __OSf32tou8(scaled_color.y);
+                    sprite.color.b = __OSf32tou8(scaled_color.z);
+                    sprite.color.a = 255;
                     mathutil_mtxA_scale_xyz(1.0f, 0.6f, 1.0f);
                     psvec_set(&pos, LC_MTX[11], LC_MTX[7], LC_MTX[3]);
-                    p.rotZ = (32768.0f * pos.x + 24576.0f * pos.y) / pos.z;
-                    bg_draw_sprite(&p);
-                    p.rotZ = (s16)((53248.0f * pos.x + 40960.0f * pos.y) / pos.z) + 0x6000;
-                    p.size *= 0.75f;
-                    bg_draw_sprite(&p);
+                    sprite.rotZ = (32768.0f * pos.x + 24576.0f * pos.y) / pos.z;
+                    bg_draw_sprite(&sprite);
+                    sprite.rotZ = (s16)((53248.0f * pos.x + 40960.0f * pos.y) / pos.z) + 0x6000;
+                    sprite.size *= 0.75f;
+                    bg_draw_sprite(&sprite);
                 }
             }
         }
@@ -690,83 +690,83 @@ void burner_flame_draw_node(OrdTblNode *node) {
 
     {
         BgSprite buf[21];
-        f32 fa;
+        f32 apparent_length;
         f32 edge;
-        f32 g;
+        f32 glow;
 
         memset(buf, 0, 0x1e1);
         mathutil_mtxA_from_mtxB();
         mathutil_mtxA_tf_point(&burner->worldPos, &pos);
         edge = 1.0 - PPC_FABS(mathutil_vec_cos_between(&pos, &fwd));
-        fa = 0.11313709f * (10.0f + 80.0f * edge);
-        fa = -(fa * size / (pos.z * pers_tan));
-        if (fa > 0.05f) {
-            GXColor col;
-            Vec3 c;
-            s32 n;
-            BgSprite *pp;
-            f32 rem;
-            f32 cy;
-            f32 cz;
-            f32 sz;
+        apparent_length = 0.11313709f * (10.0f + 80.0f * edge);
+        apparent_length = -(apparent_length * size / (pos.z * pers_tan));
+        if (apparent_length > 0.05f) {
+            GXColor sprite_color;
+            Vec3 scaled_color;
+            s32 sprite_count;
+            BgSprite *out;
+            f32 strength_left;
+            f32 color_y;
+            f32 color_z;
+            f32 sprite_size;
 
-            if (fa > 0.15f) {
-                g = 1.0f;
+            if (apparent_length > 0.15f) {
+                glow = 1.0f;
             } else {
-                g = 9.999999f * (fa - 0.05f);
+                glow = 9.999999f * (apparent_length - 0.05f);
             }
-            rem = burner->strength;
-            cy = color.y;
-            cz = color.z;
-            sz = 0.11313709f * (1.0f + 0.9f * rem);
-            sz *= size;
-            em = effect_models->entries[EFFECT_MODEL_45].model;
-            c.x = bright * (color.x * g);
-            c.y = bright * (cy * g);
-            c.z = bright * (cz * g);
-            col.r = __OSf32tou8(c.x);
-            col.g = __OSf32tou8(c.y);
-            col.b = __OSf32tou8(c.z);
-            col.a = 255;
+            strength_left = burner->strength;
+            color_y = color.y;
+            color_z = color.z;
+            sprite_size = 0.11313709f * (1.0f + 0.9f * strength_left);
+            sprite_size *= size;
+            trail_model = effect_models->entries[EFFECT_MODEL_45].model;
+            scaled_color.x = bright * (color.x * glow);
+            scaled_color.y = bright * (color_y * glow);
+            scaled_color.z = bright * (color_z * glow);
+            sprite_color.r = __OSf32tou8(scaled_color.x);
+            sprite_color.g = __OSf32tou8(scaled_color.y);
+            sprite_color.b = __OSf32tou8(scaled_color.z);
+            sprite_color.a = 255;
             ang = burner->angle;
-            pp = buf;
-            n = 0;
+            out = buf;
+            sprite_count = 0;
             pos = burner->worldPos;
             camera_get_view_follow_mtx(camera_get_current_view(), av_system_mathutil_data->mtxA);
             mathutil_mtxA_set_translate(&burner->worldPos);
             mathutil_mtxA_rigid_invert();
-            while (rem > 0.0f) {
-                mathutil_mtxA_tf_point(&pos, &burner->trail[burner_trail_index][n]);
-                pp->pos = pos;
-                pp->pos.x += 0.2f * (EFFECT_RAND01() - 0.5f);
-                pp->pos.y += 0.2f * (EFFECT_RAND01() - 0.5f);
-                pp->pos.z += 0.2f * (EFFECT_RAND01() - 0.5f);
-                pp->size = 0.70710677f * sz;
-                pp->rotZ = ang;
-                if (rem < 4.0f) {
-                                        c.x = bright * (g * (color.x * (rem / 4.0f)));
-                    c.y = bright * (g * (cy * (rem / 4.0f)));
-                    c.z = bright * (g * (cz * (rem / 4.0f)));
-                    pp->color.r = __OSf32tou8(c.x);
-                    pp->color.g = __OSf32tou8(c.y);
-                    pp->color.b = __OSf32tou8(c.z);
-                    pp->color.a = 255;
+            while (strength_left > 0.0f) {
+                mathutil_mtxA_tf_point(&pos, &burner->trail[burner_trail_index][sprite_count]);
+                out->pos = pos;
+                out->pos.x += 0.2f * (EFFECT_RAND01() - 0.5f);
+                out->pos.y += 0.2f * (EFFECT_RAND01() - 0.5f);
+                out->pos.z += 0.2f * (EFFECT_RAND01() - 0.5f);
+                out->size = 0.70710677f * sprite_size;
+                out->rotZ = ang;
+                if (strength_left < 4.0f) {
+                                        scaled_color.x = bright * (glow * (color.x * (strength_left / 4.0f)));
+                    scaled_color.y = bright * (glow * (color_y * (strength_left / 4.0f)));
+                    scaled_color.z = bright * (glow * (color_z * (strength_left / 4.0f)));
+                    out->color.r = __OSf32tou8(scaled_color.x);
+                    out->color.g = __OSf32tou8(scaled_color.y);
+                    out->color.b = __OSf32tou8(scaled_color.z);
+                    out->color.a = 255;
                 } else {
-                    pp->color = col;
+                    out->color = sprite_color;
                 }
-                rem -= 0.5f;
-                pp++;
-                pos.x += 0.4f * (dir.x * sz);
-                pos.y += 0.4f * (dir.y * sz);
-                pos.z += 0.4f * (dir.z * sz);
-                n++;
+                strength_left -= 0.5f;
+                out++;
+                pos.x += 0.4f * (dir.x * sprite_size);
+                pos.y += 0.4f * (dir.y * sprite_size);
+                pos.z += 0.4f * (dir.z * sprite_size);
+                sprite_count++;
                 ang += 0x2345;
-                sz *= 0.95f;
+                sprite_size *= 0.95f;
             }
-            gx_cache_load_tex_obj(em->textureObjects, GX_TEXMAP0);
+            gx_cache_load_tex_obj(trail_model->textureObjects, GX_TEXMAP0);
             mathutil_mtxA_from_mtxB();
-            if (n > 0) {
-                bg_draw_sprite_list(n, buf);
+            if (sprite_count > 0) {
+                bg_draw_sprite_list(sprite_count, buf);
             }
         }
     }
@@ -778,87 +778,87 @@ void burner_flame_draw_node(OrdTblNode *node) {
                     burner_trail_is_filled = 1;
                 }
                 if (burner_trail_is_filled != 0) {
-                    f32 g;
-                    f32 rem;
-                    f32 cy = color.y;
-                    f32 cz = color.z;
+                    f32 glow;
+                    f32 strength_left;
+                    f32 color_y = color.y;
+                    f32 color_z = color.z;
 
                     for (i = 0; i < 4; i++) {
                         BgSprite sprites[21];
-                        GXColor col;
-                        Vec3 c;
-                        s32 n;
-                        BgSprite *pp;
-                        s32 j;
+                        GXColor sprite_color;
+                        Vec3 scaled_color;
+                        s32 sprite_count;
+                        BgSprite *out;
+                        s32 trail_point;
                         s32 recency;
-                        f32 sz;
+                        f32 sprite_size;
 
                         memset(sprites, 0, 0x1e1);
                         mathutil_mtxA_from_mtxB();
                         mathutil_mtxA_tf_point(&burner->worldPos, &pos);
-                        rem = burner->strength;
-                        g = 1.0f;
-                        em = effect_models->entries[EFFECT_MODEL_45].model;
-                        sz = 0.11313709f * (1.0f + 0.9f * rem);
-            sz *= size;
+                        strength_left = burner->strength;
+                        glow = 1.0f;
+                        trail_model = effect_models->entries[EFFECT_MODEL_45].model;
+                        sprite_size = 0.11313709f * (1.0f + 0.9f * strength_left);
+            sprite_size *= size;
                         if (i < (s32)burner_trail_index) {
                             recency = i + 4;
                             recency -= burner_trail_index;
                         } else {
                             recency = i - burner_trail_index;
                         }
-                        g = g * (0.25f * recency);
-                        c.x = bright * (color.x * g);
-                        c.y = bright * (cy * g);
-                        c.z = bright * (cz * g);
-                        col.r = __OSf32tou8(c.x);
-                        col.g = __OSf32tou8(c.y);
-                        col.b = __OSf32tou8(c.z);
-                        col.a = 255;
+                        glow = glow * (0.25f * recency);
+                        scaled_color.x = bright * (color.x * glow);
+                        scaled_color.y = bright * (color_y * glow);
+                        scaled_color.z = bright * (color_z * glow);
+                        sprite_color.r = __OSf32tou8(scaled_color.x);
+                        sprite_color.g = __OSf32tou8(scaled_color.y);
+                        sprite_color.b = __OSf32tou8(scaled_color.z);
+                        sprite_color.a = 255;
                         ang = burner->angle;
-                        pp = sprites;
-                        n = 0;
+                        out = sprites;
+                        sprite_count = 0;
                         pos = burner->worldPos;
                         camera_get_view_follow_mtx(camera_get_current_view(), av_system_mathutil_data->mtxA);
                         mathutil_mtxA_set_translate(&burner->worldPos);
-                        for (j = 0; rem > 0.0f; rem -= 0.5f, j++) {
-                            Vec3 *newest = &burner->trail[burner_trail_index][j];
-                            Vec3 *older = &burner->trail[i][j];
+                        for (trail_point = 0; strength_left > 0.0f; strength_left -= 0.5f, trail_point++) {
+                            Vec3 *newest = &burner->trail[burner_trail_index][trail_point];
+                            Vec3 *older = &burner->trail[i][trail_point];
                             f32 dist_sq = mathutil_vec_distance_sq(older, newest);
                             if (dist_sq < 0.05) {
                                 continue;
                             }
                             {
-                                mathutil_mtxA_tf_point(older, &pp->pos);
-                                pp->pos.x += 0.15f * (EFFECT_RAND01() - 0.5f);
-                                pp->pos.y += 0.15f * (EFFECT_RAND01() - 0.5f);
-                                pp->pos.z += 0.15f * (EFFECT_RAND01() - 0.5f);
-                                pp->size = 0.70710677f * sz * clampf(2.0f * dist_sq, 0.1f, 1.0f);
-                                pp->rotZ = ang;
-                                if (rem < 4.0f) {
-                                                                        c.x = bright * (g * (color.x * (rem / 4.0f)));
-                                    c.y = bright * (g * (cy * (rem / 4.0f)));
-                                    c.z = bright * (g * (cz * (rem / 4.0f)));
-                                    pp->color.r = __OSf32tou8(c.x);
-                                    pp->color.g = __OSf32tou8(c.y);
-                                    pp->color.b = __OSf32tou8(c.z);
-                                    pp->color.a = 255;
+                                mathutil_mtxA_tf_point(older, &out->pos);
+                                out->pos.x += 0.15f * (EFFECT_RAND01() - 0.5f);
+                                out->pos.y += 0.15f * (EFFECT_RAND01() - 0.5f);
+                                out->pos.z += 0.15f * (EFFECT_RAND01() - 0.5f);
+                                out->size = 0.70710677f * sprite_size * clampf(2.0f * dist_sq, 0.1f, 1.0f);
+                                out->rotZ = ang;
+                                if (strength_left < 4.0f) {
+                                                                        scaled_color.x = bright * (glow * (color.x * (strength_left / 4.0f)));
+                                    scaled_color.y = bright * (glow * (color_y * (strength_left / 4.0f)));
+                                    scaled_color.z = bright * (glow * (color_z * (strength_left / 4.0f)));
+                                    out->color.r = __OSf32tou8(scaled_color.x);
+                                    out->color.g = __OSf32tou8(scaled_color.y);
+                                    out->color.b = __OSf32tou8(scaled_color.z);
+                                    out->color.a = 255;
                                 } else {
-                                    pp->color = col;
+                                    out->color = sprite_color;
                                 }
                                 ang += 0x2345;
-                                n++;
-                                pos.x += 0.4f * (dir.x * sz);
-                                pos.y += 0.4f * (dir.y * sz);
-                                pos.z += 0.4f * (dir.z * sz);
-                                pp++;
-                                sz *= 0.95f;
+                                sprite_count++;
+                                pos.x += 0.4f * (dir.x * sprite_size);
+                                pos.y += 0.4f * (dir.y * sprite_size);
+                                pos.z += 0.4f * (dir.z * sprite_size);
+                                out++;
+                                sprite_size *= 0.95f;
                             }
                         }
-                        gx_cache_load_tex_obj(em->textureObjects, GX_TEXMAP0);
+                        gx_cache_load_tex_obj(trail_model->textureObjects, GX_TEXMAP0);
                         mathutil_mtxA_from_mtxB();
-                        if (n > 0) {
-                            bg_draw_sprite_list(n, sprites);
+                        if (sprite_count > 0) {
+                            bg_draw_sprite_list(sprite_count, sprites);
                         }
                     }
                 }

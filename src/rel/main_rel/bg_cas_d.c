@@ -297,19 +297,19 @@ void bg_met_draw_comets(BgMetWork *owner) {
     s32 i;
     BgMetComet *comet;
     f32 width;
-    f32 len;
+    f32 tail_frames;
     f32 dist;
-    f32 k;
-    f32 cr;
-    f32 cg;
-    f32 cb;
+    f32 flicker;
+    f32 red;
+    f32 green;
+    f32 blue;
     BackgroundQuad sprite;
     Vec3 end;
-    Vec3 a;
-    Vec3 b;
+    Vec3 tail;
+    Vec3 head;
     Vec3 mid;
-    s16 rx;
-    s16 ry;
+    s16 pitch;
+    s16 yaw;
 
     comet = owner->comets;
     for (i = 0; i < 100; i++, comet++) {
@@ -317,27 +317,27 @@ void bg_met_draw_comets(BgMetWork *owner) {
             mathutil_mtxA_from_mtxB();
             width = 22.0f * comet->size;
             if (comet->is_on_path) {
-                len = 15.0f * comet->size / 4.0f;
+                tail_frames = 15.0f * comet->size / 4.0f;
             } else {
-                len = 30.0f * comet->size / 4.0f;
+                tail_frames = 30.0f * comet->size / 4.0f;
             }
-            end.x = comet->pos.x - comet->vel.x * len;
-            end.y = comet->pos.y - comet->vel.y * len;
-            end.z = comet->pos.z - comet->vel.z * len;
-            a = end;
-            b = comet->pos;
-            mid.x = 0.5f * (a.x + b.x);
-            mid.y = 0.5f * (a.y + b.y);
-            mid.z = 0.5f * (a.z + b.z);
-            dist = 0.9 * mathutil_sqrt(mathutil_vec_distance_sq(&a, &b));
+            end.x = comet->pos.x - comet->vel.x * tail_frames;
+            end.y = comet->pos.y - comet->vel.y * tail_frames;
+            end.z = comet->pos.z - comet->vel.z * tail_frames;
+            tail = end;
+            head = comet->pos;
+            mid.x = 0.5f * (tail.x + head.x);
+            mid.y = 0.5f * (tail.y + head.y);
+            mid.z = 0.5f * (tail.z + head.z);
+            dist = 0.9 * mathutil_sqrt(mathutil_vec_distance_sq(&tail, &head));
             if (test_sphere_in_frustum(&mid, dist)) {
                 mathutil_mtxA_tf_point(&mid, &mid);
-                mathutil_mtxA_tf_point(&a, &a);
-                mathutil_mtxA_tf_point(&b, &b);
-                mathutil_calc_look_at_pitch_yaw((Vec3 *)(void *)(&a), (Vec3 *)(void *)(&b), &rx, &ry);
+                mathutil_mtxA_tf_point(&tail, &tail);
+                mathutil_mtxA_tf_point(&head, &head);
+                mathutil_calc_look_at_pitch_yaw((Vec3 *)(void *)(&tail), (Vec3 *)(void *)(&head), &pitch, &yaw);
                 mathutil_mtxA_from_translate(&mid);
-                mathutil_mtxA_rotate_y(ry);
-                mathutil_mtxA_rotate_x(rx);
+                mathutil_mtxA_rotate_y(yaw);
+                mathutil_mtxA_rotate_x(pitch);
                 mathutil_mtxA_scale_xyz(1.0f, 1.0f, dist / width);
                 mathutil_mtxA_rotate_x(0x4000);
                 mathutil_mtxA_rigid_inv_tf_origin(&end);
@@ -345,13 +345,13 @@ void bg_met_draw_comets(BgMetWork *owner) {
                 memset(&sprite, 0, sizeof(sprite));
                 mathutil_mtxA_to_mtx(sprite.mtx);
                 {
-                    k = 0.6f + 0.4f * ((u16)effect_rand15() / 32767.0f);
-                    cr = 255.0f * (0.5f * (1.0f + k));
-                    cg = 255.0f * (0.8f * k);
-                    cb = 255.0f * (0.3f * k);
-                    sprite.color.r = cr * comet->alpha;
-                    sprite.color.g = cg * comet->alpha;
-                    sprite.color.b = cb * comet->alpha;
+                    flicker = 0.6f + 0.4f * ((u16)effect_rand15() / 32767.0f);
+                    red = 255.0f * (0.5f * (1.0f + flicker));
+                    green = 255.0f * (0.8f * flicker);
+                    blue = 255.0f * (0.3f * flicker);
+                    sprite.color.r = red * comet->alpha;
+                    sprite.color.g = green * comet->alpha;
+                    sprite.color.b = blue * comet->alpha;
                     sprite.color.a = 0xFF;
                     sprite.flags |= SPRITE3D_ALWAYS_DRAWN;
                 }

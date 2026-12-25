@@ -16,8 +16,8 @@ void spline_quat_slerp(Quat *out, Quat *a, Quat *b, f32 t);
 void spline_quat_nlerp(Quat *dst, Quat *a, Quat *b, f32 t);
 
 f32 spline_eval(f32 value, s32 count, f32 *times, f32 *points, f32 *coefs) {
-    s32 lo;
-    s32 hi;
+    s32 low;
+    s32 high;
     s32 mid;
     f32 time_lo;
     f32 coef_lo;
@@ -25,59 +25,59 @@ f32 spline_eval(f32 value, s32 count, f32 *times, f32 *points, f32 *coefs) {
     f32 time_hi;
     f32 value_lo;
     f32 value_hi;
-    f32 t;
-    f32 two;
-    f32 dy;
-    f32 dx;
-    f32 thr;
-    f32 tdy;
-    f32 dz;
-    f32 u;
-    f32 s;
-    f32 v;
-    f32 w;
+    f32 elapsed;
+    f32 double_coef;
+    f32 coef_step;
+    f32 time_step;
+    f32 triple_coef;
+    f32 coef_product;
+    f32 value_step;
+    f32 coef_term;
+    f32 coef_sum;
+    f32 slope;
+    f32 quadratic_sum;
     f32 scaled_coef_sum;
     f32 quadratic_term;
-    f32 r;
+    f32 linear_term;
     f32 sum;
 
-    hi = count - 1;
-    lo = 0;
-    while (lo < hi) {
-        mid = (lo + hi) / 2;
+    high = count - 1;
+    low = 0;
+    while (low < high) {
+        mid = (low + high) / 2;
         if (times[mid] < value) {
-            lo = mid + 1;
+            low = mid + 1;
         } else {
-            hi = mid;
+            high = mid;
         }
     }
-    if (lo > 0) {
-        lo--;
+    if (low > 0) {
+        low--;
     }
 
-    time_lo = times[lo];
-    coef_lo = coefs[lo];
-    coef_hi = coefs[lo + 1];
-    time_hi = times[lo + 1];
-    value_lo = points[lo];
-    value_hi = points[lo + 1];
+    time_lo = times[low];
+    coef_lo = coefs[low];
+    coef_hi = coefs[low + 1];
+    time_hi = times[low + 1];
+    value_lo = points[low];
+    value_hi = points[low + 1];
 
-    t = value - time_lo;
-    two = 2.0f * coef_lo;
-    dy = coef_hi - coef_lo;
-    dx = time_hi - time_lo;
-    tdy = t * dy;
-    thr = 3.0f * coef_lo;
-    dz = value_hi - value_lo;
-    u = tdy / dx;
-    s = two + coef_hi;
-    v = dz / dx;
-    w = thr + u;
-    scaled_coef_sum = dx * s;
-    quadratic_term = t * w;
-    r = v - scaled_coef_sum;
-    sum = quadratic_term + r;
-    sum = t * sum;
+    elapsed = value - time_lo;
+    double_coef = 2.0f * coef_lo;
+    coef_step = coef_hi - coef_lo;
+    time_step = time_hi - time_lo;
+    coef_product = elapsed * coef_step;
+    triple_coef = 3.0f * coef_lo;
+    value_step = value_hi - value_lo;
+    coef_term = coef_product / time_step;
+    coef_sum = double_coef + coef_hi;
+    slope = value_step / time_step;
+    quadratic_sum = triple_coef + coef_term;
+    scaled_coef_sum = time_step * coef_sum;
+    quadratic_term = elapsed * quadratic_sum;
+    linear_term = slope - scaled_coef_sum;
+    sum = quadratic_term + linear_term;
+    sum = elapsed * sum;
     return value_lo + sum;
 }
 

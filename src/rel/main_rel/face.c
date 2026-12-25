@@ -524,30 +524,30 @@ void face_update_pos(FaceListEntry *face) {
 
 void Face(void *context) {
     s8 index;
-    s32 id;
-    u8 j;
+    s32 car_id;
+    u8 entry_index;
     FaceListEntry *entry;
-    FaceListEntry *g;
+    FaceListEntry *free_entry;
     u32 idx;
-    u8 m;
-    FaceListEntry *f;
-    FaceListEntry *e;
-    u8 i;
-    u8 n;
+    u8 car;
+    FaceListEntry *shown;
+    FaceListEntry *ranked;
+    u8 rank_index;
+    u8 shown_index;
     u8 slot;
     s32 found;
     s32 pending;
-    u8 q;
-    u8 k;
+    u8 free_index;
+    u8 refresh_index;
 
     if (camera_get_view_count() <= 1 && (s32)face_heap != -1) {
         face_switch_to_heap();
-        e = face_entries;
-        for (i = 0; i < face_entry_count; i++, e++) {
-            e->rank = face_get_rank((u8)e->car_index);
+        ranked = face_entries;
+        for (rank_index = 0; rank_index < face_entry_count; rank_index++, ranked++) {
+            ranked->rank = face_get_rank((u8)ranked->car_index);
         }
         entry = face_entries;
-        for (j = 0; j < face_entry_count; j++, entry++) {
+        for (entry_index = 0; entry_index < face_entry_count; entry_index++, entry++) {
             face_update_pos(entry);
             if (entry->hop_timer != 0) {
                 entry->hop_timer--;
@@ -566,10 +566,10 @@ void Face(void *context) {
             if (entry->change_delay != 0) {
                 continue;
             }
-            f = face_entries;
-            for (k = 0; k < face_entry_count; k++, f++) {
-                if ((s32)face_players_only == 0 && f->shown_rank < 6 && f->rank >= 6) {
-                    idx = (u8)f->car_index;
+            shown = face_entries;
+            for (refresh_index = 0; refresh_index < face_entry_count; refresh_index++, shown++) {
+                if ((s32)face_players_only == 0 && shown->shown_rank < 6 && shown->rank >= 6) {
+                    idx = (u8)shown->car_index;
                     if (face_textures[idx] != NULL) {
                         av_load_free_texture_list(face_textures[idx]);
                         face_textures[idx] = NULL;
@@ -579,32 +579,32 @@ void Face(void *context) {
                         face_models[idx] = NULL;
                     }
                 }
-                if (f->shown_rank != 0 && f->rank == 0 && game_get_submode() == SMD_GAME_RACE) {
-                    f->hop_timer = 70;
+                if (shown->shown_rank != 0 && shown->rank == 0 && game_get_submode() == SMD_GAME_RACE) {
+                    shown->hop_timer = 70;
                 } else {
-                    f->hop_timer = 0;
+                    shown->hop_timer = 0;
                 }
-                f->shown_rank = f->rank;
+                shown->shown_rank = shown->rank;
                 if ((s32)face_players_only != 0) {
-                    f->player = f->car_index;
+                    shown->player = shown->car_index;
                 } else {
-                    f->player = game_get_player_at_rank(f->rank);
+                    shown->player = game_get_player_at_rank(shown->rank);
                 }
             }
             if ((s32)face_players_only != 0) {
                 continue;
             }
-            index = j;
-            for (m = 0; m < face_car_num; m++) {
-                id = m;
-                slot = face_get_rank((u8)id);
+            index = entry_index;
+            for (car = 0; car < face_car_num; car++) {
+                car_id = car;
+                slot = face_get_rank((u8)car_id);
                 if (slot >= 6) {
                     continue;
                 }
-                f = g = face_entries;
+                shown = free_entry = face_entries;
                 found = 1;
-                for (n = 0; n < face_entry_count; n++, f++) {
-                    if (f->shown_rank < 6 && found && m == f->car_index) {
+                for (shown_index = 0; shown_index < face_entry_count; shown_index++, shown++) {
+                    if (shown->shown_rank < 6 && found && car == shown->car_index) {
                         found = 0;
                     }
                 }
@@ -612,26 +612,26 @@ void Face(void *context) {
                     continue;
                 }
                 pending = 1;
-                for (q = 0; q < face_entry_count; q++, g++) {
-                    if (g->shown_rank >= 6 && pending) {
-                        g->shown_rank = slot;
-                        g->rank = slot;
-                        g->car_index = id;
-                        g->stock_car = sels_get_stock_car(car_get_kind(index));
+                for (free_index = 0; free_index < face_entry_count; free_index++, free_entry++) {
+                    if (free_entry->shown_rank >= 6 && pending) {
+                        free_entry->shown_rank = slot;
+                        free_entry->rank = slot;
+                        free_entry->car_index = car_id;
+                        free_entry->stock_car = sels_get_stock_car(car_get_kind(index));
                         if ((s32)face_players_only != 0) {
-                            g->player = (u32)m;
+                            free_entry->player = (u32)car;
                         } else {
-                            g->player = game_get_player_at_rank(g->rank);
+                            free_entry->player = game_get_player_at_rank(free_entry->rank);
                         }
-                        if (face_load(m)) {
-                            g->flags &= ~FACE_NO_IMAGE;
+                        if (face_load(car)) {
+                            free_entry->flags &= ~FACE_NO_IMAGE;
                         } else {
-                            g->flags |= FACE_NO_IMAGE;
+                            free_entry->flags |= FACE_NO_IMAGE;
                         }
-                        if (g->rank == 0) {
-                            g->hop_timer = 70;
+                        if (free_entry->rank == 0) {
+                            free_entry->hop_timer = 70;
                         } else {
-                            g->hop_timer = 0;
+                            free_entry->hop_timer = 0;
                         }
                         pending = 0;
                     }

@@ -11045,119 +11045,119 @@ static inline u32 memcard_get_rgb5a3_alpha(s16 texel) { return (texel >> 12) & 7
 
 /* Rescales an RGB5A3 tiled texture of w x h texels by scale (box filter). */
 
-void *memcard_scale_texture(void *src, u32 h, u32 w, f32 scale) {
+void *memcard_scale_texture(void *src, u32 height, u32 width, f32 scale) {
     u8 *linear_image;
-    u8 *q;
-    u32 c;
+    u8 *tile;
+    u32 pixel;
     u32 y;
     u32 *red;
     u32 *green;
-    u32 n;
+    u32 src_texels;
     u32 *blue;
-    u32 by;
-    u32 bx;
-    u32 r;
+    u32 row_index;
+    u32 column_index;
+    u32 out_red;
     u32 x;
     u32 j;
-    u32 k;
+    u32 tile_pixel;
     u32 *alpha;
-    u32 a;
+    u32 out_alpha;
     u8 *out;
     u32 i;
-    u32 idx;
-    u32 nh;
-    u16 px;
+    u32 texel;
+    u32 out_height;
+    u16 pixel_half;
     u8 *dst;
-    u32 g;
-    u32 b;
-    u32 nw;
+    u32 out_green;
+    u32 out_blue;
+    u32 out_width;
     u32 row;
     u32 size;
-    u32 sr;
-    u32 sg;
-    u8 *p;
-    u32 sb;
-    u32 sa;
+    u32 red_sum;
+    u32 green_sum;
+    u8 *pixels;
+    u32 blue_sum;
+    u32 alpha_sum;
 
-    n = h * w;
-    size = scale * (scale * n);
+    src_texels = height * width;
+    size = scale * (scale * src_texels);
     out = alloc_from_heap(__OSCurrHeap, size * 2, "memcard.c", MC_LINE(0x3328));
     linear_image = alloc_from_heap(__OSCurrHeap, size * 2, "memcard.c", MC_LINE(0x3329));
-    red = alloc_from_heap(__OSCurrHeap, n * 4, "memcard.c", MC_LINE(0x332B));
-    green = alloc_from_heap(__OSCurrHeap, n * 4, "memcard.c", MC_LINE(0x332C));
-    blue = alloc_from_heap(__OSCurrHeap, n * 4, "memcard.c", MC_LINE(0x332D));
-    alpha = alloc_from_heap(__OSCurrHeap, n * 4, "memcard.c", MC_LINE(0x332E));
+    red = alloc_from_heap(__OSCurrHeap, src_texels * 4, "memcard.c", MC_LINE(0x332B));
+    green = alloc_from_heap(__OSCurrHeap, src_texels * 4, "memcard.c", MC_LINE(0x332C));
+    blue = alloc_from_heap(__OSCurrHeap, src_texels * 4, "memcard.c", MC_LINE(0x332D));
+    alpha = alloc_from_heap(__OSCurrHeap, src_texels * 4, "memcard.c", MC_LINE(0x332E));
 
     dst = linear_image;
-    p = src;
-    for (by = 0; by < h / 4; by++) {
-        for (bx = 0; bx < w / 4; bx++) {
-            for (k = 0; k < 16; k++) {
-                memcpy(&px, p, 2);
-                p += 2;
-                c = px;
-                if (c & 0x8000) {
-                    row = by * 4 + k / 4;
-                    idx = bx * 4 + k % 4 + row * w;
-                    alpha[idx] = 255;
-                    red[idx] = ((c & 0x7C00) >> 10) * 255 / 31;
-                    green[idx] = ((c >> 5) & 0x1F) * 255 / 31;
-                    blue[idx] = (c & 0x1F) * 255 / 31;
+    pixels = src;
+    for (row_index = 0; row_index < height / 4; row_index++) {
+        for (column_index = 0; column_index < width / 4; column_index++) {
+            for (tile_pixel = 0; tile_pixel < 16; tile_pixel++) {
+                memcpy(&pixel_half, pixels, 2);
+                pixels += 2;
+                pixel = pixel_half;
+                if (pixel & 0x8000) {
+                    row = row_index * 4 + tile_pixel / 4;
+                    texel = column_index * 4 + tile_pixel % 4 + row * width;
+                    alpha[texel] = 255;
+                    red[texel] = ((pixel & 0x7C00) >> 10) * 255 / 31;
+                    green[texel] = ((pixel >> 5) & 0x1F) * 255 / 31;
+                    blue[texel] = (pixel & 0x1F) * 255 / 31;
                 } else {
-                    row = by * 4 + k / 4;
-                    idx = bx * 4 + k % 4 + row * w;
-                    alpha[idx] = memcard_get_rgb5a3_alpha(c) * 255 / 7;
-                    red[idx] = ((c & 0xF00) >> 8) * 255 / 15;
-                    green[idx] = ((c & 0xF0) >> 4) * 255 / 15;
-                    blue[idx] = (c & 0xF) * 255 / 15;
+                    row = row_index * 4 + tile_pixel / 4;
+                    texel = column_index * 4 + tile_pixel % 4 + row * width;
+                    alpha[texel] = memcard_get_rgb5a3_alpha(pixel) * 255 / 7;
+                    red[texel] = ((pixel & 0xF00) >> 8) * 255 / 15;
+                    green[texel] = ((pixel & 0xF0) >> 4) * 255 / 15;
+                    blue[texel] = (pixel & 0xF) * 255 / 15;
                 }
             }
         }
     }
 
-    for (y = 0; y < h * scale; y++) {
-        for (x = 0; x < w * scale; x++) {
-            sa = 0;
-            sb = 0;
-            sg = 0;
-            sr = 0;
+    for (y = 0; y < height * scale; y++) {
+        for (x = 0; x < width * scale; x++) {
+            alpha_sum = 0;
+            blue_sum = 0;
+            green_sum = 0;
+            red_sum = 0;
             for (j = 0; j < 1.0f / scale; j++) {
                 for (i = 0; i < 1.0f / scale; i++) {
-                    idx = ((u32)(y / scale) + j) * w + (i + (u32)(x / scale));
-                    sr += red[idx];
-                    sg += green[idx];
-                    sb += blue[idx];
-                    sa += alpha[idx];
+                    texel = ((u32)(y / scale) + j) * width + (i + (u32)(x / scale));
+                    red_sum += red[texel];
+                    green_sum += green[texel];
+                    blue_sum += blue[texel];
+                    alpha_sum += alpha[texel];
                 }
             }
-            r = sr * (scale * scale);
-            g = sg * (scale * scale);
-            b = sb * (scale * scale);
-            a = sa * (scale * scale);
-            c = (((r >> 4) & 0xF) << 8) | (((g >> 4) & 0xF) << 4) | ((b >> 4) & 0xF) | (((a >> 5) & 7) << 12);
-            if (a >= 0xE0) {
-                c = (((r >> 3) & 0x1F) << 10) | (((g >> 3) & 0x1F) << 5) | ((b >> 3) & 0x1F) | 0x8000;
+            out_red = red_sum * (scale * scale);
+            out_green = green_sum * (scale * scale);
+            out_blue = blue_sum * (scale * scale);
+            out_alpha = alpha_sum * (scale * scale);
+            pixel = (((out_red >> 4) & 0xF) << 8) | (((out_green >> 4) & 0xF) << 4) | ((out_blue >> 4) & 0xF) | (((out_alpha >> 5) & 7) << 12);
+            if (out_alpha >= 0xE0) {
+                pixel = (((out_red >> 3) & 0x1F) << 10) | (((out_green >> 3) & 0x1F) << 5) | ((out_blue >> 3) & 0x1F) | 0x8000;
             }
-            px = c;
-            memcpy(dst, &px, 2);
+            pixel_half = pixel;
+            memcpy(dst, &pixel_half, 2);
             dst += 2;
         }
     }
 
-    nw = w * scale;
-    nh = h * scale;
-    q = out;
-    for (by = 0; by < nh; by += 4) {
-        for (bx = 0; bx < nw; bx += 4) {
-            p = linear_image + (by * nw + bx) * 2;
-            memcpy(q, p, 8);
-            p = linear_image + ((by + 1) * nw + bx) * 2;
-            memcpy(q + 8, p, 8);
-            p = linear_image + ((by + 2) * nw + bx) * 2;
-            memcpy(q + 16, p, 8);
-            p = linear_image + ((by + 3) * nw + bx) * 2;
-            memcpy(q + 24, p, 8);
-            q += 32;
+    out_width = width * scale;
+    out_height = height * scale;
+    tile = out;
+    for (row_index = 0; row_index < out_height; row_index += 4) {
+        for (column_index = 0; column_index < out_width; column_index += 4) {
+            pixels = linear_image + (row_index * out_width + column_index) * 2;
+            memcpy(tile, pixels, 8);
+            pixels = linear_image + ((row_index + 1) * out_width + column_index) * 2;
+            memcpy(tile + 8, pixels, 8);
+            pixels = linear_image + ((row_index + 2) * out_width + column_index) * 2;
+            memcpy(tile + 16, pixels, 8);
+            pixels = linear_image + ((row_index + 3) * out_width + column_index) * 2;
+            memcpy(tile + 24, pixels, 8);
+            tile += 32;
         }
     }
 

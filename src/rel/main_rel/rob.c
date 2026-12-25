@@ -2843,73 +2843,73 @@ static inline void rob_start_named_motion(Rob *rob, RobSlot *s, const char *buf)
 void rob_set_part_motions(Rob *rob, const char *name) {
     char buf[0x40];
     u8 suffix_copy[0x40];
-    u32 id;
-    RobSlot *sa;
-    RobSlot *sc;
-    RobSlot *sd;
-    RobSlot *se;
+    u32 motion;
+    RobSlot *hand_l;
+    RobSlot *face;
+    RobSlot *lip;
+    RobSlot *eye;
     RobSlot *slot;
-    RobSlot *sb;
+    RobSlot *hand_r;
     u32 i;
-    sa = &rob->slots[ROB_HAND_L];
-    if (sa->skeleton != 0 && sa->motions != 0) {
+    hand_l = &rob->slots[ROB_HAND_L];
+    if (hand_l->skeleton != 0 && hand_l->motions != 0) {
         sprintf(buf, "%s_TE_RM", name);
-        id = strtable_find(&sa->skeleton->motions->names, buf);
-        if (id != -1) {
-            rob_start_motion(rob, sa, id);
-            sa->own_motion = 1;
+        motion = strtable_find(&hand_l->skeleton->motions->names, buf);
+        if (motion != -1) {
+            rob_start_motion(rob, hand_l, motion);
+            hand_l->own_motion = 1;
         } else {
             strcpy(buf, "TE_RM");
-            id = strtable_find(&sa->skeleton->motions->names, buf);
-            if (id == -1) {
-                rob_start_motion(rob, sa, 0);
-                sa->own_motion = 0;
+            motion = strtable_find(&hand_l->skeleton->motions->names, buf);
+            if (motion == -1) {
+                rob_start_motion(rob, hand_l, 0);
+                hand_l->own_motion = 0;
             } else {
-                rob_start_motion(rob, sa, id);
-                sa->own_motion = 1;
+                rob_start_motion(rob, hand_l, motion);
+                hand_l->own_motion = 1;
             }
         }
     }
 
-    sb = &rob->slots[ROB_HAND_R];
-    if (sb->skeleton != 0 && sb->motions != 0) {
+    hand_r = &rob->slots[ROB_HAND_R];
+    if (hand_r->skeleton != 0 && hand_r->motions != 0) {
         sprintf(buf, "%s_TE_R", name);
-        id = strtable_find(&sb->skeleton->motions->names, buf);
-        if (id != -1) {
-            rob_start_motion(rob, sb, id);
-            sb->own_motion = 1;
+        motion = strtable_find(&hand_r->skeleton->motions->names, buf);
+        if (motion != -1) {
+            rob_start_motion(rob, hand_r, motion);
+            hand_r->own_motion = 1;
         } else {
             strcpy(buf, "TE_R");
-            id = strtable_find(&sb->skeleton->motions->names, buf);
-            if (id == -1) {
-                id = 0;
+            motion = strtable_find(&hand_r->skeleton->motions->names, buf);
+            if (motion == -1) {
+                motion = 0;
             }
-            rob_start_motion(rob, sb, id);
-            sb->own_motion = 0;
+            rob_start_motion(rob, hand_r, motion);
+            hand_r->own_motion = 0;
         }
     }
 
-    sc = &rob->slots[ROB_FACE];
-    if (sc->skeleton != 0 && sc->motions != 0) {
+    face = &rob->slots[ROB_FACE];
+    if (face->skeleton != 0 && face->motions != 0) {
         sprintf(buf, "%s_FACE", name);
         if (strstr(name, "INT") != 0 && rob->character != CHARA_INTERVIEWER) {
-            if ((u32)strtable_find(&sc->skeleton->motions->names, buf) == -1) {
+            if ((u32)strtable_find(&face->skeleton->motions->names, buf) == -1) {
                 sprintf(buf, "INT_FACE_TEST", rob_str_empty);
             }
         }
-        rob_start_named_motion(rob, sc, buf);
+        rob_start_named_motion(rob, face, buf);
     }
 
-    sd = &rob->slots[ROB_LIP];
-    if (sd->skeleton != 0 && sd->motions != 0) {
+    lip = &rob->slots[ROB_LIP];
+    if (lip->skeleton != 0 && lip->motions != 0) {
         sprintf(buf, "%s_LIP", name);
-        rob_start_named_motion(rob, sd, buf);
+        rob_start_named_motion(rob, lip, buf);
     }
 
-    se = &rob->slots[ROB_EYE];
-    if (se->skeleton != 0 && se->motions != 0) {
+    eye = &rob->slots[ROB_EYE];
+    if (eye->skeleton != 0 && eye->motions != 0) {
         sprintf(buf, "%s_EYE", name);
-        rob_start_named_motion(rob, se, buf);
+        rob_start_named_motion(rob, eye, buf);
     }
 
     for (i = 0; i < 20; i++) {
@@ -2931,71 +2931,71 @@ void rob_set_part_motions(Rob *rob, const char *name) {
 void rob_blend_part_motions(Rob *rob, const char *name, f32 blend) {
     char buf[0x40];
     u8 suffix_copy[0x40];
-    u32 id;
-    RobSlot *sc;
-    RobSlot *sd;
-    RobSlot *se;
+    u32 motion;
+    RobSlot *face;
+    RobSlot *lip;
+    RobSlot *eye;
     RobSlot *slot;
-    RobSlot *sa;
-    RobSlot *sb;
+    RobSlot *hand_l;
+    RobSlot *hand_r;
     u32 i;
-    sa = &rob->slots[ROB_HAND_L];
-    if (sa->skeleton != 0 && sa->motions != 0) {
+    hand_l = &rob->slots[ROB_HAND_L];
+    if (hand_l->skeleton != 0 && hand_l->motions != 0) {
         sprintf(buf, "%s_TE_RM", name);
-        id = strtable_find(&sa->skeleton->motions->names, buf);
-        if (id != -1) {
-            rob_start_blend(rob, sa, id, blend);
-            sa->own_motion = 1;
+        motion = strtable_find(&hand_l->skeleton->motions->names, buf);
+        if (motion != -1) {
+            rob_start_blend(rob, hand_l, motion, blend);
+            hand_l->own_motion = 1;
         } else {
             u32 fallback;
             strcpy(buf, "TE_RM");
-            fallback = strtable_find(&sa->skeleton->motions->names, buf);
+            fallback = strtable_find(&hand_l->skeleton->motions->names, buf);
             if (fallback == -1) fallback = 0;
-            rob_start_blend(rob, sa, fallback, blend);
-            sa->own_motion = 0;
+            rob_start_blend(rob, hand_l, fallback, blend);
+            hand_l->own_motion = 0;
         }
     }
 
-    sb = &rob->slots[ROB_HAND_R];
-    if (sb->skeleton != 0 && sb->motions != 0) {
+    hand_r = &rob->slots[ROB_HAND_R];
+    if (hand_r->skeleton != 0 && hand_r->motions != 0) {
         sprintf(buf, "%s_TE_R", name);
-        id = strtable_find(&sb->skeleton->motions->names, buf);
-        if (id != -1) {
-            rob_start_blend(rob, sb, id, blend);
-            sb->own_motion = 1;
+        motion = strtable_find(&hand_r->skeleton->motions->names, buf);
+        if (motion != -1) {
+            rob_start_blend(rob, hand_r, motion, blend);
+            hand_r->own_motion = 1;
         } else {
             u32 fallback;
             strcpy(buf, "TE_R");
-            fallback = strtable_find(&sb->skeleton->motions->names, buf);
+            fallback = strtable_find(&hand_r->skeleton->motions->names, buf);
             if (fallback == -1) {
                 fallback = 0;
             }
-            rob_start_blend(rob, sb, fallback, blend);
-            sb->own_motion = 0;
+            rob_start_blend(rob, hand_r, fallback, blend);
+            hand_r->own_motion = 0;
         }
     }
 
-    sc = &rob->slots[ROB_FACE];
-    if (sc->skeleton != 0 && sc->motions != 0) {
+    face = &rob->slots[ROB_FACE];
+    if (face->skeleton != 0 && face->motions != 0) {
         sprintf(buf, "%s_FACE", name);
         if (strstr(name, "INT") != 0 && rob->character != CHARA_INTERVIEWER) {
-            if ((u32)strtable_find(&sc->skeleton->motions->names, buf) == -1) {
+            if ((u32)strtable_find(&face->skeleton->motions->names, buf) == -1) {
                 sprintf(buf, "INT_FACE_TEST", rob_str_empty);
             }
         }
-        rob_start_named_motion(rob, sc, buf);
+        rob_start_named_motion(rob, face, buf);
     }
 
-    sd = &rob->slots[ROB_LIP];
-    if (sd->skeleton != 0 && sd->motions != 0) {
+    lip = &rob->slots[ROB_LIP];
+    if (lip->skeleton != 0 && lip->motions != 0) {
         sprintf(buf, "%s_LIP", name);
-        rob_start_named_motion(rob, sd, buf);
+        rob_start_named_motion(rob, lip, buf);
     }
 
-    se = &rob->slots[ROB_EYE];
-    if (se->skeleton != 0 && se->motions != 0) {
+    eye = &rob->slots[ROB_EYE];
+    if (eye->skeleton != 0 && eye->motions != 0) {
         sprintf(buf, "%s_EYE", name);
-        rob_start_named_motion(rob, se, buf);
+        rob_start_named_motion(rob, eye, buf);
     }
 
     for (i = 0; i < 20; i++) {
@@ -3682,10 +3682,10 @@ void rob_draw_floor_grid(Rob *rob) {
     GXColor grid_mat_color = {0x40, 0x40, 0x60, 0x80};
     GXColor grid_amb_color = {0x00, 0x00, 0x00, 0x00};
     s32 pass;
-    s32 i;
-    s32 j;
-    s32 cx;
-    s32 cz;
+    s32 column;
+    s32 row;
+    s32 center_x;
+    s32 center_z;
     f32 x0;
     f32 x1;
     f32 z0;
@@ -3693,8 +3693,8 @@ void rob_draw_floor_grid(Rob *rob) {
 
     mathutil_mtxA_from_mtxB();
     GXLoadPosMtxImm(av_system_mathutil_data->mtxA, GX_PNMTX0);
-    cx = (s32)rob->pos.x;
-    cz = (s32)rob->pos.z;
+    center_x = (s32)rob->pos.x;
+    center_z = (s32)rob->pos.z;
     gxutil_draw_noop();
     gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
     gx_cache_set_num_chans(1);
@@ -3709,15 +3709,15 @@ void rob_draw_floor_grid(Rob *rob) {
     gx_cache_set_tev_op(GX_TEVSTAGE0, GX_PASSCLR);
     gx_cache_set_cull_mode(GX_CULL_NONE);
     for (pass = 0; pass < 2; pass++) {
-        for (i = -10; i <= 10; i++) {
-            x0 = (cx + i) - 0.5f;
-            x1 = 0.5f + (cx + i);
-            for (j = -10; j <= 10; j++) {
-                if ((u32)pass == ((i + j) & 1)) {
+        for (column = -10; column <= 10; column++) {
+            x0 = (center_x + column) - 0.5f;
+            x1 = 0.5f + (center_x + column);
+            for (row = -10; row <= 10; row++) {
+                if ((u32)pass == ((column + row) & 1)) {
                     continue;
                 }
-                z0 = (cz + j) - 0.5f;
-                z1 = 0.5f + (cz + j);
+                z0 = (center_z + row) - 0.5f;
+                z1 = 0.5f + (center_z + row);
                 GXBegin(GX_QUADS, GX_VTXFMT7, 4);
                 GXPosition3f32(x0, 0.0f, z0);
                 GXTexCoord2f32(0.0f, 0.0f);

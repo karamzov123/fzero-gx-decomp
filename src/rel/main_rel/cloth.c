@@ -500,21 +500,21 @@ void cloth_update_dangle_mode(void) {
     CasEdge *edge;
     u32 i;
     u32 j;
-    CasNode *n;
+    CasNode *node;
 
     model = cloth_test_archive->entries[cloth_test_model_index].model;
     if (model == NULL) {
         return;
     }
     out = av_disp_get_effective_vertices(model);
-    for (i = 0, n = cloth_nodes; i < cloth_node_count; i++, n++) {
-        if (n->region == 1 && (n->flags & CLOTH_NODE_FIXED) == 0) {
-            n->prev_pos = n->pos;
-            n->pos.y += n->step.y - 0.0013611111376020642;
-            if (n->pos.y < 0.01f) {
-                n->pos.y = 0.01f;
+    for (i = 0, node = cloth_nodes; i < cloth_node_count; i++, node++) {
+        if (node->region == 1 && (node->flags & CLOTH_NODE_FIXED) == 0) {
+            node->prev_pos = node->pos;
+            node->pos.y += node->step.y - 0.0013611111376020642;
+            if (node->pos.y < 0.01f) {
+                node->pos.y = 0.01f;
             }
-            n->step.y -= 0.0027222224f;
+            node->step.y -= 0.0027222224f;
         }
     }
     for (i = 0, edge = cloth_links; i < cloth_link_count; i++, edge++) {
@@ -526,76 +526,76 @@ void cloth_update_dangle_mode(void) {
         b = edge->b;
         length = cloth_link_delta(&a->pos, &b->pos, &delta);
         if (length - 0.0001f > edge->len_sq) {
-            f32 inv, r, s, k, wa, wb;
+            f32 inv, rest_length, stretch, inv_weight, share_a, share_b;
             inv = mathutil_rsqrt_and_sqrt(length, &length);
-            r = mathutil_sqrt(edge->len_sq);
-            s = inv * (length - r);
-            length = s;
-            delta.x *= s;
-            delta.y *= s;
-            delta.z *= s;
-            k = 1.0f / (a->weight + b->weight);
-            wa = a->weight * k;
-            wb = b->weight * k;
-            a->pos.x -= delta.x * wa;
-            a->pos.y -= delta.y * wa;
-            a->pos.z -= delta.z * wa;
-            b->pos.x += delta.x * wb;
-            b->pos.y += delta.y * wb;
-            b->pos.z += delta.z * wb;
+            rest_length = mathutil_sqrt(edge->len_sq);
+            stretch = inv * (length - rest_length);
+            length = stretch;
+            delta.x *= stretch;
+            delta.y *= stretch;
+            delta.z *= stretch;
+            inv_weight = 1.0f / (a->weight + b->weight);
+            share_a = a->weight * inv_weight;
+            share_b = b->weight * inv_weight;
+            a->pos.x -= delta.x * share_a;
+            a->pos.y -= delta.y * share_a;
+            a->pos.z -= delta.z * share_a;
+            b->pos.x += delta.x * share_b;
+            b->pos.y += delta.y * share_b;
+            b->pos.z += delta.z * share_b;
         }
     }
     cam = free_camera_get();
     for (i = 0, edge = cloth_links; i < cloth_link_count; i++, edge++) {
         CasNode *a;
         CasNode *b;
-        Vec3 v;
-        f32 da, db;
+        Vec3 from_ball;
+        f32 dist_a, dist_b;
         s32 near;
         a = edge->a;
         b = edge->b;
         near = 0;
-        da = mathutil_sqrt(cloth_distance_sq(&a->pos, &cam->at));
-        db = mathutil_sqrt(cloth_distance_sq(&b->pos, &cam->at));
-        if (da < 0.55f || db < 0.55f) {
+        dist_a = mathutil_sqrt(cloth_distance_sq(&a->pos, &cam->at));
+        dist_b = mathutil_sqrt(cloth_distance_sq(&b->pos, &cam->at));
+        if (dist_a < 0.55f || dist_b < 0.55f) {
             near = 1;
         }
         if (near) {
-            da = 0.55f / da;
-            db = 0.55f / db;
-            if ((a->flags & CLOTH_NODE_FIXED) == 0 && da > 1.0f) {
-                v.x = a->pos.x - cam->at.x;
-                v.y = a->pos.y - cam->at.y;
-                v.z = a->pos.z - cam->at.z;
-                v.x *= da;
-                v.y *= da;
-                v.z *= da;
-                a->pos.x = v.x + cam->at.x;
-                a->pos.y = v.y + cam->at.y;
-                a->pos.z = v.z + cam->at.z;
+            dist_a = 0.55f / dist_a;
+            dist_b = 0.55f / dist_b;
+            if ((a->flags & CLOTH_NODE_FIXED) == 0 && dist_a > 1.0f) {
+                from_ball.x = a->pos.x - cam->at.x;
+                from_ball.y = a->pos.y - cam->at.y;
+                from_ball.z = a->pos.z - cam->at.z;
+                from_ball.x *= dist_a;
+                from_ball.y *= dist_a;
+                from_ball.z *= dist_a;
+                a->pos.x = from_ball.x + cam->at.x;
+                a->pos.y = from_ball.y + cam->at.y;
+                a->pos.z = from_ball.z + cam->at.z;
             }
-            if ((b->flags & CLOTH_NODE_FIXED) == 0 && db > 1.0f) {
-                v.x = b->pos.x - cam->at.x;
-                v.y = b->pos.y - cam->at.y;
-                v.z = b->pos.z - cam->at.z;
-                v.x *= db;
-                v.y *= db;
-                v.z *= db;
-                b->pos.x = v.x + cam->at.x;
-                b->pos.y = v.y + cam->at.y;
-                b->pos.z = v.z + cam->at.z;
+            if ((b->flags & CLOTH_NODE_FIXED) == 0 && dist_b > 1.0f) {
+                from_ball.x = b->pos.x - cam->at.x;
+                from_ball.y = b->pos.y - cam->at.y;
+                from_ball.z = b->pos.z - cam->at.z;
+                from_ball.x *= dist_b;
+                from_ball.y *= dist_b;
+                from_ball.z *= dist_b;
+                b->pos.x = from_ball.x + cam->at.x;
+                b->pos.y = from_ball.y + cam->at.y;
+                b->pos.z = from_ball.z + cam->at.z;
             }
         }
     }
-    for (i = 0, n = cloth_nodes; i < cloth_node_count; i++, n++) {
-        n->step.x = n->pos.x - n->prev_pos.x;
-        n->step.y = n->pos.y - n->prev_pos.y;
-        n->step.z = n->pos.z - n->prev_pos.z;
+    for (i = 0, node = cloth_nodes; i < cloth_node_count; i++, node++) {
+        node->step.x = node->pos.x - node->prev_pos.x;
+        node->step.y = node->pos.y - node->prev_pos.y;
+        node->step.z = node->pos.z - node->prev_pos.z;
     }
-    for (i = 0, n = cloth_nodes; i < cloth_node_count; i++, n++) {
-        if (n->region == 1 && (n->flags & CLOTH_NODE_FIXED) == 0) {
-            for (j = 0; j < n->vertex_count; j++) {
-                out[n->vertex_indices[j]].pos = n->pos;
+    for (i = 0, node = cloth_nodes; i < cloth_node_count; i++, node++) {
+        if (node->region == 1 && (node->flags & CLOTH_NODE_FIXED) == 0) {
+            for (j = 0; j < node->vertex_count; j++) {
+                out[node->vertex_indices[j]].pos = node->pos;
             }
         }
     }
@@ -624,7 +624,7 @@ void cloth_update_spin_mode(void) {
     CasEdge *edge;
     u32 i;
     u32 j;
-    CasNode *n;
+    CasNode *node;
     f32 mtx[3][4];
 
     mathutil_mtxA_from_identity();
@@ -638,21 +638,21 @@ void cloth_update_spin_mode(void) {
         return;
     }
     out = av_disp_get_effective_vertices(model);
-    for (i = 0, n = cloth_nodes; i < cloth_node_count; i++, n++) {
-        if (n->region == 1 && (n->flags & CLOTH_NODE_FIXED) == 0) {
-            n->prev_pos = n->pos;
-            n->pos.y += n->step.y - 0.0013611111376020642;
-            if (n->pos.y < 0.01f) {
-                n->pos.y = 0.01f;
+    for (i = 0, node = cloth_nodes; i < cloth_node_count; i++, node++) {
+        if (node->region == 1 && (node->flags & CLOTH_NODE_FIXED) == 0) {
+            node->prev_pos = node->pos;
+            node->pos.y += node->step.y - 0.0013611111376020642;
+            if (node->pos.y < 0.01f) {
+                node->pos.y = 0.01f;
             }
-            n->step.y -= 0.0027222224f;
+            node->step.y -= 0.0027222224f;
         }
     }
-    for (i = 0, n = cloth_nodes; i < cloth_node_count; i++, n++) {
-        if (n->region != 1 || (n->flags & CLOTH_NODE_FIXED) != 0) {
+    for (i = 0, node = cloth_nodes; i < cloth_node_count; i++, node++) {
+        if (node->region != 1 || (node->flags & CLOTH_NODE_FIXED) != 0) {
             mathutil_mtxA_from_identity();
             mathutil_mtxA_mult_right(mtx);
-            mathutil_mtxA_tf_point(&n->rest_pos, &n->pos);
+            mathutil_mtxA_tf_point(&node->rest_pos, &node->pos);
         }
     }
     for (i = 0, edge = cloth_links; i < cloth_link_count; i++, edge++) {
@@ -664,33 +664,33 @@ void cloth_update_spin_mode(void) {
         b = edge->b;
         length = cloth_link_delta(&a->pos, &b->pos, &delta);
         if (length - 0.0001f > edge->len_sq) {
-            f32 inv, r, s, k, wa, wb;
+            f32 inv, rest_length, stretch, inv_weight, share_a, share_b;
             inv = mathutil_rsqrt_and_sqrt(length, &length);
-            r = mathutil_sqrt(edge->len_sq);
-            s = inv * (length - r);
-            length = s;
-            delta.x *= s;
-            delta.y *= s;
-            delta.z *= s;
-            k = 1.0f / (a->weight + b->weight);
-            wa = a->weight * k;
-            wb = b->weight * k;
-            a->pos.x -= delta.x * wa;
-            a->pos.y -= delta.y * wa;
-            a->pos.z -= delta.z * wa;
-            b->pos.x += delta.x * wb;
-            b->pos.y += delta.y * wb;
-            b->pos.z += delta.z * wb;
+            rest_length = mathutil_sqrt(edge->len_sq);
+            stretch = inv * (length - rest_length);
+            length = stretch;
+            delta.x *= stretch;
+            delta.y *= stretch;
+            delta.z *= stretch;
+            inv_weight = 1.0f / (a->weight + b->weight);
+            share_a = a->weight * inv_weight;
+            share_b = b->weight * inv_weight;
+            a->pos.x -= delta.x * share_a;
+            a->pos.y -= delta.y * share_a;
+            a->pos.z -= delta.z * share_a;
+            b->pos.x += delta.x * share_b;
+            b->pos.y += delta.y * share_b;
+            b->pos.z += delta.z * share_b;
         }
     }
-    for (i = 0, n = cloth_nodes; i < cloth_node_count; i++, n++) {
-        n->step.x = n->pos.x - n->prev_pos.x;
-        n->step.y = n->pos.y - n->prev_pos.y;
-        n->step.z = n->pos.z - n->prev_pos.z;
+    for (i = 0, node = cloth_nodes; i < cloth_node_count; i++, node++) {
+        node->step.x = node->pos.x - node->prev_pos.x;
+        node->step.y = node->pos.y - node->prev_pos.y;
+        node->step.z = node->pos.z - node->prev_pos.z;
     }
-    for (i = 0, n = cloth_nodes; i < cloth_node_count; i++, n++) {
-        for (j = 0; j < n->vertex_count; j++) {
-            out[n->vertex_indices[j]].pos = n->pos;
+    for (i = 0, node = cloth_nodes; i < cloth_node_count; i++, node++) {
+        for (j = 0; j < node->vertex_count; j++) {
+            out[node->vertex_indices[j]].pos = node->pos;
         }
     }
 }

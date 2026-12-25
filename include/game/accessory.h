@@ -12,6 +12,7 @@
 
 /* A point of the cloth. */
 /* AccessoryNode.flags */
+#define ACCESSORY_NODE_ON_GROUND 0x4
 #define ACCESSORY_NODE_FIXED 0x1  /* follows the skeleton; the others hang from it */
 
 /* Accessory.flags */

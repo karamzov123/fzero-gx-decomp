@@ -1272,8 +1272,8 @@ f32 camera_car_sound_gains[8] = { 1.0f, 1.0f, 0.8f, 0.7f, 0.4f, 0.3f, 0.2f, 0.1f
 
 void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
     s8 slot;
-    s32 id;
-    u32 me;
+    s32 view_car;
+    u32 view;
     u8 level;
     u32 flags;
     u8 prev[4];
@@ -1288,13 +1288,13 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
     u8 slotB;
     f32 speed;
 #if VERSION != VERSION_JPN
-    s8 m;
+    s8 drawn_order;
 #endif
     s8 done;
     u8 gain;
     u32 n;
     s32 found;
-    s32 kk;
+    s32 old_slot;
 
     CarProgress *target;
     s8 pan;
@@ -1303,7 +1303,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
     s8 doppler_fine;
     u8 se_volume;
 
-    Vec3 p;
+    Vec3 car_pos;
     RaceState info;
 
     mode = game_get_submode();
@@ -1311,20 +1311,20 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
         return;
     }
 
-    id = camera_get_current_view_car();
-    for (kk = 0; kk < 4; kk++) {
-        prev[kk] = sound_car_slots[kk].id;
+    view_car = camera_get_current_view_car();
+    for (old_slot = 0; old_slot < 4; old_slot++) {
+        prev[old_slot] = sound_car_slots[old_slot].id;
     }
     numCams = camera_get_view_count();
-    me = camera_manager->current_view;
+    view = camera_manager->current_view;
     if (max > count) {
         max = count;
     }
 
     for (i = 0; i < count; i++) {
         sound_cars_by_distance[i] = i;
-        car_get_pos(i, &p);
-        sound_car_dists_sq[i] = vec3_distance_sq(&p, pos);
+        car_get_pos(i, &car_pos);
+        sound_car_dists_sq[i] = vec3_distance_sq(&car_pos, pos);
     }
     qsort(sound_cars_by_distance, count, 1, (int (*)(const void *, const void *))camera_compare_car_dist);
 
@@ -1352,7 +1352,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
             others = 0;
             slot = 0;
         } else if (sound_car_slot_count < 4) {
-            if (me == 1) {
+            if (view == 1) {
                 others = 1;
                 slot = 3;
             } else {
@@ -1361,7 +1361,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
             }
         } else {
             others = 1;
-            slot = me + 2;
+            slot = view + 2;
         }
         break;
     case 3:
@@ -1376,10 +1376,10 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
     }
 
     for (j = 0; j < count; j++) {
-        if (id == sound_cars_by_distance[j]) {
-            flags = car_get_flags(id);
-            level = sound_calc_car_volume_and_pan(id, &pan, &span, &se_volume);
-            speed = car_get_engine_speed(id);
+        if (view_car == sound_cars_by_distance[j]) {
+            flags = car_get_flags(view_car);
+            level = sound_calc_car_volume_and_pan(view_car, &pan, &span, &se_volume);
+            speed = car_get_engine_speed(view_car);
             if (mode == SMD_GAME_RACE_START && game_is_rolling_start() == 0) {
                 if (numCams == 1) {
                     speed *= 5.0f;
@@ -1392,51 +1392,51 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
             speed *= 16.933332f;
             engine_pitch = __OSf32tou8(clampf(speed, 1.0f, 127.0f));
 
-            if (sound_cars_by_distance[j] != sound_car_slots[me].id) {
-                sound_car_slots[me].id = sound_cars_by_distance[j];
-                sound_car_slots[me].flags |= SOUND_SLOT_NEW_CAR | SOUND_SLOT_GLIDE_PITCH;
+            if (sound_cars_by_distance[j] != sound_car_slots[view].id) {
+                sound_car_slots[view].id = sound_cars_by_distance[j];
+                sound_car_slots[view].flags |= SOUND_SLOT_NEW_CAR | SOUND_SLOT_GLIDE_PITCH;
             } else {
-                sound_car_slots[me].flags &= ~SOUND_SLOT_NEW_CAR;
+                sound_car_slots[view].flags &= ~SOUND_SLOT_NEW_CAR;
             }
-            sound_car_slots[me].dist_sq = sound_car_dists_sq[sound_cars_by_distance[j]];
-            sound_car_slots[me].se_volume = se_volume;
-            sound_car_slots[me].pan = pan;
-            sound_car_slots[me].span = span;
-            sound_car_slots[me].volume = level;
-            if (sound_car_slots[me].flags & SOUND_SLOT_GLIDE_PITCH) {
-                u8 now = sound_car_slots[me].engine_pitch;
-                u8 d = now - engine_pitch;
-                if (PPC_ABS(d) > 4) {
-                    if (d > 0) {
-                        sound_car_slots[me].engine_pitch = now + 4;
+            sound_car_slots[view].dist_sq = sound_car_dists_sq[sound_cars_by_distance[j]];
+            sound_car_slots[view].se_volume = se_volume;
+            sound_car_slots[view].pan = pan;
+            sound_car_slots[view].span = span;
+            sound_car_slots[view].volume = level;
+            if (sound_car_slots[view].flags & SOUND_SLOT_GLIDE_PITCH) {
+                u8 now = sound_car_slots[view].engine_pitch;
+                u8 pitch_change = now - engine_pitch;
+                if (PPC_ABS(pitch_change) > 4) {
+                    if (pitch_change > 0) {
+                        sound_car_slots[view].engine_pitch = now + 4;
                     } else {
-                        sound_car_slots[me].engine_pitch = now - 4;
+                        sound_car_slots[view].engine_pitch = now - 4;
                     }
                 }
             } else {
-                sound_car_slots[me].flags &= ~SOUND_SLOT_GLIDE_PITCH;
-                sound_car_slots[me].engine_pitch = engine_pitch;
+                sound_car_slots[view].flags &= ~SOUND_SLOT_GLIDE_PITCH;
+                sound_car_slots[view].engine_pitch = engine_pitch;
             }
 
-            sound_calc_car_doppler_pitch(me, engine_pitch, me, &doppler_coarse, &doppler_fine);
+            sound_calc_car_doppler_pitch(view, engine_pitch, view, &doppler_coarse, &doppler_fine);
             if (se_volume != 0) {
                 SndSendControlChange(1, 0x10, 0xb0270000, se_volume);
                 SndSendControlChange(1, 0x10, 0xb02a0000, pan);
             }
-            sound_update_car_air_and_drift_sounds(id, flags, me, level);
-            sound_play_car_event_se(id, me);
-            sound_play_car_engine_start_se(id);
+            sound_update_car_air_and_drift_sounds(view_car, flags, view, level);
+            sound_play_car_event_se(view_car, view);
+            sound_play_car_engine_start_se(view_car);
 
             if (level != 0) {
                 slotA = 0;
                 slotB = 0;
                 if (flags & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE)) {
-                    sound_send_track_command(me, 0xa5100000, 0);
-                    sound_send_track_command(me, 0xa6000000, 0);
+                    sound_send_track_command(view, 0xa5100000, 0);
+                    sound_send_track_command(view, 0xa6000000, 0);
                 } else {
-                    sound_send_track_command(me, 0xa5100000, level);
-                    sound_send_track_command(me, 0xa5200000, pan);
-                    sound_send_track_command(me, 0xa6000000, engine_pitch);
+                    sound_send_track_command(view, 0xa5100000, level);
+                    sound_send_track_command(view, 0xa5200000, pan);
+                    sound_send_track_command(view, 0xa6000000, engine_pitch);
                 }
                 for (k = 0; k < numCams; k++) {
                     if (sound_car_slots[k].id != 0xff && !(car_get_flags(sound_car_slots[k].id) & BODY_ENERGY_OUT) &&
@@ -1452,8 +1452,8 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                         break;
                     }
                 }
-                if (slotA == me) {
-                    if (((car_get_surface_flags(id) / SURFACE_DIRT) & 1) && !(flags & BODY_ENERGY_OUT)) {
+                if (slotA == view) {
+                    if (((car_get_surface_flags(view_car) / SURFACE_DIRT) & 1) && !(flags & BODY_ENERGY_OUT)) {
                         sound_send_track_command(4, 0xa5100000, level);
                         sound_send_track_command(4, 0xa6000000, engine_pitch);
 #if VERSION == VERSION_JPN
@@ -1464,8 +1464,8 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                         sound_send_track_command(4, 0xa6000000, 0);
                     }
                 }
-                if (slotB == me) {
-                    if (((car_get_surface_flags(id) / SURFACE_LAVA) & 1) && !(flags & BODY_ENERGY_OUT)) {
+                if (slotB == view) {
+                    if (((car_get_surface_flags(view_car) / SURFACE_LAVA) & 1) && !(flags & BODY_ENERGY_OUT)) {
                         sound_send_track_command(5, 0xa5100000, level);
                         sound_send_track_command(5, 0xa6000000, engine_pitch);
 #if VERSION == VERSION_JPN
@@ -1476,39 +1476,39 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                         sound_send_track_command(5, 0xa6000000, 0);
                     }
                 }
-                if (((car_get_surface_flags(id) / SURFACE_JUMP_PLATE) & 1) && car_get_speed(id) > 850.0f &&
-                    !(sound_car_slots[me].flags & SOUND_SLOT_JUMP_PLATE)) {
+                if (((car_get_surface_flags(view_car) / SURFACE_JUMP_PLATE) & 1) && car_get_speed(view_car) > 850.0f &&
+                    !(sound_car_slots[view].flags & SOUND_SLOT_JUMP_PLATE)) {
                     sound_se_play(SE_JUMP_PLATE);
-                    sound_car_slots[me].flags |= SOUND_SLOT_JUMP_PLATE;
+                    sound_car_slots[view].flags |= SOUND_SLOT_JUMP_PLATE;
                 } else {
-                    sound_car_slots[me].flags &= ~SOUND_SLOT_JUMP_PLATE;
+                    sound_car_slots[view].flags &= ~SOUND_SLOT_JUMP_PLATE;
                 }
                 switch (camera_manager->mode) {
                 case VIEWS_LIVE:
-                    sound_send_track_command(me, 0xa7000000, doppler_coarse);
-                    sound_send_track_command(me, 0xa7100000, doppler_fine);
+                    sound_send_track_command(view, 0xa7000000, doppler_coarse);
+                    sound_send_track_command(view, 0xa7100000, doppler_fine);
                     break;
                 default:
 #if VERSION == VERSION_JPN
                     if ((game_total_frame_count & 7) == 0) {
-                        sound_send_track_command(me, 0xa7000000, 0);
-                        sound_send_track_command(me, 0xa7100000, 0);
+                        sound_send_track_command(view, 0xa7000000, 0);
+                        sound_send_track_command(view, 0xa7100000, 0);
                     }
 #else
                     if (((game_total_frame_count + 3) & 7) == 0) {
-                        sound_send_track_command(me, 0xa7000000, 0);
+                        sound_send_track_command(view, 0xa7000000, 0);
                     }
                     if (((game_total_frame_count + 4) & 7) == 0) {
-                        sound_send_track_command(me, 0xa7100000, 0);
+                        sound_send_track_command(view, 0xa7100000, 0);
                     }
 #endif
                     break;
                 }
             }
 
-            target = car_get_body(id)->progress;
+            target = car_get_body(view_car)->progress;
             if (target != 0) {
-                sound_play_reverse_and_lap_se(id, me, target);
+                sound_play_reverse_and_lap_se(view_car, view, target);
                 if (numCams < 2 && target != 0 && target != (CarProgress *)-1) {
                     if ((target->road.m_search & (ROAD_CAPSULE | ROAD_CYLINDER)) && !(target->road.m_search & ROAD_OUTSIDE)) {
                         f32 rate = target->road.road_flat_width;
@@ -1541,19 +1541,19 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
 #endif
                     }
                 }
-                sound_prev_car_laps[me] = target->lap;
+                sound_prev_car_laps[view] = target->lap;
             }
-            sound_prev_car_flags[me] = flags;
+            sound_prev_car_flags[view] = flags;
         }
     }
 
 #if VERSION == VERSION_JPN
     for (done = 0, n = 0; done < others; n++)
 #else
-    for (done = 0, m = 0, n = 0; done < others; n++, m++)
+    for (done = 0, drawn_order = 0, n = 0; done < others; n++, drawn_order++)
 #endif
     {
-        if (id == sound_cars_by_distance[n]) {
+        if (view_car == sound_cars_by_distance[n]) {
             continue;
         }
         gain = camera_car_sound_gains[slot] * sound_calc_car_volume_and_pan(sound_cars_by_distance[n], &pan, &span, &se_volume);
@@ -1570,10 +1570,10 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
         speed *= 16.933332f;
         engine_pitch = __OSf32tou8(clampf(speed, 1.0f, 127.0f));
 
-        if (sound_cars_by_distance[n] != sound_car_slots[me].id) {
+        if (sound_cars_by_distance[n] != sound_car_slots[view].id) {
             found = 0;
-            for (kk = 0; kk < 4; kk++) {
-                if (prev[kk] == sound_cars_by_distance[n]) {
+            for (old_slot = 0; old_slot < 4; old_slot++) {
+                if (prev[old_slot] == sound_cars_by_distance[n]) {
                     found = 1;
                 }
             }
@@ -1593,9 +1593,9 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
         sound_car_slots[slot].volume = gain;
         if (sound_car_slots[slot].flags & SOUND_SLOT_GLIDE_PITCH) {
             u8 now = sound_car_slots[slot].engine_pitch;
-            u8 d = now - engine_pitch;
-            if (PPC_ABS(d) > 4) {
-                if (d > 0) {
+            u8 pitch_change = now - engine_pitch;
+            if (PPC_ABS(pitch_change) > 4) {
+                if (pitch_change > 0) {
                     sound_car_slots[slot].engine_pitch = now + 4;
                 } else {
                     sound_car_slots[slot].engine_pitch = now - 4;
@@ -1607,7 +1607,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
             sound_car_slots[slot].engine_pitch = engine_pitch;
         }
 
-        sound_calc_car_doppler_pitch(slot, engine_pitch, me, &doppler_coarse, &doppler_fine);
+        sound_calc_car_doppler_pitch(slot, engine_pitch, view, &doppler_coarse, &doppler_fine);
         if (se_volume != 0) {
             SndSendControlChange(1, 0x10, 0xb0270000, se_volume);
             SndSendControlChange(1, 0x10, 0xb02a0000, pan);
@@ -1617,7 +1617,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
         flags = car_get_flags(sound_cars_by_distance[n]);
         if (gain != 0 && !(flags & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE))) {
 #if VERSION != VERSION_JPN
-            if (((game_total_frame_count + m) & 3) == 0)
+            if (((game_total_frame_count + drawn_order) & 3) == 0)
 #endif
             {
                 sound_send_track_command(slot, 0xa5100000, gain);

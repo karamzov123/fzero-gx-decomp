@@ -219,19 +219,19 @@ static inline void shadowmap_negate_vec(Vec3 *src, Vec3 *dst) {
 /* locked-cache current matrix (translation column) */
 void shadowmap_update(ShadowMap *entry) {
     CarBody *target;
-    f32 (*m)[4];
+    f32 (*mtx)[4];
     f32 dist;
-    f32 ax;
-    f32 ay;
-    f32 az;
+    f32 abs_x;
+    f32 abs_y;
+    f32 abs_z;
     f32 alpha;
     Vec3 *axis;
-    Vec3 c;
-    Vec3 a;
-    Vec3 b;
-    Vec3 e;
-    Vec3 f;
-    Vec3 d;
+    Vec3 side;
+    Vec3 along;
+    Vec3 normal;
+    Vec3 down_side;
+    Vec3 down_along;
+    Vec3 down;
     Vec3 axis_x;
     Vec3 axis_y;
     Vec3 axis_z;
@@ -248,13 +248,13 @@ void shadowmap_update(ShadowMap *entry) {
         return;
     }
     entry->flags |= SHADOW_IN_VIEW;
-    ax = PPC_FABS(target->ground_normal.x);
-    ay = PPC_FABS(target->ground_normal.y);
-    az = PPC_FABS(target->ground_normal.z);
-    if (ax <= ay && ax <= az) {
+    abs_x = PPC_FABS(target->ground_normal.x);
+    abs_y = PPC_FABS(target->ground_normal.y);
+    abs_z = PPC_FABS(target->ground_normal.z);
+    if (abs_x <= abs_y && abs_x <= abs_z) {
         axis_x = (Vec3){1.0f, 0.0f, 0.0f};
         axis = &axis_x;
-    } else if (ay <= az && ay <= ax) {
+    } else if (abs_y <= abs_z && abs_y <= abs_x) {
         axis_y = (Vec3){0.0f, 1.0f, 0.0f};
         axis = &axis_y;
     } else {
@@ -262,47 +262,47 @@ void shadowmap_update(ShadowMap *entry) {
         axis = &axis_z;
     }
     if ((entry->flags >> 1) & 1) {
-        a = *axis;
-        b = target->ground_normal;
-        mathutil_vec_cross_prod(&a, &b, &c);
-        mathutil_vec_cross_prod(&b, &c, &a);
-        mathutil_vec_cross_prod(&c, &a, &b);
-        mathutil_vec_normalize_len(&c);
-        mathutil_vec_normalize_len(&a);
-        mathutil_vec_normalize_len(&b);
-        entry->mtx[0][0] = c.x;
-        entry->mtx[0][1] = a.x;
-        entry->mtx[0][2] = b.x;
+        along = *axis;
+        normal = target->ground_normal;
+        mathutil_vec_cross_prod(&along, &normal, &side);
+        mathutil_vec_cross_prod(&normal, &side, &along);
+        mathutil_vec_cross_prod(&side, &along, &normal);
+        mathutil_vec_normalize_len(&side);
+        mathutil_vec_normalize_len(&along);
+        mathutil_vec_normalize_len(&normal);
+        entry->mtx[0][0] = side.x;
+        entry->mtx[0][1] = along.x;
+        entry->mtx[0][2] = normal.x;
         entry->mtx[0][3] = target->ground_point.x;
-        entry->mtx[1][0] = c.y;
-        entry->mtx[1][1] = a.y;
-        entry->mtx[1][2] = b.y;
+        entry->mtx[1][0] = side.y;
+        entry->mtx[1][1] = along.y;
+        entry->mtx[1][2] = normal.y;
         entry->mtx[1][3] = target->ground_point.y;
-        entry->mtx[2][0] = c.z;
-        entry->mtx[2][1] = a.z;
-        entry->mtx[2][2] = b.z;
+        entry->mtx[2][0] = side.z;
+        entry->mtx[2][1] = along.z;
+        entry->mtx[2][2] = normal.z;
         entry->mtx[2][3] = target->ground_point.z;
     } else {
-        shadowmap_negate_vec(&target->ground_normal, &d);
-        mathutil_vec_cross_prod(axis, &d, &e);
-        mathutil_vec_normalize_len(&e);
-        mathutil_vec_cross_prod(&d, &e, &f);
-        mathutil_vec_normalize_len(&f);
+        shadowmap_negate_vec(&target->ground_normal, &down);
+        mathutil_vec_cross_prod(axis, &down, &down_side);
+        mathutil_vec_normalize_len(&down_side);
+        mathutil_vec_cross_prod(&down, &down_side, &down_along);
+        mathutil_vec_normalize_len(&down_along);
         {
             Vec3 trans = {0.0f, 0.0f, 0.0f};
-            m = av_system_mathutil_data->mtxA;
-            m[0][0] = e.x;
-            m[0][1] = f.x;
-            m[0][2] = d.x;
-            m[0][3] = trans.x;
-            m[1][0] = e.y;
-            m[1][1] = f.y;
-            m[1][2] = d.y;
-            m[1][3] = trans.y;
-            m[2][0] = e.z;
-            m[2][1] = f.z;
-            m[2][2] = d.z;
-            m[2][3] = trans.z;
+            mtx = av_system_mathutil_data->mtxA;
+            mtx[0][0] = down_side.x;
+            mtx[0][1] = down_along.x;
+            mtx[0][2] = down.x;
+            mtx[0][3] = trans.x;
+            mtx[1][0] = down_side.y;
+            mtx[1][1] = down_along.y;
+            mtx[1][2] = down.y;
+            mtx[1][3] = trans.y;
+            mtx[2][0] = down_side.z;
+            mtx[2][1] = down_along.z;
+            mtx[2][2] = down.z;
+            mtx[2][3] = trans.z;
         }
         mathutil_mtxA_push();
         mathutil_mtxA_rigid_invert();

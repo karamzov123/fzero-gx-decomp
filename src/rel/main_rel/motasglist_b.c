@@ -934,80 +934,80 @@ void skl_rotate_mtxA_x_axis_to(Vec3 *target) {
 /* retail translates mtxA in place (each fmadds result in its LC column register) */
 void skl_solve_ik(Skeleton *skeleton, SkeletonJoint *joint) {
     SkeletonJoint *chain[3];
-    Vec3 v;
-    Vec3 w;
-    Vec3 p;
-    Vec3 *pp = &p;
+    Vec3 to_end;
+    Vec3 bone_dir;
+    Vec3 middle;
+    Vec3 *pp = &middle;
     SkeletonJoint *nodes;
     SkeletonJoint *node;
     SkeletonJoint *root;
-    s32 n;
-    f32 len;
-    f32 a;
-    f32 b;
-    f32 x;
-    f32 h;
+    s32 chain_length;
+    f32 distance;
+    f32 upper_length;
+    f32 lower_length;
+    f32 middle_along;
+    f32 middle_height;
     f32 dx;
     f32 dy;
     f32 dz;
-    f32 bb;
-    f32 s;
+    f32 lower_sq;
+    f32 end_length;
 
     nodes = skeleton->joints;
-    n = 0;
+    chain_length = 0;
     if (joint->flags & JOINT_NO_LIMB) {
         return;
     }
     for (node = &nodes[joint->parent]; !(node->flags & JOINT_LIMB_ROOT); node = &nodes[node->parent]) {
-        if (n == 2 || node->parent == -1) {
+        if (chain_length == 2 || node->parent == -1) {
             break;
         }
-        chain[n++] = node;
+        chain[chain_length++] = node;
     }
-    if (n == 0 || (n == 1 && chain[0]->length > FLT_EPSILON)) {
-        chain[n++] = node;
+    if (chain_length == 0 || (chain_length == 1 && chain[0]->length > FLT_EPSILON)) {
+        chain[chain_length++] = node;
     }
     mathutil_mtxA_from_mtx(node->mtx);
-    v.x = dx = joint->mtx[0][3] - av_system_mathutil_data->mtxA[0][3];
-    v.y = dy = joint->mtx[1][3] - av_system_mathutil_data->mtxA[1][3];
-    v.z = dz = joint->mtx[2][3] - av_system_mathutil_data->mtxA[2][3];
-    len = mathutil_sqrt(mathutil_sum_of_sq_3(dx, dy, dz));
-    mathutil_vec_normalize_len(&v);
-    skl_set_mtxA_rot_from_x_axis(&v);
-    if (n > 1) {
-        a = chain[0]->length;
-        b = joint->length;
-        bb = b * b;
-        x = ((a * a) - bb + len * len) / (2.0f * len);
-        if (a > x) {
-            h = mathutil_sqrt((a * a) - x * x);
+    to_end.x = dx = joint->mtx[0][3] - av_system_mathutil_data->mtxA[0][3];
+    to_end.y = dy = joint->mtx[1][3] - av_system_mathutil_data->mtxA[1][3];
+    to_end.z = dz = joint->mtx[2][3] - av_system_mathutil_data->mtxA[2][3];
+    distance = mathutil_sqrt(mathutil_sum_of_sq_3(dx, dy, dz));
+    mathutil_vec_normalize_len(&to_end);
+    skl_set_mtxA_rot_from_x_axis(&to_end);
+    if (chain_length > 1) {
+        upper_length = chain[0]->length;
+        lower_length = joint->length;
+        lower_sq = lower_length * lower_length;
+        middle_along = ((upper_length * upper_length) - lower_sq + distance * distance) / (2.0f * distance);
+        if (upper_length > middle_along) {
+            middle_height = mathutil_sqrt((upper_length * upper_length) - middle_along * middle_along);
         } else {
-            x = a;
-            h = 0.0f;
+            middle_along = upper_length;
+            middle_height = 0.0f;
         }
         if (!(chain[0]->flags & JOINT_BEND_BACK)) {
-            h = -h;
+            middle_height = -middle_height;
         }
-        mathutil_mtxA_tf_vec_xyz(&w, x, h, 0.0f);
+        mathutil_mtxA_tf_vec_xyz(&bone_dir, middle_along, middle_height, 0.0f);
         root = chain[1];
-        pp->x = root->mtx[0][3] + w.x;
-        pp->y = root->mtx[1][3] + w.y;
-        pp->z = root->mtx[2][3] + w.z;
-        mathutil_vec_normalize_len(&w);
-        skl_set_mtxA_rot_from_x_axis(&w);
+        pp->x = root->mtx[0][3] + bone_dir.x;
+        pp->y = root->mtx[1][3] + bone_dir.y;
+        pp->z = root->mtx[2][3] + bone_dir.z;
+        mathutil_vec_normalize_len(&bone_dir);
+        skl_set_mtxA_rot_from_x_axis(&bone_dir);
         mathutil_mtxA_to_mtx(root->mtx);
-        w.x = joint->mtx[0][3] - p.x;
-        w.y = joint->mtx[1][3] - p.y;
-        w.z = joint->mtx[2][3] - p.z;
-        mathutil_vec_normalize_len(&w);
-        skl_set_mtxA_rot_from_x_axis(&w);
+        bone_dir.x = joint->mtx[0][3] - middle.x;
+        bone_dir.y = joint->mtx[1][3] - middle.y;
+        bone_dir.z = joint->mtx[2][3] - middle.z;
+        mathutil_vec_normalize_len(&bone_dir);
+        skl_set_mtxA_rot_from_x_axis(&bone_dir);
         mathutil_mtxA_set_translate(pp);
         mathutil_mtxA_to_mtx(chain[0]->mtx);
     } else {
         mathutil_mtxA_to_mtx(chain[0]->mtx);
     }
-    s = joint->length;
-    mathutil_mtxA_translate_x(s);
+    end_length = joint->length;
+    mathutil_mtxA_translate_x(end_length);
     if (joint->flags & JOINT_NO_INHERIT) {
         mathutil_mtxA_set_3x3_identity();
     }

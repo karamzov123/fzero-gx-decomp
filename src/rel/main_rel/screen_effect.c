@@ -1642,7 +1642,7 @@ void screen_effect_load_noise_mtx(void) {
 void noise_update(ScreenEffect *work) {
     u16 shift;
     s32 i;
-    s32 n;
+    s32 texture_size;
     s32 y;
     s32 x;
     s32 offset;
@@ -1652,8 +1652,8 @@ void noise_update(ScreenEffect *work) {
     f32 depth = 30.0f;
 
     shift = 0;
-    for (i = 1, n = 2; i <= 10; i++, n <<= 1) {
-        if (n == 64) {
+    for (i = 1, texture_size = 2; i <= 10; i++, texture_size <<= 1) {
+        if (texture_size == 64) {
             shift = i;
         }
     }
@@ -1683,75 +1683,75 @@ void noise_update(ScreenEffect *work) {
                 break;
             }
             case 3: {
-                s32 v = MIN(127.0f, ((work->frame * 2) % 64) * (0.2f * PPC_ABS(y % 16 - 8)));
+                s32 shift_x = MIN(127.0f, ((work->frame * 2) % 64) * (0.2f * PPC_ABS(y % 16 - 8)));
                 if (y % 32 < 16) {
-                    dx = v;
+                    dx = shift_x;
                     dy = 0;
                 } else {
-                    dx = -v;
+                    dx = -shift_x;
                     dy = 0;
                 }
                 break;
             }
             case 4: {
-                s8 t = CLAMP_LOW_FIRST((320.0f - x) / 4.0f, -128.0f, 127.0f);
-                dx = CLAMP_LOW_FIRST(t * (30 - work->frame) * (0.3 + 0.2f * PPC_ABS(y % 16 - 8)), -128.0, 127.0);
+                s8 strength = CLAMP_LOW_FIRST((320.0f - x) / 4.0f, -128.0f, 127.0f);
+                dx = CLAMP_LOW_FIRST(strength * (30 - work->frame) * (0.3 + 0.2f * PPC_ABS(y % 16 - 8)), -128.0, 127.0);
                 dy = 0;
                 break;
             }
             case 5: {
                 s16 size = screen_effect_noise_size[0] * 2;
-                s16 cx = size / 2 + size * (x / size);
-                s16 cy = size / 2 + size * (y / size);
-                s32 tx;
-                s32 ty;
-                if (cx - x < -128) tx = -128; else tx = MIN(127, cx - x);
-                dx = tx;
-                if (cy - y < -128) ty = -128; else ty = MIN(127, cy - y);
-                dy = ty;
+                s16 cell_x = size / 2 + size * (x / size);
+                s16 cell_y = size / 2 + size * (y / size);
+                s32 offset_x;
+                s32 offset_y;
+                if (cell_x - x < -128) offset_x = -128; else offset_x = MIN(127, cell_x - x);
+                dx = offset_x;
+                if (cell_y - y < -128) offset_y = -128; else offset_y = MIN(127, cell_y - y);
+                dy = offset_y;
                 break;
             }
             case 6: {
                 s16 size = screen_effect_noise_size[0];
-                s16 cx;
-                s16 cy;
+                s16 cell_x;
+                s16 cell_y;
                 if ((y / size) % 2 != 0) {
-                    cx = size / 2 + size * (x / size);
+                    cell_x = size / 2 + size * (x / size);
                 } else {
-                    cx = size * ((x - size / 2) / size);
+                    cell_x = size * ((x - size / 2) / size);
                 }
-                cy = size / 2 + size * (y / size);
-                dx = cx - x + rand15() % (size * 2) - size;
-                dy = cy - y + rand15() % (size * 2) - size;
+                cell_y = size / 2 + size * (y / size);
+                dx = cell_x - x + rand15() % (size * 2) - size;
+                dy = cell_y - y + rand15() % (size * 2) - size;
                 break;
             }
             case 7: {
                 s16 size = screen_effect_noise_size[0];
-                s32 jx = rand15() % (size / 2);
-                s32 jy = rand15() % (size / 2);
+                s32 jitter_x = rand15() % (size / 2);
+                s32 jitter_y = rand15() % (size / 2);
                 s32 quarter = size / 4;
-                s16 rx = x + jx - quarter;
-                s16 ry = y + jy - quarter;
-                s16 cx;
-                s16 cy;
-                if ((ry / size) % 2 != 0) {
-                    cx = size / 2 + size * (rx / size);
+                s16 moved_x = x + jitter_x - quarter;
+                s16 moved_y = y + jitter_y - quarter;
+                s16 cell_x;
+                s16 cell_y;
+                if ((moved_y / size) % 2 != 0) {
+                    cell_x = size / 2 + size * (moved_x / size);
                 } else {
-                    cx = size * ((rx - size / 2) / size);
+                    cell_x = size * ((moved_x - size / 2) / size);
                 }
-                cy = size / 2 + size * (ry / size);
-                dx = cx - rx;
-                dy = cy - ry;
+                cell_y = size / 2 + size * (moved_y / size);
+                dx = cell_x - moved_x;
+                dy = cell_y - moved_y;
                 break;
             }
             case 8: {
-                f32 k = -depth / 1024.0f;
-                f32 ka = k * (x - 32.0f);
-                f32 left_height = depth + ka * (x - 32.0f);
-                f32 kb = k * ((x + 1) - 32.0f);
-                f32 right_height = depth + kb * ((x + 1) - 32.0f);
-                s32 a = mathutil_atan(right_height - left_height);
-                dx = -left_height * mathutil_tan((s16)(a - (s32)mathutil_asin(1.46f * mathutil_sin(a))));
+                f32 curvature = -depth / 1024.0f;
+                f32 left_slope = curvature * (x - 32.0f);
+                f32 left_height = depth + left_slope * (x - 32.0f);
+                f32 right_slope = curvature * ((x + 1) - 32.0f);
+                f32 right_height = depth + right_slope * ((x + 1) - 32.0f);
+                s32 slope_angle = mathutil_atan(right_height - left_height);
+                dx = -left_height * mathutil_tan((s16)(slope_angle - (s32)mathutil_asin(1.46f * mathutil_sin(slope_angle))));
                 dy = 0;
                 break;
             }

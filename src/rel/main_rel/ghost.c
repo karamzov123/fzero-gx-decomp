@@ -3036,91 +3036,91 @@ s32 ghost_eval_time_diff(s32 idx, s32 *out) {
     u32 ghost_dist;
     u32 player_dist;
     s32 i;
-    u16 v;
+    u16 now;
 
     if (ghost_player_progress == 0) {
         *out = 0;
         return 0;
     }
-    v = ghost_playback_frames[idx];
-    if (v >= ghost_frame_times[idx][ghost_frame_nums[idx] - 1]) {
+    now = ghost_playback_frames[idx];
+    if (now >= ghost_frame_times[idx][ghost_frame_nums[idx] - 1]) {
         ghost_dist = game_get_lap_count() * 0xFFFF;
     } else {
         f32 segment_start;
-        u32 a;
-        u32 b;
-        u32 lo;
-        u32 hi;
+        u32 into_segment;
+        u32 segment_length;
+        u32 start_dist;
+        u32 end_dist;
         u16 *lap_progress;
         s8 *laps;
-        f32 r;
+        f32 ratio;
 
-        for (i = 0; v > ghost_frame_times[idx][i]; i++) {
+        for (i = 0; now > ghost_frame_times[idx][i]; i++) {
         }
-        a = v;
+        into_segment = now;
         i--;
         lap_progress = ghost_lap_progress[idx];
         segment_start = ghost_frame_times[idx][i];
-        lo = lap_progress[i];
-        hi = lap_progress[i + 1];
-        a -= segment_start;
+        start_dist = lap_progress[i];
+        end_dist = lap_progress[i + 1];
+        into_segment -= segment_start;
         laps = (s8 *)ghost_laps[idx];
-        lo += laps[i] * 0xFFFF;
-        hi += laps[i + 1] * 0xFFFF;
-        b = ghost_frame_times[idx][i + 1] - segment_start;
-        r = (f32)a / b;
-        ghost_dist = lo * (1.0f - r) + hi * r;
+        start_dist += laps[i] * 0xFFFF;
+        end_dist += laps[i + 1] * 0xFFFF;
+        segment_length = ghost_frame_times[idx][i + 1] - segment_start;
+        ratio = (f32)into_segment / segment_length;
+        ghost_dist = start_dist * (1.0f - ratio) + end_dist * ratio;
     }
     player_dist = 65535.0f * (ghost_player_lap_progress + ghost_player_lap);
     if (player_dist > ghost_dist) {
         GhostFrame *keys = ghost_run_frames;
-        u32 n = ghost_run_frame_num;
+        u32 frame = ghost_run_frame_num;
         f32 sum = 0.0f;
-        f32 key;
-        s32 lo;
+        f32 frame_dist;
+        s32 start_dist;
 
         do {
-            n--;
-            key = keys[n].lap_progress;
-            key += keys[n].lap * 0xFFFF;
-            sum += keys[n].frame_delta;
-        } while (ghost_dist < key);
-        lo = keys[n].lap_progress + keys[n].lap * 0xFFFF;
-        sum -= (f32)(ghost_dist - lo) /
-               (u32)(keys[n + 1].lap_progress + keys[n + 1].lap * 0xFFFF - lo);
+            frame--;
+            frame_dist = keys[frame].lap_progress;
+            frame_dist += keys[frame].lap * 0xFFFF;
+            sum += keys[frame].frame_delta;
+        } while (ghost_dist < frame_dist);
+        start_dist = keys[frame].lap_progress + keys[frame].lap * 0xFFFF;
+        sum -= (f32)(ghost_dist - start_dist) /
+               (u32)(keys[frame + 1].lap_progress + keys[frame + 1].lap * 0xFFFF - start_dist);
         *out = 1000.0f * -sum / 60.0f;
     } else {
-        s8 *h;
-        u16 *p;
+        s8 *lap;
+        u16 *progress;
         s8 *laps = (s8 *)ghost_laps[idx];
         u16 *lap_progress = ghost_lap_progress[idx];
         s32 j;
-        s32 lo;
-        u32 a;
-        u32 b;
-        f32 key;
-        f32 r;
-        f32 *t;
+        s32 start_dist;
+        u32 into_segment;
+        u32 segment_length;
+        f32 frame_dist;
+        f32 ratio;
+        f32 *times;
 
-        h = laps;
-        p = lap_progress;
+        lap = laps;
+        progress = lap_progress;
         j = 0;
         do {
-            key = *p + *h * 0xFFFF;
-            h++;
-            p++;
+            frame_dist = *progress + *lap * 0xFFFF;
+            lap++;
+            progress++;
             j++;
-        } while (player_dist > key);
+        } while (player_dist > frame_dist);
         j -= 2;
-        a = player_dist;
-        lo = lap_progress[j] + laps[j] * 0xFFFF;
-        a -= lo;
-        b = lap_progress[j + 1] + laps[j + 1] * 0xFFFF - lo;
-        r = (f32)a / b;
-        t = ghost_frame_times[idx];
-        r = t[j] + r * (t[j + 1] - t[j]);
-        r = ghost_playback_frames[idx] - r;
-        *out = 1000.0f * r / 60.0f;
+        into_segment = player_dist;
+        start_dist = lap_progress[j] + laps[j] * 0xFFFF;
+        into_segment -= start_dist;
+        segment_length = lap_progress[j + 1] + laps[j + 1] * 0xFFFF - start_dist;
+        ratio = (f32)into_segment / segment_length;
+        times = ghost_frame_times[idx];
+        ratio = times[j] + ratio * (times[j + 1] - times[j]);
+        ratio = ghost_playback_frames[idx] - ratio;
+        *out = 1000.0f * ratio / 60.0f;
     }
     return 1;
 }

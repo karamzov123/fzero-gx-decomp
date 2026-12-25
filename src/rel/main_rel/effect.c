@@ -1712,13 +1712,13 @@ void effect_update_rstart_e3scn_ring(EffectObject *effect) {
 void effect_draw_rstart_e3scn_ring(EffectObject *effect)
 {
     AvModel *child;
-    f32 d;
+    f32 model_scale;
     f32 t;
-    f32 vx;
-    f32 vy;
-    f32 vz;
-    Vec3 v; /* never written: retail reads the frame words as the calls above left them */
-    Vec3 *pv = &v;
+    f32 unset_x;
+    f32 unset_y;
+    f32 unset_z;
+    Vec3 unset; /* never written: retail reads the frame words as the calls above left them */
+    Vec3 *unset_ptr = &unset;
     AvModel *entity;
     Mtx mtx;
 
@@ -1730,12 +1730,12 @@ void effect_draw_rstart_e3scn_ring(EffectObject *effect)
     }
     entity = EFFECT_MODEL(EFFECT_MODEL_14);
     mathutil_mtxA_set_3x3_identity();
-    d = effect->scale / entity->radius;
-    mathutil_mtxA_scale_uniform(d * t);
-    vx = pv->x;
-    vy = pv->y;
-    vz = pv->z;
-    t = mathutil_sqrt(mathutil_sum_of_sq_3(vx, vy, vz));
+    model_scale = effect->scale / entity->radius;
+    mathutil_mtxA_scale_uniform(model_scale * t);
+    unset_x = unset_ptr->x;
+    unset_y = unset_ptr->y;
+    unset_z = unset_ptr->z;
+    t = mathutil_sqrt(mathutil_sum_of_sq_3(unset_x, unset_y, unset_z));
     if (t > 0.1f + (2.0f * effect->scale)) {
         mathutil_mtxA_to_mtx(mtx);
         mathutil_mtxA_from_scale_uniform((t - (2.0f * effect->scale)) / t);

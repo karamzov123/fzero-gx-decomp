@@ -2130,28 +2130,28 @@ void hud_draw_story_gauges(void) {
     FontDrawPacket count_packet;
     FontDrawPacket speed_packet;
     FontDrawPacket distance_packet;
-    s8 a;
-    s8 d;
+    s8 total;
+    s8 collected;
     s32 shown_count;
-    s8 cur;
-    f32 x0;
-    f32 y0;
-    f32 s;
-    s32 n;
-    s32 m;
+    s8 shown;
+    f32 left;
+    f32 top;
+    f32 size;
+    s32 value;
+    s32 target;
     s32 i;
     f32 scale;
-    f32 y;
-    f32 v;
-    s32 j;
-    s32 c;
-    f32 t;
+    f32 pointer_y;
+    f32 distance_left;
+    s32 digit;
+    s32 digits_left;
+    f32 digit_x;
 
-    n = 0;
+    value = 0;
     if (hud_story_source.timer != NULL) {
-        n = *hud_story_source.timer;
+        value = *hud_story_source.timer;
     }
-    hud_draw_time_left(n);
+    hud_draw_time_left(value);
 
     if (HUD_SHOWS(camera_get_current_view(), HUD_STORY_COUNT)) {
         if (camera_get_view_count() == 1) {
@@ -2163,25 +2163,25 @@ void hud_draw_story_gauges(void) {
         count_packet.y = 24.0f;
         SprToBuf(&count_packet);
 
-        a = phys_get_obj_count(PHYS_TYPE_FLAG0);
-        d = a - phys_count_remaining_objs(1);
+        total = phys_get_obj_count(PHYS_TYPE_FLAG0);
+        collected = total - phys_count_remaining_objs(1);
         scale = 1.0f;
-        shown_count = d;
+        shown_count = collected;
         if (hud_story_source.timer != NULL) {
-            n = *hud_story_source.timer;
-            if (n > 0) {
-                shown_count = d - 1;
-                scale = hud_calc_count_shrink_scale(n, scale);
+            value = *hud_story_source.timer;
+            if (value > 0) {
+                shown_count = collected - 1;
+                scale = hud_calc_count_shrink_scale(value, scale);
             }
         }
-        cur = shown_count;
+        shown = shown_count;
         count_packet = sprite_default_packet;
         count_packet.image = BMP_STO_ASC_2;
-        sprite_set_image_rect(&count_packet, count_packet.image, (s8)(cur / 10) * 18, 0, 18, 24);
+        sprite_set_image_rect(&count_packet, count_packet.image, (s8)(shown / 10) * 18, 0, 18, 24);
         count_packet.x = 133.0f;
         count_packet.y = 36.0f;
         count_packet.flags = SPRITE_LEFT;
-        if ((s8)(cur / 10) != (s8)(d / 10)) {
+        if ((s8)(shown / 10) != (s8)(collected / 10)) {
             count_packet.scale_y = scale;
             count_packet.alpha = scale;
         }
@@ -2189,11 +2189,11 @@ void hud_draw_story_gauges(void) {
 
         count_packet = sprite_default_packet;
         count_packet.image = BMP_STO_ASC_2;
-        sprite_set_image_rect(&count_packet, count_packet.image, (s8)(cur % 10) * 18, 0, 18, 24);
+        sprite_set_image_rect(&count_packet, count_packet.image, (s8)(shown % 10) * 18, 0, 18, 24);
         count_packet.x = 149.0f;
         count_packet.y = 36.0f;
         count_packet.flags = SPRITE_LEFT;
-        if ((s8)(cur % 10) != (s8)(d % 10)) {
+        if ((s8)(shown % 10) != (s8)(collected % 10)) {
             count_packet.scale_y = scale;
             count_packet.alpha = scale;
         }
@@ -2201,7 +2201,7 @@ void hud_draw_story_gauges(void) {
 
         count_packet = sprite_default_packet;
         count_packet.image = BMP_STO_ASC_2;
-        sprite_set_image_rect(&count_packet, count_packet.image, (s8)(a / 10) * 18, 0, 18, 24);
+        sprite_set_image_rect(&count_packet, count_packet.image, (s8)(total / 10) * 18, 0, 18, 24);
         count_packet.x = 181.0f;
         count_packet.y = 36.0f;
         count_packet.flags = SPRITE_LEFT;
@@ -2210,7 +2210,7 @@ void hud_draw_story_gauges(void) {
 
         count_packet = sprite_default_packet;
         count_packet.image = BMP_STO_ASC_2;
-        sprite_set_image_rect(&count_packet, count_packet.image, (s8)(a % 10) * 18, 0, 18, 24);
+        sprite_set_image_rect(&count_packet, count_packet.image, (s8)(total % 10) * 18, 0, 18, 24);
         count_packet.x = 197.0f;
         count_packet.y = 36.0f;
         count_packet.flags = SPRITE_LEFT;
@@ -2227,16 +2227,16 @@ void hud_draw_story_gauges(void) {
     }
 
     if (HUD_SHOWS(camera_get_current_view(), HUD_STORY_SPEED)) {
-        n = 0;
-        m = 800;
+        value = 0;
+        target = 800;
         if (camera_get_view_count() == 1) {
             sprite_set_wide_anchor(0);
         }
         if (hud_story_source.speed != NULL) {
-            n = *hud_story_source.speed;
+            value = *hud_story_source.speed;
         }
         if (hud_story_source.speed_target_or_slot != 0) {
-            m = hud_story_source.speed_target_or_slot;
+            target = hud_story_source.speed_target_or_slot;
         }
 
         speed_packet = sprite_default_packet;
@@ -2268,23 +2268,23 @@ void hud_draw_story_gauges(void) {
         speed_packet.scale_y = 40.5f;
         SprToBuf(&speed_packet);
 
-        y = 430.0f - 309.0f * (n - m) / 300.0f;
-        if (y < 116.0f) {
-            y = 116.0f;
-        } else if (y > 430.0f) {
-            y = 430.0f;
+        pointer_y = 430.0f - 309.0f * (value - target) / 300.0f;
+        if (pointer_y < 116.0f) {
+            pointer_y = 116.0f;
+        } else if (pointer_y > 430.0f) {
+            pointer_y = 430.0f;
         }
 
         speed_packet = sprite_default_packet;
         speed_packet.image = BMP_STO_ARROW;
         speed_packet.x = 19.0f;
-        speed_packet.y = y - 5.0f;
+        speed_packet.y = pointer_y - 5.0f;
         SprToBuf(&speed_packet);
 
         speed_packet = sprite_default_packet;
         speed_packet.image = BMP_STO_ARROW;
         speed_packet.x = 49.0f;
-        speed_packet.y = y - 5.0f;
+        speed_packet.y = pointer_y - 5.0f;
         speed_packet.rotation_z = -0x8000;
         speed_packet.flags = SPRITE_BOTTOM_RIGHT;
         SprToBuf(&speed_packet);
@@ -2292,35 +2292,35 @@ void hud_draw_story_gauges(void) {
         speed_packet = sprite_default_packet;
         speed_packet.image = BMP_STO_METER_LINE;
         speed_packet.x = 30.0f;
-        speed_packet.y = y;
+        speed_packet.y = pointer_y;
         speed_packet.z -= 0.04f;
         SprToBuf(&speed_packet);
 
         speed_packet = sprite_default_packet;
         speed_packet.image = BMP_STO_ASC_KMH;
         speed_packet.x = 131.0f;
-        speed_packet.y = y - 4.0f;
+        speed_packet.y = pointer_y - 4.0f;
         SprToBuf(&speed_packet);
 
-        for (i = 0; (i < 5 && n > 0) || (i == 0 && n <= 0); i++) {
+        for (i = 0; (i < 5 && value > 0) || (i == 0 && value <= 0); i++) {
             speed_packet = sprite_default_packet;
             speed_packet.image = BMP_STO_ASC;
-            sprite_set_image_rect(&speed_packet, speed_packet.image, (s8)(n % 10) * 20, 0, 20, 20);
+            sprite_set_image_rect(&speed_packet, speed_packet.image, (s8)(value % 10) * 20, 0, 20, 20);
             speed_packet.x = 110.0f - 18.0f * i;
-            speed_packet.y = y - 13.0f;
+            speed_packet.y = pointer_y - 13.0f;
             SprToBuf(&speed_packet);
-            n /= 10;
+            value /= 10;
         }
 
-        for (i = 0; i < 3 && m > 0; i++) {
+        for (i = 0; i < 3 && target > 0; i++) {
             speed_packet = sprite_default_packet;
             speed_packet.image = BMP_STO_ASC_02;
-            sprite_set_image_rect(&speed_packet, speed_packet.image, (s8)(m % 10) * 12, 0, 12, 12);
+            sprite_set_image_rect(&speed_packet, speed_packet.image, (s8)(target % 10) * 12, 0, 12, 12);
             speed_packet.x = 83.0f - 12.0f * i;
             speed_packet.y = 439.0f;
             speed_packet.scale_y = 1.5f;
             SprToBuf(&speed_packet);
-            m /= 10;
+            target /= 10;
         }
 
         speed_packet = sprite_default_packet;
@@ -2332,51 +2332,51 @@ void hud_draw_story_gauges(void) {
     }
 
     if (HUD_SHOWS(camera_get_current_view(), HUD_STORY_DISTANCE)) {
-        v = 0.0f;
+        distance_left = 0.0f;
         if (camera_get_view_count() == 1) {
             sprite_set_wide_anchor(0xA0);
         }
         if (hud_story_source.race_state != NULL && hud_story_source.progress != NULL) {
             CarProgress *progress = hud_story_source.progress;
-            v = progress->course_length * hud_story_source.race_state->lap_count - progress->race_distance;
+            distance_left = progress->course_length * hud_story_source.race_state->lap_count - progress->race_distance;
         }
-        x0 = 105.0f;
-        y0 = 24.0f;
-        s = 1.0f;
-        if (v < 1000.0f) {
-            x0 = 200.0f;
-            y0 = 128.0f;
-            s = 1.5f;
+        left = 105.0f;
+        top = 24.0f;
+        size = 1.0f;
+        if (distance_left < 1000.0f) {
+            left = 200.0f;
+            top = 128.0f;
+            size = 1.5f;
         }
-        c = v;
+        digits_left = distance_left;
 
         distance_packet = sprite_default_packet;
         distance_packet.image = BMP_STO_REST;
-        distance_packet.x = x0;
-        distance_packet.y = y0;
-        distance_packet.scale_x *= s;
-        distance_packet.scale_y *= s;
+        distance_packet.x = left;
+        distance_packet.y = top;
+        distance_packet.scale_x *= size;
+        distance_packet.scale_y *= size;
         SprToBuf(&distance_packet);
 
         distance_packet = sprite_default_packet;
         distance_packet.image = BMP_STO_ASC_M;
-        distance_packet.x = x0 + 130.0f * s;
-        distance_packet.y = y0 + 9.0f * s;
-        distance_packet.scale_x *= s;
-        distance_packet.scale_y *= s;
+        distance_packet.x = left + 130.0f * size;
+        distance_packet.y = top + 9.0f * size;
+        distance_packet.scale_x *= size;
+        distance_packet.scale_y *= size;
         SprToBuf(&distance_packet);
 
-        for (j = 0; (j < 5 && c > 0) || (j == 0 && c <= 0); j++) {
+        for (digit = 0; (digit < 5 && digits_left > 0) || (digit == 0 && digits_left <= 0); digit++) {
             distance_packet = sprite_default_packet;
             distance_packet.image = BMP_STO_ASC;
-            sprite_set_image_rect(&distance_packet, distance_packet.image, (s8)(c % 10) * 20, 0, 20, 20);
-            distance_packet.y = y0;
-            t = 109.0f - 19.0f * j;
-            distance_packet.x = x0 + t * s;
-            distance_packet.scale_x *= s;
-            distance_packet.scale_y *= s;
+            sprite_set_image_rect(&distance_packet, distance_packet.image, (s8)(digits_left % 10) * 20, 0, 20, 20);
+            distance_packet.y = top;
+            digit_x = 109.0f - 19.0f * digit;
+            distance_packet.x = left + digit_x * size;
+            distance_packet.scale_x *= size;
+            distance_packet.scale_y *= size;
             SprToBuf(&distance_packet);
-            c /= 10;
+            digits_left /= 10;
         }
         sprite_clear_wide_anchor();
     }
@@ -2394,14 +2394,14 @@ void hud_draw_story_messages(void) {
     CarProgress *rec;
 #endif
     s32 n;
-    s32 m;
+    s32 sixtieth;
     s32 k;
     s32 j;
     s32 angle;
     u32 i;
     f32 t;
-    f32 v;
-    f32 c;
+    f32 late;
+    f32 glow;
     f32 scale;
 
     if (HUD_SHOWS(camera_get_current_view(), HUD_STORY_GET)) {
@@ -2411,10 +2411,10 @@ void hud_draw_story_messages(void) {
         f32 ys[2] = {36.0f, 36.0f};
         f32 x0;
         f32 y0;
-        s32 *p;
-        p = hud_story_source.timer;
-        if (p != NULL) {
-            time = *p;
+        s32 *timer;
+        timer = hud_story_source.timer;
+        if (timer != NULL) {
+            time = *timer;
         }
         if (hud_story_source.speed_target_or_slot != 0) {
             slot = hud_story_source.speed_target_or_slot;
@@ -2476,18 +2476,18 @@ void hud_draw_story_messages(void) {
         if (hud_story_source.timer != NULL) {
             n = *hud_story_source.timer;
         }
-        m = n % 60;
+        sixtieth = n % 60;
         packet = sprite_default_packet;
-        v = (m > 30) ? m - 30 : 0;
+        late = (sixtieth > 30) ? sixtieth - 30 : 0;
         packet.image = BMP_STO_COUNT;
         packet.x = 320.0f;
         packet.y = 240.0f;
         packet.z -= 0.01f;
         packet.flags = SPRITE_CENTER;
-        scale = 1.0f + v / 10.0f;
+        scale = 1.0f + late / 10.0f;
         packet.scale_x = scale;
         packet.scale_y = scale;
-        packet.alpha = 1.0f - v / 30.0f;
+        packet.alpha = 1.0f - late / 30.0f;
         sprite_set_image_rect(&packet, packet.image, n / 60 * 60, 0, 60, 52);
         SprToBuf(&packet);
     }
@@ -2513,15 +2513,15 @@ void hud_draw_story_messages(void) {
             packet2.flags = SPRITE_LEFT;
             packet2.scale_x = 0.0625f;
             for (i = 0, j = 0; i < 16; i++, j += 0x800) {
-                c = 1.0f + mathutil_sin((s16)(angle - j));
+                glow = 1.0f + mathutil_sin((s16)(angle - j));
                 packet2.x = 100.0f + 27.5f * i;
                 packet2.y = 240.0f;
-                c = 255.0f * (0.5f * c);
+                glow = 255.0f * (0.5f * glow);
                 packet2.u0 = packet2.scale_x * i;
                 packet2.u1 = packet2.scale_x * (i + 1);
-                packet2.color_add.r = c;
-                packet2.color_add.g = c;
-                packet2.color_add.b = c;
+                packet2.color_add.r = glow;
+                packet2.color_add.g = glow;
+                packet2.color_add.b = glow;
                 SprToBuf(&packet2);
             }
         }

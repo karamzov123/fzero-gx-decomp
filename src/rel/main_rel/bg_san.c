@@ -445,18 +445,18 @@ void bg_san_spawn_sand_cloud(BgSanSandCloud *cloud, u32 index) {
     Vec3 up;
     Vec3 side;
     Vec3 pos;
-    f32 a;
-    f32 b;
-    f32 c;
-    f32 d;
+    f32 fovy;
+    f32 aspect;
+    f32 near;
+    f32 far;
     s32 car;
     f32 speed;
     f32 base;
     f32 dist;
-    f32 t;
-    f32 s;
-    f32 k;
-    s32 r;
+    f32 depth;
+    f32 offset;
+    f32 brightness;
+    s32 random;
 
     camera_get_view_pos(index, &eye);
     camera_get_view_prev_pos(index, &prev_eye);
@@ -478,25 +478,25 @@ void bg_san_spawn_sand_cloud(BgSanSandCloud *cloud, u32 index) {
     car_get_body_mtx(car, av_system_mathutil_data->mtxA);
     mathutil_mtxA_tf_vec(&dir, &dir);
     mathutil_vec_normalize_len(&dir);
-    get_perspective(&a, &b, &c, &d);
+    get_perspective(&fovy, &aspect, &near, &far);
     pos = eye;
-    t = 1.5f * RAND01() - 0.5f;
+    depth = 1.5f * RAND01() - 0.5f;
     base = speed / 10.0f;
-    r = rand15();
-    dist = base + (c + t * (100.0f - c));
+    random = rand15();
+    dist = base + (near + depth * (100.0f - near));
     vec3_add_scaled(&pos, &pos, &dir, dist);
-    s = (dist / 10.0f) * get_perspective_tan() * centered_randf(r);
-    r = rand15();
-    vec3_add_scaled(&pos, &pos, &up, s);
+    offset = (dist / 10.0f) * get_perspective_tan() * centered_randf(random);
+    random = rand15();
+    vec3_add_scaled(&pos, &pos, &up, offset);
     mathutil_vec_cross_prod(&dir, &up, &side);
-    s = b * (dist * get_perspective_tan()) * centered_randf(r);
-    vec3_add_scaled(&pos, &pos, &side, s);
+    offset = aspect * (dist * get_perspective_tan()) * centered_randf(random);
+    vec3_add_scaled(&pos, &pos, &side, offset);
     pos.x += 5.0f;
     cloud->pos = pos;
-    k = CLAMP_LOW_FIRST(lerp_to_zero(t, 1.0f), 0.0f, 0.6f);
-    cloud->color.x = 170.0f * k;
-    cloud->color.y = 120.0f * k;
-    cloud->color.z = 32.0f * k;
+    brightness = CLAMP_LOW_FIRST(lerp_to_zero(depth, 1.0f), 0.0f, 0.6f);
+    cloud->color.x = 170.0f * brightness;
+    cloud->color.y = 120.0f * brightness;
+    cloud->color.z = 32.0f * brightness;
     cloud->size = (90.0f + base) * (0.6f + 0.4f * RAND01());
     cloud->angle = rand15();
     cloud->angular_speed = 768.0f * centered_randf(rand15());
@@ -868,16 +868,16 @@ void bg_san_init_flag(CourseFlag *flag, AvModel *model) {
     ModelVertex *verts;
     u32 i;
     u32 j;
-    u32 k;
-    u32 c;
-    CourseFlagNode *a;
-    CourseFlagNode *b;
-    CourseFlagNode *p;
+    u32 column;
+    u32 link_index;
+    CourseFlagNode *node;
+    CourseFlagNode *other;
+    CourseFlagNode *fixed_node;
     CourseFlagNode *first;
     CourseFlagNode *best;
-    f32 min;
-    f32 d;
-    f32 f;
+    f32 best_dist;
+    f32 dist;
+    f32 sag;
     Vec3 ref;
     CourseFlagNode fixed_swap_node;
     CourseFlagNode rotated_node;
@@ -904,114 +904,114 @@ void bg_san_init_flag(CourseFlag *flag, AvModel *model) {
         for (i = 0; i < *count; i++, verts++) {
             CourseFlagNode *nodes = flag->nodes;
             u32 found = -1;
-            u32 m = flag->node_count;
-            CourseFlagNode *g = nodes;
+            u32 known_count = flag->node_count;
+            CourseFlagNode *known = nodes;
 
-            for (j = 0; j < m; j++, g++) {
-                if (mathutil_vec_distance_sq(&g->pos, (Vec3 *)&verts->pos) < 1e-5) {
+            for (j = 0; j < known_count; j++, known++) {
+                if (mathutil_vec_distance_sq(&known->pos, (Vec3 *)&verts->pos) < 1e-5) {
                     found = j;
                     break;
                 }
             }
 
             if (found != -1) {
-                g = &nodes[found];
-                g->vtx_indices[g->vtx_count] = i;
+                known = &nodes[found];
+                known->vtx_indices[known->vtx_count] = i;
                 flag->nodes[found].vtx_count++;
             } else {
-                g = &nodes[flag->node_count];
-                g->rest_pos = verts->pos;
-                g->prev_pos = g->rest_pos;
-                g->pos = g->prev_pos;
+                known = &nodes[flag->node_count];
+                known->rest_pos = verts->pos;
+                known->prev_pos = known->rest_pos;
+                known->pos = known->prev_pos;
                 {
                     Vec3 zero = {0.0f, 0.0f, 0.0f};
-                    g->vel = zero;
+                    known->vel = zero;
                 }
-                g->fixed = verts->flags;
-                mem_util_set(g->vtx_indices, 0xFF, sizeof(g->vtx_indices));
-                g->vtx_count = 1;
-                g->vtx_indices[0] = i;
-                g->cleared_byte = 0;
+                known->fixed = verts->flags;
+                mem_util_set(known->vtx_indices, 0xFF, sizeof(known->vtx_indices));
+                known->vtx_count = 1;
+                known->vtx_indices[0] = i;
+                known->cleared_byte = 0;
                 flag->node_count++;
             }
         }
 
-        p = flag->nodes;
-        for (i = 0; i < flag->node_count; i++, p++) {
-            if (p->fixed & 1) {
-                p->weight = -1.0f;
-                p->fixed = 0;
+        fixed_node = flag->nodes;
+        for (i = 0; i < flag->node_count; i++, fixed_node++) {
+            if (fixed_node->fixed & 1) {
+                fixed_node->weight = -1.0f;
+                fixed_node->fixed = 0;
             } else {
-                p->weight = 0.0f;
-                p->fixed = 1;
+                fixed_node->weight = 0.0f;
+                fixed_node->fixed = 1;
             }
         }
 
-        a = flag->nodes;
-        for (i = 0; i < flag->node_count - 1; i++, a++) {
-            b = &flag->nodes[i] + 1;
-            for (j = i + 1; j < flag->node_count; j++, b++) {
-                if (!(a->fixed & 1) && (b->fixed & 1)) {
-                    fixed_swap_node = *a;
-                    *a = *b;
-                    *b = fixed_swap_node;
+        node = flag->nodes;
+        for (i = 0; i < flag->node_count - 1; i++, node++) {
+            other = &flag->nodes[i] + 1;
+            for (j = i + 1; j < flag->node_count; j++, other++) {
+                if (!(node->fixed & 1) && (other->fixed & 1)) {
+                    fixed_swap_node = *node;
+                    *node = *other;
+                    *other = fixed_swap_node;
                 }
             }
         }
 
-        a = flag->nodes;
-        for (i = 0; i < flag->node_count - 1; i++, a++) {
-            b = &flag->nodes[i] + 1;
-            for (j = i + 1; j < flag->node_count; j++, b++) {
-                if (!(a->fixed & 1) && !(b->fixed & 1) && a->pos.x > b->pos.x) {
-                    x_swap_node = *a;
-                    *a = *b;
-                    *b = x_swap_node;
+        node = flag->nodes;
+        for (i = 0; i < flag->node_count - 1; i++, node++) {
+            other = &flag->nodes[i] + 1;
+            for (j = i + 1; j < flag->node_count; j++, other++) {
+                if (!(node->fixed & 1) && !(other->fixed & 1) && node->pos.x > other->pos.x) {
+                    x_swap_node = *node;
+                    *node = *other;
+                    *other = x_swap_node;
                 }
             }
         }
 
-        a = flag->nodes;
-        for (i = 0; i < flag->node_count; i++, a++) {
-            if (!(a->fixed & 1)) {
+        node = flag->nodes;
+        for (i = 0; i < flag->node_count; i++, node++) {
+            if (!(node->fixed & 1)) {
                 break;
             }
         }
 
-        first = a;
-        for (i = 0; i < 8; i++, a++) {
-            for (j = i + 1, b = a + 1; j < 9; j++, b++) {
-                if (a->pos.y < b->pos.y) {
-                    first_column_swap_node = *a;
-                    *a = *b;
-                    *b = first_column_swap_node;
+        first = node;
+        for (i = 0; i < 8; i++, node++) {
+            for (j = i + 1, other = node + 1; j < 9; j++, other++) {
+                if (node->pos.y < other->pos.y) {
+                    first_column_swap_node = *node;
+                    *node = *other;
+                    *other = first_column_swap_node;
                 }
             }
         }
 
-        for (k = 0, first += 9; k < 10; k++, first += 11) {
-            for (i = 0, a = first; i < 10; i++, a++) {
-                for (j = i + 1, b = a + 1; j < 11; j++, b++) {
-                    if (a->pos.y < b->pos.y) {
-                        column_swap_node = *a;
-                        *a = *b;
-                        *b = column_swap_node;
+        for (column = 0, first += 9; column < 10; column++, first += 11) {
+            for (i = 0, node = first; i < 10; i++, node++) {
+                for (j = i + 1, other = node + 1; j < 11; j++, other++) {
+                    if (node->pos.y < other->pos.y) {
+                        column_swap_node = *node;
+                        *node = *other;
+                        *other = column_swap_node;
                     }
                 }
             }
         }
 
         best = flag->nodes;
-        min = 100000.0f;
+        best_dist = 100000.0f;
         ref.x = best[33].pos.x;
         ref.y = best[42].pos.y;
-        for (i = 0, a = best; i < flag->node_count - 1; i++, a++) {
-            if (a->fixed & 1) {
+        for (i = 0, node = best; i < flag->node_count - 1; i++, node++) {
+            if (node->fixed & 1) {
                 /* Planar distance through the 3D kernel: z is a literal 0.0f, which retail squares. */
-                d = mathutil_sqrt(mathutil_sum_of_sq_3(a->pos.x - ref.x, a->pos.y - ref.y, 0.0f));
-                if (min > d) {
-                    min = d;
-                    best = a;
+                dist = mathutil_sqrt(mathutil_sum_of_sq_3(node->pos.x - ref.x, node->pos.y - ref.y, 0.0f));
+                if (best_dist > dist) {
+                    best_dist = dist;
+                    best = node;
                 }
             }
         }
@@ -1020,15 +1020,15 @@ void bg_san_init_flag(CourseFlag *flag, AvModel *model) {
         *best = node31_swap;
 
         best = flag->nodes;
-        min = 100000.0f;
+        best_dist = 100000.0f;
         ref.x = best[41].pos.x;
         ref.y = best[52].pos.y;
-        for (i = 0, a = best; i < flag->node_count; i++, a++) {
-            if (a->fixed & 1) {
-                d = mathutil_sqrt(mathutil_sum_of_sq_3(a->pos.x - ref.x, a->pos.y - ref.y, 0.0f));
-                if (min > d) {
-                    min = d;
-                    best = a;
+        for (i = 0, node = best; i < flag->node_count; i++, node++) {
+            if (node->fixed & 1) {
+                dist = mathutil_sqrt(mathutil_sum_of_sq_3(node->pos.x - ref.x, node->pos.y - ref.y, 0.0f));
+                if (best_dist > dist) {
+                    best_dist = dist;
+                    best = node;
                 }
             }
         }
@@ -1037,36 +1037,36 @@ void bg_san_init_flag(CourseFlag *flag, AvModel *model) {
         *best = node32_swap;
 
         rotated_node = flag->nodes[32];
-        for (i = 33, a = &flag->nodes[33]; i < 42; i++, a++) {
-            a[-1] = a[0];
+        for (i = 33, node = &flag->nodes[33]; i < 42; i++, node++) {
+            node[-1] = node[0];
         }
         flag->nodes[41] = rotated_node;
 
-        for (i = 0, a = &flag->nodes[31]; i < flag->node_count - 31; i++, a++) {
-            f = ((s32)i / 11 + 1) / 12.0f;
-            a->weight = -CLAMP_LOW_FIRST(f, 0.0f, 1.0f);
+        for (i = 0, node = &flag->nodes[31]; i < flag->node_count - 31; i++, node++) {
+            sag = ((s32)i / 11 + 1) / 12.0f;
+            node->weight = -CLAMP_LOW_FIRST(sag, 0.0f, 1.0f);
             if (i == 0 || i == 10) {
-                a->weight = 0.0f;
+                node->weight = 0.0f;
             }
         }
 
         flag->link_count = 220;
         flag->links = alloc_zeroed_from_heap(__OSCurrHeap, flag->link_count * sizeof(CourseFlagLink), "bg_san.c", 0x5C7);
 
-        c = 0;
-        for (i = 0, a = &flag->nodes[31]; i < flag->node_count - 32; i++, a++) {
+        link_index = 0;
+        for (i = 0, node = &flag->nodes[31]; i < flag->node_count - 32; i++, node++) {
             if ((i + 1) % 11 != 0) {
-                flag->links[c].a = a;
-                flag->links[c].b = a + 1;
-                flag->links[c].rest_len_sq = mathutil_sum_of_sq_3(a->pos.x - (a + 1)->pos.x, a->pos.y - (a + 1)->pos.y, a->pos.z - (a + 1)->pos.z);
-                c++;
+                flag->links[link_index].a = node;
+                flag->links[link_index].b = node + 1;
+                flag->links[link_index].rest_len_sq = mathutil_sum_of_sq_3(node->pos.x - (node + 1)->pos.x, node->pos.y - (node + 1)->pos.y, node->pos.z - (node + 1)->pos.z);
+                link_index++;
             }
         }
-        for (i = 0, a = &flag->nodes[31]; i < flag->node_count - 42; i++, a++) {
-            flag->links[c].a = a;
-            flag->links[c].b = a + 11;
-            flag->links[c].rest_len_sq = mathutil_sum_of_sq_3(a->pos.x - (a + 11)->pos.x, a->pos.y - (a + 11)->pos.y, a->pos.z - (a + 11)->pos.z);
-            c++;
+        for (i = 0, node = &flag->nodes[31]; i < flag->node_count - 42; i++, node++) {
+            flag->links[link_index].a = node;
+            flag->links[link_index].b = node + 11;
+            flag->links[link_index].rest_len_sq = mathutil_sum_of_sq_3(node->pos.x - (node + 11)->pos.x, node->pos.y - (node + 11)->pos.y, node->pos.z - (node + 11)->pos.z);
+            link_index++;
         }
     }
 }
@@ -1096,14 +1096,14 @@ void bg_san_update_flag(CourseFlag *flag, AvModel *model, s32 index) {
     u32 i;
     CourseFlagNode *node;
     f32 len;
-    Vec3 d;
-    Vec3 *dp = &d;
+    Vec3 delta;
+    Vec3 *dp = &delta;
     f32 inv;
-    f32 r;
-    f32 wa;
-    f32 wb;
-    f32 fa;
-    f32 fb;
+    f32 rest_len;
+    f32 weight_a;
+    f32 weight_b;
+    f32 share_a;
+    f32 share_b;
 
     if (flag != NULL && model != NULL) {
         verts = av_disp_get_effective_vertices(model);
@@ -1130,22 +1130,22 @@ void bg_san_update_flag(CourseFlag *flag, AvModel *model, s32 index) {
                     len = mathutil_sum_of_sq_3(dp->x, dp->y, dp->z);
                     if (len - 0.0001f > link->rest_len_sq) {
                         inv = mathutil_rsqrt_and_sqrt(len, &len);
-                        r = mathutil_sqrt(link->rest_len_sq);
-                        len = inv * (len - r);
+                        rest_len = mathutil_sqrt(link->rest_len_sq);
+                        len = inv * (len - rest_len);
                         dp->x *= len;
                         dp->y *= len;
                         dp->z *= len;
-                        wa = a->weight;
-                        wb = b->weight;
-                        r = 1.0f / (wa + wb);
-                        fa = wa * r;
-                        fb = wb * r;
-                        a->pos.x -= dp->x * fa;
-                        a->pos.y -= dp->y * fa;
-                        a->pos.z -= dp->z * fa;
-                        b->pos.x += dp->x * fb;
-                        b->pos.y += dp->y * fb;
-                        b->pos.z += dp->z * fb;
+                        weight_a = a->weight;
+                        weight_b = b->weight;
+                        rest_len = 1.0f / (weight_a + weight_b);
+                        share_a = weight_a * rest_len;
+                        share_b = weight_b * rest_len;
+                        a->pos.x -= dp->x * share_a;
+                        a->pos.y -= dp->y * share_a;
+                        a->pos.z -= dp->z * share_a;
+                        b->pos.x += dp->x * share_b;
+                        b->pos.y += dp->y * share_b;
+                        b->pos.z += dp->z * share_b;
                     }
                 }
             }

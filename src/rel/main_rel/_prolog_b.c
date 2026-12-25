@@ -209,44 +209,44 @@ void pad_poll_raw(PADStatus *pads) {
 
 /* Ideal octagonal gate of the control stick. */
 
-void pad_clamp_stick_gate(s8 *outX, s8 *outY, StickPoint *gate, StickRange *dz) {
+void pad_clamp_stick_gate(s8 *outX, s8 *outY, StickPoint *gate, StickRange *dead_zone) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        f32 inv;
-        f32 s;
-        f32 t;
-        s32 j = (i == 7) ? 0 : i + 1;
+        f32 inv_det;
+        f32 along_first;
+        f32 along_second;
+        s32 next = (i == 7) ? 0 : i + 1;
         f32 x0 = gate[i].x;
         f32 y0 = gate[i].y;
-        f32 x1 = gate[j].x;
-        f32 y1 = gate[j].y;
+        f32 x1 = gate[next].x;
+        f32 y1 = gate[next].y;
         f32 det = x0 * y1 - x1 * y0;
-        s32 n;
-        s32 neg;
-        s32 q;
-        s32 c;
+        s32 raw;
+        s32 is_negative;
+        s32 percent;
+        s32 clamped;
         s32 sign;
         if (PPC_FABS(det) < FLT_EPSILON) {
             continue;
         }
-        inv = 1.0f / det;
-        s = inv * (y1 * *outX - x1 * *outY);
-        t = inv * (-y0 * *outX + x0 * *outY);
-        if (s < 0.0f || t < 0.0f) {
+        inv_det = 1.0f / det;
+        along_first = inv_det * (y1 * *outX - x1 * *outY);
+        along_second = inv_det * (-y0 * *outX + x0 * *outY);
+        if (along_first < 0.0f || along_second < 0.0f) {
             continue;
         }
-        n = s * pad_default_stick_gate[i].x + t * pad_default_stick_gate[j].x;
-        neg = (u32)n >> 31;
-        q = ((PPC_ABS(n) - dz->x) * 100) / (100 - dz->x);
-        c = CLAMP_LOW_FIRST(q, 0, 100);
-        sign = neg ? -1 : 1;
-        *outX = sign * c;
-        n = s * pad_default_stick_gate[i].y + t * pad_default_stick_gate[j].y;
-        neg = (u32)n >> 31;
-        q = ((PPC_ABS(n) - dz->y) * 100) / (100 - dz->y);
-        c = CLAMP_LOW_FIRST(q, 0, 100);
-        sign = neg ? -1 : 1;
-        *outY = sign * c;
+        raw = along_first * pad_default_stick_gate[i].x + along_second * pad_default_stick_gate[next].x;
+        is_negative = (u32)raw >> 31;
+        percent = ((PPC_ABS(raw) - dead_zone->x) * 100) / (100 - dead_zone->x);
+        clamped = CLAMP_LOW_FIRST(percent, 0, 100);
+        sign = is_negative ? -1 : 1;
+        *outX = sign * clamped;
+        raw = along_first * pad_default_stick_gate[i].y + along_second * pad_default_stick_gate[next].y;
+        is_negative = (u32)raw >> 31;
+        percent = ((PPC_ABS(raw) - dead_zone->y) * 100) / (100 - dead_zone->y);
+        clamped = CLAMP_LOW_FIRST(percent, 0, 100);
+        sign = is_negative ? -1 : 1;
+        *outY = sign * clamped;
         return;
     }
 }
