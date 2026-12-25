@@ -542,7 +542,7 @@ void Face(void *context) {
         }
         entry = face_entries;
         for (j = 0; j < face_entry_count; j++, entry++) {
-            face_update_pos((void *)entry);
+            face_update_pos(entry);
             if (entry->hop_timer != 0) {
                 entry->hop_timer--;
             }

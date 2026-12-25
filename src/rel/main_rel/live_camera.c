@@ -821,7 +821,7 @@ void live_camera_change_car(LiveCamera *camera) {
     step = 1;
     if ((pad_buttons[0].pressed.analog >> 6) & 1) {
         step = 1;
-        ((CarBody *)car_get_body(camera->car_index))->camera_slot = -1;
+        (car_get_body(camera->car_index))->camera_slot = -1;
         camera->car_index++;
         n = car_get_count();
         if (camera->car_index > n - 1) {
@@ -831,7 +831,7 @@ void live_camera_change_car(LiveCamera *camera) {
         } else {
             wrapped_index = camera->car_index;
         }
-        ((CarBody *)car_get_body(wrapped_index))->camera_slot = 0;
+        (car_get_body(wrapped_index))->camera_slot = 0;
         camera_set_view_cut(0);
         game_camera_stop_shake(0);
         camera_reset_all_views();
@@ -846,7 +846,7 @@ void live_camera_change_car(LiveCamera *camera) {
 
     if ((pad_buttons[0].pressed.analog >> 7) & 1) {
         step = -1;
-        ((CarBody *)car_get_body(camera->car_index))->camera_slot = -1;
+        (car_get_body(camera->car_index))->camera_slot = -1;
         camera->car_index--;
         n = car_get_count();
         if (camera->car_index > n - 1) {
@@ -856,7 +856,7 @@ void live_camera_change_car(LiveCamera *camera) {
         } else {
             wrapped_index = camera->car_index;
         }
-        ((CarBody *)car_get_body(wrapped_index))->camera_slot = 0;
+        (car_get_body(wrapped_index))->camera_slot = 0;
         camera_set_view_cut(0);
         game_camera_stop_shake(0);
         camera_reset_all_views();
@@ -873,7 +873,7 @@ void live_camera_change_car(LiveCamera *camera) {
     if ((flags & 0x800) && !(flags & 1)) {
         start_index = camera->car_index;
         do {
-            ((CarBody *)car_get_body(camera->car_index))->camera_slot = -1;
+            (car_get_body(camera->car_index))->camera_slot = -1;
             camera->car_index += step;
             if (camera->car_index > car_get_count() - 1) {
                 wrapped_index = 0;
@@ -882,7 +882,7 @@ void live_camera_change_car(LiveCamera *camera) {
             } else {
                 wrapped_index = camera->car_index;
             }
-            ((CarBody *)car_get_body(wrapped_index))->camera_slot = 0;
+            (car_get_body(wrapped_index))->camera_slot = 0;
             if (camera->car_index >= car_get_count()) {
                 camera->car_index = 0;
             }

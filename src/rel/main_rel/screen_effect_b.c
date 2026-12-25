@@ -445,7 +445,7 @@ static inline void stage_find_course_map_in_archive(AvModelArchive *models) {
         name = (const u8 *)entries[i].name;
         if (name[0] == 'C' && name[3] == '_' && name[4] == 'M' && name[5] == 'A' && name[6] == 'P' &&
             name[7] == '\0') {
-            stage_course_map_model = (AvModel *)entries[i].model;
+            stage_course_map_model = entries[i].model;
             return;
         }
     }
@@ -507,7 +507,7 @@ void stage_draw_course_map_image(s32 large) {
         packet2.pixels = (void *)(uintptr_t)texture2;
     }
 
-    GXGetTexObjAll((const GXTexObjAllView *)stage_course_map_model->textureObjects,
+    GXGetTexObjAll(stage_course_map_model->textureObjects,
                 &texture, &width, &height, &format, &unused14, &unused10, &flag);
     texture += 0x80000000;
     packet = sprite_default_packet;
@@ -778,8 +778,8 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
     *outF = 1.0f;
     e = lod_table->lods;
     obj = e->model;
-    if (obj == ((void *)0) ) {
-        return ((void *)0) ;
+    if (obj == (0) ) {
+        return (0) ;
     }
     tbl = lod_table;
     count = tbl->count;
@@ -852,7 +852,7 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
             }
         }
     }
-    if (e->model != ((void *)0) && i < draw_lod_count) {
+    if (e->model != (0) && i < draw_lod_count) {
         if (coarsest && i != draw_lod_count - 1) {
             s32 j;
             for (j = i; j < draw_lod_count - 1; j++) {
@@ -873,16 +873,16 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
             }
         }
         if (*outF > 0.0f) {
-            if (out_flags != ((void *)0) ) {
+            if (out_flags != (0) ) {
                 *out_flags = e->flags;
             }
             return e->model;
         }
     }
-    if (out_flags != ((void *)0) ) {
+    if (out_flags != (0) ) {
         *out_flags = 0;
     }
-    return ((void *)0) ;
+    return (0) ;
 }
 
 AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_flags, f32 *outF, CourseModelSet *threshold_table, f32 scale) { s32 draw_lod_count;
@@ -905,10 +905,10 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
     Vec3 pos;
     *outF = 1.0f;
     obj = lod_table->lods->model;
-    if (obj == ((void *)0) ) {
-        return ((void *)0) ;
+    if (obj == (0) ) {
+        return (0) ;
     }
-    if (threshold_table != ((void *)0) ) {
+    if (threshold_table != (0) ) {
         tbl = threshold_table;
     } else {
         tbl = lod_table;
@@ -931,7 +931,7 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
     } else {
         dist = depth;
     }
-    if (threshold_table != ((void *)0) ) {
+    if (threshold_table != (0) ) {
         dist -= obj->radius;
     }
     if (tbl->flags & 2) {
@@ -991,8 +991,8 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
             }
         }
     }
-    if (e->model != ((void *)0) && i < draw_lod_count) {
-        if (threshold_table != ((void *)0) ) {
+    if (e->model != (0) && i < draw_lod_count) {
+        if (threshold_table != (0) ) {
             obj = stage_get_last_lod_model( (CourseModelSet *)(lod_table));
         }
         if (has40) {
@@ -1004,17 +1004,17 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
                 *outF = stage_clamp_lod_fade(t, 0.0f, 1.0f);
             }
         }
-        if (*outF > 0.0f && obj != ((void *)0) ) {
-            if (out_flags != ((void *)0) ) {
+        if (*outF > 0.0f && obj != (0) ) {
+            if (out_flags != (0) ) {
                 *out_flags = e->flags;
             }
             return obj;
         }
     }
-    if (out_flags != ((void *)0) ) {
+    if (out_flags != (0) ) {
         *out_flags = 0;
     }
-    return ((void *)0) ;
+    return (0) ;
 }
 
 intptr_t stage_select_lod_model_unit_scale(CourseModelSet *lod_table) {

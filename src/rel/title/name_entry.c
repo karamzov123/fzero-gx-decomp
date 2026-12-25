@@ -813,7 +813,7 @@ void title_name_entry_disp_main_task(void *context) {
             }
 #endif
         } else {
-            sels_disp_message_bar((void *)sels_wait_messages[main_language]);
+            sels_disp_message_bar(sels_wait_messages[main_language]);
         }
         sels_disp_button_guide(VERSION_SELECT(0x18000000U, 0x14000000U, 0x18000000U));
         packet = sprite_default_packet;

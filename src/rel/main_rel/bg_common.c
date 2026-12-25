@@ -319,9 +319,9 @@ char bg_common_str_bg_common_c[12] __attribute__((aligned(4))) = "bg_common.c";
 
 static inline f32 bg_common_vec_len_sq(const Vec3 *v)
 {
-    f32 x = ((const Vec3 *)v)->x;
-    f32 y = ((const Vec3 *)v)->y;
-    f32 z = ((const Vec3 *)v)->z;
+    f32 x = (v)->x;
+    f32 y = (v)->y;
+    f32 z = (v)->z;
 
     return mathutil_sum_of_sq_3(x, y, z);
 }

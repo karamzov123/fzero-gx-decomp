@@ -1231,9 +1231,9 @@ void sels_disp_machine_config_ac(SelMachineConfig *ctx) {
         sels_disp_own_player_name(ctx);
     }
     if (race_select.screen_states->opponent_waiting != 0) {
-        sels_disp_message_bar((void *)sels_wait_messages[main_language]);
+        sels_disp_message_bar(sels_wait_messages[main_language]);
     } else {
-        sels_disp_message_bar((void *)sels_get_message_text(1, (s16)main_language));
+        sels_disp_message_bar(sels_get_message_text(1, (s16)main_language));
     }
     sels_disp_ac_button_guide(0x30800000, 0);
     player = car_get_own_player_index();
@@ -1298,7 +1298,7 @@ void sels_disp_machine_config(SelMachineConfig *ctx) {
     SelS_DispPolygonBG((void *)1);
     SelS_DispSpriteBG();
     sels_disp_machine_config_title();
-    sels_disp_message_bar((void *)sels_get_message_text(2, (s16)main_language));
+    sels_disp_message_bar(sels_get_message_text(2, (s16)main_language));
 
     if (work->flags & 0x20000000) {
         if (mode_current == MD_GAME) {

@@ -207,7 +207,7 @@ s32 sels_update_machine_config(SelMachineConfig *ctx, TaskManager *main_manager,
 
 /* fzgx:begin sels_exit_machine_config */
 void sels_exit_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, s32 *partner_events, s32 *disp_event) {
-    SelMachineConfig *obj = (SelMachineConfig *)ctx;
+    SelMachineConfig *obj = ctx;
     s16 view_num;
 
     if ((*disp_event) != -1) {
@@ -480,7 +480,7 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
             if (PAD_BIT(pad_buttons[i].pressed.buttons, 9) &&
                 (!(race_select.flags & 0x40000000) || (race_select.flags & 0x4000))) {
                 sels_set_player_rob_motion(i, id, rob, partner_rob, 0, sels_wait_motion_names, 3);
-                sels_clear_player_state((PlayerWait *)st);
+                sels_clear_player_state(st);
                 sound_se_play(0xA9010200);
                 sels_set_player_decision(i, 8, 0);
             } else if (st->state == 2) {
@@ -1129,7 +1129,7 @@ static inline u32 sels_pick_rob_motion(s16 slot, Rob *car, const char **names, u
 void sels_set_player_rob_motion(s16 slot, s16 id, Rob *rob, Rob *others, s32 only_at_end, const char **names, u32 name_num) {
     RaceSelect *mgr;
     s16 i;
-    if (id == -1 || rob == ((void *)0) ) {
+    if (id == -1 || rob == (0) ) {
         return;
     }
     mgr = &race_select;

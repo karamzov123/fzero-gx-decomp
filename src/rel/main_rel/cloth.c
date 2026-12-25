@@ -130,7 +130,7 @@ void cloth_calc_task(void *context) {
     AvModel *obj;
     ModelVertex *vertices;
     obj = cloth_test_archive->entries[cloth_test_model_index].model;
-    if (obj == ((void *)0) ) {
+    if (obj == (0) ) {
         return;
     }
     vertices = av_disp_get_effective_vertices(obj);

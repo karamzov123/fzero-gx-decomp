@@ -2820,7 +2820,7 @@ void sound_play_car_event_se(u32 car_index, u32 slot) {
             PLAY_SE(0xA9091600);
         }
 
-        obj = ((CarBody *)car_get_body(car));
+        obj = (car_get_body(car));
         if (PPC_ABS((s32)obj->slide_roll_angle) >= 100 && sound_prev_roll_angles[slot] == 0 && speed > 100.0f) {
             PLAY_SE(0xA9091B00);
             sound_prev_roll_angles[slot] = obj->slide_roll_angle;

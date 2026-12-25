@@ -1508,7 +1508,7 @@ void SelCourseDisp(void *context) {
                 sel_disp_course_title();
                 if (race_select.screen_states->opponent_waiting != 0) {
                     sel_disp_opponent_wait_message();
-                    sels_disp_message_bar((void *)sels_wait_messages[main_language]);
+                    sels_disp_message_bar(sels_wait_messages[main_language]);
                 } else if (race_select.mode == 0xa) {
                     sels_disp_message_bar(sel_get_message(7, (s16)main_language));
                 } else {
@@ -1525,7 +1525,7 @@ void SelCourseDisp(void *context) {
             sel_disp_course_title();
             if (race_select.screen_states->opponent_waiting != 0) {
                 sel_disp_opponent_wait_message();
-                sels_disp_message_bar((void *)sels_wait_messages[main_language]);
+                sels_disp_message_bar(sels_wait_messages[main_language]);
             } else if (race_select.mode == 0xa) {
                 sels_disp_message_bar(sel_get_message(7, (s16)main_language));
             } else {
@@ -1695,7 +1695,7 @@ void sel_disp_car_map_ac(void) {
     sel_disp_left_right_arrows( &race_select, 0xac);
     if (race_select.screen_states->opponent_waiting != 0) {
         sel_disp_opponent_wait_message();
-        sels_disp_message_bar((void *)sels_wait_messages[main_language]);
+        sels_disp_message_bar(sels_wait_messages[main_language]);
     } else {
         sels_disp_message_bar(sel_get_message(8, (s16)main_language));
     }
@@ -2924,10 +2924,10 @@ void SelSinglecheckDisp(void *context) {
     font_set_pos((3.2e+02f), (2.4e+02f));
     if ((s32)main_language == LANGUAGE_JAPANESE) {
     x = 3.2e+02f;
-    sprite_draw_text_in_frame((void *)0, x, (2.4e+02f), 0.1f, (2e+01f), 1.25f, "\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x82\xDC\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B");
+    sprite_draw_text_in_frame(0, x, (2.4e+02f), 0.1f, (2e+01f), 1.25f, "\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x82\xDC\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B");
     } else {
     x = 3.2e+02f;
-    sprite_draw_text_in_frame((void *)0, x, (2.4e+02f), 0.1f, (2e+01f), 1.25f, "Wait a Moment...");
+    sprite_draw_text_in_frame(0, x, (2.4e+02f), 0.1f, (2e+01f), 1.25f, "Wait a Moment...");
     }
 }
 /* fzgx:end SelSinglecheckDisp */
@@ -5310,7 +5310,7 @@ void sel_disp_challenger_common(void) {
     sels_disp_ac_button_guide(0, 1);
     if (mode_current_submode == SMD_SEL_CHALLENGER_STANDBY) {
         if (race_select.screen_states->opponent_waiting != 0) {
-            sels_disp_message_bar((void *)sels_wait_messages[main_language]);
+            sels_disp_message_bar(sels_wait_messages[main_language]);
         } else {
             sels_disp_message_bar(sel_get_message(2, main_language));
         }

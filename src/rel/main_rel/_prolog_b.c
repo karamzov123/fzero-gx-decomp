@@ -802,9 +802,9 @@ void pad_update_controls(PadAxes *axes) {
         }
         control->accel = pad_calc_pressure(&buttons->held.buttons, (s8 *)out, cfg->button_bindings[0]);
         control->brake = pad_calc_pressure(&buttons->held.buttons, (s8 *)out, cfg->button_bindings[1]);
-        control->steer = pad_calc_signed_axis(&buttons->held.buttons, (PadAxes *)out, cfg->axis_bindings[0], control->steer);
-        control->slide = pad_calc_signed_axis(&buttons->held.buttons, (PadAxes *)out, cfg->axis_bindings[1], control->slide);
-        control->pitch = pad_calc_signed_axis(&buttons->held.buttons, (PadAxes *)out, cfg->axis_bindings[2], control->pitch);
+        control->steer = pad_calc_signed_axis(&buttons->held.buttons, out, cfg->axis_bindings[0], control->steer);
+        control->slide = pad_calc_signed_axis(&buttons->held.buttons, out, cfg->axis_bindings[1], control->slide);
+        control->pitch = pad_calc_signed_axis(&buttons->held.buttons, out, cfg->axis_bindings[2], control->pitch);
         control->requests = 0;
         if (button_held(&buttons->held.buttons, cfg->button_bindings[2])) {
             control->requests |= 0x80;

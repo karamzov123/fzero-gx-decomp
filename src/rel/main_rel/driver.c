@@ -489,7 +489,7 @@ void driver_draw(Driver *self, s32 enlarged) {
 	mathutil_mtxA_push();
 	for (i = 0; i < self->part_count; i++) {
 		part = &self->parts[i];
-		rec = (AvModel *)av_load_find_model(model, part->model_name);
+		rec = av_load_find_model(model, part->model_name);
 		if (rec != 0) {
 			mathutil_mtxA_from_mtxB_translate(&self->pos);
 			mathutil_mtxA_rotate_z(self->rot_z);

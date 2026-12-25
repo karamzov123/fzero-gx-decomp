@@ -1143,7 +1143,7 @@ void result_draw_window(const ResultWindowArgs *args) {
 void result_draw_gp_rank(void) {
     result_list_order = game_race_state.rank_order;
     if (result_mode == result_prev_mode) {
-        result_draw_list(0, (void *)0);
+        result_draw_list(0, 0);
     }
 }
 /* fzgx:end result_draw_gp_rank */
@@ -1152,7 +1152,7 @@ void result_draw_gp_rank(void) {
 void result_draw_gp_total(void) {
     result_list_order = game_race_state.standings;
     if (result_mode == result_prev_mode) {
-        result_draw_list(1, (void *)0);
+        result_draw_list(1, 0);
     }
 }
 /* fzgx:end result_draw_gp_total */
@@ -1261,7 +1261,7 @@ void result_draw_list(s32 list_kind, u8 *course) {
     packet = sprite_default_packet;
     packet.image = SEL_IMAGE(0x9437);
     sprite_add_mask(&packet);
-    result_draw_list_header(list_kind, (void *)row);
+    result_draw_list_header(list_kind, row);
 
     row->up_arrow_offset = 0;
     row->down_arrow_offset = 0;
@@ -1377,16 +1377,16 @@ void result_draw_list(s32 list_kind, u8 *course) {
         CLIP(result_left_scissor_x, result_left_scissor_width, left, result_left_scissor_width, 639.0f);
         CLIP(result_right_scissor_x, result_right_scissor_width, result_right_scissor_x, 640, 639.0f);
         CLIP(result_scissor_y, result_scissor_height, result_scissor_y, result_scissor_height, 479.0f);
-        result_draw_row_background(list_kind, (void *)row);
+        result_draw_row_background(list_kind, row);
         result_draw_row_rank(list_kind, row);
-        result_draw_row_monitor(list_kind, (void *)row);
-        result_draw_row_player_icon(list_kind, (void *)row);
-        result_draw_row_car_name(list_kind, (void *)row);
-        result_draw_row_name(list_kind, (void *)row);
-        result_draw_row_race_points(list_kind, (void *)row);
-        result_draw_row_balance(list_kind, (void *)row);
-        result_draw_row_value(list_kind, (void *)row);
-        result_draw_row_win_count(list_kind, (void *)row);
+        result_draw_row_monitor(list_kind, row);
+        result_draw_row_player_icon(list_kind, row);
+        result_draw_row_car_name(list_kind, row);
+        result_draw_row_name(list_kind, row);
+        result_draw_row_race_points(list_kind, row);
+        result_draw_row_balance(list_kind, row);
+        result_draw_row_value(list_kind, row);
+        result_draw_row_win_count(list_kind, row);
     }
     result_draw_course_records(list_kind, row);
     if (mode_current != MD_TITLE) {
@@ -2548,7 +2548,7 @@ void result_set_scissor(u32 x, u32 y, u32 width, u32 height) {
 /* fzgx:begin result_draw_tm_rank */
 void result_draw_tm_rank(void) {
     if (result_mode == result_prev_mode) {
-        result_draw_list(4, (void *)0);
+        result_draw_list(4, 0);
     }
 }
 /* fzgx:end result_draw_tm_rank */
@@ -2556,7 +2556,7 @@ void result_draw_tm_rank(void) {
 /* fzgx:begin result_draw_tm_input */
 void result_draw_tm_input(void) {
     if (result_mode == result_prev_mode) {
-        result_draw_list(5, (void *)0);
+        result_draw_list(5, 0);
     }
 }
 /* fzgx:end result_draw_tm_input */
@@ -2570,7 +2570,7 @@ void result_draw_vs_rank(void) {
 
     result_list_order = game_race_state.rank_order;
     if (result_mode == result_prev_mode) {
-        result_draw_list(2, (void *)0);
+        result_draw_list(2, 0);
     }
     font_reset();
     font_enable_shadow();
@@ -2596,7 +2596,7 @@ void result_draw_vs_rank(void) {
 void result_draw_vs_total(void) {
     result_list_order = game_race_state.standings;
     if (result_mode == result_prev_mode) {
-        result_draw_list(3, (void *)0);
+        result_draw_list(3, 0);
     }
 }
 /* fzgx:end result_draw_vs_total */
@@ -2607,7 +2607,7 @@ void result_draw_practice(void) {
     if (result_mode != result_prev_mode) {
         return;
     }
-    result_draw_list(7, (void *)0);
+    result_draw_list(7, 0);
 }
 /* fzgx:end result_draw_practice */
 

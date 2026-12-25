@@ -3217,7 +3217,7 @@ void CarDisp(Car *car) {
             }
             if (car->flags & 0x200000) {
                 gxutil_load_pos_nrm_mtxA();
-                objput_draw_model(((AvModelArchive *)car_crash_model.model)->entries[car_get_crash_model_index(car->kind, ((AvModelArchive *)car_crash_model.model)->count)].model);
+                objput_draw_model((car_crash_model.model)->entries[car_get_crash_model_index(car->kind, (car_crash_model.model)->count)].model);
             } else {
                 if (car_is_forced_mid_lod(body->index)) {
                     idx = car_get_loaded_lod(car, 2);
@@ -3267,9 +3267,9 @@ void CarUpdate(RaceState *race) {
     flags = race->flags;
     bit = flags & 0x200000;
     wasSet = (flags >> 21) & 1;
-    if (race != ((void *)0) ) {
+    if (race != (0) ) {
         if (flags & 0x20) {
-            race = ((void *)0) ;
+            race = (0) ;
         } else if (!(flags & 0x4000) || bit) {
             forced = 1;
             race->flags |= 0x200000;
@@ -3306,7 +3306,7 @@ void CarUpdate(RaceState *race) {
     if (!forced && car_race_inactive == 0) {
         for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
             CarProgress *info = car->progress;
-            if (!(car->flags & 0x08010000) && race != ((void *)0) ) {
+            if (!(car->flags & 0x08010000) && race != (0) ) {
                 s32 ok = info->lap >= race->lap_count;
                 ok &= car_race_inactive == 0 && !(race->flags & 0x40);
                 if (ok) {
@@ -3319,7 +3319,7 @@ void CarUpdate(RaceState *race) {
             car->energy = 100.0f;
         }
     }
-    if (race != ((void *)0) ) {
+    if (race != (0) ) {
         car_init_ranking_callback(race);
         car_init_ranking_callback = car_update_ranking;
         race->course_map_mark_mask = 0;
@@ -3343,13 +3343,13 @@ void CarUpdate(RaceState *race) {
             }
         }
     }
-    if (car_update_callback != ((void *)0) ) {
+    if (car_update_callback != (0) ) {
         for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
             car_update_callback(car);
         }
     }
     car_race_inactive = car_race_inactive_copy != 0;
-    if (race != ((void *)0) && wasSet == 0) {
+    if (race != (0) && wasSet == 0) {
         race->flags &= ~0x200000;
     }
 }
@@ -3616,7 +3616,7 @@ void car_place_on_course(CarBody *obj, f32 a, f32 b, f32 c, f32 d, int mode) {
     ColiProbe *p;
     CarProgress *child;
 
-    child = ((CarBody *)obj)->progress;
+    child = (obj)->progress;
     if (((0) == stcoli_data) || ((0) == child)) {
         mathutil_mtxA_from_translate_xyz(0.0f, 1.0f, -0.1f);
         active = 1;
@@ -4281,7 +4281,7 @@ void car_draw_parts_common(Car *self, Car *joint_source, s8 lod, int flag, f32 f
             if (flag != 0) {
                 objput_draw_model_immediate(p);
             } else {
-                objput_draw_model_unsplit((AvModel *)p);
+                objput_draw_model_unsplit(p);
             }
             n += 1;
         }

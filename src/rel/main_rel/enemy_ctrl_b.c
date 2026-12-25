@@ -2604,7 +2604,7 @@ void hud_draw_story_messages(void) {
 
 #if VERSION != VERSION_JPN
     if ((hud_flags[camera_get_current_view()] >> 1) & 1) {
-        rec = ((CarProgress *)game_get_goal_record(car_get_own_player_index(), &goal_max_speed, &destroy_count));
+        rec = (game_get_goal_record(car_get_own_player_index(), &goal_max_speed, &destroy_count));
         font_reset();
         font_set_type(5);
         font_enable_flags(0x80000000);

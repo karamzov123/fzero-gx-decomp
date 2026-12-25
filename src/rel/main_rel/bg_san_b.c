@@ -59,7 +59,7 @@ extern void bg_big_start_dummy(BgBigWork *background);
 
 // Big Blue's start handler.
 void bg_big_start(void) {
-    BgBigWork *background_state = (BgBigWork *)current_background.work;
+    BgBigWork *background_state = current_background.work;
 
     if (camera_get_view_count() == 1) {
         bg_big_start_dummy(background_state);

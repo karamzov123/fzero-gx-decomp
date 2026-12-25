@@ -829,7 +829,7 @@ int MPVHDEC_DecPicture(MPVContext *context, SJ *stream) {
     for (;;) {
         SJCK chunk;
 
-        error = mpvhdec_SeekDelim((MPVContext *)context, stream, -1);
+        error = mpvhdec_SeekDelim(context, stream, -1);
         if (error != 0) {
             return MPV_ReportError(context, error);
         }

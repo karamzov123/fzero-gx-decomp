@@ -66,7 +66,7 @@ extern void bg_cas_draw_dice(void *context);
 
 void bg_cas_load(void) {
     ScreenCaptureRect capture = {0, 0, 640, 480, 0, 0, 1};
-    BgCasWork *obj = (BgCasWork *)current_background.work;
+    BgCasWork *obj = current_background.work;
 
     obj->dice.effect_slot = (u8)ScrefcSetMode(35, &capture, 0);
     screen_effect_set_image(obj->dice.effect_slot, 0, boot_picture_image_ptr);
@@ -81,7 +81,7 @@ void bg_cas_init(void) {
     AvModel *dice_model;
 
     view_count = camera_get_view_count();
-    obj = (BgCasWork *)current_background.work;
+    obj = current_background.work;
     status = &obj->dice.count;
     dice_model = obj->dice_model;
     mem_util_set(obj, 0, sizeof(BgCasWork));
@@ -212,7 +212,7 @@ void bg_cas_draw_dice(void *context) {
     u32 i;
     s32 k;
 
-    obj = (BgCasWork *)current_background.work;
+    obj = current_background.work;
     list = &obj->dice;
     camera_get_current_view();
     if (list->count == 0)
@@ -476,7 +476,7 @@ void bg_cas_update_coins(void) {
 }
 
 s32 bg_cas_register_model(s32 rule, AvModelEntry *entry) {
-    BgCasWork *work = (BgCasWork *)current_background.work;
+    BgCasWork *work = current_background.work;
 
     switch (rule) {
     case 0:
@@ -491,7 +491,7 @@ s32 bg_cas_register_model(s32 rule, AvModelEntry *entry) {
 }
 
 s32 bg_cas_register_entry(s32 rule, CourseObject *value) {
-    BgCasWork *work = (BgCasWork *)current_background.work;
+    BgCasWork *work = current_background.work;
 
     switch (rule) {
     case 0: {

@@ -3299,7 +3299,7 @@ void car_phys_calc_draw_mtx(CarBody *m)
         psvec_scale(&jitter, 0.15f * t, &jitter);
         mathutil_mtxA_translate(&jitter);
     }
-    if (((Car *)car_get_data(m->index))->flags & 0x100000) {
+    if ((car_get_data(m->index))->flags & 0x100000) {
         index = m->kind;
         mathutil_mtxA_scale_uniform(index >= 2 ? 1.0f : car_enlarged_scales[index * 2]);
     }
@@ -3490,7 +3490,7 @@ int car_phys_sweep_center(CarBody *self, Vec3 *start, TrackQuery *query, u32 mas
  Vec3 local; f32 work[4]; ColiState *result; int status;
  if ((self->flags&2)==0) mask&=0xfffff8ff;
  { psvec_set(&local.x, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]); } mathutil_mtxA_push();
- status=((int)coli_sweep_course(&local,start,&work[0],(void *)&work[1],mask,self->progress->in_sect,self->progress->sect_branch_count,query,self->curve_cache,self)); mathutil_mtxA_pop();
+ status=((int)coli_sweep_course(&local,start,&work[0],&work[1],mask,self->progress->in_sect,self->progress->sect_branch_count,query,self->curve_cache,self)); mathutil_mtxA_pop();
  if(query!=NULL){TrackResult *t=query->cur;query->cur=query->prev;query->prev=t;}
  if(status!=0){result=coli_get_state(); if(result->hits[4].flags==0x100){self->flags|=0x800;status=0;}else{
   *out0=result->hits[4].correction; *out1=local;
@@ -3514,7 +3514,7 @@ int car_phys_sweep_point(CarBody *car, BodyPoint *point, TrackQuery *query, u32 
     mathutil_mtxA_push();
     end = point->world_pos;
     progress = car->progress;
-    hit = (int)coli_sweep_course((void *)&end, &point->sweep_start, (void *)&hit_time, (void *)normal, (u32)flags, progress->in_sect, progress->sect_branch_count, query, car->curve_cache, car);
+    hit = (int)coli_sweep_course(&end, &point->sweep_start, &hit_time, normal, (u32)flags, progress->in_sect, progress->sect_branch_count, query, car->curve_cache, car);
     mathutil_mtxA_pop();
     if (query != 0) {
         swap_result = query->cur;

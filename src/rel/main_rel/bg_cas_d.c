@@ -65,7 +65,7 @@ void bg_met_load(void) {
 void bg_met_init(void) {
     BgMetWork *obj;
 
-    obj = (BgMetWork *)current_background.work;
+    obj = current_background.work;
     background_init_common();
     bg_met_init_motes(&obj->motes);
     bg_met_init_comets(obj);
@@ -82,7 +82,7 @@ void bg_met_update(void) {
     GXColor out;
     f32 fade;
 
-    obj = (BgMetWork *)current_background.work;
+    obj = current_background.work;
     background_update_common();
     if (obj->motes.active != 0) {
         bg_met_update_motes(&obj->motes);
@@ -112,7 +112,7 @@ void bg_met_exit(void) {
 
 // Draws the background, the motes with one view, and the comets.
 void bg_met_draw(void) {
-    BgMetWork *background_object = (BgMetWork *)current_background.work;
+    BgMetWork *background_object = current_background.work;
 
     background_draw_common();
     if (background_object->motes.active != 0) {
@@ -482,7 +482,7 @@ void bg_met_draw_comet_particles(BgMetComet *em_raw) {
     f32 shade;
 
     p = em->particles;
-    obj = (AvModel *)effect_models->entries[EFFECT_MODEL_45].model;
+    obj = effect_models->entries[EFFECT_MODEL_45].model;
     for (i = 0; i < 20; i++, p++) {
         if (p->life > 0) {
             size = p->size;
@@ -624,7 +624,7 @@ void bg_met_update_motes(BgMetMotes *mote_field) {
     mathutil_mtxA_rigid_inv_tf_origin(&prev_eye);
     mathutil_mtxA_from_mtx(av_system_mathutil_data->mtxB);
     mathutil_mtxA_rigid_inv_tf_origin(&eye);
-    camera_speed = mathutil_sqrt(mathutil_vec_distance_sq((Vec3 *)&eye, (Vec3 *)&prev_eye));
+    camera_speed = mathutil_sqrt(mathutil_vec_distance_sq(&eye, &prev_eye));
     mote_field->camera_speed = camera_speed;
     camera_get_view_pos(0, &view_pos);
     trigger_flags = coli_get_trigger_area_flags(&view_pos, 4096);
@@ -978,7 +978,7 @@ void bg_met_setup_sprite_tev(int use_texture_color, int use_texture_alpha) {
 
 
 s32 bg_met_register_model(s32 index, AvModelEntry *entry) {
-    BgMetWork *obj = (BgMetWork *)current_background.work;
+    BgMetWork *obj = current_background.work;
 
     switch (index) {
     case 0:
@@ -1014,7 +1014,7 @@ void bg_mut_load(void) {
 
 
 void bg_mut_init(void) {
-    BgMutWork *ptr = (BgMutWork *)current_background.work;
+    BgMutWork *ptr = current_background.work;
     background_init_common();
     ptr->pod_object = -1;
 }
@@ -1052,7 +1052,7 @@ s32 bg_mut_register_entry(s32 rule, CourseObject *object) {
     BgMutWork *entry;
     CourseObject *cursor;
 
-    entry = (BgMutWork *)current_background.work;
+    entry = current_background.work;
     switch (rule) {
     case 0:
         cursor = stcoli_data->objects;

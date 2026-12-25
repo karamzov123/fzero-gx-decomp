@@ -527,7 +527,7 @@ s32 bg_por_register_model(s32 kind, AvModelEntry *entry) {
 }
 
 s32 bg_por_register_entry(s32 kind, CourseObject *source) {
-    BgPorWork *work = (BgPorWork *)current_background.work;
+    BgPorWork *work = current_background.work;
 
     switch (kind) {
     case 0:

@@ -82,7 +82,7 @@ void bg_san_init(void) {
     s32 view_count;
 
     view_count = camera_get_view_count();
-    obj = (BgSanWork *)current_background.work;
+    obj = current_background.work;
     obj->spots.count = 0;
     background_init_common();
     obj->cloud_brightness = 0.0f;
@@ -150,7 +150,7 @@ void bg_san_start(void) {
     s32 count;
     s32 i;
 
-    obj = (BgSanWork *)current_background.work;
+    obj = current_background.work;
     count = camera_get_view_count();
     for (i = 0; i < count; i++) {
         camera_setup_view(i);
@@ -167,7 +167,7 @@ void bg_san_update(void) {
     s32 count;
     s32 i;
 
-    obj = (BgSanWork *)current_background.work;
+    obj = current_background.work;
     view_count_mask = background_get_view_count_mask();
     background_update_common();
     count = camera_get_view_count();
@@ -219,7 +219,7 @@ void bg_san_exit(void) {
 }
 
 void bg_san_draw(void) {
-    BgSanWork *obj = (BgSanWork *)current_background.work;
+    BgSanWork *obj = current_background.work;
     u32 value = background_get_view_count_mask();
     bg_san_draw_sand_clouds(obj);
     bg_san_draw_dust(obj);
@@ -657,7 +657,7 @@ void bg_san_draw_sand_cloud(OrdTblNode *node) {
     s16 fade;
 
     env = current_background.work;
-    scene = (AvModel *)effect_models->entries[EFFECT_MODEL_46].model;
+    scene = effect_models->entries[EFFECT_MODEL_46].model;
     src = ((BgSanSandCloudNode *)node)->cloud;
 
     mathutil_mtxA_from_mtxB();
@@ -792,7 +792,7 @@ void bg_san_draw_spot_lights(BgSanWork *work, u32 view_count_mask) {
 
 s32 bg_san_register_model(s32 index, AvModelEntry *entry) {
     AvModel *data = entry->model;
-    BgSanWork *state = (BgSanWork *)current_background.work;
+    BgSanWork *state = current_background.work;
     void *value = data->textureObjects;
 
     switch (index) {

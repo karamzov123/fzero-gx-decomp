@@ -576,7 +576,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
         }
     }
 
-    emit = (AvModel *)effect_models->entries[EFFECT_MODEL_17].model;
+    emit = effect_models->entries[EFFECT_MODEL_17].model;
     if (b->strength > 1.0f) {
         mathutil_mtxA_from_mtxB();
         mathutil_mtxA_mult_right(b->mtx);
@@ -607,7 +607,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
     }
 
     if ((1.0f + fwd.z) * b->strength > 0.0f) {
-        emit = (AvModel *)effect_models->entries[EFFECT_MODEL_14].model;
+        emit = effect_models->entries[EFFECT_MODEL_14].model;
         mathutil_mtxA_from_mtxB_translate(&b->worldPos);
         mathutil_mtxA_set_3x3_identity();
         sz = (1.7f * fade) * size;
@@ -643,7 +643,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
         strength = b->strength;
         if (strength > 1.2f) {
             f32 ex = strength - 1.2f;
-            emit = (AvModel *)effect_models->entries[EFFECT_MODEL_23].model;
+            emit = effect_models->entries[EFFECT_MODEL_23].model;
             mathutil_mtxA_from_mtxB_translate(&b->worldPos);
         mathutil_mtxA_set_3x3_identity();
             sz = 0.24f + 0.64f * fwd.z;
@@ -714,7 +714,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
             cz = color.z;
             sz = 0.11313709f * (1.0f + 0.9f * rem);
             sz *= size;
-            em = (AvModel *)effect_models->entries[EFFECT_MODEL_45].model;
+            em = effect_models->entries[EFFECT_MODEL_45].model;
             c.x = bright * (color.x * g);
             c.y = bright * (cy * g);
             c.z = bright * (cz * g);
@@ -792,7 +792,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
                         mathutil_mtxA_tf_point(&b->worldPos, &pos);
                         rem = b->strength;
                         g = 1.0f;
-                        em = (AvModel *)effect_models->entries[EFFECT_MODEL_45].model;
+                        em = effect_models->entries[EFFECT_MODEL_45].model;
                         sz = 0.11313709f * (1.0f + 0.9f * rem);
             sz *= size;
                         if (i < (s32)burner_trail_index) {

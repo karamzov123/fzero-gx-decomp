@@ -592,7 +592,7 @@ void bg_win_gx_hide_podium_spot(void) {
 s32 bg_win_gx_register_model(s32 kind, AvModelEntry *entry) {
     BgWinGxWork *obj;
 
-    obj = (BgWinGxWork *)current_background.work;
+    obj = current_background.work;
     switch (kind) {
     case 3:
         obj->models[0] = entry->model;

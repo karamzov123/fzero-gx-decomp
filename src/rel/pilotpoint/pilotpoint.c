@@ -2036,12 +2036,12 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
     sel1 = 0;
     pilotpoint_get_preview_part_slots(&a, &b, &c);
 
-    if (((MachineParts *)pilotpoint_preview_part_models)[a][0].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(0), 0, 0x80000000)) {
+    if ((pilotpoint_preview_part_models)[a][0].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(0), 0, 0x80000000)) {
         parts_set_color_record(game_get_machine_records_ptr() + pilotpoint_get_player_index());
     } else {
         parts_set_color_record(&pilotpoint_preview_record);
     }
-    parts_draw_body(((MachineParts *)pilotpoint_preview_part_models)[a], &sel0, &sel1, pilotpoint_part_lod, 1.0f);
+    parts_draw_body((pilotpoint_preview_part_models)[a], &sel0, &sel1, pilotpoint_part_lod, 1.0f);
     mathutil_mtxA_push();
 
     if (((MachineParts *)pilotpoint_preview_part_models)[b][1].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(1), 1, 0x80000000)) {
@@ -2049,7 +2049,7 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
     } else {
         parts_set_color_record(&pilotpoint_preview_record);
     }
-    parts_draw_cockpit(((MachineParts *)pilotpoint_preview_part_models)[b], sel0, pilotpoint_part_lod, 1.0f);
+    parts_draw_cockpit((pilotpoint_preview_part_models)[b], sel0, pilotpoint_part_lod, 1.0f);
     mathutil_mtxA_peek();
 
     if (((MachineParts *)pilotpoint_preview_part_models)[c][2].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(2), 2, 0x80000000)) {
@@ -2057,7 +2057,7 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
     } else {
         parts_set_color_record(&pilotpoint_preview_record);
     }
-    parts_draw_booster(((MachineParts *)pilotpoint_preview_part_models)[c], sel1, pilotpoint_part_lod, 1.0f);
+    parts_draw_booster((pilotpoint_preview_part_models)[c], sel1, pilotpoint_part_lod, 1.0f);
     mathutil_mtx_stack_drop();
     return 0;
 }

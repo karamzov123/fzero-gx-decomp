@@ -139,7 +139,7 @@ void bg_tow_draw_windows(BgTowWork *work) {
         if (obj->draw_area_mask == 0xFFFFFFFF || (obj->draw_area_mask & current_background.draw_area_mask) != 0) {
             mathutil_mtxA_from_mtxB_mult_right(work->windowMtx[i]);
             mathutil_mtxA_scale(&obj->scale);
-            mathutil_mtxA_translate(&((AvModel *)work->model)->center);
+            mathutil_mtxA_translate(&(work->model)->center);
             gxutil_load_pos_nrm_mtxA();
             mathutil_mtx_from_identity(window_tex_mtx);
             window_tex_mtx[0][3] = work->window_tex_s[i];

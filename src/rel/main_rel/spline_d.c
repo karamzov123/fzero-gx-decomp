@@ -138,7 +138,7 @@ void game_progress_init(void) {
     s32 i;
 
     game_progress_init_cleared.cleared_head = 0;
-    av_copy_memset_lc((u8 *)&game_progress, 0, 0x5360);
+    av_copy_memset_lc(&game_progress, 0, 0x5360);
     game_progress_extra = &game_progress.extra;
     game_progress_set_default_cars_owned(&game_progress);
     game_progress_add_default_cars_to_shop();

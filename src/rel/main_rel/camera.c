@@ -103,7 +103,7 @@ void camera_manager_create(TaskManager *exec_event_manager, TaskManager *disp_ev
         OSPanic("camera.c", 0x70, "game_camera has already active. by teramoto\n");
     }
     game_camera_entries = alloc_from_heap(__OSCurrHeap, 0x7f0, "camera.c", 0x72);
-    av_copy_memset_lc((CameraManager *)game_camera_entries, 0, 0x7f0);
+    av_copy_memset_lc(game_camera_entries, 0, 0x7f0);
 
     if (live_camera != 0) {
         OSPanic("camera.c", 0x78, "live_camera has already active. by teramoto\n");

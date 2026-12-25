@@ -228,7 +228,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
     else if (game_race_state.flags & 0x4000000) start = 0;
     else start = 300;
 
-    entry = &game_race_state.players[((CarBody *)car_get_body(view))->index];
+    entry = &game_race_state.players[(car_get_body(view))->index];
     half_height = (bitmap_get_image_height(0x941D) >> 1) & 0x7FFF;
     image_height = bitmap_get_image_height(0x941D);
     ranking_get_course_records(game_race_state.course_id, &rank1.record, &rank2.record, &rank3.record);
@@ -326,7 +326,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
     }
 
     if (game_race_state.mode == 2) {
-        view_player = &game_race_state.players[((CarBody *)car_get_body(view))->index];
+        view_player = &game_race_state.players[(car_get_body(view))->index];
         bad = 0;
         sels_find_cup_course(game_race_state.course_id, &cup, &index);
         best = game_race_state.target_time;

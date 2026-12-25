@@ -1652,7 +1652,7 @@ void game_init_race_standings(void) {
         game_calc_standings();
     } else {
         for (i = 0; i < state->racer_count; i++) {
-            u8 id = ((CarProgress *)state->records[i])->rank;
+            u8 id = (state->records[i])->rank;
 
             game_race_state.standings[id] = i;
             state->players[i].rank = id;

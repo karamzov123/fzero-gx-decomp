@@ -316,7 +316,7 @@ void bg_lig_update(void) {
 }
 
 void bg_lig_exit(void) {
-    bg_lig_exit_spot_lights((BgLigWork *)current_background.work);
+    bg_lig_exit_spot_lights(current_background.work);
 }
 
 /* Draws rain and spot lights. */

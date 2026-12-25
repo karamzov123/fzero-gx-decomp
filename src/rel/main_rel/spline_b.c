@@ -34,7 +34,7 @@ void bg_fir_load(void) {
 }
 
 void bg_fir_init(void) {
-    BgFirWork *motes = (BgFirWork *)current_background.work;
+    BgFirWork *motes = current_background.work;
     background_init_common();
     bg_fir_init_motes(motes);
 }
@@ -46,7 +46,7 @@ void bg_fir_start(void) {
 void bg_fir_update(void) {
     BgFirWork *state;
 
-    state = (BgFirWork *)current_background.work;
+    state = current_background.work;
     background_update_common();
     if (state->active != 0) {
         bg_fir_update_motes(state);
@@ -57,7 +57,7 @@ void bg_fir_exit(void) {
 }
 
 void bg_fir_draw(void) {
-    BgFirWork *obj = (BgFirWork *)current_background.work;
+    BgFirWork *obj = current_background.work;
 
     background_draw_common();
     if (obj->active != 0) {

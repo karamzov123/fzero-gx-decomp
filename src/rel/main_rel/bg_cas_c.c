@@ -794,7 +794,7 @@ static inline void cas_draw_inner(EmbProjection *ref, EmbProjectionView *ctx) {
     s16 saved;
     f32 alpha;
     mathutil_mtxA_to_mtx(inner);
-    obj = ref->car; saved = obj->lod; if (saved == CARLOD_LOW) { obj->lod = CARLOD_MLOW; } if (ctx->emblem != ((void *)0)) { part = ctx->emblem->part; alpha = (obj->body == 0) ? 0.5f : 1.0f; prev = objput_set_draw_callback(emb_projection_draw_callback); objput_set_dst_alpha(1, 0xff); if (part == 0) { car_draw_body_emblem(obj, alpha); } else if (obj->flags & 0x4000000) { car_draw_emblem_part_placed(obj, part, alpha); } else { car_draw_emblem_part_animated(obj, part, alpha); } objput_set_dst_alpha(0, 0); objput_set_draw_callback(prev); obj->lod = saved; } ;
+    obj = ref->car; saved = obj->lod; if (saved == CARLOD_LOW) { obj->lod = CARLOD_MLOW; } if (ctx->emblem != (0)) { part = ctx->emblem->part; alpha = (obj->body == 0) ? 0.5f : 1.0f; prev = objput_set_draw_callback(emb_projection_draw_callback); objput_set_dst_alpha(1, 0xff); if (part == 0) { car_draw_body_emblem(obj, alpha); } else if (obj->flags & 0x4000000) { car_draw_emblem_part_placed(obj, part, alpha); } else { car_draw_emblem_part_animated(obj, part, alpha); } objput_set_dst_alpha(0, 0); objput_set_draw_callback(prev); obj->lod = saved; } ;
     mathutil_mtxA_from_mtx(inner);
 }
 static inline void emb_projection_draw_part_on_own_body(EmbProjection *ref, EmbProjectionView *ctx) {
@@ -811,13 +811,13 @@ static inline void emb_projection_draw_part_unplaced(EmbProjection *ref, EmbProj
     s16 part;
     s16 saved;
     f32 alpha;
-    obj = ref->car; saved = obj->lod; if (saved == CARLOD_LOW) { obj->lod = CARLOD_MLOW; } if (ctx->emblem != ((void *)0)) { part = ctx->emblem->part; alpha = (obj->body == 0) ? 0.5f : 1.0f; prev = objput_set_draw_callback(emb_projection_draw_callback); objput_set_dst_alpha(1, 0xff); if (part == 0) { car_draw_body_emblem(obj, alpha); } else if (obj->flags & 0x4000000) { car_draw_emblem_part(obj, part, alpha); } else { car_draw_emblem_part_animated(obj, part, alpha); } objput_set_dst_alpha(0, 0); objput_set_draw_callback(prev); obj->lod = saved; } ;
+    obj = ref->car; saved = obj->lod; if (saved == CARLOD_LOW) { obj->lod = CARLOD_MLOW; } if (ctx->emblem != (0)) { part = ctx->emblem->part; alpha = (obj->body == 0) ? 0.5f : 1.0f; prev = objput_set_draw_callback(emb_projection_draw_callback); objput_set_dst_alpha(1, 0xff); if (part == 0) { car_draw_body_emblem(obj, alpha); } else if (obj->flags & 0x4000000) { car_draw_emblem_part(obj, part, alpha); } else { car_draw_emblem_part_animated(obj, part, alpha); } objput_set_dst_alpha(0, 0); objput_set_draw_callback(prev); obj->lod = saved; } ;
 }
 static inline void emb_projection_draw_part_on_selected_body(EmbProjection *ref, EmbProjectionView *ctx) {
     Mtx buf;
     Vec3 *res;
     s16 part;
-    res = ((void *)0) ;
+    res = (0) ;
     mathutil_mtxA_to_mtx(buf);
     part = ctx->emblem->part;
     if (part != 0) {
@@ -840,8 +840,8 @@ void emb_projection_draw_customize_part(EmbProjection *ref, EmbProjectionView *c
     s32 b;
     s32 a;
     obj = ref->car;
-    if (obj == ((void *)0) || obj->emblem_models == 0 || (tbl = obj->parts) == ((void *)0) || emb_projection_customize_table == ((void *)0) ||
-        (sel = emb_projection_customize_parts) == ((void *)0) ) {
+    if (obj == (0) || obj->emblem_models == 0 || (tbl = obj->parts) == (0) || emb_projection_customize_table == (0) ||
+        (sel = emb_projection_customize_parts) == (0) ) {
         return;
     }
     a = tbl[0].index;

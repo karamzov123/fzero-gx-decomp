@@ -2403,14 +2403,14 @@ void ghost_calc_finish(void)
             ghost_run_finished = 1;
             ghost_run_car = 0;
             body = car_get_body(0);
-            if (body != ((void *)0) ) {
+            if (body != (0) ) {
                 ghost_run_car = body->kind;
             }
             cursor.objs = ghost_cars;
             otherCursor.items = ghost_parts_cars;
             {
                 for (i = 0; i < 5; i++) {
-                    if (cursor.objs[i] != ((void *)0) ) {
+                    if (cursor.objs[i] != (0) ) {
                         if (cursor.objs[i]->archive_id != -1) {
                             ArchiveFreeARC(cursor.objs[i]->archive_id);
                             cursor.objs[i]->archive_id = -1;
@@ -2418,13 +2418,13 @@ void ghost_calc_finish(void)
                         car_free(cursor.objs[i]);
                         alloc_free_to_heap(__OSCurrHeap, cursor.objs[i], "ghost.c", GHOST_LINE(0xd89));
                         sprintf(objName, "carobj[%d]\n", i);
-                        cursor.objs[i] = ((void *)0) ;
+                        cursor.objs[i] = (0) ;
                     }
-                    if (otherCursor.items[i] != ((void *)0) ) {
+                    if (otherCursor.items[i] != (0) ) {
                         parts_free_car(otherCursor.items[i]);
                         alloc_free_to_heap(__OSCurrHeap, otherCursor.items[i], "ghost.c", GHOST_LINE(0xd93));
                         sprintf(itemName, "pcarobj[%d]\n", i);
-                        otherCursor.items[i] = ((void *)0) ;
+                        otherCursor.items[i] = (0) ;
                     }
                 }
             }
@@ -3770,14 +3770,14 @@ void StoryGhostStartDisp(void) {
         mathutil_mtxA_mult_right(mtx);
         gxutil_load_pos_nrm_mtxA();
         objput_set_alpha(0.5f * scale);
-        objput_draw_model_immediate(((Car *)ghost_cars[0])->lods[0].models[0]);
+        objput_draw_model_immediate((ghost_cars[0])->lods[0].models[0]);
         objput_set_alpha(1.0f);
         av_material_reset_blend_override();
 
         if (ghost_story_start_timer[0] == 0) {
             ghost_car_bodies[1].index = -2;
-            if (((Car *)ghost_cars[0]) != NULL) {
-                ghost_car_bodies[1].kind = ((Car *)ghost_cars[0])->kind;
+            if ((ghost_cars[0]) != NULL) {
+                ghost_car_bodies[1].kind = (ghost_cars[0])->kind;
             }
             ghost_car_bodies[1].pos = pos;
             ghost_car_bodies[1].flags = 0x400;
