@@ -8,6 +8,7 @@
 #include "types.h"
 #include "msl/string.h"
 
+extern void main(int argc, char **argv);
 
 extern void __init_registers(void);
 extern void __init_data(void);

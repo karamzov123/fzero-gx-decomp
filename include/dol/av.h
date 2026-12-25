@@ -129,7 +129,6 @@ extern uintptr_t av_system_extra_mem_bottom;
 /* dol/av/game_main.c */
 extern u8 game_reset_saved_data[4];
 extern u32 savedEuRgb60Mode;
-void main(int argc, char **argv);
 /* dol/av/game_main_disc.c */
 void disc_error_set_poll_callback(void (*callback)(void));
 /* dol/av/mathutil_vec.c */
