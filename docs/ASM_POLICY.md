@@ -132,23 +132,30 @@ and never as a device. A stand-in must:
 
 This does not cover anything that steers the code of a function that retail keeps: that stays a device under 3.
 
-## 3b. The three documented devices (2026-12-25; the owner left the choice to the maintainer session)
+## 3b. The documented device and the inferred `volatile` variables (owner, 2026-12-25)
 
-Three places have no known natural form after searches of 375 to 52,000 candidates each. They are accepted as
-documented unknowns. They stay marked and counted as devices; they are never reported as natural C.
+One place has no known natural form. It stays marked and counted as a device and is never reported as natural C:
 
 | Place | Device | Other compilers get |
 |---|---|---|
-| `_prolog_c.c` `timer_slot_elapsed_us` | `volatile` parameter | a plain parameter |
-| `sound.c` `sound_stream_fade` | `volatile` local | a plain local |
 | `enemy_ctrl_d.c` `enemy_ctrl_update_scripted_mode` | an inferred, unread squared distance | nothing |
 
-`include/must_match.h` confines them to the matching build, so a port never compiles one.
+`include/must_match.h` confines it to the matching build, so a port never compiles it.
+
+Two variables are plain `volatile` and do not count as devices (owner's decision). That is inferred from the evidence
+below, not proved, and a `REVIEW NOTE` at each says so:
+
+| Place | Variable | Other form that matches |
+|---|---|---|
+| `_prolog_c.c` `timer_slot_elapsed_us` | the parameter `timer_index` | a cast of the parameter's own address |
+| `sound.c` `sound_stream_fade` | the local `truncated_step` | the same local inside an inline helper |
+
+This is no licence for `volatile` elsewhere: another one needs its own search, note and the owner's approval.
 
 What other projects do (21 repositories read at their heads on 2026-12-25):
 
 - Melee guards such code with `#ifdef MUST_MATCH` (143 source files) and also has a `volatile` parameter
-  (`it_279C.c`) and `volatile` locals. This is the practice adopted here.
+  (`it_279C.c`) and `volatile` locals. The guard is the practice adopted here.
 - Super Monkey Ball, this engine's earlier game, has the same timer function with `volatile /* why ?*/ int timerId`
   (`src/perf.c`). Pikmin does it in three functions of `jaudio/bankdrv.c`.
 - Twilight Princess, The Wind Waker, Majora's Mask, Mario Sunshine and ogws keep forms they call fake and mark them in comments.
@@ -159,7 +166,7 @@ What other projects do (21 repositories read at their heads on 2026-12-25):
 
 What the compiler's own source says (doldecomp/mweppc, read 2026-12-25): a parameter or local lives in the frame only when its type
 is `volatile` or when its address is still taken after optimization (`noregister` in CFunc.c, COptimizer.c, IroVars.c and IrOptimizer.c).
-Retail stores and reloads both variables of the first two rows, so the original had one or the other. Helpers that take the
+Retail stores and reloads both variables (the timer index and the sound step), so the original had one or the other. Helpers that take the
 address do not do it: the optimizer folds them away (22 more forms for the timer, 9 for the sound step). `volatile` is the only plain
 declaration left. The timer has the same spill in F-Zero AX and in Super Monkey Ball 1 and 2, whose decompilations both declare it `volatile`;
 the sound step also matches as an inline helper with a `volatile` local, the way MSL writes `sqrtf`. The AX main program has
@@ -177,7 +184,7 @@ Second pass over all three (2026-12-25, about 20,000 forms compiled):
 - Metrowerks' `math.h` has no rounding inline with a `volatile` integer, and a GitHub code search found no other use of the pattern.
 
 So the first two are probably what the original said, and the third stands for a real lost statement whose operands are unknown.
-They stay marked and counted until the owner decides otherwise or a source turns up.
+The owner decided on 2026-12-25 to write the first two as plain `volatile` and to keep the third marked and counted.
 
 The fourth, `gxutil_set_fog_color`, was solved on 2026-12-25: `include/dol/gx_pipe.h`.
 
@@ -191,7 +198,7 @@ The active target is USA GFZE01. Completion requires:
 1. all functions and data in its sixteen executables match;
 2. natural C/C++ wherever the original used C/C++;
 3. original assembly only with evidence and an appropriate reconstruction form;
-4. no compiler-diff devices except the three of 3b, with readable shared types and reproducible ownership (stripped-function
+4. no compiler-diff devices except the one of 3b, with readable shared types and reproducible ownership (stripped-function
    stand-ins under 3a are not devices).
 
 Other regions require their own legally obtained inputs and separate verification.

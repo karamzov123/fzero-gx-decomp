@@ -58,7 +58,7 @@ Now that matching and recompilation readiness are complete, **pull requests are 
 
 - **1:1 header architecture:** About 1,850 `extern` declarations are left in `src/`. Those that repeat a header's prototype stay because retail's caller was compiled with another type; most of the rest are forward declarations within a file.
 - **Structs, enums & readability:** Move reusable `.c`-local struct definitions into `include/`, and clean up decompiler-era control flow into idiomatic C.
-- **Uniform build flags & compiler floors:** Consolidate redundant per-unit compiler/flag overrides in `config/GFZE01/units.json` into library/module defaults, and investigate the remaining compiler-diff devices (24 marked) and 80 `#ifdef __MWERKS__` prototype pairs.
+- **Uniform build flags & compiler floors:** Consolidate redundant per-unit compiler/flag overrides in `config/GFZE01/units.json` into library/module defaults, and replace the one documented compiler-diff device if a source turns up and 80 `#ifdef __MWERKS__` prototype pairs.
 - **Shiftability & non-matching CI:** Add automated shiftable-build checks proving that adding code or growing structs links cleanly without hidden offset assumptions.
 - **Port-discovered fixes:** Upstream any 64-bit, endianness, or undefined-behavior fixes uncovered while running the game on a host.
 

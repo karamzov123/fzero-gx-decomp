@@ -161,7 +161,7 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   confirms the USA-to-Japan order of efcmdl.gma). That corrected four wrong names: the license card scene's "ring", "logo" and
   "band" are `MEM_CARD`, `KYOUTAI` (the arcade cabinet) and `MARU` (a circle).
   One-letter names stay in vector, curve and colour arithmetic and where a macro of the same function expects them.
-- **R6 (Natural C, no devices)**: `devices: 3`, all documented and confined to the matching build (ASM_POLICY 3b, 2026-12-25; 24 on the morning of 2026-12-24), `lost_code: 45`, `cri_behaviour: 0`, `pragma_setters: 6` (2026-12-23; `hw_literals: 1` is a false positive in `camera_b.c:581`, retail s16 angle pair `0xE0000000`).
+- **R6 (Natural C, no devices)**: `devices: 1`, documented and confined to the matching build (ASM_POLICY 3b, 2026-12-25; 24 on the morning of 2026-12-24), `lost_code: 45`, `cri_behaviour: 0`, `pragma_setters: 6` (2026-12-23; `hw_literals: 1` is a false positive in `camera_b.c:581`, retail s16 angle pair `0xE0000000`).
   2026-12-24: the 11 ADX markers of the suspected CRI compiler difference (four functions) count as devices, and
   `sound.c` `sound_stream_fade` (`volatile` local) is newly marked; about 5,200 other forms (unions, arrays, struct
   copies, views, inlined helpers, structs by value) never keep retail's store and reload of the same slot. The audit for unread code
@@ -203,7 +203,8 @@ No item below is open work: each is a measured limit of the evidence. How the cl
 
 | What | Count | Why it stays |
 |---|---|---|
-| Compiler-diff devices | 3 | no natural form known after full searches; ASM_POLICY 3b, owner's decision of 2026-12-25 |
+| Compiler-diff devices | 1 | the scripted driving line in `enemy_ctrl_d.c`: which two points it measured cannot be known; ASM_POLICY 3b |
+| Inferred `volatile` variables | 2 | timer index and sound step: probably original, not proved; ASM_POLICY 3b, owner's decision of 2026-12-25 |
 | Stand-ins for stripped functions | 45 | the retail link removed the functions; docs/LOST_CODE.md |
 | Inferred CRI compiler | 1 | GC/1.3.2cri is a model, not CRI's own build; docs/CRI_COMPILER.md |
 | Prototypes private to one file | about 700 | the caller was compiled with another type than the header's: with the header's its object changes (`use_headers.py` prints each reason) |

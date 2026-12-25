@@ -1,6 +1,5 @@
 /* Timers and the three frame flags. A unit of its own: its .bss (0xD78..0xDA7) starts after the pad unit's unread
    tail object, and event_exec calls these small functions where MWCC would inline them from the same file. */
-#include "must_match.h"
 #include "types.h"
 #include "dolphin/os/OSTime.h"
 #include "version.h"
@@ -25,15 +24,10 @@ void timer_slot_start(u32 timer_index) {
 }
 
 /* Microseconds elapsed since the tick stored in slot timer_index (the expression is the SDK's OSTicksToMicroseconds). */
-/* WARNING: compiler-diff device, not original code: the volatile parameter. Without it 7 rows differ (the slot index
- * stays in a register). The original source did cause the spill: GX and F-Zero AX have it, and so does Super Monkey
- * Ball, the engine's earlier game (camthesaxman/smb-decomp, src/perf.c, perf_stop_timer, whose matching source has to
- * declare the parameter the same way). Reading it through a cast of its address, `*(u32 *)&timer_index`, gives the same
- * bytes; plain `*&timer_index`, a pointer local, an old-style definition and a struct, union or enum parameter do not,
- * and neither does any optimization level (375 forms, 2026-12-24) or its address taken in compiled-out code (39 forms).
- * Pikmin's decompilation does the same for three functions of jaudio/bankdrv.c.
- * Nothing shows which form the original had. Only the matching build has it (must_match.h). */
-u32 timer_slot_elapsed_us(MATCH_VOLATILE s32 timer_index) /* retail spills the slot index to the frame across OSGetTick */
+/* REVIEW NOTE: `volatile` is inferred, not proved. Retail stores the index to the frame and reads it back after the call; only
+ * this, or a cast of the parameter's own address, does that. F-Zero AX and Super Monkey Ball 1 and 2 have the same code, and both
+ * Monkey Ball decompilations declare it so (docs/ASM_POLICY.md 3b). */
+u32 timer_slot_elapsed_us(volatile s32 timer_index) /* retail spills the slot index to the frame across OSGetTick */
 {
     return ((OSGetTick() - timer_slot_ticks[timer_index]) * 8) / (OS_TIMER_CLOCK / 125000);
 }

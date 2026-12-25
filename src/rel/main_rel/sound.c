@@ -2,7 +2,6 @@
 #include "dol/snd_message.h"
 #include "game/game_camera.h"
 #include "sofdec/adx_status.h"
-#include "must_match.h"
 #include "game/race_mode.h"
 #include "game/sound_id.h"
 #include "game/main_rel/car_flags.h"
@@ -2489,10 +2488,9 @@ void sound_stream_fade(u32 flags, s32 frames) {
     s32 bank_step;
     f32 volume_range;
     s32 voice_step;
-    /* WARNING: compiler-diff device, not original code: the volatile local. Retail stores the truncated step to the
-     * frame and loads it back; without volatile it is short, or stores twice (1,800 forms).
-     * Only the matching build has it (must_match.h); the value is the same without it. */
-    MATCH_VOLATILE s32 truncated_step;
+    /* REVIEW NOTE: `volatile` is inferred, not proved. Retail stores the truncated step to the frame and reads the same slot
+     * back. Of about 1,800 forms only a volatile local does that, here or in an inline helper (docs/ASM_POLICY.md 3b). */
+    volatile s32 truncated_step;
     u8 *bank_step_ptr;
     s32 i;
     
