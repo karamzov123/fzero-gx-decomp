@@ -31,7 +31,7 @@ void MWSST_StartSj(MwsStHandle *handle) {
     }
 }
 
-static void mwsst_StopBackend(void *backend) {
+static void mwsst_StopBackend(MwsStHandle *backend) {
     if (mwsstmng.interface != 0 && mwsstmng.interface->stop != 0) {
         mwsstmng.interface->stop(backend);
     }

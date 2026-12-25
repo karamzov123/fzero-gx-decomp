@@ -1,6 +1,7 @@
 #ifndef SOFDEC_MPS_H
 #define SOFDEC_MPS_H
 
+#include "sofdec/mwply.h"
 #include "types.h"
 
 /* CRI MPS (MPEG system decoder), GX version. Names come from the CC0 MK Deception reconstruction of a
@@ -70,7 +71,7 @@ int MPS_GetSysHd(MpsHandle *handle, MpsSystemHeader *header, int index); /* MPS_
 int MPS_GetPackHd(MpsHandle *handle, MpsPackHeader *header);            /* MPS_GetPackHd */
 int MPS_Destroy(MpsHandle *handle);
 MpsHandle *MPS_Create(void);
-int MPS_SetErrFn(MpsHandle *handle, MpsErrorFn callback, void *object); /* MPS_SetErrFn */
+int MPS_SetErrFn(MpsHandle *handle, MpsErrorFn callback, SfdHandle *object); /* MPS_SetErrFn */
 void MPS_Finish(void);
 int MPS_Init(int handle_count, void *work);
 /* rel/movie_module/mps_dec.c */

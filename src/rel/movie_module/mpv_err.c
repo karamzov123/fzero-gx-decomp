@@ -1,3 +1,4 @@
+#include "sofdec/mwply.h"
 #include "types.h"
 #include "sofdec/mpv_context.h"
 
@@ -20,7 +21,7 @@ void MPV_InitErrInfo(MPVErrorInfo *info) {
     info->recovered_count = 0;
 }
 
-int MPV_SetErrCallback(MPVContext *handle, MPVErrorCallback callback, void *object) {
+int MPV_SetErrCallback(MPVContext *handle, MPVErrorCallback callback, SfdHandle *object) {
     if (MPV_CheckHandle(handle) != 0) {
         return MPV_ReportError(0, 0xFF030203);
     }

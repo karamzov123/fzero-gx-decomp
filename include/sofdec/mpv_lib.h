@@ -1,6 +1,7 @@
 #ifndef SOFDEC_MPV_LIB_H
 #define SOFDEC_MPV_LIB_H
 
+#include "sofdec/mwply.h"
 #include "sofdec/sj.h"
 #include "types.h"
 #include "sofdec/mpv_context.h"
@@ -39,7 +40,7 @@ u8 *MPV_SearchDelim(const u8 *data, s32 size, u32 mask);
 s32 MPV_CheckEmptyMacroblocks(const u8 *data, intptr_t length, s32 macroblock_count);
 /* rel/movie_module/mpv_err.c */
 void MPV_ResetGlobalErrInfo(void);
-int MPV_SetErrCallback(MPVContext *handle, MPVErrorCallback callback, void *object);
+int MPV_SetErrCallback(MPVContext *handle, MPVErrorCallback callback, SfdHandle *object);
 /* rel/movie_module/mpv_frm.c */
 void MPV_FrmStub(void);
 int MPV_DecFrame(void *handle, SJ *stream, MPVFrameBuffers *buffers);
@@ -54,7 +55,7 @@ void MPV_SetUsrSj(MPVContext *context, s32 index, SJ *stream, void (*callback)(v
 void MPV_SetPicUsrBuf(MPVContext *context, void *buffer, s32 capacity);
 void MPV_GetPicUsr(MPVContext *context, void **buffer, s32 *size);
 int MPVHDEC_DecHeader(void *handle, SJ *stream);
-s32 MPVHDEC_DecHeaderMem(void *decoder, SJCK *header, s32 *result);
+s32 MPVHDEC_DecHeaderMem(MPVContext *decoder, SJCK *header, s32 *result);
 int MPVHDEC_DecPicture(MPVContext *context, SJ *stream);
 /* rel/movie_module/mpv_lib.c */
 s32 MPV_Init(s32 max_handles, void *work_buf);
@@ -68,8 +69,8 @@ void MPVM2V_Init(void);
 void MPVM2V_Finish(void);
 void *MPVM2V_Create(void);
 void MPVM2V_Destroy(void *);
-int MPVM2V_DecHeader(void *context, void *stream);
-int MPVM2V_DecFrame(void *context, void *stream, void *buffers);
+int MPVM2V_DecHeader(struct MPVContext *context, struct SJ *stream);
+int MPVM2V_DecFrame(struct MPVContext *context, struct SJ *stream, struct MPVFrameBuffers *buffers);
 /* rel/movie_module/mpv_mc.c */
 void MPVMC08_OneRef1p(MPVMCContext *context);
 void MPVMC08_OneRefV2(MPVMCContext *context);

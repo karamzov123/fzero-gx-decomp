@@ -402,7 +402,7 @@ int MPVHDEC_DecHeader(void *handle, SJ *stream) {
     return error;
 }
 
-s32 MPVHDEC_DecHeaderMem(void *decoder, SJCK *header, s32 *result) {
+s32 MPVHDEC_DecHeaderMem(MPVContext *decoder, SJCK *header, s32 *result) {
     s32 status;
     s32 remaining;
     SJ *stream;

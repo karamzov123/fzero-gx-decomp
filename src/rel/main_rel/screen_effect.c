@@ -245,7 +245,7 @@ void screen_effect_set_image(u8 slot, u8 index, void *image) {
 }
 
 // Returns the texture object of one image.
-void *screen_effect_get_tex_obj(u8 slot, u8 index) {
+GXTexObj *screen_effect_get_tex_obj(u8 slot, u8 index) {
     screen_effect_check_image_index(slot, index);
     return &screen_effects[slot].tex[index];
 }

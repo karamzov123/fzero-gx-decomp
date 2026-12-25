@@ -532,7 +532,7 @@ void _prolog(void) {
     }
 }
 
-void *main_apply_retrace_interval(void) {
+u32 *main_apply_retrace_interval(void) {
     av_frame_set_retrace_interval(main_retrace_interval);
     return &main_retrace_interval;
 }

@@ -2097,7 +2097,7 @@ static inline void sound_track_volume(void *h, u8 track, f32 fade) {
 }
 
 /* starts a track; it stays silent while the volume is muted */
-static inline void sound_track_start(void *h, u8 track) {
+static inline void sound_track_start(ADXTHandle *h, u8 track) {
     u32 flags;
 
     ADXT_StartFname(h, ((const char **)&sound_track_paths)[track]);
@@ -2111,14 +2111,14 @@ static inline void sound_track_start(void *h, u8 track) {
     }
 }
 
-void sound_bgm_play(void *h, u8 track) {
+void sound_bgm_play(ADXTHandle *h, u8 track) {
     if (sound_streams_disabled || !h || h == (void *)-1) return;
     sound_track_volume(h, track, 16.666666f);
     sound_track_start(h, track);
     sound_current_track = track;
 }
 
-void sound_bgm_play_new(void *h, s32 track) {
+void sound_bgm_play_new(ADXTHandle *h, s32 track) {
     if (sound_streams_disabled || sound_current_track == (u8)track) return;
     if (!h || h == (void *)-1) return;
     sound_track_volume(h, track, 10.0f);

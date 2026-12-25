@@ -103,7 +103,7 @@ void sprite_draw_buffer(void);
 void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 width, f32 height, f32 margin_left, f32 margin_right, f32 margin_top, f32 margin_bottom);
 void sprite_draw_tiled(FontDrawPacket *obj, f32 dx, f32 dy);
-void sprite_draw_nine_slice_tiled(void *sprite_packet, s32 border_width, s32 border_height, s32 width, s32 height);
+void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_width, s32 border_height, s32 width, s32 height);
 void sprite_set_cell_grid(s16 origin_x, s16 origin_y, s16 width, s16 height, s16 columns, s16 rows);
 void sprite_set_cell(FontDrawPacket *packet, u32 image, s16 x, s16 y);
 void sprite_add_mask(const FontDrawPacket *src);
@@ -1127,7 +1127,7 @@ void sprite_draw_tiled(FontDrawPacket *obj, f32 dx, f32 dy) {
 
 #define DRAW() SprToBuf((FontDrawPacket *)&packet)
 
-void sprite_draw_nine_slice_tiled(void *sprite_packet, s32 border_width, s32 border_height, s32 width, s32 height) {
+void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_width, s32 border_height, s32 width, s32 height) {
     FontDrawPacket *obj = sprite_packet;
     f32 texBottom;
     u32 dst_height;

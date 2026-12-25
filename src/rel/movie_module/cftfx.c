@@ -50,7 +50,7 @@ static inline void cftStorePixelQuad(u32 *first_output, u32 *second_output, u32 
     second_output[0] = BE32(cftPackEvenPixels(second_luma, second_chroma));
 }
 
-void CFTFX_Ycc420plnToAcbycr8888(const void *source, void *destination, s32 width, s32 height) {
+void CFTFX_Ycc420plnToAcbycr8888(const void *source, u32 *destination, s32 width, s32 height) {
     MwsYccPlane planes;
     u8 *luma_first_half;
     u8 *luma_second_half;

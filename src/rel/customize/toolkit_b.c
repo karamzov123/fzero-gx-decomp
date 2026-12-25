@@ -4592,7 +4592,7 @@ void customize_emblem_paste_view_callback(EmbProjection *projection) {
     }
 }
 
-void customize_draw_emblem_paste_view(void *colors, EmbProjection *projection, Vec3 from, Vec3 to, S16Vec3 angles, f32 time, f32 duration) {
+void customize_draw_emblem_paste_view(MachineRecord *colors, EmbProjection *projection, Vec3 from, Vec3 to, S16Vec3 angles, f32 time, f32 duration) {
     Car *entry;
     f32 t;
     f32 ratio;

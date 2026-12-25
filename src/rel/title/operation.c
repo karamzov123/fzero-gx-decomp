@@ -169,7 +169,7 @@ void license_card_fade_to_memcard(void);
 void license_card_update_pages(void);
 void license_card_draw_rect(GXColor *color, f32 top, f32 bottom, f32 left, f32 right);
 void license_card_draw_url(s32 x, s32 y, f32 alpha);
-void license_card_skew_callback(void *state, void *value);
+void license_card_skew_callback(FontDrawPacket *state, FontVertex *value);
 void operation_draw_pointer(s32 x, s32 y);
 
 static s32 operation_guide_music_started = 0;   /* the guide's music has been started */
@@ -2304,7 +2304,7 @@ void license_card_update_pages(void) {
     license_card_frame++;
 }
 
-static inline void license_card_draw_model(LicenseCardModel *part, void *model, f32 k, f32 scale) {
+static inline void license_card_draw_model(LicenseCardModel *part, AvModel *model, f32 k, f32 scale) {
     objput_set_z_mode(1, 7, 1);
     mathutil_mtxA_from_identity();
     mathutil_mtxA_translate_xyz(part->x * k, (part->y - 30.0f) * k, -0.01f);
@@ -2315,7 +2315,7 @@ static inline void license_card_draw_model(LicenseCardModel *part, void *model, 
     objput_set_z_mode(1, 3, 1);
 }
 
-static inline void license_card_draw_machine(LicenseCardModel *part, void *model, f32 k, void **a, void **b) {
+static inline void license_card_draw_machine(LicenseCardModel *part, CarPart *model, f32 k, void **a, void **b) {
     mathutil_mtxA_from_identity();
     mathutil_mtxA_translate_xyz(part->x * k, (part->y - 30.0f) * k, -0.01f);
     mathutil_mtxA_rotate_x(0x1000);
@@ -2330,7 +2330,7 @@ static inline void license_card_draw_machine(LicenseCardModel *part, void *model
     mathutil_mtx_stack_drop();
 }
 
-static inline void license_card_draw_blinking_model(void *model, f32 x, f32 y, f32 k) {
+static inline void license_card_draw_blinking_model(AvModel *model, f32 x, f32 y, f32 k) {
     mathutil_mtxA_from_identity();
     mathutil_mtxA_translate_xyz(x * k, y * k, -0.009f);
     mathutil_mtxA_scale_uniform(1.5e-5f);
@@ -2506,7 +2506,7 @@ void license_card_draw_url(s32 x, s32 y, f32 alpha) {
     font_printf("/");
 }
 
-void license_card_skew_callback(void *draw_packet, void *vertices) {
+void license_card_skew_callback(FontDrawPacket *draw_packet, FontVertex *vertices) {
     const FontDrawPacket *packet = draw_packet;
     FontVertex *vertex = vertices;
     f32 delta;

@@ -65,7 +65,7 @@ s32 SFHDS_GetColType(SfdHandle *handle);
 /* rel/movie_module/sfd_lib.c */
 int SFD_IsVersionCompatible(const char *version, int handle_size);
 int SFD_Finish(void);
-int SFD_SetErrFn(SfdHandle *handle, SfdErrorFn callback, void *object);
+int SFD_SetErrFn(SfdHandle *handle, SfdErrorFn callback, MwsPlayer *object);
 /* rel/movie_module/sfd_mps.c */
 int SFD_SetElementOutSj(SfdHandle *handle, int element_id, SJ *stream, SfmpsElementFn callback, void *argument);
 int SFMPS_GetConcatCnt(SfdHandle *handle);

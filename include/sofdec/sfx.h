@@ -99,7 +99,7 @@ typedef struct SFXLibraryWork {
 /* sfx_lib.c */
 s32 SFX_GetStatus(void);
 s32 SFX_GetCcirFx(void);
-void SFX_ReportError(void *handle, void *frame, const char *message);
+void SFX_ReportError(SFXHandle *handle, SFXFrameInfo *frame, const char *message);
 void SFX_Destroy(SFXHandle *handle);
 SFXHandle *SFX_Create(void *buffer, s32 buffer_size);
 void SFX_SetErrFn(SFXErrorCallback callback, void *object);

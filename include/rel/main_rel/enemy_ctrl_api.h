@@ -6,8 +6,8 @@
 
 u32 enemy_ctrl_get_random_seed(void);
 void enemy_ctrl_free(void);
-void enemy_ctrl_reset_ai_wrapper(void *body);
-void enemy_ctrl_reset_ai(void *body);
+void enemy_ctrl_reset_ai_wrapper(CarBody *body);
+void enemy_ctrl_reset_ai(CarBody *body);
 u8 *enemy_ctrl_get_line_data(void);
 void enemy_ctrl_set_enabled(u8 value);
 void hud_draw_screen(void);

@@ -48,7 +48,7 @@ typedef struct SomSource {
 // off).
 volatile SomSource som_source; /* fzgx-allow: S2 see the REVIEW NOTE above */
 
-extern u8 som_read_byte_async(void *file, void **buffers);
+extern u8 som_read_byte_async(LoadHandle *file, void **buffers);
 /* The stream reader's byte index. volatile: retail stores and reloads it with no call in between. */
 volatile u32 som_read_index; /* fzgx-allow: S2 retail reloads it after its own store */
 /* The stream reader's file position. */
@@ -79,7 +79,7 @@ typedef struct SomLzssArgs {
 
 SomResult som_decode_lzss_mem(SomLzssArgs *args);
 SomResult som_decode_lzss_stream(SomSource *source, const LoadHandle *handle);
-u8 som_read_byte_sync(void *file, u8 *buffer);
+u8 som_read_byte_sync(LoadHandle *file, u8 *buffer);
 
 // Decodes a stream from memory: fills in the decoder's arguments and returns the decoded size.
 u32 som_decode_mem(void *src, void *dst) {
@@ -301,7 +301,7 @@ static inline void som_wait_for_read(void) {
     }
 }
 
-static inline void som_close_stream(void *file, void **buffers) {
+static inline void som_close_stream(LoadHandle *file, void **buffers) {
 #ifndef __MWERKS__
     /* A resident file close does not drain the next buffer's prefetch. */
     som_wait_for_read();
@@ -457,7 +457,7 @@ SomResult som_decode_lzss_stream(SomSource *source, const LoadHandle *handle) {
 
 
 
-u8 som_read_byte_sync(void *file, u8 *buffer) {
+u8 som_read_byte_sync(LoadHandle *file, u8 *buffer) {
     s32 size;
     u8 result;
     if (som_read_index == 0) {
@@ -494,7 +494,7 @@ static inline void som_start_read(LoadHandle *file, void **buffers, int n) {
 #endif
 }
 
-u8 som_read_byte_async(void *file, void **buffers) {
+u8 som_read_byte_async(LoadHandle *file, void **buffers) {
     int n;
 
     if (som_file_offset == 0) {

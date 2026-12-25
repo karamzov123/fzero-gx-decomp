@@ -271,7 +271,7 @@ static inline void *mwsfcre_MallocWk(MwsPlayer *player, long work_size) {
     return mwsfcre_Malloc(player, size);
 }
 
-static inline void *mwsfcre_MallocX(MwsPlayer *player, int size) {
+static inline MwsPictureUserWork *mwsfcre_MallocX(MwsPlayer *player, int size) {
     return mwsfcre_Malloc(player, size);
 }
 

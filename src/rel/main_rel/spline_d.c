@@ -119,7 +119,7 @@ static void game_progress_print_shop_state(GameProgress *save) {
 #else
 #define CHAPTER_9_TITLE "Chapter 9 Finale: Enter the Creators"
 #endif
-extern void game_progress_set_default_cars_owned(void *);
+extern void game_progress_set_default_cars_owned(GameProgress *);
 extern void game_progress_add_default_cars_to_shop(void);
 extern void game_progress_set_default_parts_owned(void);
 extern void game_progress_add_default_parts_to_shop(void);
@@ -164,7 +164,7 @@ void game_progress_init(void) {
     game_progress_init_subtitles();
 #endif
 }
-void game_progress_set_default_cars_owned(void *save) {
+void game_progress_set_default_cars_owned(GameProgress *save) {
     s16 i;
 
     for (i = 0; i < 0x29; i++) {

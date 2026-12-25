@@ -11,7 +11,7 @@
 #include "types.h"
 
 void sels_init_car_color_sets(void);
-void sels_exit_machine_config(void *ctx, void *main_manager, void *draw_manager, s32 *rob_events, s32 *partner_events, s32 *disp_event);
+void sels_exit_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, s32 *partner_events, s32 *disp_event);
 void sels_set_default_part_colors(s16 player, s16 color_set);
 void sels_set_part_color_set(s16 player, s16 color_set);
 s16 sels_get_chara_car(s32 chara_id);
@@ -30,7 +30,7 @@ void sels_clear_screen_times(void);
 void sels_set_time_limit(s32 value);
 s32 sels_is_time_over(void);
 s32 sels_get_time_left(void);
-void sels_init_mini_stage(void *manager, s32 *result, u32 level, u8 *course);
+void sels_init_mini_stage(TaskManager *manager, s32 *result, u32 level, u8 *course);
 void sels_update_mini_stage(void);
 void sels_update_course_music(s16 course);
 void sels_clear_player_state(PlayerWait *wait);
@@ -46,6 +46,6 @@ extern u16 sel_own_entry_x;
 void sels_init_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, void *partner_events, s32 *disp_event);
 s32 sels_update_player_wait(PlayerWait *wait);
 void sels_set_machine_records(MachineRecord *value);
-void sels_exit_mini_stage(void *manager, s32 *task);
+void sels_exit_mini_stage(TaskManager *manager, s32 *task);
 
 #endif

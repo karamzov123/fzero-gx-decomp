@@ -10,7 +10,7 @@
 void game_open_result_menu(void);
 void game_preload_car_archives(void);
 void game_init(void);
-void game_set_machine_record(u8 index, void *record);
+void game_set_machine_record(u8 index, MachineRecord *record);
 void game_clear_machine_records(void);
 void game_mode_main(void);
 void game_mode_draw(void);

@@ -18,7 +18,7 @@
 
 void parts_color_callback(AvMaterialCall *call);
 
-int jpeg_decode(void *jpeg, int mode, void *image, void *u_or_width, void *v_or_height, void *work) {
+int jpeg_decode(void *jpeg, int mode, void *image, void *u_or_width, void *v_or_height, THPDecoder *work) {
     u8 status[4];
     JpegCtx ctx;
     JpegInfo jpeg_info;

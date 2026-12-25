@@ -161,7 +161,7 @@ struct AvTextureList *mdlload_texture_list(const char *path) {
     return av_load_texture_list(path);
 }
 
-struct AvTextureList *mdlload_texture_list_from_memory(void *data, void *base) {
+struct AvTextureList *mdlload_texture_list_from_memory(struct AvTextureFile *data, struct AvTextureList *base) {
     return av_load_texture_list_from_memory(data, base);
 }
 

@@ -5,7 +5,7 @@
 #include "game/machine_record.h"
 
 /* rel/customize/emb_paste_editor.c */
-void emb_paste_set_event_managers(void *main_event_manager, void *draw_event_manager);
+void emb_paste_set_event_managers(TaskManager *main_event_manager, TaskManager *draw_event_manager);
 void emb_paste_clear_event_managers(void);
 void emb_paste_set_garage_slot(u8 card_slot, u8 garage_slot, MachineRecord *records);
 void emb_paste_init(void);

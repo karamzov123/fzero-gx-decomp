@@ -45,7 +45,7 @@ typedef struct CFTTiledFrame {
 } CFTTiledFrame;
 
 void mwPlyCalcYccPlaneFromBuf(void *buffer, int width, int height, MwsYccPlane *plane);  /* mwPlyCalcYccPlane */
-void CFTFX_Ycc420plnToAcbycr8888(const void *source, void *destination, s32 width, s32 height);
+void CFTFX_Ycc420plnToAcbycr8888(const void *source, u32 *destination, s32 width, s32 height);
 void CFTFX_YToArgb8888Alpha(CFTYcc420Planar *source, CFTArgb8888Output *destination);
 u32 CFTFX_YToArgb8888AlphaTbl(CFTYcc420Planar *source, CFTArgb8888Output *destination, u8 *table);
 void CFTFX_Ycc420plnToZ32(CFTYcc420Planar *source, CFTZOutput *destination, u32 *table);

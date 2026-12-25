@@ -84,7 +84,7 @@ extern void background_draw_start_grid(void);
 extern s32 background_is_3p_or_4p();
 
 extern void background_update_object_anims(CourseObject *obj, s32 count, s32 reset);
-extern void background_draw_objects(void *objects, s32 object_count);
+extern void background_draw_objects(CourseObject *objects, s32 object_count);
 #ifdef __MWERKS__
 #else
 #define mathutil_mtxA_set_3x3_identity() (mathutil_mtxA_set_3x3_identity)()
@@ -118,7 +118,7 @@ extern void background_apply_billboard(s32 mode);
 extern void background_pull_mtx_toward_view(Vec3 *center, f32 radius);
 extern void objput_set_add_color_u8(GXColor *color);
 extern void objput_draw_model(void *value);
-extern void background_draw_joint_model(void *model, void *skeleton, void *joint_indices);
+extern void background_draw_joint_model(AvModel *model, Skeleton *skeleton, void *joint_indices);
 extern void *car_get_progress(s32 index);
 #include "mathutil_data.h"
 
@@ -1953,7 +1953,7 @@ void background_restore_ord_tbl(void) {
 }
 
 // Sets up the view, then draws the objects of the course.
-void background_draw_objects(void *objects, s32 object_count) {
+void background_draw_objects(CourseObject *objects, s32 object_count) {
     if (objects != 0) {
         background_draw_start_grid();
         background_setup_view();
@@ -2246,7 +2246,7 @@ void background_draw_joint_model_func(AvModel *model, Skeleton *skeleton, u8 *in
     av_disp_draw_model(model);
 }
 
-void background_draw_joint_model(void *model, void *skeleton, void *joint_indices) {
+void background_draw_joint_model(AvModel *model, Skeleton *skeleton, void *joint_indices) {
     objput_draw_model_with_func((void (*)(void))background_draw_joint_model_func, model, skeleton, joint_indices);
 }
 

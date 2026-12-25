@@ -1,3 +1,4 @@
+#include "sofdec/mwply.h"
 #include "sofdec/sfd_config.h"
 #include "sofdec/adx_lib.h"
 #include "sofdec/sj.h"
@@ -140,7 +141,7 @@ int SFLIB_SetErr(SfdHandle *handle, int error) {
     return error;
 }
 
-int SFD_SetErrFn(SfdHandle *handle, SfdErrorFn callback, void *object) {
+int SFD_SetErrFn(SfdHandle *handle, SfdErrorFn callback, MwsPlayer *object) {
     if (handle == 0) {
         SFLIB_libwork.error_info.callback = callback;
         SFLIB_libwork.error_info.callback_object = object;

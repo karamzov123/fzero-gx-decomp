@@ -15,7 +15,7 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/archive.h"
 
-extern ARCHeader *archive_read(void *file, s32 compressed, s32 leave_gap);
+extern ARCHeader *archive_read(LoadHandle *file, s32 compressed, s32 leave_gap);
 
 /* fzgx:begin archive_get_data */
 u32 archive_saved_heap = 0xFFFFFFFF;
@@ -39,7 +39,7 @@ s32 archive_disc_fallback = 0;
 ArchiveTable archive_table;
 u8 archive_lz_header[0x20] __attribute__((aligned(32)));
 
-void *archive_get_data(s32 index) {
+ARCHeader *archive_get_data(s32 index) {
     if (index == -1) {
         return 0;
     }
@@ -121,7 +121,7 @@ found:
 /* fzgx:end ArchiveAllocARC */
 
 /* fzgx:begin archive_read */
-ARCHeader *archive_read(void *file, s32 compressed, s32 leave_gap) {
+ARCHeader *archive_read(LoadHandle *file, s32 compressed, s32 leave_gap) {
     void *kept_buffer;
     u32 size;
     void *hp;
@@ -264,7 +264,7 @@ s32 alloc_read(const char *path, void *out_data) {
 /* fzgx:end alloc_read */
 
 /* fzgx:begin archive_try_alloc_read */
-s32 archive_try_alloc_read(void *path, void *out_data) {
+s32 archive_try_alloc_read(void *path, u16 **out_data) {
     void *result;
     s32 ok = 1;
     ARCFileInfo work;

@@ -104,7 +104,7 @@ void effect_exit(void);
 void EffectDisp(void *context);
 void EffectDispBefore(void *context);
 void EffectDispAfter(void *context);
-s16 effect_spawn_for_car(const void *source);
+s16 effect_spawn_for_car(const EffectObject *source);
 s16 effect_spawn_for_car_pool2(EffectObject *source);
 void effect_free_type(s32 type);
 void effect_reset(void);
@@ -218,9 +218,9 @@ void effect_init_hboard_plane(EffectObject *effect);
 void effect_update_hboard_plane(EffectObject *effect);
 void effect_draw_hboard_plane(EffectObject *effect);
 void effect_exit_hboard_plane(EffectObject *effect);
-void effect_draw_hboard_plane_impl(void *effect);
-void effect_draw_hboard_plane_distort_tex(void *effect);
-void effect_draw_hboard_plane_distort_ring(void *effect);
+void effect_draw_hboard_plane_impl(EffectObject *effect);
+void effect_draw_hboard_plane_distort_tex(EffectObject *effect);
+void effect_draw_hboard_plane_distort_ring(EffectObject *effect);
 void effect_setup_hboard_plane_tev(void *distort_tex);
 void effect_init_car_water(EffectObject *obj);
 void effect_update_car_water(EffectObject *p);
@@ -788,7 +788,7 @@ s16 effect_spawn(const EffectObject *source) {
 /* fzgx:begin effect_spawn_for_car */
 /* Allocate an effect entry, initialize it, and return its sequence number. */
 
-s16 effect_spawn_for_car(const void *source) {
+s16 effect_spawn_for_car(const EffectObject *source) {
     if ((int)game_are_car_effects_disabled() != 0) {
         return -1;
     }
@@ -4009,13 +4009,13 @@ int effect_update_hboard_plane_impl(EffectObject *self) {
 
 /* fzgx:begin effect_draw_hboard_plane_impl */
 
-void effect_draw_hboard_plane_impl(void *effect) {
+void effect_draw_hboard_plane_impl(EffectObject *effect) {
 }
 /* fzgx:end effect_draw_hboard_plane_impl */
 
 /* fzgx:begin effect_draw_hboard_plane_distort_tex */
 
-void effect_draw_hboard_plane_distort_tex(void *effect)
+void effect_draw_hboard_plane_distort_tex(EffectObject *effect)
 {
     EffectObject *self = (EffectObject *)effect;
     s32 w;
@@ -4062,7 +4062,7 @@ void effect_draw_hboard_plane_distort_tex(void *effect)
 /* fzgx:begin effect_draw_hboard_plane_distort_ring */
 #include "dolphin/GXVert.h"
 
-void effect_draw_hboard_plane_distort_ring(void *effect) {
+void effect_draw_hboard_plane_distort_ring(EffectObject *effect) {
     EffectObject *self = (EffectObject *)effect;
     s32 inneralpha;
     void * obj;

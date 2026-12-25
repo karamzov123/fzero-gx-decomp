@@ -20,7 +20,7 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
 
-extern void bg_for_queue_green_light(void *context);
+extern void bg_for_queue_green_light(BgForWork *context);
 extern void bg_for_draw_spot_lights(BgForWork *, u32);
 
 void bg_for_load(void) {
@@ -198,7 +198,7 @@ typedef struct BgForGreenLightNode {
 void bg_for_draw_green_light(OrdTblNode *node);
 
 // Queues the draw of the green light.
-void bg_for_queue_green_light(void *context) {
+void bg_for_queue_green_light(BgForWork *context) {
     OrdTblNode *value;
     BgForGreenLightNode *handler;
 

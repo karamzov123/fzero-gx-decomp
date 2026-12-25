@@ -137,7 +137,7 @@ void accessory_update_jacket(Accessory *acc);
 void accessory_init_kataate(Accessory *obj);
 void accessory_update_kataate(Accessory *self);
 void accessory_get_random_vec(Vec3 *out);
-void accessory_swap(void *acc, void *b, int type);
+void accessory_swap(AccessoryNode *acc, AccessoryNode *b, int type);
 f32 accessory_calc_node_dist_sq(const AccessoryNode *a, const AccessoryNode *b);
 f32 accessory_calc_dist_to_line(Vec3 *a, Vec3 *b, Vec3 *c);
 f32 accessory_pow_int(s32 exponent, f32 value);
@@ -8683,7 +8683,7 @@ void accessory_get_random_vec(Vec3 *out) {
     *out = accessory_random_vec;
 }
 
-void accessory_swap(void *a, void *b, int size) {
+void accessory_swap(AccessoryNode *a, AccessoryNode *b, int size) {
     u8 node_tmp[0x44];
     u8 link_tmp[0x0c];
     void *object;

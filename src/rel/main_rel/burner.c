@@ -56,7 +56,7 @@ void burner_flame_remove();
 void burner_flame_update();
 void burner_flame_queue(BurnerObj *b, BurnerType *type);
 void burner_flame_noop();
-void *burner_alloc(void);
+BurnerObj *burner_alloc(void);
 void burner_free(BurnerObj *obj);
 void burner_link(BurnerObj *obj);
 void burner_unlink(BurnerObj *obj);
@@ -142,7 +142,7 @@ void burner_create_car_burners(CarBody *car, CarFmi *fmi) {
     }
 }
 
-void burner_free_car_burners(void *owner) {
+void burner_free_car_burners(CarBody *owner) {
     BurnerObj *obj = burner_pool->next;
 
     while (obj != NULL) {
@@ -177,7 +177,7 @@ void burner_reset_all(void) {
 }
 
 // Reset the burners of one owner while walking the global entry list.
-void burner_reset_car(void *owner) {
+void burner_reset_car(CarBody *owner) {
     BurnerObj *obj = burner_pool->next;
 
     while (obj != NULL) {
@@ -203,7 +203,7 @@ void burner_create(BurnerObj *src) {
     burner_types[obj->type].init(obj);
 }
 
-void *burner_alloc(void) {
+BurnerObj *burner_alloc(void) {
     BurnerObj *obj;
     s8 *used = burner_pool->used;
     s32 n;

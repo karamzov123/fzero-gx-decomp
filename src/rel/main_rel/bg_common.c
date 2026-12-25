@@ -317,7 +317,7 @@ char bg_common_str_bg_common_c[12] __attribute__((aligned(4))) = "bg_common.c";
 /* end game/main_rel/camera_types.h */
 /* game/vec3.h: inlined above */
 
-static inline f32 bg_common_vec_len_sq(const void *v)
+static inline f32 bg_common_vec_len_sq(const Vec3 *v)
 {
     f32 x = ((const Vec3 *)v)->x;
     f32 y = ((const Vec3 *)v)->y;

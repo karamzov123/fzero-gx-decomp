@@ -85,14 +85,14 @@ extern f32 phys_get_obj_alpha(PhysObj *self);
 #include "game/game_main.h"
 extern void debug_text_printf(const char *format, ...);
 extern void phys_print_info_at_obj(PhysObj *base, Cb print);
-extern void phys_print_flags_at_obj(void *obj, Cb print);
+extern void phys_print_flags_at_obj(PhysObj *obj, Cb print);
 extern void phys_print_speed_at_obj(PhysObj *, void (*)(const char *, ...));
 extern u32 game_rand_seed;
-extern void phys_set_obj_rot(PhysObj *base, const void *value);
+extern void phys_set_obj_rot(PhysObj *base, const Vec3 *value);
 extern CarBody *car_get_body(u32 index);
 extern void phys_set_obj_vel(PhysObj *object, Vec3 *source);
 extern void phys_set_obj_scale(PhysObj *base, void *value);
-extern void phys_set_obj_normal(PhysObj *base, const void *value);
+extern void phys_set_obj_normal(PhysObj *base, const Vec3 *value);
 extern void phys_set_obj_restitution(PhysObj *base, f32 value);
 extern void phys_set_obj_mass(PhysObj *base, f32 value);
 extern void phys_set_obj_static_friction(PhysObj *base, f32 value);
@@ -2655,7 +2655,7 @@ static inline void phys_print_flags(PhysObj *obj, Cb print, const char **names) 
     }
 }
 
-void phys_print_flags_at_obj(void *obj, Cb print) {
+void phys_print_flags_at_obj(PhysObj *obj, Cb print) {
     Out out;
     s16 y;
     s16 x;
@@ -2870,7 +2870,7 @@ void phys_set_obj_vel(PhysObj *object, Vec3 *source) {
 }
 
 // Clears or copies the object's 12-byte value at offset 0x78.
-void phys_set_obj_rot(PhysObj *base, const void *value) {
+void phys_set_obj_rot(PhysObj *base, const Vec3 *value) {
     if (value == 0) {
         mem_util_set(&base->rot, 0, 0xc);
     } else {
@@ -2893,7 +2893,7 @@ void phys_set_obj_scale(PhysObj *obj, void *value) {
 }
 
 // Copies the supplied three-word value, or the shared default when no value is provided.
-void phys_set_obj_normal(PhysObj *base, const void *value) {
+void phys_set_obj_normal(PhysObj *base, const Vec3 *value) {
     if (value == 0) {
         Vec3 up = {0.0f, 1.0f, 0.0f};
         mem_util_copy(&base->normal, &up, 0xc);

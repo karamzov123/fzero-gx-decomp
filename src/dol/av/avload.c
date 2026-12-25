@@ -65,7 +65,7 @@ void av_load_reset_mem_funcs(void) {
 
 extern u8 *av_disp_init_model(AvModel *model, struct AvTextureList *textures, u8 *objects, char *name);
 
-void *av_load_single_model(const char *path, struct AvTextureList *textures) {
+AvModel *av_load_single_model(const char *path, struct AvTextureList *textures) {
     AvModel *model;
     u32 size;
     struct DVDFileInfo *handle;
@@ -113,7 +113,7 @@ AvModelArchive *av_load_model_archive(const char *path, struct AvTextureList *te
     return archive;
 }
 
-void *av_load_model_archive_from_aram(u32 address, u32 size, struct AvTextureList *textures) {
+AvModelArchive *av_load_model_archive_from_aram(u32 address, u32 size, struct AvTextureList *textures) {
     s32 rounded_size;
     AvModelArchive *buffer;
     void *data;

@@ -25,7 +25,7 @@ extern uintptr_t archive_current_id;
 extern u8 archive_lz_header[0x20];
 extern u32 archive_saved_heap;
 
-void *archive_get_data(s32 index);
+ARCHeader *archive_get_data(s32 index);
 void archive_set_enabled(u32 value);
 void archive_set_disc_fallback(u32 value);
 void ArchiveSetCurrent(intptr_t value);
@@ -35,7 +35,7 @@ void *archive_open_start_addr(void *path);
 void ArchiveFreeARC(s32 idx);
 s32 archive_copy_file(const char *path, void *dst, u32 size);
 s32 alloc_read(const char *path, void *out_data);
-s32 archive_try_alloc_read(void *path, void *out_data);
+s32 archive_try_alloc_read(void *path, u16 **out_data);
 u32 archive_get_file_size(void *path);
 void archive_change_dir(void *path);
 void archive_free_file_data(void *file_data);

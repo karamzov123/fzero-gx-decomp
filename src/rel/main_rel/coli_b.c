@@ -79,7 +79,7 @@ void car_phys_set_params(CarBody *self, MachineParameterRecord *source);
 void car_phys_reset(CarBody *self, int keep);
 void car_phys_reset_at_speed(CarBody *self, f32 value);
 void car_phys_clear_track_query(TrackQuery *self);
-void car_phys_clear_curve_cache(void *self);
+void car_phys_clear_curve_cache(CurveCache *self);
 void car_phys_reset_progress(CarProgress *self, int value);
 void car_phys_update(CarBody *b);
 s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b);
@@ -90,7 +90,7 @@ void car_phys_crash(CarBody *self);
 void car_phys_finish_race(CarBody *self);
 s32 car_phys_sweep_spheres(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *d, f32 *out, s32 *flag, f32 p, f32 q);
 f32 car_phys_apply_steer_torque(CarBody *p);
-void car_phys_apply_drive(CarBody *p, void *momentum, f32 steer_torque);
+void car_phys_apply_drive(CarBody *p, Vec3 *momentum, f32 steer_torque);
 void car_phys_update_drift_flags(CarBody *self);
 s32 car_phys_calc_course_push(CarBody *m);
 void car_phys_collide_course(CarBody *obj);
@@ -101,9 +101,9 @@ s32 car_phys_probe_ground(CarBody *car);
 void car_phys_hit_mine(CarBody *r);
 void car_phys_check_surfaces(CarBody *self);
 void car_phys_update_attacks(CarBody *self);
-void car_phys_begin_frame(CarBody *p, u32 *out, void *normal);
+void car_phys_begin_frame(CarBody *p, u32 *out, Vec3 *normal);
 void car_phys_apply_angular_momentum(CarBody *body, Vec3 *src, f32 bias);
-void car_phys_apply_torque(CarBody *self, Vec3 *vec, void *force);
+void car_phys_apply_torque(CarBody *self, Vec3 *vec, Vec3 *force);
 void car_phys_apply_gravity_and_align(CarBody *p);
 void car_phys_apply_drag(CarBody *p);
 void car_phys_update_air_pitch(CarBody *p);
@@ -114,14 +114,14 @@ void car_phys_align_to_ground(CarBody *self);
 void car_phys_reward_destroy(CarBody *self);
 void car_phys_reward_boost(CarBody *self);
 f32 car_phys_get_hit_power(CarBody *self, int other_is_boosting);
-s32 car_phys_sweep_course(void *self, Vec3 *end, Vec3 *start, void *a, u32 b, f32 *outF);
-void car_phys_calc_corner_pos(void *car, CarCorner *self);
+s32 car_phys_sweep_course(CarBody *self, Vec3 *end, Vec3 *start, Vec3 *a, u32 b, f32 *outF);
+void car_phys_calc_corner_pos(CarBody *car, CarCorner *self);
 void car_phys_set_sweep_start(CarBody *self, BodyPoint *dest);
-int car_phys_sweep_center(CarBody *self, void *start, TrackQuery *query, u32 mask, Vec3 *out0, Vec3 *out1);
+int car_phys_sweep_center(CarBody *self, Vec3 *start, TrackQuery *query, u32 mask, Vec3 *out0, Vec3 *out1);
 int car_phys_sweep_point(CarBody *car, BodyPoint *point, TrackQuery *query, u32 flags, Vec3 *corrections, u32 **links, u32 *masks, u32 mask_bit);
 void car_phys_update_hover_corner(CarBody *body, CarCorner *wheel);
 s32 car_phys_update_hover(CarBody *racer, Vec3 *normal);
-f32 car_phys_get_road_heading_cos(void *car);
+f32 car_phys_get_road_heading_cos(CarBody *car);
 void car_phys_apply_start_shake(CarBody *self);
 void car_phys_throw_wreck(CarBody *obj);
 void car_phys_update_wreck(CarBody *p);
@@ -661,7 +661,7 @@ void car_phys_clear_track_query(TrackQuery *self) {
 /* fzgx:end car_phys_clear_track_query */
 
 /* fzgx:begin car_phys_clear_curve_cache */
-void car_phys_clear_curve_cache(void *self) {
+void car_phys_clear_curve_cache(CurveCache *self) {
     if (self != 0) {
         memset(self, 0, sizeof(CurveCache));
     }
@@ -1363,7 +1363,7 @@ f32 car_phys_apply_steer_torque(CarBody *p) {
 /* fzgx:end car_phys_apply_steer_torque */
 
 /* fzgx:begin car_phys_apply_drive */
-void car_phys_apply_drive(CarBody *p, void *momentum, f32 steer_torque)
+void car_phys_apply_drive(CarBody *p, Vec3 *momentum, f32 steer_torque)
 {
     Vec3 push;
     Vec3 kick;
@@ -2651,7 +2651,7 @@ void car_phys_update_attacks(CarBody *self) {
 /* fzgx:end car_phys_update_attacks */
 
 /* fzgx:begin car_phys_begin_frame */
-void car_phys_begin_frame(CarBody *p, u32 *out, void *normal) {
+void car_phys_begin_frame(CarBody *p, u32 *out, Vec3 *normal) {
     s32 i;
     s32 pending;
     u8 *base;
@@ -2863,7 +2863,7 @@ void car_phys_apply_angular_momentum(CarBody *body, Vec3 *src, f32 bias)
 
 /* fzgx:begin car_phys_apply_torque */
 
-void car_phys_apply_torque(CarBody *self, Vec3 *vec, void *force)
+void car_phys_apply_torque(CarBody *self, Vec3 *vec, Vec3 *force)
 {
     Vec3 result;
     Vec3 cross;
@@ -3440,7 +3440,7 @@ f32 car_phys_get_hit_power(CarBody *self, int other_is_boosting) {
 /* fzgx:begin car_phys_sweep_course */
 /* result block passed to the helper; the helper fills scale and vec */
 
-s32 car_phys_sweep_course(void *self, Vec3 *end, Vec3 *start, void *a, u32 b, f32 *outF)
+s32 car_phys_sweep_course(CarBody *self, Vec3 *end, Vec3 *start, Vec3 *a, u32 b, f32 *outF)
 {
     CarBody *s = self;
     CarProgress *mgr = car_get_progress(s->index);
@@ -3473,7 +3473,7 @@ s32 car_phys_sweep_course(void *self, Vec3 *end, Vec3 *start, void *a, u32 b, f3
 /* fzgx:end car_phys_sweep_course */
 
 /* fzgx:begin car_phys_calc_corner_pos */
-void car_phys_calc_corner_pos(void *car, CarCorner *self) {
+void car_phys_calc_corner_pos(CarBody *car, CarCorner *self) {
     mathutil_mtxA_tf_point_xyz(&self->prev_pos, self->pos.x,
         self->pos.y + self->compression - self->rest_length, self->pos.z);
 }
@@ -3486,7 +3486,7 @@ void car_phys_set_sweep_start(CarBody *self, BodyPoint *dest) {
 /* fzgx:end car_phys_set_sweep_start */
 
 /* fzgx:begin car_phys_sweep_center */
-int car_phys_sweep_center(CarBody *self, void *start, TrackQuery *query, u32 mask, Vec3 *out0, Vec3 *out1) {
+int car_phys_sweep_center(CarBody *self, Vec3 *start, TrackQuery *query, u32 mask, Vec3 *out0, Vec3 *out1) {
  Vec3 local; f32 work[4]; ColiState *result; int status;
  if ((self->flags&2)==0) mask&=0xfffff8ff;
  { psvec_set(&local.x, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]); } mathutil_mtxA_push();
@@ -3792,7 +3792,7 @@ s32 car_phys_update_hover(CarBody *racer, Vec3 *normal) {
 
 /* fzgx:end car_phys_update_hover */
 
-f32 car_phys_get_road_heading_cos(void *car) {
+f32 car_phys_get_road_heading_cos(CarBody *car) {
     CarBody *obj = car;
     CarProgress *progress;
 

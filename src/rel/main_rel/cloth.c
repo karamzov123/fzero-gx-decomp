@@ -82,7 +82,7 @@ u32 cloth_row_count = 0;
 void cloth_calc_task(void *context);
 void cloth_disp_task(void *context);
 void cloth_build_mesh(void *model);
-void cloth_swap_records(void *record_a, void *record_b, s32 size);
+void cloth_swap_records(CasNode *record_a, CasNode *record_b, s32 size);
 f32 cloth_point_distance_sq(CasNode *a, CasNode *b);
 void cloth_update_wave_mode(void);
 void cloth_update_dangle_mode(void);
@@ -430,7 +430,7 @@ void cloth_build_mesh(void *model) {
     }
 }
 
-void cloth_swap_records(void *record_a, void *record_b, s32 size) {
+void cloth_swap_records(CasNode *record_a, CasNode *record_b, s32 size) {
     void *swap_buffer = alloc_from_heap(__OSCurrHeap, size, "cloth.c", 561);
 
     mem_util_copy(swap_buffer, record_a, size);

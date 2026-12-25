@@ -129,12 +129,12 @@ void ghost_disp_save_start(void);
 void ghost_disp_save_menu_init(void);
 void ghost_disp_save_menu(void);
 void ghost_disp_decode_selected(void);
-void ghost_write_aram(u32 aramAddr, void *buf, u32 len);
+void ghost_write_aram(u32 aramAddr, GhostData *buf, u32 len);
 extern void * car_get_progress(s32);
 void ghost_calc_race(void);
 void StoryGhostStartDisp(void);
 void ghost_update_car_body(CarBody *body, s32 index, Vec3 *pos, Vec3 *prev_pos, void *mtx);
-s32 ghost_pack_float(const void *value);
+s32 ghost_pack_float(const f32 *value);
 u32 ghost_is_spin_attack_sample_due(void);
 s32 ghost_eval_pos(s32 i, V3 *out);
 s32 ghost_eval_mtx(s32 i, void *mtx);
@@ -3308,7 +3308,7 @@ f32 ghost_unpack_float(const u32 *value) {
     }
 }
 
-s32 ghost_pack_float(const void *value) {
+s32 ghost_pack_float(const f32 *value) {
     u32 bits;
     s32 exponent;
     s32 sign;
@@ -3372,7 +3372,7 @@ void ghost_aram_done(void) {
 /* fzgx-tu: ghost_write_aram */
 
 
-void ghost_write_aram(u32 aramAddr, void *buf, u32 len) {
+void ghost_write_aram(u32 aramAddr, GhostData *buf, u32 len) {
     u32 result;
     ARQRequest request;
 
@@ -3392,7 +3392,7 @@ void ghost_write_aram(u32 aramAddr, void *buf, u32 len) {
 /* fzgx-tu: ghost_read_selected */
 
 
-static inline void ghost_read_aram(void *buf, u32 addr, u32 len) {
+static inline void ghost_read_aram(GhostData *buf, u32 addr, u32 len) {
     ARQRequest work;
     u32 old;
 

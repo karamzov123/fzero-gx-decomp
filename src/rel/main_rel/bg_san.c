@@ -35,10 +35,10 @@ void bg_san_init_dust(BgSanWork *work);
 void bg_san_update_dust(BgSanWork *work);
 void bg_san_draw_dust(BgSanWork *work);
 
-void bg_san_init_flag(CourseFlag *flag, void *model);
-void bg_san_update_flag(CourseFlag *flag, void *model, s32 index);
+void bg_san_init_flag(CourseFlag *flag, AvModel *model);
+void bg_san_update_flag(CourseFlag *flag, AvModel *model, s32 index);
 void bg_san_calc_flag_normals(CourseFlag *flag);
-void bg_san_free_flag(CourseFlag *flag, void *model);
+void bg_san_free_flag(CourseFlag *flag, AvModel *model);
 extern void screen_effect_free_heap(void);
 
 #include "rel/main_rel/bg_lig.h"
@@ -867,7 +867,7 @@ s32 bg_san_register_entry(s32 rule, CourseObject *object) {
 
 /* one 0xC-byte link between two nodes */
 
-void bg_san_init_flag(CourseFlag *flag, void *model) {
+void bg_san_init_flag(CourseFlag *flag, AvModel *model) {
     u32 *count;
     ModelVertex *verts;
     u32 i;
@@ -1094,7 +1094,7 @@ static inline void course_flag_jitter_node(CourseFlagNode *node) {
 /* Steps the node and link arrays of `flag`: moves free nodes by their velocity, relaxes the links four
  * times, damps the velocities and adds a random push, then copies each node's position into the model's
  * vertices listed in the node. */
-void bg_san_update_flag(CourseFlag *flag, void *model, s32 index) {
+void bg_san_update_flag(CourseFlag *flag, AvModel *model, s32 index) {
     ModelVertex *verts;
     u32 j;
     u32 pass;
@@ -1241,7 +1241,7 @@ void bg_san_calc_flag_normals(CourseFlag *flag) {
     }
 }
 
-void bg_san_free_flag(CourseFlag *flag, void *model) {
+void bg_san_free_flag(CourseFlag *flag, AvModel *model) {
     u32 *count;
     struct VertexLocal *vertex;
     u32 i;

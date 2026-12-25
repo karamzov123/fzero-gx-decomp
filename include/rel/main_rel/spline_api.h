@@ -1,11 +1,12 @@
 #ifndef REL_MAIN_REL_SPLINE_API_H
 #define REL_MAIN_REL_SPLINE_API_H
 
+#include "game/game_progress.h"
 #include "types.h"
 #include "game/quat.h"
 
 void game_progress_init(void);
-void game_progress_set_default_cars_owned(void *save);
+void game_progress_set_default_cars_owned(GameProgress *save);
 s16 game_progress_count_owned_cars(void);
 s32 game_progress_is_car_owned(s16 car);
 s32 game_progress_is_car_new(s16 car);

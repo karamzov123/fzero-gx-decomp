@@ -141,7 +141,7 @@ void sfmps_ProcPrep(SfdHandle *handle);
 /* REVIEW NOTE: the untyped handle is inferred. Retail keeps one more copy of the handle in this loop than
  * a typed parameter gives (48 words of sfmps_ExecServerSub have other registers). The matched CC0 source of the
  * 2005 version of this function (Shadow the Hedgehog, SfdMpsReadAll) needs the same. */
-static inline int sfmps_ReadAll(void *object) {
+static inline int sfmps_ReadAll(SfdHandle *object) {
     int result;
     int size;
     const u8 *data;

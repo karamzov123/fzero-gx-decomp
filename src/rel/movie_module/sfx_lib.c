@@ -115,7 +115,7 @@ void SFX_Destroy(SFXHandle *handle) {
     }
 }
 
-void SFX_ReportError(void *handle, void *frame, const char *message) {
+void SFX_ReportError(SFXHandle *handle, SFXFrameInfo *frame, const char *message) {
     SFXErrorCallback callback = sfx_library_work.error_callback;
     void *object = sfx_library_work.error_object;
 

@@ -49,8 +49,8 @@ void parts_load_custom_car(struct MachineRecord *record, CarPart *parts, u32 lod
 void parts_free_car(CarPart *parts);
 void parts_free_cars(CarPart *parts, s16 count);
 /* The attachment points in the body's model: the first and the second of them. */
-void *parts_get_cockpit_point(CarPart *parts);
-void *parts_get_booster_point(CarPart *parts);
+Vec3 *parts_get_cockpit_point(CarPart *parts);
+Vec3 *parts_get_booster_point(CarPart *parts);
 /* Drawing: the body supplies the cockpit and booster attachment points. */
 void parts_draw_body(CarPart *parts, void **cockpit, void **booster, s16 index, f32 alpha);
 void parts_draw_body_immediate(CarPart *parts, void **cockpit, void **booster, s16 index, f32 alpha);

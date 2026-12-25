@@ -1,12 +1,13 @@
 #ifndef REL_MAIN_REL_BG_AUR_B_API_H
 #define REL_MAIN_REL_BG_AUR_B_API_H
 
+#include "thp_decoder.h"
 #include "types.h"
 #include "game/car_map.h"
 #include "game/machine_record.h"
 
 /* rel/main_rel/bg_aur_b.c */
-int jpeg_decode(void *jpeg, int mode, void *image, void *u_or_width, void *v_or_height, void *work);
+int jpeg_decode(void *jpeg, int mode, void *image, void *u_or_width, void *v_or_height, THPDecoder *work);
 void parts_set_color_record(MachineRecord *data);
 void parts_set_color_callback(s16 kind, s16 part_id);
 void parts_clear_color_callback(void);

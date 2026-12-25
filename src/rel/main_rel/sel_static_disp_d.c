@@ -49,8 +49,8 @@ enum { PART_BODY, PART_COCKPIT, PART_BOOSTER };
 
 u32 parts_get_flags(s16 part);
 void parts_draw_body_common(CarPart *parts, void **cockpit, void **booster, s16 lod, int immediate, f32 alpha);
-void parts_draw_cockpit_common(CarPart *parts, void *origin, s16 lod, int immediate, f32 alpha);
-void parts_draw_booster_common(CarPart *parts, void *origin, s16 lod, int immediate, f32 alpha);
+void parts_draw_cockpit_common(CarPart *parts, Vec3 *origin, s16 lod, int immediate, f32 alpha);
+void parts_draw_booster_common(CarPart *parts, Vec3 *origin, s16 lod, int immediate, f32 alpha);
 int parts_compare_kind(const PartInfo *a, const PartInfo *b);
 int parts_compare_cost(const PartInfo *a, const PartInfo *b);
 int parts_compare_cost_desc(const PartInfo *a, const PartInfo *b);
@@ -493,13 +493,13 @@ static inline void *parts_find_body_point(CarPart *parts, int offset) {
     return found;
 }
 
-void *parts_get_cockpit_point(CarPart *parts) {
+Vec3 *parts_get_cockpit_point(CarPart *parts) {
     return parts_find_body_point(parts, 0x23C);
 }
 /* fzgx:end parts_get_cockpit_point */
 
 /* fzgx:begin parts_get_booster_point */
-void *parts_get_booster_point(CarPart *parts) {
+Vec3 *parts_get_booster_point(CarPart *parts) {
     return parts_find_body_point(parts, 0x228);
 }
 /* fzgx:end parts_get_booster_point */
@@ -560,7 +560,7 @@ void parts_draw_cockpit_immediate(CarPart *parts, void *origin, s16 lod, f32 alp
 /* fzgx:end parts_draw_cockpit_immediate */
 
 /* fzgx:begin parts_draw_cockpit_common */
-void parts_draw_cockpit_common(CarPart *parts, void *origin, s16 lod, int immediate, f32 alpha) {
+void parts_draw_cockpit_common(CarPart *parts, Vec3 *origin, s16 lod, int immediate, f32 alpha) {
     s16 i;
     int opaque;
     AvModel *model;
@@ -603,7 +603,7 @@ void parts_draw_booster_immediate(CarPart *parts, void *origin, s16 lod, f32 alp
 /* fzgx:end parts_draw_booster_immediate */
 
 /* fzgx:begin parts_draw_booster_common */
-void parts_draw_booster_common(CarPart *parts, void *origin, s16 lod, int immediate, f32 alpha) {
+void parts_draw_booster_common(CarPart *parts, Vec3 *origin, s16 lod, int immediate, f32 alpha) {
     s16 i;
     int opaque;
     AvModel *model;

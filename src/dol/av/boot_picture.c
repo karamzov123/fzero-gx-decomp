@@ -20,7 +20,7 @@ typedef f32 Mtx44[4][4];
 
 s32 boot_picture_busy_wait(void);
 void boot_picture_init_tex_obj(GXTexObj *tex_obj);
-void boot_picture_draw(void *tex_obj);
+void boot_picture_draw(GXTexObj *tex_obj);
 
 /* Boot picture, loaded as a 640x480 CMPR texture; extracted from the disc at split time. */
 u8 boot_picture_image[0x8C000] __attribute__((aligned(32))) = {
@@ -70,7 +70,7 @@ void boot_picture_init_tex_obj(GXTexObj *tex_obj) {
     GXInvalidateTexAll();
 }
 
-void boot_picture_draw(void *tex_obj) {
+void boot_picture_draw(GXTexObj *tex_obj) {
     Mtx44 mtx;
     GXColor color = {0, 255, 0, 255};
     f32 cx = 320.0f;

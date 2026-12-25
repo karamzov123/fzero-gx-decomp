@@ -439,7 +439,7 @@ void memcard_init_file_lists(void);
 void memcard_free_file_lists(void);
 void memcard_clear_file_list(s32 index);
 void memcard_request_file_list(s32 index, s32 flags);
-void memcard_sort_files_by_type(void *unused);
+void memcard_sort_files_by_type(MemcardFileMenu *unused);
 void memcard_draw_tab(s32 x, s32 y, s32 width, s32 height, GXColor *color);
 void memcard_draw_frame_left(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip);
 void memcard_draw_frame_right(s32 frame_x, s32 frame_y, s32 frame_width, s32 frame_height, GXColor *frame_color);
@@ -457,9 +457,9 @@ void memcard_start_file_save(MemcardFileMenu *menu, McFile *first, McFile *secon
 void memcard_load_selected_file(MemcardFileMenu *menu, void *unused1, void *unused2);
 void memcard_start_file_copy(MemcardFileMenu *menu, McFile *first, McFile *second);
 void memcard_start_file_delete(MemcardFileMenu *object, McFile *data, void *unused2);
-void memcard_finish_file_save(void *unused0, void *unused1, void *unused2);
-void memcard_add_copied_file(void *menu, McFile *file, McFile *src);
-void memcard_remove_file_entry(uintptr_t menu, McFile *file, void *unused2);
+void memcard_finish_file_save(MemcardFileMenu *unused0, McFile *unused1, McFile *unused2);
+void memcard_add_copied_file(MemcardFileMenu *menu, McFile *file, McFile *src);
+void memcard_remove_file_entry(uintptr_t menu, McFile *file, McFile *unused2);
 void *memcard_scale_texture(void *src, u32 w, u32 h, f32 scale);
 void memcard_blit_texture(void *base0, u32 stride0, u32 dst_height, void *base1, u32 stride1, u32 height, u32 dst_x, u32 y);
 void memcard_init_game_save(void);
@@ -9903,7 +9903,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
 
 // the type 2, 4 and 5 groups are each ordered by time.
 
-void memcard_sort_files_by_type(void *unused) {
+void memcard_sort_files_by_type(MemcardFileMenu *unused) {
     s32 i;
     s32 j;
     s32 count;
@@ -12035,10 +12035,10 @@ void memcard_finish_file_action(MemcardFileMenu *state) {
 
 /* VIEWS */
 
-void memcard_finish_file_save(void *unused0, void *unused1, void *unused2) {
+void memcard_finish_file_save(MemcardFileMenu *unused0, McFile *unused1, McFile *unused2) {
 }
 
-void memcard_add_copied_file(void *menu, McFile *file, McFile *src) {
+void memcard_add_copied_file(MemcardFileMenu *menu, McFile *file, McFile *src) {
 	u32 val;
 
 	file->type = memcard_saved_file_type;
@@ -12065,7 +12065,7 @@ void memcard_add_copied_file(void *menu, McFile *file, McFile *src) {
 }
 
 /* VIEWS */
-void memcard_remove_file_entry(uintptr_t menu, McFile *file, void *unused2) {
+void memcard_remove_file_entry(uintptr_t menu, McFile *file, McFile *unused2) {
     int i;
     int idx;
     int which;

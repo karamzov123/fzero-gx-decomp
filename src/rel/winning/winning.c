@@ -1,3 +1,4 @@
+#include "sofdec/adxt.h"
 #include "rel/main_rel/sprite_api.h"
 #include "dolphin/gx/GXLightObj.h"
 #include "rel/main_rel/sel_static_api.h"
@@ -116,7 +117,7 @@ extern u8 game_menu_ports[4];
 extern void light_load_spec(Vec3 *);
 extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
-extern void sound_bgm_play(void *, u8);
+extern void sound_bgm_play(ADXTHandle *, u8);
 #ifdef __MWERKS__
 extern void sound_stream_fade(s32, s16);
 #else

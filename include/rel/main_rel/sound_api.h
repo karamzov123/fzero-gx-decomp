@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_SOUND_API_H
 #define REL_MAIN_REL_SOUND_API_H
 
+#include "sofdec/adxt.h"
 #include "game/main_rel/car_progress.h"
 #include "types.h"
 
@@ -26,8 +27,8 @@ void sound_reset_race(void);
 void sound_mode_init(void);
 void sound_mode_main(void);
 void sound_mode_exit(void);
-void sound_bgm_play(void *h, u8 track);
-void sound_bgm_play_new(void *h, s32 track);
+void sound_bgm_play(ADXTHandle *h, u8 track);
+void sound_bgm_play_new(ADXTHandle *h, s32 track);
 void sound_play_pilot_theme(u8 pilot);
 void sound_play_bgm_sequence(u32 sequence);
 void sound_play_course_bgm(u8 course_id);

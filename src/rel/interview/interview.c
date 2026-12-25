@@ -113,7 +113,7 @@ extern void interview_exit(void);
 extern void interview_init_scene(TaskManager *calc_event_manager, TaskManager *disp_event_manager);
 extern void InterviewCalc(void *context);
 extern void InterviewDisp(void *context);
-extern void interview_exit_scene(void *calc_event_manager, void *disp_event_manager);
+extern void interview_exit_scene(TaskManager *calc_event_manager, TaskManager *disp_event_manager);
 extern void interview_init_tv_logo(void);
 extern void interview_update_tv_logo(void);
 extern void tv_logo_disp(void *context);
@@ -93251,7 +93251,7 @@ void InterviewDisp(void *context) {
     interview_draw_hud();
 }
 
-void interview_exit_scene(void *calc_event_manager, void *disp_event_manager) {
+void interview_exit_scene(TaskManager *calc_event_manager, TaskManager *disp_event_manager) {
     ADXT_Stop(sound_streams->bgm);
     ADXT_Stop(sound_streams->voice);
     ADXT_DetachAHX(sound_streams->voice);

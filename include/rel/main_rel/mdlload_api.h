@@ -8,7 +8,7 @@
 AvModelArchive *mdlload_model_archive_lz(const char *path, struct AvTextureList *textures);
 AvModelArchive *mdlload_model_archive_lz_unbuffered(const char *path, struct AvTextureList *textures);
 struct AvTextureList *mdlload_texture_list(const char *path);
-struct AvTextureList *mdlload_texture_list_from_memory(void *data, void *base);
+struct AvTextureList *mdlload_texture_list_from_memory(struct AvTextureFile *data, struct AvTextureList *base);
 struct AvTextureList *mdlload_texture_list_lz(const char *path);
 struct AvTextureList *mdlload_texture_list_lz_unbuffered(const char *path);
 void bg_lig_load(void);

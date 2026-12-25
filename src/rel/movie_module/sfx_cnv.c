@@ -557,7 +557,7 @@ void sfxcnv_CnvNormalYcc420plnToYuv422(SFXHandle *handle, SFXFrameInfo *frame, v
     }
 }
 
-static inline void sfxcnv_CnvToY84C44(SFXHandle *handle, SFXFrameInfo *frame, void *luma, void *chroma)
+static inline void sfxcnv_CnvToY84C44(SFXHandle *handle, SFXFrameInfo *frame, void *luma, u32 *chroma)
 {
     CFTYcc420Planar source;
     s32 width;

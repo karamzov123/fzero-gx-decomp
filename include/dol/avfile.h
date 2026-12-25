@@ -1,6 +1,7 @@
 #ifndef DOL_AVFILE_H
 #define DOL_AVFILE_H
 
+#include "dolphin/os/OSModule.h"
 #include "types.h"
 #include "dolphin/dvd.h"
 
@@ -19,7 +20,7 @@ BOOL av_file_open(const char *path, AvFile *file);
 BOOL av_file_fast_open(s32 entry, AvFile *file);
 /* The next five leave their result unset for a resident file, as the original does. */
 s32 av_file_close(AvFile *file);
-s32 av_file_read(AvFile *file, void *addr, s32 length, s32 offset);
+s32 av_file_read(AvFile *file, OSModuleHeader *addr, s32 length, s32 offset);
 s32 av_file_read_async(AvFile *file, void *addr, s32 length, s32 offset, DVDCallback callback, void *done, s32 prio);
 u32 av_file_get_size(AvFile *file);
 u32 av_file_get_start_addr(AvFile *file);

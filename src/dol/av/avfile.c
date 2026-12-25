@@ -1,3 +1,4 @@
+#include "dolphin/os/OSModule.h"
 #include "dolphin/dvd.h"
 #include "types.h"
 #include "dol/avfile.h"
@@ -75,7 +76,7 @@ s32 av_file_close(AvFile *file) {
     return result;
 }
 
-s32 av_file_read(AvFile *file, void *addr, s32 length, s32 offset) {
+s32 av_file_read(AvFile *file, OSModuleHeader *addr, s32 length, s32 offset) {
     s32 result;
 
     if ((s32)file->kind != FILE_RESIDENT) {

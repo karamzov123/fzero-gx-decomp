@@ -17,6 +17,6 @@ void CD_ItemShopDisp(void *context);
 void customize_main_noop(void);
 void CustomizeMemcardDisp(void *context);
 void CustomizeTopDisp(void *context);
-void customize_draw_emblem_paste_view(void *colors, EmbProjection *projection, Vec3 from, Vec3 to, S16Vec3 angles, f32 time, f32 duration);
+void customize_draw_emblem_paste_view(MachineRecord *colors, EmbProjection *projection, Vec3 from, Vec3 to, S16Vec3 angles, f32 time, f32 duration);
 
 #endif

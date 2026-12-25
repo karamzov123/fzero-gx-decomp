@@ -1982,7 +1982,7 @@ void emb_paste_update_camera(void) {
     vec_set_xyz(&emb_paste_emblem_view.view.eye, pos.x, pos.y, 5.0f);
 }
 
-void emb_paste_set_event_managers(void *main_event_manager, void *draw_event_manager) {
+void emb_paste_set_event_managers(TaskManager *main_event_manager, TaskManager *draw_event_manager) {
     emb_paste_state.draw_event_manager = draw_event_manager;
     emb_paste_state.main_event_manager = main_event_manager;
     emb_projection_init(&emb_paste_projection_work, 1);

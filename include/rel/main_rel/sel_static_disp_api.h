@@ -11,8 +11,8 @@
 #include "types.h"
 
 void SelS_MachineConfigDisp(void *ctx);
-void sels_disp_machine_config_ac(void *ctx);
-void sels_disp_machine_config(void *ctx);
+void sels_disp_machine_config_ac(SelMachineConfig *ctx);
+void sels_disp_machine_config(SelMachineConfig *ctx);
 void sels_disp_other_player_names(void);
 void sels_disp_bottom_clasps(void);
 void SelS_DispPolygonBG(void *context);
@@ -49,7 +49,7 @@ void sels_disp_ac_bg_objects(void);
 void sels_disp_ac_card_icons(void);
 void sels_disp_ac_card_lights(void);
 void sels_disp_ax_course_record_window(s32 x, s32 y, u32 image, s32 y_offset);
-void sels_get_car_params(s16 car, s16 player, void *params);
+void sels_get_car_params(s16 car, s16 player, MachineParameterRecord *params);
 char *sels_get_weight_class_text(f32 weight, s16 language, char *buffer);
 const char *sels_get_message_text(s16 id, s16 language);
 void sels_clear_emb_projections(void);

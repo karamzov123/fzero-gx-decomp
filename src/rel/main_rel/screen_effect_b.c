@@ -1,3 +1,4 @@
+#include "game/course_data.h"
 #include "dol/av.h"
 #include "rel/main_rel/stcoli_api.h"
 #include "rel/main_rel/live_camera_api.h"
@@ -48,7 +49,7 @@ extern intptr_t stage_select_lod_model(CourseModelSet *manager, u32 *out, s32 co
 extern void stage_update_object_anims(void);
 extern void stage_calc_fog_anim(f32 time);
 extern void stage_calc_object_centers(void);
-extern intptr_t stage_select_lod_model_unit_scale(void *lod_table);
+extern intptr_t stage_select_lod_model_unit_scale(CourseModelSet *lod_table);
 extern void mathutil_mtxA_rotate_x(s32);
 #ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_y(s16);
@@ -72,7 +73,7 @@ extern f32 mathutil_sin(s16);
 #else
 extern f32 mathutil_sin(s32);
 #endif
-extern void *stage_get_last_lod_model(CourseModelSet *table);
+extern AvModel *stage_get_last_lod_model(CourseModelSet *table);
 
 typedef struct StageFogPreset {
     s8 background;
@@ -754,7 +755,7 @@ static inline f32 stage_clamp_lod_fade(f32 value, f32 low, f32 high)
     }
     return value;
 }
-void *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_flags, f32 *outF, s32 coarsest, f32 scale) { s32 draw_lod_count;
+AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_flags, f32 *outF, s32 coarsest, f32 scale) { s32 draw_lod_count;
     s32 lod_count;
     CourseModelSet *tbl;
     struct AvModel *obj;
@@ -884,7 +885,7 @@ void *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_flags
     return ((void *)0) ;
 }
 
-void *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_flags, f32 *outF, CourseModelSet *threshold_table, f32 scale) { s32 draw_lod_count;
+AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_flags, f32 *outF, CourseModelSet *threshold_table, f32 scale) { s32 draw_lod_count;
     s32 lod_count;
     CourseModelSet *tbl;
     struct AvModel *obj;
@@ -1016,11 +1017,11 @@ void *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_flags,
     return ((void *)0) ;
 }
 
-intptr_t stage_select_lod_model_unit_scale(void *lod_table) {
+intptr_t stage_select_lod_model_unit_scale(CourseModelSet *lod_table) {
     return stage_select_lod_model(lod_table, 0, 0, 1.0f);
 }
 
-void *stage_get_last_lod_model(CourseModelSet *table) {
+AvModel *stage_get_last_lod_model(CourseModelSet *table) {
     s32 index;
     CourseModelLod *entry;
 

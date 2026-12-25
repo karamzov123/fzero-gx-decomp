@@ -50,30 +50,30 @@ extern void effect_car_spawn_thunder03(EffectObject *car, Vec3 *ground_normal, f
 extern void car_get_ground_normal(int, void *);
 extern void effect_car_spawn_repair(EffectObject *car, f32 energy);
 extern void effect_car_update_wreck(EffectObject *car, void *ground_normal);
-extern void effect_car_spawn_story_explosion(void *car, void *ground_normal);
-extern void effect_car_spawn_explosion(EffectObject *self, void *ground_normal);
-extern void effect_car_spawn_ufo_effects(void *car, void *ground_normal, u16 restart_timer);
+extern void effect_car_spawn_story_explosion(EffectObject *car, Vec3 *ground_normal);
+extern void effect_car_spawn_explosion(EffectObject *self, Vec3 *ground_normal);
+extern void effect_car_spawn_ufo_effects(EffectObject *car, Vec3 *ground_normal, u16 restart_timer);
 extern void effect_car_spawn_belt(EffectObject *car);
 extern CarProgress *car_get_progress(s32 index);
-extern void effect_car_spawn_leaves(EffectObject *car, void *unused, u32 count);
+extern void effect_car_spawn_leaves(EffectObject *car, Vec3 *unused, u32 count);
 extern void effect_car_spawn_water_jump_ptcl(EffectObject *car, Vec3 *side);
 extern void effect_car_spawn_water_smoke(EffectObject *car, void *ground_normal);
 extern void effect_car_spawn_dirt(EffectObject *car);
 extern u16 effect_rand15(void);
 extern s32 camera_is_view_driving(u8);
-extern s16 effect_car_spawn_hboard_plane(void *, void *, u8, f32);
-extern void effect_car_spawn_thunder01(EffectObject *car_addr, void *ground_normal);
+extern s16 effect_car_spawn_hboard_plane(EffectObject *, Vec3 *, u8, f32);
+extern void effect_car_spawn_thunder01(EffectObject *car_addr, Vec3 *ground_normal);
 extern void effect_car_spawn_drift_ptcl(EffectObject *car, Vec3 *normal);
 extern void effect_car_spawn_jump_ptcl(EffectObject *car, Vec3 *side);
 extern void effect_car_spawn_spin_atk(EffectObject *car);
 extern void effect_car_spawn_sparks(EffectObject *source, Vec3 *dir, f32 strength, f32 spread);
-extern s16 effect_spawn_for_car(const void *source);
+extern s16 effect_spawn_for_car(const EffectObject *source);
 extern s16 camera_get_view_preset_id(u32 index);
 extern void effect_car_spawn_hitmark2(Vec3 *hit_pos, Vec3 *vel, f32 size);
 #include "game/story_progress.h"
 
-extern void effect_car_spawn_thunder02(EffectObject *src, void *ground_normal, f32 strength);
-extern void effect_car_spawn_break_ball_bomb(EffectObject *car, void *ground_normal, u32 frames);
+extern void effect_car_spawn_thunder02(EffectObject *src, Vec3 *ground_normal, f32 strength);
+extern void effect_car_spawn_break_ball_bomb(EffectObject *car, Vec3 *ground_normal, u32 frames);
 extern void effect_car_spawn_orange_hitmark2(EffectObject *car, f32 *axis, u32 frames, f32 size);
 extern void effect_car_spawn_break_smoke(EffectObject *car, Vec3 *dir, u32 random_skip, f32 base_scale, f32 target_scale);
 extern s16 effect_spawn_for_car_pool2(void *source);
@@ -82,7 +82,7 @@ extern s16 effect_car_spawn_ufo(EffectObject *car);
 extern void effect_car_spawn_ufo_thunder02(EffectObject *car, Vec3 *ground_normal);
 extern void effect_car_spawn_bomb_fire(EffectObject *car, Vec3 *vel, u32 count, f32 scale);
 extern void effect_car_spawn_bomb_missiles(EffectObject *car, Vec3 *dir);
-extern void effect_car_spawn_break_ptcl(void *car, Vec3 *dir, s32 count, u8 use_pool2);
+extern void effect_car_spawn_break_ptcl(EffectObject *car, Vec3 *dir, s32 count, u8 use_pool2);
 extern void effect_car_spawn_spark_burst(EffectObject *source, Vec3 *dir, f32 strength, f32 spread);
 extern void game_camera_set_shake(s16 index, s16 mode, s32 value, const f32 *delta);
 
@@ -304,7 +304,7 @@ void effect_car_update(EffectObject *effect) {
 #undef S16_AT
 #undef DISTANCE
 // Stub function that immediately returns.
-void effect_car_draw(void *effect) {
+void effect_car_draw(EffectObject *effect) {
 }
 
 /* removes t's part along the normal n */
@@ -797,7 +797,7 @@ void effect_car_colip_update(EffectObject *effect) {
     }
 }
 
-void effect_car_spawn_thunder01(EffectObject *car_addr, void *ground_normal) {
+void effect_car_spawn_thunder01(EffectObject *car_addr, Vec3 *ground_normal) {
     EffectObject *car = car_addr;
     CarBody *body;
     CarCorner *wheel;
@@ -1626,7 +1626,7 @@ void effect_car_spawn_repair(EffectObject *car, f32 energy) {
 /* An effect record (0xE8 bytes). */
 
 /* Spawns one kind-16 effect at the machine's position, drawing from both random generators. */
-void effect_car_spawn_thunder02(EffectObject *src, void *ground_normal, f32 strength) {
+void effect_car_spawn_thunder02(EffectObject *src, Vec3 *ground_normal, f32 strength) {
     EffectObject work;
     Vec3 pos;
     Vec3 dir;
@@ -1702,7 +1702,7 @@ static inline void vscale(Vec3 *src, Vec3 *dst, f32 s) {
 }
 
 // Spawns exhaust/thunder particles behind a car, more of them the farther the camera_slot is.
-void effect_car_spawn_leaves(EffectObject *car, void *unused, u32 count) {
+void effect_car_spawn_leaves(EffectObject *car, Vec3 *unused, u32 count) {
     EffectObject work;
     Vec3 pos;
     BgForWork *obj;
@@ -1825,7 +1825,7 @@ static inline f32 CLAMP2(f32 x, f32 lo, f32 hi) {
     return x;
 }
 
-s16 effect_car_spawn_hboard_plane(void *car_arg, void *offset_arg, u8 mode, f32 unused) {
+s16 effect_car_spawn_hboard_plane(EffectObject *car_arg, Vec3 *offset_arg, u8 mode, f32 unused) {
     EffectObject *car = car_arg;
     Vec3 *offset = offset_arg;
     EffectObject part;
@@ -2309,7 +2309,7 @@ void effect_car_update_wreck(EffectObject *car, void *ground_normal) {
         }
     }
 }
-void effect_car_spawn_story_explosion(void *car, void *ground_normal) {
+void effect_car_spawn_story_explosion(EffectObject *car, Vec3 *ground_normal) {
     EffectObject *self = car;
     CarBody *data = self->user_data;
 
@@ -2334,7 +2334,7 @@ static inline f32 effect_clamp(f32 v, f32 lo, f32 hi) {
     return r;
 }
 
-void effect_car_spawn_explosion(EffectObject *self, void *ground_normal) {
+void effect_car_spawn_explosion(EffectObject *self, Vec3 *ground_normal) {
     CarBody *data = self->user_data;
     Vec3 shake;
     f32 scale;
@@ -2414,7 +2414,7 @@ void effect_car_spawn_spark_burst(EffectObject *source, Vec3 *dir, f32 strength,
 
 /* Set the translation column of the current matrix (locked cache). */
 
-void effect_car_spawn_break_ball_bomb(EffectObject *car, void *ground_normal, u32 frames) {
+void effect_car_spawn_break_ball_bomb(EffectObject *car, Vec3 *ground_normal, u32 frames) {
     Vec3 pos;
     Vec3 dir;
     EffectObject work;
@@ -2459,7 +2459,7 @@ static void effect_car_stripped_zero_constants(f32 *f) {
     f[0] = v[0] + v[1] + v[2];
 }
 
-void effect_car_spawn_break_ptcl(void *car, Vec3 *dir, s32 count, u8 use_pool2) {
+void effect_car_spawn_break_ptcl(EffectObject *car, Vec3 *dir, s32 count, u8 use_pool2) {
     EffectObject *self = car;
     CarBody *body = self->user_data;
     EffectObject debris;
@@ -2807,7 +2807,7 @@ void effect_car_spawn_bomb_missiles(EffectObject *car, Vec3 *dir) {
     }
     return;
 }
-void effect_car_spawn_ufo_effects(void *car, void *ground_normal, u16 restart_timer) {
+void effect_car_spawn_ufo_effects(EffectObject *car, Vec3 *ground_normal, u16 restart_timer) {
     if (restart_timer == 0xb4) {
         ((struct {
             u8 pad[0x58];

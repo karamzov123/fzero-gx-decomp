@@ -81,7 +81,7 @@ extern void sels_rob_arc_alloc(s32, u32, Rob *);
 extern void sels_load_partner_robs(s16 id, Rob *cars, u32 mask, u32 mask2, s32 tracked);
 extern u8 sels_decide_robs[32];
 extern u8 sels_is_rob_motion_over(void *wait, Rob *rob);
-extern int sels_start_rob_end_motion(PlayerWait *, void *);
+extern int sels_start_rob_end_motion(PlayerWait *, struct DecideRobs *);
 
 /* MWCC lays out these .bss objects in reverse definition order. */
 u8 sel_half_size_views[0x18];
@@ -198,15 +198,15 @@ void sels_init_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, 
 /* fzgx:end sels_init_machine_config */
 
 /* fzgx:begin sels_update_machine_config */
-s32 sels_update_machine_config(SelMachineConfig *ctx, void *main_manager, void *draw_manager, void *rob_events,
-                 void *partner_events, void *disp_event, s32 ignore_loading) {
+s32 sels_update_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events,
+                 s32 *partner_events, s32 *disp_event, s32 ignore_loading) {
     return sels_update_machine_config_players(ctx->robs, ctx->partner_robs, &race_select,
                 ctx->player_states, ignore_loading);
 }
 /* fzgx:end sels_update_machine_config */
 
 /* fzgx:begin sels_exit_machine_config */
-void sels_exit_machine_config(void *ctx, void *main_manager, void *draw_manager, s32 *rob_events, s32 *partner_events, s32 *disp_event) {
+void sels_exit_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, s32 *partner_events, s32 *disp_event) {
     SelMachineConfig *obj = (SelMachineConfig *)ctx;
     s16 view_num;
 
@@ -1015,7 +1015,7 @@ void sels_load_player_robs(Rob *robs, Rob (*partners)[2], u32 mask, TaskManager 
 /* fzgx:end sels_load_player_robs */
 
 /* fzgx:begin sels_free_player_robs */
-static inline s32 sels_rob_arc_get_id(void *key) {
+static inline s32 sels_rob_arc_get_id(Rob *key) {
     int i;
 
     if (key == NULL) {
@@ -1029,7 +1029,7 @@ static inline s32 sels_rob_arc_get_id(void *key) {
     return -1;
 }
 
-static inline void sels_rob_arc_free(void *key) {
+static inline void sels_rob_arc_free(Rob *key) {
     int i;
 
     if (key == NULL) {
@@ -1055,7 +1055,7 @@ static inline void sels_free_rob(Rob *obj, s32 tracked) {
     }
 }
 
-static inline void sels_remove_rob_event(void *owner, s32 *handle) {
+static inline void sels_remove_rob_event(TaskManager *owner, s32 *handle) {
     if (*handle != -1) {
         event_set_manager(owner);
         event_remove(*handle);
@@ -1167,7 +1167,7 @@ u8 sels_is_rob_motion_over(void *wait, Rob *rob) {
 /* a character and the ones that id with it */
 typedef struct DecideRobs { Rob *first; Rob *partner_robs; } DecideRobs;
 
-int sels_start_rob_end_motion(PlayerWait *wait, void *rob_pair) {
+int sels_start_rob_end_motion(PlayerWait *wait, struct DecideRobs *rob_pair) {
     DecideRobs *robs = rob_pair;
     s16 i;
     int motion;
@@ -1380,7 +1380,7 @@ s32 sels_get_time_left(void) {
 /* fzgx:end sels_get_time_left */
 
 /* fzgx:begin sels_init_mini_stage */
-void sels_init_mini_stage(void *manager, s32 *result, u32 level, u8 *course) {
+void sels_init_mini_stage(TaskManager *manager, s32 *result, u32 level, u8 *course) {
     stage_load_select(*course);
     event_set_manager(manager);
     *result = event_set(sels_str_task_mini_stage_disp, SelS_MiniStageDisp, course, level);
@@ -1393,7 +1393,7 @@ void sels_update_mini_stage(void) {
 /* fzgx:end sels_update_mini_stage */
 
 /* fzgx:begin sels_exit_mini_stage */
-void sels_exit_mini_stage(void *manager, s32 *task) {
+void sels_exit_mini_stage(TaskManager *manager, s32 *task) {
     if (*task != -1) {
         event_set_manager(manager);
         event_remove(*task);

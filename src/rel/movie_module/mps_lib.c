@@ -1,3 +1,4 @@
+#include "sofdec/mwply.h"
 #include "sofdec/memsetd.h"
 #include "sofdec/mps.h"
 
@@ -22,7 +23,7 @@ static inline void initialize_entry_range(MpsHandle *entries, s32 count, s32 fir
     }
 }
 
-static inline s32 initialize_entries(s32 count, void *memory) {
+static inline s32 initialize_entries(s32 count, MpsLibWork *memory) {
     MpsLibWork *work;
     u32 word_count;
 
@@ -111,7 +112,7 @@ static inline s32 mps_check_err_fn_handle(MpsHandle *handle) {
     return invalid;
 }
 
-int MPS_SetErrFn(MpsHandle *handle, MpsErrorFn callback, void *object) {
+int MPS_SetErrFn(MpsHandle *handle, MpsErrorFn callback, SfdHandle *object) {
     s32 invalid;
 
     if (handle == 0) {

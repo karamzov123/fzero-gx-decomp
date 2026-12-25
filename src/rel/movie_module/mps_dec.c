@@ -2,7 +2,7 @@
 #include "byte_order.h"
 
 extern void mps_parse_pack_header(MpsPackHeader *out, const u8 *data, u32 *kind);
-extern void mps_parse_system_header(void *, const void *, int *);
+extern void mps_parse_system_header(MpsSystemHeader *, const void *, int *);
 extern void mps_parse_packet_header(MpsPacketHeader *packet_header, const void *stream, int *header_length, int length_format);
 
 /* --- rel/movie_module/mps_dec_init_noop.c --- */
@@ -187,7 +187,7 @@ void mps_parse_pack_header(MpsPackHeader *out, const u8 *data, u32 *length)
         current <<= (n); \
     }
 
-void mps_parse_system_header(void *output, const void *data, int *count) {
+void mps_parse_system_header(MpsSystemHeader *output, const void *data, int *count) {
     int bits;
     u32 current;
     u32 next;
