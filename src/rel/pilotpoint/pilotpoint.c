@@ -541,7 +541,7 @@ void pilotpoint_prepare_init(void) {
     pilotpoint_prepare_frame_width_step = 16;
     pilotpoint_prepare_frame_height_step = 16;
     pilotpoint_prepare_fade_timer = 12;
-    race_select.flags = old_flags | 0x40000000;
+    race_select.flags = old_flags | SELECT_AX;
     sels_set_time_limit(539);
     race_select.flags = old_flags;
     sound_se_play(SE_CALL_PILOTPOINT_PREPARE);
@@ -858,7 +858,7 @@ void pilotpoint_result_point_init(void) {
     pilotpoint_submode_timer = 0x924;
     pilotpoint_result_frame = 0;
     pilotpoint_result_skipped = 0;
-    race_select.flags = oldFlags | 0x40000000;
+    race_select.flags = oldFlags | SELECT_AX;
     sels_set_time_limit(0x923);
     race_select.flags = oldFlags;
 }
@@ -1231,13 +1231,13 @@ void pilotpoint_result_point_main(void) {
                 }
             }
             oldFlags = race_select.flags;
-            race_select.flags = oldFlags | 0x40000000;
+            race_select.flags = oldFlags | SELECT_AX;
             sels_set_time_limit(pilotpoint_submode_timer);
             race_select.flags = oldFlags;
         } else {
             pilotpoint_result_skipped = 1;
             oldFlags = race_select.flags;
-            race_select.flags = oldFlags | 0x40000000;
+            race_select.flags = oldFlags | SELECT_AX;
             sels_set_time_limit(0);
             race_select.flags = oldFlags;
         }
@@ -1256,13 +1256,13 @@ void pilotpoint_result_point_main(void) {
             result = 0;
             if (memcard_enabled != 0 && memcard_get_game_card_serial(&result) != 0) {
                 mode_next_submode = SMD_PP_MACHINE_GET;
-                sound_fade_flags |= 0x28;
+                sound_fade_flags |= SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT;
             } else if (pilotpoint_has_password() == 0) {
                 mode_next_submode = SMD_PP_GAMEOVER;
-                sound_fade_flags |= 0x28;
+                sound_fade_flags |= SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT;
             } else {
                 mode_next_submode = SMD_PP_PASSWORD;
-                sound_fade_flags |= 0x20;
+                sound_fade_flags |= SOUND_FADE_EFFECTS_OUT;
             }
         }
     }
@@ -3012,7 +3012,7 @@ void pilotpoint_garage_main(void) {
             }
             if (memcard_enabled != 0 && memcard_get_game_card_serial(&local) != 0) {
                 pilotpoint_next_submode = SMD_PP_MACHINE_GET;
-                sound_fade_flags |= 0x2C;
+                sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT;
             } else if ((pilotpoint_has_password() & 0xFF) == 0) {
                 mode_next_submode = SMD_PP_GAMEOVER;
             } else {
@@ -3970,7 +3970,7 @@ void pilotpoint_password_main(void) {
     pilotpoint_draw_card_messages(1.0f);
     if (pilotpoint_submode_timer < 420 && ((pad_any_buttons.pressed.buttons >> PAD_A & 1) != 0 || pilotpoint_submode_timer < 0)) {
         mode_next_submode = SMD_PP_GAMEOVER;
-        sound_fade_flags |= 44;
+        sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT;
     }
 }
 /* fzgx:end pilotpoint_password_main */
@@ -4289,7 +4289,7 @@ void pilotpoint_gameover_exit(void) {
 /* fzgx:begin pilotpoint_dest_init */
 void pilotpoint_dest_init(void) {
     pilotpoint_submode_timer = 60;
-    sound_fade_flags |= 44;
+    sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT;
 }
 /* fzgx:end pilotpoint_dest_init */
 

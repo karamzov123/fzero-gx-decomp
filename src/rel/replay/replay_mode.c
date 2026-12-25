@@ -398,7 +398,7 @@ void replay_mode_menu_main(void) {
         if (rep_memcard_is_canceled() != 0) {
             fade_set_color((GXColor){0x00, 0x00, 0x00, 0x00});
             fade_begin(SCREEN_FADE_OUT, 15, replay_mode_event_manager);
-            sound_fade_flags |= 0x24;
+            sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_EFFECTS_OUT;
             if (fade_is_active() == 0) {
                 mode_next = MD_SEL;
             }

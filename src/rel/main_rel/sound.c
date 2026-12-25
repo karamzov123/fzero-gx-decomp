@@ -2301,54 +2301,54 @@ void sound_stream_fade_update(void) {
     }
 
     /* stream 0 fade in */
-    if ((sound_fade_flags & 1) && sound_streams->bgm != 0 && sound_streams_disabled == 0) {
+    if ((sound_fade_flags & SOUND_FADE_BGM_IN) && sound_streams->bgm != 0 && sound_streams_disabled == 0) {
         vol = sound_bgm_volume += sound_bgm_fade_step;
         if (sound_stream_target_volumes[0] > vol) {
             ADXT_SetOutVol(sound_streams->bgm, vol);
         } else {
             ADXT_SetOutVol(sound_streams->bgm, sound_stream_target_volumes[0]);
-            sound_fade_flags &= ~1;
+            sound_fade_flags &= ~SOUND_FADE_BGM_IN;
         }
     }
     /* stream 1 fade in (retail reads the stream 0 fader for the volume) */
-    if ((sound_fade_flags & 2) && sound_streams->voice != 0 && sound_streams_disabled == 0) {
+    if ((sound_fade_flags & SOUND_FADE_VOICE_IN) && sound_streams->voice != 0 && sound_streams_disabled == 0) {
         sound_voice_volume += sound_voice_fade_step;
         vol = sound_bgm_volume;
         if (sound_stream_target_volumes[1] > vol) {
             ADXT_SetOutVol(sound_streams->voice, vol);
         } else {
             ADXT_SetOutVol(sound_streams->voice, sound_stream_target_volumes[1]);
-            sound_fade_flags &= ~2;
+            sound_fade_flags &= ~SOUND_FADE_VOICE_IN;
         }
     }
     /* stream 0 fade out */
-    if ((sound_fade_flags & 4) && sound_streams->bgm != 0 && sound_streams_disabled == 0) {
+    if ((sound_fade_flags & SOUND_FADE_BGM_OUT) && sound_streams->bgm != 0 && sound_streams_disabled == 0) {
         vol = sound_bgm_volume -= sound_bgm_fade_step;
         if (vol > -400) {
             ADXT_SetOutVol(sound_streams->bgm, vol);
         } else {
             ADXT_Stop(sound_streams->bgm);
-            sound_fade_flags &= ~4;
+            sound_fade_flags &= ~SOUND_FADE_BGM_OUT;
         }
     }
     /* stream 1 fade out */
-    if ((sound_fade_flags & 8) && sound_streams->voice != 0 && sound_streams_disabled == 0) {
+    if ((sound_fade_flags & SOUND_FADE_VOICE_OUT) && sound_streams->voice != 0 && sound_streams_disabled == 0) {
         vol = sound_voice_volume -= sound_voice_fade_step;
         if (vol > -400) {
             ADXT_SetOutVol(sound_streams->voice, vol);
         } else {
             ADXT_Stop(sound_streams->voice);
-            sound_fade_flags &= ~8;
+            sound_fade_flags &= ~SOUND_FADE_VOICE_OUT;
         }
     }
 
     flags = sound_fade_flags;
-    if (!(flags & 0x20)) {
+    if (!(flags & SOUND_FADE_EFFECTS_OUT)) {
         return;
     }
     fadedOut = 0;
     silent = 0;
-    if (flags & 0x80) {
+    if (flags & SOUND_FADE_NOT_BANK_0) {
         for (i = 1; (s32)i < SOUND_BANKS; i++) {
             d = SndGetBankVolume(i, 0xa0100000) - sound_bank_fade_steps[i];
             if (d < 0) {
@@ -2403,7 +2403,7 @@ void sound_stream_fade_update(void) {
         sound_send_system_command(0x10, 0xa0000300, 0);
         sound_send_system_command(0x10, 0xa0000100, 0);
         sound_send_system_command(0x10, 0xa0100000, 0x7f);
-        sound_fade_flags &= ~0x20;
+        sound_fade_flags &= ~SOUND_FADE_EFFECTS_OUT;
         sound_stop_car_loop_sounds();
     }
 }
@@ -2419,25 +2419,25 @@ void sound_stream_fade(u32 flags, s32 frames) {
     s32 i;
     
     if (frames > 0) {
-        if (flags & 1) {
-            sound_fade_flags &= ~4;
+        if (flags & SOUND_FADE_BGM_IN) {
+            sound_fade_flags &= ~SOUND_FADE_BGM_OUT;
             sound_bgm_fade_step = 400.0f / frames;
         }
-        if (flags & 2) {
-            sound_fade_flags &= ~8;
+        if (flags & SOUND_FADE_VOICE_IN) {
+            sound_fade_flags &= ~SOUND_FADE_VOICE_OUT;
             sound_voice_fade_step = 400.0f / frames;
         }
-        if (flags & 4) {
+        if (flags & SOUND_FADE_BGM_OUT) {
             sound_bgm_volume = (s32)ADXT_GetOutVol(sound_streams->bgm);
             volume_range = 400.0f + (s32)ADXT_GetOutVol(sound_streams->bgm);
-            sound_fade_flags &= ~1;
+            sound_fade_flags &= ~SOUND_FADE_BGM_IN;
             sound_bgm_fade_step = volume_range / frames;
         }
-        if (flags & 8) {
+        if (flags & SOUND_FADE_VOICE_OUT) {
             sound_voice_volume = (s32)ADXT_GetOutVol(sound_streams->voice);
             volume_range = 400.0f + (s32)ADXT_GetOutVol(sound_streams->voice);
             sound_voice_fade_step = volume_range / frames;
-            if (flags & 0x40) {
+            if (flags & SOUND_FADE_VOICE_STEPS) {
                 voice_step = (ADXT_GetOutVol(sound_streams->voice) + 600) / frames;
                 sound_voice_fade_step = voice_step;
                 truncated_step = sound_voice_fade_step;
@@ -2446,7 +2446,7 @@ void sound_stream_fade(u32 flags, s32 frames) {
                     sound_voice_fade_step = 1.0f;
                 }
             }
-            sound_fade_flags &= ~2;
+            sound_fade_flags &= ~SOUND_FADE_VOICE_IN;
         }
         i = 0;
         bank_step_ptr = sound_bank_fade_steps;
@@ -2616,7 +2616,7 @@ void sound_update_car_pit_and_brake_sounds(void) {
             flags = car_get_flags(id);
             if (id != 0xFF && !(flags & (BODY_ENERGY_OUT | BODY_CPU))) {
                 if ((car_get_surface_flags(id) / SURFACE_PIT) & 1) {
-                    if (!(sound_fade_flags & 0x20)) {
+                    if (!(sound_fade_flags & SOUND_FADE_EFFECTS_OUT)) {
                         SndSendControlChange(1, 7, 0xB0070000, tbl[i].volume);
                     }
                     count++;

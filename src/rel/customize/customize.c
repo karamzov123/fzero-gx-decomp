@@ -721,7 +721,7 @@ void customize_mode_main(void) {
             fade_begin(SCREEN_FADE_OUT, 0xf, customize_disp_event_manager);
             system_cursor.countdown = 0x10;
             sound_se_play(SE_MENU_CANCEL);
-            sound_fade_flags |= 0x24;
+            sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_EFFECTS_OUT;
         }
 
         if (system_cursor.countdown > 0) {
@@ -1722,14 +1722,14 @@ void customize_update_text_menu(s16 last_item, MenuEntry *entries, s16 back_subm
             customize_menu_next_submode = entries[system_cursor.selected].submode;
             fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
             customize_menu_exit_delay[0] = 15;
-            sound_fade_flags |= 0x24;
+            sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_EFFECTS_OUT;
         }
     }
     if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
         fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
         customize_menu_exit_delay[0] = 16;
         customize_menu_next_submode = back_submode;
-        sound_fade_flags |= 0x24;
+        sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_EFFECTS_OUT;
     }
     if (customize_menu_exit_delay[0] > 0) {
         if (--customize_menu_exit_delay[0] == 0) {
@@ -2680,7 +2680,7 @@ static inline void customize_update_shop_top(void) {
         } else {
             fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
             customize_cleared_u32 = 0;
-            sound_fade_flags |= 0x24;
+            sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_EFFECTS_OUT;
             customize_next_submode = SMD_CUST_MENU;
         }
     } else if (result != 0) {

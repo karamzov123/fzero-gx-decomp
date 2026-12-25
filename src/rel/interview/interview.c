@@ -92310,7 +92310,7 @@ void interview_finish_fade_out(void) {
             cam->pos.z = actor->pos.z - 1.0f;
             cam->at.x = actor->pos.x;
         }
-        sound_fade_flags &= ~0x2C;
+        sound_fade_flags &= ~(SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT);
         ADXT_SetOutVol(sound_streams->bgm, interview_bgm_volume);
         ADXT_SetOutVol(sound_streams->voice, interview_voice_volume);
         fade_begin(SCREEN_FADE_IN, 30, interview_disp_event_manager);
@@ -92369,8 +92369,8 @@ void interview_begin_fade_out(void) {
     }
     if (interview_flags & 1 && interview_state < VERSION_SELECT(12, 12, 10)) {
         interview_flags |= 0x10000000;
-        sound_fade_flags |= 0xa4;
-        sound_stream_fade(4, 1);
+        sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_EFFECTS_OUT | SOUND_FADE_NOT_BANK_0;
+        sound_stream_fade(SOUND_FADE_BGM_OUT, 1);
         ADXT_Stop(sound_streams->voice);
         fade_begin(SCREEN_FADE_OUT, 0x1e, interview_disp_event_manager);
         return;
@@ -92378,8 +92378,8 @@ void interview_begin_fade_out(void) {
 
     if (interview_class == 3 || (interview_flags & 0x20000000)) {
         interview_flags |= 0x10000000;
-        sound_fade_flags |= 0xac;
-        sound_stream_fade(0xc, 0x1d);
+        sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT | SOUND_FADE_NOT_BANK_0;
+        sound_stream_fade(SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT, 0x1d);
         fade_begin(SCREEN_FADE_OUT, 0x1e, interview_disp_event_manager);
         return;
     }
@@ -92401,8 +92401,8 @@ void interview_begin_fade_out(void) {
         return;
     }
     interview_flags |= 0x10000000;
-    sound_fade_flags |= 0x2c;
-    sound_stream_fade(0xc, 0x1d);
+    sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT;
+    sound_stream_fade(SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT, 0x1d);
     fade_begin(SCREEN_FADE_OUT, 0x1e, interview_disp_event_manager);
     interview_prize_message_started = 0;
 }
@@ -92782,15 +92782,15 @@ void interview_update_state(void) {
     if (interview_state == 7) {
         interview_end_timer = 0;
         interview_state = 8;
-        sound_fade_flags |= 0x2C;
-        sound_stream_fade(12, 100);
+        sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT;
+        sound_stream_fade(SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT, 100);
     }
     if (interview_end_timer == iv_time(&interview_timeline.ending_frame)) {
         interview_state = 9;
         subtitle_clear();
         sound_bgm_play(sound_streams->bgm, (u32)19);
         interview_bgm_volume = -75;
-        sound_fade_flags &= ~4;
+        sound_fade_flags &= ~SOUND_FADE_BGM_OUT;
         ADXT_SetOutVol(sound_streams->bgm, -75);
         interview_start_camera(&interview_script_work);
         bg_win_gx_hide_podium_spot();
@@ -92798,7 +92798,7 @@ void interview_update_state(void) {
     limit = iv_time(&interview_timeline.thanks_frame);
     if (interview_end_timer == limit + 40 && interview_class != 3) {
         interview_voice_volume = -999;
-        sound_fade_flags &= ~0x20;
+        sound_fade_flags &= ~SOUND_FADE_EFFECTS_OUT;
         ADXT_SetOutVol(sound_streams->voice, -999);
         sound_send_system_command(VERSION_SELECT(3, 1, 3), 0xA0100000, 127);
         sound_se_play(SE_UNLOCK_NOTICE_1);
@@ -93162,7 +93162,7 @@ void interview_init_scene(TaskManager *calc_event_manager, TaskManager *disp_eve
         sound_streams->voice = ADXT_Create(2, sound_streams->voice_work, 0x4A248);
     }
     ADXT_AttachAHX(sound_streams->voice, sound_streams->ahx_work, 0x3000);
-    sound_fade_flags &= 0xFFFFFFD3;
+    sound_fade_flags &= ~(SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT);
     sound_bgm_play(sound_streams->bgm, (u32)0x12);
     ADXT_SetOutVol(sound_streams->bgm, interview_bgm_volume);
     ADXT_SetOutVol(sound_streams->voice, interview_voice_volume);
@@ -94702,7 +94702,7 @@ void interview_start_question_talk(InterviewWork *entry) {
     }
     rob_start_talk(interview_robs[1], buf);
     interview_voice_volume = -0x14;
-    sound_fade_flags &= ~0x2c;
+    sound_fade_flags &= ~(SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT);
     ADXT_SetOutVol(sound_streams->voice, -0x14);
 }
 
@@ -94738,7 +94738,7 @@ void interview_start_answer_talk(InterviewWork *interview) {
         break;
     }
     interview_voice_volume = interview_pilot_voice_volumes[pilot];
-    sound_fade_flags &= ~0x2C;
+    sound_fade_flags &= ~(SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT);
     ADXT_SetOutVol(sound_streams->voice, interview_pilot_voice_volumes[pilot]);
 }
 
@@ -94776,7 +94776,7 @@ void interview_start_reply_talk(InterviewWork *object) {
     }
     interview_flags = flags;
     interview_voice_volume = -20;
-    sound_fade_flags &= -0x2d;
+    sound_fade_flags &= ~(SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT);
     ADXT_SetOutVol(sound_streams->voice, -20);
 }
 

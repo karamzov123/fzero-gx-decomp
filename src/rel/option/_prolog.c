@@ -1086,7 +1086,7 @@ void option_menu_main(void) {
             system_cursor.selected = option_step_selection(system_cursor.selected, 0, VERSION_SELECT(2, 3, 2), -1, 0);
             if ((pad_buttons[0].pressed.buttons >> PAD_B) & 1) {
                 sound_se_play(SE_MENU_CANCEL);
-                sound_fade_flags |= 0x2C;
+                sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT;
                 system_cursor.countdown = 1;
             } else if ((pad_buttons[0].pressed.buttons >> PAD_A) & 1) {
                 sound_se_play(SE_MENU_DECIDE);
@@ -1458,7 +1458,7 @@ static inline void draw_marker(f32 ox, f32 x, f32 y) {
     packet.x = x;
     packet.y = y;
     packet.z = 0.03f;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     packet.image = BMP_COM_CURSOR;
     SprToBuf(&packet);
 }

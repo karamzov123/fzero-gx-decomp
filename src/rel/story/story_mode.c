@@ -4674,7 +4674,7 @@ void story_mode_sel_scn_main(void) {
                     story_mode_window_open_speed = -10;
                     fade_begin(SCREEN_FADE_OUT, 0x1E, story_mode_draw_event_manager);
                     sound_se_play(SE_MENU_DECIDE);
-                    sound_fade_flags |= 0x24;
+                    sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_EFFECTS_OUT;
                 }
 #if VERSION == VERSION_JPN
             }
@@ -4687,7 +4687,7 @@ void story_mode_sel_scn_main(void) {
                 fade_begin(SCREEN_FADE_OUT, 0x1E, story_mode_draw_event_manager);
                 story_mode_next_select_step = 4;
                 sound_se_play(SE_MENU_CANCEL);
-                sound_fade_flags |= 0x24;
+                sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_EFFECTS_OUT;
             }
             break;
         case 2:
@@ -4709,7 +4709,7 @@ void story_mode_sel_scn_main(void) {
                 fade_begin(SCREEN_FADE_OUT, 0x1E, story_mode_draw_event_manager);
                 sound_se_play(SE_MENU_DECIDE);
                 story_mode_frame_count = 0;
-                sound_fade_flags |= 0x24;
+                sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_EFFECTS_OUT;
 #if VERSION == VERSION_JPN
             }
             if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_B)) {
@@ -4915,7 +4915,7 @@ void story_mode_car_setting_init(void) {
 
 /* fzgx:begin story_mode_car_setting_main */
 void story_mode_car_setting_main(void) {
-    race_select.flags = 0x2000000;
+    race_select.flags = SELECT_FOR_STORY;
     story_mode_progress->return_submode = SMD_STORY_RACE_START;
     mode_next = MD_SEL;
 }

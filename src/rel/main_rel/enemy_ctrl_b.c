@@ -279,7 +279,7 @@ void hud_draw_screen(void) {
     if ((hud_flags[0] >> 31) && camera_is_free_active() == 0 && game_race_state.player_count < 2) {
         u8 face_count = face_get_entry_count();
 
-        if ((race_select.flags & 0x40000000) == 0) {
+        if ((race_select.flags & SELECT_AX) == 0) {
             HudRankFaceEntry layout[6] = {{24, 24, 72.0f, 18, 24},   {24, 102, 64.0f, 18, 102},
                                           {24, 172, 64.0f, 18, 172}, {24, 242, 56.0f, 20, 242},
                                           {24, 304, 56.0f, 20, 304}, {24, 366, 56.0f, 20, 366}};
@@ -300,7 +300,7 @@ void hud_draw_screen(void) {
         sprite_set_wide_anchor(0x140);
     }
 
-    if (race_select.flags & 0x40000000) {
+    if (race_select.flags & SELECT_AX) {
         s32 v;
         s32 t;
         s32 q;
@@ -328,10 +328,10 @@ void hud_draw_view(void) {
     }
 
     if (bitmap_is_loaded(IMAGE_GROUP_RAC) != 0) {
-        if (race_select.flags & 0x40000000) {
+        if (race_select.flags & SELECT_AX) {
             hud_draw_view_ac();
         } else if (camera_get_view_count() == 1) {
-            if (!(race_select.flags & 0x40000000)) {
+            if (!(race_select.flags & SELECT_AX)) {
                 hud_draw_view_1p();
             } else {
                 hud_draw_view_ac();
@@ -1933,7 +1933,7 @@ void hud_draw_player_number(s32 car_index, s32 x, s32 y) {
     packet.x = number_x;
     packet.y = number_y;
     packet.z = 20.0f;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     SprToBuf(&packet);
 }
 /* fzgx:end hud_draw_player_number */

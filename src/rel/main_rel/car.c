@@ -2205,7 +2205,7 @@ void car_init_emblem_projection(TaskManager *manager, u8 index, Car *car, EmbPro
     u8 ok;
 
     record = NULL;
-    if (race_select.flags & 0x40000000) {
+    if (race_select.flags & SELECT_AX) {
         port = car_get_own_player_index();
         if (index != port) {
             return;

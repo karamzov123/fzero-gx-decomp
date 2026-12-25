@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
@@ -2266,7 +2267,7 @@ void PhysObjPostDisp(void *context) {
         }
         packet.color = (GXColor){0, 0, 0, 0};
         packet.alpha = 0.5f;
-        packet.flags = 10;
+        packet.flags = SPRITE_CENTER;
         sprite_draw_pixels_now(&packet, phys_shadow.block.view.format,
                    phys_shadow.block.view.texture_width, phys_shadow.block.view.texture_height,
                    phys_shadow.block.view.image);

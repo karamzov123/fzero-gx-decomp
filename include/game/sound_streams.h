@@ -19,6 +19,15 @@ typedef struct SoundStreams {
 } SoundStreams;
 
 extern SoundStreams *sound_streams;
+/* sound_fade_flags, and the first argument of sound_stream_fade() */
+#define SOUND_FADE_BGM_IN 0x1
+#define SOUND_FADE_VOICE_IN 0x2
+#define SOUND_FADE_BGM_OUT 0x4
+#define SOUND_FADE_VOICE_OUT 0x8
+#define SOUND_FADE_EFFECTS_OUT 0x20
+#define SOUND_FADE_VOICE_STEPS 0x40   /* sound_stream_fade() only: the voice in whole steps, down to -600 */
+#define SOUND_FADE_NOT_BANK_0 0x80    /* the effects of bank 0 stay */
+
 extern u32 sound_fade_flags; /* sound.c: stop and fade request bits, cleared as they are handled */
 
 #endif

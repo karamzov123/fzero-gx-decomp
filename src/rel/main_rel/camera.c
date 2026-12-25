@@ -1,3 +1,4 @@
+#include "game/sound_streams.h"
 #include "game/sound_id.h"
 #include "game/main_rel/car_flags.h"
 #include "game/course_id.h"
@@ -1241,7 +1242,7 @@ void camera_update_car_sounds(void) {
 
     car_count = car_get_count();
     camera_index = camera_manager->current_view;
-    if (!(camera_manager != 0 && car_count != 0 && (sound_fade_flags & 0x20) == 0
+    if (!(camera_manager != 0 && car_count != 0 && (sound_fade_flags & SOUND_FADE_EFFECTS_OUT) == 0
         && game_is_sound_enabled() != 0 && fade_is_active() == 0 && sound_car_sounds_enabled != 0
         && sound_scene_is_active != 0)) {
         return;

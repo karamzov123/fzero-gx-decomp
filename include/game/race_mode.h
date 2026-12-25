@@ -12,7 +12,12 @@ enum {
     RACE_MODE_NO_RECORD = 6, /* demos, replays, practice with a lap count, a time attack that no longer counts */
 };
 
-/* RaceSelect.mode only: the F-Zero AX menu. */
+/* RaceSelect.mode only: the rest of the mode screen, and the F-Zero AX menu. */
+#define SELECT_MODE_STORY 4
+#define SELECT_MODE_CUSTOMIZE 5
+#define SELECT_MODE_OPTION 6
+#define SELECT_MODE_REPLAY 7
+#define SELECT_MODE_PROFILE 8
 #define SELECT_MODE_AX_RACE 9
 #define SELECT_MODE_AX_TIME_ATTACK 10
 

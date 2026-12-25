@@ -246,10 +246,10 @@ void car_map_init_sel(s16 *ids, s16 id_count, CarMapCell *table, s16 rows, s16 c
         if (!car_is_available_as_rival(table[row * cols + col].id)) {
             table[row * cols + col].flags |= CELL_LOCKED;
         }
-        if ((race_select.flags & 0x40000000) != 0 && !car_is_owned(table[row * cols + col].id)) {
+        if ((race_select.flags & SELECT_AX) != 0 && !car_is_owned(table[row * cols + col].id)) {
             table[row * cols + col].flags |= CELL_LOCKED;
         }
-        if ((race_select.flags & 0x02000000) != 0 && table[row * cols + col].id != 6 &&
+        if ((race_select.flags & SELECT_FOR_STORY) != 0 && table[row * cols + col].id != 6 &&
             (table[row * cols + col].flags & CELL_UNAVAILABLE) == 0) {
             table[row * cols + col].flags |= CELL_UNAVAILABLE;
         }

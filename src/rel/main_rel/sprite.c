@@ -2108,7 +2108,7 @@ void sprite_draw_frame(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32 
         packet.alpha = color->a / 255.0;
         packet.color = *color;
     }
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     sprite_draw_nine_slice_margins(&packet, width, height, 8.0f, 8.0f, 8.0f, 8.0f);
 }
 /* fzgx:end sprite_draw_frame */

@@ -267,7 +267,7 @@ void _prolog(void) {
 /* fzgx:begin _epilog */
 void _epilog(void) {
     screen_fade_set_alpha(0.0f);
-    sound_fade_flags &= ~0x28;
+    sound_fade_flags &= ~(SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT);
     event_set_manager(winning_calc_event_manager);
     event_exit();
     event_set_manager(winning_disp_event_manager);
@@ -590,7 +590,7 @@ void winning_menu_exit(void) {
 void winning_go_next(void) {
     GamePlayer result;
 
-    sound_fade_flags &= ~0x28;
+    sound_fade_flags &= ~(SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT);
     if (!(winning_flags & 0x20000000)) {
         if (winning_flags & 0x80) {
             mode_next = winning_result->next_game_mode;
@@ -655,8 +655,8 @@ void winning_begin_exit(void) {
                 winning_exit_delay = (s16)time;
                 winning_flags |= 0x10000000;
             }
-            sound_fade_flags |= 0xAC;
-            sound_stream_fade(12, time);
+            sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT | SOUND_FADE_NOT_BANK_0;
+            sound_stream_fade(SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT, time);
             fade_begin(SCREEN_FADE_OUT, time, winning_disp_event_manager);
         } else {
             if (winning_prize_message_started == 0) {
@@ -669,8 +669,8 @@ void winning_begin_exit(void) {
                     winning_flags |= 0x10000000;
                 }
                 winning_flags |= 0x10000000;
-                sound_fade_flags |= 0xAC;
-                sound_stream_fade(12, time);
+                sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT | SOUND_FADE_NOT_BANK_0;
+                sound_stream_fade(SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT, time);
                 fade_begin(SCREEN_FADE_OUT, time, winning_disp_event_manager);
                 winning_prize_message_started = 0;
             }
@@ -798,8 +798,8 @@ void winning_run_update(void) {
         }
         if (winning_frame == 2280) {
             fade_begin(SCREEN_FADE_OUT, 120, winning_disp_event_manager);
-            sound_fade_flags |= 0xAC;
-            sound_stream_fade(12, 120);
+            sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT | SOUND_FADE_NOT_BANK_0;
+            sound_stream_fade(SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT, 120);
         }
         if (winning_frame == 2400) {
             winning_go_next();

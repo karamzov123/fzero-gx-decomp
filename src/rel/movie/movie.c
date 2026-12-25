@@ -1223,8 +1223,8 @@ void movie_mpeg_play_main(void *context) {
     if (sBgmMode != 0 && (!sBgmSync || sPlayer->interface->get_stat(sPlayer) == 2)) {
         if (sBgmMode == 2) {
             if (sFrame.movie_frame_number >= movie_mwPlyGetMaxFrameCount_func(sPlayer) - sBgmWait / 2) {
-                sound_fade_flags |= 1;
-                sound_stream_fade(1, sBgmFade);
+                sound_fade_flags |= SOUND_FADE_BGM_IN;
+                sound_stream_fade(SOUND_FADE_BGM_IN, sBgmFade);
                 sound_bgm_play(sound_streams->bgm, (u8)sBgmId);
                 sBgmMode = 0;
             }
@@ -1233,13 +1233,13 @@ void movie_mpeg_play_main(void *context) {
         } else if (sBgmWait == 0) {
             switch (sBgmMode) {
             case 1:
-                sound_fade_flags |= 1;
-                sound_stream_fade(1, sBgmFade);
+                sound_fade_flags |= SOUND_FADE_BGM_IN;
+                sound_stream_fade(SOUND_FADE_BGM_IN, sBgmFade);
                 sound_bgm_play(sound_streams->bgm, (u8)sBgmId);
                 break;
             case 3:
-                sound_fade_flags |= 4;
-                sound_stream_fade(4, sBgmFade);
+                sound_fade_flags |= SOUND_FADE_BGM_OUT;
+                sound_stream_fade(SOUND_FADE_BGM_OUT, sBgmFade);
                 break;
             case 4:
                 ADXT_Pause(sound_streams->bgm, 0);
