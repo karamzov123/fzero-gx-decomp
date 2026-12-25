@@ -316,7 +316,7 @@ void EmbProjectionDummyObjPutMain(EmbProjection *projection) {
     if (emb_projection_draw_disabled != 0) {
         return;
     }
-    if ((projection->flags & 0x40000000) != 0) {
+    if ((projection->flags & PROJECTION_OWN_VIEW) != 0) {
         car = projection->car;
         status = camera_get_current_view_kind();
         state = camera_get_mode();
@@ -346,7 +346,7 @@ void EmbProjectionDummyObjPutMain(EmbProjection *projection) {
             }
         }
     } else {
-        if (!((projection->flags & 0x80000000) == 0)) {
+        if (!((projection->flags & PROJECTION_NOT_DRAWN) == 0)) {
             ok = 0;
         } else {
 allowed:

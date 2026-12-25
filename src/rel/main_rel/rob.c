@@ -1009,7 +1009,7 @@ void rob_preload(s32 chara_id, u32 lod_mask, u32 color_mask) {
     rob_preload_models(chara_id, lod_mask, color_mask);
     rob_preload_skeletons(chara_id, lod_mask);
 
-    if (mode_current == MD_WINNING && lod_mask == 0x10000000) {
+    if (mode_current == MD_WINNING && lod_mask == ROB_LOD_MASK(3)) {
         sprintf(buf, "%s_win.mta", name);
         rob_preload_motion_file(buf);
     } else {
@@ -1309,10 +1309,10 @@ void rob_load(Rob *rob, s32 chara_id, u32 lod_mask, u32 color_mask) {
 
     name = rob_chara_file_names[chara_id];
     if (lod_mask == 0) {
-        lod_mask = 0x80000000;
+        lod_mask = ROB_LOD_MASK(0);
     }
     if (color_mask == 0) {
-        color_mask = 0x80000000;
+        color_mask = ROB_COLOR_MASK(0);
     }
     rob->archives[0] = -1;
     rob->archives[1] = -1;
@@ -1350,7 +1350,7 @@ void rob_load(Rob *rob, s32 chara_id, u32 lod_mask, u32 color_mask) {
         if (rob->archives[i] == -1) {
             continue;
         }
-        if (color_mask == 0x80000000 || color_mask == 0x40000000 || color_mask == 0x20000000 || color_mask == 0x10000000) {
+        if (color_mask == ROB_COLOR_MASK(0) || color_mask == ROB_COLOR_MASK(1) || color_mask == ROB_COLOR_MASK(2) || color_mask == ROB_COLOR_MASK(3)) {
             archive_set_enabled(1);
             ArchiveSetCurrent(rob->archives[i]);
             archive_change_dir("chara");
@@ -3417,8 +3417,8 @@ void rob_load_or_preload_models(Rob *rob, s32 idx, u32 lod_mask, u32 color_mask,
                 continue;
             }
             if (is_preload == 0 && rob->archives[i] != -1 &&
-                (color_mask == 0x80000000 || color_mask == 0x40000000 || color_mask == 0x20000000 ||
-                 color_mask == 0x10000000)) {
+                (color_mask == ROB_COLOR_MASK(0) || color_mask == ROB_COLOR_MASK(1) || color_mask == ROB_COLOR_MASK(2) ||
+                 color_mask == ROB_COLOR_MASK(3))) {
                 sprintf(buf, "%s%s%s.tpl", name, sTexLodSuffixes[i], sColorSuffixes[0]);
             } else {
                 sprintf(buf, "%s%s%s.tpl", name, sTexLodSuffixes[i], sColorSuffixes[j]);

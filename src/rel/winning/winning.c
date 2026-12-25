@@ -1523,16 +1523,16 @@ void winning_preload_other_robs(void) {
         switch (sels_get_partner_num(c)) {
         case 2:
             winning_other_robs_have_trio = 1;
-            rob_preload(c, 0x10000000, 0x80000000);
-            rob_preload(sels_get_partner_chara_id(c, 0), 0x10000000, 0x80000000);
-            rob_preload(sels_get_partner_chara_id(c, 1), 0x10000000, 0x80000000);
+            rob_preload(c, ROB_LOD_MASK(3), ROB_COLOR_MASK(0));
+            rob_preload(sels_get_partner_chara_id(c, 0), ROB_LOD_MASK(3), ROB_COLOR_MASK(0));
+            rob_preload(sels_get_partner_chara_id(c, 1), ROB_LOD_MASK(3), ROB_COLOR_MASK(0));
             break;
         case 1:
-            rob_preload(c, 0x10000000, 0x80000000);
-            rob_preload(sels_get_partner_chara_id(c, 0), 0x10000000, 0x80000000);
+            rob_preload(c, ROB_LOD_MASK(3), ROB_COLOR_MASK(0));
+            rob_preload(sels_get_partner_chara_id(c, 0), ROB_LOD_MASK(3), ROB_COLOR_MASK(0));
             break;
         case 0:
-            rob_preload(c, 0x10000000, 0x80000000);
+            rob_preload(c, ROB_LOD_MASK(3), ROB_COLOR_MASK(0));
             break;
         }
     }
@@ -1592,7 +1592,7 @@ static inline void winning_rob_create(s16 id) {
 
     winning_other_robs[winning_other_rob_index] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Rob), "winning.c", 0x993);
     rob = winning_other_robs[winning_other_rob_index];
-    rob_load_without_arc(rob, id, 0x10000000, 0x80000000);
+    rob_load_without_arc(rob, id, ROB_LOD_MASK(3), ROB_COLOR_MASK(0));
     rob_set_motion_by_name(rob, &rob->slots[ROB_BODY], "WIN_WAIT");
     rob->flags |= ROB_STOPPED | ROB_HIDDEN;
     rob->winner = winning_other_rob_place;
@@ -1777,7 +1777,7 @@ void winning_run_load_cars(void) {
             entry->color_mask = 0x10;
             break;
         }
-        entry->lod_mask = 2;
+        entry->lod_mask = 1 << CARLOD_MHI;
         if (entry->car >= 41) {
             machine = racers[slot].machine;
             if (machine != NULL && (machine->flags & 0x80000000)) {

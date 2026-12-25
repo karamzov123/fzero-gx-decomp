@@ -144,7 +144,7 @@ s16 sel_config_car_lod = 1;
 s16 sel_custom_car_lod = 1;
 s16 sel_car_lod = 1;
 s16 sel_car_color = 4;
-u32 sel_rob_lod_mask = 0x40000000;
+u32 sel_rob_lod_mask = ROB_LOD_MASK(1);
 
 /* button sequences: {kind, 0, buttons, frames} steps, ended by -1 */
 u8 sel_record_cmd_code_ruby_cup[48] = {
@@ -620,7 +620,7 @@ void _prolog(void) {
         race_select.cup = 1;
         race_select.index_in_cup = 0;
         sound_counter_set(50, player);
-        sel_rob_lod_mask = 0x80000000;
+        sel_rob_lod_mask = ROB_LOD_MASK(0);
         mode_next_submode = SMD_SEL_CONFIG;
     }
     sels_save_screen_change_time();
@@ -2622,7 +2622,7 @@ void sel_config_init(void) {
     desc->rob_views = sel_rob_views;
     desc->disp_level = 8;
     desc->rob_level = 8;
-    desc->rob_color_mask = 0xF0000000;
+    desc->rob_color_mask = ROB_ALL_COLORS;
     desc->use_rob_arc = 1;
     desc->unread_one_word = 1;
     sels_init_machine_config(desc, sel_main_event_manager, sel_draw_event_manager,

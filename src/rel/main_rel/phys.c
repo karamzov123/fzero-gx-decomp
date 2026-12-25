@@ -452,7 +452,7 @@ void phys_draw_obj(PhysObj *obj) {
     if ((obj->flags & PHYS_OBEY_BG_OP) != 0) {
         placed_objects = stcoli_data->objects;
         placed = &placed_objects[obj->placed_object_index];
-        placed->flags &= 0x7FFFFFFF;
+        placed->flags &= ~OBJECT_HIDDEN;
         alpha = phys_get_obj_alpha(obj);
         placed->transparency = 1.0f - alpha;
         mathutil_mtxA_from_mtx(obj->mtx);
@@ -463,17 +463,17 @@ void phys_draw_obj(PhysObj *obj) {
         }
         mathutil_mtxA_to_mtx(mtx.m);
         background_draw_object_range(stcoli_data->objects, obj->placed_object_index, obj->placed_object_index, mtx.m);
-        placed->flags |= 0x80000000;
+        placed->flags |= OBJECT_HIDDEN;
         for (i = 0; i < 4; i++) {
             if (obj->extra_placed_object_indices[i] != -1) {
                 placed = &stcoli_data->objects[obj->extra_placed_object_indices[i]];
-                placed->flags &= 0x7FFFFFFF;
+                placed->flags &= ~OBJECT_HIDDEN;
                 alpha = phys_get_obj_alpha(obj);
                 placed->transparency = 1.0f - alpha;
                 mathutil_mtxA_from_mtx(obj->mtx);
                 mathutil_mtxA_to_mtx(mtx.m);
                 background_draw_object_range(stcoli_data->objects, obj->extra_placed_object_indices[i], obj->extra_placed_object_indices[i], mtx.m);
-                placed->flags |= 0x80000000;
+                placed->flags |= OBJECT_HIDDEN;
             }
         }
     } else {

@@ -2021,7 +2021,7 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
             car->engine_speed = 0.0f;
     }
     status_word = car->flags;
-    if (status_word & 0x8000) {
+    if (status_word & BODY_START_HOLD) {
         car->engine_speed = 0.014f * car->start_charge;
         car->thrust_cut_frames = 0;
         car->thrust_cut_timer = 0;
@@ -2031,7 +2031,7 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
     if ((s8)(u8)car->port != -1) {
         boost_pressed = (status_word >> 6) & 1;
         if (car->boost_lock_timer) {
-            car->flags = status_word & ~0x40;
+            car->flags = status_word & ~BODY_BOOST_PRESSED;
             car->boost_lock_timer--;
         }
         if (boost_pressed != 0) {
@@ -2042,7 +2042,7 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
         }
     }
     status_word = car->flags;
-    if (status_word & 0x400000) {
+    if (status_word & BODY_ON_BOOST_PLATE) {
         boost_ratio = 1.0f - (car->boost_thrust / (9.0f * car->boost_power));
         boost_frames = 0.5f * (60.0f * car->boost_duration);
         car_phys_reward_boost(car);
@@ -2057,9 +2057,9 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
         if (car->dash_plate_count < 100)
             car->dash_plate_count++;
     } else if (car->boost_timer) {
-        car->flags = status_word & ~0x40;
+        car->flags = status_word & ~BODY_BOOST_PRESSED;
         car->flags |= BODY_BOOSTING;
-    } else if ((status_word & 0x40) && car->energy > 1.0f && accel > 0.0f) {
+    } else if ((status_word & BODY_BOOST_PRESSED) && car->energy > 1.0f && accel > 0.0f) {
         boost_ratio = 1.0f - (car->boost_thrust / (9.0f * car->boost_power));
         car_phys_reward_boost(car);
         boost_frames = 60.0f * car->boost_duration;
@@ -2128,7 +2128,7 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
             response = zero;
         response *= 4.0f * (car->accel_power * (0.6f + car->accel_power));
         status_word = car->flags;
-        if (status_word & 0x400040)
+        if (status_word & (BODY_ON_BOOST_PLATE | BODY_BOOST_PRESSED))
             response = 0.0f;
         else if (status_word & 0x20) {
             if (mass > 1000.0f)

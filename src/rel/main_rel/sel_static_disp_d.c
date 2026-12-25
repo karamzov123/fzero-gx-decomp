@@ -1,3 +1,4 @@
+#include "game/machine_kinds.h"
 #include "game/load_command.h"
 #include "game/main_rel/car_flags.h"
 #include "game/rand.h"
@@ -1259,17 +1260,17 @@ char *parts_get_car_name(s16 body, s16 cockpit, s16 booster, char *out, s16 lang
         }
         suffix = NULL;
         flags = parts_get_flags(booster);
-        if (flags & 8) {
+        if (flags & PART_NAME_BODY_SECOND) {
             parts_get_second_name(body, name0, language);
         } else {
             parts_get_name(body, name0, language);
         }
-        if (flags & 4) {
+        if (flags & PART_NAME_BOOSTER_SECOND) {
             parts_get_second_name(booster, name2, language);
         } else {
             parts_get_name(booster, name2, language);
         }
-        if (flags & 0x10) {
+        if (flags & PART_NAME_COCKPIT_SECOND) {
             parts_get_second_name(cockpit, name1, language);
         } else {
             parts_get_name(cockpit, name1, language);
@@ -1287,11 +1288,11 @@ char *parts_get_car_name(s16 body, s16 cockpit, s16 booster, char *out, s16 lang
         }
         first = body_words[0];
         second = cockpit_words[1];
-        if (flags & 1) {
+        if (flags & PART_NAME_COCKPIT_FIRST) {
             first = cockpit_words[0];
             second = body_words[1];
         }
-        if (flags & 2) {
+        if (flags & PART_NAME_THIRD_WORD) {
             suffix = parts_get_name_third_word(booster, name2, language);
         }
         sprintf(out, "%s %s%s", first, second, suffix);

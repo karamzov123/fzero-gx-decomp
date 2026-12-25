@@ -1,3 +1,4 @@
+#include "game/screen_effect_mode.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
@@ -69,7 +70,7 @@ void bg_san_load(void) {
     ScreenCaptureRect capture = {0, 0, 640, 300, 0, 0, 1};
     u32 result;
 
-    result = ScrefcSetMode(0x1d, &capture, 0);
+    result = ScrefcSetMode(SCREEN_EFFECT_DISTORT, &capture, 0);
     screen_effect_set_image(result, 0, boot_picture_image_ptr);
 }
 

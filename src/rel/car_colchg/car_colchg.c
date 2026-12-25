@@ -724,7 +724,7 @@ void colchg_load_cars(void) {
 
     for (i = 0; i < 0x29; i++) {
         car_init_load_entry(i, &entries[i]);
-        entries[i].lod_mask = 1;
+        entries[i].lod_mask = 1 << CARLOD_HI;
         entries[i].index = i;
     }
     car_load_array(colchg_cars, entries, 0x29);

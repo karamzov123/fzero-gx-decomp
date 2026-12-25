@@ -59,6 +59,11 @@ typedef struct RobSpeech {
 } RobSpeech;
 CHECK_SIZE(RobSpeech, 0x30);
 
+/* Rob.lod_mask and Rob.color_mask: which levels of detail and colors are loaded, the best level first */
+#define ROB_LOD_MASK(lod) (0x80000000 >> (lod))
+#define ROB_COLOR_MASK(color) (0x80000000 >> (color))
+#define ROB_ALL_COLORS 0xF0000000
+
 /* Rob.flags */
 #define ROB_CLOSEUP 0x8000000  /* the message board fills the view: drawn at once */
 #define ROB_TURN_MODEL 0x10000000  /* its position and turn go into the skeleton */

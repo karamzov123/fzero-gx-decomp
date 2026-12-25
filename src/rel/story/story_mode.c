@@ -4823,7 +4823,7 @@ void story_mode_mission_init(void) {
     sels_init_mini_stage(story_mode_draw_event_manager, &story_mode_mini_stage, 7, (u8 *)&story_mode_chapter->course);
     fade_begin(SCREEN_FADE_IN, 0x1E, story_mode_draw_event_manager);
     load_entry.car = story_mode_progress->car;
-    load_entry.lod_mask = 2;
+    load_entry.lod_mask = 1 << CARLOD_MHI;
     load_entry.color_mask = 0x10;
     bitmap_preload(IMAGE_GROUP_CARNAME_BFALCON);
     av_file_change_dir("vehicle");

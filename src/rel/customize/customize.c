@@ -1,3 +1,4 @@
+#include "game/machine_kinds.h"
 #include "game/load_command.h"
 #include "game/sound_id.h"
 #include "game/sprite_flags.h"
@@ -1624,20 +1625,20 @@ void customize_memcard_save_init(void) {
     custom_memcard_init(customize_calc_event_manager, customize_disp_event_manager);
     flags = customize_state.flags;
     customize_next_submode = -1;
-    if ((flags & 0x40000000) && customize_disp_event_id == -1) {
+    if ((flags & CUSTOMIZE_KEEPS_PARTS_CUST) && customize_disp_event_id == -1) {
         customize_load_parts_cust_data();
         customize_disp_event_id = event_set("CD_PartsSelDisp", CD_PartsSelDisp, 0, 8);
-    } else if ((flags & 0x20000000) && customize_disp_event_id == -1) {
+    } else if ((flags & CUSTOMIZE_KEEPS_COLCH_MENU) && customize_disp_event_id == -1) {
         customize_load_selected_machine();
         customize_disp_event_id = event_set("CD_ColChgDisp", CD_ColChgDisp, 0, 8);
-    } else if ((flags & 0x10000000) && customize_disp_event_id == -1) {
+    } else if ((flags & CUSTOMIZE_KEEPS_FZCAR_SEL) && customize_disp_event_id == -1) {
         customize_load_fzcar_sel_data();
         customize_disp_event_id = event_set("CD_FZCarSelDisp", CD_FZCarSelDisp, 0, 8);
-    } else if ((flags & 0x08000000) && customize_disp_event_id == -1) {
-    } else if ((flags & 0x04000000) && customize_disp_event_id == -1) {
+    } else if ((flags & CUSTOMIZE_KEEPS_PASTE) && customize_disp_event_id == -1) {
+    } else if ((flags & CUSTOMIZE_KEEPS_GARAGE) && customize_disp_event_id == -1) {
         customize_load_garage_machines();
         customize_disp_event_id = event_set("CD_SaveNoSel", CD_SaveNoSel, 0, 8);
-    } else if ((flags & 0x01000000) && customize_disp_event_id == -1) {
+    } else if ((flags & CUSTOMIZE_KEEPS_SHOP) && customize_disp_event_id == -1) {
         bitmap_load(IMAGE_GROUP_SHOP);
         customize_disp_event_id = event_set("CD_ShopTopDisp", CD_ShopTopDisp, 0, 8);
     }
@@ -1992,7 +1993,7 @@ s32 customize_update_fzcar_sel(void) {
     dx = 0;
     found = 0;
     for (i = 0; i < 41; i++) {
-        if ((car_get_kind_flags(i) & 0x10000000) && game_progress_is_car_owned(i)) {
+        if ((car_get_kind_flags(i) & CAR_KIND_AX) && game_progress_is_car_owned(i)) {
             found = 1;
             break;
         }
@@ -2165,13 +2166,21 @@ void customize_load_garage_machines(void) {
 
     for (j = 0; j < 4; j++) {
         s32 car_bitmaps[41] = {
-            0x4a, 0x54, 0x38, 0x3e, 0x37, 0x55, 0x30, 0x35, 0x3a, 0x40, 0x44, 0x50, 0x33, 0x2e,
-            0x31, 0x4f, 0x39, 0x3d, 0x4c, 0x3f, 0x48, 0x52, 0x45, 0x53, 0x3c, 0x56, 0x43, 0x42,
-            0x32, 0x2f, 0x34, 0x36, 0x4d, 0x46, 0x41, 0x51, 0x4e, 0x47, 0x3b, 0x4b, 0x49,
+            IMAGE_GROUP_CARNAME_RGAZE, IMAGE_GROUP_CARNAME_WCAT, IMAGE_GROUP_CARNAME_GFOX, IMAGE_GROUP_CARNAME_ITIGER,
+            IMAGE_GROUP_CARNAME_FSTING, IMAGE_GROUP_CARNAME_WGOOSE, IMAGE_GROUP_CARNAME_BFALCON, IMAGE_GROUP_CARNAME_DCLAW,
+            IMAGE_GROUP_CARNAME_GSTAR, IMAGE_GROUP_CARNAME_LWY, IMAGE_GROUP_CARNAME_MWOLF, IMAGE_GROUP_CARNAME_SPIRA,
+            IMAGE_GROUP_CARNAME_DANC, IMAGE_GROUP_CARNAME_AROBIN, IMAGE_GROUP_CARNAME_BFANG, IMAGE_GROUP_CARNAME_SPHAN,
+            IMAGE_GROUP_CARNAME_GPAN, IMAGE_GROUP_CARNAME_HSPEED, IMAGE_GROUP_CARNAME_SANG, IMAGE_GROUP_CARNAME_KMETE,
+            IMAGE_GROUP_CARNAME_QMETE, IMAGE_GROUP_CARNAME_TNORI, IMAGE_GROUP_CARNAME_NTHUN, IMAGE_GROUP_CARNAME_WBOAR,
+            IMAGE_GROUP_CARNAME_HHAWK, IMAGE_GROUP_CARNAME_WWASP, IMAGE_GROUP_CARNAME_MTY, IMAGE_GROUP_CARNAME_MHURR,
+            IMAGE_GROUP_CARNAME_CBEAR, IMAGE_GROUP_CARNAME_BBULL, IMAGE_GROUP_CARNAME_DARKS, IMAGE_GROUP_CARNAME_FATS,
+            IMAGE_GROUP_CARNAME_SCARP, IMAGE_GROUP_CARNAME_PINKS, IMAGE_GROUP_CARNAME_MGULL, IMAGE_GROUP_CARNAME_SRAT,
+            IMAGE_GROUP_CARNAME_SMOON, IMAGE_GROUP_CARNAME_PRABBIT, IMAGE_GROUP_CARNAME_GTAXI, IMAGE_GROUP_CARNAME_RROCK,
+            IMAGE_GROUP_CARNAME_RAINP,
         };
         MachineRecord *m = &customize_garage[j];
         u32 flags = m->flags;
-        if ((flags & 0x80000000) != 0 && (flags & 0x40000000) == 0) {
+        if ((flags & MACHINE_IN_USE) != 0 && (flags & MACHINE_FROM_PARTS) == 0) {
             if (customize_car_bitmaps_loaded[m->car] == 0) {
                 bitmap_load(car_bitmaps[m->car]);
                 customize_car_bitmaps_loaded[m->car] = 1;
@@ -2186,10 +2195,10 @@ void customize_load_garage_machines(void) {
         Car *entry = &customize_garage_car_models[i];
         CarPart *src = customize_garage_part_models[i];
         u8 machine = m->entrant.car;
-        dst->flags = 0x80000000;
+        dst->flags = PROJECTION_NOT_DRAWN;
         if (m->entrant.emblem_count == 0) continue;
-        if ((m->flags & 0x80000000) == 0) continue;
-        if ((m->flags & 0x40000000) != 0) {
+        if ((m->flags & MACHINE_IN_USE) == 0) continue;
+        if ((m->flags & MACHINE_FROM_PARTS) != 0) {
             m->entrant.part_count = 3;
             entry->flags = CAR_FLAG_CUSTOM;
             entry->parts = src;
@@ -2208,9 +2217,9 @@ void customize_load_garage_machines(void) {
             dst->draw = emb_projection_draw_part_placed;
             dst->can_draw = emb_projection_can_draw_model;
             dst->should_skip = 0;
-            dst->flags = 0x20000000;
+            dst->flags = PROJECTION_ALWAYS;
             emb_projection_setup_machine(m, dst);
-            if ((m->flags & 0x40000000) != 0) {
+            if ((m->flags & MACHINE_FROM_PARTS) != 0) {
                 entry->flags &= ~CAR_FLAG_CUSTOM;
                 entry->parts = 0;
             } else m->entrant.car = machine;
@@ -2495,9 +2504,17 @@ void customize_free_garage_machines(void) {
     for (i = 0; i < 4; i++) customize_free_garage_machine(i);
     {
         s32 car_bitmaps[41] = {
-            0x4a, 0x54, 0x38, 0x3e, 0x37, 0x55, 0x30, 0x35, 0x3a, 0x40, 0x44, 0x50, 0x33, 0x2e,
-            0x31, 0x4f, 0x39, 0x3d, 0x4c, 0x3f, 0x48, 0x52, 0x45, 0x53, 0x3c, 0x56, 0x43, 0x42,
-            0x32, 0x2f, 0x34, 0x36, 0x4d, 0x46, 0x41, 0x51, 0x4e, 0x47, 0x3b, 0x4b, 0x49,
+            IMAGE_GROUP_CARNAME_RGAZE, IMAGE_GROUP_CARNAME_WCAT, IMAGE_GROUP_CARNAME_GFOX, IMAGE_GROUP_CARNAME_ITIGER,
+            IMAGE_GROUP_CARNAME_FSTING, IMAGE_GROUP_CARNAME_WGOOSE, IMAGE_GROUP_CARNAME_BFALCON, IMAGE_GROUP_CARNAME_DCLAW,
+            IMAGE_GROUP_CARNAME_GSTAR, IMAGE_GROUP_CARNAME_LWY, IMAGE_GROUP_CARNAME_MWOLF, IMAGE_GROUP_CARNAME_SPIRA,
+            IMAGE_GROUP_CARNAME_DANC, IMAGE_GROUP_CARNAME_AROBIN, IMAGE_GROUP_CARNAME_BFANG, IMAGE_GROUP_CARNAME_SPHAN,
+            IMAGE_GROUP_CARNAME_GPAN, IMAGE_GROUP_CARNAME_HSPEED, IMAGE_GROUP_CARNAME_SANG, IMAGE_GROUP_CARNAME_KMETE,
+            IMAGE_GROUP_CARNAME_QMETE, IMAGE_GROUP_CARNAME_TNORI, IMAGE_GROUP_CARNAME_NTHUN, IMAGE_GROUP_CARNAME_WBOAR,
+            IMAGE_GROUP_CARNAME_HHAWK, IMAGE_GROUP_CARNAME_WWASP, IMAGE_GROUP_CARNAME_MTY, IMAGE_GROUP_CARNAME_MHURR,
+            IMAGE_GROUP_CARNAME_CBEAR, IMAGE_GROUP_CARNAME_BBULL, IMAGE_GROUP_CARNAME_DARKS, IMAGE_GROUP_CARNAME_FATS,
+            IMAGE_GROUP_CARNAME_SCARP, IMAGE_GROUP_CARNAME_PINKS, IMAGE_GROUP_CARNAME_MGULL, IMAGE_GROUP_CARNAME_SRAT,
+            IMAGE_GROUP_CARNAME_SMOON, IMAGE_GROUP_CARNAME_PRABBIT, IMAGE_GROUP_CARNAME_GTAXI, IMAGE_GROUP_CARNAME_RROCK,
+            IMAGE_GROUP_CARNAME_RAINP,
         };
 
         for (i = 0; i < 0x29U; i++) {
@@ -3272,7 +3289,7 @@ void customize_build_part_choices(s32 for_shop) {
     mem_util_set(customize_panel.choices, 0, sizeof(customize_panel.choices));
     for (i = 0; i < 75; i++) {
         if (for_shop != 0) {
-            if (game_progress_is_part_in_shop(i) != 0 && (parts_get_flags(i) & 0x40000000) == 0) {
+            if (game_progress_is_part_in_shop(i) != 0 && (parts_get_flags(i) & PART_OWNED_FROM_START) == 0) {
                 s16 row = parts_get_kind(i);
 
                 customize_panel.choices[row].items[customize_panel.choices[row].count++] = i;
@@ -3580,7 +3597,7 @@ s16 customize_update_parts_cust(void) {
                 customize_panel.parts[i].colors[j] = parts_get_default_color(customize_panel.parts[i].id, PART_COLOR_FIRST + j);
             }
         }
-        if ((customize_record_before_edit.flags & 0x80000000) && (customize_record_before_edit.flags & 0x40000000)) {
+        if ((customize_record_before_edit.flags & MACHINE_IN_USE) && (customize_record_before_edit.flags & MACHINE_FROM_PARTS)) {
             for (i = 0; i < 3; i++) {
                 if (customize_record_before_edit.parts[i].id == customize_panel.parts[i].id) {
                     mem_util_copy(customize_panel.parts[i].colors, customize_record_before_edit.parts[i].colors, sizeof(customize_panel.parts[i].colors));
@@ -3884,7 +3901,7 @@ void customize_colch_menu_init(void) {
     customize_garage_projections[i].draw = emb_projection_draw_part;
     customize_garage_projections[i].can_draw = emb_projection_can_draw_model;
     customize_garage_projections[i].should_skip = 0;
-    customize_garage_projections[i].flags = 0x20000000;
+    customize_garage_projections[i].flags = PROJECTION_ALWAYS;
     emb_projection_setup_machine(record, &customize_garage_projections[i]);
     emb_projection_enable_draw();
 }
@@ -4271,7 +4288,7 @@ s16 customize_update_car_shop_menu(void) {
     dx = 0;
     found = 0;
     for (i = 0; i < 41; i++) {
-        if ((car_get_kind_flags(i) & 0x10000000) && game_progress_is_car_owned_or_in_shop(i)) {
+        if ((car_get_kind_flags(i) & CAR_KIND_AX) && game_progress_is_car_owned_or_in_shop(i)) {
             found = 1;
             break;
         }
@@ -4323,7 +4340,7 @@ s16 customize_update_car_shop_menu(void) {
             game_progress_set_car_owned(id);
             customize_game_save_requested = 1;
             car_map_find_car(&row2, &col2, id, 0, customize_car_map_cells[0], 7, 7);
-            customize_car_map_cells[row2][col2].flags |= 0x8000000;
+            customize_car_map_cells[row2][col2].flags |= CELL_OWNED;
             sound_se_play(SE_MENU_DECIDE);
             customize_shop_purchase_done = 1;
         } else {
@@ -4443,7 +4460,7 @@ void customize_setup_emb_projection(void) {
     customize_garage_projections[idx].draw = emb_projection_draw_customize_part;
     customize_garage_projections[idx].can_draw = emb_projection_can_draw_model;
     customize_garage_projections[idx].should_skip = 0;
-    customize_garage_projections[idx].flags = 0x20000000;
+    customize_garage_projections[idx].flags = PROJECTION_ALWAYS;
     emb_projection_setup_machine(record, &customize_garage_projections[idx]);
 }
 

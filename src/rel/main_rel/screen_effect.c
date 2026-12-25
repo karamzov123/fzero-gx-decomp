@@ -1,3 +1,4 @@
+#include "game/screen_effect_mode.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/image_id.h"
 #include "game/screen_rect.h"
@@ -242,7 +243,7 @@ ScreenImageFormat screen_effect_image_formats[11] = {
     {0x6, 0x6},
     {0x1, 0x27}
 };
-ScreenEffectImages screen_effect_mode_images[38] = {
+ScreenEffectImages screen_effect_mode_images[SCREEN_EFFECT_MODES] = {
     {{0, 0, 0, 0, 0}, 0},
     {{6, 0, 0, 0, 0}, 1},
     {{6, 0, 0, 0, 0}, 1},
@@ -957,7 +958,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         draw_quad(corners, &effect->capture, &effect->copy);
         break;
 
-    case 29:
+    case SCREEN_EFFECT_DISTORT:
         gx_cache_set_tev_ind_warp(GX_TEVSTAGE0, GX_INDTEXSTAGE0, 1, 0, GX_ITM_0);
         gx_cache_set_num_tev_stages(1);
         gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
@@ -1200,7 +1201,7 @@ void screen_effect_capture(s32 after_draw) {
     if (after_draw != 0) {
         for (i = 0; i < 8U; i += 1) {
             one_shot_effect = &screen_effects[i];
-            if (one_shot_effect->mode == 0x25) {
+            if (one_shot_effect->mode == SCREEN_EFFECT_CAPTURE_ONCE) {
                 DCInvalidateRange(one_shot_effect->images[0], one_shot_effect->image_sizes[0]);
                 screen_effect_capture_image(one_shot_effect, 0U);
                 screen_effect_free(one_shot_effect);
@@ -1217,8 +1218,8 @@ void screen_effect_capture(s32 after_draw) {
                 case 0xE:
                     screen_effect_capture_image(effect, 2U);
                     break;
-                case 0x17:
-                case 0x18:
+                case SCREEN_EFFECT_GLOW:
+                case SCREEN_EFFECT_GLOW_SMALL:
                     screen_effect_capture_image(effect, 0U);
                     screen_effect_capture_image(effect, 1U);
                     break;
@@ -1230,9 +1231,9 @@ void screen_effect_capture(s32 after_draw) {
                 case 26:
                 case 27:
                 case 28:
-                case 29:
+                case SCREEN_EFFECT_DISTORT:
                 case 33:
-                case 35:
+                case SCREEN_EFFECT_DICE:
                     screen_effect_capture_image(effect, 0U);
                     break;
                 case 14:
@@ -1302,7 +1303,7 @@ u8 ScrefcSetMode(s32 mode, const ScreenCaptureRect *rect, s32 alloc_images) {
     if (sSuspended != 0) {
         return 0xFF;
     }
-    if (mode == 0 || mode >= 0x26) {
+    if (mode == 0 || mode >= SCREEN_EFFECT_MODES) {
         return 0xFF;
     }
     for (i = 0; i < 8; i++) {
@@ -1510,24 +1511,24 @@ void screen_effect_image_noop(void) {
 
 void screen_effect_init_glow(s32 mode) {
     
-    if (mode == 17) {
+    if (mode == SCREEN_EFFECT_GLOW_RANDOM) {
         u32 v;
         u32 r;
         r = game_rand_seed * 0x676A4B6B + 0x33CB;
         v = (r >> 16) & 0x7FFF;
         game_rand_seed = r;
         screen_effect_glow_threshold = screen_effect_glow_threshold_presets[v % 5];
-        mode = 23;
-    } else if (mode >= 18 && mode < 23) {
-        u32 v = mode - 18;
+        mode = SCREEN_EFFECT_GLOW;
+    } else if (mode >= SCREEN_EFFECT_GLOW_PRESET && mode < SCREEN_EFFECT_GLOW) {
+        u32 v = mode - SCREEN_EFFECT_GLOW_PRESET;
         screen_effect_glow_threshold = screen_effect_glow_threshold_presets[v % 5];
-        mode = 23;
+        mode = SCREEN_EFFECT_GLOW;
     }
-    if (mode == 23) {
+    if (mode == SCREEN_EFFECT_GLOW) {
         screen_effect_glow_scale_x = 1.0f;
         screen_effect_glow_scale_y = 1.0f;
     }
-    if (mode != 24) return;
+    if (mode != SCREEN_EFFECT_GLOW_SMALL) return;
     screen_effect_glow_threshold.r = 48;
     screen_effect_glow_scale_x = 0.95f;
     screen_effect_glow_scale_y = 0.95f;

@@ -3775,8 +3775,8 @@ void _prolog(void) {
         mode_next_submode = PROFILE_MODE_DRIVER;
     }
     profile_state.rob_load_state = 0;
-    profile_state.rob_lod_mask = 0x80000000;
-    profile_state.rob_color_mask = 0xF0000000;
+    profile_state.rob_lod_mask = ROB_LOD_MASK(0);
+    profile_state.rob_color_mask = ROB_ALL_COLORS;
     profile_state.load_call_index = -1;
     profile_state.rob_preload_callback = profile_rob_preload_done_callback;
     profile_state.rob_preload_callback_arg = NULL;

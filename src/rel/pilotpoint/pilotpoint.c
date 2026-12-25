@@ -1,3 +1,4 @@
+#include "game/machine_kinds.h"
 #include "game/race_mode.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
@@ -379,8 +380,8 @@ s16 pilotpoint_unused_s16_thirty = 30;
 s16 pilotpoint_part_lod = 1;
 u32 pilotpoint_part_lod_mask = 0x2;
 u32 pilotpoint_unused_u32_bit16 = 0x10000;
-u32 pilotpoint_pilot_lod_mask = 0x40000000;
-u32 pilotpoint_pilot_color_mask = 0x80000000;
+u32 pilotpoint_pilot_lod_mask = ROB_LOD_MASK(1);
+u32 pilotpoint_pilot_color_mask = ROB_COLOR_MASK(0);
 s32 pilotpoint_garage_disp_event = -1;
 s32 pilotpoint_rob_events[6] = {-1, -1, -1, -1, -1, -1};
 u32 pilotpoint_reward_kind0_images[6] = {BMP_ITEM_COURSE00, BMP_ITEM_COURSE01, BMP_ITEM_COURSE02, BMP_ITEM_COURSE03, BMP_ITEM_COURSE04, BMP_ITEM_COURSE05};
@@ -1336,7 +1337,7 @@ void pilotpoint_init_offers(void) {
     for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
         if (pilotpoint_exchange.offers[i].flags & OFFER_PART) {
             do {
-                pilotpoint_exchange.offers[i].id = parts_get_random_flagged(k, mask, 0x10000000);
+                pilotpoint_exchange.offers[i].id = parts_get_random_flagged(k, mask, PART_NOT_SOLD);
             } while (pilotpoint_exchange.offers[i].id == ids[k][0] ||
                      pilotpoint_exchange.offers[i].id == ids[k][1] ||
                      pilotpoint_exchange.offers[i].id == ids[k][2] ||
@@ -1373,10 +1374,10 @@ void pilotpoint_init_offers(void) {
 
     for (k = 0; k < 3; k++) {
         for (j = 0; j < 0x19; j++) {
-            if (!(parts_get_flags(parts_get_flagged_part_of_kind(j, k, mask)) & 0x80000000)) {
+            if (!(parts_get_flags(parts_get_flagged_part_of_kind(j, k, mask)) & PART_AX)) {
                 continue;
             }
-            if (parts_get_flags(parts_get_flagged_part_of_kind(j, k, mask)) & 0x10000000) {
+            if (parts_get_flags(parts_get_flagged_part_of_kind(j, k, mask)) & PART_NOT_SOLD) {
                 continue;
             }
             pilotpoint_preview_record.parts[k].id = parts_get_flagged_part_of_kind(j, k, mask);
@@ -1391,19 +1392,19 @@ void pilotpoint_init_offers(void) {
 
     switch (n) {
     case 0:
-        pilotpoint_pilot_color_mask = 0x80000000;
+        pilotpoint_pilot_color_mask = ROB_COLOR_MASK(0);
         break;
     case 1:
-        pilotpoint_pilot_color_mask = 0x40000000;
+        pilotpoint_pilot_color_mask = ROB_COLOR_MASK(1);
         break;
     case 2:
-        pilotpoint_pilot_color_mask = 0x20000000;
+        pilotpoint_pilot_color_mask = ROB_COLOR_MASK(2);
         break;
     case 3:
-        pilotpoint_pilot_color_mask = 0x10000000;
+        pilotpoint_pilot_color_mask = ROB_COLOR_MASK(3);
         break;
     default:
-        pilotpoint_pilot_color_mask = 0x80000000;
+        pilotpoint_pilot_color_mask = ROB_COLOR_MASK(0);
         break;
     }
     pilotpoint_set_flash_time(0xF);
@@ -3143,7 +3144,7 @@ static inline u8 pilotpoint_add_part_rewards(s16 index, u16 type, s32 kind) {
         bit = 31 - PPC_CNTLZW(mask);
         if (bit < 12) {
             p->kind = type;
-            p->id = parts_get_flagged_part_of_kind(bit, kind, 0x80000000);
+            p->id = parts_get_flagged_part_of_kind(bit, kind, PART_AX);
             p->image = pilotpoint_reward_part_images[kind];
             if (game_progress_is_part_in_shop(p->id) == 0) {
                 game_progress_add_part_to_shop(p->id);

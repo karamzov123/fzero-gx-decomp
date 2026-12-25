@@ -892,11 +892,11 @@ void ghost_setup_race(s32 is_replay) {
                 DCInvalidateRange(ghost_parts_cars[i], 3 * sizeof(CarPart));
                 sprintf(pcarobj, "pcarobj[%d]\n", i);
                 if (ghost_count <= 1) {
-                    parts.lod_mask = 1;
+                    parts.lod_mask = 1 << CARLOD_HI;
                 } else if (ghost_count <= 3) {
-                    parts.lod_mask = 2;
+                    parts.lod_mask = 1 << CARLOD_MHI;
                 } else {
-                    parts.lod_mask = 4;
+                    parts.lod_mask = 1 << CARLOD_MLOW;
                 }
                 parts.indices[0] = ghost_part_ids.parts[i][0];
                 parts.indices[1] = ghost_part_ids.parts[i][1];
@@ -926,15 +926,15 @@ void ghost_setup_race(s32 is_replay) {
                 if (ghost_count <= 1) {
                     ghost_cars[i]->lod = CARLOD_HI;
                     car_init_load_entry_p(ghost_car_numbers[i], ghost_car_load_entry);
-                    ghost_car_load_entry[0].lod_mask = 1;
+                    ghost_car_load_entry[0].lod_mask = 1 << CARLOD_HI;
                 } else if (ghost_count <= 3) {
                     ghost_cars[i]->lod = CARLOD_MHI;
                     car_init_load_entry_e(ghost_car_numbers[i], ghost_car_load_entry);
-                    ghost_car_load_entry[0].lod_mask = 2;
+                    ghost_car_load_entry[0].lod_mask = 1 << CARLOD_MHI;
                 } else {
                     ghost_cars[i]->lod = CARLOD_MLOW;
                     car_init_load_entry_p(ghost_car_numbers[i], ghost_car_load_entry);
-                    ghost_car_load_entry[0].lod_mask = 4;
+                    ghost_car_load_entry[0].lod_mask = 1 << CARLOD_MLOW;
                 }
                 ghost_car_load_entry[0].index = i;
                 DCFlushRange(ghost_cars[i], 0x460);
@@ -2830,14 +2830,14 @@ void ghost_setup_playback(void) {
             count = ghost_count;
             ghost_car_load_entry[load_count].index = i;
             if (count <= 1) {
-                ghost_car_load_entry[load_count].lod_mask = 1;
+                ghost_car_load_entry[load_count].lod_mask = 1 << CARLOD_HI;
             } else if (count <= 3) {
-                ghost_car_load_entry[load_count].lod_mask = 2;
+                ghost_car_load_entry[load_count].lod_mask = 1 << CARLOD_MHI;
             } else {
-                ghost_car_load_entry[load_count].lod_mask = 4;
+                ghost_car_load_entry[load_count].lod_mask = 1 << CARLOD_MLOW;
             }
             car_get_file_name(ghost_car_load_entry[load_count].car, name, 0);
-            if (ghost_car_load_entry[load_count].lod_mask == 2) {
+            if (ghost_car_load_entry[load_count].lod_mask == (1 << CARLOD_MHI)) {
                 sprintf(text, "vehicle/%s_e.arc.lz", name);
             } else {
                 sprintf(text, "vehicle/%s_p.arc.lz", name);
@@ -2846,11 +2846,11 @@ void ghost_setup_playback(void) {
             load_count++;
         } else {
             if (ghost_count <= 1) {
-                selection.lod_mask = 1;
+                selection.lod_mask = 1 << CARLOD_HI;
             } else if (ghost_count <= 3) {
-                selection.lod_mask = 2;
+                selection.lod_mask = 1 << CARLOD_MHI;
             } else {
-                selection.lod_mask = 4;
+                selection.lod_mask = 1 << CARLOD_MLOW;
             }
             selection.indices[0] = ghost_part_ids.parts[i][0];
             selection.indices[1] = ghost_part_ids.parts[i][1];

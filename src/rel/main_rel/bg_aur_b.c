@@ -1,3 +1,4 @@
+#include "game/machine_kinds.h"
 #include "dol/av.h"
 #include "dol/av_material.h"
 #include "rel/main_rel/car_api.h"
@@ -266,7 +267,7 @@ void car_map_init_fzcar_sel(s16 *ids, s16 id_count, CarMapCell *table, s16 rows,
 
     found = 0;
     for (i = 0; i < 41; i++) {
-        if ((car_get_kind_flags(i) & 0x10000000) && game_progress_is_car_owned(i) != 0) {
+        if ((car_get_kind_flags(i) & CAR_KIND_AX) && game_progress_is_car_owned(i) != 0) {
             found = 1;
             break;
         }
@@ -287,7 +288,7 @@ void car_map_init_fzcar_sel(s16 *ids, s16 id_count, CarMapCell *table, s16 rows,
         table[row * cols + col].flags = 0;
         if (found == 1) {
             table[row * cols + col].flags |= CELL_UNAVAILABLE;
-        } else if ((car_get_kind_flags(table[row * cols + col].id) & 0x10000000) != 0) {
+        } else if ((car_get_kind_flags(table[row * cols + col].id) & CAR_KIND_AX) != 0) {
             table[row * cols + col].flags |= CELL_LOCKED;
         } else {
             table[row * cols + col].flags |= CELL_UNAVAILABLE;
@@ -308,7 +309,7 @@ void car_map_init_car_shop(s16 *ids, s16 id_count, CarMapCell *table, s16 rows, 
 
     found = 0;
     for (i = 0; i < 41; i++) {
-        if ((car_get_kind_flags(i) & 0x10000000) && game_progress_is_car_owned_or_in_shop(i) != 0) {
+        if ((car_get_kind_flags(i) & CAR_KIND_AX) && game_progress_is_car_owned_or_in_shop(i) != 0) {
             found = 1;
             break;
         }
@@ -329,7 +330,7 @@ void car_map_init_car_shop(s16 *ids, s16 id_count, CarMapCell *table, s16 rows, 
         table[row * cols + col].flags = 0;
         if (found == 1) {
             table[row * cols + col].flags |= CELL_UNAVAILABLE;
-        } else if ((car_get_kind_flags(table[row * cols + col].id) & 0x10000000) != 0) {
+        } else if ((car_get_kind_flags(table[row * cols + col].id) & CAR_KIND_AX) != 0) {
             table[row * cols + col].flags |= CELL_LOCKED;
         } else {
             table[row * cols + col].flags |= CELL_UNAVAILABLE;

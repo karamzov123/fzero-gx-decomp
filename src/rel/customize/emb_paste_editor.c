@@ -2069,7 +2069,7 @@ void emb_paste_init(void) {
     mem_util_set(emb_paste_car, 0, sizeof(Car));
     if (!(emb_paste_garage[emb_paste_state.garage_slot].flags & MACHINE_FROM_PARTS)) {
         emb_paste_state.car_archive = car_load_from_archive(emb_paste_garage[emb_paste_state.garage_slot].entrant.car, 0, 0, emb_paste_car);
-        lod_mask = 1;
+        lod_mask = 1 << CARLOD_HI;
         if (emb_paste_garage[emb_paste_state.garage_slot].car == CAR_FSTING) {
             emb_paste_garage[emb_paste_state.garage_slot].entrant.part_count = 2;
             emb_paste_record.entrant.part_count = 2;
@@ -2095,8 +2095,8 @@ void emb_paste_init(void) {
             for (j = 0; j < 3; j++) {
                 parts.indices[j] = emb_paste_garage[emb_paste_state.garage_slot].parts[j].id;
             }
-            parts.lod_mask = 1;
-            lod_mask = 1;
+            parts.lod_mask = 1 << CARLOD_HI;
+            lod_mask = 1 << CARLOD_HI;
             parts_load_cars(&parts, emb_paste_part_models, 1);
         }
         emb_paste_car->parts = emb_paste_part_models;

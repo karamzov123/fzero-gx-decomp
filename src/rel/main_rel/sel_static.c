@@ -954,8 +954,8 @@ void sels_load_player_robs(Rob *robs, Rob (*partners)[2], u32 mask, TaskManager 
             if (id == 33 && mask > 0x10000000) {
                 if (mode_current == MD_GAME || mask != 0x80000000) player_lod_mask >>= 1;
             }
-            if (id == 21 && player_lod_mask > 0x10000000) {
-                if (mode_current == MD_GAME || player_lod_mask != 0x80000000) player_lod_mask >>= 1;
+            if (id == 21 && player_lod_mask > ROB_LOD_MASK(3)) {
+                if (mode_current == MD_GAME || player_lod_mask != ROB_LOD_MASK(0)) player_lod_mask >>= 1;
             }
             chara_id = sels_get_car_chara_id(id);
             if (tracked) {

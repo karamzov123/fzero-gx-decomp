@@ -29,6 +29,10 @@ typedef struct {
     u8 pad_40F8[8];
 } EmbProjectionView;
 
+/* EmbProjection.flags */
+#define PROJECTION_ALWAYS 0x20000000  /* drawn in every view */
+#define PROJECTION_OWN_VIEW 0x40000000  /* a race: drawn once, in the view of its machine */
+#define PROJECTION_NOT_DRAWN 0x80000000
 typedef struct EmbProjection {
     Car *car;            /* 0x0 */
     u8 count;            /* 0x4 */

@@ -1,3 +1,4 @@
+#include "game/machine_kinds.h"
 #include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
@@ -1466,7 +1467,7 @@ s32 customize_car_shop_view_callback(void *context) {
                 (customize_car_map_cells[row][col].flags & CELL_UNAVAILABLE)) {
                 continue;
             }
-            if (customize_car_map_cells[row][col].flags & 0x08000000) {
+            if (customize_car_map_cells[row][col].flags & CELL_OWNED) {
                 dim = 1;
             }
             mem_util_copy(&pos, &base, 12);
@@ -3595,7 +3596,7 @@ void CD_CarShopDisp(void *context) {
 
     has_ax_car = 0;
     for (i = 0; i < 41; i++) {
-        if ((car_get_kind_flags(i) & 0x10000000) && game_progress_is_car_owned_or_in_shop(i)) {
+        if ((car_get_kind_flags(i) & CAR_KIND_AX) && game_progress_is_car_owned_or_in_shop(i)) {
             has_ax_car = 1;
             break;
         }
@@ -3690,13 +3691,13 @@ void CD_CarShopDisp(void *context) {
             left = 0;
             id = customize_car_map_cells[i][col].id;
             unavailable = (customize_car_map_cells[i][col].flags & CELL_UNAVAILABLE) ? 1 : 0;
-            owned = (customize_car_map_cells[i][col].flags & 0x08000000) ? 1 : 0;
+            owned = (customize_car_map_cells[i][col].flags & CELL_OWNED) ? 1 : 0;
             is_new = game_progress_is_car_new(id);
             icon = BMP_SHOP_DATA_WAKU_B;
             if (owned == 1) {
                 is_new = 0;
             }
-            if (car_get_kind_flags(id) & 0x10000000) {
+            if (car_get_kind_flags(id) & CAR_KIND_AX) {
                 icon = BMP_SHOP_DATA_WAKU_B_2;
             }
             if (id != -1 && !(customize_car_map_cells[i][col].flags & CELL_LOCKED)) {
@@ -3850,7 +3851,7 @@ void CD_FZCarSelDisp(void *context) {
 
     has_ax_car = 0;
     for (i = 0; i < 41; i++) {
-        if ((car_get_kind_flags(i) & 0x10000000) && game_progress_is_car_owned(i)) {
+        if ((car_get_kind_flags(i) & CAR_KIND_AX) && game_progress_is_car_owned(i)) {
             has_ax_car = 1;
             break;
         }

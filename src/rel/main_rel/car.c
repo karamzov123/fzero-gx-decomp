@@ -1,3 +1,4 @@
+#include "game/machine_kinds.h"
 #include "game/load_command.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
@@ -2259,11 +2260,11 @@ void car_init_emblem_projection(TaskManager *manager, u8 index, Car *car, EmbPro
     work->count = 4;
     work->car = car;
     work->unread_float = 1.0f;
-    work->flags = 0x40000000;
+    work->flags = PROJECTION_OWN_VIEW;
     if (mode_current == MD_WINNING) {
         car->lod = CARLOD_MHI;
-        work->flags = 0x20000000;
-        lod_mask = 2;
+        work->flags = PROJECTION_ALWAYS;
+        lod_mask = 1 << CARLOD_MHI;
     } else if (player_count == 1) {
         car->lod = CARLOD_HI;
         lod_mask = 5;
@@ -6771,7 +6772,7 @@ s32 car_is_owned(s16 car_type) {
 
     valid = 1;
     if (!game_progress_is_car_owned(car_type)) {
-        if ((car_get_kind_flags(car_type) & ~0x7fffffff) == 0) {
+        if ((car_get_kind_flags(car_type) & CAR_KIND_OWNED_FROM_START) == 0) {
             valid = 0;
         }
     }
@@ -6785,7 +6786,7 @@ s32 car_is_available_as_rival(s16 index) {
 
     result = 1;
     if (game_progress_is_car_owned(index) == 0) {
-        if ((car_get_kind_flags(index) & 0x40000000) == 0) {
+        if ((car_get_kind_flags(index) & CAR_KIND_RIVAL_FROM_START) == 0) {
             result = 0;
         }
     }

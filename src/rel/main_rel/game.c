@@ -1,3 +1,5 @@
+#include "game/screen_effect_mode.h"
+#include "game/machine_kinds.h"
 #include "game/result_mode.h"
 #include "game/rumble.h"
 #include "game/load_command.h"
@@ -4156,7 +4158,7 @@ void game_pick_rival_cars(s8 *arr, s8 start, s8 total, s32 from_select) {
         (from_select == 1 && race_select.mode == RACE_MODE_GRAND_PRIX && race_select.cup == 5)) {
         k = start;
         for (j = 0; j < 41; j++) {
-            if ((car_get_kind_flags(j) & 0x10000000) && k < total) {
+            if ((car_get_kind_flags(j) & CAR_KIND_AX) && k < total) {
                 if (flag ? 1 : (mask & (1ULL << j)) == 0) {
                     game_racer_car_flags[k] = 0;
                     arr[k] = j;
@@ -5519,7 +5521,7 @@ void game_customize_init(void) {
     game_customize_machine_config.rob_level = 30;
     game_customize_machine_config.disp_level = 30;
     game_customize_machine_config.custom_cars = game_customize_custom_cars;
-    game_customize_machine_config.rob_color_mask = 0xF0000000;
+    game_customize_machine_config.rob_color_mask = ROB_ALL_COLORS;
     game_customize_machine_config.use_rob_arc = 1;
     game_customize_machine_config.unread_one_word = 1;
     sels_set_machine_records(game_machine_records);
@@ -8043,7 +8045,7 @@ void game_capture(void *context) {
     {
         ScreenCaptureRect rect = {0, 0, 640, 480, 0, 0, 1};
 
-        sel = ScrefcSetMode(0x25, &rect, 0);
+        sel = ScrefcSetMode(SCREEN_EFFECT_CAPTURE_ONCE, &rect, 0);
     }
     if (game_capture_buffer == (void *)-1) {
         buf = boot_picture_image_ptr;

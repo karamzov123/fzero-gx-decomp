@@ -536,11 +536,11 @@ void license_card_race_setup(RaceState *race_state) {
     previous_heap = OSSetCurrentHeap(game_get_race_heap());
     license_card_car_a = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(MachineParts), "operation.c", 985);
     license_card_car_b = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(MachineParts), "operation.c", 986);
-    parts1.lod_mask = 2;
+    parts1.lod_mask = 1 << CARLOD_MHI;
     parts1.indices[0] = 7;
     parts1.indices[1] = 31;
     parts1.indices[2] = 50;
-    parts0.lod_mask = 2;
+    parts0.lod_mask = 1 << CARLOD_MHI;
     parts0.indices[0] = 7;
     parts0.indices[1] = 27;
     parts0.indices[2] = 59;

@@ -1,6 +1,7 @@
 /* main_rel spline_d.c (original name unknown): game_progress_init..game_progress_is_ending_movie_unlocked_raw.
    Owns .text 0xF7A20..0xFA6C0, .rodata 0x6E38..0x7480, .data 0x3E910..0x3EED0 and
    .bss 0x7F0A0..0x84428. */
+#include "game/machine_kinds.h"
 #include "game/flag_bit.h"
 #include "game/rand.h"
 #include "game/shop_item.h"
@@ -164,7 +165,7 @@ void game_progress_set_default_cars_owned(GameProgress *save) {
     s16 i;
 
     for (i = 0; i < 0x29; i++) {
-        if (car_get_kind_flags(i) & (1u << 31)) {
+        if (car_get_kind_flags(i) & CAR_KIND_OWNED_FROM_START) {
             game_progress_set_car_owned(i);
         }
     }
@@ -218,7 +219,7 @@ void game_progress_add_non_ax_cars_to_shop(void) {
     s16 i;
 
     for (i = 0; i < 41; i++) {
-        if (!(car_get_kind_flags(i) & 0x10000000)) {
+        if (!(car_get_kind_flags(i) & CAR_KIND_AX)) {
             game_progress_add_car_to_shop(i);
         }
     }
@@ -227,21 +228,17 @@ void game_progress_add_ax_cars_to_shop(void) {
     s16 i;
 
     for (i = 0; i < 41; i++) {
-        if (car_get_kind_flags(i) & 0x10000000) {
+        if (car_get_kind_flags(i) & CAR_KIND_AX) {
             game_progress_add_car_to_shop(i);
         }
     }
 }
-enum {
-    SIGN_BIT = 1 << 31
-};
-
 void game_progress_add_non_ax_parts_to_shop(void) {
     s16 i;
 
     for (i = 0; i < 75; i++) {
-        if (!(parts_get_flags(i) & SIGN_BIT) &&
-            !(parts_get_flags(i) & 0x10000000)) {
+        if (!(parts_get_flags(i) & PART_AX) &&
+            !(parts_get_flags(i) & PART_NOT_SOLD)) {
             game_progress_add_part_to_shop(i);
         }
     }
@@ -250,8 +247,8 @@ void game_progress_add_ax_parts_to_shop(void) {
     s16 i;
 
     for (i = 0; i < 75; i++) {
-        if (parts_get_flags(i) & (1 << 31)) {
-            if (!(parts_get_flags(i) & 0x10000000)) {
+        if (parts_get_flags(i) & PART_AX) {
+            if (!(parts_get_flags(i) & PART_NOT_SOLD)) {
                 game_progress_add_part_to_shop(i);
             }
         }
@@ -261,7 +258,7 @@ void game_progress_add_default_cars_to_shop(void) {
     s16 i;
 
     for (i = 0; i < 41; i++) {
-        if (car_get_kind_flags(i) & 0x20000000) {
+        if (car_get_kind_flags(i) & CAR_KIND_IN_SHOP_FROM_START) {
             game_progress_add_car_to_shop(i);
         }
     }
@@ -293,7 +290,7 @@ void game_progress_add_car_to_shop(s16 value) {
     p = &game_progress;
     mask = p->cars_owned | p->cars_in_shop;
     if (game_progress_has_bit(mask, bit) == 0) {
-        if ((car_get_kind_flags(value) & 0x20000000) == 0) {
+        if ((car_get_kind_flags(value) & CAR_KIND_IN_SHOP_FROM_START) == 0) {
             game_progress.cars_new |= bit;
         }
     }
@@ -306,7 +303,7 @@ void game_progress_set_default_parts_owned(void) {
     s16 i;
 
     for (i = 0; i < 75; i++) {
-        if (parts_get_flags(i) & 0x40000000) {
+        if (parts_get_flags(i) & PART_OWNED_FROM_START) {
             game_progress_set_part_owned(i);
         }
     }
@@ -359,7 +356,7 @@ void game_progress_add_default_parts_to_shop(void) {
     s16 i;
 
     for (i = 0; i < 75; i++) {
-        if (parts_get_flags(i) & 0x20000000) {
+        if (parts_get_flags(i) & PART_IN_SHOP_FROM_START) {
             game_progress_add_part_to_shop(i);
         }
     }
@@ -396,7 +393,7 @@ void game_progress_add_part_to_shop(s16 part) {
         in_shop = game_progress_has_any_bit(game_progress.parts_in_shop_0 & mask);
     }
     if (in_shop == 0) {
-        if ((parts_get_flags(part) & 0x20000000) == 0) {
+        if ((parts_get_flags(part) & PART_IN_SHOP_FROM_START) == 0) {
             is_new = 1;
         }
     }

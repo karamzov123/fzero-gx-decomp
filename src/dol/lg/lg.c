@@ -13,6 +13,15 @@
 #include "sdk_addresses.h"
 #include "ppc_intrinsics.h"
 
+/* LGEffect.flags */
+#define LG_EFFECT_PLAYING 0x1
+#define LG_EFFECT_UPDATED 0x2  /* updated since its start */
+#define LG_EFFECT_DIRECTED 0x4  /* has an angle; nothing reads it */
+#define LG_EFFECT_CONSTANT 0x10
+#define LG_EFFECT_RAMP 0x20
+#define LG_EFFECT_PERIODIC 0x40
+#define LG_EFFECT_CONDITION 0x80  /* a spring or a damper */
+
 typedef struct LGFlags {
     u8 open : 1;
     u8 disconnected : 1;
@@ -812,7 +821,7 @@ s32 LGEffectSetParams(LGEffectParams *dst, const LGForceEffect *src) {
 
     switch (type) {
     case LG_FORCE_CONSTANT:
-        dst->flags |= 0x14;
+        dst->flags |= LG_EFFECT_CONSTANT | LG_EFFECT_DIRECTED;
         t = CLAMP_S(src->u.constant.level);
         dst->effect.u.constant.level = CLAMP_H(t);
         dst->effect.u.constant.angle = WRAP_ANGLE(src->u.constant.angle);
@@ -822,7 +831,7 @@ s32 LGEffectSetParams(LGEffectParams *dst, const LGForceEffect *src) {
         dst->effect.u.constant.fade_level = CLAMP_H((s32)src->u.constant.fade_level);
         break;
     case LG_FORCE_RAMP:
-        dst->flags |= 0x24;
+        dst->flags |= LG_EFFECT_RAMP | LG_EFFECT_DIRECTED;
         t = CLAMP_S(src->u.ramp.level);
         dst->effect.u.ramp.level = CLAMP_H(t);
         t = CLAMP_S(src->u.ramp.end_level);
@@ -834,7 +843,7 @@ s32 LGEffectSetParams(LGEffectParams *dst, const LGForceEffect *src) {
     case LG_FORCE_TRIANGLE:
     case LG_FORCE_SAW_UP:
     case LG_FORCE_SAW_DOWN:
-        dst->flags |= 0x44;
+        dst->flags |= LG_EFFECT_PERIODIC | LG_EFFECT_DIRECTED;
         dst->effect.u.periodic.level = CLAMP_H((s32)src->u.periodic.level);
         dst->effect.u.periodic.angle = WRAP_ANGLE(src->u.periodic.angle);
         dst->effect.u.periodic.period = src->u.periodic.period < 2 ? 2 : src->u.periodic.period;
@@ -851,7 +860,7 @@ s32 LGEffectSetParams(LGEffectParams *dst, const LGForceEffect *src) {
         break;
     case LG_FORCE_SPRING:
     case LG_FORCE_DAMPER:
-        dst->flags |= 0x80;
+        dst->flags |= LG_EFFECT_CONDITION;
         dst->effect.u.condition.center = src->u.condition.center;
         dst->effect.u.condition.width = src->u.condition.width;
         t = CLAMP_S(src->u.condition.positive_coefficient);
@@ -871,18 +880,18 @@ s32 LGEffectSetParams(LGEffectParams *dst, const LGForceEffect *src) {
 }
 
 s32 LGEffectStart(LGEffect *effect) {
-    effect->flags |= 1;
-    effect->flags &= 0xFFFFFFFD;
+    effect->flags |= LG_EFFECT_PLAYING;
+    effect->flags &= ~LG_EFFECT_UPDATED;
     effect->elapsed = 0;
     effect->delay_left = effect->start_delay;
-    if ((effect->flags & 0x40) != 0) {
+    if ((effect->flags & LG_EFFECT_PERIODIC) != 0) {
         effect->phase_or_lo = effect->phase << 16;
     }
     return 0;
 }
 
 s32 LGEffectStop(LGEffect *effect) {
-    effect->flags &= ~0x1;
+    effect->flags &= ~LG_EFFECT_PLAYING;
     return 0;
 }
 
@@ -909,27 +918,27 @@ s32 LGEffectUpdate(LGEffect *effect, u32 step) {
     s32 scaled;
     struct LGCondParam *lab_t1;
 
-    if (effect->flags & 1) {
+    if (effect->flags & LG_EFFECT_PLAYING) {
         if (effect->delay_left != 0) {
             effect->delay_left -= step;
             if ((s32)effect->delay_left < 0) effect->delay_left = 0;
         } else {
             effect->elapsed += step;
             if (effect->duration != -1 && effect->duration < effect->elapsed) {
-                if (effect->flags & 2) effect->flags &= ~1;
+                if (effect->flags & LG_EFFECT_UPDATED) effect->flags &= ~LG_EFFECT_PLAYING;
             }
         }
     }
-    effect->flags |= 2;
+    effect->flags |= LG_EFFECT_UPDATED;
     active = 0;
-    if ((effect->flags & 1) && effect->delay_left == 0) active = 1;
+    if ((effect->flags & LG_EFFECT_PLAYING) && effect->delay_left == 0) active = 1;
     if (active) {
-        if (effect->flags & 0x10) {
+        if (effect->flags & LG_EFFECT_CONSTANT) {
             LGEffectCalcDirectedForce(LGEffectApplyEnvelope(effect, (struct LGEnvelope *)&effect->period_or_ramp_angle, effect->force_level), effect->angle, &effect->force);
-        } else if (effect->flags & 0x20) {
+        } else if (effect->flags & LG_EFFECT_RAMP) {
             ramp = LGEffectCalcRamp(effect->elapsed, effect->duration, effect->force_level, *(s16 *)&effect->angle);
             LGEffectCalcDirectedForce(ramp, effect->period_or_ramp_angle, &effect->force);
-        } else if (effect->flags & 0x40) {
+        } else if (effect->flags & LG_EFFECT_PERIODIC) {
             step = (step << 24) / effect->period_or_ramp_angle;
             effect->phase_or_lo += step;
             if (effect->phase_or_lo >= 0x1000000) effect->phase_or_lo -= effect->phase_or_lo & ~0xFFFFFF;
@@ -964,7 +973,7 @@ s32 LGEffectUpdate(LGEffect *effect, u32 step) {
             scaled = wave * magnitude;
             scaled += rounding;
             LGEffectCalcDirectedForce((scaled / 1024 + effect->offset), effect->angle, &effect->force);
-        } else if (effect->flags & 0x80) {
+        } else if (effect->flags & LG_EFFECT_CONDITION) {
             lab_t1 = &effect->cond;
             switch (effect->type) {
             case LG_FORCE_SPRING:

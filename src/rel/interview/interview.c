@@ -93442,25 +93442,25 @@ void interview_load_rob(s16 chara_id, s16 slot, s16 entry_index) {
 
     switch ((31 - PPC_CNTLZW(interview_result->entries[entry_index].color)) & 3) {
     case 0:
-        mask = 0x80000000;
+        mask = ROB_COLOR_MASK(0);
         break;
     case 1:
-        mask = 0x40000000;
+        mask = ROB_COLOR_MASK(1);
         break;
     case 2:
-        mask = 0x20000000;
+        mask = ROB_COLOR_MASK(2);
         break;
     case 3:
-        mask = 0x10000000;
+        mask = ROB_COLOR_MASK(3);
         break;
     default:
-        mask = 0x80000000;
+        mask = ROB_COLOR_MASK(0);
         break;
     }
 
     interview_robs[slot] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Rob), "interview.c", IV_LINE(0x927, 0x8f0));
     obj = interview_robs[slot];
-    rob_load(obj, chara_id, 0x80000000, mask);
+    rob_load(obj, chara_id, ROB_LOD_MASK(0), mask);
 
     if (entry_index == 0) {
         rob_set_motion_by_name(obj, &obj->slots[ROB_BODY], interview_place_motion_names[entry_index]);
@@ -93654,29 +93654,29 @@ void interview_load_sp_winner(void) {
     obj = (interview_sp_winner = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Rob), "interview.c", IV_LINE(2592, 2537)));
     switch ((31 - PPC_CNTLZW(interview_result->entries[0].color)) & 3) {
     case 0:
-        mask = 0x80000000;
+        mask = ROB_COLOR_MASK(0);
         color = 0;
         break;
     case 1:
-        mask = 0x40000000;
+        mask = ROB_COLOR_MASK(1);
         color = 1;
         break;
     case 2:
-        mask = 0x20000000;
+        mask = ROB_COLOR_MASK(2);
         color = 2;
         break;
     case 3:
-        mask = 0x10000000;
+        mask = ROB_COLOR_MASK(3);
         color = 3;
         break;
     default:
-        mask = 0x80000000;
+        mask = ROB_COLOR_MASK(0);
         color = 0;
         break;
     }
     switch (interview_robs[0]->character) {
     case CHARA_DAIGOROH:
-        rob_load(obj, CHARA_GOROH, 0x40000000, mask);
+        rob_load(obj, CHARA_GOROH, ROB_LOD_MASK(1), mask);
         obj->lod = 1;
         rob_set_motion_by_name(obj, &obj->slots[ROB_BODY], interview_str_motion_int_wait);
         event_set_manager(interview_scene_calc_event_manager);
@@ -93684,7 +93684,7 @@ void interview_load_sp_winner(void) {
         event_set("sp_winners_set", sp_winners_set, obj, 11);
         break;
     case CHARA_EAD:
-        rob_load_without_arc(obj, CHARA_EAD, 0x10000000, mask);
+        rob_load_without_arc(obj, CHARA_EAD, ROB_LOD_MASK(3), mask);
         obj->lod = 3;
         rob_set_motion_by_name(obj, &obj->slots[ROB_BODY], "WIN_WAIT");
         event_set_manager(interview_scene_calc_event_manager);
@@ -93832,7 +93832,7 @@ void interview_load_car(void) {
     car_init_load_entry(winner->car, &entry);
     entry.index = 0;
     entry.car = winner->car;
-    entry.lod_mask = 1;
+    entry.lod_mask = 1 << CARLOD_HI;
     entry.color_mask = 1;
     if (entry.car >= 41) {
         machine = winner->machine;
@@ -93914,7 +93914,7 @@ void interview_load_car(void) {
     interview_car_projector->count = 4;
     interview_car_projector->unread_float = 1.0f;
     interview_car_projector->car = interview_car;
-    interview_car_projector->flags = 0x20000000;
+    interview_car_projector->flags = PROJECTION_ALWAYS;
     interview_car->emblem_models = car_load_emblem_models(machine, 1);
     emb_projection_enable_draw();
     emb_projection_setup_machine(machine, interview_car_projector);
