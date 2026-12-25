@@ -58,4 +58,13 @@ typedef struct AvModel {
     /* 0x38 */ u8 pad_38[8];
 } AvModel;
 
+typedef struct AvSkinList {
+    u32 vertexCount;
+    u32 sourceOffset;
+    u32 vertexOffset;
+    u32 listOffset;
+    u8 pad_10[0xC];
+    u32 flags;
+} AvSkinList;
+
 #endif

@@ -55,7 +55,7 @@ def run(f):
     def hit(n,name,ps,v):
         for p in ps:
             if p.endswith('*') and v and v%4==0: out.append((f,n['line'],name,hex(v),p,4,8)); return
-            if p in grow and v and v>=a[p] and v%a[p]==0: out.append((f,n['line'],name,hex(v),p,a[p],b[p])); return
+            if p in grow and v and v>4: out.append((f,n['line'],name,hex(v),p,a[p],b[p])); return
     for n in N:
         if n['k']=='CallExpr':
             c=callee(n)

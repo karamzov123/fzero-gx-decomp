@@ -342,9 +342,12 @@ void record_erase_course(void) {
         sync_game_progress_save();
         p = memcard_race_settings->balance;
         mem_util_copy(p, race_select.balance, 4);
-        mem_util_copy(p + 4, &race_select.cup, 6);
-        mem_util_copy(p + 0xa, race_select.players, 0x80);
-        if ((u32)((p + 0x8a) - memcard_race_settings->balance) != 0x8a) {
+        p += 4;
+        mem_util_copy(p, &race_select.cup, 6);
+        p += 6;
+        mem_util_copy(p, race_select.players, sizeof(race_select.players));
+        p += sizeof(race_select.players);
+        if ((u32)(p - memcard_race_settings->balance) != 0x8a) {
             OSPanic("record.c", VERSION_SELECT(0x184, 0x184, 0x180), "OKASII by tokieda\n");
         }
         memcard_make_file_comment(1, work);

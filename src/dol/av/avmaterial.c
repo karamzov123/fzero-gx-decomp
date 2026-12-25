@@ -402,7 +402,7 @@ void av_material_begin_model(AvModel *model, AvMaterial *material) {
 
     av_material_state.first = 1;
     if (model->flags & AV_MODEL_CPU_VERTICES) {
-        material = (AvMaterial *)((u8 *)material + 0x20);
+        material = (AvMaterial *)((u8 *)material + sizeof(AvSkinList));
     }
     if (av_material_tex_mtx0_set != 0) {
         GXLoadTexMtxImm(av_material_tex_mtx0, GX_TEXMTX2, GX_MTX3x4);

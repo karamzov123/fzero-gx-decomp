@@ -2723,7 +2723,7 @@ void car_phys_begin_frame(CarBody *body, u32 *out, Vec3 *normal) {
 
     base = (u8 *)body;
     for (i = 0; i < 4; i++) {
-        part = (CarCorner *)(base + 0x244);
+        part = (CarCorner *)(base + offsetof(CarBody, corners));
         car_phys_calc_corner_pos(body, part);
         if (part->flags & CORNER_SLIDING) {
             body->corners[0].flags |= CORNER_SLIDING;
@@ -2731,7 +2731,7 @@ void car_phys_begin_frame(CarBody *body, u32 *out, Vec3 *normal) {
             body->corners[2].flags |= CORNER_SLIDING;
             body->corners[3].flags |= CORNER_SLIDING;
         }
-        base += 0x5c;
+        base += sizeof(CarCorner);
     }
 
     mathutil_mtxA_from_mtx(body->body_mtx);
@@ -2747,12 +2747,12 @@ void car_phys_begin_frame(CarBody *body, u32 *out, Vec3 *normal) {
     point_base = (u8 *)body;
     all_airborne = 1;
     for (j = 0; j < 4; j++) {
-        if (!(((CarCorner *)(base2 + 0x244))->flags & CORNER_LIFTED)) {
+        if (!(((CarCorner *)(base2 + offsetof(CarBody, corners)))->flags & CORNER_LIFTED)) {
             all_airborne = 0;
         }
-        car_phys_set_sweep_start(body, (BodyPoint *)(point_base + 0x3B4));
-        base2 += 0x5c;
-        point_base += 0x30;
+        car_phys_set_sweep_start(body, (BodyPoint *)(point_base + offsetof(CarBody, body_points)));
+        base2 += sizeof(CarCorner);
+        point_base += sizeof(BodyPoint);
     }
 
     if (all_airborne) {

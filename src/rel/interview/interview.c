@@ -93197,7 +93197,7 @@ void interview_init_scene(TaskManager *calc_event_manager, TaskManager *disp_eve
     sound_bgm_play(sound_streams->bgm, TRACK_INTERVIEW);
     ADXT_SetOutVol(sound_streams->bgm, interview_bgm_volume);
     ADXT_SetOutVol(sound_streams->voice, interview_voice_volume);
-    memset(&interview_script_work, 0, 0x74);
+    memset(&interview_script_work, 0, sizeof(interview_script_work));
     interview_stop_script(&interview_script_work);
     interview_script_work.car = winner->car;
     interview_script_work.question = 0;
@@ -93324,7 +93324,7 @@ void interview_init_tv_logo(void) {
 
     value = 0.01f / (240.0f / mathutil_tan(0x71c));
 
-    memset(&interview_tv_logo, 0, 0x28);
+    memset(&interview_tv_logo, 0, sizeof(interview_tv_logo));
 
     { Vec3 v = {0.0f, 0.0f, -0.01f}; v.x = 650.0f * value; v.y = -200.0f * value; data = &interview_tv_logo; data->pos = v; }
     data->scale = 0.00021f;

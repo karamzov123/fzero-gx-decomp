@@ -2938,7 +2938,7 @@ void ghost_decode_file(void) {
     src = ghost_file_buffer;
     mem_util_copy(ghost_records[idx], src, sizeof(GhostHeader));
     buf = (alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostFrame) * GHOST_MAX_FRAMES, "ghost.c", GHOST_LINE(0x106E)));
-    mem_util_copy(buf, src + 0x28, sizeof(GhostFrame) * GHOST_MAX_FRAMES);
+    mem_util_copy(buf, src + sizeof(GhostHeader), sizeof(GhostFrame) * GHOST_MAX_FRAMES);
     ghost_car_numbers[idx] = ghost_records[idx]->header.car;
 
     if (ghost_frame_times[idx] != NULL) {

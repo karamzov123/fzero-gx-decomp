@@ -44,7 +44,9 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
       read the wrong field on a 64-bit host; include the real type (`GXData`, `CarProgress`).
     - *Size objects with `sizeof`, never a number.* `alloc_from_heap(__OSCurrHeap, 0x200, ...)` for 128 pointers is half the room a 64-bit
       host needs. `tools/consolidate/sizes64.py` lists such literals (2026-12-23: about 68 replaced). What it still prints is not an object
-      size: the `SJMEM_Create` and `avload.c` arguments, the `bitmap.c` alignments, the `ptclput.c` heap, `trk/support.c`.
+      size: the `SJMEM_Create` arguments, the arena alignments of 0x20, a frame number in `effect.c`, and the texture list
+      (0x20 bytes, enough on both) and the never read model buffer of `effect_car.c`. 2026-12-25: it printed only exact multiples and so missed
+      the race's two task managers (0x215C and 0x161C are `TASK_MANAGER_SIZE(200)` and `(120)`); it prints every literal now.
     - *Partial struct views (`tools/consolidate/views64.py`, 2026-12-23)*: machines (`Car`), emblem projections (`EmbProjection`), Sofdec
       handles (`SfdHandle`/`MPVContext`/`MPVMCContext`/`MPVPlaneSet`), memory-card file menus (`MemcardFileMenu`), `OSThread`,
       `FontDrawPacket`, `PhysObj`, `CourseTrackNode`, `EffectObject` and `GamePlayer` now use one shared type each. The 10 remaining
@@ -86,6 +88,10 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     (audio, video, saves, load, course, motion) were skipped as "NOT RUN", and their drivers had fallen behind the headers. It now takes `orig/GFZJ01*.iso`, all
     51 groups run (4 more are known faults), and the motion lists showed one fault: `motasglist_create` sized arrays that hold pointers as 52 and 12
     bytes an element. Allocations of typed arrays use `sizeof` now. A run counts only if it prints no "NOT RUN".
+  - **Literal byte offsets (`tools/consolidate/byteoffs.py`, 2026-12-25): 0 open.** `offset_views` counts spellings; this asks clang for every byte or
+    `void` pointer plus a literal. It found the machine's corners and body points (`coli_b.c`, `effect_car.c`), the card's `CARDFileInfo`, serial and
+    `CARDStat` (`memcard.c`) and the card file's banner, icon and data. They are members, or `offsetof` where retail forms the address in that order. The
+    functions in its KNOWN list walk text, pixels, tables or file records.
   - **Tables stored as raw bytes (`tools/consolidate/padded_tables.py`, 2026-12-23): 12 -> 0.** A recovered struct with `u8 pad[N]` whose
     initializer holds the data keeps floats and words as big-endian bytes. `type_table.py` rewrites them from the built regional bytes.
   - **Pointers held in 32-bit integers (2026-12-23)**: `gcc -std=c11 -fsyntax-only` reports them as `int-to-pointer`/`pointer-to-int`.

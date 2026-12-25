@@ -39,19 +39,9 @@ typedef struct AvModelFile {
     AvModelEntry entries[1];
 } AvModelFile;
 
-typedef struct AvSkinList {
-    u32 vertexCount;
-    u32 sourceOffset;
-    u32 vertexOffset;
-    u32 listOffset;
-    u8 pad_10[0xC];
-    u32 flags;
-} AvSkinList;
-
 
 
 typedef struct AvTextureList AvTextureList;
-
 
 /* GXCullMode values. */
 typedef enum AvCullMode {
@@ -60,7 +50,6 @@ typedef enum AvCullMode {
     AV_CULL_BACK,
     AV_CULL_ALL
 } AvCullMode;
-
 
 char *av_disp_str_invalid_model = "Invalid Model";
 
@@ -73,7 +62,6 @@ s32 av_disp_skip_material;
 AvDrawCallback av_disp_draw_callback;
 
 #include "mathutil_data.h"
-
 
 
 void av_disp_clear_mtx_buffers(void);
@@ -1022,7 +1010,7 @@ void av_disp_init_model_archive(AvModelArchive *archive, AvModelFile *file, AvTe
         }
     }
     if (textures != 0 && total != 0) {
-        archive->textureObjects = av_load_alloc(total * 32);
+        archive->textureObjects = av_load_alloc(total * sizeof(GXTexObj));
     } else {
         total = 0;
     }
@@ -1034,7 +1022,7 @@ void av_disp_init_model_archive(AvModelArchive *archive, AvModelFile *file, AvTe
         }
         av_disp_init_model(entry->model, textures, objects, entry->name);
         if (total) {
-            objects += entry->model->textureCount * 32;
+            objects += entry->model->textureCount * sizeof(GXTexObj);
         }
     }
 }
@@ -1064,9 +1052,9 @@ u8 *av_disp_init_model(AvModel *model, AvTextureList *list, u8 *objects, char *n
     if (model->textureCount != 0) {
         if (objects != 0) {
             model->textureObjects = objects;
-            objects += model->textureCount * 32;
+            objects += model->textureCount * sizeof(GXTexObj);
         } else {
-            model->textureObjects = av_load_alloc(model->textureCount * 32);
+            model->textureObjects = av_load_alloc(model->textureCount * sizeof(GXTexObj));
         }
         if (model->textureObjects == 0) {
             OSReport("Error <%s>\n", name);
@@ -1076,7 +1064,7 @@ u8 *av_disp_init_model(AvModel *model, AvTextureList *list, u8 *objects, char *n
         model->textureObjects = 0;
     }
     for (i = 0; i < model->textureCount; i++) {
-        textures[i].object = (u8 *)model->textureObjects + i * 32;
+        textures[i].object = (GXTexObj *)model->textureObjects + i;
         av_support_init_layer_texture(&textures[i], list);
         if ((textures[i].flags & AV_TEX_EXTERNAL) == 0 && textures[i].object == 0) {
             OSReport("Warning: texture init : model <%s> use texno <%d> in tpl invalid.\n", name, textures[i].index);

@@ -284,7 +284,7 @@ void custom_memcard_list_load_init(void) {
     } else if (custom_memcard_slot == -1) {
         custom_memcard_state = -1;
     } else {
-        mem_util_set(custom_memcard_entries, 0, 0x1800);
+        mem_util_set(custom_memcard_entries, 0, sizeof(custom_memcard_entries));
         mem_util_set(&request, 0, sizeof(request));
         request.file_type = MEMCARD_FILE_GARAGE;
         request.buffer = custom_memcard_entries;

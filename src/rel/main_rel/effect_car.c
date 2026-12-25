@@ -98,26 +98,21 @@ extern void game_camera_set_shake(s16 index, s16 mode, s32 value, const f32 *del
 s8 effect_car_unread_view_rows[0x60];
 
 void effect_car_init(EffectObject *effect) {
-    u8 *p;
     EffectObject entry;
     u32 n;
     s32 i;
+    CarBody *body;
 
     effect->view_count_mask = DRAWN_IN_ANY_VIEWS;
-{
-    u8 *base;
-    base = effect->user_data;
+    body = effect->user_data;
     effect->model = alloc_zeroed_from_heap(__OSCurrHeap, 0x300, "effect_car.c", 0xc7);
     car_get_pos(effect->car_index, &effect->pos);
     memset(&entry, 0, sizeof(EffectObject));
     entry.car_index = effect->car_index;
     entry.type = ET_CAR_COLIP;
-    p = base;
-}
     for (i = 0; i < 4; i++) {
-        entry.user_data = p + 0x3b4;
+        entry.user_data = &body->body_points[i];
         effect_spawn(&entry);
-        p += 0x30;
     }
     n = camera_get_view_count();
     for (i = 0; i < n; i++) {

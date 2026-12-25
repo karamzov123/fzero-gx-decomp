@@ -4724,8 +4724,8 @@ void game_init(void) {
     heap = game_main_heap;
     game_save_heap_free(heap);
     debug_text_clear();
-    game_main_event_manager = alloc_from_heap(__OSCurrHeap, 0x215C, "game.c", VERSION_SELECT(6545, 6558, 6498));
-    game_draw_event_manager = alloc_from_heap(__OSCurrHeap, 0x161C, "game.c", VERSION_SELECT(6546, 6559, 6499));
+    game_main_event_manager = alloc_from_heap(__OSCurrHeap, TASK_MANAGER_SIZE(200), "game.c", VERSION_SELECT(6545, 6558, 6498));
+    game_draw_event_manager = alloc_from_heap(__OSCurrHeap, TASK_MANAGER_SIZE(120), "game.c", VERSION_SELECT(6546, 6559, 6499));
     game_ui_event_manager = alloc_from_heap(__OSCurrHeap, TASK_MANAGER_SIZE(20), "game.c", VERSION_SELECT(6547, 6560, 6500));
     event_init(game_ui_event_manager, 20);
     event_init(game_main_event_manager, 200);
