@@ -54,7 +54,7 @@ KNOWN = {       # what each line a known group prints has to match
     'saves: ghost position of zero': r'0\.0 packs to \w+, more than its 21 bits',
 }
 OUT = pathlib.Path('build/hostrun')
-DISC = pathlib.Path('orig/GFZJ01.iso')      # the Japanese disc image, for the areas that need game files
+DISC = next(iter(sorted(pathlib.Path('orig').glob('GFZJ01*.iso'))), pathlib.Path('orig/GFZJ01.iso'))      # the Japanese disc image, for the areas that need game files
 LZ_FILE = pathlib.Path('orig/GFZE01/files/enemy_line/line__.bin')
 
 
@@ -119,8 +119,8 @@ def load_args():
 
 def disc_folder(name):
     out = OUT / 'disc' / f'{name}_all'
-    if not out.exists():
-        out.mkdir(parents=True)
+    if not out.exists() or not any(out.iterdir()):      # empty after a run that was stopped
+        out.mkdir(parents=True, exist_ok=True)
         sh('build/tools/dtk', 'vfs', 'cp', '--no-decompress', f'{DISC}:files/{name}', str(out))
     return out
 

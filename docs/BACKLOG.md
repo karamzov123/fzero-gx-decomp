@@ -82,6 +82,10 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     without a texture file and `sfmpv_DecodeOneUnit` on a slice. `HOST_INIT`
     (`must_match.h`) gives them a value on a host and nothing under MWCC. The other candidates are switches that cover every value the game stores, or
     values that are not used afterwards. `sample_lz_decode_impl` returned the address of a local; on a host that local is static.
+  - **Host tests that had stopped running (2026-12-25).** `hostrun.py` looked for `orig/GFZJ01.iso` only, so with any other image name six areas
+    (audio, video, saves, load, course, motion) were skipped as "NOT RUN", and their drivers had fallen behind the headers. It now takes `orig/GFZJ01*.iso`, all
+    51 groups run (4 more are known faults), and the motion lists showed one fault: `motasglist_create` sized arrays that hold pointers as 52 and 12
+    bytes an element. Allocations of typed arrays use `sizeof` now. A run counts only if it prints no "NOT RUN".
   - **Tables stored as raw bytes (`tools/consolidate/padded_tables.py`, 2026-12-23): 12 -> 0.** A recovered struct with `u8 pad[N]` whose
     initializer holds the data keeps floats and words as big-endian bytes. `type_table.py` rewrites them from the built regional bytes.
   - **Pointers held in 32-bit integers (2026-12-23)**: `gcc -std=c11 -fsyntax-only` reports them as `int-to-pointer`/`pointer-to-int`.

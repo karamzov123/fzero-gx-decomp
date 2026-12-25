@@ -829,15 +829,15 @@ void ghost_setup_race(s32 is_replay) {
                     }
                     sprintf(save1, "save_???[%d]\n", idx);
                     ghost_frame_nums[idx] = ghost_run_frame_num;
-                    ghost_xs[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(1105));
-                    ghost_ys[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(1106));
-                    ghost_zs[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(1107));
-                    ghost_frame_times[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(1108));
+                    ghost_xs[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_xs[idx]), "ghost.c", GHOST_LINE(1105));
+                    ghost_ys[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_ys[idx]), "ghost.c", GHOST_LINE(1106));
+                    ghost_zs[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_zs[idx]), "ghost.c", GHOST_LINE(1107));
+                    ghost_frame_times[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_frame_times[idx]), "ghost.c", GHOST_LINE(1108));
                     ghost_pitches[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(1109));
-                    ghost_yaws[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 2, "ghost.c", GHOST_LINE(1110));
+                    ghost_yaws[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_yaws[idx]), "ghost.c", GHOST_LINE(1110));
                     ghost_rolls[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(1111));
                     ghost_laps[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(1112));
-                    ghost_lap_progress[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 2, "ghost.c", GHOST_LINE(1113));
+                    ghost_lap_progress[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_lap_progress[idx]), "ghost.c", GHOST_LINE(1113));
                     sprintf(save2, "save_???[%d]\n", idx);
 
                     slot2 = ghost_count;
@@ -2794,15 +2794,15 @@ void ghost_disp_decode_selected(void) {
 
     for (idx = 0; idx < ghost_loaded_count[0]; idx++) {
         ghost_frame_nums[idx] = ghost_records[idx]->header.frame_num;
-        ghost_xs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0xFB8)));
-        ghost_ys[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0xFB9)));
-        ghost_zs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0xFBA)));
-        ghost_frame_times[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0xFBB)));
+        ghost_xs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_xs[idx]), "ghost.c", GHOST_LINE(0xFB8)));
+        ghost_ys[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_ys[idx]), "ghost.c", GHOST_LINE(0xFB9)));
+        ghost_zs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_zs[idx]), "ghost.c", GHOST_LINE(0xFBA)));
+        ghost_frame_times[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_frame_times[idx]), "ghost.c", GHOST_LINE(0xFBB)));
         ghost_pitches[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0xFBC)));
-        ghost_yaws[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 2, "ghost.c", GHOST_LINE(0xFBD)));
+        ghost_yaws[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_yaws[idx]), "ghost.c", GHOST_LINE(0xFBD)));
         ghost_rolls[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0xFBE)));
         ghost_laps[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0xFBF)));
-        ghost_lap_progress[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 2, "ghost.c", GHOST_LINE(0xFC0)));
+        ghost_lap_progress[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_lap_progress[idx]), "ghost.c", GHOST_LINE(0xFC0)));
         sprintf(msg2, "save_???[%d]\n", idx);
     }
 
@@ -2897,7 +2897,7 @@ void ghost_setup_playback(void) {
         if (ghost_quats[i] != NULL) {
             alloc_free_to_heap(__OSCurrHeap, ghost_quats[i], "ghost.c", GHOST_LINE(0x1047));
         }
-        ghost_quats[i] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[i] * 16, "ghost.c", GHOST_LINE(0x1048));
+        ghost_quats[i] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[i] * sizeof(*ghost_quats[i]), "ghost.c", GHOST_LINE(0x1048));
         ghost_make_quats(ghost_frame_nums[i], ghost_quats[i], ghost_pitches[i], ghost_yaws[i], ghost_rolls[i]);
 
         ghost_playback_frames[i] = 0;
@@ -2980,15 +2980,15 @@ void ghost_decode_file(void) {
 
     sprintf(msg, (("save_\?\?\?[%d]\n")), idx);
     ghost_frame_nums[idx] = ghost_records[idx]->header.frame_num;
-    ghost_xs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0x108A)));
-    ghost_ys[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0x108B)));
-    ghost_zs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0x108C)));
-    ghost_frame_times[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0x108D)));
+    ghost_xs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_xs[idx]), "ghost.c", GHOST_LINE(0x108A)));
+    ghost_ys[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_ys[idx]), "ghost.c", GHOST_LINE(0x108B)));
+    ghost_zs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_zs[idx]), "ghost.c", GHOST_LINE(0x108C)));
+    ghost_frame_times[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_frame_times[idx]), "ghost.c", GHOST_LINE(0x108D)));
     ghost_pitches[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0x108E)));
-    ghost_yaws[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 2, "ghost.c", GHOST_LINE(0x108F)));
+    ghost_yaws[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_yaws[idx]), "ghost.c", GHOST_LINE(0x108F)));
     ghost_rolls[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0x1090)));
     ghost_laps[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0x1091)));
-    ghost_lap_progress[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 2, "ghost.c", GHOST_LINE(0x1092)));
+    ghost_lap_progress[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_lap_progress[idx]), "ghost.c", GHOST_LINE(0x1092)));
     sprintf(msg2, (("save_\?\?\?[%d]\n")), idx);
 
     t = 0.0f;

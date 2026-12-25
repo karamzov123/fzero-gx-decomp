@@ -11,9 +11,6 @@ void ADXSJD_Init(void), ADXSJD_Start(AdxSjdHandle *), ADXSJD_ExecHndl(AdxSjdHand
 s32 ADXSJD_GetStat(AdxSjdHandle *), ADXSJD_GetNumChan(AdxSjdHandle *), ADXSJD_GetTotalNumSmpl(AdxSjdHandle *);
 void SJMEM_Init(void), SJRBF_Init(void);
 SJ *SJMEM_Create(void *buffer, int size), *SJRBF_Create(void *buffer, int size, int extra);
-void AhxPlayerInit(void), AhxPlayerStart(AhxPlayer *), AhxPlayerExec(AhxPlayer *);
-int AhxPlayerGetState(AhxPlayer *);
-AhxPlayer *AhxPlayerCreate(SJ *input, s32 channels, SJ **output, AhxPlayer *work, u32 size);
 
 /* Stand-ins for what other files define. */
 BOOL OSDisableInterrupts(void) { return 0; }
@@ -110,6 +107,7 @@ int main(int argc, char **argv) {
 #endif
 
 #ifdef HOSTRUN_VIDEO
+#include "sofdec/cft.h"
 #include "sofdec/cft_ycc.h"
 #include "sofdec/mpv_context.h"
 

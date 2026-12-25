@@ -1962,7 +1962,7 @@ void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode) {
     char name2[0x20];
 
     if (mode == 0) {
-        mem_util_copy(sorted, entries, count << 5);
+        mem_util_copy(sorted, entries, count * sizeof(*sorted));
         qsort(sorted, count, 0x20, (int (*)(const void *, const void *))car_compare_load_entry);
         list = sorted;
         for (i = 0, n = 0; i < count; i++) {
@@ -1976,8 +1976,8 @@ void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode) {
         return;
     }
 
-    mem_util_copy(sorted, entries, count << 5);
-    mem_util_copy(work, entries, count << 5);
+    mem_util_copy(sorted, entries, count * sizeof(*sorted));
+    mem_util_copy(work, entries, count * sizeof(*work));
     for (i = 0; i < count; i++) {
         work[i].lod_mask = (1 << CARLOD_MHI) | (1 << CARLOD_MLOW) | (1 << CARLOD_LOW);
         work[i].color_mask = CAR_COLOR_SV(0);

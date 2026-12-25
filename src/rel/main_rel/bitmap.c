@@ -121,17 +121,17 @@ s32 bitmap_load_common(BitmapResource *record, s32 heap_id, s32 to_arena, s32 al
         dst->count = *(u32 *)hdr;
         dst->info = (BitmapImageInfo *)(hdr + 4);
         if (to_arena != 0)
-            dst->textures = OSAllocFromArenaLo(dst->count << 5, 0x20);
+            dst->textures = OSAllocFromArenaLo(dst->count * sizeof(*dst->textures), 0x20);
         else
-            dst->textures = alloc_from_heap(handle, dst->count << 5, "bitmap.c", 365);
+            dst->textures = alloc_from_heap(handle, dst->count * sizeof(*dst->textures), "bitmap.c", 365);
     }
 #else
     dst->count = *(u32 *)hdr;
     dst->info = (BitmapImageInfo *)(hdr + 4);
     if (to_arena != 0)
-        dst->textures = OSAllocFromArenaLo(dst->count << 5, 0x20);
+        dst->textures = OSAllocFromArenaLo(dst->count * sizeof(*dst->textures), 0x20);
     else
-        dst->textures = alloc_from_heap(handle, dst->count << 5, "bitmap.c", 0x168);
+        dst->textures = alloc_from_heap(handle, dst->count * sizeof(*dst->textures), "bitmap.c", 0x168);
 #endif
     for (i = 0; i < dst->count; i++) {
         u32 flags;

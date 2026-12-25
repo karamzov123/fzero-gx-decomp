@@ -318,6 +318,7 @@ void replay_init_recording(void) {
     }
     replay_state.player_count = race.player_count;
     replay_state.capacity = REPLAY_INPUT_MAX;
+    /* the original counts 6 bytes for an input, which has 7, so the last seventh of the buffer is not cleared */
     replay_state.input_bytes = REPLAY_INPUT_MAX * 6;
     mem_util_set(inputs, 0, REPLAY_INPUT_MAX * 6);
     replay_input_end = 0;

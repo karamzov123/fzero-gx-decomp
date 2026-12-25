@@ -128,7 +128,7 @@ static void same_nodes(const CourseTrackNode *node, long at, int count) {
         same_words(&node->scale, at + 0x14, 9, "track node");
         for (i = 0; i < 9; i++) {
             int keys = word(curves + 0x24 + 4 * i) ? word(curves + 4 * i) : 0;
-            for (k = 0; k < keys; k++) same_words(&(&node->curves->scale_x_keys)[i][k], word(curves + 0x24 + 4 * i) + 20 * k, 5, "curve key");
+            for (k = 0; k < keys; k++) same_words(&node->curves->keys[i][k], word(curves + 0x24 + 4 * i) + 20 * k, 5, "curve key");
         }
         if (word(at + 8)) same_words(node->wall_frame, word(at + 8), 13, "wall frame");
         same_nodes(node->children, word(at + 0x10), word(at + 0xC));
@@ -154,7 +154,7 @@ static void same_file(void) {
                 int size = kind < 14 ? 0x58 : 0x70, n = lists[i][k];
                 same_halves(&lists[i][k], list + 2 * k, 1, "polygon list");
                 if (n < 0) break;
-                same_words((u8 *)(kind < 14 ? loaded->triangles : loaded->quads) + size * n, word(cell + (kind < 14 ? 0x24 : 0x78)) + size * n, size / 4, "polygon");
+                same_words((kind < 14 ? (u8 *)loaded->triangles : (u8 *)loaded->quads) + size * n, word(cell + (kind < 14 ? 0x24 : 0x78)) + size * n, size / 4, "polygon");
             }
         }
     }
@@ -310,8 +310,8 @@ static void surface(void) {
             length = sqrt(dot(&up, &up));
             if (probe.m_search & 0x200000) {
                 const CourseTrackNode *node = find_node(stcoli_data->segments[i].track, 0x200000);
-                const BackgroundCurveKey *keys = node->curves->pos_y_keys;
-                int keys_count = node->curves->pos_y_key_count;
+                const BackgroundCurveKey *keys = node->curves->keys[TRACK_POS_Y];
+                int keys_count = node->curves->counts[TRACK_POS_Y];
                 lift = probe.scale.y * (keys ? hermite(keys, keys_count, keys->time + (0.5 + lane * 0.2) * (keys[keys_count - 1].time - keys->time)) : node->pos.y);
             }
             point = local(mathutilData->mtxA[0], 0, lift);
@@ -333,12 +333,12 @@ static void find_strips(const CourseTrackNode *node, int segment, const ColiProb
     for (i = 0; i < node->child_count; i++) find_strips(&node->children[i], segment, probe, at);
     if (!(node->flags & 0x1E0000) || node->flags & 0x03E00002) return;
     for (i = 0; i < 9; i++) {
-        const BackgroundCurveKey *keys = (&curves->scale_x_keys)[i];
-        if (keys) { first = fmin(first, keys->time); last = fmax(last, keys[(&curves->scale_x_key_count)[i] - 1].time); }
+        const BackgroundCurveKey *keys = curves->keys[i];
+        if (keys) { first = fmin(first, keys->time); last = fmax(last, keys[curves->counts[i] - 1].time); }
     }
     if (first < last && (at <= first || at >= last)) return;
-    x = curves->pos_x_keys ? hermite(curves->pos_x_keys, curves->pos_x_key_count, at) : node->pos.x;
-    y = curves->pos_y_keys ? hermite(curves->pos_y_keys, curves->pos_y_key_count, at) : node->pos.y;
+    x = curves->keys[TRACK_POS_X] ? hermite(curves->keys[TRACK_POS_X], curves->counts[TRACK_POS_X], at) : node->pos.x;
+    y = curves->keys[TRACK_POS_Y] ? hermite(curves->keys[TRACK_POS_Y], curves->counts[TRACK_POS_Y], at) : node->pos.y;
     point = local((f32 *)probe, x * probe->scale.x, y * probe->scale.y);
     normal = probe->up;
     if (sweep(segment, 0, (f32 *)probe, 0x200001) < 0) return;

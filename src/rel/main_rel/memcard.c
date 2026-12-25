@@ -11132,10 +11132,10 @@ void *memcard_scale_texture(void *src, u32 height, u32 width, f32 scale) {
     size = scale * (scale * src_texels);
     out = alloc_from_heap(__OSCurrHeap, size * 2, "memcard.c", MC_LINE(0x3328));
     linear_image = alloc_from_heap(__OSCurrHeap, size * 2, "memcard.c", MC_LINE(0x3329));
-    red = alloc_from_heap(__OSCurrHeap, src_texels * 4, "memcard.c", MC_LINE(0x332B));
-    green = alloc_from_heap(__OSCurrHeap, src_texels * 4, "memcard.c", MC_LINE(0x332C));
-    blue = alloc_from_heap(__OSCurrHeap, src_texels * 4, "memcard.c", MC_LINE(0x332D));
-    alpha = alloc_from_heap(__OSCurrHeap, src_texels * 4, "memcard.c", MC_LINE(0x332E));
+    red = alloc_from_heap(__OSCurrHeap, src_texels * sizeof(*red), "memcard.c", MC_LINE(0x332B));
+    green = alloc_from_heap(__OSCurrHeap, src_texels * sizeof(*green), "memcard.c", MC_LINE(0x332C));
+    blue = alloc_from_heap(__OSCurrHeap, src_texels * sizeof(*blue), "memcard.c", MC_LINE(0x332D));
+    alpha = alloc_from_heap(__OSCurrHeap, src_texels * sizeof(*alpha), "memcard.c", MC_LINE(0x332E));
 
     dst = linear_image;
     pixels = src;
