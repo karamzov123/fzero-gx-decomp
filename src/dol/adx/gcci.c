@@ -83,7 +83,7 @@ static const char sGcCiSizeCloseFailed[48] = "E0040202:can't close a file.(gcCiG
 
 
 
-static inline void gcci_call_error(const char *message, void *handle) {
+static inline void gcci_call_error(const char *message, GcCiObject *handle) {
     if (gcci_error_callback != 0) {
         gcci_error_callback(gcci_error_object, message, handle);
     }
@@ -168,7 +168,7 @@ static inline void gcci_update_table(GcCiObject *table) {
 }
 
 
-static inline void gcci_StopTr(void *object) {
+static inline void gcci_StopTr(GcCiObject *object) {
     GcCiObject *handle;
     int cancel_result;
     u32 start;

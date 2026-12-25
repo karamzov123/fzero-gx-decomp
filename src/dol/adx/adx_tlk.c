@@ -80,7 +80,7 @@ extern void ADXSTM_Destroy(ADXStream *stream);
 extern ADXStream *ADXSTM_Create(SJ *sj, s32 priority);
 extern s32 ADXSTM_SetBufSize(ADXStream *stream, s32 minimum_size, s32 maximum_size);
 extern void ADXSTM_SetEos(ADXStream *stream, s32 sector_count);
-extern void ADXSTM_EntryEosFunc(ADXStream *, void (*)(void *), void *);
+extern void ADXSTM_EntryEosFunc(ADXStream *, void (*)(void *), ADXTHandle *);
 extern u32 ADXSTM_Seek(ADXStream *stream, u32 position);
 extern void ADXSTM_StopNw(ADXStream *stream);
 extern void ADXSTM_BindFileNw(ADXStream *stream, const char *filename, void *directory, s32 file_offset, s32 file_sectors);

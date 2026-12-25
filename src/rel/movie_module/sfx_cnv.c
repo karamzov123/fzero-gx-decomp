@@ -129,7 +129,7 @@ typedef struct SFXMacroblockFrame {
     s32 height;
 } SFXMacroblockFrame;
 
-static inline void sfxcnv_CnvNormalYcc420plnToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output, s32 use_table)
+static inline void sfxcnv_CnvNormalYcc420plnToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, u32 *output, s32 use_table)
 {
     CFTYcc420Planar source;
     CFTArgb8888Output destination;
@@ -187,8 +187,8 @@ static inline void sfxcnv_CnvNormalYcc420plnToArgb8888(SFXHandle *handle, SFXFra
     }
 }
 
-void SFX_CnvFrmArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output);
-void sfxcnv_CnvAlphaYcc420plnToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output);
+void SFX_CnvFrmArgb8888(SFXHandle *handle, SFXFrameInfo *frame, u32 *output);
+void sfxcnv_CnvAlphaYcc420plnToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, u32 *output);
 void sfxcnv_CnvFrmYUV422Field(SFXHandle *handle, SFXFrameInfo *frame, void *output);
 void sfxcnv_CnvFrmYUV422(SFXHandle *handle, SFXFrameInfo *frame, void *output);
 void sfxcnv_CnvToYuv422(SFXHandle *handle, SFXFrameInfo *frame, void *output);
@@ -202,7 +202,7 @@ void SFX_CnvFrmARGB8888(SFXHandle *handle, SFXFrameInfo *frame, void *output)
     SFX_CnvFrmArgb8888(handle, frame, output);
 }
 
-void SFX_CnvFrmArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output)
+void SFX_CnvFrmArgb8888(SFXHandle *handle, SFXFrameInfo *frame, u32 *output)
 {
     CFTArgb8888Output destination;
     CFTTiledFrame source;
@@ -290,7 +290,7 @@ void sfxcnv_CnvToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, u32 *output)
 // 0x00001F84..0x000023CC
 
 /* The first half is the normal conversion without a table, the second half converts the alpha plane. */
-void sfxcnv_CnvAlphaYcc420plnToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output)
+void sfxcnv_CnvAlphaYcc420plnToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, u32 *output)
 {
     CFTYcc420Planar second_source;
     CFTArgb8888Output second_destination;

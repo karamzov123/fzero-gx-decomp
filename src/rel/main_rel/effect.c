@@ -5599,7 +5599,7 @@ void effect_draw_car_ufo(EffectObject *this)
 {
     CarBody *sub = this->user_data;
     f32 alpha;
-    void *g;
+    AvModel *g;
     Mtx buf;
 
     alpha = (this->timer < 0x14) ? 0.05f * this->timer : 1.0f;

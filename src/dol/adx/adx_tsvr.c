@@ -30,7 +30,7 @@ u32 adxt_hndl_work[4];
 extern s32 adxt_vsync_cnt;
 
 
-extern void ADXSTM_EntryEosFunc(ADXStream *stream, ADXStreamEosCallback callback, void *object);
+extern void ADXSTM_EntryEosFunc(ADXStream *stream, ADXStreamEosCallback callback, ADXTHandle *object);
 
 void adxt_stat_decinfo(ADXTHandle *adxt);
 void adxt_nlp_trap_entry(void *object);
