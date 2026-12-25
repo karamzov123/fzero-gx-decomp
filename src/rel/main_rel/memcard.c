@@ -294,7 +294,7 @@ extern void car_get_name(u8, s16, u32 *);
 extern char *car_get_name(s16, s16, char *);
 #define car_get_name(c, l, out) (car_get_name)((s16)(c), (l), (char *)(out))
 #endif
-extern const char *DVDGetCurrentDiskID(void);
+extern DVDDiskID *DVDGetCurrentDiskID(void);
 extern void VISetPreRetraceCallback(void (*func)(void));
 #ifdef __MWERKS__
 extern int __CARDGetFontEncode(void);
@@ -6024,7 +6024,7 @@ void memcard_update_list_mode(CardTask *card_slot) {
  u32 len;
  const char *game;
  char *end;
- game = DVDGetCurrentDiskID();
+ game = (const char *)DVDGetCurrentDiskID();
  prefix = memcard_file_types[2].name;
  len = strlen(prefix);
  end = strstr(p->work->stat.fileName, ".dat");
@@ -6046,7 +6046,7 @@ void memcard_update_list_mode(CardTask *card_slot) {
  u32 len;
  const char *game;
  char *end;
- game = DVDGetCurrentDiskID();
+ game = (const char *)DVDGetCurrentDiskID();
  prefix = memcard_file_types[4].name;
  len = strlen(prefix);
  end = strstr(p->work->stat.fileName, ".dat");
@@ -6069,7 +6069,7 @@ void memcard_update_list_mode(CardTask *card_slot) {
  u32 len;
  const char *game;
  char *end;
- game = DVDGetCurrentDiskID();
+ game = (const char *)DVDGetCurrentDiskID();
  prefix = memcard_file_types[5].name;
  len = strlen(prefix);
  end = strstr(p->work->stat.fileName, ".dat");
@@ -6145,7 +6145,7 @@ void memcard_add_list_entry(CardTask *ctx, s32 file_type) {
     u32 value;
     size_t n;
 
-    code = DVDGetCurrentDiskID();
+    code = (const char *)DVDGetCurrentDiskID();
     info = &memcard_file_types[file_type];
     len = strlen(info->name);
     dat_ext = strstr(ctx->work->stat.fileName, ".dat");
@@ -7380,7 +7380,7 @@ void memcard_update_check_mode(CardTask *card_slot)
             case -128: case -3: s->submode_request = MEMCARD_SM_ERROR; break;
             case -4: case -10: s->file_no++; break;
             case 0:
-                game = DVDGetCurrentDiskID();
+                game = (const char *)DVDGetCurrentDiskID();
                 end = (u8 *)strstr((const char *)(&s->work->stat), ".dat");
                 if (strncmp((char *)s->work->stat.gameName, game, 4) == 0 &&
                     strncmp((char *)s->work->stat.company, memcard_str_8p, 2) == 0) {

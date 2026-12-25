@@ -6,16 +6,9 @@
 #include "sofdec/mpv_context.h"
 
 /* --- rel/movie_module/MPVMC08_ClearFuncTbl.c --- */
-typedef struct {
-    unsigned int function0;
-    unsigned int function1;
-    unsigned int function2;
-    unsigned int function3;
-} MpvMc08FuncTbl;
+const MPVMCFunctionTable mpv_mc08_empty_funcs __attribute__((aligned(8))) = { 0 };
 
-const MpvMc08FuncTbl mpv_mc08_empty_funcs __attribute__((aligned(8))) = { 0 };
-
-void MPVMC08_ClearFuncTbl(MpvMc08FuncTbl *param) {
+void MPVMC08_ClearFuncTbl(MPVMCFunctionTable *param) {
     *param = mpv_mc08_empty_funcs;
 }
 

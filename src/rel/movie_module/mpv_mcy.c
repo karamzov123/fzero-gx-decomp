@@ -4,22 +4,10 @@
 #include "sofdec/mpv_context.h"
 
 /* --- rel/movie_module/MPVMC16_ClearFuncTbl.c --- */
-typedef struct {
-    u32 a;
-    u32 b;
-    u32 c;
-    u32 d;
-} Quad;
+const MPVMCFunctionTable mpv_mc16_empty_funcs = {0, 0, 0, 0};
 
-const Quad mpv_mc16_empty_funcs = {0, 0, 0, 0};
-
-typedef struct {
-    u8 pad[0x34];
-    Quad q;
-} MpvMc16FuncTblView;
-
-void MPVMC16_ClearFuncTbl(MpvMc16FuncTblView *p) {
-    p->q = mpv_mc16_empty_funcs;
+void MPVMC16_ClearFuncTbl(MPVMCContext *context) {
+    context->functions16 = mpv_mc16_empty_funcs;
 }
 
 void MPVMC16_OneRef1p(MPVMCContext *context) {

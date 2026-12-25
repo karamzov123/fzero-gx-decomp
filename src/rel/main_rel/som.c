@@ -478,10 +478,10 @@ u8 som_read_byte_sync(void *file, u8 *buffer) {
     return result;
 }
 
-extern uintptr_t load_read_async(void *a, void *buf, s32 n, u32 off, void (*cb)(uintptr_t));
+extern uintptr_t load_read_async(LoadHandle *handle, void *addr, s32 length, u32 offset, void (*callback)(uintptr_t));
 extern void som_read_callback(uintptr_t request);
 
-static inline void som_start_read(void *file, void **buffers, int n) {
+static inline void som_start_read(LoadHandle *file, void **buffers, int n) {
     uintptr_t queued;
     DCInvalidateRange(buffers[som_read_buffer_index], som_async_buffer_size);
     som_read_done = SOM_READ_PENDING;

@@ -27,18 +27,12 @@
 #include "rel/main_rel/avline_api.h"
 #include "game/car_id.h"
 
-/* One entry of the selection table that emb_projection_set_customize_selection installs (8 bytes). */
-typedef struct {
-    u8 index;
-    u8 pad_1[7];
-} EmbProjectionPart;
-
 /* State of the emblem projection: retail places these `= 0` objects first in .bss. */
 u32 emb_projection_unused_u32 = 0;
 u8 emb_projection_customize_show_all = 0;
 u8 emb_projection_customize_category = 0;
 u8 emb_projection_draw_disabled = 0;
-EmbProjectionPart *emb_projection_customize_parts = 0;
+MachinePart *emb_projection_customize_parts = 0;
 MachineParts *emb_projection_customize_table = 0;
 u32 emb_projection_cleared_u32 = 0;
 f32 emb_projection_near;
@@ -55,7 +49,7 @@ u8 emb_projection_view_counts[4] = {0};
 extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
-extern void PSMTXScale(void *, f32, f32, f32);
+extern void PSMTXScale(Mtx m, f32 x, f32 y, f32 z);
 extern void GXCopyTex(void *, u8);
 extern void GXSetTevColor(s32 id, GXColor color);
 extern void gxutil_set_projectionv(void *);
@@ -168,7 +162,7 @@ void emb_projection_draw_depth_map(EmbProjection *projector, EmbProjectionView *
     near = emb_projection_near;
     far = emb_projection_far;
     range = far - near;
-    PSMTXScale(&depth_mtx, 0.0f, 0.0f, 0.0f);
+    PSMTXScale(depth_mtx.m, 0.0f, 0.0f, 0.0f);
     ratio = far / range;
     depth_mtx.m[0][2] = ratio;
     depth_mtx.m[0][3] = (far * near) / range;
@@ -828,9 +822,9 @@ static inline void emb_projection_draw_part_on_selected_body(EmbProjection *ref,
     part = ctx->emblem->part;
     if (part != 0) {
         if (part == 1) {
-            res = parts_get_cockpit_point(emb_projection_customize_table[emb_projection_customize_parts->index]);
+            res = parts_get_cockpit_point(emb_projection_customize_table[emb_projection_customize_parts->id]);
         } else if (part == 2) {
-            res = parts_get_booster_point(emb_projection_customize_table[emb_projection_customize_parts->index]);
+            res = parts_get_booster_point(emb_projection_customize_table[emb_projection_customize_parts->id]);
         }
         mathutil_mtxA_translate(res);
     }
@@ -841,7 +835,7 @@ static inline void emb_projection_draw_part_on_selected_body(EmbProjection *ref,
 void emb_projection_draw_customize_part(EmbProjection *ref, EmbProjectionView *ctx) {
     Car *obj;
     CarPart *tbl;
-    EmbProjectionPart *sel;
+    MachinePart *sel;
     s16 idx;
     s32 b;
     s32 a;
@@ -851,19 +845,19 @@ void emb_projection_draw_customize_part(EmbProjection *ref, EmbProjectionView *c
         return;
     }
     a = tbl[0].index;
-    b = sel[0].index;
-    if (a == b && tbl[1].index == sel[1].index && tbl[2].index == sel[2].index && emb_projection_customize_show_all == 0) {
+    b = sel[0].id;
+    if (a == b && tbl[1].index == sel[1].id && tbl[2].index == sel[2].id && emb_projection_customize_show_all == 0) {
         if (emb_projection_customize_category == ctx->emblem->part) {
             emb_projection_draw_part_on_own_body(ref, ctx);
         }
     } else if (emb_projection_customize_show_all != 0) {
         idx = ctx->emblem->part;
-        if (tbl[idx].index == sel[idx].index) {
+        if (tbl[idx].index == sel[idx].id) {
             emb_projection_draw_part_on_selected_body(ref, ctx);
         }
     } else {
         idx = ctx->emblem->part;
-        if (emb_projection_customize_category == idx && tbl[idx].index == sel[idx].index) {
+        if (emb_projection_customize_category == idx && tbl[idx].index == sel[idx].id) {
             if (a != b) {
                 emb_projection_draw_part_on_selected_body(ref, ctx);
             } else {
@@ -874,7 +868,7 @@ void emb_projection_draw_customize_part(EmbProjection *ref, EmbProjectionView *c
 }
 
 
-void emb_projection_set_customize_selection(u8 category, MachineParts *part_models, EmbProjectionPart *selected_parts, u8 show_all) {
+void emb_projection_set_customize_selection(u8 category, MachineParts *part_models, MachinePart *selected_parts, u8 show_all) {
     emb_projection_customize_show_all = show_all;
     emb_projection_customize_category = category;
     emb_projection_customize_parts = selected_parts;

@@ -50,7 +50,7 @@ extern char *car_code_names[];
 
 extern void car_print_tex_list(struct AvTextureList *);
 extern void car_draw_model_tex_info(CarModel *, u8, s16, s16, u32, f32);
-extern u32 av_disp_calc_tex_size(struct AvTextureList *);
+extern u32 av_disp_calc_tex_size(struct AvTextureList *list);
 
 extern void car_free_array(void *, s8);
 extern void car_draw_emblem_part_common(void *car, u32 part, u32 flags, f32 alpha);

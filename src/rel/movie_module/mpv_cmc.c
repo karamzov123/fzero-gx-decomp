@@ -2,7 +2,7 @@
 #include "sofdec/mpv_context.h"
 
 extern void MPVMC16_ClearFuncTbl(MPVMCContext *context);
-extern void MPVMC08_ClearFuncTbl(MPVMCFunction functions[4]);
+extern void MPVMC08_ClearFuncTbl(MPVMCFunctionTable *table);
 
 void MPVCMC_InitSecondaryBlocks(MPVContext *context) {
     u8 *destination;
@@ -11,7 +11,7 @@ void MPVCMC_InitSecondaryBlocks(MPVContext *context) {
     s32 count;
     s32 i;
 
-    MPVMC08_ClearFuncTbl(context->mc.functions08);
+    MPVMC08_ClearFuncTbl(&context->mc.functions08);
     MPVMC16_ClearFuncTbl(&context->mc);
     output = &context->secondary_output_blocks;
     blocks = output->blocks;

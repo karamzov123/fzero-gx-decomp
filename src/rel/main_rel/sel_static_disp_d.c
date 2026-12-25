@@ -1,3 +1,4 @@
+#include "dol/runtime.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/bg_aur_b_api.h"
@@ -29,7 +30,6 @@ extern u8 __lower_map[];
 #include "msl/stdlib.h"
 #include "rel/main_rel/archive.h"
 #include "rel/main_rel/car_api.h"
-extern void *bsearch(const void *key, const void *base, u32 count, u32 size, void *compare);
 extern void av_load_free_texture_list(void *list);
 extern void av_load_free_model_archive(void *archive);
 #ifdef __MWERKS__
@@ -527,7 +527,7 @@ void parts_draw_body_common(CarPart *parts, void **cockpit, void **booster, s16 
     }
     for (i = 0; i < PART_KINDS; i++) {
         if (parts_get_kind(parts[i].index) == PART_BODY) {
-            model = *parts[i].lods[lod]->entries;
+            model = parts[i].lods[lod]->entries->model;
             if (model != NULL) {
                 gxutil_load_pos_nrm_mtxA();
                 parts_set_color_callback(PART_BODY, parts[i].index);
@@ -571,7 +571,7 @@ void parts_draw_cockpit_common(CarPart *parts, void *origin, s16 lod, int immedi
         }
         for (i = 0; i < PART_KINDS; i++) {
             if (parts_get_kind(parts[i].index) == PART_COCKPIT) {
-                model = *parts[i].lods[lod]->entries;
+                model = parts[i].lods[lod]->entries->model;
                 if (model != NULL) {
                     mathutil_mtxA_translate(origin);
                     gxutil_load_pos_nrm_mtxA();
@@ -614,7 +614,7 @@ void parts_draw_booster_common(CarPart *parts, void *origin, s16 lod, int immedi
         }
         for (i = 0; i < PART_KINDS; i++) {
             if (parts_get_kind(parts[i].index) == PART_BOOSTER) {
-                model = *parts[i].lods[lod]->entries;
+                model = parts[i].lods[lod]->entries->model;
                 if (model != NULL) {
                     mathutil_mtxA_translate(origin);
                     gxutil_load_pos_nrm_mtxA();
@@ -1148,7 +1148,7 @@ void parts_calc_record_parameters(s16 index, MachineParameterRecord *out) {
 
 /* fzgx:begin parts_init_name_codes */
 /* Fill in the part codes of the named machines. */
-void parts_init_name_codes(u32 *out, s16 count) {
+void parts_init_name_codes(s32 *out, s16 count) {
     u32 codes[77] = {
         0x0434, 0x05C9, 0x06AC, 0x08C5, 0x0AED, 0x0C4A, 0x0CD2, 0x0DE4, 0x0F15, 0x10A1, 0x11F6, 0x1500, 0x18C9,
         0x1900, 0x1963, 0x1C01, 0x1C23, 0x1CA0, 0x1E75, 0x2277, 0x2544, 0x258B, 0x2611, 0x26C5, 0x2890, 0x28A0,
@@ -1243,7 +1243,7 @@ char *parts_get_car_name(s16 body, s16 cockpit, s16 booster, char *out, s16 lang
 
     code = (body << 10) | ((cockpit - 25) << 5) | (booster - 50);
     key = (s16)code;
-    found = bsearch(&key, parts_name_codes, 77, 4, parts_compare_name_code);
+    found = bsearch(&key, parts_name_codes, 77, 4, (BsearchCompareFunc)parts_compare_name_code);
     if (found == NULL) {
         index = -1;
     } else {

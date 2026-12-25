@@ -1,3 +1,4 @@
+#include "sofdec/adx_lib.h"
 #include "sofdec/lsc.h"
 #include "types.h"
 #include "msl/string.h"
@@ -29,60 +30,9 @@ u32 adxt_hndl_work[4];
 extern s32 adxt_vsync_cnt;
 
 
-extern void ADXERR_CallErrFunc1(const char *);
-extern void ADXERR_CallErrFunc2(const char *, char *);
-extern void ADXT_Stop(ADXTHandle *);
-extern s32 ADXSJD_GetStat(void *);
-extern s32 ADXSJD_GetNumChan(void *);
-extern s32 ADXSJD_GetBlkSmpl(void *);
-extern s32 ADXSJD_GetSfreq(void *);
-extern s32 ADXSJD_GetNumLoop(void *);
-extern s32 ADXSJD_GetLpEndOfst(void *);
-extern s32 ADXSJD_GetLpEndPos(void *);
-extern s32 ADXSJD_GetLpStartOfst(void *);
-extern s32 ADXSJD_GetLpStartPos(void *);
-extern s32 ADXSJD_GetTotalNumSmpl(void *);
-extern s32 ADXSJD_GetOutBps(void *);
-extern s32 ADXSJD_GetFormat(void *);
-extern void *ADXSJD_GetSpsdInfo(void *);
-extern s32 ADXSJD_GetDefPan(void *, s32);
-extern s32 ADXSJD_GetDefOutVol(void *);
-extern void ADXSJD_RestoreSnapshot(void *);
-extern void ADXSJD_TakeSnapshot(AdxSjdHandle *handle);
-extern void ADXSJD_SetTrapNumSmpl(void *, s32);
-extern void ADXSJD_SetTrapDtLen(void *, s32);
-extern void ADXSJD_SetTrapCnt(void *, s32);
-extern void ADXSJD_EntryTrapFunc(void *, void (*)(void *), void *);
-extern void ADXSJD_SetDecPos(void *, s32);
-extern s32 ADXSJD_GetDecNumSmpl(AdxSjdHandle *handle);
-extern void ADXSJD_Stop(void *);
-extern void ADXSJD_Start(void *);
-extern void ADXSJD_ExecHndl(void *);
-extern void ADXSJD_TermSupply(void *);
-extern void ADXSJD_SetMaxDecSmpl(void *, s32);
-extern void ADXRNA_SetTransSw(AXRNAHandle *, s32);
-extern s32 ADXRNA_GetNumData(AXRNAHandle *);
-extern s32 ADXRNA_GetNumRoom(AXRNAHandle *);
-extern void ADXRNA_SetPlaySw(AXRNAHandle *, s32);
-extern void ADXRNA_SetBitPerSmpl(AXRNAHandle *, s32);
-extern void ADXRNA_SetSfreq(AXRNAHandle *, s32);
-extern void ADXRNA_SetNumChan(AXRNAHandle *, s32);
-extern void ADXRNA_SetTotalNumSmpl(AXRNAHandle *, s32);
-extern void ADXRNA_SetOutVol(AXRNAHandle *, s32);
-extern void ADXRNA_SetStmHdInfo(AXRNAHandle *, void *);
-extern void ADXRNA_SetOutPan(AXRNAHandle *, s32, s32);
-extern int ADXT_GetNumChan(ADXTHandle *adxt);
-extern int ADXT_GetStat(ADXTHandle *adxt);
-extern void adxt_start_stm(ADXTHandle *, const char *, void *, s32, s32);
-extern s32 ADXSTM_GetStat(void *);
-extern void ADXSTM_SetEos(void *, s32);
 extern void ADXSTM_EntryEosFunc(void *, void (*)(void *), void *);
-extern u32 ADXSTM_Seek(ADXStream *stream, u32 position);
-extern void ADXERR_ItoA2(s32, s32, char *, s32);
-extern void ADXT_GetTranspose(ADXTHandle *, s32 *, s32 *);
-extern void ADXT_SetTranspose(ADXTHandle *handle, int semitones, int cents);
 extern void ADXAMP_SetSfreq(void *, s32);
-extern void SJ_SplitChunk(const SJCK *, s32, SJCK *, SJCK *);
+extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 
 void adxt_stat_decinfo(ADXTHandle *adxt);
 void adxt_nlp_trap_entry(void *object);
@@ -244,7 +194,7 @@ void adxt_stat_decinfo(ADXTHandle *adxt) {
     }
     nch = ADXSJD_GetNumChan(sjd);
     if (nch > adxt->maximum_channels) {
-        ADXERR_ItoA2(nch, adxt->maximum_channels, buf, 16);
+        ADXERR_ItoA2(nch, adxt->maximum_channels, (signed char *)buf, 16);
         ADXERR_CallErrFunc2("E9081001 adxt_stat_decinfo: can't play this number of channels", buf);
         ADXT_Stop(adxt);
         return;

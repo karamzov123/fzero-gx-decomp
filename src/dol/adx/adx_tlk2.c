@@ -7,7 +7,7 @@
 #include "sofdec/adxt.h"
 
 
-void ADXT_StartFname(ADXTHandle *adxt, char *filename) {
+void ADXT_StartFname(ADXTHandle *adxt, const char *filename) {
     if (adxt == 0 || filename == 0) {
         ADXERR_CallErrFunc1("E02080807 ADXT_StartFname: parameter error");
     } else {

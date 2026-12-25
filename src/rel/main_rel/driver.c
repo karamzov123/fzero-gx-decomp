@@ -45,13 +45,13 @@ typedef Vec3 DriverVec;
 extern VIRetraceCallback VISetPreRetraceCallback(VIRetraceCallback callback);
 extern VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback callback);
 extern void driver_load(s8 car_kind, s8 chara_id, Driver *driver, s32 arc, Vec3 *seat);
-extern u32 av_disp_calc_tex_size(void *list);
+extern u32 av_disp_calc_tex_size(struct AvTextureList *list);
 extern void av_load_free_texture_list(void *value);
 extern void driver_draw(Driver *self, s32 enlarged);
 extern void driver_update(Driver *driver, CarBody *car);
 extern void driver_calc_mtxA_from_pose(DriverPose *pose, u32 joint);
 #include "mathutil_data.h"
-extern void **av_disp_get_mtx_table(void);
+extern Mtx **av_disp_get_mtx_table(void);
 extern void driver_update_torso(Driver *driver, CarBody *veh);
 extern void driver_update_head(Driver *driver, CarBody *veh);
 extern void mathutil_mtxA_to_euler_zyx(void *self);
@@ -479,7 +479,7 @@ static inline s8 driver_get_joint_index(s32 c) {
 
 void driver_draw(Driver *self, s32 enlarged) {
 	s32 i;
-	void **out;
+	Mtx **out;
 	void *model;
 	CharacterPart *part;
 	AvModel *rec;
@@ -509,7 +509,7 @@ void driver_draw(Driver *self, s32 enlarged) {
 					const s8 *str = (const s8 *)part->joints;
 					u8 c = str[j];
 					s8 idx = driver_get_joint_index(c);
-					out[j] = self->joints[idx];
+					out[j] = &self->joints[idx];
 				}
 			} else if ((rec->flags & 0xC) != 0) {
 				av_disp_reset_model_mtxs(rec, 0);

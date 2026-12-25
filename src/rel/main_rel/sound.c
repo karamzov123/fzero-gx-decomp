@@ -1,3 +1,5 @@
+#include "dol/sasnd.h"
+#include "sofdec/adx_lib.h"
 #include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/replay_api.h"
@@ -84,9 +86,7 @@ typedef struct ADX_AMP ADX_AMP;
 typedef struct LSCObject LSCObject;
 
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
-extern void ADXM_SetupThrd(void *params);
 extern void ADXGC_SetupDvdFs(u32 *p);
-extern s32 SndInit(u32 externalMemory, u32 bankRamSize, u32 waveRamSize, u32 bankRam, u32 aram_base);
 extern void sound_snd_error_callback(void);
 extern void sound_command_callback(void);
 extern void sound_send_system_command(u32 bank, u32 command, s32 command_value);
@@ -94,14 +94,7 @@ extern void AXRegisterCallback(void (*callback)(void));
 extern void ADXT_Init(void);
 extern void ADXT_SetOutputMono(s32 value);
 extern void ADXT_EntryErrFunc(void (*callback)(void *object, const char *message), void *object);
-extern void SndSetFxHeap(s32 value);
-extern void SndSetErrorCallback(void (*callback)(s32, u32));
-extern void SndSetCommandCallback(void (*callback)(u32, u32));
-extern void SndUpdate(void);
 extern void sound_send_track_command(s32, u32, s32);
-extern s32 SndSendCommand(u32 value);
-extern s32 SndSendSystemCommand(u16 id, u32 command, s16 value);
-extern s32 SndSendControlChange(u32 bank, u32 part, u32 command, u32 setting);
 extern void sound_play_course_out_se(s32 value);
 extern s8 car_get_kind(s8 index);
 extern int ADXT_GetStat(ADXTHandle *adxt);
@@ -110,16 +103,10 @@ extern void ADXT_Pause(ADXTHandle *handle, s32 paused);
 #ifdef __MWERKS__
 #else
 #endif
-extern s32 SndSendTrackCommand(s32 track, s32 command, s32 setting);
-extern s32 SndFreeBank(u32 bankIndex);
 extern void sound_stream_fade_update(void);
 extern void ADXM_ExecMain(void);
 extern void sound_system_restart(void);
-extern u32 SndExit(void);
 #if VERSION == VERSION_PAL
-extern void SndSetAreaSizes(s32 *a, s32 *b);
-extern void SndLoadBankAndWaves(void *tbl, void *bin, u32 n);
-extern void SndAttachBank(u32 n);
 extern s32 sound_bank_area_sizes[16];
 extern s32 sound_wave_area_sizes[16];
 #endif
@@ -137,9 +124,6 @@ extern void sound_update_noop(void);
 extern void sound_update_final_lap_bgm(void);
 extern void sound_unload_mode_bank(void);
 extern BOOL DVDOpen(const char *fileName, DVDFileInfo *fileInfo);
-extern s32 SndSendFxCommand(s32 command, u32 fx_word);
-extern u32 SndLoadBank(void *, u32);
-extern void ADXT_StartFname(void *, const char *);
 #ifdef __MWERKS__
 extern Car *car_find_data_by_kind(s8 id);
 #else
@@ -150,7 +134,6 @@ extern f32 car_get_speed(s32 index);
 #include "game/part_info.h"
 extern CarBody *car_get_body(s32 index);
 extern void sound_stop_car_loop_sounds(void);
-extern s32 SndGetBankVolume(u32 bankIndex, s32 command);
 extern s32 ADXT_GetOutVol(ADXTHandle *adxt);
 extern u32 car_get_flags2(u32 index);
 extern void car_get_pos(s32 index, Vec3 *out);
@@ -1445,7 +1428,7 @@ void sound_system_init(void) {
     mem_util_set((void *)sound_bank_mem, 0, 0x28000);
     SndInit(1, 0x28000, 0x6be000, sound_bank_mem, sound_bank_aram);
 #if VERSION == VERSION_PAL
-    SndSetAreaSizes(sound_bank_area_sizes, sound_wave_area_sizes);
+    SndSetAreaSizes((u32 *)sound_bank_area_sizes, (u32 *)sound_wave_area_sizes);
     SndSetCommandCallback((void *)sound_command_callback);
 #else
     SndSetCommandCallback((void *)sound_command_callback);

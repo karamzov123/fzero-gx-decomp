@@ -20,7 +20,6 @@
 extern void __fstLoad(void);
 
 typedef volatile s32 vs32; /* fzgx-allow: S2 SDK asynchronous state */
-typedef void (*DVDLowCallback)(u32 intType);
 
 #include "dolphin/os/OSBootInfo.h"
 

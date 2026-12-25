@@ -36,7 +36,7 @@ static inline void adxerr_itoa(int value, signed char* string, int length)
     string[i] = '\0';
 }
 
-void ADXERR_ItoA2(int first_number, int second_number, signed char* string, int length)
+void ADXERR_ItoA2(s32 first_number, s32 second_number, signed char* string, s32 length)
 {
     adxerr_itoa(first_number, string, length);
     strncat((char*)string, " ", length - strlen((const char*)string) - 1);

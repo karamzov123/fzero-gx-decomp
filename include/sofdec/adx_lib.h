@@ -32,7 +32,7 @@ void ADX_SetDecodeSteAsMonoSw(u32 value);
 int ADX_DecodeSte4(const s8 *input, int num_samples, short *output_l, short delay_l[2], short *output_r, short delay_r[2], short coefficient0, short coefficient1, short *random_state, short random_multiplier, short random_increment);
 int ADX_DecodeMono4(const s8 *input, int num_blocks, short *output, short delay[2], short coefficient0, short coefficient1, short *random_state, short random_multiplier, short random_increment);
 /* dol/adx/adx_errs.c */
-void ADXERR_ItoA2(int first_number, int second_number, signed char* string, int length);
+void ADXERR_ItoA2(s32 first_number, s32 second_number, signed char* string, s32 length);
 void ADXERR_CallErrFunc2(const char *message1, const char *message2);
 void ADXERR_CallErrFunc1(const char *message);
 void ADXERR_Finish(void);
@@ -61,6 +61,7 @@ void ADXM_ExecMain(void);
 void ADXM_Lock(void);
 void ADXM_Unlock(void);
 int ADXM_IsSetupThrd(void);
+void ADXM_SetupThrd(ADXMThreadParams *params);
 void ADXM_ShutdownThrd(void);
 /* dol/adx/adx_rnaa.c */
 void ADXRNA_SetAdjsfreqFlg(AXRNAHandle *rna, s32 enabled);
@@ -175,7 +176,7 @@ void adxt_start_stm(ADXTHandle *adxt, const char *filename, void *directory, s32
 void ADXT_Destroy(ADXTHandle *adxt);
 ADXTHandle *ADXT_Create(s32 maximum_channels, void *work, s32 work_size);
 /* dol/adx/adx_tlk2.c */
-void ADXT_StartFname(ADXTHandle *adxt, char *filename);
+void ADXT_StartFname(ADXTHandle *adxt, const char *filename);
 /* dol/adx/adx_tsvr.c */
 void ADXT_ExecHndl(ADXTHandle *adxt);
 /* dol/adx/cri_cvfs.c */

@@ -1,3 +1,4 @@
+#include "rel/main_rel/sel_static_disp_d_api.h"
 #include "rel/main_rel/memcard_api.h"
 #include "dol/mathutil.h"
 #include "rel/main_rel/enemy_ctrl_c_api.h"
@@ -64,8 +65,6 @@ struct ArenaData {
 extern OrdTblNode ord_tbl_nodes[0x1000];
 #include "game/mode.h"
 
-extern u8 parts_name_codes[308];
-extern u8 parts_name_cache[];
 extern u32 game_rand_seed;
 #include "game/game_main.h"
 #include "dol/avfile.h"
@@ -114,7 +113,6 @@ extern u16 av_frame_set_draw_sync(void);
 #endif
 extern s32 av_frame_wait_draw_done(void);
 extern u32 av_frame_get_fifo_used(void);
-extern void parts_init_name_codes(void *data, s16 value);
 extern void mmu_map_range(u32 ea, uintptr_t pa, u32 size, u32 write_through, u32 cache_inhibit, u32 pp);
 extern void mmu_set_write_protect(uintptr_t start_ea, u32 size, u32 protect);
 
@@ -620,22 +618,16 @@ void main_init_race_select(void *race_setup) {
 }
 
 
-struct NameCacheInitView {
-    u8 bytes_before_code[8];
-    s32 code;
-    u8 name[0x3C];
-};
-
 
 void main_init_car_names(void) {
     s32 value;
     s16 index;
 
     parts_init_name_codes(parts_name_codes, 0x4d);
-    mem_util_set(parts_name_cache, 0, 0x5a4);
+    mem_util_set(&parts_name_cache, 0, sizeof(parts_name_cache));
     value = -1;
     for (index = 0; index < 0x14; index++) {
-        ((struct NameCacheInitView *)&parts_name_cache)[index].code = value;
+        parts_name_cache.entries[index].code = value;
     }
 }
 

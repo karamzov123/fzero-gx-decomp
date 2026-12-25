@@ -1,6 +1,7 @@
 #ifndef GAME_MAIN_REL_PARTS_H
 #define GAME_MAIN_REL_PARTS_H
 
+#include "dol/av_model_archive.h"
 #include "types.h"
 #include "game/main_rel/car_fmi.h"
 
@@ -12,12 +13,6 @@ typedef struct PartSelection {
     u8 pad_C[4];
 } PartSelection;
 
-typedef struct CarPartLod {
-    u32 count;
-    struct AvModel *models;
-    struct AvModel **entries;
-} CarPartLod;
-
 /* Three 0x360-byte records per vehicle. car_load_race_cars assigns each machine
  * 0xA20 bytes of car_part_buffers. The loader fills the first four LODs. */
 typedef struct CarPart {
@@ -25,7 +20,7 @@ typedef struct CarPart {
     u8 pad_2[0x1E];
     CarFmi fmi;
     void *textures;
-    CarPartLod *lods[6];
+    AvModelArchive *lods[6];
     u8 pad_35C[4];
 } CarPart;
 

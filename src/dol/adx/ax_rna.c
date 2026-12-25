@@ -601,7 +601,7 @@ int axrna_pan_tbl[31] = {
 };
 
 RNAResource *RNARES_Create(void);
-extern u32 RNARES_GetBuf(RNAResource *resource);
+extern int RNARES_GetBuf(RNAResource *resource);
 extern u32 RNARES_GetBufSize(RNAResource *resource);
 AXVPB *AXAcquireVoice(u32 priority, void (*callback)(void *), u32 user_context);
 extern void MIXInitChannel(AXVPB *voice, int mode, int input, int auxA, int auxB, int pan, int span, int fader);

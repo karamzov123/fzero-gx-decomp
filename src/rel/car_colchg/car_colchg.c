@@ -1,3 +1,4 @@
+#include "game/car_color_list.h"
 #include "dolphin/gx/GXLightObj.h"
 #include "rel/main_rel/light_api.h"
 #include "rel/main_rel/_prolog_d_api.h"
@@ -36,14 +37,6 @@
 
 
 
-/* one color entry of a machine's color list (car_color_lists): id -1 ends the list */
-typedef struct ColorEntry {
-    s16 id;
-    s16 unread_halfword;
-    u32 unread_word;
-    u32 color;  /* 0xRRGGBBAA */
-} ColorEntry;
-
 #include "game/car_colchg/car_colchg_types.h"
 
 
@@ -59,7 +52,6 @@ typedef struct ColorEntry {
 
 
 #include "game/game_main.h"
-extern ColorEntry *car_color_lists[];
 
 
 #include "rel/main_rel/task_manager.h"

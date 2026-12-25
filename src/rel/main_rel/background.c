@@ -108,7 +108,7 @@ extern void background_reset_object_anims(void);
 extern void background_update_common(void);
 extern void background_draw_common(void);
 extern void background_free_model_files(void);
-extern u32 av_disp_calc_tex_size(void *list);
+extern u32 av_disp_calc_tex_size(struct AvTextureList *list);
 extern void background_for_each_named_model(BackgroundNameRule *name_rules, NamedModelCallback callback);
 extern void background_find_start_models(int);
 extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
@@ -121,7 +121,7 @@ extern void objput_draw_model(void *value);
 extern void background_draw_joint_model(void *model, void *skeleton, void *joint_indices);
 extern void *car_get_progress(s32 index);
 #include "mathutil_data.h"
-extern f32 (**av_disp_get_mtx_table(void))[4];
+extern Mtx **av_disp_get_mtx_table(void);
 
 
 static BackgroundNameRule background_big_model_rules[] = {
@@ -2234,13 +2234,13 @@ void background_free_model_files(void) {
 
 // Points the model's matrix table at the joints its index list names, then draws it.
 void background_draw_joint_model_func(AvModel *model, Skeleton *skeleton, u8 *indices) {
-    f32 (**out)[4];
+    Mtx **out;
     s32 i;
 
     out = av_disp_get_mtx_table();
     i = 0;
     while (i < model->matrixCount) {
-        *out = skeleton->joints[indices[i]].mtx;
+        *out = &skeleton->joints[indices[i]].mtx;
         out++;
         i++;
     }

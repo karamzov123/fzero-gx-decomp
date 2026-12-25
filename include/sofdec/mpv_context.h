@@ -86,8 +86,13 @@ typedef struct DctFsriParams {
 typedef struct MPVMCContext MPVMCContext;
 typedef void (*MPVMCFunction)(MPVMCContext *context);
 
+/* one function per half-sample position of the reference block */
+typedef struct MPVMCFunctionTable {
+    MPVMCFunction functions[4];
+} MPVMCFunctionTable;
+
 struct MPVMCContext {
-    MPVMCFunction functions08[4];
+    MPVMCFunctionTable functions08;
     u8 unused_gap_bytes[4];
     f64 *block_output; /* 0x14: MPVCDEC_SkipPMacroblocks gathers 8x8 blocks here from reference0 */
     u8 *destination;   /* 0x18 */
@@ -96,7 +101,7 @@ struct MPVMCContext {
     const u8 *reference0;
     const u8 *reference1;
     u8 unused_bytes[8];
-    MPVMCFunction functions16[4]; /* 0x34 */
+    MPVMCFunctionTable functions16; /* 0x34 */
 };
 
 typedef struct MPVMacroblockSources {

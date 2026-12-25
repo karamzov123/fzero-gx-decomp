@@ -85,7 +85,7 @@ extern void skl_blend_to_motion(Skeleton *skeleton, const MotionRange *range, u3
 #endif
 extern void skl_aim_joint_at(Skeleton *skeleton, u32 joint, Vec3 *target);
 extern void av_load_free_texture_list(struct AvTextureList *textures);
-extern f32 (**av_disp_get_mtx_table(void))[4];
+extern Mtx **av_disp_get_mtx_table(void);
 #include "game/pad_state.h"
 #include "game/game_main.h"
 #include "mathutil_data.h"
@@ -2463,7 +2463,7 @@ static inline void rob_scroll_board_tex_mtxs(AvModel *node, Rob *rob) {
 }
 
 void rob_draw_common(Rob *rob, s32 is_clip) {
-    f32 (**o)[4];
+    Mtx **o;
     s32 i;
     s32 j;
     s32 k;
@@ -2474,7 +2474,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
     Skeleton *skeleton;
     Skeleton *lip;
     Skeleton *eye;
-    f32 (**out)[4];
+    Mtx **out;
     SkeletonJoint *p;
     f32 *mtx;
     SkeletonJoint *base;
@@ -2617,7 +2617,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
                 } else {
                     p = &skeleton->joints[part->joints[k]];
                 }
-                *o = p->mtx;
+                *o = &p->mtx;
             }
         } else if (node->flags & 0xC) {
             av_disp_reset_model_mtxs(node, 0);

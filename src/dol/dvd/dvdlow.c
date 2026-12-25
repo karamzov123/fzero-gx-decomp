@@ -10,7 +10,6 @@
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
 
-typedef void (*DVDLowCallback)(u32 intType);
 typedef struct DVDDiskID DVDDiskID;
 
 typedef struct DVDBuffer {

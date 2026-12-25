@@ -6,6 +6,7 @@
 
 typedef void (*ExitFunction)(void);
 typedef int (*BsearchCompareFunc)(const void *, const void *);
+void *bsearch(const void *key, const void *table_base, u32 num_members, u32 member_size, BsearchCompareFunc compare_members);
 
 /* dol/runtime/GCN_Mem_Alloc.c */
 void *__sys_alloc(u32 size);

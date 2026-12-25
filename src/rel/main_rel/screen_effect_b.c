@@ -63,7 +63,7 @@ extern void mathutil_mtxA_rotate_z(s32);
 #endif
 extern void gxutil_set_projectionv(f32 *);
 extern AvModelArchive *background_model_archive;
-extern u32 av_disp_calc_tex_size(void *list);
+extern u32 av_disp_calc_tex_size(struct AvTextureList *list);
 extern u16 sels_get_cup_course(s16 cup, s16 index);
 extern void stage_unload_select(void);
 #include "game/game_main.h"

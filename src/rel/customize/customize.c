@@ -116,9 +116,9 @@ extern void game_progress_add_music_to_shop(s32);
 int game_progress_is_part_in_shop(s16); /* rel/main_rel/spline_d.c */
 extern void parts_set_color_record(void *);
 #ifdef __MWERKS__
-extern void emb_projection_set_customize_selection(s16, MachineParts *, void *, u8);
+extern void emb_projection_set_customize_selection(s16 category, MachineParts *part_models, MachinePart *selected_parts, u8 show_all); /* retail passes the category as s16 */
 #else
-extern void emb_projection_set_customize_selection(u8, MachineParts *, void *, u8);
+extern void emb_projection_set_customize_selection(u8 category, MachineParts *part_models, MachinePart *selected_parts, u8 show_all);
 #endif
 extern void car_map_init_fzcar_sel(s16 *, s16, void *, s16, s16);
 s32 game_progress_is_item_in_shop(s16); /* rel/main_rel/spline_d.c */
@@ -3519,7 +3519,7 @@ void customize_parts_cust_init(void) {
     customize_owned_car_list_count = n;
     if (customize_garage[customize_state.garage_slot].entrant.emblem_count <= 4) {
         customize_setup_emb_projection();
-        emb_projection_set_customize_selection(customize_panel.category, customize_part_models.machines, &customize_panel, 0);
+        emb_projection_set_customize_selection(customize_panel.category, customize_part_models.machines, customize_panel.parts, 0);
         emb_projection_enable_draw();
         customize_parts_cust_dialog_active = 0;
     }
@@ -3784,9 +3784,9 @@ void customize_parts_cust_main(void) {
         }
         if (customize_panel.category < 3) {
             if (PAD_BIT(pad_buttons[customize_state.controller].held.buttons, 10)) {
-                emb_projection_set_customize_selection(customize_panel.category, customize_part_models.machines, &customize_panel, 1);
+                emb_projection_set_customize_selection(customize_panel.category, customize_part_models.machines, customize_panel.parts, 1);
             } else {
-                emb_projection_set_customize_selection(customize_panel.category, customize_part_models.machines, &customize_panel, 0);
+                emb_projection_set_customize_selection(customize_panel.category, customize_part_models.machines, customize_panel.parts, 0);
             }
         }
         if (result == -1) {

@@ -56,6 +56,8 @@ s32 SndSendSystemCommand(u16 id, u32 command, s16 value);
 s32 SndSendControlChange(u32 bank, u32 part, u32 command, u32 setting);
 s32 SndGetBankVolume(u32 bankIndex, s32 command);
 s32 SndAttachBank(u32 bankIndex);
+s32 SndLoadBankAndWaves(SndFileHeader *hdr, SndFileHeader *wave, u32 bankIndex);
+s32 SndLoadBank(SndFileHeader *data, u32 bankIndex);
 s32 SndSetAreaSizes(u32 *bankSize, u32 *waveSize);
 s32 SndFreeBank(u32 bankIndex);
 void SndPushOutCommand(u32 command);

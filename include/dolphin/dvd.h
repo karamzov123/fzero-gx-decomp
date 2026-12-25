@@ -69,6 +69,7 @@ s32 DVDReadPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, s32 p
 /* dol/dvd/dvdlow.c */
 void __DVDInitWA(void);
 void __DVDInterruptHandler(__OSInterrupt interrupt, OSContext *context);
+typedef void (*DVDLowCallback)(u32 intType);
 BOOL __DVDLowTestAlarm(OSAlarm *alarm);
 /* dol/dvd/dvdqueue.c */
 void __DVDClearWaitingQueue(void);
