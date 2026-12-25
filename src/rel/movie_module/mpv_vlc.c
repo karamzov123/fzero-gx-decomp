@@ -2,11 +2,7 @@
 #include "sofdec/mpv_tables.h"
 #include "sofdec/mpv.h"
 #include "sofdec/mpv_context.h"
-
-typedef struct DivResult {
-    s32 quot;
-    s32 rem;
-} DivResult;
+#include "msl/stdlib.h"
 
 /* Active VLC table pointers (.bss 0x68F0..0x6948; reversed by -inline deferred) */
 s16 *mpvvlc_mbai_i_0; /* mpvvlc_mbai_i_0 */
@@ -51,7 +47,6 @@ unsigned char mpvvlt2_c_dcsiz[0x400];     /* mpvvlt2_c_dcsiz */
 u32 mpvvlt_run_level_8[0x80];       /* mpvvlt_run_level_8 */
 
 extern void UTY_MemcpyD(unsigned int *destination, unsigned int *source, unsigned int count);
-extern DivResult div(s32 numer, s32 denom);
 void mpvvlc_InitMbaiIpic(void);
 void mpvvlc_InitMbaiPpic(void);
 void mpvvlc_InitMbaiBpic(void);
@@ -106,7 +101,7 @@ void MPVVLC_GetMacroblockOffset(MPVContext *movie, s32 index, MPVBlockOffsets *o
 }
 
 void MPVVLC_CalcMacroblockOffset(MPVContext *movie, s32 index, MPVBlockOffsets *out, MPVPlaneSet *strides) {
-    DivResult d = div(index, movie->condition_state.picture.macroblocks_per_row);
+    div_t d = div(index, movie->condition_state.picture.macroblocks_per_row);
     s32 chroma_stride = strides->chroma_stride;
     s32 luma_stride = strides->luma_stride;
 
