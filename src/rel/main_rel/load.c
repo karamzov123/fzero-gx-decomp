@@ -25,11 +25,6 @@
 #include "rel/main_rel/_prolog_api.h"
 
 
-
-
-
-
-
 /* bitmap sets: per set, ten (bitmap, heap_id) pairs ended by -1 */
 extern s32 load_mode_bitmap_sets[15][10][2];
 
@@ -127,7 +122,6 @@ void load_stream_aram_done(uintptr_t request) {
     load_stream_aram_busy = 0;
 }
 
-#define HALF ((load_stream_buffer_size >> 1) & ~31)
 
 void load_update(void) {
     LoadCommand *cmd;
@@ -187,7 +181,7 @@ void load_update(void) {
         load_stream_work.total = av_file_get_size(file);
         load_stream_work.index = 0;
         load_stream_work.remaining = OSRoundUp32B(load_stream_work.total);
-        load_stream_work.chunk = MIN(load_stream_work.remaining, HALF);
+        load_stream_work.chunk = MIN(load_stream_work.remaining, (load_stream_buffer_size >> 1) & ~31);
         slot = load_alloc_slot(load_stream_work.total);
         load_stream_work.slot = slot;
         if (slot == NULL) {
@@ -198,7 +192,7 @@ void load_update(void) {
         }
         slot->id = (s32)cmd->first_arg;
         load_stream_read_state = 1;
-        if (!av_file_read_async(file, load_stream_buffer, load_stream_work.chunk, load_stream_work.index * HALF, load_stream_read_done,
+        if (!av_file_read_async(file, load_stream_buffer, load_stream_work.chunk, load_stream_work.index * ((load_stream_buffer_size >> 1) & ~31), load_stream_read_done,
                          load_stream_clear_read_state, 0)) {
             OSPanic("load.c", 0x150, "cannot read file\n");
         }
@@ -215,8 +209,8 @@ void load_update(void) {
         }
     case 8:
     transfer:
-        buffer = load_stream_buffer + HALF * (load_stream_work.index & 1);
-        dest = (LoadSlot *)(uintptr_t)(load_stream_work.slot->addr + load_stream_work.index * HALF);
+        buffer = load_stream_buffer + ((load_stream_buffer_size >> 1) & ~31) * (load_stream_work.index & 1);
+        dest = (LoadSlot *)(uintptr_t)(load_stream_work.slot->addr + load_stream_work.index * ((load_stream_buffer_size >> 1) & ~31));
         load_stream_aram_busy = 1;
         ARQPostRequest(&load_arq_request, 0, 0, 1, (uintptr_t)buffer, (uintptr_t)dest, load_stream_work.chunk, load_stream_aram_done);
         load_stream_work.index++;
@@ -225,10 +219,10 @@ void load_update(void) {
             cmd->type = 10;
             break;
         }
-        load_stream_work.chunk = MIN(load_stream_work.remaining, HALF);
-        buffer = load_stream_buffer + HALF * (load_stream_work.index & 1);
+        load_stream_work.chunk = MIN(load_stream_work.remaining, (load_stream_buffer_size >> 1) & ~31);
+        buffer = load_stream_buffer + ((load_stream_buffer_size >> 1) & ~31) * (load_stream_work.index & 1);
         load_stream_read_state = 1;
-        if (!av_file_read_async(&load_stream_work.file, buffer, load_stream_work.chunk, load_stream_work.index * HALF,
+        if (!av_file_read_async(&load_stream_work.file, buffer, load_stream_work.chunk, load_stream_work.index * ((load_stream_buffer_size >> 1) & ~31),
                          load_stream_read_done, load_stream_clear_read_state, 0)) {
             OSPanic("load.c", 0x195, "cannot read file\n");
         }

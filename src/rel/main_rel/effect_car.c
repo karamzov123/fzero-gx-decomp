@@ -296,14 +296,6 @@ void effect_car_update(EffectObject *effect) {
     } else effect->flags |= 0x2000;
     if (flags & 0x800000) bg_noise_set_level(0.15f);
 }
-#undef F32_AT
-#undef U32_AT
-#undef S16_AT
-#undef DISTANCE
-#undef F32_AT
-#undef U32_AT
-#undef S16_AT
-#undef DISTANCE
 // Stub function that immediately returns.
 void effect_car_draw(EffectObject *effect) {
 }
@@ -926,8 +918,6 @@ void effect_car_spawn_thunder01(EffectObject *car_addr, Vec3 *ground_normal) {
         wheel++;
     } while (--count > 0);
 }
-#undef CARF
-#undef CARF
 /* Sparks along the side walls a machine scrapes: one burst per frame, spread along each corner's last movement.
  * F-Zero AX has the same function (main.dol 80043260, read as evidence only), statement for statement. */
 void effect_car_spawn_drift_ptcl(EffectObject *car, Vec3 *normal) {
@@ -2341,7 +2331,6 @@ void effect_car_spawn_explosion(EffectObject *self, Vec3 *ground_normal) {
     effect_car_spawn_spark_burst(self, ground_normal, 1.0f, 1.0f);
     effect_car_spawn_spark_burst(self, ground_normal, 1.0f, 1.0f);
 }
-#undef EFFECT_RAND
 
 void effect_car_spawn_spark_burst(EffectObject *source, Vec3 *dir, f32 strength, f32 spread) {
     EffectObject s;
@@ -2798,7 +2787,6 @@ static void effect_car_stripped_two_hundred_range_constants(f32 *f) {
 }
 
 /* Matrix A lives in the locked cache: row-major 3x4, translation in column 3. */
-#define MTXA_ROW(r) ((f32 *)(LC_BASE + 0x10 * (r)))
 
 void effect_car_spawn_ufo_thunder02(EffectObject *car, Vec3 *ground_normal) {
     EffectObject work;
@@ -2874,7 +2862,6 @@ void effect_car_spawn_ufo_thunder02(EffectObject *car, Vec3 *ground_normal) {
         effect_spawn_for_car_pool2(&work);
     }
 }
-#undef MTXA_ROW
 s16 effect_car_spawn_ufo(EffectObject *car) {
     Vec3 vec;
     EffectObject data;

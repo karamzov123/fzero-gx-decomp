@@ -1488,7 +1488,6 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
 
 extern s32 coli_sweep_course(void *, Vec3 *, void *, void *, u32, void *, u32, void *, void *, void *);
 
-#define STATE (*state)
 
 void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mtx mtx) {
     static CourseModelLod keys_a[4] = {
@@ -1557,14 +1556,13 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
         GXInvalidateTexAll();
         if (stage_get_course_id() == 17 && camera_is_live_course_shot() != 0) {
             /* the pointer is re-read after the first struct store (it may alias) */
-#define RES_OBJ (stcoli_data->model_sets)
             model_sets_swapped = 1;
-            keys_a[0].model = RES_OBJ[25].lods->model;
-            keys_b[0].model = RES_OBJ[42].lods->model;
-            background_saved_lod_a = RES_OBJ[25];
-            background_saved_lod_b = RES_OBJ[42];
-            RES_OBJ[25] = fx_a;
-            RES_OBJ[42] = fx_b;
+            keys_a[0].model = stcoli_data->model_sets[25].lods->model;
+            keys_b[0].model = stcoli_data->model_sets[42].lods->model;
+            background_saved_lod_a = stcoli_data->model_sets[25];
+            background_saved_lod_b = stcoli_data->model_sets[42];
+            stcoli_data->model_sets[25] = fx_a;
+            stcoli_data->model_sets[42] = fx_b;
         }
     }
     first_object = objects + first;
@@ -1580,15 +1578,15 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
             background_update_object_anims(objects, 1, 0);
         object_flags = objects->flags;
         if ((object_flags & 0x800000) == 0) continue;
-        if ((objects->draw_area_mask & STATE.draw_area_mask) == 0) continue;
-        if ((object_flags & 0xE0) != 0 && (object_flags & STATE.lap_mask) == 0) continue;
+        if ((objects->draw_area_mask & (*state).draw_area_mask) == 0) continue;
+        if ((object_flags & 0xE0) != 0 && (object_flags & (*state).lap_mask) == 0) continue;
         if ((object_flags & 0x80000000) != 0) continue;
         if (mtx != 0) {
             mathutil_mtxA_from_mtxB_mult_right(mtx);
             max_scale = 1.0f;
         } else {
             if ((object_flags & 0x100000) != 0) {
-                mathutil_sin_cos_split((s16)(wobble_offset + (STATE.wobble_phase << 8)), &wobble_sin, &wobble_cos);
+                mathutil_sin_cos_split((s16)(wobble_offset + ((*state).wobble_phase << 8)), &wobble_sin, &wobble_cos);
                 mathutil_mtxA_from_mtxB_translate_xyz(wobble_sin, 0.0f, wobble_cos);
             } else {
                 mathutil_mtxA_from_mtxB();
@@ -1605,35 +1603,32 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
             }
             /* the field reads stay expression temporaries (CSE'd by the
                compiler) so the conditional result is copied into max_scale */
-#define SCALE_X (objects->scale.x)
-#define SCALE_Y (objects->scale.y)
-#define SCALE_Z (objects->scale.z)
-            max_scale = MAX(MAX(SCALE_X, SCALE_Y), SCALE_Z);
+            max_scale = MAX(MAX(objects->scale.x, objects->scale.y), objects->scale.z);
             billboard_flags = objects->flags;
             if ((billboard_flags & 0x300) != 0) background_apply_billboard((billboard_flags >> 8) & 3);
         }
         model_set = objects->models;
         if ((model_set->flags & 0x100) != 0) {
-            view_count = STATE.view_count;
+            view_count = (*state).view_count;
             if (view_count == 1) lod_table = &background_lod_table_1view;
             else {
                 lod_table = &background_lod_table_multiview;
                 if (view_count == 2) lod_table = &background_lod_table_2view;
             }
             model = stage_select_lod_model_by_table(model_set, &lod_id, &draw_alpha, lod_table, max_scale);
-        } else if (STATE.view_count >= 3) {
+        } else if ((*state).view_count >= 3) {
             if (use_view_lod != 0 && (objects->flags & 0x200000) == 0 && (model_set->flags & 0x40) == 0) {
                 model = stage_select_lod_model_by_table(model_set, &lod_id, &draw_alpha, &background_lod_table_view_lod, max_scale);
             } else if ((model_set->flags & 0x41) != 0) {
-                model = stage_select_lod_model_with_fade(model_set, &lod_id, &draw_alpha, STATE.multi_view, max_scale);
+                model = stage_select_lod_model_with_fade(model_set, &lod_id, &draw_alpha, (*state).multi_view, max_scale);
             } else {
-                model = (struct AvModel *)stage_select_lod_model(model_set, &lod_id, STATE.multi_view, max_scale);
+                model = (struct AvModel *)stage_select_lod_model(model_set, &lod_id, (*state).multi_view, max_scale);
                 draw_alpha = 1.0f;
             }
         } else if ((model_set->flags & 0x41) != 0) {
-            model = stage_select_lod_model_with_fade(model_set, &lod_id, &draw_alpha, STATE.multi_view, max_scale);
+            model = stage_select_lod_model_with_fade(model_set, &lod_id, &draw_alpha, (*state).multi_view, max_scale);
         } else {
-            model = (struct AvModel *)stage_select_lod_model(model_set, &lod_id, STATE.multi_view, max_scale);
+            model = (struct AvModel *)stage_select_lod_model(model_set, &lod_id, (*state).multi_view, max_scale);
             draw_alpha = 1.0f;
         }
         model = model;
@@ -1718,7 +1713,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
             for (slot_index = 0; slot_index < 4; slot_index++) {
                 f32 *p = motion->uv_scroll[slot_index];
                 if (p != 0) {
-                    f32 t = factor * STATE.frames_f32[0];
+                    f32 t = factor * (*state).frames_f32[0];
                     objput_set_tex_mtx_from_translate_xy(slot_index, p[0] * t, p[1] * t);
                 }
             }
@@ -1737,8 +1732,8 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
             objput_set_z_mode(1, 3, 1);
             objput_set_cull_radius_scale(max_scale);
             objput_set_alpha(draw_alpha);
-            if (STATE.ord_entries_halved != 0)
-                objput_draw_model_at_entry(model, STATE.underwater);
+            if ((*state).ord_entries_halved != 0)
+                objput_draw_model_at_entry(model, (*state).underwater);
             else {
                 game_scene_work->depthOffset = 0.0f;
                 objput_draw_model(model);
@@ -1746,7 +1741,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
             previous = 0;
         } else if ((object_flags & 0x80010) != 0) {
             objput_set_dst_alpha(1, 128);
-            if (STATE.ord_entries_halved != 0)
+            if ((*state).ord_entries_halved != 0)
                 game_scene_work->depthOffset = -90000.0f;
             if (skinned_flags != 0) {
                 object_skeleton = objects->skeleton;
@@ -1755,7 +1750,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
             objput_set_dst_alpha(1, 255);
             previous = 0;
         } else {
-            if (STATE.ord_entries_halved != 0)
+            if ((*state).ord_entries_halved != 0)
                 game_scene_work->depthOffset = 0.0f;
             if (model->translucentCount == 0 && (lod_id & 0x18) != 0 && 1.0f == draw_alpha) {
                 if (previous != model) av_disp_setup_first_material(model);
@@ -1788,7 +1783,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
         if (light_active != 0) objput_set_material_callback(0);
     }
     if (texture_active != 0) objput_load_or_clear_tex_mtxs(0);
-    if (STATE.ord_entries_halved != 0)
+    if ((*state).ord_entries_halved != 0)
         game_scene_work->depthOffset = 0.0f;
     objput_set_dst_alpha(0, 0);
     if (model_sets_swapped != 0) {
@@ -1796,12 +1791,6 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
         stcoli_data->model_sets[42] = background_saved_lod_b;
     }
 }
-#undef STATE
-#undef SCALE_MAX
-#undef RES_OBJ
-#undef SCALE_X
-#undef SCALE_Y
-#undef SCALE_Z
 
 /* Builds the draw area mask placed objects are tested against (Big Blue swaps its above- and under-water
  * areas by camera height) and records the followed car and view for this frame.

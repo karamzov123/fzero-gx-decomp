@@ -972,9 +972,6 @@ static const char *const sColorSuffixes[4] = { rob_str_empty, rob_str_suffix_cv1
 /* fzgx:begin rob_preload */
 /* flag masks: the top two (or three, for special ids) bits select a lod */
 
-#define FLAGS_HI2 (~0x3FFFFFFFu)
-
-#define FLAGS_HI3 (~0x1FFFFFFFu)
 
 static inline char *rob_get_acce_file_name(u32 id, u32 index) {
     u32 i;
@@ -1009,12 +1006,12 @@ void rob_preload(s32 chara_id, u32 lod_mask, u32 color_mask) {
         sprintf(buf, "%s_test.mta", name);
         rob_preload_motion_file(buf);
         special = rob_has_hands_at_lod2(chara_id);
-        if ((lod_mask & (special ? FLAGS_HI3 : FLAGS_HI2)) &&
+        if ((lod_mask & (special ? (~0x1FFFFFFFu) : (~0x3FFFFFFFu))) &&
             (rob_chara_part_masks[chara_id] & 0x40000000)) {
             sprintf(buf, "%s_hand.mta", name);
             rob_preload_motion_file(buf);
         }
-        hi = lod_mask & FLAGS_HI2;
+        hi = lod_mask & (~0x3FFFFFFFu);
         if (hi && (rob_chara_part_masks[chara_id] & 0x20000000)) {
             sprintf(buf, "%s_face.mta", name);
             rob_preload_motion_file(buf);
@@ -1027,7 +1024,7 @@ void rob_preload(s32 chara_id, u32 lod_mask, u32 color_mask) {
             sprintf(buf, "%s_eye.mta", name);
             rob_preload_motion_file(buf);
         }
-        if ((lod_mask & FLAGS_HI3) && (rob_chara_part_masks[chara_id] & 0x04000000)) {
+        if ((lod_mask & (~0x1FFFFFFFu)) && (rob_chara_part_masks[chara_id] & 0x04000000)) {
             for (i = 0; i < 20; i++) {
                 sprintf(buf, "%s.mta", rob_get_acce_file_name(chara_id, i));
                 if (strcmp(buf, ".mta")) {
@@ -1060,8 +1057,6 @@ void rob_set_color(Rob *rob, u8 idx) {
         }
     }
 }
-#undef FLAGS_HI2
-#undef FLAGS_HI3
 /* fzgx:end rob_set_color */
 
 /* fzgx:begin rob_init */

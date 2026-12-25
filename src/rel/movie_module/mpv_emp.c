@@ -28,11 +28,6 @@ s16 mpv_empty_mb_codes[36] = {
         }                                                                      \
     } while (0)
 
-#define READ_BITS(value, count)                                                \
-    do {                                                                       \
-        PEEK_BITS(value, count);                                               \
-        SKIP_BITS(count);                                                      \
-    } while (0)
 
 #define READ_WORD(value)                                                       \
     do {                                                                       \

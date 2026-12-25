@@ -83,7 +83,6 @@ typedef struct HboardTexture {
 struct SpinAtkTrailRow { Vec3 a[8]; };
 
 
-
 struct TrackQuery;
 struct CurveCache;
 struct CarBody;
@@ -2207,7 +2206,6 @@ void effect_draw_car_belt(EffectObject *effect) {
     }
 }
 
-#undef CLAMP255
 #undef COLORS
 /* fzgx:end effect_draw_car_belt */
 
@@ -5935,9 +5933,9 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
         off = back;
         mathutil_mtxA_tf_point(&off, &effect.pos);
     }
-    effect.per_type_vec_a.x = 0.5f * (effect.pos.x + (&car_pos)->x);
-    effect.per_type_vec_a.y = 0.5f * (effect.pos.y + (&car_pos)->y);
-    effect.per_type_vec_a.z = 0.5f * (effect.pos.z + (&car_pos)->z);
+    effect.per_type_vec_a.x = 0.5f * (effect.pos.x + car_pos.x);
+    effect.per_type_vec_a.y = 0.5f * (effect.pos.y + car_pos.y);
+    effect.per_type_vec_a.z = 0.5f * (effect.pos.z + car_pos.z);
     effect.per_type_vec_b.x = ctrl->vel.x;
     effect.per_type_vec_b.y = ctrl->vel.y;
     effect.per_type_vec_b.z = ctrl->vel.z;

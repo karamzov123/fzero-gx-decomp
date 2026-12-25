@@ -1027,7 +1027,6 @@ void accessory_rotate_from_sphere(Accessory *acc, s32 sphere_joint, s32 pivot_jo
 }
 
 /* the bone that accessory `w` hangs on */
-#define ROPE_BASE(w) (&w->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[w->part]])
 
 void accessory_write_vertices(Accessory *self) {
     ModelVertex *base;
@@ -1037,7 +1036,7 @@ void accessory_write_vertices(Accessory *self) {
     AccessoryNode *n;
 
     base = av_disp_get_effective_vertices(self->model);
-    mathutil_mtxA_from_mtx(ROPE_BASE(self)->mtx);
+    mathutil_mtxA_from_mtx(self->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[self->part]].mtx);
     /* written with bytes: with &base[link[2]].pos MWCC inlines this function in two callers where retail calls it */
     n = self->nodes;
     i = 0;
@@ -1167,7 +1166,7 @@ static inline void accessory_reset_nodes_to_joint(Accessory *w) {
     u32 i;
     AccessoryNode *n;
 
-    mathutil_mtxA_from_mtx(ROPE_BASE(w)->mtx);
+    mathutil_mtxA_from_mtx(w->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[w->part]].mtx);
     mathutil_mtxA_push();
     for (i = 0, n = w->nodes; i < w->node_count; i++, n++) {
         mathutil_mtxA_peek();
@@ -1183,7 +1182,7 @@ static inline void accessory_place_fixed_nodes(Accessory *w) {
     AccessoryNode *n;
 
     n = w->nodes;
-    model = ROPE_BASE(w);
+    model = &w->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[w->part]];
     for (i = 0; i < w->node_count; i++, n++) {
         mathutil_mtxA_from_mtx(model->mtx);
         mathutil_mtxA_push();
@@ -1473,7 +1472,7 @@ void accessory_update_gordon_eri_o(Accessory *acc) {
                 }
             }
         }
-        joint4 = ROPE_BASE(acc);
+        joint4 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
         for (clamp_idx = 0, clamp_node = acc->nodes; clamp_idx < acc->node_count; clamp_idx++, clamp_node++) {
             f32 x;
             f32 d;
@@ -1655,7 +1654,7 @@ void accessory_update_gordon_eri_o(Accessory *acc) {
         }
         accessory_save_free_node_pos(acc);
         vertices = av_disp_get_effective_vertices(acc->model);
-        mathutil_mtxA_from_mtx(ROPE_BASE(acc)->mtx);
+        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
         rope_skin(acc, vertices);
     }
 }
@@ -2687,9 +2686,6 @@ void accessory_update_james_hair(Accessory *acc) {
     }
 }
 
-#undef BASE
-#undef SETMAT
-#undef TRANS
 
 void accessory_init_james_jacket(Accessory *acc) {
     u32 i, j, k, pairs, q;
@@ -4900,7 +4896,7 @@ void accessory_update_jack_hair(Accessory *rope) {
         accessory_place_fixed_nodes(rope);
 
         n = rope->nodes;
-        model = ROPE_BASE(rope);
+        model = &rope->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[rope->part]];
         for (i = 0; i < rope->node_count; i++, n++) {
             if (!(n->flags & 1)) {
                 mathutil_mtxA_from_mtx(model->mtx);
@@ -4918,7 +4914,7 @@ void accessory_update_jack_hair(Accessory *rope) {
         accessory_calc_node_velocities(rope);
 
         skin = av_disp_get_effective_vertices(rope->model);
-        mathutil_mtxA_from_mtx(ROPE_BASE(rope)->mtx);
+        mathutil_mtxA_from_mtx(rope->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[rope->part]].mtx);
         rope_skin(rope, skin);
     }
 }
@@ -5084,7 +5080,7 @@ void accessory_update_plisia_hair(Accessory *rope) {
         strstr(accessory_vtx_names[rope->part], "JACK__HAIR_MID_vtx");
         if (rope->flags & 2) {
             rope->flags &= ~2;
-            joint1 = ROPE_BASE(rope);
+            joint1 = &rope->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[rope->part]];
             for (init_idx = 0, init_node = rope->nodes; init_idx < rope->node_count; init_idx++, init_node++) {
                 mathutil_mtxA_from_mtx(joint1->mtx);
                 mathutil_mtxA_tf_point(&init_node->rest, &init_node->pos);
@@ -5106,7 +5102,7 @@ void accessory_update_plisia_hair(Accessory *rope) {
             }
         }
 
-        joint4 = ROPE_BASE(rope);
+        joint4 = &rope->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[rope->part]];
         for (fixed_idx = 0, fixed_node = rope->nodes; fixed_idx < rope->node_count; fixed_idx++, fixed_node++) {
             if (fixed_node->flags & 1) {
                 mathutil_mtxA_from_mtx(joint4->mtx);
@@ -5143,7 +5139,7 @@ void accessory_update_plisia_hair(Accessory *rope) {
             }
         }
 
-        joint7 = ROPE_BASE(rope);
+        joint7 = &rope->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[rope->part]];
         for (pull_idx = 0, pull_node = rope->spine; pull_idx < rope->spine_count; pull_idx++, pull_node++) {
             if (!(pull_node->flags & 1)) {
                 mathutil_mtxA_from_mtx(joint7->mtx);
@@ -5159,7 +5155,7 @@ void accessory_update_plisia_hair(Accessory *rope) {
             }
         }
 
-        joint8 = ROPE_BASE(rope);
+        joint8 = &rope->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[rope->part]];
         first = rope->nodes;
         for (first_free_index = 0; first_free_index < rope->node_count; first_free_index++, first++) {
             if (!(first->flags & 1)) {
@@ -5195,7 +5191,7 @@ void accessory_update_plisia_hair(Accessory *rope) {
         }
 
         vertices = av_disp_get_effective_vertices(rope->model);
-        mathutil_mtxA_from_mtx(ROPE_BASE(rope)->mtx);
+        mathutil_mtxA_from_mtx(rope->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[rope->part]].mtx);
         rope_skin(rope, vertices);
     }
 }
@@ -5306,7 +5302,7 @@ void accessory_update_hige(Accessory *rope) {
     accessory_place_fixed_nodes(rope);
 
     spring_node = rope->nodes;
-    model = ROPE_BASE(rope);
+    model = &rope->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[rope->part]];
     for (spring_index = 0; spring_index < rope->node_count; spring_index++, spring_node++) {
         if (!(spring_node->flags & 1)) {
             mathutil_mtxA_from_mtx(model->mtx);
@@ -5348,7 +5344,7 @@ void accessory_update_hige(Accessory *rope) {
     }
 
     vertices = av_disp_get_effective_vertices(rope->model);
-    mathutil_mtxA_from_mtx(ROPE_BASE(rope)->mtx);
+    mathutil_mtxA_from_mtx(rope->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[rope->part]].mtx);
     rope_skin(rope, vertices);
     }
 }
@@ -7525,17 +7521,11 @@ void accessory_init_spade_mant(Accessory *rope) {
 }
 
 
-#define BONE(r, n) (r->owner->slots[ROB_BODY].skeleton->joints[(n)].mtx)
-
-#define MODELROOT(r) (r->owner->slots[ROB_BODY].skeleton->joints)
-
-#define BONEID(r) (accessory_joint_ids[r->part])
-
 static inline void accessory_pull_nodes_to_rest(Accessory *r, Vec3 *anchor, Vec3 *diff) {
     SkeletonJoint *bone;
     AccessoryNode *n;
     u32 i;
-    bone = &MODELROOT(r)[BONEID(r)];
+    bone = &r->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[r->part]];
     n = r->nodes;
     for (i = 0; i < r->node_count; i++, n++) {
         f32 pos_y;
@@ -7687,14 +7677,11 @@ void accessory_update_spade_mant(Accessory *r) {
     }
     accessory_calc_normals(r, ndiv);
     vertices = av_disp_get_effective_vertices(r->model);
-    mathutil_mtxA_from_mtx(BONE(r, BONEID(r)));
+    mathutil_mtxA_from_mtx(r->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[r->part]].mtx);
     rope_skin(r, vertices);
     }
 }
 
-#undef BONE
-#undef MODELROOT
-#undef BONEID
 
 void accessory_init_daigoroh_jacket(Accessory *obj) {
     AccessoryNode *p;

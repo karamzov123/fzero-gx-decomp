@@ -1487,16 +1487,6 @@ void sels_disp_other_player_names(void) {
 /* Imported data, string literals restored by tools/consolidate/data_strings.py; provenance in state/dataimports/. */
 
 
-
-
-
-
-
-
-
-
-
-
 void sels_disp_tatebou(s32 left, s32 top, u8 page) {
     s32 y_offsets[2][4] = {{44, 158, 245, 378}, {16, 158, 228, 378}};
     FontDrawPacket packet;
@@ -5549,7 +5539,6 @@ static inline s16 sels_is_vs_setting_disabled_inline(s16 row, RaceSelect *state)
 }
 /* REVIEW NOTE: PANEL_MAX is inferred. Retail evaluates the clamped quotient again at each use, which a
    macro argument does and an inline function does not; sels_disp_menu_window has the same pair. */
-#define PRINT_VALUE(n) font_printf(sels_str_format_s, values[n][main_language])
 /* PAL keeps the longer words of its languages to a width */
 #if VERSION == VERSION_PAL
 #define PRINT_FIT(width, text) font_printf_fit_width(width, sels_str_format_s, text)
@@ -5742,12 +5731,12 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
             else PRINT_WORD(1);
             break;
         case 3:
-            if (state->cpu_on == 0) PRINT_VALUE(VERSION_SELECT(5, 5, 3));
-            else PRINT_VALUE(VERSION_SELECT(4, 4, 2));
+            if (state->cpu_on == 0) font_printf(sels_str_format_s, values[VERSION_SELECT(5, 5, 3)][main_language]);
+            else font_printf(sels_str_format_s, values[VERSION_SELECT(4, 4, 2)][main_language]);
             break;
         case 1:
-            if (state->handicap_on == 0) PRINT_VALUE(3);
-            else PRINT_VALUE(2);
+            if (state->handicap_on == 0) font_printf(sels_str_format_s, values[3][main_language]);
+            else font_printf(sels_str_format_s, values[2][main_language]);
             break;
         case 7:
             if (state->split_type == 0) PRINT_WORD(VERSION_SELECT(7, 7, 5));
@@ -5755,11 +5744,11 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
             break;
         case 2:
             if (is_practice == 1) {
-                if (state->practice_restore_on == 0) PRINT_VALUE(3);
-                else PRINT_VALUE(2);
+                if (state->practice_restore_on == 0) font_printf(sels_str_format_s, values[3][main_language]);
+                else font_printf(sels_str_format_s, values[2][main_language]);
             } else {
-                if (state->vs_restore_on == 0) PRINT_VALUE(3);
-                else PRINT_VALUE(2);
+                if (state->vs_restore_on == 0) font_printf(sels_str_format_s, values[3][main_language]);
+                else font_printf(sels_str_format_s, values[2][main_language]);
             }
             break;
         case 0:

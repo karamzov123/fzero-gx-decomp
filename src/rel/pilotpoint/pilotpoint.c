@@ -3341,8 +3341,6 @@ s64 pilotpoint_unused_s64 = 0;
 static u8 pp_frame = 0;
 s16 pilotpoint_memcard_disp_event;
 s32 pilotpoint_memcard_save_requested;
-#define MSG(i) pilotpoint_memcard_texts[i][main_language]
-#define KIND pilotpoint_rewards[pp_reward].kind
 
 static void pilotpoint_draw_name_frame(f32 scale) {
     FontDrawPacket pkt;
@@ -3427,12 +3425,12 @@ void pilotpoint_machine_get_main(void) {
                     if (pp_fade >= 0.2f) {
                         font_set_scale(0.8f * pp_fade, 0.8f * pp_fade);
                         font_set_pos(320.0f, 370.0f);
-                        font_printf(MSG(9));
+                        font_printf(pilotpoint_memcard_texts[9][main_language]);
                     }
                 } else if (pp_fade >= 0.2f) {
                     font_set_pos(320.0f, 375.0f);
                     font_set_scale(0.8f * pp_fade, 0.8f * pp_fade);
-                    font_printf(MSG(9));
+                    font_printf(pilotpoint_memcard_texts[9][main_language]);
                 }
             }
         } else if (pp_timer > 120) {
@@ -3456,7 +3454,7 @@ void pilotpoint_machine_get_main(void) {
                 font_set_vertex_callback_param(7.0f);
                 font_set_align(9);
                 font_enable_flags(0x80000000);
-                font_printf(MSG(11));
+                font_printf(pilotpoint_memcard_texts[11][main_language]);
             }
         } else if (pilotpoint_has_password() == 0) {
             mode_next_submode = SMD_PP_GAMEOVER;
@@ -3477,7 +3475,7 @@ void pilotpoint_machine_get_main(void) {
             pp_closed = 1;
         }
     }
-    if (KIND == -1 || pp_skip != 0) {
+    if (pilotpoint_rewards[pp_reward].kind == -1 || pp_skip != 0) {
         if (pp_fade > 0.1f) {
             Vec3 eye = {0.02f, -8.8f, -60.0f};
             u8 n;
@@ -3515,27 +3513,27 @@ void pilotpoint_machine_get_main(void) {
             pp_frame++;
             return;
         }
-        if (pp_frame >= 65 || (pp_frame < 45 && KIND != -1)) {
+        if (pp_frame >= 65 || (pp_frame < 45 && pilotpoint_rewards[pp_reward].kind != -1)) {
             PILOTPOINT_DRAW_RING_MODEL(&eye, 0.23f);
         }
-        if (KIND != -1) {
+        if (pilotpoint_rewards[pp_reward].kind != -1) {
             pp_first = 0;
             pilotpoint_draw_name_frame(1.0f);
             pilotpoint_draw_ticket_frame(10);
         }
-        if (pp_frame == 10 && KIND != -1) {
+        if (pp_frame == 10 && pilotpoint_rewards[pp_reward].kind != -1) {
             sound_se_play(0xA9150200);
         }
-        if (KIND != -1) {
+        if (pilotpoint_rewards[pp_reward].kind != -1) {
             font_set_pos(383.0f, 321.0f);
             font_set_scale(0.6f, 0.7f);
             font_enable_flags(0x80000000);
             font_set_space_scale(0.5f);
             font_printf("Tickets");
         }
-        if (KIND != -1) {
+        if (pilotpoint_rewards[pp_reward].kind != -1) {
             font_set_space_scale(1.0f);
-            if (KIND != 6) {
+            if (pilotpoint_rewards[pp_reward].kind != 6) {
                 font_set_pos(381.0f, 324.0f);
                 font_set_scale(0.55f, 0.55f);
                 font_printf("\x81\x40%9u\n", game_progress_get_tickets());
@@ -3553,8 +3551,8 @@ void pilotpoint_machine_get_main(void) {
                 }
             }
         }
-        if (KIND != -1) {
-            s16 kind = KIND;
+        if (pilotpoint_rewards[pp_reward].kind != -1) {
+            s16 kind = pilotpoint_rewards[pp_reward].kind;
 
             pkt.image = pilotpoint_rewards[pp_reward].image;
             pkt.x = 320.0f;
@@ -3587,7 +3585,7 @@ void pilotpoint_machine_get_main(void) {
                 s32 next = 0;
 
                 if (pp_reward > 0) {
-                    prev = pilotpoint_rewards[pp_reward - 1].kind == KIND;
+                    prev = pilotpoint_rewards[pp_reward - 1].kind == pilotpoint_rewards[pp_reward].kind;
                 }
                 if (pp_reward < 54) {
                     next = kind == pilotpoint_rewards[pp_reward + 1].kind;
@@ -3695,7 +3693,7 @@ void pilotpoint_machine_get_main(void) {
             }
             font_set_scale(sc, sc);
             font_set_pos(320.0f, 402.0f);
-            switch (KIND) {
+            switch (pilotpoint_rewards[pp_reward].kind) {
             case 0:
                 font_printf("%s", background_course_names_by_language[pilotpoint_rewards[pp_reward].id][main_language]);
                 break;
@@ -3723,10 +3721,10 @@ void pilotpoint_machine_get_main(void) {
                 break;
             }
         }
-        if ((pp_frame == 105 && KIND != 6) || pp_frame == 225) {
+        if ((pp_frame == 105 && pilotpoint_rewards[pp_reward].kind != 6) || pp_frame == 225) {
             pp_frame = 10;
             pp_reward++;
-        } else if (KIND != -1) {
+        } else if (pilotpoint_rewards[pp_reward].kind != -1) {
             pp_frame++;
         }
     }
@@ -3821,7 +3819,6 @@ static u8 pilotpoint_save_succeeded = 0;
 /* Unknown retail object: .rodata 0x384, 4 bytes (colour FF FF FF FF). No code or data in any REL refers to it. */
 const GXColor pilotpoint_unused_color_white = {0xFF, 0xFF, 0xFF, 0xFF};
 
-#define MSG2(i) pilotpoint_memcard_texts[i][main_language]
 
 void pilotpoint_memcard_disp(void *context) {
     char *msg;
@@ -3852,7 +3849,7 @@ void pilotpoint_memcard_disp(void *context) {
             font_set_vertex_callback_param(7.0f);
             font_set_align(9);
             font_enable_flags(0x80000000);
-            msg = MSG2(9);
+            msg = pilotpoint_memcard_texts[9][main_language];
             if (pp_card_timer > 0 && pp_card_timer < 15) {
                 pp_card_text_fade -= 0.06f;
             } else if (pp_card_timer == 0) {
@@ -3874,7 +3871,7 @@ void pilotpoint_memcard_disp(void *context) {
             font_set_vertex_callback_param(7.0f);
             font_set_align(9);
             font_enable_flags(0x80000000);
-            font_printf(MSG2(11));
+            font_printf(pilotpoint_memcard_texts[11][main_language]);
             pp_card_timeout--;
             if (pp_card_delay > 0) {
                 pp_card_delay--;
@@ -3893,7 +3890,7 @@ void pilotpoint_memcard_disp(void *context) {
         font_set_vertex_callback_param(7.0f);
         font_set_align(9);
         font_enable_flags(0x80000000);
-        msg = MSG2(9);
+        msg = pilotpoint_memcard_texts[9][main_language];
         if (pp_card_timer > 0 && pp_card_timer < 15) {
             pp_card_text_fade -= 0.06f;
         } else if (pp_card_timer == 0) {
@@ -3921,7 +3918,7 @@ void pilotpoint_memcard_disp(void *context) {
         font_enable_flags(0x80000000);
         font_set_pos(320.0f, 220.0f);
         font_set_z(1.0f);
-        font_printf(MSG2(6));
+        font_printf(pilotpoint_memcard_texts[6][main_language]);
         if (pp_card_timeout > 0) {
             pp_card_timeout--;
         }
@@ -3938,7 +3935,7 @@ void pilotpoint_memcard_disp(void *context) {
         font_set_vertex_callback_param(7.0f);
         font_set_space_scale(0.5f);
         font_enable_flags(0x80000000);
-        font_printf(MSG2(12));
+        font_printf(pilotpoint_memcard_texts[12][main_language]);
     } else if (memcard_get_busy_slots()) {
         if (pp_card_fade < 1.0f) {
             pp_card_fade += 0.1f;
@@ -3954,7 +3951,7 @@ void pilotpoint_memcard_disp(void *context) {
         font_set_vertex_callback_param(7.0f);
         font_set_space_scale(0.5f);
         font_enable_flags(0x80000000);
-        font_printf(MSG2(12));
+        font_printf(pilotpoint_memcard_texts[12][main_language]);
     } else if (memcard_has_succeeded()) {
         if (pp_card_timer > 15) {
             pp_card_text_fade = 1.0f;
@@ -3967,7 +3964,7 @@ void pilotpoint_memcard_disp(void *context) {
         font_set_vertex_callback_param(7.0f);
         font_set_space_scale(0.5f);
         font_enable_flags(0x80000000);
-        msg = MSG2(13);
+        msg = pilotpoint_memcard_texts[13][main_language];
         if (pp_card_timer > 0 && pp_card_timer < 15) {
             pp_card_text_fade -= 0.06f;
         } else if (pp_card_timer == 0) {
@@ -4013,7 +4010,7 @@ void pilotpoint_memcard_disp(void *context) {
         switch (result) {
         case -4:
             font_set_pos(320.0f, 227.0f);
-            msg = MSG2(2);
+            msg = pilotpoint_memcard_texts[2][main_language];
             break;
         case -5:
             if (main_language != LANGUAGE_JAPANESE) {
@@ -4021,7 +4018,7 @@ void pilotpoint_memcard_disp(void *context) {
             } else {
                 font_set_pos(320.0f, 227.0f);
             }
-            msg = MSG2(5);
+            msg = pilotpoint_memcard_texts[5][main_language];
             break;
         case -6:
         case -124:
@@ -4030,7 +4027,7 @@ void pilotpoint_memcard_disp(void *context) {
             } else {
                 font_set_pos(320.0f, 227.0f);
             }
-            msg = MSG2(3);
+            msg = pilotpoint_memcard_texts[3][main_language];
             break;
         case -13:
             if (main_language != LANGUAGE_JAPANESE) {
@@ -4038,7 +4035,7 @@ void pilotpoint_memcard_disp(void *context) {
             } else {
                 font_set_pos(320.0f, 227.0f);
             }
-            msg = MSG2(4);
+            msg = pilotpoint_memcard_texts[4][main_language];
             break;
         case -119:
             if (main_language != LANGUAGE_JAPANESE) {
@@ -4046,11 +4043,11 @@ void pilotpoint_memcard_disp(void *context) {
             } else {
                 font_set_pos(315.0f, 227.0f);
             }
-            msg = MSG2(8);
+            msg = pilotpoint_memcard_texts[8][main_language];
             break;
         default:
             font_set_pos(320.0f, 227.0f);
-            msg = MSG2(14);
+            msg = pilotpoint_memcard_texts[14][main_language];
             break;
         }
         font_printf(msg);

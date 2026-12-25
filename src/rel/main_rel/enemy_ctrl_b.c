@@ -2119,9 +2119,6 @@ static inline f32 hud_calc_count_shrink_scale(s32 n, f32 scale) {
     return n / 15.0f;
 }
 
-#define CURSET cur = shown_count;
-
-#define YDEC
 
 void hud_draw_story_gauges(void) {
     FontDrawPacket count_packet;

@@ -145,7 +145,6 @@ void GXSetTexCopySrc(u16 left, u16 top, u16 wd, u16 ht) {
 }
 
 
-#define OLD_SET(reg, size, shift, val) ((reg) = ((u32)(reg) & ~(((1 << (size)) - 1) << (shift))) | ((u32)(val) << (shift)))
 void GXSetDispCopyDst(u16 wd, u16 ht) {
     u16 stride;
 

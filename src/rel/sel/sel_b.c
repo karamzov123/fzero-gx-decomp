@@ -85,39 +85,16 @@
 // sel_car_map: .bss size 0x390, 13 refs from sel.c
 
 
-
-
-
 extern u8 sel_record_course_id;
 #include "rel/sel/slot_kind.h"
 #include "game/sel_machine_config.h"
 #include "minmax.h"
 
 
-
-
-
-
-
-
-
-
-
-
-
 extern u8 sel_garage_loaded_flags[0x10];
 
 
 extern s8 sel_is_course_selectable[0x70];
-
-
-
-
-
-
-
-
-
 
 
 #include "font.h"
@@ -1147,7 +1124,6 @@ void sel_disp_mode_common(void) {
 
 #define WAVE() mathutil_sin((s32)(16384.0f + (f32)(65536.0f * (f32)(game_menu_frame_count % 60)) / 60.0f))
 
-#define DRAW() SprToBuf(&packet)
 
 #define COLOR(c, v) packet.color.c = (u8)((v) + (f32)((v) * WAVE()))
 
@@ -1185,7 +1161,7 @@ void sel_disp_ac_mode_menu(void) {
         COLOR(b, 80.0f);
     }
     sprite_draw_nine_slice(&packet, 210.0f, 230.0f, 1.0f, 1.0f);
-    DRAW();
+    SprToBuf(&packet);
     packet = sprite_default_packet;
     packet.image = 0x9f42;
     packet.x = 367.0f;
@@ -1199,7 +1175,7 @@ void sel_disp_ac_mode_menu(void) {
         COLOR(b, 80.0f);
     }
     sprite_draw_nine_slice(&packet, 210.0f, 230.0f, 1.0f, 1.0f);
-    DRAW();
+    SprToBuf(&packet);
     packet = sprite_default_packet;
     packet.image = 0x9f26;
     packet.x = 55.0f;
@@ -1216,7 +1192,7 @@ void sel_disp_ac_mode_menu(void) {
     packet.y = 117.0f;
     packet.z = 100.0f;
     packet.flags = 5;
-    DRAW();
+    SprToBuf(&packet);
     font_set_align(1);
     font_set_z(1.0f);
     font_set_scale(0.45833334f,0.45833334f);
@@ -1228,14 +1204,14 @@ void sel_disp_ac_mode_menu(void) {
     packet.y = 184.0f;
     packet.z = 90.0f;
     packet.flags = 5;
-    DRAW();
+    SprToBuf(&packet);
     packet = sprite_default_packet;
     packet.image = 0x9f1f;
     packet.x = 381.0f;
     packet.y = 100.0f;
     packet.z = 90.0f;
     packet.flags = 5;
-    DRAW();
+    SprToBuf(&packet);
     font_set_align(1);
     font_set_z(1.0f);
     font_set_scale(0.45833334f,0.45833334f);
@@ -1247,7 +1223,7 @@ void sel_disp_ac_mode_menu(void) {
     packet.z = 90.0f;
     packet.image = 0x9f0d;
     packet.flags = 5;
-    DRAW();
+    SprToBuf(&packet);
     if (sel_ac_menu_previous_move_time != (current = race_select.cursor_move_time[(s16)race_select.port])) {
         sel_ac_menu_previous_move_time = current;
         sel_ac_wheel_turn_timer = 10;
@@ -1292,7 +1268,6 @@ void sel_disp_ac_mode_menu(void) {
     }
 }
 #undef WAVE
-#undef DRAW
 #undef COLOR
 /* fzgx:end sel_disp_ac_mode_menu */
 
@@ -3083,25 +3058,24 @@ void sel_disp_mode_menu(void) {
 
             packet = sprite_default_packet;
             /* The selected table entry is shared by all of this item's draws. */
-#define selected_icon ((struct SelModeIcon *)&icon_table + (s16)entry_index)
             packet.image = 0xA108;
             packet.x = panel_x;
             packet.y = panel_y;
             packet.z = 90.0f;
             packet.flags = 10;
-            sprite_set_cell(&packet, 0xA108, (selected_icon->icon_cell % 4), (selected_icon->icon_cell / 4));
+            sprite_set_cell(&packet, 0xA108, (((struct SelModeIcon *)&icon_table + (s16)entry_index)->icon_cell % 4), (((struct SelModeIcon *)&icon_table + (s16)entry_index)->icon_cell / 4));
             SprToBuf(&packet);
 
             packet = sprite_default_packet;
             offset_y = (s16)label_offset;
             label_y = panel_y;
             label_y += offset_y;
-            packet.image = selected_icon->image;
+            packet.image = ((struct SelModeIcon *)&icon_table + (s16)entry_index)->image;
             packet.x = panel_x;
             packet.y = (f32)label_y;
             packet.z = 80.0f;
             packet.flags = 10;
-            if (selected_mode != selected_icon->mode)
+            if (selected_mode != ((struct SelModeIcon *)&icon_table + (s16)entry_index)->mode)
                 packet.color = text;
             SprToBuf(&packet);
 
@@ -3110,7 +3084,7 @@ void sel_disp_mode_menu(void) {
                 packet = sprite_default_packet;
                 shadow_y = offset_y + (panel_y + 3);
                 shadow_x = panel_x + 3;
-                packet.image = selected_icon->image;
+                packet.image = ((struct SelModeIcon *)&icon_table + (s16)entry_index)->image;
                 packet.x = (f32)(s32)shadow_x;
                 packet.y = (f32)shadow_y;
                 packet.z = 80.1f;
@@ -3121,14 +3095,14 @@ void sel_disp_mode_menu(void) {
             }
 
             packet = sprite_default_packet;
-            packet.image = selected_icon->image_lit;
+            packet.image = ((struct SelModeIcon *)&icon_table + (s16)entry_index)->image_lit;
             packet.x = panel_x;
             packet.y = (f32)label_y;
             packet.color = text_color;
             packet.alpha = 0.5f;
             packet.z = 83.0f;
             packet.flags = 10;
-            if (selected_mode != selected_icon->mode)
+            if (selected_mode != ((struct SelModeIcon *)&icon_table + (s16)entry_index)->mode)
                 packet.color = accent;
             SprToBuf(&packet);
             if ((s16)label_offset != 0) {
@@ -3141,7 +3115,7 @@ void sel_disp_mode_menu(void) {
                 font_set_scale(0.5f, 0.5f);
                 font_set_pos(panel_x, (panel_y + 25));
                 font_set_z(83.0f);
-                switch (selected_icon->mode) {
+                switch (((struct SelModeIcon *)&icon_table + (s16)entry_index)->mode) {
                 case 11: name_id = 12; break;
                 case 1: name_id = 2; break;
                 case 0: name_id = 1; break;
@@ -3153,7 +3127,7 @@ void sel_disp_mode_menu(void) {
                 case 6: name_id = 7; break;
                 case 8: name_id = 9; break;
                 }
-                if (selected_mode != selected_icon->mode) {
+                if (selected_mode != ((struct SelModeIcon *)&icon_table + (s16)entry_index)->mode) {
                     font_set_color(text);
                 }
                 font_printf(sel_menu_names[(s16)name_id][main_language]);
@@ -3166,7 +3140,7 @@ void sel_disp_mode_menu(void) {
             packet.z = 85.0f;
             packet.flags = 10;
             packet.alpha = 0.64705884f;
-            if (selected_mode == selected_icon->mode) {
+            if (selected_mode == ((struct SelModeIcon *)&icon_table + (s16)entry_index)->mode) {
                 if (race_select.mode != -1) {
                     packet.color.r = 80;
                     packet.color.g = 160;
@@ -6735,23 +6709,43 @@ void sel_disp_card_all_message_box(s32 page, s32 slide_timer, s32 unused_value) 
 /* fzgx:end sel_disp_card_all_message_box */
 
 /* fzgx:begin sel_disp_card_all_panel_icon */
-#define K(o) ((o)==0x44 ? 1.0f : (o)==0x48 ? 0.5f : (o)==0x58 ? 320.0f : (o)==0x78 ? 65536.0f : (o)==0x110 ? 0.7f : (o)==0x254 ? 2.0f : (o)==0x30C ? 12.0f : (o)==0x390 ? 120.0f : (o)==0x3A0 ? 34.0f : (o)==0x65C ? 32.0f : (o)==0x814 ? 89.0f : (o)==0x1268 ? -28.0f : (o)==0x126C ? 390.0f : (o)==0x1270 ? -2.0f : -18.0f)
+static inline void sel_draw_panel_icon(FontDrawPacket *packet, const FontDrawPacket *base, s32 col) {
+    *packet = *base;
+    packet->image = 0x9F14;
+    sprite_set_cell_grid(0, 0, 48, 48, 5, 1);
+    sprite_set_cell(packet, packet->image, col, 0);
+    packet->flags = 10;
+    SprToBuf(packet);
+}
 
-#define DRAW() SprToBuf(&packet)
+static inline void sel_draw_panel_blink(FontDrawPacket *packet, const FontDrawPacket *base, s32 col) {
+    if (game_frame_count % 60 > 30) {
+        *packet = *base;
+        packet->image = 0x9F15;
+        sprite_set_cell_grid(0, 0, 18, 16, 2, 1);
+        sprite_set_cell(packet, packet->image, col, 0);
+        packet->x += -18.0f;
+        packet->y += 2.0f;
+        packet->z += -2.0f;
+        SprToBuf(packet);
+    }
+}
 
-#define COPY() (packet = base)
+static inline void sel_draw_panel_pulse(FontDrawPacket *packet, const FontDrawPacket *base) {
+    *packet = *base;
+    packet->image = 0x9F02;
+    packet->alpha *= 0.5f + (f32)((f32)(0.5f * (1.0f + mathutil_sin((s32)(65536.0f * (f32)(game_frame_count % 120) / 120.0f)))) / 2.0f);
+    packet->flags = 10;
+    SprToBuf(packet);
+}
 
-#define GRID() sprite_set_cell_grid(0, 0, 48, 48, 5, 1)
-
-#define CELL(col,row) sprite_set_cell(&packet, packet.image, col, row)
-
-#define ICON(col) COPY(); packet.image = 0x9F14; GRID(); CELL(col,0); packet.flags = 10; DRAW()
-
-#define BLINK(col) if (game_frame_count % 60 > 30) { COPY(); packet.image = 0x9F15; sprite_set_cell_grid(0,0,18,16,2,1); CELL(col,0); packet.x += K(0x1274); packet.y += K(0x254); packet.z += K(0x1270); DRAW(); }
-
-#define PULSE() COPY(); packet.image = 0x9F02; packet.alpha *= K(0x48) + (f32)((f32)(K(0x48) * (K(0x44) + mathutil_sin((s32)(K(0x78) * (f32)(game_frame_count % 120) / K(0x390))))) / 2.0f); packet.flags = 10; DRAW()
-
-#define SMALL() packet.scale_x *= K(0x110); packet.scale_y *= K(0x110); packet.image = 0x9F07; packet.z += K(0x1270); DRAW()
+static inline void sel_draw_panel_small_card(FontDrawPacket *packet) {
+    packet->scale_x *= 0.7f;
+    packet->scale_y *= 0.7f;
+    packet->image = 0x9F07;
+    packet->z += -2.0f;
+    SprToBuf(packet);
+}
 
 void sel_disp_card_all_panel_icon(s32 icon, s32 x, s32 y, s32 z, f32 alpha) {
     FontDrawPacket packet;
@@ -6764,108 +6758,100 @@ void sel_disp_card_all_panel_icon(s32 icon, s32 x, s32 y, s32 z, f32 alpha) {
     base.alpha = alpha;
     switch (icon) {
     case 1: case 3: case 4: case 6:
-        COPY();
+        packet = base;
         packet.image = 0x9F18;
-        packet.x += K(0x1268);
+        packet.x += -28.0f;
         packet.flags = 10;
-        DRAW();
-        PULSE();
-        COPY();
+        SprToBuf(&packet);
+        sel_draw_panel_pulse(&packet, &base);
+        packet = base;
         packet.image = 0x9F14;
-        GRID();
-        if (icon == 1) { CELL(0,0); }
-        else if (icon == 3) { CELL(0,2); }
-        else if (icon == 4 || icon == 6) { CELL(0,0); }
+        sprite_set_cell_grid(0, 0, 48, 48, 5, 1);
+        if (icon == 1) { sprite_set_cell(&packet, packet.image, 0, 0); }
+        else if (icon == 3) { sprite_set_cell(&packet, packet.image, 0, 2); }
+        else if (icon == 4 || icon == 6) { sprite_set_cell(&packet, packet.image, 0, 0); }
         packet.flags = 10;
-        packet.x += K(0x3A0);
-        DRAW();
+        packet.x += 34.0f;
+        SprToBuf(&packet);
         if (icon == 6) {
             s32 offsets[6] = {-10, 0, 0, 0, 0, 0};
-            COPY();
+            packet = base;
             packet.image = 0x9F08;
-            packet.x += K(0x814);
+            packet.x += 89.0f;
             packet.x += (f32)offsets[main_language];
             packet.flags = 9;
-            DRAW();
+            SprToBuf(&packet);
             font_reset();
             font_enable_flags(0x80000000);
-            font_set_space_scale(K(0x48));
+            font_set_space_scale(0.5f);
             font_set_alpha(alpha);
             font_set_z(packet.z);
             font_set_vertex_callback(sprite_outline_callback);
-            font_set_vertex_callback_param(K(0x44));
+            font_set_vertex_callback_param(1.0f);
             if (main_language == LANGUAGE_JAPANESE) {
-                font_set_pos(K(0x58) + (f32)(x - 179), K(0x65C) + packet.y);
+                font_set_pos(320.0f + (f32)(x - 179), 32.0f + packet.y);
             } else {
-                font_set_pos(K(0x58) + (f32)(x - 179), K(0x65C) + packet.y - K(0x30C));
+                font_set_pos(320.0f + (f32)(x - 179), 32.0f + packet.y - 12.0f);
             }
             font_set_align(1);
-            font_set_scale(K(0x48), K(0x48));
-            font_print_fit_width(K(0x126C), sel_memcard_texts[28][main_language]);
+            font_set_scale(0.5f, 0.5f);
+            font_print_fit_width(390.0f, sel_memcard_texts[28][main_language]);
         }
         break;
     case 2: case 5: case 7:
-        COPY();
+        packet = base;
         packet.image = 0x9F18;
-        packet.x += K(0x1268);
+        packet.x += -28.0f;
         packet.flags = 10;
-        DRAW();
-        SMALL();
-        PULSE();
-        COPY();
+        SprToBuf(&packet);
+        sel_draw_panel_small_card(&packet);
+        sel_draw_panel_pulse(&packet, &base);
+        packet = base;
         packet.image = 0x9F14;
-        GRID();
-        if (icon == 2) { CELL(0,0); }
-        else if (icon == 5 || icon == 7) { CELL(2,0); }
+        sprite_set_cell_grid(0, 0, 48, 48, 5, 1);
+        if (icon == 2) { sprite_set_cell(&packet, packet.image, 0, 0); }
+        else if (icon == 5 || icon == 7) { sprite_set_cell(&packet, packet.image, 2, 0); }
         packet.flags = 10;
-        packet.x += K(0x3A0);
-        DRAW();
+        packet.x += 34.0f;
+        SprToBuf(&packet);
         if (icon == 7) {
             s32 offsets[6] = {-10, 0, 0, 0, 0, 0};
-            COPY();
+            packet = base;
             packet.image = 0x9F00;
-            packet.x += K(0x814);
+            packet.x += 89.0f;
             packet.x += (f32)offsets[main_language];
             packet.flags = 9;
-            DRAW();
+            SprToBuf(&packet);
         }
         break;
-    case 8: { ICON(0); BLINK(1); break; }
-    case 9: { ICON(1); BLINK(1); break; }
-    case 10: { ICON(0); BLINK(0); break; }
-    case 11: { ICON(1); BLINK(0); break; }
-    case 12: { ICON(0); break; }
-    case 13: { ICON(0); break; }
-    case 14: { ICON(2); break; }
-    case 15: { ICON(0); break; }
-    case 16: { ICON(4); break; }
+    case 8: { sel_draw_panel_icon(&packet, &base, 0); sel_draw_panel_blink(&packet, &base, 1); break; }
+    case 9: { sel_draw_panel_icon(&packet, &base, 1); sel_draw_panel_blink(&packet, &base, 1); break; }
+    case 10: { sel_draw_panel_icon(&packet, &base, 0); sel_draw_panel_blink(&packet, &base, 0); break; }
+    case 11: { sel_draw_panel_icon(&packet, &base, 1); sel_draw_panel_blink(&packet, &base, 0); break; }
+    case 12: { sel_draw_panel_icon(&packet, &base, 0); break; }
+    case 13: { sel_draw_panel_icon(&packet, &base, 0); break; }
+    case 14: { sel_draw_panel_icon(&packet, &base, 2); break; }
+    case 15: { sel_draw_panel_icon(&packet, &base, 0); break; }
+    case 16: { sel_draw_panel_icon(&packet, &base, 4); break; }
     case 17:
-        COPY(); packet.image = 0x9F18; packet.flags = 10; DRAW();
-        SMALL();
+        packet = base; packet.image = 0x9F18; packet.flags = 10; SprToBuf(&packet);
+        sel_draw_panel_small_card(&packet);
         break;
     case 18:
-        COPY(); packet.image = 0x9F1A; packet.flags = 10; DRAW();
-        packet.scale_x *= K(0x110);
-        packet.scale_y *= K(0x110);
+        packet = base; packet.image = 0x9F1A; packet.flags = 10; SprToBuf(&packet);
+        packet.scale_x *= 0.7f;
+        packet.scale_y *= 0.7f;
         packet.image = 0x9F07;
         packet.z = (f32)(z - 2);
-        DRAW();
+        SprToBuf(&packet);
         break;
-    case 19: { ICON(3); break; }
+    case 19: { sel_draw_panel_icon(&packet, &base, 3); break; }
     }
 }
 
 /* Unknown retail object: no function of this TU reads it */
 char sel_default_record_text[] = "\x82\xC6\x82\xAB\x82\xA6\x82\xBE\x82\xB1\x82\xA4\x82\xB6\x82\xBE  99:59:999";
 #undef K
-#undef DRAW
-#undef COPY
-#undef GRID
-#undef CELL
-#undef ICON
-#undef BLINK
-#undef PULSE
-#undef SMALL
 /* fzgx:end sel_disp_card_all_panel_icon */
 
 /* fzgx:begin sel_disp_card_all_memcard_status */

@@ -404,7 +404,6 @@ void phys_draw_obj_vecs(PhysObj *obj) {
 
 #include "game/vec3.h"
 
-#define FLAGS (obj->flags)
 
 void phys_draw_obj(PhysObj *obj) {
     PhysObj *obj_addr;
@@ -424,28 +423,28 @@ void phys_draw_obj(PhysObj *obj) {
     obj_addr = obj;
 
     if (obj != 0) {
-    if ((FLAGS & PHYS_NODISP) == 0) {
-    if ((FLAGS & PHYS_DISPVEC) != 0) {
+    if ((obj->flags & PHYS_NODISP) == 0) {
+    if ((obj->flags & PHYS_DISPVEC) != 0) {
         phys_draw_obj_vecs(obj_addr);
     }
-    if ((FLAGS & PHYS_CHK_BYCOL) != 0) {
-        if ((FLAGS & PHYS_HIT_STG) != 0) {
+    if ((obj->flags & PHYS_CHK_BYCOL) != 0) {
+        if ((obj->flags & PHYS_HIT_STG) != 0) {
             blue_alpha = 1.0f;
             objput_set_add_color(0.0f, 0.0f, blue_alpha, blue_alpha);
         }
-        if ((FLAGS & PHYS_STABLE) != 0) {
+        if ((obj->flags & PHYS_STABLE) != 0) {
             objput_set_add_color(1.0f, 1.0f, 0.0f, 1.0f);
         }
-        if ((FLAGS & PHYS_LAND) != 0) {
+        if ((obj->flags & PHYS_LAND) != 0) {
             green_alpha = 1.0f;
             objput_set_add_color(0.0f, green_alpha, 0.0f, green_alpha);
         }
-        if ((FLAGS & PHYS_LAND2STAND) != 0) {
+        if ((obj->flags & PHYS_LAND2STAND) != 0) {
             objput_set_add_color(0.0f, 1.0f, 1.0f, 1.0f);
         }
     }
     mathutil_mtxA_from_mtxB_mult_right(obj->mtx);
-    if ((FLAGS & PHYS_OBEY_BG_OP) != 0) {
+    if ((obj->flags & PHYS_OBEY_BG_OP) != 0) {
         placed_objects = stcoli_data->objects;
         placed = &placed_objects[obj->placed_object_index];
         placed->flags &= 0x7FFFFFFF;
@@ -473,16 +472,16 @@ void phys_draw_obj(PhysObj *obj) {
             }
         }
     } else {
-        FLAGS |= PHYS_OUTOF_CLIP;
+        obj->flags |= PHYS_OUTOF_CLIP;
         if (test_scaled_sphere_in_frustum(&obj->model->center, obj->model->radius, MAX(MAX(obj->scale.x, obj->scale.y), obj->scale.z)) != 0) {
             if (phys_get_obj_alpha(obj) != 0.0f) {
-                FLAGS &= ~PHYS_OUTOF_CLIP;
+                obj->flags &= ~PHYS_OUTOF_CLIP;
                 gxutil_load_pos_nrm_mtxA();
                 objput_set_alpha(obj->alpha);
                 if (obj->model == NULL) {
                     return;
                 }
-                if ((FLAGS & PHYS_USE_TRNSL) != 0) {
+                if ((obj->flags & PHYS_USE_TRNSL) != 0) {
                     objput_draw_model_at_entry(obj->model, 1);
                 } else {
                     objput_draw_model_immediate(obj->model);
@@ -490,7 +489,7 @@ void phys_draw_obj(PhysObj *obj) {
             }
         }
     }
-    if ((FLAGS & PHYS_COLI_DISP) != 0) {
+    if ((obj->flags & PHYS_COLI_DISP) != 0) {
         mathutil_mtxA_from_mtxB_mult_right(obj->mtx);
         switch (obj->shape) {
         case 1:
@@ -509,7 +508,7 @@ void phys_draw_obj(PhysObj *obj) {
             break;
         }
     }
-    if ((FLAGS & PHYS_DISP_NORMAL) != 0) {
+    if ((obj->flags & PHYS_DISP_NORMAL) != 0) {
         mathutil_mtx_from_identity(tempMtx.m);
         mathutil_mtxA_from_mtx(obj->mtx);
         mathutil_mtxA_get_translate_cols(&mathutilData->mtxA[0][0], &tempMtx.m[0][3], &tempMtx.m[1][3], &tempMtx.m[2][3]);
@@ -527,13 +526,13 @@ void phys_draw_obj(PhysObj *obj) {
         }
         objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
     }
-    if ((FLAGS & PHYS_INFO) != 0 || (FLAGS & PHYS_ID_SECT_DISP) != 0) {
+    if ((obj->flags & PHYS_INFO) != 0 || (obj->flags & PHYS_ID_SECT_DISP) != 0) {
         phys_print_info_at_obj(obj, debug_text_printf);
     }
-    if ((FLAGS & PHYS_FLG_INFO) != 0) {
+    if ((obj->flags & PHYS_FLG_INFO) != 0) {
         phys_print_flags_at_obj(obj, debug_text_printf);
     }
-    if ((FLAGS & PHYS_DISP_VELOCITY) != 0) {
+    if ((obj->flags & PHYS_DISP_VELOCITY) != 0) {
         phys_print_speed_at_obj(obj, debug_text_printf);
     }
     objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);

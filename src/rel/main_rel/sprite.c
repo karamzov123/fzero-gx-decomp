@@ -1120,11 +1120,6 @@ void sprite_draw_tiled(FontDrawPacket *obj, f32 dx, f32 dy) {
 
 /* fzgx:begin sprite_draw_nine_slice_tiled */
 
-#define COPY() (packet = *sprite_packet)
-
-#define SETUP(a,b,c,d) sprite_set_image_rect(&packet, sprite_packet->image, (s16)(a), (s16)(b), (s16)(c), (s16)(d))
-
-#define DRAW() SprToBuf(&packet)
 
 void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_width, s32 border_height, s32 width, s32 height) {
     FontDrawPacket *obj = sprite_packet;
@@ -1203,42 +1198,42 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
     case 2: y = obj->y - ((s32)dst_height / 2); break;
     case 3: y = obj->y - (s32)dst_height; break;
     }
-    COPY();
-    SETUP(0, 0, corner_width, corner_height);
+    packet = *sprite_packet;
+    sprite_set_image_rect(&packet, sprite_packet->image, (s16)0, (s16)0, (s16)corner_width, (s16)corner_height);
     packet.x = left_x;
     packet.y = y;
     packet.flags &= ~15;
-    DRAW();
+    SprToBuf(&packet);
 
-    COPY();
+    packet = *sprite_packet;
     texRight = image_width - (s32)corner_width;
-    SETUP(texRight, 0, corner_width, corner_height);
+    sprite_set_image_rect(&packet, sprite_packet->image, (s16)texRight, (s16)0, (s16)corner_width, (s16)corner_height);
     innerX = left_x + (s32)corner_width;
     rightX = inner_width + innerX;
     packet.x = rightX;
     packet.y = y;
     packet.flags &= ~15;
-    DRAW();
+    SprToBuf(&packet);
 
-    COPY();
+    packet = *sprite_packet;
     texBottom = image_height - (s32)corner_height;
-    SETUP(0, texBottom, corner_width, corner_height);
+    sprite_set_image_rect(&packet, sprite_packet->image, (s16)0, (s16)texBottom, (s16)corner_width, (s16)corner_height);
     innerY = y + (s32)corner_height;
     bottomY = inner_height + innerY;
     packet.x = left_x;
     packet.y = bottomY;
     packet.flags &= ~15;
-    DRAW();
+    SprToBuf(&packet);
 
-    COPY();
-    SETUP(texRight, texBottom, corner_width, corner_height);
+    packet = *sprite_packet;
+    sprite_set_image_rect(&packet, sprite_packet->image, (s16)texRight, (s16)texBottom, (s16)corner_width, (s16)corner_height);
     packet.x = rightX;
     packet.y = bottomY;
     packet.flags &= ~15;
-    DRAW();
+    SprToBuf(&packet);
 
-    COPY();
-    SETUP(corner_width, corner_height, src_center_width, src_center_height);
+    packet = *sprite_packet;
+    sprite_set_image_rect(&packet, sprite_packet->image, (s16)corner_width, (s16)corner_height, (s16)src_center_width, (s16)src_center_height);
     ratioX = inner_width / src_center_width;
     ratioY = inner_height / src_center_height;
     packet.x = innerX;
@@ -1246,40 +1241,40 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
     packet.flags &= ~15;
     packet.scale_x *= ratioX;
     packet.scale_y *= ratioY;
-    DRAW();
+    SprToBuf(&packet);
 
     if (0.0f != inner_width) {
         count = ratioX;
         bottomTexY = (s32)corner_height + src_center_height;
         for (i = 0; i < count; i++) {
-            COPY();
-            SETUP(corner_width, 0, src_center_width, corner_height);
+            packet = *sprite_packet;
+            sprite_set_image_rect(&packet, sprite_packet->image, (s16)corner_width, (s16)0, (s16)src_center_width, (s16)corner_height);
             posX = innerX + (i * src_center_width);
             packet.x = posX;
             packet.y = y;
             packet.flags &= ~15;
-            DRAW();
-            COPY();
-            SETUP(corner_width, bottomTexY, src_center_width, corner_height);
+            SprToBuf(&packet);
+            packet = *sprite_packet;
+            sprite_set_image_rect(&packet, sprite_packet->image, (s16)corner_width, (s16)bottomTexY, (s16)src_center_width, (s16)corner_height);
             packet.x = posX;
             packet.y = bottomY;
             packet.flags &= ~15;
-            DRAW();
+            SprToBuf(&packet);
         }
         remainderX = inner_width - (src_center_width * count);
-        COPY();
-        SETUP(corner_width, 0, remainderX, corner_height);
+        packet = *sprite_packet;
+        sprite_set_image_rect(&packet, sprite_packet->image, (s16)corner_width, (s16)0, (s16)remainderX, (s16)corner_height);
         posRX = innerX + (i * src_center_width);
         packet.x = posRX;
         packet.y = y;
         packet.flags &= ~15;
-        DRAW();
-        COPY();
-        SETUP(corner_width, bottomTexY, remainderX, corner_height);
+        SprToBuf(&packet);
+        packet = *sprite_packet;
+        sprite_set_image_rect(&packet, sprite_packet->image, (s16)corner_width, (s16)bottomTexY, (s16)remainderX, (s16)corner_height);
         packet.x = posRX;
         packet.y = bottomY;
         packet.flags &= ~15;
-        DRAW();
+        SprToBuf(&packet);
     }
     if (0.0f != inner_height) {
         s16 iY;
@@ -1287,34 +1282,34 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
         countY = ratioY;
         rightTexX = (s32)corner_width + src_center_width;
         for (iY = 0; iY < countY; iY++) {
-            COPY();
-            SETUP(0, corner_height, corner_width, src_center_height);
+            packet = *sprite_packet;
+            sprite_set_image_rect(&packet, sprite_packet->image, (s16)0, (s16)corner_height, (s16)corner_width, (s16)src_center_height);
             posY = innerY + (iY * src_center_height);
             packet.x = left_x;
             packet.y = posY;
             packet.flags &= ~15;
-            DRAW();
-            COPY();
-            SETUP(rightTexX, corner_height, corner_width, src_center_height);
+            SprToBuf(&packet);
+            packet = *sprite_packet;
+            sprite_set_image_rect(&packet, sprite_packet->image, (s16)rightTexX, (s16)corner_height, (s16)corner_width, (s16)src_center_height);
             packet.x = rightX;
             packet.y = posY;
             packet.flags &= ~15;
-            DRAW();
+            SprToBuf(&packet);
         }
         remainderY = inner_height - (src_center_height * countY);
-        COPY();
-        SETUP(0, corner_height, corner_width, remainderY);
+        packet = *sprite_packet;
+        sprite_set_image_rect(&packet, sprite_packet->image, (s16)0, (s16)corner_height, (s16)corner_width, (s16)remainderY);
         posRY = innerY + (iY * src_center_height);
         packet.x = left_x;
         packet.y = posRY;
         packet.flags &= ~15;
-        DRAW();
-        COPY();
-        SETUP(rightTexX, corner_height, corner_width, remainderY);
+        SprToBuf(&packet);
+        packet = *sprite_packet;
+        sprite_set_image_rect(&packet, sprite_packet->image, (s16)rightTexX, (s16)corner_height, (s16)corner_width, (s16)remainderY);
         packet.x = rightX;
         packet.y = posRY;
         packet.flags &= ~15;
-        DRAW();
+        SprToBuf(&packet);
     }
 }
 /* fzgx:end sprite_draw_nine_slice_tiled */
@@ -1407,9 +1402,6 @@ void sprite_set_rect(FontDrawPacket *p, s16 x, s16 y, s16 width, s16 height, s16
     p->u1 = inv_width * (x + width);
     p->v1 = inv_height * (y + height);
 }
-#undef COPY
-#undef SETUP
-#undef DRAW
 /* fzgx:end sprite_set_rect */
 
 /* fzgx:begin sprite_add_mask */
@@ -1999,7 +1991,6 @@ void sprite_round_outline_bottom_callback(const FontDrawPacket *packet, FontVert
 
 /* font.h declares the packet colour as u8[4]; it holds a GXColor */
 
-#define SPRITE_PACKET_COLOR(packet) (packet.color)
 
 void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 thickness) {
     FontDrawPacket packet;
@@ -2011,7 +2002,7 @@ void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32
     packet.z = z;
     packet.scale_x *= width / 8.0f;
     packet.scale_y *= thickness / 8.0f;
-    SPRITE_PACKET_COLOR(packet) = color;
+    packet.color = color;
     SprToBuf(&packet);
 
     packet = sprite_default_packet;
@@ -2021,7 +2012,7 @@ void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32
     packet.z = z;
     packet.scale_x *= thickness / 8.0f;
     packet.scale_y *= height / 8.0f;
-    SPRITE_PACKET_COLOR(packet) = color;
+    packet.color = color;
     SprToBuf(&packet);
 
     packet = sprite_default_packet;
@@ -2032,7 +2023,7 @@ void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32
     packet.scale_x *= width / 8.0f;
     packet.scale_y *= thickness / 8.0f;
     packet.flags = 0xD;
-    SPRITE_PACKET_COLOR(packet) = color;
+    packet.color = color;
     SprToBuf(&packet);
 
     packet = sprite_default_packet;
@@ -2043,10 +2034,9 @@ void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32
     packet.scale_x *= thickness / 8.0f;
     packet.scale_y *= height / 8.0f;
     packet.flags = 0x7;
-    SPRITE_PACKET_COLOR(packet) = color;
+    packet.color = color;
     SprToBuf(&packet);
 }
-#undef SPRITE_PACKET_COLOR
 /* fzgx:end sprite_draw_rect_outline */
 
 /* fzgx:begin sprite_calc_pulse_colors */

@@ -22,9 +22,6 @@
 #include "rel/main_rel/enemy_ctrl_api.h"
 
 
-
-
-
 s16 get_line_unread_minus_one = -1;
 
 /* `il`, the sample buffer: 512 signed samples per lap row. Initialising the pointer emits it first;
@@ -110,8 +107,6 @@ void get_line_clear(void) {
     }
 }
 
-#define SAMPLE(i) ((s8)get_line_samples[(i) + (get_line_current_line << 9)])
-#define SAMPLE_AT(i) (*(s8 *)(get_line_samples + ((i) + (get_line_current_line << 9))))
 u32 get_line_sample_point(ColiState *state, u32 sample_index, Vec3 *out_pos, Vec3 *out_up, f32 *out_half_height) {
     f32 ratio, sect_ratio;
     s32 record_count, probe_index;
@@ -129,8 +124,8 @@ u32 get_line_sample_point(ColiState *state, u32 sample_index, Vec3 *out_pos, Vec
         probe_index = get_line_current_line % (record_count - 1) + 1;
     probe = &state->probes[probe_index];
     road_width = coli_get_road_width(probe, &ratio);
-    if (SAMPLE_AT(sample_index) == -128) {
-        while (sample_index != 0 && SAMPLE_AT(sample_index) == -128)
+    if ((*(s8 *)(get_line_samples + (sample_index + (get_line_current_line << 9)))) == -128) {
+        while (sample_index != 0 && (*(s8 *)(get_line_samples + (sample_index + (get_line_current_line << 9)))) == -128)
             --sample_index;
     }
     if (0.0 == ratio) {
@@ -141,17 +136,17 @@ u32 get_line_sample_point(ColiState *state, u32 sample_index, Vec3 *out_pos, Vec
     if (probe->m_search & 1)
         ratio = -ratio;
     if (probe->m_search & 0x02200000) {
-        mathutil_mtxA_translate_x(road_width * (SAMPLE(sample_index) / 256.0));
+        mathutil_mtxA_translate_x(road_width * (((s8)get_line_samples[sample_index + (get_line_current_line << 9)]) / 256.0));
         half = 0.0f;
     } else if (probe->m_search & 0x01800000) {
         if (1.0 != ratio)
             mathutil_mtxA_scale_xyz(1.0f, ratio, 1.0f);
-        mathutil_mtxA_rotate_z(32768.0 * (probe->hcylin * (SAMPLE(sample_index) / 128.0)));
+        mathutil_mtxA_rotate_z(32768.0 * (probe->hcylin * (((s8)get_line_samples[sample_index + (get_line_current_line << 9)]) / 128.0)));
         mathutil_mtxA_translate_y(0.5 * -probe->road_flat_width);
         half = 0.5 * probe->road_flat_width;
     } else {
         width = 0.5 * (probe->capsule_flat_width / road_width);
-        pos = SAMPLE(sample_index) / 256.0;
+        pos = ((s8)get_line_samples[sample_index + (get_line_current_line << 9)]) / 256.0;
         sign = pos > 0.0f ? 1.0 : -1.0;
         if (1.0 != ratio)
             mathutil_mtxA_scale_xyz(1.0f, ratio, 1.0f);

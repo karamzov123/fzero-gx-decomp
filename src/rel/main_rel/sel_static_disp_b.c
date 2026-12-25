@@ -1879,11 +1879,6 @@ static inline BOOL is_valid_part_id(u32 c) {
     return c <= 74 ? TRUE : FALSE;
 }
 
-#define IS_MODE_A(m) in_8_9_10(m)
-
-#define IS_MODE_B(m) in_4_5_6_9_10(m)
-
-#define IS_VALID_PART_ID(c) is_valid_part_id(c)
 
 static inline void set_name_box_packet(FontDrawPacket *p, u32 image, f32 x, f32 y) {
     p->image = image;
@@ -1902,7 +1897,7 @@ void result_draw_row_car_name(s32 list_kind, ResultRow *entry) {
 
     x = entry->detail_slide_x + 160;
     y = entry->draw_y + 37;
-    if (IS_MODE_A(list_kind) || IS_MODE_B(list_kind)) {
+    if (in_8_9_10(list_kind) || in_4_5_6_9_10(list_kind)) {
         s32 packetIY, packetIX;
         ImageId packetImage;
         packet = entry->packet[1];
@@ -1912,7 +1907,7 @@ void result_draw_row_car_name(s32 list_kind, ResultRow *entry) {
         set_name_box_packet(&packet, packetImage, packetIX, packetIY);
         SprToBuf(&packet);
     }
-    if (!IS_MODE_B(list_kind)) {
+    if (!in_4_5_6_9_10(list_kind)) {
         return;
     }
     font_reset();
@@ -1925,7 +1920,7 @@ void result_draw_row_car_name(s32 list_kind, ResultRow *entry) {
     font_set_pos(x, y);
     if (list_kind == 10 || list_kind == 6) {
         show = entry->index == 0;
-    } else if (IS_MODE_B(list_kind)) {
+    } else if (in_4_5_6_9_10(list_kind)) {
         show = 0;
         if (ranking_has_new_record() != 0 && entry->index == ranking_get_new_record_index()) {
             show = 1;
@@ -1948,13 +1943,10 @@ void result_draw_row_car_name(s32 list_kind, ResultRow *entry) {
         }
     } else if (entry->car < 41) {
         font_print(car_get_name(entry->car, LANGUAGE_ENGLISH, buf));
-    } else if (IS_VALID_PART_ID(entry->body) && IS_VALID_PART_ID(entry->cockpit) && IS_VALID_PART_ID(entry->booster)) {
+    } else if (is_valid_part_id(entry->body) && is_valid_part_id(entry->cockpit) && is_valid_part_id(entry->booster)) {
         font_print(parts_get_car_name(entry->body, entry->cockpit, entry->booster, buf, 0));
     }
 }
-#undef IS_MODE_A
-#undef IS_MODE_B
-#undef IS_VALID_PART_ID
 /* fzgx:end result_draw_row_car_name */
 
 /* fzgx:begin result_draw_row_name */

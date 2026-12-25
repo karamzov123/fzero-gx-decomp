@@ -685,7 +685,6 @@ static inline void car_phys_set_mtxA_translate(f32 x, f32 y, f32 z) {
     mathutilData->mtxA[2][3] = z;
 }
 
-#define BODY_VA0(b) (&(b)->angular_momentum)
 
 void car_phys_update(CarBody *b) {
     f32 yaw_momentum;
@@ -710,7 +709,7 @@ void car_phys_update(CarBody *b) {
     momentum = b->momentum;
     steer_torque = car_phys_apply_steer_torque(b);
     car_phys_update_drift_flags(b);
-    yaw_momentum = BODY_VA0(b)->y;
+    yaw_momentum = b->angular_momentum.y;
     if (b->run_frames != 0) {
         for (i = 0; i < 4; i++) {
             car_phys_apply_corner_grip(b, &b->corners[i], yaw_momentum);
@@ -732,7 +731,7 @@ void car_phys_update(CarBody *b) {
     psvec_scale_add(&b->pos, &b->momentum, inv, &b->pos);
     car_phys_hit_mine(b);
     mathutil_mtxA_set_translate(&b->pos);
-    car_phys_apply_angular_momentum(b, (BODY_VA0(b)), 0.0f);
+    car_phys_apply_angular_momentum(b, (&b->angular_momentum), 0.0f);
     zero = 0.0f;
     car_phys_set_mtxA_translate(zero, zero, zero);
     mathutil_mtxA_to_mtx(b->body_mtx);
@@ -750,9 +749,9 @@ void car_phys_update(CarBody *b) {
             }
         } else if (n < 90) {
             zero = 0.0f;
-            BODY_VA0(b)->x = zero;
-            BODY_VA0(b)->y = zero;
-            BODY_VA0(b)->z = zero;
+            b->angular_momentum.x = zero;
+            b->angular_momentum.y = zero;
+            b->angular_momentum.z = zero;
         }
     }
     if ((b)->wall_hit_timer != 0) {
@@ -762,7 +761,6 @@ void car_phys_update(CarBody *b) {
     (b)->unread_reset_float = 200.0f;
     car_phys_move_ground_point(b);
 }
-#undef BODY_VA0
 /* fzgx:end car_phys_update */
 
 /* fzgx:begin car_phys_collide_cars */
@@ -1011,10 +1009,7 @@ int car_phys_check_restart(CarBody *self, int force) {
     }
     return result;
 }
-#undef CarBody
 #undef CLEAR_PAIR
-#undef LENGTH
-#undef DIST
 /* fzgx:end car_phys_check_restart */
 
 /* fzgx:begin car_phys_end_frame */
@@ -1503,13 +1498,12 @@ void car_phys_update_drift_flags(CarBody *self) {
 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
 #define BIT(word, k) PPC_RLWNM((word), ((k) + 1) & 31, 31, 31)
 
-#define CUR (&game_scene_work->scratchVec)
 
 #define MINMAX(lo, hi, c)         \
-    if (CUR->c > (hi).c) {        \
-        (hi).c = CUR->c;          \
-    } else if (CUR->c < (lo).c) { \
-        (lo).c = CUR->c;          \
+    if (game_scene_work->scratchVec.c > (hi).c) {        \
+        (hi).c = game_scene_work->scratchVec.c;          \
+    } else if (game_scene_work->scratchVec.c < (lo).c) { \
+        (lo).c = game_scene_work->scratchVec.c;          \
     }
 
 static inline void car_phys_add_bounds(Vec3 *v, Vec3 *lo, Vec3 *hi)
@@ -1755,7 +1749,6 @@ s32 car_phys_calc_course_push(CarBody *m)
     return 0;
 }
 #undef BIT
-#undef CUR
 #undef MINMAX
 /* fzgx:end car_phys_calc_course_push */
 
@@ -1970,65 +1963,6 @@ void car_phys_collide_course(CarBody *obj)
 
 /* fzgx:begin car_phys_calc_drive_force */
 
-#define K_C 0.0f
-
-#define K_14 1.0f
-
-#define K_1C 0.5f
-
-#define K_28 40.0f
-
-#define K_2C 348.0f
-
-#define K_30 36.0f
-
-#define K_34 4.0f
-
-#define K_38 0.6f
-
-#define K_3C 5.0f
-
-#define K_40 0.05f
-
-#define K_44 1000.0f
-
-#define K_68 0.2f
-
-#define K_78 2.0f
-
-#define K_98 0.15f
-
-#define K_A4 0.12f
-
-#define K_C8 0.01f
-
-#define K_104 0.8f
-
-#define K_114 FLT_EPSILON
-
-#define K_11C 0.95f
-
-#define K_130 0.3f
-
-#define K_168 10.0f
-
-#define K_16C 100.0f
-
-#define K_24C 0.0001f
-
-#define K_250 0.014f
-
-#define K_254 9.0f
-
-#define K_258 60.0f
-
-#define K_25C 3.0f
-
-#define K_260 0.16666667f
-
-#define K_264 1200.0f
-
-#define K_268 1600.0f
 
 f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
     u32 flags = car->flags, status_word;
@@ -4328,7 +4262,6 @@ s32 car_phys_update_restart(CarBody *m) {
     return 0;
 }
 
-#undef RESTART_CLAMP
 /* fzgx:end car_phys_update_restart */
 
 /* fzgx:begin car_phys_clear_course_state */

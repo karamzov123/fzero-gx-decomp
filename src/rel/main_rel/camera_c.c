@@ -24,7 +24,6 @@
  * free_camera_dump_keys... from free_camera_editor_input instead of inlining them. */
 
 
-
 /* key playback */
 typedef struct {
     s32 counter;
@@ -34,7 +33,6 @@ typedef struct {
 } CamPlay;
 
 #include "game/camera_ease.h"
-
 
 
 #include "game/pad_state.h"
@@ -513,17 +511,16 @@ void free_camera_editor_input(void) {
 
 
 /* one past the camera keys: an item without a value */
-#define END_ADDR ((void *)&free_camera_no_value)
 
 #define SELECT_COLOR(n) \
     if ((s32)free_camera_editor_item == n) font_set_color(colors[0]); else font_set_color(colors[2])
 
 #define PRINT_VALUE(fmt, val) \
-    if (p != END_ADDR) font_printf(fmt, val); else font_print(fmt)
+    if (p != (void *)&free_camera_no_value) font_printf(fmt, val); else font_print(fmt)
 
 #define PRINT_VALUE2(fmt, val) \
-    if (p != END_ADDR) { \
-        if (p == END_ADDR) font_printf(fmt, val); else font_printf(fmt, val); \
+    if (p != (void *)&free_camera_no_value) { \
+        if (p == (void *)&free_camera_no_value) font_printf(fmt, val); else font_printf(fmt, val); \
     } else font_print(fmt)
 
 void free_camera_editor_draw(void) {

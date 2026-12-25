@@ -190,7 +190,6 @@ void emb_projection_draw_depth_map(EmbProjection *projector, EmbProjectionView *
     gxutil_set_projectionv(proj_params);
 }
 
-#define CAS_VIEW (emb_projection_current_view[0])
 
 void emb_projection_setup_tev(void) {
     GXColor color = {0xFF, 0xFF, 0xFF, 0xFF};
@@ -206,17 +205,17 @@ void emb_projection_setup_tev(void) {
     }
 
     gx_cache_load_tex_obj(&emb_projection_depth_ramp_tex, 0);
-    gx_cache_load_tex_obj(&CAS_VIEW->depth_tex, 1);
-    gx_cache_load_tex_obj(&CAS_VIEW->emblem_tex, 2);
+    gx_cache_load_tex_obj(&emb_projection_current_view[0]->depth_tex, 1);
+    gx_cache_load_tex_obj(&emb_projection_current_view[0]->emblem_tex, 2);
     gx_cache_load_tex_obj(&emb_projection_facing_mask_tex, 3);
 
-    GXLoadTexMtxImm(&CAS_VIEW->depth_mtx, 30, 0);
-    GXLoadTexMtxImm(&CAS_VIEW->proj_tex_mtx, 33, 0);
+    GXLoadTexMtxImm(&emb_projection_current_view[0]->depth_mtx, 30, 0);
+    GXLoadTexMtxImm(&emb_projection_current_view[0]->proj_tex_mtx, 33, 0);
 
     mathutil_mtxA_push();
     {
         Vec3 trans = {0.0f, 0.0f, 0.0f};
-        mathutil_mtxA_from_mtx(CAS_VIEW->view_mtx.m);
+        mathutil_mtxA_from_mtx(emb_projection_current_view[0]->view_mtx.m);
         mathutil_mtxA_scale_uniform(-1.0f);
 
         mathutilData->mtxA[0][3] = trans.x;
@@ -228,15 +227,15 @@ void emb_projection_setup_tev(void) {
     mathutil_mtxA_from_identity();
 
     av_system_mathutil_data->mtxA[0][0] = 0.0f;
-    if (CAS_VIEW->emblem->facing_mask_scale < 0.5f || CAS_VIEW->emblem->facing_mask_scale >= 1.0f) {
-        CAS_VIEW->emblem->facing_mask_scale = 0.5f;
+    if (emb_projection_current_view[0]->emblem->facing_mask_scale < 0.5f || emb_projection_current_view[0]->emblem->facing_mask_scale >= 1.0f) {
+        emb_projection_current_view[0]->emblem->facing_mask_scale = 0.5f;
     }
-    if (CAS_VIEW->emblem->facing_mask_offset <= 0.0f || CAS_VIEW->emblem->facing_mask_offset > 0.5f) {
-        CAS_VIEW->emblem->facing_mask_offset = 0.5f;
+    if (emb_projection_current_view[0]->emblem->facing_mask_offset <= 0.0f || emb_projection_current_view[0]->emblem->facing_mask_offset > 0.5f) {
+        emb_projection_current_view[0]->emblem->facing_mask_offset = 0.5f;
     }
 
-    av_system_mathutil_data->mtxA[0][2] = CAS_VIEW->emblem->facing_mask_scale;
-    av_system_mathutil_data->mtxA[0][3] = CAS_VIEW->emblem->facing_mask_offset;
+    av_system_mathutil_data->mtxA[0][2] = emb_projection_current_view[0]->emblem->facing_mask_scale;
+    av_system_mathutil_data->mtxA[0][3] = emb_projection_current_view[0]->emblem->facing_mask_offset;
     av_system_mathutil_data->mtxA[1][1] = 0.0f;
     av_system_mathutil_data->mtxA[2][2] = 0.0f;
     av_system_mathutil_data->mtxA[2][3] = 1.0f;
@@ -629,7 +628,6 @@ u8 emb_projection_setup_machine(MachineRecord *src, EmbProjection *ctx) {
 }
 
 
-
 s32 emb_projection_can_draw_car(EmbProjection *projector) {
     Car *p;
     CarBody *q;
@@ -709,8 +707,6 @@ void emb_projection_draw_depth_part(EmbProjection *projector, EmbProjectionView 
         }
     }
 }
-
-
 
 
 void emb_projection_draw_on_car(EmbProjection *projector, EmbProjectionView *view) {

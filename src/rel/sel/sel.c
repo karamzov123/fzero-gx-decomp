@@ -780,9 +780,7 @@ static void sel_stripped_rodata_screen(f32 *o, u32 *w, u32 i) {
 /* fzgx:end _epilog */
 
 /* fzgx:begin sel_setup_race */
-#define PLAYER(i) race_select.players[i]
 
-#define PLAYER_DATA_SIZE 0x81C0
 
 void sel_setup_race(void) {
     u8 i;
@@ -878,13 +876,13 @@ void sel_setup_race(void) {
 
     if (race_select.flags & 0x40000000) {
         for (bit = 0; bit <= 3; bit++) {
-            if (PLAYER(0).color_bit & (1 << bit)) {
+            if (race_select.players[0].color_bit & (1 << bit)) {
                 break;
             }
         }
         for (i = 0; (loopIndex = i, (s32)loopIndex < 1); i++) {
             u32 n = i;
-            s8 car = PLAYER(i).car;
+            s8 car = race_select.players[i].car;
             if (car > 40) {
                 pd = &game_get_machine_records_ptr()[n];
                 if (!(pd->flags & 0x40000000)) {
@@ -894,7 +892,7 @@ void sel_setup_race(void) {
                 }
             }
             slots[n].car = car;
-            slots[n].color = PLAYER(i).color_bit;
+            slots[n].color = race_select.players[i].color_bit;
             slots[n].part_count = game_get_machine_records_ptr()[n].entrant.part_count;
             slots[n].emblem_count = game_get_machine_records_ptr()[n].entrant.emblem_count;
             slots[n].balance = race_select.balance[n];
@@ -906,16 +904,16 @@ void sel_setup_race(void) {
             u8 n = i;
             u32 index = i;
             s16 value;
-            if (PLAYER(i).car > 40) {
+            if (race_select.players[i].car > 40) {
                 pd = &game_get_machine_records_ptr()[index];
-                PLAYER(i).car = n + 50;
+                race_select.players[i].car = n + 50;
                 if (!(pd->flags & 0x40000000)) {
-                    PLAYER(i).car = pd->car;
+                    race_select.players[i].car = pd->car;
                 }
             }
-            value = PLAYER(i).car;
+            value = race_select.players[i].car;
             slots[index].car = value;
-            slots[index].color = PLAYER(i).color_bit;
+            slots[index].color = race_select.players[i].color_bit;
             slots[index].balance = race_select.balance[index];
             slots[index].part_count = game_get_machine_records_ptr()[index].entrant.part_count;
             slots[index].emblem_count = game_get_machine_records_ptr()[index].entrant.emblem_count;
@@ -3214,7 +3212,7 @@ void sel_config_main(void) {
                         if ((pads[i].pressed.buttons >> 9) & 1) {
                             const char *names[1] = {"SEL_WAIT"};
 
-                            sels_set_player_rob_motion(i, players->players[i].car, (&sel_machine_config)->robs + i, (&sel_machine_config)->partner_robs[i], 0,
+                            sels_set_player_rob_motion(i, players->players[i].car, sel_machine_config.robs + i, sel_machine_config.partner_robs[i], 0,
                                         names, 1);
                             sels_clear_player_state(&race_select.screen_states[mode_current_submode - SMD_SEL_MODE].player_states[i]);
                         }
@@ -3289,7 +3287,7 @@ void sel_config_main(void) {
                         if ((pads[k].pressed.buttons >> 9) & 1) {
                             const char *names[1] = {"SEL_WAIT"};
 
-                            sels_set_player_rob_motion(k, players->players[k].car, (&sel_machine_config)->robs + k, (&sel_machine_config)->partner_robs[k], 0,
+                            sels_set_player_rob_motion(k, players->players[k].car, sel_machine_config.robs + k, sel_machine_config.partner_robs[k], 0,
                                         names, 1);
                             sels_clear_player_state(&race_select.screen_states[mode_current_submode - SMD_SEL_MODE].player_states[k]);
                         }

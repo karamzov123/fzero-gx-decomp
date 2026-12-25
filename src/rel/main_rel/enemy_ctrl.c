@@ -275,7 +275,6 @@ f32 enemy_ctrl_line_scale;
 void enemy_ctrl_setup_cars(CarBody *racer);
 void enemy_ctrl_reset_ai(CarBody *body);
 
-#define LINE(lane, i) enemy_ctrl_line_data[((lane) << 9) + (i)]
 
 static inline u32 cpu_rand(void) {
     enemy_ctrl_random_seed = enemy_ctrl_random_seed * 0x41C64E6D + 0x3039;
@@ -293,7 +292,7 @@ static s32 cpu_line_scan(CpuDriver *ai, s32 from, f32 *t) {
         if (j >= 512) {
             j -= 512;
         }
-        if (LINE(ai->lane, j) != -128) {
+        if (enemy_ctrl_line_data[(ai->lane << 9) + j] != -128) {
             found = j;
             break;
         }
@@ -744,7 +743,6 @@ void enemy_ctrl_reset_ai(CarBody *body) {
 
 #define SIGN(x) ((x) > 0.0 ? 1.0 : ((x) < 0.0 ? -1.0 : 0.0))
 
-#define POINT(lane, i) enemy_ctrl_line_points[(i) + ((lane) << 9)]
 
 static inline s32 cpu_bit(u32 mask, s32 n) {
     return PPC_RLWNM(mask, (n + 1) & 31, 31, 31);
@@ -1296,7 +1294,7 @@ void EnemyControlMain(CarBody *car) {
 
             idx = prog->lap_distance * enemy_ctrl_line_scale;
             n = 0;
-            while (LINE(ai->lane, idx) == -128) {
+            while (enemy_ctrl_line_data[(ai->lane << 9) + idx] == -128) {
                 n++;
                 if (--idx < 0) {
                     idx += 512;
@@ -1308,18 +1306,18 @@ void EnemyControlMain(CarBody *car) {
                 if (++next >= 512) {
                     next -= 512;
                 }
-            } while (LINE(ai->lane, next) == -128);
+            } while (enemy_ctrl_line_data[(ai->lane << 9) + next] == -128);
             far = cpu_line_scan(ai, next, &t);
             prev = far;
             do {
                 if (--prev < 0) {
                     prev += 512;
                 }
-            } while (LINE(ai->lane, prev) == -128);
-            mathutil_mtxA_rigid_inv_tf_point(&POINT(ai->lane, idx), &a);
-            mathutil_mtxA_rigid_inv_tf_point(&POINT(ai->lane, next), &c);
-            mathutil_mtxA_rigid_inv_tf_point(&POINT(ai->lane, prev), &d);
-            mathutil_mtxA_rigid_inv_tf_point(&POINT(ai->lane, far), &b);
+            } while (enemy_ctrl_line_data[(ai->lane << 9) + prev] == -128);
+            mathutil_mtxA_rigid_inv_tf_point(&enemy_ctrl_line_points[idx + (ai->lane << 9)], &a);
+            mathutil_mtxA_rigid_inv_tf_point(&enemy_ctrl_line_points[next + (ai->lane << 9)], &c);
+            mathutil_mtxA_rigid_inv_tf_point(&enemy_ctrl_line_points[prev + (ai->lane << 9)], &d);
+            mathutil_mtxA_rigid_inv_tf_point(&enemy_ctrl_line_points[far + (ai->lane << 9)], &b);
             a.x = a.x * (1.0 - t) + c.x * t;
             a.y = a.y * (1.0 - t) + c.y * t;
             a.z = a.z * (1.0 - t) + c.z * t;

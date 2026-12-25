@@ -392,7 +392,6 @@ u32 camera_get_current_view(void) {
 }
 
 /* camera mode byte; retail reads it as a signed char */
-#define CAM_MODE (camera_manager->mode)
 
 /* REVIEW NOTE: the two setters are inferred. camera_setup_view reads the camera work pointer again for each
  * component and addresses the scale off the passed pointer, which plain stores through the global
@@ -417,7 +416,7 @@ void camera_setup_view(u32 view) {
     GameCamera *entry;
     S16Vec3 angles;
 
-    if (CAM_MODE == 11) return;
+    if (camera_manager->mode == 11) return;
     camera_manager->current_view = view;
     if ((camera_manager->flags & 0x80000000) != 0) {
         mathutil_mtx_copy(av_system_mathutil_data->mtxB, game_scene_work->prev_view_mtx);
@@ -435,7 +434,7 @@ void camera_setup_view(u32 view) {
     fb_height = screen_get_xfb_height();
     switch (view) {
     case 0:
-        switch (CAM_MODE) {
+        switch (camera_manager->mode) {
         case 0: case 9: break;
         case 1: case 3:
             viewport_y = 0.0f;
@@ -475,14 +474,14 @@ void camera_setup_view(u32 view) {
             viewport_x = viewport_y;
             break;
         default:
-            OSReport("loop: %d, mode: %d\n", view, CAM_MODE);
+            OSReport("loop: %d, mode: %d\n", view, camera_manager->mode);
             OSPanic("camera.c", 0x252, "camera mode is wrong. by teramoto");
             break;
         }
         far_z = 1.0f;
         break;
     case 1:
-        switch (CAM_MODE) {
+        switch (camera_manager->mode) {
         case 1:
             viewport_x = 0.0f;
             viewport_y = 0.5f;
@@ -526,14 +525,14 @@ void camera_setup_view(u32 view) {
             viewport_x = viewport_y;
             break;
         default:
-            OSReport("loop: %d, mode: %d\n", view, CAM_MODE);
+            OSReport("loop: %d, mode: %d\n", view, camera_manager->mode);
             OSPanic("camera.c", 0x28E, "camera mode is wrong. by teramoto");
             break;
         }
         near_z = 0.0f;
         break;
     case 2:
-        switch (CAM_MODE) {
+        switch (camera_manager->mode) {
         case 3: case 4:
             viewport_y = 0.5f;
             viewport_x = viewport_y;
@@ -553,7 +552,7 @@ void camera_setup_view(u32 view) {
             viewport_width = viewport_y;
             break;
         default:
-            OSReport("loop: %d, mode: %d\n", view, CAM_MODE);
+            OSReport("loop: %d, mode: %d\n", view, camera_manager->mode);
             OSPanic("camera.c", 0x2B1, "camera mode is wrong. by teramoto ");
             break;
         }
@@ -561,7 +560,7 @@ void camera_setup_view(u32 view) {
         far_z = 1.0f;
         break;
     case 3:
-        switch (CAM_MODE) {
+        switch (camera_manager->mode) {
         case 6: case 8:
             viewport_y = 0.5f;
             viewport_x = viewport_y;
@@ -569,7 +568,7 @@ void camera_setup_view(u32 view) {
             viewport_width = viewport_y;
             break;
         default:
-            OSReport("loop: %d, mode: %d\n", view, CAM_MODE);
+            OSReport("loop: %d, mode: %d\n", view, camera_manager->mode);
             OSPanic("camera.c", 0x2C6, "caemra mode is wrong. by teramoto");
             break;
         }
@@ -577,7 +576,7 @@ void camera_setup_view(u32 view) {
         far_z = 1.0f;
         break;
     }
-    if (CAM_MODE == 0 || CAM_MODE == 9) {
+    if (camera_manager->mode == 0 || camera_manager->mode == 9) {
         camera_set_viewport_scale_x(camera_manager, view, 1.0f);
         camera_set_viewport_scale_y(camera_manager, view, 1.0f);
         GXSetViewport(0.0f, 0.0f, fb_width, fb_height, 0.0f, 1.0f);
@@ -592,8 +591,8 @@ void camera_setup_view(u32 view) {
         GXSetViewport(viewport_x, viewport_y, viewport_width, viewport_height, near_z, far_z);
         gx_cache_set_scissor(viewport_x, viewport_y, viewport_width, viewport_height);
     }
-    if ((view == 0 && (CAM_MODE == 9 || (u8)(CAM_MODE - 9) <= 1)) ||
-        (view == 3 && CAM_MODE == 6)) {
+    if ((view == 0 && (camera_manager->mode == 9 || (u8)(camera_manager->mode - 9) <= 1)) ||
+        (view == 3 && camera_manager->mode == 6)) {
         LiveCamera *lc = live_camera;
         view_pers = lc->pers;
         cam_old_mtx = lc->cam_old_mtx;
@@ -601,7 +600,7 @@ void camera_setup_view(u32 view) {
         cam_mtx = lc->cam_mtx;
         cam_pos = &lc->pos.x;
         frustum = &lc->frustum;
-    } else if (view == 1 && CAM_MODE == 10) {
+    } else if (view == 1 && camera_manager->mode == 10) {
         entry = game_camera_entries;
         view_pers = entry->pers;
         cam_old_mtx = entry->cam_old_mtx;
@@ -622,7 +621,7 @@ void camera_setup_view(u32 view) {
         float_is_nonfinite(view_pers) ||
         float_is_nonfinite(view_asp)) {
         OSReport("camera.c: NaN check error!\n");
-        OSReport("  mode: %2d\n", CAM_MODE);
+        OSReport("  mode: %2d\n", camera_manager->mode);
         OSReport("  loop: %2d\n", view);
         OSReport("pos->x: %8.3f\n", cam_pos[0]);
         OSReport("pos->y: %8.3f\n", cam_pos[1]);
@@ -657,7 +656,7 @@ void camera_setup_view(u32 view) {
 void camera_reset_viewport(s32 index) {
     f32 width;
     f32 height;
-    s8 mode = CAM_MODE;
+    s8 mode = camera_manager->mode;
 
     if (mode == 11 || (camera_manager->flags & 0x80000000) || mode == 0 || mode == 9) {
         return;

@@ -204,8 +204,6 @@ char ghost_labels[5][0x11];
 s32 ghost_story_start_timer[158];
 
 
-
-
 /* The TU owns its .bss run 0x7B180..0x7E9E8, in retail order (law 14): the explicit-zero scalars come first, in
  * definition order; the other objects follow in first-reference order. */
 
@@ -993,7 +991,6 @@ u32 ghost_get_count(void) {
 }
 
 
-
 void *ghost_get_pos(u32 i) {
     u32 n;
     u32 c;
@@ -1544,8 +1541,6 @@ s32 ghost_is_list_requested(void) {
 }
 
 
-
-
 /* the retail TU's .data up to this function's last string: MWCC addresses it off one section base */
 
 
@@ -1855,7 +1850,6 @@ packed_flag:
 #undef CHECK_OFFSET
 
 
-
 /* the retail TU .data ahead of the string literals */
 
 
@@ -2114,7 +2108,6 @@ void ghost_disp_race(void) {
     }
 }
 
-#undef gclamp
 #undef gfade
 #undef SCREEN_SCALE
 #undef SIGN_CHAR
@@ -2546,7 +2539,6 @@ void ghost_calc_save_fill(void) {
 }
 
 
-
 /* the retail TU's .data objects this function uses, at their retail offsets, so MWCC addresses them off one
  * section base; its .bss primer comes first, which gives the .bss base r30 and the .data base r29 as in retail */
 
@@ -2597,8 +2589,6 @@ void ghost_disp_save_fill(void) {
 
 void ghost_calc_save_request(void) {
 }
-
-
 
 
 void ghost_disp_save_request(void) {
@@ -2816,8 +2806,6 @@ void ghost_calc_setup_playback(void) {
 }
 
 
-
-
 void ghost_setup_playback(void) {
     u32 i;
     u32 load_count;
@@ -2998,8 +2986,6 @@ void ghost_decode_file(void) {
 }
 
 
-
-
 s32 ghost_eval_pos(s32 i, V3 *out) {
     u16 *frames;
     s32 *counts;
@@ -3126,8 +3112,6 @@ s32 ghost_eval_time_diff(s32 idx, s32 *out) {
 }
 
 
-
-
 void ghost_make_quats(u32 count, Quat *quats, const u8 *pitch,
                 const s16 *yaw, const u8 *roll) {
     u32 k;
@@ -3177,7 +3161,6 @@ void ghost_make_quats(u32 count, Quat *quats, const u8 *pitch,
         next++;
     }
 }
-
 
 
 void ghost_update_car_body(CarBody *body, s32 index, Vec3 *pos, Vec3 *prev_pos, void *mtx) {
@@ -3329,7 +3312,6 @@ void ghost_aram_done(uintptr_t request) {
 }
 
 
-
 void ghost_write_aram(u32 aramAddr, GhostData *buf, u32 len) {
     u32 result;
     ARQRequest request;
@@ -3345,8 +3327,6 @@ void ghost_write_aram(u32 aramAddr, GhostData *buf, u32 len) {
     }
     ARQSetChunkSize(result);
 }
-
-
 
 
 static inline void ghost_read_aram(GhostData *buf, u32 addr, u32 len) {
@@ -3658,9 +3638,7 @@ void ghost_reset_story_start_timer(void) {
 }
 
 
-
 /* One per-player camera record, 0x620 bytes (stride used by ghost_calc_play). */
-
 
 
 void StoryGhostStartDisp(void) {

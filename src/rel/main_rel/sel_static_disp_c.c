@@ -562,7 +562,6 @@ void result_time_init(void) {
 #define LIST_COUNT() (result_mode == 4 ? game_race_state.player_count : game_race_state.racer_count)
 
 /* One racer's record for the race, and for the series. */
-#define RACER(n) (&game_race_state.players[n])
 
 /* REVIEW NOTE: the five functions below are inferred. Their code stands written out, the same each time, wherever a
  * list is opened, and the file's constants come in the order that scroll_to_place, then jump_to_place, gives. */
@@ -581,12 +580,12 @@ static void scroll_to_place(s32 series) {
         pos = &result_list_total_scroll;
         target = &result_list_total_target;
         game_calc_standings();
-        result_list_total_target = RACER(car_get_own_player_index())->rank;
+        result_list_total_target = game_race_state.players[car_get_own_player_index()].rank;
         result_list_total_target -= result_page_rows / 2 - 1;
     } else {
         pos = &result_list_race_scroll;
         target = &result_list_race_target;
-        result_list_race_target = RACER(car_get_own_player_index())->race_places[game_race_state.race_index];
+        result_list_race_target = game_race_state.players[car_get_own_player_index()].race_places[game_race_state.race_index];
         result_list_race_target -= result_page_rows / 2 - 1;
     }
     if (*target < 0) {
@@ -606,12 +605,12 @@ static void jump_to_place(s32 series) {
         pos = &result_list_total_scroll;
         target = &result_list_total_target;
         game_calc_standings();
-        result_list_total_target = RACER(car_get_own_player_index())->rank;
+        result_list_total_target = game_race_state.players[car_get_own_player_index()].rank;
         result_list_total_target -= result_page_rows / 2 - 1;
     } else {
         pos = &result_list_race_scroll;
         target = &result_list_race_target;
-        result_list_race_target = RACER(car_get_own_player_index())->race_places[game_race_state.race_index];
+        result_list_race_target = game_race_state.players[car_get_own_player_index()].race_places[game_race_state.race_index];
         result_list_race_target -= result_page_rows / 2 - 1;
     }
     if (*target < 0) {

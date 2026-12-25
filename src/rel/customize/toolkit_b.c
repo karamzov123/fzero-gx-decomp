@@ -78,9 +78,6 @@ typedef struct {
 #include "game/game_main.h"
 
 
-
-
-
 #include "mathutil_data.h"
 extern s32 customize_parts_cust_dialog_active;
 
@@ -892,13 +889,11 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
         }                                                                     \
     } while (0)
 
-#define TOOLKIT_B_PULSE() \
-    mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f)
 #define SET_COLOR()                                                           \
     do {                                                                      \
-        sprite.color.r = 40.0f + 40.0f * TOOLKIT_B_PULSE();                   \
-        sprite.color.g = 80.0f + 80.0f * TOOLKIT_B_PULSE();                   \
-        sprite.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();                   \
+        sprite.color.r = 40.0f + 40.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);                   \
+        sprite.color.g = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);                   \
+        sprite.color.b = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);                   \
     } while (0)
 
 void customize_draw_garage_menu(s16 kind) {
@@ -1872,10 +1867,10 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
             pkt.z = 12.0f;
             pkt.scale_x *= 67.75f;
             pkt.scale_y *= 2.5f;
-            pkt.color.r = 40.0f + 40.0f * TOOLKIT_B_PULSE();
-            pkt.color.g = 80.0f + 80.0f * TOOLKIT_B_PULSE();
-            pkt.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();
-            pkt.alpha = 0.35f + 0.15f * TOOLKIT_B_PULSE();
+            pkt.color.r = 40.0f + 40.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
+            pkt.color.g = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
+            pkt.color.b = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
+            pkt.alpha = 0.35f + 0.15f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
             SprToBuf(&pkt);
         }
         if (is_new) {
@@ -2085,10 +2080,10 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
             pkt.z = 12.0f;
             pkt.scale_x *= 67.75f;
             pkt.scale_y *= 2.5f;
-            pkt.color.r = 40.0f + 40.0f * TOOLKIT_B_PULSE();
-            pkt.color.g = 80.0f + 80.0f * TOOLKIT_B_PULSE();
-            pkt.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();
-            pkt.alpha = 0.35f + 0.15f * TOOLKIT_B_PULSE();
+            pkt.color.r = 40.0f + 40.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
+            pkt.color.g = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
+            pkt.color.b = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
+            pkt.alpha = 0.35f + 0.15f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
             pkt.alpha = 0.5f;
             SprToBuf(&pkt);
         }
@@ -2287,9 +2282,9 @@ void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
             if (no_pilot == 1 && i == 3) {
                 pkt.alpha = 0.2f;
             }
-            pkt.color.r = 40.0f + 40.0f * TOOLKIT_B_PULSE();
-            pkt.color.g = 80.0f + 80.0f * TOOLKIT_B_PULSE();
-            pkt.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();
+            pkt.color.r = 40.0f + 40.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
+            pkt.color.g = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
+            pkt.color.b = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
             sprite_draw_nine_slice(&pkt, 127.0f, 40.0f, 7.0f, 7.0f);
         }
 
@@ -2550,10 +2545,10 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
             pkt.z = 11.0f;
             pkt.scale_x *= 34.25f;
             pkt.scale_y *= 2.5f;
-            pkt.color.r = 40.0f + 40.0f * TOOLKIT_B_PULSE();
-            pkt.color.g = 80.0f + 80.0f * TOOLKIT_B_PULSE();
-            pkt.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();
-            pkt.alpha = 0.35f + 0.15f * TOOLKIT_B_PULSE();
+            pkt.color.r = 40.0f + 40.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
+            pkt.color.g = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
+            pkt.color.b = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
+            pkt.alpha = 0.35f + 0.15f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
             SprToBuf(&pkt);
         }
 
@@ -3188,12 +3183,12 @@ void customize_draw_color_sliders(s16 x, s16 y, s16 z) {
             pkt.x = 29.0f;
             pkt.y = i * 24 + 228;
             pkt.z = z - 1;
-            pkt.color.r = 40.0f + 40.0f * TOOLKIT_B_PULSE();
-            pkt.color.g = 80.0f + 80.0f * TOOLKIT_B_PULSE();
-            pkt.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();
+            pkt.color.r = 40.0f + 40.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
+            pkt.color.g = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
+            pkt.color.b = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
             pkt.scale_x = 34.25f;
             pkt.scale_y = 2.5f;
-            pkt.alpha = 0.35f + 0.15f * TOOLKIT_B_PULSE();
+            pkt.alpha = 0.35f + 0.15f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
             SprToBuf(&pkt);
         }
     }
@@ -4356,9 +4351,9 @@ void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     pkt.z = z;
     pkt.flags = 10;
     if (selected == 1) {
-        pkt.color.r = 40.0f + 40.0f * TOOLKIT_B_PULSE();
-        pkt.color.g = 80.0f + 80.0f * TOOLKIT_B_PULSE();
-        pkt.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();
+        pkt.color.r = 40.0f + 40.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
+        pkt.color.g = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
+        pkt.color.b = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
     } else {
         pkt.color = (GXColor){0, 0, 0, 0};
     }

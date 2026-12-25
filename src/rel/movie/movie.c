@@ -513,7 +513,6 @@ void movie_test_init(void) {
 
 /* fzgx:begin movie_test_main */
 #include "game/pad.h"
-#define CUR_ID (movie_test_menu[system_cursor.selected].id)
 
 void movie_test_main(void) {
     s32 delta;
@@ -601,7 +600,7 @@ void movie_test_main(void) {
         if (sMode != -2) {
             movie_mpeg_play_exit();
         }
-        switch (CUR_ID) {
+        switch (movie_test_menu[system_cursor.selected].id) {
         case 3: strcpy(movie_script_commands[0], "movie/story00"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
         case 4: strcpy(movie_script_commands[0], "movie/story01A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
         case 5: strcpy(movie_script_commands[0], "movie/story01B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
@@ -710,9 +709,9 @@ void movie_test_main(void) {
         case 80:
             strcpy(movie_script_commands[0], "STRL");
             strcpy(movie_script_commands[1], "WAIT_0200");
-            sprintf(movie_script_commands[2], "BMP%02d_0300", CUR_ID - 40);
+            sprintf(movie_script_commands[2], "BMP%02d_0300", movie_test_menu[system_cursor.selected].id - 40);
             strcpy(movie_script_commands[3], "BGMINM0120_0240");
-            sprintf(movie_script_commands[4], "movie/ending/%s", movie_ending_codes[CUR_ID - 40]);
+            sprintf(movie_script_commands[4], "movie/ending/%s", movie_ending_codes[movie_test_menu[system_cursor.selected].id - 40]);
             strcpy(movie_script_commands[5], "WAIT_0200");
             strcpy(movie_script_commands[6], "CAP01_0900");
             strcpy(movie_script_commands[7], "WAIT_0200");

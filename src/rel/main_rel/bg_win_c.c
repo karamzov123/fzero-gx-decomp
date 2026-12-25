@@ -168,7 +168,6 @@ static void bg_win_c_standin_draw_constants(FontColor *color, f32 *out, f32 x) {
 
 #define SET_COLOR(p, v) (p).color_add.r = (p).color_add.g = (p).color_add.b = (v)
 
-#define SET_VALUE(p, v) ((p).vertex_callback_param = (v))
 
 static inline s32 game_result_get_ordinal(s32 n) {
     s32 teen = 0;
@@ -308,7 +307,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
                 p.scale_y *= zoom;
                 CONVERT(p);
                 p.vertex_callback = game_result_set_view_scissor_shift_x;
-                SET_VALUE(p, sprite_to_viewport_width(strips[i].h * mathutil_tan(0xAAA)) + (view * 1000000));
+                (p.vertex_callback_param = (sprite_to_viewport_width(strips[i].h * mathutil_tan(0xAAA)) + (view * 1000000)));
                 p.flags = 0x400000A;
                 SprToBuf(&p);
                 x += strips[i].w;
@@ -368,7 +367,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             }
             CONVERT(p);
             p.vertex_callback = game_result_set_view_scissor;
-            SET_VALUE(p, view);
+            (p.vertex_callback_param = view);
             SprToBuf(&p);
             if (work == 1 && p.alpha < 1.0f) {
                 p.x = 320.0f - (5120.0f * (1.0f - p.alpha));
@@ -397,7 +396,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.flags = 0x400000B;
             CONVERT(p);
             p.vertex_callback = game_result_set_view_scissor;
-            SET_VALUE(p, view);
+            (p.vertex_callback_param = view);
             SprToBuf(&p);
 
             p = sprite_default_packet;
@@ -412,7 +411,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.flags = 0x4000005;
             CONVERT(p);
             p.vertex_callback = game_result_set_view_scissor;
-            SET_VALUE(p, view);
+            (p.vertex_callback_param = view);
             SprToBuf(&p);
         } else if (place < 9) {
             p = sprite_default_packet;
@@ -427,7 +426,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.flags = 0x400000B;
             CONVERT(p);
             p.vertex_callback = game_result_set_view_scissor;
-            SET_VALUE(p, view);
+            (p.vertex_callback_param = view);
             SprToBuf(&p);
 
             p = sprite_default_packet;
@@ -442,7 +441,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.flags = 0x4000005;
             CONVERT(p);
             p.vertex_callback = game_result_set_view_scissor;
-            SET_VALUE(p, view);
+            (p.vertex_callback_param = view);
             SprToBuf(&p);
         } else {
             p = sprite_default_packet;
@@ -458,7 +457,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.flags = 0x400000A;
             CONVERT(p);
             p.vertex_callback = game_result_set_view_scissor;
-            SET_VALUE(p, view);
+            (p.vertex_callback_param = view);
             SprToBuf(&p);
 
             p = sprite_default_packet;
@@ -473,7 +472,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.flags = 0x400000B;
             CONVERT(p);
             p.vertex_callback = game_result_set_view_scissor;
-            SET_VALUE(p, view);
+            (p.vertex_callback_param = view);
             SprToBuf(&p);
 
             p = sprite_default_packet;
@@ -488,7 +487,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.flags = 0x4000005;
             CONVERT(p);
             p.vertex_callback = game_result_set_view_scissor;
-            SET_VALUE(p, view);
+            (p.vertex_callback_param = view);
             SprToBuf(&p);
         }
     }
@@ -496,7 +495,6 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
 
 #undef CONVERT
 #undef SET_COLOR
-#undef SET_VALUE
 
 void game_result_draw_retire(int end_timer) {
     FontDrawPacket s;

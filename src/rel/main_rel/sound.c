@@ -1250,7 +1250,6 @@ char *sound_voice_paths[947] = {
 };
 
 
-
 SoundPackPaths sound_pack_bin_paths = {
     "/snd/normal_se/PACK0.bin",
     "/snd/normal_se/PACK1.bin",
@@ -2896,7 +2895,6 @@ void sound_play_car_low_energy_se(s32 car, s32 counter) {
     }
 }
 
-#define SQ(x) ((x) * (x))
 u8 sound_calc_car_volume_and_pan(u32 index, s8 *pan, s8 *span, u8 *vol) {
     s32 other;
     f32 distSq;

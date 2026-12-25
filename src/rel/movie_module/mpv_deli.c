@@ -116,6 +116,3 @@ u8 *MPV_SearchDelim(const u8 *data, s32 size, u32 mask) {
     return 0;
 }
 
-#define SKIP(n) do { bits += (n); if (bits >= 32) { bits -= 32; current = next << bits; next = BE32(*p++); } else current <<= (n); } while(0)
-#define PEEK(n, dst) do { dst = current >> (32-(n)); if (bits > 32-(n)) dst |= next >> (64-(n)-bits); } while(0)
-#define ONE(dst) do { dst = current >> 31; if (bits == 31) { current = next; next = BE32(*p++); bits = 0; } else { current <<= 1; bits++; } } while(0)

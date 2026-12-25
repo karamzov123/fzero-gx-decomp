@@ -51,8 +51,6 @@
     }
 
 
-
-
 extern s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect *data, PlayerWait *states, intptr_t force);
 #include "game/game_main.h"
 extern void sels_free_player_robs(Rob *objs, Rob (*subObjs)[2], u32 rob_lod_mask, TaskManager *owner, s32 *handles, s32 (*subHandles)[2], s32 tracked);
@@ -107,7 +105,6 @@ u8 sels_music_1_on;
 struct ProfileState profile_state;
 volatile u32 game_save_aram_cursors[8]; /* fzgx-allow: S2 handle slots written by queued callbacks (note in game.c) */
 
-#define LD (game_get_machine_records_ptr()[i].parts[k].colors[l])
 
 void sels_init_car_color_sets(void) {
     u32 tbl[4] = {0x000000FFU, 0x8020C0FFU, 0xC08020FFU, 0x2080C0FFU};
@@ -121,10 +118,10 @@ void sels_init_car_color_sets(void) {
         for (j = 0; j < 4; j++) {
             for (k = 0; k < 3; k++) {
                 for (l = 0; l < 1; l++) {
-                    a = LD & 0xFF;
-                    r = (u8)((tbl[j] >> 24) + (LD >> 24));
-                    g = (u8)(((tbl[j] >> 16) & 0xFF) + ((LD >> 16) & 0xFF));
-                    b = ((tbl[j] >> 8) & 0xFF) + ((LD >> 8) & 0xFF);
+                    a = (game_get_machine_records_ptr()[i].parts[k].colors[l]) & 0xFF;
+                    r = (u8)((tbl[j] >> 24) + ((game_get_machine_records_ptr()[i].parts[k].colors[l]) >> 24));
+                    g = (u8)(((tbl[j] >> 16) & 0xFF) + (((game_get_machine_records_ptr()[i].parts[k].colors[l]) >> 16) & 0xFF));
+                    b = ((tbl[j] >> 8) & 0xFF) + (((game_get_machine_records_ptr()[i].parts[k].colors[l]) >> 8) & 0xFF);
                     *(&sels_car_color_sets.colors[i][j][k] + l) =
                         a | ((r << 24) | (g << 16) | ((b << 8) & 0xFF00));
                 }
