@@ -315,8 +315,6 @@ u16 bitmap_get_image_height(u32 image) { return bitmap_records[(image >> 8) & 0x
 
 /* library functions without a header */
 void av_frame_set_default_vtx_fmt(void), av_frame_set_default_z_alpha(void), GXCallDisplayList(void *list, u32 size);
-void GXInitLightPos(void *light, f32 x, f32 y, f32 z), GXInitLightDir(void *light, f32 x, f32 y, f32 z),
-    GXInitLightColor(void *light, GXColor color);
 static void init_library(void) {
     static f32 stack[64][12];
     map_memory();

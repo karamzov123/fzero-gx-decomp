@@ -874,7 +874,7 @@ void OSRegisterVersion(const char *id) {}
 BOOL OSDisableInterrupts(void) { return 1; }
 BOOL OSRestoreInterrupts(BOOL enabled) { return 1; }
 void OSFreeToHeap(int heap, void *p) { freed = (uintptr_t)p; }
-void ARRegisterDMACallback(void (*callback)(void)) { transfer_ended = callback; }
+ARCallback ARRegisterDMACallback(ARCallback callback) { ARCallback old = transfer_ended; transfer_ended = callback; return old; }
 void ARStartDMA(u32 type, uintptr_t main_memory, u32 aram_address, u32 length) {
     main_address = main_memory;
     transfers++;

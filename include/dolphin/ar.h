@@ -2,6 +2,7 @@
 #define DOLPHIN_AR_H
 
 #include "types.h"
+#include "version.h"
 
 typedef void (*ARCallback)(void);
 
@@ -27,7 +28,9 @@ void ARStartDMA(u32 type, uintptr_t mainmem_addr, u32 aram_addr, u32 length);
 u32 ARAlloc(u32 value);
 u32 ARFree(u32 *length);
 u32 ARInit(u32 *stack_index_addr, u32 num_entries);
+#if VERSION == VERSION_PAL
 void __ARClearInterrupt(void);
+#endif
 u16 __ARGetInterruptStatus(void);
 /* dol/ar/arq.c */
 void ARQInit(void);
