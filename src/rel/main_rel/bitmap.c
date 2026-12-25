@@ -44,94 +44,114 @@ char bitmap_str_none[5] = "none";
 #define BITMAP_LINE(usa) ((usa) + VERSION_SELECT(0, 6, 0))
 
 typedef struct { u32 flags; u32 offset; u16 width; u16 height; } BitmapImageView;
-s32 bitmap_load_common(BitmapResource *record,s32 heap_id,s32 to_arena,s32 allocate) {
- BitmapImageInfo *entry;
- LoadHandle info;
- BitmapImages *dst;
- u8 *hdr;
- void *arena;
- const char *name;
- u32 sizeA;
- u32 sizeB;
- u32 sizeC;
- u32 handle;
- u32 i;
- void *compressed_buffer;
- s32 len;
- intptr_t closed;
- av_frame_wait_draw_done();
- name=record->paths[main_language];
+s32 bitmap_load_common(BitmapResource *record, s32 heap_id, s32 to_arena, s32 allocate) {
+    BitmapImageInfo *entry;
+    LoadHandle info;
+    BitmapImages *dst;
+    u8 *hdr;
+    void *arena;
+    const char *name;
+    u32 sizeA;
+    u32 sizeB;
+    u32 sizeC;
+    u32 handle;
+    u32 i;
+    void *compressed_buffer;
+    s32 len;
+    intptr_t closed;
+    av_frame_wait_draw_done();
+    name = record->paths[main_language];
 #if VERSION == VERSION_PAL
- /* PAL falls back to the first language's file when the selected one is missing. */
- if(load_open(name,&info)==0) {
-  name=record->paths[0];
-  if(load_open(name,&info)==0) return 0;
- }
+    /* PAL falls back to the first language's file when the selected one is missing. */
+    if (load_open(name, &info) == 0) {
+        name = record->paths[0];
+        if (load_open(name, &info) == 0)
+            return 0;
+    }
 #else
- if(load_open(name,&info)==0) return 0;
+    if (load_open(name, &info) == 0)
+        return 0;
 #endif
- if(heap_id==0) bitmap_heaps[heap_id].heap=__OSCurrHeap;
- handle=bitmap_heaps[heap_id].heap;
- len=strlen(name);
- if(len>=3 && strncmp(&name[len-3],bitmap_str_lz,3)==0) {
-  if(load_read(&info,bitmap_lz_header,0x20,0)<0) return 0;
-  sizeA=(PPC_LWBRX(bitmap_lz_header,0)+0x27)&~0x1F;
-  sizeB=(PPC_LWBRX(bitmap_lz_header,4)+0x1F)&~0x1F;
-  if(allocate!=0) {
-   if(to_arena!=0) {
-    arena=OSGetArenaHi();
-    dst=OSAllocFromArenaLo(sizeB+sizeof(*dst),0x20);
-    compressed_buffer=OSAllocFromArenaHi(sizeA,0x20);
-   } else dst=alloc_from_heap(handle,sizeB+sizeof(*dst), (const char *)bitmap_str_bitmap_c,VERSION_SELECT(0x12F, 307, 0x12F));
-  } else dst=record->images;
-  hdr=(u8 *)(((uintptr_t)(dst+1)+0x1F)&~(uintptr_t)0x1F);
-  if(to_arena!=0) {
-   if(load_read(&info,compressed_buffer,sizeA,0)<0) return 0;
-   closed = load_close(&info);
-   if(closed==0) return 0;
-   som_decode_mem(compressed_buffer,hdr);
-  } else if(som_decode_file_async(name,hdr)==0) return 0;
-  DCFlushRange(hdr,sizeB);
-  if(to_arena!=0) OSSetArenaHi(arena);
- } else {
-  sizeC=(load_get_size(&info)+0x1F)&~0x1F;
-  if(allocate!=0) {
-   if(to_arena!=0) dst=OSAllocFromArenaLo(sizeC+0x20,0x20);
-   else dst=alloc_from_heap(handle,sizeC+0x20, (const char *)bitmap_str_bitmap_c,VERSION_SELECT(0x156, 346, 0x156));
-  } else dst=record->images;
-  hdr=(u8 *)(((uintptr_t)(dst+1)+0x1F)&~(uintptr_t)0x1F);
-  load_read(&info,hdr,sizeC,0);
-  load_close(&info);
- }
+    if (heap_id == 0)
+        bitmap_heaps[heap_id].heap = __OSCurrHeap;
+    handle = bitmap_heaps[heap_id].heap;
+    len = strlen(name);
+    if (len >= 3 && strncmp(&name[len - 3], bitmap_str_lz, 3) == 0) {
+        if (load_read(&info, bitmap_lz_header, 0x20, 0) < 0)
+            return 0;
+        sizeA = (PPC_LWBRX(bitmap_lz_header, 0) + 0x27) & ~0x1F;
+        sizeB = (PPC_LWBRX(bitmap_lz_header, 4) + 0x1F) & ~0x1F;
+        if (allocate != 0) {
+            if (to_arena != 0) {
+                arena = OSGetArenaHi();
+                dst = OSAllocFromArenaLo(sizeB + sizeof(*dst), 0x20);
+                compressed_buffer = OSAllocFromArenaHi(sizeA, 0x20);
+            } else
+                dst = alloc_from_heap(handle, sizeB + sizeof(*dst), (const char *)bitmap_str_bitmap_c,
+                                      VERSION_SELECT(0x12F, 307, 0x12F));
+        } else
+            dst = record->images;
+        hdr = (u8 *)(((uintptr_t)(dst + 1) + 0x1F) & ~(uintptr_t)0x1F);
+        if (to_arena != 0) {
+            if (load_read(&info, compressed_buffer, sizeA, 0) < 0)
+                return 0;
+            closed = load_close(&info);
+            if (closed == 0)
+                return 0;
+            som_decode_mem(compressed_buffer, hdr);
+        } else if (som_decode_file_async(name, hdr) == 0)
+            return 0;
+        DCFlushRange(hdr, sizeB);
+        if (to_arena != 0)
+            OSSetArenaHi(arena);
+    } else {
+        sizeC = (load_get_size(&info) + 0x1F) & ~0x1F;
+        if (allocate != 0) {
+            if (to_arena != 0)
+                dst = OSAllocFromArenaLo(sizeC + 0x20, 0x20);
+            else
+                dst = alloc_from_heap(handle, sizeC + 0x20, (const char *)bitmap_str_bitmap_c,
+                                      VERSION_SELECT(0x156, 346, 0x156));
+        } else
+            dst = record->images;
+        hdr = (u8 *)(((uintptr_t)(dst + 1) + 0x1F) & ~(uintptr_t)0x1F);
+        load_read(&info, hdr, sizeC, 0);
+        load_close(&info);
+    }
 #if VERSION == VERSION_PAL
- /* PAL rebuilds the texture header only when it allocated a new buffer. */
- if(allocate!=0) {
-  dst->count=*(u32 *)hdr;
-  dst->info=(BitmapImageInfo *)(hdr+4);
-  if(to_arena!=0) dst->textures=OSAllocFromArenaLo(dst->count<<5,0x20);
-  else dst->textures=alloc_from_heap(handle,dst->count<<5, (const char *)bitmap_str_bitmap_c,365);
- }
+    /* PAL rebuilds the texture header only when it allocated a new buffer. */
+    if (allocate != 0) {
+        dst->count = *(u32 *)hdr;
+        dst->info = (BitmapImageInfo *)(hdr + 4);
+        if (to_arena != 0)
+            dst->textures = OSAllocFromArenaLo(dst->count << 5, 0x20);
+        else
+            dst->textures = alloc_from_heap(handle, dst->count << 5, (const char *)bitmap_str_bitmap_c, 365);
+    }
 #else
- dst->count=*(u32 *)hdr;
- dst->info=(BitmapImageInfo *)(hdr+4);
- if(to_arena!=0) dst->textures=OSAllocFromArenaLo(dst->count<<5,0x20);
- else dst->textures=alloc_from_heap(handle,dst->count<<5, (const char *)bitmap_str_bitmap_c,0x168);
+    dst->count = *(u32 *)hdr;
+    dst->info = (BitmapImageInfo *)(hdr + 4);
+    if (to_arena != 0)
+        dst->textures = OSAllocFromArenaLo(dst->count << 5, 0x20);
+    else
+        dst->textures = alloc_from_heap(handle, dst->count << 5, (const char *)bitmap_str_bitmap_c, 0x168);
 #endif
- for(i=0;i<dst->count;i++) {
-  u32 flags;
-  u8 *data;
-  entry=&dst->info[i];
-  flags=entry->flags;
-  data=hdr+entry->offset;
-  if((flags&0x100)==0 && entry->width!=0 && entry->height!=0)
-   GXInitTexObj((GXTexObj *)dst->textures[i],data,entry->width,entry->height,(GXTexFmt)(flags&0x1F),GX_CLAMP,GX_CLAMP,0);
- }
- GXInvalidateTexAll();
- record->heap=heap_id;
- record->loaded=1;
- record->images=dst;
- bitmap_post_load_noop();
- return 1;
+    for (i = 0; i < dst->count; i++) {
+        u32 flags;
+        u8 *data;
+        entry = &dst->info[i];
+        flags = entry->flags;
+        data = hdr + entry->offset;
+        if ((flags & 0x100) == 0 && entry->width != 0 && entry->height != 0)
+            GXInitTexObj((GXTexObj *)dst->textures[i], data, entry->width, entry->height, (GXTexFmt)(flags & 0x1F),
+                         GX_CLAMP, GX_CLAMP, 0);
+    }
+    GXInvalidateTexAll();
+    record->heap = heap_id;
+    record->loaded = 1;
+    record->images = dst;
+    bitmap_post_load_noop();
+    return 1;
 }
 
 void bitmap_preload(s32 index) {

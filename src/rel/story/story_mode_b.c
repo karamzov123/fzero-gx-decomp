@@ -603,137 +603,193 @@ static inline void set_slot(u8 *a,u8 *b,u32 *c,s32 slot,u32 car,u32 color,u32 fl
 static inline void clear_object_flags(PhysObj *obj,u32 high,u32 low) {
     obj->flags &= ~(((u64)high << 32) | low);
 }
-void Scenario_RunAction(StoryContext *context,StoryTrigger *trigger) {
+void Scenario_RunAction(StoryContext *context, StoryTrigger *trigger) {
     s32 i;
     s32 j;
     s32 op;
     s32 index;
     s32 value;
 #if VERSION != VERSION_JPN
-    if ((fade_is_active()!=0 && fade_is_fade_in()==0) || game_is_restart_pending()!=0)
-        scenario_sounds_muted=1;
+    if ((fade_is_active() != 0 && fade_is_fade_in() == 0) || game_is_restart_pending() != 0)
+        scenario_sounds_muted = 1;
 #endif
     switch (trigger->opcode) {
     case 0:
-        op=(s32)trigger->first_operand; index=(s32)trigger->second_operand; value=trigger->third_operand;
-        switch(op) {
+        op = (s32)trigger->first_operand;
+        index = (s32)trigger->second_operand;
+        value = trigger->third_operand;
+        switch (op) {
         case 0:
-            if(index<8) context->timers[index]=value;
-            else if(index==9) for(i=0;i<8;i++) context->timers[i]=value;
+            if (index < 8)
+                context->timers[index] = value;
+            else if (index == 9)
+                for (i = 0; i < 8; i++)
+                    context->timers[i] = value;
             break;
         case 1:
-            if(index<8) context->timers[index]+=value;
-            else if(index==9) for(i=0;i<8;i++) context->timers[i]+=value;
+            if (index < 8)
+                context->timers[index] += value;
+            else if (index == 9)
+                for (i = 0; i < 8; i++)
+                    context->timers[i] += value;
             break;
         case 2:
-            if(index<8) {
-                if(value) scenario_stopped_timers |= 0x80000000U >> index;
-                else scenario_stopped_timers &= ~(0x80000000U >> index);
-            } else if(index==9) {
-                for(i=0;i<8;i++) {
-                    if(value) scenario_stopped_timers |= 0x80000000U >> index;
-                    else scenario_stopped_timers &= ~(0x80000000U >> index);
+            if (index < 8) {
+                if (value)
+                    scenario_stopped_timers |= 0x80000000U >> index;
+                else
+                    scenario_stopped_timers &= ~(0x80000000U >> index);
+            } else if (index == 9) {
+                for (i = 0; i < 8; i++) {
+                    if (value)
+                        scenario_stopped_timers |= 0x80000000U >> index;
+                    else
+                        scenario_stopped_timers &= ~(0x80000000U >> index);
                 }
             }
             break;
-        default: OSReport("Action Error\n"); break;
+        default:
+            OSReport("Action Error\n");
+            break;
         }
         break;
     case 20:
-        op=(s32)trigger->first_operand; index=(s32)trigger->second_operand; value=trigger->third_operand;
-        switch(op) {
+        op = (s32)trigger->first_operand;
+        index = (s32)trigger->second_operand;
+        value = trigger->third_operand;
+        switch (op) {
         case 0:
-            if(index<8) context->counters[index]=value;
-            else if(index==8) for(i=0;i<8;i++) context->counters[i]=value;
+            if (index < 8)
+                context->counters[index] = value;
+            else if (index == 8)
+                for (i = 0; i < 8; i++)
+                    context->counters[i] = value;
             break;
         case 1:
-            if(index<8) context->counters[index]+=value;
-            else if(index==8) for(i=0;i<8;i++) context->counters[i]+=value;
+            if (index < 8)
+                context->counters[index] += value;
+            else if (index == 8)
+                for (i = 0; i < 8; i++)
+                    context->counters[i] += value;
             break;
-        default: OSReport("Action Error\n"); break;
+        default:
+            OSReport("Action Error\n");
+            break;
         }
         break;
     case 1:
-        op=(s32)trigger->first_operand; index=(s32)trigger->second_operand;
-        switch(op) {
-        case 1: scenario_course=index; break;
-        case 2: scenario_lap_count=index; break;
-        case 3: scenario_racer_count=index; break;
-        case 0: scenario_next_game_mode=index; break;
-        case 4: scenario_time_limit=index; break;
-        case 5: scenario_time_extension=index; break;
-        case 6: scenario_race_flags=index; break;
-        default: OSReport("Action Error\n"); break;
+        op = (s32)trigger->first_operand;
+        index = (s32)trigger->second_operand;
+        switch (op) {
+        case 1:
+            scenario_course = index;
+            break;
+        case 2:
+            scenario_lap_count = index;
+            break;
+        case 3:
+            scenario_racer_count = index;
+            break;
+        case 0:
+            scenario_next_game_mode = index;
+            break;
+        case 4:
+            scenario_time_limit = index;
+            break;
+        case 5:
+            scenario_time_extension = index;
+            break;
+        case 6:
+            scenario_race_flags = index;
+            break;
+        default:
+            OSReport("Action Error\n");
+            break;
         }
         break;
     case 2:
-        game_init_race_state(0,scenario_lap_count,1,scenario_course,
-            scenario_next_game_mode,scenario_racer_count,scenario_race_flags);
-        if(scenario_time_limit)
-            game_set_time_limits(scenario_time_limit,scenario_time_extension,0,0,0,0);
+        game_init_race_state(0, scenario_lap_count, 1, scenario_course, scenario_next_game_mode, scenario_racer_count,
+                             scenario_race_flags);
+        if (scenario_time_limit)
+            game_set_time_limits(scenario_time_limit, scenario_time_extension, 0, 0, 0, 0);
         break;
     case 3:
-        for(i=0;i<4;i++) {
-            scenario_player_cars[i]=255;
-            scenario_player_colors[i]=255;
-            scenario_player_load_flags[i]=0;
+        for (i = 0; i < 4; i++) {
+            scenario_player_cars[i] = 255;
+            scenario_player_colors[i] = 255;
+            scenario_player_load_flags[i] = 0;
         }
-        for(j=0;j<30;j++) {
-            scenario_rival_cars[j]=255;
-            scenario_rival_colors[j]=255;
-            scenario_rival_load_flags[j]=0;
+        for (j = 0; j < 30; j++) {
+            scenario_rival_cars[j] = 255;
+            scenario_rival_colors[j] = 255;
+            scenario_rival_load_flags[j] = 0;
         }
         break;
     case 4:
-        scenario_controller_port=*(u8 *)trigger->first_operand;
+        scenario_controller_port = *(u8 *)trigger->first_operand;
         break;
     case 5: {
-        s32 op,index,value;
+        s32 op, index, value;
         u8 *scan;
-        op=(s32)trigger->first_operand; index=(s32)trigger->second_operand; value=trigger->third_operand;
-        switch(op) {
+        op = (s32)trigger->first_operand;
+        index = (s32)trigger->second_operand;
+        value = trigger->third_operand;
+        switch (op) {
         case 0:
-            scenario_player_car=0;
-            set_slot(scenario_player_cars,scenario_player_colors,scenario_player_load_flags,scenario_controller_port,index,value,0);
+            scenario_player_car = 0;
+            set_slot(scenario_player_cars, scenario_player_colors, scenario_player_load_flags, scenario_controller_port,
+                     index, value, 0);
             break;
         case 1:
-            for(i=0,scan=scenario_rival_cars;i<30 && *scan!=255;scan++,i++) {}
-            if(i==30) OSReport("enemy car set error\n");
-            set_slot(scenario_rival_cars,scenario_rival_colors,scenario_rival_load_flags,i,index,value,0);
+            for (i = 0, scan = scenario_rival_cars; i < 30 && *scan != 255; scan++, i++) {
+            }
+            if (i == 30)
+                OSReport("enemy car set error\n");
+            set_slot(scenario_rival_cars, scenario_rival_colors, scenario_rival_load_flags, i, index, value, 0);
             break;
         case 2:
-            scenario_player_car=0;
-            set_slot(scenario_player_cars,scenario_player_colors,scenario_player_load_flags,scenario_controller_port,index,value,0x100000);
+            scenario_player_car = 0;
+            set_slot(scenario_player_cars, scenario_player_colors, scenario_player_load_flags, scenario_controller_port,
+                     index, value, 0x100000);
             break;
         case 3:
-            for(i=0,scan=scenario_rival_cars;i<30 && *scan!=255;scan++,i++) {}
-            if(i==30) OSReport("enemy car set error\n");
-            set_slot(scenario_rival_cars,scenario_rival_colors,scenario_rival_load_flags,i,index,value,0x100000);
+            for (i = 0, scan = scenario_rival_cars; i < 30 && *scan != 255; scan++, i++) {
+            }
+            if (i == 30)
+                OSReport("enemy car set error\n");
+            set_slot(scenario_rival_cars, scenario_rival_colors, scenario_rival_load_flags, i, index, value, 0x100000);
             break;
-        default: OSReport("Action Error\n"); break;
+        default:
+            OSReport("Action Error\n");
+            break;
         }
         break;
     }
     case 6:
-        game_set_player_cars(1,scenario_player_cars,scenario_player_colors,scenario_player_load_flags);
-        game_set_rival_cars((u8)(scenario_racer_count-1),scenario_rival_cars,scenario_rival_colors,scenario_rival_load_flags);
+        game_set_player_cars(1, scenario_player_cars, scenario_player_colors, scenario_player_load_flags);
+        game_set_rival_cars((u8)(scenario_racer_count - 1), scenario_rival_cars, scenario_rival_colors,
+                            scenario_rival_load_flags);
         break;
     case 7: {
-        s32 op,index;
-        u32 value,extra;
-        op=(s32)trigger->first_operand; index=(s32)trigger->second_operand; value=trigger->third_operand; extra=(s32)trigger->fourth_operand;
-        switch(op) {
+        s32 op, index;
+        u32 value, extra;
+        op = (s32)trigger->first_operand;
+        index = (s32)trigger->second_operand;
+        value = trigger->third_operand;
+        extra = (s32)trigger->fourth_operand;
+        switch (op) {
         case 0:
-            if(value!=-1) {
-                s32 group=(s16)index;
-                PhysObj *obj=phys_get_obj(group,value);
+            if (value != -1) {
+                s32 group = (s16)index;
+                PhysObj *obj = phys_get_obj(group, value);
                 obj->flags |= (u32)extra;
             } else {
-    s16 k;
-for(k=0;k<phys_get_obj_count(index);k++) {
-                PhysObj *obj=phys_get_obj(index,k); obj->flags |= (u32)extra;
+                s16 k;
+                for (k = 0; k < phys_get_obj_count(index); k++) {
+                    PhysObj *obj = phys_get_obj(index, k);
+                    obj->flags |= (u32)extra;
+                }
             }
-}
             break;
         case 1:
             if(value!=-1) {

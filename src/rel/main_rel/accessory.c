@@ -1873,81 +1873,84 @@ void accessory_init_eri_o(Accessory *g) {
 }
 
 void accessory_update_eri_o(Accessory *acc) {
- u32 move_idx;
- u32 clamp_idx;
- u32 vi;
- AccessoryNode *vn;
- Vec3 delta;
- u32 pull_idx;
- AccessoryNode *clamp_node;
- SkeletonJoint *joint5;
- u32 li;
- AccessoryNode *pull_node;
- AccessoryLink *l;
- AccessoryNode *a;
- Vec3 dif;
- SkeletonJoint *joint6;
- ModelVertex *vertices;
- f32 len;
- AccessoryNode *move_node;
- AccessoryNode *b;
- Vec3 target;
- if(acc && acc->model) {
- av_disp_get_effective_vertices(acc->model);
- if(acc->flags & 2) {
- acc->flags &= ~2;
- accessory_reset_nodes_to_joint(acc);
- }
- for(move_idx=0,move_node=acc->nodes;move_idx<acc->node_count;move_idx++,move_node++) {
- if(!(move_node->flags&1)) {
- move_node->prev=move_node->pos;
- move_node->pos.y+=move_node->vel.y-0.0013611111376020642;
- move_node->vel.y-=0.0027222224f;
- }
- }accessory_place_fixed_nodes(acc);
- for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
- a=l->a; b=l->b;
- if(a && b) {
- len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
- if(len-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
- }
- }
- joint6=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(pull_idx=0,pull_node=acc->nodes;pull_idx<acc->node_count;pull_idx++,pull_node++) {
- if(!(pull_node->flags&1)) {
- mathutil_mtxA_from_mtx(joint6->mtx);
- mathutil_mtxA_tf_point(&pull_node->rest,&target);
- dif.x=0.5f*((-0.25f/pull_node->weight)*(target.x-pull_node->pos.x));
- dif.y=(-0.25f/pull_node->weight)*(target.y-pull_node->pos.y);
- dif.z=0.5f*((-0.25f/pull_node->weight)*(target.z-pull_node->pos.z));
- pull_node->pos.x+=dif.x;
- pull_node->pos.y+=dif.y;
- pull_node->pos.z+=dif.z;
- }
- }
- joint5=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(clamp_idx=0,clamp_node=acc->nodes;clamp_idx<acc->node_count;clamp_idx++,clamp_node++) {
- mathutil_mtxA_from_mtx(joint5->mtx);
- mathutil_mtxA_tf_point(&clamp_node->rest,&target);
- len = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
- if(len>0.0004f) {
- len=mathutil_sqrt(0.0004f/len);
- clamp_node->pos.x=target.x+dif.x*len;
- clamp_node->pos.y=target.y+dif.y*len;
- clamp_node->pos.z=target.z+dif.z*len;
- clamp_node->prev=clamp_node->pos;
- }
- }
- for(vi=0,vn=acc->nodes;vi<acc->node_count;vi++,vn++) {
- vn->vel.x=vn->pos.x-vn->prev.x;
- vn->vel.y=vn->pos.y-vn->prev.y;
- vn->vel.z=vn->pos.z-vn->prev.z;
- }
- vertices=av_disp_get_effective_vertices(acc->model);
- mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
- rope_skin(acc, vertices);
- accessory_save_free_node_pos(acc);
- }
+    u32 move_idx;
+    u32 clamp_idx;
+    u32 vi;
+    AccessoryNode *vn;
+    Vec3 delta;
+    u32 pull_idx;
+    AccessoryNode *clamp_node;
+    SkeletonJoint *joint5;
+    u32 li;
+    AccessoryNode *pull_node;
+    AccessoryLink *l;
+    AccessoryNode *a;
+    Vec3 dif;
+    SkeletonJoint *joint6;
+    ModelVertex *vertices;
+    f32 len;
+    AccessoryNode *move_node;
+    AccessoryNode *b;
+    Vec3 target;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            accessory_reset_nodes_to_joint(acc);
+        }
+        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
+            if (!(move_node->flags & 1)) {
+                move_node->prev = move_node->pos;
+                move_node->pos.y += move_node->vel.y - 0.0013611111376020642;
+                move_node->vel.y -= 0.0027222224f;
+            }
+        }
+        accessory_place_fixed_nodes(acc);
+        for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
+            a = l->a;
+            b = l->b;
+            if (a && b) {
+                len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
+                if (len - 0.0001f > l->length)
+                    accessory_restore_link_length(a, b, l, &len, &delta);
+            }
+        }
+        joint6 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
+            if (!(pull_node->flags & 1)) {
+                mathutil_mtxA_from_mtx(joint6->mtx);
+                mathutil_mtxA_tf_point(&pull_node->rest, &target);
+                dif.x = 0.5f * ((-0.25f / pull_node->weight) * (target.x - pull_node->pos.x));
+                dif.y = (-0.25f / pull_node->weight) * (target.y - pull_node->pos.y);
+                dif.z = 0.5f * ((-0.25f / pull_node->weight) * (target.z - pull_node->pos.z));
+                pull_node->pos.x += dif.x;
+                pull_node->pos.y += dif.y;
+                pull_node->pos.z += dif.z;
+            }
+        }
+        joint5 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (clamp_idx = 0, clamp_node = acc->nodes; clamp_idx < acc->node_count; clamp_idx++, clamp_node++) {
+            mathutil_mtxA_from_mtx(joint5->mtx);
+            mathutil_mtxA_tf_point(&clamp_node->rest, &target);
+            len = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
+            if (len > 0.0004f) {
+                len = mathutil_sqrt(0.0004f / len);
+                clamp_node->pos.x = target.x + dif.x * len;
+                clamp_node->pos.y = target.y + dif.y * len;
+                clamp_node->pos.z = target.z + dif.z * len;
+                clamp_node->prev = clamp_node->pos;
+            }
+        }
+        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
+            vn->vel.x = vn->pos.x - vn->prev.x;
+            vn->vel.y = vn->pos.y - vn->prev.y;
+            vn->vel.z = vn->pos.z - vn->prev.z;
+        }
+        vertices = av_disp_get_effective_vertices(acc->model);
+        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+        rope_skin(acc, vertices);
+        accessory_save_free_node_pos(acc);
+    }
 }
 
 void accessory_init_eri_u(Accessory *obj) {
@@ -2218,91 +2221,94 @@ void accessory_init_falcon_front_o(Accessory *obj) {
 #undef LINK
 
 void accessory_update_falcon_front_o(Accessory *acc) {
- Vec3 delta;
- u32 move_idx;
- u32 li;
- AccessoryLink *l;
- AccessoryNode *a;
- u32 clamp_idx;
- AccessoryNode *clamp_node;
- AccessoryNode *b;
- u32 vi;
- ModelVertex *vertices;
- u32 pull_idx;
- AccessoryNode *pull_node;
- f32 len;
- Vec3 *dst;
- Vec3 dif;
- SkeletonJoint *joint5;
- Vec3 target;
- u32 ci;
- AccessoryNode *vn;
- AccessoryNode *move_node;
- SkeletonJoint *joint6;
- AccessoryNode *cn;
- if(acc && acc->model) {
- av_disp_get_effective_vertices(acc->model);
- if(acc->flags & 2) {
- acc->flags &= ~2;
- accessory_reset_nodes_to_joint(acc);
- }
- for(move_idx=0,move_node=acc->nodes;move_idx<acc->node_count;move_idx++,move_node++) {
- if(!(move_node->flags&1)) {
- move_node->prev=move_node->pos;
- move_node->pos.x+=move_node->vel.x;
- move_node->pos.y+=move_node->vel.y*-move_node->weight;
- move_node->pos.z+=move_node->vel.z;
- move_node->pos.y-=0.0013611111376020642*(0.05/-move_node->weight);
- move_node->vel.y-=0.0027222223579883575*(0.05/-move_node->weight);
- }
- }accessory_place_fixed_nodes(acc);
- for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
- a=l->a; b=l->b;
- if(a && b) {
- len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
- if(len-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
- }
- }
- joint6=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(pull_idx=0,pull_node=acc->nodes;pull_idx<acc->node_count;pull_idx++,pull_node++) {
- mathutil_mtxA_from_mtx(joint6->mtx);
- mathutil_mtxA_tf_point(&pull_node->rest,&target);
- dif.x=0.25f*(target.x-pull_node->pos.x);
- dif.y=0.5f*(target.y-pull_node->pos.y);
- if(dif.y<0.0f) {
- dif.y*=0.02;
- }
- dif.z=0.25f*(target.z-pull_node->pos.z);
- pull_node->pos.x+=dif.x;
- pull_node->pos.y+=dif.y;
- pull_node->pos.z+=dif.z;
- }
- joint5=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(clamp_idx=0,clamp_node=acc->nodes;clamp_idx<acc->node_count;clamp_idx++,clamp_node++) {
- mathutil_mtxA_from_mtx(joint5->mtx);
- mathutil_mtxA_tf_point(&clamp_node->rest,&target);
- len = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
- if(len>0.0004f) {
- len=mathutil_sqrt(0.0004f/len);
- clamp_node->pos.x=target.x+dif.x*len;
- clamp_node->pos.y=target.y+dif.y*len;
- clamp_node->pos.z=target.z+dif.z*len;
- clamp_node->prev=clamp_node->pos;
- }
- }
- for(vi=0,vn=acc->nodes;vi<acc->node_count;vi++,vn++) {
- vn->vel.x=vn->pos.x-vn->prev.x;
- vn->vel.y=vn->pos.y-vn->prev.y;
- vn->vel.z=vn->pos.z-vn->prev.z;
- }
- for(ci=0,cn=acc->nodes;ci<acc->node_count;ci++,cn++) {
- dst=&accessory_saved_node_pos[ci];
- *dst=cn->pos;
- }
- vertices=av_disp_get_effective_vertices(acc->model);
- mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
- rope_skin(acc, vertices);
- }
+    Vec3 delta;
+    u32 move_idx;
+    u32 li;
+    AccessoryLink *l;
+    AccessoryNode *a;
+    u32 clamp_idx;
+    AccessoryNode *clamp_node;
+    AccessoryNode *b;
+    u32 vi;
+    ModelVertex *vertices;
+    u32 pull_idx;
+    AccessoryNode *pull_node;
+    f32 len;
+    Vec3 *dst;
+    Vec3 dif;
+    SkeletonJoint *joint5;
+    Vec3 target;
+    u32 ci;
+    AccessoryNode *vn;
+    AccessoryNode *move_node;
+    SkeletonJoint *joint6;
+    AccessoryNode *cn;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            accessory_reset_nodes_to_joint(acc);
+        }
+        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
+            if (!(move_node->flags & 1)) {
+                move_node->prev = move_node->pos;
+                move_node->pos.x += move_node->vel.x;
+                move_node->pos.y += move_node->vel.y * -move_node->weight;
+                move_node->pos.z += move_node->vel.z;
+                move_node->pos.y -= 0.0013611111376020642 * (0.05 / -move_node->weight);
+                move_node->vel.y -= 0.0027222223579883575 * (0.05 / -move_node->weight);
+            }
+        }
+        accessory_place_fixed_nodes(acc);
+        for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
+            a = l->a;
+            b = l->b;
+            if (a && b) {
+                len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
+                if (len - 0.0001f > l->length)
+                    accessory_restore_link_length(a, b, l, &len, &delta);
+            }
+        }
+        joint6 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
+            mathutil_mtxA_from_mtx(joint6->mtx);
+            mathutil_mtxA_tf_point(&pull_node->rest, &target);
+            dif.x = 0.25f * (target.x - pull_node->pos.x);
+            dif.y = 0.5f * (target.y - pull_node->pos.y);
+            if (dif.y < 0.0f) {
+                dif.y *= 0.02;
+            }
+            dif.z = 0.25f * (target.z - pull_node->pos.z);
+            pull_node->pos.x += dif.x;
+            pull_node->pos.y += dif.y;
+            pull_node->pos.z += dif.z;
+        }
+        joint5 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (clamp_idx = 0, clamp_node = acc->nodes; clamp_idx < acc->node_count; clamp_idx++, clamp_node++) {
+            mathutil_mtxA_from_mtx(joint5->mtx);
+            mathutil_mtxA_tf_point(&clamp_node->rest, &target);
+            len = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
+            if (len > 0.0004f) {
+                len = mathutil_sqrt(0.0004f / len);
+                clamp_node->pos.x = target.x + dif.x * len;
+                clamp_node->pos.y = target.y + dif.y * len;
+                clamp_node->pos.z = target.z + dif.z * len;
+                clamp_node->prev = clamp_node->pos;
+            }
+        }
+        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
+            vn->vel.x = vn->pos.x - vn->prev.x;
+            vn->vel.y = vn->pos.y - vn->prev.y;
+            vn->vel.z = vn->pos.z - vn->prev.z;
+        }
+        for (ci = 0, cn = acc->nodes; ci < acc->node_count; ci++, cn++) {
+            dst = &accessory_saved_node_pos[ci];
+            *dst = cn->pos;
+        }
+        vertices = av_disp_get_effective_vertices(acc->model);
+        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+        rope_skin(acc, vertices);
+    }
 }
 
 void accessory_init_falcon_front_u(Accessory *g) {
@@ -2538,125 +2544,162 @@ void accessory_init_james_hair(Accessory *list) {
 #define TRANS(a,b) mathutil_mtxA_tf_point((a),(b))
 
 void accessory_update_james_hair(Accessory *acc) {
-    AccessoryNode * p_r2;
+    AccessoryNode *p_r2;
     u32 i_r2;
-    AccessoryNode * p_r3;
+    AccessoryNode *p_r3;
     f32 len_r2;
     f32 scale_r2;
     u32 i_r3;
-    AccessoryNode * p_r4;
+    AccessoryNode *p_r4;
     u32 i_r4;
- AccessoryNode *group;
- AccessoryNode *p;
- u32 i;
- SkeletonJoint *base;
- ModelVertex *vertices;
- Vec3 sphere_center, offset, rest_pos;
- f32 vel_scale;
- f32 len, scale;
- f32 dx,dy,dz;
- f32 limit;
- if (acc && acc->model) {
- av_disp_get_effective_vertices(acc->model);
- if (acc->flags & 2) {
- acc->flags &= ~2;
- SETMAT(BASE(acc));
- mathutil_mtxA_push();
- p=acc->nodes;
- for(i=0;i<acc->node_count;i++,p++) {
- mathutil_mtxA_peek(); TRANS(&p->rest,&p->pos);
- }
- mathutil_mtx_stack_drop();
- }
- p_r2=acc->nodes;
- for(i_r2=0;i_r2<acc->node_count;i_r2++,p_r2++) {
- if (!(p_r2->flags & 1)) {
- p_r2->prev=p_r2->pos;
- p_r2->pos.x+=p_r2->vel.x; p_r2->pos.y+=p_r2->vel.y; p_r2->pos.z+=p_r2->vel.z;
- p_r2->pos.y=(p_r2->pos.y-0.0013611111376020642);
- p_r2->vel.y-=0.0027222224f;
- }
- }
- { u32 k;
- base=BASE(acc); p_r3=acc->nodes;
- for(k=0;k<acc->node_count;k++,p_r3++) {
- SETMAT(base); mathutil_mtxA_push();
- if(p_r3->flags&1) { mathutil_mtxA_peek(); TRANS(&p_r3->rest,&p_r3->pos); }
- mathutil_mtx_stack_drop();
- } }
-{ u32 k; AccessoryNode *q; SkeletonJoint *base_joint;
- base_joint=BASE(acc); q=acc->nodes; limit=0.0001f;
- for(k=0;k<acc->node_count;k++,q++) {
- SETMAT(base_joint); TRANS(&q->rest,&rest_pos);
- dx=q->pos.x-rest_pos.x; offset.x=dx;
- dy=q->pos.y-rest_pos.y; offset.y=dy;
- dz=q->pos.z-rest_pos.z; offset.z=dz;
- len = mathutil_sum_of_sq_3(dx, dy, dz);
- if(len>limit) {
- scale=mathutil_sqrt(limit/len);
- q->pos.x=rest_pos.x+offset.x*scale;
- q->pos.y=rest_pos.y+offset.y*scale;
- q->pos.z=rest_pos.z+offset.z*scale;
- q->prev=q->pos;
- }
- }
- }
- {
- static const Vec3 zero = {0.0f, 0.0f, 0.0f};
- SkeletonJoint *joints=acc->owner->slots[ROB_BODY].skeleton->joints;
- sphere_center=zero;
- mathutil_mtxA_from_mtx(joints[5].mtx);
- mathutil_mtxA_translate_z(0.049f);
- TRANS(&sphere_center,&sphere_center);
- }
- { u32 k; AccessoryNode *q;
- base=BASE(acc); q=acc->nodes;
- for(k=0;k<acc->node_count;k++,q++) {
- if(!(q->flags&1)) {
- offset.x=q->pos.x-sphere_center.x;
- offset.y=q->pos.y-sphere_center.y;
- offset.z=q->pos.z-sphere_center.z;
- len_r2=mathutil_sum_of_sq_3(offset.x, offset.y, offset.z);
- if(len_r2<0.0025000002f) {
- scale_r2=0.05f/mathutil_sqrt(len_r2);
- q->pos.x=sphere_center.x+offset.x*scale_r2;
- q->pos.y=sphere_center.y+offset.y*scale_r2;
- q->pos.z=sphere_center.z+offset.z*scale_r2;
- }
- }
- }
- }
- group=acc->nodes;
- for(i_r3=0;i_r3<(acc->node_count-1)/3;i_r3++,group+=3) {
- SETMAT(base); TRANS(&group->rest,&offset);
- group->prev=offset;
- offset.x=group->pos.x-offset.x; offset.y=group->pos.y-offset.y; offset.z=group->pos.z-offset.z;
- SETMAT(base); TRANS(&group[1].rest,&group[1].pos);
- group[1].pos.x+=offset.x; group[1].pos.y+=offset.y; group[1].pos.z+=offset.z;
- SETMAT(base); TRANS(&group[2].rest,&group[2].pos);
- group[2].pos.x+=offset.x; group[2].pos.y+=offset.y; group[2].pos.z+=offset.z;
- group->prev=group->pos; group[1].prev=group[1].pos; group[2].prev=group[2].pos;
- }
- group->prev=group->pos;
- vel_scale=-0.125f;
- p_r4=acc->nodes;
- for(i_r4=0;i_r4<acc->node_count;i_r4++,p_r4++) {
- p_r4->vel.x=(vel_scale/p_r4->weight)*(p_r4->pos.x-p_r4->prev.x);
- p_r4->vel.y=(vel_scale/p_r4->weight)*(p_r4->pos.y-p_r4->prev.y);
- p_r4->vel.z=(vel_scale/p_r4->weight)*(p_r4->pos.z-p_r4->prev.z);
- }
- vertices=av_disp_get_effective_vertices(acc->model);
- SETMAT(BASE(acc));
- { AccessoryNode *q; s32 l; u32 k; u16 *link;
- q=acc->nodes;
- for(k=0;k<acc->node_count;k++,q++) {
- link=(u16 *)q;
- for(l=0;l<q->vertex_count;link++,l++) {
- mathutil_mtxA_rigid_inv_tf_point(&q->pos,&vertices[link[2]].pos);
- }
- }
- }
- }
+    AccessoryNode *group;
+    AccessoryNode *p;
+    u32 i;
+    SkeletonJoint *base;
+    ModelVertex *vertices;
+    Vec3 sphere_center, offset, rest_pos;
+    f32 vel_scale;
+    f32 len, scale;
+    f32 dx, dy, dz;
+    f32 limit;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            SETMAT(BASE(acc));
+            mathutil_mtxA_push();
+            p = acc->nodes;
+            for (i = 0; i < acc->node_count; i++, p++) {
+                mathutil_mtxA_peek();
+                TRANS(&p->rest, &p->pos);
+            }
+            mathutil_mtx_stack_drop();
+        }
+        p_r2 = acc->nodes;
+        for (i_r2 = 0; i_r2 < acc->node_count; i_r2++, p_r2++) {
+            if (!(p_r2->flags & 1)) {
+                p_r2->prev = p_r2->pos;
+                p_r2->pos.x += p_r2->vel.x;
+                p_r2->pos.y += p_r2->vel.y;
+                p_r2->pos.z += p_r2->vel.z;
+                p_r2->pos.y = (p_r2->pos.y - 0.0013611111376020642);
+                p_r2->vel.y -= 0.0027222224f;
+            }
+        }
+        {
+            u32 k;
+            base = BASE(acc);
+            p_r3 = acc->nodes;
+            for (k = 0; k < acc->node_count; k++, p_r3++) {
+                SETMAT(base);
+                mathutil_mtxA_push();
+                if (p_r3->flags & 1) {
+                    mathutil_mtxA_peek();
+                    TRANS(&p_r3->rest, &p_r3->pos);
+                }
+                mathutil_mtx_stack_drop();
+            }
+        }
+        {
+            u32 k;
+            AccessoryNode *q;
+            SkeletonJoint *base_joint;
+            base_joint = BASE(acc);
+            q = acc->nodes;
+            limit = 0.0001f;
+            for (k = 0; k < acc->node_count; k++, q++) {
+                SETMAT(base_joint);
+                TRANS(&q->rest, &rest_pos);
+                dx = q->pos.x - rest_pos.x;
+                offset.x = dx;
+                dy = q->pos.y - rest_pos.y;
+                offset.y = dy;
+                dz = q->pos.z - rest_pos.z;
+                offset.z = dz;
+                len = mathutil_sum_of_sq_3(dx, dy, dz);
+                if (len > limit) {
+                    scale = mathutil_sqrt(limit / len);
+                    q->pos.x = rest_pos.x + offset.x * scale;
+                    q->pos.y = rest_pos.y + offset.y * scale;
+                    q->pos.z = rest_pos.z + offset.z * scale;
+                    q->prev = q->pos;
+                }
+            }
+        }
+        {
+            static const Vec3 zero = {0.0f, 0.0f, 0.0f};
+            SkeletonJoint *joints = acc->owner->slots[ROB_BODY].skeleton->joints;
+            sphere_center = zero;
+            mathutil_mtxA_from_mtx(joints[5].mtx);
+            mathutil_mtxA_translate_z(0.049f);
+            TRANS(&sphere_center, &sphere_center);
+        }
+        {
+            u32 k;
+            AccessoryNode *q;
+            base = BASE(acc);
+            q = acc->nodes;
+            for (k = 0; k < acc->node_count; k++, q++) {
+                if (!(q->flags & 1)) {
+                    offset.x = q->pos.x - sphere_center.x;
+                    offset.y = q->pos.y - sphere_center.y;
+                    offset.z = q->pos.z - sphere_center.z;
+                    len_r2 = mathutil_sum_of_sq_3(offset.x, offset.y, offset.z);
+                    if (len_r2 < 0.0025000002f) {
+                        scale_r2 = 0.05f / mathutil_sqrt(len_r2);
+                        q->pos.x = sphere_center.x + offset.x * scale_r2;
+                        q->pos.y = sphere_center.y + offset.y * scale_r2;
+                        q->pos.z = sphere_center.z + offset.z * scale_r2;
+                    }
+                }
+            }
+        }
+        group = acc->nodes;
+        for (i_r3 = 0; i_r3 < (acc->node_count - 1) / 3; i_r3++, group += 3) {
+            SETMAT(base);
+            TRANS(&group->rest, &offset);
+            group->prev = offset;
+            offset.x = group->pos.x - offset.x;
+            offset.y = group->pos.y - offset.y;
+            offset.z = group->pos.z - offset.z;
+            SETMAT(base);
+            TRANS(&group[1].rest, &group[1].pos);
+            group[1].pos.x += offset.x;
+            group[1].pos.y += offset.y;
+            group[1].pos.z += offset.z;
+            SETMAT(base);
+            TRANS(&group[2].rest, &group[2].pos);
+            group[2].pos.x += offset.x;
+            group[2].pos.y += offset.y;
+            group[2].pos.z += offset.z;
+            group->prev = group->pos;
+            group[1].prev = group[1].pos;
+            group[2].prev = group[2].pos;
+        }
+        group->prev = group->pos;
+        vel_scale = -0.125f;
+        p_r4 = acc->nodes;
+        for (i_r4 = 0; i_r4 < acc->node_count; i_r4++, p_r4++) {
+            p_r4->vel.x = (vel_scale / p_r4->weight) * (p_r4->pos.x - p_r4->prev.x);
+            p_r4->vel.y = (vel_scale / p_r4->weight) * (p_r4->pos.y - p_r4->prev.y);
+            p_r4->vel.z = (vel_scale / p_r4->weight) * (p_r4->pos.z - p_r4->prev.z);
+        }
+        vertices = av_disp_get_effective_vertices(acc->model);
+        SETMAT(BASE(acc));
+        {
+            AccessoryNode *q;
+            s32 l;
+            u32 k;
+            u16 *link;
+            q = acc->nodes;
+            for (k = 0; k < acc->node_count; k++, q++) {
+                link = (u16 *)q;
+                for (l = 0; l < q->vertex_count; link++, l++) {
+                    mathutil_mtxA_rigid_inv_tf_point(&q->pos, &vertices[link[2]].pos);
+                }
+            }
+        }
+    }
 }
 
 #undef BASE
@@ -2793,70 +2836,77 @@ void accessory_init_james_jacket(Accessory *acc) {
 }
 
 void accessory_update_james_jacket(Accessory *acc) {
- u32 clamp_idx;
- u32 li;
- Vec3 delta;
- u32 move_idx;
- Vec3 dif;
- u32 vi;
- AccessoryNode *vn;
- AccessoryLink *l;
- ModelVertex *vertices;
- Vec3 target;
- AccessoryNode *clamp_node;
- Vec3 random;
- SkeletonJoint *joint5;
- AccessoryNode *a;
- AccessoryNode *move_node;
- AccessoryNode *b;
- f32 len;
- if(acc && acc->model) {
- av_disp_get_effective_vertices(acc->model);
- if(acc->flags & 2) {
- acc->flags &= ~2;
- accessory_reset_nodes_to_joint(acc);
- }
- for(move_idx=0,move_node=acc->nodes;move_idx<acc->node_count;move_idx++,move_node++) {
- if(!(move_node->flags&1)) {
- move_node->prev=move_node->pos;
- move_node->pos.x+=move_node->vel.x;
- move_node->pos.y+=move_node->vel.y*-move_node->weight;
- move_node->pos.z+=move_node->vel.z;
- accessory_apply_node_gravity(&move_node->pos, &move_node->vel);
- }
- }accessory_place_fixed_nodes(acc);
- for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
- a=l->a; b=l->b;
- if(a && b) {
- len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
- if(len-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
- }
- }
- joint5=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(clamp_idx=0,clamp_node=acc->nodes;clamp_idx<acc->node_count;clamp_idx++,clamp_node++) {
- mathutil_mtxA_from_mtx(joint5->mtx);
- mathutil_mtxA_tf_point(&clamp_node->rest,&target);
- len = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
- if(len>0.000225f) {
- len=mathutil_sqrt(0.000225f/len);
- clamp_node->pos.x=target.x+dif.x*len;
- clamp_node->pos.y=target.y+dif.y*len;
- clamp_node->pos.z=target.z+dif.z*len;
- clamp_node->prev=clamp_node->pos;
- }
- }
- for(vi=0,vn=acc->nodes;vi<acc->node_count;vi++,vn++) {
- accessory_get_random_vec(&random);
- vn->vel.x*=0.2; vn->vel.y*=0.2; vn->vel.z*=0.2;
- vn->vel.x+=0.8*(vn->pos.x-vn->prev.x);
- vn->vel.y+=0.8*(vn->pos.y-vn->prev.y);
- vn->vel.z+=0.8*(vn->pos.z-vn->prev.z);
- vn->vel.x+=0.5*random.x; vn->vel.y+=0.5*random.y; vn->vel.z+=0.5*random.z;
- }
- vertices=av_disp_get_effective_vertices(acc->model);
- mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
- rope_skin(acc, vertices);
- }
+    u32 clamp_idx;
+    u32 li;
+    Vec3 delta;
+    u32 move_idx;
+    Vec3 dif;
+    u32 vi;
+    AccessoryNode *vn;
+    AccessoryLink *l;
+    ModelVertex *vertices;
+    Vec3 target;
+    AccessoryNode *clamp_node;
+    Vec3 random;
+    SkeletonJoint *joint5;
+    AccessoryNode *a;
+    AccessoryNode *move_node;
+    AccessoryNode *b;
+    f32 len;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            accessory_reset_nodes_to_joint(acc);
+        }
+        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
+            if (!(move_node->flags & 1)) {
+                move_node->prev = move_node->pos;
+                move_node->pos.x += move_node->vel.x;
+                move_node->pos.y += move_node->vel.y * -move_node->weight;
+                move_node->pos.z += move_node->vel.z;
+                accessory_apply_node_gravity(&move_node->pos, &move_node->vel);
+            }
+        }
+        accessory_place_fixed_nodes(acc);
+        for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
+            a = l->a;
+            b = l->b;
+            if (a && b) {
+                len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
+                if (len - 0.0001f > l->length)
+                    accessory_restore_link_length(a, b, l, &len, &delta);
+            }
+        }
+        joint5 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (clamp_idx = 0, clamp_node = acc->nodes; clamp_idx < acc->node_count; clamp_idx++, clamp_node++) {
+            mathutil_mtxA_from_mtx(joint5->mtx);
+            mathutil_mtxA_tf_point(&clamp_node->rest, &target);
+            len = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
+            if (len > 0.000225f) {
+                len = mathutil_sqrt(0.000225f / len);
+                clamp_node->pos.x = target.x + dif.x * len;
+                clamp_node->pos.y = target.y + dif.y * len;
+                clamp_node->pos.z = target.z + dif.z * len;
+                clamp_node->prev = clamp_node->pos;
+            }
+        }
+        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
+            accessory_get_random_vec(&random);
+            vn->vel.x *= 0.2;
+            vn->vel.y *= 0.2;
+            vn->vel.z *= 0.2;
+            vn->vel.x += 0.8 * (vn->pos.x - vn->prev.x);
+            vn->vel.y += 0.8 * (vn->pos.y - vn->prev.y);
+            vn->vel.z += 0.8 * (vn->pos.z - vn->prev.z);
+            vn->vel.x += 0.5 * random.x;
+            vn->vel.y += 0.5 * random.y;
+            vn->vel.z += 0.5 * random.z;
+        }
+        vertices = av_disp_get_effective_vertices(acc->model);
+        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+        rope_skin(acc, vertices);
+    }
 }
 
 /* How many columns of nodes an accessory has: 13, or fewer for a rob at lod 2.
@@ -2998,151 +3048,162 @@ static inline f32 accessory_randf(f32 scale) {
 }
 
 void accessory_update_arrow_mant(Accessory *acc) {
- u32 li;
- f32 start_weight;
- u32 pull_idx;
- Vec3 delta;
- u32 vi;
- f32 len;
- AccessoryLink *l;
- AccessoryNode *vn;
- s32 kmax;
- ModelVertex *vertices;
- AccessoryNode *a;
- Vec3 random;
- AccessoryNode *b;
- u32 move_idx;
- s32 wi;
- Vec3 d;
- AccessoryNode *move_node;
- f32 g;
- Vec3 push;
- Rob *rob;
- f32 end_weight;
- AccessoryNode *wn;
- Vec3 target;
- s32 n;
- s32 k;
- AccessoryNode *pull_node;
- if (acc && acc->model) {
-  av_disp_get_effective_vertices(acc->model);
-  n = accessory_get_column_num(acc->owner, 7);
-  if (acc->flags & 2) {
-   acc->flags &= ~2;
-   accessory_reset_nodes_to_joint(acc);
-  }
-  for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-   if (!(move_node->flags & 1)) {
-    move_node->prev = move_node->pos;
-    g = 0.0027222224f;
-    move_node->pos.y -= 0.5 * g;
-    move_node->vel.y -= g;
-    if (move_node->pos.y < 0.01f) {
-     move_node->flags |= 4;
-     psvec_scale_add(&move_node->pos, &move_node->vel, 0.03f, &move_node->pos);
-    } else {
-     move_node->flags &= ~4;
-     psvec_add(&move_node->pos, &move_node->vel, &move_node->pos);
+    u32 li;
+    f32 start_weight;
+    u32 pull_idx;
+    Vec3 delta;
+    u32 vi;
+    f32 len;
+    AccessoryLink *l;
+    AccessoryNode *vn;
+    s32 kmax;
+    ModelVertex *vertices;
+    AccessoryNode *a;
+    Vec3 random;
+    AccessoryNode *b;
+    u32 move_idx;
+    s32 wi;
+    Vec3 d;
+    AccessoryNode *move_node;
+    f32 g;
+    Vec3 push;
+    Rob *rob;
+    f32 end_weight;
+    AccessoryNode *wn;
+    Vec3 target;
+    s32 n;
+    s32 k;
+    AccessoryNode *pull_node;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        n = accessory_get_column_num(acc->owner, 7);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            accessory_reset_nodes_to_joint(acc);
+        }
+        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
+            if (!(move_node->flags & 1)) {
+                move_node->prev = move_node->pos;
+                g = 0.0027222224f;
+                move_node->pos.y -= 0.5 * g;
+                move_node->vel.y -= g;
+                if (move_node->pos.y < 0.01f) {
+                    move_node->flags |= 4;
+                    psvec_scale_add(&move_node->pos, &move_node->vel, 0.03f, &move_node->pos);
+                } else {
+                    move_node->flags &= ~4;
+                    psvec_add(&move_node->pos, &move_node->vel, &move_node->pos);
+                }
+            }
+        }
+        accessory_place_fixed_nodes(acc);
+        kmax = (acc->owner->lod == 2) ? 2 : 4;
+        for (k = 0; k < kmax; k++) {
+            for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
+                a = l->a;
+                b = l->b;
+                if (a && b) {
+                    f32 y;
+                    psvec_sub(&a->pos, &b->pos, &delta);
+                    len = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z);
+                    if (len - 0.0001f > l->length)
+                        LINKFIX
+                    if (len + 0.001f < l->length && (s32)li < (n - 1) * 2)
+                        LINKFIX
+                    if ((y = a->pos.y) < 0.01f || b->pos.y < 0.01f) {
+                        if (y < 0.01f)
+                            a->pos.y = 0.01f;
+                        if (b->pos.y < 0.01f)
+                            b->pos.y = 0.01f;
+                        psvec_sub(&a->pos, &b->pos, &delta);
+                        len = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z);
+                        LINKFIX
+                    }
+                }
+            }
+            accessory_push_nodes_from_sphere_sq(acc, 1, 0.115f, 0.0f, 0.0f, 0.020164002f, 0.142f);
+            accessory_push_nodes_from_sphere_sq(acc, 16, 0.0f, 0.0f, 0.0f, 0.017160999f, 0.131f);
+            if (acc->owner->lod == 2) {
+                accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, 18, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
+                accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, 23, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
+                accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, 19, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
+                accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, 19, 0.2f, 0.0f, 0.0f, 0.040000003f, 0.2f);
+                accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, 24, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
+                accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, 24, 0.2f, 0.0f, 0.0f, 0.040000003f, 0.2f);
+            } else {
+                accessory_push_nodes_from_sphere_sq(acc, 18, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
+                accessory_push_nodes_from_sphere_sq(acc, 18, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
+                accessory_push_nodes_from_sphere_sq(acc, 23, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
+                accessory_push_nodes_from_sphere_sq(acc, 23, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
+                accessory_push_nodes_from_sphere_sq(acc, 19, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
+                accessory_push_nodes_from_sphere_sq(acc, 19, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
+                accessory_push_nodes_from_sphere_sq(acc, 19, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
+                accessory_push_nodes_from_sphere_sq(acc, 24, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
+                accessory_push_nodes_from_sphere_sq(acc, 24, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
+                accessory_push_nodes_from_sphere_sq(acc, 24, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
+            }
+        }
+        if (strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]), "CAR_SEL") == 0 ||
+            strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]), "SEL_WAIT") == 0) {
+            for (wi = 0, wn = acc->nodes; wi < acc->node_count; wi++, wn++) {
+                if (wi >= 3) {
+                    s32 m = (wi - 3) % n;
+                    end_weight = 0.2f + (0.8f * m) / 9.0f;
+                    start_weight = 0.2f + (0.8f * (n - m)) / 9.0f;
+                } else {
+                    start_weight = 0.0f;
+                }
+                wn->vel.x *= 0.8;
+                wn->vel.y *= 0.8;
+                wn->vel.z *= 0.8;
+                wn->vel.x += 0.2 * (wn->pos.x - wn->prev.x);
+                wn->vel.y += 0.2 * (wn->pos.y - wn->prev.y);
+                wn->vel.z += 0.2 * (wn->pos.z - wn->prev.z);
+                wn->vel.x -= start_weight * accessory_randf(0.0012f);
+                wn->vel.y += start_weight * (accessory_randf(0.0048f) - 0.001f);
+                wn->vel.z +=
+                    start_weight *
+                    (0.0006f * mathutil_sin((-32768.0f + (65536.0f * ((wi + game_frame_count) % 39)) / 39.0f)));
+                wn->vel.z += end_weight * (0.0012f * rand_unit());
+                wn->vel.y += end_weight * (0.002f * rand_unit());
+                wn->vel.x +=
+                    end_weight *
+                    (0.0006f * mathutil_sin((-32768.0f + (65536.0f * ((wi + game_frame_count) % 29)) / 29.0f)));
+            }
+        } else {
+            if (game_frame_count % 60 < 20) {
+                rob = acc->owner;
+                mathutil_mtxA_from_mtx(rob->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+                mathutil_mtxA_push();
+                for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
+                    if (!(pull_node->flags & 4)) {
+                        mathutil_mtxA_peek();
+                        mathutil_mtxA_tf_point(&pull_node->rest, &target);
+                        psvec_sub(&pull_node->pos, &target, &push);
+                        mathutil_vec_normalize_len(&push);
+                        psvec_scale_add(&pull_node->vel, &push, -0.001f, &pull_node->vel);
+                    }
+                }
+                mathutil_mtx_stack_drop();
+            }
+            for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
+                accessory_get_random_vec(&random);
+                psvec_scale(&vn->vel, 0.55f, &vn->vel);
+                psvec_sub(&vn->pos, &vn->prev, &d);
+                psvec_scale_add(&vn->vel, &d, 0.4f, &vn->vel);
+                if (vn->flags & 4) {
+                    psvec_scale_add(&vn->vel, &random, 0.1f, &vn->vel);
+                } else {
+                    psvec_scale_add(&vn->vel, &random, 0.5f, &vn->vel);
+                }
+            }
+        }
+        accessory_calc_normals(acc, n);
+        vertices = av_disp_get_effective_vertices(acc->model);
+        rob = acc->owner;
+        mathutil_mtxA_from_mtx(rob->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+        rope_skin(acc, vertices);
     }
-   }
-  }
-  accessory_place_fixed_nodes(acc);
-  kmax = (acc->owner->lod == 2) ? 2 : 4;
-  for (k = 0; k < kmax; k++) {
-   for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
-    a = l->a; b = l->b;
-    if (a && b) {
-     f32 y;
-     psvec_sub(&a->pos, &b->pos, &delta);
-     len = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z);
-     if (len - 0.0001f > l->length) LINKFIX
-     if (len + 0.001f < l->length && (s32)li < (n - 1) * 2) LINKFIX
-     if ((y = a->pos.y) < 0.01f || b->pos.y < 0.01f) {
-      if (y < 0.01f) a->pos.y = 0.01f;
-      if (b->pos.y < 0.01f) b->pos.y = 0.01f;
-      psvec_sub(&a->pos, &b->pos, &delta);
-      len = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z);
-      LINKFIX
-     }
-    }
-   }
-   accessory_push_nodes_from_sphere_sq(acc, 1, 0.115f, 0.0f, 0.0f, 0.020164002f, 0.142f);
-   accessory_push_nodes_from_sphere_sq(acc, 16, 0.0f, 0.0f, 0.0f, 0.017160999f, 0.131f);
-   if (acc->owner->lod == 2) {
-    accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, 18, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
-    accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, 23, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
-    accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, 19, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
-    accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, 19, 0.2f, 0.0f, 0.0f, 0.040000003f, 0.2f);
-    accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, 24, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
-    accessory_push_nodes_from_sphere_sq_skip_first_quarter(acc, 24, 0.2f, 0.0f, 0.0f, 0.040000003f, 0.2f);
-   } else {
-    accessory_push_nodes_from_sphere_sq(acc, 18, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
-    accessory_push_nodes_from_sphere_sq(acc, 18, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
-    accessory_push_nodes_from_sphere_sq(acc, 23, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
-    accessory_push_nodes_from_sphere_sq(acc, 23, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
-    accessory_push_nodes_from_sphere_sq(acc, 19, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
-    accessory_push_nodes_from_sphere_sq(acc, 19, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
-    accessory_push_nodes_from_sphere_sq(acc, 19, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
-    accessory_push_nodes_from_sphere_sq(acc, 24, 0.051f, 0.0f, 0.0f, 0.014161001f, 0.119f);
-    accessory_push_nodes_from_sphere_sq(acc, 24, 0.183f, 0.0f, 0.0f, 0.013225f, 0.115f);
-    accessory_push_nodes_from_sphere_sq(acc, 24, 0.298f, 0.0f, 0.0f, 0.0225f, 0.15f);
-   }
-  }
-  if (strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]), "CAR_SEL") == 0 ||
-      strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]), "SEL_WAIT") == 0) {
-   for (wi = 0, wn = acc->nodes; wi < acc->node_count; wi++, wn++) {
-    if (wi >= 3) {
-     s32 m = (wi - 3) % n;
-     end_weight = 0.2f + (0.8f * m) / 9.0f;
-     start_weight = 0.2f + (0.8f * (n - m)) / 9.0f;
-    } else {
-     start_weight = 0.0f;
-    }
-    wn->vel.x *= 0.8; wn->vel.y *= 0.8; wn->vel.z *= 0.8;
-    wn->vel.x += 0.2 * (wn->pos.x - wn->prev.x);
-    wn->vel.y += 0.2 * (wn->pos.y - wn->prev.y);
-    wn->vel.z += 0.2 * (wn->pos.z - wn->prev.z);
-    wn->vel.x -= start_weight * accessory_randf(0.0012f);
-    wn->vel.y += start_weight * (accessory_randf(0.0048f) - 0.001f);
-    wn->vel.z += start_weight * (0.0006f * mathutil_sin((-32768.0f + (65536.0f * ((wi + game_frame_count) % 39)) / 39.0f)));
-    wn->vel.z += end_weight * (0.0012f * rand_unit());
-    wn->vel.y += end_weight * (0.002f * rand_unit());
-    wn->vel.x += end_weight * (0.0006f * mathutil_sin((-32768.0f + (65536.0f * ((wi + game_frame_count) % 29)) / 29.0f)));
-   }
-  } else {
-   if (game_frame_count % 60 < 20) {
-    rob = acc->owner;
-    mathutil_mtxA_from_mtx(rob->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-    mathutil_mtxA_push();
-    for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
-     if (!(pull_node->flags & 4)) {
-      mathutil_mtxA_peek();
-      mathutil_mtxA_tf_point(&pull_node->rest, &target);
-      psvec_sub(&pull_node->pos, &target, &push);
-      mathutil_vec_normalize_len(&push);
-      psvec_scale_add(&pull_node->vel, &push, -0.001f, &pull_node->vel);
-     }
-    }
-    mathutil_mtx_stack_drop();
-   }
-   for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
-    accessory_get_random_vec(&random);
-    psvec_scale(&vn->vel, 0.55f, &vn->vel);
-    psvec_sub(&vn->pos, &vn->prev, &d);
-    psvec_scale_add(&vn->vel, &d, 0.4f, &vn->vel);
-    if (vn->flags & 4) {
-     psvec_scale_add(&vn->vel, &random, 0.1f, &vn->vel);
-    } else {
-     psvec_scale_add(&vn->vel, &random, 0.5f, &vn->vel);
-    }
-   }
-  }
-  accessory_calc_normals(acc, n);
-  vertices = av_disp_get_effective_vertices(acc->model);
-  rob = acc->owner;
-  mathutil_mtxA_from_mtx(rob->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-  rope_skin(acc, vertices);
- }
 }
 
 #undef LINKFIX
@@ -3251,115 +3312,130 @@ void accessory_init_shadow_mant(Accessory *obj) {
 }
 
 void accessory_update_shadow_mant(Accessory *acc) {
- u32 wi;
- ModelVertex *vertices;
- u32 li;
- u32 k;
- AccessoryLink *l;
- AccessoryNode *a;
- u32 vi;
- AccessoryNode *move_node;
- u32 move_idx;
- AccessoryNode *vn;
- u32 pull_idx;
- AccessoryNode *pull_node;
- SkeletonJoint *joint6;
- AccessoryNode *b;
- AccessoryNode *wn;
- Rob *owner;
- Vec3 delta;
- Vec3 random;
- Vec3 push;
- Vec3 target;
- f32 len;
- if(acc && acc->model) {
- av_disp_get_effective_vertices(acc->model);
- if(acc->flags & 2) {
- acc->flags &= ~2;
- accessory_reset_nodes_to_joint(acc);
- }
- for(move_idx=0,move_node=acc->nodes;move_idx<acc->node_count;move_idx++,move_node++) {
- if(!(move_node->flags&1)) {
- move_node->prev=move_node->pos;
- move_node->pos.x+=move_node->vel.x;
- move_node->pos.y+=move_node->vel.y;
- move_node->pos.z+=move_node->vel.z;
- move_node->pos.y-=(0.0013611111376020642);
- move_node->vel.y-=(0.0027222224f);
- }
- }
- accessory_place_fixed_nodes(acc);
- for(k=0;k<4;k++) {
- for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
- a=l->a; b=l->b;
- if(a && b) {
- f32 y;
- len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
- if(len-(0.0001f)>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
- if((y=a->pos.y)<(0.0f) || b->pos.y<(0.0f)) {
- if(y<(0.0f)) a->pos.y=(1e-05f);
- if(b->pos.y<(0.0f)) b->pos.y=(1e-05f);
- len=accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
- accessory_restore_link_length(a, b, l, &len, &delta);
- }
- }
- }
- accessory_push_nodes_from_sphere_sq(acc, 1,0.115f,0.0f,0.0f,(0.020164002f),(0.142f));
- accessory_push_nodes_from_sphere_sq(acc, 16,0.0f,0.0f,0.0f,(0.017160999f),(0.131f));
- accessory_push_nodes_from_sphere_sq(acc, 18,0.027f,0.0f,0.0f,(0.016384002f),(0.128f));
- accessory_push_nodes_from_sphere_sq(acc, 18,0.141f,0.0f,0.0f,(0.0169f),(0.13f));
- accessory_push_nodes_from_sphere_sq(acc, 23,0.027f,0.0f,0.0f,(0.016384002f),(0.128f));
- accessory_push_nodes_from_sphere_sq(acc, 23,0.141f,0.0f,0.0f,(0.0169f),(0.13f));
- }
- if(strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]),"SEL_DEC")!=0 && strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]),"WIN_1ST")!=0) {
- for(wi=0,wn=acc->nodes;wi<acc->node_count;wi++,wn++) {
- f32 start_weight,end_weight;
- u32 m;
- m=wi%9;
- end_weight=(0.2f)+((0.8f)*m)/(9.0f);
- start_weight=(0.2f)+((0.8f)*(9-m))/(9.0f);
- wn->vel.x*=(0.8); wn->vel.y*=(0.8); wn->vel.z*=(0.8);
- wn->vel.x+=(0.2)*(wn->pos.x-wn->prev.x);
- wn->vel.y+=(0.2)*(wn->pos.y-wn->prev.y);
- wn->vel.z+=(0.2)*(wn->pos.z-wn->prev.z);
- wn->vel.x-=start_weight*accessory_randf(0.0012f);
- wn->vel.y+=start_weight*accessory_randf(0.0028f);
- wn->vel.z+=start_weight*((0.0006f)*mathutil_sin(((-32768.0f)+((65536.0f)*((wi+game_frame_count)%39))/(39.0f))));
- wn->vel.z+=end_weight*accessory_randf(0.0012f);
- wn->vel.y+=end_weight*accessory_randf(0.0023f);
- wn->vel.x+=end_weight*((0.0006f)*mathutil_sin(((-32768.0f)+((65536.0f)*((wi+game_frame_count)%29))/(29.0f))));
- }
- } else {
- if(game_frame_count%60<20) {
- owner=acc->owner;
- joint6=&owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(pull_idx=0,pull_node=acc->nodes;pull_idx<acc->node_count;pull_idx++,pull_node++) {
- mathutil_mtxA_from_mtx(joint6->mtx);
- mathutil_mtxA_tf_point(&pull_node->rest,&target);
- push.x=pull_node->pos.x-target.x;
- push.y=pull_node->pos.y-target.y;
- push.z=pull_node->pos.z-target.z;
- mathutil_vec_normalize_len(&push);
- pull_node->vel.x-=(0.001f)*push.x;
- pull_node->vel.y-=(0.001f)*push.y;
- pull_node->vel.z-=(0.001f)*push.z;
- }
- }
- for(vi=0,vn=acc->nodes;vi<acc->node_count;vi++,vn++) {
- accessory_get_random_vec(&random);
- vn->vel.x*=(0.8); vn->vel.y*=(0.8); vn->vel.z*=(0.8);
- vn->vel.x+=(0.2)*(vn->pos.x-vn->prev.x);
- vn->vel.y+=(0.2)*(vn->pos.y-vn->prev.y);
- vn->vel.z+=(0.2)*(vn->pos.z-vn->prev.z);
- vn->vel.x+=(0.5)*random.x; vn->vel.y+=(0.5)*random.y; vn->vel.z+=(0.5)*random.z;
- }
- }
- accessory_calc_normals(acc,9);
- vertices=av_disp_get_effective_vertices(acc->model);
- owner=acc->owner;
- mathutil_mtxA_from_mtx(owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
- rope_skin(acc, vertices);
- }
+    u32 wi;
+    ModelVertex *vertices;
+    u32 li;
+    u32 k;
+    AccessoryLink *l;
+    AccessoryNode *a;
+    u32 vi;
+    AccessoryNode *move_node;
+    u32 move_idx;
+    AccessoryNode *vn;
+    u32 pull_idx;
+    AccessoryNode *pull_node;
+    SkeletonJoint *joint6;
+    AccessoryNode *b;
+    AccessoryNode *wn;
+    Rob *owner;
+    Vec3 delta;
+    Vec3 random;
+    Vec3 push;
+    Vec3 target;
+    f32 len;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            accessory_reset_nodes_to_joint(acc);
+        }
+        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
+            if (!(move_node->flags & 1)) {
+                move_node->prev = move_node->pos;
+                move_node->pos.x += move_node->vel.x;
+                move_node->pos.y += move_node->vel.y;
+                move_node->pos.z += move_node->vel.z;
+                move_node->pos.y -= (0.0013611111376020642);
+                move_node->vel.y -= (0.0027222224f);
+            }
+        }
+        accessory_place_fixed_nodes(acc);
+        for (k = 0; k < 4; k++) {
+            for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
+                a = l->a;
+                b = l->b;
+                if (a && b) {
+                    f32 y;
+                    len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
+                    if (len - (0.0001f) > l->length)
+                        accessory_restore_link_length(a, b, l, &len, &delta);
+                    if ((y = a->pos.y) < (0.0f) || b->pos.y < (0.0f)) {
+                        if (y < (0.0f))
+                            a->pos.y = (1e-05f);
+                        if (b->pos.y < (0.0f))
+                            b->pos.y = (1e-05f);
+                        len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
+                        accessory_restore_link_length(a, b, l, &len, &delta);
+                    }
+                }
+            }
+            accessory_push_nodes_from_sphere_sq(acc, 1, 0.115f, 0.0f, 0.0f, (0.020164002f), (0.142f));
+            accessory_push_nodes_from_sphere_sq(acc, 16, 0.0f, 0.0f, 0.0f, (0.017160999f), (0.131f));
+            accessory_push_nodes_from_sphere_sq(acc, 18, 0.027f, 0.0f, 0.0f, (0.016384002f), (0.128f));
+            accessory_push_nodes_from_sphere_sq(acc, 18, 0.141f, 0.0f, 0.0f, (0.0169f), (0.13f));
+            accessory_push_nodes_from_sphere_sq(acc, 23, 0.027f, 0.0f, 0.0f, (0.016384002f), (0.128f));
+            accessory_push_nodes_from_sphere_sq(acc, 23, 0.141f, 0.0f, 0.0f, (0.0169f), (0.13f));
+        }
+        if (strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]), "SEL_DEC") != 0 &&
+            strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]), "WIN_1ST") != 0) {
+            for (wi = 0, wn = acc->nodes; wi < acc->node_count; wi++, wn++) {
+                f32 start_weight, end_weight;
+                u32 m;
+                m = wi % 9;
+                end_weight = (0.2f) + ((0.8f) * m) / (9.0f);
+                start_weight = (0.2f) + ((0.8f) * (9 - m)) / (9.0f);
+                wn->vel.x *= (0.8);
+                wn->vel.y *= (0.8);
+                wn->vel.z *= (0.8);
+                wn->vel.x += (0.2) * (wn->pos.x - wn->prev.x);
+                wn->vel.y += (0.2) * (wn->pos.y - wn->prev.y);
+                wn->vel.z += (0.2) * (wn->pos.z - wn->prev.z);
+                wn->vel.x -= start_weight * accessory_randf(0.0012f);
+                wn->vel.y += start_weight * accessory_randf(0.0028f);
+                wn->vel.z +=
+                    start_weight *
+                    ((0.0006f) * mathutil_sin(((-32768.0f) + ((65536.0f) * ((wi + game_frame_count) % 39)) / (39.0f))));
+                wn->vel.z += end_weight * accessory_randf(0.0012f);
+                wn->vel.y += end_weight * accessory_randf(0.0023f);
+                wn->vel.x +=
+                    end_weight *
+                    ((0.0006f) * mathutil_sin(((-32768.0f) + ((65536.0f) * ((wi + game_frame_count) % 29)) / (29.0f))));
+            }
+        } else {
+            if (game_frame_count % 60 < 20) {
+                owner = acc->owner;
+                joint6 = &owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+                for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
+                    mathutil_mtxA_from_mtx(joint6->mtx);
+                    mathutil_mtxA_tf_point(&pull_node->rest, &target);
+                    push.x = pull_node->pos.x - target.x;
+                    push.y = pull_node->pos.y - target.y;
+                    push.z = pull_node->pos.z - target.z;
+                    mathutil_vec_normalize_len(&push);
+                    pull_node->vel.x -= (0.001f) * push.x;
+                    pull_node->vel.y -= (0.001f) * push.y;
+                    pull_node->vel.z -= (0.001f) * push.z;
+                }
+            }
+            for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
+                accessory_get_random_vec(&random);
+                vn->vel.x *= (0.8);
+                vn->vel.y *= (0.8);
+                vn->vel.z *= (0.8);
+                vn->vel.x += (0.2) * (vn->pos.x - vn->prev.x);
+                vn->vel.y += (0.2) * (vn->pos.y - vn->prev.y);
+                vn->vel.z += (0.2) * (vn->pos.z - vn->prev.z);
+                vn->vel.x += (0.5) * random.x;
+                vn->vel.y += (0.5) * random.y;
+                vn->vel.z += (0.5) * random.z;
+            }
+        }
+        accessory_calc_normals(acc, 9);
+        vertices = av_disp_get_effective_vertices(acc->model);
+        owner = acc->owner;
+        mathutil_mtxA_from_mtx(owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+        rope_skin(acc, vertices);
+    }
 }
 
 void accessory_init_boss_mant(Accessory *obj) {
@@ -3466,121 +3542,137 @@ void accessory_init_boss_mant(Accessory *obj) {
 }
 
 void accessory_update_boss_mant(Accessory *acc) {
- u32 wi;
- ModelVertex *vertices;
- u32 li;
- u32 k;
- AccessoryLink *l;
- AccessoryNode *a;
- u32 vi;
- AccessoryNode *move_node;
- u32 move_idx;
- AccessoryNode *vn;
- u32 pull_idx;
- AccessoryNode *pull_node;
- SkeletonJoint *joint6;
- AccessoryNode *b;
- AccessoryNode *wn;
- Rob *owner;
- Vec3 delta;
- Vec3 random;
- Vec3 push;
- Vec3 target;
- f32 len;
- if(acc && acc->model) {
- av_disp_get_effective_vertices(acc->model);
- if(acc->flags & 2) {
- acc->flags &= ~2;
- accessory_reset_nodes_to_joint(acc);
- }
- for(move_idx=0,move_node=acc->nodes;move_idx<acc->node_count;move_idx++,move_node++) {
- if(!(move_node->flags&1)) {
- move_node->prev=move_node->pos;
- move_node->pos.x+=move_node->vel.x;
- move_node->pos.y+=move_node->vel.y;
- move_node->pos.z+=move_node->vel.z;
- move_node->pos.y-=(0.0013611111376020642);
- move_node->vel.y-=(0.0027222224f);
- }
- }
- accessory_place_fixed_nodes(acc);
- for(k=0;k<4;k++) {
- for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
- a=l->a; b=l->b;
- if(a && b) {
- f32 y;
- len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
- if(len-(0.0001f)>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
- if((y=a->pos.y)<(0.0f) || b->pos.y<(0.0f)) {
- if(y<(0.0f)) a->pos.y=(1e-05f);
- if(b->pos.y<(0.0f)) b->pos.y=(1e-05f);
- len=accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
- accessory_restore_link_length(a, b, l, &len, &delta);
- }
- }
- }
- accessory_push_nodes_from_sphere_sq(acc, 1,0.115f,0.0f,0.0f,(0.020164002f),(0.142f));
- accessory_push_nodes_from_sphere_sq(acc, 16,0.0f,0.0f,0.0f,(0.017160999f),(0.131f));
- accessory_push_nodes_from_sphere_sq(acc, 18,0.027f,0.0f,0.0f,(0.021904001f),(0.148f));
- accessory_push_nodes_from_sphere_sq(acc, 18,0.141f,0.0f,0.0f,(0.028900001f),(0.17f));
- accessory_push_nodes_from_sphere_sq(acc, 23,0.027f,0.0f,0.0f,(0.021904001f),(0.148f));
- accessory_push_nodes_from_sphere_sq(acc, 23,0.141f,0.0f,0.0f,(0.028900001f),(0.17f));
- accessory_push_nodes_from_sphere_sq(acc, 19,0.051f,0.0f,0.0f,(0.014161001f),(0.119f));
- accessory_push_nodes_from_sphere_sq(acc, 19,0.183f,0.0f,0.0f,(0.013225f),(0.115f));
- accessory_push_nodes_from_sphere_sq(acc, 19,0.298f,0.0f,0.0f,(0.010000001f),(0.1f));
- accessory_push_nodes_from_sphere_sq(acc, 24,0.051f,0.0f,0.0f,(0.014161001f),(0.119f));
- accessory_push_nodes_from_sphere_sq(acc, 24,0.183f,0.0f,0.0f,(0.013225f),(0.115f));
- accessory_push_nodes_from_sphere_sq(acc, 24,0.298f,0.0f,0.0f,(0.010000001f),(0.1f));
- }
- if(strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]),"CAR_SEL")==0 || strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]),"SEL_WAIT_01")==0 || strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]),"SEL_WAIT")==0) {
- for(wi=0,wn=acc->nodes;wi<acc->node_count;wi++,wn++) {
- f32 start_weight,end_weight;
- u32 m;
- m=wi%9;
- end_weight=(0.2f)+((0.8f)*m)/(9.0f);
- start_weight=(0.2f)+((0.8f)*(9-m))/(9.0f);
- wn->vel.x*=(0.8); wn->vel.y*=(0.8); wn->vel.z*=(0.8);
- wn->vel.x+=(0.2)*(wn->pos.x-wn->prev.x);
- wn->vel.y+=(0.2)*(wn->pos.y-wn->prev.y);
- wn->vel.z+=(0.2)*(wn->pos.z-wn->prev.z);
- wn->vel.x-=start_weight*accessory_randf(0.0012f);
- wn->vel.y+=start_weight*accessory_randf(0.0028f);
- wn->vel.z+=start_weight*((0.0006f)*mathutil_sin(((-32768.0f)+((65536.0f)*((wi+game_frame_count)%39))/(39.0f))));
- wn->vel.z+=end_weight*accessory_randf(0.0012f);
- wn->vel.y+=end_weight*accessory_randf(0.0023f);
- wn->vel.x+=end_weight*((0.0006f)*mathutil_sin(((-32768.0f)+((65536.0f)*((wi+game_frame_count)%29))/(29.0f))));
- }
- } else {
- if(game_frame_count%90<20) {
- owner=acc->owner;
- joint6=&owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(pull_idx=0,pull_node=acc->nodes;pull_idx<acc->node_count;pull_idx++,pull_node++) {
- mathutil_mtxA_from_mtx(joint6->mtx);
- mathutil_mtxA_tf_point(&pull_node->rest,&target);
- push.x=pull_node->pos.x-target.x;
- push.y=pull_node->pos.y-target.y;
- push.z=pull_node->pos.z-target.z;
- mathutil_vec_normalize_len(&push);
- pull_node->vel.x-=(0.001f)*push.x;
- pull_node->vel.y-=(0.001f)*push.y;
- pull_node->vel.z-=(0.001f)*push.z;
- }
- }
- for(vi=0,vn=acc->nodes;vi<acc->node_count;vi++,vn++) {
- accessory_get_random_vec(&random);
- vn->vel.x*=(0.8); vn->vel.y*=(0.8); vn->vel.z*=(0.8);
- vn->vel.x+=(0.2)*(vn->pos.x-vn->prev.x);
- vn->vel.y+=(0.2)*(vn->pos.y-vn->prev.y);
- vn->vel.z+=(0.2)*(vn->pos.z-vn->prev.z);
- vn->vel.x+=(0.5)*random.x; vn->vel.y+=(0.5)*random.y; vn->vel.z+=(0.5)*random.z;
- }
- }
- accessory_calc_normals(acc,9);
- vertices=av_disp_get_effective_vertices(acc->model);
- owner=acc->owner;
- mathutil_mtxA_from_mtx(owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
- rope_skin(acc, vertices);
- }
+    u32 wi;
+    ModelVertex *vertices;
+    u32 li;
+    u32 k;
+    AccessoryLink *l;
+    AccessoryNode *a;
+    u32 vi;
+    AccessoryNode *move_node;
+    u32 move_idx;
+    AccessoryNode *vn;
+    u32 pull_idx;
+    AccessoryNode *pull_node;
+    SkeletonJoint *joint6;
+    AccessoryNode *b;
+    AccessoryNode *wn;
+    Rob *owner;
+    Vec3 delta;
+    Vec3 random;
+    Vec3 push;
+    Vec3 target;
+    f32 len;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            accessory_reset_nodes_to_joint(acc);
+        }
+        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
+            if (!(move_node->flags & 1)) {
+                move_node->prev = move_node->pos;
+                move_node->pos.x += move_node->vel.x;
+                move_node->pos.y += move_node->vel.y;
+                move_node->pos.z += move_node->vel.z;
+                move_node->pos.y -= (0.0013611111376020642);
+                move_node->vel.y -= (0.0027222224f);
+            }
+        }
+        accessory_place_fixed_nodes(acc);
+        for (k = 0; k < 4; k++) {
+            for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
+                a = l->a;
+                b = l->b;
+                if (a && b) {
+                    f32 y;
+                    len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
+                    if (len - (0.0001f) > l->length)
+                        accessory_restore_link_length(a, b, l, &len, &delta);
+                    if ((y = a->pos.y) < (0.0f) || b->pos.y < (0.0f)) {
+                        if (y < (0.0f))
+                            a->pos.y = (1e-05f);
+                        if (b->pos.y < (0.0f))
+                            b->pos.y = (1e-05f);
+                        len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
+                        accessory_restore_link_length(a, b, l, &len, &delta);
+                    }
+                }
+            }
+            accessory_push_nodes_from_sphere_sq(acc, 1, 0.115f, 0.0f, 0.0f, (0.020164002f), (0.142f));
+            accessory_push_nodes_from_sphere_sq(acc, 16, 0.0f, 0.0f, 0.0f, (0.017160999f), (0.131f));
+            accessory_push_nodes_from_sphere_sq(acc, 18, 0.027f, 0.0f, 0.0f, (0.021904001f), (0.148f));
+            accessory_push_nodes_from_sphere_sq(acc, 18, 0.141f, 0.0f, 0.0f, (0.028900001f), (0.17f));
+            accessory_push_nodes_from_sphere_sq(acc, 23, 0.027f, 0.0f, 0.0f, (0.021904001f), (0.148f));
+            accessory_push_nodes_from_sphere_sq(acc, 23, 0.141f, 0.0f, 0.0f, (0.028900001f), (0.17f));
+            accessory_push_nodes_from_sphere_sq(acc, 19, 0.051f, 0.0f, 0.0f, (0.014161001f), (0.119f));
+            accessory_push_nodes_from_sphere_sq(acc, 19, 0.183f, 0.0f, 0.0f, (0.013225f), (0.115f));
+            accessory_push_nodes_from_sphere_sq(acc, 19, 0.298f, 0.0f, 0.0f, (0.010000001f), (0.1f));
+            accessory_push_nodes_from_sphere_sq(acc, 24, 0.051f, 0.0f, 0.0f, (0.014161001f), (0.119f));
+            accessory_push_nodes_from_sphere_sq(acc, 24, 0.183f, 0.0f, 0.0f, (0.013225f), (0.115f));
+            accessory_push_nodes_from_sphere_sq(acc, 24, 0.298f, 0.0f, 0.0f, (0.010000001f), (0.1f));
+        }
+        if (strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]), "CAR_SEL") == 0 ||
+            strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]), "SEL_WAIT_01") == 0 ||
+            strcmp(rob_get_motion_name(&acc->owner->slots[ROB_BODY]), "SEL_WAIT") == 0) {
+            for (wi = 0, wn = acc->nodes; wi < acc->node_count; wi++, wn++) {
+                f32 start_weight, end_weight;
+                u32 m;
+                m = wi % 9;
+                end_weight = (0.2f) + ((0.8f) * m) / (9.0f);
+                start_weight = (0.2f) + ((0.8f) * (9 - m)) / (9.0f);
+                wn->vel.x *= (0.8);
+                wn->vel.y *= (0.8);
+                wn->vel.z *= (0.8);
+                wn->vel.x += (0.2) * (wn->pos.x - wn->prev.x);
+                wn->vel.y += (0.2) * (wn->pos.y - wn->prev.y);
+                wn->vel.z += (0.2) * (wn->pos.z - wn->prev.z);
+                wn->vel.x -= start_weight * accessory_randf(0.0012f);
+                wn->vel.y += start_weight * accessory_randf(0.0028f);
+                wn->vel.z +=
+                    start_weight *
+                    ((0.0006f) * mathutil_sin(((-32768.0f) + ((65536.0f) * ((wi + game_frame_count) % 39)) / (39.0f))));
+                wn->vel.z += end_weight * accessory_randf(0.0012f);
+                wn->vel.y += end_weight * accessory_randf(0.0023f);
+                wn->vel.x +=
+                    end_weight *
+                    ((0.0006f) * mathutil_sin(((-32768.0f) + ((65536.0f) * ((wi + game_frame_count) % 29)) / (29.0f))));
+            }
+        } else {
+            if (game_frame_count % 90 < 20) {
+                owner = acc->owner;
+                joint6 = &owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+                for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
+                    mathutil_mtxA_from_mtx(joint6->mtx);
+                    mathutil_mtxA_tf_point(&pull_node->rest, &target);
+                    push.x = pull_node->pos.x - target.x;
+                    push.y = pull_node->pos.y - target.y;
+                    push.z = pull_node->pos.z - target.z;
+                    mathutil_vec_normalize_len(&push);
+                    pull_node->vel.x -= (0.001f) * push.x;
+                    pull_node->vel.y -= (0.001f) * push.y;
+                    pull_node->vel.z -= (0.001f) * push.z;
+                }
+            }
+            for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
+                accessory_get_random_vec(&random);
+                vn->vel.x *= (0.8);
+                vn->vel.y *= (0.8);
+                vn->vel.z *= (0.8);
+                vn->vel.x += (0.2) * (vn->pos.x - vn->prev.x);
+                vn->vel.y += (0.2) * (vn->pos.y - vn->prev.y);
+                vn->vel.z += (0.2) * (vn->pos.z - vn->prev.z);
+                vn->vel.x += (0.5) * random.x;
+                vn->vel.y += (0.5) * random.y;
+                vn->vel.z += (0.5) * random.z;
+            }
+        }
+        accessory_calc_normals(acc, 9);
+        vertices = av_disp_get_effective_vertices(acc->model);
+        owner = acc->owner;
+        mathutil_mtxA_from_mtx(owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+        rope_skin(acc, vertices);
+    }
 }
 
 #define game_player_car_count ((u8 *)&game_player_car_count)
@@ -3677,64 +3769,67 @@ void accessory_init_boss_eri(Accessory *obj) {
 #undef game_player_car_count
 
 void accessory_update_boss_eri(Accessory *acc) {
- u32 li;
- f32 len;
- Vec3 delta;
- u32 clamp_idx;
- AccessoryLink *l;
- AccessoryNode *clamp_node;
- u32 vi;
- AccessoryNode *a;
- SkeletonJoint *joint5;
- u32 move_idx;
- AccessoryNode *move_node;
- AccessoryNode *vn;
- Vec3 dif;
- Vec3 target;
- ModelVertex *vertices;
- AccessoryNode *b;
- if(acc && acc->model) {
- av_disp_get_effective_vertices(acc->model);
- if(acc->flags & 2) {
- acc->flags &= ~2;
- accessory_reset_nodes_to_joint(acc);
- }
- for(move_idx=0,move_node=acc->nodes;move_idx<acc->node_count;move_idx++,move_node++) {
- if(!(move_node->flags&1)) {
- move_node->prev=move_node->pos;
- move_node->pos.y+=move_node->vel.y-0.0013611111376020642;
- move_node->vel.y-=0.0027222224f;
- }
- }accessory_place_fixed_nodes(acc);
- for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
- a=l->a; b=l->b;
- if(a && b) {
- len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
- if(len-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
- }
- }
- joint5=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(clamp_idx=0,clamp_node=acc->nodes;clamp_idx<acc->node_count;clamp_idx++,clamp_node++) {
- mathutil_mtxA_from_mtx(joint5->mtx);
- mathutil_mtxA_tf_point(&clamp_node->rest,&target);
- len = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
- if(len>0.0004f) {
- len=mathutil_sqrt(0.0004f/len);
- clamp_node->pos.x=target.x+dif.x*len;
- clamp_node->pos.y=target.y+dif.y*len;
- clamp_node->pos.z=target.z+dif.z*len;
- clamp_node->prev=clamp_node->pos;
- }
- }
- for(vi=0,vn=acc->nodes;vi<acc->node_count;vi++,vn++) {
- vn->vel.x=vn->pos.x-vn->prev.x;
- vn->vel.y=vn->pos.y-vn->prev.y;
- vn->vel.z=vn->pos.z-vn->prev.z;
- }
- vertices=av_disp_get_effective_vertices(acc->model);
- mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
- rope_skin(acc, vertices);
- }
+    u32 li;
+    f32 len;
+    Vec3 delta;
+    u32 clamp_idx;
+    AccessoryLink *l;
+    AccessoryNode *clamp_node;
+    u32 vi;
+    AccessoryNode *a;
+    SkeletonJoint *joint5;
+    u32 move_idx;
+    AccessoryNode *move_node;
+    AccessoryNode *vn;
+    Vec3 dif;
+    Vec3 target;
+    ModelVertex *vertices;
+    AccessoryNode *b;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            accessory_reset_nodes_to_joint(acc);
+        }
+        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
+            if (!(move_node->flags & 1)) {
+                move_node->prev = move_node->pos;
+                move_node->pos.y += move_node->vel.y - 0.0013611111376020642;
+                move_node->vel.y -= 0.0027222224f;
+            }
+        }
+        accessory_place_fixed_nodes(acc);
+        for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
+            a = l->a;
+            b = l->b;
+            if (a && b) {
+                len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
+                if (len - 0.0001f > l->length)
+                    accessory_restore_link_length(a, b, l, &len, &delta);
+            }
+        }
+        joint5 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (clamp_idx = 0, clamp_node = acc->nodes; clamp_idx < acc->node_count; clamp_idx++, clamp_node++) {
+            mathutil_mtxA_from_mtx(joint5->mtx);
+            mathutil_mtxA_tf_point(&clamp_node->rest, &target);
+            len = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
+            if (len > 0.0004f) {
+                len = mathutil_sqrt(0.0004f / len);
+                clamp_node->pos.x = target.x + dif.x * len;
+                clamp_node->pos.y = target.y + dif.y * len;
+                clamp_node->pos.z = target.z + dif.z * len;
+                clamp_node->prev = clamp_node->pos;
+            }
+        }
+        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
+            vn->vel.x = vn->pos.x - vn->prev.x;
+            vn->vel.y = vn->pos.y - vn->prev.y;
+            vn->vel.z = vn->pos.z - vn->prev.z;
+        }
+        vertices = av_disp_get_effective_vertices(acc->model);
+        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+        rope_skin(acc, vertices);
+    }
 }
 
 void accessory_init_guster_jacket_o(Accessory *rope) {
@@ -4080,185 +4175,188 @@ void accessory_init_scarf_belt(Accessory *obj) {
     }
 }
 void accessory_update_scarf_belt(Accessory *acc) {
- SkeletonJoint *joint5;
- SkeletonJoint *joint4;
- AccessoryNode *a;
- Vec3 delta;
- Vec3 random;
- Vec3 target1;
- Vec3 target2;
- f32 len;
- AccessoryNode *move_node;
- u32 move_idx;
- AccessoryNode *fixed_node;
- SkeletonJoint *joint3;
- u32 fixed_idx;
- AccessoryLink *l;
- s32 chara_id;
- u32 first_pull_idx;
- u32 second_pull_idx;
- AccessoryNode *second_pull_node;
- AccessoryNode *first_pull_node;
- u32 li;
- AccessoryNode *b;
- u32 vel_idx;
- AccessoryNode *vel_node;
- u32 k;
- s32 chara_id2;
- if (acc && acc->model) {
-  av_disp_get_effective_vertices(acc->model);
-  if (acc->flags & 2) {
-   acc->flags &= ~2;
-   accessory_reset_nodes_to_joint(acc);
-  }
-  for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
-   if (!(move_node->flags & 1)) {
-    move_node->prev = move_node->pos;
-    move_node->pos.x += move_node->vel.x;
-    move_node->pos.y += move_node->vel.y;
-    move_node->pos.z += move_node->vel.z;
-    move_node->pos.y -= 0.5 * (9.8f / 60.0 / 60.0);
-    move_node->vel.y -= 9.8f / 60.0f / 60.0f;
-   }
-  }
-  joint3 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
-  for (fixed_idx = 0, fixed_node = acc->nodes; fixed_idx < acc->node_count; fixed_idx++, fixed_node++) {
-   mathutil_mtxA_from_mtx(joint3->mtx);
-   mathutil_mtxA_push();
-   if (fixed_node->flags & 1) {
-    mathutil_mtxA_peek();
-    mathutil_mtxA_tf_point(&fixed_node->rest, &fixed_node->pos);
-   }
-   mathutil_mtx_stack_drop();
-  }
-  for (k = 0; k < 4; k++) {
-   for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
-    a = l->a;
-    b = l->b;
-    if (a && b) {
-     len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
-     if (len - 0.0001f > l->length) {
-      f32 inv;
-      f32 r;
-      f32 wa;
-      f32 wb;
-      f32 ra;
-      f32 rb;
-      inv = mathutil_rsqrt_and_sqrt(len, &len);
-      r = mathutil_sqrt(l->length);
-      len = inv * (len - r);
-      delta.x *= len;
-      delta.y *= len;
-      delta.z *= len;
-      wa = a->weight;
-      wb = b->weight;
-      r = 1.0f / (wa + wb);
-      ra = wa * r;
-      rb = wb * r;
-      a->pos.x -= delta.x * ra;
-      a->pos.y -= delta.y * ra;
-      a->pos.z -= delta.z * ra;
-      b->pos.x += delta.x * rb;
-      b->pos.y += delta.y * rb;
-      b->pos.z += delta.z * rb;
-     }
+    SkeletonJoint *joint5;
+    SkeletonJoint *joint4;
+    AccessoryNode *a;
+    Vec3 delta;
+    Vec3 random;
+    Vec3 target1;
+    Vec3 target2;
+    f32 len;
+    AccessoryNode *move_node;
+    u32 move_idx;
+    AccessoryNode *fixed_node;
+    SkeletonJoint *joint3;
+    u32 fixed_idx;
+    AccessoryLink *l;
+    s32 chara_id;
+    u32 first_pull_idx;
+    u32 second_pull_idx;
+    AccessoryNode *second_pull_node;
+    AccessoryNode *first_pull_node;
+    u32 li;
+    AccessoryNode *b;
+    u32 vel_idx;
+    AccessoryNode *vel_node;
+    u32 k;
+    s32 chara_id2;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            accessory_reset_nodes_to_joint(acc);
+        }
+        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
+            if (!(move_node->flags & 1)) {
+                move_node->prev = move_node->pos;
+                move_node->pos.x += move_node->vel.x;
+                move_node->pos.y += move_node->vel.y;
+                move_node->pos.z += move_node->vel.z;
+                move_node->pos.y -= 0.5 * (9.8f / 60.0 / 60.0);
+                move_node->vel.y -= 9.8f / 60.0f / 60.0f;
+            }
+        }
+        joint3 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (fixed_idx = 0, fixed_node = acc->nodes; fixed_idx < acc->node_count; fixed_idx++, fixed_node++) {
+            mathutil_mtxA_from_mtx(joint3->mtx);
+            mathutil_mtxA_push();
+            if (fixed_node->flags & 1) {
+                mathutil_mtxA_peek();
+                mathutil_mtxA_tf_point(&fixed_node->rest, &fixed_node->pos);
+            }
+            mathutil_mtx_stack_drop();
+        }
+        for (k = 0; k < 4; k++) {
+            for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
+                a = l->a;
+                b = l->b;
+                if (a && b) {
+                    len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
+                    if (len - 0.0001f > l->length) {
+                        f32 inv;
+                        f32 r;
+                        f32 wa;
+                        f32 wb;
+                        f32 ra;
+                        f32 rb;
+                        inv = mathutil_rsqrt_and_sqrt(len, &len);
+                        r = mathutil_sqrt(l->length);
+                        len = inv * (len - r);
+                        delta.x *= len;
+                        delta.y *= len;
+                        delta.z *= len;
+                        wa = a->weight;
+                        wb = b->weight;
+                        r = 1.0f / (wa + wb);
+                        ra = wa * r;
+                        rb = wb * r;
+                        a->pos.x -= delta.x * ra;
+                        a->pos.y -= delta.y * ra;
+                        a->pos.z -= delta.z * ra;
+                        b->pos.x += delta.x * rb;
+                        b->pos.y += delta.y * rb;
+                        b->pos.z += delta.z * rb;
+                    }
+                }
+            }
+            chara_id = acc->owner->character;
+            if (chara_id == CHARA_STEWART) {
+                accessory_push_nodes_from_sphere(acc, 1, 0.09f, 0.115f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, 1, 0.074f, 0.117f, 0.0f, -0.048f);
+                accessory_push_nodes_from_sphere(acc, 1, 0.074f, 0.117f, 0.0f, 0.048f);
+                accessory_push_nodes_from_sphere(acc, 13, 0.032f, 0.066f, -0.02f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, 13, 0.032f, 0.099f, -0.02f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, 13, 0.032f, 0.133f, -0.02f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, 8, 0.032f, 0.066f, -0.05f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, 8, 0.032f, 0.099f, -0.05f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, 8, 0.032f, 0.133f, -0.05f, 0.0f);
+            } else if (chara_id == CHARA_PRISIA) {
+                accessory_push_nodes_from_sphere(acc, 1, 0.071f, 0.095f, -0.009f, 0.006f);
+                accessory_push_nodes_from_sphere(acc, 12, 0.045f, 0.0f, 0.0f, 0.0f);
+            } else if (chara_id == CHARA_DAI || chara_id == CHARA_SAN || chara_id == CHARA_GEN) {
+                accessory_push_nodes_from_sphere(acc, 1, 0.1f, 0.044f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, 1, 0.072f, 0.097f, -0.015f, 0.114f);
+            } else if (chara_id == CHARA_GOMA) {
+                accessory_push_nodes_from_sphere(acc, 1, 0.311f, 0.039f, -0.221f, 0.0f);
+            } else if (chara_id == CHARA_SHIO) {
+                accessory_push_nodes_from_sphere(acc, 1, 0.538f, 0.081f, -0.47f, 0.0f);
+            } else if (chara_id == CHARA_BLOOD) {
+                accessory_push_nodes_from_sphere(acc, 1, 0.084f, 0.105f, -0.02f, 0.031f);
+                accessory_push_nodes_from_sphere(acc, 1, 0.084f, 0.106f, -0.02f, -0.031f);
+                accessory_push_nodes_from_sphere(acc, 12, 0.1f, 0.0f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, 7, 0.1f, 0.0f, 0.0f, 0.0f);
+            } else if (chara_id == CHARA_GOROH) {
+                joint4 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+                for (first_pull_idx = 0, first_pull_node = acc->nodes; first_pull_idx < 10;
+                     first_pull_idx++, first_pull_node++) {
+                    if (!(first_pull_node->flags & 1)) {
+                        f32 dx, dy, dz;
+                        mathutil_mtxA_from_mtx(joint4->mtx);
+                        mathutil_mtxA_tf_point(&first_pull_node->rest, &target1);
+                        dx = 0.76 * (target1.x - first_pull_node->pos.x);
+                        dy = 0.76 * (target1.y - first_pull_node->pos.y);
+                        dz = 0.76 * (target1.z - first_pull_node->pos.z);
+                        first_pull_node->pos.x += dx;
+                        first_pull_node->pos.y += dy;
+                        first_pull_node->pos.z += dz;
+                    }
+                }
+                accessory_push_nodes_from_sphere(acc, 16, 0.141f, 0.047f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, 18, 0.108f, 0.0f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, 18, 0.106f, 0.051f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, 18, 0.105f, 0.086f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, 23, 0.108f, 0.0f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, 23, 0.106f, 0.051f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, 23, 0.105f, 0.086f, 0.0f, 0.0f);
+            } else if (chara_id == CHARA_DAIGOROH) {
+                joint5 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+                for (second_pull_idx = 0, second_pull_node = acc->nodes; second_pull_idx < 10;
+                     second_pull_idx++, second_pull_node++) {
+                    if (!(second_pull_node->flags & 1)) {
+                        f32 dx, dy, dz;
+                        mathutil_mtxA_from_mtx(joint5->mtx);
+                        mathutil_mtxA_tf_point(&second_pull_node->rest, &target2);
+                        dx = 0.76 * (target2.x - second_pull_node->pos.x);
+                        dy = 0.76 * (target2.y - second_pull_node->pos.y);
+                        dz = 0.76 * (target2.z - second_pull_node->pos.z);
+                        second_pull_node->pos.x += dx;
+                        second_pull_node->pos.y += dy;
+                        second_pull_node->pos.z += dz;
+                    }
+                }
+                accessory_push_nodes_from_sphere(acc, 16, 0.068f, 0.049f, 0.003f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, 18, 0.066f, 0.0f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, 18, 0.06f, 0.07f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, 23, 0.066f, 0.0f, 0.0f, 0.0f);
+                accessory_push_nodes_from_sphere(acc, 23, 0.06f, 0.07f, 0.0f, 0.0f);
+            }
+        }
+        for (vel_idx = 0, vel_node = acc->nodes; vel_idx < acc->node_count; vel_idx++, vel_node++) {
+            accessory_get_random_vec(&random);
+            vel_node->vel.x *= 0.8;
+            vel_node->vel.y *= 0.8;
+            vel_node->vel.z *= 0.8;
+            vel_node->vel.x += 0.2 * (vel_node->pos.x - vel_node->prev.x);
+            vel_node->vel.y += 0.2 * (vel_node->pos.y - vel_node->prev.y);
+            vel_node->vel.z += 0.2 * (vel_node->pos.z - vel_node->prev.z);
+            chara_id2 = acc->owner->character;
+            if (chara_id2 == CHARA_GOROH || chara_id2 == CHARA_DAIGOROH) {
+                vel_node->vel.x += PPC_FABS(random.x) * rand_unit();
+                vel_node->vel.y += accessory_randf(0.0035f);
+                vel_node->vel.z += PPC_FABS(random.z) * rand_unit();
+            } else if (chara_id2 == CHARA_SHIO || chara_id2 == CHARA_DAI || chara_id2 == CHARA_GOMA ||
+                       chara_id2 == CHARA_SAN || chara_id2 == CHARA_GEN || chara_id2 == CHARA_PRISIA) {
+                vel_node->vel.x += accessory_randf(0.001f);
+                vel_node->vel.y += accessory_randf(0.0041f);
+                vel_node->vel.z += 0.0f * rand_unit();
+            } else {
+                vel_node->vel.x += 0.5 * random.x;
+                vel_node->vel.y += 0.5 * random.y;
+                vel_node->vel.z += 0.5 * random.z;
+            }
+        }
+        accessory_write_vertices(acc);
     }
-   }
-   chara_id = acc->owner->character;
-   if (chara_id == CHARA_STEWART) {
-    accessory_push_nodes_from_sphere(acc, 1, 0.09f, 0.115f, 0.0f, 0.0f);
-    accessory_push_nodes_from_sphere(acc, 1, 0.074f, 0.117f, 0.0f, -0.048f);
-    accessory_push_nodes_from_sphere(acc, 1, 0.074f, 0.117f, 0.0f, 0.048f);
-    accessory_push_nodes_from_sphere(acc, 13, 0.032f, 0.066f, -0.02f, 0.0f);
-    accessory_push_nodes_from_sphere(acc, 13, 0.032f, 0.099f, -0.02f, 0.0f);
-    accessory_push_nodes_from_sphere(acc, 13, 0.032f, 0.133f, -0.02f, 0.0f);
-    accessory_push_nodes_from_sphere(acc, 8, 0.032f, 0.066f, -0.05f, 0.0f);
-    accessory_push_nodes_from_sphere(acc, 8, 0.032f, 0.099f, -0.05f, 0.0f);
-    accessory_push_nodes_from_sphere(acc, 8, 0.032f, 0.133f, -0.05f, 0.0f);
-   } else if (chara_id == CHARA_PRISIA) {
-    accessory_push_nodes_from_sphere(acc, 1, 0.071f, 0.095f, -0.009f, 0.006f);
-    accessory_push_nodes_from_sphere(acc, 12, 0.045f, 0.0f, 0.0f, 0.0f);
-   } else if (chara_id == CHARA_DAI || chara_id == CHARA_SAN || chara_id == CHARA_GEN) {
-    accessory_push_nodes_from_sphere(acc, 1, 0.1f, 0.044f, 0.0f, 0.0f);
-    accessory_push_nodes_from_sphere(acc, 1, 0.072f, 0.097f, -0.015f, 0.114f);
-   } else if (chara_id == CHARA_GOMA) {
-    accessory_push_nodes_from_sphere(acc, 1, 0.311f, 0.039f, -0.221f, 0.0f);
-   } else if (chara_id == CHARA_SHIO) {
-    accessory_push_nodes_from_sphere(acc, 1, 0.538f, 0.081f, -0.47f, 0.0f);
-   } else if (chara_id == CHARA_BLOOD) {
-    accessory_push_nodes_from_sphere(acc, 1, 0.084f, 0.105f, -0.02f, 0.031f);
-    accessory_push_nodes_from_sphere(acc, 1, 0.084f, 0.106f, -0.02f, -0.031f);
-    accessory_push_nodes_from_sphere(acc, 12, 0.1f, 0.0f, 0.0f, 0.0f);
-    accessory_push_nodes_from_sphere(acc, 7, 0.1f, 0.0f, 0.0f, 0.0f);
-   } else if (chara_id == CHARA_GOROH) {
-    joint4 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
-    for (first_pull_idx = 0, first_pull_node = acc->nodes; first_pull_idx < 10; first_pull_idx++, first_pull_node++) {
-     if (!(first_pull_node->flags & 1)) {
-      f32 dx, dy, dz;
-      mathutil_mtxA_from_mtx(joint4->mtx);
-      mathutil_mtxA_tf_point(&first_pull_node->rest, &target1);
-      dx = 0.76 * (target1.x - first_pull_node->pos.x);
-      dy = 0.76 * (target1.y - first_pull_node->pos.y);
-      dz = 0.76 * (target1.z - first_pull_node->pos.z);
-      first_pull_node->pos.x += dx;
-      first_pull_node->pos.y += dy;
-      first_pull_node->pos.z += dz;
-     }
-    }
-    accessory_push_nodes_from_sphere(acc, 16, 0.141f, 0.047f, 0.0f, 0.0f);
-    accessory_push_nodes_from_sphere(acc, 18, 0.108f, 0.0f, 0.0f, 0.0f);
-    accessory_push_nodes_from_sphere(acc, 18, 0.106f, 0.051f, 0.0f, 0.0f);
-    accessory_push_nodes_from_sphere(acc, 18, 0.105f, 0.086f, 0.0f, 0.0f);
-    accessory_push_nodes_from_sphere(acc, 23, 0.108f, 0.0f, 0.0f, 0.0f);
-    accessory_push_nodes_from_sphere(acc, 23, 0.106f, 0.051f, 0.0f, 0.0f);
-    accessory_push_nodes_from_sphere(acc, 23, 0.105f, 0.086f, 0.0f, 0.0f);
-   } else if (chara_id == CHARA_DAIGOROH) {
-    joint5 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
-    for (second_pull_idx = 0, second_pull_node = acc->nodes; second_pull_idx < 10; second_pull_idx++, second_pull_node++) {
-     if (!(second_pull_node->flags & 1)) {
-      f32 dx, dy, dz;
-      mathutil_mtxA_from_mtx(joint5->mtx);
-      mathutil_mtxA_tf_point(&second_pull_node->rest, &target2);
-      dx = 0.76 * (target2.x - second_pull_node->pos.x);
-      dy = 0.76 * (target2.y - second_pull_node->pos.y);
-      dz = 0.76 * (target2.z - second_pull_node->pos.z);
-      second_pull_node->pos.x += dx;
-      second_pull_node->pos.y += dy;
-      second_pull_node->pos.z += dz;
-     }
-    }
-    accessory_push_nodes_from_sphere(acc, 16, 0.068f, 0.049f, 0.003f, 0.0f);
-    accessory_push_nodes_from_sphere(acc, 18, 0.066f, 0.0f, 0.0f, 0.0f);
-    accessory_push_nodes_from_sphere(acc, 18, 0.06f, 0.07f, 0.0f, 0.0f);
-    accessory_push_nodes_from_sphere(acc, 23, 0.066f, 0.0f, 0.0f, 0.0f);
-    accessory_push_nodes_from_sphere(acc, 23, 0.06f, 0.07f, 0.0f, 0.0f);
-   }
-  }
-  for (vel_idx = 0, vel_node = acc->nodes; vel_idx < acc->node_count; vel_idx++, vel_node++) {
-   accessory_get_random_vec(&random);
-   vel_node->vel.x *= 0.8;
-   vel_node->vel.y *= 0.8;
-   vel_node->vel.z *= 0.8;
-   vel_node->vel.x += 0.2 * (vel_node->pos.x - vel_node->prev.x);
-   vel_node->vel.y += 0.2 * (vel_node->pos.y - vel_node->prev.y);
-   vel_node->vel.z += 0.2 * (vel_node->pos.z - vel_node->prev.z);
-   chara_id2 = acc->owner->character;
-   if (chara_id2 == CHARA_GOROH || chara_id2 == CHARA_DAIGOROH) {
-    vel_node->vel.x += PPC_FABS(random.x) * rand_unit();
-    vel_node->vel.y += accessory_randf(0.0035f);
-    vel_node->vel.z += PPC_FABS(random.z) * rand_unit();
-   } else if (chara_id2 == CHARA_SHIO || chara_id2 == CHARA_DAI || chara_id2 == CHARA_GOMA || chara_id2 == CHARA_SAN || chara_id2 == CHARA_GEN || chara_id2 == CHARA_PRISIA) {
-    vel_node->vel.x += accessory_randf(0.001f);
-    vel_node->vel.y += accessory_randf(0.0041f);
-    vel_node->vel.z += 0.0f * rand_unit();
-   } else {
-    vel_node->vel.x += 0.5 * random.x;
-    vel_node->vel.y += 0.5 * random.y;
-    vel_node->vel.z += 0.5 * random.z;
-   }
-  }
-  accessory_write_vertices(acc);
- }
 }
 
 void accessory_init_earring(Accessory *obj) {
@@ -4300,72 +4398,90 @@ static inline void accessory_vec_div(Vec3 *v,u32 n) { v->x/=n; v->y/=n; v->z/=n;
 void accessory_update_earring(Accessory *acc) {
     ModelVertex *vertices;
     AccessoryNode *anchor;
-    u32 i,j,n;
+    u32 i, j, n;
     AccessoryNode *p;
     SkeletonJoint *bone;
     Mtx matrix;
     Vec3 random;
     f64 spring, damping, noise;
     if (acc && acc->model) {
-        vertices=av_disp_get_effective_vertices(acc->model);
-        for(i=0,p=acc->nodes;i<acc->node_count;i++,p++) {
-            if (!(p->flags&1)) {
+        vertices = av_disp_get_effective_vertices(acc->model);
+        for (i = 0, p = acc->nodes; i < acc->node_count; i++, p++) {
+            if (!(p->flags & 1)) {
                 accessory_move_earring_node(p);
-        }}
-        bone=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
-        for(i=0,p=acc->nodes;i<acc->node_count;i++,p++) {
-            if(p->flags&1) {
+            }
+        }
+        bone = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (i = 0, p = acc->nodes; i < acc->node_count; i++, p++) {
+            if (p->flags & 1) {
                 mathutil_mtxA_from_mtx(bone->mtx);
-                mathutil_mtxA_tf_point(&p->rest,&p->pos);
-                anchor=p;
-        }}
+                mathutil_mtxA_tf_point(&p->rest, &p->pos);
+                anchor = p;
+            }
+        }
         {
             Vec3 current;
-            Vec3 original={0.0f,0.0f,0.0f};
+            Vec3 original = {0.0f, 0.0f, 0.0f};
             Quat quat;
             Vec3 world_point;
-            current=original;
-            n=0;
-            mathutil_mtxA_from_mtx((acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx) );
-            for(i=0,p=acc->nodes;i<acc->node_count;i++,p++) {
-                if(!(p->flags&1)) {
-                    current.x+=p->pos.x; current.y+=p->pos.y; current.z+=p->pos.z;
+            current = original;
+            n = 0;
+            mathutil_mtxA_from_mtx((acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx));
+            for (i = 0, p = acc->nodes; i < acc->node_count; i++, p++) {
+                if (!(p->flags & 1)) {
+                    current.x += p->pos.x;
+                    current.y += p->pos.y;
+                    current.z += p->pos.z;
                     n++;
-                    mathutil_mtxA_tf_point(&p->rest,&world_point);
-                    original.x+=world_point.x; original.y+=world_point.y; original.z+=world_point.z;
-            }}
-            accessory_vec_div(&current,n);
-            current.x-=anchor->pos.x; current.y-=anchor->pos.y; current.z-=anchor->pos.z;
-            accessory_vec_div(&original,n);
-            original.x-=anchor->pos.x; original.y-=anchor->pos.y; original.z-=anchor->pos.z;
+                    mathutil_mtxA_tf_point(&p->rest, &world_point);
+                    original.x += world_point.x;
+                    original.y += world_point.y;
+                    original.z += world_point.z;
+                }
+            }
+            accessory_vec_div(&current, n);
+            current.x -= anchor->pos.x;
+            current.y -= anchor->pos.y;
+            current.z -= anchor->pos.z;
+            accessory_vec_div(&original, n);
+            original.x -= anchor->pos.x;
+            original.y -= anchor->pos.y;
+            original.z -= anchor->pos.z;
             mathutil_vec_normalize_len(&current);
             mathutil_vec_normalize_len(&original);
-            mathutil_quat_from_two_vecs(&quat,&original,&current);
+            mathutil_quat_from_two_vecs(&quat, &original, &current);
             mathutil_mtxA_from_quat(&quat);
             mathutil_mtxA_to_mtx(matrix);
-            mathutil_mtxA_from_mtx((acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx) );
-            for(i=0,p=acc->nodes;i<acc->node_count;i++,p++)
-                if(!(p->flags&1)) mathutil_mtxA_tf_point(&p->rest,&p->pos);
+            mathutil_mtxA_from_mtx((acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx));
+            for (i = 0, p = acc->nodes; i < acc->node_count; i++, p++)
+                if (!(p->flags & 1))
+                    mathutil_mtxA_tf_point(&p->rest, &p->pos);
             mathutil_mtxA_from_identity();
             mathutil_mtxA_translate(&anchor->pos);
             mathutil_mtxA_mult_right(matrix);
-            mathutil_mtxA_translate_xyz(-anchor->pos.x,-anchor->pos.y,-anchor->pos.z);
-            for(i=0,p=acc->nodes;i<acc->node_count;i++,p++)
-                if(!(p->flags&1)) mathutil_mtxA_tf_point(&p->pos,&p->pos);
-            damping=0.8; spring=0.2; noise=0.5;
-            for(i=0,p=acc->nodes;i<acc->node_count;i++,p++) {
+            mathutil_mtxA_translate_xyz(-anchor->pos.x, -anchor->pos.y, -anchor->pos.z);
+            for (i = 0, p = acc->nodes; i < acc->node_count; i++, p++)
+                if (!(p->flags & 1))
+                    mathutil_mtxA_tf_point(&p->pos, &p->pos);
+            damping = 0.8;
+            spring = 0.2;
+            noise = 0.5;
+            for (i = 0, p = acc->nodes; i < acc->node_count; i++, p++) {
                 accessory_get_random_vec(&random);
-                p->vel.x*=damping; p->vel.y*=damping; p->vel.z*=damping;
-                p->vel.x+=spring*(p->pos.x-p->prev.x);
-                p->vel.y+=spring*(p->pos.y-p->prev.y);
-                p->vel.z+=spring*(p->pos.z-p->prev.z);
-                p->vel.x+=noise*random.x;
-                p->vel.y+=noise*random.y;
-                p->vel.z+=noise*random.z;
+                p->vel.x *= damping;
+                p->vel.y *= damping;
+                p->vel.z *= damping;
+                p->vel.x += spring * (p->pos.x - p->prev.x);
+                p->vel.y += spring * (p->pos.y - p->prev.y);
+                p->vel.z += spring * (p->pos.z - p->prev.z);
+                p->vel.x += noise * random.x;
+                p->vel.y += noise * random.y;
+                p->vel.z += noise * random.z;
             }
-            mathutil_mtxA_from_mtx((acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx) );
-            for(i=0,p=acc->nodes;i<acc->node_count;i++,p++)
-                for(j=0;j<p->vertex_count;j++) mathutil_mtxA_rigid_inv_tf_point(&p->pos,&vertices[p->vertices[j]].pos);
+            mathutil_mtxA_from_mtx((acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx));
+            for (i = 0, p = acc->nodes; i < acc->node_count; i++, p++)
+                for (j = 0; j < p->vertex_count; j++)
+                    mathutil_mtxA_rigid_inv_tf_point(&p->pos, &vertices[p->vertices[j]].pos);
         }
     }
 }
@@ -4398,136 +4514,136 @@ void accessory_init_jody_hair(Accessory *obj) {
 /* FILE-SCOPE */ typedef f32 JodyHairMtx[3][4];
 
 void accessory_update_jody_hair(Accessory *acc) {
- u32 i;
- SkeletonJoint *model;
- AccessoryNode *n;
- AccessoryNode *root;
- u32 cnt;
- f32 len;
- if (mode_current_submode != SMD_WIN_WINNING && acc && acc->model) {
-  av_disp_get_effective_vertices(acc->model);
-  for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
-   if (!(n->flags & 1)) {
-    n->prev = n->pos;
-    n->pos.x += n->vel.x;
-    n->pos.y += n->vel.y;
-    n->pos.z += n->vel.z;
-    n->pos.y -= 0.5 * (9.8f / 60.0 / 60.0);
-    n->vel.y -= 9.8f / 60.0f / 60.0f;
-   }
-  }
-  model = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
-  for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
-   if (n->flags & 1) {
-    mathutil_mtxA_from_mtx(model->mtx);
-    mathutil_mtxA_tf_point(&n->rest, &n->pos);
-    root = n;
-   }
-  }
-  {
-  JodyHairMtx mtx;
-  Vec3 sum;
-  Vec3 lsum = {0.0f, 0.0f, 0.0f};
-  Quat q;
-  Vec3 world_point;
-  Vec3 delta;
-  Vec3 target;
-  sum = lsum;
-  cnt = 0;
-  mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-  for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
-   if (!(n->flags & 1)) {
-    cnt++;
-    sum.x += n->pos.x;
-    sum.y += n->pos.y;
-    sum.z += n->pos.z;
-    mathutil_mtxA_tf_point(&n->rest, &world_point);
-    lsum.x += world_point.x;
-    lsum.y += world_point.y;
-    lsum.z += world_point.z;
-   }
-  }
-  sum.x /= cnt;
-  sum.y /= cnt;
-  sum.z /= cnt;
-  sum.x -= root->pos.x;
-  sum.y -= root->pos.y;
-  sum.z -= root->pos.z;
-  lsum.x /= cnt;
-  lsum.y /= cnt;
-  lsum.z /= cnt;
-  lsum.x -= root->pos.x;
-  lsum.y -= root->pos.y;
-  lsum.z -= root->pos.z;
-  mathutil_vec_normalize_len(&sum);
-  mathutil_vec_normalize_len(&lsum);
-  mathutil_quat_from_two_vecs(&q, &lsum, &sum);
-  mathutil_mtxA_from_quat(&q);
-  mathutil_mtxA_to_mtx(mtx);
-  mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
-  for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
-   if (!(n->flags & 1)) {
-    mathutil_mtxA_tf_point(&n->rest, &n->pos);
-   }
-  }
-  mathutil_mtxA_from_identity();
-  mathutil_mtxA_translate(&root->pos);
-  mathutil_mtxA_mult_right(mtx);
-  mathutil_mtxA_translate_xyz(-root->pos.x, -root->pos.y, -root->pos.z);
-  for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
-   if (!(n->flags & 1)) {
-    mathutil_mtxA_tf_point(&n->pos, &n->pos);
-   }
-  }
-  {
-   Vec3 zero = {0.0f, 0.0f, 0.0f};
-   sum = zero;
-  }
-  cnt = 0;
-  for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
-   cnt++;
-   sum.x += n->pos.x;
-   sum.y += n->pos.y;
-   sum.z += n->pos.z;
-  }
-  accessory_jody_hair_center.x = sum.x / cnt;
-  accessory_jody_hair_center.y = sum.y / cnt;
-  accessory_jody_hair_center.z = sum.z / cnt;
-  model = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
-  for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
-   mathutil_mtxA_from_mtx(model->mtx);
-   mathutil_mtxA_tf_point(&n->rest, &target);
-   len = accessory_calc_link_delta_len_sq(&n->pos, &target, &delta);
-   if (len > 0.0036f) {
-    f32 s = mathutil_sqrt(0.0036f / len);
-    n->pos.x = target.x + delta.x * s;
-    n->pos.y = target.y + delta.y * s;
-    n->pos.z = target.z + delta.z * s;
-    n->prev = n->pos;
-   }
-  }
-  accessory_push_nodes_from_sphere_sq(acc, 1, 0.124f, 0.0f, 0.0f, 0.088f * 0.088f, 0.088f);
-  accessory_push_nodes_from_sphere_sq(acc, 1, 0.064f, 0.0f, 0.0f, 0.083f * 0.083f, 0.083f);
-  accessory_push_nodes_from_sphere_sq(acc, 1, 0.016f, 0.0f, 0.0f, 0.078f * 0.078f, 0.078f);
-  accessory_push_whole_from_sphere(acc, 7, 0.045f, 0.0f, 0.0f, 0.0f);
-  accessory_push_whole_from_sphere(acc, 7, 0.037f, 0.03f, 0.0f, 0.0f);
-  accessory_push_whole_from_sphere(acc, 7, 0.037f, 0.06f, 0.0f, 0.0f);
-  accessory_push_whole_from_sphere(acc, 7, 0.037f, 0.09f, 0.0f, 0.0f);
-  accessory_push_whole_from_sphere(acc, 12, 0.045f, 0.0f, 0.0f, 0.0f);
-  accessory_push_whole_from_sphere(acc, 12, 0.037f, 0.03f, 0.0f, 0.0f);
-  accessory_push_whole_from_sphere(acc, 12, 0.037f, 0.06f, 0.0f, 0.0f);
-  accessory_push_whole_from_sphere(acc, 12, 0.037f, 0.09f, 0.0f, 0.0f);
-  for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
-   n->vel.x *= 0.8;
-   n->vel.y *= 0.8;
-   n->vel.z *= 0.8;
-   n->vel.x += 0.2 * (n->pos.x - n->prev.x);
-   n->vel.y += 0.2 * (n->pos.y - n->prev.y);
-   n->vel.z += 0.2 * (n->pos.z - n->prev.z);
-  }
-  }
-  accessory_write_vertices(acc);
- }
+    u32 i;
+    SkeletonJoint *model;
+    AccessoryNode *n;
+    AccessoryNode *root;
+    u32 cnt;
+    f32 len;
+    if (mode_current_submode != SMD_WIN_WINNING && acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
+            if (!(n->flags & 1)) {
+                n->prev = n->pos;
+                n->pos.x += n->vel.x;
+                n->pos.y += n->vel.y;
+                n->pos.z += n->vel.z;
+                n->pos.y -= 0.5 * (9.8f / 60.0 / 60.0);
+                n->vel.y -= 9.8f / 60.0f / 60.0f;
+            }
+        }
+        model = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
+            if (n->flags & 1) {
+                mathutil_mtxA_from_mtx(model->mtx);
+                mathutil_mtxA_tf_point(&n->rest, &n->pos);
+                root = n;
+            }
+        }
+        {
+            JodyHairMtx mtx;
+            Vec3 sum;
+            Vec3 lsum = {0.0f, 0.0f, 0.0f};
+            Quat q;
+            Vec3 world_point;
+            Vec3 delta;
+            Vec3 target;
+            sum = lsum;
+            cnt = 0;
+            mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+            for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
+                if (!(n->flags & 1)) {
+                    cnt++;
+                    sum.x += n->pos.x;
+                    sum.y += n->pos.y;
+                    sum.z += n->pos.z;
+                    mathutil_mtxA_tf_point(&n->rest, &world_point);
+                    lsum.x += world_point.x;
+                    lsum.y += world_point.y;
+                    lsum.z += world_point.z;
+                }
+            }
+            sum.x /= cnt;
+            sum.y /= cnt;
+            sum.z /= cnt;
+            sum.x -= root->pos.x;
+            sum.y -= root->pos.y;
+            sum.z -= root->pos.z;
+            lsum.x /= cnt;
+            lsum.y /= cnt;
+            lsum.z /= cnt;
+            lsum.x -= root->pos.x;
+            lsum.y -= root->pos.y;
+            lsum.z -= root->pos.z;
+            mathutil_vec_normalize_len(&sum);
+            mathutil_vec_normalize_len(&lsum);
+            mathutil_quat_from_two_vecs(&q, &lsum, &sum);
+            mathutil_mtxA_from_quat(&q);
+            mathutil_mtxA_to_mtx(mtx);
+            mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+            for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
+                if (!(n->flags & 1)) {
+                    mathutil_mtxA_tf_point(&n->rest, &n->pos);
+                }
+            }
+            mathutil_mtxA_from_identity();
+            mathutil_mtxA_translate(&root->pos);
+            mathutil_mtxA_mult_right(mtx);
+            mathutil_mtxA_translate_xyz(-root->pos.x, -root->pos.y, -root->pos.z);
+            for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
+                if (!(n->flags & 1)) {
+                    mathutil_mtxA_tf_point(&n->pos, &n->pos);
+                }
+            }
+            {
+                Vec3 zero = {0.0f, 0.0f, 0.0f};
+                sum = zero;
+            }
+            cnt = 0;
+            for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
+                cnt++;
+                sum.x += n->pos.x;
+                sum.y += n->pos.y;
+                sum.z += n->pos.z;
+            }
+            accessory_jody_hair_center.x = sum.x / cnt;
+            accessory_jody_hair_center.y = sum.y / cnt;
+            accessory_jody_hair_center.z = sum.z / cnt;
+            model = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+            for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
+                mathutil_mtxA_from_mtx(model->mtx);
+                mathutil_mtxA_tf_point(&n->rest, &target);
+                len = accessory_calc_link_delta_len_sq(&n->pos, &target, &delta);
+                if (len > 0.0036f) {
+                    f32 s = mathutil_sqrt(0.0036f / len);
+                    n->pos.x = target.x + delta.x * s;
+                    n->pos.y = target.y + delta.y * s;
+                    n->pos.z = target.z + delta.z * s;
+                    n->prev = n->pos;
+                }
+            }
+            accessory_push_nodes_from_sphere_sq(acc, 1, 0.124f, 0.0f, 0.0f, 0.088f * 0.088f, 0.088f);
+            accessory_push_nodes_from_sphere_sq(acc, 1, 0.064f, 0.0f, 0.0f, 0.083f * 0.083f, 0.083f);
+            accessory_push_nodes_from_sphere_sq(acc, 1, 0.016f, 0.0f, 0.0f, 0.078f * 0.078f, 0.078f);
+            accessory_push_whole_from_sphere(acc, 7, 0.045f, 0.0f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, 7, 0.037f, 0.03f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, 7, 0.037f, 0.06f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, 7, 0.037f, 0.09f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, 12, 0.045f, 0.0f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, 12, 0.037f, 0.03f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, 12, 0.037f, 0.06f, 0.0f, 0.0f);
+            accessory_push_whole_from_sphere(acc, 12, 0.037f, 0.09f, 0.0f, 0.0f);
+            for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
+                n->vel.x *= 0.8;
+                n->vel.y *= 0.8;
+                n->vel.z *= 0.8;
+                n->vel.x += 0.2 * (n->pos.x - n->prev.x);
+                n->vel.y += 0.2 * (n->pos.y - n->prev.y);
+                n->vel.z += 0.2 * (n->pos.z - n->prev.z);
+            }
+        }
+        accessory_write_vertices(acc);
+    }
 }
 
 void accessory_init_jody_hair_b(Accessory *obj) {
@@ -5349,92 +5465,98 @@ void accessory_init_koshi(Accessory *rope) {
 }
 
 void accessory_update_koshi(Accessory *acc) {
- ModelVertex *vertices;
- u32 li;
- u32 vi;
- u32 k;
- AccessoryNode *vn;
- AccessoryLink *l;
- AccessoryNode *a;
- AccessoryNode *move_node;
- u32 move_idx;
- u32 pull_idx;
- AccessoryNode *pull_node;
- SkeletonJoint *joint6;
- AccessoryNode *b;
- Vec3 delta;
- Vec3 random;
- Vec3 target;
- f32 len;
- if(acc && acc->model) {
- av_disp_get_effective_vertices(acc->model);
- if(acc->flags & 2) {
- acc->flags &= ~2;
- accessory_reset_nodes_to_joint(acc);
- }
- for(move_idx=0,move_node=acc->nodes;move_idx<acc->node_count;move_idx++,move_node++) {
- if(!(move_node->flags&1)) {
- move_node->prev=move_node->pos;
- move_node->pos.x+=move_node->vel.x;
- move_node->pos.y+=move_node->vel.y;
- move_node->pos.z+=move_node->vel.z;
- move_node->pos.y-=0.0013611111376020642;
- move_node->vel.y-=0.0027222224f;
- }
- }
- accessory_place_fixed_nodes(acc);
- for(k=0;k<4;k++) {
- for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
- a=l->a; b=l->b;
- if(a && b) {
- len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
- if(len-0.0001f>l->length) accessory_restore_link_length(a,b,l,&len,&delta);
- }
- }
- }
- joint6=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(pull_idx=0,pull_node=acc->nodes;pull_idx<acc->node_count;pull_idx++,pull_node++) {
- if(!(pull_node->flags&1)) {
- f32 kk;
- f32 x;
- f32 y;
- f32 z;
- mathutil_mtxA_from_mtx(joint6->mtx);
- mathutil_mtxA_tf_point(&pull_node->rest,&target);
- kk=-0.25f/pull_node->weight;
- x=kk*(target.x-pull_node->pos.x);
- y=kk*(target.y-pull_node->pos.y);
- z=kk*(target.z-pull_node->pos.z);
- pull_node->pos.x+=x;
- pull_node->pos.y+=y;
- pull_node->pos.z+=z;
- }
- }
- if(acc->owner->character==CHARA_GOMA) {
- accessory_push_nodes_from_sphere_sq(acc, 18,0.045f,0.0f,0.0f,0.004356f,0.066f);
- accessory_push_nodes_from_sphere_sq(acc, 18,0.057f,0.0f,0.0f,0.0037210002f,0.061f);
- accessory_push_nodes_from_sphere_sq(acc, 23,0.045f,0.0f,0.0f,0.004356f,0.066f);
- accessory_push_nodes_from_sphere_sq(acc, 23,0.057f,0.0f,0.0f,0.0037210002f,0.061f);
- } else if(acc->owner->character==CHARA_SHIO) {
- accessory_push_nodes_from_sphere_sq(acc, 18,0.037f,0.0f,0.0f,0.0050410004f,0.071f);
- accessory_push_nodes_from_sphere_sq(acc, 18,0.07f,0.0f,0.0f,0.010000001f,0.1f);
- accessory_push_nodes_from_sphere_sq(acc, 18,0.1f,0.0f,0.0f,0.010000001f,0.1f);
- accessory_push_nodes_from_sphere_sq(acc, 23,0.037f,0.0f,0.0f,0.0050410004f,0.071f);
- accessory_push_nodes_from_sphere_sq(acc, 23,0.07f,0.0f,0.0f,0.010000001f,0.1f);
- accessory_push_nodes_from_sphere_sq(acc, 23,0.1f,0.0f,0.0f,0.010000001f,0.1f);
- }
- for(vi=0,vn=acc->nodes;vi<acc->node_count;vi++,vn++) {
- accessory_get_random_vec(&random);
- vn->vel.x*=0.8; vn->vel.y*=0.8; vn->vel.z*=0.8;
- vn->vel.x+=0.2*(vn->pos.x-vn->prev.x);
- vn->vel.y+=0.2*(vn->pos.y-vn->prev.y);
- vn->vel.z+=0.2*(vn->pos.z-vn->prev.z);
- vn->vel.x+=0.5*random.x; vn->vel.y+=0.5*random.y; vn->vel.z+=0.5*random.z;
- }
- vertices=av_disp_get_effective_vertices(acc->model);
- mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
- rope_skin(acc, vertices);
- }
+    ModelVertex *vertices;
+    u32 li;
+    u32 vi;
+    u32 k;
+    AccessoryNode *vn;
+    AccessoryLink *l;
+    AccessoryNode *a;
+    AccessoryNode *move_node;
+    u32 move_idx;
+    u32 pull_idx;
+    AccessoryNode *pull_node;
+    SkeletonJoint *joint6;
+    AccessoryNode *b;
+    Vec3 delta;
+    Vec3 random;
+    Vec3 target;
+    f32 len;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            accessory_reset_nodes_to_joint(acc);
+        }
+        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
+            if (!(move_node->flags & 1)) {
+                move_node->prev = move_node->pos;
+                move_node->pos.x += move_node->vel.x;
+                move_node->pos.y += move_node->vel.y;
+                move_node->pos.z += move_node->vel.z;
+                move_node->pos.y -= 0.0013611111376020642;
+                move_node->vel.y -= 0.0027222224f;
+            }
+        }
+        accessory_place_fixed_nodes(acc);
+        for (k = 0; k < 4; k++) {
+            for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
+                a = l->a;
+                b = l->b;
+                if (a && b) {
+                    len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
+                    if (len - 0.0001f > l->length)
+                        accessory_restore_link_length(a, b, l, &len, &delta);
+                }
+            }
+        }
+        joint6 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
+            if (!(pull_node->flags & 1)) {
+                f32 kk;
+                f32 x;
+                f32 y;
+                f32 z;
+                mathutil_mtxA_from_mtx(joint6->mtx);
+                mathutil_mtxA_tf_point(&pull_node->rest, &target);
+                kk = -0.25f / pull_node->weight;
+                x = kk * (target.x - pull_node->pos.x);
+                y = kk * (target.y - pull_node->pos.y);
+                z = kk * (target.z - pull_node->pos.z);
+                pull_node->pos.x += x;
+                pull_node->pos.y += y;
+                pull_node->pos.z += z;
+            }
+        }
+        if (acc->owner->character == CHARA_GOMA) {
+            accessory_push_nodes_from_sphere_sq(acc, 18, 0.045f, 0.0f, 0.0f, 0.004356f, 0.066f);
+            accessory_push_nodes_from_sphere_sq(acc, 18, 0.057f, 0.0f, 0.0f, 0.0037210002f, 0.061f);
+            accessory_push_nodes_from_sphere_sq(acc, 23, 0.045f, 0.0f, 0.0f, 0.004356f, 0.066f);
+            accessory_push_nodes_from_sphere_sq(acc, 23, 0.057f, 0.0f, 0.0f, 0.0037210002f, 0.061f);
+        } else if (acc->owner->character == CHARA_SHIO) {
+            accessory_push_nodes_from_sphere_sq(acc, 18, 0.037f, 0.0f, 0.0f, 0.0050410004f, 0.071f);
+            accessory_push_nodes_from_sphere_sq(acc, 18, 0.07f, 0.0f, 0.0f, 0.010000001f, 0.1f);
+            accessory_push_nodes_from_sphere_sq(acc, 18, 0.1f, 0.0f, 0.0f, 0.010000001f, 0.1f);
+            accessory_push_nodes_from_sphere_sq(acc, 23, 0.037f, 0.0f, 0.0f, 0.0050410004f, 0.071f);
+            accessory_push_nodes_from_sphere_sq(acc, 23, 0.07f, 0.0f, 0.0f, 0.010000001f, 0.1f);
+            accessory_push_nodes_from_sphere_sq(acc, 23, 0.1f, 0.0f, 0.0f, 0.010000001f, 0.1f);
+        }
+        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
+            accessory_get_random_vec(&random);
+            vn->vel.x *= 0.8;
+            vn->vel.y *= 0.8;
+            vn->vel.z *= 0.8;
+            vn->vel.x += 0.2 * (vn->pos.x - vn->prev.x);
+            vn->vel.y += 0.2 * (vn->pos.y - vn->prev.y);
+            vn->vel.z += 0.2 * (vn->pos.z - vn->prev.z);
+            vn->vel.x += 0.5 * random.x;
+            vn->vel.y += 0.5 * random.y;
+            vn->vel.z += 0.5 * random.z;
+        }
+        vertices = av_disp_get_effective_vertices(acc->model);
+        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+        rope_skin(acc, vertices);
+    }
 }
 
 void accessory_init_baba_jacket(Accessory *obj) {
@@ -5555,65 +5677,73 @@ void accessory_init_baba_jacket(Accessory *obj) {
 }
 
 void accessory_update_baba_jacket(Accessory *acc) {
- u32 li;
- AccessoryLink *l;
- u32 k;
- f32 len;
- u32 vi;
- AccessoryNode *move_node;
- AccessoryNode *vn;
- AccessoryNode *a;
- u32 move_idx;
- ModelVertex *vertices;
- AccessoryNode *b;
- Vec3 delta;
- Vec3 random;
- if(acc && acc->model) {
- av_disp_get_effective_vertices(acc->model);
- if(acc->flags & 2) {
- acc->flags &= ~2;
- accessory_reset_nodes_to_joint(acc);
- }
- for(move_idx=0,move_node=acc->nodes;move_idx<acc->node_count;move_idx++,move_node++) {
- if(!(move_node->flags&1)) {
- move_node->prev=move_node->pos;
- move_node->pos.x+=move_node->vel.x;
- move_node->pos.y+=move_node->vel.y;
- move_node->pos.z+=move_node->vel.z;
- move_node->pos.y-=0.0013611111376020642;
- move_node->vel.y-=0.0027222224f;
- }
- }accessory_place_fixed_nodes(acc);
- for(k=0;k<8;k++) {
- for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
- a=l->a; b=l->b;
- if(a && b) {
- len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
- if(len-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
- if(0.001f+len<l->length) accessory_restore_link_length(a, b, l, &len, &delta);
- }
- }
- accessory_push_nodes_from_sphere_sq(acc, 1,0.591f,0.0f,0.0f,0.254016f,0.504f);
- accessory_push_nodes_from_sphere_sq(acc, 1,0.092f,-0.014f,-0.018f,0.0036f,0.06f);
- accessory_push_nodes_from_sphere_sq(acc, 1,0.092f,-0.014f,0.0f,0.0036f,0.06f);
- accessory_push_nodes_from_sphere_sq(acc, 1,0.092f,-0.014f,0.018f,0.0036f,0.06f);
- accessory_push_nodes_from_sphere_sq(acc, 1,0.062f,-0.014f,-0.018f,0.003249f,0.057f);
- accessory_push_nodes_from_sphere_sq(acc, 1,0.062f,-0.014f,0.0f,0.003249f,0.057f);
- accessory_push_nodes_from_sphere_sq(acc, 1,0.062f,-0.014f,0.018f,0.003249f,0.057f);
- accessory_push_nodes_from_sphere_sq(acc, 16,-0.024f,0.016f,0.0f,0.0037210002f,0.061f);
- }
- for(vi=0,vn=acc->nodes;vi<acc->node_count;vi++,vn++) {
- accessory_get_random_vec(&random);
- vn->vel.x*=0.8; vn->vel.y*=0.8; vn->vel.z*=0.8;
- vn->vel.x+=0.2*(vn->pos.x-vn->prev.x);
- vn->vel.y+=0.2*(vn->pos.y-vn->prev.y);
- vn->vel.z+=0.2*(vn->pos.z-vn->prev.z);
- vn->vel.x+=0.5*random.x; vn->vel.y+=0.5*random.y; vn->vel.z+=0.5*random.z;
- }
- vertices=av_disp_get_effective_vertices(acc->model);
- mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
- rope_skin(acc, vertices);
- }
+    u32 li;
+    AccessoryLink *l;
+    u32 k;
+    f32 len;
+    u32 vi;
+    AccessoryNode *move_node;
+    AccessoryNode *vn;
+    AccessoryNode *a;
+    u32 move_idx;
+    ModelVertex *vertices;
+    AccessoryNode *b;
+    Vec3 delta;
+    Vec3 random;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            accessory_reset_nodes_to_joint(acc);
+        }
+        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
+            if (!(move_node->flags & 1)) {
+                move_node->prev = move_node->pos;
+                move_node->pos.x += move_node->vel.x;
+                move_node->pos.y += move_node->vel.y;
+                move_node->pos.z += move_node->vel.z;
+                move_node->pos.y -= 0.0013611111376020642;
+                move_node->vel.y -= 0.0027222224f;
+            }
+        }
+        accessory_place_fixed_nodes(acc);
+        for (k = 0; k < 8; k++) {
+            for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
+                a = l->a;
+                b = l->b;
+                if (a && b) {
+                    len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
+                    if (len - 0.0001f > l->length)
+                        accessory_restore_link_length(a, b, l, &len, &delta);
+                    if (0.001f + len < l->length)
+                        accessory_restore_link_length(a, b, l, &len, &delta);
+                }
+            }
+            accessory_push_nodes_from_sphere_sq(acc, 1, 0.591f, 0.0f, 0.0f, 0.254016f, 0.504f);
+            accessory_push_nodes_from_sphere_sq(acc, 1, 0.092f, -0.014f, -0.018f, 0.0036f, 0.06f);
+            accessory_push_nodes_from_sphere_sq(acc, 1, 0.092f, -0.014f, 0.0f, 0.0036f, 0.06f);
+            accessory_push_nodes_from_sphere_sq(acc, 1, 0.092f, -0.014f, 0.018f, 0.0036f, 0.06f);
+            accessory_push_nodes_from_sphere_sq(acc, 1, 0.062f, -0.014f, -0.018f, 0.003249f, 0.057f);
+            accessory_push_nodes_from_sphere_sq(acc, 1, 0.062f, -0.014f, 0.0f, 0.003249f, 0.057f);
+            accessory_push_nodes_from_sphere_sq(acc, 1, 0.062f, -0.014f, 0.018f, 0.003249f, 0.057f);
+            accessory_push_nodes_from_sphere_sq(acc, 16, -0.024f, 0.016f, 0.0f, 0.0037210002f, 0.061f);
+        }
+        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
+            accessory_get_random_vec(&random);
+            vn->vel.x *= 0.8;
+            vn->vel.y *= 0.8;
+            vn->vel.z *= 0.8;
+            vn->vel.x += 0.2 * (vn->pos.x - vn->prev.x);
+            vn->vel.y += 0.2 * (vn->pos.y - vn->prev.y);
+            vn->vel.z += 0.2 * (vn->pos.z - vn->prev.z);
+            vn->vel.x += 0.5 * random.x;
+            vn->vel.y += 0.5 * random.y;
+            vn->vel.z += 0.5 * random.z;
+        }
+        vertices = av_disp_get_effective_vertices(acc->model);
+        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+        rope_skin(acc, vertices);
+    }
 }
 
 void accessory_init_neelsen_momo(Accessory *obj) {
@@ -5737,95 +5867,98 @@ void accessory_init_neelsen_momo(Accessory *obj) {
 }
 
 void accessory_update_neelsen_momo(Accessory *acc) {
- u32 li;
- Vec3 delta;
- u32 pass;
- u32 vi;
- u32 move_idx;
- Vec3 random;
- AccessoryLink *l;
- u32 clamp_idx;
- Vec3 target2;
- u32 pull_idx;
- AccessoryNode *clamp_node;
- AccessoryNode *move_node;
- ModelVertex *vertices;
- Vec3 dif;
- AccessoryNode *a;
- AccessoryNode *pull_node;
- f32 len;
- SkeletonJoint *joint5;
- SkeletonJoint *joint6;
- AccessoryNode *b;
- Vec3 target;
- AccessoryNode *vn;
- if(acc && acc->model) {
- av_disp_get_effective_vertices(acc->model);
- if(acc->flags & 2) {
- acc->flags &= ~2;
- accessory_reset_nodes_to_joint(acc);
- }
- for(move_idx=0,move_node=acc->nodes;move_idx<acc->node_count;move_idx++,move_node++) {
- if(!(move_node->flags&1)) {
- accessory_get_random_vec(&random);
- move_node->prev=move_node->pos;
- move_node->pos.x+=move_node->vel.x+0.5*random.x;
- move_node->pos.y+=move_node->vel.y+0.5*random.y;
- move_node->pos.z+=move_node->vel.z+0.5*random.z;
- move_node->pos.y-=0.0013611111376020642;
- move_node->vel.x+=random.x;
- move_node->vel.y+=random.y;
- move_node->vel.z+=random.z;
- move_node->vel.y-=0.0027222224f;
- }
- }accessory_place_fixed_nodes(acc);
- for(pass=0;pass<2;pass++) {
- for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
- a=l->a; b=l->b;
- if(a && b) {
- len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
- if(len-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
- }
- }
- }
- joint6=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(pull_idx=0,pull_node=acc->nodes;pull_idx<acc->node_count;pull_idx++,pull_node++) {
- if(!(pull_node->flags&1)) {
- f32 z,y,x;
- mathutil_mtxA_from_mtx(joint6->mtx);
- mathutil_mtxA_tf_point(&pull_node->rest,&target2);
-#define SS (1.0-PPC_FABS(pull_node->weight))
- x=0.35f*(target2.x-pull_node->pos.x)*SS;
- y=0.35f*(target2.y-pull_node->pos.y)*SS;
- z=0.35f*(target2.z-pull_node->pos.z)*SS;
- pull_node->pos.x+=x;
- pull_node->pos.y+=y;
- pull_node->pos.z+=z;
- }
- }
- joint5=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(clamp_idx=0,clamp_node=acc->nodes;clamp_idx<acc->node_count;clamp_idx++,clamp_node++) {
- f32 d;
- mathutil_mtxA_from_mtx(joint5->mtx);
- mathutil_mtxA_tf_point(&clamp_node->rest,&target);
- d = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
- if(d>0.0004f) {
- d=mathutil_sqrt(0.0004f/d);
- clamp_node->pos.x=target.x+dif.x*d;
- clamp_node->pos.y=target.y+dif.y*d;
- clamp_node->pos.z=target.z+dif.z*d;
- clamp_node->prev=clamp_node->pos;
- }
- }
- for(vi=0,vn=acc->nodes;vi<acc->node_count;vi++,vn++) {
- vn->vel.x=vn->pos.x-vn->prev.x;
- vn->vel.y=vn->pos.y-vn->prev.y;
- vn->vel.z=vn->pos.z-vn->prev.z;
- }
- vertices=av_disp_get_effective_vertices(acc->model);
- mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
- rope_skin(acc, vertices);
- }
+    u32 li;
+    Vec3 delta;
+    u32 pass;
+    u32 vi;
+    u32 move_idx;
+    Vec3 random;
+    AccessoryLink *l;
+    u32 clamp_idx;
+    Vec3 target2;
+    u32 pull_idx;
+    AccessoryNode *clamp_node;
+    AccessoryNode *move_node;
+    ModelVertex *vertices;
+    Vec3 dif;
+    AccessoryNode *a;
+    AccessoryNode *pull_node;
+    f32 len;
+    SkeletonJoint *joint5;
+    SkeletonJoint *joint6;
+    AccessoryNode *b;
+    Vec3 target;
+    AccessoryNode *vn;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            accessory_reset_nodes_to_joint(acc);
+        }
+        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
+            if (!(move_node->flags & 1)) {
+                accessory_get_random_vec(&random);
+                move_node->prev = move_node->pos;
+                move_node->pos.x += move_node->vel.x + 0.5 * random.x;
+                move_node->pos.y += move_node->vel.y + 0.5 * random.y;
+                move_node->pos.z += move_node->vel.z + 0.5 * random.z;
+                move_node->pos.y -= 0.0013611111376020642;
+                move_node->vel.x += random.x;
+                move_node->vel.y += random.y;
+                move_node->vel.z += random.z;
+                move_node->vel.y -= 0.0027222224f;
+            }
+        }
+        accessory_place_fixed_nodes(acc);
+        for (pass = 0; pass < 2; pass++) {
+            for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
+                a = l->a;
+                b = l->b;
+                if (a && b) {
+                    len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
+                    if (len - 0.0001f > l->length)
+                        accessory_restore_link_length(a, b, l, &len, &delta);
+                }
+            }
+        }
+        joint6 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
+            if (!(pull_node->flags & 1)) {
+                f32 z, y, x;
+                mathutil_mtxA_from_mtx(joint6->mtx);
+                mathutil_mtxA_tf_point(&pull_node->rest, &target2);
+#define SS (1.0 - PPC_FABS(pull_node->weight))
+                x = 0.35f * (target2.x - pull_node->pos.x) * SS;
+                y = 0.35f * (target2.y - pull_node->pos.y) * SS;
+                z = 0.35f * (target2.z - pull_node->pos.z) * SS;
+                pull_node->pos.x += x;
+                pull_node->pos.y += y;
+                pull_node->pos.z += z;
+            }
+        }
+        joint5 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (clamp_idx = 0, clamp_node = acc->nodes; clamp_idx < acc->node_count; clamp_idx++, clamp_node++) {
+            f32 d;
+            mathutil_mtxA_from_mtx(joint5->mtx);
+            mathutil_mtxA_tf_point(&clamp_node->rest, &target);
+            d = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
+            if (d > 0.0004f) {
+                d = mathutil_sqrt(0.0004f / d);
+                clamp_node->pos.x = target.x + dif.x * d;
+                clamp_node->pos.y = target.y + dif.y * d;
+                clamp_node->pos.z = target.z + dif.z * d;
+                clamp_node->prev = clamp_node->pos;
+            }
+        }
+        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
+            vn->vel.x = vn->pos.x - vn->prev.x;
+            vn->vel.y = vn->pos.y - vn->prev.y;
+            vn->vel.z = vn->pos.z - vn->prev.z;
+        }
+        vertices = av_disp_get_effective_vertices(acc->model);
+        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+        rope_skin(acc, vertices);
+    }
 }
 
 #undef SS
@@ -5940,95 +6073,98 @@ void accessory_init_momo_sune(Accessory *obj) {
 }
 
 void accessory_update_momo_sune(Accessory *acc) {
- u32 li;
- Vec3 delta;
- u32 pass;
- u32 vi;
- u32 move_idx;
- Vec3 random;
- AccessoryLink *l;
- u32 clamp_idx;
- Vec3 target2;
- u32 pull_idx;
- AccessoryNode *clamp_node;
- AccessoryNode *move_node;
- ModelVertex *vertices;
- Vec3 dif;
- AccessoryNode *a;
- AccessoryNode *pull_node;
- f32 len;
- SkeletonJoint *joint5;
- SkeletonJoint *joint6;
- AccessoryNode *b;
- Vec3 target;
- AccessoryNode *vn;
- if(acc && acc->model) {
- av_disp_get_effective_vertices(acc->model);
- if(acc->flags & 2) {
- acc->flags &= ~2;
- accessory_reset_nodes_to_joint(acc);
- }
- for(move_idx=0,move_node=acc->nodes;move_idx<acc->node_count;move_idx++,move_node++) {
- if(!(move_node->flags&1)) {
- accessory_get_random_vec(&random);
- move_node->prev=move_node->pos;
- move_node->pos.x+=move_node->vel.x+0.5*random.x;
- move_node->pos.y+=move_node->vel.y+0.5*random.y;
- move_node->pos.z+=move_node->vel.z+0.5*random.z;
- move_node->pos.y-=0.0013611111376020642;
- move_node->vel.x+=random.x;
- move_node->vel.y+=random.y;
- move_node->vel.z+=random.z;
- move_node->vel.y-=0.0027222224f;
- }
- }accessory_place_fixed_nodes(acc);
- for(pass=0;pass<2;pass++) {
- for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
- a=l->a; b=l->b;
- if(a && b) {
- len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
- if(len-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
- }
- }
- }
- joint6=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(pull_idx=0,pull_node=acc->nodes;pull_idx<acc->node_count;pull_idx++,pull_node++) {
- if(!(pull_node->flags&1)) {
- f32 z,y,x;
- mathutil_mtxA_from_mtx(joint6->mtx);
- mathutil_mtxA_tf_point(&pull_node->rest,&target2);
-#define SS (1.0-PPC_FABS(pull_node->weight))
- x=0.35f*(target2.x-pull_node->pos.x)*SS;
- y=0.35f*(target2.y-pull_node->pos.y)*SS;
- z=0.35f*(target2.z-pull_node->pos.z)*SS;
- pull_node->pos.x+=x;
- pull_node->pos.y+=y;
- pull_node->pos.z+=z;
- }
- }
- joint5=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(clamp_idx=0,clamp_node=acc->nodes;clamp_idx<acc->node_count;clamp_idx++,clamp_node++) {
- f32 d;
- mathutil_mtxA_from_mtx(joint5->mtx);
- mathutil_mtxA_tf_point(&clamp_node->rest,&target);
- d = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
- if(d>0.0004f) {
- d=mathutil_sqrt(0.0004f/d);
- clamp_node->pos.x=target.x+dif.x*d;
- clamp_node->pos.y=target.y+dif.y*d;
- clamp_node->pos.z=target.z+dif.z*d;
- clamp_node->prev=clamp_node->pos;
- }
- }
- for(vi=0,vn=acc->nodes;vi<acc->node_count;vi++,vn++) {
- vn->vel.x=vn->pos.x-vn->prev.x;
- vn->vel.y=vn->pos.y-vn->prev.y;
- vn->vel.z=vn->pos.z-vn->prev.z;
- }
- vertices=av_disp_get_effective_vertices(acc->model);
- mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
- rope_skin(acc, vertices);
- }
+    u32 li;
+    Vec3 delta;
+    u32 pass;
+    u32 vi;
+    u32 move_idx;
+    Vec3 random;
+    AccessoryLink *l;
+    u32 clamp_idx;
+    Vec3 target2;
+    u32 pull_idx;
+    AccessoryNode *clamp_node;
+    AccessoryNode *move_node;
+    ModelVertex *vertices;
+    Vec3 dif;
+    AccessoryNode *a;
+    AccessoryNode *pull_node;
+    f32 len;
+    SkeletonJoint *joint5;
+    SkeletonJoint *joint6;
+    AccessoryNode *b;
+    Vec3 target;
+    AccessoryNode *vn;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            accessory_reset_nodes_to_joint(acc);
+        }
+        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
+            if (!(move_node->flags & 1)) {
+                accessory_get_random_vec(&random);
+                move_node->prev = move_node->pos;
+                move_node->pos.x += move_node->vel.x + 0.5 * random.x;
+                move_node->pos.y += move_node->vel.y + 0.5 * random.y;
+                move_node->pos.z += move_node->vel.z + 0.5 * random.z;
+                move_node->pos.y -= 0.0013611111376020642;
+                move_node->vel.x += random.x;
+                move_node->vel.y += random.y;
+                move_node->vel.z += random.z;
+                move_node->vel.y -= 0.0027222224f;
+            }
+        }
+        accessory_place_fixed_nodes(acc);
+        for (pass = 0; pass < 2; pass++) {
+            for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
+                a = l->a;
+                b = l->b;
+                if (a && b) {
+                    len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
+                    if (len - 0.0001f > l->length)
+                        accessory_restore_link_length(a, b, l, &len, &delta);
+                }
+            }
+        }
+        joint6 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
+            if (!(pull_node->flags & 1)) {
+                f32 z, y, x;
+                mathutil_mtxA_from_mtx(joint6->mtx);
+                mathutil_mtxA_tf_point(&pull_node->rest, &target2);
+#define SS (1.0 - PPC_FABS(pull_node->weight))
+                x = 0.35f * (target2.x - pull_node->pos.x) * SS;
+                y = 0.35f * (target2.y - pull_node->pos.y) * SS;
+                z = 0.35f * (target2.z - pull_node->pos.z) * SS;
+                pull_node->pos.x += x;
+                pull_node->pos.y += y;
+                pull_node->pos.z += z;
+            }
+        }
+        joint5 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (clamp_idx = 0, clamp_node = acc->nodes; clamp_idx < acc->node_count; clamp_idx++, clamp_node++) {
+            f32 d;
+            mathutil_mtxA_from_mtx(joint5->mtx);
+            mathutil_mtxA_tf_point(&clamp_node->rest, &target);
+            d = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
+            if (d > 0.0004f) {
+                d = mathutil_sqrt(0.0004f / d);
+                clamp_node->pos.x = target.x + dif.x * d;
+                clamp_node->pos.y = target.y + dif.y * d;
+                clamp_node->pos.z = target.z + dif.z * d;
+                clamp_node->prev = clamp_node->pos;
+            }
+        }
+        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
+            vn->vel.x = vn->pos.x - vn->prev.x;
+            vn->vel.y = vn->pos.y - vn->prev.y;
+            vn->vel.z = vn->pos.z - vn->prev.z;
+        }
+        vertices = av_disp_get_effective_vertices(acc->model);
+        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+        rope_skin(acc, vertices);
+    }
 }
 
 #undef SS
@@ -6112,72 +6248,73 @@ void accessory_init_mrs_hair(Accessory *set) {
 }
 
 void accessory_update_mrs_hair(Accessory *acc) {
- ModelVertex *vertices;
- SkeletonJoint *joint5;
- u32 clamp_idx;
- AccessoryNode *clamp_node;
- u32 vi;
- AccessoryNode *vn;
- AccessoryNode *move_node;
- u32 move_idx;
- u32 pull_idx;
- AccessoryNode *pull_node;
- SkeletonJoint *joint6;
- Vec3 dif;
- Vec3 target;
- if(acc && acc->model) {
- av_disp_get_effective_vertices(acc->model);
- if(acc->flags & 2) {
- acc->flags &= ~2;
- accessory_reset_nodes_to_joint(acc);
- }
- for(move_idx=0,move_node=acc->nodes;move_idx<acc->node_count;move_idx++,move_node++) {
- if(!(move_node->flags&1)) {
- move_node->prev=move_node->pos;
- move_node->pos.x+=move_node->vel.x;
- move_node->pos.y+=move_node->vel.y;
- move_node->pos.z+=move_node->vel.z;
- move_node->pos.y-=0.0013611111376020642;
- move_node->vel.y-=0.0027222224f;
- }
- }accessory_place_fixed_nodes(acc);
- joint6=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(pull_idx=0,pull_node=acc->nodes;pull_idx<acc->node_count;pull_idx++,pull_node++) {
- if(!(pull_node->flags&1)) {
- mathutil_mtxA_from_mtx(joint6->mtx);
- mathutil_mtxA_tf_point(&pull_node->rest,&target);
-#define KK (1.0499999523162842-0.7*PPC_FABS(pull_node->weight))
- dif.x=(target.x-pull_node->pos.x)*KK;
- dif.y=0.76*(target.y-pull_node->pos.y);
- dif.z=(target.z-pull_node->pos.z)*KK;
- pull_node->pos.x+=dif.x;
- pull_node->pos.y+=dif.y;
- pull_node->pos.z+=dif.z;
- }
- }
- joint5=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(clamp_idx=0,clamp_node=acc->nodes;clamp_idx<acc->node_count;clamp_idx++,clamp_node++) {
- f32 d;
- mathutil_mtxA_from_mtx(joint5->mtx);
- mathutil_mtxA_tf_point(&clamp_node->rest,&target);
- d = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
- if(d>0.0004f) {
- d=mathutil_sqrt(0.0004f/d);
- clamp_node->pos.x=target.x+dif.x*d;
- clamp_node->pos.y=target.y+dif.y*d;
- clamp_node->pos.z=target.z+dif.z*d;
- clamp_node->prev=clamp_node->pos;
- }
- }
- for(vi=0,vn=acc->nodes;vi<acc->node_count;vi++,vn++) {
- vn->vel.x=0.8f*(vn->pos.x-vn->prev.x);
- vn->vel.y=0.8f*(vn->pos.y-vn->prev.y);
- vn->vel.z=0.8f*(vn->pos.z-vn->prev.z);
- }
- vertices=av_disp_get_effective_vertices(acc->model);
- mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
- rope_skin(acc, vertices);
- }
+    ModelVertex *vertices;
+    SkeletonJoint *joint5;
+    u32 clamp_idx;
+    AccessoryNode *clamp_node;
+    u32 vi;
+    AccessoryNode *vn;
+    AccessoryNode *move_node;
+    u32 move_idx;
+    u32 pull_idx;
+    AccessoryNode *pull_node;
+    SkeletonJoint *joint6;
+    Vec3 dif;
+    Vec3 target;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            accessory_reset_nodes_to_joint(acc);
+        }
+        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
+            if (!(move_node->flags & 1)) {
+                move_node->prev = move_node->pos;
+                move_node->pos.x += move_node->vel.x;
+                move_node->pos.y += move_node->vel.y;
+                move_node->pos.z += move_node->vel.z;
+                move_node->pos.y -= 0.0013611111376020642;
+                move_node->vel.y -= 0.0027222224f;
+            }
+        }
+        accessory_place_fixed_nodes(acc);
+        joint6 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
+            if (!(pull_node->flags & 1)) {
+                mathutil_mtxA_from_mtx(joint6->mtx);
+                mathutil_mtxA_tf_point(&pull_node->rest, &target);
+#define KK (1.0499999523162842 - 0.7 * PPC_FABS(pull_node->weight))
+                dif.x = (target.x - pull_node->pos.x) * KK;
+                dif.y = 0.76 * (target.y - pull_node->pos.y);
+                dif.z = (target.z - pull_node->pos.z) * KK;
+                pull_node->pos.x += dif.x;
+                pull_node->pos.y += dif.y;
+                pull_node->pos.z += dif.z;
+            }
+        }
+        joint5 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (clamp_idx = 0, clamp_node = acc->nodes; clamp_idx < acc->node_count; clamp_idx++, clamp_node++) {
+            f32 d;
+            mathutil_mtxA_from_mtx(joint5->mtx);
+            mathutil_mtxA_tf_point(&clamp_node->rest, &target);
+            d = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
+            if (d > 0.0004f) {
+                d = mathutil_sqrt(0.0004f / d);
+                clamp_node->pos.x = target.x + dif.x * d;
+                clamp_node->pos.y = target.y + dif.y * d;
+                clamp_node->pos.z = target.z + dif.z * d;
+                clamp_node->prev = clamp_node->pos;
+            }
+        }
+        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
+            vn->vel.x = 0.8f * (vn->pos.x - vn->prev.x);
+            vn->vel.y = 0.8f * (vn->pos.y - vn->prev.y);
+            vn->vel.z = 0.8f * (vn->pos.z - vn->prev.z);
+        }
+        vertices = av_disp_get_effective_vertices(acc->model);
+        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+        rope_skin(acc, vertices);
+    }
 }
 #undef KK
 
@@ -6714,91 +6851,101 @@ void accessory_init_don_mant(Accessory *obj) {
 }
 
 void accessory_update_don_mant(Accessory *acc) {
- u32 li;
- AccessoryNode *move_node;
- u32 pull_idx;
- u32 k;
- u32 vi;
- u32 move_idx;
- AccessoryNode *pull_node;
- AccessoryLink *l;
- Vec3 delta;
- AccessoryNode *vn;
- Vec3 random;
- AccessoryNode *a;
- ModelVertex *vertices;
- SkeletonJoint *joint6;
- AccessoryNode *b;
- Vec3 push;
- Vec3 target;
- f32 len;
- if(acc && acc->model) {
- av_disp_get_effective_vertices(acc->model);
- if(acc->flags & 2) {
- acc->flags &= ~2;
- accessory_reset_nodes_to_joint(acc);
- }
- for(move_idx=0,move_node=acc->nodes;move_idx<acc->node_count;move_idx++,move_node++) {
- if(!(move_node->flags&1)) {
- move_node->prev=move_node->pos;
- move_node->pos.x+=move_node->vel.x;
- move_node->pos.y+=move_node->vel.y;
- move_node->pos.z+=move_node->vel.z;
- move_node->pos.y-=0.0013611111376020642;
- move_node->vel.y-=0.0027222224f;
- }
- }accessory_place_fixed_nodes(acc);
- for(k=0;k<4;k++) {
- for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
- a=l->a; b=l->b;
- if(a && b) {
- f32 y;
- len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
- if(len-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
- if(0.001f+len<(l->length) && li<20) accessory_restore_link_length(a, b, l, &len, &delta);
- if((y=a->pos.y)<0.0f || b->pos.y<0.0f) {
- if(y<0.0f) a->pos.y=0.00001f;
- if(b->pos.y<0.0f) b->pos.y=0.00001f;
- len=accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
- accessory_restore_link_length(a, b, l, &len, &delta);
- }
- }
- }
- accessory_push_nodes_from_sphere_sq(acc, 1,0.066f,0.0f,0.0f,0.122499995f,0.35f);
- accessory_push_nodes_from_sphere_sq(acc, 7,0.0f,0.0f,0.0f,0.010201001f,0.101f);
- accessory_push_nodes_from_sphere_sq(acc, 7,0.1f,0.0f,0.0f,0.010000001f,0.1f);
- accessory_push_nodes_from_sphere_sq(acc, 7,0.2f,0.0f,0.0f,0.010000001f,0.1f);
- accessory_push_nodes_from_sphere_sq(acc, 12,0.0f,0.0f,0.0f,0.010201001f,0.101f);
- accessory_push_nodes_from_sphere_sq(acc, 12,0.1f,0.0f,0.0f,0.010000001f,0.1f);
- accessory_push_nodes_from_sphere_sq(acc, 12,0.2f,0.0f,0.0f,0.010000001f,0.1f);
- accessory_push_nodes_from_sphere_sq(acc, 1,0.549f,-0.642f,0.0f,0.50552106f,0.711f);
- }
- if(game_frame_count%90<20) {
- joint6=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(pull_idx=0,pull_node=acc->nodes;pull_idx<acc->node_count;pull_idx++,pull_node++) {
- mathutil_mtxA_from_mtx(joint6->mtx);
- mathutil_mtxA_tf_point(&pull_node->rest,&target);
- push.x=pull_node->pos.x-target.x;
- push.y=pull_node->pos.y-target.y;
- push.z=pull_node->pos.z-target.z;
- mathutil_vec_normalize_len(&push);
- pull_node->vel.x-=0.001f*push.x;
- pull_node->vel.y-=0.001f*push.y;
- pull_node->vel.z-=0.001f*push.z;
- }
- }
- for(vi=0,vn=acc->nodes;vi<acc->node_count;vi++,vn++) {
- accessory_get_random_vec(&random);
- vn->vel.x*=0.8; vn->vel.y*=0.8; vn->vel.z*=0.8;
- vn->vel.x+=0.2*(vn->pos.x-vn->prev.x);
- vn->vel.y+=0.2*(vn->pos.y-vn->prev.y);
- vn->vel.z+=0.2*(vn->pos.z-vn->prev.z);
- vn->vel.x+=0.5*random.x; vn->vel.y+=0.5*random.y; vn->vel.z+=0.5*random.z;
- }
- vertices=av_disp_get_effective_vertices(acc->model);
- mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
- rope_skin(acc, vertices);
- }
+    u32 li;
+    AccessoryNode *move_node;
+    u32 pull_idx;
+    u32 k;
+    u32 vi;
+    u32 move_idx;
+    AccessoryNode *pull_node;
+    AccessoryLink *l;
+    Vec3 delta;
+    AccessoryNode *vn;
+    Vec3 random;
+    AccessoryNode *a;
+    ModelVertex *vertices;
+    SkeletonJoint *joint6;
+    AccessoryNode *b;
+    Vec3 push;
+    Vec3 target;
+    f32 len;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            accessory_reset_nodes_to_joint(acc);
+        }
+        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
+            if (!(move_node->flags & 1)) {
+                move_node->prev = move_node->pos;
+                move_node->pos.x += move_node->vel.x;
+                move_node->pos.y += move_node->vel.y;
+                move_node->pos.z += move_node->vel.z;
+                move_node->pos.y -= 0.0013611111376020642;
+                move_node->vel.y -= 0.0027222224f;
+            }
+        }
+        accessory_place_fixed_nodes(acc);
+        for (k = 0; k < 4; k++) {
+            for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
+                a = l->a;
+                b = l->b;
+                if (a && b) {
+                    f32 y;
+                    len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
+                    if (len - 0.0001f > l->length)
+                        accessory_restore_link_length(a, b, l, &len, &delta);
+                    if (0.001f + len < (l->length) && li < 20)
+                        accessory_restore_link_length(a, b, l, &len, &delta);
+                    if ((y = a->pos.y) < 0.0f || b->pos.y < 0.0f) {
+                        if (y < 0.0f)
+                            a->pos.y = 0.00001f;
+                        if (b->pos.y < 0.0f)
+                            b->pos.y = 0.00001f;
+                        len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
+                        accessory_restore_link_length(a, b, l, &len, &delta);
+                    }
+                }
+            }
+            accessory_push_nodes_from_sphere_sq(acc, 1, 0.066f, 0.0f, 0.0f, 0.122499995f, 0.35f);
+            accessory_push_nodes_from_sphere_sq(acc, 7, 0.0f, 0.0f, 0.0f, 0.010201001f, 0.101f);
+            accessory_push_nodes_from_sphere_sq(acc, 7, 0.1f, 0.0f, 0.0f, 0.010000001f, 0.1f);
+            accessory_push_nodes_from_sphere_sq(acc, 7, 0.2f, 0.0f, 0.0f, 0.010000001f, 0.1f);
+            accessory_push_nodes_from_sphere_sq(acc, 12, 0.0f, 0.0f, 0.0f, 0.010201001f, 0.101f);
+            accessory_push_nodes_from_sphere_sq(acc, 12, 0.1f, 0.0f, 0.0f, 0.010000001f, 0.1f);
+            accessory_push_nodes_from_sphere_sq(acc, 12, 0.2f, 0.0f, 0.0f, 0.010000001f, 0.1f);
+            accessory_push_nodes_from_sphere_sq(acc, 1, 0.549f, -0.642f, 0.0f, 0.50552106f, 0.711f);
+        }
+        if (game_frame_count % 90 < 20) {
+            joint6 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+            for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
+                mathutil_mtxA_from_mtx(joint6->mtx);
+                mathutil_mtxA_tf_point(&pull_node->rest, &target);
+                push.x = pull_node->pos.x - target.x;
+                push.y = pull_node->pos.y - target.y;
+                push.z = pull_node->pos.z - target.z;
+                mathutil_vec_normalize_len(&push);
+                pull_node->vel.x -= 0.001f * push.x;
+                pull_node->vel.y -= 0.001f * push.y;
+                pull_node->vel.z -= 0.001f * push.z;
+            }
+        }
+        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
+            accessory_get_random_vec(&random);
+            vn->vel.x *= 0.8;
+            vn->vel.y *= 0.8;
+            vn->vel.z *= 0.8;
+            vn->vel.x += 0.2 * (vn->pos.x - vn->prev.x);
+            vn->vel.y += 0.2 * (vn->pos.y - vn->prev.y);
+            vn->vel.z += 0.2 * (vn->pos.z - vn->prev.z);
+            vn->vel.x += 0.5 * random.x;
+            vn->vel.y += 0.5 * random.y;
+            vn->vel.z += 0.5 * random.z;
+        }
+        vertices = av_disp_get_effective_vertices(acc->model);
+        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+        rope_skin(acc, vertices);
+    }
 }
 
 void accessory_init_sherlok_mant_u(Accessory *rope) {
@@ -7701,57 +7848,64 @@ void accessory_init_daigoroh_jacket(Accessory *obj) {
 }
 
 void accessory_update_daigoroh_jacket(Accessory *acc) {
- u32 li;
- u32 vi;
- f32 len;
- AccessoryLink *l;
- Vec3 delta;
- AccessoryNode *vn;
- u32 k;
- AccessoryNode *a;
- AccessoryNode *move_node;
- u32 move_idx;
- ModelVertex *vertices;
- AccessoryNode *b;
- Vec3 random;
- if(acc && acc->model) {
- av_disp_get_effective_vertices(acc->model);
- if(acc->flags & 2) {
- acc->flags &= ~2;
- accessory_reset_nodes_to_joint(acc);
- }
- for(move_idx=0,move_node=acc->nodes;move_idx<acc->node_count;move_idx++,move_node++) {
- if(!(move_node->flags&1)) {
- move_node->prev=move_node->pos;
- move_node->pos.x+=move_node->vel.x;
- move_node->pos.y+=move_node->vel.y;
- move_node->pos.z+=move_node->vel.z;
- move_node->pos.y-=0.0013611111376020642;
- move_node->vel.y-=0.0027222224f;
- }
- }accessory_place_fixed_nodes(acc);
- for(k=0;k<4;k++) {
- for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
- a=l->a; b=l->b;
- if(a && b) {
- len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
- if(len-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
- }
- }
- accessory_push_nodes_from_sphere_sq(acc, 1, 0.049f, -0.016f, 0.0f, 0.006561f, 0.081f);
- }
- for(vi=0,vn=acc->nodes;vi<acc->node_count;vi++,vn++) {
- accessory_get_random_vec(&random);
- vn->vel.x*=0.8; vn->vel.y*=0.8; vn->vel.z*=0.8;
- vn->vel.x+=0.2*(vn->pos.x-vn->prev.x);
- vn->vel.y+=0.2*(vn->pos.y-vn->prev.y);
- vn->vel.z+=0.2*(vn->pos.z-vn->prev.z);
- vn->vel.x+=0.5*random.x; vn->vel.y+=0.5*random.y; vn->vel.z+=0.5*random.z;
- }
- vertices=av_disp_get_effective_vertices(acc->model);
- mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
- rope_skin(acc, vertices);
- }
+    u32 li;
+    u32 vi;
+    f32 len;
+    AccessoryLink *l;
+    Vec3 delta;
+    AccessoryNode *vn;
+    u32 k;
+    AccessoryNode *a;
+    AccessoryNode *move_node;
+    u32 move_idx;
+    ModelVertex *vertices;
+    AccessoryNode *b;
+    Vec3 random;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            accessory_reset_nodes_to_joint(acc);
+        }
+        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
+            if (!(move_node->flags & 1)) {
+                move_node->prev = move_node->pos;
+                move_node->pos.x += move_node->vel.x;
+                move_node->pos.y += move_node->vel.y;
+                move_node->pos.z += move_node->vel.z;
+                move_node->pos.y -= 0.0013611111376020642;
+                move_node->vel.y -= 0.0027222224f;
+            }
+        }
+        accessory_place_fixed_nodes(acc);
+        for (k = 0; k < 4; k++) {
+            for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
+                a = l->a;
+                b = l->b;
+                if (a && b) {
+                    len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
+                    if (len - 0.0001f > l->length)
+                        accessory_restore_link_length(a, b, l, &len, &delta);
+                }
+            }
+            accessory_push_nodes_from_sphere_sq(acc, 1, 0.049f, -0.016f, 0.0f, 0.006561f, 0.081f);
+        }
+        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
+            accessory_get_random_vec(&random);
+            vn->vel.x *= 0.8;
+            vn->vel.y *= 0.8;
+            vn->vel.z *= 0.8;
+            vn->vel.x += 0.2 * (vn->pos.x - vn->prev.x);
+            vn->vel.y += 0.2 * (vn->pos.y - vn->prev.y);
+            vn->vel.z += 0.2 * (vn->pos.z - vn->prev.z);
+            vn->vel.x += 0.5 * random.x;
+            vn->vel.y += 0.5 * random.y;
+            vn->vel.z += 0.5 * random.z;
+        }
+        vertices = av_disp_get_effective_vertices(acc->model);
+        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+        rope_skin(acc, vertices);
+    }
 }
 
 void accessory_init_lily_jacket(Accessory *obj) {
@@ -7872,57 +8026,64 @@ void accessory_init_lily_jacket(Accessory *obj) {
 }
 
 void accessory_update_lily_jacket(Accessory *acc) {
- u32 li;
- u32 vi;
- f32 len;
- AccessoryLink *l;
- Vec3 delta;
- AccessoryNode *vn;
- u32 k;
- AccessoryNode *a;
- AccessoryNode *move_node;
- u32 move_idx;
- ModelVertex *vertices;
- AccessoryNode *b;
- Vec3 random;
- if(acc && acc->model) {
- av_disp_get_effective_vertices(acc->model);
- if(acc->flags & 2) {
- acc->flags &= ~2;
- accessory_reset_nodes_to_joint(acc);
- }
- for(move_idx=0,move_node=acc->nodes;move_idx<acc->node_count;move_idx++,move_node++) {
- if(!(move_node->flags&1)) {
- move_node->prev=move_node->pos;
- move_node->pos.x+=move_node->vel.x;
- move_node->pos.y+=move_node->vel.y;
- move_node->pos.z+=move_node->vel.z;
- move_node->pos.y-=0.0013611111376020642;
- move_node->vel.y-=0.0027222224f;
- }
- }accessory_place_fixed_nodes(acc);
- for(k=0;k<4;k++) {
- for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
- a=l->a; b=l->b;
- if(a && b) {
- len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
- if(len-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
- }
- }
- accessory_push_nodes_from_sphere_sq(acc, 1, 0.038f, -0.008f, 0.0f, 0.0047609997f, 0.069f);
- }
- for(vi=0,vn=acc->nodes;vi<acc->node_count;vi++,vn++) {
- accessory_get_random_vec(&random);
- vn->vel.x*=0.8; vn->vel.y*=0.8; vn->vel.z*=0.8;
- vn->vel.x+=0.2*(vn->pos.x-vn->prev.x);
- vn->vel.y+=0.2*(vn->pos.y-vn->prev.y);
- vn->vel.z+=0.2*(vn->pos.z-vn->prev.z);
- vn->vel.x+=0.5*random.x; vn->vel.y+=0.5*random.y; vn->vel.z+=0.5*random.z;
- }
- vertices=av_disp_get_effective_vertices(acc->model);
- mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
- rope_skin(acc, vertices);
- }
+    u32 li;
+    u32 vi;
+    f32 len;
+    AccessoryLink *l;
+    Vec3 delta;
+    AccessoryNode *vn;
+    u32 k;
+    AccessoryNode *a;
+    AccessoryNode *move_node;
+    u32 move_idx;
+    ModelVertex *vertices;
+    AccessoryNode *b;
+    Vec3 random;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            accessory_reset_nodes_to_joint(acc);
+        }
+        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
+            if (!(move_node->flags & 1)) {
+                move_node->prev = move_node->pos;
+                move_node->pos.x += move_node->vel.x;
+                move_node->pos.y += move_node->vel.y;
+                move_node->pos.z += move_node->vel.z;
+                move_node->pos.y -= 0.0013611111376020642;
+                move_node->vel.y -= 0.0027222224f;
+            }
+        }
+        accessory_place_fixed_nodes(acc);
+        for (k = 0; k < 4; k++) {
+            for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
+                a = l->a;
+                b = l->b;
+                if (a && b) {
+                    len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
+                    if (len - 0.0001f > l->length)
+                        accessory_restore_link_length(a, b, l, &len, &delta);
+                }
+            }
+            accessory_push_nodes_from_sphere_sq(acc, 1, 0.038f, -0.008f, 0.0f, 0.0047609997f, 0.069f);
+        }
+        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
+            accessory_get_random_vec(&random);
+            vn->vel.x *= 0.8;
+            vn->vel.y *= 0.8;
+            vn->vel.z *= 0.8;
+            vn->vel.x += 0.2 * (vn->pos.x - vn->prev.x);
+            vn->vel.y += 0.2 * (vn->pos.y - vn->prev.y);
+            vn->vel.z += 0.2 * (vn->pos.z - vn->prev.z);
+            vn->vel.x += 0.5 * random.x;
+            vn->vel.y += 0.5 * random.y;
+            vn->vel.z += 0.5 * random.z;
+        }
+        vertices = av_disp_get_effective_vertices(acc->model);
+        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+        rope_skin(acc, vertices);
+    }
 }
 
 void accessory_init_lily_eri(Accessory *data) {
@@ -7982,77 +8143,81 @@ void accessory_init_lily_eri(Accessory *data) {
 }
 
 void accessory_update_lily_eri(Accessory *acc) {
- u32 pull_idx;
- u32 vi;
- u32 clamp_idx;
- AccessoryNode *vn;
- AccessoryNode *clamp_node;
- u32 move_idx;
- SkeletonJoint *joint5;
- AccessoryNode *pull_node;
- AccessoryNode *move_node;
- Vec3 random;
- SkeletonJoint *joint6;
- Vec3 target2;
- Vec3 dif;
- ModelVertex *vertices;
- Vec3 target;
- if(acc && acc->model) {
- av_disp_get_effective_vertices(acc->model);
- if(acc->flags & 2) {
- acc->flags &= ~2;
- accessory_reset_nodes_to_joint(acc);
- }
- for(move_idx=0,move_node=acc->nodes;move_idx<acc->node_count;move_idx++,move_node++) {
- accessory_get_random_vec(&random);
- move_node->prev=move_node->pos;
- move_node->pos.x+=move_node->vel.x+0.5*random.x;
- move_node->pos.y+=move_node->vel.y+0.5*random.y;
- move_node->pos.z+=move_node->vel.z+0.5*random.z;
- move_node->vel.x+=random.x;
- move_node->vel.y+=random.y;
- move_node->vel.z+=random.z;
- }
- joint6=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(pull_idx=0,pull_node=acc->nodes;pull_idx<acc->node_count;pull_idx++,pull_node++) {
- f32 s;
- s=PPC_FABS(pull_node->weight);
- s*=s;
- if(s<0.2f) s=0.2f;
- if(s>0.98f) s=0.98f;
- mathutil_mtxA_from_mtx(joint6->mtx);
- mathutil_mtxA_tf_point(&pull_node->rest,&target2);
- { f32 x,y,z;
- x=s*(target2.x-pull_node->pos.x);
- y=0.98*(target2.y-pull_node->pos.y);
- z=s*(target2.z-pull_node->pos.z);
- pull_node->pos.x+=x;
- pull_node->pos.y+=y;
- pull_node->pos.z+=z; }
- }
- joint5=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(clamp_idx=0,clamp_node=acc->nodes;clamp_idx<acc->node_count;clamp_idx++,clamp_node++) {
- f32 d;
- mathutil_mtxA_from_mtx(joint5->mtx);
- mathutil_mtxA_tf_point(&clamp_node->rest,&target);
- d = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
- if(d>0.0004f) {
- d=mathutil_sqrt(0.0004f/d);
- clamp_node->pos.x=target.x+dif.x*d;
- clamp_node->pos.y=target.y+dif.y*d;
- clamp_node->pos.z=target.z+dif.z*d;
- clamp_node->prev=clamp_node->pos;
- }
- }
- for(vi=0,vn=acc->nodes;vi<acc->node_count;vi++,vn++) {
- vn->vel.x=0.95f*(vn->pos.x-vn->prev.x);
- vn->vel.y=0.98f*(vn->pos.y-vn->prev.y);
- vn->vel.z=0.95f*(vn->pos.z-vn->prev.z);
- }
- vertices=av_disp_get_effective_vertices(acc->model);
- mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
- rope_skin(acc, vertices);
- }
+    u32 pull_idx;
+    u32 vi;
+    u32 clamp_idx;
+    AccessoryNode *vn;
+    AccessoryNode *clamp_node;
+    u32 move_idx;
+    SkeletonJoint *joint5;
+    AccessoryNode *pull_node;
+    AccessoryNode *move_node;
+    Vec3 random;
+    SkeletonJoint *joint6;
+    Vec3 target2;
+    Vec3 dif;
+    ModelVertex *vertices;
+    Vec3 target;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            accessory_reset_nodes_to_joint(acc);
+        }
+        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
+            accessory_get_random_vec(&random);
+            move_node->prev = move_node->pos;
+            move_node->pos.x += move_node->vel.x + 0.5 * random.x;
+            move_node->pos.y += move_node->vel.y + 0.5 * random.y;
+            move_node->pos.z += move_node->vel.z + 0.5 * random.z;
+            move_node->vel.x += random.x;
+            move_node->vel.y += random.y;
+            move_node->vel.z += random.z;
+        }
+        joint6 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
+            f32 s;
+            s = PPC_FABS(pull_node->weight);
+            s *= s;
+            if (s < 0.2f)
+                s = 0.2f;
+            if (s > 0.98f)
+                s = 0.98f;
+            mathutil_mtxA_from_mtx(joint6->mtx);
+            mathutil_mtxA_tf_point(&pull_node->rest, &target2);
+            {
+                f32 x, y, z;
+                x = s * (target2.x - pull_node->pos.x);
+                y = 0.98 * (target2.y - pull_node->pos.y);
+                z = s * (target2.z - pull_node->pos.z);
+                pull_node->pos.x += x;
+                pull_node->pos.y += y;
+                pull_node->pos.z += z;
+            }
+        }
+        joint5 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (clamp_idx = 0, clamp_node = acc->nodes; clamp_idx < acc->node_count; clamp_idx++, clamp_node++) {
+            f32 d;
+            mathutil_mtxA_from_mtx(joint5->mtx);
+            mathutil_mtxA_tf_point(&clamp_node->rest, &target);
+            d = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
+            if (d > 0.0004f) {
+                d = mathutil_sqrt(0.0004f / d);
+                clamp_node->pos.x = target.x + dif.x * d;
+                clamp_node->pos.y = target.y + dif.y * d;
+                clamp_node->pos.z = target.z + dif.z * d;
+                clamp_node->prev = clamp_node->pos;
+            }
+        }
+        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
+            vn->vel.x = 0.95f * (vn->pos.x - vn->prev.x);
+            vn->vel.y = 0.98f * (vn->pos.y - vn->prev.y);
+            vn->vel.z = 0.95f * (vn->pos.z - vn->prev.z);
+        }
+        vertices = av_disp_get_effective_vertices(acc->model);
+        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+        rope_skin(acc, vertices);
+    }
 }
 
 void accessory_init_digiboy_momo(Accessory *obj) {
@@ -8189,95 +8354,98 @@ void accessory_init_digiboy_momo(Accessory *obj) {
 }
 
 void accessory_update_digiboy_momo(Accessory *acc) {
- u32 li;
- Vec3 delta;
- u32 pass;
- u32 vi;
- u32 move_idx;
- Vec3 random;
- AccessoryLink *l;
- u32 clamp_idx;
- Vec3 target2;
- u32 pull_idx;
- AccessoryNode *clamp_node;
- AccessoryNode *move_node;
- ModelVertex *vertices;
- Vec3 dif;
- AccessoryNode *a;
- AccessoryNode *pull_node;
- f32 len;
- SkeletonJoint *joint5;
- SkeletonJoint *joint6;
- AccessoryNode *b;
- Vec3 target;
- AccessoryNode *vn;
- if(acc && acc->model) {
- av_disp_get_effective_vertices(acc->model);
- if(acc->flags & 2) {
- acc->flags &= ~2;
- accessory_reset_nodes_to_joint(acc);
- }
- for(move_idx=0,move_node=acc->nodes;move_idx<acc->node_count;move_idx++,move_node++) {
- if(!(move_node->flags&1)) {
- accessory_get_random_vec(&random);
- move_node->prev=move_node->pos;
- move_node->pos.x+=move_node->vel.x+0.5*random.x;
- move_node->pos.y+=move_node->vel.y+0.5*random.y;
- move_node->pos.z+=move_node->vel.z+0.5*random.z;
- move_node->pos.y-=0.0013611111376020642;
- move_node->vel.x+=random.x;
- move_node->vel.y+=random.y;
- move_node->vel.z+=random.z;
- move_node->vel.y-=0.0027222224f;
- }
- }accessory_place_fixed_nodes(acc);
- for(pass=0;pass<2;pass++) {
- for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
- a=l->a; b=l->b;
- if(a && b) {
- len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
- if(len-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
- }
- }
- }
- joint6=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(pull_idx=0,pull_node=acc->nodes;pull_idx<acc->node_count;pull_idx++,pull_node++) {
- if(!(pull_node->flags&1)) {
- f32 z,y,x;
- mathutil_mtxA_from_mtx(joint6->mtx);
- mathutil_mtxA_tf_point(&pull_node->rest,&target2);
-#define SS (1.0-PPC_FABS(pull_node->weight))
- x=0.35f*(target2.x-pull_node->pos.x)*SS;
- y=0.35f*(target2.y-pull_node->pos.y)*SS;
- z=0.35f*(target2.z-pull_node->pos.z)*SS;
- pull_node->pos.x+=x;
- pull_node->pos.y+=y;
- pull_node->pos.z+=z;
- }
- }
- joint5=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
- for(clamp_idx=0,clamp_node=acc->nodes;clamp_idx<acc->node_count;clamp_idx++,clamp_node++) {
- f32 d;
- mathutil_mtxA_from_mtx(joint5->mtx);
- mathutil_mtxA_tf_point(&clamp_node->rest,&target);
- d = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
- if(d>0.0004f) {
- d=mathutil_sqrt(0.0004f/d);
- clamp_node->pos.x=target.x+dif.x*d;
- clamp_node->pos.y=target.y+dif.y*d;
- clamp_node->pos.z=target.z+dif.z*d;
- clamp_node->prev=clamp_node->pos;
- }
- }
- for(vi=0,vn=acc->nodes;vi<acc->node_count;vi++,vn++) {
- vn->vel.x=vn->pos.x-vn->prev.x;
- vn->vel.y=vn->pos.y-vn->prev.y;
- vn->vel.z=vn->pos.z-vn->prev.z;
- }
- vertices=av_disp_get_effective_vertices(acc->model);
- mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
- rope_skin(acc, vertices);
- }
+    u32 li;
+    Vec3 delta;
+    u32 pass;
+    u32 vi;
+    u32 move_idx;
+    Vec3 random;
+    AccessoryLink *l;
+    u32 clamp_idx;
+    Vec3 target2;
+    u32 pull_idx;
+    AccessoryNode *clamp_node;
+    AccessoryNode *move_node;
+    ModelVertex *vertices;
+    Vec3 dif;
+    AccessoryNode *a;
+    AccessoryNode *pull_node;
+    f32 len;
+    SkeletonJoint *joint5;
+    SkeletonJoint *joint6;
+    AccessoryNode *b;
+    Vec3 target;
+    AccessoryNode *vn;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            accessory_reset_nodes_to_joint(acc);
+        }
+        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
+            if (!(move_node->flags & 1)) {
+                accessory_get_random_vec(&random);
+                move_node->prev = move_node->pos;
+                move_node->pos.x += move_node->vel.x + 0.5 * random.x;
+                move_node->pos.y += move_node->vel.y + 0.5 * random.y;
+                move_node->pos.z += move_node->vel.z + 0.5 * random.z;
+                move_node->pos.y -= 0.0013611111376020642;
+                move_node->vel.x += random.x;
+                move_node->vel.y += random.y;
+                move_node->vel.z += random.z;
+                move_node->vel.y -= 0.0027222224f;
+            }
+        }
+        accessory_place_fixed_nodes(acc);
+        for (pass = 0; pass < 2; pass++) {
+            for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
+                a = l->a;
+                b = l->b;
+                if (a && b) {
+                    len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
+                    if (len - 0.0001f > l->length)
+                        accessory_restore_link_length(a, b, l, &len, &delta);
+                }
+            }
+        }
+        joint6 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (pull_idx = 0, pull_node = acc->nodes; pull_idx < acc->node_count; pull_idx++, pull_node++) {
+            if (!(pull_node->flags & 1)) {
+                f32 z, y, x;
+                mathutil_mtxA_from_mtx(joint6->mtx);
+                mathutil_mtxA_tf_point(&pull_node->rest, &target2);
+#define SS (1.0 - PPC_FABS(pull_node->weight))
+                x = 0.35f * (target2.x - pull_node->pos.x) * SS;
+                y = 0.35f * (target2.y - pull_node->pos.y) * SS;
+                z = 0.35f * (target2.z - pull_node->pos.z) * SS;
+                pull_node->pos.x += x;
+                pull_node->pos.y += y;
+                pull_node->pos.z += z;
+            }
+        }
+        joint5 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
+        for (clamp_idx = 0, clamp_node = acc->nodes; clamp_idx < acc->node_count; clamp_idx++, clamp_node++) {
+            f32 d;
+            mathutil_mtxA_from_mtx(joint5->mtx);
+            mathutil_mtxA_tf_point(&clamp_node->rest, &target);
+            d = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
+            if (d > 0.0004f) {
+                d = mathutil_sqrt(0.0004f / d);
+                clamp_node->pos.x = target.x + dif.x * d;
+                clamp_node->pos.y = target.y + dif.y * d;
+                clamp_node->pos.z = target.z + dif.z * d;
+                clamp_node->prev = clamp_node->pos;
+            }
+        }
+        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
+            vn->vel.x = vn->pos.x - vn->prev.x;
+            vn->vel.y = vn->pos.y - vn->prev.y;
+            vn->vel.z = vn->pos.z - vn->prev.z;
+        }
+        vertices = av_disp_get_effective_vertices(acc->model);
+        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+        rope_skin(acc, vertices);
+    }
 }
 
 #undef SS
@@ -8396,72 +8564,79 @@ void accessory_init_jacket(Accessory *obj) {
 }
 
 void accessory_update_jacket(Accessory *acc) {
- u32 li;
- AccessoryLink *l;
- u32 k;
- f32 len;
- u32 vi;
- AccessoryNode *move_node;
- AccessoryNode *vn;
- AccessoryNode *a;
- u32 move_idx;
- ModelVertex *vertices;
- AccessoryNode *b;
- Vec3 delta;
- Vec3 random;
- if(acc && acc->model) {
- av_disp_get_effective_vertices(acc->model);
- if(acc->flags & 2) {
- acc->flags &= ~2;
- accessory_reset_nodes_to_joint(acc);
- }
- for(move_idx=0,move_node=acc->nodes;move_idx<acc->node_count;move_idx++,move_node++) {
- if(!(move_node->flags&1)) {
- move_node->prev=move_node->pos;
- move_node->pos.x+=move_node->vel.x;
- move_node->pos.y+=move_node->vel.y;
- move_node->pos.z+=move_node->vel.z;
- move_node->pos.y-=0.0013611111376020642;
- move_node->vel.y-=0.0027222224f;
- }
- }accessory_place_fixed_nodes(acc);
- for(k=0;k<4;k++) {
- for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
- a=l->a; b=l->b;
- if(a && b) {
- f32 dist2;
- delta.x = a->pos.x-b->pos.x;
- delta.y = a->pos.y-b->pos.y;
- delta.z = a->pos.z-b->pos.z;
- dist2 = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z);
- len=dist2;
- if(dist2-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
- }
- }
- if(acc->owner->character==CHARA_ROGER) {
- accessory_push_nodes_from_sphere_sq(acc, 1, 0.057f,-0.021f,0.0f,0.010000001f,0.1f);
- accessory_push_nodes_from_sphere_sq(acc, 1, 0.127f,-0.021f,0.0f,0.010000001f,0.1f);
- } else if(acc->owner->character==CHARA_GOROH) {
- accessory_push_nodes_from_sphere_sq(acc, 1, 0.057f,-0.02f,0.0f,0.021904001f,0.148f);
- accessory_push_nodes_from_sphere_sq(acc, 1, 0.127f,-0.02f,0.0f,0.021024998f,0.145f);
- } else if(acc->owner->character==CHARA_NEELSEN) {
- accessory_push_nodes_from_sphere_sq(acc, 1, 0.057f,-0.008f,0.0f,0.0072250003f,0.085f);
- accessory_push_nodes_from_sphere_sq(acc, 1, 0.127f,-0.008f,0.0f,0.0057759997f,0.076f);
- accessory_push_nodes_from_sphere_sq(acc, 1, 2.225f,0.0f,0.0f,4.5967364f,2.144f);
- }
- }
- for(vi=0,vn=acc->nodes;vi<acc->node_count;vi++,vn++) {
- accessory_get_random_vec(&random);
- vn->vel.x*=0.8; vn->vel.y*=0.8; vn->vel.z*=0.8;
- vn->vel.x+=0.2*(vn->pos.x-vn->prev.x);
- vn->vel.y+=0.2*(vn->pos.y-vn->prev.y);
- vn->vel.z+=0.2*(vn->pos.z-vn->prev.z);
- vn->vel.x+=0.5*random.x; vn->vel.y+=0.5*random.y; vn->vel.z+=0.5*random.z;
- }
- vertices=av_disp_get_effective_vertices(acc->model);
- mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
- rope_skin(acc, vertices);
- }
+    u32 li;
+    AccessoryLink *l;
+    u32 k;
+    f32 len;
+    u32 vi;
+    AccessoryNode *move_node;
+    AccessoryNode *vn;
+    AccessoryNode *a;
+    u32 move_idx;
+    ModelVertex *vertices;
+    AccessoryNode *b;
+    Vec3 delta;
+    Vec3 random;
+    if (acc && acc->model) {
+        av_disp_get_effective_vertices(acc->model);
+        if (acc->flags & 2) {
+            acc->flags &= ~2;
+            accessory_reset_nodes_to_joint(acc);
+        }
+        for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
+            if (!(move_node->flags & 1)) {
+                move_node->prev = move_node->pos;
+                move_node->pos.x += move_node->vel.x;
+                move_node->pos.y += move_node->vel.y;
+                move_node->pos.z += move_node->vel.z;
+                move_node->pos.y -= 0.0013611111376020642;
+                move_node->vel.y -= 0.0027222224f;
+            }
+        }
+        accessory_place_fixed_nodes(acc);
+        for (k = 0; k < 4; k++) {
+            for (li = 0, l = acc->links; li < acc->link_count; li++, l++) {
+                a = l->a;
+                b = l->b;
+                if (a && b) {
+                    f32 dist2;
+                    delta.x = a->pos.x - b->pos.x;
+                    delta.y = a->pos.y - b->pos.y;
+                    delta.z = a->pos.z - b->pos.z;
+                    dist2 = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z);
+                    len = dist2;
+                    if (dist2 - 0.0001f > l->length)
+                        accessory_restore_link_length(a, b, l, &len, &delta);
+                }
+            }
+            if (acc->owner->character == CHARA_ROGER) {
+                accessory_push_nodes_from_sphere_sq(acc, 1, 0.057f, -0.021f, 0.0f, 0.010000001f, 0.1f);
+                accessory_push_nodes_from_sphere_sq(acc, 1, 0.127f, -0.021f, 0.0f, 0.010000001f, 0.1f);
+            } else if (acc->owner->character == CHARA_GOROH) {
+                accessory_push_nodes_from_sphere_sq(acc, 1, 0.057f, -0.02f, 0.0f, 0.021904001f, 0.148f);
+                accessory_push_nodes_from_sphere_sq(acc, 1, 0.127f, -0.02f, 0.0f, 0.021024998f, 0.145f);
+            } else if (acc->owner->character == CHARA_NEELSEN) {
+                accessory_push_nodes_from_sphere_sq(acc, 1, 0.057f, -0.008f, 0.0f, 0.0072250003f, 0.085f);
+                accessory_push_nodes_from_sphere_sq(acc, 1, 0.127f, -0.008f, 0.0f, 0.0057759997f, 0.076f);
+                accessory_push_nodes_from_sphere_sq(acc, 1, 2.225f, 0.0f, 0.0f, 4.5967364f, 2.144f);
+            }
+        }
+        for (vi = 0, vn = acc->nodes; vi < acc->node_count; vi++, vn++) {
+            accessory_get_random_vec(&random);
+            vn->vel.x *= 0.8;
+            vn->vel.y *= 0.8;
+            vn->vel.z *= 0.8;
+            vn->vel.x += 0.2 * (vn->pos.x - vn->prev.x);
+            vn->vel.y += 0.2 * (vn->pos.y - vn->prev.y);
+            vn->vel.z += 0.2 * (vn->pos.z - vn->prev.z);
+            vn->vel.x += 0.5 * random.x;
+            vn->vel.y += 0.5 * random.y;
+            vn->vel.z += 0.5 * random.z;
+        }
+        vertices = av_disp_get_effective_vertices(acc->model);
+        mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
+        rope_skin(acc, vertices);
+    }
 }
 
 void accessory_init_kataate(Accessory *obj) {

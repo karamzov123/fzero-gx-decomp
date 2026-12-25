@@ -794,45 +794,43 @@ struct SphereCenter {
 };
 
 s32 camera_is_sphere_visible(void *sphere_pos, f32 radius) {
-	struct SphereCenter v;
-	Frustum *a;
-	u32 i;
-	f32 (*sel)[4];
-	s32 ret = 0;
+    struct SphereCenter v;
+    Frustum *a;
+    u32 i;
+    f32(*sel)[4];
+    s32 ret = 0;
 
-	if (camera_manager == 0) {
-		return 0;
-	}
-	if (sphere_pos == 0) {
-		sphere_pos = &v;
-		psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3],
-				 mathutilData->mtxA[0][3]);
-	}
-	frustum_save();
-	mathutil_mtxA_push();
-	for (i = 0; i < camera_manager->view_count; i++) {
-		if ((i == 0 && (camera_manager->mode == 9
-					  || camera_manager->mode == 10))
-			|| (i == 3 && (s32)camera_manager->mode == 6)) {
-			sel = live_camera->cam_mtx;
-			a = &live_camera->frustum;
-		} else if (i == 1 && (s32)camera_manager->mode == 10) {
-			sel = game_camera_entries->cam_mtx;
-			a = &game_camera_entries->frustum;
-		} else {
-			sel = game_camera_entries[i].cam_mtx;
-			a = &game_camera_entries[i].frustum;
-		}
-		frustum_set(a);
-		mathutil_mtxA_from_mtx(sel);
-		if (test_sphere_in_frustum(sphere_pos, radius) != 0) {
-			ret = 1;
-			break;
-		}
-	}
-	mathutil_mtxA_pop();
-	frustum_restore();
-	return ret;
+    if (camera_manager == 0) {
+        return 0;
+    }
+    if (sphere_pos == 0) {
+        sphere_pos = &v;
+        psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
+    }
+    frustum_save();
+    mathutil_mtxA_push();
+    for (i = 0; i < camera_manager->view_count; i++) {
+        if ((i == 0 && (camera_manager->mode == 9 || camera_manager->mode == 10)) ||
+            (i == 3 && (s32)camera_manager->mode == 6)) {
+            sel = live_camera->cam_mtx;
+            a = &live_camera->frustum;
+        } else if (i == 1 && (s32)camera_manager->mode == 10) {
+            sel = game_camera_entries->cam_mtx;
+            a = &game_camera_entries->frustum;
+        } else {
+            sel = game_camera_entries[i].cam_mtx;
+            a = &game_camera_entries[i].frustum;
+        }
+        frustum_set(a);
+        mathutil_mtxA_from_mtx(sel);
+        if (test_sphere_in_frustum(sphere_pos, radius) != 0) {
+            ret = 1;
+            break;
+        }
+    }
+    mathutil_mtxA_pop();
+    frustum_restore();
+    return ret;
 }
 
 void camera_get_view_pos(u8 index, Vec3 *output) {

@@ -489,34 +489,69 @@ void MPVUMC_CopyMacroblock(MPVBlockOffsets *offsets, MPVPlaneSet *source, MPVPla
     if ((offsets->chroma & 0x1F) == 0) {
         s = source->planes[0] + offsets->chroma;
         d = destination->planes[0] + offsets->chroma;
-        ROW2_DCBZ(n); ROW2_DCBZ(n); ROW2_DCBZ(n); ROW2_DCBZ(n);
+        ROW2_DCBZ(n);
+        ROW2_DCBZ(n);
+        ROW2_DCBZ(n);
+        ROW2_DCBZ(n);
         s = source->planes[1] + offsets->chroma;
         d = destination->planes[1] + offsets->chroma;
-        ROW2_DCBZ(n); ROW2_DCBZ(n); ROW2_DCBZ(n); ROW2_DCBZ(n);
+        ROW2_DCBZ(n);
+        ROW2_DCBZ(n);
+        ROW2_DCBZ(n);
+        ROW2_DCBZ(n);
     } else {
         s = source->planes[0] + offsets->chroma;
         d = destination->planes[0] + offsets->chroma;
-        ROW2(n); ROW2(n); ROW2(n); ROW2(n);
+        ROW2(n);
+        ROW2(n);
+        ROW2(n);
+        ROW2(n);
         s = source->planes[1] + offsets->chroma;
         d = destination->planes[1] + offsets->chroma;
-        ROW2(n); ROW2(n); ROW2(n); ROW2(n);
+        ROW2(n);
+        ROW2(n);
+        ROW2(n);
+        ROW2(n);
     }
 
     n = destination->luma_stride / 8;
     if ((offsets->luma & 0x1F) == 0) {
         s = source->planes[2] + offsets->luma;
         d = destination->planes[2] + offsets->luma;
-        ROW16_DCBZ(n); ROW16_DCBZ(n); ROW16_DCBZ(n); ROW16_DCBZ(n);
-        ROW16_DCBZ(n); ROW16_DCBZ(n); ROW16_DCBZ(n); ROW16_DCBZ(n);
-        ROW16_DCBZ(n); ROW16_DCBZ(n); ROW16_DCBZ(n); ROW16_DCBZ(n);
-        ROW16_DCBZ(n); ROW16_DCBZ(n); ROW16_DCBZ(n); ROW16_DCBZ(n);
+        ROW16_DCBZ(n);
+        ROW16_DCBZ(n);
+        ROW16_DCBZ(n);
+        ROW16_DCBZ(n);
+        ROW16_DCBZ(n);
+        ROW16_DCBZ(n);
+        ROW16_DCBZ(n);
+        ROW16_DCBZ(n);
+        ROW16_DCBZ(n);
+        ROW16_DCBZ(n);
+        ROW16_DCBZ(n);
+        ROW16_DCBZ(n);
+        ROW16_DCBZ(n);
+        ROW16_DCBZ(n);
+        ROW16_DCBZ(n);
+        ROW16_DCBZ(n);
     } else {
         s = source->planes[2] + offsets->luma;
         d = destination->planes[2] + offsets->luma;
-        ROW16(n); ROW16(n); ROW16(n); ROW16(n);
-        ROW16(n); ROW16(n); ROW16(n); ROW16(n);
-        ROW16(n); ROW16(n); ROW16(n); ROW16(n);
-        ROW16(n); ROW16(n); ROW16(n); ROW16(n);
+        ROW16(n);
+        ROW16(n);
+        ROW16(n);
+        ROW16(n);
+        ROW16(n);
+        ROW16(n);
+        ROW16(n);
+        ROW16(n);
+        ROW16(n);
+        ROW16(n);
+        ROW16(n);
+        ROW16(n);
+        ROW16(n);
+        ROW16(n);
+        ROW16(n);
+        ROW16(n);
     }
 }
-

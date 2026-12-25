@@ -1445,28 +1445,35 @@ static inline void emb_paste_set_state(PasteState *q, u32 state) {
  emb_paste_state.answer_yes = 0;
 }
 void emb_paste_update_remove_confirm(void) {
- if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, 0) || PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, 0)) {
-  if ((s32)emb_paste_state.answer_yes == 0) sound_se_play(0xA9010000);
-  emb_paste_state.answer_yes = 1;
- }
- if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, 1) || PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, 1)) {
-  if ((s32)emb_paste_state.answer_yes == 1) sound_se_play(0xA9010000);
-  emb_paste_state.answer_yes = 0;
- }
- if (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, 9) || (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, 8) && (s32)emb_paste_state.answer_yes == 0)) {
-  if (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, 8))
-   sound_se_play(0xA9010100);
-  else sound_se_play(0xA9010200);
-  emb_paste_state.answer_yes = 0;
-  emb_paste_state.state = 0x40000000;
- }
- if (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, 8) && (s32)emb_paste_state.answer_yes != 0) {
-  sound_se_play(0xA9010100);
-  if (emb_paste_record.emblems[emb_paste_state.emblem_index].flags & 0x80000000) emb_paste_state.changed[emb_paste_state.emblem_index] = 1;
-  mem_util_set(&emb_paste_record.emblems[emb_paste_state.emblem_index], 0, sizeof(MachineEmblem));
-  mem_util_set(&emb_paste_work_record.emblems[emb_paste_state.emblem_index], 0, sizeof(MachineEmblem));
-  emb_paste_set_state(&emb_paste_state, 0x40000000);
- }
+    if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, 0) ||
+        PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, 0)) {
+        if ((s32)emb_paste_state.answer_yes == 0)
+            sound_se_play(0xA9010000);
+        emb_paste_state.answer_yes = 1;
+    }
+    if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, 1) ||
+        PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, 1)) {
+        if ((s32)emb_paste_state.answer_yes == 1)
+            sound_se_play(0xA9010000);
+        emb_paste_state.answer_yes = 0;
+    }
+    if (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, 9) ||
+        (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, 8) && (s32)emb_paste_state.answer_yes == 0)) {
+        if (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, 8))
+            sound_se_play(0xA9010100);
+        else
+            sound_se_play(0xA9010200);
+        emb_paste_state.answer_yes = 0;
+        emb_paste_state.state = 0x40000000;
+    }
+    if (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, 8) && (s32)emb_paste_state.answer_yes != 0) {
+        sound_se_play(0xA9010100);
+        if (emb_paste_record.emblems[emb_paste_state.emblem_index].flags & 0x80000000)
+            emb_paste_state.changed[emb_paste_state.emblem_index] = 1;
+        mem_util_set(&emb_paste_record.emblems[emb_paste_state.emblem_index], 0, sizeof(MachineEmblem));
+        mem_util_set(&emb_paste_work_record.emblems[emb_paste_state.emblem_index], 0, sizeof(MachineEmblem));
+        emb_paste_set_state(&emb_paste_state, 0x40000000);
+    }
 }
 
 #define PAD pad_buttons[emb_paste_state.port]

@@ -1160,77 +1160,80 @@ void ghost_start_list_load(void) {
 }
 
 s32 ghost_update_list_load(void) {
-	s32 j;
-	s32 count;
-	GhostHeader swap_slot;
-	void* tmpbuf;
-	s32 i;
+    s32 j;
+    s32 count;
+    GhostHeader swap_slot;
+    void *tmpbuf;
+    s32 i;
 
-	if (memcard_get_busy_slots() != 0) {
-		return 1;
-	}
+    if (memcard_get_busy_slots() != 0) {
+        return 1;
+    }
 
-	if (ghost_list_load_pending == 0) {
-		return 0;
-	}
+    if (ghost_list_load_pending == 0) {
+        return 0;
+    }
 
-	if (memcard_has_succeeded() == 0) {
-		OSReport("result_code: %d\n", memcard_get_result());
-		ghost_list_load_pending = 0;
-		return 1;
-	}
+    if (memcard_has_succeeded() == 0) {
+        OSReport("result_code: %d\n", memcard_get_result());
+        ghost_list_load_pending = 0;
+        return 1;
+    }
 
-	for (i = 0; i < 127; i++) {
-		if (memcard_files[0][i].size != 0 && memcard_files[0][i].info != 0) {
-			void* src = memcard_files[0][i].info;
-			void* buf;
+    for (i = 0; i < 127; i++) {
+        if (memcard_files[0][i].size != 0 && memcard_files[0][i].info != 0) {
+            void *src = memcard_files[0][i].info;
+            void *buf;
 
-			mem_util_copy(&ghost_list[i], src, sizeof(GhostHeader));
+            mem_util_copy(&ghost_list[i], src, sizeof(GhostHeader));
 
-			if (ghost_list_frames[i] != 0) {
-				alloc_free_to_heap(__OSCurrHeap, ghost_list_frames[i], "ghost.c", GHOST_LINE(0x67c));
-			}
+            if (ghost_list_frames[i] != 0) {
+                alloc_free_to_heap(__OSCurrHeap, ghost_list_frames[i], "ghost.c", GHOST_LINE(0x67c));
+            }
 
-			buf = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostFrame) * GHOST_MAX_FRAMES, "ghost.c", GHOST_LINE(0x67e));
-			mem_util_copy(buf, (u8*)src + 0x28, sizeof(GhostFrame) * GHOST_MAX_FRAMES);
-			alloc_free_to_heap(__OSCurrHeap, memcard_files[0][i].info, "ghost.c", GHOST_LINE(0x682));
-			memcard_files[0][i].info = 0;
+            buf = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostFrame) * GHOST_MAX_FRAMES, "ghost.c",
+                                         GHOST_LINE(0x67e));
+            mem_util_copy(buf, (u8 *)src + 0x28, sizeof(GhostFrame) * GHOST_MAX_FRAMES);
+            alloc_free_to_heap(__OSCurrHeap, memcard_files[0][i].info, "ghost.c", GHOST_LINE(0x682));
+            memcard_files[0][i].info = 0;
 
-			ghost_list_frames[i] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostFrame) * GHOST_MAX_FRAMES, "ghost.c", GHOST_LINE(0x685));
-			mem_util_copy(ghost_list_frames[i], buf, sizeof(GhostFrame) * GHOST_MAX_FRAMES);
-			alloc_free_to_heap(__OSCurrHeap, buf, "ghost.c", GHOST_LINE(0x689));
-		} else {
-			mem_util_set(&ghost_list[i], 0, sizeof(GhostHeader));
-			ghost_list_frames[i] = 0;
-		}
-	}
+            ghost_list_frames[i] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostFrame) * GHOST_MAX_FRAMES,
+                                                          "ghost.c", GHOST_LINE(0x685));
+            mem_util_copy(ghost_list_frames[i], buf, sizeof(GhostFrame) * GHOST_MAX_FRAMES);
+            alloc_free_to_heap(__OSCurrHeap, buf, "ghost.c", GHOST_LINE(0x689));
+        } else {
+            mem_util_set(&ghost_list[i], 0, sizeof(GhostHeader));
+            ghost_list_frames[i] = 0;
+        }
+    }
 
-	count = 0;
-	for (i = 0; i < 127; i++) {
-		if (ghost_list_frames[i] != 0) {
-			count++;
-		}
-	}
+    count = 0;
+    for (i = 0; i < 127; i++) {
+        if (ghost_list_frames[i] != 0) {
+            count++;
+        }
+    }
 
-	for (i = 0; i < count - 1; i++) {
-		for (j = i; j < count; j++) {
-			if (((ghost_list[i].total_time.ms) + ((ghost_list[i].total_time.sec * 1000) + (ghost_list[i].total_time.min * 60000))) >
-				(((ghost_list[j].total_time.sec * 1000) + (60000 * ghost_list[j].total_time.min)) + (ghost_list[j].total_time.ms))) {
-				swap_slot = ghost_list[i];
-				ghost_list[i] = ghost_list[j];
-				ghost_list[j] = swap_slot;
+    for (i = 0; i < count - 1; i++) {
+        for (j = i; j < count; j++) {
+            if (((ghost_list[i].total_time.ms) +
+                 ((ghost_list[i].total_time.sec * 1000) + (ghost_list[i].total_time.min * 60000))) >
+                (((ghost_list[j].total_time.sec * 1000) + (60000 * ghost_list[j].total_time.min)) +
+                 (ghost_list[j].total_time.ms))) {
+                swap_slot = ghost_list[i];
+                ghost_list[i] = ghost_list[j];
+                ghost_list[j] = swap_slot;
 
-				tmpbuf = ghost_list_frames[i];
-				ghost_list_frames[i] = ghost_list_frames[j];
-				ghost_list_frames[j] = tmpbuf;
-			}
-		}
-	}
+                tmpbuf = ghost_list_frames[i];
+                ghost_list_frames[i] = ghost_list_frames[j];
+                ghost_list_frames[j] = tmpbuf;
+            }
+        }
+    }
 
-	ghost_list_load_pending = 0;
-	return 1;
+    ghost_list_load_pending = 0;
+    return 1;
 }
-
 
 int ghost_count_for_course(void) {
     int result;

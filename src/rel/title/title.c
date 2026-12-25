@@ -5057,7 +5057,7 @@ static void draw_line(char *text, f32 y) {
 
 /* "Yes" and "No" side by side; the cursor's one is lit. */
 static void draw_yes_no(u8 *no, f32 z) {
-    GXColor blend = color_pulse((GXColor){ 0xA0, 0x50, 0x50, 0x00 }, (GXColor){ 0xA0, 0xA0, 0xA0, 0x00 }, 1.0f);
+    GXColor blend = color_pulse((GXColor){0xA0, 0x50, 0x50, 0x00}, (GXColor){0xA0, 0xA0, 0xA0, 0x00}, 1.0f);
     font_reset();
     font_set_scale(0.75f, 0.75f);
     font_set_z(z);
@@ -5066,23 +5066,23 @@ static void draw_yes_no(u8 *no, f32 z) {
     font_set_align(10);
     if (*no == 0) {
         font_begin_highlight_bounds();
-        font_set_color((GXColor){ 0xFF, 0xFF, 0xFF, 0x00 });
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("%s", title_memcard_text[TITLE_TEXT_YES][main_language]);
         font_draw_highlight(blend, z, 10.0f);
     } else {
-        font_set_color((GXColor){ 0x70, 0x70, 0x70, 0x00 });
-        font_set_add_color((GXColor){ 0x00, 0x00, 0x00, 0x00 });
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
         font_printf("%s", title_memcard_text[TITLE_TEXT_YES][main_language]);
     }
     font_set_pos(352.0f, 320.0f);
     font_set_align(8);
     if (*no == 0) {
-        font_set_color((GXColor){ 0x70, 0x70, 0x70, 0x00 });
-        font_set_add_color((GXColor){ 0x00, 0x00, 0x00, 0x00 });
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
         font_printf("%s", title_memcard_text[TITLE_TEXT_NO][main_language]);
     } else {
         font_begin_highlight_bounds();
-        font_set_color((GXColor){ 0xFF, 0xFF, 0xFF, 0x00 });
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("%s", title_memcard_text[TITLE_TEXT_NO][main_language]);
         font_draw_highlight(blend, z, 10.0f);
     }
@@ -5139,7 +5139,7 @@ static void draw_line(char *text, f32 y) {
 
 /* "Yes" and "No" side by side at height y; the cursor's one is lit. */
 void title_draw_yes_no_at(s32 y, u8 *no, f32 z) {
-    GXColor blend = color_pulse((GXColor){ 0xA0, 0x50, 0x50, 0x00 }, (GXColor){ 0xA0, 0xA0, 0xA0, 0x00 }, 1.0f);
+    GXColor blend = color_pulse((GXColor){0xA0, 0x50, 0x50, 0x00}, (GXColor){0xA0, 0xA0, 0xA0, 0x00}, 1.0f);
     font_reset();
     font_set_scale(0.75f, 0.75f);
     font_set_z(z);
@@ -5153,23 +5153,23 @@ void title_draw_yes_no_at(s32 y, u8 *no, f32 z) {
     font_set_align(10);
     if (*no == 0) {
         font_begin_highlight_bounds();
-        font_set_color((GXColor){ 0xFF, 0xFF, 0xFF, 0x00 });
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("%s", title_memcard_text[TITLE_TEXT_YES][main_language]);
         font_draw_highlight(blend, z, 10.0f);
     } else {
-        font_set_color((GXColor){ 0x70, 0x70, 0x70, 0x00 });
-        font_set_add_color((GXColor){ 0x00, 0x00, 0x00, 0x00 });
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
         font_printf("%s", title_memcard_text[TITLE_TEXT_YES][main_language]);
     }
     font_set_pos(352.0f, y);
     font_set_align(8);
     if (*no == 0) {
-        font_set_color((GXColor){ 0x70, 0x70, 0x70, 0x00 });
-        font_set_add_color((GXColor){ 0x00, 0x00, 0x00, 0x00 });
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
         font_printf("%s", title_memcard_text[TITLE_TEXT_NO][main_language]);
     } else {
         font_begin_highlight_bounds();
-        font_set_color((GXColor){ 0xFF, 0xFF, 0xFF, 0x00 });
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("%s", title_memcard_text[TITLE_TEXT_NO][main_language]);
         font_draw_highlight(blend, z, 10.0f);
     }
@@ -5177,7 +5177,7 @@ void title_draw_yes_no_at(s32 y, u8 *no, f32 z) {
 
 /* The same for a question on the normal window. */
 void title_draw_yes_no(u8 *no, f32 z) {
-    GXColor blend = color_pulse((GXColor){ 0xA0, 0x50, 0x50, 0x00 }, (GXColor){ 0xA0, 0xA0, 0xA0, 0x00 }, 1.0f);
+    GXColor blend = color_pulse((GXColor){0xA0, 0x50, 0x50, 0x00}, (GXColor){0xA0, 0xA0, 0xA0, 0x00}, 1.0f);
     font_reset();
     font_set_scale(0.75f, 0.75f);
     font_set_z(z);
@@ -5191,23 +5191,23 @@ void title_draw_yes_no(u8 *no, f32 z) {
     font_set_align(10);
     if (*no == 0) {
         font_begin_highlight_bounds();
-        font_set_color((GXColor){ 0xFF, 0xFF, 0xFF, 0x00 });
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("%s", title_memcard_text[TITLE_TEXT_YES][main_language]);
         font_draw_highlight(blend, z, 10.0f);
     } else {
-        font_set_color((GXColor){ 0x70, 0x70, 0x70, 0x00 });
-        font_set_add_color((GXColor){ 0x00, 0x00, 0x00, 0x00 });
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
         font_printf("%s", title_memcard_text[TITLE_TEXT_YES][main_language]);
     }
     font_set_pos(352.0f, 320.0f);
     font_set_align(8);
     if (*no == 0) {
-        font_set_color((GXColor){ 0x70, 0x70, 0x70, 0x00 });
-        font_set_add_color((GXColor){ 0x00, 0x00, 0x00, 0x00 });
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
         font_printf("%s", title_memcard_text[TITLE_TEXT_NO][main_language]);
     } else {
         font_begin_highlight_bounds();
-        font_set_color((GXColor){ 0xFF, 0xFF, 0xFF, 0x00 });
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_printf("%s", title_memcard_text[TITLE_TEXT_NO][main_language]);
         font_draw_highlight(blend, z, 10.0f);
     }

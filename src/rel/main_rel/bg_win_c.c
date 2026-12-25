@@ -989,88 +989,100 @@ void game_result_draw_time_gap(GameResultView *player) {
 }
 
 void game_result_draw_view_messages(s32 view) {
- s32 show_others = 1;
- GameResultView *player;
- s32 index;
- u32 view_index;
- f32 width_scale,height_scale,scale_y,boost_width_scale,boost_height_scale,small_scale,scale_x;
- f32 row_blend;
- u8 extension_time,boost_time,lap_time_timer;
- s32 brightness,boost_brightness;
- f32 extension_sin,extension_cos,boost_sin;
- FontDrawPacket extension_packet;
- FontDrawPacket boost_packet;
- index = view;
- player = &game_result_views[index];
- font_reset();
- font_enable_shadow();
- font_set_align(9);
- view_index = index;
- if (hud_flags[view_index] & 4) {
- if (player->time_extension_timer != 0) {
- if (player->time_extension_timer == 255) {
- if (game_is_sound_enabled()) { sound_se_play(0xA9061A00); sound_se_play(0xA9092800); }
- player->time_extension_timer = 120;
- }
- game_result_init_banner(&extension_packet, index, BG_WIN_IMAGE(0x9431), 0.01f);
- width_scale = camera_get_view_count() == 1 ? 1.0f : 0.8f;
- extension_packet.scale_x *= width_scale;
- height_scale = camera_get_view_count() == 1 ? 1.0f : 0.8f;
- extension_time = player->time_extension_timer;
- scale_y = extension_packet.scale_y * height_scale;
- extension_packet.scale_y = scale_y;
- if (extension_time > 90) {
- extension_sin = mathutil_sin((s16)((120-extension_time)*1092));
- extension_cos = mathutil_sqrt(1.0f - (f32)(extension_sin*extension_sin));
- extension_packet.scale_y *= extension_cos;
- brightness = 255.0f * extension_sin;
- extension_packet.color_add.b = brightness; extension_packet.color_add.g = brightness; extension_packet.color_add.r = brightness;
- } else if (extension_time < 8) {
- game_result_open_banner(&extension_packet, extension_time);
- }
- SprToBuf(&extension_packet);
- show_others=0;
- }
- if (show_others) {
- if (player->final_lap_timer) { game_result_draw_final_lap(player,index); }
- else if (player->boost_timer) {
- if (player->boost_timer==255) {
- if (game_is_sound_enabled()) sound_se_play(0xA9061600);
- player->boost_timer=120;
- }
- game_result_init_banner(&boost_packet, index, 0x940B, 0.001f);
- boost_width_scale = camera_get_view_count()==1 ? 1.0f : 0.8f;
- boost_packet.scale_x *= 0.9f*boost_width_scale;
- boost_height_scale = camera_get_view_count()==1 ? 1.0f : 0.8f;
- boost_packet.scale_y *= 0.9f*boost_height_scale;
- if (camera_get_view_count()>1) {
- small_scale = 0.8f;
- scale_x = boost_packet.scale_x*small_scale;
- boost_packet.scale_x = scale_x;
- boost_packet.scale_y *= small_scale;
- }
- boost_time = player->boost_timer;
- if (boost_time>90) {
- boost_sin = mathutil_sin((s16)((120-boost_time)*1092));
- boost_brightness = 255.0f*boost_sin;
- boost_packet.color_add.b=boost_brightness; boost_packet.color_add.g=boost_brightness; boost_packet.color_add.r=boost_brightness;
- } else if (boost_time<8) {
- game_result_open_banner(&boost_packet, boost_time);
- }
- SprToBuf(&boost_packet);
- }
- }
- }
- lap_time_timer=player->lap_time_timer;
- if (lap_time_timer && (hud_flags[view_index]&0x1000000)) {
- game_result_draw_lap_time(player);
- }
- if (player->time_gap_timer && (hud_flags[view_index]&0x400000)) game_result_draw_time_gap(player);
- else player->flags &= ~0x18;
- row_blend=player->lap_time_timer/15.0f;
- if (row_blend>1.0f) row_blend=1.0f;
- player->lap_list_rows = player->laps_done-row_blend;
- font_set_viewport_relative(0);
+    s32 show_others = 1;
+    GameResultView *player;
+    s32 index;
+    u32 view_index;
+    f32 width_scale, height_scale, scale_y, boost_width_scale, boost_height_scale, small_scale, scale_x;
+    f32 row_blend;
+    u8 extension_time, boost_time, lap_time_timer;
+    s32 brightness, boost_brightness;
+    f32 extension_sin, extension_cos, boost_sin;
+    FontDrawPacket extension_packet;
+    FontDrawPacket boost_packet;
+    index = view;
+    player = &game_result_views[index];
+    font_reset();
+    font_enable_shadow();
+    font_set_align(9);
+    view_index = index;
+    if (hud_flags[view_index] & 4) {
+        if (player->time_extension_timer != 0) {
+            if (player->time_extension_timer == 255) {
+                if (game_is_sound_enabled()) {
+                    sound_se_play(0xA9061A00);
+                    sound_se_play(0xA9092800);
+                }
+                player->time_extension_timer = 120;
+            }
+            game_result_init_banner(&extension_packet, index, BG_WIN_IMAGE(0x9431), 0.01f);
+            width_scale = camera_get_view_count() == 1 ? 1.0f : 0.8f;
+            extension_packet.scale_x *= width_scale;
+            height_scale = camera_get_view_count() == 1 ? 1.0f : 0.8f;
+            extension_time = player->time_extension_timer;
+            scale_y = extension_packet.scale_y * height_scale;
+            extension_packet.scale_y = scale_y;
+            if (extension_time > 90) {
+                extension_sin = mathutil_sin((s16)((120 - extension_time) * 1092));
+                extension_cos = mathutil_sqrt(1.0f - (f32)(extension_sin * extension_sin));
+                extension_packet.scale_y *= extension_cos;
+                brightness = 255.0f * extension_sin;
+                extension_packet.color_add.b = brightness;
+                extension_packet.color_add.g = brightness;
+                extension_packet.color_add.r = brightness;
+            } else if (extension_time < 8) {
+                game_result_open_banner(&extension_packet, extension_time);
+            }
+            SprToBuf(&extension_packet);
+            show_others = 0;
+        }
+        if (show_others) {
+            if (player->final_lap_timer) {
+                game_result_draw_final_lap(player, index);
+            } else if (player->boost_timer) {
+                if (player->boost_timer == 255) {
+                    if (game_is_sound_enabled())
+                        sound_se_play(0xA9061600);
+                    player->boost_timer = 120;
+                }
+                game_result_init_banner(&boost_packet, index, 0x940B, 0.001f);
+                boost_width_scale = camera_get_view_count() == 1 ? 1.0f : 0.8f;
+                boost_packet.scale_x *= 0.9f * boost_width_scale;
+                boost_height_scale = camera_get_view_count() == 1 ? 1.0f : 0.8f;
+                boost_packet.scale_y *= 0.9f * boost_height_scale;
+                if (camera_get_view_count() > 1) {
+                    small_scale = 0.8f;
+                    scale_x = boost_packet.scale_x * small_scale;
+                    boost_packet.scale_x = scale_x;
+                    boost_packet.scale_y *= small_scale;
+                }
+                boost_time = player->boost_timer;
+                if (boost_time > 90) {
+                    boost_sin = mathutil_sin((s16)((120 - boost_time) * 1092));
+                    boost_brightness = 255.0f * boost_sin;
+                    boost_packet.color_add.b = boost_brightness;
+                    boost_packet.color_add.g = boost_brightness;
+                    boost_packet.color_add.r = boost_brightness;
+                } else if (boost_time < 8) {
+                    game_result_open_banner(&boost_packet, boost_time);
+                }
+                SprToBuf(&boost_packet);
+            }
+        }
+    }
+    lap_time_timer = player->lap_time_timer;
+    if (lap_time_timer && (hud_flags[view_index] & 0x1000000)) {
+        game_result_draw_lap_time(player);
+    }
+    if (player->time_gap_timer && (hud_flags[view_index] & 0x400000))
+        game_result_draw_time_gap(player);
+    else
+        player->flags &= ~0x18;
+    row_blend = player->lap_time_timer / 15.0f;
+    if (row_blend > 1.0f)
+        row_blend = 1.0f;
+    player->lap_list_rows = player->laps_done - row_blend;
+    font_set_viewport_relative(0);
 }
 
 GameResultView *game_result_get_player_ptr(s32 index) {

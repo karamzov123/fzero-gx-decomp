@@ -426,98 +426,112 @@ void CheckDisp(void *context) {
     }
 }
 
-
-
 void check_draw_overhead_tags(void) {
- s32 i;
+    s32 i;
 #if VERSION == VERSION_JPN
- u32 rank_tag_models[3] = {0x2F, 0x30, 0x31};
- u32 port_tag_models[4] = {0x33, 0x34, 0x35, 0x36};
+    u32 rank_tag_models[3] = {0x2F, 0x30, 0x31};
+    u32 port_tag_models[4] = {0x33, 0x34, 0x35, 0x36};
 #else
- u32 rank_tag_models[3] = {1, 2, 5};
- u32 port_tag_models[4] = {0, 3, 4, 6};
+    u32 rank_tag_models[3] = {1, 2, 5};
+    u32 port_tag_models[4] = {0, 3, 4, 6};
 #endif
- static const char staff_ghost[] = "Staff\nGhost";
- struct Vec3 ground_normal;
- struct Vec3 ghost_up;
- struct Vec3 up;
- u8 player_name[0x18];
- RaceState race;
- u8 *progress;
- s32 rival_car;
- s32 mode = 1;
- CarBody *o;
- f32 val;
- s32 idx;
- u8 is_rival;
- u32 j;
- u8 *label;
- if (mode_current != MD_GAME && mode_current != MD_STORY) return;
- if (game_get_submode() != SMD_GAME_RACE) {
- switch (game_get_submode()) {
- case SMD_GAME_RACE_START: break;
- default: return;
- }
- }
- {
- if (replay_is_playing() != 0) return;
- game_get_race_state(&race);
- val=get_perspective_tan();
- rival_car=game_get_rival_car_index();
- if (mode_current == MD_STORY) mode=story_progress.show_rank_tags;
- for(i=0;i<race.racer_count;i++) {
- o=car_get_body(i);
- if(o->flags & 0x8000880) continue;
- progress=(u8 *)o->progress;
- if(o->camera_slot != -1 && camera_get_current_view() == o->camera_slot) continue;
- idx=check_get_car_with_port(i);
- is_rival=(i==rival_car);
- if(mode==0 || progress[0x115]>=3) {
- if(idx==-1 && !is_rival) continue;
- }
- if(o->flags & 0x10000) continue;
- car_get_ground_normal(i,&ground_normal);
- if(idx!=-1) {
- if((0[check_show_tag_text]) != 0) {
- if(link_get_player_name(idx,player_name)!=0) {
- check_draw_marker_tag(o->mtx,&ground_normal,player_name,0,0,is_rival,0,val);
- continue;
- }
- }
- check_draw_marker_tag(o->mtx,&ground_normal,0,effect_models->entries[port_tag_models[idx]].model,0,is_rival,0,val);
- continue;
- }
- if(mode!=0) {
- u8 lvl=progress[0x115];
- if(lvl<3) {
- check_draw_marker_tag(o->mtx,&ground_normal,0,effect_models->entries[rank_tag_models[lvl]].model,0,is_rival,0,val);
- continue;
- }
- }
- if(!is_rival) continue;
- check_draw_marker_tag(o->mtx,&ground_normal,0,0,0,is_rival,0,val);
- }
- if(ghost_is_shown()!=0) {
- if(mode_current==MD_STORY && story_progress.rival_car==-2) {
- ghost_up.x=0.0f; ghost_up.y=1.0f; ghost_up.z=0.0f;
- check_draw_marker_tag(ghost_draw_mtxs,&ghost_up,0,0,1,1,0,val);
- return;
- }
- }
- if(ghost_is_shown()!=0) {
- up.x=0.0f; up.y=1.0f; up.z=0.0f;
- if(fade_is_active()==0) {
- for(j=0;j<ghost_get_count();j++) {
- label=ghost_get_label(j);
- if(main_language!=LANGUAGE_JAPANESE && strstr((char *)label,"\x8A\x4A\x94\xAD\x8E\xD2")!=0) label=(u8 *)staff_ghost;
- check_draw_marker_tag(&ghost_draw_mtxs[j],&up,label,0,1,0,0,val);
- }
- }
- }
- }
- return;
+    static const char staff_ghost[] = "Staff\nGhost";
+    struct Vec3 ground_normal;
+    struct Vec3 ghost_up;
+    struct Vec3 up;
+    u8 player_name[0x18];
+    RaceState race;
+    u8 *progress;
+    s32 rival_car;
+    s32 mode = 1;
+    CarBody *o;
+    f32 val;
+    s32 idx;
+    u8 is_rival;
+    u32 j;
+    u8 *label;
+    if (mode_current != MD_GAME && mode_current != MD_STORY)
+        return;
+    if (game_get_submode() != SMD_GAME_RACE) {
+        switch (game_get_submode()) {
+        case SMD_GAME_RACE_START:
+            break;
+        default:
+            return;
+        }
+    }
+    {
+        if (replay_is_playing() != 0)
+            return;
+        game_get_race_state(&race);
+        val = get_perspective_tan();
+        rival_car = game_get_rival_car_index();
+        if (mode_current == MD_STORY)
+            mode = story_progress.show_rank_tags;
+        for (i = 0; i < race.racer_count; i++) {
+            o = car_get_body(i);
+            if (o->flags & 0x8000880)
+                continue;
+            progress = (u8 *)o->progress;
+            if (o->camera_slot != -1 && camera_get_current_view() == o->camera_slot)
+                continue;
+            idx = check_get_car_with_port(i);
+            is_rival = (i == rival_car);
+            if (mode == 0 || progress[0x115] >= 3) {
+                if (idx == -1 && !is_rival)
+                    continue;
+            }
+            if (o->flags & 0x10000)
+                continue;
+            car_get_ground_normal(i, &ground_normal);
+            if (idx != -1) {
+                if ((0 [check_show_tag_text]) != 0) {
+                    if (link_get_player_name(idx, player_name) != 0) {
+                        check_draw_marker_tag(o->mtx, &ground_normal, player_name, 0, 0, is_rival, 0, val);
+                        continue;
+                    }
+                }
+                check_draw_marker_tag(o->mtx, &ground_normal, 0, effect_models->entries[port_tag_models[idx]].model, 0,
+                                      is_rival, 0, val);
+                continue;
+            }
+            if (mode != 0) {
+                u8 lvl = progress[0x115];
+                if (lvl < 3) {
+                    check_draw_marker_tag(o->mtx, &ground_normal, 0, effect_models->entries[rank_tag_models[lvl]].model,
+                                          0, is_rival, 0, val);
+                    continue;
+                }
+            }
+            if (!is_rival)
+                continue;
+            check_draw_marker_tag(o->mtx, &ground_normal, 0, 0, 0, is_rival, 0, val);
+        }
+        if (ghost_is_shown() != 0) {
+            if (mode_current == MD_STORY && story_progress.rival_car == -2) {
+                ghost_up.x = 0.0f;
+                ghost_up.y = 1.0f;
+                ghost_up.z = 0.0f;
+                check_draw_marker_tag(ghost_draw_mtxs, &ghost_up, 0, 0, 1, 1, 0, val);
+                return;
+            }
+        }
+        if (ghost_is_shown() != 0) {
+            up.x = 0.0f;
+            up.y = 1.0f;
+            up.z = 0.0f;
+            if (fade_is_active() == 0) {
+                for (j = 0; j < ghost_get_count(); j++) {
+                    label = ghost_get_label(j);
+                    if (main_language != LANGUAGE_JAPANESE && strstr((char *)label, "\x8A\x4A\x94\xAD\x8E\xD2") != 0)
+                        label = (u8 *)staff_ghost;
+                    check_draw_marker_tag(&ghost_draw_mtxs[j], &up, label, 0, 1, 0, 0, val);
+                }
+            }
+        }
+    }
+    return;
 }
-
 
 void check_draw_marker_tag(void *mtx, struct Vec3 *normal, u8 *text, void *model,
                  u8 is_view_space, u8 is_rival, u8 is_low, f32 persp_tan) {

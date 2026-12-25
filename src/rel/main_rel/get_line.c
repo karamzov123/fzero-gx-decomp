@@ -112,63 +112,74 @@ void get_line_clear(void) {
 
 #define SAMPLE(i) (*(s8 *)(get_line_samples + (i) + (get_line_current_line << 9)))
 #define SAMPLE_AT(i) (*(s8 *)(get_line_samples + ((i) + (get_line_current_line << 9))))
-u32 get_line_sample_point(ColiState *state,u32 sample_index,Vec3 *out_pos,Vec3 *out_up,f32 *out_half_height) {
- f32 ratio,sect_ratio;
- s32 record_count,probe_index;
- ColiProbe *probe;
- f32 road_width;
- f32 pos,sign,width,half;
- f32 (*m)[4]=(void*)LC_BASE;
- u32 sect;
- sect=coli_find_sect_at_distance(&sect_ratio, sample_index*enemy_ctrl_line_step, 0);
- coli_calc_road_frames(sect_ratio, sect, 0);
- record_count=state->branch_record_count;
- if(record_count==1) probe_index=0;
- else probe_index=get_line_current_line%(record_count-1)+1;
- probe=&state->probes[probe_index];
- road_width=coli_get_road_width(probe,&ratio);
- if(SAMPLE_AT(sample_index)==-128) {
-  while(sample_index!=0 && SAMPLE_AT(sample_index)==-128) --sample_index;
- }
- if(0.0==ratio) {
-  mathutil_mtxA_set_3x3(probe->mtx);
-  mathutil_mtxA_set_translate(&probe->floor_pos);
- } else mathutil_mtxA_from_mtx(probe->mtx);
- if(probe->m_search&1) ratio=-ratio;
- if(probe->m_search&0x02200000) {
-  mathutil_mtxA_translate_x(road_width*(SAMPLE(sample_index)/256.0));
-  half=0.0f;
- } else if(probe->m_search&0x01800000) {
-  if(1.0!=ratio) mathutil_mtxA_scale_xyz(1.0f,ratio,1.0f);
-  mathutil_mtxA_rotate_z(32768.0*(probe->hcylin*(SAMPLE(sample_index)/128.0)));
-  mathutil_mtxA_translate_y(0.5*-probe->road_flat_width);
-  half=0.5*probe->road_flat_width;
- } else {
-  width=0.5*(probe->capsule_flat_width/road_width);
-  pos=SAMPLE(sample_index)/256.0;
-  sign=pos>0.0f?1.0:-1.0;
-  if(1.0!=ratio) mathutil_mtxA_scale_xyz(1.0f,ratio,1.0f);
-  if(PPC_FABS(pos)<width) {
-   mathutil_mtxA_translate_xyz(pos*road_width,(0.5*-probe->capsule_diameter),0.0f);
-  } else if(PPC_FABS(pos)>0.5-width) {
-   mathutil_mtxA_translate_xyz((road_width*(0.5*sign-pos)),(0.5*probe->capsule_diameter),0.0f);
-  } else {
-   pos=(pos-sign*width)/(0.5-2.0*width);
-   mathutil_mtxA_translate_x(0.5*(sign*probe->capsule_flat_width));
-   mathutil_mtxA_rotate_z(32768.0f*pos);
-   mathutil_mtxA_translate_y(0.5*-probe->capsule_diameter);
-  }
-  half=0.5*probe->capsule_diameter;
- }
- if(out_half_height) *out_half_height=half;
- if(out_up) {
-  if((probe->m_search&0x01400000) || ((probe->m_search&0x00800001)==0x00800001 && PPC_FABS(ratio)>0.5)) {
-   if(probe->m_search&1) mathutil_mtxA_y_axis_scaled(out_up,-1.0f);
-   else mathutil_mtxA_y_axis_scaled(out_up,1.0f);
-  } else *out_up=probe->up;
- }
- psvec_set(out_pos,m[2][3],m[1][3],m[0][3]);
- return probe->m_search;
+u32 get_line_sample_point(ColiState *state, u32 sample_index, Vec3 *out_pos, Vec3 *out_up, f32 *out_half_height) {
+    f32 ratio, sect_ratio;
+    s32 record_count, probe_index;
+    ColiProbe *probe;
+    f32 road_width;
+    f32 pos, sign, width, half;
+    f32(*m)[4] = (void *)LC_BASE;
+    u32 sect;
+    sect = coli_find_sect_at_distance(&sect_ratio, sample_index * enemy_ctrl_line_step, 0);
+    coli_calc_road_frames(sect_ratio, sect, 0);
+    record_count = state->branch_record_count;
+    if (record_count == 1)
+        probe_index = 0;
+    else
+        probe_index = get_line_current_line % (record_count - 1) + 1;
+    probe = &state->probes[probe_index];
+    road_width = coli_get_road_width(probe, &ratio);
+    if (SAMPLE_AT(sample_index) == -128) {
+        while (sample_index != 0 && SAMPLE_AT(sample_index) == -128)
+            --sample_index;
+    }
+    if (0.0 == ratio) {
+        mathutil_mtxA_set_3x3(probe->mtx);
+        mathutil_mtxA_set_translate(&probe->floor_pos);
+    } else
+        mathutil_mtxA_from_mtx(probe->mtx);
+    if (probe->m_search & 1)
+        ratio = -ratio;
+    if (probe->m_search & 0x02200000) {
+        mathutil_mtxA_translate_x(road_width * (SAMPLE(sample_index) / 256.0));
+        half = 0.0f;
+    } else if (probe->m_search & 0x01800000) {
+        if (1.0 != ratio)
+            mathutil_mtxA_scale_xyz(1.0f, ratio, 1.0f);
+        mathutil_mtxA_rotate_z(32768.0 * (probe->hcylin * (SAMPLE(sample_index) / 128.0)));
+        mathutil_mtxA_translate_y(0.5 * -probe->road_flat_width);
+        half = 0.5 * probe->road_flat_width;
+    } else {
+        width = 0.5 * (probe->capsule_flat_width / road_width);
+        pos = SAMPLE(sample_index) / 256.0;
+        sign = pos > 0.0f ? 1.0 : -1.0;
+        if (1.0 != ratio)
+            mathutil_mtxA_scale_xyz(1.0f, ratio, 1.0f);
+        if (PPC_FABS(pos) < width) {
+            mathutil_mtxA_translate_xyz(pos * road_width, (0.5 * -probe->capsule_diameter), 0.0f);
+        } else if (PPC_FABS(pos) > 0.5 - width) {
+            mathutil_mtxA_translate_xyz((road_width * (0.5 * sign - pos)), (0.5 * probe->capsule_diameter), 0.0f);
+        } else {
+            pos = (pos - sign * width) / (0.5 - 2.0 * width);
+            mathutil_mtxA_translate_x(0.5 * (sign * probe->capsule_flat_width));
+            mathutil_mtxA_rotate_z(32768.0f * pos);
+            mathutil_mtxA_translate_y(0.5 * -probe->capsule_diameter);
+        }
+        half = 0.5 * probe->capsule_diameter;
+    }
+    if (out_half_height)
+        *out_half_height = half;
+    if (out_up) {
+        if ((probe->m_search & 0x01400000) || ((probe->m_search & 0x00800001) == 0x00800001 && PPC_FABS(ratio) > 0.5)) {
+            if (probe->m_search & 1)
+                mathutil_mtxA_y_axis_scaled(out_up, -1.0f);
+            else
+                mathutil_mtxA_y_axis_scaled(out_up, 1.0f);
+        } else
+            *out_up = probe->up;
+    }
+    psvec_set(out_pos, m[2][3], m[1][3], m[0][3]);
+    return probe->m_search;
 }
 
 u32 get_line_get_cur_frame(Vec3 *out_pos, Vec3 *out_up, Vec3 *out_forward, f32 *out_half_height) {

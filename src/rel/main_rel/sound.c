@@ -2129,16 +2129,19 @@ void sound_bgm_play_new(ADXTHandle *h, s32 track) {
 
 const char sound_pilot_theme_tracks[42] __attribute__((aligned(4))) = "KO^<ZUBTJN>P`M\07798=Q;:L\\SA_IYC@FHGE]DWRVX[";
 void sound_play_pilot_theme(u8 pilot) {
- SoundStreams *handles = sound_streams;
- s8 id;
- if (!handles) return;
- if (pilot >= 41) id = -1;
- else id = sound_pilot_theme_tracks[pilot];
- if (id == -1) {
-  sound_bgm_play(handles->bgm, 66);
- } else {
-  sound_bgm_play(handles->bgm, id);
- }
+    SoundStreams *handles = sound_streams;
+    s8 id;
+    if (!handles)
+        return;
+    if (pilot >= 41)
+        id = -1;
+    else
+        id = sound_pilot_theme_tracks[pilot];
+    if (id == -1) {
+        sound_bgm_play(handles->bgm, 66);
+    } else {
+        sound_bgm_play(handles->bgm, id);
+    }
 }
 
 const u16 sound_bgm_sequence_ids[42] __attribute__((aligned(8))) = {

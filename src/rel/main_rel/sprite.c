@@ -2121,20 +2121,19 @@ void sprite_draw_frame(GXColor *color, f32 a, f32 b, f32 c, f32 d, f32 e)
 /* fzgx:end sprite_draw_frame */
 
 /* fzgx:begin sprite_draw_window */
-void sprite_draw_window(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32 z)
-{
-	FontDrawPacket params = sprite_default_packet;
+void sprite_draw_window(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32 z) {
+    FontDrawPacket params = sprite_default_packet;
 
-	params.image = 2;
-	params.x = x;
-	params.y = y;
-	params.z = z;
-	if (color != NULL) {
-		params.alpha = (f64)color->a / 255.0;
-		params.color = *color;
-	}
-	params.flags = 10;
-	sprite_draw_nine_slice_margins(&params, width, height, 13.0f, 13.0f, 26.0f, 26.0f);
+    params.image = 2;
+    params.x = x;
+    params.y = y;
+    params.z = z;
+    if (color != NULL) {
+        params.alpha = (f64)color->a / 255.0;
+        params.color = *color;
+    }
+    params.flags = 10;
+    sprite_draw_nine_slice_margins(&params, width, height, 13.0f, 13.0f, 26.0f, 26.0f);
 }
 /* fzgx:end sprite_draw_window */
 
@@ -2173,37 +2172,36 @@ void sprite_draw_text_in_frame(GXColor *color, f32 x, f32 y, f32 z, f32 s, f32 t
 /* fzgx:end sprite_draw_text_in_frame */
 
 /* fzgx:begin sprite_draw_text_in_window */
-void sprite_draw_text_in_window(GXColor *color, f32 x, f32 y, f32 z, f32 padding, f32 scale, const char *name)
-{
-	f32 total;
-	f32 box_height;
+void sprite_draw_text_in_window(GXColor *color, f32 x, f32 y, f32 z, f32 padding, f32 scale, const char *name) {
+    f32 total;
+    f32 box_height;
 
-	if (z < 0.01f) {
-		z = 0.01f;
-	}
-	font_set_pos(x, y);
-	font_set_z((z - 0.0005));
-	font_set_scale(scale, scale);
-	font_set_align(9);
-	font_print(name);
-	total = padding * scale + font_get_max_width(name);
-	box_height = padding * scale + font_get_height(name);
+    if (z < 0.01f) {
+        z = 0.01f;
+    }
+    font_set_pos(x, y);
+    font_set_z((z - 0.0005));
+    font_set_scale(scale, scale);
+    font_set_align(9);
+    font_print(name);
+    total = padding * scale + font_get_max_width(name);
+    box_height = padding * scale + font_get_height(name);
 
-	{
-		FontDrawPacket rec = sprite_default_packet;
+    {
+        FontDrawPacket rec = sprite_default_packet;
 
-		rec.image = 2;
-		rec.x = x;
-		rec.y = y;
-		rec.z = z;
-		if (color != 0) {
-			rec.alpha = (color->a / 255.0);
-			rec.color = *color;
-		}
-		rec.flags = 10;
+        rec.image = 2;
+        rec.x = x;
+        rec.y = y;
+        rec.z = z;
+        if (color != 0) {
+            rec.alpha = (color->a / 255.0);
+            rec.color = *color;
+        }
+        rec.flags = 10;
 
-		sprite_draw_nine_slice_margins(&rec, total, box_height, 13.0f, 13.0f, 26.0f, 26.0f);
-	}
+        sprite_draw_nine_slice_margins(&rec, total, box_height, 13.0f, 13.0f, 26.0f, 26.0f);
+    }
 }
 /* fzgx:end sprite_draw_text_in_window */
 

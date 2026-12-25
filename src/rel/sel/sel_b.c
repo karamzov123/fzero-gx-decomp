@@ -1827,88 +1827,94 @@ void sel_disp_car_map(void) {
 
 /* fzgx:begin sel_disp_player_windows */
 void sel_disp_player_windows(void) {
- FontDrawPacket pkt;
- const FontDrawPacket *font;
- f32 y;
- f32 frame_z;
- f32 shade_alpha;
- f32 shade_z;
- s32 x;
- s16 i;
- static const GXColor black = {0x00, 0x00, 0x00, 0xFF};
- pkt = sprite_default_packet;
- pkt.image = 18;
- pkt.x = 17.0f;
- pkt.y = 338.0f;
- pkt.z = 150.0f;
- pkt.scale_x *= 75.0f;
- pkt.scale_y *= 15.0f;
- pkt.alpha = 0.7f;
- pkt.color = black;
- SprToBuf(&pkt);
- pkt = sprite_default_packet;
- pkt.image = 0x9D05;
- pkt.x = 0.0f;
- pkt.y = 317.0f;
- pkt.z = 4.0f;
- SprToBuf(&pkt);
- sel_disp_player_window_numbers();
- if (screen_is_wide()) {
- pkt = sprite_default_packet;
- pkt.image = SEL_ICON(0x9D11);
- pkt.x = -106.0f;
- pkt.y = 318.0f;
- sprite_draw_tiled( &pkt, 106.0f, 5.0f);
- pkt = sprite_default_packet;
- pkt.image = SEL_ICON(0x9D11);
- pkt.x = -106.0f;
- pkt.y = 333.0f;
- sprite_draw_tiled( &pkt, 106.0f, 5.0f);
- pkt = sprite_default_packet;
- pkt.image = SEL_ICON(0x9D11);
- pkt.x = 640.0f;
- pkt.y = 318.0f;
- sprite_draw_tiled( &pkt, 106.0f, 5.0f);
- pkt = sprite_default_packet;
- pkt.image = SEL_ICON(0x9D11);
- pkt.x = 640.0f;
- pkt.y = 333.0f;
- sprite_draw_tiled( &pkt, 106.0f, 5.0f);
- pkt = sprite_default_packet;
- pkt.image = 0x9D12;
- pkt.x = -87.0f;
- pkt.y = 318.0f;
- pkt.z = 0.09f;
- SprToBuf(&pkt);
- pkt.x = -11.0f;
- SprToBuf(&pkt);
- pkt.x = 645.0f;
- SprToBuf(&pkt);
- pkt.x = 721.0f;
- SprToBuf(&pkt);
- }
- font = &sprite_default_packet;
- y = 330.0f; frame_z = 0.99f; shade_z = 3.0f; shade_alpha = 0.7f;
- i = 0; x = 11;
- while (i < 4) {
- pkt = *font;
- pkt.image = 0x9D04;
- pkt.x = (f32)x;
- pkt.y = y;
- pkt.z = frame_z;
- SprToBuf(&pkt);
- pkt = *font;
- pkt.image = SEL_ICON(0x9D0F);
- pkt.y = y;
- pkt.x = (f32)x;
- pkt.z = shade_z;
- pkt.alpha = shade_alpha;
- { GXColor black = {0x00, 0x00, 0x00, 0xFF};
- pkt.color = black;
- }
- SprToBuf(&pkt);
- x += 150; i++;
- }
+    FontDrawPacket pkt;
+    const FontDrawPacket *font;
+    f32 y;
+    f32 frame_z;
+    f32 shade_alpha;
+    f32 shade_z;
+    s32 x;
+    s16 i;
+    static const GXColor black = {0x00, 0x00, 0x00, 0xFF};
+    pkt = sprite_default_packet;
+    pkt.image = 18;
+    pkt.x = 17.0f;
+    pkt.y = 338.0f;
+    pkt.z = 150.0f;
+    pkt.scale_x *= 75.0f;
+    pkt.scale_y *= 15.0f;
+    pkt.alpha = 0.7f;
+    pkt.color = black;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
+    pkt.image = 0x9D05;
+    pkt.x = 0.0f;
+    pkt.y = 317.0f;
+    pkt.z = 4.0f;
+    SprToBuf(&pkt);
+    sel_disp_player_window_numbers();
+    if (screen_is_wide()) {
+        pkt = sprite_default_packet;
+        pkt.image = SEL_ICON(0x9D11);
+        pkt.x = -106.0f;
+        pkt.y = 318.0f;
+        sprite_draw_tiled(&pkt, 106.0f, 5.0f);
+        pkt = sprite_default_packet;
+        pkt.image = SEL_ICON(0x9D11);
+        pkt.x = -106.0f;
+        pkt.y = 333.0f;
+        sprite_draw_tiled(&pkt, 106.0f, 5.0f);
+        pkt = sprite_default_packet;
+        pkt.image = SEL_ICON(0x9D11);
+        pkt.x = 640.0f;
+        pkt.y = 318.0f;
+        sprite_draw_tiled(&pkt, 106.0f, 5.0f);
+        pkt = sprite_default_packet;
+        pkt.image = SEL_ICON(0x9D11);
+        pkt.x = 640.0f;
+        pkt.y = 333.0f;
+        sprite_draw_tiled(&pkt, 106.0f, 5.0f);
+        pkt = sprite_default_packet;
+        pkt.image = 0x9D12;
+        pkt.x = -87.0f;
+        pkt.y = 318.0f;
+        pkt.z = 0.09f;
+        SprToBuf(&pkt);
+        pkt.x = -11.0f;
+        SprToBuf(&pkt);
+        pkt.x = 645.0f;
+        SprToBuf(&pkt);
+        pkt.x = 721.0f;
+        SprToBuf(&pkt);
+    }
+    font = &sprite_default_packet;
+    y = 330.0f;
+    frame_z = 0.99f;
+    shade_z = 3.0f;
+    shade_alpha = 0.7f;
+    i = 0;
+    x = 11;
+    while (i < 4) {
+        pkt = *font;
+        pkt.image = 0x9D04;
+        pkt.x = (f32)x;
+        pkt.y = y;
+        pkt.z = frame_z;
+        SprToBuf(&pkt);
+        pkt = *font;
+        pkt.image = SEL_ICON(0x9D0F);
+        pkt.y = y;
+        pkt.x = (f32)x;
+        pkt.z = shade_z;
+        pkt.alpha = shade_alpha;
+        {
+            GXColor black = {0x00, 0x00, 0x00, 0xFF};
+            pkt.color = black;
+        }
+        SprToBuf(&pkt);
+        x += 150;
+        i++;
+    }
 }
 /* fzgx:end sel_disp_player_windows */
 
@@ -4132,68 +4138,76 @@ void sel_disp_ac_ghost_choice(s32 blink) {
     packet.x = 350 + (bitmap_get_image_width(0x9f29) >> 1);
     packet.y = 74 + (bitmap_get_image_height(0x9f29) >> 1);
     packet.z = 55.0f;
-    packet.scale_x *= 244.0f/(f32)bitmap_get_image_width(18);
-    packet.scale_y *= 60.0f/(f32)bitmap_get_image_width(18);
-    { GXColor color={0,0,0,0};
-    packet.color =color; }
+    packet.scale_x *= 244.0f / (f32)bitmap_get_image_width(18);
+    packet.scale_y *= 60.0f / (f32)bitmap_get_image_width(18);
+    {
+        GXColor color = {0, 0, 0, 0};
+        packet.color = color;
+    }
     packet.alpha = 0.5f;
     packet.flags = 10;
-    SprToBuf( &packet);
+    SprToBuf(&packet);
     font_reset();
     font_set_align(9);
-    font_set_scale(0.5833333f,0.5833333f);
-    for (i=0;i<4;i++) {
+    font_set_scale(0.5833333f, 0.5833333f);
+    for (i = 0; i < 4; i++) {
         packet = sprite_default_packet;
-        if (i==3 && selected==5) {
-            packet.image=0x9f40;
+        if (i == 3 && selected == 5) {
+            packet.image = 0x9f40;
         } else {
-            packet.image=0x9f3f;
+            packet.image = 0x9f3f;
             height = bitmap_get_image_height(0x9f3f) >> 2;
             width = bitmap_get_image_width(packet.image);
-            sprite_set_image_rect( &packet,packet.image,0,(s16)((i*bitmap_get_image_height(packet.image))/4),width,height);
+            sprite_set_image_rect(&packet, packet.image, 0, (s16)((i * bitmap_get_image_height(packet.image)) / 4),
+                                  width, height);
         }
-        packet.x=385+i*60;
-        packet.y=98.0f;
-        packet.z=40.0f;
-        packet.flags=10;
-        SprToBuf( &packet);
-        if (i==selected || (i==3 && selected==5)) {
-            packet=sprite_default_packet;
-            packet.image=18;
-            packet.x=385+i*60;
-            packet.y=98.0f;
-            packet.z=52.0f;
-            packet.flags=10;
-            packet.scale_x*=62.0f/(f32)bitmap_get_image_width(18);
-            packet.scale_y*=38.0f/(f32)bitmap_get_image_width(18);
-            { GXColor color={255,0,255,0};
-            packet.color =color; }
+        packet.x = 385 + i * 60;
+        packet.y = 98.0f;
+        packet.z = 40.0f;
+        packet.flags = 10;
+        SprToBuf(&packet);
+        if (i == selected || (i == 3 && selected == 5)) {
+            packet = sprite_default_packet;
+            packet.image = 18;
+            packet.x = 385 + i * 60;
+            packet.y = 98.0f;
+            packet.z = 52.0f;
+            packet.flags = 10;
+            packet.scale_x *= 62.0f / (f32)bitmap_get_image_width(18);
+            packet.scale_y *= 38.0f / (f32)bitmap_get_image_width(18);
+            {
+                GXColor color = {255, 0, 255, 0};
+                packet.color = color;
+            }
             if (blink) {
-                packet.alpha=(0.5f*(1.0f+mathutil_sin((s32)(65536.0f*(f32)(game_frame_count%60)/60.0f))))/2.0f;
-            } else packet.alpha=0.5f;
-            SprToBuf( &packet);
+                packet.alpha =
+                    (0.5f * (1.0f + mathutil_sin((s32)(65536.0f * (f32)(game_frame_count % 60) / 60.0f)))) / 2.0f;
+            } else
+                packet.alpha = 0.5f;
+            SprToBuf(&packet);
         }
     }
     {
-    s16 ids[6]={11,12,13,14,-1,15};
-    switch(main_language) {
-    case LANGUAGE_JAPANESE:
-        font_set_pos(350+(bitmap_get_image_width(0x9f29)>>1),120.0f);
-        font_set_align(1);
-        font_printf_fit_width((f32)((s32)bitmap_get_image_width(0x9f29)-26), sel_get_message(ids[state->ghost_choice],(s16)main_language));
-        break;
-    case LANGUAGE_ENGLISH:
-    default:
-        font_reset();
-        font_set_pos(350+(bitmap_get_image_width(0x9f29)>>1),120.0f);
-        font_set_align(1);
-        font_enable_flags(0x80000000);
-        font_set_space_scale(0.5f);
-        font_set_style(2);
-        font_set_scale(0.47058824f,0.61960787f);
-        font_printf(sel_get_message(ids[state->ghost_choice],(s16)main_language));
-        break;
-    }
+        s16 ids[6] = {11, 12, 13, 14, -1, 15};
+        switch (main_language) {
+        case LANGUAGE_JAPANESE:
+            font_set_pos(350 + (bitmap_get_image_width(0x9f29) >> 1), 120.0f);
+            font_set_align(1);
+            font_printf_fit_width((f32)((s32)bitmap_get_image_width(0x9f29) - 26),
+                                  sel_get_message(ids[state->ghost_choice], (s16)main_language));
+            break;
+        case LANGUAGE_ENGLISH:
+        default:
+            font_reset();
+            font_set_pos(350 + (bitmap_get_image_width(0x9f29) >> 1), 120.0f);
+            font_set_align(1);
+            font_enable_flags(0x80000000);
+            font_set_space_scale(0.5f);
+            font_set_style(2);
+            font_set_scale(0.47058824f, 0.61960787f);
+            font_printf(sel_get_message(ids[state->ghost_choice], (s16)main_language));
+            break;
+        }
     }
 }
 /* fzgx:end sel_disp_ac_ghost_choice */
@@ -6315,73 +6329,102 @@ s32 sel_fill_card_all_dialog(s32 page, SelectDialog *dialog) {
 /* fzgx:begin sel_disp_card_all_dialog */
 
 void sel_disp_card_all_dialog(s32 page, u32 slide_timer, s32 is_sliding_out, f32 alpha) {
- s32 x_offset;
- f32 x;
- f32 h, w;
- FontDrawPacket pkt;
- SelectDialog storage;
- SelectDialog *dialog = &storage;
- if (!sel_fill_card_all_dialog(page, dialog)) return;
- if ((s32)is_sliding_out != 0) {
-   if (dialog->side == 2) {
-     x_offset=(s32)(640.0f*(f32)(s32)(10-slide_timer)/10.0f);
-   } else return;
- } else if (dialog->side==1) {
-   x_offset=(s32)(-640.0f*(f32)(s32)slide_timer/10.0f);
- } else x_offset=0;
- x=320.0f+(f32)x_offset;
- pkt = sprite_default_packet;
- pkt.image=0x9F26;
- pkt.x=x; pkt.y=67.0f; pkt.z=80.0f;
- pkt.alpha*=alpha; pkt.flags=6;
- w = 500.0f; h = 275.0f;
- sprite_draw_nine_slice_tiled(&pkt,30,30,(s32)w,(s32)h);
- pkt = sprite_default_packet;
- pkt.image=18;
- pkt.x=x; pkt.y=67.0f; pkt.z=90.0f;
- pkt.scale_x*=494.0f/(f32)(u32)bitmap_get_image_width(18);
- pkt.scale_y*=269.0f/(f32)bitmap_get_image_height(pkt.image);
- pkt.alpha=0.5f*alpha;
- pkt.color.r=40; pkt.color.g=80; pkt.color.b=80;
- pkt.flags=6;
- SprToBuf(&pkt);
- if (dialog->title) {
- font_reset(); font_set_pos(x,90.0f);
- font_set_align(1); font_enable_flags(0x80000000);
- font_set_space_scale(0.5f);
- font_set_scale(0.8333333134651184f,0.8333333134651184f);
- font_set_spacing(-1.0f,0.0f);
- font_set_alpha(alpha);
- {
- GXColor title_color = { 0x00, 0xFF, 0xFF, 0x00 };
- font_set_color(title_color);
- }
- font_set_vertex_callback(sprite_outline_callback);
- font_set_vertex_callback_param(1.0f); font_print(dialog->title);
- }
- dialog->panels[0].x=x_offset; dialog->panels[0].y=121; dialog->panels[0].height=104; dialog->panels[0].icon_y=176;
- dialog->panels[1].x=x_offset; dialog->panels[1].y=232; dialog->panels[1].height=80; dialog->panels[1].icon_y=286;
- if ((s32)is_sliding_out) { dialog->panels[0].slide_timer=0; dialog->panels[1].slide_timer=0; }
- else { dialog->panels[0].slide_timer=slide_timer; dialog->panels[1].slide_timer=slide_timer; }
- if (dialog->panels[0].message && dialog->panels[1].message) {
- if (dialog->panels[0].choice_state==1) {
- f32 c;
- c=CLAMP_LOW_FIRST((f32)dialog->panels[0].slide_timer/10.0f, 0.0f, 1.0f);
- dialog->panels[0].y=(s32)(121.0f+32.0f*(1.0f-c));
- dialog->panels[0].icon_y=(s32)(176.0f+32.0f*(1.0f-c));
- }
- if (dialog->panels[1].choice_state==1) {
- f32 c;
- c=CLAMP_LOW_FIRST((f32)dialog->panels[1].slide_timer/10.0f, 0.0f, 1.0f);
- dialog->panels[1].y=(s32)(232.0f-67.0f*(1.0f-c));
- dialog->panels[1].icon_y=(s32)(286.0f-67.0f*(1.0f-c));
- }
- sel_disp_card_all_dialog_panel( &dialog->panels[0],alpha); sel_disp_card_all_dialog_panel( &dialog->panels[1],alpha);
- } else if (dialog->panels[0].message) {
- dialog->panels[0].y=175; sel_disp_card_all_dialog_panel( &dialog->panels[0],alpha);
- } else if (dialog->panels[1].message) {
- dialog->panels[1].y=160; dialog->panels[1].icon_y=214; sel_disp_card_all_dialog_panel( &dialog->panels[1],alpha);
- }
+    s32 x_offset;
+    f32 x;
+    f32 h, w;
+    FontDrawPacket pkt;
+    SelectDialog storage;
+    SelectDialog *dialog = &storage;
+    if (!sel_fill_card_all_dialog(page, dialog))
+        return;
+    if ((s32)is_sliding_out != 0) {
+        if (dialog->side == 2) {
+            x_offset = (s32)(640.0f * (f32)(s32)(10 - slide_timer) / 10.0f);
+        } else
+            return;
+    } else if (dialog->side == 1) {
+        x_offset = (s32)(-640.0f * (f32)(s32)slide_timer / 10.0f);
+    } else
+        x_offset = 0;
+    x = 320.0f + (f32)x_offset;
+    pkt = sprite_default_packet;
+    pkt.image = 0x9F26;
+    pkt.x = x;
+    pkt.y = 67.0f;
+    pkt.z = 80.0f;
+    pkt.alpha *= alpha;
+    pkt.flags = 6;
+    w = 500.0f;
+    h = 275.0f;
+    sprite_draw_nine_slice_tiled(&pkt, 30, 30, (s32)w, (s32)h);
+    pkt = sprite_default_packet;
+    pkt.image = 18;
+    pkt.x = x;
+    pkt.y = 67.0f;
+    pkt.z = 90.0f;
+    pkt.scale_x *= 494.0f / (f32)(u32)bitmap_get_image_width(18);
+    pkt.scale_y *= 269.0f / (f32)bitmap_get_image_height(pkt.image);
+    pkt.alpha = 0.5f * alpha;
+    pkt.color.r = 40;
+    pkt.color.g = 80;
+    pkt.color.b = 80;
+    pkt.flags = 6;
+    SprToBuf(&pkt);
+    if (dialog->title) {
+        font_reset();
+        font_set_pos(x, 90.0f);
+        font_set_align(1);
+        font_enable_flags(0x80000000);
+        font_set_space_scale(0.5f);
+        font_set_scale(0.8333333134651184f, 0.8333333134651184f);
+        font_set_spacing(-1.0f, 0.0f);
+        font_set_alpha(alpha);
+        {
+            GXColor title_color = {0x00, 0xFF, 0xFF, 0x00};
+            font_set_color(title_color);
+        }
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(1.0f);
+        font_print(dialog->title);
+    }
+    dialog->panels[0].x = x_offset;
+    dialog->panels[0].y = 121;
+    dialog->panels[0].height = 104;
+    dialog->panels[0].icon_y = 176;
+    dialog->panels[1].x = x_offset;
+    dialog->panels[1].y = 232;
+    dialog->panels[1].height = 80;
+    dialog->panels[1].icon_y = 286;
+    if ((s32)is_sliding_out) {
+        dialog->panels[0].slide_timer = 0;
+        dialog->panels[1].slide_timer = 0;
+    } else {
+        dialog->panels[0].slide_timer = slide_timer;
+        dialog->panels[1].slide_timer = slide_timer;
+    }
+    if (dialog->panels[0].message && dialog->panels[1].message) {
+        if (dialog->panels[0].choice_state == 1) {
+            f32 c;
+            c = CLAMP_LOW_FIRST((f32)dialog->panels[0].slide_timer / 10.0f, 0.0f, 1.0f);
+            dialog->panels[0].y = (s32)(121.0f + 32.0f * (1.0f - c));
+            dialog->panels[0].icon_y = (s32)(176.0f + 32.0f * (1.0f - c));
+        }
+        if (dialog->panels[1].choice_state == 1) {
+            f32 c;
+            c = CLAMP_LOW_FIRST((f32)dialog->panels[1].slide_timer / 10.0f, 0.0f, 1.0f);
+            dialog->panels[1].y = (s32)(232.0f - 67.0f * (1.0f - c));
+            dialog->panels[1].icon_y = (s32)(286.0f - 67.0f * (1.0f - c));
+        }
+        sel_disp_card_all_dialog_panel(&dialog->panels[0], alpha);
+        sel_disp_card_all_dialog_panel(&dialog->panels[1], alpha);
+    } else if (dialog->panels[0].message) {
+        dialog->panels[0].y = 175;
+        sel_disp_card_all_dialog_panel(&dialog->panels[0], alpha);
+    } else if (dialog->panels[1].message) {
+        dialog->panels[1].y = 160;
+        dialog->panels[1].icon_y = 214;
+        sel_disp_card_all_dialog_panel(&dialog->panels[1], alpha);
+    }
 }
 /* fzgx:end sel_disp_card_all_dialog */
 

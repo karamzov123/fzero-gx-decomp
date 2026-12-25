@@ -1721,7 +1721,6 @@ void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
     AvModelArchive *srock_archive;
     struct AvModel *srock_course_model;
     struct AvModel *srock_background_model;
-    /* 2 instruction(s) not lifted: see the ??? markers */
     obj_type = type;
     type_radius = radii[obj->type];
     obj->radius = type_radius;
@@ -2741,14 +2740,15 @@ PhysObj *phys_get_obj(s16 type, s16 index) {
 /* fzgx-tu: phys_count_remaining_objs */
 
 static inline s16 phys_count_objs_with_flags(s16 type, u64 mask, u64 zero) {
- s32 i;
- s16 count = 0;
- s16 n = phys_get_obj_count(type);
- PhysObj *base = phys_get_obj(type, 0);
- for(i = 0; (s16)i < n; i++, base++) {
-  if((base->flags & mask) != zero) count++;
- }
- return count;
+    s32 i;
+    s16 count = 0;
+    s16 n = phys_get_obj_count(type);
+    PhysObj *base = phys_get_obj(type, 0);
+    for (i = 0; (s16)i < n; i++, base++) {
+        if ((base->flags & mask) != zero)
+            count++;
+    }
+    return count;
 }
 s16 phys_count_remaining_objs(s16 type) {
  s16 total = phys_get_obj_count(type);
@@ -3620,105 +3620,135 @@ s32 phys_shadow_volumes_view_callback(void *context) {
     f32 depth;
     f32 f;
 
-    fetched_body=(car_get_body(race_select.port));
-    car=fetched_body;
-    entry=phys_find_placed_object("BIGROCK01");
-    model=entry->models->lods->model;
-    gx_cache_load_tex_obj(model->textureObjects,0);
-    gx_cache_load_tex_obj(model->textureObjects,1);
-    origin=(Vec3){0.0f, 0.0f, 0.0f};
+    fetched_body = (car_get_body(race_select.port));
+    car = fetched_body;
+    entry = phys_find_placed_object("BIGROCK01");
+    model = entry->models->lods->model;
+    gx_cache_load_tex_obj(model->textureObjects, 0);
+    gx_cache_load_tex_obj(model->textureObjects, 1);
+    origin = (Vec3){0.0f, 0.0f, 0.0f};
     mathutil_mtxA_from_translate(&origin);
     mathutil_mtxA_to_mtx(matrix.m);
     mathutil_mtxA_from_mtxB_mult_right(matrix.m);
     gxutil_load_pos_nrm_mtxA();
-    f=0.0f;
-    objput_set_mul_color(f,f,f,f);
-    for (sect=2;sect<=34;sect++) {
-        if (car->progress->sects[0]+3 < sect || car->progress->sects[0]-2 > sect) continue;
-        sprintf(name,"BIGROCK%02d",sect);
-        if (sect==11) sprintf(name,"BIGROCK011");
-        entry=phys_find_placed_object(name);
-        model=entry->models->lods[entry->models->count-1].model;
-        if (test_sphere_in_frustum(&model->center,model->radius)) objput_draw_model_immediate(model);
+    f = 0.0f;
+    objput_set_mul_color(f, f, f, f);
+    for (sect = 2; sect <= 34; sect++) {
+        if (car->progress->sects[0] + 3 < sect || car->progress->sects[0] - 2 > sect)
+            continue;
+        sprintf(name, "BIGROCK%02d", sect);
+        if (sect == 11)
+            sprintf(name, "BIGROCK011");
+        entry = phys_find_placed_object(name);
+        model = entry->models->lods[entry->models->count - 1].model;
+        if (test_sphere_in_frustum(&model->center, model->radius))
+            objput_draw_model_immediate(model);
     }
-    for (j=1;j<=5;j++) {
-        sprintf(name,"C38_ROAD%02d",j);
-        entry=phys_find_placed_object(name);
-        model=entry->models->lods[entry->models->count-1].model;
-        if (test_sphere_in_frustum(&model->center,model->radius)) objput_draw_model_immediate(model);
+    for (j = 1; j <= 5; j++) {
+        sprintf(name, "C38_ROAD%02d", j);
+        entry = phys_find_placed_object(name);
+        model = entry->models->lods[entry->models->count - 1].model;
+        if (test_sphere_in_frustum(&model->center, model->radius))
+            objput_draw_model_immediate(model);
     }
-    f=1.0f;
-    objput_set_mul_color(f,f,f,f);
-    gx_cache_set_z_mode(1,1,0);
-    for(i=0;i<6;i++) {
-        for(k=0;k<phys_get_obj_count(i);k++) {
-            visible=0; near=0; middle=0;
-            p=phys_get_obj(i,k);
+    f = 1.0f;
+    objput_set_mul_color(f, f, f, f);
+    gx_cache_set_z_mode(1, 1, 0);
+    for (i = 0; i < 6; i++) {
+        for (k = 0; k < phys_get_obj_count(i); k++) {
+            visible = 0;
+            near = 0;
+            middle = 0;
+            p = phys_get_obj(i, k);
             mathutil_mtxA_from_mtxB_mult_right(p->mtx);
-            if(test_scaled_sphere_in_frustum(&p->model->center,p->model->radius,MAX(MAX(p->scale.x, p->scale.y), p->scale.z))) visible=1;
-            difference=p->sects[0]-car->progress->sects[0];
-            distance=difference < 0 ? -difference : difference;
-            if(distance<2) near=1;
-            else if(distance<4) middle=1;
-            else continue;
-            if (!(p->flags & 0x2000000000ULL)) continue;
-            if(visible!=1 && near!=1) continue;
-            edges=5;
-            if(near==1) edges=16;
-            else if(middle==1) edges=6;
-            base=(Vec3){0.0f, 0.0f, 1.0f};
-            size=p->scale.x*p->radius;
-            depth=2.0f*size;
+            if (test_scaled_sphere_in_frustum(&p->model->center, p->model->radius,
+                                              MAX(MAX(p->scale.x, p->scale.y), p->scale.z)))
+                visible = 1;
+            difference = p->sects[0] - car->progress->sects[0];
+            distance = difference < 0 ? -difference : difference;
+            if (distance < 2)
+                near = 1;
+            else if (distance < 4)
+                middle = 1;
+            else
+                continue;
+            if (!(p->flags & 0x2000000000ULL))
+                continue;
+            if (visible != 1 && near != 1)
+                continue;
+            edges = 5;
+            if (near == 1)
+                edges = 16;
+            else if (middle == 1)
+                edges = 6;
+            base = (Vec3){0.0f, 0.0f, 1.0f};
+            size = p->scale.x * p->radius;
+            depth = 2.0f * size;
             camera_get_view_pos((u8)car->camera_slot, &delta);
-            psvec_sub(&p->pos,&delta,&delta);
-            delta.y=0.0f;
+            psvec_sub(&p->pos, &delta, &delta);
+            delta.y = 0.0f;
             mathutil_mtxA_rotate_x(0x4000);
-            f=vec3_len_sq(&delta);
-            if((2.0f+size)*(2.0f+size)>=f) {
-                if(((struct { u8 pad_0[0xa4]; s16 view_preset; } *)game_camera_get())->view_preset==0) continue;
-                mem_util_copy(&facing,&car->ground_normal,12);
+            f = vec3_len_sq(&delta);
+            if ((2.0f + size) * (2.0f + size) >= f) {
+                if (((struct {
+                        u8 pad_0[0xa4];
+                        s16 view_preset;
+                    } *)game_camera_get())
+                        ->view_preset == 0)
+                    continue;
+                mem_util_copy(&facing, &car->ground_normal, 12);
                 mathutil_quat_from_two_vecs(&quat, &base, &facing);
                 mathutil_mtxA_from_quat(&quat);
-                mathutil_mtxA_to_euler_zyx( &angles);
-                factor1=-3.0f*size;
-                psvec_scale(&facing,factor1,&facing);
+                mathutil_mtxA_to_euler_zyx(&angles);
+                factor1 = -3.0f * size;
+                psvec_scale(&facing, factor1, &facing);
             } else {
-                facing.x=0.0f; facing.y=1.0f; facing.z=0.0f;
+                facing.x = 0.0f;
+                facing.y = 1.0f;
+                facing.z = 0.0f;
                 mathutil_quat_from_two_vecs(&quat, &base, &facing);
                 mathutil_mtxA_from_quat(&quat);
-                mathutil_mtxA_to_euler_zyx( &angles);
-                factor2=-2.0f*size;
-                psvec_scale(&facing,factor2,&facing);
+                mathutil_mtxA_to_euler_zyx(&angles);
+                factor2 = -2.0f * size;
+                psvec_scale(&facing, factor2, &facing);
             }
             mathutil_mtxA_from_translate(&p->pos);
             mathutil_mtxA_translate(&facing);
             mathutil_mtxA_rotate_z(angles.angle_z);
             mathutil_mtxA_rotate_y(angles.angle_y);
             mathutil_mtxA_rotate_x(angles.angle_x);
-            mathutil_mtxA_scale_xyz(size,size,depth);
+            mathutil_mtxA_scale_xyz(size, size, depth);
             mathutil_mtxA_to_mtx(matrix.m);
             mathutil_mtxA_from_mtxB_mult_right(matrix.m);
             gxutil_load_pos_nrm_mtxA();
-            if(p->id==4 && phys_objs_overlap_xz(p,&phys_rock_objs[3]) ) continue;
-            if(p->id==15 && phys_objs_overlap_xz(p,&phys_rock_objs[16]) ) continue;
-            if(p->id==22 && phys_objs_overlap_xz(p,&phys_rock_objs[23]) ) continue;
-            if(p->id==63 && phys_objs_overlap_xz(p,&phys_rock_objs[72]) ) continue;
-            if(p->id==69 && phys_objs_overlap_xz(p,&phys_rock_objs[72]) ) continue;
-            if(p->id==103 && phys_objs_overlap_xz(p,&phys_rock_objs[117]) ) continue;
-            if(p->id==104 && phys_objs_overlap_xz(p,&phys_rock_objs[118]) ) continue;
-            if(p->id==115 && phys_objs_overlap_xz(p,&phys_rock_objs[116]) ) continue;
-            gx_cache_set_z_mode(1,1,0);
-            gx_cache_set_blend_mode(2,1,0,10);
+            if (p->id == 4 && phys_objs_overlap_xz(p, &phys_rock_objs[3]))
+                continue;
+            if (p->id == 15 && phys_objs_overlap_xz(p, &phys_rock_objs[16]))
+                continue;
+            if (p->id == 22 && phys_objs_overlap_xz(p, &phys_rock_objs[23]))
+                continue;
+            if (p->id == 63 && phys_objs_overlap_xz(p, &phys_rock_objs[72]))
+                continue;
+            if (p->id == 69 && phys_objs_overlap_xz(p, &phys_rock_objs[72]))
+                continue;
+            if (p->id == 103 && phys_objs_overlap_xz(p, &phys_rock_objs[117]))
+                continue;
+            if (p->id == 104 && phys_objs_overlap_xz(p, &phys_rock_objs[118]))
+                continue;
+            if (p->id == 115 && phys_objs_overlap_xz(p, &phys_rock_objs[116]))
+                continue;
+            gx_cache_set_z_mode(1, 1, 0);
+            gx_cache_set_blend_mode(2, 1, 0, 10);
             gx_cache_set_cull_mode(1);
             GXDrawCylinder(edges);
-            gx_cache_set_blend_mode(2,1,0,10);
+            gx_cache_set_blend_mode(2, 1, 0, 10);
             gx_cache_set_cull_mode(2);
             GXDrawCylinder(edges);
         }
     }
     gx_cache_set_cull_mode(2);
-    gx_cache_set_blend_mode(0,1,0,10);
-    gx_cache_set_z_mode(1,1,1);
+    gx_cache_set_blend_mode(0, 1, 0, 10);
+    gx_cache_set_z_mode(1, 1, 1);
     return 0;
 }
 

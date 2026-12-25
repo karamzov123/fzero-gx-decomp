@@ -348,40 +348,44 @@ void StageDisp(void *context) {
     CourseInstance *inst;
     BackgroundState *background;
     uintptr_t group_model;
-    f32 max_xy,scroll_time,scale_factor;
-    if(stage_state.course_id != -1) {
-        coli=&stcoli_data;
-        if(*coli) {
-            group=(*coli)->cells;
-            runtime=stcoli_cell_states;
-            background=&current_background;
-            i=0;
-            while(i < (*coli)->cell_count) {
-                if(i==0) mathutil_mtxA_from_mtxB();
-                else mathutil_mtxA_from_mtxB_mult_right(runtime->matrix);
+    f32 max_xy, scroll_time, scale_factor;
+    if (stage_state.course_id != -1) {
+        coli = &stcoli_data;
+        if (*coli) {
+            group = (*coli)->cells;
+            runtime = stcoli_cell_states;
+            background = &current_background;
+            i = 0;
+            while (i < (*coli)->cell_count) {
+                if (i == 0)
+                    mathutil_mtxA_from_mtxB();
+                else
+                    mathutil_mtxA_from_mtxB_mult_right(runtime->matrix);
                 gxutil_load_pos_nrm_mtxA();
-                lod_table=group->models;
-                k=0;
-                while(k < group->model_count) {
-                    group_model=stage_select_lod_model_unit_scale(*lod_table);
-                    if(group_model) {
-                        if(group->uv_scroll[0] || group->uv_scroll[1] || group->uv_scroll[2] || group->uv_scroll[3]) {
+                lod_table = group->models;
+                k = 0;
+                while (k < group->model_count) {
+                    group_model = stage_select_lod_model_unit_scale(*lod_table);
+                    if (group_model) {
+                        if (group->uv_scroll[0] || group->uv_scroll[1] || group->uv_scroll[2] || group->uv_scroll[3]) {
                             scale_factor = 0.0166666675f;
-{
-    s32 layer;
-                            layer=0;
-                            do {
-                                f32 *scroll=group->uv_scroll[layer];
-                                if(scroll) {
-                                    scroll_time=scale_factor*background->frames_f32[0];
-                                    objput_set_tex_mtx_from_translate_xy(layer,scroll[0]*scroll_time,scroll[1]*scroll_time);
-                                }
-                                layer++;
-                            }while(layer<4);
-}
+                            {
+                                s32 layer;
+                                layer = 0;
+                                do {
+                                    f32 *scroll = group->uv_scroll[layer];
+                                    if (scroll) {
+                                        scroll_time = scale_factor * background->frames_f32[0];
+                                        objput_set_tex_mtx_from_translate_xy(layer, scroll[0] * scroll_time,
+                                                                             scroll[1] * scroll_time);
+                                    }
+                                    layer++;
+                                } while (layer < 4);
+                            }
                             objput_draw_model_immediate_culled((AvModel *)group_model);
                             objput_load_or_clear_tex_mtxs(0);
-                        } else objput_draw_model_immediate_culled((AvModel *)group_model);
+                        } else
+                            objput_draw_model_immediate_culled((AvModel *)group_model);
                     }
                     k++; lod_table++;
                 }

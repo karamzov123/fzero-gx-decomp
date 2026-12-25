@@ -3780,90 +3780,137 @@ static inline f32 game_get_race_distance(CarProgress *t) {
 }
 
 static void apply_handicap(MachineParameterRecord *in, CarBody *r, f32 diff) {
- if(diff>3000.0f) diff=3000.0f;
- diff*=0.00033333333f;
- in->top_speed_factor += (f32)(1.1f*diff);
- in->accel_power += (f32)(0.3f*diff);
- in->grip_limit += (f32)(0.3f*(in->grip_limit*diff));
- in->damage_scale -= (f32)(0.7f*(in->damage_scale*diff));
- in->boost_power += (f32)(0.2f*(in->boost_power*diff));
- r->boost_drain_scale=1.0f-(f32)(0.2f*diff);
+    if (diff > 3000.0f)
+        diff = 3000.0f;
+    diff *= 0.00033333333f;
+    in->top_speed_factor += (f32)(1.1f * diff);
+    in->accel_power += (f32)(0.3f * diff);
+    in->grip_limit += (f32)(0.3f * (in->grip_limit * diff));
+    in->damage_scale -= (f32)(0.7f * (in->damage_scale * diff));
+    in->boost_power += (f32)(0.2f * (in->boost_power * diff));
+    r->boost_drain_scale = 1.0f - (f32)(0.2f * diff);
 }
 
 void game_control_racer(CarBody *r) {
- MachineParameterRecord in;
- s32 freeze=0;
- s16 kind,port;
- s16 i;
- if (!(game_race_state.flags & 0x10) && r->progress->lap < 1) r->flags &= ~0x40;
- if(game_race_state.control_racer) game_race_state.control_racer(&game_race_state,r);
- if (game_race_state.time_limit_frames) r->flags &= ~0x10000000;
- if (game_race_state.mode==2) {
-  if (!(r->flags & 0x10000) && (r->energy>100.0f || r->energy>game_energy_at_update)) r->flags2 |=0x40;
-  game_energy_at_control=r->energy;
- }
- if ((game_race_state.flags&0x40000) && !game_race_state.time_limit_frames && !(r->flags&0x200)) {
-  if(r->speed<1.0f) r->steer=0.0f;
-  r->pitch=0.0f; r->brake=0.5f; r->slide=0.0f; r->accel=0.0f;
-  r->flags &= 0xfff7dfff; r->flags &=0xfffdfff7; r->flags |=0x10000000;
- } else if ((game_race_state.flags&0x80) && !(r->flags&0x200)) {
-  if(r->speed<1.0f) r->steer=0.0f;
-  r->pitch=0.0f; r->brake=1.0f; r->slide=0.0f; r->accel=0.0f;
-  r->flags &=0xfff7dfff; r->flags &=0xfffdfff7;
- } else if(game_submode<=SMD_GAME_RACE_START) {
-  r->steer=0.0f; r->pitch=0.0f; r->slide=0.0f;
-  if(game_race_state.flags&0x100) {
-   freeze=1; if(!(r->flags&0x20000000)) r->accel=0.6f;
-   r->brake=0.0f; r->flags &=0xfff7dfbf; r->flags &=0xfffdfff7;
-  }
- } else if(game_race_state.flags&0x80000) {
-  r->steer=0.0f; r->pitch=0.0f; r->brake=0.3f; r->slide=0.0f; r->accel=0.0f;
-  r->flags &=0xfff7dfff; r->flags &=0xfffdfff7;
- }
+    MachineParameterRecord in;
+    s32 freeze = 0;
+    s16 kind, port;
+    s16 i;
+    if (!(game_race_state.flags & 0x10) && r->progress->lap < 1)
+        r->flags &= ~0x40;
+    if (game_race_state.control_racer)
+        game_race_state.control_racer(&game_race_state, r);
+    if (game_race_state.time_limit_frames)
+        r->flags &= ~0x10000000;
+    if (game_race_state.mode == 2) {
+        if (!(r->flags & 0x10000) && (r->energy > 100.0f || r->energy > game_energy_at_update))
+            r->flags2 |= 0x40;
+        game_energy_at_control = r->energy;
+    }
+    if ((game_race_state.flags & 0x40000) && !game_race_state.time_limit_frames && !(r->flags & 0x200)) {
+        if (r->speed < 1.0f)
+            r->steer = 0.0f;
+        r->pitch = 0.0f;
+        r->brake = 0.5f;
+        r->slide = 0.0f;
+        r->accel = 0.0f;
+        r->flags &= 0xfff7dfff;
+        r->flags &= 0xfffdfff7;
+        r->flags |= 0x10000000;
+    } else if ((game_race_state.flags & 0x80) && !(r->flags & 0x200)) {
+        if (r->speed < 1.0f)
+            r->steer = 0.0f;
+        r->pitch = 0.0f;
+        r->brake = 1.0f;
+        r->slide = 0.0f;
+        r->accel = 0.0f;
+        r->flags &= 0xfff7dfff;
+        r->flags &= 0xfffdfff7;
+    } else if (game_submode <= SMD_GAME_RACE_START) {
+        r->steer = 0.0f;
+        r->pitch = 0.0f;
+        r->slide = 0.0f;
+        if (game_race_state.flags & 0x100) {
+            freeze = 1;
+            if (!(r->flags & 0x20000000))
+                r->accel = 0.6f;
+            r->brake = 0.0f;
+            r->flags &= 0xfff7dfbf;
+            r->flags &= 0xfffdfff7;
+        }
+    } else if (game_race_state.flags & 0x80000) {
+        r->steer = 0.0f;
+        r->pitch = 0.0f;
+        r->brake = 0.3f;
+        r->slide = 0.0f;
+        r->accel = 0.0f;
+        r->flags &= 0xfff7dfff;
+        r->flags &= 0xfffdfff7;
+    }
 #if VERSION != VERSION_JPN
- if(game_race_state.mode==2 && !(r->flags&0x10000) && (r->flags2&0x40)) game_race_state.mode=6;
+    if (game_race_state.mode == 2 && !(r->flags & 0x10000) && (r->flags2 & 0x40))
+        game_race_state.mode = 6;
 #endif
- if(r->port!=-1 && game_countdown_started && !r->controller_kind) {
-  if(game_race_state.flags&0x800000) {
-   if(!replay_is_playing()) {
-    r->controller_kind=pad_get_controller_kind(r->port);
-    replay_state.controller_kinds[r->index]=r->controller_kind;
-    replay_state.wheel_steering[r->index]=pad_wheel_steering_settings[r->index];
-    pad_wheel_steering_on[r->index]=pad_wheel_steering_settings[r->index];
-   } else {
-    r->controller_kind=replay_state.controller_kinds[r->index];
-    pad_wheel_steering_on[r->index]=replay_state.wheel_steering[r->index];
-   }
-  } else {
-   pad_wheel_steering_on[r->index]=pad_wheel_steering_settings[r->index];
-   r->controller_kind=pad_get_controller_kind(r->port);
-  }
- } else if(!(game_race_state.flags&0x800) && game_countdown_started && r->port!=-1) {
-  s8 controller_kind=pad_get_controller_kind(r->port);
-  if(controller_kind && r->controller_kind!=controller_kind) {game_record_settings_changed=1; r->controller_kind=controller_kind;}
- }
- port=r->port; kind=r->kind;
- if(port==-1) {
-  for(i=0;i<4;i++) {
-   if(r->index==car_get_port_cpu_car_index(i)) {port=i;break;}
-  }
- }
- car_get_machine_parameters(port,kind,&in);
- if(freeze && !(r->flags&0x4000000)) { r->accel_power=in.accel_power; r->top_speed_factor=in.top_speed_factor; }
- else {
-  MachineEntrant *p=game_racer_entrants[r->index];
-  if(p) { f32 v = p->balance; v *= 0.01f; car_phys_apply_balance(&in,v); }
-  else { f32 v = game_racer_balances[r->index]; v *= 0.01f; car_phys_apply_balance(&in,v); }
- }
- if(game_race_state.flags&0x20000) {
-  CarProgress *t=game_race_state.records[0];
-  if(!(r->flags&0x4000200)) {
-   apply_handicap(&in,r,game_get_race_distance(t)-game_get_race_distance(r->progress));
-  }
- }
- if(!(r->flags&0x4000000) && !freeze) car_phys_set_params(r,&in);
- if(game_race_state.flags&0x8000) r->flags |=1;
- if(game_car_goal_flags[r->index] && game_submode==SMD_GAME_RACE_RESULT) r->flags |=1;
+    if (r->port != -1 && game_countdown_started && !r->controller_kind) {
+        if (game_race_state.flags & 0x800000) {
+            if (!replay_is_playing()) {
+                r->controller_kind = pad_get_controller_kind(r->port);
+                replay_state.controller_kinds[r->index] = r->controller_kind;
+                replay_state.wheel_steering[r->index] = pad_wheel_steering_settings[r->index];
+                pad_wheel_steering_on[r->index] = pad_wheel_steering_settings[r->index];
+            } else {
+                r->controller_kind = replay_state.controller_kinds[r->index];
+                pad_wheel_steering_on[r->index] = replay_state.wheel_steering[r->index];
+            }
+        } else {
+            pad_wheel_steering_on[r->index] = pad_wheel_steering_settings[r->index];
+            r->controller_kind = pad_get_controller_kind(r->port);
+        }
+    } else if (!(game_race_state.flags & 0x800) && game_countdown_started && r->port != -1) {
+        s8 controller_kind = pad_get_controller_kind(r->port);
+        if (controller_kind && r->controller_kind != controller_kind) {
+            game_record_settings_changed = 1;
+            r->controller_kind = controller_kind;
+        }
+    }
+    port = r->port;
+    kind = r->kind;
+    if (port == -1) {
+        for (i = 0; i < 4; i++) {
+            if (r->index == car_get_port_cpu_car_index(i)) {
+                port = i;
+                break;
+            }
+        }
+    }
+    car_get_machine_parameters(port, kind, &in);
+    if (freeze && !(r->flags & 0x4000000)) {
+        r->accel_power = in.accel_power;
+        r->top_speed_factor = in.top_speed_factor;
+    } else {
+        MachineEntrant *p = game_racer_entrants[r->index];
+        if (p) {
+            f32 v = p->balance;
+            v *= 0.01f;
+            car_phys_apply_balance(&in, v);
+        } else {
+            f32 v = game_racer_balances[r->index];
+            v *= 0.01f;
+            car_phys_apply_balance(&in, v);
+        }
+    }
+    if (game_race_state.flags & 0x20000) {
+        CarProgress *t = game_race_state.records[0];
+        if (!(r->flags & 0x4000200)) {
+            apply_handicap(&in, r, game_get_race_distance(t) - game_get_race_distance(r->progress));
+        }
+    }
+    if (!(r->flags & 0x4000000) && !freeze)
+        car_phys_set_params(r, &in);
+    if (game_race_state.flags & 0x8000)
+        r->flags |= 1;
+    if (game_car_goal_flags[r->index] && game_submode == SMD_GAME_RACE_RESULT)
+        r->flags |= 1;
 }
 /* fzgx:end game_control_racer */
 

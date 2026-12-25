@@ -144,21 +144,33 @@ GXColor color_pulse_at_frame(GXColor from, GXColor to, f32 speed, s32 counter) {
 
     blend = 0.5f * (1.0f + mathutil_sin((s16)(speed * ((counter & 63) << 10))));
     if (from.r < to.r) {
-        swap_byte = to.r; to.r = from.r; from.r = swap_byte;
+        swap_byte = to.r;
+        to.r = from.r;
+        from.r = swap_byte;
         r = 1.0 - blend;
-    } else r = blend;
+    } else
+        r = blend;
     if (from.g < to.g) {
-        swap_byte = to.g; to.g = from.g; from.g = swap_byte;
+        swap_byte = to.g;
+        to.g = from.g;
+        from.g = swap_byte;
         g = 1.0 - blend;
-    } else g = blend;
+    } else
+        g = blend;
     if (from.b < to.b) {
-        swap_byte = to.b; to.b = from.b; from.b = swap_byte;
+        swap_byte = to.b;
+        to.b = from.b;
+        from.b = swap_byte;
         b = 1.0 - blend;
-    } else b = blend;
+    } else
+        b = blend;
     if (from.a < to.a) {
-        swap_byte = to.a; to.a = from.a; from.a = swap_byte;
+        swap_byte = to.a;
+        to.a = from.a;
+        from.a = swap_byte;
         a = 1.0 - blend;
-    } else a = blend;
+    } else
+        a = blend;
     result.r = from.r - (u8)(r * ((f32)from.r - to.r));
     result.g = from.g - (u8)(g * ((f32)from.g - to.g));
     result.b = from.b - (u8)(b * ((f32)from.b - to.b));

@@ -4556,31 +4556,31 @@ u32 coli_get_draw_area_flags(Vec3 *pos, u32 mask) {
 
 /* fzgx:begin coli_calc_point_lineseg_distance */
 f32 coli_calc_point_lineseg_distance(Vec3 *point, Vec3 *start, Vec3 *end, Vec3 *closest) {
- f32 t;
- Vec3 d, a, b;
- f32 l, m;
- psvec_sub(end,start,&d);
- psvec_sub(start,point,&a);
- t = -coli_vec_dot(&d, &a) / vec3_len_sq(&d);
- if (!float_is_finite(t)) {
-  *closest = *start;
-  return vec3_len(&a);
- }
- if (0.0f <= t && t <= 1.0f) {
-  psvec_scale(&d,t,&game_scene_work->scratchVec);
-  psvec_add(&a,&game_scene_work->scratchVec,&a);
-  psvec_add(start,&game_scene_work->scratchVec,closest);
-  return vec3_len(&a);
- }
- psvec_sub(end,point,&b);
- l=vec3_len_sq(&a);
- m=vec3_len_sq(&b);
- if (l<m) {
-  *closest=*start;
-  return mathutil_sqrt(l);
- }
- *closest=*end;
- return mathutil_sqrt(m);
+    f32 t;
+    Vec3 d, a, b;
+    f32 l, m;
+    psvec_sub(end, start, &d);
+    psvec_sub(start, point, &a);
+    t = -coli_vec_dot(&d, &a) / vec3_len_sq(&d);
+    if (!float_is_finite(t)) {
+        *closest = *start;
+        return vec3_len(&a);
+    }
+    if (0.0f <= t && t <= 1.0f) {
+        psvec_scale(&d, t, &game_scene_work->scratchVec);
+        psvec_add(&a, &game_scene_work->scratchVec, &a);
+        psvec_add(start, &game_scene_work->scratchVec, closest);
+        return vec3_len(&a);
+    }
+    psvec_sub(end, point, &b);
+    l = vec3_len_sq(&a);
+    m = vec3_len_sq(&b);
+    if (l < m) {
+        *closest = *start;
+        return mathutil_sqrt(l);
+    }
+    *closest = *end;
+    return mathutil_sqrt(m);
 }
 /* fzgx:end coli_calc_point_lineseg_distance */
 

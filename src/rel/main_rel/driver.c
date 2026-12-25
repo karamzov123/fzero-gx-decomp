@@ -464,67 +464,67 @@ void driver_calc_mtxA_from_pose(DriverPose *pose, u32 joint) {
 }
 
 static inline s8 driver_get_joint_index(s32 c) {
-	const s8 *p = (const s8 *)&driver_joint_ids;
-	s32 k;
-	for (k = 0; k < 10; k++) {
-		if ((s8)c == *p) {
-			return k;
-		}
-		p++;
-	}
-	return 0;
+    const s8 *p = (const s8 *)&driver_joint_ids;
+    s32 k;
+    for (k = 0; k < 10; k++) {
+        if ((s8)c == *p) {
+            return k;
+        }
+        p++;
+    }
+    return 0;
 }
 
 void driver_draw(Driver *self, s32 enlarged) {
-	s32 i;
-	Mtx **out;
-	AvModelArchive *model;
-	CharacterPart *part;
-	AvModel *rec;
-	s32 ok;
+    s32 i;
+    Mtx **out;
+    AvModelArchive *model;
+    CharacterPart *part;
+    AvModel *rec;
+    s32 ok;
 
-	model = self->model;
-	out = av_disp_get_mtx_table();
-	mathutil_mtxA_push();
-	for (i = 0; i < self->part_count; i++) {
-		part = &self->parts[i];
-		rec = av_load_find_model(model, part->model_name);
-		if (rec != 0) {
-			mathutil_mtxA_from_mtxB_translate(&self->pos);
-			mathutil_mtxA_rotate_z(self->rot_z);
-			mathutil_mtxA_rotate_y(self->rot_y);
-			mathutil_mtxA_rotate_x(self->rot_x);
-			if (self->in_custom_car != 0) {
-				mathutil_mtxA_translate(&driver_custom_car_offsets[self->chara_id]);
-			}
-			if (self->in_custom_car != 0) {
-				mathutil_mtxA_scale_uniform(driver_custom_car_scales[self->chara_id]);
-			}
-			ok = 1;
-			if ((rec->flags & 0xC) != 0 && part->joints != NULL) {
-				s32 j;
-				for (j = 0; j < rec->matrixCount; j++) {
-					const s8 *str = (const s8 *)part->joints;
-					u8 c = str[j];
-					s8 idx = driver_get_joint_index(c);
-					out[j] = &self->joints[idx];
-				}
-			} else if ((rec->flags & 0xC) != 0) {
-				av_disp_reset_model_mtxs(rec, 0);
-			} else {
-				ok = 0;
-			}
-			if (ok != 0) {
-				if (enlarged != 0) {
-					mathutil_mtxA_scale_uniform(5.0f);
-					objput_set_cull_radius_scale(5.0f);
-				}
-				gxutil_load_pos_nrm_mtxA();
-				objput_draw_model_immediate(rec);
-			}
-		}
-	}
-	mathutil_mtxA_pop();
+    model = self->model;
+    out = av_disp_get_mtx_table();
+    mathutil_mtxA_push();
+    for (i = 0; i < self->part_count; i++) {
+        part = &self->parts[i];
+        rec = av_load_find_model(model, part->model_name);
+        if (rec != 0) {
+            mathutil_mtxA_from_mtxB_translate(&self->pos);
+            mathutil_mtxA_rotate_z(self->rot_z);
+            mathutil_mtxA_rotate_y(self->rot_y);
+            mathutil_mtxA_rotate_x(self->rot_x);
+            if (self->in_custom_car != 0) {
+                mathutil_mtxA_translate(&driver_custom_car_offsets[self->chara_id]);
+            }
+            if (self->in_custom_car != 0) {
+                mathutil_mtxA_scale_uniform(driver_custom_car_scales[self->chara_id]);
+            }
+            ok = 1;
+            if ((rec->flags & 0xC) != 0 && part->joints != NULL) {
+                s32 j;
+                for (j = 0; j < rec->matrixCount; j++) {
+                    const s8 *str = (const s8 *)part->joints;
+                    u8 c = str[j];
+                    s8 idx = driver_get_joint_index(c);
+                    out[j] = &self->joints[idx];
+                }
+            } else if ((rec->flags & 0xC) != 0) {
+                av_disp_reset_model_mtxs(rec, 0);
+            } else {
+                ok = 0;
+            }
+            if (ok != 0) {
+                if (enlarged != 0) {
+                    mathutil_mtxA_scale_uniform(5.0f);
+                    objput_set_cull_radius_scale(5.0f);
+                }
+                gxutil_load_pos_nrm_mtxA();
+                objput_draw_model_immediate(rec);
+            }
+        }
+    }
+    mathutil_mtxA_pop();
 }
 
 // Initializes the driver's chara_id from the active configuration and shared systems.

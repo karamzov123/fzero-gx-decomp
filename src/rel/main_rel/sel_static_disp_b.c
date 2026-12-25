@@ -356,94 +356,124 @@ static const f32 result_unused_f32_528[1] = { 528.0f };
 /* fzgx:begin result_draw_car_window */
 
 void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
- Car *car_view;
- s32 x = pos_x;
- s32 y = pos_y;
- s32 port;
- s32 car_id;
- s16 chara_id;
- s8 lod;
- u8 *garage_record;
- LightDef *q;
- FontDrawPacket packet;
- ResultCarWindowArgs window_args;
- Mtx44 ortho_mtx;
- LightDef light;
- u32 x_spans[4] = {26, 35, 156, 165};
- u32 y_spans[6] = {24, 33, 133, 142, 242, 251};
- char car_name_buf[32],parts_name_buf[32];
- GxutilProjection saved_projection;
- u32 scissor_x,scissor_y,scissor_width,scissor_height;
- s32 color;
- window_args.x=x; window_args.y=y; window_args.frame_width=192; window_args.frame_height=278; window_args.fill_width=180; window_args.fill_height=270;
- window_args.list0=x_spans; window_args.count0=4; window_args.list1=y_spans; window_args.count1=6;
- result_draw_window((void *)&window_args);
- car_view=car_get_port_data((s8)view);
- if (!car_view) {
-  for(port=0;port<4;port++) { car_view=car_get_port_data((s8)port); if(car_view) break; }
-  if(!car_view) return;
- }
- car_id=car_view->kind;
- chara_id=sels_get_car_chara_id(car_id);
- font_reset(); font_set_type(4); font_enable_uppercase();
- font_set_spacing(-4.0f,0.0f);
- {
-  font_set_color((GXColor){0xC0, 0xC0, 0xC0, 0x00});
- }
- font_set_pos(x+15,y+16);
- font_set_z(40.0f);
- font_printf("NAME:");
- font_set_pos(x+15,y+32);
- font_print(rob_chara_names[chara_id]);
- font_set_pos(x+15,y+54);
- font_printf("MACHINE");
- font_set_pos(x+15,y+70);
- font_enable_uppercase();
- if(car_id>40) {
-  car_get_garage_record(car_view->body);
-  if(car_view) {
-   garage_record=car_get_garage_record(car_view->body);
-   if(garage_record) font_print(parts_get_car_name(garage_record[0x81A4],garage_record[0x81AC],garage_record[0x81B4],parts_name_buf,0));
-  }
- } else font_print(car_get_name(car_id,LANGUAGE_ENGLISH,car_name_buf));
- if(car_view) {
-  lod=car_get_loaded_lod(car_view,0);
-  GXGetProjectionv((f32 *)&saved_projection);
-  GXGetScissor(&scissor_x,&scissor_y,&scissor_width,&scissor_height);
-  C_MTXOrtho(ortho_mtx,0.0f,480.0f,0.0f,640.0f,0.0f,90000.0f);
-  gx_cache_set_projection(ortho_mtx,1);
-  q=&light_menu_def;
-  light=*q;
-  light.dir[0]=0.3f;
-  light.dir[1]=0.7f;
-  light.dir[2]=-1.0f;
-  CalcSingleLight(&light);
-  result_set_scissor(48,69,180,270);
-  mathutil_mtxA_from_translate_xyz(sprite_get_wide_x(138),208.0f,-1000.0f);
-  mathutil_mtxA_scale_uniform(-50.0f);
-  { f32 wide_width=sprite_get_wide_width(1); mathutil_mtxA_scale_xyz(wide_width,1.0f,1.0f); }
-  mathutil_mtxA_rotate_z(32768); mathutil_mtxA_rotate_x(-16384);
-  gxutil_load_pos_nrm_mtxA(); gx_cache_set_z_mode(1,3,0);
-  parts_set_color_record(car_get_garage_record(car_view->body));
-  car_draw(car_view,lod,car_view,0,car_view->cv,1.0f);
-  gx_cache_set_scissor(scissor_x,scissor_y,scissor_width,scissor_height);
+    Car *car_view;
+    s32 x = pos_x;
+    s32 y = pos_y;
+    s32 port;
+    s32 car_id;
+    s16 chara_id;
+    s8 lod;
+    u8 *garage_record;
+    LightDef *q;
+    FontDrawPacket packet;
+    ResultCarWindowArgs window_args;
+    Mtx44 ortho_mtx;
+    LightDef light;
+    u32 x_spans[4] = {26, 35, 156, 165};
+    u32 y_spans[6] = {24, 33, 133, 142, 242, 251};
+    char car_name_buf[32], parts_name_buf[32];
+    GxutilProjection saved_projection;
+    u32 scissor_x, scissor_y, scissor_width, scissor_height;
+    s32 color;
+    window_args.x = x;
+    window_args.y = y;
+    window_args.frame_width = 192;
+    window_args.frame_height = 278;
+    window_args.fill_width = 180;
+    window_args.fill_height = 270;
+    window_args.list0 = x_spans;
+    window_args.count0 = 4;
+    window_args.list1 = y_spans;
+    window_args.count1 = 6;
+    result_draw_window((void *)&window_args);
+    car_view = car_get_port_data((s8)view);
+    if (!car_view) {
+        for (port = 0; port < 4; port++) {
+            car_view = car_get_port_data((s8)port);
+            if (car_view)
+                break;
+        }
+        if (!car_view)
+            return;
+    }
+    car_id = car_view->kind;
+    chara_id = sels_get_car_chara_id(car_id);
+    font_reset();
+    font_set_type(4);
+    font_enable_uppercase();
+    font_set_spacing(-4.0f, 0.0f);
+    {
+        font_set_color((GXColor){0xC0, 0xC0, 0xC0, 0x00});
+    }
+    font_set_pos(x + 15, y + 16);
+    font_set_z(40.0f);
+    font_printf("NAME:");
+    font_set_pos(x + 15, y + 32);
+    font_print(rob_chara_names[chara_id]);
+    font_set_pos(x + 15, y + 54);
+    font_printf("MACHINE");
+    font_set_pos(x + 15, y + 70);
+    font_enable_uppercase();
+    if (car_id > 40) {
+        car_get_garage_record(car_view->body);
+        if (car_view) {
+            garage_record = car_get_garage_record(car_view->body);
+            if (garage_record)
+                font_print(parts_get_car_name(garage_record[0x81A4], garage_record[0x81AC], garage_record[0x81B4],
+                                              parts_name_buf, 0));
+        }
+    } else
+        font_print(car_get_name(car_id, LANGUAGE_ENGLISH, car_name_buf));
+    if (car_view) {
+        lod = car_get_loaded_lod(car_view, 0);
+        GXGetProjectionv((f32 *)&saved_projection);
+        GXGetScissor(&scissor_x, &scissor_y, &scissor_width, &scissor_height);
+        C_MTXOrtho(ortho_mtx, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, 90000.0f);
+        gx_cache_set_projection(ortho_mtx, 1);
+        q = &light_menu_def;
+        light = *q;
+        light.dir[0] = 0.3f;
+        light.dir[1] = 0.7f;
+        light.dir[2] = -1.0f;
+        CalcSingleLight(&light);
+        result_set_scissor(48, 69, 180, 270);
+        mathutil_mtxA_from_translate_xyz(sprite_get_wide_x(138), 208.0f, -1000.0f);
+        mathutil_mtxA_scale_uniform(-50.0f);
+        {
+            f32 wide_width = sprite_get_wide_width(1);
+            mathutil_mtxA_scale_xyz(wide_width, 1.0f, 1.0f);
+        }
+        mathutil_mtxA_rotate_z(32768);
+        mathutil_mtxA_rotate_x(-16384);
+        gxutil_load_pos_nrm_mtxA();
+        gx_cache_set_z_mode(1, 3, 0);
+        parts_set_color_record(car_get_garage_record(car_view->body));
+        car_draw(car_view, lod, car_view, 0, car_view->cv, 1.0f);
+        gx_cache_set_scissor(scissor_x, scissor_y, scissor_width, scissor_height);
 #if VERSION == VERSION_JPN
-  GXSetProjectionv((f32 *)&saved_projection);
+        GXSetProjectionv((f32 *)&saved_projection);
 #else
-  gxutil_set_projectionv(&saved_projection);
+        gxutil_set_projectionv(&saved_projection);
 #endif
- }
- { s16 raw_color = car_view->cv;
- if(raw_color<0) color=0; else { color=3; if(raw_color<=3) color=raw_color; }
- }
- packet=sprite_default_packet;
- packet.image=(s16)color|(bitmap_chara_by_chara_id[chara_id]<<8);
- packet.x=x+96;
- packet.y=y+11;
- packet.z=10.0f;
- packet.alpha=1.0f;
- packet.flags=6;
- SprToBuf(&packet);
+    }
+    {
+        s16 raw_color = car_view->cv;
+        if (raw_color < 0)
+            color = 0;
+        else {
+            color = 3;
+            if (raw_color <= 3)
+                color = raw_color;
+        }
+    }
+    packet = sprite_default_packet;
+    packet.image = (s16)color | (bitmap_chara_by_chara_id[chara_id] << 8);
+    packet.x = x + 96;
+    packet.y = y + 11;
+    packet.z = 10.0f;
+    packet.alpha = 1.0f;
+    packet.flags = 6;
+    SprToBuf(&packet);
 }
 
 /* fzgx:end result_draw_car_window */

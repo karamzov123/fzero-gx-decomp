@@ -221,68 +221,68 @@ void SndInitState(u32 externalMemory, u32 bankRamSize, u32 waveRamSize, u32 bank
 }
 
 u32 SndExit(void) {
-	SndState *base;
-	SndState *state;
-	u32 val;
-	char buf[0x404];
+    SndState *base;
+    SndState *state;
+    u32 val;
+    char buf[0x404];
 
-	base = sndState;
-	base->command = 0xA0000110;
+    base = sndState;
+    base->command = 0xA0000110;
 
-	SndKillVoices(0xA0000100);
-	SndReleaseAllTracks();
-	SndExecMixCommand(0x10, 0xA0000500, 0);
+    SndKillVoices(0xA0000100);
+    SndReleaseAllTracks();
+    SndExecMixCommand(0x10, 0xA0000500, 0);
 
-	state = sndState;
-	if (state->externalMemory == 0) {
-		OSFreeToHeap(__OSCurrHeap, (void *)state->bankRam);
-		ARFree(&val);
-		state = sndState;
-		if (state->waveRamSize != val) {
-			sprintf(buf, snd_str_not_sound_allocation_size, val);
-			return val;
-		}
-	}
+    state = sndState;
+    if (state->externalMemory == 0) {
+        OSFreeToHeap(__OSCurrHeap, (void *)state->bankRam);
+        ARFree(&val);
+        state = sndState;
+        if (state->waveRamSize != val) {
+            sprintf(buf, snd_str_not_sound_allocation_size, val);
+            return val;
+        }
+    }
 
-	state = sndState;
-	switch (state->auxAFxType) {
-	case 0:
-		AXFXReverbStdShutdown(&snd_aux_a_reverb_std);
-		break;
-	case 1:
-		AXFXReverbHiShutdown(&snd_aux_a_reverb_hi);
-		break;
-	case 2:
-		AXFXChorusShutdown(&snd_aux_a_chorus);
-		break;
-	case 3:
-		AXFXDelayShutdown(&snd_aux_a_delay);
-		break;
+    state = sndState;
+    switch (state->auxAFxType) {
+    case 0:
+        AXFXReverbStdShutdown(&snd_aux_a_reverb_std);
+        break;
+    case 1:
+        AXFXReverbHiShutdown(&snd_aux_a_reverb_hi);
+        break;
+    case 2:
+        AXFXChorusShutdown(&snd_aux_a_chorus);
+        break;
+    case 3:
+        AXFXDelayShutdown(&snd_aux_a_delay);
+        break;
 #if VERSION == VERSION_PAL
-	case 4:
-		AXFXReverbHiShutdownDpl2(&snd_aux_a_reverb_hi_dpl2);
-		break;
+    case 4:
+        AXFXReverbHiShutdownDpl2(&snd_aux_a_reverb_hi_dpl2);
+        break;
 #endif
-	}
-	AXRegisterAuxACallback(0, 0);
+    }
+    AXRegisterAuxACallback(0, 0);
 
-	state = sndState;
-	switch (state->auxBFxType) {
-	case 0:
-		AXFXReverbStdShutdown(&snd_aux_b_reverb_std);
-		break;
-	case 1:
-		AXFXReverbHiShutdown(&snd_aux_b_reverb_hi);
-		break;
-	case 2:
-		AXFXChorusShutdown(&snd_aux_b_chorus);
-		break;
-	case 3:
-		AXFXDelayShutdown(&snd_aux_b_delay);
-		break;
-	}
-	AXRegisterAuxBCallback(0, 0);
-	return 0;
+    state = sndState;
+    switch (state->auxBFxType) {
+    case 0:
+        AXFXReverbStdShutdown(&snd_aux_b_reverb_std);
+        break;
+    case 1:
+        AXFXReverbHiShutdown(&snd_aux_b_reverb_hi);
+        break;
+    case 2:
+        AXFXChorusShutdown(&snd_aux_b_chorus);
+        break;
+    case 3:
+        AXFXDelayShutdown(&snd_aux_b_delay);
+        break;
+    }
+    AXRegisterAuxBCallback(0, 0);
+    return 0;
 }
 
 #if VERSION == VERSION_PAL

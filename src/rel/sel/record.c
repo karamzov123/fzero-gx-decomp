@@ -246,7 +246,7 @@ static void record_draw_dialog_box(const char *str, s32 y) {
 #if VERSION == VERSION_JPN
 static
 #endif
-void record_draw_yes_no(s32 y, u8 choice) {
+    void record_draw_yes_no(s32 y, u8 choice) {
     GXColor from = {0xA0, 0x50, 0x50, 0x00};
     GXColor to = {0xA0, 0xA0, 0xA0, 0x00};
     GXColor col = color_pulse(from, to, 1.0f);

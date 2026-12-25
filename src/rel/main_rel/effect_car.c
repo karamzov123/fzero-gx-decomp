@@ -2107,53 +2107,54 @@ static inline f32 effect_car_rand_unit(void) {
 }
 
 void effect_car_spawn_water_smoke(EffectObject *car, void *ground_normal) {
- f32 speed, accel, color, spread;
- u8 count;
- EffectObject packet;
- Vec3 pos;
- f32 *dir = ground_normal;
+    f32 speed, accel, color, spread;
+    u8 count;
+    EffectObject packet;
+    Vec3 pos;
+    f32 *dir = ground_normal;
 
- speed=car_get_speed(car->car_index);
- if (speed < 300.0f) return;
- memset(&packet,0,sizeof(EffectObject));
- packet.car_index=car->car_index;
- packet.type=ET_CAR_WATER_SMOKE;
- packet.view_count_mask=1;
- packet.model=effect_models->entries[EFFECT_MODEL_22].model;
- {
-  static const Vec3 init = {0.0f, 0.1f, 1.5f};
-  pos = init;
- }
- mathutil_mtxA_set_3x3(car->mtx);
- mathutil_mtxA_set_translate((Vec3 *)&car->pos.x);
- mathutil_mtxA_tf_point(&pos, &pos);
- count=1;
- while(count) {
-  packet.pos=pos;
-  packet.timer=60.0f*(0.2f+(effect_rand15()/32767.0f));
-  packet.timer*=CLAMP_LOW_FIRST(speed/1000.0f, 0.0, 1.0);
-  spread=CLAMP_LOW_FIRST(speed/1250.0f, 0.2f, 0.8);
-  packet.vel.x+=spread*((effect_rand15()/32767.0f)-0.5);
-  packet.vel.z+=spread*((effect_rand15()/32767.0f)-0.5);
-  accel=0.1f+speed/1000.0f;
-  packet.vel.x+=dir[0]*accel;
-  packet.vel.y+=dir[1]*accel;
-  packet.vel.z+=dir[2]*accel;
-  packet.pos.x-=packet.vel.x;
-  packet.pos.y-=packet.vel.y;
-  packet.pos.z-=packet.vel.z;
-  packet.scale=0.1+CLAMP_LOW_FIRST(speed/5000.0f, 0.0, 0.2);
-  packet.scale_target=30.0+effect_car_rand_unit()*CLAMP_LOW_FIRST(speed/25.0f, 10.0, 40.0);
-  color=0.8f+0.2f*(effect_rand15()/32767.0f);
-  packet.color.x=(136.0f*(0.5f*(1.0f+color)))/255.0f;
-  packet.color.y=(136.0f*color)/255.0f;
-  packet.color.z=(136.0f*color)/255.0f;
-  packet.drag=0.0003*(effect_rand15()/32767.0f);
-  packet.drag_target=0.02+speed/1000.0f;
-  packet.per_type_short_a=182;
-  effect_spawn_for_car(&packet);
-  count--;
- }
+    speed = car_get_speed(car->car_index);
+    if (speed < 300.0f)
+        return;
+    memset(&packet, 0, sizeof(EffectObject));
+    packet.car_index = car->car_index;
+    packet.type = ET_CAR_WATER_SMOKE;
+    packet.view_count_mask = 1;
+    packet.model = effect_models->entries[EFFECT_MODEL_22].model;
+    {
+        static const Vec3 init = {0.0f, 0.1f, 1.5f};
+        pos = init;
+    }
+    mathutil_mtxA_set_3x3(car->mtx);
+    mathutil_mtxA_set_translate((Vec3 *)&car->pos.x);
+    mathutil_mtxA_tf_point(&pos, &pos);
+    count = 1;
+    while (count) {
+        packet.pos = pos;
+        packet.timer = 60.0f * (0.2f + (effect_rand15() / 32767.0f));
+        packet.timer *= CLAMP_LOW_FIRST(speed / 1000.0f, 0.0, 1.0);
+        spread = CLAMP_LOW_FIRST(speed / 1250.0f, 0.2f, 0.8);
+        packet.vel.x += spread * ((effect_rand15() / 32767.0f) - 0.5);
+        packet.vel.z += spread * ((effect_rand15() / 32767.0f) - 0.5);
+        accel = 0.1f + speed / 1000.0f;
+        packet.vel.x += dir[0] * accel;
+        packet.vel.y += dir[1] * accel;
+        packet.vel.z += dir[2] * accel;
+        packet.pos.x -= packet.vel.x;
+        packet.pos.y -= packet.vel.y;
+        packet.pos.z -= packet.vel.z;
+        packet.scale = 0.1 + CLAMP_LOW_FIRST(speed / 5000.0f, 0.0, 0.2);
+        packet.scale_target = 30.0 + effect_car_rand_unit() * CLAMP_LOW_FIRST(speed / 25.0f, 10.0, 40.0);
+        color = 0.8f + 0.2f * (effect_rand15() / 32767.0f);
+        packet.color.x = (136.0f * (0.5f * (1.0f + color))) / 255.0f;
+        packet.color.y = (136.0f * color) / 255.0f;
+        packet.color.z = (136.0f * color) / 255.0f;
+        packet.drag = 0.0003 * (effect_rand15() / 32767.0f);
+        packet.drag_target = 0.02 + speed / 1000.0f;
+        packet.per_type_short_a = 182;
+        effect_spawn_for_car(&packet);
+        count--;
+    }
 }
 void effect_car_spawn_spin_atk(EffectObject *car) {
     s32 result;
@@ -2477,96 +2478,111 @@ static void effect_car_stripped_tenth_and_nine_constants(f32 *f) {
     f[0] = v[0] + v[1] + v[2] + v[3];
 }
 void effect_car_spawn_break_smoke(EffectObject *car, Vec3 *dir, u32 random_skip, f32 base_scale, f32 target_scale) {
- u8 count;
- CarBody *body;
- f32 speed, push, extra_scale, jitter;
- EffectObject smoke;
- Vec3 smoke_pos;
- f32 r, c;
- f64 clamp;
- AvModelArchive **slot;
- body=car->user_data;
- speed=car_get_speed(car->car_index);
- if ((s32)random_skip != 0) {
-  if(speed < 100.0f) {
-   if((effect_rand15() & 0xffff) % 3 != 0) return;
-  } else {
-   if((effect_rand15() & 0xffff) % 4 == 0) return;
-  }
- }
- memset( &smoke,0,sizeof(EffectObject));
- slot=&effect_models;
- smoke.car_index=car->car_index;
- smoke.type=ET_CAR_BREAK_SMOKE;
- smoke.view_count_mask=0xffff;
- /* Read the resource manager pointer once for this effect. */
- smoke.model=(*slot)->entries[EFFECT_MODEL_41].model;
- {
-  Vec3 init = {0.0f, 0.1f, 1.5f};
-  smoke_pos = init;
- }
- mathutil_mtxA_set_3x3(car->mtx);
- mathutil_mtxA_set_translate(&car->pos);
- mathutil_mtxA_tf_point( &smoke_pos, &smoke_pos);
- if(speed < 500.0f) count=1;
- if(500.0f <= speed && speed < 800.0f) count=2;
- if(800.0f <= speed && speed < 1000.0f) count=3;
- if(1000.0f <= speed) count=5;
- push=speed/2500.0f;
- extra_scale=speed/5000.0f;
- jitter=0.4f;
- while(count) {
-  smoke.pos=smoke_pos;
-  smoke.vel=car->vel;
-  if(target_scale > 50.0f) {
-   r=effect_rand15()/32767.0f;
-   r=0.6f*r;
-   c=0.9f+r;
-   c=60.0f*c;
-   c=3.0f*c;
-   smoke.timer=(s32)c;
-  } else {
-   r=effect_rand15()/32767.0f;
-   r=0.6f*r;
-   c=0.9f+r;
-   c=60.0f*c;
-   smoke.timer=(s32)c;
-  }
-  smoke.vel.x=smoke.vel.x+(f64)(jitter*(effect_rand15()/32767.0f-0.5));
-  smoke.vel.z=smoke.vel.z+(f64)(jitter*(effect_rand15()/32767.0f-0.5));
-  smoke.vel.x=smoke.vel.x+(f32)(dir->x*push);
-  smoke.vel.y=smoke.vel.y+(f32)(dir->y*push);
-  smoke.vel.z=smoke.vel.z+(f32)(dir->z*push);
-  smoke.pos.x=smoke.pos.x-smoke.vel.x; smoke.pos.y=smoke.pos.y-smoke.vel.y; smoke.pos.z=smoke.pos.z-smoke.vel.z;
-  if(extra_scale < 0.0) clamp=0.0;
-  else if(extra_scale > 0.2) clamp=0.2;
-  else clamp=extra_scale;
-  smoke.scale=base_scale+clamp;
-  if(base_scale < 1.0f) smoke.scale_target=30.0+(f64)(5.0*(effect_rand15()/32767.0f));
-  else smoke.scale_target=target_scale+(f64)(10.0*(effect_rand15()/32767.0f));
-  if(base_scale < 1.0f) {
-   r=effect_rand15()/32767.0f;
-   r=0.2f*r;
-   c=0.8f+r;
-   smoke.color.x=(255.0f*(0.5f*(1.0f+c)))/255.0f;
-   smoke.color.y=(224.0f*c)/255.0f;
-   smoke.color.z=(176.0f*c)/255.0f;
-  } else {
-   r=effect_rand15()/32767.0f;
-   r=0.2f*r;
-   c=0.8f+r;
-   c=0.5f*c;
-   smoke.color.x=(255.0f*(0.5f*(1.0f+c)))/255.0f;
-   smoke.color.y=(224.0f*c)/255.0f;
-   smoke.color.z=(176.0f*c)/255.0f;
-  }
-  smoke.drag=0.0003*(effect_rand15()/32767.0f);
-  smoke.drag_target=0.02+speed/1000.0f;
-  smoke.per_type_short_a=0x16c;
-  if(body->camera_slot != -1) effect_spawn_for_car_pool2(&smoke);
-  else effect_spawn_for_car(&smoke);
-  count--;
- }
+    u8 count;
+    CarBody *body;
+    f32 speed, push, extra_scale, jitter;
+    EffectObject smoke;
+    Vec3 smoke_pos;
+    f32 r, c;
+    f64 clamp;
+    AvModelArchive **slot;
+    body = car->user_data;
+    speed = car_get_speed(car->car_index);
+    if ((s32)random_skip != 0) {
+        if (speed < 100.0f) {
+            if ((effect_rand15() & 0xffff) % 3 != 0)
+                return;
+        } else {
+            if ((effect_rand15() & 0xffff) % 4 == 0)
+                return;
+        }
+    }
+    memset(&smoke, 0, sizeof(EffectObject));
+    slot = &effect_models;
+    smoke.car_index = car->car_index;
+    smoke.type = ET_CAR_BREAK_SMOKE;
+    smoke.view_count_mask = 0xffff;
+    /* Read the resource manager pointer once for this effect. */
+    smoke.model = (*slot)->entries[EFFECT_MODEL_41].model;
+    {
+        Vec3 init = {0.0f, 0.1f, 1.5f};
+        smoke_pos = init;
+    }
+    mathutil_mtxA_set_3x3(car->mtx);
+    mathutil_mtxA_set_translate(&car->pos);
+    mathutil_mtxA_tf_point(&smoke_pos, &smoke_pos);
+    if (speed < 500.0f)
+        count = 1;
+    if (500.0f <= speed && speed < 800.0f)
+        count = 2;
+    if (800.0f <= speed && speed < 1000.0f)
+        count = 3;
+    if (1000.0f <= speed)
+        count = 5;
+    push = speed / 2500.0f;
+    extra_scale = speed / 5000.0f;
+    jitter = 0.4f;
+    while (count) {
+        smoke.pos = smoke_pos;
+        smoke.vel = car->vel;
+        if (target_scale > 50.0f) {
+            r = effect_rand15() / 32767.0f;
+            r = 0.6f * r;
+            c = 0.9f + r;
+            c = 60.0f * c;
+            c = 3.0f * c;
+            smoke.timer = (s32)c;
+        } else {
+            r = effect_rand15() / 32767.0f;
+            r = 0.6f * r;
+            c = 0.9f + r;
+            c = 60.0f * c;
+            smoke.timer = (s32)c;
+        }
+        smoke.vel.x = smoke.vel.x + (f64)(jitter * (effect_rand15() / 32767.0f - 0.5));
+        smoke.vel.z = smoke.vel.z + (f64)(jitter * (effect_rand15() / 32767.0f - 0.5));
+        smoke.vel.x = smoke.vel.x + (f32)(dir->x * push);
+        smoke.vel.y = smoke.vel.y + (f32)(dir->y * push);
+        smoke.vel.z = smoke.vel.z + (f32)(dir->z * push);
+        smoke.pos.x = smoke.pos.x - smoke.vel.x;
+        smoke.pos.y = smoke.pos.y - smoke.vel.y;
+        smoke.pos.z = smoke.pos.z - smoke.vel.z;
+        if (extra_scale < 0.0)
+            clamp = 0.0;
+        else if (extra_scale > 0.2)
+            clamp = 0.2;
+        else
+            clamp = extra_scale;
+        smoke.scale = base_scale + clamp;
+        if (base_scale < 1.0f)
+            smoke.scale_target = 30.0 + (f64)(5.0 * (effect_rand15() / 32767.0f));
+        else
+            smoke.scale_target = target_scale + (f64)(10.0 * (effect_rand15() / 32767.0f));
+        if (base_scale < 1.0f) {
+            r = effect_rand15() / 32767.0f;
+            r = 0.2f * r;
+            c = 0.8f + r;
+            smoke.color.x = (255.0f * (0.5f * (1.0f + c))) / 255.0f;
+            smoke.color.y = (224.0f * c) / 255.0f;
+            smoke.color.z = (176.0f * c) / 255.0f;
+        } else {
+            r = effect_rand15() / 32767.0f;
+            r = 0.2f * r;
+            c = 0.8f + r;
+            c = 0.5f * c;
+            smoke.color.x = (255.0f * (0.5f * (1.0f + c))) / 255.0f;
+            smoke.color.y = (224.0f * c) / 255.0f;
+            smoke.color.z = (176.0f * c) / 255.0f;
+        }
+        smoke.drag = 0.0003 * (effect_rand15() / 32767.0f);
+        smoke.drag_target = 0.02 + speed / 1000.0f;
+        smoke.per_type_short_a = 0x16c;
+        if (body->camera_slot != -1)
+            effect_spawn_for_car_pool2(&smoke);
+        else
+            effect_spawn_for_car(&smoke);
+        count--;
+    }
 }
 
 /* Random offset in [-1, 1]. */

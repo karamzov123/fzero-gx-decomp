@@ -554,24 +554,30 @@ void bg_lig_init_rain_road_textures(BgLigWork *work) {
     int frame, drop, density, y, drop_x;
     mem_util_set(ripples->noise, 0, sizeof(ripples->noise));
     noise = ripples->noise;
-    for (block=0; block<16; block++) {
-        for(row=0;row<8;row++) {
-            for(col=0;col<8;col++) {
-                texel=row*8+col;
-                byte_index=texel/2;
-                odd=texel%2;
-                if(byte_index+block*32<512) {
-                    chance=base_chance[block];
-                    slope=slope_x[block];
-                    if(slope>0) chance+=col*slope;
-                    else chance+=(col-7)*slope;
-                    slope=slope_y[block];
-                    if(slope>0) chance+=row*slope;
-                    else chance+=(row-7)*slope;
-                    if(rand15()%100<chance) {
-                        intensity=rand15()%intensity_range[block];
-                        if(odd) noise[block*32+byte_index]|=intensity;
-                        else noise[block*32+byte_index]|=intensity<<4;
+    for (block = 0; block < 16; block++) {
+        for (row = 0; row < 8; row++) {
+            for (col = 0; col < 8; col++) {
+                texel = row * 8 + col;
+                byte_index = texel / 2;
+                odd = texel % 2;
+                if (byte_index + block * 32 < 512) {
+                    chance = base_chance[block];
+                    slope = slope_x[block];
+                    if (slope > 0)
+                        chance += col * slope;
+                    else
+                        chance += (col - 7) * slope;
+                    slope = slope_y[block];
+                    if (slope > 0)
+                        chance += row * slope;
+                    else
+                        chance += (row - 7) * slope;
+                    if (rand15() % 100 < chance) {
+                        intensity = rand15() % intensity_range[block];
+                        if (odd)
+                            noise[block * 32 + byte_index] |= intensity;
+                        else
+                            noise[block * 32 + byte_index] |= intensity << 4;
                     }
                 }
             }
@@ -579,29 +585,30 @@ void bg_lig_init_rain_road_textures(BgLigWork *work) {
     }
     DCFlushRange(ripples->noise, sizeof(ripples->noise));
     mem_util_set(ripples->frames, 0, sizeof(ripples->frames));
-    for(density=0;density<4;density++) {
-        ripples->densities[density]=density*3+1;
-        for(frame=0;frame<8;frame++) {
-            for(drop=0;drop<ripples->densities[density];drop++) {
-                drop_x=rand15()%16;
-                y=rand15()%16;
-                ripples->frames[density][frame].pixels[drop_x+y*16]=16;
-                ripples->frames[density][(frame+1)%8].pixels[drop_x+y*16]=1;
-                ripples->frames[density][(frame+2)%8].pixels[drop_x+y*16]=17;
+    for (density = 0; density < 4; density++) {
+        ripples->densities[density] = density * 3 + 1;
+        for (frame = 0; frame < 8; frame++) {
+            for (drop = 0; drop < ripples->densities[density]; drop++) {
+                drop_x = rand15() % 16;
+                y = rand15() % 16;
+                ripples->frames[density][frame].pixels[drop_x + y * 16] = 16;
+                ripples->frames[density][(frame + 1) % 8].pixels[drop_x + y * 16] = 1;
+                ripples->frames[density][(frame + 2) % 8].pixels[drop_x + y * 16] = 17;
             }
         }
     }
     DCFlushRange(ripples->frames, sizeof(ripples->frames));
-    GXInitTexObj(&ripples->noise_tex_obj, ripples->noise,32,32,0,1,1,0);
-    GXInitTexObjLOD(&ripples->noise_tex_obj,1,1,0.0f,0.0f,0.0f,0,0,0);
+    GXInitTexObj(&ripples->noise_tex_obj, ripples->noise, 32, 32, 0, 1, 1, 0);
+    GXInitTexObjLOD(&ripples->noise_tex_obj, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     {
-    int tex_frame, tex_density;
-    for(tex_density=0;tex_density<4;tex_density++) {
-        for(tex_frame=0;tex_frame<8;tex_frame++) {
-            GXInitTexObj(&ripples->frames[tex_density][tex_frame].tex_obj,ripples->frames[tex_density][tex_frame].pixels,16,16,2,1,1,0);
-            GXInitTexObjLOD(&ripples->frames[tex_density][tex_frame].tex_obj,0,0,0.0f,0.0f,0.0f,0,0,0);
+        int tex_frame, tex_density;
+        for (tex_density = 0; tex_density < 4; tex_density++) {
+            for (tex_frame = 0; tex_frame < 8; tex_frame++) {
+                GXInitTexObj(&ripples->frames[tex_density][tex_frame].tex_obj,
+                             ripples->frames[tex_density][tex_frame].pixels, 16, 16, 2, 1, 1, 0);
+                GXInitTexObjLOD(&ripples->frames[tex_density][tex_frame].tex_obj, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+            }
         }
-    }
     }
     GXInvalidateTexAll();
     current_background.material_callbacks[0] = bg_lig_append_rain_road_stages;

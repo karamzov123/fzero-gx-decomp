@@ -293,35 +293,35 @@ void bg_san_init_dust(BgSanWork *obj) {
 }
 
 void bg_san_update_dust(BgSanWork *obj) {
-	s32 i;
+    s32 i;
 
-	for (i = 0; i < 0x14; i++) {
-		if (obj->dust[i].life > 0) {
-			f64 t;
+    for (i = 0; i < 0x14; i++) {
+        if (obj->dust[i].life > 0) {
+            f64 t;
 
-			obj->dust[i].vel.x *= 0.98;
-			obj->dust[i].vel.y *= 0.98;
-			obj->dust[i].vel.z *= 0.98;
-			obj->dust[i].vel.y = obj->dust[i].vel.y - 0.08f;
-			obj->dust[i].pos.x = obj->dust[i].pos.x + obj->dust[i].vel.x;
-			obj->dust[i].pos.y = obj->dust[i].pos.y + obj->dust[i].vel.y;
-			obj->dust[i].pos.z = obj->dust[i].pos.z + obj->dust[i].vel.z;
-			obj->dust[i].angle = obj->dust[i].angle + obj->dust[i].angular_speed;
-			obj->dust[i].angular_speed *= 0.99;
-			t = 0.02 * (400.0f - obj->dust[i].size);
-			obj->dust[i].size = obj->dust[i].size + t;
-			if (obj->dust[i].life < 0x50) {
-				f32 t = obj->dust[i].life / 80.0f;
+            obj->dust[i].vel.x *= 0.98;
+            obj->dust[i].vel.y *= 0.98;
+            obj->dust[i].vel.z *= 0.98;
+            obj->dust[i].vel.y = obj->dust[i].vel.y - 0.08f;
+            obj->dust[i].pos.x = obj->dust[i].pos.x + obj->dust[i].vel.x;
+            obj->dust[i].pos.y = obj->dust[i].pos.y + obj->dust[i].vel.y;
+            obj->dust[i].pos.z = obj->dust[i].pos.z + obj->dust[i].vel.z;
+            obj->dust[i].angle = obj->dust[i].angle + obj->dust[i].angular_speed;
+            obj->dust[i].angular_speed *= 0.99;
+            t = 0.02 * (400.0f - obj->dust[i].size);
+            obj->dust[i].size = obj->dust[i].size + t;
+            if (obj->dust[i].life < 0x50) {
+                f32 t = obj->dust[i].life / 80.0f;
 
-				obj->dust[i].color.x = obj->dust[i].color.x * t;
-				obj->dust[i].color.y = obj->dust[i].color.y * t;
-				obj->dust[i].color.z = obj->dust[i].color.z * t;
-			}
-			if (obj->dust[i].life > 0) {
-				obj->dust[i].life--;
-			}
-		}
-	}
+                obj->dust[i].color.x = obj->dust[i].color.x * t;
+                obj->dust[i].color.y = obj->dust[i].color.y * t;
+                obj->dust[i].color.z = obj->dust[i].color.z * t;
+            }
+            if (obj->dust[i].life > 0) {
+                obj->dust[i].life--;
+            }
+        }
+    }
 }
 
 typedef struct {
@@ -365,49 +365,49 @@ static inline u8 scale_to_byte(f32 value, f32 scale) {
 }
 
 void bg_san_draw_dust_particle(OrdTblNode *node) {
-	BackgroundQuad obj;
-	Vec3 pos;
-	void *handle;
-	BgSanDust *src;
-	AvModel *model;
+    BackgroundQuad obj;
+    Vec3 pos;
+    void *handle;
+    BgSanDust *src;
+    AvModel *model;
 
-	src = ((BgSanDustNode *)node)->dust;
-	model = effect_models->entries[EFFECT_MODEL_46].model;
-	mathutil_mtxA_from_mtxB();
-	mathutil_mtxA_tf_point(&src->pos, &pos);
-	mathutil_mtxA_from_translate(&pos);
-	mathutil_mtxA_rotate_z((s16)src->angle);
-	memset(&obj, 0, 0x40);
-	mathutil_mtxA_to_mtx(obj.mtx);
-	obj.half_size = 0.70710677f * src->size;
-	obj.color.r = scale_to_byte((u8)src->color.x, 1.0f);
-	obj.color.g = scale_to_byte((u8)src->color.y, 1.0f);
-	obj.color.b = scale_to_byte((u8)src->color.z, 1.0f);
-	obj.color.a = 0xFF;
-	obj.flags |= 2;
-	obj.cull_radius = 2.0 * obj.half_size;
-	handle = model->textureObjects;
-	gx_cache_set_num_chans(0);
-	gx_cache_set_cull_mode(1);
-	gx_cache_load_tex_obj(handle, 0);
-	gx_cache_set_tex_coord_gen2(0, 1, 4, 0x3c, 0, 0x7d);
-	gx_cache_set_tev_order(0, 0, 0, 0xff);
-	gx_cache_set_tev_swap_mode(0, 0, 0);
-	gx_cache_set_tev_kcolor_sel(0, 0xc);
-	gx_cache_set_tev_kalpha_sel(0, 0x1c);
-	gx_cache_set_tev_direct(0);
-	gx_cache_set_tev_color_in(0, 0xf, 0xe, 8, 0xf);
-	gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-	gx_cache_set_tev_alpha_in(0, 7, 6, 4, 7);
-	gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
-	gx_cache_set_num_tev_stages(1);
-	gx_cache_set_num_tex_gens(1);
-	gx_cache_set_z_mode(1, 7, 0);
-	gxutil_set_fog_enable(0);
-	gx_cache_set_blend_mode(1, 3, 1, 7);
-	gx_cache_set_z_mode(1, 3, 0);
-	mathutil_mtxA_from_identity();
-	bg_draw_quad(&obj);
+    src = ((BgSanDustNode *)node)->dust;
+    model = effect_models->entries[EFFECT_MODEL_46].model;
+    mathutil_mtxA_from_mtxB();
+    mathutil_mtxA_tf_point(&src->pos, &pos);
+    mathutil_mtxA_from_translate(&pos);
+    mathutil_mtxA_rotate_z((s16)src->angle);
+    memset(&obj, 0, 0x40);
+    mathutil_mtxA_to_mtx(obj.mtx);
+    obj.half_size = 0.70710677f * src->size;
+    obj.color.r = scale_to_byte((u8)src->color.x, 1.0f);
+    obj.color.g = scale_to_byte((u8)src->color.y, 1.0f);
+    obj.color.b = scale_to_byte((u8)src->color.z, 1.0f);
+    obj.color.a = 0xFF;
+    obj.flags |= 2;
+    obj.cull_radius = 2.0 * obj.half_size;
+    handle = model->textureObjects;
+    gx_cache_set_num_chans(0);
+    gx_cache_set_cull_mode(1);
+    gx_cache_load_tex_obj(handle, 0);
+    gx_cache_set_tex_coord_gen2(0, 1, 4, 0x3c, 0, 0x7d);
+    gx_cache_set_tev_order(0, 0, 0, 0xff);
+    gx_cache_set_tev_swap_mode(0, 0, 0);
+    gx_cache_set_tev_kcolor_sel(0, 0xc);
+    gx_cache_set_tev_kalpha_sel(0, 0x1c);
+    gx_cache_set_tev_direct(0);
+    gx_cache_set_tev_color_in(0, 0xf, 0xe, 8, 0xf);
+    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_alpha_in(0, 7, 6, 4, 7);
+    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_num_tev_stages(1);
+    gx_cache_set_num_tex_gens(1);
+    gx_cache_set_z_mode(1, 7, 0);
+    gxutil_set_fog_enable(0);
+    gx_cache_set_blend_mode(1, 3, 1, 7);
+    gx_cache_set_z_mode(1, 3, 0);
+    mathutil_mtxA_from_identity();
+    bg_draw_quad(&obj);
 }
 
 #include "rel/main_rel/bg_lig.h"

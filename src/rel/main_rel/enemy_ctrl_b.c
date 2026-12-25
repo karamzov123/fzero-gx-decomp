@@ -272,92 +272,83 @@ struct HudCourseMapMarkFade hud_course_map_mark_fade;
 
 /* fzgx:begin hud_draw_screen */
 void hud_draw_screen(void) {
-	s32 i;
-	u32 x;
-	u32 *p;
+    s32 i;
+    u32 x;
+    u32 *p;
 
-	if (((2) == mode_current) && (game_get_submode() == SMD_GAME_COURSE_INTRO || game_get_submode() == SMD_GAME_CUSTOMIZE)) {
-		return;
-	}
+    if (((2) == mode_current) &&
+        (game_get_submode() == SMD_GAME_COURSE_INTRO || game_get_submode() == SMD_GAME_CUSTOMIZE)) {
+        return;
+    }
 
-	if ((((mode_current) == ((2)))) && game_get_submode() == SMD_GAME_COURSE_VIEW) {
-		hud_draw_course_view();
-	} else {
-		hud_course_view_venue_x = 632.0f;
-		hud_course_view_course_name_x = -68.0f;
-		hud_course_view_unread_429 = 429.0f;
-		hud_course_view_unread_460 = 460.0f;
-		hud_course_view_unread_91 = 91.0f;
-		hud_course_view_unread_160_a = 160.0f;
-		hud_course_view_unread_160_b = 160.0f;
-	}
+    if ((((mode_current) == ((2)))) && game_get_submode() == SMD_GAME_COURSE_VIEW) {
+        hud_draw_course_view();
+    } else {
+        hud_course_view_venue_x = 632.0f;
+        hud_course_view_course_name_x = -68.0f;
+        hud_course_view_unread_429 = 429.0f;
+        hud_course_view_unread_460 = 460.0f;
+        hud_course_view_unread_91 = 91.0f;
+        hud_course_view_unread_160_a = 160.0f;
+        hud_course_view_unread_160_b = 160.0f;
+    }
 
-	for (i = 0, p = hud_flags; i < 4; i++, p++) {
-		x = *p;
-		if (x & 1) {
-			*p = ~x;
-		}
-	}
+    for (i = 0, p = hud_flags; i < 4; i++, p++) {
+        x = *p;
+        if (x & 1) {
+            *p = ~x;
+        }
+    }
 
-	if (bitmap_is_loaded(0x94) == 0) {
-		return;
-	}
+    if (bitmap_is_loaded(0x94) == 0) {
+        return;
+    }
 
-	if (camera_get_view_count() == 1) {
-		sprite_set_wide_anchor(0x60);
-	}
+    if (camera_get_view_count() == 1) {
+        sprite_set_wide_anchor(0x60);
+    }
 
-	if ((hud_flags[0] >> 31) && camera_is_free_active() == 0 && game_race_state.player_count < 2) {
-		u8 face_count = face_get_entry_count();
+    if ((hud_flags[0] >> 31) && camera_is_free_active() == 0 && game_race_state.player_count < 2) {
+        u8 face_count = face_get_entry_count();
 
-		if ((race_select.flags & 0x40000000) == 0) {
-			HudRankFaceEntry layout[6] = {
-				{24, 24, 72.0f, 18, 24},
-				{24, 102, 64.0f, 18, 102},
-				{24, 172, 64.0f, 18, 172},
-				{24, 242, 56.0f, 20, 242},
-				{24, 304, 56.0f, 20, 304},
-				{24, 366, 56.0f, 20, 366}
-			};
+        if ((race_select.flags & 0x40000000) == 0) {
+            HudRankFaceEntry layout[6] = {{24, 24, 72.0f, 18, 24},   {24, 102, 64.0f, 18, 102},
+                                          {24, 172, 64.0f, 18, 172}, {24, 242, 56.0f, 20, 242},
+                                          {24, 304, 56.0f, 20, 304}, {24, 366, 56.0f, 20, 366}};
 
-			hud_draw_rank_faces(layout, face_count, 1);
-		} else {
-			HudRankFaceEntry layout[6] = {
-				{20, 21, 72.0f, 18, 21},
-				{20, 100, 58.0f, 17, 100},
-				{20, 164, 58.0f, 17, 164},
-				{20, 228, 50.0f, 19, 228},
-				{20, 284, 50.0f, 19, 284},
-				{20, 339, 50.0f, 19, 339}
-			};
+            hud_draw_rank_faces(layout, face_count, 1);
+        } else {
+            HudRankFaceEntry layout[6] = {{20, 21, 72.0f, 18, 21},   {20, 100, 58.0f, 17, 100},
+                                          {20, 164, 58.0f, 17, 164}, {20, 228, 50.0f, 19, 228},
+                                          {20, 284, 50.0f, 19, 284}, {20, 339, 50.0f, 19, 339}};
 
-			hud_draw_rank_faces(layout, face_count, 1);
-		}
-	}
+            hud_draw_rank_faces(layout, face_count, 1);
+        }
+    }
 
-	sprite_clear_wide_anchor();
+    sprite_clear_wide_anchor();
 
-	if (camera_get_view_count() == 1) {
-		sprite_set_wide_anchor(0x140);
-	}
+    if (camera_get_view_count() == 1) {
+        sprite_set_wide_anchor(0x140);
+    }
 
-	if (race_select.flags & 0x40000000) {
-		s32 v;
-		s32 t;
-		s32 q;
+    if (race_select.flags & 0x40000000) {
+        s32 v;
+        s32 t;
+        s32 q;
 
-		if (game_race_state.flags & 0x40000) {
-			t = 0x63;
-			q = (game_race_state.time_limit_frames + 0x3b) / 60;
-			if (q < 0x63) {
-				t = q;
-			}
-			v = t;
-		}
-		hud_draw_time_left(v);
-	}
+        if (game_race_state.flags & 0x40000) {
+            t = 0x63;
+            q = (game_race_state.time_limit_frames + 0x3b) / 60;
+            if (q < 0x63) {
+                t = q;
+            }
+            v = t;
+        }
+        hud_draw_time_left(v);
+    }
 
-	sprite_clear_wide_anchor();
+    sprite_clear_wide_anchor();
 }
 /* fzgx:end hud_draw_screen */
 
@@ -1584,47 +1575,47 @@ static const GXColor hud_lap_time_add_color = {0, 0, 0, 0};
 static const GXColor hud_lap_time_color = {0xFF, 0xFF, 0xFF, 0};
 
 void hud_draw_lap_time(u32 pos_x, u32 pos_y, u32 view) {
-	HudLapTimeState *p = &hud_lap_times[view];
-	struct HudLapTimeRowParams out;
-	FontDrawPacket msg;
+    HudLapTimeState *p = &hud_lap_times[view];
+    struct HudLapTimeRowParams out;
+    FontDrawPacket msg;
 
-	if (((hud_flags[camera_get_current_view()] >> 24) & 1) != 0) {
-		msg = sprite_default_packet;
-		msg.image = 0x9402;
-		msg.x = 560.0f;
-		msg.y = (s32)pos_y;
-		sprite_draw_in_viewport(&msg);
-		msg = sprite_default_packet;
-		msg.image = 0x940A;
-		msg.x = 586.0f;
-		msg.y = (s32)pos_y;
-		sprite_draw_in_viewport(&msg);
+    if (((hud_flags[camera_get_current_view()] >> 24) & 1) != 0) {
+        msg = sprite_default_packet;
+        msg.image = 0x9402;
+        msg.x = 560.0f;
+        msg.y = (s32)pos_y;
+        sprite_draw_in_viewport(&msg);
+        msg = sprite_default_packet;
+        msg.image = 0x940A;
+        msg.x = 586.0f;
+        msg.y = (s32)pos_y;
+        sprite_draw_in_viewport(&msg);
 
-		out.x = (s32)pos_x;
-		out.y = (s32)(pos_y + 14);
-		out.scale_x = 0.7f;
-		out.scale_y = 0.8f;
-		out.alpha = 1.0f;
-		out.lap = -1;
-		out.color_add.c = hud_lap_time_add_color;
-		out.color.c = hud_lap_time_color;
-		out.time = p->lap_time;
-		if (p->best_lap_time != 0) {
-			if ((p->lap_time & 0xFFFFF000) == 0) {
-				f32 t = (p->lap_time & 0xFFF) / 1000.0f;
-				f32 x = 2.0f * t;
+        out.x = (s32)pos_x;
+        out.y = (s32)(pos_y + 14);
+        out.scale_x = 0.7f;
+        out.scale_y = 0.8f;
+        out.alpha = 1.0f;
+        out.lap = -1;
+        out.color_add.c = hud_lap_time_add_color;
+        out.color.c = hud_lap_time_color;
+        out.time = p->lap_time;
+        if (p->best_lap_time != 0) {
+            if ((p->lap_time & 0xFFFFF000) == 0) {
+                f32 t = (p->lap_time & 0xFFF) / 1000.0f;
+                f32 x = 2.0f * t;
 
-				out.color_add.c.r = (255.0f * (1.0f - t));
-				out.color_add.c.g = (255.0f * (1.0f - t));
-				out.color_add.c.b = (255.0f * (1.0f - t));
-				if (x > 1.0f) {
-					x = 1.0f;
-				}
-				out.color.c.a = (255.0f * (1.0f - x));
-			}
-		}
-		hud_draw_lap_time_row(&out);
-	}
+                out.color_add.c.r = (255.0f * (1.0f - t));
+                out.color_add.c.g = (255.0f * (1.0f - t));
+                out.color_add.c.b = (255.0f * (1.0f - t));
+                if (x > 1.0f) {
+                    x = 1.0f;
+                }
+                out.color.c.a = (255.0f * (1.0f - x));
+            }
+        }
+        hud_draw_lap_time_row(&out);
+    }
 }
 /* fzgx:end hud_draw_lap_time */
 
