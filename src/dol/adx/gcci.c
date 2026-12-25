@@ -13,10 +13,6 @@
 #define GCCI_DVD_PRIORITY 2
 #define GCCI_CANCEL_TIMEOUT_MS 2000
 
-#define DVD_STATE_FATAL_ERROR -1
-#define DVD_STATE_END 0
-#define DVD_STATE_CANCELED 10
-
 #define OSTicksToMilliseconds(ticks) ((ticks) / (OS_TIMER_CLOCK / 1000))
 
 typedef enum GcCiStatus {
