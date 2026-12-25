@@ -441,7 +441,7 @@ static void title_start_movie_or_demo(void) {
     movie_display.opening = (movie_display.opening + 1) & 3;
     if (mode_next_submode == SMD_TITLE_DEMO) {
         game_set_race_mode(RACE_MODE_NO_RECORD);
-        game_init_race_state(0, 3, 1, title_demo_course, 10, 30, 0);
+        game_init_race_state(0, 3, 1, title_demo_course, MD_TITLE, 30, 0);
         game_set_player_cars(0, 0, 0, 0);
         game_request_start(title_demo_race_setup, 1);
         screen_fade_set_alpha(1.0f);
@@ -5392,7 +5392,7 @@ void title_memcard_main(void) {
             title_memcard_state[0] = TITLE_CARD_NO_CARD;
         } else if (memcard_is_card_available(0) != 0) {
             memcard_read_space_info(0);
-            memcard_get_space_info(1, &title_memcard_has_file, &title_memcard_free_blocks, &title_memcard_free_files);
+            memcard_get_space_info(MEMCARD_FILE_GAME, &title_memcard_has_file, &title_memcard_free_blocks, &title_memcard_free_files);
             if (title_memcard_has_file != 0) {
                 title_memcard_state[0] = TITLE_CARD_LOAD;
             } else if (title_memcard_free_blocks >= 4 && title_memcard_free_files > 0) {

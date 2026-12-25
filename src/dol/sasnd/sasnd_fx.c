@@ -1,3 +1,4 @@
+#include "dol/snd_message.h"
 #include "sasnd/sasnd_modes.h"
 #include "dolphin/axfx.h"
 #include "sasnd/sasnd.h"
@@ -370,10 +371,10 @@ void SndExecFxCommand(void) {
     u8 value = (sndState->command >> 8) & 0x7F;
 
     switch (sndState->command & 0xFF700000) {
-    case 0xA4000000:
+    case SND_FX_START:
         SndSetFx(sndState->fxBankId, value);
         break;
-    case 0xA4700000:
+    case SND_FX_BANK:
         sndState->fxBankId = value;
         break;
     }

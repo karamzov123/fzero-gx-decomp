@@ -11,4 +11,13 @@ enum {
     CUP_AX,
 };
 
+/* The difficulty classes: class_id in RaceState, RaceSelect and the CPU driver level */
+enum {
+    CLASS_NOVICE,
+    CLASS_STANDARD,
+    CLASS_EXPERT,
+    CLASS_MASTER,
+    CLASS_COUNT
+};
+
 #endif

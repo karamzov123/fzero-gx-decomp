@@ -1,3 +1,4 @@
+#include "game/cup.h"
 #include "game/rand.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
 #include "rel/main_rel/memcard_api.h"
@@ -566,7 +567,7 @@ void main_init_race_select(RaceSelect *data) {
     data->prev_mode = -1;
     data->player_num = 1;
     data->car_num = 0x1e;
-    data->class_id = 0;
+    data->class_id = CLASS_NOVICE;
     data->chosen_class_id = -1;
     data->setting_cursor = 8;
     data->cpu_num = 0;

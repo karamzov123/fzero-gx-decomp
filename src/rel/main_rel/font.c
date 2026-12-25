@@ -149,6 +149,14 @@ f32 font_get_max_width(const char *text);
 f32 font_get_height(const char *text);
 s32 font_get_line_count(const char *text);
 s32 font_get_char_count(const char *text);
+/* font_measure() */
+enum {
+    MEASURE_WIDTH,
+    MEASURE_WIDEST_LINE,
+    MEASURE_LINES,
+    MEASURE_CHARS,
+    MEASURE_MOST_CHARS /* of a line */
+};
 f32 font_measure(s32 mode, const char *str);
 void font_make_pad_format(char *out, const char *format, const char *text, const char *prefix);
 void font_file_dma_done_callback(uintptr_t request);
@@ -2195,11 +2203,11 @@ void font_printf_furigana_markup(const char *format, ...) {
 }
 
 f32 font_get_width(const char *text) {
-    return font_measure(0, text);
+    return font_measure(MEASURE_WIDTH, text);
 }
 
 f32 font_get_max_width(const char *text) {
-    return font_measure(1, text);
+    return font_measure(MEASURE_WIDEST_LINE, text);
 }
 
 f32 font_get_height(const char *text) {
@@ -2224,11 +2232,11 @@ f32 font_get_height(const char *text) {
 }
 
 s32 font_get_line_count(const char *text) {
-    return font_measure(2, text);
+    return font_measure(MEASURE_LINES, text);
 }
 
 s32 font_get_char_count(const char *text) {
-    return font_measure(3, text);
+    return font_measure(MEASURE_CHARS, text);
 }
 
 f32 font_measure(s32 mode, const char *str) {
@@ -2273,20 +2281,20 @@ f32 font_measure(s32 mode, const char *str) {
     }
 
     switch (mode) {
-    case 0:
+    case MEASURE_WIDTH:
         doWidth = 1;
         break;
-    case 1:
+    case MEASURE_WIDEST_LINE:
         doWidth = 1;
         doMax = 1;
         break;
-    case 2:
+    case MEASURE_LINES:
         doLines = 1;
         break;
-    case 3:
+    case MEASURE_CHARS:
         doCount = 1;
         break;
-    case 4:
+    case MEASURE_MOST_CHARS:
         doCount = 1;
         doMax = 1;
         break;
@@ -2476,7 +2484,7 @@ void font_make_pad_format(char *out, const char *format, const char *text, const
     s32 extra_count;
 
     length = strlen(prefix);
-    extra_count = font_measure(3, text + length);
+    extra_count = font_measure(MEASURE_CHARS, text + length);
     sprintf(out, format, length + extra_count);
 }
 
@@ -2971,8 +2979,8 @@ void font_print_fit_width(f32 limit, const char *text) {
     s32 count;
 
     saved = font_state.scale_x;
-    first = font_measure(1, text);
-    count = font_measure(3, text);
+    first = font_measure(MEASURE_WIDEST_LINE, text);
+    count = font_measure(MEASURE_CHARS, text);
     count -= 1;
     adjusted = font_state.spacing * count;
     adjusted = first + adjusted;
@@ -3000,8 +3008,8 @@ void font_printf_fit_width(f32 limit, const char *format, ...) {
 
     font = &font_state;
     saved = font->scale_x;
-    first = font_measure(1, buffer);
-    count = font_measure(3, buffer);
+    first = font_measure(MEASURE_WIDEST_LINE, buffer);
+    count = font_measure(MEASURE_CHARS, buffer);
     count -= 1;
     adjusted = font->spacing * count;
     adjusted = first + adjusted;
@@ -3194,7 +3202,7 @@ u8 *font_wrap_text(s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *f
             q += 2;
         }
         *q = 0;
-        if (font_measure(1, (char *)line) > (s16)width) {
+        if (font_measure(MEASURE_WIDEST_LINE, (char *)line) > (s16)width) {
             q -= len;
             if (hyphen == 1) {
                 *q++ = '-';
@@ -3346,7 +3354,7 @@ u8 *font_wrap_text(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out,
             q += 2;
         }
         *q = 0;
-        if (font_measure(1, (char *)line) > (s16)width) {
+        if (font_measure(MEASURE_WIDEST_LINE, (char *)line) > (s16)width) {
             q -= len;
             count = 0;
             if (wordWrap != 0) {

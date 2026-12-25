@@ -410,10 +410,10 @@ void SndExecCommand(u32 message) {
                 break;
             case 4:
                 switch (command) {
-                case (s32)0xa4000000:
+                case (s32)SND_FX_START:
                     SndSetFx(sndState->fxBankId, value);
                     break;
-                case (s32)0xa4700000:
+                case (s32)SND_FX_BANK:
                     sndState->fxBankId = value;
                     break;
                 }

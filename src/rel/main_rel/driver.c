@@ -232,7 +232,7 @@ void driver_load_list(void) {
     s32 index;
 
     for (index = 0; index < 44; index++) {
-        driver_load(41, index, driver_list[index], -1, NULL);
+        driver_load(CAR_GARAGE, index, driver_list[index], -1, NULL);
     }
 }
 

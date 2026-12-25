@@ -569,7 +569,7 @@ void _prolog(void) {
         race_select.mode = SELECT_MODE_AX_RACE;
         race_select.player_num = 1;
         race_select.car_num = 30;
-        race_select.class_id = 1;
+        race_select.class_id = CLASS_STANDARD;
         sel_reset_players();
         race_select.players[0].car = CAR_BFALCON;
         race_select.cup = 6;
@@ -849,7 +849,7 @@ void sel_setup_race(void) {
     count = race_select.player_num & 0xFF;
     if (race_select.flags & SELECT_AX) {
         u8 n = sel_ax_course_lap_counts[idx][0];
-        game_init_race_state(0, n, n, course, 10, car_count_or_course, 0);
+        game_init_race_state(0, n, n, course, MD_TITLE, car_count_or_course, 0);
     } else {
         lap_count = 3;
         if (race_select.mode == RACE_MODE_VS_BATTLE) {
@@ -882,7 +882,7 @@ void sel_setup_race(void) {
                 game_clear_start_flags(RACE_FLAG_NO_RETIRE);
             }
         }
-        game_init_race_state(0, lap_count & 0xFF, 1, course, 1, car_count_or_course, 0);
+        game_init_race_state(0, lap_count & 0xFF, 1, course, MD_SEL, car_count_or_course, 0);
     }
 
     if (race_select.flags & SELECT_AX) {
@@ -2844,8 +2844,8 @@ s16 sel_update_practice_settings(RaceSelect *state) {
             break;
         case 5:
             old_class_id = state->class_id;
-            max_class_id = 2;
-            if (master_unlocked) max_class_id = 3;
+            max_class_id = CLASS_EXPERT;
+            if (master_unlocked) max_class_id = CLASS_MASTER;
             next = old_class_id + (s16)value_delta;
             if (next > max_class_id) next = 0;
             else if (next < 0) {
@@ -3099,7 +3099,7 @@ void sel_config_main(void) {
                 race_select.split_type = CLAMP_LOW_FIRST(race_select.split_type, 0, 1);
                 race_select.vs_restore_on = CLAMP_LOW_FIRST(race_select.vs_restore_on, 0, 1);
                 race_select.vs_lap_num = CLAMP_LOW_FIRST(race_select.vs_lap_num, 1, 20);
-                race_select.class_id = 1;
+                race_select.class_id = CLASS_STANDARD;
                 sel_start_slide(1, 0, 30, SLIDE_BACK | SLIDE_CONFIG);
             } else if (result == -1) {
                 sel_leave_settings(gs);
@@ -4103,7 +4103,7 @@ void sel_load_vehicle_archive(Car *cars) {
             ((CarLoadEntry *)buf)->car = 6;
             ((CarLoadEntry *)buf)->color_mask = one << i;
             ((CarLoadEntry *)buf)->lod_mask = one << sel_car_lod;
-            sprintf(out, "vehicle/%s_e.arc.lz", car_get_file_name(6, str, 0));
+            sprintf(out, "vehicle/%s_e.arc.lz", car_get_file_name(CAR_BFALCON, str, 0));
             sel_vehicle_archive[0] = archive_load(out);
             if (car_common_textures == 0) {
                 archive_change_dir("vehicle/");
@@ -4646,7 +4646,7 @@ void sel_update_class_menu(RaceSelect *state) {
     }
     if (master_unlocked) {
         next_class_id = state->class_id + delta;
-        if (next_class_id > 3) out = 0;
+        if (next_class_id > CLASS_MASTER) out = 0;
         else {
             out = 3;
             if (next_class_id >= 0) out = next_class_id;
@@ -4654,7 +4654,7 @@ void sel_update_class_menu(RaceSelect *state) {
         state->class_id = out;
     } else {
         next_basic_class_id = state->class_id + delta;
-        if (next_basic_class_id > 2) out = 0;
+        if (next_basic_class_id > CLASS_EXPERT) out = 0;
         else {
             out = 2;
             if (next_basic_class_id >= 0) out = next_basic_class_id;
@@ -5214,12 +5214,12 @@ static inline void sel_set_mode_numbers(RaceSelect *s) {
     case 9:
         s->car_num = 30;
         s->player_num = 1;
-        s->class_id = 1;
+        s->class_id = CLASS_STANDARD;
         break;
     case 10:
         s->player_num = 1;
         s->car_num = 1;
-        s->class_id = 1;
+        s->class_id = CLASS_STANDARD;
         break;
     case 4:
     case 5:

@@ -92,7 +92,7 @@ void title_ranking_screen_update(void) {
         title_ranking_course = m;
         title_ranking_last_course = m;
         game_set_race_mode(RACE_MODE_NO_RECORD);
-        game_init_race_state(0, 3, 1, title_ranking_last_course, 10, 10, 0);
+        game_init_race_state(0, 3, 1, title_ranking_last_course, MD_TITLE, 10, 0);
         game_set_player_cars(0, 0, 0, 0);
         game_request_start(title_ranking_race_setup, 1);
         game_set_exit_callback(title_ranking_race_exit);

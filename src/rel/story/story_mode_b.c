@@ -747,17 +747,17 @@ void Scenario_RunAction(StoryContext *context, StoryTrigger *trigger) {
                 OSReport("enemy car set error\n");
             set_slot(scenario_rival_cars, scenario_rival_colors, scenario_rival_load_flags, i, index, value, 0);
             break;
-        case ADD_PLAYER_LOAD20:
+        case ADD_PLAYER_COMMON:
             scenario_player_car = 0;
             set_slot(scenario_player_cars, scenario_player_colors, scenario_player_load_flags, scenario_controller_port,
-                     index, value, 0x100000);
+                     index, value, CAR_FLAG_COMMON_FILES);
             break;
-        case ADD_RIVAL_LOAD20:
+        case ADD_RIVAL_COMMON:
             for (i = 0, scan = scenario_rival_cars; i < 30 && *scan != 255; scan++, i++) {
             }
             if (i == 30)
                 OSReport("enemy car set error\n");
-            set_slot(scenario_rival_cars, scenario_rival_colors, scenario_rival_load_flags, i, index, value, 0x100000);
+            set_slot(scenario_rival_cars, scenario_rival_colors, scenario_rival_load_flags, i, index, value, CAR_FLAG_COMMON_FILES);
             break;
         default:
             OSReport("Action Error\n");

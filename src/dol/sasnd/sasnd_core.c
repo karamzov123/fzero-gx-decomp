@@ -1641,7 +1641,7 @@ s32 SndSendFxCommand(s32 command, u32 fx_word) {
     s32 status;
     u32 lab_t0;
     switch (command) {
-    case 0xA4000000:
+    case SND_FX_START:
         lab_t0 = (fx_word & 0x7F00) - 0x5B900000;
         status = QueuePush(lab_t0);
         if (status != 0) {

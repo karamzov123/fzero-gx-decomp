@@ -55,6 +55,10 @@
 #define SND_CONTROL_AUX_B_NEXT 0xB02E0000
 #define SND_CONTROL_SOUND_OFF 0xB0780000
 
+/* SndSendFxCommand(message, bank << 8 | effect) */
+#define SND_FX_START 0xA4000000
+#define SND_FX_BANK 0xA4700000  /* sent by SND_FX_START */
+
 /* SndSendCommand(): starts a sequence of the music bank; its number goes into bits 8-14 */
 #define SND_PLAY_SEQUENCE 0xA8000000
 

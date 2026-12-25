@@ -19,7 +19,7 @@ typedef struct CarLoadEntry {
     /* 0x02 */ s16 car;        /* car id */
     /* 0x04 */ u32 lod_mask;   /* one bit per level of detail */
     /* 0x08 */ u8 color_mask;  /* one bit per colour variation */
-    /* 0x0C */ u32 flags;      /* 0x100000 custom car, 0x4000000 separate archive, CAR_LOAD_PORTS */
+    /* 0x0C */ u32 flags;      /* CAR_FLAG_COMMON_FILES, 0x4000000: separate archive, CAR_LOAD_PORTS */
     /* 0x10 */ PartSelection parts;
 } CarLoadEntry; /* 0x20 */
 

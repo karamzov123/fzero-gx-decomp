@@ -1952,7 +1952,7 @@ void rob_test_exec(Rob *rob) {
             }
         }
         rob_free(rob);
-        rob_load(rob, rob_test_chara_id, 0xF8000000, 0xF0000000);
+        rob_load(rob, rob_test_chara_id, ROB_ALL_LODS, ROB_ALL_COLORS);
         if (same) {
             rob_set_slot_motion(rob, ROB_BODY, id148);
             rob_set_slot_motion(rob, ROB_HAND_R, id168);
@@ -2197,7 +2197,7 @@ void rob_test_exec_list_play(Rob *rob) {
             }
         }
         rob_free(rob);
-        rob_load(rob, rob_test_chara_id, 0xF8000000, 0xF0000000);
+        rob_load(rob, rob_test_chara_id, ROB_ALL_LODS, ROB_ALL_COLORS);
         if (same_character) {
             rob_set_slot_motion(rob, ROB_BODY, id148);
             rob_set_slot_motion(rob, ROB_HAND_R, id168);

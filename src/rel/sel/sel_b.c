@@ -1075,7 +1075,7 @@ void SelModeDisp(void *context) {
         }
 
         if (active == 1) {
-            sels_disp_menu_window(0x140, window_y, 0x136, window_height, 0xa, 9.0f, 1.0f);
+            sels_disp_menu_window(0x140, window_y, 0x136, window_height, SPRITE_CENTER, 9.0f, 1.0f);
         }
         sel_disp_mode_common();
     }

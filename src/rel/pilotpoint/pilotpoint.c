@@ -197,6 +197,22 @@ s16 pilotpoint_get_offer_pilots(s16 *out);
 
 Rob *pilotpoint_get_preview_pilot(void);
 Rob *pilotpoint_get_pilot_not_kept(void);
+/* groups of pilotpoint_garage_texts */
+enum {
+    GARAGE_TEXT_SELECT,
+    GARAGE_TEXT_EXCHANGE,
+    GARAGE_TEXT_PILOT_POINTS,
+    GARAGE_TEXT_BODY_PARTS,
+    GARAGE_TEXT_COCKPIT_PARTS,
+    GARAGE_TEXT_BOOST_PARTS,
+    GARAGE_TEXT_BODY,
+    GARAGE_TEXT_COCKPIT,
+    GARAGE_TEXT_BOOST,
+    GARAGE_TEXT_GRIP,
+    GARAGE_TEXT_PILOT,
+    GARAGE_TEXT_WEIGHT,
+    GARAGE_TEXT_EXIT
+};
 char *pilotpoint_get_text(s16, s16);
 /* names of the link states, for the debug display */
 char *pilotpoint_link_state_names[45] = {
@@ -2020,7 +2036,7 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
     sel1 = 0;
     pilotpoint_get_preview_part_slots(&body_slot, &cockpit_slot, &booster_slot);
 
-    if (pilotpoint_preview_part_models[body_slot][0].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(0), PART_BODY, 0x80000000)) {
+    if (pilotpoint_preview_part_models[body_slot][0].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(0), PART_BODY, PART_AX)) {
         parts_set_color_record(game_get_machine_records_ptr() + pilotpoint_get_player_index());
     } else {
         parts_set_color_record(&pilotpoint_preview_record);
@@ -2028,7 +2044,7 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
     parts_draw_body(pilotpoint_preview_part_models[body_slot], &sel0, &sel1, pilotpoint_part_lod, 1.0f);
     mathutil_mtxA_push();
 
-    if (((MachineParts *)pilotpoint_preview_part_models)[cockpit_slot][1].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(1), PART_COCKPIT, 0x80000000)) {
+    if (((MachineParts *)pilotpoint_preview_part_models)[cockpit_slot][1].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(1), PART_COCKPIT, PART_AX)) {
         parts_set_color_record(game_get_machine_records_ptr() + pilotpoint_get_player_index());
     } else {
         parts_set_color_record(&pilotpoint_preview_record);
@@ -2036,7 +2052,7 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
     parts_draw_cockpit(pilotpoint_preview_part_models[cockpit_slot], sel0, pilotpoint_part_lod, 1.0f);
     mathutil_mtxA_peek();
 
-    if (((MachineParts *)pilotpoint_preview_part_models)[booster_slot][2].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(2), PART_BOOSTER, 0x80000000)) {
+    if (((MachineParts *)pilotpoint_preview_part_models)[booster_slot][2].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(2), PART_BOOSTER, PART_AX)) {
         parts_set_color_record(game_get_machine_records_ptr() + pilotpoint_get_player_index());
     } else {
         parts_set_color_record(&pilotpoint_preview_record);
@@ -2356,13 +2372,13 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_color((GXColor){0, 255, 0, 0});
     font_set_pos(x + 85, y + 10);
-    font_printf(pilotpoint_get_text(3, 0));
+    font_printf(pilotpoint_get_text(GARAGE_TEXT_BODY_PARTS, 0));
     font_set_pos(x + 251, y + 10);
-    font_printf(pilotpoint_get_text(4, 0));
+    font_printf(pilotpoint_get_text(GARAGE_TEXT_COCKPIT_PARTS, 0));
     font_set_pos(x + 417, y + 10);
-    font_printf(pilotpoint_get_text(5, 0));
+    font_printf(pilotpoint_get_text(GARAGE_TEXT_BOOST_PARTS, 0));
     font_set_pos(x + 545, y + 10);
-    font_printf(pilotpoint_get_text(10, 0));
+    font_printf(pilotpoint_get_text(GARAGE_TEXT_PILOT, 0));
     font_set_color((GXColor){255, 255, 255, 0});
     font_set_pos(x + 85, y + 91);
     font_printf("%dpts", pilotpoint_get_offer_cost(pilotpoint_exchange.offers[1].flags));
@@ -2375,7 +2391,7 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
     font_set_color((GXColor){255, 255, 255, 0});
     font_set_scale(0.6666667f, 0.6666667f);
     font_set_pos(x + 167, y + 121);
-    font_printf(pilotpoint_get_text(12, 0));
+    font_printf(pilotpoint_get_text(GARAGE_TEXT_EXIT, 0));
     cur = pilotpoint_exchange.cursor;
     font_reset();
     font_enable_shadow();
@@ -2408,7 +2424,7 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
         font_set_align(TEXT_LEFT | TEXT_MIDDLE);
         font_set_color((GXColor){0, 255, 0, 0});
         font_set_pos(x + 8, y + 156);
-        font_printf(pilotpoint_get_text(10, 0));
+        font_printf(pilotpoint_get_text(GARAGE_TEXT_PILOT, 0));
         font_set_pos(x + 87, y + 156);
         font_set_scale(0.41666666f, 0.8333333f);
         font_set_align(TEXT_LEFT | TEXT_MIDDLE);
@@ -2515,7 +2531,7 @@ static void pilotpoint_draw_points_total(f32 label_x, f32 value_x, f32 y, s32 po
     font_set_scale(0.6666667f, 0.6666667f);
     font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     font_set_color((GXColor){0, 255, 0, 0});
-    font_printf(pilotpoint_get_text(2, 0));
+    font_printf(pilotpoint_get_text(GARAGE_TEXT_PILOT_POINTS, 0));
     font_set_pos(value_x, y);
     font_set_scale(0.4803922f, 0.8333333f);
     font_set_align(TEXT_RIGHT | TEXT_MIDDLE);
@@ -2705,7 +2721,7 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     weight += info0.weight;
     font_set_pos(x + 0x9E, y + 0x3E);
     font_set_align(TEXT_LEFT | TEXT_MIDDLE);
-    font_printf(pilotpoint_get_text(6, 0));
+    font_printf(pilotpoint_get_text(GARAGE_TEXT_BODY, 0));
     font_set_pos(x + 0xF2, y + 0x3E);
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
@@ -2729,7 +2745,7 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     weight += info0.weight;
     font_set_pos(x + 0x9E, y + 0x4F);
     font_set_align(TEXT_LEFT | TEXT_MIDDLE);
-    font_printf(pilotpoint_get_text(8, 0));
+    font_printf(pilotpoint_get_text(GARAGE_TEXT_BOOST, 0));
     font_set_pos(x + 0xF2, y + 0x4F);
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
@@ -2753,7 +2769,7 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     weight += info0.weight;
     font_set_pos(x + 0x9E, y + 0x60);
     font_set_align(TEXT_LEFT | TEXT_MIDDLE);
-    font_printf(pilotpoint_get_text(9, 0));
+    font_printf(pilotpoint_get_text(GARAGE_TEXT_GRIP, 0));
     font_set_pos(x + 0xF2, y + 0x60);
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
@@ -2803,7 +2819,7 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     font_set_space_scale(0.5f);
     font_set_scale(0.45882353f, 0.5f);
     font_set_pos(x + 0x92, y + 0x6E);
-    font_printf(pilotpoint_get_text(0xB, 0));
+    font_printf(pilotpoint_get_text(GARAGE_TEXT_WEIGHT, 0));
     font_printf(" ");
     font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
     font_set_space_scale(1.0f);
@@ -2909,7 +2925,7 @@ void pilotpoint_garage_disp(void *context) {
         font_set_alpha(text_alpha);
         font_set_scale((16.0f * text_scale) / 24.0f, 0.6666667f);
         font_set_pos(320.0f, 240.0f);
-        font_printf(pilotpoint_get_text(1, main_language));
+        font_printf(pilotpoint_get_text(GARAGE_TEXT_EXCHANGE, main_language));
     }
     pilotpoint_draw_offer_text(24,73);
     pilotpoint_draw_offers(24,73);
@@ -2953,7 +2969,7 @@ void pilotpoint_garage_disp(void *context) {
     packet.z = 90.0f;
     packet.flags = SPRITE_CENTER;
     SprToBuf(&packet);
-    sels_disp_message_bar(pilotpoint_get_text(0, main_language));
+    sels_disp_message_bar(pilotpoint_get_text(GARAGE_TEXT_SELECT, main_language));
     SelS_DispPolygonBG(0);
     SelS_DispSpriteBG();
     sels_disp_ac_button_guide(0x40800000,1);

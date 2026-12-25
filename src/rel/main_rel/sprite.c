@@ -1860,35 +1860,35 @@ void sprite_setup_round_outline_tev(const FontDrawPacket *packet, FontVertex *ve
 #if VERSION == VERSION_JPN
     av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(s + game_frame_count * 50 + 0x4000);
     av_system_mathutil_data->mtxA[1][3] = packet->vertex_callback_param * mathutil_sin(s + game_frame_count * 50);
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 0x1EU, 1U);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX0, GX_MTX2x4);
     angle_odd_quarter = s + 0x4000;
     av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(angle_odd_quarter + game_frame_count * 50 + 0x4000);
     av_system_mathutil_data->mtxA[1][3] = packet->vertex_callback_param * mathutil_sin(angle_odd_quarter + game_frame_count * 50);
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 0x21U, 1U);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX1, GX_MTX2x4);
     angle_half = s + 0x8000;
     av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(angle_half + game_frame_count * 50 + 0x4000);
     av_system_mathutil_data->mtxA[1][3] = packet->vertex_callback_param * mathutil_sin(angle_half + game_frame_count * 50);
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 0x24U, 1U);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX2, GX_MTX2x4);
     angle_three_quarters = s + 0xC000;
     av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(angle_three_quarters + game_frame_count * 50 + 0x4000);
     av_system_mathutil_data->mtxA[1][3] = packet->vertex_callback_param * mathutil_sin(angle_three_quarters + game_frame_count * 50);
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 0x27U, 1U);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX3, GX_MTX2x4);
 #else
     angle_odd_quarter = s + 0x4000;
     av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(angle_odd_quarter);
     av_system_mathutil_data->mtxA[1][3] = packet->vertex_callback_param * mathutil_sin(angle);
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 0x1EU, 1U);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX0, GX_MTX2x4);
     angle_half = s + 0x8000;
     av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(angle_half);
     av_system_mathutil_data->mtxA[1][3] = packet->vertex_callback_param * mathutil_sin(angle_odd_quarter);
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 0x21U, 1U);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX1, GX_MTX2x4);
     angle_odd_quarter = s + 0xC000;
     av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(angle_odd_quarter);
     av_system_mathutil_data->mtxA[1][3] = packet->vertex_callback_param * mathutil_sin(angle_half);
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 0x24U, 1U);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX2, GX_MTX2x4);
     av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin((s + 0x10000));
     av_system_mathutil_data->mtxA[1][3] = packet->vertex_callback_param * mathutil_sin(angle_odd_quarter);
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 0x27U, 1U);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX3, GX_MTX2x4);
 #endif
     gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
     gx_cache_set_num_tev_stages(5U);

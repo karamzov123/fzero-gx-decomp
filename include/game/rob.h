@@ -62,6 +62,7 @@ CHECK_SIZE(RobSpeech, 0x30);
 /* Rob.lod_mask and Rob.color_mask: which levels of detail and colors are loaded, the best level first */
 #define ROB_LOD_MASK(lod) (0x80000000 >> (lod))
 #define ROB_COLOR_MASK(color) (0x80000000 >> (color))
+#define ROB_ALL_LODS 0xF8000000
 #define ROB_ALL_COLORS 0xF0000000
 
 /* Rob.flags */

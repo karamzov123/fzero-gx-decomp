@@ -424,7 +424,7 @@ void operation_read_replay(s32 starts_race) {
     }
     if (starts_race != 0) {
         game_set_race_mode(RACE_MODE_NO_RECORD);
-        game_init_race_state(0, 3, 1, a, 10, count, 0);
+        game_init_race_state(0, 3, 1, a, MD_TITLE, count, 0);
         game_set_player_cars(n, player_cars, car_colors, 0);
         game_set_player_entrants(n, info);
         game_request_start(operation_race_setup, 1);
@@ -648,7 +648,7 @@ void license_card_update(void) {
             course = COURSE_SONIC_OVAL;
         }
         game_set_race_mode(RACE_MODE_NO_RECORD);
-        game_init_race_state(0, 3, 1, course, 10, 15, 0);
+        game_init_race_state(0, 3, 1, course, MD_TITLE, 15, 0);
         game_set_player_cars(0, 0, 0, 0);
         game_request_start(license_card_race_setup, 1);
         game_set_exit_callback(license_card_race_exit);

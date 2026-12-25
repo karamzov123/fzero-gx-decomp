@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/driver_b_api.h"
 #include "rel/main_rel/enemy_ctrl_b_api.h"
@@ -104,7 +105,7 @@ u8* efb_peek_get_blue_ptr(void) {
 }
 
 void efb_peek_read(void) {
-    GXPokeAlphaRead(2);
+    GXPokeAlphaRead(GX_READ_NONE);
     GXPeekARGB(efb_peek_state.x, efb_peek_state.y, &efb_peek_state.color);
     efb_peek_state.alpha = efb_peek_state.color >> 24;
     efb_peek_state.red = efb_peek_state.color >> 16;

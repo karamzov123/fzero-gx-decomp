@@ -1,3 +1,4 @@
+#include "game/cup.h"
 #include "game/car_id.h"
 #include "game/main_rel/car_flags.h"
 #include "game/race_state.h"
@@ -494,12 +495,12 @@ void enemy_ctrl_init(CarBody *cars) {
             }
             enemy_ctrl_cpu_level.class_id = race_select.class_id;
         } else {
-            if (race_select.class_id < 0 || race_select.class_id > 3) {
-                race_select.class_id = 1;
+            if (race_select.class_id < 0 || race_select.class_id > CLASS_MASTER) {
+                race_select.class_id = CLASS_STANDARD;
             }
             enemy_ctrl_cpu_level.class_id = race_select.class_id;
             if (mode == MD_TITLE) {
-                enemy_ctrl_cpu_level.class_id = 2;
+                enemy_ctrl_cpu_level.class_id = CLASS_EXPERT;
             }
         }
     }
@@ -552,7 +553,7 @@ void enemy_ctrl_setup_cars(CarBody *racer) {
     switch (enemy_ctrl_cpu_level.course_id) {
     case COURSE_TWIST_ROAD:
         class_id = enemy_ctrl_cpu_level.class_id;
-        if (class_id == 2 || class_id == 3) {
+        if (class_id == CLASS_EXPERT || class_id == CLASS_MASTER) {
             enemy_ctrl_cpu_level.boost_rate = 1.2 * (0.01 * enemy_ctrl_level_rates[class_id * 8 + 6]);
             enemy_ctrl_cpu_level.max_accel = 1.1 * (0.01 * enemy_ctrl_level_rates[enemy_ctrl_cpu_level.class_id * 8 + 0]);
             enemy_ctrl_cpu_level.base_accel = 1.05 * (0.01 * enemy_ctrl_level_rates[enemy_ctrl_cpu_level.class_id * 8 + 1]);
@@ -561,7 +562,7 @@ void enemy_ctrl_setup_cars(CarBody *racer) {
         break;
     case COURSE_SPLIT_OVAL:
         class_id = enemy_ctrl_cpu_level.class_id;
-        if (class_id == 2 || class_id == 3) {
+        if (class_id == CLASS_EXPERT || class_id == CLASS_MASTER) {
             enemy_ctrl_cpu_level.boost_rate = 1.1 * (0.01 * enemy_ctrl_level_rates[class_id * 8 + 6]);
         }
         break;
@@ -1399,7 +1400,7 @@ void EnemyControlMain(CarBody *car) {
             }
         }
         if (none) {
-            if (prog->lap == game_race_state.lap_count - 1 && enemy_ctrl_cpu_level.class_id > 1 && enemy_ctrl_cpu_level.class_id < 5) {
+            if (prog->lap == game_race_state.lap_count - 1 && enemy_ctrl_cpu_level.class_id > CLASS_STANDARD && enemy_ctrl_cpu_level.class_id < 5) {
                 distance = *stcoli_data->length - prog->lap_distance;
             } else if (!first) {
                 distance = *stcoli_data->length + first_start - prog->lap_distance;
@@ -1407,11 +1408,11 @@ void EnemyControlMain(CarBody *car) {
                 distance = 10000.0f;
             }
         }
-        if (enemy_ctrl_cpu_level.class_id == 0) {
+        if (enemy_ctrl_cpu_level.class_id == CLASS_NOVICE) {
             distance = distance > 3000.0 ? distance : 3000.0;
-        } else if (enemy_ctrl_cpu_level.class_id == 1) {
+        } else if (enemy_ctrl_cpu_level.class_id == CLASS_STANDARD) {
             distance = distance > 1000.0 ? distance : 1000.0;
-        } else if (enemy_ctrl_cpu_level.class_id == 2) {
+        } else if (enemy_ctrl_cpu_level.class_id == CLASS_EXPERT) {
             distance = distance > 500.0 ? distance : 500.0;
         }
         boost = enemy_ctrl_params[ai->param].boost / 100.0;

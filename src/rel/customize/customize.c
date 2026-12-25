@@ -1283,7 +1283,7 @@ void customize_memcard_load_main(void) {
             save_state = GARAGE_CARD_NO_CARD;
         } else if (!memcard_get_probe_result(save_slot)) {
             memcard_read_space_info(save_slot);
-            memcard_get_space_info(3, &save_error, &save_free_blocks, &save_free_files);
+            memcard_get_space_info(MEMCARD_FILE_GARAGE, &save_error, &save_free_blocks, &save_free_files);
             if (save_error) save_state = GARAGE_CARD_LOAD;
             else if (save_free_blocks >= 18 && save_free_files > 0) save_state = GARAGE_CARD_ASK_CREATE;
             else save_state = GARAGE_CARD_NO_SPACE;
@@ -2566,7 +2566,7 @@ MenuEntry customize_garage_menu_entries[4] = {
 /* ==== customize_garage_menu_main ==== */
 
 void customize_garage_menu_main(void) {
-    customize_update_text_menu(2, customize_garage_menu_entries, 0x5d);
+    customize_update_text_menu(2, customize_garage_menu_entries, SMD_CUST_MEMCARD_SAVE);
 }
 
 /* ==== customize_garage_menu_exit ==== */

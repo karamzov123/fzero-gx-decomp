@@ -1817,11 +1817,11 @@ void sound_load_mode_bank(void) {
     switch (mode_current) {
     case MD_ACSETUP:
         sound_load_bank_files(sound_pack_bin_paths.pack0, sound_pack_tbl_paths.pack0, 0);
-        SndSendFxCommand(0xA4000000, 0);
+        SndSendFxCommand(SND_FX_START, 0);
         break;
     case MD_TITLE:
         sound_load_bank_files(sound_pack_bin_paths.pack0, sound_pack_tbl_paths.pack0, 0);
-        SndSendFxCommand(0xA4000000, 0);
+        SndSendFxCommand(SND_FX_START, 0);
         break;
     case MD_GAME: case MD_MOVIE: case MD_STORY: case MD_REPLAY:
         sound_load_bank_files(sound_pack_bin_paths.pack1, sound_pack_tbl_paths.pack1, 1);
@@ -1869,7 +1869,7 @@ void sound_load_mode_bank(void) {
             SndLoadBank(mode7_pack0_buffer, 0);
             alloc_free_to_heap(__OSCurrHeap, mode7_pack0_buffer, "sound.c", SOUND_LINE(791, 782, 791));
         }
-        SndSendFxCommand(0xA4000000, 0);
+        SndSendFxCommand(SND_FX_START, 0);
         break;
     case MD_TITLE:
         DVDOpen(sound_pack_bin_paths.pack0, &mode10_pack0_file);
@@ -1881,7 +1881,7 @@ void sound_load_mode_bank(void) {
             SndLoadBank(mode10_pack0_buffer, 0);
             alloc_free_to_heap(__OSCurrHeap, mode10_pack0_buffer, "sound.c", SOUND_LINE(791, 782, 791));
         }
-        SndSendFxCommand(0xA4000000, 0);
+        SndSendFxCommand(SND_FX_START, 0);
         break;
     case MD_GAME: case MD_MOVIE: case MD_STORY: case MD_REPLAY:
         DVDOpen(sound_pack_bin_paths.pack1, &pack1_file);

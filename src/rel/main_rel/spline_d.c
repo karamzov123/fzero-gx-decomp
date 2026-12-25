@@ -1,6 +1,7 @@
 /* main_rel spline_d.c (original name unknown): game_progress_init..game_progress_is_ending_movie_unlocked_raw.
    Owns .text 0xF7A20..0xFA6C0, .rodata 0x6E38..0x7480, .data 0x3E910..0x3EED0 and
    .bss 0x7F0A0..0x84428. */
+#include "game/cup.h"
 #include "game/machine_kinds.h"
 #include "game/flag_bit.h"
 #include "game/rand.h"
@@ -1022,7 +1023,7 @@ void game_progress_set_gp_race_finished(u8 car, u8 class_id, u8 cup, u8 race_ind
     if (car >= CAR_GARAGE) {
         return;
     }
-    if (class_id >= 4) {
+    if (class_id >= CLASS_COUNT) {
         return;
     }
     if (cup >= 5) {

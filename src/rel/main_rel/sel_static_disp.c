@@ -1428,7 +1428,7 @@ void sels_disp_machine_config(SelMachineConfig *ctx) {
         }
         if (step > 0 || (race_select.slide_flags & SLIDE_ACTIVE)) {
             sels_disp_race_settings(0x140, 0xF0, 0x16D, height, mode == 3, 0.005f);
-            sels_disp_menu_window(0x140, 0xF0, 0x16D, height, 10, 0.01f, 1.0f);
+            sels_disp_menu_window(0x140, 0xF0, 0x16D, height, SPRITE_CENTER, 0.01f, 1.0f);
         }
     }
 }

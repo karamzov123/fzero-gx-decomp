@@ -917,10 +917,10 @@ static inline void game_record_cup_win(u8 class_id, u8 cup_index, u8 car) {
     if (game_is_diamond_cup_earned()) {
         game_progress_unlock_diamond_cup();
     }
-    if (class_id == 2 && game_is_master_class_earned()) {
+    if (class_id == CLASS_EXPERT && game_is_master_class_earned()) {
         game_progress_unlock_master_class();
     }
-    if (class_id == 3) {
+    if (class_id == CLASS_MASTER) {
         game_progress_unlock_ending_movie(car);
     }
     if (cup_index + 1 == 5 && !game_progress_is_course_in_shop(0)) {
@@ -939,14 +939,14 @@ static inline void game_add_prize_parts(TicketMessage *p, s16 rank, s16 class_id
 
     level = 1;
     if (rank == 0) {
-        if (class_id == 0) {
+        if (class_id == CLASS_NOVICE) {
             level = 2;
-        } else if (class_id == 1) {
+        } else if (class_id == CLASS_STANDARD) {
             level = 4;
         } else {
             for (i = 0; i < 3; i++) {
-                int a = game_progress_is_cup_won(2, i);
-                int b = game_progress_is_cup_won(3, i);
+                int a = game_progress_is_cup_won(CLASS_EXPERT, i);
+                int b = game_progress_is_cup_won(CLASS_MASTER, i);
                 if (cup_index != i && !a && !b) {
                     break;
                 }
@@ -957,7 +957,7 @@ static inline void game_add_prize_parts(TicketMessage *p, s16 rank, s16 class_id
                 level = 4;
             }
         }
-    } else if (class_id > 0) {
+    } else if (class_id > CLASS_NOVICE) {
         level = 2;
     }
     found = 0;
@@ -1009,7 +1009,7 @@ static inline void game_add_ax_course_prizes(void) {
         }
     }
 #if VERSION == VERSION_JPN
-    if (!game_progress_is_cup_won(3, 4)) {
+    if (!game_progress_is_cup_won(CLASS_MASTER, 4)) {
         game_prize_message.music = 1;
     }
 #else
@@ -1086,10 +1086,10 @@ void game_award_gp_prizes(void) {
         i = 5;
     }
     game_prize_message.tickets = ranking_gp_prize_tickets[class_id][cup_index][i];
-    if (class_id == 3) {
+    if (class_id == CLASS_MASTER) {
         all = 1;
         for (i = 0; i < 4; i++) {
-            if (!game_progress_is_cup_won(3, i)) {
+            if (!game_progress_is_cup_won(CLASS_MASTER, i)) {
                 all = 0;
             }
         }
@@ -3975,7 +3975,7 @@ static inline void game_goto_select(void) {
     if (game_exit_requested != 0) {
         return;
     }
-    game_next_mode = 1;
+    game_next_mode = MD_SEL;
     race_select.flags |= SELECT_START_AT_COURSE;
     fade_begin(SCREEN_FADE_OUT, 0x1E, game_ui_event_manager);
     sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT;
@@ -7683,9 +7683,9 @@ int game_is_diamond_cup_earned(void) {
         return 1;
     }
     for (i = 0; i < 3; i++) {
-        won_class1 = game_progress_is_cup_won(1, i);
-        won_class2 = game_progress_is_cup_won(2, i);
-        won_class3 = game_progress_is_cup_won(3, i);
+        won_class1 = game_progress_is_cup_won(CLASS_STANDARD, i);
+        won_class2 = game_progress_is_cup_won(CLASS_EXPERT, i);
+        won_class3 = game_progress_is_cup_won(CLASS_MASTER, i);
         if (won_class1 == 0 && won_class2 == 0 && won_class3 == 0) {
             return 0;
         }
@@ -7701,13 +7701,13 @@ int game_is_master_class_earned(void) {
     if ((int)game_progress_is_master_class_unlocked() != 0) {
         return 1;
     }
-    if (game_progress_is_cup_won(2, 0) == 0) {
+    if (game_progress_is_cup_won(CLASS_EXPERT, 0) == 0) {
         return 0;
     }
-    if (game_progress_is_cup_won(2, 1) == 0) {
+    if (game_progress_is_cup_won(CLASS_EXPERT, 1) == 0) {
         return 0;
     }
-    result = game_progress_is_cup_won(2, 2);
+    result = game_progress_is_cup_won(CLASS_EXPERT, 2);
     return result != 0;
 }
 /* fzgx:end game_is_master_class_earned */

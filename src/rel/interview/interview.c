@@ -1,3 +1,4 @@
+#include "game/cup.h"
 #include "game/track_id.h"
 #include "dol/snd_message.h"
 #include "game/sound_id.h"
@@ -92350,7 +92351,7 @@ void interview_finish_fade_out(void) {
         return;
     }
     if (!(interview_flags & INTERVIEW_DEBUG_MENU)) {
-        if (interview_class == 3) {
+        if (interview_class == CLASS_MASTER) {
             interview_setup_ending_movie();
         } else if (!interview_is_ticket_message_shown()) {
             mode_next = interview_result->next_game_mode;
@@ -92409,7 +92410,7 @@ void interview_begin_fade_out(void) {
         return;
     }
 
-    if (interview_class == 3 || (interview_flags & INTERVIEW_DEBUG_MENU)) {
+    if (interview_class == CLASS_MASTER || (interview_flags & INTERVIEW_DEBUG_MENU)) {
         interview_flags |= INTERVIEW_FADES_OUT;
         sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT | SOUND_FADE_NOT_BANK_0;
         sound_stream_fade(SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT, 0x1d);
@@ -92449,7 +92450,7 @@ void interview_menu_init(void) {
     interview_menu_cursor = 0;
     interview_menu_winner_color = 0;
     interview_cup = 0;
-    interview_class = 0;
+    interview_class = CLASS_NOVICE;
     interview_camera_frozen = 0;
     interview_diamond_cup_new = 0;
     interview_master_class_new = 0;
@@ -92631,8 +92632,8 @@ void interview_menu_main(void) {
         }
     }
     debug_text_set_color(0xFF);
-    if ((winner->type == CAR_SRAT && interview_class == 2) ||
-        (winner->type == CAR_GSTAR && interview_class == 3)) {
+    if ((winner->type == CAR_SRAT && interview_class == CLASS_EXPERT) ||
+        (winner->type == CAR_GSTAR && interview_class == CLASS_MASTER)) {
         interview_flags |= INTERVIEW_SPECIAL_WINNER;
     } else {
         interview_flags &= ~INTERVIEW_SPECIAL_WINNER;
@@ -92752,7 +92753,7 @@ void interview_update_state(void) {
         ADXT_SetOutVol(sound_streams->bgm, interview_bgm_volume);
     }
     if (interview_timer == iv_time(&interview_timeline.intro_talk_frame)) {
-        if (interview_class < 2) {
+        if (interview_class < CLASS_EXPERT) {
             switch (interview_pilot_mike_types[interview_robs[0]->character]) {
             case 3:
             case 4:
@@ -92764,7 +92765,7 @@ void interview_update_state(void) {
                 subtitle_start(IV_SCRIPT_OF(interview_intro_scripts_novice_standard));
                 break;
             }
-        } else if (interview_class == 2) {
+        } else if (interview_class == CLASS_EXPERT) {
             switch (interview_pilot_mike_types[interview_robs[0]->character]) {
             case 3:
             case 4:
@@ -92829,7 +92830,7 @@ void interview_update_state(void) {
         bg_win_gx_hide_podium_spot();
     }
     limit = iv_time(&interview_timeline.thanks_frame);
-    if (interview_end_timer == limit + 40 && interview_class != 3) {
+    if (interview_end_timer == limit + 40 && interview_class != CLASS_MASTER) {
         interview_voice_volume = -999;
         sound_fade_flags &= ~SOUND_FADE_EFFECTS_OUT;
         ADXT_SetOutVol(sound_streams->voice, -999);
@@ -92842,7 +92843,7 @@ void interview_update_state(void) {
         sound_se_play(SE_UNLOCK_NOTICE_2);
     }
     if (interview_end_timer == iv_time(&interview_timeline.thanks_end_frame)) {
-        if (interview_class == 3) {
+        if (interview_class == CLASS_MASTER) {
             interview_begin_fade_out();
         }
         interview_state = IV_STATE_THANKS_DONE;
@@ -95169,7 +95170,7 @@ void interview_draw_hud(void) {
     }
     if (interview_end_timer >= iv_time(&interview_timeline.next_time_frame)) {
         next_time_alpha = CLAMP_LOW_FIRST(1.0f - (interview_get_fade_remaining(iv_time(&interview_timeline.next_time_frame), 120)), 0.0f, 1.0f);
-        if (interview_end_timer >= iv_time(&interview_timeline.thanks_frame) && interview_class != 3) {
+        if (interview_end_timer >= iv_time(&interview_timeline.thanks_frame) && interview_class != CLASS_MASTER) {
             next_time_alpha = CLAMP_LOW_FIRST(interview_get_fade_remaining(iv_time(&interview_timeline.thanks_frame), 30), 0.0f, 1.0f);
         }
         interview_draw_next_time(next_time_alpha);
@@ -95177,7 +95178,7 @@ void interview_draw_hud(void) {
         interview_state = IV_STATE_RESULT;
 #endif
     }
-    if (interview_end_timer >= iv_time(&interview_timeline.thanks_frame) && interview_class != 3) {
+    if (interview_end_timer >= iv_time(&interview_timeline.thanks_frame) && interview_class != CLASS_MASTER) {
         thanks_alpha = CLAMP_LOW_FIRST(1.0f - (interview_get_fade_remaining(iv_time(&interview_timeline.thanks_frame), 30)), 0.0f, 1.0f);
         if (interview_end_timer >= iv_time(&interview_timeline.unlock_notice_frame) && (interview_diamond_cup_new != 0 || interview_master_class_new != 0)) {
             thanks_alpha = CLAMP_LOW_FIRST(interview_get_fade_remaining(iv_time(&interview_timeline.unlock_notice_frame), 30), 0.0f, 1.0f);

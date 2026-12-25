@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "dolphin/gx/GXInternal.h"
 #include "types.h"
 #include "game/spot_light.h"
@@ -38,7 +39,7 @@ void peek_z_exec(void) {
         for (count = node->count; count > 0; count--, point++) {
             if (point->depth == 0) {
                 GXPeekZ(point->x, point->y, &point->depth);
-                GXPokeAlphaRead(2);
+                GXPokeAlphaRead(GX_READ_NONE);
                 GXPeekARGB(point->x, point->y, &result);
                 point->alpha = result >> 24;
             }
