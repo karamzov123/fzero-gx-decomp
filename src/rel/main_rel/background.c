@@ -863,6 +863,8 @@ MotionArchive **background_motions; /* the motions of each kind of skeleton */
 void **background_skeletons; /* the skeleton files */
 
 
+extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void *callback_arg0, void *callback_arg1);
+
 static inline void srand(u32 seed)
 {
     game_rand_seed = seed ^ 0xCAE87FB5;

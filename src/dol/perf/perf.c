@@ -67,6 +67,7 @@ u8 perf_sampling_alarm[40];
 
 extern void GXReadXfRasMetric(u32 *, u32 *, u32 *, u32 *);
 extern void GXClearGPMetric(void);
+extern void (*GXSetDrawSyncCallback(void (*callback)(u16 token)))(u16 token);
 extern void GXSetDrawSync(u16 token);
 extern void GXInitXfRasMetric(void);
 extern void OSSetPeriodicAlarm(void *, u64, u64, void (*)(void));
