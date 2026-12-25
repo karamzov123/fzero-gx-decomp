@@ -3050,7 +3050,7 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
 
     for (e = objs, j = 0; j < count; e++, j++) {
         if ((e->flags & PHYS_NOCALC) == 0) {
-            if ((pad_buttons[0].held.analog >> 8) & 1) {
+            if ((pad_buttons[0].held.analog >> PAD_TRIGGER_L) & 1) {
                 phys_reset_obj(e, (u8 *)"Favpwr");
                 phys_test_place_obj_in_grid(e, 3.0f * (e->radius * e->scale.x), 5);
                 e->vel.z = (rand15() % 10) / 50.0f;
@@ -3060,7 +3060,7 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
                 e->ang_vel.x = 0.017453292f * (rand15() % 20 + 1);
                 e->ang_vel.y = 0.017453292f * (rand15() % 20 + 1);
                 e->ang_vel.z = 0.017453292f * (rand15() % 20 + 1);
-            } else if ((pad_buttons[1].held.buttons >> 11) & 1) {
+            } else if ((pad_buttons[1].held.buttons >> PAD_Y) & 1) {
                 phys_reset_obj(e, (u8 *)"Favpwr");
                 e->flags |= PHYS_NOGRAVITY;
                 phys_test_place_obj_in_grid(e, 3.0f * (e->radius * e->scale.x), 5);

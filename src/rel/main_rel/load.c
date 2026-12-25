@@ -1064,7 +1064,7 @@ void load_draw_aram_map(Vec3 *pos, f32 width, f32 height) {
     gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     gx_cache_set_cull_mode(GX_CULL_BACK);
-    gxutil_set_vtx_desc_direct(512);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS));
     {
         GXColor color = { 0x00, 0x00, 0x00, 0xFF };
         GXSetTevColor(GX_TEVREG0, color);

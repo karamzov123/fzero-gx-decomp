@@ -132,7 +132,7 @@ void free_camera_update_by_pad(void) {
     s16 rotX;
     s16 rotY;
 
-    if ((pad_any_buttons.pressed.buttons >> 10) & 1) {
+    if ((pad_any_buttons.pressed.buttons >> PAD_X) & 1) {
         free_camera_marker_visible ^= 1;
     }
     if (free_camera_editor_open != 0) {
@@ -411,9 +411,9 @@ void free_camera_editor_input(void) {
 
     dir = 0;
     step = 1;
-    if ((pad->repeat.buttons >> 8) & 1) {
+    if ((pad->repeat.buttons >> PAD_A) & 1) {
         dir = 1;
-    } else if ((pad->repeat.buttons >> 9) & 1) {
+    } else if ((pad->repeat.buttons >> PAD_B) & 1) {
         dir = -1;
     }
     if (pad_axis_values[0].triggerRight) {
@@ -493,15 +493,15 @@ void free_camera_editor_input(void) {
     if ((s32)free_camera_editor_item == 18 && dir != 0) {
         free_camera_dump_fix("STATIC_FIX");
     }
-    if ((pad->repeat.buttons >> 3) & 1) {
+    if ((pad->repeat.buttons >> PAD_UP) & 1) {
         free_camera_editor_item = menu_prev(free_camera_editor_item);
-    } else if ((pad->repeat.buttons >> 2) & 1) {
+    } else if ((pad->repeat.buttons >> PAD_DOWN) & 1) {
         free_camera_editor_item = menu_next(free_camera_editor_item);
     }
     if (free_camera_playing != 0) {
         free_camera_update_playback();
     }
-    if (((pad_any_buttons.held.buttons >> 10) & 1) && ((pad_any_buttons.pressed.buttons >> 11) & 1)) {
+    if (((pad_any_buttons.held.buttons >> PAD_X) & 1) && ((pad_any_buttons.pressed.buttons >> PAD_Y) & 1)) {
         free_camera_playing = 0;
         free_camera_editor_open = 0;
     }
@@ -531,7 +531,7 @@ void free_camera_editor_draw(void) {
     idx = free_camera_editor_cell;
     x = (idx % 4) * 150;
     y = ((idx >> 2) & 0x3F) * 60;
-    if (((pad_any_buttons.held.analog >> 8) & 1) == 0) {
+    if (((pad_any_buttons.held.analog >> PAD_TRIGGER_L) & 1) == 0) {
         font_reset();
         font_set_z(2.0f);
         font_set_scale(0.5f, 0.5f);

@@ -1367,7 +1367,7 @@ void sels_exit_mini_stage(TaskManager *manager, s32 *task) {
 static inline u32 sels_is_z_pressed(RaceSelect *state) {
     GamePad *inputs = pad_buttons;
     u32 index = state->port;
-    return (inputs[index].pressed.buttons >> 4) & 1;
+    return (inputs[index].pressed.buttons >> PAD_Z) & 1;
 }
 
 void sels_update_course_music(s16 course) {

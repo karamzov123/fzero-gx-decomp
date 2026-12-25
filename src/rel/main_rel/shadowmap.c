@@ -329,7 +329,7 @@ void shadowmap_draw_quad(OrdTblNode *node) {
 
     gx_cache_load_tex_obj(quad->texObj, GX_TEXMAP0);
     gxutil_draw_noop();
-    gxutil_set_vtx_desc_direct(0x2200);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
     gx_cache_set_num_chans(0);
     gx_cache_set_num_tex_gens(1);
     gx_cache_set_num_tev_stages(1);

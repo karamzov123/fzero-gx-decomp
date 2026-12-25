@@ -785,23 +785,23 @@ void pad_update_controls(PadAxes *axes) {
         control->pitch = pad_calc_signed_axis(&buttons->held.buttons, out, cfg->axis_bindings[2], control->pitch);
         control->requests = 0;
         if (button_held(&buttons->held.buttons, cfg->button_bindings[2])) {
-            control->requests |= 0x80;
+            control->requests |= 1 << PAD_REQ_SIDE_ATTACK;
         }
         if (button_held(&buttons->held.buttons, cfg->button_bindings[3])) {
-            control->requests |= 0x20;
+            control->requests |= 1 << PAD_REQ_SPIN_ATTACK;
         }
         if (button_held(&buttons->held.buttons, cfg->button_bindings[4])) {
-            control->requests |= 0x40;
+            control->requests |= 1 << PAD_REQ_BOOST;
         }
         dir = button_direction(&buttons->held.buttons, cfg->axis_bindings[3]);
         if (dir > 0) {
-            control->requests |= 0x01;
+            control->requests |= 1 << PAD_REQ_PREV_VIEW;
         }
         if (dir < 0) {
-            control->requests |= 0x02;
+            control->requests |= 1 << PAD_REQ_NEXT_VIEW;
         }
         if (button_combo(&buttons->held.buttons, out, cfg->axis_bindings[1])) {
-            control->requests |= 0x10;
+            control->requests |= 1 << PAD_REQ_SLIDE_BOTH;
         }
     }
 }
@@ -1032,14 +1032,14 @@ void pad_update(void) {
         value = pad_analog;
         for (port = 0; port < 4; port++, control++) {
             if (value->accel > 0.97) {
-                control->requests |= 0x04;
+                control->requests |= 1 << PAD_REQ_ACCEL;
             } else {
-                control->requests &= ~0x04;
+                control->requests &= ~(1 << PAD_REQ_ACCEL);
             }
             if (value->brake > 0.97) {
-                control->requests |= 0x08;
+                control->requests |= 1 << PAD_REQ_BRAKE;
             } else {
-                control->requests &= ~0x08;
+                control->requests &= ~(1 << PAD_REQ_BRAKE);
             }
             *newly = control->requests & ~*prev;
             value++;

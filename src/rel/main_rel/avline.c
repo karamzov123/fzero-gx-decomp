@@ -167,7 +167,7 @@ void avline_queue_seg_list(u16 n, AvVertex *src) {
 
 void avline_apply_state(void) {
     gx_cache_set_line_width(avline_state.line_width, avline_state.line_tex_offset);
-    gxutil_set_vtx_desc_direct(0xA00);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_CLR0));
     gx_cache_set_blend_mode(avline_state.blendType, avline_state.blendSrc, avline_state.blendDst,
                 avline_state.blendOp);
     gxutil_set_fog_enable(0);

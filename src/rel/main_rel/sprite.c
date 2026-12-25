@@ -409,7 +409,7 @@ int sprite_compare_z(u16 *left, u16 *right) {
 /* fzgx:begin sprite_setup_gx */
 void sprite_setup_gx(void) {
     gxutil_draw_noop();
-    gxutil_set_vtx_desc_direct(0x2200);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
     gx_cache_set_num_chans(0);
     gx_cache_set_num_tex_gens(1);
     gx_cache_set_num_tev_stages(1);
@@ -1890,7 +1890,7 @@ void sprite_setup_round_outline_tev(const FontDrawPacket *packet, FontVertex *ve
     av_system_mathutil_data->mtxA[1][3] = packet->vertex_callback_param * mathutil_sin(angle_odd_quarter);
     GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 0x27U, 1U);
 #endif
-    gxutil_set_vtx_desc_direct(0x2200U);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
     gx_cache_set_num_tev_stages(5U);
     gx_cache_set_num_tex_gens(4U);
     gx_cache_set_tex_coord_gen2(0U, GX_TG_MTX2x4, GX_TG_TEX0, 0x1EU, 0U, 0x7DU);
@@ -1948,7 +1948,7 @@ void sprite_round_outline_bottom_callback(const FontDrawPacket *packet, FontVert
     av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(6144);
     av_system_mathutil_data->mtxA[1][3] = 0.125f + packet->vertex_callback_param * mathutil_sin(-10240);
     GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX3, GX_MTX2x4);
-    gxutil_set_vtx_desc_direct(8704);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
     gx_cache_set_num_tev_stages(5);
     gx_cache_set_num_tex_gens(4);
     gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_TEXMTX0, 0, GX_PTIDENTITY);

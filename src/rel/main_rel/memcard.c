@@ -2094,7 +2094,7 @@ void memcard_update_slot_select(void) {
         memcard_slot_cursor = 0;
     } else if (memcard_slot_answer == 0) {
         input = &pad_buttons[0];
-        if (((input->repeat.buttons & 1) || (input->repeat.analog & 1)) && memcard_slot_cursor == 1) {
+        if (((input->repeat.buttons & (1 << PAD_LEFT)) || (input->repeat.analog & (1 << PAD_STICK_LEFT))) && memcard_slot_cursor == 1) {
             sound_se_play_always(SE_DIALOG_MOVE);
             memcard_slot_cursor = 0;
         } else if ((PAD_BIT(input->repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) &&
@@ -8834,7 +8834,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
         st->count[1]++;
         if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) { st->cursor--; sound_se_play_always(SE_DIALOG_MOVE); }
         if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) { st->cursor++; sound_se_play_always(SE_DIALOG_MOVE); }
-        if ((pad_buttons[0].repeat.buttons & 1) || (pad_buttons[0].repeat.analog & 1)) { st->card = 0; sound_se_play_always(SE_DIALOG_MOVE); }
+        if ((pad_buttons[0].repeat.buttons & (1 << PAD_LEFT)) || (pad_buttons[0].repeat.analog & (1 << PAD_STICK_LEFT))) { st->card = 0; sound_se_play_always(SE_DIALOG_MOVE); }
         if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) { st->card = 1; sound_se_play_always(SE_DIALOG_MOVE); }
         n = st->count[st->card];
         st->cursor = (st->cursor + n) % n;
@@ -8893,7 +8893,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
             break;
         }
     case 7:
-        if ((pad_buttons[0].repeat.buttons & 1) || (pad_buttons[0].repeat.analog & 1)) { memcard_delete_cursor = 0; sound_se_play_always(SE_DIALOG_MOVE); }
+        if ((pad_buttons[0].repeat.buttons & (1 << PAD_LEFT)) || (pad_buttons[0].repeat.analog & (1 << PAD_STICK_LEFT))) { memcard_delete_cursor = 0; sound_se_play_always(SE_DIALOG_MOVE); }
         if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) { memcard_delete_cursor = 1; sound_se_play_always(SE_DIALOG_MOVE); }
         if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) *(u8 *)(&memcard_delete_cursor) = 1;
         if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) || PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
@@ -8903,7 +8903,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
         }
         break;
     case 5:
-        if ((pad_buttons[0].repeat.buttons & 1) || (pad_buttons[0].repeat.analog & 1)) { st->card = 0; sound_se_play_always(SE_DIALOG_MOVE); }
+        if ((pad_buttons[0].repeat.buttons & (1 << PAD_LEFT)) || (pad_buttons[0].repeat.analog & (1 << PAD_STICK_LEFT))) { st->card = 0; sound_se_play_always(SE_DIALOG_MOVE); }
         if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) { st->card = 1; sound_se_play_always(SE_DIALOG_MOVE); }
         st->cursor = st->count[st->card] - 1;
         if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {

@@ -546,12 +546,6 @@ void (*DVDLowClearCallback())(u32);
 
 GXTlutRegion *__GXDefaultTlutRegionCallback(u32 idx);
 
-/* VIGetTvFormat results */
-#define VI_NTSC 0
-#define VI_PAL 1
-#define VI_MPAL 2
-#define VI_EURGB60 5
-
 void __GXInitGX(void) {
     GXRenderModeObj *rmode;
 #if VERSION == VERSION_PAL

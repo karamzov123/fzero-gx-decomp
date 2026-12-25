@@ -205,7 +205,7 @@ void av_system_set_render_mode(s32 progressive) {
 
     tv_format = VIGetTvFormat();
     switch (tv_format) {
-    case 0:
+    case VI_NTSC:
         if (progressive != 0) {
             av_system_render_mode_ptr = &GXNtsc480Prog;
         } else {

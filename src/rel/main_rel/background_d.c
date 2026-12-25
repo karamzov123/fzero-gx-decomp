@@ -23,7 +23,7 @@
 /* Vertex format and matrix of a quad in camera coordinates. */
 static inline void bg_begin_quad(void) {
     gxutil_draw_noop();
-    gxutil_set_vtx_desc_direct(0x2200);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
     mathutil_mtxA_push();
     mathutil_mtxA_from_identity();
     GXLoadPosMtxImm(av_system_mathutil_data->mtxA, GX_PNMTX0);

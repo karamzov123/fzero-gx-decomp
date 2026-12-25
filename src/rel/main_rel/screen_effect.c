@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/image_id.h"
 #include "game/screen_rect.h"
 #include "dolphin/gx/GXInternal.h"
@@ -628,7 +629,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         av_system_mathutil_data->mtxA[1][3] = 2.0f / effect->capture.height;
         GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX3, GX_MTX2x4);
         gxutil_draw_noop();
-        gxutil_set_vtx_desc_direct(0x2200);
+        gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
         gx_cache_set_num_chans(0);
         gx_cache_set_num_tex_gens(5);
         gx_cache_set_num_tev_stages(6);
@@ -717,7 +718,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         work_color.a = flag ? 0xfe : 0xff;
         GXSetTevColor(GX_TEVREG0, work_color);
         gxutil_draw_noop();
-        gxutil_set_vtx_desc_direct(0x2200);
+        gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
         screen_effect_begin_three_stages();
         gx_cache_set_tev_kcolor_sel(GX_TEVSTAGE0, GX_TEV_KCSEL_1);
         gx_cache_set_tev_kalpha_sel(GX_TEVSTAGE0, GX_TEV_KASEL_1);
@@ -778,7 +779,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         work_color.a = 0xfe;
         GXSetTevColor(GX_TEVREG0, work_color);
         gxutil_draw_noop();
-        gxutil_set_vtx_desc_direct(0x2200);
+        gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
         screen_effect_begin_three_stages();
         gx_cache_set_tev_kalpha_sel(GX_TEVSTAGE0, GX_TEV_KASEL_1);
         gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO);
@@ -841,7 +842,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         av_system_mathutil_data->mtxA[1][3] = 2.0f / effect->capture.height;
         GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX4, GX_MTX2x4);
         gxutil_draw_noop();
-        gxutil_set_vtx_desc_direct(0x2200);
+        gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
         gx_cache_set_num_tex_gens(2);
         gx_cache_set_num_chans(0);
         gx_cache_set_num_tev_stages(2);
@@ -899,7 +900,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         corners[0].y = corners[1].y = 0.0f;
         corners[2].y = corners[3].y = effect->capture.height;
         gxutil_draw_noop();
-        gxutil_set_vtx_desc_direct(0x2200);
+        gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
         gx_cache_set_num_tex_gens(1);
         gx_cache_set_num_chans(0);
         gx_cache_set_num_tev_stages(1);
@@ -1545,7 +1546,7 @@ void screen_effect_draw_glow(void) {
     u16 raw_efb_height;
     gx_cache_set_tev_kcolor(GX_KCOLOR0, screen_effect_glow_threshold);
     gxutil_draw_noop();
-    gxutil_set_vtx_desc_direct(8704);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
     gx_cache_set_num_chans(0);
     gx_cache_set_num_tex_gens(1);
     gx_cache_set_num_tev_stages(2);
@@ -1826,7 +1827,7 @@ void screen_effect_draw_depth_grid(const Vec3 *corners, const ScreenCaptureRect 
         }
     }
 
-    gxutil_set_vtx_desc_direct(0x2A00);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_CLR0) | GX_VA_BIT(GX_VA_TEX0));
     for (i = 0; i < 5; i++) {
         for (j = 0; j < 10; j++) {
             vx[0] = vx[3] = rect->offset_x + corners[0].x * (10 - j) / 10.0f + corners[1].x * j / 10.0f;

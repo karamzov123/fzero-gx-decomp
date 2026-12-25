@@ -958,7 +958,7 @@ void result_ranking_init(void) {
 /* fzgx:begin result_ranking_update */
 void result_ranking_update(u8 *sel, s16 port) {
     result_ranking_update_input(port, sel, 1);
-    if ((pad_buttons[port].pressed.buttons >> 4) & 1) {
+    if ((pad_buttons[port].pressed.buttons >> PAD_Z) & 1) {
         result_show_pilots ^= 1;
     }
     result_list_update_scroll(10, 1, 30, 180, 0, 0);
@@ -1017,15 +1017,15 @@ void result_tm_rank_main(void) {
 
     if (game_exit_requested == 0) {
         first_pad = &pad_buttons[0];
-        if (((first_pad->pressed.buttons >> 8) & 1) != 0
-            && ((pad_any_buttons.pressed.buttons >> 12) & 1) == 0) {
+        if (((first_pad->pressed.buttons >> PAD_A) & 1) != 0
+            && ((pad_any_buttons.pressed.buttons >> PAD_START) & 1) == 0) {
             if (game_anim_frame_count - result_anim_start_frame >= 0xc3) {
                 result_mode = 8;
                 sound_se_play(SE_RESULT_NEXT);
             } else {
                 result_list_speed_up_scroll();
             }
-        } else if (((first_pad->pressed.buttons >> 9) & 1) != 0) {
+        } else if (((first_pad->pressed.buttons >> PAD_B) & 1) != 0) {
             result_mode = 0;
             sound_se_play(SE_RESULT_NEXT);
         }
@@ -1317,8 +1317,8 @@ void result_practice_main(void) {
     result_list_update_scroll(count, 1, 30, 180, 1, 0);
 
     pad = &pad_buttons[0];
-    if (((pad->pressed.buttons >> 8) & 1) != 0) {
-        if (((pad_any_buttons.pressed.buttons >> 12) & 1) == 0) {
+    if (((pad->pressed.buttons >> PAD_A) & 1) != 0) {
+        if (((pad_any_buttons.pressed.buttons >> PAD_START) & 1) == 0) {
             if (game_anim_frame_count - result_anim_start_frame >= 0xC3) {
                 result_mode = 8;
                 sound_se_play(SE_RESULT_NEXT);
@@ -1329,7 +1329,7 @@ void result_practice_main(void) {
         }
     }
 
-    if (((pad->pressed.buttons >> 9) & 1) == 0) {
+    if (((pad->pressed.buttons >> PAD_B) & 1) == 0) {
         return;
     }
 
@@ -1357,7 +1357,7 @@ void result_to_menu_main(void) {
     int state = game_prize_message.active;
 
     if (state != 0) {
-        s32 bit = (pad_buttons[0].pressed.buttons >> 8) & 1;
+        s32 bit = (pad_buttons[0].pressed.buttons >> PAD_A) & 1;
         if (game_prize_message.active != 0 && bit != 0) {
             if (game_prize_message.timer >= 0xf &&
                 game_prize_message.timer <= 0x78) {
@@ -1421,7 +1421,7 @@ void result_update_name_entry(void) {
         result_name_entry_char = result_name_entry_char_count - 1;
     }
     buttons = pad_buttons[0].pressed.buttons;
-    if ((buttons >> 8) & 1) {
+    if ((buttons >> PAD_A) & 1) {
         sound_se_play_always(SE_DIALOG_DECIDE);
         if (result_name_entry_char == result_name_entry_char_count - 1) {
             result_name_entry_active = 0;
@@ -1449,7 +1449,7 @@ void result_update_name_entry(void) {
             result_name_entry_cursor = 8;
         }
         strncpy(&name_entry_name[result_name_entry_cursor * 2], result_name_entry_chars, 2);
-    } else if ((buttons >> 9) & 1) {
+    } else if ((buttons >> PAD_B) & 1) {
         sound_se_play_always(SE_DIALOG_CANCEL);
         if (result_name_entry_cursor > 0) {
             strncpy(&name_entry_name[result_name_entry_cursor * 2], blank, 2);
@@ -1461,8 +1461,8 @@ void result_update_name_entry(void) {
                 }
             }
         }
-    } else if (((bits10 = pad_buttons[0].repeat.buttons) & 1) || ((bits12 = pad_buttons[0].repeat.analog) & 1) || ((bits10 >> 1) & 1) ||
-               ((bits12 >> 1) & 1)) {
+    } else if (((bits10 = pad_buttons[0].repeat.buttons) & (1 << PAD_LEFT)) || ((bits12 = pad_buttons[0].repeat.analog) & (1 << PAD_STICK_LEFT)) || ((bits10 >> PAD_RIGHT) & 1) ||
+               ((bits12 >> PAD_STICK_RIGHT) & 1)) {
         sound_se_play_always(SE_DIALOG_MOVE);
         if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT)) {
             result_name_entry_char--;
@@ -1470,7 +1470,7 @@ void result_update_name_entry(void) {
             result_name_entry_char++;
         }
         result_name_entry_char = (result_name_entry_char + result_name_entry_char_count) % result_name_entry_char_count;
-    } else if ((buttons >> 10) & 1) {
+    } else if ((buttons >> PAD_X) & 1) {
         sound_se_play_always(SE_DIALOG_MOVE);
         result_name_entry_char = 0;
         result_name_entry_page++;

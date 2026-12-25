@@ -4140,7 +4140,7 @@ void effect_draw_hboard_plane_distort_ring(EffectObject *effect) {
     endalpha = (0.0f * mathutil_sin((65536.0f * (self->timer % (2 * (s32)effect_hboard_plane_duration)) /
                                      (2 * (s32)effect_hboard_plane_duration))));
     gxutil_draw_noop();
-    gxutil_set_vtx_desc_direct(0xa00);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_CLR0));
     gx_cache_set_z_mode(1, GX_ALWAYS, 0);
     GXLoadPosMtxImm(av_system_mathutil_data->mtxA, GX_PNMTX0);
     GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, 42);

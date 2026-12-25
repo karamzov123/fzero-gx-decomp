@@ -579,16 +579,16 @@ void screen_apply_mode(u32 *mode) {
 
 #if VERSION == VERSION_PAL
     switch (VIGetTvFormat()) {
-    case 0:
+    case VI_NTSC:
         av_system_render_mode_ptr = OSGetProgressiveMode() != 0 ? &GXNtsc480Prog : &GXNtsc480IntDf;
         set_overscan(mode);
         break;
-    case 2:
+    case VI_MPAL:
         av_system_render_mode_ptr = &GXMpal480IntDf;
         set_overscan(mode);
         break;
-    case 1:
-    case 5:
+    case VI_PAL:
+    case VI_EURGB60:
         if (OSGetEuRgb60Mode() == 1) {
             av_system_render_mode_ptr = &GXEurgb60Hz480IntDf;
             set_overscan(mode);
@@ -605,7 +605,7 @@ void screen_apply_mode(u32 *mode) {
     av_system_render_mode_ptr = &av_system_render_mode;
 #else
     switch (VIGetTvFormat()) {
-    case 0:
+    case VI_NTSC:
         if (OSGetProgressiveMode() != 0) {
             *av_system_render_mode_ptr = GXNtsc480Prog;
         } else {
@@ -759,7 +759,7 @@ s32 prog_is_question_restarting(void) {
 }
 
 void prog_restart_question(void) {
-    fade_begin(0, 0x3c, prog_question_fade_arg);
+    fade_begin(SCREEN_FADE_OUT, 0x3c, prog_question_fade_arg);
     prog_question->state = 5;
 }
 #endif

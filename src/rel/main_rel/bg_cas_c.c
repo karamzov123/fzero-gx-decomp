@@ -361,7 +361,7 @@ allowed:
         return;
     }
     gxutil_draw_noop();
-    gxutil_set_vtx_desc_direct(0x2200);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
     {
         /* REVIEW NOTE: the initial value is inferred from the unread colour at .rodata 0x7638; emb_projection_set_white overwrites it. */
         GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
@@ -515,7 +515,7 @@ void emb_projection_draw_preview_quad(MachineEmblem *emblem, f32 draw_scale) {
     GXInitTexObj(&emb_projection_current_view[0]->emblem_tex, emblem->image, 64, 64, GX_TF_RGB5A3, GX_CLAMP, GX_CLAMP, 0);
     GXInitTexObjLOD(&emb_projection_current_view[0]->emblem_tex, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
     gxutil_draw_noop();
-    gxutil_set_vtx_desc_direct(0x2200);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
     set_grey(&color);
     gx_cache_set_num_chans(1);
     gx_cache_set_chan_ctrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);

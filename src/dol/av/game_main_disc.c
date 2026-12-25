@@ -485,7 +485,7 @@ void disc_error_setup_draw(void) {
     GXColor color = {0, 255, 0, 255};
     Mtx44 mtx;
 
-    gxutil_set_vtx_desc_direct(8704);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
     gx_cache_set_num_chans(0);
     gx_cache_set_num_tex_gens(1);
     gx_cache_set_num_tev_stages(1);

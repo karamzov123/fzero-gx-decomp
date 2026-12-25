@@ -24,14 +24,6 @@ typedef volatile u64 vu64; // fzgx-allow: S2 SDK asynchronous state
 #define VI_PROGRESSIVE 2
 #define VI_3D 3
 
-#define VI_NTSC 0
-#define VI_PAL 1
-#define VI_MPAL 2
-#define VI_DEBUG 3
-#define VI_DEBUG_PAL 4
-#define VI_EURGB60 5
-#define VI_GCA 6
-
 
 typedef struct timing_s {
     u8 equ;

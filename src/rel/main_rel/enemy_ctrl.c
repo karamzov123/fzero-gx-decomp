@@ -660,7 +660,7 @@ void EnemyTotalControlMain(CarBody *cars) {
     enemy_ctrl_worst_player_rank = car_get_worst_player_rank();
     enemy_ctrl_best_player_distance = car_get_best_player_race_distance();
     enemy_ctrl_worst_player_distance = car_get_worst_player_race_distance();
-    if (car_is_debug_enabled() != 0 && ((pad_buttons[1].pressed.buttons >> 8) & 1)) {
+    if (car_is_debug_enabled() != 0 && ((pad_buttons[1].pressed.buttons >> PAD_A) & 1)) {
         sprintf(path, "line%02d.bin", enemy_ctrl_cpu_level.course_id);
         file = fopen(path, "wb");
         if (file != NULL) {

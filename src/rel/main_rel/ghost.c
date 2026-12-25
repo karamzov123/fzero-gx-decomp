@@ -1303,8 +1303,8 @@ void ghost_update_select_menu(void)
     }
     {
         u32 padB, padA;
-        if (((padA = pad_buttons[0].repeat.buttons) & 1) || ((padB = pad_buttons[0].repeat.analog) & 1) ||
-            ((padA >> 1) & 1) || ((padB >> 1) & 1) || ((pad_buttons[0].pressed.buttons >> 9) & 1)) {
+        if (((padA = pad_buttons[0].repeat.buttons) & (1 << PAD_LEFT)) || ((padB = pad_buttons[0].repeat.analog) & (1 << PAD_STICK_LEFT)) ||
+            ((padA >> PAD_RIGHT) & 1) || ((padB >> PAD_STICK_RIGHT) & 1) || ((pad_buttons[0].pressed.buttons >> PAD_B) & 1)) {
             ghost_menu_cursor = 0;
             ghost_clear_selected();
             ghost_menu_top = 0;
@@ -1360,7 +1360,7 @@ void ghost_update_select_menu(void)
         memcard_draw_scroll_bar(0x265, 0x58, 0.0207f, 16.0f,
             244.0f, ghost_menu_top / (f32)count, 7.0f / count);
     }
-    if ((pad_buttons[0].pressed.buttons >> 10) & 1) {
+    if ((pad_buttons[0].pressed.buttons >> PAD_X) & 1) {
         if (ghost_menu_cursor == 0 && hasStaff) {
             index = 0;
         } else {
@@ -1388,10 +1388,10 @@ void ghost_update_select_menu(void)
         }
         ghost_toggle_selected(marked);
     }
-    if (((pad_buttons[0].repeat.buttons >> 3) & 1) || ((pad_buttons[0].repeat.analog >> 3) & 1)) {
+    if (((pad_buttons[0].repeat.buttons >> PAD_UP) & 1) || ((pad_buttons[0].repeat.analog >> PAD_STICK_UP) & 1)) {
         sound_se_play(SE_DIALOG_MOVE);
         ghost_menu_cursor = (ghost_menu_cursor + count - 1) % count;
-    } else if (((pad_buttons[0].repeat.buttons >> 2) & 1) || ((pad_buttons[0].repeat.analog >> 2) & 1)) {
+    } else if (((pad_buttons[0].repeat.buttons >> PAD_DOWN) & 1) || ((pad_buttons[0].repeat.analog >> PAD_STICK_DOWN) & 1)) {
         sound_se_play(SE_DIALOG_MOVE);
         ghost_menu_cursor = (ghost_menu_cursor + count + 1) % count;
     }
@@ -2672,7 +2672,7 @@ void ghost_disp_save_error(void) {
     
     ghost_draw_cars();
 
-    if ((pad_buttons[0].pressed.buttons >> 8) & 1) {
+    if ((pad_buttons[0].pressed.buttons >> PAD_A) & 1) {
         ghost_state_id = 10;
     }
 

@@ -92128,7 +92128,7 @@ void _prolog(void) {
         state->entries[0].car = CAR_BFALCON;
         state->entries[0].color = 1;
     }
-    fade_begin(1, 0x1E, interview_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 0x1E, interview_disp_event_manager);
     rel_loader_mode_main = interview_mode_main;
     rel_loader_mode_draw = interview_mode_draw;
     rel_loader_submode_init = interview_submode_init;
@@ -92313,7 +92313,7 @@ void interview_finish_fade_out(void) {
         sound_fade_flags &= ~0x2C;
         ADXT_SetOutVol(sound_streams->bgm, interview_bgm_volume);
         ADXT_SetOutVol(sound_streams->voice, interview_voice_volume);
-        fade_begin(1, 30, interview_disp_event_manager);
+        fade_begin(SCREEN_FADE_IN, 30, interview_disp_event_manager);
         return;
     }
     if (!(interview_flags & 0x20000000)) {
@@ -92341,7 +92341,7 @@ void interview_begin_fade_out(void) {
             return;
         }
         interview_flags |= 0x10000000;
-        fade_begin(0, 0x1e, interview_disp_event_manager);
+        fade_begin(SCREEN_FADE_OUT, 0x1e, interview_disp_event_manager);
         return;
     }
 
@@ -92364,7 +92364,7 @@ void interview_begin_fade_out(void) {
     if (interview_flags & 1 && interview_state < 4) {
         interview_flags |= 0x10000000;
         ADXT_Stop(sound_streams->voice);
-        fade_begin(0, 0x1e, interview_disp_event_manager);
+        fade_begin(SCREEN_FADE_OUT, 0x1e, interview_disp_event_manager);
         return;
     }
     if (interview_flags & 1 && interview_state < VERSION_SELECT(12, 12, 10)) {
@@ -92372,7 +92372,7 @@ void interview_begin_fade_out(void) {
         sound_fade_flags |= 0xa4;
         sound_stream_fade(4, 1);
         ADXT_Stop(sound_streams->voice);
-        fade_begin(0, 0x1e, interview_disp_event_manager);
+        fade_begin(SCREEN_FADE_OUT, 0x1e, interview_disp_event_manager);
         return;
     }
 
@@ -92380,7 +92380,7 @@ void interview_begin_fade_out(void) {
         interview_flags |= 0x10000000;
         sound_fade_flags |= 0xac;
         sound_stream_fade(0xc, 0x1d);
-        fade_begin(0, 0x1e, interview_disp_event_manager);
+        fade_begin(SCREEN_FADE_OUT, 0x1e, interview_disp_event_manager);
         return;
     }
 
@@ -92403,7 +92403,7 @@ void interview_begin_fade_out(void) {
     interview_flags |= 0x10000000;
     sound_fade_flags |= 0x2c;
     sound_stream_fade(0xc, 0x1d);
-    fade_begin(0, 0x1e, interview_disp_event_manager);
+    fade_begin(SCREEN_FADE_OUT, 0x1e, interview_disp_event_manager);
     interview_prize_message_started = 0;
 }
 
@@ -92432,7 +92432,7 @@ void interview_menu_init(void) {
     } else if (mode_prev == MD_MOVIE) {
         interview_flags |= 0x00200000;
         game_start_prize_message(interview_calc_event_manager, interview_disp_event_manager);
-        fade_begin(1, 0x1e, interview_disp_event_manager);
+        fade_begin(SCREEN_FADE_IN, 0x1e, interview_disp_event_manager);
     } else {
         interview_flags |= 1;
         mode_next_submode = SMD_INT_INTERVIEW;
@@ -93067,7 +93067,7 @@ static void interview_start(void) {
 
 void interview_init(void) {
     interview_init_scene(interview_calc_event_manager, interview_disp_event_manager);
-    fade_begin(1, 30, interview_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 30, interview_disp_event_manager);
     if (interview_flags & 1) {
         interview_start();
     }
@@ -93078,30 +93078,30 @@ void interview_main(void) {
         interview_update_state();
     }
 #if VERSION == VERSION_JPN
-    if (((((pad_buttons[game_menu_ports[0]].pressed.buttons >> 8) & 1) ||
-          ((pad_buttons[game_menu_ports[0]].pressed.buttons >> 12) & 1)) &&
+    if (((((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_A) & 1) ||
+          ((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_START) & 1)) &&
           !memcard_get_busy_slots() && interview_exit_enabled && !interview_question_menu_open) || interview_prize_message_started) {
         interview_begin_fade_out();
     }
 #else
     if (interview_flags & 1) {
-        if (((((pad_buttons[game_menu_ports[0]].pressed.buttons >> 8) & 1) ||
-              ((pad_buttons[game_menu_ports[0]].pressed.buttons >> 12) & 1)) &&
+        if (((((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_A) & 1) ||
+              ((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_START) & 1)) &&
               !memcard_get_busy_slots() && interview_exit_enabled && !interview_question_menu_open) || interview_prize_message_started) {
             interview_begin_fade_out();
         }
-        if ((pad_buttons[game_menu_ports[0]].pressed.buttons >> 4) & 1) {
+        if ((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_Z) & 1) {
             game_progress_toggle_subtitles();
         }
     } else {
-        if ((((pad_buttons[game_menu_ports[0]].pressed.buttons >> 12) & 1) &&
+        if ((((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_START) & 1) &&
              !memcard_get_busy_slots() && interview_exit_enabled && !interview_question_menu_open) || interview_prize_message_started) {
             interview_begin_fade_out();
         }
     }
 #endif
     if (interview_is_ticket_message_shown()) {
-        s32 pressed = (pad_buttons[game_menu_ports[0]].pressed.buttons >> 8) & 1;
+        s32 pressed = (pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_A) & 1;
         if (game_prize_message.active != 0 && pressed != 0 &&
             game_prize_message.timer >= 15 && game_prize_message.timer <= 120) {
             game_prize_message.timer = 120;
@@ -93208,7 +93208,7 @@ void InterviewCalc(void *context) {
 
 void InterviewDisp(void *context) {
     free_camera_get();
-    if (!((pad_any_buttons.held.analog >> 9) & 1) && (interview_flags & 2147483648U) != 0) {
+    if (!((pad_any_buttons.held.analog >> PAD_TRIGGER_R) & 1) && (interview_flags & 2147483648U) != 0) {
         interview_draw_debug();
     }
     switch (interview_debug_color_index) {
@@ -93988,9 +93988,9 @@ void interview_update_debug(void) {
     cam = free_camera_get();
     interview_flags |= 0x0E000000;
     free_camera_enable_control();
-    if ((pad_any_buttons.repeat.buttons >> 3) & 1) {
+    if ((pad_any_buttons.repeat.buttons >> PAD_UP) & 1) {
         step = -1;
-    } else if ((pad_any_buttons.repeat.buttons >> 2) & 1) {
+    } else if ((pad_any_buttons.repeat.buttons >> PAD_DOWN) & 1) {
         step = 1;
     } else {
         step = 0;
@@ -94000,10 +94000,10 @@ void interview_update_debug(void) {
     obj = interview_robs[0];
     name = rob_chara_file_names[sels_get_car_chara_id(obj->character)];
     kind = sels_get_chara_car(obj->character);
-    if (!((pad_any_buttons.held.buttons >> 11) & 1)) {
-        if (pad_any_buttons.repeat.buttons & 1) {
+    if (!((pad_any_buttons.held.buttons >> PAD_Y) & 1)) {
+        if (pad_any_buttons.repeat.buttons & (1 << PAD_LEFT)) {
             dir = -1;
-        } else if ((pad_any_buttons.repeat.buttons >> 1) & 1) {
+        } else if ((pad_any_buttons.repeat.buttons >> PAD_RIGHT) & 1) {
             dir = 1;
         } else {
             dir = 0;
@@ -94093,7 +94093,7 @@ void interview_update_debug(void) {
     if (interview_debug_voice_wait_timer > -1) {
         interview_debug_voice_wait_timer--;
     }
-    if ((pad_buttons[0].pressed.buttons >> 8) & 1) {
+    if ((pad_buttons[0].pressed.buttons >> PAD_A) & 1) {
         ADXT_Stop(sound_streams->voice);
         switch (interview_debug_cursor - 2) {
         case 2:
@@ -94157,7 +94157,7 @@ void interview_update_debug(void) {
             break;
         }
     }
-    if ((pad_buttons[0].pressed.buttons >> 9) & 1) {
+    if ((pad_buttons[0].pressed.buttons >> PAD_B) & 1) {
         interview_stop_script(&interview_script_work);
     }
     if (interview_debug_voice_wait_timer == 0) {

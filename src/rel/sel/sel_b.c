@@ -1091,7 +1091,7 @@ void sel_disp_mode_common(void) {
         for (i = 0; i < 4; i++) {
             if (pad_status[i].err != -1 &&
                 BIT_TEST_MSB(race_select.player_bits, i) &&
-                (pad_buttons[i].held.buttons >> 8) & 1) {
+                (pad_buttons[i].held.buttons >> PAD_A) & 1) {
                 found = 1;
                 break;
             }

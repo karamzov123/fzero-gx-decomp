@@ -407,7 +407,7 @@ static void title_start_movie_or_demo(void) {
 static s32 check_start(GamePad *pad, PADStatus *status, s32 count) {
     s32 port;
     for (port = 0; port < count; port++, status++, pad++) {
-        if (status->err == 0 && (pad->pressed.buttons & 0x1000)) {
+        if (status->err == 0 && (pad->pressed.buttons & (1 << PAD_START))) {
             race_select.port = port;
             return 1;
         }
@@ -540,7 +540,7 @@ void title_mode_main(void) {
                 return;
             }
             if (fade_is_active() == 0 || fade_is_fade_in() != 0) {
-                fade_begin(0, 15, title_event_manager);
+                fade_begin(SCREEN_FADE_OUT, 15, title_event_manager);
             }
             title_is_fading_to_menu = 1;
             return;
@@ -4774,16 +4774,16 @@ void title_logo_main(void) {
             sprite_clear_wide_anchor();
             return;
         }
-        fade_begin(0, 15, title_event_manager);
+        fade_begin(SCREEN_FADE_OUT, 15, title_event_manager);
 #if VERSION == VERSION_PAL
         switch (VIGetTvFormat()) {
-        case 0:
-        case 2:
+        case VI_NTSC:
+        case VI_MPAL:
         default:
             tv_mode_question.ask = 0;
             break;
-        case 1:
-        case 5:
+        case VI_PAL:
+        case VI_EURGB60:
             tv_mode_question.ask = 1;
             break;
         }
@@ -4939,7 +4939,7 @@ void title_menu_exit(void) {
 
 void title_title_init(void) {
     screen_fade_set_alpha(0.0f);
-    fade_begin(1, 15, title_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, title_event_manager);
     system_cursor.countdown = FRAMES(600);
     load_free_all_slots();
     stage_preload(title_demo_course, 0);
@@ -4953,7 +4953,7 @@ void title_title_main(void) {
     draw_logo(1.0f);
     if (system_cursor.countdown != 0) {
         if (--system_cursor.countdown == 15 && fade_is_active() == 0) {
-            fade_begin(0, 15, title_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 15, title_event_manager);
         }
     } else if (fade_is_active() == 0) {
         mode_next_submode = SMD_TITLE_LOGO;
@@ -5217,11 +5217,11 @@ void title_draw_yes_no(u8 *no, f32 z) {
 #endif
 
 static void move_yes_no(u8 *no) {
-    if ((pad_buttons[0].repeat.buttons & 1) || (pad_buttons[0].repeat.analog & 1)) {
+    if ((pad_buttons[0].repeat.buttons & (1 << PAD_LEFT)) || (pad_buttons[0].repeat.analog & (1 << PAD_STICK_LEFT))) {
         *no = 0;
         sound_se_play(SE_DIALOG_MOVE);
     }
-    if (((pad_buttons[0].repeat.buttons >> 1) & 1) || ((pad_buttons[0].repeat.analog >> 1) & 1)) {
+    if (((pad_buttons[0].repeat.buttons >> PAD_RIGHT) & 1) || ((pad_buttons[0].repeat.analog >> PAD_STICK_RIGHT) & 1)) {
         *no = 1;
         sound_se_play(SE_DIALOG_MOVE);
     }
@@ -5382,7 +5382,7 @@ void title_memcard_main(void) {
         draw_line(title_msg_cannot_load[main_language], 240.0f);
         ASK_YES_NO(&title_memcard_yes_no_cursor);
         move_yes_no(&title_memcard_yes_no_cursor);
-        if (PAD_PRESSED(8)) {
+        if (PAD_PRESSED(PAD_A)) {
             if (title_memcard_yes_no_cursor == 0) {
                 sound_se_play(SE_DIALOG_DECIDE);
                 title_memcard_state[0] = 10;
@@ -5408,7 +5408,7 @@ void title_memcard_main(void) {
         draw_line(title_msg_cannot_load[main_language], 240.0f);
         ASK_YES_NO(&title_memcard_yes_no_cursor);
         move_yes_no(&title_memcard_yes_no_cursor);
-        if (PAD_PRESSED(8)) {
+        if (PAD_PRESSED(PAD_A)) {
             if (title_memcard_yes_no_cursor == 0) {
                 sound_se_play(SE_DIALOG_DECIDE);
                 title_memcard_state[0] = 10;
@@ -5421,12 +5421,12 @@ void title_memcard_main(void) {
         }
 #else
         draw_line(title_msg_continue_retry[main_language], 280.0f);
-        if (PAD_PRESSED(8)) {
+        if (PAD_PRESSED(PAD_A)) {
             sound_se_play(SE_DIALOG_DECIDE);
             title_memcard_state[0] = 10;
             memcard_reset_game_data();
             game_progress_init();
-        } else if (PAD_PRESSED(11)) {
+        } else if (PAD_PRESSED(PAD_Y)) {
             sound_se_play(SE_DIALOG_CANCEL);
             title_memcard_state[0] = 11;
         }
@@ -5448,7 +5448,7 @@ void title_memcard_main(void) {
         draw_line(title_msg_cannot_load[main_language], 240.0f);
         ASK_YES_NO(&title_memcard_yes_no_cursor);
         move_yes_no(&title_memcard_yes_no_cursor);
-        if (PAD_PRESSED(8)) {
+        if (PAD_PRESSED(PAD_A)) {
             if (title_memcard_yes_no_cursor == 0) {
                 sound_se_play(SE_DIALOG_DECIDE);
                 title_memcard_state[0] = 10;
@@ -5464,7 +5464,7 @@ void title_memcard_main(void) {
         draw_window();
         draw_line(title_msg_load_failed[main_language], 210.0f);
         draw_line(title_msg_press_a[main_language], 320.0f);
-        if (PAD_PRESSED(8)) {
+        if (PAD_PRESSED(PAD_A)) {
             sound_se_play(SE_DIALOG_DECIDE);
             title_memcard_state[0] = 37;
         }
@@ -5546,7 +5546,7 @@ void title_memcard_main(void) {
         draw_line(title_msg_no_file[main_language], 240.0f);
         ASK_YES_NO(&title_memcard_yes_no_cursor);
         move_yes_no(&title_memcard_yes_no_cursor);
-        if (PAD_PRESSED(8)) {
+        if (PAD_PRESSED(PAD_A)) {
             if (title_memcard_yes_no_cursor == 0) {
                 title_memcard_message_timer = 60;
                 title_memcard_state[0] = 25;
@@ -5592,11 +5592,11 @@ void title_memcard_main(void) {
             title_memcard_state[0] = 28;
         } else if (title_name_entry_update() != 0) {
                 move_yes_no(&title_memcard_yes_no_cursor);
-            if (PAD_PRESSED(9)) {
+            if (PAD_PRESSED(PAD_B)) {
                 title_memcard_yes_no_cursor = 1;
                 sound_se_play(SE_DIALOG_MOVE);
             }
-            if (PAD_PRESSED(8) || PAD_PRESSED(9)) {
+            if (PAD_PRESSED(PAD_A) || PAD_PRESSED(PAD_B)) {
                 if (title_memcard_yes_no_cursor == 0) {
                     title_name_entry_get_name((char *)title_entered_name);
                     title_name_entry_exit();
@@ -5708,7 +5708,7 @@ void title_memcard_main(void) {
         draw_line(title_msg_cannot_save[main_language], 240.0f);
         ASK_YES_NO(&title_memcard_yes_no_cursor);
         move_yes_no(&title_memcard_yes_no_cursor);
-        if (PAD_PRESSED(8)) {
+        if (PAD_PRESSED(PAD_A)) {
             if (title_memcard_yes_no_cursor == 0) {
                 title_memcard_state[0] = 32;
                 memcard_reset_game_data();
@@ -5727,7 +5727,7 @@ void title_memcard_main(void) {
         draw_window();
         draw_line(title_msg_load_failed[main_language], 210.0f);
         draw_line(title_msg_press_a[main_language], 320.0f);
-        if (PAD_PRESSED(8)) {
+        if (PAD_PRESSED(PAD_A)) {
             title_memcard_state[0] = 37;
             sound_se_play(SE_DIALOG_DECIDE);
         }
@@ -5755,7 +5755,7 @@ void title_memcard_main(void) {
         title_draw_yes_no_at(400, &title_memcard_yes_no_cursor, 0.07f);
 #endif
         move_yes_no(&title_memcard_yes_no_cursor);
-        if (PAD_PRESSED(8)) {
+        if (PAD_PRESSED(PAD_A)) {
             if (title_memcard_yes_no_cursor == 0) {
                 title_memcard_state[0] = 23;
                 memcard_reset_game_data();
@@ -5774,7 +5774,7 @@ void title_memcard_main(void) {
         draw_window();
         draw_line(title_msg_save_failed[main_language], 210.0f);
         draw_line(title_msg_press_a[main_language], 320.0f);
-        if (PAD_PRESSED(8)) {
+        if (PAD_PRESSED(PAD_A)) {
             title_memcard_state[0] = 37;
             sound_se_play(SE_DIALOG_DECIDE);
         }
@@ -5792,10 +5792,10 @@ void title_memcard_main(void) {
         draw_window();
         draw_message(title_msg_insert_card[main_language]);
         draw_line(title_msg_press_when_ready[main_language], 260.0f);
-        if (PAD_PRESSED(8)) {
+        if (PAD_PRESSED(PAD_A)) {
             title_memcard_state[0] = 0;
             sound_se_play(SE_DIALOG_DECIDE);
-        } else if (PAD_PRESSED(9)) {
+        } else if (PAD_PRESSED(PAD_B)) {
             title_memcard_message_timer = 60;
             title_memcard_state[0] = 13;
             sound_se_play(SE_DIALOG_CANCEL);
@@ -5817,7 +5817,7 @@ void title_memcard_main(void) {
         draw_window();
         draw_line(title_msg_load_failed[main_language], 210.0f);
         draw_line(title_msg_press_a[main_language], 320.0f);
-        if (PAD_PRESSED(8)) {
+        if (PAD_PRESSED(PAD_A)) {
             title_memcard_state[0] = 37;
             sound_se_play(SE_DIALOG_DECIDE);
         }

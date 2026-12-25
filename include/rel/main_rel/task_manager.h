@@ -18,7 +18,9 @@ void event_free_current_node(void);
 void event_set_create_mask(u32 mask);
 void event_clear_create_mask(void);
 
-void fade_begin(s32 enabled, u8 mode, TaskManager *manager); /* alloc.c: screen fade, run as a task of `manager` */
+#define SCREEN_FADE_OUT 0
+#define SCREEN_FADE_IN 1
+void fade_begin(s32 fade_in, u8 duration, TaskManager *manager); /* alloc.c: screen fade in frames, run as a task of `manager` */
 void camera_manager_create(TaskManager *main, TaskManager *disp);       /* camera.c: start the camera manager */
 
 #endif

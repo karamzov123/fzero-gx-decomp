@@ -1277,7 +1277,7 @@ void operation_watch_main(void) {
     if (c < 0.0f) mathutil_mtxA_rotate_y(4096.0f * c);
     if (model7) objput_draw_model_immediate(model7);
     objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
-    if ((pad_new_requests[0] >> 6) & 1) operation_flash_frames = 5;
+    if ((pad_new_requests[0] >> PAD_REQ_BOOST) & 1) operation_flash_frames = 5;
     if (operation_flash_frames > 0) {
         objput_set_add_color(0.8f, 0.8f, 0.8f, 0.8f);
         operation_flash_frames--;
@@ -2249,7 +2249,7 @@ void license_card_draw_rect(GXColor *color, f32 top, f32 bottom, f32 left, f32 r
     gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     gx_cache_set_cull_mode(GX_CULL_BACK);
-    gxutil_set_vtx_desc_direct(512);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS));
     c = *color;
     GXSetTevColor(GX_TEVREG0, c);
     GXBegin(GX_QUADS, GX_VTXFMT7, 4);

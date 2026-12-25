@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "dolphin/gx/GXInternal.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
@@ -101,7 +102,7 @@ void screen_fade_draw(void) {
     gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     gx_cache_set_cull_mode(GX_CULL_BACK);
-    gxutil_set_vtx_desc_direct(512);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS));
     color = screen_fade_color;
     GXSetTevColor(GX_TEVREG0, color);
     GXBegin(GX_QUADS, GX_VTXFMT7, 4);

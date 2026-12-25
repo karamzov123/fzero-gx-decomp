@@ -164,7 +164,7 @@ void colchg_menu_init(void) {
     // Creates the display event of the menu.
     event_set_manager(colchg_disp_event_manager);
     colchg_disp_event = event_set("colchg_menu_disp", colchg_menu_disp, 0, 8);
-    fade_begin(1, 15, colchg_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, colchg_disp_event_manager);
 }
 /* fzgx:end colchg_menu_init */
 
@@ -206,7 +206,7 @@ void colchg_selcar_init(void) {
     colchg_load_cars();
     event_set_manager(colchg_disp_event_manager);
     colchg_disp_event = event_set("colchg_selcar_disp", colchg_selcar_disp, colchg_cars, 8);
-    fade_begin(1, 15, colchg_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, colchg_disp_event_manager);
 }
 /* fzgx:end colchg_selcar_init */
 
@@ -253,7 +253,7 @@ void colchg_selmate_init(void) {
 
     event_set_manager(colchg_disp_event_manager);
     colchg_disp_event = event_set("colchg_selmate_disp", colchg_selmate_disp, colchg_cars, 8);
-    fade_begin(1, 15, colchg_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, colchg_disp_event_manager);
     colchg_select->material_id = entries[colchg_select->material_index].id;
     colchg_saved_color[0] = entries[colchg_select->material_index].color;
 }
@@ -329,7 +329,7 @@ void colchg_selmate_exit(void) {
 void colchg_chgcol_init(void) {
     event_set_manager(colchg_disp_event_manager);
     colchg_disp_event = event_set("colchg_chgcol_disp", (TaskCallback)colchg_chgcol_disp, colchg_cars, 8);
-    fade_begin(1, 15, colchg_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, colchg_disp_event_manager);
 }
 /* fzgx:end colchg_chgcol_init */
 
@@ -485,7 +485,7 @@ void colchg_load_init(void) {
     colchg_load_cars();
     event_set_manager(colchg_disp_event_manager);
     colchg_disp_event = event_set("colchg_load_disp", colchg_load_disp, 0, 8);
-    fade_begin(1, 15, colchg_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, colchg_disp_event_manager);
 }
 /* fzgx:end colchg_load_init */
 

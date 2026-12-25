@@ -1,3 +1,4 @@
+#include "game/language.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
@@ -205,7 +206,7 @@ void _prolog(void) {
     if (mode_prev != MD_PROFILE) {
         screen_fade_set_alpha(0.0f);
     } else {
-        fade_begin(1, 0xF, sStaffRollDispEventManager);
+        fade_begin(SCREEN_FADE_IN, 0xF, sStaffRollDispEventManager);
         profile_state.flags |= 0x20000000;
     }
     sPlayer = 0;
@@ -379,7 +380,7 @@ void movie_mpeg_init(void) {
         bitmap_load(IMAGE_GROUP_ADV);
     }
 #if VERSION != VERSION_JPN
-    sSubtitles = sLanguage == 0 ? (s8)game_progress_is_subtitles_on() : 1;
+    sSubtitles = sLanguage == LANGUAGE_ENGLISH ? (s8)game_progress_is_subtitles_on() : 1;
 #endif
     movie_display.skipped = 0;
     if (sKind == 2) {
@@ -443,7 +444,7 @@ void movie_mpeg_main(void) {
         }
 #elif VERSION == VERSION_PAL
         /* the other languages always keep their subtitles on */
-        if (z != 0 && sLanguage == 0) {
+        if (z != 0 && sLanguage == LANGUAGE_ENGLISH) {
             toggleSubtitles();
         }
 #endif
@@ -454,7 +455,7 @@ void movie_mpeg_main(void) {
     } else if (sMode == -1) {
         if (mode_prev == MD_PROFILE) {
             sMode = 2;
-            fade_begin(0, 15, sStaffRollDispEventManager);
+            fade_begin(SCREEN_FADE_OUT, 15, sStaffRollDispEventManager);
         } else {
             movie_mpeg_play_exit();
         }
@@ -490,7 +491,7 @@ void movie_test_init(void) {
     sMode = -2;
     sPauseReq = 0;
     sWork = 0;
-    sLanguage = VERSION_SELECT(main_language, main_language, 5);
+    sLanguage = VERSION_SELECT(main_language, main_language, LANGUAGE_JAPANESE);
     sFurigana = 1;
     sPosX = 0;
     sPosY = 0;
@@ -535,7 +536,7 @@ void movie_test_main(void) {
         if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_Z)) {
             sLanguage++;
             v = sLanguage;
-            sLanguage = (v > 5) ? -1 : v;
+            sLanguage = (v > LANGUAGE_JAPANESE) ? -1 : v;
         }
         movie_test_draw_menu(movie_test_menu);
         if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_UP) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_UP)) {
@@ -747,7 +748,7 @@ void movie_test_main(void) {
             break;
         }
 #if VERSION == VERSION_PAL
-        sSubtitles = sLanguage == 0 ? (s8)game_progress_is_subtitles_on() : 1;
+        sSubtitles = sLanguage == LANGUAGE_ENGLISH ? (s8)game_progress_is_subtitles_on() : 1;
 #endif
         movie_mpeg_play_init();
     }
@@ -804,12 +805,12 @@ void movie_test_draw_menu(MovieMenuEntry *menu) {
     font_printf("\x83X\x83P\x81[\x83\x8B   : %3.1f     ( CHANGE:L\x83g\x83\x8A\x83K\x81[+\x83p\x83" "b\x83hUD )\n", sScaleX);
     font_printf("\x83|\x83W\x83V\x83\x87\x83\x93  : %3d,%3d ( CHANGE:R\x83g\x83\x8A\x83K\x81[+\x83p\x83" "b\x83h )\n", sPosX, sPosY);
     font_printf("\x82\xB0\x82\xF1\x82\xB2    : %8s( CHANGE:Z )\n",
-               sLanguage == 5 ? "JAPANESE" :
-               sLanguage == 0 ? "ENGLISH " :
-               sLanguage == 1 ? "GERMAN  " :
-               sLanguage == 2 ? "FRENCH  " :
-               sLanguage == 3 ? "SPANISH " :
-               sLanguage == 4 ? "ITALIAN " : "");
+               sLanguage == LANGUAGE_JAPANESE ? "JAPANESE" :
+               sLanguage == LANGUAGE_ENGLISH ? "ENGLISH " :
+               sLanguage == LANGUAGE_GERMAN ? "GERMAN  " :
+               sLanguage == LANGUAGE_FRENCH ? "FRENCH  " :
+               sLanguage == LANGUAGE_SPANISH ? "SPANISH " :
+               sLanguage == LANGUAGE_ITALIAN ? "ITALIAN " : "");
     font_printf("\x82\xD3\x82\xE8\x82\xAA\x82\xC8   : %-3s     ( CHANGE:Y )\n", sFurigana ? "ON" : "OFF");
     font_printf("\x94w\x8Ci     : %-3s     ( CHANGE:L )\n", sBackground ? "ON" : "OFF");
 }
@@ -939,12 +940,12 @@ void movie_mpeg_play_init(void) {
             pending = 0;
             if (sLanguage != -1) {
                 switch (sLanguage) {
-                case 0: language[0] = 'e'; break;
-                case 1: language[0] = 'g'; break;
-                case 2: language[0] = 'f'; break;
-                case 4: language[0] = 'i'; break;
+                case LANGUAGE_ENGLISH: language[0] = 'e'; break;
+                case LANGUAGE_GERMAN: language[0] = 'g'; break;
+                case LANGUAGE_FRENCH: language[0] = 'f'; break;
+                case LANGUAGE_ITALIAN: language[0] = 'i'; break;
 #if VERSION == VERSION_PAL
-                case 3: language[0] = 's'; break;
+                case LANGUAGE_SPANISH: language[0] = 's'; break;
 #endif
                 default: language[0] = 0; break;
                 }
@@ -1169,7 +1170,7 @@ void movie_mpeg_play_main(void *context) {
             font_reset();
             font_enable_shadow();
             font_enable_flags(FONT_PROPORTIONAL);
-            if (sLanguage == 5) {
+            if (sLanguage == LANGUAGE_JAPANESE) {
                 font_set_style(4);
             } else {
                 font_set_style(2);
@@ -1491,7 +1492,7 @@ void movie_mpeg_play_disp(void *context) {
             gx_cache_load_tex_obj(&sTexY, GX_TEXMAP0);
             gx_cache_load_tex_obj(&sTexUV, GX_TEXMAP1);
             gxutil_draw_noop();
-            gxutil_set_vtx_desc_direct(0x2200);
+            gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
             gxutil_set_vtx_attr_fmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
             gxutil_set_vtx_attr_fmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_S16, 0);
             gx_cache_set_cull_mode(GX_CULL_BACK);
@@ -1632,7 +1633,7 @@ u32 movie_mpeg_read_subtitle(MovieSubtitle *subtitle) {
         subtitle->text[i] = 0;
         sSubtitleText = strchr(sSubtitleText, '\n') + 1;
     }
-    if (sLanguage == 5) {
+    if (sLanguage == LANGUAGE_JAPANESE) {
         count = (count >> 1) & 0x7f;
     }
     return count;

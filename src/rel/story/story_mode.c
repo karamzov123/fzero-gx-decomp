@@ -4574,7 +4574,7 @@ void story_mode_sel_scn_init(void) {
     story_mode_select_step = 1;
     story_mode_next_select_step = -1;
     story_mode_wait_timer = 0;
-    fade_begin(1, 0x1E, story_mode_draw_event_manager);
+    fade_begin(SCREEN_FADE_IN, 0x1E, story_mode_draw_event_manager);
     sound_bgm_play(sound_streams->bgm, 0x2E);
 }
 /* fzgx:end story_mode_sel_scn_init */
@@ -4672,7 +4672,7 @@ void story_mode_sel_scn_main(void) {
                     story_mode_select_step = 3;
                     story_mode_wait_timer = 0x20;
                     story_mode_window_open_speed = -10;
-                    fade_begin(0, 0x1E, story_mode_draw_event_manager);
+                    fade_begin(SCREEN_FADE_OUT, 0x1E, story_mode_draw_event_manager);
                     sound_se_play(SE_MENU_DECIDE);
                     sound_fade_flags |= 0x24;
                 }
@@ -4684,7 +4684,7 @@ void story_mode_sel_scn_main(void) {
 #endif
                 race_select.flags = 0;
                 story_mode_wait_timer = 0x20;
-                fade_begin(0, 0x1E, story_mode_draw_event_manager);
+                fade_begin(SCREEN_FADE_OUT, 0x1E, story_mode_draw_event_manager);
                 story_mode_next_select_step = 4;
                 sound_se_play(SE_MENU_CANCEL);
                 sound_fade_flags |= 0x24;
@@ -4706,7 +4706,7 @@ void story_mode_sel_scn_main(void) {
                 story_mode_select_step = 3;
                 story_mode_wait_timer = 0x20;
                 story_mode_window_open_speed = -10;
-                fade_begin(0, 0x1E, story_mode_draw_event_manager);
+                fade_begin(SCREEN_FADE_OUT, 0x1E, story_mode_draw_event_manager);
                 sound_se_play(SE_MENU_DECIDE);
                 story_mode_frame_count = 0;
                 sound_fade_flags |= 0x24;
@@ -4753,7 +4753,7 @@ void story_mode_sel_scn_exit(void) {
 
 /* fzgx:begin story_mode_opening_init */
 void story_mode_opening_init(void) {
-    fade_begin(1, 30, story_mode_draw_event_manager);
+    fade_begin(SCREEN_FADE_IN, 30, story_mode_draw_event_manager);
 }
 /* fzgx:end story_mode_opening_init */
 
@@ -4820,7 +4820,7 @@ void story_mode_mission_init(void) {
     load_queue_file("vehicle/vehicle_sel.arc.lz", 1);
     scene_models_load(SCENE_MODELS_SEL);
     sels_init_mini_stage(story_mode_draw_event_manager, &story_mode_mini_stage, 7, (u8 *)&story_mode_chapter->course);
-    fade_begin(1, 0x1E, story_mode_draw_event_manager);
+    fade_begin(SCREEN_FADE_IN, 0x1E, story_mode_draw_event_manager);
     load_entry.car = story_mode_progress->car;
     load_entry.lod_mask = 2;
     load_entry.color_mask = 0x10;
@@ -4867,21 +4867,21 @@ void story_mode_mission_main(void) {
     if (story_mode_wait_timer == 1) {
         mode_next_submode = story_mode_select_step == 4 ? SMD_STORY_SEL_SCN : SMD_STORY_CAR_SETTING;
     } else if (story_mode_wait_timer == 0) {
-        if (story_mode_mission_scroll_y == -101 && ((pad_buttons[story_mode_progress->port].pressed.buttons >> 8) & 1)) {
+        if (story_mode_mission_scroll_y == -101 && ((pad_buttons[story_mode_progress->port].pressed.buttons >> PAD_A) & 1)) {
             story_mode_wait_timer = 0x20;
             story_mode_window_open_speed = -10;
             story_mode_select_step = 3;
-            fade_begin(0, 0x1E, story_mode_draw_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 0x1E, story_mode_draw_event_manager);
             sound_se_play(SE_MENU_DECIDE);
 #if VERSION != VERSION_JPN
             return;
 #endif
         }
-        if ((pad_buttons[story_mode_progress->port].pressed.buttons >> 9) & 1) {
+        if ((pad_buttons[story_mode_progress->port].pressed.buttons >> PAD_B) & 1) {
             story_mode_wait_timer = 0x20;
             story_mode_window_open_speed = -10;
             story_mode_select_step = 4;
-            fade_begin(0, 0x1E, story_mode_draw_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 0x1E, story_mode_draw_event_manager);
             sound_se_play(SE_MENU_CANCEL);
         }
     }
@@ -5128,7 +5128,7 @@ void story_mode_next_init(void) {
 
 /* fzgx:begin story_mode_next_main */
 void story_mode_next_main(void) {
-    s32 bit = (pad_buttons[0].pressed.buttons >> 8) & 1;
+    s32 bit = (pad_buttons[0].pressed.buttons >> PAD_A) & 1;
 
     if (game_prize_message.active != 0 && bit != 0 && game_prize_message.timer >= 15 && game_prize_message.timer <= 120) {
         game_prize_message.timer = 120;

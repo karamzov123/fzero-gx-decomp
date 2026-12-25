@@ -718,7 +718,7 @@ void customize_mode_main(void) {
 
     if (mode_current_submode == SMD_CUST_MENU) {
         if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
-            fade_begin(0, 0xf, customize_disp_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 0xf, customize_disp_event_manager);
             system_cursor.countdown = 0x10;
             sound_se_play(SE_MENU_CANCEL);
             sound_fade_flags |= 0x24;
@@ -1108,7 +1108,7 @@ CUSTOMIZE_LOCAL void customize_draw_card_slot_choice(u8 *choice) {
 /* ==== customize_memcard_load_init ==== */
 
 void customize_memcard_load_init(void) {
-    fade_begin(1, 0xf, customize_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 0xf, customize_disp_event_manager);
     custom_memcard_init(customize_calc_event_manager, customize_disp_event_manager);
     event_set_manager(customize_disp_event_manager);
     customize_memcard_disp_event[0] = event_set("CustomizeMemcardDisp", CustomizeMemcardDisp, 0, 8);
@@ -1655,7 +1655,7 @@ void customize_memcard_save_main(void) {
         customize_exit_submode = -1;
     }
     if ((customize_next_submode == SMD_CUST_GARAGE && !(customize_state.flags & 0x04000000)) || (customize_state.flags & 0x01000000)) {
-        fade_begin(0, 0xf, customize_disp_event_manager);
+        fade_begin(SCREEN_FADE_OUT, 0xf, customize_disp_event_manager);
         customize_cleared_u32 = 0;
     } else if (customize_next_submode == SMD_CUST_GARAGE && (customize_state.flags & 0x04000000)) {
         customize_state.flags |= 0x02000000;
@@ -1720,13 +1720,13 @@ void customize_update_text_menu(s16 last_item, MenuEntry *entries, s16 back_subm
         }
         if (PAD_BIT(pad_buttons[idx].pressed.buttons, PAD_A)) {
             customize_menu_next_submode = entries[system_cursor.selected].submode;
-            fade_begin(0, 15, customize_disp_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
             customize_menu_exit_delay[0] = 15;
             sound_fade_flags |= 0x24;
         }
     }
     if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
-        fade_begin(0, 15, customize_disp_event_manager);
+        fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
         customize_menu_exit_delay[0] = 16;
         customize_menu_next_submode = back_submode;
         sound_fade_flags |= 0x24;
@@ -1761,7 +1761,7 @@ void customize_update_text_menu(s16 last_item, MenuEntry *entries, s16 back_subm
 /* ==== customize_menu_init ==== */
 
 void customize_menu_init(void) {
-    fade_begin(1, 15, customize_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, customize_disp_event_manager);
     customize_cleared_u32 = 0;
     customize_cursor_car = -1;
     event_set_manager(customize_disp_event_manager);
@@ -1809,7 +1809,7 @@ static inline void menu_select(void) {
         result = -1;
     }
     if (result) {
-        fade_begin(0, 15, customize_disp_event_manager);
+        fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
         customize_cleared_u32 = 0;
     }
     if (result == -1) {
@@ -1911,7 +1911,7 @@ void customize_fzcar_sel_init(void) {
     s16 controller = customize_state.controller;
 
     if (mode_prev_submode != SMD_CUST_MEMCARD_SAVE) {
-        fade_begin(1, 15, customize_disp_event_manager);
+        fade_begin(SCREEN_FADE_IN, 15, customize_disp_event_manager);
         customize_cleared_u32 = 0;
         if (customize_disp_event_id == -1) {
             av_frame_wait_draw_done();
@@ -2212,7 +2212,7 @@ void customize_garage_init(void) {
         customize_state.flags &= ~0x2000000;
     } else {
         customize_load_garage_machines();
-        fade_begin(1, 0xf, customize_disp_event_manager);
+        fade_begin(SCREEN_FADE_IN, 0xf, customize_disp_event_manager);
         customize_cleared_u32 = 0;
         if (customize_disp_event_id == -1) {
             av_frame_wait_draw_done();
@@ -2365,7 +2365,7 @@ static inline void customize_draw_dialog(char **texts) {
 static inline void result_exit(s32 next) {
     customize_next_submode = next;
     emb_projection_disable_draw();
-    fade_begin(0, 15, customize_disp_event_manager);
+    fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
     customize_cleared_u32 = 0;
 }
 
@@ -2502,7 +2502,7 @@ void customize_garage_exit(void) {
 /* ==== customize_garage_menu_init ==== */
 void customize_garage_menu_init(void) {
     system_cursor.selected = 0;
-    fade_begin(1, 15, customize_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, customize_disp_event_manager);
 }
 
 MenuEntry customize_garage_menu_entries[4] = {
@@ -2631,7 +2631,7 @@ void customize_shop_top_init(void) {
         av_frame_wait_draw_done();
         customize_disp_event_id = event_set("CD_ShopTopDisp", CD_ShopTopDisp, 0, 8);
     }
-    fade_begin(1, 15, customize_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, customize_disp_event_manager);
     customize_cleared_u32 = 0;
     customize_next_submode = -1;
     bitmap_load(IMAGE_GROUP_SHOP);
@@ -2678,7 +2678,7 @@ static inline void customize_update_shop_top(void) {
             customize_exit_submode = SMD_CUST_MENU;
             customize_state.flags |= 0x1000000;
         } else {
-            fade_begin(0, 15, customize_disp_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
             customize_cleared_u32 = 0;
             sound_fade_flags |= 0x24;
             customize_next_submode = SMD_CUST_MENU;
@@ -2686,17 +2686,17 @@ static inline void customize_update_shop_top(void) {
     } else if (result != 0) {
         switch (customize_shop_top_choice) {
         case 0:
-            fade_begin(0, 15, customize_disp_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
             customize_cleared_u32 = 0;
             customize_next_submode = SMD_CUST_CAR_SHOP_MENU;
             break;
         case 1:
-            fade_begin(0, 15, customize_disp_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
             customize_cleared_u32 = 0;
             customize_next_submode = SMD_CUST_SHOP_MENU;
             break;
         case 2:
-            fade_begin(0, 15, customize_disp_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
             customize_cleared_u32 = 0;
             customize_next_submode = SMD_CUST_ITEM_SHOP;
             break;
@@ -2858,7 +2858,7 @@ void customize_item_shop_init(void) {
         av_frame_wait_draw_done();
         customize_disp_event_id = event_set("CD_ItemShopDisp", CD_ItemShopDisp, 0, 8);
     }
-    fade_begin(1, 15, customize_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, customize_disp_event_manager);
     customize_cleared_u32 = 0;
     customize_next_submode = -1;
 
@@ -2962,7 +2962,7 @@ void customize_item_shop_main(void) {
         if (customize_next_submode != -1) {
             customize_change_submode();
         } else if (customize_update_item_shop() == -1) {
-            fade_begin(0, 15, customize_disp_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
             customize_cleared_u32 = 0;
             customize_next_submode = SMD_CUST_SHOP_TOP;
         }
@@ -3029,7 +3029,7 @@ void customize_shop_menu_init(void) {
     s16 lo;
     s16 hi;
 
-    fade_begin(1, 15, customize_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, customize_disp_event_manager);
     customize_cleared_u32 = 0;
     if (customize_disp_event_id == -1) {
         av_frame_wait_draw_done();
@@ -3149,7 +3149,7 @@ void customize_shop_menu_main(void) {
         } else {
             FixCameraExec(&customize_camera);
             if (customize_update_shop_menu() == -1) {
-                fade_begin(0, 15, customize_disp_event_manager);
+                fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
                 customize_cleared_u32 = 0;
                 customize_next_submode = SMD_CUST_SHOP_TOP;
             }
@@ -3190,7 +3190,7 @@ void customize_shop_menu_exit(void) {
 /* ==== customize_machine_name_init ==== */
 
 void customize_machine_name_init(void) {
-    fade_begin(1, 0xf, customize_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 0xf, customize_disp_event_manager);
     customize_menu_exit_delay[0] = -1;
 }
 
@@ -3198,7 +3198,7 @@ void customize_machine_name_init(void) {
 
 void customize_machine_name_main(void) {
     if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B) != 0 && fade_is_active() == 0) {
-        fade_begin(0, 15, customize_disp_event_manager);
+        fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
         customize_menu_exit_delay[0] = 0x10;
     }
     if (customize_menu_exit_delay[0] > 0 && --customize_menu_exit_delay[0] == 0) {
@@ -3410,7 +3410,7 @@ void customize_parts_cust_init(void) {
     mem_util_copy(&customize_record_before_edit, &customize_garage[customize_state.garage_slot], sizeof(MachineRecord));
 
     if (mode_prev_submode != SMD_CUST_MEMCARD_SAVE) {
-        fade_begin(1, 15, customize_disp_event_manager);
+        fade_begin(SCREEN_FADE_IN, 15, customize_disp_event_manager);
         customize_cleared_u32 = 0;
         if (customize_disp_event_id == -1) {
             av_frame_wait_draw_done();
@@ -3749,19 +3749,19 @@ void customize_parts_cust_main(void) {
             case 9:
                 customize_next_submode = SMD_CUST_PARTS_CUST;
                 emb_projection_disable_draw();
-                fade_begin(0, 15, customize_disp_event_manager);
+                fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
                 customize_cleared_u32 = 0;
                 break;
             case 8:
                 customize_next_submode = SMD_CUST_COLCH_MENU;
                 emb_projection_disable_draw();
-                fade_begin(0, 15, customize_disp_event_manager);
+                fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
                 customize_cleared_u32 = 0;
                 break;
             case 10:
                 customize_next_submode = SMD_CUST_PILOT_SEL;
                 emb_projection_disable_draw();
-                fade_begin(0, 15, customize_disp_event_manager);
+                fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
                 customize_cleared_u32 = 0;
                 break;
             }
@@ -3825,7 +3825,7 @@ void customize_colch_menu_init(void) {
             av_frame_wait_draw_done();
             customize_disp_event_id = event_set("CD_ColChgDisp", CD_ColChgDisp, 0, 8);
         }
-        fade_begin(1, 15, customize_disp_event_manager);
+        fade_begin(SCREEN_FADE_IN, 15, customize_disp_event_manager);
         customize_cleared_u32 = 0;
     }
     customize_menu_exit_delay[0] = -1;
@@ -4094,13 +4094,13 @@ void customize_colch_menu_main(void) {
                     case 9:
                         customize_next_submode = SMD_CUST_PARTS_CUST;
                         emb_projection_disable_draw();
-                        fade_begin(0, 15, customize_disp_event_manager);
+                        fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
                         customize_cleared_u32 = 0;
                         break;
                     case 8:
                         customize_next_submode = SMD_CUST_COLCH_MENU;
                         emb_projection_disable_draw();
-                        fade_begin(0, 15, customize_disp_event_manager);
+                        fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
                         customize_cleared_u32 = 0;
                         break;
                     }
@@ -4151,7 +4151,7 @@ void customize_car_shop_menu_init(void) {
         av_frame_wait_draw_done();
         customize_disp_event_id = event_set("CD_CarShopDisp", CD_CarShopDisp, 0, 8);
     }
-    fade_begin(1, 15, customize_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, customize_disp_event_manager);
     customize_cleared_u32 = 0;
     car_map_init_car_shop(customize_car_shop_map, 42, customize_car_map_cells[0], 7, 7);
     race_select.port = port;
@@ -4314,7 +4314,7 @@ void customize_car_shop_menu_main(void) {
         if (customize_next_submode != -1) {
             customize_change_submode();
         } else if (customize_update_car_shop_menu() == -1) {
-            fade_begin(0, 15, customize_disp_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 15, customize_disp_event_manager);
             customize_cleared_u32 = 0;
             customize_next_submode = SMD_CUST_SHOP_TOP;
         }

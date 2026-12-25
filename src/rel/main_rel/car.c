@@ -2475,7 +2475,7 @@ void car_apply_wheel_input(CarBody *car)
     idx = car->port;
     slide_input = pad_analog[idx].slide;
 
-    if ((pad_controls[idx].requests >> 4) & 1) {
+    if ((pad_controls[idx].requests >> PAD_REQ_SLIDE_BOTH) & 1) {
         a = car->steer;
         if (PPC_FABS(a) > 0.5 && PPC_FABS(a - car->prev_steer) > 0.20000000298023224) {
             car->flags|= 8;
@@ -2534,7 +2534,7 @@ static inline void car_clear_input(CarBody *car) {
 static inline void car_apply_pad_input(CarBody *car) {
     car->slide = pad_analog[car->port].slide;
     car->steer *= PPC_FABS(car->steer);
-    if ((pad_controls[car->port].requests >> 4) & 1) {
+    if ((pad_controls[car->port].requests >> PAD_REQ_SLIDE_BOTH) & 1) {
         car->flags |= 0x1000;
     }
     car->flags2 &= ~4;
@@ -2549,7 +2549,7 @@ void CarCalc(CarBody *car) {
         car_clear_input(car);
     } else if (car->flags & BODY_CPU_CONTROL) {
         enemy_ctrl_apply_ai_output(car);
-        if (car_debug_enabled != 0 && ((pad_buttons[1].pressed.buttons >> 10) & 1)) {
+        if (car_debug_enabled != 0 && ((pad_buttons[1].pressed.buttons >> PAD_X) & 1)) {
             car_restore_all_player_control();
         }
     } else {
@@ -2557,14 +2557,14 @@ void CarCalc(CarBody *car) {
         if (port == -1) {
             car_clear_input(car);
         } else {
-            if (car_debug_enabled != 0 && ((pad_buttons[1].pressed.buttons >> 10) & 1)) {
+            if (car_debug_enabled != 0 && ((pad_buttons[1].pressed.buttons >> PAD_X) & 1)) {
                 car_set_cpu_control(car);
             }
             car->steer = pad_analog[port].steer;
             car->pitch = pad_analog[port].pitch;
             car->accel = pad_analog[port].accel;
             car->brake = pad_analog[port].brake;
-            if (((pad_controls[port].requests >> 7) & 1) && PPC_FABS(car->steer) > 0.8f) {
+            if (((pad_controls[port].requests >> PAD_REQ_SIDE_ATTACK) & 1) && PPC_FABS(car->steer) > 0.8f) {
                 car->flags |= BODY_SIDE_ATTACK;
                 car->side_attack_kick = 0.4f * car->steer;
                 if (car->steer > 0.0f) {
@@ -2573,14 +2573,14 @@ void CarCalc(CarBody *car) {
                     car->side_attack_dir = -1;
                 }
             }
-            if (!(car->flags & BODY_START_HOLD) && car->run_frames > 60 && ((pad_controls[port].requests >> 5) & 1) &&
+            if (!(car->flags & BODY_START_HOLD) && car->run_frames > 60 && ((pad_controls[port].requests >> PAD_REQ_SPIN_ATTACK) & 1) &&
                 PPC_FABS(car->steer) > 0.2f) {
                 car->flags |= BODY_SPIN_ATTACK;
             }
-            if ((pad_new_requests[port] >> 2) & 1) {
+            if ((pad_new_requests[port] >> PAD_REQ_ACCEL) & 1) {
                 car->flags |= BODY_ACCEL_TAPPED;
             }
-            if ((pad_new_requests[port] >> 6) & 1) {
+            if ((pad_new_requests[port] >> PAD_REQ_BOOST) & 1) {
                 car->flags |= BODY_BOOST_PRESSED;
             }
             switch (car->controller_kind) {
@@ -6513,7 +6513,7 @@ void car_draw_model_tex_info(AvModel *obj, s8 tex_index, s16 x, s16 y, u32 value
     cx = (x - 320.0f) / 320.0f;
     cy = (y - 240.0f) / 240.0f;
 
-    rect.mode = (pad_any_buttons.held.buttons >> 11) & 1;
+    rect.mode = (pad_any_buttons.held.buttons >> PAD_Y) & 1;
     mem_util_set(&rect, 0, sizeof(rect));
     mem_util_copy(&rect.color, &value, 4);
     tex_index = MIN(tex_index, obj->textureCount - 1);

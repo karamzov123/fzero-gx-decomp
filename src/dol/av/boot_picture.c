@@ -79,7 +79,7 @@ void boot_picture_draw(GXTexObj *tex_obj) {
     f64 l, t, r, b;
 
     gxutil_reset_vtx_desc_cache();
-    gxutil_set_vtx_desc_direct(0x2200);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
     gxutil_reset_vtx_desc_cache();
     gx_cache_set_num_chans(0);
     gx_cache_set_num_tex_gens(1);

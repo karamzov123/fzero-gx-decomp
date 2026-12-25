@@ -967,7 +967,7 @@ void option_mode_main(void) {
     case 0:
         break;
     case 1:
-        fade_begin(0, 15, option_event_manager);
+        fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
         system_cursor.countdown = 2;
         break;
     case 2:
@@ -1071,7 +1071,7 @@ void option_menu_init(void) {
     event_set_manager(option_event_manager);
     option_disp_event = event_set("option_menu_disp", option_menu_disp, 0, 5);
     option_next_submode = 0;
-    fade_begin(1, 15, option_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, option_event_manager);
 }
 
 void option_menu_main(void) {
@@ -1084,14 +1084,14 @@ void option_menu_main(void) {
             }
         } else {
             system_cursor.selected = option_step_selection(system_cursor.selected, 0, VERSION_SELECT(2, 3, 2), -1, 0);
-            if ((pad_buttons[0].pressed.buttons >> 9) & 1) {
+            if ((pad_buttons[0].pressed.buttons >> PAD_B) & 1) {
                 sound_se_play(SE_MENU_CANCEL);
                 sound_fade_flags |= 0x2C;
                 system_cursor.countdown = 1;
-            } else if ((pad_buttons[0].pressed.buttons >> 8) & 1) {
+            } else if ((pad_buttons[0].pressed.buttons >> PAD_A) & 1) {
                 sound_se_play(SE_MENU_DECIDE);
                 option_next_submode = option_menu_items[system_cursor.selected].id;
-                fade_begin(0, 15, option_event_manager);
+                fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
             }
         }
     }
@@ -1307,7 +1307,7 @@ static void option_begin_2d(void) {
     gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     gx_cache_set_cull_mode(GX_CULL_NONE);
     gx_cache_set_z_mode(1, GX_LEQUAL, 1);
-    gxutil_set_vtx_desc_direct(0x200);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS));
 }
 
 static void option_end_2d(void) {
@@ -1910,7 +1910,7 @@ void option_calib_init(void) {
     option_calib_confirm_cursor = 0;
     option_calib_confirm_open = 0;
     option_next_submode = 0;
-    fade_begin(1, 15, option_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, option_event_manager);
     option_calib_stick_x = pad_status[option_calib_port].stickX;
     option_calib_stick_y = pad_status[option_calib_port].stickY;
 }
@@ -1937,14 +1937,14 @@ void option_calib_main(void) {
     }
     switch (option_calib_step) {
     case 0:
-        if ((pad_buttons[0].pressed.buttons >> 9) & 1) {
+        if ((pad_buttons[0].pressed.buttons >> PAD_B) & 1) {
             sound_se_play(SE_MENU_CANCEL);
             option_calib_confirm_cursor = 0;
             option_calib_step = 1;
             return;
         }
         for (i = 0; i < 4; i++) {
-            if ((pad_buttons[i].pressed.buttons >> 8) & 1) {
+            if ((pad_buttons[i].pressed.buttons >> PAD_A) & 1) {
                 sound_se_play(SE_MENU_DECIDE);
                 option_calib_port = i;
                 option_calib_step = 2;
@@ -1956,16 +1956,16 @@ void option_calib_main(void) {
     case 1:
         if (option_calib_confirm_open == 0) {
             option_next_submode = SMD_OPTION_CTRL_MENU;
-            fade_begin(0, 15, option_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
             return;
         }
         option_calib_confirm_cursor = option_step_selection(option_calib_confirm_cursor, 0, 1, -1, 1);
-        if ((pad_buttons[0].pressed.buttons >> 9) & 1) {
+        if ((pad_buttons[0].pressed.buttons >> PAD_B) & 1) {
             sound_se_play(SE_MENU_CANCEL);
             option_calib_step = 0;
             return;
         }
-        if (!((pad_buttons[0].pressed.buttons >> 8) & 1)) {
+        if (!((pad_buttons[0].pressed.buttons >> PAD_A) & 1)) {
             return;
         }
         sound_se_play(SE_MENU_DECIDE);
@@ -1989,7 +1989,7 @@ void option_calib_main(void) {
             option_next_submode = SMD_OPTION_SAVE_WAIT;
         } else {
             option_next_submode = SMD_OPTION_CTRL_MENU;
-            fade_begin(0, 15, option_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
         }
         break;
     case 2:
@@ -2000,7 +2000,7 @@ void option_calib_main(void) {
             break;
         case 1:
             v = pad_status[port].stickX;
-            if ((pad_buttons[port].pressed.buttons >> 8) & 1) {
+            if ((pad_buttons[port].pressed.buttons >> PAD_A) & 1) {
                 if (PPC_ABS(v) <= 20) {
                     sound_se_play(SE_MENU_CANCEL);
                 } else {
@@ -2059,7 +2059,7 @@ void option_calib_main(void) {
             option_calib_step = 2;
             return;
         }
-        if (!((pad_buttons[option_calib_port].pressed.buttons >> 8) & 1)) {
+        if (!((pad_buttons[option_calib_port].pressed.buttons >> PAD_A) & 1)) {
             return;
         }
         sound_se_play(SE_MENU_DECIDE);
@@ -2082,7 +2082,7 @@ void option_calib_main(void) {
     case 4:
         type = pad_si_types[option_calib_port];
         if (type & (SI_ERROR_UNKNOWN | SI_ERROR_NO_RESPONSE)) {
-            if ((pad_any_buttons.pressed.buttons >> 8) & 1) {
+            if ((pad_any_buttons.pressed.buttons >> PAD_A) & 1) {
                 sound_se_play(SE_MENU_DECIDE);
                 option_calib_step = 0;
             }
@@ -2101,7 +2101,7 @@ void option_calib_main(void) {
             option_calib_step = 2;
             return;
         }
-        if (!((pad_buttons[option_calib_port].pressed.buttons >> 8) & 1)) {
+        if (!((pad_buttons[option_calib_port].pressed.buttons >> PAD_A) & 1)) {
             return;
         }
         sound_se_play(SE_MENU_DECIDE);
@@ -2345,7 +2345,7 @@ void option_rumble_init(void) {
     event = event_set("option_rumble_disp", option_rumble_disp, 0, 5);
     option_disp_event = event;
     option_next_submode = 0;
-    fade_begin(1, 15, option_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, option_event_manager);
 }
 
 void option_rumble_main(void) {
@@ -2374,7 +2374,7 @@ void option_rumble_main(void) {
             if (option_rumble_mask == memcard_game_data.rumble_mask) {
                 RumbleSetEnableMask(option_rumble_saved_mask);
                 option_next_submode = SMD_OPTION_CTRL_MENU;
-                fade_begin(0, 15, option_event_manager);
+                fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
             } else {
                 option_rumble_screen_state = 2;
                 option_rumble_confirm_cursor = 0;
@@ -2421,7 +2421,7 @@ void option_rumble_main(void) {
             } else {
                 RumbleSetEnableMask(option_rumble_saved_mask);
                 option_next_submode = SMD_OPTION_CTRL_MENU;
-                fade_begin(0, 15, option_event_manager);
+                fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
             }
         }
         break;
@@ -3747,7 +3747,7 @@ void option_pcust_init(void) {
     option_pcust_port = 0;
     option_pcust_changed = 0;
     option_next_submode = 0;
-    fade_begin(1, 15, option_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, option_event_manager);
 }
 
 static inline u32 option_pcust_get_config_index(s32 type) {
@@ -3849,7 +3849,7 @@ void option_pcust_main(void) {
     case 1:
         if (option_pcust_changed == 0) {
             option_next_submode = SMD_OPTION_CTRL_MENU;
-            fade_begin(0, 15, option_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
             return;
         }
         option_pcust_confirm_cursor = option_step_selection(option_pcust_confirm_cursor, 0, 1, -1, 1);
@@ -3879,7 +3879,7 @@ void option_pcust_main(void) {
             option_next_submode = SMD_OPTION_SAVE_WAIT;
         } else {
             option_next_submode = SMD_OPTION_CTRL_MENU;
-            fade_begin(0, 15, option_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
         }
         break;
     case 2:
@@ -4119,7 +4119,7 @@ void option_ctrl_menu_init(void) {
     event_set_manager(option_event_manager);
     option_disp_event = event_set("option_ctrl_menu_disp", option_ctrl_menu_disp, 0, 5);
     option_next_submode = 0;
-    fade_begin(1, 15, option_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, option_event_manager);
 }
 
 void option_ctrl_menu_main(void) {
@@ -4132,16 +4132,16 @@ void option_ctrl_menu_main(void) {
         return;
     }
     option_ctrl_menu_cursor = option_step_selection(option_ctrl_menu_cursor, 0, 2, -1, 0);
-    if ((pad_buttons[0].pressed.buttons >> 9) & 1) {
+    if ((pad_buttons[0].pressed.buttons >> PAD_B) & 1) {
         sound_se_play(SE_MENU_CANCEL);
         option_next_submode = SMD_OPTION_MENU;
-    } else if ((pad_buttons[0].pressed.buttons >> 8) & 1) {
+    } else if ((pad_buttons[0].pressed.buttons >> PAD_A) & 1) {
         sound_se_play(SE_MENU_DECIDE);
         option_next_submode = option_ctrl_menu_items[option_ctrl_menu_cursor].id;
     } else {
         return;
     }
-    fade_begin(0, 15, option_event_manager);
+    fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
 }
 
 // Removes the drawing event.
@@ -4184,7 +4184,7 @@ void option_card_menu_init(void) {
     event_set_manager(option_event_manager);
     option_disp_event = event_set("option_card_menu_disp", option_card_menu_disp, 0, 5);
     option_next_submode = 0;
-    fade_begin(1, 15, option_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, option_event_manager);
 }
 
 void option_card_menu_main(void) {
@@ -4206,7 +4206,7 @@ void option_card_menu_main(void) {
         } else {
             return;
         }
-        fade_begin(0, 15, option_event_manager);
+        fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
     }
 }
 
@@ -4298,7 +4298,7 @@ void option_wide_init(void) {
     option_disp_event = event_set("option_wide_disp", option_wide_disp, 0, 5);
     option_wide_confirms = 0;
     option_next_submode = 0;
-    fade_begin(1, 15, option_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, option_event_manager);
 }
 
 void option_wide_main(void) {
@@ -4326,7 +4326,7 @@ void option_wide_main(void) {
                 option_next_submode = SMD_OPTION_SAVE_WAIT;
             } else {
                 option_next_submode = SMD_OPTION_MENU;
-                fade_begin(0, 0xF, option_event_manager);
+                fade_begin(SCREEN_FADE_OUT, 0xF, option_event_manager);
             }
         }
     } else {
@@ -4349,7 +4349,7 @@ void option_wide_main(void) {
                 option_wide_confirm_cursor = 0;
             } else {
                 option_next_submode = SMD_OPTION_MENU;
-                fade_begin(0, 0xF, option_event_manager);
+                fade_begin(SCREEN_FADE_OUT, 0xF, option_event_manager);
             }
         }
     }
@@ -4370,7 +4370,7 @@ void option_card_manage_init(void) {
     option_next_submode = 0;
     event_set_manager(option_event_manager);
     option_disp_event = event_set("OptionGhostDisp", OptionGhostDisp, 0, 5);
-    fade_begin(1, 15, option_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, option_event_manager);
 }
 
 /* Runs the file menu; a result other than 0 is the next submode. */
@@ -4389,7 +4389,7 @@ void option_card_manage_main(void) {
         value = option_card_files_update();
         option_next_submode = value;
         if (value != 0) {
-            fade_begin(0, 15, option_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
         }
     }
 }
@@ -4530,20 +4530,20 @@ void option_card_gdata_init(void) {
     event_set_manager(option_event_manager);
     option_disp_event = event_set("option_card_gdata_disp", option_card_gdata_disp, 0, 5);
     option_next_submode = 0;
-    fade_begin(1, 15, option_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, option_event_manager);
 }
 
 /* Reads the yes / no choice of a memory-card prompt from the first pad. */
 static void option_card_yes_no_input(u8 *no) {
-    if ((pad_buttons[0].repeat.buttons & 1) || (pad_buttons[0].repeat.analog & 1)) {
+    if ((pad_buttons[0].repeat.buttons & (1 << PAD_LEFT)) || (pad_buttons[0].repeat.analog & (1 << PAD_STICK_LEFT))) {
         *no = 0;
         sound_se_play(SE_DIALOG_MOVE);
     }
-    if (((pad_buttons[0].repeat.buttons >> 1) & 1) || ((pad_buttons[0].repeat.analog >> 1) & 1)) {
+    if (((pad_buttons[0].repeat.buttons >> PAD_RIGHT) & 1) || ((pad_buttons[0].repeat.analog >> PAD_STICK_RIGHT) & 1)) {
         *no = 1;
         sound_se_play(SE_DIALOG_MOVE);
     }
-    if ((pad_buttons[0].pressed.buttons >> 9) & 1) {
+    if ((pad_buttons[0].pressed.buttons >> PAD_B) & 1) {
         *no = 1;
         sound_se_play(SE_DIALOG_MOVE);
     }
@@ -4569,11 +4569,11 @@ void option_card_gdata_main(void) {
     switch (option_card_gdata_step) {
     case 0:
         option_card_gdata_cursor = option_step_selection(option_card_gdata_cursor, 0, 1, -1, 0);
-        if ((pad_buttons[0].pressed.buttons >> 8) & 1) {
+        if ((pad_buttons[0].pressed.buttons >> PAD_A) & 1) {
             sound_se_play(SE_MENU_DECIDE);
             option_card_gdata_step = 1;
         } else {
-            if ((pad_buttons[0].pressed.buttons >> 9) & 1) {
+            if ((pad_buttons[0].pressed.buttons >> PAD_B) & 1) {
                 sound_se_play(SE_MENU_CANCEL);
                 option_card_gdata_step = 0x63;
             }
@@ -4625,7 +4625,7 @@ void option_card_gdata_main(void) {
         }
         if (option_name_entry_update() != 0) {
             option_card_yes_no_input(&option_yes_no_cursor);
-            if (((pad_buttons[0].pressed.buttons >> 8) & 1) || ((pad_buttons[0].pressed.buttons >> 9) & 1)) {
+            if (((pad_buttons[0].pressed.buttons >> PAD_A) & 1) || ((pad_buttons[0].pressed.buttons >> PAD_B) & 1)) {
                 if (option_yes_no_cursor == 0) {
                     sound_se_play(SE_DIALOG_DECIDE);
                     option_name_entry_get_name(option_entered_name);
@@ -4697,7 +4697,7 @@ void option_card_gdata_main(void) {
         font_reset();
         if (option_card_gdata_new_file != 0 && memcard_get_game_card_serial(&card) != 0) {
             option_card_yes_no_input(&option_yes_no_cursor);
-            if (((pad_buttons[0].pressed.buttons >> 8) & 1) || ((pad_buttons[0].pressed.buttons >> 9) & 1)) {
+            if (((pad_buttons[0].pressed.buttons >> PAD_A) & 1) || ((pad_buttons[0].pressed.buttons >> PAD_B) & 1)) {
                 if (option_yes_no_cursor == 0) {
                     sound_se_play(SE_DIALOG_DECIDE);
                     option_yes_no_cursor = 1;
@@ -4733,7 +4733,7 @@ void option_card_gdata_main(void) {
     }
     if (option_card_gdata_step == 0x63) {
         option_next_submode = SMD_OPTION_CARD_MENU;
-        fade_begin(0, 15, option_event_manager);
+        fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
     }
 }
 
@@ -4813,7 +4813,7 @@ void option_save_wait_main(void) {
         if (memcard_get_game_card_serial(&card) != 0) {
             if (option_save_wait_overwrite_prompt != 0) {
                 option_card_yes_no_input(&option_yes_no_cursor);
-                if (((pad_buttons[0].pressed.buttons >> 8) & 1) || ((pad_buttons[0].pressed.buttons >> 9) & 1)) {
+                if (((pad_buttons[0].pressed.buttons >> PAD_A) & 1) || ((pad_buttons[0].pressed.buttons >> PAD_B) & 1)) {
                     if (option_yes_no_cursor == 0) {
                         sound_se_play(SE_DIALOG_DECIDE);
                     } else {
@@ -4855,12 +4855,12 @@ void option_save_wait_main(void) {
             option_next_submode = option_after_save_submode;
             option_entered_name[0] = 0;
             option_save_wait_request_save = 0;
-            fade_begin(0, 15, option_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
             return;
         }
         if (option_name_entry_update() != 0) {
             option_card_yes_no_input(&option_yes_no_cursor);
-            if (((pad_buttons[0].pressed.buttons >> 8) & 1) || ((pad_buttons[0].pressed.buttons >> 9) & 1)) {
+            if (((pad_buttons[0].pressed.buttons >> PAD_A) & 1) || ((pad_buttons[0].pressed.buttons >> PAD_B) & 1)) {
                 if (option_yes_no_cursor == 0) {
                     sound_se_play(SE_DIALOG_DECIDE);
                     option_name_entry_get_name(option_entered_name);
@@ -4919,7 +4919,7 @@ void option_save_wait_main(void) {
         }
         option_needs_save = 0;
         option_next_submode = option_after_save_submode;
-        fade_begin(0, 15, option_event_manager);
+        fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
     }
 }
 
@@ -5123,7 +5123,7 @@ void option_language_init(void) {
     option_disp_event = event_set("option_language_disp", option_language_disp, 0, 5);
     option_language_confirm = 0;
     option_next_submode = 0;
-    fade_begin(1, 15, option_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, option_event_manager);
 }
 
 /* Picks one of the five PAL languages. Leaving with a changed language asks whether to save it. */
@@ -5136,10 +5136,10 @@ void option_language_main(void) {
         }
     } else if (option_language_confirm != 0) {
         option_language_confirm_index = option_step_selection(option_language_confirm_index, 0, 1, -1, 1);
-        if ((pad_buttons[0].pressed.buttons >> 9) & 1) {
+        if ((pad_buttons[0].pressed.buttons >> PAD_B) & 1) {
             sound_se_play(SE_MENU_CANCEL);
             option_language_confirm = 0;
-        } else if ((pad_buttons[0].pressed.buttons >> 8) & 1) {
+        } else if ((pad_buttons[0].pressed.buttons >> PAD_A) & 1) {
             sound_se_play(SE_MENU_DECIDE);
             if (option_language_confirm_index == 0) {
                 option_needs_save = 1;
@@ -5152,7 +5152,7 @@ void option_language_main(void) {
                 option_next_submode = SMD_OPTION_SAVE_WAIT;
             } else {
                 option_next_submode = SMD_OPTION_MENU;
-                fade_begin(0, 15, option_event_manager);
+                fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
             }
         }
     } else {
@@ -5171,18 +5171,18 @@ void option_language_main(void) {
                 option_language_index = 0;
             }
         }
-        if (((pad_buttons[0].pressed.buttons >> 8) & 1) && option_language_index != main_language) {
+        if (((pad_buttons[0].pressed.buttons >> PAD_A) & 1) && option_language_index != main_language) {
             sound_se_play(SE_MENU_DECIDE);
             main_set_language(option_language_index);
         }
-        if ((pad_buttons[0].pressed.buttons >> 9) & 1) {
+        if ((pad_buttons[0].pressed.buttons >> PAD_B) & 1) {
             sound_se_play(SE_MENU_CANCEL);
             if (main_language != option_language_before) {
                 option_language_confirm = 1;
                 option_language_confirm_index = 0;
             } else {
                 option_next_submode = SMD_OPTION_MENU;
-                fade_begin(0, 15, option_event_manager);
+                fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
             }
         }
     }

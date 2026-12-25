@@ -824,10 +824,10 @@ void camera_update_view_preset(GameCamera *cam) {
                     value--;
                 }
             } else {
-                if (FLAG_BIT(pad_new_requests[(s8)controller], 1)) {
+                if (FLAG_BIT(pad_new_requests[(s8)controller], PAD_REQ_NEXT_VIEW)) {
                     value++;
                 }
-                if (FLAG_BIT(pad_new_requests[(s8)controller], 0)) {
+                if (FLAG_BIT(pad_new_requests[(s8)controller], PAD_REQ_PREV_VIEW)) {
                     value--;
                 }
             }

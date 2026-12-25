@@ -37,7 +37,7 @@ void draw2d_begin(void) {
     Draw2d *dd = (Draw2d *)&draw2d_state;
 
     get_perspective(&dd->fovy, &dd->aspect, &dd->near_z, &dd->far_z);
-    gxutil_set_vtx_desc_direct(2560);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_CLR0));
     gxutil_set_fog_enable(0);
     gx_cache_set_chan_ctrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_SPOT);
     gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);

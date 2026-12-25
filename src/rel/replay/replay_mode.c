@@ -360,7 +360,7 @@ void replay_mode_menu_init(void) {
     } else {
         fade_set_color((GXColor){0x00, 0x00, 0x00, 0x00});
     }
-    fade_begin(1, 0x1E, replay_mode_event_manager);
+    fade_begin(SCREEN_FADE_IN, 0x1E, replay_mode_event_manager);
     system_cursor.countdown = 0x4B0;
     rep_memcard_init(replay_mode_event_manager);
     rep_memcard_set_next_state(0);
@@ -397,14 +397,14 @@ void replay_mode_menu_main(void) {
     if (rep_memcard_is_busy() == 0) {
         if (rep_memcard_is_canceled() != 0) {
             fade_set_color((GXColor){0x00, 0x00, 0x00, 0x00});
-            fade_begin(0, 15, replay_mode_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 15, replay_mode_event_manager);
             sound_fade_flags |= 0x24;
             if (fade_is_active() == 0) {
                 mode_next = MD_SEL;
             }
         } else if (replay_mode_leave_timer == 15) {
             fade_set_color((GXColor){0x00, 0x00, 0x00, 0x00});
-            fade_begin(0, 15, replay_mode_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 15, replay_mode_event_manager);
             replay_mode_leave_timer -= 1;
         } else if (replay_mode_leave_timer > 0) {
             replay_mode_leave_timer -= 1;

@@ -294,23 +294,23 @@ void record_dialog_init(void) {
 }
 
 u8 record_dialog_update(void) {
-    if ((pad_buttons[0].repeat.buttons & 1) ||
-        (pad_buttons[0].repeat.analog & 1)) {
+    if ((pad_buttons[0].repeat.buttons & (1 << PAD_LEFT)) ||
+        (pad_buttons[0].repeat.analog & (1 << PAD_STICK_LEFT))) {
         if (record_dialog_choice == 1) {
             record_dialog_choice = 0;
             sound_se_play(SE_DIALOG_MOVE);
         }
     }
 
-    if ((((pad_buttons[0].repeat.buttons >> 1) & 1)) ||
-        (((pad_buttons[0].repeat.analog >> 1) & 1))) {
+    if ((((pad_buttons[0].repeat.buttons >> PAD_RIGHT) & 1)) ||
+        (((pad_buttons[0].repeat.analog >> PAD_STICK_RIGHT) & 1))) {
         if (record_dialog_choice == 0) {
             record_dialog_choice = 1;
             sound_se_play(SE_DIALOG_MOVE);
         }
     }
 
-    if (((pad_buttons[0].pressed.buttons >> 8) & 1)) {
+    if (((pad_buttons[0].pressed.buttons >> PAD_A) & 1)) {
         sound_se_play(SE_DIALOG_DECIDE);
         if (record_dialog_choice == 0) {
             return 1;
@@ -320,7 +320,7 @@ u8 record_dialog_update(void) {
         }
     }
 
-    if (((pad_buttons[0].pressed.buttons >> 9) & 1)) {
+    if (((pad_buttons[0].pressed.buttons >> PAD_B) & 1)) {
         sound_se_play(SE_DIALOG_CANCEL);
         return 2;
     }
@@ -379,7 +379,7 @@ void record_draw(void) {
         gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
         gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
         gx_cache_set_cull_mode(GX_CULL_BACK);
-        gxutil_set_vtx_desc_direct(512);
+        gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS));
         color = (GXColor){0x00, 0x00, 0x00, 0xA0};
         GXSetTevColor(GX_TEVREG0, color);
         GXBegin(GX_QUADS, GX_VTXFMT7, 4);

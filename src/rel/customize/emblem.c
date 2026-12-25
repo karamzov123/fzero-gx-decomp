@@ -239,7 +239,7 @@ void emblem_maker_calc(void *context) {
     if (emblem_maker_card_lacks_space[1] != 0) return;
 
     if (emblem_maker_editor.flags & 0x40000000) {
-        fade_begin(1, 15, emblem_maker_disp_event_manager);
+        fade_begin(SCREEN_FADE_IN, 15, emblem_maker_disp_event_manager);
         emblem_maker_editor.flags &= ~0x40000000;
         emblem_maker_quit_timer = 15;
         emblem_maker_editor.flags |= 0x20000000;
@@ -249,14 +249,14 @@ void emblem_maker_calc(void *context) {
     if (toolkit_get_tool() != 16 && toolkit_get_tool() != 15 && toolkit_get_tool() != 11) {
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (!BIT_TEST_MSB(emblem_maker_editor.flags, 6)) {
-            if ((pad_buttons[emblem_maker_editor.port].pressed.buttons >> 11) & 1) {
+            if ((pad_buttons[emblem_maker_editor.port].pressed.buttons >> PAD_Y) & 1) {
                 if (emblem_maker_editor.flags & 0x80000000) {
                     emblem_maker_editor.flags &= ~0x80000000;
                 } else {
                     emblem_maker_editor.flags |= 0x80000000;
                 }
             }
-            if ((pad_buttons[emblem_maker_editor.port].pressed.buttons >> 4) & 1) {
+            if ((pad_buttons[emblem_maker_editor.port].pressed.buttons >> PAD_Z) & 1) {
                 sound_se_play(SE_TOOLKIT_MOVE);
                 toolkit_cycle_pen_size();
             }
@@ -265,13 +265,13 @@ void emblem_maker_calc(void *context) {
 
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (BIT_TEST_MSB(emblem_maker_editor.flags, 6)) {
-        if ((pad_buttons[emblem_maker_editor.port].pressed.buttons >> 9) & 1) {
+        if ((pad_buttons[emblem_maker_editor.port].pressed.buttons >> PAD_B) & 1) {
             emblem_maker_editor.flags &= ~0x02000000;
         }
         return;
     }
 
-    if (((pad_buttons[emblem_maker_editor.port].pressed.buttons >> 12) & 1) &&
+    if (((pad_buttons[emblem_maker_editor.port].pressed.buttons >> PAD_START) & 1) &&
         toolkit_get_tool() != 16 && toolkit_get_tool() != 15 &&
         toolkit_get_tool() != 17 && toolkit_get_tool() != 12) {
         emblem_maker_editor.flags |= 0x02000000;

@@ -269,7 +269,7 @@ done:
                 gx_cache_set_num_tex_gens(1);
                 gx_cache_set_num_ind_stages(0);
                 gx_cache_set_num_chans(0);
-                gxutil_set_vtx_desc_direct(512);
+                gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS));
                 gx_cache_set_z_mode(1, GX_LEQUAL, 0);
                 gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ZERO, GX_LO_CLEAR);
                 mathutil_mtxA_push();

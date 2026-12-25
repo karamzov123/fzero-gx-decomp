@@ -108,7 +108,7 @@ void ptclput_draw(void) {
     mathutil_mtxA_from_identity();
     GXLoadPosMtxImm(av_system_mathutil_data->mtxA, GX_PNMTX0);
     gxutil_draw_noop();
-    gxutil_set_vtx_desc_direct(0x2200);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
     for (i = 0; i < ptclput_pair_count; i++) {
         gx_cache_load_tex_obj(ptclput_pair_materials[i].textureObjects, GX_TEXMAP0);
         bg_draw_quad_nostate(&ptclput_pair_quads[i]);

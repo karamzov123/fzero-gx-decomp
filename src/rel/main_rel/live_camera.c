@@ -796,7 +796,7 @@ void live_camera_change_car(LiveCamera *camera) {
     }
 
     step = 1;
-    if ((pad_buttons[0].pressed.analog >> 6) & 1) {
+    if ((pad_buttons[0].pressed.analog >> PAD_CSTICK_DOWN) & 1) {
         step = 1;
         car_get_body(camera->car_index)->camera_slot = -1;
         camera->car_index++;
@@ -821,7 +821,7 @@ void live_camera_change_car(LiveCamera *camera) {
     }
     camera->selected_car_index = camera->car_index;
 
-    if ((pad_buttons[0].pressed.analog >> 7) & 1) {
+    if ((pad_buttons[0].pressed.analog >> PAD_CSTICK_UP) & 1) {
         step = -1;
         car_get_body(camera->car_index)->camera_slot = -1;
         camera->car_index--;
@@ -916,7 +916,7 @@ void live_camera_change_mode(LiveCamera *state) {
     }
 
     enabled = 0;
-    if ((pad_buttons[0].pressed.buttons >> 8) & 1) {
+    if ((pad_buttons[0].pressed.buttons >> PAD_A) & 1) {
         enabled = 1;
     }
     if (enabled == 0) {
@@ -1062,14 +1062,14 @@ void live_camera_update_bgm_select(void) {
             }
         }
         if (12 == mode_current) {
-            if ((pad_buttons[0].repeat.analog >> 9) & 1) {
+            if ((pad_buttons[0].repeat.analog >> PAD_TRIGGER_R) & 1) {
                 live_camera_bgm_choice++;
                 live_camera_bgm_change_delay = 60;
                 live_camera_bgm_select_alpha = 2.0f;
                 live_camera_bgm_scroll_x = live_camera_bgm_title_spacing;
                 sound_se_play(SE_WINDOW_OPEN);
             }
-            if ((pad_buttons[0].repeat.analog >> 8) & 1) {
+            if ((pad_buttons[0].repeat.analog >> PAD_TRIGGER_L) & 1) {
                 live_camera_bgm_choice--;
                 live_camera_bgm_change_delay = 60;
                 live_camera_bgm_select_alpha = 2.0f;
@@ -1129,7 +1129,7 @@ void live_camera_update_bgm_select(void) {
         default:
             sound_play_bgm_sequence(track & 0xFF);
         }
-        if ((pad_buttons[0].repeat.buttons >> 4) & 1) {
+        if ((pad_buttons[0].repeat.buttons >> PAD_Z) & 1) {
             live_camera_hud_page++;
         }
         if (live_camera_hud_page >= 4) {
@@ -1378,11 +1378,11 @@ void LiveCameraExec(LiveCamera *camera, f32 unused_value) {
     switch (mode) {
     case 3:
         if (game_is_menu_open() == 0) {
-            if ((pad_buttons[0].pressed.analog >> 2) & 1) {
+            if ((pad_buttons[0].pressed.analog >> PAD_STICK_DOWN) & 1) {
                 camera->next_shot++;
                 camera->next_shot_preset = 0;
             }
-            if ((pad_buttons[0].pressed.analog >> 3) & 1) {
+            if ((pad_buttons[0].pressed.analog >> PAD_STICK_UP) & 1) {
                 camera->next_shot--;
                 camera->next_shot_preset = 0;
             }
@@ -1905,10 +1905,10 @@ void live_camera_update_stage_shot(LiveCamera *cam) {
     if (cam->mode == 3) {
         count = (s16)raw;
         if (game_is_menu_open() == 0) {
-            if ((pad_buttons[0].pressed.analog >> 1) & 1) {
+            if ((pad_buttons[0].pressed.analog >> PAD_STICK_RIGHT) & 1) {
                 cam->next_shot_preset++;
             }
-            if (pad_buttons[0].pressed.analog & 1) {
+            if (pad_buttons[0].pressed.analog & (1 << PAD_STICK_LEFT)) {
                 cam->next_shot_preset--;
             }
             last = count - 1;
@@ -2123,11 +2123,11 @@ void live_camera_update_course_shot(LiveCamera *cam) {
         count = (s16)raw;
         if (game_is_menu_open() == 0) {
             /* REVIEW NOTE: one flag local for both buttons and for the none-found test below; inferred from the registers */
-            flag = (pad_buttons[0].pressed.analog >> 1) & 1;
+            flag = (pad_buttons[0].pressed.analog >> PAD_STICK_RIGHT) & 1;
             if (flag) {
                 cam->next_shot_preset++;
             }
-            flag = pad_buttons[0].pressed.analog & 1;
+            flag = pad_buttons[0].pressed.analog & (1 << PAD_STICK_LEFT);
             if (flag) {
                 cam->next_shot_preset--;
             }
@@ -2293,10 +2293,10 @@ void live_camera_update_offset_shot(LiveCamera *cam) {
     f32 sect_param;
 
     if (cam->mode == 3 && game_is_menu_open() == 0) {
-        if ((pad_buttons[0].pressed.analog >> 1) & 1) {
+        if ((pad_buttons[0].pressed.analog >> PAD_STICK_RIGHT) & 1) {
             cam->next_shot_preset++;
         }
-        if (pad_buttons[0].pressed.analog & 1) {
+        if (pad_buttons[0].pressed.analog & (1 << PAD_STICK_LEFT)) {
             cam->next_shot_preset--;
         }
         if (cam->next_shot_preset > 5) {
@@ -2374,10 +2374,10 @@ void live_camera_update_mounted_shot(LiveCamera *state) {
     f32 v;
 
     if (state->mode == 3 && game_is_menu_open() == 0) {
-        if ((pad_buttons[0].pressed.analog >> 1) & 1) {
+        if ((pad_buttons[0].pressed.analog >> PAD_STICK_RIGHT) & 1) {
             state->next_shot_preset++;
         }
-        if (pad_buttons[0].pressed.analog & 1) {
+        if (pad_buttons[0].pressed.analog & (1 << PAD_STICK_LEFT)) {
             state->next_shot_preset--;
         }
         if (state->next_shot_preset > 19) {
@@ -2463,10 +2463,10 @@ void live_camera_update_sweep_shot(LiveCamera *cam) {
     f32 buf;
 
     if (cam->mode == 3 && game_is_menu_open() == 0) {
-        if ((pad_buttons[0].pressed.analog >> 1) & 1) {
+        if ((pad_buttons[0].pressed.analog >> PAD_STICK_RIGHT) & 1) {
             cam->next_shot_preset++;
         }
-        if (pad_buttons[0].pressed.analog & 1) {
+        if (pad_buttons[0].pressed.analog & (1 << PAD_STICK_LEFT)) {
             cam->next_shot_preset--;
         }
         if (cam->next_shot_preset > 8) {
@@ -2595,10 +2595,10 @@ void live_camera_update_rival_shot(LiveCamera *cam) {
     switch (cam->mode) {
     case 3:
         if (cam->mode == 3 && game_is_menu_open() == 0) {
-            if ((pad_buttons[0].pressed.analog >> 1) & 1) {
+            if ((pad_buttons[0].pressed.analog >> PAD_STICK_RIGHT) & 1) {
                 cam->next_shot_preset++;
             }
-            if (pad_buttons[0].pressed.analog & 1) {
+            if (pad_buttons[0].pressed.analog & (1 << PAD_STICK_LEFT)) {
                 cam->next_shot_preset--;
             }
             if (cam->next_shot_preset > 1) {

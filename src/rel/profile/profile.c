@@ -4138,7 +4138,7 @@ static void profile_list_pilots(void) {
 
 void profile_menu_init(void) {
     event_set_manager(profile_disp_event_manager);
-    fade_begin(1, 15, profile_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, profile_disp_event_manager);
     profile_cleared_u32 = 0;
     profile_disp_event_id = event_set("ProfileMenuDisp", ProfileMenuDisp, NULL, 8);
     profile_next_submode = -1;
@@ -4167,7 +4167,7 @@ void profile_menu_main(void) {
         }
         result = profile_update_menu();
         if (result != 0) {
-            fade_begin(0, 0xF, profile_disp_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 0xF, profile_disp_event_manager);
             profile_cleared_u32 = 0;
         }
         if (result == -1) {
@@ -4402,7 +4402,7 @@ void profile_driver_init(void) {
     profile_preload_robs(profile_state.car);
 
     event_set_manager(profile_disp_event_manager);
-    fade_begin(1, 15, profile_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, profile_disp_event_manager);
     profile_cleared_u32 = 0;
     profile_disp_event_id = event_set("DriverProfileDisp", DriverProfileDisp, NULL, 8);
     profile_next_submode = -1;
@@ -4475,7 +4475,7 @@ void profile_driver_main(void) {
     }
     res = profile_update_driver();
     if (res != 0) {
-        fade_begin(0, 15, profile_disp_event_manager);
+        fade_begin(SCREEN_FADE_OUT, 15, profile_disp_event_manager);
         profile_state.anim_flags = 0;
         profile_state.anim_flags |= 0x80000000;
         profile_cleared_u32 = 0;
@@ -4641,7 +4641,7 @@ s16 profile_update_driver(void) {
 
 void profile_machine_init(void) {
     event_set_manager(profile_disp_event_manager);
-    fade_begin(1, 15, profile_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, profile_disp_event_manager);
     profile_cleared_u32 = 0;
     profile_disp_event_id = event_set("MachineProfileDisp", MachineProfileDisp, NULL, 8);
     profile_next_submode = -1;
@@ -4669,7 +4669,7 @@ void profile_machine_main(void) {
         } else {
             v = profile_update_machine();
             if (v != 0) {
-                fade_begin(0, 15, profile_disp_event_manager);
+                fade_begin(SCREEN_FADE_OUT, 15, profile_disp_event_manager);
                 profile_state.anim_flags = 0;
                 profile_state.anim_flags |= 0x80000000;
                 profile_cleared_u32 = 0;
@@ -4743,7 +4743,7 @@ s16 profile_update_machine(void) {
 
 void profile_movie_init(void) {
     event_set_manager(profile_disp_event_manager);
-    fade_begin(1, 15, profile_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, profile_disp_event_manager);
     profile_cleared_u32 = 0;
     profile_disp_event_id = event_set("MovieProfileDisp", MovieProfileDisp, NULL, 8);
     profile_next_submode = -1;
@@ -4759,7 +4759,7 @@ void profile_movie_main(void) {
         } else {
             r = profile_update_movie();
             if (r != 0) {
-                fade_begin(0, 15, profile_disp_event_manager);
+                fade_begin(SCREEN_FADE_OUT, 15, profile_disp_event_manager);
                 profile_cleared_u32 = 0;
             }
             if (r == -1) {

@@ -5,6 +5,15 @@
 #include "types.h"
 #include "dolphin/types.h"
 
+/* VIGetTvFormat results */
+#define VI_NTSC 0
+#define VI_PAL 1
+#define VI_MPAL 2
+#define VI_DEBUG 3
+#define VI_DEBUG_PAL 4
+#define VI_EURGB60 5
+#define VI_GCA 6
+
 typedef void (*VIRetraceCallback)(u32 retraceCount);
 
 void VIFlush(void);

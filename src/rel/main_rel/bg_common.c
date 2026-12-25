@@ -1064,7 +1064,7 @@ void StarterDisp(void *context) {
     mathutil_mtxA_mult_right(state->mtx);
     gxutil_load_pos_nrm_mtxA();
     gxutil_draw_noop();
-    gxutil_set_vtx_desc_direct(512);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS));
     gx_cache_set_num_tev_stages(1);
     gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR_NULL);
     gx_cache_set_tev_op(GX_TEVSTAGE0, GX_PASSCLR);

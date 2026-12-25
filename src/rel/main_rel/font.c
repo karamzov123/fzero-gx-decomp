@@ -1,3 +1,4 @@
+#include "game/pad.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
@@ -2649,12 +2650,12 @@ void font_test_main(u32 unused0, u32 unused1, u32 unused2) {
     prev_font = viewer->font;
     p_d58 = &pad_any_buttons;
 
-    if (((p_d58->repeat.buttons >> 1) & 1) != 0) {
+    if (((p_d58->repeat.buttons >> PAD_RIGHT) & 1) != 0) {
         if ((s8)++viewer->font > 43) {
             viewer->font = 0;
         }
     }
-    if ((p_d58->repeat.buttons & 1) != 0) {
+    if ((p_d58->repeat.buttons & (1 << PAD_LEFT)) != 0) {
         if (--viewer->font < 0) {
             viewer->font = 43;
         }
@@ -2677,12 +2678,12 @@ void font_test_main(u32 unused0, u32 unused1, u32 unused2) {
         page_size = cols * rows;
         prev_page = viewer->page;
         max_page = font_char_counts[viewer->font] / page_size;
-        if (((p_d58->repeat.buttons >> 2) & 1) != 0) {
+        if (((p_d58->repeat.buttons >> PAD_DOWN) & 1) != 0) {
             if ((s8)++viewer->page > max_page) {
                 viewer->page = 0;
             }
         }
-        if (((p_d58->repeat.buttons >> 3) & 1) != 0) {
+        if (((p_d58->repeat.buttons >> PAD_UP) & 1) != 0) {
             if (--viewer->page < 0) {
                 viewer->page = max_page;
             }
@@ -2701,23 +2702,23 @@ void font_test_main(u32 unused0, u32 unused1, u32 unused2) {
         count = elem->last + 1;
     }
 
-    if (((pad_any_buttons.repeat.analog >> 5) & 1) != 0) {
+    if (((pad_any_buttons.repeat.analog >> PAD_CSTICK_RIGHT) & 1) != 0) {
         if (++viewer->cursor > count - 1) {
             viewer->cursor = 0;
         }
     }
-    if (((pad_any_buttons.repeat.analog >> 4) & 1) != 0) {
+    if (((pad_any_buttons.repeat.analog >> PAD_CSTICK_LEFT) & 1) != 0) {
         if (--viewer->cursor < 0) {
             viewer->cursor = count - 1;
         }
     }
-    if (((pad_any_buttons.repeat.analog >> 6) & 1) != 0) {
+    if (((pad_any_buttons.repeat.analog >> PAD_CSTICK_DOWN) & 1) != 0) {
         viewer->cursor += cols;
         if (viewer->cursor > count - 1) {
             viewer->cursor %= cols;
         }
     }
-    if (((pad_any_buttons.repeat.analog >> 7) & 1) != 0) {
+    if (((pad_any_buttons.repeat.analog >> PAD_CSTICK_UP) & 1) != 0) {
         viewer->cursor -= cols;
         if (viewer->cursor < 0) {
             viewer->cursor = (viewer->cursor % cols) + ((count - 1) / cols + 1) * cols;
@@ -2734,17 +2735,17 @@ void font_test_main(u32 unused0, u32 unused1, u32 unused2) {
     }
 
     if (elem->image == -1) {
-        if (((pad_any_buttons.pressed.buttons >> 10) & 1) != 0) {
+        if (((pad_any_buttons.pressed.buttons >> PAD_X) & 1) != 0) {
             viewer->proportional ^= 1;
         }
-        if (((pad_any_buttons.pressed.buttons >> 11) & 1) != 0) {
+        if (((pad_any_buttons.pressed.buttons >> PAD_Y) & 1) != 0) {
             if ((s8)++viewer->style == 6) {
                 viewer->style = 0;
             }
         }
     }
 
-    if (((pad_any_buttons.pressed.buttons >> 12) & 1) != 0) {
+    if (((pad_any_buttons.pressed.buttons >> PAD_START) & 1) != 0) {
         mode_next_submode = SMD_TEST_MENU;
     }
 

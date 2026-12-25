@@ -256,7 +256,7 @@ void _prolog(void) {
     winning_prize_message_started = 0;
     winning_long_exit_fade = 0;
     mode_next_submode = SMD_WIN_MENU;
-    fade_begin(1, 30, winning_disp_event_manager);
+    fade_begin(SCREEN_FADE_IN, 30, winning_disp_event_manager);
     memcard_init_game_save();
     rel_loader_mode_main = winning_mode_main;
     rel_loader_mode_draw = winning_mode_draw;
@@ -531,7 +531,7 @@ void winning_menu_main(void) {
     }
     debug_text_set_color(255);
 
-    if (((pad_any_buttons.pressed.buttons >> 8) & 1) && !memcard_get_busy_slots()) {
+    if (((pad_any_buttons.pressed.buttons >> PAD_A) & 1) && !memcard_get_busy_slots()) {
         winning_flags &= 0xFFFFFF01;
         game_race_result.flags = 0;
         switch (winning_debug_menu_cursor - 4) {
@@ -568,13 +568,13 @@ void winning_menu_main(void) {
             break;
         }
         if ((winning_flags & 0x78) == 0) {
-            fade_begin(1, 30, winning_disp_event_manager);
+            fade_begin(SCREEN_FADE_IN, 30, winning_disp_event_manager);
         } else {
-            fade_begin(0, 0, winning_disp_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 0, winning_disp_event_manager);
         }
         mode_next_submode = SMD_WIN_WINNING;
     }
-    if (((pad_any_buttons.pressed.buttons >> 12) & 1) && !memcard_get_busy_slots() && winning_input_enabled &&
+    if (((pad_any_buttons.pressed.buttons >> PAD_START) & 1) && !memcard_get_busy_slots() && winning_input_enabled &&
         (winning_flags & 0x20000000) && mode_current_submode == SMD_WIN_MENU) {
         mode_next = MD_TITLE;
     }
@@ -610,7 +610,7 @@ void winning_go_next(void) {
 
                     fix_camera_set_pose(&pos, &look, &up);
                 }
-                fade_begin(1, 30, winning_disp_event_manager);
+                fade_begin(SCREEN_FADE_IN, 30, winning_disp_event_manager);
             } else {
                 mode_next = winning_result->next_game_mode;
             }
@@ -629,7 +629,7 @@ void winning_go_next(void) {
 
             fix_camera_set_pose(&pos, &look, &up);
         }
-        fade_begin(1, 30, winning_disp_event_manager);
+        fade_begin(SCREEN_FADE_IN, 30, winning_disp_event_manager);
     } else {
         mode_next_submode = SMD_WIN_MENU;
     }
@@ -657,7 +657,7 @@ void winning_begin_exit(void) {
             }
             sound_fade_flags |= 0xAC;
             sound_stream_fade(12, time);
-            fade_begin(0, time, winning_disp_event_manager);
+            fade_begin(SCREEN_FADE_OUT, time, winning_disp_event_manager);
         } else {
             if (winning_prize_message_started == 0) {
                 game_start_prize_message(winning_calc_event_manager, winning_disp_event_manager);
@@ -671,7 +671,7 @@ void winning_begin_exit(void) {
                 winning_flags |= 0x10000000;
                 sound_fade_flags |= 0xAC;
                 sound_stream_fade(12, time);
-                fade_begin(0, time, winning_disp_event_manager);
+                fade_begin(SCREEN_FADE_OUT, time, winning_disp_event_manager);
                 winning_prize_message_started = 0;
             }
         }
@@ -778,7 +778,7 @@ void winning_run_update(void) {
             winning_flags |= 0x40000000;
         }
         if (winning_frame == 1029) {
-            fade_begin(0, 12, winning_disp_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 12, winning_disp_event_manager);
         }
         if (winning_frame == 1041) {
             winning_run_free_cars();
@@ -789,7 +789,7 @@ void winning_run_update(void) {
                 winning_load_other_robs();
             }
             camera_set_type(4, 0);
-            fade_begin(1, 15, winning_disp_event_manager);
+            fade_begin(SCREEN_FADE_IN, 15, winning_disp_event_manager);
             winning_activate_robs();
             bg_win_gx_hide_all();
             bg_win_gx_show_podium();
@@ -797,7 +797,7 @@ void winning_run_update(void) {
             winning_winner_robs_visible = 1;
         }
         if (winning_frame == 2280) {
-            fade_begin(0, 120, winning_disp_event_manager);
+            fade_begin(SCREEN_FADE_OUT, 120, winning_disp_event_manager);
             sound_fade_flags |= 0xAC;
             sound_stream_fade(12, 120);
         }
@@ -832,7 +832,7 @@ void winning_run_update(void) {
             winning_flags |= 0x40000000;
         }
         if (winning_frame == 523) winning_input_enabled = 1;
-        if (winning_frame == 3292) fade_begin(0, 12, winning_disp_event_manager);
+        if (winning_frame == 3292) fade_begin(SCREEN_FADE_OUT, 12, winning_disp_event_manager);
         if (winning_frame == 3304) {
             winning_run_free_cars();
             camera_set_type(4, 0);
@@ -840,7 +840,7 @@ void winning_run_update(void) {
         if (winning_frame == 3307) {
             if (load_is_busy() == 0) winning_load_other_robs();
             camera_set_type(4, 0);
-            fade_begin(1, 15, winning_disp_event_manager);
+            fade_begin(SCREEN_FADE_IN, 15, winning_disp_event_manager);
             winning_activate_robs();
             bg_win_gx_hide_all();
             bg_win_gx_show_podium();
@@ -853,8 +853,8 @@ void winning_run_update(void) {
         if (winning_frame == 4011) winning_highlight_active = 0;
     } else if (winning_flags & 0x78) {
         winning_input_enabled = 1;
-        if (winning_frame == 15) fade_begin(1, 244, winning_disp_event_manager);
-        if (winning_frame == 3292) fade_begin(0, 12, winning_disp_event_manager);
+        if (winning_frame == 15) fade_begin(SCREEN_FADE_IN, 244, winning_disp_event_manager);
+        if (winning_frame == 3292) fade_begin(SCREEN_FADE_OUT, 12, winning_disp_event_manager);
         if (winning_frame == 3304 && !(winning_flags & 0x40)) {
             winning_run_free_cars();
             camera_set_type(4, 0);
@@ -866,7 +866,7 @@ void winning_run_update(void) {
             }
             if (load_is_busy() == 0 && !(winning_flags & 0x40)) winning_load_other_robs();
             camera_set_type(4, 0);
-            fade_begin(1, 15, winning_disp_event_manager);
+            fade_begin(SCREEN_FADE_IN, 15, winning_disp_event_manager);
             winning_activate_robs();
             bg_win_gx_hide_all();
             bg_win_gx_show_podium();
@@ -994,9 +994,9 @@ void winning_run_update(void) {
 /* fzgx:begin winning_winning_init */
 void winning_winning_init(void) {
     if ((winning_flags & 0x78) == 0) {
-        fade_begin(1, 30, winning_disp_event_manager);
+        fade_begin(SCREEN_FADE_IN, 30, winning_disp_event_manager);
     } else {
-        fade_begin(0, 0, winning_disp_event_manager);
+        fade_begin(SCREEN_FADE_OUT, 0, winning_disp_event_manager);
     }
     winning_init(winning_calc_event_manager, winning_disp_event_manager);
     if (winning_flags & 1) {
@@ -1013,13 +1013,13 @@ void winning_winning_main(void) {
     if (winning_flags & 1) {
         winning_run_update();
     }
-    if ((((pad_buttons[game_menu_ports[0]].pressed.buttons >> 8) & 1) || ((pad_buttons[game_menu_ports[0]].pressed.buttons >> 12) & 1)) &&
+    if ((((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_A) & 1) || ((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_START) & 1)) &&
         memcard_get_busy_slots() == 0 && winning_input_enabled != 0 || winning_prize_message_started != 0) {
         winning_begin_exit();
     }
     message_shown = game_prize_message.active;
     if (message_shown != 0) {
-        pressed = (pad_buttons[game_menu_ports[0]].pressed.buttons >> 8) & 1;
+        pressed = (pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_A) & 1;
         if (game_prize_message.active != 0 && pressed != 0 &&
             game_prize_message.timer >= 15 && game_prize_message.timer <= 120) {
             game_prize_message.timer = 120;

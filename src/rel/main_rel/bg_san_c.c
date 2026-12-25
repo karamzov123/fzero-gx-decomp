@@ -298,7 +298,7 @@ void bg_por_draw_ship_trails(OrdTblNode *node) {
     gx_cache_load_tex_obj(tex, GX_TEXMAP0);
     GXInitTexObj(tex, (void *)(uintptr_t)GXGetTexObjData(tex), GXGetTexObjWidth(tex), GXGetTexObjHeight(tex),
                  GXGetTexObjFmt(tex), GX_CLAMP, GX_REPEAT, 0);
-    gxutil_set_vtx_desc_direct(0x2A00);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_CLR0) | GX_VA_BIT(GX_VA_TEX0));
     gx_cache_set_chan_ctrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
     gx_cache_set_tev_direct(GX_TEVSTAGE0);
     gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);

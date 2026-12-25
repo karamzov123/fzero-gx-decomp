@@ -1202,7 +1202,7 @@ void pilotpoint_result_point_main(void) {
         pilotpoint_draw_pilot_title_up(pilotpoint_title_up_timer);
     }
 
-    if (pilotpoint_result_skipped == 0 && ((pad_any_buttons.pressed.buttons >> 8) & 1)) {
+    if (pilotpoint_result_skipped == 0 && ((pad_any_buttons.pressed.buttons >> PAD_A) & 1)) {
         if (pilotpoint_result_frame < 30.0 + pilotpoint_count_end_frame) {
             pilotpoint_result_frame = 2.0 + (30.0 + pilotpoint_count_end_frame);
             pilotpoint_submode_timer = 540 - pilotpoint_result_frame;
@@ -1773,7 +1773,7 @@ u32 pilotpoint_garage_control(void) {
     vertical = 0;
     old = sel->cursor;
     if (pilotpoint_garage_intro_shown == 1) {
-        if (((pad_buttons[0].pressed.buttons >> 8) & 1) || pilotpoint_garage_intro_timer > 300) {
+        if (((pad_buttons[0].pressed.buttons >> PAD_A) & 1) || pilotpoint_garage_intro_timer > 300) {
             sound_se_play(SE_MENU_DECIDE);
             pilotpoint_garage_intro_shown = 0;
             pilotpoint_garage_intro_timer = 0;
@@ -1809,7 +1809,7 @@ u32 pilotpoint_garage_control(void) {
     }
     pilotpoint_exchange.flags = (pilotpoint_exchange.offers[sel->cursor].flags & 4) ? (pilotpoint_exchange.flags | 0x80000000) : (pilotpoint_exchange.flags & 0x7FFFFFFF);
     if (sel->cursor != old) sound_se_play(SE_MENU_MOVE);
-    if ((pad_buttons[0].pressed.buttons >> 8) & 1) {
+    if ((pad_buttons[0].pressed.buttons >> PAD_A) & 1) {
         parent = sel->cursor;
         if (pilotpoint_exchange.offers[parent].flags & 4) {
             result = 1;
@@ -3290,7 +3290,7 @@ void pilotpoint_machine_get_main(void) {
 
     SelS_DispPolygonBG(NULL);
     if ((pp_closed == 0 && memcard_is_card_inserted(1) == 0) || pp_timer < 120) {
-        if ((pad_any_buttons.pressed.buttons >> 8 & 1) && pp_timer < 3240 && pp_timer >= 120) {
+        if ((pad_any_buttons.pressed.buttons >> PAD_A & 1) && pp_timer < 3240 && pp_timer >= 120) {
             pp_timer = 119;
             pp_message_fade = 1.0f;
         }
@@ -3718,7 +3718,7 @@ void pilotpoint_memcard_disp(void *context) {
         }
         pilotpoint_cleared_on_no_card = 0;
         pilotpoint_unread_card_busy = 0;
-        if ((pad_any_buttons.pressed.buttons >> 8 & 1) && pp_card_delay == 0 && pp_card_timeout > 0) {
+        if ((pad_any_buttons.pressed.buttons >> PAD_A & 1) && pp_card_delay == 0 && pp_card_timeout > 0) {
             pp_card_timeout = 0;
         }
         pilotpoint_draw_message_frame(pp_card_text_fade, 240.0f);
@@ -3871,7 +3871,7 @@ void pilotpoint_memcard_disp(void *context) {
             pp_card_fade += 0.1f;
         }
         if (pp_card_delay == 0) {
-            if ((pad_any_buttons.pressed.buttons >> 8 & 1) && pp_card_timeout > 0) {
+            if ((pad_any_buttons.pressed.buttons >> PAD_A & 1) && pp_card_timeout > 0) {
                 pp_card_timeout = 0;
             }
         } else {
@@ -3968,7 +3968,7 @@ void pilotpoint_password_main(void) {
     sels_disp_ac_card_icons();
     pilotpoint_draw_password();
     pilotpoint_draw_card_messages(1.0f);
-    if (pilotpoint_submode_timer < 420 && ((pad_any_buttons.pressed.buttons >> 8 & 1) != 0 || pilotpoint_submode_timer < 0)) {
+    if (pilotpoint_submode_timer < 420 && ((pad_any_buttons.pressed.buttons >> PAD_A & 1) != 0 || pilotpoint_submode_timer < 0)) {
         mode_next_submode = SMD_PP_GAMEOVER;
         sound_fade_flags |= 44;
     }

@@ -2621,11 +2621,11 @@ void sound_update_car_pit_and_brake_sounds(void) {
                     }
                     count++;
                 }
-                if ((pad_controls[i].requests >> 3) & 1) {
+                if ((pad_controls[i].requests >> PAD_REQ_BRAKE) & 1) {
                     brake_pad_count++;
                 }
                 f = car_get_speed(id);
-                if (((pad_new_requests[i] >> 3) & 1) && f > 100.0f && game_get_submode() != SMD_GAME_RACE_START) {
+                if (((pad_new_requests[i] >> PAD_REQ_BRAKE) & 1) && f > 100.0f && game_get_submode() != SMD_GAME_RACE_START) {
                     SndSendControlChange(1, 0x10, 0xB0270000, tbl[i].se_volume);
                     if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
                         SndSendCommand(SE_AIR_BRAKE_START);

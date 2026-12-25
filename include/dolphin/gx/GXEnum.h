@@ -818,4 +818,7 @@ typedef enum _GXTevScale {
     GX_CS_DIVIDE_2,
 } GXTevScale;
 
+/* A vertex attribute as a bit of a mask, for gxutil_set_vtx_desc_direct(). Not an SDK macro. */
+#define GX_VA_BIT(attr) (1 << (attr))
+
 #endif

@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "dol/render.h"
 #include "dol/av.h"
 #include "game/mtx34.h"
@@ -218,7 +219,7 @@ void render_fill_view(GXColor *color) {
     f32 z;
     f32 ortho_scale_x;
 
-    gxutil_set_vtx_desc_direct(0x200);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS));
     gx_cache_set_cull_mode(GX_CULL_NONE);
     gx_cache_set_tev_direct(GX_TEVSTAGE0);
     gx_cache_set_tev_kalpha_sel(GX_TEVSTAGE0, GX_TEV_KASEL_K0_A);
@@ -379,7 +380,7 @@ void render_setup_texture_preview(void *texture, RenderRect *rect) {
         gx_cache_set_num_chans(0);
         break;
     }
-    gxutil_set_vtx_desc_direct(0x2200);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
 }
 
 void render_setup_preview_outline(RenderRect *rect) {
@@ -402,7 +403,7 @@ void render_setup_preview_outline(RenderRect *rect) {
     gx_cache_set_num_tex_gens(1);
     gx_cache_set_num_ind_stages(0);
     gx_cache_set_num_chans(0);
-    gxutil_set_vtx_desc_direct(512);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS));
 }
 
 void mem_util_copy(void *dst, const void *src, u32 size) {

@@ -1611,7 +1611,7 @@ void emb_paste_update_apply(void) {
         return;
     }
 
-    if ((pad_buttons[emb_paste_state.port].pressed.buttons >> 4) & 1) {
+    if ((pad_buttons[emb_paste_state.port].pressed.buttons >> PAD_Z) & 1) {
         emb_paste_blend = 0.0f;
         emb_paste_state.prev_state = emb_paste_state.state;
         emb_paste_state.state = 0x1000000;
@@ -1621,7 +1621,7 @@ void emb_paste_update_apply(void) {
     }
 
     emb_paste_update_camera();
-    if ((pad_buttons[emb_paste_state.port].pressed.buttons >> 8) & 1) {
+    if ((pad_buttons[emb_paste_state.port].pressed.buttons >> PAD_A) & 1) {
         sound_se_play(SE_MENU_DECIDE);
         if (active) {
             mem_util_set(cur, 0, sizeof(MachineEmblem));
@@ -1633,7 +1633,7 @@ void emb_paste_update_apply(void) {
         }
     }
 
-    if ((pad_buttons[emb_paste_state.port].pressed.buttons >> 9) & 1) {
+    if ((pad_buttons[emb_paste_state.port].pressed.buttons >> PAD_B) & 1) {
         MachineEmblem *saved = &emb_paste_garage[emb_paste_state.garage_slot].emblems[emb_paste_state.emblem_index];
         sound_se_play(SE_MENU_CANCEL);
         if (active) {
@@ -1712,16 +1712,16 @@ void emb_paste_update_save(void) {
             emb_paste_state.state |= 0x800000;
             return;
         }
-        if ((pad_buttons[idx].repeat.buttons & 1) || (pad_buttons[idx].repeat.analog & 1)) {
+        if ((pad_buttons[idx].repeat.buttons & (1 << PAD_LEFT)) || (pad_buttons[idx].repeat.analog & (1 << PAD_STICK_LEFT))) {
             emb_paste_dialog_no_selected = 0;
             sound_se_play(SE_DIALOG_MOVE);
         }
-        if (((pad_buttons[idx].repeat.buttons >> 1) & 1) || ((pad_buttons[idx].repeat.analog >> 1) & 1)) {
+        if (((pad_buttons[idx].repeat.buttons >> PAD_RIGHT) & 1) || ((pad_buttons[idx].repeat.analog >> PAD_STICK_RIGHT) & 1)) {
             emb_paste_dialog_no_selected = 1;
             sound_se_play(SE_DIALOG_MOVE);
         }
         btn = &pad_buttons[idx].pressed.buttons;
-        if ((*btn >> 9) & 1) {
+        if ((*btn >> PAD_B) & 1) {
             emb_paste_dialog_no_selected = 1;
         }
         v = *btn;
@@ -1799,7 +1799,7 @@ void emb_paste_update_save(void) {
 
 void emb_paste_update_finish(void) {
     if (emb_paste_state.slide_timer == 0xf) {
-        fade_begin(0, 0xf, emb_paste_state.draw_event_manager);
+        fade_begin(SCREEN_FADE_OUT, 0xf, emb_paste_state.draw_event_manager);
     } else if (emb_paste_state.slide_timer == 0) {
         emb_projection_disable_draw();
         if (emb_paste_pending_submode != -1) {
@@ -2005,7 +2005,7 @@ void emb_paste_init(void) {
     s32 count;
     u32 size;
 
-    fade_begin(1, 15, emb_paste_state.draw_event_manager);
+    fade_begin(SCREEN_FADE_IN, 15, emb_paste_state.draw_event_manager);
     sound_bgm_play_new(sound_streams->bgm, 8);
     mem_util_copy(&emb_paste_record, &emb_paste_garage[emb_paste_state.garage_slot], sizeof(MachineRecord));
     mem_util_copy(&emb_paste_work_record, &emb_paste_garage[emb_paste_state.garage_slot], sizeof(MachineRecord));

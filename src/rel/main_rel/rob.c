@@ -1709,7 +1709,7 @@ void rob_test_exec(Rob *rob) {
     if (rob_test_is_part_info_on != 0) {
         lines = 0x22;
     }
-    if (rob->slots[ROB_LIP].skeleton != NULL && rob->slots[ROB_LIP].motions != NULL && ((pad_buttons[0].pressed.buttons >> 10) & 1)) {
+    if (rob->slots[ROB_LIP].skeleton != NULL && rob->slots[ROB_LIP].motions != NULL && ((pad_buttons[0].pressed.buttons >> PAD_X) & 1)) {
         strcpy(buf, rob_str_empty);
         if (rob->character != CHARA_INTERVIEWER) {
             sprintf(buf, "%s_%d", rob_chara_file_names[rob_test_chara_id % 45], rob_test_talk_index % 16 + 1);
@@ -2056,7 +2056,7 @@ void rob_test_exec_list_play(Rob *rob) {
         count = 6;
     }
 
-    if (rob->slots[ROB_LIP].skeleton != NULL && rob->slots[ROB_LIP].motions != NULL && ((pad_buttons[0].pressed.buttons >> 10) & 1)) {
+    if (rob->slots[ROB_LIP].skeleton != NULL && rob->slots[ROB_LIP].motions != NULL && ((pad_buttons[0].pressed.buttons >> PAD_X) & 1)) {
         strcpy(buf, rob_str_empty);
         if (rob->character != CHARA_INTERVIEWER) {
             sprintf(buf, "%s_%d", rob_chara_file_names[rob_test_chara_id % 45],
@@ -3688,7 +3688,7 @@ void rob_draw_floor_grid(Rob *rob) {
     cx = (s32)rob->pos.x;
     cz = (s32)rob->pos.z;
     gxutil_draw_noop();
-    gxutil_set_vtx_desc_direct(0x2200);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
     gx_cache_set_num_chans(1);
     gxutil_set_mat_color0(grid_mat_color);
     gxutil_set_amb_color0(grid_amb_color);

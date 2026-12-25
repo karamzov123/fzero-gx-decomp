@@ -3239,7 +3239,7 @@ void sels_disp_accel_graph(f32 value, s32 x, s32 y, s32 w, s32 h, s16 car, s16 i
     draw2d_points(xs, ys, colors, 0x98);
     draw2d_end();
     gxutil_draw_noop();
-    gxutil_set_vtx_desc_direct(0x2200);
+    gxutil_set_vtx_desc_direct(GX_VA_BIT(GX_VA_POS) | GX_VA_BIT(GX_VA_TEX0));
     gx_cache_set_num_chans(0);
     gx_cache_set_num_tex_gens(1);
     gx_cache_set_num_tev_stages(1);
@@ -6093,7 +6093,7 @@ void sels_disp_course_music_toggle(u8 course) {
 
     owned = 0;
     on = 0;
-    if ((pad_buttons[race_select.port].pressed.buttons >> 4) & 1) {
+    if ((pad_buttons[race_select.port].pressed.buttons >> PAD_Z) & 1) {
         sels_music_toggle_time = game_frame_count;
     }
     table = background_index_by_course;
