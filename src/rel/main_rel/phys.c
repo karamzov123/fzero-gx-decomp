@@ -62,6 +62,7 @@
 #include "rel/main_rel/screen_effect_api.h"
 #include "rel/main_rel/avline_api.h"
 #include "rel/main_rel/bg_common_api.h"
+#include "rel/main_rel/sprite_api.h"
 
 typedef float f32;
 
@@ -107,7 +108,6 @@ extern void phys_set_obj_flags(PhysObj *base, u64 mask);
 extern void phys_init_shadow_view(f32, f32);
 #include "game/story_progress.h"
 
-extern s32 sprite_draw_pixels_now(const FontDrawPacket *, u32 format, u16 width, u16 height, void *pixels);
 extern s8 car_get_count(void);
 extern void debug_text_set_pos(s16, s16);
 extern AvModelArchive *background_model_archive;

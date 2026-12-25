@@ -5,7 +5,6 @@
 AhxBits ahxBitsSlots[8];
 u32 ahxBitsReadCount;
 
-extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 
 void AhxBitsRefill(AhxBits *bits);
 

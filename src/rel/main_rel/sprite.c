@@ -52,7 +52,6 @@ typedef struct DrawFields {
 
 struct OutlineStyle { GXColor color; f32 x, y; };
 
-extern s32 bitmap_get_image_format(u32);
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);
 #else

@@ -164,4 +164,7 @@ void SFXZ_Finish(void);
 SFXZObject *SFXZ_Create(void);
 void SFXZ_Destroy(SFXZObject *object);
 
+/* rel/movie_module/sfx_inf.c */
+int SFX_GetCompoType(SFXFrameInfo *frame, const char *tag);
+
 #endif

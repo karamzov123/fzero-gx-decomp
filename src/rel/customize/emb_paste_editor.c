@@ -49,6 +49,7 @@
 #include "minmax.h"
 #include "rel/main_rel/camera_api.h"
 #include "dolphin/gx/GXInternal.h"
+#include "rel/main_rel/objput_api.h"
 /* Emblem paste editor (retail file name "emb_paste_editor.c", __FILE__ of its allocations): pastes saved
  * emblems onto the selected machine's parts in the garage. */
 
@@ -137,7 +138,6 @@ typedef struct {
 
 extern void car_draw(Car *car, s8 a, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
-extern void objput_draw_model(AvModel *obj);
 #include "rel/main_rel/task_manager.h"
 
 void emb_paste_draw_machine_emblems(void);

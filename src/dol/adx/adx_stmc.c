@@ -60,7 +60,6 @@ typedef struct ADXStream {
 extern s32 SVM_TestAndSet(s32 *value);
 extern void SVM_Lock(void);
 extern void SVM_Unlock(void);
-extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 
 
 s32 adxstmf_rtim_ofst = 0;

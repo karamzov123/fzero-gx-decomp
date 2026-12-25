@@ -110,4 +110,13 @@ BOOL DVDLowAudioStream(u32 subcmd, u32 length, u32 offset, DVDLowCallback callba
 BOOL DVDLowRequestAudioStatus(u32 subcmd, DVDLowCallback callback);
 BOOL DVDLowAudioBufferConfig(BOOL enable, u32 size, DVDLowCallback callback);
 
+/* dol/dvd/dvd.c */
+void DVDInit(void);
+/* dol/dvd/dvdfs.c */
+u32 DVDGetTransferredSize(DVDCommandBlock *block);
+BOOL DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, int length, int offset, DVDCallback callback, s32 prio);
+/* dol/dvd/dvdlow.c */
+void DVDLowReset(void);
+DVDLowCallback DVDLowClearCallback(void);
+
 #endif

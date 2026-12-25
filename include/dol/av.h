@@ -162,4 +162,10 @@ Mtx **av_disp_get_mtx_table(void);
 /* dol/av/game_main_disc.c */
 void disc_error_set_poll_callback(void (*callback)(void));
 
+/* dol/av/avload.c */
+void av_load_free_texture_list(struct AvTextureList *list);
+void av_load_init_external_textures(AvModelArchive *archive, struct AvTextureList *textures, AvTextureSwap *swaps);
+/* dol/av/gxutil.c */
+extern f32 gxutil_projection[7];
+
 #endif

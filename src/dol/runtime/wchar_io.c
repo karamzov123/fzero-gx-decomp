@@ -8,11 +8,11 @@
 // __close_console: returns a constant.
 
 /* --- dol/__write_console.c --- */
-extern u32 OSGetConsoleType(void);
 
 
 /* --- dol/wchar_io.c --- */
 #include "msl/file.h"
+#include "dolphin/os/OSInternal.h"
 
 enum __file_kinds {
     __closed_file,

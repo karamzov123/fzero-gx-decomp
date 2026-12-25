@@ -13,7 +13,6 @@ enum {
 
 AdxSjdHandle adxsjd_obj[ADXSJD_MAX_HANDLES];
 
-extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 
 void adxsjd_decexec_start(AdxSjdHandle *handle);
 void adxsjd_decode_prep(AdxSjdHandle *adxt);

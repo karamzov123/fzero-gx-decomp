@@ -44,7 +44,6 @@
 #include "rel/main_rel/enemy_ctrl_api.h"
 
 extern u8 stage_is_file_load_disabled(void);
-extern void av_load_free_texture_list(struct AvTextureList *list);
 extern intptr_t stage_select_lod_model(CourseModelSet *manager, u32 *out, s32 coarsest, f32 value);
 extern void stage_update_object_anims(void);
 extern void stage_calc_fog_anim(f32 time);

@@ -203,7 +203,6 @@ typedef struct SelectDialog {
 /* sel_disp_challenger_common (renamed) */
 /* sel_disp_challenger_common (renamed) */
 /* sel_disp_challenger_entry (renamed) */
-extern s16 sels_use_normal_car_map;
 #include "game/mode.h"
 
 #include "game/rep_memcard_tables.h"

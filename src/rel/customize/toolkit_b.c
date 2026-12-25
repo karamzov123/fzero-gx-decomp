@@ -105,7 +105,6 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 void customize_draw_base(void);
 extern void car_draw(Car *car, s8 a, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
-extern void objput_draw_model(AvModel *obj);
 s32 customize_color_change_view_callback(void *context);
 extern s32 customize_is_garage_slot_changed(s16);
 void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot);

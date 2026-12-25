@@ -48,4 +48,6 @@ s32 sels_update_player_wait(PlayerWait *wait);
 void sels_set_machine_records(MachineRecord *value);
 void sels_exit_mini_stage(TaskManager *manager, s32 *task);
 
+extern s16 sels_use_normal_car_map;
+
 #endif

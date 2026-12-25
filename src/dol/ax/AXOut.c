@@ -16,7 +16,6 @@ typedef void (*AXCallback)(void);
 
 extern u16 axDspSlave[];
 
-extern s32 DSPCheckInit(void);
 extern void (*AIRegisterDMACallback(void (*callback)(void)))(void);
 
 static s16 __AXOutBuffer[VERSION_SELECT(2, 3, 2)][320] __attribute__((aligned(32)));

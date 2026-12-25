@@ -187,4 +187,6 @@ void car_load_array(Car *cars, CarLoadEntry *entries, s8 count);
 void car_free_emblem_models(Car *car);
 void car_preload(CarLoadEntry *entry);
 
+void car_draw_body_emblem(Car *car, f32 alpha);
+
 #endif

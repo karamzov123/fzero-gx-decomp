@@ -56,7 +56,6 @@ u8 disc_error_reset_hold_frames;
 u8 disc_error_in_poll_callback;
 #endif
 
-extern BOOL DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, int length, int offset, DVDCallback callback, s32 prio);
 extern void (*av_frame_set_timeout_callback(void (*)(void)))(void);
 s32 disc_error_is_wide_char(u8 *str);
 void disc_error_check(void);

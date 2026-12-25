@@ -17,7 +17,7 @@
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
 #include "msl/string.h"
-extern void __fstLoad(void);
+#include "dol/fstload.h"
 
 typedef volatile s32 vs32; /* fzgx-allow: S2 SDK asynchronous state */
 
@@ -70,8 +70,6 @@ extern BOOL DVDLowInquiry(DVDDriveInfo *info, DVDLowCallback callback);
 extern BOOL DVDLowAudioStream(u32 subcmd, u32 length, u32 offset, DVDLowCallback callback);
 extern BOOL DVDLowRequestAudioStatus(u32 subcmd, DVDLowCallback callback);
 extern BOOL DVDLowAudioBufferConfig(BOOL enable, u32 size, DVDLowCallback callback);
-extern void DVDLowReset(void);
-extern DVDLowCallback DVDLowClearCallback(void);
 void stateReadingFST(void);
 void cbForStateReadingFST(u32 intType);
 void cbForStateError(u32 intType);

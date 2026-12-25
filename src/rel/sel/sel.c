@@ -72,7 +72,6 @@ extern volatile u32 game_save_aram_cursors[8];
 
 #include "game/system_cursor.h"
 #include "game/story_progress.h"
-extern s16 sels_use_normal_car_map;
 extern u8 sel_half_size_views[0x18];
 #include "game/sound_streams.h"
 #include "dol/avfile.h"
@@ -90,7 +89,6 @@ extern u8 sel_half_size_views[0x18];
 #include "minmax.h"
 
 extern s32 car_map_find_car(s16 *, s16 *, s16, u32, CarMapCell *, s16, s16);
-extern u32 load_queue_set_stream_buffer(uintptr_t buffer, s32 size);
 
 /* functions of this file used before their definition */
 void sel_main(void);
@@ -393,7 +391,6 @@ extern u8 link_get_record_index(u8);
 extern s16 sels_update_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, s32 *partner_events, s32 *disp_event, s32 ignore_loading);
 #include "game/scene_models.h"
 Rob sel_pilots[4];    /* the mode of each player */
-extern void av_load_free_texture_list(struct AvTextureList *list);
 extern u8 link_stub_one(void);
 Rob sel_partner_robs[4][2]; /* and the ones that come with it */
 s32 sel_magcard_load_state;

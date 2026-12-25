@@ -37,7 +37,6 @@ extern void av_load_free_model_archive(void *archive);
 #else
 #define game_get_machine_records_ptr() (game_get_machine_records_ptr)()
 #endif
-extern void objput_draw_model(AvModel *obj);
 
 /* Which of the three parts of a machine a part is; part numbers 0-24, 25-49 and 50-74. */
 enum { PART_BODY, PART_COCKPIT, PART_BOOSTER };

@@ -68,4 +68,7 @@ __OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExcept
 /* dol/os/heap.c */
 HeapDesc *OSGetHeapDesc(int heap);
 
+/* dol/os/OS.c */
+u32 OSGetConsoleType(void);
+
 #endif

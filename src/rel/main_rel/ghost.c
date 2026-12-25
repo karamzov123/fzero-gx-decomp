@@ -98,7 +98,6 @@ void GhostDisp(void *context);
 void ghost_decode_file(void);
 void ghost_set_selected(s32 index);
 void ghost_read_selected(void);
-extern void av_load_free_texture_list(struct AvTextureList *list);
 void ghost_unpack_pos(u32 *in, u32 *x, u32 *y, u32 *z);
 f32 ghost_unpack_float(const u32 *value);
 void ghost_setup_playback(void);

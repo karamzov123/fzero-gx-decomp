@@ -44,7 +44,6 @@ extern ADXTHandle adxt_obj[16];
 extern s32 adxt_vsync_cnt;
 u32 adxt_resync_switch[2] = { 1, 0 };
 
-extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 extern void ADXCRS_Lock(void);
 extern void ADXCRS_Unlock(void);
 extern void ADXSJD_ExecServer(void);

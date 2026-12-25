@@ -122,7 +122,6 @@ void AXRNA_SetOutVol(AXRNAHandle *handle, s32 volume) {
     }
 }
 
-extern void AXSetVoiceSrcType(AXVPB* p, u32 type);
 
 void AXRNA_SetSfreq(AXRNAHandle *p, s32 rate) {
     AXPBSRC src;
@@ -210,7 +209,6 @@ void AXRNA_ExecServer(void) {
     }
 }
 
-extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 
 void axrna_end_flash(uintptr_t request_address);
 

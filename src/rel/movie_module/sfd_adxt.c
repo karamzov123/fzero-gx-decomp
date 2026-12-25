@@ -48,7 +48,6 @@ extern s32 ADXT_GetOutPan(ADXTHandle *adxt, s32 channel);
 extern void ADXT_SetOutPan(ADXTHandle *adxt, int channel, int pan);
 extern void SFA_Init(void);
 extern void SFA_Finish(void);
-extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 #ifdef __MWERKS__
 #else
 #endif

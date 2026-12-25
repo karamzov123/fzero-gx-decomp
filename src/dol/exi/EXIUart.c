@@ -3,8 +3,8 @@
 #include <dolphin/exi/EXIPriv.h>
 #include <dolphin/os.h>
 #include <dolphin/os/OSInterrupt.h>
+#include "dolphin/os/OSInternal.h"
 
-extern int OSGetConsoleType(void);
 
 u32 exi_uart_barnacle_enabled;
 u32 exi_uart_enabled;

@@ -57,7 +57,6 @@ extern void MIXInitChannel(void *, u32, s32, s32, s32, s16, s16, s32);
 #else
 extern void MIXInitChannel(void *, u32, int, int, int, int, int, int);
 #endif
-extern void AXSetVoiceSrcType(AXVPB* p, u32 type);
 extern void MIXSetInput(void *, s32);
 #ifdef __MWERKS__
 extern void MIXSetPan(void *, s16);

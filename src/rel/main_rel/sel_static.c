@@ -34,6 +34,7 @@
 #include "rel/main_rel/screen_effect_api.h"
 #include "game/car_id.h"
 #include "game/chara_id.h"
+#include "dol/av.h"
 
 #define SELS_CUP_COURSES { \
         { -1, -1, -1, -1, -1, -1 }, \
@@ -76,7 +77,6 @@ extern void sels_save_screen_change_time(void);
 #include "game/scene_models.h"
 #include "game/sel_machine_config.h"
 #include "minmax.h"
-extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void sels_rob_arc_alloc(s32, u32, Rob *);
 extern void sels_load_partner_robs(s16 id, Rob *cars, u32 mask, u32 mask2, s32 tracked);
 extern u8 sels_decide_robs[32];

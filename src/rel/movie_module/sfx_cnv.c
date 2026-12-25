@@ -5,7 +5,6 @@
  * mode of the handle: 0x11 plain, 0x21 alpha in the lower half, 0x31 and 0x41 alpha from the luminance,
  * 0xF1 packed, 0x101 depth in the lower half, 0x1001 full range. */
 
-extern int SFX_GetCompoType(SFXFrameInfo *frame, const char *tag);
 void sfxcnv_CnvToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, u32 *output);
 void sfxcnv_CnvToArgb8888Fmt1(SFXHandle *handle, SFXFrameInfo *frame, void *output);
 

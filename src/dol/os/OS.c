@@ -15,7 +15,6 @@
 #include "msl/string.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/pad.h"
-extern void __OSThreadInit(void);
 #include <dolphin/os.h>
 #include <dolphin/dvd.h>
 #include <dolphin/os/OSCache.h>
@@ -54,7 +53,6 @@ void OSRegisterVersion(const char *id);
 
 
 
-extern void DVDInit(void);
 
 
 

@@ -60,4 +60,7 @@ SJ *SJMEM_Create(void *buffer, int buffer_size);
 /* dol/adx/sj_rbf.c */
 SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size);
 
+/* dol/adx/sj_utl.c */
+void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
+
 #endif

@@ -104,7 +104,6 @@ extern u32 hud_flags[4];
 
 
 
-extern u32 load_queue_set_stream_buffer(uintptr_t buffer, s32 size);
 
 void story_mode_main(void);
 void story_mode_draw(void);

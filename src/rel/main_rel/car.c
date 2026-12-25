@@ -100,7 +100,6 @@ typedef struct CarDebugTexObj CarDebugTexObj;
 extern CarEmblemModel (*parts_load_car_emblems(CarEmblemModel (*emblems)[6], s16 *parts, s16 mask))[6];
 /* float first: car_update_progress loads t before index */
 s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void *context, s32 enable);
-extern void objput_draw_model(AvModel *obj);
 extern f32 get_perspective_tan(void);
 #ifdef __MWERKS__
 extern s32 car_is_forced_mid_lod(u8);
@@ -116,8 +115,6 @@ extern void driver_draw_for_car(Car *, s32);
 extern void debug_text_printf(const char *format, ...);
 extern void debug_text_set_pos(s16, s16);
 extern s16 mathutil_mtxA_get_z_axis_yaw(void);
-extern void av_load_init_external_textures(AvModelArchive *archive, struct AvTextureList *textures, AvTextureSwap *swaps);
-extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void gxutil_set_projectionv(void *);
 extern u32 av_disp_calc_tex_size(struct AvTextureList *list);
 extern u8 sel_half_size_views[0x18];

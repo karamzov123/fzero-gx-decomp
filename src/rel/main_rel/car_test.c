@@ -24,6 +24,7 @@
 
 #include "game/main_rel/car_test_types.h"
 #include "dolphin/gx/GXInternal.h"
+#include "rel/main_rel/objput_api.h"
 
 
 
@@ -40,7 +41,6 @@ typedef struct Line3 {
 #include "font_color.h"
 #include "rel/main_rel/driver_api.h"
 
-extern void objput_draw_model(AvModel *obj);
 extern void car_draw_main_model(Car *, s8, f32);
 extern void car_calc_part_mtxs_from_joints(Car *, Car *);
 

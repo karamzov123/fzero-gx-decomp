@@ -5,7 +5,6 @@
 #include "sofdec/mpv_context.h"
 #include "sofdec/mpv_lib.h"
 
-extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 extern s32 mpvdec_MotionSub(MPVBitReader *state, MPVMotionInfo *motion, s32 *out, s32 *base);
 
 static inline void mpvdec_CallMacroblockCallback(MPVContext *context) {

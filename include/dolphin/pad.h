@@ -30,4 +30,7 @@ BOOL __PADDisableRecalibration(BOOL disable);
 /* dol/pad/Pad.c */
 extern u32 __PADSpec;
 
+/* dol/pad/Pad.c */
+BOOL PADInit(void);
+
 #endif

@@ -83,7 +83,6 @@ typedef struct MovieMenuEntry {
 /* PAL only: copies a string, turning each \ooo escape into its character */
 extern void decode_octal_escapes(const char *, char *);
 #endif
-extern s32 sprite_draw_pixels_now(const FontDrawPacket *src, u32 format, u16 width, u16 height, void *pixels);
 #if VERSION == VERSION_PAL
 #endif
 extern void (*disc_error_set_begin_callback(void (*callback)(void)))(void);

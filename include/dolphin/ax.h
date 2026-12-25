@@ -318,4 +318,7 @@ void AXFreeVoice(AXVPB *voice);
 void AXRegisterAuxACallback(void (*callback)(void *data, void *context), void *context);
 void AXRegisterAuxBCallback(void (*callback)(void *data, void *context), void *context);
 
+/* dol/ax/AXVPB.c */
+void AXSetVoiceSrcType(AXVPB* p, u32 type);
+
 #endif

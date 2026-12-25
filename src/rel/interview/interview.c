@@ -197,7 +197,6 @@ static inline s32 interview_is_ticket_message_shown(void) {
 #include "game/main_rel/course_work.h"
 extern void frustum_set_camera(void *pos, void *rot, f32 fov, f32 aspect, f32 offsetX, f32 offsetY);
 
-extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void light_load_spec(Vec3 *spec);
 extern void GXInitLightPos(GXLightObj *lt_obj, f32 x, f32 y, f32 z);
 extern void GXInitLightDir(GXLightObj *lt_obj, f32 nx, f32 ny, f32 nz);

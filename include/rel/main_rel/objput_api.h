@@ -39,4 +39,6 @@ void objput_set_add_color_u8(GXColor *color);
 void objput_draw_model_immediate_culled(AvModel *obj);
 void objput_draw_model_immediate_culled_mtxA(AvModel *obj);
 
+void objput_draw_model(AvModel *obj);
+
 #endif

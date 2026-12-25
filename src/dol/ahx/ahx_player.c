@@ -6,7 +6,6 @@ extern s32 ahxPlayerRefs;
 extern u32 ahxPlayerTimes[4];
 extern AhxPlayer *ahxPlayerSlots[16];
 
-extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 
 void AhxPlayerDecodeGranule(AhxPlayer *player);
 

@@ -2,13 +2,13 @@
 #include "dol/trk.h"
 #include "types.h"
 #include "msl/file_callbacks.h"
+#include "dolphin/os/OSInternal.h"
 
 
 /* --- dol/__close_console.c --- */
 /* --- dol/__close_console.c --- */
 /* --- dol/__close_console.c --- */
 /* --- dol/__write_console.c --- */
-extern u32 OSGetConsoleType(void);
 s32 uart_console_initialized __attribute__((aligned(8)));
 
 static int __init_uart_console(void);

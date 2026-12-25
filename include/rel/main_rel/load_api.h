@@ -33,4 +33,6 @@ u32 load_free_slot_at(u32 addr, s32 free_locked);
 void *load_get_start_addr(LoadHandle *handle);
 s32 load_queue_reset_stream_buffer(void);
 
+u32 load_queue_set_stream_buffer(uintptr_t buffer, s32 size);
+
 #endif

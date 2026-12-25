@@ -209,4 +209,7 @@ int cvFsGetStat(CvFsObject *handle);
 int cvFsReqRd(CvFsObject *handle, int sectors, void *buffer);
 void cvFsStopTr(CvFsObject *handle);
 
+/* dol/adx/adx_amp.c */
+void ADXAMP_SetSfreq(ADXAMP amp, s32 sfreq);
+
 #endif

@@ -9,7 +9,6 @@
 
 
 
-extern u32 DSPReadMailFromDSP(void);
 
 
 void __DSP_exec_task(DSPTaskInfo *, DSPTaskInfo *);
@@ -237,7 +236,6 @@ typedef s64 OSTime;
 
 
 
-extern u32 DSPReadMailFromDSP(void);
 
 
 struct DSPTaskMessages {

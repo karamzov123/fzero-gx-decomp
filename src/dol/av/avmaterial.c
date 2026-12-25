@@ -50,7 +50,6 @@ s32 av_material_lit_sphere_enabled;
 AvMaterialCallback av_material_callback;
 
 #include "mathutil_data.h"
-extern f32 gxutil_projection[7];
 
 void av_material_set_blend_mode(AvMaterial *material);
 void av_material_load_specular_mtxs(void);

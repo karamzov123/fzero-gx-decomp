@@ -48,7 +48,6 @@ extern void mathutil_mtxA_rotate_x(s32);
 #endif
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern void objput_draw_model(AvModel *obj);
 void free_camera_update_on_line(void);
 void free_camera_start_ease(f32 start, f32 end, s32 frames);
 void free_camera_save_key(u8 index);

@@ -43,6 +43,7 @@
 #include "game/marker_matrix.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/sprite_api.h"
+#include "rel/main_rel/objput_api.h"
 
 
 typedef struct {
@@ -52,7 +53,6 @@ typedef struct {
     char text[1];
 } DisplayData;
 
-extern void objput_draw_model(AvModel *obj);
 extern CarBody *car_get_body(int index);
 extern CarProgress *car_get_progress(s32 index);
 extern void car_get_ground_normal(int index, Vec3 *out);

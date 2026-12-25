@@ -31,8 +31,6 @@ extern s32 adxt_vsync_cnt;
 
 
 extern void ADXSTM_EntryEosFunc(ADXStream *stream, ADXStreamEosCallback callback, void *object);
-extern void ADXAMP_SetSfreq(ADXAMP amp, s32 sfreq);
-extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 
 void adxt_stat_decinfo(ADXTHandle *adxt);
 void adxt_nlp_trap_entry(void *object);

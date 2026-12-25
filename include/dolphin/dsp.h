@@ -58,4 +58,8 @@ extern BOOL dsp_asserted_task_pending;
 /* dol/dsp/dsp_task.c */
 void __DSP_boot_task(DSPTaskInfo *task);
 
+/* dol/dsp/dsp.c */
+u32 DSPReadMailFromDSP(void);
+s32 DSPCheckInit(void);
+
 #endif

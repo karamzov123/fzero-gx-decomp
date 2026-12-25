@@ -63,4 +63,7 @@ void sprite_load_pixels_callback(const FontDrawPacket *packet, FontVertex *verti
 
 Sprite *sprite_reset_objects(void);
 
+s32 sprite_draw_pixels_now(const FontDrawPacket *src, u32 format, u16 width, u16 height, void *pixels);
+void SprBufChg(FontDrawPacket *packets, u32 capacity);
+
 #endif

@@ -85,4 +85,7 @@ OSPriority OSGetThreadPriority(OSThread *thread);
 /* dol/os/OSThread.c */
 void __OSReschedule(void);
 
+/* dol/os/OSThread.c */
+void __OSThreadInit(void);
+
 #endif
