@@ -76,12 +76,6 @@ typedef unsigned long long u64;
 
 typedef unsigned short u16;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} HitPoint;
-
 extern void phys_split_vec(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, f32 side_scale);
 extern void phys_set_obj_alpha(f32 value, PhysObj *base);
 extern f32 phys_get_obj_alpha(PhysObj *self);
@@ -1317,7 +1311,7 @@ s32 phys_collide_stage(PhysObj *obj) {
     Vec3 cur;
     Vec3 prev;
     Vec3 ofs;
-    HitPoint hit_normal;
+    Vec3 hit_normal;
     Vec3 push;
     f32 info;
     f32 t;
@@ -1374,7 +1368,7 @@ s32 phys_collide_stage(PhysObj *obj) {
             coli_sweep_course(&cur, &prev, &t, &hit_normal, 5, &obj->sects[0],
                        stcoli_data->segments[obj->sects[0]].checkpoint_count, 0, 0, 0) != 0) {
             if ((((struct { u8 pad_0[0x118]; u32 hit3_flags; } *)p)->hit3_flags & 4) != 0) {
-                phys_bounce_obj(obj, (Vec3 *)&hit_normal, 0.05f * obj->restitution);
+                phys_bounce_obj(obj, &hit_normal, 0.05f * obj->restitution);
             }
             ret = 1;
             obj->flags |= PHYS_HIT_STG;

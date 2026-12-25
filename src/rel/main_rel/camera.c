@@ -787,14 +787,8 @@ void camera_setup_view_mtx(CameraState *state) {
     mathutil_mtxA_to_mtxB();
 }
 
-struct SphereCenter {
-	f32 x;
-	f32 y;
-	f32 z;
-};
-
 s32 camera_is_sphere_visible(void *sphere_pos, f32 radius) {
-    struct SphereCenter v;
+    Vec3 v;
     Frustum *a;
     u32 i;
     f32(*sel)[4];

@@ -57,19 +57,6 @@ typedef struct ResultCarWindowArgs {
 } ResultCarWindowArgs;
 
 
-typedef struct ResultWindowListArgs {
-    s32 x;
-    s32 y;
-    s32 frame_width;
-    s32 frame_height;
-    s32 fill_width;
-    s32 fill_height;
-    u32 *list0;
-    s32 count0;
-    u32 *list1;
-    s32 count1;
-} ResultWindowListArgs;
-
 typedef struct ResultWindowArgs {
     s32 x;
     s32 y;
@@ -904,7 +891,7 @@ void result_draw_max_speed(s32 x, s32 y, s32 idx) {
     GXColor color;
     u32 list0[4] = {0x1a, 0x23, 0x13c, 0x145};
     u32 list1[2] = {0x18, 0x21};
-    ResultWindowListArgs args;
+    ResultCarWindowArgs args;
     FontDrawPacket packet;
 
     args.x = x;

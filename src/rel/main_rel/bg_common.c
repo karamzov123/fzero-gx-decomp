@@ -54,12 +54,6 @@ typedef struct {
     u32 tail[2];
 } BgCommonEventNames;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} StarterBoxVertex;
-
 extern BgCommonEventNames bg_common_replay_event_names;
 extern BackgroundNameRule bg_common_object_rules[8];
 
@@ -84,7 +78,7 @@ typedef struct {
 } StarterBasis;
 
 typedef struct {
-    f32 pos[3];
+    Vec3 pos;
     Vec3 start;
     Vec3 mid;
     Vec3 end;
@@ -278,7 +272,7 @@ CubeFace starter_box_faces[6] __attribute__((aligned(4))) = {
     { {0x02U, 0x03U, 0x07U, 0x06U}, {0.0f, -1.0f, 0.0f} },
     { {0x01U, 0x05U, 0x07U, 0x03U}, {0.0f, 0.0f, -1.0f} }
 };
-StarterBoxVertex starter_box_vertices[8] __attribute__((aligned(4))) = {
+Vec3 starter_box_vertices[8] __attribute__((aligned(4))) = {
     { 22.3f, 7.8f, 14.6f },
     { 22.3f, 7.8f, -6.7f },
     { 22.3f, -7.0f, 14.6f },
@@ -886,8 +880,7 @@ static void starter_reset(void) {
                 break;
             }
             rec->angle = -20.0f;
-            { struct VecWords { u32 a, b, c; };
-              *(struct VecWords *)&rec->pos = *(struct VecWords *)&rec->start; }
+            rec->pos = rec->start;
             rec->hidden = 0;
             camera_reset_viewport(i);
         }
@@ -1014,15 +1007,15 @@ void Starter(void *countdown) {
             rest = span - elapsed;
             switch (phase) {
             case 1:
-                rec->pos[0] = (rec->start.x * elapsed + rec->mid.x * rest) / span;
-                rec->pos[1] = (rec->start.y * elapsed + rec->mid.y * rest) / span;
-                rec->pos[2] = (rec->start.z * elapsed + rec->mid.z * rest) / span;
+                rec->pos.x = (rec->start.x * elapsed + rec->mid.x * rest) / span;
+                rec->pos.y = (rec->start.y * elapsed + rec->mid.y * rest) / span;
+                rec->pos.z = (rec->start.z * elapsed + rec->mid.z * rest) / span;
                 rec->rot_y = rec->rot_vel * elapsed + (elapsed * (rec->rot_accel * elapsed)) / 2 + (elapsed * (elapsed * (rec->rot_jerk * elapsed))) / 6;
                 break;
             case 2:
-                rec->pos[0] = rec->mid.x;
-                rec->pos[1] = rec->mid.y;
-                rec->pos[2] = rec->mid.z;
+                rec->pos.x = rec->mid.x;
+                rec->pos.y = rec->mid.y;
+                rec->pos.z = rec->mid.z;
                 rec->angle = (-20.0f * elapsed + 15.0f * rest) / span;
                 if (sound_starter_se_played == 0) {
                     sound_se_play(0xA9091800);
@@ -1030,14 +1023,14 @@ void Starter(void *countdown) {
                 }
                 break;
             case 3:
-                rec->pos[0] = rec->mid.x;
-                rec->pos[1] = rec->mid.y;
-                rec->pos[2] = rec->mid.z;
+                rec->pos.x = rec->mid.x;
+                rec->pos.y = rec->mid.y;
+                rec->pos.z = rec->mid.z;
                 break;
             case 4:
-                rec->pos[0] = (rec->mid.x * elapsed + rec->end.x * rest) / span;
-                rec->pos[1] = (rec->mid.y * elapsed + rec->end.y * rest) / span;
-                rec->pos[2] = (rec->mid.z * elapsed + rec->end.z * rest) / span;
+                rec->pos.x = (rec->mid.x * elapsed + rec->end.x * rest) / span;
+                rec->pos.y = (rec->mid.y * elapsed + rec->end.y * rest) / span;
+                rec->pos.z = (rec->mid.z * elapsed + rec->end.z * rest) / span;
                 rec->rot_y = rec->rot_vel * rest + (rest * (rec->rot_accel * rest)) / 2 + (rest * (rest * (rec->rot_jerk * rest))) / 6;
                 sound_se_play(0xA9091900);
                 break;
@@ -1096,7 +1089,7 @@ void StarterDisp(void *context) {
     if (camera_get_view_count() == 4) is_four_view = 1;
     light_apply_set(0);
     mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate((Vec3 *)state->pos);
+    mathutil_mtxA_translate(&state->pos);
     mathutil_mtxA_rotate_y(state->rot_y);
     mathutil_mtxA_mult_right(state->mtx);
     gxutil_load_pos_nrm_mtxA();
@@ -1126,7 +1119,7 @@ void StarterDisp(void *context) {
     models = scene_models;
     for (pass = STARTER_PASS_NORMAL; pass <= (is_four_view ? STARTER_PASS_MIRRORED : STARTER_PASS_CENTER); pass++) {
         mathutil_mtxA_from_mtxB();
-        mathutil_mtxA_translate((Vec3 *)state->pos);
+        mathutil_mtxA_translate(&state->pos);
         mathutil_mtxA_rotate_y(state->rot_y);
         mathutil_mtxA_mult_right(state->mtx);
         if (pass == STARTER_PASS_MIRRORED) {

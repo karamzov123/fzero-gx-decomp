@@ -833,19 +833,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-u16 held_buttons;
-u16 held_analog;
-u16 pad4;
-u16 pad6;
-u16 pressed_buttons;
-u16 pressed_analog;
-u16 padC;
-u16 padE;
-u16 repeat_buttons;
-u16 repeat_analog;
-} GamePadRepeatView;
-
 /* per port: the record bytes and the stick values as floats */
 static void pad_update_analog(PadAxes *src, PADStatus *pad) {
     PadControl *control;
@@ -892,7 +879,7 @@ static void pad_update_replay(void) {
 /* bit n of a mask word, as a rotate-and-mask */
 
 void pad_update_repeat(void) {
-    GamePadRepeatView *bits;
+    GamePad *bits;
     s8 *axes;
     u32 i;
     u8 *t;
@@ -908,7 +895,7 @@ void pad_update_repeat(void) {
     s32 sh2;
     u8 old;
     u8 level;
-    bits = (GamePadRepeatView *)(pad_buttons);
+    bits = pad_buttons;
     axes = (s8 *)(&pad_axes);
     for (i = 0; i < 4; i++, bits++, axes += 16) {
         if (pad_status[i].err == -1) {
@@ -920,7 +907,7 @@ void pad_update_repeat(void) {
                 if (sh == 24) {
                     continue;
                 }
-                if (BIT_TEST(bits->pressed_buttons, j) ) {
+                if (BIT_TEST(bits->pressed.buttons, j) ) {
                     *t = 0;
                     pressed = 1;
                 } else {
@@ -929,21 +916,21 @@ void pad_update_repeat(void) {
                         (*t)--;
                     }
                 }
-                if (*t != 0 || !BIT_TEST(bits->held_buttons, j) ) {
-                    bits->repeat_buttons &= ~(0x80000000 >> sh);
+                if (*t != 0 || !BIT_TEST(bits->held.buttons, j) ) {
+                    bits->repeat.buttons &= ~(0x80000000 >> sh);
                 } else {
                     if (pressed) {
                         *t = 20;
                     } else {
                         *t = 4;
                     }
-                    bits->repeat_buttons |= 0x80000000 >> sh;
+                    bits->repeat.buttons |= 0x80000000 >> sh;
                 }
             }
             repeat_timer = pad_axis_repeat_timers[i];
             lv = pad_axis_repeat_levels[i];
             for (k = 0; k < 12; repeat_timer++, lv++, k++) {
-                if (BIT_TEST(bits->pressed_analog, k) ) {
+                if (BIT_TEST(bits->pressed.analog, k) ) {
                     *repeat_timer = 0;
                     analog_pressed = 1;
                 } else {
@@ -954,9 +941,9 @@ void pad_update_repeat(void) {
                 }
                 sh2 = 31 - k;
                 mask = 0x80000000 >> sh2;
-                bits->repeat_analog &= ~mask;
+                bits->repeat.analog &= ~mask;
                 cur = *repeat_timer;
-                if (cur == 0 && BIT_TEST(bits->held_analog, k) ) {
+                if (cur == 0 && BIT_TEST(bits->held.analog, k) ) {
                     old = *lv;
                     switch (sh2) {
                     case 31:
@@ -991,7 +978,7 @@ void pad_update_repeat(void) {
                     } else {
                         continue;
                     }
-                    bits->repeat_analog |= mask;
+                    bits->repeat.analog |= mask;
                 }
             }
         }

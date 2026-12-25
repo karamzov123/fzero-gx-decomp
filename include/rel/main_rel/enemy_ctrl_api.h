@@ -26,7 +26,20 @@ void hud_draw_destroy_count(u32 car_index, u32 right_x, s32 y);
 void hud_draw_speed(int car_index);
 void hud_draw_lap_list(int x, int y);
 void hud_start_lap_list_scroll(u8 value);
-void hud_draw_lap_time_row(void *row);
+/* one lap time of the HUD */
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 scale_x;
+    f32 scale_y;
+    f32 alpha;
+    u32 time;
+    s32 lap;
+    GXColor color_add;
+    GXColor color;
+} HudLapTimeRow;
+
+void hud_draw_lap_time_row(HudLapTimeRow *row);
 void hud_draw_race_time(s32 x, s32 y, s32 minutes, s32 seconds, s32 ms);
 void hud_show_reverse_warning(int car_index);
 void hud_draw_course_out(int car_index);

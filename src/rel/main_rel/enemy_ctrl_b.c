@@ -142,43 +142,6 @@ typedef Vec3 HudWorldPos;
 
 typedef signed char s8;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 scaleX;
-    f32 scaleY;
-    f32 alpha;
-    u32 time;
-    s32 index;
-    GXColor color_add;
-    GXColor color;
-} HudLapTimeRow;
-
-union HudLapTimeColor {
-	u32 w;
-	GXColor c;
-};
-
-struct HudLapTimeRowParams {
-	f32 x;
-	f32 y;
-	f32 scale_x;
-	f32 scale_y;
-	f32 alpha;
-	u32 time;
-	s32 lap;
-	union HudLapTimeColor color_add;
-	union HudLapTimeColor color;
-};
-
-struct HudLapTimeRowInput {
-    f32 x, y, scale_x, scale_y, alpha;
-    u32 time;
-    s32 lap;
-    GXColor color_add;
-    GXColor color;
-};
-
 /* The result is an int for its callers: hud_draw_rank and hud_draw_rank_ac use r3 as it is (no clrlwi), and face.c and
  * accessory.c declare u32 too. Retail's body (lbz, blr) fits both types. game.c still defines it as u8. */
 extern u32 sprite_printf_outline(u32, u32, const char *, f32, ...);
@@ -1502,10 +1465,10 @@ void hud_draw_lap_list(int x, int y) {
         }
         sprite.x = x;
         sprite.y = y;
-        sprite.scaleX = 0.7f;
-        sprite.scaleY = 0.8f;
+        sprite.scale_x = 0.7f;
+        sprite.scale_y = 0.8f;
         sprite.alpha = 1.0f;
-        sprite.index = -1;
+        sprite.lap = -1;
         sprite.color_add = hud_lap_list_add_color;
         sprite.color = hud_lap_list_initial_color;
         if (entry->list_scroll_timer != 0) {
@@ -1523,16 +1486,16 @@ void hud_draw_lap_list(int x, int y) {
         }
         step = 22.0f * scale;
         shrink = 0.8f;
-        sprite.index = skip;
+        sprite.lap = skip;
         for (i = 0; i < n - 1; i++) {
             k = i + skip;
             sprite.time = list->lap_times[k % 8];
             if (i == 0) {
-                sprite.scaleY = scale;
+                sprite.scale_y = scale;
             } else {
-                sprite.scaleY = 1.0f;
+                sprite.scale_y = 1.0f;
             }
-            sprite.scaleY *= shrink;
+            sprite.scale_y *= shrink;
             if (entry->best_lap == k) {
                 sprite.color = hud_lap_list_best_color;
             } else if (entry->prev_best_lap == k && entry->fade_timer != 0) {
@@ -1550,7 +1513,7 @@ void hud_draw_lap_list(int x, int y) {
             } else {
                 sprite.y += 22.0f;
             }
-            sprite.index++;
+            sprite.lap++;
         }
         if (entry->fade_timer != 0) {
             entry->fade_timer--;
@@ -1577,7 +1540,7 @@ static const GXColor hud_lap_time_color = {0xFF, 0xFF, 0xFF, 0};
 
 void hud_draw_lap_time(u32 pos_x, u32 pos_y, u32 view) {
     HudLapTimeState *p = &hud_lap_times[view];
-    struct HudLapTimeRowParams out;
+    HudLapTimeRow out;
     FontDrawPacket msg;
 
     if (((hud_flags[camera_get_current_view()] >> 24) & 1) != 0) {
@@ -1598,21 +1561,21 @@ void hud_draw_lap_time(u32 pos_x, u32 pos_y, u32 view) {
         out.scale_y = 0.8f;
         out.alpha = 1.0f;
         out.lap = -1;
-        out.color_add.c = hud_lap_time_add_color;
-        out.color.c = hud_lap_time_color;
+        out.color_add = hud_lap_time_add_color;
+        out.color = hud_lap_time_color;
         out.time = p->lap_time;
         if (p->best_lap_time != 0) {
             if ((p->lap_time & 0xFFFFF000) == 0) {
                 f32 t = (p->lap_time & 0xFFF) / 1000.0f;
                 f32 x = 2.0f * t;
 
-                out.color_add.c.r = 255.0f * (1.0f - t);
-                out.color_add.c.g = 255.0f * (1.0f - t);
-                out.color_add.c.b = 255.0f * (1.0f - t);
+                out.color_add.r = 255.0f * (1.0f - t);
+                out.color_add.g = 255.0f * (1.0f - t);
+                out.color_add.b = 255.0f * (1.0f - t);
                 if (x > 1.0f) {
                     x = 1.0f;
                 }
-                out.color.c.a = 255.0f * (1.0f - x);
+                out.color.a = 255.0f * (1.0f - x);
             }
         }
         hud_draw_lap_time_row(&out);
@@ -1625,22 +1588,22 @@ static inline f32 hud_transparency_to_alpha(u8 a) {
     return 1.0f - a / 255.0f;
 }
 
-void hud_draw_lap_time_row(void *row) {
+void hud_draw_lap_time_row(HudLapTimeRow *row) {
     FontDrawPacket packet;
     u32 digit_images[10] = {HUD_IMAGE(0x9440), HUD_IMAGE(0x9441), HUD_IMAGE(0x9442), HUD_IMAGE(0x9443), HUD_IMAGE(0x9444), HUD_IMAGE(0x9445), HUD_IMAGE(0x9446), HUD_IMAGE(0x9447), HUD_IMAGE(0x9448), HUD_IMAGE(0x9449)};
     f32 advances[12] = {22.0f, 16.0f, 25.0f, 22.0f, 22.0f, 10.0f, 22.0f, 22.0f, 10.0f, 22.0f, 22.0f, 22.0f};
     s32 i;
-    s32 lap = ((struct HudLapTimeRowInput *)row)->lap;
-    u32 time = ((struct HudLapTimeRowInput *)row)->time;
+    s32 lap = row->lap;
+    u32 time = row->time;
     s32 first = 0;
     packet = sprite_default_packet;
-    packet.x = sprite_to_viewport_x(((struct HudLapTimeRowInput *)row)->x);
-    packet.y = sprite_to_viewport_y(((struct HudLapTimeRowInput *)row)->y);
-    packet.scale_x = ((struct HudLapTimeRowInput *)row)->alpha * ((struct HudLapTimeRowInput *)row)->scale_x * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
-    packet.scale_y = ((struct HudLapTimeRowInput *)row)->scale_y * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
+    packet.x = sprite_to_viewport_x(row->x);
+    packet.y = sprite_to_viewport_y(row->y);
+    packet.scale_x = row->alpha * row->scale_x * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
+    packet.scale_y = row->scale_y * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
     packet.flags = 5;
-    packet.alpha = ((struct HudLapTimeRowInput *)row)->alpha;
-    packet.color_add = ((struct HudLapTimeRowInput *)row)->color_add;
+    packet.alpha = row->alpha;
+    packet.color_add = row->color_add;
     if (camera_get_view_count() > 1) {
         if (camera_get_current_view() & 1) packet.x -= 9.0f;
         else packet.x += 5.0f;
@@ -1648,9 +1611,9 @@ void hud_draw_lap_time_row(void *row) {
     if (lap == -1) first = 3;
     else if (lap < 9) first = 1;
     for (i = 11; i >= first; i--) {
-        packet.x -= ((struct HudLapTimeRowInput *)row)->scale_x * (((struct HudLapTimeRowInput *)row)->alpha * advances[i]) * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
+        packet.x -= row->scale_x * (row->alpha * advances[i]) * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
         if (i != 2) {
-            packet.color = ((struct HudLapTimeRowInput *)row)->color;
+            packet.color = row->color;
             switch (i) {
             case 0: packet.image = digit_images[((lap + 1) / 10) % 10]; packet.color = (GXColor){0xFF, 0xFF, 0xFF, 0}; break;
             case 1: packet.image = digit_images[(lap + 1) % 10]; packet.color = (GXColor){0xFF, 0xFF, 0xFF, 0}; break;
@@ -1665,19 +1628,19 @@ void hud_draw_lap_time_row(void *row) {
             case 8: packet.image = HUD_IMAGE(0x943F); break;
             default: packet.image = HUD_IMAGE(0x9440); break;
             }
-            packet.alpha = ((struct HudLapTimeRowInput *)row)->alpha;
+            packet.alpha = row->alpha;
             SprToBuf(&packet);
             if ((s32)packet.image == HUD_IMAGE(0x943E) || (s32)packet.image == HUD_IMAGE(0x943F)) {
                 packet.image = HUD_IMAGE(0x942F);
                 packet.z += 0.01f;
                 packet.color = (GXColor){0xFF, 0xFF, 0xFF, 0};
-                packet.alpha = hud_transparency_to_alpha(((struct HudLapTimeRowInput *)row)->color.a);
+                packet.alpha = hud_transparency_to_alpha(row->color.a);
                 sprite_draw_in_viewport(&packet);
             } else {
                 packet.image = HUD_IMAGE(0x9430);
                 packet.z += 0.01f;
                 packet.color = (GXColor){0xFF, 0xFF, 0xFF, 0};
-                packet.alpha = hud_transparency_to_alpha(((struct HudLapTimeRowInput *)row)->color.a);
+                packet.alpha = hud_transparency_to_alpha(row->color.a);
                 sprite_draw_in_viewport(&packet);
             }
         }

@@ -662,13 +662,12 @@ s32 emb_projection_can_draw_car(EmbProjection *projector) {
     return 1;
 }
 
-typedef struct { u32 x; u32 y; u32 z; } CasTriple;
 void emb_projection_draw_depth_part(EmbProjection *projector, EmbProjectionView *view) {
     Car *car;
     CarPart *car_parts;
     s8 lod;
     s16 part;
-    CasTriple origin;
+    Vec3 origin;
     void *cockpit;
     void *booster;
     if (projector != 0) {
@@ -678,7 +677,7 @@ void emb_projection_draw_depth_part(EmbProjection *projector, EmbProjectionView 
             cockpit = 0;
             booster = 0;
             {
-                CasTriple zero = {0, 0, 0};
+                Vec3 zero = {0.0f, 0.0f, 0.0f};
                 origin = zero;
             }
             part = view->emblem->part;

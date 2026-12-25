@@ -44,12 +44,6 @@
 
 /* stcoli_unload */
 
-struct ColiNodeScale {
-    u32 x;
-    u32 y;
-    u32 z;
-};
-
 
 
 extern CourseCellState *stcoli_cell_states;
@@ -91,7 +85,7 @@ int coli_is_sect_range_without_split(int a, int b, int c);
 int coli_is_sect_range_without_merge(int a, int b, int c);
 void coli_apply_node_curves(CourseTrackNode *node, f32 *node_scale, CurveCache *curve_cache, f32 t);
 void coli_enter_node(u32 flags, CourseTrackNode *a, Vec3 *b, CurveCache *c, f32 d);
-void coli_test_child_nodes(void * end, void * start, u32 flags, CourseTrackNode *node, struct ColiNodeScale *node_scale, int branch, void * ctx, void * curve_cache, f32 time, s32 sect);
+void coli_test_child_nodes(void * end, void * start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, int branch, void * ctx, void * curve_cache, f32 time, s32 sect);
 void coli_calc_child_frames(CourseTrackNode *node, Vec3 *vec, CurveCache *curve_cache, f32 value);
 void coli_test_no_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, void *ctx, CurveCache *curve_cache, s32 sect, f32 time);
 void coli_calc_node_frames(CourseTrackNode *root, Vec3 *vec, CurveCache *curve_cache, f32 value);
@@ -2001,8 +1995,8 @@ void coli_enter_node(u32 flags, CourseTrackNode *a, Vec3 *b, CurveCache *c, f32 
 /* fzgx:end coli_enter_node */
 
 /* fzgx:begin coli_test_child_nodes */
-void coli_test_child_nodes(void * end, void * start, u32 flags, CourseTrackNode *node, struct ColiNodeScale *node_scale, int branch, void * ctx, void * curve_cache, f32 time, s32 sect) {
-    struct ColiNodeScale saved;
+void coli_test_child_nodes(void * end, void * start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, int branch, void * ctx, void * curve_cache, f32 time, s32 sect) {
+    Vec3 saved;
     int i;
     CourseTrackNode *entry;
 
