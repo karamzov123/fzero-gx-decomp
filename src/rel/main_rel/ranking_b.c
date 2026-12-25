@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "rel/main_rel/alloc_api.h"
 #include "rel/main_rel/_prolog_d_api.h"
@@ -112,7 +113,6 @@ void StaffRollStop(void) {
 
 #include "font.h"
 
-enum { FONT_DRAW_FLAGS = 3u << 30 };
 void StaffRollDispScroll(void) {
     f32 scroll_y;
     CreditLine *first_line;
@@ -138,7 +138,7 @@ void StaffRollDispScroll(void) {
                 alpha = staff_roll_end_wait / 30.0f;
             switch (line->style) {
             case 0: {
-                font_enable_flags(FONT_DRAW_FLAGS);
+                font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
                 font_set_vertex_callback(sprite_outline_callback);
                 font_set_vertex_callback_param(5.0f);
                 font_set_align((s8)line->align);
@@ -148,8 +148,8 @@ font_set_color(line->color);
                 break;
             }
             case 1: {
-                font_set_type(5);
-                font_enable_flags(FONT_DRAW_FLAGS);
+                font_set_type(FONT_ASC_18x18);
+                font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
                 font_set_align((s8)line->align);
                 font_set_space_scale(0.5f);
                 font_set_scale(line->char_width/18.0f,line->char_height/18.0f);
@@ -157,7 +157,7 @@ font_set_color(line->color);
                 break;
             }
             case 2: {
-                font_enable_flags(FONT_DRAW_FLAGS);
+                font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
                 font_set_vertex_callback(sprite_outline_callback);
                 font_set_vertex_callback_param(3.0f);
                 font_set_align((s8)line->align);
@@ -169,7 +169,7 @@ font_set_color(line->color);
 #if VERSION == VERSION_PAL
             case 7: {
                 GXColor color;
-                font_enable_flags(FONT_DRAW_FLAGS);
+                font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
                 font_set_vertex_callback(sprite_outline_callback);
                 font_set_vertex_callback_param(9.0f);
                 font_set_align((s8)line->align);
@@ -180,7 +180,7 @@ font_set_color(line->color);
             }
             case 8: {
                 GXColor color;
-                font_enable_flags(FONT_DRAW_FLAGS);
+                font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
                 font_set_vertex_callback(sprite_outline_callback);
                 font_set_vertex_callback_param(7.0f);
                 font_set_align((s8)line->align);
@@ -191,7 +191,7 @@ font_set_color(line->color);
             }
 #endif
             case 6: {
-                font_enable_flags(FONT_DRAW_FLAGS);
+                font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
                 font_set_style(2);
                 font_set_vertex_callback(sprite_outline_callback);
                 font_set_vertex_callback_param(1.0f);
@@ -254,7 +254,6 @@ font_set_color(line->color);
 
 #include "font.h"
 
-#define FONT_DRAW_TEXT_FLAGS ((1U << 31) | (1U << 30))
 void StaffRollDispPage(void) {
     CreditLine *line;
     s32 start;
@@ -285,7 +284,7 @@ void StaffRollDispPage(void) {
                 switch (line->style) {
                 case 0: {
                     font_set_pos(x, y);
-                    font_enable_flags(FONT_DRAW_TEXT_FLAGS);
+                    font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
                     font_set_vertex_callback(sprite_outline_callback);
                     font_set_vertex_callback_param(5.0f);
                     font_set_align((s8)line->align);
@@ -295,9 +294,9 @@ void StaffRollDispPage(void) {
                     break;
                 }
                 case 1: {
-                    font_set_type(5);
+                    font_set_type(FONT_ASC_18x18);
                     font_set_pos(x, y);
-                    font_enable_flags(FONT_DRAW_TEXT_FLAGS);
+                    font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
                     font_set_align((s8)line->align);
                     font_set_space_scale(0.5f);
                     font_set_scale(line->char_width / 18.0f, line->char_height / 18.0f);
@@ -306,7 +305,7 @@ void StaffRollDispPage(void) {
                 }
                 case 2: {
                     font_set_pos(x, y);
-                    font_enable_flags(FONT_DRAW_TEXT_FLAGS);
+                    font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
                     font_set_vertex_callback(sprite_outline_callback);
                     font_set_vertex_callback_param(3.0f);
                     font_set_align((s8)line->align);
@@ -317,7 +316,7 @@ void StaffRollDispPage(void) {
                 }
                 case 6: {
                     font_set_pos(x, y);
-                    font_enable_flags(FONT_DRAW_TEXT_FLAGS);
+                    font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
                     font_set_style(2);
                     font_set_vertex_callback(sprite_outline_callback);
                     font_set_vertex_callback_param(1.0f);

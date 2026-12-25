@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
 #include "game/course_id.h"
@@ -896,7 +897,7 @@ void winning_run_update(void) {
             packet.y = 240.0f;
             packet.z = 20.0f;
             packet.image = BMP_INT_THANKS;
-            packet.flags = 0xA;
+            packet.flags = SPRITE_CENTER;
             packet.alpha = fade;
             SprToBuf(&packet);
 
@@ -1776,7 +1777,7 @@ void winning_run_load_cars(void) {
                             game_progress_clear_master_class_new();
                         }
                     }
-                    entry->flags |= 0x4000000;
+                    entry->flags |= CAR_FLAG_CUSTOM;
                     entry->parts.indices[0] = machine->parts[0].id;
                     entry->parts.indices[1] = machine->parts[1].id;
                     entry->parts.indices[2] = machine->parts[2].id;
@@ -1819,7 +1820,7 @@ void winning_run_load_cars(void) {
         if (!(winning_flags & 0x78)) {
             cpu_driver->accel = 0.0f;
         }
-        rcar->flags |= 0x40000;
+        rcar->flags |= CAR_FLAG_NO_FLASH;
         cpu_driver->flags |= 2;
         switch (j) {
         case 0:
@@ -2351,15 +2352,15 @@ void winning_draw_results(void) {
         packet.x = 320.0f;
         packet.y = 234.0f;
         packet.z = 11.0f;
-        packet.flags = 10;
+        packet.flags = SPRITE_CENTER;
         packet.alpha = alpha;
         SprToBuf(&packet);
         sels_disp_cup_glow_at_brightness(cup, packet.x, packet.y, 10, 1.0f, alpha);
         sprite_restore_wide_anchor();
         font_reset();
-        font_set_type(6);
-        font_enable_flags(0xC0000000U); 
-        font_set_align(1);
+        font_set_type(FONT_ASC_18x18_TIME);
+        font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL); 
+        font_set_align(TEXT_CENTER);
         font_set_space_scale(0.5f);
         font_set_scale(1.5f, 1.5f);
         font_set_pos(320.0f, 142.0f);
@@ -2381,7 +2382,7 @@ void winning_draw_results(void) {
         packet.x = 320.0f;
         packet.y = 240.0f;
         packet.z = 20.0f;
-        packet.flags = 10;
+        packet.flags = SPRITE_CENTER;
         packet.image = BMP_COM_WINDOW;
         packet.alpha = alpha;
         sprite_draw_nine_slice_tiled(&packet, 18, 45, 940, 234);
@@ -2446,9 +2447,9 @@ void winning_draw_results(void) {
 #if VERSION == VERSION_PAL
                 font_enable_uppercase();
 #endif
-                font_set_type(6);
-                font_enable_flags(0xC0000000U); 
-                font_set_align(9);
+                font_set_type(FONT_ASC_18x18_TIME);
+                font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL); 
+                font_set_align(TEXT_CENTER | TEXT_MIDDLE);
                 font_set_space_scale(0.5f);
                 font_set_scale(1.44f, 1.44f);
                 font_set_pos(row_x, 160.0f + y);
@@ -2483,7 +2484,7 @@ void winning_draw_results(void) {
                 sprite_set_image_rect(&course_packet, course_packet.image, 0, icon * 36, bitmap_get_image_width(BMP_VIEW_AREA), 36);
                 course_packet.x = row_x;
                 course_packet.y = coord;
-                course_packet.flags = 6;
+                course_packet.flags = SPRITE_TOP;
                 SprToBuf(&course_packet);
                 hud_draw_outlined_text(anim->x, 141.0f + anim->y, anim->label, 1.0f);
             }
@@ -2500,17 +2501,17 @@ void winning_draw_results(void) {
                 panel_y_offset = 23.0f;
             }
             font_reset();
-            font_enable_flags(0xC0000000U); 
-            font_set_type(6);
+            font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL); 
+            font_set_type(FONT_ASC_18x18_TIME);
             font_set_scale(1.3f,1.3f);
             y = 23.0f + y;
             font_set_pos(coord,y);
-            font_set_align(18);
+            font_set_align(TEXT_RIGHT | TEXT_BOTTOM);
             font_set_color((GXColor){0x00, 0xFF, 0xFF, 0xFF});
             font_printf("%s", anim->label);
             font_set_space_scale(0.5f);
             font_set_pos(coord,y);
-            font_set_align(16);
+            font_set_align(TEXT_LEFT | TEXT_BOTTOM);
             font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
             font_printf(" : %s", anim->value);
             if (i == 1) {
@@ -2562,7 +2563,7 @@ void winning_draw_results(void) {
                 packet.x = 320.0f;
                 packet.y = 240.0f + panel_y_offset;
                 packet.z = 20.0f;
-                packet.flags = 10;
+                packet.flags = SPRITE_CENTER;
                 packet.image = BMP_COM_WINDOW;
                 alpha = PPC_FABS(winning_result_rows[0].anim.x - 320.0f) / 320.0;
                 alpha = clampf(1.0f - alpha, 0.0f, 1.0f);
@@ -2587,7 +2588,7 @@ void winning_draw_results(void) {
                 packet.scale_x = 1.56f * alpha;
                 packet.scale_y = 1.56f * alpha;
                 packet.alpha = alpha = 0.4f * alpha;
-                packet.flags = 10;
+                packet.flags = SPRITE_CENTER;
                 SprToBuf(&packet);
                 sels_disp_cup_glow_at_brightness(cup, packet.x, packet.y, 10, 1.56f, alpha);
                 sprite_restore_wide_anchor();
@@ -2644,7 +2645,7 @@ void winning_draw_diamond_cup_unlocked(f32 alpha) {
     packet.scale_x = 1.0f;
     packet.scale_y = 1.0f;
     packet.alpha = alpha;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     SprToBuf(&packet);
     sels_disp_cup_glow_at_brightness(4, packet.x, packet.y, 2, 1.0f, alpha);
     sprite_restore_wide_anchor();
@@ -2652,9 +2653,9 @@ void winning_draw_diamond_cup_unlocked(f32 alpha) {
 #if VERSION == VERSION_PAL
     font_enable_uppercase();
 #endif
-    font_set_type(6);
-    font_enable_flags(0xC0000000U);
-    font_set_align(1);
+    font_set_type(FONT_ASC_18x18_TIME);
+    font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
+    font_set_align(TEXT_CENTER);
     font_set_space_scale(0.5f);
     font_set_scale(1.4f, 1.4f);
     font_set_pos(320.0f, 146.0f + offset);
@@ -2725,9 +2726,9 @@ void winning_draw_diamond_cup_unlocked(f32 alpha) {
 /* fzgx:begin winning_draw_master_class_unlocked */
 void winning_draw_master_class_unlocked(f32 alpha) {
     font_reset();
-    font_set_type(6);
-    font_enable_flags(0xC0000000U);
-    font_set_align(1);
+    font_set_type(FONT_ASC_18x18_TIME);
+    font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
+    font_set_align(TEXT_CENTER);
 #if VERSION == VERSION_PAL
     font_enable_uppercase();
 #endif

@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "rel/main_rel/font_api.h"
 #include "dol/mtx.h"
@@ -450,7 +451,7 @@ void sprite_load_mask_stage(FontDrawPacket *mask, u32 tev_stage, u32 tex_coord, 
     tex_mtx_id = tex_mtx & 0xFF;
     gx_cache_set_tex_coord_gen2(tex_coord_id, 1, 4, tex_mtx_id, 0, 125);
     GXLoadTexMtxImm(&mtx, tex_mtx_id, 1);
-    if (mask->flags & 0x800000) {
+    if (mask->flags & SPRITE_PIXELS) {
         size = sprite_get_format_pixel_size(mask->format);
         width = mask->width;
         height = mask->height;
@@ -569,7 +570,7 @@ s32 sprite_draw_image(const FontDrawPacket *self) {
     f32 x;
     f32 y;
 
-    if (self->flags & 0x02000000) {
+    if (self->flags & SPRITE_IS_MASK) {
         return 0;
     }
 
@@ -593,7 +594,7 @@ s32 sprite_draw_image(const FontDrawPacket *self) {
 /* the const packet lets MWCC (GC/2.x) load packet->flags ahead of the r31 save, as retail does */
 
 s32 sprite_draw_pixels(const FontDrawPacket *packet) {
-    if (packet->flags & 0x2000000) {
+    if (packet->flags & SPRITE_IS_MASK) {
         return 0;
     }
     DCFlushRange(packet->pixels,
@@ -717,7 +718,7 @@ void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_he
         break;
     }
     }
-    if ((sprite_packet->flags & 0x8000000) && (screen_get_mode() == 1 || screen_get_mode() == 2)) {
+    if ((sprite_packet->flags & SPRITE_WIDE_ANCHOR) && (screen_get_mode() == 1 || screen_get_mode() == 2)) {
         mathutil_mtxA_from_translate_xyz(packet->wide_anchor_x, 0.0f, 0.0f);
         mathutil_mtxA_scale_xyz(0.75f, 1.0f, 1.0f);
         mathutil_mtxA_translate_xyz(x - packet->wide_anchor_x, y, 0.0f);
@@ -761,15 +762,15 @@ void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_he
         scratch = corners[3].y - cy;
         corners[3].y = -(scratch * scale);
     }
-    if (sprite_packet->flags & 0x80000) {
+    if (sprite_packet->flags & SPRITE_FLIP_X) {
         u0 = packet->u1;
         u1 = packet->u0;
     }
-    if (sprite_packet->flags & 0x100000) {
+    if (sprite_packet->flags & SPRITE_FLIP_Y) {
         v0 = packet->v1;
         v1 = packet->v0;
     }
-    if (!(sprite_packet->flags & 0x800000) && !(sprite_packet->flags & 0x10000000) &&
+    if (!(sprite_packet->flags & SPRITE_PIXELS) && !(sprite_packet->flags & SPRITE_FULL_COLOR) &&
         (bitmap_get_image_format(packet->image) == 0 || bitmap_get_image_format(packet->image) == 1)) {
         color.r = 0;
         color.g = 0;
@@ -789,7 +790,7 @@ void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_he
         GXSetTevColor(1, color);
         GXSetTevColor(2, packet->add_color);
     }
-    if ((sprite_packet->flags & 0x4000000) && packet->callback)
+    if ((sprite_packet->flags & SPRITE_CALLBACK) && packet->callback)
         packet->callback(sprite_packet, corners);
     if (!perspective) {
         corners[0].z = corners[1].z = corners[2].z = corners[3].z = depth;
@@ -800,12 +801,12 @@ void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_he
     draw_vertex(&corners[3], u1, v1);
     draw_vertex(&corners[2], u0, v1);
     gx_cache_set_tev_swap_mode(1, 0, 0);
-    if ((sprite_packet->flags & 0x1000000) && packet->mask) {
+    if ((sprite_packet->flags & SPRITE_MASKED) && packet->mask) {
         sprite_setup_gx();
         gx_cache_set_num_tex_gens(1);
         gx_cache_set_tev_swap_mode(1, 0, 0);
     }
-    if (sprite_packet->flags & 0x4000000) {
+    if (sprite_packet->flags & SPRITE_CALLBACK) {
         u32 height;
         sprite_setup_gx();
         height = screen_get_xfb_height();
@@ -854,7 +855,7 @@ void sprite_clear_buffer(void) {
 int SprToBuf(FontDrawPacket *input) {
     if (input->image >= 0xffff0000u)
         return 0;
-    if (input->flags & 0x20000) {
+    if (input->flags & SPRITE_DRAW_NOW) {
         return sprite_draw_now(input);
     } else {
         u16 count = sprite_buf_count;
@@ -872,7 +873,7 @@ int SprToBuf(FontDrawPacket *input) {
         dst->y += sprite_get_offset_y();
         dst->alpha *= sprite_get_alpha_scale();
         if (sprite_wide_anchor_enabled) {
-            dst->flags |= 0x08000000;
+            dst->flags |= SPRITE_WIDE_ANCHOR;
             dst->wide_anchor_x = sprite_wide_anchor_x;
         }
         sprite_buf_count++;
@@ -896,14 +897,14 @@ s32 sprite_add_pixels(const FontDrawPacket *obj, u32 format, u16 width, u16 heig
 
     entry = &sprite_buf[index];
     mem_util_copy(entry, obj, sizeof(FontDrawPacket));
-    entry->flags |= 1 << 23;
+    entry->flags |= SPRITE_PIXELS;
     entry->format = format;
     entry->width = width;
     entry->height = height;
     entry->pixels = pixels;
 
     if (sprite_wide_anchor_enabled != 0) {
-        entry->flags |= 1 << 27;
+        entry->flags |= SPRITE_WIDE_ANCHOR;
         entry->wide_anchor_x = sprite_wide_anchor_x;
     }
 
@@ -925,10 +926,10 @@ void sprite_draw_buffer(void) {
     av_system_mathutil_data->projectionKind = 0xFF;
     for (i = 0; i < sprite_buf_count; i++) {
         FontDrawPacket *packet = &sprite_buf[a[i]];
-        if (packet->flags & 0x2000000) continue;
-        if (packet->flags & 0x400000) {
+        if (packet->flags & SPRITE_IS_MASK) continue;
+        if (packet->flags & SPRITE_FONT_GLYPH) {
             TEXSprPut_Sub(packet);
-        } else if (packet->flags & 0x800000) {
+        } else if (packet->flags & SPRITE_PIXELS) {
             sprite_draw_pixels(packet);
         } else {
             sprite_draw_image(packet);
@@ -1011,7 +1012,7 @@ void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 width, f32 heigh
         sprite_set_image_rect(&part, packet->image, 0, 0, margin_left, margin_top);
         part.x = left_x;
         part.y = top_y;
-        part.flags &= 0xFFFFFFF0;
+        part.flags &= ~SPRITE_ANCHOR_MASK;
         SprToBuf(&part);
         part = *packet;
         sprite_set_image_rect(&part, packet->image, margin_left, 0, src_center_width, margin_top);
@@ -1019,7 +1020,7 @@ void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 width, f32 heigh
         center_scale_x /= src_center_width;
         part.y = top_y;
         center_x = left_x + margin_left;
-        part.flags &= 0xFFFFFFF0;
+        part.flags &= ~SPRITE_ANCHOR_MASK;
         part.x = center_x;
         part.scale_x *= center_scale_x;
         SprToBuf(&part);
@@ -1030,14 +1031,14 @@ void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 width, f32 heigh
         right_x += center_x;
         part.y = top_y;
         part.x = right_x;
-        part.flags &= 0xFFFFFFF0;
+        part.flags &= ~SPRITE_ANCHOR_MASK;
         SprToBuf(&part);
         part = *packet;
         sprite_set_image_rect(&part, packet->image, 0, margin_top, margin_left, src_center_height);
         center_scale_y = inner_h / src_center_height;
         part.x = left_x;
         middle_y = top_y + margin_top;
-        part.flags &= 0xFFFFFFF0;
+        part.flags &= ~SPRITE_ANCHOR_MASK;
         part.y = middle_y;
         part.scale_y *= center_scale_y;
         SprToBuf(&part);
@@ -1047,14 +1048,14 @@ void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 width, f32 heigh
         part.y = middle_y;
         part.scale_x *= center_scale_x;
         part.scale_y *= center_scale_y;
-        part.flags &= 0xFFFFFFF0;
+        part.flags &= ~SPRITE_ANCHOR_MASK;
         SprToBuf(&part);
         part = *packet;
         sprite_set_image_rect(&part, packet->image, src_right_x, margin_top, margin_right, src_center_height);
         part.x = right_x;
         part.y = middle_y;
         part.scale_y *= center_scale_y;
-        part.flags &= 0xFFFFFFF0;
+        part.flags &= ~SPRITE_ANCHOR_MASK;
         SprToBuf(&part);
         part = *packet;
         src_bottom_y = margin_top + src_center_height;
@@ -1062,20 +1063,20 @@ void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 width, f32 heigh
         bottom_y = inner_h + middle_y;
         part.x = left_x;
         part.y = bottom_y;
-        part.flags &= 0xFFFFFFF0;
+        part.flags &= ~SPRITE_ANCHOR_MASK;
         SprToBuf(&part);
         part = *packet;
         sprite_set_image_rect(&part, packet->image, margin_left, src_bottom_y, src_center_width, margin_bottom);
         part.x = center_x;
         part.y = bottom_y;
         part.scale_x *= center_scale_x;
-        part.flags &= 0xFFFFFFF0;
+        part.flags &= ~SPRITE_ANCHOR_MASK;
         SprToBuf(&part);
         part = *packet;
         sprite_set_image_rect(&part, packet->image, src_right_x, src_bottom_y, margin_right, margin_bottom);
         part.x = right_x;
         part.y = bottom_y;
-        part.flags &= 0xFFFFFFF0;
+        part.flags &= ~SPRITE_ANCHOR_MASK;
         SprToBuf(&part);
     }
 }
@@ -1203,7 +1204,7 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
     sprite_set_image_rect(&packet, sprite_packet->image, (s16)0, (s16)0, (s16)corner_width, (s16)corner_height);
     packet.x = left_x;
     packet.y = y;
-    packet.flags &= ~15;
+    packet.flags &= ~SPRITE_ANCHOR_MASK;
     SprToBuf(&packet);
 
     packet = *sprite_packet;
@@ -1213,7 +1214,7 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
     rightX = inner_width + innerX;
     packet.x = rightX;
     packet.y = y;
-    packet.flags &= ~15;
+    packet.flags &= ~SPRITE_ANCHOR_MASK;
     SprToBuf(&packet);
 
     packet = *sprite_packet;
@@ -1223,14 +1224,14 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
     bottomY = inner_height + innerY;
     packet.x = left_x;
     packet.y = bottomY;
-    packet.flags &= ~15;
+    packet.flags &= ~SPRITE_ANCHOR_MASK;
     SprToBuf(&packet);
 
     packet = *sprite_packet;
     sprite_set_image_rect(&packet, sprite_packet->image, (s16)texRight, (s16)texBottom, (s16)corner_width, (s16)corner_height);
     packet.x = rightX;
     packet.y = bottomY;
-    packet.flags &= ~15;
+    packet.flags &= ~SPRITE_ANCHOR_MASK;
     SprToBuf(&packet);
 
     packet = *sprite_packet;
@@ -1239,7 +1240,7 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
     ratioY = inner_height / src_center_height;
     packet.x = innerX;
     packet.y = innerY;
-    packet.flags &= ~15;
+    packet.flags &= ~SPRITE_ANCHOR_MASK;
     packet.scale_x *= ratioX;
     packet.scale_y *= ratioY;
     SprToBuf(&packet);
@@ -1253,13 +1254,13 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
             posX = innerX + (i * src_center_width);
             packet.x = posX;
             packet.y = y;
-            packet.flags &= ~15;
+            packet.flags &= ~SPRITE_ANCHOR_MASK;
             SprToBuf(&packet);
             packet = *sprite_packet;
             sprite_set_image_rect(&packet, sprite_packet->image, (s16)corner_width, (s16)bottomTexY, (s16)src_center_width, (s16)corner_height);
             packet.x = posX;
             packet.y = bottomY;
-            packet.flags &= ~15;
+            packet.flags &= ~SPRITE_ANCHOR_MASK;
             SprToBuf(&packet);
         }
         remainderX = inner_width - (src_center_width * count);
@@ -1268,13 +1269,13 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
         posRX = innerX + (i * src_center_width);
         packet.x = posRX;
         packet.y = y;
-        packet.flags &= ~15;
+        packet.flags &= ~SPRITE_ANCHOR_MASK;
         SprToBuf(&packet);
         packet = *sprite_packet;
         sprite_set_image_rect(&packet, sprite_packet->image, (s16)corner_width, (s16)bottomTexY, (s16)remainderX, (s16)corner_height);
         packet.x = posRX;
         packet.y = bottomY;
-        packet.flags &= ~15;
+        packet.flags &= ~SPRITE_ANCHOR_MASK;
         SprToBuf(&packet);
     }
     if (0.0f != inner_height) {
@@ -1288,13 +1289,13 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
             posY = innerY + (iY * src_center_height);
             packet.x = left_x;
             packet.y = posY;
-            packet.flags &= ~15;
+            packet.flags &= ~SPRITE_ANCHOR_MASK;
             SprToBuf(&packet);
             packet = *sprite_packet;
             sprite_set_image_rect(&packet, sprite_packet->image, (s16)rightTexX, (s16)corner_height, (s16)corner_width, (s16)src_center_height);
             packet.x = rightX;
             packet.y = posY;
-            packet.flags &= ~15;
+            packet.flags &= ~SPRITE_ANCHOR_MASK;
             SprToBuf(&packet);
         }
         remainderY = inner_height - (src_center_height * countY);
@@ -1303,13 +1304,13 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
         posRY = innerY + (iY * src_center_height);
         packet.x = left_x;
         packet.y = posRY;
-        packet.flags &= ~15;
+        packet.flags &= ~SPRITE_ANCHOR_MASK;
         SprToBuf(&packet);
         packet = *sprite_packet;
         sprite_set_image_rect(&packet, sprite_packet->image, (s16)rightTexX, (s16)corner_height, (s16)corner_width, (s16)remainderY);
         packet.x = rightX;
         packet.y = posRY;
-        packet.flags &= ~15;
+        packet.flags &= ~SPRITE_ANCHOR_MASK;
         SprToBuf(&packet);
     }
 }
@@ -1418,7 +1419,7 @@ void sprite_add_mask(const FontDrawPacket *src) {
 /* fzgx:begin sprite_use_mask */
 void sprite_use_mask(FontDrawPacket *packet) {
     packet->mask = sprite_last_mask;
-    packet->flags |= 0x01000000;
+    packet->flags |= SPRITE_MASKED;
 }
 /* fzgx:end sprite_use_mask */
 
@@ -1665,17 +1666,17 @@ void sprite_outline_callback(const struct FontDrawPacket *sprite_packet, struct 
     f32 dx, dy;
 
     entry = &table[(u32)sprite_packet->vertex_callback_param];
-    if (!(sprite_packet->flags & 0x10000000)) {
+    if (!(sprite_packet->flags & SPRITE_FULL_COLOR)) {
 #if VERSION != VERSION_PAL
         packet = *sprite_packet;
 #endif
         dx = entry->x;
         dy = entry->y;
 #if VERSION == VERSION_PAL
-        flip = sprite_packet->flags & 0x80000;
+        flip = sprite_packet->flags & SPRITE_FLIP_X;
         u0 = flip ? sprite_packet->u1 : sprite_packet->u0;
         u1 = flip ? sprite_packet->u0 : sprite_packet->u1;
-        flip = sprite_packet->flags & 0x100000;
+        flip = sprite_packet->flags & SPRITE_FLIP_Y;
         v0 = flip ? sprite_packet->v1 : sprite_packet->v0;
         v1 = flip ? sprite_packet->v0 : sprite_packet->v1;
 #endif
@@ -2023,7 +2024,7 @@ void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32
     packet.z = z;
     packet.scale_x *= width / 8.0f;
     packet.scale_y *= thickness / 8.0f;
-    packet.flags = 0xD;
+    packet.flags = SPRITE_BOTTOM_LEFT;
     packet.color = color;
     SprToBuf(&packet);
 
@@ -2034,7 +2035,7 @@ void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32
     packet.z = z;
     packet.scale_x *= thickness / 8.0f;
     packet.scale_y *= height / 8.0f;
-    packet.flags = 0x7;
+    packet.flags = SPRITE_TOP_RIGHT;
     packet.color = color;
     SprToBuf(&packet);
 }
@@ -2141,7 +2142,7 @@ void sprite_draw_text_in_frame(GXColor *color, f32 x, f32 y, f32 z, f32 margin, 
     font_set_pos(x, y);
     font_set_z(z - 0.0005);
     font_set_scale(scale, scale);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_print(text);
     text_width = font_get_max_width(text);
     width = text_width;
@@ -2157,7 +2158,7 @@ void sprite_draw_text_in_frame(GXColor *color, f32 x, f32 y, f32 z, f32 margin, 
         packet.alpha = color->a / 255.0;
         packet.color = *color;
     }
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     sprite_draw_nine_slice_margins(&packet, width, height, 8.0f, 8.0f, 8.0f, 8.0f);
 }
 /* fzgx:end sprite_draw_text_in_frame */
@@ -2173,7 +2174,7 @@ void sprite_draw_text_in_window(GXColor *color, f32 x, f32 y, f32 z, f32 padding
     font_set_pos(x, y);
     font_set_z((z - 0.0005));
     font_set_scale(scale, scale);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_print(name);
     total = padding * scale + font_get_max_width(name);
     box_height = padding * scale + font_get_height(name);

@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/race_state.h"
 #include "game/image_id.h"
 #include "game/race_mode.h"
@@ -2008,7 +2009,7 @@ void sel_setup_emblem_projection(u8 index, MachineRecord *entries, s16 lod) {
     value = entry->car;
 
     if (entry->flags & 0x40000000) {
-        object->flags |= 0x04000000;
+        object->flags |= CAR_FLAG_CUSTOM;
         object->parts = sel_custom_car_models[i];
     } else {
         entry->entrant.car = value;

@@ -226,8 +226,8 @@ void effect_car_update(EffectObject *effect) {
         effect_car_update_wreck(effect,&ground_normal);
         return;
     }
-    state->flags &= ~0x200000;
-    state->flags &= ~0x1000000;
+    state->flags &= ~CAR_FLAG_DESTROYED;
+    state->flags &= ~CAR_FLAG_GONE;
     effect->rot_vel.y = 0;
     effect->per_type_state = 0;
     if (lod >= 5 && data->camera_slot == -1) return;
@@ -359,8 +359,8 @@ void effect_car_spawn_car_hit(s8 car_a, s8 car_b) {
     carB = car_get_data(car_b);
     {
         s32 lod = carA->lod;
-        if (carA->flags & 0x1000000) return;
-        if (carB->flags & 0x1000000) return;
+        if (carA->flags & CAR_FLAG_GONE) return;
+        if (carB->flags & CAR_FLAG_GONE) return;
         if (lod >= 3 && pa->camera_slot == -1) return;
     }
 
@@ -2192,7 +2192,7 @@ void effect_car_update_wreck(EffectObject *car, void *ground_normal) {
         effect_car_spawn_bomb_missiles(car, ground_normal);
         effect_car_spawn_break_ptcl(car, ground_normal, 0x14U, 1U);
     }
-    if (!(record->flags & 0x01000000) && !(body->flags2 & BODY2_WRECKED)) {
+    if (!(record->flags & CAR_FLAG_GONE) && !(body->flags2 & BODY2_WRECKED)) {
         if (!(body->flags & BODY_AIRBORNE)) {
             speed = body->speed;
             if (speed > 50.0f) {

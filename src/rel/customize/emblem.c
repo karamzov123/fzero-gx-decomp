@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/flag_bit.h"
 #include "rel/main_rel/alloc_api.h"
@@ -331,7 +332,7 @@ void emblem_maker_disp(void *context) {
     pkt.x = 165.0f;
     pkt.y = 38.0f;
     pkt.z = 50.0f;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     SprToBuf(&pkt);
 
     if (custom_memcard_update_garage_load() != 0) {
@@ -376,27 +377,27 @@ void emblem_maker_draw_help(void) {
     pkt.x = 320.0f;
     pkt.y = 240.0f;
     pkt.z = 10.0f;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     sprite_draw_nine_slice_tiled(&pkt, 7, 7, 0x250, 0x136);
     font_set_pos(320.0f, 90.0f);
     font_reset();
-    font_set_align(1);
+    font_set_align(TEXT_CENTER);
     font_set_scale(0.8f, 0.8f);
     pkt = sprite_default_packet;
     pkt.image = BMP_EMB_CONT;
     pkt.x = 148.0f;
     pkt.y = 148.0f;
     pkt.z = 9.0f;
-    pkt.flags = 5;
+    pkt.flags = SPRITE_TOP_LEFT;
     SprToBuf(&pkt);
     for (i = 0; i < 3; i++) {
         font_reset();
-        font_set_align(0);
+        font_set_align(TEXT_LEFT);
         font_set_vertex_callback(sprite_outline_callback);
         font_set_vertex_callback_param(5.0f);
         font_set_scale(0.6666667f, 0.6666667f);
         font_set_z(7.0f);
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         if (main_language != LANGUAGE_JAPANESE) {
             font_set_space_scale(0.5f);
 #if VERSION == VERSION_PAL
@@ -416,11 +417,11 @@ void emblem_maker_draw_help(void) {
     }
     for (i = 3; i < 9; i++) {
         font_reset();
-        font_set_align(0);
+        font_set_align(TEXT_LEFT);
         font_set_vertex_callback(sprite_outline_callback);
         font_set_vertex_callback_param(8.0f);
         font_set_scale(0.6666667f, 0.6666667f);
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_z(7.0f);
         if (main_language != LANGUAGE_JAPANESE) {
             font_set_space_scale(0.5f);
@@ -432,8 +433,8 @@ void emblem_maker_draw_help(void) {
         font_printf("%s\n", emblem_maker_help_text[i][main_language]);
     }
     font_reset();
-    font_set_type(5);
-    font_set_align(1);
+    font_set_type(FONT_ASC_18x18);
+    font_set_align(TEXT_CENTER);
     font_set_z(7.0f);
     font_set_pos(320.0f, 110.0f);
 #if VERSION == VERSION_PAL

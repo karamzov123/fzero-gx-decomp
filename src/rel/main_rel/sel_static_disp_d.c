@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/rand.h"
 #include "dol/av_model_archive.h"
 #include "dol/runtime.h"
@@ -1017,7 +1018,7 @@ void parts_copy_from_record(CarLoadEntry *entry, MachineRecord *record) {
                 entry->parts.indices[i] = parts_get_part_of_kind(i, 0);
             }
         }
-        entry->flags |= 0x04000000;
+        entry->flags |= CAR_FLAG_CUSTOM;
     }
 }
 /* fzgx:end parts_copy_from_record */

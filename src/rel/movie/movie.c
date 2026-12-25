@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "rel/main_rel/ranking_b_api.h"
 #include "dolphin/gx/GXInternal.h"
@@ -1166,14 +1167,14 @@ void movie_mpeg_play_main(void *context) {
 #endif
             font_reset();
             font_enable_shadow();
-            font_enable_flags(0x80000000);
+            font_enable_flags(FONT_PROPORTIONAL);
             if (sLanguage == 5) {
                 font_set_style(4);
             } else {
                 font_set_style(2);
                 font_set_scale(subtitle.size / 32.0f, subtitle.size / 24.0f);
             }
-            font_set_align(1);
+            font_set_align(TEXT_CENTER);
             font_set_space_scale(0.5f);
 #if VERSION == VERSION_PAL
             decode_octal_escapes((char *)subtitle.text, text);
@@ -1342,7 +1343,7 @@ void movie_mpeg_play_disp(void *context) {
         title.x = 167.0f;
         title.y = 38.0f;
         title.z = 90.0f;
-        title.flags = 10;
+        title.flags = SPRITE_CENTER;
         SprToBuf(&title);
         SelS_DispPolygonBG(NULL);
     }
@@ -1353,7 +1354,7 @@ void movie_mpeg_play_disp(void *context) {
         logo.x = 16.0f;
         logo.y = 464.0f;
         logo.z = 0.01f;
-        logo.flags = 13;
+        logo.flags = SPRITE_BOTTOM_LEFT;
         logo.alpha = sFade;
         sprite_set_image_rect(&logo, BMP_ADV_CHOSAKU, 0, 0, 250, 34);
         SprToBuf(&logo);
@@ -1364,7 +1365,7 @@ void movie_mpeg_play_disp(void *context) {
         logo.x = 616.0f;
         logo.y = 424.0f;
         logo.z = 2.0f;
-        logo.flags = 7;
+        logo.flags = SPRITE_TOP_RIGHT;
         logo.alpha = sFade;
         SprToBuf(&logo);
         logo.image = BMP_ADV_LOGO_GC_W_S;
@@ -1521,7 +1522,7 @@ void movie_mpeg_play_disp(void *context) {
     fade.z = 0.10001f;
     fade.scale_x = (sWidth * sScaleX) / 8.0f;
     fade.scale_y = ((480.0f * (sHeight * sScaleY)) / screenH) / 8.0f;
-    fade.flags = 5;
+    fade.flags = SPRITE_TOP_LEFT;
     fade.image = BMP_WHITE_MASK8X8;
     fade.color = (GXColor){0, 0, 0, 0};
     fade.alpha = 1.0f - sFade;

@@ -1,3 +1,5 @@
+#include "game/sprite_flags.h"
+#include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
 #include "game/flag_bit.h"
 #include "dol/av.h"
@@ -388,7 +390,7 @@ void emb_paste_draw_machine_emblems(void) {
         pkt.x = x + 25;
         pkt.y = 68.0f;
         pkt.z = 20.0f;
-        pkt.flags = 5;
+        pkt.flags = SPRITE_TOP_LEFT;
         sprite_set_image_rect(&pkt, BMP_GAR_DATA_WAKU_E, 0, 0, 144, 28);
         SprToBuf(&pkt);
     }
@@ -398,8 +400,8 @@ void emb_paste_draw_machine_emblems(void) {
         pkt.x = x + 169;
         pkt.y = 68.0f;
         pkt.z = 20.0f;
-        pkt.flags = 5;
-        pkt.flags = 0x80005;
+        pkt.flags = SPRITE_TOP_LEFT;
+        pkt.flags = SPRITE_FLIP_X | SPRITE_TOP_LEFT;
         sprite_set_image_rect(&pkt, BMP_GAR_DATA_WAKU_E, 0, 0, 144, 28);
         SprToBuf(&pkt);
     }
@@ -409,7 +411,7 @@ void emb_paste_draw_machine_emblems(void) {
         pkt.x = x + 25;
         pkt.y = 96.0f;
         pkt.z = 20.0f;
-        pkt.flags = 5;
+        pkt.flags = SPRITE_TOP_LEFT;
         sprite_set_image_rect(&pkt, BMP_GAR_DATA_WAKU_E, 0, 29, 144, 2);
         pkt.scale_y = 1.36f;
         SprToBuf(&pkt);
@@ -420,7 +422,7 @@ void emb_paste_draw_machine_emblems(void) {
         pkt.x = x + 169;
         pkt.y = 96.0f;
         pkt.z = 20.0f;
-        pkt.flags = 0x80005;
+        pkt.flags = SPRITE_FLIP_X | SPRITE_TOP_LEFT;
         sprite_set_image_rect(&pkt, BMP_GAR_DATA_WAKU_E, 0, 29, 144, 2);
         pkt.scale_y = 1.36f;
         SprToBuf(&pkt);
@@ -431,7 +433,7 @@ void emb_paste_draw_machine_emblems(void) {
         pkt.x = x + 25;
         pkt.y = 161.0f;
         pkt.z = 20.0f;
-        pkt.flags = 5;
+        pkt.flags = SPRITE_TOP_LEFT;
         sprite_set_image_rect(&pkt, BMP_GAR_DATA_WAKU_E, 0, 32, 144, 12);
         SprToBuf(&pkt);
     }
@@ -441,7 +443,7 @@ void emb_paste_draw_machine_emblems(void) {
         pkt.x = x + 169;
         pkt.y = 161.0f;
         pkt.z = 20.0f;
-        pkt.flags = 0x80005;
+        pkt.flags = SPRITE_FLIP_X | SPRITE_TOP_LEFT;
         sprite_set_image_rect(&pkt, BMP_GAR_DATA_WAKU_E, 0, 32, 144, 12);
         SprToBuf(&pkt);
     }
@@ -451,7 +453,7 @@ void emb_paste_draw_machine_emblems(void) {
         else pkt.x = i * 69 + 66;
         pkt.y = 129.0f;
         pkt.z = 15.0f;
-        pkt.flags = 10;
+        pkt.flags = SPRITE_CENTER;
         if (screen_is_wide()) {
             if (i) pkt.scale_x = fade / 10.0f;
             else pkt.scale_x = fade / 10.0f;
@@ -480,7 +482,7 @@ void emb_paste_draw_machine_emblems(void) {
         pkt.y = 86.0f;
         pkt.z = 10.0f;
         if (!(emb_paste_state.state & 0x40000000)) pkt.alpha = 0.5f;
-        pkt.flags = 5;
+        pkt.flags = SPRITE_TOP_LEFT;
         SprToBuf(&pkt);
     }
     if (right + x + bitmap_get_image_width(BMP_GAR_SELECTOR) >= 0) {
@@ -488,8 +490,8 @@ void emb_paste_draw_machine_emblems(void) {
         pkt.y = 86.0f;
         pkt.z = 10.0f;
         if (!(emb_paste_state.state & 0x40000000)) pkt.alpha = 0.5f;
-        pkt.flags = 5;
-        pkt.flags |= 0x80000;
+        pkt.flags = SPRITE_TOP_LEFT;
+        pkt.flags |= SPRITE_FLIP_X;
         SprToBuf(&pkt);
     }
     if (left + x + bitmap_get_image_width(BMP_GAR_SELECTOR) >= 0) {
@@ -497,7 +499,7 @@ void emb_paste_draw_machine_emblems(void) {
         pkt.y = 139.0f;
         pkt.z = 10.0f;
         if (!(emb_paste_state.state & 0x40000000)) pkt.alpha = 0.5f;
-        pkt.flags = 0x100005;
+        pkt.flags = SPRITE_FLIP_Y | SPRITE_TOP_LEFT;
         SprToBuf(&pkt);
     }
     if (right + x + bitmap_get_image_width(BMP_GAR_SELECTOR) >= 0) {
@@ -505,7 +507,7 @@ void emb_paste_draw_machine_emblems(void) {
         pkt.y = 139.0f;
         pkt.z = 10.0f;
         if (!(emb_paste_state.state & 0x40000000)) pkt.alpha = 0.5f;
-        pkt.flags |= 0x80000;
+        pkt.flags |= SPRITE_FLIP_X;
         SprToBuf(&pkt);
     }
     if (x + 38 + bitmap_get_image_width(BMP_GAR_EMB_DATA) >= 0) {
@@ -514,7 +516,7 @@ void emb_paste_draw_machine_emblems(void) {
         pkt.x = x + 38;
         pkt.y = 75.0f;
         pkt.z = 10.0f;
-        pkt.flags = 5;
+        pkt.flags = SPRITE_TOP_LEFT;
         SprToBuf(&pkt);
     }
 }
@@ -539,14 +541,14 @@ void emb_paste_draw_parts_list(s16 language) {
     pkt.x = x + 38;
     pkt.y = 185.0f;
     pkt.z = 15.0f;
-    pkt.flags = 5;
+    pkt.flags = SPRITE_TOP_LEFT;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
     pkt.image = BMP_COM_WAKU;
     pkt.x = x + 30;
     pkt.y = 180.0f;
     pkt.z = 20.0f;
-    pkt.flags = 5;
+    pkt.flags = SPRITE_TOP_LEFT;
     sprite_draw_nine_slice_margins(&pkt, 276.0f, 116.0f, 7.0f, 7.0f, 7.0f, 7.0f);
     pkt = sprite_default_packet;
     pkt.image = BMP_GAR_DATA_WAKU_2;
@@ -555,7 +557,7 @@ void emb_paste_draw_parts_list(s16 language) {
     pkt.z = 15.0f;
     sprite_set_image_rect(&pkt, BMP_COM_WAKU, 7, 22, 2, 2);
     pkt.scale_x = 11.4f;
-    pkt.flags = 5;
+    pkt.flags = SPRITE_TOP_LEFT;
     SprToBuf(&pkt);
     if (emb_paste_garage[emb_paste_state.garage_slot].entrant.part_count > 1) {
         if ((emb_paste_record.emblems[emb_paste_state.emblem_index].flags & 0x80000000) || (emb_paste_state.state & 0x18000000)) {
@@ -570,12 +572,12 @@ void emb_paste_draw_parts_list(s16 language) {
                 pkt.color.r = 40.0f + 40.0f * mathutil_sin((65536.0f * (game_frame_count % 60)) / 60.0f);
                 pkt.color.g = 80.0f + 80.0f * mathutil_sin((65536.0f * (game_frame_count % 60)) / 60.0f);
                 pkt.color.b = 80.0f + 80.0f * mathutil_sin((65536.0f * (game_frame_count % 60)) / 60.0f);
-                pkt.flags = 5;
+                pkt.flags = SPRITE_TOP_LEFT;
             } else {
                 pkt.color.r = 80;
                 pkt.color.g = 160;
                 pkt.color.b = 160;
-                pkt.flags = 5;
+                pkt.flags = SPRITE_TOP_LEFT;
             }
             sprite_draw_nine_slice(&pkt, 274.0f, 20.0f, 0.0f, 0.0f);
         }
@@ -584,7 +586,7 @@ void emb_paste_draw_parts_list(s16 language) {
     font_reset();
 #endif
     font_set_color((GXColor){255, 255, 0, 0});
-    font_set_align(0);
+    font_set_align(TEXT_LEFT);
     font_set_z(10.0f);
     if (emb_paste_garage[emb_paste_state.garage_slot].entrant.car >= 41) {
 #if VERSION == VERSION_JPN
@@ -631,7 +633,7 @@ void emb_paste_draw_parts_list(s16 language) {
         if (main_language != LANGUAGE_JAPANESE) {
             dy = -2;
             font_set_space_scale(0.5f);
-            font_enable_flags(0x80000000);
+            font_enable_flags(FONT_PROPORTIONAL);
             font_set_scale(7.0f / 12.0f, 7.0f / 12.0f);
         } else {
             dy = 0;
@@ -658,7 +660,7 @@ void emb_paste_draw_parts_list(s16 language) {
         if (main_language != LANGUAGE_JAPANESE) {
             dy = -2;
             font_set_space_scale(0.5f);
-            font_enable_flags(0x80000000);
+            font_enable_flags(FONT_PROPORTIONAL);
             font_set_scale(7.0f / 12.0f, 7.0f / 12.0f);
         } else {
             dy = 0;
@@ -700,15 +702,15 @@ static void emb_paste_draw_confirm(PasteState *state3_2) {
         packet2.x = 320.0f;
         packet2.y = 240.0f;
         packet2.z = 5.0f;
-        packet2.flags = 10;
+        packet2.flags = SPRITE_CENTER;
         sprite_draw_nine_slice_tiled(&packet2,7,7,(31.2f*clamp_fade(fade)),(6.1f*clamp_fade(fade)));
         if (state3_2->confirm_timer == 10) {
             font_set_scale(0.8f,0.8f);
-            font_set_align(9);
+            font_set_align(TEXT_CENTER | TEXT_MIDDLE);
             font_set_pos(320.0f,228.0f);
             font_printf("%s\n",emb_paste_get_state_text(main_language,0x20000000));
             font_set_pos(320.0f,252.0f);
-            font_set_align(9);
+            font_set_align(TEXT_CENTER | TEXT_MIDDLE);
             font_set_z(0.1f);
             choice = emb_paste_state.answer_yes;
             no_color = choice ? "/bcffffff/" : "/bcfff200/";
@@ -740,41 +742,41 @@ void emb_paste_draw_emblem_bank(void) {
     pkt.x = x + 24.0f;
     pkt.y = 302.0f;
     pkt.z = 70.0f;
-    pkt.flags = 5;
+    pkt.flags = SPRITE_TOP_LEFT;
     sprite_set_image_rect(&pkt, BMP_GAR_DATA_WAKU_E_2, 0, 0, 296, 28);
     SprToBuf(&pkt);
     pkt.x = x + 320.0f;
-    pkt.flags |= 0x80000;
+    pkt.flags |= SPRITE_FLIP_X;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
     pkt.image = BMP_GAR_DATA_WAKU_E_2;
     pkt.x = x + 24.0f;
     pkt.y = 330.0f;
     pkt.z = 70.0f;
-    pkt.flags = 5;
+    pkt.flags = SPRITE_TOP_LEFT;
     sprite_set_image_rect(&pkt, BMP_GAR_DATA_WAKU_E_2, 0, 28, 296, 8);
     pkt.scale_y = 1.27f;
     SprToBuf(&pkt);
     pkt.x = x + 320.0f;
-    pkt.flags |= 0x80000;
+    pkt.flags |= SPRITE_FLIP_X;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
     pkt.image = BMP_GAR_DATA_WAKU_E_2;
     pkt.x = x + 24.0f;
     pkt.y = 390.0f;
     pkt.z = 70.0f;
-    pkt.flags = 5;
+    pkt.flags = SPRITE_TOP_LEFT;
     sprite_set_image_rect(&pkt, BMP_GAR_DATA_WAKU_E_2, 0, 36, 296, 12);
     SprToBuf(&pkt);
     pkt.x = x + 320.0f;
-    pkt.flags |= 0x80000;
+    pkt.flags |= SPRITE_FLIP_X;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
     pkt.image = BMP_GAR_EMB_SELECT;
     pkt.x = x + 38;
     pkt.y = 308.0f;
     pkt.z = 60.0f;
-    pkt.flags = 5;
+    pkt.flags = SPRITE_TOP_LEFT;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
     pkt.image = BMP_GAR_SLOT_A;
@@ -783,7 +785,7 @@ void emb_paste_draw_emblem_bank(void) {
     pkt.z = 60.0f;
     if (emb_paste_state.bank == 0) pkt.alpha = 1.0f;
     else pkt.alpha = 0.5f;
-    pkt.flags = 5;
+    pkt.flags = SPRITE_TOP_LEFT;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
     pkt.image = BMP_GAR_SLOT_B;
@@ -792,7 +794,7 @@ void emb_paste_draw_emblem_bank(void) {
     pkt.z = 60.0f;
     if (emb_paste_state.bank == 1) pkt.alpha = 1.0f;
     else pkt.alpha = 0.5f;
-    pkt.flags = 5;
+    pkt.flags = SPRITE_TOP_LEFT;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
     pkt.image = BMP_GAR_SAMPLE;
@@ -801,7 +803,7 @@ void emb_paste_draw_emblem_bank(void) {
     pkt.z = 60.0f;
     if (emb_paste_state.bank == 2) pkt.alpha = 1.0f;
     else pkt.alpha = 0.5f;
-    pkt.flags = 5;
+    pkt.flags = SPRITE_TOP_LEFT;
     SprToBuf(&pkt);
     if (emb_paste_state.state & 0x8000000) {
         pkt = sprite_default_packet;
@@ -809,18 +811,18 @@ void emb_paste_draw_emblem_bank(void) {
         pkt.x = emb_paste_state.bank_column * 62 + 31 + x;
         pkt.y = 320.0f;
         pkt.z = 60.0f;
-        pkt.flags = 5;
+        pkt.flags = SPRITE_TOP_LEFT;
         SprToBuf(&pkt);
         pkt.x = emb_paste_state.bank_column * 62 + 80 + x;
-        pkt.flags |= 0x80000;
+        pkt.flags |= SPRITE_FLIP_X;
         SprToBuf(&pkt);
         pkt.x = emb_paste_state.bank_column * 62 + 31 + x;
         pkt.y = 368.0f;
         pkt.z = 60.0f;
-        pkt.flags = 0x100005;
+        pkt.flags = SPRITE_FLIP_Y | SPRITE_TOP_LEFT;
         SprToBuf(&pkt);
         pkt.x = emb_paste_state.bank_column * 62 + 80 + x;
-        pkt.flags |= 0x80000;
+        pkt.flags |= SPRITE_FLIP_X;
         SprToBuf(&pkt);
     }
     pkt = sprite_default_packet;
@@ -828,7 +830,7 @@ void emb_paste_draw_emblem_bank(void) {
     pkt.x = x + 30;
     pkt.y = 360.0f;
     pkt.z = 30.0f;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     if (emb_paste_state.bank_scroll) {
         f32 swell = 0.4f * mathutil_sin(32768.0f * (emb_paste_state.left_arrow_timer / 10.0f));
 
@@ -845,7 +847,7 @@ void emb_paste_draw_emblem_bank(void) {
         pkt.scale_y = pkt.scale_x;
         pkt.alpha = 1.0f - swell;
         pkt.x = x + 610;
-        pkt.flags |= 0x80000;
+        pkt.flags |= SPRITE_FLIP_X;
         SprToBuf(&pkt);
         if (emb_paste_state.right_arrow_timer < 10) emb_paste_state.right_arrow_timer++;
     }
@@ -855,7 +857,7 @@ void emb_paste_draw_emblem_bank(void) {
         pkt.x = column * 62 + 72 + x;
         pkt.y = 360.0f;
         pkt.z = 30.0f;
-        pkt.flags = 10;
+        pkt.flags = SPRITE_CENTER;
         if (screen_is_wide()) {
             pkt.scale_x = 0.90625f * CLAMP_LOW_FIRST(fade - column, 0, 15) / CLAMP_LOW_FIRST(15 - column, 0, 15);
         } else {
@@ -882,7 +884,7 @@ void emb_paste_draw_machine(PasteCam *cam) {
         }
     } else {
         mem_util_set(&work, 0, sizeof(Car));
-        work.flags |= 0x4000000;
+        work.flags |= CAR_FLAG_CUSTOM;
         work.parts = emb_paste_part_models;
         work.emblem_models = emb_paste_emblem_models;
         work.lod = CARLOD_HI;
@@ -966,7 +968,7 @@ void emblem_paste_disp(void *context) {
 #endif
         packet1 = sprite_default_packet;
         packet1.image = BMP_GAR_TOP;
-        packet1.flags = 5;
+        packet1.flags = SPRITE_TOP_LEFT;
         packet1.x = 95.0f;
         packet1.y = 17.0f;
         packet1.z = 10.0f;
@@ -1039,7 +1041,7 @@ void emb_paste_draw_help(void) {
     packet.x = x + 82;
     packet.y = 354.0f;
     packet.z = 30.0f;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     sprite_draw_nine_slice_tiled(&packet, 7, 0, 104, 104);
     if (emb_paste_state.bank < 3) {
         packet = sprite_default_packet;
@@ -1049,7 +1051,7 @@ void emb_paste_draw_help(void) {
         packet.x = x + 38;
         packet.y = 310.0f;
         packet.z = 20.0f;
-        packet.flags = 5;
+        packet.flags = SPRITE_TOP_LEFT;
         SprToBuf(&packet);
     }
     if (emb_paste_state.state & 0x03000000) {
@@ -1057,7 +1059,7 @@ void emb_paste_draw_help(void) {
         packet.x = x + 82;
         packet.y = 360.0f;
         packet.z = 20.0f;
-        packet.flags = 10;
+        packet.flags = SPRITE_CENTER;
         packet.scale_x = 0.90625f;
         packet.scale_y = 0.9375f;
         sprite_add_pixels(&packet, 5, 64, 64, emb_paste_work_record.emblems[emb_paste_state.emblem_index].image);
@@ -1067,7 +1069,7 @@ void emb_paste_draw_help(void) {
     packet.x = x + 375;
     packet.y = 365.0f;
     packet.z = 30.0f;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     sprite_draw_nine_slice_tiled(&packet, 7, 7, 468, 74);
     packet = sprite_default_packet;
     packet.image = BMP_COM_WAKU;
@@ -1076,13 +1078,13 @@ void emb_paste_draw_help(void) {
     packet.z = 20.0f;
     sprite_set_image_rect(&packet, BMP_COM_WAKU, 7, 22, 2, 2);
     packet.scale_x = 19.2999f;
-    packet.flags = 5;
+    packet.flags = SPRITE_TOP_LEFT;
     SprToBuf(&packet);
     if (main_language == LANGUAGE_JAPANESE) {
         font_set_furigana_markup(1);
         font_set_z(0.01f);
-        font_set_align(8);
-        font_enable_flags(0x80000000);
+        font_set_align(TEXT_LEFT | TEXT_MIDDLE);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_space_scale(0.5f);
         font_set_scale(0.75f, 0.75f);
         font_set_pos(x + 178, 351.0f);
@@ -1149,8 +1151,8 @@ void emb_paste_draw_help(void) {
         }
 #endif
         font_set_z(0.01f);
-        font_set_align(8);
-        font_enable_flags(0x80000000);
+        font_set_align(TEXT_LEFT | TEXT_MIDDLE);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_space_scale(VERSION_SELECT(0.5f, 0.25f, 0.5f));
         font_set_scale(VERSION_SELECT(0.6f, 0.55f, 0.6f), VERSION_SELECT(0.6f, 0.55f, 0.6f));
         font_set_pos(VERSION_SELECT(x + 163, rotate_x + x, x + 163), 348.0f);
@@ -2257,7 +2259,7 @@ void emb_paste_get_part_bounds(Car *self, u8 index, Vec3 *lo, Vec3 *hi) {
     PasteBounds *bounds;
     u8 kind;
 
-    if (self->flags & 0x04000000) {
+    if (self->flags & CAR_FLAG_CUSTOM) {
         bounds = emb_paste_part_bounds;
         bounds += (u8)self->parts[index].index;
         *lo = bounds->lo;

@@ -58,4 +58,12 @@
 #define SURFACE_MINE 0x40000000
 #define SURFACE_ICE 0x80000000
 
+/* Car.flags, and CarLoadEntry.flags, whose highest four bits are the players' ports (0x80000000 >> port) */
+#define CAR_FLAG_NO_FLASH 0x40000     /* drawn without the added flash color */
+#define CAR_FLAG_COMMON_FILES 0x100000 /* uses the files of car_get_common_file_name */
+#define CAR_FLAG_DESTROYED 0x200000   /* drawn as the wreck model */
+#define CAR_FLAG_LOADED 0x400000
+#define CAR_FLAG_GONE 0x1000000       /* the wreck has disappeared */
+#define CAR_FLAG_CUSTOM 0x4000000     /* built from three parts */
+
 #endif

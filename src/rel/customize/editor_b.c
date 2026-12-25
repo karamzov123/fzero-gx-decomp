@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/flag_bit.h"
 #include "dol/mathutil_angle.h"
@@ -234,7 +235,7 @@ void color_picker_draw(s16 time) {
     pkt.x = 456.0f;
     pkt.y = 86.0f;
     pkt.z = 75.0f;
-    pkt.flags = 5;
+    pkt.flags = SPRITE_TOP_LEFT;
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
@@ -247,7 +248,7 @@ void color_picker_draw(s16 time) {
     pkt.color.b = 0;
     pkt.color.a = 255;
     pkt.alpha = CLAMP_LOW_FIRST(color_picker.slider_fade / 10.0f, 0.0f, 1.0f);
-    pkt.flags = 5;
+    pkt.flags = SPRITE_TOP_LEFT;
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
@@ -260,7 +261,7 @@ void color_picker_draw(s16 time) {
     pkt.color.b = 0;
     pkt.color.a = 255;
     pkt.alpha = CLAMP_LOW_FIRST(1.0f - color_picker.slider_fade / 10.0f, 0.0f, 1.0f);
-    pkt.flags = 5;
+    pkt.flags = SPRITE_TOP_LEFT;
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
@@ -279,10 +280,10 @@ void color_picker_draw(s16 time) {
         pkt.color.b = color_picker.prev.b * (1.0f - color_picker.color_blend) + color_picker.custom_color[2] * color_picker.color_blend;
         pkt.color.a = 255;
     }
-    pkt.flags = 5;
+    pkt.flags = SPRITE_TOP_LEFT;
     SprToBuf(&pkt);
     pkt.x = 587.0f;
-    pkt.flags |= 0x80000;
+    pkt.flags |= SPRITE_FLIP_X;
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
@@ -294,10 +295,10 @@ void color_picker_draw(s16 time) {
     pkt.color.g = color_picker.custom_color[1];
     pkt.color.b = color_picker.custom_color[2];
     pkt.color.a = 255;
-    pkt.flags = 5;
+    pkt.flags = SPRITE_TOP_LEFT;
     SprToBuf(&pkt);
     pkt.x = 585.0f;
-    pkt.flags |= 0x80000;
+    pkt.flags |= SPRITE_FLIP_X;
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
@@ -306,7 +307,7 @@ void color_picker_draw(s16 time) {
         pkt.x = color_picker.custom_color[i] * 124 / 255 + 479;
         pkt.y = i * 40 + 203;
         pkt.z = 50.0f;
-        pkt.flags = 5;
+        pkt.flags = SPRITE_TOP_LEFT;
         SprToBuf(&pkt);
     }
 
@@ -317,7 +318,7 @@ void color_picker_draw(s16 time) {
         pkt.y = (color_picker.cursor / 4) * 24 + 297;
         pkt.z = 40.0f;
         pkt.alpha = 1.0f - mathutil_sin(65535.0f * (game_frame_count % 60) / 120.0f) / 2.0f;
-        pkt.flags = 5;
+        pkt.flags = SPRITE_TOP_LEFT;
         SprToBuf(&pkt);
     }
 
@@ -328,11 +329,11 @@ void color_picker_draw(s16 time) {
         pkt.y = color_picker.cursor * 40 + 186;
         pkt.z = 40.0f;
         pkt.alpha = 1.0f - mathutil_sin(65535.0f * (game_frame_count % 60) / 120.0f) / 2.0f;
-        pkt.flags = 5;
+        pkt.flags = SPRITE_TOP_LEFT;
         SprToBuf(&pkt);
         pkt.x = 544.0f;
         pkt.y = color_picker.cursor * 40 + 186;
-        pkt.flags |= 0x80000;
+        pkt.flags |= SPRITE_FLIP_X;
         SprToBuf(&pkt);
     }
 
@@ -345,7 +346,7 @@ void color_picker_draw(s16 time) {
             pkt.z = 40.0f;
             pkt.scale_x = 3.0f;
             pkt.scale_y = 1.5f;
-            pkt.flags = 5;
+            pkt.flags = SPRITE_TOP_LEFT;
             pkt.color = color_picker_palette[i * 4 + j];
             SprToBuf(&pkt);
         }
@@ -354,16 +355,16 @@ void color_picker_draw(s16 time) {
     font_reset();
     font_set_z(30.0f);
     font_set_pos(484.0f, 174.0f);
-    font_set_align(0);
+    font_set_align(TEXT_LEFT);
     font_set_scale(0.5f, 0.5f);
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_printf("R%3u", color_picker.custom_color[0]);
     font_reset();
     font_set_z(30.0f);
     font_set_pos(484.0f, 215.0f);
     font_set_scale(0.5f, 0.5f);
-    font_set_align(0);
-    font_enable_flags(0x80000000);
+    font_set_align(TEXT_LEFT);
+    font_enable_flags(FONT_PROPORTIONAL);
 #if VERSION == VERSION_PAL
     font_printf("%c%3u", green_label(), color_picker.custom_color[1]);
 #else
@@ -372,8 +373,8 @@ void color_picker_draw(s16 time) {
     font_reset();
     font_set_z(30.0f);
     font_set_pos(484.0f, 255.0f);
-    font_enable_flags(0x80000000);
-    font_set_align(0);
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_align(TEXT_LEFT);
     font_set_scale(0.5f, 0.5f);
 #if VERSION == VERSION_PAL
     font_printf("%c%3u", blue_label(), color_picker.custom_color[2]);
@@ -385,7 +386,7 @@ void color_picker_draw(s16 time) {
     pkt.z = 30.0f;
     pkt.scale_x = 0.5f;
     pkt.scale_y = 1.5f;
-    pkt.flags = 5;
+    pkt.flags = SPRITE_TOP_LEFT;
     for (channel = 0; channel < 3; channel++) {
         pkt.y = channel * 40 + 191;
         for (step = 0; step < 31; step++) {
@@ -416,6 +417,6 @@ void color_picker_draw(s16 time) {
     pkt.x = 594.0f;
     pkt.y = 92.0f;
     pkt.z = 30.0f;
-    pkt.flags = 5;
+    pkt.flags = SPRITE_TOP_LEFT;
     SprToBuf(&pkt);
 }

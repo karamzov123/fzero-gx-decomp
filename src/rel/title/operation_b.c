@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/race_mode.h"
 #include "game/course_id.h"
@@ -121,9 +122,9 @@ void title_ranking_screen_update(void) {
         alpha = t;
         alpha *= alpha;
         font_reset();
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_space_scale(0.5f);
-        font_set_align(9);
+        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
         font_set_pos(x, 240.0f);
         font_set_z(0.0f);
         if (main_language == LANGUAGE_JAPANESE) {

@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
 #include "game/course_id.h"
@@ -1186,8 +1187,8 @@ void live_camera_draw_bgm_select(f32 alpha) {
     font_set_scale(0.6f, 0.6f);
     font_set_alpha(alpha);
     font_set_space_scale(0.5f);
-    font_set_align(9);
-    font_enable_flags((1U << 31) | (1U << 30));
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
+    font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
     for (i = 0; i < 5; i++) {
         font_set_pos(live_camera_bgm_scroll_x + (320.0f + live_camera_bgm_title_spacing * (i - 2)), 62.0f);
         font_print(text[i]);
@@ -1217,9 +1218,9 @@ void live_camera_draw_bgm_select(f32 alpha) {
         packet.scale_y *= 32 / bitmap_get_image_height(packet.image);
         packet.alpha = alpha;
         packet.z = 1.0f;
-        packet.flags = 0x8000B;
+        packet.flags = SPRITE_FLIP_X | SPRITE_RIGHT;
         SprToBuf(&packet);
-        packet.flags = 9;
+        packet.flags = SPRITE_LEFT;
         packet.x = 320.0f + live_camera_bgm_title_spacing / 2.0f;
         SprToBuf(&packet);
     } else {
@@ -1234,9 +1235,9 @@ void live_camera_draw_bgm_select(f32 alpha) {
         packet.scale_y *= 32 / bitmap_get_image_height(packet.image);
         packet.alpha = alpha;
         packet.z = 1.0f;
-        packet.flags = 0x8000B;
+        packet.flags = SPRITE_FLIP_X | SPRITE_RIGHT;
         SprToBuf(&packet);
-        packet.flags = 9;
+        packet.flags = SPRITE_LEFT;
         packet.x = 320.0f + live_camera_bgm_title_spacing / 2.0f;
         SprToBuf(&packet);
     }
@@ -1245,7 +1246,7 @@ void live_camera_draw_bgm_select(f32 alpha) {
     packet.x = 320.0f;
     packet.y = 62.0f;
     packet.z = 3.0f;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     packet.alpha = alpha;
     sprite_draw_nine_slice_margins(&packet, screen_is_wide() ? 940.0f : 650.0f, 36.0f, 0.0f, 0.0f, 3.0f, 3.0f);
 }
@@ -1474,10 +1475,10 @@ void live_camera_draw_hud(LiveCamera *hud) {
         alpha = live_camera_hud_alpha[0];
         font_reset();
 #if VERSION != VERSION_PAL
-        font_set_type(6);
+        font_set_type(FONT_ASC_18x18_TIME);
 #endif
-        font_enable_flags(0xC0 << 24);  /* colour/flag word, not an address */
-        font_set_align(9);
+        font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);  /* colour/flag word, not an address */
+        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
         font_set_space_scale(0.5f);
         font_set_pos(320.0f, 32.0f);
         font_set_alpha(alpha);
@@ -1530,9 +1531,9 @@ void live_camera_draw_hud(LiveCamera *hud) {
         value = car_get_speed(hud->car_index);
         font_reset();
         if (mode_current == MD_REPLAY) {
-            font_set_type(0x2B);
+            font_set_type(FONT_REP_SPEED_NUM);
         } else {
-            font_set_type(0xF);
+            font_set_type(FONT_RAC_SPEED_NUM);
         }
         sprite_save_wide_anchor();
         sprite_set_wide_anchor(0x220);

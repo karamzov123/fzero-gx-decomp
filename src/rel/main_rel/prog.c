@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "rel/main_rel/frustum_api.h"
 #include "dolphin/os/OSRtc.h"
 #include "dolphin/gx/GXInternal.h"
@@ -185,13 +186,13 @@ void prog_draw_question(void) {
     GXColor color;
 
     font_reset();
-    font_set_type(42);
-    font_enable_flags(0x80000000);
+    font_set_type(FONT_ASC_24x24);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(0);
     color = (GXColor){0xFF, 0xFF, 0xFF, 0x00};
     font_set_color(color);
     font_set_z(0.1f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     switch (prog_question->state) {
     case 0:
         font_set_pos(320.0f, 184.0f);
@@ -346,8 +347,8 @@ void prog_draw_question(void) {
     GXColor color;
 
     font_reset();
-    font_set_type(42);
-    font_enable_flags(0x80000000);
+    font_set_type(FONT_ASC_24x24);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(0);
     color = (GXColor){0xFF, 0xFF, 0xFF, 0x00};
     font_set_color(color);
@@ -355,7 +356,7 @@ void prog_draw_question(void) {
     font_set_space_scale(0.5f);
 #endif
     font_set_z(0.1f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     switch (prog_question->state) {
     case 0:
     case 5:
@@ -784,10 +785,10 @@ s16 tv_mode_update_question(void) {
     GXColor color;
 
     font_reset();
-    font_set_type(42);
-    font_enable_flags(0x80000000);
+    font_set_type(FONT_ASC_24x24);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(0);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     color = (GXColor){0xFF, 0xFF, 0xFF, 0x00};
     font_set_color(color);
     font_set_z(0.1f);

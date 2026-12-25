@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "font.h"
@@ -13,7 +14,7 @@
 extern void debug_print_set_font_color(u32 color_code);
 
 /* .data 0x35990..0x359D8 (string literals from debug_print_puts follow at 0x359A0..0x359D8) */
-u32 debug_print_font_types[3] = { 3, 3, 0 };
+u32 debug_print_font_types[3] = { FONT_ASC_12x12, FONT_ASC_12x12, FONT_ADVAC_CREDIT_NUM };
 s32 debug_print_enabled = 1;
 
 /* .bss 0x6F648..0x71670 (emitted in natural first-access order) */

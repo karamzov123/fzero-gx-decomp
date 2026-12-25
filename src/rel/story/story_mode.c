@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/hud_flag.h"
 #include "game/image_id.h"
 #include "game/course_id.h"
@@ -5476,7 +5477,7 @@ void story_mode_disp_chapter_select(void) {
     pkt1.x = 167.0f;
     pkt1.y = 38.0f;
     pkt1.z = 90.0f;
-    pkt1.flags = 10;
+    pkt1.flags = SPRITE_CENTER;
     SprToBuf(&pkt1);
     SelS_DispPolygonBG(NULL);
     {
@@ -5510,7 +5511,7 @@ void story_mode_disp_chapter_select(void) {
         pkt2.scale_x *= 640.0f / bitmap_get_image_width(BMP_WHITE_MASK8X8);
         pkt2.scale_y *= 480.0f / bitmap_get_image_height(pkt2.image);
         pkt2.z = 220.0f;
-        pkt2.flags = 10;
+        pkt2.flags = SPRITE_CENTER;
         pkt2.color = black;
         pkt2.alpha = 0.3f;
         sprite_draw_now(&pkt2);
@@ -5546,9 +5547,9 @@ void story_mode_disp_chapter_select(void) {
     }
     font_reset();
     font_set_style(2);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
 #if VERSION != VERSION_JPN
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
 #endif
     font_set_vertex_callback(sprite_outline_callback);
     font_set_vertex_callback_param(8.0f);
@@ -5576,9 +5577,9 @@ void story_mode_disp_chapter_select(void) {
         font_reset();
         font_set_style(2);
 #if VERSION == VERSION_PAL
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
 #endif
-        font_set_align(1);
+        font_set_align(TEXT_CENTER);
         font_set_vertex_callback(sprite_outline_callback);
         font_set_vertex_callback_param(2.0f);
         font_set_scale(0.75f, 0.75f);
@@ -5595,7 +5596,7 @@ void story_mode_disp_chapter_select(void) {
         pkt3.image = BMP_STO_ARROW_02;
         pkt3.x = 40.0f;
         pkt3.y = 200.0f;
-        pkt3.flags = 10;
+        pkt3.flags = SPRITE_CENTER;
         pkt3.scale_x = pkt3.scale_y = 1.0f + 0.5f * story_mode_select_arrow_timers[0] / 15.0f;
         SprToBuf(&pkt3);
     }
@@ -5604,7 +5605,7 @@ void story_mode_disp_chapter_select(void) {
         pkt4.image = BMP_STO_ARROW_02;
         pkt4.x = 600.0f;
         pkt4.y = 200.0f;
-        pkt4.flags = 10;
+        pkt4.flags = SPRITE_CENTER;
         pkt4.rotation_z = -32768;
         pkt4.scale_x = pkt4.scale_y = 1.0f + 0.5f * story_mode_select_arrow_timers[1] / 15.0f;
         SprToBuf(&pkt4);
@@ -5617,7 +5618,7 @@ void story_mode_disp_chapter_select(void) {
         pkt5.image = BMP_STO_WINDOW;
         pkt5.x = 320.0f;
         pkt5.y = 356.0f;
-        pkt5.flags = 10;
+        pkt5.flags = SPRITE_CENTER;
         if (story_mode_window_open <= 100) {
             pkt5.scale_x = 80.0f * story_mode_window_open / 100.0f;
             pkt5.scale_y = 0.5f;
@@ -5641,8 +5642,8 @@ void story_mode_disp_chapter_select(void) {
                 font_reset();
                 font_enable_shadow();
                 font_set_style(2);
-                font_enable_flags(0x80000000);
-                font_set_align(1);
+                font_enable_flags(FONT_PROPORTIONAL);
+                font_set_align(TEXT_CENTER);
                 font_set_scale(VERSION_SELECT(0.75f, 0.75f, 0.8333333f), 0.8333333f);
                 font_set_spacing(0.0f, 16.0f);
                 font_set_pos(320.0f, VERSION_SELECT(328.0f, 328.0f, 332.0f));
@@ -5666,7 +5667,7 @@ void story_mode_disp_chapter_select(void) {
                 pkt5.x = xs[has_very_hard][story_mode_progress->difficulty];
                 pkt5.y = 345.0f;
                 pkt5.z -= 0.003f;
-                pkt5.flags = 10;
+                pkt5.flags = SPRITE_CENTER;
                 pkt5.alpha = 0.5f;
                 pkt5.image = BMP_STO_WAKU_LIGHT;
                 pkt5.color.r = 40.0f + 40.0f * mathutil_sin((16384.0f + 65536.0f * (story_mode_frame_count % 60) / 60.0f));
@@ -5675,15 +5676,15 @@ void story_mode_disp_chapter_select(void) {
                 sprite_draw_nine_slice_tiled(&pkt5, 7, 7, 128, 24);
                 if (chapter > 0) {
                     font_reset();
-                    font_set_type(5);
-                    font_enable_flags(0x80000000);
-                    font_set_align(2);
+                    font_set_type(FONT_ASC_18x18);
+                    font_enable_flags(FONT_PROPORTIONAL);
+                    font_set_align(TEXT_RIGHT);
                     font_set_pos(320.0f, 365.0f);
                     font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
                     font_set_space_scale(0.5f);
                     font_printf("BEST TIME");
                     font_reset();
-                    font_set_type(5);
+                    font_set_type(FONT_ASC_18x18);
                     font_set_pos(320.0f, 365.0f);
                     if (game_progress_is_chapter_cleared(story_mode_progress->difficulty, chapter)) {
                         if (game_progress.story[story_mode_progress->difficulty].times[chapter].min != 0 ||
@@ -5718,7 +5719,7 @@ void story_mode_disp_difficulty_button(u32 image, const char *text, u8 active, f
     pkt.y = y;
     pkt.z -= 0.002f;
     pkt.alpha = alpha;
-    pkt.flags = 11;
+    pkt.flags = SPRITE_RIGHT;
     SprToBuf(&pkt);
     pkt.rotation_z = -32768;
     SprToBuf(&pkt);
@@ -5728,18 +5729,18 @@ void story_mode_disp_difficulty_button(u32 image, const char *text, u8 active, f
     pkt.y = y;
     pkt.z -= 0.004f;
     pkt.alpha = alpha;
-    pkt.flags = 15;
+    pkt.flags = SPRITE_BOTTOM_RIGHT;
     SprToBuf(&pkt);
-    pkt.flags = 0x100007;
+    pkt.flags = SPRITE_FLIP_Y | SPRITE_TOP_RIGHT;
     SprToBuf(&pkt);
     pkt.rotation_z = -32768;
-    pkt.flags = 15;
+    pkt.flags = SPRITE_BOTTOM_RIGHT;
     SprToBuf(&pkt);
-    pkt.flags = 0x100007;
+    pkt.flags = SPRITE_FLIP_Y | SPRITE_TOP_RIGHT;
     SprToBuf(&pkt);
     font_reset();
     font_set_style(2);
-    font_set_align(1);
+    font_set_align(TEXT_CENTER);
     font_set_alpha(alpha);
     font_set_spacing(-1.0f, 0.0f);
     font_set_scale(0.5f, 0.5833333f);
@@ -5768,7 +5769,7 @@ void story_mode_disp_mission(void) {
     pkt.image = BMP_STO_WINDOW;
     pkt.x = 320.0f;
     pkt.y = y;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     if (story_mode_window_open <= 100) {
         pkt.scale_x = 80.0f * story_mode_window_open / 100.0f;
         pkt.scale_y = 0.5f;
@@ -5785,7 +5786,7 @@ void story_mode_disp_mission(void) {
     pkt.x = 320.0f;
     pkt.y = top;
     pkt.z -= 0.01f;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     sprite_draw_nine_slice_tiled(&pkt, 7, 7, 474, 90);
     pkt = sprite_default_packet;
     pkt.image = BMP_STO_WAKU_LIGHT;
@@ -5799,7 +5800,7 @@ void story_mode_disp_mission(void) {
     wave = mathutil_sin((65536.0f * (((s32)game_frame_count) % 15) / 15.0f));
     pkt.color.g = 80.0f + 80.0f * wave;
     wave = mathutil_sin((65536.0f * (((s32)game_frame_count) % 15) / 15.0f));
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     pkt.color.b = 80.0f + 80.0f * wave;
     sprite_draw_nine_slice_tiled(&pkt, 7, 7, 474, 90);
     pkt = sprite_default_packet;
@@ -5808,14 +5809,14 @@ void story_mode_disp_mission(void) {
     pkt.y = top;
     pkt.z -= 0.04f;
     pkt.scale_y = 1.1621622f;
-    pkt.flags = 15;
+    pkt.flags = SPRITE_BOTTOM_RIGHT;
     SprToBuf(&pkt);
-    pkt.flags = 0x100007;
+    pkt.flags = SPRITE_FLIP_Y | SPRITE_TOP_RIGHT;
     SprToBuf(&pkt);
     pkt.rotation_z = -32768;
-    pkt.flags = 15;
+    pkt.flags = SPRITE_BOTTOM_RIGHT;
     SprToBuf(&pkt);
-    pkt.flags = 0x100007;
+    pkt.flags = SPRITE_FLIP_Y | SPRITE_TOP_RIGHT;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
     pkt.image = BMP_STO_MISSION;
@@ -5834,9 +5835,9 @@ void story_mode_disp_mission(void) {
     font_enable_shadow();
     font_set_style(2);
     font_set_z(0.0001f);
-    font_set_align(1);
+    font_set_align(TEXT_CENTER);
 #if VERSION != VERSION_JPN
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
 #endif
     font_set_scale(0.8333333f, 0.8333333f);
     font_set_spacing(0.0f, 12.0f);
@@ -5875,7 +5876,7 @@ void disp_pause_menu(void *context) {
     pkt.x = 320.0f;
     pkt.y = 200.0f;
     pkt.z = 1e-6f;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     pkt.image = BMP_COM_WINDOW;
     pkt.alpha = t;
     n = 3.0f * (45.0f * t);
@@ -5909,12 +5910,12 @@ void disp_pause_menu(void *context) {
     font_reset();
     font_enable_shadow();
     font_set_z(9e-7f);
-    font_set_align(1);
+    font_set_align(TEXT_CENTER);
     font_set_space_scale(0.4f);
     font_set_spacing(0.0f, 16.0f);
     font_set_style(2);
-    font_enable_flags(0x80000000);
-    font_set_type(42);
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_type(FONT_ASC_24x24);
     font_set_scale(0.8f, 0.8f * t);
     font_set_alpha(t);
 #if VERSION == VERSION_PAL
@@ -5949,7 +5950,7 @@ void disp_pause_menu(void *context) {
         pkt.z = 9e-7f;
         pkt.scale_y = t;
         pkt.alpha = t;
-        pkt.flags = 11;
+        pkt.flags = SPRITE_RIGHT;
         SprToBuf(&pkt);
         pkt.rotation_z = -32768;
         SprToBuf(&pkt);
@@ -5960,18 +5961,18 @@ void disp_pause_menu(void *context) {
         pkt.z = 8e-7f;
         pkt.scale_y = t;
         pkt.alpha = t;
-        pkt.flags = 15;
+        pkt.flags = SPRITE_BOTTOM_RIGHT;
         SprToBuf(&pkt);
-        pkt.flags = 0x100007;
+        pkt.flags = SPRITE_FLIP_Y | SPRITE_TOP_RIGHT;
         SprToBuf(&pkt);
         pkt.rotation_z = -32768;
-        pkt.flags = 15;
+        pkt.flags = SPRITE_BOTTOM_RIGHT;
         SprToBuf(&pkt);
-        pkt.flags = 0x100007;
+        pkt.flags = SPRITE_FLIP_Y | SPRITE_TOP_RIGHT;
         SprToBuf(&pkt);
         font_reset();
         font_set_style(2);
-        font_set_align(1);
+        font_set_align(TEXT_CENTER);
         font_set_alpha(t);
         font_set_spacing(-1.0f, 0.0f);
         font_set_scale(0.5f, 0.5833333f * t);

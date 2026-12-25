@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
 #include "game/replay_event_names.h"
@@ -1403,7 +1404,7 @@ void ghost_update_select_menu(void)
             arrow.image = BMP_SEL_ARROW;
             arrow.x = 524.0f;
             arrow.y = 84.0f;
-            arrow.flags = 10;
+            arrow.flags = SPRITE_CENTER;
             arrow.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
             arrow.rotation_z = 0x4000;
             arrow.scale_x *= 0.4000000059604645 + 0.20000000298023224 * PPC_FABS(mathutil_sin((game_frame_count << 9)));
@@ -1416,7 +1417,7 @@ void ghost_update_select_menu(void)
             arrow.image = BMP_SEL_ARROW;
             arrow.x = 524.0f;
             arrow.y = 336.0f;
-            arrow.flags = 10;
+            arrow.flags = SPRITE_CENTER;
             arrow.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
             arrow.rotation_z = -0x4000;
             arrow.scale_x *= 0.4000000059604645 + 0.20000000298023224 * PPC_FABS(mathutil_sin((game_frame_count << 9)));
@@ -1444,7 +1445,7 @@ void ghost_update_select_menu(void)
     font_set_z(0.0201f);
 #if VERSION != VERSION_JPN
     if (main_language != LANGUAGE_JAPANESE) {
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_space_scale(0.5f);
         font_set_spacing(0.0f, 0.0f);
     }
@@ -1477,7 +1478,7 @@ void ghost_update_select_menu(void)
                     if (ghost_is_staff_ghost_beaten(race_select.course)) {
                         badge = sprite_default_packet;
                         badge.image = BMP_SELGF_LEVEL;
-                        badge.flags = 10;
+                        badge.flags = SPRITE_CENTER;
                         badge.u0 = 0.5f;
                         badge.u1 = 0.75f;
                         badge.x = VERSION_SELECT(527.0f, 485.0f, 527.0f);
@@ -2042,9 +2043,9 @@ void ghost_disp_race(void) {
         if (ghost_count != 0) {
             font_reset();
             font_enable_shadow();
-            font_set_align(2);
-            font_set_type(10);
-            font_enable_flags(0x80000000);
+            font_set_align(TEXT_RIGHT);
+            font_set_type(FONT_RAC_ASC_TIME_NUM);
+            font_enable_flags(FONT_PROPORTIONAL);
             if (ghost_ms_after_goal != 0) {
                 if (ghost_time_diff > 0) {
                     GXColor color = {0xBF, 0x40, 0x40, 0x00};
@@ -2078,7 +2079,7 @@ void ghost_disp_race(void) {
         if (ghost_lap_time_diff_timer % 20 > 7) {
             font_reset();
             font_enable_shadow();
-            font_set_align(9);
+            font_set_align(TEXT_CENTER | TEXT_MIDDLE);
             if (ghost_lap_time_diff_timer > 165) {
                 alpha = (180 - ghost_lap_time_diff_timer) / 15.0f;
             } else if (ghost_lap_time_diff_timer < 15) {
@@ -2086,8 +2087,8 @@ void ghost_disp_race(void) {
             } else {
                 alpha = 1.0f;
             }
-            font_set_type(10);
-            font_enable_flags(0x80000000);
+            font_set_type(FONT_RAC_ASC_TIME_NUM);
+            font_enable_flags(FONT_PROPORTIONAL);
             if (ghost_lap_time_diff > 0) {
                 GXColor color = {0xFF, 0x80, 0x80, 0x00};
                 font_set_color(color);
@@ -2676,7 +2677,7 @@ void ghost_disp_save_error(void) {
     font_reset();
     font_enable_shadow();
     font_set_pos(320.0f, 240.0f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
 
     if (ghost_save_error_cause) {
         font_printf("\x82\xc7\x82\xbf\x82\xe7\x82\xcc\x83X\x83\x8d\x83""b\x83g\x82\xc9\x82\xe0\n\x83\x81\x83\x82\x83\x8a\x81[\x83J\x81[\x83h\x82\xaa\x82\xcd\x82\xa2\x82\xc1\x82\xc4\x82\xdc\x82\xb9\x82\xf1\nA\x83{\x83^\x83\x93\x82\xf0\x82\xa8\x82\xb5\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2");

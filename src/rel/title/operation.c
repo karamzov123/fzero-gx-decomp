@@ -1,5 +1,6 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "game/sprite_flags.h"
 #include "game/hud_flag.h"
 #include "game/image_id.h"
 #include "game/race_mode.h"
@@ -717,9 +718,9 @@ static inline f32 operation_calc_slide(s32 *x) {
 /* Starts the outlined caption of a page; Japanese text is drawn at full size. */
 static inline void operation_begin_caption(s32 x, f32 y, f32 alpha) {
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_space_scale(0.5f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos(x, y);
     font_set_z(0.09f);
     if (main_language == LANGUAGE_JAPANESE) {
@@ -863,9 +864,9 @@ void operation_show_page_drift_turn(void) {
     t = operation_calc_slide(&x);
     font_reset();
     t = (1.0f - t) * (1.0f - t);
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_space_scale(0.3f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
     if (main_language == LANGUAGE_JAPANESE) {
@@ -910,9 +911,9 @@ void operation_show_page_booster_energy(void) {
     t = operation_calc_slide(&x);
     alpha = (1.0f - t) * (1.0f - t);
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_space_scale(0.5f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
     if (main_language == LANGUAGE_JAPANESE) {
@@ -1572,9 +1573,9 @@ static char *operation_captions_keep_card_slot_clear[6] = {
 /* The same at the small size for every language. */
 static inline void operation_begin_small_caption(s32 x, f32 y, f32 alpha) {
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_space_scale(0.5f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos(x, y);
     font_set_z(0.09f);
     font_set_scale(0.8333333f, 0.8333333f);
@@ -1695,12 +1696,12 @@ void license_card_show_page_pilot_points(void) {
     font_set_vertex_callback(0);
     font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * t}, 20.0f);
     font_reset();
-    font_set_type(5);
-    font_enable_flags(0x80000000);
+    font_set_type(FONT_ASC_18x18);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_vertex_callback((FontVertexCallback)license_card_skew_callback);
     font_set_vertex_callback_param(5.0f);
     font_set_space_scale(0.5f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos(pos, 345.0f);
     font_set_z(0.09f);
     font_set_scale(1.0f, 1.1111112f);
@@ -1875,9 +1876,9 @@ void license_card_show_page_ax_exchange(void) {
     fade = (1.0f - ratio) * (1.0f - ratio);
 
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_space_scale(0.5f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos(x, 345.0f);
     font_set_z(0.09f);
     font_set_scale(0.8333333f, 0.8333333f);
@@ -1918,8 +1919,8 @@ void license_card_show_page_ax_exchange(void) {
     } else {
         font_set_scale(0.44f, 0.44f);
     }
-    font_set_align(18);
-    font_enable_flags(0x80000000);
+    font_set_align(TEXT_RIGHT | TEXT_BOTTOM);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_space_scale(0.5f);
     font_set_pos(591.0f, 289.0f);
     font_printf(operation_captions_keep_card_slot_clear[main_language]);
@@ -1934,9 +1935,9 @@ void license_card_show_page_machine_data(void) {
     t = 1.0f - t;
     opacity = t * t;
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_space_scale(0.5f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos(x, 345.0f);
     font_set_z(0.09f);
     font_set_scale(0.8333333f, 0.8333333f);
@@ -1956,8 +1957,8 @@ void license_card_show_page_machine_data(void) {
     } else {
         font_set_scale(0.44f, 0.44f);
     }
-    font_set_align(18);
-    font_enable_flags(0x80000000);
+    font_set_align(TEXT_RIGHT | TEXT_BOTTOM);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_space_scale(0.5f);
     font_set_pos(591.0f, 289.0f);
     font_printf(operation_captions_keep_card_slot_clear[main_language]);
@@ -2005,19 +2006,19 @@ void license_card_update_pages(void) {
         pkt.color = clear;
     }
     pkt.alpha = 0.5f;
-    pkt.flags = 6;
+    pkt.flags = SPRITE_TOP;
     pkt.x = 320.0f;
     pkt.y = 0.0f;
     pkt.scale_y = 6.5f;
     pkt.scale_x = 81.25f;
     SprToBuf(&pkt);
     font_reset();
-    font_set_type(5);
-    font_enable_flags(0x80000000);
+    font_set_type(FONT_ASC_18x18);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_vertex_callback((FontVertexCallback)license_card_skew_callback);
     font_set_vertex_callback_param(5.0f);
     font_set_space_scale(0.5f);
-    font_set_align(1);
+    font_set_align(TEXT_CENTER);
     font_set_pos(320.0f, 26.0f);
     font_set_z(0.09f);
     font_set_scale(1.1111112f, 1.1111112f);
@@ -2259,9 +2260,9 @@ void license_card_draw_rect(GXColor *color, f32 top, f32 bottom, f32 left, f32 r
 
 void license_card_draw_url(s32 x, s32 y, f32 alpha) {
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_space_scale(0.5f);
-    font_set_align(8);
+    font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     font_set_z(0.09f);
     font_set_alpha(alpha);
     font_set_style(4);

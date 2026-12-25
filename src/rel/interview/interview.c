@@ -1,3 +1,5 @@
+#include "game/sprite_flags.h"
+#include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
 #include "game/inline_math.h"
 #include "dolphin/gx/GXLightObj.h"
@@ -92771,7 +92773,7 @@ void interview_update_state(void) {
 #if VERSION != VERSION_JPN
         font_reset();
 #endif
-        font_enable_flags(1U << 31);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_space_scale(0.5f);
         subtitle_update();
     }
@@ -92943,8 +92945,8 @@ void interview_draw_question_menu(void) {
     font_reset();
     font_enable_shadow();
     font_set_z(0.0006f);
-    font_set_align(1);
-    font_enable_flags(1U << 31);
+    font_set_align(TEXT_CENTER);
+    font_enable_flags(FONT_PROPORTIONAL);
     scale = 2.0f * (interview_question_menu_alpha - 0.5f);
     if (scale < 0.0f) {
         scale = 0.0f;
@@ -92978,8 +92980,8 @@ void interview_draw_question_menu(void) {
         font_reset();
         font_enable_shadow();
         font_set_z(0.0006f);
-        font_set_align(1);
-        font_enable_flags(1U << 31);
+        font_set_align(TEXT_CENTER);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_alpha(fade);
         font_set_space_scale(0.5f);
 #endif
@@ -93019,7 +93021,7 @@ void interview_draw_question_menu(void) {
     packet.x = 320.0f;
     packet.y = 180.0f;
     packet.z = 10.0f;
-    packet.flags = 6;
+    packet.flags = SPRITE_TOP;
     packet.image = BMP_COM_WINDOW;
     packet.alpha = interview_question_menu_alpha;
     if (width < 200.0f) {
@@ -93192,7 +93194,7 @@ void InterviewCalc(void *context) {
             subtitle_set_line_spacing(0.1f);
             subtitle_set_char_interval(1);
             font_reset();
-            font_enable_flags(-2147483647 - 1);
+            font_enable_flags(FONT_PROPORTIONAL);
             font_set_space_scale(0.5f);
         }
 #endif
@@ -93807,7 +93809,7 @@ void interview_load_car(void) {
         if (machine != NULL && (machine->flags & 0x80000000)) {
             mem_util_set(&entry.parts, 0, sizeof(entry.parts));
             if (machine->flags & 0x40000000) {
-                entry.flags |= 0x04000000;
+                entry.flags |= CAR_FLAG_CUSTOM;
                 entry.parts.indices[0] = machine->parts[0].id;
                 entry.parts.indices[1] = machine->parts[1].id;
                 entry.parts.indices[2] = machine->parts[2].id;
@@ -93819,7 +93821,7 @@ void interview_load_car(void) {
     }
     mem_util_set(&interview_car, 0, sizeof(interview_car));
     mem_util_set(&interview_car_parts, 0, sizeof(interview_car_parts));
-    if (entry.flags & 0x04000000) {
+    if (entry.flags & CAR_FLAG_CUSTOM) {
         interview_car_parts = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(MachineParts), "interview.c", IV_LINE(2936, 2881));
         av_file_change_dir("vehicle_parts/");
         parts_load_car(&entry.parts, interview_car_parts);
@@ -94447,7 +94449,7 @@ void interview_draw_board_closeup(void) {
         params.x = 106.0f;
         params.y = 175.0f;
         params.z = 100.0f;
-        params.flags = 5;
+        params.flags = SPRITE_TOP_LEFT;
         params.scale_x *= 124 / bitmap_get_image_width(params.image);
         params.scale_y *= 137 / bitmap_get_image_height(params.image);
         params.alpha = 0.7f;
@@ -94455,7 +94457,7 @@ void interview_draw_board_closeup(void) {
         params.x = 37.0f;
         params.y = 175.0f;
         params.z = 100.0f;
-        params.flags = 5;
+        params.flags = SPRITE_TOP_LEFT;
         params.scale_x *= 158 / bitmap_get_image_width(params.image);
         params.scale_y *= 137 / bitmap_get_image_height(params.image);
         params.alpha = 0.7f;
@@ -95201,7 +95203,7 @@ void interview_draw_thanks(f32 value) {
     params.y = 240.0f;
     params.z = 20.0f;
     params.image = BMP_INT_THANKS;
-    params.flags = 10;
+    params.flags = SPRITE_CENTER;
     params.alpha = value;
     SprToBuf(&params);
 
@@ -95234,7 +95236,7 @@ void interview_draw_subtitle_window(f32 x, f32 y, f32 width, f32 height) {
         params.x = x;
         params.y = y;
         params.z = 3.0f;
-        params.flags = 10;
+        params.flags = SPRITE_CENTER;
         params.alpha = 1.0f;
         sprite_draw_nine_slice_margins(&params, width, height, 0.0f, 0.0f, 3.0f, 3.0f);
     }
@@ -95250,7 +95252,7 @@ void interview_draw_next_time(f32 value) {
         params.y = 404.0f;
         params.z = 3.0f;
         params.alpha = value;
-        params.flags = 5;
+        params.flags = SPRITE_TOP_LEFT;
         SprToBuf(&params);
     }
 }
@@ -95272,7 +95274,7 @@ void interview_draw_diamond_cup_notice(f32 alpha) {
     packet.scale_x = 1.0f;
     packet.scale_y = 1.0f;
     packet.alpha = alpha;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     SprToBuf(&packet);
     sels_disp_cup_glow_at_brightness(4, packet.x, packet.y, 2, 1.0f, alpha);
     sprite_restore_wide_anchor();
@@ -95280,9 +95282,9 @@ void interview_draw_diamond_cup_notice(f32 alpha) {
 #if VERSION == VERSION_PAL
     font_enable_uppercase();
 #endif
-    font_set_type(6);
-    font_enable_flags((1U << 31) | (1U << 30));
-    font_set_align(1);
+    font_set_type(FONT_ASC_18x18_TIME);
+    font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
+    font_set_align(TEXT_CENTER);
     font_set_space_scale(0.5f);
     font_set_scale(1.4f, 1.4f);
     font_set_pos(320.0f, 146.0f + offset);
@@ -95357,9 +95359,9 @@ void interview_draw_master_class_notice(f32 alpha) {
 #if VERSION == VERSION_PAL
     font_enable_uppercase();
 #endif
-    font_set_type(6);
-    font_enable_flags((1U << 31) | (1U << 30));
-    font_set_align(1);
+    font_set_type(FONT_ASC_18x18_TIME);
+    font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
+    font_set_align(TEXT_CENTER);
     font_set_space_scale(0.5f);
     font_set_scale(1.4f, 1.4f);
     font_set_pos(320.0f, 185.0f);
@@ -95401,7 +95403,7 @@ void interview_draw_address(s16 x) {
     packet.z = 2.0f;
     packet.scale_x = 1.0f;
     packet.scale_y = 1.0f;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     SprToBuf(&packet);
 }
 
@@ -95416,7 +95418,7 @@ void interview_draw_live_header(void) {
     packet.x = 0.0f;
     packet.y = 25.0f;
     packet.z = 5.0f;
-    packet.flags = 5;
+    packet.flags = SPRITE_TOP_LEFT;
     sprite_use_mask(&packet);
     SprToBuf(&packet);
     packet = sprite_default_packet;
@@ -95424,7 +95426,7 @@ void interview_draw_live_header(void) {
     packet.x = 24.0f;
     packet.y = 26.0f;
     packet.z = 3.0f;
-    packet.flags = 5;
+    packet.flags = SPRITE_TOP_LEFT;
     SprToBuf(&packet);
     interview_draw_date_time(28, 64);
 }
@@ -95434,8 +95436,8 @@ void interview_draw_date_time(s16 x, s16 y) {
 
     OSTicksToCalendarTime(OSGetTime(), &time);
     font_reset();
-    font_set_type(6);
-    font_enable_flags(0x80000000); /* non-address bit pattern */
+    font_set_type(FONT_ASC_18x18_TIME);
+    font_enable_flags(FONT_PROPORTIONAL); /* non-address bit pattern */
     font_set_z(2.0f);
     font_set_scale(0.7f, 0.7f);
     font_enable_shadow();
@@ -95459,7 +95461,7 @@ void interview_draw_news_bar(void) {
     packet.x = 0.0f;
     packet.y = 410.0f;
     packet.z = 5.0f;
-    packet.flags = 5;
+    packet.flags = SPRITE_TOP_LEFT;
     packet.scale_x = 640 / bitmap_get_image_width(packet.image);
     packet.scale_y = 150 / bitmap_get_image_height(packet.image);
     {
@@ -95473,7 +95475,7 @@ void interview_draw_news_bar(void) {
     packet.x = 0.0f;
     packet.y = 410.0f;
     packet.z = 4.0f;
-    packet.flags = 5;
+    packet.flags = SPRITE_TOP_LEFT;
     {
         GXColor color = {0x6E, 0x00, 0x00, 0xFF};
         packet.color = color;
@@ -95481,16 +95483,16 @@ void interview_draw_news_bar(void) {
     SprToBuf(&packet);
 
     font_reset();
-    font_set_type(6);
-    font_enable_flags(1U << 31);
+    font_set_type(FONT_ASC_18x18_TIME);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_z(2.0f);
     font_enable_shadow();
     font_set_pos(24.0f, 415.0f);
     font_set_space_scale(0.3f);
     font_print("F-ZERO REPORTER");
     font_reset();
-    font_set_type(42);
-    font_enable_flags(1U << 31);
+    font_set_type(FONT_ASC_24x24);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_z(2.0f);
     font_enable_shadow();
     font_set_pos(391.0f, 418.0f);
@@ -95549,7 +95551,7 @@ void interview_draw_news_bar(void) {
     packet.z = 4.0f;
     packet.scale_x = 6.0f;
     packet.scale_y = 3.0f;
-    packet.flags = 5;
+    packet.flags = SPRITE_TOP_LEFT;
     {
         GXColor color = {0x6E, 0x00, 0x00, 0xFF};
         packet.color = color;
@@ -95567,7 +95569,7 @@ void interview_draw_scrolling_text(const char *text) {
     font_set_z(3.0f);
     font_set_scale(0.5f, 0.5f);
     font_set_space_scale(0.5f);
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     width = font_get_max_width(text);
     scroll = game_frame_count % (s32)width;
     font_set_clip_rect(-0x20, 0x1C2, 0x2A0, 0x14);
@@ -95589,7 +95591,7 @@ void interview_draw_scrolling_text(const char *text) {
         params.scale_x *= 12.0f / bitmap_get_image_width(params.image);
         params.scale_y *= 12.0f / bitmap_get_image_height(params.image);
         params.z = 1.0f;
-        params.flags = 0x80000;
+        params.flags = SPRITE_FLIP_X;
         SprToBuf(&params);
         params.x = 710.0f;
         params.flags = 0;
@@ -95605,7 +95607,7 @@ void interview_draw_scrolling_text(const char *text) {
         params.scale_x *= 12.0f / bitmap_get_image_width(params.image);
         params.scale_y *= 12.0f / bitmap_get_image_height(params.image);
         params.z = 1.0f;
-        params.flags = 0x80000;
+        params.flags = SPRITE_FLIP_X;
         SprToBuf(&params);
         params.x = 710.0f;
         params.flags = 0;

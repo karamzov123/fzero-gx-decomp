@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/race_state.h"
 #include "game/image_id.h"
 #include "game/race_mode.h"
@@ -248,11 +249,11 @@ void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view) {
     f32 venue_width;
     f32 course_width;
     font_reset();
-    font_set_type(8);
-    font_enable_flags(0x80000000);
+    font_set_type(FONT_ASC_SEL_24x24);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_vertex_callback(sprite_outline_callback);
     font_set_vertex_callback_param(0.0f);
-    font_set_align(8);
+    font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     bracket_scale = 0.9583333f;
     font_set_scale(bracket_scale, bracket_scale);
     font_set_pos((s32)pos_x, (s32)pos_y);
@@ -265,25 +266,25 @@ void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view) {
     venue_scale = 0.6666667f;
     font_set_scale(venue_scale, venue_scale);
     font_set_pos(cursor_x, (s32)pos_y);
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_space_scale(0.5f);
     font_print(venue_name);
     venue_width = font_get_max_width(venue_name);
     cursor_x += venue_width;
     cursor_x += 14;
     course_name = background_course_names_by_language[race->course_id][main_language];
-    font_set_type(42);
+    font_set_type(FONT_ASC_24x24);
     spacing = 0.0f;
     font_set_spacing(spacing, spacing);
     course_scale = 0.5833333f;
     font_set_scale(course_scale, course_scale);
     font_set_pos(cursor_x, (s32)pos_y);
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_space_scale(0.5f);
     font_print(course_name);
     course_width = font_get_max_width(course_name);
     cursor_x += course_width;
-    font_set_type(8);
+    font_set_type(FONT_ASC_SEL_24x24);
     close_scale = 0.9583333f;
     font_set_scale(close_scale, close_scale);
     font_set_pos(cursor_x, (s32)pos_y);
@@ -331,7 +332,7 @@ void result_draw_race_mode_label(u32 unused, s32 pos_y, u32 view) {
     sprite_set_cell(&packet, packet.image, 0, mode);
     packet.x = 596.0f;
     packet.y = pos_y - 8;
-    packet.flags = 7;
+    packet.flags = SPRITE_TOP_RIGHT;
     SprToBuf(&packet);
 }
 
@@ -385,7 +386,7 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
     car_id = car_view->kind;
     chara_id = sels_get_car_chara_id(car_id);
     font_reset();
-    font_set_type(4);
+    font_set_type(FONT_ASC_14x16);
     font_enable_uppercase();
     font_set_spacing(-4.0f, 0.0f);
     {
@@ -458,7 +459,7 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
     packet.y = y + 11;
     packet.z = 10.0f;
     packet.alpha = 1.0f;
-    packet.flags = 6;
+    packet.flags = SPRITE_TOP;
     SprToBuf(&packet);
 }
 
@@ -496,7 +497,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
             if (rank == 0) {
                 packet = sprite_default_packet;
                 upper_image = BMP_RES_ASC_RANK;
-                packet.flags = 6;
+                packet.flags = SPRITE_TOP;
                 packet.image = upper_image;
                 sprite_set_image_rect(&packet, upper_image, 0, 0, 116, 32);
                 upper_x = 140.0f;
@@ -505,7 +506,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
                 SprToBuf(&packet);
                 packet = sprite_default_packet;
                 image = BMP_RES_ASC_RANK;
-                packet.flags = 6;
+                packet.flags = SPRITE_TOP;
                 packet.image = image;
                 sprite_set_image_rect(&packet, image, 0, 32, 160, 32);
                 lower_x = 140.0f;
@@ -515,7 +516,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
             } else {
                 packet = sprite_default_packet;
                 single_image = BMP_RES_ASC_RANK;
-                packet.flags = 6;
+                packet.flags = SPRITE_TOP;
                 packet.image = single_image;
                 sprite_set_image_rect(&packet, single_image, 0, 64, 160, 32);
                 single_x = 140.0f;
@@ -526,10 +527,10 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
             rank_x = arg0_local + 70;
             rank_y = pos_y - 3;
             font_reset();
-            font_set_type(19);
+            font_set_type(FONT_RES_ASC_TIME_NUM);
             font_set_spacing(-6.0f, 0.0f);
             font_set_z(5.0f);
-            font_set_align(2);
+            font_set_align(TEXT_RIGHT);
             font_set_pos((s32)rank_x, rank_y);
             sprintf((char *)rank_text, "%d", (rank + 1));
             font_print((const char *)rank_text);
@@ -575,7 +576,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
             SprToBuf((&packet));
         } else {
             font_reset();
-            font_set_type(19);
+            font_set_type(FONT_RES_ASC_TIME_NUM);
             font_set_spacing(-6.0f, 0.0f);
             font_set_z(5.0f);
             font_set_pos((s32)arg0_local, (s32)pos_y);
@@ -638,7 +639,7 @@ void result_draw_destroy_count(u32 pos_x, u32 pos_y, u32 view) {
             packet.image = BMP_RES_ENEMY_ICON_S;
             packet.x = (f32)(s32)pos_x - (f32)((i - 1) % 5) * size;
             packet.y = (f32)(s32)pos_y;
-            packet.flags = 15;
+            packet.flags = SPRITE_BOTTOM_RIGHT;
             packet.scale_x *= size / bitmap_get_image_width(packet.image);
             packet.scale_y *= size / bitmap_get_image_width(packet.image);
             SprToBuf(&packet);
@@ -651,7 +652,7 @@ void result_draw_destroy_count(u32 pos_x, u32 pos_y, u32 view) {
             packet.image = BMP_RES_ENEMY_ICON_S;
             packet.x = (f32)(s32)pos_x - (f32)((j - 1) % 5) * size;
             packet.y = (f32)(s32)pos_y;
-            packet.flags = 15;
+            packet.flags = SPRITE_BOTTOM_RIGHT;
             packet.scale_x *= size / bitmap_get_image_width(packet.image);
             packet.scale_y *= size / bitmap_get_image_width(packet.image);
             SprToBuf(&packet);
@@ -664,7 +665,7 @@ void result_draw_destroy_count(u32 pos_x, u32 pos_y, u32 view) {
             packet.image = BMP_RES_ENEMY_ICON;
             packet.x = (f32)((s32)pos_x - i * 12);
             packet.y = (f32)(s32)pos_y;
-            packet.flags = 15;
+            packet.flags = SPRITE_BOTTOM_RIGHT;
             packet.scale_x *= size / bitmap_get_image_width(packet.image);
             packet.scale_y *= size / bitmap_get_image_width(packet.image);
             SprToBuf(&packet);
@@ -779,7 +780,7 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
                 packet.color = lap_color;
                 SprToBuf(&packet);
                 font_reset();
-                font_set_type(19);
+                font_set_type(FONT_RES_ASC_TIME_NUM);
                 font_set_pos(x + 80, (s32)y1);
                 font_set_color(lap_color);
                 scale = 0.75f;
@@ -867,9 +868,9 @@ void result_draw_time_text(u32 pos_x, u32 pos_y, u32 view, u32 min, u32 sec, u32
     f32 value;
 
     font_reset();
-    font_set_type(0x13);
-    font_enable_flags(0x8000 << 16);
-    font_set_align(2);
+    font_set_type(FONT_RES_ASC_TIME_NUM);
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_align(TEXT_RIGHT);
     font_set_color(color);
     font_set_spacing(-2.0f, 0.0f);
     value = 0.75f;
@@ -923,9 +924,9 @@ void result_draw_max_speed(s32 x, s32 y, s32 idx) {
     SprToBuf(&packet);
 
     font_reset();
-    font_set_type(0x13);
-    font_enable_flags(0x80000000);
-    font_set_align(2);
+    font_set_type(FONT_RES_ASC_TIME_NUM);
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_align(TEXT_RIGHT);
     font_set_pos((x + 0x14c - bitmap_get_image_width(BMP_RESGC_ASC_TIME_UNIT)), (y + 0x10));
     font_set_color(color);
     font_set_scale(0.75f, 0.75f);
@@ -936,7 +937,7 @@ void result_draw_max_speed(s32 x, s32 y, s32 idx) {
     packet.x = x + 0x14c;
     packet.y = y + 0x17;
     packet.z = 30.0f;
-    packet.flags = 7;
+    packet.flags = SPRITE_TOP_RIGHT;
     packet.scale_x *= 0.75f;
     packet.scale_y *= 0.75f;
     SprToBuf(&packet);
@@ -995,37 +996,37 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
             license_name = license_names[i];
             packet = sprite_default_packet;
             packet.image = BMP_COM_WAKU;
-            packet.flags = 6;
+            packet.flags = SPRITE_TOP;
             packet.x = center_x;
             packet.y = 10.0f + center_y;
             packet.z = 1.0f;
-            packet.flags = 6;
+            packet.flags = SPRITE_TOP;
             sprite_draw_nine_slice(&packet, 86.0f, 30.0f, 8.0f, 8.0f);
             if (name_buf[0] != 0) {
                 font_reset();
                 font_set_pos(center_x, 15.0f + center_y);
-                font_set_align(1);
+                font_set_align(TEXT_CENTER);
                 font_set_scale(0.375f, 0.375f);
                 font_set_style(2);
-                font_enable_flags(0x40000000);
+                font_enable_flags(FONT_SHADOW);
                 font_set_space_scale(0.5f);
                 font_print_fit_width(80.0f, name);
                 font_reset();
                 font_set_pos(center_x, 12.0f + (14.0f + center_y));
-                font_set_align(1);
+                font_set_align(TEXT_CENTER);
                 font_set_scale(0.375f, 0.375f);
                 font_set_style(2);
                 font_set_space_scale(0.5f);
-                font_enable_flags(3U << 30);
+                font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
                 font_print_fit_width(80.0f, license_name);
             } else {
                 font_reset();
                 font_set_pos(center_x, 21.0f + center_y);
-                font_set_align(1);
+                font_set_align(TEXT_CENTER);
                 font_set_scale(0.375f, 0.375f);
                 font_set_style(2);
                 font_set_space_scale(0.5f);
-                font_enable_flags(3U << 30);
+                font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
                 font_print("NO DATA");
             }
         }
@@ -1054,7 +1055,7 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
     packet.x = 44.0f;
     packet.y = (f32)(pos_y + 64);
     packet.z = 100.0f;
-    packet.flags = 9;
+    packet.flags = SPRITE_LEFT;
     SprToBuf(&packet);
     separator_count = face_is_players_only() ? 3 : 5;
     for (i = 0; i < separator_count; i++) {
@@ -1065,7 +1066,7 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
         packet.y = (f32)(pos_y + 64);
         packet.z = 100.0f;
         packet.scale_x *= 1.1f;
-        packet.flags = 10;
+        packet.flags = SPRITE_CENTER;
         SprToBuf(&packet);
     }
     packet = sprite_default_packet;
@@ -1077,7 +1078,7 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
         packet.x = 574.0f;
     packet.y = (f32)(pos_y + 64);
     packet.z = 100.0f;
-    packet.flags = 9;
+    packet.flags = SPRITE_LEFT;
     SprToBuf(&packet);
     if (face_is_players_only() != 0) {
         packet = sprite_default_packet;
@@ -1090,7 +1091,7 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
         packet.x = 510.0f;
         packet.y = (f32)(pos_y + 64);
         packet.z = 100.0f;
-        packet.flags = 10;
+        packet.flags = SPRITE_CENTER;
         SprToBuf(&packet);
     }
     }
@@ -1124,7 +1125,7 @@ void result_draw_window(const ResultWindowArgs *args) {
         packet = sprite_default_packet;
         packet.image = BMP_RES_DATA_WAKU_DECO;
         packet.z = 46.0f;
-        packet.flags = 10;
+        packet.flags = SPRITE_CENTER;
         packet.x = args->x + 5;
         packet.y = args->y + 0x1C;
         SprToBuf(&packet);
@@ -1443,14 +1444,14 @@ void result_draw_list_header(s32 list_kind, const ResultRow *row) {
     if (in_8_9_10(list_kind)) {
         width = 0;
         font_reset();
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_vertex_callback(sprite_outline_callback);
         font_set_vertex_callback_param(1.0f);
         center = 320.0f;
         for (pass = 0; pass <= 1; pass++) {
             left = center - (width / 2);
             width = 0;
-            font_set_type(8);
+            font_set_type(FONT_ASC_SEL_24x24);
             font_set_scale(0.5f, 0.5f);
             if (pass) {
                 font_set_pos((left + width), 70.0f);
@@ -1458,14 +1459,14 @@ void result_draw_list_header(s32 list_kind, const ResultRow *row) {
             }
             name = background_venue_names[background_index_by_course[row->course]];
             width += 12;
-            font_set_type(8);
+            font_set_type(FONT_ASC_SEL_24x24);
             font_set_scale(0.5f, 0.5f);
             if (pass) {
                 font_set_pos((left + width), 70.0f);
                 font_print(name);
             }
             width += font_get_max_width(name);
-            font_set_type(8);
+            font_set_type(FONT_ASC_SEL_24x24);
             font_set_scale(0.5f, 0.5f);
             if (pass) {
                 font_set_pos((left + width), 70.0f);
@@ -1473,7 +1474,7 @@ void result_draw_list_header(s32 list_kind, const ResultRow *row) {
             }
             text = background_course_names_by_language[row->course][main_language];
             width += 18;
-            font_set_type(0x2a);
+            font_set_type(FONT_ASC_24x24);
             font_set_scale(0.5f, 0.5f);
             if (pass) {
                 font_set_pos((left + width), 70.0f);
@@ -1503,14 +1504,14 @@ void result_draw_list_header(s32 list_kind, const ResultRow *row) {
         packet.x = 320.0f;
         packet.y = 33.0f;
         packet.z = 10.0f;
-        packet.flags = 6;
+        packet.flags = SPRITE_TOP;
         SprToBuf(&packet);
         packet = sprite_default_packet;
         packet.image = BMP_RESAC_PLATE_2;
         packet.x = 320.0f;
         packet.y = 19.0f;
         packet.z = 20.0f;
-        packet.flags = 6;
+        packet.flags = SPRITE_TOP;
         SprToBuf(&packet);
     } else {
         result_draw_title(list_kind, row->course);
@@ -1536,14 +1537,14 @@ void result_draw_title(s32 list_kind, u32 index) {
     packet.x = 320.0f;
     packet.y = 24.0f;
     packet.z = 50.0f;
-    packet.flags = 6;
+    packet.flags = SPRITE_TOP;
     SprToBuf(&packet);
 
     font_reset();
-    font_set_type(0x1d);
+    font_set_type(FONT_RESGC_PLATE_ASC);
     font_set_pos(320.0f, 29.0f);
-    font_set_align(1);
-    font_enable_flags(0x80000000);
+    font_set_align(TEXT_CENTER);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_z(40.0f);
     font_set_space_scale(0.5f);
     switch (list_kind) {
@@ -1576,10 +1577,10 @@ void result_draw_title(s32 list_kind, u32 index) {
         width = 0;
         text = background_venue_names[background_index_by_course[idx]];
         font_reset();
-        font_set_type(0x1e);
-        font_enable_flags(0x80000000);
+        font_set_type(FONT_RESGC_PLATE_ASC_S);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_z(40.0f);
-        font_set_align(8);
+        font_set_align(TEXT_LEFT | TEXT_MIDDLE);
         font_set_space_scale(0.5f);
         font_set_spacing(-1.0f, 0.0f);
         if (pass) {
@@ -1591,11 +1592,11 @@ void result_draw_title(s32 list_kind, u32 index) {
 
         text = background_course_names_by_language[(s32)idx][main_language];
         font_reset();
-        font_set_type(0x2a);
+        font_set_type(FONT_ASC_24x24);
         font_set_scale(0.5833333f, 0.5833333f);
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_z(40.0f);
-        font_set_align(8);
+        font_set_align(TEXT_LEFT | TEXT_MIDDLE);
         font_set_space_scale(0.5f);
         font_set_spacing(-1.0f, 0.0f);
         font_set_vertex_callback(sprite_outline_callback);
@@ -1751,7 +1752,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
         packet.x = x;
         packet.y = y;
         packet.z = 46.0f;
-        packet.flags |= 10;
+        packet.flags |= SPRITE_CENTER;
         SprToBuf(&packet);
     }
 
@@ -1760,7 +1761,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
     packet.x = x;
     packet.y = y;
     packet.z = 45.0f;
-    packet.flags |= 10;
+    packet.flags |= SPRITE_CENTER;
     SprToBuf(&packet);
 
     packet = obj->packet[2];
@@ -1768,7 +1769,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
     packet.x = x;
     packet.y = y;
     packet.z = 40.0f;
-    packet.flags |= 10;
+    packet.flags |= SPRITE_CENTER;
     SprToBuf(&packet);
 
     {
@@ -1803,7 +1804,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
             packet.z = 38.0f;
         }
         sprite_set_cell(&packet, packet.image, n % 6, n / 6);
-        packet.flags |= 10;
+        packet.flags |= SPRITE_CENTER;
         SprToBuf(&packet);
     }
 }
@@ -1912,8 +1913,8 @@ void result_draw_row_car_name(s32 list_kind, ResultRow *entry) {
         return;
     }
     font_reset();
-    font_set_type(22);
-    font_enable_flags(0x80000000);
+    font_set_type(FONT_RES_NAME_ASC_S);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_vertex_callback(result_set_right_scissor);
     font_set_z(47.0f);
     font_enable_uppercase();
@@ -1971,7 +1972,7 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
         font_reset();
         font_set_vertex_callback(result_set_right_scissor_outline);
         font_set_vertex_callback_param(0.0f);
-        font_set_align(8);
+        font_set_align(TEXT_LEFT | TEXT_MIDDLE);
         font_set_pos((row->x_offset + 180 + row->detail_slide_x), (row->draw_y + 21));
         font_set_scale(0.75f, 0.75f);
         font_set_z(48.0f);
@@ -2049,7 +2050,7 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
 #endif
             }
             font_reset();
-            font_enable_flags(0x80000000);
+            font_enable_flags(FONT_PROPORTIONAL);
             font_set_space_scale(0.5f);
 #if VERSION != VERSION_JPN
             if (main_language != LANGUAGE_JAPANESE) {
@@ -2061,7 +2062,7 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
                     z = 0.01f;
                     font_set_z(z - 0.0005);
                     font_set_scale(0.6666667f, 0.6666667f);
-                    font_set_align(8);
+                    font_set_align(TEXT_LEFT | TEXT_MIDDLE);
                     font_print(prompt);
 #if VERSION == VERSION_PAL
                     /* the box behind the text is as wide as the text of the language */
@@ -2084,8 +2085,8 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
         }
     } else {
         font_reset();
-        font_set_type(21);
-        font_enable_flags(0x80000000);
+        font_set_type(FONT_RES_NAME_ASC);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_vertex_callback(result_set_right_scissor_skew);
         if (in_8_9_10(list_kind) || in_4_5_6_9_10(list_kind)) {
             font_set_pos((row->x_offset + 166 + row->detail_slide_x), (row->draw_y + 11));
@@ -2159,11 +2160,11 @@ void result_draw_row_race_points(s32 list_kind, ResultRow *obj) {
         x -= 10;
     }
     font_reset();
-    font_set_type(0x1B);
+    font_set_type(FONT_RESGC_ASC_Y);
     font_set_vertex_callback(result_set_right_scissor);
     font_set_pos(x, y);
     font_set_z(47.0f);
-    font_set_align(2);
+    font_set_align(TEXT_RIGHT);
     if (in_0_1(list_kind)) {
         value = obj->race_points[game_race_state.race_index];
     } else {
@@ -2182,7 +2183,7 @@ void result_draw_row_race_points(s32 list_kind, ResultRow *obj) {
     packet.x = x - width;
     packet.y = y;
     packet.z = 47.0f;
-    packet.flags |= 7;
+    packet.flags |= SPRITE_TOP_RIGHT;
     SprToBuf(&packet);
 }
 /* fzgx:end result_draw_row_race_points */
@@ -2236,8 +2237,8 @@ void result_draw_row_value(s32 list_kind, const ResultRow *row) {
     y = row->draw_y + 12;
     if (!in_1_3(list_kind) && row->place == 0xFF) {
         font_reset();
-        font_set_type(0x15);
-        font_enable_flags(0x80000000);
+        font_set_type(FONT_RES_NAME_ASC);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_vertex_callback(result_set_right_scissor_skew);
         font_set_pos((row->detail_slide_x + 0x1C0), y);
         font_set_z(47.0f);
@@ -2246,8 +2247,8 @@ void result_draw_row_value(s32 list_kind, const ResultRow *row) {
         font_print("RUNNING");
     } else if (!in_1_3(list_kind) && row->place == 0xFE) {
         font_reset();
-        font_set_type(0x15);
-        font_enable_flags(0x80000000);
+        font_set_type(FONT_RES_NAME_ASC);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_vertex_callback(result_set_right_scissor_skew);
         font_set_pos((row->detail_slide_x + 0x1C0), y);
         font_set_z(47.0f);
@@ -2281,15 +2282,15 @@ void result_draw_row_value(s32 list_kind, const ResultRow *row) {
                     (row->time >> 12) & 0xFF, row->time & 0xFFF);
         }
         font_reset();
-        font_set_type(0x12);
-        font_enable_flags(0x80000000);
+        font_set_type(FONT_RES_ASC);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_pos((row->detail_slide_x + 0x1C0), y);
         font_set_vertex_callback(result_set_right_scissor);
         font_set_z(47.0f);
         font_print(buf);
     } else {
         font_reset();
-        font_set_type(0x12);
+        font_set_type(FONT_RES_ASC);
         font_set_pos((x + row->detail_slide_x), y);
         font_set_vertex_callback(result_set_right_scissor);
         font_set_z(47.0f);
@@ -2316,7 +2317,7 @@ void result_draw_row_value(s32 list_kind, const ResultRow *row) {
                 diff = row->rank - row->prev_rank;
             }
             font_reset();
-            font_set_type(0x1A);
+            font_set_type(FONT_RESGC_ASC_SS);
             font_set_pos((row->rank_slide_x + 24), (row->draw_y + 28));
             font_set_vertex_callback(result_set_left_scissor);
             font_set_z(47.0f);
@@ -2350,8 +2351,8 @@ void result_draw_row_win_count(s32 list_kind, const ResultRow *row) {
         packet.z = 45.0f;
         SprToBuf(&packet);
         font_reset();
-        font_set_type(0x1F);
-        font_set_align(1);
+        font_set_type(FONT_RESGC_V_ASC);
+        font_set_align(TEXT_CENTER);
         font_set_pos((x + 0x22), (y + 0x18));
         font_set_z(44.0f);
         font_set_vertex_callback(result_set_right_scissor);
@@ -2367,7 +2368,7 @@ void result_draw_row_win_count(s32 list_kind, const ResultRow *row) {
 static inline void sels_setup_result_font(s32 type) {
     font_reset();
     font_set_type(type);
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_space_scale(0.5f);
     font_set_scale(0.8f, 0.8f);
 }
@@ -2569,7 +2570,7 @@ void result_draw_vs_rank(void) {
     }
     font_reset();
     font_enable_shadow();
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     best = 0x0633B063;
     most = 0;
     for (i = 0; i < game_race_state.racer_count; i++) {

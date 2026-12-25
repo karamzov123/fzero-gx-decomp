@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/race_mode.h"
 #include "rel/main_rel/sprite_api.h"
@@ -225,7 +226,7 @@ static void draw_press_start_image(void) {
     packet.x = 320.0f;
     packet.y = 362.0f;
     packet.z = 1.0f;
-    packet.flags = 6;
+    packet.flags = SPRITE_TOP;
     SprToBuf(&packet);
 }
 
@@ -341,15 +342,15 @@ static void draw_logo(f32 alpha) {
     packet.x = 320.0f;
     packet.y = 120.0f;
     packet.z = 2.0f;
-    packet.flags = 6;
+    packet.flags = SPRITE_TOP;
     packet.color.r = 255;
     packet.color.g = 255;
     packet.color.b = 255;
     packet.alpha = alpha;
-    packet.flags |= 0x4000000;
+    packet.flags |= SPRITE_CALLBACK;
     packet.vertex_callback = title_logo_fire_callback;
     SprToBuf(&packet);
-    packet.flags &= ~0x4000000;
+    packet.flags &= ~SPRITE_CALLBACK;
     packet.image = BMP_ADVGC_LOGO_GC_W;
     packet.alpha = 0.75f * alpha;
     packet.z = 3.0f;
@@ -367,7 +368,7 @@ static void draw_copyright(void) {
     packet.x = 16.0f;
     packet.y = 464.0f;
     packet.z = 0.01f;
-    packet.flags = 13;
+    packet.flags = SPRITE_BOTTOM_LEFT;
     sprite_set_image_rect(&packet, BMP_ADV_CHOSAKU, 0, 0, 250, 34);
     SprToBuf(&packet);
     sprite_clear_wide_anchor();
@@ -428,7 +429,7 @@ s32 title_demo_race_update(RaceState *race) {
     } else {
         race->flags |= RACE_FLAG_SUSPENDED;
         font_reset();
-        font_set_align(9);
+        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
         font_enable_shadow();
         font_set_z(0.1f);
         switch (title_steps[title_demo_step].cmd) {
@@ -5046,7 +5047,7 @@ static void draw_line(char *text, f32 y) {
     font_reset();
     font_set_scale(0.75f, 0.75f);
     font_set_z(0.07f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos(320.0f, y);
     font_set_spacing(-1.0f, 8.0f);
     font_print(text);
@@ -5060,9 +5061,9 @@ static void draw_yes_no(u8 *no, f32 z) {
     font_reset();
     font_set_scale(0.75f, 0.75f);
     font_set_z(z);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos(288.0f, 320.0f);
-    font_set_align(10);
+    font_set_align(TEXT_RIGHT | TEXT_MIDDLE);
     if (*no == 0) {
         font_begin_highlight_bounds();
         font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
@@ -5074,7 +5075,7 @@ static void draw_yes_no(u8 *no, f32 z) {
         font_printf("%s", title_memcard_text[TITLE_TEXT_YES][main_language]);
     }
     font_set_pos(352.0f, 320.0f);
-    font_set_align(8);
+    font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     if (*no == 0) {
         font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
         font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
@@ -5099,7 +5100,7 @@ static inline void begin_text_style(void) {
         font_set_spacing(-1.0f, 8.0f);
     } else {
         font_set_space_scale(0.5f);
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_spacing(-1.0f, 4.0f);
     }
 }
@@ -5130,7 +5131,7 @@ static void draw_line(char *text, f32 y) {
     begin_text_style();
     font_set_scale(0.75f, 0.75f);
     font_set_z(0.07f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos(320.0f, y);
     font_print(text);
     end_text_style();
@@ -5142,14 +5143,14 @@ void title_draw_yes_no_at(s32 y, u8 *no, f32 z) {
     font_reset();
     font_set_scale(0.75f, 0.75f);
     font_set_z(z);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     if (main_language != LANGUAGE_JAPANESE) {
         font_set_space_scale(0.5f);
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_spacing(0.0f, 4.0f);
     }
     font_set_pos(288.0f, y);
-    font_set_align(10);
+    font_set_align(TEXT_RIGHT | TEXT_MIDDLE);
     if (*no == 0) {
         font_begin_highlight_bounds();
         font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
@@ -5161,7 +5162,7 @@ void title_draw_yes_no_at(s32 y, u8 *no, f32 z) {
         font_printf("%s", title_memcard_text[TITLE_TEXT_YES][main_language]);
     }
     font_set_pos(352.0f, y);
-    font_set_align(8);
+    font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     if (*no == 0) {
         font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
         font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
@@ -5180,14 +5181,14 @@ void title_draw_yes_no(u8 *no, f32 z) {
     font_reset();
     font_set_scale(0.75f, 0.75f);
     font_set_z(z);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     if (main_language != LANGUAGE_JAPANESE) {
         font_set_space_scale(0.5f);
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_spacing(0.0f, 4.0f);
     }
     font_set_pos(288.0f, 320.0f);
-    font_set_align(10);
+    font_set_align(TEXT_RIGHT | TEXT_MIDDLE);
     if (*no == 0) {
         font_begin_highlight_bounds();
         font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
@@ -5199,7 +5200,7 @@ void title_draw_yes_no(u8 *no, f32 z) {
         font_printf("%s", title_memcard_text[TITLE_TEXT_YES][main_language]);
     }
     font_set_pos(352.0f, 320.0f);
-    font_set_align(8);
+    font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     if (*no == 0) {
         font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
         font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
@@ -5609,12 +5610,12 @@ void title_memcard_main(void) {
             font_reset();
             font_set_scale(0.75f, 0.75f);
             font_set_z(0.09f - 0.07f);
-            font_set_align(9);
+            font_set_align(TEXT_CENTER | TEXT_MIDDLE);
             font_set_pos(320.0f, 220.0f);
             font_set_spacing(-1.0f, 8.0f);
 #if VERSION != VERSION_JPN
             if (main_language != LANGUAGE_JAPANESE) {
-                font_enable_flags(0x80000000);
+                font_enable_flags(FONT_PROPORTIONAL);
                 font_set_space_scale(0.5f);
                 font_set_spacing(-1.0f, 4.0f);
             }

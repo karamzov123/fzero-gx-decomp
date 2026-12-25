@@ -1121,7 +1121,7 @@ void car_phys_end_frame(CarBody *car) {
                 car_data = car_get_data(car->index);
                 if (!(car->flags2 & BODY2_EXPLODED)) {
                     car->flags2 |= BODY2_EXPLODES;
-                    car_data->flags |= 0x200000;
+                    car_data->flags |= CAR_FLAG_DESTROYED;
                 }
                 car->flags2 |= BODY2_EXPLODED;
                 if (game_total_frame_count + car->index == 0) {
@@ -1210,8 +1210,8 @@ void car_phys_crash(CarBody *self) {
         self->angular_momentum.z = zero;
         self->speed = zero;
         self->flags2 &= ~BODY2_EXPLODED;
-        result->flags &= ~0x200000;
-        result->flags |= 0x1000000;
+        result->flags &= ~CAR_FLAG_DESTROYED;
+        result->flags |= CAR_FLAG_GONE;
     }
 }
 /* fzgx:end car_phys_crash */
@@ -4002,7 +4002,7 @@ void car_phys_update_wreck(CarBody *body) {
             if (!(body->flags2 & (BODY2_WRECKED | BODY2_EXPLODED))) {
                 body->flags2 |= BODY2_EXPLODED;
                 body->flags2 |= BODY2_EXPLODES;
-                car->flags |= 0x200000;
+                car->flags |= CAR_FLAG_DESTROYED;
                 if ((s8)(u8)body->port != -1) {
                     RumbleSetUnlessRetired((s8)(u8)body->port, (void *)(2), (void *)(0x1e));
                 }

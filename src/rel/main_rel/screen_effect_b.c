@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/hud_flag.h"
 #include "game/image_id.h"
 #include "game/float_constants.h"
@@ -506,7 +507,7 @@ void stage_draw_course_map_image(s32 large) {
         packet2.x = 0.0f;
         packet2.y = 0.0f;
         packet2.z += 0.02f;
-        packet2.flags |= 0x800000;
+        packet2.flags |= SPRITE_PIXELS;
         packet2.format = format;
         packet2.width = width;
         packet2.height = height;
@@ -539,7 +540,7 @@ void stage_draw_course_map_image(s32 large) {
     packet.x = x;
     packet.y = y;
     packet.z += 0.02f;
-    packet.flags |= 0x800000;
+    packet.flags |= SPRITE_PIXELS;
     packet.format = format;
     packet.width = width;
     packet.height = height;

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
+#include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/inline_math.h"
 #include "rel/main_rel/spline_api.h"
@@ -4367,7 +4368,7 @@ void profile_driver_init(void) {
     char buf[2048];
 
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(2);
     font_set_scale(0.625f, 0.625f);
 #if VERSION == VERSION_JPN

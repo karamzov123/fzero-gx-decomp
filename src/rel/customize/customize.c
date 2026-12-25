@@ -1,3 +1,5 @@
+#include "game/sprite_flags.h"
+#include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
 #include "game/flag_bit.h"
 #include "dolphin/card.h"
@@ -889,7 +891,7 @@ void customize_draw_card_message(const char *text) {
     font_set_spacing(-1.0f, 8.0f);
 #if VERSION != VERSION_JPN
     if (main_language != LANGUAGE_JAPANESE) {
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_space_scale(0.5f);
         font_set_spacing(-1.0f, 4.0f);
     }
@@ -924,16 +926,16 @@ CUSTOMIZE_LOCAL void customize_draw_yes_no(u8 *choice) {
 #if VERSION == VERSION_JPN
     font_set_z(0.09f);
 #endif
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
 #if VERSION != VERSION_JPN
     if (main_language != LANGUAGE_JAPANESE) {
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_space_scale(0.5f);
         font_set_spacing(-1.0f, 4.0f);
     }
 #endif
     font_set_pos(288.0f, CUSTOMIZE_CONFIRM_Y);
-    font_set_align(10);
+    font_set_align(TEXT_RIGHT | TEXT_MIDDLE);
     if (*choice == 0) {
         font_begin_highlight_bounds();
         font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
@@ -947,7 +949,7 @@ CUSTOMIZE_LOCAL void customize_draw_yes_no(u8 *choice) {
         font_printf("%s", customize_yes_texts[main_language]);
     }
     font_set_pos(352.0f, CUSTOMIZE_CONFIRM_Y);
-    font_set_align(8);
+    font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     if (*choice == 0) {
         font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
         font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
@@ -974,16 +976,16 @@ CUSTOMIZE_LOCAL void customize_draw_card_slot_choice(u8 *choice) {
     font_reset();
     font_set_scale(0.75f, 0.75f);
     font_set_z(0.09f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
 #if VERSION != VERSION_JPN
     if (main_language != LANGUAGE_JAPANESE) {
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_space_scale(0.5f);
         font_set_spacing(-1.0f, 4.0f);
     }
 #endif
     font_set_pos(288.0f, 300.0f);
-    font_set_align(10);
+    font_set_align(TEXT_RIGHT | TEXT_MIDDLE);
     if (*choice == 0) {
         font_begin_highlight_bounds();
         font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
@@ -995,7 +997,7 @@ CUSTOMIZE_LOCAL void customize_draw_card_slot_choice(u8 *choice) {
         font_printf("%s", customize_card_slot_names[0][main_language]);
     }
     font_set_pos(352.0f, 300.0f);
-    font_set_align(8);
+    font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     if (*choice == 0) {
         font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
         font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
@@ -1025,13 +1027,13 @@ void customize_draw_dialog_text(s32 y, const char *text) {
     font_reset();
     font_set_scale(0.75f, 0.75f);
     font_set_z(0.09f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     message_position(y);
     font_set_spacing(-1.0f, 8.0f);
 
 #if VERSION != VERSION_JPN
     if (main_language != LANGUAGE_JAPANESE) {
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_space_scale(0.5f);
         font_set_spacing(-1.0f, 4.0f);
     }
@@ -1067,16 +1069,16 @@ CUSTOMIZE_LOCAL void customize_draw_card_slot_choice(u8 *choice) {
     font_reset();
     font_set_scale(0.75f, 0.75f);
     font_set_z(0.09f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
 #if VERSION != VERSION_JPN
     if (main_language != LANGUAGE_JAPANESE) {
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_space_scale(0.5f);
         font_set_spacing(-1.0f, 4.0f);
     }
 #endif
     font_set_pos(288.0f, 300.0f);
-    font_set_align(10);
+    font_set_align(TEXT_RIGHT | TEXT_MIDDLE);
     if (*choice == 0) {
         font_begin_highlight_bounds();
         font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
@@ -1088,7 +1090,7 @@ CUSTOMIZE_LOCAL void customize_draw_card_slot_choice(u8 *choice) {
         font_printf("%s", customize_card_slot_names[0][main_language]);
     }
     font_set_pos(352.0f, 300.0f);
-    font_set_align(8);
+    font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     if (*choice == 0) {
         font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
         font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
@@ -1127,12 +1129,12 @@ static inline void customize_draw_card_dialog_text(const char *text, f32 y) {
     font_reset();
     font_set_scale(0.75f, 0.75f);
     font_set_z(0.09f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos(320.0f, y);
     font_set_spacing(-1.0f, 8.0f);
 #if VERSION != VERSION_JPN
     if (main_language != LANGUAGE_JAPANESE) {
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_space_scale(0.5f);
         font_set_spacing(-1.0f, 4.0f);
     }
@@ -2155,7 +2157,7 @@ void customize_load_garage_machines(void) {
         if ((m->flags & 0x80000000) == 0) continue;
         if ((m->flags & 0x40000000) != 0) {
             m->entrant.part_count = 3;
-            entry->flags = 0x04000000;
+            entry->flags = CAR_FLAG_CUSTOM;
             entry->parts = src;
         } else {
             m->entrant.car = m->car;
@@ -2175,7 +2177,7 @@ void customize_load_garage_machines(void) {
             dst->flags = 0x20000000;
             emb_projection_setup_machine(m, dst);
             if ((m->flags & 0x40000000) != 0) {
-                entry->flags &= ~0x04000000;
+                entry->flags &= ~CAR_FLAG_CUSTOM;
                 entry->parts = 0;
             } else m->entrant.car = machine;
         }
@@ -2473,9 +2475,9 @@ void customize_free_garage_machines(void) {
         if (entry->emblem_models != 0) {
             /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if (BIT_TEST_MSB(customize_garage[i].flags, 0)) {
-                entry->flags |= 0x04000000;
+                entry->flags |= CAR_FLAG_CUSTOM;
                 car_free_emblem_models(entry);
-                entry->flags &= ~0x04000000;
+                entry->flags &= ~CAR_FLAG_CUSTOM;
             } else car_free_emblem_models(entry);
             entry->emblem_models = 0;
         }

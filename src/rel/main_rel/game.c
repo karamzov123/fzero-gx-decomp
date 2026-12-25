@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
 #include "game/hud_flag.h"
 #include "game/image_id.h"
@@ -1182,9 +1183,9 @@ void disp_fail_record(void *context) {
     font_set_space_scale(0.4f);
 #endif
     font_set_scale(0.75f, 0.75f);
-    font_set_align(1);
+    font_set_align(TEXT_CENTER);
     font_set_alpha(fade);
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     if (game_fail_message == 0) {
         game_fail_message = bg_win_translate_string(game_fail_record_messages[message]);
     }
@@ -1197,7 +1198,7 @@ void disp_fail_record(void *context) {
     packet.x = x;
     packet.y = 16.0f + 0.5f * (45.0f + height);
     packet.z = 0.0008f;
-    packet.flags = 0xA;
+    packet.flags = SPRITE_CENTER;
     packet.alpha = alpha;
     packet.image = BMP_COM_WINDOW;
     sprite_draw_nine_slice_tiled(&packet, (s32)(18.0f * grow), (s32)(45.0f * grow), (s32)((50.0f + width) * open),
@@ -1304,9 +1305,9 @@ void game_format_prize_message(TicketMessage *msg) {
     font_set_scale(VERSION_SELECT(0.8f, 0.8f, 0.75f), VERSION_SELECT(0.8f, 0.8f, 0.75f));
     font_set_space_scale(0.4f);
 #if VERSION != VERSION_JPN
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
 #endif
-    font_set_align(1);
+    font_set_align(TEXT_CENTER);
     previous_markup = font_set_furigana_markup(1);
     msg->width = 80.0f + font_get_max_width(msg->text);
     msg->height = 60.0f + font_get_height(msg->text);
@@ -1347,8 +1348,8 @@ void disp_ticket_message(void *context) {
     font_reset();
     font_enable_shadow();
     font_set_z(0.0006f);
-    font_set_align(1);
-    font_enable_flags(0x80000000);
+    font_set_align(TEXT_CENTER);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_space_scale(0.4f);
     font_set_alpha(alpha);
     font_set_scale(0.8f, 0.8f);
@@ -1366,7 +1367,7 @@ void disp_ticket_message(void *context) {
     packet.x = box->x;
     packet.y = (box->y - 10) + (0.5f * box->height);
     packet.z = 0.0008f;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     packet.alpha = box->open;
     packet.image = BMP_COM_WINDOW;
     sprite_draw_nine_slice_tiled(&packet, (u32)(18.0f * fade), (u32)(45.0f * fade), w, h);
@@ -1685,7 +1686,7 @@ static void game_draw_replay_strip(void)
     }
     packet.y = 470.0f;
     value = (game_frame_count % 60) * 0x444;
-    packet.flags = 13;
+    packet.flags = SPRITE_BOTTOM_LEFT;
     packet.scale_x = 0.0625f;
     for (n = 0, i = 0; n < 16; n++, i += 0x800) {
         s = 1.0f + mathutil_sin((s16)(value - i));
@@ -2009,10 +2010,10 @@ s32 game_open_menu(u32 flags, u8 kind) {
 #if VERSION != VERSION_JPN
     font_reset();
     font_enable_shadow();
-    font_set_align(1);
+    font_set_align(TEXT_CENTER);
     font_set_space_scale(0.4f);
-    font_enable_flags(0x80000000);
-    font_set_type(0x2A);
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_type(FONT_ASC_24x24);
     font_set_scale(0.75f, 0.75f);
 #endif
     count = 0;
@@ -2228,15 +2229,15 @@ void game_menu_disp(void *context) {
     font_reset();
     font_enable_shadow();
     font_set_z(0.0006f);
-    font_set_align(1);
+    font_set_align(TEXT_CENTER);
     font_set_space_scale(0.4f);
     t = 2.0f * (game_menu_open_amount - 0.5f);
     if (t < 0.0f) {
         t = 0.0f;
     }
     fade = t * (1.0f - game_menu_confirm_fade);
-    font_enable_flags(0x80000000);
-    font_set_type(0x2A);
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_type(FONT_ASC_24x24);
     font_set_scale(0.75f, 0.75f * fade);
     alpha = 4.0f * (fade - 0.75f);
     width = 0.0f;
@@ -2272,7 +2273,7 @@ void game_menu_disp(void *context) {
         fade = 1.0f;
     }
     font_set_alpha(fade * fade);
-    font_set_type(5);
+    font_set_type(FONT_ASC_18x18);
     font_set_pos(game_menu_x, (game_menu_y - 38.0f) + (1.0f - fade) * height);
     font_set_scale(1.0f, 1.0f);
     font_print("F-ZERO GX");
@@ -2308,9 +2309,9 @@ void game_menu_disp(void *context) {
             char *question;
 #endif
 
-            font_set_type(0x2A);
+            font_set_type(FONT_ASC_24x24);
             font_set_scale(0.75f, 0.75f * game_menu_confirm_fade);
-            font_set_align(1);
+            font_set_align(TEXT_CENTER);
             fade = 2.0f * (game_menu_confirm_fade * game_menu_open_amount - 0.5f);
             if (fade < 0.0f) {
                 fade = 0.0f;
@@ -5503,7 +5504,7 @@ void game_customize_init(void) {
             } else {
                 race_select.players[i].color_bit = 1 << (car->cv % 4);
             }
-            if (!(car->flags & 0x04000000)) {
+            if (!(car->flags & CAR_FLAG_CUSTOM)) {
                 if (car->archive_id != -1) {
                     car_set_color(car, car->cv, game_customize_machine_config.first_color);
                 }
@@ -5626,7 +5627,7 @@ void game_customize_exit(void) {
 
     for (i = 0; i < 4; i++) {
         drv = car_get_port_data((s8)i);
-        if (drv != NULL && !(drv->flags & 0x04000000)) {
+        if (drv != NULL && !(drv->flags & CAR_FLAG_CUSTOM)) {
             game_customize_car_models[drv->kind].cv = drv->cv;
             for (k = 0; k < 6; k++) {
                 obj = drv->lods[k].info;
@@ -5647,7 +5648,7 @@ void game_customize_exit(void) {
         car = car_get_port_data((s8)i);
         if (car != NULL) {
             if (race_select.players[i].color_bit != (u8)(1 << car->cv)) {
-                if (car->flags & 0x04000000) {
+                if (car->flags & CAR_FLAG_CUSTOM) {
                     for (k = 0; k < 8; k++) {
                         if ((1 << k) == race_select.players[i].color_bit) {
                             break;
@@ -6702,7 +6703,7 @@ void game_over_main(void)
 
         packet.color = color;
     }
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     packet.alpha = CLAMP_LOW_FIRST(0.25f * (game_submode_timer - 240) / 60.0f, 0.0f, 1.0f);
     packet.z = 60.0f;
     SprToBuf(&packet);
@@ -6718,7 +6719,7 @@ void game_over_main(void)
 
         packet.color = color;
     }
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     packet.alpha = CLAMP_LOW_FIRST(0.25f * (game_submode_timer - 240) / 60.0f, 0.0f, 1.0f);
     packet.z = 50.0f;
     SprToBuf(&packet);
@@ -6727,7 +6728,7 @@ void game_over_main(void)
     packet.image = BMP_GOV_GAMEOVER;
     packet.x = 320.0f;
     packet.y = 240.0f;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     packet.alpha = CLAMP_LOW_FIRST(0.5f * (game_submode_timer - 60) / 60.0f, 0.0f, 1.0f);
     packet.z = 40.0f;
     SprToBuf(&packet);
@@ -7790,10 +7791,10 @@ void game_draw_menu_widget_confirm(GameMenuWidget *obj) {
     font_reset();
     font_enable_shadow();
     font_set_z(obj->z - 0.001f);
-    font_set_align(1);
+    font_set_align(TEXT_CENTER);
     font_set_space_scale(0.4f);
-    font_enable_flags(0x80000000);
-    font_set_type(0x2a);
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_type(FONT_ASC_24x24);
     font_set_scale(0.75f, 0.75f * obj->open);
     obj->width = (s32)(150.0f + font_get_max_width(text));
     if (obj->width < 360.0f) {
@@ -7920,7 +7921,7 @@ void GameMenuWidgetDisp(GameMenuWidget *obj) {
     packet.x = obj->x;
     packet.y = obj->y;
     packet.z = obj->z;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     packet.image = BMP_COM_WINDOW;
     packet.alpha = obj->open;
     frameWidth = 3.0f * (18.0f * obj->open);

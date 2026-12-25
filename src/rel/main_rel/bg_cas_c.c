@@ -572,7 +572,7 @@ u8 emb_projection_setup_machine(MachineRecord *src, EmbProjection *ctx) {
     if (obj == NULL) {
         return 0;
     }
-    if (obj->flags & 0x4000000) {
+    if (obj->flags & CAR_FLAG_CUSTOM) {
         for (j = 0; j < 3; j++) {
             if (obj->parts == 0) {
                 return 0;
@@ -652,7 +652,7 @@ s32 emb_projection_can_draw_car(EmbProjection *projector) {
     if (BIT_TEST_MSB(car->flags, 5) && car->parts == 0) {
         return 0;
     }
-    if ((car->flags & 0x200000) != 0) {
+    if ((car->flags & CAR_FLAG_DESTROYED) != 0) {
         return 0;
     }
     body = car->body;
@@ -673,7 +673,7 @@ void emb_projection_draw_depth_part(EmbProjection *projector, EmbProjectionView 
     if (projector != 0) {
         car = projector->car;
         lod = (s8)car->lod;
-        if ((car->flags & 0x4000000) != 0) {
+        if ((car->flags & CAR_FLAG_CUSTOM) != 0) {
             cockpit = 0;
             booster = 0;
             {
@@ -746,7 +746,7 @@ void emb_projection_draw_on_car(EmbProjection *projector, EmbProjectionView *vie
     }
     if (index == 0) {
         car_draw_body_emblem(racer, value);
-    } else if (racer->flags & BODY_CPU_CONTROL) {
+    } else if (racer->flags & CAR_FLAG_CUSTOM) {
         car_draw_emblem_part_placed(racer, part, value);
     } else {
         car_draw_emblem_part_animated(racer, part, value);
@@ -784,7 +784,7 @@ void emb_projection_draw_part(EmbProjection *projector, EmbProjectionView *view)
         objput_set_dst_alpha(1, 0xFF);
         if (index == 0) {
             car_draw_body_emblem(racer, value);
-        } else if (racer->flags & BODY_CPU_CONTROL) {
+        } else if (racer->flags & CAR_FLAG_CUSTOM) {
             car_draw_emblem_part_placed(racer, part, value);
         } else {
             car_draw_emblem_part_animated(racer, part, value);

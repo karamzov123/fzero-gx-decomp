@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
 #include "game/flag_bit.h"
@@ -230,7 +231,7 @@ void Scenario_Disp(void *context) {
         packet.x = 0.0f;
         packet.y = 0.0f;
         packet.z = 300.0f;
-        packet.flags = 5;
+        packet.flags = SPRITE_TOP_LEFT;
         packet.scale_x *= 640.0f / bitmap_get_image_width(BMP_WHITE_MASK8X8);
         packet.scale_y *= 480.0f / bitmap_get_image_width(BMP_WHITE_MASK8X8);
         packet.color = black;
@@ -250,7 +251,7 @@ void Scenario_Disp(void *context) {
             packet.x = 0.0f;
             packet.y = 0.0f;
             packet.z = 300.0f - i;
-            packet.flags = 5;
+            packet.flags = SPRITE_TOP_LEFT;
             packet.scale_x *= 640.0f / bitmap_get_image_width(BMP_WHITE_MASK8X8);
             packet.scale_y *= 480.0f / bitmap_get_image_width(BMP_WHITE_MASK8X8);
             packet.color = scenario_fade_colors[i];

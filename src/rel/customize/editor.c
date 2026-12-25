@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/flag_bit.h"
 #include "rel/customize/toolkit_api.h"
@@ -310,7 +311,7 @@ void customize_editor_draw_window(s16 time) {
     p.z = 90.0f;
     p.scale_x = 32.0f;
     p.scale_y = 32.0f;
-    p.flags = 0x400000A;
+    p.flags = SPRITE_CALLBACK | SPRITE_CENTER;
     p.alpha = 0.0f;
     p.vertex_callback = customize_editor_draw_checkerboard;
     SprToBuf(&p);
@@ -320,10 +321,10 @@ void customize_editor_draw_window(s16 time) {
     p.x = 184.0f;
     p.y = 86.0f;
     p.z = 100.0f;
-    p.flags = 5;
+    p.flags = SPRITE_TOP_LEFT;
     SprToBuf(&p);
     p.x = bitmap_get_image_width(p.image) + 184;
-    p.flags |= 0x80000;
+    p.flags |= SPRITE_FLIP_X;
     SprToBuf(&p);
     if (editor->flags & 0x80000000) {
         customize_editor_draw_grid(192, 105);
@@ -335,22 +336,22 @@ void customize_editor_draw_window(s16 time) {
     p.y = 88.0f;
     p.z = 90.0f;
     p.alpha = 0.5f + customize_editor_window.fade / 10.0f;
-    p.flags = 5;
+    p.flags = SPRITE_TOP_LEFT;
     SprToBuf(&p);
     p.x = 420.0f;
     p.y = 88.0f;
     p.z = 90.0f;
-    p.flags = 0x80005;
+    p.flags = SPRITE_FLIP_X | SPRITE_TOP_LEFT;
     SprToBuf(&p);
     p.x = 175.0f;
     p.y = 334.0f;
     p.z = 90.0f;
-    p.flags = 0x100005;
+    p.flags = SPRITE_FLIP_Y | SPRITE_TOP_LEFT;
     SprToBuf(&p);
     p.x = 420.0f;
     p.y = 334.0f;
     p.z = 90.0f;
-    p.flags |= 0x80000;
+    p.flags |= SPRITE_FLIP_X;
     SprToBuf(&p);
 
     p = sprite_default_packet;
@@ -358,7 +359,7 @@ void customize_editor_draw_window(s16 time) {
     p.x = 202 + (half_w + (editor->x - x)) * customize_editor_window.zoom * 4 + customize_editor_window.zoom * 2;
     p.y = 94 + (half_h + (editor->y - y)) * customize_editor_window.zoom * 4 + customize_editor_window.zoom * 2;
     p.z = 29.0f;
-    p.flags = 10;
+    p.flags = SPRITE_CENTER;
     SprToBuf(&p);
     GXInvalidateTexAll();
 
@@ -367,7 +368,7 @@ void customize_editor_draw_window(s16 time) {
     p.y = 232.0f;
     p.z = 50.0f;
     p.scale_x = p.scale_y = 4.0f * customize_editor_window.zoom;
-    p.flags = 0x400000A;
+    p.flags = SPRITE_CALLBACK | SPRITE_CENTER;
     p.vertex_callback = sprite_load_pixels_callback;
     if (customize_editor_window.zoom > 1) {
         sprite_set_rect(&p, x - half_w, y - half_h, half_w * 2, half_h * 2, 64, 64);
@@ -380,7 +381,7 @@ void customize_editor_draw_window(s16 time) {
     p.z = 50.0f;
     p.scale_x = 1.0f;
     p.scale_y = 480.0f / 448.0f;
-    p.flags = 5;
+    p.flags = SPRITE_TOP_LEFT;
     sprite_add_pixels(&p, 5, 64, 64, editor->canvas);
 
     color = color_picker_get_color();
@@ -393,7 +394,7 @@ void customize_editor_draw_window(s16 time) {
     p.y = 232.0f;
     p.z = 30.0f;
     p.scale_x = p.scale_y = 4.0f * customize_editor_window.zoom;
-    p.flags = 10;
+    p.flags = SPRITE_CENTER;
     p.vertex_callback = sprite_load_pixels_callback;
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (!BIT_TEST_MSB(customize_editor_window.flags, 2)) {
@@ -418,7 +419,7 @@ void customize_editor_draw_window(s16 time) {
     p.z = 30.0f;
     p.scale_x = 1.0f;
     p.scale_y = 480.0f / 448.0f;
-    p.flags = 5;
+    p.flags = SPRITE_TOP_LEFT;
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (!BIT_TEST_MSB(customize_editor_window.flags, 2)) {
         p.color.r = p.color.g = p.color.b = 255 - pulse * 2;
@@ -551,7 +552,7 @@ void customize_editor_draw_grid(s16 x, s16 y) {
     count = 0x100 / width - 1;
     p = sprite_default_packet;
     p.image = BMP_COM_WAKU;
-    p.flags = 5;
+    p.flags = SPRITE_TOP_LEFT;
     p.z = 28.0f;
     p.color_add = (GXColor){0xFF, 0xFF, 0xFF, 0xFF};
     for (i = 0; i < count; i++) {

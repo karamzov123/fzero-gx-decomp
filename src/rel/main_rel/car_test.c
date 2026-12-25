@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/float_constants.h"
 #include "dol/av.h"
 #include "dol/mathutil_angle.h"
@@ -311,16 +312,16 @@ void car_test_draw_hud(CarTest *test) {
         car_draw_model_tex_info(*test->cars[test->car].lods[test->lod].models, tex_index, test->lod * 150 + 10, 300, 0xFF000000, 0.5f);
         return;
     }
-    font_set_align(1);
+    font_set_align(TEXT_CENTER);
     font_set_pos(320.0f, 30.0f);
     font_printf("%s\n", test->mode_names[test->mode]);
-    font_set_align(0);
+    font_set_align(TEXT_LEFT);
     font_set_scale(0.5f, 1.0f);
     font_printf("%s\n", test->mode_help[test->mode]);
     font_set_scale(1.0f, 1.0f);
     switch (car_test_scene->mode) {
     case CAR_TEST_MODE_TOP:
-        font_set_align(0);
+        font_set_align(TEXT_LEFT);
         font_set_pos(120.0f, 100.0f);
         for (i = 0; i < 5; i++) {
             if (i != 0) {
@@ -341,7 +342,7 @@ void car_test_draw_hud(CarTest *test) {
         font_set_scale(1.0f, 1.0f);
         break;
     case CAR_TEST_MODE_CHECK:
-        font_set_align(0);
+        font_set_align(TEXT_LEFT);
         font_set_pos(10.0f, 200.0f);
         font_set_scale(0.5f, 1.0f);
         font_printf("[Spec]\n");
@@ -378,7 +379,7 @@ void car_test_draw_hud(CarTest *test) {
         }
         break;
     case CAR_TEST_MODE_LIGHT_CHG:
-        font_set_align(0);
+        font_set_align(TEXT_LEFT);
         font_set_pos(10.0f, 200.0f);
         font_set_scale(0.5f, 1.0f);
         font_printf("[Spec]\n");
@@ -407,7 +408,7 @@ void car_test_draw_hud(CarTest *test) {
         AvModelArchive *info = test->cars[test->car].lods[test->lod].info;
         struct AvTextureList *tex = test->cars[test->car].tex[test->cars[test->car].cv % 4];
 
-        font_set_align(0);
+        font_set_align(TEXT_LEFT);
         font_set_pos(10.0f, 100.0f);
         font_set_scale(0.5f, 0.5f);
         if (test->model == info->count) {
@@ -462,7 +463,7 @@ void car_test_draw_hud(CarTest *test) {
         break;
     }
     case CAR_TEST_MODE_BGCOL_CHG:
-        font_set_align(0);
+        font_set_align(TEXT_LEFT);
         font_set_pos(120.0f, 200.0f);
         font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
         if (test->channel != 0) {
@@ -493,7 +494,7 @@ void car_test_draw_hud(CarTest *test) {
     case CAR_TEST_MODE_ALL_DISP:
         return;
     }
-    font_set_align(0);
+    font_set_align(TEXT_LEFT);
     font_set_pos(120.0f, 420.0f);
     {
         char *cv_names[8] = {"CARCV0", "CARCV1", "CARCV2", "CARCV3",

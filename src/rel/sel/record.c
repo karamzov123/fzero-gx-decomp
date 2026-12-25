@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "rel/main_rel/spline_api.h"
 #include "dolphin/gx/GXInternal.h"
@@ -224,7 +225,7 @@ static void record_draw_dialog_box(const char *str, s32 y) {
     packet.x = 320.0f;
     packet.y = 240.0f;
     packet.z = 0.1f;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     sprite_draw_nine_slice(&packet, 400.0f, 200.0f, 13.0f, 26.0f);
     font_set_furigana_markup(1);
     font_set_furigana_offset_y(1.5f);
@@ -232,10 +233,10 @@ static void record_draw_dialog_box(const char *str, s32 y) {
     font_set_scale(0.75f, 0.75f);
     font_set_z(0.09f);
 #if VERSION != VERSION_JPN
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_space_scale(0.5f);
 #endif
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos(320.0f, y);
     font_set_spacing(-1.0f, 8.0f);
     font_print(str);
@@ -255,13 +256,13 @@ static
     font_reset();
     font_set_scale(0.75f, 0.75f);
     font_set_z(0.09f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
 #if VERSION != VERSION_JPN
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_space_scale(0.5f);
 #endif
     font_set_pos(288.0f, y);
-    font_set_align(10);
+    font_set_align(TEXT_RIGHT | TEXT_MIDDLE);
     if (!choice) {
         font_begin_highlight_bounds();
         font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
@@ -273,7 +274,7 @@ static
         font_printf("%s", sEraseYes[main_language]);
     }
     font_set_pos(352.0f, y);
-    font_set_align(8);
+    font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     if (!choice) {
         font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
         font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
@@ -391,7 +392,7 @@ void record_draw(void) {
         packet.x = 320.0f;
         packet.y = 240.0f;
         packet.z = 0.1f;
-        packet.flags = 10;
+        packet.flags = SPRITE_CENTER;
         sprite_draw_nine_slice(&packet, 400.0f, 200.0f, 13.0f, 26.0f);
         str = sEraseQuestion[main_language];
         font_set_furigana_markup(1);
@@ -400,10 +401,10 @@ void record_draw(void) {
         font_set_scale(0.75f, 0.75f);
         font_set_z(0.09f);
 #if VERSION != VERSION_JPN
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_space_scale(0.5f);
 #endif
-        font_set_align(9);
+        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
         font_set_pos(320.0f, 220.0f);
         font_set_spacing(-1.0f, 8.0f);
         font_print(str);

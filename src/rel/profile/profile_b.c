@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
@@ -174,8 +175,8 @@ void profile_draw_title_bar(s16 car) {
     SprToBuf(&packet);
 
     font_reset();
-    font_set_type(5);
-    font_enable_flags(0x80000000);
+    font_set_type(FONT_ASC_18x18);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_vertex_callback(sprite_skew_callback);
     font_set_vertex_callback_param(5.0f);
     font_set_scale(1.4444444f, 1.4444444f);
@@ -193,7 +194,7 @@ void profile_draw_title_bar(s16 car) {
     font_printf(rob_chara_names[sels_get_car_chara_id(car)]);
     if (profile_state.language == LANGUAGE_JAPANESE) {
         font_reset();
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_style(2);
         font_set_scale(0.5f, 0.5f);
         font_set_alpha(1.0f);
@@ -202,8 +203,8 @@ void profile_draw_title_bar(s16 car) {
     }
 
     font_reset();
-    font_set_type(5);
-    font_enable_flags(0x80000000);
+    font_set_type(FONT_ASC_18x18);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_vertex_callback(sprite_skew_callback);
     font_set_vertex_callback_param(5.0f);
     font_set_scale(1.0f, 1.0f);
@@ -218,7 +219,7 @@ void profile_draw_title_bar(s16 car) {
         FontColor color = { 0xFF, 0xFF, 0x00, 0x00 };
         font_set_color(color);
     }
-    font_set_align(2);
+    font_set_align(TEXT_RIGHT);
 #if VERSION == VERSION_PAL
     font_printf_fit_width(133.0f, "%s%02d", profile_texts[0][profile_state.language], car == CAR_DARKS ? 0 : (car > 30 ? car : car + 1));
 #else
@@ -226,7 +227,7 @@ void profile_draw_title_bar(s16 car) {
 #endif
 
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(2);
     font_set_scale(0.5f, 0.5f);
     font_enable_shadow();
@@ -234,7 +235,7 @@ void profile_draw_title_bar(s16 car) {
     font_set_z(5.0f);
     x = shift + 624;
     font_set_pos(x, 98.0f);
-    font_set_align(2);
+    font_set_align(TEXT_RIGHT);
     switch (profile_state.language) {
     case LANGUAGE_JAPANESE:
         font_printf(rob_chara_names_japanese[sels_get_car_chara_id(car)]);
@@ -293,8 +294,8 @@ void profile_draw_selection_footer(s16 car) {
     sprite_draw_nine_slice_margins(&packet, 504.0f, height, 5.0f, 5.0f, 24.0f, 8.0f);
 
     font_reset();
-    font_set_type(5);
-    font_enable_flags(0x80000000);
+    font_set_type(FONT_ASC_18x18);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_vertex_callback(sprite_skew_callback);
     font_set_vertex_callback_param(5.0f);
     font_set_scale(0.7777778f, 0.7777778f);
@@ -320,8 +321,8 @@ void profile_draw_selection_footer(s16 car) {
 #endif
 
     font_reset();
-    font_set_type(5);
-    font_enable_flags(0x80000000);
+    font_set_type(FONT_ASC_18x18);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_vertex_callback(sprite_skew_callback);
     font_set_vertex_callback_param(5.0f);
     font_set_scale(1.4444444f, 1.4444444f);
@@ -376,8 +377,8 @@ void profile_draw_machine_emblem_panel(s16 car, s16 x, s16 y) {
     sprite_draw_nine_slice_margins(&packet, 248.0f, height, 5.0f, 5.0f, 24.0f, 8.0f);
 
     font_reset();
-    font_set_type(5);
-    font_enable_flags(0x80000000);
+    font_set_type(FONT_ASC_18x18);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_vertex_callback(sprite_skew_callback);
     font_set_vertex_callback_param(5.0f);
     font_set_scale(0.7777778f, 0.7777778f);
@@ -402,15 +403,15 @@ void profile_draw_machine_emblem_panel(s16 car, s16 x, s16 y) {
 #endif
     packet.z = 0.5f;
     packet.alpha = alpha;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     SprToBuf(&packet);
 
     if (profile_state.language == LANGUAGE_JAPANESE) {
         font_reset();
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_style(2);
         font_set_scale(0.5f, 0.5f);
-        font_set_align(9);
+        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
         font_set_pos(x + 124, y + 64);
         font_set_alpha(alpha);
         font_set_z(0.5f);
@@ -476,8 +477,8 @@ void profile_draw_pilot_bio_panel(s16 car) {
     packet.alpha = 0.6f;
     sprite_draw_nine_slice_margins(&packet, 248.0f, height, 5.0f, 5.0f, 24.0f, 8.0f);
     font_reset();
-    font_set_type(5);
-    font_enable_flags(0x80000000);
+    font_set_type(FONT_ASC_18x18);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_vertex_callback(sprite_skew_callback);
     font_set_vertex_callback_param(5.0f);
     font_set_scale(0.7777778f, 0.7777778f);
@@ -495,7 +496,7 @@ void profile_draw_pilot_bio_panel(s16 car) {
     font_printf(profile_texts[4][profile_state.language]);
 #endif
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(2);
     font_set_scale(0.625f, 0.625f);
 #if VERSION == VERSION_PAL
@@ -534,7 +535,7 @@ void profile_draw_pilot_bio_panel(s16 car) {
         packet.y = 134.0f;
         packet.z = 0.1f;
         packet.alpha = CLAMP_LOW_FIRST(alpha - 0.5f * pulse, 0.0f, 1.0f);
-        packet.flags = 10;
+        packet.flags = SPRITE_CENTER;
         packet.scale_x *= 0.7529412f + 0.3f * pulse;
         packet.scale_y *= 0.7529412f + 0.3f * pulse;
         sprite_set_image_rect(&packet, packet.image, 0, 0, 20, bitmap_get_image_height(packet.image));
@@ -551,7 +552,7 @@ void profile_draw_pilot_bio_panel(s16 car) {
         packet.y = 360.0f;
         packet.z = 0.1f;
         packet.alpha = CLAMP_LOW_FIRST(alpha - 0.5f * pulse, 0.0f, 1.0f);
-        packet.flags = 10;
+        packet.flags = SPRITE_CENTER;
         packet.scale_x *= 0.7529412f + 0.3f * pulse;
         packet.scale_y *= 0.7529412f + 0.3f * pulse;
         sprite_set_image_rect(&packet, packet.image, 20, 0, 20, bitmap_get_image_height(packet.image));
@@ -619,7 +620,7 @@ void profile_draw_machine_specs_panel(s16 car, s16 x, s16 y)
 #if VERSION != VERSION_JPN
     shift = 0;
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(2);
     font_set_scale(0.5f, 0.5f);
     labelWidth = MAX(font_get_max_width(LABEL(11)), font_get_max_width(LABEL(12)));
@@ -683,7 +684,7 @@ void profile_draw_machine_specs_panel(s16 car, s16 x, s16 y)
     sprite_draw_nine_slice(&packet, width, (s16)h, 8.0f, 8.0f);
 #if VERSION == VERSION_JPN
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(2);
     font_set_scale(0.5f, 0.5f);
     font_set_alpha(alpha);
@@ -759,7 +760,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     packet.y = (s16)y;
     packet.z = (s16)z;
     packet.alpha = alpha;
-    packet.flags = 0x0400000F;
+    packet.flags = SPRITE_CALLBACK | SPRITE_BOTTOM_RIGHT;
     packet.vertex_callback = profile_set_scissor;
     packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
     packet.scale_x *= scale;
@@ -771,7 +772,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     packet.y = (s16)y;
     packet.z = (s16)z;
     packet.alpha = alpha;
-    packet.flags = 0x0408000D;
+    packet.flags = SPRITE_FLIP_X | SPRITE_CALLBACK | SPRITE_BOTTOM_LEFT;
     packet.vertex_callback = profile_set_scissor;
     packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
     packet.scale_x *= scale;
@@ -783,7 +784,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     packet.y = (s16)y;
     packet.z = (s16)z;
     packet.alpha = alpha;
-    packet.flags = 0x04100007;
+    packet.flags = SPRITE_FLIP_Y | SPRITE_CALLBACK | SPRITE_TOP_RIGHT;
     packet.vertex_callback = profile_set_scissor;
     packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
     packet.scale_x *= scale;
@@ -795,7 +796,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     packet.y = (s16)y;
     packet.z = (s16)z;
     packet.alpha = alpha;
-    packet.flags = 0x04180005;
+    packet.flags = SPRITE_FLIP_X | SPRITE_FLIP_Y | SPRITE_CALLBACK | SPRITE_TOP_LEFT;
     packet.vertex_callback = profile_set_scissor;
     packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
     packet.scale_x *= scale;
@@ -807,7 +808,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     packet.y = (s16)y;
     packet.z = (s16)z - 1;
     packet.alpha = alpha;
-    packet.flags = 0x0400000A;
+    packet.flags = SPRITE_CALLBACK | SPRITE_CENTER;
     packet.vertex_callback = profile_set_scissor;
     packet.scale_x *= 0.75f;
     packet.scale_y *= 0.75f;
@@ -822,7 +823,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     packet.y = top;
     packet.z = profile_float(z);
     packet.alpha = alpha;
-    packet.flags = 0x04000005;
+    packet.flags = SPRITE_CALLBACK | SPRITE_TOP_LEFT;
     packet.vertex_callback = profile_set_scissor;
     packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
     packet.scale_x *= scale;
@@ -837,7 +838,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     packet.y = top;
     packet.z = (s16)z;
     packet.alpha = alpha;
-    packet.flags = 0x04000005;
+    packet.flags = SPRITE_CALLBACK | SPRITE_TOP_LEFT;
     packet.vertex_callback = profile_set_scissor;
     packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
     packet.scale_x *= scale;
@@ -847,8 +848,8 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     SprToBuf(&packet);
 
     font_reset();
-    font_set_type(9);
-    font_set_align(1);
+    font_set_type(FONT_GAR_ASC_8x10);
+    font_set_align(TEXT_CENTER);
     font_set_pos((s16)x, (s16)y + 63.0f * scale);
     font_set_z((s16)z);
     font_enable_uppercase();
@@ -927,7 +928,7 @@ void ProfileMenuDisp(void *context) {
         packet.x = 320.0f;
         packet.y = 122.0f;
         packet.z = 200.0f;
-        packet.flags = 0x10000A;
+        packet.flags = SPRITE_FLIP_Y | SPRITE_CENTER;
         packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
         if (active && (flags & 0x60000000)) {
             sine = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)profile_state.anim_timer / (f32)profile_state.anim_duration)));
@@ -941,7 +942,7 @@ void ProfileMenuDisp(void *context) {
         packet.x = 320.0f;
         packet.y = 304.0f;
         packet.z = 200.0f;
-        packet.flags = 10;
+        packet.flags = SPRITE_CENTER;
         packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
         if ((state->anim_flags & 0x80000000) && (state->anim_flags & 0x60000000)) {
             sine = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)profile_state.anim_timer / (f32)profile_state.anim_duration)));
@@ -955,7 +956,7 @@ void ProfileMenuDisp(void *context) {
         packet.x = 40.0f;
         packet.y = 216.0f;
         packet.z = 200.0f;
-        packet.flags = 0x8000A;
+        packet.flags = SPRITE_FLIP_X | SPRITE_CENTER;
         packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
         if ((state->anim_flags & 0x80000000) && (state->anim_flags & 0x60000000)) {
             sine = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)profile_state.anim_timer / (f32)profile_state.anim_duration)));
@@ -969,7 +970,7 @@ void ProfileMenuDisp(void *context) {
         packet.x = 600.0f;
         packet.y = 216.0f;
         packet.z = 200.0f;
-        packet.flags = 10;
+        packet.flags = SPRITE_CENTER;
         packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
         if ((state->anim_flags & 0x80000000) && (state->anim_flags & 0x60000000)) {
             sine = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)profile_state.anim_timer / (f32)profile_state.anim_duration)));
@@ -1137,8 +1138,8 @@ void ProfileMenuDisp(void *context) {
     state = &profile_state;
     sels_disp_message_bar_full(profile_texts[3][state->language]);
     font_reset();
-    font_set_type(5);
-    font_enable_flags(0x80000000);
+    font_set_type(FONT_ASC_18x18);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_vertex_callback(sprite_skew_callback);
     font_set_vertex_callback_param(5.0f);
     font_set_scale(0.8888889f, 0.8888889f);
@@ -1231,7 +1232,7 @@ void profile_draw_pilot_portrait_or_model(void) {
         packet.y = 484.0f;
         packet.z = 3.0f;
         packet.alpha = fade;
-        packet.flags = 14;
+        packet.flags = SPRITE_BOTTOM;
         render_view_draw_as_sprite(&profile_render_views[1], &packet, profile_pilot_view_callback, &profile_state);
         packet = sprite_default_packet;
         packet.image = profile_pilot_portrait_images[sels_get_car_chara_id(profile_state.car)][profile_state.color];
@@ -1239,7 +1240,7 @@ void profile_draw_pilot_portrait_or_model(void) {
         packet.y = 456.0f;
         packet.z = 2.0f;
         packet.alpha = 1.0f - fade;
-        packet.flags = 14;
+        packet.flags = SPRITE_BOTTOM;
         packet.scale_x *= 1.6f;
         packet.scale_y *= 1.6f;
         SprToBuf(&packet);
@@ -1251,7 +1252,7 @@ void profile_draw_pilot_portrait_or_model(void) {
         packet.y = 484.0f;
         packet.z = 3.0f;
         packet.alpha = 1.0f;
-        packet.flags = 14;
+        packet.flags = SPRITE_BOTTOM;
         render_view_draw_as_sprite(&profile_render_views[1], &packet, profile_pilot_view_callback, &profile_state);
         return;
     }
@@ -1261,7 +1262,7 @@ void profile_draw_pilot_portrait_or_model(void) {
     packet.y = 456.0f;
     packet.z = 2.0f;
     packet.alpha = 1.0f;
-    packet.flags = 14;
+    packet.flags = SPRITE_BOTTOM;
     packet.scale_x *= 1.6f;
     packet.scale_y *= 1.6f;
     SprToBuf(&packet);
@@ -1277,16 +1278,16 @@ void DriverProfileDisp(void *context) {
     packet.x = 320.0f;
     packet.y = 240.0f + sels_car_view_y_offsets[profile_state.car];
     packet.z = 300.0f;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     render_view_draw_as_sprite(profile_render_views, &packet, profile_turntable_machine_view_callback, &profile_state);
     profile_draw_pilot_portrait_or_model();
     SelS_DispPolygonBG(NULL);
     profile_draw_title_bar(profile_state.car);
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(2);
     font_set_scale(0.5f, 0.5f);
-    font_set_align(8);
+    font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     font_set_alpha(1.0f);
 #if VERSION == VERSION_JPN
     if (screen_is_wide()) {
@@ -1442,7 +1443,7 @@ void MachineProfileDisp(void *context) {
         packet.scale_x *= 1.34f;
         packet.scale_y *= 1.34f;
     }
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     render_view_draw_as_sprite(profile_render_views, &packet, profile_machine_preview_view_callback, &profile_state);
     SelS_DispPolygonBG(0);
     if (profile_state.panels_hidden == 0) {
@@ -1459,10 +1460,10 @@ void MachineProfileDisp(void *context) {
 #endif
     }
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(2);
     font_set_scale(0.5f, 0.5f);
-    font_set_align(16);
+    font_set_align(TEXT_LEFT | TEXT_BOTTOM);
     if (screen_is_wide() != 0) {
         font_set_pos(-70.0f, 456.0f);
     } else {
@@ -1476,7 +1477,7 @@ void MachineProfileDisp(void *context) {
 
 void MovieProfileDisp(void *context) {
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(2);
     font_set_scale(1.0f, 1.0f);
     font_set_pos(320.0f, 240.0f);

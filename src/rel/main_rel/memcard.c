@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
+#include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/replay_event_names.h"
 #include "dol/av.h"
@@ -6982,15 +6983,15 @@ void memcard_draw_slot_select(void) {
 
     color = color_pulse_at_frame(from, to, 1.0f, memcard_draw_count);
     font_reset();
-    font_set_type(0x2A);
-    font_set_align(9);
+    font_set_type(FONT_ASC_24x24);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_z(0.001f);
     font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     font_disable_shadow();
     font_set_scale(0.8f, 0.8f);
     font_set_spacing(-1.0f, 8.0f);
     if (main_language != LANGUAGE_JAPANESE) {
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
 #if VERSION != VERSION_JPN
         font_set_space_scale(0.5f);
         font_set_spacing(-1.0f, 4.0f);
@@ -7001,7 +7002,7 @@ void memcard_draw_slot_select(void) {
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     pulse = memcard_pulse_black_white(PPC_RLWNM(memcard_pending_request.flags, 0, 31, 31));
     font_set_pos(288.0f, 280.0f);
-    font_set_align(10);
+    font_set_align(TEXT_RIGHT | TEXT_MIDDLE);
     if (memcard_slot_cursor == 0) {
         font_begin_highlight_bounds();
         font_set_color(pulse);
@@ -7013,7 +7014,7 @@ void memcard_draw_slot_select(void) {
         font_printf("%s", memcard_captions[MEMCARD_CAPTION_SLOT_A][main_language]);
     }
     font_set_pos(352.0f, 280.0f);
-    font_set_align(8);
+    font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     if (memcard_slot_cursor == 0) {
         font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
         font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
@@ -7026,7 +7027,7 @@ void memcard_draw_slot_select(void) {
     }
     font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_enable_shadow();
     font_set_pos(320.0f, 350.0f);
     font_set_alpha(0.01f);
@@ -7053,15 +7054,15 @@ void memcard_draw_format_query(void) {
     /* memcard_slots holds two 0xA0-byte records; the first is used if its submode is 5 (format query), else the second */
     card = memcard_slots[0].submode == MEMCARD_SM_FORMAT_QUERY ? &memcard_slots[0] : &memcard_slots[1];
     font_reset();
-    font_set_type(0x2A);
-    font_set_align(9);
+    font_set_type(FONT_ASC_24x24);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_z(0.001f);
     font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     font_disable_shadow();
     font_set_scale(0.8f, 0.8f);
     font_set_spacing(-1.0f, 8.0f);
     if (main_language != LANGUAGE_JAPANESE) {
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
 #if VERSION != VERSION_JPN
         font_set_space_scale(0.5f);
         font_set_spacing(-1.0f, 4.0f);
@@ -7079,7 +7080,7 @@ void memcard_draw_format_query(void) {
     font_print(buf);
     pulse = memcard_pulse_black_white(card->flags);
     font_set_pos(288.0f, 298.0f);
-    font_set_align(10);
+    font_set_align(TEXT_RIGHT | TEXT_MIDDLE);
     if (card->work->selection == 0) {
         font_begin_highlight_bounds();
         font_set_color(pulse);
@@ -7091,7 +7092,7 @@ void memcard_draw_format_query(void) {
         font_printf("%s", memcard_captions[MEMCARD_CAPTION_YES][main_language]);
     }
     font_set_pos(352.0f, 298.0f);
-    font_set_align(8);
+    font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     if (card->work->selection == 0) {
         font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
         font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
@@ -7104,7 +7105,7 @@ void memcard_draw_format_query(void) {
     }
     font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_enable_shadow();
     font_set_pos(320.0f, 350.0f);
     font_set_alpha(0.01f);
@@ -7131,15 +7132,15 @@ void memcard_draw_overwrite_query(void) {
     /* memcard_slots holds two 0xA0-byte records; the second is used unless the first asks to overwrite */
     card = memcard_slots[0].submode == MEMCARD_SM_OVERWRITE_QUERY ? &memcard_slots[0] : &memcard_slots[1];
     font_reset();
-    font_set_type(0x2A);
-    font_set_align(9);
+    font_set_type(FONT_ASC_24x24);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_z(0.001f);
     font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     font_disable_shadow();
     font_set_scale(0.8f, 0.8f);
     font_set_spacing(-1.0f, 8.0f);
     if (main_language != LANGUAGE_JAPANESE) {
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
 #if VERSION != VERSION_JPN
         font_set_space_scale(0.5f);
         font_set_spacing(-1.0f, 4.0f);
@@ -7170,7 +7171,7 @@ void memcard_draw_overwrite_query(void) {
     font_print(buf);
     pulse = memcard_pulse_black_white(card->flags);
     font_set_pos(288.0f, 280.0f);
-    font_set_align(10);
+    font_set_align(TEXT_RIGHT | TEXT_MIDDLE);
     if (card->work->selection == 0) {
         font_begin_highlight_bounds();
         font_set_color(pulse);
@@ -7182,7 +7183,7 @@ void memcard_draw_overwrite_query(void) {
         font_printf("%s", memcard_captions[MEMCARD_CAPTION_YES][main_language]);
     }
     font_set_pos(352.0f, 280.0f);
-    font_set_align(8);
+    font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     if (card->work->selection == 0) {
         font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
         font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
@@ -7195,7 +7196,7 @@ void memcard_draw_overwrite_query(void) {
     }
     font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_enable_shadow();
     font_set_pos(320.0f, 350.0f);
     font_set_alpha(0.01f);
@@ -7223,12 +7224,12 @@ void memcard_skew_callback(const FontDrawPacket *packet, FontVertex *vertex) {
 static inline void memcard_begin_skewed_text(void) {
     font_reset();
     font_disable_shadow();
-    font_set_type(5);
-    font_enable_flags(0x80000000);
+    font_set_type(FONT_ASC_18x18);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_vertex_callback(memcard_skew_callback);
     font_set_vertex_callback_param(4.0f);
     font_set_space_scale(0.5f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
 }
 
 void memcard_draw_access_progress(void) {
@@ -7265,14 +7266,14 @@ void memcard_draw_access_progress(void) {
         }
     }
     font_reset();
-    font_set_type(0x2A);
-    font_set_align(9);
+    font_set_type(FONT_ASC_24x24);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_z(1e-7f);
     font_disable_shadow();
     font_set_scale(0.8f, 0.8f);
     font_set_spacing(-1.0f, 8.0f);
     if (main_language != LANGUAGE_JAPANESE) {
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
 #if VERSION != VERSION_JPN
         font_set_space_scale(0.5f);
         font_set_spacing(-1.0f, 4.0f);
@@ -7346,14 +7347,14 @@ void memcard_draw_access_progress(void) {
     packet.image = BMP_COM_READ_WAKU;
     packet.x = center_x;
     packet.y = 310.0f;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     packet.z = 0.09f;
     sprite_draw_nine_slice(&packet, 258.0f, 17.0f, 8.0f, 8.0f);
     packet = sprite_default_packet;
     packet.image = BMP_COM_READ_BAR;
     packet.x = center_x - 125.0;
     packet.y = 310.0f;
-    packet.flags = 9;
+    packet.flags = SPRITE_LEFT;
     packet.scale_x = 15.625f * phase1;
     packet.scale_y = 0.5625f;
     packet.z = 0.09f;
@@ -7385,14 +7386,14 @@ void memcard_draw_access_progress(void) {
     packet.image = BMP_COM_READ_WAKU;
     packet.x = center_x;
     packet.y = 340.0f;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     packet.z = 0.09f;
     sprite_draw_nine_slice(&packet, 258.0f, 17.0f, 8.0f, 8.0f);
     packet = sprite_default_packet;
     packet.image = BMP_COM_READ_BAR;
     packet.x = center_x - 125.0;
     packet.y = 340.0f;
-    packet.flags = 9;
+    packet.flags = SPRITE_LEFT;
     packet.scale_x = 15.625f * phase2;
     packet.scale_y = 0.5625f;
     packet.z = 0.09f;
@@ -7424,14 +7425,14 @@ void memcard_draw_access_progress(void) {
     packet.image = BMP_COM_READ_WAKU;
     packet.x = center_x;
     packet.y = 370.0f;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     packet.z = 0.09f;
     sprite_draw_nine_slice(&packet, 258.0f, 17.0f, 8.0f, 8.0f);
     packet = sprite_default_packet;
     packet.image = BMP_COM_READ_BAR;
     packet.x = center_x - 125.0;
     packet.y = 370.0f;
-    packet.flags = 9;
+    packet.flags = SPRITE_LEFT;
     packet.scale_x = 15.625f * phase3;
     packet.scale_y = 0.5625f;
     packet.z = 0.09f;
@@ -7553,7 +7554,7 @@ void memcard_draw(void) {
     memcard_slot_select_slide_timer = 0;
     running = memcard_is_request_running(memcard_slots);
     if (running != 0) {
-        font_reset(); font_set_type(0x2a); font_set_align(9); font_set_color(busy_text_white); font_set_z(1e-7f); font_disable_shadow(); font_set_scale(0.8f, 0.8f); font_set_spacing(-1.0f, 8.0f); if (main_language != LANGUAGE_JAPANESE) { font_enable_flags(0x80000000);
+        font_reset(); font_set_type(FONT_ASC_24x24); font_set_align(TEXT_CENTER | TEXT_MIDDLE); font_set_color(busy_text_white); font_set_z(1e-7f); font_disable_shadow(); font_set_scale(0.8f, 0.8f); font_set_spacing(-1.0f, 8.0f); if (main_language != LANGUAGE_JAPANESE) { font_enable_flags(FONT_PROPORTIONAL);
 #if VERSION != VERSION_JPN
             font_set_space_scale(0.5f); font_set_spacing(-1.0f, 4.0f);
 #endif
@@ -7697,7 +7698,7 @@ void memcard_draw(void) {
         font_print(buf);
     }
     if (cardmask != 0) {
-        font_reset(); font_set_type(0x2a); font_set_align(9); font_set_color(card_mask_text_white); font_set_z(1e-7f); font_disable_shadow(); font_set_scale(0.8f, 0.8f); font_set_spacing(-1.0f, 8.0f); if (main_language != LANGUAGE_JAPANESE) { font_enable_flags(0x80000000);
+        font_reset(); font_set_type(FONT_ASC_24x24); font_set_align(TEXT_CENTER | TEXT_MIDDLE); font_set_color(card_mask_text_white); font_set_z(1e-7f); font_disable_shadow(); font_set_scale(0.8f, 0.8f); font_set_spacing(-1.0f, 8.0f); if (main_language != LANGUAGE_JAPANESE) { font_enable_flags(FONT_PROPORTIONAL);
 #if VERSION != VERSION_JPN
             font_set_space_scale(0.5f); font_set_spacing(-1.0f, 4.0f);
 #endif
@@ -8210,16 +8211,16 @@ s32 memcard_draw_space_warning(s32 index)
 #if VERSION != VERSION_JPN
     if (main_language != LANGUAGE_JAPANESE) {
         font_set_space_scale(0.5f);
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
     }
 #endif
     font_disable_shadow();
-    font_set_type(5);
-    font_enable_flags(0x80000000);
+    font_set_type(FONT_ASC_18x18);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_vertex_callback(memcard_skew_callback);
     font_set_vertex_callback_param(5.0f);
     font_set_space_scale(0.5f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos((slide + 320), 100.0f);
     font_set_z(0.09f);
     color = header_color;
@@ -8243,7 +8244,7 @@ s32 memcard_draw_space_warning(s32 index)
 #if VERSION != VERSION_JPN
     if (main_language != LANGUAGE_JAPANESE) {
         font_set_space_scale(0.5f);
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_spacing(0.0f , 3.0f);
     }
 #endif
@@ -8251,7 +8252,7 @@ s32 memcard_draw_space_warning(s32 index)
     font_enable_shadow();
 #endif
     font_set_scale(VERSION_SELECT(0.7f, 0.6f, 0.7f), VERSION_SELECT(0.7f, 0.6f, 0.7f));
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_alpha(alpha);
     font_set_pos((slide + 320), 185.0f);
     if (index == 0) {
@@ -8268,7 +8269,7 @@ s32 memcard_draw_space_warning(s32 index)
     if (memcard_needed_blocks[index][4] < 0 && !(memcard_existing_files[index] & 16)) count++;
     if (memcard_needed_blocks[index][5] < 0 && !(memcard_existing_files[index] & 32)) count++;
     y = 330 - (count - 1) * 25 / 2;
-    font_set_align(8);
+    font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     font_set_scale(VERSION_SELECT(0.7f, 0.6f, 0.7f), VERSION_SELECT(0.7f, 0.6f, 0.7f));
     if (memcard_needed_blocks[index][1] < 0 && !(memcard_existing_files[index] & 2) && mode_current_submode != SMD_CUST_EMB_MAKER) {
         font_set_pos((slide + VERSION_SELECT(130, 100, 130)), y);
@@ -9095,12 +9096,12 @@ static void memcard_draw_question(const char *question) {
 #if VERSION != VERSION_JPN
     if (main_language != LANGUAGE_JAPANESE) {
         font_set_space_scale(0.5f);
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
     }
 #endif
     font_set_scale(0.75f, 0.75f);
     font_set_z(0.02f);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos(320.0f, 220.0f);
     font_set_spacing(-1.0f, 8.0f);
     font_print(question);
@@ -9116,9 +9117,9 @@ static void memcard_draw_delete_confirm(f32 z) {
     font_reset();
     font_set_scale(0.75f, 0.75f);
     font_set_z(z);
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos(288.0f, 270.0f);
-    font_set_align(10);
+    font_set_align(TEXT_RIGHT | TEXT_MIDDLE);
     if (memcard_delete_cursor == 0) {
         font_begin_highlight_bounds();
         font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
@@ -9130,7 +9131,7 @@ static void memcard_draw_delete_confirm(f32 z) {
         font_printf("%s", MSG(MEMCARD_CAPTION_YES));
     }
     font_set_pos(352.0f, 270.0f);
-    font_set_align(8);
+    font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     if (memcard_delete_cursor == 0) {
         font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
         font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
@@ -9275,13 +9276,13 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
     font_reset();
     font_enable_shadow();
     font_set_scale(0.75f, 0.75f);
-    font_set_align(0);
+    font_set_align(TEXT_LEFT);
     font_set_spacing(-2.0f, 0.0f);
 #if VERSION != VERSION_JPN
     if (main_language != LANGUAGE_JAPANESE) {
         font_set_space_scale(0.5f);
-        font_enable_flags(0x80000000);
-        font_set_align(1);
+        font_enable_flags(FONT_PROPORTIONAL);
+        font_set_align(TEXT_CENTER);
         font_set_spacing(-1.0f, 0.0f);
     }
     if (main_language != LANGUAGE_JAPANESE) {
@@ -9318,7 +9319,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
     }
     font_printf_fit_width(73.0f, MSG(MEMCARD_CAPTION_SLOT_B));
 #if VERSION != VERSION_JPN
-    font_set_align(0);
+    font_set_align(TEXT_LEFT);
 #endif
     font_set_scale(0.7f, 0.7f);
 
@@ -9383,14 +9384,14 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
 #if VERSION != VERSION_JPN
             if (main_language != LANGUAGE_JAPANESE) {
                 font_set_space_scale(0.5f);
-                font_enable_flags(0x80000000);
+                font_enable_flags(FONT_PROPORTIONAL);
             }
 #endif
             font_enable_shadow();
             font_set_color((GXColor){0xFF, 0xFF, 0xA0, 0x00});
             font_set_scale(0.75f, 0.75f);
             font_set_pos(333.0f, 215.0f);
-            font_set_align(9);
+            font_set_align(TEXT_CENTER | TEXT_MIDDLE);
             font_set_spacing(0.0f, 8.0f);
             font_set_furigana_markup(1);
             font_set_furigana_offset_y(1.5f);
@@ -9444,14 +9445,14 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
 #if VERSION != VERSION_JPN
             if (main_language != LANGUAGE_JAPANESE) {
                 font_set_space_scale(0.5f);
-                font_enable_flags(0x80000000);
+                font_enable_flags(FONT_PROPORTIONAL);
             }
 #endif
             font_enable_shadow();
             font_set_color((GXColor){0xFF, 0xFF, 0xA0, 0x00});
             font_set_scale(0.75f, 0.75f);
             font_set_pos(333.0f, 215.0f);
-            font_set_align(9);
+            font_set_align(TEXT_CENTER | TEXT_MIDDLE);
             font_set_spacing(0.0f, 8.0f);
             font_set_furigana_markup(1);
             font_set_furigana_offset_y(1.5f);
@@ -9471,14 +9472,14 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
 #if VERSION != VERSION_JPN
             if (main_language != LANGUAGE_JAPANESE) {
                 font_set_space_scale(0.5f);
-                font_enable_flags(0x80000000);
+                font_enable_flags(FONT_PROPORTIONAL);
             }
 #endif
             font_enable_shadow();
             font_set_color((GXColor){0xFF, 0xFF, 0xA0, 0x00});
             font_set_scale(0.75f, 0.75f);
             font_set_pos(333.0f, 215.0f);
-            font_set_align(9);
+            font_set_align(TEXT_CENTER | TEXT_MIDDLE);
             font_set_spacing(0.0f, 8.0f);
             font_set_furigana_markup(1);
             font_set_furigana_offset_y(1.5f);
@@ -9547,7 +9548,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             font_printf_fit_width(100.0f, MSG(MEMCARD_CAPTION_BROKEN_FILE));
             font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
             if (file->type != 0) {
-                font_set_align(9);
+                font_set_align(TEXT_CENTER | TEXT_MIDDLE);
                 font_set_pos(73.0f, (i * 19 + 120) + 8.399999999999999);
                 font_set_scale(0.99f, 0.9f);
                 font_printf("\x81\xA0");
@@ -9556,7 +9557,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                 font_set_spacing(-4.0f, 0.0f);
                 font_printf_fit_width(16.0f, "%d", (file->size + 0x1FFF) >> 13);
                 font_set_spacing(-2.0f, 0.0f);
-                font_set_align(0);
+                font_set_align(TEXT_LEFT);
                 font_set_scale(0.7f, 0.7f);
                 if (main_language != LANGUAGE_JAPANESE) {
                     font_set_spacing(-1.0f, 0.0f);
@@ -9664,7 +9665,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
 
         font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
         if (file->type != 0) {
-            font_set_align(9);
+            font_set_align(TEXT_CENTER | TEXT_MIDDLE);
             font_set_pos(73.0f, (i * 19 + 120) + 8.399999999999999);
             font_set_scale(0.99f, 0.9f);
             font_printf("\x81\xA0");
@@ -9673,7 +9674,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             font_set_spacing(VERSION_SELECT(-4.0f, -6.0f, -4.0f), 0.0f);
             font_printf_fit_width(VERSION_SELECT(16.0f, 13.0f, 16.0f), "%d", (file->size + 0x1FFF) >> 13);
             font_set_spacing(-2.0f, 0.0f);
-            font_set_align(0);
+            font_set_align(TEXT_LEFT);
             font_set_scale(0.7f, 0.7f);
 #if VERSION != VERSION_JPN
             if (main_language != LANGUAGE_JAPANESE) {
@@ -9695,11 +9696,11 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
 #if VERSION != VERSION_JPN
     if (main_language != LANGUAGE_JAPANESE) {
         font_set_space_scale(0.5f);
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
     }
 #endif
     font_set_scale(0.75f, 0.75f);
-    font_set_align(0);
+    font_set_align(TEXT_LEFT);
     font_disable_shadow();
     if (menu->count[menu->card] > 10) {
         if (*top != 0) {
@@ -9729,13 +9730,13 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
 #if VERSION != VERSION_JPN
     if (main_language != LANGUAGE_JAPANESE) {
         font_set_space_scale(0.5f);
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
     }
 #endif
     font_enable_shadow();
     font_set_color((GXColor){0xFF, 0xFF, 0xA0, 0x00});
     font_set_scale(0.75f, 0.75f);
-    font_set_align(0);
+    font_set_align(TEXT_LEFT);
 
     /* the options panel of the selected file */
     if (menu->state == 6) {
@@ -9877,13 +9878,13 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
 #if VERSION != VERSION_JPN
         if (main_language != LANGUAGE_JAPANESE) {
             font_set_space_scale(0.5f);
-            font_enable_flags(0x80000000);
+            font_enable_flags(FONT_PROPORTIONAL);
         }
 #endif
         font_enable_shadow();
         font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_set_scale(0.75f, 0.75f);
-        font_set_align(0);
+        font_set_align(TEXT_LEFT);
         font_set_pos(64.0f, 340.0f);
         font_printf("%s\n", MSG(MEMCARD_CAPTION_BROKEN_FILE_DEL));
     } else
@@ -9894,13 +9895,13 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
 #if VERSION != VERSION_JPN
         if (main_language != LANGUAGE_JAPANESE) {
             font_set_space_scale(0.5f);
-            font_enable_flags(0x80000000);
+            font_enable_flags(FONT_PROPORTIONAL);
         }
 #endif
         font_enable_shadow();
         font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         font_set_scale(0.75f, 0.75f);
-        font_set_align(0);
+        font_set_align(TEXT_LEFT);
         font_set_pos(VERSION_SELECT(64.0f, 54.0f, 64.0f), 340.0f);
         if (memcard_files[menu->card][menu->cursor].type == 2) {
             if (mode_current == MD_GAME) {
@@ -9922,10 +9923,10 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                 if (mode_current == MD_GAME) {
                     memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_a->car, ghost_a->has_parts, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.060000002f);
                 } else if (ghost_a->car >= 0x29 && ghost_a->has_parts != 0) {
-                    sels_disp_car_name_by_parts(0x214, 0x160, 10, ghost_a->car, 0.65f, 0.65f,
+                    sels_disp_car_name_by_parts(0x214, 0x160, SPRITE_CENTER, ghost_a->car, 0.65f, 0.65f,
                                 main_language, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.060000002f);
                 } else {
-                    sels_disp_car_name_z(0x214, 0x160, 10, ghost_a->car, 0.65f, 0.65f, main_language, 0, 0, 0.060000002f);
+                    sels_disp_car_name_z(0x214, 0x160, SPRITE_CENTER, ghost_a->car, 0.65f, 0.65f, main_language, 0, 0, 0.060000002f);
                 }
             }
             if (ghost_b != NULL) {
@@ -9935,10 +9936,10 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                 if (mode_current == MD_GAME) {
                     memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_b->car, ghost_b->has_parts, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.060000002f);
                 } else if (ghost_b->car >= 0x29 && ghost_b->has_parts != 0) {
-                    sels_disp_car_name_by_parts(0x214, 0x160, 10, ghost_b->car, 0.65f, 0.65f,
+                    sels_disp_car_name_by_parts(0x214, 0x160, SPRITE_CENTER, ghost_b->car, 0.65f, 0.65f,
                                 main_language, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.060000002f);
                 } else {
-                    sels_disp_car_name_z(0x214, 0x160, 10, ghost_b->car, 0.65f, 0.65f, main_language, 0, 0, 0.060000002f);
+                    sels_disp_car_name_z(0x214, 0x160, SPRITE_CENTER, ghost_b->car, 0.65f, 0.65f, main_language, 0, 0, 0.060000002f);
                 }
             }
         } else if (memcard_files[menu->card][menu->cursor].type == 4) {
@@ -9968,10 +9969,10 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             if (mode_current == MD_GAME) {
                 memcard_draw_detail_car_name(0x214, 0x172, 0.6f, key->car_type, key->is_custom, key->body_id, key->cockpit_id, key->booster_id, 0.060000002f);
             } else if (key->car_type >= 0x29 && key->is_custom != 0) {
-                sels_disp_car_name_by_parts(0x214, 0x172, 10, key->car_type, 0.65f, 0.65f,
+                sels_disp_car_name_by_parts(0x214, 0x172, SPRITE_CENTER, key->car_type, 0.65f, 0.65f,
                             main_language, key->body_id, key->cockpit_id, key->booster_id, 0.060000002f);
             } else {
-                sels_disp_car_name_z(0x214, 0x172, 10, key->car_type, 0.65f, 0.65f, main_language, 0, 0, 0.060000002f);
+                sels_disp_car_name_z(0x214, 0x172, SPRITE_CENTER, key->car_type, 0.65f, 0.65f, main_language, 0, 0, 0.060000002f);
             }
         } else if (!(menu->options & 1)) {
             if ((menu->options & 4) && menu->state == 5) {
@@ -10399,14 +10400,14 @@ void memcard_draw_course_title(s32 course, s32 x, s32 y, f32 text_scale, f32 z) 
 #if VERSION != VERSION_JPN
     if (main_language != LANGUAGE_JAPANESE) {
         font_set_space_scale(C_23C);
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
     }
 #endif
-    font_set_type(8);
+    font_set_type(FONT_ASC_SEL_24x24);
     font_set_vertex_callback(sprite_outline_callback);
     font_set_vertex_callback_param(C_1C8);
-    font_enable_flags(0x80000000);
-    font_set_align(1);
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_align(TEXT_CENTER);
     font_scale = size / C_5D8;
     font_set_scale(font_scale, font_scale);
     font_set_spacing(C_5DC, C_1C8);
@@ -10419,13 +10420,13 @@ void memcard_draw_course_title(s32 course, s32 x, s32 y, f32 text_scale, f32 z) 
 #if VERSION != VERSION_JPN
     if (main_language != LANGUAGE_JAPANESE) {
         font_set_space_scale(C_23C);
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
     }
 #endif
     font_set_vertex_callback(sprite_outline_callback);
     font_set_vertex_callback_param(C_1E0);
-    font_enable_flags(0x80000000);
-    font_set_align(1);
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_align(TEXT_CENTER);
     font_set_spacing(C_5DC, C_1C8);
     font_scale = size / C_5D8;
     font_set_scale(font_scale, font_scale);
@@ -10461,13 +10462,13 @@ void memcard_draw_time(s32 min, s32 sec, s32 ms, s32 x, s32 y, f32 text_scale, f
 #if VERSION != VERSION_JPN
     if (main_language != LANGUAGE_JAPANESE) {
         font_set_space_scale(0.5f);
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
     }
 #endif
 
-    font_set_type(6);
-    font_enable_flags(0x80000000);
-    font_set_align(1);
+    font_set_type(FONT_ASC_18x18_TIME);
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_align(TEXT_CENTER);
     font_set_scale(0.9f * text_scale, (1.2 * text_scale));
     font_set_spacing(2.0f, 0.0f);
     font_set_pos(x, y);
@@ -10497,7 +10498,7 @@ void memcard_draw_scroll_bar(s32 x, s32 y, f32 z, f32 width, f32 height, f32 scr
     dst.x = (s16)bar_left;
     dst.y = (s16)bar_top;
     dst.z = z;
-    dst.flags = 6;
+    dst.flags = SPRITE_TOP;
     sprite_draw_nine_slice_margins(&dst, width, height, 7.0f, 7.0f, 7.0f, 7.0f);
 
     thumb_height = track_height * CLAMP_LOW_FIRST(visible_ratio, 0.0f, 1.0f);
@@ -10507,7 +10508,7 @@ void memcard_draw_scroll_bar(s32 x, s32 y, f32 z, f32 width, f32 height, f32 scr
     thumb_offset = CLAMP_LOW_FIRST(X, 4.0f, track_bottom - thumb_height);
     dst.y = (s16)bar_top + thumb_offset;
     dst.z = z - 0.01f;
-    dst.flags = 6;
+    dst.flags = SPRITE_TOP;
     sprite_draw_nine_slice(&dst, 12.0f, thumb_height, 5.0f, 5.0f);
 }
 
@@ -10585,7 +10586,7 @@ void memcard_draw_list_car_name(s32 x, s32 y, f32 scale, s32 car, s32 has_parts,
     u32 name_buf[16];
 
     font_set_color(color);
-    font_set_align(8);
+    font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     font_set_pos(x, y);
     font_set_scale(scale, scale);
     font_set_z(0.060000002f);
@@ -10609,7 +10610,7 @@ void memcard_draw_detail_car_name(s32 x, s32 y, f32 value, u32 car_type, u32 is_
 #if VERSION != VERSION_JPN
     if (main_language != LANGUAGE_JAPANESE) {
         font_set_space_scale(0.5f);
-        font_enable_flags(-2147483648);
+        font_enable_flags(FONT_PROPORTIONAL);
     }
 #endif
 
@@ -10617,7 +10618,7 @@ void memcard_draw_detail_car_name(s32 x, s32 y, f32 value, u32 car_type, u32 is_
     font_set_vertex_callback(sprite_outline_callback);
     font_set_vertex_callback_param(1.0f);
     font_set_color((GXColor){0xFF, 0xFF, 0xA0, 0xFF});
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos(x, y);
     font_set_scale(value, value);
     font_set_spacing(-2.0f, 0.0f);
@@ -11215,7 +11216,7 @@ s32 memcard_update_game_save(void) {
 #if VERSION != VERSION_JPN
         if (main_language != LANGUAGE_JAPANESE) {
             font_set_space_scale(0.5f);
-            font_enable_flags(0x80000000);
+            font_enable_flags(FONT_PROPORTIONAL);
         }
 #endif
         font_enable_shadow();
@@ -11223,7 +11224,7 @@ s32 memcard_update_game_save(void) {
         phase = 0.7f;
         font_set_scale(phase, phase);
         font_set_z(0.02f);
-        font_set_align(9);
+        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
         font_set_pos(320.0f, 240.0f);
         font_printf(memcard_get_caption(VERSION_SELECT(MEMCARD_CAPTION_ORIGINAL_CARD_MISSING, MEMCARD_CAPTION_ORIGINAL_CARD_MISSING, MEMCARD_CAPTION_BROKEN_FILES_OPTIONS)));
         {
@@ -11378,10 +11379,10 @@ s32 memcard_update_game_save(void) {
 #if VERSION != VERSION_JPN
         if (main_language != LANGUAGE_JAPANESE) {
             font_set_space_scale(0.5f);
-            font_enable_flags(0x80000000);
+            font_enable_flags(FONT_PROPORTIONAL);
         }
 #endif
-        font_set_align(18);
+        font_set_align(TEXT_RIGHT | TEXT_BOTTOM);
         font_set_pos(577.0f, (y + 18));
         phase = 0.7f;
         font_set_scale(phase, phase);
@@ -11398,7 +11399,7 @@ s32 memcard_update_game_save(void) {
     packet.image = BMP_WHITE_MASK8X8;
     packet.x = 570.0f;
     packet.y = y + 18;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     packet.color = (GXColor){0x00, 0x00, 0x00, 0xFF};
     packet.alpha = 0.5f;
     sprite_draw_nine_slice(&packet, 120.0f, 50.0f, 2.0f, 2.0f);
@@ -11407,7 +11408,7 @@ s32 memcard_update_game_save(void) {
     packet.image = BMP_COM_GRADATION_CHIP;
     packet.x = 510.0f;
     packet.y = y + 18;
-    packet.flags = 11;
+    packet.flags = SPRITE_RIGHT;
     packet.color = (GXColor){0x00, 0x00, 0x00, 0xFF};
     packet.scale_x *= 24.0f / bitmap_get_image_width(BMP_COM_GRADATION_CHIP);
     packet.scale_y *= 50.0f / bitmap_get_image_height(packet.image);
@@ -11418,7 +11419,7 @@ s32 memcard_update_game_save(void) {
     packet.image = BMP_COM_GRADATION_CHIP;
     packet.x = 654.0f;
     packet.y = y + 18;
-    packet.flags = 9;
+    packet.flags = SPRITE_LEFT;
     packet.rotation_z = -32768;
     packet.color = (GXColor){0x00, 0x00, 0x00, 0xFF};
     packet.scale_x *= 24.0f / bitmap_get_image_width(BMP_COM_GRADATION_CHIP);
@@ -11433,7 +11434,7 @@ s32 memcard_update_game_save(void) {
     packet.image = BMP_WHITE_MASK8X8;
     packet.x = 320.0f;
     packet.y = y + 18;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     packet.color = (GXColor){0x00, 0x00, 0x00, 0xFF};
     packet.alpha = 0.3f;
     sprite_draw_nine_slice(&packet, 1000.0f, 50.0f, 2.0f, 2.0f);
@@ -11441,10 +11442,10 @@ s32 memcard_update_game_save(void) {
 #if VERSION != VERSION_JPN
     if (main_language != LANGUAGE_JAPANESE) {
         font_set_space_scale(0.5f);
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
     }
 #endif
-    font_set_align(8);
+    font_set_align(TEXT_LEFT | TEXT_MIDDLE);
     phase = 0.75f;
     font_set_scale(phase, phase);
     font_set_z(0.11f);

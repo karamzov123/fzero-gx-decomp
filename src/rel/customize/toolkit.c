@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/flag_bit.h"
 #include "dol/mathutil_angle.h"
@@ -263,7 +264,7 @@ void toolkit_draw(s16 time) {
     p.x = 24.0f;
     p.y = 86.0f;
     p.z = 100.0f;
-    p.flags = 5;
+    p.flags = SPRITE_TOP_LEFT;
     SprToBuf(&p);
     for (i = 0; i < 6; i++) {
         p = sprite_default_packet;
@@ -271,7 +272,7 @@ void toolkit_draw(s16 time) {
         p.x = 24.0f;
         p.y = i * 46 + 113;
         p.z = 100.0f;
-        p.flags = 5;
+        p.flags = SPRITE_TOP_LEFT;
         SprToBuf(&p);
     }
     p = sprite_default_packet;
@@ -279,21 +280,21 @@ void toolkit_draw(s16 time) {
     p.x = 24.0f;
     p.y = 385.0f;
     p.z = 100.0f;
-    p.flags = 5;
+    p.flags = SPRITE_TOP_LEFT;
     SprToBuf(&p);
     p = sprite_default_packet;
     p.image = BMP_EMB_WAKU_LINE_01;
     p.x = 170.0f;
     p.y = 104.0f;
     p.z = 100.0f;
-    p.flags = 5;
+    p.flags = SPRITE_TOP_LEFT;
     SprToBuf(&p);
     p = sprite_default_packet;
     p.image = BMP_EMB_COMMAND;
     p.x = 40.0f;
     p.y = 96.0f;
     p.z = 90.0f;
-    p.flags = 5;
+    p.flags = SPRITE_TOP_LEFT;
     SprToBuf(&p);
 
     /* the frame around the tool under the cursor */
@@ -305,22 +306,22 @@ void toolkit_draw(s16 time) {
     p.y = yoff + 104;
     p.alpha = 0.5f + toolkit_state.fade / 20.0f;
     p.z = 90.0f;
-    p.flags = 5;
+    p.flags = SPRITE_TOP_LEFT;
     SprToBuf(&p);
     p.x = xoff + 51;
     p.y = yoff + 104;
     p.z = 90.0f;
-    p.flags = 0x80005;
+    p.flags = SPRITE_FLIP_X | SPRITE_TOP_LEFT;
     SprToBuf(&p);
     p.x = xoff + 19;
     p.y = yoff + 136;
     p.z = 90.0f;
-    p.flags = 0x100005;
+    p.flags = SPRITE_FLIP_Y | SPRITE_TOP_LEFT;
     SprToBuf(&p);
     p.x = xoff + 51;
     p.y = yoff + 136;
     p.z = 90.0f;
-    p.flags |= 0x80000;
+    p.flags |= SPRITE_FLIP_X;
     SprToBuf(&p);
 
     for (i = 0; i < 6; i++) {
@@ -341,7 +342,7 @@ void toolkit_draw(s16 time) {
             p.color.g = 255;
             p.color.b = 255;
             p.color.a = 255;
-            p.flags = 10;
+            p.flags = SPRITE_CENTER;
             SprToBuf(&p);
 
             p = sprite_default_packet;
@@ -367,15 +368,15 @@ void toolkit_draw(s16 time) {
             p.color.g = 255;
             p.color.b = 255;
             p.color.a = 255;
-            p.flags = 10;
+            p.flags = SPRITE_CENTER;
             SprToBuf(&p);
         }
     }
 
     /* the name of the tool */
     font_reset();
-    font_enable_flags(0x80000000);
-    font_set_align(1);
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_align(TEXT_CENTER);
     font_set_pos(320.0f, 372.0f);
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (toolkit_get_tool() == 16 || toolkit_get_tool() == 15 || toolkit_get_tool() == 11 ||
@@ -401,7 +402,7 @@ void toolkit_draw(s16 time) {
         p.y = 248.0f;
         p.z = 20.0f;
         p.alpha = 1.0f;
-        p.flags = 10;
+        p.flags = SPRITE_CENTER;
         sprite_draw_nine_slice_tiled(&p, 7, 7, 360, 68);
         font_reset();
         font_set_scale(0.8f, 0.8f);
@@ -414,8 +415,8 @@ void toolkit_draw(s16 time) {
 #else
         font_set_pos(320.0f, 240.0f);
 #endif
-        font_set_align(9);
-        font_enable_flags(0x80000000);
+        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
+        font_enable_flags(FONT_PROPORTIONAL);
         if (main_language != LANGUAGE_JAPANESE) {
             font_set_space_scale(0.5f);
         }
@@ -431,20 +432,20 @@ void toolkit_draw(s16 time) {
         p.y = 248.0f;
         p.z = 20.0f;
         p.alpha = 1.0f;
-        p.flags = 10;
+        p.flags = SPRITE_CENTER;
         sprite_draw_nine_slice_tiled(&p, 7, 7, 400, 68);
         font_reset();
         font_set_scale(0.8f, 0.8f);
         font_set_pos(320.0f, 240.0f);
 #if VERSION == VERSION_PAL
-        font_set_align(9);
+        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
 #endif
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         if (main_language != LANGUAGE_JAPANESE) {
             font_set_space_scale(0.5f);
         }
 #if VERSION != VERSION_PAL
-        font_set_align(9);
+        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
 #endif
         font_printf("%s\n", toolkit_question_text[1][main_language]);
         DRAW_YES_NO();
@@ -467,7 +468,7 @@ void toolkit_draw(s16 time) {
         p.x = 320.0f;
         p.y = 240.0f;
         p.z = 25.0f;
-        p.flags = 10;
+        p.flags = SPRITE_CENTER;
         sprite_draw_nine_slice_tiled(&p, 7, 7, 429, 340);
         for (i = 0; i < 4; i++) {
             for (j = 0; j < 5; j++) {
@@ -483,7 +484,7 @@ void toolkit_draw(s16 time) {
                         p.scale_x = 1.02f;
                     }
                     p.z = 20.0f;
-                    p.flags = 5;
+                    p.flags = SPRITE_TOP_LEFT;
                     sprite_add_pixels(&p, 5, 64, 64, image);
                 }
             }
@@ -495,22 +496,22 @@ void toolkit_draw(s16 time) {
         p.x = xoff + 125;
         p.y = yoff + 86;
         p.z = 20.0f;
-        p.flags = 5;
+        p.flags = SPRITE_TOP_LEFT;
         SprToBuf(&p);
         p.x = xoff + 188;
         p.y = yoff + 86;
         p.z = 20.0f;
-        p.flags = 0x80005;
+        p.flags = SPRITE_FLIP_X | SPRITE_TOP_LEFT;
         SprToBuf(&p);
         p.x = xoff + 125;
         p.y = yoff + 151;
         p.z = 20.0f;
-        p.flags = 0x100005;
+        p.flags = SPRITE_FLIP_Y | SPRITE_TOP_LEFT;
         SprToBuf(&p);
         p.x = xoff + 188;
         p.y = yoff + 151;
         p.z = 20.0f;
-        p.flags |= 0x80000;
+        p.flags |= SPRITE_FLIP_X;
         SprToBuf(&p);
 
         /* the arrows for more rows above and below */
@@ -524,7 +525,7 @@ void toolkit_draw(s16 time) {
             p.y = 81.0f;
             p.z = 20.0f;
             p.rotation_z = -0x4000;
-            p.flags = 10;
+            p.flags = SPRITE_CENTER;
             SprToBuf(&p);
             if (toolkit_state.arrow_up < 10) {
                 toolkit_state.arrow_up++;
@@ -540,7 +541,7 @@ void toolkit_draw(s16 time) {
             p.y = 399.0f;
             p.z = 20.0f;
             p.rotation_z = 0x4000;
-            p.flags = 10;
+            p.flags = SPRITE_CENTER;
             SprToBuf(&p);
             if (toolkit_state.arrow_down < 10) {
                 toolkit_state.arrow_down++;
@@ -556,14 +557,14 @@ void toolkit_draw(s16 time) {
             p.y = 248.0f;
             p.z = 18.0f;
             p.alpha = 1.0f;
-            p.flags = 10;
+            p.flags = SPRITE_CENTER;
             sprite_draw_nine_slice_tiled(&p, 7, 7, 360, 68);
             font_reset();
             font_set_scale(0.8f, 0.8f);
             font_set_pos(320.0f, 240.0f);
             font_set_z(12.0f);
-            font_set_align(9);
-            font_enable_flags(0x80000000);
+            font_set_align(TEXT_CENTER | TEXT_MIDDLE);
+            font_enable_flags(FONT_PROPORTIONAL);
             if (main_language != LANGUAGE_JAPANESE) {
                 font_set_space_scale(0.5f);
 #if VERSION == VERSION_PAL
@@ -1261,7 +1262,7 @@ void toolkit_draw_yes_no(Toolkit *toolkit, f32 scale_x, f32 scale_y, s32 languag
     if (language != LANGUAGE_JAPANESE) {
         font_set_pos(320.0f, 260.0f);
     }
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_scale(scale_x, scale_y);
     font_printf("%s%s%s   %s%s%s\n", toolkit->yes ? "/bcfff200/" : "/bcffffff/", toolkit_question_text[3][main_language],
                "/bcffffff/", toolkit->yes ? "/bcffffff/" : "/bcfff200/", toolkit_question_text[4][main_language],

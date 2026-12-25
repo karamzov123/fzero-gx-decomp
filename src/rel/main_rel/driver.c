@@ -1,3 +1,4 @@
+#include "game/main_rel/car_flags.h"
 #include "game/float_constants.h"
 #include "runtime/va_list.h"
 #include "dolphin/vi.h"
@@ -84,7 +85,7 @@ void driver_load_for_cars(Car *cars, u32 count) {
         if (c == 0x22 || c == 0x27) {
             continue;
         }
-        if (car->flags & 0x100000) {
+        if (car->flags & CAR_FLAG_COMMON_FILES) {
             continue;
         }
         for (j = 0; j < 3; j++) {

@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/race_state.h"
 #include "game/hud_flag.h"
 #include "game/image_id.h"
@@ -254,7 +255,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.image = BMP_RAC_WINNER;
             p.x = 320.0f;
             p.y = y;
-            p.flags = 10;
+            p.flags = SPRITE_CENTER;
             p.alpha = amount;
             stretch = 1.0f + growth;
             p.scale_x *= stretch;
@@ -267,7 +268,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.image = BMP_RAC_LOSER;
             p.x = 320.0f;
             p.y = y;
-            p.flags = 10;
+            p.flags = SPRITE_CENTER;
             bg_win_convert_to_viewport(&p);
             p.alpha = fade;
             SprToBuf(&p);
@@ -312,7 +313,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
                 bg_win_convert_to_viewport(&p);
                 p.vertex_callback = game_result_set_view_scissor_shift_x;
                 (p.vertex_callback_param = (sprite_to_viewport_width(strips[i].h * mathutil_tan(0xAAA)) + (view * 1000000)));
-                p.flags = 0x400000A;
+                p.flags = SPRITE_CALLBACK | SPRITE_CENTER;
                 SprToBuf(&p);
                 x += strips[i].w;
                 x++;
@@ -350,7 +351,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.image = id;
             p.x = 320.0f;
             p.y = otherY;
-            p.flags = 0x400000A;
+            p.flags = SPRITE_CALLBACK | SPRITE_CENTER;
             clamped = CLAMP_LOW_FIRST(end_timer, 420, 480);
             fade4 = (480 - clamped) / 60.0f;
             p.alpha = fade4;
@@ -397,7 +398,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.scale_x *= scale;
             p.scale_y *= scale;
             p.alpha = fade5;
-            p.flags = 0x400000B;
+            p.flags = SPRITE_CALLBACK | SPRITE_RIGHT;
             bg_win_convert_to_viewport(&p);
             p.vertex_callback = game_result_set_view_scissor;
             (p.vertex_callback_param = view);
@@ -412,7 +413,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.scale_x *= scale;
             p.scale_y *= scale;
             p.alpha = fade5;
-            p.flags = 0x4000005;
+            p.flags = SPRITE_CALLBACK | SPRITE_TOP_LEFT;
             bg_win_convert_to_viewport(&p);
             p.vertex_callback = game_result_set_view_scissor;
             (p.vertex_callback_param = view);
@@ -427,7 +428,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.scale_x *= scale;
             p.scale_y *= scale;
             p.alpha = fade5;
-            p.flags = 0x400000B;
+            p.flags = SPRITE_CALLBACK | SPRITE_RIGHT;
             bg_win_convert_to_viewport(&p);
             p.vertex_callback = game_result_set_view_scissor;
             (p.vertex_callback_param = view);
@@ -442,7 +443,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.scale_x *= scale;
             p.scale_y *= scale;
             p.alpha = fade5;
-            p.flags = 0x4000005;
+            p.flags = SPRITE_CALLBACK | SPRITE_TOP_LEFT;
             bg_win_convert_to_viewport(&p);
             p.vertex_callback = game_result_set_view_scissor;
             (p.vertex_callback_param = view);
@@ -458,7 +459,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             stretch5 = 0.9f * scale;
             p.scale_x *= stretch5;
             p.scale_y *= scale;
-            p.flags = 0x400000A;
+            p.flags = SPRITE_CALLBACK | SPRITE_CENTER;
             bg_win_convert_to_viewport(&p);
             p.vertex_callback = game_result_set_view_scissor;
             (p.vertex_callback_param = view);
@@ -473,7 +474,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.y = ((bitmap_get_image_height(p.image) >> 1) & 0x7FFF) / 2 + 144;
             p.scale_x *= stretch5;
             p.scale_y *= scale;
-            p.flags = 0x400000B;
+            p.flags = SPRITE_CALLBACK | SPRITE_RIGHT;
             bg_win_convert_to_viewport(&p);
             p.vertex_callback = game_result_set_view_scissor;
             (p.vertex_callback_param = view);
@@ -488,7 +489,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.scale_x *= scale;
             p.scale_y *= scale;
             p.alpha = fade5;
-            p.flags = 0x4000005;
+            p.flags = SPRITE_CALLBACK | SPRITE_TOP_LEFT;
             bg_win_convert_to_viewport(&p);
             p.vertex_callback = game_result_set_view_scissor;
             (p.vertex_callback_param = view);
@@ -511,7 +512,7 @@ void game_result_draw_retire(int end_timer) {
     s.x = 320.0f;
     s.y = 240.0f;
     s.image = BMP_RAC_RETIRE;
-    s.flags = 10;
+    s.flags = SPRITE_CENTER;
 
     if (camera_get_view_count() > 1 || game_race_state.machine_stock == 0) {
         if (240.0f < end_timer) {
@@ -573,7 +574,7 @@ void game_result_draw_view_end(s32 index, u32 flags) {
     font_reset();
     font_set_viewport_relative(1);
     font_enable_shadow();
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
 
     switch (state) {
     case 1: {
@@ -763,7 +764,7 @@ static void game_result_init_banner(FontDrawPacket *packet, s32 index, u32 image
     packet->y = sprite_to_viewport_y(150.0f);
     packet->z = z;
     packet->image = image;
-    packet->flags = 0x400000A;
+    packet->flags = SPRITE_CALLBACK | SPRITE_CENTER;
     packet->vertex_callback = game_result_set_view_scissor;
     packet->vertex_callback_param = (f32)index;
 }
@@ -808,7 +809,7 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
     packet.z = 0.001f;
     packet.scale_x *= camera_get_view_count() == 1 ? 1.0f : 0.8f;
     scale_y = packet.scale_y * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
-    packet.flags = 0x400000A;
+    packet.flags = SPRITE_CALLBACK | SPRITE_CENTER;
     packet.scale_y = scale_y;
     packet.vertex_callback_param = (f32)index;
     packet.vertex_callback = game_result_set_view_scissor;
@@ -887,8 +888,8 @@ static void game_result_draw_lap_time(GameResultView *player) {
         alpha = 0.5f;
         fade = 1.0f;
     }
-    font_set_type(10);
-    font_enable_flags(0x80000000);
+    font_set_type(FONT_RAC_ASC_TIME_NUM);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_scale(fade * (camera_get_view_count() == 1 ? 1.0f : 0.8f), camera_get_view_count() == 1 ? 1.0f : 0.8f);
     font_set_alpha(alpha);
     font_set_pos(sprite_to_viewport_x(320.0f), sprite_to_viewport_y(300.0f));
@@ -967,8 +968,8 @@ void game_result_draw_time_gap(GameResultView *player) {
         font_set_color(red);
         sign_char = 58;
     }
-    font_set_type(10);
-    font_enable_flags(0x80000000);
+    font_set_type(FONT_RAC_ASC_TIME_NUM);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_alpha(alpha);
     view_count = camera_get_view_count();
     if (view_count == 1) height_scale = 1.0f;
@@ -1005,7 +1006,7 @@ void game_result_draw_view_messages(s32 view) {
     player = &game_result_views[index];
     font_reset();
     font_enable_shadow();
-    font_set_align(9);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     view_index = index;
     if (hud_flags[view_index] & HUD_TIME_EXTENSION) {
         if (player->time_extension_timer != 0) {

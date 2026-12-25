@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/race_mode.h"
 #include "game/rand.h"
@@ -346,7 +347,7 @@ static void replay_mode_draw_title(void) {
     packet.x = 167.0f;
     packet.y = 38.0f;
     packet.z = 90.0f;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     SprToBuf(&packet);
 }
 

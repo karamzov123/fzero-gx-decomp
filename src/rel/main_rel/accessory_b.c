@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
 #include "rel/main_rel/ghost_api.h"
@@ -423,7 +424,7 @@ void CheckDisp(void *context) {
         packet.scale_x *= size;
         packet.scale_y *= size;
         packet.color = color;
-        packet.flags = 10;
+        packet.flags = SPRITE_CENTER;
         SprToBuf(&packet);
     }
 }
@@ -648,7 +649,7 @@ void check_draw_tag_text(OrdTblNode *node)
     scale = get_perspective_tan();
     mathutil_mtxA_from_mtx(tag->mtx);
     font_reset();
-    font_set_type(5);
+    font_set_type(FONT_ASC_18x18);
     if (strcmp(tag->text, "STAFF") == 0) {
         GXColor color = {0xFF, 0xFF, 0x10, 0xFF};
         font_set_color(color);
@@ -661,7 +662,7 @@ void check_draw_tag_text(OrdTblNode *node)
     font_set_pos(vec.x, vec.y);
     font_set_vertex_callback(check_setup_tag_ortho);
     font_enable_shadow();
-    font_set_align(0x11);
+    font_set_align(TEXT_CENTER | TEXT_BOTTOM);
     if (tag->scale < 0.5f) {
         tag->scale = 0.5f;
     }

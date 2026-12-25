@@ -727,7 +727,7 @@ void car_draw_body_emblem(Car *car, f32 alpha) {
         return;
     }
 
-    if (car->flags & 0x04000000) {
+    if (car->flags & CAR_FLAG_CUSTOM) {
         value = table[index].model->entries[0].model;
     } else if (car->kind == CAR_FSTING) {
         value = table[index].model->entries[1].model;
@@ -791,7 +791,7 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
     f32 z;
 
     models = car->emblem_models;
-    if (car->flags & 0x4000000) {
+    if (car->flags & CAR_FLAG_CUSTOM) {
         if (flags & 0x40000000) {
             model = NULL;
             if ((s16)part == 1) {
@@ -1131,7 +1131,7 @@ void car_free_data(Car *car) {
             if (car->drivers != 0) {
                 driver_free_for_car(car);
             }
-            if ((car->flags & 0x4000000) != 0) {
+            if ((car->flags & CAR_FLAG_CUSTOM) != 0) {
                 if (car->parts != 0) {
                     parts_free_car(car->parts);
                 }
@@ -1139,7 +1139,7 @@ void car_free_data(Car *car) {
             if (car != 0) {
                 car_free_emblem_models(car);
             }
-            car->flags &= ~0x400000;
+            car->flags &= ~CAR_FLAG_LOADED;
         }
     }
 }
@@ -1296,7 +1296,7 @@ void car_preload(CarLoadEntry *entry) {
 
     id = entry->car;
     common = 0;
-    if (entry->flags & 0x100000) {
+    if (entry->flags & CAR_FLAG_COMMON_FILES) {
         common = 1;
     }
     car_get_file_name(id, buf, common);
@@ -1490,10 +1490,10 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
     s8 m;
 
     common = 0;
-    if (entry->flags & 0x100000) {
+    if (entry->flags & CAR_FLAG_COMMON_FILES) {
         common = 1;
     }
-    if (!(car->flags & 0x400000)) {
+    if (!(car->flags & CAR_FLAG_LOADED)) {
         car->index = entry->index;
         car->flags |= entry->flags & 0xF0000000;
         {
@@ -1508,7 +1508,7 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
         }
         car->override_color = -1;
     }
-    if (car->flags & 0x04000000) {
+    if (car->flags & CAR_FLAG_CUSTOM) {
         car_load_custom_parts(entry, car);
         return;
     }
@@ -1519,8 +1519,8 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
     if (car_common_textures == 0) {
         car_common_textures = archive_load_tpl(car_str_common_tex_file);
     }
-    if (entry->flags & 0x100000) {
-        car->flags |= 0x100000;
+    if (entry->flags & CAR_FLAG_COMMON_FILES) {
+        car->flags |= CAR_FLAG_COMMON_FILES;
         common = 1;
     }
     car_get_file_name(id, name, common);
@@ -1532,7 +1532,7 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
                 texture = car->tex[slot];
                 continue;
             }
-            if (!(car->flags & 0x400000)) {
+            if (!(car->flags & CAR_FLAG_LOADED)) {
                 car->cv = n;
             }
             car_get_file_name(id, buf, common);
@@ -1591,7 +1591,7 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
         car->lods[i].info = model;
         car->lods[i].models = list;
     }
-    if (!(car->flags & 0x400000)) {
+    if (!(car->flags & CAR_FLAG_LOADED)) {
         car_get_file_name(id, fmi, common);
         sprintf(fmi, car_str_fmt_fmi, fmi);
         archive_copy_file(fmi, car, 0x320);
@@ -1600,7 +1600,7 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
         car->part_mtxs = alloc_from_heap(__OSCurrHeap, car->fmi.part_count * sizeof(Mtx), car_str_file, 0x4C0);
     }
     archive_change_dir(car_str_parent_dir);
-    car->flags |= 0x400000;
+    car->flags |= CAR_FLAG_LOADED;
 }
 /* fzgx:end car_load_data */
 
@@ -1760,7 +1760,7 @@ void car_set_color(Car *car, s16 from, s16 to) {
     uintptr_t a;
     struct AvTextureList *model;
 
-    if (car->flags & 0x04000000) {
+    if (car->flags & CAR_FLAG_CUSTOM) {
         car->cv = to;
         return;
     }
@@ -1778,7 +1778,7 @@ void car_set_color(Car *car, s16 from, s16 to) {
     }
     flag = 0;
     av_file_change_dir(car_str_vehicle_dir);
-    if (car->flags & 0x100000) {
+    if (car->flags & CAR_FLAG_COMMON_FILES) {
         flag = 1;
     }
     av_file_change_dir(car_get_file_name(car->kind, buf, flag));
@@ -1956,10 +1956,10 @@ void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode) {
         qsort(sorted, count, 0x20, (int (*)(const void *, const void *))car_compare_load_entry);
         list = sorted;
         for (i = 0, n = 0; i < count; i++) {
-            if (list[i].flags & 0x04000000) {
+            if (list[i].flags & CAR_FLAG_CUSTOM) {
                 car_records[i].parts = car_part_buffers[n++];
                 car_records[i].kind = list[i].car;
-                car_records[i].flags |= 0x04000000;
+                car_records[i].flags |= CAR_FLAG_CUSTOM;
             }
         }
         car_load_entry_list(car_records, &list, count);
@@ -1981,10 +1981,10 @@ void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode) {
     qsort(sorted, count, 0x20, (int (*)(const void *, const void *))car_compare_load_entry);
     qsort(work, count, 0x20, (int (*)(const void *, const void *))car_compare_load_entry);
     for (i = 0, n = 0; i < count; i++) {
-        if (work[i].flags & 0x04000000) {
+        if (work[i].flags & CAR_FLAG_CUSTOM) {
             car_records[i].parts = car_part_buffers[n++];
             car_records[i].kind = sorted[i].car;
-            car_records[i].flags |= 0x04000000;
+            car_records[i].flags |= CAR_FLAG_CUSTOM;
         }
     }
     archive_change_dir(car_str_vehicle_dir);
@@ -1994,9 +1994,9 @@ void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode) {
     archive_change_dir(car_str_parent_dir);
 
     for (i = 0; i < cpu_count; i++) {
-        if (!(work[i].flags & 0x04000000)) {
+        if (!(work[i].flags & CAR_FLAG_CUSTOM)) {
             flag = 0;
-            if (work[i].flags & 0x100000) {
+            if (work[i].flags & CAR_FLAG_COMMON_FILES) {
                 flag = 1;
             }
             car_get_file_name(work[i].car, name, flag);
@@ -2005,7 +2005,7 @@ void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode) {
         }
     }
     for (i = 0; i < cpu_count; i++) {
-        if (car_records[i].flags & 0x04000000) {
+        if (car_records[i].flags & CAR_FLAG_CUSTOM) {
             archive_change_dir(car_str_vehicle_dir);
             car_load_data(&work[i], &car_records[i], 0);
             archive_change_dir(car_str_parent_dir);
@@ -2034,8 +2034,8 @@ void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode) {
 
     for (i = cpu_count; i < count; i++) {
         flag = 0;
-        if (!(work[i].flags & 0x04000000)) {
-            if (work[i].flags & 0x100000) {
+        if (!(work[i].flags & CAR_FLAG_CUSTOM)) {
+            if (work[i].flags & CAR_FLAG_COMMON_FILES) {
                 flag = 1;
             }
             car_get_file_name(work[i].car, name2, flag);
@@ -2044,7 +2044,7 @@ void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode) {
         }
     }
     for (i = cpu_count; i < count; i++) {
-        if (car_records[i].flags & 0x04000000) {
+        if (car_records[i].flags & CAR_FLAG_CUSTOM) {
             archive_change_dir(car_str_vehicle_dir);
             car_load_data(&work[i], &car_records[i], 0);
             archive_change_dir(car_str_parent_dir);
@@ -2112,7 +2112,7 @@ void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, Car
         car_records[i].archive_id = -1;
     car_custom_car_count = 0;
     for (i = 0; i < count; i++) {
-        if (input[i].flags & 0x04000000)
+        if (input[i].flags & CAR_FLAG_CUSTOM)
             car_custom_car_count++;
     }
     if (car_custom_car_count != 0) {
@@ -2124,7 +2124,7 @@ void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, Car
     object = car_records;
     for (i = 0; i < count; i++, runtime++, object++) {
         object->body = runtime;
-        if (object->flags & 0x04000000)
+        if (object->flags & CAR_FLAG_CUSTOM)
             burner_create_car_burners(runtime, &object->parts[2].fmi);
         else
             burner_create_car_burners(runtime, &object->fmi);
@@ -2657,7 +2657,7 @@ s8 car_calc_lod(Car *car, f32 scale)
     f32 threshold;
 
     level = car_find_loaded_lod(car, 1, 0, &value);
-    if (car->flags & 0x04000000) {
+    if (car->flags & CAR_FLAG_CUSTOM) {
         object = car->parts->lods[level]->entries->model;
     } else {
         object = *car->lods[level].models;
@@ -3081,7 +3081,7 @@ void CarDisp(Car *car) {
         mathutil_mtxA_from_mtxB_mult_right(body->mtx);
         if (test_sphere_in_frustum(&target->center, target->radius) != 0) {
             objput_set_dst_alpha(1, 0xff);
-            if (!(car->flags & 0x200000) && 1.0f == scale) {
+            if (!(car->flags & CAR_FLAG_DESTROYED) && 1.0f == scale) {
                 if (game_is_paused() == 0) {
                     driver_update_for_car(car);
                 }
@@ -3093,11 +3093,11 @@ void CarDisp(Car *car) {
             }
             parts_set_color_record(record_index == -1 ? NULL : &game_get_machine_records_ptr()[record_index]);
             car_set_flash_add_color(car->body);
-            if (car->flags & 0x40000) {
+            if (car->flags & CAR_FLAG_NO_FLASH) {
                 GXColor zero_flash_add_color = {0, 0, 0, 0};
                 objput_set_add_color_u8(&zero_flash_add_color);
             }
-            if (car->flags & 0x200000) {
+            if (car->flags & CAR_FLAG_DESTROYED) {
                 gxutil_load_pos_nrm_mtxA();
                 objput_draw_model(car_crash_model.model->entries[car_get_crash_model_index(car->kind, car_crash_model.model->count)].model);
             } else {
@@ -3112,7 +3112,7 @@ void CarDisp(Car *car) {
             }
             objput_set_dst_alpha(0, 0);
         }
-        if (!(car->flags & 0x200000)) {
+        if (!(car->flags & CAR_FLAG_DESTROYED)) {
             shadow.r = 0;
             shadow.g = 0;
             shadow.b = 0;
@@ -3162,10 +3162,10 @@ void CarUpdate(RaceState *race) {
             if (car_phys_collide_cars(&car_bodies[i], &car_bodies[j]) != 0) {
                 a = car_get_data(car_bodies[i].index);
                 b = car_get_data(car_bodies[j].index);
-                if (a->flags & 0x200000) {
+                if (a->flags & CAR_FLAG_DESTROYED) {
                     car_phys_crash(&car_bodies[i]);
                 }
-                if (b->flags & 0x200000) {
+                if (b->flags & CAR_FLAG_DESTROYED) {
                     car_phys_crash(&car_bodies[j]);
                 }
                 effect_car_spawn_car_hit(i, j);
@@ -3405,8 +3405,8 @@ void car_place_on_start_grid_common(f32 speed) {
     for (i = 0; i < car_body_count; i++) {
         car = &car_bodies[order[i]];
         if (car_records != 0) {
-            car_records[order[i]].flags &= ~0x200000;
-            car_records[order[i]].flags &= ~0x1000000;
+            car_records[order[i]].flags &= ~CAR_FLAG_DESTROYED;
+            car_records[order[i]].flags &= ~CAR_FLAG_GONE;
         }
         if (car_grid_race_state != 0) {
             car_grid_race_state->rank_order[order[i]] = i;
@@ -3994,7 +3994,7 @@ void car_set_flash_add_color(CarBody *car) {
         } else {
             machine = NULL;
         }
-        if (!(machine->flags & 0x200000)) {
+        if (!(machine->flags & CAR_FLAG_DESTROYED)) {
             if (car->energy < 25.0f) {
                 period = 30;
                 if (car->energy < 15.0f) {
@@ -4042,7 +4042,7 @@ void car_draw(Car *car, s8 lod, Car *joint_source, s16 is_animated, u8 color, f3
     s32 i;
     s8 signed_a = lod;
     car->lod = signed_a;
-    if (car->flags & 0x04000000) {
+    if (car->flags & CAR_FLAG_CUSTOM) {
         parts_draw_car(car->parts, signed_a, alpha);
         return;
     }
@@ -4093,7 +4093,7 @@ void car_draw_main_model(Car *car, s8 index, f32 alpha) {
 
     kind = car->kind;
     item = (AvTexture *)(model + 1);
-    flag = car->flags & 0x00100000;
+    flag = car->flags & CAR_FLAG_COMMON_FILES;
 
     for (i = 0; i < model->textureCount; i++, item++) {
         if (!(item->flags & 0x00020000)) {

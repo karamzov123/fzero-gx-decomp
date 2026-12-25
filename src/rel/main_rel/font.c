@@ -1,3 +1,4 @@
+#include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/screen.h"
@@ -788,7 +789,7 @@ static const FontColor font_color_white = {0xFF, 0xFF, 0xFF, 0xFF};
 static const FontColor font_color_clear = {0x00, 0x00, 0x00, 0x00};
 
 void font_reset(void) {
-    font_state.font = 42;
+    font_state.font = FONT_ASC_24x24;
     font_state.color = font_color_white;
     font_state.color_add = font_color_clear;
     font_state.rotation = 0;
@@ -798,7 +799,7 @@ void font_reset(void) {
     font_state.space_scale = 1.0f;
     font_state.alpha = 1.0f;
     font_state.flags = 0;
-    font_state.align = 0;
+    font_state.align = TEXT_LEFT;
     font_state.width = 0;
     font_state.shadow_x = 2;
     font_state.shadow_y = 2;
@@ -870,25 +871,25 @@ void font_set_align(int value) {
 
 void font_set_shadow(u16 offset_x, u16 offset_y, f32 alpha) {
     font_state.shadow_x = offset_x;
-    font_state.flags |= 0x40000000;
+    font_state.flags |= FONT_SHADOW;
     font_state.shadow_y = offset_y;
     font_state.shadow_alpha = alpha;
 }
 
 void font_enable_shadow(void) {
-    font_state.flags |= 0x40000000;
+    font_state.flags |= FONT_SHADOW;
 }
 
 void font_disable_shadow(void) {
-    font_state.flags &= 0xBFFFFFFF;
+    font_state.flags &= ~FONT_SHADOW;
 }
 
 void font_enable_uppercase(void) {
-    font_state.flags |= 0x20000000;
+    font_state.flags |= FONT_UPPERCASE;
 }
 
 void font_disable_uppercase(void) {
-    font_state.flags &= 0xDFFFFFFF;
+    font_state.flags &= ~FONT_UPPERCASE;
 }
 
 void font_set_style(u8 value) {
@@ -1485,28 +1486,28 @@ u32 font_get_char_advance(u32 c, FontState *state, const FontInfo *font) {
     if ((u16)c == ' ') {
         return adv * state->space_scale;
     }
-    if (!(state->flags & 0x80000000)) {
+    if (!(state->flags & FONT_PROPORTIONAL)) {
         return adv;
     }
     entry = NULL;
     found = 0;
     switch (state->font) {
-    case 5: entry = font_kern_asc_18x18; break;
-    case 6: entry = font_kern_asc_18x18_time; break;
-    case 42: entry = font_kern_asc_24x24; break;
-    case 7: entry = font_kern_asc_sel_12x16; break;
-    case 8: entry = font_kern_asc_sel_24x24; break;
-    case 33: entry = font_kern_sel_name_asc; break;
-    case 10: entry = font_kern_rac_asc_time_num; break;
-    case 29: entry = font_kern_resgc_plate_asc; break;
-    case 30: entry = font_kern_resgc_plate_asc_s; break;
-    case 18: entry = font_kern_res_asc; break;
-    case 21: entry = font_kern_res_name_asc; break;
-    case 22: entry = font_kern_res_name_asc_s; break;
-    case 19: entry = font_kern_res_asc_time_num; break;
-    case 25: entry = font_kern_resac_num; break;
-    case 41: entry = font_kern_view_num; break;
-    case 36: entry = font_kern_selac_data_num; break;
+    case FONT_ASC_18x18: entry = font_kern_asc_18x18; break;
+    case FONT_ASC_18x18_TIME: entry = font_kern_asc_18x18_time; break;
+    case FONT_ASC_24x24: entry = font_kern_asc_24x24; break;
+    case FONT_ASC_SEL_12x16: entry = font_kern_asc_sel_12x16; break;
+    case FONT_ASC_SEL_24x24: entry = font_kern_asc_sel_24x24; break;
+    case FONT_SEL_NAME_ASC: entry = font_kern_sel_name_asc; break;
+    case FONT_RAC_ASC_TIME_NUM: entry = font_kern_rac_asc_time_num; break;
+    case FONT_RESGC_PLATE_ASC: entry = font_kern_resgc_plate_asc; break;
+    case FONT_RESGC_PLATE_ASC_S: entry = font_kern_resgc_plate_asc_s; break;
+    case FONT_RES_ASC: entry = font_kern_res_asc; break;
+    case FONT_RES_NAME_ASC: entry = font_kern_res_name_asc; break;
+    case FONT_RES_NAME_ASC_S: entry = font_kern_res_name_asc_s; break;
+    case FONT_RES_ASC_TIME_NUM: entry = font_kern_res_asc_time_num; break;
+    case FONT_RESAC_NUM: entry = font_kern_resac_num; break;
+    case FONT_VIEW_NUM: entry = font_kern_view_num; break;
+    case FONT_SELAC_DATA_NUM: entry = font_kern_selac_data_num; break;
     }
     if (entry != NULL) {
 #if VERSION == VERSION_PAL
@@ -1672,16 +1673,16 @@ void font_print(const char *text) {
     pkt.color_add = state->color_add;
     pkt.flags = state->anchor | (state->flags & ~0xF);
     if ((s32)pkt.image == -1) {
-        pkt.flags |= 0x400000;
+        pkt.flags |= SPRITE_FONT_GLYPH;
     }
     first = 1;
-    switch (state->align & 0x18) {
-    case 0:
+    switch (state->align & (TEXT_MIDDLE | TEXT_BOTTOM)) {
+    case TEXT_TOP:
         break;
-    case 8:
+    case TEXT_MIDDLE:
         state->y -= font_get_height(text) / 2.0f;
         break;
-    case 0x10:
+    case TEXT_BOTTOM:
         state->y -= font_get_height(text);
         break;
     }
@@ -1691,14 +1692,14 @@ void font_print(const char *text) {
         accent_idx = 0;
         accent = NULL;
 #endif
-        if (state->flags & 0x10000) {
+        if (state->flags & SPRITE_TEXT_Z_STEP) {
             pkt.z += 0.01f;
         }
         if (first) {
             first = 0;
             width = font_get_width(text);
             count = font_get_char_count(text);
-            if ((state->align & 4) && state->width > width) {
+            if ((state->align & TEXT_JUSTIFY) && state->width > width) {
                 spacing = (state->width - width) / (count - 1);
             } else {
                 spacing = 0.0f;
@@ -1706,11 +1707,11 @@ void font_print(const char *text) {
         }
 #if VERSION == VERSION_PAL
         c = *(const u8 *)text;
-        if (state->flags & 0x20000000) {
+        if (state->flags & FONT_UPPERCASE) {
             c = font_to_upper(c);
         }
         if (c < 0x80) {
-            if ((pkt.flags & 0x400000) && c != '\n' && c != ' ' &&
+            if ((pkt.flags & SPRITE_FONT_GLYPH) && c != '\n' && c != ' ' &&
                 (font_furigana_markup == 0 || (c != '[' && c != ']'))) {
                 c = font_parse_char_code((const u8 *)text);
                 if (c >= 0x80) {
@@ -1765,7 +1766,7 @@ void font_print(const char *text) {
                         font_state.line_spacing = 0.0f;
                         font_state.x = x;
                         font_state.home_x = x;
-                        font_state.align = 0x11;
+                        font_state.align = TEXT_CENTER | TEXT_BOTTOM;
                         font_state.space_scale = 1.0f;
                         font_state.y = y - 1.0f + font_furigana_offset_y;
                         font_set_scale(0.5f * saved.scale_x / fs->scale, 0.5f * saved.scale_y / fs->scale);
@@ -1786,13 +1787,13 @@ void font_print(const char *text) {
             }
         } else if (c >= 0xA0) {
             base = font_get_base_code((const u8 *)text, state->font);
-            if (!(pkt.flags & 0x400000) && (base == ' ' || base < font->first || base > font->last)) {
+            if (!(pkt.flags & SPRITE_FONT_GLYPH) && (base == ' ' || base < font->first || base > font->last)) {
                 adv = font_get_char_advance(' ', state, font);
                 state->x += font_advance(state, adv);
                 continue;
             }
             c = base;
-            if (state->flags & 0x20000000) {
+            if (state->flags & FONT_UPPERCASE) {
                 c = font_to_upper(c);
             }
             adv = font_get_char_advance(c, state, font);
@@ -1801,7 +1802,7 @@ void font_print(const char *text) {
             if (accent == NULL) {
                 accent_idx = 0;
             }
-            if (pkt.flags & 0x400000) {
+            if (pkt.flags & SPRITE_FONT_GLYPH) {
                 c = font_ascii_to_sjis(c);
                 font_find_glyph(font, state, &pkt, &c, &adv, &p);
             }
@@ -1812,18 +1813,18 @@ void font_print(const char *text) {
                 state->x += font_advance(state, adv);
                 continue;
             }
-            if (pkt.flags & 0x400000) {
+            if (pkt.flags & SPRITE_FONT_GLYPH) {
                 font_find_glyph(font, state, &pkt, &c, &adv, &p);
             }
         }
 #else
         ch = *(const u8 *)text;
         c = ch;
-        if ((state->flags & 0x20000000) && (u16)c >= 'a' && (u16)c <= 'z') {
+        if ((state->flags & FONT_UPPERCASE) && (u16)c >= 'a' && (u16)c <= 'z') {
             c = ch - 0x20;
         }
         if ((u16)c < 0x80) {
-            if ((pkt.flags & 0x400000) && (u16)c != '\n' && (u16)c != ' ' &&
+            if ((pkt.flags & SPRITE_FONT_GLYPH) && (u16)c != '\n' && (u16)c != ' ' &&
                 (font_furigana_markup == 0 || ((u16)c != '[' && (u16)c != ']'))) {
                 c = font_parse_char_code((const u8 *)text);
                 if ((u16)c >= 0x80) {
@@ -1878,7 +1879,7 @@ void font_print(const char *text) {
                         font_state.line_spacing = 0.0f;
                         font_state.x = x;
                         font_state.home_x = x;
-                        font_state.align = 0x11;
+                        font_state.align = TEXT_CENTER | TEXT_BOTTOM;
                         font_state.space_scale = 1.0f;
                         font_state.y = y - 1.0f + font_furigana_offset_y;
                         font_set_scale(0.5f * saved.scale_x / fs->scale, 0.5f * saved.scale_y / fs->scale);
@@ -1944,7 +1945,7 @@ void font_print(const char *text) {
                 OSReport("font: no image for %x\n", c);
             }
         } else {
-            if (pkt.flags & 0x400000) {
+            if (pkt.flags & SPRITE_FONT_GLYPH) {
                 pkt.image &= 0xFFFF;
                 pkt.image |= (state->font & 0xFF) << 16;
                 pkt.image |= state->style << 24;
@@ -1952,9 +1953,9 @@ void font_print(const char *text) {
             idx = (u16)c - font->first;
             row = idx / font->columns;
             col = idx % font->columns;
-            if ((state->align & 3) == 2) {
+            if ((state->align & 3) == TEXT_RIGHT) {
                 pkt.x = state->x - width;
-            } else if ((state->align & 3) == 1) {
+            } else if ((state->align & 3) == TEXT_CENTER) {
                 pkt.x = state->x - width / 2.0f;
             } else {
                 pkt.x = state->x;
@@ -1990,7 +1991,7 @@ void font_print(const char *text) {
             if (state->vertex_callback != 0) {
                 pkt.vertex_callback = state->vertex_callback;
                 pkt.vertex_callback_param = state->vertex_callback_param;
-                pkt.flags |= 0x4000000;
+                pkt.flags |= SPRITE_CALLBACK;
             }
 #if VERSION == VERSION_JPN
             if (font_text_bounds.enabled != 0) {
@@ -2012,15 +2013,15 @@ void font_print(const char *text) {
             }
 #endif
             if (p != NULL && *p >= 0x839F && *p <= 0x83B8) {
-                pkt.flags |= 0x10000000;
+                pkt.flags |= SPRITE_FULL_COLOR;
             } else {
-                pkt.flags &= ~0x10000000;
+                pkt.flags &= ~SPRITE_FULL_COLOR;
             }
 #if VERSION == VERSION_PAL
             if (accent_idx < 7)
 #endif
             {
-                if ((pkt.flags & 0x400000) && (state->flags & 0x40000000)) {
+                if ((pkt.flags & SPRITE_FONT_GLYPH) && (state->flags & FONT_SHADOW)) {
                     pkt.x += state->shadow_x;
                     pkt.y += state->shadow_y;
                     pkt.z += 0.02f;
@@ -2064,13 +2065,13 @@ void font_print(const char *text) {
         state->x += spacing + font_advance(state, adv);
     }
 
-    switch (state->align & 0x18) {
-    case 0:
+    switch (state->align & (TEXT_MIDDLE | TEXT_BOTTOM)) {
+    case TEXT_TOP:
         break;
-    case 8:
+    case TEXT_MIDDLE:
         state->y += font_get_height(text) / 2.0f;
         break;
-    case 0x10:
+    case TEXT_BOTTOM:
         state->y += font_get_height(text);
         break;
     }
@@ -2295,11 +2296,11 @@ f32 font_measure(s32 mode, const char *str) {
         state = &font_state;
         c = ch;
 #if VERSION == VERSION_PAL
-        if (state->flags & 0x20000000) {
+        if (state->flags & FONT_UPPERCASE) {
             c = font_to_upper(c);
         }
 #else
-        if ((state->flags & 0x20000000) && (u16)c >= 'a' && (u16)c <= 'z') {
+        if ((state->flags & FONT_UPPERCASE) && (u16)c >= 'a' && (u16)c <= 'z') {
             c = ch - 0x20;
         }
 #endif
@@ -2384,7 +2385,7 @@ f32 font_measure(s32 mode, const char *str) {
             } else {
                 u32 code = (u16)base;
 
-                if (state->flags & 0x20000000) {
+                if (state->flags & FONT_UPPERCASE) {
                     code = font_to_upper(code);
                 }
                 adv = font_get_char_advance(code, state, font) & 0xFFFF;
@@ -2605,7 +2606,7 @@ void font_test_init(void) {
     FontInfo *prev = &font_table[state->font];
 
     state->prev_font = 3;
-    state->font = 3;
+    state->font = FONT_ASC_12x12;
     state->proportional = 0;
     state->style = 0;
     state->page = 0;
@@ -2831,7 +2832,7 @@ void font_test_draw(void) {
     font_state.home_x = font_state.x = 320.0f - font->scale * (font->width * cols) / 2.0f;
     font_state.y = 150.0f;
     if (viewer->proportional) {
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
     }
     font_set_style(viewer->style);
 
@@ -2884,7 +2885,7 @@ void font_test_draw(void) {
             }
         }
         font_text_bounds.enabled = 0;
-        font_state.flags &= ~0x80000000;
+        font_state.flags &= ~FONT_PROPORTIONAL;
         if (font->char_slots[viewer->cursor] != -1) {
             buf[0] = (font->chars[viewer->cursor] >> 8) & 0xFF;
             buf[1] = font->chars[viewer->cursor];
@@ -2892,7 +2893,7 @@ void font_test_draw(void) {
             font_set_scale(2.0f, 2.0f);
             font_print(buf);
         }
-        font_set_type(3);
+        font_set_type(FONT_ASC_12x12);
         font_set_pos(12.0f, (font->height * 2 + 162));
         font_set_scale(1.0f, 1.0f);
         font_printf("%X\n", font->chars[viewer->cursor]);
@@ -2937,12 +2938,12 @@ void font_test_draw(void) {
             }
         }
         font_text_bounds.enabled = 0;
-        font_state.flags &= ~0x80000000;
+        font_state.flags &= ~FONT_PROPORTIONAL;
         buf[0] = viewer->cursor;
         font_set_pos(12.0f, 150.0f);
         font_set_scale(2.0f, 2.0f);
         font_print(buf);
-        font_set_type(3);
+        font_set_type(FONT_ASC_12x12);
         font_set_pos(12.0f, (font->height * 2 + 162));
         font_set_scale(1.0f, 1.0f);
         font_printf("%X", viewer->cursor);
@@ -3071,7 +3072,7 @@ void font_draw_window_at_z(FontColor fill_color, f32 z, f32 padding) {
         draw.y = y;
         draw.z = z;
         alpha = a / 255.0f;
-        draw.flags = 10;
+        draw.flags = SPRITE_CENTER;
         draw.color = fill_color;
         draw.alpha = alpha;
         sprite_draw_nine_slice(&draw, width+padding, height+padding, 13.0f, 26.0f);
@@ -3119,7 +3120,7 @@ void font_draw_highlight(FontColor color, f32 z, f32 ofs) {
     s.z = z;
     s.image = BMP_WHITE_MASK8X8;
     s.alpha = 0.1882353f;
-    s.flags = 10;
+    s.flags = SPRITE_CENTER;
     s.color = c;
     s.x = (s32)((left + right) / 2.0f);
     s.y = (s32)((top + bottom) / 2.0f);

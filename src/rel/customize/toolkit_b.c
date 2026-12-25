@@ -1,3 +1,5 @@
+#include "game/sprite_flags.h"
+#include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
 #include "game/screen_rect.h"
 #include "game/float_constants.h"
@@ -505,7 +507,7 @@ S16Vec3 customize_emblem_paste_view_angles;
 #define TOOLKIT_B_LABEL(row) font_printf_fit_width(54.0f, customize_get_message((row), language == LANGUAGE_JAPANESE ? LANGUAGE_ENGLISH : language))
 #define TOOLKIT_B_WEIGHT(level) \
     font_printf("%s %4dkg\n", customize_get_message(TOOLKIT_B_MSG(0x20), language), (level)); \
-    sels_disp_weight_class_fit(100.0f, 13.0f, 118.0f, alpha, level, 300, 381, 2, callback)
+    sels_disp_weight_class_fit(100.0f, 13.0f, 118.0f, alpha, level, 300, 381, TEXT_RIGHT, callback)
 #else
 #define TOOLKIT_B_PRINT(text, width) font_printf(text)
 #define TOOLKIT_B_NAME_X 441.0f
@@ -514,7 +516,7 @@ S16Vec3 customize_emblem_paste_view_angles;
 #define TOOLKIT_B_LABEL(row) font_printf(customize_get_message((row), LANGUAGE_ENGLISH))
 #define TOOLKIT_B_WEIGHT(level) \
     font_printf("Weight %4dkg\n", (level)); \
-    sels_disp_weight_class(100.0f, 13.0f, alpha, level, 300, 381, 2, callback)
+    sels_disp_weight_class(100.0f, 13.0f, alpha, level, 300, 381, TEXT_RIGHT, callback)
 #endif
 
 void customize_draw_custom_car_spec(s16 id, s16 body, s16 cockpit, s16 booster, FontVertexCallback callback, f32 alpha) {
@@ -539,9 +541,9 @@ void customize_draw_custom_car_spec(s16 id, s16 body, s16 cockpit, s16 booster, 
     {
         font_reset();
         font_enable_shadow();
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_style(2);
-        font_set_align(1);
+        font_set_align(TEXT_CENTER);
         font_set_scale(0.45833334f, 0.45833334f);
         font_set_pos(284.0f, 329.0f);
         font_set_z(100.0f);
@@ -555,8 +557,8 @@ void customize_draw_custom_car_spec(s16 id, s16 body, s16 cockpit, s16 booster, 
 #if VERSION != VERSION_JPN
     font_reset();
 #endif
-    font_set_align(9);
-    font_set_type(0x23);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
+    font_set_type(FONT_SEL_CUSTOM_FONT);
     font_enable_uppercase();
     font_set_scale(0.9166667f, 0.9166667f);
     font_set_pos(284.0f, 360.0f);
@@ -569,7 +571,7 @@ void customize_draw_custom_car_spec(s16 id, s16 body, s16 cockpit, s16 booster, 
 
     font_reset();
     font_enable_shadow();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(2);
     font_set_z(100.0f);
     font_set_scale(0.5416667f, 0.5416667f);
@@ -594,7 +596,7 @@ void customize_draw_custom_car_spec(s16 id, s16 body, s16 cockpit, s16 booster, 
 
     font_reset();
     font_enable_shadow();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(2);
     font_set_z(100.0f);
     font_set_scale(TOOLKIT_B_LABEL_SCALE, 0.5416667f);
@@ -614,17 +616,17 @@ void customize_draw_custom_car_spec(s16 id, s16 body, s16 cockpit, s16 booster, 
     packet.x = 320.0f;
     packet.y = 362.0f;
     packet.z = 200.0f;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     if (callback != NULL) {
         packet.vertex_callback = callback;
-        packet.flags |= 0x04000000;
+        packet.flags |= SPRITE_CALLBACK;
     }
     packet.alpha = alpha;
     SprToBuf(&packet);
 
     font_reset();
     font_enable_shadow();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(2);
     font_set_pos(323.0f, 381.0f);
     font_set_z(100.0f);
@@ -647,7 +649,7 @@ void customize_draw_custom_car_spec(s16 id, s16 body, s16 cockpit, s16 booster, 
 
     packet = sprite_default_packet;
     packet.image = BMP_SELFA_FACE;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     sprite_set_cell_grid(0, 0, 0x78, 0x78, 6, 7);
     sprite_set_cell(&packet, packet.image, col, row);
     packet.x = 132.0f;
@@ -658,7 +660,7 @@ void customize_draw_custom_car_spec(s16 id, s16 body, s16 cockpit, s16 booster, 
     sprite_use_mask(&packet);
     if (callback != NULL) {
         packet.vertex_callback = callback;
-        packet.flags |= 0x04000000;
+        packet.flags |= SPRITE_CALLBACK;
     }
     packet.alpha = alpha;
     SprToBuf(&packet);
@@ -688,7 +690,7 @@ static inline void toolkit_b_draw_bar_part(FontDrawPacket *packet, u32 image, f3
     packet->flags = flags;
     if (callback != NULL) {
         packet->vertex_callback = callback;
-        packet->flags |= 0x04000000;
+        packet->flags |= SPRITE_CALLBACK;
     }
     packet->alpha = alpha;
     SprToBuf(packet);
@@ -714,9 +716,9 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
         {
             font_reset();
             font_enable_shadow();
-            font_enable_flags(0x80000000);
+            font_enable_flags(FONT_PROPORTIONAL);
             font_set_style(2);
-            font_set_align(1);
+            font_set_align(TEXT_CENTER);
             font_set_scale(0.45833334f, 0.45833334f);
             font_set_pos(320.0f, 380.0f);
             font_set_z(100.0f);
@@ -747,9 +749,9 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
         {
             font_reset();
             font_enable_shadow();
-            font_enable_flags(0x80000000);
+            font_enable_flags(FONT_PROPORTIONAL);
             font_set_style(2);
-            font_set_align(1);
+            font_set_align(TEXT_CENTER);
             font_set_scale(0.45833334f, 0.45833334f);
             font_set_pos(284.0f, 329.0f);
             font_set_z(100.0f);
@@ -766,9 +768,9 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
         packet.x = 284.0f;
         packet.y = 360.0f;
         packet.z = 100.0f;
-        packet.flags = 10;
+        packet.flags = SPRITE_CENTER;
         if (callback != NULL) {
-            packet.flags |= 0x04000000;
+            packet.flags |= SPRITE_CALLBACK;
             packet.vertex_callback = customize_set_slot_scissor;
         }
         packet.alpha = alpha;
@@ -779,7 +781,7 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
 
         font_reset();
         font_enable_shadow();
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_style(2);
         font_set_z(100.0f);
         font_set_scale(0.5416667f, 0.5416667f);
@@ -804,7 +806,7 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
 
         font_reset();
         font_enable_shadow();
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_style(2);
         font_set_z(100.0f);
         font_set_scale(0.40625f, 0.5416667f);
@@ -823,7 +825,7 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
 
         font_reset();
         font_enable_shadow();
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_style(2);
         font_set_pos(323.0f, 381.0f);
         font_set_z(100.0f);
@@ -846,7 +848,7 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
 
         packet = sprite_default_packet;
         packet.image = BMP_SELFA_FACE;
-        packet.flags = 10;
+        packet.flags = SPRITE_CENTER;
         sprite_set_cell_grid(0, 0, 0x78, 0x78, 6, 7);
         sprite_set_cell(&packet, packet.image, col, row);
         packet.x = 132.0f;
@@ -857,7 +859,7 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
         sprite_use_mask(&packet);
         if (callback != NULL) {
             packet.vertex_callback = callback;
-            packet.flags |= 0x04000000;
+            packet.flags |= SPRITE_CALLBACK;
         }
         packet.alpha = alpha;
         SprToBuf(&packet);
@@ -877,10 +879,10 @@ static inline void toolkit_b_setup_sprite(FontDrawPacket *sprite, u32 image, f32
     sprite->x = x;
     sprite->y = y;
     sprite->z = z;
-    sprite->flags = 10;
+    sprite->flags = SPRITE_CENTER;
     if (!screen_is_wide()) {
         sprite->vertex_callback = customize_set_scissor;
-        sprite->flags |= 0x04000000;
+        sprite->flags |= SPRITE_CALLBACK;
     }
 }
 
@@ -940,7 +942,7 @@ void customize_draw_garage_menu(s16 kind) {
     sprite.x = 320.0f;
     sprite.y = 215.0f;
     sprite.z = 100.0f;
-    sprite.flags = 10;
+    sprite.flags = SPRITE_CENTER;
     sprite_draw_nine_slice(&sprite, width, height, 3.0f, 3.0f);
 
     if (screen_is_wide()) {
@@ -983,7 +985,7 @@ void customize_draw_garage_menu(s16 kind) {
         sprite_draw_nine_slice(&sprite, 240.0f, 44.0f, 7.0f, 7.0f);
 
         font_reset();
-        font_set_align(9);
+        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
         font_set_scale(0.6666667f, 0.6666667f);
 #if VERSION == VERSION_JPN
         switch (customize_state.language) {
@@ -1091,7 +1093,7 @@ void customize_draw_garage_menu(s16 kind) {
         sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
 
         font_reset();
-        font_set_align(9);
+        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
         font_set_scale(0.6666667f, 0.6666667f);
         switch (customize_state.language) {
         case LANGUAGE_JAPANESE:
@@ -1634,10 +1636,10 @@ s32 customize_garage_view_callback(void *context) {
                 machine = customize_garage_projections[i].car;
                 if (machine != NULL && machine->emblem_models != NULL) {
                     machine->parts = customize_garage_part_models[i];
-                    machine->flags |= 0x04000000;
+                    machine->flags |= CAR_FLAG_CUSTOM;
                     mathutil_mtxA_from_mtx(mtx);
                     EmbProjectionDummyObjPutMain(&customize_garage_projections[i]);
-                    machine->flags &= ~0x04000000;
+                    machine->flags &= ~CAR_FLAG_CUSTOM;
                     machine->parts = NULL;
                 }
             }
@@ -1659,7 +1661,7 @@ s32 customize_garage_view_callback(void *context) {
 /* The style every list on these pages is written in. */
 static inline void toolkit_b_set_text_style(void) {
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(2);
     font_set_scale(0.5f, 0.5f);
 }
@@ -1708,7 +1710,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     sprite_draw_nine_slice_margins(&pkt, 547.0f, 173.0f, 7.0f, 7.0f, 23.0f, 7.0f);
     if (first > 0) {
         pkt = sprite_default_packet;
@@ -1716,7 +1718,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
         pkt.x = 223.0f;
         pkt.y = 257.0f;
         pkt.z = 10.0f;
-        pkt.flags = 10;
+        pkt.flags = SPRITE_CENTER;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end < 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
@@ -1732,7 +1734,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
         pkt.x = 223.0f;
         pkt.y = 395.0f;
         pkt.z = 10.0f;
-        pkt.flags = 0x10000A;
+        pkt.flags = SPRITE_FLIP_Y | SPRITE_CENTER;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end > 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
@@ -1866,15 +1868,15 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
             pkt.x = x - 269;
             pkt.y = scroll + (y - 45 + i * 20);
             pkt.z = 10.0f;
-            pkt.flags = 0x04000000;
+            pkt.flags = SPRITE_CALLBACK;
             pkt.vertex_callback = customize_set_scissor;
             SprToBuf(&pkt);
         }
 
         font_reset();
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_style(2);
-        font_set_align(9);
+        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
         font_set_scale(0.5f, 0.5f);
         font_set_pos(x - 202, row_y = scroll + (y - 40 + i * 20));
         font_set_z(10.0f);
@@ -1898,7 +1900,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
         pkt.x = x - 202;
         pkt.y = row_y;
         pkt.z = 11.0f;
-        pkt.flags = 0x0400000A;
+        pkt.flags = SPRITE_CALLBACK | SPRITE_CENTER;
         pkt.vertex_callback = customize_set_scissor;
         sprite_draw_nine_slice(&pkt, 80.0f, 16.0f, 6.0f, 6.0f);
 
@@ -1928,7 +1930,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
             pkt.x = x + 233;
             pkt.y = scroll + (y - 39 + i * 20);
             pkt.z = 10.0f;
-            pkt.flags = 0x0400000A;
+            pkt.flags = SPRITE_CALLBACK | SPRITE_CENTER;
             pkt.vertex_callback = customize_set_scissor;
             SprToBuf(&pkt);
         } else {
@@ -1937,7 +1939,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
             pkt.x = x + 204;
             pkt.y = row_y = scroll + (y - 48 + i * 20);
             pkt.z = 10.0f;
-            pkt.flags = 0x04000000;
+            pkt.flags = SPRITE_CALLBACK;
             pkt.vertex_callback = customize_set_scissor;
             pkt.scale_x = pkt.scale_y = 0.8f;
             SprToBuf(&pkt);
@@ -1949,7 +1951,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
             pkt.x = x + 236;
             pkt.y = row_y;
             pkt.z = 10.0f;
-            pkt.flags = 0x04000000;
+            pkt.flags = SPRITE_CALLBACK;
             pkt.vertex_callback = customize_set_scissor;
             sprite_set_cell_grid(0, 0, 12, 16, 10, 9);
             sprite_set_cell(&pkt, pkt.image, digit % 10, digit / 10);
@@ -1960,7 +1962,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
             pkt.x = x + 248;
             pkt.y = row_y;
             pkt.z = 10.0f;
-            pkt.flags = 0x04000000;
+            pkt.flags = SPRITE_CALLBACK;
             pkt.vertex_callback = customize_set_scissor;
             sprite_set_cell_grid(0, 0, 12, 16, 10, 9);
             digit = cost % 10;
@@ -2001,7 +2003,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     sprite_draw_nine_slice_margins(&pkt, 547.0f, 153.0f, 7.0f, 7.0f, 23.0f, 7.0f);
     if (first > 0) {
         pkt = sprite_default_packet;
@@ -2009,7 +2011,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
         pkt.x = 223.0f;
         pkt.y = 277.0f;
         pkt.z = 10.0f;
-        pkt.flags = 10;
+        pkt.flags = SPRITE_CENTER;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end < 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
@@ -2025,7 +2027,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
         pkt.x = 223.0f;
         pkt.y = 395.0f;
         pkt.z = 10.0f;
-        pkt.flags = 0x10000A;
+        pkt.flags = SPRITE_FLIP_Y | SPRITE_CENTER;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end > 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
@@ -2080,15 +2082,15 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
             pkt.x = x - 269;
             pkt.y = scroll + (y - 35 + i * 20);
             pkt.z = 10.0f;
-            pkt.flags = 0x04000000;
+            pkt.flags = SPRITE_CALLBACK;
             pkt.vertex_callback = customize_set_scissor;
             SprToBuf(&pkt);
         }
 
         font_reset();
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_style(2);
-        font_set_align(9);
+        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
         font_set_scale(0.5f, 0.5f);
         font_set_pos(x - 202, row_y = scroll + (y - 30 + i * 20));
         font_set_z(10.0f);
@@ -2113,7 +2115,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
         pkt.x = x - 202;
         pkt.y = row_y;
         pkt.z = 11.0f;
-        pkt.flags = 0x0400000A;
+        pkt.flags = SPRITE_CALLBACK | SPRITE_CENTER;
         pkt.vertex_callback = customize_set_scissor;
         sprite_draw_nine_slice(&pkt, 80.0f, 16.0f, 6.0f, 6.0f);
 
@@ -2130,7 +2132,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
             pkt.x = x + 233;
             pkt.y = scroll + (y - 29 + i * 20);
             pkt.z = 10.0f;
-            pkt.flags = 0x0400000A;
+            pkt.flags = SPRITE_CALLBACK | SPRITE_CENTER;
             pkt.vertex_callback = customize_set_scissor;
             SprToBuf(&pkt);
         } else {
@@ -2139,7 +2141,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
             pkt.x = x + 204;
             pkt.y = row_y = scroll + (y - 38 + i * 20);
             pkt.z = 10.0f;
-            pkt.flags = 0x04000000;
+            pkt.flags = SPRITE_CALLBACK;
             pkt.vertex_callback = customize_set_scissor;
             pkt.scale_x = pkt.scale_y = 0.8f;
             SprToBuf(&pkt);
@@ -2151,7 +2153,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
             pkt.x = x + 236;
             pkt.y = row_y;
             pkt.z = 10.0f;
-            pkt.flags = 0x04000000;
+            pkt.flags = SPRITE_CALLBACK;
             pkt.vertex_callback = customize_set_scissor;
             sprite_set_cell_grid(0, 0, 12, 16, 10, 9);
             sprite_set_cell(&pkt, pkt.image, digit % 10, digit / 10);
@@ -2162,7 +2164,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
             pkt.x = x + 248;
             pkt.y = row_y;
             pkt.z = 10.0f;
-            pkt.flags = 0x04000000;
+            pkt.flags = SPRITE_CALLBACK;
             pkt.vertex_callback = customize_set_scissor;
             sprite_set_cell_grid(0, 0, 12, 16, 10, 9);
             digit = cost % 10;
@@ -2224,7 +2226,7 @@ void customize_draw_scroll_bar(s16 x, s16 y, s16 z, f32 width, f32 height, f32 p
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
-    pkt.flags = 6;
+    pkt.flags = SPRITE_TOP;
     sprite_draw_nine_slice_margins(&pkt, width, height, 7.0f, 7.0f, 23.0f, 7.0f);
     size = travel * CLAMP_LOW_FIRST(length, 0.0f, 1.0f);
     pkt = sprite_default_packet;
@@ -2233,7 +2235,7 @@ void customize_draw_scroll_bar(s16 x, s16 y, s16 z, f32 width, f32 height, f32 p
     offset = CLAMP_LOW_FIRST(24.0f + travel * CLAMP_LOW_FIRST(position, 0.0f, 1.0f), 24.0f + size / 2.0f, bottom - size / 2.0f);
     pkt.y = y + offset;
     pkt.z = z - 1;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     sprite_draw_nine_slice(&pkt, 12.0f, size, 5.0f, 5.0f);
 }
 
@@ -2253,7 +2255,7 @@ void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
         pkt.x = x + i * step;
         pkt.y = y;
         pkt.z = z;
-        pkt.flags = 10;
+        pkt.flags = SPRITE_CENTER;
         if (no_pilot == 1 && i == 3) {
             pkt.alpha = 0.2f;
         }
@@ -2264,7 +2266,7 @@ void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
             pkt.x = x + i * step;
             pkt.y = y;
             pkt.z = z - 0.1f;
-            pkt.flags = 10;
+            pkt.flags = SPRITE_CENTER;
             pkt.alpha = 0.5f;
             if (no_pilot == 1 && i == 3) {
                 pkt.alpha = 0.2f;
@@ -2276,7 +2278,7 @@ void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
         }
 
         font_reset();
-        font_set_align(1);
+        font_set_align(TEXT_CENTER);
 #if VERSION == VERSION_JPN
         font_set_scale(0.5416667f, 0.5416667f);
 #elif VERSION == VERSION_PAL
@@ -2323,8 +2325,8 @@ void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
         TOOLKIT_B_PRINT(customize_get_message(labels[i], language), 99.0f);
 
         font_reset();
-        font_set_align(1);
-        font_enable_flags(0x80000000);
+        font_set_align(TEXT_CENTER);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_style(2);
         font_set_scale(0.41666666f, 0.5f);
         font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
@@ -2404,11 +2406,11 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     sprite_draw_nine_slice_margins(&pkt, 278.0f, 184.0f, 7.0f, 7.0f, 23.0f, 7.0f);
     if (customize_panel.category != 4) {
         font_reset();
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_style(2);
         font_set_scale(0.45833334f, 0.45833334f);
         font_set_pos(47.0f, 127.0f);
@@ -2419,7 +2421,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         font_printf("%s", parts_get_kind_name(customize_panel.category, text, language));
 
         font_reset();
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_style(2);
         font_set_scale(0.45833334f, 0.45833334f);
 #if VERSION == VERSION_JPN
@@ -2452,7 +2454,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         font_printf(customize_get_message(TOOLKIT_B_MSG(32), language));
 
         font_reset();
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_style(2);
         font_set_scale(0.45833334f, 0.45833334f);
 #if VERSION == VERSION_JPN
@@ -2492,7 +2494,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         pkt.x = 181.0f;
         pkt.y = 152.0f;
         pkt.z = 10.0f;
-        pkt.flags = 10;
+        pkt.flags = SPRITE_CENTER;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end < 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
@@ -2508,7 +2510,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         pkt.x = 181.0f;
         pkt.y = 297.0f;
         pkt.z = 10.0f;
-        pkt.flags = 0x10000A;
+        pkt.flags = SPRITE_FLIP_Y | SPRITE_CENTER;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end > 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
@@ -2540,7 +2542,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         }
 
         font_reset();
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_style(2);
         font_set_scale(0.45833334f, 0.45833334f);
         row_y = scroll + (161 + i * 23);
@@ -2551,7 +2553,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         font_printf("%s", parts_get_name(item, text, language));
 
         font_reset();
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_style(2);
         font_set_scale(0.45833334f, 0.45833334f);
         font_set_pos(198.0f, row_y);
@@ -2561,7 +2563,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         font_printf("%4dkg\n", weight);
 
         font_reset();
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_style(2);
         font_set_scale(0.45833334f, 0.45833334f);
         font_set_pos(276.0f, row_y);
@@ -2589,7 +2591,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     pkt.y = y;
     pkt.z = z;
     pkt.alpha = alpha;
-    pkt.flags = 0x0400000F;
+    pkt.flags = SPRITE_CALLBACK | SPRITE_BOTTOM_RIGHT;
     pkt.vertex_callback = customize_set_scissor;
     pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
     pkt.scale_x *= scale;
@@ -2601,7 +2603,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     pkt.y = y;
     pkt.z = z;
     pkt.alpha = alpha;
-    pkt.flags = 0x0408000D;
+    pkt.flags = SPRITE_FLIP_X | SPRITE_CALLBACK | SPRITE_BOTTOM_LEFT;
     pkt.vertex_callback = customize_set_scissor;
     pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
     pkt.scale_x *= scale;
@@ -2613,7 +2615,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     pkt.y = y;
     pkt.z = z;
     pkt.alpha = alpha;
-    pkt.flags = 0x04100007;
+    pkt.flags = SPRITE_FLIP_Y | SPRITE_CALLBACK | SPRITE_TOP_RIGHT;
     pkt.vertex_callback = customize_set_scissor;
     pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
     pkt.scale_x *= scale;
@@ -2625,7 +2627,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     pkt.y = y;
     pkt.z = z;
     pkt.alpha = alpha;
-    pkt.flags = 0x04180005;
+    pkt.flags = SPRITE_FLIP_X | SPRITE_FLIP_Y | SPRITE_CALLBACK | SPRITE_TOP_LEFT;
     pkt.vertex_callback = customize_set_scissor;
     pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
     pkt.scale_x *= scale;
@@ -2646,7 +2648,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     pkt.y = y;
     pkt.z = z - 1;
     pkt.alpha = alpha;
-    pkt.flags = 0x0400000A;
+    pkt.flags = SPRITE_CALLBACK | SPRITE_CENTER;
     pkt.vertex_callback = customize_set_scissor;
     pkt.scale_x *= 0.75f;
     pkt.scale_y *= 0.75f;
@@ -2662,7 +2664,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     pkt.y = y - 74.0f * scale;
     pkt.z = z;
     pkt.alpha = alpha;
-    pkt.flags = 0x04000005;
+    pkt.flags = SPRITE_CALLBACK | SPRITE_TOP_LEFT;
     pkt.vertex_callback = customize_set_scissor;
     pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
     pkt.scale_x *= scale;
@@ -2679,7 +2681,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     pkt.y = y - 74.0f * scale;
     pkt.z = z;
     pkt.alpha = alpha;
-    pkt.flags = 0x04000005;
+    pkt.flags = SPRITE_CALLBACK | SPRITE_TOP_LEFT;
     pkt.vertex_callback = customize_set_scissor;
     pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
     pkt.scale_x *= scale;
@@ -2691,8 +2693,8 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
 
     if (mode_current_submode != SMD_CUST_MEMCARD_SAVE) {
         font_reset();
-        font_set_type(9);
-        font_set_align(1);
+        font_set_type(FONT_GAR_ASC_8x10);
+        font_set_align(TEXT_CENTER);
         font_set_pos(x, y + 63.0f * scale);
         font_set_z(z);
         font_enable_uppercase();
@@ -2796,7 +2798,7 @@ void CD_PartsSelDisp(void *context) {
             packet.x = 320.0f;
             packet.y = 122.0f;
             packet.z = 200.0f;
-            packet.flags = 0x0010000A;
+            packet.flags = SPRITE_FLIP_Y | SPRITE_CENTER;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
             if ((customize_state.status & 0x80000000) && (customize_state.status & 0x06000000)) {
                 pulse = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
@@ -2811,7 +2813,7 @@ void CD_PartsSelDisp(void *context) {
             packet.x = 320.0f;
             packet.y = 304.0f;
             packet.z = 200.0f;
-            packet.flags = 0x0000000A;
+            packet.flags = SPRITE_CENTER;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
             if ((customize_state.status & 0x80000000) && (customize_state.status & 0x06000000)) {
                 pulse = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
@@ -2826,7 +2828,7 @@ void CD_PartsSelDisp(void *context) {
             packet.x = 40.0f;
             packet.y = 216.0f;
             packet.z = 200.0f;
-            packet.flags = 0x0008000A;
+            packet.flags = SPRITE_FLIP_X | SPRITE_CENTER;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
             if ((customize_state.status & 0x80000000) && (customize_state.status & 0x06000000)) {
                 pulse = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
@@ -2841,7 +2843,7 @@ void CD_PartsSelDisp(void *context) {
             packet.x = 600.0f;
             packet.y = 216.0f;
             packet.z = 200.0f;
-            packet.flags = 0x0000000A;
+            packet.flags = SPRITE_CENTER;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
             if ((customize_state.status & 0x80000000) && (customize_state.status & 0x06000000)) {
                 pulse = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
@@ -3065,7 +3067,7 @@ void customize_draw_color_sliders(s16 x, s16 y, s16 z) {
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     sprite_draw_nine_slice_margins(&pkt, 278.0f, 116.0f, 8.0f, 8.0f, 30.0f, 8.0f);
 
     pkt = sprite_default_packet;
@@ -3081,7 +3083,7 @@ void customize_draw_color_sliders(s16 x, s16 y, s16 z) {
     pkt.x = 270.0f;
     pkt.y = 202.0f;
     pkt.z = front;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     sprite_draw_nine_slice(&pkt, 40.0f, 14.0f, 3.0f, 3.0f);
 
     pkt = sprite_default_packet;
@@ -3093,7 +3095,7 @@ void customize_draw_color_sliders(s16 x, s16 y, s16 z) {
     pkt.color.r = parts_get_color_byte(color, 0);
     pkt.color.g = parts_get_color_byte(color, 1);
     pkt.color.b = parts_get_color_byte(color, 2);
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     sprite_draw_nine_slice(&pkt, 40.0f, 14.0f, 3.0f, 3.0f);
 
     for (i = 0; i < 3; i++) {
@@ -3105,7 +3107,7 @@ void customize_draw_color_sliders(s16 x, s16 y, s16 z) {
         pkt.x = 204.0f;
         pkt.y = i * 24 + 238;
         pkt.z = front;
-        pkt.flags = 10;
+        pkt.flags = SPRITE_CENTER;
         sprite_draw_nine_slice(&pkt, 172.0f, 12.0f, 3.0f, 3.0f);
 
         pkt = sprite_default_packet;
@@ -3113,7 +3115,7 @@ void customize_draw_color_sliders(s16 x, s16 y, s16 z) {
         pkt.x = 204.0f;
         pkt.y = i * 24 + 238;
         pkt.z = back;
-        pkt.flags = 0x0400000A;
+        pkt.flags = SPRITE_CALLBACK | SPRITE_CENTER;
         pkt.alpha = 0.0f;
         pkt.scale_x *= 21.5f;
         pkt.scale_y *= 1.5f;
@@ -3144,7 +3146,7 @@ void customize_draw_color_sliders(s16 x, s16 y, s16 z) {
 
         font_reset();
         font_enable_shadow();
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_style(2);
         font_set_scale(0.5f, 0.5f);
         font_set_pos(48.0f, i * 24 + 232);
@@ -3219,7 +3221,7 @@ void CD_ColChgDisp(void *context) {
     sprite_draw_nine_slice_margins(&pkt, 278.0f, 64.0f, 8.0f, 8.0f, 30.0f, 8.0f);
 
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(2);
     font_set_scale(0.45833334f, 0.45833334f);
     font_set_pos(38.0f, 128.0f);
@@ -3230,7 +3232,7 @@ void CD_ColChgDisp(void *context) {
     font_printf("%s", parts_get_kind_name(customize_panel.category, text, language));
 
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(2);
     font_set_scale(0.45833334f, 0.45833334f);
 #if VERSION == VERSION_JPN
@@ -3263,7 +3265,7 @@ void CD_ColChgDisp(void *context) {
     font_printf(customize_get_message(TOOLKIT_B_MSG(32), language));
 
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(2);
     font_set_scale(0.45833334f, 0.45833334f);
 #if VERSION == VERSION_JPN
@@ -3296,7 +3298,7 @@ void CD_ColChgDisp(void *context) {
     TOOLKIT_B_PRINT(customize_get_message(TOOLKIT_B_MSG(33), language), 52.0f);
 
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(2);
     font_set_scale(0.45833334f, 0.45833334f);
     font_set_pos(38.0f, 157.0f);
@@ -3306,7 +3308,7 @@ void CD_ColChgDisp(void *context) {
     font_printf("%s", parts_get_name(item, text, language));
 
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(2);
     font_set_scale(0.45833334f, 0.45833334f);
     font_set_pos(214.0f, 157.0f);
@@ -3316,7 +3318,7 @@ void CD_ColChgDisp(void *context) {
     font_printf("%4dkg\n", weight);
 
     font_reset();
-    font_enable_flags(0x80000000);
+    font_enable_flags(FONT_PROPORTIONAL);
     font_set_style(2);
     font_set_scale(0.45833334f, 0.45833334f);
     font_set_pos(282.0f, 157.0f);
@@ -3352,10 +3354,10 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     if (clip != NULL) {
         pkt.vertex_callback = clip;
-        pkt.flags |= 0x04000000;
+        pkt.flags |= SPRITE_CALLBACK;
     }
     pkt.alpha = 1.0f;
     SprToBuf(&pkt);
@@ -3366,10 +3368,10 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
         pkt.x = x;
         pkt.y = y - 10;
         pkt.z = z + 1;
-        pkt.flags = 10;
+        pkt.flags = SPRITE_CENTER;
         if (clip != NULL) {
             pkt.vertex_callback = clip;
-            pkt.flags |= 0x04000000;
+            pkt.flags |= SPRITE_CALLBACK;
         }
         pkt.alpha = 1.0f;
         SprToBuf(&pkt);
@@ -3383,7 +3385,7 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
         pkt.z = z + 1;
         if (clip != NULL) {
             pkt.vertex_callback = clip;
-            pkt.flags |= 0x04000000;
+            pkt.flags |= SPRITE_CALLBACK;
         }
         pkt.scale_x = pkt.scale_y = 0.8f;
         pkt.alpha = 1.0f;
@@ -3397,7 +3399,7 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
         pkt.z = z + 1;
         if (clip != NULL) {
             pkt.vertex_callback = clip;
-            pkt.flags |= 0x04000000;
+            pkt.flags |= SPRITE_CALLBACK;
         }
         pkt.alpha = 1.0f;
         sprite_set_cell_grid(0, 0, 12, 16, 10, 1);
@@ -3412,7 +3414,7 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
         pkt.z = z + 1;
         if (clip != NULL) {
             pkt.vertex_callback = clip;
-            pkt.flags |= 0x04000000;
+            pkt.flags |= SPRITE_CALLBACK;
         }
         pkt.alpha = 1.0f;
         sprite_set_cell_grid(0, 0, 12, 16, 10, 1);
@@ -3426,13 +3428,13 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
         pkt.x = x;
         pkt.y = y - 10;
         pkt.z = z + 1;
-        pkt.flags = 10;
+        pkt.flags = SPRITE_CENTER;
         pkt.rotation_z = ANGLE_PER_DEGREE * (game_frame_count % 360);
         pulse = 0.125f * mathutil_sin(ANGLE_PER_DEGREE * (game_frame_count * 2 % 360));
         pkt.scale_x = pkt.scale_y = 1.0f + pulse;
         if (clip != NULL) {
             pkt.vertex_callback = clip;
-            pkt.flags |= 0x04000000;
+            pkt.flags |= SPRITE_CALLBACK;
         }
         pkt.alpha = 1.0f;
         SprToBuf(&pkt);
@@ -3442,10 +3444,10 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
         pkt.x = x;
         pkt.y = y - 10;
         pkt.z = back;
-        pkt.flags = 10;
+        pkt.flags = SPRITE_CENTER;
         if (clip != NULL) {
             pkt.vertex_callback = clip;
-            pkt.flags |= 0x04000000;
+            pkt.flags |= SPRITE_CALLBACK;
         }
         pkt.alpha = 1.0f;
         SprToBuf(&pkt);
@@ -3457,10 +3459,10 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
         pkt.x = x;
         pkt.y = y - 10;
         pkt.z = back;
-        pkt.flags = 10;
+        pkt.flags = SPRITE_CENTER;
         if (clip != NULL) {
             pkt.vertex_callback = clip;
-            pkt.flags |= 0x04000000;
+            pkt.flags |= SPRITE_CALLBACK;
         }
         pkt.alpha = 1.0f;
         SprToBuf(&pkt);
@@ -3476,10 +3478,10 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
         }
         pkt.y = y - 36;
         pkt.z = z;
-        pkt.flags = 7;
+        pkt.flags = SPRITE_TOP_RIGHT;
         if (clip != NULL) {
             pkt.vertex_callback = clip;
-            pkt.flags |= 0x04000000;
+            pkt.flags |= SPRITE_CALLBACK;
         }
         pkt.alpha = 1.0f;
         SprToBuf(&pkt);
@@ -3495,10 +3497,10 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
         }
         pkt.y = y - 36;
         pkt.z = z;
-        pkt.flags = 0x80005;
+        pkt.flags = SPRITE_FLIP_X | SPRITE_TOP_LEFT;
         if (clip != NULL) {
             pkt.vertex_callback = clip;
-            pkt.flags |= 0x04000000;
+            pkt.flags |= SPRITE_CALLBACK;
         }
         pkt.alpha = 1.0f;
         SprToBuf(&pkt);
@@ -3517,10 +3519,10 @@ void customize_draw_selector(s16 x, s16 y, s16 z, s32 image) {
     pkt.x = x - 8;
     pkt.y = y - 1;
     pkt.z = z;
-    pkt.flags = 0xF;
+    pkt.flags = SPRITE_BOTTOM_RIGHT;
     if (clip != NULL) {
         pkt.vertex_callback = clip;
-        pkt.flags |= 0x04000000;
+        pkt.flags |= SPRITE_CALLBACK;
     }
     pkt.alpha = 1.0f;
     SprToBuf(&pkt);
@@ -3530,10 +3532,10 @@ void customize_draw_selector(s16 x, s16 y, s16 z, s32 image) {
     pkt.x = x + 8;
     pkt.y = y - 1;
     pkt.z = z;
-    pkt.flags = 0x8000D;
+    pkt.flags = SPRITE_FLIP_X | SPRITE_BOTTOM_LEFT;
     if (clip != NULL) {
         pkt.vertex_callback = clip;
-        pkt.flags |= 0x04000000;
+        pkt.flags |= SPRITE_CALLBACK;
     }
     pkt.alpha = 1.0f;
     SprToBuf(&pkt);
@@ -3543,10 +3545,10 @@ void customize_draw_selector(s16 x, s16 y, s16 z, s32 image) {
     pkt.x = x - 8;
     pkt.y = y + 1;
     pkt.z = z;
-    pkt.flags = 0x100007;
+    pkt.flags = SPRITE_FLIP_Y | SPRITE_TOP_RIGHT;
     if (clip != NULL) {
         pkt.vertex_callback = clip;
-        pkt.flags |= 0x04000000;
+        pkt.flags |= SPRITE_CALLBACK;
     }
     pkt.alpha = 1.0f;
     SprToBuf(&pkt);
@@ -3556,10 +3558,10 @@ void customize_draw_selector(s16 x, s16 y, s16 z, s32 image) {
     pkt.x = x + 8;
     pkt.y = y + 1;
     pkt.z = z;
-    pkt.flags = 0x180005;
+    pkt.flags = SPRITE_FLIP_X | SPRITE_FLIP_Y | SPRITE_TOP_LEFT;
     if (clip != NULL) {
         pkt.vertex_callback = clip;
-        pkt.flags |= 0x04000000;
+        pkt.flags |= SPRITE_CALLBACK;
     }
     pkt.alpha = 1.0f;
     SprToBuf(&pkt);
@@ -3617,8 +3619,8 @@ void CD_CarShopDisp(void *context) {
         view.x = 320.0f;
         view.y = 299.0f + offset;
         view.z = 80.0f;
-        view.flags = 10;
-        view.flags |= 0x04000000;
+        view.flags = SPRITE_CENTER;
+        view.flags |= SPRITE_CALLBACK;
         view.vertex_callback = customize_set_scissor;
         customize_render_views[0].clear = 1;
         customize_render_views[0].fill = 1;
@@ -3653,7 +3655,7 @@ void CD_CarShopDisp(void *context) {
         pkt.z = 85.0f;
         pkt.scale_x = pkt.scale_y = 1.0f;
         pkt.alpha = 1.0f;
-        pkt.flags = 10;
+        pkt.flags = SPRITE_CENTER;
         sprite_set_image_rect(&pkt, BMP_SHOP_NEXT, 0, 0, 20, 12);
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end < 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
@@ -3671,7 +3673,7 @@ void CD_CarShopDisp(void *context) {
         pkt.z = 85.0f;
         pkt.scale_x = pkt.scale_y = 1.0f;
         pkt.alpha = 1.0f;
-        pkt.flags = 10;
+        pkt.flags = SPRITE_CENTER;
         sprite_set_image_rect(&pkt, BMP_SHOP_NEXT, 20, 0, 20, 12);
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end > 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
@@ -3733,10 +3735,10 @@ void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavail
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     if (clip != NULL) {
         pkt.vertex_callback = clip;
-        pkt.flags |= 0x04000000;
+        pkt.flags |= SPRITE_CALLBACK;
     }
     pkt.alpha = 1.0f;
     SprToBuf(&pkt);
@@ -3747,10 +3749,10 @@ void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavail
         pkt.x = x;
         pkt.y = y;
         pkt.z = z + 1;
-        pkt.flags = 10;
+        pkt.flags = SPRITE_CENTER;
         if (clip != NULL) {
             pkt.vertex_callback = clip;
-            pkt.flags |= 0x04000000;
+            pkt.flags |= SPRITE_CALLBACK;
         }
         pkt.alpha = 1.0f;
         SprToBuf(&pkt);
@@ -3762,12 +3764,12 @@ void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavail
         pkt.x = x;
         pkt.y = y;
         pkt.z = z + 1;
-        pkt.flags = 10;
+        pkt.flags = SPRITE_CENTER;
         pkt.rotation_z = ANGLE_PER_DEGREE * (game_frame_count % 360);
         pkt.scale_x = pkt.scale_y = 1.0f + 0.125f * mathutil_sin(ANGLE_PER_DEGREE * (game_frame_count * 2 % 360));
         if (clip != NULL) {
             pkt.vertex_callback = clip;
-            pkt.flags |= 0x04000000;
+            pkt.flags |= SPRITE_CALLBACK;
         }
         pkt.alpha = 1.0f;
         SprToBuf(&pkt);
@@ -3777,10 +3779,10 @@ void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavail
         pkt.x = x;
         pkt.y = y;
         pkt.z = back;
-        pkt.flags = 10;
+        pkt.flags = SPRITE_CENTER;
         if (clip != NULL) {
             pkt.vertex_callback = clip;
-            pkt.flags |= 0x04000000;
+            pkt.flags |= SPRITE_CALLBACK;
         }
         pkt.alpha = 1.0f;
         SprToBuf(&pkt);
@@ -3796,10 +3798,10 @@ void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavail
         }
         pkt.y = y - 36;
         pkt.z = z;
-        pkt.flags = 7;
+        pkt.flags = SPRITE_TOP_RIGHT;
         if (clip != NULL) {
             pkt.vertex_callback = clip;
-            pkt.flags |= 0x04000000;
+            pkt.flags |= SPRITE_CALLBACK;
         }
         pkt.alpha = 1.0f;
         SprToBuf(&pkt);
@@ -3815,10 +3817,10 @@ void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavail
         }
         pkt.y = y - 36;
         pkt.z = z;
-        pkt.flags = 0x80005;
+        pkt.flags = SPRITE_FLIP_X | SPRITE_TOP_LEFT;
         if (clip != NULL) {
             pkt.vertex_callback = clip;
-            pkt.flags |= 0x04000000;
+            pkt.flags |= SPRITE_CALLBACK;
         }
         pkt.alpha = 1.0f;
         SprToBuf(&pkt);
@@ -3872,13 +3874,13 @@ void CD_FZCarSelDisp(void *context) {
         view.x = 320.0f;
         view.y = 308.0f + offset;
         view.z = 80.0f;
-        view.flags = 10;
+        view.flags = SPRITE_CENTER;
         customize_render_views[0].clear = 1;
         customize_render_views[0].fill = 1;
         customize_render_views[0].left = customize_render_views[0].top = 0.0f;
         customize_render_views[0].width = customize_render_views[0].scissor_width;
         customize_render_views[0].height = customize_render_views[0].scissor_height;
-        view.flags |= 0x04000000;
+        view.flags |= SPRITE_CALLBACK;
         view.vertex_callback = customize_set_scissor;
 #if VERSION != VERSION_JPN
         customize_render_views[0].aspect = 1.3333334f;
@@ -3909,7 +3911,7 @@ void CD_FZCarSelDisp(void *context) {
         pkt.z = 85.0f;
         pkt.scale_x = pkt.scale_y = 1.0f;
         pkt.alpha = 1.0f;
-        pkt.flags = 10;
+        pkt.flags = SPRITE_CENTER;
         sprite_set_image_rect(&pkt, BMP_GAR_NEXT, 0, 0, 20, 12);
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end < 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
@@ -3927,7 +3929,7 @@ void CD_FZCarSelDisp(void *context) {
         pkt.z = 85.0f;
         pkt.scale_x = pkt.scale_y = 1.0f;
         pkt.alpha = 1.0f;
-        pkt.flags = 10;
+        pkt.flags = SPRITE_CENTER;
         sprite_set_image_rect(&pkt, BMP_GAR_NEXT, 20, 0, 20, 12);
         if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end > 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
@@ -4017,7 +4019,7 @@ void CD_SaveNoSel(void *context) {
         s16 answers[2] = {2, 1};
 
         font_reset();
-        font_set_align(1);
+        font_set_align(TEXT_CENTER);
         font_set_pos(320.0f, 240.0f);
         font_set_color((GXColor){0xFF, 0x00, 0x00, 0x00});
         font_printf(customize_get_message(0, customize_state.language));
@@ -4135,7 +4137,7 @@ void customize_draw_tickets(s16 x, s16 y, s16 z, s16 step, s32 amount) {
 static void customize_set_shop_top_frame(FontDrawPacket *packet, s32 selected) {
     packet->scale_x *= 56.350002f;
     packet->scale_y *= 9.45f;
-    packet->flags = 10;
+    packet->flags = SPRITE_CENTER;
     if (selected) {
         packet->color.r = 40.0f + (40.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f));
         packet->color.g = 80.0f + (80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f));
@@ -4179,7 +4181,7 @@ void CD_ShopTopDisp(void *context) {
         frame.x = 317.0f;
         frame.y = (s16)(138 + i * 98);
         frame.z = 199.0f;
-        frame.flags = 10;
+        frame.flags = SPRITE_CENTER;
         sprite_draw_nine_slice_tiled(&frame, 30, 28, 460, 84);
 
         sprite = sprite_default_packet;
@@ -4194,7 +4196,7 @@ void CD_ShopTopDisp(void *context) {
         sprite.x = 167.0f;
         sprite.y = 139 + i * 98;
         sprite.z = 180.0f;
-        sprite.flags = 10;
+        sprite.flags = SPRITE_CENTER;
         SprToBuf(&sprite);
 
         sprite = sprite_default_packet;
@@ -4299,9 +4301,9 @@ void CD_ItemShopDisp(void *context) {
         }
         font_reset();
         font_enable_shadow();
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_style(2);
-        font_set_align(9);
+        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
         font_set_pos(320.0f, 240.0f);
         font_set_z(0.001f);
         font_set_alpha(alpha);
@@ -4336,7 +4338,7 @@ void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     if (selected == 1) {
         pkt.color.r = 40.0f + 40.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
         pkt.color.g = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
@@ -4354,7 +4356,7 @@ void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     pkt.x = x;
     pkt.y = y;
     pkt.z = z - 1;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     sprite_draw_nine_slice_tiled(&pkt, 30, 28, 180, 224);
 
     pkt = sprite_default_packet;
@@ -4375,7 +4377,7 @@ void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     pkt.x = left + 90;
     pkt.y = top + 53;
     pkt.z = z - 3;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
@@ -4397,7 +4399,7 @@ void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     pkt.y = top + 53;
     pkt.z = z - 2;
     pkt.color = (GXColor){255, 208, 0, 0};
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     pkt.alpha = 0.5f;
     SprToBuf(&pkt);
 
@@ -4407,9 +4409,9 @@ void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     {
         font_reset();
         font_enable_shadow();
-        font_enable_flags(0x80000000);
+        font_enable_flags(FONT_PROPORTIONAL);
         font_set_style(2);
-        font_set_align(9);
+        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
         font_set_scale(0.5f, 0.5f);
         font_set_pos(left + 90, top + 92);
         font_set_z(z - 2);
@@ -4447,7 +4449,7 @@ void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     pkt.x = left + 90;
     pkt.y = top + 154;
     pkt.z = z - 3;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     SprToBuf(&pkt);
 
     pkt = sprite_default_packet;
@@ -4455,7 +4457,7 @@ void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     pkt.x = left + 90;
     pkt.y = top + 154;
     pkt.z = z - 2;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     sprite_draw_nine_slice(&pkt, 136.0f, 100.0f, 8.0f, 8.0f);
 }
 
@@ -4476,7 +4478,7 @@ void CustomizeMemcardDisp(void *context) {
     packet.x = 167.0f;
     packet.y = 38.0f;
     packet.z = 10.0f;
-    packet.flags = 10;
+    packet.flags = SPRITE_CENTER;
     SprToBuf(&packet);
     sels_disp_button_guide(TOOLKIT_B_MODE_A);
 #if VERSION == VERSION_JPN
@@ -4514,7 +4516,7 @@ void CustomizeTopDisp(void *context) {
     pkt.x = 167.0f;
     pkt.y = 38.0f;
     pkt.z = 10.0f;
-    pkt.flags = 10;
+    pkt.flags = SPRITE_CENTER;
     SprToBuf(&pkt);
     sels_disp_message_bar_full(customize_get_message(TOOLKIT_B_MSG(49), customize_state.language));
 }
@@ -4556,7 +4558,7 @@ void customize_emblem_paste_view_callback(EmbProjection *projection) {
 
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_translate(&pos);
-    if (entry->flags & 0x04000000) {
+    if (entry->flags & CAR_FLAG_CUSTOM) {
         mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * (game_frame_count % 360));
         mathutil_mtxA_to_mtx(mtx);
         parts_draw_car(entry->parts, 0, 1.0f);
@@ -4589,7 +4591,7 @@ void customize_draw_emblem_paste_view(MachineRecord *colors, EmbProjection *proj
     customize_render_views[0].fill = 0;
     customize_render_views[0].left = 14.0f * CLAMP_LOW_FIRST(t, 0.0f, 10.0f);
     customize_render_views[0].top = -99.0f + 4.3f * CLAMP_LOW_FIRST(t, 0.0f, duration);
-    if (entry->flags & 0x04000000) {
+    if (entry->flags & CAR_FLAG_CUSTOM) {
         parts_set_color_record(colors);
     }
     render_view_draw(&customize_render_views[0], (RenderViewCallback)customize_emblem_paste_view_callback, projection);
