@@ -2161,7 +2161,6 @@ void sel_machine_main(void) {
 /* fzgx:begin sel_machine_exit */
 void sel_machine_exit(void) {
     RaceSelect *select;
-    s32 offset;
     s16 i;
     s16 n;
     fade_stop();
@@ -2173,7 +2172,6 @@ void sel_machine_exit(void) {
         select = &race_select;
         i = 0;
         submode = *(s16 (*)[4])&mode_current_submode;
-        offset = 0;
         while (i < 4) {
             sels_clear_player_state(&select->screen_states[*submode - 0xe].player_states[i]);
             i++;
@@ -2247,7 +2245,6 @@ void sel_start_your_engine_init(void) {
 
 /* fzgx:begin sel_start_your_engine_main */
 void sel_start_your_engine_main(void) {
-    u32 flags;
 
     if (sel_next_screen == -1) {
         fade_is_active();
@@ -3626,7 +3623,6 @@ void sel_magcard_data_exit(void) {
     }
 
     *rec = -1;
-    flags = state->flags;
     state->flags &= ~SELECT_NO_TIME_WARNING;
 }
 
@@ -3868,7 +3864,6 @@ void sel_challenger_wait_init(void) {
 
 /* fzgx:begin sel_challenger_wait_main */
 void sel_challenger_wait_main(void) {
-    u32 flags;
 
     if (sel_next_screen == -1) {
         fade_is_active();

@@ -431,7 +431,6 @@ void camera_setup_view(u32 view) {
         camera_setup_view_mtx(free_cam);
         mathutil_mtxA_to_euler_yxz(&angles.x);
         {
-            CameraState *state = free_cam;
             frustum_set_camera(&free_cam->pos, &angles, free_cam->pers, get_aspect_ratio(), 0.0f, 0.0f);
             set_perspective(free_cam->pers, get_aspect_ratio(), 0.1f, 90000.0f);
         }

@@ -2413,7 +2413,6 @@ void background_find_start_models(int course_id) {
 
 void background_init_start_grid(void) {
     f32 value;
-    s32 offset;
     s32 i;
     s32 count;
     ColiState *result;

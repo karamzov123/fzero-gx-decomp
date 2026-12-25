@@ -3364,7 +3364,6 @@ void memcard_start_save_mode(MemcardRequest *request, CardTask *object) {
 void memcard_update_save_mode(CardTask *task)
 {
     s32 done;
-    s8 timer;
 
     if (task->submode == MEMCARD_SM_NONE) {
         return;
@@ -6557,7 +6556,6 @@ void memcard_update_check_mode(CardTask *card_slot) {
     s32 work_flags;
     s32 accepted;
     s32 all_ready;
-    s32 accepted_b;
     u32 i;
     for (;;) {
         if (task->submode == MEMCARD_SM_NONE)
@@ -8093,7 +8091,6 @@ static inline void memcard_read_free_space(CardTask *c, s32 chan) {
 u8 memcard_read_space_info(s32 chan)
 {
     CardTask *task;
-    s32 result;
 
     memcard_space_warning_frame = 0;
     memcard_space_warning_opening = 1;
@@ -8140,7 +8137,6 @@ static inline s32 memcard_get_last_slot(void) {
 
 int memcard_read_last_slot_space_info(void) {
     CardTask *task;
-    s32 result;
     s32 chan;
 
     memcard_space_warning_frame = 0;
@@ -8396,7 +8392,6 @@ s32 memcard_draw_space_warning(s32 index)
 }
 
 void memcard_draw_error(s32 idx, u8 mode, s32 type, u32 result) {
-    CardWork *work;
 
     memcard_slots[idx].work = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(CardWork), "memcard.c", MC_LINE(0x2744));
     memcard_slots[idx].mode = mode;

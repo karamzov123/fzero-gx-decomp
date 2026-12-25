@@ -152,8 +152,11 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
 - **R6 (Natural C, no devices)**: `devices: 4`, all documented and confined to the matching build (ASM_POLICY 3b, 2026-12-25; 24 on the morning of 2026-12-24), `lost_code: 45`, `cri_behaviour: 0`, `pragma_setters: 6` (2026-12-23; `hw_literals: 1` is a false positive in `camera_b.c:581`, retail s16 angle pair `0xE0000000`).
   2026-12-24: the 11 ADX markers of the suspected CRI compiler difference (four functions) count as devices, and
   `sound.c` `sound_stream_fade` (`volatile` local) is newly marked; about 5,200 other forms (unions, arrays, struct
-  copies, views, inlined helpers, structs by value) never keep retail's store and reload of the same slot. The audit for unmarked devices
-  (`tools/consolidate/inert_census.py`) is not finished, so 24 is a lower bound. Removed the same day: `coli_b.c`
+  copies, views, inlined helpers, structs by value) never keep retail's store and reload of the same slot. The audit for unread code
+  (`tools/consolidate/inert_census.py`, all 508 files in about a minute) was finished on 2026-12-25: 125 unread locals and dead stores. 20 leftovers
+  in game code were deleted; 14 in SDK, C library and sound driver files change nothing and stay. Of the 91 that matter, assembly uses many, the
+  other DOL ones are frame slots or instructions that retail runs, and those in game code have their initializers in retail's data (unread
+  colours, points and menu tables). The exception is the inferred `largest_scale` in `coli.c`, marked there. Removed the same day: `coli_b.c`
   `car_phys_reset` (`zero = zero`; the original sets the corner force with the engine's `vec_set_xyz`) and three unmarked
   spellings in `bg_common.c`, `accessory.c` and `effect_car.c`. Newly marked: `gxutil.c`, built with `-opt nolifetimes`
   for `gxutil_set_fog_color` alone (52,000 forms without the flag, none matches). The cause is known (IRO_SplitLifetimes and

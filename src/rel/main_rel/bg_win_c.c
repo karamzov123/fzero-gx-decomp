@@ -794,8 +794,6 @@ static void game_result_open_banner(FontDrawPacket *packet, u8 time) {
 }
 
 void game_result_draw_final_lap(GameResultView *player, s32 index) {
-    f32 v0;
-    f32 v1;
     f32 scale_y;
     f32 level;
     f32 rise;

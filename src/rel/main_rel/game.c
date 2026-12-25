@@ -2930,7 +2930,6 @@ void GameRestart_gap(s32 is_replay)
 {
     u32 old;
     s32 skip_course_view;
-    u32 flags;
 
     if (--game_gap_countdown_frames == 0) {
         old = game_race_state.flags & RACE_FLAG_SKIP_COURSE_VIEW;
@@ -5397,7 +5396,6 @@ static inline void game_reset_session(void) {
 }
 
 void game_course_intro_init(void) {
-    s16 i;
     u32 saved;
 
     debug_text_clear();
@@ -6072,7 +6070,6 @@ static inline void game_remove_starter(void) {
 }
 
 void game_race_start_exit(void) {
-    u32 v;
 
     if ((s32)game_story_ghost_start_event != -1) {
         event_set_manager(game_draw_event_manager);

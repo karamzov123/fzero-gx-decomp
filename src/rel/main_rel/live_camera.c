@@ -1376,7 +1376,6 @@ static void live_camera_override_next_shot(LiveCamera *camera) {
 void LiveCameraExec(LiveCamera *camera, f32 unused_value) {
     u16 timer;
     u8 mode;
-    u16 shot_time;
     S16Vec3 rotation;
     camera->flags &= ~CAMERA_CUT;
     camera->prev_pos = camera->pos;
@@ -1409,7 +1408,6 @@ void LiveCameraExec(LiveCamera *camera, f32 unused_value) {
     case LIVE_MODE_MACHINE:
     case LIVE_MODE_OLD_RANDOM:
         if (mode == LIVE_MODE_AUTO) {
-            shot_time = camera->shot_time;
             camera->shot_time += 1;
             camera->flags &= ~LIVE_CAMERA_KEEP_SHOT;
             if (sound_is_command_received()) {

@@ -686,7 +686,6 @@ void sel_disp_vs_player_num_menu(void) {
     f32 pulse;
     FontDrawPacket packet;
     int controller_count;
-    int draw_result;
     flags = race_select.slide_flags;
     alpha = 1.0f;
     if ((flags & ~0x7FFFFFFF) != 0 && (flags & SLIDE_VS_BATTLE) != 0) {
@@ -780,7 +779,7 @@ void sel_disp_vs_player_num_menu(void) {
             packet.scale_x *= 1.875f;
             packet.alpha = alpha * pulse;
             packet.scale_y *= 0.5555556f;
-            draw_result = SprToBuf(&packet);
+            SprToBuf(&packet);
         }
     }
 }
