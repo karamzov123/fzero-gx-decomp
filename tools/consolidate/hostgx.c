@@ -291,7 +291,7 @@ void av_load_reset_mem_funcs(void) {}
 void av_load_reset_file_funcs(void) {}
 void *av_load_alloc(u32 size) { return malloc(size); }
 void *av_copy_memset_lc(void *dest, s32 fill_byte, u32 size) { return memset(dest, fill_byte, size); }
-void PSMTXIdentity(void *m) { int i; for (i = 0; i < 12; i++) ((f32 *)m)[i] = i % 5 == 0; }
+void PSMTXIdentity(Mtx m) { int i; for (i = 0; i < 12; i++) ((f32 *)m)[i] = i % 5 == 0; }
 void mem_util_copy(void *to, const void *from, u32 size) { memcpy(to, from, size); }
 void mem_util_set(void *p, int value, u32 size) { memset(p, value, size); }
 u32 perf_current_frame, perf_num_events;
@@ -686,7 +686,6 @@ static void game_helpers(void) {
 void av_disp_draw_model(AvModel *model), av_disp_draw_model_opaque(AvModel *model), av_disp_draw_model_translucent(AvModel *model);
 u8 *av_disp_init_model(AvModel *model, void *list, u8 *objects, char *name);
 f32 (**av_disp_alloc_mtx_buffers(u32 count, s32 useArena))[3][4];
-f32 (*av_disp_reset_model_mtxs(AvModel *model, void *table))[3][4];
 void av_material_set_mul_color(f32 r, f32 g, f32 b, f32 a), av_material_set_add_color(f32 r, f32 g, f32 b, f32 a), av_disp_set_alpha(f32 alpha),
     mathutil_mtxA_from_mtx(f32 (*m)[4]);
 
