@@ -4,6 +4,34 @@
 #include "types.h"
 #include "dolphin/gx/GXStruct.h"
 
+/* the tools of the emblem editor, named in toolkit_tool_names */
+#define TOOL_DRAW 0
+#define TOOL_ERASE 1
+#define TOOL_FILL 2
+#define TOOL_LINE 3
+#define TOOL_CIRCLE 4
+#define TOOL_RECT 5
+#define TOOL_ZOOM 6
+#define TOOL_FILLED_CIRCLE 7
+#define TOOL_FILLED_RECT 8
+#define TOOL_ROTATE 9
+#define TOOL_INVERT 10
+#define TOOL_LOAD_SAMPLE 11
+#define TOOL_CLEAR 12
+#define TOOL_UNDO 13
+#define TOOL_REDO 14
+#define TOOL_LOAD_EMBLEM 15
+#define TOOL_SAVE_EMBLEM 16
+#define TOOL_CLOSE_EDITOR 17
+
+/* EmblemEditor.flags */
+#define EMBLEM_MAKER_GRID 0x80000000  /* the Y Button switches it */
+#define EMBLEM_MAKER_QUIT_ASKED 0x40000000
+#define EMBLEM_MAKER_QUITTING 0x20000000  /* fades out */
+#define EMBLEM_MAKER_CHANGED 0x10000000  /* nothing reads it */
+#define EMBLEM_MAKER_PUSH_ALWAYS 0x4000000  /* the next undo entry is stored without a comparison */
+#define EMBLEM_MAKER_HELP 0x2000000
+
 /* the edit state of the emblem editor (emblem.c's emblem_maker_editor, handed out by emblem_maker_get_editor) */
 typedef struct EmblemEditor {
     u32 flags;

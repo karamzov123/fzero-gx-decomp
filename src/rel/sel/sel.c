@@ -633,7 +633,7 @@ void _prolog(void) {
 /* No input is taken while the screens slide or the picture fades. */
 static inline s32 sel_is_input_blocked(void) {
     u32 flags = race_select.slide_flags;
-    if ((flags & 0x80000000) && !(flags & 0x40000000) && !(race_select.flags & 8)) {
+    if ((flags & SLIDE_ACTIVE) && !(flags & SLIDE_TAKES_INPUT) && !(race_select.flags & SELECT_INPUT_IN_SLIDE)) {
         return 1;
     }
     if (fade_is_active() != 0) {
@@ -895,7 +895,7 @@ void sel_setup_race(void) {
             s8 car = race_select.players[i].car;
             if (car > 40) {
                 pd = &game_get_machine_records_ptr()[n];
-                if (!(pd->flags & 0x40000000)) {
+                if (!(pd->flags & MACHINE_FROM_PARTS)) {
                     car = pd->car;
                 } else {
                     car = loopIndex + 50;
@@ -917,7 +917,7 @@ void sel_setup_race(void) {
             if (race_select.players[i].car > 40) {
                 pd = &game_get_machine_records_ptr()[index];
                 race_select.players[i].car = n + 50;
-                if (!(pd->flags & 0x40000000)) {
+                if (!(pd->flags & MACHINE_FROM_PARTS)) {
                     race_select.players[i].car = pd->car;
                 }
             }
@@ -1039,9 +1039,9 @@ static inline void sel_go_to_course_screen(void) {
     sound_se_play(SE_MENU_DECIDE);
 }
 
-#define MAY_CANCEL() (!(menu->flags & 0x40000000) || (menu->flags & 0x4000))
+#define MAY_CANCEL() (!(menu->flags & SELECT_AX) || (menu->flags & SELECT_AX_CAN_GO_BACK))
 
-#define MAY_CANCEL_G() (!(race_select.flags & 0x40000000) || (race_select.flags & 0x4000))
+#define MAY_CANCEL_G() (!(race_select.flags & SELECT_AX) || (race_select.flags & SELECT_AX_CAN_GO_BACK))
 
 void sel_mode_main(void) {
     s16 delta;
@@ -1883,8 +1883,8 @@ void sel_init_magcard_car_record(void) {
         return;
     }
 
-    if ((sel_custom_car_records[8].flags & (1 << 31)) != 0 &&
-        (sel_custom_car_records[8].flags & (1 << 30)) != 0) {
+    if ((sel_custom_car_records[8].flags & MACHINE_IN_USE) != 0 &&
+        (sel_custom_car_records[8].flags & MACHINE_FROM_PARTS) != 0) {
         return;
     }
 
@@ -1917,12 +1917,12 @@ void sel_unlock_magcard_car_cell(void) {
     }
 
     state = sel_custom_car_records[8].flags;
-    if (!(state & (1 << 31)) || !(state & 0x40000000)) {
+    if (!(state & MACHINE_IN_USE) || !(state & MACHINE_FROM_PARTS)) {
         return;
     }
 
     car_map_find_car(&slot_y, &slot_x, 0x31, 0, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
-    sel_car_map[slot_y][slot_x].flags &= ~0x40000000;
+    sel_car_map[slot_y][slot_x].flags &= ~CELL_LOCKED;
 }
 
 /* fzgx:end sel_unlock_magcard_car_cell */
@@ -1941,11 +1941,11 @@ void sel_init_custom_car_cells(void) {
         car_map_find_car(&row, &col, i, 0, sel_car_map[0],
                     sel_car_map_row_num, sel_car_map_col_num);
         idx = i - 0x29;
-        sel_car_map[row][col].flags |= 0x20000000;
+        sel_car_map[row][col].flags |= CELL_CUSTOM;
         record = &sel_custom_car_records[idx];
         if (record->flags & MACHINE_IN_USE) {
             record->entrant.car = i;
-            sel_car_map[row][col].flags &= ~0x40000000;
+            sel_car_map[row][col].flags &= ~CELL_LOCKED;
         }
     }
 }
@@ -1960,13 +1960,13 @@ void sel_show_player_custom_car_cells(void) {
         return;
     }
     car_map_find_car(&slot_y, &slot_x, 0x36, 0, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
-    sel_car_map[slot_y][slot_x].flags |= 0x10000000;
+    sel_car_map[slot_y][slot_x].flags |= CELL_PLAYER_MACHINE;
     car_map_find_car(&slot_y, &slot_x, 0x37, 0, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
-    sel_car_map[slot_y][slot_x].flags |= 0x10000000;
+    sel_car_map[slot_y][slot_x].flags |= CELL_PLAYER_MACHINE;
     car_map_find_car(&slot_y, &slot_x, 0x38, 0, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
-    sel_car_map[slot_y][slot_x].flags |= 0x10000000;
+    sel_car_map[slot_y][slot_x].flags |= CELL_PLAYER_MACHINE;
     car_map_find_car(&slot_y, &slot_x, 0x39, 0, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
-    sel_car_map[slot_y][slot_x].flags |= 0x10000000;
+    sel_car_map[slot_y][slot_x].flags |= CELL_PLAYER_MACHINE;
 }
 /* fzgx:end sel_show_player_custom_car_cells */
 
@@ -1993,7 +1993,7 @@ void sel_setup_emblem_projection(u8 index, MachineRecord *entries, s16 lod) {
     u8 old_value;
     u8 value;
 
-    if ((entry->flags & (1 << 31)) == 0) {
+    if ((entry->flags & MACHINE_IN_USE) == 0) {
         return;
     }
     if (entry->entrant.emblem_count > 4) {
@@ -2009,7 +2009,7 @@ void sel_setup_emblem_projection(u8 index, MachineRecord *entries, s16 lod) {
     old_value = entry->entrant.car;
     value = entry->car;
 
-    if (entry->flags & 0x40000000) {
+    if (entry->flags & MACHINE_FROM_PARTS) {
         object->flags |= CAR_FLAG_CUSTOM;
         object->parts = sel_custom_car_models[i];
     } else {
@@ -3006,16 +3006,16 @@ static inline s32 sel_get_class_max(void) {
     return n;
 }
 
-/* Back from the settings: to the story, or to the machine selection; 0x00400000 leaves only a flag for the caller. */
+/* Back from the settings: to the story, or to the machine selection; a grand prix leaves only a flag for the caller. */
 static inline void sel_leave_settings(RaceSelect *gs) {
     u32 flags;
 
     flags = gs->flags;
-    if (flags & 0x02000000) {
+    if (flags & SELECT_FOR_STORY) {
         story_progress.return_submode = SMD_STORY_SEL_SCN;
-        gs->flags |= 0x01000000;
-    } else if (flags & 0x00400000) {
-        gs->flags |= 0x04000000;
+        gs->flags |= SELECT_BACK_TO_STORY;
+    } else if (flags & SELECT_GRAND_PRIX) {
+        gs->flags |= SELECT_TO_TITLE;
     } else {
         sel_next_screen = SMD_SEL_MACHINE;
     }
@@ -3380,8 +3380,8 @@ void sel_magcard_data_init(void) {
     sel_magcard_load_state = 1;
     if (!(gs->flags & SELECT_AX)) {
         sel_custom_car_records[8].flags &= ~(MACHINE_IN_USE | MACHINE_FROM_PARTS);
-    } else if (!(sel_custom_car_records[8].flags & (1U << 31)) ||
-               !(sel_custom_car_records[8].flags & 0x40000000)) {
+    } else if (!(sel_custom_car_records[8].flags & MACHINE_IN_USE) ||
+               !(sel_custom_car_records[8].flags & MACHINE_FROM_PARTS)) {
         sel_custom_car_records[8].flags |= MACHINE_IN_USE | MACHINE_FROM_PARTS;
         sel_custom_car_records[8].entrant.car = 0x31;
         sel_init_magcard_car_parts();
@@ -4158,7 +4158,7 @@ void sel_load_custom_car_parts(MachineParts *context, MachineParts *records) {
     one = 1;
     for (i = 0; i < 9U; i++) {
         entry = &sel_custom_car_records[i];
-        if ((entry->flags & (1 << 31)) &&
+        if ((entry->flags & MACHINE_IN_USE) &&
             (entry->flags & (1 << 30))) {
             parts_load_custom_car(entry, context[i], one << sel_custom_car_lod);
         }
@@ -4168,7 +4168,7 @@ void sel_load_custom_car_parts(MachineParts *context, MachineParts *records) {
         one = 1;
         for (i = 0; i < 4; i++) {
             entry = &game_get_machine_records_ptr()[i];
-            if ((entry->flags & (1 << 31)) &&
+            if ((entry->flags & MACHINE_IN_USE) &&
                 (entry->flags & (1 << 30))) {
                 parts_load_custom_car(entry, records[i], one << sel_custom_car_lod);
             }
@@ -4877,7 +4877,7 @@ static inline void sel_queue_free_stream_buffer(void) {
 static inline s16 sel_get_saved_car(s16 who) {
     MachineRecord *save = &game_get_machine_records_ptr()[who];
 
-    if (race_select.flags & 0x40000000) {
+    if (race_select.flags & SELECT_AX) {
         save = &game_get_machine_records_ptr()[car_get_own_player_index()];
     }
     return -1;
@@ -4891,14 +4891,14 @@ static inline void sel_set_player_custom_car(s16 player) {
     s16 idx;
 
     idx = player;
-    if (race_select.flags & 0x40000000) {
+    if (race_select.flags & SELECT_AX) {
         idx = 0;
     }
     slot = &race_select.players[idx].car;
     if (*slot != -1 && (custom = *slot - 41) >= 0) {
         src = &sel_custom_car_records[custom];
-        if (src->flags & 0x80000000) {
-            if (race_select.flags & 0x40000000) {
+        if (src->flags & MACHINE_IN_USE) {
+            if (race_select.flags & SELECT_AX) {
                 game_set_machine_record(car_get_own_player_index(), src);
                 value = *slot;
                 game_get_machine_records_ptr()[car_get_own_player_index()].entrant.car = value;
@@ -4907,7 +4907,7 @@ static inline void sel_set_player_custom_car(s16 player) {
                 value = *slot;
                 game_get_machine_records_ptr()[idx].entrant.car = value;
             }
-            if (!(race_select.flags & 0x20000000)) {
+            if (!(race_select.flags & SELECT_ONE_VIEW)) {
                 *slot = idx + 0x36;
             }
         }
@@ -5102,7 +5102,7 @@ s16 sel_update_car_map(RaceSelect *setup) {
         }
         sels_set_time_limit(0);
         car_map_find_car(&row, &col, setup->players[i].car, 0, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
-        if (!(sel_car_map[row][col].flags & 0xC0000000)) {  /* fzgx-allow: A1 entry state flag bits, not an address */
+        if (!(sel_car_map[row][col].flags & (CELL_LOCKED | CELL_UNAVAILABLE))) {
             if ((race_select.flags & SELECT_AX) && (race_select.flags & SELECT_AX_PILOT_MODELS)) {
                 sels_start_rob_decide_motion(i, machine, &sel_pilots[i], sel_partner_robs[i], &rec->state);
                 rec->state = 1;
@@ -5196,7 +5196,7 @@ static inline void sel_set_mode_numbers(RaceSelect *s) {
         s->car_num = value;
         break;
     case 0:
-        if (race_select.flags & 0x200) {
+        if (race_select.flags & SELECT_DEBUG) {
             s->car_num = MAX(1, MAX(s->car_num, MAX(s->player_num, 1)));
         } else {
             s->car_num = s->player_num;
@@ -5433,6 +5433,11 @@ void sel_store_aram_cursor(u32 *cursor) {
     *cursor = load_get_aram_cursor();
 }
 
+/* sel_memcard_load_flags */
+#define CARD_LOAD_START 0x80000000
+#define CARD_LOAD_GAME_DATA 0x20000000  /* being loaded */
+#define CARD_LOAD_GARAGE 0x10000000  /* being loaded */
+#define CARD_LOAD_DONE 0x8000000
 u32 sel_memcard_load_flags = 0;
 /* fzgx:end sel_store_aram_cursor */
 

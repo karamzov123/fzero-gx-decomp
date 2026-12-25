@@ -29,6 +29,27 @@ typedef struct ViewportScale {
     f32 y;
 } ViewportScale;
 
+/* CameraManager.mode: how the views share the screen */
+#define VIEWS_ONE 0
+#define VIEWS_TWO_STACKED 1  /* one above the other */
+#define VIEWS_TWO_SIDE_BY_SIDE 2
+#define VIEWS_THREE_WIDE_FIRST 3  /* the wide view belongs to this player */
+#define VIEWS_THREE_WIDE_SECOND 4
+#define VIEWS_THREE_WIDE_THIRD 5
+#define VIEWS_THREE_AND_LIVE 6  /* the live camera takes the fourth quarter */
+#define VIEWS_THREE 7  /* a quarter each; nothing sets it */
+#define VIEWS_FOUR 8
+#define VIEWS_LIVE 9  /* one view of the live camera */
+#define VIEWS_LIVE_AND_INSET 10  /* with the first player's view in a corner */
+#define VIEWS_FIX 11
+
+/* CameraManager.type, camera_set_type() */
+#define CAMERA_TYPE_CARS 0  /* follows the players */
+#define CAMERA_TYPE_LIVE 1
+#define CAMERA_TYPE_LIVE_AND_INSET 2
+#define CAMERA_TYPE_FIX 3
+#define CAMERA_TYPE_LIVE_4 4  /* set up like CAMERA_TYPE_LIVE */
+
 /* The camera tasks and the split of the screen (camera_manager). */
 typedef struct CameraManager {
     /* 0x00 */ u32 flags;

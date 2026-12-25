@@ -1,5 +1,6 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "game/game_camera.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
@@ -507,7 +508,7 @@ void operation_race_setup(RaceState *race_state) {
     race->race_update_paused = operation_race_update_paused;
     race->check_race_end = operation_race_check_end;
     race->race_start_init = operation_race_start;
-    camera_set_type(0, 0);
+    camera_set_type(CAMERA_TYPE_CARS, 0);
     race->flags |= RACE_FLAG_SKIP_INTRO | RACE_FLAG_SKIP_COURSE_VIEW;
     race->flags |= RACE_FLAG_RECORDED;
     operation_race_setup_cleared = 0;
@@ -531,7 +532,7 @@ void license_card_race_setup(RaceState *race_state) {
     race->flags |= RACE_FLAG_NO_RETIRE;
     race->flags |= RACE_FLAG_NO_EFFECTS;
     operation_race_setup_cleared = 0;
-    camera_set_type(1, 0);
+    camera_set_type(CAMERA_TYPE_LIVE, 0);
     previous_heap = OSSetCurrentHeap(game_get_race_heap());
     license_card_car_a = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(MachineParts), "operation.c", 985);
     license_card_car_b = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(MachineParts), "operation.c", 986);
@@ -1972,7 +1973,7 @@ void license_card_fade_to_internet_ranking(void) {
         mem_util_set(&license_card_ring_model, 0, sizeof(LicenseCardModel));
         mem_util_set(&license_card_car_model, 0, sizeof(LicenseCardModel));
         mem_util_set(&license_card_logo_model, 0, sizeof(LicenseCardModel));
-        camera_set_type(1, 0);
+        camera_set_type(CAMERA_TYPE_LIVE, 0);
     }
     license_card_car_model.angle = game_frame_count * 512;
     screen_fade_set_alpha(1.0f - (f32)PPC_FABS((f32)(operation_page_duration_frames / 2 - operation_page_frames_left)) / (operation_page_duration_frames / 2));
@@ -1984,7 +1985,7 @@ void license_card_fade_to_memcard(void) {
         mem_util_set(&license_card_ring_model, 0, sizeof(LicenseCardModel));
         mem_util_set(&license_card_car_model, 0, sizeof(LicenseCardModel));
         mem_util_set(&license_card_logo_model, 0, sizeof(LicenseCardModel));
-        camera_set_type(1, 0);
+        camera_set_type(CAMERA_TYPE_LIVE, 0);
     }
     screen_fade_set_alpha(1.0f - (f32)PPC_FABS((f32)(operation_page_frames_left - operation_page_duration_frames / 2)) / (operation_page_duration_frames / 2));
 }

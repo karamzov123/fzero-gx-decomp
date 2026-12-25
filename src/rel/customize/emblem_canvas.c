@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "types.h"
 #include "msl/string.h"
 #include "dolphin/gx/GXStruct.h"
@@ -60,7 +61,7 @@ void emblem_canvas_set_pixel(u8 *canvas, s16 x, s16 y, GXColor color) {
     u8 texel[2];
 
     switch (emblem_canvas_format) {
-    case 4:
+    case GX_TF_RGB565:
         bx = x / 4;
         by = y / 4;
         px = x % 4;
@@ -73,7 +74,7 @@ void emblem_canvas_set_pixel(u8 *canvas, s16 x, s16 y, GXColor color) {
         memset(&canvas[offset], texel[0], 1);
         memset(&canvas[offset + 1], texel[1], 1);
         break;
-    case 5:
+    case GX_TF_RGB5A3:
         bx = x >> 2;
         by = y >> 2;
         px = x & 3;
@@ -84,7 +85,7 @@ void emblem_canvas_set_pixel(u8 *canvas, s16 x, s16 y, GXColor color) {
         canvas[offset] = (u16)RGB5A3(color.r, color.g, color.b, color.a) >> 8;
         canvas[offset + 1] = RGB5A3(color.r, color.g, color.b, color.a);
         break;
-    case 6:
+    case GX_TF_RGBA8:
         break;
     }
 }
@@ -105,7 +106,7 @@ GXColor emblem_canvas_get_pixel(u8 *canvas, s16 x, s16 y) {
     u8 lo;
 
     switch (emblem_canvas_format) {
-    case 4:
+    case GX_TF_RGB565:
         tileX = x / 4;
         tileY = y / 4;
         tilesW = (emblem_canvas_width + 1) / 4;
@@ -120,7 +121,7 @@ GXColor emblem_canvas_get_pixel(u8 *canvas, s16 x, s16 y) {
         color.g = ((pix & 0x7E0) >> 3) | (pix & 3);
         color.b = ((pix & 0x1F) << 3) | (pix & 7);
         break;
-    case 5:
+    case GX_TF_RGB5A3:
         tileX = x / 4;
         tileY = y / 4;
         tilesW = (emblem_canvas_width + 1) / 4;
@@ -141,7 +142,7 @@ GXColor emblem_canvas_get_pixel(u8 *canvas, s16 x, s16 y) {
             color.b = (pix & 0xF) << 4;
         }
         break;
-    case 6:
+    case GX_TF_RGBA8:
         break;
     }
     return color;

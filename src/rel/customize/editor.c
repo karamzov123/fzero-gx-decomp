@@ -103,7 +103,7 @@ void customize_editor_update(void) {
     editor = emblem_maker_get_editor();
     mem_util_set(customize_editor_window.preview[(customize_editor_window.page + 1) % 2], 0, 0x2000);
     if (!(customize_editor_window.flags & EDITOR_WINDOW_CLOSED)) {
-        if (toolkit_get_tool() != 9 && toolkit_get_tool() != 10) {
+        if (toolkit_get_tool() != TOOL_ROTATE && toolkit_get_tool() != TOOL_INVERT) {
             customize_editor_move_cursor();
         } else {
             editor->tool = toolkit_get_tool();
@@ -120,22 +120,22 @@ void customize_editor_update(void) {
         }
         if (PAD_BIT(pad_buttons[customize_editor_window.port].held.buttons, PAD_A) && (customize_editor_window.flags & EDITOR_WINDOW_OPEN)) {
             switch (editor->tool) {
-            case 1:
+            case TOOL_ERASE:
                 editor->color = color_picker_get_color();
                 toolkit_tool_funcs[editor->tool](editor);
                 if (customize_editor_window.hold > 39) {
-                    editor->flags |= 0x04000000;
+                    editor->flags |= EMBLEM_MAKER_PUSH_ALWAYS;
                     emblem_maker_push_undo();
                     customize_editor_window.hold = 0;
                 } else if (!emblem_maker_matches_undo()) {
                     customize_editor_window.hold++;
                 }
                 break;
-            case 0:
+            case TOOL_DRAW:
                 editor->color = color_picker_get_color();
                 toolkit_tool_funcs[editor->tool](editor);
                 if (customize_editor_window.hold > 39) {
-                    editor->flags |= 0x04000000;
+                    editor->flags |= EMBLEM_MAKER_PUSH_ALWAYS;
                     emblem_maker_push_undo();
                     customize_editor_window.hold = 0;
                 } else if (!emblem_maker_matches_undo()) {
@@ -149,15 +149,15 @@ void customize_editor_update(void) {
         if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_A)) && (customize_editor_window.flags & EDITOR_WINDOW_OPEN)) {
             editor->color = color_picker_get_color();
             switch (editor->tool) {
-            case 2:
+            case TOOL_FILL:
                 toolkit_tool_funcs[editor->tool](editor);
                 emblem_maker_push_undo();
                 break;
-            case 3:
-            case 4:
-            case 5:
-            case 7:
-            case 8:
+            case TOOL_LINE:
+            case TOOL_CIRCLE:
+            case TOOL_RECT:
+            case TOOL_FILLED_CIRCLE:
+            case TOOL_FILLED_RECT:
                 if (!customize_editor_window.dragging) {
                     editor->start_x = editor->x;
                     editor->start_y = editor->y;
@@ -172,7 +172,7 @@ void customize_editor_update(void) {
                 break;
             }
         }
-        if (editor->tool == 9) {
+        if (editor->tool == TOOL_ROTATE) {
             if (PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[customize_editor_window.port].pressed.analog, PAD_STICK_LEFT)) {
                 editor->turn |= 0x20000000;
             }
@@ -181,7 +181,7 @@ void customize_editor_update(void) {
             }
             toolkit_tool_funcs[toolkit_get_tool()](editor);
         }
-        if (editor->tool == 10) {
+        if (editor->tool == TOOL_INVERT) {
             if (PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[customize_editor_window.port].pressed.analog, PAD_STICK_LEFT)) {
                 editor->turn |= 0x20000000;
             }
@@ -206,19 +206,19 @@ void customize_editor_update(void) {
         }
     }
     switch (editor->tool) {
-    case 3:
-    case 4:
-    case 5:
-    case 7:
-    case 8:
+    case TOOL_LINE:
+    case TOOL_CIRCLE:
+    case TOOL_RECT:
+    case TOOL_FILLED_CIRCLE:
+    case TOOL_FILLED_RECT:
         if (customize_editor_window.dragging) {
             canvas = editor->canvas;
             editor->canvas = customize_editor_window.preview[(customize_editor_window.page + 1) % 2];
             editor->color = color_picker_get_color();
             DCInvalidateRange(customize_editor_window.preview[(customize_editor_window.page + 1) % 2], 0x2000);
-            if (editor->tool == 7) {
+            if (editor->tool == TOOL_FILLED_CIRCLE) {
                 toolkit_tool_funcs[4](editor);
-            } else if (editor->tool == 8) {
+            } else if (editor->tool == TOOL_FILLED_RECT) {
                 toolkit_tool_funcs[5](editor);
             } else {
                 toolkit_tool_funcs[editor->tool](editor);
@@ -245,11 +245,11 @@ void customize_editor_update(void) {
     if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_B))) {
         sound_se_play(SE_TOOLKIT_CANCEL);
         switch (editor->tool) {
-        case 3:
-        case 4:
-        case 5:
-        case 7:
-        case 8:
+        case TOOL_LINE:
+        case TOOL_CIRCLE:
+        case TOOL_RECT:
+        case TOOL_FILLED_CIRCLE:
+        case TOOL_FILLED_RECT:
             if (!customize_editor_window.dragging) {
                 customize_editor_window.dragging = 0;
                 customize_editor_window.flags = EDITOR_WINDOW_CLOSED;
@@ -258,10 +258,10 @@ void customize_editor_update(void) {
                 customize_editor_window.dragging = 0;
             }
             break;
-        case 0:
-        case 1:
-        case 9:
-        case 10:
+        case TOOL_DRAW:
+        case TOOL_ERASE:
+        case TOOL_ROTATE:
+        case TOOL_INVERT:
             emblem_maker_push_undo();
             /* fall through */
         default:
@@ -332,7 +332,7 @@ void customize_editor_draw_window(s16 time) {
     p.x = bitmap_get_image_width(p.image) + 184;
     p.flags |= SPRITE_FLIP_X;
     SprToBuf(&p);
-    if (editor->flags & 0x80000000) {
+    if (editor->flags & EMBLEM_MAKER_GRID) {
         customize_editor_draw_grid(192, 105);
     }
 

@@ -1,3 +1,4 @@
+#include "game/game_camera.h"
 #include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
@@ -62,7 +63,7 @@ void title_ranking_race_setup(RaceState *race) {
     race->flags = (race->flags | RACE_FLAG_NO_RULES) | 256;
     race->flags |= RACE_FLAG_NO_RETIRE;
     race->flags |= RACE_FLAG_NO_EFFECTS;
-    camera_set_type(1, 0);
+    camera_set_type(CAMERA_TYPE_LIVE, 0);
 }
 
 void title_ranking_race_exit(RaceState *state) {
@@ -149,7 +150,7 @@ void title_ranking_screen_update(void) {
             title_ranking_was_operated = 1;
         }
     }
-    result_draw_list(10, &title_ranking_course);
+    result_draw_list(RESULT_LIST_TITLE_RANKING, &title_ranking_course);
     if (game_run_frame()) {
         mode_next_submode = SMD_TITLE_LOGO;
     } else if (title_ranking_frames_left-- < 0) {

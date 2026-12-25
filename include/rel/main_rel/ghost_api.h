@@ -8,6 +8,24 @@ void ghost_init(void);
 void ghost_free(void);
 void ghost_setup_race(s32 is_replay);
 void ghost_set_run_failed(u32 value);
+/* the states of the ghosts: the index of ghost_calc_state_funcs and ghost_disp_state_funcs, -1 for none */
+#define GHOST_IDLE 0
+#define GHOST_START 1
+#define GHOST_RACE 2
+#define GHOST_PLAY 3
+#define GHOST_FINISH 4
+#define GHOST_SAVE_FILL 5
+#define GHOST_SAVE_REQUEST 6
+#define GHOST_SAVE_WAIT 7
+#define GHOST_SAVE_END 8
+#define GHOST_SAVE_ERROR 9
+#define GHOST_SAVE_ERROR_END 10
+#define GHOST_SAVE_START 11
+#define GHOST_SAVE_MENU_INIT 12
+#define GHOST_SAVE_MENU 13
+#define GHOST_DECODE_SELECTED 14
+#define GHOST_RESET 15
+#define GHOST_SETUP_PLAYBACK 16
 void ghost_request_state(int mode);
 u32 ghost_get_count(void);
 void *ghost_get_pos(u32 i);

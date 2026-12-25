@@ -206,48 +206,48 @@ s8 camera_set_type(s8 type, u32 car_index) {
     camera_manager->disp_event_count = 0;
 
     switch (type) {
-    case 0:
+    case CAMERA_TYPE_CARS:
         camera_setup_car_views(type);
         break;
-    case 1:
-    case 2:
-    case 4:
+    case CAMERA_TYPE_LIVE:
+    case CAMERA_TYPE_LIVE_AND_INSET:
+    case CAMERA_TYPE_LIVE_4:
         camera_setup_live_views(type);
         break;
-    case 3:
+    case CAMERA_TYPE_FIX:
         camera_setup_fix_view(type);
         break;
     }
 
     switch (camera_manager->mode) {
-    case 0:
+    case VIEWS_ONE:
         num = 1;
         break;
-    case 1:
-    case 2:
+    case VIEWS_TWO_STACKED:
+    case VIEWS_TWO_SIDE_BY_SIDE:
         num = 2;
         break;
-    case 3:
-    case 4:
-    case 5:
-    case 7:
+    case VIEWS_THREE_WIDE_FIRST:
+    case VIEWS_THREE_WIDE_SECOND:
+    case VIEWS_THREE_WIDE_THIRD:
+    case VIEWS_THREE:
         num = 3;
         break;
-    case 6:
+    case VIEWS_THREE_AND_LIVE:
         num = 3;
         flag = 1;
         break;
-    case 8:
+    case VIEWS_FOUR:
         num = 4;
         break;
-    case 9:
+    case VIEWS_LIVE:
         flag = 1;
         break;
-    case 10:
+    case VIEWS_LIVE_AND_INSET:
         num = 1;
         flag = 1;
         break;
-    case 11:
+    case VIEWS_FIX:
         num = 0;
         flag = 0;
         break;
@@ -258,14 +258,14 @@ s8 camera_set_type(s8 type, u32 car_index) {
          i++, item++) {
         f = get_aspect_ratio();
         mode = (u8)(camera_manager->mode);
-        if ((s8)mode == 1 || (i == 0 && (s8)mode == 3) ||
-            (i == 1 && (s8)mode == 4) || (i == 2 && (s8)mode == 5)) {
+        if ((s8)mode == VIEWS_TWO_STACKED || (i == 0 && (s8)mode == VIEWS_THREE_WIDE_FIRST) ||
+            (i == 1 && (s8)mode == VIEWS_THREE_WIDE_SECOND) || (i == 2 && (s8)mode == VIEWS_THREE_WIDE_THIRD)) {
             f *= 2.0;
         }
-        if ((s8)mode == 2) {
+        if ((s8)mode == VIEWS_TWO_SIDE_BY_SIDE) {
             f *= 0.5;
         }
-        if ((s8)mode == 0) {
+        if ((s8)mode == VIEWS_ONE) {
             item->car_index = car_index;
         }
         camera_reset_view(item, f);
@@ -298,34 +298,34 @@ void camera_reset_all_views(void) {
     reset = 0;
 
     switch (camera_manager->mode) {
-    case 0:
+    case VIEWS_ONE:
         count = 1;
         break;
-    case 1:
-    case 2:
+    case VIEWS_TWO_STACKED:
+    case VIEWS_TWO_SIDE_BY_SIDE:
         count = 2;
         break;
-    case 3:
-    case 4:
-    case 5:
-    case 7:
+    case VIEWS_THREE_WIDE_FIRST:
+    case VIEWS_THREE_WIDE_SECOND:
+    case VIEWS_THREE_WIDE_THIRD:
+    case VIEWS_THREE:
         count = 3;
         break;
-    case 6:
+    case VIEWS_THREE_AND_LIVE:
         count = 3;
         reset = 1;
         break;
-    case 8:
+    case VIEWS_FOUR:
         count = 4;
         break;
-    case 9:
+    case VIEWS_LIVE:
         reset = 1;
         break;
-    case 10:
+    case VIEWS_LIVE_AND_INSET:
         count = 1;
         reset = 1;
         break;
-    case 11:
+    case VIEWS_FIX:
         count = 0;
         reset = 0;
         break;
@@ -335,12 +335,12 @@ void camera_reset_all_views(void) {
     for (i = 0; i < count; i++, entry++) {
         scale = get_aspect_ratio();
         mode = camera_manager->mode;
-        if (mode == 1 || (i == 0 && mode == 3) ||
-            (i == 1 && mode == 4) ||
-            (i == 2 && mode == 5)) {
+        if (mode == VIEWS_TWO_STACKED || (i == 0 && mode == VIEWS_THREE_WIDE_FIRST) ||
+            (i == 1 && mode == VIEWS_THREE_WIDE_SECOND) ||
+            (i == 2 && mode == VIEWS_THREE_WIDE_THIRD)) {
             scale *= 2.0;
         }
-        if (mode == 2) {
+        if (mode == VIEWS_TWO_SIDE_BY_SIDE) {
             scale *= 0.5;
         }
         camera_reset_view(entry, scale);
@@ -421,7 +421,7 @@ void camera_setup_view(u32 view) {
     GameCamera *entry;
     S16Vec3 angles;
 
-    if (camera_manager->mode == 11) return;
+    if (camera_manager->mode == VIEWS_FIX) return;
     camera_manager->current_view = view;
     if ((camera_manager->flags & 0x80000000) != 0) {
         mathutil_mtx_copy(av_system_mathutil_data->mtxB, game_scene_work->prev_view_mtx);
@@ -440,8 +440,8 @@ void camera_setup_view(u32 view) {
     switch (view) {
     case 0:
         switch (camera_manager->mode) {
-        case 0: case 9: break;
-        case 1: case 3:
+        case VIEWS_ONE: case VIEWS_LIVE: break;
+        case VIEWS_TWO_STACKED: case VIEWS_THREE_WIDE_FIRST:
             viewport_y = 0.0f;
             viewport_width = 1.0f;
             viewport_height = 0.5f;
@@ -450,28 +450,28 @@ void camera_setup_view(u32 view) {
             near_z = viewport_y;
             camera_manager->viewport_scale[0].y = viewport_height;
             break;
-        case 2:
+        case VIEWS_TWO_SIDE_BY_SIDE:
             viewport_y = 0.0f;
             viewport_width = 0.5f;
             viewport_height = 1.0f;
             viewport_x = viewport_y;
             near_z = viewport_y;
             break;
-        case 4:
+        case VIEWS_THREE_WIDE_SECOND:
             viewport_x = 0.0f;
             viewport_y = 0.5f;
             viewport_height = viewport_y;
             near_z = viewport_x;
             viewport_width = viewport_y;
             break;
-        case 5: case 6: case 7: case 8:
+        case VIEWS_THREE_WIDE_THIRD: case VIEWS_THREE_AND_LIVE: case VIEWS_THREE: case VIEWS_FOUR:
             viewport_y = 0.0f;
             viewport_height = 0.5f;
             viewport_x = viewport_y;
             viewport_width = viewport_height;
             near_z = viewport_y;
             break;
-        case 10:
+        case VIEWS_LIVE_AND_INSET:
             viewport_y = 0.0f;
             viewport_height = 1.0f;
             viewport_width = viewport_height;
@@ -487,42 +487,42 @@ void camera_setup_view(u32 view) {
         break;
     case 1:
         switch (camera_manager->mode) {
-        case 1:
+        case VIEWS_TWO_STACKED:
             viewport_x = 0.0f;
             viewport_y = 0.5f;
             viewport_width = 1.0f;
             viewport_height = viewport_y;
             far_z = viewport_width;
             break;
-        case 2:
+        case VIEWS_TWO_SIDE_BY_SIDE:
             viewport_x = 0.5f;
             viewport_y = 0.0f;
             viewport_height = 1.0f;
             far_z = viewport_height;
             viewport_width = viewport_x;
             break;
-        case 3:
+        case VIEWS_THREE_WIDE_FIRST:
             viewport_x = 0.0f;
             viewport_y = 0.5f;
             far_z = 1.0f;
             viewport_height = viewport_y;
             viewport_width = viewport_y;
             break;
-        case 4:
+        case VIEWS_THREE_WIDE_SECOND:
             viewport_y = 0.0f;
             viewport_width = 1.0f;
             far_z = viewport_width;
             viewport_height = 0.5f;
             viewport_x = viewport_y;
             break;
-        case 5: case 6: case 7: case 8:
+        case VIEWS_THREE_WIDE_THIRD: case VIEWS_THREE_AND_LIVE: case VIEWS_THREE: case VIEWS_FOUR:
             viewport_x = 0.5f;
             viewport_y = 0.0f;
             far_z = 1.0f;
             viewport_height = viewport_x;
             viewport_width = viewport_x;
             break;
-        case 10:
+        case VIEWS_LIVE_AND_INSET:
             viewport_y = 0.75f;
             viewport_height = 0.22f;
             viewport_width = viewport_height;
@@ -538,19 +538,19 @@ void camera_setup_view(u32 view) {
         break;
     case 2:
         switch (camera_manager->mode) {
-        case 3: case 4:
+        case VIEWS_THREE_WIDE_FIRST: case VIEWS_THREE_WIDE_SECOND:
             viewport_y = 0.5f;
             viewport_x = viewport_y;
             viewport_height = viewport_y;
             viewport_width = viewport_y;
             break;
-        case 5:
+        case VIEWS_THREE_WIDE_THIRD:
             viewport_x = 0.0f;
             viewport_y = 0.5f;
             viewport_width = 1.0f;
             viewport_height = viewport_y;
             break;
-        case 6: case 7: case 8:
+        case VIEWS_THREE_AND_LIVE: case VIEWS_THREE: case VIEWS_FOUR:
             viewport_x = 0.0f;
             viewport_y = 0.5f;
             viewport_height = viewport_y;
@@ -566,7 +566,7 @@ void camera_setup_view(u32 view) {
         break;
     case 3:
         switch (camera_manager->mode) {
-        case 6: case 8:
+        case VIEWS_THREE_AND_LIVE: case VIEWS_FOUR:
             viewport_y = 0.5f;
             viewport_x = viewport_y;
             viewport_height = viewport_y;
@@ -581,7 +581,7 @@ void camera_setup_view(u32 view) {
         far_z = 1.0f;
         break;
     }
-    if (camera_manager->mode == 0 || camera_manager->mode == 9) {
+    if (camera_manager->mode == VIEWS_ONE || camera_manager->mode == VIEWS_LIVE) {
         camera_set_viewport_scale_x(camera_manager, view, 1.0f);
         camera_set_viewport_scale_y(camera_manager, view, 1.0f);
         GXSetViewport(0.0f, 0.0f, fb_width, fb_height, 0.0f, 1.0f);
@@ -596,8 +596,8 @@ void camera_setup_view(u32 view) {
         GXSetViewport(viewport_x, viewport_y, viewport_width, viewport_height, near_z, far_z);
         gx_cache_set_scissor(viewport_x, viewport_y, viewport_width, viewport_height);
     }
-    if ((view == 0 && (camera_manager->mode == 9 || (u8)(camera_manager->mode - 9) <= 1)) ||
-        (view == 3 && camera_manager->mode == 6)) {
+    if ((view == 0 && (camera_manager->mode == VIEWS_LIVE || (u8)(camera_manager->mode - VIEWS_LIVE) <= 1)) ||
+        (view == 3 && camera_manager->mode == VIEWS_THREE_AND_LIVE)) {
         LiveCamera *lc = live_camera;
         view_pers = lc->pers;
         cam_old_mtx = lc->cam_old_mtx;
@@ -605,7 +605,7 @@ void camera_setup_view(u32 view) {
         cam_mtx = lc->cam_mtx;
         cam_pos = &lc->pos.x;
         frustum = &lc->frustum;
-    } else if (view == 1 && camera_manager->mode == 10) {
+    } else if (view == 1 && camera_manager->mode == VIEWS_LIVE_AND_INSET) {
         entry = game_camera_entries;
         view_pers = entry->pers;
         cam_old_mtx = entry->cam_old_mtx;
@@ -663,7 +663,7 @@ void camera_reset_viewport(s32 index) {
     f32 height;
     s8 mode = camera_manager->mode;
 
-    if (mode == 11 || (camera_manager->flags & 0x80000000) || mode == 0 || mode == 9) {
+    if (mode == VIEWS_FIX || (camera_manager->flags & 0x80000000) || mode == VIEWS_ONE || mode == VIEWS_LIVE) {
         return;
     }
     width = screen_get_fb_width();
@@ -733,11 +733,11 @@ s32 camera_get_view_kind(s32 value) {
 
     mode = camera->mode;
     switch (mode) {
-    case 9:
+    case VIEWS_LIVE:
         return 2;
-    case 10:
+    case VIEWS_LIVE_AND_INSET:
         return (value == 0) + 1;
-    case 6:
+    case VIEWS_THREE_AND_LIVE:
         return (value == 3) + 1;
     }
 
@@ -806,11 +806,11 @@ s32 camera_is_sphere_visible(void *sphere_pos, f32 radius) {
     frustum_save();
     mathutil_mtxA_push();
     for (i = 0; i < camera_manager->view_count; i++) {
-        if ((i == 0 && (camera_manager->mode == 9 || camera_manager->mode == 10)) ||
-            (i == 3 && camera_manager->mode == 6)) {
+        if ((i == 0 && (camera_manager->mode == VIEWS_LIVE || camera_manager->mode == VIEWS_LIVE_AND_INSET)) ||
+            (i == 3 && camera_manager->mode == VIEWS_THREE_AND_LIVE)) {
             sel = live_camera->cam_mtx;
             a = &live_camera->frustum;
-        } else if (i == 1 && camera_manager->mode == 10) {
+        } else if (i == 1 && camera_manager->mode == VIEWS_LIVE_AND_INSET) {
             sel = game_camera_entries->cam_mtx;
             a = &game_camera_entries->frustum;
         } else {
@@ -840,8 +840,8 @@ void camera_get_view_pos(u8 index, Vec3 *output) {
     mode = camera_manager->mode;
 
     switch (mode) {
-    case 9:
-    case 10:
+    case VIEWS_LIVE:
+    case VIEWS_LIVE_AND_INSET:
         *output = live_camera->pos;
         return;
     default:
@@ -862,8 +862,8 @@ void camera_get_view_prev_pos(u8 index, Vec3 *output) {
     mode = camera_manager->mode;
 
     switch (mode) {
-    case 9:
-    case 10:
+    case VIEWS_LIVE:
+    case VIEWS_LIVE_AND_INSET:
         *output = live_camera->prev_pos;
         return;
     default:
@@ -884,8 +884,8 @@ void camera_get_view_interest(u8 index, Vec3 *output) {
     mode = camera_manager->mode;
 
     switch (mode) {
-    case 9:
-    case 10:
+    case VIEWS_LIVE:
+    case VIEWS_LIVE_AND_INSET:
         *output = live_camera->intr;
         return;
     default:
@@ -906,8 +906,8 @@ void camera_get_view_up(u8 index, Vec3 *output) {
     mode = camera_manager->mode;
 
     switch (mode) {
-    case 9:
-    case 10:
+    case VIEWS_LIVE:
+    case VIEWS_LIVE_AND_INSET:
         *output = live_camera->up_vec;
         return;
     default:
@@ -921,8 +921,8 @@ void camera_get_view_follow_mtx(u8 value, void *output) {
 
     if (camera_manager != 0) {
         switch (camera_manager->mode) {
-        case 9:
-        case 10:
+        case VIEWS_LIVE:
+        case VIEWS_LIVE_AND_INSET:
             mathutil_mtx_copy(live_camera->follow_mtx, output);
             break;
         default:
@@ -1063,7 +1063,7 @@ u32 camera_get_view_flags(u32 index) {
     mode = obj->mode;
 
     switch (mode) {
-case 9: case 10: {
+case VIEWS_LIVE: case VIEWS_LIVE_AND_INSET: {
         return live_camera->flags;
     
 } break;
@@ -1088,8 +1088,8 @@ void camera_set_view_cut(u8 index) {
     }
     mode = camera_manager->mode;
     switch (mode) {
-    case 9:
-    case 10:
+    case VIEWS_LIVE:
+    case VIEWS_LIVE_AND_INSET:
         live_camera->flags |= 1 << 31;
         break;
     default: {
@@ -1483,7 +1483,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                     sound_car_slots[me].flags &= ~4;
                 }
                 switch (camera_manager->mode) {
-                case 9:
+                case VIEWS_LIVE:
                     sound_send_track_command(me, 0xa7000000, doppler_coarse);
                     sound_send_track_command(me, 0xa7100000, doppler_fine);
                     break;
@@ -1694,44 +1694,44 @@ void camera_setup_car_views(s8 type) {
         OSPanic("camera.c", VERSION_SELECT(0x7d2, 0x7d2, 0x7cc), "no car camera set.");
         break;
     case 1:
-        camera_manager->mode = 0;
+        camera_manager->mode = VIEWS_ONE;
         break;
     case 2:
         switch (camera_manager->split_type_2p) {
         case 0:
-            camera_manager->mode = 1;
+            camera_manager->mode = VIEWS_TWO_STACKED;
             break;
         case 1:
-            camera_manager->mode = 2;
+            camera_manager->mode = VIEWS_TWO_SIDE_BY_SIDE;
             break;
         }
         break;
     case 3:
         switch (camera_manager->layout_3p) {
         case 0:
-            camera_manager->mode = 3;
+            camera_manager->mode = VIEWS_THREE_WIDE_FIRST;
             break;
         case 1:
-            camera_manager->mode = 4;
+            camera_manager->mode = VIEWS_THREE_WIDE_SECOND;
             break;
         case 2:
-            camera_manager->mode = 5;
+            camera_manager->mode = VIEWS_THREE_WIDE_THIRD;
             break;
         case 3:
-            camera_manager->mode = 6;
+            camera_manager->mode = VIEWS_THREE_AND_LIVE;
             break;
         case 4:
-            camera_manager->mode = 6;
+            camera_manager->mode = VIEWS_THREE_AND_LIVE;
             break;
         }
         break;
     case 4:
-        camera_manager->mode = 8;
+        camera_manager->mode = VIEWS_FOUR;
         break;
     }
 }
 
-void camera_setup_live_views(s8 mode) {
+void camera_setup_live_views(s8 type) {
     s32 i;
 
     camera_live_car_count = car_get_count();
@@ -1745,18 +1745,18 @@ void camera_setup_live_views(s8 mode) {
     if (live_camera->shot_changed != 0) {
         live_camera->flags |= 0x100000;
     }
-    if (mode == 1) {
-        camera_manager->mode = 9;
-    } else if (mode == 2) {
-        camera_manager->mode = 10;
+    if (type == CAMERA_TYPE_LIVE) {
+        camera_manager->mode = VIEWS_LIVE;
+    } else if (type == CAMERA_TYPE_LIVE_AND_INSET) {
+        camera_manager->mode = VIEWS_LIVE_AND_INSET;
         game_camera_entries->car_index = live_camera->car_index;
-    } else if (mode == 4) {
-        camera_manager->mode = 9;
+    } else if (type == CAMERA_TYPE_LIVE_4) {
+        camera_manager->mode = VIEWS_LIVE;
     }
 }
 
 void camera_setup_fix_view(s8 type) {
-    camera_manager->mode = 0xb;
+    camera_manager->mode = VIEWS_FIX;
     camera_fix_view_pose = &fix_camera_pose;
     fix_camera_init(camera_fix_view_pose, get_aspect_ratio());
     event_set_manager(camera_manager->exec_event_manager);

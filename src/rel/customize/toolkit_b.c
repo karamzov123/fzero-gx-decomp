@@ -1462,8 +1462,8 @@ s32 customize_car_shop_view_callback(void *context) {
         for (col = 0; col < 7; col++) {
             id = customize_car_map_cells[row][col].id;
             dim = 0;
-            if (id == -1 || (customize_car_map_cells[row][col].flags & 0x40000000) ||
-                (customize_car_map_cells[row][col].flags & 0x80000000)) {
+            if (id == -1 || (customize_car_map_cells[row][col].flags & CELL_LOCKED) ||
+                (customize_car_map_cells[row][col].flags & CELL_UNAVAILABLE)) {
                 continue;
             }
             if (customize_car_map_cells[row][col].flags & 0x08000000) {
@@ -1523,8 +1523,8 @@ s32 customize_car_select_view_callback(void *context) {
     for (row = 0; row < 7; row++) {
         for (col = 0; col < 7; col++) {
             id = customize_car_map_cells[row][col].id;
-            if (id == -1 || (customize_car_map_cells[row][col].flags & 0x40000000) ||
-                (customize_car_map_cells[row][col].flags & 0x80000000)) {
+            if (id == -1 || (customize_car_map_cells[row][col].flags & CELL_LOCKED) ||
+                (customize_car_map_cells[row][col].flags & CELL_UNAVAILABLE)) {
                 continue;
             }
             customize_get_visible_range(&first, &last, 3);
@@ -3689,7 +3689,7 @@ void CD_CarShopDisp(void *context) {
         for (col = 0; col < 7; col++) {
             left = 0;
             id = customize_car_map_cells[i][col].id;
-            unavailable = (customize_car_map_cells[i][col].flags & 0x80000000) ? 1 : 0;
+            unavailable = (customize_car_map_cells[i][col].flags & CELL_UNAVAILABLE) ? 1 : 0;
             owned = (customize_car_map_cells[i][col].flags & 0x08000000) ? 1 : 0;
             is_new = game_progress_is_car_new(id);
             icon = BMP_SHOP_DATA_WAKU_B;
@@ -3699,7 +3699,7 @@ void CD_CarShopDisp(void *context) {
             if (car_get_kind_flags(id) & 0x10000000) {
                 icon = BMP_SHOP_DATA_WAKU_B_2;
             }
-            if (id != -1 && !(customize_car_map_cells[i][col].flags & 0x40000000)) {
+            if (id != -1 && !(customize_car_map_cells[i][col].flags & CELL_LOCKED)) {
                 x = 74 + col * 82;
                 y = 113 + i * 76;
                 if (col == 0) {
@@ -3944,8 +3944,8 @@ void CD_FZCarSelDisp(void *context) {
         for (col = 0; col < 7; col++) {
             left = 0;
             id = customize_car_map_cells[i][col].id;
-            unavailable = (customize_car_map_cells[i][col].flags & 0x80000000) ? 1 : 0;
-            if (id != -1 && !(customize_car_map_cells[i][col].flags & 0x40000000)) {
+            unavailable = (customize_car_map_cells[i][col].flags & CELL_UNAVAILABLE) ? 1 : 0;
+            if (id != -1 && !(customize_car_map_cells[i][col].flags & CELL_LOCKED)) {
                 x = 74 + col * 82;
                 y = 113 + i * 76;
                 if (col == 0) {

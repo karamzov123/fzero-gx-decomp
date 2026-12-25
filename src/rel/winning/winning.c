@@ -619,7 +619,7 @@ void winning_go_next(void) {
                 winning_thanks_phase = 1;
                 winning_frame = winning_timeline.thanks_frame;
                 free_camera_disable_control();
-                camera_set_type(3, 0);
+                camera_set_type(CAMERA_TYPE_FIX, 0);
                 {
                     Vec3 pos = {-345.869f, 504.895f, 656.313f};
                     Vec3 look = {-346.419f, 508.693f, 656.996f};
@@ -638,7 +638,7 @@ void winning_go_next(void) {
         winning_thanks_phase = 1;
         winning_frame = winning_timeline.thanks_frame;
         free_camera_disable_control();
-        camera_set_type(3, 0);
+        camera_set_type(CAMERA_TYPE_FIX, 0);
         {
             Vec3 pos = {-345.869f, 504.895f, 656.313f};
             Vec3 look = {-346.419f, 508.693f, 656.996f};
@@ -735,13 +735,13 @@ void winning_run_init(void) {
     if (winning_flags & (WINNING_FIRST | WINNING_SECOND | WINNING_THIRD | WINNING_NOT_PLACED)) {
         winning_flags &= ~WINNING_ROBS_SHOWN;
         winning_flags |= WINNING_CPU_DRIVERS;
-        camera_set_type(0, 0);
+        camera_set_type(CAMERA_TYPE_CARS, 0);
     } else if (winning_flags & WINNING_VS_BATTLE) {
         winning_flags |= WINNING_ROBS_SHOWN;
-        camera_set_type(4, 0);
+        camera_set_type(CAMERA_TYPE_LIVE_4, 0);
     } else {
         winning_flags &= ~(WINNING_ROBS_SHOWN | WINNING_CPU_DRIVERS);
-        camera_set_type(0, 0);
+        camera_set_type(CAMERA_TYPE_CARS, 0);
     }
     winning_reset_result_page();
     bg_win_gx_hide_podium();
@@ -799,13 +799,13 @@ void winning_run_update(void) {
         }
         if (winning_frame == 1041) {
             winning_run_free_cars();
-            camera_set_type(4, 0);
+            camera_set_type(CAMERA_TYPE_LIVE_4, 0);
         }
         if (winning_frame == 1044) {
             if (load_is_busy() == 0) {
                 winning_load_other_robs();
             }
-            camera_set_type(4, 0);
+            camera_set_type(CAMERA_TYPE_LIVE_4, 0);
             fade_begin(SCREEN_FADE_IN, 15, winning_disp_event_manager);
             winning_activate_robs();
             bg_win_gx_hide_all();
@@ -852,11 +852,11 @@ void winning_run_update(void) {
         if (winning_frame == 3292) fade_begin(SCREEN_FADE_OUT, 12, winning_disp_event_manager);
         if (winning_frame == 3304) {
             winning_run_free_cars();
-            camera_set_type(4, 0);
+            camera_set_type(CAMERA_TYPE_LIVE_4, 0);
         }
         if (winning_frame == 3307) {
             if (load_is_busy() == 0) winning_load_other_robs();
-            camera_set_type(4, 0);
+            camera_set_type(CAMERA_TYPE_LIVE_4, 0);
             fade_begin(SCREEN_FADE_IN, 15, winning_disp_event_manager);
             winning_activate_robs();
             bg_win_gx_hide_all();
@@ -874,7 +874,7 @@ void winning_run_update(void) {
         if (winning_frame == 3292) fade_begin(SCREEN_FADE_OUT, 12, winning_disp_event_manager);
         if (winning_frame == 3304 && !(winning_flags & WINNING_NOT_PLACED)) {
             winning_run_free_cars();
-            camera_set_type(4, 0);
+            camera_set_type(CAMERA_TYPE_LIVE_4, 0);
         }
         if (winning_frame == 3307) {
             if (winning_flags & WINNING_NOT_PLACED) {
@@ -882,7 +882,7 @@ void winning_run_update(void) {
                 return;
             }
             if (load_is_busy() == 0 && !(winning_flags & WINNING_NOT_PLACED)) winning_load_other_robs();
-            camera_set_type(4, 0);
+            camera_set_type(CAMERA_TYPE_LIVE_4, 0);
             fade_begin(SCREEN_FADE_IN, 15, winning_disp_event_manager);
             winning_activate_robs();
             bg_win_gx_hide_all();
@@ -1106,7 +1106,7 @@ void winning_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     camera_set_wide_pers_level(1);
     camera_manager_create(calc_manager, disp_manager);
     if (!(winning_flags & WINNING_RUN)) {
-        camera_set_type(4, 0);
+        camera_set_type(CAMERA_TYPE_LIVE_4, 0);
     }
     background_start();
     if (!(winning_flags & WINNING_VS_BATTLE)) {

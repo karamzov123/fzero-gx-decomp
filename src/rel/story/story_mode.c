@@ -5319,7 +5319,7 @@ s32 story_mode_game_race_start_init(RaceState *race) {
     race->race_result_main = story_mode_game_race_result_main;
     race->check_race_end = story_mode_game_check_result;
     race->race_exit = story_mode_game_exit;
-    camera_set_type(0, 0);
+    camera_set_type(CAMERA_TYPE_CARS, 0);
     race->flags |= RACE_FLAG_HIDE_RESULTS;
     story_mode_remove_scenario_events();
     if (story_mode_chapter->triggers[2] != NULL) {

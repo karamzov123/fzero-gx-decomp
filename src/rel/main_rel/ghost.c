@@ -1,3 +1,4 @@
+#include "rel/main_rel/ghost_api.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
@@ -518,9 +519,9 @@ void ghost_load(TaskManager *calc_manager, TaskManager *draw_manager, u8 race_ty
     }
     ghost_read_selected();
     if (ghost_loaded_count[0] != 0) {
-        ghost_state_id = 0xE;
+        ghost_state_id = GHOST_DECODE_SELECTED;
     } else if (ghost_staff_course[0] != 0xFF || ghost_story_index >= 0) {
-        ghost_state_id = 0x10;
+        ghost_state_id = GHOST_SETUP_PLAYBACK;
     }
     mem_util_set(ghost_positions, 0, 0x3C);
     mem_util_set(ghost_cars, 0, sizeof(ghost_cars));
@@ -966,7 +967,7 @@ void ghost_setup_race(s32 is_replay) {
             burner_free_car_burners(&ghost_car_bodies[i]);
         }
         ghost_next_state = 0;
-        ghost_state_id = 0;
+        ghost_state_id = GHOST_IDLE;
         if (mode_current == MD_STORY) {
             OSSetCurrentHeap(ghost_old_heap);
         }
@@ -977,14 +978,14 @@ void ghost_set_run_failed(u32 value) {
     ghost_run_failed = value;
 }
 
-// State 11 (save_start) keeps the state to return to; the new state starts at the next GhostCalc.
+// GHOST_SAVE_START keeps the state to return to; the new state starts at the next GhostCalc.
 
 void ghost_request_state(int mode) {
     if (ghost_active == 0) {
         return;
     }
 
-    if (mode == 11) {
+    if (mode == GHOST_SAVE_START) {
         ghost_saved_state = ghost_state_id;
     }
 
@@ -1024,16 +1025,16 @@ void *ghost_get_pos(u32 i) {
     return &ghost_positions[i];
 }
 
-// True while the chosen ghosts are decoded and set up (states 14 to 16).
+// True while the chosen ghosts are decoded and set up.
 
 s32 ghost_is_loading(void) {
     if (ghost_active == 0) {
         return 0;
     }
 
-    if (ghost_state_id == 14 ||
-        ghost_state_id == 16 ||
-        ghost_state_id == 15) {
+    if (ghost_state_id == GHOST_DECODE_SELECTED ||
+        ghost_state_id == GHOST_SETUP_PLAYBACK ||
+        ghost_state_id == GHOST_RESET) {
         return 1;
     }
 
@@ -1050,9 +1051,9 @@ s32 ghost_is_saving(void) {
     {
         s32 state = ghost_state_id;
 
-        if ((u32)(state - 9) <= 4 ||
-            (u32)(state - 5) <= 2 ||
-            state == 8) {
+        if ((u32)(state - GHOST_SAVE_ERROR) <= GHOST_SAVE_MENU - GHOST_SAVE_ERROR ||
+            (u32)(state - GHOST_SAVE_FILL) <= GHOST_SAVE_WAIT - GHOST_SAVE_FILL ||
+            state == GHOST_SAVE_END) {
             return 1;
         }
     }
@@ -1803,7 +1804,7 @@ packed_flag:
         ghost_run_last_sample_time = ghost_run_time;
         ghost_run_time++;
 
-        if (ghost_state_id == 2) {
+        if (ghost_state_id == GHOST_RACE) {
             for (i = 0; i < ghost_count; i++) {
                 ghost_eval_mtx(i, &ghost_matrices[i]);
                 ghost_eval_pos(i, &ghost_car_positions[i]);
@@ -2480,13 +2481,13 @@ void ghost_disp_save_start(void) {
 
     ghost_save_error_cause = 0;
     if (ghost_too_big_to_save != 0) {
-        ghost_state_id = 9;
+        ghost_state_id = GHOST_SAVE_ERROR;
     } else {
         mem_util_set(&ghost_file_menu, 0, sizeof(ghost_file_menu));
         ghost_clear_list(0);
         ghost_clear_list(1);
         ghost_file_menu.card = 0;
-        ghost_state_id = 0xC;
+        ghost_state_id = GHOST_SAVE_MENU_INIT;
         if (mode_current != MD_GAME) {
             bitmap_create_heap(IMAGE_GROUP_ADVAC);
             bitmap_cache_open(IMAGE_GROUP_ADVAC, 0);
@@ -2505,7 +2506,7 @@ void ghost_disp_save_menu_init(void) {
         ghost_file_menu.flags = MEMCARD_LIST_GHOSTS;
         ghost_file_menu.options = (MEMCARD_ACTION_SAVE | MEMCARD_ACTION_DELETE);
         ghost_menu_cursor = 0;
-        ghost_state_id = 13;
+        ghost_state_id = GHOST_SAVE_MENU;
     }
 }
 
@@ -2523,7 +2524,7 @@ void ghost_disp_save_menu(void) {
         return;
     }
     if (status == 0) {
-        ghost_state_id = 5;
+        ghost_state_id = GHOST_SAVE_FILL;
         return;
     }
 
@@ -2588,7 +2589,7 @@ void ghost_disp_save_fill(void) {
         }
         ghost_list[0].shifted_balance = race_select.balance[0] << 8;
         ghost_list_frames[0] = buffer;
-        ghost_state_id = 6;
+        ghost_state_id = GHOST_SAVE_REQUEST;
     }
 }
 
@@ -2622,7 +2623,7 @@ void ghost_disp_save_request(void) {
             p[i] = 0;
         }
     }
-    ghost_state_id = 7;
+    ghost_state_id = GHOST_SAVE_WAIT;
 }
 
 
@@ -2645,9 +2646,9 @@ void ghost_disp_save_wait(void) {
         }
         if (ghost_file_menu.action == MEMCARD_ACTION_DELETE) {
             memcard_finish_file_action(&ghost_file_menu);
-            ghost_state_id = 0xd;
+            ghost_state_id = GHOST_SAVE_MENU;
         } else {
-            ghost_state_id = 8;
+            ghost_state_id = GHOST_SAVE_END;
         }
     }
 }
@@ -2673,7 +2674,7 @@ void ghost_disp_save_error(void) {
     ghost_draw_cars();
 
     if ((pad_buttons[0].pressed.buttons >> PAD_A) & 1) {
-        ghost_state_id = 10;
+        ghost_state_id = GHOST_SAVE_ERROR_END;
     }
 
     font_reset();
@@ -2804,7 +2805,7 @@ void ghost_disp_decode_selected(void) {
         hdr = &ghost_records[idx]->header;
         ghost_goal_times[idx] = hdr->total_time.sec * 1000 + hdr->total_time.min * 60000 + hdr->total_time.ms;
     }
-    ghost_state_id = 0x10;
+    ghost_state_id = GHOST_SETUP_PLAYBACK;
 }
 
 void ghost_calc_setup_playback(void) {

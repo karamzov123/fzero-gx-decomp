@@ -12,6 +12,8 @@ typedef struct CarMapCell {
 
 /* CarMapCell.flags */
 #define CELL_UNAVAILABLE 0x80000000
-#define CELL_LOCKED 0x40000000
+#define CELL_LOCKED 0x40000000        /* not drawn, the cursor skips it */
+#define CELL_CUSTOM 0x20000000        /* shows a machine record, not a machine */
+#define CELL_PLAYER_MACHINE 0x10000000 /* a machine that a player brought: half as large, drawn although it is locked */
 
 #endif

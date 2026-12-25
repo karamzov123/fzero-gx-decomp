@@ -41,14 +41,6 @@ extern GamePad pad_buttons[4];
 #include "rel/main_rel/sprite_api.h"
 #include "minmax.h"
 
-/* emblem_maker_editor.flags */
-#define EMBLEM_MAKER_ALT_VIEW 0x80000000  /* the Y Button switches it */
-#define EMBLEM_MAKER_QUIT_ASKED 0x40000000
-#define EMBLEM_MAKER_QUITTING 0x20000000  /* fades out */
-#define EMBLEM_MAKER_CAN_UNDO 0x10000000
-#define EMBLEM_MAKER_UNDO_USED 0x4000000  /* the history is not at its newest entry */
-#define EMBLEM_MAKER_HELP 0x2000000
-
 void emblem_maker_calc(void *context);
 void emblem_maker_disp(void *context);
 void emblem_maker_draw_help(void);
@@ -254,14 +246,14 @@ void emblem_maker_calc(void *context) {
         return;
     }
 
-    if (toolkit_get_tool() != 16 && toolkit_get_tool() != 15 && toolkit_get_tool() != 11) {
+    if (toolkit_get_tool() != TOOL_SAVE_EMBLEM && toolkit_get_tool() != TOOL_LOAD_EMBLEM && toolkit_get_tool() != TOOL_LOAD_SAMPLE) {
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (!BIT_TEST_MSB(emblem_maker_editor.flags, 6 /* EMBLEM_MAKER_HELP */)) {
             if ((pad_buttons[emblem_maker_editor.port].pressed.buttons >> PAD_Y) & 1) {
-                if (emblem_maker_editor.flags & EMBLEM_MAKER_ALT_VIEW) {
-                    emblem_maker_editor.flags &= ~EMBLEM_MAKER_ALT_VIEW;
+                if (emblem_maker_editor.flags & EMBLEM_MAKER_GRID) {
+                    emblem_maker_editor.flags &= ~EMBLEM_MAKER_GRID;
                 } else {
-                    emblem_maker_editor.flags |= EMBLEM_MAKER_ALT_VIEW;
+                    emblem_maker_editor.flags |= EMBLEM_MAKER_GRID;
                 }
             }
             if ((pad_buttons[emblem_maker_editor.port].pressed.buttons >> PAD_Z) & 1) {
@@ -280,8 +272,8 @@ void emblem_maker_calc(void *context) {
     }
 
     if (((pad_buttons[emblem_maker_editor.port].pressed.buttons >> PAD_START) & 1) &&
-        toolkit_get_tool() != 16 && toolkit_get_tool() != 15 &&
-        toolkit_get_tool() != 17 && toolkit_get_tool() != 12) {
+        toolkit_get_tool() != TOOL_SAVE_EMBLEM && toolkit_get_tool() != TOOL_LOAD_EMBLEM &&
+        toolkit_get_tool() != TOOL_CLOSE_EDITOR && toolkit_get_tool() != TOOL_CLEAR) {
         emblem_maker_editor.flags |= EMBLEM_MAKER_HELP;
         return;
     }
@@ -292,8 +284,8 @@ void emblem_maker_calc(void *context) {
 
     saved = toolkit_is_selecting();
     toolkit_update();
-    if (toolkit_get_tool() == 16 || toolkit_get_tool() == 15 || toolkit_get_tool() == 12 ||
-        toolkit_get_tool() == 17 || toolkit_get_tool() == 11) {
+    if (toolkit_get_tool() == TOOL_SAVE_EMBLEM || toolkit_get_tool() == TOOL_LOAD_EMBLEM || toolkit_get_tool() == TOOL_CLEAR ||
+        toolkit_get_tool() == TOOL_CLOSE_EDITOR || toolkit_get_tool() == TOOL_LOAD_SAMPLE) {
         return;
     }
     if (saved != 0 && toolkit_is_selecting() == 0) {
@@ -316,20 +308,20 @@ void emblem_maker_disp(void *context) {
     if (BIT_TEST_MSB(emblem_maker_editor.flags, 6 /* EMBLEM_MAKER_HELP */)) {
         sels_disp_button_guide(GUIDE_RETURN);
     } else {
-        if (toolkit_get_tool() == 9) {
+        if (toolkit_get_tool() == TOOL_ROTATE) {
             if (toolkit_is_selecting() == 0) {
                 sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER | GUIDE_ROTATE | GUIDE_HELP);
             } else {
                 sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER | GUIDE_HELP);
             }
-        } else if (toolkit_get_tool() == 10) {
+        } else if (toolkit_get_tool() == TOOL_INVERT) {
             if (toolkit_is_selecting() == 0) {
                 sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER | GUIDE_INVERT | GUIDE_HELP);
             } else {
                 sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER | GUIDE_HELP);
             }
-        } else if (toolkit_get_tool() == 16 || toolkit_get_tool() == 15
-                   || toolkit_get_tool() == 12 || toolkit_get_tool() == 17) {
+        } else if (toolkit_get_tool() == TOOL_SAVE_EMBLEM || toolkit_get_tool() == TOOL_LOAD_EMBLEM
+                   || toolkit_get_tool() == TOOL_CLEAR || toolkit_get_tool() == TOOL_CLOSE_EDITOR) {
             sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER);
         } else {
             sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER | GUIDE_HELP);
@@ -618,15 +610,15 @@ u8 emblem_maker_is_undo_newest(void) {
 }
 
 void emblem_maker_push_undo(void) {
-    if (!(emblem_maker_editor.flags & EMBLEM_MAKER_UNDO_USED)) {
+    if (!(emblem_maker_editor.flags & EMBLEM_MAKER_PUSH_ALWAYS)) {
         if (emblem_maker_matches_undo()) {
             return;
         }
     } else {
-        emblem_maker_editor.flags &= ~EMBLEM_MAKER_UNDO_USED;
+        emblem_maker_editor.flags &= ~EMBLEM_MAKER_PUSH_ALWAYS;
     }
 
-    emblem_maker_editor.flags |= EMBLEM_MAKER_CAN_UNDO;
+    emblem_maker_editor.flags |= EMBLEM_MAKER_CHANGED;
     if (emblem_maker_editor.undo_pos + 1 == 128) {
         emblem_maker_editor.undo_pos = 0;
     } else {

@@ -1,3 +1,4 @@
+#include "rel/main_rel/sel_static_disp_b_api.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
@@ -1160,7 +1161,7 @@ void result_draw_window(const ResultWindowArgs *args) {
 void result_draw_gp_rank(void) {
     result_list_order = game_race_state.rank_order;
     if (result_mode == result_prev_mode) {
-        result_draw_list(0, 0);
+        result_draw_list(RESULT_LIST_RACE, 0);
     }
 }
 /* fzgx:end result_draw_gp_rank */
@@ -1169,7 +1170,7 @@ void result_draw_gp_rank(void) {
 void result_draw_gp_total(void) {
     result_list_order = game_race_state.standings;
     if (result_mode == result_prev_mode) {
-        result_draw_list(1, 0);
+        result_draw_list(RESULT_LIST_GP_TOTAL, 0);
     }
 }
 /* fzgx:end result_draw_gp_total */
@@ -1182,27 +1183,27 @@ void result_draw_gp_total(void) {
 
 /* retail .rodata (result_rank_font_packet) up to this function's own constants at 0x414 */
 
-static inline BOOL in_4_5(s32 list_kind) {
+static inline BOOL is_time_attack_result(s32 list_kind) {
     BOOL r = TRUE;
-    if (!((u32)(list_kind - 4) <= 1)) r = FALSE;
+    if (!((u32)(list_kind - RESULT_LIST_TIME_ATTACK) <= 1)) r = FALSE;
     return r;
 }
 
 static inline BOOL in_4_5_9(s32 list_kind) {
     BOOL r = TRUE;
-    if (!in_4_5(list_kind) && list_kind != 9) r = FALSE;
+    if (!is_time_attack_result(list_kind) && list_kind != 9) r = FALSE;
     return r;
 }
 
 static inline BOOL in_4_5_9_10(s32 list_kind) {
     BOOL r = TRUE;
-    if (!in_4_5_9(list_kind) && list_kind != 10) r = FALSE;
+    if (!in_4_5_9(list_kind) && list_kind != RESULT_LIST_TITLE_RANKING) r = FALSE;
     return r;
 }
 
-static inline BOOL in_4_5_6_9_10(s32 list_kind) {
+static inline BOOL is_time_attack_list(s32 list_kind) {
     BOOL r = TRUE;
-    if (!in_4_5_9_10(list_kind) && list_kind != 6) r = FALSE;
+    if (!in_4_5_9_10(list_kind) && list_kind != RESULT_LIST_RECORDS) r = FALSE;
     return r;
 }
 
@@ -1214,19 +1215,19 @@ static inline BOOL in_8_9(s32 list_kind) {
 
 static inline BOOL in_8_9_10(s32 list_kind) {
     BOOL r = TRUE;
-    if (!in_8_9(list_kind) && list_kind != 10) r = FALSE;
+    if (!in_8_9(list_kind) && list_kind != RESULT_LIST_TITLE_RANKING) r = FALSE;
     return r;
 }
 
-static inline BOOL in_0_1(s32 list_kind) {
+static inline BOOL is_grand_prix_list(s32 list_kind) {
     BOOL r = TRUE;
     if (!((u32)list_kind <= 1)) r = FALSE;
     return r;
 }
 
-static inline BOOL in_0_2_7_8(s32 list_kind) {
+static inline BOOL is_race_result_list(s32 list_kind) {
     BOOL r = FALSE;
-    if (list_kind == 0 || list_kind == 2 || list_kind == 8 || list_kind == 7) r = TRUE;
+    if (list_kind == RESULT_LIST_RACE || list_kind == RESULT_LIST_VS_RACE || list_kind == 8 || list_kind == RESULT_LIST_PRACTICE) r = TRUE;
     return r;
 }
 
@@ -1240,7 +1241,7 @@ static inline BOOL in_range(const ResultRow *row, s32 hi) {
 
 static inline BOOL is_not_total_ranking(s32 list_kind) {
     BOOL r = TRUE;
-    if (!in_0_2_7_8(list_kind) && !in_4_5_6_9_10(list_kind)) r = FALSE;
+    if (!is_race_result_list(list_kind) && !is_time_attack_list(list_kind)) r = FALSE;
     return r;
 }
 
@@ -1257,7 +1258,7 @@ void result_draw_list(s32 list_kind, u8 *course) {
 
     sprite_set_wide_anchor(0x140);
     mem_util_set(row, 0, sizeof(*row));
-    if (in_0_2_7_8(list_kind) || in_4_5_6_9_10(list_kind)) {
+    if (is_race_result_list(list_kind) || is_time_attack_list(list_kind)) {
         row->scroll = result_list_race_scroll;
         row->scroll_target = result_list_race_target;
     } else {
@@ -1276,7 +1277,7 @@ void result_draw_list(s32 list_kind, u8 *course) {
 
     row->up_arrow_offset = 0;
     row->down_arrow_offset = 0;
-    if (in_4_5_6_9_10(list_kind)) {
+    if (is_time_attack_list(list_kind)) {
         row->top = 0x9E;
         row->row_height = 0x48;
         row->rows_above = 1;
@@ -1288,7 +1289,7 @@ void result_draw_list(s32 list_kind, u8 *course) {
         row->row_height = 0x41;
         row->rows_above = 1;
         row->rows_below = 1;
-    } else if (in_0_1(list_kind)) {
+    } else if (is_grand_prix_list(list_kind)) {
         row->top = 0x6C;
         row->row_height = 0x38;
         row->rows_above = 1;
@@ -1312,7 +1313,7 @@ void result_draw_list(s32 list_kind, u8 *course) {
 
     for (i = -row->rows_above; i < result_page_rows + row->rows_below; i++) {
         row->index = i + (s32)row->scroll;
-        if (in_4_5_6_9_10(list_kind)) {
+        if (is_time_attack_list(list_kind)) {
             if (!in_range(row, 9)) {
                 continue;
             }
@@ -1412,10 +1413,10 @@ void result_draw_list(s32 list_kind, u8 *course) {
 /* fzgx:begin result_is_row_highlighted */
 BOOL result_is_row_highlighted(s32 list_kind, s32 *row) {
     u32 r;
-    if (list_kind == 10 || list_kind == 6) {
+    if (list_kind == RESULT_LIST_TITLE_RANKING || list_kind == RESULT_LIST_RECORDS) {
         return row[8] == 0;
     }
-    if (in_4_5_6_9_10(list_kind)) {
+    if (is_time_attack_list(list_kind)) {
         r = 0;
         if ((s32)(ranking_has_new_record()) != 0) {
             if (row[8] == (s32)(ranking_get_new_record_index())) {
@@ -1502,7 +1503,7 @@ void result_draw_list_header(s32 list_kind, const ResultRow *row) {
         packet.z = 5.0f;
         SprToBuf(&packet);
         packet = sprite_default_packet;
-        packet.image = in_4_5_6_9_10(list_kind) ? BMP_RESAC_ASC_TIME : BMP_RESAC_ASC_TOTAL;
+        packet.image = is_time_attack_list(list_kind) ? BMP_RESAC_ASC_TIME : BMP_RESAC_ASC_TOTAL;
         packet.x = 320.0f;
         packet.y = 33.0f;
         packet.z = 10.0f;
@@ -1550,24 +1551,24 @@ void result_draw_title(s32 list_kind, u32 index) {
     font_set_z(40.0f);
     font_set_space_scale(0.5f);
     switch (list_kind) {
-    case 0:
+    case RESULT_LIST_RACE:
         font_printf("RESULTS");
         break;
-    case 1:
+    case RESULT_LIST_GP_TOTAL:
         font_printf("TOTAL RANKING");
         break;
-    case 2:
+    case RESULT_LIST_VS_RACE:
         font_printf("VS RESULTS");
         break;
-    case 3:
+    case RESULT_LIST_VS_TOTAL:
         font_printf("VS TOTAL RANKING");
         break;
-    case 4:
-    case 5:
-    case 6:
+    case RESULT_LIST_TIME_ATTACK:
+    case RESULT_LIST_TIME_ATTACK_INPUT:
+    case RESULT_LIST_RECORDS:
         font_printf("TIME ATTACK");
         break;
-    case 7:
+    case RESULT_LIST_PRACTICE:
         font_printf("PRACTICE");
         break;
     }
@@ -1618,7 +1619,7 @@ void result_draw_title(s32 list_kind, u32 index) {
 
 static inline BOOL in_1_3(s32 list_kind) {
     BOOL r = FALSE;
-    if (list_kind == 1 || list_kind == 3) {
+    if (list_kind == RESULT_LIST_GP_TOTAL || list_kind == RESULT_LIST_VS_TOTAL) {
         r = TRUE;
     }
     return r;
@@ -1748,7 +1749,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
     x = (obj->x_offset + 0x78) + obj->monitor_slide_x;
     y = obj->draw_y + 0x17;
 
-    if (in_8_9_10(list_kind) || in_4_5_6_9_10(list_kind)) {
+    if (in_8_9_10(list_kind) || is_time_attack_list(list_kind)) {
         packet = obj->packet[2];
         packet.image = BMP_RES_MONITOR_L;
         packet.x = x;
@@ -1778,7 +1779,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
         u32 pilot_images[4] = {BMP_RES_MONITOR_FACE_CV0, BMP_RES_MONITOR_FACE_CV1, BMP_RES_MONITOR_FACE_CV2, BMP_RES_MONITOR_FACE_CV3};
         u32 machine_images[4] = {BMP_RES_MONITOR_VEHICLE_CV0, BMP_RES_MONITOR_VEHICLE_CV1, BMP_RES_MONITOR_VEHICLE_CV2, BMP_RES_MONITOR_VEHICLE_CV3};
 
-        if (in_4_5_6_9_10(list_kind)) {
+        if (is_time_attack_list(list_kind)) {
             idx = 0;
         } else {
             car = car_get_data(obj->racer);
@@ -1821,7 +1822,7 @@ void result_draw_row_player_icon(s32 list_kind, const ResultRow *row) {
     FontDrawPacket packet;
     s32 show;
     show = FALSE;
-    if (list_kind == 8 || list_kind == 2 || list_kind == 3) {
+    if (list_kind == 8 || list_kind == RESULT_LIST_VS_RACE || list_kind == RESULT_LIST_VS_TOTAL) {
         show = TRUE;
     }
     if (!show) {
@@ -1838,9 +1839,9 @@ void result_draw_row_player_icon(s32 list_kind, const ResultRow *row) {
     SprToBuf(&packet);
 
     packet = result_icon_font_packet;
-    if (list_kind == 10 || list_kind == 6) {
+    if (list_kind == RESULT_LIST_TITLE_RANKING || list_kind == RESULT_LIST_RECORDS) {
         show = row->index == 0;
-    } else if (in_4_5_6_9_10(list_kind)) {
+    } else if (is_time_attack_list(list_kind)) {
         show = 0;
         if (ranking_has_new_record() != 0 && row->index == ranking_get_new_record_index()) {
             show = 1;
@@ -1901,7 +1902,7 @@ void result_draw_row_car_name(s32 list_kind, ResultRow *entry) {
 
     x = entry->detail_slide_x + 160;
     y = entry->draw_y + 37;
-    if (in_8_9_10(list_kind) || in_4_5_6_9_10(list_kind)) {
+    if (in_8_9_10(list_kind) || is_time_attack_list(list_kind)) {
         s32 packetIY, packetIX;
         ImageId packetImage;
         packet = entry->packet[1];
@@ -1911,7 +1912,7 @@ void result_draw_row_car_name(s32 list_kind, ResultRow *entry) {
         set_name_box_packet(&packet, packetImage, packetIX, packetIY);
         SprToBuf(&packet);
     }
-    if (!in_4_5_6_9_10(list_kind)) {
+    if (!is_time_attack_list(list_kind)) {
         return;
     }
     font_reset();
@@ -1922,9 +1923,9 @@ void result_draw_row_car_name(s32 list_kind, ResultRow *entry) {
     font_enable_uppercase();
     font_set_space_scale(0.5f);
     font_set_pos(x, y);
-    if (list_kind == 10 || list_kind == 6) {
+    if (list_kind == RESULT_LIST_TITLE_RANKING || list_kind == RESULT_LIST_RECORDS) {
         show = entry->index == 0;
-    } else if (in_4_5_6_9_10(list_kind)) {
+    } else if (is_time_attack_list(list_kind)) {
         show = 0;
         if (ranking_has_new_record() != 0 && entry->index == ranking_get_new_record_index()) {
             show = 1;
@@ -1970,7 +1971,7 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
     char name_buf[17];
     GXColor highlight_color;
 
-    if (in_4_5_6_9_10(list_kind)) {
+    if (is_time_attack_list(list_kind)) {
         font_reset();
         font_set_vertex_callback(result_set_right_scissor_outline);
         font_set_vertex_callback_param(0.0f);
@@ -2090,9 +2091,9 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
         font_set_type(FONT_RES_NAME_ASC);
         font_enable_flags(FONT_PROPORTIONAL);
         font_set_vertex_callback(result_set_right_scissor_skew);
-        if (in_8_9_10(list_kind) || in_4_5_6_9_10(list_kind)) {
+        if (in_8_9_10(list_kind) || is_time_attack_list(list_kind)) {
             font_set_pos((row->x_offset + 166 + row->detail_slide_x), (row->draw_y + 11));
-        } else if (in_0_1(list_kind)) {
+        } else if (is_grand_prix_list(list_kind)) {
             font_set_pos((row->x_offset + 150 + row->detail_slide_x), (row->draw_y + 13));
         } else {
             font_set_pos((row->detail_slide_x + 196), (row->draw_y + 13));
@@ -2101,9 +2102,9 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
         font_enable_uppercase();
         font_set_space_scale(0.5f);
         font_set_spacing(-1.0f, 0.0f);
-        if (list_kind == 10 || list_kind == 6) {
+        if (list_kind == RESULT_LIST_TITLE_RANKING || list_kind == RESULT_LIST_RECORDS) {
             list_kind = row->index == 0;
-        } else if (in_4_5_6_9_10(list_kind)) {
+        } else if (is_time_attack_list(list_kind)) {
             list_kind = 0;
             if ((s32)(ranking_has_new_record()) != 0 && row->index == (s32)(ranking_get_new_record_index())) list_kind = 1;
         } else {
@@ -2132,7 +2133,7 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
 /* fzgx:begin result_draw_row_race_points */
 static inline BOOL in_2_3_8(s32 list_kind) {
     BOOL r = FALSE;
-    if (list_kind == 8 || list_kind == 2 || list_kind == 3) {
+    if (list_kind == 8 || list_kind == RESULT_LIST_VS_RACE || list_kind == RESULT_LIST_VS_TOTAL) {
         r = TRUE;
     }
     return r;
@@ -2146,7 +2147,7 @@ void result_draw_row_race_points(s32 list_kind, ResultRow *obj) {
     FontDrawPacket packet;
     char buf[0x100];
 
-    if (!in_2_3_8(list_kind) && !in_0_1(list_kind)) {
+    if (!in_2_3_8(list_kind) && !is_grand_prix_list(list_kind)) {
         return;
     }
     if (!in_1_3(list_kind)) {
@@ -2158,7 +2159,7 @@ void result_draw_row_race_points(s32 list_kind, ResultRow *obj) {
     x = obj->x_offset + obj->detail_slide_x;
     y = obj->draw_y + 14;
     x += 0x1A7;
-    if (list_kind == 3) {
+    if (list_kind == RESULT_LIST_VS_TOTAL) {
         x -= 10;
     }
     font_reset();
@@ -2167,7 +2168,7 @@ void result_draw_row_race_points(s32 list_kind, ResultRow *obj) {
     font_set_pos(x, y);
     font_set_z(47.0f);
     font_set_align(TEXT_RIGHT);
-    if (in_0_1(list_kind)) {
+    if (is_grand_prix_list(list_kind)) {
         value = obj->race_points[game_race_state.race_index];
     } else {
         value = obj->race_points[0];
@@ -2201,7 +2202,7 @@ void result_draw_row_balance(s32 list_kind, const ResultRow *row) {
     s32 y = row->draw_y + 0x10;
     FontDrawPacket packet;
 
-    if (in_4_5_6_9_10(list_kind)) {
+    if (is_time_attack_list(list_kind)) {
         packet = result_points_font_packet;
         packet.image = BMP_RES_PARA;
         packet.x = x;
@@ -2230,12 +2231,12 @@ void result_draw_row_value(s32 list_kind, const ResultRow *row) {
     packet.image = BMP_RES_ARROW;
     packet.x = 0x1AB + row->x_offset + row->detail_slide_x;
     packet.y = row->draw_y + 14;
-    if (list_kind == 3) {
+    if (list_kind == RESULT_LIST_VS_TOTAL) {
         packet.x += -10.0f;
     }
     packet.z = 47.0f;
     SprToBuf(&packet);
-    x = list_kind == 3 ? 445 : 455;
+    x = list_kind == RESULT_LIST_VS_TOTAL ? 445 : 455;
     y = row->draw_y + 12;
     if (!in_1_3(list_kind) && row->place == 0xFF) {
         font_reset();
@@ -2257,8 +2258,8 @@ void result_draw_row_value(s32 list_kind, const ResultRow *row) {
         font_set_scale(0.8f, 1.0f);
         font_set_spacing(-1.0f, 0.0f);
         font_print("DISQUALIFIED");
-    } else if (in_0_2_7_8(list_kind) || in_4_5_6_9_10(list_kind)) {
-        if (in_4_5_6_9_10(list_kind)) {
+    } else if (is_race_result_list(list_kind) || is_time_attack_list(list_kind)) {
+        if (is_time_attack_list(list_kind)) {
             switch (result_ranking_sort) {
             case 0:
             default:
@@ -2339,7 +2340,7 @@ void result_draw_row_win_count(s32 list_kind, const ResultRow *row) {
     s32 y = row->draw_y - 4;
     FontDrawPacket packet;
 
-    if (list_kind == 3 && (n = row->win_count) >= 1) {
+    if (list_kind == RESULT_LIST_VS_TOTAL && (n = row->win_count) >= 1) {
         packet = result_points_font_packet;
         packet.image = BMP_RESGC_MEDAL;
         packet.x = x;
@@ -2388,7 +2389,7 @@ void result_draw_course_records(s32 list_kind, const ResultRow *row) {
     s32 lap_x;
     s32 i;
 
-    if (in_4_5_6_9_10(list_kind)) {
+    if (is_time_attack_list(list_kind)) {
         packet = sprite_default_packet;
         packet.image = BMP_RES_WINDOW;
         sprite_set_image_rect(&packet, BMP_RES_WINDOW, 0, 0, 87, 40);
@@ -2450,7 +2451,7 @@ void result_draw_course_records(s32 list_kind, const ResultRow *row) {
 
 void result_draw_scroll_arrows(s32 list_kind, f32 scroll_target, s32 page_rows, s32 row_height, s32 top, s32 up_offset, s32 down_offset) {
     FontDrawPacket packet;
-    if (game_anim_frame_count - result_anim_start_frame >= result_list_scroll_end && list_kind != 5) {
+    if (game_anim_frame_count - result_anim_start_frame >= result_list_scroll_end && list_kind != RESULT_LIST_TIME_ATTACK_INPUT) {
         if (scroll_target < (result_list_count - page_rows)) {
             packet = sprite_default_packet;
             packet.image = BMP_RES_NEXT;
@@ -2546,7 +2547,7 @@ void result_set_scissor(u32 x, u32 y, u32 width, u32 height) {
 /* fzgx:begin result_draw_tm_rank */
 void result_draw_tm_rank(void) {
     if (result_mode == result_prev_mode) {
-        result_draw_list(4, 0);
+        result_draw_list(RESULT_LIST_TIME_ATTACK, 0);
     }
 }
 /* fzgx:end result_draw_tm_rank */
@@ -2554,7 +2555,7 @@ void result_draw_tm_rank(void) {
 /* fzgx:begin result_draw_tm_input */
 void result_draw_tm_input(void) {
     if (result_mode == result_prev_mode) {
-        result_draw_list(5, 0);
+        result_draw_list(RESULT_LIST_TIME_ATTACK_INPUT, 0);
     }
 }
 /* fzgx:end result_draw_tm_input */
@@ -2568,7 +2569,7 @@ void result_draw_vs_rank(void) {
 
     result_list_order = game_race_state.rank_order;
     if (result_mode == result_prev_mode) {
-        result_draw_list(2, 0);
+        result_draw_list(RESULT_LIST_VS_RACE, 0);
     }
     font_reset();
     font_enable_shadow();
@@ -2594,7 +2595,7 @@ void result_draw_vs_rank(void) {
 void result_draw_vs_total(void) {
     result_list_order = game_race_state.standings;
     if (result_mode == result_prev_mode) {
-        result_draw_list(3, 0);
+        result_draw_list(RESULT_LIST_VS_TOTAL, 0);
     }
 }
 /* fzgx:end result_draw_vs_total */
@@ -2605,7 +2606,7 @@ void result_draw_practice(void) {
     if (result_mode != result_prev_mode) {
         return;
     }
-    result_draw_list(7, 0);
+    result_draw_list(RESULT_LIST_PRACTICE, 0);
 }
 /* fzgx:end result_draw_practice */
 

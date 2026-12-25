@@ -1,3 +1,4 @@
+#include "game/game_camera.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
@@ -806,7 +807,7 @@ uintptr_t replay_exit_gap(void) {
         game_finished_port_mask |= 1;
         game_paused = 0;
         game_first_finished_camera_slot = 0;
-        ghost_request_state(4);
+        ghost_request_state(GHOST_FINISH);
         result = (uintptr_t)event_finish_current();
     }
     return result;
@@ -2790,7 +2791,7 @@ void setting_gap(void *context)
     if (--game_gap_countdown_frames == 0) {
         game_next_submode = SMD_GAME_CUSTOMIZE;
         game_replay_release();
-        camera_set_type(0, 0);
+        camera_set_type(CAMERA_TYPE_CARS, 0);
         phys_restart();
         ghost_setup_race(0);
         game_free_faces();
@@ -2856,7 +2857,7 @@ void next_stage_gap(void *context)
     if (--game_gap_countdown_frames == 0) {
         game_next_submode = SMD_GAME_COURSE_INTRO;
         game_replay_release();
-        camera_set_type(0, 0);
+        camera_set_type(CAMERA_TYPE_CARS, 0);
         phys_restart();
         ghost_setup_race(0);
         game_free_faces();
@@ -2917,7 +2918,7 @@ void GameRestart_gap(s32 is_replay)
         game_race_state.flags |= old;
         game_next_submode = SMD_GAME_COURSE_VIEW + skip_course_view;
         game_replay_release();
-        camera_set_type(0, 0);
+        camera_set_type(CAMERA_TYPE_CARS, 0);
         phys_restart();
         ghost_setup_race(is_replay);
         game_free_faces();
@@ -4037,7 +4038,7 @@ void game_update_pause_menu(void)
         game_paused = 0;
         game_race_state.flags |= RACE_FLAG_SHOW_RESULTS;
         game_first_finished_camera_slot = 0;
-        ghost_request_state(4);
+        ghost_request_state(GHOST_FINISH);
         return;
     case RACE_MENU_RESET:
         reset_force();
@@ -4051,7 +4052,7 @@ void game_update_pause_menu(void)
         game_reopen_menu();
         return;
     case RACE_MENU_SAVE_GHOST:
-        ghost_request_state(0xB);
+        ghost_request_state(GHOST_SAVE_START);
         game_reopen_menu();
         return;
     case RACE_MENU_CONTINUE:
@@ -4469,7 +4470,7 @@ void game_init_race_objects(void) {
     event_set("FogOff", (TaskCallback)FogOff, 0, 29);
     camera_set_wide_pers_level(1);
     camera_manager_create(game_main_event_manager, game_draw_event_manager);
-    camera_set_type(3, 0);
+    camera_set_type(CAMERA_TYPE_FIX, 0);
     game_heap_report(__OSCurrHeap);
     background_start();
     if (mode_current == MD_TITLE || (mode_current == MD_GAME && game_race_mode == RACE_MODE_GRAND_PRIX)) {
@@ -4587,7 +4588,7 @@ void game_setup_race_start(void)
             if (mode_current == MD_REPLAY) {
                 game_first_finished_camera_slot = 0;
             }
-            camera_set_type(1, game_first_finished_camera_slot);
+            camera_set_type(CAMERA_TYPE_LIVE, game_first_finished_camera_slot);
         } else {
             game_race_state.flags &= ~(RACE_FLAG_IS_REPLAY | RACE_FLAG_SHOW_RESULTS);
             game_ghost_too_big = 0;
@@ -5026,7 +5027,7 @@ void game_mode_main(void)
         }
         if (game_selected_camera != old) {
             camera_set_forced_view_count(game_selected_camera);
-            camera_set_type(0, 0);
+            camera_set_type(CAMERA_TYPE_CARS, 0);
         }
     }
 #endif
@@ -5385,7 +5386,7 @@ void game_course_intro_init(void) {
     screen_fade_set_alpha(0.0f);
     fade_begin(SCREEN_FADE_IN, 0x1E, game_ui_event_manager);
     game_reset_session();
-    camera_set_type(3, 0);
+    camera_set_type(CAMERA_TYPE_FIX, 0);
     game_wait_for_loads();
     load_free_all_slots();
     load_queue_reset_aram_cursor();
@@ -5478,7 +5479,7 @@ void game_customize_init(void) {
     s16 j;
 
     single = game_race_state.player_count == 1;
-    camera_set_type(3, 0);
+    camera_set_type(CAMERA_TYPE_FIX, 0);
     game_wait_for_loads();
     bitmap_free_all_in_heap(1);
     debug_text_clear();
@@ -5712,7 +5713,7 @@ void game_customize_exit(void) {
         game_race_state.flags = (word & ~0x200) | (old & 0x200);
         game_next_submode = (any != 0) + 39;
     }
-    camera_set_type(0, 0);
+    camera_set_type(CAMERA_TYPE_CARS, 0);
     emb_projection_reset_view_counts();
     if (game_saved_sound_enabled != 0) {
         game_race_state.flags |= RACE_FLAG_SOUND;
@@ -5806,7 +5807,7 @@ void game_course_view_main(void)
         event_set_level_skip_mask(707);
         game_course_view_waiting_for_bgm = 0;
         fade_begin(SCREEN_FADE_IN, 142, game_ui_event_manager);
-        camera_set_type(4, 0);
+        camera_set_type(CAMERA_TYPE_LIVE_4, 0);
         if (long_wait) {
             game_submode_timer = 350;
         } else {
@@ -5849,7 +5850,7 @@ void game_course_view_exit(void)
     debug_text_clear();
     event_set_manager(game_main_event_manager);
     event_set_level_skip_mask(0);
-    camera_set_type(0, 0);
+    camera_set_type(CAMERA_TYPE_CARS, 0);
     game_wait_for_loads();
     if (game_race_state.mode != RACE_MODE_GRAND_PRIX) {
         game_add_car_events();
@@ -6070,7 +6071,7 @@ void game_race_init(void) {
 
     car_clear_all_start_hold();
     game_race_init_cleared = 0;
-    ghost_request_state(1);
+    ghost_request_state(GHOST_START);
     game_race_state.start_time = game_race_state.last_tick_time = OSGetTime();
     game_race_state.paused_ticks = 0;
     game_result_input_delay_frames = 0xff;
@@ -6167,7 +6168,7 @@ void game_race_main(void)
     }
     switch (game_race_state.check_race_end(&game_race_state)) {
     case 1:
-        ghost_request_state(4);
+        ghost_request_state(GHOST_FINISH);
         ghost_set_run_failed(0);
         if (game_update_finish_wait() != 0) {
             game_keep_goal_records();
@@ -6179,7 +6180,7 @@ void game_race_main(void)
         game_race_end_reached = 1;
         break;
     case -1:
-        ghost_request_state(4);
+        ghost_request_state(GHOST_FINISH);
         ghost_set_run_failed(1);
         game_keep_goal_records();
         if (game_race_state.mode == RACE_MODE_STORY) {
@@ -6252,7 +6253,7 @@ void game_race_result_init(void)
 
     event_set_manager(game_main_event_manager);
     car_set_all_cpu_control();
-    camera_set_type(1, game_first_finished_camera_slot);
+    camera_set_type(CAMERA_TYPE_LIVE, game_first_finished_camera_slot);
     sound_stop_race_sounds();
     result_list_reset_scroll();
 #if VERSION != VERSION_JPN
@@ -6435,7 +6436,7 @@ void game_race_result_main(void)
         game_request_exit();
         break;
     case RACE_MENU_SAVE_GHOST:
-        ghost_request_state(0xB);
+        ghost_request_state(GHOST_SAVE_START);
         break;
     }
 }
@@ -6645,7 +6646,7 @@ void game_fail_result_exit(void) {
 
 void game_over_init(void) {
     fade_begin(SCREEN_FADE_IN, 0x1e, game_ui_event_manager);
-    camera_set_type(3, 0);
+    camera_set_type(CAMERA_TYPE_FIX, 0);
     game_result_reset();
 
     game_submode_timer = 0;

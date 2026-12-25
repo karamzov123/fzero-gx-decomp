@@ -1557,12 +1557,12 @@ void sel_disp_car_name_grid(RaceSelect *select, f32 x, f32 y, f32 sx, f32 sy) {
             font_set_pos(x + fx, y + fy);
             cell = &sel_car_map[i][j];
             flags = cell->flags;
-            if (flags & 0x40000000) {
+            if (flags & CELL_LOCKED) {
                 continue;
             }
-            if (flags & 0x80000000) {
+            if (flags & CELL_UNAVAILABLE) {
                 font_printf("%s\n", "???");
-            } else if (flags & 0x20000000) {
+            } else if (flags & CELL_CUSTOM) {
                 font_printf("MemCard%d\n", cell->id - 0x29);
             } else {
                 font_printf("%s\n", (car_get_name(cell->id, (s16)main_language, buf)));
@@ -1583,12 +1583,12 @@ void sel_disp_car_name_grid(RaceSelect *select, f32 x, f32 y, f32 sx, f32 sy) {
         font_set_pos(x + fx, y + fy);
         cell = &sel_car_map[cy][cx];
         flags = cell->flags;
-        if (flags & 0x40000000) {
+        if (flags & CELL_LOCKED) {
             continue;
         }
-        if (flags & 0x80000000) {
+        if (flags & CELL_UNAVAILABLE) {
             font_printf("%s\n", "???");
-        } else if (flags & 0x20000000) {
+        } else if (flags & CELL_CUSTOM) {
             font_printf("MemCard%d\n", cell->id - 0x29);
         } else {
             font_printf("%s\n", (car_get_name(cell->id, (s16)main_language, buf)));
@@ -1736,7 +1736,7 @@ void sel_disp_car_map(void) {
         machine = select->players[port].car;
         sel_find_car_cell(&col, &row, machine, 0);
         table = sel_car_map;
-        flags = (table[row][col].flags & 0x80000000) != 0;
+        flags = (table[row][col].flags & CELL_UNAVAILABLE) != 0;
         sels_disp_bottom_frame_1p(1, 0, 1, 1.0f);
         sel_disp_car_pilot_windows();
         /* unavailable machines have no detail panel */
@@ -2084,7 +2084,7 @@ void sel_disp_car_map_cells(void) {
             if (cell->id == -1) {
                 continue;
             }
-            if (cell->flags & 0x40000000) {
+            if (cell->flags & CELL_LOCKED) {
                 skip = 1;
                 if (show_slot_a == 1 && cell->id >= 41 && cell->id <= 44) {
                     skip = 0;
@@ -2092,7 +2092,7 @@ void sel_disp_car_map_cells(void) {
                 if (show_slot_b == 1 && cell->id >= 45 && cell->id <= 48) {
                     skip = 0;
                 }
-                if (cell->flags & 0x10000000) {
+                if (cell->flags & CELL_PLAYER_MACHINE) {
                     skip = 0;
                 }
                 if (skip == 1) {
@@ -2107,7 +2107,7 @@ void sel_disp_car_map_cells(void) {
             packet.scale_y = 48.0f * (*(f32 (*)[2])&sel_car_map_scale)[1] / bitmap_get_image_height(packet.image);
             packet.z = 1.0f;
             packet.flags = SPRITE_CENTER;
-            if (cell->flags & 0x80000000) {
+            if (cell->flags & CELL_UNAVAILABLE) {
                 font_reset();
                 font_enable_shadow();
                 font_enable_flags(FONT_PROPORTIONAL);
@@ -2121,14 +2121,14 @@ void sel_disp_car_map_cells(void) {
                 font_print((*(char (*)[])"?"));
             }
             id = cell->id;
-            if (id > 40 && !(cell->flags & 0x10000000)) {
+            if (id > 40 && !(cell->flags & CELL_PLAYER_MACHINE)) {
                 MachineRecord *table;
                 if (mode_current_submode == SMD_SEL_CUST_LOAD) {
                     continue;
                 }
                 table = sels_get_machine_records();
                 packet.image = BMP_SEL_MACHINE_STAND_SLOT;
-                if (!((table + id - 41)->flags & 0x80000000)) {
+                if (!((table + id - 41)->flags & MACHINE_IN_USE)) {
                     font_reset();
                     font_enable_flags(FONT_PROPORTIONAL);
                     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
@@ -2139,7 +2139,7 @@ void sel_disp_car_map_cells(void) {
                     font_printf(sel_get_message(23, main_language));
                 }
             }
-            if (cell->flags & 0x10000000) {
+            if (cell->flags & CELL_PLAYER_MACHINE) {
                 packet.scale_x *= 0.5f;
                 packet.scale_y *= 0.5f;
             }
@@ -2201,7 +2201,7 @@ void sel_disp_car_map_cells_ac(void) {
     for (row = 0; row < 2; row++) {
         for (col = 0; col < 19; col++) {
             entry = &sel_car_map[row][col];
-            if (memcard_get_game_card_serial(&cell_serial) == 1 && (entry->flags & 0x20000000) && (entry->flags & 0x40000000) && entry->id != 49) {
+            if (memcard_get_game_card_serial(&cell_serial) == 1 && (entry->flags & CELL_CUSTOM) && (entry->flags & CELL_LOCKED) && entry->id != 49) {
                 font_reset();
                 font_enable_flags(FONT_PROPORTIONAL);
                 font_set_align(TEXT_CENTER | TEXT_MIDDLE);
@@ -2213,7 +2213,7 @@ void sel_disp_car_map_cells_ac(void) {
                 font_set_pos(sel_car_map_offset.x + (sel_car_map_scale.x * (f32)(startX + col * spacing)), trans->y + (scale->y * (f32)(277 + row * 40)));
                 font_set_z(99.0f);
                 font_printf(sel_get_message(23, (s16)main_language));
-            } else if (entry->id == -1 || (entry->flags & 0x40000000)) {
+            } else if (entry->id == -1 || (entry->flags & CELL_LOCKED)) {
                 continue;
             }
             packet = sprite_default_packet;
@@ -2665,10 +2665,10 @@ s32 sel_car_map_view_callback(void *context) {
             if (id == -1) {
                 continue;
             }
-            if ((cell->flags & 0x40000000) && !(cell->flags & 0x10000000)) {
+            if ((cell->flags & CELL_LOCKED) && !(cell->flags & CELL_PLAYER_MACHINE)) {
                 continue;
             }
-            if (cell->flags & 0x80000000) {
+            if (cell->flags & CELL_UNAVAILABLE) {
                 flag = 1;
             }
             tbl = &race_select.screen_states[mode_current_submode - SMD_SEL_MODE];
@@ -2714,7 +2714,7 @@ s32 sel_car_map_view_callback(void *context) {
             mathutil_mtxA_from_mtxB_mult_right(mtx);
             gxutil_load_pos_nrm_mtxA();
 
-            if (cell->flags & 0x20000000) {
+            if (cell->flags & CELL_CUSTOM) {
                 if (mode_current_submode == SMD_SEL_CUST_LOAD) {
                     continue;
                 }
@@ -2732,18 +2732,18 @@ s32 sel_car_map_view_callback(void *context) {
                     idx = id - 54;
                     obj = &game_get_machine_records_ptr()[idx];
                 }
-                if (!(obj->flags & 0x80000000)) {
+                if (!(obj->flags & MACHINE_IN_USE)) {
                     continue;
                 }
                 if (flag == 1) {
                     sels_set_unavailable_mul_color();
                 }
-                if (obj->flags & 0x40000000) {
+                if (obj->flags & MACHINE_FROM_PARTS) {
                     parts_set_color_record(obj);
                     if (id >= 54) {
                         e = sel_player_custom_car_models[idx];
-                        if (e->lods[1] == NULL && (obj->flags & 0x80000000) &&
-                            (obj->flags & 0x40000000)) {
+                        if (e->lods[1] == NULL && (obj->flags & MACHINE_IN_USE) &&
+                            (obj->flags & MACHINE_FROM_PARTS)) {
                             s16 k;
                             for (k = 0; k < 9; k++) {
                                 other = sels_get_machine_records();
@@ -4475,7 +4475,7 @@ void sel_disp_car_view(void) {
     render_view_init(sel_car_views, screen_get_fb_width() >> 1, screen_get_efb_height() >> 1);
     sel_car_views[0].fov_y = 55.0f;
     sel_find_car_cell(&col, &row, race_select.players[param.player].car, 0);
-    param.unavailable[param.player] = !!(sel_car_map[row][col].flags & 0x80000000);
+    param.unavailable[param.player] = !!(sel_car_map[row][col].flags & CELL_UNAVAILABLE);
     render_view_draw_as_sprite(sel_car_views, &desc, (RenderViewCallback)sels_car_view_callback, &param);
 }
 /* fzgx:end sel_disp_car_view */
@@ -4515,7 +4515,7 @@ void sel_disp_car_view_ac(void) {
     render_view_init(sel_car_views, 640, 400);
     sel_car_views[0].fov_y = 30.0f;
     sel_find_car_cell(&a, &b, car, 0);
-    desc.unavailable[desc.player] = (sel_car_map[b][a].flags & 0x80000000) != 0;
+    desc.unavailable[desc.player] = (sel_car_map[b][a].flags & CELL_UNAVAILABLE) != 0;
     render_view_draw_as_sprite(sel_car_views, &init, (RenderViewCallback)sels_car_view_callback, &desc);
 }
 /* fzgx:end sel_disp_car_view_ac */
@@ -4557,7 +4557,7 @@ void sel_disp_pilot_view(void) {
         player = (s16)race_select.port;
         v = sels_get_stock_car(race_select.players[player].car);
         sel_find_car_cell(&col, &row, race_select.players[player].car, 0);
-        if (!(sel_car_map[row][col].flags & 0x80000000)) {
+        if (!(sel_car_map[row][col].flags & CELL_UNAVAILABLE)) {
             /* card icon */
             pkt = sprite_default_packet;
             pkt.image = BMP_SEL1P_WINDOW_MASK;
@@ -4677,7 +4677,7 @@ s32 sel_pilot_view_callback(void *context) {
     if (sel_pilot_view_load_states[*id].load_state == 4) {
         sel_find_car_cell(&col, &row, race_select.players[*id].car, 0);
         n = *id;
-        flag = (sel_car_map[row][col].flags & 0x80000000) ? 1 : 0;
+        flag = (sel_car_map[row][col].flags & CELL_UNAVAILABLE) ? 1 : 0;
         sels_disp_rob(n, pos, intr, sel_pilots, sel_partner_robs[0], flag);
     }
     return 0;
@@ -4755,7 +4755,7 @@ s32 sel_pilot_view_callback_ac(void *context) {
     if (sel_pilot_view_load_states[*id].load_state == 4) {
         sel_find_car_cell(&col, &row, race_select.players[*id].car, 0);
         n = *id;
-        flag = (sel_car_map[row][col].flags & 0x80000000) ? 1 : 0;
+        flag = (sel_car_map[row][col].flags & CELL_UNAVAILABLE) ? 1 : 0;
         sels_disp_rob(n, pos, intr, sel_pilots, sel_partner_robs[0], flag);
     }
     return 0;
@@ -4883,7 +4883,7 @@ void sel_disp_player_window_pilots(void) {
                     v = (game_get_machine_records_ptr() + id - 54)->car;
                 }
                 sel_find_car_cell(&a, &b, id, 0);
-                if (!(sel_car_map[b][a].flags & 0x80000000)) {
+                if (!(sel_car_map[b][a].flags & CELL_UNAVAILABLE)) {
                     pkt = sprite_default_packet;
                     pkt.x = (f32)(s32)(r * 0x96 + 0x17);
                     pkt.y = 397.0f;
@@ -4943,7 +4943,7 @@ s32 sel_player_window_pilot_view_callback(void *context) {
     if (sel_pilot_view_load_states[*id].load_state == 4) {
         sel_find_car_cell(&col, &row, race_select.players[*id].car, 0);
         n = *id;
-        flag = (sel_car_map[row][col].flags & 0x80000000) ? 1 : 0;
+        flag = (sel_car_map[row][col].flags & CELL_UNAVAILABLE) ? 1 : 0;
         sels_disp_rob(n, pos, intr, sel_pilots, sel_partner_robs[0], flag);
     }
     return 0;
@@ -6469,6 +6469,13 @@ void sel_disp_card_all_dialog_panel(const SelDialogPanel *dialog, f32 alpha) {
 }
 /* fzgx:end sel_disp_card_all_dialog_panel */
 
+/* choice_flags: "no" is on the left, "yes" on the right */
+#define CHOICE_RIGHT 0x40000000  /* the choice with the card */
+#define CHOICE_CREATE_CARD 0x80000000  /* else the card is renewed */
+#define CHOICE_SLIDES_AWAY 0x20000000
+#define CHOICE_CREATE_COINS 0x10000000  /* shows the coins to create a card */
+#define CHOICE_RENEW_COINS 0x8000000  /* shows the coins to renew it */
+
 /* fzgx:begin sel_disp_card_all_magcard_choice */
 void sel_disp_card_all_magcard_choice(s32 page, s32 prev_page, s32 slide_timer) {
     s32 x_offset = 0;
@@ -6488,7 +6495,7 @@ void sel_disp_card_all_magcard_choice(s32 page, s32 prev_page, s32 slide_timer) 
         }
     } else if (((u32)(prev_page - 8) <= 3) || ((u32)(prev_page - 0x6c) <= 2) || prev_page == 0x6f) {
         page = prev_page;
-        choice_flags = 0x20000000;
+        choice_flags = CHOICE_SLIDES_AWAY;
         box_alpha = 0.5f + (0.5f * (f32)slide_timer) / 10.0f;
     } else {
         return;
@@ -6496,13 +6503,13 @@ void sel_disp_card_all_magcard_choice(s32 page, s32 prev_page, s32 slide_timer) 
 
     sel_disp_ac_steering_wheel(x_offset, wheel_angle);
     switch (page) {
-    case 8:    choice_flags |= 0xd0000000; break;
-    case 9:    choice_flags |= (0x80000000 | 0x40000000); break;
-    case 10:   choice_flags |= 0x48000000; break;
-    case 11:   choice_flags |= 0x40000000; break;
-    case 0x6c: choice_flags |= 0x90000000; break;
-    case 0x6d: choice_flags |= 0x80000000; break;
-    case 0x6e: choice_flags |= 0x08000000; break;
+    case 8:    choice_flags |= CHOICE_CREATE_CARD | CHOICE_RIGHT | CHOICE_CREATE_COINS; break;
+    case 9:    choice_flags |= CHOICE_CREATE_CARD | CHOICE_RIGHT; break;
+    case 10:   choice_flags |= CHOICE_RIGHT | CHOICE_RENEW_COINS; break;
+    case 11:   choice_flags |= CHOICE_RIGHT; break;
+    case 0x6c: choice_flags |= CHOICE_CREATE_CARD | CHOICE_CREATE_COINS; break;
+    case 0x6d: choice_flags |= CHOICE_CREATE_CARD; break;
+    case 0x6e: choice_flags |= CHOICE_RENEW_COINS; break;
     case 0x6f: break;
     }
     sel_disp_card_all_magcard_choice_boxes(x_offset, choice_flags, box_alpha);
@@ -6545,8 +6552,8 @@ void sel_disp_card_all_magcard_choice_boxes(u32 x_offset, u32 choice_flags, f32 
         packet.scale_x *= 214.0f / bitmap_get_image_width(BMP_WHITE_MASK8X8);
         packet.scale_y *= 230.0f / bitmap_get_image_height(packet.image);
         packet.alpha *= 0.5f;
-        if ((((s32)choice_flags & (1 << 30)) != 0 && side == 1) || (((s32)choice_flags & (1 << 30)) == 0 && side == 0)) {
-            if (((s32)choice_flags & (1 << 29)) != 0) {
+        if ((((s32)choice_flags & (s32)CHOICE_RIGHT) != 0 && side == 1) || (((s32)choice_flags & (s32)CHOICE_RIGHT) == 0 && side == 0)) {
+            if (((s32)choice_flags & (s32)CHOICE_SLIDES_AWAY) != 0) {
                 packet.color.r = 80;
                 packet.color.g = 160;
                 packet.color.b = 160;
@@ -6571,7 +6578,7 @@ void sel_disp_card_all_magcard_choice_boxes(u32 x_offset, u32 choice_flags, f32 
         {
         s32 language_offset_y[6] = {5, 0, 0, 0, 0, 0};
         packet = base;
-        if (((s32)choice_flags & (1 << 31)) != 0) {
+        if (((s32)choice_flags & (s32)CHOICE_CREATE_CARD) != 0) {
             tex = (side == 0) ? BMP_SELAF_S_SINAI : BMP_SELAF_S_SURU;
         } else {
             tex = (side == 0) ? BMP_SELAF_H_SINAI : BMP_SELAF_H_SURU;
@@ -6595,7 +6602,7 @@ void sel_disp_card_all_magcard_choice_boxes(u32 x_offset, u32 choice_flags, f32 
             packet.flags = SPRITE_CENTER;
             SprToBuf(&packet);
         }
-        if (side == 1 && (((s32)choice_flags & (1 << 28)) != 0 || ((s32)choice_flags & (1 << 27)) != 0)) {
+        if (side == 1 && (((s32)choice_flags & (s32)CHOICE_CREATE_COINS) != 0 || ((s32)choice_flags & (s32)CHOICE_RENEW_COINS) != 0)) {
             sprintf(text, "%d", 0);
             font_reset();
             font_set_type(FONT_SELAF_COIN_NUM);
@@ -6623,7 +6630,7 @@ void sel_disp_card_all_magcard_choice_boxes(u32 x_offset, u32 choice_flags, f32 
             font_set_alpha(alpha);
             font_set_vertex_callback(sprite_outline_callback);
             font_set_vertex_callback_param(1.0f);
-            if (((s32)choice_flags & (1 << 28)) != 0) {
+            if (((s32)choice_flags & (s32)CHOICE_CREATE_COINS) != 0) {
                 font_printf_fit_width(180.0f, sel_magcard_texts[11][main_language], 0);
             } else {
                 font_printf_fit_width(180.0f, sel_magcard_texts[12][main_language], 0);
@@ -7062,7 +7069,7 @@ void sel_disp_car_cardt(s32 value) {
     packet = sprite_default_packet;
     if ((u16)(value - 0x2d) <= 2 || (s16)value == 0x30) {
         table = sels_get_machine_records();
-        if (table[(s16)value - 0x29].flags & 0x40000000) {
+        if (table[(s16)value - 0x29].flags & MACHINE_FROM_PARTS) {
             packet.image = BMP_CARDT_CUSTOM;
         } else {
             packet.image = images[table[(s16)value - 0x29].car];
@@ -7195,11 +7202,11 @@ void SelRecordDisp(void *context) {
 
     if (globals->screen_states->show_password) {
         sprite_set_wide_anchor(0x140);
-        result_draw_title(4, sel_record_course_id);
+        result_draw_title(RESULT_LIST_TIME_ATTACK, sel_record_course_id);
         sel_disp_record_password();
         sprite_clear_wide_anchor();
     } else {
-        result_draw_list(6, &sel_record_course_id);
+        result_draw_list(RESULT_LIST_RECORDS, &sel_record_course_id);
         record_draw();
     }
 }

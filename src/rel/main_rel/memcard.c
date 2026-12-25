@@ -6087,7 +6087,7 @@ void memcard_update_list_and_load_mode(CardTask *ctx) {
                 w = ctx->work;
                 r = (u32)memcard_calc_crc16(&w->buffer->type, w->size - 2);
                 if (ctx->work->buffer->checksum != r ||
-                    (ctx->work->buffer->type == 5 &&
+                    (ctx->work->buffer->type == MEMCARD_FILE_REPLAY &&
                      ctx->work->buffer->version != memcard_file_types[5].version)) {
                     ctx->submode_request = MEMCARD_SM_GET_LIST_MIDDLE;
 rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
@@ -6184,7 +6184,7 @@ rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
                 ctx->submode_request = MEMCARD_SM_GET_LIST_MIDDLE;
                 dc = (MemcardGhostFile *)ctx->work->fileBuffer;
                 if (mode_current == MD_GAME) {
-                    if (rec->type == 2) {
+                    if (rec->type == MEMCARD_FILE_GHOST) {
                         hdr10.car = dc->ghost.car;
                         hdr10.course = dc->ghost.course;
                         hdr10.time_min = dc->ghost.total_time.min;
@@ -6204,7 +6204,7 @@ rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
                         }
                         rec->info = alloc_zeroed_from_heap(__OSCurrHeap, 0x0a, "memcard.c", MC_LINE(0x19b1));
                         mem_util_copy(rec->info, &hdr10, 0x0a);
-                    } else if (rec->type == 5) {
+                    } else if (rec->type == MEMCARD_FILE_REPLAY) {
                         if (rec->info != 0) {
                             replay_unpack_header(&dc->ghost.car, &out.course_id, out.cars, &out.human_count, &out.race_mode,
                                        &out.class_id, &out.racer_count, out.has_records, out.parts[0]);
@@ -8974,7 +8974,7 @@ void memcard_sort_files_by_type(MemcardFileMenu *unused) {
         /* type 2 files to the front */
         for (i = 0; i < count - 1; i++) {
             for (j = i + 1; j < count; j++) {
-                if (files[i].type != 2 && files[j].type == 2) {
+                if (files[i].type != MEMCARD_FILE_GHOST && files[j].type == MEMCARD_FILE_GHOST) {
                     file1 = files[i];
                     files[i] = files[j];
                     files[j] = file1;
@@ -8988,13 +8988,13 @@ void memcard_sort_files_by_type(MemcardFileMenu *unused) {
         /* type 4 files right after them */
         start = 0;
         for (i = 0; i < 127; i++) {
-            if (files[i].type == 2) {
+            if (files[i].type == MEMCARD_FILE_GHOST) {
                 start++;
             }
         }
         for (i = start; i < count - 1; i++) {
             for (j = i + 1; j < count; j++) {
-                if (files[i].type != 4 && files[j].type == 4) {
+                if (files[i].type != MEMCARD_FILE_EMBLEM && files[j].type == MEMCARD_FILE_EMBLEM) {
                     file2 = files[i];
                     files[i] = files[j];
                     files[j] = file2;
@@ -9008,7 +9008,7 @@ void memcard_sort_files_by_type(MemcardFileMenu *unused) {
         /* each group by time */
         start = 0;
         for (i = 0; i < 127; i++) {
-            if (files[i].type == 2) {
+            if (files[i].type == MEMCARD_FILE_GHOST) {
                 start++;
             }
         }
@@ -9027,7 +9027,7 @@ void memcard_sort_files_by_type(MemcardFileMenu *unused) {
 
         n = 0;
         for (i = 0; i < 127; i++) {
-            if (files[i].type == 4) {
+            if (files[i].type == MEMCARD_FILE_EMBLEM) {
                 n++;
             }
         }
@@ -9047,7 +9047,7 @@ void memcard_sort_files_by_type(MemcardFileMenu *unused) {
 
         n = 0;
         for (i = 0; i < 127; i++) {
-            if (files[i].type == 5) {
+            if (files[i].type == MEMCARD_FILE_REPLAY) {
                 n++;
             }
         }
@@ -9607,7 +9607,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
 #endif
         OSTicksToCalendarTime(OS_TIMER_CLOCK * (OSTime)file->time, &date);
         font_set_pos(86.0f, i * 19 + 120);
-        if (file->type == 2) {
+        if (file->type == MEMCARD_FILE_GHOST) {
             font_set_scale(0.7f, 0.7f);
             font_set_color((GXColor){0xFF, 0xFF, 0xA0, 0xFF});
             font_printf_fit_width(VERSION_SELECT(55.0f, 115.0f, 55.0f), MSG(VERSION_SELECT(MEMCARD_CAPTION_GHOST, MEMCARD_CAPTION_GHOST_DATA, MEMCARD_CAPTION_GHOST)));
@@ -9628,7 +9628,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                 memcard_draw_course_name(ghost_b->course, VERSION_SELECT(0x152, 360, 0x152), (i * 19 + 120) + 3, 0.8f, 0.08f);
                 memcard_draw_list_car_name(VERSION_SELECT(0xD5, 243, 0xD5), (i * 19 + 120) + 9, 0.55f, ghost_b->car, ghost_b->has_parts, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.060000002f);
             }
-        } else if (file->type == 4) {
+        } else if (file->type == MEMCARD_FILE_EMBLEM) {
             font_set_color((GXColor){0xA0, 0xA0, 0xFF, 0xFF});
             font_set_scale(0.7f, 0.7f);
             font_printf_fit_width(VERSION_SELECT(55.0f, 115.0f, 55.0f), MSG(VERSION_SELECT(MEMCARD_CAPTION_EMBLEM, MEMCARD_CAPTION_EMBLEM_DATA, MEMCARD_CAPTION_EMBLEM)));
@@ -9641,7 +9641,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                 packet.scale_y = 0.3f;
                 sprite_add_pixels(&packet, 5, 0x40, 0x40, file->info);
             }
-        } else if (file->type == 5) {
+        } else if (file->type == MEMCARD_FILE_REPLAY) {
             font_set_scale(0.7f, 0.7f);
             font_set_color((GXColor){0xFF, 0xA0, 0xA0, 0xFF});
             font_printf_fit_width(VERSION_SELECT(55.0f, 115.0f, 55.0f), MSG(VERSION_SELECT(MEMCARD_CAPTION_REPLAY, MEMCARD_CAPTION_REPLAY_DATA, MEMCARD_CAPTION_REPLAY)));
@@ -9910,7 +9910,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
         font_set_scale(0.75f, 0.75f);
         font_set_align(TEXT_LEFT);
         font_set_pos(VERSION_SELECT(64.0f, 54.0f, 64.0f), 340.0f);
-        if (memcard_files[menu->card][menu->cursor].type == 2) {
+        if (memcard_files[menu->card][menu->cursor].type == MEMCARD_FILE_GHOST) {
             if (mode_current == MD_GAME) {
                 ghost_a = memcard_files[menu->card][menu->cursor].info;
                 ghost_b = NULL;
@@ -9949,7 +9949,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                     sels_disp_car_name_z(0x214, 0x160, SPRITE_CENTER, ghost_b->car, 0.65f, 0.65f, main_language, 0, 0, 0.060000002f);
                 }
             }
-        } else if (memcard_files[menu->card][menu->cursor].type == 4) {
+        } else if (memcard_files[menu->card][menu->cursor].type == MEMCARD_FILE_EMBLEM) {
             if (memcard_files[menu->card][menu->cursor].info != NULL) {
                 packet = sprite_default_packet;
                 packet.x = 308.0f;
@@ -9964,7 +9964,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                 font_printf(MSG(MEMCARD_CAPTION_EMBLEM));
 #endif
             }
-        } else if (memcard_files[menu->card][menu->cursor].type == 5) {
+        } else if (memcard_files[menu->card][menu->cursor].type == MEMCARD_FILE_REPLAY) {
 #if VERSION == VERSION_PAL
             font_printf_fit_width(100.0f, MSG(MEMCARD_CAPTION_REPLAY_DATA));
 #else
@@ -10668,16 +10668,16 @@ void memcard_start_file_action(MemcardFileMenu *obj) {
     }
 
     switch (obj->action) {
-    case 1:
+    case MEMCARD_ACTION_SAVE:
         memcard_start_file_save(obj, first, second);
         break;
-    case 2:
+    case MEMCARD_ACTION_LOAD:
         memcard_load_selected_file(obj, first, second);
         break;
-    case 4:
+    case MEMCARD_ACTION_COPY:
         memcard_start_file_copy(obj, first, second);
         break;
-    case 8:
+    case MEMCARD_ACTION_DELETE:
         memcard_start_file_delete(obj, first, second);
         break;
     }
@@ -10708,7 +10708,7 @@ void memcard_start_file_save(MemcardFileMenu *menu, McFile *first, McFile *secon
     OSTicksToCalendarTime(OSGetTime(), (void *)&ct);
 
     switch (menu->file_type) {
-    case 2:
+    case MEMCARD_FILE_GHOST:
         sprintf(date, "%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
         if (menu->count[menu->mark_card] - 1 != menu->mark_index) {
             strcpy(name, memcard_files[menu->mark_card][menu->mark_index].name);
@@ -10722,7 +10722,7 @@ void memcard_start_file_save(MemcardFileMenu *menu, McFile *first, McFile *secon
             load_close(&file);
         }}
         break;
-    case 4:
+    case MEMCARD_FILE_EMBLEM:
         sprintf(date, "%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
         size2 = menu->size;
         if (menu->count[menu->mark_card] - 1 != menu->mark_index) {
@@ -10740,7 +10740,7 @@ void memcard_start_file_save(MemcardFileMenu *menu, McFile *first, McFile *secon
         mem_util_copy(buf + 0x1860, icon, 0x800);
         alloc_free_to_heap(__OSCurrHeap, icon, "memcard.c", MC_LINE(0x31A3));
         break;
-    case 5:
+    case MEMCARD_FILE_REPLAY:
         sprintf(date, "%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
         sprintf(name, "%08X", menu->size);
         if (small) {
@@ -10778,11 +10778,11 @@ void memcard_load_selected_file(MemcardFileMenu *menu, void *unused1, void *unus
     McFile *entry;
 
     entry = &memcard_files[menu->mark_card][menu->mark_index];
-    if (entry->type == 2) {
+    if (entry->type == MEMCARD_FILE_GHOST) {
         menu->size = 0x3ea8;
-    } else if (entry->type == 4) {
+    } else if (entry->type == MEMCARD_FILE_EMBLEM) {
         menu->size = memcard_parse_hex((u8 *)entry->name, 5);
-    } else if (entry->type == 5) {
+    } else if (entry->type == MEMCARD_FILE_REPLAY) {
         menu->size = memcard_parse_hex((u8 *)entry->name, 8);
     }
 
@@ -10815,7 +10815,7 @@ void memcard_start_file_copy(MemcardFileMenu *menu, McFile *first, McFile *secon
     memcard_menu_buffer = buf = (alloc_zeroed_from_heap(__OSCurrHeap, size, "memcard.c", MC_LINE(0x320C)));
     OSTicksToCalendarTime(OSGetTime(), (void *)&ct);
 
-    if (second->type == 2) {
+    if (second->type == MEMCARD_FILE_GHOST) {
         sprintf(date, "%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
         sprintf(name, "%08x%08x", (u32)(OSGetTime() >> 32), (u32)OSGetTime());
         size = 0x3EA8;
@@ -10823,7 +10823,7 @@ void memcard_start_file_copy(MemcardFileMenu *menu, McFile *first, McFile *secon
             load_read(&file, buf + 0x60, 0x2000, 0);
             load_close(&file);
         }
-    } else if (second->type == 4) {
+    } else if (second->type == MEMCARD_FILE_EMBLEM) {
         sprintf(date, "%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
         size = 0;
         for (i = 0; i < 5; i++) {
@@ -10954,15 +10954,15 @@ void memcard_finish_file_action(MemcardFileMenu *state) {
     }
 
     switch (state->action) {
-    case 1:
+    case MEMCARD_ACTION_SAVE:
         memcard_finish_file_save(state, dst, src);
         break;
-    case 2:
+    case MEMCARD_ACTION_LOAD:
         break;
-    case 4:
+    case MEMCARD_ACTION_COPY:
         memcard_add_copied_file(state, dst, src);
         break;
-    case 8:
+    case MEMCARD_ACTION_DELETE:
         memcard_remove_file_entry((uintptr_t)state, dst, src);
         break;
     }
@@ -10991,11 +10991,11 @@ void memcard_add_copied_file(MemcardFileMenu *menu, McFile *file, McFile *src) {
     file->time = memcard_saved_file_time;
     strncpy(file->name, memcard_saved_file_name, 0x20);
 
-    if (file->type == 2) {
+    if (file->type == MEMCARD_FILE_GHOST) {
         val = 0x3EA8;
     } else if (4 == file->type) {
         val = memcard_parse_hex((u8 *)file->name, 5);
-    } else if (file->type == 5) {
+    } else if (file->type == MEMCARD_FILE_REPLAY) {
         val = memcard_parse_hex((u8 *)file->name, 8);
     }
 

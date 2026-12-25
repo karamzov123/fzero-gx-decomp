@@ -878,7 +878,7 @@ void live_camera_change_car(LiveCamera *camera) {
         if (start_index == camera->car_index) {
             camera_set_forced_view_count(1);
             camera_set_first_view_car(camera->car_index);
-            camera_set_type(0, 0);
+            camera_set_type(CAMERA_TYPE_CARS, 0);
             camera_set_first_view_car(camera->car_index);
             camera_set_forced_view_count(0);
             return;
@@ -936,13 +936,13 @@ void live_camera_change_mode(LiveCamera *state) {
 
     switch (state->type_select) {
     case 1:
-        camera_set_type(0, state->car_index);
+        camera_set_type(CAMERA_TYPE_CARS, state->car_index);
         break;
     case 2:
-        camera_set_type(1, state->car_index);
+        camera_set_type(CAMERA_TYPE_LIVE, state->car_index);
         state->type_select = 0;
     default:
-        camera_set_type(1, state->car_index);
+        camera_set_type(CAMERA_TYPE_LIVE, state->car_index);
     case 0:
         break;
     }
@@ -1805,7 +1805,7 @@ void live_camera_pick_next_shot(LiveCamera *camera) {
                 if (first_car == camera->car_index) {
                     camera_set_forced_view_count(1);
                     camera_set_first_view_car(camera->car_index);
-                    camera_set_type(0, 0);
+                    camera_set_type(CAMERA_TYPE_CARS, 0);
                     camera_set_first_view_car(camera->car_index);
                     camera_set_forced_view_count(0);
                     return;
