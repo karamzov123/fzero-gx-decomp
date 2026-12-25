@@ -1,3 +1,6 @@
+#include "game/result_mode.h"
+#include "game/rumble.h"
+#include "game/load_command.h"
 #include "game/game_camera.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
@@ -1167,7 +1170,7 @@ void disp_fail_record(void *context) {
             game_fail_message_timer--;
         }
     } else if (game_submode >= SMD_GAME_RACE_RESULT) {
-        if (result_mode == 10) {
+        if (result_mode == RESULT_MODE_NONE) {
             if (game_fail_message_timer == 0) {
                 message += 3;
             }
@@ -3626,7 +3629,7 @@ void game_update_racer(CarBody *racer) {
             if (player != -1) {
                 u8 mask = 1 << player;
                 if (!(game_finished_port_mask & mask)) {
-                    RumbleSetUnlessRetired(player, (void *)5, 0);
+                    RumbleSetUnlessRetired(player, (void *)RUMBLE_STOP_HARD, 0);
                 }
                 game_finished_port_mask |= mask;
                 game_race_state.port_laps[player] = game_race_state.lap_count;
@@ -4204,14 +4207,14 @@ void game_preload_car_archives(void) {
     game_pick_rival_cars(game_preload_car_ids, 1, 30, 1);
     car_preload_crash_models();
     archive_change_dir("vehicle/");
-    load_queue_file("carcmntex.tpl", 1);
+    load_queue_file("carcmntex.tpl", LOAD_CMD_FILE);
     for (i = 0; i < 30; i++) {
         if (i == 0) {
             sprintf(path, "%s_p.arc.lz", car_get_file_name(game_preload_car_ids[i], name, 0));
         } else {
             sprintf(path, "%s_e.arc.lz", car_get_file_name(game_preload_car_ids[i], name, 0));
         }
-        load_queue_file(path, 1);
+        load_queue_file(path, LOAD_CMD_FILE);
     }
     archive_change_dir("..");
 }
@@ -4535,7 +4538,7 @@ void game_reset_race(void) {
     game_race_state.course_map_mark_mask = 0;
     game_race_state.flags &= ~(RACE_FLAG_PAUSED | RACE_FLAG_SUSPENDED | RACE_FLAG_NO_PROGRESS | RACE_FLAG_STOP_CARS | RACE_FLAG_COUNTDOWN | RACE_FLAG_SLOW_DOWN);
     game_result_reset();
-    result_mode = 0;
+    result_mode = RESULT_MODE_TIME;
     if (!(game_race_state.flags & RACE_FLAG_IS_REPLAY)) {
         game_init_race_standings();
     }
@@ -6303,7 +6306,7 @@ void game_race_result_init(void)
         if (game_is_hosted != 0) {
             game_request_exit();
         } else {
-            result_mode = 8;
+            result_mode = RESULT_MODE_TO_MENU;
             game_menu_cursor = -1;
             game_race_state.race_update_paused = 0;
             game_init_menu_widget(&game_confirm_widget);
@@ -6315,14 +6318,14 @@ void game_race_result_init(void)
             game_award_vs_points();
         case RACE_MODE_NO_RECORD:
             if (game_race_state.racer_count <= 4) {
-                result_mode = 3;
+                result_mode = RESULT_MODE_VS_RANK;
             }
             break;
         case RACE_MODE_TIME_ATTACK:
             game_update_course_records(0);
             break;
         case RACE_MODE_STORY:
-            result_mode = 9;
+            result_mode = RESULT_MODE_MISSION;
             break;
         case RACE_MODE_GRAND_PRIX:
             class_id = game_get_class();
@@ -7264,7 +7267,7 @@ void game_preload_racer_car_archives(void) {
     char file_name[0x20];
 
     archive_change_dir("vehicle/");
-    load_queue_file("carcmntex.tpl", 1);
+    load_queue_file("carcmntex.tpl", LOAD_CMD_FILE);
 
     for (i = 0; i < game_race_state.racer_count; i++) {
         flags = game_car_entries[i].flags;
@@ -7279,7 +7282,7 @@ void game_preload_racer_car_archives(void) {
             sprintf(buffer, "%s_e.arc.lz", car_get_file_name(game_car_entries[i].car, file_name, mode));
         }
 
-        load_queue_file(buffer, 1);
+        load_queue_file(buffer, LOAD_CMD_FILE);
     }
 
     archive_change_dir("..");
@@ -7321,11 +7324,11 @@ void game_preload_customize_files(void)
     for (i = 0; i < game_race_state.player_count; i++) {
         car = game_racer_cars[i];
         if (car <= 40) {
-            load_queue_file(sels_get_rob_arc_path(car, lod_mask), 1);
+            load_queue_file(sels_get_rob_arc_path(car, lod_mask), LOAD_CMD_FILE);
             av_file_change_dir("vehicle/");
             av_file_change_dir(car_get_file_name(car, path, 0));
             for (j = lod; j <= lod + 3; j++) {
-                load_queue_file(car_get_tex_file_name(car, name, j, 0), 1);
+                load_queue_file(car_get_tex_file_name(car, name, j, 0), LOAD_CMD_FILE);
             }
             av_file_change_dir("../../");
         }

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
+#include "game/load_command.h"
 #include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
@@ -4356,10 +4357,10 @@ static inline void profile_preload_robs(s16 index) {
         load_cancel(profile_state.load_call_index);
     }
     profile_state.rob_load_state = 0;
-    profile_state.pilot.load_index = load_queue_file(profile_state.pilot.arc_path = sels_get_rob_arc_path(sels_get_car_chara_id(index), profile_state.rob_lod_mask), 1);
+    profile_state.pilot.load_index = load_queue_file(profile_state.pilot.arc_path = sels_get_rob_arc_path(sels_get_car_chara_id(index), profile_state.rob_lod_mask), LOAD_CMD_FILE);
     for (j = 0; j < count; j++) {
         profile_state.partners[j].arc_path = sels_get_rob_arc_path(sels_get_partner_chara_id(index, j), profile_state.rob_lod_mask);
-        profile_state.partners[j].load_index = load_queue_file(profile_state.partners[j].arc_path, 1);
+        profile_state.partners[j].load_index = load_queue_file(profile_state.partners[j].arc_path, LOAD_CMD_FILE);
     }
     profile_state.rob_load_state = 1;
     profile_state.load_call_index = load_queue_call(profile_state.rob_preload_callback, profile_state.rob_preload_callback_arg);

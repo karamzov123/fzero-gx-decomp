@@ -1,3 +1,4 @@
+#include "game/load_command.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/image_id.h"
 #include "dol/arc.h"
@@ -25,6 +26,14 @@
 #include "dolphin/ar.h"
 #include "minmax.h"
 #include "rel/main_rel/_prolog_api.h"
+
+/* load_stream_kind */
+#define STREAM_FILE 0
+#define STREAM_FILE_LOCKED 1
+#define STREAM_ARCHIVE 2
+#define STREAM_ARCHIVE_LOCKED 3
+#define STREAM_ARCHIVE_NAMED 4
+#define STREAM_ARCHIVE_NAMED_LOCKED 5
 
 
 /* bitmap sets: per set, ten (bitmap, heap_id) pairs ended by -1 */
@@ -103,7 +112,7 @@ void load_init(void) {
         slot->flags = 0;
     }
     for (i = 0; i < 0x200; i++) {
-        load_commands[i].type = 0;
+        load_commands[i].type = LOAD_CMD_NONE;
     }
     load_set_aram_range(0x704000, 0xF23FFF);
     load_aram_cursor = load_aram_start;
@@ -114,7 +123,7 @@ void load_init(void) {
     for (i = 0; i < 16; i++) {
         load_async_busy[i] = 0;
     }
-    load_stream_kind = 0;
+    load_stream_kind = STREAM_FILE;
     load_lock_new_slots = 0;
     load_stream_buffer = (u8 *)main_load_stream_buffer[0];
     load_stream_buffer_size = 0x1E000;
@@ -137,11 +146,11 @@ void load_update(void) {
     }
     cmd = &load_commands[load_queue_read_index];
     switch (cmd->type) {
-    case 14:
-        cmd->type = 0;
+    case LOAD_CMD_CANCELED:
+        cmd->type = LOAD_CMD_NONE;
         load_queue_read_index = load_next_command_index(load_queue_read_index);
         break;
-    case 12:
+    case LOAD_CMD_SET_BUFFER:
         if (load_stream_read_state > 0) {
             break;
         }
@@ -149,14 +158,14 @@ void load_update(void) {
         load_stream_buffer_size = (u32)cmd->second_arg;
         load_queue_read_index = load_next_command_index(load_queue_read_index);
         break;
-    case 11:
+    case LOAD_CMD_SET_ARAM_CURSOR:
         if (load_stream_read_state > 0) {
             break;
         }
         load_aram_cursor = (u32)cmd->first_arg;
         load_queue_read_index = load_next_command_index(load_queue_read_index);
         break;
-    case 13:
+    case LOAD_CMD_CALL:
         if (load_stream_read_state > 0) {
             break;
         }
@@ -164,12 +173,12 @@ void load_update(void) {
         load_queue_read_index = load_next_command_index(load_queue_read_index);
         break;
     /* commands 1-6 open a buffer; they share the loader below and differ only in kind */
-    case 1: load_stream_kind = 0; goto start;
-    case 2: load_stream_kind = 1; goto start; /* same loader, next kind */
-    case 3: load_stream_kind = 2; goto start; /* same loader, next kind */
-    case 4: load_stream_kind = 3; goto start; /* same loader, next kind */
-    case 5: load_stream_kind = 4; goto start; /* same loader, next kind */
-    case 6: load_stream_kind = 5;
+    case LOAD_CMD_FILE: load_stream_kind = STREAM_FILE; goto start;
+    case LOAD_CMD_FILE_LOCKED: load_stream_kind = STREAM_FILE_LOCKED; goto start; /* same loader, next kind */
+    case LOAD_CMD_ARCHIVE: load_stream_kind = STREAM_ARCHIVE; goto start; /* same loader, next kind */
+    case LOAD_CMD_ARCHIVE_LOCKED: load_stream_kind = STREAM_ARCHIVE_LOCKED; goto start; /* same loader, next kind */
+    case LOAD_CMD_ARCHIVE_NAMED: load_stream_kind = STREAM_ARCHIVE_NAMED; goto start; /* same loader, next kind */
+    case LOAD_CMD_ARCHIVE_NAMED_LOCKED: load_stream_kind = STREAM_ARCHIVE_NAMED_LOCKED;
     start:
         if (load_stream_read_state > 0) {
             break;
@@ -198,18 +207,18 @@ void load_update(void) {
                          load_stream_clear_read_state, 0)) {
             OSPanic("load.c", 0x150, "cannot read file\n");
         }
-        cmd->type = 7;
+        cmd->type = LOAD_CMD_READ_FIRST;
         break;
-    case 7:
+    case LOAD_CMD_READ_FIRST:
         if (load_stream_read_state < 0) {
-            cmd->type = 14;
+            cmd->type = LOAD_CMD_CANCELED;
             load_stream_read_state = 0;
             break;
         }
         if (load_stream_read_state != 0) {
             break;
         }
-    case 8:
+    case LOAD_CMD_TRANSFER:
     transfer:
         buffer = load_stream_buffer + ((load_stream_buffer_size >> 1) & ~31) * (load_stream_work.index & 1);
         dest = (LoadSlot *)(uintptr_t)(load_stream_work.slot->addr + load_stream_work.index * ((load_stream_buffer_size >> 1) & ~31));
@@ -218,7 +227,7 @@ void load_update(void) {
         load_stream_work.index++;
         load_stream_work.remaining -= load_stream_work.chunk;
         if (load_stream_work.remaining == 0) {
-            cmd->type = 10;
+            cmd->type = LOAD_CMD_FINISH;
             break;
         }
         load_stream_work.chunk = MIN(load_stream_work.remaining, (load_stream_buffer_size >> 1) & ~31);
@@ -228,13 +237,13 @@ void load_update(void) {
                          load_stream_read_done, load_stream_clear_read_state, 0)) {
             OSPanic("load.c", 0x195, "cannot read file\n");
         }
-        cmd->type = 9;
-    case 9:
+        cmd->type = LOAD_CMD_READ_NEXT;
+    case LOAD_CMD_READ_NEXT:
         if (load_stream_aram_busy != 0) {
             break;
         }
         if (load_stream_read_state < 0) {
-            cmd->type = 14;
+            cmd->type = LOAD_CMD_CANCELED;
             load_stream_read_state = 0;
             break;
         }
@@ -243,35 +252,35 @@ void load_update(void) {
         }
         /* both transfers are done: start the next chunk */
         goto transfer;
-    case 10:
+    case LOAD_CMD_FINISH:
         if (load_stream_aram_busy != 0) {
             break;
         }
         switch (load_stream_kind) {
-        case 0:
+        case STREAM_FILE:
             load_stream_work.slot->flags = LOAD_SLOT_FILE;
             break;
-        case 1:
+        case STREAM_FILE_LOCKED:
             load_stream_work.slot->flags = LOAD_SLOT_LOCKED | LOAD_SLOT_FILE;
             break;
-        case 2:
-        case 4:
-            if (!load_extend_archive(load_stream_work.slot, 0, load_stream_kind == 4)) {
+        case STREAM_ARCHIVE:
+        case STREAM_ARCHIVE_NAMED:
+            if (!load_extend_archive(load_stream_work.slot, 0, load_stream_kind == STREAM_ARCHIVE_NAMED)) {
                 OSPanic("load.c", 0x1C7, "ARAM archive extend error");
             }
-            load_stream_work.slot->flags = (load_stream_kind == 4) ? 0 : LOAD_SLOT_ARCHIVE;
+            load_stream_work.slot->flags = (load_stream_kind == STREAM_ARCHIVE_NAMED) ? 0 : LOAD_SLOT_ARCHIVE;
             break;
-        case 3:
-        case 5:
-            if (!load_extend_archive(load_stream_work.slot, 1, load_stream_kind == 5)) {
+        case STREAM_ARCHIVE_LOCKED:
+        case STREAM_ARCHIVE_NAMED_LOCKED:
+            if (!load_extend_archive(load_stream_work.slot, 1, load_stream_kind == STREAM_ARCHIVE_NAMED_LOCKED)) {
                 OSPanic("load.c", 0x1D1, "ARAM archive extend error");
             }
-            load_stream_work.slot->flags = (load_stream_kind == 5) ? 0 : LOAD_SLOT_LOCKED | LOAD_SLOT_ARCHIVE;
+            load_stream_work.slot->flags = (load_stream_kind == STREAM_ARCHIVE_NAMED_LOCKED) ? 0 : LOAD_SLOT_LOCKED | LOAD_SLOT_ARCHIVE;
             break;
         }
         av_file_close(&load_stream_work.file);
         load_stream_work.flags &= ~1;
-        load_stream_kind = 0;
+        load_stream_kind = STREAM_FILE;
         load_queue_read_index = load_next_command_index(load_queue_read_index);
         break;
     }
@@ -696,9 +705,9 @@ s32 load_queue_file(const char *path, s32 kind) {
 
     if (load_lock_new_slots != 0) {
         switch (kind) {
-        case 3:
-        case 1:
-        case 5:
+        case LOAD_CMD_ARCHIVE:
+        case LOAD_CMD_FILE:
+        case LOAD_CMD_ARCHIVE_NAMED:
             kind++;
             break;
         }
@@ -762,17 +771,17 @@ s32 load_cancel(u32 index) {
     cmd += index;
     type = cmd->type;
     switch (type) {
-    case 1:
-    case 2:
-    case 0xB:
-    case 0xD:
-        cmd->type = 0xE;
+    case LOAD_CMD_FILE:
+    case LOAD_CMD_FILE_LOCKED:
+    case LOAD_CMD_SET_ARAM_CURSOR:
+    case LOAD_CMD_CALL:
+        cmd->type = LOAD_CMD_CANCELED;
         cmd->first_arg = -1;
         break;
-    case 7:
-    case 8:
-    case 9:
-    case 0xA:
+    case LOAD_CMD_READ_FIRST:
+    case LOAD_CMD_TRANSFER:
+    case LOAD_CMD_READ_NEXT:
+    case LOAD_CMD_FINISH:
         slot = load_slots;
         if (load_stream_work.file.kind == 0) {
             DVDCancelAsync(&load_stream_work.file.info.cb, NULL);
@@ -835,7 +844,7 @@ u32 load_queue_set_aram_cursor(u32 value) {
     cmd = load_commands;
     cmd += load_queue_write_index;
     load_queue_write_index = next;
-    cmd->type = 0xb;
+    cmd->type = LOAD_CMD_SET_ARAM_CURSOR;
     cmd->first_arg = address;
     return current;
 }
@@ -858,7 +867,7 @@ u32 load_queue_call(void *callback, volatile void *callback_arg) { /* fzgx-allow
     }
     cmd = load_commands + index;
     load_queue_write_index = next;
-    cmd->type = 13;
+    cmd->type = LOAD_CMD_CALL;
     cmd->first_arg = (uintptr_t)callback;
     cmd->second_arg = (uintptr_t)callback_arg;
     return current;
@@ -881,7 +890,7 @@ u32 load_queue_set_stream_buffer(uintptr_t buffer, s32 size) {
     }
     cmd = load_commands + index;
     load_queue_write_index = next;
-    cmd->type = 12;
+    cmd->type = LOAD_CMD_SET_BUFFER;
     cmd->first_arg = buffer;
     cmd->second_arg = size;
     return current;
@@ -904,7 +913,7 @@ s32 load_queue_reset_stream_buffer(void) {
     }
     cmd = load_commands + current;
     load_queue_write_index = next;
-    cmd->type = 0xc;
+    cmd->type = LOAD_CMD_SET_BUFFER;
     cmd->first_arg = value;
     cmd->second_arg = 0x20000 - 0x2000;
     return current;

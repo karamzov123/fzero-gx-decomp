@@ -10,6 +10,38 @@
 #include "layout_check.h"
 #include "version.h"
 
+/* SndSlot.flags */
+#define SND_SLOT_OWN_LEVEL 0x1  /* the bank volume, sequence fades and the stop command do not change it */
+#define SND_SLOT_COMMON_PROGRAM 0x2  /* plays from the common list of the bank */
+#define SND_SLOT_IN_USE 0x80
+
+/* SndVoice.type */
+#define SND_VOICE_NOTE 1
+#define SND_VOICE_NOTE_OWN_LEVEL 2  /* of a slot with SND_SLOT_OWN_LEVEL */
+#define SND_VOICE_TRACK 3
+#define SND_VOICE_UNUSED_KIND 4  /* nothing sets it */
+#define SND_VOICE_FREE 0xFF
+
+/* SndVoice.flags */
+#define SND_VOICE_SUSTAINED 0x1  /* the pedal holds it */
+#define SND_VOICE_RELEASE_WAITS 0x2  /* released when the pedal goes up */
+#define SND_VOICE_IGNORES_KEY_OFF 0x8
+#define SND_VOICE_HAS_OWN_LEVEL 0x40  /* nothing reads it */
+#define SND_VOICE_IN_USE 0x80  /* nothing reads it */
+
+/* SndSeq.flags */
+#define SND_SEQ_PAUSED 0x1
+#define SND_SEQ_FADES 0x2  /* volStep is added to the volume */
+#define SND_SEQ_FADES_OUT 0x4
+#define SND_SEQ_FADES_IN 0x8  /* it starts with the first notes */
+#define SND_SEQ_SETS_VOLUME 0x10  /* the full volume is sent with the first notes */
+#define SND_SEQ_ACTIVE 0x80
+
+/* SndSeq.headerFlags, the first byte of a sequence */
+#define SND_SEQ_ONE_SHOT 0x80  /* no order list; several play at once */
+#define SND_SEQ_EXCLUSIVE 0x10  /* replaces the one of the same group */
+#define SND_SEQ_GROUP 0xF
+
 /* Offsets in the bank header are from its start. PAL's version 1.30 has 0x40 more bytes ahead
  * of them. */
 typedef struct SndBank {

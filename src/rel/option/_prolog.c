@@ -1,3 +1,4 @@
+#include "game/rumble.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
@@ -2432,7 +2433,7 @@ void option_rumble_main(void) {
         }
         RumbleSetEnableMask(option_rumble_mask);
         if (flag) {
-            RumbleSet(option_rumble_list_cursor, 1, 0x12);
+            RumbleSet(option_rumble_list_cursor, RUMBLE_ON_BRAKE, 0x12);
             force_effect_play_test(option_rumble_list_cursor);
         }
         break;

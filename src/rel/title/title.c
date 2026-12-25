@@ -1,3 +1,4 @@
+#include "game/load_command.h"
 #include "game/game_camera.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
@@ -697,7 +698,7 @@ void title_logo_init(void) {
         for (i = 0; i < 41; i++) {
             char file_name_buf[0x20];
             sprintf(name, "vehicle/%s_e.arc.lz", car_get_file_name(i, file_name_buf, 0));
-            load_queue_file(name, 1);
+            load_queue_file(name, LOAD_CMD_FILE);
         }
         scene_models_preload_effects();
         scene_models_preload(SCENE_MODELS_RACE);
@@ -705,9 +706,9 @@ void title_logo_init(void) {
         load_free_all_slots();
         bitmap_preload(IMAGE_GROUP_ADV);
         bitmap_preload(IMAGE_GROUP_END);
-        load_queue_file("movie/story00.txt", 1);
-        load_queue_file("movie/story01A.txt", 1);
-        load_queue_file("vehicle/vehicle_sel.arc.lz", 1);
+        load_queue_file("movie/story00.txt", LOAD_CMD_FILE);
+        load_queue_file("movie/story01A.txt", LOAD_CMD_FILE);
+        load_queue_file("vehicle/vehicle_sel.arc.lz", LOAD_CMD_FILE);
         scene_models_preload(SCENE_MODELS_SEL);
         bitmap_preload(IMAGE_GROUP_SEL);
         bitmap_preload(IMAGE_GROUP_SEL1P);
@@ -4957,7 +4958,7 @@ void title_demo_main(void) {
     }
     sprite_clear_wide_anchor();
     if (!title_demo_menu_files_queued) {
-        load_queue_file("vehicle/vehicle_sel.arc.lz", 1);
+        load_queue_file("vehicle/vehicle_sel.arc.lz", LOAD_CMD_FILE);
         scene_models_preload(SCENE_MODELS_SEL);
         bitmap_preload(IMAGE_GROUP_SEL);
         bitmap_preload(IMAGE_GROUP_SEL1P);

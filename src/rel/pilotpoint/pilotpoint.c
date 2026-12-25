@@ -1743,9 +1743,9 @@ static inline s32 pilotpoint_wrap_index(s32 i, s32 min, s32 max) {
 
 static inline s32 pilotpoint_can_afford_offer(u32 flags) {
     s16 cost;
-    if (flags & 4) return 1;
-    if (flags & 8) cost = 15000;
-    else if (flags & 16) cost = 20000;
+    if (flags & OFFER_EXIT) return 1;
+    if (flags & OFFER_PART) cost = 15000;
+    else if (flags & OFFER_PILOT) cost = 20000;
     else cost = -1;
     if (cost > 99900) return 0;
     return 1;
@@ -2044,8 +2044,8 @@ static inline Rob *pilotpoint_find_preview_pilot(void) {
 
     for (i = count; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
         flags = pilotpoint_exchange.offers[i].flags;
-        if (flags & 0x10) {
-            if ((flags & 0x40) || i == sel) {
+        if (flags & OFFER_PILOT) {
+            if ((flags & OFFER_BOUGHT) || i == sel) {
                 return &pilotpoint_offer_pilot_models->robs[count];
             }
             count++;
@@ -2320,9 +2320,9 @@ void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
 
 /* fzgx:begin pilotpoint_draw_offer_text */
 static inline s16 pilotpoint_get_offer_cost(u32 flags) {
-    if (flags & 8) {
+    if (flags & OFFER_PART) {
         return 15000;
-    } else if (flags & 16) {
+    } else if (flags & OFFER_PILOT) {
         return 20000;
     }
     return -1;
@@ -2453,7 +2453,7 @@ void pilotpoint_draw_offers(s16 x, s16 y) {
             GXColor white = {255, 255, 255, 255};
             spr.color = white;
         }
-        if ((flags & 1) || !pilotpoint_can_afford_offer(flags)) {
+        if ((flags & OFFER_SOLD_OUT) || !pilotpoint_can_afford_offer(flags)) {
             GXColor gray = {63, 63, 63, 63};
             spr.color = gray;
         }
@@ -2606,8 +2606,8 @@ static inline void pilotpoint_get_bought_part_slots(s16 *pa, s16 *pb, s16 *pc) {
 
     while ((u32)i < 8) {
         flags = pilotpoint_exchange.offers[i].flags;
-        if ((flags & 0x8) != 0) {
-            if ((flags & 0x40) != 0) {
+        if ((flags & OFFER_PART) != 0) {
+            if ((flags & OFFER_BOUGHT) != 0) {
                 div = count / pilotpoint_offer_part_set_count;
                 quot = div;
                 slot = count % pilotpoint_offer_part_set_count + 1;

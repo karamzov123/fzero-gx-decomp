@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
+#include "game/load_command.h"
 #include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
@@ -8518,9 +8519,9 @@ void memcard_init_file_menu(MemcardFileMenu *menu) {
     menu->mark_card = -1;
     menu->mark_index = -1;
     memcard_menu_buffer = 0;
-    load_queue_file(memcard_emblem_file_paths[main_language], 1);
-    load_queue_file(memcard_ghost_file_paths[main_language], 1);
-    load_queue_file(memcard_replay_file_paths[main_language], 1);
+    load_queue_file(memcard_emblem_file_paths[main_language], LOAD_CMD_FILE);
+    load_queue_file(memcard_ghost_file_paths[main_language], LOAD_CMD_FILE);
+    load_queue_file(memcard_replay_file_paths[main_language], LOAD_CMD_FILE);
     menu->sort = 0xFF;
     menu->sort_request = 0;
 #if VERSION == VERSION_PAL

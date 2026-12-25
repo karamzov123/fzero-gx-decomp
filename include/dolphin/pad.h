@@ -23,6 +23,9 @@ BOOL PADRecalibrate(u32 mask);
 void PADClamp(PADStatus *status);
 /* dol/pad/Pad.c */
 void PADControlAllMotors(u32 *commands);
+#define PAD_MOTOR_STOP 0
+#define PAD_MOTOR_RUMBLE 1
+#define PAD_MOTOR_STOP_HARD 2
 void PADControlMotor(s32 chan, u32 command);
 void PADSetAnalogMode(u32 mode);
 BOOL __PADDisableRecalibration(BOOL disable);

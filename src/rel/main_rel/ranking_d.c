@@ -1,3 +1,4 @@
+#include "game/load_command.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
 #include "rel/main_rel/accessory_api.h"
@@ -64,9 +65,9 @@ void bitmap_cache_setup(int index, int flag) {
     }
 
     if (flag != 0) {
-        load_queue_file(entry->path, 6);
+        load_queue_file(entry->path, LOAD_CMD_ARCHIVE_NAMED_LOCKED);
     } else {
-        load_queue_file(entry->path, 5);
+        load_queue_file(entry->path, LOAD_CMD_ARCHIVE_NAMED);
     }
 
     for (i = 0;; i++) {

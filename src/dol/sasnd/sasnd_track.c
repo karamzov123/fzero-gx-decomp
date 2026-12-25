@@ -463,7 +463,7 @@ void SndPlayTrackRegion(u8 key, SndRegion *region, u8 track, u8 index) {
         sndTracks[track].voices[index][SND_REGION_VOICE] = voice;
         sndTracks[track].voices[index][SND_REGION_FLAGS] = region->flags;
         sndState->voice[voice].startCommand = 0;
-        sndState->voice[voice].type = 3;
+        sndState->voice[voice].type = SND_VOICE_TRACK;
         sndState->voice[voice].flags = 0;
         sndState->voice[voice].exclusiveGroup = 0;
         sndState->voice[voice].prio = 30;
@@ -590,7 +590,7 @@ void SndPlayTrackRegion(u8 key, SndRegion *region, u8 track, u8 index) {
                 sndTracks[track].voices[index][SND_REGION_VOICE2] = voice2;
                 sndTracks[track].voices[index][SND_REGION_FLAGS] = region->flags;
                 sndState->voice[voice2].startCommand = 0;
-                sndState->voice[voice2].type = 3;
+                sndState->voice[voice2].type = SND_VOICE_TRACK;
                 sndState->voice[voice2].flags = 0;
                 sndState->voice[voice2].exclusiveGroup = 0;
                 sndState->voice[voice2].prio = 30;

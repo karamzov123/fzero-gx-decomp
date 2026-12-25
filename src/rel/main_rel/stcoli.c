@@ -1,3 +1,4 @@
+#include "game/load_command.h"
 #include "rel/main_rel/stcoli_api.h"
 #include "dol/av.h"
 #include "rel/main_rel/background_api.h"
@@ -499,9 +500,9 @@ void stcoli_preload(s32 stage, int async) {
 
     sprintf(buffer, "stage/COLI_COURSE%02d.lz", stage);
     if (async != 0) {
-        load_queue_file(buffer, 2);
+        load_queue_file(buffer, LOAD_CMD_FILE_LOCKED);
     } else {
-        load_queue_file(buffer, 1);
+        load_queue_file(buffer, LOAD_CMD_FILE);
     }
 }
 

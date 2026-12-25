@@ -1,3 +1,4 @@
+#include "game/load_command.h"
 #include "game/main_rel/car_flags.h"
 #include "game/rand.h"
 #include "dol/av_model_archive.h"
@@ -1042,7 +1043,7 @@ void parts_queue_car_files(PartSelection *selection, u8 *unused) {
             names[part][j] = to_lower(c);
         }
         sprintf(tpl, "parts_%s.tpl", names[part]);
-        load_queue_file(tpl, 1);
+        load_queue_file(tpl, LOAD_CMD_FILE);
         for (k = 0; k < 4; k++) {
             if (selection->lod_mask & (1 << k)) {
                 if (k == 0) {
@@ -1050,11 +1051,11 @@ void parts_queue_car_files(PartSelection *selection, u8 *unused) {
                 } else {
                     sprintf(gma, "parts_%s_0%d.gma", names[part], k + 1);
                 }
-                load_queue_file(gma, 1);
+                load_queue_file(gma, LOAD_CMD_FILE);
             }
         }
         sprintf(fmi, "parts_%s.fmi", names[part]);
-        load_queue_file(fmi, 1);
+        load_queue_file(fmi, LOAD_CMD_FILE);
     }
 }
 /* fzgx:end parts_queue_car_files */

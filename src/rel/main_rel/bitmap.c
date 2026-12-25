@@ -1,3 +1,4 @@
+#include "game/load_command.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dolphin/os/OSInternal.h"
 #include "dol/av.h"
@@ -160,7 +161,7 @@ void bitmap_preload(s32 index) {
     if (valid == 0) {
         OSPanic("bitmap.c", BITMAP_LINE(0x18c), "Error! : ctgr is wrong.\n");
     }
-    load_queue_file(bitmap_records[index].paths[main_language], 1);
+    load_queue_file(bitmap_records[index].paths[main_language], LOAD_CMD_FILE);
 }
 
 void bitmap_load_to_arena(s32 index) {

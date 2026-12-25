@@ -1,3 +1,4 @@
+#include "game/rumble.h"
 #include "game/main_rel/car_flags.h"
 #include "dolphin/pad.h"
 #include "types.h"
@@ -41,10 +42,10 @@ void RumbleMain(void *context) {
     for (i = 0; i < 4; i++) {
         if (src->kind != 0) {
             dst->kind = src->kind;
-            if (src->kind == 6 || src->kind == 5) {
+            if (src->kind == RUMBLE_STOP || src->kind == RUMBLE_STOP_HARD) {
                 dst->frames = 0;
-            } else if ((u8)(src->kind - 1) <= 2 || src->kind == 4) {
-                PADControlMotor(i, 1);
+            } else if ((u8)(src->kind - 1) <= 2 || src->kind == RUMBLE_HALF_BRAKE) {
+                PADControlMotor(i, PAD_MOTOR_RUMBLE);
                 dst->frames = src->frames;
             }
             src->kind = 0;
@@ -55,32 +56,32 @@ void RumbleMain(void *context) {
 
     dst = rumble_motor_states;
     for (i = 0; i < 4; i++) {
-        if (dst->kind == 6) {
-            PADControlMotor(i, 0);
+        if (dst->kind == RUMBLE_STOP) {
+            PADControlMotor(i, PAD_MOTOR_STOP);
             dst->kind = 0;
-        } else if (dst->kind == 5) {
-            PADControlMotor(i, 2);
+        } else if (dst->kind == RUMBLE_STOP_HARD) {
+            PADControlMotor(i, PAD_MOTOR_STOP_HARD);
             dst->kind = 0;
         } else {
-            if (dst->kind == 3) {
+            if (dst->kind == RUMBLE_HALF) {
                 if (game_frame_count & 1) {
-                    PADControlMotor(i, 0);
+                    PADControlMotor(i, PAD_MOTOR_STOP);
                 } else {
-                    PADControlMotor(i, 1);
+                    PADControlMotor(i, PAD_MOTOR_RUMBLE);
                 }
             }
-            if (dst->kind == 4) {
+            if (dst->kind == RUMBLE_HALF_BRAKE) {
                 if (game_frame_count & 1) {
-                    PADControlMotor(i, 2);
+                    PADControlMotor(i, PAD_MOTOR_STOP_HARD);
                 } else {
-                    PADControlMotor(i, 1);
+                    PADControlMotor(i, PAD_MOTOR_RUMBLE);
                 }
             }
             if (dst->frames != 0) {
                 dst->frames--;
             }
             if (dst->frames == 1) {
-                PADControlMotor(i, dst->kind == 1 ? 2 : 0);
+                PADControlMotor(i, dst->kind == RUMBLE_ON_BRAKE ? PAD_MOTOR_STOP_HARD : PAD_MOTOR_STOP);
                 dst->kind = 0;
                 dst->frames = 0;
             }
@@ -117,19 +118,19 @@ void RumbleSet(s32 idx, intptr_t kind, intptr_t val) {
     {
         if (val > 180) return;
         if ((rumble_enable_mask & (1 << idx)) == 0) return;
-        if (kind == 6 || kind == 5) val = 0;
+        if (kind == RUMBLE_STOP || kind == RUMBLE_STOP_HARD) val = 0;
         p = &rumble_requests[idx];
         switch (p->kind) {
-        case 6:
-            if (kind == 5) p->kind = kind;
+        case RUMBLE_STOP:
+            if (kind == RUMBLE_STOP_HARD) p->kind = kind;
             break;
-        case 1:
+        case RUMBLE_ON_BRAKE:
             switch (kind) {
-            case 5:
-            case 6:
+            case RUMBLE_STOP_HARD:
+            case RUMBLE_STOP:
                 p->kind = kind;
                 break;
-            case 1:
+            case RUMBLE_ON_BRAKE:
                 if (p->frames < val) {
                     p->kind = kind;
                     p->frames = val;
@@ -137,49 +138,49 @@ void RumbleSet(s32 idx, intptr_t kind, intptr_t val) {
                 break;
             }
             break;
-        case 2:
+        case RUMBLE_ON:
             switch (kind) {
-            case 5:
-            case 6:
+            case RUMBLE_STOP_HARD:
+            case RUMBLE_STOP:
                 p->kind = kind;
                 break;
-            case 2:
-            case 3:
-            case 4:
+            case RUMBLE_ON:
+            case RUMBLE_HALF:
+            case RUMBLE_HALF_BRAKE:
                 if (p->frames < val) break;
-            case 1:
+            case RUMBLE_ON_BRAKE:
                 p->kind = kind;
                 p->frames = val;
                 break;
             }
             break;
-        case 3:
+        case RUMBLE_HALF:
             switch (kind) {
-            case 5:
-            case 6:
+            case RUMBLE_STOP_HARD:
+            case RUMBLE_STOP:
                 p->kind = kind;
                 break;
-            case 3:
-            case 4:
+            case RUMBLE_HALF:
+            case RUMBLE_HALF_BRAKE:
                 if (p->frames < val) break;
-            case 1:
-            case 2:
+            case RUMBLE_ON_BRAKE:
+            case RUMBLE_ON:
                 p->kind = kind;
                 p->frames = val;
                 break;
             }
             break;
-        case 4:
+        case RUMBLE_HALF_BRAKE:
             switch (kind) {
-            case 5:
-            case 6:
+            case RUMBLE_STOP_HARD:
+            case RUMBLE_STOP:
                 p->kind = kind;
                 break;
-            case 4:
+            case RUMBLE_HALF_BRAKE:
                 if (p->frames < val) break;
-            case 1:
-            case 2:
-            case 3:
+            case RUMBLE_ON_BRAKE:
+            case RUMBLE_ON:
+            case RUMBLE_HALF:
                 p->kind = kind;
                 p->frames = val;
                 break;

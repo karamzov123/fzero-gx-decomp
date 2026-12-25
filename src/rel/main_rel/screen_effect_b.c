@@ -1,3 +1,4 @@
+#include "game/load_command.h"
 #include "game/sprite_flags.h"
 #include "game/hud_flag.h"
 #include "game/image_id.h"
@@ -706,7 +707,7 @@ intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarses
     mathutil_mtxA_tf_point(&data->center, &center);
     depth = -center.z;
     origin_depth = -av_system_mathutil_data->mtxA[2][3];
-    if ((lod_table->flags & 2) != 0) {
+    if ((lod_table->flags & LODS_BY_DISTANCE) != 0) {
         if (origin_depth < FLT_EPSILON) {
             index = 0;
         } else {
@@ -758,8 +759,8 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
     struct AvModel *obj;
     CourseModelLod *e;
     s32 i;
-    s32 has1;
-    s32 has40;
+    s32 last_fades;
+    s32 fades_twice;
     s32 count;
     f32 result;
     f32 depth;
@@ -780,11 +781,11 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
     }
     tbl = lod_table;
     count = tbl->count;
-    has40 = tbl->flags & 0x40;
-    has1 = tbl->flags & 1;
-    lod_count = has40 ? count - 2 : count;
-    draw_lod_count = has1 ? lod_count - 1 : lod_count;
-    if (tbl->flags & 0x80) {
+    fades_twice = tbl->flags & LODS_SECOND_FADE;
+    last_fades = tbl->flags & LODS_LAST_FADES;
+    lod_count = fades_twice ? count - 2 : count;
+    draw_lod_count = last_fades ? lod_count - 1 : lod_count;
+    if (tbl->flags & LODS_SECOND_BY_DISTANCE) {
         result = 0.0f;
     } else {
         result = main_float_max;
@@ -792,25 +793,25 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
     mathutil_mtxA_tf_point(&obj->center, &pos);
     depth = -pos.z;
     dist = -av_system_mathutil_data->mtxA[2][3];
-    if (tbl->flags & 2) {
+    if (tbl->flags & LODS_BY_DISTANCE) {
         if (dist < FLT_EPSILON) {
             i = 0;
         } else {
             for (i = 0; i < tbl->count; i++, e++) {
                 if (dist < e->threshold) {
-                    if (has1) {
+                    if (last_fades) {
                         result = dist;
                         p = tbl->lods + lod_count - 1;
                         prev_threshold = p[-1].threshold;
                         t = (dist - prev_threshold) / (p->threshold - prev_threshold);
                         *outF = clampf(t, 0.0f, 1.0f) ;
                     }
-                    if (has40) {
-                        if (!(tbl->flags & 0x80)) {
+                    if (fades_twice) {
+                        if (!(tbl->flags & LODS_SECOND_BY_DISTANCE)) {
                             factor = 2.0f * obj->radius;
                             size = factor * size;
                             result = 240.0f * size / (depth * get_perspective_tan());
-                        } else if (!has1) {
+                        } else if (!last_fades) {
                             result = dist;
                         }
                     }
@@ -830,17 +831,17 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
             for (i = 0; i < draw_lod_count; i++, e++) {
                 t = e->threshold / half_height;
                 if (size > t * k) {
-                    if (has1) {
+                    if (last_fades) {
                         result = 240.0f * size / k;
                         p = tbl->lods + lod_count - 1;
                         prev_threshold = p[-1].threshold;
                         t = (result - prev_threshold) / (p->threshold - prev_threshold);
                         *outF = clampf(t, 0.0f, 1.0f) ;
                     }
-                    if (has40) {
-                        if (tbl->flags & 0x80) {
+                    if (fades_twice) {
+                        if (tbl->flags & LODS_SECOND_BY_DISTANCE) {
                             result = dist;
-                        } else if (!has1) {
+                        } else if (!last_fades) {
                             result = 240.0f * size / k;
                         }
                     }
@@ -860,7 +861,7 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
                 }
             }
         }
-        if (has40) {
+        if (fades_twice) {
             f32 last_threshold;
             if (*outF >= 1.0f) {
                 p = tbl->lods + count - 1;
@@ -888,8 +889,8 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
     struct AvModel *obj;
     CourseModelLod *e;
     s32 i;
-    s32 has1;
-    s32 has40;
+    s32 last_fades;
+    s32 fades_twice;
     s32 count;
     f32 result;
     f32 depth;
@@ -911,19 +912,19 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
         tbl = lod_table;
     }
     count = tbl->count;
-    has40 = tbl->flags & 0x40;
+    fades_twice = tbl->flags & LODS_SECOND_FADE;
     e = tbl->lods;
-    has1 = tbl->flags & 1;
-    lod_count = has40 ? count - 2 : count;
-    draw_lod_count = has1 ? lod_count - 1 : lod_count;
-    if (tbl->flags & 0x80) {
+    last_fades = tbl->flags & LODS_LAST_FADES;
+    lod_count = fades_twice ? count - 2 : count;
+    draw_lod_count = last_fades ? lod_count - 1 : lod_count;
+    if (tbl->flags & LODS_SECOND_BY_DISTANCE) {
         result = 0.0f;
     } else {
         result = main_float_max;
     }
     mathutil_mtxA_tf_point(&obj->center, &pos);
     depth = -pos.z;
-    if (lod_table->flags & 2) {
+    if (lod_table->flags & LODS_BY_DISTANCE) {
         dist = -av_system_mathutil_data->mtxA[2][3];
     } else {
         dist = depth;
@@ -931,25 +932,25 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
     if (threshold_table != NULL) {
         dist -= obj->radius;
     }
-    if (tbl->flags & 2) {
+    if (tbl->flags & LODS_BY_DISTANCE) {
         if (dist < FLT_EPSILON) {
             i = 0;
         } else {
             for (i = 0; i < tbl->count; i++, e++) {
                 if (dist < e->threshold) {
-                    if (has1) {
+                    if (last_fades) {
                         result = dist;
                         p = tbl->lods + lod_count - 1;
                         prev_threshold = p[-1].threshold;
                         t = (dist - prev_threshold) / (p->threshold - prev_threshold);
                         *outF = clampf(t, 0.0f, 1.0f) ;
                     }
-                    if (has40) {
-                        if (!(tbl->flags & 0x80)) {
+                    if (fades_twice) {
+                        if (!(tbl->flags & LODS_SECOND_BY_DISTANCE)) {
                             factor = 2.0f * obj->radius;
                             scale = factor * scale;
                             result = 240.0f * scale / (depth * get_perspective_tan());
-                        } else if (!has1) {
+                        } else if (!last_fades) {
                             result = dist;
                         }
                     }
@@ -969,17 +970,17 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
             for (i = 0; i < draw_lod_count; i++, e++) {
                 t = e->threshold / half_height;
                 if (scaled > t * k) {
-                    if (has1) {
+                    if (last_fades) {
                         result = 240.0f * scaled / k;
                         p = tbl->lods + lod_count - 1;
                         prev_threshold = p[-1].threshold;
                         t = (result - prev_threshold) / (p->threshold - prev_threshold);
                         *outF = clampf(t, 0.0f, 1.0f) ;
                     }
-                    if (has40) {
-                        if (tbl->flags & 0x80) {
+                    if (fades_twice) {
+                        if (tbl->flags & LODS_SECOND_BY_DISTANCE) {
                             result = dist;
-                        } else if (!has1) {
+                        } else if (!last_fades) {
                             result = 240.0f * scaled / k;
                         }
                     }
@@ -992,7 +993,7 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
         if (threshold_table != NULL) {
             obj = stage_get_last_lod_model((CourseModelSet *)(lod_table));
         }
-        if (has40) {
+        if (fades_twice) {
             f32 last_threshold;
             if (*outF >= 1.0f) {
                 p = tbl->lods + count - 1;
@@ -1023,10 +1024,10 @@ AvModel *stage_get_last_lod_model(CourseModelSet *table) {
     CourseModelLod *entry;
 
     index = table->count - 1;
-    if ((table->flags & 1) != 0) {
+    if ((table->flags & LODS_LAST_FADES) != 0) {
         index--;
     }
-    if ((table->flags & 0x40) != 0) {
+    if ((table->flags & LODS_SECOND_FADE) != 0) {
         index -= 2;
     }
     entry = table->lods;
@@ -1278,18 +1279,18 @@ void stage_preload(s32 stage, int value) {
     sprintf(text_a, "%sst%02d.tpl.lz", "stage/", stage);
     sprintf(text_b, "%sst%02d.gma.lz", "stage/", stage);
     if (value == 0) {
-        load_queue_file(text_a, 1);
-        load_queue_file(text_b, 1);
+        load_queue_file(text_a, LOAD_CMD_FILE);
+        load_queue_file(text_b, LOAD_CMD_FILE);
         stcoli_preload(stage, 0);
     } else {
-        load_queue_file(text_a, 2);
-        load_queue_file(text_b, 2);
+        load_queue_file(text_a, LOAD_CMD_FILE_LOCKED);
+        load_queue_file(text_b, LOAD_CMD_FILE_LOCKED);
         stcoli_preload(stage, 1);
     }
     load_set_lock_new_slots(value);
     live_camera_preload_data(stage);
     sprintf(text_a, "enemy_line/line%02d.bin", stage);
-    load_queue_file(text_a, 1);
+    load_queue_file(text_a, LOAD_CMD_FILE);
     load_set_lock_new_slots(0);
 }
 
@@ -1319,11 +1320,11 @@ void stage_preload_select(s32 lock) {
             sprintf(text_a, "%sselst%02d.tpl.lz", "stage/", index);
             sprintf(text_b, "%sselst%02d.gma.lz", "stage/", index);
             if (lock == 0) {
-                load_queue_file(text_a, 1);
-                load_queue_file(text_b, 1);
+                load_queue_file(text_a, LOAD_CMD_FILE);
+                load_queue_file(text_b, LOAD_CMD_FILE);
             } else {
-                load_queue_file(text_a, 2);
-                load_queue_file(text_b, 2);
+                load_queue_file(text_a, LOAD_CMD_FILE_LOCKED);
+                load_queue_file(text_b, LOAD_CMD_FILE_LOCKED);
             }
         }
         i++;

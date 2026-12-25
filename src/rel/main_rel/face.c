@@ -1,3 +1,4 @@
+#include "game/load_command.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
 #include "dol/av.h"
@@ -253,8 +254,8 @@ void face_preload(u8 *racer_colors) {
 
     av_file_change_dir("chara");
 
-    load_queue_file("face_gma.arc", 3);
-    load_queue_file("face_tpl.arc", 3);
+    load_queue_file("face_gma.arc", LOAD_CMD_ARCHIVE);
+    load_queue_file("face_tpl.arc", LOAD_CMD_ARCHIVE);
     for (i = 0; i < (s8)car_get_count(); i++, racer_colors++) {
         chara_name = rob_chara_file_names[sels_get_car_chara_id((s8)sels_get_stock_car(car_get_kind(i)))];
         car_get_data(i);
@@ -263,7 +264,7 @@ void face_preload(u8 *racer_colors) {
         color_variant %= 4;
         if (color_variant != 0 && color_variant != 4) {
             sprintf(path, "%s_face_cv%d.tpl", chara_name, color_variant);
-            load_queue_file(path, 1);
+            load_queue_file(path, LOAD_CMD_FILE);
         }
     }
 
@@ -272,37 +273,37 @@ void face_preload(u8 *racer_colors) {
         switch (chapter) {
         case 3:
             sprintf(story_path, "falcon_face_st3.gma");
-            load_queue_file(story_path, 1);
+            load_queue_file(story_path, LOAD_CMD_FILE);
             sprintf(story_path, "falcon_face_st3.tpl");
-            load_queue_file(story_path, 1);
+            load_queue_file(story_path, LOAD_CMD_FILE);
             break;
         case 5:
             sprintf(story_path, "falcon_face_st5.gma");
-            load_queue_file(story_path, 1);
+            load_queue_file(story_path, LOAD_CMD_FILE);
             sprintf(story_path, "falcon_face_st5.tpl");
-            load_queue_file(story_path, 1);
+            load_queue_file(story_path, LOAD_CMD_FILE);
             break;
         case 4:
             sprintf(story_path, "michael_face_st4_1.gma");
-            load_queue_file(story_path, 1);
+            load_queue_file(story_path, LOAD_CMD_FILE);
             sprintf(story_path, "michael_face_st4_1.tpl");
-            load_queue_file(story_path, 1);
+            load_queue_file(story_path, LOAD_CMD_FILE);
             sprintf(story_path, "michael_face_st4_2.gma");
-            load_queue_file(story_path, 1);
+            load_queue_file(story_path, LOAD_CMD_FILE);
             sprintf(story_path, "michael_face_st4_2.tpl");
-            load_queue_file(story_path, 1);
+            load_queue_file(story_path, LOAD_CMD_FILE);
             sprintf(story_path, "michael_face_st4_3.gma");
-            load_queue_file(story_path, 1);
+            load_queue_file(story_path, LOAD_CMD_FILE);
             sprintf(story_path, "michael_face_st4_3.tpl");
-            load_queue_file(story_path, 1);
+            load_queue_file(story_path, LOAD_CMD_FILE);
             sprintf(story_path, "michael_face_st4_4.gma");
-            load_queue_file(story_path, 1);
+            load_queue_file(story_path, LOAD_CMD_FILE);
             sprintf(story_path, "michael_face_st4_4.tpl");
-            load_queue_file(story_path, 1);
+            load_queue_file(story_path, LOAD_CMD_FILE);
             sprintf(story_path, "michael_face_st4_5.gma");
-            load_queue_file(story_path, 1);
+            load_queue_file(story_path, LOAD_CMD_FILE);
             sprintf(story_path, "michael_face_st4_5.tpl");
-            load_queue_file(story_path, 1);
+            load_queue_file(story_path, LOAD_CMD_FILE);
             break;
         }
     }

@@ -1,3 +1,4 @@
+#include "game/load_command.h"
 #include "rel/main_rel/ghost_api.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
@@ -2841,7 +2842,7 @@ void ghost_setup_playback(void) {
             } else {
                 sprintf(text, "vehicle/%s_p.arc.lz", name);
             }
-            load_queue_file(text, 1);
+            load_queue_file(text, LOAD_CMD_FILE);
             load_count++;
         } else {
             if (ghost_count <= 1) {

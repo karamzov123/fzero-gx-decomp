@@ -1,3 +1,4 @@
+#include "game/load_command.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
@@ -4562,12 +4563,12 @@ void story_mode_sel_scn_init(void) {
         OSSetCurrentHeap(heap);
     }
     sprintf(buf, "movie/story00.txt");
-    load_queue_file(buf, 1);
+    load_queue_file(buf, LOAD_CMD_FILE);
     for (i = 1; i < 10; i++) {
         sprintf(buf, "movie/story%02dA.txt", i);
-        load_queue_file(buf, 1);
+        load_queue_file(buf, LOAD_CMD_FILE);
         sprintf(buf, "movie/story%02dB.txt", i);
-        load_queue_file(buf, 1);
+        load_queue_file(buf, LOAD_CMD_FILE);
     }
     story_mode_window_open = 0;
     story_mode_window_open_speed = 10;
@@ -4741,9 +4742,9 @@ void story_mode_sel_scn_exit(void) {
     story_mode_chapter = &story_mode_chapters[story_mode_progress->chapter];
     story_mode_wait_for_loads();
     sprintf(buf, "stage/selst%02d.tpl.lz", story_mode_chapter->course);
-    load_queue_file(buf, 1);
+    load_queue_file(buf, LOAD_CMD_FILE);
     sprintf(buf, "stage/selst%02d.gma.lz", story_mode_chapter->course);
-    load_queue_file(buf, 1);
+    load_queue_file(buf, LOAD_CMD_FILE);
     n = story_mode_chapter->course - 0x24;
     index = CLAMP_LOW_FIRST(n, 0, 9);
     bitmap_preload(story_mode_mini_stage_bitmaps[index]);
@@ -4817,7 +4818,7 @@ void story_mode_mission_init(void) {
     n = story_mode_chapter->course - 0x24;
     index = CLAMP_LOW_FIRST(n, 0, 9);
     bitmap_load(story_mode_mini_stage_bitmaps[index]);
-    load_queue_file("vehicle/vehicle_sel.arc.lz", 1);
+    load_queue_file("vehicle/vehicle_sel.arc.lz", LOAD_CMD_FILE);
     scene_models_load(SCENE_MODELS_SEL);
     sels_init_mini_stage(story_mode_draw_event_manager, &story_mode_mini_stage, 7, (u8 *)&story_mode_chapter->course);
     fade_begin(SCREEN_FADE_IN, 0x1E, story_mode_draw_event_manager);
@@ -4826,10 +4827,10 @@ void story_mode_mission_init(void) {
     load_entry.color_mask = 0x10;
     bitmap_preload(IMAGE_GROUP_CARNAME_BFALCON);
     av_file_change_dir("vehicle");
-    load_queue_file("carcmntex.tpl", 1);
+    load_queue_file("carcmntex.tpl", LOAD_CMD_FILE);
     car_preload(&load_entry);
     av_file_change_dir("../");
-    load_queue_file(sels_get_rob_arc_path(load_entry.car, load_entry.lod_mask), 1);
+    load_queue_file(sels_get_rob_arc_path(load_entry.car, load_entry.lod_mask), LOAD_CMD_FILE);
     sound_scene_begin();
     sound_bgm_play(sound_streams->bgm, 0x2E);
     sels_music_0_on = 0;

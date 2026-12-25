@@ -183,7 +183,13 @@ static Car *emb_paste_car = NULL;
 static CarEmblemModel (*emb_paste_emblem_models)[6] = NULL;
 static u8 emb_paste_save_started = 0;
 static u8 emb_paste_save_polled = 0;
-static u8 emb_paste_confirm_step = 0;
+/* emb_paste_confirm_step */
+#define PASTE_CONFIRM_NONE 0
+#define PASTE_CONFIRM_SAVE 1  /* save? */
+#define PASTE_CONFIRM_SAVE_AND_LEAVE 2  /* save and return? */
+#define PASTE_CONFIRM_DISCARD 3  /* discard the changes? */
+#define PASTE_CONFIRM_LEAVE 4  /* nothing changed: no question */
+static u8 emb_paste_confirm_step = PASTE_CONFIRM_NONE;
 static PasteState emb_paste_state;
 MachineRecord emb_paste_record __attribute__((aligned(32)));
 static PasteBank emb_paste_emblem_banks[3] __attribute__((aligned(32)));
@@ -1372,7 +1378,7 @@ void emb_paste_update_select_place(void) {
         sound_se_play(SE_MENU_CANCEL);
         emb_paste_state.state = PASTE_SAVE;
         emb_paste_dialog_no_selected = 1;
-        emb_paste_confirm_step = 1;
+        emb_paste_confirm_step = PASTE_CONFIRM_SAVE;
     }
 
     if (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, PAD_B)) {
@@ -1380,9 +1386,9 @@ void emb_paste_update_select_place(void) {
         emb_paste_state.state = PASTE_SAVE;
         emb_paste_dialog_no_selected = 1;
         if (emb_paste_has_changes() != 0) {
-            emb_paste_confirm_step = 2;
+            emb_paste_confirm_step = PASTE_CONFIRM_SAVE_AND_LEAVE;
         } else {
-            emb_paste_confirm_step = 4;
+            emb_paste_confirm_step = PASTE_CONFIRM_LEAVE;
         }
     }
 
@@ -1717,10 +1723,10 @@ void emb_paste_update_save(void) {
     if (custom_memcard_is_busy() != 0) {
         return;
     }
-    if (emb_paste_confirm_step != 0) {
+    if (emb_paste_confirm_step != PASTE_CONFIRM_NONE) {
         idx = customize_state.controller;
-        if (emb_paste_confirm_step == 4) {
-            emb_paste_confirm_step = 0;
+        if (emb_paste_confirm_step == PASTE_CONFIRM_LEAVE) {
+            emb_paste_confirm_step = PASTE_CONFIRM_NONE;
             emb_paste_state.state |= PASTE_FINISH;
             return;
         }
@@ -1738,7 +1744,7 @@ void emb_paste_update_save(void) {
         }
         v = *btn;
         if (((v >> 8) & 1) || ((v >> 9) & 1)) {
-            if (emb_paste_confirm_step == 1) {
+            if (emb_paste_confirm_step == PASTE_CONFIRM_SAVE) {
                 if (emb_paste_dialog_no_selected == 0) {
                     sound_se_play(SE_MENU_DECIDE);
                     emb_paste_state_after_save = PASTE_SELECT_PLACE;
@@ -1746,17 +1752,17 @@ void emb_paste_update_save(void) {
                     sound_se_play(SE_MENU_CANCEL);
                     emb_paste_state.state = PASTE_SELECT_PLACE;
                 }
-                emb_paste_confirm_step = 0;
-            } else if (emb_paste_confirm_step == 2) {
+                emb_paste_confirm_step = PASTE_CONFIRM_NONE;
+            } else if (emb_paste_confirm_step == PASTE_CONFIRM_SAVE_AND_LEAVE) {
                 if (emb_paste_dialog_no_selected == 0) {
                     sound_se_play(SE_MENU_DECIDE);
                     emb_paste_state_after_save = PASTE_FINISH;
-                    emb_paste_confirm_step = 0;
+                    emb_paste_confirm_step = PASTE_CONFIRM_NONE;
                 } else {
                     sound_se_play(SE_MENU_CANCEL);
-                    emb_paste_confirm_step = 3;
+                    emb_paste_confirm_step = PASTE_CONFIRM_DISCARD;
                 }
-            } else if (emb_paste_confirm_step == 3) {
+            } else if (emb_paste_confirm_step == PASTE_CONFIRM_DISCARD) {
                 if (emb_paste_dialog_no_selected == 0) {
                     sound_se_play(SE_MENU_DECIDE);
                     emb_paste_state.state |= PASTE_FINISH;
@@ -1764,16 +1770,16 @@ void emb_paste_update_save(void) {
                     sound_se_play(SE_MENU_CANCEL);
                     emb_paste_state.state = PASTE_SELECT_PLACE;
                 }
-                emb_paste_confirm_step = 0;
+                emb_paste_confirm_step = PASTE_CONFIRM_NONE;
             }
         } else {
             customize_draw_dialog_panel();
             customize_draw_dialog_yes_no(&emb_paste_dialog_no_selected);
-            if (emb_paste_confirm_step == 1) {
+            if (emb_paste_confirm_step == PASTE_CONFIRM_SAVE) {
                 customize_draw_dialog_text(0xDC, emb_paste_confirm_save_texts[main_language]);
-            } else if (emb_paste_confirm_step == 2) {
+            } else if (emb_paste_confirm_step == PASTE_CONFIRM_SAVE_AND_LEAVE) {
                 customize_draw_dialog_text(0xDC, emb_paste_confirm_save_return_texts[main_language]);
-            } else if (emb_paste_confirm_step == 3) {
+            } else if (emb_paste_confirm_step == PASTE_CONFIRM_DISCARD) {
                 customize_draw_dialog_text(0xDC, emb_paste_confirm_discard_texts[main_language]);
             }
         }
@@ -2164,7 +2170,7 @@ void emb_paste_init(void) {
         }
         load_close(&file2);
     }
-    emb_paste_confirm_step = 0;
+    emb_paste_confirm_step = PASTE_CONFIRM_NONE;
 }
 
 void emb_paste_main(void) {

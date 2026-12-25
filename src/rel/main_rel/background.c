@@ -1,3 +1,5 @@
+#include "game/result_mode.h"
+#include "game/load_command.h"
 #include "game/game_camera.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
@@ -1084,11 +1086,11 @@ void background_preload(int course_id, int flag) {
             sprintf(buffer_a, "%s%s.tpl.lz", "bg/", name);
             sprintf(buffer_b, "%s%s.gma.lz", "bg/", name);
             if (flag != 0) {
-                load_queue_file(buffer_a, 2);
-                load_queue_file(buffer_b, 2);
+                load_queue_file(buffer_a, LOAD_CMD_FILE_LOCKED);
+                load_queue_file(buffer_b, LOAD_CMD_FILE_LOCKED);
             } else {
-                load_queue_file(buffer_a, 1);
-                load_queue_file(buffer_b, 1);
+                load_queue_file(buffer_a, LOAD_CMD_FILE);
+                load_queue_file(buffer_b, LOAD_CMD_FILE);
             }
         }
     }
@@ -2199,7 +2201,7 @@ u32 background_get_view_count_mask(void) {
     }
 
     if (mode == 1 && game_get_submode() == SMD_GAME_RACE_RESULT &&
-        result_mode != 0xa && result_mode != 0x8) {
+        result_mode != RESULT_MODE_NONE && result_mode != RESULT_MODE_TO_MENU) {
         result = 2;
     }
 

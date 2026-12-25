@@ -138,6 +138,12 @@ typedef struct CourseMesh {
     /* 0x20 */ CourseQuad *quads;
 } CourseMesh;
 
+/* CourseModelSet.flags */
+#define LODS_LAST_FADES 0x1  /* the last entry is no model: it fades out between the last two thresholds */
+#define LODS_BY_DISTANCE 0x2  /* the thresholds are distances, not sizes on the screen */
+#define LODS_SECOND_FADE 0x40  /* two more entries at the end hold the range of a second fade */
+#define LODS_SECOND_BY_DISTANCE 0x80  /* that range is a distance */
+
 typedef struct CourseModelSet {
     /* 0x00 */ u32 flags;
     /* 0x04 */ s32 count;

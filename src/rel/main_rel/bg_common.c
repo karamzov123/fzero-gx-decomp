@@ -1,3 +1,4 @@
+#include "game/load_command.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
@@ -1515,7 +1516,7 @@ void starter_load_compo(void) {
     AvTexture *tex;
     u32 size;
 
-    load_queue_file("jpeg/compo.arc", 3);
+    load_queue_file("jpeg/compo.arc", LOAD_CMD_ARCHIVE);
     while (load_is_busy() != 0) {
         load_update();
         reset_exec();

@@ -1,3 +1,4 @@
+#include "game/load_command.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/flag_bit.h"
 #include "game/float_constants.h"
@@ -48,6 +49,13 @@
 #include "game/chara_id.h"
 #include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/motasglist_api.h"
+
+/* rob_chara_part_masks */
+#define CHARA_HAS_EYE_MOTIONS 0x8000000
+#define CHARA_HAS_LIP_MOTIONS 0x10000000
+#define CHARA_HAS_FACE_MOTIONS 0x20000000
+#define CHARA_HAS_HAND_MOTIONS 0x40000000
+#define CHARA_HAS_ACCESSORY_MOTIONS 0x4000000
 
 /* A model file a character wears or carries besides its own models. */
 typedef struct {
@@ -1009,24 +1017,24 @@ void rob_preload(s32 chara_id, u32 lod_mask, u32 color_mask) {
         rob_preload_motion_file(buf);
         special = rob_has_hands_at_lod2(chara_id);
         if ((lod_mask & (special ? (~0x1FFFFFFFu) : (~0x3FFFFFFFu))) &&
-            (rob_chara_part_masks[chara_id] & 0x40000000)) {
+            (rob_chara_part_masks[chara_id] & CHARA_HAS_HAND_MOTIONS)) {
             sprintf(buf, "%s_hand.mta", name);
             rob_preload_motion_file(buf);
         }
         hi = lod_mask & (~0x3FFFFFFFu);
-        if (hi && (rob_chara_part_masks[chara_id] & 0x20000000)) {
+        if (hi && (rob_chara_part_masks[chara_id] & CHARA_HAS_FACE_MOTIONS)) {
             sprintf(buf, "%s_face.mta", name);
             rob_preload_motion_file(buf);
         }
-        if (hi && (rob_chara_part_masks[chara_id] & 0x10000000)) {
+        if (hi && (rob_chara_part_masks[chara_id] & CHARA_HAS_LIP_MOTIONS)) {
             sprintf(buf, "%s_lip.mta", name);
             rob_preload_motion_file(buf);
         }
-        if (hi && (rob_chara_part_masks[chara_id] & 0x08000000)) {
+        if (hi && (rob_chara_part_masks[chara_id] & CHARA_HAS_EYE_MOTIONS)) {
             sprintf(buf, "%s_eye.mta", name);
             rob_preload_motion_file(buf);
         }
-        if ((lod_mask & (~0x1FFFFFFFu)) && (rob_chara_part_masks[chara_id] & 0x04000000)) {
+        if ((lod_mask & (~0x1FFFFFFFu)) && (rob_chara_part_masks[chara_id] & CHARA_HAS_ACCESSORY_MOTIONS)) {
             for (i = 0; i < 20; i++) {
                 sprintf(buf, "%s.mta", rob_get_acce_file_name(chara_id, i));
                 if (strcmp(buf, ".mta")) {
@@ -1221,7 +1229,7 @@ void rob_init(Rob *rob, s32 chara_id, u32 mask, u32 mask2) {
     }
     rob_load_motion_table(&rob->slots[ROB_BODY], buf);
     special = chara_id == CHARA_SHIO || chara_id == CHARA_GOMA || chara_id == CHARA_DAI || chara_id == CHARA_SAN || chara_id == CHARA_GEN;
-    if ((mask & (special ? (1U << 31) | (1U << 30) | (1U << 29) : (1U << 31) | (1U << 30))) && (rob_chara_part_masks[chara_id] & 0x40000000)) {
+    if ((mask & (special ? (1U << 31) | (1U << 30) | (1U << 29) : (1U << 31) | (1U << 30))) && (rob_chara_part_masks[chara_id] & CHARA_HAS_HAND_MOTIONS)) {
         sprintf(buf, "%s_hand.mta", name);
         rob_load_motion_table(&rob->slots[ROB_HAND_R], buf);
         rob->slots[ROB_HAND_L].motions = rob->slots[ROB_HAND_R].motions;
@@ -1230,19 +1238,19 @@ void rob_init(Rob *rob, s32 chara_id, u32 mask, u32 mask2) {
         }
     }
     face = mask & ((1U << 31) | (1U << 30));
-    if (face && (rob_chara_part_masks[chara_id] & 0x20000000)) {
+    if (face && (rob_chara_part_masks[chara_id] & CHARA_HAS_FACE_MOTIONS)) {
         sprintf(buf, "%s_face.mta", name);
         rob_load_motion_table(&rob->slots[ROB_FACE], buf);
     }
-    if (face && (rob_chara_part_masks[chara_id] & 0x10000000)) {
+    if (face && (rob_chara_part_masks[chara_id] & CHARA_HAS_LIP_MOTIONS)) {
         sprintf(buf, "%s_lip.mta", name);
         rob_load_motion_table(&rob->slots[ROB_LIP], buf);
     }
-    if (face && (rob_chara_part_masks[chara_id] & 0x08000000)) {
+    if (face && (rob_chara_part_masks[chara_id] & CHARA_HAS_EYE_MOTIONS)) {
         sprintf(buf, "%s_eye.mta", name);
         rob_load_motion_table(&rob->slots[ROB_EYE], buf);
     }
-    if ((mask & ((1U << 31) | (1U << 30) | (1U << 29))) && (rob_chara_part_masks[chara_id] & 0x04000000)) {
+    if ((mask & ((1U << 31) | (1U << 30) | (1U << 29))) && (rob_chara_part_masks[chara_id] & CHARA_HAS_ACCESSORY_MOTIONS)) {
         for (j = 0; j < 20; j++) {
             if (rob->accessories[j].skeleton != NULL) {
                 sprintf(buf, "%s.mta", rob_get_acce_file_name(rob->character, j));
@@ -3198,34 +3206,34 @@ void rob_preload_skeletons(s32 id, u32 mask) {
     name = rob_chara_file_names[id];
     archive_change_dir("motion");
     sprintf(buf, "%s.skl", name);
-    load_queue_file(buf, 1);
+    load_queue_file(buf, LOAD_CMD_FILE);
 
     special = rob_has_hands_at_lod2(id);
     if ((mask & (special ? (7u << 29) : (3u << 30))) &&
-        (rob_chara_part_masks[id] & 0x40000000)) {
+        (rob_chara_part_masks[id] & CHARA_HAS_HAND_MOTIONS)) {
         sprintf(buf, "%s_handr.skl", name);
-        load_queue_file(buf, 1);
+        load_queue_file(buf, LOAD_CMD_FILE);
         sprintf(buf, "%s_handl.skl", name);
-        load_queue_file(buf, 1);
+        load_queue_file(buf, LOAD_CMD_FILE);
     }
     hi = mask & (3u << 30);
-    if (hi && (rob_chara_part_masks[id] & 0x20000000)) {
+    if (hi && (rob_chara_part_masks[id] & CHARA_HAS_FACE_MOTIONS)) {
         sprintf(buf, "%s_face.skl", name);
-        load_queue_file(buf, 1);
+        load_queue_file(buf, LOAD_CMD_FILE);
     }
-    if (hi && (rob_chara_part_masks[id] & 0x10000000)) {
+    if (hi && (rob_chara_part_masks[id] & CHARA_HAS_LIP_MOTIONS)) {
         sprintf(buf, "%s_lip.skl", name);
-        load_queue_file(buf, 1);
+        load_queue_file(buf, LOAD_CMD_FILE);
     }
-    if (hi && (rob_chara_part_masks[id] & 0x08000000)) {
+    if (hi && (rob_chara_part_masks[id] & CHARA_HAS_EYE_MOTIONS)) {
         sprintf(buf, "%s_eye.skl", name);
-        load_queue_file(buf, 1);
+        load_queue_file(buf, LOAD_CMD_FILE);
     }
-    if ((mask & (7u << 29)) && (rob_chara_part_masks[id] & 0x04000000)) {
+    if ((mask & (7u << 29)) && (rob_chara_part_masks[id] & CHARA_HAS_ACCESSORY_MOTIONS)) {
         for (i = 0; i < 20; i++) {
             sprintf(buf, "%s.skl", rob_get_acce_file_name(id, i));
             if (strcmp(buf, ".skl")) {
-                load_queue_file(buf, 1);
+                load_queue_file(buf, LOAD_CMD_FILE);
             }
         }
     }
@@ -3258,7 +3266,7 @@ void rob_load_skeletons(Rob *rob) {
     skl_init(skl_file, (SkeletonJoint *)(skl_file + 1), rob->slots[ROB_BODY].skeleton_file);
     special = rob->character == CHARA_SHIO || rob->character == CHARA_GOMA || rob->character == CHARA_DAI || rob->character == CHARA_SAN || rob->character == CHARA_GEN;
     mask = special ? ~0x1fffffffU : ~0x3fffffffU;
-    if ((lod_mask & mask) && (rob_chara_part_masks[rob->character] & 0x40000000)) {
+    if ((lod_mask & mask) && (rob_chara_part_masks[rob->character] & CHARA_HAS_HAND_MOTIONS)) {
         sprintf(path, "%s_handr.skl", chara_name);
         if (alloc_read(path, (void **)&rob->slots[ROB_HAND_R].skeleton_file)) {
             rob->slots[ROB_HAND_R].skeleton = alloc_zeroed_from_heap(__OSCurrHeap, *rob->slots[ROB_HAND_R].skeleton_file * sizeof(SkeletonJoint) + sizeof(Skeleton), "rob.c", 0xaef);
@@ -3276,7 +3284,7 @@ void rob_load_skeletons(Rob *rob) {
         }
     }
     face_lod_mask = lod_mask & ~0x3fffffffU;
-    if (face_lod_mask && (rob_chara_part_masks[rob->character] & 0x20000000)) {
+    if (face_lod_mask && (rob_chara_part_masks[rob->character] & CHARA_HAS_FACE_MOTIONS)) {
         sprintf(path, "%s_face.skl", chara_name);
         if (alloc_read(path, (void **)&rob->slots[ROB_FACE].skeleton_file)) {
             rob->slots[ROB_FACE].skeleton = alloc_zeroed_from_heap(__OSCurrHeap, *rob->slots[ROB_FACE].skeleton_file * sizeof(SkeletonJoint) + sizeof(Skeleton), "rob.c", 0xb03);
@@ -3284,7 +3292,7 @@ void rob_load_skeletons(Rob *rob) {
             skl_init(skl_file, (SkeletonJoint *)(skl_file + 1), rob->slots[ROB_FACE].skeleton_file);
         }
     }
-    if (face_lod_mask && (rob_chara_part_masks[rob->character] & 0x10000000)) {
+    if (face_lod_mask && (rob_chara_part_masks[rob->character] & CHARA_HAS_LIP_MOTIONS)) {
         sprintf(path, "%s_lip.skl", chara_name);
         if (alloc_read(path, (void **)&rob->slots[ROB_LIP].skeleton_file)) {
             rob->slots[ROB_LIP].skeleton = alloc_zeroed_from_heap(__OSCurrHeap, *rob->slots[ROB_LIP].skeleton_file * sizeof(SkeletonJoint) + sizeof(Skeleton), "rob.c", 0xb0d);
@@ -3292,7 +3300,7 @@ void rob_load_skeletons(Rob *rob) {
             skl_init(skl_file, (SkeletonJoint *)(skl_file + 1), rob->slots[ROB_LIP].skeleton_file);
         }
     }
-    if (face_lod_mask && (rob_chara_part_masks[rob->character] & 0x8000000)) {
+    if (face_lod_mask && (rob_chara_part_masks[rob->character] & CHARA_HAS_EYE_MOTIONS)) {
         sprintf(path, "%s_eye.skl", chara_name);
         if (alloc_read(path, (void **)&rob->slots[ROB_EYE].skeleton_file)) {
             rob->slots[ROB_EYE].skeleton = alloc_zeroed_from_heap(__OSCurrHeap, *rob->slots[ROB_EYE].skeleton_file * sizeof(SkeletonJoint) + sizeof(Skeleton), "rob.c", 0xb17);
@@ -3300,7 +3308,7 @@ void rob_load_skeletons(Rob *rob) {
             skl_init(skl_file, (SkeletonJoint *)(skl_file + 1), rob->slots[ROB_EYE].skeleton_file);
         }
     }
-    if ((lod_mask & ~0x1fffffffU) && (rob_chara_part_masks[rob->character] & 0x4000000)) {
+    if ((lod_mask & ~0x1fffffffU) && (rob_chara_part_masks[rob->character] & CHARA_HAS_ACCESSORY_MOTIONS)) {
         race_setup = &race_select;
         for (i = 0; i < 20; i++) {
             RobSlot *slot = &rob->accessories[i];
@@ -3355,7 +3363,7 @@ void rob_free_skeletons(Rob *rob) {
 /* fzgx:begin rob_preload_motion_file */
 void rob_preload_motion_file(const char *path) {
     archive_change_dir("motion");
-    load_queue_file(path, 1);
+    load_queue_file(path, LOAD_CMD_FILE);
     archive_change_dir("..");
 }
 /* fzgx:end rob_preload_motion_file */
@@ -3462,7 +3470,7 @@ void rob_load_or_preload_models(Rob *rob, s32 idx, u32 lod_mask, u32 color_mask,
                 sprintf(buf, "%s%s.gma", name, sModelLodSuffixes[i]);
                 if (is_preload) {
                     archive_change_dir("chara");
-                    load_queue_file(buf, 1);
+                    load_queue_file(buf, LOAD_CMD_FILE);
                     archive_change_dir("..");
                 } else {
                     if (rob->archives[i] != -1) {

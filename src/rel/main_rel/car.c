@@ -1,3 +1,4 @@
+#include "game/load_command.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
 #include "game/race_mode.h"
@@ -1319,7 +1320,7 @@ void car_preload(CarLoadEntry *entry) {
                 sprintf(buf, car_str_fmt_tpl, buf);
             }
             if (load_get_file_addr(buf) == 0xFFFFFFFF) {
-                load_queue_file(buf, 1);
+                load_queue_file(buf, LOAD_CMD_FILE);
             }
         }
     }
@@ -1334,14 +1335,14 @@ void car_preload(CarLoadEntry *entry) {
                 sprintf(buf, car_str_fmt_lod_gma, buf, i + 1);
             }
             if (load_get_file_addr(buf) == 0xFFFFFFFF) {
-                load_queue_file(buf, 1);
+                load_queue_file(buf, LOAD_CMD_FILE);
             }
         }
     }
     car_get_file_name(id, buf, common);
     sprintf(buf, car_str_fmt_fmi, buf);
     if (load_get_file_addr(buf) == 0xFFFFFFFF) {
-        load_queue_file(buf, 1);
+        load_queue_file(buf, LOAD_CMD_FILE);
     }
     av_file_change_dir(car_str_parent_dir);
 }
@@ -1351,14 +1352,14 @@ void car_preload(CarLoadEntry *entry) {
 // Queues the common car texture file.
 
 void car_preload_common_textures(void) {
-    load_queue_file(car_str_common_tex_path, 1);
+    load_queue_file(car_str_common_tex_path, LOAD_CMD_FILE);
 }
 /* fzgx:end car_preload_common_textures */
 
 /* fzgx:begin car_preload_crash_models */
 void car_preload_crash_models(void) {
-    load_queue_file(car_str_crash_model_tpl, 1);
-    load_queue_file(car_str_crash_model_gma, 1);
+    load_queue_file(car_str_crash_model_tpl, LOAD_CMD_FILE);
+    load_queue_file(car_str_crash_model_gma, LOAD_CMD_FILE);
 }
 /* fzgx:end car_preload_crash_models */
 

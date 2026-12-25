@@ -509,7 +509,7 @@ void SndExecCommand(u32 message) {
                 }
                 if (index != 0xff) {
                     indexOffset = (u8)index * sizeof(SndSlot);
-                    if (!(obj->slot[(u8)index].flags & 2)) {
+                    if (!(obj->slot[(u8)index].flags & SND_SLOT_COMMON_PROGRAM)) {
                     scan = 0;
                     table = data + *(u32 *)(data + 0x1c);
                     for (data = table; scan <= (&obj->slot[0].partAndProgram[1])[indexOffset]; scan++) {
@@ -602,7 +602,7 @@ void SndExecProgramChange(void) {
     u16 *offset;
 
     if (index != 0xff) {
-        if (!(sndState->slot[(u8)index].flags & 2)) {
+        if (!(sndState->slot[(u8)index].flags & SND_SLOT_COMMON_PROGRAM)) {
             table = (u8 *)bank + bank->programOffset;
             offset = (u16 *)table;
             for (i = 0; i <= sndState->slot[(u8)index].partAndProgram[1]; i++) {
@@ -668,18 +668,18 @@ void SndExecDriverCommand(void) {
 #endif
 
 void SndKillVoice(u32 voiceIndex) {
-    if (sndState->voice[voiceIndex].type != 0xFF) {
+    if (sndState->voice[voiceIndex].type != SND_VOICE_FREE) {
         AXSetVoiceState(sndState->voice[voiceIndex].obj,
                     0);
         MIXReleaseChannel(sndState->voice[voiceIndex].obj);
         AXFreeVoice(sndState->voice[voiceIndex].obj);
         sndState->voice[voiceIndex].obj = 0;
-        if (sndState->voice[voiceIndex].type == 3) {
+        if (sndState->voice[voiceIndex].type == SND_VOICE_TRACK) {
             SndDetachTrackVoice(voiceIndex);
         } else {
             AXARTRemoveSound(&sndState->voice[voiceIndex].sound);
         }
-        sndState->voice[voiceIndex].type = 0xFF;
+        sndState->voice[voiceIndex].type = SND_VOICE_FREE;
         sndState->voice[voiceIndex].startCommand = 0;
         sndState->voice[voiceIndex].playState = 0;
         if (sndState->voice[voiceIndex].link0 == voiceIndex) {
@@ -695,9 +695,9 @@ void SndKillVoice(u32 voiceIndex) {
 void SndReleaseVoice(u32 index) {
     s16 value;
 
-    if (sndState->voice[index].type != 0xFF) {
+    if (sndState->voice[index].type != SND_VOICE_FREE) {
         sndState->voice[index].playState = 2;
-        if (sndState->voice[index].type == 3) {
+        if (sndState->voice[index].type == SND_VOICE_TRACK) {
             sndState->voice[index].step = -960 / sndState->voice[index].releaseCountOrStage;
             if (sndState->voice[index].step == 0) {
                 sndState->voice[index].step = -1;
@@ -842,7 +842,7 @@ void SndStartLayerVoice(u16 *layerOffset, u8 slotIndex) {
     if (note->sample == 0) {
         return;
     }
-    if (sndState->slot[slotIndex].flags & 1) {
+    if (sndState->slot[slotIndex].flags & SND_SLOT_OWN_LEVEL) {
         if (note->prio == 10) {
             prio = 11;
         } else {
@@ -876,29 +876,29 @@ void SndStartLayerVoice(u16 *layerOffset, u8 slotIndex) {
         return;
     }
 
-    if (sndState->slot[slotIndex].flags & 1) {
-        sndState->voice[voice].type = 2;
+    if (sndState->slot[slotIndex].flags & SND_SLOT_OWN_LEVEL) {
+        sndState->voice[voice].type = SND_VOICE_NOTE_OWN_LEVEL;
     } else {
-        sndState->voice[voice].type = 1;
+        sndState->voice[voice].type = SND_VOICE_NOTE;
     }
     sndState->voice[voice].startCommand = sndState->command;
     sndState->voice[voice].slot = slotIndex;
     sndState->voice[voice].note = note;
     sndState->voice[voice].layer = layer;
     sndState->voice[voice].rnd = rnd;
-    vflags = 0x80;
-    if (sndState->slot[slotIndex].flags & 1) {
-        vflags |= 0x40;
+    vflags = SND_VOICE_IN_USE;
+    if (sndState->slot[slotIndex].flags & SND_SLOT_OWN_LEVEL) {
+        vflags |= SND_VOICE_HAS_OWN_LEVEL;
     }
     if (note->flags & 0x80) {
-        vflags |= 8;
+        vflags |= SND_VOICE_IGNORES_KEY_OFF;
     }
     sndState->voice[voice].flags = vflags;
     if (sndState->slot[slotIndex].sustain != 0) {
-        sndState->voice[voice].flags |= 1;
+        sndState->voice[voice].flags |= SND_VOICE_SUSTAINED;
     }
     sndState->voice[voice].exclusiveGroup = note->exclusiveGroup;
-    if (sndState->slot[slotIndex].flags & 1) {
+    if (sndState->slot[slotIndex].flags & SND_SLOT_OWN_LEVEL) {
         if (note->prio == 10) {
             sndState->voice[voice].prio = 0x8B;
         } else {
@@ -1368,7 +1368,7 @@ s32 SndCheckExclusiveGroup(SndNote *note) {
     if (flags == 0) goto end;
     if (flags == 0x80) {
         for (i = 0; i < 64; i++) {
-            if ((sndState->voice[i].type == 1 || sndState->voice[i].type == 2) &&
+            if ((sndState->voice[i].type == SND_VOICE_NOTE || sndState->voice[i].type == SND_VOICE_NOTE_OWN_LEVEL) &&
                 sndState->voice[i].exclusiveMode == 0x80 &&
                 (sndState->voice[i].startCommand & 0x0F7F00FF) == (sndState->command & 0x0F7F00FF)) {
                 SndReleaseVoice(i);
@@ -1376,7 +1376,7 @@ s32 SndCheckExclusiveGroup(SndNote *note) {
         }
     } else if (flags & 1) {
         for (i = 0; i < 64; i++) {
-            if ((sndState->voice[i].type == 1 || sndState->voice[i].type == 2) &&
+            if ((sndState->voice[i].type == SND_VOICE_NOTE || sndState->voice[i].type == SND_VOICE_NOTE_OWN_LEVEL) &&
                 sndState->voice[i].exclusiveMode == 0x81 &&
                 (sndState->voice[i].startCommand & 0x0F00000F) == (sndState->command & 0x0F00000F) &&
                 sndState->voice[i].exclusiveGroup == note->exclusiveGroup) {
@@ -1385,7 +1385,7 @@ s32 SndCheckExclusiveGroup(SndNote *note) {
         }
     } else if (flags & 2) {
         for (i = 0; i < 64; i++) {
-            if ((sndState->voice[i].type == 1 || sndState->voice[i].type == 2) &&
+            if ((sndState->voice[i].type == SND_VOICE_NOTE || sndState->voice[i].type == SND_VOICE_NOTE_OWN_LEVEL) &&
                 sndState->voice[i].exclusiveMode == 0x82 &&
                 (sndState->voice[i].startCommand & 0x0F00000F) == (sndState->command & 0x0F00000F) &&
                 sndState->voice[i].exclusiveGroup == note->exclusiveGroup) {
@@ -1395,7 +1395,7 @@ s32 SndCheckExclusiveGroup(SndNote *note) {
         }
     } else if (flags & 4) {
         for (i = 0; i < 64; i++) {
-            if ((sndState->voice[i].type == 1 || sndState->voice[i].type == 2) &&
+            if ((sndState->voice[i].type == SND_VOICE_NOTE || sndState->voice[i].type == SND_VOICE_NOTE_OWN_LEVEL) &&
                 sndState->voice[i].exclusiveMode == 0x84 &&
                 (sndState->voice[i].startCommand & 0x0F000000) == (sndState->command & 0x0F000000) &&
                 sndState->voice[i].exclusiveGroup == note->exclusiveGroup) {
@@ -1404,7 +1404,7 @@ s32 SndCheckExclusiveGroup(SndNote *note) {
         }
     } else if (flags & 8) {
         for (i = 0; i < 64; i++) {
-            if ((sndState->voice[i].type == 1 || sndState->voice[i].type == 2) &&
+            if ((sndState->voice[i].type == SND_VOICE_NOTE || sndState->voice[i].type == SND_VOICE_NOTE_OWN_LEVEL) &&
                 sndState->voice[i].exclusiveMode == 0x88 &&
                 (sndState->voice[i].startCommand & 0x0F000000) == (sndState->command & 0x0F000000) &&
                 sndState->voice[i].exclusiveGroup == note->exclusiveGroup) {
@@ -1456,7 +1456,7 @@ s16 SndCalcSlotVolume(SndLayer *layer, SndNote *info, u8 slot, u8 velocity, f32 
         } else {
             level = -960.0f;
         }
-        if (sndState->slot[slot].flags & 1) {
+        if (sndState->slot[slot].flags & SND_SLOT_OWN_LEVEL) {
             result = sndState->flaggedSlotLevel[sndState->curBank];
         } else {
             v = sndState->mix[sndState->curBank].bankVolume;
@@ -1649,11 +1649,11 @@ void SndKillVoices(u32 event) {
                 SndKillVoice(i);
             }
         } else if (event == 0xA0000200) {
-            if (sndState->voice[i].type == 1) {
+            if (sndState->voice[i].type == SND_VOICE_NOTE) {
                 SndKillVoice(i);
             }
         } else if (event == 0xA0000300) {
-            if (sndState->voice[i].type == 2 && !(sndState->voice[i].prio & 0x80)) {
+            if (sndState->voice[i].type == SND_VOICE_NOTE_OWN_LEVEL && !(sndState->voice[i].prio & 0x80)) {
                 SndKillVoice(i);
             }
         } else if (event == 0xA0001100) {
@@ -1661,11 +1661,11 @@ void SndKillVoices(u32 event) {
                 SndKillVoice(i);
             }
         } else if (event == 0xA0001200) {
-            if (sndState->voice[i].type == 1 && (sndState->voice[i].startCommand & 0xF) == bankIndex) {
+            if (sndState->voice[i].type == SND_VOICE_NOTE && (sndState->voice[i].startCommand & 0xF) == bankIndex) {
                 SndKillVoice(i);
             }
         } else if (event == 0xA0001300) {
-            if (sndState->voice[i].type == 2 && (sndState->voice[i].startCommand & 0xF) == bankIndex &&
+            if (sndState->voice[i].type == SND_VOICE_NOTE_OWN_LEVEL && (sndState->voice[i].startCommand & 0xF) == bankIndex &&
                 !(sndState->voice[i].prio & 0x80)) {
                 SndKillVoice(i);
             }

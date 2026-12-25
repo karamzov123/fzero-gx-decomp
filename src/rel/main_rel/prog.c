@@ -48,6 +48,19 @@ extern GXRenderModeObj GXPal528IntDf;
 extern GXRenderModeObj GXEurgb60Hz480IntDf;
 #endif
 
+/* prog_question->state */
+#define PROG_ASK 0
+#define PROG_NOTHING 1  /* draws nothing; nothing sets it */
+#define PROG_ANSWERED 2
+#define PROG_SWITCH 3  /* the screen changes its mode */
+#define PROG_SHOW_ANSWER 4
+#define PROG_RESTART 5  /* the title asks again after a fade */
+
+/* tv_mode_question.state (PAL) */
+#define TV_MODE_ASK 0
+#define TV_MODE_SHOW_ANSWER 1
+#define TV_MODE_DONE 2
+
 void prog_draw_question(void);
 s32 prog_step_question(void);
 void screen_apply_mode(u32 *mode);
@@ -153,7 +166,7 @@ void prog_start_question(void) {
 #if VERSION != VERSION_PAL
     screen_mode = 0;
     if ((s32)prog_question->enabled != 0) {
-        prog_question->state = 0;
+        prog_question->state = PROG_ASK;
         prog_question->progressive = 1;
         prog_question->timer = 600;
     }
@@ -194,7 +207,7 @@ void prog_draw_question(void) {
     font_set_z(0.1f);
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     switch (prog_question->state) {
-    case 0:
+    case PROG_ASK:
         font_set_pos(320.0f, 184.0f);
         font_print_furigana_markup(s_display_in);
         font_set_pos(320.0f, 221.0f);
@@ -212,7 +225,7 @@ void prog_draw_question(void) {
             font_print(s_cursor_no);
         }
         break;
-    case 4:
+    case PROG_SHOW_ANSWER:
         font_set_pos(320.0f, 184.0f);
         font_print_furigana_markup(s_set_to);
         font_set_pos(320.0f, 258.0f);
@@ -224,7 +237,7 @@ void prog_draw_question(void) {
             font_print_furigana_markup(s_interlace);
         }
         break;
-    case 1:
+    case PROG_NOTHING:
         return;
     }
 }
@@ -358,26 +371,26 @@ void prog_draw_question(void) {
     font_set_z(0.1f);
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     switch (prog_question->state) {
-    case 0:
-    case 5:
+    case PROG_ASK:
+    case PROG_RESTART:
         font_set_pos(320.0f, 184.0f);
         font_print_furigana_markup(displayIn[main_language]);
         font_set_pos(320.0f, 221.0f);
         font_print_furigana_markup(progQuestion[main_language]);
         font_set_pos(256.0f, 258.0f);
         font_print_furigana_markup(yes[main_language]);
-        if ((s32)prog_question->progressive == 1 && prog_question->state != 5) {
+        if ((s32)prog_question->progressive == 1 && prog_question->state != PROG_RESTART) {
             font_set_pos(256.0f, 258.0f);
             font_print(cursorYes[main_language]);
         }
         font_set_pos(384.0f, 258.0f);
         font_print_furigana_markup(no[main_language]);
-        if ((s32)prog_question->progressive != 1 && prog_question->state != 5) {
+        if ((s32)prog_question->progressive != 1 && prog_question->state != PROG_RESTART) {
             font_set_pos(384.0f, 258.0f);
             font_print(cursorNo[main_language]);
         }
         break;
-    case 4:
+    case PROG_SHOW_ANSWER:
         font_set_pos(320.0f, 184.0f);
         font_print_furigana_markup(setTo[main_language]);
         font_set_pos(320.0f, 221.0f);
@@ -397,7 +410,7 @@ void prog_draw_question(void) {
             font_print_furigana_markup(wasSet[main_language]);
         }
         break;
-    case 1:
+    case PROG_NOTHING:
         return;
     }
 }
@@ -423,12 +436,12 @@ s32 prog_step_question(void) {
     }
     button_a = PAD_BIT(pad_any_buttons.pressed.buttons, PAD_A);
     switch (prog_question->state) {
-    case 0:
+    case PROG_ASK:
 #if VERSION != VERSION_JPN
         screen_fade_set_alpha(0.0f);
 #endif
         if (((u32)PPC_CNTLZW(((-2147483647 - 1) - OSGetResetCode())) >> 5) != 0) {
-            prog_question->state = 2;
+            prog_question->state = PROG_ANSWERED;
         } else {
             if (left != 0) {
                 prog_question->progressive = 1;
@@ -436,11 +449,11 @@ s32 prog_step_question(void) {
                 prog_question->progressive = 0;
             }
             if ((--prog_question->timer) <= 0 || button_a != 0) {
-                prog_question->state = 2;
+                prog_question->state = PROG_ANSWERED;
             }
         }
         break;
-    case 2:
+    case PROG_ANSWERED:
         if ((s32)prog_question->progressive == 1) {
             prog_question->timer = 100;
             OSSetProgressiveMode(1);
@@ -448,25 +461,25 @@ s32 prog_step_question(void) {
             prog_question->timer = 1;
             OSSetProgressiveMode(0);
         }
-        prog_question->state = 3;
+        prog_question->state = PROG_SWITCH;
         break;
-    case 3:
+    case PROG_SWITCH:
         if (--prog_question->timer <= 0) {
-            prog_question->state = 4;
+            prog_question->state = PROG_SHOW_ANSWER;
             prog_question->timer = 300;
         } else if (prog_question->timer == 70) {
             av_system_set_render_mode(1);
         }
         break;
-    case 4:
+    case PROG_SHOW_ANSWER:
         if ((--prog_question->timer) <= 0 || button_a != 0) {
             return 1;
         }
         break;
 #if VERSION != VERSION_JPN
-    case 5:
+    case PROG_RESTART:
         if (fade_is_active() == 0) {
-            prog_question->state = 0;
+            prog_question->state = PROG_ASK;
             prog_question->progressive = 1;
             prog_question->timer = 600;
         }
@@ -738,7 +751,7 @@ s32 prog_is_question_open(void) {
 
     if (mode_current_submode == SMD_TITLE_PROG) {
         state = prog_question->state;
-        if (state == 0 || state == 5) {
+        if (state == PROG_ASK || state == PROG_RESTART) {
             result = 1;
         }
     }
@@ -750,7 +763,7 @@ s32 prog_is_question_restarting(void) {
     s32 result = 0;
 
     if (mode_current_submode == SMD_TITLE_PROG) {
-        if (prog_question->state == 5) {
+        if (prog_question->state == PROG_RESTART) {
             result = 1;
         }
     }
@@ -760,7 +773,7 @@ s32 prog_is_question_restarting(void) {
 
 void prog_restart_question(void) {
     fade_begin(SCREEN_FADE_OUT, 0x3c, prog_question_fade_arg);
-    prog_question->state = 5;
+    prog_question->state = PROG_RESTART;
 }
 #endif
 
@@ -771,7 +784,7 @@ static char *tv_mode_text(s16 message, s16 language);
 void tv_mode_start_question(void) {
     tv_mode_question.use60 = savedEuRgb60Mode != 0;
     tv_mode_question.timer = 0;
-    tv_mode_question.state = 0;
+    tv_mode_question.state = TV_MODE_ASK;
     OSSetEuRgb60Mode(0);
     screen_apply_mode(&screen_mode);
     tv_mode_language = main_language;
@@ -794,7 +807,7 @@ s16 tv_mode_update_question(void) {
     font_set_z(0.1f);
     font_set_space_scale(0.5f);
     switch (tv_mode_question.state) {
-    case 0:
+    case TV_MODE_ASK:
         font_set_pos(320.0f, 240.0f);
         font_set_scale(0.75f, 0.75f);
         font_printf(tv_mode_text(0, tv_mode_language));
@@ -829,17 +842,17 @@ s16 tv_mode_update_question(void) {
         answer = tv_mode_question.use60 + move;
         tv_mode_question.use60 = CLAMP_LOW_FIRST(answer, 0, 1);
         if (tv_mode_question.timer > 600 || (tv_mode_question.timer > 60 && PAD_BIT(pad_any_buttons.pressed.buttons, PAD_A))) {
-            tv_mode_question.state = 1;
+            tv_mode_question.state = TV_MODE_SHOW_ANSWER;
             tv_mode_question.timer = 0;
         }
         break;
-    case 1:
+    case TV_MODE_SHOW_ANSWER:
         font_set_pos(320.0f, 240.0f);
         font_set_scale(0.75f, 0.75f);
         rate = tv_mode_question.use60 ? 60 : 50;
         font_printf(tv_mode_text(3, tv_mode_language), rate);
         if (tv_mode_question.timer > 180 || (tv_mode_question.timer > 60 && PAD_BIT(pad_any_buttons.pressed.buttons, PAD_A))) {
-            tv_mode_question.state = 2;
+            tv_mode_question.state = TV_MODE_DONE;
             if (tv_mode_question.use60) {
                 OSSetEuRgb60Mode(1);
             } else {
@@ -848,7 +861,7 @@ s16 tv_mode_update_question(void) {
             screen_apply_mode(&screen_mode);
         }
         break;
-    case 2:
+    case TV_MODE_DONE:
         return 1;
     }
     tv_mode_question.timer++;

@@ -1,3 +1,4 @@
+#include "game/load_command.h"
 #include "rel/main_rel/alloc_api.h"
 #include "rel/main_rel/mdlload_api.h"
 #include "dol/av.h"
@@ -64,8 +65,8 @@ void scene_models_load_common(void) {
 
 // Queues the two effect model files for loading.
 void scene_models_preload_effects(void) {
-    load_queue_file("init/efcmdl.tpl", 1);
-    load_queue_file("init/efcmdl.gma", 1);
+    load_queue_file("init/efcmdl.tpl", LOAD_CMD_FILE);
+    load_queue_file("init/efcmdl.gma", LOAD_CMD_FILE);
 }
 
 void scene_models_load_effects(void) {
@@ -97,9 +98,9 @@ void scene_models_preload(u32 index) {
 void scene_models_preload_named(u32 index, char *name) {
     char buffer[128];
     sprintf(buffer, "%s.tpl", name);
-    load_queue_file(buffer, 1);
+    load_queue_file(buffer, LOAD_CMD_FILE);
     sprintf(buffer, "%s.gma", name);
-    load_queue_file(buffer, 1);
+    load_queue_file(buffer, LOAD_CMD_FILE);
 }
 
 // Loads one scene model set into its slot.

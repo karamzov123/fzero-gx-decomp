@@ -1,3 +1,4 @@
+#include "game/rumble.h"
 #include "game/sound_id.h"
 #include "game/main_rel/car_flags.h"
 #include "game/course_id.h"
@@ -927,7 +928,7 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
         if (both_cpu) damage0 *= 0.001f;
         if (car_b->flags & BODY_ENERGY_OUT) damage0 *= 0.3f;
         if (a_takes_damage && !car_a->collide_damage_timer && car_phys_take_damage(car_a,damage0)) destroyed_a = 1;
-        RumbleSetUnlessRetired(car_a->port,(void *)4,(void *)12);
+        RumbleSetUnlessRetired(car_a->port,(void *)RUMBLE_HALF_BRAKE,(void *)12);
         mathutil_mtxA_from_mtx(car_b->body_mtx);
         psvec_scale(&normal,0.5f,&half_normal);
         mathutil_mtxA_rigid_inv_tf_vec(&half_normal,&half_normal);
@@ -946,15 +947,15 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
             car_phys_reward_destroy(car_a);
             if (car_a->camera_slot != -1 && !(car_a->flags & (BODY_CPU | BODY_CPU_CONTROL))) sound_se_play(SE_MACHINE_DESTROYED);
         }
-        RumbleSetUnlessRetired(car_b->port,(void *)4,(void *)12);
+        RumbleSetUnlessRetired(car_b->port,(void *)RUMBLE_HALF_BRAKE,(void *)12);
         damage = damage0+damage;
         }
         if (damage > 0.4) {
-            RumbleSetUnlessRetired(car_a->port,(void *)2,(void *)9);
-            RumbleSetUnlessRetired(car_b->port,(void *)2,(void *)9);
+            RumbleSetUnlessRetired(car_a->port,(void *)RUMBLE_ON,(void *)9);
+            RumbleSetUnlessRetired(car_b->port,(void *)RUMBLE_ON,(void *)9);
         } else if (damage > 0.1) {
-            RumbleSetUnlessRetired(car_a->port,(void *)3,(void *)9);
-            RumbleSetUnlessRetired(car_b->port,(void *)3,(void *)9);
+            RumbleSetUnlessRetired(car_a->port,(void *)RUMBLE_HALF,(void *)9);
+            RumbleSetUnlessRetired(car_b->port,(void *)RUMBLE_HALF,(void *)9);
         }
         if (car_a->flags & BODY_ENERGY_OUT) car_a->energy = 0.0f;
         if (car_b->flags & BODY_ENERGY_OUT) car_b->energy = 0.0f;
@@ -1193,7 +1194,7 @@ void car_phys_crash(CarBody *self) {
     result = car_get_data(self->index);
     if ((self->flags2 & BODY2_WRECKED) == 0) {
         if ((s8)(u8)self->port != -1) {
-            RumbleSetUnlessRetired((s8)(u8)self->port, (void *)(2), (void *)(0x1e));
+            RumbleSetUnlessRetired((s8)(u8)self->port, (void *)(RUMBLE_ON), (void *)(0x1e));
         }
         zero = 0.0f;
         self->flags |= BODY_OUT_OF_COURSE;
@@ -1827,11 +1828,11 @@ void car_phys_collide_course(CarBody *obj)
         }
         if ((obj->flags & BODY_LANDED) && obj->speed > 0.1) {
             if (collisionLength > 2.0) {
-                RumbleSetUnlessRetired(obj->port, (void *)2, (void *)9);
+                RumbleSetUnlessRetired(obj->port, (void *)RUMBLE_ON, (void *)9);
             } else if (collisionLength > 0.5) {
-                RumbleSetUnlessRetired(obj->port, (void *)3, (void *)9);
+                RumbleSetUnlessRetired(obj->port, (void *)RUMBLE_HALF, (void *)9);
             } else {
-                RumbleSetUnlessRetired(obj->port, (void *)4, (void *)9);
+                RumbleSetUnlessRetired(obj->port, (void *)RUMBLE_HALF_BRAKE, (void *)9);
             }
         }
     }
@@ -1873,11 +1874,11 @@ void car_phys_collide_course(CarBody *obj)
             }
             if (obj->speed > 0.1f) {
                 if (damage > 0.4) {
-                    RumbleSetUnlessRetired(obj->port, (void *)2, (void *)9);
+                    RumbleSetUnlessRetired(obj->port, (void *)RUMBLE_ON, (void *)9);
                 } else if (damage > 0.2) {
-                    RumbleSetUnlessRetired(obj->port, (void *)3, (void *)9);
+                    RumbleSetUnlessRetired(obj->port, (void *)RUMBLE_HALF, (void *)9);
                 } else {
-                    RumbleSetUnlessRetired(obj->port, (void *)4, (void *)9);
+                    RumbleSetUnlessRetired(obj->port, (void *)RUMBLE_HALF_BRAKE, (void *)9);
                 }
             }
             if ((obj->flags & BODY_HIT_WALL) && obj->restart_timer == 0 && obj->no_damage_timer == 0) {
@@ -2052,7 +2053,7 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
         if (boost_ratio < 0.2f)
             boost_ratio = 0.2f;
         car->boost_thrust = car->boost_thrust + ((2.0f * car->boost_power) * boost_ratio);
-        RumbleSetUnlessRetired(car->port, (void *)3, (void *)15);
+        RumbleSetUnlessRetired(car->port, (void *)RUMBLE_HALF, (void *)15);
         if (car->dash_plate_count < 100)
             car->dash_plate_count++;
     } else if (car->boost_timer) {
@@ -2071,7 +2072,7 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
         if (car->boost_count < 100)
             car->boost_count++;
         car->boost_thrust = car->boost_thrust + (car->boost_power * boost_ratio);
-        RumbleSetUnlessRetired(car->port, (void *)1, (void *)15);
+        RumbleSetUnlessRetired(car->port, (void *)RUMBLE_ON_BRAKE, (void *)15);
     } else {
         car->flags &= ~(BODY_BOOSTING | BODY_BOOST_PRESSED | BODY_PLATE_BOOST);
         car->boost_thrust = car->boost_thrust - ((4.0f + (0.5f * car->boost_thrust)) / 60.0f);
@@ -4005,7 +4006,7 @@ void car_phys_update_wreck(CarBody *body) {
                 body->flags2 |= BODY2_EXPLODES;
                 car->flags |= CAR_FLAG_DESTROYED;
                 if ((s8)(u8)body->port != -1) {
-                    RumbleSetUnlessRetired((s8)(u8)body->port, (void *)(2), (void *)(0x1e));
+                    RumbleSetUnlessRetired((s8)(u8)body->port, (void *)(RUMBLE_ON), (void *)(0x1e));
                 }
             }
             if (game_total_frame_count + body->index == 0) {

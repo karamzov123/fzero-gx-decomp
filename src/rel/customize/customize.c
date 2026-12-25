@@ -1,3 +1,4 @@
+#include "game/load_command.h"
 #include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
@@ -451,16 +452,16 @@ static void preload_archives(void) {
     s16 k;
     s32 id;
 
-    load_queue_file("vehicle/vehicle_sel.arc.lz", 2);
-    load_queue_file("vehicle_parts/parts_all.arc.lz", 2);
+    load_queue_file("vehicle/vehicle_sel.arc.lz", LOAD_CMD_FILE_LOCKED);
+    load_queue_file("vehicle_parts/parts_all.arc.lz", LOAD_CMD_FILE_LOCKED);
     for (k = 0; k < 0x2C; k++) {
         ShopItem info;
         game_progress_get_item(k, &info);
         if (info.kind == 1 && (id = info.content_id) >= 0) {
             sprintf(tpl, "%s/selst%02d.tpl.lz", "stage", id);
             sprintf(gma, "%s/selst%02d.gma.lz", "stage", id);
-            load_queue_file(tpl, 1);
-            load_queue_file(gma, 1);
+            load_queue_file(tpl, LOAD_CMD_FILE);
+            load_queue_file(gma, LOAD_CMD_FILE);
         }
     }
 }

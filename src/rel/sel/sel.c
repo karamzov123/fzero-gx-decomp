@@ -1,3 +1,4 @@
+#include "game/load_command.h"
 #include "game/sound_id.h"
 #include "game/main_rel/car_flags.h"
 #include "game/race_state.h"
@@ -520,7 +521,7 @@ void _prolog(void) {
         sel_stream_buffer = alloc_from_heap(__OSCurrHeap, size, sel_str_file_sel, 0x2ED);
         load_queue_set_stream_buffer((uintptr_t)sel_stream_buffer, size);
         load_queue_set_aram_cursor((load_get_aram_end() & ~0x1F) - sel_vehicle_archive_size);
-        load_queue_file("vehicle/vehicle_sel.arc.lz", 2);
+        load_queue_file("vehicle/vehicle_sel.arc.lz", LOAD_CMD_FILE_LOCKED);
         load_queue_call(sel_store_aram_cursor, game_save_aram_cursors);
         if (!(state->flags & SELECT_START_AT_COURSE)) {
             scene_models_preload(SCENE_MODELS_SEL);
@@ -5141,12 +5142,12 @@ s16 sel_update_car_map(RaceSelect *setup) {
             if (race_select.mode != RACE_MODE_GRAND_PRIX) {
                 vehicle = setup->players[i].car;
                 if (!(race_select.flags & SELECT_NO_MODELS) && vehicle <= 40) {
-                    load_queue_file((sels_get_rob_arc_path(vehicle, sel_rob_lod_mask)), 1);
+                    load_queue_file((sels_get_rob_arc_path(vehicle, sel_rob_lod_mask)), LOAD_CMD_FILE);
                     av_file_change_dir("vehicle");
                     av_file_change_dir((car_get_file_name(vehicle, path, 0)));
                     for (k = 5; k <= 7; k++) {
                         car_get_tex_file_name(vehicle, name, k, 0);
-                        load_queue_file(name, 1);
+                        load_queue_file(name, LOAD_CMD_FILE);
                     }
                     av_file_change_dir("../../");
                 }
@@ -5160,8 +5161,8 @@ s16 sel_update_car_map(RaceSelect *setup) {
                 scene_models_preload(SCENE_MODELS_SEL);
                 sprintf(tpl, "stage/selst%02d.tpl.lz", stage);
                 sprintf(gma, "stage/selst%02d.gma.lz", stage);
-                load_queue_file(tpl, 1);
-                load_queue_file(gma, 1);
+                load_queue_file(tpl, LOAD_CMD_FILE);
+                load_queue_file(gma, LOAD_CMD_FILE);
                 load_set_lock_new_slots(0);
             }
             sels_set_time_limit(0);

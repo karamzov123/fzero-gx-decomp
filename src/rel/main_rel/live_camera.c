@@ -1,3 +1,4 @@
+#include "game/load_command.h"
 #include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
@@ -2695,7 +2696,7 @@ void live_camera_preload_data(s32 course_id) {
         sprintf(buf, live_camera_str_stage_demo_bin_format, course_id);
         if (load_queue_file(buf, 1) == -1) {
             sprintf(buf, live_camera_str_stage_demo_1_bin);
-            load_queue_file(buf, 1);
+            load_queue_file(buf, LOAD_CMD_FILE);
         }
     } else if (mode_current == MD_WINNING) {
         if (game_race_result.flags & 2) {
@@ -2716,12 +2717,12 @@ void live_camera_preload_data(s32 course_id) {
         } else {
             sprintf(buf, live_camera_str_stage_demo_50_end_bin);
         }
-        load_queue_file(buf, 1);
+        load_queue_file(buf, LOAD_CMD_FILE);
     } else {
         sprintf(buf, live_camera_str_stage_bin_format, course_id);
         if (load_queue_file(buf, 1) == -1) {
             sprintf(buf, live_camera_str_stage_1_bin);
-            load_queue_file(buf, 1);
+            load_queue_file(buf, LOAD_CMD_FILE);
         }
     }
     if (course_id == COURSE_WINNING) {
@@ -2731,12 +2732,12 @@ void live_camera_preload_data(s32 course_id) {
     sprintf(buf, live_camera_str_bin_format, course_id);
     if (load_queue_file(buf, 1) == -1) {
         sprintf(buf, live_camera_str_1_bin);
-        load_queue_file(buf, 1);
+        load_queue_file(buf, LOAD_CMD_FILE);
     }
     sprintf(buf, live_camera_str_ball_bin_format, course_id);
     if (load_queue_file(buf, 1) == -1) {
         sprintf(buf, live_camera_str_ball_1_bin);
-        load_queue_file(buf, 1);
+        load_queue_file(buf, LOAD_CMD_FILE);
     }
     av_file_change_dir(live_camera_str_parent_dir);
 }

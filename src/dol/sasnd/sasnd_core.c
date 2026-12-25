@@ -156,7 +156,7 @@ void SndInitState(u32 externalMemory, u32 bankRamSize, u32 waveRamSize, u32 bank
     }
 
     for (i = 0; i < 64; i++) {
-        sndState->voice[i].type = 0xFF;
+        sndState->voice[i].type = SND_VOICE_FREE;
         sndState->voice[i].note = 0;
         sndState->voice[i].layer = 0;
         sndState->voice[i].obj = 0;
