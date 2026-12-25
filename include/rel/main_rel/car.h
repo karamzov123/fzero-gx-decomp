@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_CAR_H
 #define REL_MAIN_REL_CAR_H
 
+#include "dol/av_model_archive.h"
 #include "types.h"
 #include "game/main_rel/rob_types.h"
 #include "game/race_result.h"
@@ -15,7 +16,7 @@
 extern char rob_test_name_str_gazelle[];
 
 // car_common_textures: .bss size 0xC, 6 refs from car.c
-extern void *car_common_textures;
+extern struct AvTextureList *car_common_textures;
 
 // rob_test_cursor: .bss size 0x4, 0 refs from car.c
 extern s32 rob_test_cursor;

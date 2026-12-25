@@ -26,7 +26,7 @@ typedef struct CarPart {
     s16 index;
     u8 pad_2[0x1E];
     CarFmi fmi;
-    void *textures;
+    struct AvTextureList *textures;
     AvModelArchive *lods[6];
     u8 pad_35C[4];
 } CarPart;

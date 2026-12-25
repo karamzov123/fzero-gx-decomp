@@ -346,7 +346,7 @@ struct AvTextureList *archive_load_tpl(const char *path) {
 
 /* fzgx:begin archive_load_tpl_copy */
 struct AvTextureList *archive_load_tpl_copy(const char *path, void **out_copy, u32 *out_size) {
-    void *ret;
+    struct AvTextureList *ret;
     void *lookup;
     void *tpl_data;
     ARCFileInfo info1;

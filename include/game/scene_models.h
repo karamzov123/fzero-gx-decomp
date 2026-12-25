@@ -51,6 +51,6 @@ enum {
 extern AvModelArchive *common_models; /* init/common.gma */
 extern AvModelArchive *effect_models; /* init/efcmdl.gma, loaded for races */
 extern AvModelArchive *scene_models[SCENE_MODELS_COUNT];
-extern void *car_common_textures; /* carcmntex.tpl */
+extern struct AvTextureList *car_common_textures; /* carcmntex.tpl */
 
 #endif

@@ -1,3 +1,4 @@
+#include "dol/av_model_archive.h"
 #include "dol/runtime.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
 #include "rel/main_rel/game_api.h"
@@ -339,7 +340,7 @@ void parts_load_car(PartSelection *selection, CarPart *parts) {
     s16 i;
     s16 part;
     u8 c;
-    void *model;
+    AvModelArchive *model;
     char gma[0x20];
     char fmi[0x20];
 

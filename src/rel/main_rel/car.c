@@ -85,8 +85,8 @@
 
 
 typedef struct CarCrashModel {
-    void *model;
-    void *tex;
+    AvModelArchive *model;
+    struct AvTextureList *tex;
 } CarCrashModel;
 
 #include "game/effect.h"
@@ -378,7 +378,7 @@ const f32 car_enlarged_scales[4] = {3.0f, 2.0f, 2.0f, 1.5f};
 static u8 car_debug_enabled = 0;
 static Car *car_override_color_car = 0;
 static EmbProjection *car_emb_projection_buffer;
-void *car_common_textures;
+struct AvTextureList *car_common_textures;
 static u32 car_total_vtx_num;
 static u32 car_total_tex_size;
 static CarHook car_calc_callback;
@@ -1184,7 +1184,7 @@ static inline s8 car_has_data(Car *car) {
 
 static inline void car_free_tex_lists(Car *car) {
     s16 i;
-    void *tex;
+    struct AvTextureList *tex;
 
     car->body = 0;
     for (i = 0; i < 4; i++) {
@@ -1291,7 +1291,7 @@ void car_free_stock_array(Car *cars) {
     Car *car;
     s32 i;
     void *common_tex;
-    void *ptr;
+    AvModelArchive *ptr;
     car = cars;
     for (i = 0; (s8)i < 41; car++, i++) {
     car_free_data(car);
@@ -1600,7 +1600,7 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
     u8 n;
     s16 i;
     u8 slot;
-    void *texture;
+    struct AvTextureList *texture;
     s32 common;
     AvModelArchive *model;
     CarModel **list;
@@ -1848,8 +1848,8 @@ void car_load_stock_emblem_models(CarEmblemModel *models, s16 idx, s16 mask)
 /* fzgx:begin car_free_stock_emblem_models */
 void car_free_stock_emblem_models(CarEmblemModel *models) {
     CarEmblemModel *emblem;
-    void *tex;
-    void *model;
+    struct AvTextureList *tex;
+    AvModelArchive *model;
     {
         s32 i;
         emblem = models;

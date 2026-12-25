@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_SEL_STATIC_DISP_H
 #define REL_MAIN_REL_SEL_STATIC_DISP_H
 
+#include "dol/av_model_archive.h"
 #include "types.h"
 #include "game/main_rel/car_progress.h"
 #include "game/pad.h"
@@ -55,7 +56,7 @@ extern s32 result_list_race_shown;
 extern u8 result_page_rows;
 
 // car_common_textures: .bss size 0xC
-extern void *car_common_textures;
+extern struct AvTextureList *car_common_textures;
 
 // result_list_total_shown: .bss size 0x4, 0 refs from sel_static_disp.c
 extern s32 result_list_total_shown;

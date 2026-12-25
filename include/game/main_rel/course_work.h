@@ -1,6 +1,7 @@
 #ifndef GAME_MAIN_REL_COURSE_WORK_H
 #define GAME_MAIN_REL_COURSE_WORK_H
 
+#include "dol/av_model_archive.h"
 #include "types.h"
 #include "dolphin/gx/GXTexObj.h"
 #include "layout_check.h"
@@ -95,7 +96,7 @@ typedef struct CourseFlagLink {
 
 typedef struct CourseFlag {
     u32 cleared_word_00;
-    void *model;
+    AvModelArchive *model;
     u32 cleared_word_08;
     u32 node_count;
     u32 link_count;

@@ -1,6 +1,7 @@
 #ifndef GAME_MOTES_H
 #define GAME_MOTES_H
 
+#include "dol/av_model_archive.h"
 #include "types.h"
 #include "game/vec3.h"
 
@@ -30,7 +31,7 @@ typedef struct Mote {
 /* the model that carries their texture */
 typedef struct MoteModel {
     u8 pad_00[0x24];
-    void *texture;
+    struct AvTextureList *texture;
 } MoteModel;
 
 #endif

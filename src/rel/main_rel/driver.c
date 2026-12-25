@@ -479,7 +479,7 @@ static inline s8 driver_get_joint_index(s32 c) {
 void driver_draw(Driver *self, s32 enlarged) {
 	s32 i;
 	Mtx **out;
-	void *model;
+	AvModelArchive *model;
 	CharacterPart *part;
 	AvModel *rec;
 	s32 ok;

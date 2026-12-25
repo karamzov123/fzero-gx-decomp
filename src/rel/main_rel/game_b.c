@@ -35,7 +35,7 @@ AvModelArchive *effect_models;
 uintptr_t effect_model_textures;
 AvModelArchive *scene_models[SCENE_MODELS_COUNT];
 s32 game_scene_model_entries[7];
-void *scene_model_textures[7];
+struct AvTextureList *scene_model_textures[7];
 AvModelArchive *background_model_archive; /* bg/<course>.gma (background.c) */
 
 void scene_models_preload_named(u32 index, char *name);
@@ -50,7 +50,7 @@ void *scene_models_alloc(u32 size) {
 // Loads the textures and models of init/common.
 void scene_models_load_common(void) {
     AvAllocFn previous;
-    void *decoded_data;
+    struct AvTextureList *decoded_data;
     if ((av_system_flags & 1) == 0) {
         common_model_textures = 0;
         common_models = 0;
@@ -70,7 +70,7 @@ void scene_models_preload_effects(void) {
 }
 
 void scene_models_load_effects(void) {
-    void *value;
+    struct AvTextureList *value;
     if (effect_models == 0) {
         value = mdlload_texture_list("init/efcmdl.tpl");
         effect_model_textures = (uintptr_t)value;
