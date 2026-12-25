@@ -67,6 +67,7 @@
 #endif
 
 #include "game/font_info.h"
+#include "dol/printf.h"
 
 /* character spacing table entry (.rodata 1100..2668) */
 typedef struct FontKern {
@@ -93,7 +94,6 @@ typedef struct FontAccent {
 
 void font_grow_text_bounds(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
 void font_grow_highlight_bounds(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
-extern int vsprintf(char *buf, const char *format, __va_list args);
 #include "game/mode.h"
 #include "game/pad_state.h"
 extern u8 __ctype_map[];

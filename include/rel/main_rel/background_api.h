@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_BACKGROUND_API_H
 #define REL_MAIN_REL_BACKGROUND_API_H
 
+#include "dolphin/gx/GXStruct.h"
 #include "game/course_data.h"
 #include "types.h"
 #include "dol/av_model_archive.h"
@@ -34,5 +35,8 @@ void background_init_start_grid(void);
 void background_draw_start_grid(void);
 void background_load_skeletons(CourseObject *obj, s32 count);
 void background_free_skeletons(CourseObject *items, s32 count);
+
+void background_set_add_color(GXColor *color);
+void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mtx mtx);
 
 #endif

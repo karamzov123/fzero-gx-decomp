@@ -1,6 +1,8 @@
 #ifndef REL_MAIN_REL_SEL_STATIC_API_H
 #define REL_MAIN_REL_SEL_STATIC_API_H
 
+#include "game/sel_machine_config.h"
+#include "rel/main_rel/task_types.h"
 #include "game/machine_record.h"
 #include "game/main_rel/car_types.h"
 #include "game/main_rel/parts.h"
@@ -40,5 +42,10 @@ MachineRecord *sels_get_machine_records(void);
 
 extern u16 sel_own_entry_y;
 extern u16 sel_own_entry_x;
+
+void sels_init_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, void *partner_events, s32 *disp_event);
+s32 sels_update_player_wait(PlayerWait *wait);
+void sels_set_machine_records(MachineRecord *value);
+void sels_exit_mini_stage(void *manager, s32 *task);
 
 #endif

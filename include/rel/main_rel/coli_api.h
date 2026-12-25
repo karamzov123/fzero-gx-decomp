@@ -43,4 +43,6 @@ s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 
 void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time);
 
+f32 coli_calc_point_lineseg_distance(Vec3 *point, Vec3 *start, Vec3 *end, Vec3 *closest);
+
 #endif

@@ -6,8 +6,8 @@
  * deferred inlining, so this file is in the opposite order of the retail code. */
 
 #include "msl/string.h"
+#include "sofdec/sfd_lib.h"
 
-extern int sfadxt_stat;
 
 int sftst_debout_siz = 0;
 char *sftst_debout_buf = 0;

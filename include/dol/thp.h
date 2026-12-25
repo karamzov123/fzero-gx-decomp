@@ -28,4 +28,8 @@ u8 JpegDecReadHuffTables(ThpDec *info);
 u8 JpegDecReadFrameHeader(ThpDec *d);
 u8 JpegDecReadQuantTables(ThpDec *decoder);
 
+/* dol/thp/THPDec_draw.c */
+int JpegDecReadInfo(u8 *data, JpegInfo *info);
+int JpegDecReadHeader(JpegCtx *ctx, u8 *status, THPDecoder *work, u8 *data, JpegInfo *info);
+
 #endif

@@ -128,17 +128,11 @@ typedef struct {
 } GameMenuWidget;
 
 #include "dolphin/ar.h"
-extern void sels_init_machine_config(SelMachineConfig *, TaskManager *, TaskManager *, s32 *, s32 *, s32 *);
 #ifdef __MWERKS__
 extern s16 sels_update_machine_config(SelMachineConfig *, TaskManager *, TaskManager *, void *, void *, void *, s32);
 #else
 extern s32 sels_update_machine_config(SelMachineConfig *, TaskManager *, TaskManager *, void *, void *, void *, s32);
 #endif
-extern void sels_update_player_wait(PlayerWait *);
-extern void sels_set_machine_records(void *);
-extern void sels_exit_mini_stage(TaskManager *manager, s32 *task);
-extern void parts_copy_from_record(CarLoadEntry *, MachineRecord *);
-extern void sprite_reset_objects(void);
 #ifdef __MWERKS__
 extern u32 ScrefcSetMode(s32, const void *, s32);
 #else

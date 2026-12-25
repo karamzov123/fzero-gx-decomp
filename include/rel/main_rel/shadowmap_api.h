@@ -12,4 +12,7 @@ void shadowmap_free(ShadowMap *maps, u32 count);
 void shadowmap_set_target(ShadowMap *map, CarBody *target, Car *model);
 void shadowmap_queue_quad(ShadowMap *src, GXColor *color);
 
+void shadowmap_render(ShadowMap *map);
+void shadowmap_update(ShadowMap *entry);
+
 #endif

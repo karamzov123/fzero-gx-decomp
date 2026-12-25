@@ -91,7 +91,6 @@ extern f32 (**av_disp_get_mtx_table(void))[4];
 #include "mathutil_data.h"
 #include "game/game_camera.h"
 #include "minmax.h"
-extern void car_load_array(u8 *cars, u8 *entries, s8 count);
 extern void *car_get_progress(s32 index);
 void rob_init(Rob *rob, s32 idx, u32 mask, u32 mask2);
 void rob_free_motions(Rob *rob);

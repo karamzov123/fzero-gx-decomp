@@ -138,9 +138,7 @@ typedef struct {
 extern void car_draw(Car *car, s8 a, Car *b, s16 c, u8 d, f32 x);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void objput_draw_model(void *);
-extern void light_load_spec(Vec3 *);
 #include "rel/main_rel/task_manager.h"
-extern void car_free_emblem_models(Car *);
 
 void emb_paste_draw_machine_emblems(void);
 void emb_paste_draw_parts_list(s16 language);

@@ -20,4 +20,6 @@ void hud_draw_split_dummy(s32 car_index, s32 x, s32 y);
 void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y);
 void hud_draw_player_number(s32 car_index, s32 x, s32 y);
 
+s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag);
+
 #endif

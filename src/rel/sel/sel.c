@@ -91,7 +91,6 @@ extern u8 sel_half_size_views[0x18];
 
 extern s32 car_map_find_car(s16 *, s16 *, s16, u32, CarMapCell *, s16, s16);
 extern u32 load_queue_set_stream_buffer(uintptr_t buffer, u32 size);
-extern void sels_update_player_wait(void *);
 
 /* functions of this file used before their definition */
 void sel_main(void);
@@ -380,11 +379,9 @@ RenderView sel_car_views[4];
 RenderView sel_rob_views[4];
 
 extern void car_map_init_sel(s16 *, s16, CarMapCell *, s16, s16);
-extern void sels_set_machine_records(void *);
 #include "game/game_main.h"
 extern u8 sel_record_course_id;
 extern int car_map_is_car_available(s16, CarMapCell *, s16, s16);
-extern void sels_init_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, void *partner_events, s32 *disp_event);
 s32 sel_changes_car_map;
 s32 sel_machine_leave_timer;
 SelMachineConfig sel_machine_config;
@@ -408,7 +405,6 @@ extern int link_is_state(void);
 #define link_is_state(records) (link_is_state)()
 #endif
 u8 sel_challenger_standby_frames;
-extern void car_load_array(Car *, CarLoadEntry *, s8);
 extern int link_stub_zero_a(void);
 extern void link_stub_noop(void);
 u8 sel_challenger_standby_is_over;

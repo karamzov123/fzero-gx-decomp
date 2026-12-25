@@ -41,7 +41,6 @@ typedef struct Line3 {
 #include "rel/main_rel/driver_api.h"
 
 extern void objput_draw_model(void *);
-extern void avline_draw_seg_color(Vec3 *, Vec3 *, GXColor *);
 extern void car_draw_main_model(Car *, s8, f32);
 extern void car_calc_part_mtxs_from_joints(Car *, Car *);
 
@@ -61,7 +60,6 @@ extern void car_draw_emblem_part_common(void *car, u32 part, u32 flags, f32 alph
 
 
 
-extern void light_load_spec(Vec3 *v);
 
 /* fzgx:begin car_test_init */
 /* Screens, in the order of mode_names. */

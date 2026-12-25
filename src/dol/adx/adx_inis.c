@@ -16,8 +16,6 @@ s32 adxt_vsync_cnt = 0;          /* V-sync count */
 ADXTHandle adxt_obj[16];   /* ADXT handles */
 
 
-extern int SVM_SetCbSvr(int server_type, SVMServerFunction function, void *object);
-extern void SVM_SetCbSvrId(int server_type, int id, SVMServerFunction function, void *object);
 extern void LSC_EntryErrFunc(AdxErrorCallback callback, void *object);
 int adxt_use_thread_servers = 1;
 /* CRI's build banner; ADXT_Init reads the pointer once (retail keeps the load). */

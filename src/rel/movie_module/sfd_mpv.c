@@ -23,7 +23,6 @@
 #define SFMPV_DELIM_END 0x80
 #define SFMPV_DELIM_HEADERS 0xCC
 
-extern const SfdTransportInterface SFD_tr_ad_adxt;
 
 int SFMPV_Init(SfdHandle *handle);                                         /* SFMPV_Init */
 int SFMPV_Finish(SfdHandle *handle);                                         /* SFMPV_Finish */

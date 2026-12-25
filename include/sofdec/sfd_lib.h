@@ -1,6 +1,7 @@
 #ifndef SOFDEC_SFD_LIB_H
 #define SOFDEC_SFD_LIB_H
 
+#include "sofdec/sfd_config.h"
 #include "sofdec/sftst.h"
 #include "sofdec/sfd_frame.h"
 #include "sofdec/sfd_mpv.h"
@@ -169,5 +170,23 @@ int SFD_SetUsrSj(SfdHandle *handle, int channel, SJ *stream_joint, SfdBufferHand
 
 /* rel/movie_module/sfd_ply.c */
 extern const intptr_t SFPLY_cond_dfl[102];
+
+/* rel/movie_module/sfd_adxt.c */
+extern const SfdTransportInterface SFD_tr_ad_adxt;
+extern int sfadxt_stat;
+/* rel/movie_module/sfd_aoap.c */
+extern const SfdTransportInterface SFD_tr_ao_auto_p;
+/* rel/movie_module/sfd_lib.c */
+int SFD_Init(SfdLibraryConfig *config);
+/* rel/movie_module/sfd_mem.c */
+extern const SfdTransportInterface SFD_tr_in_mem;
+/* rel/movie_module/sfd_mps.c */
+extern const SfdTransportInterface SFD_tr_sd_mps;
+/* rel/movie_module/sfd_mpv.c */
+extern const SfdTransportInterface SFD_tr_vd_mpv;
+/* rel/movie_module/sfd_uo.c */
+extern const SfdTransportInterface SFD_tr_uo;
+/* rel/movie_module/sfd_vom.c */
+extern const SfdTransportInterface SFD_tr_vo_manu;
 
 #endif

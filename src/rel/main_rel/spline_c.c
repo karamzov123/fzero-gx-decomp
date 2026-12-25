@@ -62,7 +62,6 @@ s32 light_diffuse_override_flags[4];
 GXColor light_diffuse_override_colors[4];
 s32 spline_c_unused_four_words[4];
 
-extern void light_load_spec(Vec3 *spec);
 void CalcLights(CalcLightDesc **lights, s32 useOverride, s32 in_view_space, s32 unused) {
     s32 i;
     CalcLightDesc **p;

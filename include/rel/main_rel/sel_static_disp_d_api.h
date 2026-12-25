@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_SEL_STATIC_DISP_D_API_H
 #define REL_MAIN_REL_SEL_STATIC_DISP_D_API_H
 
+#include "game/machine_record.h"
 #include "types.h"
 #include "game/car_load_entry.h"
 #include "game/machine_parameters.h"
@@ -40,5 +41,7 @@ char *parts_get_car_name(s16 body, s16 cockpit, s16 booster, char *out, s16 lang
 extern s32 parts_name_codes[77];
 
 void parts_free_car_emblems(PartEmblem (*emblems)[6]);
+
+void parts_copy_from_record(CarLoadEntry *entry, MachineRecord *record);
 
 #endif

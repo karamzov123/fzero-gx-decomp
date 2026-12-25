@@ -46,7 +46,6 @@ extern u8 som_lz_header[32];
 /* SMB1 mathutil_vec_normalize_len (DOL mathutil asm) */
 /* SMB1 mathutil_mtxA_tf_vec (DOL mathutil asm) */
 extern void car_get_ground_normal(s32 car_index, Vec3 *out);
-extern void background_set_add_color(GXColor *color);
 
 void *mdlload_count_archive_models(AvModelArchive *model);
 void mdlload_count_model(void *resource);

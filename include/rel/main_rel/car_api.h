@@ -183,4 +183,8 @@ Car *car_get_data(s8 index);
 void car_create_update_event(void *race, TaskManager *manager, CarHook car_callback);
 void car_free_stock_array(Car *cars);
 
+void car_load_array(Car *cars, CarLoadEntry *entries, s8 count);
+void car_free_emblem_models(Car *car);
+void car_preload(CarLoadEntry *entry);
+
 #endif

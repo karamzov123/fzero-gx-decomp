@@ -31,6 +31,7 @@
 /* font_init */
 
 #include "game/main_rel/sprite_object.h"
+#include "dol/printf.h"
 
 typedef struct DrawFields {
     u32 image;
@@ -52,7 +53,6 @@ typedef struct DrawFields {
 struct OutlineStyle { GXColor color; f32 x, y; };
 
 extern s32 bitmap_get_image_format(u32);
-extern int vsprintf(char *buf, const char *format, __va_list args);
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);
 #else

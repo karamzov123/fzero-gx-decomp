@@ -46,7 +46,6 @@ extern u32 effect_rand15(void);
 #else
 extern u16 effect_rand15(void);
 #endif
-extern void background_set_add_color(GXColor *color);
 extern void bg_met_init_comets(BgMetWork *);
 extern void bg_met_update_comets(BgMetWork *);
 extern void bg_met_draw_comets(BgMetWork *);

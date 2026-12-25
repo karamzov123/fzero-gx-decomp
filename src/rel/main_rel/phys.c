@@ -83,7 +83,6 @@ extern void phys_split_vec(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_
 extern void phys_set_obj_alpha(f32 value, PhysObj *base);
 extern f32 phys_get_obj_alpha(PhysObj *self);
 #include "game/game_main.h"
-extern void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mtx mtx);
 extern void debug_text_printf(const char *format, ...);
 extern void phys_print_info_at_obj(PhysObj *base, Cb print);
 extern void phys_print_flags_at_obj(void *obj, Cb print);
@@ -131,7 +130,6 @@ extern void * phys_get_obj_accel_ptr(PhysObj *base);
 extern void * phys_get_obj_ang_vel_ptr(PhysObj *base);
 extern f32 phys_get_obj_radius(PhysObj *base);
 extern f32 phys_get_obj_air_drag(PhysObj *base);
-extern void avline_draw_seg_color(Vec3 *a, Vec3 *b, GXColor *color);
 
 char *phys_type_names[6] = {"PYLON", "FLAG0", "ROCK", "SROCK", "COIN", "ETANK"};
 

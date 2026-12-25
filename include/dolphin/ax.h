@@ -314,4 +314,8 @@ void AXSetVoiceAdpcm(AXVPB* p, AXPBADPCM* adpcm);
 /* dol/ax/AXAlloc.c */
 void AXFreeVoice(AXVPB *voice);
 
+/* dol/ax/AXAux.c */
+void AXRegisterAuxACallback(void (*callback)(void *data, void *context), void *context);
+void AXRegisterAuxBCallback(void (*callback)(void *data, void *context), void *context);
+
 #endif

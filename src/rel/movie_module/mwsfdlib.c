@@ -16,18 +16,9 @@ typedef struct SfdTransportInterface SfdTransportInterface;
 
 
 
-extern const SfdTransportInterface SFD_tr_in_mem;
-extern const SfdTransportInterface SFD_tr_sd_mps;
-extern const SfdTransportInterface SFD_tr_vd_mpv;
-extern const SfdTransportInterface SFD_tr_vo_manu;
-extern const SfdTransportInterface SFD_tr_ad_adxt;
-extern const SfdTransportInterface SFD_tr_ao_auto_p;
-extern const SfdTransportInterface SFD_tr_uo;
 
-extern int mwg_vcnt;
 
 extern void LSC_EntryErrFunc(void (*callback)(void *object, const char *message), void *object);
-extern int SFD_Init(SfdLibraryConfig *config);
 extern void MWSFSVM_EntryIdVfunc(int id, int (*function)(void *object), void *object);
 extern void MWSFSVM_EntryMainFunc(int (*function)(void *object), void *object);
 extern void MWSFSVM_EntryIdleFunc(int (*function)(void *object), void *object);

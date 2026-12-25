@@ -9,7 +9,6 @@ LSCObject lsc_obj[16];
 /* read through a volatile lvalue so the access is not optimised away */
 const char *const volatile lsc_build = "\nLSC/GC Ver.2.11 Build:May  9 2003 17:09:53\n";
 
-extern void LSC_Destroy(void *);
 void LSC_Finish(void) {
     u8 local[16];
     int i;

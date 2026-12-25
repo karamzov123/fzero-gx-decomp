@@ -55,8 +55,6 @@ extern void mathutil_mtxA_rotate_y(s16);
 #else
 extern void mathutil_mtxA_rotate_y(s32);
 #endif
-extern void objput_draw_model_immediate_culled(AvModel *obj);
-extern void objput_draw_model_immediate_culled_mtxA(AvModel *obj);
 extern void mathutil_mtxA_rotate_z(s32);
 
 #include "mathutil_data.h"
@@ -66,7 +64,6 @@ extern void mathutil_mtxA_rotate_z(s32);
 extern void gxutil_set_projectionv(f32 *);
 extern AvModelArchive *background_model_archive;
 extern u32 av_disp_calc_tex_size(void *list);
-extern void stcoli_bind_groups(AvModelArchive ***model_sets);
 extern u16 sels_get_cup_course(s16 cup, s16 index);
 extern void stage_unload_select(void);
 #include "game/game_main.h"

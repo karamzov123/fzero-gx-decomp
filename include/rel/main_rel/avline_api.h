@@ -15,4 +15,10 @@ void avline_queue_seg_list(u16 n, AvVertex *src);
 
 void avline_draw_strip_color(u16 n, Vec3 *verts, GXColor *color);
 
+void avline_queue_seg(AvVertex *a, AvVertex *b);
+void avline_draw_seg_color(Vec3 *a, Vec3 *b, GXColor *color);
+void avline_draw_seg_vtx(AvVertex *a, AvVertex *b);
+void avline_draw_strip_vtx(u16 n, AvVertex *verts);
+s32 avline_add_buffered(u16 line_width, u16 count, AvVertex *verts);
+
 #endif

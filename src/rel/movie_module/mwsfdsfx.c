@@ -12,7 +12,6 @@
  * Build setting: the file is compiled with -opt nopropagation (units.json), as the CC0 MK Deception
  * decompilation builds its copy of this CRI file (owner decision, 2026-12-14). */
 
-extern SJ *SJRBF_Create(void *buffer, int size, int extra_size);
 
 void MWSFSFX_CnvFrmInfToSfx(void *object, MwsFrame *frame, void *sfx_frame);
 void mwsftag_GetAinfFromSj(MwsPlayer *player);

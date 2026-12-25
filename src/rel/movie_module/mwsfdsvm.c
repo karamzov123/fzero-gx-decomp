@@ -2,15 +2,13 @@
 #include "sofdec/mwply.h"
 #include "msl/string.h"
 #include "runtime/va_list.h"
+#include "dol/printf.h"
 
 /* mwsfdsvm.c (CRI MWPLY): the player's side of the SVM server manager. The library is compiled with
  * deferred inlining, so this file and its .bss are in the opposite order of the retail code. */
 
 typedef int (*SvmServerFn)(void *object);
 
-extern int vsprintf(char *output, const char *format, __va_list arguments);
-extern void SVM_SetCbSvrId(int server_type, int id, SvmServerFn function, void *object);
-extern int SVM_SetCbSvr(int server_type, SvmServerFn function, void *object);
 
 static int mwg_vbin_fid;
 static int mwg_vsync_fid;

@@ -55,4 +55,9 @@ int SJRBF_GetBufSize(SJ *sj);
 int SJRBF_GetXtrSize(SJ *sj);
 int SJRBF_GetFlowCnt(SJ *sj, int channel, int counter);
 
+/* dol/adx/sj_mem.c */
+SJ *SJMEM_Create(void *buffer, int buffer_size);
+/* dol/adx/sj_rbf.c */
+SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size);
+
 #endif

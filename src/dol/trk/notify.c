@@ -6,7 +6,6 @@
 
 typedef struct TRKBuffer TRKBuffer;
 
-extern DSError TRKRequestSend(TRKBuffer *request, MessageBufferID *reply_id, int timeout, int retries, BOOL useTimeout);
 
 s32 TRKDoNotifyStopped(s32 command) {
     s32 result;

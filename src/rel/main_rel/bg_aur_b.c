@@ -12,8 +12,6 @@
 #include "rel/main_rel/spline_api.h"
 #include "thp_decoder.h"
 
-extern int JpegDecReadInfo(u8 *data, JpegInfo *info);
-extern int JpegDecReadHeader(JpegCtx *ctx, u8 *status, THPDecoder *work, u8 *data, JpegInfo *info);
 
 
 

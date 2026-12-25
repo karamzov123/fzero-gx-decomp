@@ -5208,7 +5208,6 @@ void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32
     SprToBuf(&packet);
 }
 
-extern void car_free_emblem_models(void* object);
 
 /* A threshold and its label in English, German, French, Spanish, Italian, Japanese. */
 typedef struct {

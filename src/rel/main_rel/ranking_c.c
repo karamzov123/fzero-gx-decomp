@@ -17,7 +17,6 @@
 
 typedef Vec3 RankingVector;
 
-extern void background_set_add_color(void *);
 extern void *car_get_progress(s32);
 #include "game/game_main.h"
 #include "game/scene_work.h"

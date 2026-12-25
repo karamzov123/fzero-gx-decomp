@@ -20,7 +20,6 @@
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/objput_api.h"
 extern void objput_draw_model(void *model);
-extern void background_draw_object_range(void *objects, u32 first, u32 last, void *mtx);
 
 void bg_tow_init_windows(BgTowWork *work);
 void bg_tow_update_windows(BgTowWork *work);

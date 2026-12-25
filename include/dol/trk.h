@@ -204,4 +204,11 @@ s32 TRKTargetInterrupt(TRKEvent *event);
 void TRKConstructEvent(TRKEvent *event, NubEventType type);
 DSError TRKPostEvent(TRKEvent *event);
 
+/* dol/trk/MWCriticalSection_gc.c */
+void MWEnterCriticalSection(struct MWCriticalSection *cs);
+void MWExitCriticalSection(struct MWCriticalSection *cs);
+/* dol/trk/support.c */
+DSError TRKRequestSend(TRKBuffer *request, MessageBufferID *reply_id, int timeout, int retries, BOOL useTimeout);
+DSError TRKSuppAccessFile(u32 file_handle, u8 *data, u32 *count, DSIOResult *io_result, BOOL need_reply, BOOL read);
+
 #endif

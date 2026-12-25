@@ -35,4 +35,8 @@ void SVM_SetCbLock(SVMCallbackFunction func, void *obj);
 void SVM_SetCbUnlock(SVMCallbackFunction func, void *obj);
 void SVM_SetCbBdr(int server_type, SVMCallbackFunction function, void *object);
 
+/* dol/adx/svm.c */
+int SVM_SetCbSvr(int server_type, SVMServerFunction function, void *object);
+void SVM_SetCbSvrId(int server_type, int id, SVMServerFunction function, void *object);
+
 #endif

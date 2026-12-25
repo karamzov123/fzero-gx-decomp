@@ -12,4 +12,6 @@ void stcoli_preload(s32 stage, int async);
 void *stcoli_get_cpu_zones(void);
 void stcoli_patch_sect_joins(s32 index);
 
+void stcoli_bind_groups(AvModelArchive ***model_sets);
+
 #endif

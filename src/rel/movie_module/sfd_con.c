@@ -23,9 +23,6 @@ typedef struct SfdAudioFrame {
     u8 emphasis;
 } SfdAudioFrame;
 
-extern const SfdTransportInterface SFD_tr_ad_adxt;
-extern const SfdTransportInterface SFD_tr_sd_mps;
-extern const SfdTransportInterface SFD_tr_vd_mpv;
 
 #include "msl/string.h"
 

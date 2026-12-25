@@ -109,4 +109,6 @@ void game_request_start(void (*setup)(RaceState *), u8 hosted);
 
 void game_request_start(void (*setup)(RaceState *), u8 hosted);
 
+void game_request_start(void (*setup)(RaceState *), u8 hosted);
+
 #endif

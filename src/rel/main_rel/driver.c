@@ -32,6 +32,7 @@
 
 
 #include "game/vec3.h"
+#include "dol/printf.h"
 
 typedef Vec3 DriverVec;
 #include "game/skeleton.h"
@@ -53,7 +54,6 @@ extern void driver_calc_mtxA_from_pose(DriverPose *pose, u32 joint);
 extern void **av_disp_get_mtx_table(void);
 extern void driver_update_torso(Driver *driver, CarBody *veh);
 extern void driver_update_head(Driver *driver, CarBody *veh);
-extern int vsprintf(char *s, const char *format, __va_list arg);
 extern void mathutil_mtxA_to_euler_zyx(void *self);
 extern void driver_update_arm(Driver *obj, CarBody *body, s32 side);
 extern void skl_set_mtxA_rot_from_x_axis(Vec3 *dir);

@@ -77,4 +77,7 @@ extern const char *const volatile lsc_build;
 /* dol/adx/lsc_err.c */
 void LSC_EntryErrFunc(LscErrFn callback, void *object);
 
+/* dol/adx/lsc.c */
+void LSC_Destroy(LSCObject *lsc);
+
 #endif

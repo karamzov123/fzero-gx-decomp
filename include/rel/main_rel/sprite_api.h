@@ -61,4 +61,6 @@ void sprite_additive_callback(const FontDrawPacket *packet, FontVertex *vertices
 void sprite_skew_callback(const FontDrawPacket *packet, FontVertex *vertex);
 void sprite_load_pixels_callback(const FontDrawPacket *packet, FontVertex *vertices);
 
+Sprite *sprite_reset_objects(void);
+
 #endif

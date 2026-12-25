@@ -28,6 +28,7 @@
 
 
 #include "dol/boot_picture.h"
+#include "rel/main_rel/sel_static_api.h"
 extern u32 game_rand_seed;
 #include "game/game_main.h"
 extern void (*game_replay_event_reader)(void);
@@ -43,7 +44,6 @@ extern void (*game_replay_event_reader)(void);
 #include "rel/main_rel/driver_api.h"
 
 extern MachineRecord *game_get_machine_records_ptr(void);
-extern void sels_set_machine_records(MachineRecord *);
 extern void game_set_race_mode(u8);
 extern void game_init_race_state(RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course, u8 next_game_mode, u8 racers, u32 flags);
 #ifdef __MWERKS__

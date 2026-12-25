@@ -1,10 +1,9 @@
 #include "dolphin/axfx.h"
 #include "sasnd/sasnd.h"
 #include "dolphin/os/OSAlloc.h"
+#include "dolphin/ax.h"
 
 typedef void (*AXAuxCallback)(void *data, void *context);
-extern void AXRegisterAuxACallback(AXAuxCallback callback, void *context);
-extern void AXRegisterAuxBCallback(AXAuxCallback callback, void *context);
 #if VERSION == VERSION_PAL
 #else
 

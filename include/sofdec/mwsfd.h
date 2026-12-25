@@ -164,4 +164,7 @@ int MWSTM_ReqStart(ADXStream *stream);
 void MWSTM_ReqStop(ADXStream *stream);
 int MWSTM_GetStat(ADXStream *stream);
 
+/* rel/movie_module/mwsfdsvr.c */
+extern int mwg_vcnt;
+
 #endif

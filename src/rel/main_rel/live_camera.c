@@ -106,7 +106,6 @@ extern void car_get_ground_normal(int index, Vec3 *out);
 extern void camera_set_view_cut(u8 index);
 extern void live_camera_set_shake(s32 duration, const f32 *delta);
 extern void car_get_model_mtx(int index, void *out_mtx);
-extern void mathutil_mtx_nlerp_rotation(f32 t, f32 (*from_rows)[4], f32 (*to_rows)[4], f32 (*out)[4]);
 /* one livecam_N.bin record (0x28 bytes); live_camera_load_data loads them to live_camera_course_records */
 typedef struct {
     u32 point_index;

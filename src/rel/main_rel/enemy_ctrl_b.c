@@ -187,7 +187,6 @@ extern const f64 hud_int_to_double_bias;
 
 void hud_draw_screen(void);
 void hud_draw_view(void);
-extern s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag);
 void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y);
 extern void hud_update_energy_light(Sprite *self);
 void hud_draw_rank_split(s32 car_index, s32 x, s32 y);

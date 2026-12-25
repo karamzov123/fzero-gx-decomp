@@ -40,4 +40,7 @@ extern s32 render_clear_color_claimed;
 /* dol/render/render_util.c */
 void mathutil_mtxA_from_look_dir(Vec3 *position, Vec3 *up, Vec3 *dir);
 
+/* dol/render/render_util.c */
+void render_draw_texture_preview(void *texture, RenderRect *rect);
+
 #endif

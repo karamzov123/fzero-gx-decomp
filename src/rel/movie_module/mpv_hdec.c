@@ -52,7 +52,6 @@ static void (*const mpvhdec_tbl_854[2][5])(MPVContext *) = {
     { 0, 0, 0, MPVUMC_ReconstructBidirect, 0 },
     { 0, 0, 0, MPVCDEC_ReconstructBidirect, 0 }
 };
-extern SJ *SJMEM_Create(void *data, s32 size);
 int MPVHDEC_DecHeader(void *handle, SJ *stream);
 extern int mpvhdec_ReadUserData(MPVContext *context, const u8 *data, int length);
 extern s32 mpvhdec_DecPicHeader(MPVContext *context, SJ *stream);

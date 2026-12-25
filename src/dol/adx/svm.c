@@ -2,8 +2,8 @@
 #include "types.h"
 #include "msl/string.h"
 #include "runtime/va_list.h"
+#include "dol/printf.h"
 
-extern int vsprintf(char *output, const char *format, __va_list args);
 
 
 struct SVMServerCallback {

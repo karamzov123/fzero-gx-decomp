@@ -48,6 +48,7 @@
 #include "version.h"
 #include "rel/main_rel/sel_static_disp_c_api.h"
 #include "rel/sel/name_entry_api.h"
+#include "dol/printf.h"
 
 /* Image ids of the F-ZERO emblem icons: GFZJ01 numbers them one lower than the other releases. */
 #define SEL_ICON(id) VERSION_SELECT(id, id, (id) - 1)
@@ -271,7 +272,6 @@ extern void sel_noise_vertex_callback(const FontDrawPacket *packet, FontVertex *
 extern s32 sel_pilot_view_callback(void *context);
 extern s32 sel_pilot_view_callback_ac(void *context);
 extern void sel_disp_challenger_common(void);
-extern int vsprintf(char *s, const char *format, __va_list arg);
 extern int sel_get_card_all_page(int state, int use_second_page, int is_available);
 extern void sel_disp_card_all_heading(const char *text);
 extern void sel_disp_card_all_dialog(s32 page, u32 slide_timer, s32 is_sliding_out, f32 alpha);

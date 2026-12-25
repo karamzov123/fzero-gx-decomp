@@ -14,4 +14,7 @@ void CFT_Ycc420plnToArgb8888Init(void);
 void CFT_BuildColorAdjTables(CFTConvTable luma, CFTConvTable chroma_u, CFTConvTable chroma_v);
 void CFT_InvertMtx3D(CFTMtx3D matrix, CFTMtx3D inverse);
 
+/* rel/movie_module/cftcoladj.c */
+void CFT_Mat3Mul(CFTMtx3D a, CFTMtx3D b, CFTMtx3D out);
+
 #endif

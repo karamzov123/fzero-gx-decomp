@@ -6,7 +6,6 @@
 
 /* read through a volatile lvalue so the access is not optimised away */
 
-extern void LSC_Destroy(void *);
 
 
 static inline void lsc_StatRead(LSCObject *lsc) {

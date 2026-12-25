@@ -63,4 +63,7 @@ extern u32 __PADFixBits;
 /* dol/si/SISteeringAuto.c */
 extern u32 si_steering_enabled_bits;
 
+/* dol/si/SISteeringAuto.c */
+u32 SIReadSteering(u32 channel, SISteeringReport *response);
+
 #endif
