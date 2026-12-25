@@ -117,7 +117,7 @@ extern void debug_text_printf(const char *format, ...);
 extern void debug_text_set_pos(s16, s16);
 extern s16 mathutil_mtxA_get_z_axis_yaw(void);
 extern void av_load_init_external_textures(AvModelArchive *archive, struct AvTextureList *textures, AvTextureSwap *swaps);
-extern void av_load_free_texture_list(void *);
+extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void gxutil_set_projectionv(void *);
 extern u32 av_disp_calc_tex_size(struct AvTextureList *list);
 extern u8 sel_half_size_views[0x18];
@@ -135,7 +135,7 @@ extern s16 mathutil_acos(f32 x);
 extern void mathutil_mtxA_rotate_y(int value);
 extern void mathutil_mtxA_rotate_z(int value);
 #include "msl/stdlib.h"
-void car_draw_body_emblem(Car *car);
+void car_draw_body_emblem(Car *car, f32 alpha);
 void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha);
 void car_draw_emblem_part_animated(Car *car, u32 part, f32 alpha);
 void car_draw_emblem_part_placed(Car *car, u32 part, f32 alpha);
@@ -823,7 +823,7 @@ static f32 depth_fade_far(f32 z, f64 absZ) {
 
 // Wrapper that calls objput_set_fog_enable with argument 0.
 
-void car_draw_body_emblem(Car *car) {
+void car_draw_body_emblem(Car *car, f32 alpha) {
     CarEmblemModel *table;
     s8 index;
     AvModel *value;
@@ -1291,7 +1291,7 @@ void car_free_stock_array(Car *cars) {
     Car *car;
     s32 i;
     void *common_tex;
-    AvModelArchive *ptr;
+    struct AvTextureList *ptr;
     car = cars;
     for (i = 0; (s8)i < 41; car++, i++) {
     car_free_data(car);

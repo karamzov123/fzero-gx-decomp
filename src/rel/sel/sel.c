@@ -390,7 +390,7 @@ extern u8 link_is_player_present(u8);
 extern u8 link_get_own_index(void);
 extern void link_get_player_car(u8, s8 *, s8 *);
 extern u8 link_get_record_index(u8);
-extern s32 sels_update_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, s32 *partner_events, s32 *disp_event, s32 ignore_loading);
+extern s16 sels_update_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, s32 *partner_events, s32 *disp_event, s32 ignore_loading);
 #include "game/scene_models.h"
 Rob sel_pilots[4];    /* the mode of each player */
 extern void av_load_free_texture_list(struct AvTextureList *list);

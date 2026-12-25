@@ -86,7 +86,7 @@ extern int sels_start_rob_end_motion(PlayerWait *, struct DecideRobs *);
 
 /* MWCC lays out these .bss objects in reverse definition order. */
 u8 sel_half_size_views[0x18];
-u16 sels_use_normal_car_map;
+s16 sels_use_normal_car_map;
 u8 sel_secret_course_music;
 u16 sel_own_entry_x;
 u16 sel_own_entry_y;

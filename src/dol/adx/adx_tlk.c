@@ -51,7 +51,7 @@ extern void ADXSJD_ExecServer(void);
 extern void ADXRNA_ExecServer(void);
 extern s32 ADXRNA_DiscardData(AXRNAHandle *rna, s32 samples);
 extern void ADXT_ExecHndl(ADXTHandle *adxt);
-extern void ADXERR_EntryErrFunc(void (*)(void *, const char *), void *);
+extern void ADXERR_EntryErrFunc(void (*callback)(void *, const char *), void *object);
 extern void ADXERR_CallErrFunc1(const char *message);
 extern void ADXRNA_SetPlaySw(AXRNAHandle *rna, s32 enabled);
 extern void ADXRNA_SetTransSw(AXRNAHandle *rna, s32 enabled);

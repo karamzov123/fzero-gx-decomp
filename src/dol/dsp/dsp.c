@@ -104,7 +104,7 @@ void DSPInit(void) {
 }
 
 
-u32 DSPCheckInit(void) {
+s32 DSPCheckInit(void) {
     return __DSP_init_flag;
 }
 

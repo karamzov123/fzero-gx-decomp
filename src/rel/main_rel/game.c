@@ -132,7 +132,7 @@ typedef struct {
 #ifdef __MWERKS__
 extern s16 sels_update_machine_config(SelMachineConfig *, TaskManager *, TaskManager *, s32 *, s32 *, s32 *, s32);
 #else
-extern s32 sels_update_machine_config(SelMachineConfig *, TaskManager *, TaskManager *, s32 *, s32 *, s32 *, s32);
+extern s16 sels_update_machine_config(SelMachineConfig *, TaskManager *, TaskManager *, s32 *, s32 *, s32 *, s32);
 #endif
 #ifdef __MWERKS__
 extern u32 ScrefcSetMode(s32, const void *, s32);

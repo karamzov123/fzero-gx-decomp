@@ -217,7 +217,7 @@ void bg_for_queue_green_light(BgForWork *context) {
 
 
 
-extern void car_get_ground_normal(s32, Vec3 *);
+extern void car_get_ground_normal(s32 index, Vec3 *out);
 extern CarProgress *car_get_progress(s32 index);
 
 extern void gxutil_set_projectionv(f32 *);

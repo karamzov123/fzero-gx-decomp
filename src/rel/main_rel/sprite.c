@@ -94,7 +94,7 @@ void sprite_begin_draw(void);
 void sprite_set_projection(s32 perspective);
 void sprite_end_draw(void);
 s32 sprite_draw_now(FontDrawPacket *packet);
-s32 sprite_draw_pixels_now(const FontDrawPacket *src, u32 format, s16 width, s16 height, void *pixels);
+s32 sprite_draw_pixels_now(const FontDrawPacket *src, u32 format, u16 width, u16 height, void *pixels);
 s32 sprite_draw_image(const FontDrawPacket *self);
 s32 sprite_draw_pixels(const FontDrawPacket *packet);
 void sprite_clear_buffer(void);
@@ -550,7 +550,7 @@ s32 sprite_draw_now(FontDrawPacket *packet) {
 /* fzgx:end sprite_draw_now */
 
 /* fzgx:begin sprite_draw_pixels_now */
-s32 sprite_draw_pixels_now(const FontDrawPacket *src, u32 format, s16 width, s16 height, void *pixels) {
+s32 sprite_draw_pixels_now(const FontDrawPacket *src, u32 format, u16 width, u16 height, void *pixels) {
     FontDrawPacket packet = *src;
 
     packet.format = format;
