@@ -55,6 +55,13 @@
 #include "rel/main_rel/get_line_api.h"
 #include "rel/main_rel/sound_api.h"
 
+/* starter_compo_state */
+enum {
+    STARTER_COMPO_BUSY = 0, /* the thread decodes */
+    STARTER_COMPO_DONE = 1,
+    STARTER_COMPO_CANCELED = 2,
+};
+
 extern BackgroundNameRule bg_common_object_rules[8];
 
 #include "game/main_rel/rain.h"
@@ -1018,7 +1025,7 @@ void Starter(void *countdown) {
             }
         }
     }
-    if (starter_compo_state == 1) {
+    if (starter_compo_state == STARTER_COMPO_DONE) {
         s16 index;
         void *dest = (void *)starter_compo_jpeg;
         compo_frame = 178 - (start_gate_state.countdown_frame - 60) / 2;
@@ -1555,7 +1562,7 @@ void starter_load_compo(void) {
     }
     starter_compo_image_index = 0;
     starter_compo_tex_obj_count = 0;
-    starter_compo_state = 1;
+    starter_compo_state = STARTER_COMPO_DONE;
     set = scene_models[SCENE_MODELS_RACE]->entries;
     models[0] = set[6].model;
     models[1] = set[7].model;
@@ -1578,7 +1585,7 @@ void starter_free_compo(void) {
     void **data;
     s32 i;
 
-    starter_compo_state = 2;
+    starter_compo_state = STARTER_COMPO_CANCELED;
     if (OSIsThreadTerminated(&starter_compo_thread) == 0) {
         OSCancelThread(&starter_compo_thread);
     }
@@ -1606,21 +1613,21 @@ void starter_free_compo(void) {
 }
 
 s32 starter_compo_decode_thread(void) {
-    if (starter_compo_state == 2) {
+    if (starter_compo_state == STARTER_COMPO_CANCELED) {
         return 0;
     }
 
     jpeg_decode((void *)starter_compo_jpeg, 0, starter_compo_images[starter_compo_image_index], 0, 0, (void *)starter_compo_jpeg_work);
     starter_compo_image_index = 1 - starter_compo_image_index;
-    starter_compo_state = 1;
+    starter_compo_state = STARTER_COMPO_DONE;
     return 0;
 }
 
 void starter_compo_read_done_callback(uintptr_t request) {
-    if (OSIsThreadTerminated(&starter_compo_thread) == 0 || starter_compo_state == 2) {
+    if (OSIsThreadTerminated(&starter_compo_thread) == 0 || starter_compo_state == STARTER_COMPO_CANCELED) {
         return;
     }
-    starter_compo_state = 0;
+    starter_compo_state = STARTER_COMPO_BUSY;
     OSCreateThread(&starter_compo_thread, (void *(*)(void *))starter_compo_decode_thread, 0,
                    starter_compo_thread_stack + sizeof(starter_compo_thread_stack), 0x1000, 0x1E, 1);
     OSResumeThread(&starter_compo_thread);

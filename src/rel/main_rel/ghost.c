@@ -967,7 +967,7 @@ void ghost_setup_race(s32 is_replay) {
         for (i = 0; i < ghost_count; i++) {
             burner_free_car_burners(&ghost_car_bodies[i]);
         }
-        ghost_next_state = 0;
+        ghost_next_state = GHOST_IDLE;
         ghost_state_id = GHOST_IDLE;
         if (mode_current == MD_STORY) {
             OSSetCurrentHeap(ghost_old_heap);
@@ -1665,11 +1665,11 @@ void ghost_calc_start(void)
         ghost_run_time = 0;
         ghost_run_keep_next_frame = 0;
         ghost_calc_race();
-        ghost_next_state = 2;
+        ghost_next_state = GHOST_RACE;
         ghost_run_kept_num = 0;
         ghost_spin_attack_frames = 0;
     } else {
-        ghost_next_state = 3;
+        ghost_next_state = GHOST_PLAY;
     }
     {
         s32 *pd = ghost_has_own_parts;
@@ -2284,7 +2284,7 @@ void ghost_calc_finish(void)
     u8 *keep_flags;
     if (ghost_active != 0 &&ghost_run_next_frame != 0 ) {
         if ((s32)ghost_run_is_finished != 0) {
-            ghost_next_state = 0;
+            ghost_next_state = GHOST_IDLE;
         } else {
             i = 0;
             for (; i < 5; i++) {
@@ -2404,7 +2404,7 @@ void ghost_calc_finish(void)
             for (i = 0; i < ghost_count; i++) {
                 burner_free_car_burners(&bodies[i]);
             }
-            ghost_next_state = 0;
+            ghost_next_state = GHOST_IDLE;
         }
     }
     return;

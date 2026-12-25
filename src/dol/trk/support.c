@@ -1,17 +1,10 @@
+#include "dol/trk/messages.h"
 #include "dol/trk/ds_error.h"
 #include "dol/trk/nub_event.h"
 #include "dol/trk.h"
 #include "types.h"
 #include "msl/string.h"
 
-
-typedef enum TRKFileCommand {
-    TRK_MSG_WRITE_FILE = 0xD0,
-    TRK_MSG_READ_FILE = 0xD1,
-    TRK_MSG_OPEN_FILE = 0xD2,
-    TRK_MSG_CLOSE_FILE = 0xD3,
-    TRK_MSG_POSITION_FILE = 0xD4
-} TRKFileCommand;
 
 #include "dol/trk/trk_buffer.h"
 
@@ -229,7 +222,7 @@ u32 HandleOpenFileSupportRequest(const char *name, u8 type, u32 *new_handle, DSI
 
     memset(&request, 0, 0x40);
     *new_handle = 0;
-    request.type = 0xd2;
+    request.type = TRK_MSG_OPEN_FILE;
     request.length = strlen(name) + 0x41;
     request.file_mode = type;
     request.string_length = strlen(name) + 1;
@@ -262,7 +255,7 @@ s32 HandleCloseFileSupportRequest(void *handle, DSIOResult *ioResult) {
     TRKBuffer *buffer_ptr;
 
     memset(&buffer, 0, sizeof(buffer));
-    buffer.type = 0xd3;
+    buffer.type = TRK_MSG_CLOSE_FILE;
     buffer.length = 0x40;
     buffer.handle = handle;
     result = TRKGetFreeBuffer(&message_id, &message);
@@ -293,7 +286,7 @@ u32 HandlePositionFileSupportRequest(u32 handle, s32 *position, u8 mode, DSIORes
     TRKBuffer *buf;
 
     memset(&request, 0, 0x40);
-    request.type = 0xd4;
+    request.type = TRK_MSG_POSITION_FILE;
     request.length = 0x40;
     request.handle = handle;
     request.position = *position;

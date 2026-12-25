@@ -9,6 +9,7 @@ typedef struct SelPilotViewLoadState {
     s8 load_state;
     u8 pad_13[0x1];
 } SelPilotViewLoadState;
+#define PILOT_VIEW_LOADED 4 /* load_state: the only value that is tested */
 extern SelPilotViewLoadState sel_pilot_view_load_states[4];
 
 #endif

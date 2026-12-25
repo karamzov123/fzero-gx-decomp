@@ -1,3 +1,4 @@
+#include "dol/trk/messages.h"
 #include "dol/trk/ds_error.h"
 #include "dol/trk/nub_event.h"
 #include "dol/trk.h"
@@ -517,7 +518,7 @@ s32 TRKTargetAccessMemory(uintptr_t buffer, u32 start, u32 *lengthPtr, u32 unuse
     }
     if (status->exceptionDetected != 0) {
         *lengthPtr = 0;
-        error = 0x702;
+        error = DS_CWDSException;
     }
     gTRKExceptionStatus = save;
     return error;
@@ -571,7 +572,7 @@ s32 TRKTargetAccessFP(u32 firstRegister, u32 lastRegister, TRKBuffer *buffer, si
     u64 value;
     u32 reg;
     s32 result;
-    if (lastRegister > 33) return 0x701;
+    if (lastRegister > 33) return DS_InvalidRegister;
     p_status = &gTRKExceptionStatus;
     save = *p_status;
     p_status->exceptionDetected = 0;
@@ -592,7 +593,7 @@ s32 TRKTargetAccessFP(u32 firstRegister, u32 lastRegister, TRKBuffer *buffer, si
     }
     if (p_status->exceptionDetected != 0) {
         *registersLengthPtr = 0;
-        result = 0x702;
+        result = DS_CWDSException;
     }
     gTRKExceptionStatus = save;
     return result;
@@ -650,7 +651,7 @@ s32 TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, TRKBuffer *buf
     s32 err;
 
     if (lastRegister > 31) {
-        return 0x701;
+        return DS_InvalidRegister;
     }
 
     status = &gTRKExceptionStatus;
@@ -704,7 +705,7 @@ s32 TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, TRKBuffer *buf
     }
 
     if (status->exceptionDetected != 0) {
-        err = 0x702;
+        err = DS_CWDSException;
         *bytesReadOrWritten = 0;
     }
 
@@ -803,7 +804,7 @@ void TRKTargetAddStopInfo(TRKBuffer *buffer) {
 
     memset(&data, 0, 0x40);
     data.length = 0x40;
-    data.type = 0x90;
+    data.type = TRK_NOTIFY_STOPPED;
     data.state = gTRKCPUState.Default.PC;
     TRKTargetReadInstruction(&header, gTRKCPUState.Default.PC);
     data.header = header;
@@ -828,7 +829,7 @@ void TRKTargetAddExceptionInfo(TRKBuffer *buffer) {
     saved_arg = buffer;
     memset(&data, 0, 0x40);
     data.length = 0x40;
-    data.type = 0x91;
+    data.type = TRK_NOTIFY_EXCEPTION;
     status = gTRKExceptionStatus.exceptionInfo.PC;
     data.status = status;
     TRKTargetReadInstruction(&instruction, status);
@@ -841,7 +842,7 @@ static inline s32 TargetDoStep(void) {
     gTRKStepStatus.active = 1;
     MWTRACE(1, (u32)"TargetDoStep()\n");
     gTRKCPUState.Extended1.MSR |= 0x400;
-    if (gTRKStepStatus.type == 0 || gTRKStepStatus.type == 16) {
+    if (gTRKStepStatus.type == TRK_STEP_COUNT || gTRKStepStatus.type == TRK_STEP_COUNT + 16) {
         gTRKStepStatus.count--;
     }
     gTRKState.isStopped = 0;
@@ -850,20 +851,20 @@ static inline s32 TargetDoStep(void) {
 
 s32 TRKTargetSingleStep(u32 count, BOOL stepOver) {
     if (stepOver != 0) {
-        return 0x703; /* unsupported */
+        return DS_UnsupportedError;
     }
     gTRKStepStatus.count = count;
-    gTRKStepStatus.type = 0;
+    gTRKStepStatus.type = TRK_STEP_COUNT;
     return TargetDoStep();
 }
 
 s32 TRKTargetStepOutOfRange(u32 rangeStart, u32 rangeEnd, BOOL stepOver) {
     if (stepOver != 0) {
-        return 0x703; /* unsupported */
+        return DS_UnsupportedError;
     }
     gTRKStepStatus.rangeStart = rangeStart;
     gTRKStepStatus.rangeEnd = rangeEnd;
-    gTRKStepStatus.type = 1;
+    gTRKStepStatus.type = TRK_STEP_OUT_OF_RANGE;
     return TargetDoStep();
 }
 
@@ -880,25 +881,25 @@ s32 TRKTargetSupportRequest(void) {
     s32 result;
 
     state = gTRKCPUState.Default.GPR[3];
-    if (state != 0xD1 && state != 0xD0 && state != 0xD2 && state != 0xD3 && state != 0xD4) {
+    if (state != TRK_MSG_READ_FILE && state != TRK_MSG_WRITE_FILE && state != TRK_MSG_OPEN_FILE && state != TRK_MSG_CLOSE_FILE && state != TRK_MSG_POSITION_FILE) {
         TRKConstructEvent(&event, NUBEVENT_Exception);
         TRKPostEvent(&event);
         return 0;
     }
 
-    if (state == 0xD2) {
+    if (state == TRK_MSG_OPEN_FILE) {
         result = HandleOpenFileSupportRequest((const char *)gTRKCPUState.Default.GPR[4], gTRKCPUState.Default.GPR[5], (u32 *)gTRKCPUState.Default.GPR[6], &io_result);
         if (io_result == 0 && result != 0) {
             io_result = 1;
         }
         gTRKCPUState.Default.GPR[3] = io_result;
-    } else if (state == 0xD3) {
+    } else if (state == TRK_MSG_CLOSE_FILE) {
         result = HandleCloseFileSupportRequest((void *)gTRKCPUState.Default.GPR[4], &io_result);
         if (io_result == 0 && result != 0) {
             io_result = 1;
         }
         gTRKCPUState.Default.GPR[3] = io_result;
-    } else if (state == 0xD4) {
+    } else if (state == TRK_MSG_POSITION_FILE) {
         position_copy = *(s32 *)gTRKCPUState.Default.GPR[5];
         result = HandlePositionFileSupportRequest(gTRKCPUState.Default.GPR[4], &position_copy, gTRKCPUState.Default.GPR[6], &io_result);
         if (io_result == 0 && result != 0) {
@@ -908,12 +909,12 @@ s32 TRKTargetSupportRequest(void) {
         *(s32 *)gTRKCPUState.Default.GPR[5] = position_copy;
     } else {
         length_ptr = (u32 *)gTRKCPUState.Default.GPR[5];
-        result = TRKSuppAccessFile(gTRKCPUState.Default.GPR[4], (void *)gTRKCPUState.Default.GPR[6], length_ptr, &io_result, 1, state == 0xD1 ? 1 : 0);
+        result = TRKSuppAccessFile(gTRKCPUState.Default.GPR[4], (void *)gTRKCPUState.Default.GPR[6], length_ptr, &io_result, 1, state == TRK_MSG_READ_FILE ? 1 : 0);
         if (io_result == 0 && result != 0) {
             io_result = 1;
         }
         gTRKCPUState.Default.GPR[3] = io_result;
-        if (state == 0xD1) {
+        if (state == TRK_MSG_READ_FILE) {
             TRK_flush_cache((void *)gTRKCPUState.Default.GPR[6], *length_ptr);
         }
     }
@@ -953,7 +954,7 @@ DSError TRKTargetAccessARAM(uintptr_t data, u32 start, u32 *length, BOOL read) {
     }
     if (gTRKExceptionStatus.exceptionDetected) {
         *length = 0;
-        error = 0x702;
+        error = DS_CWDSException;
     }
     gTRKExceptionStatus = status;
     return error;

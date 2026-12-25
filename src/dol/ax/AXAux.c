@@ -1,3 +1,4 @@
+#include "dol/sound_mode.h"
 #include "types.h"
 #include "dolphin/os/OSCache.h"
 #include "dolphin/ax.h"
@@ -182,7 +183,7 @@ void __AXProcessAux(void) {
     __AXAuxBDspRead = (uintptr_t)&__AXBufferAuxB[__AXAuxDspReadPosition][0];
 
     if (__AXCallbackAuxA) {
-        if (__AXClMode == 2) {
+        if (__AXClMode == AX_MODE_DPL2) {
             AX_AUX_DATA_DPL2 auxData;
             auxData.l = (s32 *)&__AXBufferAuxA[__AXAuxCpuReadWritePosition][0];
             auxData.r = (s32 *)&__AXBufferAuxA[__AXAuxCpuReadWritePosition][160];
@@ -204,7 +205,7 @@ void __AXProcessAux(void) {
         }
     }
 
-    if (__AXCallbackAuxB && __AXClMode != 2) {
+    if (__AXCallbackAuxB && __AXClMode != AX_MODE_DPL2) {
         AX_AUX_DATA auxData;
         auxData.l = (s32 *)&__AXBufferAuxB[__AXAuxCpuReadWritePosition][0];
         auxData.r = (s32 *)&__AXBufferAuxB[__AXAuxCpuReadWritePosition][160];

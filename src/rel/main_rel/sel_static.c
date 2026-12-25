@@ -317,7 +317,7 @@ void sels_select_car_color(s16 idx, RaceSelect *obj, PlayerWait *slots)
         for (j = 0; (t = j) <= 3; j++) {
             for (k = 0; k < 4; k++) {
                 if (k != idx) {
-                    if (slots[k].state == 2 || slots[k].state == 1) {
+                    if (slots[k].state == PLAYER_READY || slots[k].state == PLAYER_DECIDING) {
                         if (obj->players[k].car == obj->players[idx].car) {
                             n = obj->players[k].color_bit;
                             if (n == (1 << t)) {
@@ -447,7 +447,7 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
         if (id == -1) {
             continue;
         }
-        if (st->state == 0) {
+        if (st->state == PLAYER_CHOOSING) {
             if (BIT_TEST_MSB(data->player_bits, i) &&
                 PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) &&
                 (!(race_select.flags & SELECT_AX) || (race_select.flags & SELECT_AX_CAN_GO_BACK))) {
@@ -465,21 +465,21 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
                 sels_clear_player_state(st);
                 sound_se_play(SE_MENU_CANCEL);
                 sels_set_player_decision(i, 8, 0);
-            } else if (st->state == 2) {
+            } else if (st->state == PLAYER_READY) {
                 if (ignore_loading != 0 || load_is_busy() == 0) {
                     count++;
                 }
                 continue;
-            } else if (st->state == 1) {
+            } else if (st->state == PLAYER_DECIDING) {
                 if (!(race_select.flags & SELECT_NO_MODELS)) {
                     if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) &&
                         (ignore_loading != 0 || load_is_busy() == 0)) {
-                        st->state = 2;
+                        st->state = PLAYER_READY;
                     }
                 } else if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A)) {
-                    st->state = 2;
+                    st->state = PLAYER_READY;
                 }
-                if (st->state == 2) {
+                if (st->state == PLAYER_READY) {
                     count++;
                 }
                 continue;
@@ -513,9 +513,9 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
         sound_counter_tick(race_select.balance[i], i);
         sels_select_car_color(i, data, st);
         if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) || sels_is_time_over() != 0) {
-            if (st->state == 0) {
+            if (st->state == PLAYER_CHOOSING) {
                 sels_set_time_limit(0);
-                st->state = 1;
+                st->state = PLAYER_DECIDING;
                 sels_start_rob_decide_motion(i, id, rob, partner_rob, st);
                 sels_set_player_decision(i, 7, 1);
                 if (link_is_off() || !link_stub_zero_b()) {

@@ -1,3 +1,4 @@
+#include "sasnd/sasnd_modes.h"
 #include "dolphin/axfx.h"
 #include "sasnd/sasnd.h"
 #include "dolphin/os/OSAlloc.h"
@@ -16,14 +17,14 @@ static inline s32 AvailableHeap(void) {
 }
 
 static inline void FailAuxA(s32 required, s32 available) {
-    sndState->auxAFxType = 255;
+    sndState->auxAFxType = SND_FX_NONE;
     if (sndState->errorCallback != NULL) {
         sndState->errorCallback(-1, required - available);
     }
 }
 
 static inline void FailAuxB(s32 required, s32 available) {
-    sndState->auxBFxType = 255;
+    sndState->auxBFxType = SND_FX_NONE;
     if (sndState->errorCallback != NULL) {
         sndState->errorCallback(-2, required - available);
     }
@@ -85,20 +86,20 @@ static inline s32 DelaySize(u32 *param) {
 
 static inline void ShutdownAuxA(void) {
     switch (sndState->auxAFxType) {
-    case 0:
+    case SND_FX_REVERB_STD:
         AXFXReverbStdShutdown(&snd_aux_a_reverb_std);
         break;
-    case 1:
+    case SND_FX_REVERB_HI:
         AXFXReverbHiShutdown(&snd_aux_a_reverb_hi);
         break;
-    case 2:
+    case SND_FX_CHORUS:
         AXFXChorusShutdown(&snd_aux_a_chorus);
         break;
-    case 3:
+    case SND_FX_DELAY:
         AXFXDelayShutdown(&snd_aux_a_delay);
         break;
 #if VERSION == VERSION_PAL
-    case 4:
+    case SND_FX_REVERB_HI_DPL2:
         AXFXReverbHiShutdownDpl2(&snd_aux_a_reverb_hi_dpl2);
         break;
 #endif
@@ -108,16 +109,16 @@ static inline void ShutdownAuxA(void) {
 
 static inline void ShutdownAuxB(void) {
     switch (sndState->auxBFxType) {
-    case 0:
+    case SND_FX_REVERB_STD:
         AXFXReverbStdShutdown(&snd_aux_b_reverb_std);
         break;
-    case 1:
+    case SND_FX_REVERB_HI:
         AXFXReverbHiShutdown(&snd_aux_b_reverb_hi);
         break;
-    case 2:
+    case SND_FX_CHORUS:
         AXFXChorusShutdown(&snd_aux_b_chorus);
         break;
-    case 3:
+    case SND_FX_DELAY:
         AXFXDelayShutdown(&snd_aux_b_delay);
         break;
     }
@@ -174,39 +175,39 @@ void SndSetFx(u8 id, u8 index) {
 
 #if VERSION == VERSION_PAL
                 switch (sndState->auxAFxType) {
-                case 0:
+                case SND_FX_REVERB_STD:
                     SetReverbStd(&snd_aux_a_reverb_std, record);
                     AXFXReverbStdInit(&snd_aux_a_reverb_std);
                     AXRegisterAuxACallback((AXAuxCallback)AXFXReverbStdCallback, &snd_aux_a_reverb_std);
                     offset = 20;
                     break;
-                case 1:
+                case SND_FX_REVERB_HI:
                     SetReverbHi(&snd_aux_a_reverb_hi, record);
                     AXFXReverbHiInit(&snd_aux_a_reverb_hi);
                     AXRegisterAuxACallback((AXAuxCallback)AXFXReverbHiCallback, &snd_aux_a_reverb_hi);
                     offset = 24;
                     break;
-                case 2:
+                case SND_FX_CHORUS:
                     SetChorus(&snd_aux_a_chorus, record);
                     AXFXChorusInit(&snd_aux_a_chorus);
                     AXRegisterAuxACallback((AXAuxCallback)AXFXChorusCallback, &snd_aux_a_chorus);
                     offset = 12;
                     break;
-                case 3:
+                case SND_FX_DELAY:
                     SetDelay(&snd_aux_a_delay, record);
                     AXFXDelayInit(&snd_aux_a_delay);
                     AXRegisterAuxACallback((AXAuxCallback)AXFXDelayCallback, &snd_aux_a_delay);
                     offset = 36;
                     break;
-                case 4:
+                case SND_FX_REVERB_HI_DPL2:
                     /* The four-channel reverb works in Dolby Pro Logic II mode only. */
-                    if (sndState->outputMode == 3) {
+                    if (sndState->outputMode == SND_OUTPUT_DPL2) {
                         SetReverbHiDpl2(&snd_aux_a_reverb_hi_dpl2, record);
                         AXFXReverbHiInitDpl2(&snd_aux_a_reverb_hi_dpl2);
                         AXRegisterAuxACallback((AXAuxCallback)AXFXReverbHiCallbackDpl2, &snd_aux_a_reverb_hi_dpl2);
                     } else {
-                        sndState->auxAFxType = 255;
-                        sndState->auxBFxType = 255;
+                        sndState->auxAFxType = SND_FX_NONE;
+                        sndState->auxBFxType = SND_FX_NONE;
                         sndState->curFxBankId = 255;
                         sndState->curFxIndex = 255;
                     }
@@ -214,7 +215,7 @@ void SndSetFx(u8 id, u8 index) {
                     break;
                 }
                 switch (sndState->auxBFxType) {
-                case 0: {
+                case SND_FX_REVERB_STD: {
                     u32 *param = (u32 *)((u8 *)record + offset);
 
                     SetReverbStd(&snd_aux_b_reverb_std, param);
@@ -222,7 +223,7 @@ void SndSetFx(u8 id, u8 index) {
                     AXRegisterAuxBCallback((AXAuxCallback)AXFXReverbStdCallback, &snd_aux_b_reverb_std);
                     break;
                 }
-                case 1: {
+                case SND_FX_REVERB_HI: {
                     u32 *param = (u32 *)((u8 *)record + offset);
 
                     SetReverbHi(&snd_aux_b_reverb_hi, param);
@@ -230,7 +231,7 @@ void SndSetFx(u8 id, u8 index) {
                     AXRegisterAuxBCallback((AXAuxCallback)AXFXReverbHiCallback, &snd_aux_b_reverb_hi);
                     break;
                 }
-                case 2: {
+                case SND_FX_CHORUS: {
                     u32 *param = (u32 *)((u8 *)record + offset);
 
                     SetChorus(&snd_aux_b_chorus, param);
@@ -238,7 +239,7 @@ void SndSetFx(u8 id, u8 index) {
                     AXRegisterAuxBCallback((AXAuxCallback)AXFXChorusCallback, &snd_aux_b_chorus);
                     break;
                 }
-                case 3: {
+                case SND_FX_DELAY: {
                     u32 *param = (u32 *)((u8 *)record + offset);
 
                     SetDelay(&snd_aux_b_delay, param);
@@ -250,7 +251,7 @@ void SndSetFx(u8 id, u8 index) {
 #else
                 available = AvailableHeap();
                 switch (sndState->auxAFxType) {
-                case 0:
+                case SND_FX_REVERB_STD:
                     SetReverbStd(&snd_aux_a_reverb_std, record);
                     required = record[2] * 384 + 52536;
                     if (required <= available) {
@@ -261,7 +262,7 @@ void SndSetFx(u8 id, u8 index) {
                     }
                     offset = 20;
                     break;
-                case 1:
+                case SND_FX_REVERB_HI:
                     SetReverbHi(&snd_aux_a_reverb_hi, record);
                     required = record[2] * 384 + 81328;
                     if (required <= available) {
@@ -272,7 +273,7 @@ void SndSetFx(u8 id, u8 index) {
                     }
                     offset = 24;
                     break;
-                case 2:
+                case SND_FX_CHORUS:
                     SetChorus(&snd_aux_a_chorus, record);
                     required = 5760;
                     if (required <= available) {
@@ -283,7 +284,7 @@ void SndSetFx(u8 id, u8 index) {
                     }
                     offset = 12;
                     break;
-                case 3:
+                case SND_FX_DELAY:
                     SetDelay(&snd_aux_a_delay, record);
                     required = DelaySize(record);
                     if (required <= available) {
@@ -297,7 +298,7 @@ void SndSetFx(u8 id, u8 index) {
                 }
                 available = AvailableHeap();
                 switch (sndState->auxBFxType) {
-                case 0: {
+                case SND_FX_REVERB_STD: {
                     u32 *param = (u32 *)((u8 *)record + offset);
 
                     SetReverbStd(&snd_aux_b_reverb_std, param);
@@ -310,7 +311,7 @@ void SndSetFx(u8 id, u8 index) {
                     }
                     break;
                 }
-                case 1: {
+                case SND_FX_REVERB_HI: {
                     u32 *param = (u32 *)((u8 *)record + offset);
 
                     SetReverbHi(&snd_aux_b_reverb_hi, param);
@@ -323,7 +324,7 @@ void SndSetFx(u8 id, u8 index) {
                     }
                     break;
                 }
-                case 2: {
+                case SND_FX_CHORUS: {
                     u32 *param = (u32 *)((u8 *)record + offset);
 
                     SetChorus(&snd_aux_b_chorus, param);
@@ -336,7 +337,7 @@ void SndSetFx(u8 id, u8 index) {
                     }
                     break;
                 }
-                case 3: {
+                case SND_FX_DELAY: {
                     u32 *param = (u32 *)((u8 *)record + offset);
 
                     SetDelay(&snd_aux_b_delay, param);
@@ -354,8 +355,8 @@ void SndSetFx(u8 id, u8 index) {
             } else {
                 ShutdownAuxA();
                 ShutdownAuxB();
-                sndState->auxAFxType = 255;
-                sndState->auxBFxType = 255;
+                sndState->auxAFxType = SND_FX_NONE;
+                sndState->auxBFxType = SND_FX_NONE;
                 sndState->curFxBankId = 255;
                 sndState->curFxIndex = 255;
             }

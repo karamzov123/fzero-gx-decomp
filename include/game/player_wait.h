@@ -4,6 +4,13 @@
 #include "types.h"
 #include "layout_check.h"
 
+/* PlayerWait.state */
+enum {
+    PLAYER_CHOOSING = 0,
+    PLAYER_DECIDING = 1, /* the pilot moves; A skips it */
+    PLAYER_READY = 2,
+};
+
 /* what a player's selection is waiting for: once wait_test passes, wait_done runs */
 typedef struct PlayerWait {
     s16 state;

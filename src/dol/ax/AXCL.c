@@ -1,4 +1,5 @@
 
+#include "dol/sound_mode.h"
 #include "dolphin/ax.h"
 #include "dolphin/os/OSCache.h"
 #include "types.h"
@@ -72,19 +73,19 @@ void __AXNextFrame(void *sbuffer, void *buffer) {
     __AXWriteToCommandList((unsigned short)data);
     __AXCommandListCycles += 0x2E44;
     switch (__AXClMode) {
-    case 0:
+    case AX_MODE_STEREO:
         __AXWriteToCommandList(7);
         __AXWriteToCommandList((unsigned short)((unsigned long)sbuffer >> 16));
         __AXWriteToCommandList((unsigned long)sbuffer);
         __AXCommandListCycles += 0x546;
         break;
-    case 1:
+    case AX_MODE_SURROUND:
         __AXWriteToCommandList(0x11);
         __AXWriteToCommandList((unsigned short)((unsigned long)sbuffer >> 16));
         __AXWriteToCommandList((unsigned long)sbuffer);
         __AXCommandListCycles += 0x5E6;
         break;
-    case 2:
+    case AX_MODE_DPL2:
         break;
     }
     data = (uintptr_t)__AXGetPBs();
@@ -92,7 +93,7 @@ void __AXNextFrame(void *sbuffer, void *buffer) {
     __AXWriteToCommandList((unsigned short)(data >> 16));
     __AXWriteToCommandList((unsigned short)data);
     __AXWriteToCommandList(3);
-    if (__AXClMode == 2) {
+    if (__AXClMode == AX_MODE_DPL2) {
         __AXGetAuxAInput(&data);
         if (data != 0) {
             __AXWriteToCommandList(0x13);
@@ -165,7 +166,7 @@ void __AXNextFrame(void *sbuffer, void *buffer) {
 }
 
 void __AXClInit(void) {
-    __AXClMode = 0;
+    __AXClMode = AX_MODE_STEREO;
     __AXCommandListPosition = 0;
     __AXClWrite = (unsigned short *)__AXCommandList;
     __AXCompressor = 1;

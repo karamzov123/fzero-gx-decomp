@@ -1,3 +1,4 @@
+#include "dol/sound_mode.h"
 #include "dol/mix.h"
 #include "dolphin/axart.h"
 
@@ -165,7 +166,7 @@ void AXART3DSound(AXART_3D *articulator) {
         vAngle = 0;
     }
     articulator->update = 0;
-    if (MIXGetSoundMode() == 3) {
+    if (MIXGetSoundMode() == MIX_SOUND_MODE_DPL2) {
         articulator->pan = __AXART3DPanDPL2[hAngle];
     } else {
         articulator->pan = __AXART3DPan[hAngle];

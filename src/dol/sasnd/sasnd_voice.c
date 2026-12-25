@@ -1,5 +1,6 @@
 /* Built with -inline auto,deferred, like sasnd_ctrl.c: functions are in reverse source order, and callers inline
  * functions that come after them in .text (SndKillVoices inlines SndKillVoice). */
+#include "sasnd/sasnd_modes.h"
 #include "dol/mix.h"
 #include "msl/stdlib.h"
 #include "dolphin/ax.h"
@@ -204,7 +205,7 @@ static inline s16 Pitch(u8 slot, u8 *program, u8 key, SndLayer *layer, s16 *rnd,
 #if VERSION == VERSION_PAL
 /* Leaves Pro Logic II: its four-channel reverb cannot run in the other modes. */
 static inline void StopDpl2Reverb(void) {
-    if (AXGetMode() == 2 && sndState->auxAFxType == 4) {
+    if (AXGetMode() == AX_MODE_DPL2 && sndState->auxAFxType == SND_FX_REVERB_HI_DPL2) {
         SndSetFx(0, 127);
     }
 }
@@ -291,15 +292,15 @@ void SndExecCommand(u32 message) {
                         break;
                     case 8:
                         sndState->stereo = 1;
-                        sndState->outputMode = 1;
-                        if (AXGetMode() != 0) AXSetMode(0);
-                        if (MIXGetSoundMode() != 1) MIXSetSoundMode(1);
+                        sndState->outputMode = SND_OUTPUT_STEREO;
+                        if (AXGetMode() != AX_MODE_STEREO) AXSetMode(AX_MODE_STEREO);
+                        if (MIXGetSoundMode() != MIX_SOUND_MODE_STEREO) MIXSetSoundMode(MIX_SOUND_MODE_STEREO);
                         break;
                     case 9:
                         sndState->stereo = 0;
-                        sndState->outputMode = 0;
-                        if (AXGetMode() != 0) AXSetMode(0);
-                        if (MIXGetSoundMode() != 1) MIXSetSoundMode(1);
+                        sndState->outputMode = SND_OUTPUT_MONO;
+                        if (AXGetMode() != AX_MODE_STEREO) AXSetMode(AX_MODE_STEREO);
+                        if (MIXGetSoundMode() != MIX_SOUND_MODE_STEREO) MIXSetSoundMode(MIX_SOUND_MODE_STEREO);
                         break;
                     case 0x11:
                         SndKillVoices(0xa0001100);
@@ -316,15 +317,15 @@ void SndExecCommand(u32 message) {
                         break;
                     case 0x28:
                         sndState->stereo = 1;
-                        sndState->outputMode = 2;
-                        if (AXGetMode() != 1) AXSetMode(1);
-                        if (MIXGetSoundMode() != 2) MIXSetSoundMode(2);
+                        sndState->outputMode = SND_OUTPUT_SURROUND;
+                        if (AXGetMode() != AX_MODE_SURROUND) AXSetMode(AX_MODE_SURROUND);
+                        if (MIXGetSoundMode() != MIX_SOUND_MODE_SURROUND) MIXSetSoundMode(MIX_SOUND_MODE_SURROUND);
                         break;
                     case 0x29:
                         sndState->stereo = 1;
-                        sndState->outputMode = 3;
-                        if (AXGetMode() != 2) AXSetMode(2);
-                        if (MIXGetSoundMode() != 3) MIXSetSoundMode(3);
+                        sndState->outputMode = SND_OUTPUT_DPL2;
+                        if (AXGetMode() != AX_MODE_DPL2) AXSetMode(AX_MODE_DPL2);
+                        if (MIXGetSoundMode() != MIX_SOUND_MODE_DPL2) MIXSetSoundMode(MIX_SOUND_MODE_DPL2);
                         break;
                     }
                     break;
@@ -681,7 +682,7 @@ void SndKillVoice(u32 voiceIndex) {
         }
         sndState->voice[voiceIndex].type = SND_VOICE_FREE;
         sndState->voice[voiceIndex].startCommand = 0;
-        sndState->voice[voiceIndex].playState = 0;
+        sndState->voice[voiceIndex].playState = SND_PLAY_STOPPED;
         if (sndState->voice[voiceIndex].link0 == voiceIndex) {
             sndState->voice[voiceIndex].link0 = 0xFF;
         } else {
@@ -696,7 +697,7 @@ void SndReleaseVoice(u32 index) {
     s16 value;
 
     if (sndState->voice[index].type != SND_VOICE_FREE) {
-        sndState->voice[index].playState = 2;
+        sndState->voice[index].playState = SND_PLAY_RELEASING;
         if (sndState->voice[index].type == SND_VOICE_TRACK) {
             sndState->voice[index].step = -960 / sndState->voice[index].releaseCountOrStage;
             if (sndState->voice[index].step == 0) {
@@ -1300,7 +1301,7 @@ void SndStartLayerVoice(u16 *layerOffset, u8 slotIndex) {
             AXSetVoiceAdpcm(sndState->voice[voice2].obj, &adpcm);
             AXSetVoiceSrcType(sndState->voice[voice2].obj, SRC_TYPE(note));
             AXSetVoiceState(sndState->voice[voice2].obj, 1);
-            sndState->voice[voice2].playState = 1;
+            sndState->voice[voice2].playState = SND_PLAY_PLAYING;
             if (sndState->voice[voice2].prio >= 2 && !(sndState->voice[voice2].prio & 0x80)) {
                 sndState->voice[voice2].prio--;
                 AXSetVoicePriority(sndState->voice[voice2].obj, sndState->voice[voice2].prio);
@@ -1322,7 +1323,7 @@ void SndStartLayerVoice(u16 *layerOffset, u8 slotIndex) {
 
     if (ok) {
         AXSetVoiceState(sndState->voice[voice].obj, 1);
-        sndState->voice[voice].playState = 1;
+        sndState->voice[voice].playState = SND_PLAY_PLAYING;
         if (sndState->voice[voice].prio >= 2 && !(sndState->voice[voice].prio & 0x80)) {
             sndState->voice[voice].prio--;
             AXSetVoicePriority(sndState->voice[voice].obj, sndState->voice[voice].prio);
@@ -1366,46 +1367,46 @@ s32 SndCheckExclusiveGroup(SndNote *note) {
     u32 flags = note->exclusiveMode & 0x8F;
     /* Share the common return path used by all command branches. */
     if (flags == 0) goto end;
-    if (flags == 0x80) {
+    if (flags == SND_EXCLUSIVE) {
         for (i = 0; i < 64; i++) {
             if ((sndState->voice[i].type == SND_VOICE_NOTE || sndState->voice[i].type == SND_VOICE_NOTE_OWN_LEVEL) &&
-                sndState->voice[i].exclusiveMode == 0x80 &&
+                sndState->voice[i].exclusiveMode == SND_EXCLUSIVE &&
                 (sndState->voice[i].startCommand & 0x0F7F00FF) == (sndState->command & 0x0F7F00FF)) {
                 SndReleaseVoice(i);
             }
         }
-    } else if (flags & 1) {
+    } else if (flags & SND_EXCLUSIVE_SLOT_REPLACES) {
         for (i = 0; i < 64; i++) {
             if ((sndState->voice[i].type == SND_VOICE_NOTE || sndState->voice[i].type == SND_VOICE_NOTE_OWN_LEVEL) &&
-                sndState->voice[i].exclusiveMode == 0x81 &&
+                sndState->voice[i].exclusiveMode == (SND_EXCLUSIVE | SND_EXCLUSIVE_SLOT_REPLACES) &&
                 (sndState->voice[i].startCommand & 0x0F00000F) == (sndState->command & 0x0F00000F) &&
                 sndState->voice[i].exclusiveGroup == note->exclusiveGroup) {
                 SndReleaseVoice(i);
             }
         }
-    } else if (flags & 2) {
+    } else if (flags & SND_EXCLUSIVE_SLOT_REFUSED) {
         for (i = 0; i < 64; i++) {
             if ((sndState->voice[i].type == SND_VOICE_NOTE || sndState->voice[i].type == SND_VOICE_NOTE_OWN_LEVEL) &&
-                sndState->voice[i].exclusiveMode == 0x82 &&
+                sndState->voice[i].exclusiveMode == (SND_EXCLUSIVE | SND_EXCLUSIVE_SLOT_REFUSED) &&
                 (sndState->voice[i].startCommand & 0x0F00000F) == (sndState->command & 0x0F00000F) &&
                 sndState->voice[i].exclusiveGroup == note->exclusiveGroup) {
                 result = 1;
                 break;
             }
         }
-    } else if (flags & 4) {
+    } else if (flags & SND_EXCLUSIVE_BANK_REPLACES) {
         for (i = 0; i < 64; i++) {
             if ((sndState->voice[i].type == SND_VOICE_NOTE || sndState->voice[i].type == SND_VOICE_NOTE_OWN_LEVEL) &&
-                sndState->voice[i].exclusiveMode == 0x84 &&
+                sndState->voice[i].exclusiveMode == (SND_EXCLUSIVE | SND_EXCLUSIVE_BANK_REPLACES) &&
                 (sndState->voice[i].startCommand & 0x0F000000) == (sndState->command & 0x0F000000) &&
                 sndState->voice[i].exclusiveGroup == note->exclusiveGroup) {
                 SndReleaseVoice(i);
             }
         }
-    } else if (flags & 8) {
+    } else if (flags & SND_EXCLUSIVE_BANK_REFUSED) {
         for (i = 0; i < 64; i++) {
             if ((sndState->voice[i].type == SND_VOICE_NOTE || sndState->voice[i].type == SND_VOICE_NOTE_OWN_LEVEL) &&
-                sndState->voice[i].exclusiveMode == 0x88 &&
+                sndState->voice[i].exclusiveMode == (SND_EXCLUSIVE | SND_EXCLUSIVE_BANK_REFUSED) &&
                 (sndState->voice[i].startCommand & 0x0F000000) == (sndState->command & 0x0F000000) &&
                 sndState->voice[i].exclusiveGroup == note->exclusiveGroup) {
                 result = 1;
@@ -1597,16 +1598,16 @@ void SndExecModeCommand(void) {
     case 8:
         StopDpl2Reverb();
         sndState->stereo = 1;
-        sndState->outputMode = 1;
-        if (AXGetMode() != 0) AXSetMode(0);
-        if (MIXGetSoundMode() != 1) MIXSetSoundMode(1);
+        sndState->outputMode = SND_OUTPUT_STEREO;
+        if (AXGetMode() != AX_MODE_STEREO) AXSetMode(AX_MODE_STEREO);
+        if (MIXGetSoundMode() != MIX_SOUND_MODE_STEREO) MIXSetSoundMode(MIX_SOUND_MODE_STEREO);
         break;
     case 9:
         StopDpl2Reverb();
         sndState->stereo = 0;
-        sndState->outputMode = 0;
-        if (AXGetMode() != 0) AXSetMode(0);
-        if (MIXGetSoundMode() != 1) MIXSetSoundMode(1);
+        sndState->outputMode = SND_OUTPUT_MONO;
+        if (AXGetMode() != AX_MODE_STEREO) AXSetMode(AX_MODE_STEREO);
+        if (MIXGetSoundMode() != MIX_SOUND_MODE_STEREO) MIXSetSoundMode(MIX_SOUND_MODE_STEREO);
         break;
     case 0x11:
         SndKillVoices(0xa0001100);
@@ -1624,15 +1625,15 @@ void SndExecModeCommand(void) {
     case 0x28:
         StopDpl2Reverb();
         sndState->stereo = 1;
-        sndState->outputMode = 2;
-        if (AXGetMode() != 1) AXSetMode(1);
-        if (MIXGetSoundMode() != 2) MIXSetSoundMode(2);
+        sndState->outputMode = SND_OUTPUT_SURROUND;
+        if (AXGetMode() != AX_MODE_SURROUND) AXSetMode(AX_MODE_SURROUND);
+        if (MIXGetSoundMode() != MIX_SOUND_MODE_SURROUND) MIXSetSoundMode(MIX_SOUND_MODE_SURROUND);
         break;
     case 0x29:
         sndState->stereo = 1;
-        sndState->outputMode = 3;
-        if (AXGetMode() != 2) AXSetMode(2);
-        if (MIXGetSoundMode() != 3) MIXSetSoundMode(3);
+        sndState->outputMode = SND_OUTPUT_DPL2;
+        if (AXGetMode() != AX_MODE_DPL2) AXSetMode(AX_MODE_DPL2);
+        if (MIXGetSoundMode() != MIX_SOUND_MODE_DPL2) MIXSetSoundMode(MIX_SOUND_MODE_DPL2);
         break;
     }
 }

@@ -1,13 +1,8 @@
+#include "dol/sound_mode.h"
 #include "dol/ai.h"
 #include "dolphin/os/OSInterrupt.h"
 #include "types.h"
 #include "dolphin/ax.h"
-
-/* __MIXSoundMode */
-#define MIX_SOUND_MODE_MONO 0
-#define MIX_SOUND_MODE_STEREO 1
-#define MIX_SOUND_MODE_SURROUND 2
-#define MIX_SOUND_MODE_DPL2 3
 
 /* MIXChannel.mode: the first three are what MIXInitChannel takes */
 #define MIX_AUXA_PREFADER 0x1

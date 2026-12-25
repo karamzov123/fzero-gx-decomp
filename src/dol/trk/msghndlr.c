@@ -1,3 +1,4 @@
+#include "dol/trk/messages.h"
 #include "dol/trk/nub_event.h"
 #include "dol/trk/ds_error.h"
 #include "dol/trk.h"
@@ -146,7 +147,7 @@ s32 TRKDoReadMemory(TRKBuffer *buffer) {
     MWTRACE(1, "ReadMemory (0x%02x) : 0x%08x 0x%08x 0x%08x\n", request->command, start, length, options);
 
     if (options & 2) {
-        return TRKStandardACK(buffer, 0x80, 0x12);
+        return TRKStandardACK(buffer, 0x80, TRK_REPLY_UnsupportedOptionError);
     }
 
     transferred = length;
@@ -180,23 +181,23 @@ s32 TRKDoReadMemory(TRKBuffer *buffer) {
 
     if (result) {
         switch (result) {
-        case 0x702:
-            replyError = 0x15;
+        case DS_CWDSException:
+            replyError = TRK_REPLY_CWDSException;
             break;
-        case 0x700:
-            replyError = 0x13;
+        case DS_InvalidMemory:
+            replyError = TRK_REPLY_InvalidMemoryRange;
             break;
-        case 0x704:
-            replyError = 0x21;
+        case DS_InvalidProcessID:
+            replyError = TRK_REPLY_InvalidProcessID;
             break;
-        case 0x705:
-            replyError = 0x22;
+        case DS_InvalidThreadID:
+            replyError = TRK_REPLY_InvalidThreadID;
             break;
-        case 0x706:
-            replyError = 0x20;
+        case DS_OSError:
+            replyError = TRK_REPLY_OSError;
             break;
         default:
-            replyError = 3;
+            replyError = TRK_REPLY_CWDSError;
             break;
         }
         return TRKStandardACK(buffer, 0x80, replyError);
@@ -220,7 +221,7 @@ s32 TRKDoWriteMemory(TRKBuffer *buffer) {
     MWTRACE(1, "WriteMemory (0x%02x) : 0x%08x 0x%08x 0x%08x\n", request->command, start, length, options);
 
     if (options & 2) {
-        return TRKStandardACK(buffer, 0x80, 0x12);
+        return TRKStandardACK(buffer, 0x80, TRK_REPLY_UnsupportedOptionError);
     }
 
     transferred = length;
@@ -249,23 +250,23 @@ s32 TRKDoWriteMemory(TRKBuffer *buffer) {
 
     if (result) {
         switch (result) {
-        case 0x702:
-            replyError = 0x15;
+        case DS_CWDSException:
+            replyError = TRK_REPLY_CWDSException;
             break;
-        case 0x700:
-            replyError = 0x13;
+        case DS_InvalidMemory:
+            replyError = TRK_REPLY_InvalidMemoryRange;
             break;
-        case 0x704:
-            replyError = 0x21;
+        case DS_InvalidProcessID:
+            replyError = TRK_REPLY_InvalidProcessID;
             break;
-        case 0x705:
-            replyError = 0x22;
+        case DS_InvalidThreadID:
+            replyError = TRK_REPLY_InvalidThreadID;
             break;
-        case 0x706:
-            replyError = 0x20;
+        case DS_OSError:
+            replyError = TRK_REPLY_OSError;
             break;
         default:
-            replyError = 3;
+            replyError = TRK_REPLY_CWDSError;
             break;
         }
         return TRKStandardACK(buffer, 0x80, replyError);
@@ -279,7 +280,7 @@ s32 TRKDoReadRegisters(TRKBuffer *buffer) {
     TRKReplyBuffer reply;
     size_t access_length;
     if (*(u16 *)&buffer->data[12] > *(u16 *)&buffer->data[16]) {
-        return TRKStandardACK(buffer, 0x80, 0x14);
+        return TRKStandardACK(buffer, 0x80, TRK_REPLY_InvalidRegisterRange);
     }
     reply.flag = 128;
     *(u32 *)&reply = 1128;
@@ -301,13 +302,13 @@ s32 TRKDoReadRegisters(TRKBuffer *buffer) {
     MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", buffer->length);
     if (error) {
         switch (error) {
-        case 1795: replyError = 18; break;
-        case 1793: replyError = 20; break;
-        case 1794: replyError = 21; break;
-        case 1796: replyError = 33; break;
-        case 1797: replyError = 34; break;
-        case 1798: replyError = 32; break;
-        default: replyError = 3; break;
+        case 1795: replyError = TRK_REPLY_UnsupportedOptionError; break;
+        case 1793: replyError = TRK_REPLY_InvalidRegisterRange; break;
+        case 1794: replyError = TRK_REPLY_CWDSException; break;
+        case 1796: replyError = TRK_REPLY_InvalidProcessID; break;
+        case 1797: replyError = TRK_REPLY_InvalidThreadID; break;
+        case 1798: replyError = TRK_REPLY_OSError; break;
+        default: replyError = TRK_REPLY_CWDSError; break;
         }
         return TRKStandardACK(buffer, 0x80, replyError);
     }
@@ -330,7 +331,7 @@ s32 TRKDoWriteRegisters(TRKBuffer *buffer) {
     TRKSetBufferPosition(self, 0);
 
     if (first_register > last_register) {
-        return TRKStandardACK(buffer, 0x80, 0x14);
+        return TRKStandardACK(buffer, 0x80, TRK_REPLY_InvalidRegisterRange);
     }
 
     TRKSetBufferPosition(self, 0x40);
@@ -349,7 +350,7 @@ s32 TRKDoWriteRegisters(TRKBuffer *buffer) {
         result = TRKTargetAccessExtended2(first_register, last_register, self, &size, 0);
         break;
     default:
-        result = 0x703;
+        result = DS_UnsupportedError;
         break;
     }
 
@@ -365,29 +366,29 @@ s32 TRKDoWriteRegisters(TRKBuffer *buffer) {
 
     if (result != 0) {
         switch (result) {
-        case 0x703:
-            result = 0x12;
+        case DS_UnsupportedError:
+            result = TRK_REPLY_UnsupportedOptionError;
             break;
-        case 0x701:
-            result = 0x14;
+        case DS_InvalidRegister:
+            result = TRK_REPLY_InvalidRegisterRange;
             break;
-        case 0x302:
-            result = 2;
+        case DS_MessageBufferReadError:
+            result = TRK_REPLY_PacketSizeError;
             break;
-        case 0x702:
-            result = 0x15;
+        case DS_CWDSException:
+            result = TRK_REPLY_CWDSException;
             break;
-        case 0x704:
-            result = 0x21;
+        case DS_InvalidProcessID:
+            result = TRK_REPLY_InvalidProcessID;
             break;
-        case 0x705:
-            result = 0x22;
+        case DS_InvalidThreadID:
+            result = TRK_REPLY_InvalidThreadID;
             break;
-        case 0x706:
-            result = 0x20;
+        case DS_OSError:
+            result = TRK_REPLY_OSError;
             break;
         default:
-            result = 3;
+            result = TRK_REPLY_CWDSError;
             break;
         }
 
@@ -407,10 +408,10 @@ s32 TRKDoContinue(TRKBuffer *message) {
 
     MWTRACE(1, "DoContinue\n");
     if (!TRKTargetStopped()) {
-        return TRKStandardACK(message, 0x80, 0x16);
+        return TRKStandardACK(message, 0x80, TRK_REPLY_NotStopped);
     }
 
-    TRKStandardACK(message, 0x80, 0);
+    TRKStandardACK(message, 0x80, TRK_REPLY_NoError);
     return TRKTargetContinue();
 }
 
@@ -429,23 +430,23 @@ s32 TRKDoStep(TRKBuffer *buffer) {
     case 16:
         count = buffer->data[12];
         if (count < 1) {
-            return TRKStandardACK(buffer, 0x80, 0x11);
+            return TRKStandardACK(buffer, 0x80, TRK_REPLY_ParameterError);
         }
         break;
     case 1:
     case 17:
         pc_or_result = TRKTargetGetPC();
         if (pc_or_result < rangeStart || pc_or_result > rangeEnd) {
-            return TRKStandardACK(buffer, 0x80, 0x11);
+            return TRKStandardACK(buffer, 0x80, TRK_REPLY_ParameterError);
         }
         break;
     default:
-        return TRKStandardACK(buffer, 0x80, 0x12);
+        return TRKStandardACK(buffer, 0x80, TRK_REPLY_UnsupportedOptionError);
     }
     if (!TRKTargetStopped()) {
-        return TRKStandardACK(buffer, 0x80, 0x16);
+        return TRKStandardACK(buffer, 0x80, TRK_REPLY_NotStopped);
     }
-    TRKStandardACK(buffer, 0x80, 0);
+    TRKStandardACK(buffer, 0x80, TRK_REPLY_NoError);
     pc_or_result = 0;
     switch (option) {
     case 0:
@@ -466,19 +467,19 @@ s32 TRKDoStop(TRKBuffer *message) {
     type = TRKTargetStop();
     switch (type) {
     case 0:
-        type = 0;
+        type = TRK_REPLY_NoError;
         break;
-    case 0x704:
-        type = 0x21;
+    case DS_InvalidProcessID:
+        type = TRK_REPLY_InvalidProcessID;
         break;
-    case 0x705:
-        type = 0x22;
+    case DS_InvalidThreadID:
+        type = TRK_REPLY_InvalidThreadID;
         break;
-    case 0x706:
-        type = 0x20;
+    case DS_OSError:
+        type = TRK_REPLY_OSError;
         break;
     default:
-        type = 1;
+        type = TRK_REPLY_Error;
         break;
     }
 

@@ -1,5 +1,6 @@
 /* Built with -inline auto,deferred like the other sasnd files: retail inlines the four Get
  * helpers at some sites and calls them at others. */
+#include "sasnd/sasnd_modes.h"
 #include "dol/sasnd.h"
 #include "msl/float_limits.h"
 #include "sasnd/sasnd.h"
@@ -659,7 +660,7 @@ void SndPlayTrackRegion(u8 key, SndRegion *region, u8 track, u8 index) {
                 AXSetVoiceSrcType(sndState->voice[voice2].obj, SRC_TYPE(region));
                 AXSetVoiceSrc(sndState->voice[voice2].obj, &second_voice_src);
                 AXSetVoiceState(sndState->voice[voice2].obj, 1);
-                sndState->voice[voice2].playState = 1;
+                sndState->voice[voice2].playState = SND_PLAY_PLAYING;
                 sndState->voice[voice].link0 = voice;
                 sndState->voice[voice].link1 = voice2;
                 sndState->voice[voice2].link0 = voice;
@@ -670,7 +671,7 @@ void SndPlayTrackRegion(u8 key, SndRegion *region, u8 track, u8 index) {
         }
         if (ok) {
             AXSetVoiceState(sndState->voice[voice].obj, 1);
-            sndState->voice[voice].playState = 1;
+            sndState->voice[voice].playState = SND_PLAY_PLAYING;
             sndTracks[track].voices[index][SND_REGION_STATE] = 1;
         } else {
             SndKillVoice((u8)voice);

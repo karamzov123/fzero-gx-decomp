@@ -4962,7 +4962,7 @@ s16 sel_update_car_map(RaceSelect *setup) {
         state = (rec = &screen->player_states[i])->state;
         pad = &pad_buttons[i];
         view_load = &sel_pilot_view_load_states[i];
-        if (state == 0) {
+        if (state == PLAYER_CHOOSING) {
             if (BIT_TEST_MSB(race_select.player_bits, i) && ((pad->pressed.buttons >> PAD_B) & 1) &&
                 (!(race_select.flags & SELECT_AX) || (race_select.flags & SELECT_AX_CAN_GO_BACK))) {
                 sound_se_play(SE_MENU_CANCEL);
@@ -4972,7 +4972,7 @@ s16 sel_update_car_map(RaceSelect *setup) {
                 }
                 return -1;
             }
-            if ((race_select.flags & SELECT_AX) && (race_select.flags & SELECT_AX_PILOT_MODELS) && view_load->load_state == 4) {
+            if ((race_select.flags & SELECT_AX) && (race_select.flags & SELECT_AX_PILOT_MODELS) && view_load->load_state == PILOT_VIEW_LOADED) {
                 sels_set_player_rob_motion(i, machine, &sel_pilots[i], sel_partner_robs[i], 1,
                             sels_wait_motion_names, 4);
             }
@@ -5007,13 +5007,13 @@ s16 sel_update_car_map(RaceSelect *setup) {
                 sel_queue_free_stream_buffer();
             }
         } else {
-            if (rec->state == 2) {
+            if (rec->state == PLAYER_READY) {
                 ready++;
                 continue;
             }
-            if (rec->state == 1) {
+            if (rec->state == PLAYER_DECIDING) {
                 if ((pad_buttons[i].pressed.buttons >> PAD_A) & 1) {
-                    rec->state = 2;
+                    rec->state = PLAYER_READY;
                 }
                 continue;
             }
@@ -5107,14 +5107,14 @@ s16 sel_update_car_map(RaceSelect *setup) {
         if (!(sel_car_map[row][col].flags & (CELL_LOCKED | CELL_UNAVAILABLE))) {
             if ((race_select.flags & SELECT_AX) && (race_select.flags & SELECT_AX_PILOT_MODELS)) {
                 sels_start_rob_decide_motion(i, machine, &sel_pilots[i], sel_partner_robs[i], &rec->state);
-                rec->state = 1;
+                rec->state = PLAYER_DECIDING;
             } else {
 #if VERSION != VERSION_JPN
-                if (rec->state != 2) {
+                if (rec->state != PLAYER_READY) {
                     ready++;
                 }
 #endif
-                rec->state = 2;
+                rec->state = PLAYER_READY;
             }
             sels_set_player_decision(i, 0, 1);
             custom = setup->players[i].car - 41;

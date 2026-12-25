@@ -1,3 +1,4 @@
+#include "sasnd/sasnd_modes.h"
 #include "dolphin/ar.h"
 #include "msl/math_functions.h"
 #include "dol/mix.h"
@@ -135,11 +136,11 @@ void SndInitState(u32 externalMemory, u32 bankRamSize, u32 waveRamSize, u32 bank
     sndState->slotsInUse = 0;
     sndState->masterVolume = 0x7F;
     sndState->stereo = 1;
-    sndState->outputMode = 1;
+    sndState->outputMode = SND_OUTPUT_STEREO;
     sndState->budget = 0x40;
     sndState->busy = 0;
-    sndState->auxAFxType = 0xFF;
-    sndState->auxBFxType = 0xFF;
+    sndState->auxAFxType = SND_FX_NONE;
+    sndState->auxBFxType = SND_FX_NONE;
     sndState->curFxBankId = 0xFF;
     sndState->curFxIndex = 0xFF;
     sndState->rejectedCommand = 0;
@@ -160,7 +161,7 @@ void SndInitState(u32 externalMemory, u32 bankRamSize, u32 waveRamSize, u32 bank
         sndState->voice[i].note = 0;
         sndState->voice[i].layer = 0;
         sndState->voice[i].obj = 0;
-        sndState->voice[i].playState = 0;
+        sndState->voice[i].playState = SND_PLAY_STOPPED;
         sndState->voice[i].link0 = 0xFF;
         sndState->voice[i].link1 = 0xFF;
     }
@@ -246,20 +247,20 @@ u32 SndExit(void) {
 
     state = sndState;
     switch (state->auxAFxType) {
-    case 0:
+    case SND_FX_REVERB_STD:
         AXFXReverbStdShutdown(&snd_aux_a_reverb_std);
         break;
-    case 1:
+    case SND_FX_REVERB_HI:
         AXFXReverbHiShutdown(&snd_aux_a_reverb_hi);
         break;
-    case 2:
+    case SND_FX_CHORUS:
         AXFXChorusShutdown(&snd_aux_a_chorus);
         break;
-    case 3:
+    case SND_FX_DELAY:
         AXFXDelayShutdown(&snd_aux_a_delay);
         break;
 #if VERSION == VERSION_PAL
-    case 4:
+    case SND_FX_REVERB_HI_DPL2:
         AXFXReverbHiShutdownDpl2(&snd_aux_a_reverb_hi_dpl2);
         break;
 #endif
@@ -268,16 +269,16 @@ u32 SndExit(void) {
 
     state = sndState;
     switch (state->auxBFxType) {
-    case 0:
+    case SND_FX_REVERB_STD:
         AXFXReverbStdShutdown(&snd_aux_b_reverb_std);
         break;
-    case 1:
+    case SND_FX_REVERB_HI:
         AXFXReverbHiShutdown(&snd_aux_b_reverb_hi);
         break;
-    case 2:
+    case SND_FX_CHORUS:
         AXFXChorusShutdown(&snd_aux_b_chorus);
         break;
-    case 3:
+    case SND_FX_DELAY:
         AXFXDelayShutdown(&snd_aux_b_delay);
         break;
     }
@@ -407,10 +408,10 @@ void SndUpdate(void) {
             continue;
         }
         if (sndState->voice[i].obj->pb.state == 0) {
-            if (type != 4 || sndState->voice[i].playState != 0) {
+            if (type != 4 || sndState->voice[i].playState != SND_PLAY_STOPPED) {
                 SndKillVoice(i);
             }
-        } else if (sndState->voice[i].playState == 2) {
+        } else if (sndState->voice[i].playState == SND_PLAY_RELEASING) {
             if (type == 3) {
                 r = MIXGetInput(sndState->voice[i].obj);
                 if (sndState->voice[i].releaseCountOrStage == 0 || r <= -450) {
@@ -423,7 +424,7 @@ void SndUpdate(void) {
             } else if (sndState->voice[i].releaseCountOrStage == 2 && sndState->voice[i].envArt.attenuation == (s32)0xFC400000) {
                 SndKillVoice(i);
             }
-        } else if (sndState->voice[i].playState == 1) {
+        } else if (sndState->voice[i].playState == SND_PLAY_PLAYING) {
             if (sndState->voice[i].releaseCountOrStage == 0 && sndState->voice[i].envArt.attenuation == 0) {
                 note = sndState->voice[i].note;
                 sndState->voice[i].envArt.delta = note->decayRate << 16;
@@ -1580,10 +1581,10 @@ void SndUpdateVoices(void) {
             continue;
         }
         if (sndState->voice[i].obj->pb.state == 0) {
-            if (type != 4 || sndState->voice[i].playState != 0) {
+            if (type != 4 || sndState->voice[i].playState != SND_PLAY_STOPPED) {
                 SndKillVoice(i);
             }
-        } else if (sndState->voice[i].playState == 2) {
+        } else if (sndState->voice[i].playState == SND_PLAY_RELEASING) {
             if (type == 3) {
                 r = MIXGetInput(sndState->voice[i].obj);
                 if (sndState->voice[i].releaseCountOrStage == 0 || r <= -450) {
@@ -1596,7 +1597,7 @@ void SndUpdateVoices(void) {
             } else if (sndState->voice[i].releaseCountOrStage == 2 && sndState->voice[i].envArt.attenuation == (s32)0xFC400000) {
                 SndKillVoice(i);
             }
-        } else if (sndState->voice[i].playState == 1) {
+        } else if (sndState->voice[i].playState == SND_PLAY_PLAYING) {
             if (sndState->voice[i].releaseCountOrStage == 0 && sndState->voice[i].envArt.attenuation == 0) {
                 note = sndState->voice[i].note;
                 sndState->voice[i].envArt.delta = note->decayRate << 16;

@@ -1,3 +1,4 @@
+#include "sasnd/sasnd_modes.h"
 #include "dol/mix.h"
 #include "msl/math_functions.h"
 #include "sasnd/sasnd.h"
@@ -16,7 +17,7 @@ s32 SndCalcNoteLevel(SndNote *note, u8 bankIndex);
     if (sndState->voice[i].type != SND_VOICE_FREE) { \
         sndState->voice[i].type = SND_VOICE_FREE; \
         sndState->voice[i].startCommand = 0; \
-        sndState->voice[i].playState = 0; \
+        sndState->voice[i].playState = SND_PLAY_STOPPED; \
         sndState->voice[i].clearedWord = 0; \
     }
 

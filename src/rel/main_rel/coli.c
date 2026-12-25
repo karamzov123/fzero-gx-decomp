@@ -526,7 +526,7 @@ s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags
     Vec3 *hitPos;
     Vec3 *hitNrm;
     s32 bit;
-    s32 type;
+    s32 corner_num;
     s16 ***lists;
     s16 *p;
     CoursePoly *poly;
@@ -588,9 +588,9 @@ s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags
                 for (k = 0; k < 2; k++) {
                     if (k == 0) {
                         lists = cell->quad_grids;
-                        type = 4;
+                        corner_num = 4;
                     } else {
-                        type = 3;
+                        corner_num = 3;
                         lists = cell->triangle_grids;
                     }
                     if (lists && best < 0) {
@@ -611,22 +611,22 @@ s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags
                                 p = lists[slot][idx];
                                 if (p) {
                                     for (; *p >= 0; p++) {
-                                        if (type == 4) {
+                                        if (corner_num == 4) {
                                             poly = (CoursePoly *)&cell->quads[*p];
                                         } else {
                                             poly = (CoursePoly *)&cell->triangles[*p];
                                         }
                                         if ((1 << bit) & 0x700) {
-                                            if (!coli_sweep_sphere_poly(&a, &b, &d, &t, poly, type, flags, game_scene_work->coli.radius)) {
+                                            if (!coli_sweep_sphere_poly(&a, &b, &d, &t, poly, corner_num, flags, game_scene_work->coli.radius)) {
                                                 continue;
                                             }
-                                        } else if (!ray_poly(&a, &d, poly, type, &t)) {
+                                        } else if (!ray_poly(&a, &d, poly, corner_num, &t)) {
                                             continue;
                                         }
                                         {
                                             if (t <= w->t) {
                                             *hitPos = a;
-                                            if (type == 4) {
+                                            if (corner_num == 4) {
                                                 *hitNrm = poly->normal;
                                             } else {
                                                 *hitNrm = poly->normal;
@@ -775,7 +775,7 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
     s32 result;
     s32 k;
     s32 bit;
-    s32 type;
+    s32 corner_num;
     s16 ***lists;
     s16 *p;
     CoursePoly *poly;
@@ -825,9 +825,9 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
             for (k = 0; k < 2; k++) {
                 if (k == 0) {
                     lists = cell->quad_grids;
-                    type = 4;
+                    corner_num = 4;
                 } else {
-                    type = 3;
+                    corner_num = 3;
                     lists = cell->triangle_grids;
                 }
                 if (lists) {
@@ -837,12 +837,12 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
                             p = lists[bit][idx];
                             if (p) {
                                 for (; *p >= 0; p++) {
-                                    if (type == 4) {
+                                    if (corner_num == 4) {
                                         poly = (CoursePoly *)&cell->quads[*p];
                                     } else {
                                         poly = (CoursePoly *)&cell->triangles[*p];
                                     }
-                                    if (coli_path_touches_poly(&a, &b, poly, type, 2.5f)) {
+                                    if (coli_path_touches_poly(&a, &b, poly, corner_num, 2.5f)) {
                                         result |= 1 << bit;
                                         a = save;
                                     }

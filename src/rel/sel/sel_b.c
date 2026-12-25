@@ -61,6 +61,13 @@
 #include "rel/sel/name_entry_api.h"
 #include "dol/printf.h"
 
+/* SelDialogPanel.choice_state */
+enum {
+    PANEL_PLAIN = 0,
+    PANEL_CHOSEN = 1, /* in front */
+    PANEL_NOT_CHOSEN = 2, /* darker */
+};
+
 /* A value only the PAL release changes; GFZJ01 keeps the USA value (where it differs, the code says
    VERSION_SELECT or tests VERSION_JPN). */
 #if VERSION == VERSION_PAL
@@ -4595,11 +4602,11 @@ void sel_disp_pilot_view(void) {
         pkt3.y = 366.0f;
         pkt3.z = 85.0f;
         load_state = sel_pilot_view_load_states[sel].load_state;
-        pkt3.vertex_callback_param = load_state == 4;
+        pkt3.vertex_callback_param = load_state == PILOT_VIEW_LOADED;
         pkt3.flags = SPRITE_CALLBACK | SPRITE_CENTER;
         pkt3.vertex_callback = sel_noise_vertex_callback;
         view = sel_rob_views;
-        if (load_state == 4) {
+        if (load_state == PILOT_VIEW_LOADED) {
             render_view_init(view, 0x70, 0x70);
             view->fov_y = 30.0f;
             render_view_draw_to_image(view, sel_pilot_view_callback, &sel);
@@ -4676,7 +4683,7 @@ s32 sel_pilot_view_callback(void *context) {
     intr.y = 0.83f;
     intr.z = 0.0f;
 
-    if (sel_pilot_view_load_states[*id].load_state == 4) {
+    if (sel_pilot_view_load_states[*id].load_state == PILOT_VIEW_LOADED) {
         sel_find_car_cell(&col, &row, race_select.players[*id].car, 0);
         n = *id;
         flag = (sel_car_map[row][col].flags & CELL_UNAVAILABLE) ? 1 : 0;
@@ -4754,7 +4761,7 @@ s32 sel_pilot_view_callback_ac(void *context) {
     intr.y = e->intr_y;
     intr.z = 0.0f;
 
-    if (sel_pilot_view_load_states[*id].load_state == 4) {
+    if (sel_pilot_view_load_states[*id].load_state == PILOT_VIEW_LOADED) {
         sel_find_car_cell(&col, &row, race_select.players[*id].car, 0);
         n = *id;
         flag = (sel_car_map[row][col].flags & CELL_UNAVAILABLE) ? 1 : 0;
@@ -4905,7 +4912,7 @@ void sel_disp_player_window_pilots(void) {
             u8 r;
             id = race_select.players[j].car;
             r = sels_get_player_order(j);
-            if (id != -1 && sel_pilot_view_load_states[j].load_state == 4 && id < 0x36) {
+            if (id != -1 && sel_pilot_view_load_states[j].load_state == PILOT_VIEW_LOADED && id < 0x36) {
                 pkt2 = sprite_default_packet;
                 pkt2.x = (f32)(s32)(r * 0x96 + 0x5f);
                 pkt2.y = 397.0f;
@@ -4942,7 +4949,7 @@ s32 sel_player_window_pilot_view_callback(void *context) {
     intr.y = pos.y;
     intr.z = 0.0f;
 
-    if (sel_pilot_view_load_states[*id].load_state == 4) {
+    if (sel_pilot_view_load_states[*id].load_state == PILOT_VIEW_LOADED) {
         sel_find_car_cell(&col, &row, race_select.players[*id].car, 0);
         n = *id;
         flag = (sel_car_map[row][col].flags & CELL_UNAVAILABLE) ? 1 : 0;
@@ -6250,12 +6257,12 @@ s32 sel_fill_card_all_dialog(s32 page, SelectDialog *dialog) {
             if (page == 1) {
                 dialog->side = 1;
             } else if (page == 0x64) {
-                dialog->panels[0].choice_state = 1;
-                dialog->panels[1].choice_state = 2;
+                dialog->panels[0].choice_state = PANEL_CHOSEN;
+                dialog->panels[1].choice_state = PANEL_NOT_CHOSEN;
             } else if (page == 0x65) {
                 dialog->side = 2;
-                dialog->panels[0].choice_state = 2;
-                dialog->panels[1].choice_state = 1;
+                dialog->panels[0].choice_state = PANEL_NOT_CHOSEN;
+                dialog->panels[1].choice_state = PANEL_CHOSEN;
             }
             break;
         case 2:
@@ -6365,13 +6372,13 @@ void sel_disp_card_all_dialog(s32 page, u32 slide_timer, s32 is_sliding_out, f32
         dialog->panels[1].slide_timer = slide_timer;
     }
     if (dialog->panels[0].message && dialog->panels[1].message) {
-        if (dialog->panels[0].choice_state == 1) {
+        if (dialog->panels[0].choice_state == PANEL_CHOSEN) {
             f32 c;
             c = CLAMP_LOW_FIRST((f32)dialog->panels[0].slide_timer / 10.0f, 0.0f, 1.0f);
             dialog->panels[0].y = (s32)(121.0f + 32.0f * (1.0f - c));
             dialog->panels[0].icon_y = (s32)(176.0f + 32.0f * (1.0f - c));
         }
-        if (dialog->panels[1].choice_state == 1) {
+        if (dialog->panels[1].choice_state == PANEL_CHOSEN) {
             f32 c;
             c = CLAMP_LOW_FIRST((f32)dialog->panels[1].slide_timer / 10.0f, 0.0f, 1.0f);
             dialog->panels[1].y = (s32)(232.0f - 67.0f * (1.0f - c));
@@ -6400,10 +6407,10 @@ void sel_disp_card_all_dialog_panel(const SelDialogPanel *dialog, f32 alpha) {
 
     z = 60.0f;
     fade = 1.0f;
-    if (dialog->choice_state == 1) {
+    if (dialog->choice_state == PANEL_CHOSEN) {
         z = 50.0f;
     }
-    if (dialog->choice_state == 2) {
+    if (dialog->choice_state == PANEL_NOT_CHOSEN) {
         fade = (((f32)dialog->slide_timer / 10.0f) < 0.0f) ? 0.0f : ((((f32)dialog->slide_timer / 10.0f) > 1.0f) ? 1.0f : ((f32)dialog->slide_timer / 10.0f));
     }
     if (dialog->title != NULL) {
@@ -6413,7 +6420,7 @@ void sel_disp_card_all_dialog_panel(const SelDialogPanel *dialog, f32 alpha) {
         param.y = (f32)dialog->y;
         param.z = 5.0f + z;
         param.flags = SPRITE_TOP;
-        if (dialog->choice_state == 1) {
+        if (dialog->choice_state == PANEL_CHOSEN) {
             param.color_add.r = 0x80;
             param.color_add.g = 0x80;
             param.color_add.b = 0x80;

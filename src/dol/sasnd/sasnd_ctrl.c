@@ -1,5 +1,6 @@
 /* Built with -inline auto,deferred: functions are in reverse source order (as in sasnd_core.c), and SndExecPartEvent
  * inlines SndSetSlotProgram, which comes after it in .text. */
+#include "sasnd/sasnd_modes.h"
 #include "dol/sasnd.h"
 #include "sasnd/sasnd.h"
 #include "dolphin/ax.h"
@@ -307,7 +308,7 @@ void SndUpdateMatchingVoices(u16 event, u32 mask) {
         }
         switch (event) {
         case 0x8000:
-            if (sndState->voice[i].playState != 1) {
+            if (sndState->voice[i].playState != SND_PLAY_PLAYING) {
                 break;
             }
             if ((sndState->voice[i].flags & SND_VOICE_IGNORES_KEY_OFF) == SND_VOICE_IGNORES_KEY_OFF) {
@@ -425,7 +426,7 @@ s32 SndVoiceDropCallback(AXVPB *object) {
             sndState->voice[i].obj = 0;
             sndState->voice[i].type = SND_VOICE_FREE;
             sndState->voice[i].startCommand = 0;
-            sndState->voice[i].playState = 0;
+            sndState->voice[i].playState = SND_PLAY_STOPPED;
             if (sndState->voice[i].link0 != 0xFF || sndState->voice[i].link1 != 0xFF) {
                 if (sndState->voice[i].link0 == i) {
                     sndState->voice[sndState->voice[i].link1].link0 = 0xFF;
