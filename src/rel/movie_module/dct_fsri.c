@@ -31,7 +31,7 @@ static inline int dctFsriScanIndex(s32 index) {
     }
     index = offset + row * 8;
     if ((index < 0) || (index >= 256)) {
-        while 1 {
+        while (1) {
         }
     }
     return index;

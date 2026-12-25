@@ -745,7 +745,7 @@ static inline s32 mpvabdec_DecodeNonIntraAC(MPVContext* ctx,
             break;
         }
         break;
-    } while 1;
+    } while (1);
 
     ctx->bit_reader.bits = bit_buffer;
     ctx->bit_reader.next_bits = next_buffer;
@@ -1285,7 +1285,7 @@ s32 MPVABDEC_IntraBlockDc11(MPVContext* ctx, MPVCodingBlock* block)
             break;
         }
         break;
-    } while 1;
+    } while (1);
 
     ctx->bit_reader.bits = bit_buffer;
     ctx->bit_reader.next_bits = next_buffer;
@@ -1804,7 +1804,7 @@ s32 MPVABDEC_IntraBlock(MPVContext* ctx, MPVCodingBlock* block)
                 break;
             }
             break;
-        } while 1;
+        } while (1);
 
     }
 

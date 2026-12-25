@@ -3285,7 +3285,7 @@ void memcard_enter_delete_end(CardTask *obj) {
                 }
                 break;
             }
-        } while 1;
+        } while (1);
     }
 
     if ((obj->work->flags & 0x80) != 0) {

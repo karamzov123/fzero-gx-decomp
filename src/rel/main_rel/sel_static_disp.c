@@ -5201,7 +5201,7 @@ char *sels_get_weight_class_text(f32 weight, s16 language, char *buffer) {
 
     p = classes;
     i = 0;
-    while 1 {
+    while (1) {
         if (weight >= p->min_weight) {
             strcpy(buffer, classes[i].text[language]);
             return buffer;
