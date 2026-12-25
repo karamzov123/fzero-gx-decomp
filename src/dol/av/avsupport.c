@@ -9,7 +9,7 @@
 DVDFileInfo av_support_dvd_file;
 
 
-extern BOOL DVDOpen(const char *path, DVDFileInfo *file);
+extern BOOL DVDOpen(const char *fileName, DVDFileInfo *fileInfo);
 
 void av_support_init_layer_texture(AvTexture *layer, struct AvTextureList *textures) {
     if (layer->flags & 0x00200000) {

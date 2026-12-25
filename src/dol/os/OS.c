@@ -54,7 +54,7 @@ void OSRegisterVersion(const char *id);
 
 
 
-extern void DVDInit();
+extern void DVDInit(void);
 
 
 

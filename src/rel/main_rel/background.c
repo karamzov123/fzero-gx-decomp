@@ -99,7 +99,7 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern u32 background_get_view_count_mask(void);
 extern u8 result_mode;
-extern void av_load_free_texture_list(void *textures);
+extern void av_load_free_texture_list(struct AvTextureList *list);
 #include "game/scene_work.h"
 extern void car_get_pos(u32 index, void *out);
 #include "game/game_main.h"
@@ -118,9 +118,9 @@ extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void background_apply_billboard(s32 mode);
 extern void background_pull_mtx_toward_view(Vec3 *center, f32 radius);
 extern void objput_set_add_color_u8(GXColor *color);
-extern void objput_draw_model(void *value);
+extern void objput_draw_model(AvModel *obj);
 extern void background_draw_joint_model(AvModel *model, Skeleton *skeleton, void *joint_indices);
-extern void *car_get_progress(s32 index);
+extern CarProgress *car_get_progress(s32 index);
 #include "mathutil_data.h"
 
 

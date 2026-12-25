@@ -73,7 +73,7 @@ extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 
 #else
 #define FRAMES(n) (n)
 #endif
-extern void game_init_race_state(void *, u8, u8, u8, u8, u8, u32);
+extern void game_init_race_state(RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course_or_cup, u8 next_game_mode, u8 racers, u32 flags);
 #ifdef __MWERKS__
 #else
 #endif

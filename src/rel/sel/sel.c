@@ -359,7 +359,7 @@ extern void game_init_race_state(void *, u32, u32, u32, u32, u32, u32);
 #else
 extern void game_init_race_state(void *, u8, u8, u8, u8, u8, u32);
 #endif
-extern void game_set_player_entrants(u8, MachineEntrant *);
+extern void game_set_player_entrants(u8 count, MachineEntrant *src);
 
 s32 sel_disp_event;
 u32 sel_screen_frame_counter;
@@ -390,10 +390,10 @@ extern u8 link_is_player_present(u8);
 extern u8 link_get_own_index(void);
 extern void link_get_player_car(u8, s8 *, s8 *);
 extern u8 link_get_record_index(u8);
-extern s32 sels_update_machine_config(void *, TaskManager *, TaskManager *, s32 *, s32 *, s32 *, s32);
+extern s32 sels_update_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, s32 *partner_events, s32 *disp_event, s32 ignore_loading);
 #include "game/scene_models.h"
 Rob sel_pilots[4];    /* the mode of each player */
-extern void av_load_free_texture_list(void *);
+extern void av_load_free_texture_list(struct AvTextureList *list);
 extern u8 link_stub_one(void);
 Rob sel_partner_robs[4][2]; /* and the ones that come with it */
 s32 sel_magcard_load_state;

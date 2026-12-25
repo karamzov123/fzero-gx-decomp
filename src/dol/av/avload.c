@@ -63,7 +63,7 @@ void av_load_reset_mem_funcs(void) {
     av_load_free_func = av_support_default_free;
 }
 
-extern u8 *av_disp_init_model(AvModel *model, struct AvTextureList *textures, u8 *objects, char *name);
+extern u8 *av_disp_init_model(AvModel *model, struct AvTextureList *list, u8 *objects, char *name);
 
 AvModel *av_load_single_model(const char *path, struct AvTextureList *textures) {
     AvModel *model;

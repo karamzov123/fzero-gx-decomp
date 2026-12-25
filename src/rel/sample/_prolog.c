@@ -1,6 +1,6 @@
 #include "dol/av.h"
 #include "dolphin/dvd.h"
-extern int DVDOpen(const char *, DVDFileInfo *);
+extern BOOL DVDOpen(const char *fileName, DVDFileInfo *fileInfo);
 #include "types.h"
 #include "byte_order.h"
 #include "dolphin/os/OSArena.h"

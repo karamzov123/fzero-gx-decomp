@@ -86,7 +86,7 @@ struct TrackQuery;
 struct CurveCache;
 struct CarBody;
 extern s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *normal, u32 mask, s32 *sects, s32 branch_record_count, struct TrackQuery *ctx, struct CurveCache *curve_cache, struct CarBody *racer);
-extern void objput_draw_model(void *);
+extern void objput_draw_model(AvModel *obj);
 extern void avline_draw_seg_vtx(AvVertex *a, AvVertex *b);
 extern void avline_draw_strip_vtx(u16 n, AvVertex *verts);
 extern s32 avline_add_buffered(u16 line_width, u16 count, AvVertex *verts);

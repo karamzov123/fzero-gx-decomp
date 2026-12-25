@@ -15,7 +15,7 @@ typedef struct RelocData {
     uintptr_t values[1];
 } RelocData;
 
-extern void av_load_free_texture_list(void *texture);
+extern void av_load_free_texture_list(struct AvTextureList *list);
 
 struct AvTextureList *background_texture_list; /* bg/<course>.tpl (background.c) */
 char *scene_model_names[8] = {

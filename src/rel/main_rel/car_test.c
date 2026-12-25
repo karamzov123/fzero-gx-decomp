@@ -40,7 +40,7 @@ typedef struct Line3 {
 #include "font_color.h"
 #include "rel/main_rel/driver_api.h"
 
-extern void objput_draw_model(void *);
+extern void objput_draw_model(AvModel *obj);
 extern void car_draw_main_model(Car *, s8, f32);
 extern void car_calc_part_mtxs_from_joints(Car *, Car *);
 

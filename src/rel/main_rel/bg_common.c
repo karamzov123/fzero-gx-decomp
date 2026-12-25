@@ -1247,7 +1247,7 @@ extern void avline_set_line_width(s32 line_width);
 extern void avline_set_line_width(u8 line_width);
 #endif
 
-extern void *car_get_progress(s32);
+extern CarProgress *car_get_progress(s32 index);
 
 void start_gate_update_view(void) {
     CourseObject *panel2;

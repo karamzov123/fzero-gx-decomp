@@ -54,7 +54,7 @@ typedef struct { CasNode *a; CasNode *b; f32 len_sq; f32 unread_one; f32 unread_
 #include "game/game_main.h"
 #include "game/game_camera.h"
 
-extern void av_load_free_texture_list(void *);
+extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void avline_queue_seg(AvVertex *a, AvVertex *b);
 ClothTestModel cloth_test_models[1] __attribute__((aligned(8))) = { { 0x23, "m_fut2" } };
 u32 cloth_unused_u32_one = 1;

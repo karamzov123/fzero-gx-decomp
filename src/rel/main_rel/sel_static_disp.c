@@ -1014,7 +1014,7 @@ s32 sels_rob_view_callback(void *context) {
     return 0;
 }
 
-extern void car_draw(Car *, s8, Car *, s16, u8, f32);
+extern void car_draw(Car *car, s8 a, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
 
 #include "game/mode.h"
 #include "mathutil_data.h"

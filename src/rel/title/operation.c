@@ -107,7 +107,7 @@ extern void game_set_player_entrants(s32, void *);
 extern void game_set_player_cars(u8, void *, void *, u32 *);
 extern void game_set_player_entrants(u8, void *);
 #endif
-extern void game_init_race_state(void *, u8, u8, u8, u8, u8, u32);
+extern void game_init_race_state(RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course_or_cup, u8 next_game_mode, u8 racers, u32 flags);
 extern void game_set_demo_player_car_count(u8);
 extern void game_get_race_state(RaceState *);
 extern void game_set_race_mode(u8);

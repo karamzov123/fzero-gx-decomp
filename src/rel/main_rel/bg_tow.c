@@ -19,7 +19,7 @@
 #include "mathutil_data.h"
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/objput_api.h"
-extern void objput_draw_model(void *model);
+extern void objput_draw_model(AvModel *obj);
 
 void bg_tow_init_windows(BgTowWork *work);
 void bg_tow_update_windows(BgTowWork *work);

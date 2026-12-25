@@ -40,7 +40,7 @@
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/coli_api.h"
 extern void bg_met_setup_sprite_tev(int, int);
-extern void objput_draw_model(void *value);
+extern void objput_draw_model(AvModel *obj);
 #ifdef __MWERKS__
 extern u32 effect_rand15(void);
 #else

@@ -11,7 +11,7 @@
 #include "sofdec/sj.h"
 #include "sofdec/mpv_context.h"
 
-extern void SJ_SplitChunk(const SJCK *chunk, s32 size, SJCK *head, SJCK *tail);
+extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 extern void mpvhdec_DecSlice(MPVContext *context, SJ *stream);
 
 #include "sofdec/mpv.h"

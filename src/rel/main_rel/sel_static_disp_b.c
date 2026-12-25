@@ -124,7 +124,7 @@ typedef struct ResultRow {
     FontDrawPacket packet[3];
 } ResultRow;
 
-extern void car_draw(Car *, s8, Car *, s16, u8, f32);
+extern void car_draw(Car *car, s8 a, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
 #ifdef __MWERKS__
 extern u32 screen_get_fb_width(void);
 extern u32 screen_get_xfb_height(void);
@@ -133,7 +133,7 @@ extern u16 screen_get_fb_width(void);
 extern u16 screen_get_xfb_height(void);
 #endif
 extern s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag);
-extern void gxutil_set_projectionv(GxutilProjection *);
+extern void gxutil_set_projectionv(GxutilProjection *proj);
 extern u32 bitmap_chara_by_chara_id[44];
 
 #include "game/game_main.h"

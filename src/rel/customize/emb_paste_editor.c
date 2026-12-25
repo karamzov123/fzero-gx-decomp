@@ -135,9 +135,9 @@ typedef struct {
 #include "game/game_main.h"
 
 
-extern void car_draw(Car *car, s8 a, Car *b, s16 c, u8 d, f32 x);
+extern void car_draw(Car *car, s8 a, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
-extern void objput_draw_model(void *);
+extern void objput_draw_model(AvModel *obj);
 #include "rel/main_rel/task_manager.h"
 
 void emb_paste_draw_machine_emblems(void);

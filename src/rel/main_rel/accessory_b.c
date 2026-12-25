@@ -52,10 +52,10 @@ typedef struct {
     char text[1];
 } DisplayData;
 
-extern void objput_draw_model(void *obj);
+extern void objput_draw_model(AvModel *obj);
 extern CarBody *car_get_body(int index);
-extern CarProgress *car_get_progress(s32);
-extern void car_get_ground_normal(s32, struct Vec3 *);
+extern CarProgress *car_get_progress(s32 index);
+extern void car_get_ground_normal(int index, Vec3 *out);
 extern u32 car_get_flags(int index);
 extern s8 car_get_count(void);
 extern u8 car_get_port(int index);

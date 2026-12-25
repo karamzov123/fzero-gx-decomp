@@ -41,11 +41,11 @@
 #include "rel/main_rel/game_api.h"
 #include "minmax.h"
 #include "rel/main_rel/reset_api.h"
-extern u8 som_lz_header[32];
+extern u8 som_lz_header[0x20];
 
 /* SMB1 mathutil_vec_normalize_len (DOL mathutil asm) */
 /* SMB1 mathutil_mtxA_tf_vec (DOL mathutil asm) */
-extern void car_get_ground_normal(s32 car_index, Vec3 *out);
+extern void car_get_ground_normal(int index, Vec3 *out);
 
 AvModelArchive *mdlload_count_archive_models(AvModelArchive *model);
 void mdlload_count_model(void *resource);

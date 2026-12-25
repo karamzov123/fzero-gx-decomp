@@ -60,7 +60,7 @@ Vec3 bg_cas_dice_corners[8] = {
 };
 
 #include "dol/boot_picture.h"
-extern u8 ScrefcSetMode(s32, void *, s32);
+extern u8 ScrefcSetMode(s32 mode, const ScreenCaptureRect *rect, s32 alloc_images);
 extern void screen_effect_set_callback(u8 slot, void (*callback)(void *));
 extern void bg_cas_draw_dice(void *context);
 

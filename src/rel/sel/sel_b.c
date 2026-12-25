@@ -295,7 +295,7 @@ extern int sels_get_player_by_order(u32);
 extern int sels_get_player_by_order(u8);
 #endif
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
-extern void car_draw(Car *, s8, Car *, s16, u8, f32);
+extern void car_draw(Car *car, s8 a, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
 extern void sels_set_unavailable_mul_color(void);
 extern void sels_reset_mul_color(void);
 extern int sel_is_course_owned(s16 value);

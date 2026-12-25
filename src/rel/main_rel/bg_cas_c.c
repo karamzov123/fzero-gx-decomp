@@ -54,7 +54,7 @@ extern void GXCopyTex(void *, u8);
 extern void GXSetTevColor(s32 id, GXColor color);
 extern void gxutil_set_projectionv(void *);
 #include "mathutil_data.h"
-extern void objput_draw_model(void *value);
+extern void objput_draw_model(AvModel *obj);
 #ifdef __MWERKS__
 extern void car_draw_body_emblem(void *, f32);
 #else

@@ -43,7 +43,7 @@ extern void OSInit(void);
 extern void OSGetSavedRegion(void *, void *);
 extern s32 DVDOpen(char *, DVDFileInfo *);
 extern void OSSetStringTable(const void *table);
-extern u32 PADInit(void);
+extern BOOL PADInit(void);
 extern BOOL OSLink(void *newModule, void *bss);
 extern s32 OSUnlink(void *);
 

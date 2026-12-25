@@ -47,7 +47,7 @@
 extern s32 camera_is_sphere_visible(void *, f32);
 extern void effect_car_spawn_smoke(EffectObject *car, Vec3 *dir, f32 energy);
 extern void effect_car_spawn_thunder03(EffectObject *car, Vec3 *ground_normal, f32 energy);
-extern void car_get_ground_normal(int, void *);
+extern void car_get_ground_normal(int index, Vec3 *out);
 extern void effect_car_spawn_repair(EffectObject *car, f32 energy);
 extern void effect_car_update_wreck(EffectObject *car, void *ground_normal);
 extern void effect_car_spawn_story_explosion(EffectObject *car, Vec3 *ground_normal);

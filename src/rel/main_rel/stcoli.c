@@ -49,7 +49,7 @@
 
 
 
-extern u8 som_lz_header[32];
+extern u8 som_lz_header[0x20];
 
 void stcoli_adjust_node_ptrs(CourseTrackNode *node, intptr_t base);
 void stcoli_patch_sect_joins(s32 index);

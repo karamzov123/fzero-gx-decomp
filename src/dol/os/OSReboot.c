@@ -20,7 +20,7 @@ typedef struct _ApploaderHeader {
     u32 reserved2;
 } ApploaderHeader;
 
-extern void DVDInit();
+extern void DVDInit(void);
 
 
 

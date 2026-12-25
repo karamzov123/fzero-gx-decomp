@@ -36,7 +36,7 @@ typedef Vec3 BgAurVec;
 
 #include "game/game_main.h"
 extern f32 mathutil_sin(s32 angle);
-extern void *car_get_progress(s32 index);
+extern CarProgress *car_get_progress(s32 index);
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 #ifdef __MWERKS__

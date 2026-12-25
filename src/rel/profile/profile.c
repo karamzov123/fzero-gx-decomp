@@ -3751,7 +3751,7 @@ s16 profile_bio_line_count[4];
 ProfileRect profile_scissor_rect;
 
 #if VERSION == VERSION_PAL
-extern void SprBufChg(FontDrawPacket *list, u32 count); /* draws text through this packet list */
+extern void SprBufChg(FontDrawPacket *packets, u32 capacity);
 #endif
 
 void _prolog(void) {

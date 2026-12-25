@@ -90,7 +90,7 @@ extern u32 game_rand_seed;
 
 
 extern void CARDInit(void);
-extern void disc_error_set_poll_callback(void (*)(void));
+extern void disc_error_set_poll_callback(void (*callback)(void));
 extern void disc_error_set_skip_callback(s32 (*callback)(void));
 extern void (*disc_error_set_begin_callback(void (*callback)(void)))(void);
 extern void (*disc_error_set_end_callback(void (*callback)(void)))(void);

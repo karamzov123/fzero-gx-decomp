@@ -263,7 +263,7 @@ Vec3 bg_por_last_car_pos[4];
 s32 bg_por_last_car = -1;
 #include "mathutil_data.h"
 
-extern CarProgress *car_get_progress(s32);
+extern CarProgress *car_get_progress(s32 index);
 
 void bg_por_draw_ship_trails(OrdTblNode *node) {
     Vec3 mid;

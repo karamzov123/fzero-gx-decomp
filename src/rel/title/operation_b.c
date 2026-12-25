@@ -22,7 +22,7 @@ extern u8 result_mode;
 #include "rel/main_rel/enemy_ctrl_api.h"
 #include "game/language.h"
 
-extern void game_init_race_state(void *, u8, u8, u8, u8, u8, u32);
+extern void game_init_race_state(RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course_or_cup, u8 next_game_mode, u8 racers, u32 flags);
 
 u8 title_ranking_last_course = 36;
 
