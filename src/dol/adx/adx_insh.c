@@ -4,18 +4,12 @@
 #include "sofdec/adxt.h"
 
 
-extern SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size);
-
-extern SJ *SJMEM_Create(void *buffer, int buffer_size);
 
 
-extern void ADXSJE_Destroy(AdxSjeHandle *encoder);
 
-extern void ADXSJE_SetConfigSfa(AdxSjeHandle *encoder, s32 channels, s32 sample_rate, s32 sample_count);
 
-extern void ADXSJE_Start(AdxSjeHandle *encoder);
 
-extern void ADXSJE_Stop(AdxSjeHandle *encoder);
+
 
 
 extern unsigned char adxt_sfa_header_input_buffer[0x40];

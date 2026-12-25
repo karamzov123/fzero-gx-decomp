@@ -435,7 +435,6 @@ int AXRNA_GetNumData(AXRNAHandle *handle) {
 void AXRNA_SetPlaySw(AXRNAHandle *handle, int enabled);
 
 
-extern void AXSetVoiceAddr(AXVPB *voice, AXPBADDR *address);
 
 void AXRNA_SetPlaySw(AXRNAHandle *handle, int enabled) {
     AXPBADDR address;
@@ -589,8 +588,6 @@ extern int RNARES_GetBuf(RNAResource *resource);
 extern u32 RNARES_GetBufSize(RNAResource *resource);
 AXVPB *AXAcquireVoice(u32 priority, void (*callback)(void *), u32 user_context);
 extern void MIXInitChannel(AXVPB *voice, int mode, int input, int auxA, int auxB, int pan, int span, int fader);
-extern void MIXReleaseChannel(void *);
-extern void MIXSetPan(AXVPB *voice, int pan);
 void axrna_voice_drop(void *voice);
 
 static inline void axrna_set_source_type(AXRNAHandle *handle, int source_type) {
@@ -785,7 +782,6 @@ AXRNAHandle *AXRNA_Create(SJ **inputs, s32 max_channels) {
     return handle;
 }
 
-extern void MIXReleaseChannel(void *);
 
 void axrna_voice_drop(void *voice_data) {
     AXVPB *voice = voice_data;
@@ -803,7 +799,6 @@ void axrna_voice_drop(void *voice_data) {
 }
 
 
-extern void MIXReleaseChannel(void *);
 
 
 void AXRNA_Finish(void) {
@@ -832,7 +827,6 @@ void AXRNA_Init(void) {
     axrna_init_cnt++;
 }
 
-extern void RNAERR_EntryErrFunc(RNAErrCallback callback, void *object);
 
 void AXRNA_EntryErrFunc(RNAErrCallback callback, void *object) {
     RNAERR_EntryErrFunc(callback, object);

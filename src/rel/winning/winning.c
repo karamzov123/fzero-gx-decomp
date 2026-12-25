@@ -141,7 +141,6 @@ extern u8 game_menu_ports[4];
 #define WINNING_DEBUG_MENU 0x20000000
 #define WINNING_CPU_DRIVERS 0x40000000
 #define WINNING_DEBUG_VIEW 0x80000000
-extern void light_load_spec(Vec3 *);
 extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
 extern void sound_bgm_play(ADXTHandle *, u8);

@@ -148,9 +148,7 @@ typedef Vec3 HudWorldPos;
 
 typedef signed char s8;
 
-/* The result is an int for its callers: hud_draw_rank and hud_draw_rank_ac use r3 as it is (no clrlwi), and face.c and
- * accessory.c declare u32 too. Retail's body (lbz, blr) fits both types. game.c still defines it as u8. */
-extern u32 sprite_printf_outline(u32, u32, const char *, f32, ...);
+extern void sprite_printf_outline(u32, u32, const char *, f32, ...);
 extern CarProgress *car_get_progress(s32 index);
 
 extern const f64 hud_int_to_double_bias;
@@ -177,7 +175,6 @@ void hud_set_best_lap_time(u32 view, u32 time);
 void hud_draw_course_map_marks(f32 fov, f32 x, f32 y);
 void hud_draw_energy_meter_for_operation(s32 car_index);
 
-extern void hud_draw_lap_time(u32 pos_x, u32 pos_y, u32 view);
 extern void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count);
 
 /* names of the link states (retail code does not read this table) */

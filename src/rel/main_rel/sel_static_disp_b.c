@@ -137,7 +137,6 @@ extern u32 screen_get_xfb_height(void);
 extern u16 screen_get_fb_width(void);
 extern u16 screen_get_xfb_height(void);
 #endif
-extern s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag);
 extern void gxutil_set_projectionv(GxutilProjection *proj);
 extern u32 bitmap_chara_by_chara_id[44];
 

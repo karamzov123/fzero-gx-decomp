@@ -211,5 +211,8 @@ void cvFsStopTr(CvFsObject *handle);
 
 /* dol/adx/adx_amp.c */
 void ADXAMP_SetSfreq(ADXAMP amp, s32 sfreq);
+void ADXAMP_Stop(ADXAMP amp);
+void ADXAMP_Start(ADXAMP amp);
+void ADXAMP_Destroy(ADXAMP amp);
 
 #endif

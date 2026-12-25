@@ -176,7 +176,7 @@ extern void car_set_port_and_camera_slot(s8, s8, s8);
 extern void car_init_models(void *update_manager, void *draw_manager, void *input, u32 count, u32 load_mode);
 extern MachineParameterRecord *car_get_machine_parameters(s16, s16, MachineParameterRecord *);
 extern CarBody *car_init_bodies(TaskManager *, TaskManager *, CarLoadEntry *, u32);
-extern void car_create_update_event(void *, TaskManager *, void *);
+extern void car_create_update_event(void *, TaskManager *, CarHook);
 extern f32 car_calc_screen_size(void *, s16, u8, f32);
 extern u8 car_get_port_cpu_car_index(s16);
 extern void car_exit(void);

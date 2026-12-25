@@ -237,7 +237,6 @@ void Read(void *addr, u32 length, u32 offset, DVDLowCallback callback) {
 }
 
 void __DVDLowSetWAType(u32 type, u32 seekLocation);
-extern DVDDiskID *DVDGetCurrentDiskID(void);
 void SeekTwiceBeforeRead(void *addr, u32 length, u32 offset, DVDLowCallback callback) {
     u32 newOffset = offset & ~0x7FFF;
     if (!newOffset) {

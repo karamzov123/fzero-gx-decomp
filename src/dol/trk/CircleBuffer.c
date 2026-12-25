@@ -4,8 +4,6 @@
 #include "msl/string.h"
 
 
-extern void MWEnterCriticalSection(struct MWCriticalSection *cs);
-extern void MWExitCriticalSection(struct MWCriticalSection *cs);
 
 u32 CBGetBytesAvailableForRead(CircleBuffer *cb) {
     return cb->bytes_to_read;

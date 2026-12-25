@@ -62,8 +62,6 @@ enum {
     TRK_WRITE_FILE_TIMEOUT = 5,
 };
 
-extern DSError TRKAppendBuffer_ui8(TRKBuffer *buffer, const u8 *data, int count);
-extern DSError TRKReadBuffer_ui8(TRKBuffer *buffer, u8 *data, int count);
 
 DSError TRKRequestSend(TRKBuffer *request, MessageBufferID *reply_id, int timeout, int retries,
                     BOOL useTimeout);

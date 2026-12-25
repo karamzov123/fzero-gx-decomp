@@ -146,7 +146,7 @@ typedef struct {
 
 
 extern void car_draw(Car *car, s8 lod, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
-extern void C_MTXPerspective(void *, f32, f32, f32, f32);
+#include "dol/mtx.h"
 #include "rel/main_rel/task_manager.h"
 
 void emb_paste_draw_machine_emblems(void);
@@ -945,7 +945,7 @@ void emblem_paste_disp(void *context) {
     u32 flags;
     S16Vec3 rot;
 
-    C_MTXPerspective(&projection, 55.0f, get_aspect_ratio(), 0.1f, 90000.0f);
+    C_MTXPerspective(projection, 55.0f, get_aspect_ratio(), 0.1f, 90000.0f);
     gx_cache_set_projection(projection, GX_PERSPECTIVE);
     emb_paste_setup_light();
     if ((BIT_TEST_MSB(emb_paste_state.state, 6 /* PASTE_APPLY */) && emb_paste_state.slide_timer <= -15) || (BIT_TEST_MSB(emb_paste_state.prev_state, 7 /* PASTE_PREVIEW */) && BIT_TEST_MSB(emb_paste_state.state, 6 /* PASTE_APPLY */))) {

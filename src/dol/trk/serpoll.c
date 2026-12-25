@@ -11,7 +11,6 @@ void *gTRKInputPendingPtr;
 extern char trk_str_dispatch_command[];
 extern char trk_str_dispatch_complete[];
 
-extern DSError TRKAppendBuffer_ui8(TRKBuffer *buffer, const u8 *data, int count);
 
 s32 TRKTestForPacket(void);
 

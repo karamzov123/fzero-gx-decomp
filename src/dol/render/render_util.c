@@ -26,8 +26,6 @@ typedef union FloatBits {
 } FloatBits;
 
 
-extern GXColor render_clear_color;
-extern s32 render_clear_color_claimed;
 #include "game/game_main.h"
 #include "mathutil_data.h"
 #include "dol/gx_state_cache.h"

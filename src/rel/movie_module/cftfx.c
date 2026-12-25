@@ -4,8 +4,6 @@
 #include "sofdec/cft_ycc.h"
 
 
-extern void CFT_BuildColorAdjTables(CFTConvTable luma, CFTConvTable chroma_u, CFTConvTable chroma_v);
-extern void CFT_InvertMtx3D(CFTMtx3D matrix, CFTMtx3D inverse);
 CFTMtx3D cft_rgb_yuv_coeff = {
     { 0.30078125f, 0.5859375f, 0.11328125f },
     { -0.171875f, -0.33984375f, 0.51171875f },

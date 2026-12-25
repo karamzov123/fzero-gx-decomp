@@ -74,20 +74,12 @@ typedef Vec3 SelVec3;
 
 #include "game/game_main.h"
 
-extern void sels_disp_pilot_name_japanese_fit(s16, s16, s32, s16, s16, int, int, f32, f32);
 #include "game/part_info.h"
 
-extern void sels_get_car_ratings(int index, void* body, void* boost, void* grip, s16 player);
-extern void sels_get_custom_car_ratings(s32 car, u8* body, u8* boost, u8* grip, s16 player);
 extern void sels_accel_graph_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices);
-extern int sels_is_player_decided(s16);
-extern u8 sels_get_player_order(u8);
-extern void sels_disp_pilot_name(s16, s16, s32, s16, s32, f32, f32);
-extern void sels_disp_pilot_name_japanese(s16, s16, f32, f32, s32, s16, s16, s32);
 extern void draw2d_begin(void);
 extern void draw2d_points(s16 *x, s16 *y, GXColor *color, u32 n);
 extern void draw2d_end(void);
-extern void sels_disp_accel_graph(f32 value, s32 x, s32 y, s32 w, s32 h, s16 car, s16 index);
 #if VERSION == VERSION_PAL
 #endif
 #if VERSION == VERSION_PAL
@@ -95,27 +87,7 @@ extern s32 sels_disp_button_guide_text(s32 draw, s32 x, s32 y, s32 width, s32 he
 #else
 extern s32 sels_disp_button_guide_text(s32, s32, s32, s32, const char*);
 #endif
-extern const char *sels_get_message_text(s16, s16);
-extern void sels_disp_course_music_toggle(u8);
-extern void sels_disp_course_background(u8, int, int);
-extern void sels_disp_cup_icons(s16, s32, s32);
-extern void sels_disp_course_name(s16);
-extern void sels_disp_window_deco_5_courses(s32, s32);
-extern void sels_disp_course_difficulty(s16);
-extern void sels_disp_cup_glow(u8 cup, u32 x, u32 y, u32 z, f32 size_scale);
-extern s32 sels_disp_ac_control_icon(s32 draw, s32 x, s32 y, u8 button);
 #include "game/story_progress.h"
-extern void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced);
-extern void SelS_DispSpriteBG(void);
-extern void sels_disp_button_guide(u32 buttons);
-extern void sels_disp_message_bar_sized(const char *message, s32 ac_mode);
-extern void sels_disp_next_course(u8 course);
-extern void sels_disp_cup_glow_at_brightness(u8 cup, s32 x, s32 y, s32 z, f32 size_scale, f32 brightness);
-extern void sels_disp_balance_bar(u32 layout, s32 x, s32 y, u32 car, s32 player);
-extern void sels_disp_ax_course_record_window(s32 x, s32 y, u32 image, s32 y_offset);
-extern void sels_disp_weight_class(f32, f32, f32, s32, s32, s32, s32, FontVertexCallback);
-extern char *sels_get_weight_class_text(f32 weight, s16 language, char *buffer);
-extern void sels_get_stock_car_ratings(int index, u8 *body, u8 *boost, u8 *grip, s16 player);
 
 extern char help_select_settings_english[];
 extern char help_enter_english[];
@@ -233,7 +205,6 @@ void sels_disp_balance_bar_2p(s32 x, s32 y, s32 car, s32 slot);
 
 void sels_disp_balance_bar_4p(s32 x, s32 y, s32 car, s32 slot);
 
-extern void sels_disp_message_bar(const void *message);
 
 void sels_disp_player_window_2p(s32 x, s32 y, s32 idx);
 
@@ -886,8 +857,6 @@ char sels_str_debug_star[3] = "*\n";
 
 char sels_str_format_d[3] = "%d";
 
-extern void sels_disp_machine_config_ac(SelMachineConfig *ctx);
-extern void sels_disp_machine_config(SelMachineConfig *ctx);
 
 /* Shift-JIS: カラー. */
 
@@ -1199,7 +1168,6 @@ void SelS_MachineConfigDisp(void *ctx) {
     }
 }
 
-extern void sels_disp_other_player_names(void);
 
 void sels_disp_machine_config_ac(SelMachineConfig *ctx) {
     s32 is_ax_record;
@@ -4963,7 +4931,6 @@ void sels_disp_own_player_name(SelMachineConfig *ctx) {
     font_print_fit_width(124.0f, textp);
 }
 
-extern void sels_get_car_params(s16, s16, MachineParameterRecord *);
 
 // Draws nothing when the car is unavailable.
 static const GXColor sels_car_param_graph_color = {0xFF, 0xFF, 0x00, 0x00};

@@ -45,7 +45,6 @@ const char *const svm_build = "\nSVM/GC Ver.1.51 Build:May  9 2003 17:10:11\n";
 static const char svm_str_unlock_type_mismatch[] = "2103102:SVM:svm_unlock:lock type miss match.(type org=%d, type now=%d)";
 static const char svm_str_exec_svr_func_illegal_id[] = "1071301:SVM_ExecSvrFuncId:illegal id";
 static const char svm_str_exec_svr_func_illegal_svtype[] = "1071302:SVM_ExecSvrFuncId:illegal svtype";
-extern void SVM_CallErr(const char *message, ...);
 /* svm_itoa, SVM_SetCbWaitVsync and SVM_SetCbTestAndSet as in CRI's svm.c (MK Deception decomp, CC0). Nothing in
  * this build calls them, so the link strips them; with the plain static helpers below (inlined at their callers, their
  * out-of-line copies stripped too) they are the first references that give .bss its retail order. */

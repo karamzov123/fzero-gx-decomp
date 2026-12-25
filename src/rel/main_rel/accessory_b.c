@@ -66,8 +66,6 @@ extern s8 car_get_count(void);
 extern u8 car_get_port(int index);
 extern u8 car_get_rank(s32);
 extern f32 car_get_course_gap(u32, s32);
-extern u32 ghost_get_count(void);
-extern s32 ghost_is_shown(void);
 
 #include "game/story_progress.h"
 

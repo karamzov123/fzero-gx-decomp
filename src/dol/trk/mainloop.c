@@ -15,9 +15,7 @@ typedef u32 NubEventID;
 
 BOOL TRKGetNextEvent(TRKEvent *event);
 
-extern void TRKDestructEvent(TRKEvent *);
 
-extern s32 TRKTargetInterrupt(TRKEvent *event);
 
 
 static inline void TRKHandleRequestEvent(TRKEvent *event) {

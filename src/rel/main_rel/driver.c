@@ -45,8 +45,6 @@ typedef Vec3 DriverVec;
 
 
 
-extern VIRetraceCallback VISetPreRetraceCallback(VIRetraceCallback callback);
-extern VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback callback);
 extern void driver_load(s8 car_kind, s8 chara_id, Driver *driver, s32 arc, Vec3 *seat);
 extern u32 av_disp_calc_tex_size(struct AvTextureList *list);
 extern void driver_draw(Driver *self, s32 enlarged);
