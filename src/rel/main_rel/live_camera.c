@@ -1,3 +1,4 @@
+#include "game/replay_event_names.h"
 #include "game/inline_math.h"
 #include "game/mtx34.h"
 #include "rel/main_rel/live_camera.h"
@@ -179,18 +180,7 @@ f32 live_camera_cleared_f32_b;
 u32 live_camera_rival_car;
 
 /* .data of the live camera, 0x43B8..0x4754, in retail order. */
-u8 live_camera_str_overtake[0xC] = "OVERTAKE";
-char live_camera_str_jump[5] = "JUMP";
-char live_camera_str_enemyhit[9] = "ENEMYHIT";
-char live_camera_str_wallhit[8] = "WALLHIT";
-char live_camera_str_sidebyside[11] = "SIDEBYSIDE";
-char live_camera_str_start[6] = "START";
-char live_camera_str_goal[5] = "GOAL";
-char live_camera_str_lap[4] = "LAP";
-char *live_camera_replay_event_names[8] = {
-    (char *)live_camera_str_overtake, live_camera_str_jump, live_camera_str_enemyhit, live_camera_str_wallhit,
-    live_camera_str_sidebyside, live_camera_str_start, live_camera_str_goal, live_camera_str_lap,
-};
+char *live_camera_replay_event_names[8] = REPLAY_EVENT_NAMES;
 u8 live_camera_str_live_camera_c[0xE] = "live_camera.c";
 u8 live_camera_str_livecam_error[0xF] = "livecam error\n";
 /* the handler tables: two tables of seven handlers (retail addresses the second off the .data base) and a trailing

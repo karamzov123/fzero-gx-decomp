@@ -1,3 +1,4 @@
+#include "game/replay_event_names.h"
 #include "sofdec/adxt.h"
 #include "rel/main_rel/_prolog_d_api.h"
 #include "rel/main_rel/spline_api.h"
@@ -409,9 +410,7 @@ extern u32 rumble_event_id;
 static const GXColor game_replay_fade_color = {0xFF, 0xFF, 0xFF, 0x00};
 
 /* TU A .data (5730..6640): file-scope objects in retail order. String literals of the functions follow them. */
-char *game_replay_event_names[8] = {
-    "OVERTAKE", "JUMP", "ENEMYHIT", "WALLHIT", "SIDEBYSIDE", "START", "GOAL", "LAP",
-};
+char *game_replay_event_names[8] = REPLAY_EVENT_NAMES;
 char *game_link_state_names[45] = {
     "NON", "MASTER RECV", "MASTER SEND", "SLAVE SEND", "SLAVE RECV",
     "INIT", "TEST", "TESTEND", "SETUP", "SETUP_DONE",

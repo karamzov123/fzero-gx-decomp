@@ -1,3 +1,4 @@
+#include "game/replay_event_names.h"
 #include "game/inline_math.h"
 #include "game/float_check.h"
 #include "dol/av.h"
@@ -74,10 +75,7 @@ extern void sound_play_car_event_se(u32, u32);
 s16 camera_goal_move_count;
 
 /* Native .data (0x32A8..0x3314) */
-const char *camera_replay_event_names[8] = {
-    "OVERTAKE", "JUMP", "ENEMYHIT", "WALLHIT",
-    "SIDEBYSIDE", "START", "GOAL", "LAP"
-};
+const char *camera_replay_event_names[8] = REPLAY_EVENT_NAMES;
 FixCamera *camera_fix_view_pose = &fix_camera_pose;
 u8 camera_3p_layout = 3;
 

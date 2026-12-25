@@ -1,3 +1,4 @@
+#include "game/replay_event_names.h"
 #include "game/camera_tables.h"
 #include "game/float_constants.h"
 #include "game/float_check.h"
@@ -233,18 +234,7 @@ void camera_reset_view(GameCamera *cam, f32 asp) {
 u8 camera_unused_ascending_bytes[0xC] = {
     0x00, 0x01, 0x05, 0x07, 0x08, 0x0C, 0x0D, 0x10, 0x12, 0x17, 0x00, 0x00
 };
-static char camera_view_str_overtake[9] = "OVERTAKE";
-static char camera_view_str_jump[5] = "JUMP";
-static char camera_view_str_enemyhit[9] = "ENEMYHIT";
-static char camera_view_str_wallhit[8] = "WALLHIT";
-static char camera_view_str_sidebyside[11] = "SIDEBYSIDE";
-static char camera_view_str_start[6] = "START";
-static char camera_view_str_goal[5] = "GOAL";
-static char camera_view_str_lap[4] = "LAP";
-static char *camera_view_replay_event_names[8] = {
-    camera_view_str_overtake, camera_view_str_jump, camera_view_str_enemyhit, camera_view_str_wallhit,
-    camera_view_str_sidebyside, camera_view_str_start, camera_view_str_goal, camera_view_str_lap
-};
+static char *camera_view_replay_event_names[8] = REPLAY_EVENT_NAMES;
 /* the table of camera_get_view_preset */
 CameraViewSet camera_view_preset_offsets[6] = {
     {{{1.5f, 0.0f, -212}, {1.5f, 0.0f, -212}, {1.5f, 0.0f, 6826}}},

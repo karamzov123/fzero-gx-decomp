@@ -1,5 +1,6 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "game/replay_event_names.h"
 #include "rel/main_rel/sprite_api.h"
 #include "dol/mtx.h"
 #include "game/mtx34.h"
@@ -252,7 +253,7 @@ static char *title_link_state_names[45] = {
     "PAUSE",
     "ERROR",
 };
-static char *title_replay_event_names[8] = {"OVERTAKE", "JUMP", "ENEMYHIT", "WALLHIT", "SIDEBYSIDE", "START", "GOAL", "LAP"};
+static char *title_replay_event_names[8] = REPLAY_EVENT_NAMES;
 static SubmodeEntry title_str_menu_watch_modes[2] = {
     {"menu", operation_menu_init, operation_menu_main, operation_menu_exit},
     {"watch", operation_watch_init, operation_watch_main, operation_watch_exit},

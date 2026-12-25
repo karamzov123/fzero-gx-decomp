@@ -1,3 +1,4 @@
+#include "game/replay_event_names.h"
 #include "rel/main_rel/spline.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
@@ -48,13 +49,6 @@
 #include "rel/main_rel/get_line_api.h"
 #include "rel/main_rel/sound_api.h"
 
-typedef struct {
-    char lap[4];
-    char *names[8];
-    u32 tail[2];
-} BgCommonEventNames;
-
-extern BgCommonEventNames bg_common_replay_event_names;
 extern BackgroundNameRule bg_common_object_rules[8];
 
 #include "game/main_rel/rain.h"
@@ -221,27 +215,8 @@ void spot_light_update_rot(SpotLight *light, u32 view_count_mask) {
 }
 
 /* bg_common.c .data 0x3F188..0x3F428 in retail order */
-char bg_common_str_overtake[12] __attribute__((aligned(8))) = "OVERTAKE";
-char bg_common_str_jump[5] __attribute__((aligned(4))) = "JUMP";
-char bg_common_str_enemyhit[9] __attribute__((aligned(4))) = "ENEMYHIT";
-char bg_common_str_wallhit[8] __attribute__((aligned(8))) = "WALLHIT";
-char bg_common_str_sidebyside[11] __attribute__((aligned(8))) = "SIDEBYSIDE";
-char bg_common_str_start[6] __attribute__((aligned(4))) = "START";
-char bg_common_str_goal[5] __attribute__((aligned(4))) = "GOAL";
-BgCommonEventNames bg_common_replay_event_names __attribute__((aligned(4))) = {
-    "LAP",
-    {
-    bg_common_str_overtake,
-    bg_common_str_jump,
-    bg_common_str_enemyhit,
-    bg_common_str_wallhit,
-    bg_common_str_sidebyside,
-    bg_common_str_start,
-    bg_common_str_goal,
-    bg_common_replay_event_names.lap,
-    },
-    { 0x00000003U, 0x00000000U },
-};
+static char *bg_common_replay_event_names[8] = REPLAY_EVENT_NAMES;
+u32 bg_common_unread_three[2] = {3, 0};
 char bg_common_str_noise[7] __attribute__((aligned(8))) = "_NOISE";
 char bg_common_str_gatewaku01[11] __attribute__((aligned(8))) = "GATEWAKU01";
 char bg_common_str_gatewaku02[11] __attribute__((aligned(4))) = "GATEWAKU02";

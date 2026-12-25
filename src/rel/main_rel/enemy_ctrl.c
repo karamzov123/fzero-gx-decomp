@@ -1,3 +1,4 @@
+#include "game/replay_event_names.h"
 #include "game/float_constants.h"
 #include "dol/av.h"
 #include "rel/main_rel/coli_api.h"
@@ -210,16 +211,7 @@ const f32 enemy_ctrl_course_35_ranges[18] = {
     17600.0f, 18100.0f,  20800.0f, 21100.0f,  -1.0f, -1.0f,
 };
 
-const char *enemy_ctrl_replay_event_names[8] __attribute__((aligned(8))) = {
-    "OVERTAKE",
-    "JUMP",
-    "ENEMYHIT",
-    "WALLHIT",
-    "SIDEBYSIDE",
-    "START",
-    "GOAL",
-    "LAP",
-};
+const char *enemy_ctrl_replay_event_names[8] __attribute__((aligned(8))) = REPLAY_EVENT_NAMES;
 
 /* Per course: [start, end) distance ranges, ended by a pair of -1. */
 const f32 *enemy_ctrl_course_ranges[36] = {

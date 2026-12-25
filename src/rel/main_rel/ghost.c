@@ -1,3 +1,4 @@
+#include "game/replay_event_names.h"
 #include "game/inline_math.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/sprite_api.h"
@@ -338,7 +339,7 @@ Mtx34 ghost_draw_mtxs[5];
 
 CarBody ghost_car_bodies[5];
 
-char *ghost_replay_event_names[8] = {"OVERTAKE", "JUMP", "ENEMYHIT", "WALLHIT", "SIDEBYSIDE", "START", "GOAL", "LAP"};
+char *ghost_replay_event_names[8] = REPLAY_EVENT_NAMES;
 
 char *ghost_story_file_names[3] = {"ghost00.bin", "ghost01.bin", "ghost02.bin"};
 

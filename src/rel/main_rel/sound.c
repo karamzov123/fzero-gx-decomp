@@ -1,3 +1,4 @@
+#include "game/replay_event_names.h"
 #include "game/inline_math.h"
 #include "dol/sasnd.h"
 #include "sofdec/adx_lib.h"
@@ -191,16 +192,7 @@ const char *sound_link_state_names[45] = {
     "PAUSE",
     "ERROR",
 };
-const char *sound_replay_event_names[8] = {
-    "OVERTAKE",
-    "JUMP",
-    "ENEMYHIT",
-    "WALLHIT",
-    "SIDEBYSIDE",
-    "START",
-    "GOAL",
-    "LAP",
-};
+const char *sound_replay_event_names[8] = REPLAY_EVENT_NAMES;
 #endif
 char sound_str_adv_ac_path[24] = "/snd/adx_bgm/adv_ac.adx";
 

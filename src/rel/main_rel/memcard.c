@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
+#include "game/replay_event_names.h"
 #include "dol/av.h"
 #include "rel/main_rel/replay_api.h"
 #include "game/main_rel/ghost_types.h"
@@ -550,15 +551,7 @@ static u32 memcard_game_save_delay_frames;
 /* accepted shortcut: only byte 0 is read or written; the rest of the extent to the TU end is unread (Unknown retail object) */
 static u8 memcard_game_save_cancelled[84];
 static u32 memcard_unused_u32_04040400 = 67371008;
-static char memcard_replay_event_str_overtake[12] = "OVERTAKE";
-static char memcard_replay_event_str_jump[8] = "JUMP";
-static char memcard_replay_event_str_enemyhit[12] = "ENEMYHIT";
-static char memcard_replay_event_str_wallhit[8] = "WALLHIT";
-static char memcard_replay_event_str_sidebyside[12] = "SIDEBYSIDE";
-static char memcard_replay_event_str_start[8] = "START";
-static char memcard_replay_event_str_goal[8] = "GOAL";
-static char memcard_replay_event_str_lap[4] = "LAP";
-static char *memcard_replay_event_names[8] = {memcard_replay_event_str_overtake, memcard_replay_event_str_jump, memcard_replay_event_str_enemyhit, memcard_replay_event_str_wallhit, memcard_replay_event_str_sidebyside, memcard_replay_event_str_start, memcard_replay_event_str_goal, memcard_replay_event_str_lap};
+static char *memcard_replay_event_names[8] = REPLAY_EVENT_NAMES;
 #if VERSION != VERSION_JPN
 static char memcard_path_emb_e_bin[20] = "./memcard/emb_e.bin";
 #endif

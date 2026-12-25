@@ -1,3 +1,4 @@
+#include "game/replay_event_names.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "game/float_check.h"
@@ -632,14 +633,7 @@ static char car_link_state_str_linkok[8] = "LINKOK";
 static char car_link_state_str_link[8] = "LINK";
 static char car_link_state_str_pause[8] = "PAUSE";
 static void *car_link_state_names[50] = {(void *)0x4552524F, (void *)0x52000000, car_link_state_str_non, car_link_state_str_master_recv, car_link_state_str_master_send, car_link_state_str_slave_send, car_link_state_str_slave_recv, car_link_state_str_init, car_link_state_str_test, car_link_state_str_testend, car_link_state_str_setup, car_link_state_str_setup_done, car_link_state_str_setup_counter, car_link_state_str_setup_cnt_done, car_link_state_str_unlink, car_link_state_str_coin, car_link_state_str_entry_wait, car_link_state_str_challenger, car_link_state_str_challenger_ok, car_link_state_str_entry, car_link_state_str_entry_ok, car_link_state_str_singlecheck, car_link_state_str_singlecheck_ok, car_link_state_str_course, car_link_state_str_course_ok, car_link_state_str_course_data, car_link_state_str_course_data_ok, car_link_state_str_machine, car_link_state_str_machine_ok, car_link_state_str_config, car_link_state_str_config_ok, car_link_state_str_counteradjust, car_link_state_str_linkwait, car_link_state_str_linkwaitok, car_link_state_str_linksel, car_link_state_str_linkdeliverystart, car_link_state_str_linkdelivery, car_link_state_str_linkdeliveryok, car_link_state_str_linkselok, car_link_state_str_courseview, car_link_state_str_courseview_ok, car_link_state_str_linkreq, car_link_state_str_linkstandby, car_link_state_str_linkok, car_link_state_str_link, car_link_state_str_pause, car_link_state_names, (void *)0x10507, (void *)0x80C0D10, (void *)0x12170000};  /* fzgx-allow: A2 retail table words, not addresses */
-static char car_replay_event_str_overtake[12] = "OVERTAKE";
-static char car_replay_event_str_jump[8] = "JUMP";
-static char car_replay_event_str_enemyhit[12] = "ENEMYHIT";
-static char car_replay_event_str_wallhit[8] = "WALLHIT";
-static char car_replay_event_str_sidebyside[12] = "SIDEBYSIDE";
-static char car_replay_event_str_start[8] = "START";
-static char car_replay_event_str_goal[8] = "GOAL";
-static void *car_replay_event_names[9] = {(void *)0x4C415000, car_replay_event_str_overtake, car_replay_event_str_jump, car_replay_event_str_enemyhit, car_replay_event_str_wallhit, car_replay_event_str_sidebyside, car_replay_event_str_start, car_replay_event_str_goal, car_replay_event_names};  /* fzgx-allow: A2 retail table words, not addresses */
+static char *car_replay_event_names[8] = REPLAY_EVENT_NAMES;
 static u8 car_unread_4_bytes[4] = {0x06, 0x08, 0x00, 0x00};
 static f32 car_skip_draw_screen_size = 5.0f;
 static char car_str_vehicle_dir[12] = "vehicle/";
