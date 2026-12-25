@@ -90,7 +90,6 @@ typedef struct {
 
 #include "game/game_main.h"
 
-extern u32 game_rand_seed;  /* random seed */
 extern u32 hud_flags[4];
 #include "game/sound_streams.h"
 #include "rel/main_rel/pad_analog.h"

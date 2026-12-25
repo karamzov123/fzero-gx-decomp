@@ -1,3 +1,4 @@
+#include "game/rand.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
 #include "rel/main_rel/memcard_api.h"
 #include "dol/mathutil.h"
@@ -65,7 +66,6 @@ struct ArenaData {
 extern OrdTblNode ord_tbl_nodes[0x1000];
 #include "game/mode.h"
 
-extern u32 game_rand_seed;
 #include "game/game_main.h"
 #include "dol/avfile.h"
 #include "rel/main_rel/perspective.h"

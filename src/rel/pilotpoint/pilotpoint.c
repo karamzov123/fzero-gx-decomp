@@ -120,7 +120,7 @@ typedef struct PPScoreRow {
     s32 wait_frames;
 } PPScoreRow;
 extern u8 pilotpoint_has_password(void);
-extern u32 game_rand_seed;
+#include "game/rand.h"
 
 #include "game/part_info.h"
 
@@ -3320,7 +3320,6 @@ void pilotpoint_machine_get_init(void) {
 
 /* fzgx:begin pilotpoint_machine_get_main */
 #include "rel/main_rel/car_name.h"
-#include "game/rand.h"
 extern int memcard_is_card_inserted(s32 index);
 
 static f32 pp_fade = 1.0f;

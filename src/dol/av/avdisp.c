@@ -233,10 +233,10 @@ static inline AvMaterial *NextMaterial(AvMaterial *material) {
         }
     }
     if (material->lists & 0xC) {
-        u32 a = ((u32 *)next)[2];
-        u32 b = ((u32 *)next)[3];
+        u32 a = ((AvExtraLists *)next)->listSize[0];
+        u32 b = ((AvExtraLists *)next)->listSize[1];
 
-        next += 32;
+        next += sizeof(AvExtraLists);
         next += a;
         next += b;
     }
@@ -881,7 +881,7 @@ AvMaterial *av_disp_draw_material(AvModel *model, AvMaterial *material, AvTextur
     u8 *next;
     s32 i;
     AvCullMode mode;
-    u8 *sizes;
+    AvExtraLists *extra;
 
     mode = (material->flags & 2) ? AV_CULL_NONE : (AvCullMode)(av_disp_cull_flip ^ 2);
     if (model->flags & 4) {
@@ -908,8 +908,8 @@ AvMaterial *av_disp_draw_material(AvModel *model, AvMaterial *material, AvTextur
         }
         if (material->lists & 0xC) {
             av_disp_load_material_mtxs(next);
-            sizes = next;
-            next += 32;
+            extra = (AvExtraLists *)next;
+            next += sizeof(AvExtraLists);
             for (i = 0; i < 2; i++) {
                 WAIT_GATHER_PIPE();
                 if (i == 0) {
@@ -918,9 +918,9 @@ AvMaterial *av_disp_draw_material(AvModel *model, AvMaterial *material, AvTextur
                     av_disp_set_hw_cull_mode(av_disp_cull_flip ^ 1);
                 }
                 WAIT_GATHER_PIPE();
-                av_disp_call_display_list(next, ((u32 *)sizes)[2 + i]);
+                av_disp_call_display_list(next, extra->listSize[i]);
                 WAIT_GATHER_PIPE();
-                next += ((u32 *)sizes)[2 + i];
+                next += extra->listSize[i];
             }
         }
     } else {

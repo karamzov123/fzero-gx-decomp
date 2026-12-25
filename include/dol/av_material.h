@@ -51,6 +51,13 @@ typedef enum AvAlphaInput {
     AV_ALPHA_ZERO = 7
 } AvAlphaInput;
 
+/* The second pair of display lists of a material whose vertices are skinned; the lists follow this header. */
+typedef struct AvExtraLists {
+    /* 0x00 */ u8 matrices[8];
+    /* 0x08 */ u32 listSize[2];
+    /* 0x10 */ u8 pad_10[0x10];
+} AvExtraLists;
+
 /* Running allocation of TEV stages, texture coordinates, maps and matrices for one material. */
 typedef struct AvTevState {
     s32 stage;

@@ -1,3 +1,4 @@
+#include "game/rand.h"
 #include "rel/main_rel/alloc_api.h"
 #include "rel/main_rel/rep_memcard_api.h"
 #include "rel/main_rel/game_b_api.h"
@@ -29,7 +30,6 @@
 
 #include "dol/boot_picture.h"
 #include "rel/main_rel/sel_static_api.h"
-extern u32 game_rand_seed;
 #include "game/game_main.h"
 extern void (*game_replay_event_reader)(void);
 #include "game/mode.h"

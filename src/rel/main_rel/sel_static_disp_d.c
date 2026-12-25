@@ -1,3 +1,4 @@
+#include "game/rand.h"
 #include "dol/av_model_archive.h"
 #include "dol/runtime.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
@@ -25,7 +26,6 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/game.h"
 
-extern u32 game_rand_seed;
 #include "game/scene_models.h"
 extern u8 __lower_map[];
 #include "msl/stdlib.h"

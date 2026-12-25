@@ -88,7 +88,7 @@ extern void debug_text_printf(const char *format, ...);
 extern void phys_print_info_at_obj(PhysObj *base, Cb print);
 extern void phys_print_flags_at_obj(PhysObj *obj, Cb print);
 extern void phys_print_speed_at_obj(PhysObj *, void (*)(const char *, ...));
-extern u32 game_rand_seed;
+#include "game/rand.h"
 extern void phys_set_obj_rot(PhysObj *base, const Vec3 *value);
 extern CarBody *car_get_body(u32 index);
 extern void phys_set_obj_vel(PhysObj *object, Vec3 *source);
@@ -3021,7 +3021,6 @@ s16 phys_test_param_cursor = 0;
 /* local view of one physics object (0x1A8 bytes) */
 
 #include "game/pad.h"
-#include "game/rand.h"
 
 static inline void phys_test_place_obj_in_grid(PhysObj *e, f32 scale, s32 n) {
     e->pos.x = scale * (e->id % n) - 0.5f * scale * n;

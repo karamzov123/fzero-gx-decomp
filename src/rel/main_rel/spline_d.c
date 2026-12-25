@@ -1,6 +1,7 @@
 /* main_rel spline_d.c (original name unknown): game_progress_init..game_progress_is_ending_movie_unlocked_raw.
    Owns .text 0xF7A20..0xFA6C0, .rodata 0x6E38..0x7480, .data 0x3E910..0x3EED0 and
    .bss 0x7F0A0..0x84428. */
+#include "game/rand.h"
 #include "game/shop_item.h"
 #include "rel/main_rel/ghost_api.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
@@ -422,7 +423,6 @@ void game_progress_clear_new_parts(void) {
     game_progress.parts_new_64 = 0;
     game_progress.parts_new_0 = 0;
 }
-extern u32 game_rand_seed;
 
 static inline s32 game_progress_next_rand(void) {
     game_rand_seed = game_rand_seed * 0x676a4b6b + 0x33cb;

@@ -361,7 +361,7 @@ typedef struct CourseFile {
     /* 0x18 */ s32 cell_count;
     /* 0x1C */ CourseCell *cells;
     /* 0x20 */ void *relocated_ptr_20;
-    /* 0x24 */ void *min_y;
+    /* 0x24 */ f32 *min_y; /* below this and 900 units more, a machine has fallen off */
     /* 0x28 */ u8 pad_28[4];
     /* 0x2C */ void *relocated_ptr_2C;
     /* 0x30 */ u8 pad_30[0xC];

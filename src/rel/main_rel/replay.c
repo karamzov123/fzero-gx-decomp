@@ -1,3 +1,4 @@
+#include "game/rand.h"
 #include "rel/main_rel/rep_memcard_api.h"
 #include "game/main_rel/live_camera_types.h"
 #include "game/main_rel/car_types.h"
@@ -287,7 +288,6 @@ s32 replay_is_recording(void) {
     return (u32)PPC_CNTLZW(((flags >> 2) & 1)) >> 5;
 }
 
-extern u32 game_rand_seed;
 extern u8 car_get_rank(s32);
 void replay_init_recording(void) {
     ReplayState *state;

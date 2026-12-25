@@ -1,3 +1,4 @@
+#include "game/rand.h"
 #include "sofdec/adxt.h"
 #include "rel/main_rel/sprite_api.h"
 #include "dolphin/gx/GXLightObj.h"
@@ -99,7 +100,6 @@ typedef struct ResultAnimationRow {
     ResultAnimation anim;
 } ResultAnimationRow;
 
-extern u32 game_rand_seed;
 #include "game/game_main.h"
 #include "game/pad_state.h"
 #include "game/pad.h"

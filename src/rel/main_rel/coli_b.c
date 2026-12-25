@@ -1104,7 +1104,7 @@ void car_phys_end_frame(CarBody *car) {
     }
     if (!(car->flags2 & 0x10)) {
         y = car->pos.y;
-        if (y < -5000.0f || ((f32 *)stcoli_data->min_y)[0] - 900.0f > y) {
+        if (y < -5000.0f || stcoli_data->min_y[0] - 900.0f > y) {
             car_phys_crash(car);
         }
     }

@@ -1,3 +1,4 @@
+#include "game/rand.h"
 #include "dol/av.h"
 #include "game/main_rel/car_progress.h"
 #include "game/main_rel/cpu_driver.h"
@@ -20,7 +21,6 @@
 #include "game/story_progress.h"
 #include "minmax.h"
 #include "rel/main_rel/enemy_ctrl_api.h"
-extern u32 game_rand_seed;
 extern CarProgress *car_get_progress(s32 index);
 extern void enemy_ctrl_steer_to_lateral(CpuDriver *ai, CarProgress *progress);
 /* fzgx:begin enemy_ctrl_update_scripted_mode */

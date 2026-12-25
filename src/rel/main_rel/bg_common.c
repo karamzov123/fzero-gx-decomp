@@ -867,7 +867,7 @@ extern void avline_set_line_width(u8 line_width);
 #include "mathutil_data.h"
 
 extern void camera_reset_viewport(int);
-extern u32 game_rand_seed;
+#include "game/rand.h"
 extern s32 camera_get_view_kind(s32);
 void starter_calc_path(int index, int use_matrix);
 
@@ -1379,7 +1379,6 @@ void rain_get_view_axes(u32 view, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
 }
 
 #include "psvec_madd.h"
-#include "game/rand.h"
 
 extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
 extern s32 camera_is_view_driving(u8);
