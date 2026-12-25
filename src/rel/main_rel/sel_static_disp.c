@@ -6136,7 +6136,7 @@ void sels_disp_course_difficulty(s16 course) {
     font_set_align(2);
 #endif
     {
-        s32 language = (&main_language)[0];
+        s32 language = main_language;
         f32 width = VERSION_SELECT(1.0e2f, 150.0f, 1.0e2f);
         font_print_fit_width(width, sels_message_texts.text[18][(s16)language]);
     }

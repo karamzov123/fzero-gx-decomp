@@ -309,7 +309,7 @@ void driver_init_pose(Driver *obj, Skeleton *src, s8 kind, s8 type, Vec3 *seat) 
     if (src != NULL) {
         joints = obj->joints;
         for (i = 0; i < 10; i++, joints++) {
-            mathutil_mtx_copy(src->joints[(s8)(&driver_joint_ids.root_joint_id)[i]].mtx, *joints);
+            mathutil_mtx_copy(src->joints[((s8 *)&driver_joint_ids)[i]].mtx, *joints);
         }
         obj->hand_offset[0].x = src->joints[9].mtx[0][3];
         obj->hand_offset[0].y = src->joints[9].mtx[1][3];

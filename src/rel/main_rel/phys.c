@@ -3381,13 +3381,13 @@ void phys_test_init(void) {
         }
     }
     phys_test_obj_count = 5;
-    if (PAD_BIT((&pad_buttons[0].held.analog)[10], 7)) {
+    if (PAD_BIT(pad_buttons[1].held.analog, 7)) {
         phys_test_obj_count = 100;
     }
-    if (PAD_BIT((&pad_buttons[0].held.analog)[10], 6)) {
+    if (PAD_BIT(pad_buttons[1].held.analog, 6)) {
         phys_test_obj_count = 1;
     }
-    if (PAD_BIT((&pad_buttons[0].held.analog)[10], 4) || PAD_BIT((&pad_buttons[0].held.analog)[10], 5)) {
+    if (PAD_BIT(pad_buttons[1].held.analog, 4) || PAD_BIT(pad_buttons[1].held.analog, 5)) {
         phys_test_obj_count = 25;
     }
     phys_test_floor_angle = 0;
