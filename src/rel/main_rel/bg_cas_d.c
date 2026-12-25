@@ -380,6 +380,24 @@ void bg_met_draw_comets(BgMetWork *owner) {
 /* velocity jittered by up to 10% */
 #define JITTER(v) (0.9 * (v) + 0.1 * (v) * RANDF())
 
+static inline void bg_met_spawn_comet_particle(BgMetCometParticle *particle, BgMetComet *comet) {
+    f32 v;
+
+    particle->life = 30.0f + 10.0f * RANDF();
+    particle->pos = comet->pos;
+    particle->prev = comet->pos;
+    v = comet->vel.x;
+    particle->vel.x = JITTER(v);
+    v = comet->vel.y;
+    particle->vel.y = JITTER(v);
+    v = comet->vel.z;
+    particle->vel.z = JITTER(v);
+    particle->rot = effect_rand15();
+    particle->rotVel = (s32)(1280.0 * (RANDF() - 0.5)) + 512;
+    particle->alpha = 1.0f;
+    particle->size = 22.0f * comet->size;
+}
+
 void bg_met_init_comet_particles(BgMetComet *comet) {
     s32 i;
     BgMetCometParticle *particle;
@@ -388,19 +406,7 @@ void bg_met_init_comet_particles(BgMetComet *comet) {
     particle = comet->particles;
     memset(particle, 0, sizeof(comet->particles));
     for (i = 0; i < 20; i++, particle++) {
-        particle->life = 30.0f + 10.0f * RANDF();
-        particle->pos = comet->pos;
-        particle->prev = comet->pos;
-        v = comet->vel.x;
-        particle->vel.x = JITTER(v);
-        v = comet->vel.y;
-        particle->vel.y = JITTER(v);
-        v = comet->vel.z;
-        particle->vel.z = JITTER(v);
-        particle->rot = effect_rand15();
-        particle->rotVel = (s32)(1280.0 * (RANDF() - 0.5)) + 512;
-        particle->alpha = 1.0f;
-        particle->size = 22.0f * comet->size;
+        bg_met_spawn_comet_particle(particle, comet);
     }
 }
 
@@ -415,19 +421,7 @@ void bg_met_update_comet_particles(BgMetComet *comet) {
             particle->life--;
         }
         if (particle->life <= 0 && comet->life > 0) {
-            particle->life = 30.0f + 10.0f * RANDF();
-            particle->pos = comet->pos;
-            particle->prev = comet->pos;
-            v = comet->vel.x;
-            particle->vel.x = JITTER(v);
-            v = comet->vel.y;
-            particle->vel.y = JITTER(v);
-            v = comet->vel.z;
-            particle->vel.z = JITTER(v);
-            particle->rot = effect_rand15();
-            particle->rotVel = (s32)(1280.0 * (RANDF() - 0.5)) + 512;
-            particle->alpha = 1.0f;
-            particle->size = 22.0f * comet->size;
+            bg_met_spawn_comet_particle(particle, comet);
         }
         particle->vel.x *= 0.9f;
         particle->vel.y *= 0.9f;

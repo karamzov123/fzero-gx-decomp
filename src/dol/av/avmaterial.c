@@ -121,6 +121,14 @@ AvMaterialCallback av_material_set_callback(AvMaterialCallback callback) {
     return previous;
 }
 
+static inline void av_material_reset_mul_color(void) {
+    av_material_mul_color_set = 0;
+    av_material_mul_color.r = 0xFF;
+    av_material_mul_color.g = 0xFF;
+    av_material_mul_color.b = 0xFF;
+    av_material_mul_color.a = 0xFF;
+}
+
 void av_material_set_mul_color(f32 r, f32 g, f32 b, f32 a) {
     if (1.0f != r || 1.0f != g || 1.0f != b || 1.0f != a) {
         av_material_mul_color_set = 1;
@@ -129,11 +137,7 @@ void av_material_set_mul_color(f32 r, f32 g, f32 b, f32 a) {
         av_material_mul_color.b = 255.0f * b;
         av_material_mul_color.a = 255.0f * a;
     } else {
-        av_material_mul_color_set = 0;
-        av_material_mul_color.r = 0xFF;
-        av_material_mul_color.g = 0xFF;
-        av_material_mul_color.b = 0xFF;
-        av_material_mul_color.a = 0xFF;
+        av_material_reset_mul_color();
     }
 }
 
@@ -145,12 +149,16 @@ void av_material_set_mul_color_u8(GXStateColor *color) {
         av_material_mul_color.b = color->b;
         av_material_mul_color.a = color->a;
     } else {
-        av_material_mul_color_set = 0;
-        av_material_mul_color.r = 0xFF;
-        av_material_mul_color.g = 0xFF;
-        av_material_mul_color.b = 0xFF;
-        av_material_mul_color.a = 0xFF;
+        av_material_reset_mul_color();
     }
+}
+
+static inline void av_material_reset_add_color(void) {
+    av_material_add_color_set = 0;
+    av_material_add_color.r = 0;
+    av_material_add_color.g = 0;
+    av_material_add_color.b = 0;
+    av_material_add_color.a = 0;
 }
 
 void av_material_set_add_color(f32 r, f32 g, f32 b, f32 a) {
@@ -161,11 +169,7 @@ void av_material_set_add_color(f32 r, f32 g, f32 b, f32 a) {
         av_material_add_color.b = 255.0f * b;
         av_material_add_color.a = 255.0f * a;
     } else {
-        av_material_add_color_set = 0;
-        av_material_add_color.r = 0;
-        av_material_add_color.g = 0;
-        av_material_add_color.b = 0;
-        av_material_add_color.a = 0;
+        av_material_reset_add_color();
     }
 }
 
@@ -177,11 +181,7 @@ void av_material_set_add_color_u8(GXStateColor *color) {
         av_material_add_color.b = color->b;
         av_material_add_color.a = color->a;
     } else {
-        av_material_add_color_set = 0;
-        av_material_add_color.r = 0;
-        av_material_add_color.g = 0;
-        av_material_add_color.b = 0;
-        av_material_add_color.a = 0;
+        av_material_reset_add_color();
     }
 }
 

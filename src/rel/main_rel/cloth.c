@@ -462,6 +462,17 @@ struct ClothArchiveModel;
 /* retail .rodata 0x77F8-0x789F ahead of this function's constants, so they land at their retail offsets; the
  * function reuses the literal 1.0f (0x7888) */
 
+static inline void cloth_drop_node(CasNode *node) {
+    if (node->region == 1 && (node->flags & CLOTH_NODE_FIXED) == 0) {
+        node->prev_pos = node->pos;
+        node->pos.y += node->step.y - 0.0013611111376020642;
+        if (node->pos.y < 0.01f) {
+            node->pos.y = 0.01f;
+        }
+        node->step.y -= 0.0027222224f;
+    }
+}
+
 /* Cloth test mode 1 ("buranburan (dangling) mode" in the mode-name table), run by cloth_calc_task's switch:
  * moves the nodes of kind 1 with bit 0 clear by their y velocity, which drops 0.0027 a step, pulls together the
  * two nodes of each link whose squared length passes len_sq, pushes nodes out to 0.55 from the camera, stores each
@@ -481,14 +492,7 @@ void cloth_update_dangle_mode(void) {
     }
     out = av_disp_get_effective_vertices(model);
     for (i = 0, node = cloth_nodes; i < cloth_node_count; i++, node++) {
-        if (node->region == 1 && (node->flags & CLOTH_NODE_FIXED) == 0) {
-            node->prev_pos = node->pos;
-            node->pos.y += node->step.y - 0.0013611111376020642;
-            if (node->pos.y < 0.01f) {
-                node->pos.y = 0.01f;
-            }
-            node->step.y -= 0.0027222224f;
-        }
+        cloth_drop_node(node);
     }
     for (i = 0, edge = cloth_links; i < cloth_link_count; i++, edge++) {
         CasNode *a;
@@ -605,14 +609,7 @@ void cloth_update_spin_mode(void) {
     }
     out = av_disp_get_effective_vertices(model);
     for (i = 0, node = cloth_nodes; i < cloth_node_count; i++, node++) {
-        if (node->region == 1 && (node->flags & CLOTH_NODE_FIXED) == 0) {
-            node->prev_pos = node->pos;
-            node->pos.y += node->step.y - 0.0013611111376020642;
-            if (node->pos.y < 0.01f) {
-                node->pos.y = 0.01f;
-            }
-            node->step.y -= 0.0027222224f;
-        }
+        cloth_drop_node(node);
     }
     for (i = 0, node = cloth_nodes; i < cloth_node_count; i++, node++) {
         if (node->region != 1 || (node->flags & CLOTH_NODE_FIXED) != 0) {

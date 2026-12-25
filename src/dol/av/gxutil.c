@@ -567,9 +567,7 @@ void gxutil_set_amb_color0(GXColor color) {
     WAIT_GATHER_PIPE();
 }
 
-void gxutil_set_vtx_attr_fmt(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits) {
-    AvVertexAttrFormat *entry = gxutil_vtx_attr_fmt_cache[format];
-
+static inline void gxutil_update_vtx_attr_fmt(AvVertexAttrFormat *entry, s32 attr, s32 count, s32 type, u8 fractionalBits, u32 format) {
     if (entry->attr != attr || entry->componentCount != count || entry->componentType != type ||
         entry->fractionalBits != fractionalBits) {
         entry->attr = attr;
@@ -580,15 +578,14 @@ void gxutil_set_vtx_attr_fmt(u32 format, s32 attr, s32 count, s32 type, u8 fract
     }
 }
 
+void gxutil_set_vtx_attr_fmt(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits) {
+    AvVertexAttrFormat *entry = gxutil_vtx_attr_fmt_cache[format];
+
+    gxutil_update_vtx_attr_fmt(entry, attr, count, type, fractionalBits, format);
+}
+
 static inline void SetVertexFormat(u32 format, AvVertexAttrFormat *entry, s32 attr, s32 count, s32 type, u8 fractionalBits) {
-    if (entry->attr != attr || entry->componentCount != count || entry->componentType != type ||
-        entry->fractionalBits != fractionalBits) {
-        entry->attr = attr;
-        entry->componentCount = count;
-        entry->componentType = type;
-        entry->fractionalBits = fractionalBits;
-        GXSetVtxAttrFmt(format, attr, count, type, fractionalBits);
-    }
+    gxutil_update_vtx_attr_fmt(entry, attr, count, type, fractionalBits, format);
 }
 
 void gxutil_set_vtx_attr_fmt_list(u32 format, AvVertexAttrFormat *attrs) {

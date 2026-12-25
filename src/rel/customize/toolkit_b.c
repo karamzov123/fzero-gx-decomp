@@ -525,6 +525,25 @@ S16Vec3 customize_emblem_paste_view_angles;
     sels_disp_weight_class(100.0f, 13.0f, alpha, level, 300, 381, TEXT_RIGHT, callback)
 #endif
 
+static inline void toolkit_b_begin_spec_text(void) {
+    font_reset();
+    font_enable_shadow();
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_style(2);
+    font_set_align(TEXT_CENTER);
+    font_set_scale(0.45833334f, 0.45833334f);
+}
+
+static inline void toolkit_b_begin_spec_text_at(FontVertexCallback callback, f32 alpha) {
+    toolkit_b_begin_spec_text();
+    font_set_pos(284.0f, 329.0f);
+    font_set_z(100.0f);
+    if (callback != NULL) {
+        font_set_vertex_callback(callback);
+    }
+    font_set_alpha(alpha);
+}
+
 void customize_draw_custom_car_spec(s16 id, s16 body, s16 cockpit, s16 booster, FontVertexCallback callback, f32 alpha) {
     char text[0x40];
     FontDrawPacket packet;
@@ -545,18 +564,7 @@ void customize_draw_custom_car_spec(s16 id, s16 body, s16 cockpit, s16 booster, 
     if (customize_state.language == LANGUAGE_JAPANESE)
 #endif
     {
-        font_reset();
-        font_enable_shadow();
-        font_enable_flags(FONT_PROPORTIONAL);
-        font_set_style(2);
-        font_set_align(TEXT_CENTER);
-        font_set_scale(0.45833334f, 0.45833334f);
-        font_set_pos(284.0f, 329.0f);
-        font_set_z(100.0f);
-        if (callback != NULL) {
-            font_set_vertex_callback(callback);
-        }
-        font_set_alpha(alpha);
+        toolkit_b_begin_spec_text_at(callback, alpha);
         font_printf("%s\n", parts_get_car_name(body, cockpit, booster, text, language));
     }
 
@@ -720,12 +728,7 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
         if (customize_state.language == LANGUAGE_JAPANESE)
 #endif
         {
-            font_reset();
-            font_enable_shadow();
-            font_enable_flags(FONT_PROPORTIONAL);
-            font_set_style(2);
-            font_set_align(TEXT_CENTER);
-            font_set_scale(0.45833334f, 0.45833334f);
+            toolkit_b_begin_spec_text();
             font_set_pos(320.0f, 380.0f);
             font_set_z(100.0f);
             if (callback != NULL) {
@@ -753,18 +756,7 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
         if (customize_state.language == LANGUAGE_JAPANESE)
 #endif
         {
-            font_reset();
-            font_enable_shadow();
-            font_enable_flags(FONT_PROPORTIONAL);
-            font_set_style(2);
-            font_set_align(TEXT_CENTER);
-            font_set_scale(0.45833334f, 0.45833334f);
-            font_set_pos(284.0f, 329.0f);
-            font_set_z(100.0f);
-            if (callback != NULL) {
-                font_set_vertex_callback(callback);
-            }
-            font_set_alpha(alpha);
+            toolkit_b_begin_spec_text_at(callback, alpha);
             font_printf("%s\n", car_get_name(id, language, text));
         }
 
@@ -898,6 +890,15 @@ static inline void toolkit_b_pulse_color(FontDrawPacket *sprite) {
     sprite->color.b = 80.0f + 80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f);
 }
 
+static inline void toolkit_b_set_menu_text_clip(void) {
+    font_set_z(80.0f);
+    if (!screen_is_wide()) {
+        font_set_vertex_callback(customize_set_scissor_outline);
+    } else {
+        font_set_vertex_callback(sprite_outline_callback);
+    }
+}
+
 void customize_draw_garage_menu(s16 kind) {
     FontDrawPacket sprite;
     s16 full;
@@ -1028,12 +1029,7 @@ void customize_draw_garage_menu(s16 kind) {
         }
         font_printf(customize_get_message(16, customize_state.language));
         font_set_pos(460.0f, 215.0f);
-        font_set_z(80.0f);
-        if (!screen_is_wide()) {
-            font_set_vertex_callback(customize_set_scissor_outline);
-        } else {
-            font_set_vertex_callback(sprite_outline_callback);
-        }
+        toolkit_b_set_menu_text_clip();
         font_printf(customize_get_message(17, customize_state.language));
         break;
     case 1:
@@ -1119,12 +1115,7 @@ void customize_draw_garage_menu(s16 kind) {
             break;
         }
         font_set_pos(100.0f, 216.0f);
-        font_set_z(80.0f);
-        if (!screen_is_wide()) {
-            font_set_vertex_callback(customize_set_scissor_outline);
-        } else {
-            font_set_vertex_callback(sprite_outline_callback);
-        }
+        toolkit_b_set_menu_text_clip();
         if (kind == GARAGE_MENU_STOCK) {
             font_set_alpha(0.2f);
         }
@@ -1682,6 +1673,14 @@ const f32 customize_unused_float_run_b_6 = 0.0f;
 const f32 customize_unused_float_run_b_7 = 0.0f;
 const f32 customize_unused_float_run_b_8 = 0.0f;
 
+static inline void toolkit_b_begin_centered_text(void) {
+    font_reset();
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_style(2);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
+    font_set_scale(0.5f, 0.5f);
+}
+
 void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
     FontDrawPacket pkt;
     char text[64];
@@ -1878,11 +1877,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
             SprToBuf(&pkt);
         }
 
-        font_reset();
-        font_enable_flags(FONT_PROPORTIONAL);
-        font_set_style(2);
-        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
-        font_set_scale(0.5f, 0.5f);
+        toolkit_b_begin_centered_text();
         font_set_pos(x - 202, row_y = scroll + (y - 40 + i * 20));
         font_set_z(10.0f);
         font_set_vertex_callback(customize_set_scissor_outline);
@@ -2092,11 +2087,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
             SprToBuf(&pkt);
         }
 
-        font_reset();
-        font_enable_flags(FONT_PROPORTIONAL);
-        font_set_style(2);
-        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
-        font_set_scale(0.5f, 0.5f);
+        toolkit_b_begin_centered_text();
         font_set_pos(x - 202, row_y = scroll + (y - 30 + i * 20));
         font_set_z(10.0f);
         font_set_vertex_callback(customize_set_scissor_outline);
@@ -2179,12 +2170,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
     }
 }
 
-void CD_PartsShopDisp(void *context) {
-    FontDrawPacket pkt;
-    s16 first;
-    s16 last;
-    f32 length;
-
+static inline void toolkit_b_setup_shop_view(void) {
     SelS_DispPolygonBG((void *)1);
     customize_render_views[0].clear = 0;
     customize_render_views[0].fill = 0;
@@ -2192,6 +2178,15 @@ void CD_PartsShopDisp(void *context) {
     customize_render_views[0].top = -71.0f;
     customize_render_views[0].width = customize_render_views[0].scissor_width;
     customize_render_views[0].height = customize_render_views[0].scissor_height;
+}
+
+void CD_PartsShopDisp(void *context) {
+    FontDrawPacket pkt;
+    s16 first;
+    s16 last;
+    f32 length;
+
+    toolkit_b_setup_shop_view();
 #if VERSION != VERSION_JPN
     customize_render_views[0].aspect = get_aspect_ratio();
 #endif
@@ -2384,6 +2379,16 @@ void customize_set_scissor_outline(const struct FontDrawPacket *packet, struct F
     sprite_outline_callback(packet, vertices);
 }
 
+static inline void toolkit_b_print_weight(s16 weight) {
+    font_set_vertex_callback_param(1.0f);
+    font_printf("%4dkg\n", weight);
+
+    font_reset();
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_style(2);
+    font_set_scale(0.45833334f, 0.45833334f);
+}
+
 void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
     FontDrawPacket pkt;
     char text[64];
@@ -2564,13 +2569,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         font_set_pos(198.0f, row_y);
         font_set_z(10.0f);
         font_set_vertex_callback(customize_set_scissor_outline);
-        font_set_vertex_callback_param(1.0f);
-        font_printf("%4dkg\n", weight);
-
-        font_reset();
-        font_enable_flags(FONT_PROPORTIONAL);
-        font_set_style(2);
-        font_set_scale(0.45833334f, 0.45833334f);
+        toolkit_b_print_weight(weight);
         font_set_pos(276.0f, row_y);
         font_set_z(10.0f);
         font_set_vertex_callback(customize_set_scissor_outline);
@@ -2768,6 +2767,25 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     }
 }
 
+static inline void toolkit_b_setup_parts_view(void) {
+    SelS_DispPolygonBG((void *)1);
+    customize_render_views[0].clear = 0;
+    customize_render_views[0].fill = 0;
+    customize_render_views[0].left = 147.0f;
+    customize_render_views[0].top = 0.0f;
+    customize_render_views[0].width = customize_render_views[0].scissor_width;
+    customize_render_views[0].height = customize_render_views[0].scissor_height;
+}
+
+static inline void toolkit_b_draw_save_guide(void) {
+    SelS_DispSpriteBG();
+    if (customize_is_garage_slot_changed(customize_state.garage_slot) == 1) {
+        sels_disp_button_guide(TOOLKIT_GUIDE_SAVE);
+    } else {
+        sels_disp_button_guide(TOOLKIT_GUIDE);
+    }
+}
+
 void CD_PartsSelDisp(void *context) {
     s16 language;
     FontDrawPacket packet;
@@ -2781,13 +2799,7 @@ void CD_PartsSelDisp(void *context) {
         s16 i;
         s16 cat;
 
-        SelS_DispPolygonBG((void *)1);
-        customize_render_views[0].clear = 0;
-        customize_render_views[0].fill = 0;
-        customize_render_views[0].left = 147.0f;
-        customize_render_views[0].top = 0.0f;
-        customize_render_views[0].width = customize_render_views[0].scissor_width;
-        customize_render_views[0].height = customize_render_views[0].scissor_height;
+        toolkit_b_setup_parts_view();
         render_view_draw(&customize_render_views[0], customize_parts_select_view_callback, NULL);
         customize_draw_parts_select_list(166, 214, 200);
         cat = customize_panel.category;
@@ -3059,12 +3071,7 @@ void CD_PartsSelDisp(void *context) {
         }
         sels_disp_message_bar_full(customize_get_message(TOOLKIT_B_MSG(38), language));
     }
-    SelS_DispSpriteBG();
-    if (customize_is_garage_slot_changed(customize_state.garage_slot) == 1) {
-        sels_disp_button_guide(TOOLKIT_GUIDE_SAVE);
-    } else {
-        sels_disp_button_guide(TOOLKIT_GUIDE);
-    }
+    toolkit_b_draw_save_guide();
     packet = sprite_default_packet;
     packet.image = BMP_GAR_TOP;
     packet.x = 95.0f;
@@ -3240,20 +3247,9 @@ void CD_ColChgDisp(void *context) {
     s16 grade;
 
     language = customize_state.language;
-    SelS_DispPolygonBG((void *)1);
-    customize_render_views[0].clear = 0;
-    customize_render_views[0].fill = 0;
-    customize_render_views[0].left = 147.0f;
-    customize_render_views[0].top = 0.0f;
-    customize_render_views[0].width = customize_render_views[0].scissor_width;
-    customize_render_views[0].height = customize_render_views[0].scissor_height;
+    toolkit_b_setup_parts_view();
     render_view_draw(&customize_render_views[0], customize_color_change_view_callback, NULL);
-    SelS_DispSpriteBG();
-    if (customize_is_garage_slot_changed(customize_state.garage_slot) == 1) {
-        sels_disp_button_guide(TOOLKIT_GUIDE_SAVE);
-    } else {
-        sels_disp_button_guide(TOOLKIT_GUIDE);
-    }
+    toolkit_b_draw_save_guide();
     sels_disp_message_bar_full(customize_get_message(TOOLKIT_B_MSG(45), customize_state.language));
     customize_draw_category_tabs(90, 90, 10, 151, 1);
 
@@ -3361,13 +3357,7 @@ void CD_ColChgDisp(void *context) {
     font_set_pos(214.0f, 157.0f);
     font_set_z(199.0f);
     font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(1.0f);
-    font_printf("%4dkg\n", weight);
-
-    font_reset();
-    font_enable_flags(FONT_PROPORTIONAL);
-    font_set_style(2);
-    font_set_scale(0.45833334f, 0.45833334f);
+    toolkit_b_print_weight(weight);
     font_set_pos(282.0f, 157.0f);
     font_set_z(199.0f);
     font_set_vertex_callback(sprite_outline_callback);
@@ -4300,13 +4290,7 @@ void CD_ItemShopDisp(void *context) {
     f32 alpha;
     f32 time;
 
-    SelS_DispPolygonBG((void *)1);
-    customize_render_views[0].clear = 0;
-    customize_render_views[0].fill = 0;
-    customize_render_views[0].left = 0.0f;
-    customize_render_views[0].top = -71.0f;
-    customize_render_views[0].width = customize_render_views[0].scissor_width;
-    customize_render_views[0].height = customize_render_views[0].scissor_height;
+    toolkit_b_setup_shop_view();
 #if VERSION != VERSION_JPN
     customize_render_views[0].aspect = get_aspect_ratio();
 #endif

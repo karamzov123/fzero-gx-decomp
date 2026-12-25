@@ -303,6 +303,18 @@ f32 mathutil_set_screen_size(f32 width, f32 height) {
     return mathutil_screen_half_width;
 }
 
+static inline void mathutil_view_to_screen(f32 view_z, f32 perspective_tan, Vec3 *screen_pos) {
+    f32 factor;
+    f32 offset_x;
+    f32 offset_y;
+
+    factor = mathutil_screen_half_height / (view_z * perspective_tan);
+    offset_x = -screen_pos->x * factor;
+    screen_pos->x = mathutil_screen_half_width + offset_x;
+    offset_y = screen_pos->y * factor;
+    screen_pos->y = mathutil_screen_half_height + offset_y;
+}
+
 void mathutil_mtxA_project_to_screen(const Vec3 *point, Vec3 *screen_pos, f32 perspective_tan) {
     f32 offset_x;
     f32 offset_y;
@@ -312,11 +324,7 @@ void mathutil_mtxA_project_to_screen(const Vec3 *point, Vec3 *screen_pos, f32 pe
     mathutil_mtxA_tf_point(point, screen_pos);
     view_z = screen_pos->z;
     if (PPC_FABSF(view_z) > 1.1920928955078125e-7) {
-        factor = mathutil_screen_half_height / (view_z * perspective_tan);
-        offset_x = -screen_pos->x * factor;
-        screen_pos->x = mathutil_screen_half_width + offset_x;
-        offset_y = screen_pos->y * factor;
-        screen_pos->y = mathutil_screen_half_height + offset_y;
+        mathutil_view_to_screen(view_z, perspective_tan, screen_pos);
     } else {
         screen_pos->x = 10000.0f;
         screen_pos->y = 10000.0f;
@@ -334,11 +342,7 @@ void mathutil_mtxA_project_to_screen_culled(const Vec3 *point, Vec3 *screen_pos,
     mathutil_mtxA_tf_point(point, screen_pos);
     view_z = screen_pos->z;
     if (PPC_FABSF(view_z) > 1.1920928955078125e-7) {
-        factor = mathutil_screen_half_height / (view_z * perspective_tan);
-        offset_x = -screen_pos->x * factor;
-        screen_pos->x = mathutil_screen_half_width + offset_x;
-        offset_y = screen_pos->y * factor;
-        screen_pos->y = mathutil_screen_half_height + offset_y;
+        mathutil_view_to_screen(view_z, perspective_tan, screen_pos);
         cur_screen_x = screen_pos->x;
         if (cur_screen_x < 2.0f * mathutil_screen_half_width && cur_screen_x > 0.0f) {
             cur_screen_y = screen_pos->y;

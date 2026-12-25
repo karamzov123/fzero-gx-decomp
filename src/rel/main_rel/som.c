@@ -485,6 +485,14 @@ static inline void som_start_read(LoadHandle *file, void **buffers, int n) {
 #endif
 }
 
+static inline void som_queue_next_read(int n, LoadHandle *file, void **buffers) {
+    if (n > 0) {
+        som_start_read(file, buffers, n);
+    }
+    som_file_offset += som_async_buffer_size;
+    som_read_buffer_index = 1 - som_read_buffer_index;
+}
+
 u8 som_read_byte_async(LoadHandle *file, void **buffers) {
     int n;
 
@@ -494,11 +502,7 @@ u8 som_read_byte_async(LoadHandle *file, void **buffers) {
         if (som_file_offset + som_async_buffer_size > load_get_size(file)) {
             n = OSRoundUp32B(load_get_size(file) - som_file_offset);
         }
-        if (n > 0) {
-            som_start_read(file, buffers, n);
-        }
-        som_file_offset += som_async_buffer_size;
-        som_read_buffer_index = 1 - som_read_buffer_index;
+        som_queue_next_read(n, file, buffers);
     }
 
     if (som_read_index == 0) {
@@ -512,11 +516,7 @@ u8 som_read_byte_async(LoadHandle *file, void **buffers) {
             return 0;
         }
 #endif
-        if (n > 0) {
-            som_start_read(file, buffers, n);
-        }
-        som_file_offset += som_async_buffer_size;
-        som_read_buffer_index = 1 - som_read_buffer_index;
+        som_queue_next_read(n, file, buffers);
     }
 
     {

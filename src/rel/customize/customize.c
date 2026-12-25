@@ -1053,15 +1053,19 @@ void customize_draw_dialog_panel(void) {
 
 /* ==== customize_draw_dialog_text ==== */
 
-void customize_draw_dialog_text(s32 y, const char *text) {
-    char scratch[0x400];
-
+static inline void customize_begin_dialog_text(void) {
     font_set_furigana_markup(1);
     font_set_furigana_offset_y(1.5f);
     font_reset();
     font_set_scale(0.75f, 0.75f);
     font_set_z(0.09f);
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
+}
+
+void customize_draw_dialog_text(s32 y, const char *text) {
+    char scratch[0x400];
+
+    customize_begin_dialog_text();
     message_position(y);
     font_set_spacing(-1.0f, 8.0f);
 
@@ -1158,12 +1162,7 @@ void customize_memcard_load_init(void) {
 
 static inline void customize_draw_card_dialog_text(const char *text, f32 y) {
     char buffer[1024];
-    font_set_furigana_markup(1);
-    font_set_furigana_offset_y(1.5f);
-    font_reset();
-    font_set_scale(0.75f, 0.75f);
-    font_set_z(0.09f);
-    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
+    customize_begin_dialog_text();
     font_set_pos(320.0f, y);
     font_set_spacing(-1.0f, 8.0f);
 #if VERSION != VERSION_JPN
@@ -1202,6 +1201,20 @@ static inline void customize_choose_card_state(s32 save_result, int allow_missin
         save_state = GARAGE_CARD_DAMAGED;
     }
 }
+static inline void customize_update_no_card_choice(s32 controller) {
+    customize_move_choice(controller, &save_choice);
+    if (PAD_BIT(pad_buttons[controller].pressed.buttons, PAD_A)) {
+        if (save_choice == 0) {
+            sound_se_play(SE_DIALOG_DECIDE);
+            save_timer = 120;
+            save_state = GARAGE_CARD_WITHOUT_CARD_MESSAGE;
+        } else {
+            sound_se_play(SE_DIALOG_CANCEL);
+            save_state = GARAGE_CARD_RETRY;
+        }
+    }
+}
+
 void customize_memcard_load_main(void) {
 #if VERSION == VERSION_JPN
     s32 save_result;
@@ -1308,17 +1321,7 @@ void customize_memcard_load_main(void) {
                 customize_draw_card_message(customize_card_damaged_texts[main_language]);
             customize_draw_card_dialog_text(customize_cannot_save_texts[main_language], 240.0f);
             customize_draw_yes_no(&save_choice);
-            customize_move_choice(controller, &save_choice);
-            if (PAD_BIT(pad_buttons[controller].pressed.buttons, PAD_A)) {
-                if (save_choice == 0) {
-                    sound_se_play(SE_DIALOG_DECIDE);
-                    save_timer = 120;
-                    save_state = GARAGE_CARD_WITHOUT_CARD_MESSAGE;
-                } else {
-                    sound_se_play(SE_DIALOG_CANCEL);
-                    save_state = GARAGE_CARD_RETRY;
-                }
-            }
+            customize_update_no_card_choice(controller);
         }
         break;
     case GARAGE_CARD_UNSUPPORTED:
@@ -1335,17 +1338,7 @@ void customize_memcard_load_main(void) {
 #if VERSION == VERSION_JPN
             customize_draw_card_dialog_text(customize_cannot_save_texts[main_language], 240.0f);
             customize_draw_yes_no(&save_choice);
-            customize_move_choice(controller, &save_choice);
-            if (PAD_BIT(pad_buttons[controller].pressed.buttons, PAD_A)) {
-                if (save_choice == 0) {
-                    sound_se_play(SE_DIALOG_DECIDE);
-                    save_timer = 120;
-                    save_state = GARAGE_CARD_WITHOUT_CARD_MESSAGE;
-                } else {
-                    sound_se_play(SE_DIALOG_CANCEL);
-                    save_state = GARAGE_CARD_RETRY;
-                }
-            }
+            customize_update_no_card_choice(controller);
 #else
             customize_draw_card_dialog_text(customize_continue_or_retry_texts[main_language], 280.0f);
             if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
@@ -1484,17 +1477,7 @@ void customize_memcard_load_main(void) {
             customize_draw_card_message(customize_no_space_texts[main_language]);
             customize_draw_card_dialog_text(customize_cannot_save_texts[main_language], 240.0f);
             customize_draw_yes_no(&save_choice);
-            customize_move_choice(controller, &save_choice);
-            if (PAD_BIT(pad_buttons[controller].pressed.buttons, PAD_A)) {
-                if (save_choice == 0) {
-                    sound_se_play(SE_DIALOG_DECIDE);
-                    save_timer = 120;
-                    save_state = GARAGE_CARD_WITHOUT_CARD_MESSAGE;
-                } else {
-                    sound_se_play(SE_DIALOG_CANCEL);
-                    save_state = GARAGE_CARD_RETRY;
-                }
-            }
+            customize_update_no_card_choice(controller);
         }
         break;
     case GARAGE_CARD_WITHOUT_CARD_MESSAGE:
@@ -1569,6 +1552,15 @@ void customize_memcard_load_exit(void) {
 
 /* ==== customize_exit_kept_submode ==== */
 
+static inline void customize_leave_fzcar_sel(void) {
+    customize_free_fzcar_sel_data();
+    if (customize_disp_event_id != -1) {
+        event_set_manager(customize_disp_event_manager);
+        event_remove(customize_disp_event_id);
+        customize_disp_event_id = -1;
+    }
+}
+
 void customize_exit_kept_submode(void) {
     if ((customize_state.flags & CUSTOMIZE_KEEPS_PARTS_CUST) && (mode_next_submode != SMD_CUST_PARTS_CUST)) {
         customize_free_parts_cust_data();
@@ -1585,12 +1577,7 @@ void customize_exit_kept_submode(void) {
             customize_disp_event_id = -1;
         }
     } else if ((customize_state.flags & CUSTOMIZE_KEEPS_FZCAR_SEL) && (mode_next_submode != SMD_CUST_FZCAR_SEL)) {
-        customize_free_fzcar_sel_data();
-        if (customize_disp_event_id != -1) {
-            event_set_manager(customize_disp_event_manager);
-            event_remove(customize_disp_event_id);
-            customize_disp_event_id = -1;
-        }
+        customize_leave_fzcar_sel();
     } else if ((customize_state.flags & CUSTOMIZE_KEEPS_PASTE) && (mode_next_submode != SMD_CUST_PASTE)) {
         if (customize_disp_event_id != -1) {
             event_set_manager(customize_disp_event_manager);
@@ -2146,12 +2133,7 @@ void customize_free_fzcar_sel_data(void) {
 
 void customize_fzcar_sel_exit(void) {
     if ((customize_state.flags & CUSTOMIZE_KEEPS_FZCAR_SEL) == 0) {
-        customize_free_fzcar_sel_data();
-        if (customize_disp_event_id != -1) {
-            event_set_manager(customize_disp_event_manager);
-            event_remove(customize_disp_event_id);
-            customize_disp_event_id = -1;
-        }
+        customize_leave_fzcar_sel();
     }
 }
 
@@ -2771,14 +2753,18 @@ void customize_shop_top_main(void) {
 
 /* ==== customize_shop_top_exit ==== */
 
+static inline void customize_close_shop_display(void) {
+    if (customize_disp_event_id != -1) {
+        event_set_manager(customize_disp_event_manager);
+        event_remove(customize_disp_event_id);
+        customize_disp_event_id = -1;
+    }
+    bitmap_free(IMAGE_GROUP_SHOP);
+}
+
 void customize_shop_top_exit(void) {
     if (mode_next_submode != SMD_CUST_MEMCARD_SAVE) {
-        if (customize_disp_event_id != -1) {
-            event_set_manager(customize_disp_event_manager);
-            event_remove(customize_disp_event_id);
-            customize_disp_event_id = -1;
-        }
-        bitmap_free(IMAGE_GROUP_SHOP);
+        customize_close_shop_display();
     }
 }
 
@@ -3030,13 +3016,7 @@ void customize_item_shop_exit(void) {
         game_progress_clear_new_items();
     }
 
-    if (customize_disp_event_id != -1) {
-        event_set_manager(customize_disp_event_manager);
-        event_remove(customize_disp_event_id);
-        customize_disp_event_id = -1;
-    }
-
-    bitmap_free(IMAGE_GROUP_SHOP);
+    customize_close_shop_display();
 }
 
 /* ==== customize_group_parts_by_kind ==== */
@@ -3068,6 +3048,16 @@ static inline void customize_group_and_count_parts(s16 *counts) {
 
 /* ==== customize_shop_menu_init ==== */
 
+static inline void customize_load_part_models(void) {
+    if (car_common_textures == 0) {
+        archive_change_dir("vehicle/");
+        car_common_textures = mdlload_texture_list("carcmntex.tpl");
+        archive_change_dir("..");
+    }
+    customize_parts_archive = archive_load("vehicle_parts/parts_all.arc.lz");
+    customize_load_parts();
+}
+
 void customize_shop_menu_init(void) {
     s16 i;
     s16 j;
@@ -3087,13 +3077,7 @@ void customize_shop_menu_init(void) {
     customize_init_part_infos();
     customize_group_and_count_parts(counts1);
 
-    if (car_common_textures == 0) {
-        archive_change_dir("vehicle/");
-        car_common_textures = mdlload_texture_list("carcmntex.tpl");
-        archive_change_dir("..");
-    }
-    customize_parts_archive = archive_load("vehicle_parts/parts_all.arc.lz");
-    customize_load_parts();
+    customize_load_part_models();
     customize_group_and_count_parts(counts2);
 
     customize_next_submode = -1;
@@ -3207,11 +3191,7 @@ void customize_shop_menu_main(void) {
 
 /* ==== customize_shop_menu_exit ==== */
 
-void customize_shop_menu_exit(void) {
-    if (customize_game_save_requested != 0 && customize_shop_purchase_done != 0) {
-        game_progress_clear_new_parts();
-    }
-
+static inline void customize_free_part_models(void) {
     if (customize_parts_archive != -1) {
         archive_set_enabled(1);
         ArchiveSetCurrent(customize_parts_archive);
@@ -3225,14 +3205,16 @@ void customize_shop_menu_exit(void) {
     }
 
     customize_parts_archive = -1;
+}
 
-    if (customize_disp_event_id != -1) {
-        event_set_manager(customize_disp_event_manager);
-        event_remove(customize_disp_event_id);
-        customize_disp_event_id = -1;
+void customize_shop_menu_exit(void) {
+    if (customize_game_save_requested != 0 && customize_shop_purchase_done != 0) {
+        game_progress_clear_new_parts();
     }
 
-    bitmap_free(IMAGE_GROUP_SHOP);
+    customize_free_part_models();
+
+    customize_close_shop_display();
 }
 
 /* ==== customize_machine_name_init ==== */
@@ -3406,13 +3388,7 @@ void customize_free_pilot_bitmaps(void) {
 void customize_load_parts_cust_data(void) {
     customize_init_part_infos();
     customize_group_parts_by_kind();
-    if (car_common_textures == 0) {
-        archive_change_dir("vehicle/");
-        car_common_textures = mdlload_texture_list("carcmntex.tpl");
-        archive_change_dir("..");
-    }
-    customize_parts_archive = archive_load("vehicle_parts/parts_all.arc.lz");
-    customize_load_parts();
+    customize_load_part_models();
     customize_load_pilot_bitmaps();
 }
 
@@ -3513,6 +3489,14 @@ s32 customize_is_garage_slot_changed(s16 index) {
 }
 
 /* ==== customize_update_parts_cust ==== */
+
+static inline void customize_play_leave_se(s16 slot) {
+    if (customize_is_garage_slot_changed(slot) == 1) {
+        sound_se_play(SE_MENU_DECIDE);
+    } else {
+        sound_se_play(SE_MENU_CANCEL);
+    }
+}
 
 /* one frame of the parts page: the analog shoulders change the category, up and down the part of it, left and right
  * the machine. F-Zero AX (GFZJ8P Rev C, customize module, 0x90006624) has the same function: the counters and their
@@ -3646,11 +3630,7 @@ s16 customize_update_parts_cust(void) {
     }
     if (PAD_BIT(pad_buttons[controller].pressed.buttons, PAD_START) || PAD_BIT(pad_buttons[controller].pressed.buttons, PAD_A)) {
         result = 11;
-        if (customize_is_garage_slot_changed(slot) == 1) {
-            sound_se_play(SE_MENU_DECIDE);
-        } else {
-            sound_se_play(SE_MENU_CANCEL);
-        }
+        customize_play_leave_se(slot);
         customize_garage_anim_counter = 10;
     }
     if (PAD_BIT(pad_buttons[controller].pressed.buttons, PAD_B)) {
@@ -3663,6 +3643,44 @@ s16 customize_update_parts_cust(void) {
 
 /* ==== customize_parts_cust_main ==== */
 
+static inline void customize_save_from_parts_cust_to_garage(void) {
+    emb_projection_disable_draw();
+    customize_next_submode = SMD_CUST_MEMCARD_SAVE;
+    mode_set_draw_before_exit(1);
+    customize_exit_submode = SMD_CUST_GARAGE;
+    customize_set_after_save(customize_mark_garage_slot_custom);
+    customize_state.flags |= CUSTOMIZE_KEEPS_PARTS_CUST;
+}
+
+static inline void customize_ask_before_return(s16 idx) {
+    if (customize_is_garage_slot_changed(idx) == 1) {
+        customize_dialog_choice = 1;
+        customize_return_dialog_open = 1;
+    } else {
+        customize_next_submode = SMD_CUST_GARAGE;
+        mode_set_draw_before_exit(1);
+    }
+}
+
+static inline void customize_ask_before_leave(s16 idx) {
+    if (customize_is_garage_slot_changed(idx) == 1) {
+        customize_dialog_choice = 1;
+        customize_save_parts_dialog_open = 1;
+    } else {
+        customize_next_submode = SMD_CUST_GARAGE;
+        mode_set_draw_before_exit(1);
+    }
+}
+
+static inline void customize_save_from_parts_cust(void) {
+    customize_next_submode = SMD_CUST_MEMCARD_SAVE;
+    mode_set_draw_before_exit(1);
+    customize_exit_submode = SMD_CUST_PARTS_CUST;
+    customize_set_after_save(customize_mark_garage_slot_custom);
+    customize_state.flags |= CUSTOMIZE_KEEPS_PARTS_CUST;
+    emb_projection_disable_draw();
+}
+
 void customize_parts_cust_main(void) {
     s16 idx = customize_state.garage_slot;
     s16 ctrl = customize_state.controller;
@@ -3674,12 +3692,7 @@ void customize_parts_cust_main(void) {
         if (PAD_BIT(pad_buttons[ctrl].pressed.buttons, PAD_A) || PAD_BIT(pad_buttons[ctrl].pressed.buttons, PAD_B)) {
             if (customize_dialog_choice == 0) {
                 sound_se_play(SE_DIALOG_DECIDE);
-                emb_projection_disable_draw();
-                customize_next_submode = SMD_CUST_MEMCARD_SAVE;
-                mode_set_draw_before_exit(1);
-                customize_exit_submode = SMD_CUST_GARAGE;
-                customize_set_after_save(customize_mark_garage_slot_custom);
-                customize_state.flags |= CUSTOMIZE_KEEPS_PARTS_CUST;
+                customize_save_from_parts_cust_to_garage();
             } else {
                 sound_se_play(SE_DIALOG_CANCEL);
             }
@@ -3710,12 +3723,7 @@ void customize_parts_cust_main(void) {
         if (PAD_BIT(pad_buttons[ctrl].pressed.buttons, PAD_A) || PAD_BIT(pad_buttons[ctrl].pressed.buttons, PAD_B)) {
             if (customize_dialog_choice == 0) {
                 customize_garage_save_requested = 1;
-                customize_next_submode = SMD_CUST_MEMCARD_SAVE;
-                mode_set_draw_before_exit(1);
-                customize_exit_submode = SMD_CUST_PARTS_CUST;
-                customize_set_after_save(customize_mark_garage_slot_custom);
-                customize_state.flags |= CUSTOMIZE_KEEPS_PARTS_CUST;
-                emb_projection_disable_draw();
+                customize_save_from_parts_cust();
                 customize_remove_changed_part_emblems(&customize_garage[idx], &customize_record_before_edit);
                 sound_se_play(SE_DIALOG_DECIDE);
             } else {
@@ -3739,13 +3747,7 @@ void customize_parts_cust_main(void) {
         FixCameraExec(&customize_camera);
         result = customize_update_parts_cust();
         if (result == 13) {
-            if (customize_is_garage_slot_changed(idx) == 1) {
-                customize_dialog_choice = 1;
-                customize_return_dialog_open = 1;
-            } else {
-                customize_next_submode = SMD_CUST_GARAGE;
-                mode_set_draw_before_exit(1);
-            }
+            customize_ask_before_return(idx);
             return;
         }
         if (result == 12 && customize_is_garage_slot_changed(idx) == 1) {
@@ -3754,13 +3756,7 @@ void customize_parts_cust_main(void) {
             return;
         }
         if (result == 11) {
-            if (customize_is_garage_slot_changed(idx) == 1) {
-                customize_dialog_choice = 1;
-                customize_save_parts_dialog_open = 1;
-            } else {
-                customize_next_submode = SMD_CUST_GARAGE;
-                mode_set_draw_before_exit(1);
-            }
+            customize_ask_before_leave(idx);
             return;
         }
         if (customize_panel.category < 3) {
@@ -3775,24 +3771,14 @@ void customize_parts_cust_main(void) {
                 customize_remove_changed_part_emblems(&customize_garage[idx], &customize_record_before_edit);
                 customize_garage_save_requested = 1;
             }
-            emb_projection_disable_draw();
-            customize_next_submode = SMD_CUST_MEMCARD_SAVE;
-            mode_set_draw_before_exit(1);
-            customize_exit_submode = SMD_CUST_GARAGE;
-            customize_set_after_save(customize_mark_garage_slot_custom);
-            customize_state.flags |= CUSTOMIZE_KEEPS_PARTS_CUST;
+            customize_save_from_parts_cust_to_garage();
         } else {
             switch (result) {
             case 7:
                 if (customize_is_garage_slot_changed(idx) == 1) {
                     customize_garage_save_requested = 1;
                 }
-                customize_next_submode = SMD_CUST_MEMCARD_SAVE;
-                mode_set_draw_before_exit(1);
-                customize_exit_submode = SMD_CUST_PARTS_CUST;
-                customize_set_after_save(customize_mark_garage_slot_custom);
-                customize_state.flags |= CUSTOMIZE_KEEPS_PARTS_CUST;
-                emb_projection_disable_draw();
+                customize_save_from_parts_cust();
                 break;
             case 9:
                 customize_next_submode = SMD_CUST_PARTS_CUST;
@@ -3820,16 +3806,7 @@ void customize_parts_cust_main(void) {
 /* ==== customize_free_parts_cust_data ==== */
 
 void customize_free_parts_cust_data(void) {
-    if (customize_parts_archive != -1) {
-        archive_set_enabled(1);
-        ArchiveSetCurrent(customize_parts_archive);
-    }
-    parts_free_cars(customize_part_models.machines[0], 25);
-    archive_set_enabled(0);
-    if (customize_parts_archive != -1) {
-        ArchiveFreeARC(customize_parts_archive);
-    }
-    customize_parts_archive = -1;
+    customize_free_part_models();
     customize_free_pilot_bitmaps();
 }
 
@@ -4004,11 +3981,7 @@ s32 customize_update_colch_menu(void) {
     }
     if (PAD_BIT(pad_buttons[index].pressed.buttons, PAD_START) || PAD_BIT(pad_buttons[index].pressed.buttons, PAD_A)) {
         result = 11;
-        if (customize_is_garage_slot_changed(slot) == 1) {
-            sound_se_play(SE_MENU_DECIDE);
-        } else {
-            sound_se_play(SE_MENU_CANCEL);
-        }
+        customize_play_leave_se(slot);
     }
     return result;
 }
@@ -4022,6 +3995,15 @@ s32 customize_update_colch_menu(void) {
         customize_draw_card_dialog_text((MSGTBL)[main_language], 220.0f); \
         customize_draw_yes_no(&customize_dialog_choice);                     \
     } while (0)
+
+static inline void customize_save_from_colch_menu(void) {
+    customize_next_submode = SMD_CUST_MEMCARD_SAVE;
+    mode_set_draw_before_exit(1);
+    emb_projection_disable_draw();
+    customize_exit_submode = SMD_CUST_COLCH_MENU;
+    customize_set_after_save(customize_mark_garage_slot_custom);
+    customize_state.flags |= CUSTOMIZE_KEEPS_COLCH_MENU;
+}
 
 void customize_colch_menu_main(void) {
     s16 idx;
@@ -4072,12 +4054,7 @@ void customize_colch_menu_main(void) {
         if (PAD_BIT(pad_buttons[ctrl].pressed.buttons, PAD_A) || PAD_BIT(pad_buttons[ctrl].pressed.buttons, PAD_B)) {
             if (customize_dialog_choice == 0) {
                 customize_garage_save_requested = 1;
-                customize_next_submode = SMD_CUST_MEMCARD_SAVE;
-                mode_set_draw_before_exit(1);
-                emb_projection_disable_draw();
-                customize_exit_submode = SMD_CUST_COLCH_MENU;
-                customize_set_after_save(customize_mark_garage_slot_custom);
-                customize_state.flags |= CUSTOMIZE_KEEPS_COLCH_MENU;
+                customize_save_from_colch_menu();
                 sound_se_play(SE_DIALOG_DECIDE);
             } else {
                 sound_se_play(SE_DIALOG_CANCEL);
@@ -4096,25 +4073,13 @@ void customize_colch_menu_main(void) {
                 FixCameraExec(&customize_camera);
                 result = customize_update_colch_menu();
                 if ((s16)result == 13) {
-                    if (customize_is_garage_slot_changed(idx) == 1) {
-                        customize_dialog_choice = 1;
-                        customize_return_dialog_open = 1;
-                    } else {
-                        customize_next_submode = SMD_CUST_GARAGE;
-                        mode_set_draw_before_exit(1);
-                    }
+                    customize_ask_before_return(idx);
                 } else if ((s16)result == 12 &&
                     customize_is_garage_slot_changed(idx) == 1) {
                     customize_dialog_choice = 1;
                     customize_save_changes_dialog_open = 1;
                 } else if ((s16)result == 11) {
-                    if (customize_is_garage_slot_changed(idx) == 1) {
-                        customize_dialog_choice = 1;
-                        customize_save_parts_dialog_open = 1;
-                    } else {
-                        customize_next_submode = SMD_CUST_GARAGE;
-                        mode_set_draw_before_exit(1);
-                    }
+                    customize_ask_before_leave(idx);
                 } else if ((s16)result == -1) {
                     if (customize_is_garage_slot_changed(idx) == 1) {
                         customize_garage_save_requested = 1;
@@ -4131,12 +4096,7 @@ void customize_colch_menu_main(void) {
                         if (customize_is_garage_slot_changed(idx) == 1) {
                             customize_garage_save_requested = 1;
                         }
-                        customize_next_submode = SMD_CUST_MEMCARD_SAVE;
-                        mode_set_draw_before_exit(1);
-                        emb_projection_disable_draw();
-                        customize_exit_submode = SMD_CUST_COLCH_MENU;
-                        customize_set_after_save(customize_mark_garage_slot_custom);
-                        customize_state.flags |= CUSTOMIZE_KEEPS_COLCH_MENU;
+                        customize_save_from_colch_menu();
                         break;
                     case 9:
                         customize_next_submode = SMD_CUST_PARTS_CUST;

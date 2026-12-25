@@ -93097,25 +93097,24 @@ void interview_init(void) {
     }
 }
 
-void interview_main(void) {
-    if (interview_flags & INTERVIEW_AFTER_RACE) {
-        interview_update_state();
-    }
-#if VERSION == VERSION_JPN
+static inline void interview_check_exit(void) {
     if (((((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_A) & 1) ||
              ((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_START) & 1)) &&
             !memcard_get_busy_slots() && interview_exit_enabled && !interview_question_menu_open) ||
         interview_prize_message_started) {
         interview_begin_fade_out();
     }
+}
+
+void interview_main(void) {
+    if (interview_flags & INTERVIEW_AFTER_RACE) {
+        interview_update_state();
+    }
+#if VERSION == VERSION_JPN
+    interview_check_exit();
 #else
     if (interview_flags & INTERVIEW_AFTER_RACE) {
-        if (((((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_A) & 1) ||
-                 ((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_START) & 1)) &&
-                !memcard_get_busy_slots() && interview_exit_enabled && !interview_question_menu_open) ||
-            interview_prize_message_started) {
-            interview_begin_fade_out();
-        }
+        interview_check_exit();
         if ((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_Z) & 1) {
             game_progress_toggle_subtitles();
         }

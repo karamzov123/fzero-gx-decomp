@@ -506,6 +506,16 @@ void car_test_check_car(Car *car) {
     (c) += (step);            \
     c = (c > 0xFFU) ? 0xFF : c
 
+static inline void car_test_step_channel(CarTest *test, s8 dx) {
+    test->channel += dx;
+    if (test->channel < 0) {
+        test->channel = 2;
+    }
+    if (test->channel > 2) {
+        test->channel = 0;
+    }
+}
+
 void car_test_update(CarTest *test) {
     s8 dx;
     s8 dy;
@@ -656,13 +666,7 @@ void car_test_update(CarTest *test) {
         if (PAD_BIT(pad_buttons[1].repeat.buttons, PAD_RIGHT)) {
             dy++;
         }
-        test->channel += dx;
-        if (test->channel < 0) {
-            test->channel = 2;
-        }
-        if (test->channel > 2) {
-            test->channel = 0;
-        }
+        car_test_step_channel(test, dx);
         switch (test->channel) {
         case 0:
             STEP_CHANNEL(test->lights->color[0], dy);
@@ -746,13 +750,7 @@ void car_test_update(CarTest *test) {
             PAD_BIT(pad_buttons[1].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[1].repeat.analog, PAD_STICK_RIGHT)) {
             dy++;
         }
-        test->channel += dx;
-        if (test->channel < 0) {
-            test->channel = 2;
-        }
-        if (test->channel > 2) {
-            test->channel = 0;
-        }
+        car_test_step_channel(test, dx);
         switch (test->channel) {
         case 0:
             STEP_CHANNEL(test->lights->color[0], dy);

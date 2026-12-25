@@ -484,6 +484,15 @@ void parts_draw_body_immediate(CarPart *parts, void **cockpit, void **booster, s
     parts_draw_body_common(parts, cockpit, booster, lod, 1, alpha);
 }
 
+static inline void parts_draw_model(int opaque, int immediate, AvModel *model) {
+    if (opaque || immediate != 0) {
+        objput_draw_model_immediate(model);
+    } else {
+        objput_draw_model(model);
+    }
+    parts_clear_color_callback();
+}
+
 void parts_draw_body_common(CarPart *parts, void **cockpit, void **booster, s16 lod, int immediate, f32 alpha) {
     s16 i;
     int opaque;
@@ -499,12 +508,7 @@ void parts_draw_body_common(CarPart *parts, void **cockpit, void **booster, s16 
             if (model != NULL) {
                 gxutil_load_pos_nrm_mtxA();
                 parts_set_color_callback(PART_BODY, parts[i].index);
-                if (opaque || immediate != 0) {
-                    objput_draw_model_immediate(model);
-                } else {
-                    objput_draw_model(model);
-                }
-                parts_clear_color_callback();
+                parts_draw_model(opaque, immediate, model);
                 *cockpit = parts_get_cockpit_point(parts);
                 *booster = parts_get_booster_point(parts);
                 break;
@@ -538,12 +542,7 @@ void parts_draw_cockpit_common(CarPart *parts, Vec3 *origin, s16 lod, int immedi
                     mathutil_mtxA_translate(origin);
                     gxutil_load_pos_nrm_mtxA();
                     parts_set_color_callback(PART_COCKPIT, parts[i].index);
-                    if (opaque || immediate != 0) {
-                        objput_draw_model_immediate(model);
-                    } else {
-                        objput_draw_model(model);
-                    }
-                    parts_clear_color_callback();
+                    parts_draw_model(opaque, immediate, model);
                 }
             }
         }
@@ -575,12 +574,7 @@ void parts_draw_booster_common(CarPart *parts, Vec3 *origin, s16 lod, int immedi
                     mathutil_mtxA_translate(origin);
                     gxutil_load_pos_nrm_mtxA();
                     parts_set_color_callback(PART_BOOSTER, parts[i].index);
-                    if (opaque || immediate != 0) {
-                        objput_draw_model_immediate(model);
-                    } else {
-                        objput_draw_model(model);
-                    }
-                    parts_clear_color_callback();
+                    parts_draw_model(opaque, immediate, model);
                 }
             }
         }

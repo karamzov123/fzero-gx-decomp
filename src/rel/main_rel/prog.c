@@ -577,6 +577,15 @@ static inline void set_overscan(u32 *mode) {
 }
 #endif
 
+static inline void screen_configure_overscan(void) {
+    GXAdjustForOverscan(av_system_render_mode_ptr, &av_system_render_mode, 0, 16);
+    av_system_render_mode_ptr = &av_system_render_mode;
+    VIConfigure(&av_system_render_mode);
+    VIWaitForRetrace();
+    VIWaitForRetrace();
+    VIFlush();
+}
+
 void screen_apply_mode(u32 *mode) {
     GXRenderModeObj *rmode;
     s32 tv;
@@ -635,21 +644,11 @@ void screen_apply_mode(u32 *mode) {
 
     switch (*mode) {
     case SCREEN_NORMAL:
-        GXAdjustForOverscan(av_system_render_mode_ptr, &av_system_render_mode, 0, 16);
-        av_system_render_mode_ptr = &av_system_render_mode;
-        VIConfigure(&av_system_render_mode);
-        VIWaitForRetrace();
-        VIWaitForRetrace();
-        VIFlush();
+        screen_configure_overscan();
         *mode = SCREEN_NORMAL;
         break;
     case SCREEN_WIDE:
-        GXAdjustForOverscan(av_system_render_mode_ptr, &av_system_render_mode, 0, 16);
-        av_system_render_mode_ptr = &av_system_render_mode;
-        VIConfigure(&av_system_render_mode);
-        VIWaitForRetrace();
-        VIWaitForRetrace();
-        VIFlush();
+        screen_configure_overscan();
         *mode = SCREEN_WIDE;
         break;
     case SCREEN_LETTERBOX:

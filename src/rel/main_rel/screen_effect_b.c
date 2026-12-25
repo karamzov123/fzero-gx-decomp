@@ -424,24 +424,28 @@ void StageDisp(void *context) {
     }
 }
 
+static inline void stage_free_models(void) {
+    if (stage_texture_list != 0 || stage_model_archive != 0) {
+        av_frame_wait_draw_done();
+    }
+
+    if (stage_texture_list != 0) {
+        av_load_free_texture_list(stage_texture_list);
+        stage_texture_list = 0;
+    }
+
+    if (stage_model_archive != 0) {
+        av_load_free_model_archive(stage_model_archive);
+        stage_model_archive = 0;
+    }
+}
+
 // Frees the stage files.
 void stage_unload(void) {
     background_unload();
 
     if (!stage_is_file_load_disabled()) {
-        if (stage_texture_list != 0 || stage_model_archive != 0) {
-            av_frame_wait_draw_done();
-        }
-
-        if (stage_texture_list != 0) {
-            av_load_free_texture_list(stage_texture_list);
-            stage_texture_list = 0;
-        }
-
-        if (stage_model_archive != 0) {
-            av_load_free_model_archive(stage_model_archive);
-            stage_model_archive = 0;
-        }
+        stage_free_models();
     }
 
     stcoli_unload();
@@ -1339,19 +1343,7 @@ void stage_load_select(u32 course) {
 
 // Frees the selst model.
 void stage_unload_select(void) {
-    if (stage_texture_list != 0 || stage_model_archive != 0) {
-        av_frame_wait_draw_done();
-    }
-
-    if (stage_texture_list != 0) {
-        av_load_free_texture_list(stage_texture_list);
-        stage_texture_list = 0;
-    }
-
-    if (stage_model_archive != 0) {
-        av_load_free_model_archive(stage_model_archive);
-        stage_model_archive = 0;
-    }
+    stage_free_models();
 
     stage_state.course_id = -1;
 }

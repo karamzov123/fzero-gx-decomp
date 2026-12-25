@@ -2446,6 +2446,14 @@ static inline void car_apply_pad_input(CarBody *car) {
     car->flags2 &= ~BODY2_WHEEL_INPUT;
 }
 
+static inline void car_apply_player_input(CarBody *car) {
+    if (pad_wheel_steering_on[car->port] != 0) {
+        car_apply_wheel_input(car);
+    } else {
+        car_apply_pad_input(car);
+    }
+}
+
 void CarCalc(CarBody *car) {
     s32 port;
 
@@ -2494,18 +2502,10 @@ void CarCalc(CarBody *car) {
                 car_apply_pad_input(car);
                 break;
             case CONTROLLER_WHEEL:
-                if (pad_wheel_steering_on[car->port] != 0) {
-                    car_apply_wheel_input(car);
-                } else {
-                    car_apply_pad_input(car);
-                }
+                car_apply_player_input(car);
                 break;
             case CONTROLLER_WHEEL_TWO_AXES:
-                if (pad_wheel_steering_on[car->port] != 0) {
-                    car_apply_wheel_input(car);
-                } else {
-                    car_apply_pad_input(car);
-                }
+                car_apply_player_input(car);
                 break;
             case CONTROLLER_WHEEL_4:
                 car_apply_wheel_input(car);
@@ -6323,6 +6323,16 @@ s16 car_count_available_as_rival(void) {
     return count;
 }
 
+static inline void car_hand_to_cpu(CarBody *car) {
+    car->cpu_takeover = 1;
+    enemy_ctrl_reset_ai_wrapper(car);
+    event_set_create_mask(1);
+    car_port_ai_events[car->port] = event_set(car_str_enemy_control_main, (TaskCallback)EnemyControlMain, car, 3);
+    event_clear_create_mask();
+    car_port_cpu_car_indexes[car->port] = car->index;
+    car->port = -1;
+}
+
 void car_set_cpu_control(CarBody *car) {
     u32 value;
     CpuDriver *cpu_driver;
@@ -6337,13 +6347,7 @@ void car_set_cpu_control(CarBody *car) {
         car->flags = value & ~BODY_CPU_CONTROL;
     } else {
         cpu_driver->heap = __OSCurrHeap;
-        car->cpu_takeover = 1;
-        enemy_ctrl_reset_ai_wrapper(car);
-        event_set_create_mask(1);
-        car_port_ai_events[car->port] = event_set(car_str_enemy_control_main, (TaskCallback)EnemyControlMain, car, 3);
-        event_clear_create_mask();
-        car_port_cpu_car_indexes[car->port] = car->index;
-        car->port = -1;
+        car_hand_to_cpu(car);
     }
 }
 
@@ -6363,13 +6367,7 @@ void car_set_all_cpu_control(void) {
             continue;
         }
         car->cpu_driver->heap = __OSCurrHeap;
-        car->cpu_takeover = 1;
-        enemy_ctrl_reset_ai_wrapper(car);
-        event_set_create_mask(1);
-        car_port_ai_events[car->port] = event_set(car_str_enemy_control_main, (TaskCallback)EnemyControlMain, car, 3);
-        event_clear_create_mask();
-        car_port_cpu_car_indexes[car->port] = car->index;
-        car->port = -1;
+        car_hand_to_cpu(car);
     }
 }
 

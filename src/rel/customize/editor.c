@@ -94,6 +94,27 @@ void customize_editor_cycle_zoom(void) {
     }
 }
 
+static inline void customize_editor_apply_tool(EmblemEditor *editor) {
+    editor->color = color_picker_get_color();
+    toolkit_tool_funcs[editor->tool](editor);
+    if (customize_editor_window.hold > 39) {
+        editor->flags |= EMBLEM_MAKER_PUSH_ALWAYS;
+        emblem_maker_push_undo();
+        customize_editor_window.hold = 0;
+    } else if (!emblem_maker_matches_undo()) {
+        customize_editor_window.hold++;
+    }
+}
+
+static inline void customize_editor_read_turn(EmblemEditor *editor) {
+    if (PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[customize_editor_window.port].pressed.analog, PAD_STICK_LEFT)) {
+        editor->turn |= 0x20000000;
+    }
+    if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_RIGHT)) || (PAD_BIT(pad_buttons[customize_editor_window.port].pressed.analog, PAD_STICK_RIGHT))) {
+        editor->turn |= 0x10000000;
+    }
+}
+
 void customize_editor_update(void) {
     EmblemEditor *editor;
     u8 *canvas;
@@ -120,26 +141,10 @@ void customize_editor_update(void) {
         if (PAD_BIT(pad_buttons[customize_editor_window.port].held.buttons, PAD_A) && (customize_editor_window.flags & EDITOR_WINDOW_OPEN)) {
             switch (editor->tool) {
             case TOOL_ERASE:
-                editor->color = color_picker_get_color();
-                toolkit_tool_funcs[editor->tool](editor);
-                if (customize_editor_window.hold > 39) {
-                    editor->flags |= EMBLEM_MAKER_PUSH_ALWAYS;
-                    emblem_maker_push_undo();
-                    customize_editor_window.hold = 0;
-                } else if (!emblem_maker_matches_undo()) {
-                    customize_editor_window.hold++;
-                }
+                customize_editor_apply_tool(editor);
                 break;
             case TOOL_DRAW:
-                editor->color = color_picker_get_color();
-                toolkit_tool_funcs[editor->tool](editor);
-                if (customize_editor_window.hold > 39) {
-                    editor->flags |= EMBLEM_MAKER_PUSH_ALWAYS;
-                    emblem_maker_push_undo();
-                    customize_editor_window.hold = 0;
-                } else if (!emblem_maker_matches_undo()) {
-                    customize_editor_window.hold++;
-                }
+                customize_editor_apply_tool(editor);
 #if VERSION != VERSION_JPN
                 return;
 #endif
@@ -172,21 +177,11 @@ void customize_editor_update(void) {
             }
         }
         if (editor->tool == TOOL_ROTATE) {
-            if (PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[customize_editor_window.port].pressed.analog, PAD_STICK_LEFT)) {
-                editor->turn |= 0x20000000;
-            }
-            if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_RIGHT)) || (PAD_BIT(pad_buttons[customize_editor_window.port].pressed.analog, PAD_STICK_RIGHT))) {
-                editor->turn |= 0x10000000;
-            }
+            customize_editor_read_turn(editor);
             toolkit_tool_funcs[toolkit_get_tool()](editor);
         }
         if (editor->tool == TOOL_INVERT) {
-            if (PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[customize_editor_window.port].pressed.analog, PAD_STICK_LEFT)) {
-                editor->turn |= 0x20000000;
-            }
-            if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_RIGHT)) || (PAD_BIT(pad_buttons[customize_editor_window.port].pressed.analog, PAD_STICK_RIGHT))) {
-                editor->turn |= 0x10000000;
-            }
+            customize_editor_read_turn(editor);
             if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_UP)) || (PAD_BIT(pad_buttons[customize_editor_window.port].pressed.analog, PAD_STICK_UP))) {
                 editor->turn |= 0x80000000;
             }

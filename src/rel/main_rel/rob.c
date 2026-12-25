@@ -1454,6 +1454,16 @@ static inline void rob_update_part(Rob *rob, RobSlot *slot, u32 index) {
     }
 }
 
+static inline void rob_push_mtxA_world(Rob *rob) {
+    mathutil_mtxA_push();
+    mathutil_mtxA_from_identity();
+    mathutil_mtxA_translate_xyz(rob->pos.x, rob->pos.y + rob->height, rob->pos.z);
+    mathutil_mtxA_rotate_z(rob->rot_z);
+    mathutil_mtxA_rotate_y(rob->rot_y);
+    mathutil_mtxA_rotate_x(rob->rot_x);
+    mathutil_mtxA_scale_uniform(rob->scale);
+}
+
 void RobExec(void *context) {
     Rob *rob = context;
     u8 match[20];
@@ -1486,13 +1496,7 @@ void RobExec(void *context) {
         motasglist_update(rob->motion_list);
         if (rob->flags & ROB_TURN_MODEL) {
             object = rob->motion_list->skeleton;
-            mathutil_mtxA_push();
-            mathutil_mtxA_from_identity();
-            mathutil_mtxA_translate_xyz(rob->pos.x, rob->pos.y + rob->height, rob->pos.z);
-            mathutil_mtxA_rotate_z(rob->rot_z);
-            mathutil_mtxA_rotate_y(rob->rot_y);
-            mathutil_mtxA_rotate_x(rob->rot_x);
-            mathutil_mtxA_scale_uniform(rob->scale);
+            rob_push_mtxA_world(rob);
             mathutil_mtxA_rigid_inv_tf_point(&rob->look_at, &vec);
             skl_aim_joint_at(object, 5, &vec);
             mathutil_mtxA_pop();
@@ -1635,6 +1639,45 @@ static inline int rob_test_step_part_motion(Rob *rob, RobSlot *slot, s32 step) {
     return 0;
 }
 
+static inline void rob_test_zoom(CameraState *cam, s32 step) {
+    cam->pers += step;
+    if (cam->pers > 55.0f) {
+        cam->pers = 55.0f;
+    }
+    if (cam->pers < 30.0f) {
+        cam->pers = 30.0f;
+    }
+}
+
+static inline void rob_test_print_settings(CameraState *cam) {
+    debug_text_printf(rob_test_cursor == 2 ? ">" : " ");
+    debug_text_printf("chara_col : [%d]\n", rob_test_color);
+    debug_text_printf(rob_test_cursor == 3 ? ">" : " ");
+    debug_text_printf("char_disp : [%s]\n", rob_test_is_part_info_on == 0 ? "ON" : "OFF");
+    debug_text_printf(rob_test_cursor == 4 ? ">" : " ");
+    debug_text_printf("bg_color  : [%s]\n", rob_test_is_bg_gray != 0 ? "GRAY" : "BLACK");
+    debug_text_printf(rob_test_cursor == 5 ? ">" : " ");
+    debug_text_printf("perspect  : [%4.1f]\n", cam->pers);
+}
+
+static inline void rob_test_print_chara(void) {
+    debug_text_set_pos_in_cells(1, 3);
+    debug_text_printf(rob_test_cursor == 0 ? ">" : " ");
+    debug_text_set_color(0xC3);
+    debug_text_printf("[%s] \n", rob_test_chara_names[rob_test_chara_id]);
+    debug_text_set_color(0xFF);
+    debug_text_printf(rob_test_cursor == 1 ? ">" : " ");
+}
+
+static inline void rob_test_center_rob(Rob *rob) {
+    rob->pos.x = 0.0f;
+    rob->pos.y = 0.0f;
+    rob->pos.z = 0.0f;
+    if (PAD_BIT(pad_any_buttons.held.buttons, PAD_Y)) {
+        rob_test_focus_camera(rob);
+    }
+}
+
 void rob_test_exec(Rob *rob) {
     MotaPose first_channel_keys;
     s32 step;
@@ -1775,13 +1818,7 @@ void rob_test_exec(Rob *rob) {
             rob_test_is_bg_gray = (rob_test_is_bg_gray + 1) % 2;
             break;
         case 5:
-            cam->pers += step;
-            if (cam->pers > 55.0f) {
-                cam->pers = 55.0f;
-            }
-            if (cam->pers < 30.0f) {
-                cam->pers = 30.0f;
-            }
+            rob_test_zoom(cam, step);
             break;
         case 6:
             {
@@ -1929,26 +1966,14 @@ void rob_test_exec(Rob *rob) {
     motasglist_interp_keys(rob->motion_list, 3, &other_channel_keys);
     motasglist_interp_keys(rob->motion_list, 4, &other_channel_keys);
     motasglist_interp_keys(rob->motion_list, 5, &other_channel_keys);
-    debug_text_set_pos_in_cells(1, 3);
-    debug_text_printf(rob_test_cursor == 0 ? ">" : " ");
-    debug_text_set_color(0xC3);
-    debug_text_printf("[%s] \n", rob_test_chara_names[rob_test_chara_id]);
-    debug_text_set_color(0xFF);
-    debug_text_printf(rob_test_cursor == 1 ? ">" : " ");
+    rob_test_print_chara();
     debug_text_printf("[%s] \n",
                rob_test_lod == 0 ? "HI"
                : rob_test_lod == 1 ? "3000"
                : rob_test_lod == 2 ? "1000"
                : rob_test_lod == 3 ? "500"
                                   : "100");
-    debug_text_printf(rob_test_cursor == 2 ? ">" : " ");
-    debug_text_printf("chara_col : [%d]\n", rob_test_color);
-    debug_text_printf(rob_test_cursor == 3 ? ">" : " ");
-    debug_text_printf("char_disp : [%s]\n", rob_test_is_part_info_on == 0 ? "ON" : "OFF");
-    debug_text_printf(rob_test_cursor == 4 ? ">" : " ");
-    debug_text_printf("bg_color  : [%s]\n", rob_test_is_bg_gray != 0 ? "GRAY" : "BLACK");
-    debug_text_printf(rob_test_cursor == 5 ? ">" : " ");
-    debug_text_printf("perspect  : [%4.1f]\n", cam->pers);
+    rob_test_print_settings(cam);
     if (rob_test_is_part_info_on != 0) {
         rob_test_print_part(rob, &rob->slots[ROB_BODY], rob_test_cursor == 6);
         rob_test_print_part(rob, &rob->slots[ROB_HAND_R], rob_test_cursor == 7);
@@ -1973,12 +1998,7 @@ void rob_test_exec(Rob *rob) {
         }
     }
     RobExec(rob);
-    rob->pos.x = 0.0f;
-    rob->pos.y = 0.0f;
-    rob->pos.z = 0.0f;
-    if (PAD_BIT(pad_any_buttons.held.buttons, PAD_Y)) {
-        rob_test_focus_camera(rob);
-    }
+    rob_test_center_rob(rob);
 }
 
 void rob_test_exec_list_play(Rob *rob) {
@@ -2082,13 +2102,7 @@ void rob_test_exec_list_play(Rob *rob) {
             rob_test_is_bg_gray = (rob_test_is_bg_gray + 1) % 2;
             break;
         case 5:
-            cam->pers += step;
-            if (cam->pers > 55.0f) {
-                cam->pers = 55.0f;
-            }
-            if (cam->pers < 30.0f) {
-                cam->pers = 30.0f;
-            }
+            rob_test_zoom(cam, step);
             break;
         }
     }
@@ -2175,25 +2189,13 @@ void rob_test_exec_list_play(Rob *rob) {
     motasglist_interp_keys(rob->motion_list, 4, &motion);
     motasglist_interp_keys(rob->motion_list, 5, &motion);
 
-    debug_text_set_pos_in_cells(1, 3);
-    debug_text_printf(rob_test_cursor == 0 ? ">" : " ");
-    debug_text_set_color(0xC3);
-    debug_text_printf("[%s] \n", rob_test_chara_names[rob_test_chara_id]);
-    debug_text_set_color(0xFF);
-    debug_text_printf(rob_test_cursor == 1 ? ">" : " ");
+    rob_test_print_chara();
     debug_text_printf("[%s] \n", rob_test_lod == 0   ? "HI"
                                                 : rob_test_lod == 1 ? "3000"
                                                 : rob_test_lod == 2 ? "1000"
                                                 : rob_test_lod == 3 ? "500"
                                                                                       : "100");
-    debug_text_printf(rob_test_cursor == 2 ? ">" : " ");
-    debug_text_printf("chara_col : [%d]\n", rob_test_color);
-    debug_text_printf(rob_test_cursor == 3 ? ">" : " ");
-    debug_text_printf("char_disp : [%s]\n", rob_test_is_part_info_on == 0 ? "ON" : "OFF");
-    debug_text_printf(rob_test_cursor == 4 ? ">" : " ");
-    debug_text_printf("bg_color  : [%s]\n", rob_test_is_bg_gray != 0 ? "GRAY" : "BLACK");
-    debug_text_printf(rob_test_cursor == 5 ? ">" : " ");
-    debug_text_printf("perspect  : [%4.1f]\n", cam->pers);
+    rob_test_print_settings(cam);
     debug_text_set_pos_in_cells(1, 0xB);
 
     for (i = 0; i < rob_test_motion_list->count; i++) {
@@ -2284,12 +2286,7 @@ void rob_test_exec_list_play(Rob *rob) {
     }
     RobExec(rob);
     rob_test_advance_motion_list(rob_test_motion_list);
-    rob->pos.x = 0.0f;
-    rob->pos.y = 0.0f;
-    rob->pos.z = 0.0f;
-    if (PAD_BIT(pad_any_buttons.held.buttons, PAD_Y)) {
-        rob_test_focus_camera(rob);
-    }
+    rob_test_center_rob(rob);
 }
 
 void rob_test_set_bg_color(void) {
@@ -2310,13 +2307,17 @@ void RobDispClip(void *rob) {
 f32 rob_wheel_prev_z_pos_x[2] = {0};
 f32 rob_wheel_prev_z_neg_x[2] = {0};
 
-static inline void rob_calc_mtxA_world(Rob *rob) {
+static inline void rob_set_mtxA_world(Rob *rob) {
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_translate_xyz(rob->pos.x, rob->pos.y + rob->height, rob->pos.z);
     mathutil_mtxA_rotate_z(rob->rot_z);
     mathutil_mtxA_rotate_y(rob->rot_y);
     mathutil_mtxA_rotate_x(rob->rot_x);
     mathutil_mtxA_scale_uniform(rob->scale);
+}
+
+static inline void rob_calc_mtxA_world(Rob *rob) {
+    rob_set_mtxA_world(rob);
 }
 
 static inline void rob_scroll_board_tex_mtxs(AvModel *node, Rob *rob) {
@@ -2636,6 +2637,30 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
     }
 }
 
+static inline void rob_set_current_motion(MotaList *list, s32 value) {
+    MotaGroup *group;
+
+    list->group = 0;
+    if ((s32)list->group_count > 0) {
+        group = list->groups;
+    } else {
+        group = list->extra_groups + -list->extra_group_base;
+    }
+    group->current = (u16)value;
+}
+
+static inline void rob_select_slot_motion(MotaList *list, RobSlot *slot, u32 motion) {
+    s32 value;
+
+    if (list != 0) {
+        value = rob_find_motasglist_item(list, 0, strtable_get(&slot->skeleton->motions->names, motion & 0xffff));
+        if (value < 0) {
+            value = 0;
+        }
+        rob_set_current_motion(list, value);
+    }
+}
+
 /* Starts motion on a slot; the body also moves the motion list to it and starts the matching motion of every other slot. */
 static inline void rob_start_motion(Rob *rob, RobSlot *slot, u32 motion) {
     MotaList *list;
@@ -2645,19 +2670,7 @@ static inline void rob_start_motion(Rob *rob, RobSlot *slot, u32 motion) {
     if (slot == &rob->slots[ROB_BODY]) {
         list = rob->motion_list;
         rob_apply_root_motion(rob);
-        if (list != 0) {
-            value = rob_find_motasglist_item(list, 0, strtable_get(&slot->skeleton->motions->names, motion & 0xffff));
-            if (value < 0) {
-                value = 0;
-            }
-            list->group = 0;
-            if ((s32)list->group_count > 0) {
-                group = list->groups;
-            } else {
-                group = list->extra_groups + -list->extra_group_base;
-            }
-            group->current = (u16)value;
-        }
+        rob_select_slot_motion(list, slot, motion);
         rob_set_part_motions(rob, strtable_get(&slot->motions->names, motion & 0xffff));
     }
     skl_set_motion(slot->skeleton, 0, motion & 0xffff);
@@ -2674,19 +2687,7 @@ static inline void rob_start_blend(Rob *rob, RobSlot *slot, u32 motion, f32 blen
     flags = 0;
     if (slot == &rob->slots[ROB_BODY]) {
         list = rob->motion_list;
-        if (list != 0) {
-            value = rob_find_motasglist_item(list, 0, strtable_get(&slot->skeleton->motions->names, motion & 0xffff));
-            if (value < 0) {
-                value = 0;
-            }
-            list->group = 0;
-            if ((s32)list->group_count > 0) {
-                group = list->groups;
-            } else {
-                group = list->extra_groups + -list->extra_group_base;
-            }
-            group->current = (u16)value;
-        }
+        rob_select_slot_motion(list, slot, motion);
         rob_blend_part_motions(rob, strtable_get(&slot->motions->names, motion & 0xffff), blend);
     }
     if (blend > 50.0f) {
@@ -2711,13 +2712,7 @@ void rob_set_motion(Rob *rob, RobSlot *slot, s32 motion) {
             if (value < 0) {
                 value = 0;
             }
-            list->group = 0;
-            if ((s32)list->group_count > 0) {
-                group = list->groups;
-            } else {
-                group = list->extra_groups + -list->extra_group_base;
-            }
-            group->current = (u16)value;
+            rob_set_current_motion(list, value);
         }
         rob_set_part_motions(rob, strtable_get(&slot->motions->names, motion));
     }
@@ -2962,13 +2957,7 @@ void rob_apply_root_motion(Rob *rob) {
     f32 new_x;
     f32 new_z;
 
-    mathutil_mtxA_push();
-    mathutil_mtxA_from_identity();
-    mathutil_mtxA_translate_xyz(rob->pos.x, rob->pos.y + rob->height, rob->pos.z);
-    mathutil_mtxA_rotate_z(rob->rot_z);
-    mathutil_mtxA_rotate_y(rob->rot_y);
-    mathutil_mtxA_rotate_x(rob->rot_x);
-    mathutil_mtxA_scale_uniform(rob->scale);
+    rob_push_mtxA_world(rob);
     mathutil_mtxA_mult_right(rob->slots[ROB_BODY].skeleton->joints->mtx);
     new_x = av_system_mathutil_data->mtxA[0][3];
     new_z = av_system_mathutil_data->mtxA[2][3];
@@ -2990,13 +2979,7 @@ static inline void rob_set_body_motion(Rob *rob, u16 id) {
     MotaList *list;
 
     list = rob->motion_list;
-    mathutil_mtxA_push();
-    mathutil_mtxA_from_identity();
-    mathutil_mtxA_translate_xyz(rob->pos.x, rob->pos.y + rob->height, rob->pos.z);
-    mathutil_mtxA_rotate_z(rob->rot_z);
-    mathutil_mtxA_rotate_y(rob->rot_y);
-    mathutil_mtxA_rotate_x(rob->rot_x);
-    mathutil_mtxA_scale_uniform(rob->scale);
+    rob_push_mtxA_world(rob);
     mathutil_mtxA_mult_right(rob->slots[ROB_BODY].skeleton->joints->mtx);
     mtx = av_system_mathutil_data->mtxA;
     x = mtx[0][3];
@@ -3009,13 +2992,7 @@ static inline void rob_set_body_motion(Rob *rob, u16 id) {
         if (value < 0) {
             value = 0;
         }
-        list->group = 0;
-        if ((s32)list->group_count > 0) {
-            group = list->groups;
-        } else {
-            group = list->extra_groups + -list->extra_group_base;
-        }
-        group->current = (u16)value;
+        rob_set_current_motion(list, value);
     }
     rob_set_part_motions(rob, strtable_get(&rob->slots[ROB_BODY].motions->names, id));
     skl_set_motion(rob->slots[ROB_BODY].skeleton, 0, id);
@@ -3286,6 +3263,16 @@ void rob_free_motion_table(RobSlot *slot) {
 
 /* bit n of a mask counted from the most significant bit */
 
+static inline void rob_enter_archive(Rob *rob, s32 i) {
+    if (rob->archives[i] != -1) {
+        archive_set_enabled(1);
+        ArchiveSetCurrent(rob->archives[i]);
+    } else {
+        archive_set_enabled(0);
+    }
+    archive_change_dir("chara");
+}
+
 void rob_load_or_preload_models(Rob *rob, s32 idx, u32 lod_mask, u32 color_mask, s32 is_preload) {
     char buf[0x40];
     s32 ok[5][4];
@@ -3322,13 +3309,7 @@ void rob_load_or_preload_models(Rob *rob, s32 idx, u32 lod_mask, u32 color_mask,
             } else {
                 struct AvTextureList *file;
 
-                if (rob->archives[i] != -1) {
-                    archive_set_enabled(1);
-                    ArchiveSetCurrent(rob->archives[i]);
-                } else {
-                    archive_set_enabled(0);
-                }
-                archive_change_dir("chara");
+                rob_enter_archive(rob, i);
                 file = archive_load_tpl(buf);
                 rob->textures[i][j] = file;
                 ok[i][j] = NULL != file;
@@ -3343,13 +3324,7 @@ void rob_load_or_preload_models(Rob *rob, s32 idx, u32 lod_mask, u32 color_mask,
                 } else {
                     struct AvTextureList *file;
 
-                    if (rob->archives[i] != -1) {
-                        archive_set_enabled(1);
-                        ArchiveSetCurrent(rob->archives[i]);
-                    } else {
-                        archive_set_enabled(0);
-                    }
-                    archive_change_dir("chara");
+                    rob_enter_archive(rob, i);
                     file = archive_load_tpl(buf);
                     rob->textures[i][j] = file;
                     ok[i][j] = NULL != file;
@@ -3365,13 +3340,7 @@ void rob_load_or_preload_models(Rob *rob, s32 idx, u32 lod_mask, u32 color_mask,
                     load_queue_file(buf, LOAD_CMD_FILE);
                     archive_change_dir("..");
                 } else {
-                    if (rob->archives[i] != -1) {
-                        archive_set_enabled(1);
-                        ArchiveSetCurrent(rob->archives[i]);
-                    } else {
-                        archive_set_enabled(0);
-                    }
-                    archive_change_dir("chara");
+                    rob_enter_archive(rob, i);
                     rob->models[i] = archive_load_gma(buf, rob->textures[i][j]);
                     archive_change_dir("..");
                 }
@@ -3809,12 +3778,7 @@ static inline char *rob_get_motion_name_inline(RobSlot *slot) {
 }
 
 static inline void rob_calc_mtxA_joint(Rob *rob, SkeletonJoint *joint) {
-    mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate_xyz(rob->pos.x, rob->pos.y + rob->height, rob->pos.z);
-    mathutil_mtxA_rotate_z(rob->rot_z);
-    mathutil_mtxA_rotate_y(rob->rot_y);
-    mathutil_mtxA_rotate_x(rob->rot_x);
-    mathutil_mtxA_scale_uniform(rob->scale);
+    rob_set_mtxA_world(rob);
     mathutil_mtxA_mult_right(joint->mtx);
 }
 

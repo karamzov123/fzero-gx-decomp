@@ -406,6 +406,24 @@ static inline void screen_effect_begin_three_stages(void) {
     gx_cache_set_tev_swap_mode(GX_TEVSTAGE2, GX_TEV_SWAP0, GX_TEV_SWAP0);
 }
 
+static inline void screen_effect_set_color_stage(void) {
+    gx_cache_set_num_tev_stages(1);
+    gx_cache_set_num_ind_stages(0);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_C0, GX_CC_TEXC, GX_CC_C1);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_A0, GX_CA_TEXA, GX_CA_A1);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+}
+
+static inline void screen_effect_set_blend_state(void) {
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE2, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_chan_ctrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
+    gx_cache_set_z_mode(1, GX_ALWAYS, 0);
+    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
+    gxutil_set_fog_enable(0);
+    gx_cache_set_cull_mode(GX_CULL_BACK);
+}
+
 void *screen_effect_draw(ScreenEffect *effect) {
     Vec3 corners[4]; /* top left, top right, bottom right, bottom left */
     Mtx mode15_identity_mtx;
@@ -743,12 +761,7 @@ void *screen_effect_draw(ScreenEffect *effect) {
         gx_cache_set_tev_color_in(GX_TEVSTAGE2, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_TEXC);
         gx_cache_set_tev_color_op(GX_TEVSTAGE2, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
         gx_cache_set_tev_alpha_in(GX_TEVSTAGE2, GX_CA_ZERO, GX_CA_A1, GX_CA_APREV, GX_CA_ZERO);
-        gx_cache_set_tev_alpha_op(GX_TEVSTAGE2, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
-        gx_cache_set_chan_ctrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
-        gx_cache_set_z_mode(1, GX_ALWAYS, 0);
-        gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
-        gxutil_set_fog_enable(0);
-        gx_cache_set_cull_mode(GX_CULL_BACK);
+        screen_effect_set_blend_state();
         if (effect->mode == 15) {
             mathutil_mtx_from_identity(mode15_identity_mtx);
             mode15_ind_mtx[0] = 0.5f * mode15_identity_mtx[0][0];
@@ -763,12 +776,7 @@ void *screen_effect_draw(ScreenEffect *effect) {
             gx_cache_set_tev_ind_warp(GX_TEVSTAGE2, GX_INDTEXSTAGE0, 1, 0, GX_ITM_0);
         }
         draw_quad(corners, &effect->capture, &effect->copy);
-        gx_cache_set_num_tev_stages(1);
-        gx_cache_set_num_ind_stages(0);
-        gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_C0, GX_CC_TEXC, GX_CC_C1);
-        gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
-        gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_A0, GX_CA_TEXA, GX_CA_A1);
-        gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+        screen_effect_set_color_stage();
         break;
 
     case 36:
@@ -796,12 +804,7 @@ void *screen_effect_draw(ScreenEffect *effect) {
         gx_cache_set_tev_color_in(GX_TEVSTAGE2, GX_CC_KONST, GX_CC_ZERO, GX_CC_TEXC, GX_CC_ZERO);
         gx_cache_set_tev_color_op(GX_TEVSTAGE2, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
         gx_cache_set_tev_alpha_in(GX_TEVSTAGE2, GX_CA_ZERO, GX_CA_TEXA, GX_CA_APREV, GX_CA_ZERO);
-        gx_cache_set_tev_alpha_op(GX_TEVSTAGE2, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
-        gx_cache_set_chan_ctrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
-        gx_cache_set_z_mode(1, GX_ALWAYS, 0);
-        gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
-        gxutil_set_fog_enable(0);
-        gx_cache_set_cull_mode(GX_CULL_BACK);
+        screen_effect_set_blend_state();
         if (effect->mode == 15) {
             mathutil_mtx_from_identity(mode36_identity_mtx);
             mode36_ind_mtx[0] = 0.5f * mode36_identity_mtx[0][0];
@@ -816,12 +819,7 @@ void *screen_effect_draw(ScreenEffect *effect) {
             gx_cache_set_tev_ind_warp(GX_TEVSTAGE2, GX_INDTEXSTAGE0, 1, 0, GX_ITM_0);
         }
         draw_quad(corners, &effect->capture, &effect->copy);
-        gx_cache_set_num_tev_stages(1);
-        gx_cache_set_num_ind_stages(0);
-        gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_C0, GX_CC_TEXC, GX_CC_C1);
-        gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
-        gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_A0, GX_CA_TEXA, GX_CA_A1);
-        gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+        screen_effect_set_color_stage();
         break;
 
     case 16:

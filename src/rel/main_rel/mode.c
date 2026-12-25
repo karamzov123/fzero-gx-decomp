@@ -275,19 +275,38 @@ void mode_init(void) {
     mode_draw_before_exit = 0;
 }
 
+static inline void mode_exit_submode(void) {
+    s16 x;
+
+    if (mode_current_submode != -1) {
+        submode_table[mode_current_submode].exit();
+        mode_prev_submode = mode_current_submode;
+    }
+    x = mode_next_submode;
+    mode_current_submode = x;
+    mode_next_submode = -1;
+    game_mode_frame_count = 0;
+    sels_clear_screen_times();
+    submode_table[mode_current_submode].init();
+}
+
+static inline void mode_exit_current(void) {
+    if (mode_current_submode != -1) {
+        submode_table[mode_current_submode].exit();
+        mode_prev_submode = mode_current_submode;
+    }
+    if (mode_current != -1) {
+        mode_table[mode_current].exit();
+        mode_prev = mode_current;
+    }
+}
+
 void mode_update(void) {
     
     s16 x;
 
     if (mode_next != -1) {
-        if (mode_current_submode != -1) {
-            submode_table[mode_current_submode].exit();
-            mode_prev_submode = mode_current_submode;
-        }
-        if (mode_current != -1) {
-            mode_table[mode_current].exit();
-            mode_prev = mode_current;
-        }
+        mode_exit_current();
         x = mode_next;
         mode_current = x;
         mode_current_submode = -1;
@@ -296,16 +315,7 @@ void mode_update(void) {
         mode_reset_camera_window();
         mode_table[mode_current].init();
     } else if (mode_next_submode != -1) {
-        if (mode_current_submode != -1) {
-            submode_table[mode_current_submode].exit();
-            mode_prev_submode = mode_current_submode;
-        }
-        x = mode_next_submode;
-        mode_current_submode = x;
-        mode_next_submode = -1;
-        game_mode_frame_count = 0;
-        sels_clear_screen_times();
-        submode_table[mode_current_submode].init();
+        mode_exit_submode();
     }
 
     if (mode_current != -1) {
@@ -313,30 +323,14 @@ void mode_update(void) {
     }
 
     if (mode_next != -1) {
-        if (mode_current_submode != -1) {
-            submode_table[mode_current_submode].exit();
-            mode_prev_submode = mode_current_submode;
-        }
-        if (mode_current != -1) {
-            mode_table[mode_current].exit();
-            mode_prev = mode_current;
-        }
+        mode_exit_current();
         timer_set_main_done();
         timer_set_main_events_done();
         mode_current = -1;
         mode_current_submode = -1;
         return;
     } else if (mode_next_submode != -1) {
-        if (mode_current_submode != -1) {
-            submode_table[mode_current_submode].exit();
-            mode_prev_submode = mode_current_submode;
-        }
-        x = mode_next_submode;
-        mode_current_submode = x;
-        mode_next_submode = -1;
-        game_mode_frame_count = 0;
-        sels_clear_screen_times();
-        submode_table[mode_current_submode].init();
+        mode_exit_submode();
     }
 
     if (mode_current_submode != -1) {

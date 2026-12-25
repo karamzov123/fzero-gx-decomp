@@ -215,11 +215,7 @@ void record_exit(void) {
     result_ranking_exit();
 }
 
-/* The erase-confirmation dialog as a function of its own. Nothing in the retail module calls it (the link
- * strips it, strip_allow.txt) and record_draw draws the same dialog in line, but its literals are the ones at
- * .rodata 0x1DA8..0x1DE8 in this order, ahead of record_draw_yes_no's, ending with the signed int-to-float constant
- * that only the int `y` conversion needs (record_draw passes the constant 220.0f instead). */
-static void record_draw_dialog_box(const char *str, s32 y) {
+static inline void record_draw_window(void) {
     FontDrawPacket packet;
 
     packet = sprite_default_packet;
@@ -229,6 +225,16 @@ static void record_draw_dialog_box(const char *str, s32 y) {
     packet.z = 0.1f;
     packet.flags = SPRITE_CENTER;
     sprite_draw_nine_slice(&packet, 400.0f, 200.0f, 13.0f, 26.0f);
+}
+
+/* The erase-confirmation dialog as a function of its own. Nothing in the retail module calls it (the link
+ * strips it, strip_allow.txt) and record_draw draws the same dialog in line, but its literals are the ones at
+ * .rodata 0x1DA8..0x1DE8 in this order, ahead of record_draw_yes_no's, ending with the signed int-to-float constant
+ * that only the int `y` conversion needs (record_draw passes the constant 220.0f instead). */
+static void record_draw_dialog_box(const char *str, s32 y) {
+    FontDrawPacket packet;
+
+    record_draw_window();
     font_set_furigana_markup(1);
     font_set_furigana_offset_y(1.5f);
     font_reset();
@@ -390,13 +396,7 @@ void record_draw(void) {
         GXPosition3f32(0.0f, 480.0f, -1.0f);
     }
     if (record_is_dialog_open != 0) {
-        packet = sprite_default_packet;
-        packet.image = BMP_COM_WINDOW;
-        packet.x = 320.0f;
-        packet.y = 240.0f;
-        packet.z = 0.1f;
-        packet.flags = SPRITE_CENTER;
-        sprite_draw_nine_slice(&packet, 400.0f, 200.0f, 13.0f, 26.0f);
+        record_draw_window();
         str = sEraseQuestion[main_language];
         font_set_furigana_markup(1);
         font_set_furigana_offset_y(1.5f);

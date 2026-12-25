@@ -365,6 +365,24 @@ static inline u8 scale_to_byte(f32 value, f32 scale) {
 	return value * scale;
 }
 
+static inline void bg_san_setup_particle_tev(void) {
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
+    gx_cache_set_tev_swap_mode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_kcolor_sel(GX_TEVSTAGE0, GX_TEV_KCSEL_K0);
+    gx_cache_set_tev_kalpha_sel(GX_TEVSTAGE0, GX_TEV_KASEL_K0_A);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_KONST, GX_CC_TEXC, GX_CC_ZERO);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_KONST, GX_CA_TEXA, GX_CA_ZERO);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_num_tev_stages(1);
+    gx_cache_set_num_tex_gens(1);
+    gx_cache_set_z_mode(1, GX_ALWAYS, 0);
+    gxutil_set_fog_enable(0);
+    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_INVDSTCLR, GX_BL_ONE, GX_LO_OR);
+}
+
 void bg_san_draw_dust_particle(OrdTblNode *node) {
     BackgroundQuad quad;
     Vec3 pos;
@@ -391,21 +409,7 @@ void bg_san_draw_dust_particle(OrdTblNode *node) {
     gx_cache_set_num_chans(0);
     gx_cache_set_cull_mode(GX_CULL_FRONT);
     gx_cache_load_tex_obj(handle, GX_TEXMAP0);
-    gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
-    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
-    gx_cache_set_tev_swap_mode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
-    gx_cache_set_tev_kcolor_sel(GX_TEVSTAGE0, GX_TEV_KCSEL_K0);
-    gx_cache_set_tev_kalpha_sel(GX_TEVSTAGE0, GX_TEV_KASEL_K0_A);
-    gx_cache_set_tev_direct(GX_TEVSTAGE0);
-    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_KONST, GX_CC_TEXC, GX_CC_ZERO);
-    gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
-    gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_KONST, GX_CA_TEXA, GX_CA_ZERO);
-    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
-    gx_cache_set_num_tev_stages(1);
-    gx_cache_set_num_tex_gens(1);
-    gx_cache_set_z_mode(1, GX_ALWAYS, 0);
-    gxutil_set_fog_enable(0);
-    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_INVDSTCLR, GX_BL_ONE, GX_LO_OR);
+    bg_san_setup_particle_tev();
     gx_cache_set_z_mode(1, GX_LEQUAL, 0);
     mathutil_mtxA_from_identity();
     bg_draw_quad(&quad);
@@ -689,21 +693,7 @@ void bg_san_draw_sand_cloud(OrdTblNode *node) {
     gx_cache_set_num_chans(0);
     gx_cache_set_cull_mode(GX_CULL_FRONT);
     gx_cache_load_tex_obj(view, GX_TEXMAP0);
-    gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
-    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
-    gx_cache_set_tev_swap_mode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
-    gx_cache_set_tev_kcolor_sel(GX_TEVSTAGE0, GX_TEV_KCSEL_K0);
-    gx_cache_set_tev_kalpha_sel(GX_TEVSTAGE0, GX_TEV_KASEL_K0_A);
-    gx_cache_set_tev_direct(GX_TEVSTAGE0);
-    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_KONST, GX_CC_TEXC, GX_CC_ZERO);
-    gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
-    gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_KONST, GX_CA_TEXA, GX_CA_ZERO);
-    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
-    gx_cache_set_num_tev_stages(1);
-    gx_cache_set_num_tex_gens(1);
-    gx_cache_set_z_mode(1, GX_ALWAYS, 0);
-    gxutil_set_fog_enable(0);
-    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_INVDSTCLR, GX_BL_ONE, GX_LO_OR);
+    bg_san_setup_particle_tev();
     mathutil_mtxA_from_identity();
     bg_draw_quad(&packet);
 }

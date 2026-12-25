@@ -272,9 +272,7 @@ void movie_mode_draw(void) {
     event_exec();
 }
 
-void _epilog(void) {
-    screen_fade_set_alpha(0.0f);
-    timer_clear_unread_flag();
+static inline void movie_exit_event_managers(void) {
     StaffRollStop();
     event_set_manager(sStaffRollMainEventManager);
     event_exit();
@@ -284,6 +282,12 @@ void _epilog(void) {
     event_exit();
     event_set_manager(sPlayDispEventManager);
     event_exit();
+}
+
+void _epilog(void) {
+    screen_fade_set_alpha(0.0f);
+    timer_clear_unread_flag();
+    movie_exit_event_managers();
     sound_scene_end();
     load_free_mode_bitmaps(8);
     disc_error_set_begin_callback(sPrevDiscErrorBeginCallback);
@@ -376,18 +380,22 @@ void movie_submode_init(void) {
     task->init();
 }
 
-void movie_mpeg_init(void) {
-
-    sMode = MOVIE_READY;
-    sPauseReq = 0;
-    sWork = 0;
-    sDeflicker = 1;
+static inline void movie_read_display(void) {
     sWidth = movie_display.width;
     sHeight = movie_display.height;
     sPosX = movie_display.x;
     sPosY = movie_display.y;
     sScaleX = movie_display.scale_x;
     sScaleY = movie_display.scale_y;
+}
+
+void movie_mpeg_init(void) {
+
+    sMode = MOVIE_READY;
+    sPauseReq = 0;
+    sWork = 0;
+    sDeflicker = 1;
+    movie_read_display();
     sKind = movie_display.kind;
     sLanguage = movie_display.language;
     sFurigana = movie_display.furigana;
@@ -535,6 +543,22 @@ void movie_test_init(void) {
     bitmap_load(IMAGE_GROUP_PRO);
     scene_models_load(SCENE_MODELS_SEL);
     screen_fade_set_alpha(0.0f);
+}
+
+static inline void movie_test_show_credits(void) {
+    sWidth = 0x140;
+    sHeight = 0xF0;
+    if (sBackground != 0) {
+        sPosX = 0;
+    } else {
+        sPosX = 0x88;
+    }
+    sVolume = -1;
+    sScaleX = 1.0f;
+    sScaleY = 1.0f;
+    sKind = MOVIE_KIND_CREDITS;
+    sPosY = 0;
+    sDeflicker = 1;
 }
 
 void movie_test_main(void) {
@@ -710,19 +734,7 @@ void movie_test_main(void) {
             strcpy(movie_script_commands[5], "CAP05_0900");
             strcpy(movie_script_commands[6], "CAP06_0900");
             strcpy(movie_script_commands[7], "end");
-            sWidth = 0x140;
-            sHeight = 0xF0;
-            if (sBackground != 0) {
-                sPosX = 0;
-            } else {
-                sPosX = 0x88;
-            }
-            sVolume = -1;
-            sScaleX = 1.0f;
-            sScaleY = 1.0f;
-            sKind = MOVIE_KIND_CREDITS;
-            sPosY = 0;
-            sDeflicker = 1;
+            movie_test_show_credits();
             break;
         case 40: case 41: case 42: case 43: case 44: case 45: case 46: case 47:
         case 48: case 49: case 50: case 51: case 52: case 53: case 54: case 55:
@@ -751,19 +763,7 @@ void movie_test_main(void) {
             strcpy(movie_script_commands[18], "BGMOU_0200_0500");
             strcpy(movie_script_commands[19], "WAIT_0600");
             strcpy(movie_script_commands[20], "end");
-            sWidth = 0x140;
-            sHeight = 0xF0;
-            if (sBackground != 0) {
-                sPosX = 0;
-            } else {
-                sPosX = 0x88;
-            }
-            sVolume = -1;
-            sScaleX = 1.0f;
-            sScaleY = 1.0f;
-            sKind = MOVIE_KIND_CREDITS;
-            sPosY = 0;
-            sDeflicker = 1;
+            movie_test_show_credits();
             break;
         }
 #if VERSION == VERSION_PAL
@@ -998,6 +998,23 @@ void movie_mpeg_play_init(void) {
     sMode = MOVIE_READY;
 }
 
+static inline void movie_advance_timer(void) {
+    if (sTimer > 0) {
+        sTimer--;
+    } else {
+        sAdvance = 1;
+    }
+}
+
+static inline void movie_advance_with_fade(void) {
+    if (sTimer == 60) {
+        sFadeMode = MOVIE_FADE_OUT;
+        sFade = 1.0f;
+        sFadeStep = 0.016666668f;
+    }
+    movie_advance_timer();
+}
+
 void movie_mpeg_play_main(void *context) {
     u16 maxDuration;
     MovieCommand *command;
@@ -1047,12 +1064,7 @@ void movie_mpeg_play_main(void *context) {
                 sScaleX = 1.0f;
                 sScaleY = 1.0f;
             } else {
-                sWidth = movie_display.width;
-                sHeight = movie_display.height;
-                sPosX = movie_display.x;
-                sPosY = movie_display.y;
-                sScaleX = movie_display.scale_x;
-                sScaleY = movie_display.scale_y;
+                movie_read_display();
             }
             break;
         case MOVIE_CMD_WAIT:
@@ -1129,35 +1141,13 @@ void movie_mpeg_play_main(void *context) {
         }
         break;
     case MOVIE_CMD_WAIT:
-        if (sTimer > 0) {
-            sTimer--;
-        } else {
-            sAdvance = 1;
-        }
+        movie_advance_timer();
         break;
     case MOVIE_CMD_BMP:
-        if (sTimer == 60) {
-            sFadeMode = MOVIE_FADE_OUT;
-            sFade = 1.0f;
-            sFadeStep = 0.016666668f;
-        }
-        if (sTimer > 0) {
-            sTimer--;
-        } else {
-            sAdvance = 1;
-        }
+        movie_advance_with_fade();
         break;
     case MOVIE_CMD_CAPTURE:
-        if (sTimer == 60) {
-            sFadeMode = MOVIE_FADE_OUT;
-            sFade = 1.0f;
-            sFadeStep = 0.016666668f;
-        }
-        if (sTimer > 0) {
-            sTimer--;
-        } else {
-            sAdvance = 1;
-        }
+        movie_advance_with_fade();
         break;
     case MOVIE_CMD_PLAY:
         movie_mwPlyGetCurFrm_func(sPlayer, &sFrame);
@@ -1587,15 +1577,7 @@ void movie_mpeg_play_exit(void) {
         alloc_free_to_heap(__OSCurrHeap, sCapture, "movie.c", VERSION_SELECT(1960, 2016, 1926));
         sCapture = 0;
     }
-    StaffRollStop();
-    event_set_manager(sStaffRollMainEventManager);
-    event_exit();
-    event_set_manager(sStaffRollDispEventManager);
-    event_exit();
-    event_set_manager(sPlayMainEventManager);
-    event_exit();
-    event_set_manager(sPlayDispEventManager);
-    event_exit();
+    movie_exit_event_managers();
     av_system_set_deflicker(1);
     sMode = MOVIE_STOPPED;
 }

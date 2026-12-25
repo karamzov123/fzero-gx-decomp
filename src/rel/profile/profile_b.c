@@ -136,6 +136,16 @@ static inline char *profile_caption(char **row, s32 language) {
     return row[language];
 }
 
+static inline void profile_begin_title_text(void) {
+    font_reset();
+    font_set_type(FONT_ASC_18x18);
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_vertex_callback(sprite_skew_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_set_scale(1.4444444f, 1.4444444f);
+    font_enable_uppercase();
+}
+
 void profile_draw_title_bar(s16 car) {
     s16 shift = 0;
     s16 extra = 0;
@@ -173,13 +183,7 @@ void profile_draw_title_bar(s16 car) {
     packet.scale_x *= 20.0f;
     SprToBuf(&packet);
 
-    font_reset();
-    font_set_type(FONT_ASC_18x18);
-    font_enable_flags(FONT_PROPORTIONAL);
-    font_set_vertex_callback(sprite_skew_callback);
-    font_set_vertex_callback_param(5.0f);
-    font_set_scale(1.4444444f, 1.4444444f);
-    font_enable_uppercase();
+    profile_begin_title_text();
     font_set_alpha(1.0f);
     font_set_pos(24 - shift, 46.0f);
 #if VERSION != VERSION_JPN
@@ -256,6 +260,16 @@ void profile_draw_title_bar(s16 car) {
     font_print("\201\364");
 }
 
+static inline void profile_begin_small_text(void) {
+    font_reset();
+    font_set_type(FONT_ASC_18x18);
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_vertex_callback(sprite_skew_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_set_scale(0.7777778f, 0.7777778f);
+    font_enable_uppercase();
+}
+
 void profile_draw_selection_footer(s16 car) {
     FontDrawPacket packet;
     f32 alpha;
@@ -292,13 +306,7 @@ void profile_draw_selection_footer(s16 car) {
     packet.alpha = 0.6f;
     sprite_draw_nine_slice_margins(&packet, 504.0f, height, 5.0f, 5.0f, 24.0f, 8.0f);
 
-    font_reset();
-    font_set_type(FONT_ASC_18x18);
-    font_enable_flags(FONT_PROPORTIONAL);
-    font_set_vertex_callback(sprite_skew_callback);
-    font_set_vertex_callback_param(5.0f);
-    font_set_scale(0.7777778f, 0.7777778f);
-    font_enable_uppercase();
+    profile_begin_small_text();
 #if VERSION == VERSION_PAL
     font_disable_uppercase();
 #endif
@@ -319,13 +327,7 @@ void profile_draw_selection_footer(s16 car) {
     font_printf(profile_texts[1][profile_state.language]);
 #endif
 
-    font_reset();
-    font_set_type(FONT_ASC_18x18);
-    font_enable_flags(FONT_PROPORTIONAL);
-    font_set_vertex_callback(sprite_skew_callback);
-    font_set_vertex_callback_param(5.0f);
-    font_set_scale(1.4444444f, 1.4444444f);
-    font_enable_uppercase();
+    profile_begin_title_text();
     font_set_alpha(alpha);
     font_set_pos(79.0f, 365.0f);
     font_printf("%02d", (car == CAR_DARKS) ? 0 : ((car > 30) ? car : car + 1));
@@ -375,13 +377,7 @@ void profile_draw_machine_emblem_panel(s16 car, s16 x, s16 y) {
     packet.alpha = 0.6f;
     sprite_draw_nine_slice_margins(&packet, 248.0f, height, 5.0f, 5.0f, 24.0f, 8.0f);
 
-    font_reset();
-    font_set_type(FONT_ASC_18x18);
-    font_enable_flags(FONT_PROPORTIONAL);
-    font_set_vertex_callback(sprite_skew_callback);
-    font_set_vertex_callback_param(5.0f);
-    font_set_scale(0.7777778f, 0.7777778f);
-    font_enable_uppercase();
+    profile_begin_small_text();
     font_set_alpha(1.0f);
     font_set_pos(x + 10, y + 5);
     {
@@ -475,13 +471,7 @@ void profile_draw_pilot_bio_panel(s16 car) {
     packet.z = 1.0f;
     packet.alpha = 0.6f;
     sprite_draw_nine_slice_margins(&packet, 248.0f, height, 5.0f, 5.0f, 24.0f, 8.0f);
-    font_reset();
-    font_set_type(FONT_ASC_18x18);
-    font_enable_flags(FONT_PROPORTIONAL);
-    font_set_vertex_callback(sprite_skew_callback);
-    font_set_vertex_callback_param(5.0f);
-    font_set_scale(0.7777778f, 0.7777778f);
-    font_enable_uppercase();
+    profile_begin_small_text();
     font_set_alpha(1.0f);
     font_set_pos(34 - shift, 107.0f);
     {
@@ -1171,6 +1161,17 @@ void ProfileMenuDisp(void *context) {
     profile_draw_selection_footer(profile_state.car);
 }
 
+static inline void profile_draw_view_machine(struct ProfileState *state) {
+    Car *model;
+
+    mathutil_mtxA_scale_uniform(2.0f);
+    mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
+    mathutil_mtxA_from_mtxB_mult_right(av_system_mathutil_data->scratchMtx);
+    gxutil_load_pos_nrm_mtxA();
+    model = &profile_machines[state->car];
+    car_draw(model, 0, model, 0, profile_state.color & 0xFF, 1.0f);
+}
+
 s32 profile_turntable_machine_view_callback(void *context) {
     struct ProfileState *state = context;
     Car *model;
@@ -1181,12 +1182,7 @@ s32 profile_turntable_machine_view_callback(void *context) {
     mathutil_mtxA_from_identity();
     mathutil_mtxA_rotate_x((s32)(ANGLE_PER_DEGREE * state->rot_x));
     mathutil_mtxA_rotate_y((s32)(ANGLE_PER_DEGREE * (game_frame_count % 360)));
-    mathutil_mtxA_scale_uniform(2.0f);
-    mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
-    mathutil_mtxA_from_mtxB_mult_right(av_system_mathutil_data->scratchMtx);
-    gxutil_load_pos_nrm_mtxA();
-    model = &profile_machines[state->car];
-    car_draw(model, 0, model, 0, profile_state.color & 0xFF, 1.0f);
+    profile_draw_view_machine(state);
     return 0;
 }
 
@@ -1421,12 +1417,7 @@ s32 profile_machine_preview_view_callback(void *context) {
     mathutil_mtxA_rotate_x((s32)(ANGLE_PER_DEGREE * state->rot_x));
     mathutil_mtxA_rotate_y((s32)(ANGLE_PER_DEGREE * state->rot_y));
     mathutil_mtxA_translate(&offset);
-    mathutil_mtxA_scale_uniform(2.0f);
-    mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
-    mathutil_mtxA_from_mtxB_mult_right(av_system_mathutil_data->scratchMtx);
-    gxutil_load_pos_nrm_mtxA();
-    model = &profile_machines[state->car];
-    car_draw(model, 0, model, 0, profile_state.color & 0xFF, 1.0f);
+    profile_draw_view_machine(state);
     return 0;
 }
 

@@ -711,6 +711,15 @@ static inline f32 operation_calc_slide(s32 *x) {
     return slide;
 }
 
+static inline void operation_set_caption_size(void) {
+    font_set_z(0.09f);
+    if (main_language == LANGUAGE_JAPANESE) {
+        font_set_scale(1.0f, 1.0f);
+    } else {
+        font_set_scale(0.8333333f, 0.8333333f);
+    }
+}
+
 /* Starts the outlined caption of a page; Japanese text is drawn at full size. */
 static inline void operation_begin_caption(s32 x, f32 y, f32 alpha) {
     font_reset();
@@ -718,12 +727,7 @@ static inline void operation_begin_caption(s32 x, f32 y, f32 alpha) {
     font_set_space_scale(0.5f);
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos(x, y);
-    font_set_z(0.09f);
-    if (main_language == LANGUAGE_JAPANESE) {
-        font_set_scale(1.0f, 1.0f);
-    } else {
-        font_set_scale(0.8333333f, 0.8333333f);
-    }
+    operation_set_caption_size();
     font_set_alpha(alpha);
     font_begin_text_bounds();
     font_set_vertex_callback(sprite_outline_callback);
@@ -864,12 +868,7 @@ void operation_show_page_drift_turn(void) {
     font_set_space_scale(0.3f);
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos(x, 150.0f);
-    font_set_z(0.09f);
-    if (main_language == LANGUAGE_JAPANESE) {
-        font_set_scale(1.0f, 1.0f);
-    } else {
-        font_set_scale(0.8333333f, 0.8333333f);
-    }
+    operation_set_caption_size();
     font_set_alpha(t);
     font_begin_text_bounds();
     font_set_vertex_callback(sprite_outline_callback);
@@ -911,12 +910,7 @@ void operation_show_page_booster_energy(void) {
     font_set_space_scale(0.5f);
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos(x, 150.0f);
-    font_set_z(0.09f);
-    if (main_language == LANGUAGE_JAPANESE) {
-        font_set_scale(1.0f, 1.0f);
-    } else {
-        font_set_scale(0.8333333f, 0.8333333f);
-    }
+    operation_set_caption_size();
     font_set_alpha(alpha);
     font_begin_text_bounds();
     font_printf(operation_captions_use_the_booster_as_many_times[main_language]);
@@ -1665,6 +1659,15 @@ void license_card_show_page_original_machine(void) {
     }
 }
 
+static inline void license_card_begin_label(void) {
+    font_reset();
+    font_set_type(FONT_ASC_18x18);
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_vertex_callback((FontVertexCallback)license_card_skew_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_set_space_scale(0.5f);
+}
+
 void license_card_show_page_pilot_points(void) {
     s32 pos;
     f32 t;
@@ -1684,12 +1687,7 @@ void license_card_show_page_pilot_points(void) {
     font_printf(operation_captions_earn_pilot_points[main_language]);
     font_set_vertex_callback(0);
     font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * t}, 20.0f);
-    font_reset();
-    font_set_type(FONT_ASC_18x18);
-    font_enable_flags(FONT_PROPORTIONAL);
-    font_set_vertex_callback((FontVertexCallback)license_card_skew_callback);
-    font_set_vertex_callback_param(5.0f);
-    font_set_space_scale(0.5f);
+    license_card_begin_label();
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
     font_set_pos(pos, 345.0f);
     font_set_z(0.09f);
@@ -1850,6 +1848,16 @@ static inline void license_card_update_cabinet(LicenseCardModel *cabinet) {
     }
 }
 
+static inline void license_card_begin_text(s32 x) {
+    font_reset();
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_space_scale(0.5f);
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
+    font_set_pos(x, 345.0f);
+    font_set_z(0.09f);
+    font_set_scale(0.8333333f, 0.8333333f);
+}
+
 void license_card_show_page_ax_exchange(void) {
     s32 x;
     f32 ratio;
@@ -1864,13 +1872,7 @@ void license_card_show_page_ax_exchange(void) {
     ratio = operation_calc_slide(&x);
     fade = (1.0f - ratio) * (1.0f - ratio);
 
-    font_reset();
-    font_enable_flags(FONT_PROPORTIONAL);
-    font_set_space_scale(0.5f);
-    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
-    font_set_pos(x, 345.0f);
-    font_set_z(0.09f);
-    font_set_scale(0.8333333f, 0.8333333f);
+    license_card_begin_text(x);
     font_set_alpha(fade);
     font_set_vertex_callback(sprite_outline_callback);
     font_set_vertex_callback_param(5.0f);
@@ -1922,13 +1924,7 @@ void license_card_show_page_machine_data(void) {
     t = operation_calc_slide(&x);
     t = 1.0f - t;
     opacity = t * t;
-    font_reset();
-    font_enable_flags(FONT_PROPORTIONAL);
-    font_set_space_scale(0.5f);
-    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
-    font_set_pos(x, 345.0f);
-    font_set_z(0.09f);
-    font_set_scale(0.8333333f, 0.8333333f);
+    license_card_begin_text(x);
     font_set_alpha(opacity);
     font_set_vertex_callback(sprite_outline_callback);
     font_set_vertex_callback_param(5.0f);
@@ -1952,7 +1948,7 @@ void license_card_show_page_machine_data(void) {
     font_printf(operation_captions_keep_card_slot_clear[main_language]);
 }
 
-void license_card_fade_to_internet_ranking(void) {
+static inline void license_card_clear_models(void) {
     if (operation_page_frames_left == operation_page_duration_frames / 2) {
         mem_util_set(&license_card_card, 0, sizeof(LicenseCardModel));
         mem_util_set(&license_card_memcard_model, 0, sizeof(LicenseCardModel));
@@ -1960,18 +1956,16 @@ void license_card_fade_to_internet_ranking(void) {
         mem_util_set(&license_card_cabinet_model, 0, sizeof(LicenseCardModel));
         camera_set_type(CAMERA_TYPE_LIVE, 0);
     }
+}
+
+void license_card_fade_to_internet_ranking(void) {
+    license_card_clear_models();
     license_card_car_model.angle = game_frame_count * 512;
     screen_fade_set_alpha(1.0f - (f32)PPC_FABS((f32)(operation_page_duration_frames / 2 - operation_page_frames_left)) / (operation_page_duration_frames / 2));
 }
 
 void license_card_fade_to_memcard(void) {
-    if (operation_page_frames_left == operation_page_duration_frames / 2) {
-        mem_util_set(&license_card_card, 0, sizeof(LicenseCardModel));
-        mem_util_set(&license_card_memcard_model, 0, sizeof(LicenseCardModel));
-        mem_util_set(&license_card_car_model, 0, sizeof(LicenseCardModel));
-        mem_util_set(&license_card_cabinet_model, 0, sizeof(LicenseCardModel));
-        camera_set_type(CAMERA_TYPE_LIVE, 0);
-    }
+    license_card_clear_models();
     screen_fade_set_alpha(1.0f - (f32)PPC_FABS((f32)(operation_page_frames_left - operation_page_duration_frames / 2)) / (operation_page_duration_frames / 2));
 }
 
@@ -2000,12 +1994,7 @@ void license_card_update_pages(void) {
     pkt.scale_y = 6.5f;
     pkt.scale_x = 81.25f;
     SprToBuf(&pkt);
-    font_reset();
-    font_set_type(FONT_ASC_18x18);
-    font_enable_flags(FONT_PROPORTIONAL);
-    font_set_vertex_callback((FontVertexCallback)license_card_skew_callback);
-    font_set_vertex_callback_param(5.0f);
-    font_set_space_scale(0.5f);
+    license_card_begin_label();
     font_set_align(TEXT_CENTER);
     font_set_pos(320.0f, 26.0f);
     font_set_z(0.09f);

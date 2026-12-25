@@ -226,6 +226,16 @@ void colchg_selmate_init(void) {
     colchg_saved_color[0] = entries[colchg_select->material_index].color;
 }
 
+static inline s32 colchg_select_material(s32 index, s16 count) {
+    if (index > count - 1) {
+        index = 0;
+    } else if (index < 0) {
+        index = count - 1;
+    }
+    colchg_select->material_index = index;
+    return index;
+}
+
 void colchg_selmate_main(void) {
     ColorEntry *entries;
     s8 change;
@@ -254,20 +264,10 @@ void colchg_selmate_main(void) {
             }
             entries[colchg_select->material_index].color = colchg_saved_color[0];
             index = colchg_select->material_index + change;
-            if (index > count - 1) {
-                index = 0;
-            } else if (index < 0) {
-                index = count - 1;
-            }
-            colchg_select->material_index = index;
+            index = colchg_select_material(index, count);
             if (entries[colchg_select->material_index].id == -1) {
                 index = colchg_select->material_index - change;
-                if (index > count - 1) {
-                    index = 0;
-                } else if (index < 0) {
-                    index = count - 1;
-                }
-                colchg_select->material_index = index;
+                index = colchg_select_material(index, count);
             }
             colchg_select->material_id = entries[colchg_select->material_index].id;
             colchg_saved_color[0] = entries[colchg_select->material_index].color;

@@ -254,6 +254,18 @@ void car_map_init_sel(s16 *ids, s16 id_count, CarMapCell *table, s16 rows, s16 c
     }
 }
 
+static inline void car_map_set_cell(CarMapCell *table, s16 row, s16 cols, s16 col, s16 *ids, s16 n, s32 found) {
+    table[row * cols + col].id = ids[n];
+    table[row * cols + col].flags = 0;
+    if (found == 1) {
+        table[row * cols + col].flags |= CELL_UNAVAILABLE;
+    } else if ((car_get_kind_flags(table[row * cols + col].id) & CAR_KIND_AX) != 0) {
+        table[row * cols + col].flags |= CELL_LOCKED;
+    } else {
+        table[row * cols + col].flags |= CELL_UNAVAILABLE;
+    }
+}
+
 void car_map_init_fzcar_sel(s16 *ids, s16 id_count, CarMapCell *table, s16 rows, s16 cols) {
     s16 i;
     s16 k;
@@ -281,15 +293,7 @@ void car_map_init_fzcar_sel(s16 *ids, s16 id_count, CarMapCell *table, s16 rows,
         }
         row = n / cols;
         col = n % cols;
-        table[row * cols + col].id = ids[n];
-        table[row * cols + col].flags = 0;
-        if (found == 1) {
-            table[row * cols + col].flags |= CELL_UNAVAILABLE;
-        } else if ((car_get_kind_flags(table[row * cols + col].id) & CAR_KIND_AX) != 0) {
-            table[row * cols + col].flags |= CELL_LOCKED;
-        } else {
-            table[row * cols + col].flags |= CELL_UNAVAILABLE;
-        }
+        car_map_set_cell(table, row, cols, col, ids, n, found);
         if (game_progress_is_car_owned(table[row * cols + col].id) != 0) {
             table[row * cols + col].flags &= ~(CELL_LOCKED | CELL_UNAVAILABLE);
         }
@@ -323,15 +327,7 @@ void car_map_init_car_shop(s16 *ids, s16 id_count, CarMapCell *table, s16 rows, 
         }
         row = n / cols;
         col = n % cols;
-        table[row * cols + col].id = ids[n];
-        table[row * cols + col].flags = 0;
-        if (found == 1) {
-            table[row * cols + col].flags |= CELL_UNAVAILABLE;
-        } else if ((car_get_kind_flags(table[row * cols + col].id) & CAR_KIND_AX) != 0) {
-            table[row * cols + col].flags |= CELL_LOCKED;
-        } else {
-            table[row * cols + col].flags |= CELL_UNAVAILABLE;
-        }
+        car_map_set_cell(table, row, cols, col, ids, n, found);
         if (game_progress_is_car_owned_or_in_shop(table[row * cols + col].id) != 0) {
             table[row * cols + col].flags &= ~(CELL_LOCKED | CELL_UNAVAILABLE);
         }

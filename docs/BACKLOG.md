@@ -222,3 +222,15 @@ No item below is open work: each is a measured limit of the evidence. How the cl
 - `uv run tools/fzgx.py asm SYMBOL`: retail disassembly from the active split.
 - `uv run tools/donors_fetch.py SDK`: a donor decomp at the revision our imports cite
   (`state/sdkimports/donors.json`).
+
+## Names and repeated code (reviewed over every function, 2026-12-25)
+
+- Every parameter and local of all 9,005 functions was listed with its type and its number of uses. In game code, 571 of the names
+  that said nothing (`obj`, `entry`, `p`, `data`) were replaced by the name of their type where that name was free. Short
+  names stay for loop counters, coordinates, small arithmetic, and pairs of one type (`a` and `b`).
+- Every run of six or more equal lines within a game file was tried as an inline function. 174 inline functions replaced their
+  copies with identical objects in three regions. The other runs stay repeated: the object differs, the text needs a
+  `return`, `case` or more than eight arguments, or it does not compile as a function. Retail's compiler placed those copies
+  separately, so they stand for repeated source or for macros that left no trace.
+- Copies in different modules stay apart: each module is a separate executable with its own copy (`name_entry.c` in option,
+  sel and title).

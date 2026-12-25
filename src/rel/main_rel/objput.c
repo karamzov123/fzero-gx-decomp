@@ -374,6 +374,14 @@ void objput_draw_model_with_func(ObjPutCallback callback, AvModel *model, void *
     }
 }
 
+static inline void objput_apply_tex_mtx(s32 j, ObjPutNode *node) {
+    if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, j) != 0) {
+        av_material_set_tex_mtx(j, &game_scene_work->texMtxs[j]);
+    } else if (node->texMtxs[j] != NULL) {
+        av_material_set_tex_mtx(j, NULL);
+    }
+}
+
 /* Draw function of a node queued by objput_queue_model/objput_queue_model_at_entry. */
 void objput_draw_model_node(ObjPutNode *node) {
     s32 i;
@@ -393,11 +401,7 @@ void objput_draw_model_node(ObjPutNode *node) {
     av_disp_draw_model(node->obj);
     objput_restore_state();
     for (j = 0; j < 4; j++) {
-        if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, j) != 0) {
-            av_material_set_tex_mtx(j, &game_scene_work->texMtxs[j]);
-        } else if (node->texMtxs[j] != NULL) {
-            av_material_set_tex_mtx(j, NULL);
-        }
+        objput_apply_tex_mtx(j, node);
     }
 }
 
@@ -447,11 +451,7 @@ void objput_draw_translucent_node(ObjPutNode *node) {
     av_disp_draw_model_translucent(node->obj);
     objput_restore_state();
     for (j = 0; j < 4; j++) {
-        if (BIT_TEST_MSB(objput_tex_mtx_state.texMtxMask, j) != 0) {
-            av_material_set_tex_mtx(j, &game_scene_work->texMtxs[j]);
-        } else if (node->texMtxs[j] != NULL) {
-            av_material_set_tex_mtx(j, NULL);
-        }
+        objput_apply_tex_mtx(j, node);
     }
 }
 
@@ -563,12 +563,9 @@ AvDrawCallback objput_set_draw_callback(AvDrawCallback callback) {
     return av_disp_set_draw_callback(callback);
 }
 
-/* Applies part of a render state (alpha, z mode and, when drawCallback is 0, the fog). */
-void objput_apply_immediate_state(ObjPutState *state) {
+static inline void objput_apply_fog(ObjPutState *state) {
     GXColor color;
 
-    av_disp_set_alpha(state->alpha);
-    gx_cache_set_z_mode(state->zCompareEnable, state->zCompareFunc, state->zUpdateEnable);
     if (state->drawCallback == 0) {
         if (state->fogEnable != 0) {
             gxutil_set_fog(state->fogType, state->fogStart, state->fogEnd);
@@ -579,6 +576,15 @@ void objput_apply_immediate_state(ObjPutState *state) {
             gxutil_set_fog_enable(0);
         }
     }
+}
+
+/* Applies part of a render state (alpha, z mode and, when drawCallback is 0, the fog). */
+void objput_apply_immediate_state(ObjPutState *state) {
+    GXColor color;
+
+    av_disp_set_alpha(state->alpha);
+    gx_cache_set_z_mode(state->zCompareEnable, state->zCompareFunc, state->zUpdateEnable);
+    objput_apply_fog(state);
 }
 
 /* Applies a whole render state. */
@@ -593,16 +599,7 @@ void objput_apply_state(ObjPutState *state) {
     GXSetDstAlpha(state->dstAlphaEnable, state->dstAlpha);
     av_material_set_callback(state->materialCallback);
     av_disp_set_draw_callback(state->drawCallback);
-    if (state->drawCallback == 0) {
-        if (state->fogEnable != 0) {
-            gxutil_set_fog(state->fogType, state->fogStart, state->fogEnd);
-            color = state->fogColor;
-            gxutil_set_fog_color(color);
-            gxutil_set_fog_enable(1);
-        } else {
-            gxutil_set_fog_enable(0);
-        }
-    }
+    objput_apply_fog(state);
 }
 
 /* Resets the cull radius scale and the alpha to 1. */

@@ -1113,14 +1113,18 @@ void option_menu_init(void) {
     fade_begin(SCREEN_FADE_IN, 15, option_event_manager);
 }
 
+static inline void option_change_submode(void) {
+    if (fade_is_active() == 0) {
+        mode_set_draw_before_exit(1);
+        mode_next_submode = option_next_submode;
+        option_next_submode = 0;
+    }
+}
+
 void option_menu_main(void) {
     if (system_cursor.countdown <= 0) {
         if (option_next_submode != 0) {
-            if (fade_is_active() == 0) {
-                mode_set_draw_before_exit(1);
-                mode_next_submode = option_next_submode;
-                option_next_submode = 0;
-            }
+            option_change_submode();
         } else {
             system_cursor.selected = option_step_selection(system_cursor.selected, 0, VERSION_SELECT(2, 3, 2), -1, 0);
             if ((pad_buttons[0].pressed.buttons >> PAD_B) & 1) {
@@ -1823,6 +1827,17 @@ void option_calib_draw_wheel(void) {
  * 4 "The Controller has been disconnected. Reconnect the Controller in Socket %d ...", 5 "Return to the default
  * settings?". The guide text and flags go to sels_disp_message_bar and sels_disp_button_guide at the end. */
 
+static inline void option_draw_disconnected(u8 count) {
+    char buf[512];
+
+    font_reset();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    OPTION_FONT_SHADOW();
+    sprintf(buf, option_captions_controller_disconnected[main_language], count + 1);
+    option_draw_title(240.0f, 0.8f, buf);
+}
+
 void option_calib_disp(void *context) {
     char *guide;
     u32 flags;
@@ -1913,12 +1928,7 @@ void option_calib_disp(void *context) {
         count = option_calib_port;
         guide = "";
         flags = 0;
-        font_reset();
-        font_set_vertex_callback(sprite_outline_callback);
-        font_set_vertex_callback_param(5.0f);
-        OPTION_FONT_SHADOW();
-        sprintf(buf, option_captions_controller_disconnected[main_language], count + 1);
-        option_draw_title(240.0f, 0.8f, buf);
+        option_draw_disconnected(count);
         break;
     case CALIB_STEP_DEFAULTS:
         flags = OPTION_GUIDE_AB;
@@ -1954,6 +1964,16 @@ void option_calib_init(void) {
     option_calib_stick_y = pad_status[option_calib_port].stickY;
 }
 
+static inline void option_leave_to_ctrl_menu(void) {
+    if (option_needs_save != 0) {
+        option_after_save_submode = SMD_OPTION_CTRL_MENU;
+        option_next_submode = SMD_OPTION_SAVE_WAIT;
+    } else {
+        option_next_submode = SMD_OPTION_CTRL_MENU;
+        fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
+    }
+}
+
 void option_calib_main(void) {
     u32 i;
     s32 v;
@@ -1962,11 +1982,7 @@ void option_calib_main(void) {
     s32 port;
 
     if (option_next_submode != 0) {
-        if (fade_is_active() == 0) {
-            mode_set_draw_before_exit(1);
-            mode_next_submode = option_next_submode;
-            option_next_submode = 0;
-        }
+        option_change_submode();
         return;
     }
     if (option_calib_step != CALIB_STEP_WAIT_PORT && option_calib_step != CALIB_STEP_LEAVE && option_calib_step != CALIB_STEP_DISCONNECTED) {
@@ -2023,13 +2039,7 @@ void option_calib_main(void) {
             mem_util_copy(pad_axis_dead_zones, option_calib_saved_wheel_dead_zones, sizeof(option_calib_saved_wheel_dead_zones));
             break;
         }
-        if (option_needs_save != 0) {
-            option_after_save_submode = SMD_OPTION_CTRL_MENU;
-            option_next_submode = SMD_OPTION_SAVE_WAIT;
-        } else {
-            option_next_submode = SMD_OPTION_CTRL_MENU;
-            fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
-        }
+        option_leave_to_ctrl_menu();
         break;
     case CALIB_STEP_ADJUST:
         port = option_calib_port;
@@ -3761,12 +3771,7 @@ void option_pcust_disp(void *context) {
         count = option_pcust_port;
         str = "";
         flags = 0;
-        font_reset();
-        font_set_vertex_callback(sprite_outline_callback);
-        font_set_vertex_callback_param(5.0f);
-        OPTION_FONT_SHADOW();
-        sprintf(buf, option_captions_controller_disconnected[main_language], count + 1);
-        option_draw_title(240.0f, 0.8f, buf);
+        option_draw_disconnected(count);
         break;
     }
     sels_disp_message_bar(str);
@@ -3840,6 +3845,16 @@ static inline void opt_cfg_set_bit(PadConfig *cfg, s32 type, u8 item, u32 bit) {
     }
 }
 
+static inline void option_pcust_move_confirm(void) {
+    if ((PAD_BIT(pad_buttons[option_pcust_port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[option_pcust_port].repeat.analog, PAD_STICK_LEFT)) && option_pcust_confirm_cursor == 1) {
+        option_pcust_confirm_cursor = 0;
+        sound_se_play(SE_MENU_MOVE);
+    } else if ((PAD_BIT(pad_buttons[option_pcust_port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[option_pcust_port].repeat.analog, PAD_STICK_RIGHT)) && option_pcust_confirm_cursor == 0) {
+        option_pcust_confirm_cursor = 1;
+        sound_se_play(SE_MENU_MOVE);
+    }
+}
+
 void option_pcust_main(void) {
     u32 i;
     u8 port;
@@ -3850,11 +3865,7 @@ void option_pcust_main(void) {
     u32 idx;
 
     if (option_next_submode != 0) {
-        if (fade_is_active() == 0) {
-            mode_set_draw_before_exit(1);
-            mode_next_submode = option_next_submode;
-            option_next_submode = 0;
-        }
+        option_change_submode();
         return;
     }
     if (option_pcust_next_state != 0xFF) {
@@ -3910,13 +3921,7 @@ void option_pcust_main(void) {
             memcpy(pad_wheel_steering_settings, option_pcust_saved_wheel_settings, sizeof(pad_wheel_steering_settings));
             break;
         }
-        if (option_needs_save != 0) {
-            option_after_save_submode = SMD_OPTION_CTRL_MENU;
-            option_next_submode = SMD_OPTION_SAVE_WAIT;
-        } else {
-            option_next_submode = SMD_OPTION_CTRL_MENU;
-            fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
-        }
+        option_leave_to_ctrl_menu();
         break;
     case PCUST_LIST:
         if (pad_si_types[option_pcust_port] & (SI_ERROR_NO_RESPONSE | SI_ERROR_UNKNOWN)) {
@@ -4022,13 +4027,7 @@ void option_pcust_main(void) {
             option_pcust_next_state = PCUST_NO_PAD;
             return;
         }
-        if ((PAD_BIT(pad_buttons[option_pcust_port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[option_pcust_port].repeat.analog, PAD_STICK_LEFT)) && option_pcust_confirm_cursor == 1) {
-            option_pcust_confirm_cursor = 0;
-            sound_se_play(SE_MENU_MOVE);
-        } else if ((PAD_BIT(pad_buttons[option_pcust_port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[option_pcust_port].repeat.analog, PAD_STICK_RIGHT)) && option_pcust_confirm_cursor == 0) {
-            option_pcust_confirm_cursor = 1;
-            sound_se_play(SE_MENU_MOVE);
-        }
+        option_pcust_move_confirm();
         if (PAD_BIT(pad_buttons[option_pcust_port].pressed.buttons, PAD_B)) {
             sound_se_play(SE_MENU_CANCEL);
             option_pcust_next_state = PCUST_LIST;
@@ -4045,13 +4044,7 @@ void option_pcust_main(void) {
             option_pcust_next_state = PCUST_NO_PAD;
             return;
         }
-        if ((PAD_BIT(pad_buttons[option_pcust_port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[option_pcust_port].repeat.analog, PAD_STICK_LEFT)) && option_pcust_confirm_cursor == 1) {
-            option_pcust_confirm_cursor = 0;
-            sound_se_play(SE_MENU_MOVE);
-        } else if ((PAD_BIT(pad_buttons[option_pcust_port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[option_pcust_port].repeat.analog, PAD_STICK_RIGHT)) && option_pcust_confirm_cursor == 0) {
-            option_pcust_confirm_cursor = 1;
-            sound_se_play(SE_MENU_MOVE);
-        }
+        option_pcust_move_confirm();
         if (PAD_BIT(pad_buttons[option_pcust_port].pressed.buttons, PAD_B)) {
             sound_se_play(SE_MENU_CANCEL);
             option_pcust_next_state = PCUST_LIST;
@@ -4156,11 +4149,7 @@ void option_ctrl_menu_init(void) {
 
 void option_ctrl_menu_main(void) {
     if (option_next_submode != 0) {
-        if (fade_is_active() == 0) {
-            mode_set_draw_before_exit(1);
-            mode_next_submode = option_next_submode;
-            option_next_submode = 0;
-        }
+        option_change_submode();
         return;
     }
     option_ctrl_menu_cursor = option_step_selection(option_ctrl_menu_cursor, 0, 2, -1, 0);
@@ -4222,11 +4211,7 @@ void option_card_menu_init(void) {
 void option_card_menu_main(void) {
 
     if (option_next_submode != 0) {
-        if (fade_is_active() == 0) {
-            mode_set_draw_before_exit(1);
-            mode_next_submode = option_next_submode;
-            option_next_submode = 0;
-        }
+        option_change_submode();
     } else {
         option_card_menu_cursor = option_step_selection(option_card_menu_cursor, 0, 1, -1, 0);
         if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
@@ -4335,11 +4320,7 @@ void option_wide_init(void) {
 
 void option_wide_main(void) {
     if (option_next_submode != 0) {
-        if (fade_is_active() == 0) {
-            mode_set_draw_before_exit(1);
-            mode_next_submode = option_next_submode;
-            option_next_submode = 0;
-        }
+        option_change_submode();
     } else if (option_wide_confirms != 0) {
         option_wide_confirm_cursor = option_step_selection(option_wide_confirm_cursor, 0, 1, -1, 1);
         if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
@@ -4591,11 +4572,7 @@ void option_card_gdata_main(void) {
         return;
     }
     if (option_next_submode != 0) {
-        if (fade_is_active() == 0) {
-            mode_set_draw_before_exit(1);
-            mode_next_submode = option_next_submode;
-            option_next_submode = 0;
-        }
+        option_change_submode();
         return;
     }
     switch (option_card_gdata_step) {
@@ -4834,11 +4811,7 @@ void option_save_wait_main(void) {
         return;
     }
     if (option_next_submode != 0) {
-        if (fade_is_active() == 0) {
-            mode_set_draw_before_exit(1);
-            mode_next_submode = option_next_submode;
-            option_next_submode = 0;
-        }
+        option_change_submode();
         return;
     }
     if (option_save_wait_asks_name != 0) {
@@ -5161,11 +5134,7 @@ void option_language_init(void) {
 /* Picks one of the five PAL languages. Leaving with a changed language asks whether to save it. */
 void option_language_main(void) {
     if (option_next_submode != 0) {
-        if (fade_is_active() == 0) {
-            mode_set_draw_before_exit(1);
-            mode_next_submode = option_next_submode;
-            option_next_submode = 0;
-        }
+        option_change_submode();
     } else if (option_language_confirm != 0) {
         option_language_confirm_index = option_step_selection(option_language_confirm_index, 0, 1, -1, 1);
         if ((pad_buttons[0].pressed.buttons >> PAD_B) & 1) {

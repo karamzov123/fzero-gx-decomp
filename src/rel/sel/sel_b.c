@@ -1380,6 +1380,41 @@ static void sel_disp_debug_course_select(RaceSelect *select) {
     }
 }
 
+static inline void sel_disp_ac_course_screen(s32 ready) {
+    sel_disp_ac_course_menu(&race_select, ready);
+    sel_disp_course_title();
+    if (race_select.screen_states->opponent_waiting != 0) {
+        sel_disp_opponent_wait_message();
+        sels_disp_message_bar(sels_wait_messages[main_language]);
+    } else if (race_select.mode == SELECT_MODE_AX_TIME_ATTACK) {
+        sels_disp_message_bar(sel_get_message(7, (s16)main_language));
+    } else {
+        sels_disp_message_bar(sel_get_message(6, (s16)main_language));
+    }
+    sels_disp_ac_card_icons();
+}
+
+static inline void sel_begin_course_name_text(void) {
+    font_reset();
+    font_set_type(FONT_ASC_SEL_24x24);
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(0.0f);
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_align(TEXT_CENTER);
+    font_set_scale(0.9166667f, 0.9166667f);
+    font_set_spacing(2.0f, 0.0f);
+}
+
+static inline void sel_begin_course_note_text(void) {
+    font_reset();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(0.0f);
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_align(TEXT_CENTER);
+    font_set_spacing(2.0f, 0.0f);
+    font_set_scale(0.6666667f, 0.6666667f);
+}
+
 void SelCourseDisp(void *context) {
     s16 mode;
     u8 font_index;
@@ -1408,25 +1443,12 @@ void SelCourseDisp(void *context) {
             }
             draw.z = 0.01f;
             SprToBuf(&draw);
-            font_reset();
-            font_set_type(FONT_ASC_SEL_24x24);
-            font_set_vertex_callback(sprite_outline_callback);
-            font_set_vertex_callback_param(0.0f);
-            font_enable_flags(FONT_PROPORTIONAL);
-            font_set_align(TEXT_CENTER);
-            font_set_scale(0.9166667f, 0.9166667f);
-            font_set_spacing(2.0f, 0.0f);
+            sel_begin_course_name_text();
             font_set_pos(320.0f, 240.0f);
             font_set_z(0.0001f);
             state2 = &race_select;
             font_print(background_venue_names[background_index_by_course[state2->course]]);
-            font_reset();
-            font_set_vertex_callback(sprite_outline_callback);
-            font_set_vertex_callback_param(0.0f);
-            font_enable_flags(FONT_PROPORTIONAL);
-            font_set_align(TEXT_CENTER);
-            font_set_spacing(2.0f, 0.0f);
-            font_set_scale(0.6666667f, 0.6666667f);
+            sel_begin_course_note_text();
             font_set_pos(320.0f, 278.0f);
             font_set_z(0.0001f);
             font_print(background_course_names_by_language[state2->course][main_language]);
@@ -1450,34 +1472,14 @@ void SelCourseDisp(void *context) {
                 sels_disp_message_bar(sel_get_message(5, (s16)main_language));
                 break;
             case 1:
-                sel_disp_ac_course_menu(&race_select, ready);
-                sel_disp_course_title();
-                if (race_select.screen_states->opponent_waiting != 0) {
-                    sel_disp_opponent_wait_message();
-                    sels_disp_message_bar(sels_wait_messages[main_language]);
-                } else if (race_select.mode == SELECT_MODE_AX_TIME_ATTACK) {
-                    sels_disp_message_bar(sel_get_message(7, (s16)main_language));
-                } else {
-                    sels_disp_message_bar(sel_get_message(6, (s16)main_language));
-                }
-                sels_disp_ac_card_icons();
+                sel_disp_ac_course_screen(ready);
                 break;
             }
         } else {
             sels_disp_time_left();
             if (race_select.mode == SELECT_MODE_AX_TIME_ATTACK) sels_disp_ac_button_guide(0x48800000, 0);
             else sels_disp_ac_button_guide(0x40800000, 0);
-            sel_disp_ac_course_menu(&race_select, ready);
-            sel_disp_course_title();
-            if (race_select.screen_states->opponent_waiting != 0) {
-                sel_disp_opponent_wait_message();
-                sels_disp_message_bar(sels_wait_messages[main_language]);
-            } else if (race_select.mode == SELECT_MODE_AX_TIME_ATTACK) {
-                sels_disp_message_bar(sel_get_message(7, (s16)main_language));
-            } else {
-                sels_disp_message_bar(sel_get_message(6, (s16)main_language));
-            }
-            sels_disp_ac_card_icons();
+            sel_disp_ac_course_screen(ready);
         }
     } else {
         switch (mode) {
@@ -3165,6 +3167,16 @@ static inline s32 sel_clamp_cup(s16 cup) {
     return MIN(5, cup);
 }
 
+static inline void sel_begin_title_text(void) {
+    font_reset();
+    font_set_type(FONT_ASC_SEL_24x24);
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(0.0f);
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_space_scale(0.5f);
+    font_set_spacing(2.0f, 0.0f);
+}
+
 void sel_disp_cup_menu(RaceSelect *state) {
     s32 cup_index;
     s16 mode_names[12] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
@@ -3245,13 +3257,7 @@ void sel_disp_cup_menu(RaceSelect *state) {
             name = NAME(mode_names[mode_index], lang);
         }
 
-        font_reset();
-        font_set_type(FONT_ASC_SEL_24x24);
-        font_set_vertex_callback(sprite_outline_callback);
-        font_set_vertex_callback_param(0.0f);
-        font_enable_flags(FONT_PROPORTIONAL);
-        font_set_space_scale(0.5f);
-        font_set_spacing(2.0f, 0.0f);
+        sel_begin_title_text();
         font_set_scale(0.6666667f, 0.6666667f);
         font_set_pos(320.0f, 120.0f);
         font_enable_uppercase();
@@ -3268,13 +3274,7 @@ void sel_disp_cup_menu(RaceSelect *state) {
         font_print("]");
 
         sprintf(buf, "%s", NAME(cup_names[cup_index], lang));
-        font_reset();
-        font_set_type(FONT_ASC_SEL_24x24);
-        font_set_vertex_callback(sprite_outline_callback);
-        font_set_vertex_callback_param(0.0f);
-        font_enable_flags(FONT_PROPORTIONAL);
-        font_set_space_scale(0.5f);
-        font_set_spacing(2.0f, 0.0f);
+        sel_begin_title_text();
         font_set_scale(1.0f, 1.0f);
         font_set_pos(320.0f, 349.0f);
         font_enable_uppercase();
@@ -3563,6 +3563,14 @@ static inline GXColor fade_color(GXColor c, f32 a) {
     return c;
 }
 
+static inline void sel_begin_course_data_text(void) {
+    font_reset();
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_align(TEXT_RIGHT);
+    font_set_type(FONT_SELAC_DATA_NUM);
+    font_set_buffered(0);
+}
+
 void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
     static const GXColor titleColor = {0xC8, 0xC8, 0xC8, 0x00};
     static const GXColor bannerColor = {0x00, 0x00, 0x00, 0x00};
@@ -3642,25 +3650,12 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
     pkt.flags |= SPRITE_DRAW_NOW;
     sprite_draw_nine_slice(&pkt, 304.0f, bitmap_get_image_height(BMP_SELAF_WAKU_COURSE_BAR), 24.0f, 0.0f);
 
-    font_reset();
-    font_set_type(FONT_ASC_SEL_24x24);
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(0.0f);
-    font_enable_flags(FONT_PROPORTIONAL);
-    font_set_align(TEXT_CENTER);
-    font_set_scale(0.9166667f, 0.9166667f);
-    font_set_spacing(2.0f, 0.0f);
+    sel_begin_course_name_text();
     font_set_pos(panel_x + 152, 86.0f);
     font_set_buffered(0);
     font_print(background_venue_names[background_index_by_course[sel_ac_course_id]]);
 
-    font_reset();
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(0.0f);
-    font_enable_flags(FONT_PROPORTIONAL);
-    font_set_align(TEXT_CENTER);
-    font_set_spacing(2.0f, 0.0f);
-    font_set_scale(0.6666667f, 0.6666667f);
+    sel_begin_course_note_text();
     font_set_pos(panel_x + 152, 112.0f);
     font_set_buffered(0);
     font_print(background_course_names_by_language[sel_ac_course_id][main_language]);
@@ -3725,11 +3720,7 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
             pkt.color = limitBoxColor;
             sprite_draw_now(&pkt);
 
-            font_reset();
-            font_enable_flags(FONT_PROPORTIONAL);
-            font_set_align(TEXT_RIGHT);
-            font_set_type(FONT_SELAC_DATA_NUM);
-            font_set_buffered(0);
+            sel_begin_course_data_text();
             font_set_pos(panel_x + 292, 231.0f);
             font_set_color(limitTextColor);
             packed = sel_ax_course_target_times[index_in_cup];
@@ -3746,11 +3737,7 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
     pkt.color = rankBoxColor;
     sprite_draw_now(&pkt);
 
-    font_reset();
-    font_enable_flags(FONT_PROPORTIONAL);
-    font_set_align(TEXT_RIGHT);
-    font_set_type(FONT_SELAC_DATA_NUM);
-    font_set_buffered(0);
+    sel_begin_course_data_text();
     font_set_pos(panel_x + 288, 112.0f);
     font_set_color(rankTextColor);
     font_printf("%d", sel_ax_course_lap_counts[ax_get_course_index(sel_ac_course_id)][0]);
@@ -5673,6 +5660,15 @@ void sel_disp_ac_entry(SelAcPlayer *player) {
     }
 }
 
+static inline void sel_begin_entry_text(s32 left, s32 top) {
+    font_reset();
+    font_set_align(TEXT_CENTER | TEXT_MIDDLE);
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_pos((f32)(left + 0x78), (f32)(top + 0x47));
+    font_set_scale(0.5833333f, 0.5833333f);
+    font_set_space_scale(0.5f);
+}
+
 /* The cursor locals follow F-Zero AX (disc GFZJ8P Rev C, fzD.sel.rel, 0x90027258), the little-optimized build of
  * this function: the two halves share one column (x), one line (y) and one counter, the column is set once per half
  * and the calls subtract from it, and b is reused for the line the two columns start from. The numbers are GX's. */
@@ -5704,20 +5700,10 @@ void sel_disp_challenger_entry(SelAcPlayer *entry) {
     sprite_draw_nine_slice(&packet, 240.0f, 142.0f, 8.0f, 8.0f);
 
     if (entry->has_selected_mode == 0) {
-        font_reset();
-        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
-        font_enable_flags(FONT_PROPORTIONAL);
-        font_set_pos((f32)(left + 0x78), (f32)(top + 0x47));
-        font_set_scale(0.5833333f, 0.5833333f);
-        font_set_space_scale(0.5f);
+        sel_begin_entry_text(left, top);
         font_printf(sel_captions_player_selecting_mode[main_language], entry->player + 1);
     } else if (entry->has_entered == 0) {
-        font_reset();
-        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
-        font_enable_flags(FONT_PROPORTIONAL);
-        font_set_pos((f32)(left + 0x78), (f32)(top + 0x47));
-        font_set_scale(0.5833333f, 0.5833333f);
-        font_set_space_scale(0.5f);
+        sel_begin_entry_text(left, top);
         if (mode_current_submode == SMD_SEL_CHALLENGER_STANDBY) {
             font_printf(sel_captions_player_waiting[main_language], entry->player + 1);
         } else {
@@ -5743,12 +5729,7 @@ void sel_disp_challenger_entry(SelAcPlayer *entry) {
             }
         }
     } else if (entry->has_card == 0) {
-        font_reset();
-        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
-        font_enable_flags(FONT_PROPORTIONAL);
-        font_set_pos((f32)(left + 0x78), (f32)(top + 0x47));
-        font_set_scale(0.5833333f, 0.5833333f);
-        font_set_space_scale(0.5f);
+        sel_begin_entry_text(left, top);
         font_printf(sel_captions_challenger_no_card[main_language], entry->player + 1);
     } else if (entry->can_join == 0) {
         font_reset();
@@ -6282,6 +6263,15 @@ void sel_disp_card_all_dialog(s32 page, u32 slide_timer, s32 is_sliding_out, f32
     }
 }
 
+static inline void sel_begin_dialog_text(f32 a, f32 z) {
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_space_scale(0.5f);
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(1.0f);
+    font_set_alpha(a);
+    font_set_z(z - 5.0f);
+}
+
 void sel_disp_card_all_dialog_panel(const SelDialogPanel *dialog, f32 alpha) {
     f32 z;
     f32 fade;
@@ -6317,24 +6307,14 @@ void sel_disp_card_all_dialog_panel(const SelDialogPanel *dialog, f32 alpha) {
         font_set_align(TEXT_CENTER);
         font_set_scale(0.7083333f, 0.7083333f);
         font_set_color((GXColor){0xFF, 0xF2, 0x00, 0x00});
-        font_enable_flags(FONT_PROPORTIONAL);
-        font_set_space_scale(0.5f);
-        font_set_vertex_callback(sprite_outline_callback);
-        font_set_vertex_callback_param(1.0f);
-        font_set_alpha(a);
-        font_set_z(z - 5.0f);
+        sel_begin_dialog_text(a, z);
         font_print_fit_width(394.0f, dialog->title);
         sel_disp_card_all_panel_icon(dialog->icon, dialog->x + 0xB8, dialog->icon_y, z, a);
         font_reset();
         font_set_pos((f32)(dialog->x + 0xF5), (f32)(dialog->y + 0x30));
         font_set_align(TEXT_LEFT | TEXT_MIDDLE);
         font_set_scale(0.5416667f, 0.5416667f);
-        font_enable_flags(FONT_PROPORTIONAL);
-        font_set_space_scale(0.5f);
-        font_set_vertex_callback(sprite_outline_callback);
-        font_set_vertex_callback_param(1.0f);
-        font_set_alpha(a);
-        font_set_z(z - 5.0f);
+        sel_begin_dialog_text(a, z);
         font_print(dialog->message);
     } else {
         param = sprite_default_packet;
@@ -6351,12 +6331,7 @@ void sel_disp_card_all_dialog_panel(const SelDialogPanel *dialog, f32 alpha) {
         font_set_pos((f32)(dialog->x + 0xF5), (f32)(dialog->y + 0x26));
         font_set_align(TEXT_LEFT | TEXT_MIDDLE);
         font_set_scale(0.5416667f, 0.5416667f);
-        font_enable_flags(FONT_PROPORTIONAL);
-        font_set_space_scale(0.5f);
-        font_set_vertex_callback(sprite_outline_callback);
-        font_set_vertex_callback_param(1.0f);
-        font_set_alpha(a);
-        font_set_z(z - 5.0f);
+        sel_begin_dialog_text(a, z);
         font_print(dialog->message);
     }
 }
@@ -7022,13 +6997,7 @@ void SelStartYourEngineDisp(void *context) {
         sprite_restore_wide_anchor();
     }
     sprintf(text, "[ %s ]", sel_menu_names[cup_rows[cup]][lang]);
-    font_reset();
-    font_set_type(FONT_ASC_SEL_24x24);
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(0.0f);
-    font_enable_flags(FONT_PROPORTIONAL);
-    font_set_space_scale(0.5f);
-    font_set_spacing(2.0f, 0.0f);
+    sel_begin_title_text();
     font_set_scale(1.0833334f, 1.0833334f);
     font_set_pos(320.0f + sel_engine_text_offset[0], 122.0f);
     font_enable_uppercase();
@@ -7050,13 +7019,7 @@ void SelStartYourEngineDisp(void *context) {
         sels_disp_cup_glow(cup, 320, 240, 45, 1.0f);
     }
     sprintf(text, SEL_PAL("[ %s CLASS ]", "[ %s ]"), sel_menu_names[classRows[cls]][lang]);
-    font_reset();
-    font_set_type(FONT_ASC_SEL_24x24);
-    font_set_vertex_callback(sprite_outline_callback);
-    font_set_vertex_callback_param(0.0f);
-    font_enable_flags(FONT_PROPORTIONAL);
-    font_set_space_scale(0.5f);
-    font_set_spacing(2.0f, 0.0f);
+    sel_begin_title_text();
     font_set_scale(0.8333333f, 0.8333333f);
     font_set_pos(320.0f - sel_engine_text_offset[0], 354.0f);
     font_enable_uppercase();

@@ -182,11 +182,9 @@ void bitmap_load_to_arena(s32 index) {
     }
 }
 
-void bitmap_load(s32 index) {
-    BitmapResource *object;
+static inline void bitmap_check_group(s32 index) {
     s32 valid;
 
-    object = &bitmap_records[index];
     if (index > 0xbb) {
         valid = 0;
     } else {
@@ -195,6 +193,14 @@ void bitmap_load(s32 index) {
     if (valid == 0) {
         OSPanic("bitmap.c", BITMAP_LINE(0x1b5), "Error! : ctgr is wrong.\n");
     }
+}
+
+void bitmap_load(s32 index) {
+    BitmapResource *object;
+    s32 valid;
+
+    object = &bitmap_records[index];
+    bitmap_check_group(index);
     if (object->loaded == 0) {
         bitmap_load_common(object, 0, 0, 1);
     }
@@ -215,14 +221,7 @@ void bitmap_load_to_heap(s32 index, s32 heap_id) {
     }
     if (entry->loaded == 0) {
         if (heap_id == 0) {
-            if (index > 0xbb) {
-                valid = 0;
-            } else {
-                valid = index >= 0;
-            }
-            if (valid == 0) {
-                OSPanic("bitmap.c", BITMAP_LINE(0x1b5), "Error! : ctgr is wrong.\n");
-            }
+            bitmap_check_group(index);
             if (entry->loaded == 0) {
                 bitmap_load_common(entry, 0, 0, 1);
             }

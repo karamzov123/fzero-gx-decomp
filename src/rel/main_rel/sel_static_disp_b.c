@@ -2183,6 +2183,17 @@ void result_draw_row_balance(s32 list_kind, const ResultRow *row) {
     }
 }
 
+static inline void result_begin_row_text(const ResultRow *row, s32 y) {
+    font_reset();
+    font_set_type(FONT_RES_NAME_ASC);
+    font_enable_flags(FONT_PROPORTIONAL);
+    font_set_vertex_callback(result_set_right_scissor_skew);
+    font_set_pos((row->detail_slide_x + 0x1C0), y);
+    font_set_z(47.0f);
+    font_set_scale(0.8f, 1.0f);
+    font_set_spacing(-1.0f, 0.0f);
+}
+
 void result_draw_row_value(s32 list_kind, const ResultRow *row) {
     FontDrawPacket packet;
     char buf[0x100];
@@ -2202,24 +2213,10 @@ void result_draw_row_value(s32 list_kind, const ResultRow *row) {
     x = list_kind == RESULT_LIST_VS_TOTAL ? 445 : 455;
     y = row->draw_y + 12;
     if (!is_total_list(list_kind) && row->place == 0xFF) {
-        font_reset();
-        font_set_type(FONT_RES_NAME_ASC);
-        font_enable_flags(FONT_PROPORTIONAL);
-        font_set_vertex_callback(result_set_right_scissor_skew);
-        font_set_pos((row->detail_slide_x + 0x1C0), y);
-        font_set_z(47.0f);
-        font_set_scale(0.8f, 1.0f);
-        font_set_spacing(-1.0f, 0.0f);
+        result_begin_row_text(row, y);
         font_print("RUNNING");
     } else if (!is_total_list(list_kind) && row->place == 0xFE) {
-        font_reset();
-        font_set_type(FONT_RES_NAME_ASC);
-        font_enable_flags(FONT_PROPORTIONAL);
-        font_set_vertex_callback(result_set_right_scissor_skew);
-        font_set_pos((row->detail_slide_x + 0x1C0), y);
-        font_set_z(47.0f);
-        font_set_scale(0.8f, 1.0f);
-        font_set_spacing(-1.0f, 0.0f);
+        result_begin_row_text(row, y);
         font_print("DISQUALIFIED");
     } else if (is_race_result_list(list_kind) || is_time_attack_list(list_kind)) {
         if (is_time_attack_list(list_kind)) {

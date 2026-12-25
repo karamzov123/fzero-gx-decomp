@@ -1158,8 +1158,7 @@ void force_effect_stop_spring(ForceEffectWheel *wheel) {
     }
 }
 
-/* Stop every running effect of the wheel except the spring. */
-void force_effect_stop_all_but_spring(ForceEffectWheel *wheel) {
+static inline void force_effect_stop_events(ForceEffectWheel *wheel) {
     if (wheel->flags & FORCE_PLAYING_LANDING) {
         LGStopForceEffect(wheel->landing_effect);
         wheel->flags &= ~FORCE_PLAYING_LANDING;
@@ -1185,6 +1184,11 @@ void force_effect_stop_all_but_spring(ForceEffectWheel *wheel) {
         wheel->engine_effect = LG_INVALID_EFFECT;
     }
     wheel->flags &= ~FORCE_PLAYING_ENGINE;
+}
+
+/* Stop every running effect of the wheel except the spring. */
+void force_effect_stop_all_but_spring(ForceEffectWheel *wheel) {
+    force_effect_stop_events(wheel);
     if (wheel->flags & FORCE_PLAYING_CRASH) {
         LGStopForceEffect(wheel->crash_effect);
         wheel->flags &= ~FORCE_PLAYING_CRASH;
@@ -1196,31 +1200,7 @@ void force_effect_stop_all_but_spring(ForceEffectWheel *wheel) {
 }
 
 void force_effect_stop_driving(ForceEffectWheel *wheel) {
-    if (wheel->flags & FORCE_PLAYING_LANDING) {
-        LGStopForceEffect(wheel->landing_effect);
-        wheel->flags &= ~FORCE_PLAYING_LANDING;
-    }
-    if (wheel->flags & FORCE_PLAYING_CORNERING) {
-        LGStopForceEffect(wheel->cornering_effect);
-        wheel->flags &= ~FORCE_PLAYING_CORNERING;
-    }
-    if (wheel->flags & FORCE_PLAYING_BOOST) {
-        LGStopForceEffect(wheel->boost_effect);
-        wheel->flags &= ~FORCE_PLAYING_BOOST;
-    }
-    if (wheel->flags & FORCE_PLAYING_HIT) {
-        LGStopForceEffect(wheel->hit_effect);
-        wheel->flags &= ~FORCE_PLAYING_HIT;
-    }
-    if (wheel->flags & FORCE_PLAYING_DIRT) {
-        LGStopForceEffect(wheel->dirt_effect);
-        wheel->flags &= ~FORCE_PLAYING_DIRT;
-    }
-    if (wheel->engine_effect != LG_INVALID_EFFECT) {
-        LGDestroyForceEffect(wheel->engine_effect);
-        wheel->engine_effect = LG_INVALID_EFFECT;
-    }
-    wheel->flags &= ~FORCE_PLAYING_ENGINE;
+    force_effect_stop_events(wheel);
 }
 
 void force_effect_update_cornering(ForceEffectWheel *wheel) {

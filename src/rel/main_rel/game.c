@@ -832,6 +832,17 @@ uintptr_t replay_exit_gap(void) {
 TaskManager *game_ui_event_manager = 0;
 s8 game_menu_cursor = 0;
 
+static inline void game_reset_gp_camera_slots(void) {
+    s16 i;
+
+    if (game_race_state.mode == RACE_MODE_GRAND_PRIX) {
+        car_get_body(0)->camera_slot = 0;
+        for (i = 1; i < car_get_count(); i++) {
+            car_get_body(i)->camera_slot = -1;
+        }
+    }
+}
+
 s32 game_update_replay_quit_confirm(void) {
     s32 cancel;
     s32 confirm;
@@ -875,12 +886,7 @@ s32 game_update_replay_quit_confirm(void) {
                         } else {
                             fade_begin(SCREEN_FADE_OUT, 0x1E, game_ui_event_manager);
                         }
-                        if (game_race_state.mode == RACE_MODE_GRAND_PRIX) {
-                            car_get_body(0)->camera_slot = 0;
-                            for (i = 1; i < car_get_count(); i++) {
-                                car_get_body(i)->camera_slot = -1;
-                            }
-                        }
+                        game_reset_gp_camera_slots();
                     }
                 }
                 game_race_state.race_update_paused = NULL;
@@ -3229,6 +3235,16 @@ void game_open_result_menu(void)
 
 /* one step of a player's countdown while out: cut to `start` once it is above `limit`, then count down */
 
+static inline void game_wait_for_view_end_timer(u16 *timer) {
+    if (game_waited_view_end_timer == NULL) {
+        game_waited_view_end_timer = timer;
+        game_view_end_timer_from_goal = 0;
+    } else if (*game_waited_view_end_timer == 0 || game_view_end_timer_from_goal == 0) {
+        game_waited_view_end_timer = timer;
+        game_view_end_timer_from_goal = 0;
+    }
+}
+
 static inline void game_update_retire_timer(CarBody *racer, u16 limit, u16 start) {
     s8 player = racer->camera_slot;
     u16 *timer;
@@ -3237,24 +3253,12 @@ static inline void game_update_retire_timer(CarBody *racer, u16 limit, u16 start
         game_view_end_timers[player] = start;
         timer = &game_view_end_timers[racer->camera_slot];
 #if VERSION == VERSION_JPN
-        if (game_waited_view_end_timer == NULL) {
-            game_waited_view_end_timer = timer;
-            game_view_end_timer_from_goal = 0;
-        } else if (*game_waited_view_end_timer == 0 || game_view_end_timer_from_goal == 0) {
-            game_waited_view_end_timer = timer;
-            game_view_end_timer_from_goal = 0;
-        }
+        game_wait_for_view_end_timer(timer);
         game_ended_view_count++;
 #else
         game_ended_view_count++;
         if (game_after_finish_frames == 0) {
-            if (game_waited_view_end_timer == NULL) {
-                game_waited_view_end_timer = timer;
-                game_view_end_timer_from_goal = 0;
-            } else if (*game_waited_view_end_timer == 0 || game_view_end_timer_from_goal == 0) {
-                game_waited_view_end_timer = timer;
-                game_view_end_timer_from_goal = 0;
-            }
+            game_wait_for_view_end_timer(timer);
         }
 #endif
     } else {
@@ -5152,6 +5156,15 @@ static inline void game_stage_release(void)
     OSSetCurrentHeap(saved);
 }
 
+static inline void game_free_stage_objects(void) {
+    rep_memcard_exit();
+    enemy_ctrl_free();
+    game_remove_enemies();
+    game_stage_release();
+    scene_models_free(SCENE_MODELS_RACE);
+    phys_free();
+}
+
 void game_exit(void) {
     u32 saved;
 
@@ -5194,12 +5207,7 @@ void game_exit(void) {
                 mem_util_set(game_machine_records, 0, sizeof(game_machine_records));
             }
         }
-        rep_memcard_exit();
-        enemy_ctrl_free();
-        game_remove_enemies();
-        game_stage_release();
-        scene_models_free(SCENE_MODELS_RACE);
-        phys_free();
+        game_free_stage_objects();
         event_set_manager(game_draw_event_manager);
         event_exit();
         event_set_manager(game_main_event_manager);
@@ -5276,12 +5284,7 @@ static inline void game_reset_session(void) {
     game_restart_is_replay = 0;
     game_paused = 0;
     game_race_state.flags &= ~(RACE_FLAG_PAUSED | RACE_FLAG_SUSPENDED | RACE_FLAG_NO_PROGRESS | RACE_FLAG_STOP_CARS | RACE_FLAG_COUNTDOWN | RACE_FLAG_SLOW_DOWN);
-    if (game_race_state.mode == RACE_MODE_GRAND_PRIX) {
-        car_get_body(0)->camera_slot = 0;
-        for (i = 1; i < car_get_count(); i++) {
-            car_get_body(i)->camera_slot = -1;
-        }
-    }
+    game_reset_gp_camera_slots();
 }
 
 void game_course_intro_init(void) {
@@ -5904,12 +5907,7 @@ static inline void game_leave_stage(void) {
         game_race_state.booster_point_step = 0;
         game_race_state.pilot_point_rate_level = 0;
         game_race_state.max_speed_point_min = 0x5DC;
-        rep_memcard_exit();
-        enemy_ctrl_free();
-        game_remove_enemies();
-        game_stage_release();
-        scene_models_free(SCENE_MODELS_RACE);
-        phys_free();
+        game_free_stage_objects();
         game_remove_stage_events();
     }
     if (game_going_next_stage != 0) {

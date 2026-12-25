@@ -111,6 +111,35 @@ void StaffRollStop(void) {
     staff_roll_active = 0;
 }
 
+static inline void staff_roll_begin_text(CreditLine *line) {
+    font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
+    font_set_style(2);
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(1.0f);
+    font_set_align((s8)line->align);
+    font_set_space_scale(0.5f);
+    font_set_scale(line->char_width / 24.0f, line->char_height / 24.0f);
+    font_set_color(line->color);
+}
+
+static inline void staff_roll_begin_thick_outline(CreditLine *line) {
+    font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_set_align((s8)line->align);
+    font_set_space_scale(0.5f);
+    font_set_scale(line->char_width / 24.0f, line->char_height / 24.0f);
+}
+
+static inline void staff_roll_begin_outline(CreditLine *line) {
+    font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(3.0f);
+    font_set_align((s8)line->align);
+    font_set_space_scale(0.5f);
+    font_set_scale(line->char_width / 24.0f, line->char_height / 24.0f);
+}
+
 void StaffRollDispScroll(void) {
     f32 scroll_y;
     CreditLine *first_line;
@@ -136,12 +165,7 @@ void StaffRollDispScroll(void) {
                 alpha = staff_roll_end_wait / 30.0f;
             switch (line->style) {
             case 0: {
-                font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
-                font_set_vertex_callback(sprite_outline_callback);
-                font_set_vertex_callback_param(5.0f);
-                font_set_align((s8)line->align);
-                font_set_space_scale(0.5f);
-                font_set_scale(line->char_width / 24.0f, line->char_height / 24.0f);
+                staff_roll_begin_thick_outline(line);
                 font_set_color(line->color);
                 break;
             }
@@ -155,12 +179,7 @@ void StaffRollDispScroll(void) {
                 break;
             }
             case 2: {
-                font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
-                font_set_vertex_callback(sprite_outline_callback);
-                font_set_vertex_callback_param(3.0f);
-                font_set_align((s8)line->align);
-                font_set_space_scale(0.5f);
-                font_set_scale(line->char_width / 24.0f, line->char_height / 24.0f);
+                staff_roll_begin_outline(line);
                 font_set_color(line->color);
                 break;
             }
@@ -189,14 +208,7 @@ void StaffRollDispScroll(void) {
             }
 #endif
             case 6: {
-                font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
-                font_set_style(2);
-                font_set_vertex_callback(sprite_outline_callback);
-                font_set_vertex_callback_param(1.0f);
-                font_set_align((s8)line->align);
-                font_set_space_scale(0.5f);
-                font_set_scale(line->char_width / 24.0f, line->char_height / 24.0f);
-                font_set_color(line->color);
+                staff_roll_begin_text(line);
                 break;
             }
             case 3: {
@@ -280,12 +292,7 @@ void StaffRollDispPage(void) {
                 switch (line->style) {
                 case 0: {
                     font_set_pos(x, y);
-                    font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
-                    font_set_vertex_callback(sprite_outline_callback);
-                    font_set_vertex_callback_param(5.0f);
-                    font_set_align((s8)line->align);
-                    font_set_space_scale(0.5f);
-                    font_set_scale(line->char_width / 24.0f, line->char_height / 24.0f);
+                    staff_roll_begin_thick_outline(line);
                     font_set_color(line->color);
                     break;
                 }
@@ -301,25 +308,13 @@ void StaffRollDispPage(void) {
                 }
                 case 2: {
                     font_set_pos(x, y);
-                    font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
-                    font_set_vertex_callback(sprite_outline_callback);
-                    font_set_vertex_callback_param(3.0f);
-                    font_set_align((s8)line->align);
-                    font_set_space_scale(0.5f);
-                    font_set_scale(line->char_width / 24.0f, line->char_height / 24.0f);
+                    staff_roll_begin_outline(line);
                     font_set_color(line->color);
                     break;
                 }
                 case 6: {
                     font_set_pos(x, y);
-                    font_enable_flags(FONT_SHADOW | FONT_PROPORTIONAL);
-                    font_set_style(2);
-                    font_set_vertex_callback(sprite_outline_callback);
-                    font_set_vertex_callback_param(1.0f);
-                    font_set_align((s8)line->align);
-                    font_set_space_scale(0.5f);
-                    font_set_scale(line->char_width / 24.0f, line->char_height / 24.0f);
-                    font_set_color(line->color);
+                    staff_roll_begin_text(line);
                     break;
                 }
                 case 3: {

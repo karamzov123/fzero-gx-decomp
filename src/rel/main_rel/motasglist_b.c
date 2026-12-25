@@ -336,6 +336,14 @@ void skl_blend_to_motion(Skeleton *skeleton, const MotionRange *range, u32 motio
     skeleton->blend_root.z = skeleton->joints->mtx[2][3];
 }
 
+static inline void skl_finish_pose(Skeleton *skeleton) {
+    skeleton->root.x = skeleton->joints->mtx[0][3];
+    skeleton->root.y = skeleton->joints->mtx[1][3];
+    skeleton->root.z = skeleton->joints->mtx[2][3];
+    skl_apply_blend_and_scale(skeleton);
+    mathutil_mtxA_pop();
+}
+
 void skl_update(Skeleton *skeleton) {
     s32 i;
     SkeletonJoint *joint;
@@ -358,11 +366,7 @@ void skl_update(Skeleton *skeleton) {
     for (i = 0; i < skeleton->count; i++) {
         skl_calc_joint(skeleton, &skeleton->joints[i], 0);
     }
-    skeleton->root.x = skeleton->joints->mtx[0][3];
-    skeleton->root.y = skeleton->joints->mtx[1][3];
-    skeleton->root.z = skeleton->joints->mtx[2][3];
-    skl_apply_blend_and_scale(skeleton);
-    mathutil_mtxA_pop();
+    skl_finish_pose(skeleton);
     if (!(skeleton->flags & SKELETON_PAUSED)) {
         skl_advance_motions(skeleton);
     }
@@ -389,11 +393,7 @@ void skl_update_lerp_frames(Skeleton *skeleton, u16 frame_a, u16 frame_b, f32 t)
     for (i = 0; i < skeleton->count; i++) {
         skl_calc_joint_lerp_frames(skeleton, &skeleton->joints[i], frame_a, frame_b, t);
     }
-    skeleton->root.x = skeleton->joints->mtx[0][3];
-    skeleton->root.y = skeleton->joints->mtx[1][3];
-    skeleton->root.z = skeleton->joints->mtx[2][3];
-    skl_apply_blend_and_scale(skeleton);
-    mathutil_mtxA_pop();
+    skl_finish_pose(skeleton);
     skeleton->flags &= ~SKELETON_NO_POSE;
 }
 

@@ -274,6 +274,14 @@ static inline f64 rate_clamp90(f64 v) { f32 lo = 0.01f; return CLAMP_LOW_FIRST(v
 #define CLAMP90(cur, hi) ((RATE90(cur) < 0.08) ? 0.08 : (RATE90(cur) > (hi)) ? (hi) : RATE90(cur))
 /* speed-dependent fov blend rate, clamped to [0.01, 0.05] */
 #define FOVRATE90(speed) (0.05 - 4e-5f * (speed))
+static inline void game_camera_update_pers(GameCamera *cam, f32 speed, f32 fov) {
+    if (cam->prev_speed < speed)
+        cam->pers = cam->pers + (0.2f * (cam->boost_pers - cam->pers));
+    else
+        cam->pers = (f32)(cam->pers + ((fov) - cam->pers) * 0.01);
+    cam->prev_speed = speed;
+}
+
 /* The four vec_set_xyz calls in the NaN reset block at the end: F-Zero AX (disc GFZJ8P Rev C, main.dol, 80069720) has all its values in
  * registers before the first store of each vector, as the setter does; where it stores members one by one, earlier in
  * the function, each store follows its own load. With plain stores 30 rows differ here, all register numbers of the
@@ -372,11 +380,7 @@ void GameCameraExec(GameCamera *cam) {
             } else if ((car_flags & BODY_BOOSTING) && cam->view_preset != 3) {
                 if (cam->boost_frames < 20) cam->boost_frames++;
                 if (cam->boost_frames > 10) {
-                    if (cam->prev_speed < speed)
-                        cam->pers = cam->pers + (0.2f * (cam->boost_pers - cam->pers));
-                    else
-                        cam->pers = (f32)(cam->pers + ((fov) - cam->pers) * 0.01);
-                    cam->prev_speed = speed;
+                    game_camera_update_pers(cam, speed, fov);
                 } else {
                     if (cam->view_preset == 2)
                         cam->pers = cam->pers + (0.05f * (80.0f - cam->pers));
@@ -388,11 +392,7 @@ void GameCameraExec(GameCamera *cam) {
             } else {
                 if (cam->boost_frames > 0) cam->boost_frames--;
                 if (cam->boost_frames > 10) {
-                    if (cam->prev_speed < speed)
-                        cam->pers = cam->pers + (0.2f * (cam->boost_pers - cam->pers));
-                    else
-                        cam->pers = (f32)(cam->pers + ((fov) - cam->pers) * 0.01);
-                    cam->prev_speed = speed;
+                    game_camera_update_pers(cam, speed, fov);
                 } else
                     cam->pers = cam->pers + ((k) * ((fov) - cam->pers));
             }

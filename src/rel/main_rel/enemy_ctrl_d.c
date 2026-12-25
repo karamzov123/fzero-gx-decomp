@@ -76,6 +76,23 @@ static inline void cpu_pedals(CpuDriver *ai, f32 brake, f32 accel) {
     ai->accel = accel;
 }
 
+static inline void cpu_clamp_accel(CpuDriver *ai) {
+    if (ai->accel > 1.3) {
+        ai->accel = 1.3f;
+    } else if (ai->accel < 0.0f) {
+        ai->accel = 0.0f;
+        ai->brake = 100.0f * -ai->accel;
+    }
+}
+
+static inline void cpu_steer_around(f32 cos_side, CpuDriver *ai, f32 pos, f32 reach, CarProgress *self) {
+    if (cos_side < 0.0f) {
+        ai->lateral = pos - reach / self->road.road_flat_width;
+    } else {
+        ai->lateral = pos + reach / self->road.road_flat_width;
+    }
+}
+
 void enemy_ctrl_update_scripted_mode(CarBody *body) {
     CpuDriver *ai;
     CarProgress *self;
@@ -189,17 +206,9 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
                 len2 = vec3_len_sq(&diff);
                 reach -= mathutil_sqrt(len2 * (1.0f - cos_side * cos_side / len2));
                 pos = self->rel_xpos / self->road.road_flat_width;
-                if (cos_side < 0.0f) {
-                    ai->lateral = pos - reach / self->road.road_flat_width;
-                } else {
-                    ai->lateral = pos + reach / self->road.road_flat_width;
-                }
+                cpu_steer_around(cos_side, ai, pos, reach, self);
                 pos = self->rel_xpos / self->road.road_flat_width;
-                if (cos_side < 0.0f) {
-                    ai->lateral = pos - reach / self->road.road_flat_width;
-                } else {
-                    ai->lateral = pos + reach / self->road.road_flat_width;
-                }
+                cpu_steer_around(cos_side, ai, pos, reach, self);
                 found = 1;
                 ai->accel = 1.0f + 0.05f * (ai->mode - 5);
             }
@@ -327,12 +336,7 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
                             (enemy_ctrl_formation[body->index].distance - enemy_ctrl_formation[1].distance)) /
                 5.0f;
         }
-        if (ai->accel > 1.3) {
-            ai->accel = 1.3f;
-        } else if (ai->accel < 0.0f) {
-            ai->accel = 0.0f;
-            ai->brake = 100.0f * -ai->accel;
-        }
+        cpu_clamp_accel(ai);
         if (car1->race_distance - player->race_distance < frac * (enemy_ctrl_formation[0].distance - enemy_ctrl_formation[1].distance)) {
             body->flags |= BODY_BOOST_PRESSED;
         }
@@ -629,11 +633,6 @@ void enemy_ctrl_update_formation(CarBody *machine) {
         if (ai->accel < 0.45f) ai->accel = 0.45f;
         break;
     }
-    if (ai->accel > 1.3) {
-        ai->accel = 1.3f;
-    } else if (ai->accel < 0.0f) {
-        ai->accel = 0.0f;
-        ai->brake = 100.0f * -ai->accel;
-    }
+    cpu_clamp_accel(ai);
     enemy_ctrl_steer_to_lateral(ai, racer);
 }

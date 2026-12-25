@@ -40,6 +40,15 @@ void ord_tbl_reset(void) {
     game_scene_work->firstEntry = &game_scene_work->entries[0];
 }
 
+static inline void ord_tbl_note_used_entry(OrdTblNode *entry) {
+    if (game_scene_work->lastEntry > entry) {
+        game_scene_work->lastEntry = entry;
+    }
+    if (game_scene_work->firstEntry < entry) {
+        game_scene_work->firstEntry = entry;
+    }
+}
+
 /* Returns the entry for a view-space depth z. */
 OrdTblNode *ord_tbl_get_entry_for_z(f32 z) {
     f32 depth;
@@ -57,12 +66,7 @@ OrdTblNode *ord_tbl_get_entry_for_z(f32 z) {
     }
 
     entry = &game_scene_work->entries[index];
-    if (game_scene_work->lastEntry > entry) {
-        game_scene_work->lastEntry = entry;
-    }
-    if (game_scene_work->firstEntry < entry) {
-        game_scene_work->firstEntry = entry;
-    }
+    ord_tbl_note_used_entry(entry);
     return entry;
 }
 
@@ -71,12 +75,7 @@ OrdTblNode *ord_tbl_get_entry(s32 index) {
     OrdTblNode *entry;
 
     entry = &game_scene_work->entries[index];
-    if (game_scene_work->lastEntry > entry) {
-        game_scene_work->lastEntry = entry;
-    }
-    if (game_scene_work->firstEntry < entry) {
-        game_scene_work->firstEntry = entry;
-    }
+    ord_tbl_note_used_entry(entry);
     return entry;
 }
 
@@ -110,12 +109,7 @@ OrdTblNode *ord_tbl_get_entry_for_pos(Vec3 *pos) {
     }
 
     entry = &game_scene_work->entries[index];
-    if (game_scene_work->lastEntry > entry) {
-        game_scene_work->lastEntry = entry;
-    }
-    if (game_scene_work->firstEntry < entry) {
-        game_scene_work->firstEntry = entry;
-    }
+    ord_tbl_note_used_entry(entry);
     return entry;
 }
 

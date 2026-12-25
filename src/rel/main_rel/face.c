@@ -310,6 +310,19 @@ void face_preload(u8 *racer_colors) {
 
 extern u8 face_get_rank(u32);
 
+static inline s32 face_reset_and_load(FaceListEntry *face, s32 count) {
+    face->hop_timer = 0;
+    face->shake_timer = 0;
+    face->change_delay = 20;
+    if (face_load(face->car_index) != 0) {
+        face->flags &= ~FACE_NO_IMAGE;
+    } else {
+        face->flags |= FACE_NO_IMAGE;
+    }
+    count++;
+    return count;
+}
+
 void face_load_all(void) {
     FaceListEntry *face;
     s32 count;
@@ -373,15 +386,7 @@ void face_load_all(void) {
                     face->player = i;
                     face->car_index = i;
                     face->stock_car = sels_get_stock_car(car_get_kind(i));
-                    face->hop_timer = 0;
-                    face->shake_timer = 0;
-                    face->change_delay = 20;
-                    if (face_load(face->car_index) != 0) {
-                        face->flags &= ~FACE_NO_IMAGE;
-                    } else {
-                        face->flags |= FACE_NO_IMAGE;
-                    }
-                    count++;
+                    count = face_reset_and_load(face, count);
                     face++;
                 }
             }
@@ -402,15 +407,7 @@ void face_load_all(void) {
                     face->player = game_get_player_at_rank(res);
                     face->car_index = n;
                     face->stock_car = sels_get_stock_car(car_get_kind(n));
-                    face->hop_timer = 0;
-                    face->shake_timer = 0;
-                    face->change_delay = 20;
-                    if (face_load(face->car_index) != 0) {
-                        face->flags &= ~FACE_NO_IMAGE;
-                    } else {
-                        face->flags |= FACE_NO_IMAGE;
-                    }
-                    count++;
+                    count = face_reset_and_load(face, count);
                     face++;
                 }
             }

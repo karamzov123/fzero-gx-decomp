@@ -2512,6 +2512,23 @@ void hud_draw_story_messages(void) {
 static const GXColor hud_time_left_low_color = {0xFF, 0, 0, 0xFF};
 static const GXColor hud_time_left_overlay_color = {0, 0, 0, 0};
 
+static inline void hud_print_seconds_left(s32 seconds) {
+    if (seconds > 0x63) {
+        font_set_scale(0.67f, 1.0f);
+        font_set_pos(280.0f, 49.0f);
+        font_printf("%1d", seconds / 100);
+        font_set_pos(320.0f, 49.0f);
+        font_printf("%1d", (seconds / 10) % 10);
+        font_set_pos(360.0f, 49.0f);
+        font_printf("%1d", seconds % 10);
+    } else {
+        font_set_pos(290.0f, 49.0f);
+        font_printf("%1d", seconds / 10);
+        font_set_pos(350.0f, 49.0f);
+        font_printf("%1d", seconds % 10);
+    }
+}
+
 void hud_draw_time_left(s32 unused_seconds) {
     FontDrawPacket packet;
     s32 is_low;
@@ -2531,39 +2548,13 @@ void hud_draw_time_left(s32 unused_seconds) {
             }
             font_set_type(FONT_RAC_TIME_AC);
             font_set_align(TEXT_CENTER | TEXT_MIDDLE);
-            if (seconds > 0x63) {
-                font_set_scale(0.67f, 1.0f);
-                font_set_pos(280.0f, 49.0f);
-                font_printf("%1d", seconds / 100);
-                font_set_pos(320.0f, 49.0f);
-                font_printf("%1d", (seconds / 10) % 10);
-                font_set_pos(360.0f, 49.0f);
-                font_printf("%1d", seconds % 10);
-            } else {
-                font_set_pos(290.0f, 49.0f);
-                font_printf("%1d", seconds / 10);
-                font_set_pos(350.0f, 49.0f);
-                font_printf("%1d", seconds % 10);
-            }
+            hud_print_seconds_left(seconds);
             font_reset();
             font_set_type(FONT_RAC_TIME_AC_S);
             font_set_align(TEXT_CENTER | TEXT_MIDDLE);
             font_set_color(hud_time_left_overlay_color);
             font_set_alpha(0.5f);
-            if (seconds > 0x63) {
-                font_set_scale(0.67f, 1.0f);
-                font_set_pos(280.0f, 49.0f);
-                font_printf("%1d", seconds / 100);
-                font_set_pos(320.0f, 49.0f);
-                font_printf("%1d", (seconds / 10) % 10);
-                font_set_pos(360.0f, 49.0f);
-                font_printf("%1d", seconds % 10);
-            } else {
-                font_set_pos(290.0f, 49.0f);
-                font_printf("%1d", seconds / 10);
-                font_set_pos(350.0f, 49.0f);
-                font_printf("%1d", seconds % 10);
-            }
+            hud_print_seconds_left(seconds);
             packet = sprite_default_packet;
             packet.image = BMP_RAC_ASC_TIME;
             packet.x = 262.0f;

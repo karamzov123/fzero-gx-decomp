@@ -2362,6 +2362,16 @@ void sound_update_final_lap_bgm(void) {
     sound_command_received = 0;
 }
 
+static inline void sound_fade_bank(u32 i) {
+    s32 d;
+
+    d = SndGetBankVolume(i, SND_BANK_VOLUME) - sound_bank_fade_steps[i];
+    if (d < 0) {
+        d = 0;
+    }
+    sound_send_system_command(i, SND_BANK_VOLUME, d);
+}
+
 void sound_stream_fade_update(void) {
     s32 vol;
     u8 fadedOut;
@@ -2425,11 +2435,7 @@ void sound_stream_fade_update(void) {
     silent = 0;
     if (flags & SOUND_FADE_NOT_BANK_0) {
         for (i = 1; (s32)i < SOUND_BANKS; i++) {
-            d = SndGetBankVolume(i, SND_BANK_VOLUME) - sound_bank_fade_steps[i];
-            if (d < 0) {
-                d = 0;
-            }
-            sound_send_system_command(i, SND_BANK_VOLUME, d);
+            sound_fade_bank(i);
         }
         i = 1;
         silent = 1;
@@ -2442,11 +2448,7 @@ void sound_stream_fade_update(void) {
         sound_car_sounds_enabled = 0;
     } else {
         for (i = 0; (s32)i < SOUND_BANKS; i++) {
-            d = SndGetBankVolume(i, SND_BANK_VOLUME) - sound_bank_fade_steps[i];
-            if (d < 0) {
-                d = 0;
-            }
-            sound_send_system_command(i, SND_BANK_VOLUME, d);
+            sound_fade_bank(i);
         }
         for (i = 0; (s32)i < SOUND_BANKS; i++) {
             if (SndGetBankVolume(i, SND_BANK_VOLUME) == 0) {
@@ -3035,6 +3037,16 @@ u8 sound_calc_car_volume_and_pan(u32 index, s8 *pan, s8 *span, u8 *vol) {
     if ((((CarBody *)(car))->corners[2].flags & CORNER_SLIDING) != 0) { n++; }   \
     if ((((CarBody *)(car))->corners[3].flags & CORNER_SLIDING) != 0) { n++; }
 
+static inline void sound_stop_drift_sound(u32 slot) {
+    if (sound_scene_is_active != 0) {
+        SndSendTrackCommand(7, SND_TRACK_PLAY, 0); /* fzgx-allow: A2 sound command code */
+    }
+    if (sound_scene_is_active != 0) {
+        SndSendTrackCommand(7, SND_TRACK_VOLUME, 0); /* fzgx-allow: A2 sound command code */
+    }
+    sound_car_slots[slot].flags &= ~SOUND_SLOT_DRIFT;
+}
+
 void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u32 volume) {
 #if VERSION == VERSION_JPN
     u8 drift_point_count;
@@ -3179,13 +3191,7 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
             is_out != 0
 #endif
             && (sound_car_slots[slot].flags & SOUND_SLOT_DRIFT) != 0) {
-            if (sound_scene_is_active != 0) {
-                SndSendTrackCommand(7, SND_TRACK_PLAY, 0); /* fzgx-allow: A2 sound command code */
-            }
-            if (sound_scene_is_active != 0) {
-                SndSendTrackCommand(7, SND_TRACK_VOLUME, 0); /* fzgx-allow: A2 sound command code */
-            }
-            sound_car_slots[slot].flags &= ~SOUND_SLOT_DRIFT;
+            sound_stop_drift_sound(slot);
             return;
         }
         drift_volume = sound_car_slots[slot].vol;
@@ -3197,13 +3203,7 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
         }
         sound_car_slots[slot].flags |= SOUND_SLOT_DRIFT;
     } else if ((sound_car_slots[slot].flags & SOUND_SLOT_DRIFT) != 0) {
-        if (sound_scene_is_active != 0) {
-            SndSendTrackCommand(7, SND_TRACK_PLAY, 0); /* fzgx-allow: A2 sound command code */
-        }
-        if (sound_scene_is_active != 0) {
-            SndSendTrackCommand(7, SND_TRACK_VOLUME, 0); /* fzgx-allow: A2 sound command code */
-        }
-        sound_car_slots[slot].flags &= ~SOUND_SLOT_DRIFT;
+        sound_stop_drift_sound(slot);
     }
 }
 

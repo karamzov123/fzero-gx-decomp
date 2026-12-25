@@ -784,14 +784,27 @@ void result_gp_rank_main(void) {
 void result_gp_rank_exit(void) {
 }
 
-void result_gp_total_init(void) {
-    int flag = result_list_total_shown;
-
+static inline void result_start_total(int flag) {
     if (flag != 0) {
         result_anim_start_frame = game_anim_frame_count - 0xbe;
     }
     if (flag == 0) {
         result_list_total_shown = 1;
+    }
+}
+
+void result_gp_total_init(void) {
+    int flag = result_list_total_shown;
+
+    result_start_total(flag);
+}
+
+static inline void result_update_total(void) {
+    if (game_anim_frame_count - result_anim_start_frame >= 195) {
+        result_mode = RESULT_MODE_TO_MENU;
+        sound_se_play(SE_RESULT_NEXT);
+    } else {
+        result_list_speed_up_scroll();
     }
 }
 
@@ -802,12 +815,7 @@ void result_gp_total_main(void) {
     }
     result_list_update_scroll(LIST_COUNT(), 1, 30, 180, 0, 1);
     if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) && !PAD_BIT(pad_any_buttons.pressed.buttons, PAD_START)) {
-        if (game_anim_frame_count - result_anim_start_frame >= 195) {
-            result_mode = RESULT_MODE_TO_MENU;
-            sound_se_play(SE_RESULT_NEXT);
-        } else {
-            result_list_speed_up_scroll();
-        }
+        result_update_total();
     } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
         open_race_places(RESULT_MODE_GP_RANK);
         sound_se_play(SE_RESULT_NEXT);
@@ -866,12 +874,7 @@ void result_vs_rank_exit(void) {
 
 void result_vs_total_init(void) {
     s32 flag = result_list_total_shown;
-    if (flag != 0) {
-        result_anim_start_frame = game_anim_frame_count - 0xbe;
-    }
-    if (flag == 0) {
-        result_list_total_shown = 1;
-    }
+    result_start_total(flag);
 }
 
 void result_vs_total_main(void) {
@@ -881,12 +884,7 @@ void result_vs_total_main(void) {
     }
     result_list_update_scroll(LIST_COUNT(), 1, 30, 180, 0, 1);
     if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) && !PAD_BIT(pad_any_buttons.pressed.buttons, PAD_START)) {
-        if (game_anim_frame_count - result_anim_start_frame >= 195) {
-            result_mode = RESULT_MODE_TO_MENU;
-            sound_se_play(SE_RESULT_NEXT);
-        } else {
-            result_list_speed_up_scroll();
-        }
+        result_update_total();
     } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
         open_race_places(RESULT_MODE_VS_RANK);
         sound_se_play(SE_RESULT_NEXT);

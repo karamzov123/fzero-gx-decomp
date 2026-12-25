@@ -1280,6 +1280,16 @@ static void accessory_apply_node_gravity(Vec3 *pos, Vec3 *vel) {
     vel->y -= 0.0027222224f;
 }
 
+static inline void accessory_swap_fixed_flag_weight_first(AccessoryNode *node) {
+    if (node->flags & ACCESSORY_NODE_FIXED) {
+        node->weight = -1.0f;
+        node->flags = 0;
+    } else {
+        node->weight = 0.0f;
+        node->flags = ACCESSORY_NODE_FIXED;
+    }
+}
+
 void accessory_init_gordon_eri_o(Accessory *acc) {
     Accessory *obj = acc;
     u32 i;
@@ -1290,13 +1300,7 @@ void accessory_init_gordon_eri_o(Accessory *acc) {
         {
             AccessoryNode *node = obj->nodes;
             for (i = 0; i < obj->node_count; i++, node++) {
-                if (node->flags & ACCESSORY_NODE_FIXED) {
-                    node->weight = -1.0f;
-                    node->flags = 0;
-                } else {
-                    node->weight = 0.0f;
-                    node->flags = ACCESSORY_NODE_FIXED;
-                }
+                accessory_swap_fixed_flag_weight_first(node);
             }
         }
         {
@@ -1822,13 +1826,7 @@ void accessory_init_eri_o(Accessory *acc) {
 
     node = acc->nodes;
     for (i = 0; i < acc->node_count; i++, node++) {
-        if (node->flags & ACCESSORY_NODE_FIXED) {
-            node->weight = -1.0f;
-            node->flags = 0;
-        } else {
-            node->weight = 0.0f;
-            node->flags = ACCESSORY_NODE_FIXED;
-        }
+        accessory_swap_fixed_flag_weight_first(node);
     }
 
     /* flagged nodes first */
@@ -2334,13 +2332,7 @@ void accessory_init_falcon_front_u(Accessory *acc) {
     accessory_init_nodes(acc);
 
     for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
-        if (node->flags & ACCESSORY_NODE_FIXED) {
-            node->weight = -1.0f;
-            node->flags = 0;
-        } else {
-            node->weight = 0.0f;
-            node->flags = ACCESSORY_NODE_FIXED;
-        }
+        accessory_swap_fixed_flag_weight_first(node);
     }
 
     limit = 10000;
@@ -2898,6 +2890,16 @@ static inline u32 accessory_get_column_num(Rob *owner, s32 few) {
     return owner->lod == 2 ? few : 13;
 }
 
+static inline void accessory_swap_fixed_flag(AccessoryNode *node) {
+    if (node->flags & ACCESSORY_NODE_FIXED) {
+        node->flags = 0;
+        node->weight = -1.0f;
+    } else {
+        node->flags = ACCESSORY_NODE_FIXED;
+        node->weight = 0.0f;
+    }
+}
+
 void accessory_init_arrow_mant(Accessory *rope) {
     u32 i;
     u32 other_column;
@@ -2920,13 +2922,7 @@ void accessory_init_arrow_mant(Accessory *rope) {
     accessory_init_nodes(rope);
 
     for (i = 0, node = rope->nodes; i < rope->node_count; i++, node++) {
-        if (node->flags & ACCESSORY_NODE_FIXED) {
-            node->flags = 0;
-            node->weight = -1.0f;
-        } else {
-            node->flags = ACCESSORY_NODE_FIXED;
-            node->weight = 0.0f;
-        }
+        accessory_swap_fixed_flag(node);
     }
 
     for (i = 0, a = rope->nodes; i < rope->node_count; i++, a++) {
@@ -3207,13 +3203,7 @@ void accessory_init_shadow_mant(Accessory *acc) {
 
         node = acc->nodes;
         for (i = 0; i < acc->node_count; i++, node++) {
-            if (node->flags & ACCESSORY_NODE_FIXED) {
-                node->flags = 0;
-                node->weight = -1.0f;
-            } else {
-                node->flags = ACCESSORY_NODE_FIXED;
-                node->weight = 0.0f;
-            }
+            accessory_swap_fixed_flag(node);
         }
 
         a = acc->nodes;
@@ -3422,13 +3412,7 @@ void accessory_init_boss_mant(Accessory *acc) {
 
         node = acc->nodes;
         for (i = 0; i < acc->node_count; i++, node++) {
-            if (node->flags & ACCESSORY_NODE_FIXED) {
-                node->flags = 0;
-                node->weight = -1.0f;
-            } else {
-                node->flags = ACCESSORY_NODE_FIXED;
-                node->weight = 0.0f;
-            }
+            accessory_swap_fixed_flag(node);
         }
 
         a = acc->nodes;
@@ -4042,13 +4026,7 @@ void accessory_init_scarf_belt(Accessory *acc) {
     if (acc != NULL) {
         accessory_init_nodes(acc);
         for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
-            if (node->flags & ACCESSORY_NODE_FIXED) {
-                node->flags = 0;
-                node->weight = -1.0f;
-            } else {
-                node->flags = ACCESSORY_NODE_FIXED;
-                node->weight = 0.0f;
-            }
+            accessory_swap_fixed_flag(node);
         }
 
         for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
@@ -4748,13 +4726,7 @@ void accessory_init_jack_hair(Accessory *acc) {
         accessory_init_nodes(acc);
         node = acc->nodes;
         for (i = 0; i < acc->node_count; i++, node++) {
-            if (node->flags & ACCESSORY_NODE_FIXED) {
-                node->weight = -1.0f;
-                node->flags = 0;
-            } else {
-                node->weight = 0.0f;
-                node->flags = ACCESSORY_NODE_FIXED;
-            }
+            accessory_swap_fixed_flag_weight_first(node);
         }
         i = 0;
         flag_outer = acc->nodes;
@@ -5462,13 +5434,7 @@ void accessory_init_baba_jacket(Accessory *acc) {
         accessory_init_nodes(acc);
 
         for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
-            if (node->flags & ACCESSORY_NODE_FIXED) {
-                node->flags = 0;
-                node->weight = -1.0f;
-            } else {
-                node->flags = ACCESSORY_NODE_FIXED;
-                node->weight = 0.0f;
-            }
+            accessory_swap_fixed_flag(node);
         }
 
         for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
@@ -5843,13 +5809,7 @@ void accessory_init_momo_sune(Accessory *acc) {
     i = 0;
     node = acc->nodes;
     for (; i < acc->node_count; i++, node++) {
-        if (node->flags & ACCESSORY_NODE_FIXED) {
-            node->weight = -1.0f;
-            node->flags = 0;
-        } else {
-            node->weight = 0.0f;
-            node->flags = ACCESSORY_NODE_FIXED;
-        }
+        accessory_swap_fixed_flag_weight_first(node);
     }
 
     i = 0;
@@ -6031,13 +5991,7 @@ void accessory_init_mrs_hair(Accessory *set) {
 
     node = set->nodes;
     for (i = 0; i < set->node_count; i++, node++) {
-        if (node->flags & ACCESSORY_NODE_FIXED) {
-            node->weight = -1.0f;
-            node->flags = 0;
-        } else {
-            node->weight = 0.0f;
-            node->flags = ACCESSORY_NODE_FIXED;
-        }
+        accessory_swap_fixed_flag_weight_first(node);
     }
 
     {
@@ -6566,13 +6520,7 @@ void accessory_init_don_mant(Accessory *acc) {
 
         node = acc->nodes;
         for (i = 0; i < acc->node_count; i++, node++) {
-            if (node->flags & ACCESSORY_NODE_FIXED) {
-                node->flags = 0;
-                node->weight = -1.0f;
-            } else {
-                node->flags = ACCESSORY_NODE_FIXED;
-                node->weight = 0.0f;
-            }
+            accessory_swap_fixed_flag(node);
         }
 
         a = acc->nodes;
@@ -6766,13 +6714,7 @@ void accessory_init_sherlok_mant_u(Accessory *rope) {
     accessory_init_nodes(rope);
 
     for (i = 0, node = rope->nodes; i < rope->node_count; i++, node++) {
-        if (node->flags & ACCESSORY_NODE_FIXED) {
-            node->flags = 0;
-            node->weight = -1.0f;
-        } else {
-            node->flags = ACCESSORY_NODE_FIXED;
-            node->weight = 0.0f;
-        }
+        accessory_swap_fixed_flag(node);
     }
 
     for (i = 0, a = rope->nodes; i < rope->node_count; i++, a++) {
@@ -7513,13 +7455,7 @@ void accessory_init_daigoroh_jacket(Accessory *acc) {
 
         node = acc->nodes;
         for (i = 0; i < acc->node_count; i++, node++) {
-            if (node->flags & ACCESSORY_NODE_FIXED) {
-                node->flags = 0;
-                node->weight = -1.0f;
-            } else {
-                node->flags = ACCESSORY_NODE_FIXED;
-                node->weight = 0.0f;
-            }
+            accessory_swap_fixed_flag(node);
         }
 
         sort_row = acc->nodes;
@@ -7677,13 +7613,7 @@ void accessory_init_lily_jacket(Accessory *acc) {
         accessory_init_nodes(acc);
 
         for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {
-            if (node->flags & ACCESSORY_NODE_FIXED) {
-                node->flags = 0;
-                node->weight = -1.0f;
-            } else {
-                node->flags = ACCESSORY_NODE_FIXED;
-                node->weight = 0.0f;
-            }
+            accessory_swap_fixed_flag(node);
         }
 
         for (i = 0, node = acc->nodes; i < acc->node_count; i++, node++) {

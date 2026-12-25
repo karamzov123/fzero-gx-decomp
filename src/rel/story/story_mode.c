@@ -4715,9 +4715,7 @@ void story_mode_opening_init(void) {
     fade_begin(SCREEN_FADE_IN, 30, story_mode_draw_event_manager);
 }
 
-static inline void movie_params_init(void) {
-    movie_display.language = main_language;
-    movie_display.skip_mask = MOVIE_SKIP_A | MOVIE_SKIP_B | MOVIE_SKIP_START;
+static inline void movie_params_set_full_screen(void) {
     movie_display.furigana = 1;
     movie_display.background = 0;
     movie_display.kind = MOVIE_KIND_MOVIE;
@@ -4727,6 +4725,12 @@ static inline void movie_params_init(void) {
     movie_display.y = 0;
     movie_display.scale_x = 1.0f;
     movie_display.scale_y = 1.0f;
+}
+
+static inline void movie_params_init(void) {
+    movie_display.language = main_language;
+    movie_display.skip_mask = MOVIE_SKIP_A | MOVIE_SKIP_B | MOVIE_SKIP_START;
+    movie_params_set_full_screen();
     movie_display.logo = 0;
     movie_display.pad_port = -1;
     movie_display.volume = -1;
@@ -5121,15 +5125,7 @@ void story_mode_ending_init(void) {
     strcpy(movie_script_commands[23], "WAIT_1200");
     strcpy(movie_script_commands[24], "end");
     movie_display.language = main_language;
-    movie_display.furigana = 1;
-    movie_display.background = 0;
-    movie_display.kind = MOVIE_KIND_MOVIE;
-    movie_display.width = 640;
-    movie_display.height = 336;
-    movie_display.x = 0;
-    movie_display.y = 0;
-    movie_display.scale_x = 1.0f;
-    movie_display.scale_y = 1.0f;
+    movie_params_set_full_screen();
     movie_display.skip_mask = MOVIE_SKIP_A | MOVIE_SKIP_B | MOVIE_SKIP_START;
     movie_display.logo = 0;
     movie_display.pad_port = -1;

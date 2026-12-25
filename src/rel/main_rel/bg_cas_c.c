@@ -709,6 +709,19 @@ void emb_projection_draw_depth_part(EmbProjection *projector, EmbProjectionView 
     }
 }
 
+static inline void emb_projection_draw_emblem(s16 index, Car *racer, f32 value, s32 part, AvDrawCallback saved, s16 saved_lod) {
+    if (index == 0) {
+        car_draw_body_emblem(racer, value);
+    } else if (racer->flags & CAR_FLAG_CUSTOM) {
+        car_draw_emblem_part_placed(racer, part, value);
+    } else {
+        car_draw_emblem_part_animated(racer, part, value);
+    }
+    objput_set_dst_alpha(0, 0);
+    objput_set_draw_callback(saved);
+    racer->lod = saved_lod;
+}
+
 void emb_projection_draw_on_car(EmbProjection *projector, EmbProjectionView *view) {
     s16 index;
     Car *racer;
@@ -742,16 +755,7 @@ void emb_projection_draw_on_car(EmbProjection *projector, EmbProjectionView *vie
     } else {
         mathutil_mtxA_from_mtxB();
     }
-    if (index == 0) {
-        car_draw_body_emblem(racer, value);
-    } else if (racer->flags & CAR_FLAG_CUSTOM) {
-        car_draw_emblem_part_placed(racer, part, value);
-    } else {
-        car_draw_emblem_part_animated(racer, part, value);
-    }
-    objput_set_dst_alpha(0, 0);
-    objput_set_draw_callback(saved);
-    racer->lod = saved_lod;
+    emb_projection_draw_emblem(index, racer, value, part, saved, saved_lod);
 }
 
 void emb_projection_draw_part(EmbProjection *projector, EmbProjectionView *view) {
@@ -779,16 +783,7 @@ void emb_projection_draw_part(EmbProjection *projector, EmbProjectionView *view)
         saved = objput_set_draw_callback(emb_projection_draw_callback);
         part = index;
         objput_set_dst_alpha(1, 0xFF);
-        if (index == 0) {
-            car_draw_body_emblem(racer, value);
-        } else if (racer->flags & CAR_FLAG_CUSTOM) {
-            car_draw_emblem_part_placed(racer, part, value);
-        } else {
-            car_draw_emblem_part_animated(racer, part, value);
-        }
-        objput_set_dst_alpha(0, 0);
-        objput_set_draw_callback(saved);
-        racer->lod = saved_lod;
+        emb_projection_draw_emblem(index, racer, value, part, saved, saved_lod);
     }
     mathutil_mtxA_from_mtx(mtx);
     gxutil_load_pos_nrm_mtxA();

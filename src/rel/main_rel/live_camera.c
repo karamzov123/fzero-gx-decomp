@@ -769,6 +769,23 @@ void live_camera_error(LiveCamera *camera) {
     OSPanic((const char *)live_camera_str_live_camera_c, 0x34, (const char *)live_camera_str_livecam_error);
 }
 
+static inline void live_camera_wrap_car_index(LiveCamera *camera) {
+    if (camera->car_index >= car_get_count()) {
+        camera->car_index = 0;
+    }
+    if (camera->car_index < 0) {
+        camera->car_index = car_get_count() - 1;
+    }
+}
+
+static inline void live_camera_show_car(LiveCamera *camera) {
+    camera_set_forced_view_count(1);
+    camera_set_first_view_car(camera->car_index);
+    camera_set_type(CAMERA_TYPE_CARS, 0);
+    camera_set_first_view_car(camera->car_index);
+    camera_set_forced_view_count(0);
+}
+
 void live_camera_change_car(LiveCamera *camera) {
     s16 start_index;
     s32 step;
@@ -810,12 +827,7 @@ void live_camera_change_car(LiveCamera *camera) {
         game_camera_stop_shake(0);
         camera_reset_all_views();
     }
-    if (camera->car_index >= car_get_count()) {
-        camera->car_index = 0;
-    }
-    if (camera->car_index < 0) {
-        camera->car_index = car_get_count() - 1;
-    }
+    live_camera_wrap_car_index(camera);
     camera->selected_car_index = camera->car_index;
 
     if ((pad_buttons[0].pressed.analog >> PAD_CSTICK_UP) & 1) {
@@ -835,12 +847,7 @@ void live_camera_change_car(LiveCamera *camera) {
         game_camera_stop_shake(0);
         camera_reset_all_views();
     }
-    if (camera->car_index >= car_get_count()) {
-        camera->car_index = 0;
-    }
-    if (camera->car_index < 0) {
-        camera->car_index = car_get_count() - 1;
-    }
+    live_camera_wrap_car_index(camera);
     camera->selected_car_index = camera->car_index;
 
     flags = car_get_flags(camera->car_index);
@@ -857,38 +864,19 @@ void live_camera_change_car(LiveCamera *camera) {
                 wrapped_index = camera->car_index;
             }
             car_get_body(wrapped_index)->camera_slot = 0;
-            if (camera->car_index >= car_get_count()) {
-                camera->car_index = 0;
-            }
-            if (camera->car_index < 0) {
-                camera->car_index = car_get_count() - 1;
-            }
+            live_camera_wrap_car_index(camera);
         } while ((car_get_flags(camera->car_index) & BODY_OUT_OF_COURSE) && start_index != camera->car_index);
 
-        if (camera->car_index >= car_get_count()) {
-            camera->car_index = 0;
-        }
-        if (camera->car_index < 0) {
-            camera->car_index = car_get_count() - 1;
-        }
+        live_camera_wrap_car_index(camera);
         camera->selected_car_index = camera->car_index;
         if (start_index == camera->car_index) {
-            camera_set_forced_view_count(1);
-            camera_set_first_view_car(camera->car_index);
-            camera_set_type(CAMERA_TYPE_CARS, 0);
-            camera_set_first_view_car(camera->car_index);
-            camera_set_forced_view_count(0);
+            live_camera_show_car(camera);
             return;
         }
         camera_reset_all_views();
     }
 
-    if (camera->car_index >= car_get_count()) {
-        camera->car_index = 0;
-    }
-    if (camera->car_index < 0) {
-        camera->car_index = car_get_count() - 1;
-    }
+    live_camera_wrap_car_index(camera);
     camera->selected_car_index = camera->car_index;
     camera_set_first_view_car(camera->car_index);
 }
@@ -1327,6 +1315,14 @@ void live_camera_init_shot(LiveCamera *context) {
     camera_set_view_cut(0);
 }
 
+static inline void live_camera_pick_mounted_or_rival(LiveCamera *camera) {
+    if (effect_rand15() % 2)
+        camera->next_shot = LIVE_SHOT_MOUNTED;
+    else
+        camera->next_shot = LIVE_SHOT_RIVAL;
+    camera->flags &= ~LIVE_CAMERA_KEEP_SHOT;
+}
+
 static void live_camera_override_next_shot(LiveCamera *camera) {
     CarProgress *progress;
     if (camera->car_index != 255 && camera->car_index >= 0 &&
@@ -1336,11 +1332,7 @@ static void live_camera_override_next_shot(LiveCamera *camera) {
             if (progress->road.m_search & ROAD_CYLINDER) {
                 if ((progress->road.m_search & ROAD_OUTSIDE) && stage_get_course_id() != COURSE_SPIRAL)
                     return;
-                if (effect_rand15() % 2)
-                    camera->next_shot = LIVE_SHOT_MOUNTED;
-                else
-                    camera->next_shot = LIVE_SHOT_RIVAL;
-                camera->flags &= ~LIVE_CAMERA_KEEP_SHOT;
+                live_camera_pick_mounted_or_rival(camera);
             }
             if (stage_get_course_id() != COURSE_MOBIUS_RING)
                 return;
@@ -1348,11 +1340,7 @@ static void live_camera_override_next_shot(LiveCamera *camera) {
                 return;
             if (progress->lap_distance < 1800.0f)
                 return;
-            if (effect_rand15() % 2)
-                camera->next_shot = LIVE_SHOT_MOUNTED;
-            else
-                camera->next_shot = LIVE_SHOT_RIVAL;
-            camera->flags &= ~LIVE_CAMERA_KEEP_SHOT;
+            live_camera_pick_mounted_or_rival(camera);
         }
     }
 }
@@ -1697,6 +1685,17 @@ void live_camera_update_shake(LiveCamera *camera) {
     }
 }
 
+static inline void live_camera_toggle_timer(LiveCamera *camera) {
+    f64 timer;
+
+    timer = camera->timer;
+    if (timer > 210.0) {
+        camera->timer = 0;
+    } else {
+        camera->timer = 210;
+    }
+}
+
 void live_camera_pick_next_shot(LiveCamera *camera) {
     u8 mode_or_shot;
     f64 timer;
@@ -1709,12 +1708,7 @@ void live_camera_pick_next_shot(LiveCamera *camera) {
     if (mode_or_shot == 1 && (camera->flags & LIVE_CAMERA_LISTED_COURSE) != 0) {
         mode_or_shot = LIVE_SHOT_COURSE;
         camera->next_shot = mode_or_shot;
-        timer = camera->timer;
-        if (timer > 210.0) {
-            camera->timer = 0;
-        } else {
-            camera->timer = 210;
-        }
+        live_camera_toggle_timer(camera);
         return;
     } else {
         if (mode_or_shot == 0) {
@@ -1770,12 +1764,7 @@ void live_camera_pick_next_shot(LiveCamera *camera) {
             }
         }
     }
-    timer = camera->timer;
-    if (timer > 210.0) {
-        camera->timer = 0;
-    } else {
-        camera->timer = 210;
-    }
+    live_camera_toggle_timer(camera);
     if (camera_get_mode() == VIEWS_THREE_AND_LIVE) {
         rnd = rand15();
         car_rnd = rnd;
@@ -1786,19 +1775,10 @@ void live_camera_pick_next_shot(LiveCamera *camera) {
                 first_car = camera->car_index;
                 do {
                     camera->car_index++;
-                    if (camera->car_index >= car_get_count()) {
-                        camera->car_index = 0;
-                    }
-                    if (camera->car_index < 0) {
-                        camera->car_index = car_get_count() - 1;
-                    }
+                    live_camera_wrap_car_index(camera);
                 } while ((car_get_flags(camera->car_index) & skip_flags) != 0 && first_car != camera->car_index);
                 if (first_car == camera->car_index) {
-                    camera_set_forced_view_count(1);
-                    camera_set_first_view_car(camera->car_index);
-                    camera_set_type(CAMERA_TYPE_CARS, 0);
-                    camera_set_first_view_car(camera->car_index);
-                    camera_set_forced_view_count(0);
+                    live_camera_show_car(camera);
                     return;
                 }
             }
@@ -1882,6 +1862,36 @@ void live_camera_init_stage_shot(LiveCamera *shot) {
     shot->pers = t.pers;
 }
 
+static inline void live_camera_step_preset(LiveCamera *cam) {
+    if ((pad_buttons[0].pressed.analog >> PAD_STICK_RIGHT) & 1) {
+        cam->next_shot_preset++;
+    }
+    if (pad_buttons[0].pressed.analog & (1 << PAD_STICK_LEFT)) {
+        cam->next_shot_preset--;
+    }
+}
+
+static inline void live_camera_wrap_preset(s32 count, LiveCamera *cam) {
+    s32 last;
+
+    last = count - 1;
+    if (cam->next_shot_preset > last) {
+        cam->next_shot_preset = 0;
+    }
+    if (cam->next_shot_preset < 0) {
+        cam->next_shot_preset = last;
+    }
+}
+
+static inline void live_camera_update_ease_speed(void) {
+    live_camera_shot_ease.remaining -= 1.0f;
+    if (live_camera_shot_ease.remaining < live_camera_shot_ease.total / 2.0f) {
+        live_camera_shot_ease.speed -= live_camera_shot_ease.accel;
+    } else {
+        live_camera_shot_ease.speed += live_camera_shot_ease.accel;
+    }
+}
+
 void live_camera_update_stage_shot(LiveCamera *cam) {
     LiveCameraKey *key;
     s32 count;
@@ -1896,19 +1906,8 @@ void live_camera_update_stage_shot(LiveCamera *cam) {
     if (cam->mode == LIVE_MODE_SELECT) {
         count = (s16)raw;
         if (game_is_menu_open() == 0) {
-            if ((pad_buttons[0].pressed.analog >> PAD_STICK_RIGHT) & 1) {
-                cam->next_shot_preset++;
-            }
-            if (pad_buttons[0].pressed.analog & (1 << PAD_STICK_LEFT)) {
-                cam->next_shot_preset--;
-            }
-            last = count - 1;
-            if (cam->next_shot_preset > last) {
-                cam->next_shot_preset = 0;
-            }
-            if (cam->next_shot_preset < 0) {
-                cam->next_shot_preset = last;
-            }
+            live_camera_step_preset(cam);
+            live_camera_wrap_preset(count, cam);
         }
     }
     if (cam->timer != 0) {
@@ -1923,12 +1922,7 @@ void live_camera_update_stage_shot(LiveCamera *cam) {
             cam->roll = from.roll + (s16)(t * (to.roll - from.roll));
             break;
         case CAMERA_EASE_IN_OUT:
-            live_camera_shot_ease.remaining -= 1.0f;
-            if (live_camera_shot_ease.remaining < live_camera_shot_ease.total / 2.0f) {
-                live_camera_shot_ease.speed -= live_camera_shot_ease.accel;
-            } else {
-                live_camera_shot_ease.speed += live_camera_shot_ease.accel;
-            }
+            live_camera_update_ease_speed();
             t = live_camera_shot_ease.t += live_camera_shot_ease.speed;
             mathutil_vec_lerp(&from.pos, &to.pos, &cam->pos, t);
             mathutil_vec_lerp(&from.at, &to.at, &cam->intr, t);
@@ -2120,13 +2114,7 @@ void live_camera_update_course_shot(LiveCamera *cam) {
             if (flag) {
                 cam->next_shot_preset--;
             }
-            last = count - 1;
-            if (cam->next_shot_preset > last) {
-                cam->next_shot_preset = 0;
-            }
-            if (cam->next_shot_preset < 0) {
-                cam->next_shot_preset = last;
-            }
+            live_camera_wrap_preset(count, cam);
         }
         break;
     case LIVE_MODE_COURSE:
@@ -2203,12 +2191,7 @@ void live_camera_update_course_shot(LiveCamera *cam) {
     case LIVE_SHOT_DRIFT_NO_ZOOM:
         live_camera_stop_shake();
         if (rec->kind == LIVE_SHOT_TRAVEL) {
-            live_camera_shot_ease.remaining -= 1.0f;
-            if (live_camera_shot_ease.remaining < live_camera_shot_ease.total / 2.0f) {
-                live_camera_shot_ease.speed -= live_camera_shot_ease.accel;
-            } else {
-                live_camera_shot_ease.speed += live_camera_shot_ease.accel;
-            }
+            live_camera_update_ease_speed();
             live_camera_shot_ease.t += live_camera_shot_ease.speed;
             mathutil_vec_lerp(&rec->pos, &rec->target_pos, &cam->pos, live_camera_shot_ease.t);
         } else {
@@ -2281,12 +2264,7 @@ void live_camera_update_offset_shot(LiveCamera *cam) {
     f32 sect_param;
 
     if (cam->mode == LIVE_MODE_SELECT && game_is_menu_open() == 0) {
-        if ((pad_buttons[0].pressed.analog >> PAD_STICK_RIGHT) & 1) {
-            cam->next_shot_preset++;
-        }
-        if (pad_buttons[0].pressed.analog & (1 << PAD_STICK_LEFT)) {
-            cam->next_shot_preset--;
-        }
+        live_camera_step_preset(cam);
         if (cam->next_shot_preset > 5) {
             cam->next_shot_preset = 0;
         }
@@ -2451,12 +2429,7 @@ void live_camera_update_sweep_shot(LiveCamera *cam) {
     f32 buf;
 
     if (cam->mode == LIVE_MODE_SELECT && game_is_menu_open() == 0) {
-        if ((pad_buttons[0].pressed.analog >> PAD_STICK_RIGHT) & 1) {
-            cam->next_shot_preset++;
-        }
-        if (pad_buttons[0].pressed.analog & (1 << PAD_STICK_LEFT)) {
-            cam->next_shot_preset--;
-        }
+        live_camera_step_preset(cam);
         if (cam->next_shot_preset > 8) {
             cam->next_shot_preset = 0;
         }
@@ -2576,12 +2549,7 @@ void live_camera_update_rival_shot(LiveCamera *cam) {
     switch (cam->mode) {
     case LIVE_MODE_SELECT:
         if (cam->mode == LIVE_MODE_SELECT && game_is_menu_open() == 0) {
-            if ((pad_buttons[0].pressed.analog >> PAD_STICK_RIGHT) & 1) {
-                cam->next_shot_preset++;
-            }
-            if (pad_buttons[0].pressed.analog & (1 << PAD_STICK_LEFT)) {
-                cam->next_shot_preset--;
-            }
+            live_camera_step_preset(cam);
             if (cam->next_shot_preset > 1) {
                 cam->next_shot_preset = 0;
             }

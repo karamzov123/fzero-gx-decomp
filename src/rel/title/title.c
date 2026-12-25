@@ -653,6 +653,16 @@ void title_warning_main(void) {
 void title_warning_exit(void) {
 }
 
+static inline void title_preload_select(void) {
+    scene_models_preload(SCENE_MODELS_SEL);
+    bitmap_preload(IMAGE_GROUP_SEL);
+    bitmap_preload(IMAGE_GROUP_SEL1P);
+    bitmap_preload(IMAGE_GROUP_SEL4P);
+    bitmap_preload(IMAGE_GROUP_SELGF);
+    bitmap_preload(IMAGE_GROUP_SEL1W);
+    bitmap_preload(IMAGE_GROUP_SELTA);
+}
+
 /* 15-bit random number. */
 void title_logo_init(void) {
     char name[0x20];
@@ -710,13 +720,7 @@ void title_logo_init(void) {
         load_queue_file("movie/story00.txt", LOAD_CMD_FILE);
         load_queue_file("movie/story01A.txt", LOAD_CMD_FILE);
         load_queue_file("vehicle/vehicle_sel.arc.lz", LOAD_CMD_FILE);
-        scene_models_preload(SCENE_MODELS_SEL);
-        bitmap_preload(IMAGE_GROUP_SEL);
-        bitmap_preload(IMAGE_GROUP_SEL1P);
-        bitmap_preload(IMAGE_GROUP_SEL4P);
-        bitmap_preload(IMAGE_GROUP_SELGF);
-        bitmap_preload(IMAGE_GROUP_SEL1W);
-        bitmap_preload(IMAGE_GROUP_SELTA);
+        title_preload_select();
     }
     screen_fade_set_alpha(0.0f);
     sound_mode_init();
@@ -4960,13 +4964,7 @@ void title_demo_main(void) {
     sprite_clear_wide_anchor();
     if (!title_demo_menu_files_queued) {
         load_queue_file("vehicle/vehicle_sel.arc.lz", LOAD_CMD_FILE);
-        scene_models_preload(SCENE_MODELS_SEL);
-        bitmap_preload(IMAGE_GROUP_SEL);
-        bitmap_preload(IMAGE_GROUP_SEL1P);
-        bitmap_preload(IMAGE_GROUP_SEL4P);
-        bitmap_preload(IMAGE_GROUP_SELGF);
-        bitmap_preload(IMAGE_GROUP_SEL1W);
-        bitmap_preload(IMAGE_GROUP_SELTA);
+        title_preload_select();
         title_demo_menu_files_queued = 1.0f;
     }
 }
@@ -5303,6 +5301,29 @@ void title_memcard_init(void) {
 /* Japanese full-width text to ASCII, see below. */
 u8 *title_find_half_width_char(u8 *key);
 
+static inline void title_update_no_card_choice(void) {
+    move_yes_no(&title_memcard_yes_no_cursor);
+    if (PAD_PRESSED(PAD_A)) {
+        if (title_memcard_yes_no_cursor == 0) {
+            sound_se_play(SE_DIALOG_DECIDE);
+            title_memcard_state[0] = TITLE_CARD_NOT_LOADED;
+            memcard_reset_game_data();
+            game_progress_init();
+        } else {
+            sound_se_play(SE_DIALOG_CANCEL);
+            title_memcard_state[0] = TITLE_CARD_RETRY;
+        }
+    }
+}
+
+static inline void title_draw_press_a(void) {
+    draw_line(title_msg_press_a[main_language], 320.0f);
+    if (PAD_PRESSED(PAD_A)) {
+        title_memcard_state[0] = TITLE_CARD_CHECK_LAST_SLOT;
+        sound_se_play(SE_DIALOG_DECIDE);
+    }
+}
+
 /* The memory card scene. */
 void title_memcard_main(void) {
     MemcardRequest request;
@@ -5427,18 +5448,7 @@ void title_memcard_main(void) {
 #endif
         draw_line(title_msg_cannot_load[main_language], 240.0f);
         ASK_YES_NO(&title_memcard_yes_no_cursor);
-        move_yes_no(&title_memcard_yes_no_cursor);
-        if (PAD_PRESSED(PAD_A)) {
-            if (title_memcard_yes_no_cursor == 0) {
-                sound_se_play(SE_DIALOG_DECIDE);
-                title_memcard_state[0] = TITLE_CARD_NOT_LOADED;
-                memcard_reset_game_data();
-                game_progress_init();
-            } else {
-                sound_se_play(SE_DIALOG_CANCEL);
-                title_memcard_state[0] = TITLE_CARD_RETRY;
-            }
-        }
+        title_update_no_card_choice();
         break;
     case TITLE_CARD_WRONG_DEVICE:
         title_memcard_yes_no_cursor = 1;
@@ -5453,18 +5463,7 @@ void title_memcard_main(void) {
 #if VERSION == VERSION_JPN
         draw_line(title_msg_cannot_load[main_language], 240.0f);
         ASK_YES_NO(&title_memcard_yes_no_cursor);
-        move_yes_no(&title_memcard_yes_no_cursor);
-        if (PAD_PRESSED(PAD_A)) {
-            if (title_memcard_yes_no_cursor == 0) {
-                sound_se_play(SE_DIALOG_DECIDE);
-                title_memcard_state[0] = TITLE_CARD_NOT_LOADED;
-                memcard_reset_game_data();
-                game_progress_init();
-            } else {
-                sound_se_play(SE_DIALOG_CANCEL);
-                title_memcard_state[0] = TITLE_CARD_RETRY;
-            }
-        }
+        title_update_no_card_choice();
 #else
         draw_line(title_msg_continue_retry[main_language], 280.0f);
         if (PAD_PRESSED(PAD_A)) {
@@ -5493,18 +5492,7 @@ void title_memcard_main(void) {
         draw_message(title_msg_no_card[main_language]);
         draw_line(title_msg_cannot_load[main_language], 240.0f);
         ASK_YES_NO(&title_memcard_yes_no_cursor);
-        move_yes_no(&title_memcard_yes_no_cursor);
-        if (PAD_PRESSED(PAD_A)) {
-            if (title_memcard_yes_no_cursor == 0) {
-                sound_se_play(SE_DIALOG_DECIDE);
-                title_memcard_state[0] = TITLE_CARD_NOT_LOADED;
-                memcard_reset_game_data();
-                game_progress_init();
-            } else {
-                sound_se_play(SE_DIALOG_CANCEL);
-                title_memcard_state[0] = TITLE_CARD_RETRY;
-            }
-        }
+        title_update_no_card_choice();
         break;
     case TITLE_CARD_NOT_LOADED:
         draw_window();
@@ -5772,11 +5760,7 @@ void title_memcard_main(void) {
         }
         draw_window();
         draw_line(title_msg_load_failed[main_language], 210.0f);
-        draw_line(title_msg_press_a[main_language], 320.0f);
-        if (PAD_PRESSED(PAD_A)) {
-            title_memcard_state[0] = TITLE_CARD_CHECK_LAST_SLOT;
-            sound_se_play(SE_DIALOG_DECIDE);
-        }
+        title_draw_press_a();
         break;
     case TITLE_CARD_NO_SPACE:
         if (memcard_get_busy_slots() != 0) {
@@ -5819,11 +5803,7 @@ void title_memcard_main(void) {
         }
         draw_window();
         draw_line(title_msg_save_failed[main_language], 210.0f);
-        draw_line(title_msg_press_a[main_language], 320.0f);
-        if (PAD_PRESSED(PAD_A)) {
-            title_memcard_state[0] = TITLE_CARD_CHECK_LAST_SLOT;
-            sound_se_play(SE_DIALOG_DECIDE);
-        }
+        title_draw_press_a();
         break;
     case TITLE_CARD_RETRY:
         if (memcard_get_busy_slots() != 0) {
@@ -5862,11 +5842,7 @@ void title_memcard_main(void) {
         }
         draw_window();
         draw_line(title_msg_load_failed[main_language], 210.0f);
-        draw_line(title_msg_press_a[main_language], 320.0f);
-        if (PAD_PRESSED(PAD_A)) {
-            title_memcard_state[0] = TITLE_CARD_CHECK_LAST_SLOT;
-            sound_se_play(SE_DIALOG_DECIDE);
-        }
+        title_draw_press_a();
         break;
     case TITLE_CARD_CHECK_LAST_SLOT:
         if (memcard_read_last_slot_space_info() != 0) {

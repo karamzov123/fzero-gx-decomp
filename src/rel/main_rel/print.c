@@ -26,6 +26,14 @@ s32 print_all_str_warned;
 s32 print_ps_comm_warned;
 s32 print_bss_pad[3];
 
+static inline void debug_print_move_entry(s32 i, s32 n, char *name) {
+    if (i != 0) {
+        debug_print_entries[n] = debug_print_entries[i];
+        strcpy(debug_print_entry.name, name);
+    }
+    debug_print_entries[n].name = debug_print_entry.name;
+}
+
 void debug_print_flush_buffer(void) {
     s32 dup[0x100];
     s32 i;
@@ -40,11 +48,7 @@ void debug_print_flush_buffer(void) {
         if (debug_print_entries[i].flags & 1) {
             name = debug_print_entries[i].name;
             len = strlen(name);
-            if (i != 0) {
-                debug_print_entries[n] = debug_print_entries[i];
-                strcpy(debug_print_entry.name, name);
-            }
-            debug_print_entries[n].name = debug_print_entry.name;
+            debug_print_move_entry(i, n, name);
             n++;
             debug_print_entry.name += len + 1;
         }
@@ -74,11 +78,7 @@ void debug_print_flush_buffer(void) {
         if (dup[i] == 0) {
             len = strlen(debug_print_entries[i].name);
             name = debug_print_entries[i].name;
-            if (i != 0) {
-                debug_print_entries[n] = debug_print_entries[i];
-                strcpy(debug_print_entry.name, name);
-            }
-            debug_print_entries[n].name = debug_print_entry.name;
+            debug_print_move_entry(i, n, name);
             n++;
             debug_print_entry.name += len + 1;
         }

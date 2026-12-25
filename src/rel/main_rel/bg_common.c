@@ -1029,6 +1029,15 @@ enum {
     STARTER_PASS_CENTER
 };
 
+static inline void starter_draw_null_model(StarterRecord *state, s32 is_four_view, AvModelArchive **models) {
+    objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
+    mathutil_mtxA_peek();
+    mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * state->angle);
+    if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
+    gxutil_load_pos_nrm_mtxA();
+    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[RACE_MODEL_NULL6].model);
+}
+
 void StarterDisp(void *context) {
     Vec3 *vertices;
     CubeFace *face;
@@ -1115,12 +1124,7 @@ void StarterDisp(void *context) {
                 }
                 if (pass == STARTER_PASS_NORMAL) {
                     mathutil_mtxA_from_identity();
-                    objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
-                    mathutil_mtxA_peek();
-                    mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * state->angle);
-                    if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
-                    gxutil_load_pos_nrm_mtxA();
-                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[RACE_MODEL_NULL6].model);
+                    starter_draw_null_model(state, is_four_view, models);
                 } else if (pass == STARTER_PASS_CENTER) {
                     mathutil_mtxA_from_identity();
                     objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
@@ -1135,12 +1139,7 @@ void StarterDisp(void *context) {
                 } else if (pass == STARTER_PASS_MIRRORED) {
                     mathutil_mtxA_from_translate_xyz(1.0f, 0.0f, 0.0f);
                     mathutil_mtxA_scale_xyz(-1.0f, 1.0f, 1.0f);
-                    objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
-                    mathutil_mtxA_peek();
-                    mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * state->angle);
-                    if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
-                    gxutil_load_pos_nrm_mtxA();
-                    objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[RACE_MODEL_NULL6].model);
+                    starter_draw_null_model(state, is_four_view, models);
                 }
                 mathutil_mtxA_pop();
                 if (pass == STARTER_PASS_MIRRORED) av_disp_set_cull_flip(0);
@@ -1301,10 +1300,7 @@ void rain_init_view(RainWork *rain, s32 view) {
 extern void camera_get_view_interest(u8 index, Vec3 *out);
 extern void camera_get_view_up(u8 index, Vec3 *out);
 extern s8 camera_get_mode(void);
-void rain_get_view_axes(u32 view, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
-    camera_get_view_pos(view, pos);
-    camera_get_view_interest(view, dir);
-    camera_get_view_up(view, up);
+static inline void rain_calc_side_axis(Vec3 *up, Vec3 *dir, Vec3 *pos, Vec3 *side) {
     if (camera_get_mode() == 9) {
         up->x = 0.0f;
         up->y = 1.0f;
@@ -1313,6 +1309,13 @@ void rain_get_view_axes(u32 view, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
     psvec_sub(dir, pos, dir);
     mathutil_vec_normalize_len(dir);
     mathutil_vec_cross_prod(dir, up, side);
+}
+
+void rain_get_view_axes(u32 view, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
+    camera_get_view_pos(view, pos);
+    camera_get_view_interest(view, dir);
+    camera_get_view_up(view, up);
+    rain_calc_side_axis(up, dir, pos, side);
 }
 
 extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
@@ -1373,14 +1376,7 @@ static inline void rain_get_view_axes_inline(u32 id, Vec3 *pos, Vec3 *up, Vec3 *
     camera_get_view_pos(id, pos);
     camera_get_view_interest(id, dir);
     camera_get_view_up(id, up);
-    if (camera_get_mode() == 9) {
-        up->x = 0.0f;
-        up->y = 1.0f;
-        up->z = 0.0f;
-    }
-    psvec_sub(dir, pos, dir);
-    mathutil_vec_normalize_len(dir);
-    mathutil_vec_cross_prod(dir, up, side);
+    rain_calc_side_axis(up, dir, pos, side);
 }
 
 /* the body of rain_spawn_drop, which retail inlines here */

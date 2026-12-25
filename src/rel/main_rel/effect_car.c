@@ -603,6 +603,15 @@ static inline f32 effect_car_colip_nearest_view_dist(Vec3 *pos) {
     return d;
 }
 
+static inline void effect_car_start_thunder(EffectObject *effect) {
+    if (effect->per_type_int == 0) {
+        effect->per_type_state |= THUNDER_ACTIVE | THUNDER_STARTS;
+    } else {
+        effect->per_type_state |= THUNDER_ACTIVE;
+    }
+    effect->per_type_int = 30;
+}
+
 void effect_car_colip_update(EffectObject *effect) {
     EffectObject thunder;
     EffectObject spark;
@@ -660,12 +669,7 @@ void effect_car_colip_update(EffectObject *effect) {
             effect->per_type_int--;
         }
         if (power > 0.0f && speed > 0.0f && (car_get_flags(effect->car_index) & BODY_HIT_WALL)) {
-            if (effect->per_type_int == 0) {
-                effect->per_type_state |= THUNDER_ACTIVE | THUNDER_STARTS;
-            } else {
-                effect->per_type_state |= THUNDER_ACTIVE;
-            }
-            effect->per_type_int = 30;
+            effect_car_start_thunder(effect);
         } else if (speed > 0.0f) {
             s16 index;
             s16 type;
@@ -674,12 +678,7 @@ void effect_car_colip_update(EffectObject *effect) {
                     if (phys_get_obj(type, index)->flags & PHYS_EFFECT) {
                         normal = phys_get_obj(type, index)->car_momentum_after_hit;
                         power = 4.0f * mathutil_vec_normalize_len(&normal);
-                        if (effect->per_type_int == 0) {
-                            effect->per_type_state |= THUNDER_ACTIVE | THUNDER_STARTS;
-                        } else {
-                            effect->per_type_state |= THUNDER_ACTIVE;
-                        }
-                        effect->per_type_int = 30;
+                        effect_car_start_thunder(effect);
                         phys_get_obj(type, index)->flags &= ~PHYS_EFFECT;
                         break;
                     }

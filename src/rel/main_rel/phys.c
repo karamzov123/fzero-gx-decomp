@@ -1698,6 +1698,18 @@ void phys_find_obj_placed_objects(PhysObj *obj) {
     }
 }
 
+static inline void phys_set_static_flags(PhysObj *obj) {
+    psvec_scale(&obj->scale, 1.0f, &obj->scale);
+    obj->flags |= PHYS_UPD_LOAD_NRM;
+    obj->flags |= PHYS_INFCAR;
+    obj->flags |= PHYS_NOSENT;
+    obj->flags |= PHYS_NOGRAVITY;
+    obj->flags |= PHYS_NOCOLI_PHYS;
+    obj->flags |= PHYS_NOCOLI_STG;
+    obj->flags |= PHYS_STOP;
+    obj->flags |= PHYS_OBEY_STCOLI;
+}
+
 void phys_init_obj(s16 type, s16 index, PhysObj *obj) {
     s16 obj_type;
     f32 type_radius;
@@ -1788,15 +1800,7 @@ void phys_init_obj(s16 type, s16 index, PhysObj *obj) {
                 obj->model = 0;
             }
         }
-        psvec_scale(&obj->scale, 1.0f, &obj->scale);
-        obj->flags |= PHYS_UPD_LOAD_NRM;
-        obj->flags |= PHYS_INFCAR;
-        obj->flags |= PHYS_NOSENT;
-        obj->flags |= PHYS_NOGRAVITY;
-        obj->flags |= PHYS_NOCOLI_PHYS;
-        obj->flags |= PHYS_NOCOLI_STG;
-        obj->flags |= PHYS_STOP;
-        obj->flags |= PHYS_OBEY_STCOLI;
+        phys_set_static_flags(obj);
         obj->flags |= PHYS_IGN_UPVEC;
         obj->flags |= PHYS_DMG_CAR;
         obj->flags |= PHYS_POST_BG;
@@ -1825,15 +1829,7 @@ void phys_init_obj(s16 type, s16 index, PhysObj *obj) {
                 obj->model = 0;
             }
         }
-        psvec_scale(&obj->scale, 1.0f, &obj->scale);
-        obj->flags |= PHYS_UPD_LOAD_NRM;
-        obj->flags |= PHYS_INFCAR;
-        obj->flags |= PHYS_NOSENT;
-        obj->flags |= PHYS_NOGRAVITY;
-        obj->flags |= PHYS_NOCOLI_PHYS;
-        obj->flags |= PHYS_NOCOLI_STG;
-        obj->flags |= PHYS_STOP;
-        obj->flags |= PHYS_OBEY_STCOLI;
+        phys_set_static_flags(obj);
         obj->flags |= PHYS_POST_BG;
         break;
     }

@@ -721,6 +721,16 @@ void winning_run_init(void) {
     SndSendCommand(SE_WINNING_RUN_2);
 }
 
+static inline void winning_run_show_podium(void) {
+    camera_set_type(CAMERA_TYPE_LIVE_4, 0);
+    fade_begin(SCREEN_FADE_IN, 15, winning_disp_event_manager);
+    winning_activate_robs();
+    bg_win_gx_hide_all();
+    bg_win_gx_show_podium();
+    bg_win_gx_show_ground();
+    winning_winner_robs_visible = 1;
+}
+
 void winning_run_update(void) {
     CarBody *car;
     s16 index;
@@ -774,13 +784,7 @@ void winning_run_update(void) {
             if (load_is_busy() == 0) {
                 winning_load_other_robs();
             }
-            camera_set_type(CAMERA_TYPE_LIVE_4, 0);
-            fade_begin(SCREEN_FADE_IN, 15, winning_disp_event_manager);
-            winning_activate_robs();
-            bg_win_gx_hide_all();
-            bg_win_gx_show_podium();
-            bg_win_gx_show_ground();
-            winning_winner_robs_visible = 1;
+            winning_run_show_podium();
         }
         if (winning_frame == 2280) {
             fade_begin(SCREEN_FADE_OUT, 120, winning_disp_event_manager);
@@ -825,13 +829,7 @@ void winning_run_update(void) {
         }
         if (winning_frame == 3307) {
             if (load_is_busy() == 0) winning_load_other_robs();
-            camera_set_type(CAMERA_TYPE_LIVE_4, 0);
-            fade_begin(SCREEN_FADE_IN, 15, winning_disp_event_manager);
-            winning_activate_robs();
-            bg_win_gx_hide_all();
-            bg_win_gx_show_podium();
-            bg_win_gx_show_ground();
-            winning_winner_robs_visible = 1;
+            winning_run_show_podium();
         }
         if (winning_frame == 4680) bg_win_gx_hide_podium_spot();
         if (winning_frame == winning_timeline.thanks_frame) winning_begin_exit();
@@ -851,13 +849,7 @@ void winning_run_update(void) {
                 return;
             }
             if (load_is_busy() == 0 && !(winning_flags & WINNING_NOT_PLACED)) winning_load_other_robs();
-            camera_set_type(CAMERA_TYPE_LIVE_4, 0);
-            fade_begin(SCREEN_FADE_IN, 15, winning_disp_event_manager);
-            winning_activate_robs();
-            bg_win_gx_hide_all();
-            bg_win_gx_show_podium();
-            bg_win_gx_show_ground();
-            winning_winner_robs_visible = 1;
+            winning_run_show_podium();
         }
         if (winning_frame == 4680) bg_win_gx_hide_podium_spot();
         if (winning_frame == winning_timeline.thanks_frame) {
@@ -1195,6 +1187,14 @@ void winning_load_winner_rob(s16 id, s16 slot, s16 index, u32 lod_mask) {
     event_set("RobDispClip", RobDispClip, rob, 10);
 }
 
+static inline void winning_update_rob_lod(Rob *rob) {
+    if (winning_highlight_active != 0 && rob->winner == winning_highlight_place) {
+        rob->lod = 2;
+    } else {
+        rob->lod = 3;
+    }
+}
+
 void winning_update_winner_rob(Rob *rob) {
     u32 color;
     s32 bit;
@@ -1203,19 +1203,11 @@ void winning_update_winner_rob(Rob *rob) {
     case CHARA_DAI:
     case CHARA_SAN:
     case CHARA_GEN:
-        if (winning_highlight_active != 0 && rob->winner == winning_highlight_place) {
-            rob->lod = 2;
-        } else {
-            rob->lod = 3;
-        }
+        winning_update_rob_lod(rob);
         break;
     case CHARA_SHIO:
     case CHARA_GOMA:
-        if (winning_highlight_active != 0 && rob->winner == winning_highlight_place) {
-            rob->lod = 2;
-        } else {
-            rob->lod = 3;
-        }
+        winning_update_rob_lod(rob);
         break;
     default:
         if ((winning_flags & WINNING_ROBS_SHOWN) && !(winning_flags & WINNING_VS_BATTLE)) {
