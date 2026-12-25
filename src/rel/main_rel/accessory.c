@@ -3018,7 +3018,7 @@ void accessory_init_arrow_mant(Accessory *rope) {
 }
 
 static inline f32 accessory_randf(f32 scale) {
- return scale * (rand15() / 32767.0f);
+ return scale * RAND01();
 }
 
 void accessory_update_arrow_mant(Accessory *acc) {

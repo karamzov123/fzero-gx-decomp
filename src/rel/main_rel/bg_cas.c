@@ -384,9 +384,9 @@ static void bg_cas_set_coin_pos(PhysObj *coin, Vec3 *out, Vec3 *local_pos) {
 
     /* position: box center offset by a random point of the box */
     psvec_scale(&bg_cas_coin_spawner.box_size, -0.5f, local_pos);
-    dx = bg_cas_coin_spawner.box_size.x * (rand15() / 32767.0f);
-    dy = bg_cas_coin_spawner.box_size.y * (rand15() / 32767.0f);
-    dz = bg_cas_coin_spawner.box_size.z * (rand15() / 32767.0f);
+    dx = bg_cas_coin_spawner.box_size.x * RAND01();
+    dy = bg_cas_coin_spawner.box_size.y * RAND01();
+    dz = bg_cas_coin_spawner.box_size.z * RAND01();
     local_pos->x += dx;
     local_pos->y += dy;
     local_pos->z += dz;

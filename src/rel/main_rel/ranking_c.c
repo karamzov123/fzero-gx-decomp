@@ -260,7 +260,7 @@ s32 bg_rai_register_entry(s32 kind, CourseObject *object) {
         } else {
             record->active = 0;
         }
-        magnitude = 10.0 * (0.8 + (rand15() / 32767.0f) * 0.2);
+        magnitude = 10.0 * (0.8 + RAND01() * 0.2);
         axis = rand15() % 3;
         switch (axis) {
         case 0:

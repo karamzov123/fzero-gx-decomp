@@ -141,4 +141,7 @@ typedef struct EffectNode {
     EffectObject *effect;
 } EffectNode;
 
+/* A random number from 0 to 1 (effect.c). */
+#define EFFECT_RAND01() (effect_rand15() / 32767.0f)
+
 #endif

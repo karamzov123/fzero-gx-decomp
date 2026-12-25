@@ -387,10 +387,9 @@ void bg_met_draw_comets(BgMetWork *owner) {
 }
 
 /* random fraction in [0, 1] */
-#define RAND_FRAC() ((f32)(u16)effect_rand15() / 32767.0f)
 
 /* velocity jittered by up to 10% */
-#define JITTER(v) (0.9 * (v) + 0.1 * (v) * RAND_FRAC())
+#define JITTER(v) (0.9 * (v) + 0.1 * (v) * RANDF())
 
 void bg_met_init_comet_particles(BgMetComet *em) {
     s32 i;
@@ -400,7 +399,7 @@ void bg_met_init_comet_particles(BgMetComet *em) {
     p = em->particles;
     memset(p, 0, sizeof(em->particles));
     for (i = 0; i < 20; i++, p++) {
-        p->life = 30.0f + 10.0f * RAND_FRAC();
+        p->life = 30.0f + 10.0f * RANDF();
         p->pos = em->pos;
         p->prev = em->pos;
         v = em->vel.x;
@@ -410,7 +409,7 @@ void bg_met_init_comet_particles(BgMetComet *em) {
         v = em->vel.z;
         p->vel.z = JITTER(v);
         p->rot = effect_rand15();
-        p->rotVel = (s32)(1280.0 * (RAND_FRAC() - 0.5)) + 512;
+        p->rotVel = (s32)(1280.0 * (RANDF() - 0.5)) + 512;
         p->alpha = 1.0f;
         p->size = 22.0f * em->size;
     }
@@ -427,7 +426,7 @@ void bg_met_update_comet_particles(BgMetComet *em) {
             p->life--;
         }
         if (p->life <= 0 && em->life > 0) {
-            p->life = 30.0f + 10.0f * RAND_FRAC();
+            p->life = 30.0f + 10.0f * RANDF();
             p->pos = em->pos;
             p->prev = em->pos;
             v = em->vel.x;
@@ -437,7 +436,7 @@ void bg_met_update_comet_particles(BgMetComet *em) {
             v = em->vel.z;
             p->vel.z = JITTER(v);
             p->rot = effect_rand15();
-            p->rotVel = (s32)(1280.0 * (RAND_FRAC() - 0.5)) + 512;
+            p->rotVel = (s32)(1280.0 * (RANDF() - 0.5)) + 512;
             p->alpha = 1.0f;
             p->size = 22.0f * em->size;
         }

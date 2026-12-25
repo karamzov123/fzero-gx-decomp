@@ -1075,6 +1075,13 @@ static inline s32 rob_get_first_arc(s32 *slots) {
     return value;
 }
 
+/* Sets the motion of a part if the model has it. */
+static inline void rob_set_slot_motion(Rob *rob, s32 k, s32 id) {
+    if (rob->slots[k].skeleton != NULL && rob->slots[k].motions != NULL) {
+        rob_set_motion(rob, &rob->slots[k], id);
+    }
+}
+
 void rob_init(Rob *rob, s32 chara_id, u32 mask, u32 mask2) {
     char *name;
     s32 i;
@@ -1245,9 +1252,7 @@ void rob_init(Rob *rob, s32 chara_id, u32 mask, u32 mask2) {
     }
     sprintf(buf, "%s_common.mal", name);
     rob_load_motasglist(rob, buf);
-    if (rob->slots[ROB_BODY].skeleton != NULL && rob->slots[ROB_BODY].motions != NULL) {
-        rob_set_motion(rob, &rob->slots[ROB_BODY], 0);
-    }
+    rob_set_slot_motion(rob, ROB_BODY, 0);
     if (rob->slots[ROB_HAND_R].skeleton != NULL && rob->slots[ROB_HAND_R].motions != NULL) {
         rob_set_motion_by_name(rob, &rob->slots[ROB_HAND_R], "TE_R");
     }
@@ -1450,7 +1455,7 @@ static void rob_blend_lip(Rob *rob) {
 
 /* Static helper. MWCC inlines it into RobExec. The retail link removed its out-of-line copy (strip_allow.txt). */
 static void rob_set_blink_wait(Rob *rob) {
-    rob->blink_wait = (s32)(180.0f * (rand15() / 32767.0f));
+    rob->blink_wait = (s32)(180.0f * RAND01());
 }
 
 static inline void rob_update_part(Rob *rob, RobSlot *slot, u32 index) {
@@ -1939,24 +1944,12 @@ void rob_test_exec(Rob *rob) {
         rob_free(rob);
         rob_load(rob, rob_test_chara_id, 0xF8000000, 0xF0000000);
         if (same) {
-            if (rob->slots[ROB_BODY].skeleton != NULL && rob->slots[ROB_BODY].motions != NULL) {
-                rob_set_motion(rob, &rob->slots[ROB_BODY], id148);
-            }
-            if (rob->slots[ROB_HAND_R].skeleton != NULL && rob->slots[ROB_HAND_R].motions != NULL) {
-                rob_set_motion(rob, &rob->slots[ROB_HAND_R], id168);
-            }
-            if (rob->slots[ROB_HAND_L].skeleton != NULL && rob->slots[ROB_HAND_L].motions != NULL) {
-                rob_set_motion(rob, &rob->slots[ROB_HAND_L], id188);
-            }
-            if (rob->slots[ROB_FACE].skeleton != NULL && rob->slots[ROB_FACE].motions != NULL) {
-                rob_set_motion(rob, &rob->slots[ROB_FACE], part3_motion_id);
-            }
-            if (rob->slots[ROB_LIP].skeleton != NULL && rob->slots[ROB_LIP].motions != NULL) {
-                rob_set_motion(rob, &rob->slots[ROB_LIP], part4_motion_id);
-            }
-            if (rob->slots[ROB_EYE].skeleton != NULL && rob->slots[ROB_EYE].motions != NULL) {
-                rob_set_motion(rob, &rob->slots[ROB_EYE], part5_motion_id);
-            }
+            rob_set_slot_motion(rob, ROB_BODY, id148);
+            rob_set_slot_motion(rob, ROB_HAND_R, id168);
+            rob_set_slot_motion(rob, ROB_HAND_L, id188);
+            rob_set_slot_motion(rob, ROB_FACE, part3_motion_id);
+            rob_set_slot_motion(rob, ROB_LIP, part4_motion_id);
+            rob_set_slot_motion(rob, ROB_EYE, part5_motion_id);
             for (i = 0; i < 20; i++) {
                 if (rob->accessories[i].skeleton != NULL && rob->accessories[i].motions != NULL) {
                     rob_set_motion(rob, &rob->accessories[i], ids[i]);
@@ -2196,24 +2189,12 @@ void rob_test_exec_list_play(Rob *rob) {
         rob_free(rob);
         rob_load(rob, rob_test_chara_id, 0xF8000000, 0xF0000000);
         if (same_character) {
-            if (rob->slots[ROB_BODY].skeleton != NULL && rob->slots[ROB_BODY].motions != NULL) {
-                rob_set_motion(rob, &rob->slots[ROB_BODY], id148);
-            }
-            if (rob->slots[ROB_HAND_R].skeleton != NULL && rob->slots[ROB_HAND_R].motions != NULL) {
-                rob_set_motion(rob, &rob->slots[ROB_HAND_R], id168);
-            }
-            if (rob->slots[ROB_HAND_L].skeleton != NULL && rob->slots[ROB_HAND_L].motions != NULL) {
-                rob_set_motion(rob, &rob->slots[ROB_HAND_L], id188);
-            }
-            if (rob->slots[ROB_FACE].skeleton != NULL && rob->slots[ROB_FACE].motions != NULL) {
-                rob_set_motion(rob, &rob->slots[ROB_FACE], part3_motion_id);
-            }
-            if (rob->slots[ROB_LIP].skeleton != NULL && rob->slots[ROB_LIP].motions != NULL) {
-                rob_set_motion(rob, &rob->slots[ROB_LIP], part4_motion_id);
-            }
-            if (rob->slots[ROB_EYE].skeleton != NULL && rob->slots[ROB_EYE].motions != NULL) {
-                rob_set_motion(rob, &rob->slots[ROB_EYE], part5_motion_id);
-            }
+            rob_set_slot_motion(rob, ROB_BODY, id148);
+            rob_set_slot_motion(rob, ROB_HAND_R, id168);
+            rob_set_slot_motion(rob, ROB_HAND_L, id188);
+            rob_set_slot_motion(rob, ROB_FACE, part3_motion_id);
+            rob_set_slot_motion(rob, ROB_LIP, part4_motion_id);
+            rob_set_slot_motion(rob, ROB_EYE, part5_motion_id);
             for (i = 0; i < 20; i++) {
                 if (rob->accessories[i].skeleton != NULL && rob->accessories[i].motions != NULL) {
                     rob_set_motion(rob, &rob->accessories[i], ids[i]);
@@ -3980,7 +3961,7 @@ static inline void rob_set_fire_tex_mtx(AvModel *model) {
     f32 offset;
     u32 j;
     f32 matrix[3][4];
-        offset = 0.5f * (rand15() / 32767.0f);
+        offset = 0.5f * RAND01();
         material = (AvTexture *)(model + 1);
         for (j = 0; j < model->textureCount; material++, j++) {
             if (material->flags & 0x20000) {
@@ -4066,8 +4047,8 @@ void rob_draw_meka_fire(Rob *rob, Skeleton *skeleton) {
             mathutil_mtxA_translate(&p[order[draw_i]].pos);
         }
         mathutil_mtxA_set_3x3_identity();
-        mathutil_mtxA_scale_xyz(scale * (2.5f + (0.4f * (rand15() / 32767.0f))),
-                    scale * (1.4f + (0.5f * (rand15() / 32767.0f))), 1.0f);
+        mathutil_mtxA_scale_xyz(scale * (2.5f + (0.4f * RAND01())),
+                    scale * (1.4f + (0.5f * RAND01())), 1.0f);
         gxutil_load_pos_nrm_mtxA();
         if (draw_i == 0) index = ord_tbl_get_entry_index(ord_tbl_get_entry_for_pos(&model->center));
         if (index + draw_i < 0x1000) objput_queue_model_at_entry(model, index + draw_i);

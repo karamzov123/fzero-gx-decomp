@@ -2522,7 +2522,7 @@ void sel_disp_car_map_view(void) {
 
 static void sel_update_noise(void) {
     if (game_frame_count % 3 == 0) {
-        sel_noise_value.value = (f32)rand15() / 32767.0f;
+        sel_noise_value.value = RAND01();
     }
 }
 

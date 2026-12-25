@@ -498,9 +498,9 @@ void face_update_pos(FaceListEntry *o) {
         o->pos.z += 0.1 * (1.8f - o->pos.z);
     } else if (o->shake_timer != 0) {
         s = o->shake_timer / 10.0f;
-        tx = 0.5 * (s * (effect_rand15() / 32767.0f - 0.5));
-        ty = s * (effect_rand15() / 32767.0f - 0.5);
-        tz = 1.8f + s * (effect_rand15() / 32767.0f - 0.5);
+        tx = 0.5 * (s * (EFFECT_RAND01() - 0.5));
+        ty = s * (EFFECT_RAND01() - 0.5);
+        tz = 1.8f + s * (EFFECT_RAND01() - 0.5);
         o->pos.x += 0.2 * (tx - o->pos.x);
         o->pos.y += 0.2 * (ty - o->pos.y);
         o->pos.z += 0.2 * (tz - o->pos.z);

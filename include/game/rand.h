@@ -15,4 +15,7 @@ static inline s32 rand15(void) {
     return (game_rand_seed >> 16) & 0x7FFF;
 }
 
+/* A random number from 0 to 1. */
+#define RAND01() (rand15() / 32767.0f)
+
 #endif

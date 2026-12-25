@@ -21,7 +21,6 @@
 
 /* one step of the executable's random generator, game_rand_seed */
 /* a random number in 0..1 */
-#define RAND() ((u16)effect_rand15() / 32767.0f)
 
 /* distance from p to the nearest view (camera_get_view_count views, camera_get_view_pos positions) */
 static inline f32 nearest_camera(Vec3 *p) {
@@ -61,16 +60,16 @@ void bg_lig_spawn_thunder(Vec3 *a, Vec3 *b, s16 kind) {
         Vec3 zero = {0.0f, 0.0f, 0.0f};
         desc.vel = zero;
     }
-    desc.scale = 1.0 + 0.2 * (rand15() / 32767.0f - 0.5);
-    desc.roll_factor = 1.0 + 0.2 * (rand15() / 32767.0f - 0.5);
+    desc.scale = 1.0 + 0.2 * (RAND01() - 0.5);
+    desc.roll_factor = 1.0 + 0.2 * (RAND01() - 0.5);
     desc.per_type_state = kind;
-    s = 0.8f + 0.2f * RAND();
+    s = 0.8f + 0.2f * EFFECT_RAND01();
     desc.color.x = 255.0f * (0.5f * (1.0f + s)) / 255.0f;
     desc.color.y = 224.0f * s / 255.0f;
     desc.color.z = 176.0f * s / 255.0f;
-    desc.dir.x = 0.8f * (RAND() - 0.5f);
-    desc.dir.y = 0.8f * (RAND() - 0.5f);
-    desc.dir.z = 0.8f * (RAND() - 0.5f);
+    desc.dir.x = 0.8f * (EFFECT_RAND01() - 0.5f);
+    desc.dir.y = 0.8f * (EFFECT_RAND01() - 0.5f);
+    desc.dir.z = 0.8f * (EFFECT_RAND01() - 0.5f);
     mathutil_vec_normalize_len(&desc.dir);
     desc.per_type_short_a = 20;
     effect_spawn(&desc);
@@ -141,27 +140,27 @@ void bg_lig_spawn_smoke(Vec3 *pos, f32 scale) {
             desc.model = effect_models->entries[EFFECT_MODEL_45].model;
             for (n = 1; n != 0; n--) {
                 desc.pos = *pos;
-                desc.pos.x += pos_range * (RAND() - 0.5);
-                desc.pos.y += pos_range * (RAND() - 0.5);
-                desc.pos.z += pos_range * (RAND() - 0.5);
+                desc.pos.x += pos_range * (EFFECT_RAND01() - 0.5);
+                desc.pos.y += pos_range * (EFFECT_RAND01() - 0.5);
+                desc.pos.z += pos_range * (EFFECT_RAND01() - 0.5);
                 desc.vel = zero_vec();
-                desc.timer = 60.0f * (1.5f + 0.5f * RAND());
-                desc.vel.x += vel_range * (RAND() - 0.5);
-                desc.vel.z += vel_range * (RAND() - 0.5);
-                desc.vel.y += 0.1 + speed * RAND();
+                desc.timer = 60.0f * (1.5f + 0.5f * EFFECT_RAND01());
+                desc.vel.x += vel_range * (EFFECT_RAND01() - 0.5);
+                desc.vel.z += vel_range * (EFFECT_RAND01() - 0.5);
+                desc.vel.y += 0.1 + speed * EFFECT_RAND01();
                 desc.per_type_state = 14;
                 desc.pos.x -= desc.vel.x;
                 desc.pos.y -= desc.vel.y;
                 desc.pos.z -= desc.vel.z;
                 desc.scale = 1.0 * scale;
                 desc.scale_target = 30.0 * scale;
-                tint = 0.8f + 0.2f * RAND();
+                tint = 0.8f + 0.2f * EFFECT_RAND01();
                 desc.color.x = 221.0f * (0.5f * (1.0f + tint)) / 255.0f;
                 desc.color.y = 221.0f * tint / 255.0f;
                 desc.color.z = 255.0f * tint / 255.0f;
-                desc.end.x = 0.05 + 0.02 * RAND();
+                desc.end.x = 0.05 + 0.02 * EFFECT_RAND01();
                 desc.end.y = 0.2f;
-                desc.per_type_short_a = ANGLE_PER_DEGREE * (RAND() - 0.5);
+                desc.per_type_short_a = ANGLE_PER_DEGREE * (EFFECT_RAND01() - 0.5);
                 effect_spawn(&desc);
             }
         }

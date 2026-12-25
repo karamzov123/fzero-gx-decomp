@@ -729,9 +729,9 @@ void burner_flame_draw_node(OrdTblNode *node) {
             while (rem > 0.0f) {
                 mathutil_mtxA_tf_point(&pos, &b->trail[burner_trail_index][n]);
                 pp->pos = pos;
-                pp->pos.x += 0.2f * (effect_rand15() / 32767.0f - 0.5f);
-                pp->pos.y += 0.2f * (effect_rand15() / 32767.0f - 0.5f);
-                pp->pos.z += 0.2f * (effect_rand15() / 32767.0f - 0.5f);
+                pp->pos.x += 0.2f * (EFFECT_RAND01() - 0.5f);
+                pp->pos.y += 0.2f * (EFFECT_RAND01() - 0.5f);
+                pp->pos.z += 0.2f * (EFFECT_RAND01() - 0.5f);
                 pp->size = 0.70710677f * sz;
                 pp->rotZ = ang;
                 if (rem < 4.0f) {
@@ -821,9 +821,9 @@ void burner_flame_draw_node(OrdTblNode *node) {
                             }
                             {
                                 mathutil_mtxA_tf_point(older, &pp->pos);
-                                pp->pos.x += 0.15f * (effect_rand15() / 32767.0f - 0.5f);
-                                pp->pos.y += 0.15f * (effect_rand15() / 32767.0f - 0.5f);
-                                pp->pos.z += 0.15f * (effect_rand15() / 32767.0f - 0.5f);
+                                pp->pos.x += 0.15f * (EFFECT_RAND01() - 0.5f);
+                                pp->pos.y += 0.15f * (EFFECT_RAND01() - 0.5f);
+                                pp->pos.z += 0.15f * (EFFECT_RAND01() - 0.5f);
                                 pp->size = 0.70710677f * sz * clampf(2.0f * dist_sq, 0.1f, 1.0f);
                                 pp->rotZ = ang;
                                 if (rem < 4.0f) {

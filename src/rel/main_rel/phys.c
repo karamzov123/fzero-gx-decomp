@@ -2331,6 +2331,32 @@ static inline void phys_collide_cars(PhysObj *obj) {
     }
 }
 
+/* Forgets the contacts of the last step; landing and rest are kept for four frames without contact. */
+static inline void phys_begin_step(PhysObj *p) {
+    p->hit_car_mask = 0;
+    if ((p->flags & PHYS_NOCALC) == 0) {
+        if ((p->flags & PHYS_HIT_STG) != 0) {
+            p->stage_hit_time = game_frame_count;
+        }
+        if (game_frame_count - p->stage_hit_time > 4) {
+            p->flags &= ~PHYS_LAND;
+            p->flags &= ~PHYS_STABLE;
+        }
+        if ((p->flags & PHYS_LAND) != 0) {
+            p->land_time = game_frame_count;
+        }
+        if (game_frame_count - p->land_time > 4) {
+            p->flags &= ~PHYS_LAND2STAND;
+        }
+        if ((p->flags & PHYS_LAND2STAND) == 0) {
+            p->cleared_word = 0;
+        }
+        p->flags &= ~(PHYS_HIT_PHYS | PHYS_HIT_STG | PHYS_HIT_CAR);
+        p->hit_partner = 0;
+        mem_util_set(&p->force, 0, 12);
+    }
+}
+
 void phys_calc_objs(PhysObj *objs, s16 count) {
     PhysObj *cur;
     PhysObj *p;
@@ -2349,28 +2375,7 @@ void phys_calc_objs(PhysObj *objs, s16 count) {
     }
 
     for (cur = objs, i = 0; i < count; cur++, i++) {
-        cur->hit_car_mask = 0;
-        if ((cur->flags & PHYS_NOCALC) == 0) {
-            if ((cur->flags & PHYS_HIT_STG) != 0) {
-                cur->stage_hit_time = game_frame_count;
-            }
-            if (game_frame_count - cur->stage_hit_time > 4) {
-                cur->flags &= ~PHYS_LAND;
-                cur->flags &= ~PHYS_STABLE;
-            }
-            if ((cur->flags & PHYS_LAND) != 0) {
-                cur->land_time = game_frame_count;
-            }
-            if (game_frame_count - cur->land_time > 4) {
-                cur->flags &= ~PHYS_LAND2STAND;
-            }
-            if ((cur->flags & PHYS_LAND2STAND) == 0) {
-                cur->cleared_word = 0;
-            }
-            cur->flags &= ~(PHYS_HIT_PHYS | PHYS_HIT_STG | PHYS_HIT_CAR);
-            cur->hit_partner = 0;
-            mem_util_set(&cur->force, 0, 12);
-        }
+        phys_begin_step(cur);
         if ((cur->flags & PHYS_NOCALC) == 0) {
             cur->flags &= ~PHYS_DISPVEC;
             cur->flags &= ~PHYS_DISP_NORMAL;
@@ -3031,28 +3036,7 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
     }
 
     for (p = objs, i = 0; i < count; p++, i++) {
-        p->hit_car_mask = 0;
-        if ((p->flags & PHYS_NOCALC) == 0) {
-            if ((p->flags & PHYS_HIT_STG) != 0) {
-                p->stage_hit_time = game_frame_count;
-            }
-            if (game_frame_count - p->stage_hit_time > 4) {
-                p->flags &= ~PHYS_LAND;
-                p->flags &= ~PHYS_STABLE;
-            }
-            if ((p->flags & PHYS_LAND) != 0) {
-                p->land_time = game_frame_count;
-            }
-            if (game_frame_count - p->land_time > 4) {
-                p->flags &= ~PHYS_LAND2STAND;
-            }
-            if ((p->flags & PHYS_LAND2STAND) == 0) {
-                p->cleared_word = 0;
-            }
-            p->flags &= ~(PHYS_HIT_PHYS | PHYS_HIT_STG | PHYS_HIT_CAR);
-            p->hit_partner = 0;
-            mem_util_set(&p->force, 0, 12);
-        }
+        phys_begin_step(p);
         if ((p->flags & PHYS_NOCALC) == 0) {
             p->flags &= ~PHYS_DISPVEC;
             p->flags &= ~PHYS_DISP_NORMAL;

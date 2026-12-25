@@ -86,7 +86,6 @@
 #define CUSTOMIZE_CONFIRM_SCALE font_set_z(0.08f);
 #endif
 
-#define WRAP(v, lo, hi) ((v) > (hi) ? (lo) : ((v) < (lo) ? (hi) : (v)))
 
 /* ---- other TUs (prototypes from their definitions) ---- */
 u8 game_progress_is_music_in_shop(s32); /* rel/main_rel/spline_d.c */

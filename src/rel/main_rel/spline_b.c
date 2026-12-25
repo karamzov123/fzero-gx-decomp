@@ -88,17 +88,17 @@ void bg_fir_init_motes(BgFirWork *motes) {
     motes->texture2 = model->texture;
 
     for (i = 0; i < 36; i++, node++) {
-        node->pos.x = 6.0f * (rand15() / 32767.0f);
-        node->pos.y = 6.0f * (rand15() / 32767.0f);
-        node->pos.z = 6.0f * (rand15() / 32767.0f);
+        node->pos.x = 6.0f * RAND01();
+        node->pos.y = 6.0f * RAND01();
+        node->pos.z = 6.0f * RAND01();
         node->prev = node->pos;
         node->vel.x = 0.0f;
         node->vel.y = 0.0f;
         node->vel.z = 0.0f;
         node->alpha = 0.0f;
-        node->base_size = 0.02f * ((rand15() / 32767.0f) + 1.0f);
+        node->base_size = 0.02f * (RAND01() + 1.0f);
         node->size = node->base_size;
-        node->life = 15.0f * (rand15() / 32767.0f);
+        node->life = 15.0f * RAND01();
     }
 }
 
@@ -107,7 +107,7 @@ void bg_fir_init_motes(BgFirWork *motes) {
 #include "mathutil_data.h"
 #include "game/scene_work.h"
 
-#define RND() ((f32)rand15() / 32767.0f)
+#define RND() RAND01()
 
 /* F-Zero AX (disc GFZJ8P Rev C, sys/main.dol, address 800fb598) has this function too. It showed that the order of the
  * first constants (0.1f, 36.0f, 0.5, 1.5f) is the function's own; the CLAMP below gives that order. */

@@ -638,8 +638,8 @@ void bg_lig_select_rain_road_drops(BgLigWork *work, u32 view) {
             }
         }
         if ((game_frame_count & 7) == 0) {
-            ripples->offset_s = rand15() / 32767.0f;
-            ripples->offset_t = rand15() / 32767.0f;
+            ripples->offset_s = RAND01();
+            ripples->offset_t = RAND01();
         }
     } else {
         ripples->levels[view] = -1;
@@ -762,7 +762,7 @@ void bg_lig_spawn_undrawn_cloud(BgLigCloud *e) {
     mathutil_vec_normalize_len(&dir);
     get_perspective(&a, &b, &c, &d);
     pos = eye;
-    t = 1.5f * (rand15() / 32767.0f) - 0.5f;
+    t = 1.5f * RAND01() - 0.5f;
     base = car_get_speed(car_index) / 10.0f;
     r = rand15();
     dist = base + (c + t * (100.0f - c));
@@ -778,9 +778,9 @@ void bg_lig_spawn_undrawn_cloud(BgLigCloud *e) {
     e->scale.x = size;
     e->scale.y = size;
     e->scale.z = size;
-    e->value = (90.0f + base) * (0.6f + 0.4f * (rand15() / 32767.0f));
+    e->value = (90.0f + base) * (0.6f + 0.4f * RAND01());
     e->phase = rand15();
-    e->step = 96.0f * (rand15() / 32767.0f - 0.5f);
+    e->step = 96.0f * (RAND01() - 0.5f);
     e->count = 20;
 }
 

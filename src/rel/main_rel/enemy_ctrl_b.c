@@ -753,8 +753,8 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
             dy = 0;
         } else if (obj->hop_timer == 0 && obj->shake_timer != 0) {
             range = 7.0 * (obj->shake_timer / 10.0f);
-            dx = range * (effect_rand15() / 32767.0f - 0.5);
-            dy = range * (effect_rand15() / 32767.0f - 0.5);
+            dx = range * (EFFECT_RAND01() - 0.5);
+            dy = range * (EFFECT_RAND01() - 0.5);
         } else {
             dx = 0;
             dy = 0;

@@ -4740,7 +4740,6 @@ void sel_update_cup_menu(RaceSelect *state) {
 /* fzgx:end sel_update_cup_menu */
 
 /* fzgx:begin sel_validate_course_cursor */
-#define WRAP(v, max) ((v) > (max) ? 0 : (v) < 0 ? (max) : (v))
 
 /* One cursor step along the current row (cup 0: the flat list 0..0x6E; else the grid columns 0..5), skipping
  * locked or empty entries. Retail carries this code twice, expanded in sel_validate_course_cursor (step 0) and sel_update_course_menu: the
@@ -4765,10 +4764,10 @@ static inline void sel_cursor_step(RaceSelect *cursor, s32 dir) {
         steps = PPC_ABS(fmove);
         step = fmove < 0 ? -1 : fmove > 0;
         while (steps-- > 0) {
-            next = WRAP(next + step, 0x6E);
+            next = WRAP(next + step, 0, 0x6E);
             if (cursor->flags & 2) {
                 while ((*(s8 (*)[])&(*(u8 (*)[0x1A0])&sel_is_course_selectable))[next] == 0) {
-                    next = WRAP(next + step, 0x6E);
+                    next = WRAP(next + step, 0, 0x6E);
                 }
             }
         }
@@ -4779,7 +4778,7 @@ static inline void sel_cursor_step(RaceSelect *cursor, s32 dir) {
         tries = 0;
         do {
             skip = 0;
-            cursor->index_in_cup = WRAP(cursor->index_in_cup + move_, 5);
+            cursor->index_in_cup = WRAP(cursor->index_in_cup + move_, 0, 5);
             cursor->course = sels_get_cup_course(cursor->cup, cursor->index_in_cup);
             if (cursor->course == -1 && move_ == 0) {
                 move_ = 1;
@@ -4847,7 +4846,7 @@ void sel_update_course_menu(RaceSelect *cursor) {
             }
         }
         if (vdir != 0) {
-            race_select.ghost_choice = WRAP(race_select.ghost_choice + vdir, 3);
+            race_select.ghost_choice = WRAP(race_select.ghost_choice + vdir, 0, 3);
             sound_se_play(0xA9010000);
         }
         if (race_select.ghost_choice == 3 && PAD_BIT(pad_any_buttons.held.analog, 8)) {

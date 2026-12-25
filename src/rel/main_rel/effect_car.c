@@ -269,11 +269,11 @@ void effect_car_update(EffectObject *effect) {
     if ((car_get_surface_flags(id) >> 29) & 1) effect_car_spawn_dirt(effect);
     if (lod >= 2 && (effect_rand15() % 2) && data->camera_slot == -1) return;
     if ((flags & 0x400000) && !is_wrecked) {
-        effect->per_type_int = 150.0f * (0.125f + (0.125f * (effect_rand15() / 32767.0f)));
+        effect->per_type_int = 150.0f * (0.125f + (0.125f * EFFECT_RAND01()));
         sound_play_car_boost_se(id,1);
     }
     if ((flags & 0x40) && !is_wrecked) {
-        effect->per_type_int = 150.0f * (0.125f + (0.125f * (effect_rand15() / 32767.0f)));
+        effect->per_type_int = 150.0f * (0.125f + (0.125f * EFFECT_RAND01()));
         sound_play_car_boost_se(id,0);
         backward.x = -forward.x;
         backward.y = -forward.y;
@@ -435,32 +435,32 @@ void effect_car_spawn_car_hit(s8 a, s8 b) {
             effect.flags |= 0x10000;
         }
         effect.pos = posA;
-        scale = 0.7f + 0.4f * (effect_rand15() / 32767.0f);
+        scale = 0.7f + 0.4f * EFFECT_RAND01();
         effect.vel.x = velA.x * scale;
         effect.vel.y = velA.y * scale;
         effect.vel.z = velA.z * scale;
         spread = 0.1f * mathutil_sqrt(mathutil_sum_of_sq_3(velA.x, velA.y, velA.z));
-        effect.vel.x += spread * (effect_rand15() / 32767.0f - 0.5f);
-        effect.vel.y += spread * (effect_rand15() / 32767.0f - 0.5f);
-        effect.vel.z += spread * (effect_rand15() / 32767.0f - 0.5f);
+        effect.vel.x += spread * (EFFECT_RAND01() - 0.5f);
+        effect.vel.y += spread * (EFFECT_RAND01() - 0.5f);
+        effect.vel.z += spread * (EFFECT_RAND01() - 0.5f);
         effect_car_vec_remove_normal_part(&effect.vel, &upA);
         effect.per_type_vec_a = posB;
         effect.per_type_vec_b.x = 1.5f * velB.x;
         effect.per_type_vec_b.y = 1.5f * velB.y;
         effect.per_type_vec_b.z = 1.5f * velB.z;
         spread = 2.0 * mathutil_sqrt(mathutil_sum_of_sq_3(effect.per_type_vec_b.x, effect.per_type_vec_b.y, effect.per_type_vec_b.z));
-        effect.per_type_vec_b.x += spread * (effect_rand15() / 32767.0f - 0.5f);
-        effect.per_type_vec_b.y += spread * (effect_rand15() / 32767.0f - 0.5f);
-        effect.per_type_vec_b.z += spread * (effect_rand15() / 32767.0f - 0.5f);
+        effect.per_type_vec_b.x += spread * (EFFECT_RAND01() - 0.5f);
+        effect.per_type_vec_b.y += spread * (EFFECT_RAND01() - 0.5f);
+        effect.per_type_vec_b.z += spread * (EFFECT_RAND01() - 0.5f);
         {
-            f32 shade = 0.8f + 0.2f * (effect_rand15() / 32767.0f);
+            f32 shade = 0.8f + 0.2f * EFFECT_RAND01();
             effect.color.x = (255.0f * (0.5f * (1.0f + shade))) / 255.0f;
             effect.color.y = (85.0f * shade) / 255.0f;
             effect.color.z = 0.0f;
         }
-        effect.dir.x = upA.x + 0.4f * (effect_rand15() / 32767.0f - 0.5f);
-        effect.dir.y = upA.y + 0.4f * (effect_rand15() / 32767.0f - 0.5f);
-        effect.dir.z = upA.z + 0.4f * (effect_rand15() / 32767.0f - 0.5f);
+        effect.dir.x = upA.x + 0.4f * (EFFECT_RAND01() - 0.5f);
+        effect.dir.y = upA.y + 0.4f * (EFFECT_RAND01() - 0.5f);
+        effect.dir.z = upA.z + 0.4f * (EFFECT_RAND01() - 0.5f);
         mathutil_vec_normalize_len(&effect.dir);
         effect.per_type_short_a = 24;
         effect_spawn_for_car(&effect);
@@ -518,16 +518,16 @@ void effect_car_spawn_mine_hit(s32 id, Vec3 *pos, Vec3 *up, f32 scale) {
     effect.flags |= 0x10000;
     effect.pos = *pos;
     {
-        f32 s = 0.7f + 0.4f * (effect_rand15() / 32767.0f);
+        f32 s = 0.7f + 0.4f * EFFECT_RAND01();
         Vec3 *t = &effect.vel;
         t->x = vel.x * s;
         t->y = vel.y * s;
         t->z = vel.z * s;
     }
     spread = 0.1f * mathutil_sqrt(mathutil_sum_of_sq_3(vel.x, vel.y, vel.z));
-    effect.vel.x += spread * (effect_rand15() / 32767.0f - 0.5f);
-    effect.vel.y += spread * (effect_rand15() / 32767.0f - 0.5f);
-    effect.vel.z += spread * (effect_rand15() / 32767.0f - 0.5f);
+    effect.vel.x += spread * (EFFECT_RAND01() - 0.5f);
+    effect.vel.y += spread * (EFFECT_RAND01() - 0.5f);
+    effect.vel.z += spread * (EFFECT_RAND01() - 0.5f);
     {
         f32 d = mathutil_vec_dot_prod(&effect.vel, &normal);
         d = 23.0f - d;
@@ -540,18 +540,18 @@ void effect_car_spawn_mine_hit(s32 id, Vec3 *pos, Vec3 *up, f32 scale) {
     effect.per_type_vec_b.y = 1.5f * vel.y;
     effect.per_type_vec_b.z = 1.5f * vel.z;
     spread = 2.0 * mathutil_sqrt(mathutil_sum_of_sq_3(effect.per_type_vec_b.x, effect.per_type_vec_b.y, effect.per_type_vec_b.z));
-    effect.per_type_vec_b.x += spread * (effect_rand15() / 32767.0f - 0.5f);
-    effect.per_type_vec_b.y += spread * (effect_rand15() / 32767.0f - 0.5f);
-    effect.per_type_vec_b.z += spread * (effect_rand15() / 32767.0f - 0.5f);
+    effect.per_type_vec_b.x += spread * (EFFECT_RAND01() - 0.5f);
+    effect.per_type_vec_b.y += spread * (EFFECT_RAND01() - 0.5f);
+    effect.per_type_vec_b.z += spread * (EFFECT_RAND01() - 0.5f);
     {
-        f32 shade = 0.8f + 0.2f * (effect_rand15() / 32767.0f);
+        f32 shade = 0.8f + 0.2f * EFFECT_RAND01();
         effect.color.x = (255.0f * (0.5f * (1.0f + shade))) / 255.0f;
         effect.color.y = (85.0f * shade) / 255.0f;
         effect.color.z = 0.0f;
     }
-    effect.dir.x = normal.x + 0.4f * (effect_rand15() / 32767.0f - 0.5f);
-    effect.dir.y = normal.y + 0.4f * (effect_rand15() / 32767.0f - 0.5f);
-    effect.dir.z = normal.z + 0.4f * (effect_rand15() / 32767.0f - 0.5f);
+    effect.dir.x = normal.x + 0.4f * (EFFECT_RAND01() - 0.5f);
+    effect.dir.y = normal.y + 0.4f * (EFFECT_RAND01() - 0.5f);
+    effect.dir.z = normal.z + 0.4f * (EFFECT_RAND01() - 0.5f);
     mathutil_vec_normalize_len(&effect.dir);
     effect.per_type_short_a = 24;
     effect_spawn_for_car(&effect);
@@ -704,13 +704,13 @@ void effect_car_colip_update(EffectObject *effect) {
             f32 scale;
             f32 spread;
             thunder.pos = effect->pos;
-            scale = 0.7f + 0.4f * (effect_rand15() / 32767.0f);
+            scale = 0.7f + 0.4f * EFFECT_RAND01();
             thunder.vel.x = delta.x * scale;
             thunder.vel.y = delta.y * scale;
             thunder.vel.z = delta.z * scale;
-            thunder.vel.x += 0.1f * speed * (effect_rand15() / 32767.0f - 0.5f);
-            thunder.vel.y += 0.1f * speed * (effect_rand15() / 32767.0f - 0.5f);
-            thunder.vel.z += 0.1f * speed * (effect_rand15() / 32767.0f - 0.5f);
+            thunder.vel.x += 0.1f * speed * (EFFECT_RAND01() - 0.5f);
+            thunder.vel.y += 0.1f * speed * (EFFECT_RAND01() - 0.5f);
+            thunder.vel.z += 0.1f * speed * (EFFECT_RAND01() - 0.5f);
             effect_car_vec_remove_normal_part(&thunder.vel, &normal);
             thunder.per_type_vec_a.x = 0.5f * (thunder.pos.x + carPos.x);
             thunder.per_type_vec_a.y = 0.5f * (thunder.pos.y + carPos.y);
@@ -719,18 +719,18 @@ void effect_car_colip_update(EffectObject *effect) {
             thunder.per_type_vec_b.y = 1.5f * delta.y;
             thunder.per_type_vec_b.z = 1.5f * delta.z;
             spread = mathutil_sqrt(mathutil_sum_of_sq_3(thunder.per_type_vec_b.x, thunder.per_type_vec_b.y, thunder.per_type_vec_b.z));
-            thunder.per_type_vec_b.x += spread * (effect_rand15() / 32767.0f - 0.5f);
-            thunder.per_type_vec_b.y += spread * (effect_rand15() / 32767.0f - 0.5f);
-            thunder.per_type_vec_b.z += spread * (effect_rand15() / 32767.0f - 0.5f);
+            thunder.per_type_vec_b.x += spread * (EFFECT_RAND01() - 0.5f);
+            thunder.per_type_vec_b.y += spread * (EFFECT_RAND01() - 0.5f);
+            thunder.per_type_vec_b.z += spread * (EFFECT_RAND01() - 0.5f);
             {
-                f32 shade = 0.8f + 0.2f * (effect_rand15() / 32767.0f);
+                f32 shade = 0.8f + 0.2f * EFFECT_RAND01();
                 thunder.color.x = (255.0f * (0.5f * (1.0f + shade))) / 255.0f;
                 thunder.color.y = (85.0f * shade) / 255.0f;
                 thunder.color.z = 0.0f;
             }
-            thunder.dir.x = normal.x + 0.4f * (effect_rand15() / 32767.0f - 0.5f);
-            thunder.dir.y = normal.y + 0.4f * (effect_rand15() / 32767.0f - 0.5f);
-            thunder.dir.z = normal.z + 0.4f * (effect_rand15() / 32767.0f - 0.5f);
+            thunder.dir.x = normal.x + 0.4f * (EFFECT_RAND01() - 0.5f);
+            thunder.dir.y = normal.y + 0.4f * (EFFECT_RAND01() - 0.5f);
+            thunder.dir.z = normal.z + 0.4f * (EFFECT_RAND01() - 0.5f);
             mathutil_vec_normalize_len(&thunder.dir);
             thunder.per_type_short_a = 24;
             effect_spawn_for_car(&thunder);
@@ -851,14 +851,14 @@ void effect_car_spawn_thunder01(EffectObject *car_addr, Vec3 *ground_normal) {
     effect.type = ET_CAR_THUNDER01;
     effect.view_count_mask = 0xffff;
     effect.drag = car->drag;
-    brightness = 0.8f + (0.2f * (effect_rand15() / 32767.0f));
+    brightness = 0.8f + (0.2f * EFFECT_RAND01());
     z = 0.5f * (1.0f + brightness);
     effect.color.x = (128.0f * brightness) / 255.0f;
     effect.color.y = (224.0f * brightness) / 255.0f;
     effect.color.z = (255.0f * z) / 255.0f;
-    effect.dir.x = normal->x + (0.4f * (effect_rand15() / 32767.0f - 0.5f));
-    effect.dir.y = normal->y + (0.4f * (effect_rand15() / 32767.0f - 0.5f));
-    effect.dir.z = normal->z + (0.4f * (effect_rand15() / 32767.0f - 0.5f));
+    effect.dir.x = normal->x + (0.4f * (EFFECT_RAND01() - 0.5f));
+    effect.dir.y = normal->y + (0.4f * (EFFECT_RAND01() - 0.5f));
+    effect.dir.z = normal->z + (0.4f * (EFFECT_RAND01() - 0.5f));
     mathutil_vec_normalize_len(&effect.dir);
     effect.per_type_short_a = 0x12;
     if (!camera_is_sphere_visible(&car->pos, 8.0f)) return;
@@ -877,7 +877,7 @@ void effect_car_spawn_thunder01(EffectObject *car_addr, Vec3 *ground_normal) {
                 effect.pos.z -= 1.0f;
             }
             mathutil_mtxA_tf_point(&effect.pos, &effect.pos);
-            factor = 0.7f + (0.4f * (effect_rand15() / 32767.0f));
+            factor = 0.7f + (0.4f * EFFECT_RAND01());
             effect.vel.x = car->vel.x * factor;
             effect.vel.y = car->vel.y * factor;
             effect.vel.z = car->vel.z * factor;
@@ -889,7 +889,7 @@ void effect_car_spawn_thunder01(EffectObject *car_addr, Vec3 *ground_normal) {
             effect.vel.y += dot * normal->y;
             effect.vel.z += dot * normal->z;
             if (effect_rand15() % 3 == 0) {
-                factor = 0.4f + (0.3f * (effect_rand15() / 32767.0f));
+                factor = 0.4f + (0.3f * EFFECT_RAND01());
                 speed = body->speed / 500.0f - 0.2f;
                 clamp = CLAMP_LOW_FIRST(speed, 0.0f, 1.0f);
                 factor *= clamp;
@@ -910,9 +910,9 @@ void effect_car_spawn_thunder01(EffectObject *car_addr, Vec3 *ground_normal) {
             tz = 1.5f * car->vel.z;
             effect.per_type_vec_b.z = tz;
             brightness = mathutil_sqrt(mathutil_sum_of_sq_3(tx, ty, tz));
-            effect.per_type_vec_b.x += brightness * (effect_rand15() / 32767.0f - 0.5f);
-            effect.per_type_vec_b.y += brightness * (effect_rand15() / 32767.0f - 0.5f);
-            effect.per_type_vec_b.z += brightness * (effect_rand15() / 32767.0f - 0.5f);
+            effect.per_type_vec_b.x += brightness * (EFFECT_RAND01() - 0.5f);
+            effect.per_type_vec_b.y += brightness * (EFFECT_RAND01() - 0.5f);
+            effect.per_type_vec_b.z += brightness * (EFFECT_RAND01() - 0.5f);
             effect_spawn_for_car(&effect);
         }
         wheel++;
@@ -1004,9 +1004,9 @@ void effect_car_spawn_drift_ptcl(EffectObject *car, Vec3 *normal) {
         effect.vel.x = effect.vel.x - dot * corner->hit_normal.x;
         effect.vel.y = effect.vel.y - dot * corner->hit_normal.y;
         effect.vel.z = effect.vel.z - dot * corner->hit_normal.z;
-        effect.vel.x += spread * (effect_rand15() / 32767.0f - 0.5);
-        effect.vel.y += spread * (effect_rand15() / 32767.0f - 0.5);
-        effect.vel.z += spread * (effect_rand15() / 32767.0f - 0.5);
+        effect.vel.x += spread * (EFFECT_RAND01() - 0.5);
+        effect.vel.y += spread * (EFFECT_RAND01() - 0.5);
+        effect.vel.z += spread * (EFFECT_RAND01() - 0.5);
         k = spread * CLAMP_LOW_FIRST(power, 0.3f, 1.0f);
         effect.vel.x = effect.vel.x + corner->hit_normal.x * k;
         effect.vel.y = effect.vel.y + corner->hit_normal.y * k;
@@ -1039,26 +1039,26 @@ void effect_car_spawn_drift_ptcl(EffectObject *car, Vec3 *normal) {
         for (i = 0; i < count; i++) {
             t = rest / length;
             u = 1.0f - t;
-            effect.timer = 60.0f * (0.05f + 0.08f * (power * (effect_rand15() / 32767.0f)));
+            effect.timer = 60.0f * (0.05f + 0.08f * (power * EFFECT_RAND01()));
             /* The interpolated position is overwritten by the copy of `end` right after it; retail (and AX) store
              * both. */
             effect.pos.x = end.x * t + start.x * u;
             effect.pos.y = end.y * t + start.y * u;
             effect.pos.z = end.z * t + start.z * u;
             effect.pos = end;
-            effect.pos.x = effect.pos.x + 0.8f * (effect_rand15() / 32767.0f - 0.5f);
-            effect.pos.y = effect.pos.y + 0.8f * (effect_rand15() / 32767.0f - 0.5f);
-            effect.pos.z = effect.pos.z + 0.8f * (effect_rand15() / 32767.0f - 0.5f);
+            effect.pos.x = effect.pos.x + 0.8f * (EFFECT_RAND01() - 0.5f);
+            effect.pos.y = effect.pos.y + 0.8f * (EFFECT_RAND01() - 0.5f);
+            effect.pos.z = effect.pos.z + 0.8f * (EFFECT_RAND01() - 0.5f);
             effect.pos.x = effect.pos.x - effect.vel.x * step;
             effect.pos.y = effect.pos.y - effect.vel.y * step;
             effect.pos.z = effect.pos.z - effect.vel.z * step;
-            size = 0.5f + 0.3f * (effect_rand15() / 32767.0f);
+            size = 0.5f + 0.3f * EFFECT_RAND01();
             size *= 0.5f;
             effect.scale_target = size;
-            size = 0.4f + 0.2f * (power * (effect_rand15() / 32767.0f));
+            size = 0.4f + 0.2f * (power * EFFECT_RAND01());
             size *= 0.5f;
             effect.scale = size;
-            color = 0.5f + 0.3f * (effect_rand15() / 32767.0f);
+            color = 0.5f + 0.3f * EFFECT_RAND01();
             effect.color.x = 0.8f * color;
             effect.color.y = 0.5f * color;
             effect.color.z = 0.5f * color;
@@ -1077,7 +1077,7 @@ static void effect_car_jump_clamp_power(f32 *power) {
 
 /* particle size */
 static f64 effect_car_jump_size(f32 power) {
-    return 0.3f + 0.2 * (power * (effect_rand15() / 32767.0f));
+    return 0.3f + 0.2 * (power * EFFECT_RAND01());
 }
 
 void effect_car_spawn_jump_ptcl(EffectObject *car, Vec3 *side) {
@@ -1171,8 +1171,8 @@ void effect_car_spawn_jump_ptcl(EffectObject *car, Vec3 *side) {
     effect.vel.z = side_vel_z;
     speed = mathutil_sqrt(ftmp);
     mag = 0.01f * speed;
-    effect.vel.x = effect.vel.x + (mag * ((((u32)(effect_rand15() & 0xFFFF)) / 32767.0f) - 0.5f));
-    rnd = ((u32)(effect_rand15() & 0xFFFF)) / 32767.0f;
+    effect.vel.x = effect.vel.x + (mag * (EFFECT_RAND01() - 0.5f));
+    rnd = EFFECT_RAND01();
     ftmp = mag * (rnd - 0.5f);
     effect.vel.y += ftmp;
     random_bits = effect_rand15() & 0xFFFF;
@@ -1220,7 +1220,7 @@ void effect_car_spawn_jump_ptcl(EffectObject *car, Vec3 *side) {
     effect.pos.x = (contact.x * t) + (prev.x * t_inv);
     effect.pos.y = (contact.y * t) + (prev.y * t_inv);
     effect.pos.z = (contact.z * t) + (prev.z * t_inv);
-    effect.scale_target = 0.3f + (0.1f * (((u32)(effect_rand15() & 0xFFFF)) / 32767.0f));
+    effect.scale_target = 0.3f + (0.1f * EFFECT_RAND01());
     size = effect_car_jump_size(power);
     effect.scale = size;
     effect.pos.x += size * corner->hit_normal.x;
@@ -1229,9 +1229,9 @@ void effect_car_spawn_jump_ptcl(EffectObject *car, Vec3 *side) {
     effect.pos.x -= 0.8f * effect.vel.x;
     effect.pos.y -= 0.8f * effect.vel.y;
     effect.pos.z -= 0.8f * effect.vel.z;
-    effect.pos.x += 0.1f * ((((u32)(effect_rand15() & 0xFFFF)) / 32767.0f) - 0.5f);
-    effect.pos.y += 0.1f * ((((u32)(effect_rand15() & 0xFFFF)) / 32767.0f) - 0.5f);
-    effect.pos.z += 0.1f * ((((u32)(effect_rand15() & 0xFFFF)) / 32767.0f) - 0.5f);
+    effect.pos.x += 0.1f * (EFFECT_RAND01() - 0.5f);
+    effect.pos.y += 0.1f * (EFFECT_RAND01() - 0.5f);
+    effect.pos.z += 0.1f * (EFFECT_RAND01() - 0.5f);
     color_rnd = effect_rand15() & 0xFFFF;
     ftmp2 = 0.5f * (0.5f + (0.5f * (color_rnd / 32767.0f)));
     effect.color.x = ftmp2;
@@ -1249,7 +1249,6 @@ void effect_car_spawn_jump_ptcl(EffectObject *car, Vec3 *side) {
     return;
 }
 
-#define RAND() ((f32)(u16)effect_rand15() / 32767.0f)
 
 void effect_car_spawn_belt(EffectObject *car) {
     CarBody *body;
@@ -1279,9 +1278,9 @@ void effect_car_spawn_belt(EffectObject *car) {
     belt.model = effect_models->entries[EFFECT_MODEL_26].model;
     spread = 0.1f * vec3_len(&belt.vel);
     vel_ptr = &belt.vel;
-    belt.vel.x = car->vel.x + (spread * (RAND() - 0.5f));
-    belt.vel.y = car->vel.y + (spread * (RAND() - 0.5f));
-    belt.vel.z = car->vel.z + (spread * (RAND() - 0.5f));
+    belt.vel.x = car->vel.x + (spread * (EFFECT_RAND01() - 0.5f));
+    belt.vel.y = car->vel.y + (spread * (EFFECT_RAND01() - 0.5f));
+    belt.vel.z = car->vel.z + (spread * (EFFECT_RAND01() - 0.5f));
     mathutil_mtxA_set_3x3(car->mtx);
     mathutil_mtxA_rigid_inv_tf_vec(vel_ptr, &local_vel);
     local_vel.x *= -0.3;
@@ -1289,7 +1288,7 @@ void effect_car_spawn_belt(EffectObject *car) {
     local_vel.z *= -1.0;
     belt.vel = local_vel;
     speed = car_get_speed(car->car_index);
-    brightness = 0.3f + (0.2f * RAND());
+    brightness = 0.3f + (0.2f * EFFECT_RAND01());
     switch (body->kind) {
     case 2: case 10: case 23: case 28: case 35: case 36: case 38:
         red = 0.9f; green = 0.8f; blue = 0.5f; break;
@@ -1311,14 +1310,14 @@ void effect_car_spawn_belt(EffectObject *car) {
         car->per_type_short_a = 15;
         belt.per_type_state = 0;
         if (body->camera_slot != -1 && camera_is_view_driving(body->camera_slot) && !camera_get_view_preset_id((u8)body->camera_slot)) return;
-        belt.timer = 20.0f + (10.0f * RAND());
+        belt.timer = 20.0f + (10.0f * EFFECT_RAND01());
         belt.per_type_vec_a.x = 0.0f;
         belt.per_type_vec_a.y = 0.2f;
         belt.per_type_vec_a.z = -belt.vel.z;
-        belt.scale_target = 5.0f + RAND();
-        belt.scale = 30.0 + (3.0 * RAND());
-        belt.drag = 0.001f * RAND();
-        belt.drag_target = 0.001f + (0.002f * RAND());
+        belt.scale_target = 5.0f + EFFECT_RAND01();
+        belt.scale = 30.0 + (3.0 * EFFECT_RAND01());
+        belt.drag = 0.001f * EFFECT_RAND01();
+        belt.drag_target = 0.001f + (0.002f * EFFECT_RAND01());
         belt.intensity = 1.0f;
         effect_spawn_for_car_pool2(&belt);
     }
@@ -1330,11 +1329,11 @@ void effect_car_spawn_belt(EffectObject *car) {
     }
     belt.per_type_state = 1;
     while ((u8)count) {
-        belt.timer = 10.0f + (10.0f * RAND());
+        belt.timer = 10.0f + (10.0f * EFFECT_RAND01());
         belt.model = effect_models->entries[EFFECT_MODEL_14].model;
-        belt.per_type_vec_a.x = 1.9f * (RAND() - 0.5f);
-        belt.per_type_vec_a.y = 0.8f + (0.4f * RAND());
-        belt.per_type_vec_a.z = 0.3f * (RAND() - 0.5f);
+        belt.per_type_vec_a.x = 1.9f * (EFFECT_RAND01() - 0.5f);
+        belt.per_type_vec_a.y = 0.8f + (0.4f * EFFECT_RAND01());
+        belt.per_type_vec_a.z = 0.3f * (EFFECT_RAND01() - 0.5f);
         if (body->camera_slot != -1 && camera_is_view_driving(body->camera_slot) && !camera_get_view_preset_id((u8)body->camera_slot)) {
             if (belt.per_type_vec_a.x > 0.0f) {
                 belt.per_type_vec_a.x += 1.0f;
@@ -1344,10 +1343,10 @@ void effect_car_spawn_belt(EffectObject *car) {
             belt.per_type_vec_a.y += 0.5f;
             belt.per_type_vec_a.z -= 5.0f;
         }
-        belt.scale_target = 0.001f + ((speed / 10000.0f) * RAND());
-        belt.scale = 0.01f + ((speed / 3000.0f) * RAND());
-        belt.drag = 0.05f * RAND();
-        belt.drag_target = 0.05f + (0.05f * RAND());
+        belt.scale_target = 0.001f + ((speed / 10000.0f) * EFFECT_RAND01());
+        belt.scale = 0.01f + ((speed / 3000.0f) * EFFECT_RAND01());
+        belt.drag = 0.05f * EFFECT_RAND01();
+        belt.drag_target = 0.05f + (0.05f * EFFECT_RAND01());
         belt.intensity = 0.5f;
         effect_spawn_for_car(&belt);
         count--;
@@ -1366,10 +1365,9 @@ static void effect_car_stripped_angle_color_constants(f32 *f, f64 *d) {
     d[2] = 0.61;
     f[3] = 16384.0f;
 }
-#define RANDF() ((f32)effect_rand15() / 32767.0f)
 
 static inline f64 effect_car_smoke_jitter(f32 scale) {
-    return scale * (RANDF() - 0.5);
+    return scale * (EFFECT_RAND01() - 0.5);
 }
 
 // Spawns speed-dependent trail particles behind a car.
@@ -1432,7 +1430,7 @@ void effect_car_spawn_smoke(EffectObject *car, Vec3 *dir, f32 energy) {
     while (n != 0) {
         work.pos = pos;
         work.vel = car->vel;
-        work.timer = 60.0f * (0.2f + (2.0f * RANDF()));
+        work.timer = 60.0f * (0.2f + (2.0f * EFFECT_RAND01()));
         work.timer *= CLAMP_LOW_FIRST(1.0 - speed / 1250.0f, 0.4, 1.0);
         spread = -(energy / 300.0f) + CLAMP_LOW_FIRST(speed / 1250.0f, 0.2f, 0.8);
         work.vel.x += effect_car_smoke_jitter(spread);
@@ -1445,13 +1443,13 @@ void effect_car_spawn_smoke(EffectObject *car, Vec3 *dir, f32 energy) {
         work.pos.y -= work.vel.y;
         work.pos.z -= work.vel.z;
         work.scale = 0.1 + CLAMP_LOW_FIRST(speed / 5000.0f, 0.0, 0.2);
-        work.scale_target = (12.0 + (-0.16 * energy)) + (RANDF() * CLAMP_LOW_FIRST(0.05 * speed, 5.0, 50.0));
-        t = 0.8f + (0.2f * RANDF());
+        work.scale_target = (12.0 + (-0.16 * energy)) + (EFFECT_RAND01() * CLAMP_LOW_FIRST(0.05 * speed, 5.0, 50.0));
+        t = 0.8f + (0.2f * EFFECT_RAND01());
         bright = 119.0 - (2.5 * energy);
         work.color.x = (bright * (0.5f * (1.0f + t))) / 255.0f;
         work.color.y = (bright * t) / 255.0f;
         work.color.z = (bright * t) / 255.0f;
-        work.drag = 0.0003 * RANDF();
+        work.drag = 0.0003 * EFFECT_RAND01();
         work.drag_target = 0.02 + speed / 1000.0f;
         work.per_type_short_a = 0x222;
         effect_spawn_for_car(&work);
@@ -1501,14 +1499,14 @@ void effect_car_spawn_sparks(EffectObject *source, Vec3 *dir, f32 strength, f32 
         mathutil_mtx_copy(source->mtx, spark.mtx);
         *(&spark.per_type_vec_a) = source->pos;
         life_scale = strength < 0.3f ? 0.3f : (strength > 0.6f ? 0.6f : strength);
-        life = 60.0f * (0.5f + (0.5f * (effect_rand15() / 32767.0f)));
+        life = 60.0f * (0.5f + (0.5f * EFFECT_RAND01()));
         life *= life_scale;
         spark.timer = (s32)life;
-        jitter_x = spread * ((effect_rand15() / 32767.0f) - 0.5);
+        jitter_x = spread * (EFFECT_RAND01() - 0.5);
         spark.vel.x = (f32)(spark.vel.x + jitter_x);
-        jitter_y = spread * ((effect_rand15() / 32767.0f) - 0.5);
+        jitter_y = spread * (EFFECT_RAND01() - 0.5);
         spark.vel.y = (f32)(spark.vel.y + jitter_y);
-        jitter_z = spread * ((effect_rand15() / 32767.0f) - 0.5);
+        jitter_z = spread * (EFFECT_RAND01() - 0.5);
         spark.vel.z = (f32)(spark.vel.z + jitter_z);
         mathutil_vec_set_len((dir_len < 0.2 ? 0.2 : (dir_len > 1.3 ? 1.3 : dir_len)), dir, dir);
         spark.vel.x += dir->x;
@@ -1520,11 +1518,11 @@ void effect_car_spawn_sparks(EffectObject *source, Vec3 *dir, f32 strength, f32 
         spark.per_type_vec_b.x = (f32)CLAMP_LOW_FIRST(scaled_strength, 0.2, 0.4);
         clamped_lifetime = CLAMP_LOW_FIRST((s16)(44.0f * strength), 6, 18);
         spark.per_type_short_a = clamped_lifetime;
-        rnd = 0.8f + (0.2f * (effect_rand15() / 32767.0f));
+        rnd = 0.8f + (0.2f * EFFECT_RAND01());
         spark.color.x = (source->color.x * (0.5f * (1.0f + rnd))) / 255.0f;
         spark.color.y = (source->color.y * rnd) / 255.0f;
         spark.color.z = (source->color.z * rnd) / 255.0f;
-        rnd = effect_rand15() / 32767.0f;
+        rnd = EFFECT_RAND01();
         spark.drag = 0.0005f * rnd;
         spark.drag_target = (f32)(0.003 + (car_speed / 20000.0f));
         effect_spawn_for_car(&spark);
@@ -1554,8 +1552,8 @@ void effect_car_spawn_thunder03(EffectObject *car, Vec3 *ground_normal, f32 ener
     while (count) {
         thunder.rot.x = effect_rand15();
         thunder.rot.y = effect_rand15();
-        thunder.rot_vel.x = (s32)(768.0f + (768.0f * ((f32)(u16)effect_rand15() / 32767.0f)));
-        thunder.rot_vel.y = (s32)(768.0f + (768.0f * ((f32)(u16)effect_rand15() / 32767.0f)));
+        thunder.rot_vel.x = (s32)(768.0f + (768.0f * EFFECT_RAND01()));
+        thunder.rot_vel.y = (s32)(768.0f + (768.0f * EFFECT_RAND01()));
         if (!camera_is_sphere_visible(&effect_pos, 4.0f)) break;
         mathutil_mtxA_set_3x3(car->mtx);
         mathutil_mtxA_set_translate(&effect_pos);
@@ -1588,7 +1586,7 @@ void effect_car_spawn_repair(EffectObject *car, f32 energy) {
     work.scale = 4.0f;
     work.per_type_short_c = 0;
 
-    ratio = effect_rand15() / 32767.0f;
+    ratio = EFFECT_RAND01();
     scale = 0.2f * ratio;
     scale = 0.8f + scale;
     work.color.x = (255.0f * (0.5f * (1.0f + scale))) / 255.0f;
@@ -1617,10 +1615,10 @@ void effect_car_spawn_thunder02(EffectObject *src, Vec3 *ground_normal, f32 stre
     for (count = 1; count != 0; count--) {
         work.rot.x = effect_rand15();
         work.rot.y = effect_rand15();
-        work.rot_vel.x = 16.0f + (4096.0f * (effect_rand15() / 32767.0f));
-        work.rot_vel.y = 16.0f + (4096.0f * (effect_rand15() / 32767.0f));
-        work.scale = 3.0f * (0.4f + (0.6f * (rand15() / 32767.0f)));
-        work.scale_target = 6.0f * (0.8f + (0.2f * (rand15() / 32767.0f)));
+        work.rot_vel.x = 16.0f + (4096.0f * EFFECT_RAND01());
+        work.rot_vel.y = 16.0f + (4096.0f * EFFECT_RAND01());
+        work.scale = 3.0f * (0.4f + (0.6f * RAND01()));
+        work.scale_target = 6.0f * (0.8f + (0.2f * RAND01()));
         mathutil_mtxA_set_3x3(src->mtx);
         mathutil_mtxA_set_translate(&pos);
         mathutil_mtxA_rotate_y(work.rot.y);
@@ -1633,18 +1631,18 @@ void effect_car_spawn_thunder02(EffectObject *src, Vec3 *ground_normal, f32 stre
         work.per_type_vec_b.x = src->vel.x;
         work.per_type_vec_b.y = src->vel.y;
         work.per_type_vec_b.z = src->vel.z;
-        work.per_type_vec_b.x += 0.25f * (effect_rand15() / 32767.0f - 0.5f);
-        work.per_type_vec_b.y += 0.25f * (effect_rand15() / 32767.0f - 0.5f);
-        work.per_type_vec_b.z += 0.25f * (effect_rand15() / 32767.0f - 0.5f);
+        work.per_type_vec_b.x += 0.25f * (EFFECT_RAND01() - 0.5f);
+        work.per_type_vec_b.y += 0.25f * (EFFECT_RAND01() - 0.5f);
+        work.per_type_vec_b.z += 0.25f * (EFFECT_RAND01() - 0.5f);
         k = strength / 100.0f;
-        t = 0.8f + (0.2f * (effect_rand15() / 32767.0f));
+        t = 0.8f + (0.2f * EFFECT_RAND01());
         work.color.x = ((255.0f * (0.5f * (1.0f + t))) / 255.0f) * k;
         work.color.y = (85.0f * t) / 255.0f;
         work.color.z = work.color.y * (1.0f - k);
         mathutil_cross_3(&src->vel, &work.per_type_vec_b, (f32 *)&side);
-        work.dir.x = side.x + (0.4f * (effect_rand15() / 32767.0f - 0.5f));
-        work.dir.y = side.y + (0.4f * (effect_rand15() / 32767.0f - 0.5f));
-        work.dir.z = side.z + (0.4f * (effect_rand15() / 32767.0f - 0.5f));
+        work.dir.x = side.x + (0.4f * (EFFECT_RAND01() - 0.5f));
+        work.dir.y = side.y + (0.4f * (EFFECT_RAND01() - 0.5f));
+        work.dir.z = side.z + (0.4f * (EFFECT_RAND01() - 0.5f));
         mathutil_vec_normalize_len(&work.dir);
         work.per_type_short_a = 24;
         if (state->camera_slot != -1) {
@@ -1663,7 +1661,7 @@ static void effect_car_stripped_angle_scale_constants(f32 *f) {
 }
 
 static inline f64 effect_car_leaf_jitter(f32 scale) {
-    return scale * (effect_rand15() / 32767.0f - 0.5);
+    return scale * (EFFECT_RAND01() - 0.5);
 }
 
 static inline void vscale(Vec3 *src, Vec3 *dst, f32 s) {
@@ -1704,7 +1702,7 @@ void effect_car_spawn_leaves(EffectObject *car, Vec3 *unused, u32 count) {
     work.type = ET_CAR_LEAF;
     work.view_count_mask = 3;
     work.model = obj->leaf_model;
-    ratio = effect_rand15() / 32767.0f;
+    ratio = EFFECT_RAND01();
     pos = (Vec3){ratio - 0.5, 0.1f, 0.0f};
     mathutil_mtxA_set_3x3(car->mtx);
     mathutil_mtxA_set_translate(&car->pos);
@@ -1757,12 +1755,12 @@ void effect_car_spawn_hitmark2(Vec3 *hit_pos, Vec3 *vel, f32 size) {
     x.pos.x -= x.vel.x;
     x.pos.y -= x.vel.y;
     x.pos.z -= x.vel.z;
-    t = 0.2f * ((u32)(effect_rand15() & 0xFFFF) / 32767.0f);
+    t = 0.2f * EFFECT_RAND01();
     u = 0.8f + t;
     v = size * u;
     x.scale_target = 5.0f * v;
     x.scale = 3.0f * v;
-    t = 0.2f * ((u32)(effect_rand15() & 0xFFFF) / 32767.0f);
+    t = 0.2f * EFFECT_RAND01();
     u = 0.8f + t;
     x.color.x = (255.0f * (0.5f * (1.0f + u))) / 255.0f;
     x.color.y = (224.0f * u) / 255.0f;
@@ -1800,7 +1798,7 @@ s16 effect_car_spawn_hboard_plane(EffectObject *car_arg, Vec3 *offset_arg, u8 mo
     part.type = ET_HBOARD_PLANE;
     part.car_index = car->car_index;
     diff = 1.8f - speed / 800.0f;
-    part.timer = 60.0f * (0.5f + effect_rand15() / 32767.0f) / 2.0f * clampf(diff, 0.2f, 1.8f);
+    part.timer = 60.0f * (0.5f + EFFECT_RAND01()) / 2.0f * clampf(diff, 0.2f, 1.8f);
     pos.x = car->pos.x + offset->x;
     pos.y = car->pos.y + offset->y;
     pos.z = car->pos.z + offset->z;
@@ -1822,7 +1820,7 @@ s16 effect_car_spawn_hboard_plane(EffectObject *car_arg, Vec3 *offset_arg, u8 mo
     part.scale = 2.0f;
     ratio = speed / 800.0f;
     scale = clampf(ratio, 0.4f, 1.8f);
-    rnd = 0.33333334f * (0.8f + (0.2 * (effect_rand15() / 32767.0f)));
+    rnd = 0.33333334f * (0.8f + (0.2 * EFFECT_RAND01()));
     part.scale_target = rnd * scale;
     fade = speed / 1200.0f;
     car->intensity = 0.5 * clampf(fade, 0.0f, 1.0f);
@@ -1864,7 +1862,7 @@ static void effect_car_spawn_water(EffectObject *car, void *unused, u32 count) {
     work.type = ET_CAR_WATER;
     work.view_count_mask = 1;
     work.model = effect_models->entries[EFFECT_MODEL_20].model;
-    work.timer = 10.0f + speed / 100.0f * (effect_rand15() / 32767.0f);
+    work.timer = 10.0f + speed / 100.0f * EFFECT_RAND01();
     side = effect_rand15() % 2 ? -1.2f : 1.2f;
     side += effect_car_leaf_jitter(0.5f);
     pos = (Vec3){side, -0.5f, 1.3f};
@@ -2005,8 +2003,8 @@ void effect_car_spawn_water_jump_ptcl(EffectObject *car, Vec3 *side) {
     effect.vel.z = side_vel_z;
     speed = mathutil_sqrt(ftmp);
     mag = 0.03f * speed;
-    effect.vel.x = effect.vel.x + (mag * ((((u32)(effect_rand15() & 0xFFFF)) / 32767.0f) - 0.5f));
-    rnd = ((u32)(effect_rand15() & 0xFFFF)) / 32767.0f;
+    effect.vel.x = effect.vel.x + (mag * (EFFECT_RAND01() - 0.5f));
+    rnd = EFFECT_RAND01();
     ftmp = mag * (rnd - 0.5f);
     effect.vel.y += ftmp;
     random_bits = effect_rand15() & 0xFFFF;
@@ -2052,7 +2050,7 @@ void effect_car_spawn_water_jump_ptcl(EffectObject *car, Vec3 *side) {
     effect.pos.x = (contact.x * t) + (prev.x * t_inv);
     effect.pos.y = (contact.y * t) + (prev.y * t_inv);
     effect.pos.z = (contact.z * t) + (prev.z * t_inv);
-    effect.scale_target = 0.8f + (0.1f * (((u32)(effect_rand15() & 0xFFFF)) / 32767.0f));
+    effect.scale_target = 0.8f + (0.1f * EFFECT_RAND01());
     size_rnd = (u32)(effect_rand15() & 0xFFFF);
     size_rnd /= 32767.0f;
     size_rnd = power * size_rnd;
@@ -2066,9 +2064,9 @@ void effect_car_spawn_water_jump_ptcl(EffectObject *car, Vec3 *side) {
     effect.pos.x -= 0.8f * effect.vel.x;
     effect.pos.y -= 0.8f * effect.vel.y;
     effect.pos.z -= 0.8f * effect.vel.z;
-    effect.pos.x += 0.3f * ((((u32)(effect_rand15() & 0xFFFF)) / 32767.0f) - 0.5f);
-    effect.pos.y += 0.3f * ((((u32)(effect_rand15() & 0xFFFF)) / 32767.0f) - 0.5f);
-    effect.pos.z += 0.3f * ((((u32)(effect_rand15() & 0xFFFF)) / 32767.0f) - 0.5f);
+    effect.pos.x += 0.3f * (EFFECT_RAND01() - 0.5f);
+    effect.pos.y += 0.3f * (EFFECT_RAND01() - 0.5f);
+    effect.pos.z += 0.3f * (EFFECT_RAND01() - 0.5f);
     color_rnd = effect_rand15() & 0xFFFF;
     ftmp2 = 0.5f * (0.5f + (0.5f * (color_rnd / 32767.0f)));
     effect.color.x = ftmp2;
@@ -2115,11 +2113,11 @@ void effect_car_spawn_water_smoke(EffectObject *car, void *ground_normal) {
     count = 1;
     while (count) {
         packet.pos = pos;
-        packet.timer = 60.0f * (0.2f + (effect_rand15() / 32767.0f));
+        packet.timer = 60.0f * (0.2f + EFFECT_RAND01());
         packet.timer *= CLAMP_LOW_FIRST(speed / 1000.0f, 0.0, 1.0);
         spread = CLAMP_LOW_FIRST(speed / 1250.0f, 0.2f, 0.8);
-        packet.vel.x += spread * ((effect_rand15() / 32767.0f) - 0.5);
-        packet.vel.z += spread * ((effect_rand15() / 32767.0f) - 0.5);
+        packet.vel.x += spread * (EFFECT_RAND01() - 0.5);
+        packet.vel.z += spread * (EFFECT_RAND01() - 0.5);
         accel = 0.1f + speed / 1000.0f;
         packet.vel.x += dir[0] * accel;
         packet.vel.y += dir[1] * accel;
@@ -2129,11 +2127,11 @@ void effect_car_spawn_water_smoke(EffectObject *car, void *ground_normal) {
         packet.pos.z -= packet.vel.z;
         packet.scale = 0.1 + CLAMP_LOW_FIRST(speed / 5000.0f, 0.0, 0.2);
         packet.scale_target = 30.0 + effect_car_rand_unit() * CLAMP_LOW_FIRST(speed / 25.0f, 10.0, 40.0);
-        color = 0.8f + 0.2f * (effect_rand15() / 32767.0f);
+        color = 0.8f + 0.2f * EFFECT_RAND01();
         packet.color.x = (136.0f * (0.5f * (1.0f + color))) / 255.0f;
         packet.color.y = (136.0f * color) / 255.0f;
         packet.color.z = (136.0f * color) / 255.0f;
-        packet.drag = 0.0003 * (effect_rand15() / 32767.0f);
+        packet.drag = 0.0003 * EFFECT_RAND01();
         packet.drag_target = 0.02 + speed / 1000.0f;
         packet.per_type_short_a = 182;
         effect_spawn_for_car(&packet);
@@ -2163,11 +2161,11 @@ void effect_car_spawn_spin_atk(EffectObject *car) {
     } else {
         data.user_data = car->model;
         data.per_type_vec_a.z = 2.5f;
-        extra_spin = 1280.0f * (effect_rand15() / 32767.0f);
+        extra_spin = 1280.0f * EFFECT_RAND01();
         data.rot_vel.y = 4096.0f + extra_spin;
         effect_spawn_for_car(&data);
         data.per_type_vec_a.z = -2.5f;
-        extra_spin = 1280.0f * (effect_rand15() / 32767.0f);
+        extra_spin = 1280.0f * EFFECT_RAND01();
         data.rot_vel.y = 4096.0f + extra_spin;
         effect_spawn_for_car(&data);
     }
@@ -2296,13 +2294,13 @@ void effect_car_spawn_explosion(EffectObject *self, Vec3 *ground_normal) {
     self->per_type_state = 1;
     if (data->camera_slot >= 0) {
         Vec3 dir = {0.0f, 0.0f, 0.0f};
-        dir.x = rand15() / 32767.0f;
-        dir.y = rand15() / 32767.0f;
-        dir.z = rand15() / 32767.0f;
+        dir.x = RAND01();
+        dir.y = RAND01();
+        dir.z = RAND01();
         shake = dir;
         mathutil_vec_set_len(3.0f, &shake, &shake);
         game_camera_set_shake(data->camera_slot, data->index,
-                              72.0f * (1.0f + rand15() / 32767.0f), (const f32 *)(const Vec3 *)(&shake));
+                              72.0f * (1.0f + RAND01()), (const f32 *)(const Vec3 *)(&shake));
         sound_se_play(0xA9093000);
     } else {
         sound_play_se_at_pos(0xA9092F00, &self->pos);
@@ -2347,12 +2345,12 @@ void effect_car_spawn_spark_burst(EffectObject *source, Vec3 *dir, f32 strength,
     s.vel = source->vel;
     mathutil_mtx_copy(source->mtx, s.mtx);
     for (i = 0; i < 2; i++) {
-        s.pos.x = source->pos.x + (effect_rand15() / 32767.0f - 0.5);
-        s.pos.y = source->pos.y + (effect_rand15() / 32767.0f - 0.5);
-        s.pos.z = source->pos.z + (effect_rand15() / 32767.0f - 0.5);
-        m = 0.5 * (effect_rand15() / 32767.0f);
+        s.pos.x = source->pos.x + (EFFECT_RAND01() - 0.5);
+        s.pos.y = source->pos.y + (EFFECT_RAND01() - 0.5);
+        s.pos.z = source->pos.z + (EFFECT_RAND01() - 0.5);
+        m = 0.5 * EFFECT_RAND01();
         scale = strength * (0.1f * (m + 0.5));
-        m = 0.5 * (effect_rand15() / 32767.0f);
+        m = 0.5 * EFFECT_RAND01();
         effect_car_spawn_sparks(&s, dir, scale, spread * (1.4f * (m + 0.5)));
     }
 }
@@ -2378,11 +2376,11 @@ void effect_car_spawn_break_ball_bomb(EffectObject *car, Vec3 *ground_normal, u3
     }
     for (; n != 0; n--) {
         work.scale = 0.2f;
-        work.scale_target = 1.2f * (0.5f + (0.5f * (rand15() / 32767.0f)));
+        work.scale_target = 1.2f * (0.5f + (0.5f * RAND01()));
         work.rot.x = effect_rand15();
         work.rot.y = effect_rand15();
-        work.rot_vel.x = 256.0f + (1024.0f * (effect_rand15() / 32767.0f));
-        work.rot_vel.y = 256.0f + (1024.0f * (effect_rand15() / 32767.0f));
+        work.rot_vel.x = 256.0f + (1024.0f * EFFECT_RAND01());
+        work.rot_vel.y = 256.0f + (1024.0f * EFFECT_RAND01());
         if (camera_is_sphere_visible(&pos, 4.0f) == 0) {
             return;
         }
@@ -2390,7 +2388,7 @@ void effect_car_spawn_break_ball_bomb(EffectObject *car, Vec3 *ground_normal, u3
         mathutil_mtxA_set_translate(&pos);
         mathutil_mtxA_rotate_y(work.rot.y);
         mathutil_mtxA_rotate_x(work.rot.x);
-        dir = (Vec3){0.0f, 0.0f, 3.0f * -(rand15() / 32767.0f)};
+        dir = (Vec3){0.0f, 0.0f, 3.0f * -RAND01()};
         mathutil_mtxA_tf_point(&dir, &work.pos);
         effect_spawn_for_car_pool2(&work);
     }
@@ -2427,10 +2425,10 @@ void effect_car_spawn_break_ptcl(EffectObject *car, Vec3 *dir, s32 count, u8 use
             f32 spread = 0.4f;
             debris.pos = self->pos;
             debris.vel = self->vel;
-            debris.timer = 60.0f * (2.0f + (0.5f * (effect_rand15() / 32767.0f)));
-            debris.vel.x += spread * (effect_rand15() / 32767.0f - 0.5);
-            debris.vel.y += spread * (effect_rand15() / 32767.0f - 0.5);
-            debris.vel.z += spread * (effect_rand15() / 32767.0f - 0.5);
+            debris.timer = 60.0f * (2.0f + (0.5f * EFFECT_RAND01()));
+            debris.vel.x += spread * (EFFECT_RAND01() - 0.5);
+            debris.vel.y += spread * (EFFECT_RAND01() - 0.5);
+            debris.vel.z += spread * (EFFECT_RAND01() - 0.5);
             mathutil_vec_set_len(0.7f, dir, dir);
             debris.vel.x += dir->x;
             debris.vel.y += dir->y;
@@ -2438,15 +2436,15 @@ void effect_car_spawn_break_ptcl(EffectObject *car, Vec3 *dir, s32 count, u8 use
             debris.pos.x -= self->vel.x;
             debris.pos.y -= self->vel.y;
             debris.pos.z -= self->vel.z;
-            debris.rot_vel.x = 0.5f * (rand15() * (rand15() / 32767.0f));
-            debris.rot_vel.y = 0.5f * (rand15() * (rand15() / 32767.0f));
-            debris.rot_vel.z = 0.5f * (rand15() * (rand15() / 32767.0f));
-            debris.scale = CLAMP_LOW_FIRST(0.06f * (rand15() / 32767.0f), 0.03, 0.06f);
-            shade = 0.8f + (0.2f * (effect_rand15() / 32767.0f));
+            debris.rot_vel.x = 0.5f * (rand15() * RAND01());
+            debris.rot_vel.y = 0.5f * (rand15() * RAND01());
+            debris.rot_vel.z = 0.5f * (rand15() * RAND01());
+            debris.scale = CLAMP_LOW_FIRST(0.06f * RAND01(), 0.03, 0.06f);
+            shade = 0.8f + (0.2f * EFFECT_RAND01());
             debris.color.x = (51.0f * (0.5f * (1.0f + shade))) / 255.0f;
             debris.color.y = (51.0f * shade) / 255.0f;
             debris.color.z = (255.0f * shade) / 255.0f;
-            debris.drag = 0.0005f * (effect_rand15() / 32767.0f);
+            debris.drag = 0.0005f * EFFECT_RAND01();
             debris.drag_target = 0.003f;
             if (body->camera_slot != -1 && use_pool2) effect_spawn_for_car_pool2(&debris);
             else effect_spawn_for_car(&debris);
@@ -2509,21 +2507,21 @@ void effect_car_spawn_break_smoke(EffectObject *car, Vec3 *dir, u32 random_skip,
         smoke.pos = smoke_pos;
         smoke.vel = car->vel;
         if (target_scale > 50.0f) {
-            r = effect_rand15() / 32767.0f;
+            r = EFFECT_RAND01();
             r = 0.6f * r;
             c = 0.9f + r;
             c = 60.0f * c;
             c = 3.0f * c;
             smoke.timer = (s32)c;
         } else {
-            r = effect_rand15() / 32767.0f;
+            r = EFFECT_RAND01();
             r = 0.6f * r;
             c = 0.9f + r;
             c = 60.0f * c;
             smoke.timer = (s32)c;
         }
-        smoke.vel.x = smoke.vel.x + (jitter * (effect_rand15() / 32767.0f - 0.5));
-        smoke.vel.z = smoke.vel.z + (jitter * (effect_rand15() / 32767.0f - 0.5));
+        smoke.vel.x = smoke.vel.x + (jitter * (EFFECT_RAND01() - 0.5));
+        smoke.vel.z = smoke.vel.z + (jitter * (EFFECT_RAND01() - 0.5));
         smoke.vel.x = smoke.vel.x + (dir->x * push);
         smoke.vel.y = smoke.vel.y + (dir->y * push);
         smoke.vel.z = smoke.vel.z + (dir->z * push);
@@ -2538,18 +2536,18 @@ void effect_car_spawn_break_smoke(EffectObject *car, Vec3 *dir, u32 random_skip,
             clamp = extra_scale;
         smoke.scale = base_scale + clamp;
         if (base_scale < 1.0f)
-            smoke.scale_target = 30.0 + (5.0 * (effect_rand15() / 32767.0f));
+            smoke.scale_target = 30.0 + (5.0 * EFFECT_RAND01());
         else
-            smoke.scale_target = target_scale + (10.0 * (effect_rand15() / 32767.0f));
+            smoke.scale_target = target_scale + (10.0 * EFFECT_RAND01());
         if (base_scale < 1.0f) {
-            r = effect_rand15() / 32767.0f;
+            r = EFFECT_RAND01();
             r = 0.2f * r;
             c = 0.8f + r;
             smoke.color.x = (255.0f * (0.5f * (1.0f + c))) / 255.0f;
             smoke.color.y = (224.0f * c) / 255.0f;
             smoke.color.z = (176.0f * c) / 255.0f;
         } else {
-            r = effect_rand15() / 32767.0f;
+            r = EFFECT_RAND01();
             r = 0.2f * r;
             c = 0.8f + r;
             c = 0.5f * c;
@@ -2557,7 +2555,7 @@ void effect_car_spawn_break_smoke(EffectObject *car, Vec3 *dir, u32 random_skip,
             smoke.color.y = (224.0f * c) / 255.0f;
             smoke.color.z = (176.0f * c) / 255.0f;
         }
-        smoke.drag = 0.0003 * (effect_rand15() / 32767.0f);
+        smoke.drag = 0.0003 * EFFECT_RAND01();
         smoke.drag_target = 0.02 + speed / 1000.0f;
         smoke.per_type_short_a = 0x16c;
         if (body->camera_slot != -1)
@@ -2570,7 +2568,7 @@ void effect_car_spawn_break_smoke(EffectObject *car, Vec3 *dir, u32 random_skip,
 
 /* Random offset in [-1, 1]. */
 static inline f64 effect_car_bomb_fire_jitter(void) {
-    return 2.0 * (effect_rand15() / 32767.0f - 0.5);
+    return 2.0 * (EFFECT_RAND01() - 0.5);
 }
 
 #define EFFECT_CAR_BOMB_FIRE_SCALE(d) (10.0f * ((d) / 800.0f))
@@ -2604,13 +2602,13 @@ void effect_car_spawn_bomb_fire(EffectObject *car, Vec3 *dir, u32 frames, f32 sc
     work.pos.y -= work.vel.y;
     work.pos.z -= work.vel.z;
 
-    ratio = effect_rand15() / 32767.0f;
+    ratio = EFFECT_RAND01();
     s = 0.2f * ratio;
     s = 0.8f + s;
     work.scale_target = scale * s;
     work.scale = 0.2f * s;
 
-    ratio = effect_rand15() / 32767.0f;
+    ratio = EFFECT_RAND01();
     s = 0.2f * ratio;
     s = 0.8f + s;
     work.color.x = (255.0f * (0.5f * (1.0f + s))) / 255.0f;
@@ -2618,7 +2616,7 @@ void effect_car_spawn_bomb_fire(EffectObject *car, Vec3 *dir, u32 frames, f32 sc
     work.color.z = 0.0f;
 
     work.rot.z = effect_rand15();
-    ratio = effect_rand15() / 32767.0f;
+    ratio = EFFECT_RAND01();
     s = 0.2f * ratio;
     s = 0.8f + s;
     work.timer = (s16)(s * frames);
@@ -2651,9 +2649,9 @@ void effect_car_spawn_orange_hitmark2(EffectObject *car, f32 *axis, u32 frames, 
     work.type = ET_CAR_HITMARK2;
     work.model = effect_models->entries[EFFECT_MODEL_45].model;
 
-    work.pos.x = car->pos.x + (2.0 * ((effect_rand15() / 32767.0f) - 0.5));
-    work.pos.y = car->pos.y + (2.0 * ((effect_rand15() / 32767.0f) - 0.5));
-    work.pos.z = car->pos.z + (2.0 * ((effect_rand15() / 32767.0f) - 0.5));
+    work.pos.x = car->pos.x + (2.0 * (EFFECT_RAND01() - 0.5));
+    work.pos.y = car->pos.y + (2.0 * (EFFECT_RAND01() - 0.5));
+    work.pos.z = car->pos.z + (2.0 * (EFFECT_RAND01() - 0.5));
 
     work.vel = car->vel;
     work.vel.x += 0.2f * axis[0];
@@ -2663,13 +2661,13 @@ void effect_car_spawn_orange_hitmark2(EffectObject *car, f32 *axis, u32 frames, 
     work.pos.y -= work.vel.y;
     work.pos.z -= work.vel.z;
 
-    ratio = effect_rand15() / 32767.0f;
+    ratio = EFFECT_RAND01();
     scale = 0.2f * ratio;
     scale = 0.8f + scale;
     work.scale_target = size * scale;
     work.scale = 0.5f * scale;
 
-    ratio = effect_rand15() / 32767.0f;
+    ratio = EFFECT_RAND01();
     scale = 0.2f * ratio;
     scale = 0.8f + scale;
     work.color.x = (255.0f * (0.5f * (1.0f + scale))) / 255.0f;
@@ -2732,9 +2730,9 @@ void effect_car_spawn_bomb_missiles(EffectObject *car, Vec3 *dir) {
     spread = spread * (size_ratio < 1.0f ? 1.0f : (size_ratio > (max_ratio = 5.0f) ? max_ratio : size_ratio));
     jitter_x = spread * ((((u32)((effect_rand15()) & 0xFFFF) / 32767.0f)) - 0.5);
     missile.vel.x = missile.vel.x + (f64)(jitter_x);
-    jitter_y = spread * ((((u32)(effect_rand15() & 0xFFFF) / 32767.0f)) - 0.5);
+    jitter_y = spread * ((EFFECT_RAND01()) - 0.5);
     missile.vel.y = missile.vel.y + (f64)(jitter_y);
-    jitter_z = spread * ((((u32)(effect_rand15() & 0xFFFF) / 32767.0f)) - 0.5);
+    jitter_z = spread * ((EFFECT_RAND01()) - 0.5);
     missile.vel.z = missile.vel.z + (f64)(jitter_z);
     dir_len = 1.0f;
     dir_len *= CLAMP_LOW_FIRST(missile.scale / 3.0f, 1.0f, 5.0f);
@@ -2832,9 +2830,9 @@ void effect_car_spawn_ufo_thunder02(EffectObject *car, Vec3 *ground_normal) {
         mathutil_mtxA_tf_point(&dir, &work.end);
         work.rot.x = effect_rand15();
         work.rot.y = effect_rand15();
-        work.rot_vel.x = 16.0f + (4096.0f * (effect_rand15() / 32767.0f));
-        work.rot_vel.y = 16.0f + (4096.0f * (effect_rand15() / 32767.0f));
-        work.scale = 2.0f * (0.4f + (0.6f * (rand15() / 32767.0f)));
+        work.rot_vel.x = 16.0f + (4096.0f * EFFECT_RAND01());
+        work.rot_vel.y = 16.0f + (4096.0f * EFFECT_RAND01());
+        work.scale = 2.0f * (0.4f + (0.6f * RAND01()));
         work.scale_target = 1.5f;
         mathutil_mtxA_rotate_y(work.rot.y);
         mathutil_mtxA_rotate_x(work.rot.x);
@@ -2846,17 +2844,17 @@ void effect_car_spawn_ufo_thunder02(EffectObject *car, Vec3 *ground_normal) {
         work.per_type_vec_b.x = car->vel.x;
         work.per_type_vec_b.y = car->vel.y;
         work.per_type_vec_b.z = car->vel.z;
-        work.per_type_vec_b.x += 0.25f * (effect_rand15() / 32767.0f - 0.5f);
-        work.per_type_vec_b.y += 0.25f * (effect_rand15() / 32767.0f - 0.5f);
-        work.per_type_vec_b.z += 0.25f * (effect_rand15() / 32767.0f - 0.5f);
-        t = 0.5f + (0.2f * (effect_rand15() / 32767.0f));
+        work.per_type_vec_b.x += 0.25f * (EFFECT_RAND01() - 0.5f);
+        work.per_type_vec_b.y += 0.25f * (EFFECT_RAND01() - 0.5f);
+        work.per_type_vec_b.z += 0.25f * (EFFECT_RAND01() - 0.5f);
+        t = 0.5f + (0.2f * EFFECT_RAND01());
         work.color.x = (128.0f * t) / 255.0f;
         work.color.y = (224.0f * t) / 255.0f;
         work.color.z = (255.0f * (0.5f * (1.0f + t))) / 255.0f;
         mathutil_cross_3(&car->vel, &work.per_type_vec_b, (f32 *)&side);
-        work.dir.x = side.x + (0.4f * (effect_rand15() / 32767.0f - 0.5f));
-        work.dir.y = side.y + (0.4f * (effect_rand15() / 32767.0f - 0.5f));
-        work.dir.z = side.z + (0.4f * (effect_rand15() / 32767.0f - 0.5f));
+        work.dir.x = side.x + (0.4f * (EFFECT_RAND01() - 0.5f));
+        work.dir.y = side.y + (0.4f * (EFFECT_RAND01() - 0.5f));
+        work.dir.z = side.z + (0.4f * (EFFECT_RAND01() - 0.5f));
         mathutil_vec_normalize_len(&work.dir);
         work.per_type_short_a = 24;
         effect_spawn_for_car_pool2(&work);
@@ -2916,7 +2914,7 @@ void effect_car_spawn_dirt(EffectObject *car)
         param.vel = b;
         param.scale = 0.0f;
         param.scale_target = 13.0f;
-        v = 0.8f + (0.2f * (effect_rand15() / 32767.0f));
+        v = 0.8f + (0.2f * EFFECT_RAND01());
         param.color.x = 140.0f * v / 255.0f;
         param.color.y = 70.0f * v / 255.0f;
         param.color.z = 20.0f * (0.5f * (1.0f + v)) / 255.0f;

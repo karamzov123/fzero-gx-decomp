@@ -4157,8 +4157,8 @@ void pilotpoint_gameover_main(void) {
     f32 alpha;
     FontDrawPacket pkt;
 
-    dx = -5.0f + 10.0f * (rand15() / 32767.0f);
-    dy = -5.0f + 10.0f * (rand15() / 32767.0f);
+    dx = -5.0f + 10.0f * RAND01();
+    dy = -5.0f + 10.0f * RAND01();
     SelS_DispPolygonBG(NULL);
     sels_disp_ac_card_icons();
     sels_disp_ac_button_guide(0, 1);

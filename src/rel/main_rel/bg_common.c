@@ -493,7 +493,7 @@ void bg_noise_setup_tev(AvMaterialCall *call) {
     gx_cache_load_tex_obj(effect_models->entries[EFFECT_MODEL_27].model->textureObjects, s.map);
 
     scale = 2.0f * bg_noise_level;
-    v = (effect_rand15() / 32767.0f - 0.5) * CLAMP_LOW_FIRST(scale, 0.0, 3.0);
+    v = (EFFECT_RAND01() - 0.5) * CLAMP_LOW_FIRST(scale, 0.0, 3.0);
     mtx[0][0] = v;
     mtx[0][1] = 0.0f;
     mtx[0][2] = 0.0f;
@@ -1338,7 +1338,7 @@ void rain_spawn_drop(RainMotion *entry, RainLine *p, GXColor col, GXColor col2, 
         get_perspective(&a, &b, &c, &d);
         acc = *pos;
         c -= 3.0f;
-        r = rand15() / 32767.0f;
+        r = RAND01();
         dist = c + r * (30.0f - c);
         psvec_madd(&acc, dir, dist);
         k = rand15();
@@ -1403,7 +1403,7 @@ static inline void rain_spawn_drop_inline(RainMotion *entry, RainLine *p, u8 *co
         get_perspective(&a, &b, &c, &d);
         acc = *pos;
         c -= 3.0f;
-        r = rand15() / 32767.0f;
+        r = RAND01();
         k = rand15();
         dist = c + r * (30.0f - c);
         psvec_scale_add(&acc, dir, dist, &acc);

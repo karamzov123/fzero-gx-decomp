@@ -256,7 +256,6 @@ void sels_set_part_color_set(s16 player, s16 color_set)
 /* fzgx:begin sels_select_car_color */
 #include "game/pad.h"
 
-#define WRAP(v) ((v) > 3 ? 0 : ((v) < 0 ? 3 : (v)))
 
 void sels_select_car_color(s16 idx, RaceSelect *obj, PlayerWait *slots)
 {
@@ -283,11 +282,11 @@ void sels_select_car_color(s16 idx, RaceSelect *obj, PlayerWait *slots)
         }
         if (PAD_BIT(pad_buttons[idx].pressed.analog, 4)) {
             t = sel + 1;
-            sel = WRAP(t);
+            sel = WRAP(t, 0, 3);
             sound_se_play(0xA9010000);
         } else if (PAD_BIT(pad_buttons[idx].pressed.analog, 5)) {
             t = sel - 1;
-            sel = WRAP(t);
+            sel = WRAP(t, 0, 3);
             sound_se_play(0xA9010000);
         }
     } else {
@@ -300,11 +299,11 @@ void sels_select_car_color(s16 idx, RaceSelect *obj, PlayerWait *slots)
         old = sel;
         if (PAD_BIT(pad_buttons[idx].repeat.analog, 8)) {
             t = sel + 1;
-            sel = WRAP(t);
+            sel = WRAP(t, 0, 3);
         }
         if (PAD_BIT(pad_buttons[idx].repeat.analog, 9)) {
             t = sel - 1;
-            sel = WRAP(t);
+            sel = WRAP(t, 0, 3);
         }
         if (sel != old) {
             sound_se_play(0xA9010000);

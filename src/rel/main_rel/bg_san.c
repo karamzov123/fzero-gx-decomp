@@ -267,7 +267,7 @@ void bg_san_spawn_dust(Vec3 *pos, f32 scale) {
             return;
         }
         if (rec->life <= 0) {
-            t = 0.7 + 0.3 * (rand15() / 32767.0f);
+            t = 0.7 + 0.3 * RAND01();
             rec->pos.x = pos->x;
             rec->pos.y = pos->y;
             rec->pos.z = pos->z;
@@ -276,11 +276,11 @@ void bg_san_spawn_dust(Vec3 *pos, f32 scale) {
             rec->color.z = 30.0f * t;
             rec->size = size;
             rec->angle = 0;
-            rec->angular_speed = 512.0 * ((rand15() / 32767.0f) - 0.5);
-            rec->life = scale * (300.0 * (0.7 + 0.3 * (rand15() / 32767.0f)));
+            rec->angular_speed = 512.0 * (RAND01() - 0.5);
+            rec->life = scale * (300.0 * (0.7 + 0.3 * RAND01()));
             rec->vel.x = 0.0f;
             rec->vel.z = speed;
-            rec->vel.y = scale * (17.0 * (0.3 + 0.7 * (rand15() / 32767.0f)));
+            rec->vel.y = scale * (17.0 * (0.3 + 0.7 * RAND01()));
             mathutil_mtxA_from_rotate_y(3276.8f * n);
             mathutil_mtxA_tf_vec(&rec->vel, &rec->vel);
             n++;
@@ -477,7 +477,7 @@ void bg_san_spawn_sand_cloud(BgSanSandCloud *e, u32 index) {
     mathutil_vec_normalize_len(&dir);
     get_perspective(&a, &b, &c, &d);
     pos = eye;
-    t = 1.5f * (rand15() / 32767.0f) - 0.5f;
+    t = 1.5f * RAND01() - 0.5f;
     base = speed / 10.0f;
     r = rand15();
     dist = base + (c + t * (100.0f - c));
@@ -494,7 +494,7 @@ void bg_san_spawn_sand_cloud(BgSanSandCloud *e, u32 index) {
     e->color.x = 170.0f * k;
     e->color.y = 120.0f * k;
     e->color.z = 32.0f * k;
-    e->size = (90.0f + base) * (0.6f + 0.4f * (rand15() / 32767.0f));
+    e->size = (90.0f + base) * (0.6f + 0.4f * RAND01());
     e->angle = rand15();
     e->angular_speed = 768.0f * centered_randf(rand15());
     e->fade = 15;
@@ -1071,7 +1071,7 @@ void bg_san_init_flag(CourseFlag *flag, AvModel *model) {
 /* one step of the executable's random generator, game_rand_seed, scaled to [0, 1]; returned as f64 so the
  * callers' scale and offset are applied in double precision, as retail does */
 static inline f64 course_flag_randf(void) {
-    return rand15() / 32767.0f;
+    return RAND01();
 }
 
 /* random push added to a node's velocity */

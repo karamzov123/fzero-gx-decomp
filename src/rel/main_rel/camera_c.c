@@ -389,7 +389,6 @@ void free_camera_update_playback(void) {
 }
 
 /* a value stepped past one end of [lo, hi] restarts from the other */
-#define WRAP(v, lo, hi) ((v) > (hi) ? (lo) : ((v) < (lo) ? (hi) : (v)))
 
 static inline s32 menu_prev(s32 item) {
     if (item - 1 > 38) return 0;
