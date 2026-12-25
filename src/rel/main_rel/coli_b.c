@@ -1,3 +1,4 @@
+#include "game/car_id.h"
 #include "game/rumble.h"
 #include "game/sound_id.h"
 #include "game/main_rel/car_flags.h"
@@ -569,7 +570,7 @@ void car_phys_reset(CarBody *self, int keep) {
     mathutil_mtxA_pop();
 
     mathutil_mtxA_push();
-    if (self->kind > 40) {
+    if (self->kind > CAR_RAINP) {
         mathutil_mtxA_translate_xyz(0.0f, 0.5f, 0.0f);
     }
     mathutil_mtxA_to_mtx(self->mtx);
@@ -1615,7 +1616,7 @@ s32 car_phys_calc_course_push(CarBody *body)
     }
     if (body->ground_proximity <= FLT_EPSILON) {
         body->corner_override_latch = 0;
-    } else if (!(body->ground_flags & 0x01800000) && (body->flags & BODY_AIRBORNE)) {
+    } else if (!(body->ground_flags & (ROAD_CYLINDER | ROAD_OPEN_CYLINDER)) && (body->flags & BODY_AIRBORNE)) {
         body->corner_override_latch = 0;
     }
     found = 0;
@@ -1674,8 +1675,8 @@ s32 car_phys_calc_course_push(CarBody *body)
             wall_sides |= *refs[i][0];
         }
     }
-    wall_sides &= 0xC000;
-    if (wall_sides == 0xC000) {
+    wall_sides &= SIDE_HIT_WALLS;
+    if (wall_sides == SIDE_HIT_WALLS) {
         wall_sides = 0;
     }
     for (i = 0; i < 4; i++) {
@@ -2353,7 +2354,7 @@ s32 car_phys_probe_ground(CarBody *car)
     s32 a;
     s32 b;
 
-    mode = 0x04060005;
+    mode = COLI_START_ON_ROAD_SIDE | COLI_SECT_OF_START | COLI_SECT_GIVEN | COLI_WALLS | COLI_ROAD;
     a = car_get_nearest_sect(obj->index);
     b = car_get_followed_sect(obj->index);
     if (a < 0 || a == b) {
@@ -3210,7 +3211,7 @@ void car_phys_calc_draw_mtx(CarBody *body)
     a = body->idle_sway;
     t = (s16)(ANGLE_PER_DEGREE * (0.5f * (a * mathutil_sin((s16)(game_frame_count * 0x109)))));
     bounce = 0.006f * (a * mathutil_sin((s16)(game_frame_count * 0x1A3)));
-    if (body->run_frames < 90 && body->kind > 40) {
+    if (body->run_frames < 90 && body->kind > CAR_RAINP) {
         bounce = bounce + (0.5f * (1.0f - body->run_frames / 90.0f));
     }
     mathutil_mtxA_tf_vec_xyz(&pos, 0.0f, bounce - (0.2f * a), 0.0f);

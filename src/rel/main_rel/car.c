@@ -902,7 +902,7 @@ CarEmblemModel (*car_load_emblem_models(void *machine_record, s16 lod_mask))[6] 
 
     if (kind == CAR_FSTING) {
         count = 2;
-    } else if (kind == CAR_RAINP || kind >= 0x29) {
+    } else if (kind == CAR_RAINP || kind >= CAR_GARAGE) {
         count = 3;
     } else {
         count = 1;
@@ -1521,7 +1521,7 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
         return;
     }
     id = entry->car;
-    if (id == -1 || id >= 0x29 || id < 0) {
+    if (id == -1 || id >= CAR_GARAGE || id < 0) {
         return;
     }
     if (car_common_textures == 0) {
@@ -2294,7 +2294,7 @@ void *car_get_machine_parameters(s16 port, s16 car_type, void *out) {
     u32 *dst;
     u32 *src;
 
-    if (car_type < 41) {
+    if (car_type < CAR_GARAGE) {
         dst = out;
         src = (u32 *)(0x23800000 + car_type * 0xB4);
         for (i = 0; i < 45; i++) {
@@ -2367,7 +2367,7 @@ CarBody *car_init_bodies(TaskManager *manager, TaskManager *unused, CarLoadEntry
         }
         car_get_machine_parameters(port, items[i].car, &desc);
         car_phys_init(car, &desc);
-        if (items[i].car >= 41) {
+        if (items[i].car >= CAR_GARAGE) {
 #if VERSION == VERSION_JPN
             /* the car index, not the player's: fixed in the later versions */
             strncpy(car->name, machine_name(&machine_records[i], name), 31);
@@ -2548,7 +2548,7 @@ static inline void car_apply_pad_input(CarBody *car) {
     if ((pad_controls[car->port].requests >> PAD_REQ_SLIDE_BOTH) & 1) {
         car->flags |= BODY_COMBO_PRESSED;
     }
-    car->flags2 &= ~4;
+    car->flags2 &= ~BODY2_WHEEL_INPUT;
 }
 
 void CarCalc(CarBody *car) {
@@ -2891,7 +2891,7 @@ void *car_get_garage_record(CarBody *obj) {
     s16 index;
 
     index = -1;
-    if (obj->kind >= 0x29) {
+    if (obj->kind >= CAR_GARAGE) {
         index = obj->kind - 0x32;
     }
 
@@ -3044,7 +3044,7 @@ void CarDisp(Car *car) {
     }
 
     enable = 0;
-    if (stcoli_data != NULL && coli_get_trigger_area_flags(&body->pos, 0x2000) != 0) {
+    if (stcoli_data != NULL && coli_get_trigger_area_flags(&body->pos, VOLUME_DARK) != 0) {
         enable = 1;
     }
     car_is_in_dark_area[body->index] = enable;
@@ -3100,7 +3100,7 @@ void CarDisp(Car *car) {
                 driver_draw_for_car(car, 0);
             }
             record_index = -1;
-            if (body->kind >= 41) {
+            if (body->kind >= CAR_GARAGE) {
                 record_index = body->kind - 50;
             }
             parts_set_color_record(record_index == -1 ? NULL : &game_get_machine_records_ptr()[record_index]);
@@ -4912,7 +4912,7 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
         hit = coli_sweep_course(&points[0], &up, &hit_t, &hit_normal, mask, progress->restart_sects, frame->branch_record_count, 0, 0, car);
         mathutil_mtxA_peek();
         if (hit == 0) {
-            hit = coli_sweep_course(&points[0], &up, &hit_t, &hit_normal, mask & 0x07FFFFFF, progress->restart_sects, frame->branch_record_count, 0, 0, car);
+            hit = coli_sweep_course(&points[0], &up, &hit_t, &hit_normal, mask & ~COLI_BRANCH_FLAGS, progress->restart_sects, frame->branch_record_count, 0, 0, car);
         }
         mathutil_mtxA_pop();
 

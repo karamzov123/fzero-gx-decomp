@@ -360,13 +360,13 @@ static inline void bg_cas_fade_coins(void) {
     n = phys_get_obj_count(PHYS_TYPE_COIN);
     for (coin_idx = 0; coin_idx < n; coin_idx++) {
         coin = phys_get_obj(PHYS_TYPE_COIN, coin_idx);
-        if (!phys_has_obj_flags(coin, 3)) {
+        if (!phys_has_obj_flags(coin, PHYS_NODISP | PHYS_NOCALC)) {
             coin->age++;
         }
         limit = (coin->id % 4 == 0) ? 240.0f : 120.0f;
         if (coin->age > limit) {
             coin->age = 0;
-            phys_set_obj_flags(coin, 3);
+            phys_set_obj_flags(coin, PHYS_NODISP | PHYS_NOCALC);
         } else {
             rem = limit - coin->age;
             if (rem < 30.0f) {
@@ -416,14 +416,14 @@ static inline void bg_cas_spawn_coins(s16 n) {
     count = 0;
     for (coin_index = count; coin_index < n; coin_index++) {
         coin = phys_get_obj(PHYS_TYPE_COIN, coin_index);
-        if (phys_has_obj_flags(coin, 3) && count < bg_cas_coin_spawner.spawn_max && phys_count_remaining_objs(4) < bg_cas_coin_spawner.coin_max) {
+        if (phys_has_obj_flags(coin, PHYS_NODISP | PHYS_NOCALC) && count < bg_cas_coin_spawner.spawn_max && phys_count_remaining_objs(PHYS_TYPE_COIN) < bg_cas_coin_spawner.coin_max) {
             Vec3 out;
             Vec3 coin_pos_offset;
             Vec3 vel;
             Vec3 ang_vel;
 
-            phys_clear_obj_flags(coin, 3);
-            phys_clear_obj_flags(coin, 0x8000);
+            phys_clear_obj_flags(coin, PHYS_NODISP | PHYS_NOCALC);
+            phys_clear_obj_flags(coin, PHYS_LAND);
             phys_set_obj_alpha(1.0f, coin);
             coin->age = 0;
             bg_cas_set_coin_pos(coin, &out, &coin_pos_offset);
@@ -447,12 +447,12 @@ void bg_cas_update_coins(void) {
         base = 0.0f;
         for (coin_index = 0; coin_index < n; coin_index++) {
             coin = phys_get_obj(PHYS_TYPE_COIN, coin_index);
-            if (phys_has_obj_flags(coin, 0x20)) {
+            if (phys_has_obj_flags(coin, PHYS_NOCOLI_STG)) {
                 v = 0.99f * coin->radius * coin->scale.x;
                 if (coin->pos.y < base + v) {
                     coin->pos.y = base + v;
                     phys_bounce_obj(coin, &up, 0.05f * coin->restitution);
-                    phys_set_obj_flags(coin, 0x40000000);
+                    phys_set_obj_flags(coin, PHYS_HIT_STG);
                 }
             }
         }

@@ -66,6 +66,12 @@ RaceState *scenario_race_state = NULL;
 u8 scenario_time_limit = 0;
 u32 scenario_stopped_timers = 0;
 /* screen fade: color, state (0 is off), alpha and alpha step; Japan has a single black one */
+/* scenario_fade_modes */
+enum {
+    SCENARIO_FADE_NONE = 0,
+    SCENARIO_FADE_IN = 1, /* the coloured cover clears */
+    SCENARIO_FADE_OUT = 2,
+};
 #if VERSION == VERSION_JPN
 u8 scenario_fade_modes;
 f32 scenario_fade_alphas;
@@ -123,14 +129,14 @@ void Scenario_Init(StoryContext *context, StoryTrigger *triggers, RaceState *rac
     scenario_time_limit = 0;
     scenario_stopped_timers = 0;
 #if VERSION == VERSION_JPN
-    scenario_fade_modes = 0;
+    scenario_fade_modes = SCENARIO_FADE_NONE;
     scenario_fade_alphas = scenario_fade_speeds = 0.0f;
 #else
     scenario_fade_slot = 0;
     colors[1] = colors[0] = black;
     for (i = 0; i < 2; i++) {
         scenario_fade_colors[i] = colors[i];
-        scenario_fade_modes[i] = 0;
+        scenario_fade_modes[i] = SCENARIO_FADE_NONE;
         scenario_fade_alphas[i] = scenario_fade_speeds[i] = 0.0f;
     }
     scenario_sounds_muted = 0;
@@ -223,7 +229,7 @@ void Scenario_Main(StoryContext *context) {
 void Scenario_Disp(void *context) {
     FontDrawPacket packet;
 
-    if (scenario_fade_modes != 0) {
+    if (scenario_fade_modes != SCENARIO_FADE_NONE) {
         static const GXColor black = {0, 0, 0, 0};
 
         packet = sprite_default_packet;
@@ -245,7 +251,7 @@ void Scenario_Disp(void *context) {
     u8 i;
 
     for (i = 0; i < 2; i++) {
-        if (scenario_fade_modes[i] != 0) {
+        if (scenario_fade_modes[i] != SCENARIO_FADE_NONE) {
             packet = sprite_default_packet;
             packet.image = BMP_WHITE_MASK8X8;
             packet.x = 0.0f;
@@ -1086,16 +1092,16 @@ for(i=first;i<=end;i++) {
 #if VERSION == VERSION_JPN
         switch(op) {
         case 0:
-            scenario_fade_modes=0;
+            scenario_fade_modes = SCENARIO_FADE_NONE;
             scenario_fade_alphas=scenario_fade_speeds=0.0f;
             break;
         case 1:
-            scenario_fade_modes=2;
+            scenario_fade_modes = SCENARIO_FADE_OUT;
             scenario_fade_alphas=0.0f;
             scenario_fade_speeds=amount;
             break;
         case 2:
-            scenario_fade_modes=1;
+            scenario_fade_modes = SCENARIO_FADE_IN;
             scenario_fade_alphas=1.0f;
             scenario_fade_speeds=-amount;
             break;
@@ -1106,7 +1112,7 @@ for(i=first;i<=end;i++) {
             static const GXColor color={0, 0, 0, 0};
             u32 slot=(u8)(scenario_fade_slot);
             scenario_fade_colors[slot]=color;
-            scenario_fade_modes[slot]=0;
+            scenario_fade_modes[slot] = SCENARIO_FADE_NONE;
             scenario_fade_speeds[slot]=0.0f;
             scenario_fade_alphas[slot]=0.0f;
             break;
@@ -1115,7 +1121,7 @@ for(i=first;i<=end;i++) {
             static const GXColor color={0, 0, 0, 0};
             u32 slot=(u8)(scenario_fade_slot);
             scenario_fade_colors[slot]=color;
-            scenario_fade_modes[slot]=2;
+            scenario_fade_modes[slot] = SCENARIO_FADE_OUT;
             scenario_fade_alphas[slot]=0.0f;
             scenario_fade_speeds[slot]=amount;
             break;
@@ -1124,7 +1130,7 @@ for(i=first;i<=end;i++) {
             static const GXColor color={0, 0, 0, 0};
             u32 slot=(u8)(scenario_fade_slot);
             scenario_fade_colors[slot]=color;
-            scenario_fade_modes[slot]=1;
+            scenario_fade_modes[slot] = SCENARIO_FADE_IN;
             scenario_fade_alphas[slot]=1.0f;
             scenario_fade_speeds[slot]=-amount;
             break;
@@ -1133,7 +1139,7 @@ for(i=first;i<=end;i++) {
             static const GXColor color={0x40, 0, 0, 0};
             u32 slot=(u8)(scenario_fade_slot);
             scenario_fade_colors[slot]=color;
-            scenario_fade_modes[slot]=1;
+            scenario_fade_modes[slot] = SCENARIO_FADE_IN;
             scenario_fade_alphas[slot]=1.0f;
             scenario_fade_speeds[slot]=-amount;
             break;
@@ -1142,7 +1148,7 @@ for(i=first;i<=end;i++) {
             static const GXColor color={0x40, 0, 0, 0};
             u32 slot=(u8)(scenario_fade_slot);
             scenario_fade_colors[slot]=color;
-            scenario_fade_modes[slot]=2;
+            scenario_fade_modes[slot] = SCENARIO_FADE_OUT;
             scenario_fade_alphas[slot]=0.0f;
             scenario_fade_speeds[slot]=amount;
             break;

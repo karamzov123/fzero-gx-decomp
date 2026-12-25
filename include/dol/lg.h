@@ -12,6 +12,9 @@ typedef void *LGHandle; /* an open wheel (LGDevice in lg.c) */
 #define LG_INVALID_EFFECT ((u32)-1)
 #define LG_ERR_NO_CONTROLLER (-1)
 
+/* LGStatus.flags */
+#define LG_SEPARATE_PEDALS 0x8  /* accel and brake have an axis each; otherwise only combined is valid */
+
 typedef struct LGStatus {
     u16 buttons;
     u8 flags;

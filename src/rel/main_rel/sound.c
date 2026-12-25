@@ -2254,7 +2254,7 @@ void sound_update_final_lap_bgm(void) {
     }
     game_get_race_state(&info);
     if (sel_secret_course_music != 0 || sels_music_0_on != 0 || sels_music_1_on != 0 || info.mode == RACE_MODE_PRACTICE ||
-        info.mode == 4 || info.lap_count == 1) {
+        info.mode == SELECT_MODE_STORY || info.lap_count == 1) {
         return;
     }
     if (replay_is_playing() != 0) {
@@ -2772,7 +2772,7 @@ void sound_play_car_event_se(u32 car_index, u32 slot) {
         sound_prev_roll_angles[slot] = 0;
     }
 
-    if ((flags2 & 0x10) && ((game_total_frame_count + 1) & 7) == 0) {
+    if ((flags2 & BODY2_WRECKED) && ((game_total_frame_count + 1) & 7) == 0) {
         sound_play_se_if_free(SE_EXPLOSION_SMALL);
         sound_play_se_if_free(SE_MACHINE_LOST);
     }

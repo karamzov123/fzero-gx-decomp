@@ -338,9 +338,9 @@ void sels_select_car_color(s16 idx, RaceSelect *obj, PlayerWait *slots)
         }
     }
 
-    if (obj->players[idx].car == 0x31) {
+    if (obj->players[idx].car == CAR_AX_PARTS) {
         sels_set_default_part_colors(car_get_own_player_index(), sel);
-    } else if (obj->players[idx].car > 0x28) {
+    } else if (obj->players[idx].car > CAR_RAINP) {
         if (obj->flags & SELECT_AX) {
             sels_set_part_color_set(car_get_own_player_index(), sel);
         } else {
@@ -640,7 +640,7 @@ void sels_load_car_models(Car *cars, s16 first_color, s16 lod) {
             if (menu->players[0].car == i) {
                 found = i;
             }
-            if (menu->players[0].car > 40 && (recs[car_get_own_player_index()].flags & MACHINE_IN_USE) &&
+            if (menu->players[0].car > CAR_RAINP && (recs[car_get_own_player_index()].flags & MACHINE_IN_USE) &&
                 !(recs[car_get_own_player_index()].flags & MACHINE_FROM_PARTS) && i == recs[car_get_own_player_index()].car) {
                 found = i;
             }
@@ -658,7 +658,7 @@ void sels_load_car_models(Car *cars, s16 first_color, s16 lod) {
                     found = i;
                     break;
                 }
-                if (id > 40 && (recs[j].flags & MACHINE_IN_USE) &&
+                if (id > CAR_RAINP && (recs[j].flags & MACHINE_IN_USE) &&
                     !(recs[j].flags & MACHINE_FROM_PARTS) && i == recs[j].car) {
                     found = i;
                     break;
@@ -722,7 +722,7 @@ void sels_free_unused_car_textures(Car *entries) {
     s16 i;
 
     for (i = 0; i < 41; i++) {
-        if (entries[i].kind >= 0 && entries[i].kind <= 40) {
+        if (entries[i].kind >= 0 && entries[i].kind <= CAR_RAINP) {
             sels_free_unused_textures(&entries[i]);
         }
     }
@@ -777,7 +777,7 @@ s16 sels_get_stock_car(s16 car) {
     MachineRecord *table;
     s16 i;
 
-    if (car < 0x29) {
+    if (car < CAR_GARAGE) {
         return car;
     }
 
@@ -794,8 +794,8 @@ s16 sels_get_stock_car(s16 car) {
         }
     } else if (car >= 0x32 && car <= 0x35) {
         return table[car - 0x32].car;
-    } else if (car >= 0x36 && car <= 0x39) {
-        return table[car - 0x36].car;
+    } else if (car >= CAR_PLAYER_MADE && car <= 0x39) {
+        return table[car - CAR_PLAYER_MADE].car;
     } else {
         for (i = 0; i < 4; i++) {
             if (table[i].entrant.car == car) {
@@ -1074,7 +1074,7 @@ static inline u32 sels_pick_rob_motion(s16 slot, Rob *car, const char **names, u
         index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[0]);
     } else {
         do {
-            if (mgr->flags & 0x40000000) {
+            if (mgr->flags & SELECT_AX) {
                 index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[table3[sels_wait_motion_step[slot] % 3]]);
                 cnt = sels_wait_motion_step[slot] + 1;
                 sels_wait_motion_step[slot] = (cnt > 3) ? 0 : cnt;

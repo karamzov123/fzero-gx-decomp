@@ -941,17 +941,17 @@ void background_init(void)
         current_background.anim_time_offset = *hud_story_source.anim_time_offset;
         hud_story_source.anim_time_offset = 0;
     }
-    current_background.difficulty_mask = 0xF00;
+    current_background.difficulty_mask = ANIM_HIDDEN_ANY;
     if (mode == MD_STORY) {
         switch (story_progress.difficulty) {
         case 0:
-            current_background.difficulty_mask = 0x100;
+            current_background.difficulty_mask = ANIM_HIDDEN_NOVICE;
             break;
         case 1:
-            current_background.difficulty_mask = 0x200;
+            current_background.difficulty_mask = ANIM_HIDDEN_STANDARD;
             break;
         case 2:
-            current_background.difficulty_mask = 0x400;
+            current_background.difficulty_mask = ANIM_HIDDEN_EXPERT;
             break;
         }
     }
@@ -1408,7 +1408,7 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
                 cur = &anim->frame[view];
                 if (*cur == -1) {
                     car_get_pos(car2, loc);
-                    if (anim->mask & coli_get_trigger_area_flags(loc, 0xFFFF0000)) {
+                    if (anim->mask & coli_get_trigger_area_flags(loc, VOLUME_ANIMATIONS)) {
                         *cur = 0;
                     }
                 }
@@ -1890,7 +1890,7 @@ void background_setup_view(void) {
                 pos = background_last_car_pos[slot];
                 group = background_last_draw_areas[slot];
             } else {
-                background_last_draw_areas[slot] |= coli_get_draw_area_flags(&pos, 0x7FFFFFFF);
+                background_last_draw_areas[slot] |= coli_get_draw_area_flags(&pos, ~DRAW_AREA_ALWAYS);
                 background_last_draw_areas[slot] |= group;
                 stored = background_last_draw_areas[slot];
             }
@@ -1904,7 +1904,7 @@ void background_setup_view(void) {
             background_last_car_pos[slot] = pos;
             background_last_draw_areas[slot] = group;
         }
-        draw_mask = coli_get_draw_area_flags(&pos, 0x7FFFFFFF);
+        draw_mask = coli_get_draw_area_flags(&pos, ~DRAW_AREA_ALWAYS);
         if (current_background.index == BACKGROUND_BIG) {
             if (stage_get_course_id() == COURSE_ORDEAL) {
                 draw_mask &= 0x7FFFFFF9;

@@ -1,7 +1,7 @@
 #ifndef GAME_CAR_ID_H
 #define GAME_CAR_ID_H
 
-/* Machine numbers, named by car_code_names. Garage machines are 41 and up. */
+/* Machine numbers, named by car_code_names. */
 enum {
     CAR_RGAZE,   /* Red Gazelle */
     CAR_WCAT,    /* White Cat */
@@ -44,6 +44,9 @@ enum {
     CAR_GTAXI,   /* Groovy Taxi */
     CAR_RROCK,   /* Rolling Turtle */
     CAR_RAINP,   /* Rainbow Phoenix */
+    CAR_GARAGE,           /* up to 48: the four garage machines of each memory card */
+    CAR_AX_PARTS = 49,    /* made of the AX parts, record 8 of the garage machines */
+    CAR_PLAYER_MADE = 54  /* up to 57: the garage machine that each player brought into the race */
 };
 
 #endif

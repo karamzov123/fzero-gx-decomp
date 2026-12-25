@@ -243,6 +243,12 @@ StickRange option_calib_saved_max_ranges[4];
 StickRange option_calib_saved_wheel_dead_zones[4];
 u16 option_after_save_submode;
 u8 option_rumble_mask;
+/* option_rumble_screen_state */
+enum {
+    RUMBLE_SCREEN_LIST = 0,
+    RUMBLE_SCREEN_CHANGE = 1, /* turns the chosen controller on or off */
+    RUMBLE_SCREEN_CONFIRM = 2, /* asks before leaving with changes */
+};
 u8 option_rumble_screen_state;
 u8 option_rumble_confirm_cursor;
 u8 option_rumble_list_cursor;
@@ -2256,7 +2262,7 @@ void option_rumble_draw_list(u32 cursor, char *caption) {
         option_rumble_drawn_cursor = cursor;
         option_rumble_drawn_screen_state = option_rumble_screen_state;
     }
-    if (option_rumble_screen_state == 1) {
+    if (option_rumble_screen_state == RUMBLE_SCREEN_CHANGE) {
 #if VERSION == VERSION_PAL
         s16 offset = 0;
 
@@ -2310,7 +2316,7 @@ void option_rumble_draw_list(u32 cursor, char *caption) {
 #else
         option_draw_mark(320.0 + 24.0 * (5.5 - scale), (cursor * 2 - 3) * 24 + 280, 0.1f, 24.0f * scale);
 #endif
-    } else if (option_rumble_screen_state == 0) {
+    } else if (option_rumble_screen_state == RUMBLE_SCREEN_LIST) {
 #if VERSION == VERSION_PAL
         if (main_language == LANGUAGE_FRENCH) {
             option_draw_cursor(335.0f, (cursor * 2 - 3) * 24 + 280, 0.15f, max, 0.0f, 1.0f);
@@ -2339,18 +2345,18 @@ void option_rumble_disp(void *context) {
     u32 guide_buttons;
 
     switch (option_rumble_screen_state) {
-    case 0:
+    case RUMBLE_SCREEN_LIST:
     default:
         help_text = option_captions_select_controller[main_language];
         title_text = option_captions_rumble_settings[main_language];
         guide_buttons = OPTION_GUIDE_A;
         break;
-    case 1:
+    case RUMBLE_SCREEN_CHANGE:
         help_text = option_captions_change_rumble_help[main_language];
         title_text = option_captions_change_rumble_title[main_language];
         guide_buttons = GUIDE_RETURN;
         break;
-    case 2:
+    case RUMBLE_SCREEN_CONFIRM:
         help_text = option_captions_choose_up_down[main_language];
         option_draw_confirm(option_rumble_confirm_cursor, option_captions_save_changes[main_language]);
         title_text = option_captions_rumble_settings[main_language];
@@ -2369,7 +2375,7 @@ void option_rumble_init(void) {
     option_rumble_saved_mask = enable_mask;
     option_rumble_mask = enable_mask;
     option_rumble_list_cursor = 0;
-    option_rumble_screen_state = 0;
+    option_rumble_screen_state = RUMBLE_SCREEN_LIST;
     event_set_manager(option_main_event_manager);
     RumbleInit();
     new_event = event_set("RumbleMain", RumbleMain, 0, 10);
@@ -2396,12 +2402,12 @@ void option_rumble_main(void) {
     }
 
     switch (option_rumble_screen_state) {
-    case 0:
+    case RUMBLE_SCREEN_LIST:
         option_rumble_list_cursor = option_step_selection(option_rumble_list_cursor, 0, 3, -1, 0);
         state = pad_buttons[0].pressed.buttons;
         if (((state >> 8) & 1) != 0) {
             sound_se_play(SE_MENU_DECIDE);
-            option_rumble_screen_state = 1;
+            option_rumble_screen_state = RUMBLE_SCREEN_CHANGE;
         } else if (((state >> 9) & 1) != 0) {
             sound_se_play(SE_MENU_CANCEL);
             if (option_rumble_mask == memcard_game_data.rumble_mask) {
@@ -2409,16 +2415,16 @@ void option_rumble_main(void) {
                 option_next_submode = SMD_OPTION_CTRL_MENU;
                 fade_begin(SCREEN_FADE_OUT, 15, option_event_manager);
             } else {
-                option_rumble_screen_state = 2;
+                option_rumble_screen_state = RUMBLE_SCREEN_CONFIRM;
                 option_rumble_confirm_cursor = 0;
             }
         }
         break;
-    case 1:
+    case RUMBLE_SCREEN_CHANGE:
         state = pad_buttons[0].pressed.buttons;
         if (((state >> 9) & 1) != 0) {
             sound_se_play(SE_MENU_CANCEL);
-            option_rumble_screen_state = 0;
+            option_rumble_screen_state = RUMBLE_SCREEN_LIST;
             break;
         }
         if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) {
@@ -2438,12 +2444,12 @@ void option_rumble_main(void) {
             force_effect_play_test(option_rumble_list_cursor);
         }
         break;
-    case 2:
+    case RUMBLE_SCREEN_CONFIRM:
         option_rumble_confirm_cursor = option_step_selection(option_rumble_confirm_cursor, 0, 1, -1, 1);
         state = pad_buttons[0].pressed.buttons;
         if (((state >> 9) & 1) != 0) {
             sound_se_play(SE_MENU_CANCEL);
-            option_rumble_screen_state = 0;
+            option_rumble_screen_state = RUMBLE_SCREEN_LIST;
         } else if (((state >> 8) & 1) != 0) {
             sound_se_play(SE_MENU_DECIDE);
             if (option_rumble_confirm_cursor == 0) {
@@ -3098,7 +3104,7 @@ static inline void option_place_gc_pad_icon(FontDrawPacket *p) {
 }
 
 #define OPTION_PLACE_CONTROLLER_ICON(p, kind)                              \
-    if (kind == 2) {                                        \
+    if (kind == CONTROLLER_WHEEL) {                                        \
         (p).x = 192.0 + (p).x;                                \
         (p).y = 142.0 + (p).y;                                \
         (p).scale_y = (p).scale_x;                            \
@@ -3501,7 +3507,7 @@ void option_pcust_draw_bindings(void) {
         break;
     case 2:
     case 3:
-        if (kind == 2) {
+        if (kind == CONTROLLER_WHEEL) {
             packet.image = BMP_OPT_HANDLE;
             packet.x = 192.0f;
             packet.y = 142.0f;
@@ -3673,7 +3679,7 @@ void option_pcust_draw_bindings(void) {
                 SprToBuf(&packet);
             }
         }
-        if (kind != 2) {
+        if (kind != CONTROLLER_WHEEL) {
             packet.flags = SPRITE_CENTER;
             packet.scale_x = packet.scale_y = 0.85f;
             if (option_pcust_row < 4) {

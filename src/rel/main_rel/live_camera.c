@@ -115,6 +115,16 @@ extern void car_get_ground_normal(int index, Vec3 *out);
 extern void camera_set_view_cut(u8 index);
 extern void live_camera_set_shake(s32 duration, const f32 *delta);
 extern void car_get_model_mtx(int index, void *out_mtx);
+/* LiveCamRecord.kind */
+enum {
+    LIVE_SHOT_FIXED = 0, /* stands still and zooms: in while the machine comes, out when it leaves */
+    LIVE_SHOT_DRIFT_CLOSE = 1, /* drifts to target_pos and closes in to 4 degrees */
+    LIVE_SHOT_DRIFT = 2, /* drifts and zooms like a fixed one */
+    LIVE_SHOT_STILL = 3, /* looks at target_pos and shakes when machines pass */
+    LIVE_SHOT_TRAVEL = 4, /* speeds up from pos to target_pos and slows down again */
+    LIVE_SHOT_DRIFT_NO_ZOOM = 5,
+};
+
 /* one livecam_N.bin record (0x28 bytes); live_camera_load_data loads them to live_camera_course_records */
 typedef struct {
     u32 point_index;
@@ -2039,7 +2049,7 @@ void live_camera_init_course_shot(LiveCamera *cam) {
     car_get_pos(cam->car_index, &target);
     car_get_ground_normal(cam->car_index, &cam->up_vec);
     cam->pos = rec->pos;
-    if (rec->kind == 3) {
+    if (rec->kind == LIVE_SHOT_STILL) {
         cam->intr = rec->target_pos;
     } else {
         cam->intr = target;
@@ -2051,12 +2061,12 @@ void live_camera_init_course_shot(LiveCamera *cam) {
     live_camera_prev_car_dist_sq = d;
     live_camera_min_car_dist_sq = d;
     switch (rec->kind) {
-    case 1:
-    case 2:
-    case 5:
+    case LIVE_SHOT_DRIFT_CLOSE:
+    case LIVE_SHOT_DRIFT:
+    case LIVE_SHOT_DRIFT_NO_ZOOM:
         cam->hold_timer = 180;
         break;
-    case 4:
+    case LIVE_SHOT_TRAVEL:
         cam->hold_timer = 200;
         live_camera_shot_ease.t = 0.0f;
         live_camera_shot_ease.end = 1.0f;
@@ -2191,7 +2201,7 @@ void live_camera_update_course_shot(LiveCamera *cam) {
     }
     car_get_pos(cam->car_index, &target);
     switch (rec->kind) {
-    case 0:
+    case LIVE_SHOT_FIXED:
         live_camera_stop_shake();
         cam->intr = target;
         d = mathutil_vec_distance_sq(&cam->pos, &target);
@@ -2202,7 +2212,7 @@ void live_camera_update_course_shot(LiveCamera *cam) {
         }
         live_camera_prev_car_dist_sq = d;
         break;
-    case 3:
+    case LIVE_SHOT_STILL:
         for (j = 0; j < car_get_count(); j++) {
             car_get_pos(j, &car_pos);
             d = mathutil_vec_distance_sq(&cam->pos, &car_pos);
@@ -2210,12 +2220,12 @@ void live_camera_update_course_shot(LiveCamera *cam) {
             live_camera_shake_if_near(d, &shake_noise, &shake);
         }
         break;
-    case 1:
-    case 2:
-    case 4:
-    case 5:
+    case LIVE_SHOT_DRIFT_CLOSE:
+    case LIVE_SHOT_DRIFT:
+    case LIVE_SHOT_TRAVEL:
+    case LIVE_SHOT_DRIFT_NO_ZOOM:
         live_camera_stop_shake();
-        if (rec->kind == 4) {
+        if (rec->kind == LIVE_SHOT_TRAVEL) {
             live_camera_shot_ease.remaining -= 1.0f;
             if (live_camera_shot_ease.remaining < live_camera_shot_ease.total / 2.0f) {
                 live_camera_shot_ease.speed -= live_camera_shot_ease.accel;
@@ -2230,10 +2240,10 @@ void live_camera_update_course_shot(LiveCamera *cam) {
         cam->intr = target;
         d = mathutil_vec_distance_sq(&cam->pos, &target);
         live_camera_min_car_dist_sq = MIN(live_camera_min_car_dist_sq, d);
-        if (rec->kind == 5) {
+        if (rec->kind == LIVE_SHOT_DRIFT_NO_ZOOM) {
             break;
         }
-        if (rec->kind == 1) {
+        if (rec->kind == LIVE_SHOT_DRIFT_CLOSE) {
             cam->pers = cam->pers + (0.05 * (4.0 - cam->pers) * PPC_ABS(live_camera_time_step));
             if (cam->pers <= 4.0) {
                 cam->pers = 4.0f;

@@ -1485,7 +1485,7 @@ static inline void rob_update_part(Rob *rob, RobSlot *slot, u32 index) {
         rob_set_motion(rob, slot, result.next_motion != 0 ? (u16)(result.next_motion - 1) : 0);
         slot->key = result;
     }
-    if (slot->key.flags & 2) {
+    if (slot->key.flags & MOTA_KEY_FREE_RUNNING) {
         skl_update(slot->skeleton);
     } else {
         skl_update_lerp_frames(slot->skeleton, 0, 100, result.value);

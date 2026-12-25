@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "dol/av.h"
 #include "game/fog_state.h"
 #include "dolphin/gx/GXStruct.h"
@@ -29,7 +30,7 @@ void FogInit(void) {
         fog_state.b = stage_view_fogs[0].key.b;
     } else {
         fog_state.enabled = 0;
-        fog_state.type = 5;
+        fog_state.type = GX_FOG_PERSP_EXP2;
         fog_state.start = 0.0f;
         fog_state.end = 100.0f;
         fog_state.r = 0;

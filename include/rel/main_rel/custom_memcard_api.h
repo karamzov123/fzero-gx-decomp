@@ -6,7 +6,7 @@
 
 /* rel/main_rel/custom_memcard.c */
 void custom_memcard_init(TaskManager *main_manager, TaskManager *disp_manager);
-void CustomMemcardMain(void);
+void CustomMemcardMain(); /* no prototype: a task takes an argument, but emb_paste_editor.c calls it without one */
 void custom_memcard_exit(void);
 void custom_memcard_request_save(void *data, s32 slot);
 void custom_memcard_request_load(void *data, s32 slot);

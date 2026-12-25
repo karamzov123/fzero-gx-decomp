@@ -1,3 +1,4 @@
+#include "game/car_id.h"
 #include "game/machine_kinds.h"
 #include "game/load_command.h"
 #include "game/main_rel/car_flags.h"
@@ -36,9 +37,6 @@ extern u8 __lower_map[];
 #include "rel/main_rel/car_api.h"
 extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void av_load_free_model_archive(void *archive);
-
-/* Which of the three parts of a machine a part is; part numbers 0-24, 25-49 and 50-74. */
-enum { PART_BODY, PART_COCKPIT, PART_BOOSTER };
 
 #include "game/part_info.h"
 
@@ -1013,7 +1011,7 @@ s16 parts_get_kind(s16 part) {
 void parts_copy_from_record(CarLoadEntry *entry, MachineRecord *record) {
     s16 i;
 
-    if (entry->car > 0x28) {
+    if (entry->car > CAR_RAINP) {
         for (i = 0; i < PART_KINDS; i++) {
             entry->parts.indices[i] = record->parts[i].id;
             if (parts_get_index_in_kind(entry->parts.indices[i], i) == -1) {

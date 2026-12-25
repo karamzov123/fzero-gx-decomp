@@ -276,7 +276,7 @@ s8 camera_set_type(s8 type, u32 car_index) {
 
     if (flag) {
         f = get_aspect_ratio();
-        if (type == 4) {
+        if (type == CAMERA_TYPE_LIVE_4) {
             live_camera_init(live_camera, -1, 1, f);
         } else {
             live_camera_init(live_camera, car_index, 0, f);

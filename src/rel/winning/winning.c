@@ -1417,17 +1417,17 @@ void winning_load_winner_robs(void) {
         switch (sels_get_partner_num(c)) {
         case 2:
             k = winning_winner_count + i * 2;
-            winning_load_winner_rob(c, i, i, 0x30000000);
-            winning_load_winner_rob(sels_get_partner_chara_id(c, 0), k, i, 0x30000000);
-            winning_load_winner_rob(sels_get_partner_chara_id(c, 1), k + 1, i, 0x30000000);
+            winning_load_winner_rob(c, i, i, ROB_LOD_MASK(2) | ROB_LOD_MASK(3));
+            winning_load_winner_rob(sels_get_partner_chara_id(c, 0), k, i, ROB_LOD_MASK(2) | ROB_LOD_MASK(3));
+            winning_load_winner_rob(sels_get_partner_chara_id(c, 1), k + 1, i, ROB_LOD_MASK(2) | ROB_LOD_MASK(3));
             break;
         case 1:
             k = winning_winner_count + i * 2;
-            winning_load_winner_rob(c, i, i, 0x30000000);
-            winning_load_winner_rob(sels_get_partner_chara_id(c, 0), k, i, 0x30000000);
+            winning_load_winner_rob(c, i, i, ROB_LOD_MASK(2) | ROB_LOD_MASK(3));
+            winning_load_winner_rob(sels_get_partner_chara_id(c, 0), k, i, ROB_LOD_MASK(2) | ROB_LOD_MASK(3));
             break;
         case 0:
-            winning_load_winner_rob(c, i, i, 0x60000000);
+            winning_load_winner_rob(c, i, i, ROB_LOD_MASK(1) | ROB_LOD_MASK(2));
             break;
         }
     }
@@ -1549,7 +1549,7 @@ void winning_load_other_robs(void) {
     racers = winning_result->entries;
     for (i = 0; i < winning_other_rob_count; i++) {
         id = racers[i + winning_winner_count].car;
-        if (id >= 41) {
+        if (id >= CAR_GARAGE) {
             id = racers[i + winning_winner_count].machine->car;
         }
         winning_load_other_rob(id);
@@ -1779,7 +1779,7 @@ void winning_run_load_cars(void) {
             break;
         }
         entry->lod_mask = 1 << CARLOD_MHI;
-        if (entry->car >= 41) {
+        if (entry->car >= CAR_GARAGE) {
             machine = racers[slot].machine;
             if (machine != NULL && (machine->flags & MACHINE_IN_USE)) {
                 mem_util_set(&entry->parts, 0, sizeof(entry->parts));

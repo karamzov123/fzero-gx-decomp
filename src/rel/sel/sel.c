@@ -393,7 +393,6 @@ extern u8 link_is_player_present(u8);
 extern u8 link_get_own_index(void);
 extern void link_get_player_car(u8, s8 *, s8 *);
 extern u8 link_get_record_index(u8);
-extern s16 sels_update_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, s32 (*partner_events)[2], s32 *disp_event, s32 ignore_loading);
 #include "game/scene_models.h"
 Rob sel_pilots[4];    /* the mode of each player */
 extern u8 link_stub_one(void);
@@ -839,7 +838,7 @@ void sel_setup_race(void) {
             game_set_race_mode(RACE_MODE_NO_RECORD);
             game_set_start_flags(RACE_FLAG_BOOST_FROM_START | RACE_FLAG_PRACTICE);
         }
-        game_clear_start_flags(0x20000);
+        game_clear_start_flags(RACE_FLAG_HANDICAP);
         break;
     default:
         game_set_race_mode(RACE_MODE_TIME_ATTACK);
@@ -867,12 +866,12 @@ void sel_setup_race(void) {
             if (race_select.handicap_on == 1) {
                 game_set_start_flags(RACE_FLAG_HANDICAP);
             } else {
-                game_clear_start_flags(0x20000);
+                game_clear_start_flags(RACE_FLAG_HANDICAP);
             }
             if (race_select.vs_restore_on == 1) {
                 game_set_start_flags(RACE_FLAG_NO_RETIRE);
             } else {
-                game_clear_start_flags(0x8000);
+                game_clear_start_flags(RACE_FLAG_NO_RETIRE);
             }
         } else if (race_select.mode == RACE_MODE_PRACTICE) {
             lap_count = race_select.practice_lap_num;
@@ -880,7 +879,7 @@ void sel_setup_race(void) {
             if (race_select.practice_restore_on == 1) {
                 game_set_start_flags(RACE_FLAG_NO_RETIRE);
             } else {
-                game_clear_start_flags(0x8000);
+                game_clear_start_flags(RACE_FLAG_NO_RETIRE);
             }
         }
         game_init_race_state(0, lap_count & 0xFF, 1, course, 1, car_count_or_course, 0);
@@ -895,7 +894,7 @@ void sel_setup_race(void) {
         for (i = 0; (loopIndex = i, (s32)loopIndex < 1); i++) {
             u32 n = i;
             s8 car = race_select.players[i].car;
-            if (car > 40) {
+            if (car > CAR_RAINP) {
                 pd = &game_get_machine_records_ptr()[n];
                 if (!(pd->flags & MACHINE_FROM_PARTS)) {
                     car = pd->car;
@@ -916,7 +915,7 @@ void sel_setup_race(void) {
             u8 n = i;
             u32 index = i;
             s16 value;
-            if (race_select.players[i].car > 40) {
+            if (race_select.players[i].car > CAR_RAINP) {
                 pd = &game_get_machine_records_ptr()[index];
                 race_select.players[i].car = n + 50;
                 if (!(pd->flags & MACHINE_FROM_PARTS)) {
@@ -1891,7 +1890,7 @@ void sel_init_magcard_car_record(void) {
     }
 
     sel_custom_car_records[8].flags |= MACHINE_IN_USE | MACHINE_FROM_PARTS;
-    sel_custom_car_records[8].entrant.car = 0x31;
+    sel_custom_car_records[8].entrant.car = CAR_AX_PARTS;
 
     for (i = 0; i < 3; i++) {
         sel_custom_car_records[8].parts[i].id = parts_get_flagged_part_of_kind(ax_get_default_part_or_car(i), i, 1 << 31);
@@ -1923,7 +1922,7 @@ void sel_unlock_magcard_car_cell(void) {
         return;
     }
 
-    car_map_find_car(&slot_y, &slot_x, 0x31, 0, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
+    car_map_find_car(&slot_y, &slot_x, CAR_AX_PARTS, 0, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
     sel_car_map[slot_y][slot_x].flags &= ~CELL_LOCKED;
 }
 
@@ -1961,13 +1960,13 @@ void sel_show_player_custom_car_cells(void) {
     if (race_select.flags & SELECT_ONE_VIEW) {
         return;
     }
-    car_map_find_car(&slot_y, &slot_x, 0x36, 0, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
+    car_map_find_car(&slot_y, &slot_x, CAR_PLAYER_MADE, 0, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
     sel_car_map[slot_y][slot_x].flags |= CELL_PLAYER_MACHINE;
-    car_map_find_car(&slot_y, &slot_x, 0x37, 0, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
+    car_map_find_car(&slot_y, &slot_x, CAR_PLAYER_MADE + 1, 0, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
     sel_car_map[slot_y][slot_x].flags |= CELL_PLAYER_MACHINE;
-    car_map_find_car(&slot_y, &slot_x, 0x38, 0, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
+    car_map_find_car(&slot_y, &slot_x, CAR_PLAYER_MADE + 2, 0, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
     sel_car_map[slot_y][slot_x].flags |= CELL_PLAYER_MACHINE;
-    car_map_find_car(&slot_y, &slot_x, 0x39, 0, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
+    car_map_find_car(&slot_y, &slot_x, CAR_PLAYER_MADE + 3, 0, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
     sel_car_map[slot_y][slot_x].flags |= CELL_PLAYER_MACHINE;
 }
 /* fzgx:end sel_show_player_custom_car_cells */
@@ -2458,7 +2457,7 @@ void sel_init_player_cars(void) {
     ) {
         for (i = 0; i < 4; i++) {
             s16 id = race_select.players[i].car;
-            if (id != -1 && (id > 40 || (s16)car_map_is_car_available(id, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num) == 0)) {
+            if (id != -1 && (id > CAR_RAINP || (s16)car_map_is_car_available(id, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num) == 0)) {
                 race_select.players[i].car = sel_default_cars[i];
                 race_select.balance[i] = 50;
                 sound_counter_set(50, i);
@@ -2475,7 +2474,7 @@ void sel_init_player_cars(void) {
         }
         for (k = 0; k < 4; k++) {
             if ((s16)car_map_is_car_available(race_select.players[k].car, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num) == 0) {
-                if ((mode_prev_submode == SMD_SEL_CUST_LOAD || mode_prev_submode == SMD_SEL_MACHINE) && race_select.players[k].car >= 54 && race_select.players[k].car <= 57) {
+                if ((mode_prev_submode == SMD_SEL_CUST_LOAD || mode_prev_submode == SMD_SEL_MACHINE) && race_select.players[k].car >= CAR_PLAYER_MADE && race_select.players[k].car <= 57) {
                     continue;
                 }
                 race_select.players[k].car = -1;
@@ -2593,7 +2592,7 @@ void sel_config_init(void) {
     gs = &race_select;
     if (gs->flags & SELECT_AX) {
         index = gs->port;
-        if (gs->players[index].car == 0x31 || gs->players[index].car < 0x29) {
+        if (gs->players[index].car == CAR_AX_PARTS || gs->players[index].car < CAR_GARAGE) {
             shift = rand15() & 3;
             race_select.players[index].color_bit = 1 << shift;
             sels_set_default_part_colors(car_get_own_player_index(), shift);
@@ -3060,11 +3059,11 @@ void sel_config_main(void) {
             if (color < 0 || color > 3) {
                 color = CLAMP_LOW_FIRST(color, 0, 3);
             }
-            if (car >= 41) {
+            if (car >= CAR_GARAGE) {
                 car = game_get_machine_records_ptr()[link_get_record_index(j)].entrant.car;
-                if (car == 49) {
+                if (car == CAR_AX_PARTS) {
                     sels_set_default_part_colors(link_get_record_index(j), color);
-                } else if (car > 40) {
+                } else if (car > CAR_RAINP) {
                     sels_set_part_color_set(link_get_record_index(j), color);
                 }
             }
@@ -3086,7 +3085,7 @@ void sel_config_main(void) {
     if (!(gs->flags & SELECT_AX) && race_select.mode == RACE_MODE_VS_BATTLE) {
         switch (sel_get_screen_step(&race_select, mode_current_submode)) {
         case 0:
-            result = sels_update_machine_config(&sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
+            result = (s16)sels_update_machine_config(&sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
                                  sel_machine_config_rob_events, sel_machine_config_partner_events,
                                  &sel_disp_event, 1);
             if (result == 1) {
@@ -3144,7 +3143,7 @@ void sel_config_main(void) {
     } else if (!(gs->flags & SELECT_AX) && race_select.mode == RACE_MODE_PRACTICE) {
         switch (sel_get_screen_step(&race_select, mode_current_submode)) {
         case 0:
-            result = sels_update_machine_config(&sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
+            result = (s16)sels_update_machine_config(&sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
                                  sel_machine_config_rob_events, sel_machine_config_partner_events,
                                  &sel_disp_event, 1);
             if (result == 1) {
@@ -3200,7 +3199,7 @@ void sel_config_main(void) {
             break;
         }
     } else {
-        result = sels_update_machine_config(&sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
+        result = (s16)sels_update_machine_config(&sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
                              sel_machine_config_rob_events, sel_machine_config_partner_events,
                              &sel_disp_event, 0);
         if (result == 1) {
@@ -3385,7 +3384,7 @@ void sel_magcard_data_init(void) {
     } else if (!(sel_custom_car_records[8].flags & MACHINE_IN_USE) ||
                !(sel_custom_car_records[8].flags & MACHINE_FROM_PARTS)) {
         sel_custom_car_records[8].flags |= MACHINE_IN_USE | MACHINE_FROM_PARTS;
-        sel_custom_car_records[8].entrant.car = 0x31;
+        sel_custom_car_records[8].entrant.car = CAR_AX_PARTS;
         sel_init_magcard_car_parts();
         for (k = 0; k < 3; k++) {
             sel_set_magcard_car_part_colors(k, PART_COLOR_FIRST);
@@ -3408,7 +3407,7 @@ void sel_magcard_data_init(void) {
     sel_load_custom_car_parts(sel_custom_car_models, 0);
     player = index;
     players = &race_select;
-    players->players[player].car = 0x31;
+    players->players[player].car = CAR_AX_PARTS;
     if (!(gs->flags & SELECT_NO_MODELS)) {
         sels_init_views(sel_car_views, 1, screen_get_fb_width(), 0x1E0);
         sels_init_views(sel_rob_views, 1, screen_get_fb_width(), 0x1E0);
@@ -3435,10 +3434,10 @@ void sel_magcard_data_init(void) {
         }
         rob_load(&sel_pilots[player], sels_get_car_chara_id(sel_custom_car_records[8].car),
                    1U << 31, mask);
-        for (i = 0; i < sels_get_partner_num(0x31); i++) {
-            rob_load(&sel_partner_robs[player][i], sels_get_partner_chara_id(0x31, i), 1U << 31, mask);
+        for (i = 0; i < sels_get_partner_num(CAR_AX_PARTS); i++) {
+            rob_load(&sel_partner_robs[player][i], sels_get_partner_chara_id(CAR_AX_PARTS, i), 1U << 31, mask);
         }
-        sels_set_player_rob_motion(index, 0x31, &sel_pilots[player], sel_partner_robs[player], 0,
+        sels_set_player_rob_motion(index, CAR_AX_PARTS, &sel_pilots[player], sel_partner_robs[player], 0,
                     names, 1);
     }
     event_set_manager(sel_draw_event_manager);
@@ -4910,7 +4909,7 @@ static inline void sel_set_player_custom_car(s16 player) {
                 game_get_machine_records_ptr()[idx].entrant.car = value;
             }
             if (!(race_select.flags & SELECT_ONE_VIEW)) {
-                *slot = idx + 0x36;
+                *slot = idx + CAR_PLAYER_MADE;
             }
         }
     }
@@ -5117,7 +5116,7 @@ s16 sel_update_car_map(RaceSelect *setup) {
                 rec->state = PLAYER_READY;
             }
             sels_set_player_decision(i, 0, 1);
-            custom = setup->players[i].car - 41;
+            custom = setup->players[i].car - CAR_GARAGE;
             if (custom >= 0) {
                 MachineRecord *record = &sel_custom_car_records[custom];
 

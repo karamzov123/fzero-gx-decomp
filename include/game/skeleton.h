@@ -67,8 +67,15 @@ typedef struct JointMirror {
     /* 0x06 */ u16 pad_6;
 } JointMirror;
 
+/* MotionKey.flags & KEY_CURVE_MASK: how to reach the next key */
+enum {
+    KEY_HERMITE = 0,
+    KEY_LINEAR = 1,
+};
+#define KEY_CURVE_MASK 0x3
+
 typedef struct MotionKey {
-    /* 0x00 */ u16 flags;   /* 0: Hermite curve to the next key, 1: straight line */
+    /* 0x00 */ u16 flags;   /* KEY_* */
     /* 0x02 */ u16 frame;
     /* 0x04 */ f32 value;
     /* 0x08 */ f32 slope_in;

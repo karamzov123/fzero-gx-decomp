@@ -4384,7 +4384,7 @@ void _prolog(void) {
     system_cursor.countdown = 0;
     system_cursor.selected = 0;
     if (mode_prev == MD_SEL && story_mode_progress->return_submode == SMD_STORY_START) {
-        story_progress.save_state = 0;
+        story_progress.save_state = STORY_SAVE_NONE;
     }
     if (mode_prev == MD_MOVIE && story_mode_progress->chapter == 0) {
         game_progress_set_chapter_cleared(0, 0);
@@ -4511,7 +4511,7 @@ void story_mode_start_init(void) {
     }
     if (game_progress_is_chapter_owned(0, 0) == 0) {
         game_progress_set_chapter_owned(0, 0);
-        story_progress.save_state = 1;
+        story_progress.save_state = STORY_SAVE_WANTED;
     }
 }
 /* fzgx:end story_mode_start_init */
@@ -4546,7 +4546,7 @@ void story_mode_sel_scn_init(void) {
     {
         u32 heap = alloc_switch_to_main_heap();
 
-        if (story_progress.save_state != 1) {
+        if (story_progress.save_state != STORY_SAVE_WANTED) {
             s32 size = OSCheckHeap(__OSCurrHeap) - 0x10000;
 
 #if VERSION == VERSION_PAL
@@ -4593,13 +4593,13 @@ void story_mode_sel_scn_main(void) {
     s32 delta = 0;
 
     story_mode_disp_chapter_select();
-    if (story_progress.save_state == 1) {
+    if (story_progress.save_state == STORY_SAVE_WANTED) {
         memcard_init_game_save();
-        story_progress.save_state = 2;
+        story_progress.save_state = STORY_SAVE_RUNNING;
     }
-    if (story_progress.save_state == 2) {
+    if (story_progress.save_state == STORY_SAVE_RUNNING) {
         if (memcard_update_game_save() == 0 && memcard_get_busy_slots() == 0) {
-            story_progress.save_state = 0;
+            story_progress.save_state = STORY_SAVE_NONE;
         } else {
             return;
         }
@@ -5023,7 +5023,7 @@ void story_mode_race_result_init(void) {
     REC.sec = clock->total_time.sec;
     REC.ms = clock->total_time.ms;
 #undef REC
-    story_progress.save_state = 1;
+    story_progress.save_state = STORY_SAVE_WANTED;
 }
 /* fzgx:end story_mode_race_result_init */
 
@@ -5066,7 +5066,7 @@ void story_mode_next_init(void) {
     progress = story_mode_progress;
     if (progress->chapter == 0) {
         if (game_progress_is_chapter_owned(0, 1) == 0) {
-            story_progress.save_state = 1;
+            story_progress.save_state = STORY_SAVE_WANTED;
         }
         game_progress_set_chapter_owned(0, 1);
         mode_next_submode = SMD_STORY_MOVIE;
@@ -5131,7 +5131,7 @@ void story_mode_next_init(void) {
         break;
     }
     game_start_prize_message(story_mode_main_event_manager, story_mode_draw_event_manager);
-    story_progress.save_state = 1;
+    story_progress.save_state = STORY_SAVE_WANTED;
 }
 /* fzgx:end story_mode_next_init */
 
@@ -5163,7 +5163,7 @@ void story_mode_movie_init(void) {
 
         strcpy(movie_script_commands[0], story_mode_chapter->movie[1]);
         strcpy(movie_script_commands[1], "end");
-        if (story_mode_progress->chapter == 0 && story_progress.save_state == 1) {
+        if (story_mode_progress->chapter == 0 && story_progress.save_state == STORY_SAVE_WANTED) {
             story_mode_progress->return_submode = SMD_STORY_START;
         } else {
             story_mode_progress->return_submode = SMD_STORY_SEL_SCN;
@@ -5171,7 +5171,7 @@ void story_mode_movie_init(void) {
         save_state = story_progress.save_state;
         movie_params_init();
         movie_display.skip_mask = MOVIE_SKIP_START;
-        if (save_state != 1 || story_mode_progress->difficulty > 0) {
+        if (save_state != STORY_SAVE_WANTED || story_mode_progress->difficulty > 0) {
             movie_display.skip_mask |= MOVIE_SKIP_A;
         }
         mode_next = MD_MOVIE;
@@ -5242,7 +5242,7 @@ void story_mode_ending_init(void) {
     movie_display.kind = 2;
     movie_display.volume = 0;
     movie_display.skip_mask = MOVIE_SKIP_START;
-    if (story_progress.save_state != 1 || story_mode_progress->difficulty > 0) {
+    if (story_progress.save_state != STORY_SAVE_WANTED || story_mode_progress->difficulty > 0) {
         movie_display.skip_mask |= MOVIE_SKIP_A;
     }
     mode_next = MD_MOVIE;

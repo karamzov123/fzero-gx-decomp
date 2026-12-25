@@ -314,7 +314,7 @@ void bg_for_spawn_smoke(void) {
     global = &stcoli_data;
     entry = (*global)->spawns;
     for (i = 0; i < (*global)->spawn_count; i++, entry++) {
-        if (entry->flags & 2) {
+        if (entry->flags & SPAWN_SMOKE) {
             bg_lig_spawn_smoke(&entry->pos, 6.0f);
         }
     }

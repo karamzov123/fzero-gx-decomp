@@ -21,5 +21,6 @@ enum {
 #define SELECT_MODE_PROFILE 8
 #define SELECT_MODE_AX_RACE 9
 #define SELECT_MODE_AX_TIME_ATTACK 10
+#define SELECT_MODE_COUNT 11
 
 #endif

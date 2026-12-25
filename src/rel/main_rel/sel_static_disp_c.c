@@ -655,21 +655,21 @@ void result_time_main(void) {
     }
     if ((game_race_state.flags & RACE_FLAG_PRACTICE) != 0) {
         if (game_race_state.racer_count >= 2) {
-            open_race_places(7);
+            open_race_places(RESULT_MODE_PRACTICE);
         } else {
             result_mode = RESULT_MODE_TO_MENU;
         }
     } else {
         switch (game_race_state.mode) {
         case RACE_MODE_GRAND_PRIX:
-            open_race_places(1);
+            open_race_places(RESULT_MODE_GP_RANK);
             break;
         case RACE_MODE_TIME_ATTACK:
             result_mode = RESULT_MODE_TM_INPUT;
             break;
         case RACE_MODE_VS_BATTLE:
         case RACE_MODE_NO_RECORD:
-            open_race_places(3);
+            open_race_places(RESULT_MODE_VS_RANK);
             break;
         default:
             result_mode = RESULT_MODE_TO_MENU;
@@ -796,7 +796,7 @@ void result_gp_rank_main(void) {
     result_list_update_scroll(LIST_COUNT(), 1, 30, 180, 1, 0);
     if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) && !PAD_BIT(pad_any_buttons.pressed.buttons, PAD_START)) {
         if (game_anim_frame_count - result_anim_start_frame >= 195) {
-            open_series_places(2);
+            open_series_places(RESULT_MODE_GP_TOTAL);
             sound_se_play(SE_RESULT_NEXT);
         } else {
             result_list_speed_up_scroll();
@@ -841,7 +841,7 @@ void result_gp_total_main(void) {
             result_list_speed_up_scroll();
         }
     } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
-        open_race_places(1);
+        open_race_places(RESULT_MODE_GP_RANK);
         sound_se_play(SE_RESULT_NEXT);
     }
 }
@@ -893,7 +893,7 @@ void result_vs_rank_main(void) {
     result_list_update_scroll(LIST_COUNT(), 1, 30, 180, 1, 0);
     if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) && !PAD_BIT(pad_any_buttons.pressed.buttons, PAD_START)) {
         if (game_anim_frame_count - result_anim_start_frame >= 195) {
-            open_series_places(4);
+            open_series_places(RESULT_MODE_VS_TOTAL);
             sound_se_play(SE_RESULT_NEXT);
         } else {
             result_list_speed_up_scroll();
@@ -934,7 +934,7 @@ void result_vs_total_main(void) {
             result_list_speed_up_scroll();
         }
     } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
-        open_race_places(3);
+        open_race_places(RESULT_MODE_VS_RANK);
         sound_se_play(SE_RESULT_NEXT);
     }
 }

@@ -729,11 +729,11 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
             font_set_alpha(alpha);
             font_printf(customize_get_message(0xF, language));
         }
-        toolkit_b_draw_bar_part(&packet, BMP_GAR_DATA_2, 320.0f, 362.0f, 200.0f, 0xF, alpha, callback);
-        toolkit_b_draw_bar_part(&packet, BMP_GAR_DATA_2, 320.0f, 362.0f, 200.0f, 0x8000D, alpha, callback);
-        toolkit_b_draw_bar_part(&packet, BMP_GAR_DATA_2, 320.0f, 362.0f, 200.0f, 0x100007, alpha, callback);
-        toolkit_b_draw_bar_part(&packet, BMP_GAR_DATA_2, 320.0f, 362.0f, 200.0f, 0x180005, alpha, callback);
-        toolkit_b_draw_bar_part(&packet, BMP_GAR_NO_DATA, 320.0f, 334.0f, 100.0f, 6, alpha, callback);
+        toolkit_b_draw_bar_part(&packet, BMP_GAR_DATA_2, 320.0f, 362.0f, 200.0f, SPRITE_BOTTOM_RIGHT, alpha, callback);
+        toolkit_b_draw_bar_part(&packet, BMP_GAR_DATA_2, 320.0f, 362.0f, 200.0f, SPRITE_FLIP_X | SPRITE_BOTTOM_LEFT, alpha, callback);
+        toolkit_b_draw_bar_part(&packet, BMP_GAR_DATA_2, 320.0f, 362.0f, 200.0f, SPRITE_FLIP_Y | SPRITE_TOP_RIGHT, alpha, callback);
+        toolkit_b_draw_bar_part(&packet, BMP_GAR_DATA_2, 320.0f, 362.0f, 200.0f, SPRITE_FLIP_X | SPRITE_FLIP_Y | SPRITE_TOP_LEFT, alpha, callback);
+        toolkit_b_draw_bar_part(&packet, BMP_GAR_NO_DATA, 320.0f, 334.0f, 100.0f, SPRITE_TOP, alpha, callback);
     } else {
         u32 images[41] = {
             BMP_SEL_CARNAME_RGAZE, BMP_SEL_CARNAME_WCAT, BMP_SEL_CARNAME_GFOX, BMP_SEL_CARNAME_ITIGER, BMP_SEL_CARNAME_FSTING, BMP_SEL_CARNAME_WGOOSE, BMP_SEL_CARNAME_BFALCON, BMP_SEL_CARNAME_DCLAW,
@@ -822,7 +822,7 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
         font_set_pos(TOOLKIT_B_LABEL_X, 359.0f);
         TOOLKIT_B_LABEL(0x1B);
 
-        toolkit_b_draw_bar_part(&packet, BMP_GAR_DATA, 320.0f, 362.0f, 200.0f, 10, alpha, callback);
+        toolkit_b_draw_bar_part(&packet, BMP_GAR_DATA, 320.0f, 362.0f, 200.0f, SPRITE_CENTER, alpha, callback);
 
         font_reset();
         font_enable_shadow();
@@ -1261,7 +1261,7 @@ s32 customize_item_shop_view_callback(void *context) {
             gxutil_load_pos_nrm_mtxA();
             id = ghost_get_staff_car_type(item->ghost_course_id);
             machine = &customize_car_models[id];
-            if (id < 0 || id > 40) {
+            if (id < 0 || id > CAR_RAINP) {
                 machine = NULL;
             }
             if (machine == NULL) {
@@ -3708,7 +3708,7 @@ void CD_CarShopDisp(void *context) {
                 }
                 if (col == 6) {
                     right = 2;
-                } else if ((has_ax_car == 0 && id == 30) || (has_ax_car == 1 && id == 40)) {
+                } else if ((has_ax_car == 0 && id == 30) || (has_ax_car == 1 && id == CAR_RAINP)) {
                     right = 2;
                 } else {
                     right = 1;
@@ -3954,7 +3954,7 @@ void CD_FZCarSelDisp(void *context) {
                 }
                 if (col == 6) {
                     right = 2;
-                } else if ((has_ax_car == 0 && id == 30) || (has_ax_car == 1 && id == 40)) {
+                } else if ((has_ax_car == 0 && id == 30) || (has_ax_car == 1 && id == CAR_RAINP)) {
                     right = 2;
                 } else {
                     right = 1;

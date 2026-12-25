@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
+#include "game/car_id.h"
 #include "game/race_mode.h"
 #include "game/load_command.h"
 #include "game/sound_id.h"
@@ -5577,13 +5578,13 @@ void memcard_update_list_mode(CardTask *card_slot) {
             break;
         case CARD_RESULT_READY:
             if (task->work->file_types & MEMCARD_LIST_GHOSTS) {
-                memcard_list_file(task, 2);
+                memcard_list_file(task, MEMCARD_FILE_GHOST);
             }
             if (task->work->file_types & MEMCARD_LIST_EMBLEMS) {
-                memcard_list_file(task, 4);
+                memcard_list_file(task, MEMCARD_FILE_EMBLEM);
             }
             if (task->work->file_types & MEMCARD_LIST_REPLAYS) {
-                memcard_list_file(task, 5);
+                memcard_list_file(task, MEMCARD_FILE_REPLAY);
             }
             task->file_no++;
             break;
@@ -5929,13 +5930,13 @@ void memcard_update_list_and_load_mode(CardTask *ctx) {
             case CARD_RESULT_READY:
                 if (ctx->file_no < 0x7f) {
                     if ((ctx->work->file_types & MEMCARD_LIST_GHOSTS) != 0) {
-                        memcard_add_list_entry(ctx, 2);
+                        memcard_add_list_entry(ctx, MEMCARD_FILE_GHOST);
                     }
                     if ((ctx->work->file_types & MEMCARD_LIST_EMBLEMS) != 0) {
-                        memcard_add_list_entry(ctx, 4);
+                        memcard_add_list_entry(ctx, MEMCARD_FILE_EMBLEM);
                     }
                     if ((ctx->work->file_types & MEMCARD_LIST_REPLAYS) != 0) {
-                        memcard_add_list_entry(ctx, 5);
+                        memcard_add_list_entry(ctx, MEMCARD_FILE_REPLAY);
                     }
                     ctx->file_no++;
                 }
@@ -9931,7 +9932,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                 memcard_draw_time(ghost_a->time_min, ghost_a->time_sec, ghost_a->time_ms, 0x214, 0x176, 1.0f, 0.060000002f);
                 if (mode_current == MD_GAME) {
                     memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_a->car, ghost_a->has_parts, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.060000002f);
-                } else if (ghost_a->car >= 0x29 && ghost_a->has_parts != 0) {
+                } else if (ghost_a->car >= CAR_GARAGE && ghost_a->has_parts != 0) {
                     sels_disp_car_name_by_parts(0x214, 0x160, SPRITE_CENTER, ghost_a->car, 0.65f, 0.65f,
                                 main_language, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.060000002f);
                 } else {
@@ -9944,7 +9945,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                 memcard_draw_time(ghost_b->total_time.min, ghost_b->total_time.sec, ghost_b->total_time.ms, 0x214, 0x176, 1.0f, 0.060000002f);
                 if (mode_current == MD_GAME) {
                     memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_b->car, ghost_b->has_parts, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.060000002f);
-                } else if (ghost_b->car >= 0x29 && ghost_b->has_parts != 0) {
+                } else if (ghost_b->car >= CAR_GARAGE && ghost_b->has_parts != 0) {
                     sels_disp_car_name_by_parts(0x214, 0x160, SPRITE_CENTER, ghost_b->car, 0.65f, 0.65f,
                                 main_language, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.060000002f);
                 } else {
@@ -9977,7 +9978,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             memcard_draw_car_icon(key->car_type, i, 1, 0x16A, 0x14A, 1.2f, 1.2f, 0.060000002f);
             if (mode_current == MD_GAME) {
                 memcard_draw_detail_car_name(0x214, 0x172, 0.6f, key->car_type, key->is_custom, key->body_id, key->cockpit_id, key->booster_id, 0.060000002f);
-            } else if (key->car_type >= 0x29 && key->is_custom != 0) {
+            } else if (key->car_type >= CAR_GARAGE && key->is_custom != 0) {
                 sels_disp_car_name_by_parts(0x214, 0x172, SPRITE_CENTER, key->car_type, 0.65f, 0.65f,
                             main_language, key->body_id, key->cockpit_id, key->booster_id, 0.060000002f);
             } else {
@@ -10600,7 +10601,7 @@ void memcard_draw_list_car_name(s32 x, s32 y, f32 scale, s32 car, s32 has_parts,
     font_set_scale(scale, scale);
     font_set_z(0.060000002f);
 
-    if ((u8)car >= 0x29 && (u8)has_parts != 0) {
+    if ((u8)car >= CAR_GARAGE && (u8)has_parts != 0) {
         parts_get_car_name(body, cockpit, booster, name_buf, main_language);
         font_printf_fit_width(VERSION_SELECT(100.0f, 95.0f, 100.0f), (void *)name_buf);
     } else {
@@ -10640,7 +10641,7 @@ void memcard_draw_detail_car_name(s32 x, s32 y, f32 value, u32 car_type, u32 is_
 
     font_set_z(0.060000002f);
 
-    if ((u8)car_type >= 0x29 && (u8)is_custom != 0) {
+    if ((u8)car_type >= CAR_GARAGE && (u8)is_custom != 0) {
         parts_get_car_name(body_id, cockpit_id, booster_id, (void *)buffer, main_language);
         font_printf_fit_width(120.0f, (void *)buffer);
     } else {

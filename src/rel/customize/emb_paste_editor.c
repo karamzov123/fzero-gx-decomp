@@ -608,7 +608,7 @@ void emb_paste_draw_parts_list(s16 language) {
     font_set_color((GXColor){255, 255, 0, 0});
     font_set_align(TEXT_LEFT);
     font_set_z(10.0f);
-    if (emb_paste_garage[emb_paste_state.garage_slot].entrant.car >= 41) {
+    if (emb_paste_garage[emb_paste_state.garage_slot].entrant.car >= CAR_GARAGE) {
 #if VERSION == VERSION_JPN
         font_set_pos(x + 40, 219.0f);
         font_set_scale(0.5f, 0.5f);
@@ -897,7 +897,7 @@ void emb_paste_draw_emblem_bank(void) {
 void emb_paste_draw_machine(PasteCam *cam) {
     Car work __attribute__((aligned(32)));
 
-    if (emb_paste_garage[emb_paste_state.garage_slot].entrant.car < 0x29) {
+    if (emb_paste_garage[emb_paste_state.garage_slot].entrant.car < CAR_GARAGE) {
         car_draw(emb_paste_car, 0, emb_paste_car, 0, 1, 1.0f);
         if (emb_paste_count_emblems(emb_paste_record.emblems) && emb_paste_state.part_index == 0) {
             car_draw_main_model(emb_paste_car, 0, 1.0f);
@@ -2321,7 +2321,7 @@ void emb_paste_get_facing_mask_params(u32 flags, u8 part, u8 id, f32 *scale, f32
     }
     if (id == 4) {
         id = 43;
-    } else if (id == 40) {
+    } else if (id == CAR_RAINP) {
         id = part + 40;
     }
     *scale = emb_paste_car_bounds[id].facing_mask_scale;

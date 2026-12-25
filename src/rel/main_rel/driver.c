@@ -1,3 +1,4 @@
+#include "game/car_id.h"
 #include "game/main_rel/car_flags.h"
 #include "game/float_constants.h"
 #include "runtime/va_list.h"
@@ -283,7 +284,7 @@ static inline void driver_init(Driver *obj, s8 kind, s8 chara_id) {
     obj->head_roll = 0.0f;
     vec_set_xyz(&obj->seat_offset, 0.0f, 0.0f, 0.0f);
     obj->chara_id = chara_id;
-    obj->in_custom_car = kind >= 0x29;
+    obj->in_custom_car = kind >= CAR_GARAGE;
     if (obj->in_custom_car != 0) {
         if (chara_id == CHARA_DAI) {
             vec_set_xyz(&obj->seat_offset, 0.0f, 0.0f, -0.1f);

@@ -612,7 +612,7 @@ void bg_met_update_motes(BgMetMotes *mote_field) {
     camera_speed = mathutil_sqrt(mathutil_vec_distance_sq(&eye, &prev_eye));
     mote_field->camera_speed = camera_speed;
     camera_get_view_pos(0, &view_pos);
-    trigger_flags = coli_get_trigger_area_flags(&view_pos, 4096);
+    trigger_flags = coli_get_trigger_area_flags(&view_pos, VOLUME_NO_MOTES);
     if (trigger_flags != 0) {
         target_density = 0.0;
     } else {

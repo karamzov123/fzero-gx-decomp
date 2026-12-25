@@ -1,3 +1,4 @@
+#include "game/replay_event_names.h"
 #include "game/main_rel/car_flags.h"
 #include "game/rand.h"
 #include "rel/main_rel/rep_memcard_api.h"
@@ -409,7 +410,7 @@ static inline void replay_update_rank(ReplayState *state, ReplayRankTrack *track
             }
         }
         if (j != count && j != i) {
-            replay_add_event(state, i, j, 0, value);
+            replay_add_event(state, i, j, REPLAY_EVENT_OVERTAKE, value);
         }
         ((u8 *)track)[offset] = value;
     }
@@ -449,7 +450,7 @@ void ReplayInfoEncode(ReplayState *state) {
         has_port = slot != -1;
         active = is_leader | has_port;
         if (is_leader && game_get_submode() == SMD_GAME_RACE && track->event_count == 0) {
-            replay_add_event(state, i, i, 5, value);
+            replay_add_event(state, i, i, REPLAY_EVENT_START, value);
             continue;
         }
         if (!active) {
@@ -457,9 +458,9 @@ void ReplayInfoEncode(ReplayState *state) {
         }
         if (car_flags & BODY_FINISHED) {
             state->done[i] = 1;
-            replay_add_event(state, i, i, 6, value);
+            replay_add_event(state, i, i, REPLAY_EVENT_GOAL, value);
         } else if (car_flags & BODY_LAP_DONE) {
-            replay_add_event(state, i, i, 7, value);
+            replay_add_event(state, i, i, REPLAY_EVENT_LAP, value);
         } else if (has_port) {
             if (car_flags & BODY_HIT_CAR) {
                 car_get_pos(i, &pos);
@@ -468,13 +469,13 @@ void ReplayInfoEncode(ReplayState *state) {
                     car_get_pos(j, &other);
                     if (mathutil_vec_distance_sq(&other, &pos) < 25.0f) {
                         if (car_get_course_gap(k, j) < 5.0f) {
-                            replay_add_event(state, i, j, 2, value);
+                            replay_add_event(state, i, j, REPLAY_EVENT_CAR_HIT, value);
                             break;
                         }
                     }
                 }
             } else if (car_flags & BODY_HIT_WALL) {
-                replay_add_event(state, i, i, 3, value);
+                replay_add_event(state, i, i, REPLAY_EVENT_WALL_HIT, value);
             } else {
                 replay_update_rank(state, track, count, i, value);
             }
@@ -560,7 +561,7 @@ void replay_add_goal_events(void) {
             (s8)car_get_port(index) != -1 &&
             replay_state.done[index] == 0 &&
             (car_get_flags(index) & BODY_FINISHED) != 0) {
-            replay_add_event(&replay_state, index, index, 6, car_get_rank(index));
+            replay_add_event(&replay_state, index, index, REPLAY_EVENT_GOAL, car_get_rank(index));
         }
     }
 }

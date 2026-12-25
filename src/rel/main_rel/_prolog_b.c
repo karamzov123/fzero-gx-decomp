@@ -133,7 +133,7 @@ void pad_poll_raw(PADStatus *pads) {
         LGRead(src);
         for (i = 0; i < 4; i++) {
             if (src[i].err != LG_ERR_NO_CONTROLLER) {
-                if (src[i].flags & 8) {
+                if (src[i].flags & LG_SEPARATE_PEDALS) {
                     pad_controller_kinds[i] = CONTROLLER_WHEEL_TWO_AXES;
                 } else {
                     pad_controller_kinds[i] = CONTROLLER_WHEEL;
@@ -145,7 +145,7 @@ void pad_poll_raw(PADStatus *pads) {
                 pads[i].substickY = 0;
                 pads[i].triggerLeft = src[i].left_paddle;
                 pads[i].triggerRight = src[i].right_paddle;
-                if (src[i].flags & 8) {
+                if (src[i].flags & LG_SEPARATE_PEDALS) {
                     pads[i].analogA = 0.39215687f * src[i].accel;
                     pads[i].analogB = 0.39215687f * src[i].brake;
                 } else {

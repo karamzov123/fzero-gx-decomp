@@ -1,3 +1,4 @@
+#include "game/car_id.h"
 #include "game/load_command.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
@@ -209,17 +210,17 @@ void password_set_data(s32 time_ms, u8 car, u8 body, u8 cockpit, u8 booster, u8 
     password_data.balance = 0.0999001f * balance;
 
     if (car >= 0x29U) {
-        if (body < parts_get_count_of_kind(0)) {
+        if (body < parts_get_count_of_kind(PART_BODY)) {
             password_data.body = body;
         } else {
             password_data.body = 0;
         }
-        if (cockpit < parts_get_count_of_kind(1)) {
+        if (cockpit < parts_get_count_of_kind(PART_COCKPIT)) {
             password_data.cockpit = cockpit;
         } else {
             password_data.cockpit = 0;
         }
-        if (booster < parts_get_count_of_kind(2)) {
+        if (booster < parts_get_count_of_kind(PART_BOOSTER)) {
             password_data.booster = booster;
             return;
         }
@@ -245,7 +246,7 @@ void password_encode(void) {
     } else {
         ax_car_number = 0;
     }
-    if (password_data.car >= 41) {
+    if (password_data.car >= CAR_GARAGE) {
         player_id = ((u64)password_data.player_id_high << 32) | password_data.player_id_low;
         payload = password_data.time_ms + ((u64)password_data.body << 18) +
               ((u64)password_data.cockpit << 23) +

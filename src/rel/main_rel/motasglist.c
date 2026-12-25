@@ -292,7 +292,7 @@ void motasglist_update(MotaList *list) {
             next = &motasglist_null_key;
             current = &motasglist_null_key;
         }
-        if ((0 == ((b->flags & 4)))) {
+        if ((b->flags & MOTA_KEY_KEEP) == 0) {
             motasglist_copy_key(b, current);
         }
         motasglist_copy_key(c, next);

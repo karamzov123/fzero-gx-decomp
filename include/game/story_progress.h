@@ -5,6 +5,13 @@
    chapter and difficulty, sel.c sets the port and mode when it starts a story race. Hand-owned. */
 #include "types.h"
 
+/* StoryProgress.save_state */
+enum {
+    STORY_SAVE_NONE = 0,
+    STORY_SAVE_WANTED = 1, /* the chapter screen starts it */
+    STORY_SAVE_RUNNING = 2,
+};
+
 typedef struct StoryProgress {
     s8 chapter;
     s8 difficulty;

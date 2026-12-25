@@ -31,7 +31,8 @@
 #include "rel/main_rel/camera_api.h"
 
 /* ShadowMap.flags */
-#define SHADOW_IN_VIEW 0x1
+#define SHADOW_DRAWN_ONCE 0x1    /* the texture is drawn once, from above */
+#define SHADOW_DRAWN_ALWAYS 0x2  /* the texture is drawn every frame, along the slope of the ground; nothing sets this */
 #define SHADOW_PLACED 0x4  /* mtx is set */
 
 /* A shadow quad of the draw list (0x44 bytes). */
@@ -236,7 +237,7 @@ void shadowmap_update(ShadowMap *entry) {
     Vec3 axis_y;
     Vec3 axis_z;
     target = entry->target;
-    entry->flags &= ~3;
+    entry->flags &= ~(SHADOW_DRAWN_ONCE | SHADOW_DRAWN_ALWAYS);
     if (target->flags & BODY_START_HOLD) {
         dist = 20.0f;
     } else {
@@ -247,7 +248,7 @@ void shadowmap_update(ShadowMap *entry) {
         entry->flags &= ~SHADOW_PLACED;
         return;
     }
-    entry->flags |= SHADOW_IN_VIEW;
+    entry->flags |= SHADOW_DRAWN_ONCE;
     abs_x = PPC_FABS(target->ground_normal.x);
     abs_y = PPC_FABS(target->ground_normal.y);
     abs_z = PPC_FABS(target->ground_normal.z);
@@ -384,7 +385,7 @@ void shadowmap_queue_quad(ShadowMap *src, GXColor *color) {
         return;
     }
     flags = src->flags & src->state;
-    if (!(flags & SHADOW_IN_VIEW) && !(flags & 2)) {
+    if (!(flags & SHADOW_DRAWN_ONCE) && !(flags & SHADOW_DRAWN_ALWAYS)) {
         return;
     }
     quad = ord_tbl_alloc_node(sizeof(ShadowQuad));

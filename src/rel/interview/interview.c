@@ -93837,7 +93837,7 @@ void interview_load_car(void) {
     entry.car = winner->car;
     entry.lod_mask = 1 << CARLOD_HI;
     entry.color_mask = 1;
-    if (entry.car >= 41) {
+    if (entry.car >= CAR_GARAGE) {
         machine = winner->machine;
         if (machine != NULL && (machine->flags & MACHINE_IN_USE)) {
             mem_util_set(&entry.parts, 0, sizeof(entry.parts));
@@ -93950,7 +93950,7 @@ void interview_draw_car(void) {
             if (interview_car->parts == 0) return;
             parts_draw_car_immediate(interview_car->parts, index, 1.0f);
         } else {
-            if (interview_car->kind >= 0x29)
+            if (interview_car->kind >= CAR_GARAGE)
                 OSPanic("interview.c", IV_LINE(0xc20, 0xbe9), "type is invalid\n");
             objput_draw_model_immediate(interview_car->lods[index].models[0]);
             mathutil_mtxA_push();

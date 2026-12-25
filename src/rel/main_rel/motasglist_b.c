@@ -370,7 +370,7 @@ void skl_update(Skeleton *skeleton) {
     if (!(skeleton->flags & SKELETON_PAUSED)) {
         skl_advance_motions(skeleton);
     }
-    if (skeleton->motion.flags & 2) {
+    if (skeleton->motion.flags & MOTION_ENDED) {
         skeleton->flags |= SKELETON_ENDED;
     } else {
         skeleton->flags &= ~SKELETON_ENDED;
@@ -850,8 +850,8 @@ void skl_calc_joint_lerp_frames(Skeleton *skeleton, SkeletonJoint *joint, u16 fr
                 a = key[1].value; \
                 b = key[0].slope_out; \
                 c = key[1].slope_in; \
-                switch (key[0].flags & 3) { \
-                case 1: \
+                switch (key[0].flags & KEY_CURVE_MASK) { \
+                case KEY_LINEAR: \
                     value = value + t * (a - value); \
                     break; \
                 case 0: \

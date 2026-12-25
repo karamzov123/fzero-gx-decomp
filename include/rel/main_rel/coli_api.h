@@ -41,7 +41,14 @@ int coli_is_sect_range_without_merge(int a, int b, int c);
 #define COLI_KEEP_FRAMES 0x800000  /* fills coli.probes */
 #define COLI_ROADSIDE 0x1000000  /* the slopes beside the road */
 #define COLI_ROAD_FROM_BEHIND 0x2000000  /* a start already behind the road surface counts too */
+#define COLI_START_ON_ROAD_SIDE 0x4000000  /* the surface of a cylinder counts only for a start on its road side */
 #define COLI_BRANCHES 0xF0000000  /* with the COLI_ROADSIDE bit set: only these parallel roads, 0x80000000 >> branch */
+#define COLI_BRANCH_FLAGS 0xF8000000  /* COLI_BRANCHES and a bit nothing sets */
+
+/* TrackQueryFrame.masks: the wall of the segment that was hit; the opposite one is then not tested */
+#define SIDE_HIT_LEFT_WALL 0x8000
+#define SIDE_HIT_RIGHT_WALL 0x4000
+#define SIDE_HIT_WALLS 0xC000
 
 u32 coli_get_trigger_area_flags(void *pos, u32 mask);
 u32 coli_get_draw_area_flags(Vec3 *pos, u32 mask);

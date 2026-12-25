@@ -1,3 +1,4 @@
+#include "game/car_id.h"
 #include "game/race_mode.h"
 #include "game/load_command.h"
 #include "rel/main_rel/ghost_api.h"
@@ -869,7 +870,7 @@ void ghost_setup_race(s32 is_replay) {
                     ghost_lap_progress[slot2][last] = recs[last].lap_progress;
                     ghost_goal_times[slot2] = rec->total_time.sec * 1000 + rec->total_time.min * 60000 + rec->total_time.ms;
                     ghost_car_numbers[slot2] = ghost_run_car;
-                    if (ghost_run_car >= 41 && ghost_run_car < 58) {
+                    if (ghost_run_car >= CAR_GARAGE && ghost_run_car < 58) {
                         record = game_get_machine_records_ptr();
                         ghost_has_own_parts[slot2] = 1;
                         ghost_part_ids.parts[slot2][0] = record->parts[0].id;
@@ -1526,7 +1527,7 @@ void ghost_update_select_menu(void)
                         }
                         if (ghost_list[index - 1].is_used) {
                             font_set_pos(425.0f, (row + 92));
-                            if (ghost_list[index - 1].car >= 0x29 && ghost_list[index - 1].car < 0x3a)
+                            if (ghost_list[index - 1].car >= CAR_GARAGE && ghost_list[index - 1].car < 0x3a)
                                 font_printf("%s", ghost_original_machine_labels[main_language]);
                             else
                                 font_printf("%s", car_get_name(ghost_list[index - 1].car, (s16)main_language, name));
@@ -2025,7 +2026,7 @@ void ghost_disp_race(void) {
                     }
                     parts_draw_car_immediate(ghost_cars[i]->parts, lod, fade);
                 } else {
-                    if (ghost_cars[i]->kind >= 41) {
+                    if (ghost_cars[i]->kind >= CAR_GARAGE) {
                         OSPanic("ghost.c", GHOST_LINE(2845), "type is invalid\n");
                     }
                     objput_draw_model_immediate(*ghost_cars[i]->lods[lod].models);
@@ -2244,7 +2245,7 @@ void ghost_draw_cars(void) {
                     }
                     parts_draw_car_immediate(ghost_cars[i]->parts, model, fade);
                 } else {
-                    if (ghost_cars[i]->kind >= 41) {
+                    if (ghost_cars[i]->kind >= CAR_GARAGE) {
                         OSPanic("ghost.c", GHOST_LINE(3173), "type is invalid\n");
                     }
                     objput_draw_model_immediate(*ghost_cars[i]->lods[model].models);

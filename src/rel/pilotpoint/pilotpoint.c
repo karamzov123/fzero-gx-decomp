@@ -1318,15 +1318,15 @@ void pilotpoint_init_offers(void) {
     mem_util_set(used, 0, sizeof(used));
     mem_util_set(ids, 0, sizeof(ids));
     ax_get_random_parts_and_car(&ids[0][0], &ids[0][1], &ids[0][2], &ids[1][0], &ids[1][1], &ids[1][2], &ids[2][0], &ids[2][1], &ids[2][2], &machine);
-    ids[0][0] = parts_get_flagged_part_of_kind(ids[0][0], 0, mask);
-    ids[0][1] = parts_get_flagged_part_of_kind(ids[0][1], 0, mask);
-    ids[0][2] = parts_get_flagged_part_of_kind(ids[0][2], 0, mask);
-    ids[1][0] = parts_get_flagged_part_of_kind(ids[1][0], 1, mask);
-    ids[1][1] = parts_get_flagged_part_of_kind(ids[1][1], 1, mask);
-    ids[1][2] = parts_get_flagged_part_of_kind(ids[1][2], 1, mask);
-    ids[2][0] = parts_get_flagged_part_of_kind(ids[2][0], 2, mask);
-    ids[2][1] = parts_get_flagged_part_of_kind(ids[2][1], 2, mask);
-    ids[2][2] = parts_get_flagged_part_of_kind(ids[2][2], 2, mask);
+    ids[0][0] = parts_get_flagged_part_of_kind(ids[0][0], PART_BODY, mask);
+    ids[0][1] = parts_get_flagged_part_of_kind(ids[0][1], PART_BODY, mask);
+    ids[0][2] = parts_get_flagged_part_of_kind(ids[0][2], PART_BODY, mask);
+    ids[1][0] = parts_get_flagged_part_of_kind(ids[1][0], PART_COCKPIT, mask);
+    ids[1][1] = parts_get_flagged_part_of_kind(ids[1][1], PART_COCKPIT, mask);
+    ids[1][2] = parts_get_flagged_part_of_kind(ids[1][2], PART_COCKPIT, mask);
+    ids[2][0] = parts_get_flagged_part_of_kind(ids[2][0], PART_BOOSTER, mask);
+    ids[2][1] = parts_get_flagged_part_of_kind(ids[2][1], PART_BOOSTER, mask);
+    ids[2][2] = parts_get_flagged_part_of_kind(ids[2][2], PART_BOOSTER, mask);
 
     mem_util_set(&pilotpoint_exchange, 0, sizeof(pilotpoint_exchange));
     mem_util_copy(pilotpoint_exchange.offers, pilotpoint_offer_templates, sizeof(pilotpoint_exchange.offers));
@@ -2019,7 +2019,7 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
     sel1 = 0;
     pilotpoint_get_preview_part_slots(&body_slot, &cockpit_slot, &booster_slot);
 
-    if (pilotpoint_preview_part_models[body_slot][0].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(0), 0, 0x80000000)) {
+    if (pilotpoint_preview_part_models[body_slot][0].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(0), PART_BODY, 0x80000000)) {
         parts_set_color_record(game_get_machine_records_ptr() + pilotpoint_get_player_index());
     } else {
         parts_set_color_record(&pilotpoint_preview_record);
@@ -2027,7 +2027,7 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
     parts_draw_body(pilotpoint_preview_part_models[body_slot], &sel0, &sel1, pilotpoint_part_lod, 1.0f);
     mathutil_mtxA_push();
 
-    if (((MachineParts *)pilotpoint_preview_part_models)[cockpit_slot][1].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(1), 1, 0x80000000)) {
+    if (((MachineParts *)pilotpoint_preview_part_models)[cockpit_slot][1].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(1), PART_COCKPIT, 0x80000000)) {
         parts_set_color_record(game_get_machine_records_ptr() + pilotpoint_get_player_index());
     } else {
         parts_set_color_record(&pilotpoint_preview_record);
@@ -2035,7 +2035,7 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
     parts_draw_cockpit(pilotpoint_preview_part_models[cockpit_slot], sel0, pilotpoint_part_lod, 1.0f);
     mathutil_mtxA_peek();
 
-    if (((MachineParts *)pilotpoint_preview_part_models)[booster_slot][2].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(2), 2, 0x80000000)) {
+    if (((MachineParts *)pilotpoint_preview_part_models)[booster_slot][2].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(2), PART_BOOSTER, 0x80000000)) {
         parts_set_color_record(game_get_machine_records_ptr() + pilotpoint_get_player_index());
     } else {
         parts_set_color_record(&pilotpoint_preview_record);
@@ -2472,10 +2472,10 @@ void pilotpoint_draw_offers(s16 x, s16 y) {
         }
         if (pilotpoint_exchange.offers[i].flags & OFFER_PART) {
             savedY = spr.y;
-            if (parts_get_kind(pilotpoint_exchange.offers[i].id) == 0) {
+            if (parts_get_kind(pilotpoint_exchange.offers[i].id) == PART_BODY) {
                 spr.y += 5.0f;
             }
-            if (parts_get_kind(pilotpoint_exchange.offers[i].id) == 1) {
+            if (parts_get_kind(pilotpoint_exchange.offers[i].id) == PART_COCKPIT) {
                 spr.y += 7.0f;
             }
             render_view_draw_as_sprite(&pilotpoint_offer_part_views[cnt0], &spr, pilotpoint_offer_part_view_callback, &cnt0);
@@ -3189,9 +3189,9 @@ void pilotpoint_machine_get_init(void) {
     pilotpoint_rewards[(s16)n].image = pilotpoint_reward_kind1_images[pilotpoint_rewards[(s16)n].id - 0x1F];
     n += 1;
 
-    n += pilotpoint_add_part_rewards(n, REWARD_BODY, 0);
-    n += pilotpoint_add_part_rewards(n, REWARD_COCKPIT, 1);
-    n += pilotpoint_add_part_rewards(n, REWARD_BOOSTER, 2);
+    n += pilotpoint_add_part_rewards(n, REWARD_BODY, PART_BODY);
+    n += pilotpoint_add_part_rewards(n, REWARD_COCKPIT, PART_COCKPIT);
+    n += pilotpoint_add_part_rewards(n, REWARD_BOOSTER, PART_BOOSTER);
 
     pilotpoint_rewards[(s16)n].kind = REWARD_MUSIC;
     pilotpoint_rewards[(s16)n].id = 0;
@@ -4154,8 +4154,8 @@ void pilotpoint_draw_password(void) {
     font_printf("%01d'%02d\"%03d", ms / 1000 / 60, ms / 1000 % 60, ms % 1000);
     /* through a local: retail converts 217.0f at run time (fctiwz), where a literal argument is folded */
     y = 217.0f;
-    sels_disp_car_name_by_parts(166.0f - dx, y, SPRITE_CENTER, car, 0.9f, 0.9f, main_language, parts_get_part_of_kind(0, password_get_body()),
-                parts_get_part_of_kind(1, password_get_cockpit()), parts_get_part_of_kind(2, password_get_booster()), 0.1f);
+    sels_disp_car_name_by_parts(166.0f - dx, y, SPRITE_CENTER, car, 0.9f, 0.9f, main_language, parts_get_part_of_kind(PART_BODY, password_get_body()),
+                parts_get_part_of_kind(PART_COCKPIT, password_get_cockpit()), parts_get_part_of_kind(PART_BOOSTER, password_get_booster()), 0.1f);
 }
 /* fzgx:end pilotpoint_draw_password */
 

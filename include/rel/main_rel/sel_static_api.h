@@ -50,4 +50,7 @@ void sels_exit_mini_stage(TaskManager *manager, s32 *task);
 
 extern s16 sels_use_normal_car_map;
 
+s32 sels_update_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events,
+                               s32 (*partner_events)[2], s32 *disp_event, s32 ignore_loading);
+
 #endif

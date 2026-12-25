@@ -268,7 +268,7 @@ void StageCalc(void *context) {
                     } else {
                         car_get_pos(idx, &pos);
                     }
-                    if (coli_get_trigger_area_flags(&pos, 0x4000) & 0x4000) {
+                    if (coli_get_trigger_area_flags(&pos, VOLUME_AREA_FOG) & VOLUME_AREA_FOG) {
                         src = &stage_area_fog;
                     } else {
                         src = &stage_course_fog;
@@ -643,7 +643,7 @@ void stage_init_objects(void) {
 
 static inline void stage_reset_fog_channel(FogChannel *e) {
     e->key.enabled = 0;
-    e->key.type = 5;
+    e->key.type = GX_FOG_PERSP_EXP2;
     e->key.start = 0.0f;
     e->key.end = 100.0f;
     e->key.r = 0;

@@ -318,6 +318,12 @@ typedef struct CourseCellState {
     /* 0x9C */ u32 kept_on_reset; /* kept when the cells are reset */
 } CourseCellState;
 
+/* CourseVolume.flags. The other bits below 0x10000 mean something else in every course, those above it start animations. */
+#define VOLUME_NO_MOTES 0x1000   /* no floating dust */
+#define VOLUME_DARK 0x2000       /* machines get darker, as in a tunnel */
+#define VOLUME_AREA_FOG 0x4000   /* the second fog of the course */
+#define VOLUME_ANIMATIONS 0xFFFF0000
+
 /* A box that sets flags for what is inside it. */
 typedef struct CourseVolume {
     /* 0x00 */ Vec3 pos;
@@ -332,9 +338,14 @@ typedef struct CourseVolume {
 /* anim_flags of a course object and of its skeleton */
 #define ANIM_NO_REPEAT 0x1  /* stays at the last frame */
 #define ANIM_SHIFTED 0x80  /* starts later by current_background.anim_time_offset */
+#define ANIM_HIDDEN_NOVICE 0x100  /* not there on this difficulty of a story chapter */
+#define ANIM_HIDDEN_STANDARD 0x200
+#define ANIM_HIDDEN_EXPERT 0x400
+#define ANIM_HIDDEN_ANY 0xF00
 #define ANIM_CLOCK_SHIFT 14  /* the two highest bits choose the clock */
 
 /* CourseSpawn.flags */
+#define SPAWN_SMOKE 0x2        /* puffs of smoke (bg_for_spawn_smoke) */
 #define SPAWN_FLAG0 0x40000000 /* a physics object PHYS_TYPE_FLAG0 */
 #define SPAWN_ETANK 0x80000000 /* a physics object PHYS_TYPE_ETANK */
 

@@ -8,9 +8,13 @@
 #include "layout_check.h"
 #include "game/skeleton.h"
 
+/* MotaKey.flags */
+#define MOTA_KEY_FREE_RUNNING 0x2  /* the motion plays by itself, not at the frame value gives */
+#define MOTA_KEY_KEEP 0x4          /* keep the key the slot has */
+
 /* From this frame on, a slot plays this motion. */
 typedef struct MotaKey {
-    /* 0x00 */ u16 flags;   /* 4: keep the key the slot has */
+    /* 0x00 */ u16 flags;   /* MOTA_KEY_* */
     /* 0x02 */ u16 frame;
     /* 0x04 */ s16 value;   /* in 1/10000, when the motion does not change */
     /* 0x06 */ u8 slot;     /* which slot; see motasglist_for_each_key_of_type */

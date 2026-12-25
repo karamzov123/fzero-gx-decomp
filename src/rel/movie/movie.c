@@ -163,6 +163,14 @@ static TaskManager *sStaffRollDispEventManager = 0;                  /* 0x2C */
 static TaskManager *sPlayMainEventManager = 0;                  /* 0x30 */
 static TaskManager *sPlayDispEventManager = 0;                  /* 0x34 */
 static RelModule sRelInfo;                /* 0x38 */
+/* sMode */
+enum {
+    MOVIE_STOPPED = -2,
+    MOVIE_ENDED = -1, /* the script is over */
+    MOVIE_READY = 0,
+    MOVIE_PLAYING = 1,
+    MOVIE_LEAVING = 2, /* fades out on the way back to the profile */
+};
 static s8 sMode;            /* 0x40 */
 static s8 sPauseReq;        /* 0x41 */
 static void *sWork;         /* 0x44 */
@@ -173,6 +181,12 @@ static s16 sPosX;           /* 0x4E */
 static s16 sPosY;           /* 0x50 */
 static f32 sScaleX;         /* 0x54 */
 static f32 sScaleY;         /* 0x58 */
+/* sKind */
+enum {
+    MOVIE_KIND_MOVIE,
+    MOVIE_KIND_CREDITS,      /* the lines of the credits tests */
+    MOVIE_KIND_STAFF_ROLL    /* the story movies in a small window beside the staff roll */
+};
 static s8 sKind;            /* 0x5C */
 static s8 sLanguage;        /* 0x5D */
 static s8 sFurigana;        /* 0x5E */
@@ -380,7 +394,7 @@ void movie_submode_init(void) {
 /* fzgx:begin movie_mpeg_init */
 void movie_mpeg_init(void) {
 
-    sMode = 0;
+    sMode = MOVIE_READY;
     sPauseReq = 0;
     sWork = 0;
     sDeflicker = 1;
@@ -414,7 +428,7 @@ void movie_mpeg_init(void) {
     sSubtitles = sLanguage == LANGUAGE_ENGLISH ? (s8)game_progress_is_subtitles_on() : 1;
 #endif
     movie_display.skipped = 0;
-    if (sKind == 2) {
+    if (sKind == MOVIE_KIND_STAFF_ROLL) {
         system_cursor.countdown = 1;
     }
     movie_mpeg_play_init();
@@ -438,7 +452,7 @@ void movie_mpeg_main(void) {
     s32 z;
 #endif
 
-    if (sMode == 1 || sMode == 0) {
+    if (sMode == MOVIE_PLAYING || sMode == MOVIE_READY) {
         flags = 0;
         if (sFadeMode == MOVIE_FADE_IN) {
 #if VERSION != VERSION_JPN
@@ -483,18 +497,18 @@ void movie_mpeg_main(void) {
             movie_mpeg_play_exit();
             movie_display.skipped = flags;
         }
-    } else if (sMode == -1) {
+    } else if (sMode == MOVIE_ENDED) {
         if (mode_prev == MD_PROFILE) {
-            sMode = 2;
+            sMode = MOVIE_LEAVING;
             fade_begin(SCREEN_FADE_OUT, 15, sStaffRollDispEventManager);
         } else {
             movie_mpeg_play_exit();
         }
-    } else if (sMode == 2) {
+    } else if (sMode == MOVIE_LEAVING) {
         if (fade_is_active() == 0) {
             movie_mpeg_play_exit();
         }
-    } else if (sMode != 0) {
+    } else if (sMode != MOVIE_READY) {
         mode_next = mode_prev;
     }
 }
@@ -519,7 +533,7 @@ void movie_test_init(void) {
     f32 one;
 
     one = 1.0f;
-    sMode = -2;
+    sMode = MOVIE_STOPPED;
     sPauseReq = 0;
     sWork = 0;
     sLanguage = VERSION_SELECT(main_language, main_language, LANGUAGE_JAPANESE);
@@ -554,15 +568,15 @@ void movie_test_main(void) {
     s8 v;
     MwsPlayer *player;
 
-    if (sMode == 1) {
+    if (sMode == MOVIE_PLAYING) {
         if (sPauseReq != 0) {
             sPauseReq = 0;
             player = sPlayer;
             player->interface->pause(player, 0);
         }
-    } else if (sMode == -1) {
+    } else if (sMode == MOVIE_ENDED) {
         movie_mpeg_play_exit();
-    } else if (StaffRollIsActive() == 0 && sMode == -2) {
+    } else if (StaffRollIsActive() == 0 && sMode == MOVIE_STOPPED) {
         delta = 0;
         if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_Z)) {
             sLanguage++;
@@ -587,7 +601,7 @@ void movie_test_main(void) {
         }
     }
 
-    if (sMode != -2 && PAD_BIT(pad_any_buttons.pressed.buttons, PAD_B)) {
+    if (sMode != MOVIE_STOPPED && PAD_BIT(pad_any_buttons.pressed.buttons, PAD_B)) {
         StaffRollStop();
         ADXT_Stop(sound_streams->bgm);
         movie_mpeg_play_exit();
@@ -632,7 +646,7 @@ void movie_test_main(void) {
     }
 
     if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_A)) {
-        if (sMode != -2) {
+        if (sMode != MOVIE_STOPPED) {
             movie_mpeg_play_exit();
         }
         switch (movie_test_menu[system_cursor.selected].id) {
@@ -658,7 +672,7 @@ void movie_test_main(void) {
             strcpy(movie_script_commands[0], "movie/story09B");
         single:
             strcpy(movie_script_commands[1], "end");
-            sKind = 0;
+            sKind = MOVIE_KIND_MOVIE;
             sVolume = -1;
             sScaleX = 1.0f;
             sScaleY = 1.0f;
@@ -694,7 +708,7 @@ void movie_test_main(void) {
             strcpy(movie_script_commands[22], "BGMOU_0500_0500");
             strcpy(movie_script_commands[23], "WAIT_1200");
             strcpy(movie_script_commands[24], "end");
-            sKind = 2;
+            sKind = MOVIE_KIND_STAFF_ROLL;
             system_cursor.countdown = 1;
             sWidth = 0x280;
             movie_display.width = 0x280;
@@ -732,7 +746,7 @@ void movie_test_main(void) {
             sVolume = -1;
             sScaleX = 1.0f;
             sScaleY = 1.0f;
-            sKind = 1;
+            sKind = MOVIE_KIND_CREDITS;
             sPosY = 0;
             sDeflicker = 1;
             break;
@@ -773,7 +787,7 @@ void movie_test_main(void) {
             sVolume = -1;
             sScaleX = 1.0f;
             sScaleY = 1.0f;
-            sKind = 1;
+            sKind = MOVIE_KIND_CREDITS;
             sPosY = 0;
             sDeflicker = 1;
             break;
@@ -792,7 +806,7 @@ void movie_test_main(void) {
 
 /* fzgx:begin movie_test_exit */
 void movie_test_exit(void) {
-    if (sMode != -2) {
+    if (sMode != MOVIE_STOPPED) {
         movie_mpeg_play_exit();
     }
     bitmap_free(IMAGE_GROUP_SEL);
@@ -1013,7 +1027,7 @@ void movie_mpeg_play_init(void) {
     sStaffRoll = 0;
     sCmdIndex = -1;
     sAdvance = 1;
-    sMode = 0;
+    sMode = MOVIE_READY;
 }
 /* fzgx:end movie_mpeg_play_init */
 
@@ -1084,7 +1098,7 @@ void movie_mpeg_play_main(void *context) {
             sFadeMode = MOVIE_FADE_IN;
             sFade = 0.0f;
             sFadeStep = 0.016666668f;
-            sMode = 1;
+            sMode = MOVIE_PLAYING;
             sAdvance = 0;
             break;
         case MOVIE_CMD_BMP:
@@ -1135,7 +1149,7 @@ void movie_mpeg_play_main(void *context) {
             sBgmFade = command->frames;
             break;
         case MOVIE_CMD_END:
-            sMode = -1;
+            sMode = MOVIE_ENDED;
             system_cursor.countdown = 1;
             break;
         }
@@ -1289,7 +1303,7 @@ void movie_mpeg_play_main(void *context) {
             sFade = 1.0f;
             sFadeMode = MOVIE_FADE_NONE;
         }
-        if (sVolume == -1 && sMode == 1) {
+        if (sVolume == -1 && sMode == MOVIE_PLAYING) {
             sPlayer->interface->set_out_vol(sPlayer, 0);
         } else {
             sPlayer->interface->set_out_vol(sPlayer, sVolume - 999);
@@ -1301,12 +1315,12 @@ void movie_mpeg_play_main(void *context) {
         } else {
             sFade = 0.0f;
             sFadeMode = MOVIE_FADE_NONE;
-            if (sMode == 1) {
+            if (sMode == MOVIE_PLAYING) {
                 movie_mpeg_stop();
             }
             sAdvance = 1;
         }
-        if (sVolume == -1 && sMode == 1) {
+        if (sVolume == -1 && sMode == MOVIE_PLAYING) {
             sPlayer->interface->set_out_vol(sPlayer, (s32)(500.0f * sFade) - 499);
         } else {
             sPlayer->interface->set_out_vol(sPlayer, sVolume - 999);
@@ -1568,7 +1582,7 @@ void movie_mpeg_play_disp(void *context) {
 /* fzgx:begin movie_mpeg_stop */
 void movie_mpeg_stop(void) {
     sPlayer->interface->stop(sPlayer);
-    sMode = 0;
+    sMode = MOVIE_READY;
     sPauseReq = 0;
 }
 /* fzgx:end movie_mpeg_stop */
@@ -1579,10 +1593,10 @@ void movie_mpeg_play_exit(void) {
     u8 i;
     s8 n;
 
-    if (sMode == 1) {
+    if (sMode == MOVIE_PLAYING) {
         player = sPlayer;
         player->interface->stop(player);
-        sMode = 0;
+        sMode = MOVIE_READY;
         sPauseReq = 0;
     }
     player = sPlayer;
@@ -1625,7 +1639,7 @@ void movie_mpeg_play_exit(void) {
     event_set_manager(sPlayDispEventManager);
     event_exit();
     av_system_set_deflicker(1);
-    sMode = -2;
+    sMode = MOVIE_STOPPED;
 }
 /* fzgx:end movie_mpeg_play_exit */
 

@@ -258,7 +258,7 @@ void LGUpdatePedals(LGStatus *out, SISteeringReport *in, LGCalib *calib) {
         out->combined = 0;
         return;
     }
-    if (in->flags & 8) {
+    if (in->flags & LG_SEPARATE_PEDALS) {
         out->accel = LGScaleAxis(in->accel, &calib->min_accel, &calib->max_accel, calib->dead_accel);
         out->brake = LGScaleAxis(in->brake, &calib->min_brake, &calib->max_brake, calib->dead_brake);
         out->combined = LGCalcHalfDifference(out->accel, out->brake);

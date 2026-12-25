@@ -1019,7 +1019,7 @@ void game_progress_set_gp_race_finished(u8 car, u8 class_id, u8 cup, u8 race_ind
     s32 index;
 
 #if VERSION != VERSION_JPN
-    if (car >= 0x29) {
+    if (car >= CAR_GARAGE) {
         return;
     }
     if (class_id >= 4) {

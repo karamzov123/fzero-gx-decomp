@@ -1372,9 +1372,9 @@ s32 phys_collide_stage(PhysObj *obj) {
     case PHYS_SHAPE_SPHERE:
     default:
         if (obj->sects[0] >= 0 &&
-            coli_sweep_course(&cur, &prev, &t, &hit_normal, 5, &obj->sects[0],
+            coli_sweep_course(&cur, &prev, &t, &hit_normal, COLI_WALLS | COLI_ROAD, &obj->sects[0],
                        stcoli_data->segments[obj->sects[0]].checkpoint_count, 0, 0, 0) != 0) {
-            if ((((struct { u8 pad_0[0x118]; u32 hit3_flags; } *)coli_state)->hit3_flags & 4) != 0) {
+            if ((coli_state->hits[3].flags & COLI_WALLS) != 0) {
                 phys_bounce_obj(obj, &hit_normal, 0.05f * obj->restitution);
             }
             ret = 1;
@@ -1555,32 +1555,32 @@ void phys_alloc_tables(void) {
 
     objs = phys_pylon_objs;
     if (phys_pylon_count != 0 && objs == 0) {
-        objs = phys_new_table(phys_pylon_count, 0);
+        objs = phys_new_table(phys_pylon_count, PHYS_TYPE_PYLON);
     }
     phys_pylon_objs = objs;
     objs = phys_flag0_objs;
     if (phys_flag0_count != 0 && objs == 0) {
-        objs = phys_new_table(phys_flag0_count, 1);
+        objs = phys_new_table(phys_flag0_count, PHYS_TYPE_FLAG0);
     }
     phys_flag0_objs = objs;
     objs = phys_rock_objs;
     if (phys_rock_count != 0 && objs == 0) {
-        objs = phys_new_table(phys_rock_count, 2);
+        objs = phys_new_table(phys_rock_count, PHYS_TYPE_ROCK);
     }
     phys_rock_objs = objs;
     objs = phys_srock_objs;
     if (phys_srock_count != 0 && objs == 0) {
-        objs = phys_new_table(phys_srock_count, 3);
+        objs = phys_new_table(phys_srock_count, PHYS_TYPE_SROCK);
     }
     phys_srock_objs = objs;
     objs = phys_coin_objs;
     if (phys_coin_count != 0 && objs == 0) {
-        objs = phys_new_table(phys_coin_count, 4);
+        objs = phys_new_table(phys_coin_count, PHYS_TYPE_COIN);
     }
     phys_coin_objs = objs;
     objs = phys_etank_objs;
     if (phys_etank_count != 0 && objs == 0) {
-        objs = phys_new_table(phys_etank_count, 5);
+        objs = phys_new_table(phys_etank_count, PHYS_TYPE_ETANK);
     }
     phys_etank_objs = objs;
 }
@@ -2085,7 +2085,7 @@ static inline void phys_hide_casino_coins(void) {
     switch (background_index_by_course[stage_get_course_id()]) {
     case BACKGROUND_CAS:
         for (i = 0; i < phys_get_obj_count(PHYS_TYPE_COIN); i++) {
-            phys_set_obj_flags(phys_get_obj(PHYS_TYPE_COIN, i), 3);
+            phys_set_obj_flags(phys_get_obj(PHYS_TYPE_COIN, i), PHYS_NODISP | PHYS_NOCALC);
         }
         break;
     }

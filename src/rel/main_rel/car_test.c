@@ -569,7 +569,7 @@ void car_test_update(CarTest *test) {
         if (test->car < 0) {
             test->car = 40;
         }
-        if (test->car > 40) {
+        if (test->car > CAR_RAINP) {
             test->car = 0;
         }
         count = (s8)test->cars[test->car].lods[test->lod].info->count;

@@ -534,7 +534,7 @@ void bg_lig_update_flash_fog(BgLigWork *work, u32 view) {
         if (cached->key.type == -1) {
             *cached = *entry;
         }
-        entry->key.type = 4;
+        entry->key.type = GX_FOG_PERSP_EXP;
         entry->key.start = 0.0f;
         entry->key.end = 3000.0f * (1.0f - work->lightning.brightness) + 100.0f * work->lightning.brightness;
         entry->key.r = 0x17;

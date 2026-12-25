@@ -1,3 +1,4 @@
+#include "game/car_id.h"
 #include "game/machine_kinds.h"
 #include "dol/av.h"
 #include "dol/av_material.h"
@@ -236,7 +237,7 @@ void car_map_init_sel(s16 *ids, s16 id_count, CarMapCell *table, s16 rows, s16 c
         col = i % cols;
         table[row * cols + col].id = ids[i];
         table[row * cols + col].flags = 0;
-        if (table[row * cols + col].id >= 0x29) {
+        if (table[row * cols + col].id >= CAR_GARAGE) {
             table[row * cols + col].flags |= CELL_CUSTOM;
             table[row * cols + col].flags |= CELL_LOCKED;
             continue;

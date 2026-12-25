@@ -19,6 +19,9 @@ typedef struct TaskNode {
     const char *name;                /* 0x20 */
 } TaskNode;
 
+/* A priority in TaskManager.level_skip_mask. The race calculates its machines in 7 and 9. */
+#define TASK_LEVEL(n) (1 << (n))
+
 /* A task manager. The caller allocates TASK_MANAGER_SIZE(count) bytes for `count` tasks. */
 typedef struct TaskManager {
     TaskNode *free_list;  /* 0x00 */

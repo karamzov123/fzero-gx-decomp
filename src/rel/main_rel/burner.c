@@ -389,7 +389,7 @@ void burner_flame_update(BurnerObj *obj) {
         break;
     }
     mathutil_mtxA_from_mtx(p->mtx);
-    if (p->kind > 0x28) {
+    if (p->kind > CAR_RAINP) {
         car = car_get_data((s8)p->index);
         if (car != NULL) {
             if (car->parts != NULL) {
@@ -452,7 +452,7 @@ void burner_flame_update(BurnerObj *obj) {
     obj->worldPos = newPos;
     obj->vel = delta;
     obj->worldDir = new_dir;
-    if (p->kind > 0x28) {
+    if (p->kind > CAR_RAINP) {
         booster_car = car_get_data((s8)p->index);
         if ((booster_car != NULL) && (booster_car->parts != NULL)) {
             mathutil_mtxA_from_mtx(p->mtx);

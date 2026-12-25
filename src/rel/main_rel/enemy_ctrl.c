@@ -1,3 +1,4 @@
+#include "game/car_id.h"
 #include "game/main_rel/car_flags.h"
 #include "game/race_state.h"
 #include "game/course_id.h"
@@ -713,7 +714,7 @@ void enemy_ctrl_reset_ai(CarBody *body) {
     av_copy_memset_lc(ai, 0, 136);
     ai->heap = saved_heap;
     id = car->kind;
-    if (id >= 41) {
+    if (id >= CAR_GARAGE) {
         ai->param = id % 4;
     } else {
         ai->param = id;
