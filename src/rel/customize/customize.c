@@ -161,10 +161,6 @@ typedef struct {
     u32 **tables;
 } CustomizeCmdCodeList;
 /* a scene: its name and its init, main and exit functions */
-typedef struct {
-    char name[32];
-    void (*func[3])(void);
-} CustomizeSubmode;
 /* a text menu entry (0x24 bytes): column, row, the next mode and the label */
 typedef struct {
     u8 column;
@@ -815,42 +811,42 @@ s32 customize_mark_garage_slot_empty(s16 *index) {
     return 0;
 }
 
-CustomizeSubmode customize_submodes[21] = {
-    {"SMD_CUST_TOP", {mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit}},
-    {"SMD_CUST_MENU", {customize_menu_init, customize_menu_main, customize_menu_exit}},
-    {"SMD_CUST_MEMCARD_SAVE", {customize_memcard_save_init, customize_memcard_save_main, customize_memcard_save_exit}},
-    {"SMD_CUST_MEMCARD_LOAD", {customize_memcard_load_init, customize_memcard_load_main, customize_memcard_load_exit}},
-    {"SMD_CUST_GARAGE", {customize_garage_init, customize_garage_main, customize_garage_exit}},
-    {"SMD_CUST_FZCAR_SEL", {customize_fzcar_sel_init, customize_fzcar_sel_main, customize_fzcar_sel_exit}},
-    {"SMD_CUST_GARAGE_MENU", {customize_garage_menu_init, customize_garage_menu_main, customize_garage_menu_exit}},
-    {"SMD_CUST_EMB_TOPMENU", {customize_emb_topmenu_init, customize_emb_topmenu_main, customize_emb_topmenu_exit}},
-    {"SMD_CUST_EMB_MENU", {customize_emb_menu_init, customize_emb_menu_main, customize_emb_menu_exit}},
-    {"SMD_CUST_EMB_MAKER", {emblem_maker_init, emblem_maker_main, emblem_maker_exit}},
-    {"SMD_CUST_EMB_PRO", {customize_emb_pro_init, customize_emb_pro_main, customize_emb_pro_exit}},
-    {"SMD_CUST_EMB_MEM", {customize_emb_mem_init, customize_emb_mem_main, customize_emb_mem_exit}},
-    {"SMD_CUST_SHOP_MENU", {customize_shop_menu_init, customize_shop_menu_main, customize_shop_menu_exit}},
-    {"SMD_CUST_PASTE", {emb_paste_init, emb_paste_main, emb_paste_exit}},
-    {"SMD_CUST_MACHINE_NAME", {customize_machine_name_init, customize_machine_name_main, customize_machine_name_exit}},
-    {"SMD_CUST_PILOT_SEL", {customize_pilot_sel_init, customize_pilot_sel_main, customize_remove_disp_event}},
-    {"SMD_CUST_PARTS_CUST", {customize_parts_cust_init, customize_parts_cust_main, customize_parts_cust_exit}},
-    {"SMD_CUST_COLCH_MENU", {customize_colch_menu_init, customize_colch_menu_main, customize_colch_menu_exit}},
-    {"SMD_CUST_CAR_SHOP_MENU", {customize_car_shop_menu_init, customize_car_shop_menu_main, customize_car_shop_menu_exit}},
-    {"SMD_CUST_SHOP_TOP", {customize_shop_top_init, customize_shop_top_main, customize_shop_top_exit}},
-    {"SMD_CUST_ITEM_SHOP", {customize_item_shop_init, customize_item_shop_main, customize_item_shop_exit}},
+NamedSubmodeEntry customize_submodes[21] = {
+    {"SMD_CUST_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
+    {"SMD_CUST_MENU", customize_menu_init, customize_menu_main, customize_menu_exit},
+    {"SMD_CUST_MEMCARD_SAVE", customize_memcard_save_init, customize_memcard_save_main, customize_memcard_save_exit},
+    {"SMD_CUST_MEMCARD_LOAD", customize_memcard_load_init, customize_memcard_load_main, customize_memcard_load_exit},
+    {"SMD_CUST_GARAGE", customize_garage_init, customize_garage_main, customize_garage_exit},
+    {"SMD_CUST_FZCAR_SEL", customize_fzcar_sel_init, customize_fzcar_sel_main, customize_fzcar_sel_exit},
+    {"SMD_CUST_GARAGE_MENU", customize_garage_menu_init, customize_garage_menu_main, customize_garage_menu_exit},
+    {"SMD_CUST_EMB_TOPMENU", customize_emb_topmenu_init, customize_emb_topmenu_main, customize_emb_topmenu_exit},
+    {"SMD_CUST_EMB_MENU", customize_emb_menu_init, customize_emb_menu_main, customize_emb_menu_exit},
+    {"SMD_CUST_EMB_MAKER", emblem_maker_init, emblem_maker_main, emblem_maker_exit},
+    {"SMD_CUST_EMB_PRO", customize_emb_pro_init, customize_emb_pro_main, customize_emb_pro_exit},
+    {"SMD_CUST_EMB_MEM", customize_emb_mem_init, customize_emb_mem_main, customize_emb_mem_exit},
+    {"SMD_CUST_SHOP_MENU", customize_shop_menu_init, customize_shop_menu_main, customize_shop_menu_exit},
+    {"SMD_CUST_PASTE", emb_paste_init, emb_paste_main, emb_paste_exit},
+    {"SMD_CUST_MACHINE_NAME", customize_machine_name_init, customize_machine_name_main, customize_machine_name_exit},
+    {"SMD_CUST_PILOT_SEL", customize_pilot_sel_init, customize_pilot_sel_main, customize_remove_disp_event},
+    {"SMD_CUST_PARTS_CUST", customize_parts_cust_init, customize_parts_cust_main, customize_parts_cust_exit},
+    {"SMD_CUST_COLCH_MENU", customize_colch_menu_init, customize_colch_menu_main, customize_colch_menu_exit},
+    {"SMD_CUST_CAR_SHOP_MENU", customize_car_shop_menu_init, customize_car_shop_menu_main, customize_car_shop_menu_exit},
+    {"SMD_CUST_SHOP_TOP", customize_shop_top_init, customize_shop_top_main, customize_shop_top_exit},
+    {"SMD_CUST_ITEM_SHOP", customize_item_shop_init, customize_item_shop_main, customize_item_shop_exit},
 };
 
 /* ==== customize_submode_init ==== */
 
 void customize_submode_init(void) {
-    CustomizeSubmode *scene;
+    NamedSubmodeEntry *scene;
     s16 index;
 
     scene = customize_submodes;
     index = mode_current_submode;
     scene += index - SMD_CUST_TOP;
-    rel_loader_submode_main = scene->func[1];
-    rel_loader_submode_exit = scene->func[2];
-    scene->func[0]();
+    rel_loader_submode_main = scene->main;
+    rel_loader_submode_exit = scene->exit;
+    scene->init();
 }
 
 /* ==== customize_str_replace ==== */

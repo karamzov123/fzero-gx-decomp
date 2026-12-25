@@ -422,14 +422,7 @@ char *game_link_state_names[45] = {
     "LINKDELIVERYOK", "LINKSELOK", "COURSEVIEW", "COURSEVIEW_OK", "LINKREQ",
     "LINKSTANDBY", "LINKOK", "LINK", "PAUSE", "ERROR",
 };
-typedef struct GameMode {
-    void (*init)(void);
-    void (*update)(void);
-    void (*exit)(void);
-    char *name;
-} GameMode;
-
-GameMode game_submode_table[11] = {
+SubmodeStep game_submode_table[11] = {
     {NULL, NULL, NULL, NULL},
     {game_course_intro_init, game_course_intro_main, game_course_intro_exit, "course_intro"},
     {game_customize_init, game_customize_main, game_customize_exit, "customize"},
@@ -5240,7 +5233,7 @@ void game_mode_main(void)
         game_next_submode = -1;
         game_submode_frames = 0;
     }
-    game_submode_table[game_submode - SMD_GAME_TOP].update();
+    game_submode_table[game_submode - SMD_GAME_TOP].main();
     game_submode_frames++;
 }
 /* fzgx:end game_mode_main */

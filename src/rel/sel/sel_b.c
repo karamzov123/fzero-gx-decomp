@@ -2631,7 +2631,7 @@ s32 sel_car_map_view_callback(void *context) {
     s16 n;
     MachineRecord *obj;
     u8 selected_port;
-    u8 *model;
+    Car *model;
     u8 colorIdx;
     CarPart *e;
     MachineRecord *other;
@@ -2804,9 +2804,9 @@ s32 sel_car_map_view_callback(void *context) {
                         EmbProjectionDummyObjPutMain(sels_get_emb_projection(idx));
                     }
                 } else {
-                    model = (u8 *)&sel_car_models[obj->car];
-                    car_draw((Car *)model, (s8)sel_car_lod,
-                               (Car *)model, 0, (u8)sel_car_color, scale);
+                    model = &sel_car_models[obj->car];
+                    car_draw(model, (s8)sel_car_lod,
+                               model, 0, (u8)sel_car_color, scale);
                     if (idx >= 8 || obj->entrant.emblem_count == 0 || id >= 54) {
                         continue;
                     }
@@ -2821,15 +2821,15 @@ s32 sel_car_map_view_callback(void *context) {
                 }
             } else {
                 colorIdx = sel_car_color;
-                model = (u8 *)&sel_car_models[id];
+                model = &sel_car_models[id];
                 if (model == NULL) {
                     return 0;
                 }
                 if (flag == 1) {
                     sels_set_unavailable_mul_color();
                 }
-                car_draw((Car *)model, (s8)sel_car_lod,
-                           (Car *)model, 0, colorIdx, scale);
+                car_draw(model, (s8)sel_car_lod,
+                           model, 0, colorIdx, scale);
                 if (flag == 1) {
                     sels_reset_mul_color();
                 }

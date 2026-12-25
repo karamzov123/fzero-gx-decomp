@@ -1,3 +1,4 @@
+#include "rel/main_rel/ghost_api.h"
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/camera_api.h"
 #include "game/mtx34.h"
@@ -62,7 +63,6 @@ extern u8 car_get_port(int index);
 extern u8 car_get_rank(s32);
 extern f32 car_get_course_gap(u32, s32);
 extern u32 ghost_get_count(void);
-extern u8 *ghost_get_label(u32);
 extern s32 ghost_is_shown(void);
 
 #include "game/story_progress.h"
@@ -74,7 +74,7 @@ void check_reset(void);
 void Check(void *context);
 void CheckDisp(void *context);
 void check_draw_overhead_tags(void);
-void check_draw_marker_tag(void *mtx, struct Vec3 *normal, u8 *text, void *model, u8 is_view_space, u8 is_rival, u8 is_low, f32 persp_tan);
+void check_draw_marker_tag(void *mtx, struct Vec3 *normal, char *text, void *model, u8 is_view_space, u8 is_rival, u8 is_low, f32 persp_tan);
 void check_setup_tag_ortho(const FontDrawPacket *packet, FontVertex *vertices);
 void check_draw_tag_text(OrdTblNode *node);
 s8 check_get_car_with_port(s8 car_index);
@@ -439,7 +439,7 @@ void check_draw_overhead_tags(void) {
     struct Vec3 ground_normal;
     struct Vec3 ghost_up;
     struct Vec3 up;
-    u8 player_name[0x18];
+    char player_name[0x18];
     RaceState race;
     u8 *progress;
     s32 rival_car;
@@ -449,7 +449,7 @@ void check_draw_overhead_tags(void) {
     s32 idx;
     u8 is_rival;
     u32 j;
-    u8 *label;
+    char *label;
     if (mode_current != MD_GAME && mode_current != MD_STORY)
         return;
     if (game_get_submode() != SMD_GAME_RACE) {
@@ -485,7 +485,7 @@ void check_draw_overhead_tags(void) {
                 continue;
             car_get_ground_normal(i, &ground_normal);
             if (idx != -1) {
-                if ((0 [check_show_tag_text]) != 0) {
+                if (check_show_tag_text[0] != 0) {
                     if (link_get_player_name(idx, player_name) != 0) {
                         check_draw_marker_tag(o->mtx, &ground_normal, player_name, 0, 0, is_rival, 0, val);
                         continue;
@@ -523,8 +523,8 @@ void check_draw_overhead_tags(void) {
             if (fade_is_active() == 0) {
                 for (j = 0; j < ghost_get_count(); j++) {
                     label = ghost_get_label(j);
-                    if (main_language != LANGUAGE_JAPANESE && strstr((char *)label, "\x8A\x4A\x94\xAD\x8E\xD2") != 0)
-                        label = (u8 *)staff_ghost;
+                    if (main_language != LANGUAGE_JAPANESE && strstr(label, "\x8A\x4A\x94\xAD\x8E\xD2") != 0)
+                        label = (char *)staff_ghost;
                     check_draw_marker_tag(&ghost_draw_mtxs[j], &up, label, 0, 1, 0, 0, val);
                 }
             }
@@ -533,8 +533,7 @@ void check_draw_overhead_tags(void) {
     return;
 }
 
-void check_draw_marker_tag(void *mtx, struct Vec3 *normal, u8 *text, void *model,
-                 u8 is_view_space, u8 is_rival, u8 is_low, f32 persp_tan) {
+void check_draw_marker_tag(void *mtx, struct Vec3 *normal, char *text, void *model, u8 is_view_space, u8 is_rival, u8 is_low, f32 persp_tan) {
     f32 model_scale;
     f32 distance_scale;
     f32 d;

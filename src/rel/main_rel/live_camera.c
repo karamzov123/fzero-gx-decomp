@@ -2256,12 +2256,7 @@ void live_camera_update_course_shot(LiveCamera *cam) {
 
 static inline void live_camera_set_offset_roll_pers(LiveCamera *c, LiveCameraSpot *base, s32 index)
 {
-    u8 *row = (u8 *)base;
-    LiveCameraSpot *entry;
-
-    row += index << 4;
-    entry = (LiveCameraSpot *)row;
-    c->roll = entry->roll;
+    c->roll = base[index].roll;
     c->pers = 55.0f;
 }
 static inline void live_camera_ease_vec(Vec3 *cur, Vec3 *target, f32 t) {

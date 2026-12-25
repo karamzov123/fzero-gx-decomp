@@ -207,7 +207,7 @@ void bg_cas_draw_dice(void *context) {
     CourseObject *record;
     CourseObject *draw_record;
     s32 dice_index;
-    u8 *indices;
+    CubeFace *faces;
     Vec3 *points;
     /* Unsigned address induction, with the retail signed loop comparison. */
     u32 i;
@@ -272,14 +272,14 @@ done:
                 gx_cache_set_z_mode(1, 3, 0);
                 gx_cache_set_blend_mode(1, 4, 0, 0);
                 mathutil_mtxA_push();
-                indices = (u8 *)bg_cas_dice_faces;
+                faces = bg_cas_dice_faces;
                 points = bg_cas_dice_corners;
                 for (k = 0; k < 6; k++) {
                     mathutil_mtxA_peek();
-                    vertices[0] = points[indices[k * 16]];
-                    vertices[1] = points[indices[k * 16 + 1]];
-                    vertices[2] = points[indices[k * 16 + 2]];
-                    vertices[3] = points[indices[k * 16 + 3]];
+                    vertices[0] = points[faces[k].corner[0]];
+                    vertices[1] = points[faces[k].corner[1]];
+                    vertices[2] = points[faces[k].corner[2]];
+                    vertices[3] = points[faces[k].corner[3]];
                     center.x = (vertices[0].x + vertices[2].x) / 2.0f;
                     center.y = (vertices[0].y + vertices[2].y) / 2.0f;
                     center.z = (vertices[0].z + vertices[2].z) / 2.0f;

@@ -458,7 +458,7 @@ const u8 pad_signed_axis_button_bits[8] = { 0x1F, 0x1E, 0x1D, 0x1C, 0x16, 0x17, 
 s8 pad_calc_signed_axis(u16 *state, PadAxes *axes, u32 binding, s8 previous) {
     u32 binding_bits = (u16)binding;
     s8 result = 0;
-    u8 *bit_pair;
+    const u8 *bit_pair;
     u16 buttons;
     u32 button_bits;
     u32 bit_index;
@@ -469,7 +469,7 @@ s8 pad_calc_signed_axis(u16 *state, PadAxes *axes, u32 binding, s8 previous) {
         buttons = *state;
         bit_index = PPC_CNTLZW(button_bits);
         while (button_bits != 0) {
-            bit_pair = (u8 *)&pad_signed_axis_button_bits[(31-bit_index)*2];
+            bit_pair = &pad_signed_axis_button_bits[(31 - bit_index) * 2];
             if (BIT_TEST_MSB(buttons, bit_pair[0])) result -= 25;
             if (BIT_TEST_MSB(buttons, bit_pair[1])) result += 25;
             button_bits &= ~(0x80000000U >> bit_index);

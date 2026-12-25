@@ -61,11 +61,6 @@ typedef signed short s16;
 
 typedef double f64;
 
-typedef struct OptionScene {
-    char name[32];
-    void (*func[3])(void);
-} OptionScene;
-
 typedef struct OptionMenuItem {
     s16 id;
 #if VERSION == VERSION_JPN
@@ -944,20 +939,20 @@ void _prolog(void) {
     }
 }
 
-OptionScene option_scenes[VERSION_SELECT(10, 11, 10)] = {
-    {"SMD_OPTION_MENU", {option_menu_init, option_menu_main, option_menu_exit}},
-    {"SMD_OPTION_SAVE_WAIT", {option_save_wait_init, option_save_wait_main, option_save_wait_exit}},
-    {"SMD_OPTION_CTRL_MENU", {option_ctrl_menu_init, option_ctrl_menu_main, option_ctrl_menu_exit}},
-    {"SMD_OPTION_CARD_MENU", {option_card_menu_init, option_card_menu_main, option_card_menu_exit}},
-    {"SMD_OPTION_WIDE", {option_wide_init, option_wide_main, option_wide_exit}},
+NamedSubmodeEntry option_scenes[VERSION_SELECT(10, 11, 10)] = {
+    {"SMD_OPTION_MENU", option_menu_init, option_menu_main, option_menu_exit},
+    {"SMD_OPTION_SAVE_WAIT", option_save_wait_init, option_save_wait_main, option_save_wait_exit},
+    {"SMD_OPTION_CTRL_MENU", option_ctrl_menu_init, option_ctrl_menu_main, option_ctrl_menu_exit},
+    {"SMD_OPTION_CARD_MENU", option_card_menu_init, option_card_menu_main, option_card_menu_exit},
+    {"SMD_OPTION_WIDE", option_wide_init, option_wide_main, option_wide_exit},
 #if VERSION == VERSION_PAL
-    {"SMD_OPTION_LANGUAGE", {option_language_init, option_language_main, option_language_exit}},
+    {"SMD_OPTION_LANGUAGE", option_language_init, option_language_main, option_language_exit},
 #endif
-    {"SMD_OPTION_CALIB", {option_calib_init, option_calib_main, option_calib_exit}},
-    {"SMD_OPTION_RUMBLE", {option_rumble_init, option_rumble_main, option_rumble_exit}},
-    {"SMD_OPTION_PCUST", {option_pcust_init, option_pcust_main, option_pcust_exit}},
-    {"SMD_OPTION_CARD_MANAGE", {option_card_manage_init, option_card_manage_main, option_card_manage_exit}},
-    {"SMD_OPTION_CARD_GDATA", {option_card_gdata_init, option_card_gdata_main, option_card_gdata_exit}},
+    {"SMD_OPTION_CALIB", option_calib_init, option_calib_main, option_calib_exit},
+    {"SMD_OPTION_RUMBLE", option_rumble_init, option_rumble_main, option_rumble_exit},
+    {"SMD_OPTION_PCUST", option_pcust_init, option_pcust_main, option_pcust_exit},
+    {"SMD_OPTION_CARD_MANAGE", option_card_manage_init, option_card_manage_main, option_card_manage_exit},
+    {"SMD_OPTION_CARD_GDATA", option_card_gdata_init, option_card_gdata_main, option_card_gdata_exit},
 };
 
 void option_mode_main(void) {
@@ -1017,9 +1012,9 @@ void _epilog(void) {
 void option_submode_init(void) {
     s32 scene = mode_current_submode - SMD_OPTION_MENU;
 
-    rel_loader_submode_main = option_scenes[scene].func[1];
-    rel_loader_submode_exit = option_scenes[scene].func[2];
-    option_scenes[scene].func[0]();
+    rel_loader_submode_main = option_scenes[scene].main;
+    rel_loader_submode_exit = option_scenes[scene].exit;
+    option_scenes[scene].init();
 }
 
 OptionMenuItem option_menu_items[VERSION_SELECT(3, 4, 3)] = {

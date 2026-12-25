@@ -33,13 +33,6 @@ extern u32 game_result_input_frames;
 extern u16 game_view_end_timers[4];
 
 /* One mode of the standings and name entry display: called when it starts, on every frame, and when it ends. */
-typedef struct {
-    void (*init)(void);
-    void (*main)(void);
-    void (*exit)(void);
-    char *name;
-} DispMode;
-
 /* One page of the name entry's character grid: two-byte characters and their count. */
 typedef struct {
     char *chars;
@@ -120,7 +113,7 @@ char *sel_static_c_link_state_names[45] = {
 };
 
 /* The modes by number (result_mode). */
-DispMode result_modes[11] = {
+SubmodeStep result_modes[11] = {
     { result_time_init, result_time_main, result_time_exit, "time" },
     { result_gp_rank_init, result_gp_rank_main, result_gp_rank_exit, "gp_rank" },
     { result_gp_total_init, result_gp_total_main, result_gp_total_exit, "gp_total" },

@@ -2595,12 +2595,7 @@ void sound_play_car_wall_hit_se(s32 car, f32 power) {
     if (found == 0) {
         return;
     }
-    {
-        u8 *tab = (u8 *)sound_car_slots;
-        s32 off = idx * 0x14;
-
-        snd = tab[off + 2];
-    }
+    snd = sound_car_slots[idx].se_volume;
     if (snd != 0 && sound_wall_hits[id].hit_count == 0) {
         if (car_get_flags(id) & (0x800
 #if VERSION != VERSION_JPN

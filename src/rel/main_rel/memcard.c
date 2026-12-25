@@ -187,16 +187,17 @@ typedef struct MemcardGhostFile {
     GhostHeader ghost;
 } MemcardGhostFile;
 
-typedef struct McReplayInfo {
-    u8 course_id;
+/* what a replay file lists about its race; the sort keys of the file list too */
+typedef struct {
+    u8 course;
     u8 race_mode;
-    u8 class_id;
-    u8 car;
-    u8 has_records;
-    u8 body_part;
-    u8 cockpit_part;
-    u8 booster_part;
-} McReplayInfo;
+    u8 difficulty;
+    u8 car_type; /* of the first car */
+    u8 is_custom;
+    u8 body_id;
+    u8 cockpit_id;
+    u8 booster_id;
+} McFileKey;
 
 typedef struct McGhostInfo {
     u8 car;
@@ -236,10 +237,6 @@ typedef unsigned long long u64_L;
 #else
 #define MC_CORRUPT(f) ((f).corrupt)
 #endif
-
-typedef struct {
-    u8 course, race_mode, difficulty, car_type, is_custom, body_id, cockpit_id, booster_id;
-} McFileKey;
 
 typedef struct CARDFileInfo_L_C3378 {
     s32 chan;
@@ -5093,7 +5090,7 @@ void memcard_start_load_mode(MemcardRequest *request, CardTask *card_slot) {
 
 void memcard_update_load_mode(CardTask *card_slot) {
 #if VERSION != VERSION_JPN
-    u8 *slot0;
+    CardTask *slot0;
 #endif
 
     if (card_slot->submode == MEMCARD_SM_NONE) {
@@ -5148,13 +5145,13 @@ void memcard_update_load_mode(CardTask *card_slot) {
                     } else {
                         card_slot->submode_request = card_slot->prev_submode;
                     }
-                    slot0 = (u8 *)&memcard_slots[0];
+                    slot0 = &memcard_slots[0];
                     card_slot->message_row = -1;
                     card_slot->sub_message_row = -1;
                     card_slot->flags &= ~4;
-                    if ((u8 *)card_slot == slot0) {
+                    if (card_slot == slot0) {
                         memcard_last_slot = 0;
-                    } else if ((u8 *)card_slot == slot0 + sizeof(CardTask)) {
+                    } else if (card_slot == slot0 + 1) {
                         memcard_last_slot = 1;
                     }
                 }
@@ -5209,13 +5206,13 @@ void memcard_update_load_mode(CardTask *card_slot) {
                 memcard_last_slot = 1;
             }
 #else
-            slot0 = (u8 *)&memcard_slots[0];
+            slot0 = &memcard_slots[0];
             card_slot->message_row = -1;
             card_slot->sub_message_row = -1;
             card_slot->flags &= ~4;
-            if ((u8 *)card_slot == slot0) {
+            if (card_slot == slot0) {
                 memcard_last_slot = 0;
-            } else if ((u8 *)card_slot == slot0 + sizeof(CardTask)) {
+            } else if (card_slot == slot0 + 1) {
                 memcard_last_slot = 1;
             }
 #endif
@@ -6771,7 +6768,7 @@ rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
             break;
         }
         case 9: {
-            McReplayInfo replay_info;
+            McFileKey replay_info;
             McReplayHeaderFields out;
             McGhostInfo hdr10;
 
@@ -6812,14 +6809,14 @@ rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
                         if (rec->info != 0) {
                             replay_unpack_header(&dc->ghost.car, &out.course_id, out.cars, &out.human_count, &out.race_mode,
                                        &out.class_id, &out.racer_count, out.has_records, out.parts[0]);
-                            replay_info.course_id = out.course_id;
+                            replay_info.course = out.course_id;
                             replay_info.race_mode = out.race_mode;
-                            replay_info.class_id = out.class_id;
-                            replay_info.car = out.cars[0];
-                            replay_info.has_records = out.has_records[0];
-                            replay_info.body_part = out.parts[0][0];
-                            replay_info.cockpit_part = out.parts[0][1];
-                            replay_info.booster_part = out.parts[0][2];
+                            replay_info.difficulty = out.class_id;
+                            replay_info.car_type = out.cars[0];
+                            replay_info.is_custom = out.has_records[0];
+                            replay_info.body_id = out.parts[0][0];
+                            replay_info.cockpit_id = out.parts[0][1];
+                            replay_info.booster_id = out.parts[0][2];
                             if (ctx->work->fileBuffer != 0) {
                                 alloc_free_to_heap(__OSCurrHeap, ctx->work->fileBuffer, "memcard.c", MC_LINE(0x19cb));
                                 ctx->work->fileBuffer = 0;

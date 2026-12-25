@@ -246,6 +246,14 @@ typedef struct SubmodeEntry {
     void (*exit)(void);
 } SubmodeEntry;
 
+/* One step inside a submode, with its name for the debug screen. */
+typedef struct SubmodeStep {
+    void (*init)(void);
+    void (*main)(void);
+    void (*exit)(void);
+    char *name;
+} SubmodeStep;
+
 typedef struct NamedSubmodeEntry {
     char name[0x20];
     void (*init)(void);

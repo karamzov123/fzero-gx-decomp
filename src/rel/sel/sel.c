@@ -941,7 +941,7 @@ void sel_setup_race(void) {
 
 /* fzgx:begin sel_mode_init */
 void sel_mode_init(void) {
-    u8 *audio;
+    SoundStreams *audio;
     u32 flags;
     RaceSelectScreen *screen;
     s16 result;
@@ -951,11 +951,11 @@ void sel_mode_init(void) {
     event_set_manager(sel_draw_event_manager);
     sel_disp_event = (event_set("SelModeDisp", SelModeDisp, 0, 8));
     fade_begin(1, sel_fade_frames, sel_draw_event_manager);
-    audio = (u8 *)sound_streams;
+    audio = sound_streams;
     sel_screen_frame_counter = 0;
     if (audio != 0) {
         if (sound_streams->bgm == NULL) {
-            sound_streams->bgm = ADXT_Create(2, audio + 0x10, 0x25124);
+            sound_streams->bgm = ADXT_Create(2, audio->bgm_work, 0x25124);
         }
         if (sound_streams->voice == 0) {
             sound_streams->voice = ADXT_Create(2, sound_streams->voice_work, 0x25124);
