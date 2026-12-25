@@ -1,3 +1,4 @@
+#include "game/track_id.h"
 #include "game/load_command.h"
 #include "game/game_camera.h"
 #include "game/sound_id.h"
@@ -538,7 +539,7 @@ void title_demo_race_setup(RaceState *obj) {
     title_demo_step = -1;
     camera_set_type(CAMERA_TYPE_LIVE, 0);
     obj->flags |= VERSION_SELECT(0x8208109, 0x8208109, 0x208109);
-    sound_bgm_play(sound_streams->bgm, 1);
+    sound_bgm_play(sound_streams->bgm, TRACK_ADV_GC);
 }
 
 extern void title_mode_main(void);

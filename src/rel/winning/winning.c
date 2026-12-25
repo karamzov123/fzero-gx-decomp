@@ -1,3 +1,5 @@
+#include "game/track_id.h"
+#include "dol/snd_message.h"
 #include "game/cup.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
@@ -956,7 +958,7 @@ void winning_run_update(void) {
             SprToBuf(&packet);
             if (winning_frame == winning_timeline.thanks_frame + 60) {
                 ADXT_SetOutVol(sound_streams->voice, 0);
-                SndSendSystemCommand(VERSION_SELECT(3, 1, 3), 0xA0100000, 0x7F);
+                SndSendSystemCommand(VERSION_SELECT(3, 1, 3), SND_BANK_VOLUME, 0x7F);
                 sound_se_play(SE_UNLOCK_NOTICE_1);
             }
         } else {
@@ -1099,7 +1101,7 @@ void winning_init(TaskManager *calc_manager, TaskManager *disp_manager) {
         sound_streams->voice = ADXT_Create(2, sound_streams->voice_work, sizeof(sound_streams->voice_work));
     }
     ADXT_AttachAHX(sound_streams->voice, sound_streams->ahx_work, sizeof(sound_streams->ahx_work));
-    sound_bgm_play(sound_streams->bgm, 0x35);
+    sound_bgm_play(sound_streams->bgm, TRACK_WININGRUN);
     ADXT_Pause(sound_streams->bgm, 1);
     winning_debug_bgm_index = 0;
     ADXT_SetOutVol(sound_streams->bgm, -0x50);
@@ -1950,13 +1952,13 @@ void winning_debug_control(void) {
             winning_debug_bgm_index += dir;
             switch (winning_debug_bgm_index % 3) {
             case 0:
-                sound_bgm_play(sound_streams->bgm, 0x11);
+                sound_bgm_play(sound_streams->bgm, TRACK_HYOSHO_AC);
                 break;
             case 1:
-                sound_bgm_play(sound_streams->bgm, 0x35);
+                sound_bgm_play(sound_streams->bgm, TRACK_WININGRUN);
                 break;
             default:
-                sound_bgm_play(sound_streams->bgm, 0x42);
+                sound_bgm_play(sound_streams->bgm, TRACK_THEME_CAPTAINFALCON);
                 break;
             }
             break;

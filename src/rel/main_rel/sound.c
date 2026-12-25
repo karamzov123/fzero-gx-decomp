@@ -1,3 +1,5 @@
+#include "game/track_id.h"
+#include "dol/snd_message.h"
 #include "game/game_camera.h"
 #include "sofdec/adx_status.h"
 #include "must_match.h"
@@ -201,7 +203,7 @@ const char *sound_link_state_names[45] = {
 const char *sound_replay_event_names[8] = REPLAY_EVENT_NAMES;
 #endif
 
-const char *sound_track_paths[0x61] = {
+const char *sound_track_paths[TRACK_COUNT] = {
     "/snd/adx_bgm/adv_ac.adx",
     "/snd/adx_bgm/adv_gc.adx",
     "/snd/adx_bgm/bblue.adx",
@@ -1432,10 +1434,10 @@ void sound_system_init(void) {
     sound_streams->cleared_word_0C = 0;
     sound_mode = OSGetSoundMode();
     if (sound_mode == 0) {
-        sound_send_system_command(0, 0xa0000900, 0);
+        sound_send_system_command(0, SND_OUTPUT_TO_MONO, 0);
         ADXT_SetOutputMono(1);
     } else {
-        sound_send_system_command(0, 0xa0000800, 0);
+        sound_send_system_command(0, SND_OUTPUT_TO_STEREO, 0);
     }
     AXClearUnreadBytes();
     AXInitProfile((uintptr_t)(&sound_ax_profiles), 32);
@@ -1578,10 +1580,10 @@ void sound_system_restart(void) {
     sound_streams->cleared_word_0C = 0;
     sound_mode = OSGetSoundMode();
     if (sound_mode == 0) {
-    sound_send_system_command(0, (0xA0000000 + 2304), 0);
+    sound_send_system_command(0, SND_OUTPUT_TO_MONO, 0);
     ADXT_SetOutputMono(1);
     } else {
-    sound_send_system_command(0, (0xA0000000 + 2048), 0);
+    sound_send_system_command(0, SND_OUTPUT_TO_STEREO, 0);
     }
     sound_is_initialized = 1;
 #if VERSION != VERSION_JPN
@@ -1637,20 +1639,20 @@ void sound_scene_begin(void) {
     sound_bgm_sequence_started = 0;
     sound_car_sounds_enabled = 1;
     if (sound_scene_volume_off != 0) {
-        sound_send_system_command(0x10, 0xA0010000, 0);
+        sound_send_system_command(0x10, SND_MASTER_VOLUME, 0);
     } else {
-        sound_send_system_command(0x10, 0xA0010000, 0x7F);
+        sound_send_system_command(0x10, SND_MASTER_VOLUME, 0x7F);
     }
-    sound_send_system_command(0x10, 0xA0100000, 0x7F);
-    sound_send_track_command(0x10, 0xA5100000, 0);
-    sound_send_track_command(0, 0xA6000000, 0);
-    sound_send_track_command(1, 0xA6000000, 0);
-    sound_send_track_command(2, 0xA6000000, 0);
-    sound_send_track_command(3, 0xA6000000, 0);
-    sound_send_track_command(6, 0xA6000000, 0);
-    sound_send_track_command(7, 0xA6000000, 0);
-    sound_send_track_command(5, 0xA6000000, 0);
-    sound_send_track_command(4, 0xA6000000, 0);
+    sound_send_system_command(0x10, SND_BANK_VOLUME, 0x7F);
+    sound_send_track_command(0x10, SND_TRACK_VOLUME, 0);
+    sound_send_track_command(0, SND_TRACK_PLAY, 0);
+    sound_send_track_command(1, SND_TRACK_PLAY, 0);
+    sound_send_track_command(2, SND_TRACK_PLAY, 0);
+    sound_send_track_command(3, SND_TRACK_PLAY, 0);
+    sound_send_track_command(6, SND_TRACK_PLAY, 0);
+    sound_send_track_command(7, SND_TRACK_PLAY, 0);
+    sound_send_track_command(5, SND_TRACK_PLAY, 0);
+    sound_send_track_command(4, SND_TRACK_PLAY, 0);
     for (i = 0; i < SOUND_BANKS; i++) {
         sound_bank_fade_steps[i] = 9;
     }
@@ -1710,11 +1712,11 @@ void sound_scene_end(void) {
     }
 #endif
     if (sound_scene_is_active != 0) {
-        sound_send_track_command(0x10, 0xA6000000, 0);
-        sound_send_track_command(0x10, 0xA5100000, 0);
-        sound_send_system_command(0x10, 0xA0000300, 0);
-        sound_send_system_command(0x10, 0xA0000400, 0);
-        sound_send_system_command(0x10, 0xA0000100, 0);
+        sound_send_track_command(0x10, SND_TRACK_PLAY, 0);
+        sound_send_track_command(0x10, SND_TRACK_VOLUME, 0);
+        sound_send_system_command(0x10, SND_STOP_SOUNDS, 0);
+        sound_send_system_command(0x10, SND_STOP_TRACKS, 0);
+        sound_send_system_command(0x10, SND_STOP_ALL, 0);
         sound_wait_callback();
         sound_unload_mode_bank();
         sound_scene_is_active = 0;
@@ -1749,13 +1751,6 @@ void sound_scene_end(void) {
     sound_streams->voice = NULL;
 }
 
-enum {
-    SND_TRACK_PLAY = 0xA6000000,
-    SND_TRACK_VOLUME = 0xA5100000,
-    SND_CMD_A0000300 = 0xA0000300,
-    SND_CMD_A0000400 = 0xA0000400,
-    SND_CMD_FFFFFFFF = 0xFFFFFFFF
-};
 
 // Stops the looping sounds of the race.
 void sound_stop_race_sounds(void) {
@@ -1766,10 +1761,10 @@ void sound_stop_race_sounds(void) {
         sound_send_track_command(0x10, SND_TRACK_VOLUME, 0);
 
         for (i = 1; i < SOUND_BANKS; i++) {
-            sound_send_system_command(i, SND_CMD_A0000300, 0);
+            sound_send_system_command(i, SND_STOP_SOUNDS, 0);
         }
 
-        sound_send_system_command(0x10, SND_CMD_A0000400, 0);
+        sound_send_system_command(0x10, SND_STOP_TRACKS, 0);
         mem_util_set(sound_car_slots, 0, 0x50);
         sound_car_sounds_enabled = 0;
     }
@@ -1992,12 +1987,12 @@ void sound_reset_race(void) {
     sound_final_lap_bgm_is_prepared = 0;
     sound_bgm_sequence_started = 0;
     sound_car_sounds_enabled = 1;
-    sound_send_system_command(0x10, 0xA0000300, 0);
-    sound_send_track_command(6, 0xA6000000, 0);
-    sound_send_track_command(7, 0xA6000000, 0);
-    sound_send_track_command(5, 0xA6000000, 0);
-    sound_send_track_command(4, 0xA6000000, 0);
-    sound_send_system_command(0x10, 0xA0100000, 0x7F);
+    sound_send_system_command(0x10, SND_STOP_SOUNDS, 0);
+    sound_send_track_command(6, SND_TRACK_PLAY, 0);
+    sound_send_track_command(7, SND_TRACK_PLAY, 0);
+    sound_send_track_command(5, SND_TRACK_PLAY, 0);
+    sound_send_track_command(4, SND_TRACK_PLAY, 0);
+    sound_send_system_command(0x10, SND_BANK_VOLUME, 0x7F);
     for (i = 0; i < SOUND_BANKS; i++) {
         sound_bank_fade_steps[i] = 9;
     }
@@ -2072,7 +2067,49 @@ void sound_bgm_play_new(ADXTHandle *adxt, s32 track) {
     sound_current_track = track;
 }
 
-const char sound_pilot_theme_tracks[42] __attribute__((aligned(4))) = "KO^<ZUBTJN>P`M\07798=Q;:L\\SA_IYC@FHGE]DWRVX[";
+const char sound_pilot_theme_tracks[42] __attribute__((aligned(4))) = {
+    TRACK_THEME_GAZELLE,
+    TRACK_THEME_JODYSUMMER,
+    TRACK_THEME_STEWART,
+    TRACK_THEME_BABA,
+    TRACK_THEME_SAMURAIGOROH,
+    TRACK_THEME_PICO,
+    TRACK_THEME_CAPTAINFALCON,
+    TRACK_THEME_OCTMAN,
+    TRACK_THEME_EAD,
+    TRACK_THEME_JAMESMCLOUD,
+    TRACK_THEME_BILLY,
+    TRACK_THEME_KATE,
+    TRACK_THEME_ZODA,
+    TRACK_THEME_JACKLEVIN,
+    TRACK_THEME_BIOREX,
+    TRACK_THEME_ARBINGORDON,
+    TRACK_THEME_ANTONIO,
+    TRACK_THEME_BEASTMAN,
+    TRACK_THEME_LEON,
+    TRACK_THEME_ARROWS,
+    TRACK_THEME_ARROWM,
+    TRACK_THEME_GOMMER,
+    TRACK_THEME_SILVERNEELSEN,
+    TRACK_THEME_MICHAELCHAIN,
+    TRACK_THEME_BLOODFALCON,
+    TRACK_THEME_TANAKA,
+    TRACK_THEME_DRAQ,
+    TRACK_THEME_ROGERBUSTER,
+    TRACK_THEME_CLASH,
+    TRACK_THEME_BLACKSHADOW,
+    TRACK_THEME_DEATHBONE,
+    TRACK_THEME_DON,
+    TRACK_THEME_DIGIBOY,
+    TRACK_THEME_DAISANGEN,
+    TRACK_THEME_SPADE,
+    TRACK_THEME_DAIGOROH,
+    TRACK_THEME_PRISIA,
+    TRACK_THEME_LILY,
+    TRACK_THEME_PJ,
+    TRACK_THEME_QQQ,
+    TRACK_THEME_SHAROCK,
+};
 void sound_play_pilot_theme(u8 pilot) {
     SoundStreams *handles = sound_streams;
     s8 id;
@@ -2083,7 +2120,7 @@ void sound_play_pilot_theme(u8 pilot) {
     else
         id = sound_pilot_theme_tracks[pilot];
     if (id == -1) {
-        sound_bgm_play(handles->bgm, 66);
+        sound_bgm_play(handles->bgm, TRACK_THEME_CAPTAINFALCON);
     } else {
         sound_bgm_play(handles->bgm, id);
     }
@@ -2109,24 +2146,76 @@ void sound_play_bgm_sequence(u32 sequence) {
         } else if ((u8)sequence == 0x2C) {
             v = 0x300;
         }
-        SndSendCommand(0xA8000000 | v);
+        SndSendCommand(SND_PLAY_SEQUENCE | v);
         sound_bgm_sequence_started = 1;
     }
 }
 
 const u8 sound_course_tracks[48] __attribute__((aligned(4))) = {
-    0x29U, 0x19U, 0x19U, 0x19U, 0x19U, 0x32U, 0x21U, 0x21U, 0x14U, 0x14U, 0x0DU, 0x0DU, 0x14U, 0x21U, 0x1BU, 0x0BU, 0x04U, 0x0BU, 0x0BU, 0x16U, 0x16U, 0x32U, 0xFFU, 0x14U, 0x09U, 0x29U, 0x29U, 0x1BU, 0x23U, 0x04U, 0xFFU, 0x32U, 0x16U, 0x21U, 0x14U, 0x0DU, 0x19U, 0x19U, 0x25U, 0x04U, 0x02U, 0x14U, 0x2FU, 0x19U, 0x30U, 0x23U, 0x00U, 0x00U
+    TRACK_SAND,
+    TRACK_MUTECITY,
+    TRACK_MUTECITY,
+    TRACK_MUTECITY,
+    TRACK_MUTECITY,
+    TRACK_TOWER,
+    TRACK_PTOWN,
+    TRACK_PTOWN,
+    TRACK_LIGHTNING,
+    TRACK_LIGHTNING,
+    TRACK_FOREST,
+    TRACK_FOREST,
+    TRACK_LIGHTNING,
+    TRACK_PTOWN,
+    TRACK_OCEAN,
+    TRACK_FIRE,
+    TRACK_CASINO,
+    TRACK_FIRE,
+    TRACK_FIRE,
+    TRACK_METEOR,
+    TRACK_METEOR,
+    TRACK_TOWER,
+    0xFF,
+    TRACK_LIGHTNING,
+    TRACK_ELEV,
+    TRACK_SAND,
+    TRACK_SAND,
+    TRACK_OCEAN,
+    TRACK_RAINBOW,
+    TRACK_CASINO,
+    0xFF,
+    TRACK_TOWER,
+    TRACK_METEOR,
+    TRACK_PTOWN,
+    TRACK_LIGHTNING,
+    TRACK_FOREST,
+    TRACK_MUTECITY,
+    TRACK_MUTECITY,
+    TRACK_REDCANYON,
+    TRACK_CASINO,
+    TRACK_BBLUE,
+    TRACK_LIGHTNING,
+    TRACK_STORY7,
+    TRACK_MUTECITY,
+    TRACK_STORY9,
+    TRACK_RAINBOW,
+    0,
+    0
 };
 const s8 sound_fallback_tracks[8] __attribute__((aligned(4))) = {
-    27, 33, 20, 11, 2, 13, 0, 0
+    TRACK_OCEAN,
+    TRACK_PTOWN,
+    TRACK_LIGHTNING,
+    TRACK_FIRE,
+    TRACK_BBLUE,
+    TRACK_FOREST
 };
 void sound_play_course_bgm(u8 course_id) {
     s8 track;
     if (mode_current != MD_TITLE && sound_streams && replay_is_playing() == 0) {
         sound_current_track = 255;
         if (course_id > 45) track = -1;
-        else if (sel_secret_course_music || sels_music_0_on) track = 44;
-        else if (sels_music_1_on) track = 43;
+        else if (sel_secret_course_music || sels_music_0_on) track = TRACK_SECRET_MC;
+        else if (sels_music_1_on) track = TRACK_SECRET_BB;
         else track = sound_course_tracks[course_id];
         if (track == -1) {
             if (++sound_fallback_track_index > 5) sound_fallback_track_index = 0;
@@ -2229,7 +2318,7 @@ void sound_prepare_final_lap_bgm(u8 course_id)
     if (id != -1) {
         sound_bgm_play(sound_streams->voice, id);
         ADXT_Pause(sound_streams->voice, 1);
-        SndSendCommand(song | 0xA8000000);
+        SndSendCommand(song | SND_PLAY_SEQUENCE);
     }
     flags = sound_pending_flags;
     sound_final_lap_bgm_is_prepared = 1;
@@ -2353,31 +2442,31 @@ void sound_stream_fade_update(void) {
     silent = 0;
     if (flags & SOUND_FADE_NOT_BANK_0) {
         for (i = 1; (s32)i < SOUND_BANKS; i++) {
-            d = SndGetBankVolume(i, 0xa0100000) - sound_bank_fade_steps[i];
+            d = SndGetBankVolume(i, SND_BANK_VOLUME) - sound_bank_fade_steps[i];
             if (d < 0) {
                 d = 0;
             }
-            sound_send_system_command(i, 0xa0100000, d);
+            sound_send_system_command(i, SND_BANK_VOLUME, d);
         }
         i = 1;
         silent = 1;
         fadedOut = 1;
         for (; (s32)i < SOUND_BANKS; i++) {
-            if (SndGetBankVolume(i, 0xa0100000) == 0) {
+            if (SndGetBankVolume(i, SND_BANK_VOLUME) == 0) {
                 silent++;
             }
         }
         sound_car_sounds_enabled = 0;
     } else {
         for (i = 0; (s32)i < SOUND_BANKS; i++) {
-            d = SndGetBankVolume(i, 0xa0100000) - sound_bank_fade_steps[i];
+            d = SndGetBankVolume(i, SND_BANK_VOLUME) - sound_bank_fade_steps[i];
             if (d < 0) {
                 d = 0;
             }
-            sound_send_system_command(i, 0xa0100000, d);
+            sound_send_system_command(i, SND_BANK_VOLUME, d);
         }
         for (i = 0; (s32)i < SOUND_BANKS; i++) {
-            if (SndGetBankVolume(i, 0xa0100000) == 0) {
+            if (SndGetBankVolume(i, SND_BANK_VOLUME) == 0) {
                 silent++;
             }
         }
@@ -2396,16 +2485,16 @@ void sound_stream_fade_update(void) {
             sound_car_slots[i].se_volume = level;
         }
         if (fadedOut >= 4) {
-            sound_send_system_command(0x10, 0xa0000400, 0);
+            sound_send_system_command(0x10, SND_STOP_TRACKS, 0);
         }
     } else {
         fadedOut = 4;
     }
 
     if (silent >= SOUND_BANKS && fadedOut >= 4) {
-        sound_send_system_command(0x10, 0xa0000300, 0);
-        sound_send_system_command(0x10, 0xa0000100, 0);
-        sound_send_system_command(0x10, 0xa0100000, 0x7f);
+        sound_send_system_command(0x10, SND_STOP_SOUNDS, 0);
+        sound_send_system_command(0x10, SND_STOP_ALL, 0);
+        sound_send_system_command(0x10, SND_BANK_VOLUME, 0x7f);
         sound_fade_flags &= ~SOUND_FADE_EFFECTS_OUT;
         sound_stop_car_loop_sounds();
     }
@@ -2455,7 +2544,7 @@ void sound_stream_fade(u32 flags, s32 frames) {
         i = 0;
         bank_step_ptr = sound_bank_fade_steps;
         for (; i < SOUND_BANKS; i++) {
-            bank_step = SndGetBankVolume(i, 0xA0100000) / frames;
+            bank_step = SndGetBankVolume(i, SND_BANK_VOLUME) / frames;
             if (bank_step <= 0) bank_step = 0;
             *bank_step_ptr++ = bank_step + 1;
         }
@@ -2510,7 +2599,7 @@ void sound_play_car_boost_se(s32 car, s32 use_common_se) {
     if (game_is_sound_enabled() != 0) {
         for (i = 0; i < sound_car_slot_count; i++) {
             if (car == sound_car_slots[i].id && sound_car_slots[i].se_volume != 0) {
-                SndSendControlChange(1, 0x10, 0xB0270000, sound_car_slots[i].se_volume);
+                SndSendControlChange(1, 0x10, SND_CONTROL_VOLUME_NEXT, sound_car_slots[i].se_volume);
                 if (use_common_se != 0) {
                     if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
                         SndSendCommand(SE_BOOST_COMMON);
@@ -2568,7 +2657,7 @@ void sound_play_car_wall_hit_se(s32 car, f32 power) {
                               )) {
             return;
         }
-        SndSendControlChange(1, 0x10, 0xB0270000, snd);
+        SndSendControlChange(1, 0x10, SND_CONTROL_VOLUME_NEXT, snd);
 
         {
             f32 scale = 0.25f;
@@ -2621,7 +2710,7 @@ void sound_update_car_pit_and_brake_sounds(void) {
             if (id != 0xFF && !(flags & (BODY_ENERGY_OUT | BODY_CPU))) {
                 if ((car_get_surface_flags(id) / SURFACE_PIT) & 1) {
                     if (!(sound_fade_flags & SOUND_FADE_EFFECTS_OUT)) {
-                        SndSendControlChange(1, 7, 0xB0070000, tbl[i].volume);
+                        SndSendControlChange(1, 7, SND_CONTROL_VOLUME, tbl[i].volume);
                     }
                     count++;
                 }
@@ -2630,7 +2719,7 @@ void sound_update_car_pit_and_brake_sounds(void) {
                 }
                 f = car_get_speed(id);
                 if (((pad_new_requests[i] >> PAD_REQ_BRAKE) & 1) && f > 100.0f && game_get_submode() != SMD_GAME_RACE_START) {
-                    SndSendControlChange(1, 0x10, 0xB0270000, tbl[i].se_volume);
+                    SndSendControlChange(1, 0x10, SND_CONTROL_VOLUME_NEXT, tbl[i].se_volume);
                     if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
                         SndSendCommand(SE_AIR_BRAKE_START);
                     }
@@ -2676,7 +2765,7 @@ void sound_play_car_hit_se(s32 car, f32 intensity) {
             }
             if (sound_car_slots[i].se_volume != 0) {
                 if (pair->hit_count == 0) {
-                    SndSendControlChange(1, 0x10, 0xB0270000, sound_car_slots[i].se_volume);
+                    SndSendControlChange(1, 0x10, SND_CONTROL_VOLUME_NEXT, sound_car_slots[i].se_volume);
                     if (intensity <= 0.1f) {
                         if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
                             SndSendCommand(SE_HIT_MEDIUM);
@@ -2796,15 +2885,15 @@ void sound_update_car_landing_se(void) {
                 pair = &sound_car_landings[id];
                 if (pair->hit_count == 0) {
 #if VERSION == VERSION_PAL
-                    SndSendControlChange(1, 0x10, 0xB0270000, volume);
+                    SndSendControlChange(1, 0x10, SND_CONTROL_VOLUME_NEXT, volume);
 #endif
                     if (flags & BODY_CPU) {
-                        SndSendControlChange(1, 0x10, 0xB0270000, volume);
+                        SndSendControlChange(1, 0x10, SND_CONTROL_VOLUME_NEXT, volume);
                         if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
                             SndSendCommand(SE_LANDING_CPU);
                         }
                     } else {
-                        SndSendControlChange(1, 0x10, 0xB0270000, (u8)CLAMP_LOW_FIRST(volume + 50, 1, 127));
+                        SndSendControlChange(1, 0x10, SND_CONTROL_VOLUME_NEXT, (u8)CLAMP_LOW_FIRST(volume + 50, 1, 127));
                         if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
                             SndSendCommand(SE_LANDING);
                         }
@@ -2834,8 +2923,8 @@ void sound_play_car_slot_se(s32 index, u32 value) {
     s8 pan = sound_car_slots[index].pan;
 
     if (volume != 0) {
-        SndSendControlChange(1, 0x10, 0xB0270000, volume);
-        SndSendControlChange(1, 0x10, 0xB02A0000, pan);
+        SndSendControlChange(1, 0x10, SND_CONTROL_VOLUME_NEXT, volume);
+        SndSendControlChange(1, 0x10, SND_CONTROL_PAN_NEXT, pan);
         if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
             SndSendCommand(value);
         }
@@ -2849,7 +2938,7 @@ void sound_play_car_low_energy_se(s32 car, s32 counter) {
             if ((car_get_flags(car) & (BODY_ENERGY_OUT | BODY_CPU)) == 0) {
                 for (counter = 0; counter < sound_car_slot_count; counter++) {
                     if (car == sound_car_slots[counter].id && sound_car_slots[counter].se_volume != 0) {
-                        SndSendControlChange(1, 0x10, 0xB0270000, sound_car_slots[counter].se_volume);
+                        SndSendControlChange(1, 0x10, SND_CONTROL_VOLUME_NEXT, sound_car_slots[counter].se_volume);
                         if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
                             SndSendCommand(SE_LOW_ENERGY);
                         }
@@ -3043,10 +3132,10 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
             }
             air_level = __OSf32tou8(air_level_f);
             if (sound_scene_is_active != 0) {
-                SndSendTrackCommand(6, 0xA6000000, air_level); /* fzgx-allow: A2 sound command code */
+                SndSendTrackCommand(6, SND_TRACK_PLAY, air_level); /* fzgx-allow: A2 sound command code */
             }
             if (sound_scene_is_active != 0) {
-                SndSendTrackCommand(6, 0xA5100000, volume & 0xFF); /* fzgx-allow: A2 sound command code */
+                SndSendTrackCommand(6, SND_TRACK_VOLUME, volume & 0xFF); /* fzgx-allow: A2 sound command code */
             }
             sound_car_slots[slot].flags |= SOUND_SLOT_AIR;
         }
@@ -3054,10 +3143,10 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
         if ((prev_flags & BODY_AIRBORNE) == 0 || ((flags & BODY_ENERGY_OUT) != 0 && (prev_flags & BODY_ENERGY_OUT) == 0) || ((flags & BODY_OUT_OF_COURSE) != 0 && (prev_flags & BODY_OUT_OF_COURSE) == 0)) {
             if ((sound_car_slots[slot].flags & SOUND_SLOT_AIR) != 0) {
                 if (sound_scene_is_active != 0) {
-                    SndSendTrackCommand(6, 0xA6000000, 0); /* fzgx-allow: A2 sound command code */
+                    SndSendTrackCommand(6, SND_TRACK_PLAY, 0); /* fzgx-allow: A2 sound command code */
                 }
                 if (sound_scene_is_active != 0) {
-                    SndSendTrackCommand(6, 0xA5100000, 0); /* fzgx-allow: A2 sound command code */
+                    SndSendTrackCommand(6, SND_TRACK_VOLUME, 0); /* fzgx-allow: A2 sound command code */
                 }
                 sound_car_slots[slot].flags &= ~SOUND_SLOT_AIR;
             }
@@ -3081,7 +3170,7 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
         }
         sound_car_slots[slot].vol = (drift_volume > 127) ? 127 : drift_volume;
         if (sound_prev_drift_counts[slot] == 0) {
-            SndSendControlChange(1, 16, 0xB0270000, sound_car_slots[slot].se_volume);
+            SndSendControlChange(1, 16, SND_CONTROL_VOLUME_NEXT, sound_car_slots[slot].se_volume);
             if (sound_is_paused == 0 && sound_active_voice_count <= 45) {
                 SndSendCommand(SE_DRIFT);
             }
@@ -3108,28 +3197,28 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
 #endif
             && (sound_car_slots[slot].flags & SOUND_SLOT_DRIFT) != 0) {
             if (sound_scene_is_active != 0) {
-                SndSendTrackCommand(7, 0xA6000000, 0); /* fzgx-allow: A2 sound command code */
+                SndSendTrackCommand(7, SND_TRACK_PLAY, 0); /* fzgx-allow: A2 sound command code */
             }
             if (sound_scene_is_active != 0) {
-                SndSendTrackCommand(7, 0xA5100000, 0); /* fzgx-allow: A2 sound command code */
+                SndSendTrackCommand(7, SND_TRACK_VOLUME, 0); /* fzgx-allow: A2 sound command code */
             }
             sound_car_slots[slot].flags &= ~SOUND_SLOT_DRIFT;
             return;
         }
         drift_volume = sound_car_slots[slot].vol;
         if (sound_scene_is_active != 0) {
-            SndSendTrackCommand(7, 0xA6000000, drift_volume); /* fzgx-allow: A2 sound command code */
+            SndSendTrackCommand(7, SND_TRACK_PLAY, drift_volume); /* fzgx-allow: A2 sound command code */
         }
         if (sound_scene_is_active != 0) {
-            SndSendTrackCommand(7, 0xA5100000, volume); /* fzgx-allow: A2 sound command code */
+            SndSendTrackCommand(7, SND_TRACK_VOLUME, volume); /* fzgx-allow: A2 sound command code */
         }
         sound_car_slots[slot].flags |= SOUND_SLOT_DRIFT;
     } else if ((sound_car_slots[slot].flags & SOUND_SLOT_DRIFT) != 0) {
         if (sound_scene_is_active != 0) {
-            SndSendTrackCommand(7, 0xA6000000, 0); /* fzgx-allow: A2 sound command code */
+            SndSendTrackCommand(7, SND_TRACK_PLAY, 0); /* fzgx-allow: A2 sound command code */
         }
         if (sound_scene_is_active != 0) {
-            SndSendTrackCommand(7, 0xA5100000, 0); /* fzgx-allow: A2 sound command code */
+            SndSendTrackCommand(7, SND_TRACK_VOLUME, 0); /* fzgx-allow: A2 sound command code */
         }
         sound_car_slots[slot].flags &= ~SOUND_SLOT_DRIFT;
     }
@@ -3246,7 +3335,7 @@ void sound_play_result_se(s32 index, u8 value) {
         return;
     }
 
-    SndSendControlChange(1, 2, 0xB0270000, 0x7F);
+    SndSendControlChange(1, 2, SND_CONTROL_VOLUME_NEXT, 0x7F);
 
     switch (value) {
     case 2:
@@ -3302,7 +3391,7 @@ void sound_stop_car_loop_sounds(void) {
 
 void sound_countdown_play(s32 value) {
     if (sound_prev_countdown_value != (u8)value) {
-        SndSendControlChange(1, 0x10, 0xB0270000, 0x7F);
+        SndSendControlChange(1, 0x10, SND_CONTROL_VOLUME_NEXT, 0x7F);
 
         switch ((u8)value) {
         case 3:
@@ -3355,7 +3444,7 @@ void sound_play_car_select_se(s32 index) {
         value = sound_car_select_and_exchange_se[index * 2];
     }
 
-    SndSendControlChange(SOUND_BANK(2), 0xF, 0xB0270000, 0x7F);
+    SndSendControlChange(SOUND_BANK(2), 0xF, SND_CONTROL_VOLUME_NEXT, 0x7F);
 
     if (!sound_is_paused && sound_active_voice_count <= 0x2D) {
         SndSendCommand(value);
@@ -3367,7 +3456,7 @@ void sound_play_pilot_exchange_se(s32 index) {
 
     if (index <= 0x28) {
         value = sound_car_select_and_exchange_se[index * 2 + 1];
-        SndSendControlChange(SOUND_BANK(2), 0xf, 0xb0270000, 0x7f);
+        SndSendControlChange(SOUND_BANK(2), 0xf, SND_CONTROL_VOLUME_NEXT, 0x7f);
         if (sound_is_paused == 0 && sound_active_voice_count <= 0x2d) {
             SndSendCommand(value);
         }
@@ -3382,7 +3471,7 @@ void sound_play_course_select_se(s16 index) {
 
     if (index <= 6) {
         value = sound_course_select_se[index];
-        SndSendControlChange(SOUND_BANK(2), 0xF, 0xB0270000, 0x7F);
+        SndSendControlChange(SOUND_BANK(2), 0xF, SND_CONTROL_VOLUME_NEXT, 0x7F);
 
         if (!sound_is_paused && sound_active_voice_count <= 0x2D) {
             SndSendCommand(value);
@@ -3398,7 +3487,7 @@ void sound_play_place_se(u8 index) {
 
     if (index <= 0x1D) {
         value = sound_place_se[index];
-        SndSendControlChange(1, 2, 0xB0270000, 0x7F);
+        SndSendControlChange(1, 2, SND_CONTROL_VOLUME_NEXT, 0x7F);
 
         if (sound_active_voice_count <= 0x2D) {
             SndSendCommand(value);
@@ -3418,7 +3507,7 @@ void sound_play_time_attack_place_se(s32 index) {
 
     value = sound_time_attack_place_se[(u8)index - 1];
 
-    SndSendControlChange(1, 0xF, 0xB0270000, 0x7F);
+    SndSendControlChange(1, 0xF, SND_CONTROL_VOLUME_NEXT, 0x7F);
 
     if (!sound_is_paused && sound_active_voice_count <= 0x2D) {
         SndSendCommand(value);
@@ -3465,7 +3554,7 @@ void sound_play_course_out_se(s32 value) {
     car = car_get_kind(car);
     sound_resource = sound_course_out_se_by_car[car];
 
-    SndSendControlChange(1, 0x10, 0xB0270000, 0x7F);
+    SndSendControlChange(1, 0x10, SND_CONTROL_VOLUME_NEXT, 0x7F);
     if (sound_resource != 0 && sound_is_paused == 0 &&
         sound_active_voice_count <= 0x2D) {
         SndSendCommand(sound_resource);
@@ -3549,12 +3638,12 @@ void sound_play_se_at_pos(u32 sound_id, Vec3 *pos)
     if (OSGetSoundMode() == 0) {
         pan = 0;
     }
-    SndSendControlChange(1, 16, 0xB0270000, vol);
-    SndSendControlChange(1, 16, 0xB02A0000, pan);
+    SndSendControlChange(1, 16, SND_CONTROL_VOLUME_NEXT, vol);
+    SndSendControlChange(1, 16, SND_CONTROL_PAN_NEXT, pan);
     if (sound_is_paused == 0 && sound_active_voice_count <= 45) {
         SndSendCommand(sound_id);
     }
-    SndSendControlChange(1, 16, 0xB02A0000, 0);
+    SndSendControlChange(1, 16, SND_CONTROL_PAN_NEXT, 0);
 }
 
 u8 sound_is_command_received(void) {
@@ -3583,13 +3672,13 @@ void sound_streams_pause(void) {
 
         if (game_is_initialized() != 0) {
             if (sound_scene_is_active != 0) {
-                SndSendSystemCommand(0x10, 0xA0000300, 0);
+                SndSendSystemCommand(0x10, SND_STOP_SOUNDS, 0);
             }
             if (sound_scene_is_active != 0) {
-                SndSendSystemCommand(0x10, 0xA0000400, 0);
+                SndSendSystemCommand(0x10, SND_STOP_TRACKS, 0);
             }
             if (sound_scene_is_active != 0) {
-                SndSendSystemCommand(0, 0xA0020000, 0);
+                SndSendSystemCommand(0, SND_PAUSE_SEQUENCES, 0);
             }
         }
     }
@@ -3613,7 +3702,7 @@ void sound_streams_resume(void) {
         }
 
         if (game_is_initialized() != 0 && sound_scene_is_active != 0) {
-            SndSendSystemCommand(0, 0xA0030000, 0);
+            SndSendSystemCommand(0, SND_RESUME_SEQUENCES, 0);
         }
     }
 }

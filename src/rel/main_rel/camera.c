@@ -1,3 +1,4 @@
+#include "dol/snd_message.h"
 #include "game/sound_slot.h"
 #include "rel/main_rel/coli_api.h"
 #include "game/sound_streams.h"
@@ -1212,12 +1213,12 @@ void camera_set_view_preset_id(u8 index, s16 value) {
     if (game_camera_entries[index].state == 0 && index < 4) {
         if (value == 0) {
             if (camera_preset0_track_on == 0) {
-                sound_send_track_command(index, 0xa5000000U, 8);
+                sound_send_track_command(index, SND_TRACK_PROGRAM, 8);
                 camera_preset0_track_on = 1;
             }
         } else if (game_camera_entries[index].view_preset == 0 &&
                    camera_preset0_track_on != 0) {
-            sound_send_track_command(index, 0xa5000000U,
+            sound_send_track_command(index, SND_TRACK_PROGRAM,
                        sound_car_slots[index].engine_program);
             camera_preset0_track_on = 0;
         }
@@ -1420,8 +1421,8 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
 
             sound_calc_car_doppler_pitch(view, engine_pitch, view, &doppler_coarse, &doppler_fine);
             if (se_volume != 0) {
-                SndSendControlChange(1, 0x10, 0xb0270000, se_volume);
-                SndSendControlChange(1, 0x10, 0xb02a0000, pan);
+                SndSendControlChange(1, 0x10, SND_CONTROL_VOLUME_NEXT, se_volume);
+                SndSendControlChange(1, 0x10, SND_CONTROL_PAN_NEXT, pan);
             }
             sound_update_car_air_and_drift_sounds(view_car, flags, view, level);
             sound_play_car_event_se(view_car, view);
@@ -1431,12 +1432,12 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                 slotA = 0;
                 slotB = 0;
                 if (flags & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE)) {
-                    sound_send_track_command(view, 0xa5100000, 0);
-                    sound_send_track_command(view, 0xa6000000, 0);
+                    sound_send_track_command(view, SND_TRACK_VOLUME, 0);
+                    sound_send_track_command(view, SND_TRACK_PLAY, 0);
                 } else {
-                    sound_send_track_command(view, 0xa5100000, level);
-                    sound_send_track_command(view, 0xa5200000, pan);
-                    sound_send_track_command(view, 0xa6000000, engine_pitch);
+                    sound_send_track_command(view, SND_TRACK_VOLUME, level);
+                    sound_send_track_command(view, SND_TRACK_PAN, pan);
+                    sound_send_track_command(view, SND_TRACK_PLAY, engine_pitch);
                 }
                 for (k = 0; k < numCams; k++) {
                     if (sound_car_slots[k].id != 0xff && !(car_get_flags(sound_car_slots[k].id) & BODY_ENERGY_OUT) &&
@@ -1454,26 +1455,26 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                 }
                 if (slotA == view) {
                     if (((car_get_surface_flags(view_car) / SURFACE_DIRT) & 1) && !(flags & BODY_ENERGY_OUT)) {
-                        sound_send_track_command(4, 0xa5100000, level);
-                        sound_send_track_command(4, 0xa6000000, engine_pitch);
+                        sound_send_track_command(4, SND_TRACK_VOLUME, level);
+                        sound_send_track_command(4, SND_TRACK_PLAY, engine_pitch);
 #if VERSION == VERSION_JPN
                     } else if ((game_total_frame_count & 1) == 0) {
 #else
                     } else if (((game_total_frame_count + 1) & 7) == 0) {
 #endif
-                        sound_send_track_command(4, 0xa6000000, 0);
+                        sound_send_track_command(4, SND_TRACK_PLAY, 0);
                     }
                 }
                 if (slotB == view) {
                     if (((car_get_surface_flags(view_car) / SURFACE_LAVA) & 1) && !(flags & BODY_ENERGY_OUT)) {
-                        sound_send_track_command(5, 0xa5100000, level);
-                        sound_send_track_command(5, 0xa6000000, engine_pitch);
+                        sound_send_track_command(5, SND_TRACK_VOLUME, level);
+                        sound_send_track_command(5, SND_TRACK_PLAY, engine_pitch);
 #if VERSION == VERSION_JPN
                     } else if (game_total_frame_count & 1) {
 #else
                     } else if (((game_total_frame_count + 2) & 7) == 0) {
 #endif
-                        sound_send_track_command(5, 0xa6000000, 0);
+                        sound_send_track_command(5, SND_TRACK_PLAY, 0);
                     }
                 }
                 if (((car_get_surface_flags(view_car) / SURFACE_JUMP_PLATE) & 1) && car_get_speed(view_car) > 850.0f &&
@@ -1485,21 +1486,21 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                 }
                 switch (camera_manager->mode) {
                 case VIEWS_LIVE:
-                    sound_send_track_command(view, 0xa7000000, doppler_coarse);
-                    sound_send_track_command(view, 0xa7100000, doppler_fine);
+                    sound_send_track_command(view, SND_TRACK_COARSE_PITCH, doppler_coarse);
+                    sound_send_track_command(view, SND_TRACK_FINE_PITCH, doppler_fine);
                     break;
                 default:
 #if VERSION == VERSION_JPN
                     if ((game_total_frame_count & 7) == 0) {
-                        sound_send_track_command(view, 0xa7000000, 0);
-                        sound_send_track_command(view, 0xa7100000, 0);
+                        sound_send_track_command(view, SND_TRACK_COARSE_PITCH, 0);
+                        sound_send_track_command(view, SND_TRACK_FINE_PITCH, 0);
                     }
 #else
                     if (((game_total_frame_count + 3) & 7) == 0) {
-                        sound_send_track_command(view, 0xa7000000, 0);
+                        sound_send_track_command(view, SND_TRACK_COARSE_PITCH, 0);
                     }
                     if (((game_total_frame_count + 4) & 7) == 0) {
-                        sound_send_track_command(view, 0xa7100000, 0);
+                        sound_send_track_command(view, SND_TRACK_FINE_PITCH, 0);
                     }
 #endif
                     break;
@@ -1523,20 +1524,20 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                         if (info.course_id == COURSE_LONG_PIPE) {
                             pitch = tone + 0x32;
                         }
-                        SndSendControlChange(1, 0x10, 0xb02d0000, 0x3d);
-                        sound_send_track_command(0, 0xa5400000, pitch);
+                        SndSendControlChange(1, 0x10, SND_CONTROL_AUX_A_NEXT, 0x3d);
+                        sound_send_track_command(0, SND_TRACK_AUX_A, pitch);
                     } else {
 #if VERSION == VERSION_JPN
                         if ((game_total_frame_count & 1) == 0) {
-                            SndSendControlChange(1, 0x10, 0xb02d0000, 0);
-                            sound_send_track_command(0, 0xa5400000, 0);
+                            SndSendControlChange(1, 0x10, SND_CONTROL_AUX_A_NEXT, 0);
+                            sound_send_track_command(0, SND_TRACK_AUX_A, 0);
                         }
 #else
                         if (((game_total_frame_count + 5) & 7) == 0) {
-                            SndSendControlChange(1, 0x10, 0xb02d0000, 0);
+                            SndSendControlChange(1, 0x10, SND_CONTROL_AUX_A_NEXT, 0);
                         }
                         if (((game_total_frame_count + 6) & 7) == 0) {
-                            sound_send_track_command(0, 0xa5400000, 0);
+                            sound_send_track_command(0, SND_TRACK_AUX_A, 0);
                         }
 #endif
                     }
@@ -1581,7 +1582,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
             if (!found) {
                 sound_car_slots[slot].flags |= SOUND_SLOT_NEW_CAR | SOUND_SLOT_GLIDE_PITCH;
                 sound_car_slots[slot].engine_program = game_total_frame_count % 3 + 1;
-                sound_send_track_command(slot, 0xa5000000, sound_car_slots[slot].engine_program);
+                sound_send_track_command(slot, SND_TRACK_PROGRAM, sound_car_slots[slot].engine_program);
             } else {
                 sound_car_slots[slot].flags &= ~SOUND_SLOT_NEW_CAR;
             }
@@ -1609,8 +1610,8 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
 
         sound_calc_car_doppler_pitch(slot, engine_pitch, view, &doppler_coarse, &doppler_fine);
         if (se_volume != 0) {
-            SndSendControlChange(1, 0x10, 0xb0270000, se_volume);
-            SndSendControlChange(1, 0x10, 0xb02a0000, pan);
+            SndSendControlChange(1, 0x10, SND_CONTROL_VOLUME_NEXT, se_volume);
+            SndSendControlChange(1, 0x10, SND_CONTROL_PAN_NEXT, pan);
         }
         sound_play_car_event_se(sound_cars_by_distance[n], slot);
         sound_play_car_engine_start_se(sound_cars_by_distance[n]);
@@ -1620,11 +1621,11 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
             if (((game_total_frame_count + drawn_order) & 3) == 0)
 #endif
             {
-                sound_send_track_command(slot, 0xa5100000, gain);
-                sound_send_track_command(slot, 0xa5200000, pan);
-                sound_send_track_command(slot, 0xa7000000, doppler_coarse);
-                sound_send_track_command(slot, 0xa7100000, doppler_fine);
-                sound_send_track_command(slot, 0xa6000000, engine_pitch);
+                sound_send_track_command(slot, SND_TRACK_VOLUME, gain);
+                sound_send_track_command(slot, SND_TRACK_PAN, pan);
+                sound_send_track_command(slot, SND_TRACK_COARSE_PITCH, doppler_coarse);
+                sound_send_track_command(slot, SND_TRACK_FINE_PITCH, doppler_fine);
+                sound_send_track_command(slot, SND_TRACK_PLAY, engine_pitch);
             }
             if (((car_get_surface_flags(sound_cars_by_distance[n]) >> 26) & 1) && car_get_speed(sound_cars_by_distance[n]) > 850.0f &&
                 !(sound_car_slots[slot].flags & SOUND_SLOT_JUMP_PLATE)) {
@@ -1634,8 +1635,8 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                 sound_car_slots[slot].flags &= ~SOUND_SLOT_JUMP_PLATE;
             }
         } else if (sound_car_slots[slot].id != 0xff) {
-            sound_send_track_command(slot, 0xa6000000, 0);
-            sound_send_track_command(slot, 0xa5100000, 0);
+            sound_send_track_command(slot, SND_TRACK_PLAY, 0);
+            sound_send_track_command(slot, SND_TRACK_VOLUME, 0);
             sound_car_slots[slot].id = 0xff;
         }
         sound_prev_car_flags[slot] = flags;

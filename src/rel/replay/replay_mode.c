@@ -1,3 +1,4 @@
+#include "game/track_id.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/race_mode.h"
@@ -367,7 +368,7 @@ void replay_mode_menu_init(void) {
     scene_models_load(SCENE_MODELS_SEL);
     load_mode_bitmaps(mode_current);
     sound_scene_begin();
-    sound_bgm_play(sound_streams->bgm, 0x2E);
+    sound_bgm_play(sound_streams->bgm, TRACK_SELECTOR_YOBI);
     replay_mode_leave_timer = 0xF;
     bitmap_create_heap(IMAGE_GROUP_ADVAC);
     bitmap_cache_open(IMAGE_GROUP_ADVAC, 0);

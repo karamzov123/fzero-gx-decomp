@@ -1,3 +1,5 @@
+#include "game/track_id.h"
+#include "dol/snd_message.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
@@ -92819,7 +92821,7 @@ void interview_update_state(void) {
     if (interview_end_timer == iv_time(&interview_timeline.ending_frame)) {
         interview_state = IV_STATE_ENDING;
         subtitle_clear();
-        sound_bgm_play(sound_streams->bgm, (u32)19);
+        sound_bgm_play(sound_streams->bgm, TRACK_INTERVIEW_OUT);
         interview_bgm_volume = -75;
         sound_fade_flags &= ~SOUND_FADE_BGM_OUT;
         ADXT_SetOutVol(sound_streams->bgm, -75);
@@ -92831,7 +92833,7 @@ void interview_update_state(void) {
         interview_voice_volume = -999;
         sound_fade_flags &= ~SOUND_FADE_EFFECTS_OUT;
         ADXT_SetOutVol(sound_streams->voice, -999);
-        sound_send_system_command(VERSION_SELECT(3, 1, 3), 0xA0100000, 127);
+        sound_send_system_command(VERSION_SELECT(3, 1, 3), SND_BANK_VOLUME, 127);
         sound_se_play(SE_UNLOCK_NOTICE_1);
     }
     limit = iv_time(&interview_timeline.unlock_notice_frame);
@@ -93194,7 +93196,7 @@ void interview_init_scene(TaskManager *calc_event_manager, TaskManager *disp_eve
     }
     ADXT_AttachAHX(sound_streams->voice, sound_streams->ahx_work, 0x3000);
     sound_fade_flags &= ~(SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT);
-    sound_bgm_play(sound_streams->bgm, (u32)0x12);
+    sound_bgm_play(sound_streams->bgm, TRACK_INTERVIEW);
     ADXT_SetOutVol(sound_streams->bgm, interview_bgm_volume);
     ADXT_SetOutVol(sound_streams->voice, interview_voice_volume);
     memset(&interview_script_work, 0, 0x74);

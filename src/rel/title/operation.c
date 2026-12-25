@@ -1,5 +1,6 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "game/track_id.h"
 #include "game/game_camera.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
@@ -1140,7 +1141,7 @@ void operation_watch_main(void) {
     hud_flags[0] |= HUD_ENERGY;
     hud_draw_energy_meter_for_operation(0);
     if (operation_frame > 3 && operation_guide_music_started == 0) {
-        sound_bgm_play(sound_streams->bgm, 0x34);
+        sound_bgm_play(sound_streams->bgm, TRACK_TUTORIAL);
         operation_guide_music_started = 1;
     }
     {
@@ -2040,7 +2041,7 @@ void license_card_update_pages(void) {
         return;
     }
     if (license_card_frame > 3 && operation_guide_music_started == 0) {
-        sound_bgm_play(sound_streams->bgm, 0x34);
+        sound_bgm_play(sound_streams->bgm, TRACK_TUTORIAL);
         operation_guide_music_started = 1;
     }
     count = license_card_page_count;

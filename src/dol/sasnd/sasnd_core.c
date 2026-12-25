@@ -1,3 +1,4 @@
+#include "dol/snd_message.h"
 #include "sasnd/sasnd_modes.h"
 #include "dolphin/ar.h"
 #include "msl/math_functions.h"
@@ -524,28 +525,28 @@ s32 SndSendSystemCommand(u16 id, u32 command, s16 value) {
     message = (id & 0x1F) + command;
     if (command & 0x00FF0000) {
         switch (command) {
-        case 0xA0010000:
-        case 0xA0040000:
-        case 0xA0090000:
-        case 0xA00A0000:
-        case 0xA0100000:
-        case 0xA0190000:
-        case 0xA01C0000:
+        case SND_MASTER_VOLUME:
+        case SND_BANK_SELECTED_VOLUME:
+        case SND_FADE_IN_SEQUENCE:
+        case SND_FADE_OUT_SEQUENCES:
+        case SND_BANK_VOLUME:
+        case SND_SELECT_LIST:
+        case SND_BANK_NOTE_VOLUME:
             message += (value & 0x7F) << 8;
             break;
-        case 0xA0050000:
-        case 0xA0070000:
-        case 0xA0110000:
+        case SND_BANK_SELECTED_VOLUME_BIAS:
+        case SND_BANK_PITCH:
+        case SND_BANK_VOLUME_BIAS:
             message += ((value + 0x40) & 0x7F) << 8;
             break;
-        case 0xA0280000:
-        case 0xA0290000:
+        case SND_PART_CULL_WHEN_SILENT:
+        case SND_PART_KEEP_WHEN_SILENT:
             message += ((value - 1) & 0xF) << 8;
             break;
-        case 0xA0310000:
+        case SND_MASTER_LEVEL:
             sndState->pendingMasterLevel = value;
             break;
-        case 0xA0340000:
+        case SND_UNFLAGGED_SLOT_LEVEL:
             if (bank & 0x10) {
                 for (i = 0; i < 16; i++) {
                     sndState->pendingUnflaggedSlotLevel[i] = value;
@@ -554,7 +555,7 @@ s32 SndSendSystemCommand(u16 id, u32 command, s16 value) {
                 sndState->pendingUnflaggedSlotLevel[(u16)id] = value;
             }
             break;
-        case 0xA0400000:
+        case SND_FLAGGED_SLOT_LEVEL:
             if (bank & 0x10) {
                 for (i = 0; i < 16; i++) {
                     sndState->pendingFlaggedSlotLevel[i] = value;
@@ -563,8 +564,8 @@ s32 SndSendSystemCommand(u16 id, u32 command, s16 value) {
                 sndState->pendingFlaggedSlotLevel[(u16)id] = value;
             }
             break;
-        case 0xA0020000:
-        case 0xA0030000:
+        case SND_PAUSE_SEQUENCES:
+        case SND_RESUME_SEQUENCES:
             break;
         default:
             return -2;
@@ -602,19 +603,19 @@ s32 SndSendControlChange(u32 bank, u32 part, u32 command, u32 setting) {
     val = val + command;
     if (command != 0) {
         switch (command) {
-        case 0xB0780000:
+        case SND_CONTROL_SOUND_OFF:
             break;
-        case 0xB0270000:
-        case 0xB0070000:
-        case 0xB00D0000:
-        case 0xB00E0000:
-        case 0xB02D0000:
-        case 0xB02E0000:
+        case SND_CONTROL_VOLUME_NEXT:
+        case SND_CONTROL_VOLUME:
+        case SND_CONTROL_AUX_A:
+        case SND_CONTROL_AUX_B:
+        case SND_CONTROL_AUX_A_NEXT:
+        case SND_CONTROL_AUX_B_NEXT:
             val += (setting & 0x7F) << 8;
             break;
-        case 0xA0110000:
-        case 0xB00A0000:
-        case 0xB02A0000:
+        case SND_BANK_VOLUME_BIAS:
+        case SND_CONTROL_PAN:
+        case SND_CONTROL_PAN_NEXT:
             val += ((setting + 0x40) & 0x7F) << 8;
             break;
         default:
@@ -649,9 +650,9 @@ s32 SndGetBankVolume(u32 bankIndex, s32 command) {
         return -0x80;
     }
     switch (command) {
-    case (s32)0xA0040000:
+    case (s32)SND_BANK_SELECTED_VOLUME:
         return sndState->mix[bankIndex].selectedVolume;
-    case (s32)0xA0100000:
+    case (s32)SND_BANK_VOLUME:
         return sndState->mix[bankIndex].defaultVolume;
     default:
         return -0x80;

@@ -1,5 +1,6 @@
 /* Built with -inline auto,deferred, like sasnd_ctrl.c: functions are in reverse source order, and callers inline
  * functions that come after them in .text (SndKillVoices inlines SndKillVoice). */
+#include "dol/snd_message.h"
 #include "sasnd/sasnd_modes.h"
 #include "dol/mix.h"
 #include "msl/stdlib.h"
@@ -278,14 +279,14 @@ void SndExecCommand(u32 message) {
                 case 0:
                     switch (value) {
                     case 1:
-                        SndKillVoices(0xa0000100);
+                        SndKillVoices(SND_STOP_ALL);
                         SndReleaseAllTracks();
                         break;
                     case 2:
-                        SndKillVoices(0xa0000200);
+                        SndKillVoices(SND_STOP_NOTES);
                         break;
                     case 3:
-                        SndKillVoices(0xa0000300);
+                        SndKillVoices(SND_STOP_SOUNDS);
                         break;
                     case 4:
                         SndReleaseAllTracks();
@@ -303,13 +304,13 @@ void SndExecCommand(u32 message) {
                         if (MIXGetSoundMode() != MIX_SOUND_MODE_STEREO) MIXSetSoundMode(MIX_SOUND_MODE_STEREO);
                         break;
                     case 0x11:
-                        SndKillVoices(0xa0001100);
+                        SndKillVoices(SND_STOP_ALL_OF_BANK);
                         break;
                     case 0x12:
-                        SndKillVoices(0xa0001200);
+                        SndKillVoices(SND_STOP_NOTES_OF_BANK);
                         break;
                     case 0x13:
-                        SndKillVoices(0xa0001300);
+                        SndKillVoices(SND_STOP_SOUNDS_OF_BANK);
                         break;
                     case 0x18:
                     case 0x19:
@@ -1583,14 +1584,14 @@ void SndExecSystemCommand(void) {
 void SndExecModeCommand(void) {
     switch ((sndState->command >> 8) & 0x7F) {
     case 1:
-        SndKillVoices(0xa0000100);
+        SndKillVoices(SND_STOP_ALL);
         SndReleaseAllTracks();
         break;
     case 2:
-        SndKillVoices(0xa0000200);
+        SndKillVoices(SND_STOP_NOTES);
         break;
     case 3:
-        SndKillVoices(0xa0000300);
+        SndKillVoices(SND_STOP_SOUNDS);
         break;
     case 4:
         SndReleaseAllTracks();
@@ -1610,13 +1611,13 @@ void SndExecModeCommand(void) {
         if (MIXGetSoundMode() != MIX_SOUND_MODE_STEREO) MIXSetSoundMode(MIX_SOUND_MODE_STEREO);
         break;
     case 0x11:
-        SndKillVoices(0xa0001100);
+        SndKillVoices(SND_STOP_ALL_OF_BANK);
         break;
     case 0x12:
-        SndKillVoices(0xa0001200);
+        SndKillVoices(SND_STOP_NOTES_OF_BANK);
         break;
     case 0x13:
-        SndKillVoices(0xa0001300);
+        SndKillVoices(SND_STOP_SOUNDS_OF_BANK);
         break;
     case 0x18:
     case 0x19:
@@ -1645,36 +1646,36 @@ void SndKillVoices(u32 event) {
     u32 bankIndex = sndState->command & 0x1F;
 
     for (i = 0; i < 64; i++) {
-        if (event == 0xA0000100) {
+        if (event == SND_STOP_ALL) {
             if (!(sndState->voice[i].prio & 0x80)) {
                 SndKillVoice(i);
             }
-        } else if (event == 0xA0000200) {
+        } else if (event == SND_STOP_NOTES) {
             if (sndState->voice[i].type == SND_VOICE_NOTE) {
                 SndKillVoice(i);
             }
-        } else if (event == 0xA0000300) {
+        } else if (event == SND_STOP_SOUNDS) {
             if (sndState->voice[i].type == SND_VOICE_NOTE_OWN_LEVEL && !(sndState->voice[i].prio & 0x80)) {
                 SndKillVoice(i);
             }
-        } else if (event == 0xA0001100) {
+        } else if (event == SND_STOP_ALL_OF_BANK) {
             if ((sndState->voice[i].startCommand & 0xF) == bankIndex && !(sndState->voice[i].prio & 0x80)) {
                 SndKillVoice(i);
             }
-        } else if (event == 0xA0001200) {
+        } else if (event == SND_STOP_NOTES_OF_BANK) {
             if (sndState->voice[i].type == SND_VOICE_NOTE && (sndState->voice[i].startCommand & 0xF) == bankIndex) {
                 SndKillVoice(i);
             }
-        } else if (event == 0xA0001300) {
+        } else if (event == SND_STOP_SOUNDS_OF_BANK) {
             if (sndState->voice[i].type == SND_VOICE_NOTE_OWN_LEVEL && (sndState->voice[i].startCommand & 0xF) == bankIndex &&
                 !(sndState->voice[i].prio & 0x80)) {
                 SndKillVoice(i);
             }
         }
     }
-    if (event == 0xA0000100) {
+    if (event == SND_STOP_ALL) {
         SndUpdateAllSlots(1);
-    } else if (event == 0xA0001100) {
+    } else if (event == SND_STOP_ALL_OF_BANK) {
         SndUpdateBankSlots(17, bankIndex);
     }
     if (!(sndState->command & 0x40)) {

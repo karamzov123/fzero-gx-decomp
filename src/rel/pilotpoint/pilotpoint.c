@@ -1,3 +1,4 @@
+#include "game/track_id.h"
 #include "game/machine_kinds.h"
 #include "game/race_mode.h"
 #include "game/sound_id.h"
@@ -487,7 +488,7 @@ void _prolog(void) {
     debug_text_clear();
     sound_scene_begin();
 
-    sound_bgm_play(sound_streams->bgm, 0x1F);
+    sound_bgm_play(sound_streams->bgm, TRACK_POINT);
     pilotpoint_get_player_index();
     game_get_race_state(&race);
 }
@@ -2968,7 +2969,7 @@ void pilotpoint_garage_init(void) {
     event_set_manager(pilotpoint_disp_event_manager);
     pilotpoint_garage_disp_event = event_set("pilotpoint_garage_disp", pilotpoint_garage_disp, 0, 8);
     pilotpoint_next_submode = -1;
-    sound_bgm_play(sound_streams->bgm, 15);
+    sound_bgm_play(sound_streams->bgm, TRACK_GARAGE);
     pilotpoint_garage_intro_shown = 1;
     pilotpoint_garage_intro_timer = 0;
     sound_se_play(SE_CALL_TARGET_MISSED);
@@ -3205,7 +3206,7 @@ void pilotpoint_machine_get_init(void) {
     pilotpoint_rewards[(s16)n + 1].id = 0xFF;
     pilotpoint_rewards[(s16)n + 1].image = 0xFFFF;
 
-    sound_bgm_play(sound_streams->bgm, 29);
+    sound_bgm_play(sound_streams->bgm, TRACK_OPENFLAG);
 
     if (main_language == LANGUAGE_JAPANESE) {
         scene_models_load(SCENE_MODELS_OPERATION);
@@ -4252,7 +4253,7 @@ void pilotpoint_gameover_main(void) {
         SprToBuf(&pkt);
     }
     if (game_mode_frame_count == 66.0) {
-        sound_bgm_play(sound_streams->bgm, 39);
+        sound_bgm_play(sound_streams->bgm, TRACK_RETIRE);
     }
     font_reset();
     font_enable_shadow();

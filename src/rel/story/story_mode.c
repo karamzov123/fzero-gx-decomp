@@ -1,3 +1,4 @@
+#include "game/track_id.h"
 #include "game/load_command.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
@@ -4585,7 +4586,7 @@ void story_mode_sel_scn_init(void) {
     story_mode_next_select_step = -1;
     story_mode_wait_timer = 0;
     fade_begin(SCREEN_FADE_IN, 0x1E, story_mode_draw_event_manager);
-    sound_bgm_play(sound_streams->bgm, 0x2E);
+    sound_bgm_play(sound_streams->bgm, TRACK_SELECTOR_YOBI);
 }
 /* fzgx:end story_mode_sel_scn_init */
 
@@ -4841,7 +4842,7 @@ void story_mode_mission_init(void) {
     av_file_change_dir("../");
     load_queue_file(sels_get_rob_arc_path(load_entry.car, load_entry.lod_mask), LOAD_CMD_FILE);
     sound_scene_begin();
-    sound_bgm_play(sound_streams->bgm, 0x2E);
+    sound_bgm_play(sound_streams->bgm, TRACK_SELECTOR_YOBI);
     sels_music_0_on = 0;
     sels_music_1_on = 0;
 }

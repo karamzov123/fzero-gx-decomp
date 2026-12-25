@@ -1,3 +1,4 @@
+#include "game/track_id.h"
 #include "game/language.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
@@ -1115,22 +1116,22 @@ void movie_mpeg_play_main(void *context) {
             GXInvalidateTexAll();
             break;
         case MOVIE_CMD_BGM_END:
-            sBgmId = 49;
+            sBgmId = TRACK_STORYEND;
             sBgmSync = 1;
             sBgmMode = MOVIE_BGM_RESUME;
-            sound_bgm_play(sound_streams->bgm, 49);
+            sound_bgm_play(sound_streams->bgm, TRACK_STORYEND);
             ADXT_Pause(sound_streams->bgm, 1);
             sBgmWait = 0;
             break;
         case MOVIE_CMD_BGM_IN_MOVIE:
-            sBgmId = 40;
+            sBgmId = TRACK_ROLL;
             sBgmSync = 1;
             sBgmMode = MOVIE_BGM_IN_AT_END;
             sBgmWait = command->param;
             sBgmFade = command->frames;
             break;
         case MOVIE_CMD_BGM_IN:
-            sBgmId = 40;
+            sBgmId = TRACK_ROLL;
             sBgmSync = 0;
             sBgmMode = MOVIE_BGM_IN;
             sBgmWait = command->param;

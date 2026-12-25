@@ -1,3 +1,5 @@
+#include "game/track_id.h"
+#include "dol/snd_message.h"
 #include "game/car_id.h"
 #include "rel/main_rel/game_api.h"
 #include "game/cup.h"
@@ -1579,9 +1581,9 @@ s32 game_update_finish_wait(void)
 
     if ((sound_race_bgm_pending) != 0 && game_view_end_timer_from_goal != 0) {
         if (game_race_mode == RACE_MODE_STORY) {
-            sound_bgm_play(sound_streams->bgm, 0x18);
+            sound_bgm_play(sound_streams->bgm, TRACK_MISSIONCLEAR);
         } else {
-            sound_bgm_play(sound_streams->bgm, 0x10);
+            sound_bgm_play(sound_streams->bgm, TRACK_GOAL);
         }
         ADXT_Stop(sound_streams->voice);
         sound_race_bgm_pending = 0;
@@ -2820,7 +2822,7 @@ void setting_gap(void *context)
             game_race_state.machine_stock--;
         }
         event_finish_current();
-        sound_bgm_play(sound_streams->bgm, 0x2D);
+        sound_bgm_play(sound_streams->bgm, TRACK_SELECTOR);
 #if VERSION != VERSION_JPN
         game_restart_pending = 0;
     } else {
@@ -4273,20 +4275,20 @@ void sound_init(void *context) {
             obj->voice = ADXT_Create(2, obj->voice_work, sizeof(obj->voice_work));
         }
     }
-    sound_send_system_command(0x10, 0xA0100000, 0x7F);
-    sound_send_system_command(0x10, 0xA0110000, 0);
-    SndSendControlChange(1, 0xF, 0xB0270000, 0x7F);
+    sound_send_system_command(0x10, SND_BANK_VOLUME, 0x7F);
+    sound_send_system_command(0x10, SND_BANK_VOLUME_BIAS, 0);
+    SndSendControlChange(1, 0xF, SND_CONTROL_VOLUME_NEXT, 0x7F);
     for (i = 0; i < 4; i++) {
         sound_slot_pick(i);
-        sound_send_track_command(i, 0xA5000000, sound_car_slots[i].engine_program);
+        sound_send_track_command(i, SND_TRACK_PROGRAM, sound_car_slots[i].engine_program);
     }
-    sound_send_track_command(4, 0xA5000000, 10);
-    sound_send_track_command(5, 0xA5000000, 9);
-    sound_send_track_command(7, 0xA5000000, 6);
-    sound_send_track_command(6, 0xA5000000, 7);
+    sound_send_track_command(4, SND_TRACK_PROGRAM, 10);
+    sound_send_track_command(5, SND_TRACK_PROGRAM, 9);
+    sound_send_track_command(7, SND_TRACK_PROGRAM, 6);
+    sound_send_track_command(6, SND_TRACK_PROGRAM, 7);
     for (i = 0; i < 16; i++) {
-        sound_send_track_command(i, 0xA6000000, 0);
-        sound_send_track_command(i, 0xA5100000, 0);
+        sound_send_track_command(i, SND_TRACK_PLAY, 0);
+        sound_send_track_command(i, SND_TRACK_VOLUME, 0);
     }
     event_set_current_func(game_update_sound);
 }
@@ -5430,7 +5432,7 @@ void game_course_intro_init(void) {
     bitmap_cache_open_in_heap(IMAGE_GROUP_ADVAC, 0, 1);
     event_set_level_skip_mask(-0x89);
     game_preload_customize_files();
-    sound_bgm_play(sound_streams->bgm, 0x2D);
+    sound_bgm_play(sound_streams->bgm, TRACK_SELECTOR);
     sound_stop_race_sounds();
     sels_music_0_on = 0;
     sels_music_1_on = 0;
@@ -5772,9 +5774,9 @@ default: {
     }
     if (mode_current == MD_STORY || (long_wait & 0xFF) != 0) {
     game_submode_timer = 350;
-    sound_bgm_play(sound_streams->bgm, 7);
+    sound_bgm_play(sound_streams->bgm, TRACK_COURSE_VIEW_AC);
     } else {
-    sound_bgm_play(sound_streams->bgm, 6);
+    sound_bgm_play(sound_streams->bgm, TRACK_COURSE_VIEW);
     }
     game_race_state.race_frames = 0;
     streams = sound_streams;
@@ -6207,7 +6209,7 @@ void game_race_main(void)
             ADXT_Stop(sound_streams->voice);
             sound_fail_bgm_pending = 0;
         } else if (sound_fail_bgm_pending != 0) {
-            sound_bgm_play(sound_streams->bgm, 0x27);
+            sound_bgm_play(sound_streams->bgm, TRACK_RETIRE);
             ADXT_Stop(sound_streams->voice);
             sound_fail_bgm_pending = 0;
             sound_pending_flags |= SOUND_PENDING_RETIRE;
@@ -6682,7 +6684,7 @@ void game_over_init(void) {
     event_set_manager(game_main_event_manager);
     event_set_level_skip_mask(TASK_LEVEL(0) | TASK_LEVEL(1) | TASK_LEVEL(6) | TASK_LEVEL(7) | TASK_LEVEL(9));
 
-    sound_bgm_play(sound_streams->bgm, 0x1e);
+    sound_bgm_play(sound_streams->bgm, TRACK_OVER);
 }
 /* fzgx:end game_over_init */
 

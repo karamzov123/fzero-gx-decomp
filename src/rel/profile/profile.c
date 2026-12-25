@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
+#include "game/track_id.h"
 #include "game/load_command.h"
 #include "game/sound_id.h"
 #include "game/sprite_flags.h"
@@ -4154,7 +4155,7 @@ void profile_menu_init(void) {
     profile_state.anim_timer = 0;
     profile_state.anim_duration = 15;
     profile_state.color = 0;
-    sound_bgm_play(sound_streams->bgm, 32);
+    sound_bgm_play(sound_streams->bgm, TRACK_PROFILE);
 }
 
 void profile_menu_main(void) {

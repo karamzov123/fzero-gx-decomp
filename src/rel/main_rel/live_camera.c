@@ -1,3 +1,4 @@
+#include "game/track_id.h"
 #include "game/shop_music.h"
 #include "game/load_command.h"
 #include "game/sound_id.h"
@@ -1056,19 +1057,19 @@ void live_camera_update_bgm_select(void) {
             } else {
                 switch (live_camera_bgm_playing - 41) {
                 case 0:
-                    sound_bgm_play(sound_streams->bgm, 38);
+                    sound_bgm_play(sound_streams->bgm, TRACK_REPLAY);
                     sound_play_bgm_sequence(live_camera_bgm_playing & 0xFF);
                     break;
                 case 1:
-                    sound_bgm_play(sound_streams->bgm, 44);
+                    sound_bgm_play(sound_streams->bgm, TRACK_SECRET_MC);
                     sound_play_bgm_sequence((live_camera_bgm_playing + 1) & 0xFF);
                     break;
                 case 2:
-                    sound_bgm_play(sound_streams->bgm, 43);
+                    sound_bgm_play(sound_streams->bgm, TRACK_SECRET_BB);
                     sound_play_bgm_sequence((live_camera_bgm_playing + 1) & 0xFF);
                     break;
                 default:
-                    sound_bgm_play(sound_streams->bgm, 38);
+                    sound_bgm_play(sound_streams->bgm, TRACK_REPLAY);
                     sound_play_bgm_sequence(live_camera_bgm_playing & 0xFF);
                 }
             }
@@ -1117,16 +1118,16 @@ void live_camera_update_bgm_select(void) {
             } else {
                 switch (next - 41) {
                 case 0:
-                    sound_bgm_play(sound_streams->bgm, 38);
+                    sound_bgm_play(sound_streams->bgm, TRACK_REPLAY);
                     break;
                 case 1:
-                    sound_bgm_play(sound_streams->bgm, 44);
+                    sound_bgm_play(sound_streams->bgm, TRACK_SECRET_MC);
                     break;
                 case 2:
-                    sound_bgm_play(sound_streams->bgm, 43);
+                    sound_bgm_play(sound_streams->bgm, TRACK_SECRET_BB);
                     break;
                 default:
-                    sound_bgm_play(sound_streams->bgm, 38);
+                    sound_bgm_play(sound_streams->bgm, TRACK_REPLAY);
                 }
             }
         }
@@ -1326,7 +1327,7 @@ void live_camera_init(LiveCamera *camera, s32 car_index, u32 use_table, f32 asp)
     if ((live_camera_bgm_playing) != 42) {
     live_camera_bgm_playing = 42;
     }
-    sound_bgm_play(sound_streams->bgm, 1);
+    sound_bgm_play(sound_streams->bgm, TRACK_ADV_GC);
     sound_play_bgm_sequence(live_camera_bgm_playing & 0xFF);
     } else {
     if (replay_is_playing() != 0 && (s32)use_table == 0) {

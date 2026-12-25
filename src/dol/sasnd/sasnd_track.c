@@ -1,5 +1,6 @@
 /* Built with -inline auto,deferred like the other sasnd files: retail inlines the four Get
  * helpers at some sites and calls them at others. */
+#include "dol/snd_message.h"
 #include "sasnd/sasnd_modes.h"
 #include "dol/sasnd.h"
 #include "msl/float_limits.h"
@@ -211,27 +212,27 @@ s32 SndSendTrackCommand(s32 track, s32 command, s32 setting) {
     s32 r;
 
     switch (command) {
-    case 0xA5000000:
+    case SND_TRACK_PROGRAM:
         r = SndSendCommand((u32)((trackBits - 0x5A900000) + (setting & 0x7F00)));
         if (r != 0)
             return r;
         p = (trackBits - 0x5B000000) + ((setting & 0x7F) << 8);
         break;
-    case 0xA5100000:
+    case SND_TRACK_VOLUME:
         p += (setting & 0x7F) << 8;
         break;
-    case 0xA5200000:
-    case 0xA5300000:
-    case 0xA5400000:
-    case 0xA5500000:
-    case 0xA7000000:
-    case 0xA7100000:
+    case SND_TRACK_PAN:
+    case SND_TRACK_SURROUND_PAN:
+    case SND_TRACK_AUX_A:
+    case SND_TRACK_AUX_B:
+    case SND_TRACK_COARSE_PITCH:
+    case SND_TRACK_FINE_PITCH:
         p += ((setting + 0x40) & 0x7F) << 8;
         break;
-    case 0xA6000000:
+    case SND_TRACK_PLAY:
         p += ((setting & 0x7F) << 8) + ((setting << 13) & 0x100000);
         break;
-    case 0xA7200000: {
+    case SND_TRACK_LEVEL: {
         sndState->trackLevelPending[track & 0xF] = setting;
         break;
     }
@@ -252,46 +253,46 @@ void SndExecTrackCommand(void) {
     u32 value = (sndState->command >> 8) & 0x7F;
 
     switch (sndState->command & 0xFF700000) {
-    case 0xA5000000:
+    case SND_TRACK_PROGRAM:
         SndLoadTrackRecord(track, value);
         break;
-    case 0xA5100000:
+    case SND_TRACK_VOLUME:
         sndTracks[track].volume = value;
         refresh(track);
         break;
-    case 0xA5200000:
+    case SND_TRACK_PAN:
         sndTracks[track].pan = value;
         refresh(track);
         break;
-    case 0xA5300000:
+    case SND_TRACK_SURROUND_PAN:
         sndTracks[track].surroundPan = value;
         refresh(track);
         break;
-    case 0xA5400000:
+    case SND_TRACK_AUX_A:
         sndTracks[track].auxA = value;
         refresh(track);
         break;
-    case 0xA5500000:
+    case SND_TRACK_AUX_B:
         sndTracks[track].auxB = value;
         refresh(track);
         break;
-    case 0xA5700000:
+    case SND_TRACK_BANK:
         sndTracks[track].bankId = value;
         break;
-    case 0xA7000000:
+    case SND_TRACK_COARSE_PITCH:
         sndTracks[track].coarse = value;
         refresh(track);
         break;
-    case 0xA7100000:
+    case SND_TRACK_FINE_PITCH:
         sndTracks[track].fine = value;
         refresh(track);
         break;
     case 0xA6100000:
         value += 0x80;
-    case 0xA6000000:
+    case SND_TRACK_PLAY:
         PlayTrack(track, value);
         break;
-    case 0xA7200000:
+    case SND_TRACK_LEVEL:
         sndState->trackLevel[track] = sndState->trackLevelPending[track];
         refresh(track);
         break;
