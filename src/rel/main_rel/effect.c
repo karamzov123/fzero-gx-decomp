@@ -2673,9 +2673,9 @@ void effect_update_car_thunder02(EffectObject *effect) {
             mtx_set_translate(LC_MTXA, x, y, z);
             f=1.2f;
             switch(effect->per_type_int) {
-            case 0: {Vec3 v={1.1f,0.0f,0.9f}; ((f32 *)&v)[1]=-f; rel=v; break;}
-            case 1: {Vec3 v={-1.1f,0.0f,0.9f}; ((f32 *)&v)[1]=-f; rel=v; break;}
-            case 2: {Vec3 v={0.0f,0.0f,-0.7f}; ((f32 *)&v)[1]=-f; rel=v; break;}
+            case 0: {Vec3 v={1.1f,0.0f,0.9f}; v.y=-f; rel=v; break;}
+            case 1: {Vec3 v={-1.1f,0.0f,0.9f}; v.y=-f; rel=v; break;}
+            case 2: {Vec3 v={0.0f,0.0f,-0.7f}; v.y=-f; rel=v; break;}
             }
             mathutil_mtxA_rotate_y(obj->rot.y); mathutil_mtxA_rotate_x(obj->rot.x); mathutil_mtxA_rotate_z(obj->rot.z);
             mathutil_mtxA_tf_point(&rel,&effect->end);
@@ -2685,14 +2685,14 @@ void effect_update_car_thunder02(EffectObject *effect) {
     if(!active) {for(count=0;count<2;count++) (&effect->rot_vel.x)[count]*=0.98f;}
     mathutil_mtxA_set_3x3(matrix.m);
     { f32 pz,py,px;
-        px=((f32 *)&pos)[0]; py=((f32 *)&pos)[1];pz=((f32 *)&pos)[2];
+        px=pos.x; py=pos.y;pz=pos.z;
         mtx_set_translate(LC_MTXA, px, py, pz);
     }
     f=0.01f;
     effect->rot.x+=effect->rot_vel.x;effect->rot.y+=effect->rot_vel.y;
     effect->scale=effect->scale+(f*(effect->scale_target-effect->scale));
     mathutil_mtxA_rotate_y(effect->rot.y); mathutil_mtxA_rotate_x(effect->rot.x);
-    {Vec3 v={0.0f,0.0f,0.0f};((f32 *)&v)[2]=-effect->scale;offset=v;}
+    {Vec3 v={0.0f,0.0f,0.0f};v.z=-effect->scale;offset=v;}
     mathutil_mtxA_tf_point(&offset,&effect->pos);
     if(!active) {effect->per_type_vec_a.x+=effect->per_type_vec_b.x;effect->per_type_vec_a.y+=effect->per_type_vec_b.y;effect->per_type_vec_a.z+=effect->per_type_vec_b.z;}
     effect->intensity=0.5f*(effect->timer<0.0f ? 0.0f : effect->timer>15.0f ? 15.0f : effect->timer);

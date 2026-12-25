@@ -4019,7 +4019,9 @@ void car_get_road_up(int index, u32 *out) {
 
 /* fzgx:begin car_get_destroy_count */
 u8 car_get_destroy_count(u32 index) {
-    return ((u8 *)car_bodies)[index * sizeof(CarBody) + (uintptr_t)&((CarBody *)0)->destroy_count];
+    CarBody *body = &car_bodies[index];
+
+    return body->destroy_count;
 }
 /* fzgx:end car_get_destroy_count */
 

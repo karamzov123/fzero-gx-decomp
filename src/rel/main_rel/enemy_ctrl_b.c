@@ -2923,8 +2923,8 @@ void hud_draw_course_view_lap_count(u32 unused, s16 lap_count, f32 alpha) {
 #endif
     packet = sprite_default_packet;
     packet.image = 0xBB01;
-    ((f32 *)&packet)[0xB] = alpha;
-    ((u32 *)&packet)[0xC] = 10;
+    packet.alpha = alpha;
+    packet.flags = 10;
     packet.x = (529 - (s16)image_offset_x);
     packet.y = (((360) + offset_y));
     packet.z = 3.0f;

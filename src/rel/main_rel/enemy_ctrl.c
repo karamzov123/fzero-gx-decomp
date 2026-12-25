@@ -537,10 +537,10 @@ void enemy_ctrl_setup_cars(CarBody *racer) {
     for (i = 0; i < count; i++) {
         if (racer->flags & 0x04000000) {
             sub = racer->cpu_driver;
-            if ((((const u32 *)enemy_ctrl_params)[sub->param * 3 + 2] >> 30) & 1) {
-                sub->lane = *((const u8 *)enemy_ctrl_params + sub->param * sizeof(CpuParams));
+            if (FLAG_BIT(enemy_ctrl_params[sub->param].flags, 30)) {
+                sub->lane = enemy_ctrl_params[sub->param].lane;
             } else {
-                sub->lane = (offset + *((const u8 *)enemy_ctrl_params + sub->param * sizeof(CpuParams))) & 3;
+                sub->lane = (offset + enemy_ctrl_params[sub->param].lane) & 3;
             }
         }
         racer++;
