@@ -1,0 +1,25 @@
+# The style of the hand-written files. Line breaks are the author's (ColumnLimit 0).
+BasedOnStyle: LLVM
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 0
+IndentCaseLabels: false
+PointerAlignment: Right
+SortIncludes: Never
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AllowShortLoopsOnASingleLine: true
+AllowShortBlocksOnASingleLine: Always
+AllowShortCaseLabelsOnASingleLine: true
+AlignAfterOpenBracket: DontAlign
+ContinuationIndentWidth: 4
+AlignEscapedNewlines: DontAlign
+AlignOperands: DontAlign
+AlignTrailingComments:
+  Kind: Leave
+SpaceAfterCStyleCast: false
+Cpp11BracedListStyle: true
+ReflowComments: false
+MaxEmptyLinesToKeep: 1
+KeepEmptyLinesAtTheStartOfBlocks: false

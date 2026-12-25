@@ -448,7 +448,7 @@ void *screen_effect_draw(ScreenEffect *effect) {
         goto fade; /* the three speeds share one tail, as in retail */
     case 2:
         step = 2;
-        goto fade;
+        goto fade; /* same shared tail */
     case 1:
         step = 1;
     fade:
