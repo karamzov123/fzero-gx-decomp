@@ -3774,7 +3774,7 @@ void _prolog(void) {
     profile_state.rob_color_mask = 0xF0000000;
     profile_state.load_call_index = -1;
     profile_state.rob_preload_callback = profile_rob_preload_done_callback;
-    profile_state.rob_preload_callback_arg = 0;
+    profile_state.rob_preload_callback_arg = NULL;
     profile_state.pilot.load_index = -1;
     profile_state.partners[0].load_index = -1;
     profile_state.partners[1].load_index = -1;
@@ -4375,13 +4375,13 @@ static inline void profile_preload_robs(s16 index) {
         load_cancel(profile_state.load_call_index);
     }
     profile_state.rob_load_state = 0;
-    profile_state.pilot.load_index = load_queue_file(profile_state.pilot.arc_path = sels_get_rob_arc_path(sels_get_car_chara_id(index), profile_state.rob_lod_mask_signed), 1);
+    profile_state.pilot.load_index = load_queue_file(profile_state.pilot.arc_path = sels_get_rob_arc_path(sels_get_car_chara_id(index), (s32)profile_state.rob_lod_mask), 1);
     for (j = 0; j < count; j++) {
-        profile_state.partners[j].arc_path = sels_get_rob_arc_path(sels_get_partner_chara_id(index, j), profile_state.rob_lod_mask_signed);
+        profile_state.partners[j].arc_path = sels_get_rob_arc_path(sels_get_partner_chara_id(index, j), (s32)profile_state.rob_lod_mask);
         profile_state.partners[j].load_index = load_queue_file(profile_state.partners[j].arc_path, 1);
     }
     profile_state.rob_load_state = 1;
-    profile_state.load_call_index = load_queue_call((void *)profile_state.rob_preload_callback_address, (void *)profile_state.rob_preload_callback_arg);
+    profile_state.load_call_index = load_queue_call(profile_state.rob_preload_callback, profile_state.rob_preload_callback_arg);
 }
 
 void profile_driver_init(void) {
@@ -4426,8 +4426,8 @@ void profile_driver_init(void) {
     profile_disp_event_id = event_set("DriverProfileDisp", DriverProfileDisp, NULL, 8);
     profile_next_submode = -1;
     profileLoadMachine(profile_state.car);
-    av_load_init_archive_textures(profile_machines[profile_state.car].lods[profile_state.rob_lod_mask_signed].info, profile_machines[profile_state.car].tex[profile_state.color]);
-    car_init_common_textures(profile_machines[profile_state.car].lods[profile_state.rob_lod_mask_signed].info);
+    av_load_init_archive_textures(profile_machines[profile_state.car].lods[(s32)profile_state.rob_lod_mask].info, profile_machines[profile_state.car].tex[profile_state.color]);
+    car_init_common_textures(profile_machines[profile_state.car].lods[(s32)profile_state.rob_lod_mask].info);
     bitmap_load(profile_car_bitmap_ids[profile_state.car]);
     profileSetPilotView();
     profile_state.anim_flags = 0;
@@ -4670,15 +4670,15 @@ void profile_machine_init(void) {
     profile_next_submode = -1;
     profileSetMachineView();
     profileLoadMachine(profile_state.car);
-    av_load_init_archive_textures(profile_machines[profile_state.car].lods[profile_state.rob_lod_mask_signed].info, profile_machines[profile_state.car].tex[profile_state.color]);
-    car_init_common_textures(profile_machines[profile_state.car].lods[profile_state.rob_lod_mask_signed].info);
+    av_load_init_archive_textures(profile_machines[profile_state.car].lods[(s32)profile_state.rob_lod_mask].info, profile_machines[profile_state.car].tex[profile_state.color]);
+    car_init_common_textures(profile_machines[profile_state.car].lods[(s32)profile_state.rob_lod_mask].info);
     bitmap_load(profile_car_bitmap_ids[profile_state.car]);
     profile_state.anim_flags = 0;
     profile_state.anim_flags |= 0x80000000;
     profile_state.anim_flags |= 0x10000000;
-    profile_state.anim_step_unsigned = 1;
-    profile_state.anim_timer_unsigned = 0;
-    profile_state.anim_duration_unsigned = 15;
+    profile_state.anim_step = 1;
+    profile_state.anim_timer = 0;
+    profile_state.anim_duration = 15;
     profile_state.panels_hidden = 0;
 }
 

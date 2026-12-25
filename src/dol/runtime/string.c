@@ -44,7 +44,7 @@ char *strcpy(char *dst, const char *src) {
     fromb = (unsigned char *)src;
     destb = (unsigned char *)dst;
 
-    if ((align = ((int)fromb & 3)) != ((int)destb & 3)) {
+    if ((align = ((uintptr_t)fromb & 3)) != ((uintptr_t)destb & 3)) {
         goto bytecopy; /* MSL: unaligned operands take the byte loop */
     }
 
@@ -178,7 +178,7 @@ int strcmp(const char *lhs_str, const char *rhs_str) {
         return left_value - right_value;
     }
 
-    if ((align = ((int)left & 3)) != ((int)right & 3)) {
+    if ((align = ((uintptr_t)left & 3)) != ((uintptr_t)right & 3)) {
         goto bytecopy; /* MSL: unaligned operands take the byte loop */
     }
 

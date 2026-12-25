@@ -27,33 +27,33 @@ struct ProfileState {
     union {
         u32 motion_word;
         struct {
-            union { s16 motion; u16 motion_unsigned; };
+            s16 motion;
             u16 unused_halfword;
         };
     };
     u32 flags;
     s16 port;
-    union { s16 language; u16 language_unsigned; };
+    s16 language;
     s16 car;
-    union { s16 bio_scroll_line; u16 bio_scroll_line_unsigned; };
+    s16 bio_scroll_line;
     Vec3 eye, target;
     s16 rot_x;
     s16 rot_y;
     s32 panels_hidden;
-    union { s16 color; u16 color_unsigned; };
+    s16 color;
     u8 pad_32[2];
     Vec3 pilot_eye, pilot_target;
     u32 anim_flags;
-    union { s16 anim_step; u16 anim_step_unsigned; };
-    union { s16 anim_timer; u16 anim_timer_unsigned; };
-    union { s16 anim_duration; u16 anim_duration_unsigned; };
+    s16 anim_step;
+    s16 anim_timer;
+    s16 anim_duration;
     u8 pad_56[2];
-    union { s16 rob_load_state; u16 rob_load_state_unsigned; };
+    s16 rob_load_state;
     s16 load_call_index;
-    union { u32 rob_lod_mask; s32 rob_lod_mask_signed; };
+    u32 rob_lod_mask;
     u32 rob_color_mask;
-    union { void *(*rob_preload_callback)(void); uintptr_t rob_preload_callback_address; };
-    u32 rob_preload_callback_arg;
+    void *(*rob_preload_callback)(void);
+    void *rob_preload_callback_arg;
     struct ProfileSub pilot;       /* the selected pilot */
     struct ProfileSub partners[3]; /* the other members of a group pilot */
 };

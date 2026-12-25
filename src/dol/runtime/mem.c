@@ -10,10 +10,10 @@
 void *memmove(void *dst, const void *src, size_t n) {
     const char *csrc;
     char *cdst;
-    int reverse = (unsigned int)src < (unsigned int)dst;
+    int reverse = (uintptr_t)src < (uintptr_t)dst;
 
     if (n >= 32) {
-        if (((unsigned int)dst ^ (unsigned int)src) & 3) {
+        if (((uintptr_t)dst ^ (uintptr_t)src) & 3) {
             if (!reverse) {
                 __copy_longs_unaligned(dst, src, n);
             } else {
