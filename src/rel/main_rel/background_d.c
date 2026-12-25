@@ -19,6 +19,16 @@
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
 
+/* Vertex format and matrix of a quad in camera coordinates. */
+static inline void bg_begin_quad(void) {
+    gxutil_draw_noop();
+    gxutil_set_vtx_desc_direct(0x2200);
+    mathutil_mtxA_push();
+    mathutil_mtxA_from_identity();
+    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
+    mathutil_mtxA_pop();
+}
+
 void bg_draw_sprite_list(s32 count, BgSprite *list) {
     BgSprite *sprites;
     s32 remaining;
@@ -47,12 +57,7 @@ void bg_draw_sprite_list(s32 count, BgSprite *list) {
         return;
     }
 
-    gxutil_draw_noop();
-    gxutil_set_vtx_desc_direct(0x2200);
-    mathutil_mtxA_push();
-    mathutil_mtxA_from_identity();
-    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
-    mathutil_mtxA_pop();
+    bg_begin_quad();
 
     sprites = list;
     remaining = count;
@@ -125,25 +130,8 @@ void bg_draw_sprite_list(s32 count, BgSprite *list) {
     }
 }
 
-void bg_draw_sprite(BgSprite *sprite) {
-    Vec3 v[4];
-    GXColor col;
-    f32 neg;
-    f32 size;
-
-    if (test_sphere_in_frustum(sprite, sprite->size) == 0) {
-        sprite->flags |= 1;
-        return;
-    }
-    sprite->flags &= ~1;
-    gxutil_draw_noop();
-    gxutil_set_vtx_desc_direct(0x2200);
-    mathutil_mtxA_push();
-    mathutil_mtxA_from_identity();
-    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
-    mathutil_mtxA_pop();
-    col = sprite->color;
-    gx_cache_set_tev_kcolor(0, col);
+/* Eight empty vertices in front of the quad (retail does this before every sprite). */
+static inline void bg_draw_empty_triangles(void) {
     GXBegin(0x90, 0, 8);
     GXPosition3f32(0.0f, 0.0f, 0.0f);
     GXTexCoord2f32(0.0f, 0.0f);
@@ -161,6 +149,23 @@ void bg_draw_sprite(BgSprite *sprite) {
     GXTexCoord2f32(0.0f, 0.0f);
     GXPosition3f32(0.0f, 0.0f, 0.0f);
     GXTexCoord2f32(0.0f, 0.0f);
+}
+
+void bg_draw_sprite(BgSprite *sprite) {
+    Vec3 v[4];
+    GXColor col;
+    f32 neg;
+    f32 size;
+
+    if (test_sphere_in_frustum(sprite, sprite->size) == 0) {
+        sprite->flags |= 1;
+        return;
+    }
+    sprite->flags &= ~1;
+    bg_begin_quad();
+    col = sprite->color;
+    gx_cache_set_tev_kcolor(0, col);
+    bg_draw_empty_triangles();
     GXBegin(0x80, 0, 4);
     size = sprite->size;
     neg = -size;
@@ -205,31 +210,10 @@ void bg_draw_quad(BackgroundQuad *quad) {
         return;
     }
     quad->flags &= ~1;
-    gxutil_draw_noop();
-    gxutil_set_vtx_desc_direct(0x2200);
-    mathutil_mtxA_push();
-    mathutil_mtxA_from_identity();
-    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
-    mathutil_mtxA_pop();
+    bg_begin_quad();
     color = quad->color;
     gx_cache_set_tev_kcolor(0, color);
-    GXBegin(0x90, 0, 8);
-    GXPosition3f32(0.0f, 0.0f, 0.0f);
-    GXTexCoord2f32(0.0f, 0.0f);
-    GXPosition3f32(0.0f, 0.0f, 0.0f);
-    GXTexCoord2f32(0.0f, 0.0f);
-    GXPosition3f32(0.0f, 0.0f, 0.0f);
-    GXTexCoord2f32(0.0f, 0.0f);
-    GXPosition3f32(0.0f, 0.0f, 0.0f);
-    GXTexCoord2f32(0.0f, 0.0f);
-    GXPosition3f32(0.0f, 0.0f, 0.0f);
-    GXTexCoord2f32(0.0f, 0.0f);
-    GXPosition3f32(0.0f, 0.0f, 0.0f);
-    GXTexCoord2f32(0.0f, 0.0f);
-    GXPosition3f32(0.0f, 0.0f, 0.0f);
-    GXTexCoord2f32(0.0f, 0.0f);
-    GXPosition3f32(0.0f, 0.0f, 0.0f);
-    GXTexCoord2f32(0.0f, 0.0f);
+    bg_draw_empty_triangles();
     GXBegin(0x80, 0, 4);
     size = quad->half_size;
     neg = -size;
@@ -272,23 +256,7 @@ void bg_draw_quad_nostate(BackgroundQuad *quad) {
         quad->flags &= ~1;
         color = quad->color;
         gx_cache_set_tev_kcolor(0, color);
-        GXBegin(0x90, 0, 8);
-        GXPosition3f32(0.0f, 0.0f, 0.0f);
-        GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(0.0f, 0.0f, 0.0f);
-        GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(0.0f, 0.0f, 0.0f);
-        GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(0.0f, 0.0f, 0.0f);
-        GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(0.0f, 0.0f, 0.0f);
-        GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(0.0f, 0.0f, 0.0f);
-        GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(0.0f, 0.0f, 0.0f);
-        GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(0.0f, 0.0f, 0.0f);
-        GXTexCoord2f32(0.0f, 0.0f);
+        bg_draw_empty_triangles();
         GXBegin(0x80, 0, 4);
         size = quad->half_size;
         neg = -size;
@@ -322,23 +290,7 @@ void bg_draw_sprite_nostate(BgSprite *sprite) {
         sprite->flags &= ~1;
         col = sprite->color;
         gx_cache_set_tev_kcolor(0, col);
-        GXBegin(0x90, 0, 8);
-        GXPosition3f32(0.0f, 0.0f, 0.0f);
-        GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(0.0f, 0.0f, 0.0f);
-        GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(0.0f, 0.0f, 0.0f);
-        GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(0.0f, 0.0f, 0.0f);
-        GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(0.0f, 0.0f, 0.0f);
-        GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(0.0f, 0.0f, 0.0f);
-        GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(0.0f, 0.0f, 0.0f);
-        GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(0.0f, 0.0f, 0.0f);
-        GXTexCoord2f32(0.0f, 0.0f);
+        bg_draw_empty_triangles();
         GXBegin(0x80, 0, 4);
         size = sprite->size;
         neg = -size;

@@ -25,39 +25,45 @@ u8 mdlload_model_count;
 #define RESET_AREA ((u8 *)((u32)0x8070 << 16))
 
 // Completes an accepted reset request and transfers control to the reset system.
-void reset_exec(void) {
-    ResetState *state = &reset_state;
+/* Stops the devices and starts the game anew, unless a memory card is being written. */
+static inline void reset_restart_system(ResetState *state) {
     int result;
     void *callback;
 
-    if (state->requested != 0 || state->other_reset_request != 0) {
-        result = memcard_is_writing();
-        if (result == 0 && state->started == 0) {
-            state->started = 1;
-            VIWaitForRetrace();
-            VISetBlack(1);
-            callback = state->callback;
-            if (callback != 0) {
-                result = ((int (*)(void))callback)();
-                if (result == 0) {
-                    return;
-                }
+    result = memcard_is_writing();
+    if (result == 0 && state->started == 0) {
+        state->started = 1;
+        VIWaitForRetrace();
+        VISetBlack(1);
+        callback = state->callback;
+        if (callback != 0) {
+            result = ((int (*)(void))callback)();
+            if (result == 0) {
+                return;
             }
-            memcard_recover_tmp_file();
-            RumbleStopAll();
-            LGExit();
-            sound_scene_end();
-            sound_system_shutdown();
-            av_frame_set_timeout_callback(0);
-            av_frame_wait_draw_done();
-            av_frame_show_buffer();
-            OSSetSaveRegion(RESET_AREA, RESET_AREA + 0x20);
-            memset(RESET_AREA, 0, 0x20);
-            memcpy(RESET_AREA, game_reset_saved_data, 4);
-            state->requested = 0;
-            OSResetSystem(0, state->reset_code, 0);
-            OSPanic("reset.c", VERSION_SELECT(0x76, 0x76, 0xAC), "NANDEYANEN!\077\n");
         }
+        memcard_recover_tmp_file();
+        RumbleStopAll();
+        LGExit();
+        sound_scene_end();
+        sound_system_shutdown();
+        av_frame_set_timeout_callback(0);
+        av_frame_wait_draw_done();
+        av_frame_show_buffer();
+        OSSetSaveRegion(RESET_AREA, RESET_AREA + 0x20);
+        memset(RESET_AREA, 0, 0x20);
+        memcpy(RESET_AREA, game_reset_saved_data, 4);
+        state->requested = 0;
+        OSResetSystem(0, state->reset_code, 0);
+        OSPanic("reset.c", VERSION_SELECT(0x76, 0x76, 0xAC), "NANDEYANEN!\077\n");
+    }
+}
+
+void reset_exec(void) {
+    ResetState *state = &reset_state;
+
+    if (state->requested != 0 || state->other_reset_request != 0) {
+        reset_restart_system(state);
     }
 }
 /* fzgx:end reset_exec */
@@ -116,37 +122,9 @@ void reset_check(PADStatus *pads) {
 
 void reset_force(void) {
     ResetState *state = &reset_state;
-    int result;
-    void *callback;
 
     state->requested = 1;
-    result = memcard_is_writing();
-    if (result == 0 && state->started == 0) {
-        state->started = 1;
-        VIWaitForRetrace();
-        VISetBlack(1);
-        callback = state->callback;
-        if (callback != 0) {
-            result = ((int (*)(void))callback)();
-            if (result == 0) {
-                return;
-            }
-        }
-        memcard_recover_tmp_file();
-        RumbleStopAll();
-        LGExit();
-        sound_scene_end();
-        sound_system_shutdown();
-        av_frame_set_timeout_callback(0);
-        av_frame_wait_draw_done();
-        av_frame_show_buffer();
-        OSSetSaveRegion(RESET_AREA, RESET_AREA + 0x20);
-        memset(RESET_AREA, 0, 0x20);
-        memcpy(RESET_AREA, game_reset_saved_data, 4);
-        state->requested = 0;
-        OSResetSystem(0, state->reset_code, 0);
-        OSPanic("reset.c", VERSION_SELECT(0x76, 0x76, 0xAC), "NANDEYANEN!\077\n");
-    }
+    reset_restart_system(state);
 }
 /* fzgx:end reset_force */
 

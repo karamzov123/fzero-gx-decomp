@@ -2835,6 +2835,20 @@ static inline char *rob_get_acce_motion_suffix(PartEntry *tbl, u32 n, u32 chara_
 }
 
 
+/* Starts the motion of that name, or the first motion of the part if it has none. */
+static inline void rob_start_named_motion(Rob *rob, RobSlot *s, const char *buf) {
+    u32 id;
+
+    id = strtable_find(&s->skeleton->motions->names, buf);
+    if (id != -1) {
+        rob_start_motion(rob, s, id);
+        s->own_motion = 1;
+    } else {
+        rob_start_motion(rob, s, 0);
+        s->own_motion = 0;
+    }
+}
+
 void rob_set_part_motions(Rob *rob, const char *name) {
     char buf[0x40];
     u8 suffix_copy[0x40];
@@ -2892,40 +2906,19 @@ void rob_set_part_motions(Rob *rob, const char *name) {
                 sprintf(buf, "INT_FACE_TEST", rob_str_empty);
             }
         }
-        id = strtable_find(&sc->skeleton->motions->names, buf);
-        if (id != -1) {
-            rob_start_motion(rob, sc, id);
-            sc->own_motion = 1;
-        } else {
-            rob_start_motion(rob, sc, 0);
-            sc->own_motion = 0;
-        }
+        rob_start_named_motion(rob, sc, buf);
     }
 
     sd = &rob->slots[ROB_LIP];
     if (sd->skeleton != 0 && sd->motions != 0) {
         sprintf(buf, "%s_LIP", name);
-        id = strtable_find(&sd->skeleton->motions->names, buf);
-        if (id != -1) {
-            rob_start_motion(rob, sd, id);
-            sd->own_motion = 1;
-        } else {
-            rob_start_motion(rob, sd, 0);
-            sd->own_motion = 0;
-        }
+        rob_start_named_motion(rob, sd, buf);
     }
 
     se = &rob->slots[ROB_EYE];
     if (se->skeleton != 0 && se->motions != 0) {
         sprintf(buf, "%s_EYE", name);
-        id = strtable_find(&se->skeleton->motions->names, buf);
-        if (id != -1) {
-            rob_start_motion(rob, se, id);
-            se->own_motion = 1;
-        } else {
-            rob_start_motion(rob, se, 0);
-            se->own_motion = 0;
-        }
+        rob_start_named_motion(rob, se, buf);
     }
 
     for (i = 0; i < 20; i++) {
@@ -2934,14 +2927,7 @@ void rob_set_part_motions(Rob *rob, const char *name) {
             strcpy((char *)suffix_copy, rob_get_acce_motion_suffix(rob_acce_table, rob_acce_table_num, rob->character, i));
             if (suffix_copy[0] != 0) {
                 sprintf(buf, "%s_%s", name, suffix_copy);
-                id = strtable_find(&slot->skeleton->motions->names, buf);
-                if (id != -1) {
-                    rob_start_motion(rob, slot, id);
-                    slot->own_motion = 1;
-                } else {
-                    rob_start_motion(rob, slot, 0);
-                    slot->own_motion = 0;
-                }
+                rob_start_named_motion(rob, slot, buf);
             }
         }
     }
@@ -3006,40 +2992,19 @@ void rob_blend_part_motions(Rob *rob, const char *name, f32 blend) {
                 sprintf(buf, "INT_FACE_TEST", rob_str_empty);
             }
         }
-        id = strtable_find(&sc->skeleton->motions->names, buf);
-        if (id != -1) {
-            rob_start_motion(rob, sc, id);
-            sc->own_motion = 1;
-        } else {
-            rob_start_motion(rob, sc, 0);
-            sc->own_motion = 0;
-        }
+        rob_start_named_motion(rob, sc, buf);
     }
 
     sd = &rob->slots[ROB_LIP];
     if (sd->skeleton != 0 && sd->motions != 0) {
         sprintf(buf, "%s_LIP", name);
-        id = strtable_find(&sd->skeleton->motions->names, buf);
-        if (id != -1) {
-            rob_start_motion(rob, sd, id);
-            sd->own_motion = 1;
-        } else {
-            rob_start_motion(rob, sd, 0);
-            sd->own_motion = 0;
-        }
+        rob_start_named_motion(rob, sd, buf);
     }
 
     se = &rob->slots[ROB_EYE];
     if (se->skeleton != 0 && se->motions != 0) {
         sprintf(buf, "%s_EYE", name);
-        id = strtable_find(&se->skeleton->motions->names, buf);
-        if (id != -1) {
-            rob_start_motion(rob, se, id);
-            se->own_motion = 1;
-        } else {
-            rob_start_motion(rob, se, 0);
-            se->own_motion = 0;
-        }
+        rob_start_named_motion(rob, se, buf);
     }
 
     for (i = 0; i < 20; i++) {
@@ -3048,14 +3013,7 @@ void rob_blend_part_motions(Rob *rob, const char *name, f32 blend) {
             strcpy((char *)suffix_copy, rob_get_acce_motion_suffix(rob_acce_table, rob_acce_table_num, rob->character, i));
             if (suffix_copy[0] != 0) {
                 sprintf(buf, "%s_%s", name, suffix_copy);
-                id = strtable_find(&slot->skeleton->motions->names, buf);
-                if (id != -1) {
-                    rob_start_motion(rob, slot, id);
-                    slot->own_motion = 1;
-                } else {
-                    rob_start_motion(rob, slot, 0);
-                    slot->own_motion = 0;
-                }
+                rob_start_named_motion(rob, slot, buf);
             }
         }
     }

@@ -2006,49 +2006,7 @@ void sound_mode_main(void) {
 
 /* Stops all sounds, frees the bank of the mode and closes the streams. */
 void sound_mode_exit(void) {
-#if VERSION != VERSION_JPN
-    if (sound_is_disabled != 0) {
-        return;
-    }
-#endif
-    if (sound_scene_is_active != 0) {
-        sound_send_track_command(0x10, 0xA6000000, 0);
-        sound_send_track_command(0x10, 0xA5100000, 0);
-        sound_send_system_command(0x10, 0xA0000300, 0);
-        sound_send_system_command(0x10, 0xA0000400, 0);
-        sound_send_system_command(0x10, 0xA0000100, 0);
-        sound_wait_callback();
-        sound_unload_mode_bank();
-        sound_scene_is_active = 0;
-    }
-    if (sound_streams == NULL) {
-        return;
-    }
-#if VERSION != VERSION_JPN
-    if (reset_is_requested() != 0) {
-        return;
-    }
-#endif
-    if (mode_current == MD_SEL && mode_current_submode == SMD_SEL_MACHINE) {
-        return;
-    }
-#if VERSION == VERSION_PAL
-    if (sound_is_disabled == 0)
-#endif
-    {
-        if (sound_streams->bgm != NULL) {
-            ADXT_SetOutVol(sound_streams->bgm, -999);
-            ADXT_Stop(sound_streams->bgm);
-            ADXT_Destroy(sound_streams->bgm);
-        }
-        if (sound_streams->voice != NULL) {
-            ADXT_SetOutVol(sound_streams->voice, -999);
-            ADXT_Stop(sound_streams->voice);
-            ADXT_Destroy(sound_streams->voice);
-        }
-    }
-    sound_streams->bgm = NULL;
-    sound_streams->voice = NULL;
+    sound_scene_end();
 }
 
 /* sets the volume of a track on its stream; `fade` is the voice stream's rate */

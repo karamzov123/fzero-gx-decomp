@@ -1837,19 +1837,32 @@ u32 pilotpoint_garage_control(void) {
 /* fzgx:end pilotpoint_garage_control */
 
 /* fzgx:begin pilotpoint_offer_part_view_callback */
+/* The menu light, turned by 45 degrees. */
+static inline void pilotpoint_load_light(void) {
+    LightDef light;
+    f32 sc;
+    f32 scaled_dir_x;
+    f32 scaled_dir_y;
+
+    sc = 0.7f;
+    light = light_menu_def;
+    scaled_dir_x = light_menu_def.dir[0] * sc;
+    scaled_dir_y = light_menu_def.dir[1] * sc;
+    light.dir[0] = scaled_dir_x - scaled_dir_y;
+    light.dir[1] = scaled_dir_x + scaled_dir_y;
+    light.dir[2] = light_menu_def.dir[2];
+    CalcSingleLight(&light);
+}
+
 s32 pilotpoint_offer_part_view_callback(void *context) {
     s16 *view_index = context;
     Vec3 *eye;
     s16 slot;
     s16 kind;
     Vec3 *at;
-    LightDef light;
     Vec3 rot;
     s32 v;
     s32 q;
-    f32 sc;
-    f32 scaled_dir_x;
-    f32 scaled_dir_y;
     u32 ang;
 
     v = *view_index;
@@ -1876,14 +1889,7 @@ s32 pilotpoint_offer_part_view_callback(void *context) {
     mathutil_mtxA_from_view_look_at_roll(eye, at, 0);
     mathutil_mtxA_to_mtxB();
 
-    sc = 0.7f;
-    light = light_menu_def;
-    scaled_dir_x = light_menu_def.dir[0] * sc;
-    scaled_dir_y = light_menu_def.dir[1] * sc;
-    light.dir[0] = scaled_dir_x - scaled_dir_y;
-    light.dir[1] = scaled_dir_x + scaled_dir_y;
-    light.dir[2] = light_menu_def.dir[2];
-    CalcSingleLight(&light);
+    pilotpoint_load_light();
     parts_set_color_record(&pilotpoint_preview_record);
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_rotate_x(0x2000);
@@ -1917,12 +1923,7 @@ s32 pilotpoint_offer_pilot_view_callback(void *context) {
     s16 *pilot_index = context;
     Rob *obj;
     s16 id;
-    s32 off;
     s16 i;
-    LightDef light;
-    f32 sc;
-    f32 scaled_dir_x;
-    f32 scaled_dir_y;
 
     obj = pilotpoint_offer_pilot_models[*pilot_index].robs;
     id = sels_get_chara_car(obj->character);
@@ -1938,14 +1939,7 @@ s32 pilotpoint_offer_pilot_view_callback(void *context) {
     mathutil_mtxA_from_view_look_at_roll(&pilotpoint_camera.pos, &pilotpoint_camera.at, 0);
     mathutil_mtxA_to_mtxB();
 
-    sc = 0.7f;
-    light = light_menu_def;
-    scaled_dir_x = light_menu_def.dir[0] * sc;
-    scaled_dir_y = light_menu_def.dir[1] * sc;
-    light.dir[0] = scaled_dir_x - scaled_dir_y;
-    light.dir[1] = scaled_dir_x + scaled_dir_y;
-    light.dir[2] = light_menu_def.dir[2];
-    CalcSingleLight(&light);
+    pilotpoint_load_light();
     mathutil_mtxA_from_mtxB();
 
     obj->pos.x = 0.0f;
@@ -2058,12 +2052,7 @@ static inline Rob *pilotpoint_find_preview_pilot(void) {
 s32 pilotpoint_preview_pilot_view_callback(void *context) {
     Rob *obj;
     s16 id;
-    s32 off;
     s16 i;
-    LightDef light;
-    f32 sc;
-    f32 scaled_dir_x;
-    f32 scaled_dir_y;
 
     obj = pilotpoint_find_preview_pilot();
     id = sels_get_chara_car(obj->character);
@@ -2079,14 +2068,7 @@ s32 pilotpoint_preview_pilot_view_callback(void *context) {
     mathutil_mtxA_from_view_look_at_roll(&pilotpoint_camera.pos, &pilotpoint_camera.at, 0);
     mathutil_mtxA_to_mtxB();
 
-    sc = 0.7f;
-    light = light_menu_def;
-    scaled_dir_x = light_menu_def.dir[0] * sc;
-    scaled_dir_y = light_menu_def.dir[1] * sc;
-    light.dir[0] = scaled_dir_x - scaled_dir_y;
-    light.dir[1] = scaled_dir_x + scaled_dir_y;
-    light.dir[2] = light_menu_def.dir[2];
-    CalcSingleLight(&light);
+    pilotpoint_load_light();
     mathutil_mtxA_from_mtxB();
 
     obj->pos.x = 0.0f;
@@ -4632,7 +4614,8 @@ void pilotpoint_draw_points_reached(s32 frames_left) {
 /* fzgx:end pilotpoint_draw_points_reached */
 
 /* fzgx:begin pilotpoint_draw_pilot_title_promoted */
-void pilotpoint_draw_pilot_title_promoted(s32 frames_left) {
+/* The window that says the pilot has a new title: it opens, shows the text under a banner and closes. */
+static inline void pilotpoint_draw_new_title(s32 frames_left, char **texts) {
     FontDrawPacket pkt;
 
     pkt = sprite_default_packet;
@@ -4661,7 +4644,7 @@ void pilotpoint_draw_pilot_title_promoted(s32 frames_left) {
         font_set_align(9);
         font_set_scale(0.8f, 0.8f);
         font_set_pos(320.0f, 244.0f);
-        font_printf(pilotpoint_title_promoted_texts[main_language]);
+        font_printf(texts[main_language]);
         font_set_vertex_callback(sprite_outline_callback);
         font_set_vertex_callback_param(5.0f);
         pkt = sprite_default_packet;
@@ -4698,74 +4681,15 @@ void pilotpoint_draw_pilot_title_promoted(s32 frames_left) {
         sprite_draw_nine_slice(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
     }
 }
+
+void pilotpoint_draw_pilot_title_promoted(s32 frames_left) {
+    pilotpoint_draw_new_title(frames_left, pilotpoint_title_promoted_texts);
+}
 /* fzgx:end pilotpoint_draw_pilot_title_promoted */
 
 /* fzgx:begin pilotpoint_draw_pilot_title_up */
 void pilotpoint_draw_pilot_title_up(s32 frames_left) {
-    FontDrawPacket pkt;
-
-    pkt = sprite_default_packet;
-    pkt.image = 0x9E2B;
-    pkt.flags = 10;
-    pkt.z = 0.09f;
-    if (frames_left > 222.0) {
-        f32 alpha = (f32)(240 - frames_left) / 18.0;
-
-        pkt.x = 320.0f;
-        pkt.y = 224.0f;
-        pkt.alpha = alpha;
-        pkt.alpha *= alpha;
-        sprite_draw_nine_slice(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
-    } else if (frames_left > 18.0) {
-        if (222.0 == frames_left) {
-            sound_se_play(0xA9110200);
-        }
-        pkt.x = 320.0f;
-        pkt.y = 224.0f;
-        sprite_draw_nine_slice(&pkt, 300.0f, 160.0f, 8.0f, 8.0f);
-        font_reset();
-        font_enable_shadow();
-        font_enable_flags(0x80000000);
-        font_set_space_scale(0.5f);
-        font_set_align(9);
-        font_set_scale(0.8f, 0.8f);
-        font_set_pos(320.0f, 244.0f);
-        font_printf(pilotpoint_title_upgraded_texts[main_language]);
-        font_set_vertex_callback(sprite_outline_callback);
-        font_set_vertex_callback_param(5.0f);
-        pkt = sprite_default_packet;
-        pkt.image = 0x9206;
-        pkt.x = 320.0f;
-        pkt.y = 179.0f;
-        {
-            f32 t = 0.0f;
-            f32 fade = frames_left - 204.0;
-
-            fade /= 18.0;
-            t = CLAMP_LOW_FIRST(fade, 0.0f, 1.0f);
-            {
-                f32 square = 1.0f - t;
-                f32 scale;
-
-                pkt.flags = 10;
-                square *= square;
-                pkt.alpha = square;
-                scale = 1.0f + 2.0f * t;
-                pkt.z = 0.07f;
-                pkt.scale_x = scale;
-                pkt.scale_y = scale;
-                SprToBuf(&pkt);
-            }
-        }
-    } else {
-        f32 alpha = (f32)frames_left / 18.0;
-
-        pkt.x = 320.0f;
-        pkt.y = 224.0f;
-        pkt.alpha = alpha;
-        pkt.alpha *= alpha;
-        sprite_draw_nine_slice(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
-    }
+    pilotpoint_draw_new_title(frames_left, pilotpoint_title_upgraded_texts);
 }
 /* fzgx:end pilotpoint_draw_pilot_title_up */
 
