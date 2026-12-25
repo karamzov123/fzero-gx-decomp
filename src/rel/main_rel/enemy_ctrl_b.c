@@ -51,7 +51,6 @@
 #include "rel/main_rel/ghost_api.h"
 #include "game/language.h"
 
-
 typedef struct {
     u32 lap_time;
     u32 best_lap_time;
@@ -237,7 +236,6 @@ f32 hud_course_view_unread_160_b = 160.0f;
 HudLapTimeState hud_lap_times[4];
 struct HudCourseMapMarkFade hud_course_map_mark_fade;
 
-/* fzgx:begin hud_draw_screen */
 void hud_draw_screen(void) {
     s32 i;
     u32 x;
@@ -317,9 +315,7 @@ void hud_draw_screen(void) {
 
     sprite_clear_wide_anchor();
 }
-/* fzgx:end hud_draw_screen */
 
-/* fzgx:begin hud_draw_view */
 void hud_draw_view(void) {
     if (mode_current == MD_GAME &&
         (game_get_submode() == SMD_GAME_COURSE_INTRO || game_get_submode() == SMD_GAME_CUSTOMIZE)) {
@@ -340,9 +336,7 @@ void hud_draw_view(void) {
         }
     }
 }
-/* fzgx:end hud_draw_view */
 
-/* fzgx:begin hud_draw_view_1p */
 void hud_draw_view_1p(void) {
     int car_index;
     CarProgress *progress;
@@ -382,9 +376,7 @@ void hud_draw_view_1p(void) {
         sprite_clear_wide_anchor();
     }
 }
-/* fzgx:end hud_draw_view_1p */
 
-/* fzgx:begin hud_draw_view_split */
 void hud_draw_view_split(void) {
     HudSplitDrawFunc funcs[6] = {hud_draw_player_number, hud_draw_lap_count_split, hud_draw_energy_meter_split, hud_draw_split_dummy, hud_draw_rank_split, hud_draw_speed_split};
     Vec3 offsets[3][4] = {
@@ -462,9 +454,7 @@ void hud_draw_view_split(void) {
         break;
     }
 }
-/* fzgx:end hud_draw_view_split */
 
-/* fzgx:begin hud_draw_view_ac */
 void hud_draw_view_ac(void) {
     int car_index;
     CarProgress *progress;
@@ -505,9 +495,7 @@ void hud_draw_view_ac(void) {
     hud_draw_destroy_count(car_index, 0x268, value);
     sprite_clear_wide_anchor();
 }
-/* fzgx:end hud_draw_view_ac */
 
-/* fzgx:begin hud_draw_vertical_partition */
 void hud_draw_vertical_partition(void) {
     FontDrawPacket packet;
     s32 positions[12] = {28, 35, 62, 69, 218, 225, 252, 259, 408, 415, 442, 449};
@@ -534,9 +522,7 @@ void hud_draw_vertical_partition(void) {
         SprToBuf(&packet);
     }
 }
-/* fzgx:end hud_draw_vertical_partition */
 
-/* fzgx:begin hud_draw_horizontal_partition */
 void hud_draw_horizontal_partition(void) {
     FontDrawPacket packet;
     s32 positions[12] = {28, 35, 62, 69, 298, 305, 332, 339, 568, 575, 602, 609};
@@ -561,9 +547,7 @@ void hud_draw_horizontal_partition(void) {
         SprToBuf(&packet);
     }
 }
-/* fzgx:end hud_draw_horizontal_partition */
 
-/* fzgx:begin hud_draw_player_mark */
 static const GXColor hud_player_mark_color = {0xF0, 0x8C, 0x14, 0xFF};
 
 void hud_draw_player_mark(s16 x, s16 y, s16 z, s32 use_rac_images, f32 scale_x, f32 scale_y) {
@@ -693,9 +677,7 @@ void hud_draw_player_mark(s16 x, s16 y, s16 z, s32 use_rac_images, f32 scale_x, 
     packet.color = tint;
     SprToBuf(&packet);
 }
-/* fzgx:end hud_draw_player_mark */
 
-/* fzgx:begin hud_draw_rank_faces */
 static const GXColor hud_rank_faces_highlight_color = {0xFF, 0xFF, 0, 0xFF};
 static const GXColor hud_rank_faces_number_color = {0, 0xFF, 0xFF, 0xFF};
 
@@ -863,9 +845,7 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
     }
     return result;
 }
-/* fzgx:end hud_draw_rank_faces */
 
-/* fzgx:begin hud_draw_energy_meter */
 static const GXColor hud_energy_meter_color = {0xE6, 0, 0, 0xFF};
 
 void hud_draw_energy_meter(s32 car_index) {
@@ -1005,9 +985,7 @@ void hud_draw_energy_meter(s32 car_index) {
     sprite->update = hud_update_energy_light;
     sprite_object_to_viewport(sprite);
 }
-/* fzgx:end hud_draw_energy_meter */
 
-/* fzgx:begin hud_draw_energy_meter_split */
 static const GXColor hud_split_energy_meter_color = {0xE6, 0, 0, 0xFF};
 
 void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
@@ -1156,9 +1134,7 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
     sprite->state = 0;
     sprite->update = hud_update_energy_light;
 }
-/* fzgx:end hud_draw_energy_meter_split */
 
-/* fzgx:begin hud_update_energy_light */
 void hud_update_energy_light(Sprite *self) {
     u32 images[7] = {BMP_RAC_ENERGY_LIGHT0, BMP_RAC_ENERGY_LIGHT1, BMP_RAC_ENERGY_LIGHT2, BMP_RAC_ENERGY_LIGHT3, BMP_RAC_ENERGY_LIGHT4, BMP_RAC_ENERGY_LIGHT5, BMP_RAC_ENERGY_LIGHT6};
 
@@ -1169,9 +1145,7 @@ void hud_update_energy_light(Sprite *self) {
         self->active = 0;
     }
 }
-/* fzgx:end hud_update_energy_light */
 
-/* fzgx:begin hud_draw_rank */
 void hud_draw_rank(int car_index) {
     FontDrawPacket local;
     s32 rank;
@@ -1207,9 +1181,7 @@ void hud_draw_rank(int car_index) {
     local.y = 80.0f;
     sprite_draw_in_viewport(&local);
 }
-/* fzgx:end hud_draw_rank */
 
-/* fzgx:begin hud_draw_rank_split */
 void hud_draw_rank_split(s32 car_index, s32 x, s32 y) {
     FontDrawPacket pkt;
     s32 is_th;
@@ -1251,9 +1223,7 @@ void hud_draw_rank_split(s32 car_index, s32 x, s32 y) {
         SprToBuf(&pkt);
     }
 }
-/* fzgx:end hud_draw_rank_split */
 
-/* fzgx:begin hud_draw_rank_ac */
 void hud_draw_rank_ac(int car_index, int x, int y) {
     FontDrawPacket local;
     s32 rank;
@@ -1287,9 +1257,7 @@ void hud_draw_rank_ac(int car_index, int x, int y) {
     local.y = y + 0xd;
     sprite_draw_in_viewport(&local);
 }
-/* fzgx:end hud_draw_rank_ac */
 
-/* fzgx:begin hud_draw_machine_stock */
 void hud_draw_machine_stock(s32 car_index) {
     FontDrawPacket pat;
     s32 id;
@@ -1322,9 +1290,7 @@ void hud_draw_machine_stock(s32 car_index) {
         }
     }
 }
-/* fzgx:end hud_draw_machine_stock */
 
-/* fzgx:begin hud_draw_destroy_count */
 /* 0.0f */
 
 /* 4.0f */
@@ -1373,9 +1339,7 @@ void hud_draw_destroy_count(u32 car_index, u32 right_x, s32 y) {
         sprite_draw_in_viewport(&pkt);
     }
 }
-/* fzgx:end hud_draw_destroy_count */
 
-/* fzgx:begin hud_draw_speed */
 void hud_draw_speed(int car_index) {
     FontDrawPacket packet;
     s32 speed;
@@ -1395,9 +1359,7 @@ void hud_draw_speed(int car_index) {
         sprite_draw_in_viewport(&packet);
     }
 }
-/* fzgx:end hud_draw_speed */
 
-/* fzgx:begin hud_draw_speed_split */
 void hud_draw_speed_split(s32 car_index, s32 x, s32 y) {
     FontDrawPacket packet;
     s32 speed;
@@ -1417,9 +1379,7 @@ void hud_draw_speed_split(s32 car_index, s32 x, s32 y) {
         SprToBuf(&packet);
     }
 }
-/* fzgx:end hud_draw_speed_split */
 
-/* fzgx:begin hud_draw_lap_list */
 static const GXColor hud_lap_list_last_color = {0xFF, 0xFF, 0xFF, 0};
 static const GXColor hud_lap_list_add_color = {0, 0, 0, 0};
 static const GXColor hud_lap_list_initial_color = {0xFF, 0xFF, 0xFF, 0};
@@ -1526,17 +1486,13 @@ void hud_draw_lap_list(int x, int y) {
         hud_draw_lap_time_row(&sprite);
     }
 }
-/* fzgx:end hud_draw_lap_list */
 
-/* fzgx:begin hud_start_lap_list_scroll */
 // Starts the 15-frame scroll of a view's lap list.
 
 void hud_start_lap_list_scroll(u8 value) {
     hud_lap_times[value].list_scroll_timer = 0xf;
 }
-/* fzgx:end hud_start_lap_list_scroll */
 
-/* fzgx:begin hud_draw_lap_time */
 static const GXColor hud_lap_time_add_color = {0, 0, 0, 0};
 static const GXColor hud_lap_time_color = {0xFF, 0xFF, 0xFF, 0};
 
@@ -1583,9 +1539,7 @@ void hud_draw_lap_time(u32 pos_x, u32 pos_y, u32 view) {
         hud_draw_lap_time_row(&out);
     }
 }
-/* fzgx:end hud_draw_lap_time */
 
-/* fzgx:begin hud_draw_lap_time_row */
 static inline f32 hud_transparency_to_alpha(u8 a) {
     return 1.0f - a / 255.0f;
 }
@@ -1648,9 +1602,7 @@ void hud_draw_lap_time_row(HudLapTimeRow *row) {
         }
     }
 }
-/* fzgx:end hud_draw_lap_time_row */
 
-/* fzgx:begin hud_draw_race_time */
 void hud_draw_race_time(s32 x, s32 y, s32 minutes, s32 seconds, s32 ms) {
     FontDrawPacket packet;
     u32 digit_images[10] = {BMP_RAC_TIME_NUM0, BMP_RAC_TIME_NUM1, BMP_RAC_TIME_NUM2, BMP_RAC_TIME_NUM3, BMP_RAC_TIME_NUM4, BMP_RAC_TIME_NUM5, BMP_RAC_TIME_NUM6, BMP_RAC_TIME_NUM7, BMP_RAC_TIME_NUM8, BMP_RAC_TIME_NUM9};
@@ -1720,15 +1672,10 @@ void hud_draw_race_time(s32 x, s32 y, s32 minutes, s32 seconds, s32 ms) {
         sprite_draw_in_viewport(&packet);
     }
 }
-/* fzgx:end hud_draw_race_time */
-
-/* fzgx:begin hud_draw_split_dummy */
 
 void hud_draw_split_dummy(s32 car_index, s32 x, s32 y) {
 }
-/* fzgx:end hud_draw_split_dummy */
 
-/* fzgx:begin hud_draw_lap_count */
 void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
     s32 i;
     u32 digit_images[10] = {BMP_RAC_TIME_NUM0, BMP_RAC_TIME_NUM1, BMP_RAC_TIME_NUM2, BMP_RAC_TIME_NUM3, BMP_RAC_TIME_NUM4, BMP_RAC_TIME_NUM5, BMP_RAC_TIME_NUM6, BMP_RAC_TIME_NUM7, BMP_RAC_TIME_NUM8, BMP_RAC_TIME_NUM9};
@@ -1810,9 +1757,7 @@ void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
         }
     }
 }
-/* fzgx:end hud_draw_lap_count */
 
-/* fzgx:begin hud_draw_lap_count_split */
 void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y) {
     FontDrawPacket packet;
     u32 digit_images[10] = {BMP_RAC_TIME_NUM0, BMP_RAC_TIME_NUM1, BMP_RAC_TIME_NUM2, BMP_RAC_TIME_NUM3, BMP_RAC_TIME_NUM4, BMP_RAC_TIME_NUM5, BMP_RAC_TIME_NUM6, BMP_RAC_TIME_NUM7, BMP_RAC_TIME_NUM8, BMP_RAC_TIME_NUM9};
@@ -1905,9 +1850,7 @@ void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y) {
         SprToBuf(&packet);
     }
 }
-/* fzgx:end hud_draw_lap_count_split */
 
-/* fzgx:begin hud_draw_player_number */
 void hud_draw_player_number(s32 car_index, s32 x, s32 y) {
     FontDrawPacket packet;
     f32 number_x;
@@ -1935,9 +1878,7 @@ void hud_draw_player_number(s32 car_index, s32 x, s32 y) {
     packet.flags = SPRITE_CENTER;
     SprToBuf(&packet);
 }
-/* fzgx:end hud_draw_player_number */
 
-/* fzgx:begin hud_show_reverse_warning */
 void hud_show_reverse_warning(int car_index) {
     u32 index;
     CarProgress *actor;
@@ -2002,9 +1943,7 @@ void hud_show_reverse_warning(int car_index) {
     sprite->packet.x = sprite_to_viewport_x(sprite->packet.x);
     sprite->packet.y = sprite_to_viewport_y(sprite->packet.y);
 }
-/* fzgx:end hud_show_reverse_warning */
 
-/* fzgx:begin hud_update_reverse_warning */
 void hud_update_reverse_warning(Sprite *object) {
     s32 state;
     s32 car_index;
@@ -2034,9 +1973,7 @@ void hud_update_reverse_warning(Sprite *object) {
         }
     }
 }
-/* fzgx:end hud_update_reverse_warning */
 
-/* fzgx:begin hud_draw_course_out */
 void hud_draw_course_out(int car_index) {
     s32 base;
     s32 y;
@@ -2108,9 +2045,7 @@ void hud_draw_course_out(int car_index) {
         }
     }
 }
-/* fzgx:end hud_draw_course_out */
 
-/* fzgx:begin hud_draw_story_gauges */
 static const GXColor hud_story_total_tens_color = {0xFF, 0xF2, 0, 0xFF};
 static const GXColor hud_story_total_ones_color = {0xFF, 0xF2, 0, 0xFF};
 static const GXColor hud_story_slash_color = {0xFF, 0xF2, 0, 0xFF};
@@ -2121,7 +2056,6 @@ static inline f32 hud_calc_count_shrink_scale(s32 n, f32 scale) {
     }
     return n / 15.0f;
 }
-
 
 void hud_draw_story_gauges(void) {
     FontDrawPacket count_packet;
@@ -2378,9 +2312,7 @@ void hud_draw_story_gauges(void) {
         sprite_clear_wide_anchor();
     }
 }
-/* fzgx:end hud_draw_story_gauges */
 
-/* fzgx:begin hud_draw_story_messages */
 void hud_draw_story_messages(void) {
     FontDrawPacket packet;
     FontDrawPacket packet2;
@@ -2576,9 +2508,7 @@ void hud_draw_story_messages(void) {
         SprToBuf(&packet);
     }
 }
-/* fzgx:end hud_draw_story_messages */
 
-/* fzgx:begin hud_draw_time_left */
 static const GXColor hud_time_left_low_color = {0xFF, 0, 0, 0xFF};
 static const GXColor hud_time_left_overlay_color = {0, 0, 0, 0};
 
@@ -2642,16 +2572,12 @@ void hud_draw_time_left(s32 unused_seconds) {
         }
     }
 }
-/* fzgx:end hud_draw_time_left */
 
-/* fzgx:begin hud_draw_above_race_time_dummy */
 u32 hud_draw_above_race_time_dummy(s32 x, s32 y) {
     u32 bit = HUD_SHOWS(camera_get_current_view(), HUD_ABOVE_RACE_TIME);
     return bit ? 0 : 0;
 }
-/* fzgx:end hud_draw_above_race_time_dummy */
 
-/* fzgx:begin hud_draw_live_icon */
 void hud_draw_live_icon(u32 x, u32 y) {
     f32 icon_x;
     u32 image;
@@ -2671,9 +2597,7 @@ void hud_draw_live_icon(u32 x, u32 y) {
     SprToBuf(&packet);
     sprite_restore_wide_anchor();
 }
-/* fzgx:end hud_draw_live_icon */
 
-/* fzgx:begin hud_draw_course_view_venue */
 /* The first parameter is not used here. hud_draw_course_view passes the frame count in r3 (extsh), so it is a parameter. */
 void hud_draw_course_view_venue(s16 unused, f32 value) {
     s32 index HOST_INIT(0);
@@ -2753,9 +2677,7 @@ static void hud_draw_course_view_course_name(f32 alpha) {
     course = CLAMP_LOW_FIRST(stage_get_course_id(), 0, 110); /* 111 courses x 6 languages of name pointers */
     hud_draw_outlined_text(hud_course_view_course_name_x, 210.0f, background_course_names_by_language[course][main_language], alpha);
 }
-/* fzgx:end hud_draw_course_view_venue */
 
-/* fzgx:begin hud_draw_outlined_text */
 static const GXColor hud_outlined_text_outer_color = {0x32, 0x49, 0x64, 0x00};
 static const GXColor hud_outlined_text_middle_color = {0xA3, 0xAD, 0xB9, 0x00};
 static const GXColor hud_outlined_text_inner_color = {0x44, 0x49, 0x4E, 0};
@@ -2829,9 +2751,7 @@ void hud_draw_outlined_text(f32 x, f32 y, const char *text, f32 alpha) {
     font_set_z(1.0f);
     font_printf(text);
 }
-/* fzgx:end hud_draw_outlined_text */
 
-/* fzgx:begin hud_draw_course_view_lap_count */
 /* The Japanese build has no language test here, and its only caller hud_draw_course_view inlines the function. */
 #if VERSION == VERSION_JPN
 static
@@ -2899,9 +2819,7 @@ void hud_draw_course_view_lap_count(u32 unused, s16 lap_count, f32 alpha) {
     font_set_alpha(alpha);
     font_printf("%d", lap_count);
 }
-/* fzgx:end hud_draw_course_view_lap_count */
 
-/* fzgx:begin hud_draw_course_view_record */
 static const GXColor hud_course_view_record_color = {0, 0xFF, 0, 0};
 
 /* The first two parameters are not used here. hud_draw_course_view passes them in r3 and r4 (lha), so they are parameters. */
@@ -2947,9 +2865,6 @@ void hud_draw_course_view_record(u32 unused1, s16 unused2, f32 alpha) {
     font_enable_shadow();
     font_printf("%02d;%02d<%03d", (u8) (time >> 0x14U), (u8) (time >> 0xCU), time & 0xFFF);
 }
-/* fzgx:end hud_draw_course_view_record */
-
-/* fzgx:begin hud_draw_course_view */
 
 /* ax_get_dummy_course_record's output: a time as minutes, seconds, milliseconds */
 
@@ -3017,9 +2932,7 @@ void hud_draw_course_view(void) {
     }
     sprite_clear_wide_anchor();
 }
-/* fzgx:end hud_draw_course_view */
 
-/* fzgx:begin hud_init */
 void hud_init(void) {
     s32 i;
 
@@ -3031,9 +2944,7 @@ void hud_init(void) {
         hud_lap_times[i].best_lap = 0;
     }
 }
-/* fzgx:end hud_init */
 
-/* fzgx:begin hud_hide_all */
 void hud_hide_all(void) {
     u32 *p = hud_flags;
     *p++ = 0;
@@ -3041,24 +2952,18 @@ void hud_hide_all(void) {
     *p++ = 0;
     *p++ = 0;
 }
-/* fzgx:end hud_hide_all */
 
-/* fzgx:begin hud_set_lap_time */
 // Sets the lap time of a view.
 
 void hud_set_lap_time(u32 index, u32 value) {
     u32* slots = &hud_lap_times[0].lap_time;
     slots[(index & 0xff) * 3] = value;
 }
-/* fzgx:end hud_set_lap_time */
 
-/* fzgx:begin hud_set_best_lap_time */
 void hud_set_best_lap_time(u32 view, u32 time) {
     hud_lap_times[view & 0xFF].best_lap_time = time;
 }
-/* fzgx:end hud_set_best_lap_time */
 
-/* fzgx:begin hud_draw_course_map_marks */
 void hud_draw_course_map_marks(f32 fov, f32 x, f32 y) {
 
     RaceState *race;
@@ -3155,10 +3060,7 @@ void hud_draw_course_map_marks(f32 fov, f32 x, f32 y) {
         }
     }
 }
-/* fzgx:end hud_draw_course_map_marks */
 
-/* fzgx:begin hud_draw_energy_meter_for_operation */
 void hud_draw_energy_meter_for_operation(s32 car_index) {
     hud_draw_energy_meter(car_index);
 }
-/* fzgx:end hud_draw_energy_meter_for_operation */

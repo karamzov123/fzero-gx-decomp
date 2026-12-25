@@ -3,16 +3,12 @@
 #include "dol/trk_memory.h"
 #include "dol/nubinit.h"
 
-
 #include "dol/trk/trk_buffer.h"
 
 TRKBuffer gTRKMsgBufs[3] __attribute__((aligned(8)));
-extern u32 lbl_80095678[];
 
 DSError TRKReadBuffer(TRKBuffer *msg, void *data, size_t length);
 DSError TRKAppendBuffer(TRKBuffer *msg, const void *data, size_t length);
-
-
 
 static inline DSError TRKReadBuffer_inline(TRKBuffer *msg, void *data, size_t length) {
     DSError error = DS_NoError;

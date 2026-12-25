@@ -64,6 +64,11 @@ Vec3 bg_cas_dice_corners[8] = {
 };
 
 #include "dol/boot_picture.h"
+#include "game/vec3.h"
+#include "mathutil_data.h"
+#include "mathutil_vec_distance_sq.h"
+#include "dolphin/GXVert.h"
+#include "game/rand.h"
 extern u8 ScrefcSetMode(s32 mode, const ScreenCaptureRect *rect, s32 alloc_images);
 extern void screen_effect_set_callback(u8 slot, void (*callback)(void *));
 extern void bg_cas_draw_dice(void *context);
@@ -186,14 +191,6 @@ void bg_cas_init_dice_views(BgCasWork *work) {
         camera_reset_viewport(i);
     }
 }
-
-#include "game/vec3.h"
-
-#include "mathutil_data.h"
-#include "mathutil_vec_distance_sq.h"
-
-#include "dolphin/GXVert.h"
-#include "game/rand.h"
 
 void bg_cas_draw_dice(void *context) {
     s32 view;

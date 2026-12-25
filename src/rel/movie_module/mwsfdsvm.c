@@ -9,7 +9,6 @@
 
 typedef int (*SvmServerFn)(void *object);
 
-
 static int mwg_vbin_fid;
 static int mwg_vsync_fid;
 static int mwg_idle_fid;

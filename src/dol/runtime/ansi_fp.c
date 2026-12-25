@@ -13,17 +13,11 @@ static f64 dec2num_powers_of_ten[8] __attribute__((aligned(8))) = {
 
 f64 __dec2num(const decimal *d);
 
-
-
-
-
 void __num2dec_internal(decimal *d, f64 x);
 
 void __minus_dec(decimal *z, const decimal *x, const decimal *y);
 
 BOOL __equals_dec(const decimal *x, const decimal *y);
-
-
 
 void __two_exp(decimal *result, s32 exp);
 

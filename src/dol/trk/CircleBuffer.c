@@ -3,8 +3,6 @@
 #include "types.h"
 #include "msl/string.h"
 
-
-
 u32 CBGetBytesAvailableForRead(CircleBuffer *cb) {
     return cb->bytes_to_read;
 }

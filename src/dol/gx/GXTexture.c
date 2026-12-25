@@ -19,8 +19,6 @@ u8 GXTexTlutIds[8] = {0x98, 0x99, 0x9A, 0x9B, 0xB8, 0xB9, 0xBA, 0xBB};
 static u8 GX2HWFiltConv[6] = {0x00, 0x04, 0x01, 0x05, 0x02, 0x06};
 static u8 HW2GXFiltConv[8] = {0x00, 0x02, 0x04, 0x00, 0x01, 0x03, 0x05, 0x00};
 
-
-
 static inline void __GXGetTexTileShift(GXTexFmt format, u32 *widthTiles, u32 *heightTiles) {
     switch (format) {
     case GX_TF_I4:
@@ -346,7 +344,6 @@ void GXLoadTexObjPreLoaded(GXTexObj* obj, GXTexRegion* region, GXTexMapID id) {
     u32 img3 = t->image3;
 #endif
 
-
     SET_REG_FIELD(t->mode0, 8, 24, GXTexMode0Ids[id]);
     SET_REG_FIELD(t->mode1, 8, 24, GXTexMode1Ids[id]);
     SET_REG_FIELD(t->image0, 8, 24, GXTexImage0Ids[id]);
@@ -440,7 +437,6 @@ void GXInitTlutRegion(GXTlutRegion* region, u32 tmem_addr, GXTlutSize tlut_size)
     SET_REG_FIELD(t->loadTlut1, 8, 24, 0x65);
 }
 
-
 void GXInvalidateTexAll(void) {
     u32 reg;
     __GXFlushTextureState();
@@ -465,7 +461,6 @@ GXTlutRegionCallback GXSetTlutRegionCallback(GXTlutRegionCallback f) {
     gx->tlutRegionCallback = f;
     return oldcb;
 }
-
 
 static void __SetSURegs(u32 tmap, u32 tcoord) {
     u32 w;

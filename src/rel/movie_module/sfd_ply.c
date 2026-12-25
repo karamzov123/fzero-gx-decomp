@@ -12,7 +12,6 @@
 
 typedef void (*SfdPictureCountFn)(SfdHandle *handle, int picture_type, SfdPlaybackRuntime *runtime);
 
-
 const intptr_t SFPLY_cond_dfl[102] = { /* SFPLY_cond_dfl */
     1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, -3, 1, -4, 1, 0, 3,
     0x1000, 0, 1, 60, 1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 1, 0, -30000, -14000,

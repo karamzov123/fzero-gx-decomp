@@ -5,7 +5,6 @@
 #include "types.h"
 #include "msl/string.h"
 
-
 #include "dol/trk/trk_buffer.h"
 
 struct RequestBuffer {
@@ -61,7 +60,6 @@ enum {
     TRK_READ_FILE_TIMEOUT = 5,
     TRK_WRITE_FILE_TIMEOUT = 5,
 };
-
 
 DSError TRKRequestSend(TRKBuffer *request, MessageBufferID *reply_id, int timeout, int retries,
                     BOOL useTimeout);

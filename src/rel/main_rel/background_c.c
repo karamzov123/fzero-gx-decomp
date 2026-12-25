@@ -6,7 +6,6 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/background.h"
 
-
 PeekZNode *peek_z_list;
 PeekZNode **peek_z_list_tail;
 
@@ -49,7 +48,6 @@ void peek_z_exec(void) {
     peek_z_list = NULL;
     peek_z_list_tail = &peek_z_list;
 }
-
 
 /* Projects camera-space points to clamped screen coordinates. */
 void project_points_to_screen(s32 count, const Vec3 *src, PeekZPoint *dst) {

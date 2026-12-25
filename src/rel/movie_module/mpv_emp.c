@@ -28,7 +28,6 @@ s16 mpv_empty_mb_codes[36] = {
         }                                                                      \
     } while (0)
 
-
 #define READ_WORD(value)                                                       \
     do {                                                                       \
         if (bit_offset != 0) {                                                 \

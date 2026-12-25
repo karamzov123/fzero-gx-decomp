@@ -3,8 +3,6 @@
 #include "msl/stdlib.h"
 #include "sofdec/mpv_context.h"
 
-
-
 /* MWCC lays out .bss objects defined after the code in reverse definition order. */
 
 extern void MPVCDEC_StoreMacroblock(f64 *blocks, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
@@ -465,7 +463,6 @@ void MPVCDEC_GetMacroblockOffset(MPVContext *context, s32 index, MPVBlockOffsets
     s16 luma_stride;
     s16 chroma_stride;
     s32 luma_line;
-
 
     position = &context->macroblock_positions[index];
     column = position->column;

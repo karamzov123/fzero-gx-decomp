@@ -127,7 +127,6 @@ extern void background_draw_joint_model(AvModel *model, Skeleton *skeleton, void
 extern CarProgress *car_get_progress(s32 index);
 #include "mathutil_data.h"
 
-
 static BackgroundNameRule background_big_model_rules[] = {
     {NAME_IS, "OCE_LIGHTMAP_A"},
     {NAME_IS, "OCE_WAVE_PAT_B"},
@@ -861,7 +860,6 @@ CourseModelSet background_saved_lod_a;
 CourseModelSet background_saved_lod_b;
 MotionArchive **background_motions; /* the motions of each kind of skeleton */
 void **background_skeletons; /* the skeleton files */
-
 
 extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void *callback_arg0, void *callback_arg1);
 

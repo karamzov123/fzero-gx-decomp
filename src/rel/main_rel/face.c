@@ -68,12 +68,13 @@ static char *face_link_state_names[45] = {
 u32 face_heap = -1; /* the face heap */
 static u32 face_prev_heap = -1; /* the heap that was current before it */
 
-/* fzgx:begin face_load */
-
 extern s8 car_get_kind(s8 index);
 extern void *car_get_data(s8 index);
 #include "game/story_progress.h"
 #include "minmax.h"
+#include "mathutil_mtxA_translate_col.h"
+#include "mathutil_data.h"
+#include "game/game_main.h"
 
 /* Loads the face texture and model of one car. */
 s32 face_load(u8 car_index) {
@@ -190,9 +191,7 @@ s32 face_load(u8 car_index) {
     av_file_change_dir("..");
     return 1;
 }
-/* fzgx:end face_load */
 
-/* fzgx:begin face_create_heap */
 void face_create_heap(void) {
     uintptr_t result;
 
@@ -201,17 +200,13 @@ void face_create_heap(void) {
     face_heap_memory = result;
     face_heap = OSCreateSubHeap((void *)result, (void *)(result + face_heap_size));
 }
-/* fzgx:end face_create_heap */
 
-/* fzgx:begin face_destroy_heap */
 void face_destroy_heap(void) {
     OSDestroyHeap(face_heap);
     alloc_free_to_heap(__OSCurrHeap, (void *)face_heap_memory, "face.c", 0x152);
     face_heap = -1;
 }
-/* fzgx:end face_destroy_heap */
 
-/* fzgx:begin face_init */
 extern u8 car_get_count(void);
 typedef u8 TexBufferMipFlag;
 
@@ -243,9 +238,6 @@ void face_init(void) {
     }
     face_restore_heap();
 }
-/* fzgx:end face_init */
-
-/* fzgx:begin face_preload */
 
 void face_preload(u8 *racer_colors) {
     s32 color_bit;
@@ -314,9 +306,6 @@ void face_preload(u8 *racer_colors) {
 
     av_file_change_dir("..");
 }
-/* fzgx:end face_preload */
-
-/* fzgx:begin face_load_all */
 
 extern u8 face_get_rank(u32);
 
@@ -428,9 +417,7 @@ void face_load_all(void) {
         face_restore_heap();
     }
 }
-/* fzgx:end face_load_all */
 
-/* fzgx:begin face_free_all */
 void face_free_all(void) {
     s32 i;
     FaceListEntry* obj;
@@ -472,9 +459,6 @@ void face_free_all(void) {
         face_restore_heap();
     }
 }
-/* fzgx:end face_free_all */
-
-/* fzgx:begin face_update_pos */
 
 void face_update_pos(FaceListEntry *face) {
     Vec3 target_offset = { 0.0f, 0.0f, 0.0f };
@@ -518,9 +502,6 @@ void face_update_pos(FaceListEntry *face) {
     }
     face->eye_pos = face->pos;
 }
-/* fzgx:end face_update_pos */
-
-/* fzgx:begin Face */
 
 void Face(void *context) {
     s8 index;
@@ -641,13 +622,6 @@ void Face(void *context) {
         face_restore_heap();
     }
 }
-/* fzgx:end Face */
-
-/* fzgx:begin FaceDisp */
-#include "mathutil_mtxA_translate_col.h"
-
-#include "mathutil_data.h"
-#include "game/game_main.h"
 
 extern f32 car_get_energy(u32);
 extern CarBody *car_get_body(int index);
@@ -807,7 +781,6 @@ void FaceDisp(void *context) {
         face_restore_heap();
     }
 }
-/* fzgx:end FaceDisp */
 
 /* Unknown retail objects: three string literals that nothing reads. Probably a stripped function's, which loaded the
  * face of one story character. */
@@ -815,25 +788,18 @@ static char face_str_goroh[] = "goroh";
 static char face_str_face_cv4_tpl[] = "%s_face_cv4.tpl";
 static char face_str_face_cv5_tpl[] = "%s_face_cv5.tpl";
 
-/* fzgx:begin face_get_entry */
 FaceListEntry *face_get_entry(s32 index) {
     return &face_entries[index];
 }
-/* fzgx:end face_get_entry */
 
-/* fzgx:begin face_is_players_only */
 s32 face_is_players_only(void) {
     return face_players_only;
 }
-/* fzgx:end face_is_players_only */
 
-/* fzgx:begin face_get_entry_count */
 u8 face_get_entry_count(void) {
     return face_entry_count;
 }
-/* fzgx:end face_get_entry_count */
 
-/* fzgx:begin face_find_by_rank */
 FaceListEntry *face_find_by_rank(s32 player) {
     s32 i;
 
@@ -848,9 +814,7 @@ FaceListEntry *face_find_by_rank(s32 player) {
     }
     return 0;
 }
-/* fzgx:end face_find_by_rank */
 
-/* fzgx:begin face_compare_rank */
 // face_compare_rank: 3-way byte comparison (a > b returns 1, a < b returns -1, a == b returns 0)
 s32 face_compare_rank(u8* a, u8* b) {
     u8 va = *a;
@@ -864,9 +828,7 @@ s32 face_compare_rank(u8* a, u8* b) {
     diff_ba = vb - va;
     return (diff_ab | diff_ba) >> 31;
 }
-/* fzgx:end face_compare_rank */
 
-/* fzgx:begin face_get_rank */
 u8 face_get_rank(u32 index) {
     u8 values[4];
     u8 j;
@@ -889,23 +851,16 @@ u8 face_get_rank(u32 index) {
     }
     return car_get_rank(index);
 }
-/* fzgx:end face_get_rank */
 
-/* fzgx:begin face_switch_to_heap */
 // Makes the face heap current and keeps the old one.
 void face_switch_to_heap(void) {
     face_prev_heap = OSSetCurrentHeap(face_heap);
 }
-/* fzgx:end face_switch_to_heap */
 
-/* fzgx:begin face_restore_heap */
 void face_restore_heap(void) {
     OSSetCurrentHeap(face_prev_heap);
 }
-/* fzgx:end face_restore_heap */
 
-/* fzgx:begin face_get_heap */
 u32 face_get_heap(void) {
     return face_heap;
 }
-/* fzgx:end face_get_heap */

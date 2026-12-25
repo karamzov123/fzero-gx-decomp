@@ -2,7 +2,6 @@
 #include <dolphin/card/CARDPriv.h>
 #include "types.h"
 
-
 void EraseCallback(s32 chan, s32 result);
 
 extern CARDControl __CARDBlock[2];
@@ -32,7 +31,6 @@ void WriteCallback(s32 chan, s32 result) {
         callback(chan, result);
     }
 }
-
 
 static inline u16 *__card_get_fat_block_inline(CARDControl *card) { return card->currentFat; }
 
@@ -133,7 +131,6 @@ s32 __CARDFreeBlock(s32 chan, u16 nBlock, CARDCallback callback) {
 }
 
 void EraseCallback(s32 chan, s32 result);
-
 
 s32 __CARDUpdateFatBlock(s32 chan, u16 *fat, CARDCallback callback) {
     CARDControl *card;

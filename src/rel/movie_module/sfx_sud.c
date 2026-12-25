@@ -3,7 +3,6 @@
 
 /* sfx_sud.c (CRI SFX): the picture's user data. */
 
-
 void SFX_SUD_Init(void) {
     SUD_Init();
 }

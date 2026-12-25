@@ -17,9 +17,7 @@
 
 #include "game/game_main.h"
 #include "dolphin/os/OSInternal.h"
-
-
-
+#include "dolphin/GXVert.h"
 
 /* the objects by name: indices into background_lig_entry_rules (background.c) */
 enum {
@@ -121,7 +119,6 @@ s32 bg_lig_register_entry(s32 rule, CourseObject *object) {
     return 1;
 }
 
-#include "dolphin/GXVert.h"
 typedef struct HeapBlock {
 struct HeapBlock *prev;
 struct HeapBlock *next;

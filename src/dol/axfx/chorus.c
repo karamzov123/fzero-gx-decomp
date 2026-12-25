@@ -6,7 +6,6 @@
 #include <stddef.h>
 #endif
 
-
 extern void *(*__AXFXAlloc)(u32);
 extern u32 (*__AXFXFree)(void *);
 const f64 i2fMagic_chorus = 4503601774854144.0;

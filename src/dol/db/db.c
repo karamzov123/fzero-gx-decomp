@@ -32,7 +32,6 @@ void DBInit(void) {
     DBVerbose = 1;
 }
 
-
 void __DBExceptionDestinationAux(void) {
     u32 *contextAddr = (u32 *)0xC0; /* fzgx-allow: A2 zero-page context pointer */
     void *exception_context = (void *)(*contextAddr + 0x80000000);

@@ -24,7 +24,6 @@ AT_EXTERN volatile OSContext *__OSFPUContext AT_ADDRESS(FZGX_ADDR___OSFPUContext
 
 void OSClearContext(register OSContext *context);
 
-
 #ifdef __MWERKS__
 static asm void __OSLoadFPUContext(register u32 dummy, register OSContext *fpuContext) {
     nofralloc

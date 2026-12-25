@@ -88,6 +88,8 @@ extern s32 sels_disp_button_guide_text(s32 draw, s32 x, s32 y, s32 width, s32 he
 extern s32 sels_disp_button_guide_text(s32, s32, s32, s32, const char*);
 #endif
 #include "game/story_progress.h"
+#include "game/mode.h"
+#include "mathutil_data.h"
 
 extern char help_select_settings_english[];
 extern char help_enter_english[];
@@ -205,7 +207,6 @@ void sels_disp_balance_bar_2p(s32 x, s32 y, s32 car, s32 slot);
 
 void sels_disp_balance_bar_4p(s32 x, s32 y, s32 car, s32 slot);
 
-
 void sels_disp_player_window_2p(s32 x, s32 y, s32 idx);
 
 void sels_disp_player_window_4p(s32 x, s32 y, s32 idx);
@@ -258,7 +259,6 @@ u8 sels_get_player_order(u8 player);
 void sels_disp_own_player_name(SelMachineConfig *ctx);
 EmbProjection *sels_get_emb_projection(u8 slot);
 /* Imported data, string literals restored by tools/consolidate/data_strings.py; provenance in state/dataimports/. */
-
 
 char *sels_link_state_names[45] = {
     "NON",
@@ -857,7 +857,6 @@ char sels_str_debug_star[3] = "*\n";
 
 char sels_str_format_d[3] = "%d";
 
-
 /* Shift-JIS: カラー. */
 
 u32 sels_music_toggle_time;
@@ -982,9 +981,6 @@ s32 sels_rob_view_callback(void *context) {
 }
 
 extern void car_draw(Car *car, s8 lod, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
-
-#include "game/mode.h"
-#include "mathutil_data.h"
 
 /* Unsigned preview angles, indexed by player slot. */
 u16 sels_car_view_angle[4];
@@ -1167,7 +1163,6 @@ void SelS_MachineConfigDisp(void *ctx) {
         sels_disp_machine_config(ctx);
     }
 }
-
 
 void sels_disp_machine_config_ac(SelMachineConfig *ctx) {
     s32 is_ax_record;
@@ -1401,7 +1396,6 @@ void sels_disp_machine_config(SelMachineConfig *ctx) {
     }
 }
 
-
 void sels_disp_other_player_names(void) {
     FontDrawPacket packet;
     char buf[17];
@@ -1460,7 +1454,6 @@ void sels_disp_other_player_names(void) {
 }
 
 /* Imported data, string literals restored by tools/consolidate/data_strings.py; provenance in state/dataimports/. */
-
 
 void sels_disp_tatebou(s32 left, s32 top, u8 page) {
     s32 y_offsets[2][4] = {{44, 158, 245, 378}, {16, 158, 228, 378}};
@@ -2945,7 +2938,6 @@ void sels_disp_message_bar_sized(const char *message, s32 ac_mode) {
         SprToBuf(&p);
     }
 }
-
 
 void sels_disp_player_window_2p(s32 x, s32 y, s32 idx) {
     s32 py;
@@ -4931,7 +4923,6 @@ void sels_disp_own_player_name(SelMachineConfig *ctx) {
     font_print_fit_width(124.0f, textp);
 }
 
-
 // Draws nothing when the car is unavailable.
 static const GXColor sels_car_param_graph_color = {0xFF, 0xFF, 0x00, 0x00};
 
@@ -5103,7 +5094,6 @@ void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32
     }
     SprToBuf(&packet);
 }
-
 
 /* A threshold and its label in English, German, French, Spanish, Italian, Japanese. */
 typedef struct {

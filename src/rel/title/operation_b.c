@@ -15,8 +15,6 @@
 #include "rel/main_rel/sound_se.h"
 #include "font.h"
 
-
-
 #include "game/mode.h"
 #include "game/pad.h"
 extern GamePad pad_buttons[4];

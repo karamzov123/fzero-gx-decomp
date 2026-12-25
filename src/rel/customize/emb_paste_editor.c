@@ -71,8 +71,6 @@
 #define PASTE_FINISH             0x800000
 #define PASTE_SAVE               0x400000
 
-
-
 /* emb_paste_state: the editor state (0x68 bytes). */
 typedef struct {
     TaskManager *main_event_manager;
@@ -109,7 +107,6 @@ typedef struct {
     u8 pad_52[0x16];
 } PasteState;
 
-
 /* emb_paste_emblem_banks: the emblem banks of the library (two memory card rows and the disc). */
 typedef struct {
     u16 count;
@@ -139,11 +136,9 @@ typedef struct {
     void (*update)(void);
 } PasteStateHandler;
 
-
 #include "game/mode.h"
 
 #include "game/game_main.h"
-
 
 extern void car_draw(Car *car, s8 lod, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
 #include "dol/mtx.h"
@@ -1227,7 +1222,6 @@ s16 emb_paste_count_emblems(MachineEmblem *entry) {
     return count;
 }
 
-
 /* copies one card entry's 0x2000-byte block into a new allocation of its bank */
 /* REVIEW NOTE: inferred helper. Retail .data has the file name literal ahead of the row states defined below, so a
  * function that names the file was compiled before them; only its copies inlined through copy_row are left. */
@@ -1585,7 +1579,6 @@ void emb_paste_update_overwrite_confirm(void) {
     }
 }
 
-
 static inline void emb_paste_update_emblem_count(void) {
     s16 i;
     s16 n = 0;
@@ -1704,7 +1697,6 @@ void emb_paste_update_apply(void) {
         }
     }
 }
-
 
 void emb_paste_update_save(void) {
     s32 idx;
@@ -1871,7 +1863,6 @@ void emb_paste_copy_part_emblems(s16 skip_index, s16 part, MachineEmblem *src, M
         }
     }
 }
-
 
 /* REVIEW NOTE: F-Zero AX (disc GFZJ8P Rev C, fzD.customize.rel 0x9001BFEC) does not call the vector setter in its version of
  * this function, and its code here differs. The use of vec_set_xyz is inferred from GX's own code: the

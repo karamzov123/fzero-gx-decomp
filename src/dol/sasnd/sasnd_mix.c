@@ -5,7 +5,6 @@
 #include "dolphin/os/OSInterrupt.h"
 #include "dolphin/ax.h"
 
-
 s32 SndCalcNoteLevel(SndNote *note, u8 bankIndex);
 
 #define stop_voice(i) \

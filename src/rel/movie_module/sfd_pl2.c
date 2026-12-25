@@ -4,7 +4,6 @@
 /* sfd_pl2.c (CRI SFD): standby, pause and channels. The library is compiled with deferred inlining, so
  * this file is in the opposite order of the retail code. */
 
-
 int SFPL2_Pause(SfdHandle *handle, int state);
 
 int SFD_GetPaStat(SfdHandle *handle) {

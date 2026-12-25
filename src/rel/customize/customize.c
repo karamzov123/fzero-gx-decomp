@@ -88,7 +88,6 @@
 #define CUSTOMIZE_CONFIRM_SCALE font_set_z(0.08f);
 #endif
 
-
 /* ---- other TUs (prototypes from their definitions) ---- */
 u8 game_progress_is_music_in_shop(s32); /* rel/main_rel/spline_d.c */
 extern s16 game_progress_count_owned_cars(void);
@@ -4015,7 +4014,6 @@ s32 customize_update_colch_menu(void) {
 }
 
 /* ==== customize_colch_menu_main ==== */
-
 
 /* Draws the dialog text MSG with the current save slot name. */
 #define DIALOG_DRAW(MSGTBL)                             \

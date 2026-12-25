@@ -3,7 +3,6 @@
 #include "types.h"
 #include "msl/double_words.h"
 
-
 #include "msl/errno.h"
 
 static const double two54 = 1.80143985094819840000e+16;

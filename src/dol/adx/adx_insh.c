@@ -3,15 +3,6 @@
 #include "msl/string.h"
 #include "sofdec/adxt.h"
 
-
-
-
-
-
-
-
-
-
 extern unsigned char adxt_sfa_header_input_buffer[0x40];
 
 extern unsigned char adxt_sfa_header_output_buffer[0x400];

@@ -11,7 +11,6 @@ void *gTRKInputPendingPtr;
 extern char trk_str_dispatch_command[];
 extern char trk_str_dispatch_complete[];
 
-
 s32 TRKTestForPacket(void);
 
 static inline void TRKSetBufferUsed(TRKBuffer *msg, BOOL state);

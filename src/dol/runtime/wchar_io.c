@@ -1,9 +1,7 @@
 #include "types.h"
 #include <types.h>
 
-
 // __close_console: returns a constant.
-
 
 #include "msl/file.h"
 #include "dolphin/os/OSInternal.h"

@@ -4,7 +4,6 @@
 /* sfd_uo.c (CRI SFD): the transport of user output. The library is compiled with deferred
  * inlining, so this file is in the opposite order of the retail code. */
 
-
 int SFUO_Init(SfdHandle *handle);
 int SFUO_Finish(SfdHandle *handle);
 int SFUO_ExecServer(SfdHandle *handle);

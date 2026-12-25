@@ -307,7 +307,6 @@ Found:
     return 1;
 }
 
-
 BOOL Undo(OSModuleHeader *newModule, OSModuleHeader *module);
 
 BOOL OSUnlink(OSModuleInfo *oldModule) {

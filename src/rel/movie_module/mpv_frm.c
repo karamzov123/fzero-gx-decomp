@@ -6,15 +6,6 @@
 #include "sofdec/uty_ppc.h"
 #include "sofdec/mpv_context.h"
 
-
-
-
-
-
-
-
-
-
 // MPV_FrmStub: empty in retail (single blr).
 void MPV_FrmStub(void) {
 }

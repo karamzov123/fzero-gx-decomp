@@ -5,9 +5,7 @@
 #include "dolphin/hw_regs.h"
 #include <dolphin/types.h>
 
-
 // Hardware or OS state can change asynchronously.
-
 
 static inline u32 DBGEXISelect(u32 freq) {
     u32 state = __EXIRegs[10];
@@ -41,15 +39,11 @@ static inline BOOL _DBGReadStatus(u32 *p1) {
     return !((failed) != 0);
 }
 
+// Hardware or OS state can change asynchronously.
 
 // Hardware or OS state can change asynchronously.
 
-
 // Hardware or OS state can change asynchronously.
-
-
-// Hardware or OS state can change asynchronously.
-
 
 // AMC_IsStub: returns a constant.
 

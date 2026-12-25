@@ -13,7 +13,6 @@ void mps_dec_init_noop(void) {
 void mps_dec_finish_noop(void) {
 }
 
-
 int MPS_DecHd(MpsHandle *handle, const u8 *data, int size, int *offset, int *flags) {
     int count;
     int processed;

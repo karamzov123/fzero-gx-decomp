@@ -6,11 +6,9 @@
 #include <dolphin/os/OSCache.h>
 #include <dolphin/os/OSRtc.h>
 
-
 u16 __CARDGetFontEncode();
 
 extern CARDControl __CARDBlock[2];
-
 
 s32 VerifyID(CARDControl *card);
 

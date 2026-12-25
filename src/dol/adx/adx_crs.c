@@ -1,7 +1,6 @@
 #include "sofdec/svm.h"
 #include "types.h"
 
-
 void ADXCRS_Unlock(void) {
     SVM_Unlock();
 }

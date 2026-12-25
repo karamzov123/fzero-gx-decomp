@@ -9,7 +9,6 @@
 #include <dolphin/types.h>
 #include "dolphin/hw_regs.h"
 
-
 void __AI_SRC_INIT(void);
 void __AICallbackStackSwitch(register AIDCallback cb);
 

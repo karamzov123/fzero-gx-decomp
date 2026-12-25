@@ -30,11 +30,9 @@
 #define MIXER_AUXB_S_RAMP 0x2000
 #define MIXER_DPL2 0x4000
 
-
 u32 __MIXSoundMode;
 s32 __MIXDvdStreamAttenUser;
 s32 __MIXDvdStreamAttenCurrent;
-
 
 struct MIXChannel {
     AXVPB *voice;
@@ -232,8 +230,6 @@ static inline u32 __MIXGetVolume(s32 attenuation) {
     }
     return volume;
 }
-
-
 
 void __MIXSetPan(struct MIXChannel *channel) {
     u32 pan = channel->pan;

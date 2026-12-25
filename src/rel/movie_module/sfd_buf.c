@@ -4,7 +4,6 @@
 /* sfd_buf.c (CRI SFD): the buffers of a handle. The library is compiled with deferred inlining, so this
  * file is in the opposite order of the retail code. */
 
-
 void SFBUF_Init(int *work) {
 }
 

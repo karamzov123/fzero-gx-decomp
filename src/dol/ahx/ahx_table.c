@@ -4191,7 +4191,6 @@ u32 ahxSampleMasks[10] = {
     0x00000000U, 0x00000001U, 0x00000003U, 0x00000007U, 0x0000000FU, 0x0000001FU, 0x0000003FU, 0x0000007FU, 0x000000FFU, 0x00000000U
 };
 
-
 AhxSynthFn ahxSynthWindowFuncs[16] = {
     AhxSynthWindowPos0,
     AhxSynthWindowPos1,

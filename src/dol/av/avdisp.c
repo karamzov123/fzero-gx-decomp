@@ -39,8 +39,6 @@ typedef struct AvModelFile {
     AvModelEntry entries[1];
 } AvModelFile;
 
-
-
 typedef struct AvTextureList AvTextureList;
 
 /* GXCullMode values. */
@@ -62,7 +60,6 @@ s32 av_disp_skip_material;
 AvDrawCallback av_disp_draw_callback;
 
 #include "mathutil_data.h"
-
 
 void av_disp_clear_mtx_buffers(void);
 #ifdef __MWERKS__

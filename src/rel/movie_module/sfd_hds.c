@@ -3,7 +3,6 @@
 #include "sofdec/sfd_handle.h"
 #include "sofdec/sfh.h"
 
-
 u8 sfd_hds_handle_work[0x20 * sizeof(SFHHandle) + 8] __attribute__((aligned(8)));
 
 static inline SfdHeaderState *sfhds_GetSeekHeader(SfdHandle *handle) {

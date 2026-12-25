@@ -1,7 +1,6 @@
 #include "dolphin/card/CARDPriv.h"
 #include <dolphin/card/CARDPriv.h>
 
-
 u16 __CARDVendorID = 0xFFFF;
 #if VERSION == VERSION_PAL
 u8 __CARDPermMask = 0x1C;
@@ -27,7 +26,6 @@ s32 CARDGetSerialNo(s32 chan, u64 *serialNo) {
     *serialNo = code;
     return __CARDPutControlBlock(card, 0);
 }
-
 
 #if VERSION == VERSION_PAL
 #define CARDCheckAttr(attr, flag) ((u32)((attr) & (flag)) != 0)

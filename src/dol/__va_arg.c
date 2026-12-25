@@ -1,7 +1,6 @@
 #include "dol/av.h"
 #include "types.h"
 
-
 typedef struct MkVaListState {
     signed char gpr;
     signed char fpr;

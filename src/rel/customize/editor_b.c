@@ -19,7 +19,6 @@
 #define PICKER_ON_PALETTE 0x40000000
 #define PICKER_CUSTOM_COLOR 0x20000000  /* shows the mixed colour, not one of the palette */
 
-
 typedef struct {
     GXColor prev;
     GXColor cur;
@@ -53,7 +52,6 @@ GXColor color_picker_palette[16] = {
 };
 
 ColorPicker color_picker;
-
 
 void color_picker_init(void) {
     color_picker.flags = PICKER_ON_PALETTE;
@@ -202,7 +200,6 @@ void color_picker_use_custom_color(void) {
     color_picker.color_blend = 0.0f;
     color_picker.flags |= PICKER_CUSTOM_COLOR;
 }
-
 
 #if VERSION == VERSION_PAL
 /* The letters of the green and blue sliders: PAL shows them in the menu's language. */

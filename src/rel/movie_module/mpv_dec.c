@@ -29,7 +29,6 @@ static inline void mpvdec_InitMacroblockReader(const u8 *data, int extra_offset,
     }
 }
 
-
 void mpvdec_DecodeIMacroblocks(MPVContext *context, SJ *stream) {
     SJCK rest_chunk_a;
     SJCK rest_chunk_b;

@@ -107,7 +107,6 @@ typedef struct GhostPartIds {
 
 #include "game/game_main.h"
 
-
 void ghost_draw_cars(void);
 #include "rel/main_rel/task_manager.h"
 void GhostCalc(void *context);
@@ -216,7 +215,6 @@ MemcardFileMenu ghost_file_menu;
 volatile s32 ghost_aram_transfer_done; /* fzgx-allow: S2 set asynchronously by an ARQ callback */
 char ghost_labels[5][0x11];
 s32 ghost_story_start_timer[158];
-
 
 /* The TU owns its .bss run 0x7B180..0x7E9E8, in retail order (law 14): the explicit-zero scalars come first, in
  * definition order; the other objects follow in first-reference order. */
@@ -1004,7 +1002,6 @@ u32 ghost_get_count(void) {
     return (ghost_active != 0) ? ghost_count : 0;
 }
 
-
 void *ghost_get_pos(u32 i) {
     u32 n;
     u32 c;
@@ -1105,7 +1102,6 @@ void ghost_clear_race_ghosts(void) {
 #endif
 
 /* Retail .data after the group's literals: strings that later functions of this TU use. */
-
 
 #undef REL_MAIN_REL_PHYS_H
 
@@ -1261,7 +1257,6 @@ int ghost_count_for_course(void) {
 
     return result;
 }
-
 
 #if VERSION == VERSION_JPN
 /* GFZJ01 defines the "no ghost data" table (ghost_staff_labels) first, so the staff labels sit in ghost_select_titles. */
@@ -1564,9 +1559,7 @@ s32 ghost_is_list_requested(void) {
     return ghost_list_requested;
 }
 
-
 /* the retail TU's .data up to this function's last string: MWCC addresses it off one section base */
-
 
 static inline void ghost_free_buffer(void **buffer, s32 line) {
     if (*buffer != NULL) {
@@ -1653,7 +1646,6 @@ void ghost_store_selected(void)
     ghost_clear_selected();
 }
 
-
 void ghost_calc_idle(void) {
 }
 
@@ -1667,7 +1659,6 @@ void ghost_calc_start(void)
     CarBody *pe;
     CarPart **pc;
     u32 i;
-    
 
     ghost_run_is_finished = 0;
     ghost_result = 0;
@@ -1874,9 +1865,7 @@ void ghost_calc_race(void) {
 #undef CHECK_SIZE
 #undef CHECK_OFFSET
 
-
 /* the retail TU .data ahead of the string literals */
-
 
 #define gfade(d) (2.0f * (CLAMP_LOW_FIRST((d) - 15.0f, 0.0f, 5e+01f) / 35.0f))
 
@@ -2137,7 +2126,6 @@ void ghost_disp_race(void) {
 #undef SCREEN_SCALE
 #undef SIGN_CHAR
 
-
 void ghost_calc_play(void) {
     s32 i;
 
@@ -2155,7 +2143,6 @@ void ghost_calc_play(void) {
         ghost_update_car_body(&ghost_car_bodies[i], i, &ghost_body_positions[i], &ghost_car_positions[i], ghost_body_matrices[i]);
     }
 }
-
 
 static inline f32 ghost_fade_by_dist_sq(f32 value) { return 2.0f*(CLAMP_LOW_FIRST(value-15.0f, 0.0f, 50.0f)/35.0f); }
 
@@ -2426,7 +2413,6 @@ void ghost_calc_finish(void)
     return;
 }
 
-
 void ghost_disp_finish(void) {
 }
 
@@ -2561,14 +2547,11 @@ void ghost_disp_save_menu(void) {
 void ghost_calc_save_fill(void) {
 }
 
-
 /* the retail TU's .data objects this function uses, at their retail offsets, so MWCC addresses them off one
  * section base; its .bss primer comes first, which gives the .bss base r30 and the .data base r29 as in retail */
 
-
 /* the retail TU's .bss objects this function uses, at their retail offsets, so MWCC addresses them off one
  * section base */
-
 
 void ghost_disp_save_fill(void) {
     f32 a;
@@ -2613,7 +2596,6 @@ void ghost_disp_save_fill(void) {
 void ghost_calc_save_request(void) {
 }
 
-
 void ghost_disp_save_request(void) {
     GhostFrame **p;
     u32 i;
@@ -2621,7 +2603,6 @@ void ghost_disp_save_request(void) {
     GhostData *ghost;
     MemcardFileMenu *o;
 
-    
     ghost_draw_cars();
     ghost = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostData), "ghost.c", GHOST_LINE(0xf14));
     ghost_save_buffer = ghost;
@@ -2642,7 +2623,6 @@ void ghost_disp_save_request(void) {
     }
     ghost_state_id = GHOST_SAVE_WAIT;
 }
-
 
 void ghost_calc_save_wait(void) {
 }
@@ -2681,7 +2661,6 @@ void ghost_disp_save_end(void) {
     bitmap_cache_close(IMAGE_GROUP_ADVAC);
     bitmap_destroy_heap(IMAGE_GROUP_ADVAC);
 }
-
 
 void ghost_calc_save_error(void) {
 }
@@ -2725,7 +2704,6 @@ void ghost_reset(void) {
 
 void ghost_calc_decode_selected(void) {
 }
-
 
 static inline void ghost_store_frame(u32 idx, u32 i, GhostFrame *rec, u32 *x, u32 *y, u32 *z) {
     ghost_unpack_pos(rec->pos_packed, x, y, z);
@@ -2828,7 +2806,6 @@ void ghost_disp_decode_selected(void) {
 void ghost_calc_setup_playback(void) {
 }
 
-
 void ghost_setup_playback(void) {
     u32 i;
     u32 load_count;
@@ -2837,7 +2814,6 @@ void ghost_setup_playback(void) {
     char name[0x20];
     char text[0x30];
     u8 buf[0xa20] __attribute__((aligned(32)));
-
 
     load_count = 0;
     for (i = 0; i < ghost_count; i++) {
@@ -2905,7 +2881,6 @@ void ghost_setup_playback(void) {
     ghost_race_setup_mode = 0;
     ghost_state_id = -1;
 }
-
 
 static inline void ghost_unpack_frame(u32 idx, u32 i, GhostFrame *rec) {
     u32 z;
@@ -3007,7 +2982,6 @@ void ghost_decode_file(void) {
     alloc_free_to_heap(__OSCurrHeap, buf, "ghost.c", GHOST_LINE(0x10D7));
     alloc_free_to_heap(__OSCurrHeap, ghost_file_buffer, "ghost.c", GHOST_LINE(0x10D8));
 }
-
 
 s32 ghost_eval_pos(s32 i, V3 *out) {
     u16 *frames;
@@ -3215,7 +3189,6 @@ void ghost_update_car_body(CarBody *body, s32 index, Vec3 *pos, Vec3 *prev_pos, 
     mathutil_mtxA_to_mtx(body->mtx);
 }
 
-
 u32 ghost_is_spin_attack_sample_due(void) {
     u32 value = ghost_spin_attack_frames;
 
@@ -3330,7 +3303,6 @@ void ghost_aram_done(uintptr_t request) {
     ghost_aram_transfer_done = 1;
 }
 
-
 void ghost_write_aram(u32 aramAddr, GhostData *buf, u32 len) {
     u32 result;
     ARQRequest request;
@@ -3346,7 +3318,6 @@ void ghost_write_aram(u32 aramAddr, GhostData *buf, u32 len) {
     }
     ARQSetChunkSize(result);
 }
-
 
 static inline void ghost_read_aram(GhostData *buf, u32 addr, u32 len) {
     ARQRequest work;
@@ -3364,7 +3335,6 @@ static inline void ghost_read_aram(GhostData *buf, u32 addr, u32 len) {
     }
     ARQSetChunkSize(old);
 }
-
 
 void ghost_read_selected(void) {
     GhostData *buffer;
@@ -3391,7 +3361,6 @@ s32 ghost_get_staff_result(void) {
     return ghost_staff_result;
 }
 
-
 s32 ghost_get_result(void) {
     f32 a;
     u8 b;
@@ -3411,7 +3380,6 @@ s32 ghost_get_result(void) {
     }
     return ghost_result;
 }
-
 
 /* LOST CODE (docs/LOST_CODE.md): the functions that printed these strings are gone. Only the strings are left.
  * STRIPPED-FUNCTION STAND-IN, not original code. The retail linker removed the functions that printed these
@@ -3442,7 +3410,6 @@ char *ghost_get_label(s32 index) {
     }
     return ghost_labels[index];
 }
-
 
 s32 ghost_is_shown(void) {
     return ghost_shown;
@@ -3656,9 +3623,7 @@ void ghost_reset_story_start_timer(void) {
     ghost_story_start_timer[0] = 0;
 }
 
-
 /* One per-player camera record, 0x620 bytes (stride used by ghost_calc_play). */
-
 
 void StoryGhostStartDisp(void) {
     f32 mtx[3][4];

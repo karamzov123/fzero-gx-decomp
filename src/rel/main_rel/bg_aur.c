@@ -790,7 +790,6 @@ s32 bg_aur_register_model(s32 kind, AvModelEntry *entry) {
     return 1;
 }
 
-
 /* the objects by name: indices into background_ele_entry_rules (background.c) */
 enum {
     AUR_ENTRY_PATLAMP_A,

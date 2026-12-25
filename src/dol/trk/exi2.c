@@ -3,7 +3,6 @@
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
 
-
 static u8 exi2InputPending;
 static BOOL exi2ReadStarted;
 static void (*exi2Notify)(s32);

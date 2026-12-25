@@ -17,8 +17,6 @@ struct LSCStatCallback {
 
 struct LSCStatCallback lsc_stat_callback;
 
-
-
 void LSC_SetLpFlg(LSCObject *lsc, s32 loop) {
     if (lsc == NULL) {
         LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");

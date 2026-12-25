@@ -21,7 +21,6 @@ ResetState reset_state;
 
 u8 mdlload_model_count;
 
-/* fzgx:begin reset_exec */
 #define RESET_AREA ((u8 *)((u32)0x8070 << 16))
 
 // Completes an accepted reset request and transfers control to the reset system.
@@ -66,9 +65,7 @@ void reset_exec(void) {
         reset_restart_system(state);
     }
 }
-/* fzgx:end reset_exec */
 
-/* fzgx:begin reset_check */
 void reset_check(PADStatus *pads) {
     PADStatus *pad;
     ResetState *state = &reset_state;
@@ -115,9 +112,7 @@ void reset_check(PADStatus *pads) {
     }
 #endif
 }
-/* fzgx:end reset_check */
 
-/* fzgx:begin reset_force */
 #define RESET_AREA ((u8 *)((u32)0x8070 << 16))
 
 void reset_force(void) {
@@ -126,10 +121,7 @@ void reset_force(void) {
     state->requested = 1;
     reset_restart_system(state);
 }
-/* fzgx:end reset_force */
 
-/* fzgx:begin reset_is_requested */
 s32 reset_is_requested(void) {
     return reset_state.requested;
 }
-/* fzgx:end reset_is_requested */

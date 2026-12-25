@@ -3,18 +3,15 @@
 #include "ppc_intrinsics.h"
 #include "msl/double_words.h"
 
-
 static const double one = 1.00000000000000000000e+00;
 
 static const double pio4 = 7.85398163397448278999e-01;
 
 static const double pio4lo = 3.06161699786838301793e-17;
 
-
 static inline double fabs(double x) {
     return PPC_FABS(x);
 }
-
 
 f64 cos_double(f64 value) {
     f64 parts[2];

@@ -33,7 +33,6 @@
 #include "rel/main_rel/game_api.h"
 #include "game/language.h"
 
-
 extern u32 game_result_input_frames;
 extern u16 game_view_end_timers[4];
 
@@ -443,14 +442,11 @@ char *result_get_wide_char(u8 *text) {
 }
 #endif
 
-/* fzgx:begin result_init */
 void result_init(void) {
     result_name_entry_pending = 1;
     result_prev_mode = 0xFF;
 }
-/* fzgx:end result_init */
 
-/* fzgx:begin GameResultCtrl */
 void GameResultCtrl(void *context) {
     s32 flag = 1;
 
@@ -487,9 +483,7 @@ void GameResultCtrl(void *context) {
         }
     }
 }
-/* fzgx:end GameResultCtrl */
 
-/* fzgx:begin result_list_reset_scroll */
 // Reset the static display state to its initial values.
 void result_list_reset_scroll(void) {
     result_list_race_target = 0;
@@ -499,9 +493,7 @@ void result_list_reset_scroll(void) {
     result_list_race_shown = 0;
     result_list_total_shown = 0;
 }
-/* fzgx:end result_list_reset_scroll */
 
-/* fzgx:begin result_list_set_page_rows */
 /* Rows on one page of a mode's list. */
 void result_list_set_page_rows(u8 mode) {
     if (mode_current == MD_SEL) {
@@ -525,24 +517,16 @@ void result_list_set_page_rows(u8 mode) {
         return;
     }
 }
-/* fzgx:end result_list_set_page_rows */
 
-/* fzgx:begin result_none_init */
 void result_none_init(void) {
 }
-/* fzgx:end result_none_init */
 
-/* fzgx:begin result_none_main */
 void result_none_main(void) {
 }
-/* fzgx:end result_none_main */
 
-/* fzgx:begin result_none_exit */
 void result_none_exit(void) {
 }
-/* fzgx:end result_none_exit */
 
-/* fzgx:begin result_time_init */
 void result_time_init(void) {
     s32 index;
     s32 value;
@@ -560,9 +544,7 @@ void result_time_init(void) {
         }
     }
 }
-/* fzgx:end result_time_init */
 
-/* fzgx:begin result_time_main */
 /* Entries of the list on show. */
 #define LIST_COUNT() (result_mode == RESULT_MODE_VS_TOTAL ? game_race_state.player_count : game_race_state.racer_count)
 
@@ -677,14 +659,10 @@ void result_time_main(void) {
         }
     }
 }
-/* fzgx:end result_time_main */
 
-/* fzgx:begin result_time_exit */
 void result_time_exit(void) {
 }
-/* fzgx:end result_time_exit */
 
-/* fzgx:begin result_list_update_scroll */
 void result_list_update_scroll(u8 count, s32 ease_scroll, u32 start_delay, u32 end_frame, s32 final_return_flag, s32 is_total)
 {
     f32 *pos;
@@ -778,9 +756,7 @@ void result_list_update_scroll(u8 count, s32 ease_scroll, u32 start_delay, u32 e
         return;
     }
 }
-/* fzgx:end result_list_update_scroll */
 
-/* fzgx:begin result_gp_rank_init */
 void result_gp_rank_init(void) {
     if (result_list_race_shown != 0) {
         result_anim_start_frame = game_anim_frame_count - 0xbe;
@@ -789,9 +765,7 @@ void result_gp_rank_init(void) {
         result_list_race_shown = 1;
     }
 }
-/* fzgx:end result_gp_rank_init */
 
-/* fzgx:begin result_gp_rank_main */
 void result_gp_rank_main(void) {
     result_list_update_scroll(LIST_COUNT(), 1, 30, 180, 1, 0);
     if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) && !PAD_BIT(pad_any_buttons.pressed.buttons, PAD_START)) {
@@ -806,14 +780,10 @@ void result_gp_rank_main(void) {
         sound_se_play(SE_RESULT_NEXT);
     }
 }
-/* fzgx:end result_gp_rank_main */
 
-/* fzgx:begin result_gp_rank_exit */
 void result_gp_rank_exit(void) {
 }
-/* fzgx:end result_gp_rank_exit */
 
-/* fzgx:begin result_gp_total_init */
 void result_gp_total_init(void) {
     int flag = result_list_total_shown;
 
@@ -824,9 +794,7 @@ void result_gp_total_init(void) {
         result_list_total_shown = 1;
     }
 }
-/* fzgx:end result_gp_total_init */
 
-/* fzgx:begin result_gp_total_main */
 void result_gp_total_main(void) {
     game_calc_standings();
     if (game_exit_requested != 0) {
@@ -845,15 +813,9 @@ void result_gp_total_main(void) {
         sound_se_play(SE_RESULT_NEXT);
     }
 }
-/* fzgx:end result_gp_total_main */
 
-/* fzgx:begin result_gp_total_exit */
 void result_gp_total_exit(void) {
 }
-/* fzgx:end result_gp_total_exit */
-
-/* fzgx:begin result_vs_rank_init */
-
 
 void result_vs_rank_init(void) {
     s32 i;
@@ -883,9 +845,7 @@ void result_vs_rank_init(void) {
         result_list_race_shown = 1;
     }
 }
-/* fzgx:end result_vs_rank_init */
 
-/* fzgx:begin result_vs_rank_main */
 void result_vs_rank_main(void) {
     if (game_exit_requested != 0) {
         return;
@@ -900,14 +860,10 @@ void result_vs_rank_main(void) {
         }
     }
 }
-/* fzgx:end result_vs_rank_main */
 
-/* fzgx:begin result_vs_rank_exit */
 void result_vs_rank_exit(void) {
 }
-/* fzgx:end result_vs_rank_exit */
 
-/* fzgx:begin result_vs_total_init */
 void result_vs_total_init(void) {
     s32 flag = result_list_total_shown;
     if (flag != 0) {
@@ -917,9 +873,7 @@ void result_vs_total_init(void) {
         result_list_total_shown = 1;
     }
 }
-/* fzgx:end result_vs_total_init */
 
-/* fzgx:begin result_vs_total_main */
 void result_vs_total_main(void) {
     game_calc_standings();
     if (game_exit_requested != 0) {
@@ -938,14 +892,9 @@ void result_vs_total_main(void) {
         sound_se_play(SE_RESULT_NEXT);
     }
 }
-/* fzgx:end result_vs_total_main */
 
-/* fzgx:begin result_vs_total_exit */
 void result_vs_total_exit(void) {
 }
-/* fzgx:end result_vs_total_exit */
-
-/* fzgx:begin result_ranking_init */
 
 void result_ranking_init(void) {
     result_list_race_target = 0;
@@ -955,9 +904,7 @@ void result_ranking_init(void) {
     result_anim_start_frame = game_anim_frame_count;
     result_tm_rank_init();
 }
-/* fzgx:end result_ranking_init */
 
-/* fzgx:begin result_ranking_update */
 void result_ranking_update(u8 *sel, s16 port) {
     result_ranking_update_input(port, sel, 1);
     if ((pad_buttons[port].pressed.buttons >> PAD_Z) & 1) {
@@ -965,21 +912,15 @@ void result_ranking_update(u8 *sel, s16 port) {
     }
     result_list_update_scroll(10, 1, 30, 180, 0, 0);
 }
-/* fzgx:end result_ranking_update */
 
-/* fzgx:begin result_ranking_update_course */
 void result_ranking_update_course(u8 *sel, s16 port) {
     result_ranking_update_input(port, sel, 0);
 }
-/* fzgx:end result_ranking_update_course */
 
-/* fzgx:begin result_ranking_exit */
 void result_ranking_exit(void) {
     result_tm_rank_exit();
 }
-/* fzgx:end result_ranking_exit */
 
-/* fzgx:begin result_ranking_reload */
 void result_ranking_reload(const u8 *course) {
     result_list_race_target = 0;
     result_list_race_target -= result_page_rows / 2 - 1;
@@ -990,9 +931,7 @@ void result_ranking_reload(const u8 *course) {
     result_ranking_scroll_page = 0;
     result_anim_start_frame = game_anim_frame_count;
 }
-/* fzgx:end result_ranking_reload */
 
-/* fzgx:begin result_tm_rank_init */
 void result_tm_rank_init(void) {
     result_ranking_car = 42;
     result_ranking_sort = 0;
@@ -1008,9 +947,7 @@ void result_tm_rank_init(void) {
         result_list_race_shown = 1;
     }
 }
-/* fzgx:end result_tm_rank_init */
 
-/* fzgx:begin result_tm_rank_main */
 void result_tm_rank_main(void) {
     GamePad *first_pad;
 
@@ -1033,17 +970,13 @@ void result_tm_rank_main(void) {
         }
     }
 }
-/* fzgx:end result_tm_rank_main */
 
-/* fzgx:begin result_tm_rank_exit */
 void result_tm_rank_exit(void) {
     if (result_mode != RESULT_MODE_TIME) {
         result_name_entry_pending = 1;
     }
 }
-/* fzgx:end result_tm_rank_exit */
 
-/* fzgx:begin result_ranking_update_input */
 void result_ranking_update_input(s16 port, u8 *sel, s32 allow_sort) {
     s32 right;
     s32 left;
@@ -1133,9 +1066,7 @@ void result_ranking_update_input(s16 port, u8 *sel, s32 allow_sort) {
         }
     }
 }
-/* fzgx:end result_ranking_update_input */
 
-/* fzgx:begin result_tm_input_init */
 #if VERSION == VERSION_USA
 #define IS_ONE_BYTE(c) ((c) < 0x80)
 #define TO_WIDE(src) to_wide(*(src))
@@ -1253,9 +1184,7 @@ void result_tm_input_init(void) {
         }
     }
 }
-/* fzgx:end result_tm_input_init */
 
-/* fzgx:begin result_tm_input_main */
 void result_tm_input_main(void) {
     s32 value;
 
@@ -1276,14 +1205,10 @@ void result_tm_input_main(void) {
     }
     game_result_input_frames = 0x294;
 }
-/* fzgx:end result_tm_input_main */
 
-/* fzgx:begin result_tm_input_exit */
 void result_tm_input_exit(void) {
 }
-/* fzgx:end result_tm_input_exit */
 
-/* fzgx:begin result_practice_init */
 void result_practice_init(void) {
     s32 state;
 
@@ -1299,9 +1224,7 @@ void result_practice_init(void) {
         result_list_race_shown = 1;
     }
 }
-/* fzgx:end result_practice_init */
 
-/* fzgx:begin result_practice_main */
 void result_practice_main(void) {
     GamePad *pad;
     u8 count;
@@ -1338,23 +1261,17 @@ void result_practice_main(void) {
     result_mode = RESULT_MODE_TIME;
     sound_se_play(SE_RESULT_NEXT);
 }
-/* fzgx:end result_practice_main */
 
-/* fzgx:begin result_practice_exit */
 void result_practice_exit(void) {
 }
-/* fzgx:end result_practice_exit */
 
-/* fzgx:begin result_to_menu_init */
 void result_to_menu_init(void) {
     if (game_race_state.mode == RACE_MODE_TIME_ATTACK) {
         game_start_prize_message_in_game();
     }
     memcard_init_game_save();
 }
-/* fzgx:end result_to_menu_init */
 
-/* fzgx:begin result_to_menu_main */
 void result_to_menu_main(void) {
     int state = game_prize_message.active;
 
@@ -1375,29 +1292,19 @@ void result_to_menu_main(void) {
         result_mode = RESULT_MODE_NONE;
     }
 }
-/* fzgx:end result_to_menu_main */
 
-/* fzgx:begin result_to_menu_exit */
 void result_to_menu_exit(void) {
 }
-/* fzgx:end result_to_menu_exit */
 
-/* fzgx:begin result_mission_init */
 void result_mission_init(void) {
 }
-/* fzgx:end result_mission_init */
 
-/* fzgx:begin result_mission_main */
 void result_mission_main(void) {
 }
-/* fzgx:end result_mission_main */
 
-/* fzgx:begin result_mission_exit */
 void result_mission_exit(void) {
 }
-/* fzgx:end result_mission_exit */
 
-/* fzgx:begin result_list_speed_up_scroll */
 // Makes the opening scroll of the list faster; plays the sound only if the list is longer than a page.
 void result_list_speed_up_scroll(void) {
     if (result_list_scroll_fast != 0) {
@@ -1409,9 +1316,7 @@ void result_list_speed_up_scroll(void) {
         sound_se_play(SE_RESULT_NEXT);
     }
 }
-/* fzgx:end result_list_speed_up_scroll */
 
-/* fzgx:begin result_update_name_entry */
 void result_update_name_entry(void) {
     char blank[2] = {0};
     s32 i;
@@ -1526,9 +1431,7 @@ void result_update_name_entry(void) {
     strncpy(game_course_records->ranking[result_name_entry_rank].name, name_entry_name, 16);
     ranking_set_new_record_name(name_entry_name);
 }
-/* fzgx:end result_update_name_entry */
 
-/* fzgx:begin name_entry_censor_name */
 /* The name entry refuses these words: in letters, and in Shift-JIS. */
 static char *ng_words[130] = {
     "4skin", "69", "anal", "anus", "arse", "arshole", "ass", "baps", "bastard", "beaver", "bellend", "bitch",
@@ -1756,4 +1659,3 @@ mark:
     }
     return 0;
 }
-/* fzgx:end name_entry_censor_name */

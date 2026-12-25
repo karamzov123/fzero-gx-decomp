@@ -5,7 +5,6 @@
 #include "sofdec/mcp_not.h"
 #include "sofdec/sfd_handle.h"
 
-
 extern const intptr_t SFPLY_cond_dfl[102];
 
 extern void SFBUF_Finish(int *work);
@@ -19,7 +18,6 @@ extern void SFTIM_Finish(SfdTimerLibraryWork *work);
 extern int SFTRN_Finish(SfdTransportRegistry *registry);
 extern int SFTRN_Init(SfdTransportRegistry *registry, const SfdTransportRegistry *source);
 extern void UTY_MemsetDword(void *destination, u32 value, u32 count);
-
 
 int sflib_handle_size = 0;
 SfdHandle *sflib_last_handle = 0;

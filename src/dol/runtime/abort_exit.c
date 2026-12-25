@@ -2,7 +2,6 @@
 #include "dol/runtime.h"
 #include "types.h"
 
-
 extern ExitFunction _dtors[];
 
 ExitFunction __atexit_funcs[64] __attribute__((aligned(8)));

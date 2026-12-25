@@ -4,8 +4,6 @@
 
 void __stdio_atexit(void);
 
-
-
 #include "msl/file.h"
 
 void clearerr(FILE *file) {

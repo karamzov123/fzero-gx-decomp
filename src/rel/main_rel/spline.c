@@ -8,7 +8,6 @@
 #include "rel/main_rel/heap.h"
 #include "msl/math.h"
 
-
 void spline_quat_squad_tangent(Quat *out, Quat *prev, Quat *in, Quat *next);
 void spline_quat_log(Quat *out, Quat *in);
 void spline_quat_exp(Quat *out, Quat *in);
@@ -118,7 +117,6 @@ void spline_init(u32 count, f32 *times, f32 *points, f32 *coefs) {
     alloc_free_to_heap(__OSCurrHeap, diff, "spline.c", 0x4c);
     alloc_free_to_heap(__OSCurrHeap, slope, "spline.c", 0x4d);
 }
-
 
 void spline_squad_eval(Quat *out, u32 count, f32 value, f32 *times, Quat *quats) {
     u32 i;

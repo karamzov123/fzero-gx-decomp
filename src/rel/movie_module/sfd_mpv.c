@@ -24,7 +24,6 @@
 #define SFMPV_DELIM_END 0x80
 #define SFMPV_DELIM_HEADERS 0xCC
 
-
 int SFMPV_Init(SfdHandle *handle);                                         /* SFMPV_Init */
 int SFMPV_Finish(SfdHandle *handle);                                         /* SFMPV_Finish */
 int SFMPV_ExecServer(SfdHandle *handle);                                         /* SFMPV_ExecServer */

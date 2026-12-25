@@ -2,7 +2,6 @@
 #include "game/movie_player_table.h"
 #include "sofdec/mwsfd.h"
 
-
 void _prolog(void) {
     movie_mwPlyInitSfdFx_func = mwPlyInitSfdFx;
     movie_mwPlyFinishSfdFx_func = mwPlyFinishSfdFx;

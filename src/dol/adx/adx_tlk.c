@@ -91,7 +91,6 @@ extern int ADXT_GetNumChan(ADXTHandle *adxt);
 extern int ADXT_GetSfreq(ADXTHandle *adxt);
 void ADXT_Destroy(ADXTHandle *adxt);
 
-
 s32 ADXT_InsertSilence(ADXTHandle *handle, s32 channels, s32 samples) {
     s32 requested_bytes;
     SJ *sj;

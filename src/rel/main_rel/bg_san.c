@@ -65,6 +65,10 @@ extern void bg_san_update_sand_clouds(BgSanWork *obj, u32 index);
 #include "game/game_main.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/background_api.h"
+#include "game/rand.h"
+#include "rel/main_rel/background.h"
+#include "mathutil_data.h"
+#include "psvec.h"
 extern void screen_effect_free_all(void);
 
 void bg_san_load(void) {
@@ -74,9 +78,6 @@ void bg_san_load(void) {
     result = ScrefcSetMode(SCREEN_EFFECT_DISTORT, &capture, 0);
     screen_effect_set_image(result, 0, boot_picture_image_ptr);
 }
-
-#include "rel/main_rel/bg_lig.h"
-#include "game/rand.h"
 
 extern void bg_san_init_dust(BgSanWork *);
 extern void screen_effect_set_distort_tex(void *obj);
@@ -137,7 +138,6 @@ void bg_san_init(void) {
     }
 }
 
-#include "dol/boot_picture.h"
 #ifdef __MWERKS__
 extern u32 ScrefcSetMode(s32, void *, s32);
 #else
@@ -251,7 +251,6 @@ void bg_san_get_creature_prev_pos(Vec3 *dst, s16 index) {
     *dst = work->creature_prev_pos[index];
 }
 
-
 /* one step of the executable's random generator, game_rand_seed */
 void bg_san_spawn_dust(Vec3 *pos, f32 scale) {
     f32 size = 100.0f * scale;
@@ -358,8 +357,6 @@ void bg_san_draw_dust(BgSanWork *work) {
     }
 }
 
-#include "rel/main_rel/background.h"
-
 /* Retail emits this conversion inline at each of its three call sites: bg_san_draw_dust_particle's
    172 instructions contain no call to a scaling helper, and the symbol does not exist in
    symbols.txt. A plain `static` would emit it out of line and add 28 bytes of .text,
@@ -414,9 +411,6 @@ void bg_san_draw_dust_particle(OrdTblNode *node) {
     bg_draw_quad(&obj);
 }
 
-#include "rel/main_rel/bg_lig.h"
-
-#include "mathutil_data.h"
 /* SMB1 mathutil_mtxA_tf_vec / mathutil_vec_normalize_len (DOL mathutil asm) */
 
 // A rand15() value as a float in [-0.5, 0.5].
@@ -513,9 +507,6 @@ void bg_san_init_sand_clouds(BgSanWork *obj, s32 unused) {
         }
     }
 }
-
-#include "rel/main_rel/bg_lig.h"
-#include "rel/main_rel/bg_lig.h"
 
 /* distance from a point to the nearest view */
 static inline f32 bg_san_nearest_view_dist(Vec3 *pos, Vec3 *cam) {
@@ -639,8 +630,6 @@ void bg_san_draw_sand_clouds(BgSanWork *obj) {
     }
 }
 
-#include "rel/main_rel/background.h"
-
 /* Draws one sand cloud. */
 void bg_san_draw_sand_cloud(OrdTblNode *node) {
     Vec3 view_pos;
@@ -741,8 +730,6 @@ void bg_san_exit_spot_lights(BgSanWork *work) {
         light++;
     }
 }
-
-#include "rel/main_rel/bg_lig.h"
 
 void bg_san_update_spot_lights(BgSanWork *work, u32 view_count_mask) {
     s32 count = work->spots.count;
@@ -1189,9 +1176,6 @@ void bg_san_update_flag(CourseFlag *flag, AvModel *model, s32 index) {
         }
     }
 }
-
-#include "psvec.h"
-#include "rel/main_rel/bg_lig.h"
 
 /* Recomputes the normals of the flag's 11-wide grid (nodes 31 and up) and stores them in the model's vertices. */
 void bg_san_calc_flag_normals(CourseFlag *flag) {

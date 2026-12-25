@@ -35,22 +35,12 @@
 #include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/ghost_api.h"
 
-
-
-
-
-
-
-
-
-
 extern CarProgress *car_get_progress(s32 index);
 
 s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger);
 void Scenario_RunAction(StoryContext *context, StoryTrigger *trigger);
 s32 Scenario_CompareS32(s32 op, s32 a, s32 b);
 s32 Scenario_CompareF32(u32 op, f32 a, f32 b);
-
 
 extern void game_init_race_state(RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course_or_cup, u8 next_game_mode, u8 racers, u32 flags);
 #include "game/story_progress.h"
@@ -511,7 +501,6 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
     }
     return result;
 }
-
 
 s32 Scenario_CompareS32(s32 op, s32 a, s32 b) {
     s32 result = 0;

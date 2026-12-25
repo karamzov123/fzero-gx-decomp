@@ -1242,7 +1242,6 @@ char *sound_voice_paths[947] = {
     "snd/ahx/zoda_9.ahx"
 };
 
-
 SoundPackPaths sound_pack_bin_paths = {
     "/snd/normal_se/PACK0.bin",
     "/snd/normal_se/PACK1.bin",
@@ -1735,7 +1734,6 @@ void sound_scene_end(void) {
     sound_streams->bgm = NULL;
     sound_streams->voice = NULL;
 }
-
 
 // Stops the looping sounds of the race.
 void sound_stop_race_sounds(void) {

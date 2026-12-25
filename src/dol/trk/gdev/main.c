@@ -3,10 +3,6 @@
 #include "dol/trk.h"
 #include "types.h"
 
-
-
-
-
 s32 gdev_cc_initialized __attribute__((aligned(16)));
 extern u8 gdev_recv_buffer[0x500];
 extern CircleBuffer gdev_recv_circle;

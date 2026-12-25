@@ -73,6 +73,8 @@ extern void profile_init_noop(void);
 #include "rel/main_rel/screen.h"
 #include "game/language.h"
 #include "game/car_id.h"
+#include "game/sound_streams.h"
+#include "game/pad.h"
 /* Startup still registers DrawOrdSys, also called directly without a context. */
 
 /* wording of a string literal in the USA and the Japanese release */
@@ -3947,10 +3949,6 @@ char profile_str_vehicle_dir[12] = "vehicle/";
 char profile_str_parent_dir[4] = "..";
 char profile_str_rob_exec[8] = "RobExec";
 
-#include "types.h"
-#include "rel/profile/profile_state.h"
-#include "rel/profile/profile_shared.h"
-#include "rel/profile/profile_modes.h"
 void profile_submode_init(void);
 void profile_mode_draw(void);
 void profile_init_noop(void);
@@ -3962,7 +3960,6 @@ void profile_menu_main(void);
 void profile_menu_exit(void);
 s16 profile_update_menu(void);
 
-#include "rel/main_rel/heap.h"
 void _epilog(void) {
     s16 i;
 
@@ -4033,7 +4030,6 @@ void _epilog(void) {
 #endif
 }
 
-#include "rel/profile/profile_modes.h"
 void profile_submode_init(void) {
     s32 index = mode_current_submode - PROFILE_MODE_TOP;
     rel_loader_submode_main = profile_submodes[index].update;
@@ -4053,8 +4049,6 @@ void profile_mode_main(void) {
         }
     }
 }
-
-#include "rel/profile/profile_shared.h"
 
 void profile_mode_draw(void) {
     event_set_manager(profile_calc_event_manager);
@@ -4136,8 +4130,6 @@ static void profile_list_pilots(void) {
     profile_pilot_count = count;
 }
 
-#include "game/sound_streams.h"
-
 void profile_menu_init(void) {
     event_set_manager(profile_disp_event_manager);
     fade_begin(SCREEN_FADE_IN, 15, profile_disp_event_manager);
@@ -4188,8 +4180,6 @@ void profile_menu_exit(void) {
         profile_disp_event_id = -1;
     }
 }
-
-#include "game/pad.h"
 
 s16 profile_update_menu(void) {
     s16 idx;
@@ -4245,11 +4235,6 @@ s16 profile_update_menu(void) {
     }
     return 0;
 }
-
-#include "rel/profile/profile_modes.h"
-#include "types.h"
-#include "rel/profile/profile_shared.h"
-#include "rel/profile/profile_state.h"
 
 #if VERSION == VERSION_JPN
 extern u8 *font_wrap_text(s32, s32, s32, u8 *, const char *, ...);
@@ -4424,11 +4409,6 @@ void profile_driver_init(void) {
     }
 }
 
-#include "rel/profile/profile_modes.h"
-#include "types.h"
-#include "rel/profile/profile_modes.h"
-#include "rel/profile/profile_state.h"
-
 extern s16 profile_update_driver(void);
 #define NEXT_INDEX(n) ((n) == 30 ? 0 : ((n) > 30 ? (n) : (n) + 1))
 
@@ -4497,12 +4477,6 @@ void profile_driver_main(void) {
     }
 }
 
-#include "types.h"
-#include "game/pad.h"
-#include "rel/profile/profile_state.h"
-
-#include "rel/profile/profile_shared.h"
-#include "rel/profile/profile_modes.h"
 void profile_driver_exit(void);
 s16 profile_update_driver(void);
 void profile_machine_init(void);
@@ -4516,8 +4490,6 @@ s16 profile_update_movie(void);
 void profile_set_scissor(const FontDrawPacket *packet, FontVertex *vertices);
 
 /* save handles after the profile text data; retail addresses them off one base (data_0 + 0x80000) */
-
-#include "rel/profile/profile_shared.h"
 
 /* frees the robs of the pilot and the partners and removes their display tasks */
 static inline void profile_free_robs(s16 idx) {
@@ -4556,8 +4528,6 @@ void profile_driver_exit(void) {
     car_free_with_archive((s16)car->archive_id, car);
 }
 
-#include "game/pad.h"
-#include "rel/profile/profile_state.h"
 s16 profile_update_driver(void) {
     s16 idx;
     s16 dir;
@@ -4639,8 +4609,6 @@ s16 profile_update_driver(void) {
     return 0;
 }
 
-#include "rel/profile/profile_modes.h"
-
 void profile_machine_init(void) {
     event_set_manager(profile_disp_event_manager);
     fade_begin(SCREEN_FADE_IN, 15, profile_disp_event_manager);
@@ -4700,7 +4668,6 @@ void profile_machine_exit(void) {
     car_free_with_archive((s16)machine->archive_id, machine);
 }
 
-#include "game/pad.h"
 /* keeps v in 0..max, jumping to the other end when it leaves the range */
 static inline s32 wrapIndex(s32 v, s32 max) {
     s32 r;
@@ -4786,7 +4753,6 @@ s16 profile_update_movie(void) {
     return 0;
 }
 
-#include "rel/profile/profile_shared.h"
 void profile_set_scissor(const FontDrawPacket *packet, FontVertex *vertices) {
     gx_cache_set_scissor(profile_scissor_rect.x, profile_scissor_rect.y, profile_scissor_rect.width, profile_scissor_rect.height);
 }

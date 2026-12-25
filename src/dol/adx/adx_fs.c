@@ -5,8 +5,6 @@
 
 #include "dol/adx_fs.h"
 
-
-
 void ADXF_Close(ADXFFile *file);
 
 /* ADXF_GetFnameRangeEx: the archive, directory and sector range that hold file `flid` of partition `ptid` */

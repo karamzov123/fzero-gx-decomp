@@ -70,7 +70,6 @@ extern void MIXSetSPan(void *, u32);
 extern void MIXSetAuxA(void *, s32);
 extern void MIXSetAuxB(void *, s32);
 
-
 /* The library reports a request it cannot serve to the game; 1.30 dropped the reports. */
 static inline void ReportError(s32 error) {
 #if VERSION != VERSION_PAL
@@ -168,7 +167,6 @@ static inline s16 GetPan(s16 v, s16 offset) {
     v = snd_track_pan_table[v];
     return v;
 }
-
 
 static f64 GetRatioFrac(ZoneFloat ratio, u16 whole);
 static ZoneFloat GetPitchRatio(SndRegion *region, u8 key, u8 track);

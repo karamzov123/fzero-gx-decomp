@@ -21,9 +21,6 @@ enum {
     kDSStop = 0x1A
 };
 
-
-
-
 static inline void TRKSetBufferUsed(TRKBuffer *msg, BOOL state);
 
 int TRKInitializeDispatcher(void) {

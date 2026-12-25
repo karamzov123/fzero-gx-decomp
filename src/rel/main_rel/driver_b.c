@@ -10,9 +10,7 @@
 #include "version.h"
 #include "dolphin/GXVert.h"
 
-
 typedef f32 Mtx44[4][4];
-
 
 /* 2D debug drawing state: drawing is on, and the projection saved by draw2d_begin */
 typedef struct Draw2d {

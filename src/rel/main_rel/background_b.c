@@ -2,7 +2,6 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/background.h"
 
-
 #include "game/main_rel/background_types.h"
 
 /* Evaluate a keyframe curve at time t; derivative != 0 returns the slope. */

@@ -11,10 +11,7 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/background.h"
 
-
 #include "game/main_rel/background_types.h"
-
-
 
 #include "mathutil_data.h"
 

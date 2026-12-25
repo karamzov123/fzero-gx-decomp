@@ -119,7 +119,6 @@ BOOL EXIDma(s32 chan, void *buf, s32 len, u32 type, EXICallback callback) {
     return 1;
 }
 
-
 static inline void CompleteTransfer(s32 chan) {
     EXIControl *exi = &Ecb[chan];
     u8 *buf;
@@ -137,7 +136,6 @@ static inline void CompleteTransfer(s32 chan) {
         exi->state &= ~EXI_STATE_BUSY;
     }
 }
-
 
 AT_EXTERN vu16 __OSDeviceCode AT_ADDRESS(FZGX_ADDR___OSDeviceCode);
 
@@ -201,7 +199,6 @@ EXICallback EXISetExiCallback(s32 chan, EXICallback exiCallback) {
 }
 
 AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
-
 
 AT_EXTERN s32 __EXIProbeStartTime[2] AT_ADDRESS(FZGX_ADDR___EXIProbeStartTime);
 
@@ -445,9 +442,7 @@ void EXTIntrruptHandler(__OSInterrupt interrupt, OSContext *context) {
     }
 }
 
-
 s32 EXIGetID(s32 chan, u32 dev, u32 *id);
-
 
 #ifdef VERSION_GFZP01
 const char *__EXIVersion = "<< Dolphin SDK - EXI\trelease build: Apr 17 2003 12:33:17 (0x2301) >>";

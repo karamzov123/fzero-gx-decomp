@@ -768,8 +768,7 @@ Rules that hold for everyone:
 
 - `config/GFZE01/` — dtk config, per-module `symbols.txt`/`splits.txt`, `units.json` (generated units, read by `configure.py`).
 - `src/dol/`, `src/rel/<module>/` — one file per original translation unit, compiled as one unit (`units.json`).
-  Some files keep `/* fzgx:begin NAME */ … /* fzgx:end NAME */` markers around functions: tooling-owned, never
-  hand-edit them. Agents edit private work copies under `.fzgx/work/`; `submit` splices a block in.
+  No file has tool markers around its functions any more (2026-12-25). Agents edit private work copies under `.fzgx/work/`; `submit` splices a block in.
 - `include/` — shared headers (generated per module/TU; see readability tooling).
 - `tools/fzgx/` — ledger, carve, oracle, context, lint; `tools/linecrypt.py`, `tools/avlz.py`, `tools/prepare_orig.py`.
 - `.fzgx/reports/` — per-batch reports (local, not committed, like SPEC.md); `state/ledger.json` — committed ledger snapshot.

@@ -33,6 +33,7 @@
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "font_color.h"
 #include "game/language.h"
+#include "dol/boot_picture.h"
 
 void title_name_entry_fixed_letter_task();
 /* Character pages of the name entry screen: the page title, then the letters of each case
@@ -197,7 +198,6 @@ NameEntryWork *title_name_entry_work = 0;
 u8 title_name_entry_closing;
 u8 title_name_entry_resume_requested;
 
-/* fzgx:begin title_name_entry_fixed_letter_task */
 static inline s32 title_name_entry_sign(s32 x) { return x < 0 ? -1 : x > 0; }
 void title_name_entry_fixed_letter_task(struct NameEntryLetter *letter)
 {
@@ -339,11 +339,7 @@ void title_name_entry_fixed_letter_task(struct NameEntryLetter *letter)
     font_print((const char *)name);
     p->timer--;
 }
-/* fzgx:end title_name_entry_fixed_letter_task */
 
-/* fzgx:begin title_name_entry_line_task */
-
-#include "dol/boot_picture.h"
 static f32 name_entry_glyph_size(s32 index) {
     switch (index) {
     case 0:
@@ -499,9 +495,7 @@ void title_name_entry_line_task(NameEntryLine *line) {
     font_set_z(10.0f);
     font_print(text);
 }
-/* fzgx:end title_name_entry_line_task */
 
-/* fzgx:begin title_name_entry_main_task */
 /* Creates the letter object that flies from the strip to its place in the name. */
 static inline void name_entry_fly_letter(u8 index, const char *letter, GXColor color) {
     struct NameEntryLetter *e = alloc_from_heap(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
@@ -750,9 +744,7 @@ void title_name_entry_main_task(void *context) {
     }
     title_name_entry_resume_requested = 0;
 }
-/* fzgx:end title_name_entry_main_task */
 
-/* fzgx:begin title_name_entry_disp_main_task */
 /* Colors use a packed word at the font boundary and signed byte channels internally. */
 
 #ifdef __MWERKS__
@@ -991,9 +983,7 @@ void title_name_entry_disp_main_task(void *context) {
         SelS_DispPolygonBG((void *)1);
     }
 }
-/* fzgx:end title_name_entry_disp_main_task */
 
-/* fzgx:begin title_name_entry_init */
 /* Creates the letter object for one character of the name. */
 static void name_entry_add_letter(u8 index, u8 *ch, GXColor *color) {
     struct NameEntryLetter *letter;
@@ -1098,9 +1088,6 @@ void title_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager,
     title_name_entry_closing = 0;
     title_name_entry_resume_requested = 0;
 }
-/* fzgx:end title_name_entry_init */
-
-/* fzgx:begin title_name_entry_update */
 
 s32 title_name_entry_update(void) {
     s32 bit;
@@ -1141,9 +1128,6 @@ s32 title_name_entry_update(void) {
     return res;
 }
 
-/* fzgx:end title_name_entry_update */
-
-/* fzgx:begin title_name_entry_exit */
 void title_name_entry_exit(void) {
     title_name_entry_closing = 1;
     event_set_manager(title_name_entry_work->main_manager);
@@ -1164,7 +1148,6 @@ void title_name_entry_exit(void) {
     alloc_free_to_heap(__OSCurrHeap, title_name_entry_work, "name_entry.c", VERSION_SELECT(0x562, 0x5CA, 0x560));
     title_name_entry_work = 0;
 }
-/* fzgx:end title_name_entry_exit */
 
 void title_name_entry_get_name(char *dest) {
     strcpy(dest, (const char *)title_name_entry_work->name);

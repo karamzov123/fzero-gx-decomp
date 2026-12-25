@@ -122,6 +122,19 @@ extern void bg_noise_update(void);
 extern void start_gate_update(void);
 
 #include "game/main_rel/bg_common_types.h"
+#include "mathutil.h"
+#include "mathutil_lc.h"
+#include "mathutil_vec_cross_prod.h"
+#include "mathutil_vec_distance_sq.h"
+#include "psvec.h"
+#include "rel/main_rel/bg_lig.h"
+#include "rel/main_rel/camera.h"
+#include "mathutil_data.h"
+#include "game/rand.h"
+#include "dolphin/types.h"
+#include "dolphin/GXVert.h"
+#include "game/game_main.h"
+#include "psvec_madd.h"
 
 extern void start_gate_update_view(void);
 
@@ -262,25 +275,6 @@ Vec3 starter_box_vertices[8] __attribute__((aligned(4))) = {
     { -22.3f, -7.0f, 14.6f },
     { -22.3f, -7.0f, -6.7f }
 };
-
-#include "mathutil.h"
-#include "mathutil_lc.h"
-#include "mathutil_vec_cross_prod.h"
-#include "mathutil_vec_distance_sq.h"
-#include "psvec.h"
-#include "rel/main_rel/bg_lig.h"
-#include "rel/main_rel/camera.h"
-
-#ifndef GAME_MAIN_REL_BG_LIG_TYPES_H
-
-#endif  // GAME_MAIN_REL_BG_LIG_TYPES_H
-#ifndef GAME_MAIN_REL_CAMERA_TYPES_H
-
-#ifndef GAME_VEC3_H
-
-#endif  // GAME_VEC3_H
-
-#endif  // GAME_MAIN_REL_CAMERA_TYPES_H
 
 /* end game/main_rel/camera_types.h */
 /* game/vec3.h: inlined above */
@@ -585,9 +579,6 @@ void sun_flare_draw(CourseFlare *flare) {
     }
 }
 
-#include "mathutil_lc.h"
-#include "psvec.h"
-
 void sun_flare_draw_node(OrdTblNode *ord_node) {
     f32 zero;
     f32 unit;
@@ -816,17 +807,13 @@ void starter_init(void) {
     starter_load_compo();
 }
 
-#include "mathutil_lc.h"
 #ifdef __MWERKS__
 extern void avline_set_line_width(s32 line_width);
 #else
 extern void avline_set_line_width(u8 line_width);
 #endif
 
-#include "mathutil_data.h"
-
 extern void camera_reset_viewport(int);
-#include "game/rand.h"
 extern s32 camera_get_view_kind(s32);
 void starter_calc_path(int index, int use_matrix);
 
@@ -943,10 +930,6 @@ extern void avline_set_line_width(s32 line_width);
 extern void avline_set_line_width(u8 line_width);
 #endif
 
-#ifndef GAME_MAIN_REL_BG_COMMON_TYPES_H
-
-#endif  // GAME_MAIN_REL_BG_COMMON_TYPES_H
-
 extern void starter_compo_read_done_callback(uintptr_t request);
 
 void Starter(void *countdown) {
@@ -1036,11 +1019,6 @@ void Starter(void *countdown) {
             starter_compo_jpeg, starter_compo_sizes[index], starter_compo_read_done_callback);
     }
 }
-
-#include "dolphin/types.h"
-#include "dolphin/GXVert.h"
-
-#include "game/game_main.h"
 
 extern u32 camera_get_current_view_kind(void);
 /* StarterDisp's draw passes: the race.gma NULL1-NULL6 parts, the same mirrored in x, then NULL7 and CENTER (not with
@@ -1320,10 +1298,6 @@ void rain_init_view(RainWork *rain, s32 view) {
     }
 }
 
-#include "psvec.h"
-
-#include "game/vec3.h"
-
 extern void camera_get_view_interest(u8 index, Vec3 *out);
 extern void camera_get_view_up(u8 index, Vec3 *out);
 extern s8 camera_get_mode(void);
@@ -1340,8 +1314,6 @@ void rain_get_view_axes(u32 view, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
     mathutil_vec_normalize_len(dir);
     mathutil_vec_cross_prod(dir, up, side);
 }
-
-#include "psvec_madd.h"
 
 extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
 extern s32 camera_is_view_driving(u8);
@@ -1395,8 +1367,6 @@ void rain_spawn_drop(RainMotion *entry, RainLine *line, GXColor col, GXColor col
         line->start_color[3] = col.a;
     }
 }
-
-#include "psvec.h"
 
 /* the body of rain_get_view_axes, which retail inlines here */
 static inline void rain_get_view_axes_inline(u32 id, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
@@ -1527,7 +1497,6 @@ void rain_draw_view(RainWork *rain, f32 distance, f32 limit) {
         avline_set_line_width(6);
     }
 }
-
 
 void starter_load_compo(void) {
     char name[0x80];

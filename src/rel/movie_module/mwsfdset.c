@@ -7,7 +7,6 @@
  * with deferred inlining, so this file is in the opposite order of the retail code. The calls that
  * retail does not keep are marked; their messages are in the retail .rodata of this file. */
 
-
 int mwPlyGetNumDropFrm(MwsPlayer *player);
 int mwPlyGetNumSkipDec(MwsPlayer *player);
 int mwPlyGetNumSkipEmptyB(MwsPlayer *player);

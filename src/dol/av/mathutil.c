@@ -10,11 +10,6 @@
  * psq_l/psq_st and paired-single arithmetic, return through shared entry labels and have no
  * compiler frames; the remaining routines are C. */
 
-
-
-
-
-
 #include "mathutil_data.h"
 
 f32 mathutil_sin_table[16392] = {

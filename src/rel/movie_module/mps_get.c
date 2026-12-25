@@ -1,6 +1,5 @@
 #include "sofdec/mps.h"
 
-
 // mps_get_init_noop: empty in retail (single blr).
 void mps_get_init_noop(void) {
 }

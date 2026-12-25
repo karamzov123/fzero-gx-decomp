@@ -26,6 +26,8 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
 
 **Current verified baseline (`uv run tools/scope_metrics.py`, 2026-12-25):**
 - **R1 (TU fidelity)**: DONE (`rel_tu_files_multi_unit: 0`, `rel_tu_files_one_unit: 212/212`, `dol_tus_one_unit: 277/277`, `noprologue: 0`).
+  2026-12-25: `archive.c`, `enemy_ctrl_d.c` and `sel_static.c`, the last units compiled from a generated copy, compile from the source itself. The
+  `fzgx:begin`/`end` markers, the text of pasted headers and about 230 includes between functions are gone from all files (includes stand at the top).
 - **R2 (Data ownership)**: DONE (8 hand-owned typed data-only TUs, `scaffolding_names: 0`).
 - **R3 (Build independence)**: DONE (`pool_remapped_units: 0`, `primer: 0`).
 - **R4 (Platform boundary)**: `hw_literals: 0`, `intrinsics: 0`; **508/508 `src/**/*.c` files compile cleanly under host 64-bit GCC `-std=c11 -fsyntax-only`** (portable `#ifdef __MWERKS__` fallbacks in `ppc_intrinsics.h`, `runtime/va_list.h`, `types.h` `AT_ADDRESS`/`FZGX_SECTION`/`FZGX_WEAK`, Sofdec/math/OS/TRK units).

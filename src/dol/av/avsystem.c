@@ -24,20 +24,6 @@
 #include "mathutil_data.h"
 #include "dol/gx_state_cache.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 typedef enum AvSysPixelFmt {
     AVSYS_GX_PF_RGB8_Z24,
     AVSYS_GX_PF_RGBA6_Z24,
@@ -55,8 +41,6 @@ typedef enum AvSysZFmt16 {
     AVSYS_GX_ZC_MID,
     AVSYS_GX_ZC_FAR,
 } AvSysZFmt16;
-
-
 
 void av_system_init_math_constants(void);
 void *av_system_alloc_from_arena(u32 size);

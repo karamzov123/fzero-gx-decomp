@@ -10,10 +10,8 @@
 #define InRange(cell, arenaStart, arenaEnd) ((uintptr_t)arenaStart <= (uintptr_t)cell) && ((uintptr_t)cell < (uintptr_t)arenaEnd)
 #define OFFSET(n, a) (((uintptr_t)(n)) & ((a) - 1))
 
-
 #define HEADERSIZE ((sizeof(Cell) + ALIGNMENT - 1) & ~(ALIGNMENT - 1))
 #define MINOBJSIZE (HEADERSIZE + ALIGNMENT)
-
 
 typedef struct HeapContext {
     int currHeap;
@@ -413,7 +411,6 @@ long OSResizeAllocFileLine(void *ptr, u32 size, const char *file, int line) {
     OSLeaveHeapContext();
     return -leftoverSize;
 }
-
 
 long OSGetHeapSize(int heap) {
     return HeapArray[heap].size;

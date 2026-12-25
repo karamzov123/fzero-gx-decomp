@@ -96,7 +96,6 @@
 #include "rel/main_rel/shadowmap_api.h"
 #include "rel/main_rel/sprite_api.h"
 
-
 typedef struct CarCrashModel {
     AvModelArchive *model;
     struct AvTextureList *tex;
@@ -683,9 +682,13 @@ static char car_str_fmt_mdl_percent[16] = "mdl (%2.2f%)\n";
 static char car_str_fmt_pxl_percent[16] = "pxl (%2.2f)\n";
 /* 207F0..20894: jump table of a switch (compiler-generated) */
 
-/* fzgx:begin car_draw_body_emblem */
 #include "game/pad.h"
 #include "mathutil_lc.h"
+#include "rel/main_rel/car_name.h"
+#include "mathutil_dot_3.h"
+#include "mathutil_mtxA_get_translate_vec.h"
+#include "mathutil_mtxA_set_translate_at.h"
+#include "mathutil_vec_dot_prod.h"
 /* Plain static helper that the retail link removed (strip.txt). Its literals are the only trace: .rodata 3528 f64 0.1,
    created after 7EB8C's 0.0f / 1.19e-7 and before 1.0f. Body inferred from the car_calc_emblem_depth_scale family below (no retail copy). */
 static f32 depth_fade_far(f32 z, f64 absZ) {
@@ -761,13 +764,11 @@ void car_draw_body_emblem(Car *car, f32 alpha) {
     gxutil_load_pos_nrm_mtxA();
     objput_draw_model_immediate(value);
 }
-/* fzgx:end car_draw_body_emblem */
 
 /* car_draw_emblem_part_common(): flags */
 #define EMBLEM_PART_MOVING 0x80000000  /* on a part that turns or opens */
 #define EMBLEM_PART_PLACED 0x40000000  /* on a part at its place on the machine */
 
-/* fzgx:begin car_draw_emblem_part_common */
 /* 0 when |z| is below epsilon or z is not below the limit, else 1 + k / z. */
 static inline f32 car_calc_emblem_depth_scale(f32 z, f64 absZ, f64 limit, f32 k) {
     f32 result = 0.0f;
@@ -876,28 +877,18 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
         objput_draw_model_immediate(model);
     }
 }
-/* fzgx:end car_draw_emblem_part_common */
 
-/* fzgx:begin car_draw_emblem_part_animated */
 void car_draw_emblem_part_animated(Car *car, u32 part, f32 alpha) {
     car_draw_emblem_part_common(car, part, EMBLEM_PART_MOVING, alpha);
 }
-/* fzgx:end car_draw_emblem_part_animated */
 
-/* fzgx:begin car_draw_emblem_part_placed */
 void car_draw_emblem_part_placed(Car *car, u32 part, f32 alpha) {
     car_draw_emblem_part_common(car, part, EMBLEM_PART_PLACED, alpha);
 }
-/* fzgx:end car_draw_emblem_part_placed */
 
-/* fzgx:begin car_draw_emblem_part */
 void car_draw_emblem_part(Car *car, u32 part, f32 alpha) {
     car_draw_emblem_part_common(car, part, 0, alpha);
 }
-/* fzgx:end car_draw_emblem_part */
-
-/* fzgx:begin car_load_emblem_models */
-#include "game/pad.h"
 
 CarEmblemModel (*car_load_emblem_models(void *machine_record, s16 lod_mask))[6] {
     MachineRecord *record = machine_record;
@@ -940,9 +931,7 @@ CarEmblemModel (*car_load_emblem_models(void *machine_record, s16 lod_mask))[6] 
 }
  
 #undef DEG_TO_S16
-/* fzgx:end car_load_emblem_models */
 
-/* fzgx:begin car_free_emblem_models */
 void car_free_emblem_models(Car *car) {
     u32 shift;
     u32 flags;
@@ -958,9 +947,7 @@ void car_free_emblem_models(Car *car) {
         car->emblem_models = 0;
     }
 }
-/* fzgx:end car_free_emblem_models */
 
-/* fzgx:begin car_get_emblem_work */
 uintptr_t car_get_emblem_work(u32 port) {
     s32 player_count;
 
@@ -975,10 +962,7 @@ uintptr_t car_get_emblem_work(u32 port) {
 
     return (uintptr_t)car_emb_projection_buffer + (u8)port * sizeof(EmbProjection);
 }
-/* fzgx:end car_get_emblem_work */
 
-/* fzgx:begin car_get_name */
-#include "rel/main_rel/car_name.h"
 char *car_get_name(s16 car, s16 language, char *name) {
     char *local[41][6] = {
         {car_name_str_red_gazelle, car_name_str_red_gazelle, car_name_str_red_gazelle, car_name_str_red_gazelle, car_name_str_red_gazelle, car_japanese_name_str_red_gazelle},
@@ -1026,9 +1010,7 @@ char *car_get_name(s16 car, s16 language, char *name) {
     strcpy(name, local[car][language]);
     return name;
 }
-/* fzgx:end car_get_name */
 
-/* fzgx:begin car_get_file_name */
 // Initializes the name test entry and optionally performs its follow-up setup.
 
 char *car_get_file_name(s16 car_type, char *name, s32 use_common_name) {
@@ -1038,9 +1020,7 @@ char *car_get_file_name(s16 car_type, char *name, s32 use_common_name) {
     }
     return name;
 }
-/* fzgx:end car_get_file_name */
 
-/* fzgx:begin car_get_tex_file_name */
 char *car_get_tex_file_name(s16 car_type, char *name, u8 suffix, s32 use_common_name) {
     strcpy(name, car_file_names[car_type]);
     if (use_common_name == 1) {
@@ -1057,9 +1037,7 @@ char *car_get_tex_file_name(s16 car_type, char *name, u8 suffix, s32 use_common_
     }
     return name;
 }
-/* fzgx:end car_get_tex_file_name */
 
-/* fzgx:begin car_free_data */
 static inline s8 car_has_data(Car *car) {
     s32 i;
 
@@ -1156,17 +1134,13 @@ void car_free_data(Car *car) {
         }
     }
 }
-/* fzgx:end car_free_data */
 
-/* fzgx:begin car_free */
 // Frees one car.
 
 void car_free(Car *car) {
     car_free_data(car);
 }
-/* fzgx:end car_free */
 
-/* fzgx:begin car_free_array */
 void car_free_array(Car *cars, s8 count) {
     s8 i;
 
@@ -1179,9 +1153,7 @@ void car_free_array(Car *cars, s8 count) {
         car_common_textures = 0;
     }
 }
-/* fzgx:end car_free_array */
 
-/* fzgx:begin car_free_stock_array */
 void car_free_stock_array(Car *cars) {
     Car *car;
     s32 i;
@@ -1199,9 +1171,7 @@ void car_free_stock_array(Car *cars) {
         car_common_textures = 0;
     }
 }
-/* fzgx:end car_free_stock_array */
 
-/* fzgx:begin car_calc_load_size */
 /* Loads every listed machine's parts and returns their total size.
  * REVIEW NOTE: inferred helper. Its s8 parameter is retail's `extsb` of the count, and its own copy of the list pointer
  * and of the per-entry zero are the two register copies retail makes; written directly in car_calc_load_size, 45 words differ. */
@@ -1297,9 +1267,7 @@ static inline s32 load_all(CarLoadEntry *list, s8 count) {
 s32 car_calc_load_size(CarLoadEntry *list, s32 count) {
     return load_all(list, count);
 }
-/* fzgx:end car_calc_load_size */
 
-/* fzgx:begin car_preload */
 void car_preload(CarLoadEntry *entry) {
     char buf[32];
     s16 id;
@@ -1353,24 +1321,18 @@ void car_preload(CarLoadEntry *entry) {
     }
     av_file_change_dir(car_str_parent_dir);
 }
-/* fzgx:end car_preload */
 
-/* fzgx:begin car_preload_common_textures */
 // Queues the common car texture file.
 
 void car_preload_common_textures(void) {
     load_queue_file(car_str_common_tex_path, LOAD_CMD_FILE);
 }
-/* fzgx:end car_preload_common_textures */
 
-/* fzgx:begin car_preload_crash_models */
 void car_preload_crash_models(void) {
     load_queue_file(car_str_crash_model_tpl, LOAD_CMD_FILE);
     load_queue_file(car_str_crash_model_gma, LOAD_CMD_FILE);
 }
-/* fzgx:end car_preload_crash_models */
 
-/* fzgx:begin car_init_load_entry */
 void car_init_load_entry(s8 car_id, CarLoadEntry *entry) {
     CarLoadEntry data;
 
@@ -1380,9 +1342,7 @@ void car_init_load_entry(s8 car_id, CarLoadEntry *entry) {
     mem_util_copy(entry, &data, sizeof(data));
     entry->car = car_id;
 }
-/* fzgx:end car_init_load_entry */
 
-/* fzgx:begin car_init_load_entry_e */
 void car_init_load_entry_e(s16 car_id, CarLoadEntry *entry) {
     CarLoadEntry data;
 
@@ -1392,9 +1352,7 @@ void car_init_load_entry_e(s16 car_id, CarLoadEntry *entry) {
     mem_util_copy(entry, &data, sizeof(data));
     entry->car = car_id;
 }
-/* fzgx:end car_init_load_entry_e */
 
-/* fzgx:begin car_init_load_entry_p */
 void car_init_load_entry_p(s16 car_id, CarLoadEntry *entry) {
     CarLoadEntry data;
 
@@ -1404,9 +1362,7 @@ void car_init_load_entry_p(s16 car_id, CarLoadEntry *entry) {
     mem_util_copy(entry, &data, sizeof(data));
     entry->car = car_id;
 }
-/* fzgx:end car_init_load_entry_p */
 
-/* fzgx:begin car_init_common_textures */
 /* key -> texture slot pairs, 0xFFFF ends the list (av_load_init_external_textures); copied by car_init_common_textures, car_load_data, car_draw */
 
 void car_init_common_textures(AvModelArchive *model) {
@@ -1422,9 +1378,7 @@ void car_init_common_textures(AvModelArchive *model) {
 
     av_load_init_external_textures(model, car_common_textures, remap);
 }
-/* fzgx:end car_init_common_textures */
 
-/* fzgx:begin car_get_common_file_name */
 void car_get_common_file_name(s16 car_type, void *name) {
     switch (car_type) {
     case CAR_BFALCON:
@@ -1438,15 +1392,11 @@ void car_get_common_file_name(s16 car_type, void *name) {
         break;
     }
 }
-/* fzgx:end car_get_common_file_name */
 
-/* fzgx:begin car_load */
 void car_load(CarLoadEntry *entry, Car *car) {
     car_load_data(entry, car, 0);
 }
-/* fzgx:end car_load */
 
-/* fzgx:begin car_load_data */
 /* percentage of the arena that *size bytes take */
 
 static f32 car_calc_arena_percent(u32 *size) {
@@ -1614,9 +1564,7 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
     archive_change_dir(car_str_parent_dir);
     car->flags |= CAR_FLAG_LOADED;
 }
-/* fzgx:end car_load_data */
 
-/* fzgx:begin car_load_array */
 void car_load_array(Car *cars, CarLoadEntry *entries, s8 count) {
     Car *car_ptr;
     CarLoadEntry *entry_ptr;
@@ -1640,9 +1588,7 @@ void car_load_array(Car *cars, CarLoadEntry *entries, s8 count) {
 
     archive_change_dir(car_str_parent_dir);
 }
-/* fzgx:end car_load_array */
 
-/* fzgx:begin car_load_from_archive */
 s32 car_load_from_archive(s32 id, s32 mode, s32 use_common_name, Car *car)
 {
     s16 result;
@@ -1685,9 +1631,7 @@ s32 car_load_from_archive(s32 id, s32 mode, s32 use_common_name, Car *car)
     archive_set_enabled(0);
     return result;
 }
-/* fzgx:end car_load_from_archive */
 
-/* fzgx:begin car_free_with_archive */
 void car_free_with_archive(s32 arc, Car *car) {
     car_free_data(car);
     if ((s16)arc != -1) {
@@ -1698,9 +1642,7 @@ void car_free_with_archive(s32 arc, Car *car) {
         car_common_textures = 0;
     }
 }
-/* fzgx:end car_free_with_archive */
 
-/* fzgx:begin car_load_stock_emblem_models */
 void car_load_stock_emblem_models(CarEmblemModel *models, s16 idx, s16 mask)
 {
     char buf[0x40];
@@ -1737,9 +1679,7 @@ void car_load_stock_emblem_models(CarEmblemModel *models, s16 idx, s16 mask)
     }
     archive_change_dir(car_str_parent_dir);
 }
-/* fzgx:end car_load_stock_emblem_models */
 
-/* fzgx:begin car_free_stock_emblem_models */
 void car_free_stock_emblem_models(CarEmblemModel *models) {
     CarEmblemModel *emblem;
     struct AvTextureList *tex;
@@ -1759,9 +1699,7 @@ void car_free_stock_emblem_models(CarEmblemModel *models) {
         }
     }
 }
-/* fzgx:end car_free_stock_emblem_models */
 
-/* fzgx:begin car_set_color */
 void car_set_color(Car *car, s16 from, s16 to) {
     char buf[0x20];
     s16 fromSlot;
@@ -1802,9 +1740,7 @@ void car_set_color(Car *car, s16 from, s16 to) {
     car->tex[from] = NULL;
     car->cv = to;
 }
-/* fzgx:end car_set_color */
 
-/* fzgx:begin car_set_color_by_mask */
 void car_set_color_by_mask(Car *car, u8 fromMask, u8 toMask) {
     s16 i;
     s16 from;
@@ -1821,9 +1757,7 @@ void car_set_color_by_mask(Car *car, u8 fromMask, u8 toMask) {
     }
     car_set_color(car, from, to);
 }
-/* fzgx:end car_set_color_by_mask */
 
-/* fzgx:begin car_get_lod_model_count */
 /* TU A .bss defined here (retail .bss order) */
 static CarBody *car_bodies = 0;
 static Car *car_records = 0;
@@ -1840,9 +1774,7 @@ s8 car_get_lod_model_count(Car *car, s8 lod) {
     }
     return car->lods[lod].info->count;
 }
-/* fzgx:end car_get_lod_model_count */
 
-/* fzgx:begin car_get_load_lod_mask */
 // Returns the mask of the lods to load.
 
 s32 car_get_load_lod_mask(s32 value) {
@@ -1859,24 +1791,18 @@ s32 car_get_load_lod_mask(s32 value) {
         return -1;
     }
 }
-/* fzgx:end car_get_load_lod_mask */
 
-/* fzgx:begin car_set_calc_callback */
 void car_set_calc_callback(CarHook hook) {
     car_calc_callback = hook;
 }
-/* fzgx:end car_set_calc_callback */
 
-/* fzgx:begin car_set_all_start_hold */
 void car_set_all_start_hold(void) {
     s32 i;
     for (i = 0; i < car_body_count; i++) {
         car_bodies[i].flags |= BODY_START_HOLD;
     }
 }
-/* fzgx:end car_set_all_start_hold */
 
-/* fzgx:begin car_clear_all_start_hold */
 void car_clear_all_start_hold(void) {
     s32 i;
 
@@ -1884,24 +1810,18 @@ void car_clear_all_start_hold(void) {
         car_bodies[i].flags &= ~BODY_START_HOLD;
     }
 }
-/* fzgx:end car_clear_all_start_hold */
 
-/* fzgx:begin car_get_port_cars */
 void car_get_port_cars(void *out) {
     mem_util_copy(out, &car_pending_port_cars, 4);
 }
-/* fzgx:end car_get_port_cars */
 
-/* fzgx:begin car_set_port_and_camera_slot */
 void car_set_port_and_camera_slot(s8 car_index, s8 port, s8 camera_slot) {
     if (port != -1) {
         car_pending_port_cars[port] = car_index;
     }
     car_pending_camera_cars[camera_slot] = car_index;
 }
-/* fzgx:end car_set_port_and_camera_slot */
 
-/* fzgx:begin car_compare_load_entry */
 s32 car_compare_load_entry(CarLoadEntry *a, CarLoadEntry *b) {
     u32 flags_a = a->flags & CAR_LOAD_PORTS;
     if (flags_a != 0 && (b->flags & CAR_LOAD_PORTS) == 0) {
@@ -1912,15 +1832,11 @@ s32 car_compare_load_entry(CarLoadEntry *a, CarLoadEntry *b) {
     }
     return a->car - b->car;
 }
-/* fzgx:end car_compare_load_entry */
 
-/* fzgx:begin car_compare_index */
 s32 car_compare_index(Car *a, Car *b) {
     return a->index - b->index;
 }
-/* fzgx:end car_compare_index */
 
-/* fzgx:begin car_load_race_cars */
 /* car_get_common_file_name: the common file name of cars 0, 1 and 6 */
 
 static inline void car_load_entry_list(Car *car, CarLoadEntry **entry, s8 count) {
@@ -2083,9 +1999,6 @@ void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode) {
         }
     }
 }
-/* fzgx:end car_load_race_cars */
-
-/* fzgx:begin car_init_models */
 
 // functions or living in its .data block), layouts recovered from every access in the module.
 
@@ -2193,9 +2106,7 @@ void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, Car
 
 #undef REL_MAIN_REL_CAR_H
 #undef REL_MAIN_REL_GLOBALS_H
-/* fzgx:end car_init_models */
 
-/* fzgx:begin car_init_emblem_projection */
 /* the racer block (0x620 bytes); +0x474 is the controller port, -1 when none */
 
 /* the car object (0x440 bytes a machine) */
@@ -2283,9 +2194,7 @@ void car_init_emblem_projection(TaskManager *manager, u8 index, Car *car, EmbPro
     }
     car_has_emb_projection = ok;
 }
-/* fzgx:end car_init_emblem_projection */
 
-/* fzgx:begin car_get_machine_parameters */
 MachineParameterRecord *car_get_machine_parameters(s16 port, s16 car_type, MachineParameterRecord *out) {
     MachineRecord *record;
     u32 i;
@@ -2307,9 +2216,7 @@ MachineParameterRecord *car_get_machine_parameters(s16 port, s16 car_type, Machi
     }
     return out;
 }
-/* fzgx:end car_get_machine_parameters */
 
-/* fzgx:begin car_init_bodies */
 /* the name of a custom machine, built from its three parts */
 
 /* REVIEW NOTE: inferred helper. No symbol or string names it; retail's registers in car_init_bodies need the extra copy
@@ -2413,9 +2320,7 @@ CarBody *car_init_bodies(TaskManager *manager, TaskManager *unused, CarLoadEntry
     enemy_ctrl_set_enabled(0);
     return car_bodies;
 }
-/* fzgx:end car_init_bodies */
 
-/* fzgx:begin car_create_update_event */
 /* TU A .bss 6D974..6D97C: defined here (retail .bss order; car_set_race_active stores 6D97C before 6D978) */
 static void (*car_init_ranking_callback)(RaceState *) = 0;
 static s32 car_race_inactive = 0;
@@ -2431,9 +2336,7 @@ void car_create_update_event(void *race, TaskManager *manager, CarHook car_callb
     car_init_ranking_callback = car_init_ranking;
     event_clear_create_mask();
 }
-/* fzgx:end car_create_update_event */
 
-/* fzgx:begin car_set_race_active */
 void car_set_race_active(s32 enabled) {
     u32 value;
 
@@ -2446,13 +2349,11 @@ void car_set_race_active(s32 enabled) {
     }
     car_race_inactive = value;
 }
-/* fzgx:end car_set_race_active */
 
 /* CarBody.side_attack_tap: the side of the last tap and, in the low digit, the frames left for the second */
 #define SIDE_TAP_LEFT 0x10
 #define SIDE_TAP_RIGHT 0x20
 
-/* fzgx:begin car_apply_wheel_input */
 static inline void car_ramp_slide_up(CarBody *car, f32 a, f32 b, f32 limit)
 {
     b = a + b;
@@ -2527,10 +2428,6 @@ void car_apply_wheel_input(CarBody *car)
     }
     car->flags2 |= BODY2_WHEEL_INPUT;
 }
-/* fzgx:end car_apply_wheel_input */
-
-/* fzgx:begin CarCalc */
-#include "game/pad.h"
 
 static inline void car_clear_input(CarBody *car) {
     car->steer = 0.0f;
@@ -2632,9 +2529,6 @@ void CarCalc(CarBody *car) {
     }
 }
 
-/* fzgx:end CarCalc */
-
-/* fzgx:begin car_calc_effect_pos */
 void car_calc_effect_pos(CarBody *obj) {
     Vec3 local = {0.0f, 0.5f, 0.5f};
     f32 z;
@@ -2648,9 +2542,7 @@ void car_calc_effect_pos(CarBody *obj) {
     mtx_set_translate(LC_MTXA, x, y, z);
     mathutil_mtxA_tf_point(&local, &obj->effect_pos_x);
 }
-/* fzgx:end car_calc_effect_pos */
 
-/* fzgx:begin car_calc_lod */
 s8 car_calc_lod(Car *car, f32 scale) {
     s8 result = -1;
     s8 level;
@@ -2733,9 +2625,7 @@ s8 car_calc_lod(Car *car, f32 scale) {
     }
     return result;
 }
-/* fzgx:end car_calc_lod */
 
-/* fzgx:begin car_calc_screen_size */
 f32 car_calc_screen_size(Car *obj, s16 index, u8 is_custom, f32 value) {
     f32 saved_value = value;
     CarModel *model;
@@ -2760,9 +2650,7 @@ f32 car_calc_screen_size(Car *obj, s16 index, u8 is_custom, f32 value) {
 
     return 240.0f * (2.0f * model->radius * saved_value) / (-result.z * get_perspective_tan());
 }
-/* fzgx:end car_calc_screen_size */
 
-/* fzgx:begin car_find_loaded_lod */
 s8 car_find_loaded_lod(Car *obj, s8 direction, s8 index, s8 *count) {
     s8 i;
 
@@ -2792,9 +2680,7 @@ s8 car_find_loaded_lod(Car *obj, s8 direction, s8 index, s8 *count) {
 
     return -1;
 }
-/* fzgx:end car_find_loaded_lod */
 
-/* fzgx:begin car_get_loaded_lod */
 s8 car_get_loaded_lod(Car *car, s8 level) {
     s8 downCount;
     s8 upCount;
@@ -2821,9 +2707,7 @@ s8 car_get_loaded_lod(Car *car, s8 level) {
     }
     return level;
 }
-/* fzgx:end car_get_loaded_lod */
 
-/* fzgx:begin car_get_alpha */
 f32 car_get_alpha(Car *obj) {
     if (obj == NULL) {
         return 1.0f;
@@ -2835,9 +2719,6 @@ f32 car_get_alpha(Car *obj) {
 
     return car_calc_fade_alpha(obj->body);
 }
-/* fzgx:end car_get_alpha */
-
-/* fzgx:begin car_select_lod */
 
 s8 car_select_lod(Car *car) {
     if (car->body == NULL) {
@@ -2845,9 +2726,7 @@ s8 car_select_lod(Car *car) {
     }
     return car_get_loaded_lod(car, car_calc_lod(car, 0.5f));
 }
-/* fzgx:end car_select_lod */
 
-/* fzgx:begin car_is_seen_from_behind */
 /* Unknown retail object: .rodata 3AB8..3B1F, no retail function reads it (s32 -1 pair, then 1.0f / 0.0f words) */
 static const u32 car_pad_1[26] = {
     0xFFFFFFFF, 0xFFFFFFFF, 0x3F800000, 0x3F800000, 0x3F800000, 0x3F800000, 0x3F800000, 0x00000000,
@@ -2881,9 +2760,7 @@ s8 car_is_seen_from_behind(CarBody *obj) {
     result = mathutil_vec_cos_between(&view_to_interest, &car_to_front);
     return result > 0.8f;
 }
-/* fzgx:end car_is_seen_from_behind */
 
-/* fzgx:begin car_get_garage_record */
 void *car_get_garage_record(CarBody *obj) {
     s16 index;
 
@@ -2898,15 +2775,11 @@ void *car_get_garage_record(CarBody *obj) {
 
     return game_get_machine_records_ptr() + index;
 }
-/* fzgx:end car_get_garage_record */
 
-/* fzgx:begin car_get_port_cpu_car_index */
 u8 car_get_port_cpu_car_index(s16 index) {
     return car_port_cpu_car_indexes[index];
 }
-/* fzgx:end car_get_port_cpu_car_index */
 
-/* fzgx:begin car_get_crash_model_index */
 s16 car_get_crash_model_index(s16 value, s16 divisor) {
     s16 selected = 0;
 
@@ -2986,9 +2859,7 @@ s16 car_get_crash_model_index(s16 value, s16 divisor) {
 
     return selected % divisor;
 }
-/* fzgx:end car_get_crash_model_index */
 
-/* fzgx:begin CarDisp */
 /* .rodata 3B30..3B67: 14 pointers to the .data strings 20720..207A0 ("CARCV0" .. "CARLOD_NODISP"), from the retail
    relocations. No retail function reads the table (inferred: a debug print that the retail link removed used it).
    The strings stay the named .data objects of the TU data model. */
@@ -3135,9 +3006,7 @@ void CarDisp(Car *car) {
         objput_set_ambient_color(color.r / 255.0f, color.g / 255.0f, color.b / 255.0f);
     }
 }
-/* fzgx:end CarDisp */
 
-/* fzgx:begin CarUpdate */
 /* Unknown retail object: .data 2089C, a debug format string no retail function reads (after CarDisp's literal) */
 static char car_str_fmt_speed_per_frame[12] = "%2.2f m/f\n";
 
@@ -3244,9 +3113,7 @@ void CarUpdate(RaceState *race) {
         race->flags &= ~RACE_FLAG_NO_RULES;
     }
 }
-/* fzgx:end CarUpdate */
 
-/* fzgx:begin car_free_bodies */
 void car_free_bodies(void) {
 
     u32 i;
@@ -3294,9 +3161,7 @@ void car_free_bodies(void) {
     car_body_count = 0;
     car_player_count = 0;
 }
-/* fzgx:end car_free_bodies */
 
-/* fzgx:begin car_free_models */
 void car_free_models(void) {
     s16 i;
     EmbProjection *emb_buffer;
@@ -3340,22 +3205,16 @@ void car_free_models(void) {
         }
     }
 }
-/* fzgx:end car_free_models */
 
-/* fzgx:begin car_exit */
 void car_exit(void) {
     car_free_models();
     car_free_bodies();
 }
-/* fzgx:end car_exit */
 
-/* fzgx:begin car_set_grid_race_state */
 void car_set_grid_race_state(RaceState *value) {
     car_grid_race_state = value;
 }
-/* fzgx:end car_set_grid_race_state */
 
-/* fzgx:begin car_compare_grid_order */
 s32 car_compare_grid_order(s16 *a, s16 *b) {
     RaceState *obj;
     CarBody *entry_a;
@@ -3376,9 +3235,7 @@ s32 car_compare_grid_order(s16 *a, s16 *b) {
     }
     return entry_a->port - entry_b->port;
 }
-/* fzgx:end car_compare_grid_order */
 
-/* fzgx:begin car_place_on_start_grid_common */
 void car_place_on_start_grid_common(f32 speed) {
     s16 order[48];
     ColiState *result;
@@ -3427,9 +3284,7 @@ void car_place_on_start_grid_common(f32 speed) {
     }
     car_init_ranking_without_race();
 }
-/* fzgx:end car_place_on_start_grid_common */
 
-/* fzgx:begin car_calc_mtxA_from_grid_slot */
 void car_calc_mtxA_from_grid_slot(s32 index, f32 road_flat_width) {
     f32 *px;
     f32 base[5] = {19.0f, 15.0f, 19.0f, 19.0f, 19.0f};
@@ -3488,15 +3343,11 @@ void car_calc_mtxA_from_grid_slot(s32 index, f32 road_flat_width) {
         mathutil_mtxA_from_identity();
     }
 }
-/* fzgx:end car_calc_mtxA_from_grid_slot */
 
-/* fzgx:begin car_reset_at_speed */
 void car_reset_at_speed(CarBody *car, f32 speed) {
     car_phys_reset_at_speed(car, speed);
 }
-/* fzgx:end car_reset_at_speed */
 
-/* fzgx:begin car_place_on_course */
 void car_place_on_course(CarBody *obj, f32 speed, f32 x, f32 y, f32 z, int sect) {
     f32 *pos;
     int active;
@@ -3547,17 +3398,13 @@ void car_place_on_course(CarBody *obj, f32 speed, f32 x, f32 y, f32 z, int sect)
         child->lap = 0;
     }
 }
-/* fzgx:end car_place_on_course */
 
-/* fzgx:begin car_place_on_start_grid */
 // Places the cars on the grid at speed 0.
 
 void car_place_on_start_grid(void) {
     car_place_on_start_grid_common(0.0f);
 }
-/* fzgx:end car_place_on_start_grid */
 
-/* fzgx:begin car_place_on_start_grid_at_speed */
 // car_place_on_start_grid_at_speed: main_rel .text:0x00086194 size 0x20
 
 // Wrapper that calls car_place_on_start_grid_common.
@@ -3565,9 +3412,7 @@ void car_place_on_start_grid(void) {
 void car_place_on_start_grid_at_speed(f32 speed) {
     car_place_on_start_grid_common(speed);
 }
-/* fzgx:end car_place_on_start_grid_at_speed */
 
-/* fzgx:begin car_reset_cpu_drivers */
 // Resets the CPU drivers of all cars.
 
 void car_reset_cpu_drivers(void) {
@@ -3582,45 +3427,32 @@ void car_reset_cpu_drivers(void) {
     }
     enemy_ctrl_setup_cars(car_bodies);
 }
-/* fzgx:end car_reset_cpu_drivers */
-
-/* fzgx:begin car_get_own_player_index */
 
 int car_get_own_player_index(void) {
     return 0;
 }
-/* fzgx:end car_get_own_player_index */
 
-/* fzgx:begin car_get_bodies */
 #if VERSION != VERSION_JPN
 uintptr_t car_get_bodies(void) {
     return (uintptr_t)car_bodies;
 }
 #endif
-/* fzgx:end car_get_bodies */
 
-/* fzgx:begin car_get_body */
 CarBody *car_get_body(int index) {
     if (car_bodies != 0) {
         return &car_bodies[index];
     }
     return 0;
 }
-/* fzgx:end car_get_body */
 
-/* fzgx:begin car_get_progress */
 CarProgress *car_get_progress(s32 index) {
     return (car_bodies != NULL) ? car_bodies[index].progress : NULL;
 }
-/* fzgx:end car_get_progress */
 
-/* fzgx:begin car_get_ground_normal */
 void car_get_ground_normal(int index, Vec3 *out) {
     *out = car_bodies[index].ground_normal;
 }
-/* fzgx:end car_get_ground_normal */
 
-/* fzgx:begin car_get_pos */
 void car_get_pos(int index, Vec3 *out) {
     if (mathutil_vec_is_nan_or_inf(&car_bodies[index].pos.x) != 0) {
         Vec3 zero = {0.0f, 0.0f, 0.0f};
@@ -3630,9 +3462,7 @@ void car_get_pos(int index, Vec3 *out) {
         *out = car_bodies[index].pos;
     }
 }
-/* fzgx:end car_get_pos */
 
-/* fzgx:begin car_get_body_mtx */
 // Copies the body matrix, or identity when it holds NaN or infinity.
 
 void car_get_body_mtx(int index, void *mtx) {
@@ -3643,9 +3473,7 @@ void car_get_body_mtx(int index, void *mtx) {
         mathutil_mtx_copy(car_bodies[index].body_mtx, mtx);
     }
 }
-/* fzgx:end car_get_body_mtx */
 
-/* fzgx:begin car_get_tilt_mtx */
 // Copies the tilt matrix, or identity when it holds NaN or infinity.
 
 void car_get_tilt_mtx(int index, void *mtx) {
@@ -3656,9 +3484,7 @@ void car_get_tilt_mtx(int index, void *mtx) {
         mathutil_mtx_copy(car_bodies[index].tilt_mtx, mtx);
     }
 }
-/* fzgx:end car_get_tilt_mtx */
 
-/* fzgx:begin car_get_model_mtx */
 void car_get_model_mtx(int index, void *out_mtx) {
     f32 (*mtx)[4] = (f32 (*)[4])out_mtx;
     f32 v;
@@ -3673,58 +3499,42 @@ void car_get_model_mtx(int index, void *out_mtx) {
         mathutil_mtx_copy(car_bodies[index].mtx, out_mtx);
     }
 }
-/* fzgx:end car_get_model_mtx */
 
-/* fzgx:begin car_get_flags */
 // Returns the first flag word of a car.
 
 u32 car_get_flags(int index) {
     return car_bodies[index].flags;
 }
-/* fzgx:end car_get_flags */
 
-/* fzgx:begin car_get_flags2 */
 u32 car_get_flags2(u32 index) {
     return car_bodies[index].flags2;
 }
-/* fzgx:end car_get_flags2 */
 
-/* fzgx:begin car_get_surface_flags */
 u32 car_get_surface_flags(int index) {
     return car_bodies[index].surface_flags;
 }
-/* fzgx:end car_get_surface_flags */
 
-/* fzgx:begin car_get_speed */
 f32 car_get_speed(int index) {
     return car_bodies[index].speed;
 }
-/* fzgx:end car_get_speed */
 
-/* fzgx:begin car_get_engine_speed */
 f32 car_get_engine_speed(s32 index) {
     CarBody *array;
 
     array = car_bodies;
     return array[index].engine_speed;
 }
-/* fzgx:end car_get_engine_speed */
 
-/* fzgx:begin car_get_camera_follow_rate */
 // Returns the requested car record's stored value.
 
 f32 car_get_camera_follow_rate(int index) {
     return car_bodies[index].camera_follow_rate;
 }
-/* fzgx:end car_get_camera_follow_rate */
 
-/* fzgx:begin car_get_camera_up_rate */
 f32 car_get_camera_up_rate(int index) {
     return car_bodies[index].camera_up_rate;
 }
-/* fzgx:end car_get_camera_up_rate */
 
-/* fzgx:begin car_get_prev_pos */
 void car_get_prev_pos(int index, Vec3 *out) {
     if (mathutil_vec_is_nan_or_inf(&car_bodies[index].prev_pos.x) != 0) {
         Vec3 zero = {0.0f, 0.0f, 0.0f};
@@ -3734,42 +3544,30 @@ void car_get_prev_pos(int index, Vec3 *out) {
         *out = car_bodies[index].prev_pos;
     }
 }
-/* fzgx:end car_get_prev_pos */
 
-/* fzgx:begin car_get_count */
 u8 car_get_count(void) {
     return car_body_count;
 }
-/* fzgx:end car_get_count */
 
-/* fzgx:begin car_get_camera_slot */
 s8 car_get_camera_slot(s32 index) {
     return car_bodies[index].camera_slot;
 }
-/* fzgx:end car_get_camera_slot */
 
-/* fzgx:begin car_get_restart_timer */
 u16 car_get_restart_timer(int index) {
     if (car_bodies != 0) {
         return car_bodies[index].restart_timer;
     }
     return 0;
 }
-/* fzgx:end car_get_restart_timer */
 
-/* fzgx:begin car_get_port */
 u8 car_get_port(int index) {
     return car_bodies[index].port;
 }
-/* fzgx:end car_get_port */
 
-/* fzgx:begin car_get_kind */
 s8 car_get_kind(s8 index) {
     return car_bodies[index].kind;
 }
-/* fzgx:end car_get_kind */
 
-/* fzgx:begin car_get_port_car_index */
 s32 car_get_port_car_index(u32 port) {
     s16 i;
 
@@ -3787,9 +3585,7 @@ s32 car_get_port_car_index(u32 port) {
     }
     return -1;
 }
-/* fzgx:end car_get_port_car_index */
 
-/* fzgx:begin car_has_drifting_corner */
 u32 car_has_drifting_corner(u32 index) {
     CarBody *car;
     u8 i;
@@ -3802,45 +3598,33 @@ u32 car_has_drifting_corner(u32 index) {
     }
     return 0;
 }
-/* fzgx:end car_has_drifting_corner */
 
-/* fzgx:begin car_get_effect_pos */
 void car_get_effect_pos(u32 index, Vec3 *out) {
     *out = car_bodies[index].effect_pos_x;
 }
-/* fzgx:end car_get_effect_pos */
 
-/* fzgx:begin car_get_energy */
 // Return the indexed car's stored float value.
 
 f32 car_get_energy(int index) {
     return car_bodies[index].energy;
 }
-/* fzgx:end car_get_energy */
 
-/* fzgx:begin car_get_rank */
 // Returns the place in the race, 0 = first.
 
 u8 car_get_rank(int index) {
     return car_bodies[index].progress->rank;
 }
-/* fzgx:end car_get_rank */
 
-/* fzgx:begin car_get_index_at_rank */
 u8 car_get_index_at_rank(int index) {
     return car_index_at_rank[index];
 }
-/* fzgx:end car_get_index_at_rank */
 
-/* fzgx:begin car_get_camera_road_up_flag */
 // Return the indexed car object's stored halfword value.
 
 s16 car_get_camera_road_up_flag(int index) {
     return car_bodies[index].camera_road_up_flag;
 }
-/* fzgx:end car_get_camera_road_up_flag */
 
-/* fzgx:begin car_find_data_by_kind */
 Car *car_find_data_by_kind(int id) {
     Car *base = car_records;
     s8 count = car_body_count;
@@ -3858,9 +3642,7 @@ Car *car_find_data_by_kind(int id) {
     }
     return 0;
 }
-/* fzgx:end car_find_data_by_kind */
 
-/* fzgx:begin car_get_data */
 Car *car_get_data(s8 index) {
     if (index < car_body_count) {
         if (car_records != 0) {
@@ -3869,9 +3651,7 @@ Car *car_get_data(s8 index) {
     }
     return 0;
 }
-/* fzgx:end car_get_data */
 
-/* fzgx:begin car_get_port_data */
 Car *car_get_port_data(s32 port) {
 
     s16 count = car_body_count;
@@ -3895,32 +3675,22 @@ Car *car_get_port_data(s32 port) {
     }
     return 0;
 }
-/* fzgx:end car_get_port_data */
 
-/* fzgx:begin car_get_road_forward */
 void car_get_road_forward(s32 index, Vec3 *out) {
     CarProgress *data = car_bodies[index].progress;
     *(Vec3 *)out = data->road.forward;
 }
-/* fzgx:end car_get_road_forward */
 
-/* fzgx:begin car_get_road_up */
 void car_get_road_up(int index, u32 *out) {
     CarProgress *data = car_bodies[index].progress;
     *(Vec3 *)out = data->road.up;
 }
-/* fzgx:end car_get_road_up */
 
-/* fzgx:begin car_get_destroy_count */
 u8 car_get_destroy_count(u32 index) {
     CarBody *body = &car_bodies[index];
 
     return body->destroy_count;
 }
-/* fzgx:end car_get_destroy_count */
-
-/* fzgx:begin car_calc_fade_alpha */
-#include "mathutil_lc.h"
 
 f32 car_calc_fade_alpha(CarBody *car) {
     f32 result;
@@ -3982,9 +3752,6 @@ f32 car_calc_fade_alpha(CarBody *car) {
     return result;
 }
 
-/* fzgx:end car_calc_fade_alpha */
-
-/* fzgx:begin car_set_flash_add_color */
 void car_set_flash_add_color(CarBody *car) {
 
     Car *machine;
@@ -4033,9 +3800,7 @@ void car_set_flash_add_color(CarBody *car) {
         }
     }
 }
-/* fzgx:end car_set_flash_add_color */
 
-/* fzgx:begin car_reset_flash_timers */
 void car_reset_flash_timers(void) {
     u8 i;
 
@@ -4043,9 +3808,7 @@ void car_reset_flash_timers(void) {
         car_hit_flash_timers[i] = 0;
     }
 }
-/* fzgx:end car_reset_flash_timers */
 
-/* fzgx:begin car_draw */
 void car_draw(Car *car, s8 lod, Car *joint_source, s16 is_animated, u8 color, f32 alpha)
 {
     s32 i;
@@ -4079,9 +3842,7 @@ void car_draw(Car *car, s8 lod, Car *joint_source, s16 is_animated, u8 color, f3
     car_end_color_override();
     mathutil_mtxA_pop();
 }
-/* fzgx:end car_draw */
 
-/* fzgx:begin car_draw_main_model */
 void car_draw_main_model(Car *car, s8 index, f32 alpha) {
     AvTexture *item;
     int i;
@@ -4131,9 +3892,7 @@ void car_draw_main_model(Car *car, s8 index, f32 alpha) {
     }
     objput_load_or_clear_tex_mtxs(0);
 }
-/* fzgx:end car_draw_main_model */
 
-/* fzgx:begin car_draw_parts_common */
 void car_draw_parts_common(Car *self, Car *joint_source, s8 lod, int flag, f32 alpha) {
     s32 k;
     CarModel **row;
@@ -4180,9 +3939,7 @@ void car_draw_parts_common(Car *self, Car *joint_source, s8 lod, int flag, f32 a
         }
     }
 }
-/* fzgx:end car_draw_parts_common */
 
-/* fzgx:begin car_draw_parts */
 /* Unknown retail objects: .data 208B0..2090B, debug format strings no retail function reads (after car_draw_parts_common's "pos_") */
 static char car_str_fmt_sect[16] = "SECT:%4d [%d]\n";
 static char car_str_fmt_c_line[16] = "C   :%4d %f\n";
@@ -4197,15 +3954,11 @@ const f32 car_pad_2 = 0.25f;
 void car_draw_parts(Car *self, Car *joint_source, s8 lod, f32 value) {
     car_draw_parts_common(self, joint_source, lod, value >= 1.0f, value);
 }
-/* fzgx:end car_draw_parts */
 
-/* fzgx:begin car_draw_parts_immediate */
 void car_draw_parts_immediate(Car *self, Car *joint_source, s8 lod, f32 value) {
     car_draw_parts_common(self, joint_source, lod, 1, value);
 }
-/* fzgx:end car_draw_parts_immediate */
 
-/* fzgx:begin car_calc_part_mtxs_from_joints */
 void car_calc_part_mtxs_from_joints(Car *object, Car *data) {
     Vec3 value;
     int i;
@@ -4263,7 +4016,6 @@ void car_calc_part_mtxs_from_joints(Car *object, Car *data) {
         }
     }
 }
-/* fzgx:end car_calc_part_mtxs_from_joints */
 
 /* Turns a part of the model near the camera with the steering, about its joint. */
 static inline void car_steer_part(Car *car, s32 part) {
@@ -4279,31 +4031,21 @@ static inline void car_steer_part(Car *car, s32 part) {
     }
 }
 
-/* fzgx:begin car_calc_part_mtxs_rgaze */
 void car_calc_part_mtxs_rgaze(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_rgaze */
 
-/* fzgx:begin car_calc_part_mtxs_wcat */
 void car_calc_part_mtxs_wcat(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_wcat */
 
-/* fzgx:begin car_calc_part_mtxs_gfox */
 void car_calc_part_mtxs_gfox(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_gfox */
 
-/* fzgx:begin car_calc_part_mtxs_itiger */
 void car_calc_part_mtxs_itiger(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_itiger */
-
-/* fzgx:begin car_calc_part_mtxs_fsting */
 
 void car_calc_part_mtxs_fsting(Car *object) {
     Vec3 first_pos;
@@ -4319,222 +4061,149 @@ void car_calc_part_mtxs_fsting(Car *object) {
 
     car_steer_part(object, 1);
 }
-/* fzgx:end car_calc_part_mtxs_fsting */
-
-/* fzgx:begin car_calc_part_mtxs_wgoose */
 
 void car_calc_part_mtxs_wgoose(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_wgoose */
 
-/* fzgx:begin car_calc_part_mtxs_bfalcon */
 void car_calc_part_mtxs_bfalcon(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_bfalcon */
 
-/* fzgx:begin car_calc_part_mtxs_dclaw */
 void car_calc_part_mtxs_dclaw(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_dclaw */
 
-/* fzgx:begin car_calc_part_mtxs_gstar */
 void car_calc_part_mtxs_gstar(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_gstar */
 
-/* fzgx:begin car_calc_part_mtxs_lwy */
 void car_calc_part_mtxs_lwy(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_lwy */
 
-/* fzgx:begin car_calc_part_mtxs_mwolf */
 void car_calc_part_mtxs_mwolf(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_mwolf */
 
-/* fzgx:begin car_calc_part_mtxs_spira */
 void car_calc_part_mtxs_spira(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_spira */
 
-/* fzgx:begin car_calc_part_mtxs_danc */
 void car_calc_part_mtxs_danc(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_danc */
 
-/* fzgx:begin car_calc_part_mtxs_arobin */
 void car_calc_part_mtxs_arobin(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_arobin */
 
-/* fzgx:begin car_calc_part_mtxs_bfang */
 void car_calc_part_mtxs_bfang(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_bfang */
 
-/* fzgx:begin car_calc_part_mtxs_sphan */
 void car_calc_part_mtxs_sphan(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_sphan */
 
-/* fzgx:begin car_calc_part_mtxs_gpan */
 void car_calc_part_mtxs_gpan(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_gpan */
 
-/* fzgx:begin car_calc_part_mtxs_hspeed */
 void car_calc_part_mtxs_hspeed(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_hspeed */
 
-/* fzgx:begin car_calc_part_mtxs_sang */
 void car_calc_part_mtxs_sang(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_sang */
 
-/* fzgx:begin car_calc_part_mtxs_kmete */
 void car_calc_part_mtxs_kmete(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_kmete */
 
-/* fzgx:begin car_calc_part_mtxs_qmete */
 void car_calc_part_mtxs_qmete(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_qmete */
 
-/* fzgx:begin car_calc_part_mtxs_tnori */
 void car_calc_part_mtxs_tnori(Car *object) {
     car_steer_part(object, 0);
 
     car_steer_part(object, 1);
 }
-/* fzgx:end car_calc_part_mtxs_tnori */
 
-/* fzgx:begin car_calc_part_mtxs_nthun */
 void car_calc_part_mtxs_nthun(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_nthun */
 
-/* fzgx:begin car_calc_part_mtxs_wboar */
 void car_calc_part_mtxs_wboar(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_wboar */
 
-/* fzgx:begin car_calc_part_mtxs_hhawk */
 void car_calc_part_mtxs_hhawk(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_hhawk */
 
-/* fzgx:begin car_calc_part_mtxs_wwasp */
 void car_calc_part_mtxs_wwasp(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_wwasp */
 
-/* fzgx:begin car_calc_part_mtxs_mty */
 void car_calc_part_mtxs_mty(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_mty */
 
-/* fzgx:begin car_calc_part_mtxs_mhurr */
 void car_calc_part_mtxs_mhurr(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_mhurr */
 
-/* fzgx:begin car_calc_part_mtxs_cbear */
 void car_calc_part_mtxs_cbear(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_cbear */
 
-/* fzgx:begin car_calc_part_mtxs_bbull */
 void car_calc_part_mtxs_bbull(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_bbull */
 
-/* fzgx:begin car_calc_part_mtxs_darks */
 void car_calc_part_mtxs_darks(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_darks */
 
-/* fzgx:begin car_calc_part_mtxs_fats */
 void car_calc_part_mtxs_fats(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_fats */
 
-/* fzgx:begin car_calc_part_mtxs_scarp */
 void car_calc_part_mtxs_scarp(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_scarp */
 
-/* fzgx:begin car_calc_part_mtxs_pinks */
 void car_calc_part_mtxs_pinks(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_pinks */
 
-/* fzgx:begin car_calc_part_mtxs_mgull */
 void car_calc_part_mtxs_mgull(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_mgull */
 
-/* fzgx:begin car_calc_part_mtxs_srat */
 void car_calc_part_mtxs_srat(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_srat */
 
-/* fzgx:begin car_calc_part_mtxs_smoon */
 void car_calc_part_mtxs_smoon(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_smoon */
 
-/* fzgx:begin car_calc_part_mtxs_prabbit */
 void car_calc_part_mtxs_prabbit(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_prabbit */
 
-/* fzgx:begin car_calc_part_mtxs_gtaxi */
 void car_calc_part_mtxs_gtaxi(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_gtaxi */
 
-/* fzgx:begin car_calc_part_mtxs_rrock */
 void car_calc_part_mtxs_rrock(Car *object) {
     car_steer_part(object, 0);
 }
-/* fzgx:end car_calc_part_mtxs_rrock */
 
-/* fzgx:begin car_calc_part_mtxs_rainp */
 /* degrees to binary angle units (65536 / 360) */
 
 #define DEG_TO_S16(deg) (ANGLE_PER_DEGREE * (s16)(deg))
@@ -4586,9 +4255,7 @@ void car_calc_part_mtxs_rainp(Car *car) {
     }
 }
 #undef DEG_TO_S16
-/* fzgx:end car_calc_part_mtxs_rainp */
 
-/* fzgx:begin car_copy_time */
 /* Original assembly (CodeWarrior asm function): copies three words. a and b are scratch
  * registers that every caller passes as 0 (retail car_update_progress loads r5/r6 = 0 before each call). */
 #ifdef __MWERKS__
@@ -4609,9 +4276,7 @@ void car_copy_time(CarTime *dst, const CarTime *src, u32 a, u32 b) {
     *dst = *src;
 }
 #endif
-/* fzgx:end car_copy_time */
 
-/* fzgx:begin car_clear_time */
 /* Original assembly (CodeWarrior asm function): clears three words. val is a scratch register
  * that every caller passes as 0; the zero is made with subf, an idiom compiled code in this game
  * never emits (it appears only here; SMB1's asm mathutil zeroes by self-subtraction too). */
@@ -4632,15 +4297,7 @@ void car_clear_time(u32 *p, u32 val) {
     p[2] = 0;
 }
 #endif
-/* fzgx:end car_clear_time */
 
-/* fzgx:begin car_calc_mtxA_from_course_pos */
-#include "mathutil_lc.h"
-#include "mathutil_dot_3.h"
-#include "mathutil_mtxA_get_translate_vec.h"
-#include "mathutil_mtxA_set_translate_at.h"
-#include "mathutil_vec_distance_sq.h"
-#include "mathutil_vec_dot_prod.h"
 static inline CourseSegment *car_get_sect_table(void) {
     CourseSegment *t;
 
@@ -5032,22 +4689,14 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
     mathutil_mtxA_translate_xyz(side_offset, (mode_current == MD_STORY && !(car->flags & BODY_RUNNING)) ? 0.1f : 1.0f, 0.0f);
 }
 
-/* fzgx:end car_calc_mtxA_from_course_pos */
-
-/* fzgx:begin car_calc_mtxA_from_restart_pos */
 void car_calc_mtxA_from_restart_pos(CarBody *car) {
     car_calc_mtxA_from_course_pos(car, NULL, NULL);
 }
-/* fzgx:end car_calc_mtxA_from_restart_pos */
 
-/* fzgx:begin car_update_progress_without_race */
 void car_update_progress_without_race(CarBody *car, s32 reset) {
     car_update_progress(car, reset, NULL);
 }
-/* fzgx:end car_update_progress_without_race */
 
-/* fzgx:begin car_update_progress */
-#include "mathutil_lc.h"
 /* lap time: frames, sub-frame fraction, minutes/seconds/milliseconds */
 
 /* exponent all ones (inf or NaN) */
@@ -5567,9 +5216,6 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
     }
 }
 
-/* fzgx:end car_update_progress */
-
-/* fzgx:begin car_init_ranking_without_race */
 #if VERSION == VERSION_JPN
 /* Only the Japanese version has this function, and nothing there calls it (named by its address there). */
 u8 car_get_player_count(void) {
@@ -5589,9 +5235,7 @@ const f64 car_pad_4 = 640.0;
 void car_init_ranking_without_race(void) {
     car_init_ranking(0);
 }
-/* fzgx:end car_init_ranking_without_race */
 
-/* fzgx:begin car_init_ranking */
 void car_init_ranking(RaceState *race) {
     s32 i;
 
@@ -5611,10 +5255,7 @@ void car_init_ranking(RaceState *race) {
     }
     car_update_ranking(race);
 }
-/* fzgx:end car_init_ranking */
 
-/* fzgx:begin car_update_ranking */
-#include "mathutil_lc.h"
 static f64 sign_of(f32 x) {
     return (x < 0.0f) ? -1.0 : 1.0;
 }
@@ -5885,41 +5526,30 @@ void car_update_ranking(RaceState *race) {
     }
 }
 
-/* fzgx:end car_update_ranking */
-
-/* fzgx:begin car_get_best_player_rank */
 u8 car_get_best_player_rank(void) {
     return car_best_player_rank;
 }
-/* fzgx:end car_get_best_player_rank */
 
-/* fzgx:begin car_get_worst_player_rank */
 // car_get_worst_player_rank: Load byte from BSS and return
 
 u8 car_get_worst_player_rank(void) {
     return car_worst_player_rank;
 }
-/* fzgx:end car_get_worst_player_rank */
 
-/* fzgx:begin car_get_best_player_race_distance */
 f32 car_get_best_player_race_distance(void) {
     if (car_best_player_index >= car_body_count) {
         return 0.0f;
     }
     return car_bodies[car_best_player_index].progress->race_distance;
 }
-/* fzgx:end car_get_best_player_race_distance */
 
-/* fzgx:begin car_get_worst_player_race_distance */
 f32 car_get_worst_player_race_distance(void) {
     if (car_worst_player_index >= car_body_count) {
         return 0.0f;
     }
     return car_bodies[car_worst_player_index].progress->race_distance;
 }
-/* fzgx:end car_get_worst_player_race_distance */
 
-/* fzgx:begin car_get_road_forward_x */
 // Returns x of the forward direction of the road.
 
 f32 car_get_road_forward_x(u32 index) {
@@ -5935,9 +5565,7 @@ f32 car_get_road_forward_x(u32 index) {
 
     return addr->progress->road.forward.x;
 }
-/* fzgx:end car_get_road_forward_x */
 
-/* fzgx:begin car_get_road_forward_y */
 f32 car_get_road_forward_y(u32 index) {
     CarBody *base;
     CarBody *addr;
@@ -5951,9 +5579,7 @@ f32 car_get_road_forward_y(u32 index) {
 
     return addr->progress->road.forward.y;
 }
-/* fzgx:end car_get_road_forward_y */
 
-/* fzgx:begin car_get_road_forward_z */
 f32 car_get_road_forward_z(u32 index) {
     CarBody *base;
     CarBody *addr;
@@ -5967,9 +5593,7 @@ f32 car_get_road_forward_z(u32 index) {
 
     return addr->progress->road.forward.z;
 }
-/* fzgx:end car_get_road_forward_z */
 
-/* fzgx:begin car_get_road_up_x */
 // Return the indexed car's float field, or zero-base fallback when the car table is absent.
 
 f32 car_get_road_up_x(u32 index) {
@@ -5985,9 +5609,7 @@ f32 car_get_road_up_x(u32 index) {
 
     return addr->progress->road.up.x;
 }
-/* fzgx:end car_get_road_up_x */
 
-/* fzgx:begin car_get_road_up_y */
 f32 car_get_road_up_y(u32 index) {
     CarBody *base;
     CarBody *addr;
@@ -6001,9 +5623,7 @@ f32 car_get_road_up_y(u32 index) {
 
     return addr->progress->road.up.y;
 }
-/* fzgx:end car_get_road_up_y */
 
-/* fzgx:begin car_get_road_up_z */
 f32 car_get_road_up_z(u32 index) {
     CarBody *base;
     CarBody *addr;
@@ -6017,9 +5637,7 @@ f32 car_get_road_up_z(u32 index) {
 
     return addr->progress->road.up.z;
 }
-/* fzgx:end car_get_road_up_z */
 
-/* fzgx:begin car_get_road_flat_width */
 // Return the indexed car's float value.
 
 f32 car_get_road_flat_width(u32 index) {
@@ -6035,9 +5653,7 @@ f32 car_get_road_flat_width(u32 index) {
 
     return addr->progress->road.road_flat_width;
 }
-/* fzgx:end car_get_road_flat_width */
 
-/* fzgx:begin car_get_lap */
 u32 car_get_lap(u32 index) {
     CarBody *base;
     CarBody *addr;
@@ -6051,9 +5667,7 @@ u32 car_get_lap(u32 index) {
 
     return addr->progress->lap;
 }
-/* fzgx:end car_get_lap */
 
-/* fzgx:begin car_get_branch_record_count */
 u32 car_get_branch_record_count(u32 index) {
     CarBody *base;
     CarBody *addr;
@@ -6067,9 +5681,7 @@ u32 car_get_branch_record_count(u32 index) {
 
     return addr->progress->branch_record_count;
 }
-/* fzgx:end car_get_branch_record_count */
 
-/* fzgx:begin car_get_branch */
 u32 car_get_branch(u32 index) {
     CarBody *base;
     CarBody *addr;
@@ -6083,9 +5695,7 @@ u32 car_get_branch(u32 index) {
 
     return addr->progress->branch;
 }
-/* fzgx:end car_get_branch */
 
-/* fzgx:begin car_get_sect */
 // Return the value stored in the indexed car's nested state object.
 
 s32 car_get_sect(u32 index) {
@@ -6101,9 +5711,7 @@ s32 car_get_sect(u32 index) {
 
     return *addr->progress->sects;
 }
-/* fzgx:end car_get_sect */
 
-/* fzgx:begin car_get_sect_ratio */
 f32 car_get_sect_ratio(u32 index) {
     CarBody *base;
     CarBody *car;
@@ -6117,9 +5725,7 @@ f32 car_get_sect_ratio(u32 index) {
 
     return *car->progress->sect_ratios;
 }
-/* fzgx:end car_get_sect_ratio */
 
-/* fzgx:begin car_get_followed_sect */
 u32 car_get_followed_sect(u32 index) {
     CarBody *base;
     CarBody *car;
@@ -6134,9 +5740,7 @@ u32 car_get_followed_sect(u32 index) {
 
     return car->progress->followed_sects[0];
 }
-/* fzgx:end car_get_followed_sect */
 
-/* fzgx:begin car_get_nearest_sect */
 // Returns the selected car's value at offset 0xd8.
 
 u32 car_get_nearest_sect(u32 index) {
@@ -6152,9 +5756,7 @@ u32 car_get_nearest_sect(u32 index) {
 
     return addr->progress->nearest_sects[0];
 }
-/* fzgx:end car_get_nearest_sect */
 
-/* fzgx:begin car_get_race_distance */
 // Return the selected car's float field, or the null object's field when unavailable.
 
 f32 car_get_race_distance(u32 index) {
@@ -6170,9 +5772,7 @@ f32 car_get_race_distance(u32 index) {
 
     return addr->progress->race_distance;
 }
-/* fzgx:end car_get_race_distance */
 
-/* fzgx:begin car_get_course_length */
 f32 car_get_course_length(u32 index) {
     CarBody *base;
     CarBody *addr;
@@ -6186,9 +5786,7 @@ f32 car_get_course_length(u32 index) {
 
     return addr->progress->course_length;
 }
-/* fzgx:end car_get_course_length */
 
-/* fzgx:begin car_get_lap_distance */
 f32 car_get_lap_distance(u32 index) {
     CarBody *base;
     CarBody *addr;
@@ -6202,9 +5800,7 @@ f32 car_get_lap_distance(u32 index) {
 
     return addr->progress->lap_distance;
 }
-/* fzgx:end car_get_lap_distance */
 
-/* fzgx:begin car_get_progress_rank */
 // Returns the rank from the progress record of a car.
 
 u8 car_get_progress_rank(u32 index) {
@@ -6220,9 +5816,7 @@ u8 car_get_progress_rank(u32 index) {
 
     return addr->progress->rank;
 }
-/* fzgx:end car_get_progress_rank */
 
-/* fzgx:begin car_get_unread_progress_byte */
 u8 car_get_unread_progress_byte(u32 index) {
     CarBody *base;
     CarBody *addr;
@@ -6236,9 +5830,7 @@ u8 car_get_unread_progress_byte(u32 index) {
 
     return addr->progress->uncalled_getter_byte;
 }
-/* fzgx:end car_get_unread_progress_byte */
 
-/* fzgx:begin car_get_yaw_on_road */
 u16 car_get_yaw_on_road(u32 index) {
     CarBody *base;
     CarBody *addr;
@@ -6252,9 +5844,7 @@ u16 car_get_yaw_on_road(u32 index) {
 
     return addr->progress->yaw_on_road;
 }
-/* fzgx:end car_get_yaw_on_road */
 
-/* fzgx:begin car_get_rel_xpos */
 f32 car_get_rel_xpos(u32 index) {
     CarBody *base;
     CarBody *addr;
@@ -6268,9 +5858,7 @@ f32 car_get_rel_xpos(u32 index) {
 
     return addr->progress->rel_xpos;
 }
-/* fzgx:end car_get_rel_xpos */
 
-/* fzgx:begin car_get_time_extension_gate_count */
 u32 car_get_time_extension_gate_count(s32 index) {
     CarBody *base;
     CarProgress *progress;
@@ -6283,39 +5871,27 @@ u32 car_get_time_extension_gate_count(s32 index) {
     }
     return (progress->lap << 2) + PPC_CNTLZW(progress->gate_mask);
 }
-/* fzgx:end car_get_time_extension_gate_count */
 
-/* fzgx:begin car_get_pitch_input */
 f32 car_get_pitch_input(u32 index) {
     return car_bodies[index].pitch;
 }
-/* fzgx:end car_get_pitch_input */
 
-/* fzgx:begin car_get_slide_input */
 f32 car_get_slide_input(u32 index) {
     return car_bodies[index].slide;
 }
-/* fzgx:end car_get_slide_input */
 
-/* fzgx:begin car_get_steer_input */
 f32 car_get_steer_input(u32 index) {
     return car_bodies[index].steer;
 }
-/* fzgx:end car_get_steer_input */
 
-/* fzgx:begin car_get_accel_input */
 f32 car_get_accel_input(s32 index) {
     return car_bodies[index].accel;
 }
-/* fzgx:end car_get_accel_input */
 
-/* fzgx:begin car_get_brake_input */
 f32 car_get_brake_input(s32 index) {
     return car_bodies[index].brake;
 }
-/* fzgx:end car_get_brake_input */
 
-/* fzgx:begin car_get_cpu_flags */
 s32 car_get_cpu_flags(s32 index) {
     CpuDriver *ref = car_bodies[index].cpu_driver;
     if (ref != NULL) {
@@ -6323,9 +5899,7 @@ s32 car_get_cpu_flags(s32 index) {
     }
     return -1;
 }
-/* fzgx:end car_get_cpu_flags */
 
-/* fzgx:begin car_get_cpu_mode */
 s32 car_get_cpu_mode(s32 index) {
     CpuDriver *cpu_driver;
 
@@ -6335,93 +5909,67 @@ s32 car_get_cpu_mode(s32 index) {
     }
     return -1;
 }
-/* fzgx:end car_get_cpu_mode */
 
-/* fzgx:begin car_get_first_body */
 // Return the shared car-state object.
 
 CarBody *car_get_first_body(void) {
     return car_bodies;
 }
-/* fzgx:end car_get_first_body */
 
-/* fzgx:begin car_get_kind_ptr */
 // Returns the address of the object's field at offset 0x6.
 
 s16 *car_get_kind_ptr(void) {
     return &car_bodies->kind;
 }
-/* fzgx:end car_get_kind_ptr */
 
-/* fzgx:begin car_get_pos_ptr */
 // Return the address of the object's field at offset 0x7c.
 
 Vec3 *car_get_pos_ptr(void) {
     return &car_bodies->pos;
 }
-/* fzgx:end car_get_pos_ptr */
 
-/* fzgx:begin car_get_pos_y_ptr */
 // Return the address of the vehicle's field at offset 0x80.
 
 f32 *car_get_pos_y_ptr(void) {
     return &car_bodies->pos.y;
 }
-/* fzgx:end car_get_pos_y_ptr */
 
-/* fzgx:begin car_get_pos_z_ptr */
 f32 *car_get_pos_z_ptr(void) {
     return &car_bodies->pos.z;
 }
-/* fzgx:end car_get_pos_z_ptr */
 
-/* fzgx:begin car_get_count_ptr */
 s8 *car_get_count_ptr(void) {
     return &car_body_count;
 }
-/* fzgx:end car_get_count_ptr */
 
-/* fzgx:begin car_get_unread_data_bytes_ptr */
 u32 *car_get_unread_data_bytes_ptr(void) {
     return (void *)&car_unread_4_bytes;
 }
-/* fzgx:end car_get_unread_data_bytes_ptr */
 
-/* fzgx:begin car_get_data_kind_ptr */
 void *car_get_data_kind_ptr(void) {
     return &car_records->kind;
 }
-/* fzgx:end car_get_data_kind_ptr */
 
-/* fzgx:begin car_get_tex_size_ptr */
 // Returns the address of tex_size of the first car.
 
 u32 *car_get_tex_size_ptr(void) {
     return &car_records->tex_size;
 }
-/* fzgx:end car_get_tex_size_ptr */
 
-/* fzgx:begin car_get_tex_percent_ptr */
 // Return the car object address adjusted to this function's field.
 
 f32 *car_get_tex_percent_ptr(void) {
     return &car_records->tex_percent;
 }
-/* fzgx:end car_get_tex_percent_ptr */
 
-/* fzgx:begin car_get_vtx_num_ptr */
 u32 *car_get_vtx_num_ptr(void) {
     return &car_records->vtx_num;
 }
-/* fzgx:end car_get_vtx_num_ptr */
 
-/* fzgx:begin car_get_vtx_percent_ptr */
 f32 *car_get_vtx_percent_ptr(void) {
     return &car_records->vtx_percent;
 }
-/* fzgx:end car_get_vtx_percent_ptr */
 
-/* fzgx:begin car_get_side_gap */
 f32 car_get_side_gap(u32 a, s32 b) {
     f32 value;
     u32 total;
@@ -6452,9 +6000,7 @@ f32 car_get_side_gap(u32 a, s32 b) {
     value *= -1.0;
     return value;
 }
-/* fzgx:end car_get_side_gap */
 
-/* fzgx:begin car_get_course_gap */
 f32 car_get_course_gap(u32 a, s32 b) {
     f32 value;
     u32 total;
@@ -6485,9 +6031,7 @@ f32 car_get_course_gap(u32 a, s32 b) {
     value *= -1.0;
     return value;
 }
-/* fzgx:end car_get_course_gap */
 
-/* fzgx:begin car_print_tex_list */
 void car_print_tex_list(struct AvTextureList *table) {
     s8 index;
 
@@ -6497,9 +6041,7 @@ void car_print_tex_list(struct AvTextureList *table) {
                    entry->height, entry->imageOffset);
     }
 }
-/* fzgx:end car_print_tex_list */
 
-/* fzgx:begin car_draw_model_tex_info */
 void car_draw_model_tex_info(AvModel *obj, s8 tex_index, s16 x, s16 y, u32 value, f32 scale) {
     AvTexture *entries;
     AvTexture *texture;
@@ -6554,9 +6096,7 @@ void car_draw_model_tex_info(AvModel *obj, s8 tex_index, s16 x, s16 y, u32 value
         }
     }
 }
-/* fzgx:end car_draw_model_tex_info */
 
-/* fzgx:begin render_view_init */
 void render_view_init(RenderView *view, u16 width, u16 height) {
     u16 h = height;
     u32 w = width;
@@ -6605,9 +6145,7 @@ void render_view_init(RenderView *view, u16 width, u16 height) {
     mem_util_set(&view->fill_color, 0, 4);
     view->fill = 1;
 }
-/* fzgx:end render_view_init */
 
-/* fzgx:begin render_view_alloc_image */
 void render_view_alloc_image(RenderView *view) {
     if (view->copy_width == 0 && view->copy_height == 0) {
         view->image = NULL;
@@ -6623,9 +6161,7 @@ void render_view_alloc_image(RenderView *view) {
             VERSION_SELECT(0x1bfc, 0x1bfc, 0x1bf8));
     }
 }
-/* fzgx:end render_view_alloc_image */
 
-/* fzgx:begin render_view_free_image */
 void render_view_free_image(RenderView *view) {
     av_frame_wait_draw_done();
     av_frame_show_buffer();
@@ -6634,9 +6170,7 @@ void render_view_free_image(RenderView *view) {
         view->image = NULL;
     }
 }
-/* fzgx:end render_view_free_image */
 
-/* fzgx:begin render_view_draw_to_image */
 /* Unknown retail objects: .data 20950..20993, debug format strings no retail function reads (after car_draw_model_tex_info's literals) */
 static char car_str_fmt_usage_line[24] = "%2d %7s %0x (%2.1f%)\n";
 static char car_str_dashes[24] = "----------------------\n";
@@ -6645,15 +6179,11 @@ static char car_str_fmt_usage_total[20] = "Total %0x (%2.1f%)";
 void render_view_draw_to_image(RenderView *view, RenderViewCallback callback, void *context) {
     render_view_draw_common(view, callback, context, 1);
 }
-/* fzgx:end render_view_draw_to_image */
 
-/* fzgx:begin render_view_draw */
 void render_view_draw(RenderView *view, RenderViewCallback callback, void *context) {
     render_view_draw_common(view, callback, context, 0);
 }
-/* fzgx:end render_view_draw */
 
-/* fzgx:begin render_view_draw_common */
 s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void *context, s32 enable) {
     f32 saved_viewport[6];
     u32 scissor_left;
@@ -6697,9 +6227,7 @@ s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void 
     gxutil_set_projectionv(saved_projection);
     return result;
 }
-/* fzgx:end render_view_draw_common */
 
-/* fzgx:begin render_view_draw_as_sprite */
 u32 render_view_draw_as_sprite(RenderView *view, const FontDrawPacket *packet, RenderViewCallback callback, void *arg) {
     u32 scissor_height;
     u32 scissor_width;
@@ -6743,25 +6271,19 @@ u32 render_view_draw_as_sprite(RenderView *view, const FontDrawPacket *packet, R
     sprite_add_pixels(packet, view->format, view->texture_width, view->texture_height, view->image);
     return result;
 }
-/* fzgx:end render_view_draw_as_sprite */
 
-/* fzgx:begin car_get_kind_flags */
 u32 car_get_kind_flags(s16 index) {
     u32 flags[41] = {0x60000000, 0x60000000, 0xC0000000, 0x60000000, 0xC0000000, 0xC0000000, 0xC0000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x00000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000}; /* fzgx-allow: A1 bit masks, not addresses */
 
     return flags[index];
 }
-/* fzgx:end car_get_kind_flags */
 
-/* fzgx:begin car_get_cost */
 s16 car_get_cost(s16 index) {
     s16 costs[41] = {10, 8, 99, 7, 99, 99, 99, 8, 7, 12, 8, 10, 8, 8, 8, 10, 7, 10, 7, 12, 12, 12, 10, 7, 10, 8, 10, 10, 7, 10, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20};
 
     return costs[index];
 }
-/* fzgx:end car_get_cost */
 
-/* fzgx:begin car_is_owned */
 // Returns whether the player owns this car or everybody has it from the start.
 
 s32 car_is_owned(s16 car_type) {
@@ -6775,9 +6297,7 @@ s32 car_is_owned(s16 car_type) {
     }
     return valid != 0;
 }
-/* fzgx:end car_is_owned */
 
-/* fzgx:begin car_is_available_as_rival */
 s32 car_is_available_as_rival(s16 index) {
     s32 result;
 
@@ -6789,9 +6309,7 @@ s32 car_is_available_as_rival(s16 index) {
     }
     return result != 0;
 }
-/* fzgx:end car_is_available_as_rival */
 
-/* fzgx:begin car_count_available_as_rival */
 s16 car_count_available_as_rival(void) {
     s16 index;
     s16 count;
@@ -6804,9 +6322,7 @@ s16 car_count_available_as_rival(void) {
     }
     return count;
 }
-/* fzgx:end car_count_available_as_rival */
 
-/* fzgx:begin car_set_cpu_control */
 void car_set_cpu_control(CarBody *car) {
     u32 value;
     CpuDriver *cpu_driver;
@@ -6830,9 +6346,7 @@ void car_set_cpu_control(CarBody *car) {
         car->port = -1;
     }
 }
-/* fzgx:end car_set_cpu_control */
 
-/* fzgx:begin car_set_all_cpu_control */
 void car_set_all_cpu_control(void) {
     u32 i;
     CarBody *car;
@@ -6858,9 +6372,7 @@ void car_set_all_cpu_control(void) {
         car->port = -1;
     }
 }
-/* fzgx:end car_set_all_cpu_control */
 
-/* fzgx:begin car_restore_all_player_control */
 void car_restore_all_player_control(void) {
     u8 *pending;
     s32 *handles;
@@ -6891,21 +6403,15 @@ void car_restore_all_player_control(void) {
         }
     }
 }
-/* fzgx:end car_restore_all_player_control */
 
-/* fzgx:begin car_is_debug_enabled */
 s32 car_is_debug_enabled(void) {
     return car_debug_enabled;
 }
-/* fzgx:end car_is_debug_enabled */
 
-/* fzgx:begin car_set_debug_enabled */
 void car_set_debug_enabled(u8 value) {
     car_debug_enabled = value;
 }
-/* fzgx:end car_set_debug_enabled */
 
-/* fzgx:begin car_measure_lod_draw_times */
 void car_measure_lod_draw_times(void) {
     s16 *row;
     RaceState setup;
@@ -6947,9 +6453,7 @@ void car_measure_lod_draw_times(void) {
     }
     car_fade_disabled = 0;
 }
-/* fzgx:end car_measure_lod_draw_times */
 
-/* fzgx:begin SetAllCarLOD */
 void SetAllCarLOD(void *context) {
     s32 i;
     u32 limit;
@@ -7023,9 +6527,7 @@ void SetAllCarLOD(void *context) {
         }
     }
 }
-/* fzgx:end SetAllCarLOD */
 
-/* fzgx:begin car_coarsen_lod */
 void car_coarsen_lod(Car *car, s32 *value, s32 row) {
     s8 cur = car->lod;
     s32 slot;
@@ -7041,18 +6543,14 @@ void car_coarsen_lod(Car *car, s32 *value, s32 row) {
         *value = *value - car_lod_draw_times[row][cur] + car_lod_draw_times[row][slot];
     }
 }
-/* fzgx:end car_coarsen_lod */
 
-/* fzgx:begin car_load_story_model */
 void car_load_story_model(void) {
     if (car_story_models.texture == NULL) {
         car_story_models.texture = archive_load_tpl("init/storymdl.tpl");
         car_story_models.list = archive_load_gma("init/storymdl.gma", car_story_models.texture);
     }
 }
-/* fzgx:end car_load_story_model */
 
-/* fzgx:begin car_free_story_model */
 // Frees the texture list and the model of the story car.
 
 void car_free_story_model(void) {
@@ -7063,9 +6561,7 @@ void car_free_story_model(void) {
         car_story_models.list = 0;
     }
 }
-/* fzgx:end car_free_story_model */
 
-/* fzgx:begin car_draw_story_model */
 void car_draw_story_model(void *mtx) {
     Vec3 v = {0.0f, 1.5f, 1.0f};
     f32 s;
@@ -7091,9 +6587,7 @@ void car_draw_story_model(void *mtx) {
         mathutil_mtx_stack_drop();
     }
 }
-/* fzgx:end car_draw_story_model */
 
-/* fzgx:begin car_override_color_callback */
 void car_override_color_callback(AvMaterialCall *call) {
     u32 value;
     s8 color[4];
@@ -7116,23 +6610,16 @@ void car_override_color_callback(AvMaterialCall *call) {
         }
     }
 }
-/* fzgx:end car_override_color_callback */
 
-/* fzgx:begin car_set_override_color */
 void car_set_override_color(Car *obj, u32 value) {
     obj->override_color = value;
 }
-/* fzgx:end car_set_override_color */
 
-/* fzgx:begin car_begin_color_override */
 void car_begin_color_override(uintptr_t value) {
     car_override_color_car = (Car *)value;
     av_material_set_callback(car_override_color_callback);
 }
-/* fzgx:end car_begin_color_override */
 
-/* fzgx:begin car_end_color_override */
 void car_end_color_override(void) {
     av_material_set_callback(0);
 }
-/* fzgx:end car_end_color_override */

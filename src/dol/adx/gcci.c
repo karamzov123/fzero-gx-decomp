@@ -53,7 +53,6 @@ GcCiObject gcci_obj[GCCI_MAX_HANDLES];
 // Retail startup reads and writes this trailing word without changing its value.
 static volatile u32 sGcCiStartupWord;
 
-
 void gcci_rd_cbfn(s32 result, DVDFileInfo *file_info);
 s32 DVDOpen(const char *fileName, DVDFileInfo *fileInfo);
 #include "msl/string.h"
@@ -76,14 +75,11 @@ static const char sGcCiSizeNullName[44] = "E0092901:fname is null.(gcCiGetFileSi
 static const char sGcCiSizeOpenFailed[48] = "E0040201:can't open a file.(gcCiGetFileSize)";
 static const char sGcCiSizeCloseFailed[48] = "E0040202:can't close a file.(gcCiGetFileSize)";
 
-
-
 static inline void gcci_call_error(const char *message, GcCiObject *handle) {
     if (gcci_error_callback != 0) {
         gcci_error_callback(gcci_error_object, message, handle);
     }
 }
-
 
 static inline int gcci_is_dvd_finished(const GcCiObject *handle) {
     int done = 0;
@@ -93,8 +89,6 @@ static inline int gcci_is_dvd_finished(const GcCiObject *handle) {
     return done;
 }
 
-
-
 static inline int gcci_is_idle(const GcCiObject *handle) {
     int idle = 0;
     if (handle->status == GCCI_STATUS_COMPLETE || handle->status == GCCI_STATUS_IDLE) {
@@ -102,7 +96,6 @@ static inline int gcci_is_idle(const GcCiObject *handle) {
     }
     return idle;
 }
-
 
 static inline void gcci_update_transfer(GcCiObject *handle) {
     int nbyte;
@@ -162,7 +155,6 @@ static inline void gcci_update_table(GcCiObject *table) {
     }
 }
 
-
 static inline void gcci_StopTr(GcCiObject *object) {
     GcCiObject *handle;
     int cancel_result;
@@ -220,7 +212,6 @@ static inline void gcci_make_path(char *path, const char *filename) {
     }
 }
 
-
 static inline GcCiObject *gcci_find_unused_handle(void) {
     GcCiObject *handle;
     GcCiObject *current;
@@ -236,7 +227,6 @@ static inline GcCiObject *gcci_find_unused_handle(void) {
     }
     return handle;
 }
-
 
 /* gcCiInit as in CRI's gcci.c (MK Deception decomp, CC0), where it precedes gcci_rd_cbfn. Nothing in this build
  * calls it, so the link strips it; its stores are the first references to the debug record and the error callback

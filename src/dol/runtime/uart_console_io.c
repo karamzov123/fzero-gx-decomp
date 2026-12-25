@@ -4,7 +4,6 @@
 #include "msl/file_callbacks.h"
 #include "dolphin/os/OSInternal.h"
 
-
 s32 uart_console_initialized __attribute__((aligned(8)));
 
 static int __init_uart_console(void);

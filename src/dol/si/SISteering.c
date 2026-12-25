@@ -9,7 +9,6 @@
 
 SISteeringControl si_steering_control[4];
 
-
 u32 __SISteeringTransfer(u32 channel, u32 outputBytes, u32 inputBytes, void (*proc)(s32));
 void __SISteeringEnable(u32 channel);
 

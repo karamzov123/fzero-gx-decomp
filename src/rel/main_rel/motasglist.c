@@ -31,7 +31,6 @@ typedef struct MotaFileGroup {
     u32 name;
 } MotaFileGroup;
 
-
 MotaKey *motasglist_find_next_key(MotaList *list, s32 slot);
 MotaKey *motasglist_find_cur_key(MotaList *list, s32 slot);
 void motasglist_copy_key(MotaKey *dst, MotaKey *src);

@@ -14,10 +14,6 @@
 #include "rel/main_rel/spline_api.h"
 #include "thp_decoder.h"
 
-
-
-
-
 void parts_color_callback(AvMaterialCall *call);
 
 int jpeg_decode(void *jpeg, int mode, void *image, void *u_or_width, void *v_or_height, THPDecoder *work) {

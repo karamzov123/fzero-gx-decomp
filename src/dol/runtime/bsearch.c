@@ -1,7 +1,6 @@
 #include "dol/runtime.h"
 #include "types.h"
 
-
 /* MSL bsearch */
 void *bsearch(const void *key, const void *table_base, u32 num_members, u32 member_size,
     BsearchCompareFunc compare_members) {

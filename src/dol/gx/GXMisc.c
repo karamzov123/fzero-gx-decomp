@@ -22,7 +22,6 @@ void GXTokenInterruptHandler(s16 interrupt, OSContext *context);
 void GXFinishInterruptHandler(s16 interrupt, OSContext *context);
 void GXFlush(void);
 
-
 void GXSetMisc(GXMiscToken token, u32 val) {
     switch (token) {
     case GX_MT_XF_FLUSH:
@@ -47,7 +46,6 @@ void GXSetMisc(GXMiscToken token, u32 val) {
     }
 }
 
-
 void GXFlush(void) {
     if (gx->dirtyState) {
         __GXSetDirtyState();
@@ -65,7 +63,6 @@ void GXFlush(void) {
     PPCSync();
 }
 
-
 void GXResetWriteGatherPipe(void) {
     u32 status;
 
@@ -79,9 +76,6 @@ void GXResetWriteGatherPipe(void) {
 typedef signed long long OSTime;
 
 void __GXAbort(void);
-
-
-
 
 static inline u32 __GXReadMEMCounterU32(u32 low, u32 high) {
 // Hardware or OS state can change asynchronously.
@@ -130,7 +124,6 @@ void __GXAbort(void) {
     __GXAbortWait(20);
 }
 
-
 void GXSetDrawSync(u16 token) {
     BOOL enabled;
     u32 reg;
@@ -146,7 +139,6 @@ void GXSetDrawSync(u16 token) {
     gx->bpSentNot = 0;
 }
 
-
 void GXSetDrawDone(void) {
     u32 reg;
     BOOL enabled;
@@ -158,7 +150,6 @@ void GXSetDrawDone(void) {
     gx_draw_done_flag = 0;
     OSRestoreInterrupts(enabled);
 }
-
 
 static inline void GXWaitDrawDone(void) {
     BOOL enabled = OSDisableInterrupts();
@@ -263,7 +254,6 @@ void GXPeekZ(u16 x, u16 y, u32* z) {
     *z = *(u32*)addr;
 }
 
-
 GXDrawSyncCallback GXSetDrawSyncCallback(GXDrawSyncCallback callback) {
     GXDrawSyncCallback old = gx_draw_sync_callback;
     BOOL enabled = OSDisableInterrupts();
@@ -290,7 +280,6 @@ void GXTokenInterruptHandler(s16 interrupt, OSContext* context) {
     SET_REG_FIELD(reg, 1, 2, 1);
     GX_SET_PE_REG(5, reg);
 }
-
 
 GXDrawDoneCallback GXSetDrawDoneCallback(GXDrawDoneCallback callback) {
     GXDrawDoneCallback old = gx_draw_done_callback;

@@ -5,7 +5,6 @@
 AhxBits ahxBitsSlots[8];
 u32 ahxBitsReadCount;
 
-
 void AhxBitsRefill(AhxBits *bits);
 
 u32 AhxGetBitAllocTable(u32 index, MpaAllocEntry (**table)[16]) {

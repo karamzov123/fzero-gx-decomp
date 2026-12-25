@@ -19,7 +19,6 @@
 #include "game/car_id.h"
 #include "rel/main_rel/game_api.h"
 
-
 /* --- Owned .data --- */
 char ranking_str_file_name[10] __attribute__((aligned(8))) = "ranking.c";
 char ranking_str_asterisks[9] __attribute__((aligned(4))) = "********";
@@ -667,7 +666,6 @@ s32 ranking_load_course(s32 value) {
 
     return 1;
 }
-
 
 static inline s32 ranking_clamp_count(s32 n) {
     return CLAMP_LOW_FIRST(n, 0, 10);

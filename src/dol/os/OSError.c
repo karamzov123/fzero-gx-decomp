@@ -24,18 +24,7 @@ typedef __os_error_va_list va_list;
 typedef __va_list va_list;
 #endif
 
-
-
-
-
-
-
 extern int vprintf(const char *, va_list);
-
-
-
-
-
 
 AT_EXTERN OSThreadQueue __OSActiveThreadQueue AT_ADDRESS(FZGX_ADDR___OSActiveThreadQueue);
 

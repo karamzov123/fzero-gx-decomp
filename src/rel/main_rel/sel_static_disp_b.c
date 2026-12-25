@@ -71,7 +71,6 @@ enum {
     RACE_LABEL_PRACTICE = 7,
 };
 
-
 typedef struct ResultCarWindowArgs {
     s32 x;
     s32 y;
@@ -84,7 +83,6 @@ typedef struct ResultCarWindowArgs {
     u32 *y_spans;
     s32 y_span_count;
 } ResultCarWindowArgs;
-
 
 typedef struct ResultWindowArgs {
     s32 x;
@@ -234,7 +232,6 @@ u32 result_scissor_height = 0;
 /* Unknown retail object: .bss 8E444..8E517, no retail function reads it (end of the TU's .bss) */
 static u8 result_unused_212_bytes[0xD4];
 
-/* fzgx:begin result_draw_time */
 void result_draw_time(void) {
     u32 v;
     u8 player_count;
@@ -259,9 +256,7 @@ void result_draw_time(void) {
     }
     sprite_clear_wide_anchor();
 }
-/* fzgx:end result_draw_time */
 
-/* fzgx:begin result_draw_course_header */
 void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view) {
     char *course_name;
     RaceState *race;
@@ -318,9 +313,7 @@ void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view) {
     cursor_x += 23.0f;
     sels_disp_separator_bar(cursor_x, pos_y + 8, 596 - cursor_x, 0);
 }
-/* fzgx:end result_draw_course_header */
 
-/* fzgx:begin result_draw_race_mode_label */
 void result_draw_race_mode_label(u32 unused, s32 pos_y, u32 view) {
     FontDrawPacket packet;
     s32 label;
@@ -364,9 +357,6 @@ void result_draw_race_mode_label(u32 unused, s32 pos_y, u32 view) {
 
 /* Unknown retail object: unread literal, likely from stripped code (.rodata 93F4) */
 static const f32 result_unused_f32_528[1] = { 528.0f };
-/* fzgx:end result_draw_race_mode_label */
-
-/* fzgx:begin result_draw_car_window */
 
 void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
     Car *car_view;
@@ -489,9 +479,6 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
     SprToBuf(&packet);
 }
 
-/* fzgx:end result_draw_car_window */
-
-/* fzgx:begin result_draw_rank */
 void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
     u32 upper_image;
     f32 upper_x;
@@ -642,9 +629,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
         }
     }
 }
-/* fzgx:end result_draw_rank */
 
-/* fzgx:begin result_draw_destroy_count */
 void result_draw_destroy_count(u32 pos_x, u32 pos_y, u32 view) {
     s32 destroy_count;
     s32 tens;
@@ -698,9 +683,7 @@ void result_draw_destroy_count(u32 pos_x, u32 pos_y, u32 view) {
         }
     }
 }
-/* fzgx:end result_draw_destroy_count */
 
-/* fzgx:begin result_draw_lap_times */
 /* Placeholder whose retail body is unknown: .rodata 9488..94A7 ("NO NAME", "NO DATA", 100.0f, 350.0f, 44.0f, 8.0f) and
    .data 4248C/42494 ("NAME", "PILOT RANK") are read by no retail code and sits between result_draw_destroy_count's and result_draw_lap_times's literals, so it is the pool of a static
    function the REL link strips strip_allow.txt. Its later users (result_draw_faces, result_draw_row_balance, result_draw_row_win_count) share 100.0f,
@@ -850,9 +833,7 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
         SprToBuf(&packet);
     }
 }
-/* fzgx:end result_draw_lap_times */
 
-/* fzgx:begin result_draw_time_text */
 /* Placeholders whose retail bodies are unknown: .rodata 94FC..95A7 is read by no retail code except 20.0f (9568, later
    read by result_draw_list_header/result_draw_row_name) and 0.8f (95A4, later read by result_draw_row_value/result_draw_course_records), nor .data 424A4 ("%-2d"). It sits between
    result_draw_lap_times's and result_draw_time_text's literals, so it is the pool of two static functions the REL link strips
@@ -904,9 +885,7 @@ void result_draw_time_text(u32 pos_x, u32 pos_y, u32 view, u32 min, u32 sec, u32
     font_set_pos((s32)pos_x, (s32)pos_y);
     font_printf("%02d<%02d=%03d", min & 0xFF, sec & 0xFF, msec & 0xFFFF);
 }
-/* fzgx:end result_draw_time_text */
 
-/* fzgx:begin result_draw_max_speed */
 /* Placeholder whose retail body is unknown: .data 424BC ("%02d;%02d<%03d") is read by no retail code and sits between
    result_draw_time_text's and result_draw_max_speed's literals, so it belongs to a static function the REL link strips strip_allow.txt,
    a twin of result_draw_time_text with the other time separators (its other literals are result_draw_time_text's). */
@@ -969,9 +948,6 @@ void result_draw_max_speed(s32 x, s32 y, s32 idx) {
     SprToBuf(&packet);
 }
 
-/* fzgx:end result_draw_max_speed */
-
-/* fzgx:begin result_draw_faces */
 /* Unknown retail objects: .rodata 95C4..95FB, no retail function reads them (between result_draw_max_speed's and result_draw_faces's
    initializers; the frame lists and colours of a stripped result_draw_max_speed variant) */
 static const u32 result_unused_numbers_26_to_325_a[4] = { 26, 35, 316, 325 };
@@ -1123,9 +1099,7 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
         }
     }
 }
-/* fzgx:end result_draw_faces */
 
-/* fzgx:begin result_draw_window */
 /* Unknown retail objects: .rodata 9648..96C7, no retail function reads them (between result_draw_faces's and result_draw_window's
    literals: the shadow and frame colours and the positions of a stripped panel function) */
 static const u8 result_unused_color_table[27][4] = {
@@ -1178,27 +1152,21 @@ void result_draw_window(const ResultWindowArgs *args) {
     packet.z = 55.0f;
     sprite_draw_tiled(&packet, args->fill_width, args->fill_height);
 }
-/* fzgx:end result_draw_window */
 
-/* fzgx:begin result_draw_gp_rank */
 void result_draw_gp_rank(void) {
     result_list_order = game_race_state.rank_order;
     if (result_mode == result_prev_mode) {
         result_draw_list(RESULT_LIST_RACE, 0);
     }
 }
-/* fzgx:end result_draw_gp_rank */
 
-/* fzgx:begin result_draw_gp_total */
 void result_draw_gp_total(void) {
     result_list_order = game_race_state.standings;
     if (result_mode == result_prev_mode) {
         result_draw_list(RESULT_LIST_GP_TOTAL, 0);
     }
 }
-/* fzgx:end result_draw_gp_total */
 
-/* fzgx:begin result_draw_list */
 /* one results row: the layout result_draw_list_header .. result_draw_scroll_arrows read */
 
 /* the viewport block: separate TU statics at the start of .bss (dtk splits at 8E43C/8E440): the
@@ -1431,9 +1399,7 @@ void result_draw_list(s32 list_kind, u8 *course) {
 }
 
 #undef CLIP
-/* fzgx:end result_draw_list */
 
-/* fzgx:begin result_is_row_highlighted */
 BOOL result_is_row_highlighted(s32 list_kind, s32 *row) {
     u32 r;
     if (list_kind == RESULT_LIST_TITLE_RANKING || list_kind == RESULT_LIST_RECORDS) {
@@ -1450,9 +1416,7 @@ BOOL result_is_row_highlighted(s32 list_kind, s32 *row) {
     }
     return game_race_state.player_count > row[19];
 }
-/* fzgx:end result_is_row_highlighted */
 
-/* fzgx:begin result_draw_list_header */
 /* Results header: "[venue name] course name" centred in two passes (pass 0 measures, pass 1 draws),
  * then the four header sprites. Other modes go to result_draw_title. */
 
@@ -1544,10 +1508,6 @@ void result_draw_list_header(s32 list_kind, const ResultRow *row) {
     }
 }
 
-/* fzgx:end result_draw_list_header */
-
-/* fzgx:begin result_draw_title */
-
 void result_draw_title(s32 list_kind, u32 index) {
     u8 idx;
     u8 pass;
@@ -1635,9 +1595,7 @@ void result_draw_title(s32 list_kind, u32 index) {
         total = width;
     }
 }
-/* fzgx:end result_draw_title */
 
-/* fzgx:begin result_draw_row_background */
 /* one results row (layout shared with result_draw_list's ResultRow) */
 
 static inline BOOL is_total_list(s32 list_kind) {
@@ -1729,9 +1687,7 @@ void result_draw_row_background(s32 list_kind, const ResultRow *row) {
     packet.z = 50.0f;
     SprToBuf(&packet);
 }
-/* fzgx:end result_draw_row_background */
 
-/* fzgx:begin result_draw_row_rank */
 void result_draw_row_rank(s32 unused, const ResultRow *row) {
     s32 draw_y;
     s32 slide_x;
@@ -1756,9 +1712,7 @@ void result_draw_row_rank(s32 unused, const ResultRow *row) {
     sprite_set_cell(&pkt, BMP_RES_RANK_ASC, (rank % 10), (rank / 10));
     SprToBuf(&pkt);
 }
-/* fzgx:end result_draw_row_rank */
 
-/* fzgx:begin result_draw_row_monitor */
 /* sel_static_disp.c's .rodata, laid out as retail (base result_rank_font_packet) */
 
 void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
@@ -1834,9 +1788,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
         SprToBuf(&packet);
     }
 }
-/* fzgx:end result_draw_row_monitor */
 
-/* fzgx:begin result_draw_row_player_icon */
 /* the badge's colours (black, colour_add 0xC0 grey), retail's 8 bytes at 0x47C */
 
 /* retail tests the mode as this chain of flags, each set to TRUE then cleared (as in result_draw_row_balance) */
@@ -1894,9 +1846,7 @@ void result_draw_row_player_icon(s32 list_kind, const ResultRow *row) {
     packet.z = 33.0f;
     SprToBuf(&packet);
 }
-/* fzgx:end result_draw_row_player_icon */
 
-/* fzgx:begin result_draw_row_car_name */
 /* REVIEW NOTE: the enum is inferred. Retail keeps this image id in a register of its own, loaded before the two
  * coordinates; MWCC does that for a local of an enum type and folds an integer one into the store. */
 typedef enum {
@@ -1906,7 +1856,6 @@ typedef enum {
 static inline BOOL is_valid_part_id(u32 c) {
     return c <= 74 ? TRUE : FALSE;
 }
-
 
 static inline void set_name_box_packet(FontDrawPacket *p, u32 image, f32 x, f32 y) {
     p->image = image;
@@ -1975,9 +1924,6 @@ void result_draw_row_car_name(s32 list_kind, ResultRow *entry) {
         font_print(parts_get_car_name(entry->body, entry->cockpit, entry->booster, buf, 0));
     }
 }
-/* fzgx:end result_draw_row_car_name */
-
-/* fzgx:begin result_draw_row_name */
 
 void result_draw_row_name(s32 list_kind, const ResultRow *row) {
     char *ptr;
@@ -2151,9 +2097,7 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
         }
     }
 }
-/* fzgx:end result_draw_row_name */
 
-/* fzgx:begin result_draw_row_race_points */
 static inline BOOL is_versus_list(s32 list_kind) {
     BOOL r = FALSE;
     if (list_kind == RESULT_LIST_UNUSED_RACE || list_kind == RESULT_LIST_VS_RACE || list_kind == RESULT_LIST_VS_TOTAL) {
@@ -2212,9 +2156,7 @@ void result_draw_row_race_points(s32 list_kind, ResultRow *obj) {
     packet.flags |= SPRITE_TOP_RIGHT;
     SprToBuf(&packet);
 }
-/* fzgx:end result_draw_row_race_points */
 
-/* fzgx:begin result_draw_row_balance */
 /* retail tests the mode as this chain of flags, each set to TRUE then cleared (the same chain as result_draw_row_value) */
 
 /* GC/2.5 (2.0 also matches): 1.3.2 schedules the three row loads after the mode test's first steps; the row
@@ -2240,9 +2182,7 @@ void result_draw_row_balance(s32 list_kind, const ResultRow *row) {
         SprToBuf(&packet);
     }
 }
-/* fzgx:end result_draw_row_balance */
 
-/* fzgx:begin result_draw_row_value */
 void result_draw_row_value(s32 list_kind, const ResultRow *row) {
     FontDrawPacket packet;
     char buf[0x100];
@@ -2351,9 +2291,7 @@ void result_draw_row_value(s32 list_kind, const ResultRow *row) {
         }
     }
 }
-/* fzgx:end result_draw_row_value */
 
-/* fzgx:begin result_draw_row_win_count */
 /* GC/2.5: retail loads row->win_count between `mflr` and the LR save, which 1.3.2 never schedules; 2.5 does for
  * a const parameter */
 
@@ -2385,9 +2323,7 @@ void result_draw_row_win_count(s32 list_kind, const ResultRow *row) {
         font_printf("%d", n >= 99 ? 99 : n);
     }
 }
-/* fzgx:end result_draw_row_win_count */
 
-/* fzgx:begin result_draw_course_records */
 /* Shared literal pool layout of the TU (result_rank_font_packet .. +0x54C): tables and
    the literals this function reads, in retail order. */
 
@@ -2468,9 +2404,6 @@ void result_draw_course_records(s32 list_kind, const ResultRow *row) {
         }
     }
 }
-/* fzgx:end result_draw_course_records */
-
-/* fzgx:begin result_draw_scroll_arrows */
 
 void result_draw_scroll_arrows(s32 list_kind, f32 scroll_target, s32 page_rows, s32 row_height, s32 top, s32 up_offset, s32 down_offset) {
     FontDrawPacket packet;
@@ -2501,9 +2434,7 @@ void result_draw_scroll_arrows(s32 list_kind, f32 scroll_target, s32 page_rows, 
         }
     }
 }
-/* fzgx:end result_draw_scroll_arrows */
 
-/* fzgx:begin result_set_right_scissor_skew */
 void result_set_right_scissor_skew(const FontDrawPacket *packet, FontVertex *vertices) {
     f32 increment = 5.0f;
 
@@ -2511,9 +2442,7 @@ void result_set_right_scissor_skew(const FontDrawPacket *packet, FontVertex *ver
     vertices[1].x += increment;
     result_set_right_scissor(packet, vertices);
 }
-/* fzgx:end result_set_right_scissor_skew */
 
-/* fzgx:begin result_set_right_scissor_outline */
 // Draws the text outline inside the right scissor, opens the scissor to the full screen, then sets it again for the text.
 
 void result_set_right_scissor_outline(const FontDrawPacket *packet, FontVertex *vertices) {
@@ -2529,33 +2458,25 @@ void result_set_right_scissor_outline(const FontDrawPacket *packet, FontVertex *
 
     result_set_right_scissor(packet, vertices);
 }
-/* fzgx:end result_set_right_scissor_outline */
 
-/* fzgx:begin result_set_left_scissor */
 // Scissor of the left part of a list row.
 
 void result_set_left_scissor(const FontDrawPacket *packet, FontVertex *vertices) {
     result_set_scissor(result_left_scissor_x, result_scissor_y, result_left_scissor_width, result_scissor_height);
 }
-/* fzgx:end result_set_left_scissor */
 
-/* fzgx:begin result_set_right_scissor */
 // Scissor of the right part of a list row.
 
 void result_set_right_scissor(const FontDrawPacket *packet, FontVertex *vertices) {
     result_set_scissor(result_right_scissor_x, result_scissor_y, result_right_scissor_width, result_scissor_height);
 }
-/* fzgx:end result_set_right_scissor */
 
-/* fzgx:begin result_set_full_width_scissor */
 // Scissor of the full width of a list row.
 
 void result_set_full_width_scissor(const FontDrawPacket *packet, FontVertex *vertices) {
     result_set_scissor(0, result_scissor_y, 640, result_scissor_height);
 }
-/* fzgx:end result_set_full_width_scissor */
 
-/* fzgx:begin result_set_scissor */
 void result_set_scissor(u32 x, u32 y, u32 width, u32 height) {
     sprite_save_wide_anchor();
     sprite_set_wide_anchor(0x140);
@@ -2565,25 +2486,19 @@ void result_set_scissor(u32 x, u32 y, u32 width, u32 height) {
                 (u32)((height * (screen_get_xfb_height() & 0xffff)) / 480.0f));
     sprite_restore_wide_anchor();
 }
-/* fzgx:end result_set_scissor */
 
-/* fzgx:begin result_draw_tm_rank */
 void result_draw_tm_rank(void) {
     if (result_mode == result_prev_mode) {
         result_draw_list(RESULT_LIST_TIME_ATTACK, 0);
     }
 }
-/* fzgx:end result_draw_tm_rank */
 
-/* fzgx:begin result_draw_tm_input */
 void result_draw_tm_input(void) {
     if (result_mode == result_prev_mode) {
         result_draw_list(RESULT_LIST_TIME_ATTACK_INPUT, 0);
     }
 }
-/* fzgx:end result_draw_tm_input */
 
-/* fzgx:begin result_draw_vs_rank */
 void result_draw_vs_rank(void) {
     u32 best;
     u32 most;
@@ -2612,18 +2527,14 @@ void result_draw_vs_rank(void) {
     }
     font_disable_shadow();
 }
-/* fzgx:end result_draw_vs_rank */
 
-/* fzgx:begin result_draw_vs_total */
 void result_draw_vs_total(void) {
     result_list_order = game_race_state.standings;
     if (result_mode == result_prev_mode) {
         result_draw_list(RESULT_LIST_VS_TOTAL, 0);
     }
 }
-/* fzgx:end result_draw_vs_total */
 
-/* fzgx:begin result_draw_practice */
 void result_draw_practice(void) {
     result_list_order = game_race_state.rank_order;
     if (result_mode != result_prev_mode) {
@@ -2631,9 +2542,7 @@ void result_draw_practice(void) {
     }
     result_draw_list(RESULT_LIST_PRACTICE, 0);
 }
-/* fzgx:end result_draw_practice */
 
-/* fzgx:begin result_get_rank */
 u32 result_get_rank(s32 index) {
     CarProgress *entry = &game_goal_record_laps[index];
 
@@ -2643,21 +2552,12 @@ u32 result_get_rank(s32 index) {
 
     return entry->rank;
 }
-/* fzgx:end result_get_rank */
-
-/* fzgx:begin result_draw_to_menu */
 
 void result_draw_to_menu(void) {
 }
-/* fzgx:end result_draw_to_menu */
-
-/* fzgx:begin result_draw_mission */
 
 void result_draw_mission(void) {
 }
-/* fzgx:end result_draw_mission */
-
-/* fzgx:begin result_draw_none */
 
 void result_draw_none(void) {
 }
@@ -2666,4 +2566,3 @@ void result_draw_none(void) {
    of the TU's .rodata: the leftovers of stripped code) */
 static const u32 result_unused_fa00_pair[2] = { 0xFA00, 0xFA00 };
 static const f32 result_unused_four_floats[4] = { 550.0f, 0.4f, 11.0f, 580.0f };
-/* fzgx:end result_draw_none */

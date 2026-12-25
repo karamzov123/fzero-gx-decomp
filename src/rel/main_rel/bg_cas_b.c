@@ -26,7 +26,6 @@ extern void bg_big_init_water_motion(u8);
 
 #include "game/main_rel/bg_cas_b_types.h"
 
-
 #ifdef __MWERKS__
 #else
 #endif
@@ -274,10 +273,6 @@ void bg_big_update_waters(void) {
         }
     }
 }
-
-
-
-
 
 void bg_big_setup_water_tev(AvMaterialCall *state) {
     AvTevState base;

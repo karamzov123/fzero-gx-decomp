@@ -4,7 +4,6 @@
 #include "dolphin/gx/GXPriv.h"
 #include "dol/gx_state_cache.h"
 
-
 GXColor render_clear_color = {0, 0, 0, 255};
 s32 render_clear_color_claimed;
 

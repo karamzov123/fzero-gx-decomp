@@ -15,7 +15,6 @@ extern void __init_data(void);
 extern char _stack_addr[], _SDA2_BASE_[], _SDA_BASE_[];
 u8 Debug_BBA;
 
-
 FZGX_SECTION(".init") void __check_pad3(void) {
     if ((*(volatile u16 *)0x800030E4 & 0xEEF) == 0xEEF) {  /* fzgx-allow: A1,A2 unnamed OS memory */
         OSResetSystem(0, 0, 0);

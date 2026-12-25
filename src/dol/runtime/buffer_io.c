@@ -8,7 +8,6 @@
 
 extern u8 __lower_map[256];
 
-
 int setvbuf(FILE *file, char *buffer, int mode, size_t size);
 int __flush_buffer(FILE *file, size_t *bytes_flushed);
 int __load_buffer(FILE *file, size_t *bytes_loaded, int alignment);

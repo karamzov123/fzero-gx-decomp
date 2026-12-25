@@ -14,7 +14,6 @@
 #include "dol/mathutil.h"
 #include "dolphin/gx.h"
 
-
 typedef f32 Mtx44[4][4];
 
 #include "mathutil_data.h"

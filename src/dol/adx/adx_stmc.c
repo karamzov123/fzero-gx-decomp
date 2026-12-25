@@ -3,22 +3,17 @@
 #include "types.h"
 #include "msl/string.h"
 
-
 typedef struct SJ SJ;
 
 typedef struct SJInterface SJInterface;
 
 typedef void (*SJErrorCallback)(void *object, int error);
 
-
-
-
 enum {
     ADXSTM_MAX_SECTORS = 0xFFFFF,
     ADXSTM_SECTOR_SIZE = 0x800,
     ADXSTM_NUM_OBJECTS = 40
 };
-
 
 /* The ADX 6.14 stream: the later library's layout without its cached sector count. */
 typedef struct ADXStream {
@@ -57,7 +52,6 @@ typedef struct ADXStream {
 extern s32 SVM_TestAndSet(s32 *value);
 extern void SVM_Lock(void);
 extern void SVM_Unlock(void);
-
 
 s32 adxstmf_rtim_ofst = 0;
 s32 adxstmf_rtim_num = 16;

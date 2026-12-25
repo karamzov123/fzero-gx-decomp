@@ -18,7 +18,6 @@ enum {
 
 u32 adxt_hndl_work[4];
 
-
 extern void ADXSTM_EntryEosFunc(ADXStream *stream, ADXStreamEosCallback callback, ADXTHandle *object);
 
 void adxt_stat_decinfo(ADXTHandle *adxt);

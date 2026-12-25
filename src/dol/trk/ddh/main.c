@@ -2,10 +2,6 @@
 #include "dol/trk.h"
 #include "types.h"
 
-
-
-
-
 s32 ddh_cc_initialized __attribute__((aligned(8)));
 extern u8 ddh_recv_buffer[0x800];
 extern CircleBuffer ddh_recv_circle;

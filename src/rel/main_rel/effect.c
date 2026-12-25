@@ -90,7 +90,6 @@ typedef struct HboardTexture {
 
 struct SpinAtkTrailRow { Vec3 a[8]; };
 
-
 struct TrackQuery;
 struct CurveCache;
 struct CarBody;
@@ -101,6 +100,9 @@ extern void car_get_pos(int, void *);
 #include "game/game_main.h"
 #include "game/scene_work.h"
 #include "mathutil_data.h"
+#include "mathutil_lc.h"
+#include "dolphin/GXVert.h"
+#include "game/rand.h"
 
 void effect_init(void);
 void Effect(void *context);
@@ -444,15 +446,11 @@ static inline u16 effect_rand_step(void) {
     return ((effect_rand_seed = effect_rand_seed * 0x41C64E6D + 0x3039) >> 16) & 0x7FFF;
 }
 
-/* fzgx:begin effect_rand15 */
 u16 effect_rand15(void) {
     effect_rand_seed = effect_rand_seed * 0x41C64E6D + 0x3039;
     return (effect_rand_seed >> 16) & 0x7FFF;
 }
-/* fzgx:end effect_rand15 */
 
-
-/* fzgx:begin effect_init */
 void effect_init(void) {
     s32 id;
     s32 count;
@@ -481,9 +479,7 @@ void effect_init(void) {
     effect_max_disp_us = 0;
     effect_max_disp_after_us = 0;
 }
-/* fzgx:end effect_init */
 
-/* fzgx:begin Effect */
 void Effect(void *context) {
     s32 count;
     EffectObject *entry;
@@ -525,9 +521,7 @@ void Effect(void *context) {
         timer_slot_elapsed_us(9);
     }
 }
-/* fzgx:end Effect */
 
-/* fzgx:begin effect_exit */
 void effect_exit(void) {
     s32 count;
     EffectObject *obj;
@@ -565,9 +559,7 @@ void effect_exit(void) {
     effect_pool = 0;
     effect_pool2 = 0;
 }
-/* fzgx:end effect_exit */
 
-/* fzgx:begin EffectDisp */
 void EffectDisp(void *context) {
 
     u32 value;
@@ -662,9 +654,7 @@ void EffectDisp(void *context) {
     }
     effect_max_disp_us = best;
 }
-/* fzgx:end EffectDisp */
 
-/* fzgx:begin EffectDispBefore */
 void EffectDispBefore(void *context) {
     EffectObject *effect;
     s32 count;
@@ -690,9 +680,7 @@ void EffectDispBefore(void *context) {
         effect2 += 1;
     } while (remaining > 0);
 }
-/* fzgx:end EffectDispBefore */
 
-/* fzgx:begin EffectDispAfter */
 void EffectDispAfter(void *context) {
     s32 count;
     EffectObject *entry;
@@ -735,9 +723,7 @@ void EffectDispAfter(void *context) {
         effect_max_disp_after_us = max_us;
     }
 }
-/* fzgx:end EffectDispAfter */
 
-/* fzgx:begin effect_spawn */
 /* Claims a free entry of effect_pool; returns its index, or -1. */
 static inline s32 effect_alloc_slot(void) {
     EffectObject *p = effect_pool;
@@ -775,9 +761,7 @@ s16 effect_spawn(const EffectObject *source) {
     }
     return entry->serial;
 }
-/* fzgx:end effect_spawn */
 
-/* fzgx:begin effect_spawn_for_car */
 /* Allocate an effect entry, initialize it, and return its sequence number. */
 
 s16 effect_spawn_for_car(const EffectObject *source) {
@@ -786,9 +770,7 @@ s16 effect_spawn_for_car(const EffectObject *source) {
     }
     return effect_spawn(source);
 }
-/* fzgx:end effect_spawn_for_car */
 
-/* fzgx:begin effect_spawn_for_car_pool2 */
 s16 effect_spawn_for_car_pool2(EffectObject *source) {
     EffectObject *obj;
     s32 i;
@@ -826,9 +808,7 @@ slot_found:
     }
     return obj->serial;
 }
-/* fzgx:end effect_spawn_for_car_pool2 */
 
-/* fzgx:begin effect_free_type */
 void effect_free_type(s32 type) {
     {
         EffectObject *obj;
@@ -867,9 +847,7 @@ void effect_free_type(s32 type) {
         }
     }
 }
-/* fzgx:end effect_free_type */
 
-/* fzgx:begin effect_reset */
 void effect_reset(void) {
     EffectObject buffer1;
     EffectObject buffer2;
@@ -923,106 +901,64 @@ void effect_reset(void) {
         }
     }
 }
-/* fzgx:end effect_reset */
 
-/* fzgx:begin effect_init_car_effect */
 // effect_init_car_effect: wrapper that calls effect_car_init
 
 void effect_init_car_effect(EffectObject *effect) {
     effect_car_init(effect);
 }
-/* fzgx:end effect_init_car_effect */
 
-/* fzgx:begin effect_update_car_effect */
 void effect_update_car_effect(EffectObject *effect) {
     effect_car_update(effect);
 }
-/* fzgx:end effect_update_car_effect */
 
-/* fzgx:begin effect_draw_car_effect */
 void effect_draw_car_effect(EffectObject *effect) {
     effect_car_draw(effect);
 }
-/* fzgx:end effect_draw_car_effect */
 
-/* fzgx:begin effect_exit_car_effect */
 void effect_exit_car_effect(EffectObject *effect) {
     effect_car_exit(effect);
 }
-/* fzgx:end effect_exit_car_effect */
 
-/* fzgx:begin effect_init_car_colip */
 void effect_init_car_colip(EffectObject *effect) {
     effect_car_colip_init(effect);
 }
-/* fzgx:end effect_init_car_colip */
 
-/* fzgx:begin effect_update_car_colip */
 void effect_update_car_colip(EffectObject *effect) {
     effect_car_colip_update(effect);
 }
-/* fzgx:end effect_update_car_colip */
-
-/* fzgx:begin effect_draw_car_colip */
 
 void effect_draw_car_colip(EffectObject *effect) {
 }
-/* fzgx:end effect_draw_car_colip */
-
-/* fzgx:begin effect_exit_car_colip */
 
 void effect_exit_car_colip(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_colip */
-
-/* fzgx:begin effect_init_dummy */
 
 void effect_init_dummy(EffectObject *effect) {
 }
-/* fzgx:end effect_init_dummy */
-
-/* fzgx:begin effect_update_dummy */
 
 void effect_update_dummy(EffectObject *effect) {
 }
-/* fzgx:end effect_update_dummy */
-
-/* fzgx:begin effect_draw_dummy */
 
 void effect_draw_dummy(EffectObject *effect) {
 }
-/* fzgx:end effect_draw_dummy */
-
-/* fzgx:begin effect_exit_dummy */
 
 void effect_exit_dummy(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_dummy */
 
-/* fzgx:begin effect_init_coli_particle */
 EffectHandler effect_dummy_handlers[4] = {effect_init_dummy, effect_update_dummy, effect_draw_dummy, effect_exit_dummy};
 
 void effect_init_coli_particle(EffectObject *effect) {
 }
-/* fzgx:end effect_init_coli_particle */
-
-/* fzgx:begin effect_update_coli_particle */
 
 void effect_update_coli_particle(EffectObject *effect) {
 }
-/* fzgx:end effect_update_coli_particle */
-
-/* fzgx:begin effect_draw_coli_particle */
 
 void effect_draw_coli_particle(EffectObject *effect) {
 }
-/* fzgx:end effect_draw_coli_particle */
-
-/* fzgx:begin effect_exit_coli_particle */
 
 void effect_exit_coli_particle(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_coli_particle */
 
 void effect_init_drift_ptcl(EffectObject *obj) {
     EffectObject *self = obj;
@@ -1040,9 +976,7 @@ void effect_init_drift_ptcl(EffectObject *obj) {
         self->per_type_vec_a.y = 0.07 + t / 20000.0f;
     }
 }
-/* fzgx:end effect_init_drift_ptcl */
 
-/* fzgx:begin effect_update_drift_ptcl */
 void effect_update_drift_ptcl(EffectObject *self) {
     f32 scale;
     s32 t;
@@ -1065,9 +999,7 @@ void effect_update_drift_ptcl(EffectObject *self) {
         self->color.z = self->color.z * (1.0f - 1.0f / (t + 1));
     }
 }
-/* fzgx:end effect_update_drift_ptcl */
 
-/* fzgx:begin effect_draw_drift_ptcl */
 void effect_draw_drift_ptcl(EffectObject *effect)
 {
     f32 extend;
@@ -1141,15 +1073,9 @@ void effect_draw_drift_ptcl(EffectObject *effect)
     }
 }
 
-/* fzgx:end effect_draw_drift_ptcl */
-
-/* fzgx:begin effect_exit_drift_ptcl */
-
 void effect_exit_drift_ptcl(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_drift_ptcl */
 
-/* fzgx:begin effect_init_carstab_srip01 */
 void effect_init_carstab_srip01(EffectObject *effect) {
     u32 seed;
     f32 random;
@@ -1166,9 +1092,7 @@ void effect_init_carstab_srip01(EffectObject *effect) {
     seconds = 0.1f + scaled;
     effect->timer = (s32)(60.0f * seconds);
 }
-/* fzgx:end effect_init_carstab_srip01 */
 
-/* fzgx:begin effect_update_carstab_srip01 */
 void effect_update_carstab_srip01(EffectObject *effect) {
     if (effect->timer < 15.0f) {
         effect->scale = effect->scale * (1.0f - 1.0f / (effect->timer + 1));
@@ -1178,10 +1102,7 @@ void effect_update_carstab_srip01(EffectObject *effect) {
         effect->scale += delta;
     }
 }
-/* fzgx:end effect_update_carstab_srip01 */
 
-/* fzgx:begin effect_draw_carstab_srip01 */
-#include "mathutil_lc.h"
 void effect_draw_carstab_srip01(EffectObject *effect) {
     AvModel *model;
     Mtx34 pos;
@@ -1211,15 +1132,10 @@ void effect_draw_carstab_srip01(EffectObject *effect) {
         objput_set_z_mode(1, GX_LEQUAL, 1);
     }
 }
-/* fzgx:end effect_draw_carstab_srip01 */
-
-/* fzgx:begin effect_exit_carstab_srip01 */
 
 void effect_exit_carstab_srip01(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_carstab_srip01 */
 
-/* fzgx:begin effect_init_car_thunder01 */
 /* +0x0 = 60.0f */
 
 void effect_init_car_thunder01(EffectObject *effect) {
@@ -1233,9 +1149,7 @@ void effect_init_car_thunder01(EffectObject *effect) {
         effect->timer = 60.0f * (0.08f + scaled);
     }
 }
-/* fzgx:end effect_init_car_thunder01 */
 
-/* fzgx:begin effect_update_car_thunder01 */
 void effect_update_car_thunder01(EffectObject *effect) {
     f32 coords[3];
     f32 dist;
@@ -1266,9 +1180,7 @@ void effect_update_car_thunder01(EffectObject *effect) {
         effect->intensity *= 0.05f * (dist - 20.0f);
     }
 }
-/* fzgx:end effect_update_car_thunder01 */
 
-/* fzgx:begin effect_draw_car_thunder01 */
 static BackgroundCurveKey effect_car_thunder01_curve_x[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
 static BackgroundCurveKey effect_car_thunder01_curve_y[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
 static BackgroundCurveKey effect_car_thunder01_curve_z[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
@@ -1444,21 +1356,13 @@ void effect_draw_car_thunder01(EffectObject *effect) {
         }
     }
 }
-/* fzgx:end effect_draw_car_thunder01 */
-
-/* fzgx:begin effect_exit_car_thunder01 */
 
 void effect_exit_car_thunder01(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_thunder01 */
 
-/* fzgx:begin effect_init_rocket_start_e3scn */
 void effect_init_rocket_start_e3scn(EffectObject *data) {
     data->timer = 2;
 }
-/* fzgx:end effect_init_rocket_start_e3scn */
-
-/* fzgx:begin effect_update_rocket_start_e3scn */
 
 void effect_update_rocket_start_e3scn(EffectObject *effect) {
     Vec3 new_pos;
@@ -1493,21 +1397,13 @@ void effect_update_rocket_start_e3scn(EffectObject *effect) {
     spawn.color = effect->color;
     effect_spawn(&spawn);
 }
-/* fzgx:end effect_update_rocket_start_e3scn */
-
-/* fzgx:begin effect_draw_rocket_start_e3scn */
 
 void effect_draw_rocket_start_e3scn(EffectObject *effect) {
 }
-/* fzgx:end effect_draw_rocket_start_e3scn */
-
-/* fzgx:begin effect_exit_rocket_start_e3scn */
 
 void effect_exit_rocket_start_e3scn(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_rocket_start_e3scn */
 
-/* fzgx:begin effect_init_rstart_e3scn_ptcl */
 void effect_init_rstart_e3scn_ptcl(EffectObject *out) {
     f32 t;
     f32 scaled;
@@ -1521,9 +1417,6 @@ void effect_init_rstart_e3scn_ptcl(EffectObject *out) {
     scaled = 0.25f * (t / 32767.0f);
     out->timer = 60.0f * (0.25f + scaled);
 }
-/* fzgx:end effect_init_rstart_e3scn_ptcl */
-
-/* fzgx:begin effect_update_rstart_e3scn_ptcl */
 
 void effect_update_rstart_e3scn_ptcl(EffectObject *effect) {
     EffectObject spawn;
@@ -1554,10 +1447,7 @@ void effect_update_rstart_e3scn_ptcl(EffectObject *effect) {
         effect->scale *= 1.0f - 1.0f / (effect->timer + 1);
     }
 }
-/* fzgx:end effect_update_rstart_e3scn_ptcl */
 
-/* fzgx:begin effect_draw_rstart_e3scn_ptcl */
-#include "mathutil_lc.h"
 void effect_draw_rstart_e3scn_ptcl(EffectObject *effect) {
     AvModel *model;
     Mtx34 pos;
@@ -1583,15 +1473,10 @@ void effect_draw_rstart_e3scn_ptcl(EffectObject *effect) {
         objput_set_z_mode(1, GX_LEQUAL, 1);
     }
 }
-/* fzgx:end effect_draw_rstart_e3scn_ptcl */
-
-/* fzgx:begin effect_exit_rstart_e3scn_ptcl */
 
 void effect_exit_rstart_e3scn_ptcl(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_rstart_e3scn_ptcl */
 
-/* fzgx:begin effect_init_rstart_e3scn_ptclfrag */
 void effect_init_rstart_e3scn_ptclfrag(EffectObject *out)
 {
     u32 rnd;
@@ -1613,9 +1498,7 @@ void effect_init_rstart_e3scn_ptclfrag(EffectObject *out)
 
     out->intensity = 0.5f;
 }
-/* fzgx:end effect_init_rstart_e3scn_ptclfrag */
 
-/* fzgx:begin effect_update_rstart_e3scn_ptclfrag */
 void effect_update_rstart_e3scn_ptclfrag(EffectObject *effect)
 {
     f32 d;
@@ -1639,9 +1522,7 @@ void effect_update_rstart_e3scn_ptclfrag(EffectObject *effect)
         effect->intensity += 0.2f * (1.0f - effect->intensity);
     }
 }
-/* fzgx:end effect_update_rstart_e3scn_ptclfrag */
 
-/* fzgx:begin effect_draw_rstart_e3scn_ptclfrag */
 void effect_draw_rstart_e3scn_ptclfrag(EffectObject *effect) {
     AvModel *model;
     f32 mul_color;
@@ -1662,15 +1543,10 @@ void effect_draw_rstart_e3scn_ptclfrag(EffectObject *effect) {
         objput_set_z_mode(1, GX_LEQUAL, 1);
     }
 }
-/* fzgx:end effect_draw_rstart_e3scn_ptclfrag */
-
-/* fzgx:begin effect_exit_rstart_e3scn_ptclfrag */
 
 void effect_exit_rstart_e3scn_ptclfrag(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_rstart_e3scn_ptclfrag */
 
-/* fzgx:begin effect_init_rstart_e3scn_ring */
 void effect_init_rstart_e3scn_ring(EffectObject *effect) {
 
     u32 random;
@@ -1680,9 +1556,7 @@ void effect_init_rstart_e3scn_ring(EffectObject *effect) {
     r = 0.1f * (random / 32767.0f);
     effect->timer = (s32)(60.0f * (0.125f + r));
 }
-/* fzgx:end effect_init_rstart_e3scn_ring */
 
-/* fzgx:begin effect_update_rstart_e3scn_ring */
 void effect_update_rstart_e3scn_ring(EffectObject *effect) {
     s32 frame;
     f32 t;
@@ -1702,9 +1576,7 @@ void effect_update_rstart_e3scn_ring(EffectObject *effect) {
         effect->color.z *= 0.95f * t;
     }
 }
-/* fzgx:end effect_update_rstart_e3scn_ring */
 
-/* fzgx:begin effect_draw_rstart_e3scn_ring */
 void effect_draw_rstart_e3scn_ring(EffectObject *effect)
 {
     AvModel *child;
@@ -1744,15 +1616,10 @@ void effect_draw_rstart_e3scn_ring(EffectObject *effect)
     objput_set_mul_color(t, t, t, t);
     objput_set_z_mode(1, GX_LEQUAL, 1);
 }
-/* fzgx:end effect_draw_rstart_e3scn_ring */
-
-/* fzgx:begin effect_exit_rstart_e3scn_ring */
 
 void effect_exit_rstart_e3scn_ring(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_rstart_e3scn_ring */
 
-/* fzgx:begin effect_init_car_front_thunder */
 void effect_init_car_front_thunder(EffectObject *obj) {
     f32 r = EFFECT_RAND01();
     f64 d = 10.0 * (r - 3.0);
@@ -1760,9 +1627,7 @@ void effect_init_car_front_thunder(EffectObject *obj) {
     obj->timer = 150.0 + d;
     obj->per_type_int = obj->timer - 20;
 }
-/* fzgx:end effect_init_car_front_thunder */
 
-/* fzgx:begin effect_update_car_front_thunder */
 void effect_update_car_front_thunder(EffectObject *effect) {
     effect->state = EFFECT_ACTIVE;
     if (effect->timer <= effect->per_type_int) {
@@ -1773,9 +1638,7 @@ void effect_update_car_front_thunder(EffectObject *effect) {
     }
     effect->intensity = 0.5f * effect->timer;
 }
-/* fzgx:end effect_update_car_front_thunder */
 
-/* fzgx:begin effect_draw_car_front_thunder */
 FrontThunderOffset effect_car_front_thunder_shape[14] = {
     {0.0f, 0.0f}, {-0.1f, -0.1f}, {0.1f, -0.38f}, {0.6f, -0.12f}, {0.9f, 0.5f}, {0.97f, 1.0f}, {1.0f, 2.0f},
     {1.01f, 3.0f}, {1.01f, 4.0f}, {1.02f, 6.0f}, {1.02f, 8.0f}, {1.02f, 11.0f}, {1.03f, 13.0f},
@@ -1894,15 +1757,10 @@ void effect_draw_car_front_thunder(EffectObject *effect) {
         }
     }
 }
-/* fzgx:end effect_draw_car_front_thunder */
-
-/* fzgx:begin effect_exit_car_front_thunder */
 
 void effect_exit_car_front_thunder(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_front_thunder */
 
-/* fzgx:begin effect_init_car_front_thunder_out */
 void effect_init_car_front_thunder_out(EffectObject *effect) {
     f32 normalized;
     f64 value;
@@ -1911,9 +1769,7 @@ void effect_init_car_front_thunder_out(EffectObject *effect) {
     value = 10.0 * (normalized - 3.0);
     effect->timer = value + 50.0;
 }
-/* fzgx:end effect_init_car_front_thunder_out */
 
-/* fzgx:begin effect_update_car_front_thunder_out */
 void effect_update_car_front_thunder_out(EffectObject *effect) {
     effect->state = EFFECT_ACTIVE;
     effect->per_type_short_a += 2;
@@ -1922,9 +1778,7 @@ void effect_update_car_front_thunder_out(EffectObject *effect) {
     }
     effect->intensity = 0.5f * (s32)effect->timer;
 }
-/* fzgx:end effect_update_car_front_thunder_out */
 
-/* fzgx:begin effect_draw_car_front_thunder_out */
 static const Vec3 effect_front_thunder_out_offset = {0.0f, 0.1f, -2.4f};
 
 f32 effect_car_front_thunder_out_shape[15][2] = {
@@ -2024,15 +1878,9 @@ void effect_draw_car_front_thunder_out(EffectObject *effect) {
     }
 }
 
-/* fzgx:end effect_draw_car_front_thunder_out */
-
-/* fzgx:begin effect_exit_car_front_thunder_out */
-
 void effect_exit_car_front_thunder_out(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_front_thunder_out */
 
-/* fzgx:begin effect_init_car_belt */
 void effect_init_car_belt(EffectObject *self) {
     if (self->timer == 0) {
         u32 value = effect_rand_seed * 0x41C64E6D + 0x3039;
@@ -2043,9 +1891,6 @@ void effect_init_car_belt(EffectObject *self) {
     self->pos = self->per_type_vec_a;
     car_get_body_mtx(self->car_index, self->mtx[0]);
 }
-/* fzgx:end effect_init_car_belt */
-
-/* fzgx:begin effect_update_car_belt */
 
 void effect_update_car_belt(EffectObject *self) {
     f32 mtx[3][4];
@@ -2085,13 +1930,10 @@ void effect_update_car_belt(EffectObject *self) {
         self->color.z = self->color.z * (1.0f - 1.0f / (age + 1));
     }
 }
-/* fzgx:end effect_update_car_belt */
 
-/* fzgx:begin effect_draw_car_belt */
 static inline void effect_mtxA_translate_by_pos(EffectObject *effect) {
  mathutil_mtxA_translate(&effect->pos);
 }
-
 
 #define COLORS(R) { d.color.r=(u8)CLAMP_LOW_FIRST(1.5*(u32)(R), 0.0, 255.0); d.color.g=(u8)CLAMP_LOW_FIRST(1.5*(u32)d.color.g, 0.0, 255.0); d.color.b=(u8)CLAMP_LOW_FIRST(1.5*(u32)d.color.b, 0.0, 255.0); }
 
@@ -2191,21 +2033,14 @@ void effect_draw_car_belt(EffectObject *effect) {
 }
 
 #undef COLORS
-/* fzgx:end effect_draw_car_belt */
-
-/* fzgx:begin effect_exit_car_belt */
 
 void effect_exit_car_belt(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_belt */
 
-/* fzgx:begin effect_init_car_smoke */
 void effect_init_car_smoke(EffectObject *obj) {
     obj->per_type_short_b = 0;
 }
-/* fzgx:end effect_init_car_smoke */
 
-/* fzgx:begin effect_update_car_smoke */
 void effect_update_car_smoke(EffectObject *effect) {
     f32 t;
     s32 n;
@@ -2234,9 +2069,7 @@ void effect_update_car_smoke(EffectObject *effect) {
     effect->color.y = effect->color.y * (1.0f - 1.0f / (n + 1));
     effect->color.z = effect->color.z * (1.0f - 1.0f / (n + 1));
 }
-/* fzgx:end effect_update_car_smoke */
 
-/* fzgx:begin effect_draw_car_smoke */
 void effect_draw_car_smoke(EffectObject *self)
 {
     Vec3 view_pos;
@@ -2276,15 +2109,9 @@ void effect_draw_car_smoke(EffectObject *self)
     out.cull_radius = 0.70710677f * scale;
     ptclput_add_quad(&out, obj);
 }
-/* fzgx:end effect_draw_car_smoke */
-
-/* fzgx:begin effect_exit_car_smoke */
 
 void effect_exit_car_smoke(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_smoke */
-
-/* fzgx:begin effect_init_car_repair */
 
 void effect_init_car_repair(EffectObject *self)
 {
@@ -2308,15 +2135,10 @@ void effect_init_car_repair(EffectObject *self)
         self->color.z = 0.0f;
     }
 }
-/* fzgx:end effect_init_car_repair */
-
-/* fzgx:begin effect_exit_car_repair */
 
 void effect_exit_car_repair(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_repair */
 
-/* fzgx:begin effect_update_car_repair */
 void effect_update_car_repair(EffectObject *effect)
 {
     s32 camera;
@@ -2351,9 +2173,7 @@ void effect_update_car_repair(EffectObject *effect)
         effect->color.z *= 1.0f - scale;
     }
 }
-/* fzgx:end effect_update_car_repair */
 
-/* fzgx:begin effect_draw_car_repair */
 void effect_draw_car_repair(EffectObject *self) {
     BackgroundQuad work;
     Mtx34 original_mtx;
@@ -2384,9 +2204,7 @@ void effect_draw_car_repair(EffectObject *self) {
     work.cull_radius = scale;
     ptclput_add_quad(&work, object);
 }
-/* fzgx:end effect_draw_car_repair */
 
-/* fzgx:begin effect_init_car_spark */
 void effect_init_car_spark(EffectObject *self) {
     self->intensity = 255.0f;
     if (self->model != 0) {
@@ -2399,16 +2217,10 @@ void effect_init_car_spark(EffectObject *self) {
     }
     self->flags |= EFFECT_IS_SPARK;
 }
-/* fzgx:end effect_init_car_spark */
-
-/* fzgx:begin effect_exit_car_spark */
 
 void effect_exit_car_spark(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_spark */
 
-/* fzgx:begin effect_update_car_spark */
-#include "mathutil_lc.h"
 static inline void effect_set_translation(EffectObject *obj) {
     mathutil_mtxA_set_translate(&obj->per_type_vec_a);
 }
@@ -2504,9 +2316,6 @@ void effect_update_car_spark(EffectObject *obj) {
         obj->intensity *= 1.0f - 1.0f / (obj->timer + 1);
     }
 }
-/* fzgx:end effect_update_car_spark */
-
-/* fzgx:begin effect_draw_car_spark */
 
 static inline void effect_extrapolate(Vec3 *out, Vec3 *prev, Vec3 *a) {
     f64 px, py, pz, ax, ay, az;
@@ -2612,9 +2421,7 @@ void effect_draw_car_spark(EffectObject *effect) {
     }
     return;
 }
-/* fzgx:end effect_draw_car_spark */
 
-/* fzgx:begin effect_init_car_thunder02 */
 void effect_init_car_thunder02(EffectObject *effect) {
     if (effect->per_type_state == 1) {
         if (effect->timer == 0) {
@@ -2626,9 +2433,7 @@ void effect_init_car_thunder02(EffectObject *effect) {
         }
     }
 }
-/* fzgx:end effect_init_car_thunder02 */
 
-/* fzgx:begin effect_update_car_thunder02 */
 static inline EffectObject *effect_find_by_serial(EffectObject *p, s32 count, s32 key) {
     for (; count != 0; count--, p++) {
         if (p->state && p->serial == key) break;
@@ -2742,9 +2547,7 @@ void effect_update_car_thunder02(EffectObject *effect) {
             fade_color(&effect->color, 0.025f * (t - 10.0f));
     }
 }
-/* fzgx:end effect_update_car_thunder02 */
 
-/* fzgx:begin effect_draw_car_thunder02 */
 void effect_draw_car_thunder02(EffectObject *object) {
     Vec3 local;
     OrdTblNode *node;
@@ -2762,7 +2565,6 @@ void effect_draw_car_thunder02(EffectObject *object) {
         }
     }
 }
-/* fzgx:end effect_draw_car_thunder02 */
 
 /* The material of the glow sprites: one intensity texture in the constant colour, added to the picture. */
 static inline void effect_set_glow_material(AvModel *model) {
@@ -2786,8 +2588,6 @@ static inline void effect_set_glow_material(AvModel *model) {
     gx_cache_load_tex_obj(model->textureObjects, GX_TEXMAP0);
 }
 
-/* fzgx:begin effect_draw_car_thunder02_node */
-#include "mathutil_lc.h"
 static BackgroundCurveKey effect_car_thunder02_curve_x[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
 static BackgroundCurveKey effect_car_thunder02_curve_y[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
 static BackgroundCurveKey effect_car_thunder02_curve_z[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
@@ -2974,23 +2774,15 @@ void effect_draw_car_thunder02_node(OrdTblNode *node) {
         ptclput_add_quad(&quad, quad_model);
     }
 }
-/* fzgx:end effect_draw_car_thunder02_node */
-
-/* fzgx:begin effect_exit_car_thunder02 */
 
 void effect_exit_car_thunder02(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_thunder02 */
 
-/* fzgx:begin effect_init_car_thunder03 */
 void effect_init_car_thunder03(EffectObject *effect) {
     if (effect->timer == 0) {
         effect->timer = (s32)(60.0f * (0.3f + (0.25f * EFFECT_RAND01())));
     }
 }
-/* fzgx:end effect_init_car_thunder03 */
-
-/* fzgx:begin effect_update_car_thunder03 */
 
 void effect_update_car_thunder03(EffectObject *effect) {
     Mtx mtx;
@@ -3065,9 +2857,7 @@ void effect_update_car_thunder03(EffectObject *effect) {
         effect->color.z *= fade;
     }
 }
-/* fzgx:end effect_update_car_thunder03 */
 
-/* fzgx:begin effect_draw_car_thunder03 */
 void effect_draw_car_thunder03(EffectObject *effect) {
     Vec3 car_pos;
     Vec3 pos;
@@ -3147,27 +2937,16 @@ void effect_draw_car_thunder03(EffectObject *effect) {
         bg_draw_sprite(&light);
     }
 }
-/* fzgx:end effect_draw_car_thunder03 */
-
-/* fzgx:begin effect_exit_car_thunder03 */
 
 void effect_exit_car_thunder03(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_thunder03 */
-
-/* fzgx:begin effect_init_car_emergency */
 
 void effect_init_car_emergency(EffectObject *effect) {
 }
-/* fzgx:end effect_init_car_emergency */
-
-/* fzgx:begin effect_update_car_emergency */
 
 void effect_update_car_emergency(EffectObject *effect) {
 }
-/* fzgx:end effect_update_car_emergency */
 
-/* fzgx:begin effect_draw_car_emergency */
 void effect_draw_car_emergency(EffectObject *object) {
     Vec3 pos;
     OrdTblNode *entry;
@@ -3185,9 +2964,7 @@ void effect_draw_car_emergency(EffectObject *object) {
         }
     }
 }
-/* fzgx:end effect_draw_car_emergency */
 
-/* fzgx:begin effect_draw_car_emergency_node */
 void effect_draw_car_emergency_node(OrdTblNode *object) {
     Vec3 result;
     BackgroundQuad data;
@@ -3216,15 +2993,10 @@ void effect_draw_car_emergency_node(OrdTblNode *object) {
     data.cull_radius = size;
     ptclput_add_quad(&data, model);
 }
-/* fzgx:end effect_draw_car_emergency_node */
-
-/* fzgx:begin effect_exit_car_emergency */
 
 void effect_exit_car_emergency(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_emergency */
 
-/* fzgx:begin effect_init_bg_thunder01 */
 void effect_init_bg_thunder01(EffectObject *effect) {
     s32 n;
 
@@ -3236,9 +3008,6 @@ void effect_init_bg_thunder01(EffectObject *effect) {
     effect->rot.x = effect_rand_step() % 4;
 }
 
-/* fzgx:end effect_init_bg_thunder01 */
-
-/* fzgx:begin effect_exit_bg_thunder01 */
 // Frees the buffer in user_data.
 
 void effect_exit_bg_thunder01(EffectObject *object) {
@@ -3246,9 +3015,7 @@ void effect_exit_bg_thunder01(EffectObject *object) {
         alloc_free_to_heap(__OSCurrHeap, object->user_data, "effect.c", 0x1261);
     }
 }
-/* fzgx:end effect_exit_bg_thunder01 */
 
-/* fzgx:begin effect_update_bg_thunder01 */
 void effect_update_bg_thunder01(EffectObject *effect) {
     f32 factor;
 
@@ -3269,9 +3036,6 @@ void effect_update_bg_thunder01(EffectObject *effect) {
         effect->intensity = (f32)numerator / denominator;
     }
 }
-/* fzgx:end effect_update_bg_thunder01 */
-
-/* fzgx:begin effect_draw_bg_thunder01 */
 
 static inline void effect_bg_thunder01_vec_sub(Vec3 *out, Vec3 *a, Vec3 *b)
 {
@@ -3405,9 +3169,6 @@ void effect_draw_bg_thunder01(EffectObject *effect)
     objput_set_z_mode(1, GX_LEQUAL, 1);
 }
 
-/* fzgx:end effect_draw_bg_thunder01 */
-
-/* fzgx:begin effect_init_car_leaf */
 void effect_init_car_leaf(EffectObject *effect) {
 
     if (effect->timer == 0) {
@@ -3427,9 +3188,7 @@ void effect_init_car_leaf(EffectObject *effect) {
 
     effect->rot.z = effect_rand15();
 }
-/* fzgx:end effect_init_car_leaf */
 
-/* fzgx:begin effect_update_car_leaf */
 static inline f64 effect_clampd(f64 x, f64 lo, f64 hi) { return CLAMP_LOW_FIRST(x, lo, hi); }
 
 void effect_update_car_leaf(EffectObject *obj) {
@@ -3489,9 +3248,7 @@ void effect_update_car_leaf(EffectObject *obj) {
     obj->rot.y += obj->rot_vel.y;
     obj->rot.z += obj->rot_vel.z;
 }
-/* fzgx:end effect_update_car_leaf */
 
-/* fzgx:begin effect_draw_car_leaf */
 void effect_draw_car_leaf(EffectObject *obj, u32 lab_unused0, u32 lab_unused1, u32 lab_unused2)
 {
     f32 v = 1.0f;
@@ -3519,27 +3276,17 @@ void effect_draw_car_leaf(EffectObject *obj, u32 lab_unused0, u32 lab_unused1, u
         objput_draw_model_culled_mtxA(obj->model);
     }
 }
-/* fzgx:end effect_draw_car_leaf */
-
-/* fzgx:begin effect_exit_car_leaf */
 
 void effect_exit_car_leaf(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_leaf */
 
-/* fzgx:begin effect_init_car_hitmark */
 void effect_init_car_hitmark(EffectObject *effect) {
     effect->scale = 5.0f;
 }
-/* fzgx:end effect_init_car_hitmark */
-
-/* fzgx:begin effect_exit_car_hitmark */
 
 void effect_exit_car_hitmark(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_hitmark */
 
-/* fzgx:begin effect_update_car_hitmark */
 void effect_update_car_hitmark(EffectObject *this)
 {
     Vec3 v;
@@ -3560,9 +3307,7 @@ void effect_update_car_hitmark(EffectObject *this)
         this->scale = this->scale - 0.3;
     }
 }
-/* fzgx:end effect_update_car_hitmark */
 
-/* fzgx:begin effect_draw_car_hitmark */
 void effect_draw_car_hitmark(EffectObject *effect) {
     AvModel *obj;
     f32 r;
@@ -3605,21 +3350,13 @@ void effect_draw_car_hitmark(EffectObject *effect) {
     objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
     objput_set_z_mode(1, GX_LEQUAL, 1);
 }
-/* fzgx:end effect_draw_car_hitmark */
-
-/* fzgx:begin effect_init_car_hitmark2 */
 
 void effect_init_car_hitmark2(EffectObject *effect) {
 }
-/* fzgx:end effect_init_car_hitmark2 */
-
-/* fzgx:begin effect_exit_car_hitmark2 */
 
 void effect_exit_car_hitmark2(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_hitmark2 */
 
-/* fzgx:begin effect_update_car_hitmark2 */
 void effect_update_car_hitmark2(EffectObject *obj)
 {
     f32 t;
@@ -3645,9 +3382,7 @@ void effect_update_car_hitmark2(EffectObject *obj)
         obj->color.z = obj->color.z * (1.0f - t);
     }
 }
-/* fzgx:end effect_update_car_hitmark2 */
 
-/* fzgx:begin effect_draw_car_hitmark2 */
 void effect_draw_car_hitmark2(EffectObject *self) {
     BackgroundQuad data;
     Mtx34 mtx;
@@ -3680,9 +3415,7 @@ void effect_draw_car_hitmark2(EffectObject *self) {
     data.cull_radius = scale;
     ptclput_add_quad(&data, model);
 }
-/* fzgx:end effect_draw_car_hitmark2 */
 
-/* fzgx:begin effect_init_car_turbo_end */
 void effect_init_car_turbo_end(EffectObject *effect, u32 unused1, u32 unused2, u32 unused3) {
     if (effect->timer == 0) {
         f32 t = EFFECT_RAND01();
@@ -3703,9 +3436,7 @@ void effect_init_car_turbo_end(EffectObject *effect, u32 unused1, u32 unused2, u
 
     effect->user_data = alloc_from_heap(__OSCurrHeap, 0xF0, "effect.c", 0x1573);
 }
-/* fzgx:end effect_init_car_turbo_end */
 
-/* fzgx:begin effect_update_car_turbo_end */
 void effect_update_car_turbo_end(EffectObject *effect) {
 
     GravityDir *grav = effect_gravity_dir_ptr;
@@ -3763,9 +3494,7 @@ void effect_update_car_turbo_end(EffectObject *effect) {
         effect->per_type_short_a++;
     }
 }
-/* fzgx:end effect_update_car_turbo_end */
 
-/* fzgx:begin effect_draw_car_turbo_end */
 void effect_draw_car_turbo_end(EffectObject *object) {
     f32 value = 1.0f;
     Vec3 car_pos;
@@ -3799,9 +3528,7 @@ void effect_draw_car_turbo_end(EffectObject *object) {
         objput_draw_model_culled_mtxA(object->model);
     }
 }
-/* fzgx:end effect_draw_car_turbo_end */
 
-/* fzgx:begin effect_exit_car_turbo_end */
 // Frees the trail in user_data.
 
 void effect_exit_car_turbo_end(EffectObject *object) {
@@ -3809,9 +3536,7 @@ void effect_exit_car_turbo_end(EffectObject *object) {
         alloc_free_to_heap(__OSCurrHeap, object->user_data, "effect.c", 0x16c1);
     }
 }
-/* fzgx:end effect_exit_car_turbo_end */
 
-/* fzgx:begin effect_init_car_jump_ptcl */
 void effect_init_car_jump_ptcl(EffectObject *object) {
     f32 t;
 
@@ -3826,9 +3551,7 @@ void effect_init_car_jump_ptcl(EffectObject *object) {
     t = 0.1f * EFFECT_RAND01();
     object->per_type_vec_a.y = 0.07f + t;
 }
-/* fzgx:end effect_init_car_jump_ptcl */
 
-/* fzgx:begin effect_update_car_jump_ptcl */
 void effect_update_car_jump_ptcl(EffectObject *effect) {
     f32 s;
     s32 t;
@@ -3850,9 +3573,7 @@ void effect_update_car_jump_ptcl(EffectObject *effect) {
         effect->color.z = effect->color.z * (1.0f - 1.0f / (t + 1));
     }
 }
-/* fzgx:end effect_update_car_jump_ptcl */
 
-/* fzgx:begin effect_draw_car_jump_ptcl */
 void effect_draw_car_jump_ptcl(EffectObject *obj) {
     AvModel *model;
     f32 size;
@@ -3920,42 +3641,28 @@ void effect_draw_car_jump_ptcl(EffectObject *obj) {
     }
 }
 
-/* fzgx:end effect_draw_car_jump_ptcl */
-
-/* fzgx:begin effect_exit_car_jump_ptcl */
-
 void effect_exit_car_jump_ptcl(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_jump_ptcl */
 
-/* fzgx:begin effect_init_hboard_plane */
 int effect_init_hboard_plane_impl();
 int effect_exit_hboard_plane_impl();
 int effect_update_hboard_plane_impl();
 void effect_init_hboard_plane(EffectObject *effect) {
     effect_init_hboard_plane_impl(effect);
 }
-/* fzgx:end effect_init_hboard_plane */
 
-/* fzgx:begin effect_update_hboard_plane */
 void effect_update_hboard_plane(EffectObject *effect) {
     effect_update_hboard_plane_impl(effect);
 }
-/* fzgx:end effect_update_hboard_plane */
 
-/* fzgx:begin effect_draw_hboard_plane */
 void effect_draw_hboard_plane(EffectObject *effect) {
     effect_draw_hboard_plane_impl(effect);
 }
-/* fzgx:end effect_draw_hboard_plane */
 
-/* fzgx:begin effect_exit_hboard_plane */
 void effect_exit_hboard_plane(EffectObject *effect) {
     effect_exit_hboard_plane_impl(effect);
 }
-/* fzgx:end effect_exit_hboard_plane */
 
-/* fzgx:begin effect_init_hboard_plane_impl */
 f32 effect_hboard_plane_duration = 30.0f;
 
 int effect_init_hboard_plane_impl(EffectObject *obj) {
@@ -3987,9 +3694,7 @@ int effect_init_hboard_plane_impl(EffectObject *obj) {
     obj->model = EFFECT_MODEL(EFFECT_MODEL_RING_D_R1S1);
     return 1;
 }
-/* fzgx:end effect_init_hboard_plane_impl */
 
-/* fzgx:begin effect_exit_hboard_plane_impl */
 // Releases the effect resources and clears the active effect references.
 
 int effect_exit_hboard_plane_impl(EffectObject *object) {
@@ -4004,9 +3709,6 @@ int effect_exit_hboard_plane_impl(EffectObject *object) {
 
     return 1;
 }
-/* fzgx:end effect_exit_hboard_plane_impl */
-
-/* fzgx:begin effect_update_hboard_plane_impl */
 
 int effect_update_hboard_plane_impl(EffectObject *self) {
     Mtx b;
@@ -4049,15 +3751,8 @@ int effect_update_hboard_plane_impl(EffectObject *self) {
     return 1;
 }
 
-/* fzgx:end effect_update_hboard_plane_impl */
-
-/* fzgx:begin effect_draw_hboard_plane_impl */
-
 void effect_draw_hboard_plane_impl(EffectObject *effect) {
 }
-/* fzgx:end effect_draw_hboard_plane_impl */
-
-/* fzgx:begin effect_draw_hboard_plane_distort_tex */
 
 void effect_draw_hboard_plane_distort_tex(EffectObject *effect)
 {
@@ -4101,10 +3796,6 @@ void effect_draw_hboard_plane_distort_tex(EffectObject *effect)
     GXSetViewport(vp[0], vp[1], vp[2], vp[3], vp[4], vp[5]);
     gx_cache_set_scissor((s32)vp[0], (s32)vp[1], (s32)vp[2], (s32)vp[3]);
 }
-/* fzgx:end effect_draw_hboard_plane_distort_tex */
-
-/* fzgx:begin effect_draw_hboard_plane_distort_ring */
-#include "dolphin/GXVert.h"
 
 void effect_draw_hboard_plane_distort_ring(EffectObject *effect) {
     EffectObject *self = effect;
@@ -4166,9 +3857,7 @@ void effect_draw_hboard_plane_distort_ring(EffectObject *effect) {
 gx_cache_set_num_ind_stages(0);gx_cache_set_tev_direct(GX_TEVSTAGE0);
 #endif
 }
-/* fzgx:end effect_draw_hboard_plane_distort_ring */
 
-/* fzgx:begin effect_setup_hboard_plane_tev */
 void effect_setup_hboard_plane_tev(void *distort_tex) {
     s32 w;
     s32 h;
@@ -4246,9 +3935,7 @@ void effect_setup_hboard_plane_tev(void *distort_tex) {
     gx_cache_set_num_tex_gens(2);
     gx_cache_set_num_ind_stages(1);
 }
-/* fzgx:end effect_setup_hboard_plane_tev */
 
-/* fzgx:begin effect_init_car_water */
 /* Unknown retail object: .rodata 2C28, no retail code reads it. */
 #if VERSION != VERSION_JPN
 const u32 effect_unused_all_ones_pair[2] = {0xFFFFFFFF, 0xFFFFFFFF};
@@ -4289,9 +3976,7 @@ void effect_init_car_water(EffectObject *obj) {
     obj->rot.y = effect_rand15();
     obj->rot.z = effect_rand15();
 }
-/* fzgx:end effect_init_car_water */
 
-/* fzgx:begin effect_update_car_water */
 void effect_update_car_water(EffectObject *effect) {
     GravityDir *grav = effect_gravity_dir_ptr;
     f32 factor;
@@ -4319,9 +4004,7 @@ void effect_update_car_water(EffectObject *effect) {
     effect->rot.y += effect->rot_vel.y;
     effect->rot.z += effect->rot_vel.z;
 }
-/* fzgx:end effect_update_car_water */
 
-/* fzgx:begin effect_draw_car_water */
 /* Distance from pos to the nearest camera. */
 static inline f32 nearest_camera(Vec3 *pos) {
     Vec3 cam;
@@ -4377,21 +4060,14 @@ void effect_draw_car_water(EffectObject *effect) {
     ptclput_add_quad(&pkt, effect->model);
 }
 #undef MIN
-/* fzgx:end effect_draw_car_water */
-
-/* fzgx:begin effect_exit_car_water */
 
 void effect_exit_car_water(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_water */
 
-/* fzgx:begin effect_init_car_water_smoke */
 void effect_init_car_water_smoke(EffectObject *obj) {
     obj->per_type_short_b = 0;
 }
-/* fzgx:end effect_init_car_water_smoke */
 
-/* fzgx:begin effect_update_car_water_smoke */
 void effect_update_car_water_smoke(EffectObject *effect) {
     f32 t;
     s32 n;
@@ -4420,9 +4096,7 @@ void effect_update_car_water_smoke(EffectObject *effect) {
     effect->color.y = effect->color.y * (1.0f - 1.0f / (n + 1));
     effect->color.z = effect->color.z * (1.0f - 1.0f / (n + 1));
 }
-/* fzgx:end effect_update_car_water_smoke */
 
-/* fzgx:begin effect_draw_car_water_smoke */
 void effect_draw_car_water_smoke(EffectObject *obj) {
     Vec3 value;
     BackgroundQuad data;
@@ -4456,15 +4130,10 @@ void effect_draw_car_water_smoke(EffectObject *obj) {
 
     ptclput_add_quad(&data, model);
 }
-/* fzgx:end effect_draw_car_water_smoke */
-
-/* fzgx:begin effect_exit_car_water_smoke */
 
 void effect_exit_car_water_smoke(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_water_smoke */
 
-/* fzgx:begin effect_init_car_spin_atk */
 void effect_init_car_spin_atk(EffectObject *obj) {
     Mtx car_mtx;
     Vec3 car_pos;
@@ -4493,15 +4162,10 @@ void effect_init_car_spin_atk(EffectObject *obj) {
     mathutil_mtxA_tf_point(&local_pos, &obj->pos);
     obj->prev_pos = obj->pos;
 }
-/* fzgx:end effect_init_car_spin_atk */
-
-/* fzgx:begin effect_exit_car_spin_atk */
 
 void effect_exit_car_spin_atk(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_spin_atk */
 
-/* fzgx:begin effect_reset_car_spin_atk_trail */
 void effect_reset_car_spin_atk_trail(EffectObject *effect) {
     Vec3 *dst;
     u32 i;
@@ -4519,9 +4183,6 @@ void effect_reset_car_spin_atk_trail(EffectObject *effect) {
         *dst++ = effect->pos;
     }
 }
-/* fzgx:end effect_reset_car_spin_atk_trail */
-
-/* fzgx:begin effect_update_car_spin_atk */
 
 /* Translation column of the current matrix in the locked cache. */
 
@@ -4581,9 +4242,7 @@ void effect_update_car_spin_atk(EffectObject *e) {
         e->color.z *= scale;
     }
 }
-/* fzgx:end effect_update_car_spin_atk */
 
-/* fzgx:begin effect_draw_car_spin_atk */
 void effect_draw_car_spin_atk(EffectObject *object) {
     Vec3 local;
     EffectNode *event;
@@ -4601,9 +4260,7 @@ void effect_draw_car_spin_atk(EffectObject *object) {
         }
     }
 }
-/* fzgx:end effect_draw_car_spin_atk */
 
-/* fzgx:begin effect_draw_car_spin_atk_node */
 void effect_draw_car_spin_atk_node(OrdTblNode *node) {
     u32 rand_mul;
     s16 index;
@@ -4770,15 +4427,11 @@ void effect_draw_car_spin_atk_node(OrdTblNode *node) {
         index = (index + 1) % 8;
     }
 }
-/* fzgx:end effect_draw_car_spin_atk_node */
 
-/* fzgx:begin effect_init_car_break_smoke */
 void effect_init_car_break_smoke(EffectObject *object) {
     object->per_type_short_b = 0;
 }
-/* fzgx:end effect_init_car_break_smoke */
 
-/* fzgx:begin effect_update_car_break_smoke */
 void effect_update_car_break_smoke(EffectObject *effect) {
     EffectObject *o = effect;
     f32 delta;
@@ -4844,9 +4497,7 @@ void effect_update_car_break_smoke(EffectObject *effect) {
     o->color.y *= fade;
     o->color.z *= fade;
 }
-/* fzgx:end effect_update_car_break_smoke */
 
-/* fzgx:begin effect_draw_car_break_smoke */
 void effect_draw_car_break_smoke(EffectObject *self) {
     f32 value;
     OrdTblNode *entry;
@@ -4864,11 +4515,7 @@ void effect_draw_car_break_smoke(EffectObject *self) {
         }
     }
 }
-/* fzgx:end effect_draw_car_break_smoke */
 
-/* fzgx:begin effect_draw_smoke_node */
-#include "mathutil_lc.h"
-#include "game/rand.h"
 void effect_draw_smoke_node(OrdTblNode *draw_node) {
     EffectObject *obj;
     AvModel *model;
@@ -4916,27 +4563,16 @@ void effect_draw_smoke_node(OrdTblNode *draw_node) {
     objput_set_z_mode(1, GX_LEQUAL, 1);
     objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
 }
-/* fzgx:end effect_draw_smoke_node */
-
-/* fzgx:begin effect_exit_car_break_smoke */
 
 void effect_exit_car_break_smoke(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_break_smoke */
-
-/* fzgx:begin effect_init_car_break_start_ptcl */
 
 void effect_init_car_break_start_ptcl(EffectObject *effect) {
 }
-/* fzgx:end effect_init_car_break_start_ptcl */
-
-/* fzgx:begin effect_exit_car_break_start_ptcl */
 
 void effect_exit_car_break_start_ptcl(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_break_start_ptcl */
 
-/* fzgx:begin effect_update_car_break_start_ptcl */
 void effect_update_car_break_start_ptcl(EffectObject *effect) {
     Vec3 pos;
     Vec3 rnd2;
@@ -4961,9 +4597,7 @@ void effect_update_car_break_start_ptcl(EffectObject *effect) {
     }
     mathutil_mtxA_tf_point(&effect->per_type_vec_a, &effect->pos);
 }
-/* fzgx:end effect_update_car_break_start_ptcl */
 
-/* fzgx:begin effect_draw_car_break_start_ptcl */
 void effect_draw_car_break_start_ptcl(EffectObject *self) {
     BackgroundQuad work;
     Mtx34 original_mtx;
@@ -4994,21 +4628,13 @@ void effect_draw_car_break_start_ptcl(EffectObject *self) {
     work.cull_radius = scale;
     ptclput_add_quad(&work, object);
 }
-/* fzgx:end effect_draw_car_break_start_ptcl */
-
-/* fzgx:begin effect_init_car_break_ptcl */
 
 void effect_init_car_break_ptcl(EffectObject *effect) {
 }
-/* fzgx:end effect_init_car_break_ptcl */
-
-/* fzgx:begin effect_exit_car_break_ptcl */
 
 void effect_exit_car_break_ptcl(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_break_ptcl */
 
-/* fzgx:begin effect_update_car_break_ptcl */
 void effect_update_car_break_ptcl(EffectObject *effect) {
     Vec3 normal;
     Vec3 d;
@@ -5127,9 +4753,6 @@ void effect_update_car_break_ptcl(EffectObject *effect) {
     }
 }
 
-/* fzgx:end effect_update_car_break_ptcl */
-
-/* fzgx:begin effect_draw_car_break_ptcl */
 void effect_draw_car_break_ptcl(EffectObject *effect) {
     f32 lift;
     AvModel *model;
@@ -5161,9 +4784,6 @@ void effect_draw_car_break_ptcl(EffectObject *effect) {
     objput_set_alpha(alpha);
     objput_draw_model(model);
 }
-/* fzgx:end effect_draw_car_break_ptcl */
-
-/* fzgx:begin effect_init_car_break_ball */
 
 void effect_init_car_break_ball(EffectObject *obj) {
     f32 random;
@@ -5182,9 +4802,7 @@ void effect_init_car_break_ball(EffectObject *obj) {
         obj->timer = 60.0f * offset;
     }
 }
-/* fzgx:end effect_init_car_break_ball */
 
-/* fzgx:begin effect_update_car_break_ball */
 void effect_update_car_break_ball(EffectObject *effect) {
     Mtx34 matrix;
     Vec3 position;
@@ -5242,9 +4860,7 @@ void effect_update_car_break_ball(EffectObject *effect) {
     p->color.y = level;
     p->color.z = level;
 }
-/* fzgx:end effect_update_car_break_ball */
 
-/* fzgx:begin effect_draw_car_break_ball */
 void effect_draw_car_break_ball(EffectObject *object) {
     Vec3 local;
     OrdTblNode *result;
@@ -5262,9 +4878,7 @@ void effect_draw_car_break_ball(EffectObject *object) {
         }
     }
 }
-/* fzgx:end effect_draw_car_break_ball */
 
-/* fzgx:begin effect_draw_car_break_ball_node */
 void effect_draw_car_break_ball_node(OrdTblNode *node) {
     Vec3 effect_pos;
     BackgroundQuad data;
@@ -5295,24 +4909,17 @@ void effect_draw_car_break_ball_node(OrdTblNode *node) {
     data.cull_radius = data.half_size;
     ptclput_add_quad(&data, model);
 }
-/* fzgx:end effect_draw_car_break_ball_node */
-
-/* fzgx:begin effect_exit_car_break_ball */
 
 void effect_exit_car_break_ball(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_break_ball */
 
-/* fzgx:begin effect_init_car_break_ball_bomb */
 void effect_init_car_break_ball_bomb(EffectObject *object) {
 
     if (object->timer == 0) {
         object->timer = 60.0f * (0.3f + (0.25f * EFFECT_RAND01()));
     }
 }
-/* fzgx:end effect_init_car_break_ball_bomb */
 
-/* fzgx:begin effect_update_car_break_ball_bomb */
 static inline void effect_vec_scale(Vec3 *v, f32 k)
 {
     v->x *= k;
@@ -5362,9 +4969,6 @@ void effect_update_car_break_ball_bomb(EffectObject *effect)
     }
 }
 
-/* fzgx:end effect_update_car_break_ball_bomb */
-
-/* fzgx:begin effect_draw_car_break_ball_bomb */
 // Queues the draw node when the effect is in view.
 
 void effect_draw_car_break_ball_bomb(EffectObject *object) {
@@ -5382,9 +4986,7 @@ void effect_draw_car_break_ball_bomb(EffectObject *object) {
         }
     }
 }
-/* fzgx:end effect_draw_car_break_ball_bomb */
 
-/* fzgx:begin effect_draw_car_break_ball_bomb_node */
 /* The translation column of the locked-cache matrix. The chained copy (the stcoli.c coli_test_capsule_road idiom) keeps the
  * matrix base a named value, numbered ahead of the .rodata pool base, so MWCC gives effect r31 and the pool base
  * r30 as retail does. */
@@ -5437,15 +5039,10 @@ void effect_draw_car_break_ball_bomb_node(OrdTblNode *event) {
         bg_draw_sprite(&light);
     }
 }
-/* fzgx:end effect_draw_car_break_ball_bomb_node */
-
-/* fzgx:begin effect_exit_car_break_ball_bomb */
 
 void effect_exit_car_break_ball_bomb(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_break_ball_bomb */
 
-/* fzgx:begin effect_init_car_bomb_fire */
 void effect_init_car_bomb_fire(EffectObject *obj) {
     f32 zero = 0.0f;
 
@@ -5457,15 +5054,10 @@ void effect_init_car_bomb_fire(EffectObject *obj) {
         obj->timer = obj->timer * clampf(obj->intensity / 7.0f, 1.0f, 1.2f);
     }
 }
-/* fzgx:end effect_init_car_bomb_fire */
-
-/* fzgx:begin effect_exit_car_bomb_fire */
 
 void effect_exit_car_bomb_fire(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_bomb_fire */
 
-/* fzgx:begin effect_update_car_bomb_fire */
 void effect_update_car_bomb_fire(EffectObject *effect) {
     effect->vel.x *= 0.98f;
     effect->vel.y *= 0.98f;
@@ -5493,9 +5085,7 @@ void effect_update_car_bomb_fire(EffectObject *effect) {
         }
     }
 }
-/* fzgx:end effect_update_car_bomb_fire */
 
-/* fzgx:begin effect_draw_car_bomb_fire */
 void effect_draw_car_bomb_fire(EffectObject *self) {
     BackgroundQuad work;
     Mtx34 original_mtx;
@@ -5527,22 +5117,15 @@ void effect_draw_car_bomb_fire(EffectObject *self) {
     work.cull_radius = scale;
     ptclput_add_quad(&work, object);
 }
-/* fzgx:end effect_draw_car_bomb_fire */
 
-/* fzgx:begin effect_init_car_ufo */
 void effect_init_car_ufo(EffectObject *effect) {
     effect->timer = 10;
     car_get_body_mtx(effect->car_index, effect->mtx);
 }
-/* fzgx:end effect_init_car_ufo */
-
-/* fzgx:begin effect_exit_car_ufo */
 
 void effect_exit_car_ufo(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_ufo */
 
-/* fzgx:begin effect_update_car_ufo */
 void effect_update_car_ufo(EffectObject *eff) {
     s32 moving;
     s32 t;
@@ -5592,9 +5175,6 @@ void effect_update_car_ufo(EffectObject *eff) {
     eff->rot.z += eff->rot_vel.z;
     mathutil_mtxA_to_mtx(eff->mtx);
 }
-/* fzgx:end effect_update_car_ufo */
-
-/* fzgx:begin effect_draw_car_ufo */
 
 void effect_draw_car_ufo(EffectObject *this)
 {
@@ -5621,9 +5201,7 @@ void effect_draw_car_ufo(EffectObject *this)
     objput_draw_model(model);
     objput_load_or_clear_tex_mtxs(0);
 }
-/* fzgx:end effect_draw_car_ufo */
 
-/* fzgx:begin effect_init_car_bomb_ctrl */
 void effect_init_car_bomb_ctrl(EffectObject *effect) {
     u32 *seed_ptr;
     u32 seed;
@@ -5643,16 +5221,9 @@ void effect_init_car_bomb_ctrl(EffectObject *effect) {
     effect->scale_target = target_scale;
     effect->scale = start_scale;
 }
-/* fzgx:end effect_init_car_bomb_ctrl */
-
-/* fzgx:begin effect_exit_car_bomb_ctrl */
 
 void effect_exit_car_bomb_ctrl(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_bomb_ctrl */
-
-/* fzgx:begin effect_update_car_bomb_ctrl */
-
 
 static inline void effect_jitter_xy(f32 *v) {
     f32 x, y;
@@ -5835,10 +5406,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
     effect_spawn(&effect);
 }
 #undef EFFECT_GAME_RAND01
-/* fzgx:end effect_update_car_bomb_ctrl */
 
-/* fzgx:begin effect_draw_car_bomb_ctrl */
-#include "mathutil_lc.h"
 void effect_draw_car_bomb_ctrl(EffectObject *effect) {
     Vec3 view_pos;
     BackgroundQuad buf;
@@ -5871,22 +5439,15 @@ void effect_draw_car_bomb_ctrl(EffectObject *effect) {
     buf.cull_radius = half_size;
     ptclput_add_quad(&buf, model);
 }
-/* fzgx:end effect_draw_car_bomb_ctrl */
 
-/* fzgx:begin effect_init_car_dirt */
 void effect_init_car_dirt(EffectObject *effect) {
     effect->timer = 30;
     effect->intensity = 0.1f;
 }
-/* fzgx:end effect_init_car_dirt */
-
-/* fzgx:begin effect_exit_car_dirt */
 
 void effect_exit_car_dirt(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_dirt */
 
-/* fzgx:begin effect_update_car_dirt */
 void effect_update_car_dirt(EffectObject *effect)
 {
     Mtx mtx;
@@ -5916,9 +5477,7 @@ void effect_update_car_dirt(EffectObject *effect)
     t = 0.05 * (1.0 - effect->intensity);
     effect->intensity += t;
 }
-/* fzgx:end effect_update_car_dirt */
 
-/* fzgx:begin effect_draw_car_dirt */
 void effect_draw_car_dirt(EffectObject *obj) {
     Mtx body_mtx;
     BackgroundQuad buf;
@@ -5942,21 +5501,14 @@ void effect_draw_car_dirt(EffectObject *obj) {
     buf.cull_radius = s;
     ptclput_add_quad(&buf, model);
 }
-/* fzgx:end effect_draw_car_dirt */
 
-/* fzgx:begin effect_init_car_bomb_missile */
 void effect_init_car_bomb_missile(EffectObject *object) {
     object->intensity = 1.0f;
 }
-/* fzgx:end effect_init_car_bomb_missile */
-
-/* fzgx:begin effect_exit_car_bomb_missile */
 
 void effect_exit_car_bomb_missile(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_bomb_missile */
 
-/* fzgx:begin effect_update_car_bomb_missile */
 void effect_update_car_bomb_missile(EffectObject *effect) {
     EffectObject spawn;
     CarBody *body;
@@ -6011,10 +5563,7 @@ void effect_update_car_bomb_missile(EffectObject *effect) {
             effect_spawn_for_car(&spawn);
     }
 }
-/* fzgx:end effect_update_car_bomb_missile */
 
-/* fzgx:begin effect_draw_car_bomb_missile */
-#include "mathutil_lc.h"
 void effect_draw_car_bomb_missile(EffectObject *effect) {
     Vec3 view_pos;
     BackgroundQuad buf;
@@ -6047,7 +5596,6 @@ void effect_draw_car_bomb_missile(EffectObject *effect) {
     buf.cull_radius = half_size;
     ptclput_add_quad(&buf, model);
 }
-/* fzgx:end effect_draw_car_bomb_missile */
 
 void effect_init_car_bomb_missile_smoke(EffectObject *object) {
     EffectObject *obj = object;
@@ -6061,9 +5609,7 @@ void effect_init_car_bomb_missile_smoke(EffectObject *object) {
     }
     obj->per_type_short_b = 0;
 }
-/* fzgx:end effect_init_car_bomb_missile_smoke */
 
-/* fzgx:begin effect_update_car_bomb_missile_smoke */
 void effect_update_car_bomb_missile_smoke(EffectObject *obj) {
     obj->vel.x *= 0.9f;
     obj->vel.y *= 0.9f;
@@ -6083,9 +5629,7 @@ void effect_update_car_bomb_missile_smoke(EffectObject *obj) {
         obj->color.z = -obj->color.z * rate;
     }
 }
-/* fzgx:end effect_update_car_bomb_missile_smoke */
 
-/* fzgx:begin effect_draw_car_bomb_missile_smoke */
 // Queues the draw node when the effect is in view.
 
 void effect_draw_car_bomb_missile_smoke(EffectObject *effect) {
@@ -6110,10 +5654,6 @@ void effect_draw_car_bomb_missile_smoke(EffectObject *effect) {
     node->effect = effect;
     ord_tbl_insert_node(entry, &node->node);
 }
-/* fzgx:end effect_draw_car_bomb_missile_smoke */
-
-/* fzgx:begin effect_exit_car_bomb_missile_smoke */
 
 void effect_exit_car_bomb_missile_smoke(EffectObject *effect) {
 }
-/* fzgx:end effect_exit_car_bomb_missile_smoke */

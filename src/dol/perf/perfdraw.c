@@ -7,7 +7,6 @@
 #include "sdk_addresses.h"
 #include "dol/perf.h"
 
-
 typedef struct PerfLines {
     f32 left_edge[3];
     f32 left_edge_y1;
@@ -39,9 +38,7 @@ typedef struct PerfDrawState {
     u8 pad_8C[0x4];
 } PerfDrawState;
 
-
 #include "dolphin/perf_event.h"
-
 
 PerfLines perf_draw_grid_lines = {
     {0.0f, 0.0f, 0.0f}, 10.0f,
@@ -122,7 +119,6 @@ void __PERFDrawInit(void (*callback)(void)) {
     perf_draw_grid_lines.unread_line_y0 = ((counter + 2) * 19);
     perf_draw_grid_lines.unread_line_y1 = perf_draw_grid_lines.unread_line_y0;
 }
-
 
 void PERFPreDraw(void) {
     u32 i;
@@ -330,7 +326,6 @@ void DrawBWBar(PerfEntry *s) {
         }
     }
 }
-
 
 void DrawKey(void) {
     u32 delta;

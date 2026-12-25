@@ -8,7 +8,6 @@
  * CodeWarrior asm in the original: mfspr/mtspr of supervisor registers with no compiler
  * frame. SPRs that PPCArch.h does not name are written by number. */
 
-
 #ifdef __MWERKS__
 asm void TRKSaveExtended1Block(void) {
     nofralloc

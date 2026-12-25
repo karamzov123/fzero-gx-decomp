@@ -2,12 +2,9 @@
 #include "types.h"
 #include "msl/string.h"
 
-
 typedef struct SJ SJ;
 typedef struct SJInterface SJInterface;
 typedef void (*SJErrorCallback)(void *object, int error);
-
-
 
 typedef struct ADX_AMP {
     s8 used;
@@ -23,8 +20,6 @@ typedef struct ADX_AMP {
     f32 frm_prd;
     s32 frm_no;
 } ADX_AMP;
-
-
 
 void ADXAMP_SetSfreq(ADXAMP amp, s32 sfreq) {
     amp->sfreq = sfreq;

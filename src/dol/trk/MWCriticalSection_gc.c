@@ -2,8 +2,6 @@
 #include "types.h"
 #include "dolphin/os/OSInterrupt.h"
 
-
-
 // MWInitializeCriticalSection: empty in retail (single blr).
 void MWInitializeCriticalSection(void *section) {
 }

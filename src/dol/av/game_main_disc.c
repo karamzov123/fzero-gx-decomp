@@ -24,14 +24,11 @@
 #include "dolphin/gx.h"
 #include "game/language.h"
 
-
 typedef struct {
     void *image;
     u16 code;
     u16 width;
 } FontGlyph;
-
-
 
 typedef struct StringGroup {
     char **lines;

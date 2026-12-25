@@ -5,9 +5,7 @@
 #include <dolphin/types.h>
 #include "dolphin/hw_regs.h"
 
-
 #include "msl/string.h"
-
 
 /* DSP startup program copied to the audio initialization buffer. */
 u8 DSPInitCode[128] = {

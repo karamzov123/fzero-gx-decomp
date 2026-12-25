@@ -11,7 +11,6 @@
 #include <dolphin/os/OSContext.h>
 #include <dolphin/os/OSInterrupt.h>
 
-
 u32 DSPCheckMailToDSP(void) {
     return (__DSPRegs[0] >> 15) & 1;
 }
@@ -75,12 +74,7 @@ const char *__DSPVersion = "<< Dolphin SDK - DSP\trelease build: Apr 17 2003 12:
 const char *__DSPVersion = "<< Dolphin SDK - DSP\trelease build: Sep  5 2002 05:35:13 (0x2301) >>";
 #endif
 
-
-
-
-
 BOOL __DSP_init_flag;
-
 
 void DSPInit(void) {
     BOOL old;
@@ -102,7 +96,6 @@ void DSPInit(void) {
     __DSP_init_flag = 1;
     OSRestoreInterrupts(old);
 }
-
 
 s32 DSPCheckInit(void) {
     return __DSP_init_flag;

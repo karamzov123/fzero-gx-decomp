@@ -7,8 +7,6 @@
 
 /* read through a volatile lvalue so the access is not optimised away */
 
-
-
 static inline void lsc_StatRead(LSCObject *lsc) {
     LSCStreamInfo *info;
     s32 state;

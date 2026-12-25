@@ -95,13 +95,13 @@ typedef struct FontAccent {
 
 #include "game/main_rel/font_types.h"
 
-
 void font_grow_text_bounds(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
 void font_grow_highlight_bounds(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
 #include "game/mode.h"
 #include "game/pad_state.h"
 extern u8 __ctype_map[];
 #include "msl/stdlib.h"
+#include "dolphin/GXVert.h"
 void font_init(void);
 int font_load_glyph(int glyph_index, s32 idx, FontInfo *font, int from_arena);
 void font_free_glyphs(int index);
@@ -633,8 +633,6 @@ void font_free_glyphs(int index) {
 
 /* Unreferenced in retail (no relocation reaches it): the printable ASCII set, .data 1BCF4 */
 char font_str_ascii_chars[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
-
-#include "dolphin/GXVert.h"
 
 /* F-Zero AX (GFZJ8P Rev C, main.dol, 80051cc8) reads the flags again after the last vertex. Retail reads them during
  * the vertices because `sprite` points to const: the scheduler moves a load from a const object past volatile stores. */

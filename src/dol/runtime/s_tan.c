@@ -3,7 +3,6 @@
 #include "types.h"
 #include "msl/double_words.h"
 
-
 f64 tan(f64 value) {
     f64 reduced_angle[2];
     s32 bits;

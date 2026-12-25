@@ -67,7 +67,6 @@
 #include "rel/main_rel/driver_api.h"
 #include "game/language.h"
 
-
 /* A 2D sprite of the card pages: angle, scale and position. */
 typedef struct {
     s16 angle;
@@ -78,7 +77,6 @@ typedef struct {
     f32 z;
     u8 pad_18[0x24];
 } LicenseCardModel;
-
 
 /* Help page cue of the guide's replay: the page starts at `frame` and runs `duration` frames. */
 typedef struct {
@@ -93,10 +91,6 @@ typedef struct {
     char *name;
     s32 frame;
 } OpReplay;
-
-
-
-
 
 #include "game/game_main.h"
 
@@ -352,7 +346,6 @@ static char *operation_captions_adjust_your_leap_and_landing_point[6] = {
 
 #include "game/race_result.h"
 
-
 #define OP_READ(n) replay_read_bits(operation_stream, &operation_replay_bit_position, (n))
 
 void operation_read_replay(s32 starts_race) {
@@ -500,7 +493,6 @@ s32 operation_race_start(RaceState *race) {
     hud_hide_all();
     return 0;
 }
-
 
 void operation_race_setup(RaceState *race_state) {
     RaceState *race = race_state;
@@ -1071,7 +1063,6 @@ static OpReplay operation_replays[9] = {
     {"jump", 3180},
 };
 static char operation_str_guide_start_jpn[] = "\221\200\215\354\220\340\226\276\202\360\202\315\202\266\202\337\202\334\202\267(\211\274)";  /* not referenced by any retail function */
-
 
 void operation_watch_main(void) {
     RaceState work;
@@ -1923,7 +1914,6 @@ void license_card_show_page_ax_exchange(void) {
     font_set_pos(591.0f, 289.0f);
     font_printf(operation_captions_keep_card_slot_clear[main_language]);
 }
-
 
 void license_card_show_page_machine_data(void) {
     f32 t;

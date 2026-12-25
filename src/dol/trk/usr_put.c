@@ -13,7 +13,6 @@ extern void OSReport(const char *);
 extern void OSReport(const char *, ...);
 #endif
 
-
 static inline void TRKSetBufferUsed(TRKBuffer *msg, BOOL state);
 
 s32 usr_puts_serial(const char *str) {

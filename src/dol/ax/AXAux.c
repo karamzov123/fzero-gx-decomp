@@ -19,7 +19,6 @@ void *__AXContextAuxA;
 void (*__AXCallbackAuxB)(void *, void *);
 void (*__AXCallbackAuxA)(void *, void *);
 
-
 struct AXAuxBufferBlockA {
     u32 sample0;
     u32 sample1;
@@ -129,21 +128,17 @@ void __AXGetAuxAInputDpl2(uintptr_t *address) {
     *address = (uintptr_t)((u8 *)__AXBufferAuxB + __AXAuxDspWritePosition * 0x780 + 0x500);
 }
 
-
 void __AXGetAuxAOutput(uintptr_t *address) {
     *address = (uintptr_t)((u8 *)__AXBufferAuxA + (__AXAuxDspReadPosition * 1920));
 }
-
 
 void __AXGetAuxAOutputDpl2R(uintptr_t *address) {
     *address = (uintptr_t)(((u8 *)__AXBufferAuxA + (__AXAuxDspReadPosition * 1920)) + 640);
 }
 
-
 void __AXGetAuxAOutputDpl2Ls(uintptr_t *address) {
     *address = (uintptr_t)(((u8 *)__AXBufferAuxA + (__AXAuxDspReadPosition * 1920)) + 1280);
 }
-
 
 void __AXGetAuxAOutputDpl2Rs(uintptr_t *address) {
     *address = (uintptr_t)(((u8 *)__AXBufferAuxB + (__AXAuxDspReadPosition * 1920)) + 1280);
@@ -161,11 +156,9 @@ void __AXGetAuxBOutput(uintptr_t *address) {
     *address = (uintptr_t)((u8 *)__AXBufferAuxB + (__AXAuxDspReadPosition * 1920));
 }
 
-
 void __AXGetAuxBForDPL2(uintptr_t *address) {
     *address = (uintptr_t)((u8 *)__AXBufferAuxB + (__AXAuxDspWritePositionDPL2 * 1920));
 }
-
 
 void __AXGetAuxBOutputDPL2(uintptr_t *address) {
     *address = (uintptr_t)((u8 *)__AXBufferAuxB + (__AXAuxDspReadPositionDPL2 * 1920));

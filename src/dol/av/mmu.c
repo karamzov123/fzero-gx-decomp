@@ -312,7 +312,6 @@ uintptr_t mmu_alloc_pte(u32 ea) {
     return 0;
 }
 
-
 uintptr_t mmu_find_pte(uintptr_t key) {
     u32 tab[2];
     u32 vsid;
@@ -361,7 +360,6 @@ u32 mmu_primary_hash(uintptr_t ea) {
     vsid = mmu_get_vsid(ea);
     return ((((ea >> 12) & 0xFFFF) ^ (vsid & 0x7FFFF)) << 6);
 }
-
 
 u32 mmu_secondary_hash(uintptr_t value) {
     s32 result;

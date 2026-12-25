@@ -6,7 +6,6 @@
 #include "types.h"
 #include "dolphin/hw_regs.h"
 
-
 GXRenderModeObj GXNtsc480IntDf = {
     VI_TVMODE_NTSC_INT,
     640, 480, 480,
@@ -144,7 +143,6 @@ void GXSetTexCopySrc(u16 left, u16 top, u16 wd, u16 ht) {
     SET_REG_FIELD(gx->cpTexSize,  8, 24, 0x4A);
 }
 
-
 void GXSetDispCopyDst(u16 wd, u16 ht) {
     u16 stride;
 
@@ -153,7 +151,6 @@ void GXSetDispCopyDst(u16 wd, u16 ht) {
     SET_REG_FIELD(gx->cpDispStride, 10,  0, (stride >> 5) );
     SET_REG_FIELD(gx->cpDispStride,  8, 24, 0x4D);
 }
-
 
 void GXSetTexCopyDst(u16 wd, u16 ht, GXTexFmt fmt, GXBool mipmap) {
     u32 rowTiles;

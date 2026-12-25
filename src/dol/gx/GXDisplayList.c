@@ -13,7 +13,6 @@ typedef struct FifoBackup {
 FifoBackup gx_display_list_saved_state;
 GXFifoObj *gx_display_list_old_cpu_fifo;
 
-
 static inline void InitFifoBase(__GXFifoObj *fifo, void *base, u32 size) {
     fifo->base = base;
     fifo->top = (u8 *)base + size - 4;

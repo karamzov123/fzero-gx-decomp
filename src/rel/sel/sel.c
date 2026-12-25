@@ -410,6 +410,7 @@ extern int link_stub_zero_a(void);
 extern void link_stub_noop(void);
 u8 sel_challenger_standby_is_over;
 #include "game/pad_state.h"
+#include "game/rand.h"
 extern const char *sels_wait_motion_names[];
 #ifdef __MWERKS__
 extern s16 car_map_move_cursor_nearest(s16, s16, s16, s16, CarMapCell *, s16, s16);
@@ -427,13 +428,10 @@ u32 sel_game_data_loaded;
 u8 sel_game_data_load_started;
 SelAfterMemcardFlags sel_after_memcard_flags;
 
-/* fzgx:begin sel_find_car_cell */
 s16 sel_find_car_cell(s16 *first, s16 *second, s16 third, u32 fourth) {
     return car_map_find_car(second, first, third, fourth, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
 }
-/* fzgx:end sel_find_car_cell */
 
-/* fzgx:begin _prolog */
 static inline void sel_reset_players(void) {
     s16 i;
 
@@ -628,9 +626,7 @@ void _prolog(void) {
     mem_util_set(&race_select.slide_flags, 0, 0xC);
     sel_is_slot_a_garage_loaded = sel_garage_loaded_flags[0] = 0;
 }
-/* fzgx:end _prolog */
 
-/* fzgx:begin sel_main */
 /* No input is taken while the screens slide or the picture fades. */
 static inline s32 sel_is_input_blocked(void) {
     u32 flags = race_select.slide_flags;
@@ -698,9 +694,7 @@ void sel_main(void) {
         }
     }
 }
-/* fzgx:end sel_main */
 
-/* fzgx:begin sel_draw */
 void sel_draw(void) {
     event_set_manager(sel_main_event_manager);
     event_exec();
@@ -708,9 +702,7 @@ void sel_draw(void) {
     event_set_manager(sel_draw_event_manager);
     event_exec();
 }
-/* fzgx:end sel_draw */
 
-/* fzgx:begin _epilog */
 void _epilog(void) {
     u32 f;
 
@@ -786,10 +778,6 @@ static void sel_stripped_rodata_screen(f32 *o, u32 *w, u32 i) {
     o[6] = 2.0f;
     o[7] = (f32)i;
 }
-/* fzgx:end _epilog */
-
-/* fzgx:begin sel_setup_race */
-
 
 void sel_setup_race(void) {
     u8 i;
@@ -944,9 +932,7 @@ void sel_setup_race(void) {
         game_set_max_speed_point_min(sel_ax_course_speed_minimums[car_count_or_course]);
     }
 }
-/* fzgx:end sel_setup_race */
 
-/* fzgx:begin sel_mode_init */
 void sel_mode_init(void) {
     SoundStreams *audio;
     u32 flags;
@@ -1004,10 +990,6 @@ void sel_mode_init(void) {
         race_select.screen_states[mode_current_submode - SMD_SEL_MODE].cursors[0].value = previous;
     }
 }
-/* fzgx:end sel_mode_init */
-
-/* fzgx:begin sel_mode_main */
-#include "game/pad.h"
 
 #define SCAN_PLAYERS(i, sound)                                                         \
     for (i = 0; i < 4; i++) {                                                       \
@@ -1176,9 +1158,7 @@ void sel_mode_main(void) {
         break;
     }
 }
-/* fzgx:end sel_mode_main */
 
-/* fzgx:begin sel_mode_exit */
 void sel_mode_exit(void) {
     RaceSelect *state;
 
@@ -1194,9 +1174,6 @@ void sel_mode_exit(void) {
 }
 s32 sel_course_resets_mode = 0;
 s16 sel_course_pending_step = 0;
-/* fzgx:end sel_mode_exit */
-
-/* fzgx:begin sel_course_init */
 
 void sel_course_init(void) {
     RaceSelect *st;
@@ -1252,11 +1229,6 @@ void sel_course_init(void) {
     sound_bgm_play_new(sound_streams->bgm, 0x2D);
     sel_course_pending_step = 0;
 }
-/* fzgx:end sel_course_init */
-
-/* fzgx:begin sel_course_main */
-#include "game/pad.h"
-#include "game/rand.h"
 
 /* The flash and the growing picture of the decided course stop at 1. */
 static inline void sel_step_course_timers(void) {
@@ -1695,9 +1667,6 @@ void sel_course_main(void) {
     }
 }
 
-/* fzgx:end sel_course_main */
-
-/* fzgx:begin sel_course_exit */
 void sel_course_exit(void) {
     if (sel_course_resets_mode == 1) {
         sel_course_resets_mode = 0;
@@ -1724,9 +1693,7 @@ void sel_course_exit(void) {
         }
     }
 }
-/* fzgx:end sel_course_exit */
 
-/* fzgx:begin sel_machine_init */
 void sel_machine_init(void) {
     RaceSelect *select;
     RaceSelectPlayer *player;
@@ -1868,9 +1835,6 @@ void sel_machine_init(void) {
     sel_show_custom_car_models();
     return;
 }
-/* fzgx:end sel_machine_init */
-
-/* fzgx:begin sel_init_magcard_car_record */
 
 void sel_init_magcard_car_record(void) {
     s16 i;
@@ -1901,9 +1865,6 @@ void sel_init_magcard_car_record(void) {
         }
     }
 }
-/* fzgx:end sel_init_magcard_car_record */
-
-/* fzgx:begin sel_unlock_magcard_car_cell */
 
 void sel_unlock_magcard_car_cell(void) {
     s16 slot_y;
@@ -1922,10 +1883,6 @@ void sel_unlock_magcard_car_cell(void) {
     car_map_find_car(&slot_y, &slot_x, CAR_AX_PARTS, 0, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
     sel_car_map[slot_y][slot_x].flags &= ~CELL_LOCKED;
 }
-
-/* fzgx:end sel_unlock_magcard_car_cell */
-
-/* fzgx:begin sel_init_custom_car_cells */
 
 void sel_init_custom_car_cells(void) {
     s16 i;
@@ -1947,9 +1904,7 @@ void sel_init_custom_car_cells(void) {
         }
     }
 }
-/* fzgx:end sel_init_custom_car_cells */
 
-/* fzgx:begin sel_show_player_custom_car_cells */
 void sel_show_player_custom_car_cells(void) {
     s16 slot_y;
     s16 slot_x;
@@ -1966,9 +1921,7 @@ void sel_show_player_custom_car_cells(void) {
     car_map_find_car(&slot_y, &slot_x, CAR_PLAYER_MADE + 3, 0, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
     sel_car_map[slot_y][slot_x].flags |= CELL_PLAYER_MACHINE;
 }
-/* fzgx:end sel_show_player_custom_car_cells */
 
-/* fzgx:begin sel_get_inserted_card_mask */
 s16 sel_get_inserted_card_mask(void) {
     s16 result = 0;
 
@@ -1980,9 +1933,7 @@ s16 sel_get_inserted_card_mask(void) {
     }
     return result;
 }
-/* fzgx:end sel_get_inserted_card_mask */
 
-/* fzgx:begin sel_setup_emblem_projection */
 void sel_setup_emblem_projection(u8 index, MachineRecord *entries, s16 lod) {
     u32 i = index & 0xff;
     MachineRecord *entry = &entries[i];
@@ -2026,9 +1977,7 @@ void sel_setup_emblem_projection(u8 index, MachineRecord *entries, s16 lod) {
     emb_projection_setup_machine(entry, result);
     entry->entrant.car = old_value;
 }
-/* fzgx:end sel_setup_emblem_projection */
 
-/* fzgx:begin sel_machine_main */
 /* Fields of the selection work area addressed from its 0x50000 upper half. */
 
 static inline s16 sel_get_inserted_card_mask_inline(void) {
@@ -2156,9 +2105,7 @@ void sel_machine_main(void) {
         }
     }
 }
-/* fzgx:end sel_machine_main */
 
-/* fzgx:begin sel_machine_exit */
 void sel_machine_exit(void) {
     RaceSelect *select;
     s16 i;
@@ -2227,9 +2174,6 @@ void sel_machine_exit(void) {
         }
     }
 }
-/* fzgx:end sel_machine_exit */
-
-/* fzgx:begin sel_start_your_engine_init */
 
 void sel_start_your_engine_init(void) {
     event_set_manager(sel_draw_event_manager);
@@ -2241,9 +2185,7 @@ void sel_start_your_engine_init(void) {
     bitmap_load(IMAGE_GROUP_SELGF);
     game_preload_car_archives();
 }
-/* fzgx:end sel_start_your_engine_init */
 
-/* fzgx:begin sel_start_your_engine_main */
 void sel_start_your_engine_main(void) {
 
     if (sel_next_screen == -1) {
@@ -2268,9 +2210,7 @@ void sel_start_your_engine_main(void) {
     sel_screen_frame_counter = 0;
     sels_save_screen_change_time();
 }
-/* fzgx:end sel_start_your_engine_main */
 
-/* fzgx:begin sel_start_your_engine_exit */
 void sel_start_your_engine_exit(void) {
     sel_wait_for_loads();
     bitmap_free(IMAGE_GROUP_GRA);
@@ -2280,9 +2220,6 @@ void sel_start_your_engine_exit(void) {
         sel_disp_event = -1;
     }
 }
-/* fzgx:end sel_start_your_engine_exit */
-
-/* fzgx:begin sel_record_init */
 
 void sel_record_init(void) {
     event_set_manager(sel_draw_event_manager);
@@ -2294,9 +2231,7 @@ void sel_record_init(void) {
     cmd_code_init(&sel_record_codes);
     race_select.screen_states->show_password = 0;
 }
-/* fzgx:end sel_record_init */
 
-/* fzgx:begin sel_record_main */
 void sel_record_main(void) {
     u32 code;
     RaceSelect *state;
@@ -2353,9 +2288,7 @@ void sel_record_main(void) {
     sel_screen_frame_counter = 0;
     sels_save_screen_change_time();
 }
-/* fzgx:end sel_record_main */
 
-/* fzgx:begin sel_record_exit */
 void sel_record_exit(void) {
     if ((sel_disp_event) != -1) {
         event_set_manager(sel_draw_event_manager);
@@ -2364,9 +2297,6 @@ void sel_record_exit(void) {
     }
     record_exit();
 }
-/* fzgx:end sel_record_exit */
-
-/* fzgx:begin sel_assign_player_car */
 
 u32 sel_assign_player_car(u32 player, u32 assigned_count) {
     s16 player_index;
@@ -2430,9 +2360,7 @@ u32 sel_assign_player_car(u32 player, u32 assigned_count) {
     }
     return assigned_count;
 }
-/* fzgx:end sel_assign_player_car */
 
-/* fzgx:begin sel_init_player_cars */
 void sel_init_player_cars(void) {
     s16 *slot;
     s32 j;
@@ -2529,24 +2457,18 @@ void sel_init_player_cars(void) {
         }
     }
 }
-/* fzgx:end sel_init_player_cars */
 
-/* fzgx:begin sel_com_init */
 void sel_com_init(void) {
     event_set_manager(sel_draw_event_manager);
     sel_disp_event = event_set("SelComDisp", SelComDisp, 0, 8);
     fade_begin(SCREEN_FADE_IN, sel_fade_frames, sel_draw_event_manager);
     sel_screen_frame_counter = 0;
 }
-/* fzgx:end sel_com_init */
 
-/* fzgx:begin sel_com_main */
 void sel_com_main(void) {
     mode_next_submode = SMD_SEL_CONFIG;
 }
-/* fzgx:end sel_com_main */
 
-/* fzgx:begin sel_com_exit */
 void sel_com_exit(void) {
     if ((sel_disp_event) != -1) {
         event_set_manager(sel_draw_event_manager);
@@ -2555,9 +2477,6 @@ void sel_com_exit(void) {
     }
     sel_apply_mode_settings_com(&race_select);
 }
-/* fzgx:end sel_com_exit */
-
-/* fzgx:begin sel_config_init */
 
 void sel_config_init(void) {
     RaceSelect *gs;
@@ -2685,16 +2604,10 @@ void sel_config_init(void) {
     load_queue_call(sel_free_stream_buffer, &sel_stream_buffer);
     OSSetCurrentHeap(heap);
 }
-/* fzgx:end sel_config_init */
 
-/* fzgx:begin sel_init_setting_cursor */
 void sel_init_setting_cursor(RaceSelect *obj) {
     obj->setting_cursor = 8;
 }
-/* fzgx:end sel_init_setting_cursor */
-
-/* fzgx:begin sel_update_practice_settings */
-#include "game/pad.h"
 
 /* Steps a menu value round: over max is 0, below 0 is max. */
 static inline s16 sel_wrap(s32 value, s32 max) {
@@ -2855,9 +2768,7 @@ s16 sel_update_practice_settings(RaceSelect *state) {
     }
     return result;
 }
-/* fzgx:end sel_update_practice_settings */
 
-/* fzgx:begin sel_update_vs_settings */
 s16 sel_update_vs_settings(RaceSelect *state) {
     s32 value_delta;
     s16 setting;
@@ -2987,9 +2898,6 @@ s16 sel_update_vs_settings(RaceSelect *state) {
     }
     return result;
 }
-/* fzgx:end sel_update_vs_settings */
-
-/* fzgx:begin sel_config_main */
 
 static inline s32 sel_get_class_max(void) {
     s32 r = game_progress_is_master_class_unlocked();
@@ -3212,9 +3120,6 @@ void sel_config_main(void) {
         }
     }
 }
-/* fzgx:end sel_config_main */
-
-/* fzgx:begin sel_config_exit */
 
 void sel_config_exit(void) {
     s16 value;
@@ -3263,9 +3168,6 @@ void sel_config_exit(void) {
         }
     }
 }
-/* fzgx:end sel_config_exit */
-
-/* fzgx:begin sel_magcard_init */
 
 void sel_magcard_init(void) {
     fade_begin(SCREEN_FADE_IN, sel_fade_frames, sel_draw_event_manager);
@@ -3275,9 +3177,7 @@ void sel_magcard_init(void) {
     sels_set_time_limit(480);
     sel_next_screen = -1;
 }
-/* fzgx:end sel_magcard_init */
 
-/* fzgx:begin sel_magcard_main */
 void sel_magcard_main(void) {
     s16 count = 0;
     s16 i;
@@ -3326,9 +3226,7 @@ void sel_magcard_main(void) {
     fade_begin(SCREEN_FADE_OUT, sel_fade_frames, sel_draw_event_manager);
     sel_screen_frame_counter = 0;
 }
-/* fzgx:end sel_magcard_main */
 
-/* fzgx:begin sel_magcard_exit */
 void sel_magcard_exit(void) {
     if ((sel_disp_event) != -1) {
         event_set_manager(sel_draw_event_manager);
@@ -3336,9 +3234,7 @@ void sel_magcard_exit(void) {
         sel_disp_event = -1;
     }
 }
-/* fzgx:end sel_magcard_exit */
 
-/* fzgx:begin sel_magcard_data_init */
 static inline void sel_init_magcard_car_parts(void) {
     s16 i;
 
@@ -3448,10 +3344,7 @@ void sel_magcard_data_init(void) {
     gs->flags |= SELECT_NO_TIME_WARNING;
     race_select.show_button_guide = 1;
 }
-/* fzgx:end sel_magcard_data_init */
 
-/* fzgx:begin sel_magcard_data_main */
-#include "game/pad.h"
 /* globals.h has no field at race_select+0x98 (padding there); retail reads it as a word */
 
 static inline u16 sel_get_pressed_buttons(s16 port) {
@@ -3572,9 +3465,6 @@ void sel_magcard_data_main(void) {
         race_select.show_button_guide = 0;
     }
 }
-/* fzgx:end sel_magcard_data_main */
-
-/* fzgx:begin sel_magcard_data_exit */
 
 void sel_magcard_data_exit(void) {
     Rob *rob;
@@ -3626,10 +3516,6 @@ void sel_magcard_data_exit(void) {
     state->flags &= ~SELECT_NO_TIME_WARNING;
 }
 
-/* fzgx:end sel_magcard_data_exit */
-
-/* fzgx:begin sel_magcard_buy_init */
-
 void sel_magcard_buy_init(void) {
     event_set_manager(sel_draw_event_manager);
     sel_disp_event = event_set("SelMagCardBuyDisp", SelMagCardBuyDisp, 0, 8);
@@ -3638,9 +3524,7 @@ void sel_magcard_buy_init(void) {
     sel_screen_frame_counter = 0;
     sel_next_screen = -1;
 }
-/* fzgx:end sel_magcard_buy_init */
 
-/* fzgx:begin sel_magcard_buy_main */
 void sel_magcard_buy_main(void) {
     s16 j;
     s16 i;
@@ -3681,9 +3565,7 @@ void sel_magcard_buy_main(void) {
         }
     }
 }
-/* fzgx:end sel_magcard_buy_main */
 
-/* fzgx:begin sel_magcard_buy_exit */
 void sel_magcard_buy_exit(void) {
     s32 disp_event = sel_disp_event;
 
@@ -3693,9 +3575,7 @@ void sel_magcard_buy_exit(void) {
         sel_disp_event = -1;
     }
 }
-/* fzgx:end sel_magcard_buy_exit */
 
-/* fzgx:begin sel_mag_name_input_init */
 void sel_mag_name_input_init(void) {
     event_set_manager(sel_draw_event_manager);
     sel_disp_event = event_set("SelMagNameInputDisp", SelMagNameInputDisp, 0, 8);
@@ -3706,9 +3586,7 @@ void sel_mag_name_input_init(void) {
     race_select.show_button_guide = 1;
     name_entry_init(sel_main_event_manager, sel_draw_event_manager, race_select.port);
 }
-/* fzgx:end sel_mag_name_input_init */
 
-/* fzgx:begin sel_mag_name_input_main */
 void sel_mag_name_input_main(void) {
     s32 is_blocked;
 
@@ -3746,9 +3624,7 @@ void sel_mag_name_input_main(void) {
         }
     }
 }
-/* fzgx:end sel_mag_name_input_main */
 
-/* fzgx:begin sel_mag_name_input_exit */
 void sel_mag_name_input_exit(void) {
     name_entry_exit();
     if ((sel_disp_event) != -1) {
@@ -3757,9 +3633,7 @@ void sel_mag_name_input_exit(void) {
         sel_disp_event = -1;
     }
 }
-/* fzgx:end sel_mag_name_input_exit */
 
-/* fzgx:begin sel_challenger_standby_init */
 void sel_challenger_standby_init(void) {
     event_set_manager(sel_draw_event_manager);
     sel_disp_event = event_set("SelChallengerStandbyDisp", SelChallengerStandbyDisp, 0, 8);
@@ -3772,9 +3646,6 @@ void sel_challenger_standby_init(void) {
     sel_challenger_standby_frames = 180;
     sel_challenger_standby_is_over = 0;
 }
-/* fzgx:end sel_challenger_standby_init */
-
-/* fzgx:begin sel_challenger_standby_main */
 
 void sel_challenger_standby_main(void) {
     u8 result;
@@ -3816,9 +3687,7 @@ void sel_challenger_standby_main(void) {
         }
     }
 }
-/* fzgx:end sel_challenger_standby_main */
 
-/* fzgx:begin sel_is_challenger_standby_done */
 u8 sel_is_challenger_standby_done(void) {
     if (fade_is_active() != 0) {
         return 1;
@@ -3831,9 +3700,7 @@ u8 sel_is_challenger_standby_done(void) {
     }
     return 1;
 }
-/* fzgx:end sel_is_challenger_standby_done */
 
-/* fzgx:begin sel_challenger_standby_exit */
 void sel_challenger_standby_exit(void) {
     if ((sel_disp_event) != -1) {
         event_set_manager(sel_draw_event_manager);
@@ -3842,9 +3709,6 @@ void sel_challenger_standby_exit(void) {
     }
     sound_bgm_play_new(sound_streams->bgm, 0x2d);
 }
-/* fzgx:end sel_challenger_standby_exit */
-
-/* fzgx:begin sel_challenger_wait_init */
 
 void sel_challenger_wait_init(void) {
     s32 lab_t0;
@@ -3860,9 +3724,7 @@ void sel_challenger_wait_init(void) {
     sound_bgm_play_new(sound_streams->bgm, 0x1f);
     bitmap_load(IMAGE_GROUP_ADVAC);
 }
-/* fzgx:end sel_challenger_wait_init */
 
-/* fzgx:begin sel_challenger_wait_main */
 void sel_challenger_wait_main(void) {
 
     if (sel_next_screen == -1) {
@@ -3892,9 +3754,7 @@ void sel_challenger_wait_main(void) {
         race_select.flags |= SELECT_TO_TITLE;
     }
 }
-/* fzgx:end sel_challenger_wait_main */
 
-/* fzgx:begin sel_challenger_wait_exit */
 void sel_challenger_wait_exit(void) {
     bitmap_free(IMAGE_GROUP_ADVAC);
     if ((sel_disp_event) != -1) {
@@ -3903,9 +3763,6 @@ void sel_challenger_wait_exit(void) {
         sel_disp_event = -1;
     }
 }
-/* fzgx:end sel_challenger_wait_exit */
-
-/* fzgx:begin sel_caution_init */
 
 void sel_caution_init(void) {
     event_set_manager(sel_draw_event_manager);
@@ -3917,9 +3774,6 @@ void sel_caution_init(void) {
     race_select.flags |= SELECT_NO_TIME_WARNING;
     sound_se_play(SE_CALL_CAUTION);
 }
-/* fzgx:end sel_caution_init */
-
-/* fzgx:begin sel_caution_main */
 
 void sel_caution_main(void) {
     s16 confirm_count = 0;
@@ -3953,9 +3807,6 @@ void sel_caution_main(void) {
     }
 }
 
-/* fzgx:end sel_caution_main */
-
-/* fzgx:begin sel_caution_exit */
 void sel_caution_exit(void) {
     if ((sel_disp_event) != -1) {
         event_set_manager(sel_draw_event_manager);
@@ -3964,9 +3815,7 @@ void sel_caution_exit(void) {
     }
     race_select.flags &= ~SELECT_NO_TIME_WARNING;
 }
-/* fzgx:end sel_caution_exit */
 
-/* fzgx:begin sel_card_all_init */
 s32 sel_memcard_load_event = -1;
 
 void sel_card_all_init(void) {
@@ -3986,9 +3835,6 @@ void sel_card_all_init(void) {
     sound_bgm_play_new(sound_streams->bgm, 3);
     race_select.screen_states->sound_delay = 0x4F;
 }
-/* fzgx:end sel_card_all_init */
-
-/* fzgx:begin sel_card_all_main */
 
 void sel_card_all_main(void) {
     RaceSelect *st;
@@ -4040,9 +3886,6 @@ void sel_card_all_main(void) {
     }
 }
 
-/* fzgx:end sel_card_all_main */
-
-/* fzgx:begin sel_card_all_exit */
 void sel_card_all_exit(void) {
     if (sel_disp_event != -1) {
         event_set_manager(sel_draw_event_manager);
@@ -4055,9 +3898,7 @@ void sel_card_all_exit(void) {
         sel_memcard_load_event = -1;
     }
 }
-/* fzgx:end sel_card_all_exit */
 
-/* fzgx:begin sel_count_controllers */
 int sel_count_controllers(void) {
     int count = 0;
     u32 value;
@@ -4077,9 +3918,7 @@ int sel_count_controllers(void) {
 
     return count;
 }
-/* fzgx:end sel_count_controllers */
 
-/* fzgx:begin sel_load_vehicle_archive */
 void sel_load_vehicle_archive(Car *cars) {
     s16 i;
 
@@ -4136,9 +3975,7 @@ void sel_load_vehicle_archive(Car *cars) {
         }
     }
 }
-/* fzgx:end sel_load_vehicle_archive */
 
-/* fzgx:begin sel_load_custom_car_parts */
 void sel_load_custom_car_parts(MachineParts *context, MachineParts *records) {
     MachineRecord *entry;
     s16 i;
@@ -4168,9 +4005,7 @@ void sel_load_custom_car_parts(MachineParts *context, MachineParts *records) {
         }
     }
 }
-/* fzgx:end sel_load_custom_car_parts */
 
-/* fzgx:begin sel_free_vehicle_archive */
 void sel_free_vehicle_archive(Car *data) {
     s16 i;
     s32 value = sel_vehicle_archive[0];
@@ -4201,9 +4036,7 @@ void sel_free_vehicle_archive(Car *data) {
         }
     }
 }
-/* fzgx:end sel_free_vehicle_archive */
 
-/* fzgx:begin sel_free_custom_car_parts */
 void sel_free_custom_car_parts(MachineParts *first, MachineParts *second) {
     s16 i;
     MachineParts *ptr;
@@ -4223,9 +4056,7 @@ void sel_free_custom_car_parts(MachineParts *first, MachineParts *second) {
         }
     }
 }
-/* fzgx:end sel_free_custom_car_parts */
 
-/* fzgx:begin sel_update_mode_menu */
 static inline s16 sel_count_controllers_inline(void) {
     s16 i;
     s16 count = 0;
@@ -4410,9 +4241,6 @@ void sel_update_mode_menu(RaceSelect *menu) {
         break;
     }
 }
-/* fzgx:end sel_update_mode_menu */
-
-/* fzgx:begin sel_update_time_attack_menu */
 
 s16 sel_update_time_attack_menu(RaceSelect *state) {
     s32 res;
@@ -4462,9 +4290,6 @@ s16 sel_update_time_attack_menu(RaceSelect *state) {
     }
     return sel_time_attack_cursor;
 }
-/* fzgx:end sel_update_time_attack_menu */
-
-/* fzgx:begin sel_update_player_num_menu */
 
 void sel_update_player_num_menu(SelPlayerNumMenu *obj) {
     s16 count;
@@ -4532,10 +4357,6 @@ void sel_update_player_num_menu(SelPlayerNumMenu *obj) {
         }
     }
 }
-
-/* fzgx:end sel_update_player_num_menu */
-
-/* fzgx:begin sel_update_car_num_menu */
 
 /* Number of ports with a controller. F-Zero AX calls such a function here and never reads the result; only the loop
  * is left. */
@@ -4607,10 +4428,6 @@ void sel_update_car_num_menu(RaceSelect *menu) {
     }
 }
 
-/* fzgx:end sel_update_car_num_menu */
-
-/* fzgx:begin sel_update_class_menu */
-
 void sel_update_class_menu(RaceSelect *state) {
     s32 master_unlocked;
     s16 delta;
@@ -4660,9 +4477,6 @@ void sel_update_class_menu(RaceSelect *state) {
     }
 }
 
-/* fzgx:end sel_update_class_menu */
-
-/* fzgx:begin sel_is_cup_available */
 inline int sel_is_cup_available(s16 cup) {
     if ((race_select.flags & SELECT_DEBUG) != 0) {
         if (cup == CUP_NONE) {
@@ -4699,10 +4513,6 @@ inline int sel_is_cup_available(s16 cup) {
 
     return 0;
 }
-/* fzgx:end sel_is_cup_available */
-
-/* fzgx:begin sel_update_cup_menu */
-#include "game/pad.h"
 
 void sel_update_cup_menu(RaceSelect *state) {
     s16 delta = 0;
@@ -4735,9 +4545,6 @@ void sel_update_cup_menu(RaceSelect *state) {
         sound_se_play(SE_MENU_MOVE);
     }
 }
-/* fzgx:end sel_update_cup_menu */
-
-/* fzgx:begin sel_validate_course_cursor */
 
 /* One cursor step along the current row (cup 0: the flat list 0..0x6E; else the grid columns 0..5), skipping
  * locked or empty entries. Retail carries this code twice, expanded in sel_validate_course_cursor (step 0) and sel_update_course_menu: the
@@ -4803,10 +4610,6 @@ void sel_validate_course_cursor(RaceSelect *cursor) {
         stage_load_select(cursor->course);
     }
 }
-/* fzgx:end sel_validate_course_cursor */
-
-/* fzgx:begin sel_update_course_menu */
-#include "game/pad.h"
 
 void sel_update_course_menu(RaceSelect *cursor) {
     s16 i;
@@ -4857,9 +4660,7 @@ void sel_update_course_menu(RaceSelect *cursor) {
         stage_load_select(cursor->course);
     }
 }
-/* fzgx:end sel_update_course_menu */
 
-/* fzgx:begin sel_update_car_map */
 static inline void sel_queue_free_stream_buffer(void) {
     load_queue_reset_stream_buffer();
     sel_stream_buffer_free_queued = 1;
@@ -5169,9 +4970,6 @@ s16 sel_update_car_map(RaceSelect *setup) {
     }
     return 0;
 }
-/* fzgx:end sel_update_car_map */
-
-/* fzgx:begin sel_apply_mode_settings */
 
 /* The number of players and cars and the class that the race mode calls for. */
 static inline void sel_set_mode_numbers(RaceSelect *s) {
@@ -5237,66 +5035,46 @@ void sel_apply_mode_settings(RaceSelect *self) {
 
     sel_set_mode_numbers(self);
 }
-/* fzgx:end sel_apply_mode_settings */
 
-/* fzgx:begin sel_course_exit_hook */
 void sel_course_exit_hook(RaceSelect *state) {
 }
-/* fzgx:end sel_course_exit_hook */
 
-/* fzgx:begin sel_machine_exit_hook */
 void sel_machine_exit_hook(RaceSelect *state) {
 }
-/* fzgx:end sel_machine_exit_hook */
-
-/* fzgx:begin sel_apply_mode_settings_com */
 
 void sel_apply_mode_settings_com(RaceSelect *state) {
 
     sel_set_mode_numbers(state);
 }
-/* fzgx:end sel_apply_mode_settings_com */
-
-/* fzgx:begin sel_apply_mode_settings_config */
 
 void sel_apply_mode_settings_config(RaceSelect *state) {
     sel_set_mode_numbers(state);
 }
-/* fzgx:end sel_apply_mode_settings_config */
 
-/* fzgx:begin sel_reset_screen_state */
 void sel_reset_screen_state(RaceSelect *owner, s16 index) {
     RaceSelectScreen *entry = &owner->screen_states[(s16)(index - 14)];
     entry->step = 0;
     mem_util_set(entry->player_states, 0, sizeof(entry->player_states));
 }
-/* fzgx:end sel_reset_screen_state */
 
-/* fzgx:begin sel_get_screen_step */
 s16 sel_get_screen_step(RaceSelect *self, s32 index) {
     RaceSelectScreen *course = &self->screen_states[(s16)(index - 14)];
 
     return course->step;
 }
-/* fzgx:end sel_get_screen_step */
 
-/* fzgx:begin sel_advance_screen_step */
 void sel_advance_screen_step(RaceSelect *object, int index) {
     RaceSelectScreen *course = &object->screen_states[(s16)(index - 14)];
 
     course->step++;
 }
-/* fzgx:end sel_advance_screen_step */
 
-/* fzgx:begin sel_rewind_screen_step */
 void sel_rewind_screen_step(RaceSelect *self, int index) {
     RaceSelectScreen *screen = &self->screen_states[(s16)(index - 14)];
 
     screen->step--;
 }
-/* fzgx:end sel_rewind_screen_step */
 
-/* fzgx:begin sel_cust_load_init */
 void sel_cust_load_init(void) {
     void *value;
 
@@ -5305,9 +5083,6 @@ void sel_cust_load_init(void) {
     custom_memcard_init(sel_main_event_manager, sel_draw_event_manager);
     sel_next_screen = -1;
 }
-/* fzgx:end sel_cust_load_init */
-
-/* fzgx:begin sel_cust_load_main */
 
 void sel_cust_load_main(void) {
     s32 v;
@@ -5370,9 +5145,7 @@ void sel_cust_load_main(void) {
         custom_memcard_request_load(sel_cust_load_buffer, card_slot);
     }
 }
-/* fzgx:end sel_cust_load_main */
 
-/* fzgx:begin sel_cust_load_exit */
 void sel_cust_load_exit(void) {
     if (custom_memcard_get_last_slot() == 0) {
         if (memcard_get_result() == 0) {
@@ -5393,9 +5166,7 @@ void sel_cust_load_exit(void) {
     custom_memcard_exit();
     alloc_free_to_heap(__OSCurrHeap, sel_cust_load_buffer, sel_str_file_sel, SEL_LATE_LINE(0x17a0));
 }
-/* fzgx:end sel_cust_load_exit */
 
-/* fzgx:begin sel_wait_for_loads */
 void sel_wait_for_loads(void) {
     while (load_is_busy() != 0 || som_is_thread_running() != 0) {
         load_update();
@@ -5405,9 +5176,7 @@ void sel_wait_for_loads(void) {
     }
     av_frame_wait_draw_done();
 }
-/* fzgx:end sel_wait_for_loads */
 
-/* fzgx:begin sel_free_stream_buffer */
 void sel_free_stream_buffer(void **handle) {
     u32 old_heap;
 
@@ -5418,9 +5187,7 @@ void sel_free_stream_buffer(void **handle) {
     }
     OSSetCurrentHeap(old_heap);
 }
-/* fzgx:end sel_free_stream_buffer */
 
-/* fzgx:begin sel_store_aram_cursor */
 void sel_store_aram_cursor(u32 *cursor) {
     *cursor = load_get_aram_cursor();
 }
@@ -5431,21 +5198,15 @@ void sel_store_aram_cursor(u32 *cursor) {
 #define CARD_LOAD_GARAGE 0x10000000  /* being loaded */
 #define CARD_LOAD_DONE 0x8000000
 u32 sel_memcard_load_flags = 0;
-/* fzgx:end sel_store_aram_cursor */
 
-/* fzgx:begin sel_is_game_data_loaded */
 s32 sel_is_game_data_loaded(void) {
     return sel_game_data_loaded;
 }
-/* fzgx:end sel_is_game_data_loaded */
 
-/* fzgx:begin sel_is_game_data_load_started */
 u8 sel_is_game_data_load_started(void) {
     return sel_game_data_load_started;
 }
-/* fzgx:end sel_is_game_data_load_started */
 
-/* fzgx:begin memcard_load_calc */
 void memcard_load_calc(void *context) {
     MemcardRequest request;
     if (memcard_get_busy_slots() != 0) return;
@@ -5496,16 +5257,12 @@ void memcard_load_calc(void *context) {
         memcard_forget_game_card();
     }
 }
-/* fzgx:end memcard_load_calc */
 
-/* fzgx:begin sel_memcard_check_init */
 void sel_memcard_check_init(void) {
     fade_begin(SCREEN_FADE_IN, 0xf, sel_draw_event_manager);
     sels_set_time_limit(0x1e0);
 }
-/* fzgx:end sel_memcard_check_init */
 
-/* fzgx:begin sel_memcard_check_main */
 void sel_memcard_check_main(void) {
     if (memcard_enabled == 0) {
         sel_set_screen_after_memcard(sel_after_memcard_flags.flags);
@@ -5515,14 +5272,10 @@ void sel_memcard_check_main(void) {
         mode_next_submode = SMD_SEL_GAMEDATA_LOAD;
     }
 }
-/* fzgx:end sel_memcard_check_main */
 
-/* fzgx:begin sel_memcard_check_exit */
 void sel_memcard_check_exit(void) {
 }
-/* fzgx:end sel_memcard_check_exit */
 
-/* fzgx:begin sel_gamedata_load_init */
 void sel_gamedata_load_init(void) {
     MemcardRequest data;
 
@@ -5532,9 +5285,7 @@ void sel_gamedata_load_init(void) {
     data.buffer = &memcard_game_data;
     memcard_start_request(CARD_MODE_LOAD, CARD_SLOT_AUTO, &data);
 }
-/* fzgx:end sel_gamedata_load_init */
 
-/* fzgx:begin sel_gamedata_load_main */
 void sel_gamedata_load_main(void) {
     if (!memcard_get_busy_slots()) {
         if (!memcard_get_result()) {
@@ -5543,14 +5294,10 @@ void sel_gamedata_load_main(void) {
         mode_next_submode = SMD_SEL_CUSTDATA_LOAD;
     }
 }
-/* fzgx:end sel_gamedata_load_main */
 
-/* fzgx:begin sel_gamedata_load_exit */
 void sel_gamedata_load_exit(void) {
 }
-/* fzgx:end sel_gamedata_load_exit */
 
-/* fzgx:begin sel_custdata_load_init */
 void sel_custdata_load_init(void) {
     MemcardRequest local;
 
@@ -5560,22 +5307,15 @@ void sel_custdata_load_init(void) {
     local.buffer = &sel_custom_car_records[4];
     memcard_start_request(CARD_MODE_LOAD, CARD_SLOT_B, &local);
 }
-/* fzgx:end sel_custdata_load_init */
 
-/* fzgx:begin sel_custdata_load_main */
 void sel_custdata_load_main(void) {
     if (!memcard_get_busy_slots()) {
         sel_set_screen_after_memcard(sel_after_memcard_flags.flags);
     }
 }
-/* fzgx:end sel_custdata_load_main */
 
-/* fzgx:begin sel_custdata_load_exit */
 void sel_custdata_load_exit(void) {
 }
-/* fzgx:end sel_custdata_load_exit */
-
-/* fzgx:begin sel_magcard_succeed_init */
 
 void sel_magcard_succeed_init(void) {
     event_set_manager(sel_draw_event_manager);
@@ -5585,9 +5325,7 @@ void sel_magcard_succeed_init(void) {
     sel_screen_frame_counter = 0;
     sel_next_screen = -1;
 }
-/* fzgx:end sel_magcard_succeed_init */
 
-/* fzgx:begin sel_magcard_succeed_main */
 void sel_magcard_succeed_main(void) {
     s16 i;
     u8 idx;
@@ -5629,9 +5367,7 @@ void sel_magcard_succeed_main(void) {
         }
     }
 }
-/* fzgx:end sel_magcard_succeed_main */
 
-/* fzgx:begin sel_magcard_succeed_exit */
 void sel_magcard_succeed_exit(void) {
     if (sel_disp_event != -1) {
         event_set_manager(sel_draw_event_manager);
@@ -5639,24 +5375,18 @@ void sel_magcard_succeed_exit(void) {
         sel_disp_event = -1;
     }
 }
-/* fzgx:end sel_magcard_succeed_exit */
 
-/* fzgx:begin sel_singlecheck_init */
 void sel_singlecheck_init(void) {
     event_set_manager(sel_draw_event_manager);
     sel_disp_event = event_set("SelSinglecheckDisp", SelSinglecheckDisp, 0, 8);
     fade_begin(SCREEN_FADE_IN, sel_fade_frames, sel_draw_event_manager);
     sel_screen_frame_counter = 0;
 }
-/* fzgx:end sel_singlecheck_init */
 
-/* fzgx:begin sel_singlecheck_main */
 void sel_singlecheck_main(void) {
     mode_next_submode = SMD_SEL_COURSE;
 }
-/* fzgx:end sel_singlecheck_main */
 
-/* fzgx:begin sel_singlecheck_exit */
 void sel_singlecheck_exit(void) {
     if ((sel_disp_event) != -1) {
         event_set_manager(sel_draw_event_manager);
@@ -5664,9 +5394,7 @@ void sel_singlecheck_exit(void) {
         sel_disp_event = -1;
     }
 }
-/* fzgx:end sel_singlecheck_exit */
 
-/* fzgx:begin sel_set_screen_after_memcard */
 void sel_set_screen_after_memcard(u32 flags) {
     u32 shift;
     u16 value;
@@ -5695,15 +5423,11 @@ void sel_set_screen_after_memcard(u32 flags) {
     }
     mode_next_submode = value;
 }
-/* fzgx:end sel_set_screen_after_memcard */
 
-/* fzgx:begin sel_set_after_memcard_flag */
 void sel_set_after_memcard_flag(u32 shift) {
     sel_after_memcard_flags.flags |= (1u << 31) >> shift;
 }
-/* fzgx:end sel_set_after_memcard_flag */
 
-/* fzgx:begin sel_submode_init */
 void sel_submode_init(void) {
     SelScene *scene = sel_scenes;
 
@@ -5713,9 +5437,7 @@ void sel_submode_init(void) {
     rel_loader_submode_exit = scene->exit;
     scene->init();
 }
-/* fzgx:end sel_submode_init */
 
-/* fzgx:begin sel_start_slide */
 void sel_start_slide(u32 step, u32 start, u32 end, u32 flags) {
     race_select.slide_flags = 0;
     race_select.slide_flags |= SLIDE_ACTIVE;
@@ -5724,9 +5446,7 @@ void sel_start_slide(u32 step, u32 start, u32 end, u32 flags) {
     race_select.slide_value = start;
     race_select.slide_end = end;
 }
-/* fzgx:end sel_start_slide */
 
-/* fzgx:begin sel_update_slide */
 void sel_update_slide(void) {
     if ((race_select.slide_flags & SLIDE_ACTIVE) == 0) {
         return;
@@ -5764,4 +5484,3 @@ SelScene sel_scenes[] = {
     { "SMD_SEL_START_YOUR_ENGINE", sel_start_your_engine_init, sel_start_your_engine_main, sel_start_your_engine_exit },
     { "SMD_SEL_BOTTOM", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
 };
-/* fzgx:end sel_update_slide */

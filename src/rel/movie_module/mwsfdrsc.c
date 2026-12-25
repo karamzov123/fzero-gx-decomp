@@ -3,7 +3,6 @@
 
 /* mwsfdrsc.c (CRI MWPLY): resource saving, empty in the GX version. */
 
-
 void MWSFD_WaitVsync(void) {
     ADXM_WaitVsync();
 }

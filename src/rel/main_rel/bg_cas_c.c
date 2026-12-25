@@ -22,7 +22,6 @@
 #include "mathutil_lc.h"
 #include "mathutil_mtxA_translate_col.h"
 
-
 #include "game/emb_projection.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/camera_api.h"
@@ -58,6 +57,7 @@ extern void GXCopyTex(void *, u8);
 extern void GXSetTevColor(s32 id, GXColor color);
 extern void gxutil_set_projectionv(void *);
 #include "mathutil_data.h"
+#include "dolphin/GXVert.h"
 
 void emb_projection_init_textures(void);
 void emb_projection_init_depth_ramp(void);
@@ -194,7 +194,6 @@ void emb_projection_draw_depth_map(EmbProjection *projector, EmbProjectionView *
     gxutil_set_projectionv(proj_params);
 }
 
-
 void emb_projection_setup_tev(void) {
     GXColor color = {0xFF, 0xFF, 0xFF, 0xFF};
     u16 j;
@@ -292,7 +291,6 @@ s32 emb_projection_draw_callback(AvDrawCall *call) {
 void emb_projection_reset_view_counts(void) {
     mem_util_set(emb_projection_view_counts, 0, 4);
 }
-
 
 void EmbProjectionDummyObjPutMain(EmbProjection *projection) {
     s32 live_car;
@@ -452,8 +450,6 @@ s32 emb_projection_can_draw_model(EmbProjection *projector) {
 void emb_projection_draw_preview(MachineEmblem *emblem, f32 draw_scale) {
     emb_projection_draw_preview_quad(emblem, draw_scale);
 }
-
-#include "dolphin/GXVert.h"
 
 static inline void emb_projection_get_up_vector(Vec3 *up) {
     Vec3 v = {0.0f, 1.0f, 0.0f};
@@ -633,7 +629,6 @@ u8 emb_projection_setup_machine(MachineRecord *src, EmbProjection *ctx) {
     return 1;
 }
 
-
 s32 emb_projection_can_draw_car(EmbProjection *projector) {
     Car *car;
     CarBody *body;
@@ -714,7 +709,6 @@ void emb_projection_draw_depth_part(EmbProjection *projector, EmbProjectionView 
     }
 }
 
-
 void emb_projection_draw_on_car(EmbProjection *projector, EmbProjectionView *view) {
     s16 index;
     Car *racer;
@@ -760,7 +754,6 @@ void emb_projection_draw_on_car(EmbProjection *projector, EmbProjectionView *vie
     racer->lod = saved_lod;
 }
 
-
 void emb_projection_draw_part(EmbProjection *projector, EmbProjectionView *view) {
     s16 index;
     Mtx mtx;
@@ -801,12 +794,10 @@ void emb_projection_draw_part(EmbProjection *projector, EmbProjectionView *view)
     gxutil_load_pos_nrm_mtxA();
 }
 
-
 // Turns the emblem projection off.
 void emb_projection_disable_draw(void) {
     emb_projection_draw_disabled = 1;
 }
-
 
 void emb_projection_enable_draw(void) {
     emb_projection_draw_disabled = 0;
@@ -891,7 +882,6 @@ void emb_projection_draw_customize_part(EmbProjection *ref, EmbProjectionView *c
         }
     }
 }
-
 
 void emb_projection_set_customize_selection(u8 category, MachineParts *part_models, MachinePart *selected_parts, u8 show_all) {
     emb_projection_customize_show_all = show_all;

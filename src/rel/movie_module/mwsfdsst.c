@@ -4,7 +4,6 @@
 /* mwsfdsst.c (CRI MWPLY): the sound stream of a player. The library is compiled with deferred
  * inlining, so this file is in the opposite order of the retail code. */
 
-
 MwsStManager mwsstmng = {0, 0}; /* mwsstmng */
 
 static int mwsst_IsValid(MwsStHandle *handle) {

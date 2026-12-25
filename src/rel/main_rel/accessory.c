@@ -595,8 +595,6 @@ void accessory_draw_clip_for_rob(Rob *acc) {
 
 // offsets and widths are facts, names are not. Regenerate rather than hand-edit padding.
 
-// mode_current: .bss size 0x2, referenced by 110 functions, shape {'object': 231}
-
 // one layout for every TU header that declares this symbol (librarian, typedefs.json)
 
 // typedefs.json decl override
@@ -1274,7 +1272,6 @@ static inline void accessory_skin(Accessory *acc) {
     mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
     rope_skin(acc, vertices);
 }
-
 
 /* Gravity step of a rope node: half a step on the position, a full step on the velocity. Plain static: the
    module's -inline auto inlines it at every call and the vertex_idx drops the out-of-line copy. */
@@ -3629,7 +3626,6 @@ void accessory_update_boss_mant(Accessory *acc) {
     }
 }
 
-
 /* rel/main_rel/globals.h: inlined above */
 
 /* rel/main_rel/cloth.h: inlined above */
@@ -5817,7 +5813,6 @@ void accessory_update_neelsen_momo(Accessory *acc) {
     }
 }
 
-
 void accessory_init_momo_sune(Accessory *obj) {
     u32 g;
     AccessoryNode *front;
@@ -6007,7 +6002,6 @@ void accessory_update_momo_sune(Accessory *acc) {
         accessory_skin(acc);
     }
 }
-
 
 static inline void accessory_vec_sub(Vec3 *a, Vec3 *b, Vec3 *out) {
     out->x = a->x - b->x;
@@ -7340,7 +7334,6 @@ void accessory_init_spade_mant(Accessory *rope) {
     }
 }
 
-
 static inline void accessory_pull_nodes_to_rest(Accessory *r, Vec3 *anchor, Vec3 *diff) {
     SkeletonJoint *bone;
     AccessoryNode *n;
@@ -8165,7 +8158,6 @@ void accessory_update_digiboy_momo(Accessory *acc) {
         accessory_skin(acc);
     }
 }
-
 
 void accessory_init_jacket(Accessory *obj) {
     AccessoryNode *height_other;

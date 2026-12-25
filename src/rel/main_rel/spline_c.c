@@ -31,11 +31,6 @@
 #include "rel/main_rel/spline_api.h"
 #include "dolphin/gx/GXInternal.h"
 
-
-
-
-
-
 typedef struct {
     Vec3 pos;       /* 0x00 */
     Vec3 dir;       /* 0x0C */

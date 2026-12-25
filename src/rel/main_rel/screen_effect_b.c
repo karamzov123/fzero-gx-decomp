@@ -74,6 +74,8 @@ extern u32 av_disp_calc_tex_size(struct AvTextureList *list);
 extern u16 sels_get_cup_course(s16 cup, s16 index);
 extern void stage_unload_select(void);
 #include "game/game_main.h"
+#include "game/main_rel/car_types.h"
+#include "game/scene_work.h"
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);
 #else
@@ -211,7 +213,6 @@ CourseMapCamera stage_course_map_cameras[46] __attribute__((aligned(8))) = {
     {30.0f, {2685.91f, 3580.75f, -2473.1f}, {864.345f, -24.278f, -771.26f}},
 };
 
-
 static u8 stage_file_load_disabled __attribute__((aligned(32))) = 0;
 static u8 stage_skip_background_load = 0;
 FogChannel stage_view_fogs[4] __attribute__((aligned(32)));
@@ -229,7 +230,6 @@ static u32 stage_vtx_num;
 static u32 stage_select_spin_angle;
 static u32 stage_pad_0;
 
-#include "game/main_rel/car_types.h"
 /* game/vec3.h: inlined above */
 
 static inline int stage_is_fog_view(u32 channel, s32 *out_channel) {
@@ -1186,24 +1186,6 @@ void stage_calc_fog_anim(f32 time) {
     stage_course_fog.key.b = 255.0f * bg_curve_eval(t, curves[4].count, curves[4].keys);
 }
 
-#ifndef REL_MAIN_REL_SCREEN_EFFECT_H
-
-// screen_effect_str_screen_effect_c: .data size 0x44, 6 refs from screen_effect.c (own data block)
-
-// screen_effect_str_non: .data size 0x4, 5 refs from screen_effect.c (own data block)
-
-// light_max_objects: .bss size 0x18, 5 refs from screen_effect.c
-
-// screen_effect_mode_images: .data size 0x108, 5 refs from screen_effect.c
-
-// stage_model_archive: .bss size 0x4, 4 refs from screen_effect.c
-
-// main_float_max: .data size 0x4, 3 refs from screen_effect.c
-
-// lbl_1_bss_6D778: .bss size 0x30, 3 refs from screen_effect.c
-
-#endif  // REL_MAIN_REL_SCREEN_EFFECT_H
-
 /* Averages the bounding-sphere centres of the models without "GRID" in the name and keeps the largest radius.
  * Its own inline function: its locals then take the register order retail has. */
 static void stage_calc_select_bounds(void) {
@@ -1373,8 +1355,6 @@ void stage_unload_select(void) {
 
     stage_state.course_id = -1;
 }
-
-#include "game/scene_work.h"
 
 static inline void stage_draw_select_models(void) {
     s32 i;

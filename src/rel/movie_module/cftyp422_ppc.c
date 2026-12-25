@@ -195,8 +195,6 @@ void CFT_Ycc420plnToY84C44(CFTYcc420Planar *src, u8 *dst_y, register u32 *c_outp
     }
 }
 
-
-
 /* CRI CFT/GC: Ycc420 planar -> Ycc422 (YUYV) packed through lookup tables. `y_hi` points at four
  * consecutive 256-entry tables (luma in the high byte position of a pixel pair, luma in the low one,
  * Cb, Cr), each entry already shifted into place, so one output word is the OR of four lookups.

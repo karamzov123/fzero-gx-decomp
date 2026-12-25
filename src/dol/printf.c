@@ -9,7 +9,6 @@
  * from CC0 ShulkMaster/mk-deception, src/runtime/printf.c, donor revision
  * 33b1e0082c7630ee4f20b828559966872ae670e1. The functions are in retail order. */
 
-
 #ifdef __MWERKS__
 typedef unsigned short wchar_t;
 #else

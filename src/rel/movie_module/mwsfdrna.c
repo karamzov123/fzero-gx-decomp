@@ -4,7 +4,6 @@
 /* mwsfdrna.c (CRI MWPLY): output volume and pan. The library is compiled with deferred inlining, so
  * this file is in the opposite order of the retail code. */
 
-
 void MWSFRNA_SetOutVol(MwsPlayer *player, int volume) {
     SFD_SetOutVol(player->sfd, volume);
 }

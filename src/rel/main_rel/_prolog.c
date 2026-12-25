@@ -62,9 +62,6 @@ struct ArenaData {
     u32 ord_tbl_buffer_size;
 };
 
-
-
-
 extern OrdTblNode ord_tbl_nodes[0x1000];
 #include "game/mode.h"
 
@@ -80,16 +77,6 @@ extern OrdTblNode ord_tbl_nodes[0x1000];
 #include "rel/main_rel/ghost_api.h"
 #include "rel/main_rel/mode_api.h"
 #include "rel/main_rel/sound_api.h"
-
-
-
-
-
-
-
-
-
-
 
 extern void CARDInit(void);
 extern void disc_error_set_poll_callback(void (*callback)(void));
@@ -582,8 +569,6 @@ void main_init_race_select(RaceSelect *data) {
     data->practice_lap_num = 0;
 }
 
-
-
 void main_init_car_names(void) {
     s32 value;
     s16 index;
@@ -595,7 +580,6 @@ void main_init_car_names(void) {
         parts_name_cache.entries[index].code = value;
     }
 }
-
 
 #if VERSION == VERSION_PAL
 /* Loads the .gmo file of the selected language. */
@@ -691,7 +675,6 @@ void main_apply_language(void) {
 }
 #endif
 
-
 u32 main_get_frame_wait_usec(void) {
     return main_frame_wait_usec;
 }
@@ -705,19 +688,14 @@ void error_disp_init(void) {
     game_exit();
 }
 
-
 void error_disp_main(void) {
 }
-
 
 void error_disp_exit(void) {
 }
 
-
 void error_disp_draw(void) {
 }
-
-
 
 /*
  * Loads game/cardata.lz once before the first frame into 0x6000 bytes below the arena top, turns every
@@ -813,7 +791,6 @@ void main_resume_after_disc_error(void) {
     sound_streams_resume();
     pad_clear_pending_buttons();
 }
-
 
 #if VERSION == VERSION_PAL
 /* Unknown retail objects: the names of the PAL disc's languages and a format string; nothing reads them. */

@@ -3,7 +3,6 @@
 #include "rel/main_rel/sound_se.h"
 #include "game/pad.h"
 
-
 extern GamePad pad_buttons[4];
 
 s32 option_step_selection(u32 value, u32 min, u32 max, s32 port, u32 is_horizontal)

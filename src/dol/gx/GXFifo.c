@@ -9,7 +9,6 @@
 #include <dolphin/os/OSThread.h>
 #include <dolphin/gx/GXPriv.h>
 
-
 u32 gx_overflow_count;
 GXBreakPtCallback gx_breakpoint_callback;
 u32 gx_overflow_suspend_in_progress;

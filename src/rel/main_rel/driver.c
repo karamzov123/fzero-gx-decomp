@@ -35,7 +35,6 @@
 #include "rel/main_rel/car.h"
 #include "game/chara_id.h"
 
-
 #include "game/vec3.h"
 #include "dol/printf.h"
 
@@ -45,14 +44,15 @@ typedef Vec3 DriverVec;
 #include "rel/main_rel/archive.h"
 #include "rel/main_rel/sel_static_api.h"
 
-
-
 extern void driver_load(s8 car_kind, s8 chara_id, Driver *driver, s32 arc, Vec3 *seat);
 extern u32 av_disp_calc_tex_size(struct AvTextureList *list);
 extern void driver_draw(Driver *self, s32 enlarged);
 extern void driver_update(Driver *driver, CarBody *car);
 extern void driver_calc_mtxA_from_pose(DriverPose *pose, u32 joint);
 #include "mathutil_data.h"
+#include "mathutil_lc.h"
+#include "mathutil_mtxA_set_translate.h"
+#include "mathutil_mtxA_translate_col.h"
 extern void driver_update_torso(Driver *driver, CarBody *veh);
 extern void driver_update_head(Driver *driver, CarBody *veh);
 extern void mathutil_mtxA_to_euler_zyx(void *self);
@@ -649,10 +649,6 @@ void driver_update_head(Driver *driver, CarBody *veh) {
     mathutil_mtxA_pop();
 }
 
-#include "mathutil_lc.h"
-#include "mathutil_mtxA_set_translate.h"
-#include "mathutil_mtxA_translate_col.h"
-/* primes the shared literal pool lbl_1_rodata_4A28 in retail order */
 
 #define MTXA (mathutilData->mtxA)
 

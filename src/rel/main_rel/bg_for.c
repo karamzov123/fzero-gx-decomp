@@ -9,9 +9,6 @@
 #include "game/bg_for_camera.h"
 #include "rel/main_rel/perspective.h"
 
-
-
-
 FixCamera fix_camera_pose;
 
 /* the objects by name: indices into background_for_entry_rules (background.c) */

@@ -34,7 +34,6 @@ typedef struct Module {
     void *(*entry)(void);
 } Module;
 
-
 #if VERSION == VERSION_JPN
 extern u16 OSGetFontEncode(void);
 #endif
@@ -55,7 +54,6 @@ void game_main_init_pad(void);
 void game_main_run_sample_rel(void);
 
 #if VERSION == VERSION_PAL
-
 
 void game_main_init_render_mode(void);
 void game_main_adjust_for_60hz(void);

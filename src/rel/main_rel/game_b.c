@@ -17,7 +17,6 @@ typedef struct RelocData {
     uintptr_t values[1];
 } RelocData;
 
-
 struct AvTextureList *background_texture_list; /* bg/<course>.tpl (background.c) */
 char *scene_model_names[8] = {
     "init/ptnfz",

@@ -103,7 +103,6 @@ start:
 static void Reset(s32 resetCode) { (void)resetCode; }
 #endif
 
-
 /* Keep the reset path's linker relocation rather than the absolute declaration in hw_regs.h. */
 extern vu16 __VIRegs[59];
 

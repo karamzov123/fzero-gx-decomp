@@ -187,7 +187,6 @@ int sfmps_ExecServerSub(SfdHandle *handle) {
     return result;
 }
 
-
 static inline SfdSeeSystem *sfmps_GetSeekSystem(SfdHandle *handle) {
     SfdSeeWork *see = handle->seek_state.work;
 

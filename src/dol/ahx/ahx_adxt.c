@@ -8,7 +8,6 @@
 
 extern void (*adxt_destroy_cbf)(ADXTHandle *adxt);
 
-
 void AhxAdxtExecPlayer(AdxBasicDecoder *decoder) {
     s32 i;
     AhxPlayer *player;

@@ -11,10 +11,7 @@
 #include "dolphin/GXVert.h"
 #include "game/vec3.h"
 
-
-
 #include "game/main_rel/avline_types.h"
-
 
 /* A line draw of the draw list (0x60 bytes). */
 typedef struct AvLineDraw {
@@ -26,10 +23,8 @@ typedef struct AvLineDraw {
     AvLineState state; /* 0x44 */
 } AvLineDraw;
 
-
 #include "mathutil_data.h"
 #include "dol/gx_state_cache.h"
-
 
 void avline_apply_state(void);
 void avline_draw_node(OrdTblNode *node);

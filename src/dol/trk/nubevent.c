@@ -3,11 +3,8 @@
 #include "dol/trk.h"
 #include "dol/trk_memory.h"
 
-
-
 typedef int MessageBufferID;
 typedef u32 NubEventID;
-
 
 typedef struct TRKEventQueue {
     int mutex;
@@ -18,7 +15,6 @@ typedef struct TRKEventQueue {
 } TRKEventQueue;
 
 TRKEventQueue gTRKEventQueue __attribute__((aligned(8)));
-
 
 static inline void TRKCopyEvent(TRKEvent *dstEvent, const TRKEvent *srcEvent) {
     TRK_memcpy(dstEvent, srcEvent, sizeof(TRKEvent));

@@ -23,11 +23,11 @@
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/sound_api.h"
 #include "rel/main_rel/ranking_api.h"
+#include "font.h"
 
 extern void StaffRollDispScroll(void);
 extern void StaffRollDispPage(void);
 extern s32 StaffRollIsActive(void);
-
 
 #if VERSION != VERSION_PAL
 extern CreditLine staff_credit_lines_extra[];
@@ -110,8 +110,6 @@ s32 StaffRollIsFinished(void) {
 void StaffRollStop(void) {
     staff_roll_active = 0;
 }
-
-#include "font.h"
 
 void StaffRollDispScroll(void) {
     f32 scroll_y;
@@ -251,8 +249,6 @@ void StaffRollDispScroll(void) {
 #endif
         staff_roll_finished = 1;
 }
-
-#include "font.h"
 
 void StaffRollDispPage(void) {
     CreditLine *line;

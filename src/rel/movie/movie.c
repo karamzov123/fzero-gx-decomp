@@ -219,7 +219,6 @@ static u8 movie_unused_36_bytes[0x24];  /* 0xB94 */
 /* .data */
 u16 movie_unused_ten_halfwords[10] = { 0x2E4, 0x19A, 0x1F4, 0x1FE, 0x2DA, 0x140, 0x280, 0x3CA, 0x2D0, 0x000 };
 
-/* fzgx:begin _prolog */
 void _prolog(void) {
     TaskManager *manager;
 
@@ -254,17 +253,13 @@ void _prolog(void) {
     sPrevDiscErrorEndCallback = disc_error_set_end_callback(movie_resume_after_disc_error);
     sound_scene_begin();
 }
-/* fzgx:end _prolog */
 
-/* fzgx:begin movie_mode_main */
 void movie_mode_main(void) {
     if (system_cursor.countdown > 0) {
         system_cursor.countdown -= 1;
     }
 }
-/* fzgx:end movie_mode_main */
 
-/* fzgx:begin movie_mode_draw */
 void movie_mode_draw(void) {
     event_set_manager(sStaffRollMainEventManager);
     event_exec();
@@ -276,9 +271,7 @@ void movie_mode_draw(void) {
     event_set_manager(sPlayDispEventManager);
     event_exec();
 }
-/* fzgx:end movie_mode_draw */
 
-/* fzgx:begin _epilog */
 void _epilog(void) {
     screen_fade_set_alpha(0.0f);
     timer_clear_unread_flag();
@@ -299,7 +292,6 @@ void _epilog(void) {
     sPrevDiscErrorEndCallback = 0;
     RelDest(&sRelInfo);
 }
-/* fzgx:end _epilog */
 
 NamedSubmodeEntry movie_submodes[4] = {
     { "SMD_MOVIE_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
@@ -374,7 +366,6 @@ MovieMenuEntry movie_test_menu[63] = {
     {0, 0, -1, ""},
 };
 
-/* fzgx:begin movie_submode_init */
 void movie_submode_init(void) {
     NamedSubmodeEntry *task;
 
@@ -384,9 +375,7 @@ void movie_submode_init(void) {
     rel_loader_submode_exit = task->exit;
     task->init();
 }
-/* fzgx:end movie_submode_init */
 
-/* fzgx:begin movie_mpeg_init */
 void movie_mpeg_init(void) {
 
     sMode = MOVIE_READY;
@@ -428,9 +417,7 @@ void movie_mpeg_init(void) {
     }
     movie_mpeg_play_init();
 }
-/* fzgx:end movie_mpeg_init */
 
-/* fzgx:begin movie_mpeg_main */
 #if VERSION != VERSION_JPN
 static inline void toggleSubtitles(void) {
     sSubtitles = !sSubtitles;
@@ -507,9 +494,7 @@ void movie_mpeg_main(void) {
         mode_next = mode_prev;
     }
 }
-/* fzgx:end movie_mpeg_main */
 
-/* fzgx:begin movie_mpeg_exit */
 void movie_mpeg_exit(void) {
     if (sBackground != 0) {
         bitmap_free(IMAGE_GROUP_SEL);
@@ -521,9 +506,7 @@ void movie_mpeg_exit(void) {
         bitmap_free(IMAGE_GROUP_ADV);
     }
 }
-/* fzgx:end movie_mpeg_exit */
 
-/* fzgx:begin movie_test_init */
 void movie_test_init(void) {
     f32 one;
 
@@ -553,10 +536,6 @@ void movie_test_init(void) {
     scene_models_load(SCENE_MODELS_SEL);
     screen_fade_set_alpha(0.0f);
 }
-/* fzgx:end movie_test_init */
-
-/* fzgx:begin movie_test_main */
-#include "game/pad.h"
 
 void movie_test_main(void) {
     s32 delta;
@@ -797,9 +776,7 @@ void movie_test_main(void) {
         mode_next = MD_TITLE;
     }
 }
-/* fzgx:end movie_test_main */
 
-/* fzgx:begin movie_test_exit */
 void movie_test_exit(void) {
     if (sMode != MOVIE_STOPPED) {
         movie_mpeg_play_exit();
@@ -809,9 +786,7 @@ void movie_test_exit(void) {
     bitmap_free(IMAGE_GROUP_PRO);
     scene_models_free(SCENE_MODELS_SEL);
 }
-/* fzgx:end movie_test_exit */
 
-/* fzgx:begin movie_test_draw_menu */
 void movie_test_draw_menu(MovieMenuEntry *menu) {
     MovieMenuEntry *entry;
     s32 i;
@@ -854,9 +829,7 @@ void movie_test_draw_menu(MovieMenuEntry *menu) {
     font_printf("\x82\xD3\x82\xE8\x82\xAA\x82\xC8   : %-3s     ( CHANGE:Y )\n", sFurigana ? "ON" : "OFF");
     font_printf("\x94w\x8Ci     : %-3s     ( CHANGE:L )\n", sBackground ? "ON" : "OFF");
 }
-/* fzgx:end movie_test_draw_menu */
 
-/* fzgx:begin movie_mpeg_play_init */
 void movie_mpeg_play_init(void) {
     MovieCommand *command;
     s16 pending;
@@ -1024,9 +997,7 @@ void movie_mpeg_play_init(void) {
     sAdvance = 1;
     sMode = MOVIE_READY;
 }
-/* fzgx:end movie_mpeg_play_init */
 
-/* fzgx:begin movie_mpeg_play_main */
 void movie_mpeg_play_main(void *context) {
     u16 maxDuration;
     MovieCommand *command;
@@ -1323,9 +1294,7 @@ void movie_mpeg_play_main(void *context) {
         break;
     }
 }
-/* fzgx:end movie_mpeg_play_main */
 
-/* fzgx:begin movie_parse_number */
 s16 movie_parse_number(u8 *text, s8 start, s8 count) {
     s16 value = 0;
     s8 i;
@@ -1336,9 +1305,7 @@ s16 movie_parse_number(u8 *text, s8 start, s8 count) {
     }
     return value;
 }
-/* fzgx:end movie_parse_number */
 
-/* fzgx:begin movie_mpeg_play_disp */
 #define FIFO_Z 0.00010000000474974513f
 
 void movie_mpeg_play_disp(void *context) {
@@ -1572,17 +1539,13 @@ void movie_mpeg_play_disp(void *context) {
     sprite_restore_wide_anchor();
     screen_2d_set_height(savedHeight);
 }
-/* fzgx:end movie_mpeg_play_disp */
 
-/* fzgx:begin movie_mpeg_stop */
 void movie_mpeg_stop(void) {
     sPlayer->interface->stop(sPlayer);
     sMode = MOVIE_READY;
     sPauseReq = 0;
 }
-/* fzgx:end movie_mpeg_stop */
 
-/* fzgx:begin movie_mpeg_play_exit */
 void movie_mpeg_play_exit(void) {
     MwsPlayer *player;
     u8 i;
@@ -1636,15 +1599,11 @@ void movie_mpeg_play_exit(void) {
     av_system_set_deflicker(1);
     sMode = MOVIE_STOPPED;
 }
-/* fzgx:end movie_mpeg_play_exit */
 
-/* fzgx:begin movie_mpeg_select_subtitle_file */
 void movie_mpeg_select_subtitle_file(s8 index) {
     sSubtitleText = sSubtitleFiles[index];
 }
-/* fzgx:end movie_mpeg_select_subtitle_file */
 
-/* fzgx:begin movie_mpeg_read_subtitle */
 u32 movie_mpeg_read_subtitle(MovieSubtitle *subtitle) {
     u32 count;
     s32 bracket;
@@ -1678,9 +1637,7 @@ u32 movie_mpeg_read_subtitle(MovieSubtitle *subtitle) {
     }
     return count;
 }
-/* fzgx:end movie_mpeg_read_subtitle */
 
-/* fzgx:begin movie_pause_for_disc_error */
 void movie_pause_for_disc_error(void) {
     MwsPlayer *player;
 
@@ -1692,9 +1649,7 @@ void movie_pause_for_disc_error(void) {
         player->interface->pause(player, 1);
     }
 }
-/* fzgx:end movie_pause_for_disc_error */
 
-/* fzgx:begin movie_resume_after_disc_error */
 void movie_resume_after_disc_error(void) {
     MwsPlayer *player;
 
@@ -1706,4 +1661,3 @@ void movie_resume_after_disc_error(void) {
         player->interface->pause(player, 0);
     }
 }
-/* fzgx:end movie_resume_after_disc_error */

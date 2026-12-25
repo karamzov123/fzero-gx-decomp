@@ -21,15 +21,9 @@
 /* Object put: queues model draws into the depth ordering table (ord_tbl.c) together with the render
  * state and light matrices that were current when they were queued. */
 
-
 typedef f32 ObjPutMtx[3][4];
 
 /* The game's shared work block; only the fields this TU uses are named. */
-
-
-
-
-
 
 #include "game/main_rel/objput_types.h"
 
@@ -52,7 +46,6 @@ typedef struct {
     void *second_arg;
     ObjPutCallback callback;
 } ObjPutCallbackNode;
-
 
 #include "game/scene_work.h"
 

@@ -14,6 +14,9 @@
 #include "rel/main_rel/ranking.h"
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/memcard_api.h"
+#include "rel/main_rel/bitmap_resource.h"
+#include "game/rand.h"
+#include "game/game_main.h"
 
 extern void bitmap_cache_setup(int index, int flag);
 
@@ -119,11 +122,6 @@ int bitmap_cache_load(int id) {
     }
     return 1;
 }
-
-#include "rel/main_rel/bitmap_resource.h"
-#include "game/rand.h"
-
-#include "game/game_main.h"
 
 void bitmap_cache_close(int index) {
     BitmapCache *entry;

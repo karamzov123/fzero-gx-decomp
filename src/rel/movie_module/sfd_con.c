@@ -23,7 +23,6 @@ typedef struct SfdAudioFrame {
     u8 emphasis;
 } SfdAudioFrame;
 
-
 #include "msl/string.h"
 
 const int sfd_frame_rate_table[9] = {0, 23976, 24000, 25000, 29970, 30000, 50000, 59940, 60000};

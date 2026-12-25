@@ -10,6 +10,7 @@
 #include "dolphin/hw_regs.h"
 #include <dolphin/os/OSTime.h>
 #include "dolphin/os/OSInternal.h"
+#include "msl/string.h"
 
 /* Dolphin SDK os/OSInterrupt.c. The MSR[EE] accessors and the external interrupt entry are
  * CodeWarrior asm functions in the original (mfmsr/mtmsr, no compiler frame). The
@@ -65,9 +66,6 @@ restore:
 BOOL OSRestoreInterrupts(BOOL level) { (void)level; return 0; }
 #endif
 
-#include "msl/string.h"
-
-
 volatile OSTime __OSLastInterruptTime; /* fzgx-allow: S2 SDK asynchronous state */
 volatile __OSInterrupt __OSLastInterrupt; /* fzgx-allow: S2 SDK asynchronous state */
 volatile u32 __OSLastInterruptSrr0; /* fzgx-allow: S2 SDK asynchronous state */
@@ -105,7 +103,6 @@ void __OSInterruptInit(void) {
                         (0x80000000u >> 26)));
     __OSSetExceptionHandler(4, ExternalInterruptHandler);
 }
-
 
 u32 SetInterruptMask(OSInterruptMask mask, OSInterruptMask current) {
     u32 reg;
@@ -291,7 +288,6 @@ OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask global) {
 // Hardware or OS state can change asynchronously.
 
 static inline __OSInterruptHandler GetInterruptHandlerInline(__OSInterrupt interrupt);
-
 
 OSInterruptMask os_interrupt_prio_table[12] __attribute__((aligned(32))) = {
     0x00000100U, 0x00000040U, 0xF8000000U, 0x00000200U, 0x00000080U, 0x00003000U,

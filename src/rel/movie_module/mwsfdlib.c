@@ -14,10 +14,6 @@
 
 typedef struct SfdTransportInterface SfdTransportInterface;
 
-
-
-
-
 extern void MWSFSVM_EntryIdVfunc(int id, int (*function)(void *object), void *object);
 extern void MWSFSVM_EntryMainFunc(int (*function)(void *object), void *object);
 extern void MWSFSVM_EntryIdleFunc(int (*function)(void *object), void *object);

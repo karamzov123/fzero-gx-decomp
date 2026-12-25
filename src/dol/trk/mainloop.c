@@ -3,7 +3,6 @@
 #include "dol/trk.h"
 #include "types.h"
 
-
 typedef int MessageBufferID;
 
 #include "dol/trk/trk_buffer.h"
@@ -12,11 +11,7 @@ typedef struct TRKBuffer TRKBuffer;
 
 typedef u32 NubEventID;
 
-
 BOOL TRKGetNextEvent(TRKEvent *event);
-
-
-
 
 static inline void TRKHandleRequestEvent(TRKEvent *event) {
     TRKBuffer *buffer = TRKGetBuffer(event->msgBufID);

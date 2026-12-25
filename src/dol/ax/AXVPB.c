@@ -8,7 +8,6 @@
 
 /* The C follows zeldaret/tp (CC0, state/sdkimports/licenses/tp.txt). */
 
-
 static u32 __AXSrcCycles[5] = {
     0x00000DF8,
     0x00000F78,

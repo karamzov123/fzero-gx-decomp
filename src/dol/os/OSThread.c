@@ -119,7 +119,6 @@ static inline void RescheduleInline(void) {
     SelectThread(0);
 }
 
-
 void __OSThreadInit(void) {
     OSThread *thread = &DefaultThread;
     int prio;

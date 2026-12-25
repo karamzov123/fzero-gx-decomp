@@ -5,7 +5,6 @@
 #include "sofdec/mpv_context.h"
 #include "msl/string.h"
 
-
 /* The tables of CRI's mpv_bdec.c. Names from the CC0 MK Deception decomp (sfdcore/mpv/mpv_bdec.c). */
 static const u16 mpvbdec_bitmsk[16] = {
     0xFFFF, 0x7FFF, 0x3FFF, 0x1FFF, 0x0FFF, 0x07FF, 0x03FF, 0x01FF,

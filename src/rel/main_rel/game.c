@@ -424,10 +424,12 @@ u32 game_get_submode_frames(void);
 int game_is_restart_pending(void);
 
 /* Objects of other translation units that this file reads. */
-// hud_flags: .data size 0x10, referenced by 26 functions, shape {'object': 9}
 #include "game/replay_state.h"
 extern u32 rumble_event_id;
 #include "game/pad_state.h"
+#include "rel/main_rel/car_name.h"
+#include "game/rand.h"
+#include "mathutil_mtxA_z_axis_scaled.h"
 
 /* TU A .rodata starts with this constant (BD8). game_update_replay_quit_confirm and game_race_main copy it. */
 static const GXColor game_replay_fade_color = {0xFF, 0xFF, 0xFF, 0x00};
@@ -727,7 +729,6 @@ struct {
     u8 unread[0x218];
 } game_capture_arq_request;
 
-/* fzgx:begin dummy_count_up */
 /* LOST CODE (docs/LOST_CODE.md): STRIPPED-FUNCTION STAND-IN, not original code. A debug print that no code calls. It
  * keeps four strings in .data and the .data pool first in the file. */
 static void game_debug_scenario(s32 cup) {
@@ -749,9 +750,7 @@ void dummy_count_up(void *context) {
 #endif
     *frame_count += 1;
 }
-/* fzgx:end dummy_count_up */
 
-/* fzgx:begin game_color_approach */
 void game_color_approach(u8 *value, const u8 *target, int step) {
     if (value[0] != target[0]) {
         if (value[0] > target[0]) {
@@ -814,9 +813,7 @@ void game_color_approach(u8 *value, const u8 *target, int step) {
         }
     }
 }
-/* fzgx:end game_color_approach */
 
-/* fzgx:begin replay_exit_gap */
 uintptr_t replay_exit_gap(void) {
     uintptr_t result = fade_is_active();
     if ((intptr_t)result == 0) {
@@ -831,9 +828,7 @@ uintptr_t replay_exit_gap(void) {
     }
     return result;
 }
-/* fzgx:end replay_exit_gap */
 
-/* fzgx:begin game_update_replay_quit_confirm */
 TaskManager *game_ui_event_manager = 0;
 s8 game_menu_cursor = 0;
 
@@ -897,9 +892,7 @@ s32 game_update_replay_quit_confirm(void) {
     }
     return 0;
 }
-/* fzgx:end game_update_replay_quit_confirm */
 
-/* fzgx:begin game_award_gp_prizes */
 /* game_award_gp_prizes: block-private types (p0b) */
 
 static inline int game_is_gp_complete(void) {
@@ -1098,9 +1091,7 @@ void game_award_gp_prizes(void) {
         }
     }
 }
-/* fzgx:end game_award_gp_prizes */
 
-/* fzgx:begin disp_fail_record */
 static void game_reset_prize_message(void) {
     mem_util_set(&game_prize_message, 0, 0xec);
     game_prize_message.x = 320;
@@ -1242,11 +1233,7 @@ void disp_fail_record(void *context) {
     sprite_draw_nine_slice_tiled(&packet, (s32)(18.0f * grow), (s32)(45.0f * grow), (s32)((50.0f + width) * open),
                (s32)((45.0f + height) * open));
 }
-/* fzgx:end disp_fail_record */
 
-/* fzgx:begin game_format_prize_message */
-#include "rel/main_rel/car_name.h"
-#include "game/rand.h"
 void game_format_prize_message(TicketMessage *msg) {
     u8 page;
     u16 index;
@@ -1352,9 +1339,7 @@ void game_format_prize_message(TicketMessage *msg) {
     font_set_furigana_markup(previous_markup);
     sound_se_play_always(SE_PRIZE_MESSAGE);
 }
-/* fzgx:end game_format_prize_message */
 
-/* fzgx:begin disp_ticket_message */
 void disp_ticket_message(void *context) {
     TicketMessage *box = context;
     f32 fade;
@@ -1410,9 +1395,7 @@ void disp_ticket_message(void *context) {
     packet.image = BMP_COM_WINDOW;
     sprite_draw_nine_slice_tiled(&packet, (u32)(18.0f * fade), (u32)(45.0f * fade), w, h);
 }
-/* fzgx:end disp_ticket_message */
 
-/* fzgx:begin ticket_control */
 static inline s32 ticket_has_new_ghost(TicketMessage *obj) {
     if (obj->staff_ghost == 0xff) {
         return 0;
@@ -1486,9 +1469,7 @@ void ticket_control(TicketMessage *obj) {
         }
     }
 }
-/* fzgx:end ticket_control */
 
-/* fzgx:begin game_save_race_result */
 static void game_save_vs_result(void)
 {
     s32 k;
@@ -1558,9 +1539,6 @@ void game_save_race_result(s32 finished)
     }
 }
 
-/* fzgx:end game_save_race_result */
-
-/* fzgx:begin game_update_finish_wait */
 u16 game_time_limit_frame_counter = 0;
 
 s32 game_update_finish_wait(void)
@@ -1627,9 +1605,7 @@ s32 game_update_finish_wait(void)
     }
     return 0;
 }
-/* fzgx:end game_update_finish_wait */
 
-/* fzgx:begin to_gameover_event */
 #if VERSION != VERSION_JPN
 u16 game_after_finish_frames = 0;
 #endif
@@ -1668,9 +1644,7 @@ void to_gameover_event(void *context) {
         event_finish_current();
     }
 }
-/* fzgx:end to_gameover_event */
 
-/* fzgx:begin game_init_race_standings */
 void game_init_race_standings(void) {
     RaceState *state = &game_race_state;
     s32 i;
@@ -1706,9 +1680,7 @@ void game_init_race_standings(void) {
         }
     }
 }
-/* fzgx:end game_init_race_standings */
 
-/* fzgx:begin game_calc_pilot_points */
 static void game_draw_replay_strip(void)
 {
     u32 i;
@@ -1910,9 +1882,6 @@ void game_calc_pilot_points(GamePlayer *player, CarBody *racer) {
     player->cleared_halfword_8A = 0;
 }
 
-/* fzgx:end game_calc_pilot_points */
-
-/* fzgx:begin game_record_racer_result */
 void game_record_racer_result(CarBody *racer) {
     RaceState *st = &game_race_state;
     CarProgress *info = racer->progress;
@@ -1972,9 +1941,7 @@ void game_record_racer_result(CarBody *racer) {
     }
     game_calc_pilot_points(player, racer);
 }
-/* fzgx:end game_record_racer_result */
 
-/* fzgx:begin game_open_menu */
 /* game_open_menu: block-private types (p0b) */
 
 s32 game_exit_requested = 0;
@@ -2077,9 +2044,7 @@ s32 game_open_menu(u32 flags, u8 kind) {
     game_menu_y -= count * 10;
     return game_menu_height;
 }
-/* fzgx:end game_open_menu */
 
-/* fzgx:begin game_update_menu_input */
 /* game_update_menu_input: block-private types (p0b) */
 
 /* asks to confirm the chosen item with message */
@@ -2200,9 +2165,7 @@ s32 game_update_menu_input(void) {
     }
     return decided;
 }
-/* fzgx:end game_update_menu_input */
 
-/* fzgx:begin game_menu_disp */
 /* the closed menu's colours: every item white, both answers grey. It counts with the caller's index, which
  * retail reuses for the item loop (li r25,0; mr r27,r25 there) */
 
@@ -2409,9 +2372,7 @@ void game_menu_disp(void *context) {
     font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     font_disable_shadow();
 }
-/* fzgx:end game_menu_disp */
 
-/* fzgx:begin game_update_menu */
 /* game_update_menu: block-private types (p0b) */
 
 /* .bss 0x9F8: the buttons of one pad port */
@@ -2519,9 +2480,7 @@ void game_update_menu(void) {
         game_menu_cursor = -1;
     }
 }
-/* fzgx:end game_update_menu */
 
-/* fzgx:begin car_status_check */
 void car_status_check(void *context) {
     CarBody *car = context;
     s32 sum;
@@ -2603,9 +2562,7 @@ static void game_save_heap_free(u32 heap)
 {
     game_heap_free_sizes[heap] = OSCheckHeap(heap);
 }
-/* fzgx:end car_status_check */
 
-/* fzgx:begin game_init_stage */
 static inline void *game_get_course_light_data(u8 id)
 {
     BOOL special = FALSE;
@@ -2692,9 +2649,7 @@ void game_init_stage(void)
         game_setup_callback(&game_race_state);
     }
 }
-/* fzgx:end game_init_stage */
 
-/* fzgx:begin game_request_exit */
 /* game_request_exit: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
@@ -2722,9 +2677,7 @@ void game_request_exit(void)
         car_set_debug_enabled(0);
     }
 }
-/* fzgx:end game_request_exit */
 
-/* fzgx:begin setting_gap */
 /* setting_gap: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
@@ -2830,9 +2783,7 @@ void setting_gap(void *context)
 #endif
     }
 }
-/* fzgx:end setting_gap */
 
-/* fzgx:begin next_stage_gap */
 /* next_stage_gap: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
@@ -2887,9 +2838,7 @@ void next_stage_gap(void *context)
         event_finish_current();
     }
 }
-/* fzgx:end next_stage_gap */
 
-/* fzgx:begin GameRestart_gap */
 /* GameRestart_gap: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
@@ -2955,9 +2904,7 @@ void GameRestart_gap(s32 is_replay)
 #endif
     }
 }
-/* fzgx:end GameRestart_gap */
 
-/* fzgx:begin game_init_cars */
 /* game_init_cars: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
@@ -3112,9 +3059,7 @@ void game_init_cars(void)
         }
     }
 }
-/* fzgx:end game_init_cars */
 
-/* fzgx:begin game_update_course_records */
 /* game_update_course_records: block-private types (p0b) */
 
 static void game_keep_goal_record(CarBody *racer)
@@ -3225,9 +3170,7 @@ void game_update_course_records(u32 race_index) {
         }
     }
 }
-/* fzgx:end game_update_course_records */
 
-/* fzgx:begin game_open_result_menu */
 /* game_open_result_menu: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
@@ -3281,9 +3224,7 @@ void game_open_result_menu(void)
     game_set_menu_port();
     game_result_menu_opened = 1;
 }
-/* fzgx:end game_open_result_menu */
 
-/* fzgx:begin game_update_retired_racer */
 /* game_update_retired_racer: block-private types (p0b) */
 
 /* one step of a player's countdown while out: cut to `start` once it is above `limit`, then count down */
@@ -3370,9 +3311,7 @@ void game_update_retired_racer(CarBody *racer, s32 port) {
     }
     game_record_racer_result(racer);
 }
-/* fzgx:end game_update_retired_racer */
 
-/* fzgx:begin game_check_racer_retired */
 int game_check_racer_retired(CarBody* obj) {
     s32 cond;
     f32 lim;
@@ -3440,7 +3379,6 @@ int game_check_racer_retired(CarBody* obj) {
     }
     return 0;
 }
-/* fzgx:end game_check_racer_retired */
 
 void game_record_racer_lap(CarBody *racer, u32 port) {
     CarProgress *progress;
@@ -3502,9 +3440,7 @@ void game_record_racer_lap(CarBody *racer, u32 port) {
         }
     }
 }
-/* fzgx:end game_record_racer_lap */
 
-/* fzgx:begin game_update_racer */
 /* game_update_racer: block-private types (p0b) */
 
 static void game_goal_slot(CarBody *racer)
@@ -3726,12 +3662,8 @@ void game_update_racer(CarBody *racer) {
         }
     }
 }
-/* fzgx:end game_update_racer */
 
-/* fzgx:begin game_control_racer */
 /* game_control_racer: block-private types (p0b) */
-
-
 
 static inline f32 game_get_race_distance(CarProgress *t) {
  f32 distance=t->line_cross_count*t->course_length;
@@ -3871,9 +3803,7 @@ void game_control_racer(CarBody *body) {
     if (game_car_goal_flags[body->index] && game_submode == SMD_GAME_RACE_RESULT)
         body->flags |= BODY_CAN_RESTART;
 }
-/* fzgx:end game_control_racer */
 
-/* fzgx:begin game_check_race_end */
 s32 game_check_race_end(RaceState *race) {
     u8 count;
     u8 limit;
@@ -3938,9 +3868,7 @@ s32 game_check_race_end(RaceState *race) {
     }
     return 0;
 }
-/* fzgx:end game_check_race_end */
 
-/* fzgx:begin game_update_pause_menu */
 /* game_update_pause_menu: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
@@ -4085,9 +4013,7 @@ void game_update_pause_menu(void)
     game_paused = 0;
     sound_enable_car_sounds();
 }
-/* fzgx:end game_update_pause_menu */
 
-/* fzgx:begin start_countdown */
 void start_countdown(void *context) {
     u16 *timer = context;
     s8 i;
@@ -4136,9 +4062,7 @@ void start_countdown(void *context) {
         }
     }
 }
-/* fzgx:end start_countdown */
 
-/* fzgx:begin game_pick_rival_cars */
 void game_pick_rival_cars(s8 *arr, s8 start, s8 total, s32 from_select) {
     u64 mask = 0;
     s32 flag = 0;
@@ -4195,9 +4119,7 @@ void game_pick_rival_cars(s8 *arr, s8 start, s8 total, s32 from_select) {
         mask |= 1ULL << car;
     }
 }
-/* fzgx:end game_pick_rival_cars */
 
-/* fzgx:begin game_preload_car_archives */
 void game_preload_car_archives(void) {
     char path[32];
     s16 i;
@@ -4227,9 +4149,7 @@ void game_preload_car_archives(void) {
     }
     archive_change_dir("..");
 }
-/* fzgx:end game_preload_car_archives */
 
-/* fzgx:begin sound_init */
 /* Inlined in retail game_mode_main (the only copy). Its place: .rodata E28 450.0f sits between the literals of game_control_racer
    and the table of sound_init. */
 static void game_replay_menu_place(void)
@@ -4288,31 +4208,22 @@ void sound_init(void *context) {
     }
     event_set_current_func(game_update_sound);
 }
-/* fzgx:end sound_init */
 
-/* fzgx:begin game_update_sound */
 void game_update_sound(void *context) {
     OSGetTick();
     sound_update_race();
     OSGetTick();
 }
-/* fzgx:end game_update_sound */
 
-/* fzgx:begin game_free_sound */
 void game_free_sound(void *context, int reason) {
     if (reason == 1) {
         game_free_sound_noop();
     }
 }
-/* fzgx:end game_free_sound */
-
-/* fzgx:begin game_free_sound_noop */
 
 void game_free_sound_noop(void) {
 }
-/* fzgx:end game_free_sound_noop */
 
-/* fzgx:begin time_count_dec */
 // Decrement the counter while the associated state is active.
 
 void time_count_dec(void *context) {
@@ -4342,9 +4253,7 @@ void time_count_dec(void *context) {
         }
     }
 }
-/* fzgx:end time_count_dec */
 
-/* fzgx:begin game_init_race_objects */
 u8 game_first_title_demo = 1;
 u8 game_rival_car_count = 0;
 
@@ -4509,9 +4418,7 @@ void game_init_race_objects(void) {
     game_reset_prize_message();
     event_set("disp_fail_record", disp_fail_record, 0, 1);
 }
-/* fzgx:end game_init_race_objects */
 
-/* fzgx:begin game_reset_race */
 /* game_reset_race: block-private types (p0b) */
 
 void game_reset_race(void) {
@@ -4558,9 +4465,7 @@ void game_reset_race(void) {
         }
     }
 }
-/* fzgx:end game_reset_race */
 
-/* fzgx:begin game_setup_race_start */
 /* game_setup_race_start: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
@@ -4696,9 +4601,7 @@ void game_setup_race_start(void)
     enemy_ctrl_set_enabled(1);
     fade_begin(SCREEN_FADE_IN, 0x1E, game_ui_event_manager);
 }
-/* fzgx:end game_setup_race_start */
 
-/* fzgx:begin game_init */
 /* game_init: block-private types (p0b) */
 
 s32 game_submode_timer = 0;
@@ -4900,29 +4803,21 @@ void game_init(void) {
     event_set_manager(game_ui_event_manager);
     event_set("time_count_dec", time_count_dec, &game_time_count_counter, 2);
 }
-/* fzgx:end game_init */
 
-/* fzgx:begin game_set_machine_record */
 // Stores the garage machine of one player.
 
 void game_set_machine_record(u8 index, MachineRecord *record) {
     mem_util_copy(&game_machine_records[index & 0xFF], record, sizeof(MachineRecord));
 }
-/* fzgx:end game_set_machine_record */
 
-/* fzgx:begin game_get_machine_records_ptr */
 MachineRecord *game_get_machine_records_ptr(void) {
     return game_machine_records;
 }
-/* fzgx:end game_get_machine_records_ptr */
 
-/* fzgx:begin game_clear_machine_records */
 void game_clear_machine_records(void) {
     mem_util_set(game_machine_records, 0, sizeof(game_machine_records));
 }
-/* fzgx:end game_clear_machine_records */
 
-/* fzgx:begin game_mode_main */
 /* game_mode_main: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
@@ -5168,9 +5063,7 @@ void game_mode_main(void)
     game_submode_table[game_submode - SMD_GAME_TOP].main();
     game_submode_frames++;
 }
-/* fzgx:end game_mode_main */
 
-/* fzgx:begin game_mode_draw */
 /* game_mode_draw: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
@@ -5234,9 +5127,7 @@ void game_mode_draw(void)
     }
     hud_draw_screen();
 }
-/* fzgx:end game_mode_draw */
 
-/* fzgx:begin game_exit */
 /* Ends the tasks of the computer-driven cars. */
 static inline void game_remove_enemies(void) {
     event_set_manager(game_main_event_manager);
@@ -5357,9 +5248,7 @@ void game_exit(void) {
         }
     }
 }
-/* fzgx:end game_exit */
 
-/* fzgx:begin game_course_intro_init */
 static inline s8 game_one_player(void)
 {
     return game_race_state.player_count == 1;
@@ -5432,9 +5321,7 @@ void game_course_intro_init(void) {
     sels_music_0_on = 0;
     sels_music_1_on = 0;
 }
-/* fzgx:end game_course_intro_init */
 
-/* fzgx:begin game_course_intro_main */
 void game_course_intro_main(void)
 {
     sels_update_mini_stage();
@@ -5453,9 +5340,7 @@ void game_course_intro_main(void)
         }
     }
 }
-/* fzgx:end game_course_intro_main */
 
-/* fzgx:begin game_course_intro_exit */
 void game_course_intro_exit(void)
 {
     u32 saved;
@@ -5479,9 +5364,7 @@ void game_course_intro_exit(void)
         game_came_from_course_intro = 1;
     }
 }
-/* fzgx:end game_course_intro_exit */
 
-/* fzgx:begin game_customize_init */
 /* game_customize_init: block-private types (p0b) */
 
 void game_customize_init(void) {
@@ -5588,9 +5471,7 @@ void game_customize_init(void) {
         game_saved_sound_enabled = 0;
     }
 }
-/* fzgx:end game_customize_init */
 
-/* fzgx:begin game_customize_main */
 /* game_customize_main: block-private types (p0b) */
 /* SelMachineConfig: see SelMachineConfig */
 
@@ -5627,9 +5508,7 @@ void game_customize_main(void) {
         bitmap_preload(IMAGE_GROUP_RAC);
     }
 }
-/* fzgx:end game_customize_main */
 
-/* fzgx:begin game_customize_exit */
 /* game_customize_exit: block-private types (p0b) */
 
 void game_customize_exit(void) {
@@ -5736,9 +5615,7 @@ void game_customize_exit(void) {
         game_race_state.flags |= RACE_FLAG_SOUND;
     }
 }
-/* fzgx:end game_customize_exit */
 
-/* fzgx:begin game_course_view_init */
 void game_course_view_init(void) {
     u32 long_wait;
     SoundStreams *streams;
@@ -5785,9 +5662,7 @@ void game_course_view_init(void) {
         bitmap_load_to_heap(IMAGE_GROUP_VIEW, 1);
     }
 }
-/* fzgx:end game_course_view_init */
 
-/* fzgx:begin game_course_view_main */
 void game_course_view_main(void)
 {
     s32 bgm_ready;
@@ -5863,9 +5738,7 @@ void game_course_view_main(void)
         game_next_submode = SMD_GAME_RACE_START;
     }
 }
-/* fzgx:end game_course_view_main */
 
-/* fzgx:begin game_course_view_exit */
 void game_course_view_exit(void)
 {
     debug_text_clear();
@@ -5880,9 +5753,7 @@ void game_course_view_exit(void)
     event_set_manager(game_draw_event_manager);
     event_set_level_skip_mask(0);
 }
-/* fzgx:end game_course_view_exit */
 
-/* fzgx:begin game_race_start_init */
 /* game_race_start_init: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
@@ -5976,9 +5847,7 @@ void game_race_start_init(void)
     game_story_ghost_start_event = event_set("StoryGhostStartDisp", (TaskCallback)StoryGhostStartDisp, NULL, 0x1A);
     ghost_reset_story_start_timer();
 }
-/* fzgx:end game_race_start_init */
 
-/* fzgx:begin game_race_start_main */
 /* game_race_start_main: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
@@ -6003,9 +5872,7 @@ void game_race_start_main(void)
         }
     }
 }
-/* fzgx:end game_race_start_main */
 
-/* fzgx:begin game_race_start_exit */
 /* Ends the tasks of the stage: its calculation, its light and its drawing. */
 static inline void game_remove_stage_events(void) {
     event_set_manager(game_main_event_manager);
@@ -6084,9 +5951,7 @@ void game_race_start_exit(void) {
         }
     }
 }
-/* fzgx:end game_race_start_exit */
 
-/* fzgx:begin game_race_init */
 void game_race_init(void) {
 
     car_clear_all_start_hold();
@@ -6096,9 +5961,7 @@ void game_race_init(void) {
     game_race_state.paused_ticks = 0;
     game_result_input_delay_frames = 0xff;
 }
-/* fzgx:end game_race_init */
 
-/* fzgx:begin game_race_main */
 /* game_race_main: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
@@ -6224,9 +6087,7 @@ void game_race_main(void)
         break;
     }
 }
-/* fzgx:end game_race_main */
 
-/* fzgx:begin game_race_exit */
 /* Release of the stage data under its heap. Retail has it inlined in game_race_exit, game_race_result_exit and game_fail_result_exit. */
 void game_race_exit(void) {
 
@@ -6239,9 +6100,7 @@ void game_race_exit(void) {
     debug_text_clear();
     game_leave_stage();
 }
-/* fzgx:end game_race_exit */
 
-/* fzgx:begin game_race_result_init */
 /* game_race_result_init: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
@@ -6356,9 +6215,7 @@ void game_race_result_init(void)
     car_set_debug_enabled(0);
     game_result_input_delay_frames = (game_race_state.flags & RACE_FLAG_IS_REPLAY) ? 0 : 0x3C;
 }
-/* fzgx:end game_race_result_init */
 
-/* fzgx:begin game_race_result_main */
 /* game_race_result_main: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
@@ -6460,9 +6317,7 @@ void game_race_result_main(void)
         break;
     }
 }
-/* fzgx:end game_race_result_main */
 
-/* fzgx:begin game_race_result_exit */
 /* game_race_result_exit: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
@@ -6528,9 +6383,7 @@ void game_race_result_exit(void)
         game_race_state.flags |= RACE_FLAG_SOUND;
     }
 }
-/* fzgx:end game_race_result_exit */
 
-/* fzgx:begin game_fail_result_init */
 /* game_fail_result_init: block-private types (p0b) */
 
 void game_fail_result_init(void) {
@@ -6554,9 +6407,7 @@ void game_fail_result_init(void) {
     game_set_menu_port();
     game_submode_timer = 0;
 }
-/* fzgx:end game_fail_result_init */
 
-/* fzgx:begin game_fail_result_main */
 /* game_fail_result_main: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
@@ -6645,9 +6496,7 @@ void game_fail_result_main(void)
         break;
     }
 }
-/* fzgx:end game_fail_result_main */
 
-/* fzgx:begin game_fail_result_exit */
 void game_fail_result_exit(void) {
     s32 i;
 
@@ -6659,9 +6508,7 @@ void game_fail_result_exit(void) {
     debug_text_clear();
     game_leave_stage();
 }
-/* fzgx:end game_fail_result_exit */
 
-/* fzgx:begin game_over_init */
 // Starts the game over screen.
 
 void game_over_init(void) {
@@ -6684,9 +6531,7 @@ void game_over_init(void) {
 
     sound_bgm_play(sound_streams->bgm, TRACK_OVER);
 }
-/* fzgx:end game_over_init */
 
-/* fzgx:begin game_over_main */
 /* game_over_main: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
@@ -6780,9 +6625,7 @@ void game_over_main(void)
         game_request_exit();
     }
 }
-/* fzgx:end game_over_main */
 
-/* fzgx:begin game_over_exit */
 // Lets both event managers run again and frees the game over screen.
 
 void game_over_exit(void) {
@@ -6793,15 +6636,10 @@ void game_over_exit(void) {
     bitmap_free_keep_heap(IMAGE_GROUP_GOV);
     debug_text_clear();
 }
-/* fzgx:end game_over_exit */
-
-/* fzgx:begin game_pilotpoint_init */
 
 void game_pilotpoint_init(void) {
 }
-/* fzgx:end game_pilotpoint_init */
 
-/* fzgx:begin game_pilotpoint_main */
 void game_pilotpoint_main(void) {
     if (game_exit_requested == 0) {
         game_next_mode = MD_PILOTPOINT;
@@ -6809,15 +6647,10 @@ void game_pilotpoint_main(void) {
         game_exit_requested = 1;
     }
 }
-/* fzgx:end game_pilotpoint_main */
-
-/* fzgx:begin game_pilotpoint_exit */
 
 void game_pilotpoint_exit(void) {
 }
-/* fzgx:end game_pilotpoint_exit */
 
-/* fzgx:begin game_ticket_init */
 void game_ticket_init(void) {
     fade_begin(SCREEN_FADE_IN, 0x1e, game_ui_event_manager);
     game_submode_timer = 0;
@@ -6825,9 +6658,7 @@ void game_ticket_init(void) {
     game_race_state.flags |= RACE_FLAG_HIDE_RESULTS;
     sound_fade_flags |= SOUND_FADE_BGM_OUT | SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT;
 }
-/* fzgx:end game_ticket_init */
 
-/* fzgx:begin game_ticket_main */
 /* game_ticket_main: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
@@ -6837,15 +6668,11 @@ void game_ticket_main(void)
         game_request_exit();
     }
 }
-/* fzgx:end game_ticket_main */
 
-/* fzgx:begin game_ticket_exit */
 void game_ticket_exit(void) {
     debug_text_clear();
 }
-/* fzgx:end game_ticket_exit */
 
-/* fzgx:begin game_set_rival_cars */
 void game_set_rival_cars(u8 count, u8 *cars, u8 *colors, u32 *load_flags) {
     u8 slot = game_player_car_count;
     s32 i;
@@ -6866,9 +6693,7 @@ void game_set_rival_cars(u8 count, u8 *cars, u8 *colors, u32 *load_flags) {
     }
     game_rival_car_count = count;
 }
-/* fzgx:end game_set_rival_cars */
 
-/* fzgx:begin game_set_player_cars */
 /* game_set_player_cars: block-private types (p0b) */
 
 void game_set_player_cars(u8 count, u8 *cars, u8 *colors, u32 *load_flags) {
@@ -6898,9 +6723,7 @@ void game_set_player_cars(u8 count, u8 *cars, u8 *colors, u32 *load_flags) {
     game_player_car_count = n;
     game_race_state.player_count = n;
 }
-/* fzgx:end game_set_player_cars */
 
-/* fzgx:begin game_set_player_entrants */
 /* game_set_player_entrants: block-private types (p0b) */
 
 void game_set_player_entrants(u8 count, MachineEntrant *src) {
@@ -6927,9 +6750,7 @@ void game_set_player_entrants(u8 count, MachineEntrant *src) {
     game_player_car_count = n;
     game_race_state.player_count = n;
 }
-/* fzgx:end game_set_player_entrants */
 
-/* fzgx:begin game_init_race_state */
 /* game_init_race_state: block-private types (p0b) */
 
 void game_init_race_state(RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course_or_cup, u8 next_game_mode, u8 racers, u32 flags) {
@@ -6971,15 +6792,11 @@ void game_init_race_state(RaceState *setup, u8 lap_count, u8 time_limit_laps, u8
     setup->pilot_point_player = 0xFF;
     setup->pilot_point_use_first_player = 0xFF;
 }
-/* fzgx:end game_init_race_state */
 
-/* fzgx:begin game_set_demo_player_car_count */
 void game_set_demo_player_car_count(u8 value) {
     game_demo_player_car_count = value;
 }
-/* fzgx:end game_set_demo_player_car_count */
 
-/* fzgx:begin game_get_race_state */
 static inline s16 current_mode(void) {
     return mode_current;
 }
@@ -6998,9 +6815,7 @@ void game_get_race_state(RaceState *out) {
         mem_util_set(out, 0, sizeof(RaceState));
     }
 }
-/* fzgx:end game_get_race_state */
 
-/* fzgx:begin game_set_race_mode */
 // Stores the value unless initialization has already occurred.
 
 void game_set_race_mode(u8 value) {
@@ -7008,9 +6823,7 @@ void game_set_race_mode(u8 value) {
         game_race_mode = value;
     }
 }
-/* fzgx:end game_set_race_mode */
 
-/* fzgx:begin game_is_paused */
 // Reports whether the relevant state is active and enabled.
 
 s32 game_is_paused(void) {
@@ -7023,9 +6836,7 @@ s32 game_is_paused(void) {
     }
     return result;
 }
-/* fzgx:end game_is_paused */
 
-/* fzgx:begin game_request_start */
 void game_request_start(void (*setup)(RaceState *), u8 hosted) {
     game_setup_callback = setup;
     game_is_hosted = hosted;
@@ -7033,15 +6844,11 @@ void game_request_start(void (*setup)(RaceState *), u8 hosted) {
     game_ended = 0;
     game_exit_callback = 0;
 }
-/* fzgx:end game_request_start */
 
-/* fzgx:begin game_set_exit_callback */
 void game_set_exit_callback(void (*callback)(RaceState *gs)) {
     game_exit_callback = callback;
 }
-/* fzgx:end game_set_exit_callback */
 
-/* fzgx:begin game_run_frame */
 // Runs one frame of the game; returns 1 after it has ended.
 
 int game_run_frame(void) {
@@ -7066,24 +6873,18 @@ int game_run_frame(void) {
     }
     return 0;
 }
-/* fzgx:end game_run_frame */
 
-/* fzgx:begin game_get_submode */
 s16 game_get_submode(void) {
     return game_submode;
 }
-/* fzgx:end game_get_submode */
 
-/* fzgx:begin game_get_goal_record */
 CarProgress *game_get_goal_record(u8 index, f32 *max_speed, u8 *destroy_count) {
     u8 idx = index;
     *max_speed = game_goal_record_max_speeds[idx];
     *destroy_count = game_goal_record_destroy_counts[idx];
     return &game_goal_record_laps[idx];
 }
-/* fzgx:end game_get_goal_record */
 
-/* fzgx:begin game_get_lap_count */
 // Returns the current global status byte when the subsystem is enabled.
 
 u8 game_get_lap_count(void) {
@@ -7092,18 +6893,14 @@ u8 game_get_lap_count(void) {
     }
     return 0;
 }
-/* fzgx:end game_get_lap_count */
 
-/* fzgx:begin game_get_race_mode */
 u32 game_get_race_mode(void) {
     if (game_initialized != 0) {
         return game_race_state.mode;
     }
     return 0xff;
 }
-/* fzgx:end game_get_race_mode */
 
-/* fzgx:begin game_is_paused2 */
 // Returns whether the running game is paused.
 
 s32 game_is_paused2(void) {
@@ -7116,18 +6913,14 @@ s32 game_is_paused2(void) {
     }
     return result;
 }
-/* fzgx:end game_is_paused2 */
 
-/* fzgx:begin game_is_pause_flag_set */
 s32 game_is_pause_flag_set(void) {
     if (game_initialized == 0) {
         return 0;
     }
     return (game_race_state.flags & RACE_FLAG_PAUSED) ? 1 : 0;
 }
-/* fzgx:end game_is_pause_flag_set */
 
-/* fzgx:begin game_get_machine_stock */
 // Return the stored status byte when the game state is initialized.
 
 s32 game_get_machine_stock(void) {
@@ -7136,32 +6929,24 @@ s32 game_get_machine_stock(void) {
     }
     return -1;
 }
-/* fzgx:end game_get_machine_stock */
 
-/* fzgx:begin game_get_course_id */
 u8 game_get_course_id(void) {
     if (game_race_state.cup != 0xff) {
         return sels_get_cup_course(game_race_state.cup, game_race_state.race_index);
     }
     return game_race_state.course_id;
 }
-/* fzgx:end game_get_course_id */
 
-/* fzgx:begin game_get_racer_car */
 // Reads the byte selected by the low eight bits of the index.
 
 u8 game_get_racer_car(u8 index) {
     return game_racer_cars[index & 0xff];
 }
-/* fzgx:end game_get_racer_car */
 
-/* fzgx:begin game_get_racer_color */
 u8 game_get_racer_color(u8 index) {
     return game_racer_colors[index & 0xff];
 }
-/* fzgx:end game_get_racer_color */
 
-/* fzgx:begin game_get_racer_balance */
 // Return the stored entry byte, or the indexed fallback when no entry exists.
 
 u8 game_get_racer_balance(u8 index) {
@@ -7174,9 +6959,7 @@ u8 game_get_racer_balance(u8 index) {
 
     return game_racer_balances[masked];
 }
-/* fzgx:end game_get_racer_balance */
 
-/* fzgx:begin game_calc_standings */
 void game_calc_standings(void)
 {
     s32 lim = !game_race_state.mode ? (s32)game_race_state.player_count : game_race_state.racer_count;
@@ -7234,9 +7017,7 @@ void game_calc_standings(void)
         }
     }
 }
-/* fzgx:end game_calc_standings */
 
-/* fzgx:begin game_get_player_at_rank */
 // Returns the player at this rank, -1 when a rival holds it.
 
 s32 game_get_player_at_rank(u8 index) {
@@ -7250,9 +7031,7 @@ s32 game_get_player_at_rank(u8 index) {
 
     return -1;
 }
-/* fzgx:end game_get_player_at_rank */
 
-/* fzgx:begin game_set_time_limits */
 /* game_set_time_limits: block-private types (p0b) */
 
 void game_set_time_limits(s32 start_seconds, s32 lap_seconds, s32 gate1_seconds, s32 gate2_seconds, s32 gate3_seconds, u8 decrease_seconds)
@@ -7265,9 +7044,7 @@ void game_set_time_limits(s32 start_seconds, s32 lap_seconds, s32 gate1_seconds,
     game_race_state.time_limit_table[4] = gate3_seconds * 60;
     game_time_limit_set = 1;
 }
-/* fzgx:end game_set_time_limits */
 
-/* fzgx:begin game_preload_racer_car_archives */
 void game_preload_racer_car_archives(void) {
     s16 i;
     s32 mode;
@@ -7296,9 +7073,7 @@ void game_preload_racer_car_archives(void) {
 
     archive_change_dir("..");
 }
-/* fzgx:end game_preload_racer_car_archives */
 
-/* fzgx:begin game_preload_customize_files */
 static inline s32 game_car_lod_base(void)
 {
     s32 lod = 4;
@@ -7343,9 +7118,7 @@ void game_preload_customize_files(void)
         }
     }
 }
-/* fzgx:end game_preload_customize_files */
 
-/* fzgx:begin game_wait_for_loads */
 void game_wait_for_loads(void) {
     while (load_is_busy() || som_is_thread_running()) {
         load_update();
@@ -7353,21 +7126,15 @@ void game_wait_for_loads(void) {
         VIWaitForRetrace();
     }
 }
-/* fzgx:end game_wait_for_loads */
 
-/* fzgx:begin game_save_aram_cursor */
 void game_save_aram_cursor(u32* self) {
     self[0] = load_get_aram_cursor();
 }
-/* fzgx:end game_save_aram_cursor */
 
-/* fzgx:begin game_get_submode_timer */
 u32 game_get_submode_timer(void) {
     return game_submode_timer;
 }
-/* fzgx:end game_get_submode_timer */
 
-/* fzgx:begin game_get_surviving_racer_count */
 // Selects the mode-specific byte from the shared game state.
 
 u32 game_get_surviving_racer_count(void) {
@@ -7376,50 +7143,38 @@ u32 game_get_surviving_racer_count(void) {
     }
     return game_race_state.surviving_racer_count;
 }
-/* fzgx:end game_get_surviving_racer_count */
 
-/* fzgx:begin game_set_target_time */
 // Stores the value in the shared game state.
 
 void game_set_target_time(u32 value) {
     game_race_state.target_time = value;
 }
-/* fzgx:end game_set_target_time */
 
-/* fzgx:begin game_set_booster_point_params */
 // Stores a value and its scaled companion in the shared game state.
 
 void game_set_booster_point_params(u8 value, u32 input) {
     game_race_state.booster_point_min = value;
     game_race_state.booster_point_step = (input / 5) >> 1;
 }
-/* fzgx:end game_set_booster_point_params */
 
-/* fzgx:begin game_set_pilot_point_rate_level */
 // Stores the byte value in the shared game state.
 
 void game_set_pilot_point_rate_level(u8 value) {
     game_race_state.pilot_point_rate_level = value;
 }
-/* fzgx:end game_set_pilot_point_rate_level */
 
-/* fzgx:begin game_set_max_speed_point_min */
 // Store the current 16-bit value in the shared game state.
 
 void game_set_max_speed_point_min(u16 value) {
     game_race_state.max_speed_point_min = value;
 }
-/* fzgx:end game_set_max_speed_point_min */
 
-/* fzgx:begin game_get_player_count */
 // Return the current game-state byte.
 
 u32 game_get_player_count(void) {
     return game_race_state.player_count;
 }
-/* fzgx:end game_get_player_count */
 
-/* fzgx:begin game_is_sound_enabled */
 // Returns whether race sounds are on.
 
 s32 game_is_sound_enabled(void) {
@@ -7429,9 +7184,7 @@ s32 game_is_sound_enabled(void) {
     }
     return 0;
 }
-/* fzgx:end game_is_sound_enabled */
 
-/* fzgx:begin game_request_immediate_exit */
 // Leaves the game at once for the next mode.
 
 void game_request_immediate_exit(void) {
@@ -7439,25 +7192,17 @@ void game_request_immediate_exit(void) {
     game_exit_requested = 1;
     game_immediate_exit_requested = 1;
 }
-/* fzgx:end game_request_immediate_exit */
 
-/* fzgx:begin game_get_race_heap */
 u32 game_get_race_heap(void) {
     return game_race_heap;
 }
-/* fzgx:end game_get_race_heap */
 
-/* fzgx:begin game_reset_arrow_timers */
 void game_reset_arrow_timers(void) {
     game_arrow_timers[0] = 0;
     game_arrow_timers[1] = 0;
     game_arrow_timers[2] = 0;
     game_arrow_timers[3] = 0;
 }
-/* fzgx:end game_reset_arrow_timers */
-
-/* fzgx:begin yajirushi_disp */
-#include "mathutil_mtxA_z_axis_scaled.h"
 
 void yajirushi_disp(void *context) {
     s16 car_index;
@@ -7527,9 +7272,6 @@ void yajirushi_disp(void *context) {
     }
 }
 
-/* fzgx:end yajirushi_disp */
-
-/* fzgx:begin game_set_pause_flag */
 void game_set_pause_flag(u32 paused) {
     u32 flags;
     flags = game_race_state.flags & ~RACE_FLAG_PAUSED;
@@ -7538,39 +7280,27 @@ void game_set_pause_flag(u32 paused) {
     }
     game_race_state.flags = flags;
 }
-/* fzgx:end game_set_pause_flag */
 
-/* fzgx:begin game_get_countdown_timer */
 s32 game_get_countdown_timer(void) {
     return game_countdown_timer;
 }
-/* fzgx:end game_get_countdown_timer */
 
-/* fzgx:begin game_is_replay_enabled */
 s32 game_is_replay_enabled(void) {
     return game_race_state.flags & RACE_FLAG_RECORDED;
 }
-/* fzgx:end game_is_replay_enabled */
 
-/* fzgx:begin game_is_initialized */
 int game_is_initialized(void) {
     return game_initialized;
 }
-/* fzgx:end game_is_initialized */
 
-/* fzgx:begin game_is_rolling_start */
 s32 game_is_rolling_start(void) {
     return game_race_state.flags & RACE_FLAG_ROLLING_START;
 }
-/* fzgx:end game_is_rolling_start */
 
-/* fzgx:begin game_are_effects_disabled */
 u32 game_are_effects_disabled(void) {
     return game_race_state.flags & RACE_FLAG_NO_EFFECTS;
 }
-/* fzgx:end game_are_effects_disabled */
 
-/* fzgx:begin game_set_car_effects_enabled */
 // Toggles the 0x02000000 status flag according to the requested state.
 
 void game_set_car_effects_enabled(s32 enabled) {
@@ -7578,25 +7308,19 @@ void game_set_car_effects_enabled(s32 enabled) {
         ? game_race_state.flags & ~RACE_FLAG_NO_CAR_EFFECTS
         : game_race_state.flags | RACE_FLAG_NO_CAR_EFFECTS;
 }
-/* fzgx:end game_set_car_effects_enabled */
 
-/* fzgx:begin game_are_car_effects_disabled */
 // Returns whether the car effects are switched off.
 
 u32 game_are_car_effects_disabled(void) {
     return game_race_state.flags & RACE_FLAG_NO_CAR_EFFECTS;
 }
-/* fzgx:end game_are_car_effects_disabled */
 
-/* fzgx:begin game_get_class */
 // Returns the chosen class, 0-3.
 
 u8 game_get_class(void) {
     return race_select.class_id;
 }
-/* fzgx:end game_get_class */
 
-/* fzgx:begin game_set_start_flags */
 void game_set_start_flags(s32 value) {
     if (value != 0) {
         game_start_flags |= value;
@@ -7604,9 +7328,7 @@ void game_set_start_flags(s32 value) {
         game_start_flags = 0;
     }
 }
-/* fzgx:end game_set_start_flags */
 
-/* fzgx:begin game_clear_start_flags */
 void game_clear_start_flags(u32 mask) {
     if (mask == 0) {
         game_start_flags_keep_mask = 0xffffffff;
@@ -7614,9 +7336,7 @@ void game_clear_start_flags(u32 mask) {
         game_start_flags_keep_mask &= ~mask;
     }
 }
-/* fzgx:end game_clear_start_flags */
 
-/* fzgx:begin game_reset_standings */
 void game_reset_standings(void) {
     u32 i;
     game_race_state.vs_points[0] = 0;
@@ -7634,9 +7354,7 @@ void game_reset_standings(void) {
     }
     mmu_set_write_protect(0x80000000, 8192, 1);
 }
-/* fzgx:end game_reset_standings */
 
-/* fzgx:begin game_start_prize_message */
 void game_start_prize_message(TaskManager *calc_manager, TaskManager *disp_manager) {
     TaskManager *value;
 
@@ -7662,15 +7380,11 @@ void game_start_prize_message(TaskManager *calc_manager, TaskManager *disp_manag
     game_prize_message.active = 1;
     game_format_prize_message(&game_prize_message);
 }
-/* fzgx:end game_start_prize_message */
 
-/* fzgx:begin game_start_prize_message_in_game */
 void game_start_prize_message_in_game(void) {
     game_start_prize_message(game_main_event_manager, game_draw_event_manager);
 }
-/* fzgx:end game_start_prize_message_in_game */
 
-/* fzgx:begin game_is_diamond_cup_earned */
 int game_is_diamond_cup_earned(void) {
     int i;
     int won_class1;
@@ -7690,9 +7404,7 @@ int game_is_diamond_cup_earned(void) {
     }
     return 1;
 }
-/* fzgx:end game_is_diamond_cup_earned */
 
-/* fzgx:begin game_is_master_class_earned */
 int game_is_master_class_earned(void) {
     int result;
 
@@ -7708,9 +7420,7 @@ int game_is_master_class_earned(void) {
     result = game_progress_is_cup_won(CLASS_EXPERT, 2);
     return result != 0;
 }
-/* fzgx:end game_is_master_class_earned */
 
-/* fzgx:begin game_get_venue_bitmap_id */
 s32 game_get_venue_bitmap_id(u32 index) {
     static const s16 table[14] = {
         0xB5, 0xB6, 0xAD, 0xB3, 0xB8, 0xB2, 0xB1, 0xAE, 0xB4, 0xB9, 0xB0, 0xAF, 0xB7, -1,
@@ -7718,9 +7428,7 @@ s32 game_get_venue_bitmap_id(u32 index) {
 
     return table[background_venue_ids[background_index_by_course[index]] - 1];
 }
-/* fzgx:end game_get_venue_bitmap_id */
 
-/* fzgx:begin game_is_a_pressed */
 int game_is_a_pressed(void) {
     s32 i;
 
@@ -7735,9 +7443,7 @@ int game_is_a_pressed(void) {
     }
     return 0;
 }
-/* fzgx:end game_is_a_pressed */
 
-/* fzgx:begin game_is_start_pressed */
 int game_is_start_pressed(void) {
     s32 i;
 
@@ -7752,9 +7458,7 @@ int game_is_start_pressed(void) {
     }
     return 0;
 }
-/* fzgx:end game_is_start_pressed */
 
-/* fzgx:begin game_draw_menu_widget_confirm */
 /* The colour step of the menu widget. Retail has it inlined in game_update_menu_widget. Its ten colour constants (.rodata
  * ED0..EF4) come before the constants of game_draw_menu_widget_confirm, so its place is here. */
 static inline void game_step_menu_widget_colors(GameMenuWidget *self) {
@@ -7866,9 +7570,7 @@ void game_draw_menu_widget_confirm(GameMenuWidget *obj) {
         font_print(bg_win_translate_string(labels[i]));
     }
 }
-/* fzgx:end game_draw_menu_widget_confirm */
 
-/* fzgx:begin game_init_menu_widget */
 void game_init_menu_widget(GameMenuWidget *obj) {
     mem_util_set(obj, 0, 0x30);
     obj->z = 0.0006f;
@@ -7883,9 +7585,7 @@ void game_init_menu_widget(GameMenuWidget *obj) {
     obj->height = 200.0f;
     obj->flags |= MENU_WIDGET_OPEN;
 }
-/* fzgx:end game_init_menu_widget */
 
-/* fzgx:begin game_update_menu_widget */
 void game_update_menu_widget(GameMenuWidget *obj) {
     switch (obj->state) {
     case 2:
@@ -7909,9 +7609,6 @@ void game_update_menu_widget(GameMenuWidget *obj) {
         obj->flags &= ~(MENU_WIDGET_OPEN | MENU_WIDGET_CANCELLED);
     }
 }
-/* fzgx:end game_update_menu_widget */
-
-/* fzgx:begin GameMenuWidgetDisp */
 
 void GameMenuWidgetDisp(GameMenuWidget *obj) {
     f32 scale;
@@ -7975,15 +7672,11 @@ void GameMenuWidgetDisp(GameMenuWidget *obj) {
     font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     font_disable_shadow();
 }
-/* fzgx:end GameMenuWidgetDisp */
 
-/* fzgx:begin game_get_mission_display_state_ptr */
 u8 *game_get_mission_display_state_ptr(void) {
     return game_mission_display_state;
 }
-/* fzgx:end game_get_mission_display_state_ptr */
 
-/* fzgx:begin game_get_rival_car_index */
 s32 game_get_rival_car_index(void) {
     s32 i;
     s32 n;
@@ -8013,21 +7706,15 @@ s32 game_get_rival_car_index(void) {
     }
     return -1;
 }
-/* fzgx:end game_get_rival_car_index */
 
-/* fzgx:begin game_is_menu_open */
 s32 game_is_menu_open(void) {
     return game_menu_cursor != -1;
 }
-/* fzgx:end game_is_menu_open */
 
-/* fzgx:begin game_reset_capture_count */
 void game_reset_capture_count(void) {
     game_capture_count = 0;
 }
-/* fzgx:end game_reset_capture_count */
 
-/* fzgx:begin game_capture */
 void game_capture(void *context) {
     u8 ok = 1;
     u32 n;
@@ -8066,9 +7753,7 @@ void game_capture(void *context) {
         event_set_current_func(game_store_capture);
     }
 }
-/* fzgx:end game_capture */
 
-/* fzgx:begin game_store_capture */
 void game_store_capture(void *context) {
     u32 result;
     void *buffer;
@@ -8093,9 +7778,7 @@ void game_store_capture(void *context) {
 
     event_finish_current();
 }
-/* fzgx:end game_store_capture */
 
-/* fzgx:begin game_start_capture */
 // Plans a picture capture at a random time in the race.
 
 void game_start_capture(u32 frames) {
@@ -8126,30 +7809,21 @@ void game_start_capture(u32 frames) {
 
     event_set("game_capture", game_capture, 0, 1);
 }
-/* fzgx:end game_start_capture */
 
-/* fzgx:begin game_get_capture_count */
 u8 game_get_capture_count(void) {
     return game_capture_count;
 }
-/* fzgx:end game_get_capture_count */
 
-/* fzgx:begin game_get_capture_aram_addr */
 u32 game_get_capture_aram_addr(void) {
     return ((game_capture_count * OSRoundUp32B(GXGetTexBufferSize(320, 224, GX_TF_I8, 0, 0))) + 0xF20000) + 16384;
 }
-/* fzgx:end game_get_capture_aram_addr */
 
-/* fzgx:begin game_get_submode_frames */
 u32 game_get_submode_frames(void) {
     return game_submode_frames;
 }
-/* fzgx:end game_get_submode_frames */
 
-/* fzgx:begin game_is_restart_pending */
 #if VERSION != VERSION_JPN
 int game_is_restart_pending(void) {
     return game_restart_pending;
 }
 #endif
-/* fzgx:end game_is_restart_pending */

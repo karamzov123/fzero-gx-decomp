@@ -19,8 +19,6 @@ typedef struct MwsPictureUserWork {
     u8 element_buffer[0x7C0];
 } MwsPictureUserWork;
 
-
-
 static const SfdTransportSetup mwsfd_mps_trsetup = {{
     &SFD_tr_in_mem, &SFD_tr_sd_mps, &SFD_tr_vd_mpv, &SFD_tr_ad_adxt,
     0, 0, &SFD_tr_vo_manu, &SFD_tr_ao_auto_p, &SFD_tr_uo

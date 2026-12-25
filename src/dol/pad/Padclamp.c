@@ -1,7 +1,6 @@
 #include <types.h>
 #include <dolphin/pad.h>
 
-
 void ClampStick(s8 *px, s8 *py, s8 max, s8 xy, s8 min) {
     int x = *px;
     int y = *py;

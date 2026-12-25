@@ -18,8 +18,6 @@
 volatile u32 som_sync_buffer_size = 0x10000;  /* fzgx-allow: S2 retail keeps the load order */
 volatile u32 som_async_buffer_size = 0x8000;  /* fzgx-allow: S2 retail keeps the load order */
 
-
-
 typedef void (*SomCallback)(u32);
 
 /* The decoder's argument block and thread (OSThread and a 0x2000-byte stack). The stream state is separate objects,
@@ -170,7 +168,6 @@ SomResult som_decode_lzss_mem(SomLzssArgs *args) {
     return SOM_RESULT(size);
 }
 
-
 // Loads an LZSS-compressed file (Okumura layout: N = 4096 ring window, F = 18,
 // start position N - F): an 8-byte header (compressed size, decompressed size)
 // followed by flag-byte coded literals and 12/4-bit back references.
@@ -290,7 +287,6 @@ s32 som_is_thread_running(void) {
 
 enum { SOM_READ_FAILED = -1, SOM_READ_PENDING = 0, SOM_READ_READY = 1 };
 
-
 static inline void som_wait_for_read(void) {
     while (som_read_done == SOM_READ_PENDING) {
         disc_error_check();
@@ -329,7 +325,6 @@ SomResult som_decode_lzss_stream(SomSource *source, const LoadHandle *handle) {
     int k;
     long i;
     u8 c;
-
 
     dst = source->dst;
     callback = source->callback;
@@ -452,9 +447,6 @@ SomResult som_decode_lzss_stream(SomSource *source, const LoadHandle *handle) {
     }
     return SOM_RESULT(size);
 }
-
-
-
 
 u8 som_read_byte_sync(LoadHandle *file, u8 *buffer) {
     s32 size;

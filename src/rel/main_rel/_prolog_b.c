@@ -450,10 +450,6 @@ u32 pad_calc_pressure(u16 *state, s8 *values, u32 flags) {
     return result;
 }
 
-#ifndef GAME_MAIN_REL__PROLOG_TYPES_H
-
-#endif  // GAME_MAIN_REL__PROLOG_TYPES_H
-
 const u8 pad_signed_axis_button_bits[8] = { 0x1F, 0x1E, 0x1D, 0x1C, 0x16, 0x17, 0x14, 0x15 };
 
 s8 pad_calc_signed_axis(u16 *state, PadAxes *axes, u32 binding, s8 previous) {

@@ -28,7 +28,6 @@
 #include "game/language.h"
 #include "game/car_id.h"
 
-
 #include "game/name_tables.h"
 
 extern s32 sels_stock_car_ratings[41][3];
@@ -882,7 +881,6 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     font_set_scale(ratio, 1.0f);
     font_printf("%s\n", buffer);
 }
-
 
 void ProfileMenuDisp(void *context) {
     struct ProfileState *state;

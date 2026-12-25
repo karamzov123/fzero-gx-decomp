@@ -73,37 +73,13 @@ enum {
     STORY_SELECT_BACK = 4,
 };
 
-
 #define STORY_LANGUAGE VERSION_SELECT(main_language, main_language, 0)
 
-
 /* the story progress in main_rel (story_progress) */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #include "game/main_rel/car_progress.h"
 
 #include "game/race_result.h"
-
-
-
-
-
-
 
 #include "game/story_progress.h"
 #include "game/system_cursor.h"
@@ -116,11 +92,6 @@ extern u32 hud_flags[4];
 
 #include "game/mode.h"
 #include "minmax.h"
-
-
-
-
-
 
 void story_mode_main(void);
 void story_mode_draw(void);
@@ -4372,7 +4343,6 @@ u32 story_mode_race_flags;
 /* Unknown retail object: .bss 0x2A4, 0x16BC bytes. No code or data in any REL refers to it. */
 u32 story_mode_unused_5820_bytes[0x5AF];
 
-/* fzgx:begin _prolog */
 void _prolog(void) {
     story_mode_progress = &story_progress;
     story_mode_chapter = &story_mode_chapters[story_mode_progress->chapter];
@@ -4411,15 +4381,11 @@ void _prolog(void) {
     rel_loader_mode_draw = story_mode_draw;
     rel_loader_submode_init = story_mode_submode_init;
 }
-/* fzgx:end _prolog */
 
-/* fzgx:begin story_mode_main */
 void story_mode_main(void) {
     story_mode_frame_count++;
 }
-/* fzgx:end story_mode_main */
 
-/* fzgx:begin story_mode_draw */
 void story_mode_draw(void) {
     if (story_mode_is_paused == 0 && memcard_get_busy_slots() == 0) {
         event_set_manager(story_mode_main_event_manager);
@@ -4444,9 +4410,7 @@ void story_mode_draw(void) {
         hud_draw_screen();
     }
 }
-/* fzgx:end story_mode_draw */
 
-/* fzgx:begin _epilog */
 void _epilog(void) {
     timer_clear_unread_flag();
     debug_text_clear();
@@ -4457,9 +4421,7 @@ void _epilog(void) {
     event_exit();
     sprite_exit_objects();
 }
-/* fzgx:end _epilog */
 
-/* fzgx:begin story_mode_submode_init */
 NamedSubmodeEntry story_mode_submode_table[19] = {
     {"SMD_STORY_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
     {"SMD_STORY_START", story_mode_start_init, story_mode_start_main, story_mode_start_exit},
@@ -4491,9 +4453,7 @@ void story_mode_submode_init(void) {
     rel_loader_submode_exit = entry->exit;
     entry->init();
 }
-/* fzgx:end story_mode_submode_init */
 
-/* fzgx:begin story_mode_start_init */
 void story_mode_start_init(void) {
     story_mode_wait_for_loads();
     fade_clear_active();
@@ -4516,20 +4476,14 @@ void story_mode_start_init(void) {
         story_progress.save_state = STORY_SAVE_WANTED;
     }
 }
-/* fzgx:end story_mode_start_init */
 
-/* fzgx:begin story_mode_start_main */
 void story_mode_start_main(void) {
     mode_next_submode = SMD_STORY_SEL_SCN;
 }
-/* fzgx:end story_mode_start_main */
 
-/* fzgx:begin story_mode_start_exit */
 void story_mode_start_exit(void) {
 }
-/* fzgx:end story_mode_start_exit */
 
-/* fzgx:begin story_mode_sel_scn_init */
 void story_mode_sel_scn_init(void) {
     char buf[56];
     u8 i;
@@ -4588,9 +4542,7 @@ void story_mode_sel_scn_init(void) {
     fade_begin(SCREEN_FADE_IN, 0x1E, story_mode_draw_event_manager);
     sound_bgm_play(sound_streams->bgm, TRACK_SELECTOR_YOBI);
 }
-/* fzgx:end story_mode_sel_scn_init */
 
-/* fzgx:begin story_mode_sel_scn_main */
 void story_mode_sel_scn_main(void) {
     s32 delta = 0;
 
@@ -4735,9 +4687,7 @@ void story_mode_sel_scn_main(void) {
         }
     }
 }
-/* fzgx:end story_mode_sel_scn_main */
 
-/* fzgx:begin story_mode_sel_scn_exit */
 void story_mode_sel_scn_exit(void) {
     char buf[40];
     s32 n;
@@ -4760,15 +4710,11 @@ void story_mode_sel_scn_exit(void) {
     bitmap_preload(story_mode_mini_stage_bitmaps[index]);
     sound_scene_end();
 }
-/* fzgx:end story_mode_sel_scn_exit */
 
-/* fzgx:begin story_mode_opening_init */
 void story_mode_opening_init(void) {
     fade_begin(SCREEN_FADE_IN, 30, story_mode_draw_event_manager);
 }
-/* fzgx:end story_mode_opening_init */
 
-/* fzgx:begin story_mode_opening_main */
 static inline void movie_params_init(void) {
     movie_display.language = main_language;
     movie_display.skip_mask = MOVIE_SKIP_A | MOVIE_SKIP_B | MOVIE_SKIP_START;
@@ -4802,14 +4748,10 @@ void story_mode_opening_main(void) {
         mode_next_submode = SMD_STORY_NEXT;
     }
 }
-/* fzgx:end story_mode_opening_main */
 
-/* fzgx:begin story_mode_opening_exit */
 void story_mode_opening_exit(void) {
 }
-/* fzgx:end story_mode_opening_exit */
 
-/* fzgx:begin story_mode_mission_init */
 void story_mode_mission_init(void) {
     CarLoadEntry load_entry;
     s32 n;
@@ -4846,9 +4788,7 @@ void story_mode_mission_init(void) {
     sels_music_0_on = 0;
     sels_music_1_on = 0;
 }
-/* fzgx:end story_mode_mission_init */
 
-/* fzgx:begin story_mode_mission_main */
 void story_mode_mission_main(void) {
     story_mode_disp_mission();
     if (story_mode_window_open_speed != 0) {
@@ -4897,9 +4837,7 @@ void story_mode_mission_main(void) {
         }
     }
 }
-/* fzgx:end story_mode_mission_main */
 
-/* fzgx:begin story_mode_mission_exit */
 void story_mode_mission_exit(void) {
     s32 n;
     u32 index;
@@ -4914,30 +4852,22 @@ void story_mode_mission_exit(void) {
     bitmap_free(IMAGE_GROUP_SEL);
     bitmap_free(IMAGE_GROUP_STO);
 }
-/* fzgx:end story_mode_mission_exit */
 
-/* fzgx:begin story_mode_car_setting_init */
 void story_mode_car_setting_init(void) {
     story_mode_wait_for_loads();
     sels_set_machine_records(0);
     story_mode_wait_timer = 0;
 }
-/* fzgx:end story_mode_car_setting_init */
 
-/* fzgx:begin story_mode_car_setting_main */
 void story_mode_car_setting_main(void) {
     race_select.flags = SELECT_FOR_STORY;
     story_mode_progress->return_submode = SMD_STORY_RACE_START;
     mode_next = MD_SEL;
 }
-/* fzgx:end story_mode_car_setting_main */
 
-/* fzgx:begin story_mode_car_setting_exit */
 void story_mode_car_setting_exit(void) {
 }
-/* fzgx:end story_mode_car_setting_exit */
 
-/* fzgx:begin story_mode_race_start_init */
 void story_mode_race_start_init(void) {
     bitmap_load(IMAGE_GROUP_STO);
     if (story_mode_chapter->id == 9) {
@@ -4966,24 +4896,16 @@ void story_mode_race_start_init(void) {
     Scenario_Main(&story_mode_scenario_context);
     mode_next_submode = SMD_STORY_RACE;
 }
-/* fzgx:end story_mode_race_start_init */
 
-/* fzgx:begin story_mode_race_start_main */
 void story_mode_race_start_main(void) {
 }
-/* fzgx:end story_mode_race_start_main */
 
-/* fzgx:begin story_mode_race_start_exit */
 void story_mode_race_start_exit(void) {
 }
-/* fzgx:end story_mode_race_start_exit */
 
-/* fzgx:begin story_mode_race_init */
 void story_mode_race_init(void) {
 }
-/* fzgx:end story_mode_race_init */
 
-/* fzgx:begin story_mode_race_main */
 void story_mode_race_main(void) {
     if (game_run_frame() != 0) {
         switch (game_get_submode()) {
@@ -4999,14 +4921,10 @@ void story_mode_race_main(void) {
         }
     }
 }
-/* fzgx:end story_mode_race_main */
 
-/* fzgx:begin story_mode_race_exit */
 void story_mode_race_exit(void) {
 }
-/* fzgx:end story_mode_race_exit */
 
-/* fzgx:begin story_mode_race_result_init */
 void story_mode_race_result_init(void) {
     f32 value;
     u8 flag;
@@ -5027,20 +4945,14 @@ void story_mode_race_result_init(void) {
 #undef REC
     story_progress.save_state = STORY_SAVE_WANTED;
 }
-/* fzgx:end story_mode_race_result_init */
 
-/* fzgx:begin story_mode_race_result_main */
 void story_mode_race_result_main(void) {
     mode_next_submode = SMD_STORY_NEXT;
 }
-/* fzgx:end story_mode_race_result_main */
 
-/* fzgx:begin story_mode_race_result_exit */
 void story_mode_race_result_exit(void) {
 }
-/* fzgx:end story_mode_race_result_exit */
 
-/* fzgx:begin story_mode_next_init */
 void story_mode_next_init(void) {
     s16 ticket_prizes[9][3] = {
 #if VERSION == VERSION_JPN
@@ -5135,9 +5047,7 @@ void story_mode_next_init(void) {
     game_start_prize_message(story_mode_main_event_manager, story_mode_draw_event_manager);
     story_progress.save_state = STORY_SAVE_WANTED;
 }
-/* fzgx:end story_mode_next_init */
 
-/* fzgx:begin story_mode_next_main */
 void story_mode_next_main(void) {
     s32 bit = (pad_buttons[0].pressed.buttons >> PAD_A) & 1;
 
@@ -5148,15 +5058,11 @@ void story_mode_next_main(void) {
         mode_next_submode = SMD_STORY_MOVIE;
     }
 }
-/* fzgx:end story_mode_next_main */
 
-/* fzgx:begin story_mode_next_exit */
 void story_mode_next_exit(void) {
     bitmap_free(IMAGE_GROUP_STO);
 }
-/* fzgx:end story_mode_next_exit */
 
-/* fzgx:begin story_mode_movie_init */
 void story_mode_movie_init(void) {
     if (story_mode_progress->chapter == 9) {
         mode_next_submode = SMD_STORY_ENDING;
@@ -5181,19 +5087,13 @@ void story_mode_movie_init(void) {
         mode_next_submode = SMD_STORY_SEL_SCN;
     }
 }
-/* fzgx:end story_mode_movie_init */
 
-/* fzgx:begin story_mode_movie_main */
 void story_mode_movie_main(void) {
 }
-/* fzgx:end story_mode_movie_main */
 
-/* fzgx:begin story_mode_movie_exit */
 void story_mode_movie_exit(void) {
 }
-/* fzgx:end story_mode_movie_exit */
 
-/* fzgx:begin story_mode_ending_init */
 void story_mode_ending_init(void) {
     strcpy(movie_script_commands[0], "MAXON");
     strcpy(movie_script_commands[1], "BGMED");
@@ -5250,51 +5150,33 @@ void story_mode_ending_init(void) {
     mode_next = MD_MOVIE;
     story_mode_progress->return_submode = SMD_STORY_SEL_SCN;
 }
-/* fzgx:end story_mode_ending_init */
 
-/* fzgx:begin story_mode_ending_main */
 void story_mode_ending_main(void) {
 }
-/* fzgx:end story_mode_ending_main */
 
-/* fzgx:begin story_mode_ending_exit */
 void story_mode_ending_exit(void) {
 }
-/* fzgx:end story_mode_ending_exit */
 
-/* fzgx:begin story_mode_aft_ending_init */
 void story_mode_aft_ending_init(void) {
     mode_next_submode = SMD_STORY_SEL_SCN;
 }
-/* fzgx:end story_mode_aft_ending_init */
 
-/* fzgx:begin story_mode_aft_ending_main */
 void story_mode_aft_ending_main(void) {
 }
-/* fzgx:end story_mode_aft_ending_main */
 
-/* fzgx:begin story_mode_aft_ending_exit */
 void story_mode_aft_ending_exit(void) {
 }
-/* fzgx:end story_mode_aft_ending_exit */
 
-/* fzgx:begin story_mode_gameover_init */
 void story_mode_gameover_init(void) {
 }
-/* fzgx:end story_mode_gameover_init */
 
-/* fzgx:begin story_mode_gameover_main */
 void story_mode_gameover_main(void) {
     mode_next_submode = SMD_STORY_SEL_SCN;
 }
-/* fzgx:end story_mode_gameover_main */
 
-/* fzgx:begin story_mode_gameover_exit */
 void story_mode_gameover_exit(void) {
 }
-/* fzgx:end story_mode_gameover_exit */
 
-/* fzgx:begin story_mode_game_set_steps */
 void story_mode_game_set_steps(RaceState *race) {
     story_mode_quit_request = 0;
     story_mode_scenario_ended = 0;
@@ -5307,9 +5189,7 @@ void story_mode_game_set_steps(RaceState *race) {
         race->flags |= RACE_FLAG_SKIP_COURSE_VIEW;
     }
 }
-/* fzgx:end story_mode_game_set_steps */
 
-/* fzgx:begin story_mode_game_setup */
 s32 story_mode_game_setup(RaceState *race) {
     if (story_mode_chapter->triggers[1] != NULL) {
         Scenario_Init(&story_mode_scenario_context, story_mode_chapter->triggers[1], race);
@@ -5317,9 +5197,7 @@ s32 story_mode_game_setup(RaceState *race) {
     }
     return 0;
 }
-/* fzgx:end story_mode_game_setup */
 
-/* fzgx:begin story_mode_game_race_start_init */
 s32 story_mode_game_race_start_init(RaceState *race) {
     story_mode_quit_request = 0;
     story_mode_scenario_ended = 0;
@@ -5346,15 +5224,11 @@ s32 story_mode_game_race_start_init(RaceState *race) {
     story_mode_wait_timer = 420;
     return 0;
 }
-/* fzgx:end story_mode_game_race_start_init */
 
-/* fzgx:begin story_mode_game_race_start_main */
 s32 story_mode_game_race_start_main(RaceState *race) {
     return 0;
 }
-/* fzgx:end story_mode_game_race_start_main */
 
-/* fzgx:begin story_mode_game_update */
 s32 story_mode_game_update(RaceState *race) {
     s32 ret = 0;
 
@@ -5365,9 +5239,7 @@ s32 story_mode_game_update(RaceState *race) {
     }
     return ret;
 }
-/* fzgx:end story_mode_game_update */
 
-/* fzgx:begin story_mode_game_check_result */
 s32 story_mode_game_check_result(RaceState *race) {
     if (story_mode_scenario_context.result_flags & STORY_RESULT_CLEAR) {
         return 1;
@@ -5377,18 +5249,14 @@ s32 story_mode_game_check_result(RaceState *race) {
     }
     return 0;
 }
-/* fzgx:end story_mode_game_check_result */
 
-/* fzgx:begin story_mode_game_fail_result_main */
 s32 story_mode_game_fail_result_main(RaceState *race) {
     if (story_mode_scenario_ended == 0) {
         race->flags |= RACE_FLAG_SLOW_DOWN;
     }
     return 0;
 }
-/* fzgx:end story_mode_game_fail_result_main */
 
-/* fzgx:begin story_mode_game_pause */
 s32 story_mode_game_pause(void) {
     u8 *state = game_get_mission_display_state_ptr();
 
@@ -5417,9 +5285,7 @@ s32 story_mode_game_pause(void) {
     }
     return 0;
 }
-/* fzgx:end story_mode_game_pause */
 
-/* fzgx:begin story_mode_game_race_result_main */
 s32 story_mode_game_race_result_main(RaceState *race) {
     if (story_mode_scenario_ended == 0) {
         story_mode_scenario_ended = 1;
@@ -5427,16 +5293,12 @@ s32 story_mode_game_race_result_main(RaceState *race) {
     }
     return 2;
 }
-/* fzgx:end story_mode_game_race_result_main */
 
-/* fzgx:begin story_mode_game_exit */
 s32 story_mode_game_exit(void) {
     story_mode_remove_scenario_events();
     return 0;
 }
-/* fzgx:end story_mode_game_exit */
 
-/* fzgx:begin story_mode_disp_chapter_select */
 void story_mode_disp_chapter_select(void) {
     FontDrawPacket title;
     FontDrawPacket shade;
@@ -5716,9 +5578,7 @@ void story_mode_disp_chapter_select(void) {
         }
     }
 }
-/* fzgx:end story_mode_disp_chapter_select */
 
-/* fzgx:begin story_mode_disp_difficulty_button */
 void story_mode_disp_difficulty_button(u32 image, const char *text, u8 active, f32 x, f32 y) {
     FontDrawPacket pkt;
     f32 alpha = 1.0f;
@@ -5765,9 +5625,7 @@ void story_mode_disp_difficulty_button(u32 image, const char *text, u8 active, f
     font_printf("%s", text);
 #endif
 }
-/* fzgx:end story_mode_disp_difficulty_button */
 
-/* fzgx:begin story_mode_disp_mission */
 void story_mode_disp_mission(void) {
     FontDrawPacket pkt;
     f32 top;
@@ -5867,9 +5725,7 @@ void story_mode_disp_mission(void) {
     font_printf_furigana_markup("%s", story_mode_chapters[story_mode_progress->chapter].mission[STORY_LANGUAGE][story_mode_progress->difficulty]);
 #endif
 }
-/* fzgx:end story_mode_disp_mission */
 
-/* fzgx:begin disp_pause_menu */
 void disp_pause_menu(void *context) {
     s32 *timer = context;
     f32 f;
@@ -5998,9 +5854,7 @@ void disp_pause_menu(void *context) {
 #endif
     }
 }
-/* fzgx:end disp_pause_menu */
 
-/* fzgx:begin story_mode_remove_scenario_events */
 void story_mode_remove_scenario_events(void) {
     event_set_manager(story_mode_main_event_manager);
     if (story_mode_scenario_main_event != -1) {
@@ -6013,9 +5867,7 @@ void story_mode_remove_scenario_events(void) {
         story_mode_scenario_disp_event = -1;
     }
 }
-/* fzgx:end story_mode_remove_scenario_events */
 
-/* fzgx:begin story_mode_wait_for_loads */
 void story_mode_wait_for_loads(void) {
     while (load_is_busy() || som_is_thread_running()) {
         load_update();
@@ -6023,9 +5875,7 @@ void story_mode_wait_for_loads(void) {
         VIWaitForRetrace();
     }
 }
-/* fzgx:end story_mode_wait_for_loads */
 
-/* fzgx:begin story_mode_free_stream_buffer */
 void story_mode_free_stream_buffer(uintptr_t *handle) {
     u32 heap = alloc_switch_to_main_heap();
 
@@ -6045,4 +5895,3 @@ char story_mode_str_memcard_access_warning[] =
 /* Unknown retail object: .rodata 0x778, 8 bytes (2e-7f, 1e-7f). No code or data in any REL refers to it. */
 const f32 story_mode_unused_tiny_float_pair[2] = {2e-7f, 1e-7f};
 #endif
-/* fzgx:end story_mode_free_stream_buffer */

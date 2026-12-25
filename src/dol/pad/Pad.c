@@ -21,7 +21,6 @@
 typedef void (*SPECCallback)(s32, PADStatus *, u32 *);
 typedef void (*PADSamplingCallback)(void);
 
-
 AT_EXTERN u8 PADGameChoice AT_ADDRESS(FZGX_ADDR_PADGameChoice);
 AT_EXTERN u16 __OSWirelessPadFixMode AT_ADDRESS(FZGX_ADDR___OSWirelessPadFixMode);
 
@@ -125,7 +124,6 @@ static inline void DoReset(void) {
 static inline BOOL PADSync(void) {
     return ResettingBits == 0 && (s32)ResettingChan == 32 && !SIBusy();
 }
-
 
 void UpdateOrigin(s32 chan) {
     PADStatus *origin;
@@ -552,7 +550,6 @@ static inline u8 ClampU8(u8 var, u8 org) {
         var = org;
     return var -= org;
 }
-
 
 void SPEC2_MakeStatus(s32 chan, PADStatus *status, u32 data[2]) {
     PADStatus *origin;

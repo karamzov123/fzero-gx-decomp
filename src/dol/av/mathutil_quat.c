@@ -10,9 +10,7 @@
 /* Quaternion routines of the engine math library. A separate retail file from mathutil.c: its literal
  * pool (the second of three in .sdata2) repeats mathutil.c's FLT_EPSILON and 1.0f. */
 
-
 #include "mathutil_data.h"
-
 
 static int vec_is_zero(f32 length_squared) { return length_squared < 1.1920929e-7f; }
 

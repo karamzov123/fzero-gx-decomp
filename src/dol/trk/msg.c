@@ -4,7 +4,6 @@
 #include "dol/trk/trk_buffer.h"
 #include "dol/nubinit.h"
 
-
 s32 TRKMessageSend(TRKBuffer *buffer) {
     u32 write_result;
     write_result = TRKWriteUARTN(buffer->data, buffer->length);

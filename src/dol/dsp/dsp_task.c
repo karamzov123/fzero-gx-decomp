@@ -7,14 +7,9 @@
 #include <dolphin/types.h>
 #include "dolphin/hw_regs.h"
 
-
-
-
-
 void __DSP_exec_task(DSPTaskInfo *, DSPTaskInfo *);
 
 void __DSP_remove_task(DSPTaskInfo *task);
-
 
 void __DSP_exec_task(DSPTaskInfo *curr, DSPTaskInfo *next);
 
@@ -232,12 +227,6 @@ typedef volatile u32 vu32;
 
 typedef s64 OSTime;
 
-
-
-
-
-
-
 struct DSPTaskMessages {
     char booting[32];
     char iramMemoryAddress[48];
@@ -257,7 +246,6 @@ struct DSPTaskMessages dsp_task_messages __attribute__((aligned(8))) = {
     "__DSP_boot_task()  : Start Vector  : 0x%08X\n",
     "__DSP_add_task() : Added task    : 0x%08X\n",
 };
-
 
 void __DSP_boot_task(DSPTaskInfo *task) {
 // Hardware or OS state can change asynchronously.

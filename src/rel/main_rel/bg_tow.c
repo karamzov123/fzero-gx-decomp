@@ -20,6 +20,7 @@
 #include "mathutil_data.h"
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/objput_api.h"
+#include "mathutil_lc.h"
 
 void bg_tow_init_windows(BgTowWork *work);
 void bg_tow_update_windows(BgTowWork *work);
@@ -154,7 +155,6 @@ void bg_tow_init_search(BgTowWork *work) {
     mem_util_set(&work->search, 0, sizeof(BgTowSearch));
 }
 
-#include "mathutil_lc.h"
 void bg_tow_update_search(BgTowWork *work) {
     BgTowSearch *search = &work->search;
     int count;

@@ -22,6 +22,7 @@
 #include "rel/main_rel/screen_effect_api.h"
 #include "rel/main_rel/enemy_ctrl_api.h"
 #include "rel/main_rel/game_api.h"
+#include "dol/boot_picture.h"
 
 /* replay_flags */
 #define REPLAY_READY 0x1  /* the buffer is allocated */
@@ -645,7 +646,6 @@ void ReplayInfoDecode(ReplayState *state) {
     }
 }
 
-#include "dol/boot_picture.h"
 extern void replay_write_bits(u8 *, u32 *, u32, u32, u32);
 extern void replay_write_f32(u8 *, u32 *, u32, f32);
 void replay_pack(void) {

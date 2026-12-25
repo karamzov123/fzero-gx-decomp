@@ -38,18 +38,10 @@
 
 /* accessory_b.c: rear-view danger indicator and overhead name/marker tags (main.rel, one TU) */
 
-
-
-
-
-
-
-
 #include "game/marker_matrix.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/objput_api.h"
-
 
 typedef struct {
     OrdTblNode node;
@@ -71,6 +63,7 @@ extern f32 car_get_course_gap(u32, s32);
 
 #include "game/game_main.h"
 #include "mathutil_data.h"
+#include "mathutil_lc.h"
 
 void check_reset(void);
 void Check(void *context);
@@ -139,8 +132,6 @@ void Check(void *context) {
         }
     }
 }
-
-#include "mathutil_lc.h"
 
 /* The value at x on the line through (x0, y0) and (x1, y1). */
 static inline f32 remap(f32 x, f32 x0, f32 y0, f32 x1, f32 y1) {
@@ -628,10 +619,6 @@ void check_setup_tag_ortho(const FontDrawPacket *packet, FontVertex *vertices) {
     gx_cache_set_z_mode(1, GX_LEQUAL, 1);
 }
 
-
-
-
-
 void check_draw_tag_text(OrdTblNode *node)
 {
     DisplayData *tag = (DisplayData *)node;
@@ -669,7 +656,6 @@ void check_draw_tag_text(OrdTblNode *node)
     font_print(tag->text);
     sprite_restore_wide_anchor();
 }
-
 
 s8 check_get_car_with_port(s8 car_index) {
     if ((s8)car_get_port(car_index) == -1) {

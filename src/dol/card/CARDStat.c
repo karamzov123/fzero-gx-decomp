@@ -3,7 +3,6 @@
 #include <dolphin/card/CARDPriv.h>
 #include "sdk_addresses.h"
 
-
 void UpdateIconOffsets(CARDDir *ent, CARDStat *stat);
 
 void UpdateIconOffsets(CARDDir *ent, CARDStat *stat) {
@@ -143,7 +142,6 @@ s32 CARDSetStatusAsync(s32 chan, s32 fileNo, CARDStat *stat, CARDCallback callba
     }
     return result;
 }
-
 
 s32 CARDSetStatus(s32 chan, s32 fileNo, CARDStat *stat) {
     s32 status = CARDSetStatusAsync(chan, fileNo, stat, __CARDSyncCallback);

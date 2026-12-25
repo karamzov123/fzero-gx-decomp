@@ -92,7 +92,6 @@ int prolog_calc_constant(int a, int b, int c, int d) {
     return a + (c * b - d);
 }
 
-
 typedef struct SampleLzArgs {
     u8 *src;
     u8 *dst;
@@ -112,7 +111,6 @@ u32 sample_lz_decode(void *src, void *dst) {
 #define N 4096
 #define F 18
 #define THRESHOLD 2
-
 
 u32 *sample_lz_decode_impl(SampleLzArgs *args) {
     u8 byte;

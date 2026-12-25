@@ -5,7 +5,6 @@
 /* sfd_see.c (CRI SFD): the byte rate that a seek uses. The library is compiled with deferred inlining, so
  * this file is in the opposite order of the retail code. */
 
-
 void SFSEE_InitHn(SfdSeekState *state) {
     state->work = 0;
     state->request.cleared_word = 0;

@@ -6047,8 +6047,7 @@
       "archive_set_saved_heap",
       "archive_take_saved_heap"
     ],
-    "status": "matching",
-    "tu": "rel/main_rel/archive.c"
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -8148,8 +8147,7 @@
       "enemy_ctrl_steer_to_lateral",
       "enemy_ctrl_update_formation"
     ],
-    "status": "matching",
-    "tu": "rel/main_rel/enemy_ctrl_d.c"
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -9926,7 +9924,6 @@
       "sels_update_course_music"
     ],
     "status": "matching",
-    "tu": "rel/main_rel/sel_static.c",
     "split_symbols": [
       "sel_half_size_views"
     ]

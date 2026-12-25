@@ -16,7 +16,6 @@
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
 
-
 u32 __PADFixBits;
 
 #if VERSION == VERSION_PAL

@@ -25,7 +25,6 @@ FILE __files[4] __attribute__((aligned(8))) = {
     {0}
 };
 
-
 s32 __flush_line_buffered_output_files(void);
 s32 __flush_all(void);
 void __close_all(void);

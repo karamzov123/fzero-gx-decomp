@@ -50,7 +50,6 @@ typedef struct {
 } CasNode;
 typedef struct { CasNode *a; CasNode *b; f32 len_sq; f32 unread_one; f32 unread_above_one; f32 unread_below_one; } CasEdge;
 
-
 #include "game/pad_state.h"
 #include "rel/main_rel/avline_api.h"
 #include "rel/main_rel/driver_api.h"
@@ -117,13 +116,6 @@ void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
         cloth_build_mesh(obj);
     }
 }
-
-
-
-
-
-
-
 
 /* F-Zero AX's counterpart (main.dol 80109ef0) reads these state words as separate globals too. The pad tests are
  * PAD_BIT, as in cloth_disp_task: retail loads the pad word again after the `^= 1` store. */
@@ -242,8 +234,6 @@ void cloth_disp_task(void *context) {
     }
 }
 
-
-
 void cloth_free(TaskManager *calc_manager, TaskManager *disp_manager, u32 unused_third_arg, u32 unused_fourth_arg) {
     event_set_manager(calc_manager);
     event_exit();
@@ -267,13 +257,6 @@ void cloth_free(TaskManager *calc_manager, TaskManager *disp_manager, u32 unused
     }
 }
 
-
-
-
-
-
-
-
 /* squared distance between two points */
 static inline f32 cloth_distance_sq(const Vec3 *a, const Vec3 *b) {
     return mathutil_sum_of_sq_3(a->x - b->x, a->y - b->y, a->z - b->z);
@@ -288,7 +271,6 @@ static inline f32 cloth_link_delta(const Vec3 *a, const Vec3 *b, Vec3 *delta) {
     vec_set_xyz(delta, x, y, z);
     return mathutil_sum_of_sq_3(x, y, z);
 }
-
 
 void cloth_build_mesh(void *model) {
     u32 *count;
@@ -444,7 +426,6 @@ f32 cloth_point_distance_sq(CasNode *a, CasNode *b) {
     return cloth_distance_sq(&a->pos, &b->pos);
 }
 
-
 void cloth_update_wave_mode(void) {
     AvModel *obj;
     ModelVertex *vertices;
@@ -475,13 +456,6 @@ void cloth_update_wave_mode(void) {
         }
     }
 }
-
-
-
-
-
-
-
 
 struct ClothArchiveModel;
 
@@ -600,14 +574,7 @@ void cloth_update_dangle_mode(void) {
     }
 }
 
-
-
-
-
-
-
 struct ClothArchiveModel;
-
 
 /* retail .rodata 0x77F8-0x78B7 ahead of this function's constants, so they land at their retail offsets; the
  * function reuses the literals 0.0f (0x784C) and 1.0f (0x7888) and cloth_update_dangle_mode's constants (0x78A0-0x78B4) */
@@ -693,5 +660,4 @@ void cloth_update_spin_mode(void) {
         }
     }
 }
-
 

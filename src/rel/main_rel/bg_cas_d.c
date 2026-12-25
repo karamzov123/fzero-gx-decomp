@@ -35,8 +35,6 @@
 #include "dolphin/GXVert.h"
 #include "lc_mtx.h"
 
-
-
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 #include "dol/gx_state_cache.h"
@@ -57,7 +55,6 @@ extern void bg_met_init_motes(BgMetMotes *);
 extern void bg_met_update_motes(BgMetMotes *);
 extern void bg_met_draw_motes(BgMetMotes *);
 
-
 // bg_met_load: No-op return
 void bg_met_load(void) {
     return;
@@ -76,7 +73,6 @@ void bg_met_init(void) {
 
 void bg_met_start(void) {
 }
-
 
 /* REVIEW NOTE: inferred helper. The callee takes its color by value, and retail keeps this one below the copy it
  * passes; a color declared in bg_met_update itself is placed above it. */
@@ -127,13 +123,11 @@ void bg_met_draw(void) {
 void bg_met_noop(void) {
 }
 
-
 /* uniform random value in [0, 1] */
 #define RANDF() ((f32)(u16)effect_rand15() / 32767.0f)
 
 /* Literal pool of the retail TU (bg_met_literal_pool): MWCC pools literals in
  * first-use order across the TU, so the earlier functions' literals come first. */
-
 
 void bg_met_spawn_comet(BgMetComet *comet, s32 on_path) {
     CourseSpawn *e;
@@ -288,8 +282,6 @@ void bg_met_update_comets(BgMetWork *group) {
         em++;
     } while (i < 0x64);
 }
-
-
 
 void bg_met_draw_comets(BgMetWork *owner) {
     s32 i;
@@ -561,15 +553,7 @@ void bg_met_init_motes(BgMetMotes *mote_field) {
     } while (remaining > 0);
 }
 
-#ifndef GAME_MAIN_REL_BURNER_TYPES_H
-
-#endif  // GAME_MAIN_REL_BURNER_TYPES_H
-#ifndef GAME_MAIN_REL_CAMERA_TYPES_H
-
 // stcoli). Hand-owned (librarian).
-
-#endif  // GAME_VEC3_H
-
 
 /* moves a value towards a target by a fraction of the distance */
 static inline void approach(f32 *value, f32 target, f32 rate) {
@@ -695,19 +679,6 @@ void bg_met_update_motes(BgMetMotes *mote_field) {
     }
     return;
 }
-
-
-#ifndef GAME_MAIN_REL_BURNER_TYPES_H
-
-#endif  // GAME_MAIN_REL_BURNER_TYPES_H
-#ifndef GAME_MAIN_REL_CAMERA_TYPES_H
-
-
-#endif  // GAME_MAIN_REL_CAMERA_TYPES_H
-
-
-
-
 
 /* Eight dummy vertices that flush the previous draw state. */
 #define F65_DUMMY_QUADS()                                                   \
@@ -927,7 +898,6 @@ void bg_met_draw_motes(BgMetMotes *obj) {
     }
 }
 
-
 void bg_met_setup_sprite_tev(int use_texture_color, int use_texture_alpha) {
     gx_cache_set_num_chans(0);
     gx_cache_set_cull_mode(GX_CULL_NONE);
@@ -954,7 +924,6 @@ void bg_met_setup_sprite_tev(int use_texture_color, int use_texture_alpha) {
     gx_cache_set_z_mode(1, GX_LEQUAL, 0);
     gxutil_set_fog_enable(0);
 }
-
 
 /* the objects by name: indices into background_met_model_rules (background.c) */
 enum {
@@ -983,7 +952,6 @@ s32 bg_met_register_model(s32 index, AvModelEntry *entry) {
     return 1;
 }
 
-
 /* the objects by name: indices into background_met_entry_rules (background.c) */
 enum {
     MET_ENTRY_MET_BIGSTAR01
@@ -999,10 +967,8 @@ s32 bg_met_register_entry(s32 rule, CourseObject *object) {
     return 1;
 }
 
-
 void bg_mut_load(void) {
 }
-
 
 void bg_mut_init(void) {
     BgMutWork *ptr = current_background.work;
@@ -1010,34 +976,27 @@ void bg_mut_init(void) {
     ptr->pod_object = -1;
 }
 
-
 void bg_mut_start(void) {
 }
-
 
 void bg_mut_update(void) {
     background_update_common();
 }
 
-
 void bg_mut_exit(void) {
 }
-
 
 void bg_mut_draw(void) {
     background_draw_common();
 }
 
-
 // bg_mut_noop: Empty function (blr only)
 void bg_mut_noop(void) {
 }
 
-
 s32 bg_mut_register_model(s32 kind, AvModelEntry *entry) {
     return 0;
 }
-
 
 /* the objects by name: index into background_flag_entry_rules (background.c) */
 enum {

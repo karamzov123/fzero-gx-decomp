@@ -14,8 +14,6 @@
 #include "dol/av_vertex_format.h"
 #include "dol/gx_state_cache.h"
 
-
-
 void av_frame_set_default_z_alpha(void);
 s32 av_frame_switch_cpu_fifo(void);
 void av_frame_wait_gp_read_idle(void);

@@ -4,7 +4,6 @@
 /* mwstm.c (CRI MWPLY): the file stream of a player. The library is compiled with deferred inlining,
  * so this file is in the opposite order of the retail code. */
 
-
 int MWSTM_InitStatic(void) {
     return 0;
 }

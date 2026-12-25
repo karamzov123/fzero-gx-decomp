@@ -12,7 +12,6 @@
  * Build setting: the file is compiled with -opt nopropagation (units.json), as the CC0 MK Deception
  * decompilation builds its copy of this CRI file (owner decision, 2026-12-14). */
 
-
 void MWSFSFX_CnvFrmInfToSfx(MwsPlayer *object, MwsFrame *frame, SFXFrameInfo *sfx_frame);
 void mwsftag_GetAinfFromSj(MwsPlayer *player);
 static int mwsfsfx_ConvBufFmt(int format);
@@ -494,7 +493,6 @@ void mwsftag_GetAinfFromSj(MwsPlayer *player) {
         SFD_SetUsrSj(player->sfd, 2, 0, 0);
     }
 }
-
 
 /* Not in the retail code. */
 void mwPlyAttachAddInfBuf(MwsPlayer *player, void *buffer, int size) {

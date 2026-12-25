@@ -10,8 +10,6 @@
 #define LC_FIRST 0
 #define LC_LAST 5
 
-
-
 /* __lconv */
 struct lconv __lconv = {
     ".", "", "", "", "", "", "", "", "",

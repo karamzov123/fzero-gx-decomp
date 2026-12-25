@@ -7,7 +7,6 @@
 #include "msl/string.h"
 #include "version.h"
 
-
 typedef enum {
     VALIDMEM_Readable = 0,
     VALIDMEM_Writeable = 1,
@@ -15,7 +14,6 @@ typedef enum {
 
 typedef int MessageBufferID;
 typedef u32 NubEventID;
-
 
 #include "dol/trk/trk_buffer.h"
 
@@ -62,7 +60,6 @@ const memRange gTRKMemMap[1] = {{NULL, (u8 *)-1, TRUE, TRUE}};
 const ASMTemplate trk_spr_stub_template = {0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000};
 const ASMTemplate trk_ps_stub_template = {0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000};
 const ASMTemplate trk_fp_stub_template = {0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000};
-
 
 u8 gTRKSaveState[148];
 void TRKPostInterruptEvent(void);

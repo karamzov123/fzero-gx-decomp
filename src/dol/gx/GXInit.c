@@ -12,7 +12,6 @@
 #include <dolphin/os/OSReset.h>
 #include <dolphin/os/OSTime.h>
 
-
 /* The SDK defines this assembly function at this place (CC0 zeldaret/tp, libs/dolphin/src/gx/GXInit.c). Nothing calls it
  * and the linker strips it. MWCC 1.2.5 leaves the peephole pass off after an assembly function, which is how the rest
  * of this file was compiled. */
@@ -387,73 +386,10 @@ GXFifoObj *GXInit(void *base, u32 size) {
 
 void __GXInitGX();
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 static inline void GXSetTexCoordGen(GXTexCoordID dst_coord, GXTexGenType func,
                                     GXTexGenSrc src_param, u32 mtx) {
     GXSetTexCoordGen2(dst_coord, func, src_param, mtx, ((GXBool)0), GX_PTIDENTITY);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 void (*DVDLowClearCallback())(u32);
 

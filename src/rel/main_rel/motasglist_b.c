@@ -22,10 +22,6 @@
 
 #include "mathutil_data.h"
 
-
-
-
-
 /* One joint of a motion: a bit for each track that follows. */
 typedef struct MotionJoint {
     u16 tracks;

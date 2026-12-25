@@ -10,7 +10,6 @@
 
 #include "game/main_rel/prog_b_types.h"
 
-
 Perspective current_perspective;
 Perspective saved_perspective;
 

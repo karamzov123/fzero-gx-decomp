@@ -53,7 +53,6 @@ extern void SFA_Finish(void);
 #else
 #endif
 
-
 int SFADXT_Init(SfdHandle *handle);
 int SFADXT_Finish(SfdHandle *handle);
 int SFADXT_ExecServer(SfdHandle *handle);

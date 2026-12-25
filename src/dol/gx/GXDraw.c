@@ -5,7 +5,6 @@
 #include <dolphin/gx/GXPriv.h>
 #include "msl/math.h"
 
-
 static GXVtxDescList gx_draw_vtx_desc_save[27];
 static GXVtxAttrFmtList gx_draw_vtx_attr_fmt_save[27];
 

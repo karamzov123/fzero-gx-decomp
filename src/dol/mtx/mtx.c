@@ -9,8 +9,6 @@
  * the original (psq_l/psq_st and ps_* arithmetic, no compiler frame); the light projection
  * matrices are C. */
 
-
-
 /* C_MTXIdentity and __PSMTXRotAxisRadInternal follow zeldaret/tp (CC0, dcb97bed, libs/dolphin/src/mtx/mtx.c).
  * Nothing in this game calls them and the linker strips both. REVIEW NOTE: that this build's mtx.c had them is
  * inferred from the order of its constants, 1.0f, 0.0f, 0.5f, 2.0f: the first two in C_MTXIdentity's order, then
@@ -48,7 +46,6 @@ asm void PSMTXIdentity(register Mtx m) {
 #else
 void PSMTXIdentity(Mtx m) { s32 i, j; for (i = 0; i < 3; i++) for (j = 0; j < 4; j++) m[i][j] = (i == j) ? 1.0f : 0.0f; }
 #endif
-
 
 static void __PSMTXRotAxisRadInternal(register Mtx m, const register Vec3 * axis, register f32 sT, register f32 cT) {
     register f32 tT, fc0;

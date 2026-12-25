@@ -10,7 +10,6 @@ enum __ReadProcActions {
     __TestForError,
 };
 
-
 enum ScanState {
     SCAN_START = 0x01,
     SCAN_CHECK_FOR_ZERO = 0x02,
@@ -22,7 +21,6 @@ enum ScanState {
 };
 
 #include "msl/errno.h"
-
 
 unsigned long __strtoul(int base, int max_width, int (*read_proc)(void *, int, int),
                         void *read_context, int *chars_scanned, int *negative, int *overflow);

@@ -3,7 +3,6 @@
 #include "msl/string.h"
 #include "dol/adx_fs.h"
 
-
 s32 adxf_init_cnt;
 s32 adx_fini_unread_minus_one;
 s32 adx_fini_cleared_s32_a;

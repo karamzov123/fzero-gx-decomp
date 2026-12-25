@@ -10,10 +10,7 @@
 #include "dolphin/os/OSError.h"
 #include "dolphin/hw_regs.h"
 
-
 #include "dolphin/perf_event.h"
-
-
 
 typedef struct PerfMemReg {
     u8 pad_0[0x32];

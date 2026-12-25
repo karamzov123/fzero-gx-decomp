@@ -26,6 +26,8 @@
 #include "game/main_rel/course_work.h"
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/background_api.h"
+#include "mathutil_data.h"
+#include "game/scene_work.h"
 
 void bg_fir_init_motes(BgFirWork *motes);
 void bg_fir_update_motes(BgFirWork *motes);
@@ -102,12 +104,6 @@ void bg_fir_init_motes(BgFirWork *motes) {
         node->life = 15.0f * RAND01();
     }
 }
-
-#include "game/vec3.h"
-
-#include "mathutil_data.h"
-#include "game/scene_work.h"
-
 
 /* F-Zero AX (disc GFZJ8P Rev C, sys/main.dol, address 800fb598) has this function too. It showed that the order of the
  * first constants (0.1f, 36.0f, 0.5, 1.5f) is the function's own; the CLAMP below gives that order. */
@@ -193,10 +189,6 @@ void bg_fir_update_motes(BgFirWork *motes) {
         mote++;
     }
 }
-
-#ifndef GAME_MAIN_REL_CAMERA_TYPES_H
-
-#endif  // GAME_MAIN_REL_CAMERA_TYPES_H
 
 #ifdef __MWERKS__
 extern s16 mathutil_atan2(f32, f32);

@@ -255,7 +255,6 @@ extern char *parts_get_car_name(s16, s16, s16, char *, s16);
 #define parts_get_car_name(b, c, bo, out, l) (parts_get_car_name)((s16)(b), (s16)(c), (s16)(bo), (char *)(out), (l))
 #endif
 
-
 #ifdef __MWERKS__
 extern void car_get_name(u8, s16, u32 *);
 #else
@@ -1820,10 +1819,6 @@ static MemcardChannelFunc memcard_submode_update_funcs[41] = {
 #else
 static MemcardChannelFunc memcard_submode_update_funcs[41] = {memcard_update_halt, memcard_update_error, memcard_update_nosave_exit, memcard_update_mount, memcard_update_check, memcard_update_format_query, memcard_update_format, memcard_update_get_serial, memcard_update_delete_tmp, memcard_update_check_free, memcard_update_check_exist, memcard_update_overwrite_query, memcard_update_delete_file, memcard_update_create_tmp, memcard_update_get_stat, memcard_update_save_tmp, memcard_update_set_stat, memcard_update_delete_old, memcard_update_rename, memcard_update_check_free_last, memcard_update_save_end, memcard_update_noload_exit, memcard_update_format_end, memcard_update_load_file, memcard_update_load_end, memcard_update_get_list, memcard_update_list_end, memcard_update_nolist_exit, memcard_update_delete_name, memcard_update_delete_end, memcard_update_nodel_exit, memcard_update_nofile_checkfree, memcard_update_noload_exit_nomsg, memcard_update_get_list_middle, memcard_update_check_end, memcard_update_get_list_nobar, memcard_update_save_sector_tmp, memcard_update_save_header_tmp, memcard_update_encoding, memcard_update_attribute, 0};
 #endif
-/* lbl_1_data_3C8E0..3CB50: jump table (compiler-generated) */
-/* lbl_1_data_3CB68..3CC04: jump table (compiler-generated) */
-/* lbl_1_data_3CC0C..3CDE0: jump table (compiler-generated) */
-/* lbl_1_data_3CEF4..3CF18: jump table (compiler-generated) */
 
 void memcard_init(void)
 {
@@ -2487,7 +2482,6 @@ void memcard_detach_callback(int index) {
     memcard_slots[index].detached = 1;
 }
 
-/* VIEWS */
 void memcard_enter_mount(CardTask *obj) {
     obj->workArea = alloc_from_heap(__OSCurrHeap, 0xA000,
                            "memcard.c", MC_LINE(0x657));
@@ -2706,7 +2700,6 @@ void memcard_enter_overwrite_query(CardTask *task) {
     task->flags &= ~CARD_TASK_DELAY_RUNS & 0xFF;
 }
 
-/* VIEWS */
 /* pad_buttons: .bss size 0x50, referenced by 67 functions, shape {'object': 301} */
 
 void memcard_update_overwrite_query(CardTask *task) {
@@ -2855,7 +2848,6 @@ void memcard_enter_save_header_tmp(CardTask *task) {
     CARDWriteAsync(&task->fileInfo, task->work->buffer, 0x4000, 0, 0);
 }
 
-/* VIEWS */
 void memcard_update_save_header_tmp(CardTask *target) {
     f32 fraction;
     int rounded;
@@ -3156,7 +3148,6 @@ void memcard_update_get_list(CardTask *obj) {
     }
 }
 
-/* VIEWS */
 void memcard_enter_get_list_nobar(CardTask *self) {
     self->file_no = 0;
     self->entry_count = 0;
@@ -3254,7 +3245,6 @@ void memcard_enter_list_end(CardTask *card_slot) {
 void memcard_update_list_end(CardTask *task) {
 }
 
-/* VIEWS */
 // Reset completed card work and mark the operation ready for its next state.
 
 void memcard_enter_check_end(CardTask *obj) {
@@ -3360,7 +3350,6 @@ void memcard_start_save_mode(MemcardRequest *request, CardTask *object) {
     object->submode_request = MEMCARD_SM_MOUNT;
 }
 
-/* VIEWS */
 void memcard_update_save_mode(CardTask *task)
 {
     s32 done;
@@ -4005,7 +3994,6 @@ void memcard_update_save_mode(CardTask *task)
     }
 }
 
-/* VIEWS */
 /* memcard_sector_copy is defined with an initialiser here, between the two functions that use it. MWCC puts an
    initialised definition in .bss at the place it stands in the file, which is what lays 7730C out before 77310
    in retail although memcard_start_save_sector_mode stores 77310 first. (An earlier version of this file had an out-of-line helper
@@ -4029,7 +4017,6 @@ void memcard_start_save_sector_mode(MemcardRequest *request, CardTask *operation
     memcard_sector_copy = 0;
 }
 
-/* VIEWS */
 void memcard_update_save_sector_mode(CardTask *card_slot) {
     s32 done;
 
@@ -6274,7 +6261,6 @@ void memcard_start_delete_mode(MemcardRequest *request, CardTask *task) {
     task->submode_request = MEMCARD_SM_MOUNT;
 }
 
-/* VIEWS */
 void memcard_update_delete_mode(CardTask *card_slot) {
     CardWork *state;
     u32 f;
@@ -7036,7 +7022,6 @@ void memcard_draw_slot_select(void) {
     font_reset();
 }
 
-/* VIEWS */
 /* a message table row: one string per language */
 
 /* FILE-SCOPE */
@@ -7114,7 +7099,6 @@ void memcard_draw_format_query(void) {
     font_reset();
 }
 
-/* VIEWS */
 /* a message table row: one string per language */
 
 /* FILE-SCOPE */
@@ -7214,8 +7198,6 @@ void memcard_skew_callback(const FontDrawPacket *packet, FontVertex *vertex) {
     value += increment;
     vertex[1].x = value;
 }
-
-/* VIEWS */
 
 /* a message table row: one string per language */
 
@@ -7458,7 +7440,6 @@ void memcard_draw_access_progress(void) {
     font_printf("A");
 }
 
-/* VIEWS */
 /* FILE-SCOPE */ typedef char *MemcardCaptionRow[6];
 
 /* Tint colour for the overlay text: pool colour with full alpha. */
@@ -7479,7 +7460,6 @@ static inline const char *memcard_get_slot_a_caption(void) {
 static inline const char *memcard_get_slot_b_caption(void) {
     return memcard_captions[MEMCARD_CAPTION_SLOT_B][main_language];
 }
-
 
 /* Whether the operation on slot i replaces a file, asked when both slots have a message. The original asks memcard_slots[2] for both,
  * which is not there: it takes bytes of memcard_pending_request for the pointer. A host build asks the slot itself. */
@@ -7800,7 +7780,6 @@ s32 memcard_get_result(void) {
     return memcard_last_result;
 }
 
-/* VIEWS */
 s32 memcard_get_probe_result(u32 chan) {
     u32 index = chan & 0xff;
     switch (index) {
@@ -7817,7 +7796,6 @@ s32 memcard_get_probe_result(u32 chan) {
     return memcard_slots[memcard_last_slot].probe_result;
 }
 
-/* VIEWS */
 int memcard_has_succeeded(void) {
     return memcard_succeeded;
 }
@@ -7892,14 +7870,12 @@ s32 memcard_is_card_available(s32 index) {
     return result;
 }
 
-/* VIEWS */
 // memcard_has_corrupt_file: Load and return first byte from memcard_corrupt_file
 
 s32 memcard_has_corrupt_file(void) {
     return memcard_corrupt_file;
 }
 
-/* VIEWS */
 s32 memcard_has_error(void) {
     return memcard_last_result != 0;
 }
@@ -7985,7 +7961,6 @@ void memcard_unmount(s32 index) {
     }
 }
 
-/* VIEWS */
 static inline s32 memcard_open_file(s32 card, void *file_name, void *file_info) {
     s32 result;
 
@@ -8050,7 +8025,6 @@ u32 memcard_find_existing_files(s32 card) {
     return flags;
 }
 
-/* VIEWS */
 static inline s32 memcard_calc_file_blocks(CardTask *c, s32 i)
 {
     s32 free_blocks = c->freeBlocks;
@@ -8178,14 +8152,12 @@ int memcard_read_last_slot_space_info(void) {
     return 0;
 }
 
-/* VIEWS */
 void memcard_get_space_info(s32 file_type, u8 *out_exists, s32 *out_free_blocks, s32 *out_free_files) {
     *out_exists = (1 << file_type) & memcard_existing_files[memcard_space_slot];
     *out_free_blocks = memcard_slots[memcard_space_slot].freeBlocks;
     *out_free_files = memcard_slots[memcard_space_slot].freeFiles;
 }
 
-/* VIEWS */
 /* Overlay for the per-slot flag words inside memcard_buffers_swapped. */
 
 s32 memcard_draw_space_warning(s32 index)
@@ -8413,7 +8385,6 @@ void memcard_draw_error(s32 idx, u8 mode, s32 type, u32 result) {
     }
 }
 
-/* VIEWS */
 void memcard_init_file_lists(void) {
     memcard_clear_file_list(0);
     memcard_clear_file_list(1);
@@ -8478,8 +8449,6 @@ void memcard_request_file_list(s32 index, s32 flags) {
         memcard_start_request(CARD_MODE_LIST_AND_LOAD, index, &request);
     }
 }
-
-/* VIEWS */
 
 #if VERSION == VERSION_PAL
 /* retries CARDGetSerialNo while the card is busy; the PAL mount paths read the serial through it */
@@ -8553,8 +8522,6 @@ void memcard_init_file_menu(MemcardFileMenu *menu) {
 #endif
 }
 #undef MEMCARD_STORE_SLOT_SERIAL
-
-/* VIEWS */
 
 static inline s8 memcard_get_slot_probe_result(s32 chan) {
 return memcard_slots[chan].probe_result;
@@ -8978,7 +8945,6 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
     return 2;
 }
 
-/* VIEWS */
 /* one save file in a card's directory listing */
 
 // Sorts both cards' directory listings: type 2 files first, then type 4, then the rest;
@@ -9111,8 +9077,6 @@ void memcard_sort_files_by_type(MemcardFileMenu *unused) {
     }
 }
 
-/* VIEWS */
-
 // Free the save buffer of the file menu and close its bitmap cache.
 
 void memcard_free_file_menu(MemcardFileMenu *unused) {
@@ -9137,7 +9101,6 @@ void memcard_free_file_menu(MemcardFileMenu *unused) {
 #define WAVE(shift) PPC_FABS(mathutil_sin(memcard_file_menu_wave_frames << (shift)))
 
 /* top of list row i: rows are 19 units apart */
-
 
 /* the question above the Yes / No prompt */
 
@@ -10057,8 +10020,6 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
 #undef MSG
 #undef WAVE
 
-/* VIEWS */
-
 /* Draws a 3x2 sliced frame: corner tiles of 8 pixels, stretched middle. */
 
 void memcard_draw_tab(s32 x, s32 y, s32 width, s32 height, GXColor *color) {
@@ -10257,8 +10218,6 @@ void memcard_draw_frame_left(s32 x, s32 y, s32 width, s32 height, GXColor *color
     SprToBuf(&packet);
 }
 
-/* VIEWS */
-
 void memcard_draw_frame_right(s32 frame_x, s32 frame_y, s32 frame_width, s32 frame_height, GXColor *frame_color) {
     s32 w = frame_width - 8;
     s32 left = frame_x;
@@ -10382,8 +10341,6 @@ void memcard_draw_rect(s32 x, s32 y, s32 width, s32 height, u32 *color, f32 z) {
     SprToBuf(&data);
 }
 
-/* VIEWS */
-
 void memcard_draw_car_icon(s32 index, s32 cell, s32 mode, s32 x, s32 y, f32 scale_x, f32 scale_y, f32 z) {
     FontDrawPacket packet;
     s32 n;
@@ -10488,8 +10445,6 @@ void memcard_draw_course_title(s32 course, s32 x, s32 y, f32 text_scale, f32 z) 
     font_print(background_course_names_by_language[course][main_language]);
 }
 
-/* VIEWS */
-
 /* parameter order from the callers (BC310 passes the two ints in r4/r5 and the floats in f1/f2) */
 void memcard_draw_course_name(s32 course, s32 x, s32 y, f32 text_scale, f32 z)
 {
@@ -10507,7 +10462,6 @@ void memcard_draw_course_name(s32 course, s32 x, s32 y, f32 text_scale, f32 z)
                background_course_names_by_language[course][main_language]);
 }
 
-/* VIEWS */
 void memcard_draw_time(s32 min, s32 sec, s32 ms, s32 x, s32 y, f32 text_scale, f32 z) {
     font_reset();
 
@@ -10527,8 +10481,6 @@ void memcard_draw_time(s32 min, s32 sec, s32 ms, s32 x, s32 y, f32 text_scale, f
     font_set_z(z);
     font_printf("%02d'%02d\"%03d", min, sec, ms);
 }
-
-/* VIEWS */
 
 #define X (4.0f + track_height * CLAMP_LOW_FIRST(scroll_ratio, 0.0f, 1.0f))
 
@@ -10652,8 +10604,6 @@ void memcard_draw_list_car_name(s32 x, s32 y, f32 scale, s32 car, s32 has_parts,
     }
 }
 
-/* VIEWS */
-
 void memcard_draw_detail_car_name(s32 x, s32 y, f32 value, u32 car_type, u32 is_custom, u32 body_id, u32 cockpit_id, u32 booster_id, f32 unused) {
     u8 buffer[0x40];
 
@@ -10728,7 +10678,6 @@ void memcard_start_file_action(MemcardFileMenu *obj) {
     }
 }
 
-/* VIEWS */
 void memcard_start_file_save(MemcardFileMenu *menu, McFile *first, McFile *second) {
     MemcardFile *buf;
     u32 size2;
@@ -10822,7 +10771,6 @@ void memcard_start_file_save(MemcardFileMenu *menu, McFile *first, McFile *secon
     memcard_start_request(CARD_MODE_SAVE, menu->card, &request);
 }
 
-/* VIEWS */
 // Parses the entry's hexadecimal size field and reallocates the request buffer.
 
 void memcard_load_selected_file(MemcardFileMenu *menu, void *unused1, void *unused2) {
@@ -10849,7 +10797,6 @@ void memcard_load_selected_file(MemcardFileMenu *menu, void *unused1, void *unus
     }
 }
 
-/* VIEWS */
 void memcard_start_file_copy(MemcardFileMenu *menu, McFile *first, McFile *second) {
     void *icon;
     u32 c;
@@ -10933,7 +10880,6 @@ void memcard_start_file_delete(MemcardFileMenu *object, McFile *data, void *unus
     memcard_start_request(CARD_MODE_DELETE, (u8)object->card, &local);
 }
 
-/* VIEWS */
 /* sort the used entries of one card by time (bubble sort), names alongside */
 
 static inline void memcard_sort_slot_files_by_time(McFile *entries, McFileKey *keys) {
@@ -11029,8 +10975,6 @@ void memcard_finish_file_action(MemcardFileMenu *state) {
     }
 }
 
-/* VIEWS */
-
 void memcard_finish_file_save(MemcardFileMenu *unused0, McFile *unused1, McFile *unused2) {
 }
 
@@ -11060,7 +11004,6 @@ void memcard_add_copied_file(MemcardFileMenu *menu, McFile *file, McFile *src) {
     }
 }
 
-/* VIEWS */
 void memcard_remove_file_entry(uintptr_t menu, McFile *file, McFile *unused2) {
     int i;
     int idx;
@@ -11089,7 +11032,6 @@ void memcard_remove_file_entry(uintptr_t menu, McFile *file, McFile *unused2) {
     mem_util_set(&memcard_files[which][126], 0, sizeof(McFile));
 }
 
-/* VIEWS */
 static inline u32 memcard_get_rgb5a3_alpha(s16 texel) { return (texel >> 12) & 7; }
 
 /* Rescales an RGB5A3 tiled texture of w x h texels by scale (box filter). */
@@ -11218,7 +11160,6 @@ void *memcard_scale_texture(void *src, u32 height, u32 width, f32 scale) {
     return out;
 }
 
-/* VIEWS */
 void memcard_blit_texture(void *base0, u32 stride0, u32 dst_height, void *base1,
     u32 stride1, u32 height, u32 dst_x, u32 y) {
     s32 i;
@@ -11243,8 +11184,6 @@ void memcard_init_game_save(void) {
     memcard_game_save_delay_frames = 3;
     memcard_game_save_cancelled[0] = 0;
 }
-
-/* VIEWS */
 
 static inline const char *memcard_get_caption(int row) {
     return memcard_captions[row][main_language];

@@ -1,7 +1,6 @@
 #include "types.h"
 #include "dolphin/os/OSThread.h"
 
-
 void __OSUnlockAllMutex(OSThread *thread) {
     OSMutex *mutex;
     OSMutex *next;

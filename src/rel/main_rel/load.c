@@ -26,6 +26,7 @@
 #include "dolphin/ar.h"
 #include "minmax.h"
 #include "rel/main_rel/_prolog_api.h"
+#include "dolphin/GXVert.h"
 
 /* load_stream_kind */
 #define STREAM_FILE 0
@@ -34,7 +35,6 @@
 #define STREAM_ARCHIVE_LOCKED 3
 #define STREAM_ARCHIVE_NAMED 4
 #define STREAM_ARCHIVE_NAMED_LOCKED 5
-
 
 /* bitmap sets: per set, ten (bitmap, heap_id) pairs ended by -1 */
 extern s32 load_mode_bitmap_sets[15][10][2];
@@ -1045,9 +1045,6 @@ u32 load_calc_locked_size(void) {
     }
     return total;
 }
-
-#include "dolphin/GXVert.h"
-
 
 static inline void load_put_pos(f32 x, f32 y, f32 z) {
     GXPosition3f32(x, y, z);

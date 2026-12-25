@@ -17,7 +17,6 @@
 
 extern ARCHeader *archive_read(LoadHandle *file, s32 compressed, s32 leave_gap);
 
-/* fzgx:begin archive_get_data */
 u32 archive_saved_heap = 0xFFFFFFFF;
 u32 archive_unused_u32_minus_one = 0xFFFFFFFF;
 
@@ -33,21 +32,14 @@ ARCHeader *archive_get_data(s32 index) {
     }
     return archive_table.entries[index].data;
 }
-/* fzgx:end archive_get_data */
 
-/* fzgx:begin archive_set_enabled */
 void archive_set_enabled(u32 value) {
     archive_enabled = value;
 }
-/* fzgx:end archive_set_enabled */
 
-/* fzgx:begin archive_set_disc_fallback */
 void archive_set_disc_fallback(u32 value) {
     archive_disc_fallback = value;
 }
-/* fzgx:end archive_set_disc_fallback */
-
-/* fzgx:begin ArchiveSetCurrent */
 
 // Store the selected entry when it is valid; otherwise report an invalid entry.
 void ArchiveSetCurrent(intptr_t value) {
@@ -61,15 +53,10 @@ void ArchiveSetCurrent(intptr_t value) {
         OSPanic("archive.c", 0x5d, "ArchiveSetCurrent: id is not used.\n");
     }
 }
-/* fzgx:end ArchiveSetCurrent */
 
-/* fzgx:begin archive_load */
 s32 archive_load(void *path) {
     return ArchiveAllocARC(path, 0);
 }
-/* fzgx:end archive_load */
-
-/* fzgx:begin ArchiveAllocARC */
 
 s32 ArchiveAllocARC(char *name, u32 leave_gap)
 {
@@ -105,9 +92,7 @@ found:
     archive_table.entries[slot].active = 1;
     return slot;
 }
-/* fzgx:end ArchiveAllocARC */
 
-/* fzgx:begin archive_read */
 ARCHeader *archive_read(LoadHandle *file, s32 compressed, s32 leave_gap) {
     ARCHeader *kept_buffer;
     u32 size;
@@ -161,9 +146,7 @@ ARCHeader *archive_read(LoadHandle *file, s32 compressed, s32 leave_gap) {
 
     return archive_table.entries[archive_current_id].data;
 }
-/* fzgx:end archive_read */
 
-/* fzgx:begin archive_open_start_addr */
 void *archive_open_start_addr(void *path) {
     ARCFileInfo local;
     if (ARCOpen(&archive_table.entries[archive_current_id].handle, path, &local) != 0) {
@@ -171,9 +154,7 @@ void *archive_open_start_addr(void *path) {
     }
     return 0;
 }
-/* fzgx:end archive_open_start_addr */
 
-/* fzgx:begin ArchiveFreeARC */
 void ArchiveFreeARC(s32 idx) {
     if (archive_table.entries[idx].active == 1) {
         alloc_free_to_heap(__OSCurrHeap, archive_table.entries[idx].data, "archive.c", 0x145);
@@ -182,9 +163,7 @@ void ArchiveFreeARC(s32 idx) {
         OSPanic("archive.c", 0x149, "ArchiveFreeARC: Current work is already freed.\n");
     }
 }
-/* fzgx:end ArchiveFreeARC */
 
-/* fzgx:begin archive_copy_file */
 s32 archive_copy_file(const char *path, void *dst, u32 size) {
     void *result;
     ARCFileInfo work;
@@ -213,9 +192,7 @@ s32 archive_copy_file(const char *path, void *dst, u32 size) {
 
     return 1;
 }
-/* fzgx:end archive_copy_file */
 
-/* fzgx:begin alloc_read */
 s32 alloc_read(const char *path, void **out_data) {
     void *result;
     ARCFileInfo work;
@@ -248,9 +225,7 @@ s32 alloc_read(const char *path, void **out_data) {
 
     return 1;
 }
-/* fzgx:end alloc_read */
 
-/* fzgx:begin archive_try_alloc_read */
 s32 archive_try_alloc_read(void *path, u16 **out_data) {
     void *result;
     s32 ok = 1;
@@ -286,9 +261,7 @@ s32 archive_try_alloc_read(void *path, u16 **out_data) {
 
     return ok;
 }
-/* fzgx:end archive_try_alloc_read */
 
-/* fzgx:begin archive_get_file_size */
 u32 archive_get_file_size(void *path) {
     ARCFileInfo file_info;
     ARCHandle *obj;
@@ -299,9 +272,7 @@ u32 archive_get_file_size(void *path) {
     }
     return ARCGetLength(&file_info);
 }
-/* fzgx:end archive_get_file_size */
 
-/* fzgx:begin archive_change_dir */
 void archive_change_dir(void *path) {
     if (archive_enabled != 0) {
         intptr_t index = archive_current_id;
@@ -313,9 +284,7 @@ void archive_change_dir(void *path) {
         av_file_change_dir(path);
     }
 }
-/* fzgx:end archive_change_dir */
 
-/* fzgx:begin archive_free_file_data */
 // Free the data of a file; does nothing while an archive is current,
 // the data then lies inside the archive.
 void archive_free_file_data(void *file_data) {
@@ -323,15 +292,11 @@ void archive_free_file_data(void *file_data) {
         alloc_free_to_heap(__OSCurrHeap, file_data, "archive.c", 0x1e0);
     }
 }
-/* fzgx:end archive_free_file_data */
 
-/* fzgx:begin archive_load_tpl */
 struct AvTextureList *archive_load_tpl(const char *path) {
     return archive_load_tpl_copy(path, 0, 0);
 }
-/* fzgx:end archive_load_tpl */
 
-/* fzgx:begin archive_load_tpl_copy */
 struct AvTextureList *archive_load_tpl_copy(const char *path, void **out_copy, u32 *out_size) {
     struct AvTextureList *ret;
     AvTextureFile *lookup;
@@ -372,15 +337,11 @@ struct AvTextureList *archive_load_tpl_copy(const char *path, void **out_copy, u
     }
     return ret;
 }
-/* fzgx:end archive_load_tpl_copy */
 
-/* fzgx:begin archive_load_gma */
 AvModelArchive *archive_load_gma(const char *path, struct AvTextureList *textures) {
     return archive_load_gma_copy(path, textures, 0, 0);
 }
-/* fzgx:end archive_load_gma */
 
-/* fzgx:begin archive_load_gma_copy */
 AvModelArchive *archive_load_gma_copy(const char *path, struct AvTextureList *textures, void **copy, u32 *size) {
     ARCFileInfo file_info;
     ARCFileInfo length_info;
@@ -417,17 +378,12 @@ AvModelArchive *archive_load_gma_copy(const char *path, struct AvTextureList *te
     return mdlload_model_archive(path, textures);
 }
 
-/* fzgx:end archive_load_gma_copy */
-
-/* fzgx:begin archive_set_saved_heap */
 u32 archive_set_saved_heap(u32 value) {
     u32 old_value = archive_saved_heap;
     archive_saved_heap = value;
     return old_value;
 }
-/* fzgx:end archive_set_saved_heap */
 
-/* fzgx:begin archive_take_saved_heap */
 u32 archive_take_saved_heap(void) {
     u32 value;
 
@@ -435,4 +391,3 @@ u32 archive_take_saved_heap(void) {
     archive_saved_heap = -1;
     return value;
 }
-/* fzgx:end archive_take_saved_heap */

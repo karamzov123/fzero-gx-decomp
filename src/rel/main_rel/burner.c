@@ -61,6 +61,9 @@ extern f32 burner_flame_floats[16];
 #include "game/car_id.h"
 
 #include "game/main_rel/burner_types.h"
+#include "game/mode.h"
+#include "mathutil_data.h"
+#include "game/effect.h"
 
 void burner_flame_init();
 void burner_flame_remove();
@@ -272,11 +275,6 @@ void burner_flame_init(BurnerObj *obj) {
 
 void burner_flame_remove(void) {
 }
-
-#include "game/mode.h"
-#include "mathutil_data.h"
-
-#include "game/effect.h"
 
 void burner_flame_update(BurnerObj *obj) {
     EffectObject entry;

@@ -45,7 +45,6 @@
 #include "version.h"
 #include "rel/main_rel/camera_api.h"
 
-
 extern void sound_send_track_command(s32, u32, s32);
 extern s8 car_get_count(void);
 extern s8 car_get_camera_slot(s32 index);

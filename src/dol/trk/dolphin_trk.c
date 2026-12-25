@@ -16,7 +16,6 @@ u32 TRK_ISR_OFFSETS[16] = {
 };
 extern u8 gTRKInterruptVectorTable[];
 
-
 u32 TRKTargetTranslate(u32 address);
 extern u8 _db_stack_addr[];
 
@@ -117,7 +116,6 @@ run_trk_main:
 #else
 void InitMetroTRK_BBA(void) {  }
 #endif
-
 
 /* MetroTRK reset entry reached from the .init vector table. */
 FZGX_SECTION(".init") void __TRK_reset(void) {

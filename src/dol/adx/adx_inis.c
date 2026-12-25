@@ -15,7 +15,6 @@ s32 adxt_fs_server_id = 0;          /* file system server id */
 s32 adxt_vsync_cnt = 0;          /* V-sync count */
 ADXTHandle adxt_obj[16];   /* ADXT handles */
 
-
 int adxt_use_thread_servers = 1;
 /* CRI's build banner; ADXT_Init reads the pointer once (retail keeps the load). */
 static const char *const volatile adxt_build = "\nADXT/GC Ver.8.84 Build:May  9 2003 17:11:01\n";

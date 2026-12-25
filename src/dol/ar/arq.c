@@ -9,7 +9,6 @@ const char *__ARQVersion = "<< Dolphin SDK - ARQ\trelease build: Apr 17 2003 12:
 const char *__ARQVersion = "<< Dolphin SDK - ARQ\trelease build: Sep  5 2002 05:34:29 (0x2301) >>";
 #endif
 
-
 s32 __ARQ_init_flag;
 u32 __ARQChunkSize;
 ARQCallback __ARQCallbackLo;
@@ -52,7 +51,6 @@ void __ARQServiceQueueLo(void) {
 // __ARQCallbackHack: empty in retail (single blr).
 void __ARQCallbackHack(uintptr_t request) {
 }
-
 
 static inline void __ARQPopTaskQueueHi(void);
 

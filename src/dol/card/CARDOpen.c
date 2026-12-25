@@ -2,7 +2,6 @@
 #include <dolphin/card/CARDPriv.h>
 #include "types.h"
 
-
 BOOL __CARDCompareFileName(CARDDir *ent, const char *fileName) {
     char *entName = (char *)ent->fileName;
     char entry_char;

@@ -54,27 +54,11 @@
 
 /* types of live_camera.c and the objects of other TUs it reads (was rel/main_rel/live_camera.h) */
 
-// live_camera_str_overtake: .data size 0xC, 11 refs from live_camera.c
-
-// live_camera_cleared_u8: .bss size 0x1, 9 refs from live_camera.c
-
-// live_camera_time_step: .data size 0x2, 4 refs from live_camera.c (own data block)
-
-// live_camera_table: .bss size 0x4, 4 refs from live_camera.c
-
 #include "game/race_result.h"
 
 #include "game/sound_streams.h"
 #include "rel/main_rel/alloc_api.h"
 #include "rel/main_rel/coli_api.h"
-
-// live_camera_shot_ease: .bss size 0x20, 2 refs from live_camera.c
-
-// live_camera_table_duration: .bss size 0x4, 2 refs from live_camera.c
-
-// live_camera_str_live_camera_c: .data size 0xE, 1 refs from live_camera.c (own data block)
-
-// live_camera_str_livecam_error: .data size 0xF, 1 refs from live_camera.c (own data block)
 
 typedef Vec3 LiveCameraVec;
 
@@ -2076,8 +2060,6 @@ void live_camera_init_course_shot(LiveCamera *cam) {
     }
 }
 
-
-
 static const Vec3 live_camera_zero = {0.0f, 0.0f, 0.0f};
 
 static inline void live_camera_ease_vec_slow(Vec3 *cur, Vec3 *target, f32 t) {
@@ -2500,14 +2482,7 @@ void live_camera_update_sweep_shot(LiveCamera *cam) {
     mathutil_mtxA_pop();
 }
 
-#ifndef REL_MAIN_REL_LIVE_CAMERA_H
-#ifndef REL_MAIN_REL_GLOBALS_H
-
-#endif  // REL_MAIN_REL_GLOBALS_H
-
 // ((&live_camera_shot_init_funcs)): .data size 0x44, 2 refs from live_camera.c (own data block)
-
-#endif  // REL_MAIN_REL_LIVE_CAMERA_H
 
 /* end rel/main_rel/live_camera.h */
 

@@ -3,10 +3,6 @@
 #include "dol/runtime.h"
 #include "types.h"
 
-
-
-
-
 void *memmove(void *dst, const void *src, size_t n) {
     const char *csrc;
     char *cdst;

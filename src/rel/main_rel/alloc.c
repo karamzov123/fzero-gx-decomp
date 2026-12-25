@@ -27,8 +27,6 @@ extern void fade_set_transparent(void);
 extern void fade_ctrl(void *context);
 extern void fade_ctrl_free_func(void *context, u32 reason);
 
-
-
 typedef struct {
     int heap;
     u32 frames;
@@ -104,14 +102,11 @@ void *alloc_from_heap(int heap, s32 size, const char *file, int line) {
     return allocation;
 }
 
-
-
 void *alloc_zeroed_from_heap(int heap, s32 size, const char *file, int line) {
     void *allocation = alloc_from_heap(heap, size, file, line);
     av_copy_memset_lc(allocation, 0, size);
     return allocation;
 }
-
 
 void alloc_free_to_heap(int heap, void *allocation, const char *file, int line) {
     if (allocation == NULL) {
@@ -119,8 +114,6 @@ void alloc_free_to_heap(int heap, void *allocation, const char *file, int line) 
     }
     OSFreeToHeapFileLine(heap, allocation, file, line);
 }
-
-
 
 void alloc_free_delayed(int heap, void *allocation, u32 frames, const char *file, int line) {
     s32 remaining;
@@ -438,7 +431,6 @@ typedef struct {
 } DipSwitchDescTable;
 
 extern DipSwitchDescTable dip_descriptions;
-
 
 char *dip_names[32] __attribute__((aligned(4))) = {
     "DIP_DEBUG",

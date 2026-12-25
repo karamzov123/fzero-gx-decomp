@@ -484,7 +484,6 @@ u32 GXReadGP1Metric(void) {
     return cnt1;
 }
 
-
 void GXInitXfRasMetric(void) {
     GX_WRITE_RAS_REG(0x2402c022);
     GX_WRITE_U8(0x10);

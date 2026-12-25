@@ -4,8 +4,6 @@
 #include "runtime/va_list.h"
 #include "dol/printf.h"
 
-
-
 struct SVMServerCallback {
     SVMServerFunction function;
     void *object;
@@ -114,7 +112,6 @@ static void svm_lock(int type) {
     }
 }
 
-
 void SVM_SetCbGotoSvrBorder(int server_type, SVMCallbackFunction function, void *object) {
     svm_border_callbacks[server_type].function = function;
     svm_border_callbacks[server_type].object = object;
@@ -151,7 +148,6 @@ static int svm_exec_svr(int server_type) {
     return result;
 }
 
-
 s32 SVM_TestAndSet(int *value) {
     unsigned int result;
     int previous;
@@ -166,8 +162,6 @@ s32 SVM_TestAndSet(int *value) {
     }
     return result;
 }
-
-
 
 static void svm_clear(void) {
     int index;
@@ -191,10 +185,6 @@ void SVM_Finish(void) {
     }
 }
 
-
-
-
-
 void SVM_Init(void) {
     if (svm_init_cnt == 0) {
         svm_clear();
@@ -202,23 +192,11 @@ void SVM_Init(void) {
     svm_init_cnt++;
 }
 
-
-
-
 int SVM_ExecSvrMwIdle(void) { return svm_exec_svr(6); }
-
-
-
 
 int SVM_ExecSvrMain(void) { return svm_exec_svr(5); }
 
-
-
-
 int SVM_ExecSvrFs(void) { return svm_exec_svr(4); }
-
-
-
 
 int SVM_ExecSvrVsync(void) { return svm_exec_svr(2); }
 
@@ -231,9 +209,6 @@ void SVM_SetCbLock(SVMCallbackFunction func, void *obj) {
     svm_lock_callback.function = func;
     svm_lock_callback.object = obj;
 }
-
-
-
 
 void SVM_SetCbErr(SVMErrorFunction function, void *object) {
     svm_lock(1);
@@ -248,18 +223,12 @@ void SVM_GotoSvrBorder(int server_type) {
     }
 }
 
-
-
-
 void SVM_SetCbBdr(int server_type, SVMCallbackFunction function, void *object) {
     svm_lock(1);
     svm_border_callbacks[server_type].function = function;
     svm_border_callbacks[server_type].object = object;
     svm_unlock(1);
 }
-
-
-
 
 void SVM_SetCbSvrId(int server_type, int id, SVMServerFunction function, void *object) {
     struct SVMServerCallback *callback;
@@ -280,9 +249,6 @@ void SVM_SetCbSvrId(int server_type, int id, SVMServerFunction function, void *o
     svm_unlock(1);
 }
 
-
-
-
 void SVM_DelCbSvr(int server_type, int id) {
     if (id < 0 || id >= 6) {
         svm_call_err1("1051002:SVM_DelCbSvr:illegal id");
@@ -292,9 +258,6 @@ void SVM_DelCbSvr(int server_type, int id) {
     svm_server_callbacks[server_type][id].object = 0;
     svm_unlock(1);
 }
-
-
-
 
 int SVM_SetCbSvr(int server_type, SVMServerFunction function, void *object) {
     int id;
@@ -338,53 +301,23 @@ void SVM_CallErr(const char *message, ...) {
     ((void)0);
 }
 
-
-
-
 void SVM_UnlockType5(void) { svm_unlock(5); }
-
-
-
 
 void SVM_UnlockType4(void) { svm_unlock(4); }
 
-
-
-
 void SVM_UnlockType3(void) { svm_unlock(3); }
-
-
-
 
 void SVM_UnlockType2(void) { svm_unlock(2); }
 
-
-
-
 void SVM_LockType5(void) { svm_lock(5); }
-
-
-
 
 void SVM_LockType4(void) { svm_lock(4); }
 
-
-
-
 void SVM_LockType3(void) { svm_lock(3); }
-
-
-
 
 void SVM_LockType2(void) { svm_lock(2); }
 
-
-
-
 void SVM_Unlock(void) { svm_unlock(1); }
-
-
-
 
 void SVM_Lock(void) { svm_lock(1); }
 

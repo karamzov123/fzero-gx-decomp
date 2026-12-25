@@ -29,16 +29,14 @@
 
 #include "game/name_entry.h"
 
-
-
 #include "game/mode.h"
 #include "game/game_main.h"
 #include "font_color.h"
 #include "rel/main_rel/driver_api.h"
 
-
 #include "game/name_tables.h"
 #include "game/language.h"
+#include "dol/boot_picture.h"
 
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);
@@ -264,7 +262,6 @@ NameEntryWork *sel_name_entry_work = NULL;
 u8 name_entry_is_closing;
 u8 sel_name_entry_resume_requested;
 
-/* fzgx:begin name_entry_fixed_letter_task */
 static inline s32 name_entry_sign(s32 x) { return x < 0 ? -1 : x > 0; }
 void name_entry_fixed_letter_task(struct NameEntryLetter *letter)
 {
@@ -406,11 +403,6 @@ void name_entry_fixed_letter_task(struct NameEntryLetter *letter)
     font_print((const char *)name);
     p->timer--;
 }
-/* fzgx:end name_entry_fixed_letter_task */
-
-/* fzgx:begin name_entry_line_task */
-#include "dol/boot_picture.h"
-
 
 /* The glyph size of a line of letters by its distance from the chosen page. */
 static f32 name_entry_glyph_size(s32 index) {
@@ -568,9 +560,7 @@ void name_entry_line_task(NameEntryLine *line) {
     font_set_z(10.0f);
     font_print(text);
 }
-/* fzgx:end name_entry_line_task */
 
-/* fzgx:begin name_entry_main_task */
 /* Creates the letter object that flies from the strip to its place in the name. */
 static inline void name_entry_fly_letter(u8 index, const char *letter, GXColor color) {
     struct NameEntryLetter *e = alloc_from_heap(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
@@ -819,9 +809,7 @@ void name_entry_main_task(void *context) {
     }
     sel_name_entry_resume_requested = 0;
 }
-/* fzgx:end name_entry_main_task */
 
-/* fzgx:begin name_entry_disp_main_task */
 /* Retail builds the add colour in signed byte channels (u8 channels reschedule the loads), then copies it as one word. */
 static inline f32 name_entry_pulse_scale(u8 c) {
     if (c > 9) {
@@ -1054,9 +1042,6 @@ void name_entry_disp_main_task(void *context) {
         SelS_DispPolygonBG((void *)1);
     }
 }
-/* fzgx:end name_entry_disp_main_task */
-
-/* fzgx:begin name_entry_init */
 
 /* Creates the letter object for one character of the name. */
 static inline void name_entry_add_letter(u8 index, u8 *ch, GXColor *color) {
@@ -1163,9 +1148,7 @@ void name_entry_init(TaskManager *main_manager, TaskManager *disp_manager, u8 po
     name_entry_is_closing = 0;
     sel_name_entry_resume_requested = 0;
 }
-/* fzgx:end name_entry_init */
 
-/* fzgx:begin name_entry_update */
 s32 name_entry_update(void) {
     s32 bit;
     s32 res;
@@ -1204,9 +1187,7 @@ s32 name_entry_update(void) {
     }
     return res;
 }
-/* fzgx:end name_entry_update */
 
-/* fzgx:begin name_entry_exit */
 // Leaves the name-entry screen: frees its tasks, images and work area.
 void name_entry_exit(void) {
     name_entry_is_closing = 1;
@@ -1228,11 +1209,8 @@ void name_entry_exit(void) {
     alloc_free_to_heap(__OSCurrHeap, sel_name_entry_work, "name_entry.c", VERSION_SELECT(1378, 1482, 1376));
     sel_name_entry_work = 0;
 }
-/* fzgx:end name_entry_exit */
 
-/* fzgx:begin name_entry_confirm */
 void name_entry_confirm(void) {
     name_entry_set_name_if_empty();
     sel_name_entry_work->flags |= NAME_ENTRY_CONFIRMED;
 }
-/* fzgx:end name_entry_confirm */

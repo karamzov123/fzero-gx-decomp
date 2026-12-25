@@ -2,7 +2,6 @@
 #include "msl/math_functions.h"
 #include "types.h"
 
-
 void C_MTXFrustum(Mtx44 out, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f) {
     f32 inv_extent;
     f32 double_near;

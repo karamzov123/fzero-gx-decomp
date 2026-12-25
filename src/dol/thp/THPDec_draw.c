@@ -9,8 +9,6 @@
 #include "gqr.h"
 #include "thp_decoder.h"
 
-
-
 typedef struct ProfRec {
     u32 t0_start;
     u32 t0_end;

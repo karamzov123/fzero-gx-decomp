@@ -103,7 +103,6 @@ struct AdxSjeHandle {
     u8 reserved_tail_byte;
 };
 
-
 s32 adxsje_output_header(AdxSjeHandle *, SJ *);
 s32 adxsje_write_end_code(AdxSjeHandle *);
 s32 adxsje_encode_data(AdxSjeHandle *);
@@ -121,14 +120,12 @@ struct AdxSjePredictorFilter adxsje_prdflt_obj[ADXSJE_MAX_FILTERS];
 struct AdxSjeIirFilter adxsje_iirflt_obj[ADXSJE_MAX_FILTERS];
 AdxSjeHandle adxsje_obj[ADXSJE_MAX_HANDLES];
 
-
 /* CRI's filter-pool reset (MK Deception decomp, CC0). Nothing in this build calls it, so the link strips it; its
  * memsets are the first references to the two filter pools, which gives .bss its retail order. */
 static void adxsje_flt_init(void) {
     memset(adxsje_prdflt_obj, 0, sizeof(adxsje_prdflt_obj));
     memset(adxsje_iirflt_obj, 0, sizeof(adxsje_iirflt_obj));
 }
-
 
 void ADXSJE_ExecServer(void) {
     s32 index;
@@ -284,7 +281,6 @@ void ADXSJE_Destroy(AdxSjeHandle *encoder) {
 
 /* ADXSJE_Create, from the CC0 MK Deception decomp (adx_sje.c). GX's older SDK has
    no CINF fields, so the handle is 0x2F0 bytes. */
-
 
 static inline struct AdxSjeIirFilter* adxsje_alloc_iir(void)
 {
@@ -787,13 +783,10 @@ void adxsje_set_rsig(AdxSjeHandle *encoder, s32 channel) {
 /* adxsje_calc_rsig, from the CC0 MK Deception decomp (adx_sje.c). GX's older SDK has
    no CINF fields, so the handle is 0x2F0 bytes. */
 
-
-
 static inline s16 adxsje_clamp_to_s16(s32 value)
 {
     return adxsje_clamp_s16_range(value);
 }
-
 
 static inline void adxsje_prdflt_set_hist(
     struct AdxSjePredictorFilter* filter, s16 previous0, s16 previous1)

@@ -187,7 +187,6 @@ static inline int mpvhdec_SeekDelim(MPVContext *context, SJ *stream, int wanted_
         shift++;                                                \
     }
 
-
 /* read n bits (n < 32) from the cached big-endian bit window */
 #define GET_BITS(n, dst)                                        \
     if (shift >= 32 - (n)) {                                    \

@@ -30,8 +30,6 @@ const u8 EndofProgramInstruction[4] = {
 };
 u8 TRK_Use_BBA;
 
-
-
 void TRKEXICallBack(u32 chan, u32 context);
 
 /* MetroTRK Os/dolphin/dolphin_trk_glue.c: TRKLoadContext is a CodeWarrior asm function in

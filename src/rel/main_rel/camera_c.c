@@ -24,7 +24,6 @@
  * Built with -inline on,noauto: retail calls free_camera_save_key, free_camera_begin_playback, free_camera_load_key,
  * free_camera_dump_keys... from free_camera_editor_input instead of inlining them. */
 
-
 /* key playback */
 typedef struct {
     s32 counter;
@@ -34,7 +33,6 @@ typedef struct {
 } CamPlay;
 
 #include "game/camera_ease.h"
-
 
 #include "game/pad_state.h"
 #include "font_color.h"
@@ -291,7 +289,6 @@ static f32 camera_c_stripped_half(f32 value) {
     return value * 0.5f;
 }
 
-
 void free_camera_save_key(u8 index) {
     CameraState *key = &free_camera_keys[index];
 
@@ -388,7 +385,6 @@ void free_camera_update_playback(void) {
     }
     free_camera_play.counter++;
 }
-
 
 static inline s32 menu_prev(s32 item) {
     if (item - 1 > 38) return 0;
@@ -507,7 +503,6 @@ void free_camera_editor_input(void) {
         free_camera_editor_open = 0;
     }
 }
-
 
 /* one past the camera keys: an item without a value */
 

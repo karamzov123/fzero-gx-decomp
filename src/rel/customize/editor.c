@@ -94,7 +94,6 @@ void customize_editor_cycle_zoom(void) {
     }
 }
 
-
 void customize_editor_update(void) {
     EmblemEditor *editor;
     u8 *canvas;

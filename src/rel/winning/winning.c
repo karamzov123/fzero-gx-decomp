@@ -76,11 +76,6 @@
 #include "game/chara_id.h"
 /* winning.c: the winning run and the award scene (fze.winning.rel, one translation unit) */
 
-
-
-
-
-
 #include "game/game_camera.h"
 #include "game/race_result.h"
 #include "game/main_rel/course_work.h"
@@ -89,7 +84,6 @@
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/driver_api.h"
 #include "rel/main_rel/screen_effect_api.h"
-
 
 #include "game/winning/winning_types.h"
 #include "rel/main_rel/get_line_api.h"
@@ -118,13 +112,9 @@ extern u8 game_menu_ports[4];
 #include "game/sound_streams.h"
 #include "game/mode.h"
 
-
-
-
-
-
 #include "rel/main_rel/task_manager.h"
 #include "minmax.h"
+#include "rel/main_rel/car_name.h"
 
 /* winning_flags */
 #define WINNING_RUN 0x1  /* every sequence has it */
@@ -195,7 +185,6 @@ void winning_draw_results(void);
 void winning_draw_diamond_cup_unlocked(f32 alpha);
 void winning_draw_master_class_unlocked(f32 alpha);
 
-/* fzgx:begin _prolog */
 char *winning_place_motion_names[4] = {"WIN_1ST", "WIN_2ND", "WIN_3RD", "WIN_4TH"};
 char *winning_debug_color_names[4] = {"BLACK", "GRAY", "BLUE", "WHITE?"};
 SubmodeEntry winning_submodes[2] = {
@@ -282,9 +271,7 @@ void _prolog(void) {
     rel_loader_mode_draw = winning_mode_draw;
     rel_loader_submode_init = winning_submode_init;
 }
-/* fzgx:end _prolog */
 
-/* fzgx:begin _epilog */
 void _epilog(void) {
     screen_fade_set_alpha(0.0f);
     sound_fade_flags &= ~(SOUND_FADE_VOICE_OUT | SOUND_FADE_EFFECTS_OUT);
@@ -298,9 +285,7 @@ void _epilog(void) {
     alloc_free_to_heap(__OSCurrHeap, winning_calc_event_manager, "winning.c", 0x192);
     alloc_free_to_heap(__OSCurrHeap, winning_disp_event_manager, "winning.c", 0x193);
 }
-/* fzgx:end _epilog */
 
-/* fzgx:begin winning_mode_main */
 /* retail .rodata 0x4: no code reads this table */
 const GXColor winning_unused_green_grey_white_colors[3] = {
     {0x00, 0xFF, 0x00, 0xFF},
@@ -319,9 +304,7 @@ void winning_mode_main(void) {
         }
     }
 }
-/* fzgx:end winning_mode_main */
 
-/* fzgx:begin winning_mode_draw */
 void winning_mode_draw(void) {
     u32 count;
     s16 index;
@@ -354,9 +337,7 @@ void winning_mode_draw(void) {
         camera_reset_viewport(index);
     }
 }
-/* fzgx:end winning_mode_draw */
 
-/* fzgx:begin winning_submode_init */
 void winning_submode_init(void) {
     SubmodeEntry *scene = winning_submodes;
 
@@ -366,9 +347,7 @@ void winning_submode_init(void) {
     rel_loader_submode_exit = scene->exit;
     scene->init();
 }
-/* fzgx:end winning_submode_init */
 
-/* fzgx:begin winning_menu_init */
 void winning_menu_init(void) {
     u32 r;
     RaceResultEntry *slot;
@@ -446,10 +425,7 @@ void winning_menu_init(void) {
         mode_next_submode = SMD_WIN_WINNING;
     }
 }
-/* fzgx:end winning_menu_init */
 
-/* fzgx:begin winning_menu_main */
-#include "rel/main_rel/car_name.h"
 void winning_menu_main(void) {
     RaceResult *entry;
     RaceResultEntry *racer;
@@ -599,14 +575,10 @@ void winning_menu_main(void) {
         mode_next = MD_TITLE;
     }
 }
-/* fzgx:end winning_menu_main */
 
-/* fzgx:begin winning_menu_exit */
 void winning_menu_exit(void) {
 }
-/* fzgx:end winning_menu_exit */
 
-/* fzgx:begin winning_go_next */
 void winning_go_next(void) {
     GamePlayer result;
 
@@ -654,9 +626,7 @@ void winning_go_next(void) {
         mode_next_submode = SMD_WIN_MENU;
     }
 }
-/* fzgx:end winning_go_next */
 
-/* fzgx:begin winning_begin_exit */
 void winning_begin_exit(void) {
     s32 time;
     GamePlayer result;
@@ -697,9 +667,7 @@ void winning_begin_exit(void) {
         }
     }
 }
-/* fzgx:end winning_begin_exit */
 
-/* fzgx:begin winning_run_init */
 void winning_run_init(void) {
     MachineParameterRecord param;
     s16 i;
@@ -752,9 +720,7 @@ void winning_run_init(void) {
     SndSendCommand(SE_WINNING_RUN_1);
     SndSendCommand(SE_WINNING_RUN_2);
 }
-/* fzgx:end winning_run_init */
 
-/* fzgx:begin winning_run_update */
 void winning_run_update(void) {
     CarBody *car;
     s16 index;
@@ -1009,9 +975,7 @@ void winning_run_update(void) {
         ++winning_frame;
     }
 }
-/* fzgx:end winning_run_update */
 
-/* fzgx:begin winning_winning_init */
 void winning_winning_init(void) {
     if ((winning_flags & (WINNING_FIRST | WINNING_SECOND | WINNING_THIRD | WINNING_NOT_PLACED)) == 0) {
         fade_begin(SCREEN_FADE_IN, 30, winning_disp_event_manager);
@@ -1023,9 +987,7 @@ void winning_winning_init(void) {
         winning_run_init();
     }
 }
-/* fzgx:end winning_winning_init */
 
-/* fzgx:begin winning_winning_main */
 void winning_winning_main(void) {
     s32 message_shown;
     s32 pressed;
@@ -1047,18 +1009,14 @@ void winning_winning_main(void) {
         }
     }
 }
-/* fzgx:end winning_winning_main */
 
-/* fzgx:begin winning_winning_exit */
 void winning_winning_exit(void) {
     winning_exit(winning_calc_event_manager, winning_disp_event_manager);
     if (winning_flags & WINNING_RUN) {
         free_camera_enable_control();
     }
 }
-/* fzgx:end winning_winning_exit */
 
-/* fzgx:begin winning_init */
 void winning_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     winning_cleared_u32 = 0;
     winning_debug_entry_index = 0;
@@ -1117,9 +1075,7 @@ void winning_init(TaskManager *calc_manager, TaskManager *disp_manager) {
         winning_run_load_cars();
     }
 }
-/* fzgx:end winning_init */
 
-/* fzgx:begin WinningCalc */
 void WinningCalc(void *context) {
     if (winning_flags & WINNING_DEBUG_VIEW) {
         winning_debug_control();
@@ -1130,9 +1086,7 @@ void WinningCalc(void *context) {
         winning_run_update_enemy_ctrl();
     }
 }
-/* fzgx:end WinningCalc */
 
-/* fzgx:begin WinningDisp */
 void WinningDisp(void *context) {
     if (winning_flags & WINNING_DEBUG_VIEW) {
         winning_debug_draw();
@@ -1171,9 +1125,7 @@ void WinningDisp(void *context) {
         winning_draw_player_tags();
     }
 }
-/* fzgx:end WinningDisp */
 
-/* fzgx:begin winning_exit */
 void winning_exit(TaskManager *calc_manager, TaskManager *disp_manager) {
     load_cancel_all();
     ADXT_Stop(sound_streams->bgm);
@@ -1198,9 +1150,7 @@ void winning_exit(TaskManager *calc_manager, TaskManager *disp_manager) {
     scene_models_free_effects();
     camera_manager_destroy();
 }
-/* fzgx:end winning_exit */
 
-/* fzgx:begin winning_load_winner_rob */
 void winning_load_winner_rob(s16 id, s16 slot, s16 index, u32 lod_mask) {
     u32 color;
     Rob *rob;
@@ -1244,9 +1194,7 @@ void winning_load_winner_rob(s16 id, s16 slot, s16 index, u32 lod_mask) {
     event_set_manager(winning_scene_disp_event_manager);
     event_set("RobDispClip", RobDispClip, rob, 10);
 }
-/* fzgx:end winning_load_winner_rob */
 
-/* fzgx:begin winning_update_winner_rob */
 void winning_update_winner_rob(Rob *rob) {
     u32 color;
     s32 bit;
@@ -1308,9 +1256,7 @@ void winning_update_winner_rob(Rob *rob) {
         rob_set_color(rob, color);
     }
 }
-/* fzgx:end winning_update_winner_rob */
 
-/* fzgx:begin set_winner_rank */
 void set_winner_rank(Rob *rob) {
     BgWinGxWork *info = current_background.work;
 
@@ -1384,9 +1330,7 @@ void set_winner_rank(Rob *rob) {
         rob->flags |= ROB_NO_ACCESSORY_UPDATE;
     }
 }
-/* fzgx:end set_winner_rank */
 
-/* fzgx:begin winning_load_winner_robs */
 void winning_load_winner_robs(void) {
     RaceResultEntry *racers;
     s16 i;
@@ -1435,14 +1379,10 @@ void winning_load_winner_robs(void) {
         }
     }
 }
-/* fzgx:end winning_load_winner_robs */
 
-/* fzgx:begin winning_update_winner_robs */
 void winning_update_winner_robs(void) {
 }
-/* fzgx:end winning_update_winner_robs */
 
-/* fzgx:begin winning_free_winner_robs */
 void winning_free_winner_robs(void) {
     s32 i;
 
@@ -1454,9 +1394,7 @@ void winning_free_winner_robs(void) {
         }
     }
 }
-/* fzgx:end winning_free_winner_robs */
 
-/* fzgx:begin winning_draw_player_tags */
 void winning_draw_player_tags(void) {
 #if VERSION == VERSION_JPN
     s16 table[4] = {0x33, 0x34, 0x35, 0x36};
@@ -1478,9 +1416,7 @@ void winning_draw_player_tags(void) {
         check_draw_marker_tag(mtx, &pos, 0, effect_models->entries[table[winning_result->order[i]]].model, 0, 0, 1, scale);
     }
 }
-/* fzgx:end winning_draw_player_tags */
 
-/* fzgx:begin winning_preload_other_robs */
 void winning_preload_other_robs(void) {
     RaceResultEntry *racers;
     s16 c;
@@ -1541,9 +1477,7 @@ void winning_preload_other_robs(void) {
         }
     }
 }
-/* fzgx:end winning_preload_other_robs */
 
-/* fzgx:begin winning_load_other_robs */
 void winning_load_other_robs(void) {
     RaceResultEntry *racers;
     s32 i;
@@ -1558,9 +1492,7 @@ void winning_load_other_robs(void) {
         winning_load_other_rob(id);
     }
 }
-/* fzgx:end winning_load_other_robs */
 
-/* fzgx:begin set_other_rob_pos */
 /* Places a pilot in one of four rows by its number, with two exceptions, then turns the place by the stage's matrix.
  * F-Zero AX (disc GFZJ8P Rev C, fzD.winning.rel, address 90002d00) sets each place with a call of vec_set_xyz, and
  * GX has the same constants. */
@@ -1588,9 +1520,7 @@ void set_other_rob_pos(void *context) {
     mathutil_mtxA_tf_point(&rob->pos, &rob->pos);
     rob->scale = 1.0f;
 }
-/* fzgx:end set_other_rob_pos */
 
-/* fzgx:begin winning_load_other_rob */
 static inline void winning_rob_create(s16 id) {
     Rob *rob;
 
@@ -1633,9 +1563,7 @@ void winning_load_other_rob(s32 car) {
         break;
     }
 }
-/* fzgx:end winning_load_other_rob */
 
-/* fzgx:begin winning_free_other_robs */
 void winning_free_other_robs(void) {
     s16 i;
 
@@ -1648,9 +1576,7 @@ void winning_free_other_robs(void) {
         }
     }
 }
-/* fzgx:end winning_free_other_robs */
 
-/* fzgx:begin winning_activate_robs */
 void winning_activate_robs(void) {
     Rob **p;
     Rob *rob;
@@ -1674,9 +1600,7 @@ void winning_activate_robs(void) {
         p++;
     }
 }
-/* fzgx:end winning_activate_robs */
 
-/* fzgx:begin winning_init_stage */
 void winning_init_stage(void) {
     event_set_manager(winning_scene_calc_event_manager);
     event_set("StageCalc", StageCalc, NULL, 21);
@@ -1689,21 +1613,15 @@ void winning_init_stage(void) {
     FogOff();
     stage_load(COURSE_WINNING);
 }
-/* fzgx:end winning_init_stage */
 
-/* fzgx:begin winning_update_stage */
 void winning_update_stage(void) {
 }
-/* fzgx:end winning_update_stage */
 
-/* fzgx:begin winning_exit_stage */
 void winning_exit_stage(void) {
     stage_unload();
     FogOff();
 }
-/* fzgx:end winning_exit_stage */
 
-/* fzgx:begin winning_run_load_cars */
 /* LOST CODE (docs/LOST_CODE.md): the function that used 9.0 and 1.04 is gone. Nothing shows what it did.
    STRIPPED-FUNCTION STAND-IN, not original code (replaces the earlier layout primer
    fzgx_pool_prime_suffix). Retail has 9.0f at .rodata 0xFC and 1.04f at 0x100 here, before the
@@ -1870,9 +1788,7 @@ void winning_run_load_cars(void) {
         car->grip_limit = 200.0f;
     }
 }
-/* fzgx:end winning_run_load_cars */
 
-/* fzgx:begin winning_run_update_enemy_ctrl */
 void winning_run_update_enemy_ctrl(void) {
     if (winning_flags & WINNING_CPU_DRIVERS) {
         enemy_ctrl_set_enabled(1);
@@ -1880,14 +1796,10 @@ void winning_run_update_enemy_ctrl(void) {
         enemy_ctrl_set_enabled(0);
     }
 }
-/* fzgx:end winning_run_update_enemy_ctrl */
 
-/* fzgx:begin winning_run_draw_cars */
 void winning_run_draw_cars(void) {
 }
-/* fzgx:end winning_run_draw_cars */
 
-/* fzgx:begin winning_run_free_cars */
 void winning_run_free_cars(void) {
     car_exit();
     burner_exit();
@@ -1903,9 +1815,7 @@ void winning_run_free_cars(void) {
     alloc_free_to_heap(__OSCurrHeap, winning_car_disp_event_manager, "winning.c", 0xB27);
     winning_cars_active = 0;
 }
-/* fzgx:end winning_run_free_cars */
 
-/* fzgx:begin winning_debug_control */
 void winning_debug_control(void) {
     CameraState *camera;
     s32 dir;
@@ -1966,10 +1876,7 @@ void winning_debug_control(void) {
         }
     }
 }
-/* fzgx:end winning_debug_control */
 
-/* fzgx:begin winning_debug_draw */
-#include "rel/main_rel/car_name.h"
 void winning_debug_draw(void) {
     char name[32];
     GXColor colors[3] = {
@@ -2031,15 +1938,11 @@ void winning_debug_draw(void) {
         }
     }
 }
-/* fzgx:end winning_debug_draw */
 
-/* fzgx:begin winning_reset_result_page */
 void winning_reset_result_page(void) {
     winning_result_page = 0;
 }
-/* fzgx:end winning_reset_result_page */
 
-/* fzgx:begin winning_draw_results */
 #if VERSION == VERSION_JPN
 /* Japan has one language, so its tables have no language index. */
 #define WINNING_TEXT(table) (table)
@@ -2626,9 +2529,7 @@ void winning_draw_results(void) {
         }
     }
 }
-/* fzgx:end winning_draw_results */
 
-/* fzgx:begin mot_light_calc */
 void mot_light_calc(void *context) {
     static const GXColor color = {0xFF, 0xFF, 0xFF, 0xFF};
 
@@ -2641,14 +2542,10 @@ void mot_light_calc(void *context) {
     light_load_obj(&winning_light_obj, 1);
     light_set_mask(1);
 }
-/* fzgx:end mot_light_calc */
 
-/* fzgx:begin mot_light_disp */
 void mot_light_disp(void *context) {
 }
-/* fzgx:end mot_light_disp */
 
-/* fzgx:begin winning_draw_diamond_cup_unlocked */
 /* retail .rodata 0x1A0: no code reads these */
 const Vec3 winning_unused_y_vector_pair[2] = {
     {0.0f, 1.7f, 0.0f},
@@ -2751,9 +2648,7 @@ void winning_draw_diamond_cup_unlocked(f32 alpha) {
     font_disable_uppercase();
 #endif
 }
-/* fzgx:end winning_draw_diamond_cup_unlocked */
 
-/* fzgx:begin winning_draw_master_class_unlocked */
 void winning_draw_master_class_unlocked(f32 alpha) {
     font_reset();
     font_set_type(FONT_ASC_18x18_TIME);
@@ -2789,10 +2684,7 @@ void winning_draw_master_class_unlocked(f32 alpha) {
     font_printf("%s!!", WINNING_TEXT(winning_class_names)[3]);
 #endif
 }
-/* fzgx:end winning_draw_master_class_unlocked */
 
-/* fzgx:begin winning_get_spade_count */
 s32 winning_get_spade_count(void) {
     return (mode_current == MD_WINNING) ? winning_spade_count : 0;
 }
-/* fzgx:end winning_get_spade_count */

@@ -41,7 +41,6 @@ typedef volatile s32 vs32; /* fzgx-allow: S2 SDK asynchronous state */
 extern vu32 __DVDRegs[16];
 typedef void (*DVDOptionalCommandChecker)(DVDCommandBlock *block, DVDLowCallback cb);
 
-
 static DVDBB2 BB2 __attribute__((aligned(32)));
 static DVDDiskID CurrDiskID __attribute__((aligned(32)));
 static DVDCommandBlock DummyCommandBlock;
@@ -753,7 +752,6 @@ void stateBusy(DVDCommandBlock *block) {
     }
 }
 static u32 ImmCommand[] = {0xFFFFFFFF};
-
 
 static inline BOOL IsImmCommandWithResult(u32 command) {
     static u32 dvd_imm_command_table[20] = {

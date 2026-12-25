@@ -53,7 +53,6 @@
         { 16, -1, -1, -1, -1, -1 }, \
     }
 
-
 extern s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect *data, PlayerWait *states, intptr_t force);
 #include "game/game_main.h"
 extern void sels_free_player_robs(Rob *objs, Rob (*subObjs)[2], u32 rob_lod_mask, TaskManager *owner, s32 *handles, s32 (*subHandles)[2], s32 tracked);
@@ -78,6 +77,7 @@ extern void sels_save_screen_change_time(void);
 #include "game/scene_models.h"
 #include "game/sel_machine_config.h"
 #include "minmax.h"
+#include "game/pad.h"
 extern void sels_rob_arc_alloc(s32, u32, Rob *);
 extern void sels_load_partner_robs(s16 id, Rob *cars, u32 mask, u32 mask2, s32 tracked);
 extern u8 sels_is_rob_motion_over(void *wait, Rob *rob);
@@ -94,7 +94,6 @@ u8 sel_secret_course_music;
 u16 sel_own_entry_x;
 u16 sel_own_entry_y;
 
-/* fzgx:begin sels_init_car_color_sets */
 CarColorSets sels_car_color_sets;
 RaceSelect race_select;
 char sels_rob_arc_path[128];
@@ -107,7 +106,6 @@ u8 sels_music_1_on;
 /* Shared with the selection and profile RELs, which load independently. */
 struct ProfileState profile_state;
 volatile u32 game_save_aram_cursors[8]; /* fzgx-allow: S2 handle slots written by queued callbacks (note in game.c) */
-
 
 void sels_init_car_color_sets(void) {
     u32 tbl[4] = {0x000000FFU, 0x8020C0FFU, 0xC08020FFU, 0x2080C0FFU};
@@ -132,9 +130,7 @@ void sels_init_car_color_sets(void) {
         }
     }
 }
-/* fzgx:end sels_init_car_color_sets */
 
-/* fzgx:begin sels_init_machine_config */
 void sels_init_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, s32 (*partner_events)[2], s32 *disp_event) {
     s16 i;
     s16 view_num;
@@ -182,17 +178,13 @@ void sels_init_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, 
     sels_set_time_limit(0x1E0);
     race_select.show_button_guide = 1;
 }
-/* fzgx:end sels_init_machine_config */
 
-/* fzgx:begin sels_update_machine_config */
 s32 sels_update_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events,
     s32 (*partner_events)[2], s32 *disp_event, s32 ignore_loading) {
     return sels_update_machine_config_players(ctx->robs, ctx->partner_robs, &race_select,
         ctx->player_states, ignore_loading);
 }
-/* fzgx:end sels_update_machine_config */
 
-/* fzgx:begin sels_exit_machine_config */
 void sels_exit_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, s32 (*partner_events)[2], s32 *disp_event) {
     SelMachineConfig *obj = ctx;
     s16 view_num;
@@ -219,9 +211,7 @@ void sels_exit_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, 
         sels_free_views(obj->car_views, view_num);
     }
 }
-/* fzgx:end sels_exit_machine_config */
 
-/* fzgx:begin sels_set_default_part_colors */
 void sels_set_default_part_colors(s16 player, s16 color_set) {
     MachineRecord *record;
     s16 i;
@@ -235,9 +225,6 @@ void sels_set_default_part_colors(s16 player, s16 color_set) {
         }
     }
 }
-/* fzgx:end sels_set_default_part_colors */
-
-/* fzgx:begin sels_set_part_color_set */
 
 void sels_set_part_color_set(s16 player, s16 color_set)
 {
@@ -254,11 +241,6 @@ void sels_set_part_color_set(s16 player, s16 color_set)
         }
     }
 }
-/* fzgx:end sels_set_part_color_set */
-
-/* fzgx:begin sels_select_car_color */
-#include "game/pad.h"
-
 
 void sels_select_car_color(s16 idx, RaceSelect *obj, PlayerWait *slots)
 {
@@ -349,9 +331,7 @@ void sels_select_car_color(s16 idx, RaceSelect *obj, PlayerWait *slots)
     }
     obj->players[idx].color_bit = 1 << sel;
 }
-/* fzgx:end sels_select_car_color */
 
-/* fzgx:begin sels_update_machine_config_players */
 const char *sels_wait_motion_names[] = { "SEL_WAIT", "SEL_WAIT_01", "SEL_WAIT_02" };
 
 const char *sel_static_link_state_names[] = {
@@ -419,8 +399,6 @@ char allocFull[] = "sels_rob_arc_alloc: load_rob is full.\n";
 char getIdNull[] = "sels_rob_arc_get_id: Pointer is NULL.\n";
 char freeNull[] = "sels_rob_arc_free: Pointer is NULL.\n";
 u32 sels_wait_motion_step[4] = { 0, 1, 2, 3 };
-
-#include "game/pad.h"
 
 s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect *data,
     PlayerWait *states, intptr_t ignore_loading) {
@@ -529,9 +507,6 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
     }
     return 0;
 }
-/* fzgx:end sels_update_machine_config_players */
-
-/* fzgx:begin sels_init_views */
 
 void sels_init_views(RenderView *views, s16 count, u32 width, u32 height) {
     RenderView *view;
@@ -545,9 +520,7 @@ void sels_init_views(RenderView *views, s16 count, u32 width, u32 height) {
         }
     }
 }
-/* fzgx:end sels_init_views */
 
-/* fzgx:begin sels_free_views */
 void sels_free_views(RenderView *views, s16 count) {
     RenderView *view;
     s16 i;
@@ -557,9 +530,7 @@ void sels_free_views(RenderView *views, s16 count) {
         render_view_free_image(view);
     }
 }
-/* fzgx:end sels_free_views */
 
-/* fzgx:begin sels_update_player_wait */
 s32 sels_update_player_wait(PlayerWait *wait) {
     if (wait->waiting == 0) {
         return 0;
@@ -572,9 +543,6 @@ s32 sels_update_player_wait(PlayerWait *wait) {
     wait->wait_frames++;
     return 0;
 }
-/* fzgx:end sels_update_player_wait */
-
-/* fzgx:begin sels_clear_player_state */
 
 void sels_clear_player_state(PlayerWait *wait) {
     wait->wait_done_arg = 0;
@@ -585,9 +553,7 @@ void sels_clear_player_state(PlayerWait *wait) {
     wait->wait_frames = 0;
     wait->state = 0;
 }
-/* fzgx:end sels_clear_player_state */
 
-/* fzgx:begin sels_load_car_models */
 void sels_load_car_models(Car *cars, s16 first_color, s16 lod) {
     s16 found;
     s16 j;
@@ -677,9 +643,7 @@ void sels_load_car_models(Car *cars, s16 first_color, s16 lod) {
         }
     }
 }
-/* fzgx:end sels_load_car_models */
 
-/* fzgx:begin sels_load_custom_car_models */
 void sels_load_custom_car_models(MachineParts *parts, MachineRecord *records, s32 lod) {
     MachineRecord *entry;
     MachineParts *obj;
@@ -701,9 +665,6 @@ void sels_load_custom_car_models(MachineParts *parts, MachineRecord *records, s3
         obj++;
     }
 }
-/* fzgx:end sels_load_custom_car_models */
-
-/* fzgx:begin sels_free_unused_car_textures */
 
 /* Releases every item of an entry except the one its first value selects. */
 static inline void sels_free_unused_textures(Car *entry) {
@@ -726,17 +687,12 @@ void sels_free_unused_car_textures(Car *entries) {
         }
     }
 }
-/* fzgx:end sels_free_unused_car_textures */
-
-/* fzgx:begin sels_clear_car_models */
 
 void sels_clear_car_models(Car *entries) {
     sels_free_unused_car_textures(entries);
     mem_util_set(entries, 0, sizeof(Car) * 41);
 }
-/* fzgx:end sels_clear_car_models */
 
-/* fzgx:begin sels_free_custom_car_models */
 void sels_free_custom_car_models(MachineParts *models) {
     MachineParts *p;
     s16 i;
@@ -746,9 +702,7 @@ void sels_free_custom_car_models(MachineParts *models) {
         parts_free_car(*p);
     }
 }
-/* fzgx:end sels_free_custom_car_models */
 
-/* fzgx:begin sels_get_chara_car */
 s16 sels_get_chara_car(s32 chara_id) {
     s16 i;
 
@@ -769,9 +723,7 @@ s16 sels_get_chara_car(s32 chara_id) {
     }
     return -1;
 }
-/* fzgx:end sels_get_chara_car */
 
-/* fzgx:begin sels_get_stock_car */
 s16 sels_get_stock_car(s16 car) {
     MachineRecord *table;
     s16 i;
@@ -805,9 +757,7 @@ s16 sels_get_stock_car(s16 car) {
 
     return CAR_BFALCON;
 }
-/* fzgx:end sels_get_stock_car */
 
-/* fzgx:begin sels_get_car_chara_id */
 s16 sels_get_car_chara_id(s16 car) {
     s32 chara_ids[41] = {
         0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
@@ -822,9 +772,7 @@ s16 sels_get_car_chara_id(s16 car) {
     }
     return chara_ids[sels_get_stock_car(car)];
 }
-/* fzgx:end sels_get_car_chara_id */
 
-/* fzgx:begin sels_get_partner_num */
 s16 sels_get_partner_num(s16 car) {
     switch (sels_get_stock_car(car)) {
     case CAR_TNORI:
@@ -835,9 +783,7 @@ s16 sels_get_partner_num(s16 car) {
 
     return 0;
 }
-/* fzgx:end sels_get_partner_num */
 
-/* fzgx:begin sels_get_partner_chara_id */
 s16 sels_get_partner_chara_id(s16 car, s16 partner) {
     switch (sels_get_stock_car(car)) {
     case CAR_TNORI:
@@ -858,9 +804,7 @@ s16 sels_get_partner_chara_id(s16 car, s16 partner) {
     }
     return -1;
 }
-/* fzgx:end sels_get_partner_chara_id */
 
-/* fzgx:begin sels_load_partner_robs */
 /* Loads the the one the two machines that id with machine `id` (sels_get_partner_chara_id). */
 void sels_load_partner_robs(s16 id, Rob *robs, u32 mask, u32 mask2, s32 tracked) {
     s16 i;
@@ -878,9 +822,7 @@ void sels_load_partner_robs(s16 id, Rob *robs, u32 mask, u32 mask2, s32 tracked)
         }
     }
 }
-/* fzgx:end sels_load_partner_robs */
 
-/* fzgx:begin sels_get_rob_arc_path */
 char *sels_get_rob_arc_path(s32 chara_id, s32 lod_mask) {
     const char *value;
 
@@ -904,9 +846,7 @@ char *sels_get_rob_arc_path(s32 chara_id, s32 lod_mask) {
     strcat(sels_rob_arc_path, archiveSuffix);
     return sels_rob_arc_path;
 }
-/* fzgx:end sels_get_rob_arc_path */
 
-/* fzgx:begin sels_rob_arc_alloc */
 // Registers an object in the first available archive slot and reports overflow.
 void sels_rob_arc_alloc(s32 machine, u32 mask, Rob *rob) {
     u32 slot;
@@ -925,9 +865,7 @@ void sels_rob_arc_alloc(s32 machine, u32 mask, Rob *rob) {
 
     OSPanic(selectionFile, 0x394, allocFull);
 }
-/* fzgx:end sels_rob_arc_alloc */
 
-/* fzgx:begin sels_load_player_robs */
 static inline void sels_set_partner_rob_events(s16 id, Rob *robs, s32 *handles, u32 priority, TaskManager *manager) {
     s16 j;
 
@@ -972,9 +910,7 @@ void sels_load_player_robs(Rob *robs, Rob (*partners)[2], u32 mask, TaskManager 
         }
     }
 }
-/* fzgx:end sels_load_player_robs */
 
-/* fzgx:begin sels_free_player_robs */
 static inline s32 sels_rob_arc_get_id(Rob *key) {
     int i;
 
@@ -1060,9 +996,6 @@ void sels_free_player_robs(Rob *objs, Rob (*subObjs)[2], u32 rob_lod_mask, TaskM
     }
 }
 
-/* fzgx:end sels_free_player_robs */
-
-/* fzgx:begin sels_set_player_rob_motion */
 typedef unsigned short u16;
 
 static inline u32 sels_pick_rob_motion(s16 slot, Rob *car, const char **names, u32 index, RaceSelect *mgr) {
@@ -1109,9 +1042,7 @@ void sels_set_player_rob_motion(s16 slot, s16 id, Rob *rob, Rob *others, s32 onl
         others[i].flags &= ~ROB_STOPPED;
     }
 }
-/* fzgx:end sels_set_player_rob_motion */
 
-/* fzgx:begin sels_is_rob_motion_over */
 // Reports whether the archive state is active, otherwise querying the supplied entry.
 u8 sels_is_rob_motion_over(void *wait, Rob *rob) {
     if (race_select.flags & SELECT_NO_MODELS) {
@@ -1119,10 +1050,6 @@ u8 sels_is_rob_motion_over(void *wait, Rob *rob) {
     }
     return rob_is_motion_at_end(&rob->slots[ROB_BODY]);
 }
-/* fzgx:end sels_is_rob_motion_over */
-
-/* fzgx:begin sels_start_rob_end_motion */
-
 
 /* a character and the ones that id with it */
 
@@ -1147,9 +1074,6 @@ int sels_start_rob_end_motion(PlayerWait *wait, struct DecideRobs *rob_pair) {
     } else wait->state = PLAYER_READY;
     return 0;
 }
-/* fzgx:end sels_start_rob_end_motion */
-
-/* fzgx:begin sels_start_rob_decide_motion */
 
 void sels_start_rob_decide_motion(s16 player, s16 car, Rob *rob, Rob *partners, PlayerWait *wait) {
     s16 index;
@@ -1187,17 +1111,12 @@ void sels_start_rob_decide_motion(s16 player, s16 car, Rob *rob, Rob *partners, 
     wait->waiting = 1;
     wait->wait_frames = 0;
 }
-/* fzgx:end sels_start_rob_decide_motion */
-
-/* fzgx:begin sels_get_cup_course */
 
 s16 sels_get_cup_course(s16 cup, s16 index) {
     s16 table[11][6] = SELS_CUP_COURSES;
     return table[cup][index];
 }
-/* fzgx:end sels_get_cup_course */
 
-/* fzgx:begin sels_find_cup_course */
 void sels_find_cup_course(s16 value, s16 *cup, s16 *index)
 {
     s16 table[11][6] = SELS_CUP_COURSES;
@@ -1216,9 +1135,7 @@ void sels_find_cup_course(s16 value, s16 *cup, s16 *index)
         }
     }
 }
-/* fzgx:end sels_find_cup_course */
 
-/* fzgx:begin sels_get_cup_course_num */
 s16 sels_get_cup_course_num(s16 value) {
     s16 table[11][6] = SELS_CUP_COURSES;
     s16 count;
@@ -1240,43 +1157,31 @@ s16 sels_get_cup_course_num(s16 value) {
     }
     return count;
 }
-/* fzgx:end sels_get_cup_course_num */
 
-/* fzgx:begin sels_set_machine_records */
 void sels_set_machine_records(MachineRecord *value) {
     sels_machine_records = value;
 }
-/* fzgx:end sels_set_machine_records */
 
-/* fzgx:begin sels_get_machine_records */
 MachineRecord *sels_get_machine_records(void) {
     return sels_machine_records;
 }
-/* fzgx:end sels_get_machine_records */
 
-/* fzgx:begin sels_save_cursor_move_time */
 // Stores the current global value in the indexed selection slot.
 void sels_save_cursor_move_time(s16 index) {
     race_select.cursor_move_time[index] = game_frame_count;
 }
-/* fzgx:end sels_save_cursor_move_time */
 
-/* fzgx:begin sels_set_player_decision */
 // Store the timestamp and two values for one selection entry.
 void sels_set_player_decision(s16 index, u32 step, u32 ok) {
     race_select.decision_time[index] = game_frame_count;
     race_select.decision_step[index] = step;
     race_select.decision_ok[index] = ok;
 }
-/* fzgx:end sels_set_player_decision */
 
-/* fzgx:begin sels_save_screen_change_time */
 void sels_save_screen_change_time(void) {
     race_select.screen_change_time = game_frame_count;
 }
-/* fzgx:end sels_save_screen_change_time */
 
-/* fzgx:begin sels_clear_screen_times */
 // Reset the selection state counters and values.
 void sels_clear_screen_times(void) {
     race_select.screen_change_time = 0;
@@ -1297,9 +1202,6 @@ void sels_clear_screen_times(void) {
     race_select.decision_ok[3] = 0;
     race_select.cursor_move_time[3] = 0;
 }
-/* fzgx:end sels_clear_screen_times */
-
-/* fzgx:begin sels_set_time_limit */
 
 void sels_set_time_limit(s32 value) {
     if ((race_select.flags & SELECT_AX) == 0) {
@@ -1313,18 +1215,14 @@ void sels_set_time_limit(s32 value) {
     }
     race_select.time_stopped = 0;
 }
-/* fzgx:end sels_set_time_limit */
 
-/* fzgx:begin sels_is_time_over */
 s32 sels_is_time_over(void) {
     if ((race_select.flags & SELECT_AX) == 0) {
         return 0;
     }
     return race_select.time_left == -1;
 }
-/* fzgx:end sels_is_time_over */
 
-/* fzgx:begin sels_get_time_left */
 s32 sels_get_time_left(void) {
     s32 value = race_select.time_left;
 
@@ -1336,22 +1234,16 @@ s32 sels_get_time_left(void) {
     }
     return value;
 }
-/* fzgx:end sels_get_time_left */
 
-/* fzgx:begin sels_init_mini_stage */
 void sels_init_mini_stage(TaskManager *manager, s32 *result, u32 level, u8 *course) {
     stage_load_select(*course);
     event_set_manager(manager);
     *result = event_set("SelS_MiniStageDisp", SelS_MiniStageDisp, course, level);
 }
-/* fzgx:end sels_init_mini_stage */
 
-/* fzgx:begin sels_update_mini_stage */
 void sels_update_mini_stage(void) {
 }
-/* fzgx:end sels_update_mini_stage */
 
-/* fzgx:begin sels_exit_mini_stage */
 void sels_exit_mini_stage(TaskManager *manager, s32 *task) {
     if (*task != -1) {
         event_set_manager(manager);
@@ -1360,9 +1252,6 @@ void sels_exit_mini_stage(TaskManager *manager, s32 *task) {
     }
     stage_unload_select();
 }
-/* fzgx:end sels_exit_mini_stage */
-
-/* fzgx:begin sels_update_course_music */
 
 static inline u32 sels_is_z_pressed(RaceSelect *state) {
     GamePad *inputs = pad_buttons;
@@ -1404,4 +1293,3 @@ void sels_update_course_music(s16 course) {
     }
     return;
 }
-/* fzgx:end sels_update_course_music */

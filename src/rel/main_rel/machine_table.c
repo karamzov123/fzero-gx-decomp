@@ -3,7 +3,6 @@
 #include "rel/main_rel/burner.h"
 #include "rel/main_rel/globals.h"
 
-
 /* 32-byte aligned in every region: PAL leaves 8 bytes after burner.c for it. */
 char car_param_str_red_gazelle[12] __attribute__((aligned(32))) = "Red Gazelle";
 

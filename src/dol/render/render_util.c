@@ -17,14 +17,10 @@
 #include "dolphin/gx/GXPriv.h"
 #include "mathutil_vec_cross_prod.h"
 
-
-
-
 typedef union FloatBits {
     f32 f;
     u32 u;
 } FloatBits;
-
 
 #include "game/game_main.h"
 #include "mathutil_data.h"

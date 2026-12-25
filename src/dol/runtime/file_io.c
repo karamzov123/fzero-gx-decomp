@@ -4,7 +4,6 @@
 #include "dol/misc_io.h"
 #include "types.h"
 
-
 #include "msl/file.h"
 
 /* MSL file_io.c: __get_file_modes */

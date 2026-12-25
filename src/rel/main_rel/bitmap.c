@@ -36,7 +36,6 @@ void bitmap_post_load_noop(void);
 
 u8 bitmap_lz_header[32] __attribute__((aligned(32)));
 
-
 /* Source line of the messages after bitmap_load_common: the PAL file is six lines longer there
    (four for the fallback lookup, two for the allocate guard in bitmap_load_common). */
 #define BITMAP_LINE(usa) ((usa) + VERSION_SELECT(0, 6, 0))

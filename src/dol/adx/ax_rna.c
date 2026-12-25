@@ -122,7 +122,6 @@ void AXRNA_SetOutVol(AXRNAHandle *handle, s32 volume) {
     }
 }
 
-
 void AXRNA_SetSfreq(AXRNAHandle *p, s32 rate) {
     AXPBSRC src;
     s32 i;
@@ -208,7 +207,6 @@ void AXRNA_ExecServer(void) {
         }
     }
 }
-
 
 void axrna_end_flash(uintptr_t request_address);
 
@@ -433,8 +431,6 @@ int AXRNA_GetNumData(AXRNAHandle *handle) {
 }
 
 void AXRNA_SetPlaySw(AXRNAHandle *handle, int enabled);
-
-
 
 void AXRNA_SetPlaySw(AXRNAHandle *handle, int enabled) {
     AXPBADDR address;
@@ -782,7 +778,6 @@ AXRNAHandle *AXRNA_Create(SJ **inputs, s32 max_channels) {
     return handle;
 }
 
-
 void axrna_voice_drop(void *voice_data) {
     AXVPB *voice = voice_data;
     int handle_index;
@@ -797,9 +792,6 @@ void axrna_voice_drop(void *voice_data) {
         }
     }
 }
-
-
-
 
 void AXRNA_Finish(void) {
     int i;
@@ -826,7 +818,6 @@ void AXRNA_Init(void) {
     }
     axrna_init_cnt++;
 }
-
 
 void AXRNA_EntryErrFunc(RNAErrCallback callback, void *object) {
     RNAERR_EntryErrFunc(callback, object);

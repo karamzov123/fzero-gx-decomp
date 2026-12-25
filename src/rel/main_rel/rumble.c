@@ -18,7 +18,6 @@ typedef struct RumbleState {
     u16 frames;
 } RumbleState;
 
-
 u8 rumble_enable_mask = 0x0F;
 
 u8 rumble_flags = 0;

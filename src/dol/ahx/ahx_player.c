@@ -14,7 +14,6 @@ extern s32 ahxPlayerRefs;
 extern u32 ahxPlayerTimes[4];
 extern AhxPlayer *ahxPlayerSlots[16];
 
-
 void AhxPlayerDecodeGranule(AhxPlayer *player);
 
 u32 AhxPlayerGetDecodedSamples(AhxPlayer *player) {

@@ -51,7 +51,6 @@ void record_dialog_init(void);
 u8 record_dialog_update(void);
 void record_erase_course(void);
 
-
 static const char *sEraseQuestion[6] __attribute__((aligned(4))) = {
 #if VERSION == VERSION_JPN
     "", "", "", "", "",

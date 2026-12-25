@@ -17,6 +17,7 @@ struct MaterialCallbackArg;
 
 #include "rel/main_rel/bg_san.h"
 #include "rel/main_rel/background_api.h"
+#include "minmax.h"
 
 extern void bg_big_load_dummy(BgBigWork *work);
 
@@ -24,8 +25,6 @@ extern void bg_big_load_dummy(BgBigWork *work);
 void bg_big_load(void) {
     bg_big_load_dummy(current_background.work);
 }
-
-
 
 void bg_big_init(void) {
     BgBigWork *obj;
@@ -54,8 +53,6 @@ void bg_big_init(void) {
     sun_flare_init(&obj->flare, 0.6f, 10);
 }
 
-#include "rel/main_rel/bg_san.h"
-
 extern void bg_big_start_dummy(BgBigWork *background);
 
 // Big Blue's start handler.
@@ -71,8 +68,6 @@ void bg_big_update(void) {
     background_update_common();
     bg_big_update_waters();
 }
-
-#include "rel/main_rel/bg_san.h"
 
 extern void bg_big_exit_dummy(BgBigWork *work);
 
@@ -90,9 +85,6 @@ void bg_big_exit(void) {
     sun_flare_exit(&state->flare);
     bg_big_exit_dummy(state);
 }
-
-#include "rel/main_rel/bg_san.h"
-#include "minmax.h"
 
 void bg_big_draw(void) {
     sun_flare_draw(&((BgBigWork *)current_background.work)->flare);
@@ -147,11 +139,6 @@ s32 bg_big_register_model(s32 mode, AvModelEntry *entry) {
     }
     return 1;
 }
-
-
-
-
-
 
 /* the objects by name: indices into background_big_entry_rules (background.c) */
 enum {

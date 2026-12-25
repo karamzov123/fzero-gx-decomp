@@ -29,8 +29,6 @@ BOOL OnReset(BOOL final) {
     return 1;
 }
 
-
-
 void MEMIntrruptHandler(__OSInterrupt interrupt, OSContext *context) {
     u32 addr;
     u32 cause;
@@ -140,9 +138,6 @@ static asm void RealMode(register u32 addr) {
 #else
 static void RealMode(uintptr_t addr) { (void)addr; }
 #endif
-
-
-
 
 OSResetFunctionInfo ResetFunctionInfo = {
     OnReset,

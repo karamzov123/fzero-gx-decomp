@@ -6,8 +6,6 @@
 #include <dolphin/os/OSContext.h>
 #include <dolphin/os/OSError.h>
 
-
-
 /* Assembly in the original: the SDK's OSCache.c writes the cache, locked-cache and DMA
  * primitives as CodeWarrior asm functions (dcbi/dcbf/dcbst/icbi loops, HID0/HID2/DBAT and DMA SPR access,
  * no compiler frame); LCEnable and the L2/DMA-error code are C. */

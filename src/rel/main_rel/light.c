@@ -6,7 +6,6 @@
 #include "dolphin/os/OSError.h"
 #include "ppc_intrinsics.h"
 
-
 /* A specular light setup (0xC bytes). */
 
 /* A light set: its mask, its specular light and the light object of each of the 8 channels. */
@@ -15,7 +14,6 @@ typedef struct {
     u16 spec;
     u16 lights[8];
 } LightSet;
-
 
 LightDef light_scene_def_null = {{0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
 LightDef light_base_def = {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};

@@ -32,10 +32,7 @@
 #define OS_CONSOLE_ARTHUR 0x10000002
 #define OS_CONSOLE_MINNOW 0x10000003
 
-
-
 #include "dolphin/os/OSBootInfo.h"
-
 
 typedef struct BI2Debug {
     s32 debugMonSize;
@@ -49,20 +46,7 @@ typedef struct BI2Debug {
     u32 padSpec;
 } BI2Debug;
 
-
-
-
-
-
-
 void OSRegisterVersion(const char *id);
-
-
-
-
-
-
-
 
 void __OSEVStart(void);
 
@@ -88,31 +72,16 @@ void ClearArena(void);
 
 void InquiryCallback(s32 result, DVDCommandBlock *block);
 
-
-
 /* Preserve __OSGetDIConfig's linker relocation to the DI bank. */
 extern vu32 __DIRegs[16];
 
 extern unsigned char OSDataPool[];
-
-
-
-
-
-
-
-
-
-
 
 extern u8 __ArenaHi[];
 
 extern u8 __ArenaLo[];
 
 extern char _stack_addr[];
-
-
-
 
 extern uintptr_t BOOT_REGION_START AT_ADDRESS(FZGX_ADDR_BOOT_REGION_START);
 

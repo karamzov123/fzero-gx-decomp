@@ -5,7 +5,6 @@
 
 /* The two SFX tag strings share this TU's read-only pool. */
 
-
 void SFX_SetCompoMode(SFXHandle *handle, s32 mode) {
     handle->composition_mode = mode;
 }

@@ -6,7 +6,6 @@
 
 typedef struct TRKBuffer TRKBuffer;
 
-
 s32 TRKDoNotifyStopped(s32 command) {
     s32 result;
     MessageBufferID reply_id;

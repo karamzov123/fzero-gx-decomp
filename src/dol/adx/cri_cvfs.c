@@ -3,8 +3,6 @@
 #include "dol/cri_cvfs.h"
 #include "msl/string.h"
 
-
-
 struct CvFsObject {
     CvFsInterface* interface;
     void* object;
@@ -14,7 +12,6 @@ typedef struct CvFsDevice {
     CvFsInterface* interface;
     char name[9];
 } CvFsDevice;
-
 
 static const char ver[48] = "\nCVFS/GC Ver.2.33 Build:May  9 2003 17:09:56\n";
 /* volatile required to keep CRI build version pointer in .rodata */
@@ -414,8 +411,6 @@ static inline CvFsInterface* addDevice(char* name,
     memcpy(cvfs_tbl[i].name, name, strlen(name) + 1);
     return interface;
 }
-
-
 
 void cvFsEntryErrFunc(CvFsErrorCallback callback, void *object) {
     if (callback == NULL) {

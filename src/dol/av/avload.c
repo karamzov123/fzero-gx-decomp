@@ -12,8 +12,6 @@
 #include "dolphin/os/OSError.h"
 #include "types.h"
 
-
-
 struct DVDFileInfo *(*av_load_get_handle_func)(void);
 BOOL (*av_load_open_func)(const char *path, struct DVDFileInfo *file);
 u32 (*av_load_get_size_func)(struct DVDFileInfo *file);
@@ -22,7 +20,6 @@ BOOL (*av_load_close_func)(struct DVDFileInfo *file);
 void (*av_load_after_close_func)(struct DVDFileInfo *file);
 AvAllocFn av_load_alloc_func;
 AvFreeFn av_load_free_func;
-
 
 void av_load_panic(const char *format, const char *name);
 u32 av_load_calc_max_lod(u32 width, u32 height);
@@ -36,7 +33,6 @@ void av_load_set_file_funcs(AvFileCallbacks *callbacks) {
     av_load_close_func = callbacks->close;
     av_load_after_close_func = callbacks->release;
 }
-
 
 void av_load_reset_file_funcs(void) {
     av_load_get_handle_func = av_support_default_get_handle;
@@ -58,7 +54,6 @@ AvFreeFn av_load_set_free_func(AvFreeFn release) {
     av_load_free_func = release;
     return previous;
 }
-
 
 void av_load_reset_mem_funcs(void) {
     av_load_alloc_func = av_support_default_alloc;

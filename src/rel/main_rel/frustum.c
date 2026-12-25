@@ -8,32 +8,9 @@
  * frustum_set_camera builds the four side planes of the view frustum from the camera; test_sphere_in_frustum and test_scaled_sphere_in_frustum
  * test a sphere against them. */
 
-
-
-
-
-
-
-
-
 /* The frustum state (0x84 bytes, saved and restored as a whole by frustum_get/frustum_set and objput.c). */
 
-
-
-
-
-
-
-
-
-
-
 /* The game's shared work block; only the fields this TU uses are named. */
-
-
-
-
-
 
 #include "game/scene_work.h"
 extern void av_copy_memcpy_words(void *dst, void *src, u32 size);

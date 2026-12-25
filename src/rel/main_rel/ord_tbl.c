@@ -9,29 +9,7 @@
 /* Depth ordering table (retail TU between sprite.c and objput.c; SMB1 calls the same module ord_tbl.c).
  * The entries form a linked list ordered by view depth; drawing nodes are inserted after an entry. */
 
-
-
-
-
-
-
 /* The game's shared work block; only the fields this TU uses are named. */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #include "game/scene_work.h"
 #include "rel/main_rel/avline_api.h"

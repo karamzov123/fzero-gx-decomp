@@ -147,6 +147,9 @@ s32 rob_free_lip_archive(s16 archive);
 
 /* sound_streams (sound.c) */
 #include "game/sound_streams.h"
+#include "mathutil_lc.h"
+#include "mathutil_mtxA_get_translate_vec.h"
+#include "dolphin/GXVert.h"
 
 /* TU B .bss 6E960..6EA00 */
 s32 rob_test_cursor = 0;
@@ -958,9 +961,7 @@ static const char *const sTexLodSuffixes[5] = { rob_str_empty, rob_str_empty, ro
 static const char *const sModelLodSuffixes[5] = { rob_str_empty, rob_str_suffix_3000, rob_str_suffix_1000, rob_str_suffix_500, rob_str_suffix_100 };
 static const char *const sColorSuffixes[4] = { rob_str_empty, rob_str_suffix_cv1, rob_str_suffix_cv2, rob_str_suffix_cv3 };
 
-/* fzgx:begin rob_preload */
 /* flag masks: the top two (or three, for special ids) bits select a lod */
-
 
 static inline char *rob_get_acce_file_name(u32 id, u32 index) {
     u32 i;
@@ -1025,9 +1026,7 @@ void rob_preload(s32 chara_id, u32 lod_mask, u32 color_mask) {
     sprintf(buf, "%s_common.mal", name);
     rob_preload_motion_file(buf);
 }
-/* fzgx:end rob_preload */
 
-/* fzgx:begin rob_set_color */
 void rob_set_color(Rob *rob, u8 idx) {
     s32 i;
 
@@ -1045,10 +1044,7 @@ void rob_set_color(Rob *rob, u8 idx) {
         }
     }
 }
-/* fzgx:end rob_set_color */
 
-/* fzgx:begin rob_init */
-/* VIEWS */
 /* The first archive slot in use, or -1. */
 static inline s32 rob_get_first_arc(s32 *slots) {
     s32 value = -1;
@@ -1271,9 +1267,7 @@ void rob_init(Rob *rob, s32 chara_id, u32 mask, u32 mask2) {
         archive_set_enabled(0);
     }
 }
-/* fzgx:end rob_init */
 
-/* fzgx:begin rob_load */
 void rob_load(Rob *rob, s32 chara_id, u32 lod_mask, u32 color_mask) {
     char buf[0x40];
     s32 i;
@@ -1358,9 +1352,7 @@ void rob_load(Rob *rob, s32 chara_id, u32 lod_mask, u32 color_mask) {
     }
     rob_init(rob, chara_id, lod_mask, color_mask);
 }
-/* fzgx:end rob_load */
 
-/* fzgx:begin rob_load_without_arc */
 void rob_load_without_arc(Rob *rob, s32 idx, u32 mask, u32 color_mask) {
     rob->archives[0] = -1;
     rob->archives[1] = -1;
@@ -1369,9 +1361,7 @@ void rob_load_without_arc(Rob *rob, s32 idx, u32 mask, u32 color_mask) {
     rob->archives[4] = -1;
     rob_init(rob, idx, mask, color_mask);
 }
-/* fzgx:end rob_load_without_arc */
 
-/* fzgx:begin rob_free */
 static inline void rob_free_arc(s32 *slot) {
     if (*slot != -1) {
         ArchiveFreeARC(*slot);
@@ -1411,9 +1401,7 @@ void rob_free(Rob *rob) {
         rob->loaded = 0;
     }
 }
-/* fzgx:end rob_free */
 
-/* fzgx:begin rob_free_motions */
 void rob_free_motions(Rob *rob) {
     u32 i;
 
@@ -1427,9 +1415,7 @@ void rob_free_motions(Rob *rob) {
     }
     rob_free_motasglist(rob);
 }
-/* fzgx:end rob_free_motions */
 
-/* fzgx:begin RobExec */
 /* Static helper. MWCC inlines it into RobExec. The retail link removed its out-of-line copy (strip_allow.txt). */
 static void rob_blend_lip(Rob *rob) {
     f32 saved = rob->slots[ROB_LIP].skeleton->blend_frame;
@@ -1570,9 +1556,7 @@ void RobExec(void *context) {
     }
     rob->prev_lod = rob->lod;
 }
-/* fzgx:end RobExec */
 
-/* fzgx:begin rob_test_print_part */
 void rob_test_print_part(Rob *rob, RobSlot *slot, s32 is_selected) {
     char *name;
     char *fmt;
@@ -1616,15 +1600,11 @@ void rob_test_print_part(Rob *rob, RobSlot *slot, s32 is_selected) {
     debug_text_set_color(0xFF);
     debug_text_printf("%s \n", strtable_get(&slot->motions->names, slot->motion));
 }
-/* fzgx:end rob_test_print_part */
 
-/* fzgx:begin rob_test_is_viewing */
 u32 rob_test_is_viewing(void) {
     return rob_test_is_view_on;
 }
-/* fzgx:end rob_test_is_viewing */
 
-/* fzgx:begin rob_test_init */
 RobMotionQueue *rob_test_motion_list = &rob_test_motion_list_data;
 s32 rob_test_is_part_info_on = 1;
 void rob_test_init(void) {
@@ -1640,9 +1620,7 @@ void rob_test_init(void) {
     rob_test_talk_index = 0;
     rob_test_clear_motion_list(rob_test_motion_list);
 }
-/* fzgx:end rob_test_init */
 
-/* fzgx:begin rob_test_exec */
 static inline int rob_test_step_part_motion(Rob *rob, RobSlot *slot, s32 step) {
     s32 count;
     s32 id;
@@ -2002,9 +1980,7 @@ void rob_test_exec(Rob *rob) {
         rob_test_focus_camera(rob);
     }
 }
-/* fzgx:end rob_test_exec */
 
-/* fzgx:begin rob_test_exec_list_play */
 void rob_test_exec_list_play(Rob *rob) {
     char buf[0x40];
     u16 ids[20];
@@ -2315,32 +2291,22 @@ void rob_test_exec_list_play(Rob *rob) {
         rob_test_focus_camera(rob);
     }
 }
-/* fzgx:end rob_test_exec_list_play */
 
-/* fzgx:begin rob_test_set_bg_color */
 void rob_test_set_bg_color(void) {
     if (rob_test_needs_gray_clear != 0) {
         GXColor color = {0x40, 0x40, 0x40, 0xFF};
         render_claim_clear_color(color);
     }
 }
-/* fzgx:end rob_test_set_bg_color */
 
-/* fzgx:begin rob_draw */
 void rob_draw(Rob *rob) {
     rob_draw_common(rob, 0);
 }
-/* fzgx:end rob_draw */
 
-/* fzgx:begin RobDispClip */
 void RobDispClip(void *rob) {
     rob_draw_common(rob, 1);
 }
-/* fzgx:end RobDispClip */
 
-/* fzgx:begin rob_draw_common */
-#include "mathutil_lc.h"
-#include "mathutil_mtxA_get_translate_vec.h"
 f32 rob_wheel_prev_z_pos_x[2] = {0};
 f32 rob_wheel_prev_z_neg_x[2] = {0};
 
@@ -2669,7 +2635,6 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
         }
     }
 }
-/* fzgx:end rob_draw_common */
 
 /* Starts motion on a slot; the body also moves the motion list to it and starts the matching motion of every other slot. */
 static inline void rob_start_motion(Rob *rob, RobSlot *slot, u32 motion) {
@@ -2733,7 +2698,6 @@ static inline void rob_start_blend(Rob *rob, RobSlot *slot, u32 motion, f32 blen
     slot->motion = motion;
 }
 
-/* fzgx:begin rob_set_motion */
 void rob_set_motion(Rob *rob, RobSlot *slot, s32 motion) {
     MotaList *list;
     s32 value;
@@ -2760,9 +2724,7 @@ void rob_set_motion(Rob *rob, RobSlot *slot, s32 motion) {
     skl_set_motion(slot->skeleton, 0, motion);
     slot->motion = motion;
 }
-/* fzgx:end rob_set_motion */
 
-/* fzgx:begin rob_set_motion_by_name */
 void rob_set_motion_by_name(Rob *rob, RobSlot *slot, const char *name) {
     u32 id = strtable_find(&slot->skeleton->motions->names, name);
 
@@ -2771,9 +2733,7 @@ void rob_set_motion_by_name(Rob *rob, RobSlot *slot, const char *name) {
     }
     rob_start_motion(rob, slot, id);
 }
-/* fzgx:end rob_set_motion_by_name */
 
-/* fzgx:begin rob_blend_to_motion_by_name */
 // Starts the named motion on a slot, blending from the current one over the given number of frames.
 
 void rob_blend_to_motion_by_name(Rob *rob, RobSlot *slot, const char *name, f32 blend) {
@@ -2784,9 +2744,7 @@ void rob_blend_to_motion_by_name(Rob *rob, RobSlot *slot, const char *name, f32 
     }
     rob_start_blend(rob, slot, id, blend);
 }
-/* fzgx:end rob_blend_to_motion_by_name */
 
-/* fzgx:begin rob_set_part_motions */
 static inline char *rob_get_acce_motion_suffix(PartEntry *tbl, u32 n, u32 chara_id, u32 idx) {
     u32 j;
     for (j = 0; j < n; j++) {
@@ -2796,7 +2754,6 @@ static inline char *rob_get_acce_motion_suffix(PartEntry *tbl, u32 n, u32 chara_
     }
     return 0;
 }
-
 
 /* Starts the motion of that name, or the first motion of the part if it has none. */
 static inline void rob_start_named_motion(Rob *rob, RobSlot *s, const char *buf) {
@@ -2895,10 +2852,6 @@ void rob_set_part_motions(Rob *rob, const char *name) {
         }
     }
 }
-/* fzgx:end rob_set_part_motions */
-
-/* fzgx:begin rob_blend_part_motions */
-
 
 void rob_blend_part_motions(Rob *rob, const char *name, f32 blend) {
     char buf[0x40];
@@ -2981,9 +2934,7 @@ void rob_blend_part_motions(Rob *rob, const char *name, f32 blend) {
         }
     }
 }
-/* fzgx:end rob_blend_part_motions */
 
-/* fzgx:begin rob_get_motion_name */
 /* The name of the motion a slot plays. */
 char *rob_get_motion_name(RobSlot *slot) {
     if (slot == 0) {
@@ -2991,9 +2942,7 @@ char *rob_get_motion_name(RobSlot *slot) {
     }
     return strtable_get(&slot->motions->names, slot->motion);
 }
-/* fzgx:end rob_get_motion_name */
 
-/* fzgx:begin rob_is_motion_at_end */
 /* Has the motion of a slot ended? */
 s32 rob_is_motion_at_end(RobSlot *slot) {
     s32 result;
@@ -3008,9 +2957,7 @@ s32 rob_is_motion_at_end(RobSlot *slot) {
     }
     return result;
 }
-/* fzgx:end rob_is_motion_at_end */
 
-/* fzgx:begin rob_apply_root_motion */
 void rob_apply_root_motion(Rob *rob) {
     f32 new_x;
     f32 new_z;
@@ -3029,15 +2976,11 @@ void rob_apply_root_motion(Rob *rob) {
     rob->pos.x = new_x;
     rob->pos.z = new_z;
 }
-/* fzgx:end rob_apply_root_motion */
 
-/* fzgx:begin rob_test_clear_motion_list */
 void rob_test_clear_motion_list(RobMotionQueue *queue) {
     mem_util_set(queue, 0, sizeof(RobMotionQueue));
 }
-/* fzgx:end rob_test_clear_motion_list */
 
-/* fzgx:begin rob_test_init_motion_list */
 static inline void rob_set_body_motion(Rob *rob, u16 id) {
     s32 value;
     MotaGroup *group;
@@ -3093,9 +3036,7 @@ void rob_test_init_motion_list(Rob *rob, RobMotionQueue *queue) {
     }
     rob_set_body_motion(rob, queue->motions[0]);
 }
-/* fzgx:end rob_test_init_motion_list */
 
-/* fzgx:begin rob_test_play_motion_list */
 /* Moves on to the motion that the queue's clock points at, blending over the previous entry's time. */
 void rob_test_play_motion_list(Rob *rob, RobMotionQueue *queue) {
     s32 track_count;
@@ -3153,18 +3094,13 @@ void rob_test_play_motion_list(Rob *rob, RobMotionQueue *queue) {
         }
     }
 }
-/* fzgx:end rob_test_play_motion_list */
 
-/* fzgx:begin rob_test_advance_motion_list */
 void rob_test_advance_motion_list(RobMotionQueue *queue) {
     queue->frame += 1.0f;
     if (queue->frame >= queue->total) {
         queue->frame -= queue->total;
     }
 }
-/* fzgx:end rob_test_advance_motion_list */
-
-/* fzgx:begin rob_preload_skeletons */
 
 void rob_preload_skeletons(s32 id, u32 mask) {
     char *name;
@@ -3209,9 +3145,7 @@ void rob_preload_skeletons(s32 id, u32 mask) {
     }
     archive_change_dir("..");
 }
-/* fzgx:end rob_preload_skeletons */
 
-/* fzgx:begin rob_load_skeletons */
 void rob_load_skeletons(Rob *rob) {
     u32 face_lod_mask;
     RaceSelect *race_setup;
@@ -3301,9 +3235,7 @@ void rob_load_skeletons(Rob *rob) {
     }
     archive_change_dir("..");
 }
-/* fzgx:end rob_load_skeletons */
 
-/* fzgx:begin rob_free_skeletons */
 static inline void rob_free_skeleton(RobSlot *slot, s32 line) {
     if (slot->skeleton_file != NULL) {
         archive_free_file_data(slot->skeleton_file);
@@ -3328,17 +3260,13 @@ void rob_free_skeletons(Rob *rob) {
         rob_free_skeleton(&rob->accessories[i], 0xB54);
     }
 }
-/* fzgx:end rob_free_skeletons */
 
-/* fzgx:begin rob_preload_motion_file */
 void rob_preload_motion_file(const char *path) {
     archive_change_dir("motion");
     load_queue_file(path, LOAD_CMD_FILE);
     archive_change_dir("..");
 }
-/* fzgx:end rob_preload_motion_file */
 
-/* fzgx:begin rob_load_motion_table */
 /* Loads the motions of a slot. */
 void rob_load_motion_table(RobSlot *slot, const char *path) {
     archive_change_dir("motion");
@@ -3348,18 +3276,14 @@ void rob_load_motion_table(RobSlot *slot, const char *path) {
     }
     archive_change_dir("..");
 }
-/* fzgx:end rob_load_motion_table */
 
-/* fzgx:begin rob_free_motion_table */
 void rob_free_motion_table(RobSlot *slot) {
     if (slot->motions != 0) {
         archive_free_file_data(slot->motions);
         slot->motions = 0;
     }
 }
-/* fzgx:end rob_free_motion_table */
 
-/* fzgx:begin rob_load_or_preload_models */
 /* bit n of a mask counted from the most significant bit */
 
 void rob_load_or_preload_models(Rob *rob, s32 idx, u32 lod_mask, u32 color_mask, s32 is_preload) {
@@ -3466,9 +3390,7 @@ void rob_load_or_preload_models(Rob *rob, s32 idx, u32 lod_mask, u32 color_mask,
     }
 }
 #undef MASK_BIT
-/* fzgx:end rob_load_or_preload_models */
 
-/* fzgx:begin rob_load_models */
 /* Retail .data 27C50..27C87 holds these five formats right after rob_load_or_preload_models's strings and no retail function
    reads them: a static loader of the lod models that the retail link removed strip.txt. Its body is a
    reconstruction from its strings only. */
@@ -3482,15 +3404,11 @@ static void rob_format_lod_model_names(char *buf, char *name) {
 void rob_load_models(Rob *rob, u32 lod_mask, u32 color_mask) {
     rob_load_or_preload_models(rob, rob->character, lod_mask, color_mask, 0);
 }
-/* fzgx:end rob_load_models */
 
-/* fzgx:begin rob_preload_models */
 void rob_preload_models(s32 character, u32 lod_mask, u32 color_mask) {
     rob_load_or_preload_models(NULL, character, lod_mask, color_mask, 1);
 }
-/* fzgx:end rob_preload_models */
 
-/* fzgx:begin rob_free_models */
 void rob_free_models(Rob *rob) {
     int i;
     int j;
@@ -3520,9 +3438,7 @@ void rob_free_models(Rob *rob) {
         ArchiveSetCurrent(value);
     }
 }
-/* fzgx:end rob_free_models */
 
-/* fzgx:begin rob_load_motasglist */
 /* Loads the motion list and resolves the motion names it uses. */
 void rob_load_motasglist(Rob *rob, const char *path) {
     u32 i;
@@ -3545,9 +3461,7 @@ void rob_load_motasglist(Rob *rob, const char *path) {
     }
     archive_change_dir("..");
 }
-/* fzgx:end rob_load_motasglist */
 
-/* fzgx:begin rob_free_motasglist */
 void rob_free_motasglist(Rob *rob) {
     if (rob->motion_list_file != 0) {
         archive_free_file_data(rob->motion_list_file);
@@ -3561,9 +3475,7 @@ void rob_free_motasglist(Rob *rob) {
         rob->motion_list = 0;
     }
 }
-/* fzgx:end rob_free_motasglist */
 
-/* fzgx:begin rob_find_hand_motion_id */
 /* The hand motion of that name, plus one (motasglist_for_each_key_of_type callback). */
 u16 rob_find_hand_motion_id(void *context, const char *name) {
     Rob *rob = context;
@@ -3576,9 +3488,7 @@ u16 rob_find_hand_motion_id(void *context, const char *name) {
     rob->hand_motion = 0;
     return 0;
 }
-/* fzgx:end rob_find_hand_motion_id */
 
-/* fzgx:begin rob_find_face_motion_id */
 /* The face motion of that name, plus one (motasglist_for_each_key_of_type callback). */
 u16 rob_find_face_motion_id(void *context, const char *name) {
     Rob *rob = context;
@@ -3591,9 +3501,7 @@ u16 rob_find_face_motion_id(void *context, const char *name) {
     rob->face_motion = 0;
     return 0;
 }
-/* fzgx:end rob_find_face_motion_id */
 
-/* fzgx:begin rob_find_eye_motion_id */
 /* The eye motion of that name, plus one (motasglist_for_each_key_of_type callback). */
 u16 rob_find_eye_motion_id(void *context, const char *name) {
     Rob *rob = context;
@@ -3606,15 +3514,11 @@ u16 rob_find_eye_motion_id(void *context, const char *name) {
     rob->eye_motion = 0;
     return 0;
 }
-/* fzgx:end rob_find_eye_motion_id */
 
-/* fzgx:begin rob_find_acce_motion_id */
 u16 rob_find_acce_motion_id(void *context, const char *name) {
     return rob_find_acce_motion_id_by_index(context, name, rob_find_acce_index);
 }
-/* fzgx:end rob_find_acce_motion_id */
 
-/* fzgx:begin rob_find_acce_motion_id_by_index */
 u16 rob_find_acce_motion_id_by_index(Rob *rob, const char *name, s32 index) {
     if (rob->accessories[index].skeleton != 0 && rob->accessories[index].motions != 0) {
         rob->accessory_motions[index] = strtable_find(&rob->accessories[index].motions->names, "ACCE");
@@ -3624,9 +3528,7 @@ u16 rob_find_acce_motion_id_by_index(Rob *rob, const char *name, s32 index) {
     rob->accessory_motions[index] = 0;
     return 0;
 }
-/* fzgx:end rob_find_acce_motion_id_by_index */
 
-/* fzgx:begin rob_find_lip_motion_id */
 /* The lip motion of that name, plus one (motasglist_for_each_key_of_type callback). */
 u16 rob_find_lip_motion_id(void *context, const char *name) {
     Rob *rob = context;
@@ -3639,12 +3541,9 @@ u16 rob_find_lip_motion_id(void *context, const char *name) {
     rob->lip_motion = 0;
     return 0;
 }
-/* fzgx:end rob_find_lip_motion_id */
 
-/* fzgx:begin rob_draw_floor_grid */
 /* Unknown retail object: .rodata 4014 (-1.0f) between the 935E4 and rob_draw_floor_grid constants; no retail function reads it. */
 const f32 rob_pad_1 = -1.0f;
-#include "dolphin/GXVert.h"
 
 void rob_draw_floor_grid(Rob *rob) {
     GXColor grid_mat_color = {0x40, 0x40, 0x60, 0x80};
@@ -3701,16 +3600,12 @@ void rob_draw_floor_grid(Rob *rob) {
     }
 }
 
-/* fzgx:end rob_draw_floor_grid */
-
-/* fzgx:begin rob_test_focus_camera */
 /* Unknown retail object: .rodata 4028..407B, seven vectors between rob_draw_floor_grid's and rob_test_focus_camera's literals; no
    retail function reads them. */
 static const Vec3 rob_pad_2[7] = {
     {0.0f, 0.0f, -0.085f}, {0.0f, -0.085f, 0.0f}, {0.0f, 1.0f, 0.0f}, {1.0f, 0.0f, 0.0f},
     {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 1.0f}, {0.0f, 0.0f, 1.0f},
 };
-/* VIEWS */
 void rob_test_focus_camera(Rob *rob) {
     Vec3 eye;
     Vec3 at;
@@ -3773,9 +3668,7 @@ void rob_test_focus_camera(Rob *rob) {
 
     free_camera_set_view(&eye, &at, 0);
 }
-/* fzgx:end rob_test_focus_camera */
 
-/* fzgx:begin rob_find_motasglist_item */
 /* The entry of a motion list group that is called name, or -1. */
 s32 rob_find_motasglist_item(MotaList *list, s32 track_index, const char *name) {
     MotaGroup *group = motasglist_get_track(list, track_index);
@@ -3790,9 +3683,7 @@ s32 rob_find_motasglist_item(MotaList *list, s32 track_index, const char *name) 
     }
     return -1;
 }
-/* fzgx:end rob_find_motasglist_item */
 
-/* fzgx:begin rob_start_talk */
 /* Says the named line. */
 void rob_start_talk(Rob *rob, const char *name) {
     rob_stop_talk(rob);
@@ -3800,17 +3691,13 @@ void rob_start_talk(Rob *rob, const char *name) {
         return;
     }
 }
-/* fzgx:end rob_start_talk */
 
-/* fzgx:begin rob_stop_talk */
 void rob_stop_talk(Rob *rob) {
     if (rob_free_talk(rob) == 0) {
         ADXT_Stop(sound_streams->voice);
     }
 }
-/* fzgx:end rob_stop_talk */
 
-/* fzgx:begin rob_update_talk */
 void rob_update_talk(Rob *rob) {
     char path[64];
     MotionRange blendIn;
@@ -3906,9 +3793,7 @@ void rob_update_talk(Rob *rob) {
         }
     }
 }
-/* fzgx:end rob_update_talk */
 
-/* fzgx:begin rob_draw_meka_fire */
 RobFlame rob_meka_fire_points[8] = {
     {{-0.019215f, 0.004005f, 0.0265f}, "FIRE1"},
     {{-0.019215f, 0.004005f, -0.0265f}, "FIRE1"},
@@ -4030,9 +3915,7 @@ void rob_draw_meka_fire(Rob *rob, Skeleton *skeleton) {
         if (index + draw_i < 0x1000) objput_queue_model_at_entry(model, index + draw_i);
     }
 }
-/* fzgx:end rob_draw_meka_fire */
 
-/* fzgx:begin rob_load_lip_archive */
 #if VERSION == VERSION_PAL
 #endif
 /* Loads the lip archive of a talk. */
@@ -4053,9 +3936,7 @@ s16 rob_load_lip_archive(Rob *rob, s16 index) {
     rob->speech.archive = archive_load(buffer);
     return rob->speech.archive;
 }
-/* fzgx:end rob_load_lip_archive */
 
-/* fzgx:begin rob_load_talk */
 u8 rob_load_talk(Rob *rob, const char *name) {
     RobLipFile *file = 0;
     char path[0x40];
@@ -4094,9 +3975,7 @@ u8 rob_load_talk(Rob *rob, const char *name) {
     strcpy(rob->speech.name, name);
     return 1;
 }
-/* fzgx:end rob_load_talk */
 
-/* fzgx:begin rob_free_talk */
 s16 rob_free_talk(Rob *rob) {
     RobSpeech *speech = &rob->speech;
     s32 archive;
@@ -4115,9 +3994,7 @@ s16 rob_free_talk(Rob *rob) {
     speech->archive = archive;
     return 1;
 }
-/* fzgx:end rob_free_talk */
 
-/* fzgx:begin rob_free_lip_archive */
 s32 rob_free_lip_archive(s16 archive) {
     s16 id = archive;
 
@@ -4127,4 +4004,3 @@ s32 rob_free_lip_archive(s16 archive) {
     }
     return 0;
 }
-/* fzgx:end rob_free_lip_archive */

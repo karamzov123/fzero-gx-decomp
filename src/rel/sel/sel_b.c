@@ -92,21 +92,14 @@ enum {
 #include "game/language.h"
 #include "game/car_id.h"
 
-
-// sel_car_map: .bss size 0x390, 13 refs from sel.c
-
-
 extern u8 sel_record_course_id;
 #include "rel/sel/slot_kind.h"
 #include "game/sel_machine_config.h"
 #include "minmax.h"
 
-
 extern u8 sel_garage_loaded_flags[0x10];
 
-
 extern s8 sel_is_course_selectable[0x70];
-
 
 #include "font.h"
 #include "rel/main_rel/globals.h"
@@ -663,7 +656,6 @@ u32 sel_card_all_data_ready;
 u32 sel_challenger_waiting_shown[2];
 f32 sel_engine_text_offset[0x67];
 
-/* fzgx:begin sel_disp_vs_player_num_menu */
 void sel_disp_vs_player_num_menu(void) {
     u32 flags;
     f32 slide_half;
@@ -783,9 +775,6 @@ void sel_disp_vs_player_num_menu(void) {
         }
     }
 }
-/* fzgx:end sel_disp_vs_player_num_menu */
-
-/* fzgx:begin sel_disp_class_menu */
 
 void sel_disp_class_menu(void) {
     /* Unused initialized local: retail keeps its initializer (.rodata 0x98..0xA8, the values of sel_disp_vs_debug_text's options). */
@@ -874,10 +863,6 @@ void sel_disp_class_menu(void) {
     }
 }
 
-/* fzgx:end sel_disp_class_menu */
-
-/* fzgx:begin sel_disp_time_attack_menu */
-
 void sel_disp_time_attack_menu(void) {
     FontDrawPacket pkt;
     f32 alpha;
@@ -956,9 +941,7 @@ void sel_disp_time_attack_menu(void) {
         }
     }
 }
-/* fzgx:end sel_disp_time_attack_menu */
 
-/* fzgx:begin sel_disp_vs_debug_text */
 void sel_disp_vs_debug_text(RaceSelect *select) {
     /* Unused initialized local: retail keeps its initializer (.rodata 0xB8..0xD0, the values of the cup name table). */
     s16 mode_names[12] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
@@ -1002,10 +985,6 @@ void sel_disp_vs_debug_text(RaceSelect *select) {
     }
     }
 }
-
-/* fzgx:end sel_disp_vs_debug_text */
-
-/* fzgx:begin SelModeDisp */
 
 void SelModeDisp(void *context) {
     s32 active;
@@ -1081,9 +1060,6 @@ void SelModeDisp(void *context) {
     }
 }
 
-/* fzgx:end SelModeDisp */
-
-/* fzgx:begin sel_disp_mode_common */
 void sel_disp_mode_common(void) {
     RaceSelectScreen *item;
     s16 i;
@@ -1126,12 +1102,8 @@ void sel_disp_mode_common(void) {
         sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER);
     }
 }
-/* fzgx:end sel_disp_mode_common */
-
-/* fzgx:begin sel_disp_ac_mode_menu */
 
 #define WAVE() mathutil_sin((s32)(16384.0f + (f32)(65536.0f * (f32)(game_menu_frame_count % 60)) / 60.0f))
-
 
 #define COLOR(c, v) packet.color.c = (u8)((v) + (f32)((v) * WAVE()))
 
@@ -1278,9 +1250,7 @@ void sel_disp_ac_mode_menu(void) {
 }
 #undef WAVE
 #undef COLOR
-/* fzgx:end sel_disp_ac_mode_menu */
 
-/* fzgx:begin sel_disp_ac_steering_wheel */
 void sel_disp_ac_steering_wheel(s32 x_offset, s32 angle) {
     FontDrawPacket pkt;
     s32 phase;
@@ -1329,9 +1299,7 @@ void sel_disp_ac_steering_wheel(s32 x_offset, s32 angle) {
         i += 1;
     }
 }
-/* fzgx:end sel_disp_ac_steering_wheel */
 
-/* fzgx:begin SelCourseDisp */
 /* LOST CODE (docs/LOST_CODE.md): the function that used 0.07 is gone. Only that number is left.
  * STRIPPED-FUNCTION STAND-IN, not original code (a stand-in the link strips).
  * Pool 0x1D4: 0.07f, the only trace of a function the linker stripped here. F-Zero AX (disc GFZJ8P Rev C,
@@ -1542,9 +1510,7 @@ void SelCourseDisp(void *context) {
     }
     if ((race_select.mode == RACE_MODE_TIME_ATTACK || race_select.mode == SELECT_MODE_AX_TIME_ATTACK) && mode == 1) ghost_update_select_menu();
 }
-/* fzgx:end SelCourseDisp */
 
-/* fzgx:begin sel_disp_car_name_grid */
 void sel_disp_car_name_grid(RaceSelect *select, f32 x, f32 y, f32 sx, f32 sy) {
     s16 k;
     s16 i;
@@ -1624,9 +1590,7 @@ static void sel_stripped_card_report(const char **s) {
     s[7] = "OK";
     s[8] = "  ";
 }
-/* fzgx:end sel_disp_car_name_grid */
 
-/* fzgx:begin SelCarMapDisp */
 void SelCarMapDisp(void *context) {
     if ((race_select.flags & SELECT_AX) != 0 &&
         sels_use_normal_car_map == 0) {
@@ -1635,9 +1599,7 @@ void SelCarMapDisp(void *context) {
         sel_disp_car_map();
     }
 }
-/* fzgx:end SelCarMapDisp */
 
-/* fzgx:begin sel_disp_car_map_ac */
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone, perhaps the memory card and pad
  * report.
  * STRIPPED-FUNCTION STAND-IN, not original code (a stand-in the link strips).
@@ -1685,9 +1647,7 @@ void sel_disp_car_map_ac(void) {
     sels_disp_car_weight(idx, 0, 1);
     sels_disp_car_ratings(val, idx, 0, 373.0f, 354.0f, 68.0f, 1.0f, 1.0f);
 }
-/* fzgx:end sel_disp_car_map_ac */
 
-/* fzgx:begin sel_disp_car_map */
 void sel_disp_car_map(void) {
     RaceSelect *state;
     u32 flags;
@@ -1801,9 +1761,7 @@ void sel_disp_car_map(void) {
 }
 #undef XS
 #undef YS
-/* fzgx:end sel_disp_car_map */
 
-/* fzgx:begin sel_disp_player_windows */
 void sel_disp_player_windows(void) {
     FontDrawPacket pkt;
     const FontDrawPacket *font;
@@ -1894,9 +1852,7 @@ void sel_disp_player_windows(void) {
         i++;
     }
 }
-/* fzgx:end sel_disp_player_windows */
 
-/* fzgx:begin sel_disp_mode_title */
 void sel_disp_mode_title(void) {
     FontDrawPacket local = sprite_default_packet;
 
@@ -1907,9 +1863,7 @@ void sel_disp_mode_title(void) {
     local.flags = SPRITE_CENTER;
     SprToBuf(&local);
 }
-/* fzgx:end sel_disp_mode_title */
 
-/* fzgx:begin sel_disp_cup_title */
 void sel_disp_cup_title(void) {
     FontDrawPacket local = sprite_default_packet;
 
@@ -1920,9 +1874,7 @@ void sel_disp_cup_title(void) {
     local.flags = SPRITE_CENTER;
     SprToBuf(&local);
 }
-/* fzgx:end sel_disp_cup_title */
 
-/* fzgx:begin sel_disp_course_title */
 void sel_disp_course_title(void) {
     FontDrawPacket local = sprite_default_packet;
 
@@ -1933,9 +1885,7 @@ void sel_disp_course_title(void) {
     local.flags = SPRITE_CENTER;
     SprToBuf(&local);
 }
-/* fzgx:end sel_disp_course_title */
 
-/* fzgx:begin sel_disp_car_title */
 void sel_disp_car_title(void) {
     FontDrawPacket local = sprite_default_packet;
 
@@ -1946,9 +1896,7 @@ void sel_disp_car_title(void) {
     local.flags = SPRITE_CENTER;
     SprToBuf(&local);
 }
-/* fzgx:end sel_disp_car_title */
 
-/* fzgx:begin sel_disp_car_pilot_windows */
 void sel_disp_car_pilot_windows(void) {
     FontDrawPacket packet;
     s32 xs[2];
@@ -2035,9 +1983,7 @@ static void sel_disp_wave_rings(void) {
         sprite_draw_now(&params);
     }
 }
-/* fzgx:end sel_disp_car_pilot_windows */
 
-/* fzgx:begin sel_disp_car_map_cells */
 void sel_disp_car_map_cells(void) {
     s16 xs[19] = {-100, -100, -100, -100, 49, 105, 159, 213, 267, 321, 375, 429, 483, 537, 594, 1000, 1000, 1000, 1000};
     FontDrawPacket packet;
@@ -2158,9 +2104,7 @@ void sel_disp_car_map_cells(void) {
         }
     }
 }
-/* fzgx:end sel_disp_car_map_cells */
 
-/* fzgx:begin sel_disp_car_map_cells_ac */
 void sel_disp_car_map_cells_ac(void) {
     s64 serial;
     s64 cell_serial;
@@ -2273,9 +2217,6 @@ void sel_disp_car_map_cells_ac(void) {
     packet.y = 298.0f;
     SprToBuf(&packet);
 }
-/* fzgx:end sel_disp_car_map_cells_ac */
-
-/* fzgx:begin sel_disp_car_cursors */
 
 /* The per-player icon follows F-Zero AX (disc GFZJ8P Rev C, fzD.sel.rel, 0x9001722c), the little-optimized build of
  * this loop: it is written out here, not in a helper, with the position and the scale as structs, and the second
@@ -2490,9 +2431,6 @@ void sel_disp_car_cursors(void) {
     mem_util_copy(&sel_car_map, backup, sizeof(backup));
 }
 
-/* fzgx:end sel_disp_car_cursors */
-
-/* fzgx:begin sel_disp_car_map_view */
 void sel_disp_car_map_view(void) {
     RaceSelect *state = &race_select;
     FontDrawPacket packet;
@@ -2528,9 +2466,6 @@ void sel_disp_car_map_view(void) {
     sprite_add_pixels(&packet, sel_car_map_view[0].format, sel_car_map_view[0].texture_width, sel_car_map_view[0].texture_height,
                sel_car_map_view[0].image);
 }
-/* fzgx:end sel_disp_car_map_view */
-
-/* fzgx:begin sel_noise_vertex_callback */
 
 static void sel_update_noise(void) {
     if (game_frame_count % 3 == 0) {
@@ -2582,9 +2517,6 @@ void sel_noise_vertex_callback(const FontDrawPacket *packet, FontVertex *vertice
     GXLoadPosMtxImm(mtx, GX_PNMTX0);
     GXLoadTexMtxImm(mtx, GX_TEXMTX0, GX_MTX2x4);
 }
-/* fzgx:end sel_noise_vertex_callback */
-
-/* fzgx:begin sel_car_map_view_callback */
 
 s32 sel_car_map_view_callback(void *context) {
     Vec3 *grid_pos = context;
@@ -2815,9 +2747,6 @@ s32 sel_car_map_view_callback(void *context) {
     return 0;
 }
 
-/* fzgx:end sel_car_map_view_callback */
-
-/* fzgx:begin sel_disp_player_window_numbers */
 void sel_disp_player_window_numbers(void) {
     FontDrawPacket packet;
     s32 i;
@@ -2834,9 +2763,7 @@ void sel_disp_player_window_numbers(void) {
         SprToBuf(&packet);
     }
 }
-/* fzgx:end sel_disp_player_window_numbers */
 
-/* fzgx:begin sel_disp_player_window_car */
 void sel_disp_player_window_car(s16 player, u8 window, s32 unavailable) {
     FontDrawPacket packet;
     u64 x;
@@ -2871,9 +2798,7 @@ void sel_disp_player_window_car(s16 player, u8 window, s32 unavailable) {
     sels_disp_pilot_name((s32)x + 0xA3, 0x1A9, TEXT_RIGHT, id, unavailable, 0.48f, 0.5833333f);
     sels_disp_pilot_name_japanese_fit((s16)((u32)x + 0xA3), 0x1B9, TEXT_RIGHT, id, (s16)main_language, unavailable, 0x88, 0.6f, 0.6f);
 }
-/* fzgx:end sel_disp_player_window_car */
 
-/* fzgx:begin SelComDisp */
 void SelComDisp(void *task) {
     f32 text_scale;
     f32 x;
@@ -2892,9 +2817,7 @@ void SelComDisp(void *task) {
         sprite_draw_text_in_frame(0, x, 240.0f, 0.1f, 20.0f, 1.25f, "Now receiving players' data.");
     }
 }
-/* fzgx:end SelComDisp */
 
-/* fzgx:begin SelSinglecheckDisp */
 void SelSinglecheckDisp(void *context) {
     f32 text_scale;
     f32 x;
@@ -2913,9 +2836,7 @@ void SelSinglecheckDisp(void *context) {
         sprite_draw_text_in_frame(0, x, 240.0f, 0.1f, 20.0f, 1.25f, "Wait a Moment...");
     }
 }
-/* fzgx:end SelSinglecheckDisp */
 
-/* fzgx:begin sel_disp_mode_menu */
 /* Unknown retail object (.data 0x5F30): seven icon entries that no retail function reads. The entries hold
  * a screen position, two image ids and an index. Defined here so the .data layout matches retail. */
 typedef struct SelIconLayout {
@@ -3178,9 +3099,6 @@ void sel_disp_mode_menu(void) {
     }
 }
 
-/* fzgx:end sel_disp_mode_menu */
-
-/* fzgx:begin sel_disp_course_cursor */
 static inline void sel_init_course_cursor_packet(FontDrawPacket *packet, u32 mode, u32 image) {
     static const GXColor color = {255, 0, 255, 0};
     packet->image = image;
@@ -3241,9 +3159,7 @@ void sel_disp_course_cursor(s32 x, s32 y, s32 w, s32 h, f32 alpha) {
     packet.flags = SPRITE_FLIP_X | SPRITE_FLIP_Y | SPRITE_TOP_LEFT;
     SprToBuf(&packet);
 }
-/* fzgx:end sel_disp_course_cursor */
 
-/* fzgx:begin sel_disp_cup_menu */
 static inline s32 sel_clamp_cup(s16 cup) {
     if (cup < 0) return 0;
     return MIN(5, cup);
@@ -3484,9 +3400,7 @@ void sel_disp_cup_menu(RaceSelect *state) {
     }
 }
 #undef NAME
-/* fzgx:end sel_disp_cup_menu */
 
-/* fzgx:begin sel_disp_course_menu */
 void sel_disp_course_menu(RaceSelect *input, u32 draw_model) {
     s32 i;
     RaceSelect *select;
@@ -3621,9 +3535,7 @@ void sel_disp_course_menu(RaceSelect *input, u32 draw_model) {
         sel_disp_course_model(select, 0);
     }
 }
-/* fzgx:end sel_disp_course_menu */
 
-/* fzgx:begin sel_is_course_owned */
 int sel_is_course_owned(s16 value) {
     switch (value) {
     case 0x24:
@@ -3642,9 +3554,7 @@ int sel_is_course_owned(s16 value) {
         return 1;
     }
 }
-/* fzgx:end sel_is_course_owned */
 
-/* fzgx:begin sel_disp_ac_course_menu */
 static inline GXColor fade_color(GXColor c, f32 a) {
     c.r = a;
     c.g = a;
@@ -4047,9 +3957,7 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
         }
     }
 }
-/* fzgx:end sel_disp_ac_course_menu */
 
-/* fzgx:begin sel_disp_course_model */
 void sel_disp_course_model(const RaceSelect *select, s32 x_offset) {
     if (sel_is_course_selectable[select->course] != 0) {
         if (select->flags & SELECT_AX) {
@@ -4061,9 +3969,7 @@ void sel_disp_course_model(const RaceSelect *select, s32 x_offset) {
         }
     }
 }
-/* fzgx:end sel_disp_course_model */
 
-/* fzgx:begin sel_disp_ac_entries */
 void sel_disp_ac_entries(void) {
     int i;
     SelAcPlayer entry;
@@ -4083,9 +3989,7 @@ void sel_disp_ac_entries(void) {
         }
     }
 }
-/* fzgx:end sel_disp_ac_entries */
 
-/* fzgx:begin sel_disp_ac_ghost_choice */
 /* Ghost menu names, five rows of six languages (pool 0x728..0x79C). No retail code reads the table, but
  * retail keeps it and its strings, so the original defined it here. */
 const char *const sel_ghost_option_names[5][6] = {
@@ -4189,9 +4093,7 @@ void sel_disp_ac_ghost_choice(s32 blink) {
         }
     }
 }
-/* fzgx:end sel_disp_ac_ghost_choice */
 
-/* fzgx:begin sel_disp_ac_course_record */
 void sel_disp_ac_course_record(const RaceSelect *select, s32 x, s32 y) {
     FontDrawPacket packet;
     AxCourseRecord rec;
@@ -4379,9 +4281,6 @@ void sel_disp_ac_course_record(const RaceSelect *select, s32 x, s32 y) {
         }
     }
 }
-/* fzgx:end sel_disp_ac_course_record */
-
-/* fzgx:begin sel_disp_left_right_arrows */
 
 void sel_disp_left_right_arrows(const RaceSelect *select, s32 y) {
     s16 move_time;
@@ -4416,9 +4315,6 @@ void sel_disp_left_right_arrows(const RaceSelect *select, s32 y) {
     }
 }
 
-/* fzgx:end sel_disp_left_right_arrows */
-
-/* fzgx:begin sel_disp_side_arrow */
 void sel_disp_side_arrow(s32 x, s32 y, f32 t, s32 flag) {
     FontDrawPacket packet;
     static const GXColor color = {0, 240, 240, 255};
@@ -4443,9 +4339,7 @@ void sel_disp_side_arrow(s32 x, s32 y, f32 t, s32 flag) {
         SprToBuf(&packet);
     }
 }
-/* fzgx:end sel_disp_side_arrow */
 
-/* fzgx:begin sel_disp_car_view */
 void sel_disp_car_view(void) {
     FontDrawPacket desc;
     SelMachineConfig param;
@@ -4494,9 +4388,7 @@ void sel_disp_car_view(void) {
     param.unavailable[param.player] = !!(sel_car_map[row][col].flags & CELL_UNAVAILABLE);
     render_view_draw_as_sprite(sel_car_views, &desc, (RenderViewCallback)sels_car_view_callback, &param);
 }
-/* fzgx:end sel_disp_car_view */
 
-/* fzgx:begin sel_disp_car_view_ac */
 void sel_disp_car_view_ac(void) {
     s16 car;
     s16 a;
@@ -4534,9 +4426,7 @@ void sel_disp_car_view_ac(void) {
     desc.unavailable[desc.player] = (sel_car_map[b][a].flags & CELL_UNAVAILABLE) != 0;
     render_view_draw_as_sprite(sel_car_views, &init, (RenderViewCallback)sels_car_view_callback, &desc);
 }
-/* fzgx:end sel_disp_car_view_ac */
 
-/* fzgx:begin sel_car_view_vertex_callback */
 void sel_car_view_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices) {
     GXColor color;
 
@@ -4546,9 +4436,7 @@ void sel_car_view_vertex_callback(const FontDrawPacket *packet, FontVertex *vert
     gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_TEXA, GX_CA_ZERO, GX_CA_KONST, GX_CA_ZERO);
     gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_COMP_RGB8_GT, GX_TB_ZERO, GX_CS_SCALE_1, 0, GX_TEVPREV);
 }
-/* fzgx:end sel_car_view_vertex_callback */
 
-/* fzgx:begin sel_disp_pilot_view */
 /* label x: right-aligned against the screen edge, narrower in widescreen */
 
 #define SEL_LABEL_X() (640.0f - (f32)(screen_is_wide() ? 0x48 : 0x58))
@@ -4626,9 +4514,7 @@ void sel_disp_pilot_view(void) {
     }
 }
 #undef SEL_LABEL_X
-/* fzgx:end sel_disp_pilot_view */
 
-/* fzgx:begin sel_disp_pilot_view_ac */
 /* FILE-SCOPE */
 void sel_disp_pilot_view_ac(void) {
     s8 *tab;
@@ -4668,9 +4554,6 @@ void sel_disp_pilot_view_ac(void) {
 
     sprite_add_pixels(&view_pkt, p->format, p->texture_width, p->texture_height, p->image);
 }
-/* fzgx:end sel_disp_pilot_view_ac */
-
-/* fzgx:begin sel_pilot_view_callback */
 
 s32 sel_pilot_view_callback(void *context) {
     s16 *id = context;
@@ -4698,9 +4581,7 @@ s32 sel_pilot_view_callback(void *context) {
     }
     return 0;
 }
-/* fzgx:end sel_pilot_view_callback */
 
-/* fzgx:begin sel_pilot_view_callback_ac */
 s32 sel_pilot_view_callback_ac(void *context) {
     s16 *id = context;
     s16 k = sels_get_car_chara_id(race_select.players[*id].car);
@@ -4776,25 +4657,19 @@ s32 sel_pilot_view_callback_ac(void *context) {
     }
     return 0;
 }
-/* fzgx:end sel_pilot_view_callback_ac */
 
-/* fzgx:begin sel_window_cover_vertex_callback */
 void sel_window_cover_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices) {
     ScreenRect *rect = &sel_window_cover_rects[(s16)packet->vertex_callback_param];
 
     gx_cache_set_scissor(rect->x, rect->y, rect->width, rect->height);
 }
-/* fzgx:end sel_window_cover_vertex_callback */
 
-/* fzgx:begin sel_circle_cover_vertex_callback */
 void sel_circle_cover_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices) {
     ScreenRect *rect = &sel_circle_cover_rects[(s16)packet->vertex_callback_param];
 
     gx_cache_set_scissor(rect->x, rect->y, rect->width, rect->height);
 }
-/* fzgx:end sel_circle_cover_vertex_callback */
 
-/* fzgx:begin sel_disp_player_window_covers */
 static void sel_disp_window_cover(u8 player, f32 t, s16 x, f32 y) {
     FontDrawPacket packet;
     f32 scale;
@@ -4874,9 +4749,7 @@ void sel_disp_player_window_covers(s16 player, u8 window) {
     sel_disp_window_cover(window, t, window * 150 + 23, 340.0f);
     sel_disp_circle_cover(window, t, window * 150 + 15, 335.0f);
 }
-/* fzgx:end sel_disp_player_window_covers */
 
-/* fzgx:begin sel_disp_player_window_pilots */
 void sel_disp_player_window_pilots(void) {
     s16 i;
     s16 column;
@@ -4937,9 +4810,7 @@ void sel_disp_player_window_pilots(void) {
         }
     }
 }
-/* fzgx:end sel_disp_player_window_pilots */
 
-/* fzgx:begin sel_player_window_pilot_view_callback */
 s32 sel_player_window_pilot_view_callback(void *context) {
     s16 *id = context;
     Vec3 pos;
@@ -4964,9 +4835,7 @@ s32 sel_player_window_pilot_view_callback(void *context) {
     }
     return 0;
 }
-/* fzgx:end sel_player_window_pilot_view_callback */
 
-/* fzgx:begin sel_disp_magcard_data_message */
 void sel_disp_magcard_data_message(s16 x, s16 y) {
     f32 green;
     f32 blue;
@@ -5053,9 +4922,7 @@ void sel_disp_magcard_data_message(s16 x, s16 y) {
         font_printf(sel_get_message(0, (s16)main_language));
     }
 }
-/* fzgx:end sel_disp_magcard_data_message */
 
-/* fzgx:begin SelMagCardDataDisp */
 void SelMagCardDataDisp(void *context) {
     SelMachineConfig config;
     FontDrawPacket desc;
@@ -5158,9 +5025,7 @@ void SelMagCardDataDisp(void *context) {
     last.image = BMP_RANK_ICON;
     sprite_draw_rank_icon(&last, 0);
 }
-/* fzgx:end SelMagCardDataDisp */
 
-/* fzgx:begin SelCautionDisp */
 void SelCautionDisp(void *context) {
     FontDrawPacket packet;
 
@@ -5200,47 +5065,30 @@ void SelCautionDisp(void *context) {
     packet.image = BMP_SELAF_B_PLAY_M_1;
     SprToBuf(&packet);
 }
-/* fzgx:end SelCautionDisp */
-
-/* fzgx:begin SelMagCardCheckDisp */
 
 void SelMagCardCheckDisp(void *context) {
 }
-/* fzgx:end SelMagCardCheckDisp */
-
-/* fzgx:begin SelMagCardBuyDisp */
 
 void SelMagCardBuyDisp(void *context) {
 }
-/* fzgx:end SelMagCardBuyDisp */
-
-/* fzgx:begin SelMagCardSucceedDisp */
 
 void SelMagCardSucceedDisp(void *context) {
 }
-/* fzgx:end SelMagCardSucceedDisp */
 
-/* fzgx:begin SelMagNameInputDisp */
 void SelMagNameInputDisp(void *context) {
     sels_disp_time_left();
 }
-/* fzgx:end SelMagNameInputDisp */
 
-/* fzgx:begin SelChallengerStandbyDisp */
 void SelChallengerStandbyDisp(void *context) {
     sels_disp_time_left();
     sel_disp_challenger_common();
 }
-/* fzgx:end SelChallengerStandbyDisp */
 
-/* fzgx:begin SelChallengerWaitDisp */
 void SelChallengerWaitDisp(void *context) {
     sels_disp_time_left();
     sel_disp_challenger_common();
 }
-/* fzgx:end SelChallengerWaitDisp */
 
-/* fzgx:begin sel_disp_challenger_common */
 char *sel_captions_waiting_new_challenger[6] = {"Waiting for a new challenger", "", "", "", "", "\x91\xCE\x90\xED\x8E\xD2\x82\xF0\x91\xD2\x82\xC1\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B"};
 char *sel_captions_waiting_new_challengers[6] = {"Waiting for new challengers", "", "", "", "", "\x91\xCE\x90\xED\x8E\xD2\x82\xF0\x91\xD2\x82\xC1\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B"};
 
@@ -5409,9 +5257,7 @@ void sel_disp_challenger_common(void) {
         sel_disp_challenger_entry(e);
     }
 }
-/* fzgx:end sel_disp_challenger_common */
 
-/* fzgx:begin sel_disp_card_all_frame */
 void sel_disp_card_all_frame(void) {
     FontDrawPacket packet;
     f32 bottom_mirror_z;
@@ -5517,9 +5363,6 @@ void sel_disp_card_all_frame(void) {
     packet.alpha = 0.5f;
     SprToBuf(&packet);
 }
-/* fzgx:end sel_disp_card_all_frame */
-
-/* fzgx:begin sel_disp_magcard_data_row */
 
 void sel_disp_magcard_data_row(u32 x, u32 y, const struct SelCardDataRow *row, ...) {
     char text[512];
@@ -5571,9 +5414,7 @@ void sel_disp_magcard_data_row(u32 x, u32 y, const struct SelCardDataRow *row, .
     font_set_z(10.0f);
     font_print_fit_width(176.0f, text);
 }
-/* fzgx:end sel_disp_magcard_data_row */
 
-/* fzgx:begin sel_disp_ac_entry */
 char *sel_captions_pilot_rank_points[3][6] = {
     {"PILOT RANK", NULL, NULL, NULL, NULL, "PILOT RANK"},
     {"PILOT POINT", NULL, NULL, NULL, NULL, "PILOT POINT"},
@@ -5831,9 +5672,7 @@ void sel_disp_ac_entry(SelAcPlayer *entry) {
         font_printf_fit_width(50.0f, "%s%s", buf, sel_captions_percent_unit[main_language]);
     }
 }
-/* fzgx:end sel_disp_ac_entry */
 
-/* fzgx:begin sel_disp_challenger_entry */
 /* The cursor locals follow F-Zero AX (disc GFZJ8P Rev C, fzD.sel.rel, 0x90027258), the little-optimized build of
  * this function: the two halves share one column (x), one line (y) and one counter, the column is set once per half
  * and the calls subtract from it, and b is reused for the line the two columns start from. The numbers are GX's. */
@@ -6150,9 +5989,7 @@ void sel_disp_challenger_entry(SelAcPlayer *entry) {
         }
     }
 }
-/* fzgx:end sel_disp_challenger_entry */
 
-/* fzgx:begin sel_disp_challenger_title */
 void sel_disp_challenger_title(void) {
     FontDrawPacket loc;
 
@@ -6164,9 +6001,7 @@ void sel_disp_challenger_title(void) {
     loc.flags = SPRITE_CENTER;
     SprToBuf(&loc);
 }
-/* fzgx:end sel_disp_challenger_title */
 
-/* fzgx:begin SelCardAllDisp */
 void SelCardAllDisp(void *context) {
     
     s32 old_page;
@@ -6199,9 +6034,7 @@ void SelCardAllDisp(void *context) {
     sel_disp_card_all_message_box(sel_card_all_page, sel_card_all_slide_timer, 0);
     sel_disp_card_all_memcard_status();
 }
-/* fzgx:end SelCardAllDisp */
 
-/* fzgx:begin sel_get_card_all_page */
 int sel_get_card_all_page(int state, int use_second_page, int is_available) {
     int result;
 
@@ -6283,9 +6116,7 @@ int sel_get_card_all_page(int state, int use_second_page, int is_available) {
     }
     return result;
 }
-/* fzgx:end sel_get_card_all_page */
 
-/* fzgx:begin sel_disp_card_all_heading */
 /* Unknown retail object: .rodata 0x111C..0x11B0, initializers of a function the link stripped. No surviving reader. */
 static const u32 sel_unread_card_all_words[37] = {0x00000000, 0x606060FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0x43A20000, 0x43EC8000, 0x439B8000, 0x43990000, 0x439C0000, 0x43CE0000, 0x43D10000, 0x43988000, 0x43C58000, 0x43C90000};
 void sel_disp_card_all_heading(const char *text) {
@@ -6297,9 +6128,7 @@ void sel_disp_card_all_heading(const char *text) {
     font_set_space_scale(0.5f);
     font_printf(text);
 }
-/* fzgx:end sel_disp_card_all_heading */
 
-/* fzgx:begin sel_fill_card_all_dialog */
 s32 sel_fill_card_all_dialog(s32 page, SelectDialog *dialog) {
     mem_util_set(dialog, 0, sizeof(*dialog));
     if (((u32)(page - 0x64) <= 1) || ((u32)(page - 1) <= 2) || ((u32)(page - 5) <= 1) || (page == 7)) {
@@ -6356,9 +6185,6 @@ s32 sel_fill_card_all_dialog(s32 page, SelectDialog *dialog) {
     }
     return 0;
 }
-/* fzgx:end sel_fill_card_all_dialog */
-
-/* fzgx:begin sel_disp_card_all_dialog */
 
 void sel_disp_card_all_dialog(s32 page, u32 slide_timer, s32 is_sliding_out, f32 alpha) {
     s32 x_offset;
@@ -6455,9 +6281,7 @@ void sel_disp_card_all_dialog(s32 page, u32 slide_timer, s32 is_sliding_out, f32
         sel_disp_card_all_dialog_panel(&dialog->panels[1], alpha);
     }
 }
-/* fzgx:end sel_disp_card_all_dialog */
 
-/* fzgx:begin sel_disp_card_all_dialog_panel */
 void sel_disp_card_all_dialog_panel(const SelDialogPanel *dialog, f32 alpha) {
     f32 z;
     f32 fade;
@@ -6536,7 +6360,6 @@ void sel_disp_card_all_dialog_panel(const SelDialogPanel *dialog, f32 alpha) {
         font_print(dialog->message);
     }
 }
-/* fzgx:end sel_disp_card_all_dialog_panel */
 
 /* choice_flags: "no" is on the left, "yes" on the right */
 #define CHOICE_RIGHT 0x40000000  /* the choice with the card */
@@ -6545,7 +6368,6 @@ void sel_disp_card_all_dialog_panel(const SelDialogPanel *dialog, f32 alpha) {
 #define CHOICE_CREATE_COINS 0x10000000  /* shows the coins to create a card */
 #define CHOICE_RENEW_COINS 0x8000000  /* shows the coins to renew it */
 
-/* fzgx:begin sel_disp_card_all_magcard_choice */
 void sel_disp_card_all_magcard_choice(s32 page, s32 prev_page, s32 slide_timer) {
     s32 x_offset = 0;
     s32 wheel_angle = 0;
@@ -6583,9 +6405,7 @@ void sel_disp_card_all_magcard_choice(s32 page, s32 prev_page, s32 slide_timer) 
     }
     sel_disp_card_all_magcard_choice_boxes(x_offset, choice_flags, box_alpha);
 }
-/* fzgx:end sel_disp_card_all_magcard_choice */
 
-/* fzgx:begin sel_disp_card_all_magcard_choice_boxes */
 static inline u32 sel_choice_side_image(s32 base, s32 side) {
     return side == 0 ? base + 1 : base;
 }
@@ -6708,9 +6528,7 @@ void sel_disp_card_all_magcard_choice_boxes(u32 x_offset, u32 choice_flags, f32 
         }
     }
 }
-/* fzgx:end sel_disp_card_all_magcard_choice_boxes */
 
-/* fzgx:begin sel_disp_card_all_message_box */
 void sel_disp_card_all_message_box(s32 page, s32 slide_timer, s32 unused_value) {
     char *value;
     s32 index;
@@ -6765,9 +6583,7 @@ void sel_disp_card_all_message_box(s32 page, s32 slide_timer, s32 unused_value) 
             z);
     }
 }
-/* fzgx:end sel_disp_card_all_message_box */
 
-/* fzgx:begin sel_disp_card_all_panel_icon */
 static inline void sel_draw_panel_icon(FontDrawPacket *packet, const FontDrawPacket *base, s32 col) {
     *packet = *base;
     packet->image = BMP_SELAF_ICON;
@@ -6911,9 +6727,7 @@ void sel_disp_card_all_panel_icon(s32 icon, s32 x, s32 y, s32 z, f32 alpha) {
 /* Unknown retail object: no function of this TU reads it */
 char sel_default_record_text[] = "\x82\xC6\x82\xAB\x82\xA6\x82\xBE\x82\xB1\x82\xA4\x82\xB6\x82\xBE  99:59:999";
 #undef K
-/* fzgx:end sel_disp_card_all_panel_icon */
 
-/* fzgx:begin sel_disp_card_all_memcard_status */
 void sel_disp_card_all_memcard_status(void) {
     FontDrawPacket packet;
     s32 result;
@@ -7075,9 +6889,7 @@ void sel_disp_card_all_memcard_status(void) {
         font_printf(sel_memcard_texts[19][main_language]);
     }
 }
-/* fzgx:end sel_disp_card_all_memcard_status */
 
-/* fzgx:begin sel_disp_challenger_waiting */
 void sel_disp_challenger_waiting(void) {
     FontDrawPacket packet;
     s32 x;
@@ -7114,15 +6926,11 @@ void sel_disp_challenger_waiting(void) {
         }
     }
 }
-/* fzgx:end sel_disp_challenger_waiting */
 
-/* fzgx:begin sel_get_message */
 char *sel_get_message(s16 row, s16 column) {
     return sel_messages[row][column];
 }
-/* fzgx:end sel_get_message */
 
-/* fzgx:begin sel_disp_car_cardt */
 void sel_disp_car_cardt(s32 value) {
     /* Unused in retail too: its initializer is in the pool (0x1298) before the image table. */
     static const GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
@@ -7157,9 +6965,7 @@ void sel_disp_car_cardt(s32 value) {
     packet.vertex_callback_param = 1.0f;
     SprToBuf(&packet);
 }
-/* fzgx:end sel_disp_car_cardt */
 
-/* fzgx:begin sel_disp_opponent_wait_message */
 void sel_disp_opponent_wait_message(void) {
     char *value;
 
@@ -7173,9 +6979,7 @@ void sel_disp_opponent_wait_message(void) {
     font_enable_flags(FONT_PROPORTIONAL);
     sprite_draw_text_in_frame(0, 320.0f, 240.0f, 0.1f, 16.0f, 1.0f, value);
 }
-/* fzgx:end sel_disp_opponent_wait_message */
 
-/* fzgx:begin SelStartYourEngineDisp */
 void SelStartYourEngineDisp(void *context) {
     char text[0x100];
     FontDrawPacket packet;
@@ -7260,9 +7064,7 @@ void SelStartYourEngineDisp(void *context) {
     font_set_alpha(1.0f - sel_engine_text_offset[0] / 200.0f);
     font_print(text);
 }
-/* fzgx:end SelStartYourEngineDisp */
 
-/* fzgx:begin SelRecordDisp */
 void SelRecordDisp(void *context) {
     RaceSelect *globals;
 
@@ -7280,9 +7082,7 @@ void SelRecordDisp(void *context) {
         record_draw();
     }
 }
-/* fzgx:end SelRecordDisp */
 
-/* fzgx:begin sel_disp_record_navigation */
 void sel_disp_record_navigation(s32 show) {
 #if VERSION != VERSION_JPN
     char buf[256];
@@ -7342,9 +7142,7 @@ void sel_disp_record_navigation(s32 show) {
         sel_disp_side_arrow(38, 232, pulse, 0);
     }
 }
-/* fzgx:end sel_disp_record_navigation */
 
-/* fzgx:begin sel_has_record_course_in_dir */
 s32 sel_has_record_course_in_dir(s32 direction) {
     s16 cup;
     s16 current;
@@ -7382,9 +7180,7 @@ s32 sel_has_record_course_in_dir(s32 direction) {
     }
     return 0;
 }
-/* fzgx:end sel_has_record_course_in_dir */
 
-/* fzgx:begin sel_disp_record_password */
 void sel_disp_record_password(void) {
     TimeRecord *object;
     u64 pair;
@@ -7411,9 +7207,7 @@ void sel_disp_record_password(void) {
         sel_disp_record_password_panel(object);
     }
 }
-/* fzgx:end sel_disp_record_password */
 
-/* fzgx:begin sel_disp_record_password_panel */
 static inline void sel_disp_record_car_name(f32 x, f32 y, s16 id, TimeRecord *obj) {
     sels_disp_car_name_by_parts(x, y, SPRITE_CENTER, id, 0.9f, 0.9f, (s16)(*(&main_language)), obj->body, obj->cockpit, obj->booster, 0.1f);
 }
@@ -7644,16 +7438,11 @@ void sel_disp_record_password_panel(TimeRecord *record) {
         sel_disp_record_car_name(118.0f + x0 - dx, 130.0f + y0, (s16)car, record);
     }
 }
-/* fzgx:end sel_disp_record_password_panel */
 
-/* fzgx:begin sel_hide_custom_car_models */
 void sel_hide_custom_car_models(void) {
     sel_custom_car_models_hidden = 1;
 }
-/* fzgx:end sel_hide_custom_car_models */
 
-/* fzgx:begin sel_show_custom_car_models */
 void sel_show_custom_car_models(void) {
     sel_custom_car_models_hidden = 0;
 }
-/* fzgx:end sel_show_custom_car_models */

@@ -8,7 +8,6 @@
  * inlining, so this file is in the opposite order of the retail code. The call that retail does
  * not keep is marked; its message is in the retail .rodata of this file. */
 
-
 MwsPlayer *mwsfd_hn_last; /* mwsfd_hn_last */
 int mwg_vcnt; /* mwg_vcnt */
 int mwg_field_no; /* mwg_field_no */

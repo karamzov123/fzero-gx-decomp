@@ -4,7 +4,6 @@
 /* sfd_mem.c (CRI SFD): the transport of input in memory. The library is compiled with deferred
  * inlining, so this file is in the opposite order of the retail code. */
 
-
 int SFMEM_Init(SfdHandle *handle);
 int SFMEM_Finish(SfdHandle *handle);
 int SFMEM_ExecServer(SfdHandle *handle);

@@ -5,8 +5,6 @@
 #include "types.h"
 #include "rel/main_rel/globals.h"
 
-
-
 char *rel_loader_module_names[18] = {
     "advertise", "sel", "", "option", "test", "customize", "car_colchg", "acsetup", "movie",
     "story", "title", "testmode", "replay", "pilotpoint", "winning", "profile", "interview", "",

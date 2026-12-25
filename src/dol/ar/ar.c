@@ -12,8 +12,7 @@
 #include <dolphin/os.h>
 #include <dolphin/os/OSContext.h>
 #include <dolphin/os/OSCache.h>
-
-
+#include "msl/string.h"
 
 static ARCallback __AR_Callback;
 static u32 __AR_Size;
@@ -54,7 +53,6 @@ void ARStartDMA(u32 type, uintptr_t mainmem_addr, u32 aram_addr, u32 length) {
     OSRestoreInterrupts(enabled);
 }
 
-
 u32 ARAlloc(u32 value) {
     register u32 previous;
     u32 state;
@@ -84,15 +82,11 @@ u32 ARFree(u32 *length) {
     return __AR_StackPointer;
 }
 
-
-
-
 #if VERSION == VERSION_PAL
 const char *__ARVersion = "<< Dolphin SDK - AR\trelease build: Apr 17 2003 12:33:55 (0x2301) >>";
 #else
 const char *__ARVersion = "<< Dolphin SDK - AR\trelease build: Sep  5 2002 05:34:27 (0x2301) >>";
 #endif
-
 
 // Hardware or OS state can change asynchronously.
 
@@ -137,14 +131,9 @@ void __ARHandler(__OSInterrupt interrupt, OSContext *context) {
     OSSetCurrentContext(context);
 }
 
-#include "msl/string.h"
-
 #if VERSION == VERSION_PAL
 void __ARClearInterrupt(void);
 #endif
-
-
-
 
 #if VERSION == VERSION_PAL
 /* PAL's SDK build keeps these two as ordinary functions between __ARHandler and __ARChecksize. */

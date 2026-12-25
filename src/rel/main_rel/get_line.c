@@ -22,7 +22,6 @@
 #include "rel/main_rel/driver_api.h"
 #include "rel/main_rel/enemy_ctrl_api.h"
 
-
 s16 get_line_unread_minus_one = -1;
 
 /* `il`, the sample buffer: 512 signed samples per lap row. Initialising the pointer emits it first;

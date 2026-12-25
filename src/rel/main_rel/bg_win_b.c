@@ -11,7 +11,6 @@ typedef struct {
 
 #include "game/main_rel/bg_win_b_types.h"
 
-
 extern void cmd_code_poll_pads(void);
 extern void cmd_code_combine_mask(u16 mask, CmdCodePad *state);
 extern u32 cmd_code_find_match(void);

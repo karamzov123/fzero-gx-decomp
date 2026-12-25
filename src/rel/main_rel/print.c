@@ -160,7 +160,6 @@ void debug_print_set_pos(u16 x, u16 y) {
     debug_print_entry.flags |= DEBUG_PRINT_IN_PIXELS;
 }
 
-
 int debug_print_puts(const char *str) {
     size_t len = strlen(str);
     char *dst = debug_print_entry.name;
@@ -213,7 +212,6 @@ int debug_print_puts(const char *str) {
     debug_print_entry.y += lines * scale_y;
     return 1;
 }
-
 
 void debug_print_init(void) {
     debug_print_entry_count = 0;

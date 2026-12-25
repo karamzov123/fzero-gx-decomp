@@ -9,7 +9,6 @@
 #include "sasnd/sasnd.h"
 #include "ppc_intrinsics.h"
 
-
 #define NAN MSL_FLOAT_NAN
 #define INFINITY MSL_FLOAT_HUGE
 static inline double sqrt(double x) {

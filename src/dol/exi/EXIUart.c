@@ -5,7 +5,6 @@
 #include <dolphin/os/OSInterrupt.h>
 #include "dolphin/os/OSInternal.h"
 
-
 u32 exi_uart_barnacle_enabled;
 u32 exi_uart_enabled;
 u32 exi_uart_dev;

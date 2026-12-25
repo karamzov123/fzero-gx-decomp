@@ -13,8 +13,6 @@
  * bg_win_set_string_table swaps header words 08..18 and both words of each 8-byte row;
  * bg_win_translate_string identifies the name length/offset and result offset fields. */
 
-
-
 #include "game/main_rel/bg_win_types.h"
 
 BgWinStrings bg_win_strings;

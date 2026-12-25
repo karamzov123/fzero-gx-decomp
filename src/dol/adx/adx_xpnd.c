@@ -4,7 +4,6 @@
 #include "msl/string.h"
 #include "sofdec/adx_basic.h"
 
-
 s32 adxpd_odd_block;
 AdxXpnd adxpd_obj[16];
 

@@ -8,7 +8,6 @@
 #include "msl/string.h"
 #include "sofdec/sfd_lib.h"
 
-
 int sftst_debout_siz = 0;
 char *sftst_debout_buf = 0;
 char *sftst_debout_round = 0;

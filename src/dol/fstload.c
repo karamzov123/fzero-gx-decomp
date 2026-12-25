@@ -7,23 +7,14 @@
 #include <dolphin/dvd.h>
 #include <dolphin/os.h>
 
-
 #include "dolphin/os/OSBootInfo.h"
-
-
-
 
 BOOL DVDReadAbsAsyncForBS(DVDCommandBlock *block, void *addr, s32 length, s32 offset,
                  DVDCBCallback callback);
 
-
-
-
 #include "msl/string.h"
 
-
 static u8 bb2Buf[(OSRoundUp32B(sizeof(DVDBB2))) + 31];
-
 
 DVDDiskID *idTmp;
 DVDBB2 *bb2;

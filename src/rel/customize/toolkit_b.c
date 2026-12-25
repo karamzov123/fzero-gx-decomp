@@ -81,7 +81,6 @@ typedef struct {
 
 #include "game/game_main.h"
 
-
 #include "mathutil_data.h"
 extern s32 customize_parts_cust_dialog_active;
 

@@ -49,7 +49,6 @@ enum {
 #define VIEW_GAP_TO_LEADER 0x8  /* the time gap shown is the one to the leader */
 #define VIEW_GAP_TO_SECOND 0x10  /* the leader's lead over the second */
 
-
 #include "game/main_rel/bg_win_c_types.h"
 
 extern u8 game_time_over_view_mask;
@@ -188,7 +187,6 @@ static inline void bg_win_convert_to_viewport(FontDrawPacket *p) {
 }
 
 #define SET_COLOR(p, v) (p).color_add.r = (p).color_add.g = (p).color_add.b = (v)
-
 
 static inline s32 game_result_get_ordinal(s32 n) {
     s32 teen = 0;

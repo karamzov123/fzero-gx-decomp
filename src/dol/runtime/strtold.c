@@ -7,7 +7,6 @@
 #include "msl/decimal.h"
 #include "dol/locale.h"
 
-
 enum __ReadProcActions {
     __GetAChar,
     __UngetAChar,
@@ -52,7 +51,6 @@ extern double exp(double);
 
 long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
                         int *chars_scanned, int *overflow);
-
 
 #include "ppc_intrinsics.h"
 static double fabs(double x) { return PPC_FABS(x); }

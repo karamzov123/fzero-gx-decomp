@@ -7,10 +7,6 @@
 #include "dolphin/hw_regs.h"
 #include "ppc_intrinsics.h"
 
-
-
-
-
 static void __GXXfVtxSpecs(void) {
     u32 nCols;
     u32 nNrm;
@@ -221,7 +217,6 @@ void __GXCalculateVLim(void) {
 void GXGetVtxDesc(GXAttr attr, GXAttrType* type) {
     u32 cpType;
 
-
     switch (attr) {
     case GX_VA_PNMTXIDX:   cpType = GET_REG_FIELD(gx->vcdLo, 1, 0); break;
     case GX_VA_TEX0MTXIDX: cpType = GET_REG_FIELD(gx->vcdLo, 1, 1); break;
@@ -346,7 +341,6 @@ void GXSetVtxAttrFmt(GXVtxFmt vtxfmt, GXAttr attr, GXCompCnt cnt, GXCompType typ
     u32* vb;
     u32* vc;
 
-
     va = &gx->vatA[vtxfmt];
     vb = &gx->vatB[vtxfmt];
     vc = &gx->vatC[vtxfmt];
@@ -360,7 +354,6 @@ void GXSetVtxAttrFmtv(GXVtxFmt vtxfmt, const GXVtxAttrFmtList* list) {
     u32* va;
     u32* vb;
     u32* vc;
-
 
     va = &gx->vatA[vtxfmt];
     vb = &gx->vatB[vtxfmt];
@@ -536,7 +529,6 @@ void GXSetArray(GXAttr attr, void *base_ptr, u8 stride) {
 void GXInvalidateVtxCache(void) {
     GX_WRITE_U8(0x48);
 }
-
 
 void GXSetTexCoordGen2(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx, GXBool normalize, u32 pt_texmtx) {
     u32 reg = 0;

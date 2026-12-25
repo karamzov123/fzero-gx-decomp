@@ -29,15 +29,12 @@
 #define TOOLKIT_TEXT(usa, jpn) usa
 #endif
 
-
 #include "game/customize/toolkit_types.h"
-
 
 extern GamePad pad_buttons[4];
 #include "game/game_main.h"
 #include "rel/main_rel/screen.h"
 #include "rel/main_rel/sprite_api.h"
-
 
 u8 toolkit_get_tool(void);
 void toolkit_set_tool_in_use(void);
@@ -132,7 +129,6 @@ char *toolkit_question_text[5][6] = {
 Toolkit toolkit_state;
 u8 *toolkit_work_canvas; /* a second canvas, for the rotations and the memory card */
 u8 toolkit_memcard_idle[8];
-
 
 static inline void toolkit_reset(Toolkit *toolkit) {
     toolkit->mode = 0x80000000;

@@ -10,10 +10,7 @@
 #include <dolphin/os/OSCache.h>
 #include <dolphin/os/OSRtc.h>
 
-
 extern CARDControl __CARDBlock[2];
-
-
 
 static u32 card_sector_size_table[8] = {
     0x00002000U, 0x00004000U, 0x00008000U, 0x00010000U, 0x00020000U, 0x00040000U, 0x00000000U, 0x00000000U
@@ -104,7 +101,6 @@ s32 CARDProbeEx(s32 chan, s32 *memSize, s32 *sectorSize) {
     OSRestoreInterrupts(enabled);
     return result;
 }
-
 
 static u32 card_latency_table[8] = {
     0x00000004U, 0x00000008U, 0x00000010U, 0x00000020U, 0x00000040U, 0x00000080U, 0x00000100U, 0x00000200U

@@ -25,20 +25,14 @@
 
 /* replay_mode.c: the replay scene (fze.replay.rel, one translation unit) */
 
-
-
 #include "game/race_result.h"
 #include "game/replay_state.h"
-
-
 
 #include "dol/boot_picture.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "game/game_main.h"
 extern void (*game_replay_event_reader)(void);
 #include "game/mode.h"
-
-
 
 #include "game/system_cursor.h"
 #include "game/sound_streams.h"
@@ -66,7 +60,6 @@ extern u32 game_run_frame(void);
 #include "rel/main_rel/enemy_ctrl_api.h"
 #include "rel/main_rel/replay_api.h"
 
-
 void replay_mode_race_setup(RaceState *race);
 void replay_mode_main(void);
 void replay_mode_draw(void);
@@ -81,7 +74,6 @@ void replay_mode_wait_init(void);
 void replay_mode_wait_main(void);
 void replay_mode_wait_exit(void);
 
-/* fzgx:begin replay_mode_read_replay */
 u8 *replay_mode_stream;
 u32 replay_mode_bit_pos;
 MachineEntrant replay_mode_entrants[4];
@@ -187,9 +179,7 @@ void replay_mode_read_replay(void) {
     }
     game_set_start_flags(RACE_FLAG_RECORDED);
 }
-/* fzgx:end replay_mode_read_replay */
 
-/* fzgx:begin replay_mode_read_replay_events */
 static inline u32 replay_read(u32 bits) {
     u32 *pos = &replay_mode_bit_pos;
     return replay_read_bits(replay_mode_stream, pos, bits);
@@ -202,7 +192,6 @@ static inline f32 replay_read_f32(void) {
     mem_util_copy(&value, &raw, 4);
     return value;
 }
-
 
 void replay_mode_read_replay_events(void) {
     RaceState race;
@@ -249,31 +238,23 @@ void replay_mode_read_replay_events(void) {
     replay_set_input_end(replay_state.buffer->index);
     replay_state.buffer->index = 0;
 }
-/* fzgx:end replay_mode_read_replay_events */
 
-/* fzgx:begin replay_mode_race_check_end */
 // replay_mode_race_check_end: returns a constant.
 s32 replay_mode_race_check_end(RaceState *race) {
     return 0;
 }
-/* fzgx:end replay_mode_race_check_end */
 
-/* fzgx:begin replay_mode_race_start */
 s32 replay_mode_race_start(RaceState *race) {
     hud_hide_all();
     return 0;
 }
-/* fzgx:end replay_mode_race_start */
 
-/* fzgx:begin replay_mode_race_setup */
 void replay_mode_race_setup(RaceState *race) {
     race->check_race_end = replay_mode_race_check_end;
     race->race_start_init = replay_mode_race_start;
     replay_mode_race_setup_cleared = 0;
 }
-/* fzgx:end replay_mode_race_setup */
 
-/* fzgx:begin _prolog */
 void _prolog(void) {
     rel_loader_mode_main = replay_mode_main;
     rel_loader_mode_draw = replay_mode_draw;
@@ -282,24 +263,16 @@ void _prolog(void) {
     debug_text_clear();
     replay_mode_was_watched = 0;
 }
-/* fzgx:end _prolog */
 
-/* fzgx:begin replay_mode_main */
 void replay_mode_main(void) {
 }
-/* fzgx:end replay_mode_main */
 
-/* fzgx:begin replay_mode_draw */
 void replay_mode_draw(void) {
 }
-/* fzgx:end replay_mode_draw */
 
-/* fzgx:begin _epilog */
 void _epilog(void) {
 }
-/* fzgx:end _epilog */
 
-/* fzgx:begin replay_mode_submode_init */
 SubmodeEntry replay_mode_scenes[3] = {
     {"menu", replay_mode_menu_init, replay_mode_menu_main, replay_mode_menu_exit},
     {"watch", replay_mode_watch_init, replay_mode_watch_main, replay_mode_watch_exit},
@@ -314,20 +287,14 @@ void replay_mode_submode_init(void) {
     rel_loader_submode_exit = scene->exit;
     scene->init();
 }
-/* fzgx:end replay_mode_submode_init */
 
-/* fzgx:begin replay_mode_watch_init */
 void replay_mode_watch_init(void) {
     game_replay_event_reader = replay_mode_read_replay_events;
 }
-/* fzgx:end replay_mode_watch_init */
 
-/* fzgx:begin replay_mode_watch_exit */
 void replay_mode_watch_exit(void) {
 }
-/* fzgx:end replay_mode_watch_exit */
 
-/* fzgx:begin replay_mode_watch_main */
 void replay_mode_watch_main(void) {
     if ((s32)game_run_frame() != 0) {
         replay_mode_was_watched = 1;
@@ -335,9 +302,7 @@ void replay_mode_watch_main(void) {
         replay_mode_after_wait = SMD_REPLAY_MENU;
     }
 }
-/* fzgx:end replay_mode_watch_main */
 
-/* fzgx:begin replay_mode_menu_init */
 /* The title picture of the replay menu. MWCC inlines it in replay_mode_menu_main and the link removes this copy.
    Its float literals are made here: they are at .rodata 0x0, before the colours of replay_mode_menu_init. */
 static void replay_mode_draw_title(void) {
@@ -373,9 +338,7 @@ void replay_mode_menu_init(void) {
     bitmap_create_heap(IMAGE_GROUP_ADVAC);
     bitmap_cache_open(IMAGE_GROUP_ADVAC, 0);
 }
-/* fzgx:end replay_mode_menu_init */
 
-/* fzgx:begin replay_mode_menu_main */
 /* the message bar text of the replay menu, by language */
 char *replay_mode_menu_messages[6] = {
     VERSION_SELECT("Use \x83\xAD or \x83\xB5 to choose. ", "Use \x83\xAD or \x83\xB5 to choose. ", "Please choice. "),
@@ -419,9 +382,7 @@ void replay_mode_menu_main(void) {
         event_exec();
     }
 }
-/* fzgx:end replay_mode_menu_main */
 
-/* fzgx:begin replay_mode_menu_exit */
 void replay_mode_menu_exit(void) {
     bitmap_cache_close(IMAGE_GROUP_ADVAC);
     bitmap_destroy_heap(IMAGE_GROUP_ADVAC);
@@ -431,15 +392,11 @@ void replay_mode_menu_exit(void) {
     replay_mode_card_data = rep_memcard_take_data(boot_picture_image_ptr);
     rep_memcard_exit();
 }
-/* fzgx:end replay_mode_menu_exit */
 
-/* fzgx:begin replay_mode_wait_init */
 void replay_mode_wait_init(void) {
     replay_mode_wait_timer = 3;
 }
-/* fzgx:end replay_mode_wait_init */
 
-/* fzgx:begin replay_mode_wait_main */
 void replay_mode_wait_main(void) {
     if (replay_mode_wait_timer-- <= 0) {
         if (mode_next != MD_SEL && replay_mode_after_wait != SMD_REPLAY_MENU) {
@@ -454,9 +411,6 @@ void replay_mode_wait_main(void) {
         mode_next_submode = replay_mode_after_wait;
     }
 }
-/* fzgx:end replay_mode_wait_main */
 
-/* fzgx:begin replay_mode_wait_exit */
 void replay_mode_wait_exit(void) {
 }
-/* fzgx:end replay_mode_wait_exit */

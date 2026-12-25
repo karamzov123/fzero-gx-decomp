@@ -20,26 +20,12 @@ typedef struct _ApploaderHeader {
     u32 reserved2;
 } ApploaderHeader;
 
-
-
-
-
-
-
-
 BOOL DVDReadAbsAsyncPrio(DVDCommandBlock *block, void *addr, s32 length, s32 offset, DVDCBCallback callback,
                  s32 prio);
 
-
 AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
-
-
-
-
 ApploaderHeader os_reboot_apploader_header __attribute__((aligned(32)));
-
-
 
 extern u32 OSRebootClearedWord AT_ADDRESS(FZGX_ADDR_OSRebootClearedWord);
 
@@ -55,13 +41,11 @@ BOOL os_reboot_prepared;
 void *os_save_region_end;
 void *os_save_region_start;
 
-
 static inline void ReadApploader(OSTime time1) {
     if (DVDCheckDisk() == 0 || OSGetTime() - time1 > ((u32)__OSBusClock / 4)) {
         __OSDoHotReset(OSRebootHotResetCode);
     }
 }
-
 
 static inline BOOL IsStreamEnabled(void) {
     if (DVDGetCurrentDiskID()->streaming) {
@@ -69,7 +53,6 @@ static inline BOOL IsStreamEnabled(void) {
     }
     return 0;
 }
-
 
 /* Dolphin SDK os/OSReboot.c. Run is a CodeWarrior asm function in the original (sync/isync,
  * then a jump through LR to the reboot buffer, no compiler frame); the rest is C. */
@@ -148,12 +131,10 @@ void __OSReboot(u32 resetCode, u32 bootDol) {
     Run((void *)FZGX_ADDR___OSRebootBuffer);
 }
 
-
 void OSSetSaveRegion(void *start, void *end) {
     os_save_region_start = start;
     os_save_region_end = end;
 }
-
 
 void OSGetSavedRegion(void **start, void **end) {
     *start = __OSSavedRegionStart;

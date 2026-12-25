@@ -24,7 +24,6 @@ typedef volatile u64 vu64; // fzgx-allow: S2 SDK asynchronous state
 #define VI_PROGRESSIVE 2
 #define VI_3D 3
 
-
 typedef struct timing_s {
     u8 equ;
     u16 acv;
@@ -149,9 +148,7 @@ typedef struct HorVer_s {
 
 #define IS_LOWER_16MB(x) ((x) < 16 * 1024 * 1024)
 
-
 #include "ppc_intrinsics.h"
-
 
 #if VERSION == VERSION_PAL
 const char *__VIVersion = "<< Dolphin SDK - VI\trelease build: Apr 17 2003 12:33:22 (0x2301) >>";

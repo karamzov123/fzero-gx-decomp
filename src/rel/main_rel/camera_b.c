@@ -79,6 +79,11 @@ extern void camera_blend_goal_move(GameCamera *cam);
 extern void car_get_tilt_mtx(int index, void *mtx);
 #include "mathutil_data.h"
 #include "game/scene_work.h"
+#include "mathutil_lc.h"
+#include "mathutil_mtxA_set_translate.h"
+#include "mathutil_mtxA_point_z.h"
+#include "psvec_set_xyz.h"
+#include "game/pad.h"
 extern s8 car_get_camera_slot(s32 index);
 
 void camera_get_view_preset(GameCamera *camera, CameraViewSet *output) {
@@ -129,18 +134,6 @@ void camera_get_view_preset(GameCamera *camera, CameraViewSet *output) {
         }
     }
 }
-
-#include "mathutil_lc.h"
-#include "mathutil_mtxA_set_translate.h"
-#include "mathutil_mtxA_point_z.h"
-#include "psvec_set_xyz.h"
-#ifndef GAME_MAIN_REL_CAR_TYPES_H
-
-#ifndef GAME_VEC3_H
-
-#endif  // GAME_VEC3_H
-
-#endif  // GAME_MAIN_REL_CAR_TYPES_H
 
 /* translate the locked-cache matrix A */
 
@@ -693,8 +686,6 @@ TransitionPreset camera_goal_move_presets[5] = {
     {500, 0.013f, {0, {-2.243f, 2.682f, 53.967f}, {1.904f, -5.061f, -3.885f}, 55.0f, -2048}, {0, {-2.307f, 5.393f, -40.837f}, {0.123f, 0.406f, 1.485f}, 80.0f, 2048}, 2},
 };
 
-#include "mathutil_mtxA_set_translate.h"
-
 f32 camera_update_uphill_blend(GameCamera *self) {
     CarProgress *ent;
     s32 flag;
@@ -786,7 +777,6 @@ void camera_update_view_state(GameCamera *obj) {
     }
 }
 
-#include "game/pad.h"
 extern GamePad pad_buttons[4];
 
 extern s8 car_get_camera_slot(s32 index);
@@ -922,8 +912,6 @@ void camera_load_goal_move(GameCamera *camera) {
 extern s8 car_get_camera_slot(s32 index);
 
 extern s8 car_get_camera_slot(s32 index);
-
-#include "dolphin/hw_regs.h"
 
 /* While cam->state_timer (counted down by camera_update_goal_moves) is positive, blends the camera toward the current
  * transition preset (camera_goal_move_presets_mode_14 entry cam->view_preset in game mode 14, else camera_goal_move_presets): mode 0 from `from`

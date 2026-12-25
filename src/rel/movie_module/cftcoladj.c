@@ -14,7 +14,6 @@ extern void CFT_MakeInvConvTableCustom(CFTConvTable luma, CFTConvTable chroma_u,
 
 /* CFTFX_YToArgb8888Alpha, from the CC0 MK Deception decomp (cftfx.c) */
 
-
 void CFT_InvertMtx3D(CFTMtx3D matrix, CFTMtx3D inverse);
 
 void CFT_BuildColorAdjTables(CFTConvTable luma, CFTConvTable chroma_u, CFTConvTable chroma_v);

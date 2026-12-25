@@ -26,6 +26,7 @@
 #include "game/language.h"
 #include "game/car_id.h"
 #include "rel/main_rel/game_api.h"
+#include "game/game_main.h"
 
 /* master_class_flags, diamond_cup_flags */
 #define PROGRESS_UNLOCKED 0x1
@@ -1096,8 +1097,6 @@ s32 game_progress_is_ending_movie_unlocked(u32 car) {
     return ((-raw_unlocked) | raw_unlocked) >> 31;
 #endif
 }
-
-#include "game/game_main.h"
 
 /* Japan lists Super Arrow before Mrs. Arrow; the later releases swap them. */
 #if VERSION == VERSION_JPN

@@ -86,7 +86,6 @@ void AXInit(void) {
 }
 #endif
 
-
 void AXQuit(void) {
     __AXAllocQuit();
     __AXVPBQuit();

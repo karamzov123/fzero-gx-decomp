@@ -6,7 +6,6 @@
 #include "msl/ctype.h"
 #include "runtime/va_list.h"
 
-
 typedef unsigned int uint;
 
 typedef long double f128;
@@ -60,8 +59,6 @@ extern int mbtowc(wchar_t *pwc, const char *s, size_t n);
 
 extern f128 __strtold(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
                         int *chars_scanned, int *overflow);
-
-
 
 const char *parse_format_scanf(const char *format_string, scan_format *format);
 

@@ -339,7 +339,6 @@ void SJRBF_Init(void) {
     SJCRS_Unlock();
 }
 
-
 void SJRBF_Error(void *object, int error) {
     SJERR_CallErr("SJRBF Error");
 }

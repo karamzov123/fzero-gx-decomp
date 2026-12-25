@@ -36,7 +36,6 @@ typedef struct GxutilState {
     GXStateColor amb_color0;
 } GxutilState;
 
-
 GxutilState gxutil_state;
 GxutilVtxFmt gxutil_vtx_fmt_table[16];
 AvVertexAttrFormat gxutil_vtx_attr_fmt_cache[8][26];

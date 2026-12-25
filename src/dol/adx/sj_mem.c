@@ -2,15 +2,11 @@
 #include "types.h"
 #include "msl/string.h"
 
-
-
 typedef struct SJ SJ;
 
 typedef struct SJInterface SJInterface;
 
 typedef void (*SJErrorCallback)(void *object, int error);
-
-
 
 typedef struct SJMemoryUuid {
     u32 time_low;

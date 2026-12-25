@@ -5,14 +5,12 @@
 #include "dolphin/os/OSThread.h"
 #include "sofdec/adx_lib.h"
 
-
 typedef void (*AdxmIdleCallback)(u32);
 
 typedef struct AdxmCallbackPair {
     AdxmIdleCallback function;
     u32 object;
 } AdxmCallbackPair;
-
 
 /* volatile: ADXM_SetupThrd reads the pointer without using it, so that the linker keeps the string */
 const char *const volatile adxm_build = "\nADXGC Ver.1.21 Build:May  9 2003 17:11:17\n";
@@ -58,7 +56,6 @@ int adxm_goto_border_flag;
 volatile int adxm_lock_count;
 int adxm_init_level;
 void (*adxm_err_func)(void);
-
 
 void ADXM_WaitVsync(void) {
     VIWaitForRetrace();

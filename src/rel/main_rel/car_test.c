@@ -29,12 +29,9 @@
 
 /* car_test.c: the machine test scene (main.rel, one translation unit) */
 
-
 #include "game/main_rel/car_test_types.h"
 #include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/objput_api.h"
-
-
 
 extern s8 car_get_lod_model_count(Car *car, s8 lod);
 void car_test_init_cars(Car *cars);
@@ -66,10 +63,6 @@ extern void car_draw_emblem_part_common(void *car, u32 part, u32 flags, f32 alph
 /* degrees to the 0x10000-per-turn angle unit; folds to an int constant (315 gives 0xE000) */
 #define DEG_TO_S16(deg) ((s16)(ANGLE_PER_DEGREE * (deg)))
 
-
-
-
-/* fzgx:begin car_test_init */
 /* Screens, in the order of mode_names. */
 enum {
     CAR_TEST_MODE_TOP,
@@ -113,9 +106,7 @@ void car_test_init(Car *cars, s8 fits_in_memory) {
     font_set_shadow(2, 2, 1.0f);
     font_enable_shadow();
 }
-/* fzgx:end car_test_init */
 
-/* fzgx:begin car_test_init_cars */
 void car_test_init_cars(Car *cars) {
     f32 energy;
     Car *car;
@@ -131,9 +122,7 @@ void car_test_init_cars(Car *cars) {
         car++;
     }
 }
-/* fzgx:end car_test_init_cars */
 
-/* fzgx:begin car_test_init_lights */
 void car_test_init_lights(CarTestLight *lights) {
     CarTestLight *light;
     s8 i;
@@ -148,9 +137,7 @@ void car_test_init_lights(CarTestLight *lights) {
         light++;
     }
 }
-/* fzgx:end car_test_init_lights */
 
-/* fzgx:begin car_test_draw_car */
 /* The model and texture statistics of the selected machine. MWCC inlines the two functions in
    car_test_draw_hud and the link removes these copies. Their strings are made here: they are in .data
    after "car_test.c" and before the strings of car_test_draw_car. */
@@ -288,9 +275,7 @@ void car_test_draw_car(Car *car) {
         mathutil_mtxA_pop();
     }
 }
-/* fzgx:end car_test_draw_car */
 
-/* fzgx:begin car_test_draw_hud */
 void car_test_draw_hud(CarTest *test) {
     s8 car = test->car;
     s8 i;
@@ -508,18 +493,14 @@ void car_test_draw_hud(CarTest *test) {
         font_printf("%2d/%2d:[%s](%s)\n", car, 40, car_code_names[car], cv_names[test->cars[test->car].cv] + 3);
     }
 }
-/* fzgx:end car_test_draw_hud */
 
-/* fzgx:begin car_test_check_car */
 // Does nothing: the test for the shown car has no effect.
 void car_test_check_car(Car *car) {
     if (car->body->index == car_test_scene->car) {
         return;
     }
 }
-/* fzgx:end car_test_check_car */
 
-/* fzgx:begin car_test_update */
 /* step a colour channel, held at the ends of its range */
 #define STEP_CHANNEL(c, step) \
     (c) += (step);            \
@@ -791,9 +772,7 @@ void car_test_update(CarTest *test) {
         break;
     }
 }
-/* fzgx:end car_test_update */
 
-/* fzgx:begin car_test_update_lights */
 /* .bss 0x9F8 is four 0x14-byte button records (held, previous, pressed, released); this reads the second */
 
 void car_test_update_lights(void) {
@@ -895,9 +874,7 @@ void car_test_update_lights(void) {
     light_set_mask(1);
     av_material_set_ambient_color(0.6f, 0.6f, 0.6f);
 }
-/* fzgx:end car_test_update_lights */
 
-/* fzgx:begin car_test_free */
 void car_test_free(CarTest *test) {
     s8 i;
 
@@ -915,4 +892,3 @@ void car_test_free(CarTest *test) {
     av_material_set_specular_scale(1.0f, 1.0f, 1.0f);
     av_material_set_texture_enable(1);
 }
-/* fzgx:end car_test_free */

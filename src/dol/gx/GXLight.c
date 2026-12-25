@@ -8,7 +8,6 @@
 #include "dolphin/hw_regs.h"
 #include <types.h>
 
-
 struct __GXLightObjInt_struct {
     u32 reserved[3];
     u32 Color;
@@ -17,7 +16,6 @@ struct __GXLightObjInt_struct {
     f32 lpos[3];
     f32 ldir[3];
 };
-
 
 void GXInitLightSpot(GXLightObj *lt_obj, f32 cutoff, GXSpotFn spot_func) {
     f32 a0, a1, a2;
@@ -151,7 +149,6 @@ void GXLoadLightObjImm(void *light_obj, u32 light_id) {
     gx->bpSentNot = 1;
 }
 
-
 void GXSetChanAmbColor(GXChannelID chan, GXColor amb_color) {
     u32 reg;
     u32 colIdx;
@@ -236,14 +233,12 @@ void GXSetChanMatColor(GXChannelID chan, GXColor mat_color) {
     gx->matColor[colIdx] = reg;
 }
 
-
 void GXSetNumChans(u8 nChans) {
 
     SET_REG_FIELD(gx->genMode, 3, 4, nChans);
     GX_WRITE_XF_REG(9, nChans);
     gx->dirtyState |= GX_DIRTY_GEN_MODE;
 }
-
 
 void GXSetChanCtrl(GXChannelID chan, GXBool enable, GXColorSrc amb_src, GXColorSrc mat_src, u32 light_mask, GXDiffuseFn diff_fn, GXAttnFn attn_fn) {
     u32 reg;

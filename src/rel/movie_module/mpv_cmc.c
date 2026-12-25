@@ -2,7 +2,6 @@
 #include "types.h"
 #include "sofdec/mpv_context.h"
 
-
 void MPVCMC_InitSecondaryBlocks(MPVContext *context) {
     u8 *destination;
     MPVOutputBlocks *output;

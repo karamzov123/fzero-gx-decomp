@@ -10,7 +10,6 @@ struct SIResponse {
     u32 input_low;
 };
 
-
 u32 si_steering_enabled_bits;
 uintptr_t si_steering_sampling_callback;
 

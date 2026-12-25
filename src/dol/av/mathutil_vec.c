@@ -14,7 +14,6 @@
  * from mathutil.c and the quaternion routines: its literal pool (the third of three in .sdata2)
  * starts 0.0f and 1.0f again. */
 
-
 typedef struct {
     Vec3 up;
     Vec3 dir;
@@ -44,7 +43,6 @@ typedef struct {
 #include "mathutil_data.h"
 f32 mathutil_screen_half_width = 320.0f;
 f32 mathutil_screen_half_height = 224.0f;
-
 
 void mathutil_calc_look_at_euler(Vec3 *from, Vec3 *target, s16 *rot) {
     f32 dx;

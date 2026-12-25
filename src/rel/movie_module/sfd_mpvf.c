@@ -148,7 +148,6 @@ SfdMpvFrame *SFMPVF_HoldFrm(SfdHandle *handle, int *last_frame) {
     return selected;
 }
 
-
 int SFMPVF_IsNextFrmReady(SfdHandle *handle) {
     SfdMpvFrame *second;
     int frame_count;

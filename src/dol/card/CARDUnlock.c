@@ -6,7 +6,6 @@
 #include <dolphin/os/OSCache.h>
 #include <dolphin/os/OSTime.h>
 
-
 extern CARDControl __CARDBlock[2];
 
 void InitCallback(void *task);
@@ -262,7 +261,6 @@ s32 __CARDUnlock(s32 chan, u8 flashID[12]) {
     return 0;
 }
 
-
 void InitCallback(void *_task) {
     s32 chan;
     CARDControl *card;
@@ -283,7 +281,6 @@ void InitCallback(void *_task) {
     while (DSPCheckMailToDSP())
         ;
 }
-
 
 void DoneCallback(void *_task) {
     u8 rbuf[64];

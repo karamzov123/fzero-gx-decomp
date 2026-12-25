@@ -288,7 +288,6 @@ f32 enemy_ctrl_line_scale;
 void enemy_ctrl_setup_cars(CarBody *racer);
 void enemy_ctrl_reset_ai(CarBody *body);
 
-
 static inline u32 cpu_rand(void) {
     enemy_ctrl_random_seed = enemy_ctrl_random_seed * 0x41C64E6D + 0x3039;
     return (enemy_ctrl_random_seed >> 16) & 0x7FFF;
@@ -756,7 +755,6 @@ void enemy_ctrl_reset_ai(CarBody *body) {
 static inline f64 enemy_ctrl_sign(f64 x) {
     return x > 0.0 ? 1.0 : (x < 0.0 ? -1.0 : 0.0);
 }
-
 
 static inline s32 cpu_bit(u32 mask, s32 n) {
     return BIT_TEST_MSB(mask, n);

@@ -2,10 +2,7 @@
 #include "types.h"
 #include "msl/string.h"
 
-
-
 s32 adxt_fs_server_step[2];
-
 
 void ADXT_ExecFsSvr(void) {
     ADXCRS_Lock();

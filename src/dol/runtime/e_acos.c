@@ -6,9 +6,7 @@
 #include "msl/double_words.h"
 #include "dolphin/os/OSInternal.h"
 
-
 // __close_console: returns a constant.
-
 
 #ifdef __MWERKS__
 #else

@@ -93,6 +93,14 @@
 #include "game/car_id.h"
 #include "game/chara_id.h"
 #include "minmax.h"
+#include "game/race_result.h"
+#include "game/scene_models.h"
+#include "game/mode.h"
+#include "game/pad_state.h"
+#include "game/game_main.h"
+#include "mathutil_data.h"
+#include "game/scene_work.h"
+#include "sofdec/adxt.h"
 /* __LINE__ of the USA source; GFZP01 is 20 lines longer, GFZJ01 shorter by a growing amount */
 #define IV_LINE(n, jpn) VERSION_SELECT(n, (n) + 20, jpn)
 /* interview_state, in the order of the scene */
@@ -203,25 +211,15 @@ extern void interview_draw_live_header(void);
 extern void interview_draw_date_time(s16 x, s16 y);
 extern void interview_draw_news_bar(void);
 extern void interview_draw_scrolling_text(const char *text);
-#include "game/race_result.h"
 /* 1 while the ticket message is on the screen (main.rel sets it when it starts disp_ticket_message).
  * REVIEW NOTE: the function is inferred. Six tests of this byte in four functions here are signed (cmpwi), as a test
  * of an int result is; the tests that read the byte themselves are unsigned (cmplwi). */
 static inline s32 interview_is_ticket_message_shown(void) {
     return game_prize_message.active;
 }
-#include "game/scene_models.h"
-#include "game/mode.h"
 
 /* InterviewWork.flags; bit 0 is only cleared */
 #define INTERVIEW_SCRIPT_RUNS 0x2
-
-#include "game/pad_state.h"
-
-#include "game/game_main.h"
-#include "mathutil_data.h"
-#include "game/scene_work.h"
-#include "game/main_rel/course_work.h"
 
 /* interview_flags */
 #define INTERVIEW_AFTER_RACE 0x1
@@ -237,7 +235,6 @@ static inline s32 interview_is_ticket_message_shown(void) {
 #define INTERVIEW_STARTED 0x40000000  /* nothing reads it */
 #define INTERVIEW_DEBUG_VIEW 0x80000000
 extern void frustum_set_camera(void *pos, void *rot, f32 fov, f32 aspect, f32 offsetX, f32 offsetY);
-
 
 /* interview.c .data in retail order, up to the strings and switch tables of interview_update_debug and interview_draw_debug */
 
@@ -92435,7 +92432,6 @@ void interview_begin_fade_out(void) {
     interview_prize_message_started = 0;
 }
 
-
 void interview_menu_init(void) {
     RaceState race;
 
@@ -93806,7 +93802,6 @@ void interview_exit_stage(void) {
     stage_unload();
 }
 
-
 static inline s32 interview_get_color_index(u8 flags) {
     switch ((31 - PPC_CNTLZW(flags)) & 3) {
     case 0:
@@ -94713,8 +94708,6 @@ void interview_lower_mike(InterviewWork *interview) {
     interview_mike_lower_pending = 1;
 }
 
-#include "sofdec/adxt.h"
-
 void interview_start_question_talk(InterviewWork *entry) {
     char buf[128];
     
@@ -95254,7 +95247,6 @@ void interview_draw_thanks(f32 value) {
     SprToBuf(&params);
 }
 
-
 void interview_draw_subtitle_window(f32 x, f32 y, f32 width, f32 height) {
     FontDrawPacket params;
 
@@ -95439,7 +95431,6 @@ void interview_draw_address(s16 x) {
     packet.flags = SPRITE_CENTER;
     SprToBuf(&packet);
 }
-
 
 void interview_draw_live_header(void) {
     FontDrawPacket packet;

@@ -34,17 +34,7 @@
 
 /* one pad's button words: held, trigger and repeat */
 
-
-
-
-
-
 #include "game/car_colchg/car_colchg_types.h"
-
-
-
-
-
 
 #include "game/pad_state.h"
 
@@ -52,12 +42,11 @@
 #include "game/system_cursor.h"
 #include "game/mode.h"
 
-
 #include "game/game_main.h"
-
 
 #include "rel/main_rel/task_manager.h"
 #include "minmax.h"
+#include "rel/main_rel/car_name.h"
 extern void car_draw(Car *car, s8 lod, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
 
 void colchg_mode_main(void);
@@ -86,7 +75,6 @@ RenderView colchg_views[2];
 s16 colchg_disp_event;
 u32 colchg_saved_color[2];
 
-/* fzgx:begin _prolog */
 void _prolog(void) {
     s16 i;
 
@@ -118,9 +106,7 @@ void _prolog(void) {
     rel_loader_mode_draw = colchg_mode_draw;
     rel_loader_submode_init = colchg_submode_init;
 }
-/* fzgx:end _prolog */
 
-/* fzgx:begin colchg_mode_main */
 void colchg_mode_main(void) {
     if (fade_is_active() == 0) {
         if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_START)) {
@@ -128,9 +114,7 @@ void colchg_mode_main(void) {
         }
     }
 }
-/* fzgx:end colchg_mode_main */
 
-/* fzgx:begin colchg_mode_draw */
 void colchg_mode_draw(void) {
     event_set_manager(colchg_exec_event_manager);
     event_exec();
@@ -138,9 +122,7 @@ void colchg_mode_draw(void) {
     event_set_manager(colchg_disp_event_manager);
     event_exec();
 }
-/* fzgx:end colchg_mode_draw */
 
-/* fzgx:begin _epilog */
 /* Frees the cars, the two view images, the events and the state. */
 void _epilog(void) {
     s16 i;
@@ -157,18 +139,14 @@ void _epilog(void) {
     camera_manager_destroy();
     alloc_free_to_heap(__OSCurrHeap, colchg_select, "car_colchg.c", 0xDC);
 }
-/* fzgx:end _epilog */
 
-/* fzgx:begin colchg_menu_init */
 void colchg_menu_init(void) {
     // Creates the display event of the menu.
     event_set_manager(colchg_disp_event_manager);
     colchg_disp_event = event_set("colchg_menu_disp", colchg_menu_disp, 0, 8);
     fade_begin(SCREEN_FADE_IN, 15, colchg_disp_event_manager);
 }
-/* fzgx:end colchg_menu_init */
 
-/* fzgx:begin colchg_menu_main */
 void colchg_menu_main(void) {
     s32 value;
     s8 delta;
@@ -191,26 +169,20 @@ void colchg_menu_main(void) {
         }
     }
 }
-/* fzgx:end colchg_menu_main */
 
-/* fzgx:begin colchg_menu_exit */
 // Removes the display event.
 void colchg_menu_exit(void) {
     event_set_manager(colchg_disp_event_manager);
     event_remove(colchg_disp_event);
 }
-/* fzgx:end colchg_menu_exit */
 
-/* fzgx:begin colchg_selcar_init */
 void colchg_selcar_init(void) {
     colchg_load_cars();
     event_set_manager(colchg_disp_event_manager);
     colchg_disp_event = event_set("colchg_selcar_disp", colchg_selcar_disp, colchg_cars, 8);
     fade_begin(SCREEN_FADE_IN, 15, colchg_disp_event_manager);
 }
-/* fzgx:end colchg_selcar_init */
 
-/* fzgx:begin colchg_selcar_main */
 void colchg_selcar_main(void) {
     ColorEntry *entries;
     s32 value;
@@ -237,17 +209,13 @@ void colchg_selcar_main(void) {
         }
     }
 }
-/* fzgx:end colchg_selcar_main */
 
-/* fzgx:begin colchg_selcar_exit */
 // Removes the display event.
 void colchg_selcar_exit(void) {
     event_set_manager(colchg_disp_event_manager);
     event_remove(colchg_disp_event);
 }
-/* fzgx:end colchg_selcar_exit */
 
-/* fzgx:begin colchg_selmate_init */
 void colchg_selmate_init(void) {
     ColorEntry *entries = car_color_lists[colchg_select->car];
 
@@ -257,9 +225,7 @@ void colchg_selmate_init(void) {
     colchg_select->material_id = entries[colchg_select->material_index].id;
     colchg_saved_color[0] = entries[colchg_select->material_index].color;
 }
-/* fzgx:end colchg_selmate_init */
 
-/* fzgx:begin colchg_selmate_main */
 void colchg_selmate_main(void) {
     ColorEntry *entries;
     s8 change;
@@ -313,9 +279,7 @@ void colchg_selmate_main(void) {
         }
     }
 }
-/* fzgx:end colchg_selmate_main */
 
-/* fzgx:begin colchg_selmate_exit */
 void colchg_selmate_exit(void) {
     ColorEntry *entries = car_color_lists[colchg_select->car];
 
@@ -323,17 +287,13 @@ void colchg_selmate_exit(void) {
     event_remove(colchg_disp_event);
     entries[colchg_select->material_index].color = colchg_saved_color[0];
 }
-/* fzgx:end colchg_selmate_exit */
 
-/* fzgx:begin colchg_chgcol_init */
 void colchg_chgcol_init(void) {
     event_set_manager(colchg_disp_event_manager);
     colchg_disp_event = event_set("colchg_chgcol_disp", (TaskCallback)colchg_chgcol_disp, colchg_cars, 8);
     fade_begin(SCREEN_FADE_IN, 15, colchg_disp_event_manager);
 }
-/* fzgx:end colchg_chgcol_init */
 
-/* fzgx:begin colchg_chgcol_main */
 /* Splits an RGBA word into its R, G and B channels; returns the array.
  * REVIEW NOTE: inferred helper, inlined at its only call. Retail forms the array's address before the three stores and
  * keeps it for the print loop; assigning the array to the pointer directly gives 5 other rows. */
@@ -389,7 +349,7 @@ void colchg_chgcol_main(void) {
         entries[colchg_select->material_index].color &= ~(0xFF << shift);
         entries[colchg_select->material_index].color |= rgb[colchg_select->channel] << shift;
         {
-            /* the R/G/B name table (lbl_9_rodata_8) points at the retail strings */
+            /* the R/G/B name table points at the retail strings */
             char *names[3] = {"R", "G", "B"};
 
             debug_text_set_pos_in_cells(2, 0x14);
@@ -399,25 +359,19 @@ void colchg_chgcol_main(void) {
         }
     }
 }
-/* fzgx:end colchg_chgcol_main */
 
-/* fzgx:begin colchg_chgcol_exit */
 // Removes the display event.
 void colchg_chgcol_exit(void) {
     event_set_manager(colchg_disp_event_manager);
     event_remove(colchg_disp_event);
 }
-/* fzgx:end colchg_chgcol_exit */
 
-/* fzgx:begin colchg_ezsel_init */
 // Register the easy-selection display callback and retain its menu handle.
 void colchg_ezsel_init(void) {
     event_set_manager(colchg_disp_event_manager);
     colchg_disp_event = event_set("colchg_ezsel_disp", colchg_ezsel_disp, 0, 8);
 }
-/* fzgx:end colchg_ezsel_init */
 
-/* fzgx:begin colchg_ezsel_main */
 void colchg_ezsel_main(void) {
     s8 change;
     s32 value;
@@ -442,26 +396,20 @@ void colchg_ezsel_main(void) {
         }
     }
 }
-/* fzgx:end colchg_ezsel_main */
 
-/* fzgx:begin colchg_ezsel_exit */
 // Removes the display event.
 void colchg_ezsel_exit(void) {
     event_set_manager(colchg_disp_event_manager);
     event_remove(colchg_disp_event);
 }
-/* fzgx:end colchg_ezsel_exit */
 
-/* fzgx:begin colchg_save_init */
 // Register the save-screen callback and reset the color-change save state.
 void colchg_save_init(void) {
     event_set_manager(colchg_disp_event_manager);
     colchg_disp_event = event_set("colchg_save_disp", colchg_save_disp, 0, 8);
     mode_next = MD_TITLE;
 }
-/* fzgx:end colchg_save_init */
 
-/* fzgx:begin colchg_save_main */
 void colchg_save_main(void) {
     if (fade_is_active() == 0) {
         if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_B)) {
@@ -469,17 +417,13 @@ void colchg_save_main(void) {
         }
     }
 }
-/* fzgx:end colchg_save_main */
 
-/* fzgx:begin colchg_save_exit */
 // Removes the display event.
 void colchg_save_exit(void) {
     event_set_manager(colchg_disp_event_manager);
     event_remove(colchg_disp_event);
 }
-/* fzgx:end colchg_save_exit */
 
-/* fzgx:begin colchg_load_init */
 // Loads the cars and creates the display event.
 void colchg_load_init(void) {
     colchg_load_cars();
@@ -487,9 +431,7 @@ void colchg_load_init(void) {
     colchg_disp_event = event_set("colchg_load_disp", colchg_load_disp, 0, 8);
     fade_begin(SCREEN_FADE_IN, 15, colchg_disp_event_manager);
 }
-/* fzgx:end colchg_load_init */
 
-/* fzgx:begin colchg_load_main */
 void colchg_load_main(void) {
     if (fade_is_active() == 0) {
         mode_next_submode = SMD_CARCOLCHG_SELCAR;
@@ -501,17 +443,13 @@ void colchg_load_main(void) {
         }
     }
 }
-/* fzgx:end colchg_load_main */
 
-/* fzgx:begin colchg_load_exit */
 void colchg_load_exit(void) {
     // Removes the display event.
     event_set_manager(colchg_disp_event_manager);
     event_remove(colchg_disp_event);
 }
-/* fzgx:end colchg_load_exit */
 
-/* fzgx:begin colchg_menu_disp */
 void colchg_menu_disp(void *context) {
     s8 i;
 
@@ -526,9 +464,7 @@ void colchg_menu_disp(void *context) {
         }
     }
 }
-/* fzgx:end colchg_menu_disp */
 
-/* fzgx:begin colchg_car_from_above_view_callback */
 s32 colchg_car_from_above_view_callback(Car *car) {
     s16 lod = colchg_select->lod;
 
@@ -541,9 +477,7 @@ s32 colchg_car_from_above_view_callback(Car *car) {
     car_draw(car, lod, car, 0, car->cv, 1.0f);
     return 0;
 }
-/* fzgx:end colchg_car_from_above_view_callback */
 
-/* fzgx:begin colchg_car_from_below_view_callback */
 s32 colchg_car_from_below_view_callback(Car *car) {
     s16 lod = colchg_select->lod;
 
@@ -556,10 +490,7 @@ s32 colchg_car_from_below_view_callback(Car *car) {
     car_draw(car, lod, car, 0, car->cv, 1.0f);
     return 0;
 }
-/* fzgx:end colchg_car_from_below_view_callback */
 
-/* fzgx:begin colchg_selcar_disp */
-#include "rel/main_rel/car_name.h"
 void colchg_selcar_disp(void *context) {
     Car *cars = context;
     char format[32];
@@ -608,9 +539,7 @@ void colchg_selcar_disp(void *context) {
         }
     }
 }
-/* fzgx:end colchg_selcar_disp */
 
-/* fzgx:begin colchg_selmate_disp */
 static inline s16 colchg_count_materials(ColorEntry *entry) {
     s16 count = 0;
     while (entry->id != -1) {
@@ -647,9 +576,7 @@ void colchg_selmate_disp(void *context) {
         }
     }
 }
-/* fzgx:end colchg_selmate_disp */
 
-/* fzgx:begin colchg_chgcol_disp */
 void colchg_chgcol_disp(Car *cars) {
     FontDrawPacket panel;
     s16 car_id = colchg_select->car;
@@ -671,33 +598,24 @@ void colchg_chgcol_disp(Car *cars) {
         }
     }
 }
-/* fzgx:end colchg_chgcol_disp */
 
-/* fzgx:begin colchg_ezsel_disp */
-#include "rel/main_rel/car_name.h"
 void colchg_ezsel_disp(void *context) {
     char name[0x20];
 
     debug_text_set_pos_in_cells(0x14, 0x14);
     debug_text_printf("%2d/%2d [%-16s]", colchg_select->car, 0x29, car_get_name(colchg_select->car, LANGUAGE_ENGLISH, name));
 }
-/* fzgx:end colchg_ezsel_disp */
 
-/* fzgx:begin colchg_save_disp */
 void colchg_save_disp(void *context) {
     debug_text_set_pos_in_cells(0x14, 0x14);
     debug_text_printf("Save?\n");
 }
-/* fzgx:end colchg_save_disp */
 
-/* fzgx:begin colchg_load_disp */
 void colchg_load_disp(void *context) {
     debug_text_set_pos_in_cells(0x14, 0xA);
     debug_text_printf("Select Load Data\n");
 }
-/* fzgx:end colchg_load_disp */
 
-/* fzgx:begin light_calc */
 void light_calc(void *context) {
     static const GXColor color = {0xFF, 0xFF, 0xFF, 0xFF};
     GXLightObj light;
@@ -715,9 +633,7 @@ void light_calc(void *context) {
     light_set_mask(1);
     av_material_set_ambient_color(0.6f, 0.6f, 0.6f);
 }
-/* fzgx:end light_calc */
 
-/* fzgx:begin colchg_load_cars */
 void colchg_load_cars(void) {
     CarLoadEntry entries[0x29];
     s8 i;
@@ -729,9 +645,7 @@ void colchg_load_cars(void) {
     }
     car_load_array(colchg_cars, entries, 0x29);
 }
-/* fzgx:end colchg_load_cars */
 
-/* fzgx:begin colchg_submode_init */
 NamedSubmodeEntry colchg_submodes[9] = {
     {"SMD_CARCOLCHG_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
     {"SMD_CARCOLCHG_MENU", colchg_menu_init, colchg_menu_main, colchg_menu_exit},
@@ -753,4 +667,3 @@ void colchg_submode_init(void) {
     rel_loader_submode_exit = scene->exit;
     scene->init();
 }
-/* fzgx:end colchg_submode_init */

@@ -154,7 +154,6 @@ const s16 adxb_key_primes[1024] = {
 
 AdxBasicDecoder adxb_obj[16];
 
-
 void ADXB_ExecOneAdx(AdxBasicDecoder *base);
 s32 ADXB_DecodeHeaderAdx(AdxBasicDecoder *decoder, u8 *input, s32 length);
 void adxb_DefAddWr(AdxBasicDecoder *decoder, s32 data_length, s32 num_samples);

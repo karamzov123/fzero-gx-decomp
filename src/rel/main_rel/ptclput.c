@@ -16,9 +16,6 @@
 #include "dol/av_model.h"
 #include "dolphin/hw_regs.h"
 
-
-
-
 #define PTCLPUT_MAX 256
 
 BackgroundQuad *ptclput_pair_quads;
@@ -29,32 +26,24 @@ u16 ptclput_entry_count;
 
 #include "mathutil_data.h"
 
-/* fzgx:begin ptclput_init */
 void ptclput_init(void) {
 
     ptclput_pair_quads = alloc_from_heap(__OSCurrHeap, PTCLPUT_MAX * sizeof(*ptclput_pair_quads), "ptclput.c", 0x4c1);
     ptclput_pair_materials = alloc_from_heap(__OSCurrHeap, PTCLPUT_MAX * sizeof(*ptclput_pair_materials), "ptclput.c", 0x4c2);
     ptclput_entries = alloc_from_heap(__OSCurrHeap, PTCLPUT_MAX * sizeof(*ptclput_entries), "ptclput.c", 0x4c3);
 }
-/* fzgx:end ptclput_init */
-
-/* fzgx:begin ptclput_free */
 
 void ptclput_free(void) {
     alloc_free_to_heap(__OSCurrHeap, ptclput_pair_quads, "ptclput.c", 1226);
     alloc_free_to_heap(__OSCurrHeap, ptclput_pair_materials, "ptclput.c", 1227);
     alloc_free_to_heap(__OSCurrHeap, ptclput_entries, "ptclput.c", 1228);
 }
-/* fzgx:end ptclput_free */
 
-/* fzgx:begin ptclput_reset */
 void ptclput_reset(void) {
     ptclput_pair_count = 0;
     ptclput_entry_count = 0;
 }
-/* fzgx:end ptclput_reset */
 
-/* fzgx:begin ptclput_add_quad */
 int ptclput_add_quad(const BackgroundQuad *quad, const AvModel *model) {
     if (ptclput_pair_count == PTCLPUT_MAX) {
         return 0;
@@ -64,9 +53,7 @@ int ptclput_add_quad(const BackgroundQuad *quad, const AvModel *model) {
     ptclput_pair_count += 1;
     return 1;
 }
-/* fzgx:end ptclput_add_quad */
 
-/* fzgx:begin ptclput_add_sprite */
 s32 ptclput_add_sprite(BgSprite *sprite) {
     if (ptclput_entry_count == PTCLPUT_MAX) {
         return 0;
@@ -75,9 +62,6 @@ s32 ptclput_add_sprite(BgSprite *sprite) {
     ptclput_entry_count++;
     return 1;
 }
-/* fzgx:end ptclput_add_sprite */
-
-/* fzgx:begin ptclput_draw */
 
 void ptclput_draw(void) {
     s32 i;
@@ -158,5 +142,4 @@ void ptclput_draw(void) {
     }
     ptclput_entry_count = 0;
 }
-/* fzgx:end ptclput_draw */
 

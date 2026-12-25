@@ -21,16 +21,18 @@
 #include "mathutil_vec_cross_prod.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
+#include "dol/gx_state_cache.h"
+#include "rel/main_rel/screen_effect_api.h"
+#include "game/game_main.h"
+#include "minmax.h"
+#include "game/main_rel/car_progress.h"
+#include "rel/main_rel/bg_lig.h"
 
 extern void bg_for_queue_green_light(BgForWork *context);
 extern void bg_for_draw_spot_lights(BgForWork *, u32);
 
 void bg_for_load(void) {
 }
-
-#include "rel/main_rel/bg_san.h"
-#include "dol/gx_state_cache.h"
-#include "rel/main_rel/screen_effect_api.h"
 
 extern void bg_for_init_spot_lights(BgForWork *container);
 
@@ -45,7 +47,6 @@ void bg_for_init(void) {
 
 void bg_for_start(void) {
 }
-
 
 void bg_for_spawn_smoke(void);
 void bg_for_update_spot_lights();
@@ -70,8 +71,6 @@ void bg_for_update(void) {
         camera_reset_viewport(entry_index);
     }
 }
-
-#include "rel/main_rel/bg_san.h"
 
 extern void bg_for_exit_spot_lights(BgForWork *container);
 
@@ -100,8 +99,6 @@ void bg_for_draw(void) {
 void bg_for_noop(void) {
 }
 
-
-
 // Sets up the depth peek of every spot light.
 void bg_for_init_spot_lights(BgForWork *container) {
     s32 count;
@@ -116,7 +113,6 @@ void bg_for_init_spot_lights(BgForWork *container) {
 
 // Releases every spot light.
 
-
 void bg_for_exit_spot_lights(BgForWork *container) {
     s32 count;
     SpotLight *entry;
@@ -126,12 +122,6 @@ void bg_for_exit_spot_lights(BgForWork *container) {
         spot_light_exit(entry);
     }
 }
-
-#include "game/game_main.h"
-#include "minmax.h"
-#include "game/main_rel/car_progress.h"
-
-
 
 void bg_for_update_spot_lights(BgForWork *container, u32 view_count_mask) {
     u32 saved_arg;
@@ -161,8 +151,6 @@ void bg_for_update_spot_lights(BgForWork *container, u32 view_count_mask) {
     }
 }
 
-
-
 // Apply the supplied argument to each active entry in the container.
 void bg_for_draw_spot_lights(BgForWork *container, u32 view_count_mask) {
     s32 count;
@@ -173,7 +161,6 @@ void bg_for_draw_spot_lights(BgForWork *container, u32 view_count_mask) {
         spot_light_draw(entry, view_count_mask);
     }
 }
-
 
 void bg_for_update_green_light_fade(BgForWork *work) {
     u32 index;
@@ -213,11 +200,7 @@ void bg_for_queue_green_light(BgForWork *context) {
     }
 }
 
-
 /* .rodata 0x66D0: the literals bg_for_init and bg_for_update_spot_lights pool before this function's own */
-
-
-
 
 extern void car_get_ground_normal(s32 index, Vec3 *out);
 extern CarProgress *car_get_progress(s32 index);
@@ -301,11 +284,6 @@ void bg_for_draw_green_light(OrdTblNode *node) {
     gxutil_set_projectionv(proj);
 }
 
-#include "rel/main_rel/bg_lig.h"
-#include "rel/main_rel/bg_san.h"
-
-
-
 void bg_for_spawn_smoke(void) {
     CourseFile **global;
     s32 i;
@@ -319,8 +297,6 @@ void bg_for_spawn_smoke(void) {
         }
     }
 }
-
-#include "rel/main_rel/bg_san.h"
 
 /* the objects by name: indices into background_for_model_rules (background.c) */
 enum {

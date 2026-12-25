@@ -84,7 +84,6 @@ void GXEnableTexOffsets(GXTexCoordID coord, u8 line_enable, u8 point_enable) {
     gx->bpSentNot = 0;
 }
 
-
 void GXSetCullMode(GXCullMode mode) {
     switch (mode) { /* the hardware numbers the two single-sided modes the other way round */
     case GX_CULL_FRONT:

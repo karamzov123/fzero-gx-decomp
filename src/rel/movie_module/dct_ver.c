@@ -1,6 +1,5 @@
 #include "types.h"
 
-
 const char *dct_version_pointer;
 
 const char *DCT_GetVersion(void) {

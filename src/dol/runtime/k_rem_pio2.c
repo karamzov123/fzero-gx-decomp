@@ -2,7 +2,6 @@
 #include "dol/runtime.h"
 #include "types.h"
 
-
 const int init_jk[4] = {
     2, 3, 4, 6
 };

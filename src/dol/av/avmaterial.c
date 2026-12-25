@@ -15,7 +15,6 @@
 #include "dol/av_material.h"
 #include "dol/gx_state_cache.h"
 
-
 GXTexObj av_material_refraction_screen_tex;
 f32 av_material_tex_mtx0[3][4];
 f32 av_material_tex_mtx[3][3][4];

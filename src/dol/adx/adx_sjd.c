@@ -14,7 +14,6 @@ enum {
 
 AdxSjdHandle adxsjd_obj[ADXSJD_MAX_HANDLES];
 
-
 void adxsjd_decexec_start(AdxSjdHandle *handle);
 void adxsjd_decode_prep(AdxSjdHandle *adxt);
 void adxsjd_get_wr(void *object, s32 *write_position, s32 *writable_samples, s32 *limit_samples);

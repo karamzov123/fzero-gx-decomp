@@ -4,34 +4,7 @@
 #include "dolphin/os/OSCache.h"
 #include "types.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
 void __AXNextFrame(void *sbuffer, void *buffer);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 static u16 __AXCommandList[2][384];
 

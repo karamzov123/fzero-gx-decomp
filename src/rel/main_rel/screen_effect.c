@@ -365,7 +365,6 @@ void screen_effect_load_tex_objs(ScreenEffect *effect) {
     }
 }
 
-
 /* The four vec3 rows and the colour/scratch words are members of a single
    aggregate each in the original; splitting them changes the stack layout. */
 

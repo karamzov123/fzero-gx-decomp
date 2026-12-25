@@ -28,7 +28,6 @@ extern u32 ahxDecoderTimes[6];
 extern u8 ahxStreamHeader[512];
 extern AhxDecoder *ahxDecoderSlots[16];
 
-
 s32 AhxDecoderParseStreamHeader(u8 *, u32, u32 *, AhxHeader *);
 
 void AhxDecoderReadSamples(AhxBits *bits, AhxStreamInfo *info, s32 *allocation, u32 *scale_factors, s32 part, f32 *samples) {

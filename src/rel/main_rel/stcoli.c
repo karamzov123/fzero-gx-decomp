@@ -22,33 +22,7 @@
 #include "ppc_intrinsics.h"
 #include "psvec_set_xyz.h"
 #include "rel/main_rel/enemy_ctrl_api.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#include "game/main_rel/stcoli_types.h"
 
 extern u8 som_lz_header[0x20];
 
@@ -513,8 +487,6 @@ void *stcoli_get_cpu_zones(void) {
     return 0;
 }
 
-#include "game/main_rel/stcoli_types.h"
-
 #if VERSION != VERSION_JPN /* GFZJ01 has no table for the courses 0x8B/0x8C */
 StcoliEntry stcoli_sect_patch_03[] = { {0x8B, 0, 0, 1}, {0x8C, 0, 1, 0}, {-1, 0, 0, 0} };
 #endif
@@ -551,7 +523,6 @@ StcoliEntry *stcoli_sect_patches[36] = {
     NULL, NULL, NULL, NULL, stcoli_sect_patch_16, NULL, NULL, NULL, NULL, stcoli_sect_patch_21, NULL, NULL,
     NULL, NULL, NULL, stcoli_sect_patch_27, stcoli_sect_patch_28, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
 };
-
 
 void stcoli_patch_sect_joins(s32 index) {
     StcoliEntry *entry;

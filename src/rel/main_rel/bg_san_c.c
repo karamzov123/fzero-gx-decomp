@@ -30,7 +30,14 @@
 #include "game/main_rel/course_work.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
-
+#include "minmax.h"
+#include "game/game_main.h"
+#include "mathutil_data.h"
+#include "psvec.h"
+#include "rel/main_rel/bg_lig.h"
+#include "dolphin/types.h"
+#include "dolphin/gx.h"
+#include "dolphin/GXVert.h"
 
 typedef struct BgPorTrailNode {
     OrdTblNode node;
@@ -48,18 +55,12 @@ f32 bg_por_nearest_view_dist(Vec3 *pos);
 void bg_por_load(void) {
 }
 
-#include "rel/main_rel/bg_san.h"
-
 void bg_por_init(void) {
     BgPorWork *work = current_background.work;
 
     background_init_common();
     bg_por_init_ship_trails(work);
 }
-
-#include "types.h"
-#include "minmax.h"
-
 
 void bg_por_start(void) {
     BgPorWork *work = current_background.work;
@@ -72,7 +73,6 @@ void bg_por_start(void) {
         camera_reset_viewport(index);
     }
 }
-
 
 void bg_por_update(void) {
     s32 count;
@@ -166,7 +166,6 @@ void bg_por_update_ship_trails(BgPorWork *work) {
     }
 }
 
-
 // Builds a scaled position event when the object is active.
 void bg_por_queue_ship_trails(BgPorWork *object, u32 view_count_mask) {
     Vec3 position;
@@ -188,7 +187,6 @@ void bg_por_queue_ship_trails(BgPorWork *object, u32 view_count_mask) {
     }
 }
 
-#include "game/game_main.h"
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
@@ -265,7 +263,6 @@ void bg_por_update_ship_trail(BgPorShipTrail *effect) {
 Vec3 bg_por_last_car_pos[4];
 
 s32 bg_por_last_car = -1;
-#include "mathutil_data.h"
 
 extern CarProgress *car_get_progress(s32 index);
 
@@ -376,19 +373,12 @@ void bg_por_draw_ship_trails(OrdTblNode *node) {
     }
 }
 
-#include "psvec.h"
-#include "rel/main_rel/bg_lig.h"
-#include "dolphin/types.h"
-#include "dolphin/gx.h"
-
 extern f32 mathutil_sin(s32);
 #ifdef __MWERKS__
 extern u32 mathutil_acos(f32);
 #else
 extern s16 mathutil_acos(f32);
 #endif
-
-#include "dolphin/GXVert.h"
 
 void bg_por_draw_ship_trail(BgPorShipTrail *ship_trail, u32 view_count_mask) {
     BgPorShipTrail *self = ship_trail;

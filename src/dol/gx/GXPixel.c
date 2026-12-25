@@ -6,7 +6,6 @@
 #include "types.h"
 #include "dolphin/hw_regs.h"
 
-
 void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color) {
     u32 fogclr;
     u32 fog0;
@@ -131,7 +130,6 @@ void GXSetFogRangeAdj(GXBool enable, u16 center, const GXFogAdjTable *table) {
     gx->bpSentNot = 0;
 }
 
-
 void GXSetBlendMode(s32 type, s32 src_factor, s32 dst_factor, s32 op) {
     u32 reg = gx->cmode0;
 
@@ -183,7 +181,6 @@ void GXSetZCompLoc(GXBool before_tex) {
     GX_WRITE_RAS_REG(gx->peCtrl);
     gx->bpSentNot = 0;
 }
-
 
 static u32 gx_pixel_fmt_table[8] = {
     0x00000000U, 0x00000001U, 0x00000002U, 0x00000003U, 0x00000004U, 0x00000004U, 0x00000004U, 0x00000005U
@@ -247,7 +244,6 @@ void GXSetFieldMask(GXBool odd_mask, GXBool even_mask) {
     GX_WRITE_RAS_REG(reg);
     gx->bpSentNot = 0;
 }
-
 
 void GXSetFieldMode(GXBool field_mode, GXBool half_aspect_ratio) {
     u32 reg;

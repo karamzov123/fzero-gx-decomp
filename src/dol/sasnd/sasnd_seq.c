@@ -13,7 +13,6 @@
 /* Sentinel stored in SndSeq.order: no return address pending. */
 #define SEQ_NO_ORDER 0xFF000000u
 
-
 void SndRunSeqs(void);
 void SndStopSeqs(u32 cmd);
 void SndExecSeqCommand(u32 cmd);

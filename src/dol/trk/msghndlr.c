@@ -6,7 +6,6 @@
 #include "msl/string.h"
 #include "version.h"
 
-
 #include "dol/trk/trk_buffer.h"
 
 typedef struct TRKReplyBuffer {
@@ -16,7 +15,6 @@ typedef struct TRKReplyBuffer {
     u8 status;
     u8 pad_9[0x37];
 } TRKReplyBuffer;
-
 
 #if VERSION == VERSION_PAL
 /* The PAL SDK's debugger also reads and writes audio RAM, which needs a 32-byte aligned buffer. */

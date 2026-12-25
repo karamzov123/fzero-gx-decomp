@@ -37,8 +37,6 @@ static MfCiObject sMfCiHandles[MFCI_MAX_HANDLES];
 
 #include "msl/string.h"
 
-
-
 static void mfci_call_errfn(const char *message, void *handle) {
     if (mfci_error_callback != 0) {
         mfci_error_callback(mfci_error_object, message, handle);
@@ -118,8 +116,6 @@ static unsigned char *mfci_get_adr_size(const char *filename, int *file_size) {
     }
     return (unsigned char *)address;
 }
-
-
 
 int mfCiGetNumTr(void *object) {
     const MfCiObject *handle = object;

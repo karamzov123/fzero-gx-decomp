@@ -2,9 +2,6 @@
 #include "types.h"
 #include "msl/string.h"
 
-
-
-
 /* Hex digit values indexed by character, '0'..'9', 'A'..'F' and 'a'..'f'. */
 int sj_hex_value[0x70] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,

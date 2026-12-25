@@ -8,9 +8,7 @@ const char sud_str_type_c[] __attribute__((aligned(4))) = "C";
 extern s32 sud_init_cnt;
 extern const void *sud_version_pointer;
 
-
 const void *sud_version_pointer __attribute__((aligned(4)));
-
 
 s32 sud_init_cnt __attribute__((aligned(32)));
 

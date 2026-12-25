@@ -416,8 +416,6 @@ void phys_draw_obj_vecs(PhysObj *obj) {
     objput_draw_model_immediate(common_models->entries[COMMON_MODEL_TRIANGLE_XY].model);
 }
 
-#include "game/vec3.h"
-
 void phys_draw_obj(PhysObj *obj) {
     PhysObj *obj_addr;
     f32 radius;
@@ -2220,11 +2218,6 @@ void phys_free(void) {
     phys_free_all();
 }
 
-#include "game/main_rel/phys_types.h"
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/bg_for.h"
-
 void phys_restart(void) {
     phys_attr_all();
     phys_copy_placements();
@@ -2232,11 +2225,6 @@ void phys_restart(void) {
     phys_place_objs_on_stage();
     phys_hide_casino_coins();
 }
-
-#include "types.h"
-#include "game/pad.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/phys.h"
 
 void PhysObjDisp(void) {
     PhysObj *entry;
@@ -2261,8 +2249,6 @@ void PhysObjDisp(void) {
     }
     background_restore_ord_tbl();
 }
-
-#include "game/main_rel/phys_types.h"
 
 void PhysObjPostDisp(void *context) {
     if (phys_shadow.flags & PHYS_SHADOW_VIEW) {
@@ -2307,17 +2293,6 @@ void PhysObjPostDisp(void *context) {
     }
     background_restore_ord_tbl();
 }
-
-#include "mathutil_vec_dot_prod.h"
-#include "game/main_rel/phys_types.h"
-#include "game/vec3.h"
-#include "ppc_intrinsics.h"
-#include "types.h"
-#include "game/pad.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/phys.h"
-
-#include "psvec.h"
 
 static inline f32 phys_max0(f32 x) {
     if (x > 0.0f) {
@@ -2504,11 +2479,6 @@ void phys_calc_objs(PhysObj *objs, s16 count) {
     }
 }
 
-#include "types.h"
-#include "game/pad.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/phys.h"
-
 void PhysObjCalc(void *context) {
     s16 i;
 
@@ -2608,12 +2578,6 @@ void phys_print_info(PhysObj *obj, s16 x, s16 y, Cb print) {
     }
 }
 
-#include "game/main_rel/phys_types.h"
-#include "types.h"
-#include "game/pad.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/phys.h"
-
 typedef struct {
     f32 screen_x;
     f32 screen_y;
@@ -2627,8 +2591,6 @@ void phys_print_info_at_obj(PhysObj *base, Cb print) {
     mathutil_mtxA_project_to_screen_culled(&base->pos, &out.screen_x, get_perspective_tan());
     phys_print_info(base, out.screen_x, out.screen_y, print);
 }
-
-#include "game/main_rel/phys_types.h"
 
 /* Prints the name of every set bit of obj->flags. Retail counts the bit in a saved register claimed before the
  * strength-reduced table pointer, which an inlined function's counter gets and a local of phys_print_flags_at_obj does not. */
@@ -2664,10 +2626,6 @@ void phys_print_flags_at_obj(PhysObj *obj, Cb print) {
     }
 }
 
-#include "game/main_rel/phys_types.h"
-#include "types.h"
-#include "rel/main_rel/phys.h"
-
 void phys_print_speed_at_obj(PhysObj *obj, void (*fmt)(const char *, ...))
 {
     PhysScreenPos v;
@@ -2701,7 +2659,6 @@ static void phys_print_vec(const char *name, Vec3 *v, void (*fmt)(const char *, 
     fmt("%2.2f\n", v->z);
 }
 
-#include "game/main_rel/phys_types.h"
 s16 phys_get_obj_count(s16 type) {
 
     switch (type) {
@@ -2741,7 +2698,6 @@ PhysObj *phys_get_obj(s16 type, s16 index) {
         return 0;
     }
 }
-
 
 static inline s16 phys_count_objs_with_flags(s16 type, u64 mask, u64 zero) {
     s32 i;
@@ -2889,7 +2845,6 @@ void phys_set_obj_normal(PhysObj *base, const Vec3 *value) {
     }
 }
 
-
 void phys_set_obj_flags(PhysObj *obj, u64 mask) {
     obj->flags |= mask;
 }
@@ -2997,14 +2952,6 @@ Vec3 phys_test_floor_pos = {0.0f, -20.0f, 0.0f};
 /* The line of phys_test_draw_menu's menu that the cursor is on. The explicit zero keeps it here in .bss, ahead of the test state
  * that phys_test_calc_objs uses first. */
 s16 phys_test_param_cursor = 0;
-
-#include "game/main_rel/phys_types.h"
-#include "game/vec3.h"
-#include "ppc_intrinsics.h"
-#include "types.h"
-#include "psvec.h"
-
-#include "game/pad.h"
 
 static inline void phys_test_place_obj_in_grid(PhysObj *e, f32 scale, s32 n) {
     e->pos.x = scale * (e->id % n) - 0.5f * scale * n;
@@ -3170,12 +3117,6 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
     }
 }
 
-#include "game/main_rel/phys_types.h"
-#include "types.h"
-#include "game/pad.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/phys.h"
-
 void phys_test_edit_params(PhysObj *obj, s16 count) {
     f32 f;
     s32 v;
@@ -3236,13 +3177,6 @@ void phys_test_edit_params(PhysObj *obj, s16 count) {
     }
 }
 
-#include "game/main_rel/phys_types.h"
-#include "psvec.h"
-
-#ifndef GAME_MAIN_REL_PHYS_TYPES_H
-
-#endif  // GAME_MAIN_REL_PHYS_TYPES_H
-
 void phys_test_draw_menu(PhysObj *obj) {
     const char *words[5] = {"e", "m", "u", "mu", "k"};
     s16 i;
@@ -3291,8 +3225,6 @@ void phys_test_draw_menu(PhysObj *obj) {
         font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
     }
 }
-
-#include "game/pad.h"
 
 /* prepares one group for the test mode and lays it out in a 5 by 5 by 5 grid */
 static inline void phys_test_place(PhysObj *e, s16 count) {
@@ -3414,13 +3346,6 @@ void phys_test_draw(void) {
     phys_test_draw_menu(obj);
 }
 
-#include "game/main_rel/phys_types.h"
-#include "game/vec3.h"
-#include "types.h"
-#include "game/pad.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/phys.h"
-
 void phys_test_calc(void) {
     Vec3 up = {0.0f, 1.0f, 0.0f};
     f32 mtx[3][4];
@@ -3476,8 +3401,6 @@ void phys_test_calc(void) {
         phys_test_calc_objs(phys_get_obj(group, 0), phys_get_obj_count(group));
     }
 }
-
-#include "game/main_rel/phys_types.h"
 
 struct AvModel *phys_find_archive_model(AvModelArchive *table, const char* string) {
     AvModelEntry *entry;
@@ -3544,7 +3467,6 @@ void phys_append_shadow_tev_stage(AvMaterialCall *call) {
     call->tev.coord++;
 }
 
-#include "game/main_rel/phys_types.h"
 /* stcoli_data: .bss size 0x4, referenced by 77 functions, shape {'object': 259, 'pointer': 61} */
 
 static inline CourseObject *phys_find_placed_object(char *name) {

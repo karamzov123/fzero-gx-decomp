@@ -44,7 +44,6 @@ void GXSetTevOp(GXTevStageID stage, GXTevMode mode) {
     gx->bpSentNot = ((GXBool)0);
 }
 
-
 void GXSetTevColorIn(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     u32 reg = gx->tevc[stage];
 
@@ -105,7 +104,6 @@ void GXSetTevAlphaOp(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out_r
     gx->teva[stage] = reg;
     gx->bpSentNot = 0;
 }
-
 
 void GXSetTevColor(s32 id, GXColor color) {
     u32 reg_ra = 0;

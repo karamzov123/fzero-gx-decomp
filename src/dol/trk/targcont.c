@@ -5,7 +5,6 @@
 #include <dolphin/os/OSThread.h>
 #include "dolphin/os/OSError.h"
 
-
 s32 TRKTargetContinue(void) {
     TRKTargetSetStopped(0);
     UnreserveEXI2Port();

@@ -5,7 +5,6 @@
 static const char s_adx_gcsdk_ver[] = "\nADXGCSDK Ver.05Sep2002Patch2 Build:May  9 2003 17:11:18\n";
 static const char *const s_adx_gcsdk_ver_ptr = s_adx_gcsdk_ver;
 
-
 void adxgc_err_dvd(void *object, const char *message, void *handle);
 
 void ADXGC_SetupDvdFs(u32 *p) {
