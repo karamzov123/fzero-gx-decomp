@@ -202,12 +202,12 @@ void bg_draw_quad(BackgroundQuad *quad) {
     pos[0] = quad->mtx[0][3];
     pos[1] = quad->mtx[1][3];
     pos[2] = quad->mtx[2][3];
-    if (quad->flags & 2) {
+    if (quad->flags & SPRITE3D_RADIUS_IS_HEIGHT) {
         radius = quad->cull_radius;
     } else {
         radius = quad->half_size;
     }
-    if (!(quad->flags & 4) && test_sphere_in_frustum(pos, radius) == 0) {
+    if (!(quad->flags & SPRITE3D_ALWAYS_DRAWN) && test_sphere_in_frustum(pos, radius) == 0) {
         quad->flags |= SPRITE3D_OUTSIDE_VIEW;
         return;
     }
@@ -247,12 +247,12 @@ void bg_draw_quad_nostate(BackgroundQuad *quad) {
     pos[0] = quad->mtx[0][3];
     pos[1] = quad->mtx[1][3];
     pos[2] = quad->mtx[2][3];
-    if (quad->flags & 2) {
+    if (quad->flags & SPRITE3D_RADIUS_IS_HEIGHT) {
         radius = quad->cull_radius;
     } else {
         radius = quad->half_size;
     }
-    if (!(quad->flags & 4) && test_sphere_in_frustum(pos, radius) == 0) {
+    if (!(quad->flags & SPRITE3D_ALWAYS_DRAWN) && test_sphere_in_frustum(pos, radius) == 0) {
         quad->flags |= SPRITE3D_OUTSIDE_VIEW;
     } else {
         quad->flags &= ~SPRITE3D_OUTSIDE_VIEW;

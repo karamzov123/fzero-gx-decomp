@@ -9243,17 +9243,17 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
     }
 
     state = menu->state;
-    if (state == 2) {
+    if (state == FILE_MENU_SPACE_WARNING) {
         memcard_file_menu_space_warning = memcard_draw_space_warning(menu->card);
         return;
     }
     if (menu->hidden & 1) {
         return;
     }
-    if (state == 3) {
+    if (state == FILE_MENU_READ_REPLAYS) {
         return;
     }
-    if (state == 7) {
+    if (state == FILE_MENU_CONFIRM_DELETE) {
         {
             GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
             sprite_draw_window(&white, 320.0f, 240.0f, 300.0f, 200.0f, 0.021f);
@@ -10933,7 +10933,7 @@ void memcard_finish_file_action(MemcardFileMenu *state) {
     state->cursor = 0;
     state->mark_card = -1;
     state->mark_index = -1;
-    state->state = 3;
+    state->state = FILE_MENU_READ_REPLAYS;
 
     if (memcard_menu_buffer != NULL) {
         alloc_free_to_heap(__OSCurrHeap, memcard_menu_buffer, "memcard.c", MC_LINE(0x3291));

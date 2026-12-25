@@ -86,6 +86,11 @@ void game_set_start_flags(s32 value);
 void game_clear_start_flags(u32 mask);
 void game_reset_standings(void);
 void game_start_prize_message_in_game(void);
+/* the first byte of game_get_mission_display_state_ptr(): the mission text over a paused story race */
+#define MISSION_TEXT_NONE 0
+#define MISSION_TEXT_OPEN 1
+#define MISSION_TEXT_SHOWN 2
+#define MISSION_TEXT_CLOSES 3
 u8 *game_get_mission_display_state_ptr(void);
 s32 game_get_rival_car_index(void);
 s32 game_is_menu_open(void);

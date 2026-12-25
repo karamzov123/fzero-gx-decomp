@@ -3214,7 +3214,7 @@ void sels_disp_accel_graph(f32 value, s32 x, s32 y, s32 w, s32 h, s16 car, s16 i
         if (i % 10 == 0 || i == 749) {
             phase = 1.0f + 0.5f * (i / 750.0f) - (frame % 220) / 220.0f;
             phase -= fpscr_trunc(phase);
-            if (decided != 0 && (frame - race_select.decision_time[slot] > i / 50 || race_select.decision_step[slot] == 9)) {
+            if (decided != 0 && (frame - race_select.decision_time[slot] > i / 50 || race_select.decision_step[slot] == DECISION_SETTINGS)) {
                 if (phase < 0.5f) {
                     color = color_blend(red_color, blue_color, 1.0f - 2.0f * phase);
                 } else {
@@ -3273,11 +3273,11 @@ int sels_is_player_decided(s16 player) {
         sels_player_decided[index] = 0;
     }
 
-    if (race_select.decision_step[index] == 7 &&
+    if (race_select.decision_step[index] == DECISION_MACHINE &&
         race_select.decision_ok[index] != 0) {
         sels_player_decided[index] = 1;
-    } else if (race_select.decision_step[index] == 8 ||
-               race_select.decision_step[index] == 9) {
+    } else if (race_select.decision_step[index] == DECISION_MACHINE_BACK ||
+               race_select.decision_step[index] == DECISION_SETTINGS) {
         if (race_select.decision_ok[index] == 0) {
             sels_player_decided[index] = 0;
         }

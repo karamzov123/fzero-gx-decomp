@@ -70,7 +70,7 @@ void OptionGhostDisp(void *context) {
 #if VERSION == VERSION_JPN
     sels_disp_button_guide(GUIDE_RETURN | GUIDE_ENTER);
 #else
-    if (memcard_get_busy_slots() || option_card_files_menu.state == 2) {
+    if (memcard_get_busy_slots() || option_card_files_menu.state == FILE_MENU_SPACE_WARNING) {
         sels_disp_button_guide(0);
     } else {
 #if VERSION == VERSION_PAL

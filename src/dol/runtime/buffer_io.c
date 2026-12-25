@@ -107,11 +107,11 @@ int setvbuf(FILE *file, char *buffer, int mode, size_t size) {
         fflush(file);
     }
 
-    if (file->state.io_state != 0 || file_kind == 0) {
+    if (file->state.io_state != IO_STATE_NEUTRAL || file_kind == FILE_KIND_CLOSED) {
         return -1;
     }
 
-    if (mode != 0 && mode != 1 && mode != 2) {
+    if (mode != BUFFER_NONE && mode != BUFFER_LINE && mode != BUFFER_FULL) {
         return -1;
     }
 

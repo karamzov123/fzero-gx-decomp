@@ -5035,13 +5035,13 @@ void title_prog_exit(void) {
 /* The 50/60 Hz question. */
 void title_sel50_60_init(void) {
     screen_fade_set_alpha(0.0f);
-    if (tv_mode_question.state != 2) {
+    if (tv_mode_question.state != TV_MODE_DONE) {
         tv_mode_start_question();
     }
 }
 
 void title_sel50_60_main(void) {
-    if (tv_mode_question.state == 2 || tv_mode_update_question() != 0) {
+    if (tv_mode_question.state == TV_MODE_DONE || tv_mode_update_question() != 0) {
         mode_next_submode = SMD_TITLE_MEMCARD;
     }
 }

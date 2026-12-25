@@ -38,7 +38,7 @@ FILE *__find_unopened_file(void) {
 
     file = __files[2].next_file;
     while (file != 0) {
-        if (file->mode.bits.file_kind == 0) {
+        if (file->mode.bits.file_kind == FILE_KIND_CLOSED) {
             return file;
         }
         last = file;
@@ -57,7 +57,7 @@ FILE *__find_unopened_file(void) {
 void __init_file(FILE *file, FileMode mode, char *buf, size_t size) {
     file->handle = 0;
     file->mode.bits = mode;
-    file->state.io_state = 0;
+    file->state.io_state = IO_STATE_NEUTRAL;
     file->state.free_buffer = 0;
     file->state.eof = 0;
     file->state.error = 0;
@@ -69,7 +69,7 @@ void __init_file(FILE *file, FileMode mode, char *buf, size_t size) {
     }
     file->buffer_ptr = file->buffer;
     file->buffer_length = 0;
-    if (file->mode.bits.file_kind == 1) {
+    if (file->mode.bits.file_kind == FILE_KIND_DISK) {
         file->position_proc = __position_file;
         file->read_proc = __read_file;
         file->write_proc = __write_file;
@@ -84,7 +84,7 @@ void __close_all(void) {
     file = __files;
     __begin_critical_region(2);
     while (file != 0) {
-        if (file->mode.bits.file_kind != 0) {
+        if (file->mode.bits.file_kind != FILE_KIND_CLOSED) {
             fclose(file);
         }
         {
@@ -95,7 +95,7 @@ void __close_all(void) {
             if (current->is_dynamically_allocated != 0) {
                 free(current);
             } else {
-                current->mode.bits.file_kind = 3;
+                current->mode.bits.file_kind = FILE_KIND_UNAVAILABLE;
                 if (file != 0 && file->is_dynamically_allocated != 0) {
                     current->next_file = 0;
                 }
@@ -112,7 +112,7 @@ s32 __flush_all(void) {
     result = 0;
     file = __files;
     while (file != 0) {
-        if (file->mode.bits.file_kind != 0) {
+        if (file->mode.bits.file_kind != FILE_KIND_CLOSED) {
             if (fflush(file) != 0) {
                 result = -1;
             }
@@ -129,7 +129,7 @@ s32 __flush_line_buffered_output_files(void) {
     file = __files;
     result = 0;
     while (file != 0) {
-        if (file->mode.bits.file_kind != 0 && (file->mode.bits.buffer_mode & 1) && file->state.io_state == 1) {
+        if (file->mode.bits.file_kind != FILE_KIND_CLOSED && (file->mode.bits.buffer_mode & 1) && file->state.io_state == IO_STATE_WRITING) {
             if (fflush(file) != 0) {
                 result = -1;
             }

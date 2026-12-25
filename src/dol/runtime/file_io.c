@@ -13,25 +13,6 @@ enum { __read = 1, __write = 2, __read_write = 3, __append = 4 };
 enum { __disk_file = 1 };
 enum { __unoriented = 0 };
 
-enum {
-    FILE_KIND_CLOSED,
-    FILE_KIND_DISK,
-};
-
-enum {
-    IO_MODE_READ = 1,
-    IO_MODE_WRITE = 2,
-    IO_MODE_READ_WRITE = 3,
-    IO_MODE_APPEND = 4,
-};
-
-enum {
-    IO_STATE_NEUTRAL,
-    IO_STATE_WRITING,
-    IO_STATE_READING,
-    IO_STATE_REREADING,
-};
-
 #ifdef __MWERKS__
 int __open_file(const char *name, FileMode mode, FILE *file);
 #else

@@ -1,4 +1,5 @@
 /* Built with the dol/ahx library flags (LIBRARIES in tools/fzgx/project.py). */
+#include "sofdec/adx_status.h"
 #include "sofdec/adx_lib.h"
 #include "dol/ahx.h"
 #include "types.h"
@@ -18,11 +19,11 @@ void AhxAdxtExecPlayer(AdxBasicDecoder *decoder) {
         decoder->total_decoded_samples = 0;
         AhxPlayerStop(player);
     }
-    if (decoder->status == 1) {
+    if (decoder->status == ADXB_STATUS_START) {
         decoder->total_decoded_samples = 0;
         AhxPlayerStart(player);
-        decoder->status = 2;
-    } else if (decoder->status == 2) {
+        decoder->status = ADXB_STATUS_DECODING;
+    } else if (decoder->status == ADXB_STATUS_DECODING) {
         for (i = 0; i < decoder->ahx_max_decoded_blocks; i++) {
             AhxPlayerExec(player);
         }

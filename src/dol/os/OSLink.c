@@ -44,7 +44,7 @@ BOOL Relocate(OSModuleHeader *newModule, OSModuleHeader *module) {
     return 0;
 Found:
     siFlush = 0;
-    for (rel = (OSRel *)imp->offset; rel->type != 203; rel++) {
+    for (rel = (OSRel *)imp->offset; rel->type != R_DOLPHIN_END; rel++) {
         p = (u32 *)((u8 *)p + rel->offset);
         if (idNew) {
             si = &(
@@ -242,7 +242,7 @@ BOOL Undo(OSModuleHeader *newModule, OSModuleHeader *module) {
     return 0;
 Found:
     siFlush = 0;
-    for (rel = (OSRel *)imp->offset; rel->type != 203; rel++) {
+    for (rel = (OSRel *)imp->offset; rel->type != R_DOLPHIN_END; rel++) {
         p = (u32 *)((u8 *)p + rel->offset);
         si = &((OSSectionInfo *)(((OSModuleInfo *)(newModule))->sectionInfoOffset))[rel->section];
         offset = ((si->offset) & ~0x1);

@@ -297,7 +297,7 @@ s32 DVDReadPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, s32 p
             retVal = -1;
             break;
         }
-        if (state == 10) {
+        if (state == DVD_STATE_CANCELED) {
             retVal = -3;
             break;
         }

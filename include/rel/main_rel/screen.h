@@ -3,6 +3,13 @@
 
 #include "types.h"
 
+/* screen_get_mode(), screen_set_mode() */
+#define SCREEN_NORMAL 0
+#define SCREEN_WIDE 1  /* a 16:9 television stretches it */
+#define SCREEN_LETTERBOX 2  /* 16:9 in 360 lines of a 4:3 television */
+#define SCREEN_NO_OVERSCAN 3
+#define SCREEN_MODES 4
+
 u16 screen_get_fb_width(void);
 u16 screen_get_efb_height(void);
 u16 screen_get_xfb_height(void);

@@ -1001,7 +1001,7 @@ static void name_entry_add_letter(u8 index, u8 *ch, GXColor *color) {
     letter = alloc_from_heap(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
     letter->target_x = index * 0x38 + 0x7E;
     letter->target_y = 0x17A;
-    letter->state = 2;
+    letter->state = LETTER_LANDS;
     letter->timer = 0;
     letter->x = letter->target_x;
     letter->y = letter->target_y;

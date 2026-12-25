@@ -59,6 +59,9 @@ struct OSImportInfo {
     u32 offset;
 };
 
+/* OSRel.type: the end of a list, after the ELF types */
+#define R_DOLPHIN_END 203
+
 struct OSRel {
     u16 offset;
     u8 type;

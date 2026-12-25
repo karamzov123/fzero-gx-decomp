@@ -1,3 +1,4 @@
+#include "game/result_mode.h"
 #include "game/cup.h"
 #include "rel/main_rel/sel_static_disp_b_api.h"
 #include "game/sound_id.h"
@@ -1994,7 +1995,7 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
         font_set_z(48.0f);
         name_buf[16] = 0;
         strncpy(name_buf, row->record_name, 16);
-        if (result_mode == 6 && row->index == (s32)(ranking_get_new_record_index())) {
+        if (result_mode == RESULT_MODE_TM_INPUT && row->index == (s32)(ranking_get_new_record_index())) {
             if (result_name_entry_full != 0) {
                 length = strlen(name_buf);
             } else {
@@ -2013,7 +2014,7 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
                 ptr += 2;
             }
         }
-        if (result_mode == 6 && row->index == (s32)(ranking_get_new_record_index())) {
+        if (result_mode == RESULT_MODE_TM_INPUT && row->index == (s32)(ranking_get_new_record_index())) {
             font_set_color((GXColor){0xFF, 0xFF, 0x00, 0xFF});
             font_set_add_color((GXColor){0x00, 255.0f * mathutil_sin((s16)(game_anim_frame_count << 8)), 255.0f * mathutil_sin((s16)(game_anim_frame_count << 8)), 0x00});
             if (result_name_entry_full != 0) {
@@ -2027,7 +2028,7 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
             }
         }
         font_print(name_buf);
-        if (result_mode == 6 && row->index == (s32)(ranking_get_new_record_index())) {
+        if (result_mode == RESULT_MODE_TM_INPUT && row->index == (s32)(ranking_get_new_record_index())) {
 #if VERSION == VERSION_USA
             const char *page_names[4][6] = {
                 { "Capital Letters", "GER Capital Letters", "FRE Capital Letters", "SPA Capital Letters", "ITA Capital Letters", "\x89p\x90\x94" },

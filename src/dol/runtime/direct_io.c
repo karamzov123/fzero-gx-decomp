@@ -36,20 +36,20 @@ size_t __fread(void *buffer, size_t size, size_t count, FILE *file) {
 
     bytes_to_go = size * count;
 
-    if (!bytes_to_go || file->state.error || file->mode.bits.file_kind == 0) {
+    if (!bytes_to_go || file->state.error || file->mode.bits.file_kind == FILE_KIND_CLOSED) {
         return 0;
     }
 
-    always_buffer = !file->mode.bits.binary_io || file->mode.bits.buffer_mode == 2;
+    always_buffer = !file->mode.bits.binary_io || file->mode.bits.buffer_mode == BUFFER_FULL;
 
-    if (file->state.io_state == 0) {
-        if (file->mode.bits.io_mode & 1) {
-            file->state.io_state = 2;
+    if (file->state.io_state == IO_STATE_NEUTRAL) {
+        if (file->mode.bits.io_mode & IO_MODE_READ) {
+            file->state.io_state = IO_STATE_READING;
             file->buffer_length = 0;
         }
     }
 
-    if (file->state.io_state < 2) {
+    if (file->state.io_state < IO_STATE_READING) {
         file->state.error = 1;
         file->buffer_length = 0;
         return 0;
@@ -66,23 +66,23 @@ size_t __fread(void *buffer, size_t size, size_t count, FILE *file) {
     read_ptr = buffer;
     bytes_read = 0;
 
-    if (bytes_to_go && file->state.io_state >= 3) {
+    if (bytes_to_go && file->state.io_state >= IO_STATE_REREADING) {
         do {
             if (fwide(file, 0) == 1) {
                 bytes_read += 2;
                 bytes_to_go -= 2;
-                *(u16 *)read_ptr = file->ungetc_wide_buffer[file->state.io_state - 3];
+                *(u16 *)read_ptr = file->ungetc_wide_buffer[file->state.io_state - IO_STATE_REREADING];
                 read_ptr += 2;
             } else {
                 ++bytes_read;
                 --bytes_to_go;
-                *read_ptr++ = file->ungetc_buffer[file->state.io_state - 3];
+                *read_ptr++ = file->ungetc_buffer[file->state.io_state - IO_STATE_REREADING];
             }
 
             file->state.io_state--;
-        } while (bytes_to_go && file->state.io_state >= 3);
+        } while (bytes_to_go && file->state.io_state >= IO_STATE_REREADING);
 
-        if (file->state.io_state == 2) {
+        if (file->state.io_state == IO_STATE_READING) {
             file->buffer_length = file->saved_buffer_length;
         }
     }
@@ -95,7 +95,7 @@ size_t __fread(void *buffer, size_t size, size_t count, FILE *file) {
                         file->state.error = 1;
                         file->buffer_length = 0;
                     } else {
-                        file->state.io_state = 0;
+                        file->state.io_state = IO_STATE_NEUTRAL;
                         file->state.eof = 1;
                         file->buffer_length = 0;
                     }
@@ -133,7 +133,7 @@ size_t __fread(void *buffer, size_t size, size_t count, FILE *file) {
                 file->state.error = 1;
                 file->buffer_length = 0;
             } else {
-                file->state.io_state = 0;
+                file->state.io_state = IO_STATE_NEUTRAL;
                 file->state.eof = 1;
                 file->buffer_length = 0;
             }
@@ -174,31 +174,31 @@ size_t __fwrite(const void *buffer, size_t size, size_t count, FILE *file) {
 
     bytes_to_go = size * count;
 
-    if (!bytes_to_go || file->state.error || file->mode.bits.file_kind == 0) {
+    if (!bytes_to_go || file->state.error || file->mode.bits.file_kind == FILE_KIND_CLOSED) {
         return 0;
     }
 
-    if (file->mode.bits.file_kind == 2) {
+    if (file->mode.bits.file_kind == FILE_KIND_CONSOLE) {
         __stdio_atexit();
     }
 
-    always_buffer = !file->mode.bits.binary_io || file->mode.bits.buffer_mode == 2 ||
-                    file->mode.bits.buffer_mode == 1;
+    always_buffer = !file->mode.bits.binary_io || file->mode.bits.buffer_mode == BUFFER_FULL ||
+                    file->mode.bits.buffer_mode == BUFFER_LINE;
 
-    if (file->state.io_state == 0) {
-        if (file->mode.bits.io_mode & 2) {
-            if (file->mode.bits.io_mode & 4) {
+    if (file->state.io_state == IO_STATE_NEUTRAL) {
+        if (file->mode.bits.io_mode & IO_MODE_WRITE) {
+            if (file->mode.bits.io_mode & IO_MODE_APPEND) {
                 if (fseek(file, 0, 2)) {
                     return 0;
                 }
             }
 
-            file->state.io_state = 1;
+            file->state.io_state = IO_STATE_WRITING;
             __prep_buffer(file);
         }
     }
 
-    if (file->state.io_state != 1) {
+    if (file->state.io_state != IO_STATE_WRITING) {
         file->state.error = 1;
         file->buffer_length = 0;
         return 0;
@@ -219,7 +219,7 @@ size_t __fwrite(const void *buffer, size_t size, size_t count, FILE *file) {
                 num_bytes = bytes_to_go;
             }
 
-            if (file->mode.bits.buffer_mode == 1 && num_bytes) {
+            if (file->mode.bits.buffer_mode == BUFFER_LINE && num_bytes) {
                 if ((newline = __memrchr(write_ptr, '\n', num_bytes)) != 0) {
                     num_bytes = newline + 1 - write_ptr;
                 }
@@ -235,7 +235,7 @@ size_t __fwrite(const void *buffer, size_t size, size_t count, FILE *file) {
                 file->buffer_length -= num_bytes;
             }
 
-            if (!file->buffer_length || newline != 0 || file->mode.bits.buffer_mode == 0) {
+            if (!file->buffer_length || newline != 0 || file->mode.bits.buffer_mode == BUFFER_NONE) {
                 io_result = __flush_buffer(file, 0);
 
                 if (io_result) {

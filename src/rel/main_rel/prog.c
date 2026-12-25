@@ -57,9 +57,6 @@ extern GXRenderModeObj GXEurgb60Hz480IntDf;
 #define PROG_RESTART 5  /* the title asks again after a fade */
 
 /* tv_mode_question.state (PAL) */
-#define TV_MODE_ASK 0
-#define TV_MODE_SHOW_ANSWER 1
-#define TV_MODE_DONE 2
 
 void prog_draw_question(void);
 s32 prog_step_question(void);
@@ -133,7 +130,7 @@ u16 screen_get_xfb_height(void) {
 
 // Return 1 when the screen mode is wide.
 s8 screen_is_wide(void) {
-    if ((s32)screen_mode == 1 || (s32)screen_mode == 2) {
+    if ((s32)screen_mode == SCREEN_WIDE || (s32)screen_mode == SCREEN_LETTERBOX) {
         return 1;
     }
     return 0;
@@ -164,7 +161,7 @@ void prog_init_question(void) {
 
 void prog_start_question(void) {
 #if VERSION != VERSION_PAL
-    screen_mode = 0;
+    screen_mode = SCREEN_NORMAL;
     if ((s32)prog_question->enabled != 0) {
         prog_question->state = PROG_ASK;
         prog_question->progressive = 1;
@@ -518,7 +515,7 @@ s32 prog_update_question(PROGRESSIVE_ASK_PARAMS) {
             result = 1;
         }
         if (game_reset_saved_data[3] != 0) {
-            screen_mode = 1;
+            screen_mode = SCREEN_WIDE;
             screen_apply_mode(&screen_mode);
         }
     } else if ((s32)prog_question->enabled != 0) {
@@ -538,10 +535,10 @@ void screen_cycle_mode(void) {
     s32 next;
 
     next = screen_mode + 1;
-    if (next > 3) {
-        mode = 0;
+    if (next > SCREEN_NO_OVERSCAN) {
+        mode = SCREEN_NORMAL;
     } else {
-        mode = 3;
+        mode = SCREEN_NO_OVERSCAN;
         if (next >= 0) {
             mode = next;
         }
@@ -562,18 +559,18 @@ void screen_set_mode(u8 value) {
 /* Sets up the framebuffer size of the display mode. */
 static inline void set_overscan(u32 *mode) {
     switch (*mode) {
-    case 0:
-    case 1:
+    case SCREEN_NORMAL:
+    case SCREEN_WIDE:
         GXAdjustForOverscan(av_system_render_mode_ptr, &av_system_render_mode, 0, 16);
         break;
-    case 2:
+    case SCREEN_LETTERBOX:
         av_system_render_mode_ptr->xfbHeight = 360;
         av_system_render_mode_ptr->viHeight = 360;
         av_system_render_mode_ptr->viXOrigin = 40;
         av_system_render_mode_ptr->viYOrigin = 60;
         GXAdjustForOverscan(av_system_render_mode_ptr, &av_system_render_mode, 0, 12);
         break;
-    case 3:
+    case SCREEN_NO_OVERSCAN:
         GXAdjustForOverscan(av_system_render_mode_ptr, &av_system_render_mode, 0, 0);
         break;
     }
@@ -637,25 +634,25 @@ void screen_apply_mode(u32 *mode) {
     }
 
     switch (*mode) {
-    case 0:
+    case SCREEN_NORMAL:
         GXAdjustForOverscan(av_system_render_mode_ptr, &av_system_render_mode, 0, 16);
         av_system_render_mode_ptr = &av_system_render_mode;
         VIConfigure(&av_system_render_mode);
         VIWaitForRetrace();
         VIWaitForRetrace();
         VIFlush();
-        *mode = 0;
+        *mode = SCREEN_NORMAL;
         break;
-    case 1:
+    case SCREEN_WIDE:
         GXAdjustForOverscan(av_system_render_mode_ptr, &av_system_render_mode, 0, 16);
         av_system_render_mode_ptr = &av_system_render_mode;
         VIConfigure(&av_system_render_mode);
         VIWaitForRetrace();
         VIWaitForRetrace();
         VIFlush();
-        *mode = 1;
+        *mode = SCREEN_WIDE;
         break;
-    case 2:
+    case SCREEN_LETTERBOX:
         av_system_render_mode_ptr->xfbHeight = 360;
         av_system_render_mode_ptr->viHeight = 360;
         av_system_render_mode_ptr->viXOrigin = 40;
@@ -666,16 +663,16 @@ void screen_apply_mode(u32 *mode) {
         VIWaitForRetrace();
         VIWaitForRetrace();
         VIFlush();
-        *mode = 2;
+        *mode = SCREEN_LETTERBOX;
         break;
-    case 3:
+    case SCREEN_NO_OVERSCAN:
         GXAdjustForOverscan(av_system_render_mode_ptr, &av_system_render_mode, 0, 0);
         av_system_render_mode_ptr = &av_system_render_mode;
         VIConfigure(&av_system_render_mode);
         VIWaitForRetrace();
         VIWaitForRetrace();
         VIFlush();
-        *mode = 3;
+        *mode = SCREEN_NO_OVERSCAN;
         break;
     }
 #endif
@@ -706,7 +703,7 @@ void screen_apply_mode(u32 *mode) {
     GXSetCopyFilter(av_system_render_mode_ptr->aa, av_system_render_mode_ptr->sample_pattern, 1, av_system_render_mode_ptr->vfilter);
 
     tv = screen_mode;
-    if (tv == 1 || tv == 2) {
+    if (tv == SCREEN_WIDE || tv == SCREEN_LETTERBOX) {
         flag = 1;
     } else {
         flag = 0;

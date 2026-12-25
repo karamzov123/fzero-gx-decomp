@@ -614,7 +614,7 @@ void EnemyTotalControlMain(CarBody *cars) {
     }
 
     for (i = 0; i < count; i++) {
-        if (!(cars[i].flags & 0x04000000)) {
+        if (!(cars[i].flags & BODY_CPU_CONTROL)) {
             continue;
         }
         cpu = cars[i].cpu_driver;

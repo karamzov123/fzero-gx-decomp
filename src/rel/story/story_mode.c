@@ -5391,26 +5391,26 @@ s32 story_mode_game_pause(void) {
     u8 *state = game_get_mission_display_state_ptr();
 
     switch (state[0]) {
-    case 1:
+    case MISSION_TEXT_OPEN:
         event_set_manager(story_mode_draw_event_manager);
         story_mode_pause_menu_event = event_set("disp_pause_menu", disp_pause_menu, &story_mode_pause_menu_timer, 5);
         story_mode_pause_menu_timer = 10;
-        state[0] = 2;
+        state[0] = MISSION_TEXT_SHOWN;
         return 4;
-    case 2:
+    case MISSION_TEXT_SHOWN:
         if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_B) || PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_A) ||
             PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_START)) {
-            state[0] = 3;
+            state[0] = MISSION_TEXT_CLOSES;
             story_mode_pause_menu_timer = 10;
         }
         return 4;
-    case 3:
+    case MISSION_TEXT_CLOSES:
         if (story_mode_pause_menu_timer != 0) {
             return 4;
         }
         event_set_manager(story_mode_draw_event_manager);
         event_remove(story_mode_pause_menu_event);
-        state[0] = 0;
+        state[0] = MISSION_TEXT_NONE;
         break;
     }
     return 0;
@@ -5879,7 +5879,7 @@ void disp_pause_menu(void *context) {
 
     state = game_get_mission_display_state_ptr();
     t = (10.0f - *timer) / 10.0f;
-    if (*state == 3) {
+    if (*state == MISSION_TEXT_CLOSES) {
         t = 1.0f - t;
     }
     t *= t;

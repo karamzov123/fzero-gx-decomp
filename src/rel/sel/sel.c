@@ -1364,9 +1364,9 @@ void sel_course_main(void) {
                             count++;
                         }
                         if ((PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) != 0) || sels_is_time_over() != 0) {
-                            sels_set_player_decision(i, 5, 1);
+                            sels_set_player_decision(i, DECISION_CUP, 1);
                         } else if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) != 0) {
-                            sels_set_player_decision(i, 5, 0);
+                            sels_set_player_decision(i, DECISION_CUP, 0);
                         }
                     }
                 }
@@ -1417,9 +1417,9 @@ void sel_course_main(void) {
                                 count++;
                             }
                             if ((PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) != 0) || sels_is_time_over() != 0) {
-                                sels_set_player_decision(i, 6, 1);
+                                sels_set_player_decision(i, DECISION_COURSE, 1);
                             } else if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) != 0) {
-                                sels_set_player_decision(i, 6, 0);
+                                sels_set_player_decision(i, DECISION_COURSE, 0);
                             }
                         }
                     }
@@ -1477,9 +1477,9 @@ void sel_course_main(void) {
                             count++;
                         }
                         if ((PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) != 0) || sels_is_time_over() != 0) {
-                            sels_set_player_decision(i, 6, 1);
+                            sels_set_player_decision(i, DECISION_COURSE, 1);
                         } else if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) != 0) {
-                            sels_set_player_decision(i, 6, 0);
+                            sels_set_player_decision(i, DECISION_COURSE, 0);
                         }
                     }
                 }
@@ -1525,10 +1525,10 @@ void sel_course_main(void) {
                                 count = count + 1;
                             }
                             if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) != 0) {
-                                sels_set_player_decision(i, 5, 1);
+                                sels_set_player_decision(i, DECISION_CUP, 1);
                                 sels_save_screen_change_time();
                             } else if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) != 0) {
-                                sels_set_player_decision(i, 5, 0);
+                                sels_set_player_decision(i, DECISION_CUP, 0);
                                 sels_save_screen_change_time();
                             }
                         }
@@ -1581,9 +1581,9 @@ void sel_course_main(void) {
                                 count = count + 1;
                             }
                             if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) != 0) {
-                                sels_set_player_decision(i, 5, 1);
+                                sels_set_player_decision(i, DECISION_CUP, 1);
                             } else if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) != 0) {
-                                sels_set_player_decision(i, 5, 0);
+                                sels_set_player_decision(i, DECISION_CUP, 0);
                             }
                         }
                     }
@@ -1646,9 +1646,9 @@ void sel_course_main(void) {
                                     count++;
                                 }
                                 if ((PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) != 0) || sels_is_time_over() != 0) {
-                                    sels_set_player_decision(i, 6, 1);
+                                    sels_set_player_decision(i, DECISION_COURSE, 1);
                                 } else if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) != 0) {
-                                    sels_set_player_decision(i, 6, 0);
+                                    sels_set_player_decision(i, DECISION_COURSE, 0);
                                 }
                             }
                         }
@@ -2766,8 +2766,8 @@ s16 sel_update_practice_settings(RaceSelect *state) {
                 if (PAD_BIT(pad_buttons[k].pressed.buttons, PAD_B)) decide_delta--;
                 if (PAD_BIT(pad_buttons[k].pressed.buttons, PAD_A)) decide_delta = (decide_delta + 1);
                 buttons = pad_buttons[k].pressed.buttons;
-                if ((buttons >> PAD_A) & 1) sels_set_player_decision(k, 9, 1);
-                else if ((buttons >> PAD_B) & 1) sels_set_player_decision(k, 9, 0);
+                if ((buttons >> PAD_A) & 1) sels_set_player_decision(k, DECISION_SETTINGS, 1);
+                else if ((buttons >> PAD_B) & 1) sels_set_player_decision(k, DECISION_SETTINGS, 0);
             }
         }
         if (decide_delta != 0) sound_se_play(SE_MENU_DECIDE);
@@ -2778,8 +2778,8 @@ s16 sel_update_practice_settings(RaceSelect *state) {
                 if (PAD_BIT(pad_buttons[n].pressed.buttons, PAD_B)) decide_delta--;
                 if (PAD_BIT(pad_buttons[n].pressed.buttons, PAD_A)) decide_delta = (decide_delta + 1);
                 buttons = pad_buttons[n].pressed.buttons;
-                if ((buttons >> PAD_A) & 1) sels_set_player_decision(n, 9, 1);
-                else if ((buttons >> PAD_B) & 1) sels_set_player_decision(n, 9, 0);
+                if ((buttons >> PAD_A) & 1) sels_set_player_decision(n, DECISION_SETTINGS, 1);
+                else if ((buttons >> PAD_B) & 1) sels_set_player_decision(n, DECISION_SETTINGS, 0);
             }
         }
         if (decide_delta < 0) {
@@ -2910,8 +2910,8 @@ s16 sel_update_vs_settings(RaceSelect *state) {
                 if (PAD_BIT(pad_buttons[k].pressed.buttons, PAD_B)) decide_delta--;
                 if (PAD_BIT(pad_buttons[k].pressed.buttons, PAD_A)) decide_delta = (decide_delta + 1);
                 buttons = pad_buttons[k].pressed.buttons;
-                if ((buttons >> PAD_A) & 1) sels_set_player_decision(k, 9, 1);
-                else if ((buttons >> PAD_B) & 1) sels_set_player_decision(k, 9, 0);
+                if ((buttons >> PAD_A) & 1) sels_set_player_decision(k, DECISION_SETTINGS, 1);
+                else if ((buttons >> PAD_B) & 1) sels_set_player_decision(k, DECISION_SETTINGS, 0);
             }
         }
         if (decide_delta != 0) sound_se_play(SE_MENU_DECIDE);
@@ -2922,8 +2922,8 @@ s16 sel_update_vs_settings(RaceSelect *state) {
                 if (PAD_BIT(pad_buttons[n].pressed.buttons, PAD_B)) decide_delta--;
                 if (PAD_BIT(pad_buttons[n].pressed.buttons, PAD_A)) decide_delta = (decide_delta + 1);
                 buttons = pad_buttons[n].pressed.buttons;
-                if ((buttons >> PAD_A) & 1) sels_set_player_decision(n, 9, 1);
-                else if ((buttons >> PAD_B) & 1) sels_set_player_decision(n, 9, 0);
+                if ((buttons >> PAD_A) & 1) sels_set_player_decision(n, DECISION_SETTINGS, 1);
+                else if ((buttons >> PAD_B) & 1) sels_set_player_decision(n, DECISION_SETTINGS, 0);
             }
         }
         if (decide_delta < 0) {

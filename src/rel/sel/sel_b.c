@@ -3386,7 +3386,7 @@ void sel_disp_cup_menu(RaceSelect *state) {
                 t = MIN((f32)elapsed / 15.0f, 1.0f);
                 c = (s32)(160.0f + (95.0f * t));
                 color.r = color.g = color.b = c;
-                if (state->decision_step[state->port] == 5 && state->decision_ok[state->port] != 0) {
+                if (state->decision_step[state->port] == DECISION_CUP && state->decision_ok[state->port] != 0) {
                     blink = 1;
                 }
                 if (blink) {
@@ -3600,7 +3600,7 @@ void sel_disp_course_menu(RaceSelect *input, u32 draw_model) {
     }
     if (selected != -1) {
         cursor_x = (selected * 82) + (left_x + 77);
-        if (select->decision_step[select->port] == 6 && select->decision_ok[select->port] != 0) {
+        if (select->decision_step[select->port] == DECISION_COURSE && select->decision_ok[select->port] != 0) {
             cursor_alpha = 1.0f;
         } else {
             frame = game_frame_count;
@@ -3846,7 +3846,7 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
     if (select->mode == SELECT_MODE_AX_RACE) {
         sel_disp_ac_entries();
     } else if (select->mode == SELECT_MODE_AX_TIME_ATTACK) {
-        sel_disp_ac_ghost_choice(select->decision_step[0] != 6);
+        sel_disp_ac_ghost_choice(select->decision_step[0] != DECISION_COURSE);
         sel_disp_ac_course_record(select, 350, 146);
     }
 
@@ -3988,7 +3988,7 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
                 s32 cursorY = 329;
                 static const GXColor cursorColor = {0xFF, 0x00, 0xFF, 0x00};
 
-                if (select->decision_step[select->port] == 6 && select->decision_ok[select->port] != 0) {
+                if (select->decision_step[select->port] == DECISION_COURSE && select->decision_ok[select->port] != 0) {
                     fade = 1.0f;
                 } else {
                     fade = 0.75 + 0.25 * mathutil_sin((s32)(65536.0f * (game_frame_count % 60) / 60.0f));

@@ -1,3 +1,4 @@
+#include "rel/main_rel/game_api.h"
 #include "game/cup.h"
 #include "game/screen_effect_mode.h"
 #include "game/machine_kinds.h"
@@ -4013,7 +4014,7 @@ void game_update_pause_menu(void)
         game_request_exit();
         return;
     case RACE_MENU_MISSION:
-        game_mission_display_state[0] = 1;
+        game_mission_display_state[0] = MISSION_TEXT_OPEN;
         game_reopen_menu();
         return;
     case RACE_MENU_NEXT_STAGE:

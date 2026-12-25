@@ -464,7 +464,7 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
                 sels_set_player_rob_motion(i, id, rob, partner_rob, 0, sels_wait_motion_names, 3);
                 sels_clear_player_state(st);
                 sound_se_play(SE_MENU_CANCEL);
-                sels_set_player_decision(i, 8, 0);
+                sels_set_player_decision(i, DECISION_MACHINE_BACK, 0);
             } else if (st->state == PLAYER_READY) {
                 if (ignore_loading != 0 || load_is_busy() == 0) {
                     count++;
@@ -517,7 +517,7 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
                 sels_set_time_limit(0);
                 st->state = PLAYER_DECIDING;
                 sels_start_rob_decide_motion(i, id, rob, partner_rob, st);
-                sels_set_player_decision(i, 7, 1);
+                sels_set_player_decision(i, DECISION_MACHINE, 1);
                 if (link_is_off() || !link_stub_zero_b()) {
                     sound_se_play(SE_MENU_DECIDE);
                 }
@@ -953,7 +953,7 @@ void sels_load_player_robs(Rob *robs, Rob (*partners)[2], u32 mask, TaskManager 
         player_lod_mask = mask;
         if (id != -1) {
             if (id == 33 && mask > 0x10000000) {
-                if (mode_current == MD_GAME || mask != 0x80000000) player_lod_mask >>= 1;
+                if (mode_current == MD_GAME || mask != ROB_LOD_MASK(0)) player_lod_mask >>= 1;
             }
             if (id == 21 && player_lod_mask > ROB_LOD_MASK(3)) {
                 if (mode_current == MD_GAME || player_lod_mask != ROB_LOD_MASK(0)) player_lod_mask >>= 1;
@@ -1132,7 +1132,7 @@ int sels_start_rob_end_motion(PlayerWait *wait, struct DecideRobs *rob_pair) {
     s16 i;
     int motion;
     if ((race_select.flags & ~0x7FFFFFFF) == 0) {
-        wait->state = 2;
+        wait->state = PLAYER_READY;
         if (mode_current == MD_GAME) {
             robs->first->flags |= ROB_STOPPED;
             for (i=0; i<sels_get_partner_num(sels_get_chara_car(robs->first->character)); i++) {
@@ -1145,7 +1145,7 @@ int sels_start_rob_end_motion(PlayerWait *wait, struct DecideRobs *rob_pair) {
                 rob_set_motion(&robs->partner_robs[i], &robs->partner_robs[i].slots[ROB_BODY], motion);
             }
         }
-    } else wait->state = 2;
+    } else wait->state = PLAYER_READY;
     return 0;
 }
 /* fzgx:end sels_start_rob_end_motion */

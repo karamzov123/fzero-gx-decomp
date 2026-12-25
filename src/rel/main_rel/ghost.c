@@ -1,3 +1,4 @@
+#include "game/race_mode.h"
 #include "game/load_command.h"
 #include "rel/main_rel/ghost_api.h"
 #include "game/sound_id.h"
@@ -465,7 +466,7 @@ void ghost_load(TaskManager *calc_manager, TaskManager *draw_manager, u8 race_ty
     mode = mode_current;
     ghost_ms_after_goal = 0;
     ghost_cleared_on_load = 0;
-    if ((mode != MD_STORY || ghost_story_index == -1) && race_type != 2 && race_type != 10) {
+    if ((mode != MD_STORY || ghost_story_index == -1) && race_type != RACE_MODE_TIME_ATTACK && race_type != SELECT_MODE_AX_TIME_ATTACK) {
         ghost_active = 0;
         return;
     }

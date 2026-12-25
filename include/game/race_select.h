@@ -16,6 +16,14 @@ typedef struct RaceSelectPlayer {
 } RaceSelectPlayer;
 
 /* a place in the machine grid */
+/* RaceSelect.decision_step: what a player decided last; decision_ok is 0 when it was taken back. The screens also
+ * write 0 to 4, which nothing reads. */
+#define DECISION_CUP 5
+#define DECISION_COURSE 6
+#define DECISION_MACHINE 7
+#define DECISION_MACHINE_BACK 8
+#define DECISION_SETTINGS 9
+
 typedef struct RaceSelectCell {
     s16 row;
     s16 col;
