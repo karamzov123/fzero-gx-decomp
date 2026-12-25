@@ -312,7 +312,7 @@ extern void sels_disp_ax_course_record_window(u32, u32, u32, u32);
 extern s32 sels_rob_view_callback(void *context);
 extern void sel_car_view_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices);
 extern s32 sels_car_view_callback(void *ctx, f32 unused_value);
-extern void sels_disp_rob(s16 idx, Vec3 *eye, Vec3 *target, Rob *robs, Rob *partners, s32 mode);
+extern void sels_disp_rob(s16 idx, Vec3 eye, Vec3 target, Rob *robs, Rob *partners, s32 mode);
 extern s32 sel_player_window_pilot_view_callback(void *context);
 extern void sels_disp_pilot_name_japanese(s16 x, s16 y, f32 scaleX, f32 scaleY, s32 font, s16 machine, s16 language, s32 variant);
 extern void sel_disp_magcard_data_row(u32 x, u32 y, const struct SelCardDataRow *row, ...);
@@ -4689,13 +4689,10 @@ s32 sel_pilot_view_callback(void *context) {
     s16 *id = context;
     Vec3 pos;
     Vec3 intr;
-    Vec3 a;
-    Vec3 b;
     s16 col;
     s16 row;
     u32 flag;
     s16 n;
-    u32 intr_x;
 
     sel_disp_wave_rings();
 
@@ -4709,13 +4706,8 @@ s32 sel_pilot_view_callback(void *context) {
     if (sel_pilot_view_load_states[*id].load_state == (s32)4) {
         sel_find_car_cell(&col, &row, race_select.players[*id].car, 0);
         n = *id;
-        flag = sel_car_map[row][col].flags >> 31;
-        intr_x = ((u32 *)&intr)[0];
-        ((u32 *)&b)[1] = ((u32 *)&intr)[1];
-        ((u32 *)&b)[0] = intr_x;
-        ((u32 *)&b)[2] = ((u32 *)&intr)[2];
-        a = pos;
-        sels_disp_rob(n, &a, &b, sel_pilots, sel_partner_robs[0], flag);
+        flag = (sel_car_map[row][col].flags & 0x80000000) ? 1 : 0;
+        sels_disp_rob(n, pos, intr, sel_pilots, sel_partner_robs[0], flag);
     }
     return 0;
 }
@@ -4776,9 +4768,6 @@ s32 sel_pilot_view_callback_ac(void *context) {
     s16 row;
     s16 n;
     u32 flag;
-    Vec3 a;
-    Vec3 b;
-    u32 intr_x;
 
     if ((u32)k > 40 ? 0 : k >= 0) {
         e = &table[k];
@@ -4795,14 +4784,8 @@ s32 sel_pilot_view_callback_ac(void *context) {
     if (sel_pilot_view_load_states[*id].load_state == 4) {
         sel_find_car_cell(&col, &row, race_select.players[*id].car, 0);
         n = *id;
-        flag = sel_car_map[row][col].flags >> 31;
-        /* word copies in sel_pilot_view_callback's order: retail loads x, z, y and stores y first */
-        intr_x = ((u32 *)&intr)[0];
-        ((u32 *)&b)[1] = ((u32 *)&intr)[1];
-        ((u32 *)&b)[0] = intr_x;
-        ((u32 *)&b)[2] = ((u32 *)&intr)[2];
-        a = pos;
-        sels_disp_rob(n, &a, &b, sel_pilots, sel_partner_robs[0], flag);
+        flag = (sel_car_map[row][col].flags & 0x80000000) ? 1 : 0;
+        sels_disp_rob(n, pos, intr, sel_pilots, sel_partner_robs[0], flag);
     }
     return 0;
 }
@@ -4978,9 +4961,6 @@ s32 sel_player_window_pilot_view_callback(void *context) {
     s16 row;
     s16 n;
     u32 flag;
-    Vec3 a;
-    Vec3 b;
-    u32 intr_x;
 
     pos.x = 0.49 * -mathutil_sin(0xEEE);
     pos.y = 0.86f;
@@ -4992,14 +4972,8 @@ s32 sel_player_window_pilot_view_callback(void *context) {
     if (sel_pilot_view_load_states[*id].load_state == 4) {
         sel_find_car_cell(&col, &row, race_select.players[*id].car, 0);
         n = *id;
-        flag = sel_car_map[row][col].flags >> 31;
-        /* word copies in sel_pilot_view_callback's order: retail loads x, z, y and stores y first */
-        intr_x = ((u32 *)&intr)[0];
-        ((u32 *)&b)[1] = ((u32 *)&intr)[1];
-        ((u32 *)&b)[0] = intr_x;
-        ((u32 *)&b)[2] = ((u32 *)&intr)[2];
-        a = pos;
-        sels_disp_rob(n, &a, &b, sel_pilots, sel_partner_robs[0], flag);
+        flag = (sel_car_map[row][col].flags & 0x80000000) ? 1 : 0;
+        sels_disp_rob(n, pos, intr, sel_pilots, sel_partner_robs[0], flag);
     }
     return 0;
 }

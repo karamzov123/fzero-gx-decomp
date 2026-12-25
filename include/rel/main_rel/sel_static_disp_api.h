@@ -73,7 +73,7 @@ void sels_disp_course_music_toggle(u8 course);
 u8 sels_get_player_order(u8 player);
 int sels_get_player_by_order(u8 order);
 void result_draw(void);
-void sels_disp_rob(s16 idx, Vec3 *eye, Vec3 *target, Rob *robs, Rob *partners, s32 mode);
+void sels_disp_rob(s16 idx, Vec3 eye, Vec3 target, Rob *robs, Rob *partners, s32 mode);
 s32 sels_rob_view_callback(void *context);
 s32 sels_car_view_callback(SelMachineConfig *ctx, f32 unused_value);
 void sels_disp_weight_class(f32 z, f32 size, f32 alpha, s32 weight, s32 x, s32 y, s32 align, FontVertexCallback callback);

@@ -924,7 +924,7 @@ static void sel_static_disp_stripped_head(f32 *out, s32 index, u32 count) {
     out[7] = count;
 }
 
-void sels_disp_rob(s16 idx, Vec3 *eye, Vec3 *target, Rob *robs, Rob *partners, s32 mode) {
+void sels_disp_rob(s16 idx, Vec3 eye, Vec3 target, Rob *robs, Rob *partners, s32 mode) {
     Mtx buf;
     s16 e;
     Rob *cur;
@@ -947,7 +947,7 @@ void sels_disp_rob(s16 idx, Vec3 *eye, Vec3 *target, Rob *robs, Rob *partners, s
         return;
     }
 
-    mathutil_mtxA_from_view_look_at_roll(eye, target, 0);
+    mathutil_mtxA_from_view_look_at_roll(&eye, &target, 0);
     mathutil_mtxA_to_mtxB();
     CalcSingleLight(&light_menu_def);
 
@@ -1002,15 +1002,9 @@ void sels_disp_rob(s16 idx, Vec3 *eye, Vec3 *target, Rob *robs, Rob *partners, s
 
 s32 sels_rob_view_callback(void *context) {
     SelMachineConfig *config = context;
-    Vec3 cam_pos_copy;
-    Vec3 cam_intr_copy;
-    s16 index;
 
-    cam_intr_copy = config->cam_intr;
-    cam_pos_copy = config->cam_pos;
-    index = config->player;
-    sels_disp_rob(index, &cam_pos_copy, &cam_intr_copy, config->robs, *config->partner_robs,
-                config->unavailable[index]);
+    sels_disp_rob(config->player, config->cam_pos, config->cam_intr, config->robs, *config->partner_robs,
+                config->unavailable[config->player]);
     return 0;
 }
 
