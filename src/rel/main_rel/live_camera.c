@@ -994,6 +994,7 @@ void live_camera_init_bgm_select(void) {
     *v = 0.0f;
 }
 
+/* Music selection of the replay screen: L and R change the track, and the new one starts after a second. */
 void live_camera_update_bgm_select(void) {
     f32 *level;
     s16 sel;
@@ -2084,6 +2085,8 @@ static void live_camera_shake_if_near(f32 d, Vec3 *noise, Vec3 *shake) {
     }
 }
 
+/* Live camera with the shots recorded for the course: picks a shot of the camera point nearest to the machine and
+ * follows the machine. */
 void live_camera_update_course_shot(LiveCamera *cam) {
     s32 j;
     LiveCamRecord *rec;
@@ -2534,6 +2537,7 @@ static inline Vec3 live_camera_get_point_or_interest(LiveCamera *cam, Vec3 *p) {
     return v;
 }
 
+/* Live camera placed at the rival's machine, looking at the followed one. */
 void live_camera_update_rival_shot(LiveCamera *cam) {
     Mtx mtx;
     Vec3 target;

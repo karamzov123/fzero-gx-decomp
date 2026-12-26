@@ -29,6 +29,7 @@ static inline void bg_begin_quad(void) {
     mathutil_mtxA_pop();
 }
 
+/* Draws `count` camera-facing sprites in one batch, leaving out those outside the view. */
 void bg_draw_sprite_list(s32 count, BgSprite *list) {
     BgSprite *sprites;
     s32 remaining;

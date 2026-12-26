@@ -69,6 +69,8 @@ void color_picker_update(void) {
     color_picker_handle_input();
 }
 
+/* Moves the colour picker's cursor over the palette with the C stick, or over the red, green and blue sliders, and
+ * applies the chosen colour. */
 void color_picker_handle_input(void) {
     s16 old;
     s16 step;
@@ -227,6 +229,8 @@ static inline u8 blue_label(void) {
 }
 #endif
 
+/* Draws the colour picker: the palette, the three colour sliders and the button hints; the part in use is
+ * highlighted. */
 void color_picker_draw(s16 time) {
     FontDrawPacket pkt;
     u8 step;

@@ -179,6 +179,7 @@ static inline void profile_begin_title_text(void) {
     font_enable_uppercase();
 }
 
+/* Draws the title bar of the profile pages with the names of pilot and machine. */
 void profile_draw_title_bar(s16 car) {
     s16 shift = 0;
     s16 extra = 0;
@@ -447,6 +448,7 @@ void profile_draw_machine_emblem_panel(s16 car, s16 x, s16 y) {
     }
 }
 
+/* Draws the panel with a pilot's data, opening or closing. */
 void profile_draw_pilot_bio_panel(s16 car) {
     FontDrawPacket packet;
     f32 alpha;
@@ -769,6 +771,7 @@ static inline void profile_digit(FontDrawPacket *packet, u32 image, s32 number, 
     sprite_set_cell(packet, image, digit % 10, digit / 10);
 }
 
+/* Draws the card of a pilot: portrait, number and name. */
 void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale, f32 portraitScale) {
     s32 number;
     s16 i;
@@ -906,6 +909,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     font_printf("%s\n", buffer);
 }
 
+/* Draws the pilot choice of the profile mode: the row of cards moving sideways, arrows and guides. */
 void ProfileMenuDisp(void *context) {
     struct ProfileState *state;
     f32 scale;

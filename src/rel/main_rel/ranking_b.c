@@ -141,6 +141,7 @@ static inline void staff_roll_begin_outline(CreditLine *line) {
     font_set_scale(line->char_width / 24.0f, line->char_height / 24.0f);
 }
 
+/* Draws the staff roll as lines that scroll up, fading at the edges. */
 void StaffRollDispScroll(void) {
     f32 scroll_y;
     CreditLine *first_line;
@@ -263,6 +264,7 @@ void StaffRollDispScroll(void) {
         staff_roll_finished = 1;
 }
 
+/* Draws the staff roll as pages: each line shows for its own time and fades in and out over 30 frames. */
 void StaffRollDispPage(void) {
     CreditLine *line;
     s32 start;

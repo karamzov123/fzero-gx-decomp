@@ -576,6 +576,8 @@ static inline void toolkit_b_begin_spec_text_at(FontVertexCallback callback, f32
     font_set_alpha(alpha);
 }
 
+/* Draws the specification panel of a machine built from a body, a cockpit and a booster; a machine without all
+ * three uses customize_draw_car_spec. */
 void customize_draw_custom_car_spec(s16 id, s16 body, s16 cockpit, s16 booster, FontVertexCallback callback, f32 alpha) {
     char text[0x40];
     FontDrawPacket packet;
@@ -743,6 +745,7 @@ static inline void toolkit_b_draw_bar_part(
     SprToBuf(packet);
 }
 
+/* Draws the specification panel of a stock machine: name, weight, the three ratings and the parameter graph. */
 void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
     MachineParameterRecord desc;
     FontDrawPacket packet;
@@ -968,6 +971,8 @@ static inline void toolkit_b_set_menu_text_clip(void) {
     }
 }
 
+/* Draws the window with the actions for a garage slot. It opens to full width and then full height, and closes the
+ * other way round. */
 void customize_draw_garage_menu(s16 kind) {
     FontDrawPacket sprite;
     s16 full;
@@ -1756,6 +1761,8 @@ static inline void toolkit_b_begin_centered_text(void) {
     font_set_scale(0.5f, 0.5f);
 }
 
+/* Draws the visible rows of the parts shop with prices and "new" or "owned" marks, the row under the cursor
+ * marked, and scroll arrows when there is more. */
 void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
     FontDrawPacket pkt;
     char text[64];
@@ -2051,6 +2058,8 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
     }
 }
 
+/* Draws the visible rows of the item shop with prices and "new" or "owned" marks, the row under the cursor marked,
+ * and scroll arrows when there is more. */
 void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
     FontDrawPacket pkt;
     char text[64];
@@ -2471,6 +2480,8 @@ static inline void toolkit_b_print_weight(s16 weight) {
     font_set_scale(0.45833334f, 0.45833334f);
 }
 
+/* Draws the visible rows of the parts in the current category with weight and grades, below the category's title,
+ * and scroll arrows when there is more. */
 void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
     FontDrawPacket pkt;
     char text[64];
@@ -2871,6 +2882,8 @@ static inline void toolkit_b_draw_save_guide(void) {
     }
 }
 
+/* Draws the whole parts selection screen: the machine view, the category tabs, the list with its scroll bar, the
+ * specification panel and the guides. */
 void CD_PartsSelDisp(void *context) {
     s16 language;
     FontDrawPacket packet;
@@ -3466,6 +3479,8 @@ void CD_ColChgDisp(void *context) {
         customize_panel.car, customize_panel.parts[0].id, customize_panel.parts[1].id, customize_panel.parts[2].id, NULL, 1.0f);
 }
 
+/* Draws one machine of the machine shop: its icon and price, and the marks for new, owned or unavailable. `left`
+ * and `right` animate the arrows beside it. */
 void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16 unavailable, s16 is_new, s16 owned,
     u32 icon, s16 left, s16 right) {
     FontDrawPacket pkt;
@@ -3857,6 +3872,8 @@ void CD_CarShopDisp(void *context) {
     customize_draw_car_spec(game_progress_is_car_owned_or_in_shop(customize_cursor_car) ? customize_cursor_car : -1, NULL, 1.0f);
 }
 
+/* Draws one machine of the machine selection: its icon and the marks for new or unavailable. `left` and `right`
+ * animate the arrows beside it. */
 void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavailable, s16 is_new, u32 icon, s16 left, s16 right) {
     FontDrawPacket pkt;
     f32 back;
@@ -4461,6 +4478,7 @@ void customize_main_noop(void) {
 /* Unknown retail object: .rodata 0xE10 is a zero colour that no code in this TU reads. */
 const GXColor customize_unused_color_zero = {0, 0, 0, 0};
 
+/* Draws one entry of the customize top menu; the selected one pulses and shows its description. */
 void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     FontDrawPacket pkt;
     s16 left;

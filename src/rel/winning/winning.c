@@ -426,6 +426,7 @@ void winning_menu_init(void) {
     }
 }
 
+/* Debug menu of the winning scene: changes the pilots of the four places, the number of players and the view. */
 void winning_menu_main(void) {
     RaceResult *entry;
     RaceResultEntry *racer;
@@ -733,6 +734,7 @@ static inline void winning_run_show_podium(void) {
     winning_winner_robs_visible = 1;
 }
 
+/* Steps the winning lap: cameras, the results, loading the other pilots, the podium and the end. */
 void winning_run_update(void) {
     CarBody *car;
     s16 index;
@@ -2226,6 +2228,8 @@ char *winning_class_suffix_texts[6] = {" CLASS!", "-KLASSE\nFREIGESCHALTET!", "!
 char *winning_you_got_texts[6] = {"YOU GOT", "YOU GOT(GER)", "YOU GOT(FRA)", "YOU GOT(SPA)", "YOU GOT(ITA)", "YOU GOT"};
 #endif
 #endif
+/* Draws the grand prix results over the winning lap: cup and class, then a page with the totals of the player and
+ * one for each race. */
 void winning_draw_results(void) {
     FontDrawPacket packet;
     FontDrawPacket course_packet;

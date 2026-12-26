@@ -579,6 +579,8 @@ void sun_flare_draw(CourseFlare *flare) {
     }
 }
 
+/* Draws the sun's lens flare. Its strength follows how many sample points around the sun are not hidden, read back
+ * from the depth buffer. */
 void sun_flare_draw_node(OrdTblNode *ord_node) {
     f32 zero;
     f32 unit;
@@ -1040,6 +1042,7 @@ static inline void starter_draw_null_model(StarterRecord *state, s32 is_four_vie
     objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[RACE_MODEL_NULL6].model);
 }
 
+/* Draws the start signal in front of the viewed machine, with a mirrored second one when there are four views. */
 void StarterDisp(void *context) {
     Vec3 *vertices;
     CubeFace *face;

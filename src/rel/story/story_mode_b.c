@@ -260,6 +260,8 @@ void Scenario_Disp(void *context) {
 }
 #endif
 
+/* Evaluates the condition of a story script line, such as a flag, timer, place or position on the course. Returns
+ * whether it holds. */
 s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
     u16 opcode;
     s32 result;
@@ -597,6 +599,7 @@ static inline void set_slot(u8 *a, u8 *b, u32 *c, s32 slot, u32 car, u32 color, 
 static inline void clear_object_flags(PhysObj *obj,u32 high,u32 low) {
     obj->flags &= ~(((u64)high << 32) | low);
 }
+/* Carries out the action of a story script line: timers, counters, race rules, machines, objects and messages. */
 void Scenario_RunAction(StoryContext *context, StoryTrigger *trigger) {
     s32 i;
     s32 j;

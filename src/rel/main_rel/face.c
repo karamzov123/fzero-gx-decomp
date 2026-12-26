@@ -502,6 +502,7 @@ void face_update_pos(FaceListEntry *face) {
     face->eye_pos = face->pos;
 }
 
+/* Updates the portraits of the race order and loads the ones that are missing, each into its own heap. */
 void Face(void *context) {
     s8 index;
     s32 car_id;

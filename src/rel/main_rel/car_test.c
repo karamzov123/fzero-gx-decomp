@@ -277,6 +277,8 @@ void car_test_draw_car(Car *car) {
     }
 }
 
+/* Draws the text of the machine test program: the mode, its help, and the numbers of the machine's models and
+ * textures. */
 void car_test_draw_hud(CarTest *test) {
     s8 car = test->car;
     s8 i;
@@ -518,6 +520,7 @@ static inline void car_test_step_channel(CarTest *test, s8 dx) {
     }
 }
 
+/* Handles the pad in the machine test program: menu, model choice, checks, and the background and light colours. */
 void car_test_update(CarTest *test) {
     s8 dx;
     s8 dy;

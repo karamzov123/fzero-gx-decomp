@@ -702,6 +702,8 @@ static inline void ranking_fill_blank_entries(s32 count, u8 car_filter, RankEntr
     }
 }
 
+/* Reloads the course's ranking, moves the entries of the machine `car_filter` to the front (0x29 custom machines,
+ * 0x2A all) and sorts them by `sort_key`. */
 void ranking_filter_and_sort(u8 car_filter, u8 sort_key) {
     RankEntry t;
     RankEntry partitioned[10];

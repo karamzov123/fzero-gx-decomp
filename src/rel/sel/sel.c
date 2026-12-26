@@ -443,6 +443,7 @@ static inline void sel_reset_players(void) {
     }
 }
 
+/* Module entry point: starts the selection mode with its heaps, tasks, cameras, models and bitmaps. */
 void _prolog(void) {
     LoadHandle info;
     RaceSelect *state;
@@ -780,6 +781,7 @@ static void sel_stripped_rodata_screen(f32 *o, u32 *w, u32 i) {
     o[7] = (f32)i;
 }
 
+/* Passes everything chosen in the menus to the race: mode, course, laps, machines, rivals and rules. */
 void sel_setup_race(void) {
     u8 i;
     MachineEntrant slots[4];
@@ -1027,6 +1029,7 @@ static inline void sel_go_to_course_screen(void) {
 
 #define MAY_CANCEL_G() (!(race_select.flags & SELECT_AX) || (race_select.flags & SELECT_AX_CAN_GO_BACK))
 
+/* One frame of the mode screen: the mode, class, player number and machine number menus, one after the other. */
 void sel_mode_main(void) {
     s16 delta;
     s16 i;
@@ -1328,6 +1331,7 @@ static inline void sel_course_begin_decide(void) {
     }
 }
 
+/* One frame of the course screen: cup and course choice, ghosts, time limit and decision. */
 void sel_course_main(void) {
     u32 flags;
     s16 ret;
@@ -1701,6 +1705,8 @@ static inline void sel_reset_player_cars(void) {
     player->car = CAR_BFALCON;
 }
 
+/* Enters the machine screen: builds the grid of machines with the custom ones from the garage and cards, and
+ * places the cursors. */
 void sel_machine_init(void) {
     RaceSelect *select;
     RaceSelectPlayer *player;
@@ -2003,6 +2009,7 @@ static inline void sel_queue_stream_buffer_free(s16 card_mask) {
     }
 }
 
+/* One frame of the machine screen: moves the cursors, watches the cards, and goes on when every player has chosen. */
 void sel_machine_main(void) {
     s16 car_map_fade_frames;
     s16 fade_frames;
@@ -2363,6 +2370,7 @@ u32 sel_assign_player_car(u32 player, u32 assigned_count) {
     return assigned_count;
 }
 
+/* Puts each player's cursor on the last machine used, or on a free one. */
 void sel_init_player_cars(void) {
     s16 *slot;
     s32 j;
@@ -2484,6 +2492,7 @@ void sel_com_exit(void) {
     sel_apply_mode_settings_com(&race_select);
 }
 
+/* Enters the machine settings screen: takes over the chosen machines, picks default colours, and loads emblems. */
 void sel_config_init(void) {
     RaceSelect *gs;
     RaceSelect *gs2;
@@ -2623,6 +2632,7 @@ static inline void sel_note_change(s16 old, s16 value) {
     }
 }
 
+/* Handles the pads on the practice settings: laps, rivals, difficulty and the other rows. */
 s16 sel_update_practice_settings(RaceSelect *state) {
     s32 value_delta;
     s16 setting;
@@ -2774,6 +2784,7 @@ s16 sel_update_practice_settings(RaceSelect *state) {
     return result;
 }
 
+/* Handles the pads on the settings of the versus battle. */
 s16 sel_update_vs_settings(RaceSelect *state) {
     s32 value_delta;
     s16 setting;
@@ -2968,6 +2979,8 @@ static inline void sel_check_cards_after_course(void) {
     race_select.split_type = CLAMP_LOW_FIRST(race_select.split_type, 0, 1);
 }
 
+/* One frame of the settings before a race: the machine settings, then in versus or practice the race settings, and
+ * leaving in either direction. */
 void sel_config_main(void) {
     RaceSelect *gs;
     RaceSelect *players;
@@ -3346,6 +3359,7 @@ static inline u16 sel_get_pressed_buttons(s16 port) {
     return pad_buttons[port].pressed.buttons;
 }
 
+/* One frame of the arcade screen that shows the data of the inserted card, up to the decision or the time limit. */
 void sel_magcard_data_main(void) {
     s16 count;
     s16 index;
@@ -4066,6 +4080,7 @@ static inline s16 sel_count_controllers_inline(void) {
     return count;
 }
 
+/* Handles the pads on the mode menu and starts the slide to the menu, or the fade to the mode, that was chosen. */
 void sel_update_mode_menu(RaceSelect *menu) {
     RaceSelectScreen *screen = &menu->screen_states[(s16)(mode_current_submode - SMD_SEL_MODE)];
     RaceSelectSlot *slot = &screen->cursors[screen->step];
@@ -4717,6 +4732,8 @@ static inline void sel_set_player_custom_car(s16 player) {
     }
 }
 
+/* Moves the players' cursors on the grid of machines and handles choosing and taking back. Returns 1 when all have
+ * chosen and -1 to go back. */
 s16 sel_update_car_map(RaceSelect *setup) {
     s16 count;
     RaceSelectScreen *screen;

@@ -151,6 +151,7 @@ static inline f32 effect_car_nearest_view_dist(const Vec3 *pos) {
     return min;
 }
 
+/* One frame of a machine's effects: chooses what to spawn from its energy, damage, surface and speed. */
 void effect_car_update(EffectObject *effect) {
     EffectObject *car = effect;
     u32 flags;
@@ -322,6 +323,7 @@ static inline s32 effect_car_vec_is_longer(Vec3 *a, Vec3 *b) {
     return lenA >= lenB;
 }
 
+/* Spawns the sparks, hit marks and sound of two machines touching; the strength follows their closing speed. */
 void effect_car_spawn_car_hit(s8 car_a, s8 car_b) {
     EffectObject effect;
     Mtx matA;
@@ -469,6 +471,7 @@ void effect_car_spawn_car_hit(s8 car_a, s8 car_b) {
     effect_car_spawn_hitmark2(&posB, &velB, k);
 }
 
+/* Spawns the effects of driving over a mine: explosion, lightning, smoke, sparks and sound. */
 void effect_car_spawn_mine_hit(s32 id, Vec3 *pos, Vec3 *up, f32 scale) {
     static const Vec3 zero = { 0.0f, 0.0f, 0.0f };
     EffectObject effect;
@@ -606,6 +609,7 @@ static inline void effect_car_start_thunder(EffectObject *effect) {
     effect->per_type_int = 30;
 }
 
+/* Spawns the effects of a machine scraping the course or an object: sparks, hit marks, lightning and sound. */
 void effect_car_colip_update(EffectObject *effect) {
     EffectObject thunder;
     EffectObject spark;
@@ -780,6 +784,7 @@ void effect_car_colip_update(EffectObject *effect) {
     }
 }
 
+/* Spawns the small lightning arcs of a damaged machine. How often depends on the number of views. */
 void effect_car_spawn_thunder01(EffectObject *car_addr, Vec3 *ground_normal) {
     EffectObject *car = car_addr;
     CarBody *body;
@@ -1074,6 +1079,7 @@ static f64 effect_car_jump_size(f32 power) {
     return 0.3f + 0.2 * (power * EFFECT_RAND01());
 }
 
+/* Spawns particles below the corners that touch the ground, stronger with the speed of the machine. */
 void effect_car_spawn_jump_ptcl(EffectObject *car, Vec3 *side) {
     CarBody *body;
     intptr_t random_bits;
@@ -1240,6 +1246,7 @@ void effect_car_spawn_jump_ptcl(EffectObject *car, Vec3 *side) {
     return;
 }
 
+/* Spawns the light bands behind a machine that is visible, near enough and, in the cockpit view, not in the way. */
 void effect_car_spawn_belt(EffectObject *car) {
     CarBody *body;
     u32 flags;
@@ -1896,6 +1903,7 @@ static void effect_car_spawn_water(EffectObject *car, void *unused, u32 count) {
     }
 }
 
+/* Spawns the spray below the corners that touch the ground, stronger with the speed of the machine. */
 void effect_car_spawn_water_jump_ptcl(EffectObject *car, Vec3 *side) {
     CarBody *body;
     s32 random_bits;
@@ -2456,6 +2464,8 @@ static void effect_car_stripped_tenth_and_nine_constants(f32 *f) {
 
     f[0] = v[0] + v[1] + v[2] + v[3];
 }
+/* Spawns the smoke of a breaking machine, growing from `base_scale` to `target_scale`. `random_skip` leaves some
+ * out, depending on speed. */
 void effect_car_spawn_break_smoke(EffectObject *car, Vec3 *dir, u32 random_skip, f32 base_scale, f32 target_scale) {
     u8 count;
     CarBody *body;

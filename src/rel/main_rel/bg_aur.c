@@ -623,6 +623,8 @@ void bg_aur_reset_elevator_motion(BgAurWork *work) {
     }
 }
 
+/* Moves the elevators of Aeropolis. They start once the single viewed machine is on its third lap and a delay has
+ * passed. */
 void bg_aur_update_elevators(BgAurWork *work) {
     s32 i;
     s32 count;

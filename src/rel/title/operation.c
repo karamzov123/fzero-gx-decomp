@@ -2155,6 +2155,8 @@ static inline void license_card_draw_blinking_model(AvModel *model, f32 x, f32 y
     objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
 }
 
+/* Draws the scene of the title demo about the license card: cabinet, card, memory card, and the machine whose
+ * parts are exchanged. */
 void OperationCardDisp(void *context) {
     f32 factor;
     LightDef light;

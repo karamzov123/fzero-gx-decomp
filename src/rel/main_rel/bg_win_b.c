@@ -211,6 +211,7 @@ void cmd_code_combine_mask(u16 mask, CmdCodePad *state) {
     }
 }
 
+/* Translates the buttons of the four pads into the bits the command codes are written in, both pressed and held. */
 void cmd_code_poll_pads(void) {
     u16 a;
     u16 b;

@@ -566,6 +566,8 @@ void enemy_ctrl_setup_cars(CarBody *racer) {
     }
 }
 
+/* Compares every pair of machines once a frame, keeps the gaps for the CPU drivers, updates their lanes, and notes
+ * how the players are placed. */
 void EnemyTotalControlMain(CarBody *cars) {
     CarProgress *progress;
     u32 i;
@@ -783,6 +785,8 @@ static inline u8 cpu_wanted_state(CarProgress *prog) {
     }
 }
 
+/* Drives one CPU machine for a frame: chooses its state from the race position, then the lateral position,
+ * steering, pedals, attacks and boost. */
 void EnemyControlMain(CarBody *car) {
     f32 boost;
     Vec3 here;

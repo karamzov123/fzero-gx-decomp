@@ -2393,6 +2393,8 @@ static inline void sound_fade_bank(u32 i) {
     sound_send_system_command(i, SND_BANK_VOLUME, d);
 }
 
+/* Steps the volume fades of the music and voice streams and of the sound effects, stopping a stream that reached
+ * silence. */
 void sound_stream_fade_update(void) {
     s32 vol;
     u8 fadedOut;
@@ -3076,6 +3078,7 @@ static inline void sound_stop_drift_sound(u32 slot) {
     sound_car_slots[slot].flags &= ~SOUND_SLOT_DRIFT;
 }
 
+/* Starts, adjusts and stops the wind sound of a flying machine and the sound of a drifting one. */
 void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u32 volume) {
 #if VERSION == VERSION_JPN
     u8 drift_point_count;

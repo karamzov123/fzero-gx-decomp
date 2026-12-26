@@ -69,6 +69,7 @@ extern u8 car_get_port(int);
 extern u8 replay_find_next_input(ReplayInput *, ReplayInput **, u8);
 extern void replay_find_prev_input(ReplayInput *, ReplayInput **, u8);
 
+/* Records or plays the pad input of a race. Equal frames in a row are stored once with a count. */
 void replay_update_input(PadControl *inputs, u8 *out, u8 *mask) {
     ReplayInput *entry;
     s32 n;
@@ -654,6 +655,7 @@ void ReplayInfoDecode(ReplayState *state) {
 
 extern void replay_write_bits(u8 *, u32 *, u32, u32, u32);
 extern void replay_write_f32(u8 *, u32 *, u32, f32);
+/* Packs the replay for the memory card: race settings, machines, inputs and events as a bit stream. */
 void replay_pack(void) {
     u32 i;
     u32 human_count;

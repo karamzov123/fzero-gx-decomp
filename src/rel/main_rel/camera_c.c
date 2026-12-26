@@ -521,6 +521,7 @@ void free_camera_editor_input(void) {
         if (p == (void *)&free_camera_no_value) font_printf(fmt, val); else font_printf(fmt, val); \
     } else font_print(fmt)
 
+/* Draws the values of the free camera editor; hidden while L is held. */
 void free_camera_editor_draw(void) {
     GXColor colors[3] = { { 0x00, 0xFF, 0x00, 0xFF }, { 0x80, 0x80, 0x80, 0xFF }, { 0xFF, 0xFF, 0xFF, 0xFF } };
     u8 idx;

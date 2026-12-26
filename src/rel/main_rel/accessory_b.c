@@ -139,6 +139,8 @@ static inline f32 remap(f32 x, f32 x0, f32 y0, f32 x1, f32 y1) {
     return (y0 * x1 - y1 * x0) / (x1 - x0) + x * ((y1 - y0) / (x1 - x0));
 }
 
+/* Draws the CHECK mark below the viewed machine when another one is close behind it, and then the name tags above
+ * the other machines. */
 void CheckDisp(void *context) {
     s32 player;
     f32 dist;
@@ -420,6 +422,7 @@ void CheckDisp(void *context) {
     }
 }
 
+/* Draws the tags above machines that suit the mode: players, the rival, linked players' names and ghosts. */
 void check_draw_overhead_tags(void) {
     s32 i;
 #if VERSION == VERSION_JPN

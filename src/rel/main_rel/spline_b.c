@@ -218,6 +218,7 @@ static inline f32 bg_fir_calc_speed_fade(f32 speed, f32 rate, f32 low) {
     return CLAMP_LOW_FIRST(1.0f - (speed - 1.0f) * rate, low, 1.0f);
 }
 
+/* Draws the sparks of the fire background in the cells around the camera as streaks along their movement. */
 void bg_fir_draw_motes(BgFirWork *obj) {
     Vec3 quad[4];
     Mtx34 mtxA;

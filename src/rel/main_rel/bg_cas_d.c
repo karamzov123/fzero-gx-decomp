@@ -553,6 +553,8 @@ static inline void approach(f32 *value, f32 target, f32 rate) {
     *value += rate * (target - *value);
 }
 
+/* Moves the twenty motes around the camera, starting new ones. There are fewer when the camera is fast and none in
+ * areas flagged VOLUME_NO_MOTES. */
 void bg_met_update_motes(BgMetMotes *mote_field) {
     f32 density;
     f64 min_distance;
@@ -691,6 +693,7 @@ static inline f32 clamped_linear_falloff(f32 distance, f32 rate, f32 low) {
     return CLAMP_LOW_FIRST(1.0f - (distance - 1.0f) * rate, low, 1.0f);
 }
 
+/* Draws the motes in the 27 cells around the camera as streaks along their movement relative to it. */
 void bg_met_draw_motes(BgMetMotes *obj) {
     Vec3 quad[4];
     Mtx34 mtxA;

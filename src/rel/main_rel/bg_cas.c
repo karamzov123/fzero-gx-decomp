@@ -192,6 +192,8 @@ void bg_cas_init_dice_views(BgCasWork *work) {
     }
 }
 
+/* Draws the dice of the casino background with the captured screen as a texture. Capturing is switched off while
+ * none is near a view. */
 void bg_cas_draw_dice(void *context) {
     s32 view;
     Vec3 vertices[4];

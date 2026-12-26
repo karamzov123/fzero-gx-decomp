@@ -565,6 +565,7 @@ static inline u32 sprite_is_perspective(FontDrawPacket *packet) {
     return result;
 }
 
+/* Draws one sprite as a quad: projection, texture, mask, alignment, rotation and scale from its packet. */
 void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_height) {
     MathutilData *mathutil;
     f32 x;
@@ -875,6 +876,8 @@ void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a
     sprite_draw_nine_slice_margins(packet, width, height, a, a, b, b);
 }
 
+/* Draws an image at any size: the corners, as wide as the margins, keep their size and the edges and centre are
+ * stretched. */
 void sprite_draw_nine_slice_margins(
     FontDrawPacket *packet, f32 width, f32 height, f32 margin_left, f32 margin_right, f32 margin_top, f32 margin_bottom) {
     FontDrawPacket part;
@@ -1042,6 +1045,7 @@ void sprite_draw_tiled(FontDrawPacket *obj, f32 dx, f32 dy) {
     }
 }
 
+/* Draws an image at any size: the corners keep their size, the edges are repeated and the centre is stretched. */
 void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_width, s32 border_height, s32 width, s32 height) {
     FontDrawPacket *obj = sprite_packet;
     f32 texBottom;

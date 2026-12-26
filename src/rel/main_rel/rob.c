@@ -1318,6 +1318,8 @@ static inline void rob_set_slot_motion(Rob *rob, s32 k, s32 id) {
     }
 }
 
+/* Sets up a pilot: loads models, skeletons and motions of the parts chosen by the masks, and creates the
+ * accessories. */
 void rob_init(Rob *rob, s32 chara_id, u32 mask, u32 mask2) {
     char *name;
     s32 i;
@@ -1718,6 +1720,7 @@ static inline void rob_push_mtxA_world(Rob *rob) {
     mathutil_mtxA_scale_uniform(rob->scale);
 }
 
+/* One frame of a pilot: motion, head aim, speech, blinking and accessories. */
 void RobExec(void *context) {
     Rob *rob = context;
     u8 match[20];
@@ -1937,6 +1940,7 @@ static inline void rob_test_center_rob(Rob *rob) {
     }
 }
 
+/* One frame of the pilot test program: chooses pilot, motion, colour and voice with the pad and prints the state. */
 void rob_test_exec(Rob *rob) {
     MotaPose first_channel_keys;
     s32 step;
@@ -2260,6 +2264,7 @@ void rob_test_exec(Rob *rob) {
     rob_test_center_rob(rob);
 }
 
+/* rob_test_exec while a list of motions is played one after the other. */
 void rob_test_exec_list_play(Rob *rob) {
     char buf[0x40];
     u16 ids[20];
@@ -2600,6 +2605,7 @@ static inline void rob_scroll_board_tex_mtxs(AvModel *node, Rob *rob) {
     }
 }
 
+/* Draws the parts of a pilot. With `is_clip` the parts outside the view are left out. */
 void rob_draw_common(Rob *rob, s32 is_clip) {
     Mtx **o;
     s32 i;

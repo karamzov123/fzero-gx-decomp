@@ -1015,6 +1015,7 @@ static inline void sels_update_car_view_angle(u32 index, s32 decided)
     }
 }
 
+/* Draws the machine of a player in its own view on the settings screen, with the selected colour and emblems. */
 s32 sels_car_view_callback(SelMachineConfig *ctx, f32 unused_value)
 {
     RaceSelect *select;
@@ -1228,6 +1229,7 @@ void sels_disp_machine_config_ac(SelMachineConfig *ctx) {
 
 static const GXColor sels_machine_config_black = {0x00, 0x00, 0x00, 0xFF};
 
+/* Draws the machine settings screen for one, two or four players. */
 void sels_disp_machine_config(SelMachineConfig *ctx) {
     RaceSelect *work;
     s16 slot;
@@ -1694,6 +1696,8 @@ static const GXColor sels_polygon_bg_corner_color_2 = {0x16, 0x18, 0x46, 0xFF};
 
 static const GXColor sels_polygon_bg_corner_color_3 = {0x16, 0x18, 0x46, 0xFF};
 
+/* Draws the moving background of the menus from model layers and, with `draw_corners`, corner images. `reduced`
+ * draws fewer layers. */
 void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     AvModelArchive **models;
     AvModel *bg_model;
@@ -2023,6 +2027,7 @@ void SelS_DispSpriteBG(void) {
     }
 }
 
+/* Draws the frame at the bottom of the one player screens, extended at the sides on a wide screen. */
 void sels_disp_bottom_frame_1p(s32 draw_side_images, s32 alternate, s32 wide_sides, f32 hide_side_overlays) {
     FontDrawPacket packet;
     s16 size;
@@ -2718,6 +2723,7 @@ typedef struct {
     f32 y, bgX, bgY, w, h, x, barY, barH, leftX, rightX, textX, textY;
 } PanelConfig;
 
+/* Draws the bar between acceleration and top speed with the player's position on it. */
 void sels_disp_balance_bar(u32 layout, s32 x, s32 y, u32 car, s32 player) {
     PanelConfig table[3] = {
         {0x9B03, 0.0f, 16.0f, 12.0f, 246.0f, 143.0f, 0.0f, 159.0f, 147.0f, 15.0f, 245.0f, 0.0f, 0.0f},
@@ -2857,6 +2863,7 @@ static const GXColor sels_message_bar_ends_color = {0x00, 0x00, 0x00, 0xFF};
 
 static const GXColor sels_message_bar_right_color = {0x00, 0x00, 0x00, 0xFF};
 
+/* Draws the message bar at the bottom; a text too long for it scrolls. */
 void sels_disp_message_bar_sized(const char *message, s32 ac_mode) {
     FontDrawPacket packet;
     s32 right;
@@ -3144,6 +3151,7 @@ void sels_accel_graph_vertex_callback(const FontDrawPacket *packet, FontVertex *
 #if VERSION == VERSION_JPN
 #endif
 
+/* Draws the acceleration curve of a machine, from a simulated run with the balance setting `value`. */
 void sels_disp_accel_graph(f32 value, s32 x, s32 y, s32 w, s32 h, s16 car, s16 index) {
 #if VERSION == VERSION_JPN
     s16 *xs;
@@ -3913,6 +3921,7 @@ static const GXColor sels_ac_control_icon_two_way_left_color = {0xFF, 0xFF, 0xFF
 
 static const GXColor sels_ac_control_icon_two_way_right_color = {0xFF, 0xFF, 0xFF, 0x00};
 
+/* Draws the arcade cabinet's icon for a control when `draw` is set. Returns its width. */
 s32 sels_disp_ac_control_icon(s32 draw, s32 x, s32 y, u8 button) {
     u32 frame;
     u32 blink_frame;
@@ -4139,6 +4148,7 @@ void sels_reset_mul_color(void) {
                1.0f, 1.0f);
 }
 
+/* Draws the course introduction before a race: the course model, its name and the story or cup details. */
 void SelS_MiniStageDisp(void *context) {
     u8 *course_ptr = context;
     char buf[256];
@@ -4260,6 +4270,7 @@ void SelS_MiniStageDisp(void *context) {
     sels_disp_message_bar_sized(buf, race_select.flags & SELECT_AX);
 }
 
+/* Draws the course name, difficulty and the row of the cup's courses, the next one pulsing. */
 void sels_disp_next_course(u8 course) {
     FontDrawPacket packet;
     s16 group;
@@ -4794,6 +4805,7 @@ static const GXColor sels_ax_record_empty_window_color = {0x80, 0x80, 0x80, 0xFF
 
 static const GXColor sels_ax_record_bar_color = {0x00, 0xFF, 0x00, 0xFF};
 
+/* Draws the window with the arcade record of the selected course: name, time and machine. */
 void sels_disp_ax_course_record_window(s32 x, s32 y, u32 image, s32 y_offset) {
     FontDrawPacket packet;
     AxCourseRecord record;
@@ -5027,6 +5039,7 @@ void sels_get_car_params(s16 car, s16 player, MachineParameterRecord *params) {
     }
 }
 
+/* Draws the graph of a machine's abilities, worked out from its parameter record. */
 void sels_disp_param_graph(
     s16 x, s16 y, s16 z, MachineParameterRecord *parameters, s32 image, GXColor tint, FontVertexCallback callback, f32 alpha) {
     GXColor color;

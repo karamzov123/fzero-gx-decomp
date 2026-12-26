@@ -3773,6 +3773,7 @@ ScreenRect profile_scissor_rect;
 #if VERSION == VERSION_PAL
 #endif
 
+/* Module entry point: starts the profile mode with its heaps, task manager, lights, bitmaps, models and views. */
 void _prolog(void) {
     s16 i;
 

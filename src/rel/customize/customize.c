@@ -1359,6 +1359,8 @@ static inline void customize_update_no_card_choice(s32 controller) {
     }
 }
 
+/* The garage load screen: picks a card slot, mounts the card, reads its free space, reports a damaged, unsupported
+ * or missing card, and then requests the garage file. */
 void customize_memcard_load_main(void) {
 #if VERSION == VERSION_JPN
     s32 save_result;
@@ -3839,6 +3841,8 @@ static inline void customize_save_from_parts_cust(void) {
     emb_projection_disable_draw();
 }
 
+/* Runs one frame of the parts screen: the open "return" or "save" dialog first, then the submode change, and
+ * otherwise the parts menu. */
 void customize_parts_cust_main(void) {
     s16 idx = customize_state.garage_slot;
     s16 ctrl = customize_state.controller;
@@ -4165,6 +4169,8 @@ static inline void customize_save_from_colch_menu(void) {
     customize_state.flags |= CUSTOMIZE_KEEPS_COLCH_MENU;
 }
 
+/* Runs one frame of the colour screen: the open "return" or "save" dialog first, then the submode change, and
+ * otherwise the colour menu. */
 void customize_colch_menu_main(void) {
     s16 idx;
     s16 ctrl;

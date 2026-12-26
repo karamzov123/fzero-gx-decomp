@@ -289,6 +289,8 @@ static f32 car_phys_stripped_scale_chain(f32 x)
     return y * 2.0f;
 }
 
+/* Applies the player's setting between acceleration (0) and top speed (1) to a machine's parameters; 0.5 changes
+ * nothing. */
 void car_phys_apply_balance(MachineParameterRecord *params, f32 balance) {
     f32 best_top_speed;
     f32 best_accel;
@@ -434,6 +436,8 @@ void car_phys_set_params(CarBody *self, MachineParameterRecord *source) {
 /* Unknown retail object: .rodata 918, 0.57f (the float twin of the 0.57 that car_phys_set_params reads), no retail reader */
 const f32 stcoli_unknown_918 = 0.57f;
 
+/* Clears the movement, input, damage and timers of a machine for a new start. `keep` preserves the values that
+ * outlast a restart. */
 void car_phys_reset(CarBody *self, int keep) {
     s32 i;
 
@@ -743,6 +747,8 @@ static inline void coli_ignore_no_more(CarBody *car_a, CarBody *car_b) {
     car_b->collision_ignore_mask &= ~(0x80000000U >> car_a->index);
 }
 
+/* Tests two machines against each other and, when they touch, pushes them apart, exchanges speed and deals damage.
+ * Returns 1 on contact. */
 s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
     f32 bounce_a, bounce_b, cos_a, cos_b, impulse_scale_a, impulse_scale_b, mass_a, mass_b, power_a, power_b, scratch,
         other_scratch, distance, moved, axis_depth, speed_b, damage;
@@ -1494,6 +1500,8 @@ static inline void car_phys_add_bounds(Vec3 *v, Vec3 *lo, Vec3 *hi)
     MINMAX(*lo, *hi, z)
 }
 
+/* Sweeps the machine's centre and corners against the course and adds up the push that takes it out of the walls.
+ * Returns 1 when something was hit. */
 s32 car_phys_calc_course_push(CarBody *body)
 {
     Vec3 vecs[4][4];
@@ -1771,6 +1779,7 @@ static void car_phys_absorb_landing(CarBody *body)
     }
 }
 
+/* Applies the course's push to a machine: position, speed, damage, spin, rumble and landing. */
 void car_phys_collide_course(CarBody *body)
 {
     Vec3 impulse;
@@ -1937,6 +1946,7 @@ void car_phys_collide_course(CarBody *body)
     psvec_add(&body->pos, &body->course_push, &body->pos);
 }
 
+/* Calculates the drive force from accelerator, brake, boost and slip. */
 f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
     u32 flags = car->flags, status_word;
     s32 boost_pressed;
@@ -2167,6 +2177,8 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
     return drive_term;
 }
 
+/* Applies the sideways grip of one corner of the machine, which is weaker while it slides, and returns the former
+ * turning momentum. */
 f32 car_phys_apply_corner_grip(CarBody *car, CarCorner *corner, f32 yaw_momentum) {
     f64 move_len;
     s32 sliding;
@@ -2612,6 +2624,7 @@ void car_phys_update_attacks(CarBody *self) {
     self->attack_destroy_count = 0;
 }
 
+/* Starts a physics step of a machine: timers, the surfaces under it, corner positions, hover and attacks. */
 void car_phys_begin_frame(CarBody *body, u32 *out, Vec3 *normal) {
     s32 i;
     s32 pending;
@@ -3112,6 +3125,8 @@ void car_phys_calc_tilt_mtx(CarBody *self)
 
 #define LC ((f32 *)LC_BASE)
 
+/* Calculates the matrix a machine is drawn with: its body matrix plus idling shake, lean and the tumble of a
+ * wreck. */
 void car_phys_calc_draw_mtx(CarBody *body)
 {
     Mtx34 mtx;
@@ -3626,6 +3641,8 @@ static inline s32 car_phys_is_modulated_course(void) {
     return modulated;
 }
 
+/* Finds the ground below the four corners and returns whether the machine has contact. `normal` receives the
+ * direction of the ground. */
 s32 car_phys_update_hover(CarBody *racer, Vec3 *normal) {
     CornerQuad quads[5] = {{2, 1, 0, 3}, {2, 3, 1, 3}, {0, 2, 3, 2}, {3, 1, 0, 1}, {1, 0, 2, 0}};
     u8 entry[4];
@@ -4008,6 +4025,7 @@ f32 car_phys_calc_contact_axis(CarBody *body, ContactAxisResult *out, Vec3 *src)
     return PPC_FABS(largest);
 }
 
+/* Carries a machine that left the course back onto it, with the sounds of each step. Returns 1 while that lasts. */
 s32 car_phys_update_restart(CarBody *body) {
     u32 timer;
     Vec3 restart_pos;

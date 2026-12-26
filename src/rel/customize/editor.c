@@ -118,6 +118,8 @@ static inline void customize_editor_read_turn(EmblemEditor *editor) {
     }
 }
 
+/* One frame of the emblem editor: moves the cursor, starts, drags or finishes the selected drawing tool, saves the
+ * canvas for undo and flushes the changed texture. */
 void customize_editor_update(void) {
     EmblemEditor *editor;
     u8 *canvas;

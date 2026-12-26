@@ -709,6 +709,8 @@ void ghost_free(void) {
     ghost_run_car = -1;
 }
 
+/* Prepares the ghosts of the next race: keeps the last run where wanted, unpacks the recorded data and loads their
+ * machines. */
 void ghost_setup_race(s32 is_replay) {
     char save1[0x100];
     char save2[0x100];
@@ -1284,6 +1286,8 @@ int ghost_count_for_course(void) {
 #define GHOST_STAFF_LABELS ghost_staff_labels
 #endif
 
+/* Runs and draws the list of saved ghosts for the course under the cursor, where the ghosts to race against are
+ * ticked. */
 void ghost_update_select_menu(void) {
     FontDrawPacket arrow;
     FontDrawPacket selection;
@@ -2169,6 +2173,7 @@ void ghost_calc_play(void) {
 
 static inline f32 ghost_fade_by_dist_sq(f32 value) { return 2.0f*(CLAMP_LOW_FIRST(value-15.0f, 0.0f, 50.0f)/35.0f); }
 
+/* Draws the ghosts, fading each one as it comes close to the camera. */
 void ghost_draw_cars(void) {
     s32 best;
     s32 lod;
@@ -2283,6 +2288,8 @@ void ghost_draw_cars(void) {
     }
 }
 
+/* Ends the recording of a ghost: packs the last position, keeps the lap times, and frees the machines of the
+ * ghosts. */
 void ghost_calc_finish(void)
 {
     char objName[0x100];

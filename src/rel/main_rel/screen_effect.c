@@ -425,6 +425,7 @@ static inline void screen_effect_set_blend_state(void) {
     gx_cache_set_cull_mode(GX_CULL_BACK);
 }
 
+/* Draws one screen effect: a quad with the captured screen, changed as its mode says. Finished effects are freed. */
 void *screen_effect_draw(ScreenEffect *effect) {
     Vec3 corners[4]; /* top left, top right, bottom right, bottom left */
     Mtx mode15_identity_mtx;
@@ -1651,6 +1652,7 @@ void screen_effect_load_noise_mtx(void) {
     GXLoadTexMtxImm(second, GX_TEXMTX0, GX_MTX2x4);
 }
 
+/* Fills the 64 by 64 offset texture that the noise effect distorts the screen with. */
 void noise_update(ScreenEffect *work) {
     u16 shift;
     s32 i;

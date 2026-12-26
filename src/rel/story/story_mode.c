@@ -4605,6 +4605,7 @@ void story_mode_sel_scn_init(void) {
     sound_bgm_play(sound_streams->bgm, TRACK_SELECTOR_YOBI);
 }
 
+/* One frame of the chapter screen: saves when needed, then handles the choice of chapter and difficulty. */
 void story_mode_sel_scn_main(void) {
     s32 delta = 0;
 
@@ -5369,6 +5370,7 @@ s32 story_mode_game_exit(void) {
     return 0;
 }
 
+/* Draws the chapter screen: background models, the chapter's title and picture, difficulty and arrows. */
 void story_mode_disp_chapter_select(void) {
     FontDrawPacket title;
     FontDrawPacket shade;
@@ -5702,6 +5704,7 @@ void story_mode_disp_difficulty_button(u32 image, const char *text, u8 active, f
 #endif
 }
 
+/* Draws the window with the chapter's mission; it opens to full width first and then to full height. */
 void story_mode_disp_mission(void) {
     FontDrawPacket pkt;
     f32 top;
@@ -5804,6 +5807,7 @@ void story_mode_disp_mission(void) {
 #endif
 }
 
+/* Draws the mission window in the pause menu of a story race. */
 void disp_pause_menu(void *context) {
     s32 *timer = context;
     f32 f;

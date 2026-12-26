@@ -1123,6 +1123,7 @@ static void game_reset_prize_message(void) {
     game_prize_message.music = 0xff;
 }
 
+/* Shows the message that the replay, the ghost or both cannot be saved, opening and closing its window. */
 void disp_fail_record(void *context) {
     FontDrawPacket packet;
     s32 count;
@@ -1247,6 +1248,8 @@ void disp_fail_record(void *context) {
                (s32)((45.0f + height) * open));
 }
 
+/* Prepares the pages of the prize message (tickets, chapters, music, machines, parts and courses) and adds each
+ * prize to the shop. */
 void game_format_prize_message(TicketMessage *msg) {
     u8 page;
     u16 index;
@@ -1835,6 +1838,8 @@ static inline s32 packed_time_difference(u32 t1, u32 t2) {
     return total;
 }
 
+/* Calculates the pilot points of a finished race from the place, or in time attack from the difference to the
+ * target time. */
 void game_calc_pilot_points(GamePlayer *player, CarBody *racer) {
     f32 speed;
     s32 val_e;
@@ -2146,6 +2151,7 @@ static inline s32 game_ask_menu_confirm(char *message) {
     return 0;
 }
 
+/* Handles the pad in the race menu. Returns whether an item was chosen. */
 s32 game_update_menu_input(void) {
     s32 decided;
     s32 i;
@@ -2273,6 +2279,7 @@ static inline void game_init_menu_colors(s32 *i) {
     }
 }
 
+/* Draws the race menu or its yes/no question, growing while it opens. */
 void game_menu_disp(void *context) {
     s32 keep;
     s32 i;
@@ -3029,6 +3036,7 @@ static void game_set_menu_port(void)
     }
 }
 
+/* Fills in the load entry of every machine of the race and starts loading them. */
 void game_init_cars(void)
 {
     s8 port_cars[4];
@@ -3582,6 +3590,7 @@ static void game_goal_flag(CarBody *racer)
     }
 }
 
+/* One frame of the race rules for a machine: rumble, finished laps, the finish, retirement and time extensions. */
 void game_update_racer(CarBody *racer) {
     s8 idx;
     s32 port_rumbles;
@@ -3773,6 +3782,8 @@ static void apply_handicap(MachineParameterRecord *in, CarBody *body, f32 diff) 
     body->boost_drain_scale = 1.0f - (0.2f * diff);
 }
 
+/* Decides how a machine is controlled this frame: calls the mode's own control, stops or slows it as the race
+ * rules say, and sets its parameters from balance and handicap. */
 void game_control_racer(CarBody *body) {
     MachineParameterRecord in;
     s32 freeze = 0;
@@ -4003,6 +4014,7 @@ static inline void game_goto_select(void) {
     car_set_debug_enabled(0);
 }
 
+/* Carries out the item chosen in the pause menu or the menu after the race. */
 void game_update_pause_menu(void)
 {
     RaceState *race;
@@ -4401,6 +4413,7 @@ static inline void game_reset_race_counts(void) {
     }
 }
 
+/* Creates everything a race needs: racers, rivals, machines, effects, lights, cameras and their events. */
 void game_init_race_objects(void) {
     u8 *port;
     s32 i;
@@ -4699,6 +4712,8 @@ void game_setup_race_start(void)
 
 s32 game_submode_timer = 0;
 
+/* Starts the race mode: recreates the main heap, starts the task manager and the loads, and requests the first
+ * submode. */
 void game_init(void) {
     int heap;
     s16 mode;
@@ -5007,6 +5022,7 @@ static inline u32 game_get_pause_menu_items(void)
 static u8 game_selected_camera = 1;
 #endif
 
+/* One frame of the race mode: advances the race or its pause, and opens the menu. */
 void game_mode_main(void)
 {
     u32 result;

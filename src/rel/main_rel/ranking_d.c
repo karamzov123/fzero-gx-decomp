@@ -239,6 +239,7 @@ static inline void password_seed_rand(u32 seed) {
 
 #define DIGIT(field, divisor) password_data.field = (scrambled_payload / (divisor)) % 10 + '0'
 
+/* Packs the record in password_data into the digits of the password and scrambles them. */
 void password_encode(void) {
     u8 ax_car_number;
     u64 payload, player_id, checksum, i;

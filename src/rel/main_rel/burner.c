@@ -275,6 +275,8 @@ void burner_flame_init(BurnerObj *burner) {
 void burner_flame_remove(void) {
 }
 
+/* Steps a booster flame: the length and brightness of normal driving, a burst or a boost, and the sparks it
+ * throws. */
 void burner_flame_update(BurnerObj *obj) {
     EffectObject entry;
     Vec3 newPos;
@@ -513,6 +515,7 @@ static inline void burner_limit_max(f32 *v, f32 hi) {
     }
 }
 
+/* Draws a booster flame as a row of glowing sprites from the nozzle, fading what comes too near the camera. */
 void burner_flame_draw_node(OrdTblNode *node) {
     BurnerObj *burner = ((BurnerNode *)node)->burner;
     s16 ang;

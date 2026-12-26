@@ -267,6 +267,8 @@ u8 option_name_entry_closing;
 u8 option_name_entry_resume_requested;
 
 static inline s32 option_name_entry_sign(s32 x) { return x < 0 ? -1 : x > 0; }
+/* One letter of the name entry: it flies from the dial to its place in the name, then stays there until the screen
+ * closes. */
 void option_name_entry_fixed_letter_task(struct NameEntryLetter *letter)
 {
     struct NameEntryLetter *p;
@@ -583,6 +585,7 @@ static inline void name_entry_fly_letter(u8 index, const char *letter, GXColor c
     event_set("name_entry_fixed_letter", (TaskCallback)option_name_entry_fixed_letter_task, e, 0xB);
 }
 
+/* Handles the pad of the name entry: turns the letter dial, changes the page, and adds or deletes letters. */
 void option_name_entry_main_task(void *context) {
     char letter[2];
     NameEntryPage *page;
@@ -834,6 +837,7 @@ static inline f32 name_entry_pulse_scale(u8 c) {
     }
     return 0.5 + (f32)(10 - c) / 20.0;
 }
+/* Draws the name entry: background, letter dial, page tabs and the name. */
 void option_name_entry_disp_main_task(void *context) {
     FontDrawPacket packet;
     u8 buf[3];

@@ -359,6 +359,7 @@ void result_draw_race_mode_label(u32 unused, s32 pos_y, u32 view) {
 /* Unknown retail object: unread literal, likely from stripped code (.rodata 93F4) */
 static const f32 result_unused_f32_528[1] = { 528.0f };
 
+/* Draws the result window with the machine of a player and the names of pilot and machine. */
 void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
     Car *car_view;
     s32 x = pos_x;
@@ -480,6 +481,7 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
     SprToBuf(&packet);
 }
 
+/* Draws the player's place with its ordinal ending; in time attack, the rank of the new record. */
 void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
     u32 upper_image;
     f32 upper_x;
@@ -702,6 +704,7 @@ static void draw_no_entry_placeholder(void) {
     font_print("PILOT RANK");
 }
 
+/* Draws the lap times of a player, the best one highlighted, and the total time. */
 void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
     u32 count;
     s32 x = pos_x;
@@ -959,6 +962,7 @@ static const u32 result_unused_u32_zero[1] = { 0 };
 static const u32 result_unused_numbers_26_to_325_b[4] = { 26, 35, 316, 325 };
 static const u8 result_unused_color_green_b[4] = { 0x19, 0xFF, 0x19, 0x00 };
 
+/* Draws the portraits of the final order and the players' names. */
 void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
     FontDrawPacket packet;
     HudRankFaceEntry face_bounds[6];
@@ -1249,6 +1253,8 @@ static inline BOOL is_not_total_ranking(s32 list_kind) {
     return r;
 }
 
+/* Draws a list of results of any kind: race, grand prix, time attack or title ranking. Rows slide in one after the
+ * other. */
 void result_draw_list(s32 list_kind, u8 *course) {
     ResultRow rowbuf;
     ResultRow *row = &rowbuf;
@@ -1940,6 +1946,7 @@ void result_draw_row_car_name(s32 list_kind, ResultRow *row) {
     }
 }
 
+/* Draws the name in a result row; while a name is being entered, also the cursor and the character box. */
 void result_draw_row_name(s32 list_kind, const ResultRow *row) {
     char *ptr;
     u32 length;

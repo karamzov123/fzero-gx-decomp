@@ -55,7 +55,7 @@ New here? Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the game wor
 | [piconet-native](https://github.com/piconet-live/piconet-native) | Windows, Linux | Released; online races with rollback |
 | [FZeroGX-nx](https://github.com/Thaolia/FZeroGX-nx) | Nintendo Switch | Released (v0.1.0); Grand Prix, Practice and the garage run |
 | [fzgx-ps3](https://github.com/TheMrIron2/fzgx-ps3) | PlayStation 3 | Runs, up to 1080p at 60 FPS; no release yet |
-| [fzero-gx-pc](https://github.com/karamzov123/fzero-gx-pc) | Linux | Runs: Grand Prix, all courses, two-player VS, the first Story chapter; in testing |
+| [fzero-gx-pc](https://github.com/karamzov123/fzero-gx-pc) | Linux, Windows | Prerelease (v0.1.0), all three regions; Grand Prix, VS, Practice, Time Attack, the first Story chapter and the Garage |
 
 Each needs your own copy of the game. States are as the projects describe them. Yours is missing? Open a pull request.
 

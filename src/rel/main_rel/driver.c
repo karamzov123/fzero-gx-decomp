@@ -650,6 +650,7 @@ void driver_update_head(Driver *driver, CarBody *veh) {
 
 #define MTXA (mathutilData->mtxA)
 
+/* Poses one arm of the driver so that the hand stays on the steering control. */
 void driver_update_arm(Driver *driver, CarBody *body, s32 side) {
     DriverVec tip;
     DriverVec dir;

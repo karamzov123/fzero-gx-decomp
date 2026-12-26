@@ -176,6 +176,8 @@ static inline void add_exec_event(CameraManager *manager, s16 id) {
     manager->exec_events[manager->exec_event_count++] = id;
 }
 
+/* Sets which cameras the views use, starting or stopping the camera events, and returns the former type (-1 when
+ * there is no manager). */
 s8 camera_set_type(s8 type, u32 car_index) {
     u32 i;
     s8 old;
@@ -410,6 +412,7 @@ static inline void camera_set_viewport_scale_y(CameraManager *camera, u32 slot, 
     camera->viewport_scale[slot].y = y;
 }
 
+/* Sets viewport, projection, frustum and view matrix for one view of the current screen split. */
 void camera_setup_view(u32 view) {
     f32 fb_width, fb_height;
     f32 viewport_x, viewport_y, viewport_width, viewport_height, near_z, far_z;
@@ -1279,6 +1282,8 @@ void camera_update_car_sounds(void) {
 
 f32 camera_car_sound_gains[8] = { 1.0f, 1.0f, 0.8f, 0.7f, 0.4f, 0.3f, 0.2f, 0.1f };
 
+/* Gives the sound slots to the `max` machines nearest to the listener and sets volume, pan, pitch and event sounds
+ * for each. */
 void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
     s8 slot;
     s32 view_car;

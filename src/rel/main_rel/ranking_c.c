@@ -85,6 +85,8 @@ void bg_rai_init(void) {
 void bg_rai_start(void) {
 }
 
+/* Updates the background Rai: its pieces sway on the second lap, turn back otherwise, and the active ones move on
+ * laps 1 and 3 while near the camera. */
 void bg_rai_update(void) {
     BgRaiWork *work;
     s32 count;

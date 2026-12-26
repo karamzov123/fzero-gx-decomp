@@ -404,6 +404,8 @@ char getIdNull[] = "sels_rob_arc_get_id: Pointer is NULL.\n";
 char freeNull[] = "sels_rob_arc_free: Pointer is NULL.\n";
 u32 sels_wait_motion_step[4] = { 0, 1, 2, 3 };
 
+/* Handles the pads on the machine settings screen: acceleration or top speed, colour, and the decision of every
+ * player. Returns 1 when all are ready and -1 to go back. */
 s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect *select,
     PlayerWait *states, intptr_t ignore_loading) {
     s16 i;

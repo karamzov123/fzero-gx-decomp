@@ -92895,6 +92895,8 @@ InterviewScript interview_intro_scripts_expert_master_fear = IV_SCRIPT(
 void interview_menu_exit(void) {
 }
 
+/* Steps the interview scene: menu, question, answer, closing words and fade out, with the voice stream, subtitles,
+ * camera and music of each step. */
 void interview_update_state(void) {
     u16 state;
     s32 limit;
@@ -94020,6 +94022,8 @@ static inline s32 interview_get_color_index(u8 flags) {
     return 0;
 }
 
+/* Loads the machine that stands behind the interviewed pilot: one built from parts, a custom machine with its
+ * emblems, or a stock machine. */
 void interview_load_car(void) {
     CarLoadEntry load_entry;
     char path[32];
@@ -94206,6 +94210,7 @@ static inline void interview_step_motion(Rob *rob, RobSlot *slot, s32 dir, u16 c
     }
 }
 
+/* Debug menu of the interview: chooses the pilot, script and motions with the pad and starts or stops the script. */
 void interview_update_debug(void) {
     char buf[0x80];
     CameraState *cam;
@@ -94493,6 +94498,8 @@ void interview_draw_debug(void) {
     }
 }
 
+/* Runs the timed cues of the interview script: raising and lowering the microphone, starting each voice line and
+ * changing the motions of both people. */
 void interview_update_script(void) {
     InterviewScript *desc;
     InterviewWork *work;
@@ -95699,6 +95706,7 @@ void interview_draw_date_time(s16 x, s16 y) {
     }
 }
 
+/* Draws the news bar at the bottom of the interview with its scrolling text. */
 void interview_draw_news_bar(void) {
     FontDrawPacket packet;
     char text[1024];

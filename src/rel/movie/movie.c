@@ -565,6 +565,7 @@ static inline void movie_test_show_credits(void) {
     sDeflicker = 1;
 }
 
+/* Test screen for the movies: chooses a movie, subtitles and the staff roll with the pad. */
 void movie_test_main(void) {
     s32 delta;
     s8 v;
@@ -856,6 +857,7 @@ void movie_test_draw_menu(MovieMenuEntry *menu) {
     font_printf("\x94w\x8Ci     : %-3s     ( CHANGE:L )\n", sBackground ? "ON" : "OFF");
 }
 
+/* Prepares the movie player: creates the decoder and its buffers and translates the play script into commands. */
 void movie_mpeg_play_init(void) {
     MovieCommand *command;
     s16 pending;
@@ -1041,6 +1043,7 @@ static inline void movie_advance_with_fade(void) {
     movie_advance_timer();
 }
 
+/* Runs the script of the movie player: movies, still images, waits, music and the staff roll, with their fades. */
 void movie_mpeg_play_main(void *context) {
     u16 maxDuration;
     MovieCommand *command;
@@ -1324,6 +1327,7 @@ s16 movie_parse_number(u8 *text, s8 start, s8 count) {
 
 #define FIFO_Z 0.00010000000474974513f
 
+/* Draws the current image of the movie script: a decoded frame, a bitmap or the captured screen, with subtitles. */
 void movie_mpeg_play_disp(void *context) {
     MovieCommand *entry;
     f32 screenW;

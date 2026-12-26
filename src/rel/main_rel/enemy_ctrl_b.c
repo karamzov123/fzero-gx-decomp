@@ -552,6 +552,7 @@ void hud_draw_horizontal_partition(void) {
 
 static const GXColor hud_player_mark_color = {0xF0, 0x8C, 0x14, 0xFF};
 
+/* Draws the four corners that mark a player's portrait, each with a tinted copy. */
 void hud_draw_player_mark(s16 x, s16 y, s16 z, s32 use_rac_images, f32 scale_x, f32 scale_y) {
     u32 tint_image;
     u32 image;
@@ -683,6 +684,7 @@ void hud_draw_player_mark(s16 x, s16 y, s16 z, s32 use_rac_images, f32 scale_x, 
 static const GXColor hud_rank_faces_highlight_color = {0xFF, 0xFF, 0, 0xFF};
 static const GXColor hud_rank_faces_number_color = {0, 0xFF, 0xFF, 0xFF};
 
+/* Draws the portraits of the leading racers with their places, animating changes of place. */
 s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
     FontDrawPacket packet;
     FontDrawPacket head;
@@ -850,6 +852,7 @@ s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag) {
 
 static const GXColor hud_energy_meter_color = {0xE6, 0, 0, 0xFF};
 
+/* Draws the energy meter of the viewed machine; it blinks when the energy is low. */
 void hud_draw_energy_meter(s32 car_index) {
     GXColor add;
     FontDrawPacket packet;
@@ -990,6 +993,7 @@ void hud_draw_energy_meter(s32 car_index) {
 
 static const GXColor hud_split_energy_meter_color = {0xE6, 0, 0, 0xFF};
 
+/* Draws the smaller energy meter of a split screen at `x`, `y`. */
 void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
     GXColor add;
     FontDrawPacket packet;
@@ -2065,6 +2069,7 @@ static inline f32 hud_calc_count_shrink_scale(s32 n, f32 scale) {
     return n / 15.0f;
 }
 
+/* Draws the gauges of a story mission: the time left and the number of objects collected out of the total. */
 void hud_draw_story_gauges(void) {
     FontDrawPacket count_packet;
     FontDrawPacket speed_packet;
@@ -2321,6 +2326,7 @@ void hud_draw_story_gauges(void) {
     }
 }
 
+/* Draws the short messages of a story mission: pickups, danger, time up, clear, failed and the clear time. */
 void hud_draw_story_messages(void) {
     FontDrawPacket packet;
     FontDrawPacket packet2;

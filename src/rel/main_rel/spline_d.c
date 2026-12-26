@@ -669,6 +669,8 @@ char *game_progress_get_item_kind_name(s16 kind, s16 language, char *buffer) {
     return strcpy(buffer, names[kind][language]);
 }
 
+/* Writes the name of a shop item into `buffer`: a story chapter, AX course, staff ghost or another item, in the
+ * given language. */
 char *game_progress_get_item_name(s16 index, s16 language, char *buffer) {
     const char *names[44][6] = {
         {"Prologue Black Shadow's Disgrace",

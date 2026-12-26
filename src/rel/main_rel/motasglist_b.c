@@ -499,6 +499,7 @@ static inline void skl_clear_mtxA_translation(void) {
     mathutil_mtxA_set_translate_at(m, 0.0f, 0.0f, 0.0f);
 }
 
+/* Blends the pose of a skeleton from the former motion into the new one and applies the joints' scales. */
 void skl_apply_blend_and_scale(Skeleton *skeleton) {
     f32 *mtxA;
     SkeletonJoint *joint;

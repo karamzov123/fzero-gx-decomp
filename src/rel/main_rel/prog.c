@@ -247,6 +247,7 @@ void prog_draw_question(void) {
     }
 }
 #else
+/* Draws the progressive scan question of the start screen, or its answer. */
 void prog_draw_question(void) {
 #if VERSION == VERSION_PAL
     char *displayIn[6] = {
@@ -594,6 +595,8 @@ static inline void screen_configure_overscan(void) {
     VIFlush();
 }
 
+/* Configures the video output for a screen mode: normal, wide, letterbox or without overscan, for the TV format in
+ * use. */
 void screen_apply_mode(u32 *mode) {
     GXRenderModeObj *rmode;
     s32 tv;

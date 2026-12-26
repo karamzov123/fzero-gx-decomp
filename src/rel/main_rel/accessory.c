@@ -1298,6 +1298,8 @@ static inline void accessory_swap_fixed_flag_weight_first(AccessoryNode *node) {
     }
 }
 
+/* Builds the outer collar GORDON_ERI_O: sorts the nodes, pinned ones first, orders them around the neck, and links
+ * neighbours. */
 void accessory_init_gordon_eri_o(Accessory *acc) {
     Accessory *obj = acc;
     u32 i;
@@ -1455,6 +1457,8 @@ void accessory_init_gordon_eri_o(Accessory *acc) {
     }
 }
 
+/* Moves the outer collar GORDON_ERI_O: free nodes fall, stretched links are pulled back to their length, and the
+ * model is skinned to the nodes. */
 void accessory_update_gordon_eri_o(Accessory *acc) {
     u32 clamp_idx;
     u32 first_sphere_idx;
@@ -2541,6 +2545,8 @@ void accessory_init_james_hair(Accessory *list) {
     list->nodes[groups * 3].weight = -1.0f;
 }
 
+/* Moves a JAMES_HAIR strand: free nodes fall but stay within 1 cm of their rest place and outside the head, and
+ * each group of three moves as one. */
 void accessory_update_james_hair(Accessory *acc) {
     AccessoryNode *falling_node;
     u32 falling_index;
@@ -2700,6 +2706,8 @@ void accessory_update_james_hair(Accessory *acc) {
     }
 }
 
+/* Builds JAMES_JACKET: sorts the nodes into four kinds by pinning and side, orders each edge, and links
+ * neighbours. */
 void accessory_init_james_jacket(Accessory *acc) {
     u32 i, j, k, pairs, columns;
     AccessoryNode *node, *other, *first_top, *first_side, *after_edge, *last;
@@ -2914,6 +2922,7 @@ static inline void accessory_swap_fixed_flag(AccessoryNode *node) {
     }
 }
 
+/* Builds the cape ARROW_MANT: sorts the nodes into rows and columns, pinned row first, and links neighbours. */
 void accessory_init_arrow_mant(Accessory *rope) {
     u32 i;
     u32 other_column;
@@ -3038,6 +3047,8 @@ static inline f32 accessory_randf(f32 scale) {
  return scale * RAND01();
 }
 
+/* Moves the cape ARROW_MANT: gravity, link lengths, the spheres of the body, and a wind that depends on the
+ * pilot's motion; then recomputes the normals and skins the model. */
 void accessory_update_arrow_mant(Accessory *acc) {
     u32 link_index;
     f32 start_weight;
@@ -3296,6 +3307,8 @@ void accessory_init_shadow_mant(Accessory *acc) {
     }
 }
 
+/* Moves the cape SHADOW_MANT: gravity, link lengths, the floor, the spheres of the body, and a wind that depends
+ * on the pilot's motion; then recomputes the normals and skins the model. */
 void accessory_update_shadow_mant(Accessory *acc) {
     u32 wind_index;
     ModelVertex *vertices;
@@ -3505,6 +3518,7 @@ void accessory_init_boss_mant(Accessory *acc) {
     }
 }
 
+/* Moves the cape BOSS_MANT with the steps of accessory_update_shadow_mant and its own spheres. */
 void accessory_update_boss_mant(Accessory *acc) {
     u32 wind_index;
     ModelVertex *vertices;
@@ -3855,6 +3869,8 @@ void accessory_init_guster_jacket_o(Accessory *rope) {
     }
 }
 
+/* Moves GUSTER_JACKET_O: free nodes fall, links are solved heaviest first, the spheres of the body push nodes out,
+ * and random motion is added. */
 void accessory_update_guster_jacket_o(Accessory *acc) {
     Vec3 delta;
     Vec3 noise;
@@ -4097,6 +4113,8 @@ void accessory_init_scarf_belt(Accessory *acc) {
         }
     }
 }
+/* Moves a scarf or belt: free nodes fall, links are pulled back to their length in four passes, the spheres of the
+ * body push nodes out, and random wind is added. */
 void accessory_update_scarf_belt(Accessory *acc) {
     SkeletonJoint *second_pull_joint;
     SkeletonJoint *first_pull_joint;
@@ -4432,6 +4450,8 @@ void accessory_init_jody_hair(Accessory *acc) {
 
 /* FILE-SCOPE */ typedef f32 JodyHairMtx[3][4];
 
+/* Moves a JODY_HAIR lock: it turns as a whole towards where its free nodes fell, and the spheres of the body push
+ * it out. Does nothing in the winning scene. */
 void accessory_update_jody_hair(Accessory *acc) {
     u32 i;
     SkeletonJoint *model;
@@ -4590,6 +4610,7 @@ void accessory_init_jody_hair_b(Accessory *acc) {
     }
 }
 
+/* accessory_update_jody_hair for the other kind of JODY_HAIR lock. */
 void accessory_update_jody_hair_b(Accessory *acc) {
     u32 count;
     AccessoryNode *root;
@@ -4856,6 +4877,8 @@ static inline f32 accessory_calc_link_len_sq(AccessoryLink *l) {
     return accessory_calc_node_dist_sq(l->a, l->b);
 }
 
+/* Builds one side of PLISIA_HAIR: orders the nodes along the fifteen "PLISIA_HAIR_L/R_n_vtx" marker models and
+ * links them. */
 void accessory_init_plisia_hair(Accessory *rope) {
     AccessoryNode swap_node;
     char name[32];
@@ -4969,6 +4992,7 @@ void accessory_init_plisia_hair(Accessory *rope) {
     }
 }
 
+/* Moves PLISIA_HAIR: a spine of nodes falls and keeps its link lengths, and the hair is skinned around it. */
 void accessory_update_plisia_hair(Accessory *rope) {
     Vec3 delta;
     Vec3 rest_point;
@@ -5431,6 +5455,7 @@ void accessory_update_koshi(Accessory *acc) {
     }
 }
 
+/* Builds BABA_JACKET: sorts the nodes into rows of thirteen, pinned ones first, and links neighbours. */
 void accessory_init_baba_jacket(Accessory *acc) {
     u32 div;
     u32 j;
@@ -5594,6 +5619,7 @@ void accessory_update_baba_jacket(Accessory *acc) {
     }
 }
 
+/* Builds the trouser cloth NEELSEN_MOMO (thigh): sorts the nodes into rings and links neighbours. */
 void accessory_init_neelsen_momo(Accessory *acc) {
     u32 node_idx;
     AccessoryNode *column_node;
@@ -5795,6 +5821,8 @@ void accessory_update_neelsen_momo(Accessory *acc) {
     }
 }
 
+/* Builds trouser cloth of the thigh or shin: sorts the nodes along the leg, orders each ring of eight, and links
+ * them. */
 void accessory_init_momo_sune(Accessory *acc) {
     u32 g;
     AccessoryNode *front;
@@ -6102,6 +6130,8 @@ void accessory_update_mrs_hair(Accessory *acc) {
     }
 }
 
+/* Builds NEELSEN_CAMERA: sorts the nodes into six kinds by pinning and position, and links a spine made from the
+ * centre of each group of four. */
 void accessory_init_neelsen_camera(Accessory *acc) {
     u32 i;
     u32 j;
@@ -6388,6 +6418,8 @@ void accessory_init_neelsen_camera(Accessory *acc) {
     } \
 }
 
+/* Moves NEELSEN_CAMERA: the spine falls and keeps its link lengths, the spheres of the body push it out, and the
+ * vertices follow it. */
 void accessory_update_neelsen_camera(Accessory *acc) {
     ModelVertex *vertices;
     AccessoryNode *shown_node;
@@ -6518,6 +6550,7 @@ void accessory_update_neelsen_camera(Accessory *acc) {
 #undef SPHERE
 #undef OFFSET
 
+/* Builds the cape DON_MANT: sorts the nodes into rows, pinned row first, and links neighbours. */
 void accessory_init_don_mant(Accessory *acc) {
     u32 i;
     u32 j;
@@ -6708,6 +6741,8 @@ void accessory_update_don_mant(Accessory *acc) {
     }
 }
 
+/* Builds the inner cape SHERLOK_MANT_U: sorts the nodes into rows and columns, pinned row first, and links
+ * neighbours. */
 void accessory_init_sherlok_mant_u(Accessory *rope) {
     u32 i;
     u32 other_column;
@@ -6845,6 +6880,8 @@ static inline void accessory_calc_node_velocity_random(AccessoryNode *n, Vec3 *d
     psvec_scale_add(&n->vel, random, 0.5f, &n->vel);
 }
 
+/* Moves the inner cape SHERLOK_MANT_U: gravity, link lengths, the spheres of the body, and a wind that depends on
+ * the pilot's motion; then recomputes the normals. */
 void accessory_update_sherlok_mant_u(Accessory *acc) {
     ModelVertex *vertices;
     s32 cols;
@@ -7173,6 +7210,7 @@ void accessory_update_sherlok_mant_o(Accessory *self)
     accessory_skin(self);
 }
 
+/* Builds the cape SPADE_MANT: sorts the nodes into rows, pinned row first, and links neighbours. */
 void accessory_init_spade_mant(Accessory *rope) {
     u32 i;
     u32 other_column;
@@ -7325,6 +7363,8 @@ static inline void accessory_pull_nodes_to_rest(Accessory *r, Vec3 *anchor, Vec3
     }
 }
 
+/* Moves the cape SPADE_MANT: gravity, link lengths, the spheres of the body, a pull back to the rest shape, and
+ * random wind; then skins the model. */
 void accessory_update_spade_mant(Accessory *acc) {
     Vec3 delta, noise, diff, anchor;
     f32 length;
@@ -7459,6 +7499,7 @@ void accessory_update_spade_mant(Accessory *acc) {
     }
 }
 
+/* Builds DAIGOROH_JACKET: sorts the nodes into rows, pinned ones first, and links neighbours. */
 void accessory_init_daigoroh_jacket(Accessory *acc) {
     AccessoryNode *sort_row;
     u32 jRow;
@@ -7622,6 +7663,7 @@ void accessory_update_daigoroh_jacket(Accessory *acc) {
     }
 }
 
+/* Builds LILY_JACKET: sorts the nodes into rows of thirteen, pinned ones first, and links neighbours. */
 void accessory_init_lily_jacket(Accessory *acc) {
     u32 div;
     u32 j;
@@ -7903,6 +7945,8 @@ void accessory_update_lily_eri(Accessory *acc) {
     }
 }
 
+/* Builds the trouser cloth DIGIBOY_MOMO (thigh): sorts the nodes by height into rings of eight and links
+ * neighbours. */
 void accessory_init_digiboy_momo(Accessory *acc) {
     u32 column;
     u32 node_idx;
@@ -8117,6 +8161,7 @@ void accessory_update_digiboy_momo(Accessory *acc) {
     }
 }
 
+/* Builds the jacket of ROGER, GOROH or NEELSEN; how the nodes are sorted into rows depends on the pilot. */
 void accessory_init_jacket(Accessory *acc) {
     AccessoryNode *height_other;
     u32 k;
@@ -8312,6 +8357,8 @@ void accessory_init_kataate(Accessory *acc) {
     }
 }
 
+/* Moves a shoulder pad (kataate): it follows its joint, turned out of the way of the arm. Some victory motions
+ * tilt it. */
 void accessory_update_kataate(Accessory *self) {
     Mtx mtx;
 

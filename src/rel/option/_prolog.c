@@ -2084,6 +2084,7 @@ static inline void option_draw_disconnected(u8 count) {
     option_draw_title(240.0f, 0.8f, buf);
 }
 
+/* Draws the controller calibration screen for the current step. */
 void option_calib_disp(void *context) {
     char *guide;
     u32 flags;
@@ -2221,6 +2222,8 @@ static inline void option_leave_to_ctrl_menu(void) {
     }
 }
 
+/* Runs the controller calibration: waits for a port, measures the ranges of stick or wheel, and keeps or resets
+ * them. */
 void option_calib_main(void) {
     u32 i;
     s32 v;
@@ -2429,6 +2432,7 @@ s16 option_rumble_drawn_screen_state = -1;
 
 #endif
 
+/* Draws the list of the four ports with rumble on or off. */
 void option_rumble_draw_list(u32 cursor, char *caption) {
     f32 width;
     f32 max;
@@ -3475,6 +3479,7 @@ static GXColor option_blink_color(GXColor from, GXColor to, f32 t) {
 }
 #endif
 
+/* Draws the table of actions and the buttons assigned to them, for a pad or a wheel. */
 void option_pcust_draw_bindings(void) {
     u32 i;
     u32 kind;
@@ -4201,6 +4206,7 @@ static inline void option_pcust_move_confirm(void) {
     }
 }
 
+/* Runs the button settings screen: chooses a port and an action, and records the buttons pressed for it. */
 void option_pcust_main(void) {
     u32 i;
     u8 port;

@@ -416,6 +416,8 @@ void phys_draw_obj_vecs(PhysObj *obj) {
     objput_draw_model_immediate(common_models->entries[COMMON_MODEL_TRIANGLE_XY].model);
 }
 
+/* Draws a physics object with its course object or its own model, and its debug vectors and text when they are
+ * switched on. */
 void phys_draw_obj(PhysObj *obj) {
     PhysObj *obj_addr;
     f32 radius;
@@ -975,6 +977,8 @@ static inline void phys_calc_plane_push(Vec3 *a, Vec3 *b, Vec3 *normal, Vec3 *pu
     mathutil_vec_set_len(scale * dist, normal, push);
 }
 
+/* Tests a sphere moving from `prev_pos` to `pos` against a cylinder. Returns 0 for no hit, 2 for the side,
+ * otherwise the result for the ends; fills in point, normal and push. */
 s16 phys_calc_cylinder_hit(Vec3 *prev_pos, Vec3 *pos, void *mtx, Vec3 *point, Vec3 *normal,
     Vec3 *push, Vec3 *out, f32 radius, f32 height) {
     f32 mtxB[3][4];
@@ -1189,6 +1193,8 @@ static inline void phys_separate_pair(Vec3 *a, Vec3 *b, u32 fa, u32 fb, Vec3 *n,
     }
 }
 
+/* Tests a machine against an object. On a hit both are pushed apart, change speed, and the machine takes damage.
+ * Returns 1 on a hit. */
 s32 phys_collide_car(CarBody *car, PhysObj *obj) {
     Vec3 out;
     Vec3 d;
@@ -1594,6 +1600,7 @@ void phys_alloc_tables(void) {
     phys_etank_objs = objs;
 }
 
+/* Finds the course objects an object is drawn with, by the name its type has on this background. */
 void phys_find_obj_placed_objects(PhysObj *obj) {
     char buf[0x20];
     s16 result;
@@ -1760,6 +1767,7 @@ static inline void phys_set_static_flags(PhysObj *obj) {
     obj->flags |= PHYS_OBEY_STCOLI;
 }
 
+/* Sets up one physics object of a type: size, mass, flags and model. */
 void phys_init_obj(s16 type, s16 index, PhysObj *obj) {
     s16 obj_type;
     f32 type_radius;
@@ -2392,6 +2400,8 @@ static inline void phys_begin_step(PhysObj *p) {
     }
 }
 
+/* One step for all objects: forces, movement, collisions with each other, machines and the course, then the new
+ * velocities. */
 void phys_calc_objs(PhysObj *objs, s16 count) {
     PhysObj *cur;
     PhysObj *p;
@@ -3024,6 +3034,8 @@ static inline void phys_test_calc_floor_dist(PhysObj *e, Vec3 *n, f32 *dist) {
     phys_calc_signed_plane_dist(&e->pos, &phys_test_floor_pos, n, dist);
 }
 
+/* phys_calc_objs for the physics test program: one tilted floor takes the place of the course and there are no
+ * machines. */
 void phys_test_calc_objs(PhysObj *objs, s16 count) {
     Vec3 up = {0.0f, 1.0f, 0.0f}; /* unused; retail keeps its image */
     PhysObj *obj;
@@ -3540,6 +3552,7 @@ static inline s32 phys_objs_overlap_xz(PhysObj *a, PhysObj *b) {
     if ((r + b->radius * b->scale.x) * (r + b->radius * b->scale.x) >= vec3_len_sq(&d)) return 1;
     return 0;
 }
+/* Draws the shadow volumes of the rocks and road pieces near the player's machine in the rock chapter. */
 s32 phys_shadow_volumes_view_callback(void *context) {
     CarBody *car;
     CarBody *fetched_body;

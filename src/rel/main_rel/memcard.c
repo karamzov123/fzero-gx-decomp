@@ -3365,6 +3365,7 @@ void memcard_init(void)
     memcard_shown_message_rows[1] = -1;
 }
 
+/* Starts a memory card request in `mode` for the slot given, chosen by itself, or asked from the player. */
 void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param) {
     CardTask *entry;
     s32 card_in_a;
@@ -3767,6 +3768,7 @@ void memcard_enter_halt(CardTask *card_slot) {
 void memcard_update_halt(CardTask *task) {
 }
 
+/* Chooses the error message and the possible answers for the card result of a task. */
 void memcard_enter_error(CardTask *task)
 {
     switch (task->work->result) {
@@ -4820,6 +4822,7 @@ void memcard_start_save_mode(MemcardRequest *request, CardTask *task) {
     task->submode_request = MEMCARD_SM_MOUNT;
 }
 
+/* State machine that saves a file: mount, checks, format question, write to a temporary file, then rename. */
 void memcard_update_save_mode(CardTask *task)
 {
     s32 done;
@@ -5530,6 +5533,8 @@ static inline void memcard_begin_delete_file(CardTask *card_slot) {
     card_slot->sub_message_row = -1;
 }
 
+/* State machine that saves part of a file: loads the old file, changes the sectors, writes a temporary file, then
+ * renames it. */
 void memcard_update_save_sector_mode(CardTask *card_slot) {
     s32 done;
 
@@ -6257,6 +6262,7 @@ static inline void memcard_wait_finish_button(CardTask *card_slot) {
     }
 }
 
+/* State machine that loads a file and checks its checksum. */
 void memcard_update_load_mode(CardTask *card_slot) {
     if (card_slot->submode == MEMCARD_SM_NONE) {
         return;
@@ -6812,6 +6818,7 @@ static inline void memcard_answer_format(CardTask *task) {
     }
 }
 
+/* State machine that lists the game's files on a card. */
 void memcard_update_list_mode(CardTask *card_slot) {
     CardTask *task = card_slot;
     u32 current_submode;
@@ -7131,6 +7138,7 @@ static inline void memcard_free_file_entry(McFile *file, CardTask *ctx) {
     ctx->entry_count--;
 }
 
+/* State machine that lists the files of one type and loads the header of each. */
 void memcard_update_list_and_load_mode(CardTask *ctx) {
     McFile *file;
     u32 state = ctx->submode;
@@ -7677,6 +7685,7 @@ void memcard_start_delete_mode(MemcardRequest *request, CardTask *task) {
     task->submode_request = MEMCARD_SM_MOUNT;
 }
 
+/* State machine that deletes a file. */
 void memcard_update_delete_mode(CardTask *card_slot) {
     CardWork *state;
     u32 f;
@@ -7939,6 +7948,7 @@ void memcard_start_check_mode(MemcardRequest *request, CardTask *task) {
     task->submode_request = MEMCARD_SM_MOUNT;
 }
 
+/* State machine that checks a card and whether the game's data file is on it. */
 void memcard_update_check_mode(CardTask *card_slot) {
     CardTask *task = card_slot;
     u8 *end;
@@ -8158,6 +8168,7 @@ static inline void memcard_close_request(CardTask *task) {
     memcard_free_work(task);
 }
 
+/* Updates the card system once a frame: probes both slots, reads the pads, and runs the task of each slot. */
 void memcard_update(void) {
     s32 state;
     s32 i;
@@ -8604,6 +8615,7 @@ static inline void memcard_begin_skewed_text(void) {
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
 }
 
+/* Draws the progress of a card access: the text and a bar that covers the phases of the save. */
 void memcard_draw_access_progress(void) {
     CardTask *slot;
     f32 center_x = 320.0f;
@@ -8877,6 +8889,7 @@ static inline s32 memcard_is_request_running(CardTask *cards) {
     }
     return running;
 }
+/* Draws the card windows: slot choice, questions, progress, errors and results. */
 void memcard_draw(void) {
     static const GXColor slot_select_white = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E70 */
     static const GXColor busy_text_white = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E74 */
@@ -10078,6 +10091,8 @@ static inline void memcard_choose_card(MemcardFileMenu *st) {
     }
 }
 
+/* Runs the file menu for replays, ghosts and emblems. Returns 2 while it is open, 1 when it is left with B and 0
+ * when an action is chosen. */
 s32 memcard_update_file_menu(MemcardFileMenu *menu) {
     MemcardFileMenu *st = menu;
     u32 i;
@@ -10688,6 +10703,7 @@ static inline void memcard_draw_checkbox(s32 i) {
     font_set_scale(0.54f, 0.54f);
 }
 
+/* Draws the file menu: the tabs of the two slots, free space, and the visible rows of files. */
 void memcard_draw_file_menu(MemcardFileMenu *menu) {
     char text[VERSION_SELECT(0x104, 0xFC, 0x104)];
     FontDrawPacket packet;
@@ -12676,6 +12692,7 @@ static inline const char *memcard_get_caption(int row) {
     return memcard_captions[row][main_language];
 }
 
+/* Runs the save of the game data, first warning when no card can take it. Returns 1 while it runs. */
 s32 memcard_update_game_save(void) {
     f32 phase;
     SaveRaceSelect *settings;

@@ -1079,6 +1079,7 @@ void result_ranking_update_input(s16 port, u8 *sel, s32 allow_sort) {
 #define TO_WIDE(src) result_get_wide_char(src)
 #endif
 
+/* Starts the entry of a name for a time attack record, with the last name used as the first proposal. */
 void result_tm_input_init(void) {
     char *name;
 #if VERSION != VERSION_JPN
@@ -1322,6 +1323,7 @@ void result_list_speed_up_scroll(void) {
     }
 }
 
+/* Handles the pad while a name is entered: choosing, adding and deleting characters, and finishing. */
 void result_update_name_entry(void) {
     char blank[2] = {0};
     s32 i;

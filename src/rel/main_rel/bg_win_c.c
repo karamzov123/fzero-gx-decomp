@@ -201,6 +201,8 @@ static inline s32 game_result_get_ordinal(s32 n) {
     return teen ? 3 : last - 1;
 }
 
+/* Draws the result when a machine reaches the goal: its place, the time, and new record or ghost result messages,
+ * each sliding in. */
 void game_result_draw_goal(s32 end_timer, s32 view) {
     FontDrawPacket packet;
     Strip strips[6] = {{0, 0, 75, 100}, {76, 0, 35, 100}, {152, 0, 75, 100}, {76, 0, 35, 100}, {228, 0, 75, 100}, {304, 0, 75, 100}};

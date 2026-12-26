@@ -229,6 +229,7 @@ static inline void init_runtimes(void) {
         }
 }
 
+/* Loads a course's collision file, unpacks it, and turns its offsets into pointers. */
 void stcoli_load(s32 course, s32 load_skeletons) {
     char path[32];
     LoadHandle file;

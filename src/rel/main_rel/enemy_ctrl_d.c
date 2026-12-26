@@ -91,6 +91,8 @@ static inline void cpu_steer_around(f32 cos_side, CpuDriver *ai, f32 pos, f32 re
     }
 }
 
+/* Drives a CPU machine in the modes a story chapter gives it: holding a line, driving slowly, or dodging rocks and
+ * pacing itself to the player. */
 void enemy_ctrl_update_scripted_mode(CarBody *body) {
     CpuDriver *ai;
     CarProgress *self;

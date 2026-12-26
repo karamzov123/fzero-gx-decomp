@@ -272,6 +272,8 @@ static inline f32 cloth_link_delta(const Vec3 *a, const Vec3 *b, Vec3 *delta) {
     return mathutil_sum_of_sq_3(x, y, z);
 }
 
+/* Builds the nodes and links of a cloth from a model: vertices at the same place become one node, neighbours are
+ * linked. */
 void cloth_build_mesh(void *model) {
     u32 *count;
     u32 i;

@@ -100,6 +100,8 @@ static inline void shadow_set_chan(GXColor color) {
     gxutil_set_mat_color0(color);
 }
 
+/* Renders the shadow texture of a machine as seen from the light. A map that is not flagged for updates is
+ * rendered only once. */
 void shadowmap_render(ShadowMap *map) {
     CarBody *target;
     Car *model;

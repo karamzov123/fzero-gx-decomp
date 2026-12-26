@@ -1192,6 +1192,7 @@ static inline void effect_vec_to_color(GXColor *c, Vec3 *v) {
     c->a = 255;
 }
 
+/* Draws a lightning arc between a machine and the effect's position as jittering line segments, with a glow. */
 void effect_draw_car_thunder01(EffectObject *effect) {
     AvVertex verts[12];
     Vec3 pts[2];
@@ -2608,6 +2609,7 @@ static BackgroundCurveKey effect_car_thunder02_curve_x[2] = {{2, 0.0f, 0.0f, 0.0
 static BackgroundCurveKey effect_car_thunder02_curve_y[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
 static BackgroundCurveKey effect_car_thunder02_curve_z[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
 
+/* Draws the lightning burst around a machine: jagged strips between random points, a glowing model and sprites. */
 void effect_draw_car_thunder02_node(OrdTblNode *node) {
     EffectObject *effect;
     s32 i;
@@ -4241,6 +4243,7 @@ void effect_draw_car_spin_atk(EffectObject *effect) {
     }
 }
 
+/* Draws the ring of light of a spin attack from the stored trail points. */
 void effect_draw_car_spin_atk_node(OrdTblNode *node) {
     u32 rand_mul;
     s16 index;
@@ -4599,6 +4602,7 @@ void effect_init_car_break_ptcl(EffectObject *effect) {
 void effect_exit_car_break_ptcl(EffectObject *effect) {
 }
 
+/* Moves a piece of a broken machine: it falls, spins and bounces off the course until it comes to rest. */
 void effect_update_car_break_ptcl(EffectObject *effect) {
     Vec3 normal;
     Vec3 d;
@@ -5170,6 +5174,8 @@ static inline f32 effect_mul(f32 v, f32 k) {
     return v * k;
 }
 
+/* Controls the explosion of a machine: spawns fireballs, smoke and debris along its path, more of them at higher
+ * speed. */
 void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
     s16 angle_y;
     s16 car_index;

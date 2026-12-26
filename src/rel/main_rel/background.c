@@ -1340,6 +1340,8 @@ static inline void background_copy_object_transform(CourseObject *object) {
     dest->scale = object->scale;
 }
 
+/* Steps the animations of `count` course objects: triggered ones start when a machine is in their area, the rest
+ * advance or restart on `reset`. */
 void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
     s32 j;
     CourseObject *first;
@@ -1562,6 +1564,8 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
 
 extern s32 coli_sweep_course(void *, Vec3 *, void *, void *, u32, void *, u32, void *, void *, void *);
 
+/* Draws course objects `first` to `last`: places each one, picks its level of detail, skips those outside the view
+ * and applies the material effects of its flags. */
 void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mtx mtx) {
     static CourseModelLod keys_a[4] = {
         {0, background_lod_empty_name, 0, 240.0f},

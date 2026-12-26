@@ -842,6 +842,7 @@ void pilotpoint_prepare_main(void) {
 void pilotpoint_prepare_exit(void) {
 }
 
+/* Prepares the table of pilot points for the race: place, time, records and bonuses. */
 void pilotpoint_result_point_init(void) {
     RaceState race;
     GamePlayer *player;
@@ -2210,6 +2211,7 @@ s32 pilotpoint_preview_pilot_view_callback(void *context) {
     return 0;
 }
 
+/* Draws the four corners of a cursor around `x`, `y`. `mode` selects one of its sizes. */
 void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
     FontDrawPacket pkt;
     GXColor white = {255, 255, 255, 255};
@@ -2750,6 +2752,8 @@ static inline void draw_selected_graph(s16 x, s16 y, MachineParameterRecord *par
     sels_disp_param_graph(x + 0x4B, y + 0x4B, 10, parts_calc_car_parameters(a, b, c, parameters), BMP_CONF_GRAPH, color, 0, 0.3f);
 }
 
+/* Draws the specification panel of the machine previewed in the offer screen: parts, grades, weight and the
+ * parameter graph. */
 void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     static const GXColor active_color = {0xFF, 0x00, 0x00, 0x00};
     MachineParameterRecord disp;
@@ -3388,6 +3392,8 @@ static inline void pilotpoint_draw_card_wait(void) {
     font_printf(pilotpoint_memcard_texts[11][main_language]);
 }
 
+/* The screen that shows the reward won with pilot points (tickets, a machine, part, course or music) and waits for
+ * the card or the end of the countdown. */
 void pilotpoint_machine_get_main(void) {
     FontDrawPacket pkt;
 
@@ -3830,6 +3836,7 @@ static inline void pilotpoint_draw_card_message(void) {
     pp_card_timer--;
 }
 
+/* Draws the save of the pilot data to the card, with the countdown and the messages for each card result. */
 void pilotpoint_memcard_disp(void *context) {
     char *msg;
     s32 result;
@@ -4193,6 +4200,7 @@ void pilotpoint_gameover_init(void) {
     pilotpoint_submode_timer = 366;
 }
 
+/* The arcade "game over" screen: a gate closes with a sound, and then the words and the guides appear. */
 void pilotpoint_gameover_main(void) {
     s32 dx;
     s32 dy;
@@ -4452,6 +4460,7 @@ void pilotpoint_draw_points_number(PPScore *score, f32 t) {
     }
 }
 
+/* Draws the window for a pilot's rise to a new rank; `frames_left` drives its opening, change and closing. */
 void pilotpoint_draw_pilot_rank_up(s32 frames_left) {
     FontDrawPacket pkt;
     f32 t;

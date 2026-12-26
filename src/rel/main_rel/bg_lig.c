@@ -126,6 +126,8 @@ struct HeapBlock *next;
 u32 size;
 } HeapBlock;
 static inline void VERT(f32 x, f32 y, f32 z) { GXPosition3f32(x, y, z); }
+/* Debug view of a heap: draws a bar of `width` by `height` at `pos` with the free and used blocks in different
+ * colours. */
 void bg_lig_draw_heap_map(s32 heap, Vec3 *pos, f32 width, f32 height) {
     HeapBlock *head;
     uintptr_t lo;

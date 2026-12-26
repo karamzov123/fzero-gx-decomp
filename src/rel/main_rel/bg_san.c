@@ -855,6 +855,8 @@ s32 bg_san_register_entry(s32 rule, CourseObject *object) {
     return 1;
 }
 
+/* Builds the cloth of a flag from its model: merges vertices at the same place, sorts the nodes into columns, and
+ * links neighbours. */
 void bg_san_init_flag(CourseFlag *flag, AvModel *model) {
     u32 *count;
     ModelVertex *verts;

@@ -1507,6 +1507,8 @@ static inline void car_load_custom_parts(CarLoadEntry *load_entry, Car *car) {
     }
 }
 
+/* Loads the textures and the models of every level of detail for one machine, stock or custom. `keep_copies` keeps
+ * copies of the files. */
 void car_load_data(CarLoadEntry *load_entry, Car *car, s32 keep_copies) {
     char name[0x20];
     char buf[0x20];
@@ -3085,6 +3087,7 @@ void CarDisp(Car *car) {
 /* Unknown retail object: .data 2089C, a debug format string no retail function reads (after CarDisp's literal) */
 static char car_str_fmt_speed_per_frame[12] = "%2.2f m/f\n";
 
+/* One frame of the machines: collisions with each other and with the course, progress, ranking, and the finish. */
 void CarUpdate(RaceState *race) {
     u32 i;
     u32 j;
@@ -4869,6 +4872,8 @@ static inline f32 car_branch_point_dist_sq(Vec3 *pos, Vec3 *out_pos) {
     return mathutil_vec_distance_sq(pos, out_pos);
 }
 
+/* Finds the course section a machine is in, and from it the lap, the distance driven, the line crossings and the
+ * lap times. */
 void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
     CarProgress *progress;
     CarProgress *restart;
@@ -5378,6 +5383,8 @@ static inline void car_find_player_rank_range(CarBody *racers) {
     }
 }
 
+/* Ranks the machines: first the finished ones by total time, then those still racing by race distance, then
+ * retired and unranked ones. */
 void car_update_ranking(RaceState *race) {
     s8 start[4];
     s8 end[4];

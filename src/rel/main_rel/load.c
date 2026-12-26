@@ -134,6 +134,7 @@ void load_stream_aram_done(uintptr_t request) {
     load_stream_aram_busy = 0;
 }
 
+/* One step of the load queue: starts the next command, or continues the file read or ARAM transfer in progress. */
 void load_update(void) {
     LoadCommand *cmd;
     void *buffer;

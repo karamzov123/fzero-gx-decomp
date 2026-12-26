@@ -918,6 +918,7 @@ u32 sel_card_all_data_ready;
 u32 sel_challenger_waiting_shown[2];
 f32 sel_engine_text_offset[0x67];
 
+/* Draws the choice of the number of players in the versus battle; numbers without a controller are dimmed. */
 void sel_disp_vs_player_num_menu(void) {
     u32 flags;
     f32 slide_half;
@@ -1372,6 +1373,7 @@ void sel_disp_mode_common(void) {
 
 /* Unknown retail object: .rodata 0x120..0x128, two zero words of a function the link stripped. No surviving reader. */
 static const u32 unknown_retail_rodata_120[2] = {0x00000000, 0x00000000};
+/* Draws the mode menu of the arcade version. */
 void sel_disp_ac_mode_menu(void) {
     RaceSelectScreen *item;
     s32 selected;
@@ -1678,6 +1680,7 @@ static inline void sel_begin_course_note_text(void) {
     font_set_scale(0.6666667f, 0.6666667f);
 }
 
+/* Draws the course screen: cup menu, course menu or the arcade course screen. */
 void SelCourseDisp(void *context) {
     s16 mode;
     u8 font_index;
@@ -1920,6 +1923,7 @@ void sel_disp_car_map_ac(void) {
     sels_disp_car_ratings(val, idx, 0, 373.0f, 354.0f, 68.0f, 1.0f, 1.0f);
 }
 
+/* Draws the machine screen: the grid, and the pilot and machine under each cursor. */
 void sel_disp_car_map(void) {
     RaceSelect *state;
     u32 flags;
@@ -2257,6 +2261,7 @@ static void sel_disp_wave_rings(void) {
     }
 }
 
+/* Draws the cells of the machine grid with their names and marks. */
 void sel_disp_car_map_cells(void) {
     s16 xs[19] = {-100, -100, -100, -100, 49, 105, 159, 213, 267, 321, 375, 429, 483, 537, 594, 1000, 1000, 1000, 1000};
     FontDrawPacket packet;
@@ -2378,6 +2383,7 @@ void sel_disp_car_map_cells(void) {
     }
 }
 
+/* Draws the cells of the arcade machine grid; the cell of the inserted card is marked. */
 void sel_disp_car_map_cells_ac(void) {
     s64 serial;
     s64 cell_serial;
@@ -2796,6 +2802,7 @@ void sel_noise_vertex_callback(const FontDrawPacket *packet, FontVertex *vertice
     GXLoadTexMtxImm(mtx, GX_TEXMTX0, GX_MTX2x4);
 }
 
+/* Draws the machines in the cells of the grid, the ones under a cursor turning. */
 s32 sel_car_map_view_callback(void *context) {
     Vec3 *grid_pos = context;
     s16 car;
@@ -3167,6 +3174,7 @@ static void sel_disp_mode_panel(s16 x, s16 y, s16 z, s16 w, s16 h) {
     SprToBuf(&packet);
 }
 
+/* Draws the six entries of the mode menu, sliding in or out, and the description of the selected one. */
 void sel_disp_mode_menu(void) {
     s32 *language;
     u32 flags;
@@ -3455,6 +3463,7 @@ static inline void sel_begin_title_text(void) {
     font_set_spacing(2.0f, 0.0f);
 }
 
+/* Draws the cup menu. The diamond and AX cups appear when they are unlocked. */
 void sel_disp_cup_menu(RaceSelect *state) {
     s32 cup_index;
     s16 mode_names[12] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
@@ -3679,6 +3688,8 @@ void sel_disp_cup_menu(RaceSelect *state) {
 }
 #undef NAME
 
+/* Draws the courses of the selected cup with the cursor, name, difficulty and, with `draw_model`, the course
+ * model. */
 void sel_disp_course_menu(RaceSelect *input, u32 draw_model) {
     s32 i;
     RaceSelect *select;
@@ -3849,6 +3860,7 @@ static inline void sel_begin_course_data_text(void) {
     font_set_buffered(0);
 }
 
+/* Draws the arcade course menu: the courses, the selected course's model, and its data and records. */
 void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
     static const GXColor titleColor = {0xC8, 0xC8, 0xC8, 0x00};
     static const GXColor bannerColor = {0x00, 0x00, 0x00, 0x00};
@@ -4359,6 +4371,7 @@ void sel_disp_ac_ghost_choice(s32 blink) {
     }
 }
 
+/* Draws the records of the selected course on the arcade screen: best time, maximum speed and best lap. */
 void sel_disp_ac_course_record(const RaceSelect *select, s32 x, s32 y) {
     FontDrawPacket packet;
     AxCourseRecord record;
@@ -5188,6 +5201,7 @@ void sel_disp_magcard_data_message(s16 x, s16 y) {
     }
 }
 
+/* Draws the arcade screen with the data of the inserted card: pilot, machine and ratings. */
 void SelMagCardDataDisp(void *context) {
     SelMachineConfig config;
     FontDrawPacket desc;
@@ -5401,6 +5415,7 @@ char *sel_captions_waiting_new_challengers[6] = {
     "\x91\xCE\x90\xED\x8E\xD2\x82\xF0\x91\xD2\x82\xC1\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B"
 };
 
+/* Draws the arcade screens that wait for other cabinets, with the players who have entered. */
 void sel_disp_challenger_common(void) {
     FontDrawPacket packet;
     SelAcPlayer entry;
@@ -5567,6 +5582,7 @@ void sel_disp_challenger_common(void) {
     }
 }
 
+/* Draws the frame of the arcade card screens: the top and bottom bars and their mirrored halves. */
 void sel_disp_card_all_frame(void) {
     FontDrawPacket packet;
     f32 bottom_mirror_z;
@@ -5766,6 +5782,8 @@ char *sel_captions_race_participating[6] = {"Participating", NULL, NULL, NULL, N
 
 static inline const char *selection_string(char **table) {return table[main_language];}
 
+/* Draws one player's panel on the arcade entry screen: whether they have entered or have a card, then their number
+ * of races, first places and best result. */
 void sel_disp_ac_entry(SelAcPlayer *player) {
 
     s32 y;
@@ -6734,6 +6752,7 @@ static inline u32 sel_choice_side_image(s32 base, s32 side) {
     return side == 0 ? base + 1 : base;
 }
 
+/* Draws the two boxes of a choice on the arcade card screens, the selected one pulsing. */
 void sel_disp_card_all_magcard_choice_boxes(u32 x_offset, u32 choice_flags, f32 alpha) {
     f32 textureWidthFloat;
     f32 box_height;
@@ -6946,6 +6965,7 @@ static inline void sel_draw_panel_small_card(FontDrawPacket *packet) {
     SprToBuf(packet);
 }
 
+/* Draws the picture of a card dialog; `icon` says which. */
 void sel_disp_card_all_panel_icon(s32 icon, s32 x, s32 y, s32 z, f32 alpha) {
     FontDrawPacket packet;
     FontDrawPacket base;
@@ -7052,6 +7072,7 @@ void sel_disp_card_all_panel_icon(s32 icon, s32 x, s32 y, s32 z, f32 alpha) {
 char sel_default_record_text[] = "\x82\xC6\x82\xAB\x82\xA6\x82\xBE\x82\xB1\x82\xA4\x82\xB6\x82\xBE  99:59:999";
 #undef K
 
+/* Draws the message for the state of the memory card on the arcade card screens. */
 void sel_disp_card_all_memcard_status(void) {
     FontDrawPacket packet;
     s32 result;
@@ -7569,6 +7590,7 @@ static inline void sel_disp_record_car_name(f32 x, f32 y, s16 id, TimeRecord *ob
 
 static inline f32 gauge_offset(s32 v) { return (f32)(((v - 50) * 15) / 50); }
 
+/* Draws the panel with a record and its password for the Internet Ranking. */
 void sel_disp_record_password_panel(TimeRecord *record) {
     u32 car;
     s32 balance;

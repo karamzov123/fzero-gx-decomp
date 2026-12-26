@@ -1183,6 +1183,8 @@ s32 font_parse_char_code(const u8 *value) {
 #define FONT_TAG_COLOR(word) ((FontColor){(word) >> 24, (word) >> 16, (word) >> 8, (word)})
 #endif
 
+/* Reads a format tag of the form "/x..." at the start of `text`, applies it to `state`, and returns its length, or
+ * 0 when there is none. */
 s32 font_parse_tag(u8 *text, FontState *state) {
     u32 hex_value;
     u32 tag_char;
@@ -2282,6 +2284,7 @@ s32 font_get_char_count(const char *text) {
     return font_measure(MEASURE_CHARS, text);
 }
 
+/* Measures a text without drawing it: width, widest line, lines, or characters, as chosen by `mode`. */
 f32 font_measure(s32 mode, const char *str) {
     FontState * p;
     s32 i;
@@ -2675,6 +2678,7 @@ void font_test_init(void) {
 void font_unused_noop(void) {
 }
 
+/* Test screen for the fonts: changes the font, page and character with the pad. */
 void font_test_main(u32 unused0, u32 unused1, u32 unused2) {
     GamePad *p_d58;
     s32 page_size;
@@ -2845,6 +2849,7 @@ static inline void font_draw_glyph(s32 code) {
     font_draw_packet(&pkt);
 }
 
+/* Draws the font test screen: one page of the font's characters and its data. */
 void font_test_draw(void) {
     FontViewer *viewer = &font_test_state;
     s32 i;
@@ -3335,6 +3340,8 @@ static inline s32 font_is_alnum_pair(s32 a, s32 b) {
     return 0;
 }
 
+/* Formats a text and inserts line breaks at `width`. `wordWrap` breaks between words, `hyphenate` splits them,
+ * `kinsoku` keeps punctuation from starting a line. */
 u8 *font_wrap_text(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *fmt, ...) {
     __va_list args;
     u8 line[0x200];

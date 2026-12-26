@@ -275,6 +275,7 @@ s32 coli_sweep_sphere_poly(Vec3 *pos, Vec3 *start, Vec3 *dir, f32 *outT,
     return 1;
 }
 
+/* Tells whether a sphere of `radius` moving from `start` to `pos` touches a polygon of `n` corners. */
 s32 coli_path_touches_poly(Vec3 *pos, Vec3 *start, CoursePoly *poly, s32 n, f32 radius)
 {
     Vec3 local[4];
@@ -520,6 +521,8 @@ static inline void coli_reset_work(void) {
     game_scene_work->coli.num_contacts = 0;
 }
 
+/* Finds the first thing a point moving from `start` to `end` hits: the road, the course's static polygons or
+ * moving objects. Returns 1 with the time and normal on a hit. */
 s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags, s32 *sects, s32 branch_record_count,
     TrackQuery *ctx, CurveCache *curve_cache, CarBody *racer) {
     Vec3 end_local;
@@ -773,6 +776,8 @@ s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags
     return 0;
 }
 
+/* Collects the kinds of surface (of those in `mask`) that a move touches in the static polygons and the moving
+ * objects. */
 s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
     Vec3 end_local;
     Vec3 start_local;
@@ -953,6 +958,8 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
     return result;
 }
 
+/* Walks along the course from `next_sect` until it finds the section `pos` is in, following `branch` where the
+ * road forks. `ratio` receives the place within it. */
 s32 coli_walk_to_sect(Vec3 *pos, f32 *ratio, s32 next_sect, s32 *branch, s32 strict) {
     f32 margin;
     f32 min_dist;
@@ -1220,6 +1227,7 @@ static inline void coli_skip(TrackQuery *ctx) {
     if (ctx->cur->count < 3) ctx->cur->count++;
 }
 
+/* Tests a move against the road sections around `sects`, once for every branch asked for. */
 u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_record_count, TrackQuery *ctx, CurveCache *curve_cache) {
     s32 use_branch_bits;
     s32 i;
@@ -1718,6 +1726,8 @@ static inline void coli_rotate_z_degrees(f32 offset_z) {
     }
 }
 
+/* Applies a track node's scale, rotation and position curves at time `t` to matrix A. Values are kept in
+ * `curve_cache` when there is one. */
 void coli_apply_node_curves(CourseTrackNode *node, f32 *node_scale, CurveCache *curve_cache, f32 t) {
     CourseTrackCurves *curves = node->curves;
     s32 *slot;
@@ -2092,6 +2102,7 @@ static inline void coli_road_wall_axis_x(Vec3 *out, f32 scale)
     out->z = z;
 }
 
+/* Tests a move against the wall on one side of the road (`side` is the sign) and records the hit. */
 int coli_test_road_wall(Vec3 *end, Vec3 *start, Vec3 *end_local, Vec3 *start_local,
     CourseTrackNode *wall, f32 *scale_x, TrackQuery *ctx,
     int sect, u32 *arg9_input, int arg10_input, f32 side) {
@@ -2269,6 +2280,7 @@ static inline void coli_begin_volume(CourseTrackNode *seg, Vec3 *scale) {
     mathutil_mtxA_to_mtx(vol->mtx);
 }
 
+/* Tests a move against a flat road section: the surface, both walls and the slopes beside it. */
 void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx,
     CurveCache *curve_cache, s32 id, f32 time) {
     int has_ctx;
@@ -2739,6 +2751,7 @@ void coli_test_surface_strip(
 
 #define LC ((f32 *)LC_BASE)
 
+/* Tests a move against a road whose surface height follows a curve across its width, and against its walls. */
 void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx,
     CurveCache *curve_cache, s32 id, f32 time) {
     u32 hit;
@@ -3096,6 +3109,7 @@ static inline f32 coli_tilted_walls_last_pos_y(CourseTrackNode *wall)
     return wall->pos.y;
 }
 
+/* coli_test_modulated_road for the courses whose walls lean with the road's surface. */
 void coli_test_modulated_road_tilted_walls(Vec3 *end_pos, Vec3 *start_pos, u32 flags, CourseTrackNode *wall, f32 *scale,
     TrackQuery *ctx, CurveCache *curve_cache, int id, f32 time) {
     int on_this_road;
@@ -3401,6 +3415,7 @@ static inline f32 coli_dot_xy(Vec3 *a, Vec3 *b)
     return (a->x * b->x) + (a->y * b->y);
 }
 
+/* Tests a move against a cylinder or a pipe, circular or elliptic; machines drive on its outside or its inside. */
 void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, TrackQuery *ctx,
     CurveCache *curve_cache, s32 sect, f32 time) {
     Vec3 end_local;
@@ -3608,6 +3623,7 @@ static inline f32 coli_open_cylinder_scale_y(CourseTrackNode *seg, f32 t)
         : src->scale.y;
 }
 
+/* Tests a move against a pipe that is open along its length by an angle taken from the node. */
 void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, TrackQuery *ctx,
     CurveCache *curve_cache, s32 sect, f32 time) {
     Vec3 end_local;
@@ -3890,6 +3906,8 @@ static inline void coli_set_capsule_surface_flags(SceneWork *g)
     }
 }
 
+/* Tests a move against a road with a capsule-shaped cross-section, from the inside or, with ROAD_OUTSIDE, the
+ * outside. */
 void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx,
     CurveCache *curve_cache, int id, f32 time) {
     Vec3 end_local;
@@ -4396,6 +4414,8 @@ int coli_find_sect_near_start(Vec3 *pos, f32 *out) {
     return result;
 }
 
+/* Returns the section nearest to `pos`, searching the grid cell it is in, or -1 without course data. `out_ratio`
+ * receives the place within it. */
 s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio) {
     Vec3 closest;
     Vec3 from_end;

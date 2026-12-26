@@ -1150,6 +1150,8 @@ void emblem_paste_disp(void *context) {
     }
 }
 
+/* Draws the emblem list's page tab, the preview of the selected emblem and the button help in the language of the
+ * game. */
 void emb_paste_draw_help(void) {
     s16 x;
     FontDrawPacket packet;
@@ -1833,6 +1835,7 @@ void emb_paste_update_apply(void) {
     }
 }
 
+/* Handles the "leave" and "save" questions of the paste editor and runs the memory card save that follows. */
 void emb_paste_update_save(void) {
     s32 idx;
     s16 count;
@@ -2125,6 +2128,8 @@ char *emb_paste_get_state_text(s32 language, u32 state) {
     return emb_paste_state_texts[PPC_CNTLZW(state)][language];
 }
 
+/* Enters the paste editor: sets up the view and its events and loads the machine to decorate, from the retail
+ * archives or from its custom parts. */
 void emb_paste_init(void) {
     u8 buffer1[0x2000] __attribute__((aligned(32)));
     u8 buffer2[0x2000] __attribute__((aligned(32)));

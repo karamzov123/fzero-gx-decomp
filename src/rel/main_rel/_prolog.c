@@ -330,6 +330,8 @@ static void prolog_stripped_file_name(void) {
     OSReport("main.c");
 }
 
+/* Module entry point: sets up video, language, memory cards, sound, pads, fonts and sprites, and then runs the
+ * main loop of the game. */
 void _prolog(void) {
     u16 ord_sync_id;
     u16 sync_2d_id;

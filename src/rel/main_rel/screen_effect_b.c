@@ -239,6 +239,7 @@ static inline int stage_is_fog_view(u32 channel, s32 *out_channel) {
     return channel < count;
 }
 
+/* One frame of the course: object animations and the fog of every view. */
 void StageCalc(void *context) {
     FogChannel *cur;
     FogChannel *prev;
@@ -765,6 +766,8 @@ intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarses
     return 0;
 }
 
+/* Chooses the model for the distance or the size on screen, or NULL for none. `outF` receives the opacity while a
+ * level fades. */
 AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_flags, f32 *outF, s32 coarsest, f32 scale) {
     s32 draw_lod_count;
     s32 lod_count;
@@ -901,6 +904,7 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
     return NULL;
 }
 
+/* stage_select_lod_model_with_fade that takes the thresholds from `threshold_table` when there is one. */
 AvModel *stage_select_lod_model_by_table(
     CourseModelSet *lod_table, u32 *out_flags, f32 *outF, CourseModelSet *threshold_table, f32 scale) {
     s32 draw_lod_count;
