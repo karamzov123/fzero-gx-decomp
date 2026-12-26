@@ -144,7 +144,8 @@ Two places have no known natural form. They stay marked and counted as devices a
 `include/must_match.h` confines them to the matching build, so a port never compiles them.
 
 The second row is not new code. It was marked `COMPILER STAND-IN` and counted apart, so "one device" left it out; it only steers the
-compiler and is a device by section 3 (corrected 2026-12-25; the owner has approved the first row and has not yet reviewed this one).
+compiler and is a device by section 3 (corrected 2026-12-25; the owner approved both rows on
+2026-12-25).
 Its search, about 160,000 forms with GC/2.0: a `u32 *` luma pointer with the step in words gives every instruction and leaves the row
 skip, the step and the rewind rotated in r26 to r28 (9 words). Those three are values the compiler moves out of the loops itself. No
 declaration order, statement order, spelling of the skip, loop kind, reassigned local or inlined helper changed their order, and
