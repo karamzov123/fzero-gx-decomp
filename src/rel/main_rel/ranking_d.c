@@ -498,7 +498,7 @@ const u16 ranking_gp_prize_tickets[4][5][6] __attribute__((aligned(4))) = {
 const u16 game_class_machine_stocks[] __attribute__((aligned(4))) = {
     0x0005U, 0x0004U, 0x0003U, 0x0001U,
 #ifndef __MWERKS__
-    0x000AU, 0x000BU /* Story is class 5: retail reads on into the next table */
+    0x000AU, 0x000BU, 0x0010U, 0x0011U /* Story is class 5 to 7: retail reads on into the next table */
 #endif
 };
 const u16 ranking_gp_prize_parts[4][5][2] __attribute__((aligned(4))) = {
