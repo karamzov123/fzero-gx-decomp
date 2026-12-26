@@ -16,7 +16,7 @@
 #include "game/machine_record.h"
 #include "game/replay_state.h"
 #include "ppc_intrinsics.h"
-#include "mathutil_vec_distance_sq.h"
+#include "mathutil.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/replay.h"
 #include "rel/main_rel/screen_effect_api.h"

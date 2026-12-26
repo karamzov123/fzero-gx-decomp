@@ -126,11 +126,23 @@ splitting `.sfd` files, the sound driver, memory card access, pad input.
 These are in the retail code, so the matching source keeps them. The GameCube survives them; another machine may crash or hang.
 The source already handles some for a host build, and they are not in the table: locals that are read before they are set (`HOST_INIT` in
 `must_match.h`), `memcard_draw`'s read of a third card slot (`SLOT_OVERWRITES`), the seventh step of two window loops, and the address of a
-local that `sample_lz_decode_impl` returns.
+local that `sample_lz_decode_impl` returns. Added on 2026-12-25, most of them after comparing the source with the fault classes that the Switch
+port documents: the size of the drawing-node buffer (`_prolog.c`), texels that the CPU writes (`sel_b.c`, `memcard.c`), setup files shorter
+than their copy (`archive_copy_file`), staff times for cup 0 (`ghost.c`), machine number 50 (`car_get_file_name`), 16 vertices copied from shorter
+arrays (`avline.c`), two locals read as one array (`phys.c`), the fixed address of the reset area (`reset.c`), a full accessory pool, a release count of 0 and
+17 sequences at once (`sasnd`).
+
+Not in the table because no single function has the fault:
+
+- **Values kept between loads of a module.** A module's data is fresh each time the console loads it. A port that links the modules
+  in has to restore `.data` and clear `.bss` before each `_prolog`.
+- **Memory budgets.** Heap sizes are those of a 24 MB machine. Structs with pointers are larger on 64 bits, so give the heaps more room.
+- **Fused multiply-add.** PowerPC fuses many products and sums. Replays and ghosts repeat inputs, so a port that wants them to stay in step has
+  to build with `fmaf` where the original fuses.
+- **Address 0.** On the console, reading through NULL gives the first bytes of memory instead of a crash.
 
 | Function | Fault | What a port does |
 |---|---|---|
-| `accessory_create_for_rob` (`accessory.c`) | Uses the accessory after the pool returned NULL | Skip when the pool is full |
 | `car_load_data` (`car.c`) | Uses `texture` when no texture file was found; a host build starts it at NULL | Test it |
 | `av_disp_draw_model_translucent` (`avdisp.c`) | On a skinned model it draws the opaque materials' strips with the translucent materials. No shipped model on the discs looked at has both kinds and is skinned | Step over the opaque materials' strips first |
 | `av_disp_draw_effective_material` (`avdisp.c`) | When the draw callback skips a material, the next one draws the skipped one's strips. No callback the game installs skips a material of a skinned model | Advance `list` on that path too |
@@ -139,8 +151,6 @@ local that `sample_lz_decode_impl` returns.
 | `gxutil_set_fog` (`gxutil.c`) | Set while fog is off, it turns fog on, and `gxutil_set_fog_enable(0)` and `gxutil_set_material_fog_enable(0)` then do nothing | Note the fog kind in `fog_reg` |
 | `gxutil_get_vertex_size` (`gxutil.c`) | Counts 4 bytes for the fourth texture coordinate of vertex format 1, which has 8; the game asks only for format 0 | Correct the size table |
 | `TEXSprPut_Sub` (`font.c`) | Colour plus added colour wraps above 255; `sprite_draw_quad` limits it. The console's picture shows the wrap (a new record name reaches it) | Optional: limit it to 255, which changes that picture |
-| `SndReleaseVoice` (`sasnd_voice.c`) | Divides by a release count that can be 0; PowerPC does not trap | Use 1 for 0, as the PAL build does |
-| `SndExecSeqCommand` (`sasnd_seq.c`) | Writes `seq[127]` when all 16 players are busy | Drop the command |
 | `ghost_store_selected`, `ghost_disp_decode_selected`, `ghost_decode_file`, `ghost_read_selected` (`ghost.c`) | Use `frame_num`, `car` and the part numbers of a ghost file untested, and print `name` as a string | When a ghost is loaded, reject `frame_num` of 0 or above `GHOST_MAX_FRAMES` and unknown cars or parts, and terminate `name` |
 | `ahx_synth.c` | Relies on float to integer conversion saturating | Clamp before converting |
 | `spline_init` (`spline.c`) | Reads past its arrays when it gets two keys | Handle fewer than three keys apart |

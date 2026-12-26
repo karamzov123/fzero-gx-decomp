@@ -123,8 +123,6 @@ extern void start_gate_update(void);
 #include "game/main_rel/bg_common_types.h"
 #include "mathutil.h"
 #include "mathutil_lc.h"
-#include "mathutil_vec_cross_prod.h"
-#include "mathutil_vec_distance_sq.h"
 #include "psvec.h"
 #include "rel/main_rel/bg_lig.h"
 #include "rel/main_rel/camera.h"
@@ -133,7 +131,6 @@ extern void start_gate_update(void);
 #include "dolphin/types.h"
 #include "dolphin/GXVert.h"
 #include "game/game_main.h"
-#include "psvec_madd.h"
 
 extern void start_gate_update_view(void);
 

@@ -836,7 +836,7 @@ Observed across 93 functions in PR #164 (`interview.c`, `cloth.c`, `sel.c`):
 
 - **Section-base addressing in large TUs**: MWCC generates base-relative addressing for `.data` and `.bss` references using a shared TU section base register. In split single-function units, declaring globals as external symbols fails because MWCC cannot resolve base-relative offsets across translation unit boundaries.
 - **Measured gap layout**: Reconstructing the retail TU's preceding objects and gaps (`fzgx_obj_...`, `fzgx_pool_gap_...`) up to the target function's accesses preserves exact member offsets. Nonzero initializers (e.g. `{1}`) keep `.data` objects in `.data` without landing in `.bss`.
-- **`.fzgxpool` primer functions**: Placing primer routines (`fzgx_data_prime`, `fzgx_bss_prime`) inside `#pragma section code_type ".fzgxpool"` that touch each object sequentially via `fzgx_touch(obj)` forces MWCC to emit base-relative offsets matching retail layout. The linker (`tools/fzgx_pool.py`) strips or rebinds `.fzgxpool` at link time.
+- **`.fzgxpool` primer functions**: Placing primer routines (`fzgx_data_prime`, `fzgx_bss_prime`) inside `#pragma section code_type ".fzgxpool"` that touch each object sequentially via `fzgx_touch(obj)` forces MWCC to emit base-relative offsets matching retail layout. The linker (`tools/fzgx/poolfix.py`) strips or rebinds `.fzgxpool` at link time.
 
 ### Anonymous single-member struct wrappers for stack spill and allocator control (`fn_1_10DDE4`, 2026-11-01)
 
@@ -919,7 +919,7 @@ example a sphere centre loaded z, y, x but stored x, y, z), hoisted out of the l
 FPRs. That is an unpropagated variable. `#pragma opt_propagation off` around the function confirms it
 (use it as a probe only). The accessory.c sphere family (fn_1_11A774, fn_1_11F250, fn_1_123050,
 fn_1_124AD4, fn_1_1256EC, fn_1_12744C) is the worked case: no natural C was found, and the functions
-landed with the kernel `vec_set_xyz` (include/psvec_set_xyz.h), whose operands are not propagated. It is
+landed with the kernel `vec_set_xyz` (include/psvec.h), whose operands are not propagated. It is
 accepted as an original helper (2026-12-13): F-Zero AX's debug modules have it as a function of its own.
 Its assembly body is inferred. The whole-TU `-opt nopropagation` and the compilers 1.3, 1.3.2r
 and 1.2.5n were measured and are wrong for this TU (21/99 match, 57, 49 and 101 failures).
@@ -1211,13 +1211,13 @@ the two laws below.
   copy-propagated into the asm operand only if the types are identical. With `const void *` parameters the
   inline-argument copy is a conversion, so it is not propagated, and the walker is an ordinary local that gets
   split. Retail kept the walker in one callee-saved register across two loops. Evidence: coli `fn_1_14F18` and
-  `fn_1_15248` (`opt_lifetimes off` removed) with `include/psvec_sub_vec3.h`, whose parameters are `Vec3 *`.
+  `fn_1_15248` (`opt_lifetimes off` removed) with `include/psvec.h`, whose parameters are `Vec3 *`.
   `const Vec3 *` is still a conversion (68 and 24 rows). **Lever:** any `opt_lifetimes off` where retail holds a
   pointer or walker in one register across loops and passes it to a `psvec_*` or `mathutil_*` kernel: use a
   kernel whose parameter type matches the argument.
 - **A constant base that is an asm operand stays one web.** Propagation forwards the constant into a late
   temp (r5 for `fn_1_18784`, retail's base is the low web in r6). Putting the base in the asm
-  (`include/mathutil_mtxA_get_translate_vec.h`, with the merge in the same asm) keeps it one web, with the ternary
+  (`include/mathutil.h`, with the merge in the same asm) keeps it one web, with the ternary
   `p = cond ? &probes[total] : NULL` (4 rows without).
 
 ### `.rodata` objects and literal pools (w11z, w10c)
@@ -1340,7 +1340,7 @@ if GX's own bytes ask for it.
 - `.bss` order. A definition with a zero initializer takes its place where it stands in the file. One without takes
   it at its first use. A variable out of first-use order needs an initializer, not a stripped function
   (customize.c `lbl_3_bss_20840`).
-- `vec_set_xyz` (`include/psvec_set_xyz.h`) is an original helper: three debug modules have it as a function.
+- `vec_set_xyz` (`include/psvec.h`) is an original helper: three debug modules have it as a function.
 - `FLAG_BIT` (`include/game/flag_bit.h`) is an original macro: the debug modules test single bits with a one-bit
   rlwinm and compare the result as signed. Its name is ours.
 - A section base that needs a carrier can mean a wrong file boundary. face.c fn_1_D19B8 read its strings from a base owned

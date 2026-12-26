@@ -15,7 +15,7 @@
 #include "dol/mem_util.h"
 #include "dolphin/gx.h"
 #include "dolphin/gx/GXPriv.h"
-#include "mathutil_vec_cross_prod.h"
+#include "mathutil.h"
 
 typedef union FloatBits {
     f32 f;

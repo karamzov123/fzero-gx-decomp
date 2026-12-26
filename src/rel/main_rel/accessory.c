@@ -32,13 +32,7 @@
 #include "dolphin/types.h"
 #include "game/vec3.h"
 #include "psvec.h"
-#include "psvec_set_xyz.h"
 #include "mathutil.h"
-#include "mathutil_mtxA_translate_col.h"
-#include "mathutil_vec_cross_prod.h"
-#include "mathutil_vec_distance_sq.h"
-#include "mathutil_vec_dot_prod.h"
-#include "mathutil_vec_sq_distance.h"
 #include "font.h"
 #include "game/rand.h"
 #include "game/accessory.h"
@@ -490,6 +484,11 @@ void accessory_create_for_rob(Rob *rob) {
             acc->normal_model = nrm_model;
             acc->lod = obj->lod;
         }
+#ifndef __MWERKS__
+        if (!acc) {
+            continue; /* the original uses the accessory even when the pool is full */
+        }
+#endif
         accessory_init_funcs[acc->part](acc);
     }
     {

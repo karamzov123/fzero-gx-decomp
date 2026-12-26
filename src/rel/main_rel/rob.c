@@ -148,7 +148,7 @@ s32 rob_free_lip_archive(s16 archive);
 /* sound_streams (sound.c) */
 #include "game/sound_streams.h"
 #include "mathutil_lc.h"
-#include "mathutil_mtxA_get_translate_vec.h"
+#include "mathutil.h"
 #include "dolphin/GXVert.h"
 
 /* TU B .bss 6E960..6EA00 */

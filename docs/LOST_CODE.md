@@ -19,7 +19,7 @@ neither as a device nor as natural C, and it is replaced by a real body when evi
 
 ## Where they are
 
-44 comments cover 46 stand-ins.
+45 stand-ins, counted by `uv run tools/scope_metrics.py` (`lost_code`).
 
 | File | Stand-in | What is left in retail | What we checked |
 |---|---|---|---|

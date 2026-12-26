@@ -5,7 +5,7 @@
 #include "dol/mathutil.h"
 #include "types.h"
 #include "game/vec3.h"
-#include "mathutil_vec_dot_prod.h"
+#include "mathutil.h"
 
 /* Quaternion routines of the engine math library. A separate retail file from mathutil.c: its literal
  * pool (the second of three in .sdata2) repeats mathutil.c's FLT_EPSILON and 1.0f. */

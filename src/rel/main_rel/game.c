@@ -429,7 +429,7 @@ extern u32 rumble_event_id;
 #include "game/pad_state.h"
 #include "rel/main_rel/car_name.h"
 #include "game/rand.h"
-#include "mathutil_mtxA_z_axis_scaled.h"
+#include "mathutil.h"
 
 /* TU A .rodata starts with this constant (BD8). game_update_replay_quit_confirm and game_race_main copy it. */
 static const GXColor game_replay_fade_color = {0xFF, 0xFF, 0xFF, 0x00};

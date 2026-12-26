@@ -30,8 +30,6 @@
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
 #include "mathutil.h"
-#include "mathutil_vec_cross_prod.h"
-#include "mathutil_vec_distance_sq.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
 #include "rel/main_rel/phys_api.h"

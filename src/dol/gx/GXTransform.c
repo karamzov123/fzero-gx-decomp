@@ -5,7 +5,7 @@
 #include "sdk_addresses.h"
 #include "types.h"
 #include "psvec_fifo.h"
-#include "psvec_copy6.h"
+#include "psvec.h"
 #include "dolphin/hw_regs.h"
 
 #if VERSION != VERSION_PAL

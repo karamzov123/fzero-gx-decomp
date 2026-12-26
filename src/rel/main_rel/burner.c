@@ -32,8 +32,6 @@
 #include "dolphin/os/OSFastCast.h"
 #include "lc_mtx.h"
 #include "mathutil.h"
-#include "mathutil_vec_distance_sq.h"
-#include "mathutil_mtxA_set_translate.h"
 #include "game/main_rel/car_types.h"
 #include "rel/main_rel/sprite_api.h"
 extern void av_copy_memcpy_words(void *dst, void *src, s32 size);

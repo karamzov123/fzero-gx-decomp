@@ -689,6 +689,11 @@ void SndReleaseVoice(u32 index) {
     if (sndState->voice[index].type != SND_VOICE_FREE) {
         sndState->voice[index].playState = SND_PLAY_RELEASING;
         if (sndState->voice[index].type == SND_VOICE_TRACK) {
+#ifndef __MWERKS__
+            if (sndState->voice[index].releaseCountOrStage == 0) {
+                sndState->voice[index].releaseCountOrStage = 1; /* PowerPC does not trap on a division by zero */
+            }
+#endif
             sndState->voice[index].step = -960 / sndState->voice[index].releaseCountOrStage;
             if (sndState->voice[index].step == 0) {
                 sndState->voice[index].step = -1;

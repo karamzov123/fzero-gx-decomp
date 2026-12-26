@@ -32,7 +32,6 @@
 #include "game/vec3.h"
 #include "psvec.h"
 #include "mathutil.h"
-#include "mathutil_mtxA_translate_y.h"
 #include "font.h"
 #include "game/language.h"
 

@@ -73,7 +73,7 @@ extern s8 car_get_kind(s8 index);
 extern void *car_get_data(s8 index);
 #include "game/story_progress.h"
 #include "minmax.h"
-#include "mathutil_mtxA_translate_col.h"
+#include "mathutil.h"
 #include "mathutil_data.h"
 #include "game/game_main.h"
 

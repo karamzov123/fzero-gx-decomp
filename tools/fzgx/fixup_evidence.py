@@ -1168,8 +1168,9 @@ def call_result_types(p, symbol, body, check):
         var=assignment[1];a,b,ty=locals_[var]
         if ty not in INT_TYPES or len(re.findall(r'\b'+var+r'\s*=(?!=)',code[span[1]:span[2]]))!=1 or re.search(r'&\s*\b'+var+r'\b',code[span[1]:span[2]]):
             continue
-        declaration=body[a:b];match=re.search(r'\b'+re.escape(ty)+r'\b',declaration)
-        edits.append((a+match.start(),a+match.end(),prototypes[callee]))
+        declaration=body[a:b]
+        found=re.search(r'\b'+re.escape(ty)+r'\b',declaration)
+        edits.append((a+found.start(),a+found.end(),prototypes[callee]))
     out=[]
     for group in ([edits]+[[e] for e in edits] if edits else []):
         text=body

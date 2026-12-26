@@ -15,12 +15,16 @@
 
 [<img src="https://decomp.dev/karamzov123/fzero-gx-decomp.svg?w=1024&h=320" width="1024" height="320" alt="Live progress treemap">][progress]
 
-A **complete, 100% matching, recompilable decompilation** of **F-Zero GX** (2003) for the Nintendo GameCube.
+A complete matching decompilation of **F-Zero GX** (2003) for the Nintendo GameCube.
 
-**Congratulations to everyone who contributed!** All 16 retail executables now rebuild byte for byte at **100.0% code and 100.0% data** across **USA (`GFZE01`), PAL (`GFZP01`), and Japan (`GFZJ01`)**, and the source is ready to recompile ([docs/RECOMPILATION_SCOPE.md](docs/RECOMPILATION_SCOPE.md)); two documented compiler workarounds remain, kept out of other compilers' builds ([docs/ASM_POLICY.md](docs/ASM_POLICY.md) 3b). All **507** C files compile and all **16** modules link on a 64-bit host.
+All 16 executables of the USA (`GFZE01`), European (`GFZP01`) and Japanese (`GFZJ01`) releases rebuild byte for byte from this source: 100% of the code and 100% of the data. Thank you to everyone who contributed.
+
+The source is written to be portable. Every C file compiles and every module links on a 64-bit PC, and large parts of the game (math, collision, courses, models, movies, sound decoders) have run there and been checked. **The whole game has not been run from this source on another platform**: that takes a port, which this project does not include.
+
+New here? Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the game works and [docs/FILE_FORMATS.md](docs/FILE_FORMATS.md) for its files.
 
 > [!IMPORTANT]
-> This repository does **not** contain any copyrighted game assets, binary dumps, or ROM files. A legally obtained copy of the retail game is required to extract the original targets and build the project.
+> You need your own copy of the game to build this. The repository holds no disc image, executable, model, texture, sound or movie. As in every matching decompilation, the reconstructed source includes the text and the number tables that are part of the game's program.
 
 ---
 
@@ -28,10 +32,10 @@ A **complete, 100% matching, recompilable decompilation** of **F-Zero GX** (2003
 
 | Measure | Value |
 |---|---|
-| **Retail parity** | **16 / 16** executables byte-identical (`100.0%` code, `100.0%` data) across `GFZE01` (`7,351` fns), `GFZP01` (`7,421` fns), and `GFZJ01` (`7,376` fns) |
-| **TU & data fidelity (R1–R3)** | `277 / 277` DOL TUs & `212 / 212` REL TU files as single units; `8` hand-owned typed data-only TUs; `0` primers, pool maps, `noprologue` blocks, or layout scaffolding |
-| **64-bit host build (R4–R5)** | **508 / 508** C files compile and **16 / 16** modules link under 64-bit GCC `-std=c11`; `0` hardware literals, intrinsics, `addr_to_int`, `unk_views`, `ptr_to_int`, `decl_census` conflicts, `callargs` losses, or real `views64`/`sizes64` bugs |
-| **Natural C & naming (R6–R7)** | `0 / 7,384` `fn_` functions remaining; `2` documented compiler workarounds (code that only steers the compiler) and `45` marked stand-ins for functions the retail link removed remain ([docs/BACKLOG.md](docs/BACKLOG.md)); the CRI libraries are built with an inferred compiler ([docs/CRI_COMPILER.md](docs/CRI_COMPILER.md)); `0` lint findings |
+| **Match** | **16 / 16** executables byte-identical (`100.0%` code, `100.0%` data) across `GFZE01` (`7,351` fns), `GFZP01` (`7,421` fns), and `GFZJ01` (`7,376` fns) |
+| **Whole files** | `277 / 277` DOL TUs & `212 / 212` REL TU files as single units; `8` hand-owned typed data-only TUs; `0` primers, pool maps, `noprologue` blocks, or layout scaffolding |
+| **64-bit host build** | **508 / 508** C files compile and **16 / 16** modules link under 64-bit GCC `-std=c11`; `0` hardware literals, intrinsics, `addr_to_int`, `unk_views`, `ptr_to_int`, `decl_census` conflicts, `callargs` losses, or real `views64`/`sizes64` bugs |
+| **Natural C and names** | `0 / 7,384` `fn_` functions remaining; `2` documented compiler workarounds (code that only steers the compiler) and `45` marked stand-ins for functions the retail link removed remain ([docs/BACKLOG.md](docs/BACKLOG.md)); the CRI libraries are built with an inferred compiler ([docs/CRI_COMPILER.md](docs/CRI_COMPILER.md)); `0` lint findings |
 
 ### Targets Verified (`16 files OK`)
 
@@ -44,11 +48,11 @@ A **complete, 100% matching, recompilable decompilation** of **F-Zero GX** (2003
 
 ## Downstream Recompilation & Porting
 
-This project does not ship a port; it provides clean, verified source to build one from:
+This project does not ship a port; it provides checked source to build one from. Two projects do so: [Thaolia/fzero-gx-decomp](https://github.com/Thaolia/fzero-gx-decomp/tree/port/portable-types) (Switch) and [wootbot/fzero-gx-psp](https://github.com/wootbot/fzero-gx-psp) (PSP).
 
 1. **Supply the 57-symbol platform layer** documented in [docs/PLATFORM_BOUNDARY.md](docs/PLATFORM_BOUNDARY.md) (GX FIFO command stream, OS/DVD/CARD/PAD/VI/AI/AX SDK replacements, low-memory globals, linker arena, `password_get_console_hash`, and `libm`).
 2. **Byte-swap loaded assets in the asset loader** (models, course collision, motions, archives, bitmaps, sound banks); byte-stream decoders already use `include/byte_order.h`.
-3. **Guard the 8 retail faults** listed in [docs/PLATFORM_BOUNDARY.md](docs/PLATFORM_BOUNDARY.md) (NULL dereferences, uninitialized locals, divide-by-zero that the GameCube survives).
+3. **Read the list of the original's faults** in [docs/PLATFORM_BOUNDARY.md](docs/PLATFORM_BOUNDARY.md). The source guards the ones that crash other machines; the rest change how the game behaves, so the choice is yours.
 
 ---
 
@@ -69,7 +73,7 @@ Every PR must keep the 16-target hash check, `fzgx lint`, and all three region b
 
 ### Prerequisites
 
-Install Python 3.10+, [ninja](https://ninja-build.org/), and [uv](https://docs.astral.sh/uv/) (original CodeWarrior compilers and `dtk`/`wibo` are fetched automatically on configure):
+Install Python 3.12+, [ninja](https://ninja-build.org/), and [uv](https://docs.astral.sh/uv/) (original CodeWarrior compilers and `dtk`/`wibo` are fetched automatically on configure):
 
 - **Linux (Debian/Ubuntu):** `sudo apt install -y build-essential git python3 ninja-build && curl -LsSf https://astral.sh/uv/install.sh | sh`
 - **macOS:** `brew install git ninja python && curl -LsSf https://astral.sh/uv/install.sh | sh`
@@ -102,14 +106,20 @@ python3 tools/consolidate/hostlink.py --types --undefined
 - `config/` — `dtk` configuration, symbols, splits, and TU maps per region (`GFZE01`, `GFZP01`, `GFZJ01`)
 - `src/` — Reconstructed C/assembly source (`dol/`, `rel/<module>/`), one file per translation unit
 - `include/` — Shared headers (Dolphin SDK, middleware, recovered game types)
-- `docs/` — [RECOMPILATION_SCOPE.md](docs/RECOMPILATION_SCOPE.md), [PLATFORM_BOUNDARY.md](docs/PLATFORM_BOUNDARY.md), [BACKLOG.md](docs/BACKLOG.md), [ASM_POLICY.md](docs/ASM_POLICY.md), [MWCC_IDIOMS.md](docs/MWCC_IDIOMS.md)
+- `docs/` — [ARCHITECTURE.md](docs/ARCHITECTURE.md), [FILE_FORMATS.md](docs/FILE_FORMATS.md), [RECOMPILATION_SCOPE.md](docs/RECOMPILATION_SCOPE.md), [PLATFORM_BOUNDARY.md](docs/PLATFORM_BOUNDARY.md), [BACKLOG.md](docs/BACKLOG.md), [ASM_POLICY.md](docs/ASM_POLICY.md), [MWCC_IDIOMS.md](docs/MWCC_IDIOMS.md)
 - `tools/` — Build, lint, and host-portability verification tooling
 - `orig/` — User-supplied retail binaries (gitignored)
 
 ---
 
+## How this was made
+
+Much of the matching, naming and checking was done with AI coding assistants under human direction; the commit history marks those commits. What counts is what can be checked: the compiler's output is compared byte for byte with the retail game in three regions, and the source passes the same rules whoever wrote it. Inferred names, workarounds and gaps are marked as such.
+
+---
+
 ## Credits & License
 
-Built on [decomp-toolkit](https://github.com/encounter/decomp-toolkit), [objdiff](https://github.com/encounter/objdiff), [wibo](https://github.com/decompals/wibo), and [dtk-template](https://github.com/encounter/dtk-template) by **encounter** and **decompals**, **CosmoCortney**'s [Line__Crypt](https://github.com/CosmoCortney/Line__Crypt), **bobjrsenior**'s [SMB_LZ_Tool](https://github.com/bobjrsenior/SMB_LZ_Tool), the F-Zero GX modding community, and all contributors. F-Zero AX (`GFZJ8P`) was used solely as reference evidence for TU boundaries and names; none of its bytes or code are committed.
+Built on [decomp-toolkit](https://github.com/encounter/decomp-toolkit), [objdiff](https://github.com/encounter/objdiff), [wibo](https://github.com/decompals/wibo), and [dtk-template](https://github.com/encounter/dtk-template) by **encounter** and **decompals**, **CosmoCortney**'s [Line__Crypt](https://github.com/CosmoCortney/Line__Crypt), **bobjrsenior**'s [SMB_LZ_Tool](https://github.com/bobjrsenior/SMB_LZ_Tool), the F-Zero GX modding community, and [everyone who contributed](https://github.com/karamzov123/fzero-gx-decomp/graphs/contributors). F-Zero AX (`GFZJ8P`) was used solely as reference evidence for TU boundaries and names; none of its bytes or code are committed.
 
 Dedicated to the public domain under [CC0 1.0 Universal](LICENSE). *F-Zero GX is a trademark of Nintendo. Game content, assets, and original binaries are © 2003 Nintendo / Sega / Amusement Vision.*

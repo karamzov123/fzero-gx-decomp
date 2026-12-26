@@ -20,7 +20,7 @@
 #include "rel/main_rel/part_display.h"
 #include "ppc_intrinsics.h"
 #include "mathutil_lc.h"
-#include "mathutil_mtxA_translate_col.h"
+#include "mathutil.h"
 
 #include "game/emb_projection.h"
 #include "rel/main_rel/objput_api.h"

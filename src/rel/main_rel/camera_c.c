@@ -14,7 +14,6 @@
 #include "dolphin/hw_regs.h"
 #include "game/vec3.h"
 #include "mathutil.h"
-#include "mathutil_vec_distance_sq.h"
 #include "psvec.h"
 #include "dol/av.h"
 #include "dol/render.h"

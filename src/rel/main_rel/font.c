@@ -29,7 +29,7 @@
 #include "runtime/va_list.h"
 #include "font.h"
 #include "game/vec3.h"
-#include "mathutil_mtxA_translate_col.h"
+#include "mathutil.h"
 
 #include "font_color.h"
 #include "version.h"

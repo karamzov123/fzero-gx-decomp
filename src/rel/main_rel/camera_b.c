@@ -80,9 +80,7 @@ extern void car_get_tilt_mtx(int index, void *mtx);
 #include "mathutil_data.h"
 #include "game/scene_work.h"
 #include "mathutil_lc.h"
-#include "mathutil_mtxA_set_translate.h"
-#include "mathutil_mtxA_point_z.h"
-#include "psvec_set_xyz.h"
+#include "mathutil.h"
 #include "game/pad.h"
 extern s8 car_get_camera_slot(s32 index);
 

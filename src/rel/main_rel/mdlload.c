@@ -31,8 +31,6 @@
 #include "rel/main_rel/globals.h"
 #include "game/vec3.h"
 #include "mathutil.h"
-#include "mathutil_vec_cross_prod.h"
-#include "mathutil_vec_distance_sq.h"
 #include "game/rand.h"
 
 #include "game/game_main.h"

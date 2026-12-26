@@ -27,7 +27,7 @@
 #include "game/vec3.h"
 #include "dolphin/GXVert.h"
 #include "rel/main_rel/bitmap_resource.h"
-#include "psvec_fill.h"
+#include "psvec.h"
 #include "rel/main_rel/game_api.h"
 #include "game/language.h"
 

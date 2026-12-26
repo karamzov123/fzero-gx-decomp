@@ -66,7 +66,7 @@
 #include "game/main_rel/course_work.h"
 #include "types.h"
 #include "game/vec3.h"
-#include "psvec_set_xyz.h"
+#include "psvec.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
 #include "game/pad.h"

@@ -7,9 +7,15 @@
 #include "version.h"
 #include "game/system_cursor.h"
 #include "game/mode.h"
-typedef void (*ModeCallback)(void);
-typedef struct { char name[32]; ModeCallback init; ModeCallback main; ModeCallback exit; } SubmodeTableEntry;
-typedef struct { char name[32]; ModeCallback init; ModeCallback update; ModeCallback draw; ModeCallback exit; } ModeTableEntry;
+
+/* One game mode: its retail name for error messages, and what runs while it is current. */
+typedef struct ModeTableEntry {
+    char name[0x20];
+    void (*init)(void);
+    void (*main)(void);
+    void (*draw)(void);
+    void (*exit)(void);
+} ModeTableEntry;
 
 #include "game/game_main.h"
 #include "rel/main_rel/sel_static_api.h"
@@ -52,7 +58,7 @@ ModeTableEntry mode_table[18] = {
     {"MD_ERRORDISP", error_disp_init, error_disp_main, error_disp_draw, error_disp_exit},
 };
 
-SubmodeTableEntry submode_table[VERSION_SELECT(200, 201, 200)] = {
+NamedSubmodeEntry submode_table[VERSION_SELECT(200, 201, 200)] = {
     {"SMD_ADV_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
     {"SMD_ADV_PROG", rel_loader_call_submode_init, rel_loader_call_submode_main, rel_loader_call_submode_exit},
     {"SMD_ADV_LOGO", rel_loader_call_submode_init, rel_loader_call_submode_main, rel_loader_call_submode_exit},
@@ -319,7 +325,7 @@ void mode_update(void) {
     }
 
     if (mode_current != -1) {
-        mode_table[mode_current].update();
+        mode_table[mode_current].main();
     }
 
     if (mode_next != -1) {

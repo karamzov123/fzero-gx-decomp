@@ -8,7 +8,7 @@
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_lig.h"
-#include "mathutil_vec_distance_sq.h"
+#include "mathutil.h"
 #include "game/rand.h"
 
 /* bg_lig_b.c: stage particle spawners (main.rel, one translation unit) */

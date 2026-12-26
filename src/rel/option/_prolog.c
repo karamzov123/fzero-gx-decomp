@@ -47,7 +47,7 @@
 #include "font.h"
 #include "game/pad.h"
 #include "dolphin/GXVert.h"
-#include "mathutil_sum_of_sq_2.h"
+#include "mathutil.h"
 #include "dol/gx_state_cache.h"
 #include "font_color.h"
 #include "rel/main_rel/screen.h"

@@ -8,11 +8,6 @@ Run from the repository root; dry-run first.
 
 | script | what it does |
 |---|---|
-| `consolidate_all.sh` | runs every merger below with `--apply` until the unit count stops falling |
-| `apply_unpooled_all_v3.py [--dry-run]` | merges adjacent unpooled `.text`-only runs (REL, dol/, movie_module/) |
-| `apply_reloc_derived_multi_primer.py [--dry-run]` | pooled REL merges; pool maps re-derived from relocations |
-| `apply_reloc_derived_dol_mm.py [--dry-run]` | the same for dol/ and movie_module/ |
-| `apply_multisection_rels.py`, `apply_multisection_dol_mm.py` | merges whose `.data/.rodata/.bss` must also be contiguous |
 | `extern_prune.py [--apply] [FILE...]` | remove file-scope `extern` lines that repeat an earlier line or an included header, or stand above a definition that precedes the first use; objects must stay the same in all three regions |
 | `decl_prune.py --blocks [--apply] TU...` | After configuring GFZE01 and running `ninja build.ninja`, drop unused declarations inside blocks. Keep functions and references from other blocks in the same unit. Check each affected object's sections, relocations, definitions and pool bindings across matching regions before writing the file. |
 | `nopro_retire.py [--fix] [--prune] [--apply] [TU...]` | drops `noprologue` when the prologue-deduped block leaves the unit's object identical; `--fix` reconciles duplicate/retyped declarations (`declfix.py`, cast views disabled). With `--prune`, discard shared declarations unused by blocks that include the prologue. Apply checks every affected object in its matching regions and updates literal names by section and offset. |
@@ -34,7 +29,6 @@ Run from the repository root; dry-run first.
 | `shiftable.py [--list] [--self-test]` | after a build: links the DOL and all RELs again with padding in front of every object, into `build/<VERSION>/shift/`, and lists words, register offsets, buffer alignments and REL table entries that depend on the old layout (about 5 s; `--self-test` hides addresses in copies of objects and must find them). Growing a struct needs a compile and is not covered |
 | `host64.py [--census] [--list] [--why] [--apply]` | finds 32-bit integers that hold addresses, over the whole program, and widens every declaration of each to `uintptr_t` (the same type as `u32` under CodeWarrior); `--census` counts what a 64-bit host still truncates |
 | `devprobe.py` | removes each pragma device's pragma and reports whether the unit's object is unchanged |
-| `devprobe_tokens.py` | the same for `volatile` and one-member-carrier devices |
 | `unitcmp.py [--version V] FILE...` | every unit of FILE, git HEAD vs working tree, in all regions of its `matching_for` |
 | `pragma_prune.py [--apply] FILE...` | removes optimizer pragmas that leave every unit (all regions) unchanged |
 | `tuflag.py [--all]`, `apply_tuflag.py` | is a pragma kind really a TU-wide build flag? (all units of the TU, all regions) |
@@ -48,22 +42,16 @@ Run from the repository root; dry-run first.
 | `adopt_pool.py [--apply]` | one-unit TUs keep the private pool/strings/.bss that equal retail; import units and bindings go |
 | `rel_define.py MODULE TU SECTION LO HI [--apply \| --apply-only]` | define a one-unit REL TU's extern data in the TU (tries `= 0` scalars, definitions after the code and before each existing definition for `.bss` order); refuses a run whose JP/PAL shift differs from the TU's neighbouring object (a hidden TU boundary); applying moves `split_next_for` hints and configures all three regions; `--apply-only` retires the import units into hand-written definitions after checking their offsets |
 | `sync_symbols.py [--apply] [--rename-map OUT.json] UNIT:SECTION...` | symbol table extents and names follow the objects a TU defines; `--rename-map` collects dtk names the TU's objects replace, for `fzgx rename --map` + `rename_regions.py` |
-| `data_split.py dol/data/U.c SYM... [--apply]` | splits a data-import unit at object boundaries (a unit is aligned to its most aligned object, so a trimmed unit can need splitting first) |
 | `rename_regions.py MAP.json` | after `fzgx rename --map`: restores units.json order and versions and renames in the region symbol files and TU maps |
 | `tu_cut.py SRC OUT FN...` | cuts a source down to some function definitions (declarations and static inlines kept), to split a unit that crosses TUs |
-| `tu_reverse.py SRC OUT` | writes a file's definitions in reverse order (MSL's source order under `-inline deferred`), hoisting declarations and keeping each function's pragmas |
 | `tu_order.py CAND UNIT` | the function order a candidate emits, against retail's (tu_regions.py compares by name only) |
 | `s2cw.py dol/NAME.s ...` | drafts CodeWarrior `asm` functions (`nofralloc`, real names and scope from symbols.txt, in-function `.sym` labels as `entry`, mfspr/mtspr numbers decoded from the instruction word, small-data operands as `la rD, sym(r13)` / `sym`) from standalone `.s` units, for mixed C/asm TUs; give real prototypes, declare small-data objects with their size (an unsized extern gets an ADDR16 relocation, not SDA21), compare with `tu_regions.py`, register the spans in `config/original_assembly.json` |
-| `pool_merge.py CAND UNIT --from A,B` | the `pool` map for a candidate that merges pool-mapped units: literals matched by section and bytes; a value two old units map to different retail symbols means two TUs |
 | `pragma_reset.py [--apply] [FILE...]` | every block resets the optimizer pragmas it sets; a later block of the same unit that inherited a leaked setting states it; orphan resets go (unitcmp checks every changed unit); lint rule P1 keeps it so |
 | `pool_literals.py FILE [--tu TU] [--range LO-HI] [--apply]` | before a collapse: reads of the TU's own `.rodata` floats (`lbl_N_rodata_X`, `X[k]`) become their retail literals; prints what it left (address-of, stores, pointer views). Literal vs named `const` object is decided only by the whole-TU compile (`tu_fndiff.py`, `rodata_cmp.py`) |
-| `tu_draft.py TU OUT.c` | reconciles every block against everything before it (`declfix`, no cast views): a whole-TU draft |
-| `tu_dedup.py FILE` | drops top-level declarations repeated from the prologue, its headers or earlier blocks (`HOIST=a.h,b.h` adds includes first) |
 | `tu_compile.py TU OUTDIR` | compiles the TU's blocks as one file (`SRC=DRAFT.c` for a draft); lists the distinct errors |
 | `tu_where.py DRAFT.c TU LINE...` | maps `OUTDIR/m.c` line numbers back to blocks |
 | `tu_fndiff.py TU DRAFT OUTDIR [FN...] [--relocs]` | compiles a draft whole and diffs each function against the current unit objects (relocation names ignored); rebuild first so the objects are current |
 | `rodata_cmp.py OBJ RETAIL_OBJ` | word diff of `.rodata` (pool layout) against the retail split object |
-| `pool_use.py BASE_HEX OBJ...` | which functions read each pool offset; an offset nobody reads is a literal of code the retail link stripped (place it with a `strip_allow.txt` stub) |
 | `gate.sh` | GFZP01/GFZJ01/GFZE01 builds + lint |
 
 Helpers: `apply_pooled_all.py` (ELF/relocation parsing), `apply_smart_dol_mm.py` (C file merge

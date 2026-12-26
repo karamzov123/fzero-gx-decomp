@@ -24,9 +24,7 @@
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
 #include "game/vec3.h"
-#include "mathutil_mtxA_set_translate.h"
-#include "mathutil_vec_cross_prod.h"
-#include "mathutil_mtxA_get_translate_vec.h"
+#include "mathutil.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/camera_api.h"
 

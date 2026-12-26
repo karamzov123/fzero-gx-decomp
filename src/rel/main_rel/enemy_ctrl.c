@@ -30,7 +30,7 @@
 #include "game/pad.h"
 #include "ppc_intrinsics.h"
 #include "lc_mtx.h"
-#include "mathutil_distance_2d.h"
+#include "mathutil.h"
 #include "rel/main_rel/globals.h"
 #include "dol/avfile.h"
 #include "rel/main_rel/game_api.h"

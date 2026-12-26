@@ -42,7 +42,6 @@
 #include "ppc_intrinsics.h"
 #include "font.h"
 #include "psvec.h"
-#include "psvec_set_xyz.h"
 #include "game/pad.h"
 #include "game/vec3.h"
 #include "rel/customize/globals.h"

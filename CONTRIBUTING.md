@@ -1,63 +1,73 @@
 # Contributing
 
-Everything in this repository goes through the same oracle: a unit is accepted when
-every function in it assembles to the retail bytes, the data sections are equal, lint
-passes, and the full link of all sixteen targets still hashes identical. That is true
-for people and for agents alike, and the tooling is the same for both.
+Every function of the game matches, so there is nothing left to claim. What helps now is making the source easier to read, easier to
+port and better explained, while all three regions keep rebuilding byte for byte.
 
-## The loop
+## What helps
+
+| Kind of change | Where to start |
+|---|---|
+| Names and types: a clearer name, a constant instead of a number, a struct instead of a cast | any file you know something about; say what the name is based on |
+| Comments that say what a function is for | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) lists what each file does |
+| Faults found while porting: 64 bits, byte order, undefined behaviour | [docs/PLATFORM_BOUNDARY.md](docs/PLATFORM_BOUNDARY.md) |
+| Evidence for lost code and for the last two compiler workarounds | [docs/LOST_CODE.md](docs/LOST_CODE.md), [docs/ASM_POLICY.md](docs/ASM_POLICY.md) 3b |
+| Open work with its known obstacles | [docs/BACKLOG.md](docs/BACKLOG.md) |
+
+A one-line fix is welcome. For a change that touches many files, open a discussion first, so that two people do not do the same work.
+
+## Check a change
+
+You need your own copy of the game; see the README for the setup.
 
 ```sh
-uv run tools/fzgx.py sync                              # once: load the function inventory
-uv run tools/fzgx.py inventory --module main_rel --status unmatched --max-size 128
-uv run tools/fzgx.py claim fn_1_XXXX --agent <you>     # carves src/rel/main_rel/<tu>/fn_1_XXXX.c, prints the context bundle
-# edit the unit (or: uv run tools/fzgx.py write-unit fn_1_XXXX --agent <you> --file body.c, which also checks)
-uv run tools/fzgx.py check fn_1_XXXX                   # compiles the unit, diffs it against retail
-uv run tools/fzgx.py submit fn_1_XXXX --agent <you> --message "what it does"
-uv run tools/fzgx.py verify                            # relinks once, verifies every hash, commits pending units
+python3 configure.py --version GFZE01 && ninja   # must end with "16 files OK"
+python3 configure.py --version GFZP01 && ninja   # Europe, if you have the disc
+python3 configure.py --version GFZJ01 && ninja   # Japan, if you have the disc
+uv run tools/fzgx.py lint                        # must report 0 findings
 ```
 
-`check` shows a `target | ours` instruction diff. `check --versions all` compiles under
-every CodeWarrior version we ship, which is how per-unit compiler versions are recorded
-(`--mw-version` on submit). If you give up, `release --reason "..."` keeps your best body
-for the next attempt.
+If you have only one region, say so in the pull request. A maintainer builds the others.
 
-## Rules (enforced by `fzgx lint` and `submit`)
+When a change breaks the match, find the function first:
 
-- No integer literal in `0x80000000..0x817FFFFF`, `0xC0000000..0xC17FFFFF` or
-  `0xCC000000..0xCC00FFFF` outside `include/dolphin/hw_regs.h`. Every cross-reference is
-  a symbol; the tree must stay shiftable.
-- Reconstruct natural C/C++ where the original used it, and evidenced original assembly
-  in its appropriate form. Preserve mixed CodeWarrior C/assembly translation units
-  where supported; standalone original assembly may use `.s`. Do not introduce assembly
-  merely to force a C match. C-source assembly bodies need scoped reviewed evidence in
-  `config/original_assembly.json`, not a file-wide exemption. Unmatched code stays in
-  decomp-toolkit's split objects. See `docs/ASM_POLICY.md` and the pinned convention
-  survey in `docs/RECONSTRUCTION_STANDARDS.md`.
-- `goto`, `volatile` and codegen-only `union` need a one-line justification comment.
-- Use the shared types: `#include "rel/<module>/globals.h"` and its recovered struct
-  fields (`unk_XX` names are offsets, and the offsets are verified) instead of casts and
-  pointer arithmetic on globals.
-- Keep names as they are in a matching change. Renames go through `fzgx rename` or a
-  naming proposal, which apply everywhere and relink-verify.
-- Reference code adapted from Dolphin SDK decompilations is welcome; credit the source
-  in `docs/RESOURCES.md`. Do not copy from projects without a licence.
+```sh
+python3 tools/consolidate/diff_fn.py             # lists the functions that differ
+```
 
-Full rules: `docs/CODING_RULES.md`. Compiler idioms that unblocked functions before:
-`docs/MWCC_IDIOMS.md`.
+[objdiff](https://github.com/encounter/objdiff) shows the instructions side by side; `configure.py` writes its project file.
+The compiler is sensitive to things that do not change the meaning: the order of declarations, a cast, a temporary, and in six files
+even the line number. [docs/MWCC_IDIOMS.md](docs/MWCC_IDIOMS.md) explains the common cases.
 
-## Structure
+These checks need no game files and run for every pull request, forks included:
 
-- `src/dol/` — main.dol units; `src/rel/<module>/<tu>/` — REL units grouped by recovered
-  translation unit (`config/GFZE01/main_rel/tus.json`).
-- `include/rel/<module>/globals.h` — generated (`fzgx headers`), never hand-edited: regenerate.
-- `config/GFZE01/` — decomp-toolkit configuration; `units.json` lists every C unit and is
-  maintained by the tools.
+```sh
+python3 tools/consolidate/callargs.py            # arguments that a call drops
+python3 tools/consolidate/byteoffs.py            # byte offsets that are wrong with 64-bit pointers
+python3 tools/consolidate/bounds.py              # accesses out of bounds (configure all three versions first)
+python3 tools/consolidate/hostlink.py --types --undefined
+python3 tools/consolidate/hostgx.py
+```
 
-## Agents
+With a disc image in `orig/`, `hostrun.py` and `hostmodel.py` in the same folder run parts of the game on your machine.
 
-Agent runs are driven by `tools/orchestrate.py`, which spawns one headless harness
-process per function with only the `fzgx` MCP server available (no shell, no other
-tools), records real token cost in the ledger, and relinks once per batch. See
-`AGENTS.md` and `.claude/agents/`. A pull request produced with agents is judged exactly
-like any other: it matches, it passes lint, and it reads like code a person would write.
+## Rules
+
+- **The bytes stay the same** in all three regions. A correction of the original's behaviour goes under `#ifndef __MWERKS__`, so
+  only other compilers see it, with a comment that says what the original does.
+- **Write what the original programmers could have written.** Code whose only purpose is to steer the compiler needs a
+  marker and a maintainer's approval ([docs/ASM_POLICY.md](docs/ASM_POLICY.md)). `goto` and `volatile` need a reason in a comment.
+- **Do not guess silently.** If a name or type is inferred, write in the pull request what it rests on: a string, an access, a caller,
+  another region, another game.
+- **No game data.** Never commit disc files, extracted assets, compilers or memory dumps.
+- **Other projects' code** needs a compatible licence and a line in [docs/RESOURCES.md](docs/RESOURCES.md). Leaked source is never accepted.
+- Do not edit generated headers (`include/rel/<module>/globals.h` and its neighbours that say so at the top) by hand.
+
+The full list is in [docs/CODING_RULES.md](docs/CODING_RULES.md).
+
+## Review
+
+- A pull request needs green checks and one approval from someone other than its author.
+- A maintainer builds pull requests from forks in all three regions before merging, because the build container holds game files and
+  never runs for them.
+- Merges are merge commits, so your commits keep your name.
+- Tools that write code, AI included, are allowed. You answer for the result: read it, understand it, and check it as above.

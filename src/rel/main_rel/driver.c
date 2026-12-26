@@ -31,7 +31,6 @@
 #include "rel/main_rel/prog.h"
 #include "mathutil.h"
 #include "psvec.h"
-#include "psvec_set_xyz.h"
 #include "rel/main_rel/car.h"
 #include "game/chara_id.h"
 
@@ -51,8 +50,6 @@ extern void driver_update(Driver *driver, CarBody *car);
 extern void driver_calc_mtxA_from_pose(DriverPose *pose, u32 joint);
 #include "mathutil_data.h"
 #include "mathutil_lc.h"
-#include "mathutil_mtxA_set_translate.h"
-#include "mathutil_mtxA_translate_col.h"
 extern void driver_update_torso(Driver *driver, CarBody *veh);
 extern void driver_update_head(Driver *driver, CarBody *veh);
 extern void mathutil_mtxA_to_euler_zyx(void *self);

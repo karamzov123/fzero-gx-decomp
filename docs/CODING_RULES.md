@@ -28,10 +28,9 @@ forms in [ASM_POLICY.md](ASM_POLICY.md) and [RECONSTRUCTION_STANDARDS.md](RECONS
 - **S2** `volatile` and codegen-only `union` need a one-line justification
   comment on the same or previous line. Hardware registers are the normal
   reason.
-- **S3** Names: use the community vocabulary in `docs/VOCABULARY.md` first,
-  then descriptive `snake_case` for game code; SDK names verbatim. Generated
-  names (`fn_...`, `lbl_...`) may remain only while a function is unmatched.
-  Propose names through the submit sidecar; do not rename other units' symbols.
+- **S3** Names: use the words of the game and its community first (Boost, not "accelerator"),
+  then descriptive `snake_case` for game code; SDK names verbatim. Rename with `fzgx rename`,
+  which changes every region and reference at once. A name that is a guess says so in the pull request.
 - **S4** 4-space indent, K&R braces, comments say why. No dead code, no commented-out asm. `.clang-format` holds the style;
   `tools/consolidate/format_functions.py --write` applies it to the functions that need it.
 - **P1** A TU block (`/* fzgx:begin NAME */` .. `/* fzgx:end NAME */`) resets every optimizer

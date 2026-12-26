@@ -6,7 +6,6 @@
 #include "types.h"
 #include "rel/main_rel/camera_view.h"
 #include "mathutil.h"
-#include "mathutil_vec_distance_sq.h"
 #include "psvec.h"
 #include "rel/main_rel/globals.h"
 #include "game/main_rel/course_work.h"

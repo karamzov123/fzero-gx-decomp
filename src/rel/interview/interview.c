@@ -81,7 +81,7 @@
 #include "sofdec/sj.h"
 #include "rel/interview/globals.h"
 #include "rel/interview/camera_track.h"
-#include "psvec_set_xyz.h"
+#include "psvec.h"
 #include "game/rand.h"
 #include "dol/avfile.h"
 #include "font_color.h"

@@ -6,9 +6,7 @@
 #include "ppc_intrinsics.h"
 #include "mathutil_lc.h"
 #include "game/vec3.h"
-#include "mathutil_mtxA_z_axis_scaled.h"
-#include "mathutil_vec_cross_prod.h"
-#include "mathutil_sum_of_sq_2.h"
+#include "mathutil.h"
 
 /* Direction/angle, look-at and projection helpers of the engine math library. A separate retail file
  * from mathutil.c and the quaternion routines: its literal pool (the third of three in .sdata2)

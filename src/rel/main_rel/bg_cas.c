@@ -64,7 +64,7 @@ Vec3 bg_cas_dice_corners[8] = {
 #include "dol/boot_picture.h"
 #include "game/vec3.h"
 #include "mathutil_data.h"
-#include "mathutil_vec_distance_sq.h"
+#include "mathutil.h"
 #include "dolphin/GXVert.h"
 #include "game/rand.h"
 extern u8 ScrefcSetMode(s32 mode, const ScreenCaptureRect *rect, s32 alloc_images);

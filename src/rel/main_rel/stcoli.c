@@ -20,7 +20,7 @@
 #include "game/course_data.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
-#include "psvec_set_xyz.h"
+#include "psvec.h"
 #include "rel/main_rel/enemy_ctrl_api.h"
 #include "game/main_rel/stcoli_types.h"
 

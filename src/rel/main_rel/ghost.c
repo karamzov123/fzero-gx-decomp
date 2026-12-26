@@ -51,7 +51,6 @@
 #include "game/main_rel/parts.h"
 #include "game/vec3.h"
 #include "mathutil.h"
-#include "mathutil_vec_distance_sq.h"
 #include "version.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"

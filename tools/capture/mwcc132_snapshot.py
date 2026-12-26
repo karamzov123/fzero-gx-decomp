@@ -3,11 +3,7 @@ allocator_snapshot reader. Layouts and addresses were derived from the 1.3.2 bin
 and from live memory in the fzgx-capture VM (CLAUDE.md, 2026-09-13). Writes the same file
 names/schemas as the 1.2.5 capture so simplify_replay.py, autotarget.py and the solver work.
 
-Usage (inside gdb-multiarch attached to the qemu-i386 stub):
-  python import sys; sys.path.append('/Users/rayan/mwcc/tools'); sys.path.append('/Users/rayan/fzgx/tools/capture')
-  source /Users/rayan/fzgx/tools/capture/mwcc132_snapshot.py
-  mwcc132-capture OUTPUT_DIR
-  continue
+capture_native.py runs it inside the host's GDB.
 """
 import json, struct, sys
 from pathlib import Path

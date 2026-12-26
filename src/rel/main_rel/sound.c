@@ -51,7 +51,7 @@
 #include "sofdec/sj.h"
 #include "dolphin/os/OSFastCast.h"
 #include "game/vec3.h"
-#include "mathutil_vec_distance_sq.h"
+#include "mathutil.h"
 #include "rel/main_rel/car_test.h"
 #include "version.h"
 

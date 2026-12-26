@@ -5,7 +5,6 @@
 #include "game/rand.h"
 #include "game/vec3.h"
 #include "mathutil.h"
-#include "mathutil_vec_distance_sq.h"
 
 /* Small helpers that retail repeats, inlined, in many files.
  * REVIEW NOTE: inferred helpers; the names and the header are ours. */

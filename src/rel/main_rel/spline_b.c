@@ -18,7 +18,6 @@
 #include "rel/main_rel/camera.h"
 #include "game/vec3.h"
 #include "mathutil.h"
-#include "mathutil_vec_distance_sq.h"
 #include "rel/main_rel/car_test.h"
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"

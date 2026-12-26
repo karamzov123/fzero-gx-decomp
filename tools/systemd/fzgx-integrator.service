@@ -9,6 +9,6 @@ WorkingDirectory=%h/projects/fzgx
 ExecStart=%h/projects/fzgx/.venv/bin/python %h/projects/fzgx/tools/fleet_integrator.py once
 Environment=PYTHONUNBUFFERED=1
 Environment=GIT_TERMINAL_PROMPT=0
-Environment=PATH=/home/armandofm/.local/bin:/home/armandofm/.npm-global/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PATH=%h/.local/bin:%h/.npm-global/bin:/usr/local/bin:/usr/bin:/bin
 TimeoutStartSec=35min
 UMask=0077

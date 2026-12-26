@@ -1,7 +1,7 @@
 """asmcmp.py TARGET DONOR: opcode-level diff of two retail functions (differing regions + symbol renames). Use it to port a matched near-clone."""
-import json,re,difflib,sys,glob
+import os, json,re,difflib,sys,glob
 idx={}
-for f in glob.glob('/home/armandofm/projects/fzgx/.fzgx/asm_index_GFZE01_*.json'):
+for f in glob.glob(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'.fzgx/asm_index_GFZE01_*.json')):
     for k,v in json.load(open(f))['functions'].items(): idx[k]=[re.sub(r'^[0-9A-F]+: ','',l) for l in v['asm'] if re.match(r'[0-9A-F]+: ',l)]
 a=idx[sys.argv[1]]; b=idx[sys.argv[2]]
 sm=difflib.SequenceMatcher(None,[x.split()[0] for x in a],[x.split()[0] for x in b],autojunk=False)

@@ -22,7 +22,6 @@
 #include "msl/string.h"
 #include "version.h"
 #include "mathutil.h"
-#include "mathutil_vec_distance_sq.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
 #include "dolphin/hw_regs.h"

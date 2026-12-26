@@ -1,4 +1,4 @@
-"""Helpers for parallel manual matching sessions (see docs/MANUAL.md).
+"""Helpers for parallel manual matching sessions (see docs/history/MANUAL.md).
 
   uv run tools/manual.py queue --shard K/N [--by closeness|bytes] [--top 30]
       This session's slice of the unmatched frontier, best candidates first. Slices are

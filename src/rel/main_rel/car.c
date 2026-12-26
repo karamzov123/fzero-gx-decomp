@@ -78,9 +78,7 @@
 #include "rel/main_rel/pad_analog.h"
 #include "psvec.h"
 #include "lc_mtx.h"
-#include "mathutil_vec_distance_sq.h"
-#include "mathutil_mtxA_set_translate.h"
-#include "mathutil_vec_cross_prod.h"
+#include "mathutil.h"
 #include "fpscr_floorf.h"
 #include "sofdec/sj.h"
 #include "rel/main_rel/task_manager.h"
@@ -685,10 +683,6 @@ static char car_str_fmt_pxl_percent[16] = "pxl (%2.2f)\n";
 #include "game/pad.h"
 #include "mathutil_lc.h"
 #include "rel/main_rel/car_name.h"
-#include "mathutil_dot_3.h"
-#include "mathutil_mtxA_get_translate_vec.h"
-#include "mathutil_mtxA_set_translate_at.h"
-#include "mathutil_vec_dot_prod.h"
 /* Plain static helper that the retail link removed (strip.txt). Its literals are the only trace: .rodata 3528 f64 0.1,
    created after 7EB8C's 0.0f / 1.19e-7 and before 1.0f. Body inferred from the car_calc_emblem_depth_scale family below (no retail copy). */
 static f32 depth_fade_far(f32 z, f64 absZ) {

@@ -12,7 +12,7 @@
  * - With these helpers the whole of gxutil.c matches in the three regions with the library's normal flags, the two other
  *   functions that write a register this way included.
  * - The same library has the same two stores as an assembly function, av_disp_write_bp_reg in avdisp.c, and Super
- *   Monkey Ball, from the same studio, has that function too. vec_set_xyz (psvec_set_xyz.h) is another such store helper.
+ *   Monkey Ball, from the same studio, has that function too. vec_set_xyz (psvec.h) is another such store helper.
  * - F-Zero AX has the function with the same two copies in a build with another schedule, and C stores miss them there too.
  * The names are ours. */
 #ifdef __MWERKS__

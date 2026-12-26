@@ -11,12 +11,7 @@
 #include "dolphin/hw_regs.h"
 #include "mathutil.h"
 #include "mathutil_lc.h"
-#include "mathutil_mtxA_set_translate.h"
-#include "mathutil_mtxA_set_translate_at.h"
-#include "mathutil_mtxA_translate_col.h"
-#include "mathutil_vec_cross_prod.h"
 #include "psvec.h"
-#include "psvec_set_xyz.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/motasglist.h"
 

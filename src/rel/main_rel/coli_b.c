@@ -33,14 +33,7 @@
 #include "game/vec3.h"
 #include "psvec.h"
 #include "mathutil.h"
-#include "mathutil_vec_distance_sq.h"
-#include "mathutil_vec_dot_prod.h"
-#include "mathutil_mtxA_set_translate.h"
-#include "mathutil_mtxA_set_translate_at.h"
-#include "mathutil_mtxA_translate_y.h"
-#include "mathutil_vec_cross_prod.h"
 #include "fpscr_floorf.h"
-#include "psvec_set_xyz.h"
 #include "rel/main_rel/camera.h"
 #include "rel/main_rel/car_test.h"
 #include "game/main_rel/car_types.h"
@@ -81,7 +74,6 @@ extern CarProgress *car_get_progress(s32 index);
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 #include "mathutil_lc.h"
-#include "mathutil_mtxA_get_translate_vec.h"
 void car_phys_init(CarBody *obj, MachineParameterRecord *desc);
 void car_phys_sim_accel(MachineParameterRecord *ctrl, f32 *engine_speed, f32 *speed);
 void car_phys_apply_balance(MachineParameterRecord *params, f32 balance);

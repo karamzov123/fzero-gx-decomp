@@ -174,6 +174,11 @@ void SndExecSeqCommand(u32 cmd) {
             }
         }
 
+#ifndef __MWERKS__
+        if (idx == 0x7F) {
+            return; /* all 16 players are busy: the original writes far behind the array */
+        }
+#endif
         sndState->seq[idx].bank = found;
         sndState->seq[idx].tempo = 0x10000;
         sndState->seq[idx].cmd = cmd;
