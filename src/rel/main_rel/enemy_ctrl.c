@@ -1115,7 +1115,12 @@ void EnemyControlMain(CarBody *car) {
                 if (zone->type != CPU_ZONE_RECHARGE || zone->end < prog->lap_distance) {
                     continue;
                 }
+#ifdef __MWERKS__
                 if (zone->group == ai->lane % (prog->branch_record_count - 1) + 1) {
+#else
+                /* A course without branches divides by zero here. The console computes a - a / 0 * 0, so the rest is a. */
+                if (zone->group == (prog->branch_record_count == 1 ? ai->lane : ai->lane % (prog->branch_record_count - 1)) + 1) {
+#endif
                     ai->flags |= CPU_TO_RECHARGE;
                 } else if (prog->branch_record_count <= 1) {
                     ai->next_lane = zone->group - 1;
