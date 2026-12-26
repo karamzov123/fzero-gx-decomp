@@ -657,7 +657,7 @@ void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_he
     }
     if ((sprite_packet->flags & SPRITE_WIDE_ANCHOR) && (screen_get_mode() == SCREEN_WIDE || screen_get_mode() == SCREEN_LETTERBOX)) {
         mathutil_mtxA_from_translate_xyz(packet->wide_anchor_x, 0.0f, 0.0f);
-        mathutil_mtxA_scale_xyz(0.75f, 1.0f, 1.0f);
+        mathutil_mtxA_scale_xyz(SPRITE_WIDE_SCALE, 1.0f, 1.0f);
         mathutil_mtxA_translate_xyz(x - packet->wide_anchor_x, y, 0.0f);
     } else {
         mathutil_mtxA_from_translate_xyz(x, y, 0.0f);
@@ -1450,7 +1450,7 @@ f32 sprite_get_wide_x(s32 value) {
 
     if (screen_is_wide() && sprite_wide_anchor_enabled != 0) {
         base = sprite_wide_anchor_x;
-        scaled = (value - base) * 0.75f;
+        scaled = (value - base) * SPRITE_WIDE_SCALE;
         return base + scaled;
     }
     return value;
@@ -1460,7 +1460,7 @@ f32 sprite_get_wide_x(s32 value) {
 
 f32 sprite_get_wide_width(s32 value) {
     if (screen_is_wide() && sprite_wide_anchor_enabled != 0) {
-        return 0.75f * value;
+        return SPRITE_WIDE_SCALE * value;
     }
 
     return value;

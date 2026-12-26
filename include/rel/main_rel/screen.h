@@ -10,6 +10,11 @@
 #define SCREEN_NO_OVERSCAN 3
 #define SCREEN_MODES 4
 
+/* How much narrower sprites that keep their shape are drawn on a wide screen: 4:3 against 16:9. A port can define its own. */
+#ifndef SPRITE_WIDE_SCALE
+#define SPRITE_WIDE_SCALE 0.75f
+#endif
+
 u16 screen_get_fb_width(void);
 u16 screen_get_efb_height(void);
 u16 screen_get_xfb_height(void);
