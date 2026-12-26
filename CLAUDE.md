@@ -5,7 +5,7 @@ Each has 16 targets: `sys/main.dol`, fourteen shipped RELs and `main.rel`, which
 
 **State (2026-12-25):** all 48 executables rebuild byte for byte, every function is built from source, every file is a whole
 translation unit that owns its data, and every module links on a 64-bit host. Two marked compiler workarounds and 45 stand-ins for
-lost code remain. The whole game has not been run from this source on another platform. Current numbers: `uv run tools/scope_metrics.py`.
+lost code remain. The game runs from this source in the ports that README.md lists. Current numbers: `uv run tools/scope_metrics.py`.
 
 ## What "done" means
 

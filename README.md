@@ -19,7 +19,7 @@ A complete matching decompilation of **F-Zero GX** (2003) for the Nintendo GameC
 
 All 16 executables of the USA (`GFZE01`), European (`GFZP01`) and Japanese (`GFZJ01`) releases rebuild byte for byte from this source: 100% of the code and 100% of the data. Thank you to everyone who contributed.
 
-The source is written to be portable. Every C file compiles and every module links on a 64-bit PC, and large parts of the game (math, collision, courses, models, movies, sound decoders) have run there and been checked. **The whole game has not been run from this source on another platform**: that takes a port, which this project does not include.
+The source is portable: every C file compiles and every module links on a 64-bit PC, and **the game runs from it on PC, Switch and PS3** in the [ports built on it](#ports-built-on-this-source). This repository holds the game's source, not a port.
 
 New here? Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the game works and [docs/FILE_FORMATS.md](docs/FILE_FORMATS.md) for its files.
 
@@ -29,6 +29,8 @@ New here? Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the game wor
 ---
 
 ## Status
+
+**Complete since [v1.0](https://github.com/karamzov123/fzero-gx-decomp/releases/tag/v1.0) (December 2026).** Work now goes into readability and into fixes that ports turn up.
 
 | Measure | Value |
 |---|---|
@@ -46,9 +48,18 @@ New here? Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the game wor
 
 ---
 
-## Downstream Recompilation & Porting
+## Ports built on this source
 
-This project does not ship a port; it provides checked source to build one from. Two projects do so: [Thaolia/fzero-gx-decomp](https://github.com/Thaolia/fzero-gx-decomp/tree/port/portable-types) (Switch) and [wootbot/fzero-gx-psp](https://github.com/wootbot/fzero-gx-psp) (PSP).
+| Port | Platform | State (December 2026) |
+|---|---|---|
+| [piconet-native](https://github.com/piconet-live/piconet-native) | Windows, Linux | Released; online races with rollback |
+| [FZeroGX-nx](https://github.com/Thaolia/FZeroGX-nx) | Nintendo Switch | Released (v0.1.0); Grand Prix, Practice and the garage run |
+| [fzgx-ps3](https://github.com/TheMrIron2/fzgx-ps3) | PlayStation 3 | Runs, up to 1080p at 60 FPS; no release yet |
+| [fzero-gx-pc](https://github.com/jacerle/fzero-gx-pc) | Windows, Linux | In development; disc, music, movies and renderer so far |
+
+Each needs your own copy of the game. States are as the projects describe them. Yours is missing? Open a pull request.
+
+### Writing a port
 
 1. **Supply the 57-symbol platform layer** documented in [docs/PLATFORM_BOUNDARY.md](docs/PLATFORM_BOUNDARY.md) (GX FIFO command stream, OS/DVD/CARD/PAD/VI/AI/AX SDK replacements, low-memory globals, linker arena, `password_get_console_hash`, and `libm`).
 2. **Byte-swap loaded assets in the asset loader** (models, course collision, motions, archives, bitmaps, sound banks); byte-stream decoders already use `include/byte_order.h`.
