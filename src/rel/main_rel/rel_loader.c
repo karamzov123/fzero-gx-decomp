@@ -1,3 +1,4 @@
+/* Loads the module of a mode and calls it. */
 #include "rel/main_rel/alloc_api.h"
 #include "version.h"
 #include "game/rel_module.h"

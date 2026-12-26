@@ -1,3 +1,4 @@
+/* Reading colours back from the frame buffer. */
 #include "dolphin/gx/GXEnum.h"
 #include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/driver_b_api.h"

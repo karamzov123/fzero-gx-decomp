@@ -1,3 +1,4 @@
+/* Replays on the memory card, and subtitles. */
 #include "game/image_id.h"
 #include "game/interview_script.h"
 #include "rel/main_rel/spline_api.h"

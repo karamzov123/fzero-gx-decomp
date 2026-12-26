@@ -1,3 +1,4 @@
+/* Result banners at the end of a race, and the countdown. */
 #include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/race_state.h"

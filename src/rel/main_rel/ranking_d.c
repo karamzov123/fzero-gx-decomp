@@ -1,3 +1,4 @@
+/* Cache of images from auxiliary memory, and ranking passwords. */
 #include "game/car_id.h"
 #include "game/load_command.h"
 #include "rel/main_rel/bitmap_api.h"

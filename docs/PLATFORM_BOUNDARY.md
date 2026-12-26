@@ -130,7 +130,7 @@ local that `sample_lz_decode_impl` returns. Added on 2026-12-25, most of them af
 port documents: the size of the drawing-node buffer (`_prolog.c`), texels that the CPU writes (`sel_b.c`, `memcard.c`), setup files shorter
 than their copy (`archive_copy_file`), staff times for cup 0 (`ghost.c`), machine number 50 (`car_get_file_name`), 16 vertices copied from shorter
 arrays (`avline.c`), two locals read as one array (`phys.c`), the fixed address of the reset area (`reset.c`), a full accessory pool, a release count of 0 and
-17 sequences at once (`sasnd`).
+17 sequences at once (`sasnd`), and sound slots without a car, whose number 0xFF indexed tables of 30 (`sound.c`).
 
 Not in the table because no single function has the fault:
 
@@ -139,6 +139,10 @@ Not in the table because no single function has the fault:
 - **Memory budgets.** Heap sizes are those of a 24 MB machine. Structs with pointers are larger on 64 bits, so give the heaps more room.
 - **Fused multiply-add.** PowerPC fuses many products and sums. Replays and ghosts repeat inputs, so a port that wants them to stay in step has
   to build with `fmaf` where the original fuses.
+- **Memory that the graphics chip reads.** Textures that the CPU fills are in the chip's big-endian order on every machine. Vertices of
+  models that the CPU moves (`accessory.c`, `bg_san.c`, `cloth.c`) are ordinary floats in the host's order: the graphics layer has to know which is which.
+- **Records with unset members.** Some local records are copied whole after only part of them was set. Nothing reads the rest, but two
+  machines that compare memory byte for byte will differ.
 - **Address 0.** On the console, reading through NULL gives the first bytes of memory instead of a crash.
 
 | Function | Fault | What a port does |

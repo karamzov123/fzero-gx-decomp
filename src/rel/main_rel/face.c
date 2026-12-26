@@ -1,3 +1,4 @@
+/* Faces of the pilots: textures and position. */
 #include "game/load_command.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"

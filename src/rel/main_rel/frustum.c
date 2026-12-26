@@ -1,3 +1,4 @@
+/* Tests whether a sphere is inside the view. */
 #include "game/float_constants.h"
 #include "dol/mathutil_angle.h"
 #include "types.h"

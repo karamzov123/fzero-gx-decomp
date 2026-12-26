@@ -1,3 +1,4 @@
+/* Recording, packing and playing a replay. */
 #include "game/replay_event_names.h"
 #include "game/main_rel/car_flags.h"
 #include "game/rand.h"

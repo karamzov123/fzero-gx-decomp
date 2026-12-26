@@ -1,3 +1,4 @@
+/* Drawing into an emblem image: pixels as RGB565 or RGB5A3 in 4 x 4 tiles. */
 #include "dolphin/gx/GXEnum.h"
 #include "types.h"
 #include "msl/string.h"

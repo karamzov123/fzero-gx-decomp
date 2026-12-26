@@ -1,3 +1,4 @@
+/* Computer drivers: setup and choice of a line. */
 #include "game/cup.h"
 #include "game/car_id.h"
 #include "game/main_rel/car_flags.h"

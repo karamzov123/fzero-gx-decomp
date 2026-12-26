@@ -1,3 +1,4 @@
+/* Garage mode: its menus, machine list, shop entry and memory card dialogs. */
 #include "game/shop_music.h"
 #include "game/machine_kinds.h"
 #include "game/load_command.h"

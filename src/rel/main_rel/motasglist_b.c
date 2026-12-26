@@ -1,3 +1,4 @@
+/* Skeletons: joints, motions and blending. */
 #include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "dol/mathutil_angle.h"

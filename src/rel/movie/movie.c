@@ -1,3 +1,4 @@
+/* Movie mode. */
 #include "game/track_id.h"
 #include "game/language.h"
 #include "dolphin/gx/GXEnum.h"

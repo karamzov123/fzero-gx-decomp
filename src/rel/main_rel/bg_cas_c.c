@@ -1,3 +1,4 @@
+/* Projecting emblems onto the body of a machine. */
 #include "game/game_camera.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"

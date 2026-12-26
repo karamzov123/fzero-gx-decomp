@@ -1,3 +1,4 @@
+/* Debug checks drawn during a race (Check, CheckDisp) and name tags. */
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"

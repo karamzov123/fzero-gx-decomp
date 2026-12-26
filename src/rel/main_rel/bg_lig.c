@@ -1,3 +1,4 @@
+/* Link play between consoles, mostly stubs in this version, and the registration of the group bg_lig. */
 #include "game/course_data.h"
 #include "dolphin/gx/GXEnum.h"
 #include "dolphin/gx/GXInternal.h"

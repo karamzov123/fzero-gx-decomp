@@ -1,3 +1,4 @@
+/* Points won in a race, and buying machines and pilots with them. */
 #include "game/track_id.h"
 #include "game/machine_kinds.h"
 #include "game/race_mode.h"

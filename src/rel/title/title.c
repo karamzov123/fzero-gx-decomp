@@ -1,3 +1,4 @@
+/* Title mode: logo, menu and demo races. */
 #include "game/track_id.h"
 #include "game/load_command.h"
 #include "game/game_camera.h"

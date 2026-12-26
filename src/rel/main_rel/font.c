@@ -1,3 +1,4 @@
+/* Text: fonts, layout, furigana and windows. */
 #include "game/pad.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"

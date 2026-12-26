@@ -1,3 +1,4 @@
+/* Controller input: calibration, buttons with repeat, and analog values. */
 #include "game/controller_kind.h"
 #include "game/replay_event_names.h"
 #include "game/float_constants.h"

@@ -1,3 +1,4 @@
+/* Machine colour screen. */
 #include "dolphin/gx/GXEnum.h"
 #include "game/float_constants.h"
 #include "game/car_color_list.h"

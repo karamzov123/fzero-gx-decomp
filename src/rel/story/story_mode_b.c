@@ -1,3 +1,4 @@
+/* Runs the script of a story mission: conditions and actions. */
 #include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
 #include "game/image_id.h"

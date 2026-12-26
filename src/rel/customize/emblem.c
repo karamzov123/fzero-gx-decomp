@@ -1,3 +1,4 @@
+/* The emblem maker's screen: setup, input and help. */
 #include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"

@@ -1,3 +1,4 @@
+/* Fog: init, update and use. */
 #include "dolphin/gx/GXEnum.h"
 #include "dol/av.h"
 #include "game/fog_state.h"

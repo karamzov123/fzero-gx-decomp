@@ -1,3 +1,4 @@
+/* Start-up loader: decrypts and unpacks the main module. */
 #include "dol/av.h"
 #include "dolphin/dvd.h"
 extern BOOL DVDOpen(const char *fileName, DVDFileInfo *fileInfo);

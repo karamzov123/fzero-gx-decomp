@@ -1,3 +1,4 @@
+/* Lists of motions: which one follows, and how they blend. */
 #include "rel/main_rel/motasglist_api.h"
 #include "rel/main_rel/game_b_api.h"
 #include "dolphin/os_address.h"

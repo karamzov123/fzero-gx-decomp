@@ -1,3 +1,4 @@
+/* Particles of a machine: drift, water, jump and collision. */
 #include "rel/main_rel/course_background.h"
 #include "game/sound_id.h"
 #include "game/main_rel/car_flags.h"

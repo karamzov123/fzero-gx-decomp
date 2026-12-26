@@ -1,3 +1,4 @@
+/* Loading .arc archives, and the model and texture files in them. */
 #include "rel/main_rel/mdlload_api.h"
 #include "dol/avfile.h"
 #include "dolphin/os_address.h"

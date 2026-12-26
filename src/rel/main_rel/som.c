@@ -1,3 +1,4 @@
+/* Unpacking .lz data, at once or in a thread. */
 #include "dol/av.h"
 #include "rel/main_rel/_prolog_b_api.h"
 #include "rel/main_rel/reset_api.h"

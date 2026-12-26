@@ -1,3 +1,4 @@
+/* Emblem editor: the canvas window and its cursor. */
 #include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"

@@ -1,3 +1,4 @@
+/* Garage screens: machine and part display, part shop, item shop, painting. */
 #include "game/machine_kinds.h"
 #include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"

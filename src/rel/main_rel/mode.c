@@ -1,3 +1,4 @@
+/* The tables of modes and submodes, and the change from one to the next. */
 #include "rel/main_rel/_prolog_c_api.h"
 #include "rel/main_rel/window_loader_api.h"
 #include "rel/main_rel/rel_loader_api.h"

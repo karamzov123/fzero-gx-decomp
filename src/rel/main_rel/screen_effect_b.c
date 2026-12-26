@@ -1,3 +1,4 @@
+/* The course: moving parts, fog, level of detail and drawing. */
 #include "game/game_camera.h"
 #include "game/load_command.h"
 #include "game/sprite_flags.h"

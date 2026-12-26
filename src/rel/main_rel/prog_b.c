@@ -1,3 +1,4 @@
+/* Aspect ratio and perspective. */
 #include "game/float_constants.h"
 #include "game/float_check.h"
 #include "dol/av.h"

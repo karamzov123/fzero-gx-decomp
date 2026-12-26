@@ -1,3 +1,4 @@
+/* Exhaust flames of the machines. */
 #include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
 #include "game/inline_math.h"

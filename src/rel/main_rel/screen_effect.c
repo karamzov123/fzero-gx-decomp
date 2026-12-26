@@ -1,3 +1,4 @@
+/* Effects on the finished picture: blur, distortion and fades. */
 #include "game/screen_effect_mode.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/image_id.h"

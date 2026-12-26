@@ -1,3 +1,4 @@
+/* Scenery functions of the group bg_lig. */
 #include "game/float_constants.h"
 #include "minmax.h"
 #include "version.h"

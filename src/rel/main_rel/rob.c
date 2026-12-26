@@ -1,3 +1,4 @@
+/* Characters ("rob"): loading, motions, faces and drawing. */
 #include "game/character_joint.h"
 #include "game/load_command.h"
 #include "dolphin/gx/GXEnum.h"

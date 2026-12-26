@@ -1,3 +1,4 @@
+/* Built machines: loading, drawing and comparing their parts. */
 #include "dol/av.h"
 #include "game/car_id.h"
 #include "game/machine_kinds.h"

@@ -1,3 +1,4 @@
+/* Evaluation of animation curves with keys. */
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/background.h"

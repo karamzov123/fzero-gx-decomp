@@ -1,3 +1,4 @@
+/* Drawing of the selection menus. */
 #include "byte_order.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
 #include "game/shop_music.h"

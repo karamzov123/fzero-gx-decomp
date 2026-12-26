@@ -1,3 +1,4 @@
+/* Moves a menu selection by one step. */
 #include "game/sound_id.h"
 #include "types.h"
 #include "rel/main_rel/sound_se.h"

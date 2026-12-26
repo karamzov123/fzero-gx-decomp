@@ -1,3 +1,4 @@
+/* Scenery functions of the group bg_rai. */
 #include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "minmax.h"

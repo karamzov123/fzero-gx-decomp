@@ -1,3 +1,4 @@
+/* Hair, scarves and other hanging parts of the characters: one set of init, update and draw functions for each. */
 #include "game/character_joint.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"

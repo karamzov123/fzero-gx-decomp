@@ -1,3 +1,4 @@
+/* Loads the debug window module and calls its hooks. */
 #include "dol/av_system_flags.h"
 #include "dol/av.h"
 #include "rel/main_rel/alloc_api.h"

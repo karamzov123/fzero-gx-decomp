@@ -1,3 +1,4 @@
+/* Options mode: controllers, sound, screen and memory card manager. */
 #include "game/controller_kind.h"
 #include "game/rumble.h"
 #include "game/sound_id.h"

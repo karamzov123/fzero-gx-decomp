@@ -1,3 +1,4 @@
+/* Free camera with an editor, for debugging. */
 #include "dol/av_system_flags.h"
 #include "game/mtx34.h"
 #include "rel/main_rel/get_line_api.h"

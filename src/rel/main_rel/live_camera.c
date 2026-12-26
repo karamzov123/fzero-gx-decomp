@@ -1,3 +1,4 @@
+/* Cameras along the course for replays and demos, read from a file. */
 #include "game/track_id.h"
 #include "game/shop_music.h"
 #include "game/load_command.h"

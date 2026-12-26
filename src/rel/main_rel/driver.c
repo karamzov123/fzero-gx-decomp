@@ -1,3 +1,4 @@
+/* Drivers sitting in the machines, and debug text. */
 #include "rel/main_rel/motasglist_b_api.h"
 #include "game/car_id.h"
 #include "game/character_joint.h"

@@ -1,3 +1,4 @@
+/* Ranking screen of the title mode. */
 #include "game/game_camera.h"
 #include "game/sound_id.h"
 #include "game/sprite_flags.h"

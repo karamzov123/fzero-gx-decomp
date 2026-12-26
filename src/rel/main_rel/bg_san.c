@@ -1,3 +1,4 @@
+/* Scenery functions of the group bg_san, with waving flags. */
 #include "game/main_rel/sprites.h"
 #include "game/screen_effect_mode.h"
 #include "dolphin/gx/GXEnum.h"

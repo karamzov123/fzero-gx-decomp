@@ -1,3 +1,4 @@
+/* Loading, sharing and freeing 2D images by number. */
 #include "dol/av_texture_flags.h"
 #include "game/load_command.h"
 #include "dolphin/gx/GXInternal.h"

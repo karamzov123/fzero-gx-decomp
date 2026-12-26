@@ -1,3 +1,4 @@
+/* Scenery functions of the group bg_for. */
 #include "dolphin/gx/GXEnum.h"
 #include "game/float_constants.h"
 #include "dol/mtx.h"

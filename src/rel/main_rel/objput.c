@@ -1,3 +1,4 @@
+/* Drawing models with colours, fog and textures, at once or queued by depth. */
 #include "game/flag_bit.h"
 #include "dol/av_model.h"
 #include "dol/av.h"

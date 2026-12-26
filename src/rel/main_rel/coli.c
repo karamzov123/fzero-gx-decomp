@@ -1,3 +1,4 @@
+/* Collision with road, walls and ground, and finding the road segment at a place. */
 #include "dolphin/gx/GXEnum.h"
 #include "game/course_id.h"
 #include "game/float_constants.h"

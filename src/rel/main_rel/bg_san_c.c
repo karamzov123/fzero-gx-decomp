@@ -1,3 +1,4 @@
+/* Scenery functions of the group bg_por. */
 #include "game/game_camera.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"

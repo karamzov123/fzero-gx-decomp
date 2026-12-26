@@ -1,3 +1,4 @@
+/* Course records: list and deletion. */
 #include "game/cup.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"

@@ -1,3 +1,4 @@
+/* Debug text on the screen. */
 #include "game/sprite_flags.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"

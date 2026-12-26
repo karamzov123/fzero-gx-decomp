@@ -1,3 +1,4 @@
+/* Emblem editor tools: pen, shapes, fill, stamps, rotate and invert. */
 #include "game/customize/emblem_types.h"
 #include "game/sound_id.h"
 #include "game/sprite_flags.h"

@@ -1,3 +1,4 @@
+/* Story mode: menu, missions and movies. */
 #include "game/track_id.h"
 #include "game/load_command.h"
 #include "game/sound_id.h"

@@ -1,3 +1,4 @@
+/* Cloth: a mesh of points moved by wind and links. */
 #include "game/main_rel/avline_types.h"
 #include "game/main_rel/model_vertex.h"
 #include "rel/main_rel/_prolog_d_api.h"

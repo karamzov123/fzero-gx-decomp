@@ -1,3 +1,4 @@
+/* Race display: lap, rank, speed, energy, map and time. */
 #include "must_match.h"
 #include "rel/main_rel/course_background.h"
 #include "game/main_rel/phys_types.h"

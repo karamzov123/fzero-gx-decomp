@@ -1,3 +1,4 @@
+/* Result screens for each race mode. */
 #include "game/cup.h"
 #include "game/result_mode.h"
 #include "game/sound_id.h"

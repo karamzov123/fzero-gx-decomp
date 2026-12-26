@@ -1,3 +1,4 @@
+/* Curve helpers, and depth reads from the frame buffer that decide whether a flare is visible. */
 #include "dolphin/gx/GXEnum.h"
 #include "dolphin/gx/GXInternal.h"
 #include "types.h"

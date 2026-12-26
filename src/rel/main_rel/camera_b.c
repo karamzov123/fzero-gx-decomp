@@ -1,3 +1,4 @@
+/* The camera that follows a machine in a race. */
 #include "rel/main_rel/camera_b_api.h"
 #include "game/character_joint.h"
 #include "game/controller_kind.h"

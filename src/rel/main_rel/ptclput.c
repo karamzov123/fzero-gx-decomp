@@ -1,3 +1,4 @@
+/* Collects particles and draws them together. */
 #include "dolphin/gx/GXEnum.h"
 #include "dol/av.h"
 #include "types.h"

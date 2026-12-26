@@ -1,3 +1,4 @@
+/* Shadow of a machine, drawn into a texture. */
 #include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
 #include "dol/gx_state_cache.h"

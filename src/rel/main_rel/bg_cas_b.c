@@ -1,3 +1,4 @@
+/* Scenery functions of the group bg_big: moving objects and their state. */
 #include "dolphin/gx/GXEnum.h"
 #include "dol/av_material.h"
 #include "dolphin/gx/GXInternal.h"

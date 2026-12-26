@@ -1,3 +1,4 @@
+/* Music, voices and sound effects of the game. */
 #include "game/track_id.h"
 #include "dol/snd_message.h"
 #include "game/game_camera.h"
@@ -1658,6 +1659,11 @@ void sound_update_race(void) {
     slot = sound_car_slots;
     for (i = 0; i < sound_car_slot_count; slot++, i++) {
         id = slot->id;
+#ifndef __MWERKS__
+        if (id == 0xFF) {
+            continue; /* a slot without a car: the original counts in the memory behind the tables */
+        }
+#endif
         flags = car_get_flags(id);
         if (!(flags & BODY_HIT_WALL)) {
             s8 *count;
@@ -2860,6 +2866,11 @@ void sound_update_car_landing_se(void) {
 
     for (i = 0; i < sound_car_slot_count; i++) {
         id = sound_car_slots[i].id;
+#ifndef __MWERKS__
+        if (id == 0xFF) {
+            continue; /* a slot without a car: the original counts in the memory behind the tables */
+        }
+#endif
         flags = car_get_flags(id);
         if ((flags & BODY_LANDED) && car_get_speed(id) > 5.0f) {
             volume = sound_car_slots[i].se_volume;

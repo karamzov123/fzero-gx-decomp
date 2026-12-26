@@ -1,3 +1,4 @@
+/* Emblem editor: the colour picker. */
 #include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"

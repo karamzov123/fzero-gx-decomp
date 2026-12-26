@@ -1,3 +1,4 @@
+/* Models shared by all scenes, and tables of offsets and strings in files. */
 #include "dol/av_system_flags.h"
 #include "game/load_command.h"
 #include "rel/main_rel/alloc_api.h"

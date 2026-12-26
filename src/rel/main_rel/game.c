@@ -1,3 +1,4 @@
+/* The race: modes, rules, phases, pause menu and results. */
 #include "game/track_id.h"
 #include "dol/snd_message.h"
 #include "game/car_id.h"

@@ -1,3 +1,4 @@
+/* Course scenery: which group of functions runs for a course, and what they share. */
 #include "game/result_mode.h"
 #include "game/load_command.h"
 #include "game/game_camera.h"

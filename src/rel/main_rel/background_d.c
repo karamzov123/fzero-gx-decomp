@@ -1,3 +1,4 @@
+/* Drawing sprites and quads for the scenery. */
 #include "game/main_rel/sprites.h"
 #include "dolphin/gx/GXEnum.h"
 #include "dol/mathutil_angle.h"

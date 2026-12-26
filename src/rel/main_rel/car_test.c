@@ -1,3 +1,4 @@
+/* Debug screen that shows machine models and textures. */
 #include "dol/av_system_flags.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"

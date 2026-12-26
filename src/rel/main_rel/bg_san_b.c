@@ -1,3 +1,4 @@
+/* Scenery functions of the group bg_big. */
 #include "game/course_data.h"
 #include "rel/main_rel/bg_cas_b_api.h"
 #include "dol/mathutil_angle.h"

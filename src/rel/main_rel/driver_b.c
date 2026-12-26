@@ -1,3 +1,4 @@
+/* Drawing 2D lines, rectangles and points. */
 #include "dolphin/gx/GXEnum.h"
 #include "dol/mtx.h"
 #include "dol/av.h"

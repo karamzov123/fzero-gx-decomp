@@ -1,3 +1,4 @@
+/* Machines: names, colours, loading, drawing and access to their state. */
 #include "must_match.h"
 #include "game/character_joint.h"
 #include "game/controller_kind.h"

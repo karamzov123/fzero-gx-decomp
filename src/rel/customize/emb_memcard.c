@@ -1,3 +1,4 @@
+/* Loading and saving emblems on the memory card. */
 #include "dolphin/gx/GXEnum.h"
 #include "dolphin/gx/GXInternal.h"
 #include "rel/customize/emblem_api.h"

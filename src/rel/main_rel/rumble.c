@@ -1,3 +1,4 @@
+/* Controller rumble. */
 #include "game/rumble.h"
 #include "game/main_rel/car_flags.h"
 #include "dolphin/pad.h"

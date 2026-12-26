@@ -1,3 +1,4 @@
+/* Placing emblems on a machine, and the emblem menus. */
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"

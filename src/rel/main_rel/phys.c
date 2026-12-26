@@ -1,3 +1,4 @@
+/* Rigid bodies: cylinders and spheres that hit each other and the machines. */
 #include "game/sprite_flags.h"
 #include "game/sound_id.h"
 #include "dolphin/gx/GXEnum.h"

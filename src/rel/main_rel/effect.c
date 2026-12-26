@@ -1,3 +1,4 @@
+/* Effects in the course: sparks, smoke, explosions, thunder, and those of the machines. */
 #include "must_match.h"
 #include "rel/main_rel/course_background.h"
 #include "game/game_camera.h"

@@ -1,3 +1,4 @@
+/* Reset button and reset combination. */
 #include "rel/main_rel/reset_api.h"
 #include "dolphin/os/OSInternal.h"
 #include "dol/av.h"

@@ -1,3 +1,4 @@
+/* Scenery functions of the group bg_cas. */
 #include "game/course_data.h"
 #include "game/screen_effect_mode.h"
 #include "dolphin/gx/GXEnum.h"

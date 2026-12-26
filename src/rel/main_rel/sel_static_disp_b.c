@@ -1,3 +1,4 @@
+/* Drawing of results: rows, times and tables. */
 #include "game/car_id.h"
 #include "game/result_mode.h"
 #include "game/cup.h"

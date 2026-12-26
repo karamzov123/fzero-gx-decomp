@@ -1,3 +1,4 @@
+/* Force feedback of steering wheels, and leftovers of the arcade setup menu. */
 #include "rel/main_rel/alloc_api.h"
 #include "minmax.h"
 #include "types.h"

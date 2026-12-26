@@ -1,3 +1,4 @@
+/* Machine part colours, the grid of machines in the selection menus, and JPEG decoding. */
 #include "game/car_id.h"
 #include "game/machine_kinds.h"
 #include "dol/av.h"

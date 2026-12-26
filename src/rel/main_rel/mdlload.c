@@ -1,3 +1,4 @@
+/* Counts and loads the models and textures of a scene; rain, lightning and lights of the group bg_lig. */
 #include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
 #include "game/float_constants.h"

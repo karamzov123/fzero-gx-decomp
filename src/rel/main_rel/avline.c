@@ -1,3 +1,4 @@
+/* Drawing lines and strips, at once or queued by depth. */
 #include "dolphin/gx/GXEnum.h"
 #include "rel/main_rel/ord_tbl_api.h"
 #include "dolphin/gx/GXStruct.h"

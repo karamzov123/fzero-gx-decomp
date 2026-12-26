@@ -1,3 +1,4 @@
+/* Replay mode. */
 #include "game/track_id.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"

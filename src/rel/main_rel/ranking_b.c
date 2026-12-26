@@ -1,3 +1,4 @@
+/* Staff roll. */
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "rel/main_rel/alloc_api.h"

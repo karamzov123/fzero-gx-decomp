@@ -1,3 +1,4 @@
+/* 2D images: packets, cells, outlines and drawing order. */
 #include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"

@@ -1,3 +1,4 @@
+/* Scenery functions of the group bg_aur. */
 #include "game/course_data.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/float_constants.h"

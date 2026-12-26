@@ -1,3 +1,4 @@
+/* Physics of a machine: driving, contact with the course and with other machines. */
 #include "game/car_id.h"
 #include "game/rumble.h"
 #include "game/sound_id.h"

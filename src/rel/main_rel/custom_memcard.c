@@ -1,3 +1,4 @@
+/* Memory card requests of the garage: save, load and list. */
 #include "dolphin/os.h"
 #include "game/card_file.h"
 #include "types.h"

@@ -1,3 +1,4 @@
+/* The game's heaps and allocation functions. */
 #include "rel/main_rel/_prolog_d_api.h"
 #include "rel/main_rel/game_api.h"
 #include "dolphin/os/OSInternal.h"

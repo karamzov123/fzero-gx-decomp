@@ -1,3 +1,4 @@
+/* Scenery functions of the groups bg_met and bg_mut. */
 #include "dolphin/gx/GXEnum.h"
 #include "game/inline_math.h"
 #include "game/mtx34.h"

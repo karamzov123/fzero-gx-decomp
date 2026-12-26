@@ -1,3 +1,4 @@
+/* Drawing shared by the menus: machines, pilots, courses, messages and button guide. */
 #include "game/shop_music.h"
 #include "game/cup.h"
 #include "dolphin/gx/GXEnum.h"

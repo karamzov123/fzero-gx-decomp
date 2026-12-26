@@ -1,3 +1,4 @@
+/* Loading files in the background, through auxiliary memory. */
 #include "game/load_command.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/image_id.h"

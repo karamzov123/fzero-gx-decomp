@@ -1,3 +1,4 @@
+/* Lights of a scene. */
 #include "dolphin/gx/GXLightObj.h"
 #include "dol/av.h"
 #include "dolphin/gx/GXInternal.h"

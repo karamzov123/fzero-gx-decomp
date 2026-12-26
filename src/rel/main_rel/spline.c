@@ -1,3 +1,4 @@
+/* Splines through points and through rotations. */
 #include "dol/mathutil_quat.h"
 #include "game/quat.h"
 #include "dol/av.h"

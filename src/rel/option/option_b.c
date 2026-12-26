@@ -1,3 +1,4 @@
+/* Ghost files in the memory card manager. */
 #include "game/memcard_request.h"
 #include "types.h"
 #include "version.h"

@@ -1,3 +1,4 @@
+/* Camera manager: views, split screen and modes. */
 #include "rel/main_rel/camera_b_api.h"
 #include "dol/snd_message.h"
 #include "game/sound_slot.h"

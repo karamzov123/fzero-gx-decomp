@@ -1,3 +1,4 @@
+/* Drawing of the pilot and machine profiles. */
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/float_constants.h"

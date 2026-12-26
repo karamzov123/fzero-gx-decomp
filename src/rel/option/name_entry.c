@@ -1,3 +1,4 @@
+/* Name entry of the options mode. */
 #include "game/sound_id.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"

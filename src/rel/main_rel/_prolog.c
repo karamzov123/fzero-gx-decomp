@@ -1,3 +1,4 @@
+/* Start of the game module and its main loop. */
 #include "game/machine_parameters.h"
 #include "game/cup.h"
 #include "game/rand.h"

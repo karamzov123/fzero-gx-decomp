@@ -1,3 +1,4 @@
+/* Loads a course file and turns its offsets into pointers. */
 #include "game/load_command.h"
 #include "rel/main_rel/stcoli_api.h"
 #include "dol/av.h"

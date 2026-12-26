@@ -1,3 +1,4 @@
+/* The depth-ordered list of things to draw. */
 #include "rel/main_rel/ptclput_api.h"
 #include "rel/main_rel/ord_tbl_api.h"
 #include "game/vec3.h"

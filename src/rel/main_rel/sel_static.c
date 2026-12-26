@@ -1,3 +1,4 @@
+/* Players, pilots and machines chosen in the menus, kept for the whole game. */
 #include "game/shop_music.h"
 #include "game/sound_id.h"
 #include "game/flag_bit.h"

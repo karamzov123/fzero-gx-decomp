@@ -1,3 +1,4 @@
+/* Winning run and podium after a Grand Prix. */
 #include "must_match.h"
 #include "game/track_id.h"
 #include "dol/snd_message.h"

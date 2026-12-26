@@ -1,3 +1,4 @@
+/* Scenery functions of the group bg_tow. */
 #include "game/inline_math.h"
 #include "game/mtx34.h"
 #include "rel/main_rel/car_api.h"

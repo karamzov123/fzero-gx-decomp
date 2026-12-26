@@ -1,3 +1,4 @@
+/* Fixed cameras, and the registration of the group bg_for. */
 #include "dol/av.h"
 #include "types.h"
 #include "game/main_rel/course_work.h"

@@ -1,3 +1,4 @@
+/* Screen mode, and the question about progressive scan or 60 Hz at the start. */
 #include "game/sprite_flags.h"
 #include "rel/main_rel/frustum_api.h"
 #include "dolphin/os/OSRtc.h"

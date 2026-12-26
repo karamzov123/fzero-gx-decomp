@@ -1,3 +1,4 @@
+/* Button codes: recognises secret sequences on the controllers. */
 #include "types.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/globals.h"

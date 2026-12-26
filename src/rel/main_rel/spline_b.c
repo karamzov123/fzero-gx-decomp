@@ -1,3 +1,4 @@
+/* Scenery functions of the group bg_fir. */
 #include "dolphin/gx/GXEnum.h"
 #include "game/inline_math.h"
 #include "game/mtx34.h"
