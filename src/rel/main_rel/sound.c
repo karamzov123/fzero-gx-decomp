@@ -1454,6 +1454,7 @@ void sound_system_update(void) {
 static inline void sound_wait_callback(void) {
     sound_callback_wait_tick = OSGetTick();
     sound_callback_wait_flag = 1;
+#ifdef __MWERKS__
     while (sound_callback_wait_flag != 0) {
         if (OSGetTick() - sound_callback_wait_tick >= OS_TIMER_CLOCK / 1000 * 100) {
             sound_callback_wait_flag = 0;
@@ -1463,6 +1464,12 @@ static inline void sound_wait_callback(void) {
             sound_system_restart();
         }
     }
+#else
+    /* A host has no sound hardware that hangs: 100 ms pass when it is only busy, and the restart clears the banks in use. */
+    while (sound_callback_wait_flag != 0) {
+        OSGetTick();
+    }
+#endif
 }
 
 void sound_system_shutdown(void) {
