@@ -169,7 +169,7 @@ void game_main_init_render_state(void) {
 }
 
 void game_main_init_scene_work(void) {
-    game_scene_work = (SceneWork *)av_system_alloc_lc_blocks(3);
+    game_scene_work = (SceneWork *)av_system_alloc_lc_blocks((sizeof(SceneWork) + 0x3FF) / 0x400);
     av_copy_init();
 }
 

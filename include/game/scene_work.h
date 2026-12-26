@@ -1,12 +1,12 @@
 #ifndef GAME_SCENE_WORK_H
 #define GAME_SCENE_WORK_H
 
-/* The scene work block: three locked-cache blocks (0xC00 bytes) that game_main.c takes from av_system_alloc_lc_blocks(3) and
-   main_rel's render, culling and collision code share through game_scene_work. Every subsystem owns its own range:
-   ord_tbl.c the draw-order table (0x30 and 0x1A0), frustum.c the view frustum (0x50), objput.c four light
-   matrices (0xE0), coli.c / coli_b.c the collision state (0x1B0), game.c the race time (0x8B4), sprite.c the
-   sorted text-packet indices (0x8B8); the vector at 0xD4 is scratch that many callers reuse. The ranges were
-   recovered from eleven private views of the block, which agree (ColiState ends exactly where the race time
+/* The scene work block: three locked-cache blocks (0xC00 bytes, more where pointers are wider) that game_main.c takes
+   from av_system_alloc_lc_blocks and main_rel's render, culling and collision code share through game_scene_work. Every
+   subsystem owns its own range: ord_tbl.c the draw-order table (0x30 and 0x1A0), frustum.c the view frustum (0x50),
+   objput.c four light matrices (0xE0), coli.c / coli_b.c the collision state (0x1B0), game.c the race time (0x8B4),
+   sprite.c the sorted text-packet indices (0x8B8); the vector at 0xD4 is scratch that many callers reuse. The ranges
+   were recovered from eleven private views of the block, which agree (ColiState ends exactly where the race time
    begins). Hand-owned. */
 #include "game/coli_probe.h"
 #include "types.h"
