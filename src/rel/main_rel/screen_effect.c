@@ -885,7 +885,8 @@ void *screen_effect_draw(ScreenEffect *effect) {
             screen_effect_glow_threshold.b++;
         if (screen_effect_glow_threshold.a < 255)
             screen_effect_glow_threshold.a++;
-        if (screen_effect_glow_threshold.r == 255 && screen_effect_glow_threshold.g == 255 && screen_effect_glow_threshold.b == 255 && screen_effect_glow_threshold.a == 255) {
+        if (screen_effect_glow_threshold.r == 255 && screen_effect_glow_threshold.g == 255 &&
+            screen_effect_glow_threshold.b == 255 && screen_effect_glow_threshold.a == 255) {
             screen_effect_free(effect);
         } else {
             screen_effect_glow_scale_x = screen_effect_glow_scale_x + 0.01f * (1.0f - screen_effect_glow_scale_x);
@@ -1383,7 +1384,8 @@ f32 ScrefcSetModeLocsize(ScreenEffect *effect, const ScreenCaptureRect *rect) {
     s16 height;
     if (rect != NULL) {
         if (rect->width <= 1 || rect->height <= 1) {
-            OSPanic((const char *)screen_effect_str_screen_effect_c, SCREEN_EFFECT_LINE(2262), "Error!: ScrefcSetModeLocsize   Copy size is zero.\n");
+            OSPanic((const char *)screen_effect_str_screen_effect_c, SCREEN_EFFECT_LINE(2262),
+                "Error!: ScrefcSetModeLocsize   Copy size is zero.\n");
         }
         effect->capture = *rect;
     } else {
@@ -1443,8 +1445,8 @@ void screen_effect_alloc_image(ScreenEffect *effect, u8 index)
 {
     screen_effect_prev_heap = OSSetCurrentHeap(screen_effect_heap);
 
-    effect->images[index] =
-        alloc_from_heap(__OSCurrHeap, effect->image_sizes[index], (const char *)screen_effect_str_screen_effect_c, SCREEN_EFFECT_LINE(2329));
+    effect->images[index] = alloc_from_heap(
+        __OSCurrHeap, effect->image_sizes[index], (const char *)screen_effect_str_screen_effect_c, SCREEN_EFFECT_LINE(2329));
 
     effect->image_borrowed[index] = 0;
 
@@ -1781,9 +1783,9 @@ void noise_update(ScreenEffect *work) {
 
 void screen_effect_set_distort_tex(GXTexObj *obj) {
     screen_effect_distort_tex = obj;
-    GXInitTexObj(screen_effect_distort_tex, (void *)(uintptr_t)GXGetTexObjData(screen_effect_distort_tex), GXGetTexObjWidth(screen_effect_distort_tex),
-                 GXGetTexObjHeight(screen_effect_distort_tex), GXGetTexObjFmt(obj), SCREEN_GX_REPEAT,
-                 SCREEN_GX_REPEAT, 0);
+    GXInitTexObj(screen_effect_distort_tex, (void *)(uintptr_t)GXGetTexObjData(screen_effect_distort_tex),
+        GXGetTexObjWidth(screen_effect_distort_tex), GXGetTexObjHeight(screen_effect_distort_tex), GXGetTexObjFmt(obj),
+        SCREEN_GX_REPEAT, SCREEN_GX_REPEAT, 0);
     GXInitTexObjLOD(screen_effect_distort_tex, SCREEN_GX_LINEAR, SCREEN_GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0,
                     SCREEN_GX_ANISO_1);
 }
@@ -1808,7 +1810,8 @@ void screen_effect_draw_depth_grid(const Vec3 *corners, const ScreenCaptureRect 
         for (i = 0; i <= 5; i++) {
             for (j = 0; j <= 10; j++) {
                 sGridNode.points[i * 11 + j].x = 639.0f * (corners[0].x * (10 - j) / 10.0f + corners[1].x * j / 10.0f) / 640.0f;
-                sGridNode.points[i * 11 + j].y = (corners[0].y * (5 - i) / 5.0f + corners[3].y * i / 5.0f) * (screen_get_xfb_height() - 1) / 480.0f;
+                sGridNode.points[i * 11 + j].y =
+                    (corners[0].y * (5 - i) / 5.0f + corners[3].y * i / 5.0f) * (screen_get_xfb_height() - 1) / 480.0f;
                 sGridNode.points[i * 11 + j].depth = 0;
             }
         }
@@ -1820,7 +1823,9 @@ void screen_effect_draw_depth_grid(const Vec3 *corners, const ScreenCaptureRect 
     s[0] = s[3] = (rect->x - copy_rect->x) / (f32)copy_rect->width;
     s[1] = s[2] = (rect->x + rect->width - copy_rect->x) / (f32)copy_rect->width;
     t[0] = t[1] = ((s32)((rect->y * screen_get_xfb_height()) / 480.0f) - copy_rect->y) / (f32)copy_rect->height;
-    t[2] = t[3] = ((s32)((rect->y * screen_get_xfb_height()) / 480.0f) + (s32)((rect->height * screen_get_xfb_height()) / 480.0f) - copy_rect->y) / (f32)copy_rect->height;
+    t[2] = t[3] = ((s32)((rect->y * screen_get_xfb_height()) / 480.0f) +
+                      (s32)((rect->height * screen_get_xfb_height()) / 480.0f) - copy_rect->y) /
+        (f32)copy_rect->height;
 
     for (i = 0; i < 4; i++) {
         if (!is_in_unit_range(s[i]) || !is_in_unit_range(t[i])) {

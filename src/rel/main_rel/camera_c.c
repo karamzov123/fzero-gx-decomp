@@ -186,7 +186,9 @@ void free_camera_update_by_pad(void) {
     }
     free_camera_interest_dist = mathutil_sqrt(mathutil_vec_distance_sq(&free_camera.pos, &free_camera.at));
     if (PAD_BIT(pad_buttons[0].held.analog, PAD_TRIGGER_R) && free_camera_control_enabled != 0) {
-        free_camera.roll += PAD_BIT(pad_buttons[0].held.buttons, PAD_LEFT) ? 0x800 : PAD_BIT(pad_buttons[0].held.buttons, PAD_RIGHT) ? -0x800 : 0;
+        free_camera.roll += PAD_BIT(pad_buttons[0].held.buttons, PAD_LEFT) ? 0x800
+            : PAD_BIT(pad_buttons[0].held.buttons, PAD_RIGHT)              ? -0x800
+                                                                           : 0;
         free_camera.pers += PAD_BIT(pad_buttons[0].held.buttons, PAD_DOWN) ? 1 : PAD_BIT(pad_buttons[0].held.buttons, PAD_UP) ? -1 : 0;
         free_camera.pers = CLAMP_LOW_FIRST(free_camera.pers, 0.1, 90000.0);
         if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
@@ -280,10 +282,12 @@ void free_camera_start_ease(f32 start, f32 end, s32 frames) {
 /* LOST CODE (docs/LOST_CODE.md): the code that first used 0.5 is gone. Only the position of the number shows that it
  * existed.
  * STRIPPED-FUNCTION STAND-IN, not original code. Retail .rodata holds 0.5f between free_camera_start_ease's
- * 0.0f and free_camera_dump_move_pers's 55.0, while its first users (free_camera_update_playback, free_camera_editor_draw) come later. Stripped
+ * 0.0f and free_camera_dump_move_pers's 55.0, while its first users (free_camera_update_playback, free_camera_editor_draw) come
+ * later. Stripped
  * like camera_c_stripped_pers.
  * Measured for both: under -inline auto a plain static lens reset before free_camera_update_by_pad and a plain static easing step
- * before free_camera_save_key create these two words and free_camera_update_by_pad and free_camera_update_playback still match, but free_camera_editor_input then
+ * before free_camera_save_key create these two words and free_camera_update_by_pad and free_camera_update_playback still match,
+ * but free_camera_editor_input then
  * inlines four functions that retail calls, so the file keeps -inline on,noauto and the helpers stay calls. */
 static f32 camera_c_stripped_half(f32 value) {
     return value * 0.5f;

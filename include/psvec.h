@@ -77,7 +77,8 @@ static inline void psvec_scale_add(const register void *acc, const register void
 }
 
 /* d = a - b; out = b + d * s (the interpolation kernel: accessory_update_jody_hair, accessory_push_nodes_from_sphere) */
-static inline void psvec_sub_scale_add(const register void *a, const register void *b, register f32 s, register void *d, register void *out) {
+static inline void psvec_sub_scale_add(
+    const register void *a, const register void *b, register f32 s, register void *d, register void *out) {
     register f32 axy, bxy, az, bz;
     asm {
         psq_l axy, 0(a), 0, 0

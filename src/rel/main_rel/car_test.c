@@ -283,8 +283,9 @@ void car_test_draw_hud(CarTest *test) {
 
     if (test->flags & CAR_TEST_LOW_MEMORY) {
         font_set_pos(160.0f, 100.0f);
-        font_printf("\x82\xad\x82\xe9\x82\xdc\x83\x54\x83\x43\x83\x59\x82\xaa\x82\xa8\x82\xa8\x82\xab\x82\xb7\x82\xac\x82\xc4\x83\x71\x81\x5b\x83\x76\n"
-                    "\x82\xb1\x82\xa6\x82\xbf\x82\xe1\x82\xa2\x82\xdc\x82\xb5\x82\xbd\x81\x49\n");
+        font_printf(
+            "\x82\xad\x82\xe9\x82\xdc\x83\x54\x83\x43\x83\x59\x82\xaa\x82\xa8\x82\xa8\x82\xab\x82\xb7\x82\xac\x82\xc4\x83\x71\x81\x5b\x83\x76\n"
+            "\x82\xb1\x82\xa6\x82\xbf\x82\xe1\x82\xa2\x82\xdc\x82\xb5\x82\xbd\x81\x49\n");
         return;
     }
     if (PAD_BIT(pad_buttons[1].held.buttons, PAD_Y)) {
@@ -818,8 +819,10 @@ void car_test_update_lights(void) {
     mathutil_mtxA_rotate_z(car_test_scene->lights->rot_z);
     mathutil_mtxA_tf_point(&v, &v);
 
-    if (PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_UP) || PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_LEFT) || PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_DOWN) || PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_RIGHT) ||
-        PAD_BIT(pad_buttons[1].held.analog, PAD_TRIGGER_L) || PAD_BIT(pad_buttons[1].held.analog, PAD_TRIGGER_R) || PAD_BIT(pad_buttons[1].held.buttons, PAD_A)) {
+    if (PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_UP) || PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_LEFT) ||
+        PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_DOWN) || PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_RIGHT) ||
+        PAD_BIT(pad_buttons[1].held.analog, PAD_TRIGGER_L) || PAD_BIT(pad_buttons[1].held.analog, PAD_TRIGGER_R) ||
+        PAD_BIT(pad_buttons[1].held.buttons, PAD_A)) {
         Vec3 origin = {0.0f, 0.0f, 0.0f};
         GXColor green = {0x00, 0xFF, 0x00, 0xFF};
         GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};

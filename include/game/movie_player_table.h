@@ -52,7 +52,8 @@ extern const char *(*movie_mwPlyGetSlFname_func)(MwsPlayer *player, int index); 
 extern void (*movie_mwPlyStartAfs_func)(MwsPlayer *player, int partition, int file); /* mwPlyStartAfs */
 extern void (*movie_mwPlyFxCnvFrmARGB8888_func)(MwsPlayer *player, MwsFrame *frame, void *output); /* mwPlyFxCnvFrmARGB8888 */
 extern void (*movie_mwPlyFxCnvFrmYUV422_func)(MwsPlayer *player, MwsFrame *frame, void *output); /* mwPlyFxCnvFrmYUV422 */
-extern void (*movie_mwPlyFxCnvFrmY84C44_func)(MwsPlayer *player, MwsFrame *frame, void *luma, void *chroma); /* mwPlyFxCnvFrmYUV422TwoPlane */
+extern void (*movie_mwPlyFxCnvFrmY84C44_func)(
+    MwsPlayer *player, MwsFrame *frame, void *luma, void *chroma); /* mwPlyFxCnvFrmYUV422TwoPlane */
 extern void (*movie_mwPlyFxSetOutBufSize_func)(MwsPlayer *player, int width, int height); /* mwPlyFxSetOutBufSize */
 extern void (*movie_mwPlyFxGetOutBufSize_func)(MwsPlayer *player, s32 *width, s32 *height); /* mwPlyFxGetOutBufSize */
 extern void (*movie_mwPlyFxSetCompoMode_func)(MwsPlayer *player, int mode); /* mwPlyFxSetCompoMode */

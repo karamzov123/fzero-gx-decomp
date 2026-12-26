@@ -32,1129 +32,1349 @@ BitmapHeap bitmap_heaps[3] __attribute__((aligned(8))) = {
 BitmapResource bitmap_records[188] __attribute__((aligned(4))) = {
 {
     0x00000000U,
-    {"bmp_e/bmp_com.tpl.lz", "bmp_g/bmp_com.tpl.lz", "bmp_f/bmp_com.tpl.lz", "bmp_s/bmp_com.tpl.lz", "bmp_i/bmp_com.tpl.lz", "bmp/bmp_com.tpl.lz", "BMP_COM"},
+    {"bmp_e/bmp_com.tpl.lz", "bmp_g/bmp_com.tpl.lz", "bmp_f/bmp_com.tpl.lz", "bmp_s/bmp_com.tpl.lz",
+        "bmp_i/bmp_com.tpl.lz", "bmp/bmp_com.tpl.lz", "BMP_COM"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_adv.tpl.lz", "bmp_g/bmp_adv.tpl.lz", "bmp_f/bmp_adv.tpl.lz", "bmp_s/bmp_adv.tpl.lz", "bmp_i/bmp_adv.tpl.lz", "bmp/bmp_adv.tpl.lz", "BMP_ADV"},
+    {"bmp_e/bmp_adv.tpl.lz", "bmp_g/bmp_adv.tpl.lz", "bmp_f/bmp_adv.tpl.lz", "bmp_s/bmp_adv.tpl.lz",
+        "bmp_i/bmp_adv.tpl.lz", "bmp/bmp_adv.tpl.lz", "BMP_ADV"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_advac.tpl.lz", "bmp_g/bmp_advac.tpl.lz", "bmp_f/bmp_advac.tpl.lz", "bmp_s/bmp_advac.tpl.lz", "bmp_i/bmp_advac.tpl.lz", "bmp/bmp_advac.tpl.lz", "BMP_ADVAC"},
+    {"bmp_e/bmp_advac.tpl.lz", "bmp_g/bmp_advac.tpl.lz", "bmp_f/bmp_advac.tpl.lz", "bmp_s/bmp_advac.tpl.lz",
+        "bmp_i/bmp_advac.tpl.lz", "bmp/bmp_advac.tpl.lz", "BMP_ADVAC"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_advgc.tpl.lz", "bmp_g/bmp_advgc.tpl.lz", "bmp_f/bmp_advgc.tpl.lz", "bmp_s/bmp_advgc.tpl.lz", "bmp_i/bmp_advgc.tpl.lz", "bmp/bmp_advgc.tpl.lz", "BMP_ADVGC"},
+    {"bmp_e/bmp_advgc.tpl.lz", "bmp_g/bmp_advgc.tpl.lz", "bmp_f/bmp_advgc.tpl.lz", "bmp_s/bmp_advgc.tpl.lz",
+        "bmp_i/bmp_advgc.tpl.lz", "bmp/bmp_advgc.tpl.lz", "BMP_ADVGC"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_arobin.tpl", "bmp_g/cardt/bmp_cardt_arobin.tpl", "bmp_f/cardt/bmp_cardt_arobin.tpl", "bmp_s/cardt/bmp_cardt_arobin.tpl", "bmp_i/cardt/bmp_cardt_arobin.tpl", "bmp/cardt/bmp_cardt_arobin.tpl", "BMP_CARDT_AROBIN"},
+    {"bmp_e/cardt/bmp_cardt_arobin.tpl", "bmp_g/cardt/bmp_cardt_arobin.tpl", "bmp_f/cardt/bmp_cardt_arobin.tpl",
+        "bmp_s/cardt/bmp_cardt_arobin.tpl", "bmp_i/cardt/bmp_cardt_arobin.tpl", "bmp/cardt/bmp_cardt_arobin.tpl", "BMP_CARDT_AROBIN"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_bbull.tpl", "bmp_g/cardt/bmp_cardt_bbull.tpl", "bmp_f/cardt/bmp_cardt_bbull.tpl", "bmp_s/cardt/bmp_cardt_bbull.tpl", "bmp_i/cardt/bmp_cardt_bbull.tpl", "bmp/cardt/bmp_cardt_bbull.tpl", "BMP_CARDT_BBULL"},
+    {"bmp_e/cardt/bmp_cardt_bbull.tpl", "bmp_g/cardt/bmp_cardt_bbull.tpl", "bmp_f/cardt/bmp_cardt_bbull.tpl",
+        "bmp_s/cardt/bmp_cardt_bbull.tpl", "bmp_i/cardt/bmp_cardt_bbull.tpl", "bmp/cardt/bmp_cardt_bbull.tpl", "BMP_CARDT_BBULL"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_bfalcon.tpl", "bmp_g/cardt/bmp_cardt_bfalcon.tpl", "bmp_f/cardt/bmp_cardt_bfalcon.tpl", "bmp_s/cardt/bmp_cardt_bfalcon.tpl", "bmp_i/cardt/bmp_cardt_bfalcon.tpl", "bmp/cardt/bmp_cardt_bfalcon.tpl", "BMP_CARDT_BFALCON"},
+    {"bmp_e/cardt/bmp_cardt_bfalcon.tpl", "bmp_g/cardt/bmp_cardt_bfalcon.tpl", "bmp_f/cardt/bmp_cardt_bfalcon.tpl",
+        "bmp_s/cardt/bmp_cardt_bfalcon.tpl", "bmp_i/cardt/bmp_cardt_bfalcon.tpl", "bmp/cardt/bmp_cardt_bfalcon.tpl", "BMP_CARDT_BFALCON"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_bfang.tpl", "bmp_g/cardt/bmp_cardt_bfang.tpl", "bmp_f/cardt/bmp_cardt_bfang.tpl", "bmp_s/cardt/bmp_cardt_bfang.tpl", "bmp_i/cardt/bmp_cardt_bfang.tpl", "bmp/cardt/bmp_cardt_bfang.tpl", "BMP_CARDT_BFANG"},
+    {"bmp_e/cardt/bmp_cardt_bfang.tpl", "bmp_g/cardt/bmp_cardt_bfang.tpl", "bmp_f/cardt/bmp_cardt_bfang.tpl",
+        "bmp_s/cardt/bmp_cardt_bfang.tpl", "bmp_i/cardt/bmp_cardt_bfang.tpl", "bmp/cardt/bmp_cardt_bfang.tpl", "BMP_CARDT_BFANG"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_cbear.tpl", "bmp_g/cardt/bmp_cardt_cbear.tpl", "bmp_f/cardt/bmp_cardt_cbear.tpl", "bmp_s/cardt/bmp_cardt_cbear.tpl", "bmp_i/cardt/bmp_cardt_cbear.tpl", "bmp/cardt/bmp_cardt_cbear.tpl", "BMP_CARDT_CBEAR"},
+    {"bmp_e/cardt/bmp_cardt_cbear.tpl", "bmp_g/cardt/bmp_cardt_cbear.tpl", "bmp_f/cardt/bmp_cardt_cbear.tpl",
+        "bmp_s/cardt/bmp_cardt_cbear.tpl", "bmp_i/cardt/bmp_cardt_cbear.tpl", "bmp/cardt/bmp_cardt_cbear.tpl", "BMP_CARDT_CBEAR"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_custom.tpl", "bmp_g/cardt/bmp_cardt_custom.tpl", "bmp_f/cardt/bmp_cardt_custom.tpl", "bmp_s/cardt/bmp_cardt_custom.tpl", "bmp_i/cardt/bmp_cardt_custom.tpl", "bmp/cardt/bmp_cardt_custom.tpl", "BMP_CARDT_CUSTOM"},
+    {"bmp_e/cardt/bmp_cardt_custom.tpl", "bmp_g/cardt/bmp_cardt_custom.tpl", "bmp_f/cardt/bmp_cardt_custom.tpl",
+        "bmp_s/cardt/bmp_cardt_custom.tpl", "bmp_i/cardt/bmp_cardt_custom.tpl", "bmp/cardt/bmp_cardt_custom.tpl", "BMP_CARDT_CUSTOM"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_danc.tpl", "bmp_g/cardt/bmp_cardt_danc.tpl", "bmp_f/cardt/bmp_cardt_danc.tpl", "bmp_s/cardt/bmp_cardt_danc.tpl", "bmp_i/cardt/bmp_cardt_danc.tpl", "bmp/cardt/bmp_cardt_danc.tpl", "BMP_CARDT_DANC"},
+    {"bmp_e/cardt/bmp_cardt_danc.tpl", "bmp_g/cardt/bmp_cardt_danc.tpl", "bmp_f/cardt/bmp_cardt_danc.tpl",
+        "bmp_s/cardt/bmp_cardt_danc.tpl", "bmp_i/cardt/bmp_cardt_danc.tpl", "bmp/cardt/bmp_cardt_danc.tpl", "BMP_CARDT_DANC"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_darks.tpl", "bmp_g/cardt/bmp_cardt_darks.tpl", "bmp_f/cardt/bmp_cardt_darks.tpl", "bmp_s/cardt/bmp_cardt_darks.tpl", "bmp_i/cardt/bmp_cardt_darks.tpl", "bmp/cardt/bmp_cardt_darks.tpl", "BMP_CARDT_DARKS"},
+    {"bmp_e/cardt/bmp_cardt_darks.tpl", "bmp_g/cardt/bmp_cardt_darks.tpl", "bmp_f/cardt/bmp_cardt_darks.tpl",
+        "bmp_s/cardt/bmp_cardt_darks.tpl", "bmp_i/cardt/bmp_cardt_darks.tpl", "bmp/cardt/bmp_cardt_darks.tpl", "BMP_CARDT_DARKS"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_dclaw.tpl", "bmp_g/cardt/bmp_cardt_dclaw.tpl", "bmp_f/cardt/bmp_cardt_dclaw.tpl", "bmp_s/cardt/bmp_cardt_dclaw.tpl", "bmp_i/cardt/bmp_cardt_dclaw.tpl", "bmp/cardt/bmp_cardt_dclaw.tpl", "BMP_CARDT_DCLAW"},
+    {"bmp_e/cardt/bmp_cardt_dclaw.tpl", "bmp_g/cardt/bmp_cardt_dclaw.tpl", "bmp_f/cardt/bmp_cardt_dclaw.tpl",
+        "bmp_s/cardt/bmp_cardt_dclaw.tpl", "bmp_i/cardt/bmp_cardt_dclaw.tpl", "bmp/cardt/bmp_cardt_dclaw.tpl", "BMP_CARDT_DCLAW"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_fats.tpl", "bmp_g/cardt/bmp_cardt_fats.tpl", "bmp_f/cardt/bmp_cardt_fats.tpl", "bmp_s/cardt/bmp_cardt_fats.tpl", "bmp_i/cardt/bmp_cardt_fats.tpl", "bmp/cardt/bmp_cardt_fats.tpl", "BMP_CARDT_FATS"},
+    {"bmp_e/cardt/bmp_cardt_fats.tpl", "bmp_g/cardt/bmp_cardt_fats.tpl", "bmp_f/cardt/bmp_cardt_fats.tpl",
+        "bmp_s/cardt/bmp_cardt_fats.tpl", "bmp_i/cardt/bmp_cardt_fats.tpl", "bmp/cardt/bmp_cardt_fats.tpl", "BMP_CARDT_FATS"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_fsting.tpl", "bmp_g/cardt/bmp_cardt_fsting.tpl", "bmp_f/cardt/bmp_cardt_fsting.tpl", "bmp_s/cardt/bmp_cardt_fsting.tpl", "bmp_i/cardt/bmp_cardt_fsting.tpl", "bmp/cardt/bmp_cardt_fsting.tpl", "BMP_CARDT_FSTING"},
+    {"bmp_e/cardt/bmp_cardt_fsting.tpl", "bmp_g/cardt/bmp_cardt_fsting.tpl", "bmp_f/cardt/bmp_cardt_fsting.tpl",
+        "bmp_s/cardt/bmp_cardt_fsting.tpl", "bmp_i/cardt/bmp_cardt_fsting.tpl", "bmp/cardt/bmp_cardt_fsting.tpl", "BMP_CARDT_FSTING"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_gfox.tpl", "bmp_g/cardt/bmp_cardt_gfox.tpl", "bmp_f/cardt/bmp_cardt_gfox.tpl", "bmp_s/cardt/bmp_cardt_gfox.tpl", "bmp_i/cardt/bmp_cardt_gfox.tpl", "bmp/cardt/bmp_cardt_gfox.tpl", "BMP_CARDT_GFOX"},
+    {"bmp_e/cardt/bmp_cardt_gfox.tpl", "bmp_g/cardt/bmp_cardt_gfox.tpl", "bmp_f/cardt/bmp_cardt_gfox.tpl",
+        "bmp_s/cardt/bmp_cardt_gfox.tpl", "bmp_i/cardt/bmp_cardt_gfox.tpl", "bmp/cardt/bmp_cardt_gfox.tpl", "BMP_CARDT_GFOX"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_gpan.tpl", "bmp_g/cardt/bmp_cardt_gpan.tpl", "bmp_f/cardt/bmp_cardt_gpan.tpl", "bmp_s/cardt/bmp_cardt_gpan.tpl", "bmp_i/cardt/bmp_cardt_gpan.tpl", "bmp/cardt/bmp_cardt_gpan.tpl", "BMP_CARDT_GPAN"},
+    {"bmp_e/cardt/bmp_cardt_gpan.tpl", "bmp_g/cardt/bmp_cardt_gpan.tpl", "bmp_f/cardt/bmp_cardt_gpan.tpl",
+        "bmp_s/cardt/bmp_cardt_gpan.tpl", "bmp_i/cardt/bmp_cardt_gpan.tpl", "bmp/cardt/bmp_cardt_gpan.tpl", "BMP_CARDT_GPAN"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_gstar.tpl", "bmp_g/cardt/bmp_cardt_gstar.tpl", "bmp_f/cardt/bmp_cardt_gstar.tpl", "bmp_s/cardt/bmp_cardt_gstar.tpl", "bmp_i/cardt/bmp_cardt_gstar.tpl", "bmp/cardt/bmp_cardt_gstar.tpl", "BMP_CARDT_GSTAR"},
+    {"bmp_e/cardt/bmp_cardt_gstar.tpl", "bmp_g/cardt/bmp_cardt_gstar.tpl", "bmp_f/cardt/bmp_cardt_gstar.tpl",
+        "bmp_s/cardt/bmp_cardt_gstar.tpl", "bmp_i/cardt/bmp_cardt_gstar.tpl", "bmp/cardt/bmp_cardt_gstar.tpl", "BMP_CARDT_GSTAR"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_gtaxi.tpl", "bmp_g/cardt/bmp_cardt_gtaxi.tpl", "bmp_f/cardt/bmp_cardt_gtaxi.tpl", "bmp_s/cardt/bmp_cardt_gtaxi.tpl", "bmp_i/cardt/bmp_cardt_gtaxi.tpl", "bmp/cardt/bmp_cardt_gtaxi.tpl", "BMP_CARDT_GTAXI"},
+    {"bmp_e/cardt/bmp_cardt_gtaxi.tpl", "bmp_g/cardt/bmp_cardt_gtaxi.tpl", "bmp_f/cardt/bmp_cardt_gtaxi.tpl",
+        "bmp_s/cardt/bmp_cardt_gtaxi.tpl", "bmp_i/cardt/bmp_cardt_gtaxi.tpl", "bmp/cardt/bmp_cardt_gtaxi.tpl", "BMP_CARDT_GTAXI"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_hhawk.tpl", "bmp_g/cardt/bmp_cardt_hhawk.tpl", "bmp_f/cardt/bmp_cardt_hhawk.tpl", "bmp_s/cardt/bmp_cardt_hhawk.tpl", "bmp_i/cardt/bmp_cardt_hhawk.tpl", "bmp/cardt/bmp_cardt_hhawk.tpl", "BMP_CARDT_HHAWK"},
+    {"bmp_e/cardt/bmp_cardt_hhawk.tpl", "bmp_g/cardt/bmp_cardt_hhawk.tpl", "bmp_f/cardt/bmp_cardt_hhawk.tpl",
+        "bmp_s/cardt/bmp_cardt_hhawk.tpl", "bmp_i/cardt/bmp_cardt_hhawk.tpl", "bmp/cardt/bmp_cardt_hhawk.tpl", "BMP_CARDT_HHAWK"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_hspeed.tpl", "bmp_g/cardt/bmp_cardt_hspeed.tpl", "bmp_f/cardt/bmp_cardt_hspeed.tpl", "bmp_s/cardt/bmp_cardt_hspeed.tpl", "bmp_i/cardt/bmp_cardt_hspeed.tpl", "bmp/cardt/bmp_cardt_hspeed.tpl", "BMP_CARDT_HSPEED"},
+    {"bmp_e/cardt/bmp_cardt_hspeed.tpl", "bmp_g/cardt/bmp_cardt_hspeed.tpl", "bmp_f/cardt/bmp_cardt_hspeed.tpl",
+        "bmp_s/cardt/bmp_cardt_hspeed.tpl", "bmp_i/cardt/bmp_cardt_hspeed.tpl", "bmp/cardt/bmp_cardt_hspeed.tpl", "BMP_CARDT_HSPEED"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_itiger.tpl", "bmp_g/cardt/bmp_cardt_itiger.tpl", "bmp_f/cardt/bmp_cardt_itiger.tpl", "bmp_s/cardt/bmp_cardt_itiger.tpl", "bmp_i/cardt/bmp_cardt_itiger.tpl", "bmp/cardt/bmp_cardt_itiger.tpl", "BMP_CARDT_ITIGER"},
+    {"bmp_e/cardt/bmp_cardt_itiger.tpl", "bmp_g/cardt/bmp_cardt_itiger.tpl", "bmp_f/cardt/bmp_cardt_itiger.tpl",
+        "bmp_s/cardt/bmp_cardt_itiger.tpl", "bmp_i/cardt/bmp_cardt_itiger.tpl", "bmp/cardt/bmp_cardt_itiger.tpl", "BMP_CARDT_ITIGER"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_kmete.tpl", "bmp_g/cardt/bmp_cardt_kmete.tpl", "bmp_f/cardt/bmp_cardt_kmete.tpl", "bmp_s/cardt/bmp_cardt_kmete.tpl", "bmp_i/cardt/bmp_cardt_kmete.tpl", "bmp/cardt/bmp_cardt_kmete.tpl", "BMP_CARDT_KMETE"},
+    {"bmp_e/cardt/bmp_cardt_kmete.tpl", "bmp_g/cardt/bmp_cardt_kmete.tpl", "bmp_f/cardt/bmp_cardt_kmete.tpl",
+        "bmp_s/cardt/bmp_cardt_kmete.tpl", "bmp_i/cardt/bmp_cardt_kmete.tpl", "bmp/cardt/bmp_cardt_kmete.tpl", "BMP_CARDT_KMETE"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_lwy.tpl", "bmp_g/cardt/bmp_cardt_lwy.tpl", "bmp_f/cardt/bmp_cardt_lwy.tpl", "bmp_s/cardt/bmp_cardt_lwy.tpl", "bmp_i/cardt/bmp_cardt_lwy.tpl", "bmp/cardt/bmp_cardt_lwy.tpl", "BMP_CARDT_LWY"},
+    {"bmp_e/cardt/bmp_cardt_lwy.tpl", "bmp_g/cardt/bmp_cardt_lwy.tpl", "bmp_f/cardt/bmp_cardt_lwy.tpl",
+        "bmp_s/cardt/bmp_cardt_lwy.tpl", "bmp_i/cardt/bmp_cardt_lwy.tpl", "bmp/cardt/bmp_cardt_lwy.tpl", "BMP_CARDT_LWY"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_mgull.tpl", "bmp_g/cardt/bmp_cardt_mgull.tpl", "bmp_f/cardt/bmp_cardt_mgull.tpl", "bmp_s/cardt/bmp_cardt_mgull.tpl", "bmp_i/cardt/bmp_cardt_mgull.tpl", "bmp/cardt/bmp_cardt_mgull.tpl", "BMP_CARDT_MGULL"},
+    {"bmp_e/cardt/bmp_cardt_mgull.tpl", "bmp_g/cardt/bmp_cardt_mgull.tpl", "bmp_f/cardt/bmp_cardt_mgull.tpl",
+        "bmp_s/cardt/bmp_cardt_mgull.tpl", "bmp_i/cardt/bmp_cardt_mgull.tpl", "bmp/cardt/bmp_cardt_mgull.tpl", "BMP_CARDT_MGULL"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_mhurr.tpl", "bmp_g/cardt/bmp_cardt_mhurr.tpl", "bmp_f/cardt/bmp_cardt_mhurr.tpl", "bmp_s/cardt/bmp_cardt_mhurr.tpl", "bmp_i/cardt/bmp_cardt_mhurr.tpl", "bmp/cardt/bmp_cardt_mhurr.tpl", "BMP_CARDT_MHURR"},
+    {"bmp_e/cardt/bmp_cardt_mhurr.tpl", "bmp_g/cardt/bmp_cardt_mhurr.tpl", "bmp_f/cardt/bmp_cardt_mhurr.tpl",
+        "bmp_s/cardt/bmp_cardt_mhurr.tpl", "bmp_i/cardt/bmp_cardt_mhurr.tpl", "bmp/cardt/bmp_cardt_mhurr.tpl", "BMP_CARDT_MHURR"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_mty.tpl", "bmp_g/cardt/bmp_cardt_mty.tpl", "bmp_f/cardt/bmp_cardt_mty.tpl", "bmp_s/cardt/bmp_cardt_mty.tpl", "bmp_i/cardt/bmp_cardt_mty.tpl", "bmp/cardt/bmp_cardt_mty.tpl", "BMP_CARDT_MTY"},
+    {"bmp_e/cardt/bmp_cardt_mty.tpl", "bmp_g/cardt/bmp_cardt_mty.tpl", "bmp_f/cardt/bmp_cardt_mty.tpl",
+        "bmp_s/cardt/bmp_cardt_mty.tpl", "bmp_i/cardt/bmp_cardt_mty.tpl", "bmp/cardt/bmp_cardt_mty.tpl", "BMP_CARDT_MTY"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_mwolf.tpl", "bmp_g/cardt/bmp_cardt_mwolf.tpl", "bmp_f/cardt/bmp_cardt_mwolf.tpl", "bmp_s/cardt/bmp_cardt_mwolf.tpl", "bmp_i/cardt/bmp_cardt_mwolf.tpl", "bmp/cardt/bmp_cardt_mwolf.tpl", "BMP_CARDT_MWOLF"},
+    {"bmp_e/cardt/bmp_cardt_mwolf.tpl", "bmp_g/cardt/bmp_cardt_mwolf.tpl", "bmp_f/cardt/bmp_cardt_mwolf.tpl",
+        "bmp_s/cardt/bmp_cardt_mwolf.tpl", "bmp_i/cardt/bmp_cardt_mwolf.tpl", "bmp/cardt/bmp_cardt_mwolf.tpl", "BMP_CARDT_MWOLF"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_nthun.tpl", "bmp_g/cardt/bmp_cardt_nthun.tpl", "bmp_f/cardt/bmp_cardt_nthun.tpl", "bmp_s/cardt/bmp_cardt_nthun.tpl", "bmp_i/cardt/bmp_cardt_nthun.tpl", "bmp/cardt/bmp_cardt_nthun.tpl", "BMP_CARDT_NTHUN"},
+    {"bmp_e/cardt/bmp_cardt_nthun.tpl", "bmp_g/cardt/bmp_cardt_nthun.tpl", "bmp_f/cardt/bmp_cardt_nthun.tpl",
+        "bmp_s/cardt/bmp_cardt_nthun.tpl", "bmp_i/cardt/bmp_cardt_nthun.tpl", "bmp/cardt/bmp_cardt_nthun.tpl", "BMP_CARDT_NTHUN"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_pinks.tpl", "bmp_g/cardt/bmp_cardt_pinks.tpl", "bmp_f/cardt/bmp_cardt_pinks.tpl", "bmp_s/cardt/bmp_cardt_pinks.tpl", "bmp_i/cardt/bmp_cardt_pinks.tpl", "bmp/cardt/bmp_cardt_pinks.tpl", "BMP_CARDT_PINKS"},
+    {"bmp_e/cardt/bmp_cardt_pinks.tpl", "bmp_g/cardt/bmp_cardt_pinks.tpl", "bmp_f/cardt/bmp_cardt_pinks.tpl",
+        "bmp_s/cardt/bmp_cardt_pinks.tpl", "bmp_i/cardt/bmp_cardt_pinks.tpl", "bmp/cardt/bmp_cardt_pinks.tpl", "BMP_CARDT_PINKS"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_prabbit.tpl", "bmp_g/cardt/bmp_cardt_prabbit.tpl", "bmp_f/cardt/bmp_cardt_prabbit.tpl", "bmp_s/cardt/bmp_cardt_prabbit.tpl", "bmp_i/cardt/bmp_cardt_prabbit.tpl", "bmp/cardt/bmp_cardt_prabbit.tpl", "BMP_CARDT_PRABBIT"},
+    {"bmp_e/cardt/bmp_cardt_prabbit.tpl", "bmp_g/cardt/bmp_cardt_prabbit.tpl", "bmp_f/cardt/bmp_cardt_prabbit.tpl",
+        "bmp_s/cardt/bmp_cardt_prabbit.tpl", "bmp_i/cardt/bmp_cardt_prabbit.tpl", "bmp/cardt/bmp_cardt_prabbit.tpl", "BMP_CARDT_PRABBIT"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_qmete.tpl", "bmp_g/cardt/bmp_cardt_qmete.tpl", "bmp_f/cardt/bmp_cardt_qmete.tpl", "bmp_s/cardt/bmp_cardt_qmete.tpl", "bmp_i/cardt/bmp_cardt_qmete.tpl", "bmp/cardt/bmp_cardt_qmete.tpl", "BMP_CARDT_QMETE"},
+    {"bmp_e/cardt/bmp_cardt_qmete.tpl", "bmp_g/cardt/bmp_cardt_qmete.tpl", "bmp_f/cardt/bmp_cardt_qmete.tpl",
+        "bmp_s/cardt/bmp_cardt_qmete.tpl", "bmp_i/cardt/bmp_cardt_qmete.tpl", "bmp/cardt/bmp_cardt_qmete.tpl", "BMP_CARDT_QMETE"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_rainp.tpl", "bmp_g/cardt/bmp_cardt_rainp.tpl", "bmp_f/cardt/bmp_cardt_rainp.tpl", "bmp_s/cardt/bmp_cardt_rainp.tpl", "bmp_i/cardt/bmp_cardt_rainp.tpl", "bmp/cardt/bmp_cardt_rainp.tpl", "BMP_CARDT_RAINP"},
+    {"bmp_e/cardt/bmp_cardt_rainp.tpl", "bmp_g/cardt/bmp_cardt_rainp.tpl", "bmp_f/cardt/bmp_cardt_rainp.tpl",
+        "bmp_s/cardt/bmp_cardt_rainp.tpl", "bmp_i/cardt/bmp_cardt_rainp.tpl", "bmp/cardt/bmp_cardt_rainp.tpl", "BMP_CARDT_RAINP"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_rgaze.tpl", "bmp_g/cardt/bmp_cardt_rgaze.tpl", "bmp_f/cardt/bmp_cardt_rgaze.tpl", "bmp_s/cardt/bmp_cardt_rgaze.tpl", "bmp_i/cardt/bmp_cardt_rgaze.tpl", "bmp/cardt/bmp_cardt_rgaze.tpl", "BMP_CARDT_RGAZE"},
+    {"bmp_e/cardt/bmp_cardt_rgaze.tpl", "bmp_g/cardt/bmp_cardt_rgaze.tpl", "bmp_f/cardt/bmp_cardt_rgaze.tpl",
+        "bmp_s/cardt/bmp_cardt_rgaze.tpl", "bmp_i/cardt/bmp_cardt_rgaze.tpl", "bmp/cardt/bmp_cardt_rgaze.tpl", "BMP_CARDT_RGAZE"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_rrock.tpl", "bmp_g/cardt/bmp_cardt_rrock.tpl", "bmp_f/cardt/bmp_cardt_rrock.tpl", "bmp_s/cardt/bmp_cardt_rrock.tpl", "bmp_i/cardt/bmp_cardt_rrock.tpl", "bmp/cardt/bmp_cardt_rrock.tpl", "BMP_CARDT_RROCK"},
+    {"bmp_e/cardt/bmp_cardt_rrock.tpl", "bmp_g/cardt/bmp_cardt_rrock.tpl", "bmp_f/cardt/bmp_cardt_rrock.tpl",
+        "bmp_s/cardt/bmp_cardt_rrock.tpl", "bmp_i/cardt/bmp_cardt_rrock.tpl", "bmp/cardt/bmp_cardt_rrock.tpl", "BMP_CARDT_RROCK"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_sang.tpl", "bmp_g/cardt/bmp_cardt_sang.tpl", "bmp_f/cardt/bmp_cardt_sang.tpl", "bmp_s/cardt/bmp_cardt_sang.tpl", "bmp_i/cardt/bmp_cardt_sang.tpl", "bmp/cardt/bmp_cardt_sang.tpl", "BMP_CARDT_SANG"},
+    {"bmp_e/cardt/bmp_cardt_sang.tpl", "bmp_g/cardt/bmp_cardt_sang.tpl", "bmp_f/cardt/bmp_cardt_sang.tpl",
+        "bmp_s/cardt/bmp_cardt_sang.tpl", "bmp_i/cardt/bmp_cardt_sang.tpl", "bmp/cardt/bmp_cardt_sang.tpl", "BMP_CARDT_SANG"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_scarp.tpl", "bmp_g/cardt/bmp_cardt_scarp.tpl", "bmp_f/cardt/bmp_cardt_scarp.tpl", "bmp_s/cardt/bmp_cardt_scarp.tpl", "bmp_i/cardt/bmp_cardt_scarp.tpl", "bmp/cardt/bmp_cardt_scarp.tpl", "BMP_CARDT_SCARP"},
+    {"bmp_e/cardt/bmp_cardt_scarp.tpl", "bmp_g/cardt/bmp_cardt_scarp.tpl", "bmp_f/cardt/bmp_cardt_scarp.tpl",
+        "bmp_s/cardt/bmp_cardt_scarp.tpl", "bmp_i/cardt/bmp_cardt_scarp.tpl", "bmp/cardt/bmp_cardt_scarp.tpl", "BMP_CARDT_SCARP"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_smoon.tpl", "bmp_g/cardt/bmp_cardt_smoon.tpl", "bmp_f/cardt/bmp_cardt_smoon.tpl", "bmp_s/cardt/bmp_cardt_smoon.tpl", "bmp_i/cardt/bmp_cardt_smoon.tpl", "bmp/cardt/bmp_cardt_smoon.tpl", "BMP_CARDT_SMOON"},
+    {"bmp_e/cardt/bmp_cardt_smoon.tpl", "bmp_g/cardt/bmp_cardt_smoon.tpl", "bmp_f/cardt/bmp_cardt_smoon.tpl",
+        "bmp_s/cardt/bmp_cardt_smoon.tpl", "bmp_i/cardt/bmp_cardt_smoon.tpl", "bmp/cardt/bmp_cardt_smoon.tpl", "BMP_CARDT_SMOON"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_sphan.tpl", "bmp_g/cardt/bmp_cardt_sphan.tpl", "bmp_f/cardt/bmp_cardt_sphan.tpl", "bmp_s/cardt/bmp_cardt_sphan.tpl", "bmp_i/cardt/bmp_cardt_sphan.tpl", "bmp/cardt/bmp_cardt_sphan.tpl", "BMP_CARDT_SPHAN"},
+    {"bmp_e/cardt/bmp_cardt_sphan.tpl", "bmp_g/cardt/bmp_cardt_sphan.tpl", "bmp_f/cardt/bmp_cardt_sphan.tpl",
+        "bmp_s/cardt/bmp_cardt_sphan.tpl", "bmp_i/cardt/bmp_cardt_sphan.tpl", "bmp/cardt/bmp_cardt_sphan.tpl", "BMP_CARDT_SPHAN"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_spira.tpl", "bmp_g/cardt/bmp_cardt_spira.tpl", "bmp_f/cardt/bmp_cardt_spira.tpl", "bmp_s/cardt/bmp_cardt_spira.tpl", "bmp_i/cardt/bmp_cardt_spira.tpl", "bmp/cardt/bmp_cardt_spira.tpl", "BMP_CARDT_SPIRA"},
+    {"bmp_e/cardt/bmp_cardt_spira.tpl", "bmp_g/cardt/bmp_cardt_spira.tpl", "bmp_f/cardt/bmp_cardt_spira.tpl",
+        "bmp_s/cardt/bmp_cardt_spira.tpl", "bmp_i/cardt/bmp_cardt_spira.tpl", "bmp/cardt/bmp_cardt_spira.tpl", "BMP_CARDT_SPIRA"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_srat.tpl", "bmp_g/cardt/bmp_cardt_srat.tpl", "bmp_f/cardt/bmp_cardt_srat.tpl", "bmp_s/cardt/bmp_cardt_srat.tpl", "bmp_i/cardt/bmp_cardt_srat.tpl", "bmp/cardt/bmp_cardt_srat.tpl", "BMP_CARDT_SRAT"},
+    {"bmp_e/cardt/bmp_cardt_srat.tpl", "bmp_g/cardt/bmp_cardt_srat.tpl", "bmp_f/cardt/bmp_cardt_srat.tpl",
+        "bmp_s/cardt/bmp_cardt_srat.tpl", "bmp_i/cardt/bmp_cardt_srat.tpl", "bmp/cardt/bmp_cardt_srat.tpl", "BMP_CARDT_SRAT"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_tnori.tpl", "bmp_g/cardt/bmp_cardt_tnori.tpl", "bmp_f/cardt/bmp_cardt_tnori.tpl", "bmp_s/cardt/bmp_cardt_tnori.tpl", "bmp_i/cardt/bmp_cardt_tnori.tpl", "bmp/cardt/bmp_cardt_tnori.tpl", "BMP_CARDT_TNORI"},
+    {"bmp_e/cardt/bmp_cardt_tnori.tpl", "bmp_g/cardt/bmp_cardt_tnori.tpl", "bmp_f/cardt/bmp_cardt_tnori.tpl",
+        "bmp_s/cardt/bmp_cardt_tnori.tpl", "bmp_i/cardt/bmp_cardt_tnori.tpl", "bmp/cardt/bmp_cardt_tnori.tpl", "BMP_CARDT_TNORI"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_wboar.tpl", "bmp_g/cardt/bmp_cardt_wboar.tpl", "bmp_f/cardt/bmp_cardt_wboar.tpl", "bmp_s/cardt/bmp_cardt_wboar.tpl", "bmp_i/cardt/bmp_cardt_wboar.tpl", "bmp/cardt/bmp_cardt_wboar.tpl", "BMP_CARDT_WBOAR"},
+    {"bmp_e/cardt/bmp_cardt_wboar.tpl", "bmp_g/cardt/bmp_cardt_wboar.tpl", "bmp_f/cardt/bmp_cardt_wboar.tpl",
+        "bmp_s/cardt/bmp_cardt_wboar.tpl", "bmp_i/cardt/bmp_cardt_wboar.tpl", "bmp/cardt/bmp_cardt_wboar.tpl", "BMP_CARDT_WBOAR"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_wcat.tpl", "bmp_g/cardt/bmp_cardt_wcat.tpl", "bmp_f/cardt/bmp_cardt_wcat.tpl", "bmp_s/cardt/bmp_cardt_wcat.tpl", "bmp_i/cardt/bmp_cardt_wcat.tpl", "bmp/cardt/bmp_cardt_wcat.tpl", "BMP_CARDT_WCAT"},
+    {"bmp_e/cardt/bmp_cardt_wcat.tpl", "bmp_g/cardt/bmp_cardt_wcat.tpl", "bmp_f/cardt/bmp_cardt_wcat.tpl",
+        "bmp_s/cardt/bmp_cardt_wcat.tpl", "bmp_i/cardt/bmp_cardt_wcat.tpl", "bmp/cardt/bmp_cardt_wcat.tpl", "BMP_CARDT_WCAT"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_wgoose.tpl", "bmp_g/cardt/bmp_cardt_wgoose.tpl", "bmp_f/cardt/bmp_cardt_wgoose.tpl", "bmp_s/cardt/bmp_cardt_wgoose.tpl", "bmp_i/cardt/bmp_cardt_wgoose.tpl", "bmp/cardt/bmp_cardt_wgoose.tpl", "BMP_CARDT_WGOOSE"},
+    {"bmp_e/cardt/bmp_cardt_wgoose.tpl", "bmp_g/cardt/bmp_cardt_wgoose.tpl", "bmp_f/cardt/bmp_cardt_wgoose.tpl",
+        "bmp_s/cardt/bmp_cardt_wgoose.tpl", "bmp_i/cardt/bmp_cardt_wgoose.tpl", "bmp/cardt/bmp_cardt_wgoose.tpl", "BMP_CARDT_WGOOSE"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/cardt/bmp_cardt_wwasp.tpl", "bmp_g/cardt/bmp_cardt_wwasp.tpl", "bmp_f/cardt/bmp_cardt_wwasp.tpl", "bmp_s/cardt/bmp_cardt_wwasp.tpl", "bmp_i/cardt/bmp_cardt_wwasp.tpl", "bmp/cardt/bmp_cardt_wwasp.tpl", "BMP_CARDT_WWASP"},
+    {"bmp_e/cardt/bmp_cardt_wwasp.tpl", "bmp_g/cardt/bmp_cardt_wwasp.tpl", "bmp_f/cardt/bmp_cardt_wwasp.tpl",
+        "bmp_s/cardt/bmp_cardt_wwasp.tpl", "bmp_i/cardt/bmp_cardt_wwasp.tpl", "bmp/cardt/bmp_cardt_wwasp.tpl", "BMP_CARDT_WWASP"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_arobin.tpl", "bmp_g/carname/bmp_carname_arobin.tpl", "bmp_f/carname/bmp_carname_arobin.tpl", "bmp_s/carname/bmp_carname_arobin.tpl", "bmp_i/carname/bmp_carname_arobin.tpl", "bmp/carname/bmp_carname_arobin.tpl", "BMP_CARNAME_AROBIN"},
+    {"bmp_e/carname/bmp_carname_arobin.tpl", "bmp_g/carname/bmp_carname_arobin.tpl",
+        "bmp_f/carname/bmp_carname_arobin.tpl", "bmp_s/carname/bmp_carname_arobin.tpl",
+        "bmp_i/carname/bmp_carname_arobin.tpl", "bmp/carname/bmp_carname_arobin.tpl", "BMP_CARNAME_AROBIN"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_bbull.tpl", "bmp_g/carname/bmp_carname_bbull.tpl", "bmp_f/carname/bmp_carname_bbull.tpl", "bmp_s/carname/bmp_carname_bbull.tpl", "bmp_i/carname/bmp_carname_bbull.tpl", "bmp/carname/bmp_carname_bbull.tpl", "BMP_CARNAME_BBULL"},
+    {"bmp_e/carname/bmp_carname_bbull.tpl", "bmp_g/carname/bmp_carname_bbull.tpl",
+        "bmp_f/carname/bmp_carname_bbull.tpl", "bmp_s/carname/bmp_carname_bbull.tpl",
+        "bmp_i/carname/bmp_carname_bbull.tpl", "bmp/carname/bmp_carname_bbull.tpl", "BMP_CARNAME_BBULL"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_bfalcon.tpl", "bmp_g/carname/bmp_carname_bfalcon.tpl", "bmp_f/carname/bmp_carname_bfalcon.tpl", "bmp_s/carname/bmp_carname_bfalcon.tpl", "bmp_i/carname/bmp_carname_bfalcon.tpl", "bmp/carname/bmp_carname_bfalcon.tpl", "BMP_CARNAME_BFALCON"},
+    {"bmp_e/carname/bmp_carname_bfalcon.tpl", "bmp_g/carname/bmp_carname_bfalcon.tpl",
+        "bmp_f/carname/bmp_carname_bfalcon.tpl", "bmp_s/carname/bmp_carname_bfalcon.tpl",
+        "bmp_i/carname/bmp_carname_bfalcon.tpl", "bmp/carname/bmp_carname_bfalcon.tpl", "BMP_CARNAME_BFALCON"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_bfang.tpl", "bmp_g/carname/bmp_carname_bfang.tpl", "bmp_f/carname/bmp_carname_bfang.tpl", "bmp_s/carname/bmp_carname_bfang.tpl", "bmp_i/carname/bmp_carname_bfang.tpl", "bmp/carname/bmp_carname_bfang.tpl", "BMP_CARNAME_BFANG"},
+    {"bmp_e/carname/bmp_carname_bfang.tpl", "bmp_g/carname/bmp_carname_bfang.tpl",
+        "bmp_f/carname/bmp_carname_bfang.tpl", "bmp_s/carname/bmp_carname_bfang.tpl",
+        "bmp_i/carname/bmp_carname_bfang.tpl", "bmp/carname/bmp_carname_bfang.tpl", "BMP_CARNAME_BFANG"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_cbear.tpl", "bmp_g/carname/bmp_carname_cbear.tpl", "bmp_f/carname/bmp_carname_cbear.tpl", "bmp_s/carname/bmp_carname_cbear.tpl", "bmp_i/carname/bmp_carname_cbear.tpl", "bmp/carname/bmp_carname_cbear.tpl", "BMP_CARNAME_CBEAR"},
+    {"bmp_e/carname/bmp_carname_cbear.tpl", "bmp_g/carname/bmp_carname_cbear.tpl",
+        "bmp_f/carname/bmp_carname_cbear.tpl", "bmp_s/carname/bmp_carname_cbear.tpl",
+        "bmp_i/carname/bmp_carname_cbear.tpl", "bmp/carname/bmp_carname_cbear.tpl", "BMP_CARNAME_CBEAR"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_danc.tpl", "bmp_g/carname/bmp_carname_danc.tpl", "bmp_f/carname/bmp_carname_danc.tpl", "bmp_s/carname/bmp_carname_danc.tpl", "bmp_i/carname/bmp_carname_danc.tpl", "bmp/carname/bmp_carname_danc.tpl", "BMP_CARNAME_DANC"},
+    {"bmp_e/carname/bmp_carname_danc.tpl", "bmp_g/carname/bmp_carname_danc.tpl", "bmp_f/carname/bmp_carname_danc.tpl",
+        "bmp_s/carname/bmp_carname_danc.tpl", "bmp_i/carname/bmp_carname_danc.tpl", "bmp/carname/bmp_carname_danc.tpl", "BMP_CARNAME_DANC"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_darks.tpl", "bmp_g/carname/bmp_carname_darks.tpl", "bmp_f/carname/bmp_carname_darks.tpl", "bmp_s/carname/bmp_carname_darks.tpl", "bmp_i/carname/bmp_carname_darks.tpl", "bmp/carname/bmp_carname_darks.tpl", "BMP_CARNAME_DARKS"},
+    {"bmp_e/carname/bmp_carname_darks.tpl", "bmp_g/carname/bmp_carname_darks.tpl",
+        "bmp_f/carname/bmp_carname_darks.tpl", "bmp_s/carname/bmp_carname_darks.tpl",
+        "bmp_i/carname/bmp_carname_darks.tpl", "bmp/carname/bmp_carname_darks.tpl", "BMP_CARNAME_DARKS"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_dclaw.tpl", "bmp_g/carname/bmp_carname_dclaw.tpl", "bmp_f/carname/bmp_carname_dclaw.tpl", "bmp_s/carname/bmp_carname_dclaw.tpl", "bmp_i/carname/bmp_carname_dclaw.tpl", "bmp/carname/bmp_carname_dclaw.tpl", "BMP_CARNAME_DCLAW"},
+    {"bmp_e/carname/bmp_carname_dclaw.tpl", "bmp_g/carname/bmp_carname_dclaw.tpl",
+        "bmp_f/carname/bmp_carname_dclaw.tpl", "bmp_s/carname/bmp_carname_dclaw.tpl",
+        "bmp_i/carname/bmp_carname_dclaw.tpl", "bmp/carname/bmp_carname_dclaw.tpl", "BMP_CARNAME_DCLAW"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_fats.tpl", "bmp_g/carname/bmp_carname_fats.tpl", "bmp_f/carname/bmp_carname_fats.tpl", "bmp_s/carname/bmp_carname_fats.tpl", "bmp_i/carname/bmp_carname_fats.tpl", "bmp/carname/bmp_carname_fats.tpl", "BMP_CARNAME_FATS"},
+    {"bmp_e/carname/bmp_carname_fats.tpl", "bmp_g/carname/bmp_carname_fats.tpl", "bmp_f/carname/bmp_carname_fats.tpl",
+        "bmp_s/carname/bmp_carname_fats.tpl", "bmp_i/carname/bmp_carname_fats.tpl", "bmp/carname/bmp_carname_fats.tpl", "BMP_CARNAME_FATS"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_fsting.tpl", "bmp_g/carname/bmp_carname_fsting.tpl", "bmp_f/carname/bmp_carname_fsting.tpl", "bmp_s/carname/bmp_carname_fsting.tpl", "bmp_i/carname/bmp_carname_fsting.tpl", "bmp/carname/bmp_carname_fsting.tpl", "BMP_CARNAME_FSTING"},
+    {"bmp_e/carname/bmp_carname_fsting.tpl", "bmp_g/carname/bmp_carname_fsting.tpl",
+        "bmp_f/carname/bmp_carname_fsting.tpl", "bmp_s/carname/bmp_carname_fsting.tpl",
+        "bmp_i/carname/bmp_carname_fsting.tpl", "bmp/carname/bmp_carname_fsting.tpl", "BMP_CARNAME_FSTING"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_gfox.tpl", "bmp_g/carname/bmp_carname_gfox.tpl", "bmp_f/carname/bmp_carname_gfox.tpl", "bmp_s/carname/bmp_carname_gfox.tpl", "bmp_i/carname/bmp_carname_gfox.tpl", "bmp/carname/bmp_carname_gfox.tpl", "BMP_CARNAME_GFOX"},
+    {"bmp_e/carname/bmp_carname_gfox.tpl", "bmp_g/carname/bmp_carname_gfox.tpl", "bmp_f/carname/bmp_carname_gfox.tpl",
+        "bmp_s/carname/bmp_carname_gfox.tpl", "bmp_i/carname/bmp_carname_gfox.tpl", "bmp/carname/bmp_carname_gfox.tpl", "BMP_CARNAME_GFOX"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_gpan.tpl", "bmp_g/carname/bmp_carname_gpan.tpl", "bmp_f/carname/bmp_carname_gpan.tpl", "bmp_s/carname/bmp_carname_gpan.tpl", "bmp_i/carname/bmp_carname_gpan.tpl", "bmp/carname/bmp_carname_gpan.tpl", "BMP_CARNAME_GPAN"},
+    {"bmp_e/carname/bmp_carname_gpan.tpl", "bmp_g/carname/bmp_carname_gpan.tpl", "bmp_f/carname/bmp_carname_gpan.tpl",
+        "bmp_s/carname/bmp_carname_gpan.tpl", "bmp_i/carname/bmp_carname_gpan.tpl", "bmp/carname/bmp_carname_gpan.tpl", "BMP_CARNAME_GPAN"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_gstar.tpl", "bmp_g/carname/bmp_carname_gstar.tpl", "bmp_f/carname/bmp_carname_gstar.tpl", "bmp_s/carname/bmp_carname_gstar.tpl", "bmp_i/carname/bmp_carname_gstar.tpl", "bmp/carname/bmp_carname_gstar.tpl", "BMP_CARNAME_GSTAR"},
+    {"bmp_e/carname/bmp_carname_gstar.tpl", "bmp_g/carname/bmp_carname_gstar.tpl",
+        "bmp_f/carname/bmp_carname_gstar.tpl", "bmp_s/carname/bmp_carname_gstar.tpl",
+        "bmp_i/carname/bmp_carname_gstar.tpl", "bmp/carname/bmp_carname_gstar.tpl", "BMP_CARNAME_GSTAR"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_gtaxi.tpl", "bmp_g/carname/bmp_carname_gtaxi.tpl", "bmp_f/carname/bmp_carname_gtaxi.tpl", "bmp_s/carname/bmp_carname_gtaxi.tpl", "bmp_i/carname/bmp_carname_gtaxi.tpl", "bmp/carname/bmp_carname_gtaxi.tpl", "BMP_CARNAME_GTAXI"},
+    {"bmp_e/carname/bmp_carname_gtaxi.tpl", "bmp_g/carname/bmp_carname_gtaxi.tpl",
+        "bmp_f/carname/bmp_carname_gtaxi.tpl", "bmp_s/carname/bmp_carname_gtaxi.tpl",
+        "bmp_i/carname/bmp_carname_gtaxi.tpl", "bmp/carname/bmp_carname_gtaxi.tpl", "BMP_CARNAME_GTAXI"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_hhawk.tpl", "bmp_g/carname/bmp_carname_hhawk.tpl", "bmp_f/carname/bmp_carname_hhawk.tpl", "bmp_s/carname/bmp_carname_hhawk.tpl", "bmp_i/carname/bmp_carname_hhawk.tpl", "bmp/carname/bmp_carname_hhawk.tpl", "BMP_CARNAME_HHAWK"},
+    {"bmp_e/carname/bmp_carname_hhawk.tpl", "bmp_g/carname/bmp_carname_hhawk.tpl",
+        "bmp_f/carname/bmp_carname_hhawk.tpl", "bmp_s/carname/bmp_carname_hhawk.tpl",
+        "bmp_i/carname/bmp_carname_hhawk.tpl", "bmp/carname/bmp_carname_hhawk.tpl", "BMP_CARNAME_HHAWK"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_hspeed.tpl", "bmp_g/carname/bmp_carname_hspeed.tpl", "bmp_f/carname/bmp_carname_hspeed.tpl", "bmp_s/carname/bmp_carname_hspeed.tpl", "bmp_i/carname/bmp_carname_hspeed.tpl", "bmp/carname/bmp_carname_hspeed.tpl", "BMP_CARNAME_HSPEED"},
+    {"bmp_e/carname/bmp_carname_hspeed.tpl", "bmp_g/carname/bmp_carname_hspeed.tpl",
+        "bmp_f/carname/bmp_carname_hspeed.tpl", "bmp_s/carname/bmp_carname_hspeed.tpl",
+        "bmp_i/carname/bmp_carname_hspeed.tpl", "bmp/carname/bmp_carname_hspeed.tpl", "BMP_CARNAME_HSPEED"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_itiger.tpl", "bmp_g/carname/bmp_carname_itiger.tpl", "bmp_f/carname/bmp_carname_itiger.tpl", "bmp_s/carname/bmp_carname_itiger.tpl", "bmp_i/carname/bmp_carname_itiger.tpl", "bmp/carname/bmp_carname_itiger.tpl", "BMP_CARNAME_ITIGER"},
+    {"bmp_e/carname/bmp_carname_itiger.tpl", "bmp_g/carname/bmp_carname_itiger.tpl",
+        "bmp_f/carname/bmp_carname_itiger.tpl", "bmp_s/carname/bmp_carname_itiger.tpl",
+        "bmp_i/carname/bmp_carname_itiger.tpl", "bmp/carname/bmp_carname_itiger.tpl", "BMP_CARNAME_ITIGER"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_kmete.tpl", "bmp_g/carname/bmp_carname_kmete.tpl", "bmp_f/carname/bmp_carname_kmete.tpl", "bmp_s/carname/bmp_carname_kmete.tpl", "bmp_i/carname/bmp_carname_kmete.tpl", "bmp/carname/bmp_carname_kmete.tpl", "BMP_CARNAME_KMETE"},
+    {"bmp_e/carname/bmp_carname_kmete.tpl", "bmp_g/carname/bmp_carname_kmete.tpl",
+        "bmp_f/carname/bmp_carname_kmete.tpl", "bmp_s/carname/bmp_carname_kmete.tpl",
+        "bmp_i/carname/bmp_carname_kmete.tpl", "bmp/carname/bmp_carname_kmete.tpl", "BMP_CARNAME_KMETE"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_lwy.tpl", "bmp_g/carname/bmp_carname_lwy.tpl", "bmp_f/carname/bmp_carname_lwy.tpl", "bmp_s/carname/bmp_carname_lwy.tpl", "bmp_i/carname/bmp_carname_lwy.tpl", "bmp/carname/bmp_carname_lwy.tpl", "BMP_CARNAME_LWY"},
+    {"bmp_e/carname/bmp_carname_lwy.tpl", "bmp_g/carname/bmp_carname_lwy.tpl", "bmp_f/carname/bmp_carname_lwy.tpl",
+        "bmp_s/carname/bmp_carname_lwy.tpl", "bmp_i/carname/bmp_carname_lwy.tpl", "bmp/carname/bmp_carname_lwy.tpl", "BMP_CARNAME_LWY"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_mgull.tpl", "bmp_g/carname/bmp_carname_mgull.tpl", "bmp_f/carname/bmp_carname_mgull.tpl", "bmp_s/carname/bmp_carname_mgull.tpl", "bmp_i/carname/bmp_carname_mgull.tpl", "bmp/carname/bmp_carname_mgull.tpl", "BMP_CARNAME_MGULL"},
+    {"bmp_e/carname/bmp_carname_mgull.tpl", "bmp_g/carname/bmp_carname_mgull.tpl",
+        "bmp_f/carname/bmp_carname_mgull.tpl", "bmp_s/carname/bmp_carname_mgull.tpl",
+        "bmp_i/carname/bmp_carname_mgull.tpl", "bmp/carname/bmp_carname_mgull.tpl", "BMP_CARNAME_MGULL"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_mhurr.tpl", "bmp_g/carname/bmp_carname_mhurr.tpl", "bmp_f/carname/bmp_carname_mhurr.tpl", "bmp_s/carname/bmp_carname_mhurr.tpl", "bmp_i/carname/bmp_carname_mhurr.tpl", "bmp/carname/bmp_carname_mhurr.tpl", "BMP_CARNAME_MHURR"},
+    {"bmp_e/carname/bmp_carname_mhurr.tpl", "bmp_g/carname/bmp_carname_mhurr.tpl",
+        "bmp_f/carname/bmp_carname_mhurr.tpl", "bmp_s/carname/bmp_carname_mhurr.tpl",
+        "bmp_i/carname/bmp_carname_mhurr.tpl", "bmp/carname/bmp_carname_mhurr.tpl", "BMP_CARNAME_MHURR"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_mty.tpl", "bmp_g/carname/bmp_carname_mty.tpl", "bmp_f/carname/bmp_carname_mty.tpl", "bmp_s/carname/bmp_carname_mty.tpl", "bmp_i/carname/bmp_carname_mty.tpl", "bmp/carname/bmp_carname_mty.tpl", "BMP_CARNAME_MTY"},
+    {"bmp_e/carname/bmp_carname_mty.tpl", "bmp_g/carname/bmp_carname_mty.tpl", "bmp_f/carname/bmp_carname_mty.tpl",
+        "bmp_s/carname/bmp_carname_mty.tpl", "bmp_i/carname/bmp_carname_mty.tpl", "bmp/carname/bmp_carname_mty.tpl", "BMP_CARNAME_MTY"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_mwolf.tpl", "bmp_g/carname/bmp_carname_mwolf.tpl", "bmp_f/carname/bmp_carname_mwolf.tpl", "bmp_s/carname/bmp_carname_mwolf.tpl", "bmp_i/carname/bmp_carname_mwolf.tpl", "bmp/carname/bmp_carname_mwolf.tpl", "BMP_CARNAME_MWOLF"},
+    {"bmp_e/carname/bmp_carname_mwolf.tpl", "bmp_g/carname/bmp_carname_mwolf.tpl",
+        "bmp_f/carname/bmp_carname_mwolf.tpl", "bmp_s/carname/bmp_carname_mwolf.tpl",
+        "bmp_i/carname/bmp_carname_mwolf.tpl", "bmp/carname/bmp_carname_mwolf.tpl", "BMP_CARNAME_MWOLF"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_nthun.tpl", "bmp_g/carname/bmp_carname_nthun.tpl", "bmp_f/carname/bmp_carname_nthun.tpl", "bmp_s/carname/bmp_carname_nthun.tpl", "bmp_i/carname/bmp_carname_nthun.tpl", "bmp/carname/bmp_carname_nthun.tpl", "BMP_CARNAME_NTHUN"},
+    {"bmp_e/carname/bmp_carname_nthun.tpl", "bmp_g/carname/bmp_carname_nthun.tpl",
+        "bmp_f/carname/bmp_carname_nthun.tpl", "bmp_s/carname/bmp_carname_nthun.tpl",
+        "bmp_i/carname/bmp_carname_nthun.tpl", "bmp/carname/bmp_carname_nthun.tpl", "BMP_CARNAME_NTHUN"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_pinks.tpl", "bmp_g/carname/bmp_carname_pinks.tpl", "bmp_f/carname/bmp_carname_pinks.tpl", "bmp_s/carname/bmp_carname_pinks.tpl", "bmp_i/carname/bmp_carname_pinks.tpl", "bmp/carname/bmp_carname_pinks.tpl", "BMP_CARNAME_PINKS"},
+    {"bmp_e/carname/bmp_carname_pinks.tpl", "bmp_g/carname/bmp_carname_pinks.tpl",
+        "bmp_f/carname/bmp_carname_pinks.tpl", "bmp_s/carname/bmp_carname_pinks.tpl",
+        "bmp_i/carname/bmp_carname_pinks.tpl", "bmp/carname/bmp_carname_pinks.tpl", "BMP_CARNAME_PINKS"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_prabbit.tpl", "bmp_g/carname/bmp_carname_prabbit.tpl", "bmp_f/carname/bmp_carname_prabbit.tpl", "bmp_s/carname/bmp_carname_prabbit.tpl", "bmp_i/carname/bmp_carname_prabbit.tpl", "bmp/carname/bmp_carname_prabbit.tpl", "BMP_CARNAME_PRABBIT"},
+    {"bmp_e/carname/bmp_carname_prabbit.tpl", "bmp_g/carname/bmp_carname_prabbit.tpl",
+        "bmp_f/carname/bmp_carname_prabbit.tpl", "bmp_s/carname/bmp_carname_prabbit.tpl",
+        "bmp_i/carname/bmp_carname_prabbit.tpl", "bmp/carname/bmp_carname_prabbit.tpl", "BMP_CARNAME_PRABBIT"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_qmete.tpl", "bmp_g/carname/bmp_carname_qmete.tpl", "bmp_f/carname/bmp_carname_qmete.tpl", "bmp_s/carname/bmp_carname_qmete.tpl", "bmp_i/carname/bmp_carname_qmete.tpl", "bmp/carname/bmp_carname_qmete.tpl", "BMP_CARNAME_QMETE"},
+    {"bmp_e/carname/bmp_carname_qmete.tpl", "bmp_g/carname/bmp_carname_qmete.tpl",
+        "bmp_f/carname/bmp_carname_qmete.tpl", "bmp_s/carname/bmp_carname_qmete.tpl",
+        "bmp_i/carname/bmp_carname_qmete.tpl", "bmp/carname/bmp_carname_qmete.tpl", "BMP_CARNAME_QMETE"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_rainp.tpl", "bmp_g/carname/bmp_carname_rainp.tpl", "bmp_f/carname/bmp_carname_rainp.tpl", "bmp_s/carname/bmp_carname_rainp.tpl", "bmp_i/carname/bmp_carname_rainp.tpl", "bmp/carname/bmp_carname_rainp.tpl", "BMP_CARNAME_RAINP"},
+    {"bmp_e/carname/bmp_carname_rainp.tpl", "bmp_g/carname/bmp_carname_rainp.tpl",
+        "bmp_f/carname/bmp_carname_rainp.tpl", "bmp_s/carname/bmp_carname_rainp.tpl",
+        "bmp_i/carname/bmp_carname_rainp.tpl", "bmp/carname/bmp_carname_rainp.tpl", "BMP_CARNAME_RAINP"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_rgaze.tpl", "bmp_g/carname/bmp_carname_rgaze.tpl", "bmp_f/carname/bmp_carname_rgaze.tpl", "bmp_s/carname/bmp_carname_rgaze.tpl", "bmp_i/carname/bmp_carname_rgaze.tpl", "bmp/carname/bmp_carname_rgaze.tpl", "BMP_CARNAME_RGAZE"},
+    {"bmp_e/carname/bmp_carname_rgaze.tpl", "bmp_g/carname/bmp_carname_rgaze.tpl",
+        "bmp_f/carname/bmp_carname_rgaze.tpl", "bmp_s/carname/bmp_carname_rgaze.tpl",
+        "bmp_i/carname/bmp_carname_rgaze.tpl", "bmp/carname/bmp_carname_rgaze.tpl", "BMP_CARNAME_RGAZE"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_rrock.tpl", "bmp_g/carname/bmp_carname_rrock.tpl", "bmp_f/carname/bmp_carname_rrock.tpl", "bmp_s/carname/bmp_carname_rrock.tpl", "bmp_i/carname/bmp_carname_rrock.tpl", "bmp/carname/bmp_carname_rrock.tpl", "BMP_CARNAME_RROCK"},
+    {"bmp_e/carname/bmp_carname_rrock.tpl", "bmp_g/carname/bmp_carname_rrock.tpl",
+        "bmp_f/carname/bmp_carname_rrock.tpl", "bmp_s/carname/bmp_carname_rrock.tpl",
+        "bmp_i/carname/bmp_carname_rrock.tpl", "bmp/carname/bmp_carname_rrock.tpl", "BMP_CARNAME_RROCK"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_sang.tpl", "bmp_g/carname/bmp_carname_sang.tpl", "bmp_f/carname/bmp_carname_sang.tpl", "bmp_s/carname/bmp_carname_sang.tpl", "bmp_i/carname/bmp_carname_sang.tpl", "bmp/carname/bmp_carname_sang.tpl", "BMP_CARNAME_SANG"},
+    {"bmp_e/carname/bmp_carname_sang.tpl", "bmp_g/carname/bmp_carname_sang.tpl", "bmp_f/carname/bmp_carname_sang.tpl",
+        "bmp_s/carname/bmp_carname_sang.tpl", "bmp_i/carname/bmp_carname_sang.tpl", "bmp/carname/bmp_carname_sang.tpl", "BMP_CARNAME_SANG"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_scarp.tpl", "bmp_g/carname/bmp_carname_scarp.tpl", "bmp_f/carname/bmp_carname_scarp.tpl", "bmp_s/carname/bmp_carname_scarp.tpl", "bmp_i/carname/bmp_carname_scarp.tpl", "bmp/carname/bmp_carname_scarp.tpl", "BMP_CARNAME_SCARP"},
+    {"bmp_e/carname/bmp_carname_scarp.tpl", "bmp_g/carname/bmp_carname_scarp.tpl",
+        "bmp_f/carname/bmp_carname_scarp.tpl", "bmp_s/carname/bmp_carname_scarp.tpl",
+        "bmp_i/carname/bmp_carname_scarp.tpl", "bmp/carname/bmp_carname_scarp.tpl", "BMP_CARNAME_SCARP"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_smoon.tpl", "bmp_g/carname/bmp_carname_smoon.tpl", "bmp_f/carname/bmp_carname_smoon.tpl", "bmp_s/carname/bmp_carname_smoon.tpl", "bmp_i/carname/bmp_carname_smoon.tpl", "bmp/carname/bmp_carname_smoon.tpl", "BMP_CARNAME_SMOON"},
+    {"bmp_e/carname/bmp_carname_smoon.tpl", "bmp_g/carname/bmp_carname_smoon.tpl",
+        "bmp_f/carname/bmp_carname_smoon.tpl", "bmp_s/carname/bmp_carname_smoon.tpl",
+        "bmp_i/carname/bmp_carname_smoon.tpl", "bmp/carname/bmp_carname_smoon.tpl", "BMP_CARNAME_SMOON"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_sphan.tpl", "bmp_g/carname/bmp_carname_sphan.tpl", "bmp_f/carname/bmp_carname_sphan.tpl", "bmp_s/carname/bmp_carname_sphan.tpl", "bmp_i/carname/bmp_carname_sphan.tpl", "bmp/carname/bmp_carname_sphan.tpl", "BMP_CARNAME_SPHAN"},
+    {"bmp_e/carname/bmp_carname_sphan.tpl", "bmp_g/carname/bmp_carname_sphan.tpl",
+        "bmp_f/carname/bmp_carname_sphan.tpl", "bmp_s/carname/bmp_carname_sphan.tpl",
+        "bmp_i/carname/bmp_carname_sphan.tpl", "bmp/carname/bmp_carname_sphan.tpl", "BMP_CARNAME_SPHAN"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_spira.tpl", "bmp_g/carname/bmp_carname_spira.tpl", "bmp_f/carname/bmp_carname_spira.tpl", "bmp_s/carname/bmp_carname_spira.tpl", "bmp_i/carname/bmp_carname_spira.tpl", "bmp/carname/bmp_carname_spira.tpl", "BMP_CARNAME_SPIRA"},
+    {"bmp_e/carname/bmp_carname_spira.tpl", "bmp_g/carname/bmp_carname_spira.tpl",
+        "bmp_f/carname/bmp_carname_spira.tpl", "bmp_s/carname/bmp_carname_spira.tpl",
+        "bmp_i/carname/bmp_carname_spira.tpl", "bmp/carname/bmp_carname_spira.tpl", "BMP_CARNAME_SPIRA"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_srat.tpl", "bmp_g/carname/bmp_carname_srat.tpl", "bmp_f/carname/bmp_carname_srat.tpl", "bmp_s/carname/bmp_carname_srat.tpl", "bmp_i/carname/bmp_carname_srat.tpl", "bmp/carname/bmp_carname_srat.tpl", "BMP_CARNAME_SRAT"},
+    {"bmp_e/carname/bmp_carname_srat.tpl", "bmp_g/carname/bmp_carname_srat.tpl", "bmp_f/carname/bmp_carname_srat.tpl",
+        "bmp_s/carname/bmp_carname_srat.tpl", "bmp_i/carname/bmp_carname_srat.tpl", "bmp/carname/bmp_carname_srat.tpl", "BMP_CARNAME_SRAT"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_tnori.tpl", "bmp_g/carname/bmp_carname_tnori.tpl", "bmp_f/carname/bmp_carname_tnori.tpl", "bmp_s/carname/bmp_carname_tnori.tpl", "bmp_i/carname/bmp_carname_tnori.tpl", "bmp/carname/bmp_carname_tnori.tpl", "BMP_CARNAME_TNORI"},
+    {"bmp_e/carname/bmp_carname_tnori.tpl", "bmp_g/carname/bmp_carname_tnori.tpl",
+        "bmp_f/carname/bmp_carname_tnori.tpl", "bmp_s/carname/bmp_carname_tnori.tpl",
+        "bmp_i/carname/bmp_carname_tnori.tpl", "bmp/carname/bmp_carname_tnori.tpl", "BMP_CARNAME_TNORI"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_wboar.tpl", "bmp_g/carname/bmp_carname_wboar.tpl", "bmp_f/carname/bmp_carname_wboar.tpl", "bmp_s/carname/bmp_carname_wboar.tpl", "bmp_i/carname/bmp_carname_wboar.tpl", "bmp/carname/bmp_carname_wboar.tpl", "BMP_CARNAME_WBOAR"},
+    {"bmp_e/carname/bmp_carname_wboar.tpl", "bmp_g/carname/bmp_carname_wboar.tpl",
+        "bmp_f/carname/bmp_carname_wboar.tpl", "bmp_s/carname/bmp_carname_wboar.tpl",
+        "bmp_i/carname/bmp_carname_wboar.tpl", "bmp/carname/bmp_carname_wboar.tpl", "BMP_CARNAME_WBOAR"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_wcat.tpl", "bmp_g/carname/bmp_carname_wcat.tpl", "bmp_f/carname/bmp_carname_wcat.tpl", "bmp_s/carname/bmp_carname_wcat.tpl", "bmp_i/carname/bmp_carname_wcat.tpl", "bmp/carname/bmp_carname_wcat.tpl", "BMP_CARNAME_WCAT"},
+    {"bmp_e/carname/bmp_carname_wcat.tpl", "bmp_g/carname/bmp_carname_wcat.tpl", "bmp_f/carname/bmp_carname_wcat.tpl",
+        "bmp_s/carname/bmp_carname_wcat.tpl", "bmp_i/carname/bmp_carname_wcat.tpl", "bmp/carname/bmp_carname_wcat.tpl", "BMP_CARNAME_WCAT"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_wgoose.tpl", "bmp_g/carname/bmp_carname_wgoose.tpl", "bmp_f/carname/bmp_carname_wgoose.tpl", "bmp_s/carname/bmp_carname_wgoose.tpl", "bmp_i/carname/bmp_carname_wgoose.tpl", "bmp/carname/bmp_carname_wgoose.tpl", "BMP_CARNAME_WGOOSE"},
+    {"bmp_e/carname/bmp_carname_wgoose.tpl", "bmp_g/carname/bmp_carname_wgoose.tpl",
+        "bmp_f/carname/bmp_carname_wgoose.tpl", "bmp_s/carname/bmp_carname_wgoose.tpl",
+        "bmp_i/carname/bmp_carname_wgoose.tpl", "bmp/carname/bmp_carname_wgoose.tpl", "BMP_CARNAME_WGOOSE"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/carname/bmp_carname_wwasp.tpl", "bmp_g/carname/bmp_carname_wwasp.tpl", "bmp_f/carname/bmp_carname_wwasp.tpl", "bmp_s/carname/bmp_carname_wwasp.tpl", "bmp_i/carname/bmp_carname_wwasp.tpl", "bmp/carname/bmp_carname_wwasp.tpl", "BMP_CARNAME_WWASP"},
+    {"bmp_e/carname/bmp_carname_wwasp.tpl", "bmp_g/carname/bmp_carname_wwasp.tpl",
+        "bmp_f/carname/bmp_carname_wwasp.tpl", "bmp_s/carname/bmp_carname_wwasp.tpl",
+        "bmp_i/carname/bmp_carname_wwasp.tpl", "bmp/carname/bmp_carname_wwasp.tpl", "BMP_CARNAME_WWASP"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_arrow.tpl.lz", "bmp_g/bmp_cha_arrow.tpl.lz", "bmp_f/bmp_cha_arrow.tpl.lz", "bmp_s/bmp_cha_arrow.tpl.lz", "bmp_i/bmp_cha_arrow.tpl.lz", "bmp/bmp_cha_arrow.tpl.lz", "BMP_CHA_ARROW"},
+    {"bmp_e/bmp_cha_arrow.tpl.lz", "bmp_g/bmp_cha_arrow.tpl.lz", "bmp_f/bmp_cha_arrow.tpl.lz",
+        "bmp_s/bmp_cha_arrow.tpl.lz", "bmp_i/bmp_cha_arrow.tpl.lz", "bmp/bmp_cha_arrow.tpl.lz", "BMP_CHA_ARROW"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_baba.tpl.lz", "bmp_g/bmp_cha_baba.tpl.lz", "bmp_f/bmp_cha_baba.tpl.lz", "bmp_s/bmp_cha_baba.tpl.lz", "bmp_i/bmp_cha_baba.tpl.lz", "bmp/bmp_cha_baba.tpl.lz", "BMP_CHA_BABA"},
+    {"bmp_e/bmp_cha_baba.tpl.lz", "bmp_g/bmp_cha_baba.tpl.lz", "bmp_f/bmp_cha_baba.tpl.lz", "bmp_s/bmp_cha_baba.tpl.lz",
+        "bmp_i/bmp_cha_baba.tpl.lz", "bmp/bmp_cha_baba.tpl.lz", "BMP_CHA_BABA"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_beastman.tpl.lz", "bmp_g/bmp_cha_beastman.tpl.lz", "bmp_f/bmp_cha_beastman.tpl.lz", "bmp_s/bmp_cha_beastman.tpl.lz", "bmp_i/bmp_cha_beastman.tpl.lz", "bmp/bmp_cha_beastman.tpl.lz", "BMP_CHA_BEASTMAN"},
+    {"bmp_e/bmp_cha_beastman.tpl.lz", "bmp_g/bmp_cha_beastman.tpl.lz", "bmp_f/bmp_cha_beastman.tpl.lz",
+        "bmp_s/bmp_cha_beastman.tpl.lz", "bmp_i/bmp_cha_beastman.tpl.lz", "bmp/bmp_cha_beastman.tpl.lz", "BMP_CHA_BEASTMAN"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_billy.tpl.lz", "bmp_g/bmp_cha_billy.tpl.lz", "bmp_f/bmp_cha_billy.tpl.lz", "bmp_s/bmp_cha_billy.tpl.lz", "bmp_i/bmp_cha_billy.tpl.lz", "bmp/bmp_cha_billy.tpl.lz", "BMP_CHA_BILLY"},
+    {"bmp_e/bmp_cha_billy.tpl.lz", "bmp_g/bmp_cha_billy.tpl.lz", "bmp_f/bmp_cha_billy.tpl.lz",
+        "bmp_s/bmp_cha_billy.tpl.lz", "bmp_i/bmp_cha_billy.tpl.lz", "bmp/bmp_cha_billy.tpl.lz", "BMP_CHA_BILLY"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_blood.tpl.lz", "bmp_g/bmp_cha_blood.tpl.lz", "bmp_f/bmp_cha_blood.tpl.lz", "bmp_s/bmp_cha_blood.tpl.lz", "bmp_i/bmp_cha_blood.tpl.lz", "bmp/bmp_cha_blood.tpl.lz", "BMP_CHA_BLOOD"},
+    {"bmp_e/bmp_cha_blood.tpl.lz", "bmp_g/bmp_cha_blood.tpl.lz", "bmp_f/bmp_cha_blood.tpl.lz",
+        "bmp_s/bmp_cha_blood.tpl.lz", "bmp_i/bmp_cha_blood.tpl.lz", "bmp/bmp_cha_blood.tpl.lz", "BMP_CHA_BLOOD"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_boss.tpl.lz", "bmp_g/bmp_cha_boss.tpl.lz", "bmp_f/bmp_cha_boss.tpl.lz", "bmp_s/bmp_cha_boss.tpl.lz", "bmp_i/bmp_cha_boss.tpl.lz", "bmp/bmp_cha_boss.tpl.lz", "BMP_CHA_BOSS"},
+    {"bmp_e/bmp_cha_boss.tpl.lz", "bmp_g/bmp_cha_boss.tpl.lz", "bmp_f/bmp_cha_boss.tpl.lz", "bmp_s/bmp_cha_boss.tpl.lz",
+        "bmp_i/bmp_cha_boss.tpl.lz", "bmp/bmp_cha_boss.tpl.lz", "BMP_CHA_BOSS"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_clash.tpl.lz", "bmp_g/bmp_cha_clash.tpl.lz", "bmp_f/bmp_cha_clash.tpl.lz", "bmp_s/bmp_cha_clash.tpl.lz", "bmp_i/bmp_cha_clash.tpl.lz", "bmp/bmp_cha_clash.tpl.lz", "BMP_CHA_CLASH"},
+    {"bmp_e/bmp_cha_clash.tpl.lz", "bmp_g/bmp_cha_clash.tpl.lz", "bmp_f/bmp_cha_clash.tpl.lz",
+        "bmp_s/bmp_cha_clash.tpl.lz", "bmp_i/bmp_cha_clash.tpl.lz", "bmp/bmp_cha_clash.tpl.lz", "BMP_CHA_CLASH"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_dai.tpl.lz", "bmp_g/bmp_cha_dai.tpl.lz", "bmp_f/bmp_cha_dai.tpl.lz", "bmp_s/bmp_cha_dai.tpl.lz", "bmp_i/bmp_cha_dai.tpl.lz", "bmp/bmp_cha_dai.tpl.lz", "BMP_CHA_DAI"},
+    {"bmp_e/bmp_cha_dai.tpl.lz", "bmp_g/bmp_cha_dai.tpl.lz", "bmp_f/bmp_cha_dai.tpl.lz", "bmp_s/bmp_cha_dai.tpl.lz",
+        "bmp_i/bmp_cha_dai.tpl.lz", "bmp/bmp_cha_dai.tpl.lz", "BMP_CHA_DAI"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_daigoroh.tpl.lz", "bmp_g/bmp_cha_daigoroh.tpl.lz", "bmp_f/bmp_cha_daigoroh.tpl.lz", "bmp_s/bmp_cha_daigoroh.tpl.lz", "bmp_i/bmp_cha_daigoroh.tpl.lz", "bmp/bmp_cha_daigoroh.tpl.lz", "BMP_CHA_DAIGOROH"},
+    {"bmp_e/bmp_cha_daigoroh.tpl.lz", "bmp_g/bmp_cha_daigoroh.tpl.lz", "bmp_f/bmp_cha_daigoroh.tpl.lz",
+        "bmp_s/bmp_cha_daigoroh.tpl.lz", "bmp_i/bmp_cha_daigoroh.tpl.lz", "bmp/bmp_cha_daigoroh.tpl.lz", "BMP_CHA_DAIGOROH"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_digiboy.tpl.lz", "bmp_g/bmp_cha_digiboy.tpl.lz", "bmp_f/bmp_cha_digiboy.tpl.lz", "bmp_s/bmp_cha_digiboy.tpl.lz", "bmp_i/bmp_cha_digiboy.tpl.lz", "bmp/bmp_cha_digiboy.tpl.lz", "BMP_CHA_DIGIBOY"},
+    {"bmp_e/bmp_cha_digiboy.tpl.lz", "bmp_g/bmp_cha_digiboy.tpl.lz", "bmp_f/bmp_cha_digiboy.tpl.lz",
+        "bmp_s/bmp_cha_digiboy.tpl.lz", "bmp_i/bmp_cha_digiboy.tpl.lz", "bmp/bmp_cha_digiboy.tpl.lz", "BMP_CHA_DIGIBOY"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_don.tpl.lz", "bmp_g/bmp_cha_don.tpl.lz", "bmp_f/bmp_cha_don.tpl.lz", "bmp_s/bmp_cha_don.tpl.lz", "bmp_i/bmp_cha_don.tpl.lz", "bmp/bmp_cha_don.tpl.lz", "BMP_CHA_DON"},
+    {"bmp_e/bmp_cha_don.tpl.lz", "bmp_g/bmp_cha_don.tpl.lz", "bmp_f/bmp_cha_don.tpl.lz", "bmp_s/bmp_cha_don.tpl.lz",
+        "bmp_i/bmp_cha_don.tpl.lz", "bmp/bmp_cha_don.tpl.lz", "BMP_CHA_DON"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_draq.tpl.lz", "bmp_g/bmp_cha_draq.tpl.lz", "bmp_f/bmp_cha_draq.tpl.lz", "bmp_s/bmp_cha_draq.tpl.lz", "bmp_i/bmp_cha_draq.tpl.lz", "bmp/bmp_cha_draq.tpl.lz", "BMP_CHA_DRAQ"},
+    {"bmp_e/bmp_cha_draq.tpl.lz", "bmp_g/bmp_cha_draq.tpl.lz", "bmp_f/bmp_cha_draq.tpl.lz", "bmp_s/bmp_cha_draq.tpl.lz",
+        "bmp_i/bmp_cha_draq.tpl.lz", "bmp/bmp_cha_draq.tpl.lz", "BMP_CHA_DRAQ"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_ead.tpl.lz", "bmp_g/bmp_cha_ead.tpl.lz", "bmp_f/bmp_cha_ead.tpl.lz", "bmp_s/bmp_cha_ead.tpl.lz", "bmp_i/bmp_cha_ead.tpl.lz", "bmp/bmp_cha_ead.tpl.lz", "BMP_CHA_EAD"},
+    {"bmp_e/bmp_cha_ead.tpl.lz", "bmp_g/bmp_cha_ead.tpl.lz", "bmp_f/bmp_cha_ead.tpl.lz", "bmp_s/bmp_cha_ead.tpl.lz",
+        "bmp_i/bmp_cha_ead.tpl.lz", "bmp/bmp_cha_ead.tpl.lz", "BMP_CHA_EAD"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_falcon.tpl.lz", "bmp_g/bmp_cha_falcon.tpl.lz", "bmp_f/bmp_cha_falcon.tpl.lz", "bmp_s/bmp_cha_falcon.tpl.lz", "bmp_i/bmp_cha_falcon.tpl.lz", "bmp/bmp_cha_falcon.tpl.lz", "BMP_CHA_FALCON"},
+    {"bmp_e/bmp_cha_falcon.tpl.lz", "bmp_g/bmp_cha_falcon.tpl.lz", "bmp_f/bmp_cha_falcon.tpl.lz",
+        "bmp_s/bmp_cha_falcon.tpl.lz", "bmp_i/bmp_cha_falcon.tpl.lz", "bmp/bmp_cha_falcon.tpl.lz", "BMP_CHA_FALCON"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_gazelle.tpl.lz", "bmp_g/bmp_cha_gazelle.tpl.lz", "bmp_f/bmp_cha_gazelle.tpl.lz", "bmp_s/bmp_cha_gazelle.tpl.lz", "bmp_i/bmp_cha_gazelle.tpl.lz", "bmp/bmp_cha_gazelle.tpl.lz", "BMP_CHA_GAZELLE"},
+    {"bmp_e/bmp_cha_gazelle.tpl.lz", "bmp_g/bmp_cha_gazelle.tpl.lz", "bmp_f/bmp_cha_gazelle.tpl.lz",
+        "bmp_s/bmp_cha_gazelle.tpl.lz", "bmp_i/bmp_cha_gazelle.tpl.lz", "bmp/bmp_cha_gazelle.tpl.lz", "BMP_CHA_GAZELLE"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_gen.tpl.lz", "bmp_g/bmp_cha_gen.tpl.lz", "bmp_f/bmp_cha_gen.tpl.lz", "bmp_s/bmp_cha_gen.tpl.lz", "bmp_i/bmp_cha_gen.tpl.lz", "bmp/bmp_cha_gen.tpl.lz", "BMP_CHA_GEN"},
+    {"bmp_e/bmp_cha_gen.tpl.lz", "bmp_g/bmp_cha_gen.tpl.lz", "bmp_f/bmp_cha_gen.tpl.lz", "bmp_s/bmp_cha_gen.tpl.lz",
+        "bmp_i/bmp_cha_gen.tpl.lz", "bmp/bmp_cha_gen.tpl.lz", "BMP_CHA_GEN"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_goma.tpl.lz", "bmp_g/bmp_cha_goma.tpl.lz", "bmp_f/bmp_cha_goma.tpl.lz", "bmp_s/bmp_cha_goma.tpl.lz", "bmp_i/bmp_cha_goma.tpl.lz", "bmp/bmp_cha_goma.tpl.lz", "BMP_CHA_GOMA"},
+    {"bmp_e/bmp_cha_goma.tpl.lz", "bmp_g/bmp_cha_goma.tpl.lz", "bmp_f/bmp_cha_goma.tpl.lz", "bmp_s/bmp_cha_goma.tpl.lz",
+        "bmp_i/bmp_cha_goma.tpl.lz", "bmp/bmp_cha_goma.tpl.lz", "BMP_CHA_GOMA"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_gordon.tpl.lz", "bmp_g/bmp_cha_gordon.tpl.lz", "bmp_f/bmp_cha_gordon.tpl.lz", "bmp_s/bmp_cha_gordon.tpl.lz", "bmp_i/bmp_cha_gordon.tpl.lz", "bmp/bmp_cha_gordon.tpl.lz", "BMP_CHA_GORDON"},
+    {"bmp_e/bmp_cha_gordon.tpl.lz", "bmp_g/bmp_cha_gordon.tpl.lz", "bmp_f/bmp_cha_gordon.tpl.lz",
+        "bmp_s/bmp_cha_gordon.tpl.lz", "bmp_i/bmp_cha_gordon.tpl.lz", "bmp/bmp_cha_gordon.tpl.lz", "BMP_CHA_GORDON"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_goroh.tpl.lz", "bmp_g/bmp_cha_goroh.tpl.lz", "bmp_f/bmp_cha_goroh.tpl.lz", "bmp_s/bmp_cha_goroh.tpl.lz", "bmp_i/bmp_cha_goroh.tpl.lz", "bmp/bmp_cha_goroh.tpl.lz", "BMP_CHA_GOROH"},
+    {"bmp_e/bmp_cha_goroh.tpl.lz", "bmp_g/bmp_cha_goroh.tpl.lz", "bmp_f/bmp_cha_goroh.tpl.lz",
+        "bmp_s/bmp_cha_goroh.tpl.lz", "bmp_i/bmp_cha_goroh.tpl.lz", "bmp/bmp_cha_goroh.tpl.lz", "BMP_CHA_GOROH"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_guster.tpl.lz", "bmp_g/bmp_cha_guster.tpl.lz", "bmp_f/bmp_cha_guster.tpl.lz", "bmp_s/bmp_cha_guster.tpl.lz", "bmp_i/bmp_cha_guster.tpl.lz", "bmp/bmp_cha_guster.tpl.lz", "BMP_CHA_GUSTER"},
+    {"bmp_e/bmp_cha_guster.tpl.lz", "bmp_g/bmp_cha_guster.tpl.lz", "bmp_f/bmp_cha_guster.tpl.lz",
+        "bmp_s/bmp_cha_guster.tpl.lz", "bmp_i/bmp_cha_guster.tpl.lz", "bmp/bmp_cha_guster.tpl.lz", "BMP_CHA_GUSTER"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_jack.tpl.lz", "bmp_g/bmp_cha_jack.tpl.lz", "bmp_f/bmp_cha_jack.tpl.lz", "bmp_s/bmp_cha_jack.tpl.lz", "bmp_i/bmp_cha_jack.tpl.lz", "bmp/bmp_cha_jack.tpl.lz", "BMP_CHA_JACK"},
+    {"bmp_e/bmp_cha_jack.tpl.lz", "bmp_g/bmp_cha_jack.tpl.lz", "bmp_f/bmp_cha_jack.tpl.lz", "bmp_s/bmp_cha_jack.tpl.lz",
+        "bmp_i/bmp_cha_jack.tpl.lz", "bmp/bmp_cha_jack.tpl.lz", "BMP_CHA_JACK"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_james.tpl.lz", "bmp_g/bmp_cha_james.tpl.lz", "bmp_f/bmp_cha_james.tpl.lz", "bmp_s/bmp_cha_james.tpl.lz", "bmp_i/bmp_cha_james.tpl.lz", "bmp/bmp_cha_james.tpl.lz", "BMP_CHA_JAMES"},
+    {"bmp_e/bmp_cha_james.tpl.lz", "bmp_g/bmp_cha_james.tpl.lz", "bmp_f/bmp_cha_james.tpl.lz",
+        "bmp_s/bmp_cha_james.tpl.lz", "bmp_i/bmp_cha_james.tpl.lz", "bmp/bmp_cha_james.tpl.lz", "BMP_CHA_JAMES"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_jody.tpl.lz", "bmp_g/bmp_cha_jody.tpl.lz", "bmp_f/bmp_cha_jody.tpl.lz", "bmp_s/bmp_cha_jody.tpl.lz", "bmp_i/bmp_cha_jody.tpl.lz", "bmp/bmp_cha_jody.tpl.lz", "BMP_CHA_JODY"},
+    {"bmp_e/bmp_cha_jody.tpl.lz", "bmp_g/bmp_cha_jody.tpl.lz", "bmp_f/bmp_cha_jody.tpl.lz", "bmp_s/bmp_cha_jody.tpl.lz",
+        "bmp_i/bmp_cha_jody.tpl.lz", "bmp/bmp_cha_jody.tpl.lz", "BMP_CHA_JODY"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_kate.tpl.lz", "bmp_g/bmp_cha_kate.tpl.lz", "bmp_f/bmp_cha_kate.tpl.lz", "bmp_s/bmp_cha_kate.tpl.lz", "bmp_i/bmp_cha_kate.tpl.lz", "bmp/bmp_cha_kate.tpl.lz", "BMP_CHA_KATE"},
+    {"bmp_e/bmp_cha_kate.tpl.lz", "bmp_g/bmp_cha_kate.tpl.lz", "bmp_f/bmp_cha_kate.tpl.lz", "bmp_s/bmp_cha_kate.tpl.lz",
+        "bmp_i/bmp_cha_kate.tpl.lz", "bmp/bmp_cha_kate.tpl.lz", "BMP_CHA_KATE"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_leon.tpl.lz", "bmp_g/bmp_cha_leon.tpl.lz", "bmp_f/bmp_cha_leon.tpl.lz", "bmp_s/bmp_cha_leon.tpl.lz", "bmp_i/bmp_cha_leon.tpl.lz", "bmp/bmp_cha_leon.tpl.lz", "BMP_CHA_LEON"},
+    {"bmp_e/bmp_cha_leon.tpl.lz", "bmp_g/bmp_cha_leon.tpl.lz", "bmp_f/bmp_cha_leon.tpl.lz", "bmp_s/bmp_cha_leon.tpl.lz",
+        "bmp_i/bmp_cha_leon.tpl.lz", "bmp/bmp_cha_leon.tpl.lz", "BMP_CHA_LEON"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_lily.tpl.lz", "bmp_g/bmp_cha_lily.tpl.lz", "bmp_f/bmp_cha_lily.tpl.lz", "bmp_s/bmp_cha_lily.tpl.lz", "bmp_i/bmp_cha_lily.tpl.lz", "bmp/bmp_cha_lily.tpl.lz", "BMP_CHA_LILY"},
+    {"bmp_e/bmp_cha_lily.tpl.lz", "bmp_g/bmp_cha_lily.tpl.lz", "bmp_f/bmp_cha_lily.tpl.lz", "bmp_s/bmp_cha_lily.tpl.lz",
+        "bmp_i/bmp_cha_lily.tpl.lz", "bmp/bmp_cha_lily.tpl.lz", "BMP_CHA_LILY"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_michael.tpl.lz", "bmp_g/bmp_cha_michael.tpl.lz", "bmp_f/bmp_cha_michael.tpl.lz", "bmp_s/bmp_cha_michael.tpl.lz", "bmp_i/bmp_cha_michael.tpl.lz", "bmp/bmp_cha_michael.tpl.lz", "BMP_CHA_MICHAEL"},
+    {"bmp_e/bmp_cha_michael.tpl.lz", "bmp_g/bmp_cha_michael.tpl.lz", "bmp_f/bmp_cha_michael.tpl.lz",
+        "bmp_s/bmp_cha_michael.tpl.lz", "bmp_i/bmp_cha_michael.tpl.lz", "bmp/bmp_cha_michael.tpl.lz", "BMP_CHA_MICHAEL"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_mrs.tpl.lz", "bmp_g/bmp_cha_mrs.tpl.lz", "bmp_f/bmp_cha_mrs.tpl.lz", "bmp_s/bmp_cha_mrs.tpl.lz", "bmp_i/bmp_cha_mrs.tpl.lz", "bmp/bmp_cha_mrs.tpl.lz", "BMP_CHA_MRS"},
+    {"bmp_e/bmp_cha_mrs.tpl.lz", "bmp_g/bmp_cha_mrs.tpl.lz", "bmp_f/bmp_cha_mrs.tpl.lz", "bmp_s/bmp_cha_mrs.tpl.lz",
+        "bmp_i/bmp_cha_mrs.tpl.lz", "bmp/bmp_cha_mrs.tpl.lz", "BMP_CHA_MRS"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_neelsen.tpl.lz", "bmp_g/bmp_cha_neelsen.tpl.lz", "bmp_f/bmp_cha_neelsen.tpl.lz", "bmp_s/bmp_cha_neelsen.tpl.lz", "bmp_i/bmp_cha_neelsen.tpl.lz", "bmp/bmp_cha_neelsen.tpl.lz", "BMP_CHA_NEELSEN"},
+    {"bmp_e/bmp_cha_neelsen.tpl.lz", "bmp_g/bmp_cha_neelsen.tpl.lz", "bmp_f/bmp_cha_neelsen.tpl.lz",
+        "bmp_s/bmp_cha_neelsen.tpl.lz", "bmp_i/bmp_cha_neelsen.tpl.lz", "bmp/bmp_cha_neelsen.tpl.lz", "BMP_CHA_NEELSEN"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_octman.tpl.lz", "bmp_g/bmp_cha_octman.tpl.lz", "bmp_f/bmp_cha_octman.tpl.lz", "bmp_s/bmp_cha_octman.tpl.lz", "bmp_i/bmp_cha_octman.tpl.lz", "bmp/bmp_cha_octman.tpl.lz", "BMP_CHA_OCTMAN"},
+    {"bmp_e/bmp_cha_octman.tpl.lz", "bmp_g/bmp_cha_octman.tpl.lz", "bmp_f/bmp_cha_octman.tpl.lz",
+        "bmp_s/bmp_cha_octman.tpl.lz", "bmp_i/bmp_cha_octman.tpl.lz", "bmp/bmp_cha_octman.tpl.lz", "BMP_CHA_OCTMAN"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_pico.tpl.lz", "bmp_g/bmp_cha_pico.tpl.lz", "bmp_f/bmp_cha_pico.tpl.lz", "bmp_s/bmp_cha_pico.tpl.lz", "bmp_i/bmp_cha_pico.tpl.lz", "bmp/bmp_cha_pico.tpl.lz", "BMP_CHA_PICO"},
+    {"bmp_e/bmp_cha_pico.tpl.lz", "bmp_g/bmp_cha_pico.tpl.lz", "bmp_f/bmp_cha_pico.tpl.lz", "bmp_s/bmp_cha_pico.tpl.lz",
+        "bmp_i/bmp_cha_pico.tpl.lz", "bmp/bmp_cha_pico.tpl.lz", "BMP_CHA_PICO"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_pj.tpl.lz", "bmp_g/bmp_cha_pj.tpl.lz", "bmp_f/bmp_cha_pj.tpl.lz", "bmp_s/bmp_cha_pj.tpl.lz", "bmp_i/bmp_cha_pj.tpl.lz", "bmp/bmp_cha_pj.tpl.lz", "BMP_CHA_PJ"},
+    {"bmp_e/bmp_cha_pj.tpl.lz", "bmp_g/bmp_cha_pj.tpl.lz", "bmp_f/bmp_cha_pj.tpl.lz", "bmp_s/bmp_cha_pj.tpl.lz",
+        "bmp_i/bmp_cha_pj.tpl.lz", "bmp/bmp_cha_pj.tpl.lz", "BMP_CHA_PJ"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_prisia.tpl.lz", "bmp_g/bmp_cha_prisia.tpl.lz", "bmp_f/bmp_cha_prisia.tpl.lz", "bmp_s/bmp_cha_prisia.tpl.lz", "bmp_i/bmp_cha_prisia.tpl.lz", "bmp/bmp_cha_prisia.tpl.lz", "BMP_CHA_PRISIA"},
+    {"bmp_e/bmp_cha_prisia.tpl.lz", "bmp_g/bmp_cha_prisia.tpl.lz", "bmp_f/bmp_cha_prisia.tpl.lz",
+        "bmp_s/bmp_cha_prisia.tpl.lz", "bmp_i/bmp_cha_prisia.tpl.lz", "bmp/bmp_cha_prisia.tpl.lz", "BMP_CHA_PRISIA"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_qqq.tpl.lz", "bmp_g/bmp_cha_qqq.tpl.lz", "bmp_f/bmp_cha_qqq.tpl.lz", "bmp_s/bmp_cha_qqq.tpl.lz", "bmp_i/bmp_cha_qqq.tpl.lz", "bmp/bmp_cha_qqq.tpl.lz", "BMP_CHA_QQQ"},
+    {"bmp_e/bmp_cha_qqq.tpl.lz", "bmp_g/bmp_cha_qqq.tpl.lz", "bmp_f/bmp_cha_qqq.tpl.lz", "bmp_s/bmp_cha_qqq.tpl.lz",
+        "bmp_i/bmp_cha_qqq.tpl.lz", "bmp/bmp_cha_qqq.tpl.lz", "BMP_CHA_QQQ"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_rex.tpl.lz", "bmp_g/bmp_cha_rex.tpl.lz", "bmp_f/bmp_cha_rex.tpl.lz", "bmp_s/bmp_cha_rex.tpl.lz", "bmp_i/bmp_cha_rex.tpl.lz", "bmp/bmp_cha_rex.tpl.lz", "BMP_CHA_REX"},
+    {"bmp_e/bmp_cha_rex.tpl.lz", "bmp_g/bmp_cha_rex.tpl.lz", "bmp_f/bmp_cha_rex.tpl.lz", "bmp_s/bmp_cha_rex.tpl.lz",
+        "bmp_i/bmp_cha_rex.tpl.lz", "bmp/bmp_cha_rex.tpl.lz", "BMP_CHA_REX"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_roger.tpl.lz", "bmp_g/bmp_cha_roger.tpl.lz", "bmp_f/bmp_cha_roger.tpl.lz", "bmp_s/bmp_cha_roger.tpl.lz", "bmp_i/bmp_cha_roger.tpl.lz", "bmp/bmp_cha_roger.tpl.lz", "BMP_CHA_ROGER"},
+    {"bmp_e/bmp_cha_roger.tpl.lz", "bmp_g/bmp_cha_roger.tpl.lz", "bmp_f/bmp_cha_roger.tpl.lz",
+        "bmp_s/bmp_cha_roger.tpl.lz", "bmp_i/bmp_cha_roger.tpl.lz", "bmp/bmp_cha_roger.tpl.lz", "BMP_CHA_ROGER"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_san.tpl.lz", "bmp_g/bmp_cha_san.tpl.lz", "bmp_f/bmp_cha_san.tpl.lz", "bmp_s/bmp_cha_san.tpl.lz", "bmp_i/bmp_cha_san.tpl.lz", "bmp/bmp_cha_san.tpl.lz", "BMP_CHA_SAN"},
+    {"bmp_e/bmp_cha_san.tpl.lz", "bmp_g/bmp_cha_san.tpl.lz", "bmp_f/bmp_cha_san.tpl.lz", "bmp_s/bmp_cha_san.tpl.lz",
+        "bmp_i/bmp_cha_san.tpl.lz", "bmp/bmp_cha_san.tpl.lz", "BMP_CHA_SAN"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_shadow.tpl.lz", "bmp_g/bmp_cha_shadow.tpl.lz", "bmp_f/bmp_cha_shadow.tpl.lz", "bmp_s/bmp_cha_shadow.tpl.lz", "bmp_i/bmp_cha_shadow.tpl.lz", "bmp/bmp_cha_shadow.tpl.lz", "BMP_CHA_SHADOW"},
+    {"bmp_e/bmp_cha_shadow.tpl.lz", "bmp_g/bmp_cha_shadow.tpl.lz", "bmp_f/bmp_cha_shadow.tpl.lz",
+        "bmp_s/bmp_cha_shadow.tpl.lz", "bmp_i/bmp_cha_shadow.tpl.lz", "bmp/bmp_cha_shadow.tpl.lz", "BMP_CHA_SHADOW"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_sherlock.tpl.lz", "bmp_g/bmp_cha_sherlock.tpl.lz", "bmp_f/bmp_cha_sherlock.tpl.lz", "bmp_s/bmp_cha_sherlock.tpl.lz", "bmp_i/bmp_cha_sherlock.tpl.lz", "bmp/bmp_cha_sherlock.tpl.lz", "BMP_CHA_SHERLOCK"},
+    {"bmp_e/bmp_cha_sherlock.tpl.lz", "bmp_g/bmp_cha_sherlock.tpl.lz", "bmp_f/bmp_cha_sherlock.tpl.lz",
+        "bmp_s/bmp_cha_sherlock.tpl.lz", "bmp_i/bmp_cha_sherlock.tpl.lz", "bmp/bmp_cha_sherlock.tpl.lz", "BMP_CHA_SHERLOCK"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_shio.tpl.lz", "bmp_g/bmp_cha_shio.tpl.lz", "bmp_f/bmp_cha_shio.tpl.lz", "bmp_s/bmp_cha_shio.tpl.lz", "bmp_i/bmp_cha_shio.tpl.lz", "bmp/bmp_cha_shio.tpl.lz", "BMP_CHA_SHIO"},
+    {"bmp_e/bmp_cha_shio.tpl.lz", "bmp_g/bmp_cha_shio.tpl.lz", "bmp_f/bmp_cha_shio.tpl.lz", "bmp_s/bmp_cha_shio.tpl.lz",
+        "bmp_i/bmp_cha_shio.tpl.lz", "bmp/bmp_cha_shio.tpl.lz", "BMP_CHA_SHIO"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_spade.tpl.lz", "bmp_g/bmp_cha_spade.tpl.lz", "bmp_f/bmp_cha_spade.tpl.lz", "bmp_s/bmp_cha_spade.tpl.lz", "bmp_i/bmp_cha_spade.tpl.lz", "bmp/bmp_cha_spade.tpl.lz", "BMP_CHA_SPADE"},
+    {"bmp_e/bmp_cha_spade.tpl.lz", "bmp_g/bmp_cha_spade.tpl.lz", "bmp_f/bmp_cha_spade.tpl.lz",
+        "bmp_s/bmp_cha_spade.tpl.lz", "bmp_i/bmp_cha_spade.tpl.lz", "bmp/bmp_cha_spade.tpl.lz", "BMP_CHA_SPADE"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_stewart.tpl.lz", "bmp_g/bmp_cha_stewart.tpl.lz", "bmp_f/bmp_cha_stewart.tpl.lz", "bmp_s/bmp_cha_stewart.tpl.lz", "bmp_i/bmp_cha_stewart.tpl.lz", "bmp/bmp_cha_stewart.tpl.lz", "BMP_CHA_STEWART"},
+    {"bmp_e/bmp_cha_stewart.tpl.lz", "bmp_g/bmp_cha_stewart.tpl.lz", "bmp_f/bmp_cha_stewart.tpl.lz",
+        "bmp_s/bmp_cha_stewart.tpl.lz", "bmp_i/bmp_cha_stewart.tpl.lz", "bmp/bmp_cha_stewart.tpl.lz", "BMP_CHA_STEWART"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_tanaka.tpl.lz", "bmp_g/bmp_cha_tanaka.tpl.lz", "bmp_f/bmp_cha_tanaka.tpl.lz", "bmp_s/bmp_cha_tanaka.tpl.lz", "bmp_i/bmp_cha_tanaka.tpl.lz", "bmp/bmp_cha_tanaka.tpl.lz", "BMP_CHA_TANAKA"},
+    {"bmp_e/bmp_cha_tanaka.tpl.lz", "bmp_g/bmp_cha_tanaka.tpl.lz", "bmp_f/bmp_cha_tanaka.tpl.lz",
+        "bmp_s/bmp_cha_tanaka.tpl.lz", "bmp_i/bmp_cha_tanaka.tpl.lz", "bmp/bmp_cha_tanaka.tpl.lz", "BMP_CHA_TANAKA"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cha_zoda.tpl.lz", "bmp_g/bmp_cha_zoda.tpl.lz", "bmp_f/bmp_cha_zoda.tpl.lz", "bmp_s/bmp_cha_zoda.tpl.lz", "bmp_i/bmp_cha_zoda.tpl.lz", "bmp/bmp_cha_zoda.tpl.lz", "BMP_CHA_ZODA"},
+    {"bmp_e/bmp_cha_zoda.tpl.lz", "bmp_g/bmp_cha_zoda.tpl.lz", "bmp_f/bmp_cha_zoda.tpl.lz", "bmp_s/bmp_cha_zoda.tpl.lz",
+        "bmp_i/bmp_cha_zoda.tpl.lz", "bmp/bmp_cha_zoda.tpl.lz", "BMP_CHA_ZODA"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_compo.tpl.lz", "bmp_g/bmp_compo.tpl.lz", "bmp_f/bmp_compo.tpl.lz", "bmp_s/bmp_compo.tpl.lz", "bmp_i/bmp_compo.tpl.lz", "bmp/bmp_compo.tpl.lz", "BMP_COMPO"},
+    {"bmp_e/bmp_compo.tpl.lz", "bmp_g/bmp_compo.tpl.lz", "bmp_f/bmp_compo.tpl.lz", "bmp_s/bmp_compo.tpl.lz",
+        "bmp_i/bmp_compo.tpl.lz", "bmp/bmp_compo.tpl.lz", "BMP_COMPO"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_conf.tpl.lz", "bmp_g/bmp_conf.tpl.lz", "bmp_f/bmp_conf.tpl.lz", "bmp_s/bmp_conf.tpl.lz", "bmp_i/bmp_conf.tpl.lz", "bmp/bmp_conf.tpl.lz", "BMP_CONF"},
+    {"bmp_e/bmp_conf.tpl.lz", "bmp_g/bmp_conf.tpl.lz", "bmp_f/bmp_conf.tpl.lz", "bmp_s/bmp_conf.tpl.lz",
+        "bmp_i/bmp_conf.tpl.lz", "bmp/bmp_conf.tpl.lz", "BMP_CONF"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_cus.tpl.lz", "bmp_g/bmp_cus.tpl.lz", "bmp_f/bmp_cus.tpl.lz", "bmp_s/bmp_cus.tpl.lz", "bmp_i/bmp_cus.tpl.lz", "bmp/bmp_cus.tpl.lz", "BMP_CUS"},
+    {"bmp_e/bmp_cus.tpl.lz", "bmp_g/bmp_cus.tpl.lz", "bmp_f/bmp_cus.tpl.lz", "bmp_s/bmp_cus.tpl.lz",
+        "bmp_i/bmp_cus.tpl.lz", "bmp/bmp_cus.tpl.lz", "BMP_CUS"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_emb.tpl.lz", "bmp_g/bmp_emb.tpl.lz", "bmp_f/bmp_emb.tpl.lz", "bmp_s/bmp_emb.tpl.lz", "bmp_i/bmp_emb.tpl.lz", "bmp/bmp_emb.tpl.lz", "BMP_EMB"},
+    {"bmp_e/bmp_emb.tpl.lz", "bmp_g/bmp_emb.tpl.lz", "bmp_f/bmp_emb.tpl.lz", "bmp_s/bmp_emb.tpl.lz",
+        "bmp_i/bmp_emb.tpl.lz", "bmp/bmp_emb.tpl.lz", "BMP_EMB"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_end.tpl.lz", "bmp_g/bmp_end.tpl.lz", "bmp_f/bmp_end.tpl.lz", "bmp_s/bmp_end.tpl.lz", "bmp_i/bmp_end.tpl.lz", "bmp/bmp_end.tpl.lz", "BMP_END"},
+    {"bmp_e/bmp_end.tpl.lz", "bmp_g/bmp_end.tpl.lz", "bmp_f/bmp_end.tpl.lz", "bmp_s/bmp_end.tpl.lz",
+        "bmp_i/bmp_end.tpl.lz", "bmp/bmp_end.tpl.lz", "BMP_END"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_face.tpl.lz", "bmp_g/bmp_face.tpl.lz", "bmp_f/bmp_face.tpl.lz", "bmp_s/bmp_face.tpl.lz", "bmp_i/bmp_face.tpl.lz", "bmp/bmp_face.tpl.lz", "BMP_FACE"},
+    {"bmp_e/bmp_face.tpl.lz", "bmp_g/bmp_face.tpl.lz", "bmp_f/bmp_face.tpl.lz", "bmp_s/bmp_face.tpl.lz",
+        "bmp_i/bmp_face.tpl.lz", "bmp/bmp_face.tpl.lz", "BMP_FACE"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_gar.tpl.lz", "bmp_g/bmp_gar.tpl.lz", "bmp_f/bmp_gar.tpl.lz", "bmp_s/bmp_gar.tpl.lz", "bmp_i/bmp_gar.tpl.lz", "bmp/bmp_gar.tpl.lz", "BMP_GAR"},
+    {"bmp_e/bmp_gar.tpl.lz", "bmp_g/bmp_gar.tpl.lz", "bmp_f/bmp_gar.tpl.lz", "bmp_s/bmp_gar.tpl.lz",
+        "bmp_i/bmp_gar.tpl.lz", "bmp/bmp_gar.tpl.lz", "BMP_GAR"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_gov.tpl.lz", "bmp_g/bmp_gov.tpl.lz", "bmp_f/bmp_gov.tpl.lz", "bmp_s/bmp_gov.tpl.lz", "bmp_i/bmp_gov.tpl.lz", "bmp/bmp_gov.tpl.lz", "BMP_GOV"},
+    {"bmp_e/bmp_gov.tpl.lz", "bmp_g/bmp_gov.tpl.lz", "bmp_f/bmp_gov.tpl.lz", "bmp_s/bmp_gov.tpl.lz",
+        "bmp_i/bmp_gov.tpl.lz", "bmp/bmp_gov.tpl.lz", "BMP_GOV"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_gra.tpl.lz", "bmp_g/bmp_gra.tpl.lz", "bmp_f/bmp_gra.tpl.lz", "bmp_s/bmp_gra.tpl.lz", "bmp_i/bmp_gra.tpl.lz", "bmp/bmp_gra.tpl.lz", "BMP_GRA"},
+    {"bmp_e/bmp_gra.tpl.lz", "bmp_g/bmp_gra.tpl.lz", "bmp_f/bmp_gra.tpl.lz", "bmp_s/bmp_gra.tpl.lz",
+        "bmp_i/bmp_gra.tpl.lz", "bmp/bmp_gra.tpl.lz", "BMP_GRA"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_int.tpl.lz", "bmp_g/bmp_int.tpl.lz", "bmp_f/bmp_int.tpl.lz", "bmp_s/bmp_int.tpl.lz", "bmp_i/bmp_int.tpl.lz", "bmp/bmp_int.tpl.lz", "BMP_INT"},
+    {"bmp_e/bmp_int.tpl.lz", "bmp_g/bmp_int.tpl.lz", "bmp_f/bmp_int.tpl.lz", "bmp_s/bmp_int.tpl.lz",
+        "bmp_i/bmp_int.tpl.lz", "bmp/bmp_int.tpl.lz", "BMP_INT"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_item.tpl.lz", "bmp_g/bmp_item.tpl.lz", "bmp_f/bmp_item.tpl.lz", "bmp_s/bmp_item.tpl.lz", "bmp_i/bmp_item.tpl.lz", "bmp/bmp_item.tpl.lz", "BMP_ITEM"},
+    {"bmp_e/bmp_item.tpl.lz", "bmp_g/bmp_item.tpl.lz", "bmp_f/bmp_item.tpl.lz", "bmp_s/bmp_item.tpl.lz",
+        "bmp_i/bmp_item.tpl.lz", "bmp/bmp_item.tpl.lz", "BMP_ITEM"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_logo.tpl.lz", "bmp_g/bmp_logo.tpl.lz", "bmp_f/bmp_logo.tpl.lz", "bmp_s/bmp_logo.tpl.lz", "bmp_i/bmp_logo.tpl.lz", "bmp/bmp_logo.tpl.lz", "BMP_LOGO"},
+    {"bmp_e/bmp_logo.tpl.lz", "bmp_g/bmp_logo.tpl.lz", "bmp_f/bmp_logo.tpl.lz", "bmp_s/bmp_logo.tpl.lz",
+        "bmp_i/bmp_logo.tpl.lz", "bmp/bmp_logo.tpl.lz", "BMP_LOGO"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_name.tpl.lz", "bmp_g/bmp_name.tpl.lz", "bmp_f/bmp_name.tpl.lz", "bmp_s/bmp_name.tpl.lz", "bmp_i/bmp_name.tpl.lz", "bmp/bmp_name.tpl.lz", "BMP_NAME"},
+    {"bmp_e/bmp_name.tpl.lz", "bmp_g/bmp_name.tpl.lz", "bmp_f/bmp_name.tpl.lz", "bmp_s/bmp_name.tpl.lz",
+        "bmp_i/bmp_name.tpl.lz", "bmp/bmp_name.tpl.lz", "BMP_NAME"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_opt.tpl.lz", "bmp_g/bmp_opt.tpl.lz", "bmp_f/bmp_opt.tpl.lz", "bmp_s/bmp_opt.tpl.lz", "bmp_i/bmp_opt.tpl.lz", "bmp/bmp_opt.tpl.lz", "BMP_OPT"},
+    {"bmp_e/bmp_opt.tpl.lz", "bmp_g/bmp_opt.tpl.lz", "bmp_f/bmp_opt.tpl.lz", "bmp_s/bmp_opt.tpl.lz",
+        "bmp_i/bmp_opt.tpl.lz", "bmp/bmp_opt.tpl.lz", "BMP_OPT"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_pas.tpl.lz", "bmp_g/bmp_pas.tpl.lz", "bmp_f/bmp_pas.tpl.lz", "bmp_s/bmp_pas.tpl.lz", "bmp_i/bmp_pas.tpl.lz", "bmp/bmp_pas.tpl.lz", "BMP_PAS"},
+    {"bmp_e/bmp_pas.tpl.lz", "bmp_g/bmp_pas.tpl.lz", "bmp_f/bmp_pas.tpl.lz", "bmp_s/bmp_pas.tpl.lz",
+        "bmp_i/bmp_pas.tpl.lz", "bmp/bmp_pas.tpl.lz", "BMP_PAS"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_pil.tpl.lz", "bmp_g/bmp_pil.tpl.lz", "bmp_f/bmp_pil.tpl.lz", "bmp_s/bmp_pil.tpl.lz", "bmp_i/bmp_pil.tpl.lz", "bmp/bmp_pil.tpl.lz", "BMP_PIL"},
+    {"bmp_e/bmp_pil.tpl.lz", "bmp_g/bmp_pil.tpl.lz", "bmp_f/bmp_pil.tpl.lz", "bmp_s/bmp_pil.tpl.lz",
+        "bmp_i/bmp_pil.tpl.lz", "bmp/bmp_pil.tpl.lz", "BMP_PIL"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_pro.tpl.lz", "bmp_g/bmp_pro.tpl.lz", "bmp_f/bmp_pro.tpl.lz", "bmp_s/bmp_pro.tpl.lz", "bmp_i/bmp_pro.tpl.lz", "bmp/bmp_pro.tpl.lz", "BMP_PRO"},
+    {"bmp_e/bmp_pro.tpl.lz", "bmp_g/bmp_pro.tpl.lz", "bmp_f/bmp_pro.tpl.lz", "bmp_s/bmp_pro.tpl.lz",
+        "bmp_i/bmp_pro.tpl.lz", "bmp/bmp_pro.tpl.lz", "BMP_PRO"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_rac.tpl.lz", "bmp_g/bmp_rac.tpl.lz", "bmp_f/bmp_rac.tpl.lz", "bmp_s/bmp_rac.tpl.lz", "bmp_i/bmp_rac.tpl.lz", "bmp/bmp_rac.tpl.lz", "BMP_RAC"},
+    {"bmp_e/bmp_rac.tpl.lz", "bmp_g/bmp_rac.tpl.lz", "bmp_f/bmp_rac.tpl.lz", "bmp_s/bmp_rac.tpl.lz",
+        "bmp_i/bmp_rac.tpl.lz", "bmp/bmp_rac.tpl.lz", "BMP_RAC"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_rank.tpl.lz", "bmp_g/bmp_rank.tpl.lz", "bmp_f/bmp_rank.tpl.lz", "bmp_s/bmp_rank.tpl.lz", "bmp_i/bmp_rank.tpl.lz", "bmp/bmp_rank.tpl.lz", "BMP_RANK"},
+    {"bmp_e/bmp_rank.tpl.lz", "bmp_g/bmp_rank.tpl.lz", "bmp_f/bmp_rank.tpl.lz", "bmp_s/bmp_rank.tpl.lz",
+        "bmp_i/bmp_rank.tpl.lz", "bmp/bmp_rank.tpl.lz", "BMP_RANK"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_rep.tpl.lz", "bmp_g/bmp_rep.tpl.lz", "bmp_f/bmp_rep.tpl.lz", "bmp_s/bmp_rep.tpl.lz", "bmp_i/bmp_rep.tpl.lz", "bmp/bmp_rep.tpl.lz", "BMP_REP"},
+    {"bmp_e/bmp_rep.tpl.lz", "bmp_g/bmp_rep.tpl.lz", "bmp_f/bmp_rep.tpl.lz", "bmp_s/bmp_rep.tpl.lz",
+        "bmp_i/bmp_rep.tpl.lz", "bmp/bmp_rep.tpl.lz", "BMP_REP"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_res.tpl.lz", "bmp_g/bmp_res.tpl.lz", "bmp_f/bmp_res.tpl.lz", "bmp_s/bmp_res.tpl.lz", "bmp_i/bmp_res.tpl.lz", "bmp/bmp_res.tpl.lz", "BMP_RES"},
+    {"bmp_e/bmp_res.tpl.lz", "bmp_g/bmp_res.tpl.lz", "bmp_f/bmp_res.tpl.lz", "bmp_s/bmp_res.tpl.lz",
+        "bmp_i/bmp_res.tpl.lz", "bmp/bmp_res.tpl.lz", "BMP_RES"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_resac.tpl.lz", "bmp_g/bmp_resac.tpl.lz", "bmp_f/bmp_resac.tpl.lz", "bmp_s/bmp_resac.tpl.lz", "bmp_i/bmp_resac.tpl.lz", "bmp/bmp_resac.tpl.lz", "BMP_RESAC"},
+    {"bmp_e/bmp_resac.tpl.lz", "bmp_g/bmp_resac.tpl.lz", "bmp_f/bmp_resac.tpl.lz", "bmp_s/bmp_resac.tpl.lz",
+        "bmp_i/bmp_resac.tpl.lz", "bmp/bmp_resac.tpl.lz", "BMP_RESAC"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_resgc.tpl.lz", "bmp_g/bmp_resgc.tpl.lz", "bmp_f/bmp_resgc.tpl.lz", "bmp_s/bmp_resgc.tpl.lz", "bmp_i/bmp_resgc.tpl.lz", "bmp/bmp_resgc.tpl.lz", "BMP_RESGC"},
+    {"bmp_e/bmp_resgc.tpl.lz", "bmp_g/bmp_resgc.tpl.lz", "bmp_f/bmp_resgc.tpl.lz", "bmp_s/bmp_resgc.tpl.lz",
+        "bmp_i/bmp_resgc.tpl.lz", "bmp/bmp_resgc.tpl.lz", "BMP_RESGC"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_sel.tpl.lz", "bmp_g/bmp_sel.tpl.lz", "bmp_f/bmp_sel.tpl.lz", "bmp_s/bmp_sel.tpl.lz", "bmp_i/bmp_sel.tpl.lz", "bmp/bmp_sel.tpl.lz", "BMP_SEL"},
+    {"bmp_e/bmp_sel.tpl.lz", "bmp_g/bmp_sel.tpl.lz", "bmp_f/bmp_sel.tpl.lz", "bmp_s/bmp_sel.tpl.lz",
+        "bmp_i/bmp_sel.tpl.lz", "bmp/bmp_sel.tpl.lz", "BMP_SEL"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_sel1p.tpl.lz", "bmp_g/bmp_sel1p.tpl.lz", "bmp_f/bmp_sel1p.tpl.lz", "bmp_s/bmp_sel1p.tpl.lz", "bmp_i/bmp_sel1p.tpl.lz", "bmp/bmp_sel1p.tpl.lz", "BMP_SEL1P"},
+    {"bmp_e/bmp_sel1p.tpl.lz", "bmp_g/bmp_sel1p.tpl.lz", "bmp_f/bmp_sel1p.tpl.lz", "bmp_s/bmp_sel1p.tpl.lz",
+        "bmp_i/bmp_sel1p.tpl.lz", "bmp/bmp_sel1p.tpl.lz", "BMP_SEL1P"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_sel1w.tpl.lz", "bmp_g/bmp_sel1w.tpl.lz", "bmp_f/bmp_sel1w.tpl.lz", "bmp_s/bmp_sel1w.tpl.lz", "bmp_i/bmp_sel1w.tpl.lz", "bmp/bmp_sel1w.tpl.lz", "BMP_SEL1W"},
+    {"bmp_e/bmp_sel1w.tpl.lz", "bmp_g/bmp_sel1w.tpl.lz", "bmp_f/bmp_sel1w.tpl.lz", "bmp_s/bmp_sel1w.tpl.lz",
+        "bmp_i/bmp_sel1w.tpl.lz", "bmp/bmp_sel1w.tpl.lz", "BMP_SEL1W"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_sel4p.tpl.lz", "bmp_g/bmp_sel4p.tpl.lz", "bmp_f/bmp_sel4p.tpl.lz", "bmp_s/bmp_sel4p.tpl.lz", "bmp_i/bmp_sel4p.tpl.lz", "bmp/bmp_sel4p.tpl.lz", "BMP_SEL4P"},
+    {"bmp_e/bmp_sel4p.tpl.lz", "bmp_g/bmp_sel4p.tpl.lz", "bmp_f/bmp_sel4p.tpl.lz", "bmp_s/bmp_sel4p.tpl.lz",
+        "bmp_i/bmp_sel4p.tpl.lz", "bmp/bmp_sel4p.tpl.lz", "BMP_SEL4P"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_selac.tpl.lz", "bmp_g/bmp_selac.tpl.lz", "bmp_f/bmp_selac.tpl.lz", "bmp_s/bmp_selac.tpl.lz", "bmp_i/bmp_selac.tpl.lz", "bmp/bmp_selac.tpl.lz", "BMP_SELAC"},
+    {"bmp_e/bmp_selac.tpl.lz", "bmp_g/bmp_selac.tpl.lz", "bmp_f/bmp_selac.tpl.lz", "bmp_s/bmp_selac.tpl.lz",
+        "bmp_i/bmp_selac.tpl.lz", "bmp/bmp_selac.tpl.lz", "BMP_SELAC"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_selaf.tpl.lz", "bmp_g/bmp_selaf.tpl.lz", "bmp_f/bmp_selaf.tpl.lz", "bmp_s/bmp_selaf.tpl.lz", "bmp_i/bmp_selaf.tpl.lz", "bmp/bmp_selaf.tpl.lz", "BMP_SELAF"},
+    {"bmp_e/bmp_selaf.tpl.lz", "bmp_g/bmp_selaf.tpl.lz", "bmp_f/bmp_selaf.tpl.lz", "bmp_s/bmp_selaf.tpl.lz",
+        "bmp_i/bmp_selaf.tpl.lz", "bmp/bmp_selaf.tpl.lz", "BMP_SELAF"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_selfa.tpl.lz", "bmp_g/bmp_selfa.tpl.lz", "bmp_f/bmp_selfa.tpl.lz", "bmp_s/bmp_selfa.tpl.lz", "bmp_i/bmp_selfa.tpl.lz", "bmp/bmp_selfa.tpl.lz", "BMP_SELFA"},
+    {"bmp_e/bmp_selfa.tpl.lz", "bmp_g/bmp_selfa.tpl.lz", "bmp_f/bmp_selfa.tpl.lz", "bmp_s/bmp_selfa.tpl.lz",
+        "bmp_i/bmp_selfa.tpl.lz", "bmp/bmp_selfa.tpl.lz", "BMP_SELFA"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_selgf.tpl.lz", "bmp_g/bmp_selgf.tpl.lz", "bmp_f/bmp_selgf.tpl.lz", "bmp_s/bmp_selgf.tpl.lz", "bmp_i/bmp_selgf.tpl.lz", "bmp/bmp_selgf.tpl.lz", "BMP_SELGF"},
+    {"bmp_e/bmp_selgf.tpl.lz", "bmp_g/bmp_selgf.tpl.lz", "bmp_f/bmp_selgf.tpl.lz", "bmp_s/bmp_selgf.tpl.lz",
+        "bmp_i/bmp_selgf.tpl.lz", "bmp/bmp_selgf.tpl.lz", "BMP_SELGF"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_selta.tpl.lz", "bmp_g/bmp_selta.tpl.lz", "bmp_f/bmp_selta.tpl.lz", "bmp_s/bmp_selta.tpl.lz", "bmp_i/bmp_selta.tpl.lz", "bmp/bmp_selta.tpl.lz", "BMP_SELTA"},
+    {"bmp_e/bmp_selta.tpl.lz", "bmp_g/bmp_selta.tpl.lz", "bmp_f/bmp_selta.tpl.lz", "bmp_s/bmp_selta.tpl.lz",
+        "bmp_i/bmp_selta.tpl.lz", "bmp/bmp_selta.tpl.lz", "BMP_SELTA"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_shop.tpl.lz", "bmp_g/bmp_shop.tpl.lz", "bmp_f/bmp_shop.tpl.lz", "bmp_s/bmp_shop.tpl.lz", "bmp_i/bmp_shop.tpl.lz", "bmp/bmp_shop.tpl.lz", "BMP_SHOP"},
+    {"bmp_e/bmp_shop.tpl.lz", "bmp_g/bmp_shop.tpl.lz", "bmp_f/bmp_shop.tpl.lz", "bmp_s/bmp_shop.tpl.lz",
+        "bmp_i/bmp_shop.tpl.lz", "bmp/bmp_shop.tpl.lz", "BMP_SHOP"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/sstg/bmp_sstg_sto01.tpl", "bmp_g/sstg/bmp_sstg_sto01.tpl", "bmp_f/sstg/bmp_sstg_sto01.tpl", "bmp_s/sstg/bmp_sstg_sto01.tpl", "bmp_i/sstg/bmp_sstg_sto01.tpl", "bmp/sstg/bmp_sstg_sto01.tpl", "BMP_SSTG_STO01"},
+    {"bmp_e/sstg/bmp_sstg_sto01.tpl", "bmp_g/sstg/bmp_sstg_sto01.tpl", "bmp_f/sstg/bmp_sstg_sto01.tpl",
+        "bmp_s/sstg/bmp_sstg_sto01.tpl", "bmp_i/sstg/bmp_sstg_sto01.tpl", "bmp/sstg/bmp_sstg_sto01.tpl", "BMP_SSTG_STO01"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/sstg/bmp_sstg_sto02.tpl", "bmp_g/sstg/bmp_sstg_sto02.tpl", "bmp_f/sstg/bmp_sstg_sto02.tpl", "bmp_s/sstg/bmp_sstg_sto02.tpl", "bmp_i/sstg/bmp_sstg_sto02.tpl", "bmp/sstg/bmp_sstg_sto02.tpl", "BMP_SSTG_STO02"},
+    {"bmp_e/sstg/bmp_sstg_sto02.tpl", "bmp_g/sstg/bmp_sstg_sto02.tpl", "bmp_f/sstg/bmp_sstg_sto02.tpl",
+        "bmp_s/sstg/bmp_sstg_sto02.tpl", "bmp_i/sstg/bmp_sstg_sto02.tpl", "bmp/sstg/bmp_sstg_sto02.tpl", "BMP_SSTG_STO02"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/sstg/bmp_sstg_sto03.tpl", "bmp_g/sstg/bmp_sstg_sto03.tpl", "bmp_f/sstg/bmp_sstg_sto03.tpl", "bmp_s/sstg/bmp_sstg_sto03.tpl", "bmp_i/sstg/bmp_sstg_sto03.tpl", "bmp/sstg/bmp_sstg_sto03.tpl", "BMP_SSTG_STO03"},
+    {"bmp_e/sstg/bmp_sstg_sto03.tpl", "bmp_g/sstg/bmp_sstg_sto03.tpl", "bmp_f/sstg/bmp_sstg_sto03.tpl",
+        "bmp_s/sstg/bmp_sstg_sto03.tpl", "bmp_i/sstg/bmp_sstg_sto03.tpl", "bmp/sstg/bmp_sstg_sto03.tpl", "BMP_SSTG_STO03"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/sstg/bmp_sstg_sto04.tpl", "bmp_g/sstg/bmp_sstg_sto04.tpl", "bmp_f/sstg/bmp_sstg_sto04.tpl", "bmp_s/sstg/bmp_sstg_sto04.tpl", "bmp_i/sstg/bmp_sstg_sto04.tpl", "bmp/sstg/bmp_sstg_sto04.tpl", "BMP_SSTG_STO04"},
+    {"bmp_e/sstg/bmp_sstg_sto04.tpl", "bmp_g/sstg/bmp_sstg_sto04.tpl", "bmp_f/sstg/bmp_sstg_sto04.tpl",
+        "bmp_s/sstg/bmp_sstg_sto04.tpl", "bmp_i/sstg/bmp_sstg_sto04.tpl", "bmp/sstg/bmp_sstg_sto04.tpl", "BMP_SSTG_STO04"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/sstg/bmp_sstg_sto05.tpl", "bmp_g/sstg/bmp_sstg_sto05.tpl", "bmp_f/sstg/bmp_sstg_sto05.tpl", "bmp_s/sstg/bmp_sstg_sto05.tpl", "bmp_i/sstg/bmp_sstg_sto05.tpl", "bmp/sstg/bmp_sstg_sto05.tpl", "BMP_SSTG_STO05"},
+    {"bmp_e/sstg/bmp_sstg_sto05.tpl", "bmp_g/sstg/bmp_sstg_sto05.tpl", "bmp_f/sstg/bmp_sstg_sto05.tpl",
+        "bmp_s/sstg/bmp_sstg_sto05.tpl", "bmp_i/sstg/bmp_sstg_sto05.tpl", "bmp/sstg/bmp_sstg_sto05.tpl", "BMP_SSTG_STO05"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/sstg/bmp_sstg_sto06.tpl", "bmp_g/sstg/bmp_sstg_sto06.tpl", "bmp_f/sstg/bmp_sstg_sto06.tpl", "bmp_s/sstg/bmp_sstg_sto06.tpl", "bmp_i/sstg/bmp_sstg_sto06.tpl", "bmp/sstg/bmp_sstg_sto06.tpl", "BMP_SSTG_STO06"},
+    {"bmp_e/sstg/bmp_sstg_sto06.tpl", "bmp_g/sstg/bmp_sstg_sto06.tpl", "bmp_f/sstg/bmp_sstg_sto06.tpl",
+        "bmp_s/sstg/bmp_sstg_sto06.tpl", "bmp_i/sstg/bmp_sstg_sto06.tpl", "bmp/sstg/bmp_sstg_sto06.tpl", "BMP_SSTG_STO06"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/sstg/bmp_sstg_sto07.tpl", "bmp_g/sstg/bmp_sstg_sto07.tpl", "bmp_f/sstg/bmp_sstg_sto07.tpl", "bmp_s/sstg/bmp_sstg_sto07.tpl", "bmp_i/sstg/bmp_sstg_sto07.tpl", "bmp/sstg/bmp_sstg_sto07.tpl", "BMP_SSTG_STO07"},
+    {"bmp_e/sstg/bmp_sstg_sto07.tpl", "bmp_g/sstg/bmp_sstg_sto07.tpl", "bmp_f/sstg/bmp_sstg_sto07.tpl",
+        "bmp_s/sstg/bmp_sstg_sto07.tpl", "bmp_i/sstg/bmp_sstg_sto07.tpl", "bmp/sstg/bmp_sstg_sto07.tpl", "BMP_SSTG_STO07"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/sstg/bmp_sstg_sto08.tpl", "bmp_g/sstg/bmp_sstg_sto08.tpl", "bmp_f/sstg/bmp_sstg_sto08.tpl", "bmp_s/sstg/bmp_sstg_sto08.tpl", "bmp_i/sstg/bmp_sstg_sto08.tpl", "bmp/sstg/bmp_sstg_sto08.tpl", "BMP_SSTG_STO08"},
+    {"bmp_e/sstg/bmp_sstg_sto08.tpl", "bmp_g/sstg/bmp_sstg_sto08.tpl", "bmp_f/sstg/bmp_sstg_sto08.tpl",
+        "bmp_s/sstg/bmp_sstg_sto08.tpl", "bmp_i/sstg/bmp_sstg_sto08.tpl", "bmp/sstg/bmp_sstg_sto08.tpl", "BMP_SSTG_STO08"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/sstg/bmp_sstg_sto09.tpl", "bmp_g/sstg/bmp_sstg_sto09.tpl", "bmp_f/sstg/bmp_sstg_sto09.tpl", "bmp_s/sstg/bmp_sstg_sto09.tpl", "bmp_i/sstg/bmp_sstg_sto09.tpl", "bmp/sstg/bmp_sstg_sto09.tpl", "BMP_SSTG_STO09"},
+    {"bmp_e/sstg/bmp_sstg_sto09.tpl", "bmp_g/sstg/bmp_sstg_sto09.tpl", "bmp_f/sstg/bmp_sstg_sto09.tpl",
+        "bmp_s/sstg/bmp_sstg_sto09.tpl", "bmp_i/sstg/bmp_sstg_sto09.tpl", "bmp/sstg/bmp_sstg_sto09.tpl", "BMP_SSTG_STO09"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/stg/bmp_stg_big.tpl", "bmp_g/stg/bmp_stg_big.tpl", "bmp_f/stg/bmp_stg_big.tpl", "bmp_s/stg/bmp_stg_big.tpl", "bmp_i/stg/bmp_stg_big.tpl", "bmp/stg/bmp_stg_big.tpl", "BMP_STG_BIG"},
+    {"bmp_e/stg/bmp_stg_big.tpl", "bmp_g/stg/bmp_stg_big.tpl", "bmp_f/stg/bmp_stg_big.tpl", "bmp_s/stg/bmp_stg_big.tpl",
+        "bmp_i/stg/bmp_stg_big.tpl", "bmp/stg/bmp_stg_big.tpl", "BMP_STG_BIG"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/stg/bmp_stg_cas.tpl", "bmp_g/stg/bmp_stg_cas.tpl", "bmp_f/stg/bmp_stg_cas.tpl", "bmp_s/stg/bmp_stg_cas.tpl", "bmp_i/stg/bmp_stg_cas.tpl", "bmp/stg/bmp_stg_cas.tpl", "BMP_STG_CAS"},
+    {"bmp_e/stg/bmp_stg_cas.tpl", "bmp_g/stg/bmp_stg_cas.tpl", "bmp_f/stg/bmp_stg_cas.tpl", "bmp_s/stg/bmp_stg_cas.tpl",
+        "bmp_i/stg/bmp_stg_cas.tpl", "bmp/stg/bmp_stg_cas.tpl", "BMP_STG_CAS"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/stg/bmp_stg_com.tpl", "bmp_g/stg/bmp_stg_com.tpl", "bmp_f/stg/bmp_stg_com.tpl", "bmp_s/stg/bmp_stg_com.tpl", "bmp_i/stg/bmp_stg_com.tpl", "bmp/stg/bmp_stg_com.tpl", "BMP_STG_COM"},
+    {"bmp_e/stg/bmp_stg_com.tpl", "bmp_g/stg/bmp_stg_com.tpl", "bmp_f/stg/bmp_stg_com.tpl", "bmp_s/stg/bmp_stg_com.tpl",
+        "bmp_i/stg/bmp_stg_com.tpl", "bmp/stg/bmp_stg_com.tpl", "BMP_STG_COM"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/stg/bmp_stg_ele.tpl", "bmp_g/stg/bmp_stg_ele.tpl", "bmp_f/stg/bmp_stg_ele.tpl", "bmp_s/stg/bmp_stg_ele.tpl", "bmp_i/stg/bmp_stg_ele.tpl", "bmp/stg/bmp_stg_ele.tpl", "BMP_STG_ELE"},
+    {"bmp_e/stg/bmp_stg_ele.tpl", "bmp_g/stg/bmp_stg_ele.tpl", "bmp_f/stg/bmp_stg_ele.tpl", "bmp_s/stg/bmp_stg_ele.tpl",
+        "bmp_i/stg/bmp_stg_ele.tpl", "bmp/stg/bmp_stg_ele.tpl", "BMP_STG_ELE"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/stg/bmp_stg_fir.tpl", "bmp_g/stg/bmp_stg_fir.tpl", "bmp_f/stg/bmp_stg_fir.tpl", "bmp_s/stg/bmp_stg_fir.tpl", "bmp_i/stg/bmp_stg_fir.tpl", "bmp/stg/bmp_stg_fir.tpl", "BMP_STG_FIR"},
+    {"bmp_e/stg/bmp_stg_fir.tpl", "bmp_g/stg/bmp_stg_fir.tpl", "bmp_f/stg/bmp_stg_fir.tpl", "bmp_s/stg/bmp_stg_fir.tpl",
+        "bmp_i/stg/bmp_stg_fir.tpl", "bmp/stg/bmp_stg_fir.tpl", "BMP_STG_FIR"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/stg/bmp_stg_for.tpl", "bmp_g/stg/bmp_stg_for.tpl", "bmp_f/stg/bmp_stg_for.tpl", "bmp_s/stg/bmp_stg_for.tpl", "bmp_i/stg/bmp_stg_for.tpl", "bmp/stg/bmp_stg_for.tpl", "BMP_STG_FOR"},
+    {"bmp_e/stg/bmp_stg_for.tpl", "bmp_g/stg/bmp_stg_for.tpl", "bmp_f/stg/bmp_stg_for.tpl", "bmp_s/stg/bmp_stg_for.tpl",
+        "bmp_i/stg/bmp_stg_for.tpl", "bmp/stg/bmp_stg_for.tpl", "BMP_STG_FOR"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/stg/bmp_stg_lig.tpl", "bmp_g/stg/bmp_stg_lig.tpl", "bmp_f/stg/bmp_stg_lig.tpl", "bmp_s/stg/bmp_stg_lig.tpl", "bmp_i/stg/bmp_stg_lig.tpl", "bmp/stg/bmp_stg_lig.tpl", "BMP_STG_LIG"},
+    {"bmp_e/stg/bmp_stg_lig.tpl", "bmp_g/stg/bmp_stg_lig.tpl", "bmp_f/stg/bmp_stg_lig.tpl", "bmp_s/stg/bmp_stg_lig.tpl",
+        "bmp_i/stg/bmp_stg_lig.tpl", "bmp/stg/bmp_stg_lig.tpl", "BMP_STG_LIG"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/stg/bmp_stg_met.tpl", "bmp_g/stg/bmp_stg_met.tpl", "bmp_f/stg/bmp_stg_met.tpl", "bmp_s/stg/bmp_stg_met.tpl", "bmp_i/stg/bmp_stg_met.tpl", "bmp/stg/bmp_stg_met.tpl", "BMP_STG_MET"},
+    {"bmp_e/stg/bmp_stg_met.tpl", "bmp_g/stg/bmp_stg_met.tpl", "bmp_f/stg/bmp_stg_met.tpl", "bmp_s/stg/bmp_stg_met.tpl",
+        "bmp_i/stg/bmp_stg_met.tpl", "bmp/stg/bmp_stg_met.tpl", "BMP_STG_MET"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/stg/bmp_stg_mut.tpl", "bmp_g/stg/bmp_stg_mut.tpl", "bmp_f/stg/bmp_stg_mut.tpl", "bmp_s/stg/bmp_stg_mut.tpl", "bmp_i/stg/bmp_stg_mut.tpl", "bmp/stg/bmp_stg_mut.tpl", "BMP_STG_MUT"},
+    {"bmp_e/stg/bmp_stg_mut.tpl", "bmp_g/stg/bmp_stg_mut.tpl", "bmp_f/stg/bmp_stg_mut.tpl", "bmp_s/stg/bmp_stg_mut.tpl",
+        "bmp_i/stg/bmp_stg_mut.tpl", "bmp/stg/bmp_stg_mut.tpl", "BMP_STG_MUT"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/stg/bmp_stg_por.tpl", "bmp_g/stg/bmp_stg_por.tpl", "bmp_f/stg/bmp_stg_por.tpl", "bmp_s/stg/bmp_stg_por.tpl", "bmp_i/stg/bmp_stg_por.tpl", "bmp/stg/bmp_stg_por.tpl", "BMP_STG_POR"},
+    {"bmp_e/stg/bmp_stg_por.tpl", "bmp_g/stg/bmp_stg_por.tpl", "bmp_f/stg/bmp_stg_por.tpl", "bmp_s/stg/bmp_stg_por.tpl",
+        "bmp_i/stg/bmp_stg_por.tpl", "bmp/stg/bmp_stg_por.tpl", "BMP_STG_POR"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/stg/bmp_stg_rai.tpl", "bmp_g/stg/bmp_stg_rai.tpl", "bmp_f/stg/bmp_stg_rai.tpl", "bmp_s/stg/bmp_stg_rai.tpl", "bmp_i/stg/bmp_stg_rai.tpl", "bmp/stg/bmp_stg_rai.tpl", "BMP_STG_RAI"},
+    {"bmp_e/stg/bmp_stg_rai.tpl", "bmp_g/stg/bmp_stg_rai.tpl", "bmp_f/stg/bmp_stg_rai.tpl", "bmp_s/stg/bmp_stg_rai.tpl",
+        "bmp_i/stg/bmp_stg_rai.tpl", "bmp/stg/bmp_stg_rai.tpl", "BMP_STG_RAI"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/stg/bmp_stg_san.tpl", "bmp_g/stg/bmp_stg_san.tpl", "bmp_f/stg/bmp_stg_san.tpl", "bmp_s/stg/bmp_stg_san.tpl", "bmp_i/stg/bmp_stg_san.tpl", "bmp/stg/bmp_stg_san.tpl", "BMP_STG_SAN"},
+    {"bmp_e/stg/bmp_stg_san.tpl", "bmp_g/stg/bmp_stg_san.tpl", "bmp_f/stg/bmp_stg_san.tpl", "bmp_s/stg/bmp_stg_san.tpl",
+        "bmp_i/stg/bmp_stg_san.tpl", "bmp/stg/bmp_stg_san.tpl", "BMP_STG_SAN"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/stg/bmp_stg_tow.tpl", "bmp_g/stg/bmp_stg_tow.tpl", "bmp_f/stg/bmp_stg_tow.tpl", "bmp_s/stg/bmp_stg_tow.tpl", "bmp_i/stg/bmp_stg_tow.tpl", "bmp/stg/bmp_stg_tow.tpl", "BMP_STG_TOW"},
+    {"bmp_e/stg/bmp_stg_tow.tpl", "bmp_g/stg/bmp_stg_tow.tpl", "bmp_f/stg/bmp_stg_tow.tpl", "bmp_s/stg/bmp_stg_tow.tpl",
+        "bmp_i/stg/bmp_stg_tow.tpl", "bmp/stg/bmp_stg_tow.tpl", "BMP_STG_TOW"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_sto.tpl.lz", "bmp_g/bmp_sto.tpl.lz", "bmp_f/bmp_sto.tpl.lz", "bmp_s/bmp_sto.tpl.lz", "bmp_i/bmp_sto.tpl.lz", "bmp/bmp_sto.tpl.lz", "BMP_STO"},
+    {"bmp_e/bmp_sto.tpl.lz", "bmp_g/bmp_sto.tpl.lz", "bmp_f/bmp_sto.tpl.lz", "bmp_s/bmp_sto.tpl.lz",
+        "bmp_i/bmp_sto.tpl.lz", "bmp/bmp_sto.tpl.lz", "BMP_STO"},
     0,
     0x00U
 },
 {
     0x00000000U,
-    {"bmp_e/bmp_view.tpl.lz", "bmp_g/bmp_view.tpl.lz", "bmp_f/bmp_view.tpl.lz", "bmp_s/bmp_view.tpl.lz", "bmp_i/bmp_view.tpl.lz", "bmp/bmp_view.tpl.lz", "BMP_VIEW"},
+    {"bmp_e/bmp_view.tpl.lz", "bmp_g/bmp_view.tpl.lz", "bmp_f/bmp_view.tpl.lz", "bmp_s/bmp_view.tpl.lz",
+        "bmp_i/bmp_view.tpl.lz", "bmp/bmp_view.tpl.lz", "BMP_VIEW"},
     0,
     0x00U
 }
@@ -3101,9 +3321,11 @@ const char **bitmap_image_names[188] __attribute__((aligned(8))) = {
     bitmap_carname_bfalcon_image_names, bitmap_carname_bfang_image_names, bitmap_carname_cbear_image_names, bitmap_carname_danc_image_names,
     bitmap_carname_darks_image_names, bitmap_carname_dclaw_image_names, bitmap_carname_fats_image_names, bitmap_carname_fsting_image_names,
     bitmap_carname_gfox_image_names, bitmap_carname_gpan_image_names, bitmap_carname_gstar_image_names, bitmap_carname_gtaxi_image_names,
-    bitmap_carname_hhawk_image_names, bitmap_carname_hspeed_image_names, bitmap_carname_itiger_image_names, bitmap_carname_kmete_image_names,
+    bitmap_carname_hhawk_image_names, bitmap_carname_hspeed_image_names, bitmap_carname_itiger_image_names,
+    bitmap_carname_kmete_image_names,
     bitmap_carname_lwy_image_names, bitmap_carname_mgull_image_names, bitmap_carname_mhurr_image_names, bitmap_carname_mty_image_names,
-    bitmap_carname_mwolf_image_names, bitmap_carname_nthun_image_names, bitmap_carname_pinks_image_names, bitmap_carname_prabbit_image_names,
+    bitmap_carname_mwolf_image_names, bitmap_carname_nthun_image_names, bitmap_carname_pinks_image_names,
+    bitmap_carname_prabbit_image_names,
     bitmap_carname_qmete_image_names, bitmap_carname_rainp_image_names, bitmap_carname_rgaze_image_names, bitmap_carname_rrock_image_names,
     bitmap_carname_sang_image_names, bitmap_carname_scarp_image_names, bitmap_carname_smoon_image_names, bitmap_carname_sphan_image_names,
     bitmap_carname_spira_image_names, bitmap_carname_srat_image_names, bitmap_carname_tnori_image_names, bitmap_carname_wboar_image_names,

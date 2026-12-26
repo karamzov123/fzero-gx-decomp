@@ -424,7 +424,18 @@ static char *car_file_names[41] = {
     "hhawk", "wwasp", "mty", "mhurr", "cbear", "bbull", "darks", "fats", "scarp", "pinks", "mgull", "srat", "smoon",
     "prabbit", "gtaxi", "rrock", "rainp",
 };
-static void (*car_part_mtx_funcs[41])(Car *) = {car_calc_part_mtxs_rgaze, car_calc_part_mtxs_wcat, car_calc_part_mtxs_gfox, car_calc_part_mtxs_itiger, car_calc_part_mtxs_fsting, car_calc_part_mtxs_wgoose, car_calc_part_mtxs_bfalcon, car_calc_part_mtxs_dclaw, car_calc_part_mtxs_gstar, car_calc_part_mtxs_lwy, car_calc_part_mtxs_mwolf, car_calc_part_mtxs_spira, car_calc_part_mtxs_danc, car_calc_part_mtxs_arobin, car_calc_part_mtxs_bfang, car_calc_part_mtxs_sphan, car_calc_part_mtxs_gpan, car_calc_part_mtxs_hspeed, car_calc_part_mtxs_sang, car_calc_part_mtxs_kmete, car_calc_part_mtxs_qmete, car_calc_part_mtxs_tnori, car_calc_part_mtxs_nthun, car_calc_part_mtxs_wboar, car_calc_part_mtxs_hhawk, car_calc_part_mtxs_wwasp, car_calc_part_mtxs_mty, car_calc_part_mtxs_mhurr, car_calc_part_mtxs_cbear, car_calc_part_mtxs_bbull, car_calc_part_mtxs_darks, car_calc_part_mtxs_fats, car_calc_part_mtxs_scarp, car_calc_part_mtxs_pinks, car_calc_part_mtxs_mgull, car_calc_part_mtxs_srat, car_calc_part_mtxs_smoon, car_calc_part_mtxs_prabbit, car_calc_part_mtxs_gtaxi, car_calc_part_mtxs_rrock, car_calc_part_mtxs_rainp};
+static void (*car_part_mtx_funcs[41])(Car *) = {
+    car_calc_part_mtxs_rgaze, car_calc_part_mtxs_wcat, car_calc_part_mtxs_gfox, car_calc_part_mtxs_itiger,
+    car_calc_part_mtxs_fsting, car_calc_part_mtxs_wgoose, car_calc_part_mtxs_bfalcon, car_calc_part_mtxs_dclaw,
+    car_calc_part_mtxs_gstar, car_calc_part_mtxs_lwy, car_calc_part_mtxs_mwolf, car_calc_part_mtxs_spira,
+    car_calc_part_mtxs_danc, car_calc_part_mtxs_arobin, car_calc_part_mtxs_bfang, car_calc_part_mtxs_sphan,
+    car_calc_part_mtxs_gpan, car_calc_part_mtxs_hspeed, car_calc_part_mtxs_sang, car_calc_part_mtxs_kmete,
+    car_calc_part_mtxs_qmete, car_calc_part_mtxs_tnori, car_calc_part_mtxs_nthun, car_calc_part_mtxs_wboar,
+    car_calc_part_mtxs_hhawk, car_calc_part_mtxs_wwasp, car_calc_part_mtxs_mty, car_calc_part_mtxs_mhurr,
+    car_calc_part_mtxs_cbear, car_calc_part_mtxs_bbull, car_calc_part_mtxs_darks, car_calc_part_mtxs_fats,
+    car_calc_part_mtxs_scarp, car_calc_part_mtxs_pinks, car_calc_part_mtxs_mgull, car_calc_part_mtxs_srat,
+    car_calc_part_mtxs_smoon, car_calc_part_mtxs_prabbit, car_calc_part_mtxs_gtaxi, car_calc_part_mtxs_rrock, car_calc_part_mtxs_rainp
+};
 static ColorEntry car_color_list_rgaze[1] = {{-1}};
 static ColorEntry car_color_list2_rgaze[1] = {{-1}};
 static ColorEntry car_color_list_wcat[1] = {{-1}};
@@ -522,7 +533,25 @@ static ColorEntry car_color_list_rrock[1] = {{-1}};
 static ColorEntry car_color_list2_rrock[1] = {{-1}};
 static ColorEntry car_color_list_rainp[1] = {{-1}};
 static ColorEntry car_color_list2_rainp[1] = {{-1}};
-ColorEntry *car_color_lists[82] = {car_color_list_rgaze, car_color_list_wcat, car_color_list_gfox, car_color_list_itiger, car_color_list_fsting, car_color_list_wgoose, car_color_list_bfalcon, car_color_list_dclaw, car_color_list_gstar, car_color_list_lwy, car_color_list_mwolf, car_color_list_spira, car_color_list_danc, car_color_list_arobin, car_color_list_bfang, car_color_list_sphan, car_color_list_gpan, car_color_list_hspeed, car_color_list_sang, car_color_list_kmete, car_color_list_qmete, car_color_list_tnori, car_color_list_nthun, car_color_list_wboar, car_color_list_hhawk, car_color_list_wwasp, car_color_list_mty, car_color_list_mhurr, car_color_list_cbear, car_color_list_bbull, car_color_list_darks, car_color_list_fats, car_color_list_scarp, car_color_list_pinks, car_color_list_mgull, car_color_list_srat, car_color_list_smoon, car_color_list_prabbit, car_color_list_gtaxi, car_color_list_rrock, car_color_list_rainp, car_color_list2_rgaze, car_color_list2_wcat, car_color_list2_gfox, car_color_list2_itiger, car_color_list2_fsting, car_color_list2_wgoose, car_color_list2_bfalcon, car_color_list2_dclaw, car_color_list2_gstar, car_color_list2_lwy, car_color_list2_mwolf, car_color_list2_spira, car_color_list2_danc, car_color_list2_arobin, car_color_list2_bfang, car_color_list2_sphan, car_color_list2_gpan, car_color_list2_hspeed, car_color_list2_sang, car_color_list2_kmete, car_color_list2_qmete, car_color_list2_tnori, car_color_list2_nthun, car_color_list2_wboar, car_color_list2_hhawk, car_color_list2_wwasp, car_color_list2_mty, car_color_list2_mhurr, car_color_list2_cbear, car_color_list2_bbull, car_color_list2_darks, car_color_list2_fats, car_color_list2_scarp, car_color_list2_pinks, car_color_list2_mgull, car_color_list2_srat, car_color_list2_smoon, car_color_list2_prabbit, car_color_list2_gtaxi, car_color_list2_rrock, car_color_list2_rainp};
+ColorEntry *car_color_lists[82] = {
+    car_color_list_rgaze, car_color_list_wcat, car_color_list_gfox, car_color_list_itiger, car_color_list_fsting,
+    car_color_list_wgoose, car_color_list_bfalcon, car_color_list_dclaw, car_color_list_gstar, car_color_list_lwy,
+    car_color_list_mwolf, car_color_list_spira, car_color_list_danc, car_color_list_arobin, car_color_list_bfang,
+    car_color_list_sphan, car_color_list_gpan, car_color_list_hspeed, car_color_list_sang, car_color_list_kmete,
+    car_color_list_qmete, car_color_list_tnori, car_color_list_nthun, car_color_list_wboar, car_color_list_hhawk,
+    car_color_list_wwasp, car_color_list_mty, car_color_list_mhurr, car_color_list_cbear, car_color_list_bbull,
+    car_color_list_darks, car_color_list_fats, car_color_list_scarp, car_color_list_pinks, car_color_list_mgull,
+    car_color_list_srat, car_color_list_smoon, car_color_list_prabbit, car_color_list_gtaxi, car_color_list_rrock,
+    car_color_list_rainp, car_color_list2_rgaze, car_color_list2_wcat, car_color_list2_gfox, car_color_list2_itiger,
+    car_color_list2_fsting, car_color_list2_wgoose, car_color_list2_bfalcon, car_color_list2_dclaw,
+    car_color_list2_gstar, car_color_list2_lwy, car_color_list2_mwolf, car_color_list2_spira, car_color_list2_danc,
+    car_color_list2_arobin, car_color_list2_bfang, car_color_list2_sphan, car_color_list2_gpan, car_color_list2_hspeed,
+    car_color_list2_sang, car_color_list2_kmete, car_color_list2_qmete, car_color_list2_tnori, car_color_list2_nthun,
+    car_color_list2_wboar, car_color_list2_hhawk, car_color_list2_wwasp, car_color_list2_mty, car_color_list2_mhurr,
+    car_color_list2_cbear, car_color_list2_bbull, car_color_list2_darks, car_color_list2_fats, car_color_list2_scarp,
+    car_color_list2_pinks, car_color_list2_mgull, car_color_list2_srat, car_color_list2_smoon, car_color_list2_prabbit,
+    car_color_list2_gtaxi, car_color_list2_rrock, car_color_list2_rainp
+};
 static char *car_link_state_names[45] = {
     "NON", "MASTER RECV", "MASTER SEND", "SLAVE SEND", "SLAVE RECV", "INIT", "TEST", "TESTEND", "SETUP",
     "SETUP_DONE", "SETUP_COUNTER", "SETUP_CNT_DONE", "UNLINK", "COIN", "ENTRY_WAIT", "CHALLENGER",
@@ -959,49 +988,88 @@ uintptr_t car_get_emblem_work(u32 port) {
 }
 
 char *car_get_name(s16 car, s16 language, char *name) {
-    char *local[41][6] = {
-        {car_name_str_red_gazelle, car_name_str_red_gazelle, car_name_str_red_gazelle, car_name_str_red_gazelle, car_name_str_red_gazelle, car_japanese_name_str_red_gazelle},
-        {car_name_str_white_cat, car_name_str_white_cat, car_name_str_white_cat, car_name_str_white_cat, car_name_str_white_cat, car_japanese_name_str_white_cat},
-        {car_name_str_golden_fox, car_name_str_golden_fox, car_name_str_golden_fox, car_name_str_golden_fox, car_name_str_golden_fox, car_japanese_name_str_golden_fox},
-        {car_name_str_iron_tiger, car_name_str_iron_tiger, car_name_str_iron_tiger, car_name_str_iron_tiger, car_name_str_iron_tiger, car_japanese_name_str_iron_tiger},
-        {car_name_str_fire_stingray, car_name_str_fire_stingray, car_name_str_fire_stingray, car_name_str_fire_stingray, car_name_str_fire_stingray, car_japanese_name_str_fire_stingray},
-        {car_name_str_wild_goose, car_name_str_wild_goose, car_name_str_wild_goose, car_name_str_wild_goose, car_name_str_wild_goose, car_japanese_name_str_wild_goose},
-        {car_name_str_blue_falcon, car_name_str_blue_falcon, car_name_str_blue_falcon, car_name_str_blue_falcon, car_name_str_blue_falcon, car_japanese_name_str_blue_falcon},
-        {car_name_str_deep_claw, car_name_str_deep_claw, car_name_str_deep_claw, car_name_str_deep_claw, car_name_str_deep_claw, car_japanese_name_str_deep_claw},
-        {car_name_str_great_star, car_name_str_great_star, car_name_str_great_star, car_name_str_great_star, car_name_str_great_star, car_japanese_name_str_great_star},
-        {car_name_str_little_wyvern, car_name_str_little_wyvern, car_name_str_little_wyvern, car_name_str_little_wyvern, car_name_str_little_wyvern, car_japanese_name_str_little_wyvern},
-        {car_name_str_mad_wolf, car_name_str_mad_wolf, car_name_str_mad_wolf, car_name_str_mad_wolf, car_name_str_mad_wolf, car_japanese_name_str_mad_wolf},
-        {car_name_str_super_piranha, car_name_str_super_piranha, car_name_str_super_piranha, car_name_str_super_piranha, car_name_str_super_piranha, car_japanese_name_str_super_piranha},
-        {car_name_str_death_anchor, car_name_str_death_anchor, car_name_str_death_anchor, car_name_str_death_anchor, car_name_str_death_anchor, car_japanese_name_str_death_anchor},
-        {car_name_str_astro_robin, car_name_str_astro_robin, car_name_str_astro_robin, car_name_str_astro_robin, car_name_str_astro_robin, car_japanese_name_str_astro_robin},
-        {car_name_str_big_fang, car_name_str_big_fang, car_name_str_big_fang, car_name_str_big_fang, car_name_str_big_fang, car_japanese_name_str_big_fang},
-        {car_name_str_sonic_phantom, car_name_str_sonic_phantom, car_name_str_sonic_phantom, car_name_str_sonic_phantom, car_name_str_sonic_phantom, car_japanese_name_str_sonic_phantom},
-        {car_name_str_green_panther, car_name_str_green_panther, car_name_str_green_panther, car_name_str_green_panther, car_name_str_green_panther, car_japanese_name_str_green_panther},
-        {car_name_str_hyper_speeder, car_name_str_hyper_speeder, car_name_str_hyper_speeder, car_name_str_hyper_speeder, car_name_str_hyper_speeder, car_japanese_name_str_hyper_speeder},
-        {car_name_str_space_angler, car_name_str_space_angler, car_name_str_space_angler, car_name_str_space_angler, car_name_str_space_angler, car_japanese_name_str_space_angler},
-        {car_name_str_king_meteor, car_name_str_king_meteor, car_name_str_king_meteor, car_name_str_king_meteor, car_name_str_king_meteor, car_japanese_name_str_king_meteor},
-        {car_name_str_queen_meteor, car_name_str_queen_meteor, car_name_str_queen_meteor, car_name_str_queen_meteor, car_name_str_queen_meteor, car_japanese_name_str_queen_meteor},
-        {car_name_str_twin_noritta, car_name_str_twin_noritta, car_name_str_twin_noritta, car_name_str_twin_noritta, car_name_str_twin_noritta, car_japanese_name_str_twin_noritta},
-        {car_name_str_night_thunder, car_name_str_night_thunder, car_name_str_night_thunder, car_name_str_night_thunder, car_name_str_night_thunder, car_japanese_name_str_night_thunder},
-        {car_name_str_wild_boar, car_name_str_wild_boar, car_name_str_wild_boar, car_name_str_wild_boar, car_name_str_wild_boar, car_japanese_name_str_wild_boar},
-        {car_name_str_blood_hawk, car_name_str_blood_hawk, car_name_str_blood_hawk, car_name_str_blood_hawk, car_name_str_blood_hawk, car_japanese_name_str_blood_hawk},
-        {car_name_str_wonder_wasp, car_name_str_wonder_wasp, car_name_str_wonder_wasp, car_name_str_wonder_wasp, car_name_str_wonder_wasp, car_japanese_name_str_wonder_wasp},
-        {car_name_str_mighty_typhoon, car_name_str_mighty_typhoon, car_name_str_mighty_typhoon, car_name_str_mighty_typhoon, car_name_str_mighty_typhoon, car_japanese_name_str_mighty_typhoon},
-        {car_name_str_mighty_hurricane, car_name_str_mighty_hurricane, car_name_str_mighty_hurricane, car_name_str_mighty_hurricane, car_name_str_mighty_hurricane, car_japanese_name_str_mighty_hurricane},
-        {car_name_str_crazy_bear, car_name_str_crazy_bear, car_name_str_crazy_bear, car_name_str_crazy_bear, car_name_str_crazy_bear, car_japanese_name_str_crazy_bear},
-        {car_name_str_black_bull, car_name_str_black_bull, car_name_str_black_bull, car_name_str_black_bull, car_name_str_black_bull, car_japanese_name_str_black_bull},
-        {car_name_str_dark_schneider, car_name_str_dark_schneider, car_name_str_dark_schneider, car_name_str_dark_schneider, car_name_str_dark_schneider, car_japanese_name_str_dark_schneider},
-        {car_name_str_fat_shark, car_name_str_fat_shark, car_name_str_fat_shark, car_name_str_fat_shark, car_name_str_fat_shark, car_japanese_name_str_fat_shark},
-        {car_name_str_cosmic_dolphin, car_name_str_cosmic_dolphin, car_name_str_cosmic_dolphin, car_name_str_cosmic_dolphin, car_name_str_cosmic_dolphin, car_japanese_name_str_cosmic_dolphin},
-        {car_name_str_pink_spider, car_name_str_pink_spider, car_name_str_pink_spider, car_name_str_pink_spider, car_name_str_pink_spider, car_japanese_name_str_pink_spider},
-        {car_name_str_magic_seagull, car_name_str_magic_seagull, car_name_str_magic_seagull, car_name_str_magic_seagull, car_name_str_magic_seagull, car_japanese_name_str_magic_seagull},
-        {car_name_str_silver_rat, car_name_str_silver_rat, car_name_str_silver_rat, car_name_str_silver_rat, car_name_str_silver_rat, car_japanese_name_str_silver_rat},
-        {car_name_str_spark_moon, car_name_str_spark_moon, car_name_str_spark_moon, car_name_str_spark_moon, car_name_str_spark_moon, car_japanese_name_str_spark_moon},
-        {car_name_str_bunny_flash, car_name_str_bunny_flash, car_name_str_bunny_flash, car_name_str_bunny_flash, car_name_str_bunny_flash, car_japanese_name_str_bunny_flash},
-        {car_name_str_groovy_taxi, car_name_str_groovy_taxi, car_name_str_groovy_taxi, car_name_str_groovy_taxi, car_name_str_groovy_taxi, car_japanese_name_str_groovy_taxi},
-        {car_name_str_rolling_turtle, car_name_str_rolling_turtle, car_name_str_rolling_turtle, car_name_str_rolling_turtle, car_name_str_rolling_turtle, car_japanese_name_str_rolling_turtle},
-        {car_name_str_rainbow_phoenix, car_name_str_rainbow_phoenix, car_name_str_rainbow_phoenix, car_name_str_rainbow_phoenix, car_name_str_rainbow_phoenix, car_japanese_name_str_rainbow_phoenix}
-    };
+    char *local[41][6] = {{car_name_str_red_gazelle, car_name_str_red_gazelle, car_name_str_red_gazelle, car_name_str_red_gazelle,
+                              car_name_str_red_gazelle, car_japanese_name_str_red_gazelle},
+        {car_name_str_white_cat, car_name_str_white_cat, car_name_str_white_cat, car_name_str_white_cat, car_name_str_white_cat,
+            car_japanese_name_str_white_cat},
+        {car_name_str_golden_fox, car_name_str_golden_fox, car_name_str_golden_fox, car_name_str_golden_fox,
+            car_name_str_golden_fox, car_japanese_name_str_golden_fox},
+        {car_name_str_iron_tiger, car_name_str_iron_tiger, car_name_str_iron_tiger, car_name_str_iron_tiger,
+            car_name_str_iron_tiger, car_japanese_name_str_iron_tiger},
+        {car_name_str_fire_stingray, car_name_str_fire_stingray, car_name_str_fire_stingray, car_name_str_fire_stingray,
+            car_name_str_fire_stingray, car_japanese_name_str_fire_stingray},
+        {car_name_str_wild_goose, car_name_str_wild_goose, car_name_str_wild_goose, car_name_str_wild_goose,
+            car_name_str_wild_goose, car_japanese_name_str_wild_goose},
+        {car_name_str_blue_falcon, car_name_str_blue_falcon, car_name_str_blue_falcon, car_name_str_blue_falcon,
+            car_name_str_blue_falcon, car_japanese_name_str_blue_falcon},
+        {car_name_str_deep_claw, car_name_str_deep_claw, car_name_str_deep_claw, car_name_str_deep_claw, car_name_str_deep_claw,
+            car_japanese_name_str_deep_claw},
+        {car_name_str_great_star, car_name_str_great_star, car_name_str_great_star, car_name_str_great_star,
+            car_name_str_great_star, car_japanese_name_str_great_star},
+        {car_name_str_little_wyvern, car_name_str_little_wyvern, car_name_str_little_wyvern, car_name_str_little_wyvern,
+            car_name_str_little_wyvern, car_japanese_name_str_little_wyvern},
+        {car_name_str_mad_wolf, car_name_str_mad_wolf, car_name_str_mad_wolf, car_name_str_mad_wolf, car_name_str_mad_wolf,
+            car_japanese_name_str_mad_wolf},
+        {car_name_str_super_piranha, car_name_str_super_piranha, car_name_str_super_piranha, car_name_str_super_piranha,
+            car_name_str_super_piranha, car_japanese_name_str_super_piranha},
+        {car_name_str_death_anchor, car_name_str_death_anchor, car_name_str_death_anchor, car_name_str_death_anchor,
+            car_name_str_death_anchor, car_japanese_name_str_death_anchor},
+        {car_name_str_astro_robin, car_name_str_astro_robin, car_name_str_astro_robin, car_name_str_astro_robin,
+            car_name_str_astro_robin, car_japanese_name_str_astro_robin},
+        {car_name_str_big_fang, car_name_str_big_fang, car_name_str_big_fang, car_name_str_big_fang, car_name_str_big_fang,
+            car_japanese_name_str_big_fang},
+        {car_name_str_sonic_phantom, car_name_str_sonic_phantom, car_name_str_sonic_phantom, car_name_str_sonic_phantom,
+            car_name_str_sonic_phantom, car_japanese_name_str_sonic_phantom},
+        {car_name_str_green_panther, car_name_str_green_panther, car_name_str_green_panther, car_name_str_green_panther,
+            car_name_str_green_panther, car_japanese_name_str_green_panther},
+        {car_name_str_hyper_speeder, car_name_str_hyper_speeder, car_name_str_hyper_speeder, car_name_str_hyper_speeder,
+            car_name_str_hyper_speeder, car_japanese_name_str_hyper_speeder},
+        {car_name_str_space_angler, car_name_str_space_angler, car_name_str_space_angler, car_name_str_space_angler,
+            car_name_str_space_angler, car_japanese_name_str_space_angler},
+        {car_name_str_king_meteor, car_name_str_king_meteor, car_name_str_king_meteor, car_name_str_king_meteor,
+            car_name_str_king_meteor, car_japanese_name_str_king_meteor},
+        {car_name_str_queen_meteor, car_name_str_queen_meteor, car_name_str_queen_meteor, car_name_str_queen_meteor,
+            car_name_str_queen_meteor, car_japanese_name_str_queen_meteor},
+        {car_name_str_twin_noritta, car_name_str_twin_noritta, car_name_str_twin_noritta, car_name_str_twin_noritta,
+            car_name_str_twin_noritta, car_japanese_name_str_twin_noritta},
+        {car_name_str_night_thunder, car_name_str_night_thunder, car_name_str_night_thunder, car_name_str_night_thunder,
+            car_name_str_night_thunder, car_japanese_name_str_night_thunder},
+        {car_name_str_wild_boar, car_name_str_wild_boar, car_name_str_wild_boar, car_name_str_wild_boar, car_name_str_wild_boar,
+            car_japanese_name_str_wild_boar},
+        {car_name_str_blood_hawk, car_name_str_blood_hawk, car_name_str_blood_hawk, car_name_str_blood_hawk,
+            car_name_str_blood_hawk, car_japanese_name_str_blood_hawk},
+        {car_name_str_wonder_wasp, car_name_str_wonder_wasp, car_name_str_wonder_wasp, car_name_str_wonder_wasp,
+            car_name_str_wonder_wasp, car_japanese_name_str_wonder_wasp},
+        {car_name_str_mighty_typhoon, car_name_str_mighty_typhoon, car_name_str_mighty_typhoon, car_name_str_mighty_typhoon,
+            car_name_str_mighty_typhoon, car_japanese_name_str_mighty_typhoon},
+        {car_name_str_mighty_hurricane, car_name_str_mighty_hurricane, car_name_str_mighty_hurricane,
+            car_name_str_mighty_hurricane, car_name_str_mighty_hurricane, car_japanese_name_str_mighty_hurricane},
+        {car_name_str_crazy_bear, car_name_str_crazy_bear, car_name_str_crazy_bear, car_name_str_crazy_bear,
+            car_name_str_crazy_bear, car_japanese_name_str_crazy_bear},
+        {car_name_str_black_bull, car_name_str_black_bull, car_name_str_black_bull, car_name_str_black_bull,
+            car_name_str_black_bull, car_japanese_name_str_black_bull},
+        {car_name_str_dark_schneider, car_name_str_dark_schneider, car_name_str_dark_schneider, car_name_str_dark_schneider,
+            car_name_str_dark_schneider, car_japanese_name_str_dark_schneider},
+        {car_name_str_fat_shark, car_name_str_fat_shark, car_name_str_fat_shark, car_name_str_fat_shark, car_name_str_fat_shark,
+            car_japanese_name_str_fat_shark},
+        {car_name_str_cosmic_dolphin, car_name_str_cosmic_dolphin, car_name_str_cosmic_dolphin, car_name_str_cosmic_dolphin,
+            car_name_str_cosmic_dolphin, car_japanese_name_str_cosmic_dolphin},
+        {car_name_str_pink_spider, car_name_str_pink_spider, car_name_str_pink_spider, car_name_str_pink_spider,
+            car_name_str_pink_spider, car_japanese_name_str_pink_spider},
+        {car_name_str_magic_seagull, car_name_str_magic_seagull, car_name_str_magic_seagull, car_name_str_magic_seagull,
+            car_name_str_magic_seagull, car_japanese_name_str_magic_seagull},
+        {car_name_str_silver_rat, car_name_str_silver_rat, car_name_str_silver_rat, car_name_str_silver_rat,
+            car_name_str_silver_rat, car_japanese_name_str_silver_rat},
+        {car_name_str_spark_moon, car_name_str_spark_moon, car_name_str_spark_moon, car_name_str_spark_moon,
+            car_name_str_spark_moon, car_japanese_name_str_spark_moon},
+        {car_name_str_bunny_flash, car_name_str_bunny_flash, car_name_str_bunny_flash, car_name_str_bunny_flash,
+            car_name_str_bunny_flash, car_japanese_name_str_bunny_flash},
+        {car_name_str_groovy_taxi, car_name_str_groovy_taxi, car_name_str_groovy_taxi, car_name_str_groovy_taxi,
+            car_name_str_groovy_taxi, car_japanese_name_str_groovy_taxi},
+        {car_name_str_rolling_turtle, car_name_str_rolling_turtle, car_name_str_rolling_turtle, car_name_str_rolling_turtle,
+            car_name_str_rolling_turtle, car_japanese_name_str_rolling_turtle},
+        {car_name_str_rainbow_phoenix, car_name_str_rainbow_phoenix, car_name_str_rainbow_phoenix, car_name_str_rainbow_phoenix,
+            car_name_str_rainbow_phoenix, car_japanese_name_str_rainbow_phoenix}};
     strcpy(name, local[car][language]);
     return name;
 }
@@ -1365,7 +1433,8 @@ void car_init_load_entry_p(s16 car_id, CarLoadEntry *entry) {
     entry->car = car_id;
 }
 
-/* key -> texture slot pairs, 0xFFFF ends the list (av_load_init_external_textures); copied by car_init_common_textures, car_load_data, car_draw */
+/* key -> texture slot pairs, 0xFFFF ends the list (av_load_init_external_textures); copied by car_init_common_textures,
+   car_load_data, car_draw */
 
 void car_init_common_textures(AvModelArchive *model) {
     AvTextureSwap remap[58] = {
@@ -2023,7 +2092,8 @@ void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, Car
         car_uses_story_model = 0;
     }
     if (car_crash_model.tex == 0) {
-        car_crash_model.model = archive_load_gma(car_str_crash_model_gma, (car_crash_model.tex = archive_load_tpl(car_str_crash_model_tpl)));
+        car_crash_model.model =
+            archive_load_gma(car_str_crash_model_gma, (car_crash_model.tex = archive_load_tpl(car_str_crash_model_tpl)));
     }
     if (count > 30)
         count = 30;
@@ -2071,10 +2141,13 @@ void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, Car
                 player_count++;
         }
         if (mode_current == MD_GAME || mode_current == MD_WINNING) {
-            if (race_select.mode == RACE_MODE_GRAND_PRIX || race_select.mode == RACE_MODE_PRACTICE || race_select.mode == RACE_MODE_TIME_ATTACK) {
-                emb_projection_init(car_emb_projection_buffer = alloc_from_heap(__OSCurrHeap, sizeof(EmbProjection), car_str_file, 0x7e2), 1);
+            if (race_select.mode == RACE_MODE_GRAND_PRIX || race_select.mode == RACE_MODE_PRACTICE ||
+                race_select.mode == RACE_MODE_TIME_ATTACK) {
+                emb_projection_init(
+                    car_emb_projection_buffer = alloc_from_heap(__OSCurrHeap, sizeof(EmbProjection), car_str_file, 0x7e2), 1);
             } else {
-                emb_projection_init(car_emb_projection_buffer = alloc_from_heap(__OSCurrHeap, 4 * sizeof(EmbProjection), car_str_file, 0x7e7), 4);
+                emb_projection_init(
+                    car_emb_projection_buffer = alloc_from_heap(__OSCurrHeap, 4 * sizeof(EmbProjection), car_str_file, 0x7e7), 4);
             }
             emb_projection_reset_view_counts();
         } else if (mode_current == MD_REPLAY) {
@@ -3950,7 +4023,8 @@ static char car_str_fmt_r_line[16] = "R   :%4d %f\n";
 static char car_str_fmt_number_line[16] = "%d   :%4d %f\n";
 static char car_str_fmt_trip[12] = "TRIP:%f\n";
 
-/* Unknown retail object: .rodata 3C28, no retail function reads it (between car_set_flash_add_color's and car_calc_part_mtxs_rgaze's literals) */
+/* Unknown retail object: .rodata 3C28, no retail function reads it (between car_set_flash_add_color's and
+   car_calc_part_mtxs_rgaze's literals) */
 const f32 car_pad_2 = 0.25f;
 
 void car_draw_parts(Car *self, Car *joint_source, s8 lod, f32 value) {
@@ -4568,7 +4642,8 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
         hit = coli_sweep_course(&points[0], &up, &hit_t, &hit_normal, mask, progress->restart_sects, frame->branch_record_count, 0, 0, car);
         mathutil_mtxA_peek();
         if (hit == 0) {
-            hit = coli_sweep_course(&points[0], &up, &hit_t, &hit_normal, mask & ~COLI_BRANCH_FLAGS, progress->restart_sects, frame->branch_record_count, 0, 0, car);
+            hit = coli_sweep_course(&points[0], &up, &hit_t, &hit_normal, mask & ~COLI_BRANCH_FLAGS, progress->restart_sects,
+                frame->branch_record_count, 0, 0, car);
         }
         mathutil_mtxA_pop();
 
@@ -4587,7 +4662,9 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
                     mathutil_mtxA_tf_point_xyz(corner_pos, wheel->pos.x, wheel->pos.y - 100.0f, wheel->pos.z);
                     mathutil_mtxA_tf_point_xyz(&up, wheel->pos.x, 100.0f + wheel->pos.y, wheel->pos.z);
                     mathutil_mtxA_push();
-                    if (coli_sweep_course(corner_pos, &up, &hit_t, &hit_normal, COLI_ROAD | COLI_SECT_OF_MIDDLE | COLI_KEEP_FRAMES, progress->restart_sects, frame->branch_record_count, 0, 0, car) != 0) {
+                    if (coli_sweep_course(corner_pos, &up, &hit_t, &hit_normal,
+                            COLI_ROAD | COLI_SECT_OF_MIDDLE | COLI_KEEP_FRAMES, progress->restart_sects,
+                            frame->branch_record_count, 0, 0, car) != 0) {
                         corner_hits |= 1 << corner;
                     }
                     mathutil_mtxA_pop();
@@ -4880,9 +4957,12 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
                 if (!(car->flags & BODY_NOT_RANKED) && progress->followed_sects[0] < progress->nearest_sects[0]) {
                     followed_checkpoint = stcoli_data->segments[progress->followed_sects[0]].checkpoints;
                     nearest_checkpoint = stcoli_data->segments[progress->nearest_sects[0]].checkpoints;
-                    followed_dist = followed_checkpoint->track_start + (progress->followed_ratios[0] * (followed_checkpoint->track_end - followed_checkpoint->track_start));
-                    nearest_dist = nearest_checkpoint->track_start + (progress->nearest_ratios[0] * (nearest_checkpoint->track_end - nearest_checkpoint->track_start));
-                    skipped_dist = nearest_dist - followed_dist - mathutil_sqrt(mathutil_vec_distance_sq(&progress->followed_pos, &car->pos));
+                    followed_dist = followed_checkpoint->track_start +
+                        (progress->followed_ratios[0] * (followed_checkpoint->track_end - followed_checkpoint->track_start));
+                    nearest_dist = nearest_checkpoint->track_start +
+                        (progress->nearest_ratios[0] * (nearest_checkpoint->track_end - nearest_checkpoint->track_start));
+                    skipped_dist = nearest_dist - followed_dist -
+                        mathutil_sqrt(mathutil_vec_distance_sq(&progress->followed_pos, &car->pos));
                     if (stage_get_course_id() == COURSE_SERIAL_GAPS) {
                         if (skipped_dist > 1500.0f) {
                             warp = 1;
@@ -4894,7 +4974,8 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
                 progress->followed_sects[0] = progress->nearest_sects[0];
             }
             progress->followed_pos = car->pos;
-            progress->followed_sects[0] = coli_follow_sect_or_keep(&progress->followed_pos, progress->followed_ratios, progress->followed_sects[0]);
+            progress->followed_sects[0] =
+                coli_follow_sect_or_keep(&progress->followed_pos, progress->followed_ratios, progress->followed_sects[0]);
         }
 
         if (use_followed != 0) {
@@ -5044,7 +5125,8 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
                     branch = 0;
                 }
                 followed_checkpoint = &car_get_sect_table()[progress->followed_sects[branch]].checkpoints[branch];
-                progress->lap_distance = followed_checkpoint->track_start + (progress->followed_ratios[branch] * (followed_checkpoint->track_end - followed_checkpoint->track_start));
+                progress->lap_distance = followed_checkpoint->track_start +
+                    (progress->followed_ratios[branch] * (followed_checkpoint->track_end - followed_checkpoint->track_start));
             }
             distance = progress->lap_distance;
             changed = car_has_new_line_crossing(progress);
@@ -5056,7 +5138,8 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
                     below = line_dist < 0.0f;
                     belowPrev = prev_line_dist < 0.0f;
                     if (below && !belowPrev) {
-                        if (-1.0f < car->pos.y - followed_checkpoint->start.y || -1.0f < progress->prev_pos.y - followed_checkpoint->start.y ||
+                        if (-1.0f < car->pos.y - followed_checkpoint->start.y ||
+                            -1.0f < progress->prev_pos.y - followed_checkpoint->start.y ||
                             stage_get_course_id() == COURSE_CYLINDER_WAVE || stage_get_course_id() == COURSE_STORY_5) {
                             line_direction = 1;
                         }
@@ -5067,7 +5150,9 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
                 if (line_direction == 0) {
                     segment = car_get_sect_table();
                     nearest_checkpoint = segment[count - 1].checkpoints;
-                    if (changed != 0 || (PPC_FABS(progress->course_length - distance) < 50.0 && PPC_FABS(progress->course_length - prev_distance) < 50.0)) {
+                    if (changed != 0 ||
+                        (PPC_FABS(progress->course_length - distance) < 50.0 &&
+                            PPC_FABS(progress->course_length - prev_distance) < 50.0)) {
                         register f32 normal_z, normal_y, normal_x;
                         register f32 pos_z, pos_y, pos_x;
                         register f32 prev_z, prev_y, prev_x;
@@ -5089,7 +5174,8 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
                         below = line_dist < 0.0f;
                         belowPrev = prev_line_dist < 0.0f;
                         if (below && !belowPrev) {
-                            if (-1.0f < car->pos.y - nearest_checkpoint->end.y || -1.0f < progress->prev_pos.y - nearest_checkpoint->end.y ||
+                            if (-1.0f < car->pos.y - nearest_checkpoint->end.y ||
+                                -1.0f < progress->prev_pos.y - nearest_checkpoint->end.y ||
                                 stage_get_course_id() == COURSE_CYLINDER_WAVE || stage_get_course_id() == COURSE_STORY_5) {
                                 line_direction = 1;
                             }
@@ -5100,13 +5186,16 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
                 }
             } else {
                 followed_checkpoint = car_get_sect_table()[0].checkpoints;
-                if (changed != 0 || ((distance < 50.0f || progress->course_length - distance < 50.0f) && (prev_distance < 50.0f || progress->course_length - prev_distance < 50.0f))) {
+                if (changed != 0 ||
+                    ((distance < 50.0f || progress->course_length - distance < 50.0f) &&
+                        (prev_distance < 50.0f || progress->course_length - prev_distance < 50.0f))) {
                     line_dist = car->pos.z;
                     prev_line_dist = progress->prev_pos.z;
                     below = line_dist < 0.0f;
                     belowPrev = prev_line_dist < 0.0f;
                     if (below && !belowPrev) {
-                        if (-1.0f < car->pos.y - followed_checkpoint->start.y || -1.0f < progress->prev_pos.y - followed_checkpoint->start.y ||
+                        if (-1.0f < car->pos.y - followed_checkpoint->start.y ||
+                            -1.0f < progress->prev_pos.y - followed_checkpoint->start.y ||
                             stage_get_course_id() == COURSE_CYLINDER_WAVE) {
                             line_direction = 1;
                         }
@@ -5168,7 +5257,8 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
                     car_copy_time(&progress->lap_times[1], &progress->lap_times[0], 0, 0);
                     if ((progress->best_lap_time.frames == 0 && 0.0f == progress->best_lap_time.frac) ||
                         progress->lap_times[0].frames < progress->best_lap_time.frames ||
-                        (progress->lap_times[0].frames == progress->best_lap_time.frames && progress->lap_times[0].frac < progress->best_lap_time.frac)) {
+                        (progress->lap_times[0].frames == progress->best_lap_time.frames &&
+                            progress->lap_times[0].frac < progress->best_lap_time.frac)) {
                         car_copy_time(&progress->best_lap_time, &progress->lap_times[0], 0, 0);
                         progress->best_lap_index = progress->lap > 0 ? progress->lap - 1 : 0;
                     }
@@ -5225,7 +5315,8 @@ u8 car_get_player_count(void) {
 }
 #endif
 
-/* TU A .bss 6DA7A..6DA7D: defined here, after the objects of car_place_on_start_grid_common and before car_init_ranking (retail .bss order) */
+/* TU A .bss 6DA7A..6DA7D: defined here, after the objects of car_place_on_start_grid_common and before car_init_ranking (retail
+   .bss order) */
 static u8 car_best_player_rank = 0;
 static u8 car_worst_player_rank = 0;
 static u8 car_best_player_index = 0;
@@ -5426,7 +5517,8 @@ void car_update_ranking(RaceState *race) {
                 Vec3 a;
                 f32 ang;
 
-                road_progress->road_width = 1.5707963705062866 * (road_progress->road.hcylin * (road_progress->road.scale.x + road_progress->road.scale.y));
+                road_progress->road_width = 1.5707963705062866 *
+                    (road_progress->road.hcylin * (road_progress->road.scale.x + road_progress->road.scale.y));
                 {
                     f32 y = -0.5f * road_progress->road.scale.y;
                     a.x = 0.0f;

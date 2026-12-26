@@ -110,7 +110,8 @@ extern void game_set_player_entrants(s32, void *);
 extern void game_set_player_cars(u8, void *, void *, u32 *);
 extern void game_set_player_entrants(u8, void *);
 #endif
-extern void game_init_race_state(RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course_or_cup, u8 next_game_mode, u8 racers, u32 flags);
+extern void game_init_race_state(
+    RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course_or_cup, u8 next_game_mode, u8 racers, u32 flags);
 extern void game_set_demo_player_car_count(u8);
 extern void game_get_race_state(RaceState *);
 extern void game_set_race_mode(u8);
@@ -810,7 +811,8 @@ void operation_show_page_dash_plate(void) {
     }
     alpha = 1.0f - t;
     alpha *= alpha;
-    if (operation_page_duration_frames - 60 > operation_page_frames_left && operation_page_frames_left > operation_page_duration_frames - 180) {
+    if (operation_page_duration_frames - 60 > operation_page_frames_left &&
+        operation_page_frames_left > operation_page_duration_frames - 180) {
         operation_draw_pointer(0x12e, 0xad);
     }
     operation_begin_caption(x, 150.0f, alpha);
@@ -1056,7 +1058,8 @@ static OpReplay operation_replays[9] = {
     {"boost_energy_pit", 2700},
     {"jump", 3180},
 };
-static char operation_str_guide_start_jpn[] = "\221\200\215\354\220\340\226\276\202\360\202\315\202\266\202\337\202\334\202\267(\211\274)";  /* not referenced by any retail function */
+static char operation_str_guide_start_jpn[] =
+    "\221\200\215\354\220\340\226\276\202\360\202\315\202\266\202\337\202\334\202\267(\211\274)"; /* not referenced by any retail function */
 
 void operation_watch_main(void) {
     RaceState work;
@@ -1098,9 +1101,21 @@ void operation_watch_main(void) {
             mem_util_copy(operation_stream, data[0], size[0]);
             operation_read_replay(0);
             machine = car_get_body(0);
-            save_a = machine->cpu_driver; save_b = machine->track_queries[0]; save_c = machine->track_queries[1]; save_d = machine->track_queries[2]; save_e = machine->track_queries[3]; save_f = machine->curve_cache; save_g = machine->progress;
+            save_a = machine->cpu_driver;
+            save_b = machine->track_queries[0];
+            save_c = machine->track_queries[1];
+            save_d = machine->track_queries[2];
+            save_e = machine->track_queries[3];
+            save_f = machine->curve_cache;
+            save_g = machine->progress;
             mem_util_copy(machine, machine_data[0], sizeof(CarBody));
-            machine->cpu_driver = save_a; machine->track_queries[0] = save_b; machine->track_queries[1] = save_c; machine->track_queries[2] = save_d; machine->track_queries[3] = save_e; machine->curve_cache = save_f; machine->progress = save_g;
+            machine->cpu_driver = save_a;
+            machine->track_queries[0] = save_b;
+            machine->track_queries[1] = save_c;
+            machine->track_queries[2] = save_d;
+            machine->track_queries[3] = save_e;
+            machine->curve_cache = save_f;
+            machine->progress = save_g;
             mem_util_copy(machine->track_queries[0], track_query_data[0][0], sizeof(TrackQuery));
             mem_util_copy(machine->track_queries[1], track_query_data[0][1], sizeof(TrackQuery));
             mem_util_copy(machine->track_queries[2], track_query_data[0][2], sizeof(TrackQuery));
@@ -1171,15 +1186,23 @@ void operation_watch_main(void) {
     if (main_language == LANGUAGE_JAPANESE && !scene_models[SCENE_MODELS_OPERATION]) return;
     if (main_language != LANGUAGE_JAPANESE && !scene_models[SCENE_MODELS_OPERATION_US]) return;
     if (main_language == LANGUAGE_JAPANESE) {
-        accel_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_ACCEL].model; boost_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_BOOST].model;
-        boost_s_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_BOOST_S].model; box_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_BOX].model;
-        brake_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_BRAKE].model; handle_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_HANDLE].model;
-        right_paddle_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_PADDLE_R].model; left_paddle_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_PADDLE_L].model;
+        accel_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_ACCEL].model;
+        boost_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_BOOST].model;
+        boost_s_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_BOOST_S].model;
+        box_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_BOX].model;
+        brake_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_BRAKE].model;
+        handle_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_HANDLE].model;
+        right_paddle_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_PADDLE_R].model;
+        left_paddle_model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_PADDLE_L].model;
     } else {
-        accel_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_ACCEL].model; boost_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_BOOST].model;
-        boost_s_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_BOOST_S].model; box_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_BOX].model;
-        brake_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_BRAKE].model; handle_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_HANDLE].model;
-        right_paddle_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_PADDLE_R].model; left_paddle_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_PADDLE_L].model;
+        accel_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_ACCEL].model;
+        boost_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_BOOST].model;
+        boost_s_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_BOOST_S].model;
+        box_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_BOX].model;
+        brake_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_BRAKE].model;
+        handle_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_HANDLE].model;
+        right_paddle_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_PADDLE_R].model;
+        left_paddle_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[OPERATION_MODEL_PADDLE_L].model;
     }
     {
         f32 factor = 0.7f;
@@ -1517,42 +1540,60 @@ static char *operation_captions_card_variations[6] = {
 };
 static char *operation_captions_get_original_machine[6] = {
     "You will get an original machine\nas you create the F-ZERO LICENSE CARD.", "", "", "", "",
-    "/bcff8040/F-ZERO \203\211\203C\203Z\203\223\203X\203J\201[\203h/bcffffff/\202\360\215\354\220\254\202\267\202\351\202\306\n/bcffff00/\203I\203\212\203W\203i\203\213\203}\203V\203\223/bcffffff/\202\252\202\340\202\347\202\246\202\334\202\267\201B\n",
+    "/bcff8040/F-ZERO \203\211\203C\203Z\203\223\203X\203J\201[\203h/bcffffff/\202\360\215\354\220\254\202\267\202\351\202\306\n"
+    "/bcffff00/\203I\203\212\203W\203i\203\213\203}\203V\203\223/bcffffff/\202\252\202\340\202\347\202\246\202\334\202\267\201B\n",
 };
 static char *operation_captions_earn_pilot_points[6] = {
     "You will earn the Pilot Points by playing\nwith your F-ZERO LICENSE CARD.", "", "", "", "",
-    "\203J\201[\203h\202\360\216g\202\301\202\304\203v\203\214\203C\202\267\202\351\202\306\n/bcff8040/\203p\203C\203\215\203b\203g\203|\203C\203\223\203g/bcffffff/\202\252\223\374\202\350\202\334\202\267\201B",
+    "\203J\201[\203h\202\360\216g\202\301\202\304\203v\203\214\203C\202\267\202\351\202\306\n"
+    "/bcff8040/\203p\203C\203\215\203b\203g\203|\203C\203\223\203g/bcffffff/\202\252\223\374\202\350\202\334\202\267\201B",
 };
 static char *operation_captions_exchange_pilot_points_for_parts[6] = {
     "Collect and exchange the Pilot Points\nfor parts items to build\nyour own custom machine.", "", "", "", "",
-    "\202\261\202\314\203|\203C\203\223\203g\202\360\217W\202\337\202\351\202\306/bcff8040/\203p\201[\203c\202\314\214\360\212\267/bcffffff/\202\252\202\305\202\253\202\334\202\267\201B\n\216\251\225\252\202\276\202\257\202\314\203}\203V\203\223\202\311\203J\203X\203^\203}\203C\203Y\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "\202\261\202\314\203|\203C\203\223\203g\202\360\217W\202\337\202\351\202\306/bcff8040/\203p\201[\203c\202\314\214\360\212\267/bcffffff/\202\252\202\305\202\253\202\334\202\267\201B\n"
+    "\216\251\225\252\202\276\202\257\202\314\203}\203V\203\223\202\311\203J\203X\203^\203}\203C\203Y\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 };
 static char *operation_captions_save_other_information[6] = {
     "You can save other information like\npilot rank earnings and racing data.", "", "", "", "",
-    "\202\261\202\314\221\274\202\311\202\340\203p\203C\203\215\203b\203g\203\211\203\223\203N\202\314\212l\223\276\202\342\n\203v\203\214\203C\203f\201[\203^\202\360\203Z\201[\203u\202\267\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\201B",
+    "\202\261\202\314\221\274\202\311\202\340\203p\203C\203\215\203b\203g\203\211\203\223\203N\202\314\212l\223\276\202\342\n"
+    "\203v\203\214\203C\203f\201[\203^\202\360\203Z\201[\203u\202\267\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\201B",
 };
 static char *operation_captions_get_password_by_time_attack[6] = {
     "You will get your password\nby playing the Time Attack Mode\nwith your F-ZERO LICENSE CARD.", "", "", "", "",
-    "F-ZERO\203\211\203C\203Z\203\223\203X\203J\201[\203h\202\360\216g\227p\202\265\202\304\n/bcff8040/\203^\203C\203\200\203A\203^\203b\203N\203\202\201[\203h/bcffffff/\202\360\203v\203\214\203C\202\267\202\351\202\306\n/bcffff00/\203p\203X\203\217\201[\203h/bcffffff/\202\252\225\\\216\246\202\263\202\352\202\334\202\267\201B",
+    "F-ZERO\203\211\203C\203Z\203\223\203X\203J\201[\203h\202\360\216g\227p\202\265\202\304\n"
+    "/bcff8040/\203^\203C\203\200\203A\203^\203b\203N\203\202\201[\203h/bcffffff/\202\360\203v\203\214\203C\202\267\202\351\202\306\n"
+    "/bcffff00/\203p\203X\203\217\201[\203h/bcffffff/\202\252\225\\\216\246\202\263\202\352\202\334\202\267\201B",
 };
 static char *operation_captions_enter_password_on_website[6] = {
     "Enter your password at the\nF-ZERO official website to join\nthe Internet Ranking!", "", "", "", "",
-    "F-ZERO\214\366\216\256\203y\201[\203W\202\305\203p\203X\203\217\201[\203h\202\360\223\374\227\315\202\267\202\352\202\316\201A\n/bcff8040/\203C\203\223\203^\201[\203l\203b\203g\203\211\203\223\203L\203\223\203O/bcffffff/\202\311\216Q\211\301\202\305\202\253\202\334\202\267\201B",
+    "F-ZERO\214\366\216\256\203y\201[\203W\202\305\203p\203X\203\217\201[\203h\202\360\223\374\227\315\202\267\202\352\202\316\201A\n"
+    "/bcff8040/\203C\203\223\203^\201[\203l\203b\203g\203\211\203\223\203L\203\223\203O/bcffffff/\202\311\216Q\211\301\202\305\202\253\202\334\202\267\201B",
 };
 static char *operation_captions_exchange_data_with_ax[6] = {
     "You can exchange your F-ZERO GX data\nwith F-ZERO AX by using\nthe NINTENDO GAMECUBE Memory Card.", "", "", "",
     "",
-    "/bcff8040/\203j\203\223\203e\203\223\203h\201[\203Q\201[\203\200\203L\203\205\201[\203u\227p\203\\\203t\203g\nF-ZERO GX/bcffffff/\202\314\203f\201[\203^\202\314\223\374\202\301\202\275\203\201\203\202\203\212\201[\203J\201[\203h\202\360\n\216g\227p\202\267\202\351\202\306\201A/bcffff00/F-ZERO AX/bcffffff/\202\306\n\230A\223\256\202\305\202\253\202\334\202\267\201B",
+    "/bcff8040/\203j\203\223\203e\203\223\203h\201[\203Q\201[\203\200\203L\203\205\201[\203u\227p\203\\\203t\203g\n"
+    "F-ZERO GX/bcffffff/\202\314\203f\201[\203^\202\314\223\374\202\301\202\275\203\201\203\202\203\212\201[\203J\201[\203h\202\360\n"
+    "\216g\227p\202\267\202\351\202\306\201A/bcffff00/F-ZERO AX/bcffffff/\202\306\n" "\230A\223\256\202\305\202\253\202\334\202\267\201B",
 };
 static char *operation_captions_load_machine_data_from_card[6] = {
-    "You can load your F-ZERO GX machine data\nfrom your Memory Card and you can\nalso download the F-ZERO AX machine data\nto your Memory Card.",
+    "You can load your F-ZERO GX machine data\nfrom your Memory Card and you can\n"
+    "also download the F-ZERO AX machine data\nto your Memory Card.",
     "", "", "", "",
-    "\203\201\203\202\203\212\201[\203J\201[\203h\202\360\221}\223\374\202\267\202\351\202\306\201A/bcff8040/\203j\203\223\203e\203\223\203h\201[\n\203Q\201[\203\200\203L\203\205\201[\203u\227p\203\\\203t\203gF-ZERO GX/bcffffff/\202\314\n\203}\203V\203\223\203f\201[\203^\202\314\203\215\201[\203h\202\342/bcffff00/F-ZERO AX/bcffffff/\202\314\n\203X\203y\203V\203\203\203\213\203f\201[\203^\202\360\203_\203E\203\223\203\215\201[\203h\202\305\202\253\202\334\202\267\201B",
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\360\221}\223\374\202\267\202\351\202\306\201A/bcff8040/\203j\203\223\203e\203\223\203h\201[\n"
+    "\203Q\201[\203\200\203L\203\205\201[\203u\227p\203\\\203t\203gF-ZERO GX/bcffffff/\202\314\n"
+    "\203}\203V\203\223\203f\201[\203^\202\314\203\215\201[\203h\202\342/bcffff00/F-ZERO AX/bcffffff/\202\314\n"
+    "\203X\203y\203V\203\203\203\213\203f\201[\203^\202\360\203_\203E\203\223\203\215\201[\203h\202\305\202\253\202\334\202\267\201B",
 };
 static char *operation_captions_keep_card_slot_clear[6] = {
-    "Please make sure there is no foreign object in the\nslot, before you insert the Memory Card. Memory\nCards without F-ZERO GX game data can not be\nused. Do not touch the Memory Card during the game\nplay. It can damage the file. It is recommended to\nsave only the F-ZERO GX data in the Memory Card.",
+    "Please make sure there is no foreign object in the\nslot, before you insert the Memory Card. Memory\n"
+    "Cards without F-ZERO GX game data can not be\nused. Do not touch the Memory Card during the game\n"
+    "play. It can damage the file. It is recommended to\nsave only the F-ZERO GX data in the Memory Card.",
     "", "", "", "",
-    "/bc808080/\203\201\203\202\203\212\201[\203J\201[\203h\202\360\215\267\202\265\215\236\202\336\221O\202\311\203X\203\215\203b\203g\202\311\210\331\217\355\202\252\202\310\202\242\202\261\202\306\202\360\n\212m\224F\202\265\202\304\211\272\202\263\202\242\201B/bc5050a0/F-ZERO GX/bc808080/\210\310\212O\202\314\203f\201[\203^\202\360\n\223\374\202\352\202\310\202\242\202\305\216g\227p\202\267\202\351\202\261\202\306\202\360\220\204\217\247\202\265\202\334\202\267\201B\n\203v\203\214\203C\222\206\202\314\203J\201[\203h\202\314\224\262\202\253\215\267\202\265\202\315\201A\220\342\221\316\202\311\202\250\202\342\202\337\202\255\202\276\202\263\202\242\201B",
+    "/bc808080/\203\201\203\202\203\212\201[\203J\201[\203h\202\360\215\267\202\265\215\236\202\336\221O\202\311\203X\203\215\203b\203g\202\311\210\331\217\355\202\252\202\310\202\242\202\261\202\306\202\360\n"
+    "\212m\224F\202\265\202\304\211\272\202\263\202\242\201B/bc5050a0/F-ZERO GX/bc808080/\210\310\212O\202\314\203f\201[\203^\202\360\n"
+    "\223\374\202\352\202\310\202\242\202\305\216g\227p\202\267\202\351\202\261\202\306\202\360\220\204\217\247\202\265\202\334\202\267\201B\n"
+    "\203v\203\214\203C\222\206\202\314\203J\201[\203h\202\314\224\262\202\253\215\267\202\265\202\315\201A\220\342\221\316\202\311\202\250\202\342\202\337\202\255\202\276\202\263\202\242\201B",
 };
 
 /* The same at the small size for every language. */
@@ -1614,8 +1655,8 @@ void license_card_show_page_variations(void) {
         license_card_cabinet_model.scale = 1.0f;
     }
     license_card_variations_blink = 0;
-    if (operation_page_frames_left < operation_page_duration_frames - 90 && operation_page_frames_left > operation_page_duration_frames - 180 &&
-        operation_page_frames_left % 30 > 10) {
+    if (operation_page_frames_left < operation_page_duration_frames - 90 &&
+        operation_page_frames_left > operation_page_duration_frames - 180 && operation_page_frames_left % 30 > 10) {
         license_card_variations_blink = 1;
     }
 }
@@ -1650,11 +1691,15 @@ void license_card_show_page_original_machine(void) {
         base = bg_curve_eval(0.0f, license_card_original_machine_curves[0].count, license_card_original_machine_curves[0].keys);
         bg_curve_eval(0.0f, license_card_original_machine_curves[1].count, license_card_original_machine_curves[1].keys);
         bg_curve_eval(0.0f, license_card_original_machine_curves[2].count, license_card_original_machine_curves[2].keys);
-        license_card_car_model.x = bg_curve_eval(t, license_card_original_machine_curves[0].count, license_card_original_machine_curves[0].keys);
-        license_card_car_model.y = bg_curve_eval(t, license_card_original_machine_curves[1].count, license_card_original_machine_curves[1].keys);
-        license_card_car_model.z = bg_curve_eval(t, license_card_original_machine_curves[2].count, license_card_original_machine_curves[2].keys);
+        license_card_car_model.x =
+            bg_curve_eval(t, license_card_original_machine_curves[0].count, license_card_original_machine_curves[0].keys);
+        license_card_car_model.y =
+            bg_curve_eval(t, license_card_original_machine_curves[1].count, license_card_original_machine_curves[1].keys);
+        license_card_car_model.z =
+            bg_curve_eval(t, license_card_original_machine_curves[2].count, license_card_original_machine_curves[2].keys);
         license_card_car_model.y -= 70.0f;
-        license_card_car_model.scale = bg_curve_eval(t, license_card_original_machine_curves[3].count, license_card_original_machine_curves[3].keys);
+        license_card_car_model.scale =
+            bg_curve_eval(t, license_card_original_machine_curves[3].count, license_card_original_machine_curves[3].keys);
         license_card_car_model.x = base + (0.85 * (license_card_car_model.x - base));
     }
 }
@@ -1693,25 +1738,29 @@ void license_card_show_page_pilot_points(void) {
     font_set_z(0.09f);
     font_set_scale(1.0f, 1.1111112f);
     font_set_color((GXColor){0xFF, 0x40, 0x40, 0xFF});
-    if (operation_page_frames_left <= operation_page_duration_frames && operation_page_frames_left > operation_page_duration_frames * 2 / 3) {
+    if (operation_page_frames_left <= operation_page_duration_frames &&
+        operation_page_frames_left > operation_page_duration_frames * 2 / 3) {
         t = (f32)(operation_page_frames_left - operation_page_duration_frames * 2 / 3) / (operation_page_duration_frames / 3);
         font_set_alpha(mathutil_sqrt(t));
         font_set_pos(160.0f, 150.0f - 60.0f * (1.0f - t) * (1.0f - t));
         font_printf("1000PTS");
     }
-    if (operation_page_frames_left <= operation_page_duration_frames * 5 / 6 && operation_page_frames_left > operation_page_duration_frames * 3 / 6) {
+    if (operation_page_frames_left <= operation_page_duration_frames * 5 / 6 &&
+        operation_page_frames_left > operation_page_duration_frames * 3 / 6) {
         t = (f32)(operation_page_frames_left - operation_page_duration_frames * 3 / 6) / (operation_page_duration_frames / 3);
         font_set_alpha(mathutil_sqrt(t));
         font_set_pos(160.0f, 150.0f - 60.0f * (1.0f - t) * (1.0f - t));
         font_printf("2000PTS");
     }
-    if (operation_page_frames_left <= operation_page_duration_frames * 2 / 3 && operation_page_frames_left > operation_page_duration_frames / 3) {
+    if (operation_page_frames_left <= operation_page_duration_frames * 2 / 3 &&
+        operation_page_frames_left > operation_page_duration_frames / 3) {
         t = (f32)(operation_page_frames_left - operation_page_duration_frames / 3) / (operation_page_duration_frames / 3);
         font_set_alpha(mathutil_sqrt(t));
         font_set_pos(160.0f, 150.0f - 60.0f * (1.0f - t) * (1.0f - t));
         font_printf("4000PTS");
     }
-    if (operation_page_frames_left <= operation_page_duration_frames * 3 / 6 && operation_page_frames_left > operation_page_duration_frames / 6) {
+    if (operation_page_frames_left <= operation_page_duration_frames * 3 / 6 &&
+        operation_page_frames_left > operation_page_duration_frames / 6) {
         t = (f32)(operation_page_frames_left - operation_page_duration_frames / 6) / (operation_page_duration_frames / 3);
         font_set_alpha(mathutil_sqrt(t));
         font_set_pos(160.0f, 150.0f - 60.0f * (1.0f - t) * (1.0f - t));
@@ -1843,7 +1892,8 @@ static inline void license_card_update_cabinet(LicenseCardModel *cabinet) {
         cabinet->scale = 1.0f;
     }
     license_card_ax_exchange_blink = 0;
-    if (operation_page_frames_left < operation_page_duration_frames - 90 && operation_page_frames_left > operation_page_duration_frames - 180 && operation_page_frames_left % 30 > 10) {
+    if (operation_page_frames_left < operation_page_duration_frames - 90 &&
+        operation_page_frames_left > operation_page_duration_frames - 180 && operation_page_frames_left % 30 > 10) {
         license_card_ax_exchange_blink = 1;
     }
 }
@@ -1894,10 +1944,14 @@ void license_card_show_page_ax_exchange(void) {
         base = bg_curve_eval(0.0f, license_card_ax_exchange_curves[0].count, license_card_ax_exchange_curves[0].keys);
         bg_curve_eval(0.0f, license_card_ax_exchange_curves[1].count, license_card_ax_exchange_curves[1].keys);
         bg_curve_eval(0.0f, license_card_ax_exchange_curves[2].count, license_card_ax_exchange_curves[2].keys);
-        license_card_memcard_model.x = bg_curve_eval(curve_time, license_card_ax_exchange_curves[0].count, license_card_ax_exchange_curves[0].keys);
-        license_card_memcard_model.y = bg_curve_eval(curve_time, license_card_ax_exchange_curves[1].count, license_card_ax_exchange_curves[1].keys);
-        license_card_memcard_model.z = bg_curve_eval(curve_time, license_card_ax_exchange_curves[2].count, license_card_ax_exchange_curves[2].keys);
-        license_card_memcard_model.scale = bg_curve_eval(curve_time, license_card_ax_exchange_curves[3].count, license_card_ax_exchange_curves[3].keys);
+        license_card_memcard_model.x =
+            bg_curve_eval(curve_time, license_card_ax_exchange_curves[0].count, license_card_ax_exchange_curves[0].keys);
+        license_card_memcard_model.y =
+            bg_curve_eval(curve_time, license_card_ax_exchange_curves[1].count, license_card_ax_exchange_curves[1].keys);
+        license_card_memcard_model.z =
+            bg_curve_eval(curve_time, license_card_ax_exchange_curves[2].count, license_card_ax_exchange_curves[2].keys);
+        license_card_memcard_model.scale =
+            bg_curve_eval(curve_time, license_card_ax_exchange_curves[3].count, license_card_ax_exchange_curves[3].keys);
         license_card_memcard_model.x = base + 0.85 * (license_card_memcard_model.x - base);
         license_card_memcard_model.y += 20.0f * curve_time;
     }
@@ -1961,12 +2015,16 @@ static inline void license_card_clear_models(void) {
 void license_card_fade_to_internet_ranking(void) {
     license_card_clear_models();
     license_card_car_model.angle = game_frame_count * 512;
-    screen_fade_set_alpha(1.0f - (f32)PPC_FABS((f32)(operation_page_duration_frames / 2 - operation_page_frames_left)) / (operation_page_duration_frames / 2));
+    screen_fade_set_alpha(1.0f -
+        (f32)PPC_FABS((f32)(operation_page_duration_frames / 2 - operation_page_frames_left)) /
+            (operation_page_duration_frames / 2));
 }
 
 void license_card_fade_to_memcard(void) {
     license_card_clear_models();
-    screen_fade_set_alpha(1.0f - (f32)PPC_FABS((f32)(operation_page_frames_left - operation_page_duration_frames / 2)) / (operation_page_duration_frames / 2));
+    screen_fade_set_alpha(1.0f -
+        (f32)PPC_FABS((f32)(operation_page_frames_left - operation_page_duration_frames / 2)) /
+            (operation_page_duration_frames / 2));
 }
 
 void license_card_update_pages(void) {
@@ -2277,7 +2335,8 @@ void operation_draw_pointer(s32 x, s32 y) {
     f32 scale;
     f32 t;
 
-    if ((main_language != LANGUAGE_JAPANESE || scene_models[SCENE_MODELS_OPERATION] != 0) && (main_language == LANGUAGE_JAPANESE || scene_models[SCENE_MODELS_OPERATION_US] != 0)) {
+    if ((main_language != LANGUAGE_JAPANESE || scene_models[SCENE_MODELS_OPERATION] != 0) &&
+        (main_language == LANGUAGE_JAPANESE || scene_models[SCENE_MODELS_OPERATION_US] != 0)) {
         if (main_language == LANGUAGE_JAPANESE) {
             model = scene_models[SCENE_MODELS_OPERATION]->entries[OPERATION_MODEL_ARROW].model;
         } else {

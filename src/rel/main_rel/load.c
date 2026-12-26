@@ -204,7 +204,8 @@ void load_update(void) {
         }
         slot->id = (s32)cmd->first_arg;
         load_stream_read_state = 1;
-        if (!av_file_read_async(file, load_stream_buffer, load_stream_work.chunk, load_stream_work.index * ((load_stream_buffer_size >> 1) & ~31), load_stream_read_done,
+        if (!av_file_read_async(file, load_stream_buffer, load_stream_work.chunk,
+                load_stream_work.index * ((load_stream_buffer_size >> 1) & ~31), load_stream_read_done,
                 load_stream_clear_read_state, 0)) {
             OSPanic("load.c", 0x150, "cannot read file\n");
         }
@@ -234,8 +235,9 @@ void load_update(void) {
         load_stream_work.chunk = MIN(load_stream_work.remaining, (load_stream_buffer_size >> 1) & ~31);
         buffer = load_stream_buffer + ((load_stream_buffer_size >> 1) & ~31) * (load_stream_work.index & 1);
         load_stream_read_state = 1;
-        if (!av_file_read_async(&load_stream_work.file, buffer, load_stream_work.chunk, load_stream_work.index * ((load_stream_buffer_size >> 1) & ~31),
-                load_stream_read_done, load_stream_clear_read_state, 0)) {
+        if (!av_file_read_async(&load_stream_work.file, buffer, load_stream_work.chunk,
+                load_stream_work.index * ((load_stream_buffer_size >> 1) & ~31), load_stream_read_done,
+                load_stream_clear_read_state, 0)) {
             OSPanic("load.c", 0x195, "cannot read file\n");
         }
         cmd->type = LOAD_CMD_READ_NEXT;

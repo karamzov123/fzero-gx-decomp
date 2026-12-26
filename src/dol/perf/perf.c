@@ -315,7 +315,8 @@ void PERFEventStart(u8 id) {
         case 0:
             perf_frames[perf_current_frame].entries[sample].startCacheMissCycles = PPCMfpmc3();
             perf_frames[perf_current_frame].entries[sample].startInstructions = PPCMfpmc1();
-            perf_frames[perf_current_frame].entries[sample].firstStart = perf_frames[perf_current_frame].entries[sample].start = PPCMfpmc4();
+            perf_frames[perf_current_frame].entries[sample].firstStart = perf_frames[perf_current_frame].entries[sample].start =
+                PPCMfpmc4();
             perf_frames[perf_current_frame].entries[sample].end = 0;
             break;
         default:

@@ -108,10 +108,12 @@ static inline void customize_editor_apply_tool(EmblemEditor *editor) {
 }
 
 static inline void customize_editor_read_turn(EmblemEditor *editor) {
-    if (PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[customize_editor_window.port].pressed.analog, PAD_STICK_LEFT)) {
+    if (PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_LEFT) ||
+        PAD_BIT(pad_buttons[customize_editor_window.port].pressed.analog, PAD_STICK_LEFT)) {
         editor->turn |= 0x20000000;
     }
-    if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_RIGHT)) || (PAD_BIT(pad_buttons[customize_editor_window.port].pressed.analog, PAD_STICK_RIGHT))) {
+    if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_RIGHT)) ||
+        (PAD_BIT(pad_buttons[customize_editor_window.port].pressed.analog, PAD_STICK_RIGHT))) {
         editor->turn |= 0x10000000;
     }
 }
@@ -129,7 +131,8 @@ void customize_editor_update(void) {
         } else {
             editor->tool = toolkit_get_tool();
         }
-        if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_A)) && (customize_editor_window.flags & EDITOR_WINDOW_WAIT_PRESS)) {
+        if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_A)) &&
+            (customize_editor_window.flags & EDITOR_WINDOW_WAIT_PRESS)) {
             editor = emblem_maker_get_editor();
             canvas = editor->canvas;
             editor->canvas = customize_editor_window.preview[(customize_editor_window.page + 1) % 2];
@@ -139,7 +142,8 @@ void customize_editor_update(void) {
             customize_editor_window.flags = EDITOR_WINDOW_OPEN;
             return;
         }
-        if (PAD_BIT(pad_buttons[customize_editor_window.port].held.buttons, PAD_A) && (customize_editor_window.flags & EDITOR_WINDOW_OPEN)) {
+        if (PAD_BIT(pad_buttons[customize_editor_window.port].held.buttons, PAD_A) &&
+            (customize_editor_window.flags & EDITOR_WINDOW_OPEN)) {
             switch (editor->tool) {
             case TOOL_ERASE:
                 customize_editor_apply_tool(editor);
@@ -151,7 +155,8 @@ void customize_editor_update(void) {
 #endif
             }
         }
-        if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_A)) && (customize_editor_window.flags & EDITOR_WINDOW_OPEN)) {
+        if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_A)) &&
+            (customize_editor_window.flags & EDITOR_WINDOW_OPEN)) {
             editor->color = color_picker_get_color();
             switch (editor->tool) {
             case TOOL_FILL:
@@ -183,10 +188,12 @@ void customize_editor_update(void) {
         }
         if (editor->tool == TOOL_INVERT) {
             customize_editor_read_turn(editor);
-            if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_UP)) || (PAD_BIT(pad_buttons[customize_editor_window.port].pressed.analog, PAD_STICK_UP))) {
+            if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_UP)) ||
+                (PAD_BIT(pad_buttons[customize_editor_window.port].pressed.analog, PAD_STICK_UP))) {
                 editor->turn |= 0x80000000;
             }
-            if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_DOWN)) || (PAD_BIT(pad_buttons[customize_editor_window.port].pressed.analog, PAD_STICK_DOWN))) {
+            if ((PAD_BIT(pad_buttons[customize_editor_window.port].pressed.buttons, PAD_DOWN)) ||
+                (PAD_BIT(pad_buttons[customize_editor_window.port].pressed.analog, PAD_STICK_DOWN))) {
                 editor->turn |= 0x40000000;
             }
             toolkit_tool_funcs[toolkit_get_tool()](editor);

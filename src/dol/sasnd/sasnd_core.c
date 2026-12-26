@@ -1367,7 +1367,8 @@ s32 SndLoadBankFile(char *name, u32 bankIndex) {
                                 n = DVDReadPrio(&file, buf, psize, off, 2);
                                 DCInvalidateRange(buf, n);
                                 sndArqBusy = 1;
-                                ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (uintptr_t)buf, sndState->waveArea[pidx], psize, SndArqFreeCallback);
+                                ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (uintptr_t)buf, sndState->waveArea[pidx], psize,
+                                    SndArqFreeCallback);
                                 while (1) {
                                     if (sndArqBusy == 0) {
                                         break;

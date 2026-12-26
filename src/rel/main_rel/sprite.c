@@ -105,7 +105,8 @@ void sprite_clear_buffer(void);
 s32 sprite_add_pixels(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels);
 void sprite_draw_buffer(void);
 void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
-void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 width, f32 height, f32 margin_left, f32 margin_right, f32 margin_top, f32 margin_bottom);
+void sprite_draw_nine_slice_margins(
+    FontDrawPacket *packet, f32 width, f32 height, f32 margin_left, f32 margin_right, f32 margin_top, f32 margin_bottom);
 void sprite_draw_tiled(FontDrawPacket *obj, f32 dx, f32 dy);
 void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_width, s32 border_height, s32 width, s32 height);
 void sprite_set_cell_grid(s16 origin_x, s16 origin_y, s16 width, s16 height, s16 columns, s16 rows);
@@ -874,7 +875,8 @@ void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a
     sprite_draw_nine_slice_margins(packet, width, height, a, a, b, b);
 }
 
-void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 width, f32 height, f32 margin_left, f32 margin_right, f32 margin_top, f32 margin_bottom) {
+void sprite_draw_nine_slice_margins(
+    FontDrawPacket *packet, f32 width, f32 height, f32 margin_left, f32 margin_right, f32 margin_top, f32 margin_bottom) {
     FontDrawPacket part;
     f32 center_x;
     f32 top_y;
@@ -900,7 +902,8 @@ void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 width, f32 heigh
     src_center_width = (image_width - margin_left) - margin_right;
     right_x = (width - margin_left) - margin_right;
     inner_h = (height - margin_top) - margin_bottom;
-    if (width <= 0.0f || height <= 0.0f || src_center_width <= 0.0f || src_center_height <= 0.0f || right_x <= 0.0f || inner_h <= 0.0f || margin_left < 0.0f || margin_right < 0.0f || margin_top < 0.0f || margin_bottom < 0.0f) {
+    if (width <= 0.0f || height <= 0.0f || src_center_width <= 0.0f || src_center_height <= 0.0f || right_x <= 0.0f ||
+        inner_h <= 0.0f || margin_left < 0.0f || margin_right < 0.0f || margin_top < 0.0f || margin_bottom < 0.0f) {
         return;
     }
     flags = packet->flags;
@@ -1151,7 +1154,8 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
     SprToBuf(&packet);
 
     packet = *sprite_packet;
-    sprite_set_image_rect(&packet, sprite_packet->image, (s16)corner_width, (s16)corner_height, (s16)src_center_width, (s16)src_center_height);
+    sprite_set_image_rect(
+        &packet, sprite_packet->image, (s16)corner_width, (s16)corner_height, (s16)src_center_width, (s16)src_center_height);
     ratioX = inner_width / src_center_width;
     ratioY = inner_height / src_center_height;
     packet.x = innerX;
@@ -1173,7 +1177,8 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
             packet.flags &= ~SPRITE_ANCHOR_MASK;
             SprToBuf(&packet);
             packet = *sprite_packet;
-            sprite_set_image_rect(&packet, sprite_packet->image, (s16)corner_width, (s16)bottomTexY, (s16)src_center_width, (s16)corner_height);
+            sprite_set_image_rect(
+                &packet, sprite_packet->image, (s16)corner_width, (s16)bottomTexY, (s16)src_center_width, (s16)corner_height);
             packet.x = posX;
             packet.y = bottomY;
             packet.flags &= ~SPRITE_ANCHOR_MASK;
@@ -1208,7 +1213,8 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
             packet.flags &= ~SPRITE_ANCHOR_MASK;
             SprToBuf(&packet);
             packet = *sprite_packet;
-            sprite_set_image_rect(&packet, sprite_packet->image, (s16)rightTexX, (s16)corner_height, (s16)corner_width, (s16)src_center_height);
+            sprite_set_image_rect(
+                &packet, sprite_packet->image, (s16)rightTexX, (s16)corner_height, (s16)corner_width, (s16)src_center_height);
             packet.x = rightX;
             packet.y = posY;
             packet.flags &= ~SPRITE_ANCHOR_MASK;
@@ -1301,7 +1307,8 @@ void sprite_set_image_rect(FontDrawPacket *packet, u32 image, s16 x, s16 y, s16 
     packet->v1 = inv_height * (y + height);
 }
 
-void sprite_set_rect(FontDrawPacket *packet, s16 x, s16 y, s16 width, s16 height, s16 texture_width, s16 texture_height) { f32 inv_height, inv_width;
+void sprite_set_rect(FontDrawPacket *packet, s16 x, s16 y, s16 width, s16 height, s16 texture_width, s16 texture_height) {
+    f32 inv_height, inv_width;
     inv_width = 1.0f / texture_width;
     inv_height = 1.0f / texture_height;
     packet->scale_x *= width * inv_width;
@@ -1654,7 +1661,8 @@ void sprite_gradient_callback(const FontDrawPacket *packet, FontVertex *vertices
 void sprite_printf_outline(s32 x, s32 y, const char *format, f32 depth, ...) {
     char buffer[4096];
     __va_list args;
-    FontVertexCallback callbacks[4] = { sprite_round_outline_callback_0deg, sprite_round_outline_callback_22deg, sprite_round_outline_callback_45deg, sprite_round_outline_callback_67deg };
+    FontVertexCallback callbacks[4] = {sprite_round_outline_callback_0deg, sprite_round_outline_callback_22deg,
+        sprite_round_outline_callback_45deg, sprite_round_outline_callback_67deg};
     u32 i;
     f32 step;
 
@@ -1722,7 +1730,8 @@ void sprite_setup_round_outline_tev(const FontDrawPacket *packet, FontVertex *ve
     av_system_mathutil_data->mtxA[1][3] = packet->vertex_callback_param * mathutil_sin(angle_half + game_frame_count * 50);
     GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX2, GX_MTX2x4);
     angle_three_quarters = s + 0xC000;
-    av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(angle_three_quarters + game_frame_count * 50 + 0x4000);
+    av_system_mathutil_data->mtxA[0][3] =
+        packet->vertex_callback_param * mathutil_sin(angle_three_quarters + game_frame_count * 50 + 0x4000);
     av_system_mathutil_data->mtxA[1][3] = packet->vertex_callback_param * mathutil_sin(angle_three_quarters + game_frame_count * 50);
     GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX3, GX_MTX2x4);
 #else

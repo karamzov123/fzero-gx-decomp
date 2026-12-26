@@ -16,7 +16,9 @@ void option_card_files_start_draw(void);
 void option_card_files_wait_draw(void);
 
 /* per state: the update handlers (option_card_files_update) and the draw handlers (OptionGhostDisp) */
-void (*option_card_files_update_funcs[3])(void) = {option_card_files_menu_update, option_card_files_start_update, option_card_files_wait_update};
+void (*option_card_files_update_funcs[3])(void) = {
+    option_card_files_menu_update, option_card_files_start_update, option_card_files_wait_update
+};
 void (*option_card_files_draw_funcs[3])(void) = {option_card_files_menu_draw, option_card_files_start_draw, option_card_files_wait_draw};
 s32 option_card_files_current_state = -1;  /* current state */
 s32 option_card_files_next_state = -1;  /* next state */

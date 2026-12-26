@@ -42,7 +42,9 @@ u32 _prolog(void) {
 #endif
     block_size = prolog_calc_constant((0x20000 - 13115), 9561, 324, (0x310000 + 4425));
     load_offset = block_size * (((OSGetTick()) & (block_size - 1)) + 1);
-    negated_key = prolog_calc_constant(VERSION_SELECT(0x2CA0000 - 7570, 0x2CA0000 - 7570, 0x920000 + 6476), VERSION_SELECT(0xCDDA, 0xCDDA, 0x10000 + 23899), VERSION_SELECT(24859, 24859, 6172), VERSION_SELECT(0x680000 + 17194, 0x680000 + 17194, 0x270000 - 18963));
+    negated_key = prolog_calc_constant(VERSION_SELECT(0x2CA0000 - 7570, 0x2CA0000 - 7570, 0x920000 + 6476),
+        VERSION_SELECT(0xCDDA, 0xCDDA, 0x10000 + 23899), VERSION_SELECT(24859, 24859, 6172),
+        VERSION_SELECT(0x680000 + 17194, 0x680000 + 17194, 0x270000 - 18963));
     key_state = -negated_key;
     name = (u8 *)(((uintptr_t)&name_buffer[3] & ~0x3));
     lab_t0 = name;
@@ -72,7 +74,8 @@ u32 _prolog(void) {
     disc_read_sync(&file, data, size, 0);
     DVDClose(&file);
     for (i = 0; i < size / 4; i++) {
-        key_state = key_state * VERSION_SELECT(0x180A9B36BB94LL, 0x180A9B36BB94LL, 0x0CE0B5FB6483LL) + VERSION_SELECT(0xCD8F3, 0xCD8F3, 0x4F107);
+        key_state = key_state * VERSION_SELECT(0x180A9B36BB94LL, 0x180A9B36BB94LL, 0x0CE0B5FB6483LL) +
+            VERSION_SELECT(0xCD8F3, 0xCD8F3, 0x4F107);
         data[i] ^= key_state;
     }
     {

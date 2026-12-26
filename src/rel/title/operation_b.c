@@ -27,7 +27,8 @@ extern u8 result_mode;
 #include "rel/main_rel/enemy_ctrl_api.h"
 #include "game/language.h"
 
-extern void game_init_race_state(RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course_or_cup, u8 next_game_mode, u8 racers, u32 flags);
+extern void game_init_race_state(
+    RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course_or_cup, u8 next_game_mode, u8 racers, u32 flags);
 
 u8 title_ranking_last_course = COURSE_SONIC_OVAL;
 
@@ -74,9 +75,14 @@ void title_ranking_screen_init(void) {
 
 void title_ranking_screen_update(void) {
     const char *msgs[6] = {
-        "By inputting data with the Paddle lever, view\nchange button and/or start button during the\nran"    "king display, you can sort by best laps,\nmaximum speed and machine type ranking. ",
-        "GER", "FRA", "SPA", "ITA",
-        "\203u\201[\203X\203g\203{\203^\203\223\202\342\203r\203\205\201[\203`\203F\203\223\203W\203{\203^\203\223\202\310\202\307\202\360\211\237\202\267\202\306\n\203\211\203\223\203L\203\223\203O\202\314\225\134\216\246\202\360\220\330\202\350\221\326\202\246\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\201B",
+        "By inputting data with the Paddle lever, view\nchange button and/or start button during the\nran"
+        "king display, you can sort by best laps,\nmaximum speed and machine type ranking. ",
+        "GER",
+        "FRA",
+        "SPA",
+        "ITA",
+        "\203u\201[\203X\203g\203{\203^\203\223\202\342\203r\203\205\201[\203`\203F\203\223\203W\203{\203^\203\223\202\310\202\307\202\360\211\237\202\267\202\306\n"
+        "\203\211\203\223\203L\203\223\203O\202\314\225\134\216\246\202\360\220\330\202\350\221\326\202\246\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\201B",
     };
     s32 n;
     s32 m;
@@ -141,9 +147,10 @@ void title_ranking_screen_update(void) {
         font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
     }
     result_ranking_update(&title_ranking_course, 0);
-    if (PAD_BIT(pad_buttons[1].pressed.buttons, PAD_UP) || PAD_BIT(pad_buttons[1].pressed.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[1].pressed.buttons, PAD_LEFT)
-        || PAD_BIT(pad_buttons[1].pressed.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].pressed.buttons, PAD_Y) || PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)
-        || PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
+    if (PAD_BIT(pad_buttons[1].pressed.buttons, PAD_UP) || PAD_BIT(pad_buttons[1].pressed.buttons, PAD_DOWN) ||
+        PAD_BIT(pad_buttons[1].pressed.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[1].pressed.buttons, PAD_RIGHT) ||
+        PAD_BIT(pad_buttons[0].pressed.buttons, PAD_Y) || PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B) ||
+        PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
         if (title_ranking_was_operated == 0) {
             title_ranking_frames_left += 1800.0;
             title_ranking_was_operated = 1;

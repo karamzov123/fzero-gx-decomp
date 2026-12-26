@@ -1171,7 +1171,8 @@ void effect_car_spawn_jump_ptcl(EffectObject *car, Vec3 *side) {
                 vel_x = effect.vel.x;
                 vel_y = effect.vel.y;
                 push = 0.8f;
-                /* own variable: sharing ftmp (also the mathutil_sqrt argument) pins this chain to the argument register, retail keeps it elsewhere */
+                /* own variable: sharing ftmp (also the mathutil_sqrt argument) pins this chain to the argument register, retail
+                   keeps it elsewhere */
                 side_speed = ((u32)random_bits / 32767.0f) - 0.5f;
                 side_speed = mag * side_speed;
                 vel_z = effect.vel.z + side_speed;
@@ -1298,7 +1299,9 @@ void effect_car_spawn_belt(EffectObject *car) {
     if ((flags & BODY_BOOST_PRESSED) && belt.vel.z > 0.0 && PPC_FABS(belt.vel.y) < 0.8) {
         car->per_type_short_a = 15;
         belt.per_type_state = 0;
-        if (body->camera_slot != -1 && camera_is_view_driving(body->camera_slot) && !camera_get_view_preset_id((u8)body->camera_slot)) return;
+        if (body->camera_slot != -1 && camera_is_view_driving(body->camera_slot) &&
+            !camera_get_view_preset_id((u8)body->camera_slot))
+            return;
         belt.timer = 20.0f + (10.0f * EFFECT_RAND01());
         belt.per_type_vec_a.x = 0.0f;
         belt.per_type_vec_a.y = 0.2f;
@@ -1344,7 +1347,8 @@ void effect_car_spawn_belt(EffectObject *car) {
 #undef RAND
 
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
- * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x2EBC..0x2EE4 in retail order (strip_allow.txt). */
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata
+ * 0x2EBC..0x2EE4 in retail order (strip_allow.txt). */
 static void effect_car_stripped_angle_color_constants(f32 *f, f64 *d) {
     f[0] = ANGLE_PER_DEGREE;
     f[1] = 0.5647059f;
@@ -1518,7 +1522,8 @@ void effect_car_spawn_sparks(EffectObject *source, Vec3 *dir, f32 strength, f32 
     }
 }
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
- * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x2FA4..0x2FBC in retail order (strip_allow.txt). */
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata
+ * 0x2FA4..0x2FBC in retail order (strip_allow.txt). */
 static void effect_car_stripped_half_and_34_constants(f32 *f, f64 *d) {
     f32 v[4] = {0.0f, 1.0f, 0.5f, 34.0f};
 
@@ -1642,7 +1647,8 @@ void effect_car_spawn_thunder02(EffectObject *src, Vec3 *ground_normal, f32 stre
     }
 }
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
- * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x2FE8..0x2FF4 in retail order (strip_allow.txt). */
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata
+ * 0x2FE8..0x2FF4 in retail order (strip_allow.txt). */
 static void effect_car_stripped_angle_scale_constants(f32 *f) {
     f[0] = 1820.4445f;
     f[1] = 119.0f;
@@ -1758,8 +1764,10 @@ x.timer = 22;
 effect_spawn_for_car(&x);
 }
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
- * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x3010..0x301C in retail order (strip_allow.txt).
- * Measured: an unused initialised vector in effect_car_spawn_hboard_plane leaves the same image, but no sibling function has one, so nothing
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata
+ * 0x3010..0x301C in retail order (strip_allow.txt).
+ * Measured: an unused initialised vector in effect_car_spawn_hboard_plane leaves the same image, but no sibling function has one,
+ * so nothing
  * shows that the vector was there. */
 static void effect_car_stripped_tenth_and_two_constants(f32 *f) {
     f32 v[3] = {0.0f, 0.1f, 2.0f};
@@ -2381,8 +2389,10 @@ void effect_car_spawn_break_ball_bomb(EffectObject *car, Vec3 *ground_normal, u3
     }
 }
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
- * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x30CC..0x30D8 in retail order (strip_allow.txt).
- * Measured: an unused initialised vector in effect_car_spawn_break_ptcl leaves the same image; see effect_car_stripped_tenth_and_two_constants. */
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata
+ * 0x30CC..0x30D8 in retail order (strip_allow.txt).
+ * Measured: an unused initialised vector in effect_car_spawn_break_ptcl leaves the same image; see
+ * effect_car_stripped_tenth_and_two_constants. */
 static void effect_car_stripped_zero_constants(f32 *f) {
     f32 v[3] = {0.0f, 0.0f, 0.0f};
 
@@ -2439,7 +2449,8 @@ void effect_car_spawn_break_ptcl(EffectObject *car, Vec3 *dir, s32 count, u8 use
     }
 }
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
- * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x30EC..0x30FC in retail order (strip_allow.txt). */
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata
+ * 0x30EC..0x30FC in retail order (strip_allow.txt). */
 static void effect_car_stripped_tenth_and_nine_constants(f32 *f) {
     f32 v[4] = {0.0f, 0.1f, 0.0f, 9.0f};
 
@@ -2764,7 +2775,8 @@ void effect_car_spawn_ufo_effects(EffectObject *car, Vec3 *ground_normal, u16 re
     }
 }
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
- * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x310C..0x311C in retail order (strip_allow.txt). */
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata
+ * 0x310C..0x311C in retail order (strip_allow.txt). */
 static void effect_car_stripped_two_hundred_range_constants(f32 *f) {
     f32 v[4] = {200.0f, 220.0f, 215.0f, 240.0f};
 

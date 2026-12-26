@@ -92,7 +92,8 @@ typedef struct {
 
 extern AvModelArchive *background_model_archive;
 extern struct AvTextureList *background_texture_list;
-extern void background_for_each_named_object(CourseObject *objects, s32 count, BackgroundNameRule *rules, s32 (*filter)(s32, CourseObject *));
+extern void background_for_each_named_object(
+    CourseObject *objects, s32 count, BackgroundNameRule *rules, s32 (*filter)(s32, CourseObject *));
 extern void background_draw_start_grid(void);
 extern s32 background_is_3p_or_4p();
 
@@ -418,26 +419,46 @@ char *background_venue_names_jp[22] = {
 };
 BackgroundHandlers background_handlers[22] = {
     {0},
-    {bg_mut_load, bg_mut_init, bg_mut_start, bg_mut_update, bg_mut_exit, bg_mut_draw, bg_mut_noop, bg_mut_register_model, bg_mut_register_entry},
-    {bg_por_load, bg_por_init, bg_por_start, bg_por_update, bg_por_exit, bg_por_draw, bg_por_noop, bg_por_register_model, bg_por_register_entry},
-    {bg_por_load, bg_por_init, bg_por_start, bg_por_update, bg_por_exit, bg_por_draw, bg_por_noop, bg_por_register_model, bg_por_register_entry},
-    {bg_big_load, bg_big_init, bg_big_start, bg_big_update, bg_big_exit, bg_big_draw, bg_big_noop, bg_big_register_model, bg_big_register_entry},
-    {bg_big_load, bg_big_init, bg_big_start, bg_big_update, bg_big_exit, bg_big_draw, bg_big_noop, bg_big_register_model, bg_big_register_entry},
-    {bg_lig_load, bg_lig_init, bg_lig_start, bg_lig_update, bg_lig_exit, bg_lig_draw, bg_lig_noop, bg_lig_register_model, bg_lig_register_entry},
-    {bg_lig_load, bg_lig_init, bg_lig_start, bg_lig_update, bg_lig_exit, bg_lig_draw, bg_lig_noop, bg_lig_register_model, bg_lig_register_entry},
-    {bg_san_load, bg_san_init, bg_san_start, bg_san_update, bg_san_exit, bg_san_draw, bg_san_noop, bg_san_register_model, bg_san_register_entry},
-    {bg_san_load, bg_san_init, bg_san_start, bg_san_update, bg_san_exit, bg_san_draw, bg_san_noop, bg_san_register_model, bg_san_register_entry},
-    {bg_for_load, bg_for_init, bg_for_start, bg_for_update, bg_for_exit, bg_for_draw, bg_for_noop, bg_for_register_model, bg_for_register_entry},
-    {bg_fir_load, bg_fir_init, bg_fir_start, bg_fir_update, bg_fir_exit, bg_fir_draw, bg_fir_noop, bg_fir_register_model, bg_fir_register_entry},
-    {bg_fir_load, bg_fir_init, bg_fir_start, bg_fir_update, bg_fir_exit, bg_fir_draw, bg_fir_noop, bg_fir_register_model, bg_fir_register_entry},
-    {bg_cas_load, bg_cas_init, bg_cas_start, bg_cas_update, bg_cas_exit, bg_cas_draw, bg_cas_noop, bg_cas_register_model, bg_cas_register_entry},
-    {bg_met_load, bg_met_init, bg_met_start, bg_met_update, bg_met_exit, bg_met_draw, bg_met_noop, bg_met_register_model, bg_met_register_entry},
-    {bg_tow_load, bg_tow_init, bg_tow_start, bg_tow_update, bg_tow_exit, bg_tow_draw, bg_tow_noop, bg_tow_register_model, bg_tow_register_entry},
-    {bg_aur_load, bg_aur_init, bg_aur_start, bg_aur_update, bg_aur_exit, bg_aur_draw, bg_aur_noop, bg_aur_register_model, bg_aur_register_entry},
-    {bg_mut_load, bg_mut_init, bg_mut_start, bg_mut_update, bg_mut_exit, bg_mut_draw, bg_mut_noop, bg_mut_register_model, bg_mut_register_entry},
-    {bg_mut_load, bg_mut_init, bg_mut_start, bg_mut_update, bg_mut_exit, bg_mut_draw, bg_mut_noop, bg_mut_register_model, bg_mut_register_entry},
-    {bg_rai_load, bg_rai_init, bg_rai_start, bg_rai_update, bg_rai_exit, bg_rai_draw, bg_rai_noop, bg_rai_register_model, bg_rai_register_entry},
-    {bg_win_gx_load, bg_win_gx_init, bg_win_gx_start, bg_win_gx_update, bg_win_gx_exit, bg_win_gx_draw, bg_win_gx_noop, bg_win_gx_register_model, bg_win_gx_register_entry},
+    {bg_mut_load, bg_mut_init, bg_mut_start, bg_mut_update, bg_mut_exit, bg_mut_draw, bg_mut_noop,
+        bg_mut_register_model, bg_mut_register_entry},
+    {bg_por_load, bg_por_init, bg_por_start, bg_por_update, bg_por_exit, bg_por_draw, bg_por_noop,
+        bg_por_register_model, bg_por_register_entry},
+    {bg_por_load, bg_por_init, bg_por_start, bg_por_update, bg_por_exit, bg_por_draw, bg_por_noop,
+        bg_por_register_model, bg_por_register_entry},
+    {bg_big_load, bg_big_init, bg_big_start, bg_big_update, bg_big_exit, bg_big_draw, bg_big_noop,
+        bg_big_register_model, bg_big_register_entry},
+    {bg_big_load, bg_big_init, bg_big_start, bg_big_update, bg_big_exit, bg_big_draw, bg_big_noop,
+        bg_big_register_model, bg_big_register_entry},
+    {bg_lig_load, bg_lig_init, bg_lig_start, bg_lig_update, bg_lig_exit, bg_lig_draw, bg_lig_noop,
+        bg_lig_register_model, bg_lig_register_entry},
+    {bg_lig_load, bg_lig_init, bg_lig_start, bg_lig_update, bg_lig_exit, bg_lig_draw, bg_lig_noop,
+        bg_lig_register_model, bg_lig_register_entry},
+    {bg_san_load, bg_san_init, bg_san_start, bg_san_update, bg_san_exit, bg_san_draw, bg_san_noop,
+        bg_san_register_model, bg_san_register_entry},
+    {bg_san_load, bg_san_init, bg_san_start, bg_san_update, bg_san_exit, bg_san_draw, bg_san_noop,
+        bg_san_register_model, bg_san_register_entry},
+    {bg_for_load, bg_for_init, bg_for_start, bg_for_update, bg_for_exit, bg_for_draw, bg_for_noop,
+        bg_for_register_model, bg_for_register_entry},
+    {bg_fir_load, bg_fir_init, bg_fir_start, bg_fir_update, bg_fir_exit, bg_fir_draw, bg_fir_noop,
+        bg_fir_register_model, bg_fir_register_entry},
+    {bg_fir_load, bg_fir_init, bg_fir_start, bg_fir_update, bg_fir_exit, bg_fir_draw, bg_fir_noop,
+        bg_fir_register_model, bg_fir_register_entry},
+    {bg_cas_load, bg_cas_init, bg_cas_start, bg_cas_update, bg_cas_exit, bg_cas_draw, bg_cas_noop,
+        bg_cas_register_model, bg_cas_register_entry},
+    {bg_met_load, bg_met_init, bg_met_start, bg_met_update, bg_met_exit, bg_met_draw, bg_met_noop,
+        bg_met_register_model, bg_met_register_entry},
+    {bg_tow_load, bg_tow_init, bg_tow_start, bg_tow_update, bg_tow_exit, bg_tow_draw, bg_tow_noop,
+        bg_tow_register_model, bg_tow_register_entry},
+    {bg_aur_load, bg_aur_init, bg_aur_start, bg_aur_update, bg_aur_exit, bg_aur_draw, bg_aur_noop,
+        bg_aur_register_model, bg_aur_register_entry},
+    {bg_mut_load, bg_mut_init, bg_mut_start, bg_mut_update, bg_mut_exit, bg_mut_draw, bg_mut_noop,
+        bg_mut_register_model, bg_mut_register_entry},
+    {bg_mut_load, bg_mut_init, bg_mut_start, bg_mut_update, bg_mut_exit, bg_mut_draw, bg_mut_noop,
+        bg_mut_register_model, bg_mut_register_entry},
+    {bg_rai_load, bg_rai_init, bg_rai_start, bg_rai_update, bg_rai_exit, bg_rai_draw, bg_rai_noop,
+        bg_rai_register_model, bg_rai_register_entry},
+    {bg_win_gx_load, bg_win_gx_init, bg_win_gx_start, bg_win_gx_update, bg_win_gx_exit, bg_win_gx_draw, bg_win_gx_noop,
+        bg_win_gx_register_model, bg_win_gx_register_entry},
     {0},
 };
 char *background_file_names[22] = {
@@ -546,7 +567,8 @@ u8 background_index_by_course[0x70] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 u8 background_venue_ids[0x18] = {
-    0x00, 0x01, 0x02, 0x02, 0x03, 0x03, 0x04, 0x04, 0x05, 0x05, 0x06, 0x07, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0C, 0x0D, 0x01, 0x00, 0x00, 0x00,
+    0x00, 0x01, 0x02, 0x02, 0x03, 0x03, 0x04, 0x04, 0x05, 0x05, 0x06, 0x07, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0C,
+    0x0D, 0x01, 0x00, 0x00, 0x00,
 };
 char *background_course_names[111] = {
     "---",
@@ -670,43 +692,71 @@ char *background_course_names[111] = {
 #endif
 char *background_course_names_by_language[111][6] = {
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
-    {"Twist Road", BG_LANG("GER", "Twist Road"), BG_LANG("FRE", "Twist Road"), BG_LANG("SPA", "Twist Road"), BG_LANG("ITA", "Twist Road"), "\203c\203C\203X\203g\203\215\201[\203h"},
+    {"Twist Road", BG_LANG("GER", "Twist Road"), BG_LANG("FRE", "Twist Road"), BG_LANG("SPA", "Twist Road"),
+        BG_LANG("ITA", "Twist Road"), "\203c\203C\203X\203g\203\215\201[\203h"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
-    {"Serial Gaps", BG_LANG("GER", "Serial Gaps"), BG_LANG("FRE", "Serial Gaps"), BG_LANG("SPA", "Serial Gaps"), BG_LANG("ITA", "Serial Gaps"), "\203V\203\212\203A\203\213\203M\203\203\203b\203v"},
+    {"Serial Gaps", BG_LANG("GER", "Serial Gaps"), BG_LANG("FRE", "Serial Gaps"), BG_LANG("SPA", "Serial Gaps"),
+        BG_LANG("ITA", "Serial Gaps"), "\203V\203\212\203A\203\213\203M\203\203\203b\203v"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
-    {"Multiplex", BG_LANG("GER", "Multiplex"), BG_LANG("FRE", "Multiplex"), BG_LANG("SPA", "Multiplex"), BG_LANG("ITA", "Multiplex"), "\203}\203\213\203`\203v\203\214\203b\203N\203X"},
+    {"Multiplex", BG_LANG("GER", "Multiplex"), BG_LANG("FRE", "Multiplex"), BG_LANG("SPA", "Multiplex"),
+        BG_LANG("ITA", "Multiplex"), "\203}\203\213\203`\203v\203\214\203b\203N\203X"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
-    {"Aero Dive", BG_LANG("GER", "Aero Dive"), BG_LANG("FRE", "Aero Dive"), BG_LANG("SPA", "Aero Dive"), BG_LANG("ITA", "Aero Dive"), "\203G\203A\203\215\203_\203C\203u"},
-    {"Loop Cross", BG_LANG("GER", "Loop Cross"), BG_LANG("FRE", "Loop Cross"), BG_LANG("SPA", "Loop Cross"), BG_LANG("ITA", "Loop Cross"), "\203\213\201[\203v\203N\203\215\203X"},
-    {"Half Pipe", BG_LANG("GER", "Half Pipe"), BG_LANG("FRE", "Half Pipe"), BG_LANG("SPA", "Half Pipe"), BG_LANG("ITA", "Half Pipe"), "\203n\201[\203t\203p\203C\203v"},
-    {"Intersection", BG_LANG("GER", "Intersection"), BG_LANG("FRE", "Intersection"), BG_LANG("SPA", "Intersection"), BG_LANG("ITA", "Intersection"), "\203C\203\223\203^\201[\203Z\203N\203V\203\207\203\223"},
-    {"Mobius Ring", BG_LANG("GER", "Mobius Ring"), BG_LANG("FRE", "Mobius Ring"), BG_LANG("SPA", "Mobius Ring"), BG_LANG("ITA", "Mobius Ring"), "\203\201\203r\203E\203X\203\212\203\223\203O"},
+    {"Aero Dive", BG_LANG("GER", "Aero Dive"), BG_LANG("FRE", "Aero Dive"), BG_LANG("SPA", "Aero Dive"),
+        BG_LANG("ITA", "Aero Dive"), "\203G\203A\203\215\203_\203C\203u"},
+    {"Loop Cross", BG_LANG("GER", "Loop Cross"), BG_LANG("FRE", "Loop Cross"), BG_LANG("SPA", "Loop Cross"),
+        BG_LANG("ITA", "Loop Cross"), "\203\213\201[\203v\203N\203\215\203X"},
+    {"Half Pipe", BG_LANG("GER", "Half Pipe"), BG_LANG("FRE", "Half Pipe"), BG_LANG("SPA", "Half Pipe"),
+        BG_LANG("ITA", "Half Pipe"), "\203n\201[\203t\203p\203C\203v"},
+    {"Intersection", BG_LANG("GER", "Intersection"), BG_LANG("FRE", "Intersection"), BG_LANG("SPA", "Intersection"),
+        BG_LANG("ITA", "Intersection"), "\203C\203\223\203^\201[\203Z\203N\203V\203\207\203\223"},
+    {"Mobius Ring", BG_LANG("GER", "Mobius Ring"), BG_LANG("FRE", "Mobius Ring"), BG_LANG("SPA", "Mobius Ring"),
+        BG_LANG("ITA", "Mobius Ring"), "\203\201\203r\203E\203X\203\212\203\223\203O"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
-    {"Long Pipe", BG_LANG("GER", "Long Pipe"), BG_LANG("FRE", "Long Pipe"), BG_LANG("SPA", "Long Pipe"), BG_LANG("ITA", "Long Pipe"), "\203\215\203\223\203O\203p\203C\203v"},
-    {"Drift Highway", BG_LANG("GER", "Drift Highway"), BG_LANG("FRE", "Drift Highway"), BG_LANG("SPA", "Drift Highway"), BG_LANG("ITA", "Drift Highway"), "\203h\203\212\203t\203g\203n\203C\203E\203F\203C"},
-    {"Cylinder Knot", BG_LANG("GER", "Cylinder Knot"), BG_LANG("FRE", "Cylinder Knot"), BG_LANG("SPA", "Cylinder Knot"), BG_LANG("ITA", "Cylinder Knot"), "\203V\203\212\203\223\203_\201[\203m\203b\203g"},
-    {"Split Oval", BG_LANG("GER", "Split Oval"), BG_LANG("FRE", "Split Oval"), BG_LANG("SPA", "Split Oval"), BG_LANG("ITA", "Split oval"), "\203X\203v\203\212\203b\203g\203I\201[\203o\203\213"},
-    {"Undulation", BG_LANG("GER", "Undulation"), BG_LANG("FRE", "Undulation"), BG_LANG("SPA", "Undulation"), BG_LANG("ITA", "Undulation"), "\203A\203\223\203f\203\205\203\214\201[\203V\203\207\203\223"},
+    {"Long Pipe", BG_LANG("GER", "Long Pipe"), BG_LANG("FRE", "Long Pipe"), BG_LANG("SPA", "Long Pipe"),
+        BG_LANG("ITA", "Long Pipe"), "\203\215\203\223\203O\203p\203C\203v"},
+    {"Drift Highway", BG_LANG("GER", "Drift Highway"), BG_LANG("FRE", "Drift Highway"), BG_LANG("SPA", "Drift Highway"),
+        BG_LANG("ITA", "Drift Highway"), "\203h\203\212\203t\203g\203n\203C\203E\203F\203C"},
+    {"Cylinder Knot", BG_LANG("GER", "Cylinder Knot"), BG_LANG("FRE", "Cylinder Knot"), BG_LANG("SPA", "Cylinder Knot"),
+        BG_LANG("ITA", "Cylinder Knot"), "\203V\203\212\203\223\203_\201[\203m\203b\203g"},
+    {"Split Oval", BG_LANG("GER", "Split Oval"), BG_LANG("FRE", "Split Oval"), BG_LANG("SPA", "Split Oval"),
+        BG_LANG("ITA", "Split oval"), "\203X\203v\203\212\203b\203g\203I\201[\203o\203\213"},
+    {"Undulation", BG_LANG("GER", "Undulation"), BG_LANG("FRE", "Undulation"), BG_LANG("SPA", "Undulation"),
+        BG_LANG("ITA", "Undulation"), "\203A\203\223\203f\203\205\203\214\201[\203V\203\207\203\223"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
-    {"Dragon Slope", BG_LANG("GER", "Dragon Slope"), BG_LANG("FRE", "Dragon Slope"), BG_LANG("SPA", "Dragon Slope"), BG_LANG("ITA", "Dragon Slope"), "\203h\203\211\203S\203\223\203X\203\215\201[\203v"},
+    {"Dragon Slope", BG_LANG("GER", "Dragon Slope"), BG_LANG("FRE", "Dragon Slope"), BG_LANG("SPA", "Dragon Slope"),
+        BG_LANG("ITA", "Dragon Slope"), "\203h\203\211\203S\203\223\203X\203\215\201[\203v"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
-    {"Trident", BG_LANG("GER", "Trident"), BG_LANG("FRE", "Trident"), BG_LANG("SPA", "Trident"), BG_LANG("ITA", "Trident"), "\203g\203\211\203C\203f\203\223\203g"},
-    {"Lateral Shift", BG_LANG("GER", "Lateral Shift"), BG_LANG("FRE", "Lateral Shift"), BG_LANG("SPA", "Lateral Shift"), BG_LANG("ITA", "Lateral Shift"), "\203\211\203e\203\211\203\213\203V\203t\203g"},
-    {"Surface Slide", BG_LANG("GER", "Surface Slide"), BG_LANG("FRE", "Surface Slide"), BG_LANG("SPA", "Surface Slide"), BG_LANG("ITA", "Surface Slide"), "\203T\201[\203t\203F\203X\203X\203\211\203C\203h"},
-    {"Ordeal", BG_LANG("GER", "Ordeal"), BG_LANG("FRE", "Ordeal"), BG_LANG("SPA", "Ordeal"), BG_LANG("ITA", "Ordeal"), "\203I\201[\203f\203B\201[\203\213"},
-    {"Slim-line Slits", BG_LANG("GER", "Slim-line Slits"), BG_LANG("FRE", "Slim-line Slits"), BG_LANG("SPA", "Slim-line Slits"), BG_LANG("ITA", "Slim-line Slits"), "\203X\203\212\203\200\203\211\203C\203\223\203X\203\212\203b\203g"},
-    {"Double Branches", BG_LANG("GER", "Double Branches"), BG_LANG("FRE", "Double Branches"), BG_LANG("SPA", "Double Branches"), BG_LANG("ITA", "Double Branches"), "\203_\203u\203\213\203u\203\211\203\223\203`"},
+    {"Trident", BG_LANG("GER", "Trident"), BG_LANG("FRE", "Trident"), BG_LANG("SPA", "Trident"),
+        BG_LANG("ITA", "Trident"), "\203g\203\211\203C\203f\203\223\203g"},
+    {"Lateral Shift", BG_LANG("GER", "Lateral Shift"), BG_LANG("FRE", "Lateral Shift"), BG_LANG("SPA", "Lateral Shift"),
+        BG_LANG("ITA", "Lateral Shift"), "\203\211\203e\203\211\203\213\203V\203t\203g"},
+    {"Surface Slide", BG_LANG("GER", "Surface Slide"), BG_LANG("FRE", "Surface Slide"), BG_LANG("SPA", "Surface Slide"),
+        BG_LANG("ITA", "Surface Slide"), "\203T\201[\203t\203F\203X\203X\203\211\203C\203h"},
+    {"Ordeal", BG_LANG("GER", "Ordeal"), BG_LANG("FRE", "Ordeal"), BG_LANG("SPA", "Ordeal"), BG_LANG("ITA", "Ordeal"),
+        "\203I\201[\203f\203B\201[\203\213"},
+    {"Slim-line Slits", BG_LANG("GER", "Slim-line Slits"), BG_LANG("FRE", "Slim-line Slits"),
+        BG_LANG("SPA", "Slim-line Slits"), BG_LANG("ITA", "Slim-line Slits"),
+        "\203X\203\212\203\200\203\211\203C\203\223\203X\203\212\203b\203g"},
+    {"Double Branches", BG_LANG("GER", "Double Branches"), BG_LANG("FRE", "Double Branches"),
+        BG_LANG("SPA", "Double Branches"), BG_LANG("ITA", "Double Branches"), "\203_\203u\203\213\203u\203\211\203\223\203`"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
-    {"Screw Drive", BG_LANG("GER", "Screw Drive"), BG_LANG("FRE", "Screw Drive"), BG_LANG("SPA", "Screw Drive"), BG_LANG("ITA", "Screw Drive"), "\203X\203N\203\212\203\205\201[\203h\203\211\203C\203u"},
-    {"Meteor Stream", BG_LANG("GER", "Meteor Stream"), BG_LANG("FRE", "Meteor Stream"), BG_LANG("SPA", "Meteor Stream"), BG_LANG("ITA", "Meteor Stream"), "\203\201\203e\203I\203X\203g\203\212\201[\203\200"},
-    {"Cylinder Wave", BG_LANG("GER", "Cylinder Wave"), BG_LANG("FRE", "Cylinder Wave"), BG_LANG("SPA", "Cylinder Wave"), BG_LANG("ITA", "Cylinder Wave"), "\203V\203\212\203\223\203_\201[\203E\203F\201[\203u"},
-    {"Thunder Road", BG_LANG("GER", "Thunder Road"), BG_LANG("FRE", "Thunder Road"), BG_LANG("SPA", "Thunder Road"), BG_LANG("ITA", "Thunder Road"), "\203T\203\223\203_\201[\203\215\201[\203h"},
-    {"Spiral", BG_LANG("GER", "Spiral"), BG_LANG("FRE", "Spiral"), BG_LANG("SPA", "Spiral"), BG_LANG("ITA", "Spiral"), "\203X\203p\203C\203\211\203\213"},
-    {"Sonic Oval", BG_LANG("GER", "Sonic Oval"), BG_LANG("FRE", "Sonic Oval"), BG_LANG("SPA", "Sonic Oval"), BG_LANG("ITA", "Sonic Oval"), "\203\\\203j\203b\203N\203I\201[\203o\203\213"},
-    {"Sonic Oval", BG_LANG("GER", "Sonic Oval"), BG_LANG("FRE", "Sonic Oval"), BG_LANG("SPA", "Sonic Oval"), BG_LANG("ITA", "Sonic Oval"), "\203\\\203j\203b\203N\203I\201[\203o\203\213"},
+    {"Screw Drive", BG_LANG("GER", "Screw Drive"), BG_LANG("FRE", "Screw Drive"), BG_LANG("SPA", "Screw Drive"),
+        BG_LANG("ITA", "Screw Drive"), "\203X\203N\203\212\203\205\201[\203h\203\211\203C\203u"},
+    {"Meteor Stream", BG_LANG("GER", "Meteor Stream"), BG_LANG("FRE", "Meteor Stream"), BG_LANG("SPA", "Meteor Stream"),
+        BG_LANG("ITA", "Meteor Stream"), "\203\201\203e\203I\203X\203g\203\212\201[\203\200"},
+    {"Cylinder Wave", BG_LANG("GER", "Cylinder Wave"), BG_LANG("FRE", "Cylinder Wave"), BG_LANG("SPA", "Cylinder Wave"),
+        BG_LANG("ITA", "Cylinder Wave"), "\203V\203\212\203\223\203_\201[\203E\203F\201[\203u"},
+    {"Thunder Road", BG_LANG("GER", "Thunder Road"), BG_LANG("FRE", "Thunder Road"), BG_LANG("SPA", "Thunder Road"),
+        BG_LANG("ITA", "Thunder Road"), "\203T\203\223\203_\201[\203\215\201[\203h"},
+    {"Spiral", BG_LANG("GER", "Spiral"), BG_LANG("FRE", "Spiral"), BG_LANG("SPA", "Spiral"), BG_LANG("ITA", "Spiral"),
+        "\203X\203p\203C\203\211\203\213"},
+    {"Sonic Oval", BG_LANG("GER", "Sonic Oval"), BG_LANG("FRE", "Sonic Oval"), BG_LANG("SPA", "Sonic Oval"),
+        BG_LANG("ITA", "Sonic Oval"), "\203\\\203j\203b\203N\203I\201[\203o\203\213"},
+    {"Sonic Oval", BG_LANG("GER", "Sonic Oval"), BG_LANG("FRE", "Sonic Oval"), BG_LANG("SPA", "Sonic Oval"),
+        BG_LANG("ITA", "Sonic Oval"), "\203\\\203j\203b\203N\203I\201[\203o\203\213"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
@@ -782,7 +832,10 @@ char *background_course_names_by_language[111][6] = {
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
 };
 static u8 background_bigfish_joint_ids[4] = {0x01, 0x02, 0x03, 0x04};
-static u8 background_worm_joint_ids[36] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x20, 0x21, 0x22, 0x23};
+static u8 background_worm_joint_ids[36] = {
+    0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x12,
+    0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x20, 0x21, 0x22, 0x23
+};
 static u8 background_king_cobra_joint_ids[4] = {0x00, 0x01, 0x02, 0x00};
 static u8 background_sand_fish_joint_ids[8] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x00};
 static u8 background_sand_bird_joint_ids[8] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
@@ -958,7 +1011,8 @@ void background_init_common(void) {
     s32 index = current_background.index;
 
     background_reset_object_anims();
-    background_for_each_named_object(stcoli_data->objects, stcoli_data->object_count, background_entry_rules[index], background_handlers[index].register_entry);
+    background_for_each_named_object(stcoli_data->objects, stcoli_data->object_count, background_entry_rules[index],
+        background_handlers[index].register_entry);
 }
 
 void background_start(void) {
@@ -1123,7 +1177,8 @@ void background_load(int course_id) {
         sprintf(buffer_b, "%s%s.tpl.lz", "bg/", name);
         sprintf(buffer_a, "%s%s.gma.lz", "bg/", name);
         background_tex_size = av_disp_calc_tex_size(background_texture_list = mdlload_texture_list_lz_unbuffered(buffer_b));
-        background_vtx_num = av_disp_calc_vtx_num(background_model_archive = mdlload_model_archive_lz_unbuffered(buffer_a, background_texture_list));
+        background_vtx_num = av_disp_calc_vtx_num(
+            background_model_archive = mdlload_model_archive_lz_unbuffered(buffer_a, background_texture_list));
         if (background_texture_list == 0 || background_model_archive == 0) {
             background_free_model_files();
             index = 0;
@@ -1374,9 +1429,11 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
                                 range->frame[0] = range->frame[1] = range->frame[2] = range->frame[3] = frame;
                             }
                         } else if (anim) {
-                            background_advance_anim_frames(range->frame, anim->start, anim->end, range->trigger_area, obj->anim_flags & ANIM_NO_REPEAT);
+                            background_advance_anim_frames(
+                                range->frame, anim->start, anim->end, range->trigger_area, obj->anim_flags & ANIM_NO_REPEAT);
                         } else {
-                            background_advance_anim_frames(range->frame, range->lo, range->hi, range->trigger_area, obj->anim_flags & ANIM_NO_REPEAT);
+                            background_advance_anim_frames(
+                                range->frame, range->lo, range->hi, range->trigger_area, obj->anim_flags & ANIM_NO_REPEAT);
                         }
                     }
                 }
@@ -1456,7 +1513,8 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
             continue;
         }
         if (anim->transparency.keys) {
-            obj->transparency = bg_curve_eval_cursor(anim->transparency.count, anim->transparency.keys, &anim->transparency.cursor[view], t);
+            obj->transparency =
+                bg_curve_eval_cursor(anim->transparency.count, anim->transparency.keys, &anim->transparency.cursor[view], t);
             if (obj->transparency >= 1.0) {
                 obj->flags &= ~OBJECT_VISIBLE;
                 continue;
@@ -1669,7 +1727,8 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
                     mathutil_mtxA_rigid_inv_tf_point(&creature_pos, &creature_pos);
                     bg_san_get_creature_prev_pos(&creature_prev_pos, creature_count);
                     creature_sect = coli_find_nearest_sect(&creature_pos, &sweep_ratio);
-                    if (coli_sweep_course(&creature_pos, &creature_prev_pos, &sweep_ratio, &sweep_normal, COLI_CRASH | COLI_SECT_OF_START | COLI_BOTH_SIDES, &creature_sect, 1, 0, 0, 0) != 0)
+                    if (coli_sweep_course(&creature_pos, &creature_prev_pos, &sweep_ratio, &sweep_normal,
+                            COLI_CRASH | COLI_SECT_OF_START | COLI_BOTH_SIDES, &creature_sect, 1, 0, 0, 0) != 0)
                         bg_san_spawn_dust(&creature_pos, 1.0f);
                     bg_san_set_creature_prev_pos(&creature_pos, creature_count);
                     creature_count++;
@@ -1684,7 +1743,8 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
                     mathutil_mtxA_rigid_inv_tf_point(&creature_pos, &creature_pos);
                     bg_san_get_creature_prev_pos(&creature_prev_pos, creature_count);
                     creature_sect = coli_find_nearest_sect(&creature_pos, &sweep_ratio);
-                    if (coli_sweep_course(&creature_pos, &creature_prev_pos, &sweep_ratio, &sweep_normal, COLI_CRASH | COLI_SECT_OF_START | COLI_BOTH_SIDES, &creature_sect, 1, 0, 0, 0) != 0)
+                    if (coli_sweep_course(&creature_pos, &creature_prev_pos, &sweep_ratio, &sweep_normal,
+                            COLI_CRASH | COLI_SECT_OF_START | COLI_BOTH_SIDES, &creature_sect, 1, 0, 0, 0) != 0)
                         bg_san_spawn_dust(&creature_pos, 0.4f);
                     bg_san_set_creature_prev_pos(&creature_pos, creature_count);
                     creature_count++;
@@ -1850,7 +1910,8 @@ void background_setup_view(void) {
         mathutil_mtxA_from_mtxB();
         mathutil_mtxA_rigid_inv_tf_origin(&eye);
         mathutil_mtxA_pop();
-        if ((stage_get_course_id() == COURSE_DRIFT_HIGHWAY && eye.y < 100.0f) || (stage_get_course_id() == COURSE_ORDEAL && eye.y < -401.0f)) {
+        if ((stage_get_course_id() == COURSE_DRIFT_HIGHWAY && eye.y < 100.0f) ||
+            (stage_get_course_id() == COURSE_ORDEAL && eye.y < -401.0f)) {
             underwater = 1;
         }
     }
@@ -1866,7 +1927,8 @@ void background_setup_view(void) {
     stored = 0;
     group = 0;
     draw_mask = 0;
-    if ((current_background.view_lod.keep_draw_areas == 0 && current_background.view_count >= 3) || camera_is_live_stage_shot() != 0 || target == -1) {
+    if ((current_background.view_lod.keep_draw_areas == 0 && current_background.view_count >= 3) ||
+        camera_is_live_stage_shot() != 0 || target == -1) {
         draw_mask = DRAW_AREA_ALWAYS;
     } else if (stcoli_data != NULL && target >= 0) {
         car = car_get_body(target);
@@ -2135,7 +2197,8 @@ void background_for_each_named_model(BackgroundNameRule *name_rules, NamedModelC
     }
 }
 
-void background_for_each_named_object(CourseObject *objects, s32 object_count, BackgroundNameRule *name_rules, s32 (*filter)(s32, CourseObject *)) {
+void background_for_each_named_object(
+    CourseObject *objects, s32 object_count, BackgroundNameRule *name_rules, s32 (*filter)(s32, CourseObject *)) {
     s32 len;
     s32 (*cb)(s32, CourseObject *) = filter;
     BackgroundNameRule *rules = name_rules;

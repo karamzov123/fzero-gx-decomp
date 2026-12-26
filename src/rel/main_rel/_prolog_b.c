@@ -130,7 +130,8 @@ void pad_poll_raw(PADStatus *pads) {
         }
     }
 
-    if (pad_wheel_handles[0] != LG_INVALID_HANDLE || pad_wheel_handles[1] != LG_INVALID_HANDLE || pad_wheel_handles[2] != LG_INVALID_HANDLE || pad_wheel_handles[3] != LG_INVALID_HANDLE) {
+    if (pad_wheel_handles[0] != LG_INVALID_HANDLE || pad_wheel_handles[1] != LG_INVALID_HANDLE ||
+        pad_wheel_handles[2] != LG_INVALID_HANDLE || pad_wheel_handles[3] != LG_INVALID_HANDLE) {
         LGRead(src);
         for (i = 0; i < 4; i++) {
             if (src[i].err != LG_ERR_NO_CONTROLLER) {
@@ -484,7 +485,9 @@ s8 pad_calc_signed_axis(u16 *state, PadAxes *axes, u32 binding, s8 previous) {
     if ((binding_bits >> 5) & 1) { if (result < PPC_ABS(axes->stickY)) result = axes->stickY; }
     if ((binding_bits >> 6) & 1) { if (result < PPC_ABS(axes->substickX)) result = axes->substickX; }
     if ((binding_bits >> 7) & 1) { if (result < PPC_ABS(axes->substickY)) result = axes->substickY; }
-    if ((binding_bits >> 8) & 1) { if (result < PPC_ABS(axes->triggerRight - axes->triggerLeft)) result = axes->triggerRight - axes->triggerLeft; }
+    if ((binding_bits >> 8) & 1) {
+        if (result < PPC_ABS(axes->triggerRight - axes->triggerLeft)) result = axes->triggerRight - axes->triggerLeft;
+    }
     if ((binding_bits >> 9) & 1) { s32 diff = axes->analogA - axes->analogB; if (result < PPC_ABS(diff)) result = diff; }
     return result;
 }
@@ -1093,7 +1096,8 @@ void pad_poll_in_retrace(void) {
                 i++;
                 q++;
             } while (i < 4);
-            if (pad_wheel_handles[0] != LG_INVALID_HANDLE || pad_wheel_handles[1] != LG_INVALID_HANDLE || pad_wheel_handles[2] != LG_INVALID_HANDLE || pad_wheel_handles[3] != LG_INVALID_HANDLE) {
+            if (pad_wheel_handles[0] != LG_INVALID_HANDLE || pad_wheel_handles[1] != LG_INVALID_HANDLE ||
+                pad_wheel_handles[2] != LG_INVALID_HANDLE || pad_wheel_handles[3] != LG_INVALID_HANDLE) {
                 LGRead(in);
                 for (i = 0; i < 4; i++) {
                     if (in[i].err != LG_ERR_NO_CONTROLLER) {

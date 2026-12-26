@@ -969,7 +969,8 @@ void EnemyControlMain(CarBody *car) {
                 ai->state = CPU_STATE_TURN_BACK;
                 ai->state_timer = 0;
             }
-            if (ai->state != CPU_STATE_ATTACK && !((ai->flags / CPU_IN_ZONE) & 1) && !(car->flags & BODY_AIRBORNE) && cpu_outside_ranges(prog->lap_distance)) {
+            if (ai->state != CPU_STATE_ATTACK && !((ai->flags / CPU_IN_ZONE) & 1) && !(car->flags & BODY_AIRBORNE) &&
+                cpu_outside_ranges(prog->lap_distance)) {
                 s8 count;
                 u32 best_index;
                 u32 best_kind;
@@ -1000,7 +1001,9 @@ void EnemyControlMain(CarBody *car) {
                             kind = 1;
                         }
                     }
-                    if ((cpu_bit(enemy_ctrl_cpu_pairs->close_ahead[car->index], i) || cpu_bit(enemy_ctrl_cpu_pairs->close_behind[car->index], i)) && fabs(side_gap) < 10.0) {
+                    if ((cpu_bit(enemy_ctrl_cpu_pairs->close_ahead[car->index], i) ||
+                            cpu_bit(enemy_ctrl_cpu_pairs->close_behind[car->index], i)) &&
+                        fabs(side_gap) < 10.0) {
                         u32 random = enemy_ctrl_random_seed * 0x41C64E6D + 0x3039;
 
                         enemy_ctrl_random_seed = random;
@@ -1110,7 +1113,8 @@ void EnemyControlMain(CarBody *car) {
         ai->cooldown--;
     }
     if (!done && ai->cooldown == 0) {
-        if (car->energy < enemy_ctrl_params[ai->param].min_energy && !cpu_bit(ai->flags, 28) && enemy_ctrl_cpu_level.ignore_recharge == 0 && !(ai->flags & (CPU_IN_ZONE | CPU_TO_RECHARGE))) {
+        if (car->energy < enemy_ctrl_params[ai->param].min_energy && !cpu_bit(ai->flags, 28) &&
+            enemy_ctrl_cpu_level.ignore_recharge == 0 && !(ai->flags & (CPU_IN_ZONE | CPU_TO_RECHARGE))) {
             for (zone = enemy_ctrl_cpu_zones; zone->end > -1.0; zone++) {
                 if (zone->type != CPU_ZONE_RECHARGE || zone->end < prog->lap_distance) {
                     continue;
@@ -1286,7 +1290,8 @@ void EnemyControlMain(CarBody *car) {
         if (((ai->flags / CPU_IN_ZONE) & 1) && ai->zone_type == CPU_ZONE_DASH_PLATE) {
             slot = cpu_find_slot(ai->zone);
             zone = &enemy_ctrl_cpu_zones[ai->zone];
-            if (!(prog->road.m_search & 0x1400000) && fabs(ai->lateral) > fabs(ai->prev_lateral) && fabs(ai->lateral) > 0.4 && !(car->flags & BODY_AIRBORNE)) {
+            if (!(prog->road.m_search & 0x1400000) && fabs(ai->lateral) > fabs(ai->prev_lateral) && fabs(ai->lateral) > 0.4 &&
+                !(car->flags & BODY_AIRBORNE)) {
                 ai->flags &= ~CPU_IN_ZONE;
                 ai->zone = 0xFF;
                 ai->zone_type = CPU_ZONE_NONE;
@@ -1371,7 +1376,8 @@ void EnemyControlMain(CarBody *car) {
 
     /* boost */
     if (ai->state == CPU_STATE_HIT_WALL || (ai->state == CPU_STATE_TURN_BACK && ai->recover_timer == 0) ||
-        (ai->state == CPU_STATE_ATTACK && car_get_course_gap(car->index, ai->target_car) < 0.0) || ai->boost_wait_timer != 0 || ((ai->flags / CPU_NO_BOOST) & 1)) {
+        (ai->state == CPU_STATE_ATTACK && car_get_course_gap(car->index, ai->target_car) < 0.0) || ai->boost_wait_timer != 0 ||
+        ((ai->flags / CPU_NO_BOOST) & 1)) {
         boost = 0.0f;
     } else {
         none = 1;
@@ -1402,7 +1408,8 @@ void EnemyControlMain(CarBody *car) {
             }
         }
         if (none) {
-            if (prog->lap == game_race_state.lap_count - 1 && enemy_ctrl_cpu_level.class_id > CLASS_STANDARD && enemy_ctrl_cpu_level.class_id < 5) {
+            if (prog->lap == game_race_state.lap_count - 1 && enemy_ctrl_cpu_level.class_id > CLASS_STANDARD &&
+                enemy_ctrl_cpu_level.class_id < 5) {
                 distance = *stcoli_data->length - prog->lap_distance;
             } else if (!first) {
                 distance = *stcoli_data->length + first_start - prog->lap_distance;
@@ -1457,7 +1464,8 @@ void EnemyControlMain(CarBody *car) {
         if (enemy_ctrl_best_player_rank == prog->rank) {
             ai->accel = 1.0f;
         } else {
-            ai->accel = enemy_ctrl_cpu_level.base_accel + distance / 300.0 * (enemy_ctrl_cpu_level.min_accel - enemy_ctrl_cpu_level.base_accel);
+            ai->accel = enemy_ctrl_cpu_level.base_accel +
+                distance / 300.0 * (enemy_ctrl_cpu_level.min_accel - enemy_ctrl_cpu_level.base_accel);
         }
         break;
     default:

@@ -69,7 +69,8 @@ void check_reset(void);
 void Check(void *context);
 void CheckDisp(void *context);
 void check_draw_overhead_tags(void);
-void check_draw_marker_tag(void *mtx, struct Vec3 *normal, char *text, void *model, u8 is_view_space, u8 is_rival, u8 is_low, f32 persp_tan);
+void check_draw_marker_tag(
+    void *mtx, struct Vec3 *normal, char *text, void *model, u8 is_view_space, u8 is_rival, u8 is_low, f32 persp_tan);
 void check_setup_tag_ortho(const FontDrawPacket *packet, FontVertex *vertices);
 void check_draw_tag_text(OrdTblNode *node);
 s8 check_get_car_with_port(s8 car_index);
@@ -526,7 +527,8 @@ void check_draw_overhead_tags(void) {
     return;
 }
 
-void check_draw_marker_tag(void *mtx, struct Vec3 *normal, char *text, void *model, u8 is_view_space, u8 is_rival, u8 is_low, f32 persp_tan) {
+void check_draw_marker_tag(
+    void *mtx, struct Vec3 *normal, char *text, void *model, u8 is_view_space, u8 is_rival, u8 is_low, f32 persp_tan) {
     f32 model_scale;
     f32 distance_scale;
     f32 d;

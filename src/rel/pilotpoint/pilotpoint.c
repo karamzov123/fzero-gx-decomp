@@ -275,8 +275,21 @@ SubmodeEntry pilotpoint_submodes[8] = {
     {"dest", pilotpoint_dest_init, pilotpoint_dest_main, pilotpoint_dest_exit},
 };
 char *pilotpoint_garage_texts[13][6] = {
-    {"You have the required Pilot Points. Please select the parts or the pilot. ", "", "", "", "", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD\x81" "B\x8C\xF0\x8A\xB7\x82\xB5\x82\xBD\x82\xA2\x83p\x81[\x83" "c\x82\xE2\x83p\x83" "C\x83\x8D\x83" "b\x83g\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x89\xBA\x82\xB3\x82\xA2\x81" "B"},
-    {"You can exchange your Pilot Points for parts items. \nYou will spend your Pilot Points as you get the new parts. \nThe original parts \x81iformer pilot\x81j will be scrapped \x81ifired\x81j. \nPlease think carefully before making any decisions. ", "", "", "", "", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xF0\x83p\x81[\x83" "c\x93\x99\x82\xC9\x8C\xF0\x8A\xB7\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B\n\x8C\xF0\x8A\xB7\x82\xB7\x82\xE9\x82\xC6\x83|\x83" "C\x83\x93\x83g\x82\xCD\x8F\xC1\x94\xEF\x82\xB3\x82\xEA\x82\xDC\x82\xB7\x81" "B\n\x95\xCF\x8DX\x91O\x82\xCC\x83p\x81[\x83" "c\x81i\x83p\x83" "C\x83\x8D\x83" "b\x83g\x81j\x82\xCD\x94p\x8A\xFC\x8F\x88\x95\xAA\x81i\x89\xF0\x8C\xD9\x81j\x82\xB3\x82\xEA\x82\xDC\x82\xB7\x81" "B\n\x82\xE6\x82\xAD\x8Dl\x82\xA6\x82\xC4\x8C\x88\x92\xE8\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
+    {"You have the required Pilot Points. Please select the parts or the pilot. ", "", "", "", "", "\x83p\x83"
+        "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD\x81"
+        "B\x8C\xF0\x8A\xB7\x82\xB5\x82\xBD\x82\xA2\x83p\x81[\x83" "c\x82\xE2\x83p\x83" "C\x83\x8D\x83"
+        "b\x83g\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x89\xBA\x82\xB3\x82\xA2\x81" "B"},
+    {"You can exchange your Pilot Points for parts items. \n"
+        "You will spend your Pilot Points as you get the new parts. \n"
+        "The original parts \x81iformer pilot\x81j will be scrapped \x81ifired\x81j. \n"
+        "Please think carefully before making any decisions. ", "", "", "", "", "\x83p\x83" "C\x83\x8D\x83"
+        "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xF0\x83p\x81[\x83"
+        "c\x93\x99\x82\xC9\x8C\xF0\x8A\xB7\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81"
+        "B\n\x8C\xF0\x8A\xB7\x82\xB7\x82\xE9\x82\xC6\x83|\x83"
+        "C\x83\x93\x83g\x82\xCD\x8F\xC1\x94\xEF\x82\xB3\x82\xEA\x82\xDC\x82\xB7\x81"
+        "B\n\x95\xCF\x8DX\x91O\x82\xCC\x83p\x81[\x83" "c\x81i\x83p\x83" "C\x83\x8D\x83"
+        "b\x83g\x81j\x82\xCD\x94p\x8A\xFC\x8F\x88\x95\xAA\x81i\x89\xF0\x8C\xD9\x81j\x82\xB3\x82\xEA\x82\xDC\x82\xB7\x81"
+        "B\n\x82\xE6\x82\xAD\x8Dl\x82\xA6\x82\xC4\x8C\x88\x92\xE8\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
     {"PILOT POINTS", "", "", "", "", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g"},
     {"BODY PARTS", "", "", "", "", "\x83{\x83" "f\x83" "B\x83p\x81[\x83" "c"},
     {"COCKPIT PARTS", "", "", "", "", "\x83R\x83" "b\x83N\x83s\x83" "b\x83g\x83p\x81[\x83" "c"},
@@ -293,7 +306,9 @@ char *pilotpoint_label_place_texts[6] = {"PLACE", "PLACE", "PLACE", "PLACE", "PL
 char *pilotpoint_label_destroy_texts[6] = {"DESTROY", "DESTROY", "DESTROY", "DESTROY", "DESTROY", "DESTROY"};
 char *pilotpoint_label_total_time_texts[6] = {"TOTAL TIME", "TOTAL TIME", "TOTAL TIME", "TOTAL TIME", "TOTAL TIME", "TOTAL TIME"};
 char *pilotpoint_label_rank_in_texts[6] = {"RANK IN", "RANK IN", "RANK IN", "RANK IN", "RANK IN", "RANK IN"};
-char *pilotpoint_label_safe_driving_texts[6] = {"SAFE DRIVING", "SAFE DRIVING", "SAFE DRIVING", "SAFE DRIVING", "SAFE DRIVING", "SAFE DRIVING"};
+char *pilotpoint_label_safe_driving_texts[6] = {
+    "SAFE DRIVING", "SAFE DRIVING", "SAFE DRIVING", "SAFE DRIVING", "SAFE DRIVING", "SAFE DRIVING"
+};
 char *pilotpoint_label_booster_texts[6] = {"BOOSTER", "BOOSTER", "BOOSTER", "BOOSTER", "BOOSTER", "BOOSTER"};
 char *pilotpoint_label_max_speed_texts[6] = {"MAX SPEED", "MAX SPEED", "MAX SPEED", "MAX SPEED", "MAX SPEED", "MAX SPEED"};
 char *pilotpoint_label_champion_texts[6] = {"CHAMPION", "CHAMPION", "CHAMPION", "CHAMPION", "CHAMPION", "CHAMPION"};
@@ -301,50 +316,217 @@ char *pilotpoint_label_target_time_texts[6] = {"TARGET TIME", "TARGET TIME", "TA
 char *pilotpoint_label_staff_ghost_texts[6] = {"STAFF GHOST", "STAFF GHOST", "STAFF GHOST", "STAFF GHOST", "STAFF GHOST", "STAFF GHOST"};
 char *pilotpoint_label_special_texts[6] = {"SPECIAL", "SPECIAL", "SPECIAL", "SPECIAL", "SPECIAL", "SPECIAL"};
 char *pilotpoint_label_total_texts[6] = {"TOTAL", "TOTAL", "TOTAL", "TOTAL", "TOTAL", "TOTAL"};
-char *pilotpoint_label_current_points_texts[6] = {"CURRENT PILOT POINTS", "CURRENT PILOT POINTS", "CURRENT PILOT POINTS", "CURRENT PILOT POINTS", "CURRENT PILOT POINTS", "CURRENT PILOT POINTS"};
-char *pilotpoint_label_points_to_parts_texts[6] = {"          more\npoints to get\nthe parts.", "UNTIL GET PARTS", "UNTIL GET PARTS", "UNTIL GET PARTS", "UNTIL GET PARTS", "\x83p\x81[\x83" "c\x83Q\x83" "b\x83g\x82\xDC\x82\xC5\n            pts"};
-char *pilotpoint_label_parts_gained_texts[6] = {"Parts can be\n       gained", "UNTIL GET PARTS", "UNTIL GET PARTS", "UNTIL GET PARTS", "UNTIL GET PARTS", "\x83p\x81[\x83" "c\x82\xF0\x83Q\x83" "b\x83g\n        \x82\xC5\x82\xAB\x82\xDC\x82\xB7"};
+char *pilotpoint_label_current_points_texts[6] = {
+    "CURRENT PILOT POINTS", "CURRENT PILOT POINTS", "CURRENT PILOT POINTS", "CURRENT PILOT POINTS",
+    "CURRENT PILOT POINTS", "CURRENT PILOT POINTS"
+};
+char *pilotpoint_label_points_to_parts_texts[6] = {
+    "          more\npoints to get\nthe parts.", "UNTIL GET PARTS", "UNTIL GET PARTS", "UNTIL GET PARTS",
+    "UNTIL GET PARTS", "\x83p\x81[\x83" "c\x83Q\x83" "b\x83g\x82\xDC\x82\xC5\n            pts"
+};
+char *pilotpoint_label_parts_gained_texts[6] = {
+    "Parts can be\n       gained", "UNTIL GET PARTS", "UNTIL GET PARTS", "UNTIL GET PARTS", "UNTIL GET PARTS",
+    "\x83p\x81[\x83" "c\x82\xF0\x83Q\x83" "b\x83g\n        \x82\xC5\x82\xAB\x82\xDC\x82\xB7"
+};
 char *pilotpoint_name_texts[6] = {"NAME", "NAME", "NAME", "NAME", "NAME", "NAME"};
 char *pilotpoint_pilot_rank_texts[6] = {"PILOT RANK", "PILOT RANK", "PILOT RANK", "PILOT RANK", "PILOT RANK", "PILOT RANK"};
 char *pilotpoint_great_texts[6] = {"Great!", "Great!", "Great!", "Great!", "Great!", "Great!"};
-char *pilotpoint_rank_upgraded_texts[6] = {"Pilot Rank upgraded!", "PILOT RANK\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "PILOT RANK\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "PILOT RANK\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "PILOT RANK\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD"};
-char *pilotpoint_congratulation_texts[6] = {"Congratulation!", "Congratulation!", "Congratulation!", "Congratulation!", "Congratulation!", "Congratulation!"};
-char *pilotpoint_points_reached_texts[6] = {"You have the required\nPilot Points!", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD"};
+char *pilotpoint_rank_upgraded_texts[6] = {
+    "Pilot Rank upgraded!", "PILOT RANK\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD",
+    "PILOT RANK\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD",
+    "PILOT RANK\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD",
+    "PILOT RANK\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83"
+    "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD"
+};
+char *pilotpoint_congratulation_texts[6] = {
+    "Congratulation!", "Congratulation!", "Congratulation!", "Congratulation!", "Congratulation!", "Congratulation!"
+};
+char *pilotpoint_points_reached_texts[6] = {
+    "You have the required\nPilot Points!", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83"
+    "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83"
+    "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83"
+    "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD",
+    "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83"
+    "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83"
+    "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD"
+};
 char *pilotpoint_wonderful_texts[6] = {"Wonderful!", "Wonderful!", "Wonderful!", "Wonderful!", "Wonderful!", "Wonderful!"};
-char *pilotpoint_title_promoted_texts[6] = {"Promoted to Pilot Title!", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD"};
-char *pilotpoint_title_upgraded_texts[6] = {"Pilot Title upgraded!", "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD", "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD", "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD", "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD", "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD"};
-char *pilotpoint_help_message_texts[6] = {"You can customize your original machine as you earn the required Pilot Points. ", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83" "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83" "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83" "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83" "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83" "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B"};
+char *pilotpoint_title_promoted_texts[6] = {
+    "Promoted to Pilot Title!", "\x83p\x83" "C\x83\x8D\x83"
+    "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n" "\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD",
+    "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n"
+    "\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83"
+    "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n" "\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD",
+    "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n"
+    "\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83"
+    "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n" "\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD"
+};
+char *pilotpoint_title_upgraded_texts[6] = {
+    "Pilot Title upgraded!", "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD",
+    "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD",
+    "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD",
+    "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD",
+    "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD"
+};
+char *pilotpoint_help_message_texts[6] = {
+    "You can customize your original machine as you earn the required Pilot Points. ", "\x83p\x83" "C\x83\x8D\x83"
+    "b\x83g\x83|\x83"
+    "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83"
+    "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83"
+    "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83"
+    "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83"
+    "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83"
+    "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83"
+    "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83"
+    "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83"
+    "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83"
+    "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B"
+};
 /* memory card messages: English, German, French, Spanish, Italian, Japanese */
 char *pilotpoint_memcard_texts[29][6] = {
-    {"Now Loading. \n\tDo not pull out the Memory Card. \n\tIt can damage the file. \n", "Now Loading GER", "Now Loading FRA", "Now Loading SPA", "Now Loading ITA", "\x83\x8D\x81[\x83h\x92\x86\x82\xC5\x82\xB7\x81" "B\n\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA9\x82\xC8\x82\xA2\x82\xC5\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n\x83t\x83@\x83" "C\x83\x8B\x82\xAA\x89\xF3\x82\xEA\x82\xE9\x82\xB1\x82\xC6\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB7\x81" "B\n"},
-    {"Failed to load. \n\tPlease remove the Memory Card. \n", "Load Failed GER", "Load Failed FRA", "Load Failed SPA", "Load Failed ITA", "\x83\x8D\x81[\x83h\x82\xC9\x8E\xB8\x94s\x82\xB5\x82\xDC\x82\xB5\x82\xBD\x81" "B\n\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
-    {"This Memory Card can not be used. \n\tThere is no F-ZERO GX game data. \n\tPlease remove the Memory Card. \n", "No File GER", "No File FRA", "No File SPA", "No File ITA", "\x82\xB1\x82\xCC\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xCD\x8Eg\x97p\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81" "B\n\t\x82" "e\x81|\x82y\x82" "d\x82q\x82n \x82" "f\x82w\x82\xCC\x83Q\x81[\x83\x80\x83" "f\x81[\x83^\x82\xAA\x93\xFC\x82\xC1\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\x81" "B\n\t\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
-    {"This Memory Card can not be used. \nF-ZERO GX game data is corrupted. \n\tPlease remove the Memory Card. \n", "File Broken GER", "File Broken FRA", "File Broken SPA", "File Broken ITA", "\x82\xB1\x82\xCC\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xCD\x8Eg\x97p\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81" "B\n\t\x82" "e\x81|\x82y\x82" "d\x82q\x82n \x82" "f\x82w\x82\xCC\x83Q\x81[\x83\x80\x83" "f\x81[\x83^\x82\xAA\x89\xF3\x82\xEA\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B\n\t\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
-    {"This Memory Card can not be used. \n\tThis Memory Card needs to be\n\tformatted by NINTENDO GAMECUBE. \n\tPlease remove the Memory Card. \n", "Encoding GER", "Encoding FRA", "Encoding SPA", "Encoding ITA", "\x82\xB1\x82\xCC\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xCD\x8Eg\x97p\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81" "B\n\t\x82m\x82h\x82m\x82s\x82" "d\x82m\x82" "c\x82n\x81@\x82" "f\x82`\x82l\x82" "d\x82" "b\x82t\x82" "a\x82" "d\x82\xC5\x8F\x89\x8A\xFA\x89\xBB\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n\t\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
-    {"This Memory Card can not be used. \n\tThis Memory Card is broken or unformatted.  \n\tPlease remove the Memory Card. \n", "IO Error GER", "IO Error FRA", "IO Error SPA", "IO Error ITA", "\x82\xB1\x82\xCC\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xCD\x8Eg\x97p\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81" "B\n\t\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xAA\x89\xF3\x82\xEA\x82\xC4\x82\xA2\x82\xE9\x82\xA9\x81" "A\n\t\x83t\x83H\x81[\x83}\x83" "b\x83g\x82\xB3\x82\xEA\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\x81" "B\n\t\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
-    {"This Memory Card can not be used. \n\tPlease remove the Memory Card. \n", "Other Error GER", "Other Error FRA", "Other Error SPA", "Other Error ITA", "\x82\xB1\x82\xCC\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xCD\x8Eg\x97p\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81" "B\n\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
-    {"Playing without the Memory Card. \n", "Memcard no use GER", "Memcard no use FRA", "Memcard no use SPA", "Memcard no use ITA", "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x8Eg\x82\xED\x82\xB8\x82\xC9\x83v\x83\x8C\x83" "C\x82\xB5\x82\xDC\x82\xB7\x81" "B\n"},
-    {"Wrong Memory Card. Please remove\n\t the Memory Card and insert \n\tthe /bcff0000/Original Memory Card/bcffffff/ which you started\n\t the game. Save within the given time. \n ", "not same card GER", "not same card FRA", "not same card SPA", "not same card ITA", "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xAA\x8D\xB7\x82\xB5\x91\xD6\x82\xA6\x82\xE7\x82\xEA\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B\n\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n\t\x83Q\x81[\x83\x80\x8AJ\x8En\x8E\x9E\x82\xC9\x8Eg\x97p\x82\xB5\x82\xBD\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x8D\xB7\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n\t\x83^\x83" "C\x83\x80\x83" "A\x83" "E\x83g\x82\xC9\x82\xC8\x82\xE9\x82\xC6\x83Z\x81[\x83u\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81" "B\n"},
-    {"Canceled \n", "canceled GER\n", "canceled FRA", "canceled SPA", "not same card ITA", "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xC9\x83Z\x81[\x83u\x82\xB5\x82\xDC\x82\xB9\x82\xF1\x82\xC5\x82\xB5\x82\xBD\x81" "B\n"},
-    {"Cound not read the data from the Memory Card. \n\t Please remove the Memory Card. \n", "Can not read GER", "Can not read FRA", "Can not read SPA", "Can not read ITA", "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xCC\x83" "f\x81[\x83^\x82\xAA\x93\xC7\x82\xDF\x82\xDC\x82\xB9\x82\xF1\x82\xC5\x82\xB5\x82\xBD\x81" "B\n\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
-    {"There is no Memory Card. Please insert\n\t the /bcff0000/original/bcffffff/ Memory Card which started\n\t the game. Save within the given time. \n\tSave within the given time. \n", "Pull out Memcard GER", "Pull out Memcard FRA", "Pull out Memcard SPA", "Pull out Memcard ITA", "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xAA\x94\xB2\x82\xA9\x82\xEA\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B\n\x83Q\x81[\x83\x80\x8AJ\x8En\x8E\x9E\x82\xC9\x8Eg\x97p\x82\xB5\x82\xBD\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\n\t\x8D\xB7\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n\t\x83^\x83" "C\x83\x80\x83" "A\x83" "E\x83g\x82\xC9\x82\xC8\x82\xE9\x82\xC6\x83Z\x81[\x83u\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81" "B\n"},
-    {"Now saving. \n\tDo not pull out the Memory Card. \n\tIt can damage the file. \n", "Now saving GER", "Now Saving FRA", "Now Saving SPA", "Now Saving ITA", "\x83Z\x81[\x83u\x92\x86\x82\xC5\x82\xB7\x81" "B\n\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA9\x82\xC8\x82\xA2\x82\xC5\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n\x83t\x83@\x83" "C\x83\x8B\x82\xAA\x89\xF3\x82\xEA\x82\xE9\x82\xB1\x82\xC6\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB7\x81" "B\n"},
-    {"Finished saving in the Memory card. \n", "Save ok GER", "Save ok FRA", "Save ok SPA", "Save ok ITA", "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xD6\x82\xCC\x83Z\x81[\x83u\x82\xAA\x8FI\x97\xB9\x82\xB5\x82\xDC\x82\xB5\x82\xBD\x81" "B\n"},
-    {"Failed to save in the Memory Card. \n\tPlease remove the Memory Card. \n", "Save failed GER", "Save failed FRA", "Save failed SPA", "Save failed ITA", "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xD6\x82\xCC\x83Z\x81[\x83u\x82\xAA\x90\xB3\x8F\xED\x82\xC9\n\t\x8Ds\x82\xC8\x82\xED\x82\xEA\x82\xDC\x82\xB9\x82\xF1\x82\xC5\x82\xB5\x82\xBD\x81" "B\n\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
-    {"The Memory Card is ready. \n\tDo not touch the Memory Card during the play. \n\tIt can damage the file. \n ", "Memcard ready GER", "Memcard ready FRA", "Memcard ready SPA", "Memcard ready ITA", "/bcffff00/\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xCC\x8F\x80\x94\xF5\x82\xAA\x82\xC5\x82\xAB\x82\xDC\x82\xB5\x82\xBD\x81" "B/bcffffff/\n\t\x83v\x83\x8C\x83" "C\x92\x86\x82\xCC\x94\xB2\x82\xAB\x8D\xB7\x82\xB5\x82\xCD\x8Ds\x82\xC8\x82\xED\x82\xC8\x82\xA2\x82\xC5\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n\t\x83t\x83@\x83" "C\x83\x8B\x82\xAA\x89\xF3\x82\xEA\x82\xE9\x82\xB1\x82\xC6\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB7\x81" "B\n"},
-    {"Now checking. \nDo not pull out the Memory Card. \nIt can damage the file\n ", "Memcard checking GER", "Memcard checking FRA", "Memcard checking SPA", "Memcard checking ITA", "\x83`\x83" "F\x83" "b\x83N\x92\x86\x82\xC5\x82\xB7\x81" "B\n\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA9\x82\xC8\x82\xA2\x82\xC5\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
-    {"Please insert F-ZERO LICENSE CARD after\n\tthe data is loaded from the Memory Card. ", "Defalut GER", "Default FRA", "Default SPA", "Default ITA", "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xCC\x83" "f\x81[\x83^\x83\x8D\x81[\x83h\x82\xAA\x8A\xAE\x97\xB9\x82\xB7\x82\xE9\x82\xDC\x82\xC5\n\t \x83\x89\x83" "C\x83Z\x83\x93\x83X\x83J\x81[\x83h\x82\xCC\x91}\x93\xFC\x82\xF0\x82\xA8\x91\xD2\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
-    {"Please make sure there is no foreign objectin the slot,\tbefore you insert the Memory Card. \nIt is recommended to only save F-ZERO GX data in the Memory Card.  \nDo not touch the Memory Cardduring the play. It can damage to file. \n", "Caution GER", "Caution FRA", "Caution SPA", "Caution ITA", "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x8D\xB7\x82\xB5\x8D\x9E\x82\xDE\x91O\x82\xC9\x83X\x83\x8D\x83" "b\x83g\x82\xC9\x88\xD9\x8F\xED\x82\xAA\x82\xC8\x82\xA2\x82\xA9\x8Am\x94" "F\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n\t\x81u\x82" "e\x82y\x82" "d\x82q\x82n\x81@\x82" "f\x82w\x81v\x88\xC8\x8AO\x82\xCC\x83" "f\x81[\x83^\x82\xF0\x93\xFC\x82\xEA\x82\xC8\x82\xA2\x82\xC5\x8Eg\x97p\x82\xB7\x82\xE9\x82\xB1\x82\xC6\x82\xF0\x90\x84\x8F\xA7\x82\xB5\x82\xDC\x82\xB7\x81" "B\n\t\x83v\x83\x8C\x83" "C\x92\x86\x82\xCC\x83J\x81[\x83h\x82\xCC\x94\xB2\x82\xAB\x8D\xB7\x82\xB5\x82\xCD\x81" "A\x90\xE2\x91\xCE\x82\xC9\x82\xA8\x82\xE2\x82\xDF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
-    {"NINTENDO GAMECUBE Memory Card\n\tcan not\tbe used at this time. \n", "Memcard Off GER", "Memcard Off FRA", "Memcard Off SPA", "Memcard Off ITA", "\x82\xBD\x82\xBE\x8D\xA1\x81" "A\x82m\x82h\x82m\x82s\x82" "d\x82m\x82" "c\x82n\x81@\x82" "f\x82`\x82l\x82" "d\x82" "b\x82t\x82" "a\x82" "d\n\t\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x8Eg\x97p\x82\xB7\x82\xE9\x82\xB1\x82\xC6\x82\xAA\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81" "B\n"},
-    {"Memory Card ca not be used at this time. \n", "All Card Off GER", "All Card Off FRA", "All Card Off SPA", "All Card Off ITA", "\x82\xBD\x82\xBE\x8D\xA1\x81" "A\x83J\x81[\x83h\x82\xCC\x8Eg\x97p\x82\xCD\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81" "B\n"},
-    {"Error occurred in the Memory Card Slot\n\tPlease Follow the instructions on the screen", "Slot Error GER", "Slot Error FRA", "Slot Error SPA", "Slot Error ITA", "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x83X\x83\x8D\x83" "b\x83g\x82\xC9\x83G\x83\x89\x81[\x82\xAA\x94\xAD\x90\xB6\x82\xB5\x82\xDC\x82\xB5\x82\xBD\x81" "B\n\x89\xE6\x96\xCA\x82\xCC\x8Ew\x8E\xA6\x82\xC9\x8F]\x82\xC1\x82\xC4\x89\xBA\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
-    {"Memory Cad can not be used at this time. \n", "No Receive GER", "No Receive FRA", "No Receive SPA", "No Receive ITA", "\x82\xBD\x82\xBE\x8D\xA1\x81" "A\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xCC\x8E\xF3\x95t\x82\xCD\x8Ds\x82\xC8\x82\xC1\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\x81" "B\n\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x8Eg\x97p\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81" "B\n"},
-    {"Insert the Memory Card with F-ZERO GX data. \n", "Insert Memcard GER", "Insert Memcard FRA", "Insert Memcard SPA", "Insert Memcard ITA", "\x82" "e\x81|\x82y\x82" "d\x82q\x82n\x81@\x82" "f\x82w\x82\xCC\x83" "f\x81[\x83^\x82\xAA\x93\xFC\x82\xC1\x82\xBD\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x8D\xB7\x82\xB5\x82\xC4\x89\xBA\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
-    {"Do not insert the Memory Card with an important data. \nIt can get damaged\n", "No use Important card GER", "No use Important card FRA", "No use Important card SPA", "No use Important card ITA", "\x83" "f\x81[\x83^\x82\xAA\x8E\xB8\x82\xED\x82\xEA\x82\xE9\x8B\xB0\x82\xEA\x82\xAA\x82\xA0\x82\xE9\x82\xCC\x82\xC5\x91\xE5\x90\xD8\x82\xC8\x83J\x81[\x83h\x82\xCD\x8Eg\x97p\x82\xB5\x82\xC8\x82\xA2\x82\xC5\x89\xBA\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
-    {"Now checking...\n", "Now checking GER", "Now checking FRA", "Now checking SPA", "Now checking ITA", "\x83`\x83" "F\x83" "b\x83N\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "E\x81" "E\x81" "E\n"},
-    {"Succeeded to read/write\n", "Read Write OK GER", "Read Write OK FRA", "Read Write OK SPA", "Read Write OK ITA", "\x83\x8A\x81[\x83h\x81^\x83\x89\x83" "C\x83g\x82\xC5\x82\xAB\x82\xDC\x82\xB5\x82\xBD\n"},
-    {"Failed to read/write\n", "Read Write falied GER", "Read Write failed FRA", "Read Write failed SPA", "Read Write failed ITA", "\x83\x8A\x81[\x83h\x81^\x83\x89\x83" "C\x83g\x82\xC9\x8E\xB8\x94s\x82\xB5\x82\xDC\x82\xB5\x82\xBD\n"},
-    {"Please insert the Memory Card\nbefore you insert the F-ZERO LICENSE CARD.\n", "Read Write falied GER", "Read Write failed FRA", "Read Write failed SPA", "Read Write failed ITA", "\x83\x81\x83\x82\x83\x8A\x81|\x83J\x81[\x83h\x82\xF0\x82\xB2\x8Eg\x97p\x82\xB7\x82\xE9\x95\xFB\x82\xCD\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x90\xE6\x82\xC9\x8D\xB7\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2"},
+    {"Now Loading. \n\tDo not pull out the Memory Card. \n\tIt can damage the file. \n", "Now Loading GER",
+        "Now Loading FRA", "Now Loading SPA", "Now Loading ITA", "\x83\x8D\x81[\x83h\x92\x86\x82\xC5\x82\xB7\x81" "B\n"
+        "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA9\x82\xC8\x82\xA2\x82\xC5\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81"
+        "B\n\x83t\x83@\x83"
+        "C\x83\x8B\x82\xAA\x89\xF3\x82\xEA\x82\xE9\x82\xB1\x82\xC6\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB7\x81" "B\n"},
+    {"Failed to load. \n\tPlease remove the Memory Card. \n", "Load Failed GER", "Load Failed FRA", "Load Failed SPA",
+        "Load Failed ITA", "\x83\x8D\x81[\x83h\x82\xC9\x8E\xB8\x94s\x82\xB5\x82\xDC\x82\xB5\x82\xBD\x81" "B\n"
+        "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
+    {"This Memory Card can not be used. \n\tThere is no F-ZERO GX game data. \n\tPlease remove the Memory Card. \n",
+        "No File GER", "No File FRA", "No File SPA", "No File ITA",
+        "\x82\xB1\x82\xCC\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xCD\x8Eg\x97p\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81"
+        "B\n\t\x82" "e\x81|\x82y\x82" "d\x82q\x82n \x82" "f\x82w\x82\xCC\x83Q\x81[\x83\x80\x83"
+        "f\x81[\x83^\x82\xAA\x93\xFC\x82\xC1\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\x81" "B\n"
+        "\t\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
+    {"This Memory Card can not be used. \nF-ZERO GX game data is corrupted. \n\tPlease remove the Memory Card. \n",
+        "File Broken GER", "File Broken FRA", "File Broken SPA", "File Broken ITA",
+        "\x82\xB1\x82\xCC\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xCD\x8Eg\x97p\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81"
+        "B\n\t\x82" "e\x81|\x82y\x82" "d\x82q\x82n \x82" "f\x82w\x82\xCC\x83Q\x81[\x83\x80\x83"
+        "f\x81[\x83^\x82\xAA\x89\xF3\x82\xEA\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B\n"
+        "\t\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
+    {"This Memory Card can not be used. \n\tThis Memory Card needs to be\n\tformatted by NINTENDO GAMECUBE. \n"
+        "\tPlease remove the Memory Card. \n", "Encoding GER", "Encoding FRA", "Encoding SPA", "Encoding ITA",
+        "\x82\xB1\x82\xCC\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xCD\x8Eg\x97p\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81"
+        "B\n\t\x82m\x82h\x82m\x82s\x82" "d\x82m\x82" "c\x82n\x81@\x82" "f\x82`\x82l\x82" "d\x82" "b\x82t\x82" "a\x82"
+        "d\x82\xC5\x8F\x89\x8A\xFA\x89\xBB\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"
+        "\t\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
+    {"This Memory Card can not be used. \n\tThis Memory Card is broken or unformatted.  \n"
+        "\tPlease remove the Memory Card. \n", "IO Error GER", "IO Error FRA", "IO Error SPA", "IO Error ITA",
+        "\x82\xB1\x82\xCC\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xCD\x8Eg\x97p\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81"
+        "B\n"
+        "\t\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xAA\x89\xF3\x82\xEA\x82\xC4\x82\xA2\x82\xE9\x82\xA9\x81"
+        "A\n\t\x83t\x83H\x81[\x83}\x83" "b\x83g\x82\xB3\x82\xEA\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\x81" "B\n"
+        "\t\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
+    {"This Memory Card can not be used. \n\tPlease remove the Memory Card. \n", "Other Error GER", "Other Error FRA",
+        "Other Error SPA", "Other Error ITA",
+        "\x82\xB1\x82\xCC\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xCD\x8Eg\x97p\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81"
+        "B\n"
+        "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
+    {"Playing without the Memory Card. \n", "Memcard no use GER", "Memcard no use FRA", "Memcard no use SPA",
+        "Memcard no use ITA",
+        "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x8Eg\x82\xED\x82\xB8\x82\xC9\x83v\x83\x8C\x83"
+        "C\x82\xB5\x82\xDC\x82\xB7\x81" "B\n"},
+    {"Wrong Memory Card. Please remove\n\t the Memory Card and insert \n"
+        "\tthe /bcff0000/Original Memory Card/bcffffff/ which you started\n"
+        "\t the game. Save within the given time. \n ", "not same card GER", "not same card FRA", "not same card SPA",
+        "not same card ITA",
+        "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xAA\x8D\xB7\x82\xB5\x91\xD6\x82\xA6\x82\xE7\x82\xEA\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81"
+        "B\n"
+        "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"
+        "\t\x83Q\x81[\x83\x80\x8AJ\x8En\x8E\x9E\x82\xC9\x8Eg\x97p\x82\xB5\x82\xBD\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x8D\xB7\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81"
+        "B\n\t\x83^\x83" "C\x83\x80\x83" "A\x83"
+        "E\x83g\x82\xC9\x82\xC8\x82\xE9\x82\xC6\x83Z\x81[\x83u\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81" "B\n"},
+    {"Canceled \n", "canceled GER\n", "canceled FRA", "canceled SPA", "not same card ITA",
+        "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xC9\x83Z\x81[\x83u\x82\xB5\x82\xDC\x82\xB9\x82\xF1\x82\xC5\x82\xB5\x82\xBD\x81"
+        "B\n"},
+    {"Cound not read the data from the Memory Card. \n\t Please remove the Memory Card. \n", "Can not read GER",
+        "Can not read FRA", "Can not read SPA", "Can not read ITA",
+        "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xCC\x83"
+        "f\x81[\x83^\x82\xAA\x93\xC7\x82\xDF\x82\xDC\x82\xB9\x82\xF1\x82\xC5\x82\xB5\x82\xBD\x81" "B\n"
+        "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
+    {"There is no Memory Card. Please insert\n\t the /bcff0000/original/bcffffff/ Memory Card which started\n"
+        "\t the game. Save within the given time. \n\tSave within the given time. \n", "Pull out Memcard GER",
+        "Pull out Memcard FRA", "Pull out Memcard SPA", "Pull out Memcard ITA",
+        "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xAA\x94\xB2\x82\xA9\x82\xEA\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B\n"
+        "\x83Q\x81[\x83\x80\x8AJ\x8En\x8E\x9E\x82\xC9\x8Eg\x97p\x82\xB5\x82\xBD\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\n"
+        "\t\x8D\xB7\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n\t\x83^\x83" "C\x83\x80\x83" "A\x83"
+        "E\x83g\x82\xC9\x82\xC8\x82\xE9\x82\xC6\x83Z\x81[\x83u\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81" "B\n"},
+    {"Now saving. \n\tDo not pull out the Memory Card. \n\tIt can damage the file. \n", "Now saving GER",
+        "Now Saving FRA", "Now Saving SPA", "Now Saving ITA", "\x83Z\x81[\x83u\x92\x86\x82\xC5\x82\xB7\x81" "B\n"
+        "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA9\x82\xC8\x82\xA2\x82\xC5\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81"
+        "B\n\x83t\x83@\x83"
+        "C\x83\x8B\x82\xAA\x89\xF3\x82\xEA\x82\xE9\x82\xB1\x82\xC6\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB7\x81" "B\n"},
+    {"Finished saving in the Memory card. \n", "Save ok GER", "Save ok FRA", "Save ok SPA", "Save ok ITA",
+        "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xD6\x82\xCC\x83Z\x81[\x83u\x82\xAA\x8FI\x97\xB9\x82\xB5\x82\xDC\x82\xB5\x82\xBD\x81"
+        "B\n"},
+    {"Failed to save in the Memory Card. \n\tPlease remove the Memory Card. \n", "Save failed GER", "Save failed FRA",
+        "Save failed SPA", "Save failed ITA",
+        "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xD6\x82\xCC\x83Z\x81[\x83u\x82\xAA\x90\xB3\x8F\xED\x82\xC9\n"
+        "\t\x8Ds\x82\xC8\x82\xED\x82\xEA\x82\xDC\x82\xB9\x82\xF1\x82\xC5\x82\xB5\x82\xBD\x81" "B\n"
+        "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
+    {"The Memory Card is ready. \n\tDo not touch the Memory Card during the play. \n\tIt can damage the file. \n ",
+        "Memcard ready GER", "Memcard ready FRA", "Memcard ready SPA", "Memcard ready ITA",
+        "/bcffff00/\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xCC\x8F\x80\x94\xF5\x82\xAA\x82\xC5\x82\xAB\x82\xDC\x82\xB5\x82\xBD\x81"
+        "B/bcffffff/\n\t\x83v\x83\x8C\x83"
+        "C\x92\x86\x82\xCC\x94\xB2\x82\xAB\x8D\xB7\x82\xB5\x82\xCD\x8Ds\x82\xC8\x82\xED\x82\xC8\x82\xA2\x82\xC5\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81"
+        "B\n\t\x83t\x83@\x83"
+        "C\x83\x8B\x82\xAA\x89\xF3\x82\xEA\x82\xE9\x82\xB1\x82\xC6\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB7\x81" "B\n"},
+    {"Now checking. \nDo not pull out the Memory Card. \nIt can damage the file\n ", "Memcard checking GER",
+        "Memcard checking FRA", "Memcard checking SPA", "Memcard checking ITA", "\x83`\x83" "F\x83"
+        "b\x83N\x92\x86\x82\xC5\x82\xB7\x81" "B\n"
+        "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA9\x82\xC8\x82\xA2\x82\xC5\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81"
+        "B\n"},
+    {"Please insert F-ZERO LICENSE CARD after\n\tthe data is loaded from the Memory Card. ", "Defalut GER",
+        "Default FRA", "Default SPA", "Default ITA", "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xCC\x83"
+        "f\x81[\x83^\x83\x8D\x81[\x83h\x82\xAA\x8A\xAE\x97\xB9\x82\xB7\x82\xE9\x82\xDC\x82\xC5\n\t \x83\x89\x83"
+        "C\x83Z\x83\x93\x83X\x83J\x81[\x83h\x82\xCC\x91}\x93\xFC\x82\xF0\x82\xA8\x91\xD2\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81"
+        "B\n"},
+    {"Please make sure there is no foreign objectin the slot,\tbefore you insert the Memory Card. \n"
+        "It is recommended to only save F-ZERO GX data in the Memory Card.  \n"
+        "Do not touch the Memory Cardduring the play. It can damage to file. \n", "Caution GER", "Caution FRA",
+        "Caution SPA", "Caution ITA",
+        "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x8D\xB7\x82\xB5\x8D\x9E\x82\xDE\x91O\x82\xC9\x83X\x83\x8D\x83"
+        "b\x83g\x82\xC9\x88\xD9\x8F\xED\x82\xAA\x82\xC8\x82\xA2\x82\xA9\x8Am\x94"
+        "F\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n\t\x81u\x82" "e\x82y\x82" "d\x82q\x82n\x81@\x82"
+        "f\x82w\x81v\x88\xC8\x8AO\x82\xCC\x83"
+        "f\x81[\x83^\x82\xF0\x93\xFC\x82\xEA\x82\xC8\x82\xA2\x82\xC5\x8Eg\x97p\x82\xB7\x82\xE9\x82\xB1\x82\xC6\x82\xF0\x90\x84\x8F\xA7\x82\xB5\x82\xDC\x82\xB7\x81"
+        "B\n\t\x83v\x83\x8C\x83" "C\x92\x86\x82\xCC\x83J\x81[\x83h\x82\xCC\x94\xB2\x82\xAB\x8D\xB7\x82\xB5\x82\xCD\x81"
+        "A\x90\xE2\x91\xCE\x82\xC9\x82\xA8\x82\xE2\x82\xDF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
+    {"NINTENDO GAMECUBE Memory Card\n\tcan not\tbe used at this time. \n", "Memcard Off GER", "Memcard Off FRA",
+        "Memcard Off SPA", "Memcard Off ITA", "\x82\xBD\x82\xBE\x8D\xA1\x81" "A\x82m\x82h\x82m\x82s\x82" "d\x82m\x82"
+        "c\x82n\x81@\x82" "f\x82`\x82l\x82" "d\x82" "b\x82t\x82" "a\x82" "d\n"
+        "\t\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x8Eg\x97p\x82\xB7\x82\xE9\x82\xB1\x82\xC6\x82\xAA\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81"
+        "B\n"},
+    {"Memory Card ca not be used at this time. \n", "All Card Off GER", "All Card Off FRA", "All Card Off SPA",
+        "All Card Off ITA", "\x82\xBD\x82\xBE\x8D\xA1\x81"
+        "A\x83J\x81[\x83h\x82\xCC\x8Eg\x97p\x82\xCD\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81" "B\n"},
+    {"Error occurred in the Memory Card Slot\n\tPlease Follow the instructions on the screen", "Slot Error GER",
+        "Slot Error FRA", "Slot Error SPA", "Slot Error ITA",
+        "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x83X\x83\x8D\x83"
+        "b\x83g\x82\xC9\x83G\x83\x89\x81[\x82\xAA\x94\xAD\x90\xB6\x82\xB5\x82\xDC\x82\xB5\x82\xBD\x81" "B\n"
+        "\x89\xE6\x96\xCA\x82\xCC\x8Ew\x8E\xA6\x82\xC9\x8F]\x82\xC1\x82\xC4\x89\xBA\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
+    {"Memory Cad can not be used at this time. \n", "No Receive GER", "No Receive FRA", "No Receive SPA",
+        "No Receive ITA", "\x82\xBD\x82\xBE\x8D\xA1\x81"
+        "A\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xCC\x8E\xF3\x95t\x82\xCD\x8Ds\x82\xC8\x82\xC1\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\x81"
+        "B\n"
+        "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x8Eg\x97p\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81" "B\n"},
+    {"Insert the Memory Card with F-ZERO GX data. \n", "Insert Memcard GER", "Insert Memcard FRA", "Insert Memcard SPA",
+        "Insert Memcard ITA", "\x82" "e\x81|\x82y\x82" "d\x82q\x82n\x81@\x82" "f\x82w\x82\xCC\x83"
+        "f\x81[\x83^\x82\xAA\x93\xFC\x82\xC1\x82\xBD\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x8D\xB7\x82\xB5\x82\xC4\x89\xBA\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81"
+        "B\n"},
+    {"Do not insert the Memory Card with an important data. \nIt can get damaged\n", "No use Important card GER",
+        "No use Important card FRA", "No use Important card SPA", "No use Important card ITA", "\x83"
+        "f\x81[\x83^\x82\xAA\x8E\xB8\x82\xED\x82\xEA\x82\xE9\x8B\xB0\x82\xEA\x82\xAA\x82\xA0\x82\xE9\x82\xCC\x82\xC5\x91\xE5\x90\xD8\x82\xC8\x83J\x81[\x83h\x82\xCD\x8Eg\x97p\x82\xB5\x82\xC8\x82\xA2\x82\xC5\x89\xBA\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81"
+        "B"},
+    {"Now checking...\n", "Now checking GER", "Now checking FRA", "Now checking SPA", "Now checking ITA", "\x83`\x83"
+        "F\x83" "b\x83N\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "E\x81" "E\x81" "E\n"},
+    {"Succeeded to read/write\n", "Read Write OK GER", "Read Write OK FRA", "Read Write OK SPA", "Read Write OK ITA",
+        "\x83\x8A\x81[\x83h\x81^\x83\x89\x83" "C\x83g\x82\xC5\x82\xAB\x82\xDC\x82\xB5\x82\xBD\n"},
+    {"Failed to read/write\n", "Read Write falied GER", "Read Write failed FRA", "Read Write failed SPA",
+        "Read Write failed ITA", "\x83\x8A\x81[\x83h\x81^\x83\x89\x83" "C\x83g\x82\xC9\x8E\xB8\x94s\x82\xB5\x82\xDC\x82\xB5\x82\xBD\n"},
+    {"Please insert the Memory Card\nbefore you insert the F-ZERO LICENSE CARD.\n", "Read Write falied GER",
+        "Read Write failed FRA", "Read Write failed SPA", "Read Write failed ITA",
+        "\x83\x81\x83\x82\x83\x8A\x81|\x83J\x81[\x83h\x82\xF0\x82\xB2\x8Eg\x97p\x82\xB7\x82\xE9\x95\xFB\x82\xCD\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x90\xE6\x82\xC9\x8D\xB7\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2"},
 };
 PPOffer pilotpoint_offer_templates[8] = {
     {-1, OFFER_EXIT | OFFER_LAST_OF_ROW},
@@ -414,9 +596,14 @@ u32 pilotpoint_pilot_lod_mask = ROB_LOD_MASK(1);
 u32 pilotpoint_pilot_color_mask = ROB_COLOR_MASK(0);
 s32 pilotpoint_garage_disp_event = -1;
 s32 pilotpoint_rob_events[6] = {-1, -1, -1, -1, -1, -1};
-u32 pilotpoint_reward_kind0_images[6] = {BMP_ITEM_COURSE00, BMP_ITEM_COURSE01, BMP_ITEM_COURSE02, BMP_ITEM_COURSE03, BMP_ITEM_COURSE04, BMP_ITEM_COURSE05};
+u32 pilotpoint_reward_kind0_images[6] = {
+    BMP_ITEM_COURSE00, BMP_ITEM_COURSE01, BMP_ITEM_COURSE02, BMP_ITEM_COURSE03, BMP_ITEM_COURSE04, BMP_ITEM_COURSE05
+};
 u32 pilotpoint_reward_part_images[3] = {BMP_ITEM_PART01, BMP_ITEM_PART00, BMP_ITEM_PART02};
-u32 pilotpoint_reward_kind1_images[10] = {BMP_ITEM_MACHINE00, BMP_ITEM_MACHINE01, BMP_ITEM_MACHINE02, BMP_ITEM_MACHINE03, BMP_ITEM_MACHINE04, BMP_ITEM_MACHINE05, BMP_ITEM_MACHINE06, BMP_ITEM_MACHINE07, BMP_ITEM_MACHINE08, BMP_ITEM_MACHINE09};
+u32 pilotpoint_reward_kind1_images[10] = {
+    BMP_ITEM_MACHINE00, BMP_ITEM_MACHINE01, BMP_ITEM_MACHINE02, BMP_ITEM_MACHINE03, BMP_ITEM_MACHINE04,
+    BMP_ITEM_MACHINE05, BMP_ITEM_MACHINE06, BMP_ITEM_MACHINE07, BMP_ITEM_MACHINE08, BMP_ITEM_MACHINE09
+};
 
 s32 pilotpoint_submode_timer = 0;
 s32 pilotpoint_result_skipped = 0;
@@ -1193,7 +1380,8 @@ void pilotpoint_result_point_main(void) {
 
     pilotpoint_result_frame++;
     if (scores[11].cur == 0 && pilotpoint_result_frame >= 30.0 + pilotpoint_count_end_frame && pilotpoint_rank_up_timer <= 0 &&
-        pilotpoint_points_reached_timer <= 0 && pilotpoint_title_promoted_timer <= 0 && pilotpoint_title_up_timer <= 0 && pilotpoint_submode_timer > 120) {
+        pilotpoint_points_reached_timer <= 0 && pilotpoint_title_promoted_timer <= 0 && pilotpoint_title_up_timer <= 0 &&
+        pilotpoint_submode_timer > 120) {
         pilotpoint_submode_timer = 120;
     }
     if (pilotpoint_result_skipped != 0 || pilotpoint_submode_timer <= 0) {
@@ -1225,7 +1413,8 @@ void pilotpoint_result_point_exit(void) {
  * results without re-extending them, so they are declared as the values they hold */
 
 /* fills pilotpoint_exchange's eight entries from .data 0x2AB4: each flag-8 entry gets a random id of its category
- * (parts_get_random_flagged) not among the three ax_get_random_parts_and_car returned for it, each flag-0x10 entry a random car_get_random_non_default id;
+ * (parts_get_random_flagged) not among the three ax_get_random_parts_and_car returned for it, each flag-0x10 entry a random
+ * car_get_random_non_default id;
  * then sets a random stock colour (0-3) on the current garage record (sels_set_default_part_colors) and the record copy at
  * pilotpoint_preview_record. The declaration order gives retail's callee-saved registers. */
 
@@ -1248,7 +1437,8 @@ void pilotpoint_init_offers(void) {
     pilot_count = 0;
     mem_util_set(used, 0, sizeof(used));
     mem_util_set(ids, 0, sizeof(ids));
-    ax_get_random_parts_and_car(&ids[0][0], &ids[0][1], &ids[0][2], &ids[1][0], &ids[1][1], &ids[1][2], &ids[2][0], &ids[2][1], &ids[2][2], &machine);
+    ax_get_random_parts_and_car(
+        &ids[0][0], &ids[0][1], &ids[0][2], &ids[1][0], &ids[1][1], &ids[1][2], &ids[2][0], &ids[2][1], &ids[2][2], &machine);
     ids[0][0] = parts_get_flagged_part_of_kind(ids[0][0], PART_BODY, mask);
     ids[0][1] = parts_get_flagged_part_of_kind(ids[0][1], PART_BODY, mask);
     ids[0][2] = parts_get_flagged_part_of_kind(ids[0][2], PART_BODY, mask);
@@ -1354,8 +1544,10 @@ void pilotpoint_init_offers(void) {
 }
 
 /* The allocated record table, typed.
- * REVIEW NOTE: inferred accessor. The pointer is void * like the two beside it; pilotpoint_collect_exchange_results and pilotpoint_draw_machine_specs read it
- * through this and pilotpoint_preview_machine_view_callback casts it in place, which is the only combination found that matches all three. */
+ * REVIEW NOTE: inferred accessor. The pointer is void * like the two beside it; pilotpoint_collect_exchange_results and
+ * pilotpoint_draw_machine_specs read it
+ * through this and pilotpoint_preview_machine_view_callback casts it in place, which is the only combination found that matches
+ * all three. */
 static inline MachineParts *pilotpoint_get_preview_part_models(void) {
     return pilotpoint_preview_part_models;
 }
@@ -1401,7 +1593,8 @@ void pilotpoint_collect_exchange_results(void) {
 /* narrower than archive.c's s32 definition: retail passes the result on without re-extending it */
 
 /* sets up what pilotpoint_garage_exit tears down: five alloc_zeroed_from_heap blocks (pilotpoint.c lines 0x888-0x88D) sized by the
- * pilotpoint_offer_part_set_count counts, the slot table parts_load_cars reads, and the elements at pilotpoint_current_pilot_models and *pilotpoint_offer_pilot_models
+ * pilotpoint_offer_part_set_count counts, the slot table parts_load_cars reads, and the elements at
+ * pilotpoint_current_pilot_models and *pilotpoint_offer_pilot_models
  * for each machine id (sels_get_car_chara_id gives its pilot's picture), each with a "RobExec" task (task_add, event_set).
  * The pilotpoint_current_pilot_models loop moves elem on by j + 1 elements per pass, as retail's accumulating add does. */
 
@@ -1419,11 +1612,16 @@ void pilotpoint_load_offer_models(void) {
     Rob *elem;
 
     mask = pilotpoint_part_flag_mask;
-    pilotpoint_preview_part_models = alloc_zeroed_from_heap(__OSCurrHeap, pilotpoint_part_model_count * sizeof(MachineParts), "pilotpoint.c", 0x888);
-    pilotpoint_offer_part_models = alloc_zeroed_from_heap(__OSCurrHeap, pilotpoint_part_model_count * sizeof(MachineParts), "pilotpoint.c", 0x889);
-    pilotpoint_offer_part_views = alloc_zeroed_from_heap(__OSCurrHeap, pilotpoint_offer_part_set_count * (3 * sizeof(RenderView)), "pilotpoint.c", 0x88A);
-    pilotpoint_offer_pilot_views = alloc_zeroed_from_heap(__OSCurrHeap, pilotpoint_offer_pilot_count * sizeof(RenderView), "pilotpoint.c", 0x88B);
-    pilotpoint_offer_pilot_models = alloc_zeroed_from_heap(__OSCurrHeap, pilotpoint_offer_pilot_count * sizeof(PPPilotModels), "pilotpoint.c", 0x88D);
+    pilotpoint_preview_part_models =
+        alloc_zeroed_from_heap(__OSCurrHeap, pilotpoint_part_model_count * sizeof(MachineParts), "pilotpoint.c", 0x888);
+    pilotpoint_offer_part_models =
+        alloc_zeroed_from_heap(__OSCurrHeap, pilotpoint_part_model_count * sizeof(MachineParts), "pilotpoint.c", 0x889);
+    pilotpoint_offer_part_views =
+        alloc_zeroed_from_heap(__OSCurrHeap, pilotpoint_offer_part_set_count * (3 * sizeof(RenderView)), "pilotpoint.c", 0x88A);
+    pilotpoint_offer_pilot_views =
+        alloc_zeroed_from_heap(__OSCurrHeap, pilotpoint_offer_pilot_count * sizeof(RenderView), "pilotpoint.c", 0x88B);
+    pilotpoint_offer_pilot_models =
+        alloc_zeroed_from_heap(__OSCurrHeap, pilotpoint_offer_pilot_count * sizeof(PPPilotModels), "pilotpoint.c", 0x88D);
 
     word = pilotpoint_part_lod_mask;
     for (j = 0; j < 3; j++) {
@@ -1545,7 +1743,8 @@ void pilotpoint_get_replaced_part_slots(s16 *body_slot, s16 *cockpit_slot, s16 *
     *body_slot = 15;
 
     while (offer_index < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
-        if ((pilotpoint_exchange.offers[offer_index].flags & OFFER_PART) && (pilotpoint_exchange.offers[offer_index].flags & OFFER_BOUGHT)) {
+        if ((pilotpoint_exchange.offers[offer_index].flags & OFFER_PART) &&
+            (pilotpoint_exchange.offers[offer_index].flags & OFFER_BOUGHT)) {
             s16 quotient = index / pilotpoint_offer_part_set_count;
             switch (quotient) {
             case 0:
@@ -1707,16 +1906,20 @@ u32 pilotpoint_garage_control(void) {
     if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) vertical = -1;
     if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) vertical++;
     sel->cursor = pilotpoint_wrap_index(sel->cursor + direction, 0, 7);
-    while ((pilotpoint_exchange.offers[sel->cursor].flags & OFFER_SOLD_OUT) || !pilotpoint_can_afford_offer(pilotpoint_exchange.offers[sel->cursor].flags)) {
+    while ((pilotpoint_exchange.offers[sel->cursor].flags & OFFER_SOLD_OUT) ||
+        !pilotpoint_can_afford_offer(pilotpoint_exchange.offers[sel->cursor].flags)) {
         if (!direction) direction = 1;
         sel->cursor = pilotpoint_wrap_index(sel->cursor + direction, 0, 7);
     }
-    pilotpoint_exchange.flags = (pilotpoint_exchange.offers[pilotpoint_exchange.cursor].flags & OFFER_EXIT) ? (pilotpoint_exchange.flags | EXCHANGE_ON_EXIT) : (pilotpoint_exchange.flags & ~EXCHANGE_ON_EXIT);
+    pilotpoint_exchange.flags = (pilotpoint_exchange.offers[pilotpoint_exchange.cursor].flags & OFFER_EXIT)
+        ? (pilotpoint_exchange.flags | EXCHANGE_ON_EXIT)
+        : (pilotpoint_exchange.flags & ~EXCHANGE_ON_EXIT);
     if (pilotpoint_exchange.flags & EXCHANGE_ON_EXIT) {
         if (vertical < 0) {
             candidate = pilotpoint_exchange.return_cursor;
             count = 0;
-            while ((pilotpoint_exchange.offers[candidate].flags & OFFER_SOLD_OUT) || !pilotpoint_can_afford_offer(pilotpoint_exchange.offers[candidate].flags)) {
+            while ((pilotpoint_exchange.offers[candidate].flags & OFFER_SOLD_OUT) ||
+                !pilotpoint_can_afford_offer(pilotpoint_exchange.offers[candidate].flags)) {
                 candidate = pilotpoint_wrap_index(candidate + 1, 1, 7);
                 if (count > 10) { candidate = 0; break; }
                 count++;
@@ -1727,7 +1930,9 @@ u32 pilotpoint_garage_control(void) {
         pilotpoint_exchange.return_cursor = sel->cursor;
         sel->cursor = 0;
     }
-    pilotpoint_exchange.flags = (pilotpoint_exchange.offers[sel->cursor].flags & OFFER_EXIT) ? (pilotpoint_exchange.flags | EXCHANGE_ON_EXIT) : (pilotpoint_exchange.flags & ~EXCHANGE_ON_EXIT);
+    pilotpoint_exchange.flags = (pilotpoint_exchange.offers[sel->cursor].flags & OFFER_EXIT)
+        ? (pilotpoint_exchange.flags | EXCHANGE_ON_EXIT)
+        : (pilotpoint_exchange.flags & ~EXCHANGE_ON_EXIT);
     if (sel->cursor != old) sound_se_play(SE_MENU_MOVE);
     if ((pad_buttons[0].pressed.buttons >> PAD_A) & 1) {
         parent = sel->cursor;
@@ -1920,7 +2125,8 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
     booster = 0;
     pilotpoint_get_preview_part_slots(&body_slot, &cockpit_slot, &booster_slot);
 
-    if (pilotpoint_preview_part_models[body_slot][0].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(0), PART_BODY, PART_AX)) {
+    if (pilotpoint_preview_part_models[body_slot][0].index ==
+        parts_get_flagged_part_of_kind(ax_get_default_part_or_car(0), PART_BODY, PART_AX)) {
         parts_set_color_record(game_get_machine_records_ptr() + pilotpoint_get_player_index());
     } else {
         parts_set_color_record(&pilotpoint_preview_record);
@@ -1928,7 +2134,8 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
     parts_draw_body(pilotpoint_preview_part_models[body_slot], &cockpit, &booster, pilotpoint_part_lod, 1.0f);
     mathutil_mtxA_push();
 
-    if (((MachineParts *)pilotpoint_preview_part_models)[cockpit_slot][1].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(1), PART_COCKPIT, PART_AX)) {
+    if (((MachineParts *)pilotpoint_preview_part_models)[cockpit_slot][1].index ==
+        parts_get_flagged_part_of_kind(ax_get_default_part_or_car(1), PART_COCKPIT, PART_AX)) {
         parts_set_color_record(game_get_machine_records_ptr() + pilotpoint_get_player_index());
     } else {
         parts_set_color_record(&pilotpoint_preview_record);
@@ -1936,7 +2143,8 @@ s32 pilotpoint_preview_machine_view_callback(void *context) {
     parts_draw_cockpit(pilotpoint_preview_part_models[cockpit_slot], cockpit, pilotpoint_part_lod, 1.0f);
     mathutil_mtxA_peek();
 
-    if (((MachineParts *)pilotpoint_preview_part_models)[booster_slot][2].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(2), PART_BOOSTER, PART_AX)) {
+    if (((MachineParts *)pilotpoint_preview_part_models)[booster_slot][2].index ==
+        parts_get_flagged_part_of_kind(ax_get_default_part_or_car(2), PART_BOOSTER, PART_AX)) {
         parts_set_color_record(game_get_machine_records_ptr() + pilotpoint_get_player_index());
     } else {
         parts_set_color_record(&pilotpoint_preview_record);
@@ -2320,7 +2528,8 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
 }
 
 void pilotpoint_set_offer_pilot_scissor(void) {
-    gx_cache_set_scissor(pilotpoint_offer_pilot_scissor.x, pilotpoint_offer_pilot_scissor.y, pilotpoint_offer_pilot_scissor.width, pilotpoint_offer_pilot_scissor.height);
+    gx_cache_set_scissor(pilotpoint_offer_pilot_scissor.x, pilotpoint_offer_pilot_scissor.y, pilotpoint_offer_pilot_scissor.width,
+        pilotpoint_offer_pilot_scissor.height);
 }
 
 /* An offer can be bought if its cost is within the point limit. */
@@ -2377,7 +2586,8 @@ void pilotpoint_draw_offers(s16 x, s16 y) {
             spr.x = x + 0x221;
             spr.flags |= SPRITE_CALLBACK;
             spr.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))pilotpoint_set_offer_pilot_scissor;
-            render_view_draw_as_sprite(&pilotpoint_offer_pilot_views[pilot_count], &spr, pilotpoint_offer_pilot_view_callback, &pilot_count);
+            render_view_draw_as_sprite(
+                &pilotpoint_offer_pilot_views[pilot_count], &spr, pilotpoint_offer_pilot_view_callback, &pilot_count);
             pilot_count++;
         }
         if (i == pilotpoint_exchange.cursor) {
@@ -2391,7 +2601,8 @@ void pilotpoint_draw_offers(s16 x, s16 y) {
 }
 
 void pilotpoint_set_preview_pilot_scissor(void) {
-    gx_cache_set_scissor(pilotpoint_preview_pilot_scissor.x, pilotpoint_preview_pilot_scissor.y, pilotpoint_preview_pilot_scissor.width, pilotpoint_preview_pilot_scissor.height);
+    gx_cache_set_scissor(pilotpoint_preview_pilot_scissor.x, pilotpoint_preview_pilot_scissor.y,
+        pilotpoint_preview_pilot_scissor.width, pilotpoint_preview_pilot_scissor.height);
 }
 
 /* Draws the points total: the label in green, the value in white. MWCC inlines it into pilotpoint_garage_disp, the only
@@ -2699,7 +2910,8 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     bought_body = pilotpoint_get_preview_part_models()[bought_body][0].index;
     bought_cockpit = pilotpoint_get_preview_part_models()[bought_cockpit][1].index;
     bought_booster = pilotpoint_get_preview_part_models()[bought_booster][2].index;
-    sels_disp_param_graph(x + 0x4B, y + 0x4B, 11, parts_calc_car_parameters(bought_body, bought_cockpit, bought_booster, &disp), BMP_CONF_GRAPH, active_color, 0, 0.3f);
+    sels_disp_param_graph(x + 0x4B, y + 0x4B, 11, parts_calc_car_parameters(bought_body, bought_cockpit, bought_booster, &disp),
+        BMP_CONF_GRAPH, active_color, 0, 0.3f);
 }
 
 /* Draws the preview window of the offered machine (compare pilotpoint_draw_pilot_view). MWCC inlines it
@@ -3971,8 +4183,9 @@ void pilotpoint_draw_password(void) {
     font_printf("%01d'%02d\"%03d", ms / 1000 / 60, ms / 1000 % 60, ms % 1000);
     /* through a local: retail converts 217.0f at run time (fctiwz), where a literal argument is folded */
     y = 217.0f;
-    sels_disp_car_name_by_parts(166.0f - dx, y, SPRITE_CENTER, car, 0.9f, 0.9f, main_language, parts_get_part_of_kind(PART_BODY, password_get_body()),
-                parts_get_part_of_kind(PART_COCKPIT, password_get_cockpit()), parts_get_part_of_kind(PART_BOOSTER, password_get_booster()), 0.1f);
+    sels_disp_car_name_by_parts(166.0f - dx, y, SPRITE_CENTER, car, 0.9f, 0.9f, main_language,
+        parts_get_part_of_kind(PART_BODY, password_get_body()), parts_get_part_of_kind(PART_COCKPIT, password_get_cockpit()),
+        parts_get_part_of_kind(PART_BOOSTER, password_get_booster()), 0.1f);
 }
 
 void pilotpoint_gameover_init(void) {
@@ -4500,13 +4713,39 @@ void pilotpoint_draw_pilot_title_up(s32 frames_left) {
 }
 
 /* not referenced: 6-language notices */
-char *pilotpoint_unfasten_seatbelt_texts[6] = {"Please unfasten your seatbelt.\n", "", "", "", "", "\x83V\x81[\x83g\x83x\x83\x8B\x83g\x82\xF0\x82\xCD\x82\xB8\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"};
-char *pilotpoint_card_expired_texts[6] = {"Your F-ZERO LICENSE CARD has expired.\n", "", "", "", "", "\x83\x89\x83" "C\x83Z\x83\x93\x83X\x83J\x81[\x83h\x82\xAA\x8Eg\x97p\x90\xA7\x8C\xC0\x82\xC9\x92" "B\x82\xB5\x82\xDC\x82\xB5\x82\xBD\x81" "B\n"};
-char *pilotpoint_card_renew_texts_1[6] = {"You can transfer your play data by renewing\n", "", "", "", "", "\x82\xB1\x82\xCC\x83" "f\x81[\x83^\x82\xC5\x88\xF8\x82\xAB\x91\xB1\x82\xAB\x83v\x83\x8C\x83" "C\x82\xB7\x82\xE9\x8F\xEA\x8D\x87\x82\xCD\x8E\x9F\x89\xF1\x82\xCC\n"};
-char *pilotpoint_card_renew_texts_2[6] = {"your F-ZERO LICENSE CARD when you play next time.\n", "", "", "", "", "\x83v\x83\x8C\x83" "C\x8E\x9E\x82\xC9\x81u\x83J\x81[\x83h\x82\xCC\x88\xF8\x82\xAB\x8Cp\x82\xAC\x81v\x82\xF0\x8Ds\x82\xC1\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"};
-char *pilotpoint_take_cards_texts[6] = {"Please take your cards.\n", "", "", "", "", "\x83J\x81[\x83h\x82\xF0\x96Y\x82\xEA\x82\xB8\x82\xC9\x82\xA8\x8E\x9D\x82\xBF\x8B" "A\x82\xE8\x82\xAD\x82\xBE\x82\xB3\x82\xA2\n"};
-char *pilotpoint_take_memcard_texts[6] = {"Please take your Memory Card.\n", "", "", "", "", "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x96Y\x82\xEA\x82\xB8\x82\xC9\x82\xA8\x8E\x9D\x82\xBF\x8B" "A\x82\xE8\x82\xAD\x82\xBE\x82\xB3\x82\xA2\n"};
-char *pilotpoint_take_license_card_texts[6] = {"Please take your F-ZERO LICENSE CARD.\n", "", "", "", "", "\x83\x89\x83" "C\x83Z\x83\x93\x83X\x83J\x81[\x83h\x82\xF0\x96Y\x82\xEA\x82\xB8\x82\xC9\x82\xA8\x8E\x9D\x82\xBF\x8B" "A\x82\xE8\x82\xAD\x82\xBE\x82\xB3\x82\xA2\n"};
+char *pilotpoint_unfasten_seatbelt_texts[6] = {
+    "Please unfasten your seatbelt.\n", "", "", "", "",
+    "\x83V\x81[\x83g\x83x\x83\x8B\x83g\x82\xF0\x82\xCD\x82\xB8\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"
+};
+char *pilotpoint_card_expired_texts[6] = {
+    "Your F-ZERO LICENSE CARD has expired.\n", "", "", "", "", "\x83\x89\x83"
+    "C\x83Z\x83\x93\x83X\x83J\x81[\x83h\x82\xAA\x8Eg\x97p\x90\xA7\x8C\xC0\x82\xC9\x92"
+    "B\x82\xB5\x82\xDC\x82\xB5\x82\xBD\x81" "B\n"
+};
+char *pilotpoint_card_renew_texts_1[6] = {
+    "You can transfer your play data by renewing\n", "", "", "", "", "\x82\xB1\x82\xCC\x83"
+    "f\x81[\x83^\x82\xC5\x88\xF8\x82\xAB\x91\xB1\x82\xAB\x83v\x83\x8C\x83"
+    "C\x82\xB7\x82\xE9\x8F\xEA\x8D\x87\x82\xCD\x8E\x9F\x89\xF1\x82\xCC\n"
+};
+char *pilotpoint_card_renew_texts_2[6] = {
+    "your F-ZERO LICENSE CARD when you play next time.\n", "", "", "", "", "\x83v\x83\x8C\x83"
+    "C\x8E\x9E\x82\xC9\x81u\x83J\x81[\x83h\x82\xCC\x88\xF8\x82\xAB\x8Cp\x82\xAC\x81v\x82\xF0\x8Ds\x82\xC1\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81"
+    "B\n"
+};
+char *pilotpoint_take_cards_texts[6] = {
+    "Please take your cards.\n", "", "", "", "",
+    "\x83J\x81[\x83h\x82\xF0\x96Y\x82\xEA\x82\xB8\x82\xC9\x82\xA8\x8E\x9D\x82\xBF\x8B" "A\x82\xE8\x82\xAD\x82\xBE\x82\xB3\x82\xA2\n"
+};
+char *pilotpoint_take_memcard_texts[6] = {
+    "Please take your Memory Card.\n", "", "", "", "",
+    "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x96Y\x82\xEA\x82\xB8\x82\xC9\x82\xA8\x8E\x9D\x82\xBF\x8B"
+    "A\x82\xE8\x82\xAD\x82\xBE\x82\xB3\x82\xA2\n"
+};
+char *pilotpoint_take_license_card_texts[6] = {
+    "Please take your F-ZERO LICENSE CARD.\n", "", "", "", "", "\x83\x89\x83"
+    "C\x83Z\x83\x93\x83X\x83J\x81[\x83h\x82\xF0\x96Y\x82\xEA\x82\xB8\x82\xC9\x82\xA8\x8E\x9D\x82\xBF\x8B"
+    "A\x82\xE8\x82\xAD\x82\xBE\x82\xB3\x82\xA2\n"
+};
 
 void pilotpoint_result_noop(void) {
 }

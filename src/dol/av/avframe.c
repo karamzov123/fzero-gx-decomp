@@ -104,8 +104,9 @@ s32 av_frame_wait_draw_done(void) {
     while (av_frame_draw_done == 0) {
         if (OSGetTime() - start_time > (OSTime)OS_TIMER_CLOCK) {
             OSReport("\t[warning]\tGP WAIT Timeout... (sending object %d/%d)\n"
-                 "\tlong interval object No.%d = %d micro sec.\n", av_frame_draw_sync_received, av_frame_draw_sync_token, av_frame_longest_object,
-                     (av_frame_longest_interval << 3) / (OS_TIMER_CLOCK / 125000));
+                     "\tlong interval object No.%d = %d micro sec.\n",
+                av_frame_draw_sync_received, av_frame_draw_sync_token, av_frame_longest_object,
+                (av_frame_longest_interval << 3) / (OS_TIMER_CLOCK / 125000));
             if (av_frame_timeout_callback != 0) {
                 av_frame_timeout_callback();
             }

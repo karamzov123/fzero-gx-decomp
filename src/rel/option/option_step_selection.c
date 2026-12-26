@@ -28,7 +28,8 @@ s32 option_step_selection(u32 value, u32 min, u32 max, s32 port, u32 is_horizont
             next_pressed = PAD_BIT(pad_buttons[port].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[port].repeat.analog, PAD_STICK_DOWN);
         } else {
             prev_pressed = PAD_BIT(pad_buttons[port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[port].repeat.analog, PAD_STICK_LEFT);
-            next_pressed = PAD_BIT(pad_buttons[port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[port].repeat.analog, PAD_STICK_RIGHT);
+            next_pressed =
+                PAD_BIT(pad_buttons[port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[port].repeat.analog, PAD_STICK_RIGHT);
         }
     }
     if (prev_pressed) n = -1;

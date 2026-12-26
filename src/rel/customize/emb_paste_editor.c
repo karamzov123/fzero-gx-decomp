@@ -207,20 +207,78 @@ static u8 emb_paste_unused_8328_bytes[0x2088];
 
 #if VERSION == VERSION_PAL
 /* caption of the remove confirmation */
-static char *emb_paste_remove_text[6] = {"Remove the Emblem.", "Abzeichen entfernen.", "Retirer l'embl\350me.", "Quitar el escudo.", "Rimuovi simbolo.", "\203G\203\223\203u\203\214\203\200\202\360\202\315\202\252\202\265\202\334\202\267"};
+static char *emb_paste_remove_text[6] = {
+    "Remove the Emblem.", "Abzeichen entfernen.", "Retirer l'embl\350me.", "Quitar el escudo.", "Rimuovi simbolo.",
+    "\203G\203\223\203u\203\214\203\200\202\360\202\315\202\252\202\265\202\334\202\267"
+};
 #endif
 static s16 emb_paste_pending_submode = -1;
-static char *emb_paste_confirm_save_texts[6] = {VERSION_SELECT("Saving current changes.\n Is this OK? ", "Save current changes. OK?", "Saving current changes.\n Is this OK? "), EUROPEAN_TEXT("Aktuelle \304nderungen speichern?", "Voulez-vous sauvegarder les derniers changements?", "\277Deseas guardar los cambios?", "Vuoi salvare i cambiamenti attuali?"), "\214\273[\202\260\202\361]\215\335[\202\264\202\242]\202\314\225\317[\202\326\202\361]\215X[\202\261\202\244]\202\360\203Z\201[\203u\202\265\202\334\202\267\201B\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251?"};
-static char *emb_paste_confirm_save_return_texts[6] = {VERSION_SELECT("Pasted objects have changed.\n Preparing to save and return to the Garage.\nIs this OK? ", "Pasted objects have changed.\nPreparing to save and return to the Garage.\nIs this OK?", "Pasted objects have changed.\n Preparing to save and return to the Garage.\nIs this OK? "), EUROPEAN_TEXT("Die angebrachten Objekte wurden\nver\344ndert. Soll gespeichert und zum Fuhrpark\nzur\374ckgekehrt werden?", "Les objets coll\351s ont \351t\351 modifi\351s.\nVoulez-vous sauvegarder et retourner au garage?\n", "Los objetos pegados han cambiado.\nSe guardar\341n los datos y volver\341s al garaje.\n\277Deseas continuar?", "I pezzi usati sono cambiati.\n Vuoi salvare e tornare al garage?"), "\223\\[\202\315]\202\350\225t[\202\302]\202\257\202\252\225\317[\202\326\202\361]\215X[\202\261\202\244]\202\263\202\352\202\304\202\242\202\334\202\267\201B\n\203Z\201[\203u\202\265\202\304\221O[\202\334\202\246]\202\314\211\346[\202\252]\226\312[\202\337\202\361]\202\311\226\337[\202\340\202\307]\202\350\202\334\202\267\201B\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251?"};
-static char *emb_paste_confirm_discard_texts[6] = {VERSION_SELECT("Returning to the previous screen\n without saving current changes.\n Is this OK? ", "Return to previous screen\nwithout saving changes. OK?", "Returning to the previous screen\n without saving current changes.\n Is this OK? "), EUROPEAN_TEXT("Ohne Speichern zur\374ck zum\nvorherigen Bildschirm. Einverstanden?", "Voulez-vous retourner \340 l'\351cran\npr\351c\351dent sans sauvegarder les changements?", "\277Deseas volver a la \npantalla anterior sin guardar los cambios?", "Vuoi tornare allo schermo\nprecedente senza salvare?"), "\203Z\201[\203u\202\271\202\270\202\311\221O[\202\334\202\246]\202\314\211\346[\202\252]\226\312[\202\337\202\361]\202\311\226\337[\202\340\202\307]\202\350\202\334\202\267\201B\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251?"};
-static char *emb_paste_body_parts_texts[6] = {"Body Parts", EUROPEAN_TEXT("Panzerung", "Carrosserie", "Carrocer\355a", "Scocca"), "\203{\203f\203B\203p\201[\203c"};
-static char *emb_paste_cockpit_parts_texts[6] = {"Cockpit Parts", EUROPEAN_TEXT("Cockpit", "Cockpit", "Cabina", "Abitacolo"), "\203R\203N\203r\203b\203g\203p\201[\203c"};
-static char *emb_paste_booster_parts_texts[6] = {VERSION_SELECT("Booster Parts", "Booster Parts", "Boost Parts"), EUROPEAN_TEXT("Turbo", "Booster", "Turbo", "Turbo"), "\203u\201[\203X\203^\201[\203p\201[\203c"};
-static char *emb_paste_stingray_body_texts[6] = {VERSION_SELECT("Fire Stingray Body", "Fire Stingray Body", "Fire Stingrey's Body"), EUROPEAN_TEXT("Panzerung Fire Stingray", "Carrosserie du Fire Stingray", "Carrocer\355a de la Fire Stingray", "Fire Stingray Scocca"), "\203t\203@\203C\203A\203X\203e\203B\203\223\203O\203\214\203C\202\314\203{\203f\203B"};
-static char *emb_paste_stingray_parts_texts[6] = {VERSION_SELECT("Fire Stingray Parts 1", "Fire Stingray Parts 1", "Fire Stingrey's Parts"), EUROPEAN_TEXT("Fire Stingray Teile 1", "El\351ments du Fire Stingray 1", "M\363dulos de la Fire Stingray 1", "Fire Stingray Pezzi 1"), VERSION_SELECT("\203t\203@\203C\203A\203X\203e\203B\203\223\203O\203\214\203C\202\314\203p\201[\203c", "\203t\203@\203C\203A\203X\203e\203B\203\223\203O\203\214\203C\202\314\203p\201[\203c\202P", "\203t\203@\203C\203A\203X\203e\203B\203\223\203O\203\214\203C\202\314\203p\201[\203c")};
-static char *emb_paste_phoenix_body_texts[6] = {VERSION_SELECT("Rainbow Phoenix Body", "Rainbow Phoenix Body", "Rainbow Phenix's Body"), EUROPEAN_TEXT("Panzerung Rainbow Phoenix", "Carrosserie du Rainbow Phoenix", "Carrocer\355a de la Rainbow Phoenix", "Rainbow Phoenix Scocca"), "\203\214\203C\203\223\203{\201[\203t\203F\203j\203b\203N\203X\202\314\203{\203f\203B"};
-static char *emb_paste_phoenix_parts_1_texts[6] = {VERSION_SELECT("Rainbow Phoenix Parts 1", "Rainbow Phoenix Parts 1", "Rainbow Phenix's Parts1"), EUROPEAN_TEXT("Rainbow Phoenix Teile 1", "El\351ments du Rainbow Phoenix 1", "M\363dulos de la Rainbow Phoenix 1", "Rainbow Phoenix Pezzi 1"), "\203\214\203C\203\223\203{\201[\203t\203F\203j\203b\203N\203X\202\314\203p\201[\203c\202P"};
-static char *emb_paste_phoenix_parts_2_texts[6] = {VERSION_SELECT("Rainbow Phoenix Parts 2", "Rainbow Phoenix Parts 2", "Rainbow Phenix's Parts2"), EUROPEAN_TEXT("Rainbow Phoenix Teile 2", "El\351ments du Rainbow Phoenix 2", "M\363dulos de la Rainbow Phoenix 2", "Rainbow Phoenix Pezzi 2"), "\203\214\203C\203\223\203{\201[\203t\203F\203j\203b\203N\203X\202\314\203p\201[\203c\202Q"};
+static char *emb_paste_confirm_save_texts[6] = {
+    VERSION_SELECT("Saving current changes.\n Is this OK? ", "Save current changes. OK?", "Saving current changes.\n Is this OK? "),
+    EUROPEAN_TEXT("Aktuelle \304nderungen speichern?", "Voulez-vous sauvegarder les derniers changements?",
+        "\277Deseas guardar los cambios?", "Vuoi salvare i cambiamenti attuali?"),
+    "\214\273[\202\260\202\361]\215\335[\202\264\202\242]\202\314\225\317[\202\326\202\361]\215X[\202\261\202\244]\202\360\203Z\201[\203u\202\265\202\334\202\267\201B\n"
+    "\202\346\202\353\202\265\202\242\202\305\202\267\202\251?"
+};
+static char *emb_paste_confirm_save_return_texts[6] = {
+    VERSION_SELECT("Pasted objects have changed.\n Preparing to save and return to the Garage.\nIs this OK? ",
+        "Pasted objects have changed.\nPreparing to save and return to the Garage.\nIs this OK?",
+        "Pasted objects have changed.\n Preparing to save and return to the Garage.\nIs this OK? "),
+    EUROPEAN_TEXT("Die angebrachten Objekte wurden\nver\344ndert. Soll gespeichert und zum Fuhrpark\nzur\374ckgekehrt werden?",
+        "Les objets coll\351s ont \351t\351 modifi\351s.\nVoulez-vous sauvegarder et retourner au garage?\n",
+        "Los objetos pegados han cambiado.\nSe guardar\341n los datos y volver\341s al garaje.\n\277Deseas continuar?",
+        "I pezzi usati sono cambiati.\n Vuoi salvare e tornare al garage?"),
+    "\223\\[\202\315]\202\350\225t[\202\302]\202\257\202\252\225\317[\202\326\202\361]\215X[\202\261\202\244]\202\263\202\352\202\304\202\242\202\334\202\267\201B\n"
+    "\203Z\201[\203u\202\265\202\304\221O[\202\334\202\246]\202\314\211\346[\202\252]\226\312[\202\337\202\361]\202\311\226\337[\202\340\202\307]\202\350\202\334\202\267\201B\n"
+    "\202\346\202\353\202\265\202\242\202\305\202\267\202\251?"
+};
+static char *emb_paste_confirm_discard_texts[6] = {
+    VERSION_SELECT("Returning to the previous screen\n without saving current changes.\n Is this OK? ",
+        "Return to previous screen\nwithout saving changes. OK?",
+        "Returning to the previous screen\n without saving current changes.\n Is this OK? "),
+    EUROPEAN_TEXT("Ohne Speichern zur\374ck zum\nvorherigen Bildschirm. Einverstanden?",
+        "Voulez-vous retourner \340 l'\351cran\npr\351c\351dent sans sauvegarder les changements?",
+        "\277Deseas volver a la \npantalla anterior sin guardar los cambios?", "Vuoi tornare allo schermo\nprecedente senza salvare?"),
+    "\203Z\201[\203u\202\271\202\270\202\311\221O[\202\334\202\246]\202\314\211\346[\202\252]\226\312[\202\337\202\361]\202\311\226\337[\202\340\202\307]\202\350\202\334\202\267\201B\n"
+    "\202\346\202\353\202\265\202\242\202\305\202\267\202\251?"
+};
+static char *emb_paste_body_parts_texts[6] = {
+    "Body Parts", EUROPEAN_TEXT("Panzerung", "Carrosserie", "Carrocer\355a", "Scocca"), "\203{\203f\203B\203p\201[\203c"
+};
+static char *emb_paste_cockpit_parts_texts[6] = {
+    "Cockpit Parts", EUROPEAN_TEXT("Cockpit", "Cockpit", "Cabina", "Abitacolo"), "\203R\203N\203r\203b\203g\203p\201[\203c"
+};
+static char *emb_paste_booster_parts_texts[6] = {
+    VERSION_SELECT("Booster Parts", "Booster Parts", "Boost Parts"),
+    EUROPEAN_TEXT("Turbo", "Booster", "Turbo", "Turbo"), "\203u\201[\203X\203^\201[\203p\201[\203c"
+};
+static char *emb_paste_stingray_body_texts[6] = {
+    VERSION_SELECT("Fire Stingray Body", "Fire Stingray Body", "Fire Stingrey's Body"),
+    EUROPEAN_TEXT("Panzerung Fire Stingray", "Carrosserie du Fire Stingray", "Carrocer\355a de la Fire Stingray", "Fire Stingray Scocca"),
+    "\203t\203@\203C\203A\203X\203e\203B\203\223\203O\203\214\203C\202\314\203{\203f\203B"
+};
+static char *emb_paste_stingray_parts_texts[6] = {
+    VERSION_SELECT("Fire Stingray Parts 1", "Fire Stingray Parts 1", "Fire Stingrey's Parts"),
+    EUROPEAN_TEXT("Fire Stingray Teile 1", "El\351ments du Fire Stingray 1", "M\363dulos de la Fire Stingray 1", "Fire Stingray Pezzi 1"),
+    VERSION_SELECT("\203t\203@\203C\203A\203X\203e\203B\203\223\203O\203\214\203C\202\314\203p\201[\203c",
+        "\203t\203@\203C\203A\203X\203e\203B\203\223\203O\203\214\203C\202\314\203p\201[\203c\202P",
+        "\203t\203@\203C\203A\203X\203e\203B\203\223\203O\203\214\203C\202\314\203p\201[\203c")
+};
+static char *emb_paste_phoenix_body_texts[6] = {
+    VERSION_SELECT("Rainbow Phoenix Body", "Rainbow Phoenix Body", "Rainbow Phenix's Body"),
+    EUROPEAN_TEXT("Panzerung Rainbow Phoenix", "Carrosserie du Rainbow Phoenix", "Carrocer\355a de la Rainbow Phoenix",
+        "Rainbow Phoenix Scocca"), "\203\214\203C\203\223\203{\201[\203t\203F\203j\203b\203N\203X\202\314\203{\203f\203B"
+};
+static char *emb_paste_phoenix_parts_1_texts[6] = {
+    VERSION_SELECT("Rainbow Phoenix Parts 1", "Rainbow Phoenix Parts 1", "Rainbow Phenix's Parts1"),
+    EUROPEAN_TEXT("Rainbow Phoenix Teile 1", "El\351ments du Rainbow Phoenix 1", "M\363dulos de la Rainbow Phoenix 1",
+        "Rainbow Phoenix Pezzi 1"), "\203\214\203C\203\223\203{\201[\203t\203F\203j\203b\203N\203X\202\314\203p\201[\203c\202P"
+};
+static char *emb_paste_phoenix_parts_2_texts[6] = {
+    VERSION_SELECT("Rainbow Phoenix Parts 2", "Rainbow Phoenix Parts 2", "Rainbow Phenix's Parts2"),
+    EUROPEAN_TEXT("Rainbow Phoenix Teile 2", "El\351ments du Rainbow Phoenix 2", "M\363dulos de la Rainbow Phoenix 2",
+        "Rainbow Phoenix Pezzi 2"), "\203\214\203C\203\223\203{\201[\203t\203F\203j\203b\203N\203X\202\314\203p\201[\203c\202Q"
+};
 static char *emb_paste_no_yes_texts[2][6] = {
     {VERSION_SELECT("NO", "NO", "No"), EUROPEAN_TEXT("NEIN", "NON", "NO", "NO"), "\202\242\202\242\202\246"},
     {VERSION_SELECT("YES", "YES", "Yes"), EUROPEAN_TEXT("JA", "OUI", "S\315", "S\315"), "\202\315\202\242"}
@@ -349,25 +407,59 @@ static PasteBounds emb_paste_part_bounds[75] = {
     {0.5f, 0.34f, {-1.9f, -1.0f, -1.7f}, {1.9f, 1.0f, 0.7f}}
 };
 static char *emb_paste_state_texts[10][6] = {
-    {"Loading Emblem...", EUROPEAN_TEXT("Abzeichen wird geladen...", "Chargement de l'embl\350me...", "Cargando escudo...", "Caricamento Simbolo in corso\205"), "\203G\203\223\203u\203\214\203\200\202\360\203\215\201[\203h\222\206\202\305\202\267\201B"},
-    {VERSION_SELECT("Select a Place to Register the Emblem. ", "Select a Place to Paste the Emblem.", "Choose a Place to Register the Emblem. "), EUROPEAN_TEXT("W\344hle die Stelle, an der das Abzeichen angebracht werden soll!", "S\351lectionnez le fichier o\371 enregistrer l'embl\350me.", "Elige un lugar para colocar el escudo.", "Seleziona dove applicare il simbolo."), "\203G\203\223\203u\203\214\203\200\202\360\223o\230^\202\267\202\351\217\352\217\212\202\360\221I\221\360\202\265\202\304\202\255\202\276\202\263\202\242\201B"},
-    {VERSION_SELECT("Remove Emblem?", "Remove Emblem?", ""), EUROPEAN_TEXT("Abzeichen entfernen?", "Enlever l'embl\350me?", "\277Quieres quitar el escudo?", "Rimuovi simbolo?"), "\203G\203\223\203u\203\214\203\200\202\360\202\315\202\252\202\265\202\334\202\267\202\251\201H"},
-    {VERSION_SELECT("Select Parts. ", "Select Parts", "Select parts. "), EUROPEAN_TEXT("W\344hle Teile!", "S\351lectionnez un \351l\351ment.", "Elige los m\363dulos.", "Seleziona pezzi."), "\203p\201[\203c\202\360\221I\221\360\202\265\202\304\202\255\202\276\202\263\202\242\201B"},
-    {VERSION_SELECT("Select an Emblem. ", "Select an Emblem.", "Choose an Emblem. "), EUROPEAN_TEXT("W\344hle Abzeichen!", "S\351lectionnez un embl\350me.", "Elige un escudo.", "Seleziona simbolo."), "\203G\203\223\203u\203\214\203\200\202\360\221I\221\360\202\265\202\304\202\255\202\276\202\263\202\242\201B"},
+    {"Loading Emblem...",
+        EUROPEAN_TEXT("Abzeichen wird geladen...", "Chargement de l'embl\350me...", "Cargando escudo...",
+            "Caricamento Simbolo in corso\205"),
+        "\203G\203\223\203u\203\214\203\200\202\360\203\215\201[\203h\222\206\202\305\202\267\201B"},
+    {VERSION_SELECT("Select a Place to Register the Emblem. ", "Select a Place to Paste the Emblem.",
+            "Choose a Place to Register the Emblem. "),
+        EUROPEAN_TEXT("W\344hle die Stelle, an der das Abzeichen angebracht werden soll!",
+            "S\351lectionnez le fichier o\371 enregistrer l'embl\350me.", "Elige un lugar para colocar el escudo.",
+            "Seleziona dove applicare il simbolo."),
+        "\203G\203\223\203u\203\214\203\200\202\360\223o\230^\202\267\202\351\217\352\217\212\202\360\221I\221\360\202\265\202\304\202\255\202\276\202\263\202\242\201B"},
+    {VERSION_SELECT("Remove Emblem?", "Remove Emblem?", ""),
+        EUROPEAN_TEXT("Abzeichen entfernen?", "Enlever l'embl\350me?", "\277Quieres quitar el escudo?", "Rimuovi simbolo?"),
+        "\203G\203\223\203u\203\214\203\200\202\360\202\315\202\252\202\265\202\334\202\267\202\251\201H"},
+    {VERSION_SELECT("Select Parts. ", "Select Parts", "Select parts. "),
+        EUROPEAN_TEXT("W\344hle Teile!", "S\351lectionnez un \351l\351ment.", "Elige los m\363dulos.", "Seleziona pezzi."),
+        "\203p\201[\203c\202\360\221I\221\360\202\265\202\304\202\255\202\276\202\263\202\242\201B"},
+    {VERSION_SELECT("Select an Emblem. ", "Select an Emblem.", "Choose an Emblem. "),
+        EUROPEAN_TEXT("W\344hle Abzeichen!", "S\351lectionnez un embl\350me.", "Elige un escudo.", "Seleziona simbolo."),
+        "\203G\203\223\203u\203\214\203\200\202\360\221I\221\360\202\265\202\304\202\255\202\276\202\263\202\242\201B"},
     {"", "", "", "", "", "\217\343\217\221\202\253\212m\224F\222\206\202\305\202\267\201B"},
-    {VERSION_SELECT("Apply Emblem. ", "Apply Emblem.", "Apply Emblem. "), EUROPEAN_TEXT("Abzeichen anbringen.", "Application de l'embl\350me.", "Colocar escudo.", "Applica simbolo."), "\203G\203\223\203u\203\214\203\200\202\360\223\\\202\350\225t\202\257\202\334\202\267\201B"},
+    {VERSION_SELECT("Apply Emblem. ", "Apply Emblem.", "Apply Emblem. "),
+        EUROPEAN_TEXT("Abzeichen anbringen.", "Application de l'embl\350me.", "Colocar escudo.", "Applica simbolo."),
+        "\203G\203\223\203u\203\214\203\200\202\360\223\\\202\350\225t\202\257\202\334\202\267\201B"},
     {"", "", "", "", "", ""},
-    {"Completing processing...", EUROPEAN_TEXT("Vorgang wird abgeschlossen...", "Processus en cours...", "Completando procesamiento...", "Completamento processo..."), "\217I\227\271\217\210\227\235\222\206\202\305\202\267\201B"},
-    {"Confirming save...", EUROPEAN_TEXT("Speichervorgang best\344tigt...", "Confirmation de la sauvegarde...", "Confirmando guardado...", "Conferma salvataggio..."), "\203Z\201[\203u\212m\224F\222\206\202\305\202\267\201B"}
+    {"Completing processing...",
+        EUROPEAN_TEXT("Vorgang wird abgeschlossen...", "Processus en cours...", "Completando procesamiento...",
+            "Completamento processo..."), "\217I\227\271\217\210\227\235\222\206\202\305\202\267\201B"},
+    {"Confirming save...",
+        EUROPEAN_TEXT("Speichervorgang best\344tigt...", "Confirmation de la sauvegarde...", "Confirmando guardado...",
+            "Conferma salvataggio..."), "\203Z\201[\203u\212m\224F\222\206\202\305\202\267\201B"}
 };
 static char *emb_paste_help_texts[7][6] = {
-    {"\203\255 Rotate Machine", EUROPEAN_TEXT("\203\255 Gleiterteil drehen", "\203\255 Faire pivoter la machine", "\203\255 Rotar nave", "\203\255 Ruota vettura"), "\203\255 \216\324[\202\255\202\351\202\334]\202\314\211\361[\202\251\202\242]\223][\202\304\202\361]"},
-    {VERSION_SELECT("\203\246 Move Camera", "\203\246 Move the Machine", "\203\246 Move Camera"), EUROPEAN_TEXT("\203\246 Gleiterteil bewegen", "\203\246 D\351placer la machine", "\203\246 Mover nave", "\203\246 Muovi vettura"), "\203\246 \203J\203\201\203\211\202\314\210\332[\202\242]\223\256[\202\307\202\244]"},
-    {"\203\241\203\257 Zoom", EUROPEAN_TEXT("\203\241\203\257 Zoom ", "\203\241\203\257 Zoom ", "\203\241\203\257 Zoom ", "\203\241\203\257 Zoom "), "\203\241\203\257 \203Y\201[\203\200"},
-    {"\203\244 Preview", EUROPEAN_TEXT("\203\244 Vorschau", "\203\244 Aper\347u", "\203\244 Vista previa", "\203\244 Anteprima"), "\203\244 \203v\203\214\203r\203\205\201["},
-    {"\203\262\203\264 Increase/Reduce Emblem Size", EUROPEAN_TEXT("\203\262\203\264 Abzeichen vergr\366\337ern/verkleinern", "\203\262\203\264 Augmenter/R\351duire la taille de l'embl\350me", "\203\262\203\264 Aumentar / reducir tama\361o del escudo", "\203\262\203\264 Aumenta/Riduci dimensioni simbolo"), "\203\262\203\264 \203G\203\223\203u\203\214\203\200\202\314\212g[\202\251\202\255]\221\345[\202\276\202\242]\201E\217k[\202\265\202\343\202\255 ]\217\254[ \202\265\202\345\202\244]"},
-    {"\203\237 Paste", EUROPEAN_TEXT("\203\237 Anbringen", "\203\237 Poser", "\203\237 Pegar", "\203\237 Applica"), "\203\237 \223\\[\202\315]\202\351"},
-    {VERSION_SELECT("\203\237 Peel off", "\203\237 Peel Off", "\203\237 Peel off"), EUROPEAN_TEXT("\203\237 Abziehen", "\203\237 Enlever", "\203\237 Quitar", "\203\237 Rimuovi"), "\203\237 \202\315\202\252\202\267"}
+    {"\203\255 Rotate Machine",
+        EUROPEAN_TEXT("\203\255 Gleiterteil drehen", "\203\255 Faire pivoter la machine", "\203\255 Rotar nave", "\203\255 Ruota vettura"),
+        "\203\255 \216\324[\202\255\202\351\202\334]\202\314\211\361[\202\251\202\242]\223][\202\304\202\361]"},
+    {VERSION_SELECT("\203\246 Move Camera", "\203\246 Move the Machine", "\203\246 Move Camera"),
+        EUROPEAN_TEXT("\203\246 Gleiterteil bewegen", "\203\246 D\351placer la machine", "\203\246 Mover nave", "\203\246 Muovi vettura"),
+        "\203\246 \203J\203\201\203\211\202\314\210\332[\202\242]\223\256[\202\307\202\244]"},
+    {"\203\241\203\257 Zoom",
+        EUROPEAN_TEXT("\203\241\203\257 Zoom ", "\203\241\203\257 Zoom ", "\203\241\203\257 Zoom ", "\203\241\203\257 Zoom "),
+        "\203\241\203\257 \203Y\201[\203\200"},
+    {"\203\244 Preview",
+        EUROPEAN_TEXT("\203\244 Vorschau", "\203\244 Aper\347u", "\203\244 Vista previa", "\203\244 Anteprima"),
+        "\203\244 \203v\203\214\203r\203\205\201["},
+    {"\203\262\203\264 Increase/Reduce Emblem Size",
+        EUROPEAN_TEXT("\203\262\203\264 Abzeichen vergr\366\337ern/verkleinern",
+            "\203\262\203\264 Augmenter/R\351duire la taille de l'embl\350me",
+            "\203\262\203\264 Aumentar / reducir tama\361o del escudo", "\203\262\203\264 Aumenta/Riduci dimensioni simbolo"),
+        "\203\262\203\264 \203G\203\223\203u\203\214\203\200\202\314\212g[\202\251\202\255]\221\345[\202\276\202\242]\201E\217k[\202\265\202\343\202\255 ]\217\254[ \202\265\202\345\202\244]"},
+    {"\203\237 Paste", EUROPEAN_TEXT("\203\237 Anbringen", "\203\237 Poser", "\203\237 Pegar", "\203\237 Applica"),
+        "\203\237 \223\\[\202\315]\202\351"},
+    {VERSION_SELECT("\203\237 Peel off", "\203\237 Peel Off", "\203\237 Peel off"),
+        EUROPEAN_TEXT("\203\237 Abziehen", "\203\237 Enlever", "\203\237 Quitar", "\203\237 Rimuovi"), "\203\237 \202\315\202\252\202\267"}
 };
 static PasteStateHandler emb_paste_state_funcs[10] = {
     {0, "", emb_paste_update_load},
@@ -575,7 +667,8 @@ void emb_paste_draw_parts_list(s16 language) {
     pkt.flags = SPRITE_TOP_LEFT;
     SprToBuf(&pkt);
     if (emb_paste_garage[emb_paste_state.garage_slot].entrant.part_count > 1) {
-        if ((emb_paste_record.emblems[emb_paste_state.emblem_index].flags & EMBLEM_IN_USE) || (emb_paste_state.state & (PASTE_SELECT_EMBLEM | PASTE_SELECT_PART))) {
+        if ((emb_paste_record.emblems[emb_paste_state.emblem_index].flags & EMBLEM_IN_USE) ||
+            (emb_paste_state.state & (PASTE_SELECT_EMBLEM | PASTE_SELECT_PART))) {
             pkt = sprite_default_packet;
             pkt.image = BMP_GAR_W;
             pkt.x = x + 32;
@@ -729,7 +822,8 @@ static void emb_paste_draw_confirm(PasteState *state3_2) {
             choice = emb_paste_state.answer_yes;
             no_color = choice ? "/bcffffff/" : "/bcfff200/";
             yes_color = choice ? "/bcfff200/" : "/bcffffff/";
-            font_printf("%s%s%s    %s%s%s\n", yes_color, emb_paste_no_yes_texts[1][main_language], "/bcffffff/", no_color, emb_paste_no_yes_texts[0][main_language], "/bcffffff/");
+            font_printf("%s%s%s    %s%s%s\n", yes_color, emb_paste_no_yes_texts[1][main_language], "/bcffffff/", no_color,
+                emb_paste_no_yes_texts[0][main_language], "/bcffffff/");
         }
     }
 }
@@ -879,7 +973,8 @@ void emb_paste_draw_emblem_bank(void) {
         }
         pkt.scale_y = 0.9375f * CLAMP_LOW_FIRST(fade - column, 0, 15) / CLAMP_LOW_FIRST(15 - column, 0, 15);
         pkt.rotation_z = (fade - column) * 65535 / (f32)(15 - column);
-        if (!emb_paste_emblem_banks[emb_paste_state.bank].images || !emb_paste_emblem_banks[emb_paste_state.bank].images[i] || !emb_paste_emblem_banks[emb_paste_state.bank].present[i]) {
+        if (!emb_paste_emblem_banks[emb_paste_state.bank].images || !emb_paste_emblem_banks[emb_paste_state.bank].images[i] ||
+            !emb_paste_emblem_banks[emb_paste_state.bank].present[i]) {
             pkt.image = BMP_GAR_NO_DATA_2;
             SprToBuf(&pkt);
         } else {
@@ -943,13 +1038,18 @@ void emblem_paste_disp(void *context) {
     C_MTXPerspective(projection, 55.0f, get_aspect_ratio(), 0.1f, 90000.0f);
     gx_cache_set_projection(projection, GX_PERSPECTIVE);
     emb_paste_setup_light();
-    if ((BIT_TEST_MSB(emb_paste_state.state, 6 /* PASTE_APPLY */) && emb_paste_state.slide_timer <= -15) || (BIT_TEST_MSB(emb_paste_state.prev_state, 7 /* PASTE_PREVIEW */) && BIT_TEST_MSB(emb_paste_state.state, 6 /* PASTE_APPLY */))) {
+    if ((BIT_TEST_MSB(emb_paste_state.state,
+                6 /* PASTE_APPLY */) && emb_paste_state.slide_timer <= -15) || (BIT_TEST_MSB(emb_paste_state.prev_state,
+                7 /* PASTE_PREVIEW */) && BIT_TEST_MSB(emb_paste_state.state, 6 /* PASTE_APPLY */))) {
         emb_projection_setup_machine(&emb_paste_work_record, &emb_paste_projection_work);
         emb_paste_projection_work.draw = emb_projection_draw_part_at_origin;
     } else {
-        if (emb_paste_work_record.emblems[emb_paste_state.emblem_index].size_x != 0.0f && emb_paste_work_record.emblems[emb_paste_state.emblem_index].size_y != 0.0f) {
-            emb_paste_record.emblems[emb_paste_state.emblem_index].size_x = emb_paste_work_record.emblems[emb_paste_state.emblem_index].size_x;
-            emb_paste_record.emblems[emb_paste_state.emblem_index].size_y = emb_paste_work_record.emblems[emb_paste_state.emblem_index].size_y;
+        if (emb_paste_work_record.emblems[emb_paste_state.emblem_index].size_x != 0.0f &&
+            emb_paste_work_record.emblems[emb_paste_state.emblem_index].size_y != 0.0f) {
+            emb_paste_record.emblems[emb_paste_state.emblem_index].size_x =
+                emb_paste_work_record.emblems[emb_paste_state.emblem_index].size_x;
+            emb_paste_record.emblems[emb_paste_state.emblem_index].size_y =
+                emb_paste_work_record.emblems[emb_paste_state.emblem_index].size_y;
         }
         emb_projection_setup_machine(&emb_paste_record, &emb_paste_projection_work);
         emb_paste_projection_work.draw = emb_projection_draw_part_placed;
@@ -960,7 +1060,8 @@ void emblem_paste_disp(void *context) {
         if (emb_paste_state.state & PASTE_SELECT_PLACE) {
             flags = GUIDE_RETURN | GUIDE_ENTER;
             if (emb_paste_has_changes()) flags |= VERSION_SELECT(0x100000, 0x80000, 0x100000);
-            if (BIT_TEST_MSB(emb_paste_record.emblems[emb_paste_state.emblem_index].flags, 0 /* EMBLEM_IN_USE */)) flags |= VERSION_SELECT(0x20000, 0x10000, 0x20000);
+            if (BIT_TEST_MSB(emb_paste_record.emblems[emb_paste_state.emblem_index].flags, 0 /* EMBLEM_IN_USE */))
+                flags |= VERSION_SELECT(0x20000, 0x10000, 0x20000);
             sels_disp_button_guide(flags);
         } else if (emb_paste_state.state & PASTE_APPLY) {
             sels_disp_button_guide(GUIDE_RETURN);
@@ -988,7 +1089,8 @@ void emblem_paste_disp(void *context) {
     }
     if (emb_paste_state.slide_timer <= -15 || (emb_paste_state.state & PASTE_PREVIEW) || (emb_paste_state.state & PASTE_APPLY)) {
         rot = (S16Vec3){0, 0, 0};
-        if (BIT_TEST_MSB(emb_paste_record.emblems[emb_paste_state.emblem_index].flags, 0 /* EMBLEM_IN_USE */)) rot.y = emb_paste_record.emblems[emb_paste_state.emblem_index].rot.y;
+        if (BIT_TEST_MSB(emb_paste_record.emblems[emb_paste_state.emblem_index].flags,
+                0 /* EMBLEM_IN_USE */)) rot.y = emb_paste_record.emblems[emb_paste_state.emblem_index].rot.y;
         camera_setup_view_mtx((void *)&emb_paste_camera);
         mathutil_mtxA_from_mtxB();
         mathutil_mtxA_rotate_x(emb_paste_state.machine_rot.x);
@@ -1007,16 +1109,19 @@ void emblem_paste_disp(void *context) {
                     camera.roll = 0;
                     camera_setup_view_mtx((void *)&camera);
                     gxutil_load_pos_nrm_mtxA();
-                    emb_projection_draw_preview(&emb_paste_work_record.emblems[emb_paste_state.emblem_index], 5.0f / emb_paste_camera.view.eye.z);
+                    emb_projection_draw_preview(&emb_paste_work_record.emblems[emb_paste_state.emblem_index],
+                        5.0f / emb_paste_camera.view.eye.z);
                 }
             } else {
-                customize_draw_emblem_paste_view(&emb_paste_record, &emb_paste_projection_work, (Vec3){0.0f, 5.0f, -15.0f}, (Vec3){0.0f, 2.5f, -15.0f}, rot, emb_paste_state.slide_timer, 10.0f);
+                customize_draw_emblem_paste_view(&emb_paste_record, &emb_paste_projection_work,
+                    (Vec3){0.0f, 5.0f, -15.0f}, (Vec3){0.0f, 2.5f, -15.0f}, rot, emb_paste_state.slide_timer, 10.0f);
             }
         } else {
             s32 tick = emb_paste_state.slide_timer - 15;
 
             if (tick >= 0 && !(emb_paste_state.state & PASTE_APPLY)) {
-                customize_draw_emblem_paste_view(&emb_paste_record, &emb_paste_projection_work, (Vec3){0.0f, 5.0f, -15.0f}, (Vec3){0.0f, 2.5f, -15.0f}, rot, tick, 10.0f);
+                customize_draw_emblem_paste_view(&emb_paste_record, &emb_paste_projection_work,
+                    (Vec3){0.0f, 5.0f, -15.0f}, (Vec3){0.0f, 2.5f, -15.0f}, rot, tick, 10.0f);
             } else {
                 emb_paste_draw_machine(&emb_paste_camera);
                 mathutil_mtxA_from_mtx(matrix);
@@ -1028,13 +1133,17 @@ void emblem_paste_disp(void *context) {
         rot = (S16Vec3){0, 0, 0};
         mathutil_mtxA_from_mtx(matrix);
         gxutil_load_pos_nrm_mtxA();
-        if (BIT_TEST_MSB(emb_paste_record.emblems[emb_paste_state.emblem_index].flags, 0 /* EMBLEM_IN_USE */)) rot.y = emb_paste_record.emblems[emb_paste_state.emblem_index].rot.y;
-        customize_draw_emblem_paste_view(&emb_paste_record, &emb_paste_projection_work, (Vec3){0.0f, 5.0f, -15.0f}, (Vec3){0.0f, 2.5f, -15.0f}, rot, emb_paste_state.slide_timer, 10.0f);
+        if (BIT_TEST_MSB(emb_paste_record.emblems[emb_paste_state.emblem_index].flags, 0 /* EMBLEM_IN_USE */))
+            rot.y = emb_paste_record.emblems[emb_paste_state.emblem_index].rot.y;
+        customize_draw_emblem_paste_view(&emb_paste_record, &emb_paste_projection_work, (Vec3){0.0f, 5.0f, -15.0f},
+            (Vec3){0.0f, 2.5f, -15.0f}, rot, emb_paste_state.slide_timer, 10.0f);
     }
     if (!(emb_paste_state.state & PASTE_LOAD)) {
         emb_paste_draw_machine_emblems();
         if (emb_paste_garage[emb_paste_state.garage_slot].flags & MACHINE_FROM_PARTS) emb_paste_draw_parts_list(main_language);
-        else if (emb_paste_garage[emb_paste_state.garage_slot].car == CAR_FSTING || emb_paste_garage[emb_paste_state.garage_slot].car == CAR_RAINP) emb_paste_draw_parts_list(main_language);
+        else if (emb_paste_garage[emb_paste_state.garage_slot].car == CAR_FSTING ||
+            emb_paste_garage[emb_paste_state.garage_slot].car == CAR_RAINP)
+            emb_paste_draw_parts_list(main_language);
         emb_paste_draw_emblem_bank();
         emb_paste_draw_help();
         emb_paste_draw_confirm(&emb_paste_state);
@@ -1226,7 +1335,8 @@ s16 emb_paste_count_emblems(MachineEmblem *emblem) {
 /* REVIEW NOTE: inferred helper. Retail .data has the file name literal ahead of the row states defined below, so a
  * function that names the file was compiled before them; only its copies inlined through copy_row are left. */
 static void emb_paste_copy_entry(s32 row, u8 i) {
-    emb_paste_emblem_banks[row].images[i] = alloc_from_heap(__OSCurrHeap, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0x61B, 0x661, 0x601));
+    emb_paste_emblem_banks[row].images[i] =
+        alloc_from_heap(__OSCurrHeap, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0x61B, 0x661, 0x601));
     mem_util_copy(emb_paste_emblem_banks[row].images[i], memcard_files[row][i].info, 0x2000);
     emb_paste_emblem_banks[row].present[i] = 1;
 }
@@ -1318,7 +1428,8 @@ void emb_paste_update_select_place(void) {
         emb_paste_camera_target = emb_paste_camera;
     }
 
-    if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, PAD_STICK_LEFT) || PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, PAD_LEFT)) {
+    if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, PAD_STICK_LEFT) ||
+        PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, PAD_LEFT)) {
         sel = emb_paste_state.emblem_index;
         emb_paste_state.emblem_index = CLAMP_LOW_FIRST(emb_paste_state.emblem_index - 1, 0, 3);
         if (sel != emb_paste_state.emblem_index) {
@@ -1327,7 +1438,8 @@ void emb_paste_update_select_place(void) {
         }
     }
 
-    if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, PAD_STICK_RIGHT) || PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, PAD_RIGHT)) {
+    if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, PAD_STICK_RIGHT) ||
+        PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, PAD_RIGHT)) {
         sel = emb_paste_state.emblem_index;
         emb_paste_state.emblem_index = CLAMP_LOW_FIRST(emb_paste_state.emblem_index + 1, 0, 3);
         if (sel != emb_paste_state.emblem_index) {
@@ -1352,7 +1464,8 @@ void emb_paste_update_select_place(void) {
             mem_util_copy(&emb_paste_work_record.emblems[idx], &emb_paste_record.emblems[idx], sizeof(MachineEmblem));
             emb_paste_state.state = PASTE_APPLY;
             emb_paste_state.prev_state = 0;
-            emb_paste_copy_part_emblems(emb_paste_state.emblem_index, emb_paste_state.part_index, emb_paste_record.emblems, emb_paste_work_record.emblems);
+            emb_paste_copy_part_emblems(emb_paste_state.emblem_index, emb_paste_state.part_index, emb_paste_record.emblems,
+                emb_paste_work_record.emblems);
             idx = emb_paste_state.emblem_index;
             emb_paste_emblem_view.view = emb_paste_work_record.emblems[idx].view;
             emb_paste_state.machine_rot = emb_paste_work_record.emblems[idx].rot;
@@ -1360,8 +1473,9 @@ void emb_paste_update_select_place(void) {
             emb_paste_state.state = PASTE_SELECT_PART;
         } else {
             emb_paste_state.state = PASTE_SELECT_EMBLEM;
-            emb_paste_get_facing_mask_params(0, emb_paste_state.part_index, emb_paste_car->kind, &emb_paste_work_record.emblems[emb_paste_state.emblem_index].facing_mask_scale,
-                       &emb_paste_work_record.emblems[emb_paste_state.emblem_index].facing_mask_offset);
+            emb_paste_get_facing_mask_params(0, emb_paste_state.part_index, emb_paste_car->kind,
+                &emb_paste_work_record.emblems[emb_paste_state.emblem_index].facing_mask_scale,
+                &emb_paste_work_record.emblems[emb_paste_state.emblem_index].facing_mask_offset);
         }
     }
 
@@ -1407,12 +1521,14 @@ void emb_paste_update_select_part(void) {
         emb_paste_state.state = PASTE_PREVIEW;
     }
     /* step part_index down or up, wrapping at emb_paste_record.entrant.part_count */
-    if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, PAD_STICK_UP)) {
+    if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, PAD_UP) ||
+        PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, PAD_STICK_UP)) {
         emb_paste_state.part_index = (emb_paste_state.part_index - 1 + emb_paste_record.entrant.part_count) %
                                           emb_paste_record.entrant.part_count;
         sound_se_play(SE_MENU_MOVE);
     }
-    if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, PAD_STICK_DOWN)) {
+    if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, PAD_DOWN) ||
+        PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, PAD_STICK_DOWN)) {
         emb_paste_state.part_index = (emb_paste_state.part_index + 1) % emb_paste_record.entrant.part_count;
         sound_se_play(SE_MENU_MOVE);
     }
@@ -1478,13 +1594,15 @@ void emb_paste_update_remove_confirm(void) {
 
 void emb_paste_update_select_emblem(void) {
     if (emb_paste_state.bank_column + emb_paste_state.bank_scroll + 1 > emb_paste_emblem_banks[emb_paste_state.bank].count) {
-        emb_paste_state.bank_scroll = CLAMP_LOW_FIRST(emb_paste_state.bank_scroll - 1, 0, emb_paste_emblem_banks[emb_paste_state.bank].count - 1);
+        emb_paste_state.bank_scroll =
+            CLAMP_LOW_FIRST(emb_paste_state.bank_scroll - 1, 0, emb_paste_emblem_banks[emb_paste_state.bank].count - 1);
     }
     if (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, PAD_Z)) {
         emb_paste_state.prev_state = emb_paste_state.state;
         emb_paste_state.state = PASTE_PREVIEW;
     }
-    if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, PAD_STICK_LEFT)) {
+    if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, PAD_LEFT) ||
+        PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, PAD_STICK_LEFT)) {
         if (emb_paste_state.bank_column == 0) {
             if (emb_paste_state.bank_scroll != 0) {
                 emb_paste_state.right_arrow_timer = 10;
@@ -1497,7 +1615,8 @@ void emb_paste_update_select_emblem(void) {
             sound_se_play(SE_MENU_MOVE);
         }
     }
-    if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, PAD_STICK_RIGHT)) {
+    if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, PAD_RIGHT) ||
+        PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, PAD_STICK_RIGHT)) {
         if (emb_paste_state.bank_column > 7) {
             if (emb_paste_state.bank_scroll + 9 < emb_paste_emblem_banks[emb_paste_state.bank].count) {
                 emb_paste_state.left_arrow_timer = 10;
@@ -1520,7 +1639,10 @@ void emb_paste_update_select_emblem(void) {
     }
     if (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, PAD_A)) {
         if (emb_paste_emblem_banks[emb_paste_state.bank].images != NULL) {
-            if (emb_paste_emblem_banks[emb_paste_state.bank].images[emb_paste_state.bank_scroll + emb_paste_state.bank_column] != NULL && emb_paste_emblem_banks[emb_paste_state.bank].present[emb_paste_state.bank_scroll + emb_paste_state.bank_column] != 0) {
+            if (emb_paste_emblem_banks[emb_paste_state.bank].images[emb_paste_state.bank_scroll + emb_paste_state.bank_column] !=
+                    NULL &&
+                emb_paste_emblem_banks[emb_paste_state.bank].present[emb_paste_state.bank_scroll + emb_paste_state.bank_column] !=
+                    0) {
                 sound_se_play(SE_MENU_DECIDE);
                 emb_paste_state.prev_state = 0;
                 emb_paste_state.state = PASTE_APPLY;
@@ -1540,11 +1662,16 @@ void emb_paste_update_select_emblem(void) {
                 emb_paste_state.machine_rot.x = 0x3FFF;
                 emb_paste_state.machine_rot.y = 0;
                 emb_paste_work_record.emblems[emb_paste_state.emblem_index].rot = emb_paste_state.machine_rot;
-                emb_paste_work_record.emblems[emb_paste_state.emblem_index].size_x = emb_paste_work_record.emblems[emb_paste_state.emblem_index].size_y = 0.35f;
+                emb_paste_work_record.emblems[emb_paste_state.emblem_index].size_x =
+                    emb_paste_work_record.emblems[emb_paste_state.emblem_index].size_y = 0.35f;
                 emb_paste_work_record.emblems[emb_paste_state.emblem_index].view = emb_paste_camera.view;
                 emb_paste_work_record.emblems[emb_paste_state.emblem_index].part = emb_paste_state.part_index;
-                mem_util_copy(emb_paste_work_record.emblems[emb_paste_state.emblem_index].image, emb_paste_emblem_banks[emb_paste_state.bank].images[emb_paste_state.bank_scroll + emb_paste_state.bank_column], 0x2000);
-                emb_paste_copy_part_emblems(emb_paste_state.emblem_index, emb_paste_state.part_index, emb_paste_record.emblems, emb_paste_work_record.emblems);
+                mem_util_copy(emb_paste_work_record.emblems[emb_paste_state.emblem_index].image,
+                    emb_paste_emblem_banks[emb_paste_state.bank]
+                        .images[emb_paste_state.bank_scroll + emb_paste_state.bank_column],
+                    0x2000);
+                emb_paste_copy_part_emblems(emb_paste_state.emblem_index, emb_paste_state.part_index, emb_paste_record.emblems,
+                    emb_paste_work_record.emblems);
             }
         }
     }
@@ -1567,7 +1694,8 @@ void emb_paste_update_overwrite_confirm(void) {
         emb_paste_state.answer_yes = 0;
         sound_se_play(SE_MENU_MOVE);
     }
-    if (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, PAD_B) || (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, PAD_A) && (s32)emb_paste_state.answer_yes == 0)) {
+    if (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons,
+            PAD_B) || (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, PAD_A) && (s32)emb_paste_state.answer_yes == 0)) {
         if (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, PAD_A)) {
             sound_se_play(SE_MENU_DECIDE);
         } else {
@@ -1604,13 +1732,20 @@ void emb_paste_update_apply(void) {
     active = BIT_TEST_MSB(cur->flags, 0);
 
     if (BIT_TEST_MSB(emb_paste_state.prev_state, 7 /* PASTE_PREVIEW */) && emb_paste_blend < 1.0f) {
-        emb_paste_state.machine_rot.x = emb_paste_state.machine_rot.x + emb_paste_blend * (emb_paste_rot_target.x - emb_paste_state.machine_rot.x);
-        emb_paste_state.machine_rot.y = emb_paste_state.machine_rot.y + emb_paste_blend * (emb_paste_rot_target.y - emb_paste_state.machine_rot.y);
-        emb_paste_camera.view.eye.z = emb_paste_camera.view.eye.z + emb_paste_blend * (emb_paste_camera_target.view.eye.z - emb_paste_camera.view.eye.z);
-        mathutil_vec_lerp(&emb_paste_emblem_view.view.eye, &emb_paste_camera_target.view.eye, &emb_paste_emblem_view.view.eye, emb_paste_blend);
-        mathutil_vec_lerp(&emb_paste_emblem_view.view.target, &emb_paste_camera_target.view.target, &emb_paste_emblem_view.view.target, emb_paste_blend);
-        vec_set_xyz(&emb_paste_camera.view.eye, emb_paste_emblem_view.view.eye.x, emb_paste_emblem_view.view.eye.y, emb_paste_camera.view.eye.z);
-        vec_set_xyz(&emb_paste_camera.view.target, emb_paste_emblem_view.view.target.x, emb_paste_emblem_view.view.target.y, emb_paste_emblem_view.view.target.z);
+        emb_paste_state.machine_rot.x =
+            emb_paste_state.machine_rot.x + emb_paste_blend * (emb_paste_rot_target.x - emb_paste_state.machine_rot.x);
+        emb_paste_state.machine_rot.y =
+            emb_paste_state.machine_rot.y + emb_paste_blend * (emb_paste_rot_target.y - emb_paste_state.machine_rot.y);
+        emb_paste_camera.view.eye.z =
+            emb_paste_camera.view.eye.z + emb_paste_blend * (emb_paste_camera_target.view.eye.z - emb_paste_camera.view.eye.z);
+        mathutil_vec_lerp(
+            &emb_paste_emblem_view.view.eye, &emb_paste_camera_target.view.eye, &emb_paste_emblem_view.view.eye, emb_paste_blend);
+        mathutil_vec_lerp(&emb_paste_emblem_view.view.target, &emb_paste_camera_target.view.target,
+            &emb_paste_emblem_view.view.target, emb_paste_blend);
+        vec_set_xyz(&emb_paste_camera.view.eye, emb_paste_emblem_view.view.eye.x, emb_paste_emblem_view.view.eye.y,
+            emb_paste_camera.view.eye.z);
+        vec_set_xyz(&emb_paste_camera.view.target, emb_paste_emblem_view.view.target.x, emb_paste_emblem_view.view.target.y,
+            emb_paste_emblem_view.view.target.z);
         emb_paste_blend = CLAMP_LOW_FIRST(emb_paste_blend + 0.1f, 0.0f, 1.0f);
         return;
     }
@@ -2068,14 +2203,19 @@ void emb_paste_init(void) {
             emb_paste_record.entrant.part_count = 1;
         }
         for (i = 0; i < 4; i++) {
-            emb_paste_get_facing_mask_params(0, (u8)emb_paste_garage[emb_paste_state.garage_slot].emblems[i].part, emb_paste_garage[emb_paste_state.garage_slot].car, &emb_paste_garage[emb_paste_state.garage_slot].emblems[i].facing_mask_scale, &emb_paste_garage[emb_paste_state.garage_slot].emblems[i].facing_mask_offset);
+            emb_paste_get_facing_mask_params(0, (u8)emb_paste_garage[emb_paste_state.garage_slot].emblems[i].part,
+                emb_paste_garage[emb_paste_state.garage_slot].car,
+                &emb_paste_garage[emb_paste_state.garage_slot].emblems[i].facing_mask_scale,
+                &emb_paste_garage[emb_paste_state.garage_slot].emblems[i].facing_mask_offset);
             emb_paste_record.emblems[i].facing_mask_scale = emb_paste_garage[emb_paste_state.garage_slot].emblems[i].facing_mask_scale;
             emb_paste_record.emblems[i].facing_mask_offset = emb_paste_garage[emb_paste_state.garage_slot].emblems[i].facing_mask_offset;
             emb_paste_work_record.emblems[i].facing_mask_scale = emb_paste_garage[emb_paste_state.garage_slot].emblems[i].facing_mask_scale;
-            emb_paste_work_record.emblems[i].facing_mask_offset = emb_paste_garage[emb_paste_state.garage_slot].emblems[i].facing_mask_offset;
+            emb_paste_work_record.emblems[i].facing_mask_offset =
+                emb_paste_garage[emb_paste_state.garage_slot].emblems[i].facing_mask_offset;
         }
     } else {
-        emb_paste_part_models = alloc_from_heap(__OSCurrHeap, sizeof(MachineParts), "emb_paste_editor.c", VERSION_SELECT(0xA5F, 0xAA5, 0xA44));
+        emb_paste_part_models =
+            alloc_from_heap(__OSCurrHeap, sizeof(MachineParts), "emb_paste_editor.c", VERSION_SELECT(0xA5F, 0xAA5, 0xA44));
         mem_util_set(emb_paste_part_models, 0, sizeof(MachineParts));
         mem_util_set(&parts, 0, sizeof(parts));
         for (j = 0; j < 3; j++) {
@@ -2087,7 +2227,12 @@ void emb_paste_init(void) {
         emb_paste_car->parts = emb_paste_part_models;
         emb_paste_car->flags |= CAR_FLAG_CUSTOM;
         for (i = 0; i < 4; i++) {
-            emb_paste_get_facing_mask_params(5, (u8)emb_paste_garage[emb_paste_state.garage_slot].emblems[i].part, emb_paste_garage[emb_paste_state.garage_slot].parts[emb_paste_garage[emb_paste_state.garage_slot].emblems[i].part].id, &emb_paste_garage[emb_paste_state.garage_slot].emblems[i].facing_mask_scale, &emb_paste_garage[emb_paste_state.garage_slot].emblems[i].facing_mask_offset);
+            emb_paste_get_facing_mask_params(5, (u8)emb_paste_garage[emb_paste_state.garage_slot].emblems[i].part,
+                emb_paste_garage[emb_paste_state.garage_slot]
+                    .parts[emb_paste_garage[emb_paste_state.garage_slot].emblems[i].part]
+                    .id,
+                &emb_paste_garage[emb_paste_state.garage_slot].emblems[i].facing_mask_scale,
+                &emb_paste_garage[emb_paste_state.garage_slot].emblems[i].facing_mask_offset);
         }
     }
     emb_paste_emblem_models = car_load_emblem_models(&emb_paste_garage[emb_paste_state.garage_slot], lod_mask);
@@ -2100,7 +2245,8 @@ void emb_paste_init(void) {
     emb_paste_projection_work.should_skip = 0;
     emb_paste_projection_work.flags = PROJECTION_ALWAYS;
     for (i = 0; i < 2; i++) {
-        emb_paste_emblem_banks[i].images = alloc_from_heap(__OSCurrHeap, 0x80 * sizeof(void *), "emb_paste_editor.c", VERSION_SELECT(0xA87, 0xACD, 0xA6C));
+        emb_paste_emblem_banks[i].images =
+            alloc_from_heap(__OSCurrHeap, 0x80 * sizeof(void *), "emb_paste_editor.c", VERSION_SELECT(0xA87, 0xACD, 0xA6C));
         emb_paste_emblem_banks[i].present = alloc_from_heap(__OSCurrHeap, 0x80, "emb_paste_editor.c", VERSION_SELECT(0xA88, 0xACE, 0xA6D));
         for (j = 0; j < 0x80; j++) {
             emb_paste_emblem_banks[i].images[j] = 0;
@@ -2111,13 +2257,16 @@ void emb_paste_init(void) {
         size = load_get_size(&file1);
         emb_paste_emblem_banks[2].count = size >> 13;
         if (size != 0) {
-            emb_paste_emblem_banks[2].present = alloc_from_heap(__OSCurrHeap, 0x100, "emb_paste_editor.c", VERSION_SELECT(0xAA3, 0xAE9, 0xA88));
+            emb_paste_emblem_banks[2].present =
+                alloc_from_heap(__OSCurrHeap, 0x100, "emb_paste_editor.c", VERSION_SELECT(0xAA3, 0xAE9, 0xA88));
             mem_util_set(emb_paste_emblem_banks[2].present, 0, 0xEE);
-            emb_paste_emblem_banks[2].images = alloc_from_heap(__OSCurrHeap, 0xF0 * sizeof(void *), "emb_paste_editor.c", VERSION_SELECT(0xAA5, 0xAEB, 0xA8A));
+            emb_paste_emblem_banks[2].images =
+                alloc_from_heap(__OSCurrHeap, 0xF0 * sizeof(void *), "emb_paste_editor.c", VERSION_SELECT(0xAA5, 0xAEB, 0xA8A));
             for (i = 0; i < emb_paste_emblem_banks[2].count; i++) {
                 if (emb_paste_emblem_banks[2].count > i) {
                     emb_paste_emblem_banks[2].present[i] = 1;
-                    emb_paste_emblem_banks[2].images[i] = alloc_from_heap(__OSCurrHeap, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0xAAB, 0xAF1, 0xA90));
+                    emb_paste_emblem_banks[2].images[i] =
+                        alloc_from_heap(__OSCurrHeap, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0xAAB, 0xAF1, 0xA90));
                     mem_util_set(emb_paste_emblem_banks[2].images[i], 0, 0x2000);
                     load_read(&file1, buffer1, 0x2000, OSRoundUp32B(i << 13));
                     mem_util_copy(emb_paste_emblem_banks[2].images[i], buffer1, 0x2000);
@@ -2140,7 +2289,8 @@ void emb_paste_init(void) {
                     (i == oldCount + (size >> 13) - 1 && game_progress_is_car_owned(0x21)) ||
                     game_progress_is_car_owned((i - oldCount))) {
                     emb_paste_emblem_banks[2].present[count] = 1;
-                    emb_paste_emblem_banks[2].images[count] = alloc_from_heap(__OSCurrHeap, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0xAE3, 0xB29, 0xAC8));
+                    emb_paste_emblem_banks[2].images[count] =
+                        alloc_from_heap(__OSCurrHeap, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0xAE3, 0xB29, 0xAC8));
                     mem_util_set(emb_paste_emblem_banks[2].images[count], 0, 0x2000);
                     load_read(&file2, buffer2, 0x2000, OSRoundUp32B((i - oldCount) << 13));
                     mem_util_copy(emb_paste_emblem_banks[2].images[count], buffer2, 0x2000);
@@ -2235,7 +2385,8 @@ void emb_paste_exit(void) {
         alloc_free_to_heap(__OSCurrHeap, emb_paste_emblem_banks[i].present, "emb_paste_editor.c", VERSION_SELECT(0xB5A, 0xBA0, 0xB3F));
         for (j = 0; j < emb_paste_emblem_banks[i].count; j++) {
             if (emb_paste_emblem_banks[i].images[j] != NULL) {
-                alloc_free_to_heap(__OSCurrHeap, emb_paste_emblem_banks[i].images[j], "emb_paste_editor.c", VERSION_SELECT(0xB5F, 0xBA5, 0xB44));
+                alloc_free_to_heap(
+                    __OSCurrHeap, emb_paste_emblem_banks[i].images[j], "emb_paste_editor.c", VERSION_SELECT(0xB5F, 0xBA5, 0xB44));
                 emb_paste_emblem_banks[i].images[j] = NULL;
             }
         }
@@ -2246,7 +2397,8 @@ void emb_paste_exit(void) {
 
     for (i = 0; i < 0xEE; i++) {
         if (emb_paste_emblem_banks[2].images[i] != NULL && emb_paste_emblem_banks[2].present[i] != 0) {
-            alloc_free_to_heap(__OSCurrHeap, emb_paste_emblem_banks[2].images[i], "emb_paste_editor.c", VERSION_SELECT(0xB6C, 0xBB2, 0xB51));
+            alloc_free_to_heap(
+                __OSCurrHeap, emb_paste_emblem_banks[2].images[i], "emb_paste_editor.c", VERSION_SELECT(0xB6C, 0xBB2, 0xB51));
         }
         emb_paste_emblem_banks[2].images[i] = NULL;
     }

@@ -237,7 +237,11 @@ void _prolog(void) {
     }
     system_cursor.countdown = 0;
     system_cursor.selected = 0;
-    if (strcmp(movie_script_commands[0], "TESTMODE") != 0) { mode_next_submode = SMD_MOVIE_MPEG; } else { mode_next_submode = SMD_MOVIE_TEST; }
+    if (strcmp(movie_script_commands[0], "TESTMODE") != 0) {
+        mode_next_submode = SMD_MOVIE_MPEG;
+    } else {
+        mode_next_submode = SMD_MOVIE_TEST;
+    }
     rel_loader_mode_main = movie_mode_main;
     rel_loader_mode_draw = movie_mode_draw;
     rel_loader_submode_init = movie_submode_init;
@@ -655,17 +659,39 @@ void movie_test_main(void) {
         case 7: strcpy(movie_script_commands[0], "movie/story02B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
         case 8: strcpy(movie_script_commands[0], "movie/story03A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
         case 9: strcpy(movie_script_commands[0], "movie/story03B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 10: strcpy(movie_script_commands[0], "movie/story04A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 11: strcpy(movie_script_commands[0], "movie/story04B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 12: strcpy(movie_script_commands[0], "movie/story05A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 13: strcpy(movie_script_commands[0], "movie/story05B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 14: strcpy(movie_script_commands[0], "movie/story06A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 15: strcpy(movie_script_commands[0], "movie/story06B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 16: strcpy(movie_script_commands[0], "movie/story07A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 17: strcpy(movie_script_commands[0], "movie/story07B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 18: strcpy(movie_script_commands[0], "movie/story08A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 19: strcpy(movie_script_commands[0], "movie/story08B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 20: strcpy(movie_script_commands[0], "movie/story09A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 10:
+            strcpy(movie_script_commands[0], "movie/story04A");
+            goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 11:
+            strcpy(movie_script_commands[0], "movie/story04B");
+            goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 12:
+            strcpy(movie_script_commands[0], "movie/story05A");
+            goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 13:
+            strcpy(movie_script_commands[0], "movie/story05B");
+            goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 14:
+            strcpy(movie_script_commands[0], "movie/story06A");
+            goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 15:
+            strcpy(movie_script_commands[0], "movie/story06B");
+            goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 16:
+            strcpy(movie_script_commands[0], "movie/story07A");
+            goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 17:
+            strcpy(movie_script_commands[0], "movie/story07B");
+            goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 18:
+            strcpy(movie_script_commands[0], "movie/story08A");
+            goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 19:
+            strcpy(movie_script_commands[0], "movie/story08B");
+            goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 20:
+            strcpy(movie_script_commands[0], "movie/story09A");
+            goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
         case 21:
             strcpy(movie_script_commands[0], "movie/story09B");
         single:

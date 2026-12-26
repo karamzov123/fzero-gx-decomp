@@ -267,7 +267,8 @@ void bg_aur_update_spot_lights(BgAurWork *work, u32 view_count_mask) {
 /* REVIEW NOTE: the next three functions are reconstructed. Nothing calls them and the linker strips them
  * (strip_allow.txt).
  * Evidence: retail .rodata keeps 22 constants here (0xCFC8..0xD028) that no code reads. The start, update and draw
- * functions of the motes in spline_b.c (bg_fir_init_motes, bg_fir_update_motes, bg_fir_draw_motes) and bg_cas_d.c (bg_met_init_motes, bg_met_update_motes,
+ * functions of the motes in spline_b.c (bg_fir_init_motes, bg_fir_update_motes, bg_fir_draw_motes) and bg_cas_d.c
+ * (bg_met_init_motes, bg_met_update_motes,
  * bg_met_draw_motes) read the same constants in the same order, apart from those that this file had already pooled. Their work
  * area is five words and an array of 0x34-byte motes: with ten motes it is 0x21C bytes, the size of the part of
  * BgAurWork that nothing else uses.

@@ -50,7 +50,8 @@ void MPVCDEC_ReconstructIntra(MPVContext *context) {
 
 /* Clips the six IDCT blocks into their output blocks and copies each to `output`. The eight clipped
  * stores are written in the row loop: with them the function has 31 statements, one over MWCC's automatic-
- * inlining limit, so MPVCDEC_ReconstructIntra and MPVCDEC_ReconstructIntraRef call it as in retail (a one-line helper for them leaves 24). */
+ * inlining limit, so MPVCDEC_ReconstructIntra and MPVCDEC_ReconstructIntraRef call it as in retail (a one-line helper for them
+ * leaves 24). */
 void MPVCDEC_StoreIntraBlocks(s16 *source, f64 *output, MPVOutputBlocks *blocks, const u8 *table) {
     MPVOutputBlock *p;
     s32 groups;

@@ -321,7 +321,8 @@ char *option_captions_controller[6] = {
 #if VERSION != VERSION_JPN
 char *option_captions_controller_socket[6] = {
 #if VERSION == VERSION_PAL
-    "Controller Socket", "Anschlussbuchse f\374r Controller", "Port manette", "Puerto del", "Presa per controller", "\203R\203\223\203g\203\215\201[\203\211\203|\201[\203g",
+    "Controller Socket", "Anschlussbuchse f\374r Controller", "Port manette", "Puerto del", "Presa per controller",
+    "\203R\203\223\203g\203\215\201[\203\211\203|\201[\203g",
 #else
     "Controller Socket", "", "", "", "", "\203R\203\223\203g\203\215\201[\203\211\203|\201[\203g",
 #endif
@@ -342,101 +343,167 @@ char *option_captions_on_off[2][6] = {
 
 char *option_captions_choose_up_down[6] = {
 #if VERSION == VERSION_PAL
-    "Use \203\255 or \203\265 to choose.", "Bewege \203\255 oder \203\265, um auszuw\344hlen.", "Utilisez \203\255 ou \203\265 pour choisir.", "Elige una opci\363n con \203\255 o \203\265.", "Usa \203\255 o \203\265 per scegliere.", "\203\255\202\251\203\265\202\305\215\200\226\332\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
+    "Use \203\255 or \203\265 to choose.", "Bewege \203\255 oder \203\265, um auszuw\344hlen.",
+    "Utilisez \203\255 ou \203\265 pour choisir.", "Elige una opci\363n con \203\255 o \203\265.",
+    "Usa \203\255 o \203\265 per scegliere.",
+    "\203\255\202\251\203\265\202\305\215\200\226\332\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
 #elif VERSION == VERSION_JPN
-    "Please choice. ", "", "", "", "", "\203\255\202\251\203\265\202\305\215\200\226\332\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
+    "Please choice. ", "", "", "", "",
+    "\203\255\202\251\203\265\202\305\215\200\226\332\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
 #else
-    "Use \203\255 or \203\265 to choose.", "", "", "", "", "\203\255\202\251\203\265\202\305\215\200\226\332\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
+    "Use \203\255 or \203\265 to choose.", "", "", "", "",
+    "\203\255\202\251\203\265\202\305\215\200\226\332\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
 #endif
 };
 
 char *option_captions_change_controls[6] = {
 #if VERSION == VERSION_PAL
-    "Move \203\255 or \203\265 Left or Right to change controls.", "Bewege \203\255 oder \203\265 nach links oder rechts, um die Steuerung zu \344ndern.", "Utilisez \203\255 ou \203\265 pour changer les commandes.", "Mueve \203\255 o \203\265 a derecha o izquierda para configurar los controles.", "Muovi \203\255 o \203\265 a sinistra e a destra per cambiare i comandi.", "\203\255\202\251\203\265\202\314\215\266\211E\202\305\221\200\215\354\202\360\225\317\215X\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Move \203\255 or \203\265 Left or Right to change controls.",
+    "Bewege \203\255 oder \203\265 nach links oder rechts, um die Steuerung zu \344ndern.",
+    "Utilisez \203\255 ou \203\265 pour changer les commandes.",
+    "Mueve \203\255 o \203\265 a derecha o izquierda para configurar los controles.",
+    "Muovi \203\255 o \203\265 a sinistra e a destra per cambiare i comandi.",
+    "\203\255\202\251\203\265\202\314\215\266\211E\202\305\221\200\215\354\202\360\225\317\215X\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #elif VERSION == VERSION_JPN
-    "Please choice. ", "", "", "", "", "\203\255\202\251\203\265\202\314\215\266\211E\202\305\221\200\215\354\202\360\225\317\215X\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Please choice. ", "", "", "", "",
+    "\203\255\202\251\203\265\202\314\215\266\211E\202\305\221\200\215\354\202\360\225\317\215X\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #else
-    "Move \203\255 or \203\265 Left or Right to change controls.", "", "", "", "", "\203\255\202\251\203\265\202\314\215\266\211E\202\305\221\200\215\354\202\360\225\317\215X\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Move \203\255 or \203\265 Left or Right to change controls.", "", "", "", "",
+    "\203\255\202\251\203\265\202\314\215\266\211E\202\305\221\200\215\354\202\360\225\317\215X\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #endif
 };
 
 char *option_captions_please_wait[6] = {
 #if VERSION == VERSION_PAL
-    "Please wait a moment.", "Bitte warten!", "Veuillez patienter un instant.", "Espera un momento.", "Un momento per favore.", "\202\265\202\316\202\347\202\255\202\250\221\322\202\277\202\255\202\276\202\263\202\242\201B",
+    "Please wait a moment.", "Bitte warten!", "Veuillez patienter un instant.", "Espera un momento.",
+    "Un momento per favore.", "\202\265\202\316\202\347\202\255\202\250\221\322\202\277\202\255\202\276\202\263\202\242\201B",
 #elif VERSION == VERSION_JPN
-    "Please wait a moment. ", "", "", "", "", "\202\265\202\316\202\347\202\255\202\250\221\322\202\277\202\255\202\276\202\263\202\242\201B",
+    "Please wait a moment. ", "", "", "", "",
+    "\202\265\202\316\202\347\202\255\202\250\221\322\202\277\202\255\202\276\202\263\202\242\201B",
 #else
-    "Please wait a moment...", "", "", "", "", "\202\265\202\316\202\347\202\255\202\250\221\322\202\277\202\255\202\276\202\263\202\242\201B",
+    "Please wait a moment...", "", "", "", "",
+    "\202\265\202\316\202\347\202\255\202\250\221\322\202\277\202\255\202\276\202\263\202\242\201B",
 #endif
 };
 
 char *option_captions_press_a_to_adjust[6] = {
 #if VERSION == VERSION_PAL
-    "Press the A Button on the Controller you want to adjust.", "Dr\374cke den A-Knopf auf dem Controller, der justiert werden soll.", "Appuyez sur le bouton A de la manette que vous voulez ajuster.", "Pulsa el Bot\363n A del mando que quieras ajustar.", "Premi il pulsante A del controller che vuoi regolare.", "\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Press the A Button on the Controller you want to adjust.",
+    "Dr\374cke den A-Knopf auf dem Controller, der justiert werden soll.",
+    "Appuyez sur le bouton A de la manette que vous voulez ajuster.",
+    "Pulsa el Bot\363n A del mando que quieras ajustar.", "Premi il pulsante A del controller che vuoi regolare.",
+    "\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #elif VERSION == VERSION_JPN
-    "Press \203\237. ", "", "", "", "", "\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Press \203\237. ", "", "", "", "",
+    "\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #else
-    "Press the A Button on the Controller to be adjusted. Press the B Button to finish.", "", "", "", "", "\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Press the A Button on the Controller to be adjusted. Press the B Button to finish.", "", "", "", "",
+    "\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #endif
 };
 
 char *option_captions_rotate_stick[6] = {
 #if VERSION == VERSION_PAL
-    "Rotate the Control Stick one full revolution.", "Bewege den Control Stick einmal im Kreis.", "R\351alisez un cercle complet avec le Stick directionnel.", "Da un giro completo con el Stick de Control.", "Ruota completamente il Control Stick.", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\202\360\210\352\224t\202\311\211\361\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Rotate the Control Stick one full revolution.", "Bewege den Control Stick einmal im Kreis.",
+    "R\351alisez un cercle complet avec le Stick directionnel.", "Da un giro completo con el Stick de Control.",
+    "Ruota completamente il Control Stick.",
+    "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\202\360\210\352\224t\202\311\211\361\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #elif VERSION == VERSION_JPN
-    "round stick", "", "", "", "", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\202\360\210\352\224t\202\311\211\361\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "round stick", "", "", "", "",
+    "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\202\360\210\352\224t\202\311\211\361\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #else
-    "Rotate the Control Stick one full revolution.", "", "", "", "", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\202\360\210\352\224t\202\311\211\361\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Rotate the Control Stick one full revolution.", "", "", "", "",
+    "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\202\360\210\352\224t\202\311\211\361\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #endif
 };
 
 char *option_captions_adjust_wheel[6] = {
 #if VERSION == VERSION_PAL
-    "Please adjust the steering wheel.", "Bitte justiere dein Lenkrad.", "Ajustez le volant \340 retour de force.", "Configura el volante.", "Regola il volante.", "\203n\203\223\203h\203\213\202\314\222\262\220\256\202\360\215s\202\310\202\301\202\304\202\255\202\276\202\263\202\242\201B",
+    "Please adjust the steering wheel.", "Bitte justiere dein Lenkrad.", "Ajustez le volant \340 retour de force.",
+    "Configura el volante.", "Regola il volante.",
+    "\203n\203\223\203h\203\213\202\314\222\262\220\256\202\360\215s\202\310\202\301\202\304\202\255\202\276\202\263\202\242\201B",
 #elif VERSION == VERSION_JPN
-    "handle check", "", "", "", "", "\203n\203\223\203h\203\213\202\314\222\262\220\256\202\360\215s\202\310\202\301\202\304\202\255\202\276\202\263\202\242\201B",
+    "handle check", "", "", "", "",
+    "\203n\203\223\203h\203\213\202\314\222\262\220\256\202\360\215s\202\310\202\301\202\304\202\255\202\276\202\263\202\242\201B",
 #else
-    "Please adjust the steering wheel.", "", "", "", "", "\203n\203\223\203h\203\213\202\314\222\262\220\256\202\360\215s\202\310\202\301\202\304\202\255\202\276\202\263\202\242\201B",
+    "Please adjust the steering wheel.", "", "", "", "",
+    "\203n\203\223\203h\203\213\202\314\222\262\220\256\202\360\215s\202\310\202\301\202\304\202\255\202\276\202\263\202\242\201B",
 #endif
 };
 
 char *option_captions_return_to_defaults[6] = {
 #if VERSION == VERSION_PAL
-    "Return to the default settings?", "Auf Voreinstellungen zur\374cksetzen?", "Utiliser les param\350tres par d\351faut?", "\277Quieres volver a la configuraci\363n\npredeterminada?", "Torna alle impostazioni originali?", "\217\211\212\372\220\335\222\350\202\311\226\337\202\265\202\334\202\267\202\251\201H",
+    "Return to the default settings?", "Auf Voreinstellungen zur\374cksetzen?",
+    "Utiliser les param\350tres par d\351faut?", "\277Quieres volver a la configuraci\363n\npredeterminada?",
+    "Torna alle impostazioni originali?", "\217\211\212\372\220\335\222\350\202\311\226\337\202\265\202\334\202\267\202\251\201H",
 #elif VERSION == VERSION_JPN
     "init ok? ", "", "", "", "", "\217\211\212\372\220\335\222\350\202\311\226\337\202\265\202\334\202\267\202\251\201H",
 #else
-    "Return to the default settings?", "", "", "", "", "\217\211\212\372\220\335\222\350\202\311\226\337\202\265\202\334\202\267\202\251\201H",
+    "Return to the default settings?", "", "", "", "",
+    "\217\211\212\372\220\335\222\350\202\311\226\337\202\265\202\334\202\267\202\251\201H",
 #endif
 };
 
 char *option_captions_select_controller[6] = {
 #if VERSION == VERSION_PAL
-    "Select the Controller to be changed using either \203\255 or \203\265.", "W\344hle den Controller, dessen Einstellungen ver\344ndert werden sollen, entweder mit \203\255 oder \203\265.", "S\351lectionnez la manette \340 modifier avec \203\255 ou \203\265.", "Selecciona el mando que quieres configurar utilizando \203\255 o \203\265.", "Seleziona il controller da cambiare utilizzando O o \203\265.", "\203\255\202\251\203\265\202\305\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
+    "Select the Controller to be changed using either \203\255 or \203\265.",
+    "W\344hle den Controller, dessen Einstellungen ver\344ndert werden sollen, entweder mit \203\255 oder \203\265.",
+    "S\351lectionnez la manette \340 modifier avec \203\255 ou \203\265.",
+    "Selecciona el mando que quieres configurar utilizando \203\255 o \203\265.",
+    "Seleziona il controller da cambiare utilizzando O o \203\265.",
+    "\203\255\202\251\203\265\202\305\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
 #elif VERSION == VERSION_JPN
-    "Please choice. ", "", "", "", "", "\203\255\202\251\203\265\202\305\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
+    "Please choice. ", "", "", "", "",
+    "\203\255\202\251\203\265\202\305\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
 #else
-    "Select the Controller to be changed using either \203\255 or \203\265.", "", "", "", "", "\203\255\202\251\203\265\202\305\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
+    "Select the Controller to be changed using either \203\255 or \203\265.", "", "", "", "",
+    "\203\255\202\251\203\265\202\305\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
 #endif
 };
 
 char *option_captions_change_rumble_help[6] = {
 #if VERSION == VERSION_PAL
-    "Move \203\255 or \203\265 Left or Right to change Rumble settings.", "Bewege \203\255 oder \203\265 nach links oder rechts, um die Rumble-Einstellungen zu \344ndern.", "Utilisez \203\255 ou \203\265 pour param\351trer la fonction vibration.", "Mueve \203\255 o \203\265 a derecha o izquierda para configurar la funci\363n de vibraci\363n.", "Muovi \203\255 o \203\265 a sinistra e a destra per modificare il Rumble.", "\203\255\202\251\203\265\202\314\215\266\211E\202\305\220U\223\256\202\314\220\335\222\350\202\360\225\317\215X\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Move \203\255 or \203\265 Left or Right to change Rumble settings.",
+    "Bewege \203\255 oder \203\265 nach links oder rechts, um die Rumble-Einstellungen zu \344ndern.",
+    "Utilisez \203\255 ou \203\265 pour param\351trer la fonction vibration.",
+    "Mueve \203\255 o \203\265 a derecha o izquierda para configurar la funci\363n de vibraci\363n.",
+    "Muovi \203\255 o \203\265 a sinistra e a destra per modificare il Rumble.",
+    "\203\255\202\251\203\265\202\314\215\266\211E\202\305\220U\223\256\202\314\220\335\222\350\202\360\225\317\215X\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #elif VERSION == VERSION_JPN
-    "Please choice. ", "", "", "", "", "\203\255\202\251\203\265\202\314\215\266\211E\202\305\220U\223\256\202\314\220\335\222\350\202\360\225\317\215X\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Please choice. ", "", "", "", "",
+    "\203\255\202\251\203\265\202\314\215\266\211E\202\305\220U\223\256\202\314\220\335\222\350\202\360\225\317\215X\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #else
-    "Move \203\255 or \203\265 Left or Right to change Rumble settings.", "", "", "", "", "\203\255\202\251\203\265\202\314\215\266\211E\202\305\220U\223\256\202\314\220\335\222\350\202\360\225\317\215X\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Move \203\255 or \203\265 Left or Right to change Rumble settings.", "", "", "", "",
+    "\203\255\202\251\203\265\202\314\215\266\211E\202\305\220U\223\256\202\314\220\335\222\350\202\360\225\317\215X\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #endif
 };
 
 char *option_captions_controller_disconnected[6] = {
 #if VERSION == VERSION_PAL
-    "The Controller has been disconnected.\n Reconnect the Controller in Socket %d or\n press the A Button on another.", "Der Controller ist nicht angeschlossen.\nSchlie\337e den Controller an eine der Anschlussbuchsen\nf\374r Controller 1-4 an oder dr\374cke den A-Knopf\neines anderen Controllers.", "La manette a \351t\351 d\351branch\351e.\nRebranchez-la dans un des ports ou appuyez sur le\nbouton A d'une autre manette.", "No se detecta ning\372n mando. Inserta el mando\nen el Puerto del Mando 1 - 4 o bien pulsa el\nBot\363n A de otro mando.", "Il controller \350 scollegato. Collegalo nuovamente\nalla presa per controller 1 -4 o premi il\npulsante A su un altro controller.", "\203R\203\223\203g\203\215\201[\203\211\202\252\212O\202\263\202\352\202\334\202\265\202\275\201B\n\203R\203\223\203g\203\215\201[\203\211\203|\201[\203g%d\202\311\202\263\202\265\202\310\202\250\202\267\202\251\201A\n\221\274\202\314\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\203{\203^\203\223\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "The Controller has been disconnected.\n Reconnect the Controller in Socket %d or\n"
+    " press the A Button on another.",
+    "Der Controller ist nicht angeschlossen.\nSchlie\337e den Controller an eine der Anschlussbuchsen\n"
+    "f\374r Controller 1-4 an oder dr\374cke den A-Knopf\neines anderen Controllers.",
+    "La manette a \351t\351 d\351branch\351e.\nRebranchez-la dans un des ports ou appuyez sur le\n"
+    "bouton A d'une autre manette.",
+    "No se detecta ning\372n mando. Inserta el mando\nen el Puerto del Mando 1 - 4 o bien pulsa el\n"
+    "Bot\363n A de otro mando.",
+    "Il controller \350 scollegato. Collegalo nuovamente\nalla presa per controller 1 -4 o premi il\n"
+    "pulsante A su un altro controller.",
+    "\203R\203\223\203g\203\215\201[\203\211\202\252\212O\202\263\202\352\202\334\202\265\202\275\201B\n"
+    "\203R\203\223\203g\203\215\201[\203\211\203|\201[\203g%d\202\311\202\263\202\265\202\310\202\250\202\267\202\251\201A\n"
+    "\221\274\202\314\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\203{\203^\203\223\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #elif VERSION == VERSION_JPN
-    "", "", "", "", "", "\203R\203\223\203g\203\215\201[\203\211\202\252\212O\202\263\202\352\202\334\202\265\202\275\201B\n\203R\203\223\203g\203\215\201[\203\211\203|\201[\203g%d\202\311\202\263\202\265\202\310\202\250\202\267\202\251\201A\n\221\274\202\314\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\203{\203^\203\223\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "", "", "", "", "",
+    "\203R\203\223\203g\203\215\201[\203\211\202\252\212O\202\263\202\352\202\334\202\265\202\275\201B\n"
+    "\203R\203\223\203g\203\215\201[\203\211\203|\201[\203g%d\202\311\202\263\202\265\202\310\202\250\202\267\202\251\201A\n"
+    "\221\274\202\314\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\203{\203^\203\223\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #else
-    "The Controller has been disconnected.\n Reconnect the Controller in Socket %d or\n press the A Button on another.", "", "", "", "", "\203R\203\223\203g\203\215\201[\203\211\202\252\212O\202\263\202\352\202\334\202\265\202\275\201B\n\203R\203\223\203g\203\215\201[\203\211\203|\201[\203g%d\202\311\202\263\202\265\202\310\202\250\202\267\202\251\201A\n\221\274\202\314\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\203{\203^\203\223\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "The Controller has been disconnected.\n Reconnect the Controller in Socket %d or\n"
+    " press the A Button on another.", "", "", "", "",
+    "\203R\203\223\203g\203\215\201[\203\211\202\252\212O\202\263\202\352\202\334\202\265\202\275\201B\n"
+    "\203R\203\223\203g\203\215\201[\203\211\203|\201[\203g%d\202\311\202\263\202\265\202\310\202\250\202\267\202\251\201A\n"
+    "\221\274\202\314\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\203{\203^\203\223\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #endif
 };
 
@@ -462,57 +529,97 @@ char *option_captions_no[6] = {
 
 char *option_captions_change_option_settings[6] = {
 #if VERSION == VERSION_PAL
-    "Change Option Settings", "Optionen \344ndern", "Changer les options", "Cambia la configuraci\363n.", "Modifica opzioni", "\203I\203v\203V\203\207\203\223\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B",
+    "Change Option Settings", "Optionen \344ndern", "Changer les options", "Cambia la configuraci\363n.",
+    "Modifica opzioni", "\203I\203v\203V\203\207\203\223\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B",
 #elif VERSION == VERSION_JPN
     "", "", "", "", "", "\203I\203v\203V\203\207\203\223\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B",
 #else
-    "Change Option Settings", "", "", "", "", "\203I\203v\203V\203\207\203\223\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B",
+    "Change Option Settings", "", "", "", "",
+    "\203I\203v\203V\203\207\203\223\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B",
 #endif
 };
 
 char *option_captions_adjust_calibration[6] = {
 #if VERSION == VERSION_PAL
-    "Adjust the Calibration.\nPress the A Button on the Controller\nyou want adjusted.", "Kalibrierung einstellen.\nDr\374cke den A-Knopf des Controllers,\nden du justieren m\366chtest.", "Calibrage des manettes.\nAppuyez sur le bouton A de la manette\nque vous voulez calibrer. ", "Calibra el mando. S\363lo tienes que pulsar\nel Bot\363n A del mando que quieras ajustar.", "Regola Calibrazione Premi il\npulsante A del controller da regolare.", "\203R\203\223\203g\203\215\201[\203\211\202\314\203L\203\203\203\212\203u\203\214\201[\203V\203\207\203\223\202\360\215s\202\310\202\242\202\334\202\267\201B\n\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Adjust the Calibration.\nPress the A Button on the Controller\nyou want adjusted.",
+    "Kalibrierung einstellen.\nDr\374cke den A-Knopf des Controllers,\nden du justieren m\366chtest.",
+    "Calibrage des manettes.\nAppuyez sur le bouton A de la manette\nque vous voulez calibrer. ",
+    "Calibra el mando. S\363lo tienes que pulsar\nel Bot\363n A del mando que quieras ajustar.",
+    "Regola Calibrazione Premi il\npulsante A del controller da regolare.",
+    "\203R\203\223\203g\203\215\201[\203\211\202\314\203L\203\203\203\212\203u\203\214\201[\203V\203\207\203\223\202\360\215s\202\310\202\242\202\334\202\267\201B\n"
+    "\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #elif VERSION == VERSION_JPN
-    "", "", "", "", "", "\203R\203\223\203g\203\215\201[\203\211\202\314\203L\203\203\203\212\203u\203\214\201[\203V\203\207\203\223\202\360\215s\202\310\202\242\202\334\202\267\201B\n\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "", "", "", "", "",
+    "\203R\203\223\203g\203\215\201[\203\211\202\314\203L\203\203\203\212\203u\203\214\201[\203V\203\207\203\223\202\360\215s\202\310\202\242\202\334\202\267\201B\n"
+    "\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #else
-    "Adjust the Calibration.\nPress the A Button on the Controller\nyou want adjusted.", "", "", "", "", "\203R\203\223\203g\203\215\201[\203\211\202\314\203L\203\203\203\212\203u\203\214\201[\203V\203\207\203\223\202\360\215s\202\310\202\242\202\334\202\267\201B\n\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Adjust the Calibration.\nPress the A Button on the Controller\nyou want adjusted.", "", "", "", "",
+    "\203R\203\223\203g\203\215\201[\203\211\202\314\203L\203\203\203\212\203u\203\214\201[\203V\203\207\203\223\202\360\215s\202\310\202\242\202\334\202\267\201B\n"
+    "\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #endif
 };
 
 char *option_captions_customize_controller[6] = {
 #if VERSION == VERSION_PAL
-    "Customize the Controller.\nPress the A Button on the Controller to be adjusted.", "Stelle den Controller ein. Dr\374cke auf dem Controller,\nder eingestellt werden soll, den A-Knopf.", "Personnaliser la manette. Appuyez sur le bouton A\nde la manette qui doit \352tre modifi\351e.", "Personaliza el mando. Pulsa el Bot\363n A\ndel mando que quieres ajustar.", "Personalizza il controller.\nPremi il pulsante A del controller da regolare.", "\203R\203\223\203g\203\215\201[\203\211\202\314\203J\203X\203^\203}\203C\203Y\202\360\215s\202\310\202\242\202\334\202\267\201B\n\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Customize the Controller.\nPress the A Button on the Controller to be adjusted.",
+    "Stelle den Controller ein. Dr\374cke auf dem Controller,\nder eingestellt werden soll, den A-Knopf.",
+    "Personnaliser la manette. Appuyez sur le bouton A\nde la manette qui doit \352tre modifi\351e.",
+    "Personaliza el mando. Pulsa el Bot\363n A\ndel mando que quieres ajustar.",
+    "Personalizza il controller.\nPremi il pulsante A del controller da regolare.",
+    "\203R\203\223\203g\203\215\201[\203\211\202\314\203J\203X\203^\203}\203C\203Y\202\360\215s\202\310\202\242\202\334\202\267\201B\n"
+    "\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #elif VERSION == VERSION_JPN
-    "", "", "", "", "", "\203R\203\223\203g\203\215\201[\203\211\202\314\203J\203X\203^\203}\203C\203Y\202\360\215s\202\310\202\242\202\334\202\267\201B\n\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "", "", "", "", "",
+    "\203R\203\223\203g\203\215\201[\203\211\202\314\203J\203X\203^\203}\203C\203Y\202\360\215s\202\310\202\242\202\334\202\267\201B\n"
+    "\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #else
-    "Customize the Controller.\nPress the A Button on the Controller to be adjusted.", "", "", "", "", "\203R\203\223\203g\203\215\201[\203\211\202\314\203J\203X\203^\203}\203C\203Y\202\360\215s\202\310\202\242\202\334\202\267\201B\n\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Customize the Controller.\nPress the A Button on the Controller to be adjusted.", "", "", "", "",
+    "\203R\203\223\203g\203\215\201[\203\211\202\314\203J\203X\203^\203}\203C\203Y\202\360\215s\202\310\202\242\202\334\202\267\201B\n"
+    "\225\317\215X\202\267\202\351\203R\203\223\203g\203\215\201[\203\211\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #endif
 };
 
 char *option_captions_rumble_settings[6] = {
 #if VERSION == VERSION_PAL
-    "Controller Rumble settings. Press the A\nButton to adjust the selected controller.", "Rumble-Einstellungen des Controllers.\nDr\374cke den A-Knopf, um den Controller auszuw\344hlen.", "Fonction vibration. Appuyez sur le\nbouton A pour param\351trer la manette s\351lectionn\351e.", "Configura la funci\363n de vibraci\363n. Pulsa el\nbot\363n A para ajustar el mando seleccionado.", "Attiva e disattiva il Rumble. Premi il\npulsante A per regolare il controller selezionato.", "\203R\203\223\203g\203\215\201[\203\211\202\314\220U\223\256\202\314\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B\n\203R\203\223\203g\203\215\201[\203\211\202\360\221I\202\361\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Controller Rumble settings. Press the A\nButton to adjust the selected controller.",
+    "Rumble-Einstellungen des Controllers.\nDr\374cke den A-Knopf, um den Controller auszuw\344hlen.",
+    "Fonction vibration. Appuyez sur le\nbouton A pour param\351trer la manette s\351lectionn\351e.",
+    "Configura la funci\363n de vibraci\363n. Pulsa el\nbot\363n A para ajustar el mando seleccionado.",
+    "Attiva e disattiva il Rumble. Premi il\npulsante A per regolare il controller selezionato.",
+    "\203R\203\223\203g\203\215\201[\203\211\202\314\220U\223\256\202\314\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B\n"
+    "\203R\203\223\203g\203\215\201[\203\211\202\360\221I\202\361\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #elif VERSION == VERSION_JPN
-    "", "", "", "", "", "\203R\203\223\203g\203\215\201[\203\211\202\314\220U\223\256\202\314\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B\n\203R\203\223\203g\203\215\201[\203\211\202\360\221I\202\361\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "", "", "", "", "",
+    "\203R\203\223\203g\203\215\201[\203\211\202\314\220U\223\256\202\314\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B\n"
+    "\203R\203\223\203g\203\215\201[\203\211\202\360\221I\202\361\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #else
-    "Controller Rumble Settings.\n Press the A Button to select the Controller.", "", "", "", "", "\203R\203\223\203g\203\215\201[\203\211\202\314\220U\223\256\202\314\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B\n\203R\203\223\203g\203\215\201[\203\211\202\360\221I\202\361\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Controller Rumble Settings.\n Press the A Button to select the Controller.", "", "", "", "",
+    "\203R\203\223\203g\203\215\201[\203\211\202\314\220U\223\256\202\314\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B\n"
+    "\203R\203\223\203g\203\215\201[\203\211\202\360\221I\202\361\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #endif
 };
 
 char *option_captions_change_rumble_title[6] = {
 #if VERSION == VERSION_PAL
-    "Move \203\255 or \203\265 Left or Right to change Rumble settings.", "Bewege \203\255 oder \203\265 nach links oder rechts, um die\nRumble-Einstellungen zu \344ndern.", "Utilisez \203\255 ou \203\265 pour param\351trer la fonction vibration.", "Mueve \203\255 o \203\265 a derecha o izquierda para configurar\nla funci\363n de vibraci\363n.", "Muovi \203\255 o \203\265 a sinistra e a destra per\nmodificare il Rumble.", "\203\255\202\251\203\265\202\314\215\266\211E\202\305\220U\223\256\202\314\220\335\222\350\202\360\225\317\215X\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Move \203\255 or \203\265 Left or Right to change Rumble settings.",
+    "Bewege \203\255 oder \203\265 nach links oder rechts, um die\nRumble-Einstellungen zu \344ndern.",
+    "Utilisez \203\255 ou \203\265 pour param\351trer la fonction vibration.",
+    "Mueve \203\255 o \203\265 a derecha o izquierda para configurar\nla funci\363n de vibraci\363n.",
+    "Muovi \203\255 o \203\265 a sinistra e a destra per\nmodificare il Rumble.",
+    "\203\255\202\251\203\265\202\314\215\266\211E\202\305\220U\223\256\202\314\220\335\222\350\202\360\225\317\215X\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #elif VERSION == VERSION_JPN
-    "", "", "", "", "", "\203\255\202\251\203\265\202\314\215\266\211E\202\305\220U\223\256\202\314\220\335\222\350\202\360\225\317\215X\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "", "", "", "", "",
+    "\203\255\202\251\203\265\202\314\215\266\211E\202\305\220U\223\256\202\314\220\335\222\350\202\360\225\317\215X\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #else
-    "Move \203\255 or \203\265 Left or Right to change Rumble settings.", "", "", "", "", "\203\255\202\251\203\265\202\314\215\266\211E\202\305\220U\223\256\202\314\220\335\222\350\202\360\225\317\215X\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Move \203\255 or \203\265 Left or Right to change Rumble settings.", "", "", "", "",
+    "\203\255\202\251\203\265\202\314\215\266\211E\202\305\220U\223\256\202\314\220\335\222\350\202\360\225\317\215X\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 #endif
 };
 
 char *option_captions_save_changes[6] = {
 #if VERSION == VERSION_PAL
-    "Save changes?", "\304nderungen speichern?", "Sauvegarder les changements?", "\277Quieres guardar los cambios?", "Salva i cambiamenti?", "\225\317\215X\202\360\225\333\221\266\202\265\202\334\202\267\202\251\201H",
+    "Save changes?", "\304nderungen speichern?", "Sauvegarder les changements?", "\277Quieres guardar los cambios?",
+    "Salva i cambiamenti?", "\225\317\215X\202\360\225\333\221\266\202\265\202\334\202\267\202\251\201H",
 #elif VERSION == VERSION_JPN
     "", "", "", "", "", "\225\317\215X\202\360\225\333\221\266\202\265\202\334\202\267\202\251\201H",
 #else
@@ -522,7 +629,8 @@ char *option_captions_save_changes[6] = {
 
 char *option_captions_is_this_ok[6] = {
 #if VERSION == VERSION_PAL
-    "Is this OK?", "Ist das so in Ordnung?", "OK?", "\277Continuar?", "Va bene cos\354?", "\202\261\202\352\202\305\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H",
+    "Is this OK?", "Ist das so in Ordnung?", "OK?", "\277Continuar?", "Va bene cos\354?",
+    "\202\261\202\352\202\305\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H",
 #elif VERSION == VERSION_JPN
     "", "", "", "", "", "\202\261\202\352\202\305\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H",
 #else
@@ -552,41 +660,56 @@ char *option_captions_rumble_off[6] = {
 
 char *option_captions_controller_settings[6] = {
 #if VERSION == VERSION_PAL
-    "Change Controller Settings", "Controller-Einstellungen \344ndern", "Changer les param\350tres de la manette", "Cambia la configuraci\363n del mando", "Cambia impostazioni controller", "\203R\203\223\203g\203\215\201[\203\211\202\314\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B",
+    "Change Controller Settings", "Controller-Einstellungen \344ndern", "Changer les param\350tres de la manette",
+    "Cambia la configuraci\363n del mando", "Cambia impostazioni controller",
+    "\203R\203\223\203g\203\215\201[\203\211\202\314\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B",
 #elif VERSION == VERSION_JPN
     "", "", "", "", "", "\203R\203\223\203g\203\215\201[\203\211\202\314\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B",
 #else
-    "Change Controller Settings", "", "", "", "", "\203R\203\223\203g\203\215\201[\203\211\202\314\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B",
+    "Change Controller Settings", "", "", "", "",
+    "\203R\203\223\203g\203\215\201[\203\211\202\314\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B",
 #endif
 };
 
 char *option_captions_manage_memory_card[6] = {
 #if VERSION == VERSION_PAL
-    "Manage Memory Card", "Memory Card (Speicherkarte) verwalten", "G\351rer la Memory Card (carte m\351moire)", "Reorganiza la Memory Card (tarjeta de memoria).", "Organizza Memory Card (Scheda Memoria)", "\203\201\203\202\203\212\201[\203J\201[\203h\202\314\212\307\227\235\202\360\215s\202\310\202\242\202\334\202\267\201B",
+    "Manage Memory Card", "Memory Card (Speicherkarte) verwalten", "G\351rer la Memory Card (carte m\351moire)",
+    "Reorganiza la Memory Card (tarjeta de memoria).", "Organizza Memory Card (Scheda Memoria)",
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\314\212\307\227\235\202\360\215s\202\310\202\242\202\334\202\267\201B",
 #elif VERSION == VERSION_JPN
-    "", "", "", "", "", "\203\201\203\202\203\212\201[\203J\201[\203h\202\314\212\307\227\235\202\360\215s\202\310\202\242\202\334\202\267\201B",
+    "", "", "", "", "",
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\314\212\307\227\235\202\360\215s\202\310\202\242\202\334\202\267\201B",
 #else
-    "Manage Memory Card", "", "", "", "", "\203\201\203\202\203\212\201[\203J\201[\203h\202\314\212\307\227\235\202\360\215s\202\310\202\242\202\334\202\267\201B",
+    "Manage Memory Card", "", "", "", "",
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\314\212\307\227\235\202\360\215s\202\310\202\242\202\334\202\267\201B",
 #endif
 };
 
 char *option_captions_screen_settings[6] = {
 #if VERSION == VERSION_PAL
-    "Select Screen Settings.", "W\344hle Bildschirmeinstellungen.", "Type d'\351cran", "Selecciona una configuraci\363n de pantalla.", "Seleziona impostazioni schermo.", "\211\346\226\312\203\202\201[\203h\202\314\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B",
+    "Select Screen Settings.", "W\344hle Bildschirmeinstellungen.", "Type d'\351cran",
+    "Selecciona una configuraci\363n de pantalla.", "Seleziona impostazioni schermo.",
+    "\211\346\226\312\203\202\201[\203h\202\314\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B",
 #elif VERSION == VERSION_JPN
     "", "", "", "", "", "\211\346\226\312\203\202\201[\203h\202\314\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B",
 #else
-    "Select Screen Settings ", "", "", "", "", "\211\346\226\312\203\202\201[\203h\202\314\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B",
+    "Select Screen Settings ", "", "", "", "",
+    "\211\346\226\312\203\202\201[\203h\202\314\220\335\222\350\202\360\215s\202\310\202\242\202\334\202\267\201B",
 #endif
 };
 
 char *option_captions_choose_mode[6] = {
 #if VERSION == VERSION_PAL
-    "Use \203\255 or \203\265 to choose a mode.", "Mit \203\255 oder \203\265 kannst du den Modus w\344hlen.", "Choisissez avec \203\255 ou \203\265.", "Utiliza \203\255 o \203\265 para seleccionar un modo.", "Usa \203\255 o \203\265 per scegliere una modalit\340.", "\203\255\202\251\203\265\202\314\215\266\211E\202\305\203\202\201[\203h\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
+    "Use \203\255 or \203\265 to choose a mode.", "Mit \203\255 oder \203\265 kannst du den Modus w\344hlen.",
+    "Choisissez avec \203\255 ou \203\265.", "Utiliza \203\255 o \203\265 para seleccionar un modo.",
+    "Usa \203\255 o \203\265 per scegliere una modalit\340.",
+    "\203\255\202\251\203\265\202\314\215\266\211E\202\305\203\202\201[\203h\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
 #elif VERSION == VERSION_JPN
-    "", "", "", "", "", "\203\255\202\251\203\265\202\314\215\266\211E\202\305\203\202\201[\203h\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
+    "", "", "", "", "",
+    "\203\255\202\251\203\265\202\314\215\266\211E\202\305\203\202\201[\203h\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
 #else
-    "Use \203\255 or \203\265 to choose a mode ", "", "", "", "", "\203\255\202\251\203\265\202\314\215\266\211E\202\305\203\202\201[\203h\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
+    "Use \203\255 or \203\265 to choose a mode ", "", "", "", "",
+    "\203\255\202\251\203\265\202\314\215\266\211E\202\305\203\202\201[\203h\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
 #endif
 };
 
@@ -612,21 +735,66 @@ char *option_captions_wide_screen[6] = {
 
 char *option_captions_calibrate_circle[6] = {
 #if VERSION == VERSION_PAL
-    "Move the Control Stick around in a circle until the figures on the left side\ndo not change.Adjust play using the \203\265 Control Pad. Press the X Button\nto return to the default settings.", "Bewege den Control Stick im Kreis bis die Symbole auf der linken Seite sich\nnicht mehr ver\344ndern. Mit \203\265 kannst du weitere Justierungen vornehmen.\nDr\374cke den X-Knopf, um die Einstellungen zur\374ckzusetzen.", "Avec \203\255, agrandissez au maximum le cercle se trouvant \340 gauche.\nAjustez le jeu de la manette avec \203\265. Appuyez sur le bouton X\npour retrouver les valeurs par d\351faut.", "Mueve el Stick de Control en circulo hasta que la figura a la izquierda de\nla pantalla no cambie. Ajusta la sensibilidad utilizando \203\265. Pulsa el\nBot\363n X para restaurar la configuraci\363n predeterminada.", "Muovi in cerchio il Control Stick finch\351 la figura sulla sinistra non\nraggiunge la grandezza massima. Regola la sensibilit\340 con la pulsantiera\ndi comando \203\265. Premi il pulsante X per tornare alle impostazioni originali.", "\215\266\221\244\202\314\220}\214`\202\252\225\317\211\273\202\265\202\310\202\255\202\310\202\351\202\334\202\305\203\255\202\360\210\352\224t\202\311\211\361\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\203\265\202\305\227V\202\321\202\360\222\262\220\256\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\203\264\202\305\217\211\212\372\220\335\222\350\202\311\226\337\202\271\202\334\202\267\201B",
+    "Move the Control Stick around in a circle until the figures on the left side\n"
+    "do not change.Adjust play using the \203\265 Control Pad. Press the X Button\n"
+    "to return to the default settings.",
+    "Bewege den Control Stick im Kreis bis die Symbole auf der linken Seite sich\n"
+    "nicht mehr ver\344ndern. Mit \203\265 kannst du weitere Justierungen vornehmen.\n"
+    "Dr\374cke den X-Knopf, um die Einstellungen zur\374ckzusetzen.",
+    "Avec \203\255, agrandissez au maximum le cercle se trouvant \340 gauche.\n"
+    "Ajustez le jeu de la manette avec \203\265. Appuyez sur le bouton X\n" "pour retrouver les valeurs par d\351faut.",
+    "Mueve el Stick de Control en circulo hasta que la figura a la izquierda de\n"
+    "la pantalla no cambie. Ajusta la sensibilidad utilizando \203\265. Pulsa el\n"
+    "Bot\363n X para restaurar la configuraci\363n predeterminada.",
+    "Muovi in cerchio il Control Stick finch\351 la figura sulla sinistra non\n"
+    "raggiunge la grandezza massima. Regola la sensibilit\340 con la pulsantiera\n"
+    "di comando \203\265. Premi il pulsante X per tornare alle impostazioni originali.",
+    "\215\266\221\244\202\314\220}\214`\202\252\225\317\211\273\202\265\202\310\202\255\202\310\202\351\202\334\202\305\203\255\202\360\210\352\224t\202\311\211\361\202\265\202\304\202\255\202\276\202\263\202\242\201B\n"
+    "\203\265\202\305\227V\202\321\202\360\222\262\220\256\202\265\202\304\202\255\202\276\202\263\202\242\201B\n"
+    "\203\264\202\305\217\211\212\372\220\335\222\350\202\311\226\337\202\271\202\334\202\267\201B",
 #elif VERSION == VERSION_JPN
-    "", "", "", "", "", "\215\266\221\244\202\314\220}\214`\202\252\225\317\211\273\202\265\202\310\202\255\202\310\202\351\202\334\202\305\203\255\202\360\210\352\224t\202\311\211\361\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\203\265\202\305\227V\202\321\202\360\222\262\220\256\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\203\264\202\305\217\211\212\372\220\335\222\350\202\311\226\337\202\271\202\334\202\267\201B",
+    "", "", "", "", "",
+    "\215\266\221\244\202\314\220}\214`\202\252\225\317\211\273\202\265\202\310\202\255\202\310\202\351\202\334\202\305\203\255\202\360\210\352\224t\202\311\211\361\202\265\202\304\202\255\202\276\202\263\202\242\201B\n"
+    "\203\265\202\305\227V\202\321\202\360\222\262\220\256\202\265\202\304\202\255\202\276\202\263\202\242\201B\n"
+    "\203\264\202\305\217\211\212\372\220\335\222\350\202\311\226\337\202\271\202\334\202\267\201B",
 #else
-    "Move the Control Stick around in a circle until the figures on the\n left side do not change. Adjust play using the \203\265 Control Pad.\n Press the X Button to return to the default settings.", "", "", "", "", "\215\266\221\244\202\314\220}\214`\202\252\225\317\211\273\202\265\202\310\202\255\202\310\202\351\202\334\202\305\203\255\202\360\210\352\224t\202\311\211\361\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\203\265\202\305\227V\202\321\202\360\222\262\220\256\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\203\264\202\305\217\211\212\372\220\335\222\350\202\311\226\337\202\271\202\334\202\267\201B",
+    "Move the Control Stick around in a circle until the figures on the\n"
+    " left side do not change. Adjust play using the \203\265 Control Pad.\n"
+    " Press the X Button to return to the default settings.", "", "", "", "",
+    "\215\266\221\244\202\314\220}\214`\202\252\225\317\211\273\202\265\202\310\202\255\202\310\202\351\202\334\202\305\203\255\202\360\210\352\224t\202\311\211\361\202\265\202\304\202\255\202\276\202\263\202\242\201B\n"
+    "\203\265\202\305\227V\202\321\202\360\222\262\220\256\202\265\202\304\202\255\202\276\202\263\202\242\201B\n"
+    "\203\264\202\305\217\211\212\372\220\335\222\350\202\311\226\337\202\271\202\334\202\267\201B",
 #endif
 };
 
 char *option_captions_calibrate_wheel[6] = {
 #if VERSION == VERSION_PAL
-    "Turn the steering wheel Left and Right and press\nthe A Button at the point you want to set as the\n limit. Use the L and R Buttons to adjust game play. ", " Bewege das Lenkrad nach rechts und links und dr\374cke \n den A-Knopf an dem Punkt,  den du als Limit festlegen \n m\366chtest. Mit der L- und der R-Taste kannst du weitere \n Justierungen im Spiel vornehmen. ", "Tournez le volant de gauche \340 droite et appuyez sur \nle bouton A pour choisir le point de limite. Utilisez\nles boutons L et R pour ajuster le jeu \340 la direction. ", "Gira el volante a derecha o izquierda, y pulsa el\nBot\363n A en el punto que quieras establecer como\nl\355mite. Usa los Botones L y R para ajustar la sensibilidad.", "Gira il volante a sinistra e a destra e premi il\npulsante A nel punto che vuoi impostare come limite.\nUsa i pulsanti L e R per regolare il metodo di gioco.", "\203n\203\223\203h\203\213\202\360\215\266\211E\202\311\211\361\202\265\201A\214\300\212E\202\306\202\265\202\275\202\242\210\312\222u\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\202k\201\225\202q\203g\203\212\203K\201[\203{\203^\203\223\202\305\227V\202\321\202\360\222\262\220\256\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\203\264\202\305\217\211\212\372\220\335\222\350\202\311\226\337\202\271\202\334\202\267\201B",
+    "Turn the steering wheel Left and Right and press\nthe A Button at the point you want to set as the\n"
+    " limit. Use the L and R Buttons to adjust game play. ",
+    " Bewege das Lenkrad nach rechts und links und dr\374cke \n"
+    " den A-Knopf an dem Punkt,  den du als Limit festlegen \n"
+    " m\366chtest. Mit der L- und der R-Taste kannst du weitere \n Justierungen im Spiel vornehmen. ",
+    "Tournez le volant de gauche \340 droite et appuyez sur \n"
+    "le bouton A pour choisir le point de limite. Utilisez\n"
+    "les boutons L et R pour ajuster le jeu \340 la direction. ",
+    "Gira el volante a derecha o izquierda, y pulsa el\nBot\363n A en el punto que quieras establecer como\n"
+    "l\355mite. Usa los Botones L y R para ajustar la sensibilidad.",
+    "Gira il volante a sinistra e a destra e premi il\npulsante A nel punto che vuoi impostare come limite.\n"
+    "Usa i pulsanti L e R per regolare il metodo di gioco.",
+    "\203n\203\223\203h\203\213\202\360\215\266\211E\202\311\211\361\202\265\201A\214\300\212E\202\306\202\265\202\275\202\242\210\312\222u\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B\n"
+    "\202k\201\225\202q\203g\203\212\203K\201[\203{\203^\203\223\202\305\227V\202\321\202\360\222\262\220\256\202\265\202\304\202\255\202\276\202\263\202\242\201B\n"
+    "\203\264\202\305\217\211\212\372\220\335\222\350\202\311\226\337\202\271\202\334\202\267\201B",
 #elif VERSION == VERSION_JPN
-    "", "", "", "", "", "\203n\203\223\203h\203\213\202\360\215\266\211E\202\311\211\361\202\265\201A\214\300\212E\202\306\202\265\202\275\202\242\210\312\222u\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\202k\201\225\202q\203g\203\212\203K\201[\203{\203^\203\223\202\305\227V\202\321\202\360\222\262\220\256\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\203\264\202\305\217\211\212\372\220\335\222\350\202\311\226\337\202\271\202\334\202\267\201B",
+    "", "", "", "", "",
+    "\203n\203\223\203h\203\213\202\360\215\266\211E\202\311\211\361\202\265\201A\214\300\212E\202\306\202\265\202\275\202\242\210\312\222u\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B\n"
+    "\202k\201\225\202q\203g\203\212\203K\201[\203{\203^\203\223\202\305\227V\202\321\202\360\222\262\220\256\202\265\202\304\202\255\202\276\202\263\202\242\201B\n"
+    "\203\264\202\305\217\211\212\372\220\335\222\350\202\311\226\337\202\271\202\334\202\267\201B",
 #else
-    "Turn the steering wheel Left and Right and press\nthe A Button at the point you want to set as the\n limit. Use the L and R Buttons to adjust game play. ", "", "", "", "", "\203n\203\223\203h\203\213\202\360\215\266\211E\202\311\211\361\202\265\201A\214\300\212E\202\306\202\265\202\275\202\242\210\312\222u\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\202k\201\225\202q\203g\203\212\203K\201[\203{\203^\203\223\202\305\227V\202\321\202\360\222\262\220\256\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\203\264\202\305\217\211\212\372\220\335\222\350\202\311\226\337\202\271\202\334\202\267\201B",
+    "Turn the steering wheel Left and Right and press\nthe A Button at the point you want to set as the\n"
+    " limit. Use the L and R Buttons to adjust game play. ", "", "", "", "",
+    "\203n\203\223\203h\203\213\202\360\215\266\211E\202\311\211\361\202\265\201A\214\300\212E\202\306\202\265\202\275\202\242\210\312\222u\202\305\203\237\202\360\211\237\202\265\202\304\202\255\202\276\202\263\202\242\201B\n"
+    "\202k\201\225\202q\203g\203\212\203K\201[\203{\203^\203\223\202\305\227V\202\321\202\360\222\262\220\256\202\265\202\304\202\255\202\276\202\263\202\242\201B\n"
+    "\203\264\202\305\217\211\212\372\220\335\222\350\202\311\226\337\202\271\202\334\202\267\201B",
 #endif
 };
 
@@ -642,7 +810,8 @@ char *option_captions_before_correction[6] = {
 
 char *option_captions_after_correction[6] = {
 #if VERSION == VERSION_PAL
-    "After correction", "Nach der Korrektur", "Effet du calibrage", "Despu\351s del ajuste", "Dopo la correzione", "\225\342\220\263\214\343",
+    "After correction", "Nach der Korrektur", "Effet du calibrage", "Despu\351s del ajuste", "Dopo la correzione",
+    "\225\342\220\263\214\343",
 #elif VERSION == VERSION_JPN
     "", "", "", "", "", "\225\342\220\263\214\343",
 #else
@@ -652,23 +821,34 @@ char *option_captions_after_correction[6] = {
 
 #if VERSION == VERSION_PAL
 char *option_language_title[6] = {
-    "Please select the language", "W\344hle eine Sprache aus!", "Veuillez s\351lectionner votre langue.", "Selecciona el idioma.", "Seleziona la lingua", "\214\276\214\352\202\360\225\317\215X\202\265\202\334\202\267\201B",
+    "Please select the language", "W\344hle eine Sprache aus!", "Veuillez s\351lectionner votre langue.",
+    "Selecciona el idioma.", "Seleziona la lingua", "\214\276\214\352\202\360\225\317\215X\202\265\202\334\202\267\201B",
 };
 #endif
 
 char *option_captions_game_data_controls[6] = {
 #if VERSION == VERSION_PAL
-    "Game Data Controls\n Insert a Memory Card into Slot A.", "Spielstand-Daten-Verwaltung. Bitte stecke eine\nMemory Card (Speicherkarte) in Steckplatz A.", "Contr\364le des donn\351es de jeu. Ins\351rez une\nMemory Card (carte m\351moire) dans le Slot A.", "Controles de datos del juego.\nInserta una Memory Card (tarjeta\nde memoria) en la Ranura A.", "Gestione dati di gioco della\nMemory Card (Scheda Memoria) nello Slot A.", "\203Q\201[\203\200\203f\201[\203^\202\314\221\200\215\354\n\203\201\203\202\203\212\201[\203J\201[\203h\202\360\203X\203\215\203b\203g\202`\202\311\223\374\202\352\202\304\202\255\202\276\202\263\202\242\201B",
+    "Game Data Controls\n Insert a Memory Card into Slot A.",
+    "Spielstand-Daten-Verwaltung. Bitte stecke eine\nMemory Card (Speicherkarte) in Steckplatz A.",
+    "Contr\364le des donn\351es de jeu. Ins\351rez une\nMemory Card (carte m\351moire) dans le Slot A.",
+    "Controles de datos del juego.\nInserta una Memory Card (tarjeta\nde memoria) en la Ranura A.",
+    "Gestione dati di gioco della\nMemory Card (Scheda Memoria) nello Slot A.",
+    "\203Q\201[\203\200\203f\201[\203^\202\314\221\200\215\354\n"
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\360\203X\203\215\203b\203g\202`\202\311\223\374\202\352\202\304\202\255\202\276\202\263\202\242\201B",
 #elif VERSION == VERSION_JPN
-    "", "", "", "", "", "\203Q\201[\203\200\203f\201[\203^\202\314\212\307\227\235\n\203\201\203\202\203\212\201[\203J\201[\203h\202\360\203X\203\215\203b\203g\202`\202\311\223\374\202\352\202\304\202\255\202\276\202\263\202\242\201B",
+    "", "", "", "", "", "\203Q\201[\203\200\203f\201[\203^\202\314\212\307\227\235\n"
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\360\203X\203\215\203b\203g\202`\202\311\223\374\202\352\202\304\202\255\202\276\202\263\202\242\201B",
 #else
-    "Game Data Controls\nInsert a Memory Card into Slot A.", "", "", "", "", "\203Q\201[\203\200\203f\201[\203^\202\314\221\200\215\354\n\203\201\203\202\203\212\201[\203J\201[\203h\202\360\203X\203\215\203b\203g\202`\202\311\223\374\202\352\202\304\202\255\202\276\202\263\202\242\201B",
+    "Game Data Controls\nInsert a Memory Card into Slot A.", "", "", "", "",
+    "\203Q\201[\203\200\203f\201[\203^\202\314\221\200\215\354\n"
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\360\203X\203\215\203b\203g\202`\202\311\223\374\202\352\202\304\202\255\202\276\202\263\202\242\201B",
 #endif
 };
 
 char *option_captions_load_game_data[6] = {
 #if VERSION == VERSION_PAL
-    "Load Game Data", "Spiel laden", "Charger les donn\351es de jeu", "Cargar los datos del juego", "Carica dati di gioco", "\203Q\201[\203\200\203f\201[\203^\202\314\203\215\201[\203h",
+    "Load Game Data", "Spiel laden", "Charger les donn\351es de jeu", "Cargar los datos del juego",
+    "Carica dati di gioco", "\203Q\201[\203\200\203f\201[\203^\202\314\203\215\201[\203h",
 #elif VERSION == VERSION_JPN
     "", "", "", "", "", "\203Q\201[\203\200\203f\201[\203^\202\314\203\215\201[\203h",
 #else
@@ -678,7 +858,8 @@ char *option_captions_load_game_data[6] = {
 
 char *option_captions_save_game_data[6] = {
 #if VERSION == VERSION_PAL
-    "Save Game Data", "Spiel speichern", "Sauvegarder les donn\351es de jeu", "Guardar los datos del juego", "Salva dati di gioco", "\203Q\201[\203\200\203f\201[\203^\202\314\203Z\201[\203u",
+    "Save Game Data", "Spiel speichern", "Sauvegarder les donn\351es de jeu", "Guardar los datos del juego",
+    "Salva dati di gioco", "\203Q\201[\203\200\203f\201[\203^\202\314\203Z\201[\203u",
 #elif VERSION == VERSION_JPN
     "", "", "", "", "", "\203Q\201[\203\200\203f\201[\203^\202\314\203Z\201[\203u",
 #else
@@ -688,51 +869,111 @@ char *option_captions_save_game_data[6] = {
 
 char *option_captions_saving_new_data[6] = {
 #if VERSION == VERSION_PAL
-    "There is no Game Data on the Memory Card\nin Slot A. Saving new data.", "Auf der Memory Card (Speicherkarte) in\nSteckplatz A wurden keine Spielstand-Daten\ngefunden. Es werden neue Spielstand-Daten\nangelegt.", "Il n'y a pas de donn\351es de jeu sur la\nMemory Card (carte m\351moire) dans le\nSlot A. Sauvegarde des nouvelles donn\351es\nen cours. ", "No hay datos del juego en la Memory Card\n(tarjeta de memoria) de la Ranura A.\nGuardando nuevos datos...", "Nella Memory Card (Scheda Memoria) nello\nSlot A non si trovano dati di gioco.", "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\n\203Q\201[\203\200\203f\201[\203^\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B\n\220V\213K\203Z\201[\203u\202\265\202\334\202\267\201B",
+    "There is no Game Data on the Memory Card\nin Slot A. Saving new data.",
+    "Auf der Memory Card (Speicherkarte) in\nSteckplatz A wurden keine Spielstand-Daten\n"
+    "gefunden. Es werden neue Spielstand-Daten\nangelegt.",
+    "Il n'y a pas de donn\351es de jeu sur la\nMemory Card (carte m\351moire) dans le\n"
+    "Slot A. Sauvegarde des nouvelles donn\351es\nen cours. ",
+    "No hay datos del juego en la Memory Card\n(tarjeta de memoria) de la Ranura A.\nGuardando nuevos datos...",
+    "Nella Memory Card (Scheda Memoria) nello\nSlot A non si trovano dati di gioco.",
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\n"
+    "\203Q\201[\203\200\203f\201[\203^\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B\n"
+    "\220V\213K\203Z\201[\203u\202\265\202\334\202\267\201B",
 #elif VERSION == VERSION_JPN
-    "There is no game data\nin memory card.", "", "", "", "", "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\n\203Q\201[\203\200\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B\n\220V\213K\203Z\201[\203u\202\265\202\334\202\267\201B",
+    "There is no game data\nin memory card.", "", "", "", "", "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\n"
+    "\203Q\201[\203\200\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B\n"
+    "\220V\213K\203Z\201[\203u\202\265\202\334\202\267\201B",
 #else
-    "There is no Game Data on this Memory Card.\n Saving new data.", "", "", "", "", "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\n\203Q\201[\203\200\203f\201[\203^\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B\n\220V\213K\203Z\201[\203u\202\265\202\334\202\267\201B",
+    "There is no Game Data on this Memory Card.\n Saving new data.", "", "", "", "",
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\n"
+    "\203Q\201[\203\200\203f\201[\203^\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B\n"
+    "\220V\213K\203Z\201[\203u\202\265\202\334\202\267\201B",
 #endif
 };
 
 char *option_captions_game_data_overwrite[6] = {
 #if VERSION == VERSION_PAL
-    "There is no Game Data on the Memory Card.\nIf you save, the Game Data currently loaded\nwill all be lost. Is that OK?", "Auf der Memory Card (Speicherkarte) in Steckplatz A\nwurden keine Spielstand-Daten gefunden. Werden neue\nSpielstand-Daten angelegt, gehen die vorhandenen\nDaten verloren. Einverstanden? ", "Il n'y a pas de donn\351es de jeu sur la\nMemory Card (carte m\351moire) dans le Slot A.\nsi vous sauvegardez de nouvelles donn\351es,\ntoutes les donn\351es pr\351c\351dentes\nseront effac\351es. Voulez-vous continuer? ", "No existen datos del juego en la Memory Card\n(tarjeta de memoria) de la Ranura A. Si creas un\nnuevo archivo de datos del juego, se borrar\341n\nlos datos ya cargados. \277Deseas continuar?", "La Memory Card (Scheda Memoria) nello Slot A\nnon contiene dati di gioco. Se salvi nuovi dati\ndi gioco, tutti i dati di gioco precedenti\nandranno persi. Vuoi procedere?", "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203Q\201[\203\200\203f\201[\203^\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B\n\220V\213K\203Z\201[\203u\202\267\202\351\202\306\214\273\215\335\203\215\201[\203h\202\263\202\352\202\304\202\242\202\351\203Q\201[\203\200\203f\201[\203^\202\252\n\221S\202\304\217\301\202\246\202\304\202\265\202\334\202\242\202\334\202\267\202\252\201A\202\346\202\353\202\265\202\242\202\305\202\267\202\251?",
+    "There is no Game Data on the Memory Card.\nIf you save, the Game Data currently loaded\n"
+    "will all be lost. Is that OK?",
+    "Auf der Memory Card (Speicherkarte) in Steckplatz A\nwurden keine Spielstand-Daten gefunden. Werden neue\n"
+    "Spielstand-Daten angelegt, gehen die vorhandenen\nDaten verloren. Einverstanden? ",
+    "Il n'y a pas de donn\351es de jeu sur la\nMemory Card (carte m\351moire) dans le Slot A.\n"
+    "si vous sauvegardez de nouvelles donn\351es,\ntoutes les donn\351es pr\351c\351dentes\n"
+    "seront effac\351es. Voulez-vous continuer? ",
+    "No existen datos del juego en la Memory Card\n(tarjeta de memoria) de la Ranura A. Si creas un\n"
+    "nuevo archivo de datos del juego, se borrar\341n\nlos datos ya cargados. \277Deseas continuar?",
+    "La Memory Card (Scheda Memoria) nello Slot A\nnon contiene dati di gioco. Se salvi nuovi dati\n"
+    "di gioco, tutti i dati di gioco precedenti\nandranno persi. Vuoi procedere?",
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203Q\201[\203\200\203f\201[\203^\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B\n"
+    "\220V\213K\203Z\201[\203u\202\267\202\351\202\306\214\273\215\335\203\215\201[\203h\202\263\202\352\202\304\202\242\202\351\203Q\201[\203\200\203f\201[\203^\202\252\n"
+    "\221S\202\304\217\301\202\246\202\304\202\265\202\334\202\242\202\334\202\267\202\252\201A\202\346\202\353\202\265\202\242\202\305\202\267\202\251?",
 #elif VERSION == VERSION_JPN
-    "There is no game data\nin memory card.", "", "", "", "", "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203Q\201[\203\200\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B\n\220V\213K\203Z\201[\203u\202\267\202\351\202\306\214\273\215\335\203\215\201[\203h\202\263\202\352\202\304\202\242\202\351\203Q\201[\203\200\203f\201[\203^\202\252\n\221S\202\304\217\301\202\246\202\304\202\265\202\334\202\242\202\334\202\267\202\252\201A\202\346\202\353\202\265\202\242\202\305\202\267\202\251?",
+    "There is no game data\nin memory card.", "", "", "", "",
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203Q\201[\203\200\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B\n"
+    "\220V\213K\203Z\201[\203u\202\267\202\351\202\306\214\273\215\335\203\215\201[\203h\202\263\202\352\202\304\202\242\202\351\203Q\201[\203\200\203f\201[\203^\202\252\n"
+    "\221S\202\304\217\301\202\246\202\304\202\265\202\334\202\242\202\334\202\267\202\252\201A\202\346\202\353\202\265\202\242\202\305\202\267\202\251?",
 #else
-    "There is no Game Data on the Memory Card.\nIf you save, the Game Data currently loaded\nwill all be lost. Is that OK?", "", "", "", "", "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203Q\201[\203\200\203f\201[\203^\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B\n\220V\213K\203Z\201[\203u\202\267\202\351\202\306\214\273\215\335\203\215\201[\203h\202\263\202\352\202\304\202\242\202\351\203Q\201[\203\200\203f\201[\203^\202\252\n\221S\202\304\217\301\202\246\202\304\202\265\202\334\202\242\202\334\202\267\202\252\201A\202\346\202\353\202\265\202\242\202\305\202\267\202\251?",
+    "There is no Game Data on the Memory Card.\nIf you save, the Game Data currently loaded\n"
+    "will all be lost. Is that OK?", "", "", "", "",
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203Q\201[\203\200\203f\201[\203^\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B\n"
+    "\220V\213K\203Z\201[\203u\202\267\202\351\202\306\214\273\215\335\203\215\201[\203h\202\263\202\352\202\304\202\242\202\351\203Q\201[\203\200\203f\201[\203^\202\252\n"
+    "\221S\202\304\217\301\202\246\202\304\202\265\202\334\202\242\202\334\202\267\202\252\201A\202\346\202\353\202\265\202\242\202\305\202\267\202\251?",
 #endif
 };
 
 char *option_captions_no_card_slot_a[6] = {
 #if VERSION == VERSION_PAL
-    "There is no Memory Card in Slot A.", "Es befindet sich keine Memory Card\n (Speicherkarte) in Steckplatz A.", "Il n'y a pas de Memory Card\n (carte m\351moire) dans le Slot A.", "No se ha detectado ninguna Memory Card\n (tarjeta de memoria) en la Ranura A.", "Nello Slot A non \350 inserita alcuna\n Memory Card (Scheda Memoria).", "\203X\203\215\203b\203g\202`\202\311\n\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B",
+    "There is no Memory Card in Slot A.", "Es befindet sich keine Memory Card\n (Speicherkarte) in Steckplatz A.",
+    "Il n'y a pas de Memory Card\n (carte m\351moire) dans le Slot A.",
+    "No se ha detectado ninguna Memory Card\n (tarjeta de memoria) en la Ranura A.",
+    "Nello Slot A non \350 inserita alcuna\n Memory Card (Scheda Memoria).", "\203X\203\215\203b\203g\202`\202\311\n"
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B",
 #elif VERSION == VERSION_JPN
-    "There is no memory card\nin SLOT A.", "", "", "", "", "\203X\203\215\203b\203g\202`\202\311\n\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B",
+    "There is no memory card\nin SLOT A.", "", "", "", "", "\203X\203\215\203b\203g\202`\202\311\n"
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B",
 #else
-    "There is no Memory Card in Slot A.", "", "", "", "", "\203X\203\215\203b\203g\202`\202\311\n\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B",
+    "There is no Memory Card in Slot A.", "", "", "", "", "\203X\203\215\203b\203g\202`\202\311\n"
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B",
 #endif
 };
 
 char *option_captions_register_name[6] = {
 #if VERSION == VERSION_PAL
-    "Register this name on the Memory Card in Slot A.", "Registriere diesen Namen auf der\n Memory Card (Speicherkarte) in Steckplatz A.", "Enregistrez ce nom sur la Memory Card\n (carte m\351moire) dans le Slot A. ", "Registrar el nombre en la Memory Card\n (tarjeta de memoria) de la Ranura A.", "Vuoi registrare questo nome nella Memory Card\n (Scheda Memoria) nello Slot A?", "\202\261\202\314\226\274\221O\202\305\203\201\203\202\203\212\201[\203J\201[\203h\202\311\n\223o\230^\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251?",
+    "Register this name on the Memory Card in Slot A.",
+    "Registriere diesen Namen auf der\n Memory Card (Speicherkarte) in Steckplatz A.",
+    "Enregistrez ce nom sur la Memory Card\n (carte m\351moire) dans le Slot A. ",
+    "Registrar el nombre en la Memory Card\n (tarjeta de memoria) de la Ranura A.",
+    "Vuoi registrare questo nome nella Memory Card\n (Scheda Memoria) nello Slot A?",
+    "\202\261\202\314\226\274\221O\202\305\203\201\203\202\203\212\201[\203J\201[\203h\202\311\n"
+    "\223o\230^\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251?",
 #elif VERSION == VERSION_JPN
-    "", "", "", "", "", "\202\261\202\314\226\274\221O\202\305\203\201\203\202\203\212\201[\203J\201[\203h\202\311\n\223o\230^\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251?",
+    "", "", "", "", "", "\202\261\202\314\226\274\221O\202\305\203\201\203\202\203\212\201[\203J\201[\203h\202\311\n"
+    "\223o\230^\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251?",
 #else
-    "Register this name on the Memory Card in Slot A.", "", "", "", "", "\202\261\202\314\226\274\221O\202\305\203\201\203\202\203\212\201[\203J\201[\203h\202\311\n\223o\230^\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251?",
+    "Register this name on the Memory Card in Slot A.", "", "", "", "",
+    "\202\261\202\314\226\274\221O\202\305\203\201\203\202\203\212\201[\203J\201[\203h\202\311\n"
+    "\223o\230^\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251?",
 #endif
 };
 
 char *option_captions_cannot_save_no_card[6] = {
 #if VERSION == VERSION_PAL
-    "No Memory Card can be found in Slot A.\nYou cannot save.", "Es befindet sich keine Memory Card\n(Speicherkarte) in Steckplatz A.\nEs kann nicht gespeichert werden.", "Aucune Memory Card (carte m\351moire)\n n'est d\351tect\351e dans le\n Slot A. Vous ne pouvez pas sauvegarder.", "No se ha detectado ninguna Memory Card\n (tarjeta de memoria) en la Ranura A.\n No se guardar\341 los datos del juego.", "Nello Slot A non \350 inserita alcuna\n Memory Card (Scheda Memoria).\n Impossibile salvare il gioco.", "\203X\203\215\203b\203g\202`\202\311\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B\n\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361\202\305\202\265\202\275\201B",
+    "No Memory Card can be found in Slot A.\nYou cannot save.",
+    "Es befindet sich keine Memory Card\n(Speicherkarte) in Steckplatz A.\nEs kann nicht gespeichert werden.",
+    "Aucune Memory Card (carte m\351moire)\n n'est d\351tect\351e dans le\n" " Slot A. Vous ne pouvez pas sauvegarder.",
+    "No se ha detectado ninguna Memory Card\n (tarjeta de memoria) en la Ranura A.\n"
+    " No se guardar\341 los datos del juego.",
+    "Nello Slot A non \350 inserita alcuna\n Memory Card (Scheda Memoria).\n Impossibile salvare il gioco.",
+    "\203X\203\215\203b\203g\202`\202\311\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B\n"
+    "\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361\202\305\202\265\202\275\201B",
 #elif VERSION == VERSION_JPN
-    "There is no memory card\nin SLOT A.", "", "", "", "", "\203X\203\215\203b\203g\202`\202\311\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B\n\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361\202\305\202\265\202\275\201B",
+    "There is no memory card\nin SLOT A.", "", "", "", "",
+    "\203X\203\215\203b\203g\202`\202\311\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B\n"
+    "\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361\202\305\202\265\202\275\201B",
 #else
-    "There is no Memory Card in Slot A.\n The game cannot be saved.", "", "", "", "", "\203X\203\215\203b\203g\202`\202\311\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B\n\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361\202\305\202\265\202\275\201B",
+    "There is no Memory Card in Slot A.\n The game cannot be saved.", "", "", "", "",
+    "\203X\203\215\203b\203g\202`\202\311\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251\202\302\202\251\202\350\202\334\202\271\202\361\201B\n"
+    "\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361\202\305\202\265\202\275\201B",
 #endif
 };
 
@@ -1065,8 +1306,11 @@ void option_submode_init(void) {
 OptionMenuItem option_menu_items[VERSION_SELECT(3, 4, 3)] = {
 #if VERSION == VERSION_PAL
     {SMD_OPTION_CTRL_MENU, {"Controller", "Controller", "Manette", "Mando", "Controller", "\203R\203\223\203g\203\215\201[\203\211\201["}},
-    {SMD_OPTION_CARD_MENU, {"Memory Card", "Memory Card (Speicherkarte)", "Memory Card (carte m\351moire)", "Memory Card (tarjeta de memoria)", "Memory Card (Scheda Memoria)", "\203\201\203\202\203\212\201[\203J\201[\203h"}},
-    {SMD_OPTION_WIDE, {"Screen Mode", "Bildschirmeinstellung", "Affichage", "Pantalla", "Modalit\340 schermo", "\211\346\226\312\203\202\201[\203h"}},
+    {SMD_OPTION_CARD_MENU,
+        {"Memory Card", "Memory Card (Speicherkarte)", "Memory Card (carte m\351moire)",
+            "Memory Card (tarjeta de memoria)", "Memory Card (Scheda Memoria)", "\203\201\203\202\203\212\201[\203J\201[\203h"}},
+    {SMD_OPTION_WIDE,
+        {"Screen Mode", "Bildschirmeinstellung", "Affichage", "Pantalla", "Modalit\340 schermo", "\211\346\226\312\203\202\201[\203h"}},
     {SMD_OPTION_LANGUAGE, {"Language", "Sprache", "Langue", "Idioma", "Lingua", "\214\276\214\352"}},
 #elif VERSION == VERSION_JPN
     {SMD_OPTION_CTRL_MENU, "\203R\203\223\203g\203\215\201[\203\211"},
@@ -1813,7 +2057,8 @@ void option_calib_draw_wheel(void) {
     option_calib_draw_range(5, outline_color, max_range_color, option_calib_max_range.y, option_calib_max_range.x);
 
     bar_marker(option_calib_stick_x, 0, marker_color, outline_color);
-    option_calib_draw_value(option_captions_before_correction[main_language], 1, 4, panel_border_color, panel_fill_color, option_calib_stick_x);
+    option_calib_draw_value(
+        option_captions_before_correction[main_language], 1, 4, panel_border_color, panel_fill_color, option_calib_stick_x);
 
     value = pad_clamp_axis(option_calib_stick_x, &option_calib_max_range.x, &option_calib_dead_range.x);
     bar_marker(1.28f * value, 1, marker_color, outline_color);
@@ -1892,7 +2137,8 @@ void option_calib_disp(void *context) {
 #else
             flags = OPTION_GUIDE_AB;
             guide = option_captions_rotate_stick[main_language];
-            sprite_draw_text_in_window(0, 320.0f, 368.8f, 0.05f, 38.4f, VERSION_SELECT(0.7f, 0.7f, 0.8f), option_captions_calibrate_circle[main_language]);
+            sprite_draw_text_in_window(0, 320.0f, 368.8f, 0.05f, 38.4f, VERSION_SELECT(0.7f, 0.7f, 0.8f),
+                option_captions_calibrate_circle[main_language]);
 #endif
             option_calib_draw_stick();
             break;
@@ -1986,7 +2232,8 @@ void option_calib_main(void) {
         option_change_submode();
         return;
     }
-    if (option_calib_step != CALIB_STEP_WAIT_PORT && option_calib_step != CALIB_STEP_LEAVE && option_calib_step != CALIB_STEP_DISCONNECTED) {
+    if (option_calib_step != CALIB_STEP_WAIT_PORT && option_calib_step != CALIB_STEP_LEAVE &&
+        option_calib_step != CALIB_STEP_DISCONNECTED) {
         if (pad_si_types[option_calib_port] & (SI_ERROR_UNKNOWN | SI_ERROR_NO_RESPONSE)) {
             option_calib_step = CALIB_STEP_DISCONNECTED;
         }
@@ -2510,14 +2757,24 @@ char *option_controller_kind_names[5][6] = {
     {"Not Connected", "Nicht angeschlossen", "N'est pas connect\351", "Desconectado", "Non connesso", "\226\242\220\332\221\261"},
     {"Controller", "Steuerkreuz", "Manette", "Mando", "Controller", "\203R\203\223\203g\203\215\201[\203\211"},
     {"Speed Force", "Schubkraft", "Speed Force", "Speed Force", "Speed Force", "\203X\203s\201[\203h\203t\203H\201[\203X"},
-    {"Speed Force and Pedal Unit", "Schubkraft und Pedale", "Speed Force et p\351dalier", "Speed Force y pedales", "Speed Force e Unit\340 Pedali", "\203X\203s\201[\203h\203t\203H\201[\203X\201\225\203y\203_\203\213\203\206\203j\203b\203g"},
+    {"Speed Force and Pedal Unit", "Schubkraft und Pedale", "Speed Force et p\351dalier", "Speed Force y pedales",
+        "Speed Force e Unit\340 Pedali", "\203X\203s\201[\203h\203t\203H\201[\203X\201\225\203y\203_\203\213\203\206\203j\203b\203g"},
     {"Arcade", "Spielhalle", "Arcade", "Arcade", "Arcade", "\203A\201[\203P\201[\203h"},
 #else
-    {"Not Connected", "\226\242\220\332\221\261", "\226\242\220\332\221\261", "\226\242\220\332\221\261", "\226\242\220\332\221\261", "\226\242\220\332\221\261"},
-    {"Controller", "\203R\203\223\203g\203\215\201[\203\211", "\203R\203\223\203g\203\215\201[\203\211", "\203R\203\223\203g\203\215\201[\203\211", "\203R\203\223\203g\203\215\201[\203\211", "\203R\203\223\203g\203\215\201[\203\211"},
-    {"Speed Force", "\203X\203s\201[\203h\203t\203H\201[\203X", "\203X\203s\201[\203h\203t\203H\201[\203X", "\203X\203s\201[\203h\203t\203H\201[\203X", "\203X\203s\201[\203h\203t\203H\201[\203X", "\203X\203s\201[\203h\203t\203H\201[\203X"},
-    {"Speed Force and Pedal Unit", "\203X\203s\201[\203h\203t\203H\201[\203X\201\225\203y\203_\203\213\203\206\203j\203b\203g", "\203X\203s\201[\203h\203t\203H\201[\203X\201\225\203y\203_\203\213\203\206\203j\203b\203g", "\203X\203s\201[\203h\203t\203H\201[\203X\201\225\203y\203_\203\213\203\206\203j\203b\203g", "\203X\203s\201[\203h\203t\203H\201[\203X\201\225\203y\203_\203\213\203\206\203j\203b\203g", "\203X\203s\201[\203h\203t\203H\201[\203X\201\225\203y\203_\203\213\203\206\203j\203b\203g"},
-    {"Arcade", "\203A\201[\203P\201[\203h" "\203A\201[\203P\201[\203h" "\203A\201[\203P\201[\203h" "\203A\201[\203P\201[\203h" "\203A\201[\203P\201[\203h"},
+    {"Not Connected", "\226\242\220\332\221\261", "\226\242\220\332\221\261", "\226\242\220\332\221\261",
+        "\226\242\220\332\221\261", "\226\242\220\332\221\261"},
+    {"Controller", "\203R\203\223\203g\203\215\201[\203\211", "\203R\203\223\203g\203\215\201[\203\211",
+        "\203R\203\223\203g\203\215\201[\203\211", "\203R\203\223\203g\203\215\201[\203\211", "\203R\203\223\203g\203\215\201[\203\211"},
+    {"Speed Force", "\203X\203s\201[\203h\203t\203H\201[\203X", "\203X\203s\201[\203h\203t\203H\201[\203X",
+        "\203X\203s\201[\203h\203t\203H\201[\203X", "\203X\203s\201[\203h\203t\203H\201[\203X", "\203X\203s\201[\203h\203t\203H\201[\203X"},
+    {"Speed Force and Pedal Unit",
+        "\203X\203s\201[\203h\203t\203H\201[\203X\201\225\203y\203_\203\213\203\206\203j\203b\203g",
+        "\203X\203s\201[\203h\203t\203H\201[\203X\201\225\203y\203_\203\213\203\206\203j\203b\203g",
+        "\203X\203s\201[\203h\203t\203H\201[\203X\201\225\203y\203_\203\213\203\206\203j\203b\203g",
+        "\203X\203s\201[\203h\203t\203H\201[\203X\201\225\203y\203_\203\213\203\206\203j\203b\203g",
+        "\203X\203s\201[\203h\203t\203H\201[\203X\201\225\203y\203_\203\213\203\206\203j\203b\203g"},
+    {"Arcade", "\203A\201[\203P\201[\203h" "\203A\201[\203P\201[\203h" "\203A\201[\203P\201[\203h"
+        "\203A\201[\203P\201[\203h" "\203A\201[\203P\201[\203h"},
 #endif
 };
 #endif
@@ -2602,13 +2859,17 @@ char *option_pcust_item_names[9] = {
 char *option_pcust_item_names[9][6] = {
 #if VERSION == VERSION_PAL
     {"Steer", "Steuern", "Direction", "Conducir", "Manovra", "\203X\203e\203A\203\212\203\223\203O\215\266\211E\201c"},
-    {"Slide Left Right", "Slide Links/Rechts", "Glissade Gauche Droite", "Deslizar izquierda / derecha", "Scivola a sinistra e a destra", "\203X\203\211\203C\203h\215\266\211E\201c\201c\201c"},
-    {"Machine's Center of Gravity ", "Gleitergravitationsmitte", "Centre de gravit\351 de la machine", "Centro de gravedad", "Equilibrio della vettura", "\203W\203\203\203\223\203v\217d\220S\210\332\223\256\201c"},
-    {"Adjust View", "Perspektive einstellen", "Changer la vue", "Cambiar vista", "Regola visuale", "\216\213\223_\225\317\215X\201c\201c\201c\201c\201c"},
+    {"Slide Left Right", "Slide Links/Rechts", "Glissade Gauche Droite", "Deslizar izquierda / derecha",
+        "Scivola a sinistra e a destra", "\203X\203\211\203C\203h\215\266\211E\201c\201c\201c"},
+    {"Machine's Center of Gravity ", "Gleitergravitationsmitte", "Centre de gravit\351 de la machine",
+        "Centro de gravedad", "Equilibrio della vettura", "\203W\203\203\203\223\203v\217d\220S\210\332\223\256\201c"},
+    {"Adjust View", "Perspektive einstellen", "Changer la vue", "Cambiar vista", "Regola visuale",
+        "\216\213\223_\225\317\215X\201c\201c\201c\201c\201c"},
     {"Accelerate", "Beschleunigung", "Acc\351l\351rer", "Acelerar", "Accelera", "\203A\203N\203Z\203\213\201c\201c\201c\201c\201c"},
     {"Air Brake", "Luftbremse", "A\351rofrein", "Frenar", "Freno pneumatico", "\203G\203A\203u\203\214\201[\203L\201c\201c\201c"},
     {"Side Attack", "Kreis-Attacke", "Attaque lat\351rale", "Ataque lateral", "Attacco laterale", "\203T\203C\203h\203A\203^\203b\203N"},
-    {"Spin Attack", "Wirbel-Attacke", "Attaque tournante", "Ataque giratorio", "Attacco rotante", "\203X\203s\203\223\203A\203^\203b\203N\201c\201c"},
+    {"Spin Attack", "Wirbel-Attacke", "Attaque tournante", "Ataque giratorio", "Attacco rotante",
+        "\203X\203s\203\223\203A\203^\203b\203N\201c\201c"},
     {"Boost", "Turbo", "Boost", "Turbo", "Turbo", "\203u\201[\203X\203^\201[\201c\201c\201c\201c"},
 #else
     {"Steer", "", "", "", "", "\203X\203e\203A\203\212\203\223\203O\215\266\211E\201c"},
@@ -2646,31 +2907,51 @@ char *option_pad_axis_action_names[16] = {
 #else
 char *option_pad_axis_action_names[16][6] = {
 #if VERSION == VERSION_PAL
-    {"\203\265 Control Pad Left and Right", "Steuerkreuz nach links und rechts", "Manette \203\265 gauche et droite", "\203\265 Panel de control izquierda y derecha", "Pulsantiera di comando \203\265 Sinistra e Destra", "\217\\\216\232\203{\203^\203\223\215\266\211E"},
-    {"\203\265 Control Pad Up and Down", "Steuerkreuz nach oben und unten", "Manette \203\265 haut et bas", "\203\265 Panel de control arriba y abajo", "Pulsantiera di comando \203\265 Su e Gi\371", "\217\\\216\232\203{\203^\203\223\217\343\211\272"},
+    {"\203\265 Control Pad Left and Right", "Steuerkreuz nach links und rechts", "Manette \203\265 gauche et droite",
+        "\203\265 Panel de control izquierda y derecha", "Pulsantiera di comando \203\265 Sinistra e Destra",
+        "\217\\\216\232\203{\203^\203\223\215\266\211E"},
+    {"\203\265 Control Pad Up and Down", "Steuerkreuz nach oben und unten", "Manette \203\265 haut et bas",
+        "\203\265 Panel de control arriba y abajo", "Pulsantiera di comando \203\265 Su e Gi\371",
+        "\217\\\216\232\203{\203^\203\223\217\343\211\272"},
     {"A and B Button", "A-/ B-Knopf", "Boutons A et B", "Botones A y B", "Pulsante A B", "\202`\201\225\202a\203{\203^\203\223"},
     {"X and Y Button", "X-/Y-Knopf", "Boutons X et Y", "Botones X e Y", "Pulsante X Y", "\202w\201\225\202x\203{\203^\203\223"},
-    {"\203\255 Control Stick Left and Right", "\203\255 Control Stick nach links und rechts", "\203\255 Stick directionnel gauche et droite", "\203\255 Stick de Control derecha e izquierda", "\203\255 Control Stick Sinistra e Destra", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\215\266\211E"},
-    {"\203\255 Control Stick Up and Down", "\203\255 Control Stick nach oben und unten", "\203\255 Stick directionnel haut et bas", "\203\255 Stick de Control arriba y abajo", "\203\255 Control Stick Su e Gi\371", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\217\343\211\272"},
-    {"\203\246 C Stick Left and Right", "\203\246 C-Stick nach links und rechts", "\203\246 Stick C gauche et droite", "\203\246 Stick C izquierda y derecha", "\203\246 Stick C Sinistra e Destra", "\202b\203X\203e\203B\203b\203N\215\266\211E"},
-    {"\203\246 C Stick Up and Down", "\203\246 C-Stick nach oben und unten", "\203\246 Stick C haut et bas", "\203\246 Stick C arriba y abajo", "\203\246 Stick C Su e Gi\371", "\202b\203X\203e\203B\203b\203N\217\343\211\272"},
-    {"L R Button", "L-/R-Taste", "Boutons L et R", "Botones L y R", "Pulsante L R", "\202k\201\225\202q\203g\203\212\203K\201[\203{\203^\203\223"},
+    {"\203\255 Control Stick Left and Right", "\203\255 Control Stick nach links und rechts",
+        "\203\255 Stick directionnel gauche et droite", "\203\255 Stick de Control derecha e izquierda",
+        "\203\255 Control Stick Sinistra e Destra", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\215\266\211E"},
+    {"\203\255 Control Stick Up and Down", "\203\255 Control Stick nach oben und unten",
+        "\203\255 Stick directionnel haut et bas", "\203\255 Stick de Control arriba y abajo",
+        "\203\255 Control Stick Su e Gi\371", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\217\343\211\272"},
+    {"\203\246 C Stick Left and Right", "\203\246 C-Stick nach links und rechts", "\203\246 Stick C gauche et droite",
+        "\203\246 Stick C izquierda y derecha", "\203\246 Stick C Sinistra e Destra", "\202b\203X\203e\203B\203b\203N\215\266\211E"},
+    {"\203\246 C Stick Up and Down", "\203\246 C-Stick nach oben und unten", "\203\246 Stick C haut et bas",
+        "\203\246 Stick C arriba y abajo", "\203\246 Stick C Su e Gi\371", "\202b\203X\203e\203B\203b\203N\217\343\211\272"},
+    {"L R Button", "L-/R-Taste", "Boutons L et R", "Botones L y R", "Pulsante L R",
+        "\202k\201\225\202q\203g\203\212\203K\201[\203{\203^\203\223"},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
-    {"No Quotas", "Keine Kontingente", "Aucune commande", "No se usa", "Niente virgolette", "\212\204\202\350\223\226\202\304\202\310\202\265"},
+    {"No Quotas", "Keine Kontingente", "Aucune commande", "No se usa", "Niente virgolette",
+        "\212\204\202\350\223\226\202\304\202\310\202\265"},
 #else
-    {"\203\265 Control Pad Left and Right", "\203\265 \203\320", "\203\265 \203\320", "\203\265 \203\320", "\203\265 \203\320", "\217\\\216\232\203{\203^\203\223\215\266\211E"},
-    {"\203\265 Control Pad Up and Down", "\203\265 \203\317", "\203\265 \203\317", "\203\265 \203\317", "\203\265 \203\317", "\217\\\216\232\203{\203^\203\223\217\343\211\272"},
-    {"A and B Button", "\203\237 \203\240", "\203\237 \203\240", "\203\237 \203\240", "\203\237 \203\240", "\202`\201\225\202a\203{\203^\203\223"},
-    {"X and Y Button", "\203\264 \203\262", "\203\264 \203\262", "\203\264 \203\262", "\203\264 \203\262", "\202w\201\225\202x\203{\203^\203\223"},
-    {"\203\255 Control Stick Left and Right", "\203\255 \203\320", "\203\255 \203\320", "\203\255 \203\320", "\203\255 \203\320", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\215\266\211E"},
-    {"\203\255 Control Stick Up and Down", "\203\255 \203\317", "\203\255 \203\317", "\203\255 \203\317", "\203\255 \203\317", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\217\343\211\272"},
-    {"\203\246 C Stick Left and Right", "\203\246 \203\320", "\203\246 \203\320", "\203\246 \203\320", "\203\246 \203\320", "\202b\203X\203e\203B\203b\203N\215\266\211E"},
-    {"\203\246 C Stick Up and Down", "\203\246 \203\317", "\203\246 \203\317", "\203\246 \203\317", "\203\246 \203\317", "\202b\203X\203e\203B\203b\203N\217\343\211\272"},
+    {"\203\265 Control Pad Left and Right", "\203\265 \203\320", "\203\265 \203\320", "\203\265 \203\320",
+        "\203\265 \203\320", "\217\\\216\232\203{\203^\203\223\215\266\211E"},
+    {"\203\265 Control Pad Up and Down", "\203\265 \203\317", "\203\265 \203\317", "\203\265 \203\317",
+        "\203\265 \203\317", "\217\\\216\232\203{\203^\203\223\217\343\211\272"},
+    {"A and B Button", "\203\237 \203\240", "\203\237 \203\240", "\203\237 \203\240", "\203\237 \203\240",
+        "\202`\201\225\202a\203{\203^\203\223"},
+    {"X and Y Button", "\203\264 \203\262", "\203\264 \203\262", "\203\264 \203\262", "\203\264 \203\262",
+        "\202w\201\225\202x\203{\203^\203\223"},
+    {"\203\255 Control Stick Left and Right", "\203\255 \203\320", "\203\255 \203\320", "\203\255 \203\320",
+        "\203\255 \203\320", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\215\266\211E"},
+    {"\203\255 Control Stick Up and Down", "\203\255 \203\317", "\203\255 \203\317", "\203\255 \203\317",
+        "\203\255 \203\317", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\217\343\211\272"},
+    {"\203\246 C Stick Left and Right", "\203\246 \203\320", "\203\246 \203\320", "\203\246 \203\320",
+        "\203\246 \203\320", "\202b\203X\203e\203B\203b\203N\215\266\211E"},
+    {"\203\246 C Stick Up and Down", "\203\246 \203\317", "\203\246 \203\317", "\203\246 \203\317", "\203\246 \203\317",
+        "\202b\203X\203e\203B\203b\203N\217\343\211\272"},
     {"L and R Button", "", "", "", "", "\202k\201\225\202q\203g\203\212\203K\201[\203{\203^\203\223"},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
@@ -2705,27 +2986,39 @@ char *option_wheel_axis_action_names[16] = {
 #else
 char *option_wheel_axis_action_names[16][6] = {
 #if VERSION == VERSION_PAL
-    {"\203\265 Control Pad Left and Right", "Steuerkreuz nach links und rechts", "Manette \203\265 gauche et droite", "\203\265 Panel de control izquierda y derecha", "Pulsantiera di comando \203\265 Sinistra e Destra", "\217\\\216\232\203{\203^\203\223\215\266\211E"},
-    {"\203\265 Control Pad Up and Down", "Steuerkreuz nach oben und unten", "Manette \203\265 haut et bas", "\203\265 Panel de control arriba y abajo", "Pulsantiera di comando \203\265 Su e Gi\371", "\217\\\216\232\203{\203^\203\223\217\343\211\272"},
+    {"\203\265 Control Pad Left and Right", "Steuerkreuz nach links und rechts", "Manette \203\265 gauche et droite",
+        "\203\265 Panel de control izquierda y derecha", "Pulsantiera di comando \203\265 Sinistra e Destra",
+        "\217\\\216\232\203{\203^\203\223\215\266\211E"},
+    {"\203\265 Control Pad Up and Down", "Steuerkreuz nach oben und unten", "Manette \203\265 haut et bas",
+        "\203\265 Panel de control arriba y abajo", "Pulsantiera di comando \203\265 Su e Gi\371",
+        "\217\\\216\232\203{\203^\203\223\217\343\211\272"},
     {"Button A B", "A-/ B-Knopf", "Boutons A et B", "Botones A y B", "Pulsante A B", "\202`\201\225\202a\203{\203^\203\223"},
     {"Button X Y", "X-/Y-Knopf", "Boutons X et Y", "Botones X e Y", "Pulsante X Y", "\202w\201\225\202x\203{\203^\203\223"},
-    {"Wheel Left Right", "Lenken Links / Rechts", "Volant Gauche Droite", "Volante izquierda / derecha", "Ruota a sinistra e destra", "\203n\203\223\203h\203\213\215\266\211E"},
+    {"Wheel Left Right", "Lenken Links / Rechts", "Volant Gauche Droite", "Volante izquierda / derecha",
+        "Ruota a sinistra e destra", "\203n\203\223\203h\203\213\215\266\211E"},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
-    {"L R Button", "L-/R-Taste", "Boutons L et R", "Botones L y R", "Pulsante L R", "\202k\201\225\202q\203g\203\212\203K\201[\203{\203^\203\223"},
-    {"Accelerator Pedal", "Gas- und Bremspedal", "P\351dale d'acc\351l\351rateur", "Pedal del acelerador", "Pedale Acceleratore", "\203A\203N\203Z\203\213\201\225\203u\203\214\201[\203L\203y\203_\203\213"},
+    {"L R Button", "L-/R-Taste", "Boutons L et R", "Botones L y R", "Pulsante L R",
+        "\202k\201\225\202q\203g\203\212\203K\201[\203{\203^\203\223"},
+    {"Accelerator Pedal", "Gas- und Bremspedal", "P\351dale d'acc\351l\351rateur", "Pedal del acelerador",
+        "Pedale Acceleratore", "\203A\203N\203Z\203\213\201\225\203u\203\214\201[\203L\203y\203_\203\213"},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
-    {"No Quotas", "Keine Kontingente", "Aucune commande", "No se usa", "Niente virgolette", "\212\204\202\350\223\226\202\304\202\310\202\265"},
+    {"No Quotas", "Keine Kontingente", "Aucune commande", "No se usa", "Niente virgolette",
+        "\212\204\202\350\223\226\202\304\202\310\202\265"},
 #else
-    {"\203\265 Control Pad Left and Right", "\203\265 \203\320", "\203\265 \203\320", "\203\265 \203\320", "\203\265 \203\320", "\217\\\216\232\203{\203^\203\223\215\266\211E"},
-    {"\203\265 Control Pad Up and Down", "\203\265 \203\317", "\203\265 \203\317", "\203\265 \203\317", "\203\265 \203\317", "\217\\\216\232\203{\203^\203\223\217\343\211\272"},
-    {"A and B Button", "\203\237 \203\240", "\203\237 \203\240", "\203\237 \203\240", "\203\237 \203\240", "\202`\201\225\202a\203{\203^\203\223"},
-    {"X and Y Button", "\203\264 \203\262", "\203\264 \203\262", "\203\264 \203\262", "\203\264 \203\262", "\202w\201\225\202x\203{\203^\203\223"},
+    {"\203\265 Control Pad Left and Right", "\203\265 \203\320", "\203\265 \203\320", "\203\265 \203\320",
+        "\203\265 \203\320", "\217\\\216\232\203{\203^\203\223\215\266\211E"},
+    {"\203\265 Control Pad Up and Down", "\203\265 \203\317", "\203\265 \203\317", "\203\265 \203\317",
+        "\203\265 \203\317", "\217\\\216\232\203{\203^\203\223\217\343\211\272"},
+    {"A and B Button", "\203\237 \203\240", "\203\237 \203\240", "\203\237 \203\240", "\203\237 \203\240",
+        "\202`\201\225\202a\203{\203^\203\223"},
+    {"X and Y Button", "\203\264 \203\262", "\203\264 \203\262", "\203\264 \203\262", "\203\264 \203\262",
+        "\202w\201\225\202x\203{\203^\203\223"},
     {"Steering Wheel Left and Right", "", "", "", "", "\203n\203\223\203h\203\213\215\266\211E"},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
@@ -2780,10 +3073,14 @@ char *option_pad_button_action_names[32] = {
 #else
 char *option_pad_button_action_names[32][6] = {
 #if VERSION == VERSION_PAL
-    {"\203\265 Control Pad Left", "Steuerkreut nach links", "Manette \203\265 gauche", "\203\265 Panel de control izquierda", "Pulsantiera di comando \203\265 Sinistra", "\217\\\216\232\203{\203^\203\223\215\266"},
-    {"\203\265 Control Pad Right", "Steuerkreuz nach rechts", "Manette \203\265 droite", "\203\265 Panel de control derecha", "Pulsantiera di comando \203\265 Destra", "\217\\\216\232\203{\203^\203\223\211E"},
-    {"\203\265 Control Pad Down", "Steuerkreuz nach unten", "Manette \203\265 bas", "\203\265 Panel de control abajo", "Pulsantiera di comando \203\265 Gi\371", "\217\\\216\232\203{\203^\203\223\211\272"},
-    {"\203\265 Control Pad Up", "Steuerkreuz nach oben", "Manette \203\265 haut", "\203\265 Panel de control arriba", "Pulsantiera di comando \203\265 Su", "\217\\\216\232\203{\203^\203\223\217\343"},
+    {"\203\265 Control Pad Left", "Steuerkreut nach links", "Manette \203\265 gauche",
+        "\203\265 Panel de control izquierda", "Pulsantiera di comando \203\265 Sinistra", "\217\\\216\232\203{\203^\203\223\215\266"},
+    {"\203\265 Control Pad Right", "Steuerkreuz nach rechts", "Manette \203\265 droite",
+        "\203\265 Panel de control derecha", "Pulsantiera di comando \203\265 Destra", "\217\\\216\232\203{\203^\203\223\211E"},
+    {"\203\265 Control Pad Down", "Steuerkreuz nach unten", "Manette \203\265 bas", "\203\265 Panel de control abajo",
+        "Pulsantiera di comando \203\265 Gi\371", "\217\\\216\232\203{\203^\203\223\211\272"},
+    {"\203\265 Control Pad Up", "Steuerkreuz nach oben", "Manette \203\265 haut", "\203\265 Panel de control arriba",
+        "Pulsantiera di comando \203\265 Su", "\217\\\216\232\203{\203^\203\223\217\343"},
     {"Z Button", "Z-Knopf", "Bouton Z", "Bot\363n Z", "Pulsante Z", "\202y\203{\203^\203\223"},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
@@ -2792,14 +3089,24 @@ char *option_pad_button_action_names[32][6] = {
     {"B Button", "B-Knopf", "Bouton B", "Bot\363n B", "Pulsante B", "\202a\203{\203^\203\223"},
     {"X Button", "X-Knopf", "Bouton X", "Bot\363n X", "Pulsante X", "\202w\203{\203^\203\223"},
     {"Y Button", "Y-Knopf", "Bouton Y", "Bot\363n Y", "Pulsante Y", "\202x\203{\203^\203\223"},
-    {"Control Stick Left", "Control Stick nach links", "Stick directionnel gauche", "Stick de Control izquierda", "Control Stick Sinistra", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\215\266"},
-    {"Control Stick Right", "Control Stick nach rechts", "Stick directionnel droite", "Stick de Control derecha", "Control Stick Destra", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\211E"},
-    {"\203\255 Control Stick Down", "\203\255 Control Stick nach unten", "\203\255 Stick directionnel bas", "\203\255 Stick de Control abajo", "\203\255 Control Stick Gi\371", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\211\272"},
-    {"\203\255 Control Stick Up", "\203\255 Control Stick nach oben", "\203\255 Stick directionnel haut", "\203\255 Stick de Control arriba", "\203\255 Control Stick Su", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\217\343"},
-    {"\203\246 C Stick Left", "\203\246 C-Stick nach links", "\203\246 Stick C gauche", "\203\246 Stick C izquierda", "\203\246 Stick C Sinistra", "\202b\203X\203e\203B\203b\203N\215\266"},
-    {"\203\246 C Stick Right", "\203\246 C-Stick nach rechts", "\203\246 Stick C droite", "\203\246 Stick C derecha", "\203\246 Stick C Destra", "\202b\203X\203e\203B\203b\203N\211E"},
-    {"\203\246 C Stick Down", "\203\246 C-Stick nach unten", "\203\246 Stick C bas", "\203\246 Stick C abajo", "\203\246 Stick C Gi\371", "\202b\203X\203e\203B\203b\203N\211\272"},
-    {"\203\246 C Stick Up", "\203\246 C-Stick nach oben", "\203\246 Stick C haut", "\203\246 Stick C arriba", "\203\246 Stick C Su", "\202b\203X\203e\203B\203b\203N\217\343"},
+    {"Control Stick Left", "Control Stick nach links", "Stick directionnel gauche", "Stick de Control izquierda",
+        "Control Stick Sinistra", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\215\266"},
+    {"Control Stick Right", "Control Stick nach rechts", "Stick directionnel droite", "Stick de Control derecha",
+        "Control Stick Destra", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\211E"},
+    {"\203\255 Control Stick Down", "\203\255 Control Stick nach unten", "\203\255 Stick directionnel bas",
+        "\203\255 Stick de Control abajo", "\203\255 Control Stick Gi\371",
+        "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\211\272"},
+    {"\203\255 Control Stick Up", "\203\255 Control Stick nach oben", "\203\255 Stick directionnel haut",
+        "\203\255 Stick de Control arriba", "\203\255 Control Stick Su",
+        "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\217\343"},
+    {"\203\246 C Stick Left", "\203\246 C-Stick nach links", "\203\246 Stick C gauche", "\203\246 Stick C izquierda",
+        "\203\246 Stick C Sinistra", "\202b\203X\203e\203B\203b\203N\215\266"},
+    {"\203\246 C Stick Right", "\203\246 C-Stick nach rechts", "\203\246 Stick C droite", "\203\246 Stick C derecha",
+        "\203\246 Stick C Destra", "\202b\203X\203e\203B\203b\203N\211E"},
+    {"\203\246 C Stick Down", "\203\246 C-Stick nach unten", "\203\246 Stick C bas", "\203\246 Stick C abajo",
+        "\203\246 Stick C Gi\371", "\202b\203X\203e\203B\203b\203N\211\272"},
+    {"\203\246 C Stick Up", "\203\246 C-Stick nach oben", "\203\246 Stick C haut", "\203\246 Stick C arriba",
+        "\203\246 Stick C Su", "\202b\203X\203e\203B\203b\203N\217\343"},
     {"L Button", "L-Taste", "Bouton L", "Bot\363n L", "Pulsante L", "\202k\203g\203\212\203K\201[\203{\203^\203\223"},
     {"R Button", "R-Taste", "Bouton R", "Bot\363n R", "Pulsante R", "\202q\203g\203\212\203K\201[\203{\203^\203\223"},
     {"", "", "", "", "", ""},
@@ -2811,11 +3118,15 @@ char *option_pad_button_action_names[32][6] = {
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
-    {"No Quotas", "Keine Kontingente", "Aucune commande", "No se usa", "Niente virgolette", "\212\204\202\350\223\226\202\304\202\310\202\265"},
+    {"No Quotas", "Keine Kontingente", "Aucune commande", "No se usa", "Niente virgolette",
+        "\212\204\202\350\223\226\202\304\202\310\202\265"},
 #else
-    {"\203\265 Control Pad Left", "\203\265 Left", "\203\265 Left", "\203\265 Left", "\203\265 Left", "\217\\\216\232\203{\203^\203\223\215\266"},
-    {"\203\265 Control Pad Right", "\203\265 Right", "\203\265 Right", "\203\265 Right", "\203\265 Right", "\217\\\216\232\203{\203^\203\223\211E"},
-    {"\203\265 Control Pad Down", "\203\265 Down", "\203\265 Down", "\203\265 Down", "\203\265 Down", "\217\\\216\232\203{\203^\203\223\211\272"},
+    {"\203\265 Control Pad Left", "\203\265 Left", "\203\265 Left", "\203\265 Left", "\203\265 Left",
+        "\217\\\216\232\203{\203^\203\223\215\266"},
+    {"\203\265 Control Pad Right", "\203\265 Right", "\203\265 Right", "\203\265 Right", "\203\265 Right",
+        "\217\\\216\232\203{\203^\203\223\211E"},
+    {"\203\265 Control Pad Down", "\203\265 Down", "\203\265 Down", "\203\265 Down", "\203\265 Down",
+        "\217\\\216\232\203{\203^\203\223\211\272"},
     {"\203\265 Control Pad Up", "\203\265 Up", "\203\265 Up", "\203\265 Up", "\203\265 Up", "\217\\\216\232\203{\203^\203\223\217\343"},
     {"Z Button", "\203\244 ", "\203\244 ", "\203\244 ", "\203\244 ", "\202y\203{\203^\203\223"},
     {"", "", "", "", "", ""},
@@ -2826,11 +3137,15 @@ char *option_pad_button_action_names[32][6] = {
     {"X Button", "\203\264 ", "\203\264 ", "\203\264 ", "\203\264 ", "\202w\203{\203^\203\223"},
     {"Y Button", "\203\262 ", "\203\262 ", "\203\262 ", "\203\262 ", "\202x\203{\203^\203\223"},
     {"\203\255 Control Stick Left", "", "", "", "", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\215\266"},
-    {"\203\255 Control Stick Right", "\203\255 Right", "\203\255 Right", "\203\255 Right", "\203\255 Right", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\211E"},
-    {"\203\255 Control Stick Down", "\203\255 Down", "\203\255 Down", "\203\255 Down", "\203\255 Down", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\211\272"},
-    {"\203\255 Control Stick Up", "\203\255 Up", "\203\255 Up", "\203\255 Up", "\203\255 Up", "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\217\343"},
+    {"\203\255 Control Stick Right", "\203\255 Right", "\203\255 Right", "\203\255 Right", "\203\255 Right",
+        "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\211E"},
+    {"\203\255 Control Stick Down", "\203\255 Down", "\203\255 Down", "\203\255 Down", "\203\255 Down",
+        "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\211\272"},
+    {"\203\255 Control Stick Up", "\203\255 Up", "\203\255 Up", "\203\255 Up", "\203\255 Up",
+        "\203R\203\223\203g\203\215\201[\203\213\203X\203e\203B\203b\203N\217\343"},
     {"\203\246 C Stick Left", "\203\255 Left", "\203\255 Left", "\203\255 Left", "\203\255 Left", "\202b\203X\203e\203B\203b\203N\215\266"},
-    {"\203\246 C Stick Right", "\203\246 Right", "\203\246 Right", "\203\246 Right", "\203\246 Right", "\202b\203X\203e\203B\203b\203N\211E"},
+    {"\203\246 C Stick Right", "\203\246 Right", "\203\246 Right", "\203\246 Right", "\203\246 Right",
+        "\202b\203X\203e\203B\203b\203N\211E"},
     {"\203\246 C Stick Down", "\203\246 Down", "\203\246 Down", "\203\246 Down", "\203\246 Down", "\202b\203X\203e\203B\203b\203N\211\272"},
     {"\203\246 C Stick Up", "\203\246 Up", "\203\246 Up", "\203\246 Up", "\203\246 Up", "\202b\203X\203e\203B\203b\203N\217\343"},
     {"L Button", "\203\241 ", "\203\241 ", "\203\241 ", "\203\241 ", "\202k\203g\203\212\203K\201[\203{\203^\203\223"},
@@ -2887,10 +3202,14 @@ char *option_wheel_button_action_names[32] = {
 #else
 char *option_wheel_button_action_names[32][6] = {
 #if VERSION == VERSION_PAL
-    {"\203\265 Control Pad Left", "Steuerkreuz nach links", "Manette \203\265 gauche", "\203\265 Panel de control izquierda", "Pulsantiera di comando \203\265 Sinistra", "\217\\\216\232\203{\203^\203\223\215\266"},
-    {"\203\265 Control Pad Right", "Steuerkreuz nach rechts", "Manette \203\265 droite", "\203\265 Panel de control derecha", "Pulsantiera di comando \203\265 Destra", "\217\\\216\232\203{\203^\203\223\211E"},
-    {"\203\265 Control Pad Down", "Steuerkreuz nach unten", "Manette \203\265 bas", "\203\265 Panel de control abajo", "Pulsantiera di comando \203\265 Gi\371", "\217\\\216\232\203{\203^\203\223\211\272"},
-    {"\203\265 Control Pad Up", "Steuerkreuz nach oben", "Manette \203\265 haut", "\203\265 Panel de control arriba", "Pulsantiera di comando \203\265 Su", "\217\\\216\232\203{\203^\203\223\217\343"},
+    {"\203\265 Control Pad Left", "Steuerkreuz nach links", "Manette \203\265 gauche",
+        "\203\265 Panel de control izquierda", "Pulsantiera di comando \203\265 Sinistra", "\217\\\216\232\203{\203^\203\223\215\266"},
+    {"\203\265 Control Pad Right", "Steuerkreuz nach rechts", "Manette \203\265 droite",
+        "\203\265 Panel de control derecha", "Pulsantiera di comando \203\265 Destra", "\217\\\216\232\203{\203^\203\223\211E"},
+    {"\203\265 Control Pad Down", "Steuerkreuz nach unten", "Manette \203\265 bas", "\203\265 Panel de control abajo",
+        "Pulsantiera di comando \203\265 Gi\371", "\217\\\216\232\203{\203^\203\223\211\272"},
+    {"\203\265 Control Pad Up", "Steuerkreuz nach oben", "Manette \203\265 haut", "\203\265 Panel de control arriba",
+        "Pulsantiera di comando \203\265 Su", "\217\\\216\232\203{\203^\203\223\217\343"},
     {"Z Button", "Z-Knopf", "Bouton Z", "Bot\363n Z", "Pulsante Z", "\202y\203{\203^\203\223"},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
@@ -2900,7 +3219,8 @@ char *option_wheel_button_action_names[32][6] = {
     {"X Button", "X-Knopf", "Bouton X", "Bot\363n X", "Pulsante X", "\202w\203{\203^\203\223"},
     {"Y Button", "Y-Knopf", "Bouton Y", "Bot\363n Y", "Pulsante Y", "\202x\203{\203^\203\223"},
     {"Steering Wheel Left", "Lenkrad nach links", "Volant gauche", "Volante izquierda", "Volante Sinistra", 0},
-    {"Steering Wheel Right", "Lenkrad nach rechts", "Volant droite", "Volante derecha", "Volante Destra", "\203n\203\223\203h\203\213\211E"},
+    {"Steering Wheel Right", "Lenkrad nach rechts", "Volant droite", "Volante derecha", "Volante Destra",
+        "\203n\203\223\203h\203\213\211E"},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
@@ -2909,7 +3229,8 @@ char *option_wheel_button_action_names[32][6] = {
     {"", "", "", "", "", ""},
     {"L Button", "L-Taste", "Bouton L", "Bot\363n L", "Pulsante L", "\202k\203g\203\212\203K\201[\203{\203^\203\223"},
     {"R Button", "R-Taste", "Bouton R", "Bot\363n R", "Pulsante R", "\202q\203g\203\212\203K\201[\203{\203^\203\223"},
-    {"Accelerator Pedal", "Gaspedal", "P\351dale d'acc\351l\351rateur", "Pedal del acelerador", "Pedale Acceleratore", "\203A\203N\203Z\203\213\203y\203_\203\213"},
+    {"Accelerator Pedal", "Gaspedal", "P\351dale d'acc\351l\351rateur", "Pedal del acelerador", "Pedale Acceleratore",
+        "\203A\203N\203Z\203\213\203y\203_\203\213"},
     {"Brake Pedal", "Bremspedal", "P\351dale de frein", "Pedal de freno", "Pedale Freno", "\203u\203\214\201[\203L\203y\203_\203\213"},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
@@ -2918,11 +3239,15 @@ char *option_wheel_button_action_names[32][6] = {
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
     {"", "", "", "", "", ""},
-    {"No Quotas", "Keine Kontingente", "Aucune commande", "No se usa", "Niente virgolette", "\212\204\202\350\223\226\202\304\202\310\202\265"},
+    {"No Quotas", "Keine Kontingente", "Aucune commande", "No se usa", "Niente virgolette",
+        "\212\204\202\350\223\226\202\304\202\310\202\265"},
 #else
-    {"\203\265 Control Pad Left", "\203\265 Left", "\203\265 Left", "\203\265 Left", "\203\265 Left", "\217\\\216\232\203{\203^\203\223\215\266"},
-    {"\203\265 Control Pad Right", "\203\265 Right", "\203\265 Right", "\203\265 Right", "\203\265 Right", "\217\\\216\232\203{\203^\203\223\211E"},
-    {"\203\265 Control Pad Down", "\203\265 Down", "\203\265 Down", "\203\265 Down", "\203\265 Down", "\217\\\216\232\203{\203^\203\223\211\272"},
+    {"\203\265 Control Pad Left", "\203\265 Left", "\203\265 Left", "\203\265 Left", "\203\265 Left",
+        "\217\\\216\232\203{\203^\203\223\215\266"},
+    {"\203\265 Control Pad Right", "\203\265 Right", "\203\265 Right", "\203\265 Right", "\203\265 Right",
+        "\217\\\216\232\203{\203^\203\223\211E"},
+    {"\203\265 Control Pad Down", "\203\265 Down", "\203\265 Down", "\203\265 Down", "\203\265 Down",
+        "\217\\\216\232\203{\203^\203\223\211\272"},
     {"\203\265 Control Pad Up", "\203\265 Up", "\203\265 Up", "\203\265 Up", "\203\265 Up", "\217\\\216\232\203{\203^\203\223\217\343"},
     {"Z Button", "\203\244 ", "\203\244 ", "\203\244 ", "\203\244 ", "\202y\203{\203^\203\223"},
     {"", "", "", "", "", ""},
@@ -2969,7 +3294,8 @@ char *option_captions_ax_controls[6] = {
 #if VERSION != VERSION_JPN
 char *option_captions_default_settings[6] = {
 #if VERSION == VERSION_PAL
-    "Default Settings", "Voreinstellungen", "Param\350tres par d\351faut", "Configuraci\363n predeterminada", "Impostazioni originali", "\217\211\212\372\220\335\222\350\202\311\226\337\202\267",
+    "Default Settings", "Voreinstellungen", "Param\350tres par d\351faut", "Configuraci\363n predeterminada",
+    "Impostazioni originali", "\217\211\212\372\220\335\222\350\202\311\226\337\202\267",
 #else
     "Default Settings", "", "", "", "", "\217\211\212\372\220\335\222\350\202\311\226\337\202\267",
 #endif
@@ -2979,9 +3305,23 @@ char *option_captions_default_settings[6] = {
 #if VERSION != VERSION_JPN
 char *option_captions_attack_help[6] = {
 #if VERSION == VERSION_PAL
-    "Side Attack: Quickly press the L or R Button\n               twice.\nSpin Attack: Press the L and R Buttons\n               simultaneously and turn the wheel. ", "Wirbel-Attacke: Dr\374cke die L- und die R-Taste\n              gleichzeitig und drehe das Lenkrad.\nKreis-Attacke: Dr\374cke zweimal schnell\n          hintereinander die L- oder die R-Taste.", "Attaque tournante: appuyez simultan\351ment sur\n         les boutons L et R et tournez le volant.\nAttaque lat\351rale: appuyez rapidement deux fois\n                    suite sur les boutons L ou R.", "Ataque giratorio: pulsa los Botones L y R a la\n                     vez, y gira el volante.\nAtaque lateral: pulsa dos veces r\341pidamente el\n                  Bot\363n L o R.", "Attacco rotante: premi contemporaneamente i\n                   pulsanti L e R e gira il volante.\nAttacco laterale: premi velocemente il pulsante\n                   L o R due volte.", "\203T\203C\203h\203A\203^\203b\203N\201c\203g\203\212\203K\201[\202Q\211\361\210\370\202\253\n\203X\203s\203\223\203A\203^\203b\203N\201c\203g\203\212\203K\201[\202k\202q\227\274\210\370\202\253\201\225\203n\203\223\203h\203\213",
+    "Side Attack: Quickly press the L or R Button\n               twice.\n"
+    "Spin Attack: Press the L and R Buttons\n               simultaneously and turn the wheel. ",
+    "Wirbel-Attacke: Dr\374cke die L- und die R-Taste\n              gleichzeitig und drehe das Lenkrad.\n"
+    "Kreis-Attacke: Dr\374cke zweimal schnell\n          hintereinander die L- oder die R-Taste.",
+    "Attaque tournante: appuyez simultan\351ment sur\n         les boutons L et R et tournez le volant.\n"
+    "Attaque lat\351rale: appuyez rapidement deux fois\n                    suite sur les boutons L ou R.",
+    "Ataque giratorio: pulsa los Botones L y R a la\n                     vez, y gira el volante.\n"
+    "Ataque lateral: pulsa dos veces r\341pidamente el\n                  Bot\363n L o R.",
+    "Attacco rotante: premi contemporaneamente i\n                   pulsanti L e R e gira il volante.\n"
+    "Attacco laterale: premi velocemente il pulsante\n                   L o R due volte.",
+    "\203T\203C\203h\203A\203^\203b\203N\201c\203g\203\212\203K\201[\202Q\211\361\210\370\202\253\n"
+    "\203X\203s\203\223\203A\203^\203b\203N\201c\203g\203\212\203K\201[\202k\202q\227\274\210\370\202\253\201\225\203n\203\223\203h\203\213",
 #else
-    "Side Attack:Quickly press the L or R Button\n               twice.\nSpin Attack:Press the L and R Buttons\n               simultaneously and turn the wheel. ", "", "", "", "", "\203T\203C\203h\203A\203^\203b\203N\201c\203g\203\212\203K\201[\202Q\211\361\210\370\202\253\n\203X\203s\203\223\203A\203^\203b\203N\201c\203g\203\212\203K\201[\202k\202q\227\274\210\370\202\253\201\225\203n\203\223\203h\203\213",
+    "Side Attack:Quickly press the L or R Button\n               twice.\nSpin Attack:Press the L and R Buttons\n"
+    "               simultaneously and turn the wheel. ", "", "", "", "",
+    "\203T\203C\203h\203A\203^\203b\203N\201c\203g\203\212\203K\201[\202Q\211\361\210\370\202\253\n"
+    "\203X\203s\203\223\203A\203^\203b\203N\201c\203g\203\212\203K\201[\202k\202q\227\274\210\370\202\253\201\225\203n\203\223\203h\203\213",
 #endif
 };
 #endif
@@ -3307,8 +3647,9 @@ void option_pcust_draw_bindings(void) {
 #if VERSION == VERSION_JPN
                 font_set_scale(0.63666666f, 0.8333333f);
                 font_set_z(0.005f);
-                font_print("\203T\203C\203h\203A\203^\203b\203N\201c\203g\203\212\203K\201[\202Q\211\361\210\370\202\253\n"
-                           "\203X\203s\203\223\203A\203^\203b\203N\201c\203g\203\212\203K\201[\202k\202q\227\274\210\370\202\253\201\225\203n\203\223\203h\203\213");
+                font_print(
+                    "\203T\203C\203h\203A\203^\203b\203N\201c\203g\203\212\203K\201[\202Q\211\361\210\370\202\253\n"
+                    "\203X\203s\203\223\203A\203^\203b\203N\201c\203g\203\212\203K\201[\202k\202q\227\274\210\370\202\253\201\225\203n\203\223\203h\203\213");
 #else
                 if (main_language != LANGUAGE_JAPANESE) {
                     font_set_scale(0.58f, 0.55f);
@@ -3847,10 +4188,14 @@ static inline void opt_cfg_set_bit(PadConfig *cfg, s32 type, u8 item, u32 bit) {
 }
 
 static inline void option_pcust_move_confirm(void) {
-    if ((PAD_BIT(pad_buttons[option_pcust_port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[option_pcust_port].repeat.analog, PAD_STICK_LEFT)) && option_pcust_confirm_cursor == 1) {
+    if ((PAD_BIT(pad_buttons[option_pcust_port].repeat.buttons, PAD_LEFT) ||
+            PAD_BIT(pad_buttons[option_pcust_port].repeat.analog, PAD_STICK_LEFT)) &&
+        option_pcust_confirm_cursor == 1) {
         option_pcust_confirm_cursor = 0;
         sound_se_play(SE_MENU_MOVE);
-    } else if ((PAD_BIT(pad_buttons[option_pcust_port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[option_pcust_port].repeat.analog, PAD_STICK_RIGHT)) && option_pcust_confirm_cursor == 0) {
+    } else if ((PAD_BIT(pad_buttons[option_pcust_port].repeat.buttons, PAD_RIGHT) ||
+                   PAD_BIT(pad_buttons[option_pcust_port].repeat.analog, PAD_STICK_RIGHT)) &&
+        option_pcust_confirm_cursor == 0) {
         option_pcust_confirm_cursor = 1;
         sound_se_play(SE_MENU_MOVE);
     }
@@ -3977,7 +4322,8 @@ void option_pcust_main(void) {
         }
         type = pad_get_controller_kind(option_pcust_port);
         bit = option_pcust_config_get_bit(option_pcust_configs, type, option_pcust_row);
-        if (PAD_BIT(pad_buttons[option_pcust_port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[option_pcust_port].repeat.analog, PAD_STICK_LEFT)) {
+        if (PAD_BIT(pad_buttons[option_pcust_port].repeat.buttons, PAD_LEFT) ||
+            PAD_BIT(pad_buttons[option_pcust_port].repeat.analog, PAD_STICK_LEFT)) {
             idx = option_pcust_get_config_index(type);
             sound_se_play(SE_MENU_TICK);
             if (option_pcust_row < 4) {
@@ -3990,7 +4336,8 @@ void option_pcust_main(void) {
                 } while (!(BIT_TEST(option_pcust_button_allowed_masks[idx], bit)));
             }
             opt_cfg_set_bit(option_pcust_configs, type, option_pcust_row, bit);
-        } else if (PAD_BIT(pad_buttons[option_pcust_port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[option_pcust_port].repeat.analog, PAD_STICK_RIGHT)) {
+        } else if (PAD_BIT(pad_buttons[option_pcust_port].repeat.buttons, PAD_RIGHT) ||
+            PAD_BIT(pad_buttons[option_pcust_port].repeat.analog, PAD_STICK_RIGHT)) {
             idx = option_pcust_get_config_index(type);
             sound_se_play(SE_MENU_TICK);
             if (option_pcust_row < 4) {
@@ -4116,9 +4463,13 @@ void option_pcust_exit(void) {
 
 OptionMenuItem option_ctrl_menu_items[3] = {
 #if VERSION == VERSION_PAL
-    {SMD_OPTION_CALIB, {"Calibration", "Kalibrierung", "Calibrage", "Calibraci\363n", "Calibrazione", "\203L\203\203\203\212\203u\203\214\201[\203V\203\207\203\223"}},
+    {SMD_OPTION_CALIB,
+        {"Calibration", "Kalibrierung", "Calibrage", "Calibraci\363n", "Calibrazione",
+            "\203L\203\203\203\212\203u\203\214\201[\203V\203\207\203\223"}},
     {SMD_OPTION_PCUST, {"Customize", "Extras", "Personnalisation", "Personalizar", "Personalizza", "\203J\203X\203^\203}\203C\203Y"}},
-    {SMD_OPTION_RUMBLE, {"Controller Rumble", "Controller Rumble", "Fonction Vibration", "Funci\363n de vibraci\363n", "Rumble", "\203R\203\223\203g\203\215\201[\203\211\220U\223\256"}},
+    {SMD_OPTION_RUMBLE,
+        {"Controller Rumble", "Controller Rumble", "Fonction Vibration", "Funci\363n de vibraci\363n", "Rumble",
+            "\203R\203\223\203g\203\215\201[\203\211\220U\223\256"}},
 #elif VERSION == VERSION_JPN
     {SMD_OPTION_CALIB, "\203L\203\203\203\212\203u\203\214\201[\203V\203\207\203\223"},
     {SMD_OPTION_PCUST, "\203J\203X\203^\203}\203C\203Y"},
@@ -4180,13 +4531,19 @@ void option_ctrl_menu_exit(void) {
 
 OptionMenuItem option_card_menu_items[2] = {
 #if VERSION == VERSION_PAL
-    {SMD_OPTION_CARD_MANAGE, {"Manage All Forms of Game Data", "Alle Spiel-Daten verwalten", "G\351rer toutes les donn\351es de jeu", "Reorganizar todo tipo de datos", "Organizza tutti i tipi di dati di gioco", "\212e\216\355\203Z\201[\203u\203f\201[\203^\212\307\227\235"}},
-    {SMD_OPTION_CARD_GDATA, {"Manage Game Data", "Spielstand-Daten verwalten", "Charger/Sauver les donn\351es de jeu", "Cargar/guardar datos del juego", "Salva/Carica dati di gioco", "\203Q\201[\203\200\203f\201[\203^\212\307\227\235"}},
+    {SMD_OPTION_CARD_MANAGE,
+        {"Manage All Forms of Game Data", "Alle Spiel-Daten verwalten", "G\351rer toutes les donn\351es de jeu",
+            "Reorganizar todo tipo de datos", "Organizza tutti i tipi di dati di gioco",
+            "\212e\216\355\203Z\201[\203u\203f\201[\203^\212\307\227\235"}},
+    {SMD_OPTION_CARD_GDATA,
+        {"Manage Game Data", "Spielstand-Daten verwalten", "Charger/Sauver les donn\351es de jeu",
+            "Cargar/guardar datos del juego", "Salva/Carica dati di gioco", "\203Q\201[\203\200\203f\201[\203^\212\307\227\235"}},
 #elif VERSION == VERSION_JPN
     {SMD_OPTION_CARD_MANAGE, "\212e\216\355\203Z\201[\203u\203f\201[\203^\212\307\227\235"},
     {SMD_OPTION_CARD_GDATA, "\203Q\201[\203\200\203f\201[\203^\212\307\227\235"},
 #else
-    {SMD_OPTION_CARD_MANAGE, {"Manage All Forms of Game Data", "", "", "", "", "\212e\216\355\203Z\201[\203u\203f\201[\203^\212\307\227\235"}},
+    {SMD_OPTION_CARD_MANAGE,
+        {"Manage All Forms of Game Data", "", "", "", "", "\212e\216\355\203Z\201[\203u\203f\201[\203^\212\307\227\235"}},
     {SMD_OPTION_CARD_GDATA, {"Manage Game Data", "", "", "", "", "\203Q\201[\203\200\203f\201[\203^\212\307\227\235"}},
 #endif
 };
@@ -4344,10 +4701,13 @@ void option_wide_main(void) {
             }
         }
     } else {
-        if ((PAD_BIT(pad_buttons[0].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT)) && option_wide_mode_cursor == 1) {
+        if ((PAD_BIT(pad_buttons[0].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT)) &&
+            option_wide_mode_cursor == 1) {
             option_wide_mode_cursor = 0;
             sound_se_play(SE_MENU_MOVE);
-        } else if ((PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) && option_wide_mode_cursor == 0) {
+        } else if ((PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) ||
+                       PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) &&
+            option_wide_mode_cursor == 0) {
             option_wide_mode_cursor = 1;
             sound_se_play(SE_MENU_MOVE);
         }
@@ -4977,34 +5337,48 @@ void option_name_to_half_width(u8 *name) {
 /* Maps a two-byte (SJIS) character to its one-byte equivalent. */
 u8 *option_find_half_width_char(u8 *wide) {
 #if VERSION == VERSION_PAL
-    static u8 wide_upper_en[] = "\202\140\202\141\202\142\202\143\202\144\202\145\202\146\202\147\202\150\202\151\202\152\202\153\202\154\202\155\202\156\202\157\202\160\202\161\202\162\202\163\202\164\202\165\202\166\202\167\202\170\202\171\201\347\201\350";
-    static u8 wide_lower_en[] = "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\201\347\201\350";
+    static u8 wide_upper_en[] =
+        "\202\140\202\141\202\142\202\143\202\144\202\145\202\146\202\147\202\150\202\151\202\152\202\153\202\154\202\155\202\156\202\157\202\160\202\161\202\162\202\163\202\164\202\165\202\166\202\167\202\170\202\171\201\347\201\350";
+    static u8 wide_lower_en[] =
+        "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\201\347\201\350";
     static u8 narrow_upper_en[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     static u8 narrow_lower_en[] = "abcdefghijklmnopqrstuvwxyz";
-    static u8 wide_upper_de[] = "\202\140\202\141\202\142\202\143\202\144\202\145\202\146\202\147\202\150\202\151\202\152\202\153\202\154\202\155\202\156\202\157\202\160\202\161\202\162\202\163\202\164\202\165\202\166\202\167\202\170\202\171\206\304\206\326\206\334\201\347\201\350";
-    static u8 wide_lower_de[] = "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\337\206\344\206\366\206\374\201\347\201\350";
+    static u8 wide_upper_de[] =
+        "\202\140\202\141\202\142\202\143\202\144\202\145\202\146\202\147\202\150\202\151\202\152\202\153\202\154\202\155\202\156\202\157\202\160\202\161\202\162\202\163\202\164\202\165\202\166\202\167\202\170\202\171\206\304\206\326\206\334\201\347\201\350";
+    static u8 wide_lower_de[] =
+        "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\337\206\344\206\366\206\374\201\347\201\350";
     static u8 narrow_upper_de[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\304\326\334";
     static u8 narrow_lower_de[] = "abcdefghijklmnopqrstuvwxyz\337\344\366\374";
-    static u8 wide_upper_fr[] = "\202\140\202\141\202\142\202\143\202\144\202\145\202\146\202\147\202\150\202\151\202\152\202\153\202\154\202\155\202\156\202\157\202\160\202\161\202\162\202\163\202\164\202\165\202\166\202\167\202\170\202\171\206\302\206\300\206\304\206\307\206\311\206\310\206\312\206\313\206\316\206\317\206\324\206\275\206\326\206\331\206\333\206\334\201\347\201\350";
-    static u8 wide_lower_fr[] = "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\342\206\340\206\344\206\347\206\351\206\350\206\352\206\353\206\356\206\357\206\364\206\276\206\366\206\371\206\373\206\374\201\347\201\350";
+    static u8 wide_upper_fr[] =
+        "\202\140\202\141\202\142\202\143\202\144\202\145\202\146\202\147\202\150\202\151\202\152\202\153\202\154\202\155\202\156\202\157\202\160\202\161\202\162\202\163\202\164\202\165\202\166\202\167\202\170\202\171\206\302\206\300\206\304\206\307\206\311\206\310\206\312\206\313\206\316\206\317\206\324\206\275\206\326\206\331\206\333\206\334\201\347\201\350";
+    static u8 wide_lower_fr[] =
+        "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\342\206\340\206\344\206\347\206\351\206\350\206\352\206\353\206\356\206\357\206\364\206\276\206\366\206\371\206\373\206\374\201\347\201\350";
     static u8 narrow_upper_fr[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\302\300\304\307\311\310\312\313\316\317\324\275\326\331\333\334";
     static u8 narrow_lower_fr[] = "abcdefghijklmnopqrstuvwxyz\342\340\344\347\351\350\352\353\356\357\364\276\366\371\373\374";
-    static u8 wide_upper_es[] = "\202\140\202\141\202\142\202\143\202\144\202\145\202\146\202\147\202\150\202\151\202\152\202\153\202\154\202\155\202\156\202\157\202\160\202\161\202\162\202\163\202\164\202\165\202\166\202\167\202\170\202\171\206\301\206\311\206\315\206\321\206\323\206\332\206\334\201\347\201\350";
-    static u8 wide_lower_es[] = "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\341\206\351\206\355\206\361\206\363\206\372\206\374\201\347\201\350";
+    static u8 wide_upper_es[] =
+        "\202\140\202\141\202\142\202\143\202\144\202\145\202\146\202\147\202\150\202\151\202\152\202\153\202\154\202\155\202\156\202\157\202\160\202\161\202\162\202\163\202\164\202\165\202\166\202\167\202\170\202\171\206\301\206\311\206\315\206\321\206\323\206\332\206\334\201\347\201\350";
+    static u8 wide_lower_es[] =
+        "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\341\206\351\206\355\206\361\206\363\206\372\206\374\201\347\201\350";
     static u8 narrow_upper_es[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\301\311\315\321\323\332\334";
     static u8 narrow_lower_es[] = "abcdefghijklmnopqrstuvwxyz\341\351\355\361\363\372\374";
-    static u8 wide_upper_it[] = "\202\140\202\141\202\142\202\143\202\144\202\145\202\146\202\147\202\150\202\151\202\152\202\153\202\154\202\155\202\156\202\157\202\160\202\161\202\162\202\163\202\164\202\165\202\166\202\167\202\170\202\171\206\300\206\310\206\311\206\314\206\322\206\331\201\347\201\350";
-    static u8 wide_lower_it[] = "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\340\206\350\206\351\206\354\206\362\206\371\201\347\201\350";
+    static u8 wide_upper_it[] =
+        "\202\140\202\141\202\142\202\143\202\144\202\145\202\146\202\147\202\150\202\151\202\152\202\153\202\154\202\155\202\156\202\157\202\160\202\161\202\162\202\163\202\164\202\165\202\166\202\167\202\170\202\171\206\300\206\310\206\311\206\314\206\322\206\331\201\347\201\350";
+    static u8 wide_lower_it[] =
+        "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\340\206\350\206\351\206\354\206\362\206\371\201\347\201\350";
     static u8 narrow_upper_it[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\300\310\311\314\322\331";
     static u8 narrow_lower_it[] = "abcdefghijklmnopqrstuvwxyz\340\350\351\354\362\371";
 #else
-    static u8 wide_upper[] = "\x82\x60\x82\x61\x82\x62\x82\x63\x82\x64\x82\x65\x82\x66\x82\x67\x82\x68\x82\x69\x82\x6A\x82\x6B\x82\x6C\x82\x6D\x82\x6E\x82\x6F\x82\x70\x82\x71\x82\x72\x82\x73\x82\x74\x82\x75\x82\x76\x82\x77\x82\x78\x82\x79";
-    static u8 wide_lower[] = "\x82\x81\x82\x82\x82\x83\x82\x84\x82\x85\x82\x86\x82\x87\x82\x88\x82\x89\x82\x8A\x82\x8B\x82\x8C\x82\x8D\x82\x8E\x82\x8F\x82\x90\x82\x91\x82\x92\x82\x93\x82\x94\x82\x95\x82\x96\x82\x97\x82\x98\x82\x99\x82\x9A";
+    static u8 wide_upper[] =
+        "\x82\x60\x82\x61\x82\x62\x82\x63\x82\x64\x82\x65\x82\x66\x82\x67\x82\x68\x82\x69\x82\x6A\x82\x6B\x82\x6C\x82\x6D\x82\x6E\x82\x6F\x82\x70\x82\x71\x82\x72\x82\x73\x82\x74\x82\x75\x82\x76\x82\x77\x82\x78\x82\x79";
+    static u8 wide_lower[] =
+        "\x82\x81\x82\x82\x82\x83\x82\x84\x82\x85\x82\x86\x82\x87\x82\x88\x82\x89\x82\x8A\x82\x8B\x82\x8C\x82\x8D\x82\x8E\x82\x8F\x82\x90\x82\x91\x82\x92\x82\x93\x82\x94\x82\x95\x82\x96\x82\x97\x82\x98\x82\x99\x82\x9A";
 #endif
 #if VERSION == VERSION_JPN
-    static u8 wide_symbol[] = "\x81\x43\x81\x44\x81\x48\x81\x49\x81\x7B\x81\x7C\x81\x5E\x81\x5F\x81\x81\x81\x83\x81\x84\x81\x46\x81\x47\x81\x4C\x81\x4D\x81\x4F\x81\x51\x81\x62\x81\x69\x81\x6A\x81\x6D\x81\x6E\x81\x6F\x81\x70\x81\x90\x81\x93\x81\x94\x81\x95\x81\x96\x81\x97\x81\xE7\x81\xE8";
+    static u8 wide_symbol[] =
+        "\x81\x43\x81\x44\x81\x48\x81\x49\x81\x7B\x81\x7C\x81\x5E\x81\x5F\x81\x81\x81\x83\x81\x84\x81\x46\x81\x47\x81\x4C\x81\x4D\x81\x4F\x81\x51\x81\x62\x81\x69\x81\x6A\x81\x6D\x81\x6E\x81\x6F\x81\x70\x81\x90\x81\x93\x81\x94\x81\x95\x81\x96\x81\x97\x81\xE7\x81\xE8";
 #else
-    static u8 wide_symbol[] = "\x81\x43\x81\x44\x81\x48\x81\x49\x81\x7B\x81\x7C\x81\x5E\x81\x5F\x81\x81\x81\x83\x81\x84\x81\x46\x81\x47\x81\x4C\x81\x4D\x81\x4F\x81\x51\x81\x62\x81\x69\x81\x6A\x81\x6D\x81\x6E\x81\x6F\x81\x70\x81\x90\x81\x93\x81\x94\x81\x95\x81\x96\x81\x97\x81\x40";
+    static u8 wide_symbol[] =
+        "\x81\x43\x81\x44\x81\x48\x81\x49\x81\x7B\x81\x7C\x81\x5E\x81\x5F\x81\x81\x81\x83\x81\x84\x81\x46\x81\x47\x81\x4C\x81\x4D\x81\x4F\x81\x51\x81\x62\x81\x69\x81\x6A\x81\x6D\x81\x6E\x81\x6F\x81\x70\x81\x90\x81\x93\x81\x94\x81\x95\x81\x96\x81\x97\x81\x40";
 #endif
     static u8 wide_digit[] = "\x82\x4F\x82\x50\x82\x51\x82\x52\x82\x53\x82\x54\x82\x55\x82\x56\x82\x57\x82\x58";
 #if VERSION != VERSION_PAL

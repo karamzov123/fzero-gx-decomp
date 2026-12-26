@@ -89,7 +89,8 @@ struct SpinAtkTrailRow { Vec3 a[8]; };
 struct TrackQuery;
 struct CurveCache;
 struct CarBody;
-extern s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *normal, u32 mask, s32 *sects, s32 branch_record_count, struct TrackQuery *ctx, struct CurveCache *curve_cache, struct CarBody *racer);
+extern s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *normal, u32 mask, s32 *sects, s32 branch_record_count,
+    struct TrackQuery *ctx, struct CurveCache *curve_cache, struct CarBody *racer);
 extern void car_get_ground_normal(int index, Vec3 *out);
 extern void car_get_pos(int, void *);
 #include "dol/boot_picture.h"
@@ -642,7 +643,8 @@ void EffectDispBefore(void *context) {
     count = 0xBE;
     effect = effect_pool;
     do {
-        if ((effect->type == ET_HBOARD_PLANE) && (effect->state != EFFECT_FREE) && ((s32) effect->view_count_mask != 0) && !(effect->flags & EFFECT_NOT_DRAWN)) {
+        if ((effect->type == ET_HBOARD_PLANE) && (effect->state != EFFECT_FREE) && ((s32)effect->view_count_mask != 0) &&
+            !(effect->flags & EFFECT_NOT_DRAWN)) {
             effect_draw_hboard_plane_distort_tex(effect);
         }
         count -= 1;
@@ -651,7 +653,8 @@ void EffectDispBefore(void *context) {
     remaining = 0xC8;
     effect2 = effect_pool2;
     do {
-        if ((effect2->type == ET_HBOARD_PLANE) && (effect2->state != EFFECT_FREE) && ((s32) effect2->view_count_mask != 0) && !(effect2->flags & 0x80000000)) {
+        if ((effect2->type == ET_HBOARD_PLANE) && (effect2->state != EFFECT_FREE) && ((s32)effect2->view_count_mask != 0) &&
+            !(effect2->flags & 0x80000000)) {
             effect_draw_hboard_plane_distort_tex(effect2);
         }
         remaining -= 1;
@@ -1805,7 +1808,8 @@ void effect_draw_car_front_thunder_out(EffectObject *effect) {
     pts[0].pos = position;
     pts[0].color = *(GXColor *)rgba;
     offset.x = effect->per_type_vec_a.x;
-    for (shape = &effect_car_front_thunder_out_shape[1][0], point = &pts[1], i = 1; i < effect->per_type_short_a; shape += 2, i++, point++) {
+    for (shape = &effect_car_front_thunder_out_shape[1][0], point = &pts[1], i = 1; i < effect->per_type_short_a;
+        shape += 2, i++, point++) {
         point_offset.x = 0.4 * offset.x;
         point_offset.y = shape[0] * mathutil_sin((s32)effect->per_type_vec_a.y);
         point_offset.z = shape[1];
@@ -4621,7 +4625,8 @@ void effect_update_car_break_ptcl(EffectObject *effect) {
     effect->drag += 0.03f * (effect->drag_target - effect->drag);
 
     sect = car_get_sect(effect->car_index);
-    if (coli_sweep_course(&effect->pos, &effect->prev_pos, &out, &normal, COLI_ROAD | COLI_WALLS | COLI_SECT_OF_START, &sect, 1, 0, 0, 0) == 0) {
+    if (coli_sweep_course(&effect->pos, &effect->prev_pos, &out, &normal, COLI_ROAD | COLI_WALLS | COLI_SECT_OF_START, &sect, 1,
+            0, 0, 0) == 0) {
         return;
     }
     d.x = effect->pos.x - effect->prev_pos.x;

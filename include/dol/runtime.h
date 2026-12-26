@@ -58,8 +58,10 @@ f64 cos_double(f64 value);
 /* dol/runtime/scanf.c */
 int __StringRead(void *context, int character, int action);
 /* dol/runtime/strtoul.c */
-unsigned long __strtoul(int base, int max_width, int (*read_proc)(void *, int, int), void *read_context, int *chars_scanned, int *negative, int *overflow);
-unsigned long long __strtoull(int base, int max_width, int (*read_proc)(void *, int, int), void *read_context, int *chars_scanned, int *negative, int *overflow);
+unsigned long __strtoul(int base, int max_width, int (*read_proc)(void *, int, int), void *read_context, int *chars_scanned,
+    int *negative, int *overflow);
+unsigned long long __strtoull(int base, int max_width, int (*read_proc)(void *, int, int), void *read_context, int *chars_scanned,
+    int *negative, int *overflow);
 
 /* dol/runtime/k_rem_pio2.c */
 extern const int init_jk[4];

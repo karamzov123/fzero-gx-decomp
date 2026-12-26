@@ -99,30 +99,69 @@ void (*toolkit_tool_funcs[18])(EmblemEditor *) = {
 };
 
 char *toolkit_tool_names[18][6] = {
-    {TOOLKIT_TEXT("Draw", "Plot Points"), EUROPEAN_TEXT("Zeichnen", "Dessiner", "Dibujar", "Disegna"), VERSION_SELECT("\223_\202\360\202\251\202\253\202\334\202\267", "\223_\202\360\225`\202\253\202\334\202\267", "\223_\202\360\202\251\202\253\202\334\202\267")},
-    {TOOLKIT_TEXT("Erase", "Delete Points"), EUROPEAN_TEXT("L\366schen", "Effacer", "Borrar", "Cancella"), "\223_\202\360\217\301\202\265\202\334\202\267"},
-    {TOOLKIT_TEXT("Fill", "Paint"), EUROPEAN_TEXT("Ausf\374llen", "Remplir", "Rellenar", "Riempi"), "\202\312\202\350\202\302\202\324\202\265\202\334\202\267"},
-    {"Draw a Line", EUROPEAN_TEXT("Linie zeichnen", "Tracer une ligne", "Dibujar una l\355nea", "Disegna una linea"), "\220\374\202\360\210\370\202\253\202\334\202\267"},
-    {"Draw a Circle", EUROPEAN_TEXT("Kreis zeichnen", "Tracer un cercle", "Dibujar un c\355rculo", "Disegna un cerchio"), "\211~\202\360\202\251\202\253\202\334\202\267"},
-    {TOOLKIT_TEXT("Draw a Rectangle", "Draw Geometrically"), EUROPEAN_TEXT("Rechteck zeichnen", "Tracer un rectangle", "Dibujar un rect\341ngulo", "Disegna un rettangolo"), "\216l\212p\214`\202\360\202\251\202\253\202\334\202\267"},
-    {"Enlarge the Edit Screen", EUROPEAN_TEXT("Entwurfsfenster vergr\366\337ern", "Agrandir l'\351cran de l'\351diteur", "Acercar pantalla", "Zooma sulla finestra di lavoro"), "\203G\203f\203B\203b\203g\211\346\226\312\202\360\212g\221\345\202\265\202\334\202\267"},
-    {TOOLKIT_TEXT("Draw and Fill a Circle", "Draw and Paint a Circle"), EUROPEAN_TEXT("Kreis zeichnen und ausf\374llen", "Tracer et remplir un cercle", "Dibujar y rellenar un c\355rculo", "Disegna e Riempi un cerchio"), "\211~\202\360\202\251\202\242\202\304\202\312\202\350\202\302\202\324\202\265\202\334\202\267"},
-    {TOOLKIT_TEXT("Draw and Fill a Rectangle", "Draw Geometrically and Paint"), EUROPEAN_TEXT("Rechteck zeichnen und ausf\374llen", "Tracer et remplir un rectangle", "Dibujar y rellenar un rect\341ngulo", "Disegna e Riempi un rettangolo"), "\216l\212p\214`\202\360\202\251\202\242\202\304\202\312\202\350\202\302\202\324\202\265\202\334\202\267"},
-    {"Rotate Emblem", EUROPEAN_TEXT("Abzeichen drehen", "Pivoter l'embl\350me", "Girar el escudo", "Ruota simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\211\361\223]\202\265\202\334\202\267"},
-    {"Invert Emblem", EUROPEAN_TEXT("Abzeichen umdrehen", "Inverser l'embl\350me", "Invertir escudo", "Rovescia simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\224\275\223]\202\265\202\334\202\267"},
-    {"Load a Sample", EUROPEAN_TEXT("Beispiel laden", "Charger un embl\350me original", "Cargar una muestra", "Carica un campione"), "\203T\203\223\203v\203\213\202\360\203\215\201[\203h\202\265\202\334\202\267"},
-    {"Clear Emblem", EUROPEAN_TEXT("Abzeichen l\366schen", "Effacer l'embl\350me", "Borrar escudo", "Cancella simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\217\301\202\265\202\334\202\267"},
-    {TOOLKIT_TEXT("Undo Operation", "Cancel Operation"), EUROPEAN_TEXT("R\374ckg\344ngig machen", "Annuler l'op\351ration", "Deshacer", "Annulla operazione"), "\221\200\215\354\202\360\216\346\202\350\217\301\202\265\202\334\202\267"},
-    {TOOLKIT_TEXT("Redo Operation", "Undo Operation Cancel"), EUROPEAN_TEXT("Neu", "Refaire l'op\351ration", "Rehacer", "Ripeti operazione"), "\221\200\215\354\216\346\202\350\217\301\202\265\202\360\226\337\202\265\202\334\202\267"},
-    {"Load Emblem", EUROPEAN_TEXT("Abzeichen laden", "Charger un embl\350me", "Cargar escudo", "Carica simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\203\215\201[\203h\202\265\202\334\202\267"},
-    {"Save Emblem", EUROPEAN_TEXT("Abzeichen speichern", "Sauvegarder l'embl\350me", "Guardar escudo", "Salva simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\203Z\201[\203u\202\265\202\334\202\267"},
-    {TOOLKIT_TEXT("Close the Editor", "Close Emblem Editor"), EUROPEAN_TEXT("Editor schlie\337en", "Quitter l'\351diteur", "Cerrar el editor", "Esci dall'Editor"), "\203G\203f\203B\203^\202\360\217I\227\271\202\265\202\334\202\267"}
+    {TOOLKIT_TEXT("Draw", "Plot Points"), EUROPEAN_TEXT("Zeichnen", "Dessiner", "Dibujar", "Disegna"),
+        VERSION_SELECT("\223_\202\360\202\251\202\253\202\334\202\267", "\223_\202\360\225`\202\253\202\334\202\267",
+            "\223_\202\360\202\251\202\253\202\334\202\267")},
+    {TOOLKIT_TEXT("Erase", "Delete Points"), EUROPEAN_TEXT("L\366schen", "Effacer", "Borrar", "Cancella"),
+        "\223_\202\360\217\301\202\265\202\334\202\267"},
+    {TOOLKIT_TEXT("Fill", "Paint"), EUROPEAN_TEXT("Ausf\374llen", "Remplir", "Rellenar", "Riempi"),
+        "\202\312\202\350\202\302\202\324\202\265\202\334\202\267"},
+    {"Draw a Line", EUROPEAN_TEXT("Linie zeichnen", "Tracer une ligne", "Dibujar una l\355nea", "Disegna una linea"),
+        "\220\374\202\360\210\370\202\253\202\334\202\267"},
+    {"Draw a Circle",
+        EUROPEAN_TEXT("Kreis zeichnen", "Tracer un cercle", "Dibujar un c\355rculo", "Disegna un cerchio"),
+        "\211~\202\360\202\251\202\253\202\334\202\267"},
+    {TOOLKIT_TEXT("Draw a Rectangle", "Draw Geometrically"),
+        EUROPEAN_TEXT("Rechteck zeichnen", "Tracer un rectangle", "Dibujar un rect\341ngulo", "Disegna un rettangolo"),
+        "\216l\212p\214`\202\360\202\251\202\253\202\334\202\267"},
+    {"Enlarge the Edit Screen",
+        EUROPEAN_TEXT("Entwurfsfenster vergr\366\337ern", "Agrandir l'\351cran de l'\351diteur", "Acercar pantalla",
+            "Zooma sulla finestra di lavoro"), "\203G\203f\203B\203b\203g\211\346\226\312\202\360\212g\221\345\202\265\202\334\202\267"},
+    {TOOLKIT_TEXT("Draw and Fill a Circle", "Draw and Paint a Circle"),
+        EUROPEAN_TEXT("Kreis zeichnen und ausf\374llen", "Tracer et remplir un cercle",
+            "Dibujar y rellenar un c\355rculo", "Disegna e Riempi un cerchio"),
+        "\211~\202\360\202\251\202\242\202\304\202\312\202\350\202\302\202\324\202\265\202\334\202\267"},
+    {TOOLKIT_TEXT("Draw and Fill a Rectangle", "Draw Geometrically and Paint"),
+        EUROPEAN_TEXT("Rechteck zeichnen und ausf\374llen", "Tracer et remplir un rectangle",
+            "Dibujar y rellenar un rect\341ngulo", "Disegna e Riempi un rettangolo"),
+        "\216l\212p\214`\202\360\202\251\202\242\202\304\202\312\202\350\202\302\202\324\202\265\202\334\202\267"},
+    {"Rotate Emblem", EUROPEAN_TEXT("Abzeichen drehen", "Pivoter l'embl\350me", "Girar el escudo", "Ruota simbolo"),
+        "\203G\203\223\203u\203\214\203\200\202\360\211\361\223]\202\265\202\334\202\267"},
+    {"Invert Emblem",
+        EUROPEAN_TEXT("Abzeichen umdrehen", "Inverser l'embl\350me", "Invertir escudo", "Rovescia simbolo"),
+        "\203G\203\223\203u\203\214\203\200\202\360\224\275\223]\202\265\202\334\202\267"},
+    {"Load a Sample",
+        EUROPEAN_TEXT("Beispiel laden", "Charger un embl\350me original", "Cargar una muestra", "Carica un campione"),
+        "\203T\203\223\203v\203\213\202\360\203\215\201[\203h\202\265\202\334\202\267"},
+    {"Clear Emblem", EUROPEAN_TEXT("Abzeichen l\366schen", "Effacer l'embl\350me", "Borrar escudo", "Cancella simbolo"),
+        "\203G\203\223\203u\203\214\203\200\202\360\217\301\202\265\202\334\202\267"},
+    {TOOLKIT_TEXT("Undo Operation", "Cancel Operation"),
+        EUROPEAN_TEXT("R\374ckg\344ngig machen", "Annuler l'op\351ration", "Deshacer", "Annulla operazione"),
+        "\221\200\215\354\202\360\216\346\202\350\217\301\202\265\202\334\202\267"},
+    {TOOLKIT_TEXT("Redo Operation", "Undo Operation Cancel"),
+        EUROPEAN_TEXT("Neu", "Refaire l'op\351ration", "Rehacer", "Ripeti operazione"),
+        "\221\200\215\354\216\346\202\350\217\301\202\265\202\360\226\337\202\265\202\334\202\267"},
+    {"Load Emblem", EUROPEAN_TEXT("Abzeichen laden", "Charger un embl\350me", "Cargar escudo", "Carica simbolo"),
+        "\203G\203\223\203u\203\214\203\200\202\360\203\215\201[\203h\202\265\202\334\202\267"},
+    {"Save Emblem", EUROPEAN_TEXT("Abzeichen speichern", "Sauvegarder l'embl\350me", "Guardar escudo", "Salva simbolo"),
+        "\203G\203\223\203u\203\214\203\200\202\360\203Z\201[\203u\202\265\202\334\202\267"},
+    {TOOLKIT_TEXT("Close the Editor", "Close Emblem Editor"),
+        EUROPEAN_TEXT("Editor schlie\337en", "Quitter l'\351diteur", "Cerrar el editor", "Esci dall'Editor"),
+        "\203G\203f\203B\203^\202\360\217I\227\271\202\265\202\334\202\267"}
 };
 
 char *toolkit_question_text[5][6] = {
-    {"Is it OK to quit\077", EUROPEAN_TEXT("Editor verlassen\077", "Voulez-vous vraiment quitter\077", "\277Quieres salir\077", "Uscire\077"), "\217I\227\271\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H"},
-    {"OK to erase the emblem\077", EUROPEAN_TEXT("Abzeichen l\366schen\077", "Voulez-vous effacer l'embl\350me\077", "\277Quieres borrar el escudo\077", "Cancellare simbolo\077"), "\203G\203\223\203u\203\214\203\200\202\360\217\301\202\265\202\304\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H"},
-    {TOOLKIT_TEXT("Load a sample\077", ""), EUROPEAN_TEXT("Beispiel laden\077", "Voulez-vous charger cet embl\350me\077", "\277Quieres cargar una muestra\077", "Carica un campione\077"), "\203T\203\223\203v\203\213\202\360\203\215\201[\203h\202\265\202\334\202\267\202\251\201H"},
+    {"Is it OK to quit\077",
+        EUROPEAN_TEXT("Editor verlassen\077", "Voulez-vous vraiment quitter\077", "\277Quieres salir\077", "Uscire\077"),
+        "\217I\227\271\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H"},
+    {"OK to erase the emblem\077",
+        EUROPEAN_TEXT("Abzeichen l\366schen\077", "Voulez-vous effacer l'embl\350me\077",
+            "\277Quieres borrar el escudo\077", "Cancellare simbolo\077"),
+        "\203G\203\223\203u\203\214\203\200\202\360\217\301\202\265\202\304\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H"},
+    {TOOLKIT_TEXT("Load a sample\077", ""),
+        EUROPEAN_TEXT("Beispiel laden\077", "Voulez-vous charger cet embl\350me\077",
+            "\277Quieres cargar una muestra\077", "Carica un campione\077"),
+        "\203T\203\223\203v\203\213\202\360\203\215\201[\203h\202\265\202\334\202\267\202\251\201H"},
     {TOOLKIT_TEXT("YES", "Yes"), EUROPEAN_TEXT("JA", "OUI", "S\315", "S\315"), "\202\315\202\242"},
     {TOOLKIT_TEXT("NO", "No"), EUROPEAN_TEXT("NEIN", "NON", "NO", "NO"), "\202\242\202\242\202\246"}
 };
@@ -184,7 +223,8 @@ void toolkit_update(void) {
             toolkit_tool_funcs[toolkit_state.cursor](editor);
             return;
         }
-        if (id == TOOL_LOAD_SAMPLE || id == TOOL_CLEAR || id == TOOL_REDO || id == TOOL_LOAD_EMBLEM || id == TOOL_SAVE_EMBLEM || id == TOOL_CLOSE_EDITOR || id == TOOL_UNDO) {
+        if (id == TOOL_LOAD_SAMPLE || id == TOOL_CLEAR || id == TOOL_REDO || id == TOOL_LOAD_EMBLEM || id == TOOL_SAVE_EMBLEM ||
+            id == TOOL_CLOSE_EDITOR || id == TOOL_UNDO) {
             return;
         }
         if (id == TOOL_DRAW || id == TOOL_ERASE) {
@@ -204,25 +244,29 @@ void toolkit_update(void) {
         return;
     }
 
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_LEFT)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_LEFT) ||
+        PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_LEFT)) {
         if (toolkit_state.cursor % 3 != 0) {
             toolkit_state.cursor--;
             sound_se_play(SE_TOOLKIT_MOVE);
         }
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_RIGHT)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_RIGHT) ||
+        PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_RIGHT)) {
         if (toolkit_state.cursor % 3 < 2) {
             sound_se_play(SE_TOOLKIT_MOVE);
             toolkit_state.cursor++;
         }
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_UP)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_UP) ||
+        PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_UP)) {
         if (toolkit_state.cursor - 3 >= 0) {
             sound_se_play(SE_TOOLKIT_MOVE);
             toolkit_state.cursor -= 3;
         }
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_DOWN)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_DOWN) ||
+        PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_DOWN)) {
         if (toolkit_state.cursor + 3 < 18) {
             sound_se_play(SE_TOOLKIT_MOVE);
             toolkit_state.cursor += 3;
@@ -745,13 +789,15 @@ void toolkit_use_redo(EmblemEditor *editor) {
 }
 
 static inline void toolkit_update_yes_no(void) {
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_LEFT)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_LEFT) ||
+        PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_LEFT)) {
         if (!toolkit_state.yes) {
             sound_se_play(SE_MENU_MOVE);
         }
         toolkit_state.yes = 1;
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_RIGHT)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_RIGHT) ||
+        PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_RIGHT)) {
         if (toolkit_state.yes) {
             sound_se_play(SE_MENU_MOVE);
         }
@@ -769,7 +815,8 @@ void toolkit_use_close_editor(EmblemEditor *editor) {
         emblem_maker_request_quit();
         toolkit_state.yes = 0;
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_B) || (!toolkit_state.yes && PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_A))) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_B) ||
+        (!toolkit_state.yes && PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_A))) {
         sound_se_play(SE_TOOLKIT_CANCEL);
         toolkit_state.mode = TOOLKIT_TOOL_DONE;
         toolkit_state.tool = TOOL_DRAW;
@@ -790,7 +837,8 @@ void toolkit_use_clear(EmblemEditor *editor) {
         toolkit_state.yes = 0;
         emblem_maker_push_undo();
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_B) || (!toolkit_state.yes && PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_A))) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_B) ||
+        (!toolkit_state.yes && PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_A))) {
         sound_se_play(SE_TOOLKIT_CANCEL);
         toolkit_state.mode = TOOLKIT_TOOL_DONE;
         toolkit_state.tool = TOOL_DRAW;
@@ -805,7 +853,8 @@ void toolkit_use_load_sample(EmblemEditor *editor) {
     u8 *canvas;
     u8 *sample;
 
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_LEFT)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_LEFT) ||
+        PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_LEFT)) {
         if (SAMPLE_QUESTION()) {
             if (!toolkit_state.yes) {
                 sound_se_play(SE_MENU_MOVE);
@@ -816,7 +865,8 @@ void toolkit_use_load_sample(EmblemEditor *editor) {
             toolkit_state.sample_col--;
         }
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_RIGHT)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_RIGHT) ||
+        PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_RIGHT)) {
         if (SAMPLE_QUESTION()) {
             if (toolkit_state.yes) {
                 sound_se_play(SE_MENU_MOVE);
@@ -829,7 +879,8 @@ void toolkit_use_load_sample(EmblemEditor *editor) {
             }
         }
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_UP)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_UP) ||
+        PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_UP)) {
         if (!SAMPLE_QUESTION()) {
             if (toolkit_state.sample_row != 0) {
                 sound_se_play(SE_TOOLKIT_MOVE);
@@ -842,7 +893,8 @@ void toolkit_use_load_sample(EmblemEditor *editor) {
             }
         }
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_DOWN)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_DOWN) ||
+        PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_DOWN)) {
         if (!SAMPLE_QUESTION()) {
             if (toolkit_state.sample_top + 20 < emblem_maker_get_sample_count()) {
                 if (toolkit_state.sample_row < 3) {
@@ -853,12 +905,14 @@ void toolkit_use_load_sample(EmblemEditor *editor) {
                     toolkit_state.arrow_up = 10;
                     toolkit_state.arrow_down = 0;
                     toolkit_state.sample_top += 5;
-                    if (toolkit_state.sample_col + toolkit_state.sample_row * 5 + toolkit_state.sample_top >= emblem_maker_get_sample_count()) {
+                    if (toolkit_state.sample_col + toolkit_state.sample_row * 5 + toolkit_state.sample_top >=
+                        emblem_maker_get_sample_count()) {
                         toolkit_state.sample_row--;
                     }
                 }
             } else if (toolkit_state.sample_row < 3) {
-                if (toolkit_state.sample_col + (toolkit_state.sample_row + 1) * 5 + toolkit_state.sample_top < emblem_maker_get_sample_count()) {
+                if (toolkit_state.sample_col + (toolkit_state.sample_row + 1) * 5 + toolkit_state.sample_top <
+                    emblem_maker_get_sample_count()) {
                     sound_se_play(SE_TOOLKIT_MOVE);
                     toolkit_state.sample_row++;
                 }

@@ -353,21 +353,30 @@ char *ghost_replay_event_names[8] = REPLAY_EVENT_NAMES;
 char *ghost_story_file_names[3] = {"ghost00.bin", "ghost01.bin", "ghost02.bin"};
 
 void (*ghost_calc_state_funcs[17])(void) = {
-    ghost_calc_idle, ghost_calc_start, ghost_calc_race, ghost_calc_play, ghost_calc_finish, ghost_calc_save_fill, ghost_calc_save_request, ghost_calc_save_wait, ghost_calc_save_end,
-    ghost_calc_save_error, ghost_calc_save_error_end, ghost_calc_save_start, ghost_calc_save_menu_init, ghost_calc_save_menu, ghost_calc_decode_selected, ghost_calc_reset, ghost_calc_setup_playback};
+    ghost_calc_idle, ghost_calc_start, ghost_calc_race, ghost_calc_play, ghost_calc_finish, ghost_calc_save_fill,
+    ghost_calc_save_request, ghost_calc_save_wait, ghost_calc_save_end,
+    ghost_calc_save_error, ghost_calc_save_error_end, ghost_calc_save_start, ghost_calc_save_menu_init,
+    ghost_calc_save_menu, ghost_calc_decode_selected, ghost_calc_reset, ghost_calc_setup_playback};
 
 void (*ghost_disp_state_funcs[17])(void) = {
-    ghost_disp_idle, ghost_disp_start, ghost_disp_race, ghost_draw_cars, ghost_disp_finish, ghost_disp_save_fill, ghost_disp_save_request, ghost_disp_save_wait, ghost_disp_save_end,
-    ghost_disp_save_error, ghost_disp_save_error_end, ghost_disp_save_start, ghost_disp_save_menu_init, ghost_disp_save_menu, ghost_disp_decode_selected, ghost_reset, ghost_setup_playback};
+    ghost_disp_idle, ghost_disp_start, ghost_disp_race, ghost_draw_cars, ghost_disp_finish, ghost_disp_save_fill,
+    ghost_disp_save_request, ghost_disp_save_wait, ghost_disp_save_end,
+    ghost_disp_save_error, ghost_disp_save_error_end, ghost_disp_save_start, ghost_disp_save_menu_init,
+    ghost_disp_save_menu, ghost_disp_decode_selected, ghost_reset, ghost_setup_playback};
 
 #if VERSION == VERSION_PAL
 /* GFZP01 localises the ghost labels: EN, DE, FR, ES, IT, then the Japanese slot. */
-char *ghost_original_machine_labels[6] = {"Original Machine", "Original Gleiter", "Machine originale", "Nave original", "Vettura Originale", "\x83\x49\x83\x8a\x83\x57\x83\x69\x83\x8b\x83\x7d\x83\x56\x83\x93"};
+char *ghost_original_machine_labels[6] = {
+    "Original Machine", "Original Gleiter", "Machine originale", "Nave original", "Vettura Originale",
+    "\x83\x49\x83\x8a\x83\x57\x83\x69\x83\x8b\x83\x7d\x83\x56\x83\x93"
+};
 #elif VERSION == VERSION_JPN
 /* GFZJ01 keeps the six-slot tables with an empty English column. */
 char *ghost_original_machine_labels[6] = {"", "", "", "", "", "\x83\x49\x83\x8a\x83\x57\x83\x69\x83\x8b\x83\x7d\x83\x56\x83\x93"};
 #else
-char *ghost_original_machine_labels[6] = {"Original Machine", "", "", "", "", "\x83\x49\x83\x8a\x83\x57\x83\x69\x83\x8b\x83\x7d\x83\x56\x83\x93"};
+char *ghost_original_machine_labels[6] = {
+    "Original Machine", "", "", "", "", "\x83\x49\x83\x8a\x83\x57\x83\x69\x83\x8b\x83\x7d\x83\x56\x83\x93"
+};
 #endif
 
 #if VERSION == VERSION_JPN
@@ -377,13 +386,18 @@ char *ghost_staff_labels[6] = {"", "", "", "", "", "\x83\x53\x81\x5b\x83\x58\x83
 char *ghost_select_titles[6] = {"", "", "", "", "", "\x83\x58\x83\x5e\x83\x62\x83\x74\x83\x53\x81\x5b\x83\x58\x83\x67"};
 #else
 #if VERSION == VERSION_PAL
-char *ghost_staff_labels[6] = {"Staff Ghost", "Top-Geist", "Fant\364me des Cr\351ateurs", "Creadores", "Staff Fantasma", "\x83\x58\x83\x5e\x83\x62\x83\x74\x83\x53\x81\x5b\x83\x58\x83\x67"};
+char *ghost_staff_labels[6] = {
+    "Staff Ghost", "Top-Geist", "Fant\364me des Cr\351ateurs", "Creadores", "Staff Fantasma",
+    "\x83\x58\x83\x5e\x83\x62\x83\x74\x83\x53\x81\x5b\x83\x58\x83\x67"
+};
 #else
 char *ghost_staff_labels[6] = {"Staff Ghost", "", "", "", "", "\x83\x58\x83\x5e\x83\x62\x83\x74\x83\x53\x81\x5b\x83\x58\x83\x67"};
 #endif
 
 #if VERSION == VERSION_PAL
-char *ghost_select_titles[6] = {"SELECT GHOST", "AUSWAHL GEIST", "SELECTION DU FANTOME", "ELIGE UNA NAVE FANTASMA", "SELEZIONA FANTASMA", "GHOST SELECT"};
+char *ghost_select_titles[6] = {
+    "SELECT GHOST", "AUSWAHL GEIST", "SELECTION DU FANTOME", "ELIGE UNA NAVE FANTASMA", "SELEZIONA FANTASMA", "GHOST SELECT"
+};
 #else
 char *ghost_select_titles[6] = {"SELECT GHOST", "", "", "", "", "GHOST SELECT"};
 #endif
@@ -826,15 +840,21 @@ void ghost_setup_race(s32 is_replay) {
                     }
                     sprintf(save1, "save_???[%d]\n", idx);
                     ghost_frame_nums[idx] = ghost_run_frame_num;
-                    ghost_xs[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_xs[idx]), "ghost.c", GHOST_LINE(1105));
-                    ghost_ys[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_ys[idx]), "ghost.c", GHOST_LINE(1106));
-                    ghost_zs[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_zs[idx]), "ghost.c", GHOST_LINE(1107));
-                    ghost_frame_times[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_frame_times[idx]), "ghost.c", GHOST_LINE(1108));
+                    ghost_xs[idx] = alloc_zeroed_from_heap(
+                        __OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_xs[idx]), "ghost.c", GHOST_LINE(1105));
+                    ghost_ys[idx] = alloc_zeroed_from_heap(
+                        __OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_ys[idx]), "ghost.c", GHOST_LINE(1106));
+                    ghost_zs[idx] = alloc_zeroed_from_heap(
+                        __OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_zs[idx]), "ghost.c", GHOST_LINE(1107));
+                    ghost_frame_times[idx] = alloc_zeroed_from_heap(
+                        __OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_frame_times[idx]), "ghost.c", GHOST_LINE(1108));
                     ghost_pitches[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(1109));
-                    ghost_yaws[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_yaws[idx]), "ghost.c", GHOST_LINE(1110));
+                    ghost_yaws[idx] = alloc_zeroed_from_heap(
+                        __OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_yaws[idx]), "ghost.c", GHOST_LINE(1110));
                     ghost_rolls[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(1111));
                     ghost_laps[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(1112));
-                    ghost_lap_progress[idx] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_lap_progress[idx]), "ghost.c", GHOST_LINE(1113));
+                    ghost_lap_progress[idx] = alloc_zeroed_from_heap(
+                        __OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_lap_progress[idx]), "ghost.c", GHOST_LINE(1113));
                     sprintf(save2, "save_???[%d]\n", idx);
 
                     slot2 = ghost_count;
@@ -1495,7 +1515,9 @@ void ghost_update_select_menu(void) {
                         pulse = CLAMP_LOW_FIRST(PPC_FABS(mathutil_sin(game_frame_count << 9)), 0.1, 1.0);
                         badge.scale_x = 0.8999999761581421 * (0.25 * pulse);
                         badge.scale_y = 0.9f;
-                        badge.color = (GXColor){64.0 + 191.0 * PPC_FABS(mathutil_sin((game_frame_count << 9))), 64.0 + 191.0 * PPC_FABS(mathutil_sin((game_frame_count << 9))), 64.0 + 191.0 * PPC_FABS(mathutil_sin((game_frame_count << 9))), 0xFF};
+                        badge.color = (GXColor){64.0 + 191.0 * PPC_FABS(mathutil_sin((game_frame_count << 9))),
+                            64.0 + 191.0 * PPC_FABS(mathutil_sin((game_frame_count << 9))),
+                            64.0 + 191.0 * PPC_FABS(mathutil_sin((game_frame_count << 9))), 0xFF};
                         badge.z = 0.02f;
                         SprToBuf(&badge);
                     }
@@ -1538,7 +1560,8 @@ void ghost_update_select_menu(void) {
                             font_set_spacing(-2.0f, 0.0f);
 #endif
                             font_set_pos(496.0f, (row + 105));
-                            font_printf("%02d:%02d:%03d", ghost_list[index - 1].total_time.min, ghost_list[index - 1].total_time.sec, ghost_list[index - 1].total_time.ms);
+                            font_printf("%02d:%02d:%03d", ghost_list[index - 1].total_time.min,
+                                ghost_list[index - 1].total_time.sec, ghost_list[index - 1].total_time.ms);
                             shown++;
                             row += 35;
                         }
@@ -1826,7 +1849,8 @@ void ghost_calc_race(void) {
                 ghost_eval_mtx(i, ghost_body_matrices[i]);
                 ghost_eval_pos(i, &ghost_body_positions[i]);
                 if (ghost_shown != 0) {
-                    ghost_update_car_body(&ghost_car_bodies[i], i, &ghost_body_positions[i], &ghost_car_positions[i], ghost_body_matrices[i]);
+                    ghost_update_car_body(
+                        &ghost_car_bodies[i], i, &ghost_body_positions[i], &ghost_car_positions[i], ghost_body_matrices[i]);
                 } else {
                     mem_util_set(&ghost_car_bodies[i], 0, sizeof(CarBody));
                 }
@@ -2112,8 +2136,8 @@ void ghost_disp_race(void) {
             font_set_scale(alpha * SCREEN_SCALE, SCREEN_SCALE);
             font_set_alpha(0.5f * alpha);
             font_set_pos(sprite_to_viewport_x(320.0f), sprite_to_viewport_y(240.0f));
-            font_printf("%c%02d<%02d=%03d", SIGN_CHAR(ghost_lap_time_diff),
-                       PPC_ABS(ghost_lap_time_diff) / 60000, PPC_ABS(ghost_lap_time_diff) % 60000 / 1000, PPC_ABS(ghost_lap_time_diff) % 1000);
+            font_printf("%c%02d<%02d=%03d", SIGN_CHAR(ghost_lap_time_diff), PPC_ABS(ghost_lap_time_diff) / 60000,
+                PPC_ABS(ghost_lap_time_diff) % 60000 / 1000, PPC_ABS(ghost_lap_time_diff) % 1000);
         }
         if (game_is_paused2() == 0) {
             ghost_lap_time_diff_timer--;
@@ -2299,7 +2323,8 @@ void ghost_calc_finish(void)
                     goal_record = game_get_goal_record(0, &speed, &destroy_count);
                     ptime = (goal_record->total_time.min * 60000 + goal_record->total_time.sec * 1000 + goal_record->total_time.ms) ;
                     ghost = ghost_records[0];
-                    if (ptime >= (ghost->header.total_time.min * 60000 + ghost->header.total_time.sec * 1000 + ghost->header.total_time.ms) ) {
+                    if (ptime >= (ghost->header.total_time.min * 60000 + ghost->header.total_time.sec * 1000 +
+                                     ghost->header.total_time.ms)) {
                         ghost_result = 3;
                     } else {
                         ghost_result = 1;
@@ -2318,7 +2343,8 @@ void ghost_calc_finish(void)
                     recs = ghost_records;
                     for (j = 0; j < count; j++) {
                         ghost = recs[j];
-                        if (ptime >= (ghost->header.total_time.min * 60000 + ghost->header.total_time.sec * 1000 + ghost->header.total_time.ms) ) {
+                        if (ptime >= (ghost->header.total_time.min * 60000 + ghost->header.total_time.sec * 1000 +
+                                         ghost->header.total_time.ms)) {
                             ghost_result = 3;
                         }
                     }
@@ -2678,9 +2704,14 @@ void ghost_disp_save_error(void) {
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
 
     if (ghost_save_error_cause) {
-        font_printf("\x82\xc7\x82\xbf\x82\xe7\x82\xcc\x83X\x83\x8d\x83""b\x83g\x82\xc9\x82\xe0\n\x83\x81\x83\x82\x83\x8a\x81[\x83J\x81[\x83h\x82\xaa\x82\xcd\x82\xa2\x82\xc1\x82\xc4\x82\xdc\x82\xb9\x82\xf1\nA\x83{\x83^\x83\x93\x82\xf0\x82\xa8\x82\xb5\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2");
+        font_printf(
+            "\x82\xc7\x82\xbf\x82\xe7\x82\xcc\x83X\x83\x8d\x83" "b\x83g\x82\xc9\x82\xe0\n"
+            "\x83\x81\x83\x82\x83\x8a\x81[\x83J\x81[\x83h\x82\xaa\x82\xcd\x82\xa2\x82\xc1\x82\xc4\x82\xdc\x82\xb9\x82\xf1\n"
+            "A\x83{\x83^\x83\x93\x82\xf0\x82\xa8\x82\xb5\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2");
     } else {
-        font_printf("\x83S\x81[\x83X\x83g\x83""f\x81[\x83^\x82\xaa\x82\xa8\x82\xa8\x82\xab\x82\xb7\x82\xac\x82\xc4\n\x83Z\x81[\x83u\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1\n\nA\x83{\x83^\x83\x93\x82\xf0\x82\xa8\x82\xb5\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2");
+        font_printf("\x83S\x81[\x83X\x83g\x83" "f\x81[\x83^\x82\xaa\x82\xa8\x82\xa8\x82\xab\x82\xb7\x82\xac\x82\xc4\n"
+                    "\x83Z\x81[\x83u\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1\n\n"
+                    "A\x83{\x83^\x83\x93\x82\xf0\x82\xa8\x82\xb5\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2");
     }
 }
 
@@ -2771,15 +2802,21 @@ void ghost_disp_decode_selected(void) {
 
     for (idx = 0; idx < ghost_loaded_count[0]; idx++) {
         ghost_frame_nums[idx] = ghost_records[idx]->header.frame_num;
-        ghost_xs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_xs[idx]), "ghost.c", GHOST_LINE(0xFB8)));
-        ghost_ys[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_ys[idx]), "ghost.c", GHOST_LINE(0xFB9)));
-        ghost_zs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_zs[idx]), "ghost.c", GHOST_LINE(0xFBA)));
-        ghost_frame_times[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_frame_times[idx]), "ghost.c", GHOST_LINE(0xFBB)));
+        ghost_xs[idx] =
+            (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_xs[idx]), "ghost.c", GHOST_LINE(0xFB8)));
+        ghost_ys[idx] =
+            (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_ys[idx]), "ghost.c", GHOST_LINE(0xFB9)));
+        ghost_zs[idx] =
+            (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_zs[idx]), "ghost.c", GHOST_LINE(0xFBA)));
+        ghost_frame_times[idx] = (alloc_zeroed_from_heap(
+            __OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_frame_times[idx]), "ghost.c", GHOST_LINE(0xFBB)));
         ghost_pitches[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0xFBC)));
-        ghost_yaws[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_yaws[idx]), "ghost.c", GHOST_LINE(0xFBD)));
+        ghost_yaws[idx] = (alloc_zeroed_from_heap(
+            __OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_yaws[idx]), "ghost.c", GHOST_LINE(0xFBD)));
         ghost_rolls[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0xFBE)));
         ghost_laps[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0xFBF)));
-        ghost_lap_progress[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_lap_progress[idx]), "ghost.c", GHOST_LINE(0xFC0)));
+        ghost_lap_progress[idx] = (alloc_zeroed_from_heap(
+            __OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_lap_progress[idx]), "ghost.c", GHOST_LINE(0xFC0)));
         sprintf(msg2, "save_???[%d]\n", idx);
     }
 
@@ -2957,12 +2994,15 @@ void ghost_decode_file(void) {
     ghost_xs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_xs[idx]), "ghost.c", GHOST_LINE(0x108A)));
     ghost_ys[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_ys[idx]), "ghost.c", GHOST_LINE(0x108B)));
     ghost_zs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_zs[idx]), "ghost.c", GHOST_LINE(0x108C)));
-    ghost_frame_times[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_frame_times[idx]), "ghost.c", GHOST_LINE(0x108D)));
+    ghost_frame_times[idx] = (alloc_zeroed_from_heap(
+        __OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_frame_times[idx]), "ghost.c", GHOST_LINE(0x108D)));
     ghost_pitches[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0x108E)));
-    ghost_yaws[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_yaws[idx]), "ghost.c", GHOST_LINE(0x108F)));
+    ghost_yaws[idx] =
+        (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_yaws[idx]), "ghost.c", GHOST_LINE(0x108F)));
     ghost_rolls[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0x1090)));
     ghost_laps[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0x1091)));
-    ghost_lap_progress[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_lap_progress[idx]), "ghost.c", GHOST_LINE(0x1092)));
+    ghost_lap_progress[idx] = (alloc_zeroed_from_heap(
+        __OSCurrHeap, ghost_frame_nums[idx] * sizeof(*ghost_lap_progress[idx]), "ghost.c", GHOST_LINE(0x1092)));
     sprintf(msg2, (("save_\?\?\?[%d]\n")), idx);
 
     t = 0.0f;

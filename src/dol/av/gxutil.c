@@ -157,7 +157,8 @@ void gxutil_set_fog(s32 type, f32 start, f32 end) {
 
     near_z = gxutil_state.near_z;
     far_z = gxutil_state.far_z;
-    if (end == gxutil_state.fog_end && start == gxutil_state.fog_start && far_z == gxutil_state.fog_far_z && near_z == gxutil_state.fog_near_z && type == (s32)gxutil_state.fog_type) {
+    if (end == gxutil_state.fog_end && start == gxutil_state.fog_start && far_z == gxutil_state.fog_far_z &&
+        near_z == gxutil_state.fog_near_z && type == (s32)gxutil_state.fog_type) {
         return;
     }
     if (type == 0) {

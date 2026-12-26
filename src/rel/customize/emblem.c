@@ -57,7 +57,8 @@ u8 emblem_maker_matches_undo(void);
 /* help text: [row][language] */
 static const char *emblem_maker_help_text[10][6] = {
 #if VERSION == VERSION_PAL
-    {"Move Cursor", "Cursor bewegen", "D\xE9placer le\ncurseur", "Mover el cursor", "Muovi cursore", "\x83J\x81[\x83\\\x83\x8B\x82\xCC\x88\xDA\x93\xAE"},
+    {"Move Cursor", "Cursor bewegen", "D\xE9placer le\ncurseur", "Mover el cursor", "Muovi cursore",
+        "\x83J\x81[\x83\\\x83\x8B\x82\xCC\x88\xDA\x93\xAE"},
 #else
     {"Move Cursor", "", "", "", "", "\x83J\x81[\x83\\\x83\x8B\x82\xCC\x88\xDA\x93\xAE"},
 #endif
@@ -67,17 +68,20 @@ static const char *emblem_maker_help_text[10][6] = {
     {"Help", "", "", "", "", "\x90\xE0\x96\xBE\x95\xB6\x82\xCC\x95\\\x8E\xA6"},
 #endif
 #if VERSION == VERSION_PAL
-    {"Move Cursor", "Cursor bewegen", "D\xE9placer le\ncurseur", "Mover el cursor", "Muovi cursore", "\x83J\x81[\x83\\\x83\x8B\x82\xCC\x88\xDA\x93\xAE"},
+    {"Move Cursor", "Cursor bewegen", "D\xE9placer le\ncurseur", "Mover el cursor", "Muovi cursore",
+        "\x83J\x81[\x83\\\x83\x8B\x82\xCC\x88\xDA\x93\xAE"},
 #else
     {"Move Cursor", "", "", "", "", "\x83J\x81[\x83\\\x83\x8B\x82\xCC\x88\xDA\x93\xAE"},
 #endif
 #if VERSION == VERSION_PAL
-    {"Change Pen Size", "Stiftgr\xF6\xDF" "e \xE4ndern", "Changer la taille\ndu crayon", "Cambiar grosor", "Modifica dimensioni\npenna", "\x83y\x83\x93\x83T\x83" "C\x83Y\x82\xCC\x95\xCF\x8DX"},
+    {"Change Pen Size", "Stiftgr\xF6\xDF" "e \xE4ndern", "Changer la taille\ndu crayon", "Cambiar grosor",
+        "Modifica dimensioni\npenna", "\x83y\x83\x93\x83T\x83" "C\x83Y\x82\xCC\x95\xCF\x8DX"},
 #else
     {"Change Pen Size", "", "", "", "", "\x83y\x83\x93\x83T\x83" "C\x83Y\x82\xCC\x95\xCF\x8DX"},
 #endif
 #if VERSION == VERSION_PAL
-    {"Display Grid", "Gitter anzeigen", "Afficher la grille", "Mostrar rejilla", "Mostra griglia", "\x83O\x83\x8A\x83" "b\x83h\x82\xCC\x95\\\x8E\xA6"},
+    {"Display Grid", "Gitter anzeigen", "Afficher la grille", "Mostrar rejilla", "Mostra griglia", "\x83O\x83\x8A\x83"
+        "b\x83h\x82\xCC\x95\\\x8E\xA6"},
 #else
     {"Display Grid", "", "", "", "", "\x83O\x83\x8A\x83" "b\x83h\x82\xCC\x95\\\x8E\xA6"},
 #endif
@@ -640,7 +644,8 @@ void emblem_maker_push_undo(void) {
     if (emblem_maker_editor.undo_oldest == 127) {
         emblem_maker_editor.undo_oldest = 0;
     }
-    if (emblem_maker_undo_entries[emblem_maker_editor.undo_pos].restore_skip_gate < 0x2000 && emblem_maker_undo_entries[emblem_maker_editor.undo_pos].restore_skip_gate != 0) {
+    if (emblem_maker_undo_entries[emblem_maker_editor.undo_pos].restore_skip_gate < 0x2000 &&
+        emblem_maker_undo_entries[emblem_maker_editor.undo_pos].restore_skip_gate != 0) {
         emblem_maker_undo_entries[emblem_maker_editor.undo_pos].flags = UNDO_ENTRY_FREE;
     }
     emblem_maker_undo_entries[emblem_maker_editor.undo_pos].x = emblem_maker_editor.x;
@@ -654,8 +659,12 @@ u8 emblem_maker_matches_undo(void) {
     if (emblem_maker_editor.tool == 11 || emblem_maker_editor.tool == 16 || emblem_maker_editor.tool == 15) {
         return 0;
     }
-    if (emblem_maker_editor.x == emblem_maker_undo_entries[emblem_maker_editor.undo_pos].x && emblem_maker_editor.y == emblem_maker_undo_entries[emblem_maker_editor.undo_pos].y && emblem_maker_editor.color.r == emblem_maker_undo_entries[emblem_maker_editor.undo_pos].color.r &&
-        emblem_maker_editor.color.g == emblem_maker_undo_entries[emblem_maker_editor.undo_pos].color.g && emblem_maker_editor.color.b == emblem_maker_undo_entries[emblem_maker_editor.undo_pos].color.b && emblem_maker_editor.color.a == emblem_maker_undo_entries[emblem_maker_editor.undo_pos].color.a &&
+    if (emblem_maker_editor.x == emblem_maker_undo_entries[emblem_maker_editor.undo_pos].x &&
+        emblem_maker_editor.y == emblem_maker_undo_entries[emblem_maker_editor.undo_pos].y &&
+        emblem_maker_editor.color.r == emblem_maker_undo_entries[emblem_maker_editor.undo_pos].color.r &&
+        emblem_maker_editor.color.g == emblem_maker_undo_entries[emblem_maker_editor.undo_pos].color.g &&
+        emblem_maker_editor.color.b == emblem_maker_undo_entries[emblem_maker_editor.undo_pos].color.b &&
+        emblem_maker_editor.color.a == emblem_maker_undo_entries[emblem_maker_editor.undo_pos].color.a &&
         emblem_maker_editor.tool == emblem_maker_undo_entries[emblem_maker_editor.undo_pos].tool) {
         return 1;
     }

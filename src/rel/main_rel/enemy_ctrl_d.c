@@ -226,7 +226,8 @@ void enemy_ctrl_update_scripted_mode(CarBody *body) {
             }
             if (ai->mode == 5) {
                 ai->accel = 0.8f + 0.05f * level;
-            } else if ((!found && PPC_FABS(self->rel_xpos / self->road.road_flat_width) < 0.4f) || (player_body->flags & (BODY_SPIN_ATTACK | BODY_BOOSTING | BODY_SIDE_ATTACK))) {
+            } else if ((!found && PPC_FABS(self->rel_xpos / self->road.road_flat_width) < 0.4f) ||
+                (player_body->flags & (BODY_SPIN_ATTACK | BODY_BOOSTING | BODY_SIDE_ATTACK))) {
                 if (body->speed > 600.0f && player->race_distance < self->race_distance) {
                     ai->accel = 0.5f;
                 } else if (!found) {

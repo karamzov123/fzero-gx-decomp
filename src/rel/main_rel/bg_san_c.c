@@ -423,10 +423,12 @@ void bg_por_draw_ship_trail(BgPorShipTrail *ship_trail, u32 view_count_mask) {
                         alpha *= (self->age - 128) / 120.0f;
                     }
                     alpha *= self->alpha;
-                    GXPosition3f32(upper_point->pos.x + upper_offset.x, upper_point->pos.y + upper_offset.y, upper_point->pos.z + upper_offset.z);
+                    GXPosition3f32(upper_point->pos.x + upper_offset.x, upper_point->pos.y + upper_offset.y,
+                        upper_point->pos.z + upper_offset.z);
                     GXColor4u8(255, 255, 255, alpha);
                     GXTexCoord2f32(0.0f, upper_point->tex_t);
-                    GXPosition3f32(upper_point->pos.x - upper_offset.x, upper_point->pos.y - upper_offset.y, upper_point->pos.z - upper_offset.z);
+                    GXPosition3f32(upper_point->pos.x - upper_offset.x, upper_point->pos.y - upper_offset.y,
+                        upper_point->pos.z - upper_offset.z);
                     GXColor4u8(255, 255, 255, alpha);
                     GXTexCoord2f32(1.0f, upper_point->tex_t);
                 }
@@ -457,10 +459,12 @@ void bg_por_draw_ship_trail(BgPorShipTrail *ship_trail, u32 view_count_mask) {
                     if (self->age < 248) {
                         lower_alpha = (u8)lower_alpha * ((self->age - 128) / 120.0f);
                     }
-                    GXPosition3f32(lower_point->pos.x + lower_offset.x, lower_point->pos.y + lower_offset.y, lower_point->pos.z + lower_offset.z);
+                    GXPosition3f32(lower_point->pos.x + lower_offset.x, lower_point->pos.y + lower_offset.y,
+                        lower_point->pos.z + lower_offset.z);
                     GXColor4u8(255, 255, 255, lower_alpha);
                     GXTexCoord2f32(0.0f, lower_point->tex_t);
-                    GXPosition3f32(lower_point->pos.x - lower_offset.x, lower_point->pos.y - lower_offset.y, lower_point->pos.z - lower_offset.z);
+                    GXPosition3f32(lower_point->pos.x - lower_offset.x, lower_point->pos.y - lower_offset.y,
+                        lower_point->pos.z - lower_offset.z);
                     GXColor4u8(255, 255, 255, lower_alpha);
                     GXTexCoord2f32(1.0f, lower_point->tex_t);
                 }

@@ -399,7 +399,8 @@ void GameCameraExec(GameCamera *cam) {
             cam->offset.z = (f32)(cam->offset.z + ((offset_z) - cam->offset.z) * 0.15);
             cam->pitch = cam->pitch + 0.15 * (angle - cam->pitch);
             camera_get_car_move((u8)cam->car_index, &car_move);
-            if (!is_wheel && (s32)car_has_drifting_corner(cam->car_index) == 1 && cam->view_preset != 0 && !(car_flags & BODY_NO_DRIFT_CAMERA)) {
+            if (!is_wheel && (s32)car_has_drifting_corner(cam->car_index) == 1 && cam->view_preset != 0 &&
+                !(car_flags & BODY_NO_DRIFT_CAMERA)) {
                 mathutil_mtxA_from_look_dir(&cam->pos, &cam->up_vec, &car_move);
                 mathutil_mtxA_to_mtx(goal_mtx);
             } else if ((car_flags & BODY_AIRBORNE) && cam->view_preset != 0 && 0.0f == car_body->ground_proximity) {
@@ -678,11 +679,16 @@ static char camera_view_debug_strings[88] =
     "\000\000\000\000pitch:%04hx pitch_ofs:%04hx\n";
 
 TransitionPreset camera_goal_move_presets[5] = {
-    {57, 0.01f, {0, {-2.341f, 0.694f, -4.335f}, {8.533f, 1.024f, 14.523f}, 35.0f, 0}, {0, {-3.513f, 2.371f, -3.625f}, {11.141f, -4.845f, 11.095f}, 41.0f, 0}, 2},
-    {82, 0.043f, {0, {1.79f, 0.731f, -3.236f}, {-0.028f, 1.011f, 0.12f}, 75.0f, -6144}, {0, {1.971f, 4.075f, 2.274f}, {-1.087f, -1.77f, -0.117f}, 47.0f, 0}, 3},
-    {47, 0.01f, {0, {-7.889f, 1.998f, -6.905f}, {3.096f, 1.195f, 2.176f}, 96.0f, -8192}, {0, {-3.131f, 0.747f, -2.232f}, {3.096f, 1.195f, 2.176f}, 61.0f, 4096}, 3},
-    {48, 0.079f, {0, {6.808f, 10.837f, -12.734f}, {-1.771f, 0.822f, -0.011f}, 49.0f, -10240}, {0, {2.098f, 0.294f, 3.707f}, {0.305f, 0.852f, 0.384f}, 69.0f, 0}, 2},
-    {500, 0.013f, {0, {-2.243f, 2.682f, 53.967f}, {1.904f, -5.061f, -3.885f}, 55.0f, -2048}, {0, {-2.307f, 5.393f, -40.837f}, {0.123f, 0.406f, 1.485f}, 80.0f, 2048}, 2},
+    {57, 0.01f, {0, {-2.341f, 0.694f, -4.335f}, {8.533f, 1.024f, 14.523f}, 35.0f, 0},
+        {0, {-3.513f, 2.371f, -3.625f}, {11.141f, -4.845f, 11.095f}, 41.0f, 0}, 2},
+    {82, 0.043f, {0, {1.79f, 0.731f, -3.236f}, {-0.028f, 1.011f, 0.12f}, 75.0f, -6144},
+        {0, {1.971f, 4.075f, 2.274f}, {-1.087f, -1.77f, -0.117f}, 47.0f, 0}, 3},
+    {47, 0.01f, {0, {-7.889f, 1.998f, -6.905f}, {3.096f, 1.195f, 2.176f}, 96.0f, -8192},
+        {0, {-3.131f, 0.747f, -2.232f}, {3.096f, 1.195f, 2.176f}, 61.0f, 4096}, 3},
+    {48, 0.079f, {0, {6.808f, 10.837f, -12.734f}, {-1.771f, 0.822f, -0.011f}, 49.0f, -10240},
+        {0, {2.098f, 0.294f, 3.707f}, {0.305f, 0.852f, 0.384f}, 69.0f, 0}, 2},
+    {500, 0.013f, {0, {-2.243f, 2.682f, 53.967f}, {1.904f, -5.061f, -3.885f}, 55.0f, -2048},
+        {0, {-2.307f, 5.393f, -40.837f}, {0.123f, 0.406f, 1.485f}, 80.0f, 2048}, 2},
 };
 
 f32 camera_update_uphill_blend(GameCamera *self) {
@@ -913,7 +919,8 @@ extern s8 car_get_camera_slot(s32 index);
 extern s8 car_get_camera_slot(s32 index);
 
 /* While cam->state_timer (counted down by camera_update_goal_moves) is positive, blends the camera toward the current
- * transition preset (camera_goal_move_presets_mode_14 entry cam->view_preset in game mode 14, else camera_goal_move_presets): mode 0 from `from`
+ * transition preset (camera_goal_move_presets_mode_14 entry cam->view_preset in game mode 14, else camera_goal_move_presets):
+ * mode 0 from `from`
  * to `to` by the elapsed fraction, mode 3 by the eased value blend_t (step blend_speed), mode 2 by the fixed
  * `fraction` from where the camera is. Then it passes cam->mtx, car cam->car_index's orientation (car_get_tilt_mtx) and
  * 0.1 to mathutil_mtx_quat_slerp, loads cam->mtx into mtxA with the car's position (car_get_pos) as translation, and passes
@@ -924,7 +931,8 @@ extern s8 car_get_camera_slot(s32 index);
  * bytes (two vector templates) between camera_update_uphill_blend's literals and camera_blend_goal_move's 1.0, and no function of this file
  * reads them. The functions that used them were dead-stripped from the retail link (strip_allow.txt). These two
  * stubs only put the values back; what the originals did is unknown.
- * Measured: two unused initialised vectors in camera_blend_goal_move leave the same image as camera_b_stripped_vectors. free_camera_update_by_pad has
+ * Measured: two unused initialised vectors in camera_blend_goal_move leave the same image as camera_b_stripped_vectors.
+ * free_camera_update_by_pad has
  * such a pair but uses it, so nothing shows that camera_blend_goal_move had one. */
 static f32 camera_b_stripped_literals(f32 value) {
     value = 0.02 * value;
@@ -1083,18 +1091,32 @@ void game_camera_update_shake(GameCamera *camera) {
 }
 
 TransitionPreset camera_goal_move_presets_mode_14[14] __attribute__((aligned(8))) = {
-    {523, 0.01f, {0, {0.215f, 3.702f, -107.092f}, {0.057f, 1.755f, 0.48f}, 55.0f, 0}, {0, {0.07f, 6.867f, -9.32f}, {0.05f, -0.314f, 2.314f}, 39.0f, 0}, 3},
-    {177, 0.01f, {0, {1.013f, 5.241f, -19.046f}, {0.247f, 0.923f, 2.92f}, 71.0f, 24576}, {0, {-2.916f, 1.193f, -3.099f}, {3.089f, 1.073f, 1.95f}, 75.0f, 4096}, 2},
-    {345, 0.029f, {0, {-11.314f, 4.044f, 8.687f}, {3.563f, 1.018f, -2.626f}, 80.0f, 0}, {0, {-3.851f, 7.992f, -1.417f}, {0.71f, -1.73f, 3.707f}, 55.0f, 0}, 3},
-    {174, 0.012f, {0, {5.109f, 5.262f, -5.458f}, {0.845f, 0.437f, 2.336f}, 42.0f, 0}, {0, {-4.503f, 1.97f, -4.151f}, {1.644f, 0.061f, 1.493f}, 38.0f, -2048}, 2},
-    {174, 0.01f, {0, {-1.399f, 2.157f, -5.131f}, {-0.285f, 1.977f, 1.059f}, 49.0f, 4096}, {0, {-1.399f, 2.157f, -5.131f}, {-0.285f, 1.977f, 1.059f}, 49.0f, 4096}, 0},
-    {173, 0.019f, {0, {3.042f, 6.621f, 12.99f}, {0.274f, 0.166f, 3.781f}, 54.9f, -6095}, {0, {-4.379f, 0.363f, 13.027f}, {-0.45f, 2.0f, 3.187f}, 46.9f, -6095}, 2},
-    {174, 0.018f, {0, {-4.86f, 5.473f, -12.329f}, {9.453f, -8.119f, 27.99f}, 55.0f, -12288}, {0, {0.638f, 2.55f, -8.823f}, {-4.77f, 6.595f, 31.603f}, 55.0f, 2048}, 2},
-    {177, 0.019f, {0, {-10.388f, 6.435f, 8.505f}, {1.297f, -0.952f, 2.291f}, 37.0f, 2048}, {0, {-2.47f, 2.691f, -2.735f}, {2.019f, -0.493f, 1.712f}, 62.0f, 0}, 3},
-    {208, 0.025f, {0, {-9.704f, 8.325f, 29.533f}, {0.997f, 1.847f, -0.79f}, 55.0f, 8384}, {0, {3.359f, 1.546f, 15.076f}, {-1.407f, 4.971f, -1.743f}, 55.0f, -4096}, 3},
-    {300, 0.03f, {0, {7.615f, 4.833f, 16.661f}, {1.411f, 2.023f, -0.448f}, 55.0f, 0}, {0, {-3.686f, 11.143f, -69.873f}, {-2.16f, 8.372f, 10.775f}, 42.0f, 2048}, 3},
-    {200, 0.017f, {0, {-1.381f, 7.294f, 22.1f}, {-0.271f, 2.383f, 4.848f}, 55.0f, 4096}, {0, {2.828f, 1.076f, 11.989f}, {-0.165f, 3.551f, 4.99f}, 75.0f, -6144}, 2},
-    {173, 0.013f, {0, {2.133f, 1.224f, -4.659f}, {-0.756f, 2.553f, 3.824f}, 57.0f, -2048}, {0, {2.833f, 1.224f, -4.659f}, {-0.756f, 2.553f, 3.824f}, 57.0f, -2048}, 0},
-    {194, 0.012f, {0, {5.109f, 5.262f, -5.458f}, {0.845f, 0.437f, 2.336f}, 42.0f, 0}, {0, {-4.503f, 1.97f, -4.151f}, {1.644f, 0.061f, 1.493f}, 38.0f, -2048}, 2},
-    {318, 0.006f, {0, {3.707f, 1.602f, 2.949f}, {-5.25f, 0.955f, -3.083f}, 66.0f, -8192}, {0, {2.629f, 1.814f, -3.274f}, {-4.068f, -0.256f, 4.691f}, 55.0f, 2048}, 3},
+    {523, 0.01f, {0, {0.215f, 3.702f, -107.092f}, {0.057f, 1.755f, 0.48f}, 55.0f, 0},
+        {0, {0.07f, 6.867f, -9.32f}, {0.05f, -0.314f, 2.314f}, 39.0f, 0}, 3},
+    {177, 0.01f, {0, {1.013f, 5.241f, -19.046f}, {0.247f, 0.923f, 2.92f}, 71.0f, 24576},
+        {0, {-2.916f, 1.193f, -3.099f}, {3.089f, 1.073f, 1.95f}, 75.0f, 4096}, 2},
+    {345, 0.029f, {0, {-11.314f, 4.044f, 8.687f}, {3.563f, 1.018f, -2.626f}, 80.0f, 0},
+        {0, {-3.851f, 7.992f, -1.417f}, {0.71f, -1.73f, 3.707f}, 55.0f, 0}, 3},
+    {174, 0.012f, {0, {5.109f, 5.262f, -5.458f}, {0.845f, 0.437f, 2.336f}, 42.0f, 0},
+        {0, {-4.503f, 1.97f, -4.151f}, {1.644f, 0.061f, 1.493f}, 38.0f, -2048}, 2},
+    {174, 0.01f, {0, {-1.399f, 2.157f, -5.131f}, {-0.285f, 1.977f, 1.059f}, 49.0f, 4096},
+        {0, {-1.399f, 2.157f, -5.131f}, {-0.285f, 1.977f, 1.059f}, 49.0f, 4096}, 0},
+    {173, 0.019f, {0, {3.042f, 6.621f, 12.99f}, {0.274f, 0.166f, 3.781f}, 54.9f, -6095},
+        {0, {-4.379f, 0.363f, 13.027f}, {-0.45f, 2.0f, 3.187f}, 46.9f, -6095}, 2},
+    {174, 0.018f, {0, {-4.86f, 5.473f, -12.329f}, {9.453f, -8.119f, 27.99f}, 55.0f, -12288},
+        {0, {0.638f, 2.55f, -8.823f}, {-4.77f, 6.595f, 31.603f}, 55.0f, 2048}, 2},
+    {177, 0.019f, {0, {-10.388f, 6.435f, 8.505f}, {1.297f, -0.952f, 2.291f}, 37.0f, 2048},
+        {0, {-2.47f, 2.691f, -2.735f}, {2.019f, -0.493f, 1.712f}, 62.0f, 0}, 3},
+    {208, 0.025f, {0, {-9.704f, 8.325f, 29.533f}, {0.997f, 1.847f, -0.79f}, 55.0f, 8384},
+        {0, {3.359f, 1.546f, 15.076f}, {-1.407f, 4.971f, -1.743f}, 55.0f, -4096}, 3},
+    {300, 0.03f, {0, {7.615f, 4.833f, 16.661f}, {1.411f, 2.023f, -0.448f}, 55.0f, 0},
+        {0, {-3.686f, 11.143f, -69.873f}, {-2.16f, 8.372f, 10.775f}, 42.0f, 2048}, 3},
+    {200, 0.017f, {0, {-1.381f, 7.294f, 22.1f}, {-0.271f, 2.383f, 4.848f}, 55.0f, 4096},
+        {0, {2.828f, 1.076f, 11.989f}, {-0.165f, 3.551f, 4.99f}, 75.0f, -6144}, 2},
+    {173, 0.013f, {0, {2.133f, 1.224f, -4.659f}, {-0.756f, 2.553f, 3.824f}, 57.0f, -2048},
+        {0, {2.833f, 1.224f, -4.659f}, {-0.756f, 2.553f, 3.824f}, 57.0f, -2048}, 0},
+    {194, 0.012f, {0, {5.109f, 5.262f, -5.458f}, {0.845f, 0.437f, 2.336f}, 42.0f, 0},
+        {0, {-4.503f, 1.97f, -4.151f}, {1.644f, 0.061f, 1.493f}, 38.0f, -2048}, 2},
+    {318, 0.006f, {0, {3.707f, 1.602f, 2.949f}, {-5.25f, 0.955f, -3.083f}, 66.0f, -8192},
+        {0, {2.629f, 1.814f, -3.274f}, {-4.068f, -0.256f, 4.691f}, 55.0f, 2048}, 3},
 };

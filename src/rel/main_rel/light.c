@@ -16,26 +16,70 @@ typedef struct {
     u16 lights[8];
 } LightSet;
 
-LightDef light_scene_def_null = {{0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_base_def = {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_menu_def = {{0.0f, 0.0f, 0.0f}, {-2.0f, -1.0f, -1.5f}, {0x87, 0x87, 0x87, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_scene_def_mute_city = {{0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_scene_def_port_town_02 = {{0.0f, 0.0f, 0.0f}, {-4.0f, -6.0f, 1.0f}, {0x55, 0x55, 0x5A, 0xFF}, {0xFF, 0xEB, 0xC8, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_scene_def_port_town_03 = {{0.0f, 0.0f, 0.0f}, {-4.0f, 5.0f, -1.0f}, {0x55, 0x46, 0x37, 0xFF}, {0x64, 0x6E, 0x78, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_scene_def_big_blue = {{0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_scene_def_lightning_06 = {{0.0f, 0.0f, 0.0f}, {-2.5f, 3.0f, -2.5f}, {0x1C, 0x15, 0x23, 0xFF}, {0xFF, 0x32, 0x00, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_scene_def_lightning_07 = {{0.0f, 0.0f, 0.0f}, {-2.5f, 3.0f, -2.5f}, {0x1C, 0x15, 0x4B, 0xFF}, {0xFF, 0x32, 0x00, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_scene_def_sand_ocean_08 = {{0.0f, 0.0f, 0.0f}, {-22.5f, -30.8f, 31.5f}, {0x9B, 0x87, 0x50, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_scene_def_sand_ocean_09 = {{0.0f, 0.0f, 0.0f}, {-35.0f, -50.0f, -30.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_scene_def_green_plant = {{0.0f, 0.0f, 0.0f}, {0.5f, -1.5f, 0.5f}, {0x5F, 0x69, 0x4A, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_scene_def_fire_field_11 = {{0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0xB4, 0x69, 0x50, 0xFF}, {0x55, 0x46, 0x40, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_scene_def_fire_field_12 = {{0.0f, 0.0f, 0.0f}, {3.0f, 4.5f, -1.0f}, {0x73, 0x69, 0x4B, 0xFF}, {0x8C, 0x46, 0x40, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_scene_def_casino_palace = {{0.0f, 250.0f, 0.0f}, {0.0f, -1.0f, 0.0f}, {0xA0, 0xA0, 0xAC, 0xFF}, {0xC0, 0xF0, 0x90, 0xFF}, 1, 1000.0f, 0.5f, 0.0f, 90.0f};
-LightDef light_scene_def_outer_space = {{0.0f, 0.0f, 0.0f}, {-2.5f, -5.0f, -2.5f}, {0x50, 0x5A, 0x50, 0xFF}, {0xBE, 0x78, 0x5A, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_scene_def_aeropolis = {{0.0f, 0.0f, 0.0f}, {35.0f, -30.0f, 9.0f}, {0x46, 0x46, 0x46, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_scene_def_course_05_21 = {{0.0f, 0.0f, 0.0f}, {35.0f, -30.0f, 9.0f}, {0x78, 0x78, 0x78, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_scene_def_cosmo_terminal = {{0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_scene_def_phantom_road = {{0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x3C, 0x3C, 0x3C, 0xFF}, {0x5A, 0x5A, 0x5A, 0xFF}, 1, 1000.0f, 0.95f, 0.0f, 90.0f};
+LightDef light_scene_def_null = {
+    {0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_base_def = {
+    {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_menu_def = {
+    {0.0f, 0.0f, 0.0f}, {-2.0f, -1.0f, -1.5f}, {0x87, 0x87, 0x87, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_scene_def_mute_city = {
+    {0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_scene_def_port_town_02 = {
+    {0.0f, 0.0f, 0.0f}, {-4.0f, -6.0f, 1.0f}, {0x55, 0x55, 0x5A, 0xFF}, {0xFF, 0xEB, 0xC8, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_scene_def_port_town_03 = {
+    {0.0f, 0.0f, 0.0f}, {-4.0f, 5.0f, -1.0f}, {0x55, 0x46, 0x37, 0xFF}, {0x64, 0x6E, 0x78, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_scene_def_big_blue = {
+    {0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_scene_def_lightning_06 = {
+    {0.0f, 0.0f, 0.0f}, {-2.5f, 3.0f, -2.5f}, {0x1C, 0x15, 0x23, 0xFF}, {0xFF, 0x32, 0x00, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_scene_def_lightning_07 = {
+    {0.0f, 0.0f, 0.0f}, {-2.5f, 3.0f, -2.5f}, {0x1C, 0x15, 0x4B, 0xFF}, {0xFF, 0x32, 0x00, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_scene_def_sand_ocean_08 = {
+    {0.0f, 0.0f, 0.0f}, {-22.5f, -30.8f, 31.5f}, {0x9B, 0x87, 0x50, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f,
+    0.0f, 90.0f
+};
+LightDef light_scene_def_sand_ocean_09 = {
+    {0.0f, 0.0f, 0.0f}, {-35.0f, -50.0f, -30.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f,
+    0.0f, 90.0f
+};
+LightDef light_scene_def_green_plant = {
+    {0.0f, 0.0f, 0.0f}, {0.5f, -1.5f, 0.5f}, {0x5F, 0x69, 0x4A, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_scene_def_fire_field_11 = {
+    {0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0xB4, 0x69, 0x50, 0xFF}, {0x55, 0x46, 0x40, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_scene_def_fire_field_12 = {
+    {0.0f, 0.0f, 0.0f}, {3.0f, 4.5f, -1.0f}, {0x73, 0x69, 0x4B, 0xFF}, {0x8C, 0x46, 0x40, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_scene_def_casino_palace = {
+    {0.0f, 250.0f, 0.0f}, {0.0f, -1.0f, 0.0f}, {0xA0, 0xA0, 0xAC, 0xFF}, {0xC0, 0xF0, 0x90, 0xFF}, 1, 1000.0f, 0.5f,
+    0.0f, 90.0f
+};
+LightDef light_scene_def_outer_space = {
+    {0.0f, 0.0f, 0.0f}, {-2.5f, -5.0f, -2.5f}, {0x50, 0x5A, 0x50, 0xFF}, {0xBE, 0x78, 0x5A, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_scene_def_aeropolis = {
+    {0.0f, 0.0f, 0.0f}, {35.0f, -30.0f, 9.0f}, {0x46, 0x46, 0x46, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_scene_def_course_05_21 = {
+    {0.0f, 0.0f, 0.0f}, {35.0f, -30.0f, 9.0f}, {0x78, 0x78, 0x78, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_scene_def_cosmo_terminal = {
+    {0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_scene_def_phantom_road = {
+    {0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x3C, 0x3C, 0x3C, 0xFF}, {0x5A, 0x5A, 0x5A, 0xFF}, 1, 1000.0f, 0.95f,
+    0.0f, 90.0f
+};
 LightPair light_scene_pair_00_null = {&light_scene_def_null, &light_base_def, 0};
 LightPair light_scene_pair_01_mute_city = {&light_scene_def_mute_city, &light_base_def, 0};
 LightPair light_scene_pair_02_port_town = {&light_scene_def_port_town_02, &light_base_def, 0};
@@ -58,20 +102,50 @@ LightPair light_scene_pair_17_mute_city = {&light_scene_def_mute_city, &light_ba
 LightPair light_scene_pair_18_mute_city = {&light_scene_def_mute_city, &light_base_def, 0};
 LightPair light_scene_pair_19_phantom_road = {&light_scene_def_phantom_road, &light_base_def, 0};
 LightPair light_scene_pair_20_mute_city = {&light_scene_def_mute_city, &light_base_def, 0};
-LightDef light_car_def_null = {{0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_car_def_mute_city = {{0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_car_def_port_town_02 = {{0.0f, 0.0f, 0.0f}, {-4.0f, -6.0f, 1.0f}, {0x73, 0x73, 0x78, 0xFF}, {0xFF, 0xEB, 0xC8, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_car_def_port_town_03 = {{0.0f, 0.0f, 0.0f}, {-4.0f, -1.0f, -1.0f}, {0x55, 0x46, 0x37, 0xFF}, {0xFA, 0xC8, 0x64, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_car_def_big_blue_04 = {{0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_car_def_big_blue_05 = {{0.0f, 0.0f, 0.0f}, {-1.0f, -5.0f, -1.0f}, {0xE1, 0xB4, 0x96, 0xFF}, {0xFF, 0xE6, 0x64, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_car_def_lightning = {{0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x5A, 0x50, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_car_def_sand_ocean = {{0.0f, 0.0f, 0.0f}, {-22.5f, -30.8f, 31.5f}, {0x9B, 0x87, 0x50, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_car_def_green_plant = {{0.0f, 0.0f, 0.0f}, {0.5f, -1.5f, 0.5f}, {0x5F, 0x69, 0x4A, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_car_def_fire_field = {{0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0xF0, 0xA0, 0x50, 0xFF}, {0x87, 0x78, 0x69, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_car_def_casino_palace = {{0.0f, 250.0f, 0.0f}, {0.0f, -1.0f, 0.0f}, {0xA0, 0xA0, 0xAC, 0xFF}, {0xC0, 0xF0, 0x90, 0xFF}, 1, 1000.0f, 0.5f, 0.0f, 90.0f};
-LightDef light_car_def_outer_space = {{0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0xCD, 0xB4, 0xA0, 0xFF}, {0x55, 0x46, 0x40, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_car_def_aeropolis = {{0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
-LightDef light_car_def_cosmo_terminal = {{0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
+LightDef light_car_def_null = {
+    {0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_car_def_mute_city = {
+    {0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_car_def_port_town_02 = {
+    {0.0f, 0.0f, 0.0f}, {-4.0f, -6.0f, 1.0f}, {0x73, 0x73, 0x78, 0xFF}, {0xFF, 0xEB, 0xC8, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_car_def_port_town_03 = {
+    {0.0f, 0.0f, 0.0f}, {-4.0f, -1.0f, -1.0f}, {0x55, 0x46, 0x37, 0xFF}, {0xFA, 0xC8, 0x64, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_car_def_big_blue_04 = {
+    {0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_car_def_big_blue_05 = {
+    {0.0f, 0.0f, 0.0f}, {-1.0f, -5.0f, -1.0f}, {0xE1, 0xB4, 0x96, 0xFF}, {0xFF, 0xE6, 0x64, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_car_def_lightning = {
+    {0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x5A, 0x50, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_car_def_sand_ocean = {
+    {0.0f, 0.0f, 0.0f}, {-22.5f, -30.8f, 31.5f}, {0x9B, 0x87, 0x50, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f,
+    0.0f, 90.0f
+};
+LightDef light_car_def_green_plant = {
+    {0.0f, 0.0f, 0.0f}, {0.5f, -1.5f, 0.5f}, {0x5F, 0x69, 0x4A, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_car_def_fire_field = {
+    {0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0xF0, 0xA0, 0x50, 0xFF}, {0x87, 0x78, 0x69, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_car_def_casino_palace = {
+    {0.0f, 250.0f, 0.0f}, {0.0f, -1.0f, 0.0f}, {0xA0, 0xA0, 0xAC, 0xFF}, {0xC0, 0xF0, 0x90, 0xFF}, 1, 1000.0f, 0.5f,
+    0.0f, 90.0f
+};
+LightDef light_car_def_outer_space = {
+    {0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0xCD, 0xB4, 0xA0, 0xFF}, {0x55, 0x46, 0x40, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_car_def_aeropolis = {
+    {0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
+LightDef light_car_def_cosmo_terminal = {
+    {0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f
+};
 LightPair light_car_pair_00_null = {&light_car_def_null, &light_base_def, 0};
 LightPair light_car_pair_01_mute_city = {&light_car_def_mute_city, &light_base_def, 0};
 LightPair light_car_pair_02_port_town = {&light_car_def_port_town_02, &light_base_def, 0};

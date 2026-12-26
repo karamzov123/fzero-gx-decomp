@@ -36,7 +36,8 @@ void sels_disp_accel_graph(f32 value, s32 x, s32 y, s32 w, s32 h, s16 car, s16 i
 int sels_is_player_decided(s16 player);
 void sels_disp_pilot_name(s16 x, s16 y, s32 align, s16 car, s32 unavailable, f32 scale_x, f32 scale_y);
 void sels_disp_pilot_name_japanese(s16 x, s16 y, f32 scaleX, f32 scaleY, s32 align, s16 car, s16 language, s32 unavailable);
-void sels_disp_pilot_name_japanese_fit(s16 x, s16 y, s32 align, s16 car, s16 language, int unavailable, int max_width, f32 scale_x, f32 scale_y);
+void sels_disp_pilot_name_japanese_fit(
+    s16 x, s16 y, s32 align, s16 car, s16 language, int unavailable, int max_width, f32 scale_x, f32 scale_y);
 void sels_disp_button_guide(u32 buttons);
 void sels_disp_ac_button_guide(u32 buttons, s32 alternate);
 s32 sels_disp_ac_control_icon(s32 draw, s32 x, s32 y, u8 button);
@@ -82,6 +83,7 @@ void sels_disp_weight_class_fit(f32 z, f32 size, f32 width, f32 alpha, s32 weigh
 EmbProjection *sels_get_emb_projection(u8 slot);
 Car *sels_get_emblem_car_model(u8 slot);
 
-void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GXColor tint, FontVertexCallback callback, f32 alpha);
+void sels_disp_param_graph(
+    s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GXColor tint, FontVertexCallback callback, f32 alpha);
 
 #endif

@@ -52,7 +52,8 @@ u8 emb_projection_view_counts[4] = {0};
 
 extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
-extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
+extern void GXInitTexObjLOD(
+    void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern void PSMTXScale(Mtx m, f32 x, f32 y, f32 z);
 extern void GXCopyTex(void *, u8);
 extern void GXSetTevColor(s32 id, GXColor color);
@@ -231,10 +232,12 @@ void emb_projection_setup_tev(void) {
     mathutil_mtxA_from_identity();
 
     av_system_mathutil_data->mtxA[0][0] = 0.0f;
-    if (emb_projection_current_view[0]->emblem->facing_mask_scale < 0.5f || emb_projection_current_view[0]->emblem->facing_mask_scale >= 1.0f) {
+    if (emb_projection_current_view[0]->emblem->facing_mask_scale < 0.5f ||
+        emb_projection_current_view[0]->emblem->facing_mask_scale >= 1.0f) {
         emb_projection_current_view[0]->emblem->facing_mask_scale = 0.5f;
     }
-    if (emb_projection_current_view[0]->emblem->facing_mask_offset <= 0.0f || emb_projection_current_view[0]->emblem->facing_mask_offset > 0.5f) {
+    if (emb_projection_current_view[0]->emblem->facing_mask_offset <= 0.0f ||
+        emb_projection_current_view[0]->emblem->facing_mask_offset > 0.5f) {
         emb_projection_current_view[0]->emblem->facing_mask_offset = 0.5f;
     }
 
@@ -806,7 +809,25 @@ static inline void cas_draw_inner(EmbProjection *ref, EmbProjectionView *ctx) {
     s16 saved;
     f32 alpha;
     mathutil_mtxA_to_mtx(inner);
-    car = ref->car; saved = car->lod; if (saved == CARLOD_LOW) { car->lod = CARLOD_MLOW; } if (ctx->emblem != NULL) { part = ctx->emblem->part; alpha = (car->body == 0) ? 0.5f : 1.0f; prev = objput_set_draw_callback(emb_projection_draw_callback); objput_set_dst_alpha(1, 0xff); if (part == 0) { car_draw_body_emblem(car, alpha); } else if (car->flags & 0x4000000) { car_draw_emblem_part_placed(car, part, alpha); } else { car_draw_emblem_part_animated(car, part, alpha); } objput_set_dst_alpha(0, 0); objput_set_draw_callback(prev); car->lod = saved; } ;
+    car = ref->car;
+    saved = car->lod;
+    if (saved == CARLOD_LOW) { car->lod = CARLOD_MLOW; }
+    if (ctx->emblem != NULL) {
+        part = ctx->emblem->part;
+        alpha = (car->body == 0) ? 0.5f : 1.0f;
+        prev = objput_set_draw_callback(emb_projection_draw_callback);
+        objput_set_dst_alpha(1, 0xff);
+        if (part == 0) {
+            car_draw_body_emblem(car, alpha);
+        } else if (car->flags & 0x4000000) {
+            car_draw_emblem_part_placed(car, part, alpha);
+        } else {
+            car_draw_emblem_part_animated(car, part, alpha);
+        }
+        objput_set_dst_alpha(0, 0);
+        objput_set_draw_callback(prev);
+        car->lod = saved;
+    };
     mathutil_mtxA_from_mtx(inner);
 }
 static inline void emb_projection_draw_part_on_own_body(EmbProjection *ref, EmbProjectionView *ctx) {
@@ -823,7 +844,25 @@ static inline void emb_projection_draw_part_unplaced(EmbProjection *ref, EmbProj
     s16 part;
     s16 saved;
     f32 alpha;
-    car = ref->car; saved = car->lod; if (saved == CARLOD_LOW) { car->lod = CARLOD_MLOW; } if (ctx->emblem != NULL) { part = ctx->emblem->part; alpha = (car->body == 0) ? 0.5f : 1.0f; prev = objput_set_draw_callback(emb_projection_draw_callback); objput_set_dst_alpha(1, 0xff); if (part == 0) { car_draw_body_emblem(car, alpha); } else if (car->flags & 0x4000000) { car_draw_emblem_part(car, part, alpha); } else { car_draw_emblem_part_animated(car, part, alpha); } objput_set_dst_alpha(0, 0); objput_set_draw_callback(prev); car->lod = saved; } ;
+    car = ref->car;
+    saved = car->lod;
+    if (saved == CARLOD_LOW) { car->lod = CARLOD_MLOW; }
+    if (ctx->emblem != NULL) {
+        part = ctx->emblem->part;
+        alpha = (car->body == 0) ? 0.5f : 1.0f;
+        prev = objput_set_draw_callback(emb_projection_draw_callback);
+        objput_set_dst_alpha(1, 0xff);
+        if (part == 0) {
+            car_draw_body_emblem(car, alpha);
+        } else if (car->flags & 0x4000000) {
+            car_draw_emblem_part(car, part, alpha);
+        } else {
+            car_draw_emblem_part_animated(car, part, alpha);
+        }
+        objput_set_dst_alpha(0, 0);
+        objput_set_draw_callback(prev);
+        car->lod = saved;
+    };
 }
 static inline void emb_projection_draw_part_on_selected_body(EmbProjection *ref, EmbProjectionView *ctx) {
     Mtx buf;
@@ -887,7 +926,8 @@ void emb_projection_set_customize_selection(u8 category, MachineParts *part_mode
 }
 
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
- * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x7660..0x7688 in retail order (strip_allow.txt). */
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata
+ * 0x7660..0x7688 in retail order (strip_allow.txt). */
 static void emb_projection_stripped_offset_constants(Vec3 *v, f32 *f, u32 n) {
     Vec3 a = {0.0f, 0.0f, 5.0f};
     Vec3 b = {0.0f, 0.0f, 0.0f};
@@ -900,7 +940,8 @@ static void emb_projection_stripped_offset_constants(Vec3 *v, f32 *f, u32 n) {
 }
 
 /* LOST CODE (docs/LOST_CODE.md): the function that used this colour and vector is gone. Nothing shows what it did.
- * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x7688..0x76A8 in retail order (strip_allow.txt). */
+ * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata
+ * 0x7688..0x76A8 in retail order (strip_allow.txt). */
 static void emb_projection_stripped_color_constants(GXColor *c, Vec3 *v) {
     GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
     Vec3 a = {0.0f, 0.0f, 0.0f};

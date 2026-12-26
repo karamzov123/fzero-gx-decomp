@@ -195,12 +195,18 @@ char staff_credit_str_super_mario_club[] __attribute__((aligned(4))) = "SUPERMAR
 #endif
 char staff_credit_str_executive_producer[] __attribute__((aligned(4))) = "EXECUTIVE PRODUCER";
 char staff_credit_str_satoru_iwata[] __attribute__((aligned(4))) = "SATORU IWATA";
-char staff_credit_str_all_rights_of_original_f_zero[] __attribute__((aligned(4))) = "All Rights of Original \"F-ZERO\" games, including the copyrights of";
-char staff_credit_str_game_scenario_music_and_program_reserved[] __attribute__((aligned(4))) = "Game, Scenario, Music and Program, reserved by Nintendo.";
-char staff_credit_str_excluding_the_foregoing_copyright_of[] __attribute__((aligned(4))) = "Excluding the foregoing, Copyright of Program newly developed";
-char staff_credit_str_by_sega_reserved_by_sega_copyright[] __attribute__((aligned(4))) = "by SEGA reserved by SEGA. Copyright of Music composed by daiki kasho,";
-char staff_credit_str_reserved_by_daiki_kasho_f_zero[] __attribute__((aligned(4))) = "reserved by daiki kasho. \"F-ZERO GX\" copyrights of Game, Scenario";
-char staff_credit_str_and_music_except_the_above_reserved[] __attribute__((aligned(4))) = "and Music except the above, reserved by Nintendo and SEGA.";
+char staff_credit_str_all_rights_of_original_f_zero[] __attribute__((aligned(4))) =
+    "All Rights of Original \"F-ZERO\" games, including the copyrights of";
+char staff_credit_str_game_scenario_music_and_program_reserved[] __attribute__((aligned(4))) =
+    "Game, Scenario, Music and Program, reserved by Nintendo.";
+char staff_credit_str_excluding_the_foregoing_copyright_of[] __attribute__((aligned(4))) =
+    "Excluding the foregoing, Copyright of Program newly developed";
+char staff_credit_str_by_sega_reserved_by_sega_copyright[] __attribute__((aligned(4))) =
+    "by SEGA reserved by SEGA. Copyright of Music composed by daiki kasho,";
+char staff_credit_str_reserved_by_daiki_kasho_f_zero[] __attribute__((aligned(4))) =
+    "reserved by daiki kasho. \"F-ZERO GX\" copyrights of Game, Scenario";
+char staff_credit_str_and_music_except_the_above_reserved[] __attribute__((aligned(4))) =
+    "and Music except the above, reserved by Nintendo and SEGA.";
 
 CreditLine staff_credit_lines_gx[] __attribute__((aligned(4))) = {
     {80, 0, 16, 0, 0, 20, 20, 1, {0xFF, 0xFF, 0xFF, 0xFF}, staff_credit_str_staff_credits},
@@ -410,7 +416,8 @@ char staff_credit_str_cabinet_designers_ax[] __attribute__((aligned(4))) = "CABI
 char staff_credit_str_satoshi_doi_ax[] __attribute__((aligned(4))) = "SATOSHI DOI";
 char staff_credit_str_yasuhiro_wada_ax[] __attribute__((aligned(4))) = "YASUHIRO WADA";
 char staff_credit_str_yasuki_haruta_ax[] __attribute__((aligned(4))) = "YASUKI HARUTA";
-char staff_credit_str_reserved_by_daiki_kasho_f_zero_ax[] __attribute__((aligned(4))) = "reserved by daiki kasho. \"F-ZERO AX\" copyrights of Game, Scenario";
+char staff_credit_str_reserved_by_daiki_kasho_f_zero_ax[] __attribute__((aligned(4))) =
+    "reserved by daiki kasho. \"F-ZERO AX\" copyrights of Game, Scenario";
 #endif
 
 CreditLine staff_credit_lines_ax[] __attribute__((aligned(4))) = {
@@ -838,7 +845,9 @@ void ranking_filter_and_sort(u8 car_filter, u8 sort_key) {
         time = &race.new_record;
         entry = ranking_entries[0];
         for (i = 9; i >= 0; i--) {
-            if (time->time == entry[i].total_time && time->speed == entry[i].max_speed && time->car == entry[i].car && time->stock_car == entry[i].stock_car && time->balance == entry[i].balance && time->body == entry[i].body && time->cockpit == entry[i].cockpit && time->booster == entry[i].booster) {
+            if (time->time == entry[i].total_time && time->speed == entry[i].max_speed && time->car == entry[i].car &&
+                time->stock_car == entry[i].stock_car && time->balance == entry[i].balance && time->body == entry[i].body &&
+                time->cockpit == entry[i].cockpit && time->booster == entry[i].booster) {
                 ranking_new_record_index = i;
                 ranking_new_record_found = 1;
                 break;
@@ -882,13 +891,22 @@ void ranking_set_new_record_name(char *name) {
         time = &race.new_record;
         list = ranking_entries[0];
         for (i = 9; i >= 0; i--) {
-            if (list[i].total_time == time->time && list[i].max_speed == time->speed && list[i].car == time->car && list[i].stock_car == time->stock_car && list[i].balance == time->balance && list[i].body == time->body && list[i].cockpit == time->cockpit && list[i].booster == time->booster) {
+            if (list[i].total_time == time->time && list[i].max_speed == time->speed && list[i].car == time->car &&
+                list[i].stock_car == time->stock_car && list[i].balance == time->balance && list[i].body == time->body &&
+                list[i].cockpit == time->cockpit && list[i].booster == time->booster) {
                 strncpy(list[i].name, name, 0x10);
                 break;
             }
         }
         for (i = 9; i >= 0; i--) {
-            if (ranking_sorted_entries.entries[i].total_time == time->time && ranking_sorted_entries.entries[i].max_speed == time->speed && ranking_sorted_entries.entries[i].car == time->car && ranking_sorted_entries.entries[i].stock_car == time->stock_car && ranking_sorted_entries.entries[i].balance == time->balance && ranking_sorted_entries.entries[i].body == time->body && ranking_sorted_entries.entries[i].cockpit == time->cockpit && ranking_sorted_entries.entries[i].booster == time->booster) {
+            if (ranking_sorted_entries.entries[i].total_time == time->time &&
+                ranking_sorted_entries.entries[i].max_speed == time->speed &&
+                ranking_sorted_entries.entries[i].car == time->car &&
+                ranking_sorted_entries.entries[i].stock_car == time->stock_car &&
+                ranking_sorted_entries.entries[i].balance == time->balance &&
+                ranking_sorted_entries.entries[i].body == time->body &&
+                ranking_sorted_entries.entries[i].cockpit == time->cockpit &&
+                ranking_sorted_entries.entries[i].booster == time->booster) {
                 strncpy(ranking_sorted_entries.entries[i].name, name, 0x10);
                 break;
             }
@@ -1230,7 +1248,8 @@ void force_effect_update_cornering(ForceEffectWheel *wheel) {
     params.u.constant.fade_time = 0;
     params.u.constant.attack_level = 0;
     params.u.constant.fade_level = 190;
-    if (force_effect_download_or_update(&wheel->cornering_effect, wheel->device, &params) && (wheel->flags & FORCE_PLAYING_CORNERING) == 0) {
+    if (force_effect_download_or_update(&wheel->cornering_effect, wheel->device, &params) &&
+        (wheel->flags & FORCE_PLAYING_CORNERING) == 0) {
         if (LGStartForceEffect(wheel->cornering_effect) >= 0) wheel->flags |= FORCE_PLAYING_CORNERING;
     }
 }
@@ -1337,7 +1356,8 @@ void force_effect_update_landing(ForceEffectWheel *wheel) {
         params.u.periodic.fade_level = 0;
 
         if (!(wheel->flags & FORCE_PLAYING_LANDING)) {
-            if (force_effect_download_or_update(&wheel->landing_effect, wheel->device, &params) && !(wheel->flags & FORCE_PLAYING_LANDING)) {
+            if (force_effect_download_or_update(&wheel->landing_effect, wheel->device, &params) &&
+                !(wheel->flags & FORCE_PLAYING_LANDING)) {
                 if (LGStartForceEffect(wheel->landing_effect) >= 0) {
                     wheel->flags |= FORCE_PLAYING_LANDING;
                 }
@@ -1512,8 +1532,8 @@ void force_effect_update_explosion(ForceEffectWheel *wheel) {
         params.u.periodic.fade_level = 0;
 
         if (!(wheel->flags & FORCE_PLAYING_EXPLOSION)) {
-            if (force_effect_download_or_update(&wheel->explosion_effect, wheel->device, &params) && !(wheel->flags & FORCE_PLAYING_EXPLOSION) &&
-                LGStartForceEffect(wheel->explosion_effect) >= 0) {
+            if (force_effect_download_or_update(&wheel->explosion_effect, wheel->device, &params) &&
+                !(wheel->flags & FORCE_PLAYING_EXPLOSION) && LGStartForceEffect(wheel->explosion_effect) >= 0) {
                 wheel->flags |= FORCE_PLAYING_EXPLOSION;
             }
         } else {

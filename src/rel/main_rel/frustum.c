@@ -6,7 +6,8 @@
 #include "dolphin/types.h"
 
 /* View frustum (retail TU between ord_tbl.c and objput.c; SMB1 has the same functions in its frustum.c).
- * frustum_set_camera builds the four side planes of the view frustum from the camera; test_sphere_in_frustum and test_scaled_sphere_in_frustum
+ * frustum_set_camera builds the four side planes of the view frustum from the camera; test_sphere_in_frustum and
+ * test_scaled_sphere_in_frustum
  * test a sphere against them. */
 
 /* The frustum state (0x84 bytes, saved and restored as a whole by frustum_get/frustum_set and objput.c). */

@@ -57,9 +57,15 @@ TRKStepStatus gTRKStepStatus = {FALSE, 0, 0, 0, 0};
 u8 trk_stub_scratch[20];
 
 const memRange gTRKMemMap[1] = {{NULL, (u8 *)-1, TRUE, TRUE}};
-const ASMTemplate trk_spr_stub_template = {0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000};
-const ASMTemplate trk_ps_stub_template = {0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000};
-const ASMTemplate trk_fp_stub_template = {0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000};
+const ASMTemplate trk_spr_stub_template = {
+    0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000
+};
+const ASMTemplate trk_ps_stub_template = {
+    0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000
+};
+const ASMTemplate trk_fp_stub_template = {
+    0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000
+};
 
 u8 gTRKSaveState[148];
 void TRKPostInterruptEvent(void);
@@ -112,7 +118,13 @@ copy_done:
     blr
 }
 #else
-void TRK_ppc_memcpy(uintptr_t dst, uintptr_t src, u32 n, u32 writeMsr, u32 readMsr) { (void)dst; (void)src; (void)n; (void)writeMsr; (void)readMsr; }
+void TRK_ppc_memcpy(uintptr_t dst, uintptr_t src, u32 n, u32 writeMsr, u32 readMsr) {
+    (void)dst;
+    (void)src;
+    (void)n;
+    (void)writeMsr;
+    (void)readMsr;
+}
 #endif
 
 #ifdef __MWERKS__
@@ -872,14 +884,16 @@ s32 TRKTargetSupportRequest(void) {
     s32 result;
 
     state = gTRKCPUState.Default.GPR[3];
-    if (state != TRK_MSG_READ_FILE && state != TRK_MSG_WRITE_FILE && state != TRK_MSG_OPEN_FILE && state != TRK_MSG_CLOSE_FILE && state != TRK_MSG_POSITION_FILE) {
+    if (state != TRK_MSG_READ_FILE && state != TRK_MSG_WRITE_FILE && state != TRK_MSG_OPEN_FILE && state != TRK_MSG_CLOSE_FILE &&
+        state != TRK_MSG_POSITION_FILE) {
         TRKConstructEvent(&event, NUBEVENT_Exception);
         TRKPostEvent(&event);
         return 0;
     }
 
     if (state == TRK_MSG_OPEN_FILE) {
-        result = HandleOpenFileSupportRequest((const char *)gTRKCPUState.Default.GPR[4], gTRKCPUState.Default.GPR[5], (u32 *)gTRKCPUState.Default.GPR[6], &io_result);
+        result = HandleOpenFileSupportRequest((const char *)gTRKCPUState.Default.GPR[4], gTRKCPUState.Default.GPR[5],
+            (u32 *)gTRKCPUState.Default.GPR[6], &io_result);
         if (io_result == 0 && result != 0) {
             io_result = 1;
         }
@@ -900,7 +914,8 @@ s32 TRKTargetSupportRequest(void) {
         *(s32 *)gTRKCPUState.Default.GPR[5] = position_copy;
     } else {
         length_ptr = (u32 *)gTRKCPUState.Default.GPR[5];
-        result = TRKSuppAccessFile(gTRKCPUState.Default.GPR[4], (void *)gTRKCPUState.Default.GPR[6], length_ptr, &io_result, 1, state == TRK_MSG_READ_FILE ? 1 : 0);
+        result = TRKSuppAccessFile(gTRKCPUState.Default.GPR[4], (void *)gTRKCPUState.Default.GPR[6], length_ptr, &io_result, 1,
+            state == TRK_MSG_READ_FILE ? 1 : 0);
         if (io_result == 0 && result != 0) {
             io_result = 1;
         }

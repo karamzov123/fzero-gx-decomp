@@ -491,8 +491,8 @@ void GetTypeCallback(s32 chan, u32 error, OSContext *context) {
     chanBit = 0x80000000 >> chan;
     fix = (BOOL)(__PADFixBits & chanBit);
     __PADFixBits &= ~chanBit;
-    if ((error & (SI_ERROR_UNDER_RUN | SI_ERROR_OVER_RUN | SI_ERROR_NO_RESPONSE | SI_ERROR_COLLISION)) || (type & SI_TYPE_MASK) != SI_TYPE_GC ||
-        !(type & SI_GC_WIRELESS) || (type & SI_WIRELESS_IR)) {
+    if ((error & (SI_ERROR_UNDER_RUN | SI_ERROR_OVER_RUN | SI_ERROR_NO_RESPONSE | SI_ERROR_COLLISION)) ||
+        (type & SI_TYPE_MASK) != SI_TYPE_GC || !(type & SI_GC_WIRELESS) || (type & SI_WIRELESS_IR)) {
         OSSetWirelessID(chan, 0);
         CallTypeAndStatusCallback(chan, Type[chan]);
         return;

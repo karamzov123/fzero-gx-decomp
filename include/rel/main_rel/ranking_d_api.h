@@ -13,7 +13,8 @@ void bitmap_cache_setup(int index, int flag);
 int bitmap_cache_load(int id);
 void bitmap_cache_close(int index);
 s16 bitmap_cache_touch(s16 value, BitmapCache *entry);
-void password_set_data(s32 time_ms, u8 car, u8 body, u8 cockpit, u8 booster, u8 balance, u8 course_id, const void *name, u64 player_id, u8 use_ax_car_number);
+void password_set_data(s32 time_ms, u8 car, u8 body, u8 cockpit, u8 booster, u8 balance, u8 course_id, const void *name,
+    u64 player_id, u8 use_ax_car_number);
 void password_encode(void);
 u8 *password_get_string(void);
 u64 password_make_player_id(void);

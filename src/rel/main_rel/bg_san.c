@@ -1050,14 +1050,16 @@ void bg_san_init_flag(CourseFlag *flag, AvModel *model) {
             if ((i + 1) % 11 != 0) {
                 flag->links[link_index].a = node;
                 flag->links[link_index].b = node + 1;
-                flag->links[link_index].rest_len_sq = mathutil_sum_of_sq_3(node->pos.x - (node + 1)->pos.x, node->pos.y - (node + 1)->pos.y, node->pos.z - (node + 1)->pos.z);
+                flag->links[link_index].rest_len_sq = mathutil_sum_of_sq_3(
+                    node->pos.x - (node + 1)->pos.x, node->pos.y - (node + 1)->pos.y, node->pos.z - (node + 1)->pos.z);
                 link_index++;
             }
         }
         for (i = 0, node = &flag->nodes[31]; i < flag->node_count - 42; i++, node++) {
             flag->links[link_index].a = node;
             flag->links[link_index].b = node + 11;
-            flag->links[link_index].rest_len_sq = mathutil_sum_of_sq_3(node->pos.x - (node + 11)->pos.x, node->pos.y - (node + 11)->pos.y, node->pos.z - (node + 11)->pos.z);
+            flag->links[link_index].rest_len_sq = mathutil_sum_of_sq_3(
+                node->pos.x - (node + 11)->pos.x, node->pos.y - (node + 11)->pos.y, node->pos.z - (node + 11)->pos.z);
             link_index++;
         }
     }

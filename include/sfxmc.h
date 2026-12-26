@@ -112,7 +112,8 @@ static inline void sfxmc_avg_row1(const register void *pred0, const register voi
     }
 }
 
-static inline void sfxmc_avg_add_row0(const register void *coef, const register void *pred0, const register void *pred1, register void *dst) {
+static inline void sfxmc_avg_add_row0(
+    const register void *coef, const register void *pred0, const register void *pred1, register void *dst) {
     asm {
         psq_l f0, 0x0(pred0), 0, 4
         psq_l f4, 0x0(pred1), 0, 4
@@ -145,7 +146,8 @@ static inline void sfxmc_avg_add_row0(const register void *coef, const register 
     }
 }
 
-static inline void sfxmc_avg_add_row1(const register void *coef, const register void *pred0, const register void *pred1, register void *dst) {
+static inline void sfxmc_avg_add_row1(
+    const register void *coef, const register void *pred0, const register void *pred1, register void *dst) {
     asm {
         psq_l f0, 0x8(pred0), 0, 4
         psq_l f4, 0x8(pred1), 0, 4

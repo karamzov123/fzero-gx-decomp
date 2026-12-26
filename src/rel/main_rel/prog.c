@@ -76,12 +76,19 @@ TvMode tv_mode_question;
 /* The 50/60 Hz question, by message and language. */
 static char *s_tv_mode_text[4][6] = {
     {
-        "This version is compatible with 60Hz mode.\nPlease select mode.\n\nIf your television does not display\ncorrectly in 60Hz mode,\nplease select 50Hz mode.\n",
-        "Diese Version unterst\374tzt den 60Hz-Modus.\nBitte einen Modus w\344hlen.\nWenn dein Fernseher kein akzeptables\nBild im 60Hz-Modus anzeigt,\nwechsle bitte in den 50Hz-Modus.",
-        "Cette version est compatible avec le mode 60 Hz.\nVeuillez choisir un mode.\nSi votre t\351l\351viseur n'affiche\npas correctement le mode 60 Hz,\nchoisissez le mode 50 Hz.",
-        "Este juego es compatible con el modo 60 Hz.\n\277Quieres verlo en ese modo?\nSi tu televisor no reproduce\ncorrectamente el modo 60 Hz,\nselecciona el modo 50 Hz.",
-        "Questa versione pu\362 essere visualizzata in modalit\340 60Hz.\nSe il televisore non dovesse\nvisualizzare correttamente la modalit\340 60Hz,\nseleziona la modalit\340 50Hz.",
-        "\202\261\202\314\203Q\201[\203\200\202\31560Hz\203\202\201[\203h\202\311\221\316\211\236\202\265\202\304\202\242\202\334\202\267\201B\n\203\202\201[\203h\202\360\221I\221\360\202\265\202\304\211\272\202\263\202\242\201B\n\n\203e\203\214\203r\202\311\202\346\202\301\202\304\202\31560Hz\203\202\201[\203h\202\305\220\263\217\355\202\311\216\312\202\347\202\310\202\242\217\352\215\207\202\252\202\240\202\350\202\334\202\267\201B\202\273\202\314\217\352\215\207\202\31550Hz\203\202\201[\203h\202\360\221I\221\360\202\265\202\304\211\272\202\263\202\242\n",
+        "This version is compatible with 60Hz mode.\nPlease select mode.\n\nIf your television does not display\n"
+        "correctly in 60Hz mode,\nplease select 50Hz mode.\n",
+        "Diese Version unterst\374tzt den 60Hz-Modus.\nBitte einen Modus w\344hlen.\n"
+        "Wenn dein Fernseher kein akzeptables\nBild im 60Hz-Modus anzeigt,\nwechsle bitte in den 50Hz-Modus.",
+        "Cette version est compatible avec le mode 60 Hz.\nVeuillez choisir un mode.\n"
+        "Si votre t\351l\351viseur n'affiche\npas correctement le mode 60 Hz,\nchoisissez le mode 50 Hz.",
+        "Este juego es compatible con el modo 60 Hz.\n\277Quieres verlo en ese modo?\nSi tu televisor no reproduce\n"
+        "correctamente el modo 60 Hz,\nselecciona el modo 50 Hz.",
+        "Questa versione pu\362 essere visualizzata in modalit\340 60Hz.\nSe il televisore non dovesse\n"
+        "visualizzare correttamente la modalit\340 60Hz,\nseleziona la modalit\340 50Hz.",
+        "\202\261\202\314\203Q\201[\203\200\202\31560Hz\203\202\201[\203h\202\311\221\316\211\236\202\265\202\304\202\242\202\334\202\267\201B\n"
+        "\203\202\201[\203h\202\360\221I\221\360\202\265\202\304\211\272\202\263\202\242\201B\n\n"
+        "\203e\203\214\203r\202\311\202\346\202\301\202\304\202\31560Hz\203\202\201[\203h\202\305\220\263\217\355\202\311\216\312\202\347\202\310\202\242\217\352\215\207\202\252\202\240\202\350\202\334\202\267\201B\202\273\202\314\217\352\215\207\202\31550Hz\203\202\201[\203h\202\360\221I\221\360\202\265\202\304\211\272\202\263\202\242\n",
     },
     {
         "60Hz mode",
@@ -177,7 +184,8 @@ static char s_yes[] = "\202\315\202\242";
 static char s_no[] = "\202\242\202\242\202\246";
 static char s_cursor_yes[] = "[\201@\201@]";
 static char s_cursor_no[] = "[\201@\201@\201@]";
-static char s_set_to[] = "\211\346[\202\252]\226\312[\202\337\202\361 ]\225\\[\202\320\202\345\202\244]\216\246[\202\266]\203\202\201[\203h\202\315";
+static char s_set_to[] =
+    "\211\346[\202\252]\226\312[\202\337\202\361 ]\225\\[\202\320\202\345\202\244]\216\246[\202\266]\203\202\201[\203h\202\315";
 static char s_prog_mode[] = "\203v\203\215\203O\203\214\203b\203V\203u\203\202\201[\203h\202\311";
 static char s_interlace[] = "\203C\203\223\203^\201[\203\214\201[\203X\203\202\201[\203h\202\311";
 static char s_was_set[] = "\203Z\203b\203g\202\263\202\352\202\334\202\265\202\275\201B";
@@ -347,7 +355,7 @@ void prog_draw_question(void) {
     char *cursorYes[6] = {"<     >", "", "", "", "", "[\201@\201@]"};
     char *cursorNo[6] = {"<    >", "", "", "", "", "[\201@\201@\201@]"};
     char *setTo[6] = {"Screen display has been set to", "", "", "", "",
-                      "\211\346[\202\252]\226\312[\202\337\202\361 ]\225\\[\202\320\202\345\202\244]\216\246[\202\266]\203\202\201[\203h\202\315"};
+        "\211\346[\202\252]\226\312[\202\337\202\361 ]\225\\[\202\320\202\345\202\244]\216\246[\202\266]\203\202\201[\203h\202\315"};
     char *progMode[6] = {"Progressive Scan Mode.", "", "", "", "",
                          "\203v\203\215\203O\203\214\203b\203V\203u\203\202\201[\203h\202\311"};
     char *interlace[6] = {"Interlace Mode.", "", "", "", "",

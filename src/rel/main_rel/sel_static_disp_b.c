@@ -989,8 +989,13 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
                 face_bounds[i].number_x = pos_x + 22 + i * 88;
                 face_bounds[i].number_y = pos_y + 26;
                 if (face_is_players_only() != 0) {
-                    const char *player_names[4] = {"\203A\203C\203\213\203g\203\223\201@\203Z\203i", "\202`\201D\203`\203F\203U\203\212\203X\201@", "\203l\203\213\203\\\203\223\201@\203s\203P\201@", "\203A\203\211\203\223\201@\203v\203\215\203X\203g"};
-                    const char *license_names[4] = {"\203}\203X\203^\201[\203\211\203C\203Z\203\223\203X", "\202R\202Q\213\211\203\211\203C\203Z\203\223\203X", "\203p\203C\203\215\203b\203g\214\363\225\342\220\266", "\202r\202r\213\211\203\211\203C\203Z\203\223\203X"};
+                    const char *player_names[4] = {"\203A\203C\203\213\203g\203\223\201@\203Z\203i",
+                        "\202`\201D\203`\203F\203U\203\212\203X\201@", "\203l\203\213\203\\\203\223\201@\203s\203P\201@",
+                        "\203A\203\211\203\223\201@\203v\203\215\203X\203g"};
+                    const char *license_names[4] = {"\203}\203X\203^\201[\203\211\203C\203Z\203\223\203X",
+                        "\202R\202Q\213\211\203\211\203C\203Z\203\223\203X",
+                        "\203p\203C\203\215\203b\203g\214\363\225\342\220\266",
+                        "\202r\202r\213\211\203\211\203C\203Z\203\223\203X"};
                     name = name_buf;
                     center_x = face_bounds[i].x + face_bounds[i].size / 2.0f;
                     center_y = 10.0f + (face_bounds[i].y + face_bounds[i].size / 2.0f);
@@ -1104,11 +1109,16 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
 /* Unknown retail objects: .rodata 9648..96C7, no retail function reads them (between result_draw_faces's and result_draw_window's
    literals: the shadow and frame colours and the positions of a stripped panel function) */
 static const u8 result_unused_color_table[27][4] = {
-    { 0x19, 0xFF, 0x19, 0x00 }, { 0x19, 0xFF, 0x19, 0x00 }, { 0xF4, 0x96, 0x28, 0x00 }, { 0xF4, 0x96, 0x28, 0x00 }, { 0xFF, 0xFF, 0x00, 0x00 },
-    { 0x00, 0x00, 0x00, 0x00 }, { 0xFF, 0xFF, 0xFF, 0x00 }, { 0xF4, 0x96, 0x28, 0x00 }, { 0xF4, 0x96, 0x28, 0x00 }, { 0xFF, 0xFF, 0x00, 0x00 },
-    { 0x00, 0x00, 0x00, 0x00 }, { 0xFF, 0xFF, 0xFF, 0x00 }, { 0xF4, 0x96, 0x28, 0x00 }, { 0xFF, 0xFF, 0x00, 0xFF }, { 0x00, 0x00, 0x00, 0x00 },
-    { 0x19, 0xFF, 0x19, 0x00 }, { 0x19, 0xFF, 0x19, 0x00 }, { 0xF4, 0x96, 0x28, 0x00 }, { 0xF4, 0x96, 0x28, 0x00 }, { 0x80, 0x80, 0xFF, 0x00 },
-    { 0x00, 0x00, 0x00, 0x00 }, { 0xFF, 0xFF, 0xFF, 0x00 }, { 0xF4, 0x96, 0x28, 0x00 }, { 0xF4, 0x96, 0x28, 0x00 }, { 0x80, 0x80, 0xFF, 0x00 },
+    { 0x19, 0xFF, 0x19, 0x00 }, { 0x19, 0xFF, 0x19, 0x00 }, { 0xF4, 0x96, 0x28, 0x00 }, { 0xF4, 0x96, 0x28, 0x00 },
+    { 0xFF, 0xFF, 0x00, 0x00 },
+    { 0x00, 0x00, 0x00, 0x00 }, { 0xFF, 0xFF, 0xFF, 0x00 }, { 0xF4, 0x96, 0x28, 0x00 }, { 0xF4, 0x96, 0x28, 0x00 },
+    { 0xFF, 0xFF, 0x00, 0x00 },
+    { 0x00, 0x00, 0x00, 0x00 }, { 0xFF, 0xFF, 0xFF, 0x00 }, { 0xF4, 0x96, 0x28, 0x00 }, { 0xFF, 0xFF, 0x00, 0xFF },
+    { 0x00, 0x00, 0x00, 0x00 },
+    { 0x19, 0xFF, 0x19, 0x00 }, { 0x19, 0xFF, 0x19, 0x00 }, { 0xF4, 0x96, 0x28, 0x00 }, { 0xF4, 0x96, 0x28, 0x00 },
+    { 0x80, 0x80, 0xFF, 0x00 },
+    { 0x00, 0x00, 0x00, 0x00 }, { 0xFF, 0xFF, 0xFF, 0x00 }, { 0xF4, 0x96, 0x28, 0x00 }, { 0xF4, 0x96, 0x28, 0x00 },
+    { 0x80, 0x80, 0xFF, 0x00 },
     { 0x00, 0x00, 0x00, 0x00 }, { 0xFF, 0xFF, 0xFF, 0x00 },
 };
 static const f32 result_unused_five_floats[5] = { 354.0f, 84.0f, 22.0f, 0.65f, 192.0f };
@@ -1219,7 +1229,9 @@ static inline BOOL is_grand_prix_list(s32 list_kind) {
 
 static inline BOOL is_race_result_list(s32 list_kind) {
     BOOL r = FALSE;
-    if (list_kind == RESULT_LIST_RACE || list_kind == RESULT_LIST_VS_RACE || list_kind == RESULT_LIST_UNUSED_RACE || list_kind == RESULT_LIST_PRACTICE) r = TRUE;
+    if (list_kind == RESULT_LIST_RACE || list_kind == RESULT_LIST_VS_RACE || list_kind == RESULT_LIST_UNUSED_RACE ||
+        list_kind == RESULT_LIST_PRACTICE)
+        r = TRUE;
     return r;
 }
 
@@ -1394,7 +1406,8 @@ void result_draw_list(s32 list_kind, u8 *course) {
     }
     result_draw_course_records(list_kind, row);
     if (mode_current != MD_TITLE) {
-        result_draw_scroll_arrows(list_kind, row->scroll_target, result_page_rows, row->row_height, row->top, row->up_arrow_offset, row->down_arrow_offset);
+        result_draw_scroll_arrows(list_kind, row->scroll_target, result_page_rows, row->row_height, row->top,
+            row->up_arrow_offset, row->down_arrow_offset);
     }
     sprite_clear_wide_anchor();
 }
@@ -1755,7 +1768,8 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *row) {
 
     {
         u32 pilot_images[4] = {BMP_RES_MONITOR_FACE_CV0, BMP_RES_MONITOR_FACE_CV1, BMP_RES_MONITOR_FACE_CV2, BMP_RES_MONITOR_FACE_CV3};
-        u32 machine_images[4] = {BMP_RES_MONITOR_VEHICLE_CV0, BMP_RES_MONITOR_VEHICLE_CV1, BMP_RES_MONITOR_VEHICLE_CV2, BMP_RES_MONITOR_VEHICLE_CV3};
+        u32 machine_images[4] = {
+            BMP_RES_MONITOR_VEHICLE_CV0, BMP_RES_MONITOR_VEHICLE_CV1, BMP_RES_MONITOR_VEHICLE_CV2, BMP_RES_MONITOR_VEHICLE_CV3};
 
         if (is_time_attack_list(list_kind)) {
             idx = 0;
@@ -1976,7 +1990,8 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
         }
         if (result_mode == RESULT_MODE_TM_INPUT && row->index == (s32)(ranking_get_new_record_index())) {
             font_set_color((GXColor){0xFF, 0xFF, 0x00, 0xFF});
-            font_set_add_color((GXColor){0x00, 255.0f * mathutil_sin((s16)(game_anim_frame_count << 8)), 255.0f * mathutil_sin((s16)(game_anim_frame_count << 8)), 0x00});
+            font_set_add_color((GXColor){0x00, 255.0f * mathutil_sin((s16)(game_anim_frame_count << 8)),
+                255.0f * mathutil_sin((s16)(game_anim_frame_count << 8)), 0x00});
             if (result_name_entry_full != 0) {
                 if (game_anim_frame_count % 60 > 10) {
                     strncpy(name_buf + strlen(name_buf), "\201\350", 3);
@@ -1991,10 +2006,12 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
         if (result_mode == RESULT_MODE_TM_INPUT && row->index == (s32)(ranking_get_new_record_index())) {
 #if VERSION == VERSION_USA
             const char *page_names[4][6] = {
-                { "Capital Letters", "GER Capital Letters", "FRE Capital Letters", "SPA Capital Letters", "ITA Capital Letters", "\x89p\x90\x94" },
-                { " Small Letters ", "GER Small Letters", "FRE Small Letters", "SPA Small Letters", "ITA Small Letters", "\x8BL\x8D\x86" },
-                { "     Signs     ", "GER Signs", "FRE Signs", "SPA Signs", "ITA Signs", "\x82\xA9\x82\xC8" },
-                { "    Numbers   ", "GER Numbers", "FRE Numbers", "SPA Numbers", "ITA Numbers", "\x83J\x83i" },
+                {"Capital Letters", "GER Capital Letters", "FRE Capital Letters", "SPA Capital Letters", "ITA Capital Letters",
+                    "\x89p\x90\x94"},
+                {" Small Letters ", "GER Small Letters", "FRE Small Letters", "SPA Small Letters", "ITA Small Letters",
+                    "\x8BL\x8D\x86"},
+                {"     Signs     ", "GER Signs", "FRE Signs", "SPA Signs", "ITA Signs", "\x82\xA9\x82\xC8"},
+                {"    Numbers   ", "GER Numbers", "FRE Numbers", "SPA Numbers", "ITA Numbers", "\x83J\x83i"},
             };
             const char *help_formats[6] = {
                 "\x83\xA0 Delete \x83\x9F Enter \x83\xB4[%s]", "GER \x83\xA0 Delete \x83\x9F Enter \x83\xB4[%s]",
@@ -2054,10 +2071,12 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
 #endif
                 }
             } else {
-                sprite_draw_text_in_frame(0, (row->x_offset + 290), (row->draw_y + 46), 0.01f, 20.0f, (9.0f + 7.0f * MIN(1.0f, (row->anim_frame - 40.0f) / 5.0f)) / 24.0f, prompt_buf);
+                sprite_draw_text_in_frame(0, (row->x_offset + 290), (row->draw_y + 46), 0.01f, 20.0f,
+                    (9.0f + 7.0f * MIN(1.0f, (row->anim_frame - 40.0f) / 5.0f)) / 24.0f, prompt_buf);
             }
 #else
-            sprite_draw_text_in_frame(0, (row->x_offset + 290), (row->draw_y + 46), 0.01f, 20.0f, (9.0f + 7.0f * MIN(1.0f, (row->anim_frame - 40.0f) / 5.0f)) / 24.0f, prompt_buf);
+            sprite_draw_text_in_frame(0, (row->x_offset + 290), (row->draw_y + 46), 0.01f, 20.0f,
+                (9.0f + 7.0f * MIN(1.0f, (row->anim_frame - 40.0f) / 5.0f)) / 24.0f, prompt_buf);
 #endif
         }
     } else {
@@ -2400,7 +2419,8 @@ void result_draw_course_records(s32 list_kind, const ResultRow *row) {
         }
         if (lap_x != -1) {
             sels_setup_result_font(FONT_RES_ASC);
-            sprintf(buf, "%02d:%02d;%03d", (best_lap.record.lap >> 20) & 255, (best_lap.record.lap >> 12) & 255, best_lap.record.lap & 4095);
+            sprintf(buf, "%02d:%02d;%03d", (best_lap.record.lap >> 20) & 255, (best_lap.record.lap >> 12) & 255,
+                best_lap.record.lap & 4095);
             font_set_pos((lap_x + 101), 105.0f);
             font_print(buf);
         }

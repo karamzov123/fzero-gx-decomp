@@ -119,7 +119,8 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z);
 void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scale, f32 icon_scale);
 void customize_draw_color_slider_bar(const struct FontDrawPacket *packet, struct FontVertex *vertices);
 s32 customize_car_shop_view_callback(void *context);
-void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16 unavailable, s16 is_new, s16 owned, u32 icon, s16 left, s16 right);
+void customize_draw_car_shop_cell(
+    s16 x, s16 y, s16 z, s16 cost, s16 unused, s16 unavailable, s16 is_new, s16 owned, u32 icon, s16 left, s16 right);
 void customize_draw_selector(s16 x, s16 y, s16 z, s32 image);
 s32 customize_car_select_view_callback(void *context);
 void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavailable, s16 is_new, u32 icon, s16 left, s16 right);
@@ -183,7 +184,15 @@ CustomizeMessage customize_messages[VERSION_SELECT(55, 55, 51)] = {
         "",
         "",
         "",
-        "\203K\203\214\201[\203W\223o\230^\202\305\202\253\202\351\203}\203V\203\223\202\315\201A\n(1) " "\203p\201[\203c\202\305\221g\202\335\227\247\202\304\202\275\203I\203\212\203W\203i\203\213\203}" "\203V\203\223\n(2) \216g\227p\202\305\202\253\202\351\203L\203\203\203\211\203N\203^\220\352\227" "p\203}\203V\203\223\n\202\306\202\310\202\350\202\334\202\267\201B\n\215\305\221\345%d\202\302" "\202\334\202\305\223o\230^\202\267\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202" "\267\201B\n\n\203K\203\214\201[\203W\223o\230^\202\265\202\275\203}\203V\203\223\202\315\201A" "\203A\201[\203P\201[\203h\224\305\202\311\202\304\216g\227p\202\267\202\351\202\261\202\306\202" "\252\202\305\202\253\202\334\202\244\201B\n(\203\201\203\202\203\212\201[\203J\201[\203h\202\360" "\221}\223\374\202\265\202\275\217\352\215\207\202\314\202\335)",
+        "\203K\203\214\201[\203W\223o\230^\202\305\202\253\202\351\203}\203V\203\223\202\315\201A\n(1) "
+        "\203p\201[\203c\202\305\221g\202\335\227\247\202\304\202\275\203I\203\212\203W\203i\203\213\203}"
+        "\203V\203\223\n(2) \216g\227p\202\305\202\253\202\351\203L\203\203\203\211\203N\203^\220\352\227"
+        "p\203}\203V\203\223\n\202\306\202\310\202\350\202\334\202\267\201B\n\215\305\221\345%d\202\302"
+        "\202\334\202\305\223o\230^\202\267\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202"
+        "\267\201B\n\n\203K\203\214\201[\203W\223o\230^\202\265\202\275\203}\203V\203\223\202\315\201A"
+        "\203A\201[\203P\201[\203h\224\305\202\311\202\304\216g\227p\202\267\202\351\202\261\202\306\202"
+        "\252\202\305\202\253\202\334\202\244\201B\n(\203\201\203\202\203\212\201[\203J\201[\203h\202\360"
+        "\221}\223\374\202\265\202\275\217\352\215\207\202\314\202\335)",
     }},
     {{
         "You can change colors. ",
@@ -215,7 +224,8 @@ CustomizeMessage customize_messages[VERSION_SELECT(55, 55, 51)] = {
         "",
         "",
         "",
-        "\202\261\202\261\202\305\224\203\202\301\202\275\202\255\202\351\202\334\202\315\203Q\201[\203" "\200\222\206\202\311\216g\202\246\202\351\202\346\202\244\202\311\202\310\202\350\202\334\202" "\267\n",
+        "\202\261\202\261\202\305\224\203\202\301\202\275\202\255\202\351\202\334\202\315\203Q\201[\203"
+        "\200\222\206\202\311\216g\202\246\202\351\202\346\202\244\202\311\202\310\202\350\202\334\202" "\267\n",
     }},
     {{
         "Help Msg",
@@ -223,7 +233,8 @@ CustomizeMessage customize_messages[VERSION_SELECT(55, 55, 51)] = {
         "",
         "",
         "",
-        "\202\261\202\261\202\305\203p\201[\203c\202\360\224\203\202\301\202\304\202\251\202\347\203p\201" "[\203c\203J\201[\202\360\221g\202\337\201B\n",
+        "\202\261\202\261\202\305\203p\201[\203c\202\360\224\203\202\301\202\304\202\251\202\347\203p\201"
+        "[\203c\203J\201[\202\360\221g\202\337\201B\n",
     }},
     {{
         "Help Msg",
@@ -259,29 +270,41 @@ CustomizeMessage customize_messages[VERSION_SELECT(55, 55, 51)] = {
         "\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\n",
     }},
     {{
-        VERSION_SELECT("Create and\nRegister an\nOriginal Machine\n", "Create and\nRegister an\nOriginal Machine\n", "Create and Register an Original Machine\n"),
-        EUROPEAN_TEXT("Gestalte und\nmelde einen\nOriginalgleiter an.", "Cr\351er et\nenregister une\nmachine unique", "Crear y\nregistrar una\nnave original", "Crea e immatricola\nuna Vettura\nOriginale"),
+        VERSION_SELECT("Create and\nRegister an\nOriginal Machine\n", "Create and\nRegister an\nOriginal Machine\n",
+            "Create and Register an Original Machine\n"),
+        EUROPEAN_TEXT("Gestalte und\nmelde einen\nOriginalgleiter an.", "Cr\351er et\nenregister une\nmachine unique",
+            "Crear y\nregistrar una\nnave original", "Crea e immatricola\nuna Vettura\nOriginale"),
         "\203I\203\212\203W\203i\203\213\203}\203V\203\223\202\360\215\354\220\254\202\265\202\304\223o" "\230^\n",
     }},
     {{
-        VERSION_SELECT("Register a\nPilot-Exclusive\nMachine\n", "Register a\nPilot-Exclusive\nMachine\n", "Register a Pilot-Exclusive Machine\n"),
-        EUROPEAN_TEXT("Melde den\nGleiter eines\nPiloten an.\n", "Enregistrer la\nmachine exclusive\nd'un pilote\n", "Registrar una\nnave exclusiva\nde un piloto", "Immatricola una\nVettura Esclusiva"),
+        VERSION_SELECT("Register a\nPilot-Exclusive\nMachine\n", "Register a\nPilot-Exclusive\nMachine\n",
+            "Register a Pilot-Exclusive Machine\n"),
+        EUROPEAN_TEXT("Melde den\nGleiter eines\nPiloten an.\n", "Enregistrer la\nmachine exclusive\nd'un pilote\n",
+            "Registrar una\nnave exclusiva\nde un piloto", "Immatricola una\nVettura Esclusiva"),
         "\203p\203C\203\215\203b\203g\220\352\227p\203}\203V\203\223\202\360\223o\230^\n",
     }},
     {{
-        VERSION_SELECT("Pilot-exclusive machine available!\n", "Pilot-exclusive machine available!\n", "You can get a pilot-exclusive machine!\n"),
-        EUROPEAN_TEXT("Gleiter der Piloten erh\344ltlich!", "Machines exclusives disponibles!", "\241Consigue naves de otros pilotos!", "Disponibili Vetture Esclusive!"),
-        "\203p\203C\203\215\203b\203g\220\352\227p\203}\203V\203\223\202\360\216\350\202\311\223\374\202" "\352\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\n",
+        VERSION_SELECT("Pilot-exclusive machine available!\n", "Pilot-exclusive machine available!\n",
+            "You can get a pilot-exclusive machine!\n"),
+        EUROPEAN_TEXT("Gleiter der Piloten erh\344ltlich!", "Machines exclusives disponibles!",
+            "\241Consigue naves de otros pilotos!", "Disponibili Vetture Esclusive!"),
+        "\203p\203C\203\215\203b\203g\220\352\227p\203}\203V\203\223\202\360\216\350\202\311\223\374\202"
+        "\352\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\n",
     }},
     {{
-        VERSION_SELECT("Original machine parts available!\n", "Original machine parts available!\n", "You can get parts for an original machine!\n"),
-        EUROPEAN_TEXT("Original-Zubeh\366r erh\344ltlich!", "El\351ments personnalis\351s disponibles!", "\241Consigue m\363dulos originales!", "Disponibili Pezzi Vettura Originali!"),
-        "\203I\203\212\203W\203i\203\213\203}\203V\203\223\220\352\227p\203p\201[\203c\202\360\216\350" "\202\311\223\374\202\352\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\n",
+        VERSION_SELECT("Original machine parts available!\n", "Original machine parts available!\n",
+            "You can get parts for an original machine!\n"),
+        EUROPEAN_TEXT("Original-Zubeh\366r erh\344ltlich!", "El\351ments personnalis\351s disponibles!",
+            "\241Consigue m\363dulos originales!", "Disponibili Pezzi Vettura Originali!"),
+        "\203I\203\212\203W\203i\203\213\203}\203V\203\223\220\352\227p\203p\201[\203c\202\360\216\350"
+        "\202\311\223\374\202\352\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\n",
     }},
     {{
         VERSION_SELECT("You can get various items\n", "You can get various items\n", "You can get various items!\n"),
-        EUROPEAN_TEXT("Hier gibt es verschiedene Items!", "Vous pouvez acheter divers articles!", "\241Consigue nuevos objetos!", "Puoi ottenere vari oggetti!"),
-        "\202\242\202\353\202\242\202\353\202\310\203A\203C\203e\203\200\202\360\216\350\202\311\223\374" "\202\352\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\n",
+        EUROPEAN_TEXT("Hier gibt es verschiedene Items!", "Vous pouvez acheter divers articles!",
+            "\241Consigue nuevos objetos!", "Puoi ottenere vari oggetti!"),
+        "\202\242\202\353\202\242\202\353\202\310\203A\203C\203e\203\200\202\360\216\350\202\311\223\374"
+        "\202\352\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\n",
     }},
     {{
         "Item\n",
@@ -398,13 +421,17 @@ CustomizeMessage customize_messages[VERSION_SELECT(55, 55, 51)] = {
     }},
     {{
         "Registering a pilot-specific machine. ",
-        EUROPEAN_TEXT("Anmeldung eines Piloten-Gleiters.", "Enregistrement de la machine d'un pilote.", "Registra la nave de un piloto.", "Immatricolazione Vettura Esclusiva."),
+        EUROPEAN_TEXT("Anmeldung eines Piloten-Gleiters.", "Enregistrement de la machine d'un pilote.",
+            "Registra la nave de un piloto.", "Immatricolazione Vettura Esclusiva."),
         "\203p\203C\203\215\203b\203g\220\352\227p\203}\203V\203\223\202\360\223o\230^\202\265\202\334" "\202\267\201B",
     }},
     {{
         "You can register Garage Data for up to four machines. ",
-        EUROPEAN_TEXT("Du kannst bis zu vier Gleiter in deinem Fuhrpark anmelden.", "Jusqu'\340 4 machines peuvent \352tre enregistr\351es dans les donn\351es du garage.", "Puedes registrar hasta cuatro naves en el garaje.", "Puoi immatricolare fino a quattro vetture nei dati garage."),
-        "\203K\203\214\201[\203W\203f\201[\203^\202\3114\221\344\202\334\202\305\203}\203V\203\223\202" "\360\223o\230^\202\305\202\253\202\334\202\267\201B",
+        EUROPEAN_TEXT("Du kannst bis zu vier Gleiter in deinem Fuhrpark anmelden.",
+            "Jusqu'\340 4 machines peuvent \352tre enregistr\351es dans les donn\351es du garage.",
+            "Puedes registrar hasta cuatro naves en el garaje.", "Puoi immatricolare fino a quattro vetture nei dati garage."),
+        "\203K\203\214\201[\203W\203f\201[\203^\202\3114\221\344\202\334\202\305\203}\203V\203\223\202"
+        "\360\223o\230^\202\305\202\253\202\334\202\267\201B",
     }},
     {{
         "You can buy a machine!",
@@ -416,7 +443,9 @@ CustomizeMessage customize_messages[VERSION_SELECT(55, 55, 51)] = {
     }},
     {{
         "You can change part colors. ",
-        EUROPEAN_TEXT("Die Farbe der Gleiterteile kann ver\344ndert werden.", "Vous pouvez modifier la couleur des \351l\351ments.", "Puedes cambiar el color de los m\363dulos.", "Puoi cambiare i colori dei pezzi."),
+        EUROPEAN_TEXT("Die Farbe der Gleiterteile kann ver\344ndert werden.",
+            "Vous pouvez modifier la couleur des \351l\351ments.", "Puedes cambiar el color de los m\363dulos.",
+            "Puoi cambiare i colori dei pezzi."),
         "\203p\201[\203c\202\314\220F\202\360\225\317\202\246\202\351\202\261\202\306\202\252\202\305\202" "\253\202\334\202\267\201B",
     }},
     {{
@@ -436,7 +465,8 @@ CustomizeMessage customize_messages[VERSION_SELECT(55, 55, 51)] = {
     }},
     {{
         VERSION_SELECT("Use c0x83ad or c0x83b5 to select. ", "Use c0x83ad or c0x83b5 to select. ", "Select Custommode"),
-        EUROPEAN_TEXT("Dr\374cke c0x83ad oder c0x83b5 f\374r die Auswahl.", "Utilisez c0x83ad ou c0x83b5 pour choisir.", "Elige una opci\363n con c0x83ad o c0x83b5.", "Usa c0x83ad o c0x83b5 per scegliere."),
+        EUROPEAN_TEXT("Dr\374cke c0x83ad oder c0x83b5 f\374r die Auswahl.", "Utilisez c0x83ad ou c0x83b5 pour choisir.",
+            "Elige una opci\363n con c0x83ad o c0x83b5.", "Usa c0x83ad o c0x83b5 per scegliere."),
         "c0x83ad\202\251c0x83b5\202\305\215\200\226\332\202\360\221I\202\361\202\305\202\255\202\276\202" "\263\202\242\201B",
     }},
     {{
@@ -455,7 +485,8 @@ CustomizeMessage customize_messages[VERSION_SELECT(55, 55, 51)] = {
 #if VERSION != VERSION_JPN
     {{
         "Accessing the Memory Card",
-        EUROPEAN_TEXT("Zugriff auf die Memory Card (Speicherkarte)", "Acc\350s \340 la Memory Card (carte m\351moire)", "Accediendo a la Memory Card (tarjeta de memoria)", "Accesso alla Memory Card (Scheda Memoria)"),
+        EUROPEAN_TEXT("Zugriff auf die Memory Card (Speicherkarte)", "Acc\350s \340 la Memory Card (carte m\351moire)",
+            "Accediendo a la Memory Card (tarjeta de memoria)", "Accesso alla Memory Card (Scheda Memoria)"),
         "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206\202\305\202\267" "\201B   ",
     }},
     {{
@@ -696,7 +727,8 @@ void customize_draw_custom_car_spec(s16 id, s16 body, s16 cockpit, s16 booster, 
     case 5: grade = 9; break; \
     }
 
-static inline void toolkit_b_draw_bar_part(FontDrawPacket *packet, u32 image, f32 x, f32 y, f32 z, u32 flags, f32 alpha, FontVertexCallback callback) {
+static inline void toolkit_b_draw_bar_part(
+    FontDrawPacket *packet, u32 image, f32 x, f32 y, f32 z, u32 flags, f32 alpha, FontVertexCallback callback) {
     *packet = sprite_default_packet;
     packet->image = image;
     packet->x = x;
@@ -741,15 +773,51 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
         toolkit_b_draw_bar_part(&packet, BMP_GAR_DATA_2, 320.0f, 362.0f, 200.0f, SPRITE_BOTTOM_RIGHT, alpha, callback);
         toolkit_b_draw_bar_part(&packet, BMP_GAR_DATA_2, 320.0f, 362.0f, 200.0f, SPRITE_FLIP_X | SPRITE_BOTTOM_LEFT, alpha, callback);
         toolkit_b_draw_bar_part(&packet, BMP_GAR_DATA_2, 320.0f, 362.0f, 200.0f, SPRITE_FLIP_Y | SPRITE_TOP_RIGHT, alpha, callback);
-        toolkit_b_draw_bar_part(&packet, BMP_GAR_DATA_2, 320.0f, 362.0f, 200.0f, SPRITE_FLIP_X | SPRITE_FLIP_Y | SPRITE_TOP_LEFT, alpha, callback);
+        toolkit_b_draw_bar_part(
+            &packet, BMP_GAR_DATA_2, 320.0f, 362.0f, 200.0f, SPRITE_FLIP_X | SPRITE_FLIP_Y | SPRITE_TOP_LEFT, alpha, callback);
         toolkit_b_draw_bar_part(&packet, BMP_GAR_NO_DATA, 320.0f, 334.0f, 100.0f, SPRITE_TOP, alpha, callback);
     } else {
         u32 images[41] = {
-            BMP_SEL_CARNAME_RGAZE, BMP_SEL_CARNAME_WCAT, BMP_SEL_CARNAME_GFOX, BMP_SEL_CARNAME_ITIGER, BMP_SEL_CARNAME_FSTING, BMP_SEL_CARNAME_WGOOSE, BMP_SEL_CARNAME_BFALCON, BMP_SEL_CARNAME_DCLAW,
-            BMP_SEL_CARNAME_GSTAR, BMP_SEL_CARNAME_LWY, BMP_SEL_CARNAME_MWOLF, BMP_SEL_CARNAME_SPIRA, BMP_SEL_CARNAME_DANC, BMP_SEL_CARNAME_AROBIN, BMP_SEL_CARNAME_BFANG, BMP_SEL_CARNAME_SPHAN,
-            BMP_SEL_CARNAME_GPAN, BMP_SEL_CARNAME_HSPEED, BMP_SEL_CARNAME_SANG, BMP_SEL_CARNAME_KMETE, BMP_SEL_CARNAME_QMETE, BMP_SEL_CARNAME_TNORI, BMP_SEL_CARNAME_NTHUN, BMP_SEL_CARNAME_WBOAR,
-            BMP_SEL_CARNAME_HHAWK, BMP_SEL_CARNAME_WWASP, BMP_SEL_CARNAME_MTY, BMP_SEL_CARNAME_MHURR, BMP_SEL_CARNAME_CBEAR, BMP_SEL_CARNAME_BBULL, BMP_SEL_CARNAME_DARKS, BMP_SEL_CARNAME_FATS,
-            BMP_SEL_CARNAME_SCARP, BMP_SEL_CARNAME_PINKS, BMP_SEL_CARNAME_MGULL, BMP_SEL_CARNAME_SRAT, BMP_SEL_CARNAME_SMOON, BMP_SEL_CARNAME_PRABBIT, BMP_SEL_CARNAME_GTAXI, BMP_SEL_CARNAME_RROCK,
+            BMP_SEL_CARNAME_RGAZE,
+            BMP_SEL_CARNAME_WCAT,
+            BMP_SEL_CARNAME_GFOX,
+            BMP_SEL_CARNAME_ITIGER,
+            BMP_SEL_CARNAME_FSTING,
+            BMP_SEL_CARNAME_WGOOSE,
+            BMP_SEL_CARNAME_BFALCON,
+            BMP_SEL_CARNAME_DCLAW,
+            BMP_SEL_CARNAME_GSTAR,
+            BMP_SEL_CARNAME_LWY,
+            BMP_SEL_CARNAME_MWOLF,
+            BMP_SEL_CARNAME_SPIRA,
+            BMP_SEL_CARNAME_DANC,
+            BMP_SEL_CARNAME_AROBIN,
+            BMP_SEL_CARNAME_BFANG,
+            BMP_SEL_CARNAME_SPHAN,
+            BMP_SEL_CARNAME_GPAN,
+            BMP_SEL_CARNAME_HSPEED,
+            BMP_SEL_CARNAME_SANG,
+            BMP_SEL_CARNAME_KMETE,
+            BMP_SEL_CARNAME_QMETE,
+            BMP_SEL_CARNAME_TNORI,
+            BMP_SEL_CARNAME_NTHUN,
+            BMP_SEL_CARNAME_WBOAR,
+            BMP_SEL_CARNAME_HHAWK,
+            BMP_SEL_CARNAME_WWASP,
+            BMP_SEL_CARNAME_MTY,
+            BMP_SEL_CARNAME_MHURR,
+            BMP_SEL_CARNAME_CBEAR,
+            BMP_SEL_CARNAME_BBULL,
+            BMP_SEL_CARNAME_DARKS,
+            BMP_SEL_CARNAME_FATS,
+            BMP_SEL_CARNAME_SCARP,
+            BMP_SEL_CARNAME_PINKS,
+            BMP_SEL_CARNAME_MGULL,
+            BMP_SEL_CARNAME_SRAT,
+            BMP_SEL_CARNAME_SMOON,
+            BMP_SEL_CARNAME_PRABBIT,
+            BMP_SEL_CARNAME_GTAXI,
+            BMP_SEL_CARNAME_RROCK,
             BMP_SEL_CARNAME_RAINP,
         };
 
@@ -1182,13 +1250,16 @@ s32 customize_parts_shop_view_callback(void *context) {
 
         switch (part->kind) {
         case 0:
-            parts_draw_body(customize_part_models.machines[parts_get_index_in_kind(part->id, part->kind)], &cockpit, &booster, customize_parts_lod_shift, 1.0f);
+            parts_draw_body(customize_part_models.machines[parts_get_index_in_kind(part->id, part->kind)], &cockpit, &booster,
+                customize_parts_lod_shift, 1.0f);
             break;
         case 1:
-            parts_draw_cockpit(customize_part_models.machines[parts_get_index_in_kind(part->id, part->kind)], &origin, customize_parts_lod_shift, 1.0f);
+            parts_draw_cockpit(customize_part_models.machines[parts_get_index_in_kind(part->id, part->kind)], &origin,
+                customize_parts_lod_shift, 1.0f);
             break;
         case 2:
-            parts_draw_booster(customize_part_models.machines[parts_get_index_in_kind(part->id, part->kind)], &origin, customize_parts_lod_shift, 1.0f);
+            parts_draw_booster(customize_part_models.machines[parts_get_index_in_kind(part->id, part->kind)], &origin,
+                customize_parts_lod_shift, 1.0f);
             break;
         }
     }
@@ -1363,7 +1434,8 @@ s32 customize_parts_select_view_callback(void *context) {
             } else {
                 alpha = 0.25f;
             }
-            parts_draw_body_immediate(customize_part_models.machines[customize_panel.variants[0]], &cockpit, &booster, customize_parts_lod_shift, alpha);
+            parts_draw_body_immediate(customize_part_models.machines[customize_panel.variants[0]], &cockpit, &booster,
+                customize_parts_lod_shift, alpha);
             mathutil_mtxA_push();
 
             parts_set_color_record(NULL);
@@ -1377,7 +1449,8 @@ s32 customize_parts_select_view_callback(void *context) {
             } else {
                 alpha = 0.25f;
             }
-            parts_draw_cockpit_immediate(customize_part_models.machines[customize_panel.variants[1]], cockpit, customize_parts_lod_shift, alpha);
+            parts_draw_cockpit_immediate(
+                customize_part_models.machines[customize_panel.variants[1]], cockpit, customize_parts_lod_shift, alpha);
             mathutil_mtxA_pop();
 
             parts_set_color_record(NULL);
@@ -1391,7 +1464,8 @@ s32 customize_parts_select_view_callback(void *context) {
             } else {
                 alpha = 0.25f;
             }
-            parts_draw_booster_immediate(customize_part_models.machines[customize_panel.variants[2]], booster, customize_parts_lod_shift, alpha);
+            parts_draw_booster_immediate(
+                customize_part_models.machines[customize_panel.variants[2]], booster, customize_parts_lod_shift, alpha);
         }
     }
     if (customize_panel.category < 3) {
@@ -1725,7 +1799,8 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
         pkt.z = 10.0f;
         pkt.flags = SPRITE_CENTER;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_SHOP_ROW) && customize_state.anim_end < 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_SHOP_ROW) &&
+            customize_state.anim_end < 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -1741,7 +1816,8 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
         pkt.z = 10.0f;
         pkt.flags = SPRITE_FLIP_Y | SPRITE_CENTER;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_SHOP_ROW) && customize_state.anim_end > 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_SHOP_ROW) &&
+            customize_state.anim_end > 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -1799,10 +1875,12 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
 #if VERSION == VERSION_PAL
     switch (customize_shop_parts[customize_panel.index].kind) {
     case 0:
-        font_printf_fit_width(111.0f, "%s(%s)", customize_get_message(TOOLKIT_B_MSG(33), language), customize_get_message(26, language == LANGUAGE_JAPANESE ? LANGUAGE_ENGLISH : language));
+        font_printf_fit_width(111.0f, "%s(%s)", customize_get_message(TOOLKIT_B_MSG(33), language),
+            customize_get_message(26, language == LANGUAGE_JAPANESE ? LANGUAGE_ENGLISH : language));
         break;
     case 1:
-        font_printf_fit_width(111.0f, "%s(%s)", customize_get_message(TOOLKIT_B_MSG(33), language), customize_get_message(28, language == LANGUAGE_JAPANESE ? LANGUAGE_ENGLISH : language));
+        font_printf_fit_width(111.0f, "%s(%s)", customize_get_message(TOOLKIT_B_MSG(33), language),
+            customize_get_message(28, language == LANGUAGE_JAPANESE ? LANGUAGE_ENGLISH : language));
         break;
     case 2:
         font_printf_fit_width(111.0f, "%s(%s)", customize_get_message(TOOLKIT_B_MSG(33), language),
@@ -2014,7 +2092,8 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
         pkt.z = 10.0f;
         pkt.flags = SPRITE_CENTER;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_SHOP_ROW) && customize_state.anim_end < 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_SHOP_ROW) &&
+            customize_state.anim_end < 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -2030,7 +2109,8 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
         pkt.z = 10.0f;
         pkt.flags = SPRITE_FLIP_Y | SPRITE_CENTER;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_SHOP_ROW) && customize_state.anim_end > 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_SHOP_ROW) &&
+            customize_state.anim_end > 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -2372,7 +2452,8 @@ void customize_set_scissor(const struct FontDrawPacket *packet, struct FontVerte
 void customize_set_slot_scissor(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
     (void)packet;
     (void)vertices;
-    gx_cache_set_scissor(customize_slot_scissor_rect.x, customize_slot_scissor_rect.y, customize_slot_scissor_rect.width, customize_slot_scissor_rect.height);
+    gx_cache_set_scissor(customize_slot_scissor_rect.x, customize_slot_scissor_rect.y, customize_slot_scissor_rect.width,
+        customize_slot_scissor_rect.height);
 }
 
 void customize_set_scissor_outline(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
@@ -2507,7 +2588,8 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         pkt.z = 10.0f;
         pkt.flags = SPRITE_CENTER;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_SHOP_ROW) && customize_state.anim_end < 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_SHOP_ROW) &&
+            customize_state.anim_end < 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -2523,7 +2605,8 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         pkt.z = 10.0f;
         pkt.flags = SPRITE_FLIP_Y | SPRITE_CENTER;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_SHOP_ROW) && customize_state.anim_end > 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_SHOP_ROW) &&
+            customize_state.anim_end > 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -2751,7 +2834,8 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
         for (i = 0; i < strlen(rob_chara_names[sels_get_car_chara_id(car)]); i++) {
             if ((u8)rob_chara_names[sels_get_car_chara_id(car)][i] == '&') {
                 name[i] = '_';
-            } else if ((u8)rob_chara_names[sels_get_car_chara_id(car)][i] == 0x8145u) { /* the two-byte middle dot; never true of one byte */
+            /* the two-byte middle dot; never true of one byte */
+            } else if ((u8)rob_chara_names[sels_get_car_chara_id(car)][i] == 0x8145u) {
                 name[i] = '^';
             } else if ((u8)rob_chara_names[sels_get_car_chara_id(car)][i] == '-') {
                 name[i] = '\\';
@@ -2860,7 +2944,8 @@ void CD_PartsSelDisp(void *context) {
             packet.z = 200.0f;
             packet.flags = SPRITE_FLIP_Y | SPRITE_CENTER;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-            if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & (CUSTOMIZE_ANIM_PARTS_ROW | CUSTOMIZE_ANIM_PARTS_COLUMN))) {
+            if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) &&
+                (customize_state.status & (CUSTOMIZE_ANIM_PARTS_ROW | CUSTOMIZE_ANIM_PARTS_COLUMN))) {
                 pulse = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
                 packet.scale_x *= 1.0f + 0.5f * pulse;
                 packet.scale_y *= 1.0f + 0.5f * pulse;
@@ -2875,7 +2960,8 @@ void CD_PartsSelDisp(void *context) {
             packet.z = 200.0f;
             packet.flags = SPRITE_CENTER;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-            if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & (CUSTOMIZE_ANIM_PARTS_ROW | CUSTOMIZE_ANIM_PARTS_COLUMN))) {
+            if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) &&
+                (customize_state.status & (CUSTOMIZE_ANIM_PARTS_ROW | CUSTOMIZE_ANIM_PARTS_COLUMN))) {
                 pulse = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
                 packet.scale_x *= 1.0f + 0.5f * pulse;
                 packet.scale_y *= 1.0f + 0.5f * pulse;
@@ -2890,7 +2976,8 @@ void CD_PartsSelDisp(void *context) {
             packet.z = 200.0f;
             packet.flags = SPRITE_FLIP_X | SPRITE_CENTER;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-            if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & (CUSTOMIZE_ANIM_PARTS_ROW | CUSTOMIZE_ANIM_PARTS_COLUMN))) {
+            if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) &&
+                (customize_state.status & (CUSTOMIZE_ANIM_PARTS_ROW | CUSTOMIZE_ANIM_PARTS_COLUMN))) {
                 pulse = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
                 packet.scale_x *= 1.0f + 0.3f * pulse;
                 packet.scale_y *= 1.0f + 0.3f * pulse;
@@ -2905,7 +2992,8 @@ void CD_PartsSelDisp(void *context) {
             packet.z = 200.0f;
             packet.flags = SPRITE_CENTER;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-            if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & (CUSTOMIZE_ANIM_PARTS_ROW | CUSTOMIZE_ANIM_PARTS_COLUMN))) {
+            if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) &&
+                (customize_state.status & (CUSTOMIZE_ANIM_PARTS_ROW | CUSTOMIZE_ANIM_PARTS_COLUMN))) {
                 pulse = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
                 packet.scale_x *= 1.0f + 0.3f * pulse;
                 packet.scale_y *= 1.0f + 0.3f * pulse;
@@ -3080,7 +3168,8 @@ void CD_PartsSelDisp(void *context) {
     packet.z = 10.0f;
     SprToBuf(&packet);
     customize_draw_category_tabs(90, 90, 10, 151, 0);
-    customize_draw_custom_car_spec(customize_panel.car, customize_panel.parts[0].id, customize_panel.parts[1].id, customize_panel.parts[2].id, NULL, 1.0f);
+    customize_draw_custom_car_spec(
+        customize_panel.car, customize_panel.parts[0].id, customize_panel.parts[1].id, customize_panel.parts[2].id, NULL, 1.0f);
 }
 
 /* Draws a colour slider's bar in place of the packet's own quad: from the packet's colour on the left to the
@@ -3373,7 +3462,8 @@ void CD_ColChgDisp(void *context) {
     pkt.y = 16.0f;
     pkt.z = 10.0f;
     SprToBuf(&pkt);
-    customize_draw_custom_car_spec(customize_panel.car, customize_panel.parts[0].id, customize_panel.parts[1].id, customize_panel.parts[2].id, NULL, 1.0f);
+    customize_draw_custom_car_spec(
+        customize_panel.car, customize_panel.parts[0].id, customize_panel.parts[1].id, customize_panel.parts[2].id, NULL, 1.0f);
 }
 
 void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16 unavailable, s16 is_new, s16 owned,
@@ -3640,7 +3730,8 @@ void CD_CarShopDisp(void *context) {
     }
     if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS)) {
         direction = customize_state.anim_step > 0 ? -1 : 1;
-        offset = 76.0f * (customize_panel.scroll - direction) + 76.0f * direction * ((f32)customize_state.anim_pos / customize_state.anim_end);
+        offset = 76.0f * (customize_panel.scroll - direction) +
+            76.0f * direction * ((f32)customize_state.anim_pos / customize_state.anim_end);
     } else {
         offset = customize_panel.scroll * 76;
     }
@@ -3685,7 +3776,9 @@ void CD_CarShopDisp(void *context) {
         last_row = 5;
     }
     customize_get_visible_range(&first, &last, 3);
-    if (first > 0 || ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) && customize_state.anim_end < 0)) {
+    if (first > 0 ||
+        ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) &&
+            customize_state.anim_end < 0)) {
         pkt = sprite_default_packet;
         pkt.image = BMP_SHOP_NEXT;
         pkt.x = 320.0f;
@@ -3695,7 +3788,8 @@ void CD_CarShopDisp(void *context) {
         pkt.alpha = 1.0f;
         pkt.flags = SPRITE_CENTER;
         sprite_set_image_rect(&pkt, BMP_SHOP_NEXT, 0, 0, 20, 12);
-        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) && customize_state.anim_end < 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) &&
+            customize_state.anim_end < 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -3703,7 +3797,9 @@ void CD_CarShopDisp(void *context) {
         }
         SprToBuf(&pkt);
     }
-    if (last < last_row || ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) && customize_state.anim_end > 0)) {
+    if (last < last_row ||
+        ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) &&
+            customize_state.anim_end > 0)) {
         pkt = sprite_default_packet;
         pkt.image = BMP_SHOP_NEXT;
         pkt.x = 320.0f;
@@ -3713,7 +3809,8 @@ void CD_CarShopDisp(void *context) {
         pkt.alpha = 1.0f;
         pkt.flags = SPRITE_CENTER;
         sprite_set_image_rect(&pkt, BMP_SHOP_NEXT, 20, 0, 20, 12);
-        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) && customize_state.anim_end > 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) &&
+            customize_state.anim_end > 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -3895,7 +3992,8 @@ void CD_FZCarSelDisp(void *context) {
     }
     if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS)) {
         direction = customize_state.anim_step > 0 ? -1 : 1;
-        offset = 76.0f * (customize_panel.scroll - direction) + 76.0f * direction * ((f32)customize_state.anim_pos / customize_state.anim_end);
+        offset = 76.0f * (customize_panel.scroll - direction) +
+            76.0f * direction * ((f32)customize_state.anim_pos / customize_state.anim_end);
     } else {
         offset = customize_panel.scroll * 76;
     }
@@ -3941,7 +4039,9 @@ void CD_FZCarSelDisp(void *context) {
         last_row = 5;
     }
     customize_get_visible_range(&first, &last, 3);
-    if (first > 0 || ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) && customize_state.anim_end < 0)) {
+    if (first > 0 ||
+        ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) &&
+            customize_state.anim_end < 0)) {
         pkt = sprite_default_packet;
         pkt.image = BMP_GAR_NEXT;
         pkt.x = 320.0f;
@@ -3951,7 +4051,8 @@ void CD_FZCarSelDisp(void *context) {
         pkt.alpha = 1.0f;
         pkt.flags = SPRITE_CENTER;
         sprite_set_image_rect(&pkt, BMP_GAR_NEXT, 0, 0, 20, 12);
-        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) && customize_state.anim_end < 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) &&
+            customize_state.anim_end < 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -3959,7 +4060,9 @@ void CD_FZCarSelDisp(void *context) {
         }
         SprToBuf(&pkt);
     }
-    if (last < last_row || ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) && customize_state.anim_end > 0)) {
+    if (last < last_row ||
+        ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) &&
+            customize_state.anim_end > 0)) {
         pkt = sprite_default_packet;
         pkt.image = BMP_GAR_NEXT;
         pkt.x = 320.0f;
@@ -3969,7 +4072,8 @@ void CD_FZCarSelDisp(void *context) {
         pkt.alpha = 1.0f;
         pkt.flags = SPRITE_CENTER;
         sprite_set_image_rect(&pkt, BMP_GAR_NEXT, 20, 0, 20, 12);
-        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) && customize_state.anim_end > 0) {
+        if ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_ROWS) &&
+            customize_state.anim_end > 0) {
             wave = mathutil_sin(ANGLE_PER_DEGREE * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
@@ -4014,8 +4118,8 @@ static inline void customize_draw_garage_slot_spec(s16 index, FontVertexCallback
     } else if (!(customize_garage[index].flags & MACHINE_FROM_PARTS)) {
         customize_draw_custom_car_spec(customize_garage[index].car, -1, -1, -1, clip, alpha);
     } else {
-        customize_draw_custom_car_spec(customize_garage[index].car, customize_garage[index].parts[0].id, customize_garage[index].parts[1].id,
-                   customize_garage[index].parts[2].id, clip, alpha);
+        customize_draw_custom_car_spec(customize_garage[index].car, customize_garage[index].parts[0].id,
+            customize_garage[index].parts[1].id, customize_garage[index].parts[2].id, clip, alpha);
     }
 }
 
@@ -4044,10 +4148,12 @@ void CD_SaveNoSel(void *context) {
     sels_disp_button_guide(TOOLKIT_GUIDE);
     sels_disp_message_bar_full(customize_get_message(TOOLKIT_B_MSG(43), customize_state.language));
     if (!(customize_garage[customize_state.garage_slot].flags & MACHINE_IN_USE)) {
-        if (customize_state.menu_level == 1 || ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_MENU_CLOSE))) {
+        if (customize_state.menu_level == 1 ||
+            ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_MENU_CLOSE))) {
             customize_draw_garage_menu(GARAGE_MENU_EMPTY);
         }
-    } else if (customize_state.menu_level == 1 || ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_MENU_CLOSE))) {
+    } else if (customize_state.menu_level == 1 ||
+        ((customize_state.status & CUSTOMIZE_ANIM_ACTIVE) && (customize_state.status & CUSTOMIZE_ANIM_MENU_CLOSE))) {
         if (!(customize_garage[customize_state.garage_slot].flags & MACHINE_FROM_PARTS)) {
             customize_draw_garage_menu(GARAGE_MENU_STOCK);
         } else {
@@ -4603,7 +4709,8 @@ void customize_emblem_paste_view_callback(EmbProjection *projection) {
     }
 }
 
-void customize_draw_emblem_paste_view(MachineRecord *colors, EmbProjection *projection, Vec3 from, Vec3 to, S16Vec3 angles, f32 time, f32 duration) {
+void customize_draw_emblem_paste_view(
+    MachineRecord *colors, EmbProjection *projection, Vec3 from, Vec3 to, S16Vec3 angles, f32 time, f32 duration) {
     Car *car;
     f32 t;
     f32 ratio;

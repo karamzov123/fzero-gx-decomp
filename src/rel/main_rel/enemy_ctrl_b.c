@@ -378,17 +378,19 @@ void hud_draw_view_1p(void) {
 }
 
 void hud_draw_view_split(void) {
-    HudSplitDrawFunc funcs[6] = {hud_draw_player_number, hud_draw_lap_count_split, hud_draw_energy_meter_split, hud_draw_split_dummy, hud_draw_rank_split, hud_draw_speed_split};
+    HudSplitDrawFunc funcs[6] = {hud_draw_player_number, hud_draw_lap_count_split, hud_draw_energy_meter_split,
+        hud_draw_split_dummy, hud_draw_rank_split, hud_draw_speed_split};
     Vec3 offsets[3][4] = {
         {{20.0f, 20.0f, 0.0f}, {20.0f, 260.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}},
         {{16.0f, 24.0f, 0.0f}, {336.0f, 24.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}},
         {{16.0f, 20.0f, 0.0f}, {336.0f, 20.0f, 0.0f}, {16.0f, 260.0f, 0.0f}, {336.0f, 260.0f, 0.0f}}
     };
-    Vec3 positions[3][6] = {
-        {{0.0f, 0.0f, 0.0f}, {388.0f, 0.0f, 0.0f}, {464.0f, 0.0f, 0.0f}, {478.0f, 39.0f, 0.0f}, {0.0f, 160.0f, 0.0f}, {503.0f, 179.0f, 0.0f}},
-        {{0.0f, 0.0f, 0.0f}, {75.0f, 0.0f, 0.0f}, {151.0f, 0.0f, 0.0f}, {164.0f, 39.0f, 0.0f}, {0.0f, 392.0f, 0.0f}, {190.0f, 411.0f, 0.0f}},
-        {{0.0f, 0.0f, 0.0f}, {75.0f, 0.0f, 0.0f}, {151.0f, 0.0f, 0.0f}, {164.0f, 39.0f, 0.0f}, {0.0f, 160.0f, 0.0f}, {190.0f, 179.0f, 0.0f}}
-    };
+    Vec3 positions[3][6] = {{{0.0f, 0.0f, 0.0f}, {388.0f, 0.0f, 0.0f}, {464.0f, 0.0f, 0.0f}, {478.0f, 39.0f, 0.0f},
+                                {0.0f, 160.0f, 0.0f}, {503.0f, 179.0f, 0.0f}},
+        {{0.0f, 0.0f, 0.0f}, {75.0f, 0.0f, 0.0f}, {151.0f, 0.0f, 0.0f}, {164.0f, 39.0f, 0.0f}, {0.0f, 392.0f, 0.0f},
+            {190.0f, 411.0f, 0.0f}},
+        {{0.0f, 0.0f, 0.0f}, {75.0f, 0.0f, 0.0f}, {151.0f, 0.0f, 0.0f}, {164.0f, 39.0f, 0.0f}, {0.0f, 160.0f, 0.0f},
+            {190.0f, 179.0f, 0.0f}}};
     s32 values[6] = {0, 640, 640, 640, 0, 640};
     s32 idx;
     Vec3 *pos;
@@ -1136,7 +1138,8 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
 }
 
 void hud_update_energy_light(Sprite *self) {
-    u32 images[7] = {BMP_RAC_ENERGY_LIGHT0, BMP_RAC_ENERGY_LIGHT1, BMP_RAC_ENERGY_LIGHT2, BMP_RAC_ENERGY_LIGHT3, BMP_RAC_ENERGY_LIGHT4, BMP_RAC_ENERGY_LIGHT5, BMP_RAC_ENERGY_LIGHT6};
+    u32 images[7] = {BMP_RAC_ENERGY_LIGHT0, BMP_RAC_ENERGY_LIGHT1, BMP_RAC_ENERGY_LIGHT2, BMP_RAC_ENERGY_LIGHT3,
+        BMP_RAC_ENERGY_LIGHT4, BMP_RAC_ENERGY_LIGHT5, BMP_RAC_ENERGY_LIGHT6};
 
     if (self->state < 14) {
         self->packet.image = images[self->state / 2];
@@ -1276,7 +1279,8 @@ void hud_draw_machine_stock(s32 car_index) {
     pat.y = 432.0f;
     sprite_draw_in_viewport(&pat);
     {
-        u32 digit_images[10] = {BMP_RAC_TIME_NUM0, BMP_RAC_TIME_NUM1, BMP_RAC_TIME_NUM2, BMP_RAC_TIME_NUM3, BMP_RAC_TIME_NUM4, BMP_RAC_TIME_NUM5, BMP_RAC_TIME_NUM6, BMP_RAC_TIME_NUM7, BMP_RAC_TIME_NUM8, BMP_RAC_TIME_NUM9};
+        u32 digit_images[10] = {BMP_RAC_TIME_NUM0, BMP_RAC_TIME_NUM1, BMP_RAC_TIME_NUM2, BMP_RAC_TIME_NUM3, BMP_RAC_TIME_NUM4,
+            BMP_RAC_TIME_NUM5, BMP_RAC_TIME_NUM6, BMP_RAC_TIME_NUM7, BMP_RAC_TIME_NUM8, BMP_RAC_TIME_NUM9};
 
         pat = sprite_default_packet;
         pat.y = 432.0f;
@@ -1546,7 +1550,8 @@ static inline f32 hud_transparency_to_alpha(u8 a) {
 
 void hud_draw_lap_time_row(HudLapTimeRow *row) {
     FontDrawPacket packet;
-    u32 digit_images[10] = {BMP_RAC_TIME_NUM0, BMP_RAC_TIME_NUM1, BMP_RAC_TIME_NUM2, BMP_RAC_TIME_NUM3, BMP_RAC_TIME_NUM4, BMP_RAC_TIME_NUM5, BMP_RAC_TIME_NUM6, BMP_RAC_TIME_NUM7, BMP_RAC_TIME_NUM8, BMP_RAC_TIME_NUM9};
+    u32 digit_images[10] = {BMP_RAC_TIME_NUM0, BMP_RAC_TIME_NUM1, BMP_RAC_TIME_NUM2, BMP_RAC_TIME_NUM3, BMP_RAC_TIME_NUM4,
+        BMP_RAC_TIME_NUM5, BMP_RAC_TIME_NUM6, BMP_RAC_TIME_NUM7, BMP_RAC_TIME_NUM8, BMP_RAC_TIME_NUM9};
     f32 advances[12] = {22.0f, 16.0f, 25.0f, 22.0f, 22.0f, 10.0f, 22.0f, 22.0f, 10.0f, 22.0f, 22.0f, 22.0f};
     s32 i;
     s32 lap = row->lap;
@@ -1605,7 +1610,8 @@ void hud_draw_lap_time_row(HudLapTimeRow *row) {
 
 void hud_draw_race_time(s32 x, s32 y, s32 minutes, s32 seconds, s32 ms) {
     FontDrawPacket packet;
-    u32 digit_images[10] = {BMP_RAC_TIME_NUM0, BMP_RAC_TIME_NUM1, BMP_RAC_TIME_NUM2, BMP_RAC_TIME_NUM3, BMP_RAC_TIME_NUM4, BMP_RAC_TIME_NUM5, BMP_RAC_TIME_NUM6, BMP_RAC_TIME_NUM7, BMP_RAC_TIME_NUM8, BMP_RAC_TIME_NUM9};
+    u32 digit_images[10] = {BMP_RAC_TIME_NUM0, BMP_RAC_TIME_NUM1, BMP_RAC_TIME_NUM2, BMP_RAC_TIME_NUM3, BMP_RAC_TIME_NUM4,
+        BMP_RAC_TIME_NUM5, BMP_RAC_TIME_NUM6, BMP_RAC_TIME_NUM7, BMP_RAC_TIME_NUM8, BMP_RAC_TIME_NUM9};
     s32 view;
     view = camera_get_current_view();
     if (HUD_SHOWS(view, HUD_RACE_TIME)) {
@@ -1678,7 +1684,8 @@ void hud_draw_split_dummy(s32 car_index, s32 x, s32 y) {
 
 void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
     s32 i;
-    u32 digit_images[10] = {BMP_RAC_TIME_NUM0, BMP_RAC_TIME_NUM1, BMP_RAC_TIME_NUM2, BMP_RAC_TIME_NUM3, BMP_RAC_TIME_NUM4, BMP_RAC_TIME_NUM5, BMP_RAC_TIME_NUM6, BMP_RAC_TIME_NUM7, BMP_RAC_TIME_NUM8, BMP_RAC_TIME_NUM9};
+    u32 digit_images[10] = {BMP_RAC_TIME_NUM0, BMP_RAC_TIME_NUM1, BMP_RAC_TIME_NUM2, BMP_RAC_TIME_NUM3, BMP_RAC_TIME_NUM4,
+        BMP_RAC_TIME_NUM5, BMP_RAC_TIME_NUM6, BMP_RAC_TIME_NUM7, BMP_RAC_TIME_NUM8, BMP_RAC_TIME_NUM9};
     FontDrawPacket packet;
     s32 v;
 
@@ -1760,7 +1767,8 @@ void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
 
 void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y) {
     FontDrawPacket packet;
-    u32 digit_images[10] = {BMP_RAC_TIME_NUM0, BMP_RAC_TIME_NUM1, BMP_RAC_TIME_NUM2, BMP_RAC_TIME_NUM3, BMP_RAC_TIME_NUM4, BMP_RAC_TIME_NUM5, BMP_RAC_TIME_NUM6, BMP_RAC_TIME_NUM7, BMP_RAC_TIME_NUM8, BMP_RAC_TIME_NUM9};
+    u32 digit_images[10] = {BMP_RAC_TIME_NUM0, BMP_RAC_TIME_NUM1, BMP_RAC_TIME_NUM2, BMP_RAC_TIME_NUM3, BMP_RAC_TIME_NUM4,
+        BMP_RAC_TIME_NUM5, BMP_RAC_TIME_NUM6, BMP_RAC_TIME_NUM7, BMP_RAC_TIME_NUM8, BMP_RAC_TIME_NUM9};
     s32 lap_number;
     s32 lap_total;
 

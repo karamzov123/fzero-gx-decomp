@@ -523,7 +523,8 @@ void colchg_selcar_disp(void *context) {
     font_printf("(%2d)\n", colchg_select->car);
     if (PAD_BIT(pad_any_buttons.held.buttons, PAD_A) && entries->id == -1) {
         /* "this machine cannot change color" */
-        font_printf("\x82\xB1\x82\xCC\x82\xAD\x82\xE9\x82\xDC\x82\xCD\x83J\x83\x89\x81[\x83`\x83" "F\x83\x93\x83W\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\n");
+        font_printf("\x82\xB1\x82\xCC\x82\xAD\x82\xE9\x82\xDC\x82\xCD\x83J\x83\x89\x81[\x83`\x83"
+                    "F\x83\x93\x83W\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\n");
     }
     for (i = 0; i < 2; i++) {
         panel = sprite_default_packet;

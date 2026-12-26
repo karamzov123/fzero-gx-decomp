@@ -29,8 +29,10 @@ void ADXCRS_Init(void);
 /* dol/adx/adx_dcd.c */
 void ADX_SetDecodeSteAsMonoSw(u32 value);
 /* dol/adx/adx_dcd5.c */
-int ADX_DecodeSte4(const s8 *input, int num_samples, short *output_l, short delay_l[2], short *output_r, short delay_r[2], short coefficient0, short coefficient1, short *random_state, short random_multiplier, short random_increment);
-int ADX_DecodeMono4(const s8 *input, int num_blocks, short *output, short delay[2], short coefficient0, short coefficient1, short *random_state, short random_multiplier, short random_increment);
+int ADX_DecodeSte4(const s8 *input, int num_samples, short *output_l, short delay_l[2], short *output_r, short delay_r[2],
+    short coefficient0, short coefficient1, short *random_state, short random_multiplier, short random_increment);
+int ADX_DecodeMono4(const s8 *input, int num_blocks, short *output, short delay[2], short coefficient0, short coefficient1,
+    short *random_state, short random_multiplier, short random_increment);
 /* dol/adx/adx_errs.c */
 void ADXERR_ItoA2(s32 first_number, s32 second_number, signed char* string, s32 length);
 void ADXERR_CallErrFunc2(const char *message1, const char *message2);

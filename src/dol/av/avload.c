@@ -324,8 +324,8 @@ GXTexObj *av_load_create_tex_objs(struct AvTextureList *list) {
         if (max_lod == 0xFF) {
             max_lod = 0;
         }
-        GXInitTexObj(&objs[i], (u8 *)list->file + tex->imageOffset, tex->width, tex->height, tex->flags & AV_TEXTURE_FORMAT, GX_REPEAT, GX_REPEAT,
-                     max_lod != 0);
+        GXInitTexObj(&objs[i], (u8 *)list->file + tex->imageOffset, tex->width, tex->height, tex->flags & AV_TEXTURE_FORMAT,
+            GX_REPEAT, GX_REPEAT, max_lod != 0);
         GXInitTexObjLOD(&objs[i], max_lod != 0 ? 5 : 3, GX_LINEAR, 0.0f, max_lod, 0.0f, 0, 1, GX_ANISO_1);
     }
     return objs;

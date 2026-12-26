@@ -40,7 +40,9 @@ static inline u32 cftPackOddPixels(u32 luma, u16 chroma) {
            (((u32)chroma << 16) & 0x00FF0000) | ((u32)chroma & 0xFF);
 }
 
-static inline void cftStorePixelQuad(u32 *first_output, u32 *second_output, u32 first_luma, u32 second_luma, u16 first_chroma, u16 second_chroma) { first_output[1] = BE32(cftPackOddPixels(first_luma, first_chroma));
+static inline void cftStorePixelQuad(
+    u32 *first_output, u32 *second_output, u32 first_luma, u32 second_luma, u16 first_chroma, u16 second_chroma) {
+    first_output[1] = BE32(cftPackOddPixels(first_luma, first_chroma));
     second_output[1] = BE32(cftPackOddPixels(second_luma, second_chroma));
     first_output[0] = BE32(cftPackEvenPixels(first_luma, first_chroma));
     second_output[0] = BE32(cftPackEvenPixels(second_luma, second_chroma));
@@ -104,7 +106,8 @@ void CFTFX_Ycc420plnToAcbycr8888(const void *source, u32 *destination, s32 width
             if (block_x >= 0 && block_x < blocks_across) {
                 cftStorePixelQuad(output0 + 4, output1 + 4, BE32(*(u32 *)luma_second_half), BE32(*(u32 *)luma_first_half), BE16(*cb_next),
                                   BE16(*cr_next));
-                cftStorePixelQuad(output0 + 6, output1 + 6, BE32(*(u32 *)luma_second_half), BE32(*(u32 *)luma_first_half), BE16(*cb), BE16(*cr));
+                cftStorePixelQuad(output0 + 6, output1 + 6, BE32(*(u32 *)luma_second_half), BE32(*(u32 *)luma_first_half),
+                    BE16(*cb), BE16(*cr));
             } else {
                 output1[4] = output0[4] = 0;
                 output1[5] = output0[5] = 0;

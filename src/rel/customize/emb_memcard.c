@@ -40,7 +40,8 @@ enum {
     EMB_MEMCARD_FINISH,
 };
 void (*emb_memcard_state_funcs[6])(void) = {
-    emb_memcard_state_wait, emb_memcard_state_action_init, emb_memcard_state_save_proc, emb_memcard_state_load_proc, emb_memcard_state_del_proc, emb_memcard_state_finish,
+    emb_memcard_state_wait, emb_memcard_state_action_init, emb_memcard_state_save_proc, emb_memcard_state_load_proc,
+    emb_memcard_state_del_proc, emb_memcard_state_finish,
 };
 char *emb_memcard_state_names[6] = {
     "EMB_MEMCARD_WAIT",
@@ -126,7 +127,8 @@ void emb_memcard_draw(void) {
     if (memcard_get_busy_slots() != 0) {
         return;
     }
-    if (emb_memcard_state == EMB_MEMCARD_FINISH || emb_memcard_state == EMB_MEMCARD_SAVE_PROC || emb_memcard_state == EMB_MEMCARD_LOAD_PROC || emb_memcard_state == EMB_MEMCARD_DEL_PROC) {
+    if (emb_memcard_state == EMB_MEMCARD_FINISH || emb_memcard_state == EMB_MEMCARD_SAVE_PROC ||
+        emb_memcard_state == EMB_MEMCARD_LOAD_PROC || emb_memcard_state == EMB_MEMCARD_DEL_PROC) {
         return;
     }
     memcard_draw_file_menu(&emb_memcard_menu);

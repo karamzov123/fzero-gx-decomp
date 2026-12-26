@@ -762,7 +762,8 @@ static inline BOOL IsImmCommandWithResult(u32 command) {
         0x2E20200AU, 0x00000000U
     };
     u32 i;
-    if (command == DVD_COMMAND_REQUEST_AUDIO_ERROR || command == DVD_COMMAND_REQUEST_PLAY_ADDR || command == DVD_COMMAND_REQUEST_START_ADDR || command == DVD_COMMAND_REQUEST_LENGTH) {
+    if (command == DVD_COMMAND_REQUEST_AUDIO_ERROR || command == DVD_COMMAND_REQUEST_PLAY_ADDR ||
+        command == DVD_COMMAND_REQUEST_START_ADDR || command == DVD_COMMAND_REQUEST_LENGTH) {
         return 1;
     }
     for (i = 0; i < 3; i++) {
@@ -916,7 +917,8 @@ static inline BOOL issueCommand(s32 prio, DVDCommandBlock *block) {
     BOOL result;
 
     if (autoInvalidation != 0 &&
-        (block->command == DVD_COMMAND_READ || block->command == DVD_COMMAND_BSREAD || block->command == DVD_COMMAND_READID || block->command == 0xe)) {
+        (block->command == DVD_COMMAND_READ || block->command == DVD_COMMAND_BSREAD || block->command == DVD_COMMAND_READID ||
+            block->command == 0xe)) {
         DCInvalidateRange(block->addr, block->length);
     }
 

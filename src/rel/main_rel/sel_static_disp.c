@@ -315,7 +315,8 @@ char sels_str_empty[4] = {
     0x00U, 0x00U, 0x00U, 0x00U
 };
 
-char help_controller_disconnected_japanese[68] = "\203R\203\223\203g\203\215\201[\203\211%d\202\252\202\312\202\257\202\304\202\242\202\334\202"
+char help_controller_disconnected_japanese[68] =
+    "\203R\203\223\203g\203\215\201[\203\211%d\202\252\202\312\202\257\202\304\202\242\202\334\202"
     "\267\n\203R\203\223\203g\203\215\201[\203\211\203|\201[\203g%d\202\311\202\263\202\265\202\304"
     "\202\255\202\276\202\263\202\242\000\000";
 
@@ -744,29 +745,40 @@ extern char help_save_changes_italian[];
 /* each help text in English, German, French, Spanish, Italian, Japanese */
 SelStaticTextTable sels_message_texts = {{
 #if VERSION == VERSION_PAL
-    {help_controller_disconnected_english, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, help_controller_disconnected_japanese},
+    {help_controller_disconnected_english, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty,
+        help_controller_disconnected_japanese},
     {help_set_up_machine_english, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, help_set_up_machine_japanese},
-    {help_select_settings_english, help_select_settings_german, help_select_settings_french, help_select_settings_spanish, help_select_settings_italian, help_select_settings_japanese},
+    {help_select_settings_english, help_select_settings_german, help_select_settings_french,
+        help_select_settings_spanish, help_select_settings_italian, help_select_settings_japanese},
     {help_enter_english, help_enter_german, help_enter_french, help_enter_spanish, help_enter_italian, help_enter_japanese},
     {help_cancel_english, help_cancel_german, help_cancel_french, help_cancel_spanish, help_cancel_italian, help_cancel_japanese},
-    {help_change_color_english, help_change_color_german, help_change_color_french, help_change_color_spanish, help_change_color_italian, help_change_color_japanese},
+    {help_change_color_english, help_change_color_german, help_change_color_french, help_change_color_spanish,
+        help_change_color_italian, help_change_color_japanese},
     {help_return_english, help_return_german, help_return_french, help_return_spanish, help_return_italian, help_return_japanese},
     {help_delete_english, help_delete_german, help_delete_french, help_delete_spanish, help_delete_italian, help_delete_japanese},
-    {help_load_ghost_english, help_load_ghost_german, help_load_ghost_french, help_load_ghost_spanish, help_load_ghost_italian, help_load_ghost_japanese},
-    {help_select_ghost_english, help_select_ghost_german, help_select_ghost_french, help_select_ghost_spanish, help_select_ghost_italian, help_select_ghost_japanese},
+    {help_load_ghost_english, help_load_ghost_german, help_load_ghost_french, help_load_ghost_spanish,
+        help_load_ghost_italian, help_load_ghost_japanese},
+    {help_select_ghost_english, help_select_ghost_german, help_select_ghost_french, help_select_ghost_spanish,
+        help_select_ghost_italian, help_select_ghost_japanese},
     {help_pen_size_english, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, help_pen_size_japanese},
     {help_rotate_english, help_rotate_german, help_rotate_french, help_rotate_spanish, help_rotate_italian, help_rotate_japanese},
     {help_invert_english, help_invert_german, help_invert_french, help_invert_spanish, help_invert_italian, help_invert_japanese},
     {help_help_english, help_help_german, help_help_french, help_help_spanish, help_help_italian, help_help_japanese},
     {help_save_english, help_save_german, help_save_french, help_save_spanish, help_save_italian, help_save_japanese},
-    {help_load_garage_english, help_load_garage_german, help_load_garage_french, help_load_garage_spanish, help_load_garage_italian, help_load_garage_japanese},
+    {help_load_garage_english, help_load_garage_german, help_load_garage_french, help_load_garage_spanish,
+        help_load_garage_italian, help_load_garage_japanese},
     {help_select_slot_english, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, help_select_slot_japanese},
-    {help_peel_off_english, help_peel_off_german, help_peel_off_french, help_peel_off_spanish, help_peel_off_italian, help_peel_off_japanese},
-    {help_difficulty_english, help_difficulty_german, help_difficulty_french, help_difficulty_spanish, help_difficulty_italian, help_difficulty_japanese},
-    {help_next_course_english, help_next_course_german, help_next_course_french, help_next_course_spanish, help_next_course_italian, help_next_course_japanese},
-    {help_save_changes_english, help_save_changes_german, help_save_changes_french, help_save_changes_spanish, help_save_changes_italian, sels_str_empty},
+    {help_peel_off_english, help_peel_off_german, help_peel_off_french, help_peel_off_spanish, help_peel_off_italian,
+        help_peel_off_japanese},
+    {help_difficulty_english, help_difficulty_german, help_difficulty_french, help_difficulty_spanish,
+        help_difficulty_italian, help_difficulty_japanese},
+    {help_next_course_english, help_next_course_german, help_next_course_french, help_next_course_spanish,
+        help_next_course_italian, help_next_course_japanese},
+    {help_save_changes_english, help_save_changes_german, help_save_changes_french, help_save_changes_spanish,
+        help_save_changes_italian, sels_str_empty},
 #else
-    {help_controller_disconnected_english, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, help_controller_disconnected_japanese},
+    {help_controller_disconnected_english, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty,
+        help_controller_disconnected_japanese},
     {help_set_up_machine_english, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, help_set_up_machine_japanese},
     {help_select_settings_english, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, help_select_settings_japanese},
     {help_enter_english, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, help_enter_japanese},
@@ -851,7 +863,8 @@ const char *sels_wait_messages[0x6] = {
 #endif
 };
 
-char sels_str_debug_acceleration_balance[51] = "\202\251\202\273\202\255\202\266\202\343\202\244\202\265 [ 0.0<->1.0 ] \202\263\202\242\202\261"
+char sels_str_debug_acceleration_balance[51] =
+    "\202\251\202\273\202\255\202\266\202\343\202\244\202\265 [ 0.0<->1.0 ] \202\263\202\242\202\261"
     "\202\244\202\273\202\255\202\266\202\343\202\244\202\265\n";
 
 char sels_str_debug_star[3] = "*\n";
@@ -875,7 +888,8 @@ const s16 sels_car_view_y_offsets[42] = {
 };
 
 const u32 sels_course_background_image_ids[15] = {
-    0x0, BMP_STG_MUT_BG, BMP_STG_POR_BG, BMP_STG_BIG_BG, BMP_STG_LIG_BG, BMP_STG_SAN_BG, BMP_STG_FOR_BG, BMP_STG_FIR_BG, BMP_STG_CAS_BG, BMP_STG_MET_BG,
+    0x0, BMP_STG_MUT_BG, BMP_STG_POR_BG, BMP_STG_BIG_BG, BMP_STG_LIG_BG, BMP_STG_SAN_BG, BMP_STG_FOR_BG, BMP_STG_FIR_BG,
+    BMP_STG_CAS_BG, BMP_STG_MET_BG,
     BMP_STG_TOW_BG, BMP_STG_ELE_BG, BMP_STG_COM_BG, BMP_STG_RAI_BG, 0x0,
 };
 
@@ -1201,7 +1215,8 @@ void sels_disp_machine_config_ac(SelMachineConfig *ctx) {
     player = car_get_own_player_index();
     car = race_select.players[race_select.port].car;
     sels_disp_bottom_frame_1p(0, 1, 0, 0.0f);
-    sels_disp_car_name(213, 366 - (main_language == LANGUAGE_JAPANESE ? 0 : (car > CAR_RAINP ? 4 : 7)), SPRITE_TOP, car, LANGUAGE_ENGLISH, player, 0, 1.0f, 1.0f);
+    sels_disp_car_name(213, 366 - (main_language == LANGUAGE_JAPANESE ? 0 : (car > CAR_RAINP ? 4 : 7)), SPRITE_TOP, car,
+        LANGUAGE_ENGLISH, player, 0, 1.0f, 1.0f);
     sels_disp_car_name_translated(213, 355, 0.5f, 0.5f, TEXT_CENTER, car, (s16)main_language, player, 0);
     sels_disp_car_param_graph(505, 385, car, player, 0);
     sels_disp_car_weight(player, 0, 1);
@@ -1281,7 +1296,8 @@ void sels_disp_machine_config(SelMachineConfig *ctx) {
         index = sel;
         car = race_select.players[index].car;
         sels_disp_bottom_frame_1p(0, 0, 0, 0.0f);
-        sels_disp_car_name(0xE7, 0x16E - (main_language == LANGUAGE_JAPANESE ? 0 : (car > CAR_RAINP ? 4 : 7)), SPRITE_TOP, car, LANGUAGE_ENGLISH, ctx->player, 0, 1.0f, 1.0f);
+        sels_disp_car_name(0xE7, 0x16E - (main_language == LANGUAGE_JAPANESE ? 0 : (car > CAR_RAINP ? 4 : 7)), SPRITE_TOP, car,
+            LANGUAGE_ENGLISH, ctx->player, 0, 1.0f, 1.0f);
         sels_disp_car_name_translated(0xE7, 0x163, 0.5f, 0.5f, TEXT_CENTER, car, main_language, ctx->player, 0);
         sels_disp_car_weight((u8)(sel), 0, 0);
         sels_disp_car_ratings(car, (u8)(sel), 0, 395.0f, 354.0f, 113.0f, 1.0f,
@@ -1400,8 +1416,13 @@ void sels_disp_machine_config(SelMachineConfig *ctx) {
 void sels_disp_other_player_names(void) {
     FontDrawPacket packet;
     char buf[17];
-    const char *default_names[4] = {"\202\244\202\265\202\353\202\344\202\321\202\263\202\263\202\352", "\202\244\202\265\202\353\202\252\202\335\202\320\202\251\202\352", "\201\364\202\311\202\341\202\361\202\254\202\347\202\267\201\364", "\203X\201[\203U\203\223\201\232\202\255\202\335\202\261"};
-    const char *default_titles[4] = {"\202r\202r\213\211\203\211\203C\203Z\203\223\203X", "\203}\203X\203^\201[\203\211\203C\203Z\203\223\203X", "\203p\203C\203\215\203b\203g\214\363\225\342\220\266", "\202R\202Q\213\211\203\211\203C\203Z\203\223\203X"};
+    const char *default_names[4] = {"\202\244\202\265\202\353\202\344\202\321\202\263\202\263\202\352",
+        "\202\244\202\265\202\353\202\252\202\335\202\320\202\251\202\352",
+        "\201\364\202\311\202\341\202\361\202\254\202\347\202\267\201\364",
+        "\203X\201[\203U\203\223\201\232\202\255\202\335\202\261"};
+    const char *default_titles[4] = {"\202r\202r\213\211\203\211\203C\203Z\203\223\203X",
+        "\203}\203X\203^\201[\203\211\203C\203Z\203\223\203X", "\203p\203C\203\215\203b\203g\214\363\225\342\220\266",
+        "\202R\202Q\213\211\203\211\203C\203Z\203\223\203X"};
     s32 x;
     s32 text_x;
     s32 i;
@@ -2116,7 +2137,8 @@ void sels_disp_bottom_frame_1p(s32 draw_side_images, s32 alternate, s32 wide_sid
             SprToBuf(&packet);
             packet = sprite_default_packet;
             packet.image = BMP_SEL1P_BOTTOM_FRAME_WIDE;
-            sprite_set_image_rect(&packet, packet.image, (bitmap_get_image_width(packet.image) >> 1) & 0x7FFF, src_y[i], ((bitmap_get_image_width(packet.image) >> 1) & 0x7FFF), src_heights[i]);
+            sprite_set_image_rect(&packet, packet.image, (bitmap_get_image_width(packet.image) >> 1) & 0x7FFF, src_y[i],
+                ((bitmap_get_image_width(packet.image) >> 1) & 0x7FFF), src_heights[i]);
             packet.x = 747.0f;
             packet.y = y;
             packet.z = 220.0f;
@@ -2152,7 +2174,11 @@ void sels_disp_car_name_by_parts(s16 x, s16 y, int anchor, s16 index, f32 scale_
     s16 unused, s16 body, s16 cockpit, s16 booster, f32 z) {
     char buf[32];
     FontDrawPacket packet;
-    u32 table[41] = {0x00004A00U, 0x00005400U, 0x00003800U, 0x00003E00U, 0x00003700U, 0x00005500U, 0x00003000U, 0x00003500U, 0x00003A00U, 0x00004000U, 0x00004400U, 0x00005000U, 0x00003300U, 0x00002E00U, 0x00003100U, 0x00004F00U, 0x00003900U, 0x00003D00U, 0x00004C00U, 0x00003F00U, 0x00004800U, 0x00005200U, 0x00004500U, 0x00005300U, 0x00003C00U, 0x00005600U, 0x00004300U, 0x00004200U, 0x00003200U, 0x00002F00U, 0x00003400U, 0x00003600U, 0x00004D00U, 0x00004600U, 0x00004100U, 0x00005100U, 0x00004E00U, 0x00004700U, 0x00003B00U, 0x00004B00U, 0x00004900U};
+    u32 table[41] = {0x00004A00U, 0x00005400U, 0x00003800U, 0x00003E00U, 0x00003700U, 0x00005500U, 0x00003000U, 0x00003500U,
+        0x00003A00U, 0x00004000U, 0x00004400U, 0x00005000U, 0x00003300U, 0x00002E00U, 0x00003100U, 0x00004F00U, 0x00003900U,
+        0x00003D00U, 0x00004C00U, 0x00003F00U, 0x00004800U, 0x00005200U, 0x00004500U, 0x00005300U, 0x00003C00U, 0x00005600U,
+        0x00004300U, 0x00004200U, 0x00003200U, 0x00002F00U, 0x00003400U, 0x00003600U, 0x00004D00U, 0x00004600U, 0x00004100U,
+        0x00005100U, 0x00004E00U, 0x00004700U, 0x00003B00U, 0x00004B00U, 0x00004900U};
     u32 image_index;
 
     if (index >= 41 || index < 0) {
@@ -2211,7 +2237,11 @@ void sels_disp_car_name_z(s16 x, s16 y, u32 anchor, s16 index, f32 scale_x, f32 
     MachineRecord *base;
     char name[32];
     FontDrawPacket packet;
-    u32 images[41] = {0x00004A00U, 0x00005400U, 0x00003800U, 0x00003E00U, 0x00003700U, 0x00005500U, 0x00003000U, 0x00003500U, 0x00003A00U, 0x00004000U, 0x00004400U, 0x00005000U, 0x00003300U, 0x00002E00U, 0x00003100U, 0x00004F00U, 0x00003900U, 0x00003D00U, 0x00004C00U, 0x00003F00U, 0x00004800U, 0x00005200U, 0x00004500U, 0x00005300U, 0x00003C00U, 0x00005600U, 0x00004300U, 0x00004200U, 0x00003200U, 0x00002F00U, 0x00003400U, 0x00003600U, 0x00004D00U, 0x00004600U, 0x00004100U, 0x00005100U, 0x00004E00U, 0x00004700U, 0x00003B00U, 0x00004B00U, 0x00004900U};
+    u32 images[41] = {0x00004A00U, 0x00005400U, 0x00003800U, 0x00003E00U, 0x00003700U, 0x00005500U, 0x00003000U, 0x00003500U,
+        0x00003A00U, 0x00004000U, 0x00004400U, 0x00005000U, 0x00003300U, 0x00002E00U, 0x00003100U, 0x00004F00U, 0x00003900U,
+        0x00003D00U, 0x00004C00U, 0x00003F00U, 0x00004800U, 0x00005200U, 0x00004500U, 0x00005300U, 0x00003C00U, 0x00005600U,
+        0x00004300U, 0x00004200U, 0x00003200U, 0x00002F00U, 0x00003400U, 0x00003600U, 0x00004D00U, 0x00004600U, 0x00004100U,
+        0x00005100U, 0x00004E00U, 0x00004700U, 0x00003B00U, 0x00004B00U, 0x00004900U};
     s32 i;
 
     if (index < 0) return;
@@ -2311,7 +2341,8 @@ void sels_disp_car_name_translated(s16 x, s16 y, f32 scale_x, f32 scale_y, s32 a
         }
         font_set_pos(x, y);
         font_enable_uppercase();
-        font_printf_fit_width(122.0f, "%s\n", parts_get_car_name(entry->parts[0].id, entry->parts[1].id, entry->parts[2].id, buf, language));
+        font_printf_fit_width(
+            122.0f, "%s\n", parts_get_car_name(entry->parts[0].id, entry->parts[1].id, entry->parts[2].id, buf, language));
         return;
     }
     font_printf_fit_width(122.0f, "%s\n", car_get_name(car, language, buf));
@@ -3173,7 +3204,8 @@ void sels_disp_accel_graph(f32 value, s32 x, s32 y, s32 w, s32 h, s16 car, s16 i
         if (i % 10 == 0 || i == 749) {
             phase = 1.0f + 0.5f * (i / 750.0f) - (frame % 220) / 220.0f;
             phase -= fpscr_trunc(phase);
-            if (decided != 0 && (frame - race_select.decision_time[slot] > i / 50 || race_select.decision_step[slot] == DECISION_SETTINGS)) {
+            if (decided != 0 &&
+                (frame - race_select.decision_time[slot] > i / 50 || race_select.decision_step[slot] == DECISION_SETTINGS)) {
                 if (phase < 0.5f) {
                     color = color_blend(red_color, blue_color, 1.0f - 2.0f * phase);
                 } else {
@@ -3568,8 +3600,8 @@ void sels_disp_pilot_name_japanese(s16 x, s16 y, f32 scaleX, f32 scaleY, s32 ali
 
 static const GXColor sels_pilot_name_japanese_color = {0xB7, 0xCE, 0xEA, 0xFF};
 
-void sels_disp_pilot_name_japanese_fit(s16 x, s16 y, s32 align, s16 car, s16 language, int unavailable, int max_width, f32 scale_x, f32 scale_y) {
-
+void sels_disp_pilot_name_japanese_fit(
+    s16 x, s16 y, s32 align, s16 car, s16 language, int unavailable, int max_width, f32 scale_x, f32 scale_y) {
 #if VERSION == VERSION_PAL
     /* PAL shows the name in Japanese alone */
     if (language != LANGUAGE_JAPANESE) return;
@@ -3722,7 +3754,8 @@ char sels_hint_pick_up_all_capsules_fra[] = "Relaxez-vous et ramassez toutes les
 char sels_hint_pick_up_all_capsules_spa[] = "Rel\341jate y recoge todas las c\341psulas de la pista.";
 char sels_hint_pick_up_all_capsules_ita[] = "Rilassati e raccogli tutte le capsule sul tracciato.";
 char sels_hint_dodge_falling_boulders[] = "Dodge the boulders falling in your path! Use your booster wisely!";
-char sels_hint_dodge_falling_boulders_ger[] = "Weiche den Felsen, die auf die Fahrbahn rollen, aus! Setze deinen Turbo wohl\374berlegt ein!";
+char sels_hint_dodge_falling_boulders_ger[] =
+    "Weiche den Felsen, die auf die Fahrbahn rollen, aus! Setze deinen Turbo wohl\374berlegt ein!";
 char sels_hint_dodge_falling_boulders_fra[] = "Evitez les rochers qui tombent devant vous! Utilisez judicieusement vos boosters!";
 char sels_hint_dodge_falling_boulders_spa[] = "\241Esquiva las rocas que caer\341n en tu camino! \241Aprovecha bien el turbo!";
 char sels_hint_dodge_falling_boulders_ita[] = "Evita i massi che cadono! Usa il turbo con saggezza!";
@@ -3762,15 +3795,24 @@ char sels_hint_no_guardrail_fra[] = "Il n'y a pas de rail de s\351curit\351! Uti
 char sels_hint_no_guardrail_spa[] = "\241No hay quitamiedos! \241Usa bien los giros con derrape y los giros deslizantes!";
 char sels_hint_no_guardrail_ita[] = "Non c'\350 guardrail! Usa la Scivolata e la Scivolata decisa!";
 #else
-char sels_hint_pick_up_all_capsules[] = "\202\240\202\271\202\347\202\270\202\311\201A\202\320\202\306\202\302\202\270\202\302\201A\212m\216\300\202\311\203J\203v\203Z\203\213\202\360\203Q\203b\203g\202\265\202\304\202\242\202\261\202\244\201I";
-char sels_hint_dodge_falling_boulders[] = "\223]\202\252\202\301\202\304\202\255\202\351\212\342\202\360\202\244\202\334\202\255\202\251\202\355\202\273\202\244\201I\202\275\202\276\202\265\201A\203u\201[\203X\203^\201[\202\314\216g\202\242\202\267\202\254\202\311\202\315\222\215\210\323\202\265\202\346\202\244\201I";
-char sels_hint_use_the_jumps[] = "\203R\201[\203X\217\343\202\311\220\335\222u\202\263\202\352\202\275\203W\203\203\203\223\203v\221\344\202\360\202\244\202\334\202\255\216g\202\250\202\244\201I";
-char sels_hint_crash_rivals_for_energy[] = "\223G\202\314\203}\203V\203\223\202\360\203N\203\211\203b\203V\203\205\202\263\202\271\202\351\202\306\201A\203G\203l\203\213\203M\201[\202\252\217\255\202\265\211\361\225\234\202\267\202\351\202\274\201I";
-char sels_hint_get_energy_tanks[] = "\203R\201[\203X\217\343\202\314\203G\203l\203\213\203M\201[\203^\203\223\203N\202\360\216\346\202\351\202\306\201A\203G\203l\203\213\203M\201[\202\252\217\255\202\265\211\361\225\234\202\267\202\351\202\274\201I";
-char sels_hint_use_drift_turns[] = "\203h\203\212\203t\203g\203^\201[\203\223\202\360\202\244\202\334\202\255\216g\202\246\202\316\201A\203X\203s\201[\203h\202\252\227\216\202\277\202\310\202\242\202\274\201I";
-char sels_hint_use_pit_areas[] = "\203s\203b\203g\203G\203\212\203A\202\305\203G\203l\203\213\203M\201[\202\360\217\134\225\252\202\311\211\361\225\234\202\263\202\271\202\346\202\244\201I";
-char sels_hint_avoid_deathborn_and_mines[] = "\222n\227\213\202\311\213C\202\360\202\302\202\257\202\310\202\252\202\347\201A\203f\203X\203{\201[\203\223\202\314\215U\214\202\202\360\202\244\202\334\202\255\202\251\202\355\202\273\202\244\201I";
-char sels_hint_no_guardrail[] = "\203K\201[\203h\203r\201[\203\200\202\252\221S\202\255\226\263\202\242\202\274\201I\203X\203\211\203C\203h\203^\201[\203\223\202\306\203h\203\212\203t\203g\203^\201[\203\223\202\360\202\244\202\334\202\255\216g\202\250\202\244\201I";
+char sels_hint_pick_up_all_capsules[] =
+    "\202\240\202\271\202\347\202\270\202\311\201A\202\320\202\306\202\302\202\270\202\302\201A\212m\216\300\202\311\203J\203v\203Z\203\213\202\360\203Q\203b\203g\202\265\202\304\202\242\202\261\202\244\201I";
+char sels_hint_dodge_falling_boulders[] =
+    "\223]\202\252\202\301\202\304\202\255\202\351\212\342\202\360\202\244\202\334\202\255\202\251\202\355\202\273\202\244\201I\202\275\202\276\202\265\201A\203u\201[\203X\203^\201[\202\314\216g\202\242\202\267\202\254\202\311\202\315\222\215\210\323\202\265\202\346\202\244\201I";
+char sels_hint_use_the_jumps[] =
+    "\203R\201[\203X\217\343\202\311\220\335\222u\202\263\202\352\202\275\203W\203\203\203\223\203v\221\344\202\360\202\244\202\334\202\255\216g\202\250\202\244\201I";
+char sels_hint_crash_rivals_for_energy[] =
+    "\223G\202\314\203}\203V\203\223\202\360\203N\203\211\203b\203V\203\205\202\263\202\271\202\351\202\306\201A\203G\203l\203\213\203M\201[\202\252\217\255\202\265\211\361\225\234\202\267\202\351\202\274\201I";
+char sels_hint_get_energy_tanks[] =
+    "\203R\201[\203X\217\343\202\314\203G\203l\203\213\203M\201[\203^\203\223\203N\202\360\216\346\202\351\202\306\201A\203G\203l\203\213\203M\201[\202\252\217\255\202\265\211\361\225\234\202\267\202\351\202\274\201I";
+char sels_hint_use_drift_turns[] =
+    "\203h\203\212\203t\203g\203^\201[\203\223\202\360\202\244\202\334\202\255\216g\202\246\202\316\201A\203X\203s\201[\203h\202\252\227\216\202\277\202\310\202\242\202\274\201I";
+char sels_hint_use_pit_areas[] =
+    "\203s\203b\203g\203G\203\212\203A\202\305\203G\203l\203\213\203M\201[\202\360\217\134\225\252\202\311\211\361\225\234\202\263\202\271\202\346\202\244\201I";
+char sels_hint_avoid_deathborn_and_mines[] =
+    "\222n\227\213\202\311\213C\202\360\202\302\202\257\202\310\202\252\202\347\201A\203f\203X\203{\201[\203\223\202\314\215U\214\202\202\360\202\244\202\334\202\255\202\251\202\355\202\273\202\244\201I";
+char sels_hint_no_guardrail[] =
+    "\203K\201[\203h\203r\201[\203\200\202\252\221S\202\255\226\263\202\242\202\274\201I\203X\203\211\203C\203h\203^\201[\203\223\202\306\203h\203\212\203t\203g\203^\201[\203\223\202\360\202\244\202\334\202\255\216g\202\250\202\244\201I";
 #endif
 char sels_str_format_s[3] = "%s";
 #if VERSION == VERSION_JPN
@@ -3828,7 +3870,9 @@ void sels_disp_ac_button_guide(u32 buttons, s32 alternate) {
             width = 0;
             start = 320 - totalWidth / 2;
             while (remaining != 0) {
-                const char *tab[9] = {sels_caption_letter_select_jpn, sels_caption_select_jpn, sels_caption_setting_jpn, help_change_color_japanese, help_select_ghost_japanese, help_delete_japanese, sels_str_empty, sels_caption_skip_jpn, help_enter_japanese};
+                const char *tab[9] = {sels_caption_letter_select_jpn, sels_caption_select_jpn, sels_caption_setting_jpn,
+                    help_change_color_japanese, help_select_ghost_japanese, help_delete_japanese, sels_str_empty,
+                    sels_caption_skip_jpn, help_enter_japanese};
                 width += sels_disp_ac_control_icon(pass, width + start, 0x1AC, button);
                 if (button != 6) {
                     label = tab[button];
@@ -4128,25 +4172,44 @@ void SelS_MiniStageDisp(void *context) {
         const char *hints[10][5] = {
             {sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty},
 #if VERSION == VERSION_USA
-            {sels_hint_pick_up_all_capsules, sels_hint_pick_up_all_capsules, sels_hint_pick_up_all_capsules, sels_hint_pick_up_all_capsules, sels_hint_pick_up_all_capsules},
-            {sels_hint_dodge_falling_boulders, sels_hint_dodge_falling_boulders, sels_hint_dodge_falling_boulders, sels_hint_dodge_falling_boulders, sels_hint_dodge_falling_boulders},
-            {sels_hint_use_the_jumps, sels_hint_use_the_jumps, sels_hint_use_the_jumps, sels_hint_use_the_jumps, sels_hint_use_the_jumps},
-            {sels_hint_crash_rivals_for_energy, sels_hint_crash_rivals_for_energy, sels_hint_crash_rivals_for_energy, sels_hint_crash_rivals_for_energy, sels_hint_crash_rivals_for_energy},
-            {sels_hint_get_energy_tanks, sels_hint_get_energy_tanks, sels_hint_get_energy_tanks, sels_hint_get_energy_tanks, sels_hint_get_energy_tanks},
-            {sels_hint_use_drift_turns, sels_hint_use_drift_turns, sels_hint_use_drift_turns, sels_hint_use_drift_turns, sels_hint_use_drift_turns},
-            {sels_hint_use_pit_areas, sels_hint_use_pit_areas, sels_hint_use_pit_areas, sels_hint_use_pit_areas, sels_hint_use_pit_areas},
-            {sels_hint_avoid_deathborn_and_mines, sels_hint_avoid_deathborn_and_mines, sels_hint_avoid_deathborn_and_mines, sels_hint_avoid_deathborn_and_mines, sels_hint_avoid_deathborn_and_mines},
-            {sels_hint_no_guardrail, sels_hint_no_guardrail, sels_hint_no_guardrail, sels_hint_no_guardrail, sels_hint_no_guardrail},
+            {sels_hint_pick_up_all_capsules, sels_hint_pick_up_all_capsules, sels_hint_pick_up_all_capsules,
+                sels_hint_pick_up_all_capsules, sels_hint_pick_up_all_capsules},
+            {sels_hint_dodge_falling_boulders, sels_hint_dodge_falling_boulders, sels_hint_dodge_falling_boulders,
+                sels_hint_dodge_falling_boulders, sels_hint_dodge_falling_boulders},
+            {sels_hint_use_the_jumps, sels_hint_use_the_jumps, sels_hint_use_the_jumps, sels_hint_use_the_jumps,
+                sels_hint_use_the_jumps},
+            {sels_hint_crash_rivals_for_energy, sels_hint_crash_rivals_for_energy, sels_hint_crash_rivals_for_energy,
+                sels_hint_crash_rivals_for_energy, sels_hint_crash_rivals_for_energy},
+            {sels_hint_get_energy_tanks, sels_hint_get_energy_tanks, sels_hint_get_energy_tanks, sels_hint_get_energy_tanks,
+                sels_hint_get_energy_tanks},
+            {sels_hint_use_drift_turns, sels_hint_use_drift_turns, sels_hint_use_drift_turns, sels_hint_use_drift_turns,
+                sels_hint_use_drift_turns},
+            {sels_hint_use_pit_areas, sels_hint_use_pit_areas, sels_hint_use_pit_areas, sels_hint_use_pit_areas,
+                sels_hint_use_pit_areas},
+            {sels_hint_avoid_deathborn_and_mines, sels_hint_avoid_deathborn_and_mines, sels_hint_avoid_deathborn_and_mines,
+                sels_hint_avoid_deathborn_and_mines, sels_hint_avoid_deathborn_and_mines},
+            {sels_hint_no_guardrail, sels_hint_no_guardrail, sels_hint_no_guardrail, sels_hint_no_guardrail,
+                sels_hint_no_guardrail},
 #else
-            {sels_hint_pick_up_all_capsules, sels_hint_pick_up_all_capsules_ger, sels_hint_pick_up_all_capsules_fra, sels_hint_pick_up_all_capsules_spa, sels_hint_pick_up_all_capsules_ita},
-            {sels_hint_dodge_falling_boulders, sels_hint_dodge_falling_boulders_ger, sels_hint_dodge_falling_boulders_fra, sels_hint_dodge_falling_boulders_spa, sels_hint_dodge_falling_boulders_ita},
-            {sels_hint_use_the_jumps, sels_hint_use_the_jumps_ger, sels_hint_use_the_jumps_fra, sels_hint_use_the_jumps_spa, sels_hint_use_the_jumps_ita},
-            {sels_hint_crash_rivals_for_energy, sels_hint_crash_rivals_for_energy_ger, sels_hint_crash_rivals_for_energy_fra, sels_hint_crash_rivals_for_energy_spa, sels_hint_crash_rivals_for_energy_ita},
-            {sels_hint_get_energy_tanks, sels_hint_get_energy_tanks_ger, sels_hint_get_energy_tanks_fra, sels_hint_get_energy_tanks_spa, sels_hint_get_energy_tanks_ita},
-            {sels_hint_use_drift_turns, sels_hint_use_drift_turns_ger, sels_hint_use_drift_turns_fra, sels_hint_use_drift_turns_spa, sels_hint_use_drift_turns_ita},
-            {sels_hint_use_pit_areas, sels_hint_use_pit_areas_ger, sels_hint_use_pit_areas_fra, sels_hint_use_pit_areas_spa, sels_hint_use_pit_areas_ita},
-            {sels_hint_avoid_deathborn_and_mines, sels_hint_avoid_deathborn_and_mines_ger, sels_hint_avoid_deathborn_and_mines_fra, sels_hint_avoid_deathborn_and_mines_spa, sels_hint_avoid_deathborn_and_mines_ita},
-            {sels_hint_no_guardrail, sels_hint_no_guardrail_ger, sels_hint_no_guardrail_fra, sels_hint_no_guardrail_spa, sels_hint_no_guardrail_ita},
+            {sels_hint_pick_up_all_capsules, sels_hint_pick_up_all_capsules_ger, sels_hint_pick_up_all_capsules_fra,
+                sels_hint_pick_up_all_capsules_spa, sels_hint_pick_up_all_capsules_ita},
+            {sels_hint_dodge_falling_boulders, sels_hint_dodge_falling_boulders_ger, sels_hint_dodge_falling_boulders_fra,
+                sels_hint_dodge_falling_boulders_spa, sels_hint_dodge_falling_boulders_ita},
+            {sels_hint_use_the_jumps, sels_hint_use_the_jumps_ger, sels_hint_use_the_jumps_fra, sels_hint_use_the_jumps_spa,
+                sels_hint_use_the_jumps_ita},
+            {sels_hint_crash_rivals_for_energy, sels_hint_crash_rivals_for_energy_ger, sels_hint_crash_rivals_for_energy_fra,
+                sels_hint_crash_rivals_for_energy_spa, sels_hint_crash_rivals_for_energy_ita},
+            {sels_hint_get_energy_tanks, sels_hint_get_energy_tanks_ger, sels_hint_get_energy_tanks_fra,
+                sels_hint_get_energy_tanks_spa, sels_hint_get_energy_tanks_ita},
+            {sels_hint_use_drift_turns, sels_hint_use_drift_turns_ger, sels_hint_use_drift_turns_fra,
+                sels_hint_use_drift_turns_spa, sels_hint_use_drift_turns_ita},
+            {sels_hint_use_pit_areas, sels_hint_use_pit_areas_ger, sels_hint_use_pit_areas_fra, sels_hint_use_pit_areas_spa,
+                sels_hint_use_pit_areas_ita},
+            {sels_hint_avoid_deathborn_and_mines, sels_hint_avoid_deathborn_and_mines_ger,
+                sels_hint_avoid_deathborn_and_mines_fra, sels_hint_avoid_deathborn_and_mines_spa,
+                sels_hint_avoid_deathborn_and_mines_ita},
+            {sels_hint_no_guardrail, sels_hint_no_guardrail_ger, sels_hint_no_guardrail_fra, sels_hint_no_guardrail_spa,
+                sels_hint_no_guardrail_ita},
 #endif
         };
 #endif
@@ -4305,7 +4368,8 @@ void sels_disp_next_course(u8 course) {
                 packet.scale_y *= (2.0f - alpha) * sels_next_course_scale;
                 packet.flags = SPRITE_CENTER;
                 packet.alpha = alpha;
-                packet.color_add.r = packet.color_add.g = packet.color_add.b = CLAMP_LOW_FIRST(128.0f * (1.0f - sels_next_course_scale) + glow, 0.0f, 255.0f);
+                packet.color_add.r = packet.color_add.g = packet.color_add.b =
+                    CLAMP_LOW_FIRST(128.0f * (1.0f - sels_next_course_scale) + glow, 0.0f, 255.0f);
                 SprToBuf(&packet);
             }
         }
@@ -4963,7 +5027,8 @@ void sels_get_car_params(s16 car, s16 player, MachineParameterRecord *params) {
     }
 }
 
-void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *parameters, s32 image, GXColor tint, FontVertexCallback callback, f32 alpha) {
+void sels_disp_param_graph(
+    s16 x, s16 y, s16 z, MachineParameterRecord *parameters, s32 image, GXColor tint, FontVertexCallback callback, f32 alpha) {
     GXColor color;
     FontDrawPacket packet;
     f32 dx;
@@ -5105,17 +5170,37 @@ typedef struct {
 char *sels_get_weight_class_text(f32 weight, s16 language, char *buffer) {
     WeightClass classes[5] = {
 #if VERSION != VERSION_PAL
-        {2800, {sels_caption_very_heavy_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_very_heavy_load_jpn}},
-        {1800, {sels_caption_heavy_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_heavy_load_jpn}},
-        {1200, {sels_caption_medium_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_medium_load_jpn}},
-        {800, {sels_caption_light_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_light_load_jpn}},
-        {0, {sels_caption_very_light_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_very_light_load_jpn}},
+        {2800,
+            {sels_caption_very_heavy_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty,
+                sels_caption_very_heavy_load_jpn}},
+        {1800,
+            {sels_caption_heavy_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty,
+                sels_caption_heavy_load_jpn}},
+        {1200,
+            {sels_caption_medium_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty,
+                sels_caption_medium_load_jpn}},
+        {800,
+            {sels_caption_light_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty,
+                sels_caption_light_load_jpn}},
+        {0,
+            {sels_caption_very_light_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty,
+                sels_caption_very_light_load_jpn}},
 #else
-        {2800, {sels_caption_very_heavy_load, sels_caption_very_heavy_load_ger, sels_caption_very_heavy_load_fra, sels_caption_very_heavy_load_spa, sels_caption_very_heavy_load_ita, sels_caption_very_heavy_load_jpn}},
-        {1800, {sels_caption_heavy_load, sels_caption_heavy_load_ger, sels_caption_heavy_load_fra, sels_caption_heavy_load_spa, sels_caption_heavy_load_ita, sels_caption_heavy_load_jpn}},
-        {1200, {sels_caption_medium_load, sels_caption_medium_load_ger, sels_caption_medium_load_fra, sels_caption_medium_load_spa, sels_caption_medium_load_ita, sels_caption_medium_load_jpn}},
-        {800, {sels_caption_light_load, sels_caption_light_load_ger, sels_caption_light_load_fra, sels_caption_light_load_spa, sels_caption_light_load_ita, sels_caption_light_load_jpn}},
-        {0, {sels_caption_very_light_load, sels_caption_very_light_load_ger, sels_caption_very_light_load_fra, sels_caption_very_light_load_spa, sels_caption_very_light_load_ita, sels_caption_very_light_load_jpn}},
+        {2800,
+            {sels_caption_very_heavy_load, sels_caption_very_heavy_load_ger, sels_caption_very_heavy_load_fra,
+                sels_caption_very_heavy_load_spa, sels_caption_very_heavy_load_ita, sels_caption_very_heavy_load_jpn}},
+        {1800,
+            {sels_caption_heavy_load, sels_caption_heavy_load_ger, sels_caption_heavy_load_fra, sels_caption_heavy_load_spa,
+                sels_caption_heavy_load_ita, sels_caption_heavy_load_jpn}},
+        {1200,
+            {sels_caption_medium_load, sels_caption_medium_load_ger, sels_caption_medium_load_fra, sels_caption_medium_load_spa,
+                sels_caption_medium_load_ita, sels_caption_medium_load_jpn}},
+        {800,
+            {sels_caption_light_load, sels_caption_light_load_ger, sels_caption_light_load_fra, sels_caption_light_load_spa,
+                sels_caption_light_load_ita, sels_caption_light_load_jpn}},
+        {0,
+            {sels_caption_very_light_load, sels_caption_very_light_load_ger, sels_caption_very_light_load_fra,
+                sels_caption_very_light_load_spa, sels_caption_very_light_load_ita, sels_caption_very_light_load_jpn}},
 #endif
     };
     WeightClass *p;
@@ -5528,15 +5613,24 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
         {sels_caption_horizontal, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_horizontal_jpn},
         {sels_caption_free_run, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_free_run_jpn},
 #else
-        {sels_caption_live_camera, sels_caption_live_camera_ger, sels_caption_live_camera_fra, sels_caption_live_camera_spa, sels_caption_live_camera_ita, sels_caption_live_camera_jpn},
-        {sels_caption_course_map, sels_caption_course_map_ger, sels_caption_course_map_fra, sels_caption_course_map_spa, sels_caption_course_map_ita, sels_caption_course_map_jpn},
-        {sels_caption_on, sels_caption_on_ger, sels_caption_on_fra, sels_caption_on_spa, sels_caption_on_ita, sels_caption_on_jpn},
-        {sels_caption_off, sels_caption_off_ger, sels_caption_off_fra, sels_caption_off_spa, sels_caption_off_ita, sels_caption_off_jpn},
-        {sels_caption_with, sels_caption_with_ger, sels_caption_with_fra, sels_caption_on_spa, sels_caption_on_ita, sels_caption_on_jpn},
-        {sels_caption_without, sels_caption_without_ger, sels_caption_without_fra, sels_caption_off_spa, sels_caption_off_ita, sels_caption_off_jpn},
-        {sels_caption_vertical, sels_caption_vertical_ger, sels_caption_vertical_fra, sels_caption_vertical_spa, sels_caption_vertical_fra, sels_caption_vertical_jpn},
-        {sels_caption_horizontal, sels_caption_horizontal, sels_caption_horizontal_fra, sels_caption_horizontal_spa, sels_caption_horizontal_ita, sels_caption_horizontal_jpn},
-        {sels_caption_free_run, sels_caption_free_run_ger, sels_caption_free_run_fra, sels_caption_free_run_spa, sels_caption_free_run_ita, sels_caption_free_run_jpn},
+        {sels_caption_live_camera, sels_caption_live_camera_ger, sels_caption_live_camera_fra, sels_caption_live_camera_spa,
+            sels_caption_live_camera_ita, sels_caption_live_camera_jpn},
+        {sels_caption_course_map, sels_caption_course_map_ger, sels_caption_course_map_fra, sels_caption_course_map_spa,
+            sels_caption_course_map_ita, sels_caption_course_map_jpn},
+        {sels_caption_on, sels_caption_on_ger, sels_caption_on_fra, sels_caption_on_spa, sels_caption_on_ita,
+            sels_caption_on_jpn},
+        {sels_caption_off, sels_caption_off_ger, sels_caption_off_fra, sels_caption_off_spa, sels_caption_off_ita,
+            sels_caption_off_jpn},
+        {sels_caption_with, sels_caption_with_ger, sels_caption_with_fra, sels_caption_on_spa, sels_caption_on_ita,
+            sels_caption_on_jpn},
+        {sels_caption_without, sels_caption_without_ger, sels_caption_without_fra, sels_caption_off_spa, sels_caption_off_ita,
+            sels_caption_off_jpn},
+        {sels_caption_vertical, sels_caption_vertical_ger, sels_caption_vertical_fra, sels_caption_vertical_spa,
+            sels_caption_vertical_fra, sels_caption_vertical_jpn},
+        {sels_caption_horizontal, sels_caption_horizontal, sels_caption_horizontal_fra, sels_caption_horizontal_spa,
+            sels_caption_horizontal_ita, sels_caption_horizontal_jpn},
+        {sels_caption_free_run, sels_caption_free_run_ger, sels_caption_free_run_fra, sels_caption_free_run_spa,
+            sels_caption_free_run_ita, sels_caption_free_run_jpn},
 #endif
     };
     char *labels[9][6] = {
@@ -5558,26 +5652,37 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
         {sels_caption_split_screen, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_split_screen_jpn},
         {sels_caption_ok, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_ok},
 #else
-        {sels_caption_lap_s, sels_caption_lap_s_ger, sels_caption_lap_s_fra, sels_caption_lap_s_spa, sels_caption_lap_s_ita, sels_caption_lap_count_jpn},
-        {sels_caption_handicap, sels_caption_handicap, sels_caption_handicap, sels_caption_handicap, sels_caption_handicap_ita, sels_caption_handicap_jpn},
-        {sels_caption_restore, sels_caption_restore_ger, sels_caption_restore_fra, sels_caption_restore_spa, sels_caption_restore_ita, sels_caption_restore_jpn},
+        {sels_caption_lap_s, sels_caption_lap_s_ger, sels_caption_lap_s_fra, sels_caption_lap_s_spa, sels_caption_lap_s_ita,
+            sels_caption_lap_count_jpn},
+        {sels_caption_handicap, sels_caption_handicap, sels_caption_handicap, sels_caption_handicap, sels_caption_handicap_ita,
+            sels_caption_handicap_jpn},
+        {sels_caption_restore, sels_caption_restore_ger, sels_caption_restore_fra, sels_caption_restore_spa,
+            sels_caption_restore_ita, sels_caption_restore_jpn},
         {sels_caption_cpu, sels_caption_cpu, sels_caption_cpu, sels_caption_cpu, sels_caption_cpu, sels_caption_cpu},
         {sels_caption_cpu, sels_caption_cpu, sels_caption_cpu, sels_caption_cpu, sels_caption_cpu, sels_caption_cpu},
-        {sels_caption_class, sels_caption_class_ger, sels_caption_class_fra, sels_caption_class_spa, sels_caption_class_ita, sels_caption_class_jpn},
-        {sels_caption_fourth_monitor, sels_caption_fourth_monitor_ger, sels_caption_fourth_monitor_fra, sels_caption_fourth_monitor_spa, sels_caption_fourth_monitor_ita, sels_caption_fourth_monitor_jpn},
-        {sels_caption_split_screen, sels_caption_split_screen_ger, sels_caption_split_screen_fra, sels_caption_split_screen_spa, sels_caption_split_screen_ita, sels_caption_split_screen_jpn},
+        {sels_caption_class, sels_caption_class_ger, sels_caption_class_fra, sels_caption_class_spa, sels_caption_class_ita,
+            sels_caption_class_jpn},
+        {sels_caption_fourth_monitor, sels_caption_fourth_monitor_ger, sels_caption_fourth_monitor_fra,
+            sels_caption_fourth_monitor_spa, sels_caption_fourth_monitor_ita, sels_caption_fourth_monitor_jpn},
+        {sels_caption_split_screen, sels_caption_split_screen_ger, sels_caption_split_screen_fra, sels_caption_split_screen_spa,
+            sels_caption_split_screen_ita, sels_caption_split_screen_jpn},
         {sels_caption_ok, sels_caption_ok_ger, sels_caption_ok, sels_caption_ok_spa, sels_caption_ok_ita, sels_caption_ok},
 #endif
     };
     char *class_names[4][6] = {
-        {sels_caption_novice, sels_caption_novice_ger, sels_caption_novice_fra, sels_caption_novice_spa, sels_caption_novice_ita, sels_caption_novice_jpn},
+        {sels_caption_novice, sels_caption_novice_ger, sels_caption_novice_fra, sels_caption_novice_spa, sels_caption_novice_ita,
+            sels_caption_novice_jpn},
 #if VERSION != VERSION_PAL
-        {sels_caption_standard, sels_caption_standard_ger, sels_caption_standard_fra, sels_caption_standard_spa, sels_caption_standard_ita, sels_caption_standard_jpn},
+        {sels_caption_standard, sels_caption_standard_ger, sels_caption_standard_fra, sels_caption_standard_spa,
+            sels_caption_standard_ita, sels_caption_standard_jpn},
 #else
-        {sels_caption_standard, sels_caption_standard_ger, sels_caption_standard_fra, sels_caption_standard_spa, sels_caption_standard, sels_caption_standard_jpn},
+        {sels_caption_standard, sels_caption_standard_ger, sels_caption_standard_fra, sels_caption_standard_spa,
+            sels_caption_standard, sels_caption_standard_jpn},
 #endif
-        {sels_caption_expert, sels_caption_expert_ger, sels_caption_expert_fra, sels_caption_expert_spa, sels_caption_expert_ita, sels_caption_expert_jpn},
-        {sels_caption_master, sels_caption_master_ger, sels_caption_master_fra, sels_caption_master_spa, sels_caption_master_ita, sels_caption_master_jpn},
+        {sels_caption_expert, sels_caption_expert_ger, sels_caption_expert_fra, sels_caption_expert_spa, sels_caption_expert_ita,
+            sels_caption_expert_jpn},
+        {sels_caption_master, sels_caption_master_ger, sels_caption_master_fra, sels_caption_master_spa, sels_caption_master_ita,
+            sels_caption_master_jpn},
     };
     char *(*labelRow)[6];
     s32 value_x;
@@ -5804,7 +5909,8 @@ void sels_disp_course_background(u8 course, int is_record, int is_story) {
     FontDrawPacket packet = sprite_default_packet;
     int index;
     if (is_story != 0) {
-        u32 image_ids[10] = {BMP_SSTG_STO01, BMP_SSTG_STO01, BMP_SSTG_STO02, BMP_SSTG_STO03, BMP_SSTG_STO04, BMP_SSTG_STO05, BMP_SSTG_STO06, BMP_SSTG_STO07, BMP_SSTG_STO08, BMP_SSTG_STO09};
+        u32 image_ids[10] = {BMP_SSTG_STO01, BMP_SSTG_STO01, BMP_SSTG_STO02, BMP_SSTG_STO03, BMP_SSTG_STO04, BMP_SSTG_STO05,
+            BMP_SSTG_STO06, BMP_SSTG_STO07, BMP_SSTG_STO08, BMP_SSTG_STO09};
 
         index = course - 0x24;
         packet.image = image_ids[CLAMP_LOW_FIRST(index, 0, 9)];
@@ -5828,9 +5934,8 @@ void sels_disp_course_background(u8 course, int is_record, int is_story) {
 }
 
 void sels_disp_cup_icons(s16 cup, s32 x, s32 y) {
-    u32 ids[11] = {
-        0x0000A102U, 0x0000A102U, 0x0000A103U, 0x0000A104U, 0x0000A105U, 0x0000A106U, 0x0000A106U, 0x0000A106U, 0x0000A106U, 0x0000A102U, 0x0000A102U
-    };
+    u32 ids[11] = {0x0000A102U, 0x0000A102U, 0x0000A103U, 0x0000A104U, 0x0000A105U, 0x0000A106U, 0x0000A106U, 0x0000A106U,
+        0x0000A106U, 0x0000A102U, 0x0000A102U};
     FontDrawPacket packet;
     f32 v;
 
@@ -6010,7 +6115,9 @@ void sels_disp_window_deco_6_courses(s32 x, s32 y) {
 }
 
 void sels_disp_course_difficulty(s16 course) {
-    u8 loc[111] = {0, 1, 0, 4, 0, 4, 0, 2, 3, 4, 3, 3, 0, 3, 2, 2, 1, 4, 0, 0, 0, 5, 0, 0, 3, 4, 2, 5, 6, 3, 0, 2, 3, 4, 5, 6, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+    u8 loc[111] = {0, 1, 0, 4, 0, 4, 0, 2, 3, 4, 3, 3, 0, 3, 2, 2, 1, 4, 0, 0, 0, 5, 0, 0, 3, 4, 2, 5, 6, 3, 0, 2, 3, 4, 5, 6, 1,
+        1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
     u8 i;
     font_reset();
     font_set_vertex_callback(sprite_outline_callback);

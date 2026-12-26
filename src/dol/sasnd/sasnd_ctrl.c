@@ -481,7 +481,8 @@ void SndExecPartEvent(u32 cmd) {
         switch (event) {
         case 0x9000: {
             slotOffset = ((u8)slot) * sizeof(SndSlot);
-            if ((((SndState *)((u8 *)sndState + slotOffset))->slot[0].flags & SND_SLOT_IN_USE) && ((SndState *)((u8 *)sndState + slotOffset))->slot[0].program != NULL) {
+            if ((((SndState *)((u8 *)sndState + slotOffset))->slot[0].flags & SND_SLOT_IN_USE) &&
+                ((SndState *)((u8 *)sndState + slotOffset))->slot[0].program != NULL) {
                 layerOffset = &((u16 *)((SndState *)((u8 *)sndState + slotOffset))->slot[0].program)[4];
                 SndStartLayerVoice(layerOffset, slot);
                 layerOffset = &((u16 *)((SndState *)((u8 *)sndState + slotOffset))->slot[0].program)[5];

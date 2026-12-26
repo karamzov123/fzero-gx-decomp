@@ -205,7 +205,8 @@ asm void PSMTXQuat(register Mtx m, register const Quat *q) {
 void PSMTXQuat(Mtx m, const Quat *q) {
     f32 s = 2.0f / (q->x * q->x + q->y * q->y + q->z * q->z + q->w * q->w);
     f32 xs = q->x * s, ys = q->y * s, zs = q->z * s;
-    f32 wx = q->w * xs, wy = q->w * ys, wz = q->w * zs, xx = q->x * xs, xy = q->x * ys, xz = q->x * zs, yy = q->y * ys, yz = q->y * zs, zz = q->z * zs;
+    f32 wx = q->w * xs, wy = q->w * ys, wz = q->w * zs, xx = q->x * xs, xy = q->x * ys, xz = q->x * zs, yy = q->y * ys,
+        yz = q->y * zs, zz = q->z * zs;
     m[0][0] = 1.0f - (yy + zz);
     m[0][1] = xy - wz;
     m[0][2] = xz + wy;

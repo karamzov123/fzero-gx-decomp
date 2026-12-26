@@ -419,7 +419,8 @@ void memcard_draw_time(s32 min, s32 sec, s32 ms, s32 x, s32 y, f32 text_scale, f
 void memcard_draw_scroll_bar(s32 x, s32 y, f32 z, f32 width, f32 height, f32 scroll_ratio, f32 visible_ratio);
 void memcard_draw_mode_difficulty(u8 race_mode, u8 difficulty, s32 x, s32 y, f32 scale);
 void memcard_draw_list_car_name(s32 x, s32 y, f32 scale, s32 car, s32 has_parts, s32 body, s32 cockpit, s32 booster, f32 unused);
-void memcard_draw_detail_car_name(s32 x, s32 y, f32 value, u32 car_type, u32 is_custom, u32 body_id, u32 cockpit_id, u32 booster_id, f32 unused);
+void memcard_draw_detail_car_name(
+    s32 x, s32 y, f32 value, u32 car_type, u32 is_custom, u32 body_id, u32 cockpit_id, u32 booster_id, f32 unused);
 void memcard_start_file_save(MemcardFileMenu *menu, McFile *first, McFile *second);
 void memcard_load_selected_file(MemcardFileMenu *menu, void *unused1, void *unused2);
 void memcard_start_file_copy(MemcardFileMenu *menu, McFile *first, McFile *second);
@@ -638,9 +639,11 @@ static const MemcardFileType memcard_file_types[6] = {
     { "f_zero_debug", 0, VERSION_SELECT("sys_e.bin", "sys_e.bin", "sys.bin"), 0, 0, 0x03, MEMCARD_CAPTION_DEBUG, 4, -1, -1 },
     { "f_zero", 1, VERSION_SELECT("sys_e.bin", "sys_e.bin", "sys.bin"), 0, 0, 0x0B, MEMCARD_CAPTION_SYSTEM, 0x59E0, -1, -1 },
     { "fzg", 2, VERSION_SELECT("gho_e.bin", "gho_e.bin", "gho.bin"), 0, 0, 0x01, MEMCARD_CAPTION_GHOST, 0, -1, -1 },
-    { "fzc", 3, VERSION_SELECT("gar_e.bin", "gar_e.bin", "gar.bin"), 0, 0, 0x01, VERSION_SELECT(MEMCARD_CAPTION_CUSTOM, MEMCARD_CAPTION_OF_GARAGE, MEMCARD_CAPTION_CUSTOM), 0x20700, -1, -1 },
+    { "fzc", 3, VERSION_SELECT("gar_e.bin", "gar_e.bin", "gar.bin"), 0, 0, 0x01,
+        VERSION_SELECT(MEMCARD_CAPTION_CUSTOM, MEMCARD_CAPTION_OF_GARAGE, MEMCARD_CAPTION_CUSTOM), 0x20700, -1, -1 },
     { "fze", 4, VERSION_SELECT("emb_e.bin", "emb_e.bin", "emb.bin"), 0, 0, 0x01, MEMCARD_CAPTION_EMBLEM, 0, -1, -1 },
-    { "fzr", 5, VERSION_SELECT("rep_e.bin", "rep_e.bin", "rep.bin"), 0, 0, VERSION_SELECT(0x04, 0x04, 0x03), MEMCARD_CAPTION_REPLAY, 0, -1, -1 },
+    { "fzr", 5, VERSION_SELECT("rep_e.bin", "rep_e.bin", "rep.bin"), 0, 0, VERSION_SELECT(0x04, 0x04, 0x03),
+        MEMCARD_CAPTION_REPLAY, 0, -1, -1 },
 };
 /* set while list-and-load has exchanged its two buffers */
 static u8 memcard_buffers_swapped = 0;
@@ -756,240 +759,589 @@ static char *memcard_unread_jpn_captions[4][6] = {
     {"DEL", "", "", "", "", "\202\257 \202\267"},
 };
 #endif
-static char memcard_caption_nocard[VERSION_SELECT(80, 80, 36)] = VERSION_SELECT("A Memory Card is not inserted in SLOT.\nPlease properly insert a Memory Card.", "A Memory Card is not inserted in SLOT.\nPlease properly insert a Memory Card.", "There is no Memory Card in SLOT. ");
-static char memcard_caption_nocard_ger[] = VERSION_SELECT("NOCARD GER", "Es ist keine Memory Card (Speicherkarte)\nin SLOT eingesteckt. Bitte\nstecke eine Memory Card\n (Speicherkarte) in SLOT ein.", "NOCARD GER");
-static char memcard_caption_nocard_fra[] = VERSION_SELECT("NOCARD FRA", "Aucune Memory Card (carte m\351moire)\n n'est d\351tect\351e. Veuillez ins\351rer\n une Memory Card (carte m\351moire).", "NOCARD FRA");
-static char memcard_caption_nocard_spa[] = VERSION_SELECT("NOCARD SPA", "No se ha detectado ninguna Memory Card\n (tarjeta de memoria). Inserta una Memory Card.", "NOCARD SPA");
-static char memcard_caption_nocard_ita[] = VERSION_SELECT("NOCARD ITA", "Nello Slot A non \350 inserita\nalcuna Memory Card (Scheda Memoria). Inserisci una\nMemory Card (Scheda Memoria).", "NOCARD ITA");
-static char memcard_caption_nocard_jpn[108] = "SLOT\202\311\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\271\202\361\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\314\220\332[\202\271\202\302]\221\261[\202\274\202\255]\202\360\212m[\202\251\202\255]\224F[\202\311\202\361]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
-static char memcard_caption_wrongdevice[VERSION_SELECT(68, 68, 68)] = VERSION_SELECT("The device in SLOT is not supported.\nPlease insert a Memory Card.", "The device in SLOT is not supported.\nPlease insert a Memory Card.", "The device in SLOT is not supported. \nReplace with a Memory Card. ");
-static char memcard_caption_wrongdevice_ger[] = VERSION_SELECT("WRONGDEVICE GER", "Das Objekt in SLOT wird nicht als\nMemory Card (Speicherkarte) anerkannt.\nBitte stecke eine Memory Card ein.", "WRONGDEVICE GER");
-static char memcard_caption_wrongdevice_fra[] = VERSION_SELECT("WRONGDEVICE FRA", "L'objet ins\351r\351 dans le SLOT n'est pas valide.\nRemplacez-le par une Memory Card (carte m\351moire).", "WRONGDEVICE FRA");
-static char memcard_caption_wrongdevice_spa[] = VERSION_SELECT("WRONGDEVICE SPA", "El objeto insertado en la SLOT no es v\341lido.\nInserta una Memory Card (tarjeta de memoria).", "WRONGDEVICE SPA");
-static char memcard_caption_wrongdevice_ita[] = VERSION_SELECT("WRONGDEVICE ITA", "L'oggetto presente nello SLOT non \350 idoneo.\nInserisci una Memory Card (Scheda Memoria) idonea.", "WRONGDEVICE ITA");
-static char memcard_caption_wrongdevice_jpn[96] = "SLOT\202\311\202\315\n\203\201\203\202\203\212\201[\203J\201[\203h\210\310[\202\242]\212O[\202\252\202\242]\202\314\202\340\202\314\202\252\202\263\202\263\202\301\202\304\202\242\202\334\202\267\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\360\202\263\202\265\202\304\202\255\202\276\202\263\202\242\201B";
-static char memcard_caption_fatal[VERSION_SELECT(112, 112, 124)] = VERSION_SELECT("A fatal error has occured.\nTurn the power off and refer to the Nintendo GameCube\nhardware manual for details. ", "A fatal error has occured.\nTurn the power off and refer to the Nintendo GameCube\nhardware manual for details. ", "An error has occurred. \n\nTurn the power off and refer to the\nNintendo GameCube Instruction Booklet\nfor more information. ");
+static char memcard_caption_nocard[VERSION_SELECT(80, 80, 36)] =
+    VERSION_SELECT("A Memory Card is not inserted in SLOT.\nPlease properly insert a Memory Card.",
+        "A Memory Card is not inserted in SLOT.\nPlease properly insert a Memory Card.", "There is no Memory Card in SLOT. ");
+static char memcard_caption_nocard_ger[] = VERSION_SELECT("NOCARD GER",
+    "Es ist keine Memory Card (Speicherkarte)\nin SLOT eingesteckt. Bitte\nstecke eine Memory Card\n"
+    " (Speicherkarte) in SLOT ein.",
+    "NOCARD GER");
+static char memcard_caption_nocard_fra[] = VERSION_SELECT("NOCARD FRA",
+    "Aucune Memory Card (carte m\351moire)\n n'est d\351tect\351e. Veuillez ins\351rer\n"
+    " une Memory Card (carte m\351moire).",
+    "NOCARD FRA");
+static char memcard_caption_nocard_spa[] = VERSION_SELECT(
+    "NOCARD SPA", "No se ha detectado ninguna Memory Card\n (tarjeta de memoria). Inserta una Memory Card.", "NOCARD SPA");
+static char memcard_caption_nocard_ita[] = VERSION_SELECT("NOCARD ITA",
+    "Nello Slot A non \350 inserita\nalcuna Memory Card (Scheda Memoria). Inserisci una\n"
+    "Memory Card (Scheda Memoria).",
+    "NOCARD ITA");
+static char memcard_caption_nocard_jpn[108] =
+    "SLOT\202\311\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\271\202\361\201B\n"
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\314\220\332[\202\271\202\302]\221\261[\202\274\202\255]\202\360\212m[\202\251\202\255]\224F[\202\311\202\361]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_wrongdevice[VERSION_SELECT(68, 68, 68)] =
+    VERSION_SELECT("The device in SLOT is not supported.\nPlease insert a Memory Card.",
+        "The device in SLOT is not supported.\nPlease insert a Memory Card.",
+        "The device in SLOT is not supported. \nReplace with a Memory Card. ");
+static char memcard_caption_wrongdevice_ger[] = VERSION_SELECT("WRONGDEVICE GER",
+    "Das Objekt in SLOT wird nicht als\nMemory Card (Speicherkarte) anerkannt.\n"
+    "Bitte stecke eine Memory Card ein.",
+    "WRONGDEVICE GER");
+static char memcard_caption_wrongdevice_fra[] = VERSION_SELECT("WRONGDEVICE FRA",
+    "L'objet ins\351r\351 dans le SLOT n'est pas valide.\n"
+    "Remplacez-le par une Memory Card (carte m\351moire).",
+    "WRONGDEVICE FRA");
+static char memcard_caption_wrongdevice_spa[] = VERSION_SELECT("WRONGDEVICE SPA",
+    "El objeto insertado en la SLOT no es v\341lido.\nInserta una Memory Card (tarjeta de memoria).", "WRONGDEVICE SPA");
+static char memcard_caption_wrongdevice_ita[] = VERSION_SELECT("WRONGDEVICE ITA",
+    "L'oggetto presente nello SLOT non \350 idoneo.\nInserisci una Memory Card (Scheda Memoria) idonea.", "WRONGDEVICE ITA");
+static char memcard_caption_wrongdevice_jpn[96] =
+    "SLOT\202\311\202\315\n"
+    "\203\201\203\202\203\212\201[\203J\201[\203h\210\310[\202\242]\212O[\202\252\202\242]\202\314\202\340\202\314\202\252\202\263\202\263\202\301\202\304\202\242\202\334\202\267\201B\n"
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\360\202\263\202\265\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_fatal[VERSION_SELECT(112, 112, 124)] =
+    VERSION_SELECT("A fatal error has occured.\nTurn the power off and refer to the Nintendo GameCube\n"
+                   "hardware manual for details. ",
+        "A fatal error has occured.\nTurn the power off and refer to the Nintendo GameCube\n"
+        "hardware manual for details. ",
+        "An error has occurred. \n\nTurn the power off and refer to the\n"
+        "Nintendo GameCube Instruction Booklet\nfor more information. ");
 static char memcard_caption_fatal_ger[12] = "FATAL GER";
 static char memcard_caption_fatal_fra[12] = "FATAL FRA";
 static char memcard_caption_fatal_spa[12] = "FATAL SPA";
 static char memcard_caption_fatal_ita[12] = "FATAL ITA";
-static char memcard_caption_fatal_jpn[232] = "\222v[\202\277]\226\275[\202\337\202\242]\223I[\202\304\202\253]\202\310\203G\203\211\201[\202\252\213N[\202\250]\202\261\202\350\202\334\202\265\202\275\201B\n\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203p\203\217\201[\203{\203^\203\223\202\360\211\237[\202\250]\202\265\202\304\n\223d[\202\305\202\361]\214\271[\202\260\202\361]\202\360\202n\202e\202e\202\311\202\265\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\216\346[\202\306]\202\350\210\265[\202\240\202\302\202\251]\202\242\220\340[\202\271\202\302]\226\276[\202\337\202\242]\217\221[\202\265\202\345]\202\314\n\216w[\202\265]\216\246[\202\266]\202\311\217][\202\265\202\275\202\252]\202\301\202\304\202\255\202\276\202\263\202\242\201B";
-static char memcard_caption_version[VERSION_SELECT(88, 88, 16)] = VERSION_SELECT("This data version is incorrect.\nSave game data again in the Game Data menu in Options. ", "This data version is incorrect.\nSave game data again in the Game Data menu in Options. ", "Version Error. ");
+static char memcard_caption_fatal_jpn[232] =
+    "\222v[\202\277]\226\275[\202\337\202\242]\223I[\202\304\202\253]\202\310\203G\203\211\201[\202\252\213N[\202\250]\202\261\202\350\202\334\202\265\202\275\201B\n"
+    "\n"
+    "\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203p\203\217\201[\203{\203^\203\223\202\360\211\237[\202\250]\202\265\202\304\n"
+    "\223d[\202\305\202\361]\214\271[\202\260\202\361]\202\360\202n\202e\202e\202\311\202\265\201A\n"
+    "\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\216\346[\202\306]\202\350\210\265[\202\240\202\302\202\251]\202\242\220\340[\202\271\202\302]\226\276[\202\337\202\242]\217\221[\202\265\202\345]\202\314\n"
+    "\216w[\202\265]\216\246[\202\266]\202\311\217][\202\265\202\275\202\252]\202\301\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_version[VERSION_SELECT(88, 88, 16)] =
+    VERSION_SELECT("This data version is incorrect.\nSave game data again in the Game Data menu in Options. ",
+        "This data version is incorrect.\nSave game data again in the Game Data menu in Options. ", "Version Error. ");
 static char memcard_caption_version_ger[12] = "VERSION GER";
 static char memcard_caption_version_fra[12] = "VERSION FRA";
 static char memcard_caption_version_spa[12] = "VERSION SPA";
 static char memcard_caption_version_ita[12] = "VERSION ITA";
-static char memcard_caption_version_jpn[104] = "\203f\201[\203^\202\314\203o\201[\203W\203\207\203\223\202\252\210\341[\202\277\202\252]\202\242\202\334\202\267\201B\n\203I\203v\203V\203\207\203\223\202\314\203Q\201[\203\200\203f\201[\203^\202\305\n\203f\201[\203^\202\360\203Z\201[\203u\202\265\222\274[\202\310\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
-static char memcard_caption_load_retry[] = VERSION_SELECT("\203\237 \201c Continue without loading\n  \203\262 \201c Try again ", "\203\237 \201c Continue without loading\n \203\262 \201c Try again ", "\203\237 \201c Continue without loading\n\203\262 \201c Retry");
-static char memcard_caption_load_retry_ger[] = VERSION_SELECT("CAPTION_LOAD_RETRY GER", "\203\237-Knopf: Ohne Laden fortfahren\n\203\262-Knopf: Wiederholen", "CAPTION_LOAD_RETRY GER");
-static char memcard_caption_load_retry_fra[] = VERSION_SELECT("CAPTION_LOAD_RETRY FRA", "\203\237: Continuer sans charger\n\203\262: R\351essayer", "CAPTION_LOAD_RETRY FRA");
-static char memcard_caption_load_retry_spa[] = VERSION_SELECT("CAPTION_LOAD_RETRY SPA", "\203\237: continuar sin cargar el archivo\n\203\262: volver a intentarlo", "CAPTION_LOAD_RETRY SPA");
-static char memcard_caption_load_retry_ita[] = VERSION_SELECT("CAPTION_LOAD_RETRY ITA", "\203\237: Prosegui senza caricare\n\203\262: Riprova", "CAPTION_LOAD_RETRY ITA");
-static char memcard_caption_load_retry_jpn[40] = "\203\237\201c\203\215\201[\203h\202\271\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
-static char memcard_caption_save_retry[VERSION_SELECT(48, 48, 44)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again ", "\203\237 \201c Continue without saving\n\203\262 \201c Try again ", "\203\237 \201c Continue without saving\n\203\262 \201c Retry");
-static char memcard_caption_save_retry_ger[] = VERSION_SELECT("CAPTION_SAVE_RETRY GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen", "CAPTION_SAVE_RETRY GER");
-static char memcard_caption_save_retry_fra[] = VERSION_SELECT("CAPTION_SAVE_RETRY FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer", "CAPTION_SAVE_RETRY FRA");
-static char memcard_caption_save_retry_spa[] = VERSION_SELECT("CAPTION_SAVE_RETRY SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo", "CAPTION_SAVE_RETRY SPA");
-static char memcard_caption_save_retry_ita[] = VERSION_SELECT("CAPTION_SAVE_RETRY ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova", "CAPTION_SAVE_RETRY ITA");
-static char memcard_caption_save_retry_jpn[40] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
-static char memcard_caption_list_retry[VERSION_SELECT(48, 48, 48)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again", "\203\237 \201c Continue without saving\n\203\262 \201c Try again", "\203\237 \201c Quit without reading the list\n\203\262 \201c Retry");
-static char memcard_caption_list_retry_ger[] = VERSION_SELECT("CAPTION_LIST_RETRY GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen", "CAPTION_LIST_RETRY GER");
-static char memcard_caption_list_retry_fra[] = VERSION_SELECT("CAPTION_LIST_RETRY FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer", "CAPTION_LIST_RETRY FRA");
-static char memcard_caption_list_retry_spa[] = VERSION_SELECT("CAPTION_LIST_RETRY SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo", "CAPTION_LIST_RETRY SPA");
-static char memcard_caption_list_retry_ita[] = VERSION_SELECT("CAPTION_LIST_RETRY ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova", "CAPTION_LIST_RETRY ITA");
-static char memcard_caption_list_retry_jpn[48] = "\203\237\201c\203\212\203X\203g\202\360\216\346[\202\306]\202\347\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
-static char memcard_caption_delete_retry[VERSION_SELECT(48, 48, 44)] = VERSION_SELECT("\203\237 \201c Continue without erasing\n\203\262 \201c Try again ", "\203\237 \201c Continue without erasing\n\203\262 \201c Try again ", "\203\237 \201c Continue without deleting\n\203\262 \201c Retry");
-static char memcard_caption_delete_retry_ger[] = VERSION_SELECT("CAPTION_DELETE_RETRY GER", "\203\237-Knopf: Ohne L\366schen fortfahren\n \203\262-Knopf: Wiederholen ", "CAPTION_DELETE_RETRY GER");
-static char memcard_caption_delete_retry_fra[] = VERSION_SELECT("CAPTION_DELETE_RETRY FRA", "\203\237: Continuer sans effacer\n\203\262: R\351essayer", "CAPTION_DELETE_RETRY FRA");
-static char memcard_caption_delete_retry_spa[] = VERSION_SELECT("CAPTION_DELETE_RETRY SPA", "\203\237: continuar sin borrar\n\203\262: volver a intentarlo", "CAPTION_DELETE_RETRY SPA");
-static char memcard_caption_delete_retry_ita[] = VERSION_SELECT("CAPTION_DELETE_RETRY ITA", "\203\237: Prosegui senza cancellare\n \203\262: Riprova", "CAPTION_DELETE_RETRY ITA");
-static char memcard_caption_delete_retry_jpn[40] = "\203\237\201c\217\301[\202\257]\202\263\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
-static char memcard_caption_check_retry[VERSION_SELECT(52, 52, 44)] = VERSION_SELECT("\203\237 \201c Continue without checking\n\203\262 \201c Try again ", "\203\237 \201c Continue without checking\n\203\262 \201c Try again ", "\203\237 \201c Continue without checking\n\203\262 \201c Retry");
+static char memcard_caption_version_jpn[104] =
+    "\203f\201[\203^\202\314\203o\201[\203W\203\207\203\223\202\252\210\341[\202\277\202\252]\202\242\202\334\202\267\201B\n"
+    "\203I\203v\203V\203\207\203\223\202\314\203Q\201[\203\200\203f\201[\203^\202\305\n"
+    "\203f\201[\203^\202\360\203Z\201[\203u\202\265\222\274[\202\310\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_load_retry[] = VERSION_SELECT("\203\237 \201c Continue without loading\n  \203\262 \201c Try again ",
+    "\203\237 \201c Continue without loading\n \203\262 \201c Try again ",
+    "\203\237 \201c Continue without loading\n\203\262 \201c Retry");
+static char memcard_caption_load_retry_ger[] = VERSION_SELECT(
+    "CAPTION_LOAD_RETRY GER", "\203\237-Knopf: Ohne Laden fortfahren\n\203\262-Knopf: Wiederholen", "CAPTION_LOAD_RETRY GER");
+static char memcard_caption_load_retry_fra[] = VERSION_SELECT(
+    "CAPTION_LOAD_RETRY FRA", "\203\237: Continuer sans charger\n\203\262: R\351essayer", "CAPTION_LOAD_RETRY FRA");
+static char memcard_caption_load_retry_spa[] = VERSION_SELECT("CAPTION_LOAD_RETRY SPA",
+    "\203\237: continuar sin cargar el archivo\n\203\262: volver a intentarlo", "CAPTION_LOAD_RETRY SPA");
+static char memcard_caption_load_retry_ita[] =
+    VERSION_SELECT("CAPTION_LOAD_RETRY ITA", "\203\237: Prosegui senza caricare\n\203\262: Riprova", "CAPTION_LOAD_RETRY ITA");
+static char memcard_caption_load_retry_jpn[40] =
+    "\203\237\201c\203\215\201[\203h\202\271\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
+static char memcard_caption_save_retry[VERSION_SELECT(48, 48, 44)] =
+    VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again ",
+        "\203\237 \201c Continue without saving\n\203\262 \201c Try again ",
+        "\203\237 \201c Continue without saving\n\203\262 \201c Retry");
+static char memcard_caption_save_retry_ger[] = VERSION_SELECT("CAPTION_SAVE_RETRY GER",
+    "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen", "CAPTION_SAVE_RETRY GER");
+static char memcard_caption_save_retry_fra[] = VERSION_SELECT(
+    "CAPTION_SAVE_RETRY FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer", "CAPTION_SAVE_RETRY FRA");
+static char memcard_caption_save_retry_spa[] = VERSION_SELECT(
+    "CAPTION_SAVE_RETRY SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo", "CAPTION_SAVE_RETRY SPA");
+static char memcard_caption_save_retry_ita[] =
+    VERSION_SELECT("CAPTION_SAVE_RETRY ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova", "CAPTION_SAVE_RETRY ITA");
+static char memcard_caption_save_retry_jpn[40] =
+    "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
+static char memcard_caption_list_retry[VERSION_SELECT(48, 48, 48)] =
+    VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again",
+        "\203\237 \201c Continue without saving\n\203\262 \201c Try again",
+        "\203\237 \201c Quit without reading the list\n\203\262 \201c Retry");
+static char memcard_caption_list_retry_ger[] = VERSION_SELECT("CAPTION_LIST_RETRY GER",
+    "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen", "CAPTION_LIST_RETRY GER");
+static char memcard_caption_list_retry_fra[] = VERSION_SELECT(
+    "CAPTION_LIST_RETRY FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer", "CAPTION_LIST_RETRY FRA");
+static char memcard_caption_list_retry_spa[] = VERSION_SELECT(
+    "CAPTION_LIST_RETRY SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo", "CAPTION_LIST_RETRY SPA");
+static char memcard_caption_list_retry_ita[] =
+    VERSION_SELECT("CAPTION_LIST_RETRY ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova", "CAPTION_LIST_RETRY ITA");
+static char memcard_caption_list_retry_jpn[48] =
+    "\203\237\201c\203\212\203X\203g\202\360\216\346[\202\306]\202\347\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
+static char memcard_caption_delete_retry[VERSION_SELECT(48, 48, 44)] =
+    VERSION_SELECT("\203\237 \201c Continue without erasing\n\203\262 \201c Try again ",
+        "\203\237 \201c Continue without erasing\n\203\262 \201c Try again ",
+        "\203\237 \201c Continue without deleting\n\203\262 \201c Retry");
+static char memcard_caption_delete_retry_ger[] = VERSION_SELECT("CAPTION_DELETE_RETRY GER",
+    "\203\237-Knopf: Ohne L\366schen fortfahren\n \203\262-Knopf: Wiederholen ", "CAPTION_DELETE_RETRY GER");
+static char memcard_caption_delete_retry_fra[] = VERSION_SELECT(
+    "CAPTION_DELETE_RETRY FRA", "\203\237: Continuer sans effacer\n\203\262: R\351essayer", "CAPTION_DELETE_RETRY FRA");
+static char memcard_caption_delete_retry_spa[] = VERSION_SELECT(
+    "CAPTION_DELETE_RETRY SPA", "\203\237: continuar sin borrar\n\203\262: volver a intentarlo", "CAPTION_DELETE_RETRY SPA");
+static char memcard_caption_delete_retry_ita[] = VERSION_SELECT(
+    "CAPTION_DELETE_RETRY ITA", "\203\237: Prosegui senza cancellare\n \203\262: Riprova", "CAPTION_DELETE_RETRY ITA");
+static char memcard_caption_delete_retry_jpn[40] =
+    "\203\237\201c\217\301[\202\257]\202\263\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
+static char memcard_caption_check_retry[VERSION_SELECT(52, 52, 44)] =
+    VERSION_SELECT("\203\237 \201c Continue without checking\n\203\262 \201c Try again ",
+        "\203\237 \201c Continue without checking\n\203\262 \201c Try again ",
+        "\203\237 \201c Continue without checking\n\203\262 \201c Retry");
 static char memcard_caption_check_retry_ger[28] = "CAPTION_DELETE_RETRY GER";
 static char memcard_caption_check_retry_fra[28] = "CAPTION_DELETE_RETRY FRA";
 static char memcard_caption_check_retry_spa[28] = "CAPTION_DELETE_RETRY SPA";
 static char memcard_caption_check_retry_ita[28] = "CAPTION_DELETE_RETRY ITA";
-static char memcard_caption_check_retry_jpn[44] = "\203\237\201c\203`\203F\203b\203N\202\271\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
-static char memcard_caption_load_retry_choice[VERSION_SELECT(68, 68, 64)] = VERSION_SELECT("\203\237 \201c Continue without loading\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without loading\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without loading\n\203\262 \201c Retry\n\203\264 \201c Choose a Slot");
-static char memcard_caption_load_retry_choice_ger[] = VERSION_SELECT("CAPTION_LOAD_RETRY_CHOICE GER", "\203\237-Knopf: Ohne Laden fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_LOAD_RETRY_CHOICE GER");
-static char memcard_caption_load_retry_choice_fra[] = VERSION_SELECT("CAPTION_LOAD_RETRY_CHOICE FRA", "\203\237: Continuer sans charger\n\203\262: R\351essayer\n\203\264: Choisir le Slot", "CAPTION_LOAD_RETRY_CHOICE FRA");
-static char memcard_caption_load_retry_choice_spa[] = VERSION_SELECT("CAPTION_LOAD_RETRY_CHOICE SPA", "\203\237: continuar sin cargar el archivo\n\203\262: volver a intentarlo\n\203\264: elegir ranura", "CAPTION_LOAD_RETRY_CHOICE SPA");
-static char memcard_caption_load_retry_choice_ita[] = VERSION_SELECT("CAPTION_LOAD_RETRY_CHOICE ITA", "\203\237: Prosegui senza caricare\n\203\262: Riprova\n\203\264: Scegli Slot", "CAPTION_LOAD_RETRY_CHOICE ITA");
-static char memcard_caption_load_retry_choice_jpn[68] = "\203\237\201c\203\215\201[\203h\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
-static char memcard_caption_save_retry_choice[VERSION_SELECT(68, 68, 64)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without saving\n\203\262 \201c Retry\n\203\264 \201c Choose a Slot");
-static char memcard_caption_save_retry_choice_ger[] = VERSION_SELECT("CAPTION_SAVE_RETRY_CHOICE GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_SAVE_RETRY_CHOICE GER");
-static char memcard_caption_save_retry_choice_fra[] = VERSION_SELECT("CAPTION_SAVE_RETRY_CHOICE FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer\n\203\264: Choisir le Slot", "CAPTION_SAVE_RETRY_CHOICE FRA");
-static char memcard_caption_save_retry_choice_spa[] = VERSION_SELECT("CAPTION_SAVE_RETRY_CHOICE SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo\n\203\264: elegir ranura", "CAPTION_SAVE_RETRY_CHOICE SPA");
-static char memcard_caption_save_retry_choice_ita[] = VERSION_SELECT("CAPTION_SAVE_RETRY_CHOICE ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova\n\203\264: Scegli Slot", "CAPTION_SAVE_RETRY_CHOICE ITA");
-static char memcard_caption_save_retry_choice_jpn[68] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
-static char memcard_caption_list_retry_choice[VERSION_SELECT(48, 48, 48)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again ", "\203\237 \201c Continue without saving\n\203\262 \201c Try again ", "\203\237 \201c Quit without reading the list\n\203\262 \201c Retry");
-static char memcard_caption_list_retry_choice_ger[] = VERSION_SELECT("CAPTION_LIST_RETRY_CHOICE GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_LIST_RETRY_CHOICE GER");
-static char memcard_caption_list_retry_choice_fra[] = VERSION_SELECT("CAPTION_LIST_RETRY_CHOICE FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer\n\203\264: Choisir le Slot", "CAPTION_LIST_RETRY_CHOICE FRA");
-static char memcard_caption_list_retry_choice_spa[] = VERSION_SELECT("CAPTION_LIST_RETRY_CHOICE SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo\n\203\264: elegir ranura", "CAPTION_LIST_RETRY_CHOICE SPA");
-static char memcard_caption_list_retry_choice_ita[] = VERSION_SELECT("CAPTION_LIST_RETRY_CHOICE ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova\n\203\264: Scegli Slot", "CAPTION_LIST_RETRY_CHOICE ITA");
-static char memcard_caption_list_retry_choice_jpn[48] = "\203\237\201c\203\212\203X\203g\202\360\216\346[\202\306]\202\347\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C";
-static char memcard_caption_delete_retry_choice[VERSION_SELECT(68, 68, 64)] = VERSION_SELECT("\203\237 \201c Continue without erasing\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without erasing\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without deleting\n\203\262 \201c Retry\n\203\264 \201c Choose a Slot");
-static char memcard_caption_delete_retry_choice_ger[] = VERSION_SELECT("CAPTION_DELETE_RETRY_CHOICE GER", "\203\237-Knopf: Ohne L\366schen fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_DELETE_RETRY_CHOICE GER");
-static char memcard_caption_delete_retry_choice_fra[] = VERSION_SELECT("CAPTION_DELETE_RETRY_CHOICE FRA", "\203\237: Continuer sans effacer\n\203\262: R\351essayer\n\203\264: Choisir le Slot", "CAPTION_DELETE_RETRY_CHOICE FRA");
-static char memcard_caption_delete_retry_choice_spa[] = VERSION_SELECT("CAPTION_DELETE_RETRY_CHOICE SPA", "\203\237: continuar sin borrar\n\203\262: volver a intentarlo\n\203\264: elegir ranura", "CAPTION_DELETE_RETRY_CHOICE SPA");
-static char memcard_caption_delete_retry_choice_ita[] = VERSION_SELECT("CAPTION_DELETE_RETRY_CHOICE ITA", "\203\237: Prosegui senza cancellare\n\203\262: Riprova\n\203\264: Scegli Slot", "CAPTION_DELETE_RETRY_CHOICE ITA");
-static char memcard_caption_delete_retry_choice_jpn[68] = "\203\237\201c\217\301[\202\257]\202\263\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
-static char memcard_caption_check_retry_choice[VERSION_SELECT(68, 68, 64)] = VERSION_SELECT("\203\237 \201c Continue without checking\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without checking\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without checking\n\203\262 \201c Retry\n\203\264 \201c Choose a Slot");
+static char memcard_caption_check_retry_jpn[44] =
+    "\203\237\201c\203`\203F\203b\203N\202\271\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
+static char memcard_caption_load_retry_choice[VERSION_SELECT(68, 68, 64)] =
+    VERSION_SELECT("\203\237 \201c Continue without loading\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ",
+        "\203\237 \201c Continue without loading\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ",
+        "\203\237 \201c Continue without loading\n\203\262 \201c Retry\n\203\264 \201c Choose a Slot");
+static char memcard_caption_load_retry_choice_ger[] = VERSION_SELECT("CAPTION_LOAD_RETRY_CHOICE GER",
+    "\203\237-Knopf: Ohne Laden fortfahren\n \203\262-Knopf: Wiederholen\n"
+    " \203\264-Knopf: Steckplatz w\344hlen",
+    "CAPTION_LOAD_RETRY_CHOICE GER");
+static char memcard_caption_load_retry_choice_fra[] = VERSION_SELECT("CAPTION_LOAD_RETRY_CHOICE FRA",
+    "\203\237: Continuer sans charger\n\203\262: R\351essayer\n\203\264: Choisir le Slot", "CAPTION_LOAD_RETRY_CHOICE FRA");
+static char memcard_caption_load_retry_choice_spa[] = VERSION_SELECT("CAPTION_LOAD_RETRY_CHOICE SPA",
+    "\203\237: continuar sin cargar el archivo\n\203\262: volver a intentarlo\n\203\264: elegir ranura",
+    "CAPTION_LOAD_RETRY_CHOICE SPA");
+static char memcard_caption_load_retry_choice_ita[] = VERSION_SELECT("CAPTION_LOAD_RETRY_CHOICE ITA",
+    "\203\237: Prosegui senza caricare\n\203\262: Riprova\n\203\264: Scegli Slot", "CAPTION_LOAD_RETRY_CHOICE ITA");
+static char memcard_caption_load_retry_choice_jpn[68] =
+    "\203\237\201c\203\215\201[\203h\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n"
+    "\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
+static char memcard_caption_save_retry_choice[VERSION_SELECT(68, 68, 64)] =
+    VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ",
+        "\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ",
+        "\203\237 \201c Continue without saving\n\203\262 \201c Retry\n\203\264 \201c Choose a Slot");
+static char memcard_caption_save_retry_choice_ger[] = VERSION_SELECT("CAPTION_SAVE_RETRY_CHOICE GER",
+    "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen\n"
+    " \203\264-Knopf: Steckplatz w\344hlen",
+    "CAPTION_SAVE_RETRY_CHOICE GER");
+static char memcard_caption_save_retry_choice_fra[] = VERSION_SELECT("CAPTION_SAVE_RETRY_CHOICE FRA",
+    "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer\n\203\264: Choisir le Slot", "CAPTION_SAVE_RETRY_CHOICE FRA");
+static char memcard_caption_save_retry_choice_spa[] = VERSION_SELECT("CAPTION_SAVE_RETRY_CHOICE SPA",
+    "\203\237: continuar sin guardar\n\203\262: volver a intentarlo\n\203\264: elegir ranura", "CAPTION_SAVE_RETRY_CHOICE SPA");
+static char memcard_caption_save_retry_choice_ita[] = VERSION_SELECT("CAPTION_SAVE_RETRY_CHOICE ITA",
+    "\203\237: Prosegui senza salvare\n\203\262: Riprova\n\203\264: Scegli Slot", "CAPTION_SAVE_RETRY_CHOICE ITA");
+static char memcard_caption_save_retry_choice_jpn[68] =
+    "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n"
+    "\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
+static char memcard_caption_list_retry_choice[VERSION_SELECT(48, 48, 48)] =
+    VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again ",
+        "\203\237 \201c Continue without saving\n\203\262 \201c Try again ",
+        "\203\237 \201c Quit without reading the list\n\203\262 \201c Retry");
+static char memcard_caption_list_retry_choice_ger[] = VERSION_SELECT("CAPTION_LIST_RETRY_CHOICE GER",
+    "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen\n"
+    " \203\264-Knopf: Steckplatz w\344hlen",
+    "CAPTION_LIST_RETRY_CHOICE GER");
+static char memcard_caption_list_retry_choice_fra[] = VERSION_SELECT("CAPTION_LIST_RETRY_CHOICE FRA",
+    "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer\n\203\264: Choisir le Slot", "CAPTION_LIST_RETRY_CHOICE FRA");
+static char memcard_caption_list_retry_choice_spa[] = VERSION_SELECT("CAPTION_LIST_RETRY_CHOICE SPA",
+    "\203\237: continuar sin guardar\n\203\262: volver a intentarlo\n\203\264: elegir ranura", "CAPTION_LIST_RETRY_CHOICE SPA");
+static char memcard_caption_list_retry_choice_ita[] = VERSION_SELECT("CAPTION_LIST_RETRY_CHOICE ITA",
+    "\203\237: Prosegui senza salvare\n\203\262: Riprova\n\203\264: Scegli Slot", "CAPTION_LIST_RETRY_CHOICE ITA");
+static char memcard_caption_list_retry_choice_jpn[48] =
+    "\203\237\201c\203\212\203X\203g\202\360\216\346[\202\306]\202\347\202\270\202\311\217I[\202\250]\202\355\202\351\n"
+    "\203\262\201c\203\212\203g\203\211\203C";
+static char memcard_caption_delete_retry_choice[VERSION_SELECT(68, 68, 64)] =
+    VERSION_SELECT("\203\237 \201c Continue without erasing\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ",
+        "\203\237 \201c Continue without erasing\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ",
+        "\203\237 \201c Continue without deleting\n\203\262 \201c Retry\n\203\264 \201c Choose a Slot");
+static char memcard_caption_delete_retry_choice_ger[] = VERSION_SELECT("CAPTION_DELETE_RETRY_CHOICE GER",
+    "\203\237-Knopf: Ohne L\366schen fortfahren\n \203\262-Knopf: Wiederholen\n"
+    " \203\264-Knopf: Steckplatz w\344hlen",
+    "CAPTION_DELETE_RETRY_CHOICE GER");
+static char memcard_caption_delete_retry_choice_fra[] = VERSION_SELECT("CAPTION_DELETE_RETRY_CHOICE FRA",
+    "\203\237: Continuer sans effacer\n\203\262: R\351essayer\n\203\264: Choisir le Slot", "CAPTION_DELETE_RETRY_CHOICE FRA");
+static char memcard_caption_delete_retry_choice_spa[] = VERSION_SELECT("CAPTION_DELETE_RETRY_CHOICE SPA",
+    "\203\237: continuar sin borrar\n\203\262: volver a intentarlo\n\203\264: elegir ranura", "CAPTION_DELETE_RETRY_CHOICE SPA");
+static char memcard_caption_delete_retry_choice_ita[] = VERSION_SELECT("CAPTION_DELETE_RETRY_CHOICE ITA",
+    "\203\237: Prosegui senza cancellare\n\203\262: Riprova\n\203\264: Scegli Slot", "CAPTION_DELETE_RETRY_CHOICE ITA");
+static char memcard_caption_delete_retry_choice_jpn[68] =
+    "\203\237\201c\217\301[\202\257]\202\263\202\270\202\311\217I[\202\250]\202\355\202\351\n"
+    "\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
+static char memcard_caption_check_retry_choice[VERSION_SELECT(68, 68, 64)] =
+    VERSION_SELECT("\203\237 \201c Continue without checking\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ",
+        "\203\237 \201c Continue without checking\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ",
+        "\203\237 \201c Continue without checking\n\203\262 \201c Retry\n\203\264 \201c Choose a Slot");
 static char memcard_caption_check_retry_choice_ger[32] = "CAPTION_DELETE_RETRY_CHOICE GER";
 static char memcard_caption_check_retry_choice_fra[32] = "CAPTION_DELETE_RETRY_CHOICE FRA";
 static char memcard_caption_check_retry_choice_spa[32] = "CAPTION_DELETE_RETRY_CHOICE SPA";
 static char memcard_caption_check_retry_choice_ita[32] = "CAPTION_DELETE_RETRY_CHOICE ITA";
-static char memcard_caption_check_retry_choice_jpn[68] = "\203\237\201c\203`\203F\203b\203N\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
-static char memcard_caption_press_a[VERSION_SELECT(32, 32, 20)] = VERSION_SELECT("Please press the \203\237 Button. ", "Please press the \203\237 Button. ", "Please press \203\237. ");
+static char memcard_caption_check_retry_choice_jpn[68] =
+    "\203\237\201c\203`\203F\203b\203N\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n"
+    "\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
+static char memcard_caption_press_a[VERSION_SELECT(32, 32, 20)] =
+    VERSION_SELECT("Please press the \203\237 Button. ", "Please press the \203\237 Button. ", "Please press \203\237. ");
 static char memcard_caption_press_a_ger[] = VERSION_SELECT("CAPTION_A GER", "\203\237-Knopf dr\374cken.", "CAPTION_A GER");
 static char memcard_caption_press_a_fra[] = VERSION_SELECT("CAPTION_A FRA", "Appuyez sur \203\237.", "CAPTION_A FRA");
 static char memcard_caption_press_a_spa[] = VERSION_SELECT("CAPTION_A SPA", "Pulsa \203\237.", "CAPTION_A SPA");
 static char memcard_caption_press_a_ita[] = VERSION_SELECT("CAPTION_A ITA", "Premi \203\237.", "CAPTION_A ITA");
 static char memcard_caption_press_a_jpn[28] = "\203\237\202\360\211\237[\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
-static char memcard_caption_delete_file[VERSION_SELECT(20, 20, 16)] = VERSION_SELECT("\203\237 \201c Delete file", "\203\237 \201c Delete file", "\203\237 \201c Delete. ");
+static char memcard_caption_delete_file[VERSION_SELECT(20, 20, 16)] =
+    VERSION_SELECT("\203\237 \201c Delete file", "\203\237 \201c Delete file", "\203\237 \201c Delete. ");
 static char memcard_caption_delete_file_ger[] = VERSION_SELECT("CAPTION_A GER", "\203\237-Knopf: L\366schen", "CAPTION_A GER");
 static char memcard_caption_delete_file_fra[] = VERSION_SELECT("CAPTION_A FRA", "\203\237: Effacer", "CAPTION_A FRA");
 static char memcard_caption_delete_file_spa[] = VERSION_SELECT("CAPTION_A SPA", "\203\237: borrar", "CAPTION_A SPA");
 static char memcard_caption_delete_file_ita[] = VERSION_SELECT("CAPTION_A ITA", "\203\237: Cancella", "CAPTION_A ITA");
 static char memcard_caption_delete_file_jpn[16] = "\203\237\201c\217\301[\202\257]\202\267";
-static char memcard_caption_load_choice[VERSION_SELECT(52, 52, 52)] = VERSION_SELECT("\203\237 \201c Continue without loading\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without loading\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without loading\n\203\264 \201c Choose a Slot");
-static char memcard_caption_load_choice_ger[] = VERSION_SELECT("CAPTION_LOAD_CHOICE GER", "\203\237-Knopf: Ohne Laden fortfahren\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_LOAD_CHOICE GER");
-static char memcard_caption_load_choice_fra[] = VERSION_SELECT("CAPTION_LOAD_CHOICE FRA", "\203\237: Continuer sans charger\n\203\264: Choisir le Slot", "CAPTION_LOAD_CHOICE FRA");
-static char memcard_caption_load_choice_spa[] = VERSION_SELECT("CAPTION_LOAD_CHOICE SPA", "\203\237: continuar sin cargar el archivo\n\203\264: elegir ranura", "CAPTION_LOAD_CHOICE SPA");
-static char memcard_caption_load_choice_ita[] = VERSION_SELECT("CAPTION_LOAD_CHOICE ITA", "\203\237: Prosegui senza caricare\n\203\264: Scegli Slot", "CAPTION_LOAD_CHOICE ITA");
-static char memcard_caption_load_choice_jpn[52] = "\203\237\201c\203\215\201[\203h\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
-static char memcard_caption_save_choice[VERSION_SELECT(52, 52, 52)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without saving\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without saving\n\203\264 \201c Choose a Slot");
-static char memcard_caption_save_choice_ger[] = VERSION_SELECT("CAPTION_SAVE_CHOICE GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_SAVE_CHOICE GER");
-static char memcard_caption_save_choice_fra[] = VERSION_SELECT("CAPTION_SAVE_CHOICE FRA", "\203\237: Continuer sans sauvegarder\n\203\264: Choisir le Slot", "CAPTION_SAVE_CHOICE FRA");
-static char memcard_caption_save_choice_spa[] = VERSION_SELECT("CAPTION_SAVE_CHOICE SPA", "\203\237: continuar sin guardar\n\203\264: elegir ranura", "CAPTION_SAVE_CHOICE SPA");
-static char memcard_caption_save_choice_ita[] = VERSION_SELECT("CAPTION_SAVE_CHOICE ITA", "\203\237: Prosegui senza salvare\n\203\264: Scegli Slot", "CAPTION_SAVE_CHOICE ITA");
-static char memcard_caption_save_choice_jpn[52] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
-static char memcard_caption_list_choice[VERSION_SELECT(32, 32, 36)] = VERSION_SELECT("\203\237 \201c Continue without saving", "\203\237 \201c Continue without saving", "\203\237 \201c Quit without reading the list");
-static char memcard_caption_list_choice_ger[] = VERSION_SELECT("CAPTION_LIST_CHOICE GER", "\203\237-Knopf: Ohne Speichern fortfahren", "CAPTION_LIST_CHOICE GER");
-static char memcard_caption_list_choice_fra[] = VERSION_SELECT("CAPTION_LIST_CHOICE FRA", "\203\237: Continuer sans sauvegarder", "CAPTION_LIST_CHOICE FRA");
-static char memcard_caption_list_choice_spa[] = VERSION_SELECT("CAPTION_LIST_CHOICE SPA", "\203\237: continuar sin guardar", "CAPTION_LIST_CHOICE SPA");
-static char memcard_caption_list_choice_ita[] = VERSION_SELECT("CAPTION_LIST_CHOICE ITA", "\203\237: Prosegui senza salvare", "CAPTION_LIST_CHOICE ITA");
-static char memcard_caption_list_choice_jpn[36] = "\203\237\201c\203\212\203X\203g\202\360\216\346[\202\306]\202\347\202\270\202\311\217I[\202\250]\202\355\202\351";
-static char memcard_caption_delete_choice[VERSION_SELECT(52, 52, 52)] = VERSION_SELECT("\203\237 \201c Continue without erasing\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without erasing\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without deleting\n\203\264 \201c Choose a Slot");
-static char memcard_caption_delete_choice_ger[] = VERSION_SELECT("CAPTION_DELETE_CHOICE GER", "\203\237-Knopf: Ohne L\366schen fortfahren\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_DELETE_CHOICE GER");
-static char memcard_caption_delete_choice_fra[] = VERSION_SELECT("CAPTION_DELETE_CHOICE FRA", "\203\237: Continuer sans effacer\n\203\264: Choisir le Slot", "CAPTION_DELETE_CHOICE FRA");
-static char memcard_caption_delete_choice_spa[] = VERSION_SELECT("CAPTION_DELETE_CHOICE SPA", "\203\237: continuar sin borrar\n\203\264: elegir ranura", "CAPTION_DELETE_CHOICE SPA");
-static char memcard_caption_delete_choice_ita[] = VERSION_SELECT("CAPTION_DELETE_CHOICE ITA", "\203\237: Prosegui senza cancellare\n\203\264: Scegli Slot", "CAPTION_DELETE_CHOICE ITA");
-static char memcard_caption_delete_choice_jpn[48] = "\203\237\201c\202\257\202\263\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
-static char memcard_caption_check_choice[VERSION_SELECT(56, 56, 52)] = VERSION_SELECT("\203\237 \201c Continue without checking\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without checking\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without checking\n\203\264 \201c Choose a Slot");
+static char memcard_caption_load_choice[VERSION_SELECT(52, 52, 52)] =
+    VERSION_SELECT("\203\237 \201c Continue without loading\n\203\264 \201c Choose a Slot ",
+        "\203\237 \201c Continue without loading\n\203\264 \201c Choose a Slot ",
+        "\203\237 \201c Continue without loading\n\203\264 \201c Choose a Slot");
+static char memcard_caption_load_choice_ger[] = VERSION_SELECT("CAPTION_LOAD_CHOICE GER",
+    "\203\237-Knopf: Ohne Laden fortfahren\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_LOAD_CHOICE GER");
+static char memcard_caption_load_choice_fra[] = VERSION_SELECT(
+    "CAPTION_LOAD_CHOICE FRA", "\203\237: Continuer sans charger\n\203\264: Choisir le Slot", "CAPTION_LOAD_CHOICE FRA");
+static char memcard_caption_load_choice_spa[] = VERSION_SELECT(
+    "CAPTION_LOAD_CHOICE SPA", "\203\237: continuar sin cargar el archivo\n\203\264: elegir ranura", "CAPTION_LOAD_CHOICE SPA");
+static char memcard_caption_load_choice_ita[] = VERSION_SELECT(
+    "CAPTION_LOAD_CHOICE ITA", "\203\237: Prosegui senza caricare\n\203\264: Scegli Slot", "CAPTION_LOAD_CHOICE ITA");
+static char memcard_caption_load_choice_jpn[52] =
+    "\203\237\201c\203\215\201[\203h\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n"
+    "\203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
+static char memcard_caption_save_choice[VERSION_SELECT(52, 52, 52)] =
+    VERSION_SELECT("\203\237 \201c Continue without saving\n\203\264 \201c Choose a Slot ",
+        "\203\237 \201c Continue without saving\n\203\264 \201c Choose a Slot ",
+        "\203\237 \201c Continue without saving\n\203\264 \201c Choose a Slot");
+static char memcard_caption_save_choice_ger[] = VERSION_SELECT("CAPTION_SAVE_CHOICE GER",
+    "\203\237-Knopf: Ohne Speichern fortfahren\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_SAVE_CHOICE GER");
+static char memcard_caption_save_choice_fra[] = VERSION_SELECT(
+    "CAPTION_SAVE_CHOICE FRA", "\203\237: Continuer sans sauvegarder\n\203\264: Choisir le Slot", "CAPTION_SAVE_CHOICE FRA");
+static char memcard_caption_save_choice_spa[] = VERSION_SELECT(
+    "CAPTION_SAVE_CHOICE SPA", "\203\237: continuar sin guardar\n\203\264: elegir ranura", "CAPTION_SAVE_CHOICE SPA");
+static char memcard_caption_save_choice_ita[] = VERSION_SELECT(
+    "CAPTION_SAVE_CHOICE ITA", "\203\237: Prosegui senza salvare\n\203\264: Scegli Slot", "CAPTION_SAVE_CHOICE ITA");
+static char memcard_caption_save_choice_jpn[52] =
+    "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n"
+    "\203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
+static char memcard_caption_list_choice[VERSION_SELECT(32, 32, 36)] = VERSION_SELECT("\203\237 \201c Continue without saving",
+    "\203\237 \201c Continue without saving", "\203\237 \201c Quit without reading the list");
+static char memcard_caption_list_choice_ger[] =
+    VERSION_SELECT("CAPTION_LIST_CHOICE GER", "\203\237-Knopf: Ohne Speichern fortfahren", "CAPTION_LIST_CHOICE GER");
+static char memcard_caption_list_choice_fra[] =
+    VERSION_SELECT("CAPTION_LIST_CHOICE FRA", "\203\237: Continuer sans sauvegarder", "CAPTION_LIST_CHOICE FRA");
+static char memcard_caption_list_choice_spa[] =
+    VERSION_SELECT("CAPTION_LIST_CHOICE SPA", "\203\237: continuar sin guardar", "CAPTION_LIST_CHOICE SPA");
+static char memcard_caption_list_choice_ita[] =
+    VERSION_SELECT("CAPTION_LIST_CHOICE ITA", "\203\237: Prosegui senza salvare", "CAPTION_LIST_CHOICE ITA");
+static char memcard_caption_list_choice_jpn[36] =
+    "\203\237\201c\203\212\203X\203g\202\360\216\346[\202\306]\202\347\202\270\202\311\217I[\202\250]\202\355\202\351";
+static char memcard_caption_delete_choice[VERSION_SELECT(52, 52, 52)] =
+    VERSION_SELECT("\203\237 \201c Continue without erasing\n\203\264 \201c Choose a Slot ",
+        "\203\237 \201c Continue without erasing\n\203\264 \201c Choose a Slot ",
+        "\203\237 \201c Continue without deleting\n\203\264 \201c Choose a Slot");
+static char memcard_caption_delete_choice_ger[] = VERSION_SELECT("CAPTION_DELETE_CHOICE GER",
+    "\203\237-Knopf: Ohne L\366schen fortfahren\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_DELETE_CHOICE GER");
+static char memcard_caption_delete_choice_fra[] = VERSION_SELECT(
+    "CAPTION_DELETE_CHOICE FRA", "\203\237: Continuer sans effacer\n\203\264: Choisir le Slot", "CAPTION_DELETE_CHOICE FRA");
+static char memcard_caption_delete_choice_spa[] = VERSION_SELECT(
+    "CAPTION_DELETE_CHOICE SPA", "\203\237: continuar sin borrar\n\203\264: elegir ranura", "CAPTION_DELETE_CHOICE SPA");
+static char memcard_caption_delete_choice_ita[] = VERSION_SELECT(
+    "CAPTION_DELETE_CHOICE ITA", "\203\237: Prosegui senza cancellare\n\203\264: Scegli Slot", "CAPTION_DELETE_CHOICE ITA");
+static char memcard_caption_delete_choice_jpn[48] =
+    "\203\237\201c\202\257\202\263\202\270\202\311\217I[\202\250]\202\355\202\351\n"
+    "\203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
+static char memcard_caption_check_choice[VERSION_SELECT(56, 56, 52)] =
+    VERSION_SELECT("\203\237 \201c Continue without checking\n\203\264 \201c Choose a Slot ",
+        "\203\237 \201c Continue without checking\n\203\264 \201c Choose a Slot ",
+        "\203\237 \201c Continue without checking\n\203\264 \201c Choose a Slot");
 static char memcard_caption_check_choice_ger[28] = "CAPTION_DELETE_CHOICE GER";
 static char memcard_caption_check_choice_fra[28] = "CAPTION_DELETE_CHOICE FRA";
 static char memcard_caption_check_choice_spa[28] = "CAPTION_DELETE_CHOICE SPA";
 static char memcard_caption_check_choice_ita[28] = "CAPTION_DELETE_CHOICE ITA";
-static char memcard_caption_check_choice_jpn[56] = "\203\237\201c\203`\203F\203b\203N\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
-static char memcard_caption_load_retry_format[VERSION_SELECT(64, 64, 56)] = VERSION_SELECT("\203\237 \201c Continue without loading\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without loading\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without loading\n\203\262 \201c Retry\n\203\264 \201c Format");
-static char memcard_caption_load_retry_format_ger[] = VERSION_SELECT("CAPTION_LOAD_RETRY_FORMAT GER", "\203\237-Knopf: Ohne Laden fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Formatieren", "CAPTION_LOAD_RETRY_FORMAT GER");
-static char memcard_caption_load_retry_format_fra[] = VERSION_SELECT("CAPTION_LOAD_RETRY_FORMAT FRA", "\203\237: Continuer sans charger\n\203\262: R\351essayer\n\203\264: Formater", "CAPTION_LOAD_RETRY_FORMAT FRA");
-static char memcard_caption_load_retry_format_spa[] = VERSION_SELECT("CAPTION_LOAD_RETRY_FORMAT SPA", "\203\237: continuar sin cargar el archivo\n\203\262: volver a intentarlo\n\203\264: formatear", "CAPTION_LOAD_RETRY_FORMAT SPA");
-static char memcard_caption_load_retry_format_ita[] = VERSION_SELECT("CAPTION_LOAD_RETRY_FORMAT ITA", "\203\237: Prosegui senza caricare\n\203\262: Riprova\n\203\264: Formatta", "CAPTION_LOAD_RETRY_FORMAT ITA");
-static char memcard_caption_load_retry_format_jpn[64] = "\203\237\201c\203\215\201[\203h\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
-static char memcard_caption_save_retry_format[VERSION_SELECT(60, 60, 56)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without saving\n\203\262 \201c Retry\n\203\264 \201c Format");
-static char memcard_caption_save_retry_format_ger[] = VERSION_SELECT("CAPTION_SAVE_RETRY_FORMAT GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Formatieren ", "CAPTION_SAVE_RETRY_FORMAT GER");
-static char memcard_caption_save_retry_format_fra[] = VERSION_SELECT("CAPTION_SAVE_RETRY_FORMAT FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer\n\203\264: Formater", "CAPTION_SAVE_RETRY_FORMAT FRA");
-static char memcard_caption_save_retry_format_spa[] = VERSION_SELECT("CAPTION_SAVE_RETRY_FORMAT SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo\n\203\264: formatear", "CAPTION_SAVE_RETRY_FORMAT SPA");
-static char memcard_caption_save_retry_format_ita[] = VERSION_SELECT("CAPTION_SAVE_RETRY_FORMAT ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova\n\203\264: Formatta", "CAPTION_SAVE_RETRY_FORMAT ITA");
-static char memcard_caption_save_retry_format_jpn[64] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
-static char memcard_caption_list_retry_format[VERSION_SELECT(60, 60, 64)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Quit without reading the list\n\203\262 \201c Retry\n\203\264 \201c Format");
-static char memcard_caption_list_retry_format_ger[] = VERSION_SELECT("CAPTION_LIST_RETRY_FORMAT GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Formatieren", "CAPTION_LIST_RETRY_FORMAT GER");
-static char memcard_caption_list_retry_format_fra[] = VERSION_SELECT("CAPTION_LIST_RETRY_FORMAT FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer\n\203\264: Formater", "CAPTION_LIST_RETRY_FORMAT FRA");
-static char memcard_caption_list_retry_format_spa[] = VERSION_SELECT("CAPTION_LIST_RETRY_FORMAT SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo\n\203\264: formatear", "CAPTION_LIST_RETRY_FORMAT SPA");
-static char memcard_caption_list_retry_format_ita[] = VERSION_SELECT("CAPTION_LIST_RETRY_FORMAT ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova\n\203\264: Formatta", "CAPTION_LIST_RETRY_FORMAT ITA");
-static char memcard_caption_list_retry_format_jpn[68] = "\203\237\201c\203\212\203X\203g\202\360\202\306\202\347\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
-static char memcard_caption_delete_retry_format[VERSION_SELECT(64, 64, 60)] = VERSION_SELECT("\203\237 \201c Continue without erasing\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without erasing\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without deleting\n\203\262 \201c Retry\n\203\264 \201c Format");
-static char memcard_caption_delete_retry_format_ger[] = VERSION_SELECT("CAPTION_DELETE_RETRY_FORMAT GER", "\203\237-Knopf: Ohne L\366schen fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Formatieren", "CAPTION_DELETE_RETRY_FORMAT GER");
-static char memcard_caption_delete_retry_format_fra[] = VERSION_SELECT("CAPTION_DELETE_RETRY_FORMAT FRA", "\203\237: Continuer sans effacer\n\203\262: R\351essayer\n\203\264: Formater", "CAPTION_DELETE_RETRY_FORMAT FRA");
-static char memcard_caption_delete_retry_format_spa[] = VERSION_SELECT("CAPTION_DELETE_RETRY_FORMAT SPA", "\203\237: continuar sin borrar\n\203\262: volver a intentarlo\n\203\264: formatear", "CAPTION_DELETE_RETRY_FORMAT SPA");
-static char memcard_caption_delete_retry_format_ita[] = VERSION_SELECT("CAPTION_DELETE_RETRY_FORMAT ITA", "\203\237: Prosegui senza cancellare\n\203\262: Riprova\n\203\264: Formatta", "CAPTION_DELETE_RETRY_FORMAT ITA");
-static char memcard_caption_delete_retry_format_jpn[60] = "\203\237\201c\202\257\202\263\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
-static char memcard_caption_check_retry_format[VERSION_SELECT(64, 64, 60)] = VERSION_SELECT("\203\237 \201c Continue without checking\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without checking\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without checking\n\203\262 \201c Retry\n\203\264 \201c Format");
+static char memcard_caption_check_choice_jpn[56] =
+    "\203\237\201c\203`\203F\203b\203N\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n"
+    "\203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
+static char memcard_caption_load_retry_format[VERSION_SELECT(64, 64, 56)] =
+    VERSION_SELECT("\203\237 \201c Continue without loading\n\203\262 \201c Try again\n\203\264 \201c Format ",
+        "\203\237 \201c Continue without loading\n\203\262 \201c Try again\n\203\264 \201c Format ",
+        "\203\237 \201c Continue without loading\n\203\262 \201c Retry\n\203\264 \201c Format");
+static char memcard_caption_load_retry_format_ger[] = VERSION_SELECT("CAPTION_LOAD_RETRY_FORMAT GER",
+    "\203\237-Knopf: Ohne Laden fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Formatieren",
+    "CAPTION_LOAD_RETRY_FORMAT GER");
+static char memcard_caption_load_retry_format_fra[] = VERSION_SELECT("CAPTION_LOAD_RETRY_FORMAT FRA",
+    "\203\237: Continuer sans charger\n\203\262: R\351essayer\n\203\264: Formater", "CAPTION_LOAD_RETRY_FORMAT FRA");
+static char memcard_caption_load_retry_format_spa[] = VERSION_SELECT("CAPTION_LOAD_RETRY_FORMAT SPA",
+    "\203\237: continuar sin cargar el archivo\n\203\262: volver a intentarlo\n\203\264: formatear",
+    "CAPTION_LOAD_RETRY_FORMAT SPA");
+static char memcard_caption_load_retry_format_ita[] = VERSION_SELECT("CAPTION_LOAD_RETRY_FORMAT ITA",
+    "\203\237: Prosegui senza caricare\n\203\262: Riprova\n\203\264: Formatta", "CAPTION_LOAD_RETRY_FORMAT ITA");
+static char memcard_caption_load_retry_format_jpn[64] =
+    "\203\237\201c\203\215\201[\203h\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n"
+    "\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
+static char memcard_caption_save_retry_format[VERSION_SELECT(60, 60, 56)] =
+    VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Format ",
+        "\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Format ",
+        "\203\237 \201c Continue without saving\n\203\262 \201c Retry\n\203\264 \201c Format");
+static char memcard_caption_save_retry_format_ger[] = VERSION_SELECT("CAPTION_SAVE_RETRY_FORMAT GER",
+    "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen\n"
+    " \203\264-Knopf: Formatieren ",
+    "CAPTION_SAVE_RETRY_FORMAT GER");
+static char memcard_caption_save_retry_format_fra[] = VERSION_SELECT("CAPTION_SAVE_RETRY_FORMAT FRA",
+    "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer\n\203\264: Formater", "CAPTION_SAVE_RETRY_FORMAT FRA");
+static char memcard_caption_save_retry_format_spa[] = VERSION_SELECT("CAPTION_SAVE_RETRY_FORMAT SPA",
+    "\203\237: continuar sin guardar\n\203\262: volver a intentarlo\n\203\264: formatear", "CAPTION_SAVE_RETRY_FORMAT SPA");
+static char memcard_caption_save_retry_format_ita[] = VERSION_SELECT("CAPTION_SAVE_RETRY_FORMAT ITA",
+    "\203\237: Prosegui senza salvare\n\203\262: Riprova\n\203\264: Formatta", "CAPTION_SAVE_RETRY_FORMAT ITA");
+static char memcard_caption_save_retry_format_jpn[64] =
+    "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n"
+    "\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
+static char memcard_caption_list_retry_format[VERSION_SELECT(60, 60, 64)] =
+    VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Format ",
+        "\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Format ",
+        "\203\237 \201c Quit without reading the list\n\203\262 \201c Retry\n\203\264 \201c Format");
+static char memcard_caption_list_retry_format_ger[] = VERSION_SELECT("CAPTION_LIST_RETRY_FORMAT GER",
+    "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen\n"
+    " \203\264-Knopf: Formatieren",
+    "CAPTION_LIST_RETRY_FORMAT GER");
+static char memcard_caption_list_retry_format_fra[] = VERSION_SELECT("CAPTION_LIST_RETRY_FORMAT FRA",
+    "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer\n\203\264: Formater", "CAPTION_LIST_RETRY_FORMAT FRA");
+static char memcard_caption_list_retry_format_spa[] = VERSION_SELECT("CAPTION_LIST_RETRY_FORMAT SPA",
+    "\203\237: continuar sin guardar\n\203\262: volver a intentarlo\n\203\264: formatear", "CAPTION_LIST_RETRY_FORMAT SPA");
+static char memcard_caption_list_retry_format_ita[] = VERSION_SELECT("CAPTION_LIST_RETRY_FORMAT ITA",
+    "\203\237: Prosegui senza salvare\n\203\262: Riprova\n\203\264: Formatta", "CAPTION_LIST_RETRY_FORMAT ITA");
+static char memcard_caption_list_retry_format_jpn[68] =
+    "\203\237\201c\203\212\203X\203g\202\360\202\306\202\347\202\270\202\311\217I[\202\250]\202\355\202\351\n"
+    "\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
+static char memcard_caption_delete_retry_format[VERSION_SELECT(64, 64, 60)] =
+    VERSION_SELECT("\203\237 \201c Continue without erasing\n\203\262 \201c Try again\n\203\264 \201c Format ",
+        "\203\237 \201c Continue without erasing\n\203\262 \201c Try again\n\203\264 \201c Format ",
+        "\203\237 \201c Continue without deleting\n\203\262 \201c Retry\n\203\264 \201c Format");
+static char memcard_caption_delete_retry_format_ger[] = VERSION_SELECT("CAPTION_DELETE_RETRY_FORMAT GER",
+    "\203\237-Knopf: Ohne L\366schen fortfahren\n \203\262-Knopf: Wiederholen\n"
+    " \203\264-Knopf: Formatieren",
+    "CAPTION_DELETE_RETRY_FORMAT GER");
+static char memcard_caption_delete_retry_format_fra[] = VERSION_SELECT("CAPTION_DELETE_RETRY_FORMAT FRA",
+    "\203\237: Continuer sans effacer\n\203\262: R\351essayer\n\203\264: Formater", "CAPTION_DELETE_RETRY_FORMAT FRA");
+static char memcard_caption_delete_retry_format_spa[] = VERSION_SELECT("CAPTION_DELETE_RETRY_FORMAT SPA",
+    "\203\237: continuar sin borrar\n\203\262: volver a intentarlo\n\203\264: formatear", "CAPTION_DELETE_RETRY_FORMAT SPA");
+static char memcard_caption_delete_retry_format_ita[] = VERSION_SELECT("CAPTION_DELETE_RETRY_FORMAT ITA",
+    "\203\237: Prosegui senza cancellare\n\203\262: Riprova\n\203\264: Formatta", "CAPTION_DELETE_RETRY_FORMAT ITA");
+static char memcard_caption_delete_retry_format_jpn[60] =
+    "\203\237\201c\202\257\202\263\202\270\202\311\217I[\202\250]\202\355\202\351\n"
+    "\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
+static char memcard_caption_check_retry_format[VERSION_SELECT(64, 64, 60)] =
+    VERSION_SELECT("\203\237 \201c Continue without checking\n\203\262 \201c Try again\n\203\264 \201c Format ",
+        "\203\237 \201c Continue without checking\n\203\262 \201c Try again\n\203\264 \201c Format ",
+        "\203\237 \201c Continue without checking\n\203\262 \201c Retry\n\203\264 \201c Format");
 static char memcard_caption_check_retry_format_ger[32] = "CAPTION_DELETE_RETRY_FORMAT GER";
 static char memcard_caption_check_retry_format_fra[32] = "CAPTION_DELETE_RETRY_FORMAT FRA";
 static char memcard_caption_check_retry_format_spa[32] = "CAPTION_DELETE_RETRY_FORMAT SPA";
 static char memcard_caption_check_retry_format_ita[32] = "CAPTION_DELETE_RETRY_FORMAT ITA";
-static char memcard_caption_check_retry_format_jpn[64] = "\203\237\201c\203`\203F\203b\203N\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
-static char memcard_caption_begin_retry[] = VERSION_SELECT("\203\237 \201c Begin without saveing\n\203\262 \201c Try again", "\203\237 \201c Begin without saving\n\203\262 \201c Try again", "\203\237 \201c Continue without saving new file\n\203\262 \201c Retry");
-static char memcard_caption_begin_retry_ger[] = VERSION_SELECT("CAPTION_SAVE_RETRY GER", "\203\237-Knopf: Ohne Speichern starten\n \203\262-Knopf: Wiederholen", "CAPTION_SAVE_RETRY GER");
-static char memcard_caption_begin_retry_fra[] = VERSION_SELECT("CAPTION_SAVE_RETRY FRA", "\203\237: Commencer sans sauvegarder\n\203\262: R\351essayer", "CAPTION_SAVE_RETRY FRA");
-static char memcard_caption_begin_retry_spa[] = VERSION_SELECT("CAPTION_SAVE_RETRY SPA", "\203\237: comenzar sin guardar\n\203\262: volver a intentarlo", "CAPTION_SAVE_RETRY SPA");
-static char memcard_caption_begin_retry_ita[] = VERSION_SELECT("CAPTION_SAVE_RETRY ITA", "\203\237: Inizia senza salvare\n\203\262: Riprova", "CAPTION_SAVE_RETRY ITA");
-static char memcard_caption_begin_retry_jpn[44] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\216n[\202\315\202\266]\202\337\202\351 \203\262\201c\203\212\203g\203\211\203C";
-static char memcard_caption_begin_retry_reset[VERSION_SELECT(92, 92, 76)] = VERSION_SELECT("\203\237 \201c Begin without saving\n\203\262 \201c Try again\n\203\264 \201c Reset and access system Memory Card screen", "\203\237 \201c Begin without saving\n\203\262 \201c Try again\n\203\264 \201c Reset and access system Memory Card screen", "\203\237 \201c Continue without saving new file\n\203\262 \201c Retry\n\203\264 \201c Manage Memory Card");
-static char memcard_caption_begin_retry_reset_ger[] = VERSION_SELECT("CAPTION_SAVE_RETRY GER", "\203\237-Knopf: Ohne Speichern starten\n\203\262-Knopf: Erneut versuchen\n\203\264-Knopf: Reset und Zugriff auf den Memory Card- (Speicherkarten) Men\374bildschirm", "CAPTION_SAVE_RETRY GER");
-static char memcard_caption_begin_retry_reset_fra[] = VERSION_SELECT("CAPTION_SAVE_RETRY FRA", "\203\237: Commencer sans sauvegarder\n\203\262: R\351essayer\n\203\264: Red\351marrer la console et acc\351der\n \340 l'Ecran Memory Card (carte m\351moire)", "CAPTION_SAVE_RETRY FRA");
-static char memcard_caption_begin_retry_reset_spa[] = VERSION_SELECT("CAPTION_SAVE_RETRY SPA", "\203\237: continuar sin cargar el archivo\n\203\262: volver a intentarlo\n\203\264: reiniciar e ir a la pantalla Memory Card (tarjeta de memoria)", "CAPTION_SAVE_RETRY SPA");
-static char memcard_caption_begin_retry_reset_ita[] = VERSION_SELECT("CAPTION_SAVE_RETRY ITA", "\203\237: Inizia senza salvare\n\203\262: Riprova\n\203\264: Accedi allo schermo Memory Card (Scheda Memoria)", "CAPTION_SAVE_RETRY ITA");
-static char memcard_caption_begin_retry_reset_jpn[108] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\216n[\202\315\202\266]\202\337\202\351 \203\262\201c\203\212\203g\203\211\203C\n\203\264\201c\203\212\203Z\203b\203g\202\265\202\304\226{[\202\331\202\361]\221\314[\202\275\202\242]\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\326";
-static char memcard_caption_choice_slot[VERSION_SELECT(48, 48, 52)] = VERSION_SELECT("Choose the Slot with the Memory Card inserted. ", "Choose the Slot with the Memory Card inserted. ", "Please select the Slot\ncontaining the Memory Card. ");
-static char memcard_caption_choice_slot_ger[] = VERSION_SELECT("CHOICE_SLOT GER", "W\344hle den Steckplatz, in dem eine\n Memory Card (Speicherkarte) eingesteckt ist.", "CHOICE_SLOT GER");
-static char memcard_caption_choice_slot_fra[] = VERSION_SELECT("CHOICE_SLOT FRA", "Choisir le Slot contenant la Memory Card\n (carte m\351moire). ", "CHOICE_SLOT FRA");
-static char memcard_caption_choice_slot_spa[] = VERSION_SELECT("CHOICE_SLOT SPA", "Selecciona la ranura que contiene la\n Memory Card (tarjeta de memoria).", "CHOICE_SLOT SPA");
-static char memcard_caption_choice_slot_ita[] = VERSION_SELECT("CHOICE_SLOT ITA", "Scegli lo Slot in cui \350 inserita\n una Memory Card (Scheda Memoria).", "CHOICE_SLOT ITA");
-static char memcard_caption_choice_slot_jpn[56] = "\203\201\203\202\203\212\201[\203J\201[\203h\202\360\202\263\202\265\202\275\203X\203\215\203b\203g\202\360\n\221I[\202\246\202\347]\202\361\202\305\202\255\202\276\202\263\202\242\201B";
-static char memcard_caption_choice[VERSION_SELECT(84, 84, 80)] = VERSION_SELECT("Use  \203\255 or \203\265to select.\nPress the \203\237 Button to confirm and the \203\240 Button cancel. ", "Use  \203\255 or \203\265to select.\nPress the \203\237 Button to confirm and the \203\240 Button cancel. ", "Please use \203\255 or \203\265\nand press \203\237 to select. \nYou can cancel by pressing \203\240. ");
-static char memcard_caption_choice_ger[] = VERSION_SELECT("CAPTION_CHOICE GER", "Benutze \203\255 oder \203\265 zum Ausw\344hlen.\n Dr\374cke \203\237-Knopf, um deine\n Wahl zu best\344tigen und \203\240-Knopf zum Widerrufen.", "CAPTION_CHOICE GER");
-static char memcard_caption_choice_fra[] = VERSION_SELECT("CAPTION_CHOICE FRA", "S\351lectionner avec \203\255 ou \203\265.\n Appuyer sur \203\237 pour confirmer\n ou sur \203\240 pour annuler.", "CAPTION_CHOICE FRA");
-static char memcard_caption_choice_spa[] = VERSION_SELECT("CAPTION_CHOICE SPA", "Elige una opci\363n con \203\255 o \203\265.\n Pulsa \203\237 para confirmar y\n\203\240 para cancelar.", "CAPTION_CHOICE SPA");
-static char memcard_caption_choice_ita[] = VERSION_SELECT("CAPTION_CHOICE ITA", "\203\255 e \203\265: Seleziona.\n \203\237: Conferma. \203\240: Annulla. ", "CAPTION_CHOICE ITA");
-static char memcard_caption_choice_jpn[72] = "\203\255\202\251\203\265\202\305\221I[\202\246\202\347]\202\361\202\305\201A\203\237\202\305\214\210[\202\253]\202\337\202\304\202\255\202\276\202\263\202\242\201B\n\203\240\202\305\203L\203\203\203\223\203Z\203\213\202\265\202\334\202\267\201B";
-static char memcard_caption_nosave_exit[VERSION_SELECT(68, 68, 52)] = VERSION_SELECT("The FILE Data save to the Memory Card\nin SLOT has been cancelled.", "The FILE Data save to the Memory Card\nin SLOT has been cancelled.", "FILE Data has not been saved\nin the Memory Card. ");
-static char memcard_caption_nosave_exit_ger[] = VERSION_SELECT("NOSAVE_EXIT GER", "Der Speichervorgang der FILE-\nDaten auf die Memory Card\n(Speicherkarte) in SLOT wurde abgebrochen.", "NOSAVE_EXIT GER");
-static char memcard_caption_nosave_exit_fra[] = VERSION_SELECT("NOSAVE_EXIT FRA", "La sauvegarde des donn\351es FILE sur\nla Memory Card dans le SLOT\n a \351t\351 annul\351e. ", "NOSAVE_EXIT FRA");
-static char memcard_caption_nosave_exit_spa[] = VERSION_SELECT("NOSAVE_EXIT SPA", "No se han guardado los datos FILE en\nla Memory Card (tarjeta de memoria)\n de la SLOT.", "NOSAVE_EXIT SPA");
-static char memcard_caption_nosave_exit_ita[] = VERSION_SELECT("NOSAVE_EXIT ITA", "Il salvataggio della lista dei\n dati della Memory Card (Scheda Memoria)\n nello SLOT \350 stato annullato. ", "NOSAVE_EXIT ITA");
-static char memcard_caption_nosave_exit_jpn[68] = "FILE\203f\201[\203^\202\314\n\203\201\203\202\203\212\201[\203J\201[\203h\202\326\202\314\203Z\201[\203u\202\360\222\206[\202\277\202\343\202\244]\216~[\202\265]\202\265\202\334\202\265\202\275\201B";
-static char memcard_caption_wrong_sector[VERSION_SELECT(56, 56, 68)] = VERSION_SELECT("The Memory Card in SLOT\nis damaged and cannot be used.", "The Memory Card in SLOT\nis damaged and cannot be used.", "The Memory Card in SLOT\nis incompatible with\nthe GAME_NAME game. ");
-static char memcard_caption_wrong_sector_ger[] = VERSION_SELECT("WRONG_SECTOR GER", "Die Memory Card (Speicherkarte) in SLOT ist\nbesch\344digt und kann nicht verwendet werden.", "WRONG_SECTOR GER");
-static char memcard_caption_wrong_sector_fra[] = VERSION_SELECT("WRONG_SECTOR FRA", "La Memory Card (carte m\351moire) dans le SLOT\nest endommag\351e et ne peut \352tre utilis\351e.", "WRONG_SECTOR FRA");
-static char memcard_caption_wrong_sector_spa[] = VERSION_SELECT("WRONG_SECTOR SPA", "La Memory Card (tarjeta de memoria) de la SLOT\nest\341 da\361ada y no puede utilizarse.\nInserta otra Memory Card.", "WRONG_SECTOR SPA");
-static char memcard_caption_wrong_sector_ita[] = VERSION_SELECT("WRONG_SECTOR ITA", "La Memory Card (Scheda Memoria) nello SLOT \350\ndanneggiata e non pu\362 essere utilizzata.", "WRONG_SECTOR ITA");
-static char memcard_caption_wrong_sector_jpn[68] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\n\202\261\202\355\202\352\202\304\202\242\202\351\202\314\202\305\216g[\202\265]\227p[\202\346\202\244]\202\305\202\253\202\334\202\271\202\361\201B";
-static char memcard_caption_wrong_card[VERSION_SELECT(56, 56, 56)] = VERSION_SELECT("The Memory Card in SLOT\nis damaged and cannot be used.", "The Memory Card in SLOT\nis damaged and cannot be used.", "The Memory Card in SLOT is damaged\nand cannot be used. ");
-static char memcard_caption_wrong_card_ger[] = VERSION_SELECT("WRONG_CARD GER", "Die Memory Card (Speicherkarte) in SLOT ist\nbesch\344digt und kann nicht verwendet werden.", "WRONG_CARD GER");
-static char memcard_caption_wrong_card_fra[] = VERSION_SELECT("WRONG_CARD FRA", "La Memory Card (carte m\351moire) dans le SLOT\nest endommag\351e et ne peut \352tre utilis\351e.", "WRONG_CARD FRA");
-static char memcard_caption_wrong_card_spa[] = VERSION_SELECT("WRONG_CARD SPA", "La Memory Card (tarjeta de memoria) de la SLOT\nest\341 da\361ada y no puede utilizarse.\nInserta otra Memory Card.", "WRONG_CARD SPA");
-static char memcard_caption_wrong_card_ita[] = VERSION_SELECT("WRONG_CARD ITA", "La Memory Card (Scheda Memoria) nello SLOT \350\ndanneggiata e non pu\362 essere utilizzata.", "WRONG_CARD ITA");
-static char memcard_caption_wrong_card_jpn[68] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\n\202\261\202\355\202\352\202\304\202\242\202\351\202\314\202\305\216g[\202\265]\227p[\202\346\202\244]\202\305\202\253\202\334\202\271\202\361\201B";
-static char memcard_caption_encoding_query[VERSION_SELECT(96, 96, 84)] = VERSION_SELECT("The Memory Card in SLOT\nis corrupted and must be formatted.\nOK to format the Memory Card now?", "The Memory Card in SLOT\nis corrupted and must be formatted.\nOK to format the Memory Card now?", "The Memory Card in SLOT is formatted\nfor another market\nand needs to be formatted. ");
-static char memcard_caption_encoding_query_ger[] = VERSION_SELECT("ENCODING GER", "Die Memory Card (Speicherkarte) in SLOT\nist fehlerhaft und muss formatiert werden.", "ENCODING GER");
-static char memcard_caption_encoding_query_fra[] = VERSION_SELECT("ENCODING FRA", "La Memory Card (carte m\351moire) dans le\n SLOT contient des donn\351es corrompues et a\n besoin d'\352tre format\351e.", "ENCODING FRA");
-static char memcard_caption_encoding_query_spa[] = VERSION_SELECT("ENCODING SPA", "La Memory Card (tarjeta de memoria) de la\n SLOT contiene datos da\361ados y hay que\n formatearla. ", "ENCODING SPA");
-static char memcard_caption_encoding_query_ita[] = VERSION_SELECT("ENCODING ITA", "La Memory Card (Scheda Memoria) nello\n SLOT contiene dati danneggiati e deve\n essere formattata.", "ENCODING ITA");
-static char memcard_caption_encoding_query_jpn[88] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\216g[\202\302\202\251]\202\246\202\334\202\271\202\361\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\360\223\374[\202\242]\202\352\222\274[\202\310\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
-static char memcard_caption_encoding[VERSION_SELECT(60, 60, 68)] = VERSION_SELECT("The Memory Card in SLOT\nis corrupted and must be formatted.", "The Memory Card in SLOT\nis corrupted and must be formatted.", "The Memory Card in SLOT is corrupt\nand needs to be formatted. \nOK\077");
+static char memcard_caption_check_retry_format_jpn[64] =
+    "\203\237\201c\203`\203F\203b\203N\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n"
+    "\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
+static char memcard_caption_begin_retry[] = VERSION_SELECT("\203\237 \201c Begin without saveing\n\203\262 \201c Try again",
+    "\203\237 \201c Begin without saving\n\203\262 \201c Try again",
+    "\203\237 \201c Continue without saving new file\n\203\262 \201c Retry");
+static char memcard_caption_begin_retry_ger[] = VERSION_SELECT(
+    "CAPTION_SAVE_RETRY GER", "\203\237-Knopf: Ohne Speichern starten\n \203\262-Knopf: Wiederholen", "CAPTION_SAVE_RETRY GER");
+static char memcard_caption_begin_retry_fra[] = VERSION_SELECT(
+    "CAPTION_SAVE_RETRY FRA", "\203\237: Commencer sans sauvegarder\n\203\262: R\351essayer", "CAPTION_SAVE_RETRY FRA");
+static char memcard_caption_begin_retry_spa[] = VERSION_SELECT(
+    "CAPTION_SAVE_RETRY SPA", "\203\237: comenzar sin guardar\n\203\262: volver a intentarlo", "CAPTION_SAVE_RETRY SPA");
+static char memcard_caption_begin_retry_ita[] =
+    VERSION_SELECT("CAPTION_SAVE_RETRY ITA", "\203\237: Inizia senza salvare\n\203\262: Riprova", "CAPTION_SAVE_RETRY ITA");
+static char memcard_caption_begin_retry_jpn[44] =
+    "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\216n[\202\315\202\266]\202\337\202\351 \203\262\201c\203\212\203g\203\211\203C";
+static char memcard_caption_begin_retry_reset[VERSION_SELECT(92, 92, 76)] =
+    VERSION_SELECT("\203\237 \201c Begin without saving\n\203\262 \201c Try again\n"
+                   "\203\264 \201c Reset and access system Memory Card screen",
+        "\203\237 \201c Begin without saving\n\203\262 \201c Try again\n"
+        "\203\264 \201c Reset and access system Memory Card screen",
+        "\203\237 \201c Continue without saving new file\n\203\262 \201c Retry\n"
+        "\203\264 \201c Manage Memory Card");
+static char memcard_caption_begin_retry_reset_ger[] = VERSION_SELECT("CAPTION_SAVE_RETRY GER",
+    "\203\237-Knopf: Ohne Speichern starten\n\203\262-Knopf: Erneut versuchen\n"
+    "\203\264-Knopf: Reset und Zugriff auf den Memory Card- (Speicherkarten) Men\374bildschirm",
+    "CAPTION_SAVE_RETRY GER");
+static char memcard_caption_begin_retry_reset_fra[] = VERSION_SELECT("CAPTION_SAVE_RETRY FRA",
+    "\203\237: Commencer sans sauvegarder\n\203\262: R\351essayer\n"
+    "\203\264: Red\351marrer la console et acc\351der\n \340 l'Ecran Memory Card (carte m\351moire)",
+    "CAPTION_SAVE_RETRY FRA");
+static char memcard_caption_begin_retry_reset_spa[] = VERSION_SELECT("CAPTION_SAVE_RETRY SPA",
+    "\203\237: continuar sin cargar el archivo\n\203\262: volver a intentarlo\n"
+    "\203\264: reiniciar e ir a la pantalla Memory Card (tarjeta de memoria)",
+    "CAPTION_SAVE_RETRY SPA");
+static char memcard_caption_begin_retry_reset_ita[] = VERSION_SELECT("CAPTION_SAVE_RETRY ITA",
+    "\203\237: Inizia senza salvare\n\203\262: Riprova\n"
+    "\203\264: Accedi allo schermo Memory Card (Scheda Memoria)",
+    "CAPTION_SAVE_RETRY ITA");
+static char memcard_caption_begin_retry_reset_jpn[108] =
+    "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\216n[\202\315\202\266]\202\337\202\351 \203\262\201c\203\212\203g\203\211\203C\n"
+    "\203\264\201c\203\212\203Z\203b\203g\202\265\202\304\226{[\202\331\202\361]\221\314[\202\275\202\242]\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\326";
+static char memcard_caption_choice_slot[VERSION_SELECT(48, 48, 52)] =
+    VERSION_SELECT("Choose the Slot with the Memory Card inserted. ", "Choose the Slot with the Memory Card inserted. ",
+        "Please select the Slot\ncontaining the Memory Card. ");
+static char memcard_caption_choice_slot_ger[] = VERSION_SELECT(
+    "CHOICE_SLOT GER", "W\344hle den Steckplatz, in dem eine\n Memory Card (Speicherkarte) eingesteckt ist.", "CHOICE_SLOT GER");
+static char memcard_caption_choice_slot_fra[] =
+    VERSION_SELECT("CHOICE_SLOT FRA", "Choisir le Slot contenant la Memory Card\n (carte m\351moire). ", "CHOICE_SLOT FRA");
+static char memcard_caption_choice_slot_spa[] = VERSION_SELECT(
+    "CHOICE_SLOT SPA", "Selecciona la ranura que contiene la\n Memory Card (tarjeta de memoria).", "CHOICE_SLOT SPA");
+static char memcard_caption_choice_slot_ita[] = VERSION_SELECT(
+    "CHOICE_SLOT ITA", "Scegli lo Slot in cui \350 inserita\n una Memory Card (Scheda Memoria).", "CHOICE_SLOT ITA");
+static char memcard_caption_choice_slot_jpn[56] =
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\360\202\263\202\265\202\275\203X\203\215\203b\203g\202\360\n"
+    "\221I[\202\246\202\347]\202\361\202\305\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_choice[VERSION_SELECT(84, 84, 80)] =
+    VERSION_SELECT("Use  \203\255 or \203\265to select.\n"
+                   "Press the \203\237 Button to confirm and the \203\240 Button cancel. ",
+        "Use  \203\255 or \203\265to select.\n"
+        "Press the \203\237 Button to confirm and the \203\240 Button cancel. ",
+        "Please use \203\255 or \203\265\nand press \203\237 to select. \n"
+        "You can cancel by pressing \203\240. ");
+static char memcard_caption_choice_ger[] = VERSION_SELECT("CAPTION_CHOICE GER",
+    "Benutze \203\255 oder \203\265 zum Ausw\344hlen.\n Dr\374cke \203\237-Knopf, um deine\n"
+    " Wahl zu best\344tigen und \203\240-Knopf zum Widerrufen.",
+    "CAPTION_CHOICE GER");
+static char memcard_caption_choice_fra[] = VERSION_SELECT("CAPTION_CHOICE FRA",
+    "S\351lectionner avec \203\255 ou \203\265.\n Appuyer sur \203\237 pour confirmer\n"
+    " ou sur \203\240 pour annuler.",
+    "CAPTION_CHOICE FRA");
+static char memcard_caption_choice_spa[] = VERSION_SELECT("CAPTION_CHOICE SPA",
+    "Elige una opci\363n con \203\255 o \203\265.\n Pulsa \203\237 para confirmar y\n"
+    "\203\240 para cancelar.",
+    "CAPTION_CHOICE SPA");
+static char memcard_caption_choice_ita[] = VERSION_SELECT(
+    "CAPTION_CHOICE ITA", "\203\255 e \203\265: Seleziona.\n \203\237: Conferma. \203\240: Annulla. ", "CAPTION_CHOICE ITA");
+static char memcard_caption_choice_jpn[72] =
+    "\203\255\202\251\203\265\202\305\221I[\202\246\202\347]\202\361\202\305\201A\203\237\202\305\214\210[\202\253]\202\337\202\304\202\255\202\276\202\263\202\242\201B\n"
+    "\203\240\202\305\203L\203\203\203\223\203Z\203\213\202\265\202\334\202\267\201B";
+static char memcard_caption_nosave_exit[VERSION_SELECT(68, 68, 52)] = VERSION_SELECT(
+    "The FILE Data save to the Memory Card\nin SLOT has been cancelled.",
+    "The FILE Data save to the Memory Card\nin SLOT has been cancelled.", "FILE Data has not been saved\nin the Memory Card. ");
+static char memcard_caption_nosave_exit_ger[] = VERSION_SELECT("NOSAVE_EXIT GER",
+    "Der Speichervorgang der FILE-\nDaten auf die Memory Card\n"
+    "(Speicherkarte) in SLOT wurde abgebrochen.",
+    "NOSAVE_EXIT GER");
+static char memcard_caption_nosave_exit_fra[] = VERSION_SELECT("NOSAVE_EXIT FRA",
+    "La sauvegarde des donn\351es FILE sur\nla Memory Card dans le SLOT\n a \351t\351 annul\351e. ", "NOSAVE_EXIT FRA");
+static char memcard_caption_nosave_exit_spa[] = VERSION_SELECT("NOSAVE_EXIT SPA",
+    "No se han guardado los datos FILE en\nla Memory Card (tarjeta de memoria)\n de la SLOT.", "NOSAVE_EXIT SPA");
+static char memcard_caption_nosave_exit_ita[] = VERSION_SELECT("NOSAVE_EXIT ITA",
+    "Il salvataggio della lista dei\n dati della Memory Card (Scheda Memoria)\n"
+    " nello SLOT \350 stato annullato. ",
+    "NOSAVE_EXIT ITA");
+static char memcard_caption_nosave_exit_jpn[68] =
+    "FILE\203f\201[\203^\202\314\n"
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\326\202\314\203Z\201[\203u\202\360\222\206[\202\277\202\343\202\244]\216~[\202\265]\202\265\202\334\202\265\202\275\201B";
+static char memcard_caption_wrong_sector[VERSION_SELECT(56, 56, 68)] = VERSION_SELECT(
+    "The Memory Card in SLOT\nis damaged and cannot be used.", "The Memory Card in SLOT\nis damaged and cannot be used.",
+    "The Memory Card in SLOT\nis incompatible with\nthe GAME_NAME game. ");
+static char memcard_caption_wrong_sector_ger[] = VERSION_SELECT("WRONG_SECTOR GER",
+    "Die Memory Card (Speicherkarte) in SLOT ist\nbesch\344digt und kann nicht verwendet werden.", "WRONG_SECTOR GER");
+static char memcard_caption_wrong_sector_fra[] = VERSION_SELECT("WRONG_SECTOR FRA",
+    "La Memory Card (carte m\351moire) dans le SLOT\nest endommag\351e et ne peut \352tre utilis\351e.", "WRONG_SECTOR FRA");
+static char memcard_caption_wrong_sector_spa[] = VERSION_SELECT("WRONG_SECTOR SPA",
+    "La Memory Card (tarjeta de memoria) de la SLOT\nest\341 da\361ada y no puede utilizarse.\n"
+    "Inserta otra Memory Card.",
+    "WRONG_SECTOR SPA");
+static char memcard_caption_wrong_sector_ita[] = VERSION_SELECT("WRONG_SECTOR ITA",
+    "La Memory Card (Scheda Memoria) nello SLOT \350\ndanneggiata e non pu\362 essere utilizzata.", "WRONG_SECTOR ITA");
+static char memcard_caption_wrong_sector_jpn[68] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\n"
+    "\202\261\202\355\202\352\202\304\202\242\202\351\202\314\202\305\216g[\202\265]\227p[\202\346\202\244]\202\305\202\253\202\334\202\271\202\361\201B";
+static char memcard_caption_wrong_card[VERSION_SELECT(56, 56, 56)] =
+    VERSION_SELECT("The Memory Card in SLOT\nis damaged and cannot be used.",
+        "The Memory Card in SLOT\nis damaged and cannot be used.", "The Memory Card in SLOT is damaged\nand cannot be used. ");
+static char memcard_caption_wrong_card_ger[] = VERSION_SELECT("WRONG_CARD GER",
+    "Die Memory Card (Speicherkarte) in SLOT ist\nbesch\344digt und kann nicht verwendet werden.", "WRONG_CARD GER");
+static char memcard_caption_wrong_card_fra[] = VERSION_SELECT("WRONG_CARD FRA",
+    "La Memory Card (carte m\351moire) dans le SLOT\nest endommag\351e et ne peut \352tre utilis\351e.", "WRONG_CARD FRA");
+static char memcard_caption_wrong_card_spa[] = VERSION_SELECT("WRONG_CARD SPA",
+    "La Memory Card (tarjeta de memoria) de la SLOT\nest\341 da\361ada y no puede utilizarse.\n"
+    "Inserta otra Memory Card.",
+    "WRONG_CARD SPA");
+static char memcard_caption_wrong_card_ita[] = VERSION_SELECT("WRONG_CARD ITA",
+    "La Memory Card (Scheda Memoria) nello SLOT \350\ndanneggiata e non pu\362 essere utilizzata.", "WRONG_CARD ITA");
+static char memcard_caption_wrong_card_jpn[68] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\n"
+    "\202\261\202\355\202\352\202\304\202\242\202\351\202\314\202\305\216g[\202\265]\227p[\202\346\202\244]\202\305\202\253\202\334\202\271\202\361\201B";
+static char memcard_caption_encoding_query[VERSION_SELECT(96, 96, 84)] =
+    VERSION_SELECT("The Memory Card in SLOT\nis corrupted and must be formatted.\nOK to format the Memory Card now?",
+        "The Memory Card in SLOT\nis corrupted and must be formatted.\nOK to format the Memory Card now?",
+        "The Memory Card in SLOT is formatted\nfor another market\nand needs to be formatted. ");
+static char memcard_caption_encoding_query_ger[] = VERSION_SELECT(
+    "ENCODING GER", "Die Memory Card (Speicherkarte) in SLOT\nist fehlerhaft und muss formatiert werden.", "ENCODING GER");
+static char memcard_caption_encoding_query_fra[] = VERSION_SELECT("ENCODING FRA",
+    "La Memory Card (carte m\351moire) dans le\n SLOT contient des donn\351es corrompues et a\n"
+    " besoin d'\352tre format\351e.",
+    "ENCODING FRA");
+static char memcard_caption_encoding_query_spa[] = VERSION_SELECT("ENCODING SPA",
+    "La Memory Card (tarjeta de memoria) de la\n SLOT contiene datos da\361ados y hay que\n"
+    " formatearla. ",
+    "ENCODING SPA");
+static char memcard_caption_encoding_query_ita[] = VERSION_SELECT("ENCODING ITA",
+    "La Memory Card (Scheda Memoria) nello\n SLOT contiene dati danneggiati e deve\n essere formattata.", "ENCODING ITA");
+static char memcard_caption_encoding_query_jpn[88] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\216g[\202\302\202\251]\202\246\202\334\202\271\202\361\201B\n"
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\360\223\374[\202\242]\202\352\222\274[\202\310\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_encoding[VERSION_SELECT(60, 60, 68)] =
+    VERSION_SELECT("The Memory Card in SLOT\nis corrupted and must be formatted.",
+        "The Memory Card in SLOT\nis corrupted and must be formatted.",
+        "The Memory Card in SLOT is corrupt\nand needs to be formatted. \nOK\077");
 #if VERSION != VERSION_JPN
-static char memcard_caption_encoding_ger[] = VERSION_SELECT("ENCODING GER", "Die Memory Card (Speicherkarte) in SLOT\nist fehlerhaft und muss formatiert werden.", "ENCODING GER");
+static char memcard_caption_encoding_ger[] = VERSION_SELECT(
+    "ENCODING GER", "Die Memory Card (Speicherkarte) in SLOT\nist fehlerhaft und muss formatiert werden.", "ENCODING GER");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_encoding_fra[] = VERSION_SELECT("ENCODING FRA", "La Memory Card (carte m\351moire) dans le\n SLOT contient des donn\351es\n corrompues et a besoin d'\352tre format\351e.", "ENCODING FRA");
+static char memcard_caption_encoding_fra[] = VERSION_SELECT("ENCODING FRA",
+    "La Memory Card (carte m\351moire) dans le\n SLOT contient des donn\351es\n"
+    " corrompues et a besoin d'\352tre format\351e.",
+    "ENCODING FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_encoding_spa[] = VERSION_SELECT("ENCODING SPA", "La Memory Card (tarjeta de memoria) de la\n SLOT contiene datos da\361ados\n y hay que formatearla.", "ENCODING SPA");
+static char memcard_caption_encoding_spa[] = VERSION_SELECT("ENCODING SPA",
+    "La Memory Card (tarjeta de memoria) de la\n SLOT contiene datos da\361ados\n"
+    " y hay que formatearla.",
+    "ENCODING SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_encoding_ita[] = VERSION_SELECT("ENCODING ITA", "La Memory Card (Scheda Memoria) nello\n SLOT contiene dati danneggiati\n e deve essere formattata.", "ENCODING ITA");
+static char memcard_caption_encoding_ita[] = VERSION_SELECT("ENCODING ITA",
+    "La Memory Card (Scheda Memoria) nello\n SLOT contiene dati danneggiati\n e deve essere formattata.", "ENCODING ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_encoding_jpn[88] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\216g[\202\302\202\251]\202\246\202\334\202\271\202\361\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\360\223\374[\202\242]\202\352\222\274[\202\310\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_encoding_jpn[88] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\216g[\202\302\202\251]\202\246\202\334\202\271\202\361\201B\n"
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\360\223\374[\202\242]\202\352\222\274[\202\310\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_format_query[96] = "The Memory Card in SLOT\nis corrupted and must be formatted.\nOK to format the Memory Card now?";
+static char memcard_caption_format_query[96] =
+    "The Memory Card in SLOT\nis corrupted and must be formatted.\nOK to format the Memory Card now?";
 #endif
-static char memcard_caption_format_query_ger[] = VERSION_SELECT("FORMAT_QUERY GER", "Die Memory Card (Speicherkarte) in SLOT\nist fehlerhaft und muss formatiert werden.\nSoll sie jetzt formatiert werden\077", "FORMAT_QUERY GER");
-static char memcard_caption_format_query_fra[] = VERSION_SELECT("FORMAT_QUERY FRA", "La Memory Card (carte m\351moire) dans le SLOT\n contient des donn\351es corrompues et a besoin\n d'\352tre format\351e. Voulez-vous la formater\077", "FORMAT_QUERY FRA");
-static char memcard_caption_format_query_spa[] = VERSION_SELECT("FORMAT_QUERY SPA", "La Memory Card (tarjeta de memoria) de la\n SLOT est\341 da\361ada y hay\n que formatearla. \277Deseas formatearla\077", "FORMAT_QUERY SPA");
-static char memcard_caption_format_query_ita[] = VERSION_SELECT("FORMAT_QUERY ITA", "La Memory Card (Scheda Memoria) nello\n SLOT contiene dati danneggiati e deve\n essere formattata. Vuoi formattare\077", "FORMAT_QUERY ITA");
-static char memcard_caption_format_query_jpn[108] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\203f\201[\203^\202\252\n\202\261\202\355\202\352\202\304\202\242\202\351\202\314\202\305\203t\203H\201[\203}\203b\203g\202\252\225K\227v\202\305\202\267\201B\n\203t\203H\201[\203}\203b\203g\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H";
-static char memcard_caption_format_query2[VERSION_SELECT(40, 40, 48)] = VERSION_SELECT("OK to format the\nMemory Card in SLOT?", "OK to format the\nMemory Card in SLOT?", "Do you want to format\nthe Memory Card in SLOT\077");
+static char memcard_caption_format_query_ger[] = VERSION_SELECT("FORMAT_QUERY GER",
+    "Die Memory Card (Speicherkarte) in SLOT\nist fehlerhaft und muss formatiert werden.\n"
+    "Soll sie jetzt formatiert werden\077",
+    "FORMAT_QUERY GER");
+static char memcard_caption_format_query_fra[] = VERSION_SELECT("FORMAT_QUERY FRA",
+    "La Memory Card (carte m\351moire) dans le SLOT\n contient des donn\351es corrompues et a besoin\n"
+    " d'\352tre format\351e. Voulez-vous la formater\077",
+    "FORMAT_QUERY FRA");
+static char memcard_caption_format_query_spa[] = VERSION_SELECT("FORMAT_QUERY SPA",
+    "La Memory Card (tarjeta de memoria) de la\n SLOT est\341 da\361ada y hay\n"
+    " que formatearla. \277Deseas formatearla\077",
+    "FORMAT_QUERY SPA");
+static char memcard_caption_format_query_ita[] = VERSION_SELECT("FORMAT_QUERY ITA",
+    "La Memory Card (Scheda Memoria) nello\n SLOT contiene dati danneggiati e deve\n"
+    " essere formattata. Vuoi formattare\077",
+    "FORMAT_QUERY ITA");
+static char memcard_caption_format_query_jpn[108] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\203f\201[\203^\202\252\n"
+    "\202\261\202\355\202\352\202\304\202\242\202\351\202\314\202\305\203t\203H\201[\203}\203b\203g\202\252\225K\227v\202\305\202\267\201B\n"
+    "\203t\203H\201[\203}\203b\203g\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H";
+static char memcard_caption_format_query2[VERSION_SELECT(40, 40, 48)] = VERSION_SELECT("OK to format the\nMemory Card in SLOT?",
+    "OK to format the\nMemory Card in SLOT?", "Do you want to format\nthe Memory Card in SLOT\077");
 static char memcard_caption_format_query2_ger[20] = "FORMAT_QUERY2 GER";
 static char memcard_caption_format_query2_fra[20] = "FORMAT_QUERY2 FRA";
 static char memcard_caption_format_query2_spa[20] = "FORMAT_QUERY2 SPA";
 static char memcard_caption_format_query2_ita[20] = "FORMAT_QUERY2 ITA";
-static char memcard_caption_format_query2_jpn[60] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\360\n\203t\203H\201[\203}\203b\203g\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H";
+static char memcard_caption_format_query2_jpn[60] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\360\n"
+    "\203t\203H\201[\203}\203b\203g\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H";
 static char memcard_caption_slot_a[8] = "Slot A";
 static char memcard_caption_slot_a_ger[] = VERSION_SELECT("SLOT_A GER", "Steckplatz A", "SLOT_A GER");
 static char memcard_caption_slot_a_fra[] = VERSION_SELECT("SLOT_A FRA", "Slot A", "SLOT_A FRA");
@@ -1014,54 +1366,295 @@ static char memcard_caption_no_fra[] = VERSION_SELECT("IIE FRA", "NON", "IIE FRA
 static char memcard_caption_no_spa[] = VERSION_SELECT("IIE SPA", "NO", "IIE SPA");
 static char memcard_caption_no_ita[] = VERSION_SELECT("IIE ITA", "NO", "IIE ITA");
 static char memcard_caption_no_jpn[8] = "\202\242\202\242\202\246";
-static char memcard_caption_format_cancel[VERSION_SELECT(60, 60, 44)] = VERSION_SELECT("Formatting of the Memory Card in SLOT\nhas been cancelled.", "Formatting of the Memory Card in SLOT\nhas been cancelled.", "Stopped formatting Memory Card\nin SLOT. ");
-static char memcard_caption_format_cancel_ger[] = VERSION_SELECT("FORMAT_CANCEL GER", "Der Formatiervorgang der Memory Card (Speicherkarte)\n in SLOT wurde abgebrochen.", "FORMAT_CANCEL GER");
-static char memcard_caption_format_cancel_fra[] = VERSION_SELECT("FORMAT_CANCEL FRA", "Le formatage de la Memory Card (carte m\351moire)\n dans le SLOT a \351t\351 annul\351.", "FORMAT_CANCEL FRA");
-static char memcard_caption_format_cancel_spa[] = VERSION_SELECT("FORMAT_CANCEL SPA", "Se ha cancelado el formateo de la Memory Card\n (tarjeta de memoria) insertada en la SLOT.", "FORMAT_CANCEL SPA");
-static char memcard_caption_format_cancel_ita[] = VERSION_SELECT("FORMAT_CANCEL ITA", "La formattazione della Memory Card (Scheda Memoria)\n nello SLOT \350 stata annullata.", "FORMAT_CANCEL ITA");
-static char memcard_caption_format_cancel_jpn[64] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n\203t\203H\201[\203}\203b\203g\202\360\222\206[\202\277\202\343]\216~[\202\244\202\265]\202\265\202\334\202\265\202\275\201B";
-static char memcard_caption_noent[VERSION_SELECT(400, 400, 228)] = VERSION_SELECT("The Memory Card in SLOT does not have\nenough free space. F-ZERO GX requires the\nfollowing to save its different types of data:\n(To manage files on the Memory Card,\nplease go to the Nintendo GameCube\nMemory Card management screen.)\nGame Data: 1 File and 4 Blocks\nGarage Data: 1 File and 18 Blocks\nGhost Data: 1 File and 3 Blocks\nEmblem Data: 1 File and 3 Blocks\nReplay Data: 1 File and 3\201`13 Blocks", "The Memory Card in SLOT does not have\nenough free space. F-ZERO GX requires the\nfollowing to save its different types of data:\n(To manage files on the Memory Card,\nplease go to the Nintendo GameCube\nMemory Card management screen.)\nGame Data: 1 File and 4 Blocks\nGarage Data: 1 File and 18 Blocks\nGhost Data: 1 File and 3 Blocks\nEmblem Data: 1 File and 3 Blocks\nReplay Data: 1 File and 3\201`13 Blocks", "There is insufficient space to save\nall types of new files in SLOT. \n\nGAME_NAME requires:\n1 file and 2 blocks to save Game Data\n1 file and 2 to 10 blocks\nto save Replay Data. \nExisting Game Data may be\nloaded and overwritten. \n");
-static char memcard_caption_noent_ger[] = VERSION_SELECT("NOENT GER", "Es befindet sich nicht gen\374gend freier Platz\nauf der Memory Card (Speicherkarte) in SLOT. \nF-ZERO GX ben\366tigt den nachstehenden Platz\nzum Speichern der verschiedenen Dateien\nund Bl\366cke:\nSpielstand-Daten: 1 freie Datei und 4 Bl\366cke\nFuhrpark-Daten: 1 freie Datei und 18 Bl\366cke\nGeist-Daten: 1 freie Datei und 3 Bl\366cke\nAbzeichen-Daten: 1 freie Datei und 3 Bl\366cke\nReplay-Daten: 1 freie Datei und 3 ~ 13 Bl\366cke", "NOENT GER");
-static char memcard_caption_noent_fra[] = VERSION_SELECT("NOENT FRA", "Il n'y a pas assez d'espace libre sur la Memory Card\n(carte m\351moire) dans le SLOT pour sauvegarder tous les\ntypes de fichiers. Les fichiers F-ZERO existants peuvent\n\352tre effac\351s ou remplac\351s. (Pour g\351rer le\ncontenu de votre Memory Card (carte m\351moire), utilisez\nl'Ecran Memory Card (carte m\351moire).) L'espace libre\nn\351cessaire pour sauvegarder les donn\351es varie\nen fonction du type de donn\351es \340 sauvegarder:\nDonn\351es de jeu:   1 fichier et 4 blocs\nDonn\351es du garage:  1 fichier et 18 blocs\nDonn\351es du fant\364me:   1 fichier et 3 blocs\nDonn\351es de l'embl\350me: 1 fichier et 3 blocs\nDonn\351es de la course:   1 fichier et 3\201`13 blocs", "NOENT FRA");
-static char memcard_caption_noent_spa[] = VERSION_SELECT("NOENT SPA", "No hay suficiente espacio libre en la Memory Card\n(tarjeta de memoria) de la SLOT. Para guardar cada\ntipo de datos, F-ZERO GX requiere:\nDatos del juego: 1 archivo y 4 bloques\nDatos del garaje: 1 archivo y 18 bloques\nDatos de nave fantasma: 1 archivo y 3 bloques\nDatos de escudos: 1 archivo y 3 bloques\nDatos de repetici\363n: 1 archivo y de 3 a 13 bloques", "NOENT SPA");
-static char memcard_caption_noent_ita[] = VERSION_SELECT("NOENT ITA", "Lo spazio libero nella Memory Card (Scheda Memoria)\nnello SLOT \350 insufficiente per salvare tutti i nuovi\ntipi di dati. \310 possibile cancellare i dati di F-ZERO\nche si trovano nella Memory Card (Scheda Memoria).\nVai allo schermo Memory Card (Scheda Memoria) del\nNintendo GameCube per organizzare i dati della Memory\nCard (Scheda Memoria).\nDati di gioco: 1 file e 4 blocchi\nDati garage: 1 file and 18 blocchi\nDati fantasma: 1 file and 3 blocchi\nDati simbolo: 1 file and 3 blocchi\nDati replay: 1 file e da 3 a 13 blocchi", "NOENT ITA");
-static char memcard_caption_noent_jpn[592] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\202\310\202\242\202\251\201A\n\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\nF-ZERO GX\202\314\212e[\202\251\202\255]\203t\203@\203C\203\213\202\360\203Z\201[\203u\202\267\202\351\202\311\202\315\n\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\210\310[\202\242]\211\272[\202\251]\202\314\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n  \203Q\201[\203\200\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202S\203u\203\215\203b\203N\n \203K\203\214\201[\203W\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202P\202W\203u\203\215\203b\203N\n \203S\201[\203X\203g\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\203u\203\215\203b\203N\n\203G\203\223\203u\203\214\203\200\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\203u\203\215\203b\203N\n  \203\212\203v\203\214\203C\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\201`\202P\202R\203u\203\215\203b\203N\n";
-static char memcard_caption_noent_file[VERSION_SELECT(228, 228, 172)] = VERSION_SELECT("There is not enough free space on the\nMemory Card in SLOT. To save FILE Data,\nyou need at least 1 file and REQUIRED blocks.\n(To manage files on the Memory Card,\nplease go to the Nintendo GameCube\nMemory Card management screen.)", "There is not enough free space on the\nMemory Card in SLOT. To save FILE Data,\nyou need at least 1 file and REQUIRED blocks.\n(To manage files on the Memory Card,\nplease go to the Nintendo GameCube\nMemory Card management screen.)", "There is insufficient space\nto save this Replay Data. \n\nThis Replay Data requires\n1 file and REQUIRED blocks to save. \nThere are no files available\non this Memory Card. ");
-static char memcard_caption_noent_file_ger[] = VERSION_SELECT("NOENT GER", "Es befindet sich nicht gen\374gend freier Platz auf\nder Memory Card (Speicherkarte) in SLOT. Um FILE-Daten\nzu speichern, werden mindestens 1 Datei und REQUIRED Bl\366cke\nben\366tigt. Bitte rufe den Memory Card (Speicherkarten)-\nBildschirm deines Nintendo GameCube auf, um die Inhalte\nder Memory Card zu verwalten.", "NOENT GER");
-static char memcard_caption_noent_file_fra[] = VERSION_SELECT("NOENT FRA", "Il n'y a pas assez d'espace libre sur  la Memory Card\n(carte m\351moire) dans le SLOT. 1 fichier et REQUIRED blocs\nsont n\351cessaires pour sauvegarder les donn\351es FILE.\nPour g\351rer le contenu de votre Memory Card (carte\nm\351moire), utilisez l'Ecran Memory Card (carte m\351moire).", "NOENT FRA");
-static char memcard_caption_noent_file_spa[] = VERSION_SELECT("NOENT SPA", "No hay suficiente espacio libre en la Memory Card (tarjeta\nde memoria). Para guardar los datos FILE, se requiere el\nmenos 1 archivo y REQUIRED bloques. Ve a la pantalla Memory\nCard (tarjeta de memoria) para reorganizar el contenido de\nla Memory Card.", "NOENT SPA");
-static char memcard_caption_noent_file_ita[] = VERSION_SELECT("NOENT ITA", "Lo spazio libero nella Memory Card (Scheda Memoria)\nnello SLOT \350 insufficiente. Per salvare F-ZERO GX sono\nnecessari 1 file e REQUIRED blocchi. Vai allo schermo Memory\nCard (Scheda Memoria) del Nintendo GameCube per\norganizzare i dati della Memory Card.", "NOENT ITA");
-static char memcard_caption_noent_file_jpn[348] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\202\310\202\242\202\251\201A\n\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\nFILE\203f\201[\203^\202\360\203Z\201[\203u\202\267\202\351\202\311\202\315\n\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\203t\203@\203C\203\2131\202\302\202\306REQUIRED\203u\203\215\203b\203N\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n";
-static char memcard_caption_insspace[VERSION_SELECT(400, 400, 228)] = VERSION_SELECT("The Memory Card in SLOT does not have\nenough free space. F-ZERO GX requires the\nfollowing to save its different types of data:\n(To manage files on the Memory Card,\nplease go to the Nintendo GameCube\nMemory Card management screen.)\nGame Data: 1 File and 4 Blocks\nGarage Data: 1 File and 18 Blocks\nGhost Data: 1 File and 3 Blocks\nEmblem Data: 1 File and 3 Blocks\nReplay Data: 1 File and 3\201`13 Blocks", "The Memory Card in SLOT does not have\nenough free space. F-ZERO GX requires the\nfollowing to save its different types of data:\n(To manage files on the Memory Card,\nplease go to the Nintendo GameCube\nMemory Card management screen.)\nGame Data: 1 File and 4 Blocks\nGarage Data: 1 File and 18 Blocks\nGhost Data: 1 File and 3 Blocks\nEmblem Data: 1 File and 3 Blocks\nReplay Data: 1 File and 3\201`13 Blocks", "There is insufficient space to save\nall types of new files in SLOT. \n\nGAME_NAME requires:\n1 file and 2 blocks to save Game Data\n1 file and 2 to 10 blocks\nto save Replay Data. \nExisting Game Data may be\nloaded and overwritten. \n");
-static char memcard_caption_insspace_ger[] = VERSION_SELECT("INSSPACE GER", "Es befindet sich nicht gen\374gend freier Platz auf der Memory Card\n(Speicherkarte) in SLOT, um alle neuen Dateien zu speichern.\nBereits bestehende F-ZERO Dateien k\366nnten evtl. gel\366scht oder\n\374berschrieben werden. (Bitte rufe den Memory Card (Speicherkarten)-\nBildschirm deines Nintendo GameCube auf, um die Inhalte der Memory\nCard (Speicherkarte) zu verwalten.) Um eine neue Datei anzulegen,\nwird die nachstehende Anzahl an freien Dateien und Bl\366cken ben\366tigt.\nSpielstand-Daten: 1 freie Datei und 4 Bl\366cke\nFuhrpark-Daten: 1 freie Datei und 18 Bl\366cke\nGeist-Daten: 1 freie Datei und 3 Bl\366cke\nAbzeichen-Daten: 1 freie Datei und 3 Bl\366cke\nReplay-Daten: 1 freie Datei und 3 ~ 13 Bl\366cke", "INSSPACE GER");
-static char memcard_caption_insspace_fra[] = VERSION_SELECT("INSSPACE FRA", "Il n'y a pas assez d'espace libre sur la Memory Card (carte m\351moire)\ndans le SLOT pour sauvegarder tous les types de fichiers. Les fichiers\nF-ZERO existants peuvent \352tre effac\351s ou remplac\351s. (Pour\ng\351rer le contenu de votre Memory Card (carte m\351moire), utilisez\nl'Ecran Memory Card (carte m\351moire.) L'espace libre n\351cessaire\npour sauvegarder les donn\351es varie en fonction\ndu type de donn\351es \340 sauvegarder:\nDonn\351es de jeu:   1 fichier et 4 blocs\nDonn\351es du garage:  1 fichier et 18 blocs\nDonn\351es du fant\364me:   1 fichier et 3 blocs\nDonn\351es de l'embl\350me: 1 fichier et 3 blocs\nDonn\351es de la course:   1 fichier et 3\201`13 blocs", "INSSPACE FRA");
-static char memcard_caption_insspace_spa[] = VERSION_SELECT("INSSPACE SPA", "No hay suficiente espacio libre en la Memory Card (tarjeta de memoria).\nEs posible que se borren o sobrescriban archivos existentes de F-ZERO.\nPara reorganizar el contenido de la Memory Card (tarjeta de memoria),\nve a la pantalla Memory Card (tarjeta de memoria) de la consola\nNintendo GameCube. Para guardar nuevos datos, se requiere el siguiente\nn\372mero de archivos y bloques libres:\nDatos del juego: 1archivo y 4 bloques\nDatos del garaje: 1archivo y 18 bloques\nDatos de nave fantasma: 1archivo y 3 bloques\nDatos de escudos: 1archivo y 3 bloques\nDatos de repetici\363n: 1archivo y de 3 a 13 bloques", "INSSPACE SPA");
-static char memcard_caption_insspace_ita[] = VERSION_SELECT("INSSPACE ITA", "Lo spazio libero nella Memory Card (Scheda Memoria) nello SLOT\n\350 insufficiente per salvare tutti i nuovi tipi di dati. \310 possibile\ncancellare i dati di F-ZERO che si trovano nella Memory Card\n(Scheda Memoria). Vai allo schermo Memory Card (Scheda Memoria) del\nNintendo GameCube per organizzare i dati della Memory Card\n(Scheda Memoria). \nDati di gioco: 1 file e 4 blocchi\nDati garage: 1 file e 18 blocchi\nDati fantasma: 1 file e 3 blocchi\nDati simbolo: 1 file e 3 blocchi\nDati replay: 1 file e da 3 a 13 blocchi", "INSSPACE ITA");
-static char memcard_caption_insspace_jpn[592] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\202\310\202\242\202\251\201A\n\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\nF-ZERO GX\202\314\212e[\202\251\202\255]\203t\203@\203C\203\213\202\360\203Z\201[\203u\202\267\202\351\202\311\202\315\n\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\210\310[\202\242]\211\272[\202\251]\202\314\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n  \203Q\201[\203\200\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202S\203u\203\215\203b\203N\n \203K\203\214\201[\203W\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202P\202W\203u\203\215\203b\203N\n \203S\201[\203X\203g\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\203u\203\215\203b\203N\n\203G\203\223\203u\203\214\203\200\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\203u\203\215\203b\203N\n  \203\212\203v\203\214\203C\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\201`\202P\202R\203u\203\215\203b\203N\n";
-static char memcard_caption_insspace_replay[VERSION_SELECT(228, 228, 176)] = VERSION_SELECT("The Memory Card in SLOT does not\nhave enough free space. At least 1 file\nand REQUIRED blocks are needed to save\nFILE Data. (To manage files on the Memory\nCard, please go to the Nintendo GameCube\nMemory Card management screen.)", "The Memory Card in SLOT does not\nhave enough free space. At least 1 file\nand REQUIRED blocks are needed to save\nFILE Data. (To manage files on the Memory\nCard, please go to the Nintendo GameCube\nMemory Card management screen.)", "There is insufficient space\nto save this Replay Data. \n\nThis Replay Data requires\n1 file and REQUIRED blocks to save. \nThere are FREE block(s) available\non this Memory Card. ");
-static char memcard_caption_insspace_replay_ger[] = VERSION_SELECT("INSSPACE_REPLAY GER", "Es befindet sich nicht gen\374gend freier Platz auf der Memory\nCard (Speicherkarte) in SLOT. Um FILE-Daten zu speichern,\nwerden mindestens 1 Datei und REQUIRED Bl\366cke ben\366tigt.\nBitte rufe den Memory Card (Speicherkarten)-Bildschirm deines\nNintendo GameCube auf, um die Inhalte der Memory Card\n(Speicherkarte) zu verwalten.", "INSSPACE_REPLAY GER");
-static char memcard_caption_insspace_replay_fra[] = VERSION_SELECT("INSSPACE_REPLAY FRA", "Il n'y a pas assez d'espace libre sur  la Memory Card\n(carte m\351moire) dans le SLOT. 1 fichier et REQUIRED blocs\nsont n\351cessaires pour sauvegarder les donn\351es FILE.\nPour g\351rer le contenu de votre Memory Card (carte m\351moire),\nutilisez l'Ecran Memory Card (carte m\351moire).", "INSSPACE_REPLAY FRA");
-static char memcard_caption_insspace_replay_spa[] = VERSION_SELECT("INSSPACE_REPLAY SPA", "No hay suficiente espacio libre en la Memory Card (tarjeta de\nmemoria). Para guardar los datos FILE, se requiere el menos 1 archivo\ny REQUIRED bloques. Ve a la pantalla Memory Card (tarjeta de memoria)\npara reorganizar el contenido de la Memory Card.", "INSSPACE_REPLAY SPA");
-static char memcard_caption_insspace_replay_ita[] = VERSION_SELECT("INSSPACE_REPLAY ITA", "Lo spazio libero nella Memory Card (Scheda Memoria)\nnello SLOT \350 insufficiente. Per salvare F-ZERO GX sono\nnecessari 1 file e REQUIRED blocchi. Vai allo schermo Memory\nCard (Scheda Memoria) del Nintendo GameCube per\norganizzare i dati della Memory Card.", "INSSPACE_REPLAY ITA");
-static char memcard_caption_insspace_replay_jpn[348] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\202\310\202\242\202\251\201A\n\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\nFILE\203f\201[\203^\202\360\203Z\201[\203u\202\267\202\351\202\311\202\315\n\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\203t\203@\203C\203\2131\202\302\202\306REQUIRED\203u\203\215\203b\203N\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n";
-static char memcard_caption_overwrite_query[VERSION_SELECT(84, 84, 44)] = VERSION_SELECT("There is already FILE Data\non the Memory Card in SLOT.\nOK to save over this data?", "There is already FILE Data\non the Memory Card in SLOT.\nOK to save over this data?", "The FILE Data exists in SLOT. \nOverwrite\077");
-static char memcard_caption_overwrite_query_ger[] = VERSION_SELECT("OVERWRITE_QUERY GER", "Auf der Memory Card (Speicherkarte) in SLOT\nsind bereits Fuhrpark-Daten vorhanden.\nIst es in Ordnung, diese Daten zu \374berschreiben\077", "OVERWRITE_QUERY GER");
-static char memcard_caption_overwrite_query_fra[] = VERSION_SELECT("OVERWRITE_QUERY FRA", "La Memory Card (carte m\351moire) dans le\n SLOT contient d\351j\340 des donn\351es FILE.\nRemplacer la sauvegarde existante\077", "OVERWRITE_QUERY FRA");
-static char memcard_caption_overwrite_query_spa[] = VERSION_SELECT("OVERWRITE_QUERY SPA", "La Memory Card (tarjeta de memoria) de la\nSLOT ya contiene datos FILE.\n\277Deseas sobrescribirlos\077", "OVERWRITE_QUERY SPA");
-static char memcard_caption_overwrite_query_ita[] = VERSION_SELECT("OVERWRITE_QUERY ITA", "La Memory Card (Scheda Memoria) nello\n SLOT contiene gi\340 dati FILE.\n Vuoi sovrascrivere i dati presenti\077", "OVERWRITE_QUERY ITA");
-static char memcard_caption_overwrite_query_jpn[96] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\n\202\267\202\305\202\311FILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\267\201B\n\217\343[\202\244\202\355]\217\221[\202\252]\202\253\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H";
-static char memcard_caption_overwrite_cancel[VERSION_SELECT(40, 40, 32)] = VERSION_SELECT("The FILE Data overwrite\nwas canceled.", "The FILE Data overwrite\nwas canceled.", "Stopped saving over FILE Data. ");
-static char memcard_caption_overwrite_cancel_ger[] = VERSION_SELECT("OVERWRITE_CANCEL GER", "Das \334berschreiben der\n FILE-Daten wurde abgebrochen.", "OVERWRITE_CANCEL GER");
-static char memcard_caption_overwrite_cancel_fra[] = VERSION_SELECT("OVERWRITE_CANCEL FRA", "Le remplacement des donn\351es\n FILE a \351t\351 annul\351.", "OVERWRITE_CANCEL FRA");
-static char memcard_caption_overwrite_cancel_spa[] = VERSION_SELECT("OVERWRITE_CANCEL SPA", "No se han sobrescrito\n los datos FILE.", "OVERWRITE_CANCEL SPA");
-static char memcard_caption_overwrite_cancel_ita[] = VERSION_SELECT("OVERWRITE_CANCEL ITA", "La sovrascrittura dei dati\n FILE \350 stata annullata.", "OVERWRITE_CANCEL ITA");
-static char memcard_caption_overwrite_cancel_jpn[60] = "FILE\203f\201[\203^\202\314\n\217\343[\202\244\202\355]\217\221[\202\252]\202\253\202\360\222\206[\202\277\202\343]\216~[\202\244\202\265]\202\265\202\334\202\265\202\275\201B";
-static char memcard_caption_save_end[VERSION_SELECT(52, 52, 56)] = VERSION_SELECT("FILE Data was saved to\nthe Memory Card in SLOT. ", "FILE Data was saved to\nthe Memory Card in SLOT. ", "Finished saving FILE Data\ninto Memory Card in SLOT. ");
-static char memcard_caption_save_end_ger[] = VERSION_SELECT("SAVE_END GER", "Die FILE-Daten wurden auf\ndie Memory Card (Speicherkarte)\nin SLOT gespeichert.", "SAVE_END GER");
-static char memcard_caption_save_end_fra[] = VERSION_SELECT("SAVE_END FRA", "Les donn\351es FILE ont \351t\351\n sauvegard\351es sur la Memory Card\n (carte m\351moire) dans le SLOT.", "SAVE_END FRA");
-static char memcard_caption_save_end_spa[] = VERSION_SELECT("SAVE_END SPA", "Se han guardado los datos FILE\n en la Memory Card (tarjeta\n de memoria) de la SLOT.", "SAVE_END SPA");
-static char memcard_caption_save_end_ita[] = VERSION_SELECT("SAVE_END ITA", "I dati FILE sono stati salvati\n nella Memory Card (Scheda\n Memoria) nello SLOT.", "SAVE_END ITA");
-static char memcard_caption_save_end_jpn[64] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\326\nFILE\203f\201[\203^\202\314\203Z\201[\203u\202\252\217I[\202\250]\202\355\202\350\202\334\202\265\202\275\201B";
+static char memcard_caption_format_cancel[VERSION_SELECT(60, 60, 44)] =
+    VERSION_SELECT("Formatting of the Memory Card in SLOT\nhas been cancelled.",
+        "Formatting of the Memory Card in SLOT\nhas been cancelled.", "Stopped formatting Memory Card\nin SLOT. ");
+static char memcard_caption_format_cancel_ger[] = VERSION_SELECT("FORMAT_CANCEL GER",
+    "Der Formatiervorgang der Memory Card (Speicherkarte)\n in SLOT wurde abgebrochen.", "FORMAT_CANCEL GER");
+static char memcard_caption_format_cancel_fra[] = VERSION_SELECT("FORMAT_CANCEL FRA",
+    "Le formatage de la Memory Card (carte m\351moire)\n dans le SLOT a \351t\351 annul\351.", "FORMAT_CANCEL FRA");
+static char memcard_caption_format_cancel_spa[] = VERSION_SELECT("FORMAT_CANCEL SPA",
+    "Se ha cancelado el formateo de la Memory Card\n (tarjeta de memoria) insertada en la SLOT.", "FORMAT_CANCEL SPA");
+static char memcard_caption_format_cancel_ita[] = VERSION_SELECT("FORMAT_CANCEL ITA",
+    "La formattazione della Memory Card (Scheda Memoria)\n nello SLOT \350 stata annullata.", "FORMAT_CANCEL ITA");
+static char memcard_caption_format_cancel_jpn[64] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n"
+    "\203t\203H\201[\203}\203b\203g\202\360\222\206[\202\277\202\343]\216~[\202\244\202\265]\202\265\202\334\202\265\202\275\201B";
+static char memcard_caption_noent[VERSION_SELECT(400, 400, 228)] =
+    VERSION_SELECT("The Memory Card in SLOT does not have\nenough free space. F-ZERO GX requires the\n"
+                   "following to save its different types of data:\n(To manage files on the Memory Card,\n"
+                   "please go to the Nintendo GameCube\nMemory Card management screen.)\n"
+                   "Game Data: 1 File and 4 Blocks\nGarage Data: 1 File and 18 Blocks\n"
+                   "Ghost Data: 1 File and 3 Blocks\nEmblem Data: 1 File and 3 Blocks\n"
+                   "Replay Data: 1 File and 3\201`13 Blocks",
+        "The Memory Card in SLOT does not have\nenough free space. F-ZERO GX requires the\n"
+        "following to save its different types of data:\n(To manage files on the Memory Card,\n"
+        "please go to the Nintendo GameCube\nMemory Card management screen.)\n"
+        "Game Data: 1 File and 4 Blocks\nGarage Data: 1 File and 18 Blocks\n"
+        "Ghost Data: 1 File and 3 Blocks\nEmblem Data: 1 File and 3 Blocks\n"
+        "Replay Data: 1 File and 3\201`13 Blocks",
+        "There is insufficient space to save\nall types of new files in SLOT. \n\nGAME_NAME requires:\n"
+        "1 file and 2 blocks to save Game Data\n1 file and 2 to 10 blocks\nto save Replay Data. \n"
+        "Existing Game Data may be\nloaded and overwritten. \n");
+static char memcard_caption_noent_ger[] = VERSION_SELECT("NOENT GER",
+    "Es befindet sich nicht gen\374gend freier Platz\nauf der Memory Card (Speicherkarte) in SLOT. \n"
+    "F-ZERO GX ben\366tigt den nachstehenden Platz\nzum Speichern der verschiedenen Dateien\n"
+    "und Bl\366cke:\nSpielstand-Daten: 1 freie Datei und 4 Bl\366cke\n"
+    "Fuhrpark-Daten: 1 freie Datei und 18 Bl\366cke\nGeist-Daten: 1 freie Datei und 3 Bl\366cke\n"
+    "Abzeichen-Daten: 1 freie Datei und 3 Bl\366cke\nReplay-Daten: 1 freie Datei und 3 ~ 13 Bl\366cke",
+    "NOENT GER");
+static char memcard_caption_noent_fra[] = VERSION_SELECT("NOENT FRA",
+    "Il n'y a pas assez d'espace libre sur la Memory Card\n"
+    "(carte m\351moire) dans le SLOT pour sauvegarder tous les\n"
+    "types de fichiers. Les fichiers F-ZERO existants peuvent\n"
+    "\352tre effac\351s ou remplac\351s. (Pour g\351rer le\n"
+    "contenu de votre Memory Card (carte m\351moire), utilisez\n"
+    "l'Ecran Memory Card (carte m\351moire).) L'espace libre\n"
+    "n\351cessaire pour sauvegarder les donn\351es varie\n"
+    "en fonction du type de donn\351es \340 sauvegarder:\nDonn\351es de jeu:   1 fichier et 4 blocs\n"
+    "Donn\351es du garage:  1 fichier et 18 blocs\nDonn\351es du fant\364me:   1 fichier et 3 blocs\n"
+    "Donn\351es de l'embl\350me: 1 fichier et 3 blocs\n"
+    "Donn\351es de la course:   1 fichier et 3\201`13 blocs",
+    "NOENT FRA");
+static char memcard_caption_noent_spa[] = VERSION_SELECT("NOENT SPA",
+    "No hay suficiente espacio libre en la Memory Card\n"
+    "(tarjeta de memoria) de la SLOT. Para guardar cada\ntipo de datos, F-ZERO GX requiere:\n"
+    "Datos del juego: 1 archivo y 4 bloques\nDatos del garaje: 1 archivo y 18 bloques\n"
+    "Datos de nave fantasma: 1 archivo y 3 bloques\nDatos de escudos: 1 archivo y 3 bloques\n"
+    "Datos de repetici\363n: 1 archivo y de 3 a 13 bloques",
+    "NOENT SPA");
+static char memcard_caption_noent_ita[] = VERSION_SELECT("NOENT ITA",
+    "Lo spazio libero nella Memory Card (Scheda Memoria)\n"
+    "nello SLOT \350 insufficiente per salvare tutti i nuovi\n"
+    "tipi di dati. \310 possibile cancellare i dati di F-ZERO\n"
+    "che si trovano nella Memory Card (Scheda Memoria).\n"
+    "Vai allo schermo Memory Card (Scheda Memoria) del\n"
+    "Nintendo GameCube per organizzare i dati della Memory\nCard (Scheda Memoria).\n"
+    "Dati di gioco: 1 file e 4 blocchi\nDati garage: 1 file and 18 blocchi\n"
+    "Dati fantasma: 1 file and 3 blocchi\nDati simbolo: 1 file and 3 blocchi\n"
+    "Dati replay: 1 file e da 3 a 13 blocchi",
+    "NOENT ITA");
+static char memcard_caption_noent_jpn[592] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\202\310\202\242\202\251\201A\n"
+    "\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\n"
+    "F-ZERO GX\202\314\212e[\202\251\202\255]\203t\203@\203C\203\213\202\360\203Z\201[\203u\202\267\202\351\202\311\202\315\n"
+    "\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\210\310[\202\242]\211\272[\202\251]\202\314\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n"
+    "(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n"
+    "\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n"
+    "  \203Q\201[\203\200\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202S\203u\203\215\203b\203N\n"
+    " \203K\203\214\201[\203W\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202P\202W\203u\203\215\203b\203N\n"
+    " \203S\201[\203X\203g\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\203u\203\215\203b\203N\n"
+    "\203G\203\223\203u\203\214\203\200\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\203u\203\215\203b\203N\n"
+    "  \203\212\203v\203\214\203C\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\201`\202P\202R\203u\203\215\203b\203N\n";
+static char memcard_caption_noent_file[VERSION_SELECT(228, 228, 172)] =
+    VERSION_SELECT("There is not enough free space on the\nMemory Card in SLOT. To save FILE Data,\n"
+                   "you need at least 1 file and REQUIRED blocks.\n(To manage files on the Memory Card,\n"
+                   "please go to the Nintendo GameCube\nMemory Card management screen.)",
+        "There is not enough free space on the\nMemory Card in SLOT. To save FILE Data,\n"
+        "you need at least 1 file and REQUIRED blocks.\n(To manage files on the Memory Card,\n"
+        "please go to the Nintendo GameCube\nMemory Card management screen.)",
+        "There is insufficient space\nto save this Replay Data. \n\nThis Replay Data requires\n"
+        "1 file and REQUIRED blocks to save. \nThere are no files available\non this Memory Card. ");
+static char memcard_caption_noent_file_ger[] = VERSION_SELECT("NOENT GER",
+    "Es befindet sich nicht gen\374gend freier Platz auf\n"
+    "der Memory Card (Speicherkarte) in SLOT. Um FILE-Daten\n"
+    "zu speichern, werden mindestens 1 Datei und REQUIRED Bl\366cke\n"
+    "ben\366tigt. Bitte rufe den Memory Card (Speicherkarten)-\n"
+    "Bildschirm deines Nintendo GameCube auf, um die Inhalte\nder Memory Card zu verwalten.",
+    "NOENT GER");
+static char memcard_caption_noent_file_fra[] = VERSION_SELECT("NOENT FRA",
+    "Il n'y a pas assez d'espace libre sur  la Memory Card\n"
+    "(carte m\351moire) dans le SLOT. 1 fichier et REQUIRED blocs\n"
+    "sont n\351cessaires pour sauvegarder les donn\351es FILE.\n"
+    "Pour g\351rer le contenu de votre Memory Card (carte\n"
+    "m\351moire), utilisez l'Ecran Memory Card (carte m\351moire).",
+    "NOENT FRA");
+static char memcard_caption_noent_file_spa[] = VERSION_SELECT("NOENT SPA",
+    "No hay suficiente espacio libre en la Memory Card (tarjeta\n"
+    "de memoria). Para guardar los datos FILE, se requiere el\n"
+    "menos 1 archivo y REQUIRED bloques. Ve a la pantalla Memory\n"
+    "Card (tarjeta de memoria) para reorganizar el contenido de\nla Memory Card.",
+    "NOENT SPA");
+static char memcard_caption_noent_file_ita[] = VERSION_SELECT("NOENT ITA",
+    "Lo spazio libero nella Memory Card (Scheda Memoria)\n"
+    "nello SLOT \350 insufficiente. Per salvare F-ZERO GX sono\n"
+    "necessari 1 file e REQUIRED blocchi. Vai allo schermo Memory\n"
+    "Card (Scheda Memoria) del Nintendo GameCube per\norganizzare i dati della Memory Card.",
+    "NOENT ITA");
+static char memcard_caption_noent_file_jpn[348] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\202\310\202\242\202\251\201A\n"
+    "\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\n"
+    "FILE\203f\201[\203^\202\360\203Z\201[\203u\202\267\202\351\202\311\202\315\n"
+    "\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\203t\203@\203C\203\2131\202\302\202\306REQUIRED\203u\203\215\203b\203N\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n"
+    "(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n"
+    "\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n";
+static char memcard_caption_insspace[VERSION_SELECT(400, 400, 228)] =
+    VERSION_SELECT("The Memory Card in SLOT does not have\nenough free space. F-ZERO GX requires the\n"
+                   "following to save its different types of data:\n(To manage files on the Memory Card,\n"
+                   "please go to the Nintendo GameCube\nMemory Card management screen.)\n"
+                   "Game Data: 1 File and 4 Blocks\nGarage Data: 1 File and 18 Blocks\n"
+                   "Ghost Data: 1 File and 3 Blocks\nEmblem Data: 1 File and 3 Blocks\n"
+                   "Replay Data: 1 File and 3\201`13 Blocks",
+        "The Memory Card in SLOT does not have\nenough free space. F-ZERO GX requires the\n"
+        "following to save its different types of data:\n(To manage files on the Memory Card,\n"
+        "please go to the Nintendo GameCube\nMemory Card management screen.)\n"
+        "Game Data: 1 File and 4 Blocks\nGarage Data: 1 File and 18 Blocks\n"
+        "Ghost Data: 1 File and 3 Blocks\nEmblem Data: 1 File and 3 Blocks\n"
+        "Replay Data: 1 File and 3\201`13 Blocks",
+        "There is insufficient space to save\nall types of new files in SLOT. \n\nGAME_NAME requires:\n"
+        "1 file and 2 blocks to save Game Data\n1 file and 2 to 10 blocks\nto save Replay Data. \n"
+        "Existing Game Data may be\nloaded and overwritten. \n");
+static char memcard_caption_insspace_ger[] = VERSION_SELECT("INSSPACE GER",
+    "Es befindet sich nicht gen\374gend freier Platz auf der Memory Card\n"
+    "(Speicherkarte) in SLOT, um alle neuen Dateien zu speichern.\n"
+    "Bereits bestehende F-ZERO Dateien k\366nnten evtl. gel\366scht oder\n"
+    "\374berschrieben werden. (Bitte rufe den Memory Card (Speicherkarten)-\n"
+    "Bildschirm deines Nintendo GameCube auf, um die Inhalte der Memory\n"
+    "Card (Speicherkarte) zu verwalten.) Um eine neue Datei anzulegen,\n"
+    "wird die nachstehende Anzahl an freien Dateien und Bl\366cken ben\366tigt.\n"
+    "Spielstand-Daten: 1 freie Datei und 4 Bl\366cke\nFuhrpark-Daten: 1 freie Datei und 18 Bl\366cke\n"
+    "Geist-Daten: 1 freie Datei und 3 Bl\366cke\nAbzeichen-Daten: 1 freie Datei und 3 Bl\366cke\n"
+    "Replay-Daten: 1 freie Datei und 3 ~ 13 Bl\366cke",
+    "INSSPACE GER");
+static char memcard_caption_insspace_fra[] = VERSION_SELECT("INSSPACE FRA",
+    "Il n'y a pas assez d'espace libre sur la Memory Card (carte m\351moire)\n"
+    "dans le SLOT pour sauvegarder tous les types de fichiers. Les fichiers\n"
+    "F-ZERO existants peuvent \352tre effac\351s ou remplac\351s. (Pour\n"
+    "g\351rer le contenu de votre Memory Card (carte m\351moire), utilisez\n"
+    "l'Ecran Memory Card (carte m\351moire.) L'espace libre n\351cessaire\n"
+    "pour sauvegarder les donn\351es varie en fonction\ndu type de donn\351es \340 sauvegarder:\n"
+    "Donn\351es de jeu:   1 fichier et 4 blocs\nDonn\351es du garage:  1 fichier et 18 blocs\n"
+    "Donn\351es du fant\364me:   1 fichier et 3 blocs\n"
+    "Donn\351es de l'embl\350me: 1 fichier et 3 blocs\n"
+    "Donn\351es de la course:   1 fichier et 3\201`13 blocs",
+    "INSSPACE FRA");
+static char memcard_caption_insspace_spa[] = VERSION_SELECT("INSSPACE SPA",
+    "No hay suficiente espacio libre en la Memory Card (tarjeta de memoria).\n"
+    "Es posible que se borren o sobrescriban archivos existentes de F-ZERO.\n"
+    "Para reorganizar el contenido de la Memory Card (tarjeta de memoria),\n"
+    "ve a la pantalla Memory Card (tarjeta de memoria) de la consola\n"
+    "Nintendo GameCube. Para guardar nuevos datos, se requiere el siguiente\n"
+    "n\372mero de archivos y bloques libres:\nDatos del juego: 1archivo y 4 bloques\n"
+    "Datos del garaje: 1archivo y 18 bloques\nDatos de nave fantasma: 1archivo y 3 bloques\n"
+    "Datos de escudos: 1archivo y 3 bloques\nDatos de repetici\363n: 1archivo y de 3 a 13 bloques",
+    "INSSPACE SPA");
+static char memcard_caption_insspace_ita[] = VERSION_SELECT("INSSPACE ITA",
+    "Lo spazio libero nella Memory Card (Scheda Memoria) nello SLOT\n"
+    "\350 insufficiente per salvare tutti i nuovi tipi di dati. \310 possibile\n"
+    "cancellare i dati di F-ZERO che si trovano nella Memory Card\n"
+    "(Scheda Memoria). Vai allo schermo Memory Card (Scheda Memoria) del\n"
+    "Nintendo GameCube per organizzare i dati della Memory Card\n(Scheda Memoria). \n"
+    "Dati di gioco: 1 file e 4 blocchi\nDati garage: 1 file e 18 blocchi\n"
+    "Dati fantasma: 1 file e 3 blocchi\nDati simbolo: 1 file e 3 blocchi\n"
+    "Dati replay: 1 file e da 3 a 13 blocchi",
+    "INSSPACE ITA");
+static char memcard_caption_insspace_jpn[592] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\202\310\202\242\202\251\201A\n"
+    "\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\n"
+    "F-ZERO GX\202\314\212e[\202\251\202\255]\203t\203@\203C\203\213\202\360\203Z\201[\203u\202\267\202\351\202\311\202\315\n"
+    "\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\210\310[\202\242]\211\272[\202\251]\202\314\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n"
+    "(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n"
+    "\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n"
+    "  \203Q\201[\203\200\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202S\203u\203\215\203b\203N\n"
+    " \203K\203\214\201[\203W\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202P\202W\203u\203\215\203b\203N\n"
+    " \203S\201[\203X\203g\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\203u\203\215\203b\203N\n"
+    "\203G\203\223\203u\203\214\203\200\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\203u\203\215\203b\203N\n"
+    "  \203\212\203v\203\214\203C\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\201`\202P\202R\203u\203\215\203b\203N\n";
+static char memcard_caption_insspace_replay[VERSION_SELECT(228, 228, 176)] =
+    VERSION_SELECT("The Memory Card in SLOT does not\nhave enough free space. At least 1 file\n"
+                   "and REQUIRED blocks are needed to save\nFILE Data. (To manage files on the Memory\n"
+                   "Card, please go to the Nintendo GameCube\nMemory Card management screen.)",
+        "The Memory Card in SLOT does not\nhave enough free space. At least 1 file\n"
+        "and REQUIRED blocks are needed to save\nFILE Data. (To manage files on the Memory\n"
+        "Card, please go to the Nintendo GameCube\nMemory Card management screen.)",
+        "There is insufficient space\nto save this Replay Data. \n\nThis Replay Data requires\n"
+        "1 file and REQUIRED blocks to save. \nThere are FREE block(s) available\non this Memory Card. ");
+static char memcard_caption_insspace_replay_ger[] = VERSION_SELECT("INSSPACE_REPLAY GER",
+    "Es befindet sich nicht gen\374gend freier Platz auf der Memory\n"
+    "Card (Speicherkarte) in SLOT. Um FILE-Daten zu speichern,\n"
+    "werden mindestens 1 Datei und REQUIRED Bl\366cke ben\366tigt.\n"
+    "Bitte rufe den Memory Card (Speicherkarten)-Bildschirm deines\n"
+    "Nintendo GameCube auf, um die Inhalte der Memory Card\n(Speicherkarte) zu verwalten.",
+    "INSSPACE_REPLAY GER");
+static char memcard_caption_insspace_replay_fra[] = VERSION_SELECT("INSSPACE_REPLAY FRA",
+    "Il n'y a pas assez d'espace libre sur  la Memory Card\n"
+    "(carte m\351moire) dans le SLOT. 1 fichier et REQUIRED blocs\n"
+    "sont n\351cessaires pour sauvegarder les donn\351es FILE.\n"
+    "Pour g\351rer le contenu de votre Memory Card (carte m\351moire),\n"
+    "utilisez l'Ecran Memory Card (carte m\351moire).",
+    "INSSPACE_REPLAY FRA");
+static char memcard_caption_insspace_replay_spa[] = VERSION_SELECT("INSSPACE_REPLAY SPA",
+    "No hay suficiente espacio libre en la Memory Card (tarjeta de\n"
+    "memoria). Para guardar los datos FILE, se requiere el menos 1 archivo\n"
+    "y REQUIRED bloques. Ve a la pantalla Memory Card (tarjeta de memoria)\n"
+    "para reorganizar el contenido de la Memory Card.",
+    "INSSPACE_REPLAY SPA");
+static char memcard_caption_insspace_replay_ita[] = VERSION_SELECT("INSSPACE_REPLAY ITA",
+    "Lo spazio libero nella Memory Card (Scheda Memoria)\n"
+    "nello SLOT \350 insufficiente. Per salvare F-ZERO GX sono\n"
+    "necessari 1 file e REQUIRED blocchi. Vai allo schermo Memory\n"
+    "Card (Scheda Memoria) del Nintendo GameCube per\norganizzare i dati della Memory Card.",
+    "INSSPACE_REPLAY ITA");
+static char memcard_caption_insspace_replay_jpn[348] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\202\310\202\242\202\251\201A\n"
+    "\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\n"
+    "FILE\203f\201[\203^\202\360\203Z\201[\203u\202\267\202\351\202\311\202\315\n"
+    "\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\203t\203@\203C\203\2131\202\302\202\306REQUIRED\203u\203\215\203b\203N\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n"
+    "(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n"
+    "\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n";
+static char memcard_caption_overwrite_query[VERSION_SELECT(84, 84, 44)] =
+    VERSION_SELECT("There is already FILE Data\non the Memory Card in SLOT.\nOK to save over this data?",
+        "There is already FILE Data\non the Memory Card in SLOT.\nOK to save over this data?",
+        "The FILE Data exists in SLOT. \nOverwrite\077");
+static char memcard_caption_overwrite_query_ger[] = VERSION_SELECT("OVERWRITE_QUERY GER",
+    "Auf der Memory Card (Speicherkarte) in SLOT\nsind bereits Fuhrpark-Daten vorhanden.\n"
+    "Ist es in Ordnung, diese Daten zu \374berschreiben\077",
+    "OVERWRITE_QUERY GER");
+static char memcard_caption_overwrite_query_fra[] = VERSION_SELECT("OVERWRITE_QUERY FRA",
+    "La Memory Card (carte m\351moire) dans le\n SLOT contient d\351j\340 des donn\351es FILE.\n"
+    "Remplacer la sauvegarde existante\077",
+    "OVERWRITE_QUERY FRA");
+static char memcard_caption_overwrite_query_spa[] = VERSION_SELECT("OVERWRITE_QUERY SPA",
+    "La Memory Card (tarjeta de memoria) de la\nSLOT ya contiene datos FILE.\n"
+    "\277Deseas sobrescribirlos\077",
+    "OVERWRITE_QUERY SPA");
+static char memcard_caption_overwrite_query_ita[] = VERSION_SELECT("OVERWRITE_QUERY ITA",
+    "La Memory Card (Scheda Memoria) nello\n SLOT contiene gi\340 dati FILE.\n"
+    " Vuoi sovrascrivere i dati presenti\077",
+    "OVERWRITE_QUERY ITA");
+static char memcard_caption_overwrite_query_jpn[96] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\n"
+    "\202\267\202\305\202\311FILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\267\201B\n"
+    "\217\343[\202\244\202\355]\217\221[\202\252]\202\253\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H";
+static char memcard_caption_overwrite_cancel[VERSION_SELECT(40, 40, 32)] = VERSION_SELECT(
+    "The FILE Data overwrite\nwas canceled.", "The FILE Data overwrite\nwas canceled.", "Stopped saving over FILE Data. ");
+static char memcard_caption_overwrite_cancel_ger[] =
+    VERSION_SELECT("OVERWRITE_CANCEL GER", "Das \334berschreiben der\n FILE-Daten wurde abgebrochen.", "OVERWRITE_CANCEL GER");
+static char memcard_caption_overwrite_cancel_fra[] = VERSION_SELECT(
+    "OVERWRITE_CANCEL FRA", "Le remplacement des donn\351es\n FILE a \351t\351 annul\351.", "OVERWRITE_CANCEL FRA");
+static char memcard_caption_overwrite_cancel_spa[] =
+    VERSION_SELECT("OVERWRITE_CANCEL SPA", "No se han sobrescrito\n los datos FILE.", "OVERWRITE_CANCEL SPA");
+static char memcard_caption_overwrite_cancel_ita[] =
+    VERSION_SELECT("OVERWRITE_CANCEL ITA", "La sovrascrittura dei dati\n FILE \350 stata annullata.", "OVERWRITE_CANCEL ITA");
+static char memcard_caption_overwrite_cancel_jpn[60] =
+    "FILE\203f\201[\203^\202\314\n"
+    "\217\343[\202\244\202\355]\217\221[\202\252]\202\253\202\360\222\206[\202\277\202\343]\216~[\202\244\202\265]\202\265\202\334\202\265\202\275\201B";
+static char memcard_caption_save_end[VERSION_SELECT(52, 52, 56)] =
+    VERSION_SELECT("FILE Data was saved to\nthe Memory Card in SLOT. ", "FILE Data was saved to\nthe Memory Card in SLOT. ",
+        "Finished saving FILE Data\ninto Memory Card in SLOT. ");
+static char memcard_caption_save_end_ger[] = VERSION_SELECT(
+    "SAVE_END GER", "Die FILE-Daten wurden auf\ndie Memory Card (Speicherkarte)\nin SLOT gespeichert.", "SAVE_END GER");
+static char memcard_caption_save_end_fra[] = VERSION_SELECT("SAVE_END FRA",
+    "Les donn\351es FILE ont \351t\351\n sauvegard\351es sur la Memory Card\n"
+    " (carte m\351moire) dans le SLOT.",
+    "SAVE_END FRA");
+static char memcard_caption_save_end_spa[] = VERSION_SELECT(
+    "SAVE_END SPA", "Se han guardado los datos FILE\n en la Memory Card (tarjeta\n de memoria) de la SLOT.", "SAVE_END SPA");
+static char memcard_caption_save_end_ita[] = VERSION_SELECT(
+    "SAVE_END ITA", "I dati FILE sono stati salvati\n nella Memory Card (Scheda\n Memoria) nello SLOT.", "SAVE_END ITA");
+static char memcard_caption_save_end_jpn[64] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\326\n"
+    "FILE\203f\201[\203^\202\314\203Z\201[\203u\202\252\217I[\202\250]\202\355\202\350\202\334\202\265\202\275\201B";
 static char memcard_caption_remain_blocks[24] = "Free blocks in SLOT:";
 static char memcard_caption_remain_blocks_ger[] = VERSION_SELECT("REMAIN_BLOCKS GER", "Freie Bl\366cke in SLOT:", "REMAIN_BLOCKS GER");
 static char memcard_caption_remain_blocks_fra[] = VERSION_SELECT("REMAIN_BLOCKS FRA", "Blocs libres dans le SLOT:", "REMAIN_BLOCKS FRA");
@@ -1074,132 +1667,265 @@ static char memcard_caption_blocks_fra[] = VERSION_SELECT("BLOCKS FRA", "Blocs:"
 static char memcard_caption_blocks_spa[] = VERSION_SELECT("BLOCKS SPA", "Bloques:", "BLOCKS SPA");
 static char memcard_caption_blocks_ita[] = VERSION_SELECT("BLOCKS ITA", "Blocchi:", "BLOCKS ITA");
 static char memcard_caption_blocks_jpn[12] = "\203u\203\215\203b\203N\201F";
-static char memcard_caption_noload_exit[VERSION_SELECT(56, 56, 44)] = VERSION_SELECT("Loading FILE Data from\nthe Memory Card was cancelled. ", "Loading FILE Data from\nthe Memory Card was cancelled. ", "Could not load FILE Data\nfrom Memory Card. ");
-static char memcard_caption_noload_exit_ger[] = VERSION_SELECT("NOLOAD_EXIT GER", "Der Ladevorgang der Spielstand-Daten\n von der Memory Card (Speicherkarte)\n wurde abgebrochen.", "NOLOAD_EXIT GER");
-static char memcard_caption_noload_exit_fra[] = VERSION_SELECT("NOLOAD_EXIT FRA", "Le chargement des donn\351es\n de jeu a \351t\351 annul\351.", "NOLOAD_EXIT FRA");
-static char memcard_caption_noload_exit_spa[] = VERSION_SELECT("NOLOAD_EXIT SPA", "No se han cargado los\n datos del juego.", "NOLOAD_EXIT SPA");
-static char memcard_caption_noload_exit_ita[] = VERSION_SELECT("NOLOAD_EXIT ITA", "Il caricamento dei dati dalla\n Memory Card (Scheda Memoria) \350 stato annullato. ", "NOLOAD_EXIT ITA");
-static char memcard_caption_noload_exit_jpn[68] = "FILE\203f\201[\203^\202\314\n\203\201\203\202\203\212\201[\203J\201[\203h\202\251\202\347\202\314\203\215\201[\203h\202\360\222\206[\202\277\202\343\202\244]\216~[\202\265]\202\265\202\334\202\265\202\275\201B";
-static char memcard_caption_format_end[VERSION_SELECT(44, 44, 44)] = VERSION_SELECT("The Memory Card in SLOT has been formatted.", "The Memory Card in SLOT has been formatted.", "Finished formatting Memory Card\nin SLOT. ");
-static char memcard_caption_format_end_ger[] = VERSION_SELECT("FORMAT_END GER", "Die Memory Card (Speicherkarte)\n in SLOT wurde formatiert.", "FORMAT_END GER");
-static char memcard_caption_format_end_fra[] = VERSION_SELECT("FORMAT_END FRA", "Le formatage de la Memory Card\n (carte m\351moire) dans le SLOT a r\351ussi.", "FORMAT_END FRA");
-static char memcard_caption_format_end_spa[] = VERSION_SELECT("FORMAT_END SPA", "Se ha formateado la Memory Card\n (tarjeta de memoria) de la SLOT.", "FORMAT_END SPA");
-static char memcard_caption_format_end_ita[] = VERSION_SELECT("FORMAT_END ITA", "La Memory Card (Scheda Memoria)\n nello SLOT \350 stata formattata.", "FORMAT_END ITA");
-static char memcard_caption_format_end_jpn[56] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n\203t\203H\201[\203}\203b\203g\202\252\217I[\202\250]\202\355\202\350\202\334\202\265\202\275\201B";
-static char memcard_caption_load_end[VERSION_SELECT(64, 64, 56)] = VERSION_SELECT("The FILE Data has been loaded\nfrom the Memory Card in SLOT. ", "The FILE Data has been loaded\nfrom the Memory Card in SLOT. ", "Finished loading FILE Data\nfrom Memory Card in SLOT. ");
-static char memcard_caption_load_end_ger[] = VERSION_SELECT("LOAD_END GER", "Die FILE-Daten wurden von der\n Memory Card (Speicherkarte)\n in SLOT geladen.", "LOAD_END GER");
-static char memcard_caption_load_end_fra[] = VERSION_SELECT("LOAD_END FRA", "Le chargement des donn\351es\n FILE contenues sur la Memory Card (carte m\351moire)\n dans le SLOT a r\351ussi.", "LOAD_END FRA");
-static char memcard_caption_load_end_spa[] = VERSION_SELECT("LOAD_END SPA", "Se han cargado los datos FILE\n de la Memory Card (tarjeta\n de memoria) insertada en la SLOT.", "LOAD_END SPA");
-static char memcard_caption_load_end_ita[] = VERSION_SELECT("LOAD_END ITA", "I dati FILE sono stati caricati\n dalla Memory Card (Scheda\n Memoria) nello SLOT.", "LOAD_END ITA");
-static char memcard_caption_load_end_jpn[68] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\251\202\347\202\314\nFILE\203f\201[\203^\202\314\203\215\201[\203h\202\252\217I[\202\250]\202\355\202\350\202\334\202\265\202\275\201B";
-static char memcard_caption_data_broken[VERSION_SELECT(88, 88, 48)] = VERSION_SELECT("The F-ZERO GX FILE Data on\nthe Memory Card in SLOT\nis corrupted and must be deleted.", "The F-ZERO GX FILE Data on\nthe Memory Card in SLOT\nis corrupted and must be deleted.", "This FILE Data is corrupt\nand must be deleted. ");
-static char memcard_caption_data_broken_ger[] = VERSION_SELECT("DATA_BROKEN GER", "Die FILE-Daten sind\n fehlerhaft und m\374ssen\n gel\366scht werden.", "DATA_BROKEN GER");
-static char memcard_caption_data_broken_fra[] = VERSION_SELECT("DATA_BROKEN FRA", "La Memory Card (carte m\351moire) dans\n le SLOT contient des donn\351es FILE\n corrompues qui doivent \352tre effac\351es.", "DATA_BROKEN FRA");
-static char memcard_caption_data_broken_spa[] = VERSION_SELECT("DATA_BROKEN SPA", "Los datos FILE est\341n da\361ados\n y hay que borrarlos.", "DATA_BROKEN SPA");
-static char memcard_caption_data_broken_ita[] = VERSION_SELECT("DATA_BROKEN ITA", "I dati FILE sono danneggiati\n e devono essere cancellati.", "DATA_BROKEN ITA");
-static char memcard_caption_data_broken_jpn[68] = "FILE\203f\201[\203^\202\252\202\261\202\355\202\352\202\304\202\242\202\334\202\267\201B\n\203t\203@\203C\203\213\202\360\217\301[\202\265\202\345\202\244]\213\216[ \202\253\202\345]\202\265\202\334\202\267\201B";
-static char memcard_caption_detach[VERSION_SELECT(72, 72, 64)] = VERSION_SELECT("The Memory Card in SLOT was removed.\nMemory Card access was stopped. ", "The Memory Card in SLOT was removed.\nMemory Card access was stopped. ", "The Memory Card was removed. \nThe operation has been stopped. ");
-static char memcard_caption_detach_ger[] = VERSION_SELECT("DETACH GER", "Die Memory Card (Speicherkarte) in SLOT\n wurde entfernt. Zugriff auf die\n Memory Card (Speicherkarte)\n wurde abgebrochen.", "DETACH GER");
-static char memcard_caption_detach_fra[] = VERSION_SELECT("DETACH FRA", "La Memory Card (carte m\351moire) dans\n le SLOT a \351t\351 retir\351e.\n L'acc\350s \340 la Memory Card\n (carte m\351moire) a \351t\351 annul\351.", "DETACH FRA");
-static char memcard_caption_detach_spa[] = VERSION_SELECT("DETACH SPA", "Se ha extra\355do la Memory Card\n (tarjeta de memoria) de la SLOT.\n Se ha detenido el proceso.", "DETACH SPA");
-static char memcard_caption_detach_ita[] = VERSION_SELECT("DETACH ITA", "La Memory Card (Scheda Memoria)\n \350 stata rimossa dallo SLOT. Interrotto\n l'accesso alla Memory Card (Scheda Memoria).", "DETACH ITA");
-static char memcard_caption_detach_jpn[84] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\252\224\262[\202\312]\202\251\202\352\202\334\202\265\202\275\201B\n\215\354[\202\263\202\254]\213\306[\202\345\202\244]\202\360\222\206[\202\277\202\343]\216~[\202\244\202\265]\202\265\202\334\202\267\201B";
-static char memcard_caption_nofile[VERSION_SELECT(52, 52, 32)] = VERSION_SELECT("There is no FILE Data on\nthe Memory Card in SLOT. ", "There is no FILE Data on\nthe Memory Card in SLOT. ", "There is no FILE Data in SLOT. ");
-static char memcard_caption_nofile_ger[] = VERSION_SELECT("NOFILE GER", "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine FILE-Daten.", "NOFILE GER");
-static char memcard_caption_nofile_fra[] = VERSION_SELECT("NOFILE FRA", "La Memory Card (carte m\351moire)\n dans le SLOT ne contient pas\n de donn\351es FILE.", "NOFILE FRA");
-static char memcard_caption_nofile_spa[] = VERSION_SELECT("NOFILE SPA", "No existen datos FILE en la\nMemory Card (tarjeta\n de memoria) de la SLOT.", "NOFILE SPA");
-static char memcard_caption_nofile_ita[] = VERSION_SELECT("NOFILE ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT non si trovano dati FILE.", "NOFILE ITA");
-static char memcard_caption_nofile_jpn[52] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\nFILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B";
-static char memcard_caption_nofile_replay[VERSION_SELECT(56, 56, 52)] = VERSION_SELECT("There is no Replay Data on\nthe Memory Card in SLOT. ", "There is no Replay Data on\nthe Memory Card in SLOT. ", "Could not read the list of the FILE Data\nin SLOT. ");
+static char memcard_caption_noload_exit[VERSION_SELECT(56, 56, 44)] =
+    VERSION_SELECT("Loading FILE Data from\nthe Memory Card was cancelled. ",
+        "Loading FILE Data from\nthe Memory Card was cancelled. ", "Could not load FILE Data\nfrom Memory Card. ");
+static char memcard_caption_noload_exit_ger[] = VERSION_SELECT("NOLOAD_EXIT GER",
+    "Der Ladevorgang der Spielstand-Daten\n von der Memory Card (Speicherkarte)\n wurde abgebrochen.", "NOLOAD_EXIT GER");
+static char memcard_caption_noload_exit_fra[] =
+    VERSION_SELECT("NOLOAD_EXIT FRA", "Le chargement des donn\351es\n de jeu a \351t\351 annul\351.", "NOLOAD_EXIT FRA");
+static char memcard_caption_noload_exit_spa[] =
+    VERSION_SELECT("NOLOAD_EXIT SPA", "No se han cargado los\n datos del juego.", "NOLOAD_EXIT SPA");
+static char memcard_caption_noload_exit_ita[] = VERSION_SELECT(
+    "NOLOAD_EXIT ITA", "Il caricamento dei dati dalla\n Memory Card (Scheda Memoria) \350 stato annullato. ", "NOLOAD_EXIT ITA");
+static char memcard_caption_noload_exit_jpn[68] =
+    "FILE\203f\201[\203^\202\314\n"
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\251\202\347\202\314\203\215\201[\203h\202\360\222\206[\202\277\202\343\202\244]\216~[\202\265]\202\265\202\334\202\265\202\275\201B";
+static char memcard_caption_format_end[VERSION_SELECT(44, 44, 44)] = VERSION_SELECT("The Memory Card in SLOT has been formatted.",
+    "The Memory Card in SLOT has been formatted.", "Finished formatting Memory Card\nin SLOT. ");
+static char memcard_caption_format_end_ger[] =
+    VERSION_SELECT("FORMAT_END GER", "Die Memory Card (Speicherkarte)\n in SLOT wurde formatiert.", "FORMAT_END GER");
+static char memcard_caption_format_end_fra[] = VERSION_SELECT(
+    "FORMAT_END FRA", "Le formatage de la Memory Card\n (carte m\351moire) dans le SLOT a r\351ussi.", "FORMAT_END FRA");
+static char memcard_caption_format_end_spa[] =
+    VERSION_SELECT("FORMAT_END SPA", "Se ha formateado la Memory Card\n (tarjeta de memoria) de la SLOT.", "FORMAT_END SPA");
+static char memcard_caption_format_end_ita[] =
+    VERSION_SELECT("FORMAT_END ITA", "La Memory Card (Scheda Memoria)\n nello SLOT \350 stata formattata.", "FORMAT_END ITA");
+static char memcard_caption_format_end_jpn[56] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n"
+    "\203t\203H\201[\203}\203b\203g\202\252\217I[\202\250]\202\355\202\350\202\334\202\265\202\275\201B";
+static char memcard_caption_load_end[VERSION_SELECT(64, 64, 56)] = VERSION_SELECT(
+    "The FILE Data has been loaded\nfrom the Memory Card in SLOT. ",
+    "The FILE Data has been loaded\nfrom the Memory Card in SLOT. ", "Finished loading FILE Data\nfrom Memory Card in SLOT. ");
+static char memcard_caption_load_end_ger[] = VERSION_SELECT(
+    "LOAD_END GER", "Die FILE-Daten wurden von der\n Memory Card (Speicherkarte)\n in SLOT geladen.", "LOAD_END GER");
+static char memcard_caption_load_end_fra[] = VERSION_SELECT("LOAD_END FRA",
+    "Le chargement des donn\351es\n FILE contenues sur la Memory Card (carte m\351moire)\n"
+    " dans le SLOT a r\351ussi.",
+    "LOAD_END FRA");
+static char memcard_caption_load_end_spa[] = VERSION_SELECT("LOAD_END SPA",
+    "Se han cargado los datos FILE\n de la Memory Card (tarjeta\n de memoria) insertada en la SLOT.", "LOAD_END SPA");
+static char memcard_caption_load_end_ita[] = VERSION_SELECT(
+    "LOAD_END ITA", "I dati FILE sono stati caricati\n dalla Memory Card (Scheda\n Memoria) nello SLOT.", "LOAD_END ITA");
+static char memcard_caption_load_end_jpn[68] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\251\202\347\202\314\n"
+    "FILE\203f\201[\203^\202\314\203\215\201[\203h\202\252\217I[\202\250]\202\355\202\350\202\334\202\265\202\275\201B";
+static char memcard_caption_data_broken[VERSION_SELECT(88, 88, 48)] =
+    VERSION_SELECT("The F-ZERO GX FILE Data on\nthe Memory Card in SLOT\nis corrupted and must be deleted.",
+        "The F-ZERO GX FILE Data on\nthe Memory Card in SLOT\nis corrupted and must be deleted.",
+        "This FILE Data is corrupt\nand must be deleted. ");
+static char memcard_caption_data_broken_ger[] =
+    VERSION_SELECT("DATA_BROKEN GER", "Die FILE-Daten sind\n fehlerhaft und m\374ssen\n gel\366scht werden.", "DATA_BROKEN GER");
+static char memcard_caption_data_broken_fra[] = VERSION_SELECT("DATA_BROKEN FRA",
+    "La Memory Card (carte m\351moire) dans\n le SLOT contient des donn\351es FILE\n"
+    " corrompues qui doivent \352tre effac\351es.",
+    "DATA_BROKEN FRA");
+static char memcard_caption_data_broken_spa[] =
+    VERSION_SELECT("DATA_BROKEN SPA", "Los datos FILE est\341n da\361ados\n y hay que borrarlos.", "DATA_BROKEN SPA");
+static char memcard_caption_data_broken_ita[] =
+    VERSION_SELECT("DATA_BROKEN ITA", "I dati FILE sono danneggiati\n e devono essere cancellati.", "DATA_BROKEN ITA");
+static char memcard_caption_data_broken_jpn[68] =
+    "FILE\203f\201[\203^\202\252\202\261\202\355\202\352\202\304\202\242\202\334\202\267\201B\n"
+    "\203t\203@\203C\203\213\202\360\217\301[\202\265\202\345\202\244]\213\216[ \202\253\202\345]\202\265\202\334\202\267\201B";
+static char memcard_caption_detach[VERSION_SELECT(72, 72, 64)] =
+    VERSION_SELECT("The Memory Card in SLOT was removed.\nMemory Card access was stopped. ",
+        "The Memory Card in SLOT was removed.\nMemory Card access was stopped. ",
+        "The Memory Card was removed. \nThe operation has been stopped. ");
+static char memcard_caption_detach_ger[] = VERSION_SELECT("DETACH GER",
+    "Die Memory Card (Speicherkarte) in SLOT\n wurde entfernt. Zugriff auf die\n"
+    " Memory Card (Speicherkarte)\n wurde abgebrochen.",
+    "DETACH GER");
+static char memcard_caption_detach_fra[] = VERSION_SELECT("DETACH FRA",
+    "La Memory Card (carte m\351moire) dans\n le SLOT a \351t\351 retir\351e.\n"
+    " L'acc\350s \340 la Memory Card\n (carte m\351moire) a \351t\351 annul\351.",
+    "DETACH FRA");
+static char memcard_caption_detach_spa[] = VERSION_SELECT("DETACH SPA",
+    "Se ha extra\355do la Memory Card\n (tarjeta de memoria) de la SLOT.\n Se ha detenido el proceso.", "DETACH SPA");
+static char memcard_caption_detach_ita[] = VERSION_SELECT("DETACH ITA",
+    "La Memory Card (Scheda Memoria)\n \350 stata rimossa dallo SLOT. Interrotto\n"
+    " l'accesso alla Memory Card (Scheda Memoria).",
+    "DETACH ITA");
+static char memcard_caption_detach_jpn[84] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\252\224\262[\202\312]\202\251\202\352\202\334\202\265\202\275\201B\n"
+    "\215\354[\202\263\202\254]\213\306[\202\345\202\244]\202\360\222\206[\202\277\202\343]\216~[\202\244\202\265]\202\265\202\334\202\267\201B";
+static char memcard_caption_nofile[VERSION_SELECT(52, 52, 32)] =
+    VERSION_SELECT("There is no FILE Data on\nthe Memory Card in SLOT. ", "There is no FILE Data on\nthe Memory Card in SLOT. ",
+        "There is no FILE Data in SLOT. ");
+static char memcard_caption_nofile_ger[] =
+    VERSION_SELECT("NOFILE GER", "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine FILE-Daten.", "NOFILE GER");
+static char memcard_caption_nofile_fra[] = VERSION_SELECT(
+    "NOFILE FRA", "La Memory Card (carte m\351moire)\n dans le SLOT ne contient pas\n de donn\351es FILE.", "NOFILE FRA");
+static char memcard_caption_nofile_spa[] =
+    VERSION_SELECT("NOFILE SPA", "No existen datos FILE en la\nMemory Card (tarjeta\n de memoria) de la SLOT.", "NOFILE SPA");
+static char memcard_caption_nofile_ita[] =
+    VERSION_SELECT("NOFILE ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT non si trovano dati FILE.", "NOFILE ITA");
+static char memcard_caption_nofile_jpn[52] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\n"
+                                             "FILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B";
+static char memcard_caption_nofile_replay[VERSION_SELECT(56, 56, 52)] =
+    VERSION_SELECT("There is no Replay Data on\nthe Memory Card in SLOT. ",
+        "There is no Replay Data on\nthe Memory Card in SLOT. ", "Could not read the list of the FILE Data\nin SLOT. ");
 #if VERSION != VERSION_JPN
-static char memcard_caption_nofile_replay_ger[] = VERSION_SELECT("NOFILE GER", "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine Replay-Daten.", "NOFILE GER");
+static char memcard_caption_nofile_replay_ger[] =
+    VERSION_SELECT("NOFILE GER", "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine Replay-Daten.", "NOFILE GER");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_nofile_replay_fra[] = VERSION_SELECT("NOFILE FRA", "La Memory Card (carte m\351moire)\n dans le SLOT ne contient pas\n de donn\351es de la course.", "NOFILE FRA");
+static char memcard_caption_nofile_replay_fra[] = VERSION_SELECT(
+    "NOFILE FRA", "La Memory Card (carte m\351moire)\n dans le SLOT ne contient pas\n de donn\351es de la course.", "NOFILE FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_nofile_replay_spa[] = VERSION_SELECT("NOFILE SPA", "No hay de repetici\363n en la Memory Card\n (tarjeta de memoria) de la SLOT.", "NOFILE SPA");
+static char memcard_caption_nofile_replay_spa[] =
+    VERSION_SELECT("NOFILE SPA", "No hay de repetici\363n en la Memory Card\n (tarjeta de memoria) de la SLOT.", "NOFILE SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_nofile_replay_ita[] = VERSION_SELECT("NOFILE ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT non si trovano dati replay.", "NOFILE ITA");
+static char memcard_caption_nofile_replay_ita[] =
+    VERSION_SELECT("NOFILE ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT non si trovano dati replay.", "NOFILE ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_nofile_replay_jpn[52] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\nFILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B";
+static char memcard_caption_nofile_replay_jpn[52] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\n"
+                                                    "FILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B";
 #endif
 #if VERSION != VERSION_JPN
 static char memcard_caption_nofile_ghost[52] = "There is no Ghost Data on\nthe Memory Card in SLOT. ";
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_nofile_ghost_ger[] = VERSION_SELECT("NOFILE GER", "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine Geist-Daten.", "NOFILE GER");
+static char memcard_caption_nofile_ghost_ger[] =
+    VERSION_SELECT("NOFILE GER", "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine Geist-Daten.", "NOFILE GER");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_nofile_ghost_fra[] = VERSION_SELECT("NOFILE FRA", "La Memory Card (carte m\351moire)\n dans le SLOT ne contient pas\n de donn\351es du fant\364me.", "NOFILE FRA");
+static char memcard_caption_nofile_ghost_fra[] = VERSION_SELECT("NOFILE FRA",
+    "La Memory Card (carte m\351moire)\n dans le SLOT ne contient pas\n de donn\351es du fant\364me.", "NOFILE FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_nofile_ghost_spa[] = VERSION_SELECT("NOFILE SPA", "No hay datos de nave fantasma en la Memory Card\n (tarjeta de memoria) de la SLOT.", "NOFILE SPA");
+static char memcard_caption_nofile_ghost_spa[] = VERSION_SELECT(
+    "NOFILE SPA", "No hay datos de nave fantasma en la Memory Card\n (tarjeta de memoria) de la SLOT.", "NOFILE SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_nofile_ghost_ita[] = VERSION_SELECT("NOFILE ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT non si trovano dati fantasma.", "NOFILE ITA");
+static char memcard_caption_nofile_ghost_ita[] =
+    VERSION_SELECT("NOFILE ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT non si trovano dati fantasma.", "NOFILE ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_nofile_ghost_jpn[52] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\nFILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B";
+static char memcard_caption_nofile_ghost_jpn[52] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\n"
+                                                   "FILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B";
 #endif
 #if VERSION != VERSION_JPN
 static char memcard_caption_nofile_emblem[56] = "There is no Emblem Data on\nthe Memory Card in SLOT. ";
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_nofile_emblem_ger[] = VERSION_SELECT("NOFILE GER", "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine Abzeichen-Daten.", "NOFILE GER");
+static char memcard_caption_nofile_emblem_ger[] = VERSION_SELECT(
+    "NOFILE GER", "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine Abzeichen-Daten.", "NOFILE GER");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_nofile_emblem_fra[] = VERSION_SELECT("NOFILE FRA", "La Memory Card (carte m\351moire)\n dans le SLOT ne contient pas\n de donn\351es de l'embl\350me.", "NOFILE FRA");
+static char memcard_caption_nofile_emblem_fra[] = VERSION_SELECT("NOFILE FRA",
+    "La Memory Card (carte m\351moire)\n dans le SLOT ne contient pas\n de donn\351es de l'embl\350me.", "NOFILE FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_nofile_emblem_spa[] = VERSION_SELECT("NOFILE SPA", "No hay del escudo en la Memory Card\n (tarjeta de memoria) de la SLOT.", "NOFILE SPA");
+static char memcard_caption_nofile_emblem_spa[] =
+    VERSION_SELECT("NOFILE SPA", "No hay del escudo en la Memory Card\n (tarjeta de memoria) de la SLOT.", "NOFILE SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_nofile_emblem_ita[] = VERSION_SELECT("NOFILE ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT non si trovano dati simbolo.", "NOFILE ITA");
+static char memcard_caption_nofile_emblem_ita[] =
+    VERSION_SELECT("NOFILE ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT non si trovano dati simbolo.", "NOFILE ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_nofile_emblem_jpn[52] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\nFILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B";
+static char memcard_caption_nofile_emblem_jpn[52] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\n"
+                                                    "FILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B";
 #endif
 #if VERSION != VERSION_JPN
 static char memcard_caption_nolist_exit[60] = "Unable to get the data list\non the Memory Card in SLOT. ";
 #endif
-static char memcard_caption_nolist_exit_ger[] = VERSION_SELECT("NOLIST_EXIT GER", "Die Liste der Daten konnte auf\n die Memory Card (Speicherkarte)\n in SLOT nicht gespeichert werden.", "NOLIST_EXIT GER");
-static char memcard_caption_nolist_exit_fra[] = VERSION_SELECT("NOLIST_EXIT FRA", "Impossible d'obtenir la liste des\n donn\351es contenues sur la Memory\n Card (carte m\351moire) dans le SLOT.", "NOLIST_EXIT FRA");
-static char memcard_caption_nolist_exit_spa[] = VERSION_SELECT("NOLIST_EXIT SPA", "No se han podido leer los\n datos de la Memory Card\n (tarjeta de memoria) de la SLOT.", "NOLIST_EXIT SPA");
-static char memcard_caption_nolist_exit_ita[] = VERSION_SELECT("NOLIST_EXIT ITA", "Impossibile caricare la lista\n dei dati della Memory Card\n (Scheda Memoria) nello SLOT.", "NOLIST_EXIT ITA");
-static char memcard_caption_nolist_exit_jpn[40] = "SLOT\202\314\203f\201[\203^\203\212\203X\203g\202\252\n\202\306\202\352\202\334\202\271\202\361\202\305\202\265\202\275\201B";
-static char memcard_caption_list_no_exist[VERSION_SELECT(48, 48, 48)] = VERSION_SELECT("There is no data on\nthe Memory Card in SLOT. ", "There is no data on\nthe Memory Card in SLOT. ", "There is no FILE Data\nin Memory Card in SLOT. ");
-static char memcard_caption_list_no_exist_ger[] = VERSION_SELECT("LIST_NO_EXIST GER", "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine Spielstand-Daten.", "LIST_NO_EXIST GER");
-static char memcard_caption_list_no_exist_fra[] = VERSION_SELECT("LIST_NO_EXIST FRA", "Aucune donn\351e sur la Memory Card\n (carte m\351moire) dans le SLOT.", "LIST_NO_EXIST FRA");
-static char memcard_caption_list_no_exist_spa[] = VERSION_SELECT("LIST_NO_EXIST SPA", "No existen en la  Memory Card\n (tarjeta de memoria) de la SLOT.", "LIST_NO_EXIST SPA");
-static char memcard_caption_list_no_exist_ita[] = VERSION_SELECT("LIST_NO_EXIST ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT  non vi sono dati.", "LIST_NO_EXIST ITA");
-static char memcard_caption_list_no_exist_jpn[60] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\n\203f\201[\203^\202\2521\202\302\202\340\202\240\202\350\202\334\202\271\202\361\202\305\202\265\202\275\201B";
-static char memcard_caption_list_end[VERSION_SELECT(60, 60, 68)] = VERSION_SELECT("The data list on the Memory Card\nin SLOT has been loaded.", "The data list on the Memory Card\nin SLOT has been loaded.", "Finished reading\nthe list of the FILE Data\non Memory Card in SLOT. ");
-static char memcard_caption_list_end_ger[] = VERSION_SELECT("LIST_END GER", "Die Liste der Daten von der\n Memory Card (Speicherkarte)\n in SLOT wurde geladen.", "LIST_END GER");
-static char memcard_caption_list_end_fra[] = VERSION_SELECT("LIST_END FRA", "La liste des donn\351es\n contenues sur la Memory Card\n (carte m\351moire) dans le\n SLOT a \351t\351 charg\351e.", "LIST_END FRA");
-static char memcard_caption_list_end_spa[] = VERSION_SELECT("LIST_END SPA", "Se han cargado los datos\n de la Memory Card (tarjeta de\n memoria) insertada en la SLOT.", "LIST_END SPA");
-static char memcard_caption_list_end_ita[] = VERSION_SELECT("LIST_END ITA", "\310 stata caricata la lista\n dei dati della Memory Card\n (Scheda Memoria) che si trova\n nello SLOT. ", "LIST_END ITA");
-static char memcard_caption_list_end_jpn[60] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n\203f\201[\203^\203\212\203X\203g\202\360\223\307[\202\346]\202\335\202\261\202\335\202\334\202\265\202\275\201B";
-static char memcard_caption_check_end[VERSION_SELECT(40, 40, 16)] = VERSION_SELECT("Done checking the Memory Card in SLOT.", "Done checking the Memory Card in SLOT.", "CHECK_END_ENG");
-static char memcard_caption_check_end_ger[] = VERSION_SELECT("CHECK_END GER", "\334berpr\374fung der\n Memory Card (Speicherkarte)\n in SLOT abgeschlossen.", "CHECK_END GER");
-static char memcard_caption_check_end_fra[] = VERSION_SELECT("CHECK_END FRA", "V\351rification de la\n Memory Card (carte m\351moire)\n dans le SLOT termin\351e.", "CHECK_END FRA");
-static char memcard_caption_check_end_spa[] = VERSION_SELECT("CHECK_END SPA", "Se ha efectuado la\n comprobaci\363n de la Memory Card\n (tarjeta de memoria) de la SLOT.", "CHECK_END SPA");
-static char memcard_caption_check_end_ita[] = VERSION_SELECT("CHECK_END ITA", "Il controllo della Memory\n Card (Scheda Memoria) nello\n SLOT \350 stato completato.", "CHECK_END ITA");
-static char memcard_caption_check_end_jpn[68] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n\203`\203F\203b\203N\202\252[\202\265]\217I[\202\343\202\244]\227\271[\202\350\202\345]\202\265[\202\244]\202\334\202\265\202\275\201B";
-static char memcard_caption_nodel_exit[VERSION_SELECT(64, 64, 40)] = VERSION_SELECT("FILE Data deletion on the Memory Card\nin SLOT was cancelled.", "FILE Data deletion on the Memory Card\nin SLOT was cancelled.", "Did not delete the FILE Data in SLOT. ");
-static char memcard_caption_nodel_exit_ger[] = VERSION_SELECT("NODEL_EXIT GER", "Der L\366schvorgang der\n FILE-Daten auf der Memory Card\n (Speicherkarte) wurde abgebrochen.", "NODEL_EXIT GER");
-static char memcard_caption_nodel_exit_fra[] = VERSION_SELECT("NODEL_EXIT FRA", "L'effacement des donn\351es\n FILE sur la Memory Card (carte\n m\351moire) dans le SLOT a \351t\351 annul\351.", "NODEL_EXIT FRA");
-static char memcard_caption_nodel_exit_spa[] = VERSION_SELECT("NODEL_EXIT SPA", "No se han borrado los datos FILE de\n la Memory Card (tarjeta de\n memoria) insertada en la SLOT.", "NODEL_EXIT SPA");
-static char memcard_caption_nodel_exit_ita[] = VERSION_SELECT("NODEL_EXIT ITA", "La cancellazione dei dati FILE\n nella Memory Card (Scheda Memoria)\n nello SLOT \350 stata annullata.", "NODEL_EXIT ITA");
-static char memcard_caption_nodel_exit_jpn[64] = "SLOT\202\314FILE\203f\201[\203^\202\314\215\355[\202\263\202\255]\217\234[\202\266\202\345]\202\360\222\206[\202\277\202\343\202\244]\216~[\202\265]\202\265\202\334\202\265\202\275\201B";
-static char memcard_caption_delete_end[VERSION_SELECT(56, 56, 40)] = VERSION_SELECT("1 FILE Data was erased from the Memory Card in SLOT.", "1 FILE Data was erased from the Memory Card in SLOT.", "Deleted a file in the FILE Data\nin SLOT");
-static char memcard_caption_delete_end_ger[] = VERSION_SELECT("DELETE_END GER", "Von der Memory Card (Speicherkarte)\n in SLOT wurde 1 Datei der\n FILE-Daten gel\366scht.", "DELETE_END GER");
-static char memcard_caption_delete_end_fra[] = VERSION_SELECT("DELETE_END FRA", "Les donn\351es FILE ont \351t\351\n effac\351es de la Memory Card\n (carte m\351moire) dans le SLOT.", "DELETE_END FRA");
-static char memcard_caption_delete_end_spa[] = VERSION_SELECT("DELETE_END SPA", "Se ha borrado 1 archivo de\ndatos FILE de la Memory Card\n(tarjeta de memoria) insertada\n en la SLOT. ", "DELETE_END SPA");
-static char memcard_caption_delete_end_ita[] = VERSION_SELECT("DELETE_END ITA", "Cancellato 1 file di dati\n FILE della Memory Card\n (Scheda Memoria) nello SLOT.", "DELETE_END ITA");
-static char memcard_caption_delete_end_jpn[40] = "SLOT\202\314FILE\203f\201[\203^\202\360\202P\202\302\217\301[\202\257]\202\265\202\334\202\265\202\275\201B";
+static char memcard_caption_nolist_exit_ger[] = VERSION_SELECT("NOLIST_EXIT GER",
+    "Die Liste der Daten konnte auf\n die Memory Card (Speicherkarte)\n"
+    " in SLOT nicht gespeichert werden.",
+    "NOLIST_EXIT GER");
+static char memcard_caption_nolist_exit_fra[] = VERSION_SELECT("NOLIST_EXIT FRA",
+    "Impossible d'obtenir la liste des\n donn\351es contenues sur la Memory\n"
+    " Card (carte m\351moire) dans le SLOT.",
+    "NOLIST_EXIT FRA");
+static char memcard_caption_nolist_exit_spa[] = VERSION_SELECT("NOLIST_EXIT SPA",
+    "No se han podido leer los\n datos de la Memory Card\n (tarjeta de memoria) de la SLOT.", "NOLIST_EXIT SPA");
+static char memcard_caption_nolist_exit_ita[] = VERSION_SELECT("NOLIST_EXIT ITA",
+    "Impossibile caricare la lista\n dei dati della Memory Card\n (Scheda Memoria) nello SLOT.", "NOLIST_EXIT ITA");
+static char memcard_caption_nolist_exit_jpn[40] = "SLOT\202\314\203f\201[\203^\203\212\203X\203g\202\252\n"
+                                                  "\202\306\202\352\202\334\202\271\202\361\202\305\202\265\202\275\201B";
+static char memcard_caption_list_no_exist[VERSION_SELECT(48, 48, 48)] =
+    VERSION_SELECT("There is no data on\nthe Memory Card in SLOT. ", "There is no data on\nthe Memory Card in SLOT. ",
+        "There is no FILE Data\nin Memory Card in SLOT. ");
+static char memcard_caption_list_no_exist_ger[] = VERSION_SELECT("LIST_NO_EXIST GER",
+    "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine Spielstand-Daten.", "LIST_NO_EXIST GER");
+static char memcard_caption_list_no_exist_fra[] = VERSION_SELECT(
+    "LIST_NO_EXIST FRA", "Aucune donn\351e sur la Memory Card\n (carte m\351moire) dans le SLOT.", "LIST_NO_EXIST FRA");
+static char memcard_caption_list_no_exist_spa[] =
+    VERSION_SELECT("LIST_NO_EXIST SPA", "No existen en la  Memory Card\n (tarjeta de memoria) de la SLOT.", "LIST_NO_EXIST SPA");
+static char memcard_caption_list_no_exist_ita[] = VERSION_SELECT(
+    "LIST_NO_EXIST ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT  non vi sono dati.", "LIST_NO_EXIST ITA");
+static char memcard_caption_list_no_exist_jpn[60] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\n"
+    "\203f\201[\203^\202\2521\202\302\202\340\202\240\202\350\202\334\202\271\202\361\202\305\202\265\202\275\201B";
+static char memcard_caption_list_end[VERSION_SELECT(60, 60, 68)] = VERSION_SELECT(
+    "The data list on the Memory Card\nin SLOT has been loaded.", "The data list on the Memory Card\nin SLOT has been loaded.",
+    "Finished reading\nthe list of the FILE Data\non Memory Card in SLOT. ");
+static char memcard_caption_list_end_ger[] = VERSION_SELECT(
+    "LIST_END GER", "Die Liste der Daten von der\n Memory Card (Speicherkarte)\n in SLOT wurde geladen.", "LIST_END GER");
+static char memcard_caption_list_end_fra[] = VERSION_SELECT("LIST_END FRA",
+    "La liste des donn\351es\n contenues sur la Memory Card\n (carte m\351moire) dans le\n"
+    " SLOT a \351t\351 charg\351e.",
+    "LIST_END FRA");
+static char memcard_caption_list_end_spa[] = VERSION_SELECT(
+    "LIST_END SPA", "Se han cargado los datos\n de la Memory Card (tarjeta de\n memoria) insertada en la SLOT.", "LIST_END SPA");
+static char memcard_caption_list_end_ita[] = VERSION_SELECT("LIST_END ITA",
+    "\310 stata caricata la lista\n dei dati della Memory Card\n (Scheda Memoria) che si trova\n"
+    " nello SLOT. ",
+    "LIST_END ITA");
+static char memcard_caption_list_end_jpn[60] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n"
+    "\203f\201[\203^\203\212\203X\203g\202\360\223\307[\202\346]\202\335\202\261\202\335\202\334\202\265\202\275\201B";
+static char memcard_caption_check_end[VERSION_SELECT(40, 40, 16)] =
+    VERSION_SELECT("Done checking the Memory Card in SLOT.", "Done checking the Memory Card in SLOT.", "CHECK_END_ENG");
+static char memcard_caption_check_end_ger[] = VERSION_SELECT(
+    "CHECK_END GER", "\334berpr\374fung der\n Memory Card (Speicherkarte)\n in SLOT abgeschlossen.", "CHECK_END GER");
+static char memcard_caption_check_end_fra[] = VERSION_SELECT(
+    "CHECK_END FRA", "V\351rification de la\n Memory Card (carte m\351moire)\n dans le SLOT termin\351e.", "CHECK_END FRA");
+static char memcard_caption_check_end_spa[] = VERSION_SELECT("CHECK_END SPA",
+    "Se ha efectuado la\n comprobaci\363n de la Memory Card\n (tarjeta de memoria) de la SLOT.", "CHECK_END SPA");
+static char memcard_caption_check_end_ita[] = VERSION_SELECT(
+    "CHECK_END ITA", "Il controllo della Memory\n Card (Scheda Memoria) nello\n SLOT \350 stato completato.", "CHECK_END ITA");
+static char memcard_caption_check_end_jpn[68] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n"
+    "\203`\203F\203b\203N\202\252[\202\265]\217I[\202\343\202\244]\227\271[\202\350\202\345]\202\265[\202\244]\202\334\202\265\202\275\201B";
+static char memcard_caption_nodel_exit[VERSION_SELECT(64, 64, 40)] =
+    VERSION_SELECT("FILE Data deletion on the Memory Card\nin SLOT was cancelled.",
+        "FILE Data deletion on the Memory Card\nin SLOT was cancelled.", "Did not delete the FILE Data in SLOT. ");
+static char memcard_caption_nodel_exit_ger[] = VERSION_SELECT("NODEL_EXIT GER",
+    "Der L\366schvorgang der\n FILE-Daten auf der Memory Card\n (Speicherkarte) wurde abgebrochen.", "NODEL_EXIT GER");
+static char memcard_caption_nodel_exit_fra[] = VERSION_SELECT("NODEL_EXIT FRA",
+    "L'effacement des donn\351es\n FILE sur la Memory Card (carte\n"
+    " m\351moire) dans le SLOT a \351t\351 annul\351.",
+    "NODEL_EXIT FRA");
+static char memcard_caption_nodel_exit_spa[] = VERSION_SELECT("NODEL_EXIT SPA",
+    "No se han borrado los datos FILE de\n la Memory Card (tarjeta de\n memoria) insertada en la SLOT.", "NODEL_EXIT SPA");
+static char memcard_caption_nodel_exit_ita[] = VERSION_SELECT("NODEL_EXIT ITA",
+    "La cancellazione dei dati FILE\n nella Memory Card (Scheda Memoria)\n"
+    " nello SLOT \350 stata annullata.",
+    "NODEL_EXIT ITA");
+static char memcard_caption_nodel_exit_jpn[64] =
+    "SLOT\202\314FILE\203f\201[\203^\202\314\215\355[\202\263\202\255]\217\234[\202\266\202\345]\202\360\222\206[\202\277\202\343\202\244]\216~[\202\265]\202\265\202\334\202\265\202\275\201B";
+static char memcard_caption_delete_end[VERSION_SELECT(56, 56, 40)] =
+    VERSION_SELECT("1 FILE Data was erased from the Memory Card in SLOT.", "1 FILE Data was erased from the Memory Card in SLOT.",
+        "Deleted a file in the FILE Data\nin SLOT");
+static char memcard_caption_delete_end_ger[] = VERSION_SELECT("DELETE_END GER",
+    "Von der Memory Card (Speicherkarte)\n in SLOT wurde 1 Datei der\n FILE-Daten gel\366scht.", "DELETE_END GER");
+static char memcard_caption_delete_end_fra[] = VERSION_SELECT("DELETE_END FRA",
+    "Les donn\351es FILE ont \351t\351\n effac\351es de la Memory Card\n"
+    " (carte m\351moire) dans le SLOT.",
+    "DELETE_END FRA");
+static char memcard_caption_delete_end_spa[] = VERSION_SELECT("DELETE_END SPA",
+    "Se ha borrado 1 archivo de\ndatos FILE de la Memory Card\n(tarjeta de memoria) insertada\n"
+    " en la SLOT. ",
+    "DELETE_END SPA");
+static char memcard_caption_delete_end_ita[] = VERSION_SELECT(
+    "DELETE_END ITA", "Cancellato 1 file di dati\n FILE della Memory Card\n (Scheda Memoria) nello SLOT.", "DELETE_END ITA");
+static char memcard_caption_delete_end_jpn[40] =
+    "SLOT\202\314FILE\203f\201[\203^\202\360\202P\202\302\217\301[\202\257]\202\265\202\334\202\265\202\275\201B";
 static char memcard_caption_format_now[16] = VERSION_SELECT("NOW FORMATTING", "NOW FORMATTING", "Now formatting");
 static char memcard_caption_format_now_ger[] = VERSION_SELECT("FORMAT_NOW GER", "FORMATIERVORGANG...", "FORMAT_NOW GER");
 static char memcard_caption_format_now_fra[] = VERSION_SELECT("FORMAT_NOW FRA", "FORMATAGE EN  COURS", "FORMAT_NOW FRA");
@@ -1212,7 +1938,8 @@ static char memcard_caption_save_now_fra[] = VERSION_SELECT("SAVE_NOW FRA", "SAU
 static char memcard_caption_save_now_spa[] = VERSION_SELECT("SAVE_NOW SPA", "GUARDANDO...", "SAVE_NOW SPA");
 static char memcard_caption_save_now_ita[] = VERSION_SELECT("SAVE_NOW ITA", "SALVATAGGIO IN CORSO", "SAVE_NOW ITA");
 static char memcard_caption_save_now_jpn[12] = "NOW SAVING";
-static char memcard_caption_list_now[VERSION_SELECT(16, 16, 24)] = VERSION_SELECT("NOW MAKING LIST", "NOW MAKING LIST", " Now reading the list");
+static char memcard_caption_list_now[VERSION_SELECT(16, 16, 24)] =
+    VERSION_SELECT("NOW MAKING LIST", "NOW MAKING LIST", " Now reading the list");
 static char memcard_caption_list_now_ger[] = VERSION_SELECT("LIST_NOW GER", "LISTE WIRD ERSTELLT...", "LIST_NOW GER");
 static char memcard_caption_list_now_fra[] = VERSION_SELECT("LIST_NOW FRA", "CREATION DE LA LISTE EN COURS", "LIST_NOW FRA");
 static char memcard_caption_list_now_spa[] = VERSION_SELECT("LIST_NOW SPA", "CREANDO LISTA...", "LIST_NOW SPA");
@@ -1224,54 +1951,194 @@ static char memcard_caption_check_now_fra[16] = "LIST_NOW FRA";
 static char memcard_caption_check_now_spa[16] = "LIST_NOW SPA";
 static char memcard_caption_check_now_ita[16] = "LIST_NOW ITA";
 static char memcard_caption_check_now_jpn[16] = "NOW CHECKING";
-static char memcard_caption_access_load[VERSION_SELECT(84, 84, 88)] = VERSION_SELECT("Accessing the Memory Card in SLOT.\nDo not touch the Memory Card or POWER Button.", "Accessing the Memory Card in SLOT.\nDo not touch the Memory Card or POWER Button.", "Loading FILE Data from Memory Card. \nDo not touch the Memory Card\nor the POWER Button. ");
-static char memcard_caption_access_load_ger[] = VERSION_SELECT("ACCESS GER", "Zugriff auf die Memory Card (Speicherkarte) in\nSLOT. Bitte entferne nicht die Memory Card\n(Speicherkarte) und bet\344tige nicht den POWER-Schalter.", "ACCESS GER");
-static char memcard_caption_access_load_fra[] = VERSION_SELECT("ACCESS FRA", "Acc\350s \340 la Memory Card (carte m\351moire) dans le\nSLOT en cours... Veuillez ne pas toucher \340 la\nMemory Card (carte m\351moire) ni au bouton POWER.", "ACCESS FRA");
-static char memcard_caption_access_load_spa[] = VERSION_SELECT("ACCESS SPA", "Se van a guardar los datos. No toques\nni la Memory Card (tarjeta de\nmemoria) ni el Bot\363n POWER.", "ACCESS SPA");
-static char memcard_caption_access_load_ita[] = VERSION_SELECT("ACCESS ITA", "Accesso alla Memory Card (Scheda Memoria) nello\nSLOT in corso. Non toccare la Memory Card\n(Scheda Memoria) o il pulsante POWER.", "ACCESS ITA");
-static char memcard_caption_access_load_jpn[104] = "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206[\202\277\202\343\202\244]\202\305\202\267\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\342\223d[\202\305\202\361]\214\271[\202\260\202\361]\202\311\220G[\202\263\202\355]\202\347\202\310\202\242\202\305\202\255\202\276\202\263\202\242\201B\n";
-static char memcard_caption_access[VERSION_SELECT(84, 84, 76)] = VERSION_SELECT("Accessing the Memory Card in SLOT.\nDo not touch the Memory Card or POWER Button.", "Accessing the Memory Card in SLOT.\nDo not touch the Memory Card or POWER Button.", "Accessing Memory Card. \nDo not touch the Memory Card\nor the POWER Button. ");
-static char memcard_caption_access_ger[] = VERSION_SELECT("ACCESS GER", "Zugriff auf die Memory Card (Speicherkarte) in\nSLOT. Bitte entferne nicht die Memory Card\n(Speicherkarte) und bet\344tige nicht den POWER-Schalter.", "ACCESS GER");
-static char memcard_caption_access_fra[] = VERSION_SELECT("ACCESS FRA", "Acc\350s \340 la Memory Card (carte m\351moire) dans le\nSLOT en cours... Veuillez ne pas toucher \340 la\nMemory Card (carte m\351moire) ni au bouton POWER.", "ACCESS FRA");
-static char memcard_caption_access_spa[] = VERSION_SELECT("ACCESS SPA", "Se van a guardar los datos. No toques\nni la Memory Card (tarjeta de\nmemoria) ni el Bot\363n POWER.", "ACCESS SPA");
-static char memcard_caption_access_ita[] = VERSION_SELECT("ACCESS ITA", "Accesso alla Memory Card (Scheda Memoria) nello\nSLOT in corso. Non toccare la Memory Card\n(Scheda Memoria) o il pulsante POWER.", "ACCESS ITA");
-static char memcard_caption_access_jpn[104] = "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206[\202\277\202\343\202\244]\202\305\202\267\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\342\223d[\202\305\202\361]\214\271[\202\260\202\361]\202\311\220G[\202\263\202\355]\202\347\202\310\202\242\202\305\202\255\202\276\202\263\202\242\201B\n";
-static char memcard_caption_save_query[VERSION_SELECT(44, 44, 40)] = VERSION_SELECT("OK to save FILE to the Memory Card in SLOT?", "OK to save FILE to the Memory Card in SLOT?", "Do you want to save\nFILE Data in SLOT\077");
-static char memcard_caption_save_query_ger[] = VERSION_SELECT("SAVE_QUERY GER", "Sollen die FILE-Daten auf die\n Memory Card (Speicherkarte)\n in SLOT gespeichert werden\077", "SAVE_QUERY GER");
-static char memcard_caption_save_query_fra[] = VERSION_SELECT("SAVE_QUERY FRA", "Voulez-vous sauvegarder les\n donn\351es FILE sur la Memory Card\n (carte m\351moire) dans le SLOT\077", "SAVE_QUERY FRA");
-static char memcard_caption_save_query_spa[] = VERSION_SELECT("SAVE_QUERY SPA", "\277Seguro que deseas guardar\n los datos FILE en la Memory Card (tarjeta\n de memoria) de la SLOT\077", "SAVE_QUERY SPA");
-static char memcard_caption_save_query_ita[] = VERSION_SELECT("SAVE_QUERY ITA", "Vuoi salvare i dati FILE nella\n Memory Card (Scheda\n Memoria) nello SLOT\077", "SAVE_QUERY ITA");
-static char memcard_caption_save_query_jpn[44] = "SLOT\202\311FILE\202\360\203Z\201[\203u\202\265\202\304\202\340\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H";
-static char memcard_caption_cannot_save[VERSION_SELECT(48, 48, 60)] = VERSION_SELECT("If you start now,\nyou will not be able to save.", "If you start now,\nyou will not be able to save.", "You can't save data if you\nstart with this Memory Card. ");
-static char memcard_caption_cannot_save_ger[] = VERSION_SELECT("CANNOT_SAVE GER", "Wenn du jetzt beginnst,\n kannst du nicht mehr speichern!", "CANNOT_SAVE GER");
-static char memcard_caption_cannot_save_fra[] = VERSION_SELECT("CANNOT_SAVE FRA", "Votre partie ne pourra pas \352tre\n sauvegard\351e si vous commencez maintenant.", "CANNOT_SAVE FRA");
-static char memcard_caption_cannot_save_spa[] = VERSION_SELECT("CANNOT_SAVE SPA", "Si comienzas a jugar ahora,\n no podr\341s guardar datos.", "CANNOT_SAVE SPA");
-static char memcard_caption_cannot_save_ita[] = VERSION_SELECT("CANNOT_SAVE ITA", "Se inizi il gioco ora\n non potrai salvare.", "CANNOT_SAVE ITA");
-static char memcard_caption_cannot_save_jpn[52] = "\202\261\202\314\202\334\202\334\216n[\202\315\202\266]\202\337\202\275\217\352[\202\316]\215\207[\202\240\202\242]\n\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361";
-static char memcard_caption_cannot_save_nocard[VERSION_SELECT(152, 152, 72)] = VERSION_SELECT("There are no Memory Cards inserted properly.\nPlease check connections or insert a Memory Card.\nIf you start now, you will not be able to save the game.", "There are no Memory Cards inserted properly.\nPlease check connections or insert a Memory Card.\nIf you start now, you will not be able to save the game.", "No Memory Card Detected. \nYou can't save data\nwithout a Memory Card. ");
-static char memcard_caption_cannot_save_nocard_ger[] = VERSION_SELECT("CANNOT_SAVE_NOCARD GER", "Es sind keine Memory Cards (Speicherkarten)\nordnungsgem\344\337 eingesteckt. Bitte \374berpr\374fe die\nVerbindungen oder stecke eine Memory Card (Speicherkarte)\nein. Wenn du jetzt beginnst, kannst du nicht speichern.", "CANNOT_SAVE_NOCARD GER");
-static char memcard_caption_cannot_save_nocard_fra[] = VERSION_SELECT("CANNOT_SAVE_NOCARD FRA", "Aucune Memory Card (carte m\351moire) n'est d\351tect\351e.\nVeuillez v\351rifier qu'une Memory Card (carte m\351moire)\nest bien ins\351r\351e. Sans Memory Card (carte m\351moire)\nvotre partie ne pourra pas \352tre sauvegard\351e.", "CANNOT_SAVE_NOCARD FRA");
-static char memcard_caption_cannot_save_nocard_spa[] = VERSION_SELECT("CANNOT_SAVE_NOCARD SPA", "No se ha detectado ninguna Memory Card (tarjeta de\nmemoria). Comprueba las conexiones o inserta una Memory\nCard. Si comienzas a jugar ahora, no podr\341s guardar datos.", "CANNOT_SAVE_NOCARD SPA");
-static char memcard_caption_cannot_save_nocard_ita[] = VERSION_SELECT("CANNOT_SAVE_NOCARD ITA", "Nello SLOT non \350 inserita alcuna Memory Card (Scheda\nMemoria) o la Memory Card (Scheda Memoria) non \350 inserita\ncorrettamente. Se inizi il gioco ora non potrai salvare.", "CANNOT_SAVE_NOCARD ITA");
-static char memcard_caption_cannot_save_nocard_jpn[140] = "\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\271\202\361\201B\n\220\332[\202\271\202\302]\221\261[\202\274\202\255]\202\360\212m[\202\251\202\255]\224F[\202\311\202\361]\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\202\261\202\314\202\334\202\334\216n[\202\315\202\266]\202\337\202\275\217\352[\202\316]\215\207[\202\240\202\242]\n\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361";
-static char memcard_caption_cannot_save_wrongdevice[VERSION_SELECT(68, 68, 44)] = VERSION_SELECT("The device in SLOT is not supported.\nPlease insert a Memory Card.", "The device in SLOT is not supported.\nPlease insert a Memory Card.", "You can't save data\nwithout a Memory Card. ");
-static char memcard_caption_cannot_save_wrongdevice_ger[] = VERSION_SELECT("CANNOT_SAVE_NOCARD GER", "Das Objekt in SLOT wird nicht als\n Memory Card (Speicherkarte) anerkannt.\n Bitte stecke eine Memory Card ein.", "CANNOT_SAVE_NOCARD GER");
-static char memcard_caption_cannot_save_wrongdevice_fra[] = VERSION_SELECT("CANNOT_SAVE_NOCARD FRA", "L'objet ins\351r\351 dans le SLOT\n n'est pas valide.  Remplacez-le par\n une Memory Card (carte m\351moire).", "CANNOT_SAVE_NOCARD FRA");
-static char memcard_caption_cannot_save_wrongdevice_spa[] = VERSION_SELECT("CANNOT_SAVE_NOCARD SPA", "El objeto insertado en la SLOT no\n es v\341lido.  Inserta una Memory\n Card (tarjeta de memoria).", "CANNOT_SAVE_NOCARD SPA");
-static char memcard_caption_cannot_save_wrongdevice_ita[] = VERSION_SELECT("CANNOT_SAVE_NOCARD ITA", "L'oggetto presente nello SLOT non\n \350 idoneo. Inserisci una Memory\n Card (Scheda Memoria) idonea.", "CANNOT_SAVE_NOCARD ITA");
-static char memcard_caption_cannot_save_wrongdevice_jpn[80] = "\203\201\203\202\203\212\201[\203J\201[\203h\210\310\212O\202\314\202\340\202\314\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\265\202\275\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\360\202\263\202\265\202\304\202\255\202\276\202\263\202\242\201B";
-static char memcard_caption_game_data_not_loaded_options[VERSION_SELECT(116, 116, 32)] = VERSION_SELECT("Either Game Data was not loaded\nor the original Memory Card,\nfrom which the Game data was loaded,\nhas been removed.", "Either Game Data was not loaded\nor the original Memory Card,\nfrom which the Game data was loaded,\nhas been removed.", "This card isn't a same card. ");
-static char memcard_caption_game_data_not_loaded_options_ger[] = VERSION_SELECT("GER", "Entweder konnten die Spielstand-Daten nicht geladen\n werden oder die urspr\374nglich eingesteckte Memory\n Card (Speicherkarte), von der die Spielstand-Daten\n geladen worden waren, wurde entfernt.", "GER");
-static char memcard_caption_game_data_not_loaded_options_fra[] = VERSION_SELECT("FRA", "Soit le chargement de la partie a \351chou\351,\n soit la Memory Card (carte m\351moire) contenant\n la sauvegarde a \351t\351 retir\351e.", "FRA");
-static char memcard_caption_game_data_not_loaded_options_spa[] = VERSION_SELECT("SPA", "No se han cargado los datos del juego o se ha\n extra\355do la Memory Card (tarjeta de memoria)\n que conten\355a dichos datos.", "SPA");
-static char memcard_caption_game_data_not_loaded_options_ita[] = VERSION_SELECT("ITA", "I dati di gioco non sono stati caricati,\n oppure \350 stata rimossa la Memory Card\n (Scheda Memoria) da cui il gioco \350 stato\n caricato inizialmente.", "ITA");
-static char memcard_caption_game_data_not_loaded_options_jpn[188] = "\203Q\201[\203\200\203f\201[\203^\202\252\203\215\201[\203h\202\263\202\352\202\304\202\242\202\310\202\242\202\251\n\203Q\201[\203\200\203f\201[\203^\202\360\203\215\201[\203h\202\265\202\275\203\201\203\202\203\212\201[\203J\201[\203h\n\202\305\202\315\202\240\202\350\202\334\202\271\202\361\201B(\203Q\201[\203\200\203f\201[\203^\202\314\203Z\201[\203u\201A\n\203\215\201[\203h\202\315\201A\203I\203v\203V\203\207\203\223\202\314\203\201\203\202\203\212\201[\203J\201[\203h\n\203\201\203j\203\205\201[\202\251\202\347\211\302[\202\251]\224\\[\202\314\202\244]\202\305\202\267\201B)";
-static char memcard_caption_game_data_not_loaded[VERSION_SELECT(120, 120, 32)] = VERSION_SELECT("Either Game Data was not loaded\nor the original Memory Card,\nfrom which the Game data was loaded,\n has been removed.", "Either Game Data was not loaded\nor the original Memory Card,\nfrom which the Game data was loaded,\n has been removed.", "This card isn't a same card. ");
-static char memcard_caption_game_data_not_loaded_ger[] = VERSION_SELECT("GER", "Entweder konnten die Spielstand-Daten nicht geladen\n werden oder die urspr\374nglich eingesteckte Memory\n Card (Speicherkarte), von der die Spielstand-Daten\n geladen worden waren, wurde entfernt.", "GER");
-static char memcard_caption_game_data_not_loaded_fra[] = VERSION_SELECT("FRA", "Soit le chargement de la partie a \351chou\351,\n soit la Memory Card (carte m\351moire) contenant\n la sauvegarde a \351t\351 retir\351e.", "FRA");
-static char memcard_caption_game_data_not_loaded_spa[] = VERSION_SELECT("SPA", "No se han cargado los datos del juego o se ha\n extra\355do la Memory Card (tarjeta de memoria)\n que conten\355a dichos datos.", "SPA");
-static char memcard_caption_game_data_not_loaded_ita[] = VERSION_SELECT("ITA", "I dati di gioco non sono stati caricati,\n oppure \350 stata rimossa la Memory Card\n (Scheda Memoria) da cui il gioco \350 stato\n caricato inizialmente.", "ITA");
-static char memcard_caption_game_data_not_loaded_jpn[92] = "\203Q\201[\203\200\203f\201[\203^\202\252\203\215\201[\203h\202\263\202\352\202\304\202\242\202\310\202\242\202\251\n\203Q\201[\203\200\203f\201[\203^\202\360\203\215\201[\203h\202\265\202\275\203\201\203\202\203\212\201[\203J\201[\203h\n\202\305\202\315\202\240\202\350\202\334\202\271\202\361\201B";
+static char memcard_caption_access_load[VERSION_SELECT(84, 84, 88)] =
+    VERSION_SELECT("Accessing the Memory Card in SLOT.\nDo not touch the Memory Card or POWER Button.",
+        "Accessing the Memory Card in SLOT.\nDo not touch the Memory Card or POWER Button.",
+        "Loading FILE Data from Memory Card. \nDo not touch the Memory Card\nor the POWER Button. ");
+static char memcard_caption_access_load_ger[] = VERSION_SELECT("ACCESS GER",
+    "Zugriff auf die Memory Card (Speicherkarte) in\nSLOT. Bitte entferne nicht die Memory Card\n"
+    "(Speicherkarte) und bet\344tige nicht den POWER-Schalter.",
+    "ACCESS GER");
+static char memcard_caption_access_load_fra[] = VERSION_SELECT("ACCESS FRA",
+    "Acc\350s \340 la Memory Card (carte m\351moire) dans le\n"
+    "SLOT en cours... Veuillez ne pas toucher \340 la\n"
+    "Memory Card (carte m\351moire) ni au bouton POWER.",
+    "ACCESS FRA");
+static char memcard_caption_access_load_spa[] = VERSION_SELECT("ACCESS SPA",
+    "Se van a guardar los datos. No toques\nni la Memory Card (tarjeta de\n"
+    "memoria) ni el Bot\363n POWER.",
+    "ACCESS SPA");
+static char memcard_caption_access_load_ita[] = VERSION_SELECT("ACCESS ITA",
+    "Accesso alla Memory Card (Scheda Memoria) nello\nSLOT in corso. Non toccare la Memory Card\n"
+    "(Scheda Memoria) o il pulsante POWER.",
+    "ACCESS ITA");
+static char memcard_caption_access_load_jpn[104] =
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206[\202\277\202\343\202\244]\202\305\202\267\201B\n"
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\342\223d[\202\305\202\361]\214\271[\202\260\202\361]\202\311\220G[\202\263\202\355]\202\347\202\310\202\242\202\305\202\255\202\276\202\263\202\242\201B\n";
+static char memcard_caption_access[VERSION_SELECT(84, 84, 76)] =
+    VERSION_SELECT("Accessing the Memory Card in SLOT.\nDo not touch the Memory Card or POWER Button.",
+        "Accessing the Memory Card in SLOT.\nDo not touch the Memory Card or POWER Button.",
+        "Accessing Memory Card. \nDo not touch the Memory Card\nor the POWER Button. ");
+static char memcard_caption_access_ger[] = VERSION_SELECT("ACCESS GER",
+    "Zugriff auf die Memory Card (Speicherkarte) in\nSLOT. Bitte entferne nicht die Memory Card\n"
+    "(Speicherkarte) und bet\344tige nicht den POWER-Schalter.",
+    "ACCESS GER");
+static char memcard_caption_access_fra[] = VERSION_SELECT("ACCESS FRA",
+    "Acc\350s \340 la Memory Card (carte m\351moire) dans le\n"
+    "SLOT en cours... Veuillez ne pas toucher \340 la\n"
+    "Memory Card (carte m\351moire) ni au bouton POWER.",
+    "ACCESS FRA");
+static char memcard_caption_access_spa[] = VERSION_SELECT("ACCESS SPA",
+    "Se van a guardar los datos. No toques\nni la Memory Card (tarjeta de\n"
+    "memoria) ni el Bot\363n POWER.",
+    "ACCESS SPA");
+static char memcard_caption_access_ita[] = VERSION_SELECT("ACCESS ITA",
+    "Accesso alla Memory Card (Scheda Memoria) nello\nSLOT in corso. Non toccare la Memory Card\n"
+    "(Scheda Memoria) o il pulsante POWER.",
+    "ACCESS ITA");
+static char memcard_caption_access_jpn[104] =
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206[\202\277\202\343\202\244]\202\305\202\267\201B\n"
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\342\223d[\202\305\202\361]\214\271[\202\260\202\361]\202\311\220G[\202\263\202\355]\202\347\202\310\202\242\202\305\202\255\202\276\202\263\202\242\201B\n";
+static char memcard_caption_save_query[VERSION_SELECT(44, 44, 40)] = VERSION_SELECT("OK to save FILE to the Memory Card in SLOT?",
+    "OK to save FILE to the Memory Card in SLOT?", "Do you want to save\nFILE Data in SLOT\077");
+static char memcard_caption_save_query_ger[] = VERSION_SELECT("SAVE_QUERY GER",
+    "Sollen die FILE-Daten auf die\n Memory Card (Speicherkarte)\n in SLOT gespeichert werden\077", "SAVE_QUERY GER");
+static char memcard_caption_save_query_fra[] = VERSION_SELECT("SAVE_QUERY FRA",
+    "Voulez-vous sauvegarder les\n donn\351es FILE sur la Memory Card\n"
+    " (carte m\351moire) dans le SLOT\077",
+    "SAVE_QUERY FRA");
+static char memcard_caption_save_query_spa[] = VERSION_SELECT("SAVE_QUERY SPA",
+    "\277Seguro que deseas guardar\n los datos FILE en la Memory Card (tarjeta\n"
+    " de memoria) de la SLOT\077",
+    "SAVE_QUERY SPA");
+static char memcard_caption_save_query_ita[] = VERSION_SELECT(
+    "SAVE_QUERY ITA", "Vuoi salvare i dati FILE nella\n Memory Card (Scheda\n Memoria) nello SLOT\077", "SAVE_QUERY ITA");
+static char memcard_caption_save_query_jpn[44] = "SLOT\202\311FILE\202\360\203Z\201[\203u\202\265\202\304\202\340\n"
+                                                 "\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H";
+static char memcard_caption_cannot_save[VERSION_SELECT(48, 48, 60)] =
+    VERSION_SELECT("If you start now,\nyou will not be able to save.", "If you start now,\nyou will not be able to save.",
+        "You can't save data if you\nstart with this Memory Card. ");
+static char memcard_caption_cannot_save_ger[] =
+    VERSION_SELECT("CANNOT_SAVE GER", "Wenn du jetzt beginnst,\n kannst du nicht mehr speichern!", "CANNOT_SAVE GER");
+static char memcard_caption_cannot_save_fra[] = VERSION_SELECT(
+    "CANNOT_SAVE FRA", "Votre partie ne pourra pas \352tre\n sauvegard\351e si vous commencez maintenant.", "CANNOT_SAVE FRA");
+static char memcard_caption_cannot_save_spa[] =
+    VERSION_SELECT("CANNOT_SAVE SPA", "Si comienzas a jugar ahora,\n no podr\341s guardar datos.", "CANNOT_SAVE SPA");
+static char memcard_caption_cannot_save_ita[] =
+    VERSION_SELECT("CANNOT_SAVE ITA", "Se inizi il gioco ora\n non potrai salvare.", "CANNOT_SAVE ITA");
+static char memcard_caption_cannot_save_jpn[52] =
+    "\202\261\202\314\202\334\202\334\216n[\202\315\202\266]\202\337\202\275\217\352[\202\316]\215\207[\202\240\202\242]\n"
+    "\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361";
+static char memcard_caption_cannot_save_nocard[VERSION_SELECT(152, 152, 72)] =
+    VERSION_SELECT("There are no Memory Cards inserted properly.\nPlease check connections or insert a Memory Card.\n"
+                   "If you start now, you will not be able to save the game.",
+        "There are no Memory Cards inserted properly.\nPlease check connections or insert a Memory Card.\n"
+        "If you start now, you will not be able to save the game.",
+        "No Memory Card Detected. \nYou can't save data\nwithout a Memory Card. ");
+static char memcard_caption_cannot_save_nocard_ger[] = VERSION_SELECT("CANNOT_SAVE_NOCARD GER",
+    "Es sind keine Memory Cards (Speicherkarten)\n"
+    "ordnungsgem\344\337 eingesteckt. Bitte \374berpr\374fe die\n"
+    "Verbindungen oder stecke eine Memory Card (Speicherkarte)\n"
+    "ein. Wenn du jetzt beginnst, kannst du nicht speichern.",
+    "CANNOT_SAVE_NOCARD GER");
+static char memcard_caption_cannot_save_nocard_fra[] = VERSION_SELECT("CANNOT_SAVE_NOCARD FRA",
+    "Aucune Memory Card (carte m\351moire) n'est d\351tect\351e.\n"
+    "Veuillez v\351rifier qu'une Memory Card (carte m\351moire)\n"
+    "est bien ins\351r\351e. Sans Memory Card (carte m\351moire)\n"
+    "votre partie ne pourra pas \352tre sauvegard\351e.",
+    "CANNOT_SAVE_NOCARD FRA");
+static char memcard_caption_cannot_save_nocard_spa[] = VERSION_SELECT("CANNOT_SAVE_NOCARD SPA",
+    "No se ha detectado ninguna Memory Card (tarjeta de\n"
+    "memoria). Comprueba las conexiones o inserta una Memory\n"
+    "Card. Si comienzas a jugar ahora, no podr\341s guardar datos.",
+    "CANNOT_SAVE_NOCARD SPA");
+static char memcard_caption_cannot_save_nocard_ita[] = VERSION_SELECT("CANNOT_SAVE_NOCARD ITA",
+    "Nello SLOT non \350 inserita alcuna Memory Card (Scheda\n"
+    "Memoria) o la Memory Card (Scheda Memoria) non \350 inserita\n"
+    "correttamente. Se inizi il gioco ora non potrai salvare.",
+    "CANNOT_SAVE_NOCARD ITA");
+static char memcard_caption_cannot_save_nocard_jpn[140] =
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\271\202\361\201B\n"
+    "\220\332[\202\271\202\302]\221\261[\202\274\202\255]\202\360\212m[\202\251\202\255]\224F[\202\311\202\361]\202\265\202\304\202\255\202\276\202\263\202\242\201B\n"
+    "\202\261\202\314\202\334\202\334\216n[\202\315\202\266]\202\337\202\275\217\352[\202\316]\215\207[\202\240\202\242]\n"
+    "\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361";
+static char memcard_caption_cannot_save_wrongdevice[VERSION_SELECT(68, 68, 44)] =
+    VERSION_SELECT("The device in SLOT is not supported.\nPlease insert a Memory Card.",
+        "The device in SLOT is not supported.\nPlease insert a Memory Card.", "You can't save data\nwithout a Memory Card. ");
+static char memcard_caption_cannot_save_wrongdevice_ger[] = VERSION_SELECT("CANNOT_SAVE_NOCARD GER",
+    "Das Objekt in SLOT wird nicht als\n Memory Card (Speicherkarte) anerkannt.\n"
+    " Bitte stecke eine Memory Card ein.",
+    "CANNOT_SAVE_NOCARD GER");
+static char memcard_caption_cannot_save_wrongdevice_fra[] = VERSION_SELECT("CANNOT_SAVE_NOCARD FRA",
+    "L'objet ins\351r\351 dans le SLOT\n n'est pas valide.  Remplacez-le par\n"
+    " une Memory Card (carte m\351moire).",
+    "CANNOT_SAVE_NOCARD FRA");
+static char memcard_caption_cannot_save_wrongdevice_spa[] = VERSION_SELECT("CANNOT_SAVE_NOCARD SPA",
+    "El objeto insertado en la SLOT no\n es v\341lido.  Inserta una Memory\n Card (tarjeta de memoria).",
+    "CANNOT_SAVE_NOCARD SPA");
+static char memcard_caption_cannot_save_wrongdevice_ita[] = VERSION_SELECT("CANNOT_SAVE_NOCARD ITA",
+    "L'oggetto presente nello SLOT non\n \350 idoneo. Inserisci una Memory\n"
+    " Card (Scheda Memoria) idonea.",
+    "CANNOT_SAVE_NOCARD ITA");
+static char memcard_caption_cannot_save_wrongdevice_jpn[80] =
+    "\203\201\203\202\203\212\201[\203J\201[\203h\210\310\212O\202\314\202\340\202\314\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\265\202\275\201B\n"
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\360\202\263\202\265\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_game_data_not_loaded_options[VERSION_SELECT(116, 116, 32)] =
+    VERSION_SELECT("Either Game Data was not loaded\nor the original Memory Card,\n"
+                   "from which the Game data was loaded,\nhas been removed.",
+        "Either Game Data was not loaded\nor the original Memory Card,\n"
+        "from which the Game data was loaded,\nhas been removed.",
+        "This card isn't a same card. ");
+static char memcard_caption_game_data_not_loaded_options_ger[] = VERSION_SELECT("GER",
+    "Entweder konnten die Spielstand-Daten nicht geladen\n"
+    " werden oder die urspr\374nglich eingesteckte Memory\n"
+    " Card (Speicherkarte), von der die Spielstand-Daten\n geladen worden waren, wurde entfernt.",
+    "GER");
+static char memcard_caption_game_data_not_loaded_options_fra[] = VERSION_SELECT("FRA",
+    "Soit le chargement de la partie a \351chou\351,\n"
+    " soit la Memory Card (carte m\351moire) contenant\n la sauvegarde a \351t\351 retir\351e.",
+    "FRA");
+static char memcard_caption_game_data_not_loaded_options_spa[] = VERSION_SELECT("SPA",
+    "No se han cargado los datos del juego o se ha\n extra\355do la Memory Card (tarjeta de memoria)\n"
+    " que conten\355a dichos datos.",
+    "SPA");
+static char memcard_caption_game_data_not_loaded_options_ita[] = VERSION_SELECT("ITA",
+    "I dati di gioco non sono stati caricati,\n oppure \350 stata rimossa la Memory Card\n"
+    " (Scheda Memoria) da cui il gioco \350 stato\n caricato inizialmente.",
+    "ITA");
+static char memcard_caption_game_data_not_loaded_options_jpn[188] =
+    "\203Q\201[\203\200\203f\201[\203^\202\252\203\215\201[\203h\202\263\202\352\202\304\202\242\202\310\202\242\202\251\n"
+    "\203Q\201[\203\200\203f\201[\203^\202\360\203\215\201[\203h\202\265\202\275\203\201\203\202\203\212\201[\203J\201[\203h\n"
+    "\202\305\202\315\202\240\202\350\202\334\202\271\202\361\201B(\203Q\201[\203\200\203f\201[\203^\202\314\203Z\201[\203u\201A\n"
+    "\203\215\201[\203h\202\315\201A\203I\203v\203V\203\207\203\223\202\314\203\201\203\202\203\212\201[\203J\201[\203h\n"
+    "\203\201\203j\203\205\201[\202\251\202\347\211\302[\202\251]\224\\[\202\314\202\244]\202\305\202\267\201B)";
+static char memcard_caption_game_data_not_loaded[VERSION_SELECT(120, 120, 32)] =
+    VERSION_SELECT("Either Game Data was not loaded\nor the original Memory Card,\n"
+                   "from which the Game data was loaded,\n has been removed.",
+        "Either Game Data was not loaded\nor the original Memory Card,\n"
+        "from which the Game data was loaded,\n has been removed.",
+        "This card isn't a same card. ");
+static char memcard_caption_game_data_not_loaded_ger[] = VERSION_SELECT("GER",
+    "Entweder konnten die Spielstand-Daten nicht geladen\n"
+    " werden oder die urspr\374nglich eingesteckte Memory\n"
+    " Card (Speicherkarte), von der die Spielstand-Daten\n geladen worden waren, wurde entfernt.",
+    "GER");
+static char memcard_caption_game_data_not_loaded_fra[] = VERSION_SELECT("FRA",
+    "Soit le chargement de la partie a \351chou\351,\n"
+    " soit la Memory Card (carte m\351moire) contenant\n la sauvegarde a \351t\351 retir\351e.",
+    "FRA");
+static char memcard_caption_game_data_not_loaded_spa[] = VERSION_SELECT("SPA",
+    "No se han cargado los datos del juego o se ha\n extra\355do la Memory Card (tarjeta de memoria)\n"
+    " que conten\355a dichos datos.",
+    "SPA");
+static char memcard_caption_game_data_not_loaded_ita[] = VERSION_SELECT("ITA",
+    "I dati di gioco non sono stati caricati,\n oppure \350 stata rimossa la Memory Card\n"
+    " (Scheda Memoria) da cui il gioco \350 stato\n caricato inizialmente.",
+    "ITA");
+static char memcard_caption_game_data_not_loaded_jpn[92] =
+    "\203Q\201[\203\200\203f\201[\203^\202\252\203\215\201[\203h\202\263\202\352\202\304\202\242\202\310\202\242\202\251\n"
+    "\203Q\201[\203\200\203f\201[\203^\202\360\203\215\201[\203h\202\265\202\275\203\201\203\202\203\212\201[\203J\201[\203h\n"
+    "\202\305\202\315\202\240\202\350\202\334\202\271\202\361\201B";
 static char memcard_caption_file[8] = "Data";
 static char memcard_caption_file_ger[] = VERSION_SELECT("File GER", "Daten", "File GER");
 static char memcard_caption_file_fra[] = VERSION_SELECT("File FRA", "Donn\351es", "File FRA");
@@ -1354,30 +2221,108 @@ static char memcard_caption_of_game_spa[] = "del juego";
 static char memcard_caption_of_game_ita[] = "di gioco";
 #endif
 static char memcard_caption_of_game_jpn[8] = "\203Q\201[\203\200";
-static char memcard_caption_not_enough_space[VERSION_SELECT(324, 324, 4)] = VERSION_SELECT("There is not enough free space on the Memory Card\nin %s to save all types of new files.\nExisting F-ZERO GX files may be erased or overwritten.\n(To manage files on the Memory Card, please go to\nthe Memory Card management screen.) In order to save\na new file, the following number of free files\nand blocks must be available:", "There is not enough free space on the Memory Card\nin %s to save all types of new files.\nExisting F-ZERO GX files may be erased or overwritten.\n(To manage files on the Memory Card, please go to\nthe Memory Card management screen.) In order to save\na new file, the following number of free files\nand blocks must be available:", "ENG");
-static char memcard_caption_not_enough_space_ger[] = VERSION_SELECT("GER", "Es befindet sich nicht gen\374gend freier Platz auf der\nMemory Card (Speicherkarte) in %s, um alle neuen\nDateien zu speichern. Bereits bestehende F-ZERO Dateien k\366nnten\nevtl. gel\366scht oder \374berschrieben werden. (Bitte rufe\nden Memory Card (Speicherkarten)-Bildschirm deines Nintendo\nGameCube auf, um die Inhalte der Memory Card (Speicherkarte)\nzu verwalten.) Um eine neue Datei anzulegen, wird die\nnachstehende Anzahl an freien Dateien und Bl\366cken ben\366tigt.\nSpielstand-Daten:", "GER");
-static char memcard_caption_not_enough_space_fra[] = VERSION_SELECT("FRA", "Il n'y a pas assez d'espace libre sur la Memory Card\n(carte m\351moire) dans le %s pour sauvegarder tous les\ntypes de fichiers. Les fichiers F-ZERO existants peuvent\n\352tre effac\351s ou remplac\351s. (Pour g\351rer le contenu\nde votre Memory Card (carte m\351moire), utilisez l'Ecran\nMemory Card (carte m\351moire).) L'espace libre n\351cessaire\npour sauvegarder les donn\351es varie en fonction du type de\ndonn\351es \340 sauvegarder:", "FRA");
-static char memcard_caption_not_enough_space_spa[] = VERSION_SELECT("SPA", "No hay suficiente espacio libre en la Memory Card\n(tarjeta de memoria). Es posible que se borren o sobrescriban\narchivos existentes de F-ZERO. Para reorganizar el contenido\nde la Memory Card (tarjeta de memoria), ve a la pantalla\nMemory Card (tarjeta de memoria) de la consola Nintendo\nGameCube. Para guardar nuevos datos, se requiere el siguiente\nn\372mero de archivos y bloques libres:", "SPA");
-static char memcard_caption_not_enough_space_ita[] = VERSION_SELECT("ITA", "Lo spazio libero nella Memory Card (Scheda Memoria) nello\n%s \350 insufficiente per salvare tutti i nuovi tipi di dati.\n\310 possibile cancellare i dati di F-ZERO che si trovano nella\nMemory Card (Scheda Memoria). Vai allo schermo Memory Card\n(Scheda Memoria) del Nintendo GameCube per organizzare i dati\ndella Memory Card (Scheda Memoria).  Dati di gioco:", "ITA");
-static char memcard_caption_not_enough_space_jpn[368] = "\202\242\202\255\202\302\202\251\202\314\203f\201[\203^\202\315\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361\201B\n%s\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e\227\312\202\252\202\310\202\242\202\251\201A\n\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\n\203Z\201[\203u\202\267\202\351\202\311\202\315\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\210\310[\202\242]\211\272[\202\251]\202\314\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n";
-static char memcard_caption_file_blocks[] = VERSION_SELECT("/bcffa0a0/1/bcffffff/ File and /bcffa0a0/        /bcffffff/ Blocks", "/bcffa0a0/1/bcffffff/ File and /bcffa0a0/            /bcffffff/ Blocks", "ENG");
-static char memcard_caption_file_blocks_ger[] = VERSION_SELECT("GER", "/bcffa0a0/1/bcffffff/ Datei und /bcffa0a0/         /bcffffff/ Bl\366cke", "GER");
-static char memcard_caption_file_blocks_fra[] = VERSION_SELECT("FRA", "/bcffa0a0/1/bcffffff/ fichier et /bcffa0a0/        /bcffffff/ blocs", "FRA");
-static char memcard_caption_file_blocks_spa[] = VERSION_SELECT("SPA", "/bcffa0a0/1/bcffffff/ archivo y /bcffa0a0/         /bcffffff/ bloques", "SPA");
-static char memcard_caption_file_blocks_ita[] = VERSION_SELECT("ITA", "/bcffa0a0/1/bcffffff/ file e     /bcffa0a0/             /bcffffff/ blocchi", "ITA");
-static char memcard_caption_file_blocks_jpn[68] = "\203t\203@\203C\203\213/bcffa0a0/1/bcffffff/\202\302 \202\306/bcffa0a0/%4d/bcffffff/\203u\203\215\203b\203N";
-static char memcard_caption_file_block_range[VERSION_SELECT(68, 68, 4)] = VERSION_SELECT("/bcffa0a0/1/bcffffff/ File and /bcffa0a0/\202R\201`%2d/bcffffff/ Blocks", "/bcffa0a0/1/bcffffff/ File and /bcffa0a0/\202R\201`%2d/bcffffff/ Blocks", "ENG");
-static char memcard_caption_file_block_range_ger[] = VERSION_SELECT("GER", "/bcffa0a0/1/bcffffff/ Datei und /bcffa0a0/\202R\201`\202P\202R/bcffffff/ Bl\366cke", "GER");
-static char memcard_caption_file_block_range_fra[] = VERSION_SELECT("FRA", "/bcffa0a0/1/bcffffff/ fichier et /bcffa0a0/\202R\201`\202P\202R/bcffffff/ blocs", "FRA");
-static char memcard_caption_file_block_range_spa[] = VERSION_SELECT("SPA", "/bcffa0a0/1/bcffffff/ archivo y /bcffa0a0/\202R a \202P\202R/bcffffff/ bloques", "SPA");
-static char memcard_caption_file_block_range_ita[] = VERSION_SELECT("ITA", "/bcffa0a0/1/bcffffff/ file e da /bcffa0a0/\202R a \202P\202R/bcffffff/ blocchi", "ITA");
-static char memcard_caption_file_block_range_jpn[72] = "\203t\203@\203C\203\213/bcffa0a0/1/bcffffff/\202\302 \202\306/bcffa0a0/\202R\201`%2d/bcffffff/\203u\203\215\203b\203N";
-static char memcard_caption_no_memory_card[VERSION_SELECT(56, 56, 16)] = VERSION_SELECT("No Memory Card in SLOT.\nPlease insert a Memory Card.", "No Memory Card in SLOT.\nPlease insert a Memory Card.", "NO MEMORY CARD");
-static char memcard_caption_no_memory_card_ger[] = VERSION_SELECT("GER", "Es befindet sich keine Memory Card\n (Speicherkarte) in SLOT.\n Bitte stecke eine Memory\n Card (Speicherkarte) ein.", "GER");
-static char memcard_caption_no_memory_card_fra[] = VERSION_SELECT("FRA", "Aucune Memory Card (carte m\351moire)\n n'est d\351tect\351e. Veuillez ins\351rer\n une Memory Card (carte m\351moire).", "FRA");
-static char memcard_caption_no_memory_card_spa[] = VERSION_SELECT("SPA", "No se ha detectado ninguna Memory Card\n (tarjeta de memoria) en la SLOT.\n Inserta una Memory Card.", "SPA");
-static char memcard_caption_no_memory_card_ita[] = VERSION_SELECT("ITA", "Nello SLOT non \350 inserita alcuna\n Memory Card (Scheda Memoria). Inserisci\n una Memory Card (Scheda Memoria).", "ITA");
-static char memcard_caption_no_memory_card_jpn[88] = "\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\271\202\361\201B\n\220\332[\202\271\202\302]\221\261[\202\274\202\255]\202\360\212m[\202\251\202\255]\224F[\202\311\202\361]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_not_enough_space[VERSION_SELECT(324, 324, 4)] =
+    VERSION_SELECT("There is not enough free space on the Memory Card\nin %s to save all types of new files.\n"
+                   "Existing F-ZERO GX files may be erased or overwritten.\n"
+                   "(To manage files on the Memory Card, please go to\n"
+                   "the Memory Card management screen.) In order to save\n"
+                   "a new file, the following number of free files\nand blocks must be available:",
+        "There is not enough free space on the Memory Card\nin %s to save all types of new files.\n"
+        "Existing F-ZERO GX files may be erased or overwritten.\n"
+        "(To manage files on the Memory Card, please go to\n"
+        "the Memory Card management screen.) In order to save\n"
+        "a new file, the following number of free files\nand blocks must be available:",
+        "ENG");
+static char memcard_caption_not_enough_space_ger[] = VERSION_SELECT("GER",
+    "Es befindet sich nicht gen\374gend freier Platz auf der\n"
+    "Memory Card (Speicherkarte) in %s, um alle neuen\n"
+    "Dateien zu speichern. Bereits bestehende F-ZERO Dateien k\366nnten\n"
+    "evtl. gel\366scht oder \374berschrieben werden. (Bitte rufe\n"
+    "den Memory Card (Speicherkarten)-Bildschirm deines Nintendo\n"
+    "GameCube auf, um die Inhalte der Memory Card (Speicherkarte)\n"
+    "zu verwalten.) Um eine neue Datei anzulegen, wird die\n"
+    "nachstehende Anzahl an freien Dateien und Bl\366cken ben\366tigt.\nSpielstand-Daten:",
+    "GER");
+static char memcard_caption_not_enough_space_fra[] = VERSION_SELECT("FRA",
+    "Il n'y a pas assez d'espace libre sur la Memory Card\n"
+    "(carte m\351moire) dans le %s pour sauvegarder tous les\n"
+    "types de fichiers. Les fichiers F-ZERO existants peuvent\n"
+    "\352tre effac\351s ou remplac\351s. (Pour g\351rer le contenu\n"
+    "de votre Memory Card (carte m\351moire), utilisez l'Ecran\n"
+    "Memory Card (carte m\351moire).) L'espace libre n\351cessaire\n"
+    "pour sauvegarder les donn\351es varie en fonction du type de\ndonn\351es \340 sauvegarder:",
+    "FRA");
+static char memcard_caption_not_enough_space_spa[] = VERSION_SELECT("SPA",
+    "No hay suficiente espacio libre en la Memory Card\n"
+    "(tarjeta de memoria). Es posible que se borren o sobrescriban\n"
+    "archivos existentes de F-ZERO. Para reorganizar el contenido\n"
+    "de la Memory Card (tarjeta de memoria), ve a la pantalla\n"
+    "Memory Card (tarjeta de memoria) de la consola Nintendo\n"
+    "GameCube. Para guardar nuevos datos, se requiere el siguiente\n"
+    "n\372mero de archivos y bloques libres:",
+    "SPA");
+static char memcard_caption_not_enough_space_ita[] = VERSION_SELECT("ITA",
+    "Lo spazio libero nella Memory Card (Scheda Memoria) nello\n"
+    "%s \350 insufficiente per salvare tutti i nuovi tipi di dati.\n"
+    "\310 possibile cancellare i dati di F-ZERO che si trovano nella\n"
+    "Memory Card (Scheda Memoria). Vai allo schermo Memory Card\n"
+    "(Scheda Memoria) del Nintendo GameCube per organizzare i dati\n"
+    "della Memory Card (Scheda Memoria).  Dati di gioco:",
+    "ITA");
+static char memcard_caption_not_enough_space_jpn[368] =
+    "\202\242\202\255\202\302\202\251\202\314\203f\201[\203^\202\315\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361\201B\n"
+    "%s\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e\227\312\202\252\202\310\202\242\202\251\201A\n"
+    "\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\n"
+    "\203Z\201[\203u\202\267\202\351\202\311\202\315\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\210\310[\202\242]\211\272[\202\251]\202\314\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n"
+    "(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n"
+    "\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n";
+static char memcard_caption_file_blocks[] = VERSION_SELECT("/bcffa0a0/1/bcffffff/ File and /bcffa0a0/        /bcffffff/ Blocks",
+    "/bcffa0a0/1/bcffffff/ File and /bcffa0a0/            /bcffffff/ Blocks", "ENG");
+static char memcard_caption_file_blocks_ger[] =
+    VERSION_SELECT("GER", "/bcffa0a0/1/bcffffff/ Datei und /bcffa0a0/         /bcffffff/ Bl\366cke", "GER");
+static char memcard_caption_file_blocks_fra[] =
+    VERSION_SELECT("FRA", "/bcffa0a0/1/bcffffff/ fichier et /bcffa0a0/        /bcffffff/ blocs", "FRA");
+static char memcard_caption_file_blocks_spa[] =
+    VERSION_SELECT("SPA", "/bcffa0a0/1/bcffffff/ archivo y /bcffa0a0/         /bcffffff/ bloques", "SPA");
+static char memcard_caption_file_blocks_ita[] =
+    VERSION_SELECT("ITA", "/bcffa0a0/1/bcffffff/ file e     /bcffa0a0/             /bcffffff/ blocchi", "ITA");
+static char memcard_caption_file_blocks_jpn[68] =
+    "\203t\203@\203C\203\213/bcffa0a0/1/bcffffff/\202\302 \202\306/bcffa0a0/%4d/bcffffff/\203u\203\215\203b\203N";
+static char memcard_caption_file_block_range[VERSION_SELECT(68, 68, 4)] =
+    VERSION_SELECT("/bcffa0a0/1/bcffffff/ File and /bcffa0a0/\202R\201`%2d/bcffffff/ Blocks",
+        "/bcffa0a0/1/bcffffff/ File and /bcffa0a0/\202R\201`%2d/bcffffff/ Blocks", "ENG");
+static char memcard_caption_file_block_range_ger[] =
+    VERSION_SELECT("GER", "/bcffa0a0/1/bcffffff/ Datei und /bcffa0a0/\202R\201`\202P\202R/bcffffff/ Bl\366cke", "GER");
+static char memcard_caption_file_block_range_fra[] =
+    VERSION_SELECT("FRA", "/bcffa0a0/1/bcffffff/ fichier et /bcffa0a0/\202R\201`\202P\202R/bcffffff/ blocs", "FRA");
+static char memcard_caption_file_block_range_spa[] =
+    VERSION_SELECT("SPA", "/bcffa0a0/1/bcffffff/ archivo y /bcffa0a0/\202R a \202P\202R/bcffffff/ bloques", "SPA");
+static char memcard_caption_file_block_range_ita[] =
+    VERSION_SELECT("ITA", "/bcffa0a0/1/bcffffff/ file e da /bcffa0a0/\202R a \202P\202R/bcffffff/ blocchi", "ITA");
+static char memcard_caption_file_block_range_jpn[72] =
+    "\203t\203@\203C\203\213/bcffa0a0/1/bcffffff/\202\302 \202\306/bcffa0a0/\202R\201`%2d/bcffffff/\203u\203\215\203b\203N";
+static char memcard_caption_no_memory_card[VERSION_SELECT(56, 56, 16)] =
+    VERSION_SELECT("No Memory Card in SLOT.\nPlease insert a Memory Card.",
+        "No Memory Card in SLOT.\nPlease insert a Memory Card.", "NO MEMORY CARD");
+static char memcard_caption_no_memory_card_ger[] = VERSION_SELECT("GER",
+    "Es befindet sich keine Memory Card\n (Speicherkarte) in SLOT.\n Bitte stecke eine Memory\n"
+    " Card (Speicherkarte) ein.",
+    "GER");
+static char memcard_caption_no_memory_card_fra[] = VERSION_SELECT("FRA",
+    "Aucune Memory Card (carte m\351moire)\n n'est d\351tect\351e. Veuillez ins\351rer\n"
+    " une Memory Card (carte m\351moire).",
+    "FRA");
+static char memcard_caption_no_memory_card_spa[] = VERSION_SELECT("SPA",
+    "No se ha detectado ninguna Memory Card\n (tarjeta de memoria) en la SLOT.\n"
+    " Inserta una Memory Card.",
+    "SPA");
+static char memcard_caption_no_memory_card_ita[] = VERSION_SELECT("ITA",
+    "Nello SLOT non \350 inserita alcuna\n Memory Card (Scheda Memoria). Inserisci\n"
+    " una Memory Card (Scheda Memoria).",
+    "ITA");
+static char memcard_caption_no_memory_card_jpn[88] =
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\271\202\361\201B\n"
+    "\220\332[\202\271\202\302]\221\261[\202\274\202\255]\202\360\212m[\202\251\202\255]\224F[\202\311\202\361]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
 static char memcard_caption_save[8] = "SAVE";
 static char memcard_caption_save_ger[] = VERSION_SELECT("GER", "SPEICHERN", "GER");
 static char memcard_caption_save_fra[] = VERSION_SELECT("FRA", "SAUVEGARDER", "FRA");
@@ -1402,102 +2347,258 @@ static char memcard_caption_erase_fra[] = VERSION_SELECT("FRA", "EFFACER", "FRA"
 static char memcard_caption_erase_spa[] = VERSION_SELECT("SPA", "BORRAR", "SPA");
 static char memcard_caption_erase_ita[] = VERSION_SELECT("ITA", "CANCELLA", "ITA");
 static char memcard_caption_erase_jpn[8] = "\202\257 \202\267";
-static char memcard_caption_card_unusable[VERSION_SELECT(52, 52, 28)] = VERSION_SELECT("This Memory Card cannot be used.\nPlease remove it. ", "This Memory Card cannot be used.\nPlease remove it. ", "This memory card can't use");
-static char memcard_caption_card_unusable_ger[] = VERSION_SELECT("GER", "Diese Memory Card (Speicherkarte)\n kann nicht verwendet werden.\n Bitte entferne sie aus SLOT.", "GER");
-static char memcard_caption_card_unusable_fra[] = VERSION_SELECT("FRA", "La Memory Card (carte m\351moire)\n dans le SLOT ne peut \352tre\n utilis\351e.  Veuillez la retirer du SLOT. ", "FRA");
-static char memcard_caption_card_unusable_spa[] = VERSION_SELECT("SPA", "No se puede utilizar esta Memory Card\n (tarjeta de memoria).\n Extr\341ela de la SLOT.", "SPA");
-static char memcard_caption_card_unusable_ita[] = VERSION_SELECT("ITA", "L'oggetto presente non \350 idoneo.\n Inserisci una Memory Card\n (Scheda Memoria) idonea.", "ITA");
-static char memcard_caption_card_unusable_jpn[84] = "\202\261\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\216g[\202\265]\227p[\202\346\202\244]\202\305\202\253\202\334\202\271\202\361\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\360\224\262[\202\312]\202\242\202\304\202\255\202\276\202\263\202\242\201B";
-static char memcard_caption_access_slot_a[VERSION_SELECT(84, 84, 28)] = VERSION_SELECT("Accessing the Memory Card in Slot A. Do not touch the Memory Card or POWER Button.", "Accessing the Memory Card in Slot A. Do not touch the Memory Card or POWER Button.", "This memory card can't use");
-static char memcard_caption_access_slot_a_ger[] = VERSION_SELECT("GER", "Zugriff auf die Memory Card (Speicherkarte) in Steckplatz A. Bitte entferne nicht die Memory Card (Speicherkarte) und bet\344tige nicht den POWER-Schalter.", "GER");
-static char memcard_caption_access_slot_a_fra[] = VERSION_SELECT("FRA", "Acc\350s \340 la Memory Card (carte m\351moire) dans le Slot A en cours... Veuillez ne pas toucher \340 la Memory Card (carte m\351moire) ni au bouton POWER.", "FRA");
-static char memcard_caption_access_slot_a_spa[] = VERSION_SELECT("SPA", "Se van a guardar los datos. No toques ni la Memory Card (tarjeta de memoria) ni el Bot\363n POWER.", "SPA");
-static char memcard_caption_access_slot_a_ita[] = VERSION_SELECT("ITA", "Accesso alla Memory Card (Scheda Memoria) nello Slot A in corso. Non toccare la Memory Card (Scheda Memoria) o il pulsante POWER.", "ITA");
-static char memcard_caption_access_slot_a_jpn[76] = "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206\202\305\202\267\201B\203\201\203\202\203\212\201[\203J\201[\203h\202\342\223d\214\271\202\311\220G\202\347\202\310\202\242\202\305\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_card_unusable[VERSION_SELECT(52, 52, 28)] =
+    VERSION_SELECT("This Memory Card cannot be used.\nPlease remove it. ", "This Memory Card cannot be used.\nPlease remove it. ",
+        "This memory card can't use");
+static char memcard_caption_card_unusable_ger[] = VERSION_SELECT(
+    "GER", "Diese Memory Card (Speicherkarte)\n kann nicht verwendet werden.\n Bitte entferne sie aus SLOT.", "GER");
+static char memcard_caption_card_unusable_fra[] = VERSION_SELECT("FRA",
+    "La Memory Card (carte m\351moire)\n dans le SLOT ne peut \352tre\n"
+    " utilis\351e.  Veuillez la retirer du SLOT. ",
+    "FRA");
+static char memcard_caption_card_unusable_spa[] =
+    VERSION_SELECT("SPA", "No se puede utilizar esta Memory Card\n (tarjeta de memoria).\n Extr\341ela de la SLOT.", "SPA");
+static char memcard_caption_card_unusable_ita[] =
+    VERSION_SELECT("ITA", "L'oggetto presente non \350 idoneo.\n Inserisci una Memory Card\n (Scheda Memoria) idonea.", "ITA");
+static char memcard_caption_card_unusable_jpn[84] =
+    "\202\261\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\216g[\202\265]\227p[\202\346\202\244]\202\305\202\253\202\334\202\271\202\361\201B\n"
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\360\224\262[\202\312]\202\242\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_access_slot_a[VERSION_SELECT(84, 84, 28)] =
+    VERSION_SELECT("Accessing the Memory Card in Slot A. Do not touch the Memory Card or POWER Button.",
+        "Accessing the Memory Card in Slot A. Do not touch the Memory Card or POWER Button.", "This memory card can't use");
+static char memcard_caption_access_slot_a_ger[] = VERSION_SELECT("GER",
+    "Zugriff auf die Memory Card (Speicherkarte) in Steckplatz A. Bitte entferne nicht die Memory Card (Speicherkarte) und bet\344tige nicht den POWER-Schalter.",
+    "GER");
+static char memcard_caption_access_slot_a_fra[] = VERSION_SELECT("FRA",
+    "Acc\350s \340 la Memory Card (carte m\351moire) dans le Slot A en cours... Veuillez ne pas toucher \340 la Memory Card (carte m\351moire) ni au bouton POWER.",
+    "FRA");
+static char memcard_caption_access_slot_a_spa[] = VERSION_SELECT(
+    "SPA", "Se van a guardar los datos. No toques ni la Memory Card (tarjeta de memoria) ni el Bot\363n POWER.", "SPA");
+static char memcard_caption_access_slot_a_ita[] = VERSION_SELECT("ITA",
+    "Accesso alla Memory Card (Scheda Memoria) nello Slot A in corso. Non toccare la Memory Card (Scheda Memoria) o il pulsante POWER.",
+    "ITA");
+static char memcard_caption_access_slot_a_jpn[76] =
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206\202\305\202\267\201B\203\201\203\202\203\212\201[\203J\201[\203h\202\342\223d\214\271\202\311\220G\202\347\202\310\202\242\202\305\202\255\202\276\202\263\202\242\201B";
 static char memcard_caption_saving[8] = "Saving";
 static char memcard_caption_saving_ger[] = VERSION_SELECT("GER", "SPEICHERN", "GER");
 static char memcard_caption_saving_fra[] = VERSION_SELECT("FRA", "Sauvegarde en cours", "FRA");
 static char memcard_caption_saving_spa[] = VERSION_SELECT("SPA", "Guardando", "SPA");
 static char memcard_caption_saving_ita[] = VERSION_SELECT("ITA", "Salvataggio", "ITA");
 static char memcard_caption_saving_jpn[12] = "\203Z\201[\203u\222\206";
-static char memcard_caption_broken_files[VERSION_SELECT(64, 64, 48)] = VERSION_SELECT("Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.\n", "Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.\n", "There is no FILE Data\nin Memory Card in SLOT. ");
-static char memcard_caption_broken_files_ger[] = VERSION_SELECT("LIST_NO_EXIST GER", "Einige F-ZERO GX Daten auf\n der Memory Card (Speicherkarte)\n in SLOT sind fehlerhaft.", "LIST_NO_EXIST GER");
-static char memcard_caption_broken_files_fra[] = VERSION_SELECT("LIST_NO_EXIST FRA", "Certains fichiers F-ZERO GX\n sur la Memory Card (carte m\351moire)\n dans le SLOT sont corrompus.", "LIST_NO_EXIST FRA");
-static char memcard_caption_broken_files_spa[] = VERSION_SELECT("LIST_NO_EXIST SPA", "Algunos archivos de F-ZERO GX\n contenidos en la Memory Card (tarjeta de\n memoria) de la SLOT est\341n da\361ados.", "LIST_NO_EXIST SPA");
-static char memcard_caption_broken_files_ita[] = VERSION_SELECT("LIST_NO_EXIST ITA", "Alcuni dati di F-ZERO GX nella\n Memory Card (Scheda Memoria)\n nello SLOT sono danneggiati.", "LIST_NO_EXIST ITA");
-static char memcard_caption_broken_files_jpn[220] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\n\203f\201[\203^\202\2521\202\302\202\340\202\240\202\350\202\334\202\271\202\361\202\305\202\265\202\275\201B\n(\202\261\202\355\202\352\202\275\203f\201[\203^\202\252\221\266[\202\273\202\361]\215\335[\202\264\202\242]\202\265\202\304\202\242\202\334\202\267\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346\226\312\202\305\202\250\202\261\202\310\202\301\202\304\202\255\202\276\202\263\202\242)";
-static char memcard_caption_list_end_broken[VERSION_SELECT(124, 124, 68)] = VERSION_SELECT("The data list on the Memory Card in SLOT\nhas been read. (Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.)", "The data list on the Memory Card in SLOT\nhas been read. (Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.)", "Finished reading\nthe list of the FILE Data\non Memory Card in SLOT. ");
-static char memcard_caption_list_end_broken_ger[] = VERSION_SELECT("LIST_END GER", "Die Liste der Daten von der Memory Card\n(Speicherkarte) in SLOT wurde gelesen.\n(Einige F-ZERO GX Dateien auf der Memory Card\n(Speicherkarte) in SLOT sind fehlerhaft.", "LIST_END GER");
-static char memcard_caption_list_end_broken_fra[] = VERSION_SELECT("LIST_END FRA", "La liste des donn\351es contenues sur la Memory\nCard (carte m\351moire) dans le SLOT a \351t\351 lue.\nCertains fichiers F-ZERO GX sur la Memory Card\n(carte m\351moire) dans le SLOT sont corrompus.", "LIST_END FRA");
-static char memcard_caption_list_end_broken_spa[] = VERSION_SELECT("LIST_END SPA", "Se han le\355do los datos de la Memory Card\n(tarjeta de memoria) de la SLOT. La Memory Card\nde la SLOT contiene archivos da\361ados de\nF-ZERO GX. ", "LIST_END SPA");
-static char memcard_caption_list_end_broken_ita[] = VERSION_SELECT("LIST_END ITA", "La lista dei dati della Memory Card (Scheda\nMemoria) nello SLOT \350 stata caricata. Alcuni\ndati nella Memory Card (Scheda Memoria) nello\nSLOT sono danneggiati.", "LIST_END ITA");
-static char memcard_caption_list_end_broken_jpn[224] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n\203f\201[\203^\203\212\203X\203g\202\360\223\307[\202\346]\202\335\202\261\202\335\202\334\202\265\202\275\201B\n(\202\261\202\355\202\352\202\275\203f\201[\203^\202\252\221\266[\202\273\202\361]\215\335[\202\264\202\242]\202\265\202\304\202\242\202\334\202\267\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346\226\312\202\305\202\250\202\261\202\310\202\301\202\304\202\255\202\276\202\263\202\242)";
-static char memcard_caption_broken_files_options[VERSION_SELECT(112, 112, 4)] = VERSION_SELECT("Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.\nPlease go to Options to manage the Memory Card.", "Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.\nPlease go to Options to manage the Memory Card.", "ENG");
+static char memcard_caption_broken_files[VERSION_SELECT(64, 64, 48)] =
+    VERSION_SELECT("Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.\n",
+        "Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.\n", "There is no FILE Data\nin Memory Card in SLOT. ");
+static char memcard_caption_broken_files_ger[] = VERSION_SELECT("LIST_NO_EXIST GER",
+    "Einige F-ZERO GX Daten auf\n der Memory Card (Speicherkarte)\n in SLOT sind fehlerhaft.", "LIST_NO_EXIST GER");
+static char memcard_caption_broken_files_fra[] = VERSION_SELECT("LIST_NO_EXIST FRA",
+    "Certains fichiers F-ZERO GX\n sur la Memory Card (carte m\351moire)\n dans le SLOT sont corrompus.", "LIST_NO_EXIST FRA");
+static char memcard_caption_broken_files_spa[] = VERSION_SELECT("LIST_NO_EXIST SPA",
+    "Algunos archivos de F-ZERO GX\n contenidos en la Memory Card (tarjeta de\n"
+    " memoria) de la SLOT est\341n da\361ados.",
+    "LIST_NO_EXIST SPA");
+static char memcard_caption_broken_files_ita[] = VERSION_SELECT("LIST_NO_EXIST ITA",
+    "Alcuni dati di F-ZERO GX nella\n Memory Card (Scheda Memoria)\n nello SLOT sono danneggiati.", "LIST_NO_EXIST ITA");
+static char memcard_caption_broken_files_jpn[220] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\n"
+    "\203f\201[\203^\202\2521\202\302\202\340\202\240\202\350\202\334\202\271\202\361\202\305\202\265\202\275\201B\n"
+    "(\202\261\202\355\202\352\202\275\203f\201[\203^\202\252\221\266[\202\273\202\361]\215\335[\202\264\202\242]\202\265\202\304\202\242\202\334\202\267\201B\n"
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n"
+    "\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346\226\312\202\305\202\250\202\261\202\310\202\301\202\304\202\255\202\276\202\263\202\242)";
+static char memcard_caption_list_end_broken[VERSION_SELECT(124, 124, 68)] =
+    VERSION_SELECT("The data list on the Memory Card in SLOT\nhas been read. (Some F-ZERO GX files on\n"
+                   "the Memory Card in SLOT are corrupted.)",
+        "The data list on the Memory Card in SLOT\nhas been read. (Some F-ZERO GX files on\n"
+        "the Memory Card in SLOT are corrupted.)",
+        "Finished reading\nthe list of the FILE Data\non Memory Card in SLOT. ");
+static char memcard_caption_list_end_broken_ger[] = VERSION_SELECT("LIST_END GER",
+    "Die Liste der Daten von der Memory Card\n(Speicherkarte) in SLOT wurde gelesen.\n"
+    "(Einige F-ZERO GX Dateien auf der Memory Card\n(Speicherkarte) in SLOT sind fehlerhaft.",
+    "LIST_END GER");
+static char memcard_caption_list_end_broken_fra[] = VERSION_SELECT("LIST_END FRA",
+    "La liste des donn\351es contenues sur la Memory\n"
+    "Card (carte m\351moire) dans le SLOT a \351t\351 lue.\n"
+    "Certains fichiers F-ZERO GX sur la Memory Card\n(carte m\351moire) dans le SLOT sont corrompus.",
+    "LIST_END FRA");
+static char memcard_caption_list_end_broken_spa[] = VERSION_SELECT("LIST_END SPA",
+    "Se han le\355do los datos de la Memory Card\n(tarjeta de memoria) de la SLOT. La Memory Card\n"
+    "de la SLOT contiene archivos da\361ados de\nF-ZERO GX. ",
+    "LIST_END SPA");
+static char memcard_caption_list_end_broken_ita[] = VERSION_SELECT("LIST_END ITA",
+    "La lista dei dati della Memory Card (Scheda\nMemoria) nello SLOT \350 stata caricata. Alcuni\n"
+    "dati nella Memory Card (Scheda Memoria) nello\nSLOT sono danneggiati.",
+    "LIST_END ITA");
+static char memcard_caption_list_end_broken_jpn[224] =
+    "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n"
+    "\203f\201[\203^\203\212\203X\203g\202\360\223\307[\202\346]\202\335\202\261\202\335\202\334\202\265\202\275\201B\n"
+    "(\202\261\202\355\202\352\202\275\203f\201[\203^\202\252\221\266[\202\273\202\361]\215\335[\202\264\202\242]\202\265\202\304\202\242\202\334\202\267\201B\n"
+    "\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n"
+    "\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346\226\312\202\305\202\250\202\261\202\310\202\301\202\304\202\255\202\276\202\263\202\242)";
+static char memcard_caption_broken_files_options[VERSION_SELECT(112, 112, 4)] =
+    VERSION_SELECT("Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.\n"
+                   "Please go to Options to manage the Memory Card.",
+        "Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.\n"
+        "Please go to Options to manage the Memory Card.",
+        "ENG");
 #if VERSION != VERSION_JPN
-static char memcard_caption_broken_files_options_ger[] = VERSION_SELECT("LIST_NO_EXIST GER", "Einige F-ZERO GX Dateien auf der Memory\nCard (Speicherkarte) in SLOT sind fehlerhaft.\nDu kannst unter dem Men\374punkt Optionen die\nDaten der Memory Card (Speicherkarte) verwalten.", "LIST_NO_EXIST GER");
+static char memcard_caption_broken_files_options_ger[] = VERSION_SELECT("LIST_NO_EXIST GER",
+    "Einige F-ZERO GX Dateien auf der Memory\nCard (Speicherkarte) in SLOT sind fehlerhaft.\n"
+    "Du kannst unter dem Men\374punkt Optionen die\nDaten der Memory Card (Speicherkarte) verwalten.",
+    "LIST_NO_EXIST GER");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_broken_files_options_fra[] = VERSION_SELECT("LIST_NO_EXIST FRA", "Certains fichiers F-ZERO GX sur la Memory Card\n(carte m\351moire) dans le SLOT sont corrompus.\nPour g\351rer le contenu de votre Memory Card\n(carte m\351moire), utilisez l'Ecran Memory Card\n(carte m\351moire) depuis le menu d'options. ", "LIST_NO_EXIST FRA");
+static char memcard_caption_broken_files_options_fra[] = VERSION_SELECT("LIST_NO_EXIST FRA",
+    "Certains fichiers F-ZERO GX sur la Memory Card\n(carte m\351moire) dans le SLOT sont corrompus.\n"
+    "Pour g\351rer le contenu de votre Memory Card\n(carte m\351moire), utilisez l'Ecran Memory Card\n"
+    "(carte m\351moire) depuis le menu d'options. ",
+    "LIST_NO_EXIST FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_broken_files_options_spa[] = VERSION_SELECT("LIST_NO_EXIST SPA", "La Memory Card (tarjeta de memoria) de la SLOT\ncontiene archivos da\361ados de F-ZERO GX. Ve a\nOptions para reorganizar la Memory\nCard (tarjeta de memoria). ", "LIST_NO_EXIST SPA");
+static char memcard_caption_broken_files_options_spa[] = VERSION_SELECT("LIST_NO_EXIST SPA",
+    "La Memory Card (tarjeta de memoria) de la SLOT\ncontiene archivos da\361ados de F-ZERO GX. Ve a\n"
+    "Options para reorganizar la Memory\nCard (tarjeta de memoria). ",
+    "LIST_NO_EXIST SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_broken_files_options_ita[] = VERSION_SELECT("LIST_NO_EXIST ITA", "Alcuni dati nella Memory Card (Scheda Memoria)\nnello SLOT sono danneggiati. Per organizzare\nla Memory Card (Scheda Memoria) vai allo\nschermo Memory Card (Scheda Memoria)\ndal menu Opzioni.", "LIST_NO_EXIST ITA");
+static char memcard_caption_broken_files_options_ita[] = VERSION_SELECT("LIST_NO_EXIST ITA",
+    "Alcuni dati nella Memory Card (Scheda Memoria)\nnello SLOT sono danneggiati. Per organizzare\n"
+    "la Memory Card (Scheda Memoria) vai allo\nschermo Memory Card (Scheda Memoria)\ndal menu Opzioni.",
+    "LIST_NO_EXIST ITA");
 #endif
 #if VERSION != VERSION_JPN
 static u8 memcard_caption_broken_files_options_jpn[4] = {0x00, 0x00, 0x00, 0x00};
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_list_end_broken_options[168] = "The data list on the Memory Card in SLOT\nhas been read. (Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.\nPlease go to Options manage the Memory Card.)";
+static char memcard_caption_list_end_broken_options[168] =
+    "The data list on the Memory Card in SLOT\nhas been read. (Some F-ZERO GX files on\n"
+    "the Memory Card in SLOT are corrupted.\nPlease go to Options manage the Memory Card.)";
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_list_end_broken_options_ger[] = VERSION_SELECT("LIST_END GER", "Die Liste der Daten von der Memory Card\n(Speicherkarte) in SLOT wurde gelesen.\n(Einige F-ZERO GX Dateien auf der Memory Card\n(Speicherkarte) in SLOT sind fehlerhaft. Du\nkannst unter dem Men\374punkt Optionen die\nDaten der Memory Card (Speicherkarte) verwalten)", "LIST_END GER");
+static char memcard_caption_list_end_broken_options_ger[] = VERSION_SELECT("LIST_END GER",
+    "Die Liste der Daten von der Memory Card\n(Speicherkarte) in SLOT wurde gelesen.\n"
+    "(Einige F-ZERO GX Dateien auf der Memory Card\n(Speicherkarte) in SLOT sind fehlerhaft. Du\n"
+    "kannst unter dem Men\374punkt Optionen die\nDaten der Memory Card (Speicherkarte) verwalten)",
+    "LIST_END GER");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_list_end_broken_options_fra[] = VERSION_SELECT("LIST_END FRA", "La liste des donn\351es contenues sur la\nMemory Card (carte m\351moire) dans le SLOT\na \351t\351 lue. Certains fichiers F-ZERO GX\nsur la Memory Card (carte m\351moire) dans le\nSLOT sont corrompus. Pour g\351rer le contenu de\nvotre Memory Card (carte m\351moire), utilisez\nl'Ecran Memory Card (carte m\351moire) depuis\nle menu d'options.", "LIST_END FRA");
+static char memcard_caption_list_end_broken_options_fra[] = VERSION_SELECT("LIST_END FRA",
+    "La liste des donn\351es contenues sur la\nMemory Card (carte m\351moire) dans le SLOT\n"
+    "a \351t\351 lue. Certains fichiers F-ZERO GX\nsur la Memory Card (carte m\351moire) dans le\n"
+    "SLOT sont corrompus. Pour g\351rer le contenu de\nvotre Memory Card (carte m\351moire), utilisez\n"
+    "l'Ecran Memory Card (carte m\351moire) depuis\nle menu d'options.",
+    "LIST_END FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_list_end_broken_options_spa[] = VERSION_SELECT("LIST_END SPA", "Se han le\355do los datos de la Memory Card\n(tarjeta de memoria) de la SLOT. (La Memory Card de\nla SLOT contiene archivos da\361ados de F-ZERO GX.\nVe a Options para reorganizar la Memory Card\n(tarjeta de memoria).", "LIST_END SPA");
+static char memcard_caption_list_end_broken_options_spa[] = VERSION_SELECT("LIST_END SPA",
+    "Se han le\355do los datos de la Memory Card\n(tarjeta de memoria) de la SLOT. (La Memory Card de\n"
+    "la SLOT contiene archivos da\361ados de F-ZERO GX.\nVe a Options para reorganizar la Memory Card\n"
+    "(tarjeta de memoria).",
+    "LIST_END SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_list_end_broken_options_ita[] = VERSION_SELECT("LIST_END ITA", "Alcuni dati nella Memory Card (Scheda Memoria)\nnello SLOT sono danneggiati. Per organizzare la\nMemory Card (Scheda Memoria) vai allo schermo\nMemory Card (Scheda Memoria) dal menu Opzioni.", "LIST_END ITA");
+static char memcard_caption_list_end_broken_options_ita[] = VERSION_SELECT("LIST_END ITA",
+    "Alcuni dati nella Memory Card (Scheda Memoria)\nnello SLOT sono danneggiati. Per organizzare la\n"
+    "Memory Card (Scheda Memoria) vai allo schermo\nMemory Card (Scheda Memoria) dal menu Opzioni.",
+    "LIST_END ITA");
 #endif
 #if VERSION != VERSION_JPN
 static u8 memcard_caption_list_end_broken_options_jpn[4] = {0x00, 0x00, 0x00, 0x00};
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_original_card_missing[168] = "No Memory Card found in Slot A. Please re-insert the\noriginal Memory Card from which the Game data was loaded.\n\203\237 Button \201c Retry\n\203\240 Button \201c Continue without saving";
+static char memcard_caption_original_card_missing[168] =
+    "No Memory Card found in Slot A. Please re-insert the\n"
+    "original Memory Card from which the Game data was loaded.\n\203\237 Button \201c Retry\n"
+    "\203\240 Button \201c Continue without saving";
 #endif
-static char memcard_caption_original_card_missing_ger[] = VERSION_SELECT("LIST_END GER", "Es befindet sich keine Memory Card (Speicherkarte)\nin Slot A. Bitte stecke die urspr\374ngliche\nMemory Card (Speicherkarte), von der die\nSpielstand-Daten geladen wurden, wieder ein.\n\203\237-Knopf: Wiederholen\n\203\240-Knopf: Ohne Speichern fortfahren", "LIST_END GER");
-static char memcard_caption_original_card_missing_fra[] = VERSION_SELECT("LIST_END FRA", "Aucune Memory Card (carte m\351moire) n'est\nd\351tect\351e dans le Slot A. Veuillez ins\351rer\nla Memory Card (carte m\351moire) contenant la\nsauvegarde utilis\351e pour la partie en cours.\n\203\237 - R\351essayer\n\203\240 - Continuer sans sauvegarder", "LIST_END FRA");
-static char memcard_caption_original_card_missing_spa[] = VERSION_SELECT("LIST_END SPA", "No se ha detectado ninguna Memory Card\n(tarjeta de memoria) en la Ranura A. Inserta la\nMemory Card que contiene los datos del juego.\n\203\237: volver a intentar\n\203\240: continuar sin guardar", "LIST_END SPA");
-static char memcard_caption_original_card_missing_ita[] = VERSION_SELECT("LIST_END ITA", "Nello Slot A non \350 inserita alcuna Memory\nCard (Scheda Memoria). Inserisci la Memory Card\n(Scheda memoria) originale dalla quale sono\nstati caricati i dati di gioco.\n\203\237: Riprova\n\203\240: Continua senza salvare ", "LIST_END ITA");
-static char memcard_caption_original_card_missing_jpn[184] = "\203X\203\215\203b\203g\202`\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\252\224\262[\202\312]\202\251\202\352\202\304\202\242\202\334\202\267\201B\n\203Q\201[\203\200\203f\201[\203^\202\360\203\215\201[\203h\202\265\202\275\203\201\203\202\203\212\201[\203J\201[\203h\202\360\n\203X\203\215\203b\203g\202`\202\311\202\263\202\265\202\304\203\237\203{\203^\203\223\202\360\211\237[\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\203L\203\203\203\223\203Z\203\213\202\267\202\351\202\311\202\315\203\240\202\360\211\237[\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
-static char memcard_caption_delete_query[VERSION_SELECT(40, 40, 4)] = VERSION_SELECT("Are you sure you\nwant to delete this?", "Are you sure you\nwant to delete this?", "ENG");
-static char memcard_caption_delete_query_ger[] = VERSION_SELECT("LIST_END GER", "M\366chtest du das\n wirklich l\366schen\077", "LIST_END GER");
+static char memcard_caption_original_card_missing_ger[] = VERSION_SELECT("LIST_END GER",
+    "Es befindet sich keine Memory Card (Speicherkarte)\nin Slot A. Bitte stecke die urspr\374ngliche\n"
+    "Memory Card (Speicherkarte), von der die\nSpielstand-Daten geladen wurden, wieder ein.\n"
+    "\203\237-Knopf: Wiederholen\n\203\240-Knopf: Ohne Speichern fortfahren",
+    "LIST_END GER");
+static char memcard_caption_original_card_missing_fra[] = VERSION_SELECT("LIST_END FRA",
+    "Aucune Memory Card (carte m\351moire) n'est\nd\351tect\351e dans le Slot A. Veuillez ins\351rer\n"
+    "la Memory Card (carte m\351moire) contenant la\nsauvegarde utilis\351e pour la partie en cours.\n"
+    "\203\237 - R\351essayer\n\203\240 - Continuer sans sauvegarder",
+    "LIST_END FRA");
+static char memcard_caption_original_card_missing_spa[] = VERSION_SELECT("LIST_END SPA",
+    "No se ha detectado ninguna Memory Card\n(tarjeta de memoria) en la Ranura A. Inserta la\n"
+    "Memory Card que contiene los datos del juego.\n\203\237: volver a intentar\n"
+    "\203\240: continuar sin guardar",
+    "LIST_END SPA");
+static char memcard_caption_original_card_missing_ita[] = VERSION_SELECT("LIST_END ITA",
+    "Nello Slot A non \350 inserita alcuna Memory\nCard (Scheda Memoria). Inserisci la Memory Card\n"
+    "(Scheda memoria) originale dalla quale sono\nstati caricati i dati di gioco.\n\203\237: Riprova\n"
+    "\203\240: Continua senza salvare ",
+    "LIST_END ITA");
+static char memcard_caption_original_card_missing_jpn[184] =
+    "\203X\203\215\203b\203g\202`\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\252\224\262[\202\312]\202\251\202\352\202\304\202\242\202\334\202\267\201B\n"
+    "\203Q\201[\203\200\203f\201[\203^\202\360\203\215\201[\203h\202\265\202\275\203\201\203\202\203\212\201[\203J\201[\203h\202\360\n"
+    "\203X\203\215\203b\203g\202`\202\311\202\263\202\265\202\304\203\237\203{\203^\203\223\202\360\211\237[\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B\n"
+    "\203L\203\203\203\223\203Z\203\213\202\267\202\351\202\311\202\315\203\240\202\360\211\237[\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_delete_query[VERSION_SELECT(40, 40, 4)] =
+    VERSION_SELECT("Are you sure you\nwant to delete this?", "Are you sure you\nwant to delete this?", "ENG");
+static char memcard_caption_delete_query_ger[] =
+    VERSION_SELECT("LIST_END GER", "M\366chtest du das\n wirklich l\366schen\077", "LIST_END GER");
 static char memcard_caption_delete_query_fra[] = VERSION_SELECT("LIST_END FRA", "Confirmer l'effacement\077", "LIST_END FRA");
-static char memcard_caption_delete_query_spa[] = VERSION_SELECT("LIST_END SPA", "\277Seguro que quieres\n borrar estos datos\077", "LIST_END SPA");
-static char memcard_caption_delete_query_ita[] = VERSION_SELECT("LIST_END ITA", "Questi dati di gioco\n verranno cancellati.\nVuoi proseguire\077", "LIST_END ITA");
-static char memcard_caption_delete_query_jpn[48] = "\226{[\202\331\202\361]\223\226[\202\306\202\244]\202\311\217\301[\202\257]\202\265\202\304\202\340\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251?";
-static char memcard_caption_not_memory_card[VERSION_SELECT(72, 72, 4)] = VERSION_SELECT("The device in SLOT is not a Memory Card.\nPlease insert a Memory Card.", "The device in SLOT is not a Memory Card.\nPlease insert a Memory Card.", "ENG");
-static char memcard_caption_not_memory_card_ger[] = VERSION_SELECT("LIST_END GER", "Das Objekt in SLOT wird nicht als\n Memory Card (Speicherkarte) anerkannt.\n Bitte stecke eine Memory Card\n (Speicherkarte) ein.", "LIST_END GER");
-static char memcard_caption_not_memory_card_fra[] = VERSION_SELECT("LIST_END FRA", "L'objet ins\351r\351 dans\n le SLOT n'est pas valide.\n  Remplacez-le par une Memory\n Card (carte m\351moire).", "LIST_END FRA");
-static char memcard_caption_not_memory_card_spa[] = VERSION_SELECT("LIST_END SPA", "El objeto insertado en la\n SLOT no es v\341lido.\n Inserta una Memory\n Card (tarjeta de memoria). ", "LIST_END SPA");
-static char memcard_caption_not_memory_card_ita[] = VERSION_SELECT("LIST_END ITA", "L'oggetto presente nello SLOT\n non \350 idoneo.\n Inserisci una Memory\n Card (Scheda Memoria) idonea.", "LIST_END ITA");
-static char memcard_caption_not_memory_card_jpn[104] = "\203\201\203\202\203\212\201[\203J\201[\203h\210\310\212O\202\314\202\340\202\314\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\265\202\275\201B\n\202\261\202\314\202\334\202\334\202\305\202\315\215\354[\202\263\202\254]\213\306[\202\345\202\244]\202\252\225\333[\202\331]\221\266[\202\274\202\361]\202\305\202\253\202\334\202\271\202\361\201B";
-static char memcard_caption_emblem_not_saved[VERSION_SELECT(56, 56, 4)] = VERSION_SELECT("Created Emblems cannot be\nsaved to this Memory Card.", "Created Emblems cannot be\nsaved to this Memory Card.", "ENG");
-static char memcard_caption_emblem_not_saved_ger[] = VERSION_SELECT("LIST_END GER", "Die erstellten Abzeichen k\366nnen\n nicht auf diese Memory Card\n (Speicherkarte) gespeichert werden.", "LIST_END GER");
-static char memcard_caption_emblem_not_saved_fra[] = VERSION_SELECT("LIST_END FRA", "Les embl\350mes cr\351\351s ne\n peuvent pas \352tre sauvegard\351s\n  sur la Memory Card (carte m\351moire).", "LIST_END FRA");
-static char memcard_caption_emblem_not_saved_spa[] = VERSION_SELECT("LIST_END SPA", "No se pueden guardar los\n escudos que has creado en esta\n Memory Card (tarjeta de memoria).", "LIST_END SPA");
-static char memcard_caption_emblem_not_saved_ita[] = VERSION_SELECT("LIST_END ITA", "I simboli creati non possono\n essere salvati nella Memory\n Card (Scheda Memoria).", "LIST_END ITA");
-static char memcard_caption_emblem_not_saved_jpn[72] = "\202\261\202\314\202\334\202\334\202\305\202\315\203G\203\223\203u\203\214\203\200\202\314\215\354[\202\263\202\254]\213\306[\202\345\202\244]\202\252\225\333[\202\331]\221\266[\202\274\202\361]\202\305\202\253\202\334\202\271\202\361\201B";
+static char memcard_caption_delete_query_spa[] =
+    VERSION_SELECT("LIST_END SPA", "\277Seguro que quieres\n borrar estos datos\077", "LIST_END SPA");
+static char memcard_caption_delete_query_ita[] =
+    VERSION_SELECT("LIST_END ITA", "Questi dati di gioco\n verranno cancellati.\nVuoi proseguire\077", "LIST_END ITA");
+static char memcard_caption_delete_query_jpn[48] =
+    "\226{[\202\331\202\361]\223\226[\202\306\202\244]\202\311\217\301[\202\257]\202\265\202\304\202\340\n"
+    "\202\346\202\353\202\265\202\242\202\305\202\267\202\251?";
+static char memcard_caption_not_memory_card[VERSION_SELECT(72, 72, 4)] =
+    VERSION_SELECT("The device in SLOT is not a Memory Card.\nPlease insert a Memory Card.",
+        "The device in SLOT is not a Memory Card.\nPlease insert a Memory Card.", "ENG");
+static char memcard_caption_not_memory_card_ger[] = VERSION_SELECT("LIST_END GER",
+    "Das Objekt in SLOT wird nicht als\n Memory Card (Speicherkarte) anerkannt.\n"
+    " Bitte stecke eine Memory Card\n (Speicherkarte) ein.",
+    "LIST_END GER");
+static char memcard_caption_not_memory_card_fra[] = VERSION_SELECT("LIST_END FRA",
+    "L'objet ins\351r\351 dans\n le SLOT n'est pas valide.\n  Remplacez-le par une Memory\n"
+    " Card (carte m\351moire).",
+    "LIST_END FRA");
+static char memcard_caption_not_memory_card_spa[] = VERSION_SELECT("LIST_END SPA",
+    "El objeto insertado en la\n SLOT no es v\341lido.\n Inserta una Memory\n"
+    " Card (tarjeta de memoria). ",
+    "LIST_END SPA");
+static char memcard_caption_not_memory_card_ita[] = VERSION_SELECT("LIST_END ITA",
+    "L'oggetto presente nello SLOT\n non \350 idoneo.\n Inserisci una Memory\n"
+    " Card (Scheda Memoria) idonea.",
+    "LIST_END ITA");
+static char memcard_caption_not_memory_card_jpn[104] =
+    "\203\201\203\202\203\212\201[\203J\201[\203h\210\310\212O\202\314\202\340\202\314\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\265\202\275\201B\n"
+    "\202\261\202\314\202\334\202\334\202\305\202\315\215\354[\202\263\202\254]\213\306[\202\345\202\244]\202\252\225\333[\202\331]\221\266[\202\274\202\361]\202\305\202\253\202\334\202\271\202\361\201B";
+static char memcard_caption_emblem_not_saved[VERSION_SELECT(56, 56, 4)] = VERSION_SELECT(
+    "Created Emblems cannot be\nsaved to this Memory Card.", "Created Emblems cannot be\nsaved to this Memory Card.", "ENG");
+static char memcard_caption_emblem_not_saved_ger[] = VERSION_SELECT("LIST_END GER",
+    "Die erstellten Abzeichen k\366nnen\n nicht auf diese Memory Card\n"
+    " (Speicherkarte) gespeichert werden.",
+    "LIST_END GER");
+static char memcard_caption_emblem_not_saved_fra[] = VERSION_SELECT("LIST_END FRA",
+    "Les embl\350mes cr\351\351s ne\n peuvent pas \352tre sauvegard\351s\n"
+    "  sur la Memory Card (carte m\351moire).",
+    "LIST_END FRA");
+static char memcard_caption_emblem_not_saved_spa[] = VERSION_SELECT("LIST_END SPA",
+    "No se pueden guardar los\n escudos que has creado en esta\n Memory Card (tarjeta de memoria).", "LIST_END SPA");
+static char memcard_caption_emblem_not_saved_ita[] = VERSION_SELECT(
+    "LIST_END ITA", "I simboli creati non possono\n essere salvati nella Memory\n Card (Scheda Memoria).", "LIST_END ITA");
+static char memcard_caption_emblem_not_saved_jpn[72] =
+    "\202\261\202\314\202\334\202\334\202\305\202\315\203G\203\223\203u\203\214\203\200\202\314\215\354[\202\263\202\254]\213\306[\202\345\202\244]\202\252\225\333[\202\331]\221\266[\202\274\202\361]\202\305\202\253\202\334\202\271\202\361\201B";
 static char memcard_caption_overwrite_slot_query[44] = "The FILE Data exists in SLOT. \nOverwrite?";
-static char memcard_caption_overwrite_slot_query_ger[] = VERSION_SELECT("OVERWRITE_QUERY GER", "In SLOT gibt es bereits FILE-Daten.\n Sollen diese \374berschrieben\n werden\077", "OVERWRITE_QUERY GER");
-static char memcard_caption_overwrite_slot_query_fra[] = VERSION_SELECT("OVERWRITE_QUERY FRA", "La Memory Card (carte m\351moire)\n dans le SLOT contient d\351j\340 des\n donn\351es FILE. Remplacer\n la sauvegarde\077", "OVERWRITE_QUERY FRA");
-static char memcard_caption_overwrite_slot_query_spa[] = VERSION_SELECT("OVERWRITE_QUERY SPA", "Ya existen datos FILE en la SLOT.\n \277Deseas sobrescribirlos\077", "OVERWRITE_QUERY SPA");
-static char memcard_caption_overwrite_slot_query_ita[] = VERSION_SELECT("OVERWRITE_QUERY ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT vi sono gi\340\n dati FILE. Vuoi sovrascriverli\077", "OVERWRITE_QUERY ITA");
-static char memcard_caption_overwrite_slot_query_jpn[48] = "    \217\343[\202\244\202\355]\217\221[\202\252]\202\253\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H    ";
+static char memcard_caption_overwrite_slot_query_ger[] = VERSION_SELECT("OVERWRITE_QUERY GER",
+    "In SLOT gibt es bereits FILE-Daten.\n Sollen diese \374berschrieben\n werden\077", "OVERWRITE_QUERY GER");
+static char memcard_caption_overwrite_slot_query_fra[] = VERSION_SELECT("OVERWRITE_QUERY FRA",
+    "La Memory Card (carte m\351moire)\n dans le SLOT contient d\351j\340 des\n"
+    " donn\351es FILE. Remplacer\n la sauvegarde\077",
+    "OVERWRITE_QUERY FRA");
+static char memcard_caption_overwrite_slot_query_spa[] = VERSION_SELECT(
+    "OVERWRITE_QUERY SPA", "Ya existen datos FILE en la SLOT.\n \277Deseas sobrescribirlos\077", "OVERWRITE_QUERY SPA");
+static char memcard_caption_overwrite_slot_query_ita[] = VERSION_SELECT("OVERWRITE_QUERY ITA",
+    "Nella Memory Card (Scheda Memoria)\n nello SLOT vi sono gi\340\n"
+    " dati FILE. Vuoi sovrascriverli\077",
+    "OVERWRITE_QUERY ITA");
+static char memcard_caption_overwrite_slot_query_jpn[48] =
+    "    \217\343[\202\244\202\355]\217\221[\202\252]\202\253\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H    ";
 #if VERSION != VERSION_JPN
 static char memcard_caption_new_create[20] = "Create a New File";
 #endif
@@ -1520,7 +2621,8 @@ static char memcard_caption_new_create_jpn[12] = "\220V\213K\215\354\220\254";
 static char memcard_caption_new_create_do[20] = "Create a new file.";
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_new_create_do_ger[] = VERSION_SELECT("NEW_CREATE_DO GER", "Neue Spielstand-Daten erstellen.", "NEW_CREATE_DO GER");
+static char memcard_caption_new_create_do_ger[] =
+    VERSION_SELECT("NEW_CREATE_DO GER", "Neue Spielstand-Daten erstellen.", "NEW_CREATE_DO GER");
 #endif
 #if VERSION != VERSION_JPN
 static char memcard_caption_new_create_do_fra[] = VERSION_SELECT("NEW_CREATE_DO FRA", "Cr\351er un nouveau fichier", "NEW_CREATE_DO FRA");
@@ -1532,25 +2634,31 @@ static char memcard_caption_new_create_do_spa[] = VERSION_SELECT("NEW_CREATE_DO 
 static char memcard_caption_new_create_do_ita[] = VERSION_SELECT("NEW_CREATE_DO ITA", "Crea nuovi dati di gioco.", "NEW_CREATE_DO ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_new_create_do_jpn[32] = "\220V\213K\202\311\203t\203@\203C\203\213\202\360\215\354\220\254\202\265\202\334\202\267\201B";
+static char memcard_caption_new_create_do_jpn[32] =
+    "\220V\213K\202\311\203t\203@\203C\203\213\202\360\215\354\220\254\202\265\202\334\202\267\201B";
 #endif
 #if VERSION != VERSION_JPN
 static char memcard_caption_new_create_dont[28] = "Cannot create a new file.";
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_new_create_dont_ger[] = VERSION_SELECT("NEW_CREATE_DONT GER", "Es konnten keine neuen Spielstand-Daten erstellt werden.", "NEW_CREATE_DONT GER");
+static char memcard_caption_new_create_dont_ger[] =
+    VERSION_SELECT("NEW_CREATE_DONT GER", "Es konnten keine neuen Spielstand-Daten erstellt werden.", "NEW_CREATE_DONT GER");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_new_create_dont_fra[] = VERSION_SELECT("NEW_CREATE_DONT FRA", "La cr\351ation du fichier a \351chou\351.", "NEW_CREATE_DONT FRA");
+static char memcard_caption_new_create_dont_fra[] =
+    VERSION_SELECT("NEW_CREATE_DONT FRA", "La cr\351ation du fichier a \351chou\351.", "NEW_CREATE_DONT FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_new_create_dont_spa[] = VERSION_SELECT("NEW_CREATE_DONT SPA", "No se puede crear un nuevo archivo.", "NEW_CREATE_DONT SPA");
+static char memcard_caption_new_create_dont_spa[] =
+    VERSION_SELECT("NEW_CREATE_DONT SPA", "No se puede crear un nuevo archivo.", "NEW_CREATE_DONT SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_new_create_dont_ita[] = VERSION_SELECT("NEW_CREATE_DONT ITA", "Non \350 possibile creare nuovi dati di gioco.", "NEW_CREATE_DONT ITA");
+static char memcard_caption_new_create_dont_ita[] =
+    VERSION_SELECT("NEW_CREATE_DONT ITA", "Non \350 possibile creare nuovi dati di gioco.", "NEW_CREATE_DONT ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_new_create_dont_jpn[36] = "\220V\213K\202\311\203t\203@\203C\203\213\202\360\215\354\220\254\202\305\202\253\202\334\202\271\202\361\201B";
+static char memcard_caption_new_create_dont_jpn[36] =
+    "\220V\213K\202\311\203t\203@\203C\203\213\202\360\215\354\220\254\202\305\202\253\202\334\202\271\202\361\201B";
 #endif
 #if VERSION != VERSION_JPN
 static char memcard_caption_free_space[32] = "%d block(s) of space available.";
@@ -1574,19 +2682,24 @@ static char memcard_caption_free_space_jpn[20] = "\213\363\202\253\227e\227\312 
 static char memcard_caption_free_need_space[52] = "%d block(s) needed. (%d free block(s) available)";
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_free_need_space_ger[] = VERSION_SELECT("FREE_NEED_SPACE GER", "Ben\366tigte Bl\366cke: %d (freie Bl\366cke zur Verf\374gung: %d)", "FREE_NEED_SPACE GER");
+static char memcard_caption_free_need_space_ger[] = VERSION_SELECT(
+    "FREE_NEED_SPACE GER", "Ben\366tigte Bl\366cke: %d (freie Bl\366cke zur Verf\374gung: %d)", "FREE_NEED_SPACE GER");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_free_need_space_fra[] = VERSION_SELECT("FREE_NEED_SPACE FRA", "%d blocs n\351cessaires. %d bloc(s) libre(s) disponible(s).", "FREE_NEED_SPACE FRA");
+static char memcard_caption_free_need_space_fra[] =
+    VERSION_SELECT("FREE_NEED_SPACE FRA", "%d blocs n\351cessaires. %d bloc(s) libre(s) disponible(s).", "FREE_NEED_SPACE FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_free_need_space_spa[] = VERSION_SELECT("FREE_NEED_SPACE SPA", "Bloques requeridos: %d (Bloques disponibles: %d)", "FREE_NEED_SPACE SPA");
+static char memcard_caption_free_need_space_spa[] =
+    VERSION_SELECT("FREE_NEED_SPACE SPA", "Bloques requeridos: %d (Bloques disponibles: %d)", "FREE_NEED_SPACE SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_free_need_space_ita[] = VERSION_SELECT("FREE_NEED_SPACE ITA", "Blocchi necessari: %d. Blocchi disponibili: %d.", "FREE_NEED_SPACE ITA");
+static char memcard_caption_free_need_space_ita[] =
+    VERSION_SELECT("FREE_NEED_SPACE ITA", "Blocchi necessari: %d. Blocchi disponibili: %d.", "FREE_NEED_SPACE ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_free_need_space_jpn[36] = "%d\203u\203\215\203b\203N\225K\227v(\213\363\202\253\227e\227\312 %d\203u\203\215\203b\203N)";
+static char memcard_caption_free_need_space_jpn[36] =
+    "%d\203u\203\215\203b\203N\225K\227v(\213\363\202\253\227e\227\312 %d\203u\203\215\203b\203N)";
 #endif
 #if VERSION != VERSION_JPN
 static char memcard_caption_broken_file[16] = "Corrupt File";
@@ -1610,19 +2723,24 @@ static char memcard_caption_broken_file_jpn[16] = "\211\363\202\352\202\275\203t
 static char memcard_caption_broken_file_del[44] = "This file is corrupted and must be deleted.";
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_broken_file_del_ger[] = VERSION_SELECT("BROKEN_FILE_DEL GER", "Die Datei ist fehlerhaft und muss gel\366scht werden.", "BROKEN_FILE_DEL GER");
+static char memcard_caption_broken_file_del_ger[] =
+    VERSION_SELECT("BROKEN_FILE_DEL GER", "Die Datei ist fehlerhaft und muss gel\366scht werden.", "BROKEN_FILE_DEL GER");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_broken_file_del_fra[] = VERSION_SELECT("BROKEN_FILE_DEL FRA", "Ce fichier est corrompu et doit \352tre effac\351.", "BROKEN_FILE_DEL FRA");
+static char memcard_caption_broken_file_del_fra[] =
+    VERSION_SELECT("BROKEN_FILE_DEL FRA", "Ce fichier est corrompu et doit \352tre effac\351.", "BROKEN_FILE_DEL FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_broken_file_del_spa[] = VERSION_SELECT("BROKEN_FILE_DEL SPA", "Este archivo contiene datos\nda\361ados y hay que eliminarlo.", "BROKEN_FILE_DEL SPA");
+static char memcard_caption_broken_file_del_spa[] =
+    VERSION_SELECT("BROKEN_FILE_DEL SPA", "Este archivo contiene datos\nda\361ados y hay que eliminarlo.", "BROKEN_FILE_DEL SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_broken_file_del_ita[] = VERSION_SELECT("BROKEN_FILE_DEL ITA", "Questi dati sono danneggiati\ne devono essere cancellati.", "BROKEN_FILE_DEL ITA");
+static char memcard_caption_broken_file_del_ita[] =
+    VERSION_SELECT("BROKEN_FILE_DEL ITA", "Questi dati sono danneggiati\ne devono essere cancellati.", "BROKEN_FILE_DEL ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char memcard_caption_broken_file_del_jpn[52] = "\202\261\202\314\203t\203@\203C\203\213\202\315\211\363\202\352\202\304\202\242\202\351\202\314\202\305\217\301\202\267\225K\227v\202\252\202\240\202\350\202\334\202\267\201B";
+static char memcard_caption_broken_file_del_jpn[52] =
+    "\202\261\202\314\203t\203@\203C\203\213\202\315\211\363\202\352\202\304\202\242\202\351\202\314\202\305\217\301\202\267\225K\227v\202\252\202\240\202\350\202\334\202\267\201B";
 #endif
 #if VERSION == VERSION_PAL
 static char memcard_caption_access_complete[] = "ACCESS COMPLETE";
@@ -1640,125 +2758,462 @@ static char memcard_caption_warning_jpn[4] = "";
 #endif
 #if VERSION == VERSION_JPN
 static char *memcard_captions[MEMCARD_CAPTION_MAX][6] = {
-    memcard_caption_nocard, memcard_caption_nocard_ger, memcard_caption_nocard_fra, memcard_caption_nocard_spa, memcard_caption_nocard_ita, memcard_caption_nocard_jpn,
-    memcard_caption_wrongdevice, memcard_caption_wrongdevice_ger, memcard_caption_wrongdevice_fra, memcard_caption_wrongdevice_spa, memcard_caption_wrongdevice_ita, memcard_caption_wrongdevice_jpn,
-    memcard_caption_fatal, memcard_caption_fatal_ger, memcard_caption_fatal_fra, memcard_caption_fatal_spa, memcard_caption_fatal_ita, memcard_caption_fatal_jpn,
-    memcard_caption_version, memcard_caption_version_ger, memcard_caption_version_fra, memcard_caption_version_spa, memcard_caption_version_ita, memcard_caption_version_jpn,
-    memcard_caption_load_retry, memcard_caption_load_retry_ger, memcard_caption_load_retry_fra, memcard_caption_load_retry_spa, memcard_caption_load_retry_ita, memcard_caption_load_retry_jpn,
-    memcard_caption_save_retry, memcard_caption_save_retry_ger, memcard_caption_save_retry_fra, memcard_caption_save_retry_spa, memcard_caption_save_retry_ita, memcard_caption_save_retry_jpn,
-    memcard_caption_list_retry, memcard_caption_list_retry_ger, memcard_caption_list_retry_fra, memcard_caption_list_retry_spa, memcard_caption_list_retry_ita, memcard_caption_list_retry_jpn,
-    memcard_caption_delete_retry, memcard_caption_delete_retry_ger, memcard_caption_delete_retry_fra, memcard_caption_delete_retry_spa, memcard_caption_delete_retry_ita, memcard_caption_delete_retry_jpn,
-    memcard_caption_check_retry, memcard_caption_check_retry_ger, memcard_caption_check_retry_fra, memcard_caption_check_retry_spa, memcard_caption_check_retry_ita, memcard_caption_check_retry_jpn,
-    memcard_caption_load_retry_choice, memcard_caption_load_retry_choice_ger, memcard_caption_load_retry_choice_fra, memcard_caption_load_retry_choice_spa, memcard_caption_load_retry_choice_ita, memcard_caption_load_retry_choice_jpn,
-    memcard_caption_save_retry_choice, memcard_caption_save_retry_choice_ger, memcard_caption_save_retry_choice_fra, memcard_caption_save_retry_choice_spa, memcard_caption_save_retry_choice_ita, memcard_caption_save_retry_choice_jpn,
-    memcard_caption_list_retry_choice, memcard_caption_list_retry_choice_ger, memcard_caption_list_retry_choice_fra, memcard_caption_list_retry_choice_spa, memcard_caption_list_retry_choice_ita, memcard_caption_list_retry_choice_jpn,
-    memcard_caption_delete_retry_choice, memcard_caption_delete_retry_choice_ger, memcard_caption_delete_retry_choice_fra, memcard_caption_delete_retry_choice_spa, memcard_caption_delete_retry_choice_ita, memcard_caption_delete_retry_choice_jpn,
-    memcard_caption_check_retry_choice, memcard_caption_check_retry_choice_ger, memcard_caption_check_retry_choice_fra, memcard_caption_check_retry_choice_spa, memcard_caption_check_retry_choice_ita, memcard_caption_check_retry_choice_jpn,
-    memcard_caption_press_a, memcard_caption_press_a_ger, memcard_caption_press_a_fra, memcard_caption_press_a_spa, memcard_caption_press_a_ita, memcard_caption_press_a_jpn,
-    memcard_caption_delete_file, memcard_caption_delete_file_ger, memcard_caption_delete_file_fra, memcard_caption_delete_file_spa, memcard_caption_delete_file_ita, memcard_caption_delete_file_jpn,
-    memcard_caption_load_choice, memcard_caption_load_choice_ger, memcard_caption_load_choice_fra, memcard_caption_load_choice_spa, memcard_caption_load_choice_ita, memcard_caption_load_choice_jpn,
-    memcard_caption_save_choice, memcard_caption_save_choice_ger, memcard_caption_save_choice_fra, memcard_caption_save_choice_spa, memcard_caption_save_choice_ita, memcard_caption_save_choice_jpn,
-    memcard_caption_list_choice, memcard_caption_list_choice_ger, memcard_caption_list_choice_fra, memcard_caption_list_choice_spa, memcard_caption_list_choice_ita, memcard_caption_list_choice_jpn,
-    memcard_caption_delete_choice, memcard_caption_delete_choice_ger, memcard_caption_delete_choice_fra, memcard_caption_delete_choice_spa, memcard_caption_delete_choice_ita, memcard_caption_delete_choice_jpn,
-    memcard_caption_check_choice, memcard_caption_check_choice_ger, memcard_caption_check_choice_fra, memcard_caption_check_choice_spa, memcard_caption_check_choice_ita, memcard_caption_check_choice_jpn,
-    memcard_caption_load_retry_format, memcard_caption_load_retry_format_ger, memcard_caption_load_retry_format_fra, memcard_caption_load_retry_format_spa, memcard_caption_load_retry_format_ita, memcard_caption_load_retry_format_jpn,
-    memcard_caption_save_retry_format, memcard_caption_save_retry_format_ger, memcard_caption_save_retry_format_fra, memcard_caption_save_retry_format_spa, memcard_caption_save_retry_format_ita, memcard_caption_save_retry_format_jpn,
-    memcard_caption_list_retry_format, memcard_caption_list_retry_format_ger, memcard_caption_list_retry_format_fra, memcard_caption_list_retry_format_spa, memcard_caption_list_retry_format_ita, memcard_caption_list_retry_format_jpn,
-    memcard_caption_delete_retry_format, memcard_caption_delete_retry_format_ger, memcard_caption_delete_retry_format_fra, memcard_caption_delete_retry_format_spa, memcard_caption_delete_retry_format_ita, memcard_caption_delete_retry_format_jpn,
-    memcard_caption_check_retry_format, memcard_caption_check_retry_format_ger, memcard_caption_check_retry_format_fra, memcard_caption_check_retry_format_spa, memcard_caption_check_retry_format_ita, memcard_caption_check_retry_format_jpn,
-    memcard_caption_begin_retry, memcard_caption_begin_retry_ger, memcard_caption_begin_retry_fra, memcard_caption_begin_retry_spa, memcard_caption_begin_retry_ita, memcard_caption_begin_retry_jpn,
-    memcard_caption_begin_retry_reset, memcard_caption_begin_retry_reset_ger, memcard_caption_begin_retry_reset_fra, memcard_caption_begin_retry_reset_spa, memcard_caption_begin_retry_reset_ita, memcard_caption_begin_retry_reset_jpn,
-    memcard_caption_choice_slot, memcard_caption_choice_slot_ger, memcard_caption_choice_slot_fra, memcard_caption_choice_slot_spa, memcard_caption_choice_slot_ita, memcard_caption_choice_slot_jpn,
-    memcard_caption_choice, memcard_caption_choice_ger, memcard_caption_choice_fra, memcard_caption_choice_spa, memcard_caption_choice_ita, memcard_caption_choice_jpn,
-    memcard_caption_nosave_exit, memcard_caption_nosave_exit_ger, memcard_caption_nosave_exit_fra, memcard_caption_nosave_exit_spa, memcard_caption_nosave_exit_ita, memcard_caption_nosave_exit_jpn,
-    memcard_caption_wrong_sector, memcard_caption_wrong_sector_ger, memcard_caption_wrong_sector_fra, memcard_caption_wrong_sector_spa, memcard_caption_wrong_sector_ita, memcard_caption_wrong_sector_jpn,
-    memcard_caption_wrong_card, memcard_caption_wrong_card_ger, memcard_caption_wrong_card_fra, memcard_caption_wrong_card_spa, memcard_caption_wrong_card_ita, memcard_caption_wrong_card_jpn,
-    memcard_caption_encoding_query, memcard_caption_encoding_query_ger, memcard_caption_encoding_query_fra, memcard_caption_encoding_query_spa, memcard_caption_encoding_query_ita, memcard_caption_encoding_query_jpn,
-    memcard_caption_encoding, memcard_caption_format_query_ger, memcard_caption_format_query_fra, memcard_caption_format_query_spa, memcard_caption_format_query_ita, memcard_caption_format_query_jpn,
-    memcard_caption_format_query2, memcard_caption_format_query2_ger, memcard_caption_format_query2_fra, memcard_caption_format_query2_spa, memcard_caption_format_query2_ita, memcard_caption_format_query2_jpn,
-    memcard_caption_slot_a, memcard_caption_slot_a_ger, memcard_caption_slot_a_fra, memcard_caption_slot_a_spa, memcard_caption_slot_a_ita, memcard_caption_slot_a_jpn,
-    memcard_caption_slot_b, memcard_caption_slot_b_ger, memcard_caption_slot_b_fra, memcard_caption_slot_b_spa, memcard_caption_slot_b_ita, memcard_caption_slot_b_jpn,
-    memcard_caption_yes, memcard_caption_yes_ger, memcard_caption_yes_fra, memcard_caption_yes_spa, memcard_caption_yes_ita, memcard_caption_yes_jpn,
-    memcard_caption_no, memcard_caption_no_ger, memcard_caption_no_fra, memcard_caption_no_spa, memcard_caption_no_ita, memcard_caption_no_jpn,
-    memcard_caption_format_cancel, memcard_caption_format_cancel_ger, memcard_caption_format_cancel_fra, memcard_caption_format_cancel_spa, memcard_caption_format_cancel_ita, memcard_caption_format_cancel_jpn,
-    memcard_caption_noent, memcard_caption_noent_ger, memcard_caption_noent_fra, memcard_caption_noent_spa, memcard_caption_noent_ita, memcard_caption_noent_jpn,
-    memcard_caption_noent_file, memcard_caption_noent_file_ger, memcard_caption_noent_file_fra, memcard_caption_noent_file_spa, memcard_caption_noent_file_ita, memcard_caption_noent_file_jpn,
-    memcard_caption_insspace, memcard_caption_insspace_ger, memcard_caption_insspace_fra, memcard_caption_insspace_spa, memcard_caption_insspace_ita, memcard_caption_insspace_jpn,
-    memcard_caption_insspace_replay, memcard_caption_insspace_replay_ger, memcard_caption_insspace_replay_fra, memcard_caption_insspace_replay_spa, memcard_caption_insspace_replay_ita, memcard_caption_insspace_replay_jpn,
-    memcard_caption_overwrite_query, memcard_caption_overwrite_query_ger, memcard_caption_overwrite_query_fra, memcard_caption_overwrite_query_spa, memcard_caption_overwrite_query_ita, memcard_caption_overwrite_query_jpn,
-    memcard_caption_overwrite_cancel, memcard_caption_overwrite_cancel_ger, memcard_caption_overwrite_cancel_fra, memcard_caption_overwrite_cancel_spa, memcard_caption_overwrite_cancel_ita, memcard_caption_overwrite_cancel_jpn,
-    memcard_caption_save_end, memcard_caption_save_end_ger, memcard_caption_save_end_fra, memcard_caption_save_end_spa, memcard_caption_save_end_ita, memcard_caption_save_end_jpn,
-    memcard_caption_remain_blocks, memcard_caption_remain_blocks_ger, memcard_caption_remain_blocks_fra, memcard_caption_remain_blocks_spa, memcard_caption_remain_blocks_ita, memcard_caption_remain_blocks_jpn,
-    memcard_caption_blocks, memcard_caption_blocks_ger, memcard_caption_blocks_fra, memcard_caption_blocks_spa, memcard_caption_blocks_ita, memcard_caption_blocks_jpn,
-    memcard_caption_noload_exit, memcard_caption_noload_exit_ger, memcard_caption_noload_exit_fra, memcard_caption_noload_exit_spa, memcard_caption_noload_exit_ita, memcard_caption_noload_exit_jpn,
-    memcard_caption_format_end, memcard_caption_format_end_ger, memcard_caption_format_end_fra, memcard_caption_format_end_spa, memcard_caption_format_end_ita, memcard_caption_format_end_jpn,
-    memcard_caption_load_end, memcard_caption_load_end_ger, memcard_caption_load_end_fra, memcard_caption_load_end_spa, memcard_caption_load_end_ita, memcard_caption_load_end_jpn,
-    memcard_caption_data_broken, memcard_caption_data_broken_ger, memcard_caption_data_broken_fra, memcard_caption_data_broken_spa, memcard_caption_data_broken_ita, memcard_caption_data_broken_jpn,
-    memcard_caption_detach, memcard_caption_detach_ger, memcard_caption_detach_fra, memcard_caption_detach_spa, memcard_caption_detach_ita, memcard_caption_detach_jpn,
-    memcard_caption_nofile, memcard_caption_nofile_ger, memcard_caption_nofile_fra, memcard_caption_nofile_spa, memcard_caption_nofile_ita, memcard_caption_nofile_jpn,
-    memcard_caption_nofile_replay, memcard_caption_nolist_exit_ger, memcard_caption_nolist_exit_fra, memcard_caption_nolist_exit_spa, memcard_caption_nolist_exit_ita, memcard_caption_nolist_exit_jpn,
-    memcard_caption_list_no_exist, memcard_caption_list_no_exist_ger, memcard_caption_list_no_exist_fra, memcard_caption_list_no_exist_spa, memcard_caption_list_no_exist_ita, memcard_caption_list_no_exist_jpn,
-    memcard_caption_list_end, memcard_caption_list_end_ger, memcard_caption_list_end_fra, memcard_caption_list_end_spa, memcard_caption_list_end_ita, memcard_caption_list_end_jpn,
-    memcard_caption_check_end, memcard_caption_check_end_ger, memcard_caption_check_end_fra, memcard_caption_check_end_spa, memcard_caption_check_end_ita, memcard_caption_check_end_jpn,
-    memcard_caption_nodel_exit, memcard_caption_nodel_exit_ger, memcard_caption_nodel_exit_fra, memcard_caption_nodel_exit_spa, memcard_caption_nodel_exit_ita, memcard_caption_nodel_exit_jpn,
-    memcard_caption_delete_end, memcard_caption_delete_end_ger, memcard_caption_delete_end_fra, memcard_caption_delete_end_spa, memcard_caption_delete_end_ita, memcard_caption_delete_end_jpn,
-    memcard_caption_format_now, memcard_caption_format_now_ger, memcard_caption_format_now_fra, memcard_caption_format_now_spa, memcard_caption_format_now_ita, memcard_caption_format_now_jpn,
-    memcard_caption_save_now, memcard_caption_save_now_ger, memcard_caption_save_now_fra, memcard_caption_save_now_spa, memcard_caption_save_now_ita, memcard_caption_save_now_jpn,
-    memcard_caption_list_now, memcard_caption_list_now_ger, memcard_caption_list_now_fra, memcard_caption_list_now_spa, memcard_caption_list_now_ita, memcard_caption_list_now_jpn,
-    memcard_caption_check_now, memcard_caption_check_now_ger, memcard_caption_check_now_fra, memcard_caption_check_now_spa, memcard_caption_check_now_ita, memcard_caption_check_now_jpn,
-    memcard_caption_access_load, memcard_caption_access_load_ger, memcard_caption_access_load_fra, memcard_caption_access_load_spa, memcard_caption_access_load_ita, memcard_caption_access_load_jpn,
-    memcard_caption_access, memcard_caption_access_ger, memcard_caption_access_fra, memcard_caption_access_spa, memcard_caption_access_ita, memcard_caption_access_jpn,
-    memcard_caption_save_query, memcard_caption_save_query_ger, memcard_caption_save_query_fra, memcard_caption_save_query_spa, memcard_caption_save_query_ita, memcard_caption_save_query_jpn,
-    memcard_caption_cannot_save, memcard_caption_cannot_save_ger, memcard_caption_cannot_save_fra, memcard_caption_cannot_save_spa, memcard_caption_cannot_save_ita, memcard_caption_cannot_save_jpn,
-    memcard_caption_cannot_save_nocard, memcard_caption_cannot_save_nocard_ger, memcard_caption_cannot_save_nocard_fra, memcard_caption_cannot_save_nocard_spa, memcard_caption_cannot_save_nocard_ita, memcard_caption_cannot_save_nocard_jpn,
-    memcard_caption_cannot_save_wrongdevice, memcard_caption_cannot_save_wrongdevice_ger, memcard_caption_cannot_save_wrongdevice_fra, memcard_caption_cannot_save_wrongdevice_spa, memcard_caption_cannot_save_wrongdevice_ita, memcard_caption_cannot_save_wrongdevice_jpn,
-    memcard_caption_game_data_not_loaded_options, memcard_caption_game_data_not_loaded_options_ger, memcard_caption_game_data_not_loaded_options_fra, memcard_caption_game_data_not_loaded_options_spa, memcard_caption_game_data_not_loaded_options_ita, memcard_caption_game_data_not_loaded_options_jpn,
-    memcard_caption_game_data_not_loaded, memcard_caption_game_data_not_loaded_ger, memcard_caption_game_data_not_loaded_fra, memcard_caption_game_data_not_loaded_spa, memcard_caption_game_data_not_loaded_ita, memcard_caption_game_data_not_loaded_jpn,
-    memcard_caption_file, memcard_caption_file_ger, memcard_caption_file_fra, memcard_caption_file_spa, memcard_caption_file_ita, memcard_caption_file_jpn,
-    memcard_caption_system, memcard_caption_system_ger, memcard_caption_system_fra, memcard_caption_system_spa, memcard_caption_system_ita, memcard_caption_system_jpn,
-    memcard_caption_debug, memcard_caption_debug_ger, memcard_caption_debug_fra, memcard_caption_debug_spa, memcard_caption_debug_ita, memcard_caption_debug_jpn,
-    memcard_caption_replay, memcard_caption_replay_ger, memcard_caption_replay_fra, memcard_caption_replay_spa, memcard_caption_replay_ita, memcard_caption_replay_jpn,
-    memcard_caption_emblem, memcard_caption_emblem_ger, memcard_caption_emblem_fra, memcard_caption_emblem_spa, memcard_caption_emblem_ita, memcard_caption_emblem_jpn,
-    memcard_caption_ghost, memcard_caption_ghost_ger, memcard_caption_ghost_fra, memcard_caption_ghost_spa, memcard_caption_ghost_ita, memcard_caption_ghost_data_jpn,
-    memcard_caption_custom, memcard_caption_custom_ger, memcard_caption_custom_fra, memcard_caption_custom_spa, memcard_caption_custom_ita, memcard_caption_custom_jpn,
-    memcard_caption_game, memcard_caption_game_ger, memcard_caption_game_fra, memcard_caption_game_spa, memcard_caption_game_ita, memcard_caption_of_game_jpn,
-    memcard_caption_not_enough_space, memcard_caption_not_enough_space_ger, memcard_caption_not_enough_space_fra, memcard_caption_not_enough_space_spa, memcard_caption_not_enough_space_ita, memcard_caption_not_enough_space_jpn,
-    memcard_caption_file_blocks, memcard_caption_file_blocks_ger, memcard_caption_file_blocks_fra, memcard_caption_file_blocks_spa, memcard_caption_file_blocks_ita, memcard_caption_file_blocks_jpn,
-    memcard_caption_file_block_range, memcard_caption_file_block_range_ger, memcard_caption_file_block_range_fra, memcard_caption_file_block_range_spa, memcard_caption_file_block_range_ita, memcard_caption_file_block_range_jpn,
-    memcard_caption_no_memory_card, memcard_caption_no_memory_card_ger, memcard_caption_no_memory_card_fra, memcard_caption_no_memory_card_spa, memcard_caption_no_memory_card_ita, memcard_caption_no_memory_card_jpn,
-    memcard_caption_save, memcard_caption_save_ger, memcard_caption_save_fra, memcard_caption_save_spa, memcard_caption_save_ita, memcard_caption_save_jpn,
-    memcard_caption_load, memcard_caption_load_ger, memcard_caption_load_fra, memcard_caption_load_spa, memcard_caption_load_ita, memcard_caption_load_jpn,
-    memcard_caption_copy, memcard_caption_copy_ger, memcard_caption_copy_fra, memcard_caption_copy_spa, memcard_caption_copy_ita, memcard_caption_copy_jpn,
-    memcard_caption_erase, memcard_caption_erase_ger, memcard_caption_erase_fra, memcard_caption_erase_spa, memcard_caption_erase_ita, memcard_caption_erase_jpn,
-    memcard_caption_card_unusable, memcard_caption_card_unusable_ger, memcard_caption_card_unusable_fra, memcard_caption_card_unusable_spa, memcard_caption_card_unusable_ita, memcard_caption_card_unusable_jpn,
-    memcard_caption_access_slot_a, memcard_caption_access_slot_a_ger, memcard_caption_access_slot_a_fra, memcard_caption_access_slot_a_spa, memcard_caption_access_slot_a_ita, memcard_caption_access_slot_a_jpn,
-    memcard_caption_saving, memcard_caption_saving_ger, memcard_caption_saving_fra, memcard_caption_saving_spa, memcard_caption_saving_ita, memcard_caption_saving_jpn,
-    memcard_caption_broken_files, memcard_caption_broken_files_ger, memcard_caption_broken_files_fra, memcard_caption_broken_files_spa, memcard_caption_broken_files_ita, memcard_caption_broken_files_jpn,
-    memcard_caption_list_end_broken, memcard_caption_list_end_broken_ger, memcard_caption_list_end_broken_fra, memcard_caption_list_end_broken_spa, memcard_caption_list_end_broken_ita, memcard_caption_list_end_broken_jpn,
-    memcard_caption_broken_files_options, memcard_caption_original_card_missing_ger, memcard_caption_original_card_missing_fra, memcard_caption_original_card_missing_spa, memcard_caption_original_card_missing_ita, memcard_caption_original_card_missing_jpn,
-    memcard_caption_delete_query, memcard_caption_delete_query_ger, memcard_caption_delete_query_fra, memcard_caption_delete_query_spa, memcard_caption_delete_query_ita, memcard_caption_delete_query_jpn,
-    memcard_caption_not_memory_card, memcard_caption_not_memory_card_ger, memcard_caption_not_memory_card_fra, memcard_caption_not_memory_card_spa, memcard_caption_not_memory_card_ita, memcard_caption_not_memory_card_jpn,
-    memcard_caption_emblem_not_saved, memcard_caption_emblem_not_saved_ger, memcard_caption_emblem_not_saved_fra, memcard_caption_emblem_not_saved_spa, memcard_caption_emblem_not_saved_ita, memcard_caption_emblem_not_saved_jpn,
-    memcard_caption_overwrite_slot_query, memcard_caption_overwrite_slot_query_ger, memcard_caption_overwrite_slot_query_fra, memcard_caption_overwrite_slot_query_spa, memcard_caption_overwrite_slot_query_ita, memcard_caption_overwrite_slot_query_jpn,
+    memcard_caption_nocard, memcard_caption_nocard_ger, memcard_caption_nocard_fra, memcard_caption_nocard_spa,
+    memcard_caption_nocard_ita, memcard_caption_nocard_jpn,
+    memcard_caption_wrongdevice, memcard_caption_wrongdevice_ger, memcard_caption_wrongdevice_fra,
+    memcard_caption_wrongdevice_spa, memcard_caption_wrongdevice_ita, memcard_caption_wrongdevice_jpn,
+    memcard_caption_fatal, memcard_caption_fatal_ger, memcard_caption_fatal_fra, memcard_caption_fatal_spa,
+    memcard_caption_fatal_ita, memcard_caption_fatal_jpn,
+    memcard_caption_version, memcard_caption_version_ger, memcard_caption_version_fra, memcard_caption_version_spa,
+    memcard_caption_version_ita, memcard_caption_version_jpn,
+    memcard_caption_load_retry, memcard_caption_load_retry_ger, memcard_caption_load_retry_fra,
+    memcard_caption_load_retry_spa, memcard_caption_load_retry_ita, memcard_caption_load_retry_jpn,
+    memcard_caption_save_retry, memcard_caption_save_retry_ger, memcard_caption_save_retry_fra,
+    memcard_caption_save_retry_spa, memcard_caption_save_retry_ita, memcard_caption_save_retry_jpn,
+    memcard_caption_list_retry, memcard_caption_list_retry_ger, memcard_caption_list_retry_fra,
+    memcard_caption_list_retry_spa, memcard_caption_list_retry_ita, memcard_caption_list_retry_jpn,
+    memcard_caption_delete_retry, memcard_caption_delete_retry_ger, memcard_caption_delete_retry_fra,
+    memcard_caption_delete_retry_spa, memcard_caption_delete_retry_ita, memcard_caption_delete_retry_jpn,
+    memcard_caption_check_retry, memcard_caption_check_retry_ger, memcard_caption_check_retry_fra,
+    memcard_caption_check_retry_spa, memcard_caption_check_retry_ita, memcard_caption_check_retry_jpn,
+    memcard_caption_load_retry_choice, memcard_caption_load_retry_choice_ger, memcard_caption_load_retry_choice_fra,
+    memcard_caption_load_retry_choice_spa, memcard_caption_load_retry_choice_ita, memcard_caption_load_retry_choice_jpn,
+    memcard_caption_save_retry_choice, memcard_caption_save_retry_choice_ger, memcard_caption_save_retry_choice_fra,
+    memcard_caption_save_retry_choice_spa, memcard_caption_save_retry_choice_ita, memcard_caption_save_retry_choice_jpn,
+    memcard_caption_list_retry_choice, memcard_caption_list_retry_choice_ger, memcard_caption_list_retry_choice_fra,
+    memcard_caption_list_retry_choice_spa, memcard_caption_list_retry_choice_ita, memcard_caption_list_retry_choice_jpn,
+    memcard_caption_delete_retry_choice, memcard_caption_delete_retry_choice_ger,
+    memcard_caption_delete_retry_choice_fra, memcard_caption_delete_retry_choice_spa,
+    memcard_caption_delete_retry_choice_ita, memcard_caption_delete_retry_choice_jpn,
+    memcard_caption_check_retry_choice, memcard_caption_check_retry_choice_ger, memcard_caption_check_retry_choice_fra,
+    memcard_caption_check_retry_choice_spa, memcard_caption_check_retry_choice_ita, memcard_caption_check_retry_choice_jpn,
+    memcard_caption_press_a, memcard_caption_press_a_ger, memcard_caption_press_a_fra, memcard_caption_press_a_spa,
+    memcard_caption_press_a_ita, memcard_caption_press_a_jpn,
+    memcard_caption_delete_file, memcard_caption_delete_file_ger, memcard_caption_delete_file_fra,
+    memcard_caption_delete_file_spa, memcard_caption_delete_file_ita, memcard_caption_delete_file_jpn,
+    memcard_caption_load_choice, memcard_caption_load_choice_ger, memcard_caption_load_choice_fra,
+    memcard_caption_load_choice_spa, memcard_caption_load_choice_ita, memcard_caption_load_choice_jpn,
+    memcard_caption_save_choice, memcard_caption_save_choice_ger, memcard_caption_save_choice_fra,
+    memcard_caption_save_choice_spa, memcard_caption_save_choice_ita, memcard_caption_save_choice_jpn,
+    memcard_caption_list_choice, memcard_caption_list_choice_ger, memcard_caption_list_choice_fra,
+    memcard_caption_list_choice_spa, memcard_caption_list_choice_ita, memcard_caption_list_choice_jpn,
+    memcard_caption_delete_choice, memcard_caption_delete_choice_ger, memcard_caption_delete_choice_fra,
+    memcard_caption_delete_choice_spa, memcard_caption_delete_choice_ita, memcard_caption_delete_choice_jpn,
+    memcard_caption_check_choice, memcard_caption_check_choice_ger, memcard_caption_check_choice_fra,
+    memcard_caption_check_choice_spa, memcard_caption_check_choice_ita, memcard_caption_check_choice_jpn,
+    memcard_caption_load_retry_format, memcard_caption_load_retry_format_ger, memcard_caption_load_retry_format_fra,
+    memcard_caption_load_retry_format_spa, memcard_caption_load_retry_format_ita, memcard_caption_load_retry_format_jpn,
+    memcard_caption_save_retry_format, memcard_caption_save_retry_format_ger, memcard_caption_save_retry_format_fra,
+    memcard_caption_save_retry_format_spa, memcard_caption_save_retry_format_ita, memcard_caption_save_retry_format_jpn,
+    memcard_caption_list_retry_format, memcard_caption_list_retry_format_ger, memcard_caption_list_retry_format_fra,
+    memcard_caption_list_retry_format_spa, memcard_caption_list_retry_format_ita, memcard_caption_list_retry_format_jpn,
+    memcard_caption_delete_retry_format, memcard_caption_delete_retry_format_ger,
+    memcard_caption_delete_retry_format_fra, memcard_caption_delete_retry_format_spa,
+    memcard_caption_delete_retry_format_ita, memcard_caption_delete_retry_format_jpn,
+    memcard_caption_check_retry_format, memcard_caption_check_retry_format_ger, memcard_caption_check_retry_format_fra,
+    memcard_caption_check_retry_format_spa, memcard_caption_check_retry_format_ita, memcard_caption_check_retry_format_jpn,
+    memcard_caption_begin_retry, memcard_caption_begin_retry_ger, memcard_caption_begin_retry_fra,
+    memcard_caption_begin_retry_spa, memcard_caption_begin_retry_ita, memcard_caption_begin_retry_jpn,
+    memcard_caption_begin_retry_reset, memcard_caption_begin_retry_reset_ger, memcard_caption_begin_retry_reset_fra,
+    memcard_caption_begin_retry_reset_spa, memcard_caption_begin_retry_reset_ita, memcard_caption_begin_retry_reset_jpn,
+    memcard_caption_choice_slot, memcard_caption_choice_slot_ger, memcard_caption_choice_slot_fra,
+    memcard_caption_choice_slot_spa, memcard_caption_choice_slot_ita, memcard_caption_choice_slot_jpn,
+    memcard_caption_choice, memcard_caption_choice_ger, memcard_caption_choice_fra, memcard_caption_choice_spa,
+    memcard_caption_choice_ita, memcard_caption_choice_jpn,
+    memcard_caption_nosave_exit, memcard_caption_nosave_exit_ger, memcard_caption_nosave_exit_fra,
+    memcard_caption_nosave_exit_spa, memcard_caption_nosave_exit_ita, memcard_caption_nosave_exit_jpn,
+    memcard_caption_wrong_sector, memcard_caption_wrong_sector_ger, memcard_caption_wrong_sector_fra,
+    memcard_caption_wrong_sector_spa, memcard_caption_wrong_sector_ita, memcard_caption_wrong_sector_jpn,
+    memcard_caption_wrong_card, memcard_caption_wrong_card_ger, memcard_caption_wrong_card_fra,
+    memcard_caption_wrong_card_spa, memcard_caption_wrong_card_ita, memcard_caption_wrong_card_jpn,
+    memcard_caption_encoding_query, memcard_caption_encoding_query_ger, memcard_caption_encoding_query_fra,
+    memcard_caption_encoding_query_spa, memcard_caption_encoding_query_ita, memcard_caption_encoding_query_jpn,
+    memcard_caption_encoding, memcard_caption_format_query_ger, memcard_caption_format_query_fra,
+    memcard_caption_format_query_spa, memcard_caption_format_query_ita, memcard_caption_format_query_jpn,
+    memcard_caption_format_query2, memcard_caption_format_query2_ger, memcard_caption_format_query2_fra,
+    memcard_caption_format_query2_spa, memcard_caption_format_query2_ita, memcard_caption_format_query2_jpn,
+    memcard_caption_slot_a, memcard_caption_slot_a_ger, memcard_caption_slot_a_fra, memcard_caption_slot_a_spa,
+    memcard_caption_slot_a_ita, memcard_caption_slot_a_jpn,
+    memcard_caption_slot_b, memcard_caption_slot_b_ger, memcard_caption_slot_b_fra, memcard_caption_slot_b_spa,
+    memcard_caption_slot_b_ita, memcard_caption_slot_b_jpn,
+    memcard_caption_yes, memcard_caption_yes_ger, memcard_caption_yes_fra, memcard_caption_yes_spa,
+    memcard_caption_yes_ita, memcard_caption_yes_jpn,
+    memcard_caption_no, memcard_caption_no_ger, memcard_caption_no_fra, memcard_caption_no_spa, memcard_caption_no_ita,
+    memcard_caption_no_jpn,
+    memcard_caption_format_cancel, memcard_caption_format_cancel_ger, memcard_caption_format_cancel_fra,
+    memcard_caption_format_cancel_spa, memcard_caption_format_cancel_ita, memcard_caption_format_cancel_jpn,
+    memcard_caption_noent, memcard_caption_noent_ger, memcard_caption_noent_fra, memcard_caption_noent_spa,
+    memcard_caption_noent_ita, memcard_caption_noent_jpn,
+    memcard_caption_noent_file, memcard_caption_noent_file_ger, memcard_caption_noent_file_fra,
+    memcard_caption_noent_file_spa, memcard_caption_noent_file_ita, memcard_caption_noent_file_jpn,
+    memcard_caption_insspace, memcard_caption_insspace_ger, memcard_caption_insspace_fra, memcard_caption_insspace_spa,
+    memcard_caption_insspace_ita, memcard_caption_insspace_jpn,
+    memcard_caption_insspace_replay, memcard_caption_insspace_replay_ger, memcard_caption_insspace_replay_fra,
+    memcard_caption_insspace_replay_spa, memcard_caption_insspace_replay_ita, memcard_caption_insspace_replay_jpn,
+    memcard_caption_overwrite_query, memcard_caption_overwrite_query_ger, memcard_caption_overwrite_query_fra,
+    memcard_caption_overwrite_query_spa, memcard_caption_overwrite_query_ita, memcard_caption_overwrite_query_jpn,
+    memcard_caption_overwrite_cancel, memcard_caption_overwrite_cancel_ger, memcard_caption_overwrite_cancel_fra,
+    memcard_caption_overwrite_cancel_spa, memcard_caption_overwrite_cancel_ita, memcard_caption_overwrite_cancel_jpn,
+    memcard_caption_save_end, memcard_caption_save_end_ger, memcard_caption_save_end_fra, memcard_caption_save_end_spa,
+    memcard_caption_save_end_ita, memcard_caption_save_end_jpn,
+    memcard_caption_remain_blocks, memcard_caption_remain_blocks_ger, memcard_caption_remain_blocks_fra,
+    memcard_caption_remain_blocks_spa, memcard_caption_remain_blocks_ita, memcard_caption_remain_blocks_jpn,
+    memcard_caption_blocks, memcard_caption_blocks_ger, memcard_caption_blocks_fra, memcard_caption_blocks_spa,
+    memcard_caption_blocks_ita, memcard_caption_blocks_jpn,
+    memcard_caption_noload_exit, memcard_caption_noload_exit_ger, memcard_caption_noload_exit_fra,
+    memcard_caption_noload_exit_spa, memcard_caption_noload_exit_ita, memcard_caption_noload_exit_jpn,
+    memcard_caption_format_end, memcard_caption_format_end_ger, memcard_caption_format_end_fra,
+    memcard_caption_format_end_spa, memcard_caption_format_end_ita, memcard_caption_format_end_jpn,
+    memcard_caption_load_end, memcard_caption_load_end_ger, memcard_caption_load_end_fra, memcard_caption_load_end_spa,
+    memcard_caption_load_end_ita, memcard_caption_load_end_jpn,
+    memcard_caption_data_broken, memcard_caption_data_broken_ger, memcard_caption_data_broken_fra,
+    memcard_caption_data_broken_spa, memcard_caption_data_broken_ita, memcard_caption_data_broken_jpn,
+    memcard_caption_detach, memcard_caption_detach_ger, memcard_caption_detach_fra, memcard_caption_detach_spa,
+    memcard_caption_detach_ita, memcard_caption_detach_jpn,
+    memcard_caption_nofile, memcard_caption_nofile_ger, memcard_caption_nofile_fra, memcard_caption_nofile_spa,
+    memcard_caption_nofile_ita, memcard_caption_nofile_jpn,
+    memcard_caption_nofile_replay, memcard_caption_nolist_exit_ger, memcard_caption_nolist_exit_fra,
+    memcard_caption_nolist_exit_spa, memcard_caption_nolist_exit_ita, memcard_caption_nolist_exit_jpn,
+    memcard_caption_list_no_exist, memcard_caption_list_no_exist_ger, memcard_caption_list_no_exist_fra,
+    memcard_caption_list_no_exist_spa, memcard_caption_list_no_exist_ita, memcard_caption_list_no_exist_jpn,
+    memcard_caption_list_end, memcard_caption_list_end_ger, memcard_caption_list_end_fra, memcard_caption_list_end_spa,
+    memcard_caption_list_end_ita, memcard_caption_list_end_jpn,
+    memcard_caption_check_end, memcard_caption_check_end_ger, memcard_caption_check_end_fra,
+    memcard_caption_check_end_spa, memcard_caption_check_end_ita, memcard_caption_check_end_jpn,
+    memcard_caption_nodel_exit, memcard_caption_nodel_exit_ger, memcard_caption_nodel_exit_fra,
+    memcard_caption_nodel_exit_spa, memcard_caption_nodel_exit_ita, memcard_caption_nodel_exit_jpn,
+    memcard_caption_delete_end, memcard_caption_delete_end_ger, memcard_caption_delete_end_fra,
+    memcard_caption_delete_end_spa, memcard_caption_delete_end_ita, memcard_caption_delete_end_jpn,
+    memcard_caption_format_now, memcard_caption_format_now_ger, memcard_caption_format_now_fra,
+    memcard_caption_format_now_spa, memcard_caption_format_now_ita, memcard_caption_format_now_jpn,
+    memcard_caption_save_now, memcard_caption_save_now_ger, memcard_caption_save_now_fra, memcard_caption_save_now_spa,
+    memcard_caption_save_now_ita, memcard_caption_save_now_jpn,
+    memcard_caption_list_now, memcard_caption_list_now_ger, memcard_caption_list_now_fra, memcard_caption_list_now_spa,
+    memcard_caption_list_now_ita, memcard_caption_list_now_jpn,
+    memcard_caption_check_now, memcard_caption_check_now_ger, memcard_caption_check_now_fra,
+    memcard_caption_check_now_spa, memcard_caption_check_now_ita, memcard_caption_check_now_jpn,
+    memcard_caption_access_load, memcard_caption_access_load_ger, memcard_caption_access_load_fra,
+    memcard_caption_access_load_spa, memcard_caption_access_load_ita, memcard_caption_access_load_jpn,
+    memcard_caption_access, memcard_caption_access_ger, memcard_caption_access_fra, memcard_caption_access_spa,
+    memcard_caption_access_ita, memcard_caption_access_jpn,
+    memcard_caption_save_query, memcard_caption_save_query_ger, memcard_caption_save_query_fra,
+    memcard_caption_save_query_spa, memcard_caption_save_query_ita, memcard_caption_save_query_jpn,
+    memcard_caption_cannot_save, memcard_caption_cannot_save_ger, memcard_caption_cannot_save_fra,
+    memcard_caption_cannot_save_spa, memcard_caption_cannot_save_ita, memcard_caption_cannot_save_jpn,
+    memcard_caption_cannot_save_nocard, memcard_caption_cannot_save_nocard_ger, memcard_caption_cannot_save_nocard_fra,
+    memcard_caption_cannot_save_nocard_spa, memcard_caption_cannot_save_nocard_ita, memcard_caption_cannot_save_nocard_jpn,
+    memcard_caption_cannot_save_wrongdevice, memcard_caption_cannot_save_wrongdevice_ger,
+    memcard_caption_cannot_save_wrongdevice_fra, memcard_caption_cannot_save_wrongdevice_spa,
+    memcard_caption_cannot_save_wrongdevice_ita, memcard_caption_cannot_save_wrongdevice_jpn,
+    memcard_caption_game_data_not_loaded_options, memcard_caption_game_data_not_loaded_options_ger,
+    memcard_caption_game_data_not_loaded_options_fra, memcard_caption_game_data_not_loaded_options_spa,
+    memcard_caption_game_data_not_loaded_options_ita, memcard_caption_game_data_not_loaded_options_jpn,
+    memcard_caption_game_data_not_loaded, memcard_caption_game_data_not_loaded_ger,
+    memcard_caption_game_data_not_loaded_fra, memcard_caption_game_data_not_loaded_spa,
+    memcard_caption_game_data_not_loaded_ita, memcard_caption_game_data_not_loaded_jpn,
+    memcard_caption_file, memcard_caption_file_ger, memcard_caption_file_fra, memcard_caption_file_spa,
+    memcard_caption_file_ita, memcard_caption_file_jpn,
+    memcard_caption_system, memcard_caption_system_ger, memcard_caption_system_fra, memcard_caption_system_spa,
+    memcard_caption_system_ita, memcard_caption_system_jpn,
+    memcard_caption_debug, memcard_caption_debug_ger, memcard_caption_debug_fra, memcard_caption_debug_spa,
+    memcard_caption_debug_ita, memcard_caption_debug_jpn,
+    memcard_caption_replay, memcard_caption_replay_ger, memcard_caption_replay_fra, memcard_caption_replay_spa,
+    memcard_caption_replay_ita, memcard_caption_replay_jpn,
+    memcard_caption_emblem, memcard_caption_emblem_ger, memcard_caption_emblem_fra, memcard_caption_emblem_spa,
+    memcard_caption_emblem_ita, memcard_caption_emblem_jpn,
+    memcard_caption_ghost, memcard_caption_ghost_ger, memcard_caption_ghost_fra, memcard_caption_ghost_spa,
+    memcard_caption_ghost_ita, memcard_caption_ghost_data_jpn,
+    memcard_caption_custom, memcard_caption_custom_ger, memcard_caption_custom_fra, memcard_caption_custom_spa,
+    memcard_caption_custom_ita, memcard_caption_custom_jpn,
+    memcard_caption_game, memcard_caption_game_ger, memcard_caption_game_fra, memcard_caption_game_spa,
+    memcard_caption_game_ita, memcard_caption_of_game_jpn,
+    memcard_caption_not_enough_space, memcard_caption_not_enough_space_ger, memcard_caption_not_enough_space_fra,
+    memcard_caption_not_enough_space_spa, memcard_caption_not_enough_space_ita, memcard_caption_not_enough_space_jpn,
+    memcard_caption_file_blocks, memcard_caption_file_blocks_ger, memcard_caption_file_blocks_fra,
+    memcard_caption_file_blocks_spa, memcard_caption_file_blocks_ita, memcard_caption_file_blocks_jpn,
+    memcard_caption_file_block_range, memcard_caption_file_block_range_ger, memcard_caption_file_block_range_fra,
+    memcard_caption_file_block_range_spa, memcard_caption_file_block_range_ita, memcard_caption_file_block_range_jpn,
+    memcard_caption_no_memory_card, memcard_caption_no_memory_card_ger, memcard_caption_no_memory_card_fra,
+    memcard_caption_no_memory_card_spa, memcard_caption_no_memory_card_ita, memcard_caption_no_memory_card_jpn,
+    memcard_caption_save, memcard_caption_save_ger, memcard_caption_save_fra, memcard_caption_save_spa,
+    memcard_caption_save_ita, memcard_caption_save_jpn,
+    memcard_caption_load, memcard_caption_load_ger, memcard_caption_load_fra, memcard_caption_load_spa,
+    memcard_caption_load_ita, memcard_caption_load_jpn,
+    memcard_caption_copy, memcard_caption_copy_ger, memcard_caption_copy_fra, memcard_caption_copy_spa,
+    memcard_caption_copy_ita, memcard_caption_copy_jpn,
+    memcard_caption_erase, memcard_caption_erase_ger, memcard_caption_erase_fra, memcard_caption_erase_spa,
+    memcard_caption_erase_ita, memcard_caption_erase_jpn,
+    memcard_caption_card_unusable, memcard_caption_card_unusable_ger, memcard_caption_card_unusable_fra,
+    memcard_caption_card_unusable_spa, memcard_caption_card_unusable_ita, memcard_caption_card_unusable_jpn,
+    memcard_caption_access_slot_a, memcard_caption_access_slot_a_ger, memcard_caption_access_slot_a_fra,
+    memcard_caption_access_slot_a_spa, memcard_caption_access_slot_a_ita, memcard_caption_access_slot_a_jpn,
+    memcard_caption_saving, memcard_caption_saving_ger, memcard_caption_saving_fra, memcard_caption_saving_spa,
+    memcard_caption_saving_ita, memcard_caption_saving_jpn,
+    memcard_caption_broken_files, memcard_caption_broken_files_ger, memcard_caption_broken_files_fra,
+    memcard_caption_broken_files_spa, memcard_caption_broken_files_ita, memcard_caption_broken_files_jpn,
+    memcard_caption_list_end_broken, memcard_caption_list_end_broken_ger, memcard_caption_list_end_broken_fra,
+    memcard_caption_list_end_broken_spa, memcard_caption_list_end_broken_ita, memcard_caption_list_end_broken_jpn,
+    memcard_caption_broken_files_options, memcard_caption_original_card_missing_ger,
+    memcard_caption_original_card_missing_fra, memcard_caption_original_card_missing_spa,
+    memcard_caption_original_card_missing_ita, memcard_caption_original_card_missing_jpn,
+    memcard_caption_delete_query, memcard_caption_delete_query_ger, memcard_caption_delete_query_fra,
+    memcard_caption_delete_query_spa, memcard_caption_delete_query_ita, memcard_caption_delete_query_jpn,
+    memcard_caption_not_memory_card, memcard_caption_not_memory_card_ger, memcard_caption_not_memory_card_fra,
+    memcard_caption_not_memory_card_spa, memcard_caption_not_memory_card_ita, memcard_caption_not_memory_card_jpn,
+    memcard_caption_emblem_not_saved, memcard_caption_emblem_not_saved_ger, memcard_caption_emblem_not_saved_fra,
+    memcard_caption_emblem_not_saved_spa, memcard_caption_emblem_not_saved_ita, memcard_caption_emblem_not_saved_jpn,
+    memcard_caption_overwrite_slot_query, memcard_caption_overwrite_slot_query_ger,
+    memcard_caption_overwrite_slot_query_fra, memcard_caption_overwrite_slot_query_spa,
+    memcard_caption_overwrite_slot_query_ita, memcard_caption_overwrite_slot_query_jpn,
 };
 #else
-static char *memcard_captions[MEMCARD_CAPTION_MAX][6] = {memcard_caption_nocard, memcard_caption_nocard_ger, memcard_caption_nocard_fra, memcard_caption_nocard_spa, memcard_caption_nocard_ita, memcard_caption_nocard_jpn, memcard_caption_wrongdevice, memcard_caption_wrongdevice_ger, memcard_caption_wrongdevice_fra, memcard_caption_wrongdevice_spa, memcard_caption_wrongdevice_ita, memcard_caption_wrongdevice_jpn, memcard_caption_fatal, memcard_caption_fatal_ger, memcard_caption_fatal_fra, memcard_caption_fatal_spa, memcard_caption_fatal_ita, memcard_caption_fatal_jpn, memcard_caption_version, memcard_caption_version_ger, memcard_caption_version_fra, memcard_caption_version_spa, memcard_caption_version_ita, memcard_caption_version_jpn, memcard_caption_load_retry, memcard_caption_load_retry_ger, memcard_caption_load_retry_fra, memcard_caption_load_retry_spa, memcard_caption_load_retry_ita, memcard_caption_load_retry_jpn, memcard_caption_save_retry, memcard_caption_save_retry_ger, memcard_caption_save_retry_fra, memcard_caption_save_retry_spa, memcard_caption_save_retry_ita, memcard_caption_save_retry_jpn, memcard_caption_list_retry, memcard_caption_list_retry_ger, memcard_caption_list_retry_fra, memcard_caption_list_retry_spa, memcard_caption_list_retry_ita, memcard_caption_list_retry_jpn, memcard_caption_delete_retry, memcard_caption_delete_retry_ger, memcard_caption_delete_retry_fra, memcard_caption_delete_retry_spa, memcard_caption_delete_retry_ita, memcard_caption_delete_retry_jpn, memcard_caption_check_retry, memcard_caption_check_retry_ger, memcard_caption_check_retry_fra, memcard_caption_check_retry_spa, memcard_caption_check_retry_ita, memcard_caption_check_retry_jpn, memcard_caption_load_retry_choice, memcard_caption_load_retry_choice_ger, memcard_caption_load_retry_choice_fra, memcard_caption_load_retry_choice_spa, memcard_caption_load_retry_choice_ita, memcard_caption_load_retry_choice_jpn, memcard_caption_save_retry_choice, memcard_caption_save_retry_choice_ger, memcard_caption_save_retry_choice_fra, memcard_caption_save_retry_choice_spa, memcard_caption_save_retry_choice_ita, memcard_caption_save_retry_choice_jpn, memcard_caption_list_retry_choice, memcard_caption_list_retry_choice_ger, memcard_caption_list_retry_choice_fra, memcard_caption_list_retry_choice_spa, memcard_caption_list_retry_choice_ita, memcard_caption_list_retry_choice_jpn, memcard_caption_delete_retry_choice, memcard_caption_delete_retry_choice_ger, memcard_caption_delete_retry_choice_fra, memcard_caption_delete_retry_choice_spa, memcard_caption_delete_retry_choice_ita, memcard_caption_delete_retry_choice_jpn, memcard_caption_check_retry_choice, memcard_caption_check_retry_choice_ger, memcard_caption_check_retry_choice_fra, memcard_caption_check_retry_choice_spa, memcard_caption_check_retry_choice_ita, memcard_caption_check_retry_choice_jpn, memcard_caption_press_a, memcard_caption_press_a_ger, memcard_caption_press_a_fra, memcard_caption_press_a_spa, memcard_caption_press_a_ita, memcard_caption_press_a_jpn, memcard_caption_delete_file, memcard_caption_delete_file_ger, memcard_caption_delete_file_fra, memcard_caption_delete_file_spa, memcard_caption_delete_file_ita, memcard_caption_delete_file_jpn, memcard_caption_load_choice, memcard_caption_load_choice_ger, memcard_caption_load_choice_fra, memcard_caption_load_choice_spa, memcard_caption_load_choice_ita, memcard_caption_load_choice_jpn, memcard_caption_save_choice, memcard_caption_save_choice_ger, memcard_caption_save_choice_fra, memcard_caption_save_choice_spa, memcard_caption_save_choice_ita, memcard_caption_save_choice_jpn, memcard_caption_list_choice, memcard_caption_list_choice_ger, memcard_caption_list_choice_fra, memcard_caption_list_choice_spa, memcard_caption_list_choice_ita, memcard_caption_list_choice_jpn, memcard_caption_delete_choice, memcard_caption_delete_choice_ger, memcard_caption_delete_choice_fra, memcard_caption_delete_choice_spa, memcard_caption_delete_choice_ita, memcard_caption_delete_choice_jpn, memcard_caption_check_choice, memcard_caption_check_choice_ger, memcard_caption_check_choice_fra, memcard_caption_check_choice_spa, memcard_caption_check_choice_ita, memcard_caption_check_choice_jpn, memcard_caption_load_retry_format, memcard_caption_load_retry_format_ger, memcard_caption_load_retry_format_fra, memcard_caption_load_retry_format_spa, memcard_caption_load_retry_format_ita, memcard_caption_load_retry_format_jpn, memcard_caption_save_retry_format, memcard_caption_save_retry_format_ger, memcard_caption_save_retry_format_fra, memcard_caption_save_retry_format_spa, memcard_caption_save_retry_format_ita, memcard_caption_save_retry_format_jpn, memcard_caption_list_retry_format, memcard_caption_list_retry_format_ger, memcard_caption_list_retry_format_fra, memcard_caption_list_retry_format_spa, memcard_caption_list_retry_format_ita, memcard_caption_list_retry_format_jpn, memcard_caption_delete_retry_format, memcard_caption_delete_retry_format_ger, memcard_caption_delete_retry_format_fra, memcard_caption_delete_retry_format_spa, memcard_caption_delete_retry_format_ita, memcard_caption_delete_retry_format_jpn, memcard_caption_check_retry_format, memcard_caption_check_retry_format_ger, memcard_caption_check_retry_format_fra, memcard_caption_check_retry_format_spa, memcard_caption_check_retry_format_ita, memcard_caption_check_retry_format_jpn, memcard_caption_begin_retry, memcard_caption_begin_retry_ger, memcard_caption_begin_retry_fra, memcard_caption_begin_retry_spa, memcard_caption_begin_retry_ita, memcard_caption_begin_retry_jpn, memcard_caption_begin_retry_reset, memcard_caption_begin_retry_reset_ger, memcard_caption_begin_retry_reset_fra, memcard_caption_begin_retry_reset_spa, memcard_caption_begin_retry_reset_ita, memcard_caption_begin_retry_reset_jpn, memcard_caption_choice_slot, memcard_caption_choice_slot_ger, memcard_caption_choice_slot_fra, memcard_caption_choice_slot_spa, memcard_caption_choice_slot_ita, memcard_caption_choice_slot_jpn, memcard_caption_choice, memcard_caption_choice_ger, memcard_caption_choice_fra, memcard_caption_choice_spa, memcard_caption_choice_ita, memcard_caption_choice_jpn, memcard_caption_nosave_exit, memcard_caption_nosave_exit_ger, memcard_caption_nosave_exit_fra, memcard_caption_nosave_exit_spa, memcard_caption_nosave_exit_ita, memcard_caption_nosave_exit_jpn, memcard_caption_wrong_sector, memcard_caption_wrong_sector_ger, memcard_caption_wrong_sector_fra, memcard_caption_wrong_sector_spa, memcard_caption_wrong_sector_ita, memcard_caption_wrong_sector_jpn, memcard_caption_wrong_card, memcard_caption_wrong_card_ger, memcard_caption_wrong_card_fra, memcard_caption_wrong_card_spa, memcard_caption_wrong_card_ita, memcard_caption_wrong_card_jpn, memcard_caption_encoding_query, memcard_caption_encoding_query_ger, memcard_caption_encoding_query_fra, memcard_caption_encoding_query_spa, memcard_caption_encoding_query_ita, memcard_caption_encoding_query_jpn, memcard_caption_encoding, memcard_caption_encoding_ger, memcard_caption_encoding_fra, memcard_caption_encoding_spa, memcard_caption_encoding_ita, memcard_caption_encoding_jpn, memcard_caption_format_query, memcard_caption_format_query_ger, memcard_caption_format_query_fra, memcard_caption_format_query_spa, memcard_caption_format_query_ita, memcard_caption_format_query_jpn, memcard_caption_format_query2, memcard_caption_format_query2_ger, memcard_caption_format_query2_fra, memcard_caption_format_query2_spa, memcard_caption_format_query2_ita, memcard_caption_format_query2_jpn, memcard_caption_slot_a, memcard_caption_slot_a_ger, memcard_caption_slot_a_fra, memcard_caption_slot_a_spa, memcard_caption_slot_a_ita, memcard_caption_slot_a_jpn, memcard_caption_slot_b, memcard_caption_slot_b_ger, memcard_caption_slot_b_fra, memcard_caption_slot_b_spa, memcard_caption_slot_b_ita, memcard_caption_slot_b_jpn, memcard_caption_yes, memcard_caption_yes_ger, memcard_caption_yes_fra, memcard_caption_yes_spa, memcard_caption_yes_ita, memcard_caption_yes_jpn, memcard_caption_no, memcard_caption_no_ger, memcard_caption_no_fra, memcard_caption_no_spa, memcard_caption_no_ita, memcard_caption_no_jpn, memcard_caption_format_cancel, memcard_caption_format_cancel_ger, memcard_caption_format_cancel_fra, memcard_caption_format_cancel_spa, memcard_caption_format_cancel_ita, memcard_caption_format_cancel_jpn, memcard_caption_noent, memcard_caption_noent_ger, memcard_caption_noent_fra, memcard_caption_noent_spa, memcard_caption_noent_ita, memcard_caption_noent_jpn, memcard_caption_noent_file, memcard_caption_noent_file_ger, memcard_caption_noent_file_fra, memcard_caption_noent_file_spa, memcard_caption_noent_file_ita, memcard_caption_noent_file_jpn, memcard_caption_insspace, memcard_caption_insspace_ger, memcard_caption_insspace_fra, memcard_caption_insspace_spa, memcard_caption_insspace_ita, memcard_caption_insspace_jpn, memcard_caption_insspace_replay, memcard_caption_insspace_replay_ger, memcard_caption_insspace_replay_fra, memcard_caption_insspace_replay_spa, memcard_caption_insspace_replay_ita, memcard_caption_insspace_replay_jpn, memcard_caption_overwrite_query, memcard_caption_overwrite_query_ger, memcard_caption_overwrite_query_fra, memcard_caption_overwrite_query_spa, memcard_caption_overwrite_query_ita, memcard_caption_overwrite_query_jpn, memcard_caption_overwrite_cancel, memcard_caption_overwrite_cancel_ger, memcard_caption_overwrite_cancel_fra, memcard_caption_overwrite_cancel_spa, memcard_caption_overwrite_cancel_ita, memcard_caption_overwrite_cancel_jpn, memcard_caption_save_end, memcard_caption_save_end_ger, memcard_caption_save_end_fra, memcard_caption_save_end_spa, memcard_caption_save_end_ita, memcard_caption_save_end_jpn, memcard_caption_remain_blocks, memcard_caption_remain_blocks_ger, memcard_caption_remain_blocks_fra, memcard_caption_remain_blocks_spa, memcard_caption_remain_blocks_ita, memcard_caption_remain_blocks_jpn, memcard_caption_blocks, memcard_caption_blocks_ger, memcard_caption_blocks_fra, memcard_caption_blocks_spa, memcard_caption_blocks_ita, memcard_caption_blocks_jpn, memcard_caption_noload_exit, memcard_caption_noload_exit_ger, memcard_caption_noload_exit_fra, memcard_caption_noload_exit_spa, memcard_caption_noload_exit_ita, memcard_caption_noload_exit_jpn, memcard_caption_format_end, memcard_caption_format_end_ger, memcard_caption_format_end_fra, memcard_caption_format_end_spa, memcard_caption_format_end_ita, memcard_caption_format_end_jpn, memcard_caption_load_end, memcard_caption_load_end_ger, memcard_caption_load_end_fra, memcard_caption_load_end_spa, memcard_caption_load_end_ita, memcard_caption_load_end_jpn, memcard_caption_data_broken, memcard_caption_data_broken_ger, memcard_caption_data_broken_fra, memcard_caption_data_broken_spa, memcard_caption_data_broken_ita, memcard_caption_data_broken_jpn, memcard_caption_detach, memcard_caption_detach_ger, memcard_caption_detach_fra, memcard_caption_detach_spa, memcard_caption_detach_ita, memcard_caption_detach_jpn, memcard_caption_nofile, memcard_caption_nofile_ger, memcard_caption_nofile_fra, memcard_caption_nofile_spa, memcard_caption_nofile_ita, memcard_caption_nofile_jpn, memcard_caption_nofile_replay, memcard_caption_nofile_replay_ger, memcard_caption_nofile_replay_fra, memcard_caption_nofile_replay_spa, memcard_caption_nofile_replay_ita, memcard_caption_nofile_replay_jpn, memcard_caption_nofile_ghost, memcard_caption_nofile_ghost_ger, memcard_caption_nofile_ghost_fra, memcard_caption_nofile_ghost_spa, memcard_caption_nofile_ghost_ita, memcard_caption_nofile_ghost_jpn, memcard_caption_nofile_emblem, memcard_caption_nofile_emblem_ger, memcard_caption_nofile_emblem_fra, memcard_caption_nofile_emblem_spa, memcard_caption_nofile_emblem_ita, memcard_caption_nofile_emblem_jpn, memcard_caption_nolist_exit, memcard_caption_nolist_exit_ger, memcard_caption_nolist_exit_fra, memcard_caption_nolist_exit_spa, memcard_caption_nolist_exit_ita, memcard_caption_nolist_exit_jpn, memcard_caption_list_no_exist, memcard_caption_list_no_exist_ger, memcard_caption_list_no_exist_fra, memcard_caption_list_no_exist_spa, memcard_caption_list_no_exist_ita, memcard_caption_list_no_exist_jpn, memcard_caption_list_end, memcard_caption_list_end_ger, memcard_caption_list_end_fra, memcard_caption_list_end_spa, memcard_caption_list_end_ita, memcard_caption_list_end_jpn, memcard_caption_check_end, memcard_caption_check_end_ger, memcard_caption_check_end_fra, memcard_caption_check_end_spa, memcard_caption_check_end_ita, memcard_caption_check_end_jpn, memcard_caption_nodel_exit, memcard_caption_nodel_exit_ger, memcard_caption_nodel_exit_fra, memcard_caption_nodel_exit_spa, memcard_caption_nodel_exit_ita, memcard_caption_nodel_exit_jpn, memcard_caption_delete_end, memcard_caption_delete_end_ger, memcard_caption_delete_end_fra, memcard_caption_delete_end_spa, memcard_caption_delete_end_ita, memcard_caption_delete_end_jpn, memcard_caption_format_now, memcard_caption_format_now_ger, memcard_caption_format_now_fra, memcard_caption_format_now_spa, memcard_caption_format_now_ita, memcard_caption_format_now_jpn, memcard_caption_save_now, memcard_caption_save_now_ger, memcard_caption_save_now_fra, memcard_caption_save_now_spa, memcard_caption_save_now_ita, memcard_caption_save_now_jpn, memcard_caption_list_now, memcard_caption_list_now_ger, memcard_caption_list_now_fra, memcard_caption_list_now_spa, memcard_caption_list_now_ita, memcard_caption_list_now_jpn, memcard_caption_check_now, memcard_caption_check_now_ger, memcard_caption_check_now_fra, memcard_caption_check_now_spa, memcard_caption_check_now_ita, memcard_caption_check_now_jpn, memcard_caption_access_load, memcard_caption_access_load_ger, memcard_caption_access_load_fra, memcard_caption_access_load_spa, memcard_caption_access_load_ita, memcard_caption_access_load_jpn, memcard_caption_access, memcard_caption_access_ger, memcard_caption_access_fra, memcard_caption_access_spa, memcard_caption_access_ita, memcard_caption_access_jpn, memcard_caption_save_query, memcard_caption_save_query_ger, memcard_caption_save_query_fra, memcard_caption_save_query_spa, memcard_caption_save_query_ita, memcard_caption_save_query_jpn, memcard_caption_cannot_save, memcard_caption_cannot_save_ger, memcard_caption_cannot_save_fra, memcard_caption_cannot_save_spa, memcard_caption_cannot_save_ita, memcard_caption_cannot_save_jpn, memcard_caption_cannot_save_nocard, memcard_caption_cannot_save_nocard_ger, memcard_caption_cannot_save_nocard_fra, memcard_caption_cannot_save_nocard_spa, memcard_caption_cannot_save_nocard_ita, memcard_caption_cannot_save_nocard_jpn, memcard_caption_cannot_save_wrongdevice, memcard_caption_cannot_save_wrongdevice_ger, memcard_caption_cannot_save_wrongdevice_fra, memcard_caption_cannot_save_wrongdevice_spa, memcard_caption_cannot_save_wrongdevice_ita, memcard_caption_cannot_save_wrongdevice_jpn, memcard_caption_game_data_not_loaded_options, memcard_caption_game_data_not_loaded_options_ger, memcard_caption_game_data_not_loaded_options_fra, memcard_caption_game_data_not_loaded_options_spa, memcard_caption_game_data_not_loaded_options_ita, memcard_caption_game_data_not_loaded_options_jpn, memcard_caption_game_data_not_loaded, memcard_caption_game_data_not_loaded_ger, memcard_caption_game_data_not_loaded_fra, memcard_caption_game_data_not_loaded_spa, memcard_caption_game_data_not_loaded_ita, memcard_caption_game_data_not_loaded_jpn, memcard_caption_file, memcard_caption_file_ger, memcard_caption_file_fra, memcard_caption_file_spa, memcard_caption_file_ita, memcard_caption_file_jpn, memcard_caption_system, memcard_caption_system_ger, memcard_caption_system_fra, memcard_caption_system_spa, memcard_caption_system_ita, memcard_caption_system_jpn, memcard_caption_debug, memcard_caption_debug_ger, memcard_caption_debug_fra, memcard_caption_debug_spa, memcard_caption_debug_ita, memcard_caption_debug_jpn, memcard_caption_replay, memcard_caption_replay_ger, memcard_caption_replay_fra, memcard_caption_replay_spa, memcard_caption_replay_ita, memcard_caption_replay_jpn, memcard_caption_emblem, memcard_caption_emblem_ger, memcard_caption_emblem_fra, memcard_caption_emblem_spa, memcard_caption_emblem_ita, memcard_caption_emblem_jpn,
+static char *memcard_captions[MEMCARD_CAPTION_MAX][6] = {memcard_caption_nocard, memcard_caption_nocard_ger,
+    memcard_caption_nocard_fra, memcard_caption_nocard_spa, memcard_caption_nocard_ita, memcard_caption_nocard_jpn,
+    memcard_caption_wrongdevice, memcard_caption_wrongdevice_ger, memcard_caption_wrongdevice_fra,
+    memcard_caption_wrongdevice_spa, memcard_caption_wrongdevice_ita, memcard_caption_wrongdevice_jpn,
+    memcard_caption_fatal, memcard_caption_fatal_ger, memcard_caption_fatal_fra, memcard_caption_fatal_spa,
+    memcard_caption_fatal_ita, memcard_caption_fatal_jpn, memcard_caption_version, memcard_caption_version_ger,
+    memcard_caption_version_fra, memcard_caption_version_spa, memcard_caption_version_ita, memcard_caption_version_jpn,
+    memcard_caption_load_retry, memcard_caption_load_retry_ger, memcard_caption_load_retry_fra,
+    memcard_caption_load_retry_spa, memcard_caption_load_retry_ita, memcard_caption_load_retry_jpn,
+    memcard_caption_save_retry, memcard_caption_save_retry_ger, memcard_caption_save_retry_fra,
+    memcard_caption_save_retry_spa, memcard_caption_save_retry_ita, memcard_caption_save_retry_jpn,
+    memcard_caption_list_retry, memcard_caption_list_retry_ger, memcard_caption_list_retry_fra,
+    memcard_caption_list_retry_spa, memcard_caption_list_retry_ita, memcard_caption_list_retry_jpn,
+    memcard_caption_delete_retry, memcard_caption_delete_retry_ger, memcard_caption_delete_retry_fra,
+    memcard_caption_delete_retry_spa, memcard_caption_delete_retry_ita, memcard_caption_delete_retry_jpn,
+    memcard_caption_check_retry, memcard_caption_check_retry_ger, memcard_caption_check_retry_fra,
+    memcard_caption_check_retry_spa, memcard_caption_check_retry_ita, memcard_caption_check_retry_jpn,
+    memcard_caption_load_retry_choice, memcard_caption_load_retry_choice_ger, memcard_caption_load_retry_choice_fra,
+    memcard_caption_load_retry_choice_spa, memcard_caption_load_retry_choice_ita, memcard_caption_load_retry_choice_jpn,
+    memcard_caption_save_retry_choice, memcard_caption_save_retry_choice_ger, memcard_caption_save_retry_choice_fra,
+    memcard_caption_save_retry_choice_spa, memcard_caption_save_retry_choice_ita, memcard_caption_save_retry_choice_jpn,
+    memcard_caption_list_retry_choice, memcard_caption_list_retry_choice_ger, memcard_caption_list_retry_choice_fra,
+    memcard_caption_list_retry_choice_spa, memcard_caption_list_retry_choice_ita, memcard_caption_list_retry_choice_jpn,
+    memcard_caption_delete_retry_choice, memcard_caption_delete_retry_choice_ger,
+    memcard_caption_delete_retry_choice_fra, memcard_caption_delete_retry_choice_spa,
+    memcard_caption_delete_retry_choice_ita, memcard_caption_delete_retry_choice_jpn,
+    memcard_caption_check_retry_choice, memcard_caption_check_retry_choice_ger, memcard_caption_check_retry_choice_fra,
+    memcard_caption_check_retry_choice_spa, memcard_caption_check_retry_choice_ita,
+    memcard_caption_check_retry_choice_jpn, memcard_caption_press_a, memcard_caption_press_a_ger,
+    memcard_caption_press_a_fra, memcard_caption_press_a_spa, memcard_caption_press_a_ita, memcard_caption_press_a_jpn,
+    memcard_caption_delete_file, memcard_caption_delete_file_ger, memcard_caption_delete_file_fra,
+    memcard_caption_delete_file_spa, memcard_caption_delete_file_ita, memcard_caption_delete_file_jpn,
+    memcard_caption_load_choice, memcard_caption_load_choice_ger, memcard_caption_load_choice_fra,
+    memcard_caption_load_choice_spa, memcard_caption_load_choice_ita, memcard_caption_load_choice_jpn,
+    memcard_caption_save_choice, memcard_caption_save_choice_ger, memcard_caption_save_choice_fra,
+    memcard_caption_save_choice_spa, memcard_caption_save_choice_ita, memcard_caption_save_choice_jpn,
+    memcard_caption_list_choice, memcard_caption_list_choice_ger, memcard_caption_list_choice_fra,
+    memcard_caption_list_choice_spa, memcard_caption_list_choice_ita, memcard_caption_list_choice_jpn,
+    memcard_caption_delete_choice, memcard_caption_delete_choice_ger, memcard_caption_delete_choice_fra,
+    memcard_caption_delete_choice_spa, memcard_caption_delete_choice_ita, memcard_caption_delete_choice_jpn,
+    memcard_caption_check_choice, memcard_caption_check_choice_ger, memcard_caption_check_choice_fra,
+    memcard_caption_check_choice_spa, memcard_caption_check_choice_ita, memcard_caption_check_choice_jpn,
+    memcard_caption_load_retry_format, memcard_caption_load_retry_format_ger, memcard_caption_load_retry_format_fra,
+    memcard_caption_load_retry_format_spa, memcard_caption_load_retry_format_ita, memcard_caption_load_retry_format_jpn,
+    memcard_caption_save_retry_format, memcard_caption_save_retry_format_ger, memcard_caption_save_retry_format_fra,
+    memcard_caption_save_retry_format_spa, memcard_caption_save_retry_format_ita, memcard_caption_save_retry_format_jpn,
+    memcard_caption_list_retry_format, memcard_caption_list_retry_format_ger, memcard_caption_list_retry_format_fra,
+    memcard_caption_list_retry_format_spa, memcard_caption_list_retry_format_ita, memcard_caption_list_retry_format_jpn,
+    memcard_caption_delete_retry_format, memcard_caption_delete_retry_format_ger,
+    memcard_caption_delete_retry_format_fra, memcard_caption_delete_retry_format_spa,
+    memcard_caption_delete_retry_format_ita, memcard_caption_delete_retry_format_jpn,
+    memcard_caption_check_retry_format, memcard_caption_check_retry_format_ger, memcard_caption_check_retry_format_fra,
+    memcard_caption_check_retry_format_spa, memcard_caption_check_retry_format_ita,
+    memcard_caption_check_retry_format_jpn, memcard_caption_begin_retry, memcard_caption_begin_retry_ger,
+    memcard_caption_begin_retry_fra, memcard_caption_begin_retry_spa, memcard_caption_begin_retry_ita,
+    memcard_caption_begin_retry_jpn, memcard_caption_begin_retry_reset, memcard_caption_begin_retry_reset_ger,
+    memcard_caption_begin_retry_reset_fra, memcard_caption_begin_retry_reset_spa, memcard_caption_begin_retry_reset_ita,
+    memcard_caption_begin_retry_reset_jpn, memcard_caption_choice_slot, memcard_caption_choice_slot_ger,
+    memcard_caption_choice_slot_fra, memcard_caption_choice_slot_spa, memcard_caption_choice_slot_ita,
+    memcard_caption_choice_slot_jpn, memcard_caption_choice, memcard_caption_choice_ger, memcard_caption_choice_fra,
+    memcard_caption_choice_spa, memcard_caption_choice_ita, memcard_caption_choice_jpn, memcard_caption_nosave_exit,
+    memcard_caption_nosave_exit_ger, memcard_caption_nosave_exit_fra, memcard_caption_nosave_exit_spa,
+    memcard_caption_nosave_exit_ita, memcard_caption_nosave_exit_jpn, memcard_caption_wrong_sector,
+    memcard_caption_wrong_sector_ger, memcard_caption_wrong_sector_fra, memcard_caption_wrong_sector_spa,
+    memcard_caption_wrong_sector_ita, memcard_caption_wrong_sector_jpn, memcard_caption_wrong_card,
+    memcard_caption_wrong_card_ger, memcard_caption_wrong_card_fra, memcard_caption_wrong_card_spa,
+    memcard_caption_wrong_card_ita, memcard_caption_wrong_card_jpn, memcard_caption_encoding_query,
+    memcard_caption_encoding_query_ger, memcard_caption_encoding_query_fra, memcard_caption_encoding_query_spa,
+    memcard_caption_encoding_query_ita, memcard_caption_encoding_query_jpn, memcard_caption_encoding,
+    memcard_caption_encoding_ger, memcard_caption_encoding_fra, memcard_caption_encoding_spa,
+    memcard_caption_encoding_ita, memcard_caption_encoding_jpn, memcard_caption_format_query,
+    memcard_caption_format_query_ger, memcard_caption_format_query_fra, memcard_caption_format_query_spa,
+    memcard_caption_format_query_ita, memcard_caption_format_query_jpn, memcard_caption_format_query2,
+    memcard_caption_format_query2_ger, memcard_caption_format_query2_fra, memcard_caption_format_query2_spa,
+    memcard_caption_format_query2_ita, memcard_caption_format_query2_jpn, memcard_caption_slot_a,
+    memcard_caption_slot_a_ger, memcard_caption_slot_a_fra, memcard_caption_slot_a_spa, memcard_caption_slot_a_ita,
+    memcard_caption_slot_a_jpn, memcard_caption_slot_b, memcard_caption_slot_b_ger, memcard_caption_slot_b_fra,
+    memcard_caption_slot_b_spa, memcard_caption_slot_b_ita, memcard_caption_slot_b_jpn, memcard_caption_yes,
+    memcard_caption_yes_ger, memcard_caption_yes_fra, memcard_caption_yes_spa, memcard_caption_yes_ita,
+    memcard_caption_yes_jpn, memcard_caption_no, memcard_caption_no_ger, memcard_caption_no_fra, memcard_caption_no_spa,
+    memcard_caption_no_ita, memcard_caption_no_jpn, memcard_caption_format_cancel, memcard_caption_format_cancel_ger,
+    memcard_caption_format_cancel_fra, memcard_caption_format_cancel_spa, memcard_caption_format_cancel_ita,
+    memcard_caption_format_cancel_jpn, memcard_caption_noent, memcard_caption_noent_ger, memcard_caption_noent_fra,
+    memcard_caption_noent_spa, memcard_caption_noent_ita, memcard_caption_noent_jpn, memcard_caption_noent_file,
+    memcard_caption_noent_file_ger, memcard_caption_noent_file_fra, memcard_caption_noent_file_spa,
+    memcard_caption_noent_file_ita, memcard_caption_noent_file_jpn, memcard_caption_insspace,
+    memcard_caption_insspace_ger, memcard_caption_insspace_fra, memcard_caption_insspace_spa,
+    memcard_caption_insspace_ita, memcard_caption_insspace_jpn, memcard_caption_insspace_replay,
+    memcard_caption_insspace_replay_ger, memcard_caption_insspace_replay_fra, memcard_caption_insspace_replay_spa,
+    memcard_caption_insspace_replay_ita, memcard_caption_insspace_replay_jpn, memcard_caption_overwrite_query,
+    memcard_caption_overwrite_query_ger, memcard_caption_overwrite_query_fra, memcard_caption_overwrite_query_spa,
+    memcard_caption_overwrite_query_ita, memcard_caption_overwrite_query_jpn, memcard_caption_overwrite_cancel,
+    memcard_caption_overwrite_cancel_ger, memcard_caption_overwrite_cancel_fra, memcard_caption_overwrite_cancel_spa,
+    memcard_caption_overwrite_cancel_ita, memcard_caption_overwrite_cancel_jpn, memcard_caption_save_end,
+    memcard_caption_save_end_ger, memcard_caption_save_end_fra, memcard_caption_save_end_spa,
+    memcard_caption_save_end_ita, memcard_caption_save_end_jpn, memcard_caption_remain_blocks,
+    memcard_caption_remain_blocks_ger, memcard_caption_remain_blocks_fra, memcard_caption_remain_blocks_spa,
+    memcard_caption_remain_blocks_ita, memcard_caption_remain_blocks_jpn, memcard_caption_blocks,
+    memcard_caption_blocks_ger, memcard_caption_blocks_fra, memcard_caption_blocks_spa, memcard_caption_blocks_ita,
+    memcard_caption_blocks_jpn, memcard_caption_noload_exit, memcard_caption_noload_exit_ger,
+    memcard_caption_noload_exit_fra, memcard_caption_noload_exit_spa, memcard_caption_noload_exit_ita,
+    memcard_caption_noload_exit_jpn, memcard_caption_format_end, memcard_caption_format_end_ger,
+    memcard_caption_format_end_fra, memcard_caption_format_end_spa, memcard_caption_format_end_ita,
+    memcard_caption_format_end_jpn, memcard_caption_load_end, memcard_caption_load_end_ger,
+    memcard_caption_load_end_fra, memcard_caption_load_end_spa, memcard_caption_load_end_ita,
+    memcard_caption_load_end_jpn, memcard_caption_data_broken, memcard_caption_data_broken_ger,
+    memcard_caption_data_broken_fra, memcard_caption_data_broken_spa, memcard_caption_data_broken_ita,
+    memcard_caption_data_broken_jpn, memcard_caption_detach, memcard_caption_detach_ger, memcard_caption_detach_fra,
+    memcard_caption_detach_spa, memcard_caption_detach_ita, memcard_caption_detach_jpn, memcard_caption_nofile,
+    memcard_caption_nofile_ger, memcard_caption_nofile_fra, memcard_caption_nofile_spa, memcard_caption_nofile_ita,
+    memcard_caption_nofile_jpn, memcard_caption_nofile_replay, memcard_caption_nofile_replay_ger,
+    memcard_caption_nofile_replay_fra, memcard_caption_nofile_replay_spa, memcard_caption_nofile_replay_ita,
+    memcard_caption_nofile_replay_jpn, memcard_caption_nofile_ghost, memcard_caption_nofile_ghost_ger,
+    memcard_caption_nofile_ghost_fra, memcard_caption_nofile_ghost_spa, memcard_caption_nofile_ghost_ita,
+    memcard_caption_nofile_ghost_jpn, memcard_caption_nofile_emblem, memcard_caption_nofile_emblem_ger,
+    memcard_caption_nofile_emblem_fra, memcard_caption_nofile_emblem_spa, memcard_caption_nofile_emblem_ita,
+    memcard_caption_nofile_emblem_jpn, memcard_caption_nolist_exit, memcard_caption_nolist_exit_ger,
+    memcard_caption_nolist_exit_fra, memcard_caption_nolist_exit_spa, memcard_caption_nolist_exit_ita,
+    memcard_caption_nolist_exit_jpn, memcard_caption_list_no_exist, memcard_caption_list_no_exist_ger,
+    memcard_caption_list_no_exist_fra, memcard_caption_list_no_exist_spa, memcard_caption_list_no_exist_ita,
+    memcard_caption_list_no_exist_jpn, memcard_caption_list_end, memcard_caption_list_end_ger,
+    memcard_caption_list_end_fra, memcard_caption_list_end_spa, memcard_caption_list_end_ita,
+    memcard_caption_list_end_jpn, memcard_caption_check_end, memcard_caption_check_end_ger,
+    memcard_caption_check_end_fra, memcard_caption_check_end_spa, memcard_caption_check_end_ita,
+    memcard_caption_check_end_jpn, memcard_caption_nodel_exit, memcard_caption_nodel_exit_ger,
+    memcard_caption_nodel_exit_fra, memcard_caption_nodel_exit_spa, memcard_caption_nodel_exit_ita,
+    memcard_caption_nodel_exit_jpn, memcard_caption_delete_end, memcard_caption_delete_end_ger,
+    memcard_caption_delete_end_fra, memcard_caption_delete_end_spa, memcard_caption_delete_end_ita,
+    memcard_caption_delete_end_jpn, memcard_caption_format_now, memcard_caption_format_now_ger,
+    memcard_caption_format_now_fra, memcard_caption_format_now_spa, memcard_caption_format_now_ita,
+    memcard_caption_format_now_jpn, memcard_caption_save_now, memcard_caption_save_now_ger,
+    memcard_caption_save_now_fra, memcard_caption_save_now_spa, memcard_caption_save_now_ita,
+    memcard_caption_save_now_jpn, memcard_caption_list_now, memcard_caption_list_now_ger, memcard_caption_list_now_fra,
+    memcard_caption_list_now_spa, memcard_caption_list_now_ita, memcard_caption_list_now_jpn, memcard_caption_check_now,
+    memcard_caption_check_now_ger, memcard_caption_check_now_fra, memcard_caption_check_now_spa,
+    memcard_caption_check_now_ita, memcard_caption_check_now_jpn, memcard_caption_access_load,
+    memcard_caption_access_load_ger, memcard_caption_access_load_fra, memcard_caption_access_load_spa,
+    memcard_caption_access_load_ita, memcard_caption_access_load_jpn, memcard_caption_access,
+    memcard_caption_access_ger, memcard_caption_access_fra, memcard_caption_access_spa, memcard_caption_access_ita,
+    memcard_caption_access_jpn, memcard_caption_save_query, memcard_caption_save_query_ger,
+    memcard_caption_save_query_fra, memcard_caption_save_query_spa, memcard_caption_save_query_ita,
+    memcard_caption_save_query_jpn, memcard_caption_cannot_save, memcard_caption_cannot_save_ger,
+    memcard_caption_cannot_save_fra, memcard_caption_cannot_save_spa, memcard_caption_cannot_save_ita,
+    memcard_caption_cannot_save_jpn, memcard_caption_cannot_save_nocard, memcard_caption_cannot_save_nocard_ger,
+    memcard_caption_cannot_save_nocard_fra, memcard_caption_cannot_save_nocard_spa,
+    memcard_caption_cannot_save_nocard_ita, memcard_caption_cannot_save_nocard_jpn,
+    memcard_caption_cannot_save_wrongdevice, memcard_caption_cannot_save_wrongdevice_ger,
+    memcard_caption_cannot_save_wrongdevice_fra, memcard_caption_cannot_save_wrongdevice_spa,
+    memcard_caption_cannot_save_wrongdevice_ita, memcard_caption_cannot_save_wrongdevice_jpn,
+    memcard_caption_game_data_not_loaded_options, memcard_caption_game_data_not_loaded_options_ger,
+    memcard_caption_game_data_not_loaded_options_fra, memcard_caption_game_data_not_loaded_options_spa,
+    memcard_caption_game_data_not_loaded_options_ita, memcard_caption_game_data_not_loaded_options_jpn,
+    memcard_caption_game_data_not_loaded, memcard_caption_game_data_not_loaded_ger,
+    memcard_caption_game_data_not_loaded_fra, memcard_caption_game_data_not_loaded_spa,
+    memcard_caption_game_data_not_loaded_ita, memcard_caption_game_data_not_loaded_jpn, memcard_caption_file,
+    memcard_caption_file_ger, memcard_caption_file_fra, memcard_caption_file_spa, memcard_caption_file_ita,
+    memcard_caption_file_jpn, memcard_caption_system, memcard_caption_system_ger, memcard_caption_system_fra,
+    memcard_caption_system_spa, memcard_caption_system_ita, memcard_caption_system_jpn, memcard_caption_debug,
+    memcard_caption_debug_ger, memcard_caption_debug_fra, memcard_caption_debug_spa, memcard_caption_debug_ita,
+    memcard_caption_debug_jpn, memcard_caption_replay, memcard_caption_replay_ger, memcard_caption_replay_fra,
+    memcard_caption_replay_spa, memcard_caption_replay_ita, memcard_caption_replay_jpn, memcard_caption_emblem,
+    memcard_caption_emblem_ger, memcard_caption_emblem_fra, memcard_caption_emblem_spa, memcard_caption_emblem_ita,
+    memcard_caption_emblem_jpn,
 #if VERSION == VERSION_PAL
-    memcard_caption_ghost, memcard_caption_ghost_ger, memcard_caption_ghost_fra, memcard_caption_ghost_spa, memcard_caption_ghost_ita, memcard_caption_ghost_jpn,
-    memcard_caption_replay_data, memcard_caption_replay_data_ger, memcard_caption_replay_data_fra, memcard_caption_replay_data_spa, memcard_caption_replay_data_ita, memcard_caption_replay_data_jpn,
-    memcard_caption_emblem_data, memcard_caption_emblem_data_ger, memcard_caption_emblem_data_fra, memcard_caption_emblem_data_spa, memcard_caption_emblem_data_ita, memcard_caption_emblem_data_jpn,
-    memcard_caption_ghost_data, memcard_caption_ghost_data_ger, memcard_caption_ghost_data_fra, memcard_caption_ghost_data_spa, memcard_caption_ghost_data_ita, memcard_caption_ghost_data_jpn,
-    memcard_caption_custom, memcard_caption_custom_ger, memcard_caption_custom_fra, memcard_caption_custom_spa, memcard_caption_custom_ita, memcard_caption_custom_jpn,
-    memcard_caption_game, memcard_caption_game_ger, memcard_caption_game_fra, memcard_caption_game_spa, memcard_caption_game_ita, memcard_caption_game_jpn,
-    memcard_caption_of_garage, memcard_caption_of_garage_ger, memcard_caption_of_garage_fra, memcard_caption_of_garage_spa, memcard_caption_of_garage_ita, memcard_caption_of_garage_jpn,
-    memcard_caption_of_game, memcard_caption_of_game_ger, memcard_caption_of_game_fra, memcard_caption_of_game_spa, memcard_caption_of_game_ita, memcard_caption_of_game_jpn
+    memcard_caption_ghost, memcard_caption_ghost_ger, memcard_caption_ghost_fra, memcard_caption_ghost_spa,
+    memcard_caption_ghost_ita, memcard_caption_ghost_jpn,
+    memcard_caption_replay_data, memcard_caption_replay_data_ger, memcard_caption_replay_data_fra,
+    memcard_caption_replay_data_spa, memcard_caption_replay_data_ita, memcard_caption_replay_data_jpn,
+    memcard_caption_emblem_data, memcard_caption_emblem_data_ger, memcard_caption_emblem_data_fra,
+    memcard_caption_emblem_data_spa, memcard_caption_emblem_data_ita, memcard_caption_emblem_data_jpn,
+    memcard_caption_ghost_data, memcard_caption_ghost_data_ger, memcard_caption_ghost_data_fra,
+    memcard_caption_ghost_data_spa, memcard_caption_ghost_data_ita, memcard_caption_ghost_data_jpn,
+    memcard_caption_custom, memcard_caption_custom_ger, memcard_caption_custom_fra, memcard_caption_custom_spa,
+    memcard_caption_custom_ita, memcard_caption_custom_jpn,
+    memcard_caption_game, memcard_caption_game_ger, memcard_caption_game_fra, memcard_caption_game_spa,
+    memcard_caption_game_ita, memcard_caption_game_jpn,
+    memcard_caption_of_garage, memcard_caption_of_garage_ger, memcard_caption_of_garage_fra,
+    memcard_caption_of_garage_spa, memcard_caption_of_garage_ita, memcard_caption_of_garage_jpn,
+    memcard_caption_of_game, memcard_caption_of_game_ger, memcard_caption_of_game_fra, memcard_caption_of_game_spa,
+    memcard_caption_of_game_ita, memcard_caption_of_game_jpn
 #else
-    memcard_caption_ghost, memcard_caption_ghost_ger, memcard_caption_ghost_fra, memcard_caption_ghost_spa, memcard_caption_ghost_ita, memcard_caption_ghost_data_jpn, memcard_caption_custom, memcard_caption_custom_ger, memcard_caption_custom_fra, memcard_caption_custom_spa, memcard_caption_custom_ita, memcard_caption_custom_jpn, memcard_caption_game, memcard_caption_game_ger, memcard_caption_game_fra, memcard_caption_game_spa, memcard_caption_game_ita, memcard_caption_of_game_jpn
+    memcard_caption_ghost, memcard_caption_ghost_ger, memcard_caption_ghost_fra, memcard_caption_ghost_spa,
+    memcard_caption_ghost_ita, memcard_caption_ghost_data_jpn, memcard_caption_custom, memcard_caption_custom_ger,
+    memcard_caption_custom_fra, memcard_caption_custom_spa, memcard_caption_custom_ita, memcard_caption_custom_jpn,
+    memcard_caption_game, memcard_caption_game_ger, memcard_caption_game_fra, memcard_caption_game_spa,
+    memcard_caption_game_ita, memcard_caption_of_game_jpn
 #endif
-, memcard_caption_not_enough_space, memcard_caption_not_enough_space_ger, memcard_caption_not_enough_space_fra, memcard_caption_not_enough_space_spa, memcard_caption_not_enough_space_ita, memcard_caption_not_enough_space_jpn, memcard_caption_file_blocks, memcard_caption_file_blocks_ger, memcard_caption_file_blocks_fra, memcard_caption_file_blocks_spa, memcard_caption_file_blocks_ita, memcard_caption_file_blocks_jpn, memcard_caption_file_block_range, memcard_caption_file_block_range_ger, memcard_caption_file_block_range_fra, memcard_caption_file_block_range_spa, memcard_caption_file_block_range_ita, memcard_caption_file_block_range_jpn, memcard_caption_no_memory_card, memcard_caption_no_memory_card_ger, memcard_caption_no_memory_card_fra, memcard_caption_no_memory_card_spa, memcard_caption_no_memory_card_ita, memcard_caption_no_memory_card_jpn, memcard_caption_save, memcard_caption_save_ger, memcard_caption_save_fra, memcard_caption_save_spa, memcard_caption_save_ita, memcard_caption_save_jpn, memcard_caption_load, memcard_caption_load_ger, memcard_caption_load_fra, memcard_caption_load_spa, memcard_caption_load_ita, memcard_caption_load_jpn, memcard_caption_copy, memcard_caption_copy_ger, memcard_caption_copy_fra, memcard_caption_copy_spa, memcard_caption_copy_ita, memcard_caption_copy_jpn, memcard_caption_erase, memcard_caption_erase_ger, memcard_caption_erase_fra, memcard_caption_erase_spa, memcard_caption_erase_ita, memcard_caption_erase_jpn, memcard_caption_card_unusable, memcard_caption_card_unusable_ger, memcard_caption_card_unusable_fra, memcard_caption_card_unusable_spa, memcard_caption_card_unusable_ita, memcard_caption_card_unusable_jpn, memcard_caption_access_slot_a, memcard_caption_access_slot_a_ger, memcard_caption_access_slot_a_fra, memcard_caption_access_slot_a_spa, memcard_caption_access_slot_a_ita, memcard_caption_access_slot_a_jpn, memcard_caption_saving, memcard_caption_saving_ger, memcard_caption_saving_fra, memcard_caption_saving_spa, memcard_caption_saving_ita, memcard_caption_saving_jpn, memcard_caption_broken_files, memcard_caption_broken_files_ger, memcard_caption_broken_files_fra, memcard_caption_broken_files_spa, memcard_caption_broken_files_ita, memcard_caption_broken_files_jpn, memcard_caption_list_end_broken, memcard_caption_list_end_broken_ger, memcard_caption_list_end_broken_fra, memcard_caption_list_end_broken_spa, memcard_caption_list_end_broken_ita, memcard_caption_list_end_broken_jpn, memcard_caption_broken_files_options, memcard_caption_broken_files_options_ger, memcard_caption_broken_files_options_fra, memcard_caption_broken_files_options_spa, memcard_caption_broken_files_options_ita, (char *)memcard_caption_broken_files_options_jpn, memcard_caption_list_end_broken_options, memcard_caption_list_end_broken_options_ger, memcard_caption_list_end_broken_options_fra, memcard_caption_list_end_broken_options_spa, memcard_caption_list_end_broken_options_ita, (char *)memcard_caption_list_end_broken_options_jpn, memcard_caption_original_card_missing, memcard_caption_original_card_missing_ger, memcard_caption_original_card_missing_fra, memcard_caption_original_card_missing_spa, memcard_caption_original_card_missing_ita, memcard_caption_original_card_missing_jpn, memcard_caption_delete_query, memcard_caption_delete_query_ger, memcard_caption_delete_query_fra, memcard_caption_delete_query_spa, memcard_caption_delete_query_ita, memcard_caption_delete_query_jpn, memcard_caption_not_memory_card, memcard_caption_not_memory_card_ger, memcard_caption_not_memory_card_fra, memcard_caption_not_memory_card_spa, memcard_caption_not_memory_card_ita, memcard_caption_not_memory_card_jpn, memcard_caption_emblem_not_saved, memcard_caption_emblem_not_saved_ger, memcard_caption_emblem_not_saved_fra, memcard_caption_emblem_not_saved_spa, memcard_caption_emblem_not_saved_ita, memcard_caption_emblem_not_saved_jpn, memcard_caption_overwrite_slot_query, memcard_caption_overwrite_slot_query_ger, memcard_caption_overwrite_slot_query_fra, memcard_caption_overwrite_slot_query_spa, memcard_caption_overwrite_slot_query_ita, memcard_caption_overwrite_slot_query_jpn, memcard_caption_new_create, memcard_caption_new_create_ger, memcard_caption_new_create_fra, memcard_caption_new_create_spa, memcard_caption_new_create_ita, memcard_caption_new_create_jpn, memcard_caption_new_create_do, memcard_caption_new_create_do_ger, memcard_caption_new_create_do_fra, memcard_caption_new_create_do_spa, memcard_caption_new_create_do_ita, memcard_caption_new_create_do_jpn, memcard_caption_new_create_dont, memcard_caption_new_create_dont_ger, memcard_caption_new_create_dont_fra, memcard_caption_new_create_dont_spa, memcard_caption_new_create_dont_ita, memcard_caption_new_create_dont_jpn, memcard_caption_free_space, memcard_caption_free_space_ger, memcard_caption_free_space_fra, memcard_caption_free_space_spa, memcard_caption_free_space_ita, memcard_caption_free_space_jpn, memcard_caption_free_need_space, memcard_caption_free_need_space_ger, memcard_caption_free_need_space_fra, memcard_caption_free_need_space_spa, memcard_caption_free_need_space_ita, memcard_caption_free_need_space_jpn, memcard_caption_broken_file, memcard_caption_broken_file_ger, memcard_caption_broken_file_fra, memcard_caption_broken_file_spa, memcard_caption_broken_file_ita, memcard_caption_broken_file_jpn, memcard_caption_broken_file_del, memcard_caption_broken_file_del_ger, memcard_caption_broken_file_del_fra, memcard_caption_broken_file_del_spa, memcard_caption_broken_file_del_ita, memcard_caption_broken_file_del_jpn
+, memcard_caption_not_enough_space, memcard_caption_not_enough_space_ger, memcard_caption_not_enough_space_fra,
+memcard_caption_not_enough_space_spa, memcard_caption_not_enough_space_ita, memcard_caption_not_enough_space_jpn,
+memcard_caption_file_blocks, memcard_caption_file_blocks_ger, memcard_caption_file_blocks_fra,
+memcard_caption_file_blocks_spa, memcard_caption_file_blocks_ita, memcard_caption_file_blocks_jpn,
+memcard_caption_file_block_range, memcard_caption_file_block_range_ger, memcard_caption_file_block_range_fra,
+memcard_caption_file_block_range_spa, memcard_caption_file_block_range_ita, memcard_caption_file_block_range_jpn,
+memcard_caption_no_memory_card, memcard_caption_no_memory_card_ger, memcard_caption_no_memory_card_fra,
+memcard_caption_no_memory_card_spa, memcard_caption_no_memory_card_ita, memcard_caption_no_memory_card_jpn,
+memcard_caption_save, memcard_caption_save_ger, memcard_caption_save_fra, memcard_caption_save_spa,
+memcard_caption_save_ita, memcard_caption_save_jpn, memcard_caption_load, memcard_caption_load_ger,
+memcard_caption_load_fra, memcard_caption_load_spa, memcard_caption_load_ita, memcard_caption_load_jpn,
+memcard_caption_copy, memcard_caption_copy_ger, memcard_caption_copy_fra, memcard_caption_copy_spa,
+memcard_caption_copy_ita, memcard_caption_copy_jpn, memcard_caption_erase, memcard_caption_erase_ger,
+memcard_caption_erase_fra, memcard_caption_erase_spa, memcard_caption_erase_ita, memcard_caption_erase_jpn,
+memcard_caption_card_unusable, memcard_caption_card_unusable_ger, memcard_caption_card_unusable_fra,
+memcard_caption_card_unusable_spa, memcard_caption_card_unusable_ita, memcard_caption_card_unusable_jpn,
+memcard_caption_access_slot_a, memcard_caption_access_slot_a_ger, memcard_caption_access_slot_a_fra,
+memcard_caption_access_slot_a_spa, memcard_caption_access_slot_a_ita, memcard_caption_access_slot_a_jpn,
+memcard_caption_saving, memcard_caption_saving_ger, memcard_caption_saving_fra, memcard_caption_saving_spa,
+memcard_caption_saving_ita, memcard_caption_saving_jpn, memcard_caption_broken_files, memcard_caption_broken_files_ger,
+memcard_caption_broken_files_fra, memcard_caption_broken_files_spa, memcard_caption_broken_files_ita,
+memcard_caption_broken_files_jpn, memcard_caption_list_end_broken, memcard_caption_list_end_broken_ger,
+memcard_caption_list_end_broken_fra, memcard_caption_list_end_broken_spa, memcard_caption_list_end_broken_ita,
+memcard_caption_list_end_broken_jpn, memcard_caption_broken_files_options, memcard_caption_broken_files_options_ger,
+memcard_caption_broken_files_options_fra, memcard_caption_broken_files_options_spa,
+memcard_caption_broken_files_options_ita, (char *)memcard_caption_broken_files_options_jpn,
+memcard_caption_list_end_broken_options, memcard_caption_list_end_broken_options_ger,
+memcard_caption_list_end_broken_options_fra, memcard_caption_list_end_broken_options_spa,
+memcard_caption_list_end_broken_options_ita, (char *)memcard_caption_list_end_broken_options_jpn,
+memcard_caption_original_card_missing, memcard_caption_original_card_missing_ger,
+memcard_caption_original_card_missing_fra, memcard_caption_original_card_missing_spa,
+memcard_caption_original_card_missing_ita, memcard_caption_original_card_missing_jpn, memcard_caption_delete_query,
+memcard_caption_delete_query_ger, memcard_caption_delete_query_fra, memcard_caption_delete_query_spa,
+memcard_caption_delete_query_ita, memcard_caption_delete_query_jpn, memcard_caption_not_memory_card,
+memcard_caption_not_memory_card_ger, memcard_caption_not_memory_card_fra, memcard_caption_not_memory_card_spa,
+memcard_caption_not_memory_card_ita, memcard_caption_not_memory_card_jpn, memcard_caption_emblem_not_saved,
+memcard_caption_emblem_not_saved_ger, memcard_caption_emblem_not_saved_fra, memcard_caption_emblem_not_saved_spa,
+memcard_caption_emblem_not_saved_ita, memcard_caption_emblem_not_saved_jpn, memcard_caption_overwrite_slot_query,
+memcard_caption_overwrite_slot_query_ger, memcard_caption_overwrite_slot_query_fra,
+memcard_caption_overwrite_slot_query_spa, memcard_caption_overwrite_slot_query_ita,
+memcard_caption_overwrite_slot_query_jpn, memcard_caption_new_create, memcard_caption_new_create_ger,
+memcard_caption_new_create_fra, memcard_caption_new_create_spa, memcard_caption_new_create_ita,
+memcard_caption_new_create_jpn, memcard_caption_new_create_do, memcard_caption_new_create_do_ger,
+memcard_caption_new_create_do_fra, memcard_caption_new_create_do_spa, memcard_caption_new_create_do_ita,
+memcard_caption_new_create_do_jpn, memcard_caption_new_create_dont, memcard_caption_new_create_dont_ger,
+memcard_caption_new_create_dont_fra, memcard_caption_new_create_dont_spa, memcard_caption_new_create_dont_ita,
+memcard_caption_new_create_dont_jpn, memcard_caption_free_space, memcard_caption_free_space_ger,
+memcard_caption_free_space_fra, memcard_caption_free_space_spa, memcard_caption_free_space_ita,
+memcard_caption_free_space_jpn, memcard_caption_free_need_space, memcard_caption_free_need_space_ger,
+memcard_caption_free_need_space_fra, memcard_caption_free_need_space_spa, memcard_caption_free_need_space_ita,
+memcard_caption_free_need_space_jpn, memcard_caption_broken_file, memcard_caption_broken_file_ger,
+memcard_caption_broken_file_fra, memcard_caption_broken_file_spa, memcard_caption_broken_file_ita,
+memcard_caption_broken_file_jpn, memcard_caption_broken_file_del, memcard_caption_broken_file_del_ger,
+memcard_caption_broken_file_del_fra, memcard_caption_broken_file_del_spa, memcard_caption_broken_file_del_ita,
+memcard_caption_broken_file_del_jpn
 #if VERSION == VERSION_PAL
-    , memcard_caption_access_complete, memcard_caption_access_complete_ger, memcard_caption_access_complete_fra, memcard_caption_access_complete_spa, memcard_caption_access_complete_ita, memcard_caption_access_complete_jpn,
-    memcard_caption_warning, memcard_caption_warning_ger, memcard_caption_warning_fra, memcard_caption_warning_spa, memcard_caption_warning_ita, memcard_caption_warning_jpn
+    , memcard_caption_access_complete, memcard_caption_access_complete_ger, memcard_caption_access_complete_fra,
+    memcard_caption_access_complete_spa, memcard_caption_access_complete_ita, memcard_caption_access_complete_jpn,
+    memcard_caption_warning, memcard_caption_warning_ger, memcard_caption_warning_fra, memcard_caption_warning_spa,
+    memcard_caption_warning_ita, memcard_caption_warning_jpn
 #endif
 };
 #endif
@@ -1780,45 +3235,88 @@ static char *memcard_submode_names[41] = {
 };
 #if VERSION == VERSION_JPN
 static MemcardStartFunc memcard_mode_start_funcs[8] = {
-    memcard_start_save_mode, memcard_start_save_sector_mode, memcard_start_load_mode, memcard_start_list_mode, memcard_start_list_and_load_mode, memcard_start_delete_mode,
+    memcard_start_save_mode, memcard_start_save_sector_mode, memcard_start_load_mode, memcard_start_list_mode,
+    memcard_start_list_and_load_mode, memcard_start_delete_mode,
     memcard_start_check_mode, 0,
 };
 #else
-static MemcardStartFunc memcard_mode_start_funcs[8] = {memcard_start_save_mode, memcard_start_save_sector_mode, memcard_start_load_mode, memcard_start_list_mode, memcard_start_list_and_load_mode, memcard_start_delete_mode, memcard_start_check_mode, 0};
+static MemcardStartFunc memcard_mode_start_funcs[8] = {
+    memcard_start_save_mode, memcard_start_save_sector_mode, memcard_start_load_mode, memcard_start_list_mode,
+    memcard_start_list_and_load_mode, memcard_start_delete_mode, memcard_start_check_mode, 0
+};
 #endif
 #if VERSION == VERSION_JPN
 static MemcardChannelFunc memcard_mode_update_funcs[8] = {
-    memcard_update_save_mode, memcard_update_save_sector_mode, memcard_update_load_mode, memcard_update_list_mode, memcard_update_list_and_load_mode, memcard_update_delete_mode,
+    memcard_update_save_mode, memcard_update_save_sector_mode, memcard_update_load_mode, memcard_update_list_mode,
+    memcard_update_list_and_load_mode, memcard_update_delete_mode,
     memcard_update_check_mode, 0,
 };
 #else
-static MemcardChannelFunc memcard_mode_update_funcs[8] = {memcard_update_save_mode, memcard_update_save_sector_mode, memcard_update_load_mode, memcard_update_list_mode, memcard_update_list_and_load_mode, memcard_update_delete_mode, memcard_update_check_mode, 0};
+static MemcardChannelFunc memcard_mode_update_funcs[8] = {
+    memcard_update_save_mode, memcard_update_save_sector_mode, memcard_update_load_mode, memcard_update_list_mode,
+    memcard_update_list_and_load_mode, memcard_update_delete_mode, memcard_update_check_mode, 0
+};
 #endif
 #if VERSION == VERSION_JPN
 static MemcardChannelFunc memcard_submode_enter_funcs[41] = {
-    memcard_enter_halt, memcard_enter_error, memcard_enter_nosave_exit, memcard_enter_mount, memcard_enter_check, memcard_enter_format_query,
-    memcard_enter_format, memcard_enter_get_serial, memcard_enter_delete_tmp, memcard_enter_check_free, memcard_enter_check_exist, memcard_enter_overwrite_query,
-    memcard_enter_delete_file, memcard_enter_create_tmp, memcard_enter_get_stat, memcard_enter_save_tmp, memcard_enter_set_stat, memcard_enter_delete_old,
-    memcard_enter_rename, memcard_enter_check_free_last, memcard_enter_save_end, memcard_enter_noload_exit, memcard_enter_format_end, memcard_enter_load_file,
-    memcard_enter_load_end, memcard_enter_get_list, memcard_enter_list_end, memcard_enter_nolist_exit, memcard_enter_delete_name, memcard_enter_delete_end,
-    memcard_enter_nodel_exit, memcard_enter_nofile_checkfree, memcard_enter_noload_exit_nomsg, memcard_enter_get_list_middle, memcard_enter_check_end, memcard_enter_get_list_nobar,
+    memcard_enter_halt, memcard_enter_error, memcard_enter_nosave_exit, memcard_enter_mount, memcard_enter_check,
+    memcard_enter_format_query,
+    memcard_enter_format, memcard_enter_get_serial, memcard_enter_delete_tmp, memcard_enter_check_free,
+    memcard_enter_check_exist, memcard_enter_overwrite_query,
+    memcard_enter_delete_file, memcard_enter_create_tmp, memcard_enter_get_stat, memcard_enter_save_tmp,
+    memcard_enter_set_stat, memcard_enter_delete_old,
+    memcard_enter_rename, memcard_enter_check_free_last, memcard_enter_save_end, memcard_enter_noload_exit,
+    memcard_enter_format_end, memcard_enter_load_file,
+    memcard_enter_load_end, memcard_enter_get_list, memcard_enter_list_end, memcard_enter_nolist_exit,
+    memcard_enter_delete_name, memcard_enter_delete_end,
+    memcard_enter_nodel_exit, memcard_enter_nofile_checkfree, memcard_enter_noload_exit_nomsg,
+    memcard_enter_get_list_middle, memcard_enter_check_end, memcard_enter_get_list_nobar,
     memcard_enter_save_sector_tmp, memcard_enter_save_header_tmp, memcard_enter_encoding, memcard_enter_attribute, 0,
 };
 #else
-static MemcardChannelFunc memcard_submode_enter_funcs[41] = {memcard_enter_halt, memcard_enter_error, memcard_enter_nosave_exit, memcard_enter_mount, memcard_enter_check, memcard_enter_format_query, memcard_enter_format, memcard_enter_get_serial, memcard_enter_delete_tmp, memcard_enter_check_free, memcard_enter_check_exist, memcard_enter_overwrite_query, memcard_enter_delete_file, memcard_enter_create_tmp, memcard_enter_get_stat, memcard_enter_save_tmp, memcard_enter_set_stat, memcard_enter_delete_old, memcard_enter_rename, memcard_enter_check_free_last, memcard_enter_save_end, memcard_enter_noload_exit, memcard_enter_format_end, memcard_enter_load_file, memcard_enter_load_end, memcard_enter_get_list, memcard_enter_list_end, memcard_enter_nolist_exit, memcard_enter_delete_name, memcard_enter_delete_end, memcard_enter_nodel_exit, memcard_enter_nofile_checkfree, memcard_enter_noload_exit_nomsg, memcard_enter_get_list_middle, memcard_enter_check_end, memcard_enter_get_list_nobar, memcard_enter_save_sector_tmp, memcard_enter_save_header_tmp, memcard_enter_encoding, memcard_enter_attribute, 0};
+static MemcardChannelFunc memcard_submode_enter_funcs[41] = {
+    memcard_enter_halt, memcard_enter_error, memcard_enter_nosave_exit, memcard_enter_mount, memcard_enter_check,
+    memcard_enter_format_query, memcard_enter_format, memcard_enter_get_serial, memcard_enter_delete_tmp,
+    memcard_enter_check_free, memcard_enter_check_exist, memcard_enter_overwrite_query, memcard_enter_delete_file,
+    memcard_enter_create_tmp, memcard_enter_get_stat, memcard_enter_save_tmp, memcard_enter_set_stat,
+    memcard_enter_delete_old, memcard_enter_rename, memcard_enter_check_free_last, memcard_enter_save_end,
+    memcard_enter_noload_exit, memcard_enter_format_end, memcard_enter_load_file, memcard_enter_load_end,
+    memcard_enter_get_list, memcard_enter_list_end, memcard_enter_nolist_exit, memcard_enter_delete_name,
+    memcard_enter_delete_end, memcard_enter_nodel_exit, memcard_enter_nofile_checkfree, memcard_enter_noload_exit_nomsg,
+    memcard_enter_get_list_middle, memcard_enter_check_end, memcard_enter_get_list_nobar, memcard_enter_save_sector_tmp,
+    memcard_enter_save_header_tmp, memcard_enter_encoding, memcard_enter_attribute, 0
+};
 #endif
 #if VERSION == VERSION_JPN
 static MemcardChannelFunc memcard_submode_update_funcs[41] = {
-    memcard_update_halt, memcard_update_error, memcard_update_nosave_exit, memcard_update_mount, memcard_update_check, memcard_update_format_query,
-    memcard_update_format, memcard_update_get_serial, memcard_update_delete_tmp, memcard_update_check_free, memcard_update_check_exist, memcard_update_overwrite_query,
-    memcard_update_delete_file, memcard_update_create_tmp, memcard_update_get_stat, memcard_update_save_tmp, memcard_update_set_stat, memcard_update_delete_old,
-    memcard_update_rename, memcard_update_check_free_last, memcard_update_save_end, memcard_update_noload_exit, memcard_update_format_end, memcard_update_load_file,
-    memcard_update_load_end, memcard_update_get_list, memcard_update_list_end, memcard_update_nolist_exit, memcard_update_delete_name, memcard_update_delete_end,
-    memcard_update_nodel_exit, memcard_update_nofile_checkfree, memcard_update_noload_exit_nomsg, memcard_update_get_list_middle, memcard_update_check_end, memcard_update_get_list_nobar,
+    memcard_update_halt, memcard_update_error, memcard_update_nosave_exit, memcard_update_mount, memcard_update_check,
+    memcard_update_format_query,
+    memcard_update_format, memcard_update_get_serial, memcard_update_delete_tmp, memcard_update_check_free,
+    memcard_update_check_exist, memcard_update_overwrite_query,
+    memcard_update_delete_file, memcard_update_create_tmp, memcard_update_get_stat, memcard_update_save_tmp,
+    memcard_update_set_stat, memcard_update_delete_old,
+    memcard_update_rename, memcard_update_check_free_last, memcard_update_save_end, memcard_update_noload_exit,
+    memcard_update_format_end, memcard_update_load_file,
+    memcard_update_load_end, memcard_update_get_list, memcard_update_list_end, memcard_update_nolist_exit,
+    memcard_update_delete_name, memcard_update_delete_end,
+    memcard_update_nodel_exit, memcard_update_nofile_checkfree, memcard_update_noload_exit_nomsg,
+    memcard_update_get_list_middle, memcard_update_check_end, memcard_update_get_list_nobar,
     memcard_update_save_sector_tmp, memcard_update_save_header_tmp, memcard_update_encoding, memcard_update_attribute, 0,
 };
 #else
-static MemcardChannelFunc memcard_submode_update_funcs[41] = {memcard_update_halt, memcard_update_error, memcard_update_nosave_exit, memcard_update_mount, memcard_update_check, memcard_update_format_query, memcard_update_format, memcard_update_get_serial, memcard_update_delete_tmp, memcard_update_check_free, memcard_update_check_exist, memcard_update_overwrite_query, memcard_update_delete_file, memcard_update_create_tmp, memcard_update_get_stat, memcard_update_save_tmp, memcard_update_set_stat, memcard_update_delete_old, memcard_update_rename, memcard_update_check_free_last, memcard_update_save_end, memcard_update_noload_exit, memcard_update_format_end, memcard_update_load_file, memcard_update_load_end, memcard_update_get_list, memcard_update_list_end, memcard_update_nolist_exit, memcard_update_delete_name, memcard_update_delete_end, memcard_update_nodel_exit, memcard_update_nofile_checkfree, memcard_update_noload_exit_nomsg, memcard_update_get_list_middle, memcard_update_check_end, memcard_update_get_list_nobar, memcard_update_save_sector_tmp, memcard_update_save_header_tmp, memcard_update_encoding, memcard_update_attribute, 0};
+static MemcardChannelFunc memcard_submode_update_funcs[41] = {
+    memcard_update_halt, memcard_update_error, memcard_update_nosave_exit, memcard_update_mount, memcard_update_check,
+    memcard_update_format_query, memcard_update_format, memcard_update_get_serial, memcard_update_delete_tmp,
+    memcard_update_check_free, memcard_update_check_exist, memcard_update_overwrite_query, memcard_update_delete_file,
+    memcard_update_create_tmp, memcard_update_get_stat, memcard_update_save_tmp, memcard_update_set_stat,
+    memcard_update_delete_old, memcard_update_rename, memcard_update_check_free_last, memcard_update_save_end,
+    memcard_update_noload_exit, memcard_update_format_end, memcard_update_load_file, memcard_update_load_end,
+    memcard_update_get_list, memcard_update_list_end, memcard_update_nolist_exit, memcard_update_delete_name,
+    memcard_update_delete_end, memcard_update_nodel_exit, memcard_update_nofile_checkfree,
+    memcard_update_noload_exit_nomsg, memcard_update_get_list_middle, memcard_update_check_end,
+    memcard_update_get_list_nobar, memcard_update_save_sector_tmp, memcard_update_save_header_tmp,
+    memcard_update_encoding, memcard_update_attribute, 0
+};
 #endif
 
 void memcard_init(void)
@@ -1832,7 +3330,11 @@ void memcard_init(void)
         task->workArea = 0;
         task->work = 0;
         task->chan = i;
-        task->mode = CARD_MODE_NONE; task->submode_request = MEMCARD_SM_NONE; task->submode = MEMCARD_SM_NONE; task->prev_submode = MEMCARD_SM_NONE; task->retry_submode = MEMCARD_SM_NONE;
+        task->mode = CARD_MODE_NONE;
+        task->submode_request = MEMCARD_SM_NONE;
+        task->submode = MEMCARD_SM_NONE;
+        task->prev_submode = MEMCARD_SM_NONE;
+        task->retry_submode = MEMCARD_SM_NONE;
         task->detached = 0;
         task->message_row = -1;
         task->sub_message_row = -1;
@@ -2257,7 +3759,8 @@ static void memcard_build_file_header(CardTask *task) {
 }
 
 void memcard_enter_halt(CardTask *card_slot) {
-    OSReport("%1d Wrong Submode.\nresult: %d\nsubmode:%s\n", card_slot->chan, card_slot->work->result, memcard_submode_names[card_slot->prev_submode]);
+    OSReport("%1d Wrong Submode.\nresult: %d\nsubmode:%s\n", card_slot->chan, card_slot->work->result,
+        memcard_submode_names[card_slot->prev_submode]);
     OSPanic("memcard.c", MC_LINE(1322), "halt.\n");
 }
 
@@ -4369,7 +5872,8 @@ void memcard_update_save_sector_mode(CardTask *card_slot) {
                     } else {
                         if ((slot_work->flags & CARD_OWN_BUFFER) == 0) {
                             if (memcard_sector_copy != 0) {
-                                mem_util_copy((u8 *)slot_work->buffer + slot_work->transfer_offset, (void *)memcard_sector_copy, slot_work->transfer_size);
+                                mem_util_copy((u8 *)slot_work->buffer + slot_work->transfer_offset, (void *)memcard_sector_copy,
+                                    slot_work->transfer_size);
                             }
                         }
                         card_slot->submode_request = MEMCARD_SM_DELETE_TMP;
@@ -5136,7 +6640,9 @@ void memcard_update_load_mode(CardTask *card_slot) {
             } else if ((card_slot->work->flags & CARD_OWN_BUFFER) == 0) {
                 if (card_slot->work->file_type == MEMCARD_FILE_GAME) {
                     MemcardSaveFile *sbuf = (MemcardSaveFile *)card_slot->work->buffer;
-                    if ((s64)(s32)sbuf->save.card_serial_0 + ((u64)sbuf->save.card_serial_16 << 16) + ((u64)sbuf->save.card_serial_32 << 32) + ((u64)sbuf->save.card_serial_48 << 48) != card_slot->work->serial) {
+                    if ((s64)(s32)sbuf->save.card_serial_0 + ((u64)sbuf->save.card_serial_16 << 16) +
+                            ((u64)sbuf->save.card_serial_32 << 32) + ((u64)sbuf->save.card_serial_48 << 48) !=
+                        card_slot->work->serial) {
                         card_slot->work->result = MEMCARD_RESULT_DATA_BROKEN;
                         card_slot->work->flags |= CARD_NO_RETRY;
                         card_slot->work->flags |= CARD_MAY_DELETE;
@@ -5150,7 +6656,8 @@ void memcard_update_load_mode(CardTask *card_slot) {
                         mem_util_copy(card_slot->game_comment, card_slot->work->buffer->comment, 0x20);
                     }
                 } else {
-                    mem_util_copy(card_slot->work->dest, (u8 *)card_slot->work->buffer + card_slot->work->transfer_offset, card_slot->work->transfer_size);
+                    mem_util_copy(card_slot->work->dest, (u8 *)card_slot->work->buffer + card_slot->work->transfer_offset,
+                        card_slot->work->transfer_size);
                     if (card_slot->work->file_type == MEMCARD_FILE_GAME) {
                         mem_util_copy(card_slot->game_comment, card_slot->work->buffer->comment, 0x20);
                     }
@@ -6601,7 +8108,8 @@ void memcard_update_check_mode(CardTask *card_slot) {
                             if (strncmp((char *)&task->work->stat, check->kind->name, len) == 0) {
                                 if (check->name[0] == 0) {
                                     check->found = 1;
-                                } else if (strncmp((char *)check->name, (char *)task->work + offsetof(CardWork, stat) + len, suffix_len) == 0) {
+                                } else if (strncmp((char *)check->name, (char *)task->work + offsetof(CardWork, stat) + len,
+                                               suffix_len) == 0) {
                                     check->found = 1;
                                 }
                             }
@@ -6933,9 +8441,12 @@ void memcard_draw_format_query(void) {
 #endif
     }
     font_set_pos(320.0f, 198.0f);
-    memcard_replace_text(buf, memcard_captions[VERSION_SELECT(MEMCARD_CAPTION_FORMAT_QUERY, MEMCARD_CAPTION_FORMAT_QUERY, MEMCARD_CAPTION_ENCODING)][main_language], "SLOT",
-               (card->chan == 0 ? memcard_captions[MEMCARD_CAPTION_SLOT_A][main_language]
-                                : memcard_captions[MEMCARD_CAPTION_SLOT_B][main_language]));
+    memcard_replace_text(buf,
+        memcard_captions[VERSION_SELECT(MEMCARD_CAPTION_FORMAT_QUERY, MEMCARD_CAPTION_FORMAT_QUERY, MEMCARD_CAPTION_ENCODING)]
+                        [main_language],
+        "SLOT",
+        (card->chan == 0 ? memcard_captions[MEMCARD_CAPTION_SLOT_A][main_language]
+                         : memcard_captions[MEMCARD_CAPTION_SLOT_B][main_language]));
 #if VERSION != VERSION_JPN
     memcard_replace_text(buf, buf, "SLOT",
                (card->chan == 0 ? memcard_captions[MEMCARD_CAPTION_SLOT_A][main_language]
@@ -7350,8 +8861,20 @@ static inline const char *memcard_get_slot_b_caption(void) {
 static inline s32 memcard_is_request_running(CardTask *cards) {
     s32 running = 0;
     u8 busy = memcard_get_busy_slots();
-    if (busy & 1) { if (memcard_slots[0].mode == CARD_MODE_LOAD) { if (!(cards[0].flags & 8) && !(cards[0].flags & CARD_TASK_STOPPED)) { running |= 1; } } else if (!(cards[0].flags & CARD_TASK_STOPPED)) { running |= 1; } }
-    if (busy & 2) { if (memcard_slots[1].mode == CARD_MODE_LOAD) { if (!(cards[1].flags & 8) && !(cards[1].flags & CARD_TASK_STOPPED)) { running |= 1; } } else if (!(cards[1].flags & CARD_TASK_STOPPED)) { running |= 1; } }
+    if (busy & 1) {
+        if (memcard_slots[0].mode == CARD_MODE_LOAD) {
+            if (!(cards[0].flags & 8) && !(cards[0].flags & CARD_TASK_STOPPED)) { running |= 1; }
+        } else if (!(cards[0].flags & CARD_TASK_STOPPED)) {
+            running |= 1;
+        }
+    }
+    if (busy & 2) {
+        if (memcard_slots[1].mode == CARD_MODE_LOAD) {
+            if (!(cards[1].flags & 8) && !(cards[1].flags & CARD_TASK_STOPPED)) { running |= 1; }
+        } else if (!(cards[1].flags & CARD_TASK_STOPPED)) {
+            running |= 1;
+        }
+    }
     return running;
 }
 void memcard_draw(void) {
@@ -7408,7 +8931,16 @@ void memcard_draw(void) {
         }
     }
     if (memcard_slot_cursor != 0xff && memcard_slot_cursor != 2) {
-        if (memcard_slot_select_slide_timer <= 10) { if (memcard_slot_select_slide_timer == 0) { sound_se_play_always(SE_WINDOW_OPEN); } t = (f32)(memcard_slot_select_slide_timer) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } memcard_slot_select_slide_timer++ ;
+        if (memcard_slot_select_slide_timer <= 10) {
+            if (memcard_slot_select_slide_timer == 0) { sound_se_play_always(SE_WINDOW_OPEN); }
+            t = (f32)(memcard_slot_select_slide_timer) / 10.0f;
+            sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0);
+            sprite_set_alpha_scale(t * t);
+        } else {
+            sprite_set_offset(0, 0);
+            sprite_set_alpha_scale(1.0f);
+        }
+        memcard_slot_select_slide_timer++;
         memcard_draw_slot_select();
         color = slot_select_white ;
         color.a = 0xff;
@@ -7420,11 +8952,20 @@ void memcard_draw(void) {
     memcard_slot_select_slide_timer = 0;
     running = memcard_is_request_running(memcard_slots);
     if (running != 0) {
-        font_reset(); font_set_type(FONT_ASC_24x24); font_set_align(TEXT_CENTER | TEXT_MIDDLE); font_set_color(busy_text_white); font_set_z(1e-7f); font_disable_shadow(); font_set_scale(0.8f, 0.8f); font_set_spacing(-1.0f, 8.0f); if (main_language != LANGUAGE_JAPANESE) { font_enable_flags(FONT_PROPORTIONAL);
+        font_reset();
+        font_set_type(FONT_ASC_24x24);
+        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
+        font_set_color(busy_text_white);
+        font_set_z(1e-7f);
+        font_disable_shadow();
+        font_set_scale(0.8f, 0.8f);
+        font_set_spacing(-1.0f, 8.0f);
+        if (main_language != LANGUAGE_JAPANESE) {
+            font_enable_flags(FONT_PROPORTIONAL);
 #if VERSION != VERSION_JPN
             font_set_space_scale(0.5f); font_set_spacing(-1.0f, 4.0f);
 #endif
-        } ;
+        };
         flag = 0;
         nameidx = MEMCARD_CAPTION_SYSTEM;
         busy = memcard_get_busy_slots();
@@ -7465,11 +9006,13 @@ void memcard_draw(void) {
         }
         busy = memcard_get_busy_slots();
         if (busy & 1) {
-            if (memcard_slots [0].work->file_type == MEMCARD_FILE_EMBLEM && memcard_slots [0].mode == CARD_MODE_SAVE && memcard_slots [0].submode == MEMCARD_SM_OVERWRITE_QUERY) {
+            if (memcard_slots[0].work->file_type == MEMCARD_FILE_EMBLEM && memcard_slots[0].mode == CARD_MODE_SAVE &&
+                memcard_slots[0].submode == MEMCARD_SM_OVERWRITE_QUERY) {
                 title = -1;
             }
         } else if (busy & 2) {
-            if (memcard_slots [1].work->file_type == MEMCARD_FILE_EMBLEM && memcard_slots [1].mode == CARD_MODE_SAVE && memcard_slots [1].submode == MEMCARD_SM_OVERWRITE_QUERY) {
+            if (memcard_slots[1].work->file_type == MEMCARD_FILE_EMBLEM && memcard_slots[1].mode == CARD_MODE_SAVE &&
+                memcard_slots[1].submode == MEMCARD_SM_OVERWRITE_QUERY) {
                 title = -1;
             }
         }
@@ -7486,19 +9029,43 @@ void memcard_draw(void) {
             buf[0] = 0;
         }
     }
-    if ((status0 = memcard_slots[0].submode) == MEMCARD_SM_FORMAT_QUERY || (status1 = memcard_slots[1].submode) == MEMCARD_SM_FORMAT_QUERY) {
-        if (memcard_format_query_slide_timer <= 10) { if (memcard_format_query_slide_timer == 0) { sound_se_play_always(SE_WINDOW_OPEN); } t = (f32)(memcard_format_query_slide_timer) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } memcard_format_query_slide_timer++ ;
+    if ((status0 = memcard_slots[0].submode) == MEMCARD_SM_FORMAT_QUERY ||
+        (status1 = memcard_slots[1].submode) == MEMCARD_SM_FORMAT_QUERY) {
+        if (memcard_format_query_slide_timer <= 10) {
+            if (memcard_format_query_slide_timer == 0) { sound_se_play_always(SE_WINDOW_OPEN); }
+            t = (f32)(memcard_format_query_slide_timer) / 10.0f;
+            sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0);
+            sprite_set_alpha_scale(t * t);
+        } else {
+            sprite_set_offset(0, 0);
+            sprite_set_alpha_scale(1.0f);
+        }
+        memcard_format_query_slide_timer++;
         running = memcard_is_request_running(memcard_slots);
         if (running != 0) {
             font_set_pos(320.0f , 120.0f );
             font_print(buf);
         }
-        memcard_draw_format_query(); color = format_query_white; color.a = 0xff; font_draw_window(color, 40.0f); sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f) ;
+        memcard_draw_format_query();
+        color = format_query_white;
+        color.a = 0xff;
+        font_draw_window(color, 40.0f);
+        sprite_set_offset(0, 0);
+        sprite_set_alpha_scale(1.0f);
         return;
     }
     memcard_format_query_slide_timer = 0;
     if (status0 == MEMCARD_SM_OVERWRITE_QUERY || status1 == MEMCARD_SM_OVERWRITE_QUERY) {
-        if (memcard_overwrite_query_slide_timer <= 10) { if (memcard_overwrite_query_slide_timer == 0) { sound_se_play_always(SE_WINDOW_OPEN); } t = (f32)(memcard_overwrite_query_slide_timer) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } memcard_overwrite_query_slide_timer++ ;
+        if (memcard_overwrite_query_slide_timer <= 10) {
+            if (memcard_overwrite_query_slide_timer == 0) { sound_se_play_always(SE_WINDOW_OPEN); }
+            t = (f32)(memcard_overwrite_query_slide_timer) / 10.0f;
+            sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0);
+            sprite_set_alpha_scale(t * t);
+        } else {
+            sprite_set_offset(0, 0);
+            sprite_set_alpha_scale(1.0f);
+        }
+        memcard_overwrite_query_slide_timer++;
         running = memcard_is_request_running(memcard_slots);
         if (running != 0) {
             CardTask *cur = (memcard_slots[0].submode == MEMCARD_SM_OVERWRITE_QUERY) ? &memcard_slots [0] : &memcard_slots [1];
@@ -7514,18 +9081,37 @@ void memcard_draw(void) {
                 font_print(buf);
             }
         }
-        memcard_draw_overwrite_query(); color = overwrite_query_white; color.a = 0xff; font_draw_window(color, 40.0f); sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f) ;
+        memcard_draw_overwrite_query();
+        color = overwrite_query_white;
+        color.a = 0xff;
+        font_draw_window(color, 40.0f);
+        sprite_set_offset(0, 0);
+        sprite_set_alpha_scale(1.0f);
         return;
     }
     memcard_overwrite_query_slide_timer = 0;
     if ((memcard_slots[0].flags | memcard_slots[1].flags) & 2) {
-        if (memcard_access_slide_timer[0] <= 10) { if (memcard_access_slide_timer[0] == 0) { sound_se_play_always(SE_WINDOW_OPEN); } t = (f32)(memcard_access_slide_timer[0]) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } memcard_access_slide_timer[0]++ ;
+        if (memcard_access_slide_timer[0] <= 10) {
+            if (memcard_access_slide_timer[0] == 0) { sound_se_play_always(SE_WINDOW_OPEN); }
+            t = (f32)(memcard_access_slide_timer[0]) / 10.0f;
+            sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0);
+            sprite_set_alpha_scale(t * t);
+        } else {
+            sprite_set_offset(0, 0);
+            sprite_set_alpha_scale(1.0f);
+        }
+        memcard_access_slide_timer[0]++;
         running = memcard_is_request_running(memcard_slots);
         if (running != 0) {
             font_set_pos(320.0f , 120.0f );
             font_print(buf);
         }
-        memcard_draw_access_progress(); color = access_progress_white; color.a = 0xff; font_draw_window(color, 40.0f); sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f) ;
+        memcard_draw_access_progress();
+        color = access_progress_white;
+        color.a = 0xff;
+        font_draw_window(color, 40.0f);
+        sprite_set_offset(0, 0);
+        sprite_set_alpha_scale(1.0f);
         return;
     }
     memcard_access_slide_timer[0] = 0;
@@ -7557,18 +9143,36 @@ void memcard_draw(void) {
     }
     memcard_shown_message_rows [0] = ids[0];
     memcard_shown_message_rows [1] = ids[1];
-    if (memcard_message_slide_timer <= 10) { if (memcard_message_slide_timer == 0) { sound_se_play_always(SE_WINDOW_OPEN); } t = (f32)(memcard_message_slide_timer) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } memcard_message_slide_timer++ ;
+    if (memcard_message_slide_timer <= 10) {
+        if (memcard_message_slide_timer == 0) { sound_se_play_always(SE_WINDOW_OPEN); }
+        t = (f32)(memcard_message_slide_timer) / 10.0f;
+        sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0);
+        sprite_set_alpha_scale(t * t);
+    } else {
+        sprite_set_offset(0, 0);
+        sprite_set_alpha_scale(1.0f);
+    }
+    memcard_message_slide_timer++;
     running = memcard_is_request_running(memcard_slots);
     if (running != 0) {
         font_set_pos(320.0f , 120.0f );
         font_print(buf);
     }
     if (cardmask != 0) {
-        font_reset(); font_set_type(FONT_ASC_24x24); font_set_align(TEXT_CENTER | TEXT_MIDDLE); font_set_color(card_mask_text_white); font_set_z(1e-7f); font_disable_shadow(); font_set_scale(0.8f, 0.8f); font_set_spacing(-1.0f, 8.0f); if (main_language != LANGUAGE_JAPANESE) { font_enable_flags(FONT_PROPORTIONAL);
+        font_reset();
+        font_set_type(FONT_ASC_24x24);
+        font_set_align(TEXT_CENTER | TEXT_MIDDLE);
+        font_set_color(card_mask_text_white);
+        font_set_z(1e-7f);
+        font_disable_shadow();
+        font_set_scale(0.8f, 0.8f);
+        font_set_spacing(-1.0f, 8.0f);
+        if (main_language != LANGUAGE_JAPANESE) {
+            font_enable_flags(FONT_PROPORTIONAL);
 #if VERSION != VERSION_JPN
             font_set_space_scale(0.5f); font_set_spacing(-1.0f, 4.0f);
 #endif
-        } ;
+        };
         if (cardmask < 3) {
             if (ids[cardmask - 1] == MEMCARD_CAPTION_NOENT || ids[cardmask - 1] == MEMCARD_CAPTION_INSSPACE) {
                 font_set_scale(0.7f , 0.7f );
@@ -8635,7 +10239,8 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
     }
     switch (st->state) {
     case FILE_MENU_LISTING:
-        if ((memcard_read_last_slot_space_info()) && mode_current != MD_REPLAY && (mode_current != MD_CUSTOMIZE || !(st->options & MEMCARD_ACTION_LOAD))) {
+        if ((memcard_read_last_slot_space_info()) && mode_current != MD_REPLAY &&
+            (mode_current != MD_CUSTOMIZE || !(st->options & MEMCARD_ACTION_LOAD))) {
             memcard_file_menu_space_warning = 0;
             st->state = FILE_MENU_SPACE_WARNING;
         } else st->state = FILE_MENU_READ_REPLAYS;
@@ -8650,7 +10255,8 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
                 if (mode_current == MD_GAME)
                     mem_util_copy(&memcard_file_keys[0][j], memcard_files[0][j].info, 8);
                 else {
-                    replay_unpack_header(memcard_files[0][j].info, header_course_id, header_cars, &header_human_count, &header_race_mode, &header_class_id, &header_racer_count, header_has_records, header_parts[0]);
+                    replay_unpack_header(memcard_files[0][j].info, header_course_id, header_cars, &header_human_count,
+                        &header_race_mode, &header_class_id, &header_racer_count, header_has_records, header_parts[0]);
                     memcard_file_keys[0][j].course = header_course_id[0];
                     memcard_file_keys[0][j].race_mode = header_race_mode;
                     memcard_file_keys[0][j].difficulty = header_class_id;
@@ -8667,7 +10273,8 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
                 if (mode_current == MD_GAME)
                     mem_util_copy(&memcard_file_keys[1][j], memcard_files[1][j].info, 8);
                 else {
-                    replay_unpack_header(memcard_files[1][j].info, header_course_id, header_cars, &header_human_count, &header_race_mode, &header_class_id, &header_racer_count, header_has_records, header_parts[0]);
+                    replay_unpack_header(memcard_files[1][j].info, header_course_id, header_cars, &header_human_count,
+                        &header_race_mode, &header_class_id, &header_racer_count, header_has_records, header_parts[0]);
                     memcard_file_keys[1][j].course = header_course_id[0];
                     memcard_file_keys[1][j].race_mode = header_race_mode;
                     memcard_file_keys[1][j].difficulty = header_class_id;
@@ -9240,7 +10847,8 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
             if (memcard_slots[menu->card].freeBlocks >= 0) {
 #if VERSION == VERSION_JPN
-                font_printf("%d\203u\203\215\203b\203N\225K\227v(\213\363\202\253\227e\227\312 %d\203u\203\215\203b\203N)", blocks, memcard_slots[menu->card].freeBlocks);
+                font_printf("%d\203u\203\215\203b\203N\225K\227v(\213\363\202\253\227e\227\312 %d\203u\203\215\203b\203N)",
+                    blocks, memcard_slots[menu->card].freeBlocks);
 #else
                 font_printf_fit_width(300.0f, MSG(MEMCARD_CAPTION_FREE_NEED_SPACE), blocks, memcard_slots[menu->card].freeBlocks);
 #endif
@@ -9489,7 +11097,8 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
         if (file->type == MEMCARD_FILE_GHOST) {
             font_set_scale(0.7f, 0.7f);
             font_set_color((GXColor){0xFF, 0xFF, 0xA0, 0xFF});
-            font_printf_fit_width(VERSION_SELECT(55.0f, 115.0f, 55.0f), MSG(VERSION_SELECT(MEMCARD_CAPTION_GHOST, MEMCARD_CAPTION_GHOST_DATA, MEMCARD_CAPTION_GHOST)));
+            font_printf_fit_width(VERSION_SELECT(55.0f, 115.0f, 55.0f),
+                MSG(VERSION_SELECT(MEMCARD_CAPTION_GHOST, MEMCARD_CAPTION_GHOST_DATA, MEMCARD_CAPTION_GHOST)));
             if (mode_current == MD_GAME) {
                 ghost_a = file->info;
                 ghost_b = NULL;
@@ -9500,17 +11109,20 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             if (ghost_a != NULL) {
                 memcard_draw_car_icon(ghost_a->car, 0, 1, VERSION_SELECT(0xBE, 220, 0xBE), (i * 19 + 120) - 1, 0.3f, 0.3f, 0.08f);
                 memcard_draw_course_name(ghost_a->course, VERSION_SELECT(0x152, 360, 0x152), (i * 19 + 120) + 3, 0.8f, 0.08f);
-                memcard_draw_list_car_name(VERSION_SELECT(0xD5, 243, 0xD5), (i * 19 + 120) + 9, 0.55f, ghost_a->car, ghost_a->has_parts, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.060000002f);
+                memcard_draw_list_car_name(VERSION_SELECT(0xD5, 243, 0xD5), (i * 19 + 120) + 9, 0.55f, ghost_a->car,
+                    ghost_a->has_parts, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.060000002f);
             }
             if (ghost_b != NULL) {
                 memcard_draw_car_icon(ghost_b->car, 0, 1, VERSION_SELECT(0xBE, 220, 0xBE), (i * 19 + 120) - 1, 0.3f, 0.3f, 0.08f);
                 memcard_draw_course_name(ghost_b->course, VERSION_SELECT(0x152, 360, 0x152), (i * 19 + 120) + 3, 0.8f, 0.08f);
-                memcard_draw_list_car_name(VERSION_SELECT(0xD5, 243, 0xD5), (i * 19 + 120) + 9, 0.55f, ghost_b->car, ghost_b->has_parts, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.060000002f);
+                memcard_draw_list_car_name(VERSION_SELECT(0xD5, 243, 0xD5), (i * 19 + 120) + 9, 0.55f, ghost_b->car,
+                    ghost_b->has_parts, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.060000002f);
             }
         } else if (file->type == MEMCARD_FILE_EMBLEM) {
             font_set_color((GXColor){0xA0, 0xA0, 0xFF, 0xFF});
             font_set_scale(0.7f, 0.7f);
-            font_printf_fit_width(VERSION_SELECT(55.0f, 115.0f, 55.0f), MSG(VERSION_SELECT(MEMCARD_CAPTION_EMBLEM, MEMCARD_CAPTION_EMBLEM_DATA, MEMCARD_CAPTION_EMBLEM)));
+            font_printf_fit_width(VERSION_SELECT(55.0f, 115.0f, 55.0f),
+                MSG(VERSION_SELECT(MEMCARD_CAPTION_EMBLEM, MEMCARD_CAPTION_EMBLEM_DATA, MEMCARD_CAPTION_EMBLEM)));
             if (file->info != NULL) {
                 packet = sprite_default_packet;
                 packet.x = VERSION_SELECT(190.0f, 220.0f, 190.0f);
@@ -9523,7 +11135,8 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
         } else if (file->type == MEMCARD_FILE_REPLAY) {
             font_set_scale(0.7f, 0.7f);
             font_set_color((GXColor){0xFF, 0xA0, 0xA0, 0xFF});
-            font_printf_fit_width(VERSION_SELECT(55.0f, 115.0f, 55.0f), MSG(VERSION_SELECT(MEMCARD_CAPTION_REPLAY, MEMCARD_CAPTION_REPLAY_DATA, MEMCARD_CAPTION_REPLAY)));
+            font_printf_fit_width(VERSION_SELECT(55.0f, 115.0f, 55.0f),
+                MSG(VERSION_SELECT(MEMCARD_CAPTION_REPLAY, MEMCARD_CAPTION_REPLAY_DATA, MEMCARD_CAPTION_REPLAY)));
             key = &memcard_file_keys[menu->card][index];
             memcard_draw_mode_difficulty(key->race_mode, key->difficulty, VERSION_SELECT(0xBE, 220, 0xBE), (i * 19 + 120) + 2, 0.55f);
             memcard_draw_course_name(key->course, VERSION_SELECT(0x152, 360, 0x152), (i * 19 + 120) + 3, 0.8f, 0.08f);
@@ -9632,7 +11245,8 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             s32 lit_panel;
 
             font_set_pos(380.0f, panel_y);
-            if (mode_current == MD_GAME && ((menu->flags & MEMCARD_LIST_REPLAYS) || (VERSION != VERSION_JPN && (menu->flags & MEMCARD_LIST_GHOSTS)))) {
+            if (mode_current == MD_GAME &&
+                ((menu->flags & MEMCARD_LIST_REPLAYS) || (VERSION != VERSION_JPN && (menu->flags & MEMCARD_LIST_GHOSTS)))) {
                 lit_panel = 1;
             } else {
                 lit_panel = 0;
@@ -9802,7 +11416,8 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                 memcard_draw_course_title(ghost_a->course, 0xFD, 0x15E, 0.75f, 0.060000002f);
                 memcard_draw_time(ghost_a->time_min, ghost_a->time_sec, ghost_a->time_ms, 0x214, 0x176, 1.0f, 0.060000002f);
                 if (mode_current == MD_GAME) {
-                    memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_a->car, ghost_a->has_parts, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.060000002f);
+                    memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_a->car, ghost_a->has_parts, ghost_a->body_part,
+                        ghost_a->cockpit_part, ghost_a->booster_part, 0.060000002f);
                 } else if (ghost_a->car >= CAR_GARAGE && ghost_a->has_parts != 0) {
                     sels_disp_car_name_by_parts(0x214, 0x160, SPRITE_CENTER, ghost_a->car, 0.65f, 0.65f,
                         main_language, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.060000002f);
@@ -9813,9 +11428,11 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             if (ghost_b != NULL) {
                 memcard_draw_car_icon(ghost_b->car, 0, 1, 0x166, 0x14A, 1.2f, 1.2f, 0.060000002f);
                 memcard_draw_course_title(ghost_b->course, 0xFD, 0x15E, 0.75f, 0.060000002f);
-                memcard_draw_time(ghost_b->total_time.min, ghost_b->total_time.sec, ghost_b->total_time.ms, 0x214, 0x176, 1.0f, 0.060000002f);
+                memcard_draw_time(
+                    ghost_b->total_time.min, ghost_b->total_time.sec, ghost_b->total_time.ms, 0x214, 0x176, 1.0f, 0.060000002f);
                 if (mode_current == MD_GAME) {
-                    memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_b->car, ghost_b->has_parts, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.060000002f);
+                    memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_b->car, ghost_b->has_parts, ghost_b->body,
+                        ghost_b->cockpit, ghost_b->booster, 0.060000002f);
                 } else if (ghost_b->car >= CAR_GARAGE && ghost_b->has_parts != 0) {
                     sels_disp_car_name_by_parts(0x214, 0x160, SPRITE_CENTER, ghost_b->car, 0.65f, 0.65f,
                         main_language, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.060000002f);
@@ -9848,7 +11465,8 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             memcard_draw_course_title(key->course, 0xFD, 0x15E, 0.75f, 0.060000002f);
             memcard_draw_car_icon(key->car_type, i, 1, 0x16A, 0x14A, 1.2f, 1.2f, 0.060000002f);
             if (mode_current == MD_GAME) {
-                memcard_draw_detail_car_name(0x214, 0x172, 0.6f, key->car_type, key->is_custom, key->body_id, key->cockpit_id, key->booster_id, 0.060000002f);
+                memcard_draw_detail_car_name(0x214, 0x172, 0.6f, key->car_type, key->is_custom, key->body_id, key->cockpit_id,
+                    key->booster_id, 0.060000002f);
             } else if (key->car_type >= CAR_GARAGE && key->is_custom != 0) {
                 sels_disp_car_name_by_parts(0x214, 0x172, SPRITE_CENTER, key->car_type, 0.65f, 0.65f,
                     main_language, key->body_id, key->cockpit_id, key->booster_id, 0.060000002f);
@@ -10442,7 +12060,8 @@ void memcard_draw_mode_difficulty(u8 race_mode, u8 difficulty, s32 x, s32 y, f32
         font_set_color((GXColor){0xFF, 0xB0, 0xB0, 0xFF});
         font_set_scale(scale, scale);
         if (race_mode == RACE_MODE_GRAND_PRIX) {
-            font_printf_fit_width(VERSION_SELECT(117.0f, 97.0f, 117.0f), VERSION_SELECT("%s(%s)", "%s (%s)", "%s(%s)"), memcard_race_mode_names[main_language][race_mode], memcard_class_names[main_language][difficulty]);
+            font_printf_fit_width(VERSION_SELECT(117.0f, 97.0f, 117.0f), VERSION_SELECT("%s(%s)", "%s (%s)", "%s(%s)"),
+                memcard_race_mode_names[main_language][race_mode], memcard_class_names[main_language][difficulty]);
         } else {
             font_printf_fit_width(VERSION_SELECT(117.0f, 97.0f, 117.0f), memcard_race_mode_names[main_language][race_mode]);
         }
@@ -10470,7 +12089,8 @@ void memcard_draw_list_car_name(s32 x, s32 y, f32 scale, s32 car, s32 has_parts,
     }
 }
 
-void memcard_draw_detail_car_name(s32 x, s32 y, f32 value, u32 car_type, u32 is_custom, u32 body_id, u32 cockpit_id, u32 booster_id, f32 unused) {
+void memcard_draw_detail_car_name(
+    s32 x, s32 y, f32 value, u32 car_type, u32 is_custom, u32 body_id, u32 cockpit_id, u32 booster_id, f32 unused) {
     u8 buffer[0x40];
 
     font_reset();
@@ -10991,7 +12611,8 @@ void *memcard_scale_texture(void *src, u32 height, u32 width, f32 scale) {
             out_green = green_sum * (scale * scale);
             out_blue = blue_sum * (scale * scale);
             out_alpha = alpha_sum * (scale * scale);
-            pixel = (((out_red >> 4) & 0xF) << 8) | (((out_green >> 4) & 0xF) << 4) | ((out_blue >> 4) & 0xF) | (((out_alpha >> 5) & 7) << 12);
+            pixel = (((out_red >> 4) & 0xF) << 8) | (((out_green >> 4) & 0xF) << 4) | ((out_blue >> 4) & 0xF) |
+                (((out_alpha >> 5) & 7) << 12);
             if (out_alpha >= 0xE0) {
                 pixel = (((out_red >> 3) & 0x1F) << 10) | (((out_green >> 3) & 0x1F) << 5) | ((out_blue >> 3) & 0x1F) | 0x8000;
             }
@@ -11089,7 +12710,8 @@ s32 memcard_update_game_save(void) {
         font_set_z(0.02f);
         font_set_align(TEXT_CENTER | TEXT_MIDDLE);
         font_set_pos(320.0f, 240.0f);
-        font_printf(memcard_get_caption(VERSION_SELECT(MEMCARD_CAPTION_ORIGINAL_CARD_MISSING, MEMCARD_CAPTION_ORIGINAL_CARD_MISSING, MEMCARD_CAPTION_BROKEN_FILES_OPTIONS)));
+        font_printf(memcard_get_caption(VERSION_SELECT(
+            MEMCARD_CAPTION_ORIGINAL_CARD_MISSING, MEMCARD_CAPTION_ORIGINAL_CARD_MISSING, MEMCARD_CAPTION_BROKEN_FILES_OPTIONS)));
         {
             font_draw_window_at_z((GXColor){0xFF, 0xFF, 0xFF, 0xFF}, 0.0201f, 40.0f);
         }

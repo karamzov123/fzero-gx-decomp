@@ -132,7 +132,8 @@ void color_picker_handle_input(void) {
                 sound_se_play(SE_TOOLKIT_MOVE);
                 color_picker.cursor--;
             }
-            color_picker_set_color((GXColor){color_picker.custom_color[0], color_picker.custom_color[1], color_picker.custom_color[2], 255});
+            color_picker_set_color(
+                (GXColor){color_picker.custom_color[0], color_picker.custom_color[1], color_picker.custom_color[2], 255});
         }
         if (((pad_buttons[color_picker.port].repeat.analog >> PAD_CSTICK_DOWN) & 1)) {
             color_picker.hold = 0;
@@ -148,13 +149,16 @@ void color_picker_handle_input(void) {
                 color_picker_set_color(color_picker_palette[color_picker.cursor]);
             } else {
                 color_picker.flags = PICKER_ON_SLIDERS;
-                color_picker_set_color((GXColor){color_picker.custom_color[0], color_picker.custom_color[1], color_picker.custom_color[2], 255});
+                color_picker_set_color(
+                    (GXColor){color_picker.custom_color[0], color_picker.custom_color[1], color_picker.custom_color[2], 255});
             }
         }
         /* PAD_BIT (game/pad.h) stands in here only: plain shifts leave 2 diff lines in this test */
-        if (PAD_BIT(pad_buttons[color_picker.port].held.analog, PAD_CSTICK_LEFT) || PAD_BIT(pad_buttons[color_picker.port].held.analog, PAD_CSTICK_RIGHT)) {
+        if (PAD_BIT(pad_buttons[color_picker.port].held.analog, PAD_CSTICK_LEFT) ||
+            PAD_BIT(pad_buttons[color_picker.port].held.analog, PAD_CSTICK_RIGHT)) {
             old = color_picker.custom_color[color_picker.cursor];
-            color_picker_set_color((GXColor){color_picker.custom_color[0], color_picker.custom_color[1], color_picker.custom_color[2], 255});
+            color_picker_set_color(
+                (GXColor){color_picker.custom_color[0], color_picker.custom_color[1], color_picker.custom_color[2], 255});
             if (color_picker.hold > 40) {
                 step = pad_axis_values[color_picker.port].substickX < 0.0f ? -8 : 8;
             } else if (color_picker.hold > 20) {
@@ -163,16 +167,20 @@ void color_picker_handle_input(void) {
                 step = pad_axis_values[color_picker.port].substickX < 0.0f ? -1 : 1;
             }
             if (color_picker.hold >= 20) {
-                color_picker.custom_color[color_picker.cursor] = CLAMP_LOW_FIRST(color_picker.custom_color[color_picker.cursor] + step, 0, 255);
-            } else if (((pad_any_buttons.repeat.analog >> PAD_CSTICK_RIGHT) & 1) || ((pad_any_buttons.repeat.analog >> PAD_CSTICK_LEFT) & 1)) {
-                color_picker.custom_color[color_picker.cursor] = CLAMP_LOW_FIRST(color_picker.custom_color[color_picker.cursor] + step, 0, 255);
+                color_picker.custom_color[color_picker.cursor] =
+                    CLAMP_LOW_FIRST(color_picker.custom_color[color_picker.cursor] + step, 0, 255);
+            } else if (((pad_any_buttons.repeat.analog >> PAD_CSTICK_RIGHT) & 1) ||
+                ((pad_any_buttons.repeat.analog >> PAD_CSTICK_LEFT) & 1)) {
+                color_picker.custom_color[color_picker.cursor] =
+                    CLAMP_LOW_FIRST(color_picker.custom_color[color_picker.cursor] + step, 0, 255);
             }
             if (PPC_FABS(pad_axis_values[color_picker.port].substickX) >= 0.8f) {
                 color_picker.hold++;
             } else {
                 color_picker.hold = 0;
             }
-            if (color_picker.custom_color[color_picker.cursor] != 0 && color_picker.custom_color[color_picker.cursor] != 255 && old != color_picker.custom_color[color_picker.cursor]) {
+            if (color_picker.custom_color[color_picker.cursor] != 0 && color_picker.custom_color[color_picker.cursor] != 255 &&
+                old != color_picker.custom_color[color_picker.cursor]) {
                 sound_se_play(SE_TOOLKIT_VALUE);
             }
         }
@@ -273,9 +281,12 @@ void color_picker_draw(s16 time) {
     pkt.y = 91.0f;
     pkt.z = 40.0f;
     if (BIT_TEST_MSB(color_picker.flags, 1 /* PICKER_ON_PALETTE */) && !BIT_TEST_MSB(color_picker.flags, 2 /* PICKER_CUSTOM_COLOR */)) {
-        pkt.color.r = color_picker.prev.r * (1.0f - color_picker.color_blend) + color_picker.color_blend * color_picker_palette[color_picker.cursor].r;
-        pkt.color.g = color_picker.prev.g * (1.0f - color_picker.color_blend) + color_picker.color_blend * color_picker_palette[color_picker.cursor].g;
-        pkt.color.b = color_picker.prev.b * (1.0f - color_picker.color_blend) + color_picker.color_blend * color_picker_palette[color_picker.cursor].b;
+        pkt.color.r = color_picker.prev.r * (1.0f - color_picker.color_blend) +
+            color_picker.color_blend * color_picker_palette[color_picker.cursor].r;
+        pkt.color.g = color_picker.prev.g * (1.0f - color_picker.color_blend) +
+            color_picker.color_blend * color_picker_palette[color_picker.cursor].g;
+        pkt.color.b = color_picker.prev.b * (1.0f - color_picker.color_blend) +
+            color_picker.color_blend * color_picker_palette[color_picker.cursor].b;
     } else if (color_picker.flags & (PICKER_CUSTOM_COLOR | PICKER_ON_SLIDERS)) {
         pkt.color.r = color_picker.prev.r * (1.0f - color_picker.color_blend) + color_picker.custom_color[0] * color_picker.color_blend;
         pkt.color.g = color_picker.prev.g * (1.0f - color_picker.color_blend) + color_picker.custom_color[1] * color_picker.color_blend;

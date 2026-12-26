@@ -34,7 +34,8 @@ void __ARClearInterrupt(void);
 u16 __ARGetInterruptStatus(void);
 /* dol/ar/arq.c */
 void ARQInit(void);
-void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, uintptr_t source, uintptr_t dest, u32 length, ARQCallback callback);
+void ARQPostRequest(
+    ARQRequest *request, u32 owner, u32 type, u32 priority, uintptr_t source, uintptr_t dest, u32 length, ARQCallback callback);
 void ARQSetChunkSize(u32 size);
 u32 ARQGetChunkSize(void);
 

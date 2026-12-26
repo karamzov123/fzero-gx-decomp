@@ -44,7 +44,8 @@ extern void (*game_replay_event_reader)(void);
 
 extern MachineRecord *game_get_machine_records_ptr(void);
 extern void game_set_race_mode(u8);
-extern void game_init_race_state(RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course_or_cup, u8 next_game_mode, u8 racers, u32 flags);
+extern void game_init_race_state(
+    RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course_or_cup, u8 next_game_mode, u8 racers, u32 flags);
 #ifdef __MWERKS__
 extern void game_set_player_cars(int, u8 *, u8 *, u32 *);
 extern void game_set_player_entrants(int, void *);
@@ -319,7 +320,8 @@ static void replay_mode_draw_title(void) {
 }
 
 void replay_mode_menu_init(void) {
-    replay_mode_event_manager = alloc_from_heap(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "replay_mode.c", VERSION_SELECT(0x244, 0x244, 0x23F));
+    replay_mode_event_manager =
+        alloc_from_heap(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "replay_mode.c", VERSION_SELECT(0x244, 0x244, 0x23F));
     event_init(replay_mode_event_manager, 0x80);
     debug_text_clear();
     if (replay_mode_was_watched != 0) {

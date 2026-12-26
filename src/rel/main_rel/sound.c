@@ -288,7 +288,11 @@ const char *sound_track_paths[TRACK_COUNT] = {
 };
 
 s16 sound_track_volumes[0x62] = {
-    -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -75, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -40, -80, -80, -80, -80, -65, -65, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -84, -80, 0, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, 0
+    -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -75, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80,
+    -80, -80, -80, -80, -80, -80, -80, -40, -80, -80, -80, -80, -65, -65, -80, -80, -80, -80, -80, -80, -80, -80, -80,
+    -80, -84, -80, 0, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80,
+    -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80,
+    -80, -80, -80, -80, -80, 0
 };
 
 char *sound_voice_paths[947] = {
@@ -1856,7 +1860,8 @@ void sound_load_mode_bank(void) {
     case MD_ACSETUP:
         DVDOpen(sound_pack_bin_paths.pack0, &mode7_pack0_file);
         mode7_pack0_length = mode7_pack0_file.length;
-        mode7_pack0_buffer = alloc_from_heap(__OSCurrHeap, mode7_pack0_length = OSRoundUp32B(mode7_pack0_length), "sound.c", SOUND_LINE(766, 757, 766));
+        mode7_pack0_buffer = alloc_from_heap(
+            __OSCurrHeap, mode7_pack0_length = OSRoundUp32B(mode7_pack0_length), "sound.c", SOUND_LINE(766, 757, 766));
         if (mode7_pack0_buffer) {
             disc_read_sync(&mode7_pack0_file, mode7_pack0_buffer, mode7_pack0_length, 0);
             DVDClose(&mode7_pack0_file);
@@ -1868,7 +1873,8 @@ void sound_load_mode_bank(void) {
     case MD_TITLE:
         DVDOpen(sound_pack_bin_paths.pack0, &mode10_pack0_file);
         mode10_pack0_length = mode10_pack0_file.length;
-        mode10_pack0_buffer = alloc_from_heap(__OSCurrHeap, mode10_pack0_length = OSRoundUp32B(mode10_pack0_length), "sound.c", SOUND_LINE(766, 757, 766));
+        mode10_pack0_buffer = alloc_from_heap(
+            __OSCurrHeap, mode10_pack0_length = OSRoundUp32B(mode10_pack0_length), "sound.c", SOUND_LINE(766, 757, 766));
         if (mode10_pack0_buffer) {
             disc_read_sync(&mode10_pack0_file, mode10_pack0_buffer, mode10_pack0_length, 0);
             DVDClose(&mode10_pack0_file);
@@ -1903,7 +1909,8 @@ void sound_load_mode_bank(void) {
         if (mode_current_submode == SMD_TEST_SOUND) break;
         DVDOpen(sound_pack_bin_paths.pack3, &mode4_pack3_file);
         mode4_pack3_length = mode4_pack3_file.length;
-        mode4_pack3_buffer = alloc_from_heap(__OSCurrHeap, mode4_pack3_length = OSRoundUp32B(mode4_pack3_length), "sound.c", SOUND_LINE(766, 757, 766));
+        mode4_pack3_buffer = alloc_from_heap(
+            __OSCurrHeap, mode4_pack3_length = OSRoundUp32B(mode4_pack3_length), "sound.c", SOUND_LINE(766, 757, 766));
         if (mode4_pack3_buffer) {
             disc_read_sync(&mode4_pack3_file, mode4_pack3_buffer, mode4_pack3_length, 0);
             DVDClose(&mode4_pack3_file);
@@ -2121,7 +2128,10 @@ void sound_play_pilot_theme(u8 pilot) {
 }
 
 const u16 sound_bgm_sequence_ids[42] __attribute__((aligned(8))) = {
-    0x1600U, 0x1500U, 0x1200U, 0x1700U, 0x1400U, 0x1300U, 0x1000U, 0x1800U, 0x1A00U, 0x2300U, 0x1C00U, 0x2700U, 0x2400U, 0x2200U, 0x1B00U, 0x2E00U, 0x2C00U, 0x2B00U, 0x2900U, 0x2600U, 0x2000U, 0x1E00U, 0x1D00U, 0x2500U, 0x2100U, 0x1F00U, 0x2A00U, 0x2800U, 0x1900U, 0x2D00U, 0x2F00U, 0x1100U, 0x3100U, 0x3200U, 0x3300U, 0x3400U, 0x3500U, 0x3600U, 0x3700U, 0x3800U, 0x3000U, 0x0000U
+    0x1600U, 0x1500U, 0x1200U, 0x1700U, 0x1400U, 0x1300U, 0x1000U, 0x1800U, 0x1A00U, 0x2300U, 0x1C00U, 0x2700U, 0x2400U,
+    0x2200U, 0x1B00U, 0x2E00U, 0x2C00U, 0x2B00U, 0x2900U, 0x2600U, 0x2000U, 0x1E00U, 0x1D00U, 0x2500U, 0x2100U, 0x1F00U,
+    0x2A00U, 0x2800U, 0x1900U, 0x2D00U, 0x2F00U, 0x1100U, 0x3100U, 0x3200U, 0x3300U, 0x3400U, 0x3500U, 0x3600U, 0x3700U,
+    0x3800U, 0x3000U, 0x0000U
 };
 void sound_play_bgm_sequence(u32 sequence) {
     s16 v;
@@ -2582,7 +2592,11 @@ typedef struct {
 } SoundCarParts;
 
 const u32 sound_boost_se_by_car[41] __attribute__((aligned(8))) = {
-    0xA9080F00U, 0xA9080600U, 0xA9080200U, 0xA9080800U, 0xA9080400U, 0xA9080300U, 0xA9080000U, 0xA9080900U, 0xA9080B00U, 0xA9081200U, 0xA9081A00U, 0xA9081100U, 0xA9081300U, 0xA9081B00U, 0xA9080C00U, 0xA9081C00U, 0xA9080500U, 0xA9080D00U, 0xA9081900U, 0xA9081500U, 0xA9081600U, 0xA9080E00U, 0xA9081000U, 0xA9081400U, 0xA9080100U, 0xA9080700U, 0xA9081800U, 0xA9081700U, 0xA9080A00U, 0xA9081D00U, 0xA9080000U, 0xA9081F00U, 0xA9082000U, 0xA9082100U, 0xA9082200U, 0xA9082300U, 0xA9082400U, 0xA9082500U, 0xA9082600U, 0xA9082800U, 0xA9082700U
+    0xA9080F00U, 0xA9080600U, 0xA9080200U, 0xA9080800U, 0xA9080400U, 0xA9080300U, 0xA9080000U, 0xA9080900U, 0xA9080B00U,
+    0xA9081200U, 0xA9081A00U, 0xA9081100U, 0xA9081300U, 0xA9081B00U, 0xA9080C00U, 0xA9081C00U, 0xA9080500U, 0xA9080D00U,
+    0xA9081900U, 0xA9081500U, 0xA9081600U, 0xA9080E00U, 0xA9081000U, 0xA9081400U, 0xA9080100U, 0xA9080700U, 0xA9081800U,
+    0xA9081700U, 0xA9080A00U, 0xA9081D00U, 0xA9080000U, 0xA9081F00U, 0xA9082000U, 0xA9082100U, 0xA9082200U, 0xA9082300U,
+    0xA9082400U, 0xA9082500U, 0xA9082600U, 0xA9082800U, 0xA9082700U
 };
 const u32 sound_custom_car_boost_se[5] __attribute__((aligned(4))) = {
     0xA9082D00U, 0xA9082C00U, 0xA9082B00U, 0xA9082A00U, 0xA9082900U
@@ -3133,7 +3147,8 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
     }
     body = car_get_body(car_index);
     if (plays_air != 0) {
-        if (car_get_speed(car_index) > 5.0f && game_is_sound_enabled() != 0 && (flags & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE)) == 0 && (flags & BODY_AIRBORNE) != 0) {
+        if (car_get_speed(car_index) > 5.0f && game_is_sound_enabled() != 0 &&
+            (flags & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE)) == 0 && (flags & BODY_AIRBORNE) != 0) {
             pitch = body->air_pitch;
             if (pitch < 0.0f) {
                 air_level_f = 30.0f - (-0.6f * pitch);
@@ -3150,7 +3165,8 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
             sound_car_slots[slot].flags |= SOUND_SLOT_AIR;
         }
         prev_flags = sound_prev_car_flags[slot];
-        if ((prev_flags & BODY_AIRBORNE) == 0 || ((flags & BODY_ENERGY_OUT) != 0 && (prev_flags & BODY_ENERGY_OUT) == 0) || ((flags & BODY_OUT_OF_COURSE) != 0 && (prev_flags & BODY_OUT_OF_COURSE) == 0)) {
+        if ((prev_flags & BODY_AIRBORNE) == 0 || ((flags & BODY_ENERGY_OUT) != 0 && (prev_flags & BODY_ENERGY_OUT) == 0) ||
+            ((flags & BODY_OUT_OF_COURSE) != 0 && (prev_flags & BODY_OUT_OF_COURSE) == 0)) {
             if ((sound_car_slots[slot].flags & SOUND_SLOT_AIR) != 0) {
                 if (sound_scene_is_active != 0) {
                     SndSendTrackCommand(6, SND_TRACK_PLAY, 0); /* fzgx-allow: A2 sound command code */
@@ -3431,7 +3447,15 @@ void sound_countdown_play(s32 value) {
 }
 
 const u32 sound_car_select_and_exchange_se[] __attribute__((aligned(8))) = {
-    0xA9130F00U, 0xA9141A00U, 0xA9131000U, 0xA9141100U, 0xA9130100U, 0xA9140200U, 0xA9131100U, 0xA9141300U, 0xA9130300U, 0xA9140F00U, 0xA9130200U, 0xA9140300U, 0xA9130000U, 0xA9140000U, 0xA9131200U, 0xA9141400U, 0xA9131300U, 0xA9141600U, 0xA9131400U, 0xA9141D00U, 0xA9131500U, 0xA9142400U, 0xA9131600U, 0xA9141C00U, 0xA9131700U, 0xA9141E00U, 0xA9131800U, 0xA9142600U, 0xA9131900U, 0xA9141700U, 0xA9131A00U, 0xA9142700U, 0xA9131B00U, 0xA9141000U, 0xA9131C00U, 0xA9141800U, 0xA9131D00U, 0xA9142300U, 0xA9131E00U, 0xA9141F00U, 0xA9131F00U, 0xA9142000U, 0xA9132000U, 0xA9141900U, 0xA9132100U, 0xA9141B00U, 0xA9132200U, 0xA9142500U, 0xA9132300U, 0xA9140100U, 0xA9132400U, 0xA9141200U, 0xA9132500U, 0xA9142200U, 0xA9132600U, 0xA9142100U, 0xA9132700U, 0xA9141500U, 0xA9132800U, 0xA9142800U, 0xA9130E00U, 0xA9140E00U, 0xA9130D00U, 0xA9140A00U, 0xA9130700U, 0xA9140800U, 0xA9130900U, 0xA9140900U, 0xA9130B00U, 0xA9140B00U, 0xA9130800U, 0xA9140700U, 0xA9130500U, 0xA9140500U, 0xA9130A00U, 0xA9140D00U, 0xA9130C00U, 0xA9140C00U, 0xA9130600U, 0xA9140600U, 0xA9130400U, 0xA9140400U
+    0xA9130F00U, 0xA9141A00U, 0xA9131000U, 0xA9141100U, 0xA9130100U, 0xA9140200U, 0xA9131100U, 0xA9141300U, 0xA9130300U,
+    0xA9140F00U, 0xA9130200U, 0xA9140300U, 0xA9130000U, 0xA9140000U, 0xA9131200U, 0xA9141400U, 0xA9131300U, 0xA9141600U,
+    0xA9131400U, 0xA9141D00U, 0xA9131500U, 0xA9142400U, 0xA9131600U, 0xA9141C00U, 0xA9131700U, 0xA9141E00U, 0xA9131800U,
+    0xA9142600U, 0xA9131900U, 0xA9141700U, 0xA9131A00U, 0xA9142700U, 0xA9131B00U, 0xA9141000U, 0xA9131C00U, 0xA9141800U,
+    0xA9131D00U, 0xA9142300U, 0xA9131E00U, 0xA9141F00U, 0xA9131F00U, 0xA9142000U, 0xA9132000U, 0xA9141900U, 0xA9132100U,
+    0xA9141B00U, 0xA9132200U, 0xA9142500U, 0xA9132300U, 0xA9140100U, 0xA9132400U, 0xA9141200U, 0xA9132500U, 0xA9142200U,
+    0xA9132600U, 0xA9142100U, 0xA9132700U, 0xA9141500U, 0xA9132800U, 0xA9142800U, 0xA9130E00U, 0xA9140E00U, 0xA9130D00U,
+    0xA9140A00U, 0xA9130700U, 0xA9140800U, 0xA9130900U, 0xA9140900U, 0xA9130B00U, 0xA9140B00U, 0xA9130800U, 0xA9140700U,
+    0xA9130500U, 0xA9140500U, 0xA9130A00U, 0xA9140D00U, 0xA9130C00U, 0xA9140C00U, 0xA9130600U, 0xA9140600U, 0xA9130400U, 0xA9140400U
 };
 void sound_play_car_select_se(s32 index) {
     u32 value;
@@ -3478,7 +3502,10 @@ void sound_play_course_select_se(s16 index) {
 }
 
 const u32 sound_place_se[] __attribute__((aligned(8))) = {
-    0xA9062300U, 0xA9062400U, 0xA9062500U, 0xA9062600U, 0xA9062700U, 0xA9062800U, 0xA9062900U, 0xA9062A00U, 0xA9062B00U, 0xA9062C00U, 0xA9062D00U, 0xA9062E00U, 0xA9062F00U, 0xA9063000U, 0xA9063100U, 0xA9063200U, 0xA9063300U, 0xA9063400U, 0xA9063500U, 0xA9063600U, 0xA9063700U, 0xA9063800U, 0xA9063900U, 0xA9063A00U, 0xA9063B00U, 0xA9063C00U, 0xA9063D00U, 0xA9063E00U, 0xA9063F00U, 0xA9064000U
+    0xA9062300U, 0xA9062400U, 0xA9062500U, 0xA9062600U, 0xA9062700U, 0xA9062800U, 0xA9062900U, 0xA9062A00U, 0xA9062B00U,
+    0xA9062C00U, 0xA9062D00U, 0xA9062E00U, 0xA9062F00U, 0xA9063000U, 0xA9063100U, 0xA9063200U, 0xA9063300U, 0xA9063400U,
+    0xA9063500U, 0xA9063600U, 0xA9063700U, 0xA9063800U, 0xA9063900U, 0xA9063A00U, 0xA9063B00U, 0xA9063C00U, 0xA9063D00U,
+    0xA9063E00U, 0xA9063F00U, 0xA9064000U
 };
 void sound_play_place_se(u8 index) {
     u32 value;
@@ -3494,7 +3521,10 @@ void sound_play_place_se(u8 index) {
 }
 
 const u32 sound_time_attack_place_se[] __attribute__((aligned(8))) = {
-    0xA9070100U, 0xA9070200U, 0xA9070300U, 0xA9070400U, 0xA9070500U, 0xA9070600U, 0xA9070700U, 0xA9070800U, 0xA9070900U, 0xA9070A00U, 0xA9070B00U, 0xA9070C00U, 0xA9070D00U, 0xA9070E00U, 0xA9070F00U, 0xA9071000U, 0xA9071100U, 0xA9071200U, 0xA9071300U, 0xA9071400U, 0xA9071500U, 0xA9071600U, 0xA9071700U, 0xA9071800U, 0xA9071900U, 0xA9071A00U, 0xA9071B00U, 0xA9071C00U, 0xA9071D00U, 0xA9071E00U
+    0xA9070100U, 0xA9070200U, 0xA9070300U, 0xA9070400U, 0xA9070500U, 0xA9070600U, 0xA9070700U, 0xA9070800U, 0xA9070900U,
+    0xA9070A00U, 0xA9070B00U, 0xA9070C00U, 0xA9070D00U, 0xA9070E00U, 0xA9070F00U, 0xA9071000U, 0xA9071100U, 0xA9071200U,
+    0xA9071300U, 0xA9071400U, 0xA9071500U, 0xA9071600U, 0xA9071700U, 0xA9071800U, 0xA9071900U, 0xA9071A00U, 0xA9071B00U,
+    0xA9071C00U, 0xA9071D00U, 0xA9071E00U
 };
 void sound_play_time_attack_place_se(s32 index) {
     u32 value;
@@ -3538,7 +3568,11 @@ void sound_counter_tick(u8 value, s16 index) {
 
 // Starts the requested sound and suppresses playback when the channel limit is reached.
 const u32 sound_course_out_se_by_car[41] __attribute__((aligned(8))) = {
-    0xA9091E00U, 0xA9091F00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091F00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091F00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091F00U, 0xA9091F00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U
+    0xA9091E00U, 0xA9091F00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U,
+    0xA9091E00U, 0xA9091E00U, 0xA9091F00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U,
+    0xA9091E00U, 0xA9091E00U, 0xA9091F00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U,
+    0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U,
+    0xA9091F00U, 0xA9091F00U, 0xA9091E00U, 0xA9091E00U, 0xA9091E00U
 };
 void sound_play_course_out_se(s32 value) {
     s32 car;

@@ -933,7 +933,9 @@ s32 LGEffectUpdate(LGEffect *effect, u32 step) {
     if ((effect->flags & LG_EFFECT_PLAYING) && effect->delay_left == 0) active = 1;
     if (active) {
         if (effect->flags & LG_EFFECT_CONSTANT) {
-            LGEffectCalcDirectedForce(LGEffectApplyEnvelope(effect, (struct LGEnvelope *)&effect->period_or_ramp_angle, effect->force_level), effect->angle, &effect->force);
+            LGEffectCalcDirectedForce(
+                LGEffectApplyEnvelope(effect, (struct LGEnvelope *)&effect->period_or_ramp_angle, effect->force_level),
+                effect->angle, &effect->force);
         } else if (effect->flags & LG_EFFECT_RAMP) {
             ramp = LGEffectCalcRamp(effect->elapsed, effect->duration, effect->force_level, *(s16 *)&effect->angle);
             LGEffectCalcDirectedForce(ramp, effect->period_or_ramp_angle, &effect->force);

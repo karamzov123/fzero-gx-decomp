@@ -43,7 +43,8 @@ void Scenario_RunAction(StoryContext *context, StoryTrigger *trigger);
 s32 Scenario_CompareS32(s32 op, s32 a, s32 b);
 s32 Scenario_CompareF32(u32 op, f32 a, f32 b);
 
-extern void game_init_race_state(RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course_or_cup, u8 next_game_mode, u8 racers, u32 flags);
+extern void game_init_race_state(
+    RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course_or_cup, u8 next_game_mode, u8 racers, u32 flags);
 #include "game/story_progress.h"
 #include "game/sound_streams.h"
 #include "game/main_rel/phys_types.h"
@@ -469,7 +470,10 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
     case IF_BUTTON:
         switch (trigger->first_operand) {
         case BUTTON_A_OR_B: {
-            result = (PAD_BIT(pad_buttons[scenario_controller_port].pressed.buttons, PAD_A) | PAD_BIT(pad_buttons[scenario_controller_port].pressed.buttons, PAD_B)) ? 1 : 0;
+            result = (PAD_BIT(pad_buttons[scenario_controller_port].pressed.buttons, PAD_A) |
+                         PAD_BIT(pad_buttons[scenario_controller_port].pressed.buttons, PAD_B))
+                ? 1
+                : 0;
             break;
         }
         case BUTTON_A: {

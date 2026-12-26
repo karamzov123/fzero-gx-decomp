@@ -209,7 +209,8 @@ void AhxDecoderReadScaleFactors(AhxBits *bits, AhxStreamInfo *info,
                     scale_factors[channel][1][subband] = scale_factors[channel][2][subband] = AhxBitsRead(bits, 6);
                     break;
                 case 2:
-                    scale_factors[channel][0][subband] = scale_factors[channel][1][subband] = scale_factors[channel][2][subband] = AhxBitsRead(bits, 6);
+                    scale_factors[channel][0][subband] = scale_factors[channel][1][subband] = scale_factors[channel][2][subband] =
+                        AhxBitsRead(bits, 6);
                     break;
                 }
             } else {
@@ -248,7 +249,8 @@ s32 AhxDecoderDecodeGranule(AhxDecoder *decoder, s16 *left, s16 *right, s32 coun
     }
 
     ahxDecoderTimes[0] = AhxGetTimeStub();
-    AhxDecoderReadSamples(decoder->bits, &decoder->info, decoder->subband_tables[0], (u32 *)decoder->subband_tables[4], decoder->granule >> 2, decoder->samples);
+    AhxDecoderReadSamples(decoder->bits, &decoder->info, decoder->subband_tables[0], (u32 *)decoder->subband_tables[4],
+        decoder->granule >> 2, decoder->samples);
 
     ahxDecoderTimes[3] = AhxGetTimeStub();
     for (i = 0; i < 3; i++) {
@@ -348,7 +350,8 @@ s32 AhxDecoderReadFrameHeader(AhxDecoder *obj) {
     }
 
     AhxDecoderReadAllocation(obj);
-    AhxDecoderReadScaleFactors(obj->bits, &obj->info, (u32 (*)[32])obj->subband_tables[0], (s32 (*)[32])obj->subband_tables[2], (s32 (*)[3][32])obj->subband_tables[4]);
+    AhxDecoderReadScaleFactors(obj->bits, &obj->info, (u32(*)[32])obj->subband_tables[0], (s32(*)[32])obj->subband_tables[2],
+        (s32(*)[3][32])obj->subband_tables[4]);
     obj->frame_ready = 1;
     obj->granule = 0;
     return 0;

@@ -52,7 +52,8 @@ void sprite_set_cell(FontDrawPacket *packet, u32 image, s16 x, s16 y);
 void sprite_object_to_viewport(Sprite *obj);
 void sprite_draw_in_viewport(FontDrawPacket *src);
 void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
-void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 width, f32 height, f32 margin_left, f32 margin_right, f32 margin_top, f32 margin_bottom);
+void sprite_draw_nine_slice_margins(
+    FontDrawPacket *packet, f32 width, f32 height, f32 margin_left, f32 margin_right, f32 margin_top, f32 margin_bottom);
 void sprite_two_color_callback(const FontDrawPacket *packet, FontVertex *vertices);
 s32 sprite_draw_now(FontDrawPacket *packet);
 void sprite_draw_tiled(FontDrawPacket *obj, f32 dx, f32 dy);

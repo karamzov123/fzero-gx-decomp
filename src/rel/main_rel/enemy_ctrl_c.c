@@ -146,7 +146,8 @@ void efb_peek_draw(void) {
     draw2d_begin();
     for (i = -half_cols; i <= half_cols; i++) {
         for (j = -half_rows; j <= half_rows; j++) {
-            if (((efb_peek_state.x + i) > 639.0f ? 0 : (efb_peek_state.x + i) >= 0) && ((y = efb_peek_state.y + j) > screen_get_xfb_height() - 1 ? 0 : y >= 0)) {
+            if (((efb_peek_state.x + i) > 639.0f ? 0 : (efb_peek_state.x + i) >= 0) &&
+                ((y = efb_peek_state.y + j) > screen_get_xfb_height() - 1 ? 0 : y >= 0)) {
                 GXPeekARGB(efb_peek_state.x + i, y, &argb);
                 color.a = (argb & 0xFF000000) >> 24;
                 color.r = (argb & 0xFF0000) >> 16;

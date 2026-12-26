@@ -120,7 +120,8 @@ static inline f32 mathutil_distance_2d(register f32 x1, register f32 y1, registe
  *
  * Evidence (owner approved sibling kernels 2026-12-12): SMB1 src/mathutil.h has the same
  * accumulation as mathutil_vec_dot_prod, but with memory operands (it loads the six values
- * itself); retail effect_car effect_car_spawn_drift_ptcl (2 sites), effect_car_spawn_water_jump_ptcl (4) and effect_car_spawn_jump_ptcl (4) feed
+ * itself); retail effect_car effect_car_spawn_drift_ptcl (2 sites), effect_car_spawn_water_jump_ptcl (4) and
+ * effect_car_spawn_jump_ptcl (4) feed
  * values that already sit in registers, and the result web is the caller's own named local,
  * numbered below the operands, which `x = __fmadds(c, d, x)` does not reproduce (it makes a
  * new, high-numbered web) and an inline function cannot (its result register is a callee
@@ -426,7 +427,8 @@ static inline void mathutil_mtxA_translate_x(f32 d) { mathutil_mtxA_translate_co
  * no C spelling reproduces that (13 spellings measured, EXP/dv4, L1b-L1d), and the C
  * translates needed opt_lifetimes off. Same asm body as translate_x / translate_z with the
  * column offsets 0x04 / 0x14 / 0x24. Retail sites validated (0 diff): main_rel coli.c
- * coli_test_modulated_road, coli_calc_mtxA_on_road, coli_test_modulated_road_tilted_walls, coli_test_capsule_road; coli_b.c car_phys_calc_draw_mtx; accessory_b.c
+ * coli_test_modulated_road, coli_calc_mtxA_on_road, coli_test_modulated_road_tilted_walls, coli_test_capsule_road; coli_b.c
+ * car_phys_calc_draw_mtx; accessory_b.c
  * CheckDisp. */
 
 #ifdef __MWERKS__

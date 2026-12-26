@@ -67,10 +67,12 @@ s32 av_material_append_texture_layers(AvMaterial *material, AvTevState *tev, AvT
 /* LOST CODE (docs/LOST_CODE.md): a function that cleared this file's state is gone. Only the order it gave .bss and
  * the pool is left.
  * STRIPPED-FUNCTION STAND-IN, not original code: MWCC lays .bss out in first-access order and the literal
- * pool in first-use order. Retail's .bss starts with av_material_refraction_screen_tex and puts av_material_eye before av_material_specular_light_dir, and
+ * pool in first-use order. Retail's .bss starts with av_material_refraction_screen_tex and puts av_material_eye before
+ * av_material_specular_light_dir, and
  * its pool starts with 0.0f and 255.0f, although no function left in the TU touches them in that order: the
  * linker stripped the code that did. This uncalled stub stands in for it and is stripped the same way.
- * av_material_refraction_enabled, av_material_refraction_color, av_material_refraction_scale and av_material_fixed_eye_enabled are read but never set apart from their defaults in
+ * av_material_refraction_enabled, av_material_refraction_color, av_material_refraction_scale and av_material_fixed_eye_enabled
+ * are read but never set apart from their defaults in
  * av_material_init: the linker removed setters. F-Zero AX (GFZJ8P Rev C, main.dol) has the same functions in this file,
  * the same pool order and no setter either.
  * Tried: -inline deferred with the file reversed gives every function and the .bss order without the stub, but not
@@ -992,8 +994,10 @@ void av_material_set_lit_channels(AvMaterial *material) {
     if (material->flags & AV_MAT_VERTEX_COLOR) {
         if (av_material_state.lighting != 4) {
             av_material_state.lighting = 4;
-            gx_cache_set_chan_ctrl(GX_ALPHA0, 0, GX_SRC_REG, 1.0f == av_material_ambient_color[3] ? 1 : 0, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-            gx_cache_set_chan_ctrl(GX_COLOR0, 1, GX_SRC_REG, GX_SRC_VTX, av_material_light_mask, GX_DF_CLAMP, av_material_specular_attn_off);
+            gx_cache_set_chan_ctrl(
+                GX_ALPHA0, 0, GX_SRC_REG, 1.0f == av_material_ambient_color[3] ? 1 : 0, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+            gx_cache_set_chan_ctrl(
+                GX_COLOR0, 1, GX_SRC_REG, GX_SRC_VTX, av_material_light_mask, GX_DF_CLAMP, av_material_specular_attn_off);
         }
     } else if (av_material_state.lighting != 3) {
         av_material_state.lighting = 3;

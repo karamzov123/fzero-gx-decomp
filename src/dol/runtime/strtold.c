@@ -447,7 +447,9 @@ long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *Re
             *overflow = 1;
             result = MSL_DOUBLE_HUGE;
         }
-        if (sig_negative && (scan_state & (leading_sig_zeroes | int_digit_loop | frac_digit_loop | leading_exp_zeroes | exp_digit_loop | finished))) {
+        if (sig_negative &&
+            (scan_state &
+                (leading_sig_zeroes | int_digit_loop | frac_digit_loop | leading_exp_zeroes | exp_digit_loop | finished))) {
             result = -result;
         }
         return result;

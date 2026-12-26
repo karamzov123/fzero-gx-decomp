@@ -43,7 +43,8 @@ void mathutil_mtxA_to_quat(Quat *quat) {
         }
         j = order[i];
         k = order[j];
-        s = mathutil_sqrt(1.0f + (av_system_mathutil_data->mtxA[i][i] - (av_system_mathutil_data->mtxA[j][j] + av_system_mathutil_data->mtxA[k][k])));
+        s = mathutil_sqrt(1.0f +
+            (av_system_mathutil_data->mtxA[i][i] - (av_system_mathutil_data->mtxA[j][j] + av_system_mathutil_data->mtxA[k][k])));
         q[i] = 0.5f * s;
         if (0.0f != s) {
             s = 0.5f / s;

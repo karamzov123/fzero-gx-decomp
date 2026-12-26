@@ -128,7 +128,8 @@ s32 __flush_line_buffered_output_files(void) {
     file = __files;
     result = 0;
     while (file != 0) {
-        if (file->mode.bits.file_kind != FILE_KIND_CLOSED && (file->mode.bits.buffer_mode & 1) && file->state.io_state == IO_STATE_WRITING) {
+        if (file->mode.bits.file_kind != FILE_KIND_CLOSED && (file->mode.bits.buffer_mode & 1) &&
+            file->state.io_state == IO_STATE_WRITING) {
             if (fflush(file) != 0) {
                 result = -1;
             }

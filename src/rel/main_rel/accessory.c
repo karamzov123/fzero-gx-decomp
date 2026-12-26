@@ -139,7 +139,8 @@ void accessory_swap(AccessoryNode *acc, AccessoryNode *b, int type);
 f32 accessory_calc_node_dist_sq(const AccessoryNode *a, const AccessoryNode *b);
 f32 accessory_calc_dist_to_line(Vec3 *a, Vec3 *b, Vec3 *c);
 f32 accessory_pow_int(s32 exponent, f32 value);
-void ax_get_random_parts_and_car(u8 *body0, u8 *body1, u8 *body2, u8 *cockpit0, u8 *cockpit1, u8 *cockpit2, u8 *booster0, u8 *booster1, u8 *booster2, u8 *car);
+void ax_get_random_parts_and_car(
+    u8 *body0, u8 *body1, u8 *body2, u8 *cockpit0, u8 *cockpit1, u8 *cockpit2, u8 *booster0, u8 *booster1, u8 *booster2, u8 *car);
 u8 ax_get_course_index(u8 value);
 u8 ax_get_car_number(u8 value);
 
@@ -160,8 +161,14 @@ typedef struct {
 typedef void (*AccessoryFunc)(Accessory *accessory);
 
 /* .data 3F510 / 3F544: the two light records passed to CalcSingleLight */
-static AccessoryLight accessory_mant_light = {{0.0f, 0.0f, 0.0f}, {2.0f, -1.0f, -1.5f}, {0x87, 0x87, 0x87, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0.0f, 0.0f, 0.95f, 0.0f, 90.0f};
-static AccessoryLight accessory_spade_mant_light = {{0.0f, 0.0f, 0.0f}, {2.0f, -1.0f, 1.5f}, {0x87, 0x87, 0x87, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0.0f, 0.0f, 0.95f, 0.0f, 90.0f};
+static AccessoryLight accessory_mant_light = {
+    {0.0f, 0.0f, 0.0f}, {2.0f, -1.0f, -1.5f}, {0x87, 0x87, 0x87, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0.0f, 0.0f, 0.95f,
+    0.0f, 90.0f
+};
+static AccessoryLight accessory_spade_mant_light = {
+    {0.0f, 0.0f, 0.0f}, {2.0f, -1.0f, 1.5f}, {0x87, 0x87, 0x87, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0.0f, 0.0f, 0.95f,
+    0.0f, 90.0f
+};
 
 /* .data 3FCAC: model part names (the strings 3F578..3FC98 are the literals of this initializer) */
 static char *accessory_vtx_names[98] = {
@@ -1091,7 +1098,8 @@ static inline void accessory_push_nodes_from_sphere_sq(Accessory *w, s32 joint, 
 }
 
 /* accessory_push_nodes_from_sphere_sq without the first quarter of the nodes. */
-static inline void accessory_push_nodes_from_sphere_sq_skip_first_quarter(Accessory *w, s32 joint, f32 x, f32 y, f32 z, f32 radius_sq, f32 radius) {
+static inline void accessory_push_nodes_from_sphere_sq_skip_first_quarter(
+    Accessory *w, s32 joint, f32 x, f32 y, f32 z, f32 radius_sq, f32 radius) {
     u32 count = w->node_count;
     Vec3 center;
     Vec3 diff;
@@ -1566,7 +1574,8 @@ void accessory_update_gordon_eri_o(Accessory *acc) {
         mathutil_mtxA_from_mtx(joints[BODY_JOINT_K_KAO].mtx);
         mathutil_mtxA_translate_z(0.025f);
         mathutil_mtxA_tf_point(&v, &v);
-        for (first_sphere_idx = 0, first_sphere_node = acc->nodes; first_sphere_idx < acc->node_count; first_sphere_idx++, first_sphere_node++) {
+        for (first_sphere_idx = 0, first_sphere_node = acc->nodes; first_sphere_idx < acc->node_count;
+            first_sphere_idx++, first_sphere_node++) {
             if (!(first_sphere_node->flags & ACCESSORY_NODE_FIXED)) {
                 f32 x;
                 f32 dist_sq;
@@ -1582,7 +1591,8 @@ void accessory_update_gordon_eri_o(Accessory *acc) {
                 len = dist_sq;
                 if (len < 0.065f * 0.065f) {
                     Vec3 middle;
-                    for (first_sphere_link_idx = 0, first_sphere_link = acc->links; first_sphere_link_idx < acc->link_count; first_sphere_link_idx++, first_sphere_link++) {
+                    for (first_sphere_link_idx = 0, first_sphere_link = acc->links; first_sphere_link_idx < acc->link_count;
+                        first_sphere_link_idx++, first_sphere_link++) {
                         first_sphere_neighbor = first_sphere_link->a;
                         first_sphere_link_end = first_sphere_link->b;
                         if (first_sphere_neighbor && first_sphere_link_end) {
@@ -1642,7 +1652,8 @@ void accessory_update_gordon_eri_o(Accessory *acc) {
         mathutil_mtxA_translate_x(-0.019f);
         mathutil_mtxA_translate_z(0.057f);
         mathutil_mtxA_tf_point(&v, &v);
-        for (second_sphere_idx = 0, second_sphere_node = acc->nodes; second_sphere_idx < acc->node_count; second_sphere_idx++, second_sphere_node++) {
+        for (second_sphere_idx = 0, second_sphere_node = acc->nodes; second_sphere_idx < acc->node_count;
+            second_sphere_idx++, second_sphere_node++) {
             if (!(second_sphere_node->flags & ACCESSORY_NODE_FIXED)) {
                 f32 x;
                 f32 dist_sq;
@@ -1658,7 +1669,8 @@ void accessory_update_gordon_eri_o(Accessory *acc) {
                 len = dist_sq;
                 if (len < 0.031f * 0.031f) {
                     Vec3 middle;
-                    for (second_sphere_link_idx = 0, second_sphere_link = acc->links; second_sphere_link_idx < acc->link_count; second_sphere_link_idx++, second_sphere_link++) {
+                    for (second_sphere_link_idx = 0, second_sphere_link = acc->links; second_sphere_link_idx < acc->link_count;
+                        second_sphere_link_idx++, second_sphere_link++) {
                         second_sphere_neighbor = second_sphere_link->a;
                         second_sphere_link_end = second_sphere_link->b;
                         if (second_sphere_neighbor && second_sphere_link_end) {
@@ -2883,8 +2895,10 @@ void accessory_update_james_jacket(Accessory *acc) {
 }
 
 /* How many columns of nodes an accessory has: 13, or fewer for a rob at lod 2.
- * REVIEW NOTE: inferred, no retail name shows it, but six functions make this choice (accessory_init_arrow_mant, accessory_update_arrow_mant,
- * accessory_init_guster_jacket_o, accessory_init_sherlok_mant_u, accessory_update_sherlok_mant_u and accessory_init_sherlok_mant_o), and all six match through this one helper. In accessory_init_guster_jacket_o
+ * REVIEW NOTE: inferred, no retail name shows it, but six functions make this choice (accessory_init_arrow_mant,
+ * accessory_update_arrow_mant,
+ * accessory_init_guster_jacket_o, accessory_init_sherlok_mant_u, accessory_update_sherlok_mant_u and
+ * accessory_init_sherlok_mant_o), and all six match through this one helper. In accessory_init_guster_jacket_o
  * and accessory_init_arrow_mant the count takes the register of a returned value, which the choice written in place does not. */
 static inline u32 accessory_get_column_num(Rob *owner, s32 few) {
     return owner->lod == 2 ? few : 13;
@@ -5001,7 +5015,8 @@ void accessory_update_plisia_hair(Accessory *rope) {
                 mathutil_mtxA_from_mtx(init_joint->mtx);
                 mathutil_mtxA_tf_point(&init_node->rest, &init_node->pos);
             }
-            for (init_second_idx = 0, init_second_node = rope->spine; init_second_idx < rope->spine_count; init_second_idx++, init_second_node++) {
+            for (init_second_idx = 0, init_second_node = rope->spine; init_second_idx < rope->spine_count;
+                init_second_idx++, init_second_node++) {
                 mathutil_mtxA_from_mtx(init_joint->mtx);
                 mathutil_mtxA_tf_point(&init_second_node->rest, &init_second_node->pos);
             }
@@ -5025,7 +5040,8 @@ void accessory_update_plisia_hair(Accessory *rope) {
                 mathutil_mtxA_tf_point(&fixed_node->rest, &fixed_node->pos);
             }
         }
-        for (fixed_second_idx = 0, fixed_second_node = rope->spine; fixed_second_idx < rope->spine_count; fixed_second_idx++, fixed_second_node++) {
+        for (fixed_second_idx = 0, fixed_second_node = rope->spine; fixed_second_idx < rope->spine_count;
+            fixed_second_idx++, fixed_second_node++) {
             if (fixed_second_node->flags & ACCESSORY_NODE_FIXED) {
                 mathutil_mtxA_from_mtx(fixed_joint->mtx);
                 mathutil_mtxA_tf_point(&fixed_second_node->rest, &fixed_second_node->pos);
@@ -6923,19 +6939,25 @@ void accessory_update_sherlok_mant_u(Accessory *acc) {
                     psvec_scale_add(&wind_node->vel, &moved, 0.2f, &wind_node->vel);
                     wind_node->vel.z += start_weight * (0.0012f * rand_unit());
                     if (wind_index < acc->node_count / 2) {
-                        wind_node->vel.y += start_weight * ((0.0038f + (0.001f * wind_index) / (acc->node_count / 2)) * rand_unit() - 0.001f);
+                        wind_node->vel.y +=
+                            start_weight * ((0.0038f + (0.001f * wind_index) / (acc->node_count / 2)) * rand_unit() - 0.001f);
                     } else {
-                        wind_node->vel.y += start_weight * ((0.0038f + (0.001f * (acc->node_count - wind_index)) / (acc->node_count / 2)) * rand_unit() - 0.001f);
+                        wind_node->vel.y += start_weight *
+                            ((0.0038f + (0.001f * (acc->node_count - wind_index)) / (acc->node_count / 2)) * rand_unit() -
+                                0.001f);
                     }
                     phase = wind_index / 4;
-                    wind_node->vel.x += start_weight * (0.0006f * mathutil_sin((-32768.0f + (65536.0f * ((phase + game_frame_count) % 39)) / 39.0f)));
+                    wind_node->vel.x += start_weight *
+                        (0.0006f * mathutil_sin((-32768.0f + (65536.0f * ((phase + game_frame_count) % 39)) / 39.0f)));
                     wind_node->vel.x += end_weight * (0.0012f * rand_unit());
                     if (wind_index < acc->node_count / 2) {
                         wind_node->vel.y += end_weight * ((0.0015f + (0.0005f * wind_index) / (acc->node_count / 2)) * rand_unit());
                     } else {
-                        wind_node->vel.y += end_weight * ((0.0015f + (0.0005f * (acc->node_count - wind_index)) / (acc->node_count / 2)) * rand_unit());
+                        wind_node->vel.y += end_weight *
+                            ((0.0015f + (0.0005f * (acc->node_count - wind_index)) / (acc->node_count / 2)) * rand_unit());
                     }
-                    wind_node->vel.z -= end_weight * (0.0006f * mathutil_sin((-32768.0f + (65536.0f * ((phase + game_frame_count) % 29)) / 29.0f)));
+                    wind_node->vel.z -= end_weight *
+                        (0.0006f * mathutil_sin((-32768.0f + (65536.0f * ((phase + game_frame_count) % 29)) / 29.0f)));
                 }
             } else {
                 for (wind_index = 0, wind_node = acc->nodes; wind_index < acc->node_count; wind_index++, wind_node++) {
@@ -6951,19 +6973,25 @@ void accessory_update_sherlok_mant_u(Accessory *acc) {
                     psvec_scale_add(&wind_node->vel, &moved, 0.2f, &wind_node->vel);
                     wind_node->vel.x -= start_weight * (0.0012f * rand_unit());
                     if (wind_index < acc->node_count / 2) {
-                        wind_node->vel.y += start_weight * ((0.0038f + (0.001f * wind_index) / (acc->node_count / 2)) * rand_unit() - 0.001f);
+                        wind_node->vel.y +=
+                            start_weight * ((0.0038f + (0.001f * wind_index) / (acc->node_count / 2)) * rand_unit() - 0.001f);
                     } else {
-                        wind_node->vel.y += start_weight * ((0.0038f + (0.001f * (acc->node_count - wind_index)) / (acc->node_count / 2)) * rand_unit() - 0.001f);
+                        wind_node->vel.y += start_weight *
+                            ((0.0038f + (0.001f * (acc->node_count - wind_index)) / (acc->node_count / 2)) * rand_unit() -
+                                0.001f);
                     }
                     phase = wind_index / 4;
-                    wind_node->vel.z += start_weight * (0.0006f * mathutil_sin((-32768.0f + (65536.0f * ((phase + game_frame_count) % 39)) / 39.0f)));
+                    wind_node->vel.z += start_weight *
+                        (0.0006f * mathutil_sin((-32768.0f + (65536.0f * ((phase + game_frame_count) % 39)) / 39.0f)));
                     wind_node->vel.z += end_weight * (0.0012f * rand_unit());
                     if (wind_index < acc->node_count / 2) {
                         wind_node->vel.y += end_weight * ((0.0015f + (0.0005f * wind_index) / (acc->node_count / 2)) * rand_unit());
                     } else {
-                        wind_node->vel.y += end_weight * ((0.0015f + (0.0005f * (acc->node_count - wind_index)) / (acc->node_count / 2)) * rand_unit());
+                        wind_node->vel.y += end_weight *
+                            ((0.0015f + (0.0005f * (acc->node_count - wind_index)) / (acc->node_count / 2)) * rand_unit());
                     }
-                    wind_node->vel.x += end_weight * (0.0006f * mathutil_sin((-32768.0f + (65536.0f * ((phase + game_frame_count) % 29)) / 29.0f)));
+                    wind_node->vel.x += end_weight *
+                        (0.0006f * mathutil_sin((-32768.0f + (65536.0f * ((phase + game_frame_count) % 29)) / 29.0f)));
                 }
             }
         } else {
@@ -8538,7 +8566,8 @@ s16 ax_get_default_part_or_car(s16 value) {
     }
 }
 
-void ax_get_random_parts_and_car(u8 *body0, u8 *body1, u8 *body2, u8 *cockpit0, u8 *cockpit1, u8 *cockpit2, u8 *booster0, u8 *booster1, u8 *booster2, u8 *car) {
+void ax_get_random_parts_and_car(u8 *body0, u8 *body1, u8 *body2, u8 *cockpit0, u8 *cockpit1, u8 *cockpit2, u8 *booster0,
+    u8 *booster1, u8 *booster2, u8 *car) {
     *body0 = rand15() % 10;
     *body1 = (*body0 + 1) % 10;
     *body2 = (*body0 + 2) % 10;

@@ -288,7 +288,8 @@ u32 av_disp_calc_tex_size(AvTextureList *list) {
             if (texture_entry->maxLod != -1 && texture_entry->maxLod < maxLod) {
                 maxLod = texture_entry->maxLod;
             }
-            total += GXGetTexBufferSize(texture_entry->width, texture_entry->height, texture_entry->flags & AV_TEXTURE_FORMAT, maxLod != 0, maxLod);
+            total += GXGetTexBufferSize(
+                texture_entry->width, texture_entry->height, texture_entry->flags & AV_TEXTURE_FORMAT, maxLod != 0, maxLod);
         }
     }
     return total;

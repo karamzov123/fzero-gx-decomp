@@ -951,7 +951,8 @@ static inline void replay_get_part_ids(u8 *out, void *machine_record) {
     out[2] = record->parts[2].id;
 }
 
-void replay_unpack_header(u8 *stream, u8 *course_id, u8 *cars, u8 *human_count, u8 *race_mode, u8 *class_id, u8 *racer_count, u8 *has_records, u8 *part_ids) {
+void replay_unpack_header(u8 *stream, u8 *course_id, u8 *cars, u8 *human_count, u8 *race_mode, u8 *class_id, u8 *racer_count,
+    u8 *has_records, u8 *part_ids) {
     u32 pos = 8;
     u8 version;
     u8 id;

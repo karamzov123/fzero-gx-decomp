@@ -37,7 +37,8 @@ extern void GXSetNumTevStages(u8 count);
 extern void GXSetNumTexGens(u8 count);
 extern void GXSetPointSize(u8 pointSize, u32 texOffsets);
 extern void GXSetScissor(u32 left, u32 top, u32 width, u32 height);
-extern void GXSetTevIndirect(u32 tev_stage, u32 ind_stage, u32 format, u32 bias_sel, u32 matrix_sel, u32 wrap_s, u32 wrap_t, u8 add_prev, u8 utc_lod, u32 alpha_sel);
+extern void GXSetTevIndirect(u32 tev_stage, u32 ind_stage, u32 format, u32 bias_sel, u32 matrix_sel, u32 wrap_s, u32 wrap_t,
+    u8 add_prev, u8 utc_lod, u32 alpha_sel);
 extern void GXSetTevKAlphaSel(u32 stage, u32 sel);
 extern void GXSetTevKColorSel(u32 stage, u32 sel);
 extern void GXSetTevOrder(u32 stage, u32 coord, u32 map, u32 color);

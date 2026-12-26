@@ -2526,7 +2526,8 @@ StoryTrigger story_mode_chapter6_start_triggers[5] = {
 
 StoryTrigger story_mode_chapter6_race_triggers[VERSION_SELECT(468, 468, 465)] = {
     {SCRIPT_ONCE, IF_FLAG, SCRIPT_ALWAYS, 1},
-        {SCRIPT_DO, DO_FLAGS, FLAGS_CLEAR, (intptr_t)hud_flags, HUD_RANK | HUD_MACHINE_STOCK | HUD_SPEED | HUD_LAP_COUNT | HUD_LAP_TIME | HUD_TIME_GAP | HUD_DESTROY_COUNT | HUD_TIME_LEFT},
+        {SCRIPT_DO, DO_FLAGS, FLAGS_CLEAR, (intptr_t)hud_flags,
+            HUD_RANK | HUD_MACHINE_STOCK | HUD_SPEED | HUD_LAP_COUNT | HUD_LAP_TIME | HUD_TIME_GAP | HUD_DESTROY_COUNT | HUD_TIME_LEFT},
         {SCRIPT_DO, DO_FLAGS, FLAGS_SET, (intptr_t)hud_flags, HUD_STORY_SPEED | HUD_STORY_DISTANCE | HUD_STORY_ACCEL_ON},
         {SCRIPT_DO, DO_TIMER, TIMER_SET, 1, 30},
         {SCRIPT_DO, DO_HUD_SOURCE, HUD_SOURCE_SPEED, 0},
@@ -3590,19 +3591,30 @@ const StoryChapter story_mode_chapters[10] = {
         },
 #endif
 #if VERSION == VERSION_PAL
-        {"/bc3f7fff/Black Shadow/bcffffff/ failed in his last bid to win the Grand Prix,\nand has now incurred the wrath of an evil villain...",
-         "/bc3f7fff/Black Shadow/bcffffff/ versagte bei seinem letzten Versuch, den Grand Prix zu gewinnen.\nDadurch hat er den Zorn eines b\366sartigen Wesens auf sich gezogen...",
-         "/bc3f7fff/Black Shadow/bcffffff/ a \351chou\351 dans sa derni\350re tentative de gagner le Grand Prix,\nil doit maintenant affronter la col\350re du mal personnifi\351...",
-         "/bc3f7fff/Black Shadow/bcffffff/ fracas\363 en su intento de ganar el \372ltimo Grand Prix,\nprovocando as\355 la ira de un malvado villano...",
-         "Il tentativo di /bc3f7fff/Black Shadow/bcffffff/ di vincere il Gran Premio \350 fallito.\nPer questo si \350 attirato le ire di un malvagio criminale..."},
+        {"/bc3f7fff/Black Shadow/bcffffff/ failed in his last bid to win the Grand Prix,\n"
+            "and has now incurred the wrath of an evil villain...",
+         "/bc3f7fff/Black Shadow/bcffffff/ versagte bei seinem letzten Versuch, den Grand Prix zu gewinnen.\n"
+         "Dadurch hat er den Zorn eines b\366sartigen Wesens auf sich gezogen...",
+         "/bc3f7fff/Black Shadow/bcffffff/ a \351chou\351 dans sa derni\350re tentative de gagner le Grand Prix,\n"
+         "il doit maintenant affronter la col\350re du mal personnifi\351...",
+         "/bc3f7fff/Black Shadow/bcffffff/ fracas\363 en su intento de ganar el \372ltimo Grand Prix,\n"
+         "provocando as\355 la ira de un malvado villano...",
+         "Il tentativo di /bc3f7fff/Black Shadow/bcffffff/ di vincere il Gran Premio \350 fallito.\n"
+         "Per questo si \350 attirato le ire di un malvagio criminale..."},
 #elif VERSION == VERSION_JPN
-        {"\203O\203\211\203\223\203v\203\212\227D[\202\344\202\244 ]\217\237[\202\265\202\345\202\244]\202\360\223\246[\202\314\202\252]\202\265\202\275/bc3f7fff/\203u\203\211\203b\203N\203V\203\203\203h\201[/bcffffff/\202\315\n\213\260[\202\250\202\273]\202\353\202\265\202\242\221\212[\202\240\202\242]\216\350[\202\304]\202\251\202\347\224\261[\202\316\202\302]\202\360\216\363[\202\244]\202\257\202\346\202\244\202\306\202\265\202\304\202\242\202\275\201c"},
+        {"\203O\203\211\203\223\203v\203\212\227D[\202\344\202\244 ]\217\237[\202\265\202\345\202\244]\202\360\223\246[\202\314\202\252]\202\265\202\275/bc3f7fff/\203u\203\211\203b\203N\203V\203\203\203h\201[/bcffffff/\202\315\n"
+            "\213\260[\202\250\202\273]\202\353\202\265\202\242\221\212[\202\240\202\242]\216\350[\202\304]\202\251\202\347\224\261[\202\316\202\302]\202\360\216\363[\202\244]\202\257\202\346\202\244\202\306\202\265\202\304\202\242\202\275\201c"},
 #else
-        {"/bc3f7fff/Black Shadow/bcffffff/ failed in his last bid to win the Grand Prix,\nand has now incurred the wrath of an evil villain...",
-         "/bc3f7fff/Black Shadow/bcffffff/ failed in his last bid to win the Grand Prix,\nand has now incurred the wrath of an evil villain...",
-         "/bc3f7fff/Black Shadow/bcffffff/ failed in his last bid to win the Grand Prix,\nand has now incurred the wrath of an evil villain...",
-         "/bc3f7fff/Black Shadow/bcffffff/ failed in his last bid to win the Grand Prix,\nand has now incurred the wrath of an evil villain...",
-         "/bc3f7fff/Black Shadow/bcffffff/ failed in his last bid to win the Grand Prix,\nand has now incurred the wrath of an evil villain..."},
+        {"/bc3f7fff/Black Shadow/bcffffff/ failed in his last bid to win the Grand Prix,\n"
+            "and has now incurred the wrath of an evil villain...",
+         "/bc3f7fff/Black Shadow/bcffffff/ failed in his last bid to win the Grand Prix,\n"
+         "and has now incurred the wrath of an evil villain...",
+         "/bc3f7fff/Black Shadow/bcffffff/ failed in his last bid to win the Grand Prix,\n"
+         "and has now incurred the wrath of an evil villain...",
+         "/bc3f7fff/Black Shadow/bcffffff/ failed in his last bid to win the Grand Prix,\n"
+         "and has now incurred the wrath of an evil villain...",
+         "/bc3f7fff/Black Shadow/bcffffff/ failed in his last bid to win the Grand Prix,\n"
+         "and has now incurred the wrath of an evil villain..."},
 #endif
     },
     {
@@ -3623,7 +3635,8 @@ const StoryChapter story_mode_chapters[10] = {
          "/bc7fffff/Chapter 1/bcffffff/     Captain Falcon Trains"},
 #endif
         {"movie/story01A", "movie/story01B"},
-        {story_mode_chapter1_config_triggers, story_mode_chapter1_setup_triggers, story_mode_chapter1_start_triggers, story_mode_chapter1_race_triggers},
+        {story_mode_chapter1_config_triggers, story_mode_chapter1_setup_triggers, story_mode_chapter1_start_triggers,
+            story_mode_chapter1_race_triggers},
         "MUTE CITY\nVIRTUAL CIRCUIT",
 #if VERSION == VERSION_PAL
         {
@@ -3636,18 +3649,24 @@ const StoryChapter story_mode_chapters[10] = {
             {"Ramassez toutes les /bc00ffff/capsules/bcffffff/ et terminez \nen moins de /bc00ffff/80 secondes/bcffffff/!",
              "Ramassez toutes les /bc00ffff/capsules/bcffffff/ et terminez \nen moins de /bc00ffff/60 secondes/bcffffff/!",
              "Ramassez toutes les /bc00ffff/capsules/bcffffff/ et terminez \nen moins de /bc00ffff/60 secondes/bcffffff/!"},
-            {"\241Consigue todas las /bc00ffff/c\341psulas/bcffffff/ del circuito y \nllega a la meta en menos de /bc00ffff/80 segundos/bcffffff/!",
-             "\241Consigue todas las /bc00ffff/c\341psulas/bcffffff/ del circuito y \nllega a la meta en menos de /bc00ffff/60 segundos/bcffffff/!",
-             "\241Consigue todas las /bc00ffff/c\341psulas/bcffffff/ del circuito y \nllega a la meta en menos de /bc00ffff/60 segundos/bcffffff/!"},
+            {"\241Consigue todas las /bc00ffff/c\341psulas/bcffffff/ del circuito y \n"
+                "llega a la meta en menos de /bc00ffff/80 segundos/bcffffff/!",
+             "\241Consigue todas las /bc00ffff/c\341psulas/bcffffff/ del circuito y \n"
+             "llega a la meta en menos de /bc00ffff/60 segundos/bcffffff/!",
+             "\241Consigue todas las /bc00ffff/c\341psulas/bcffffff/ del circuito y \n"
+             "llega a la meta en menos de /bc00ffff/60 segundos/bcffffff/!"},
             {"Raccogli tutte le /bc00ffff/capsule/bcffffff/ in pista e \narriva entro /bc00ffff/80 secondi/bcffffff/!",
              "Raccogli tutte le /bc00ffff/capsule/bcffffff/ in pista e \narriva entro /bc00ffff/60 secondi/bcffffff/!",
              "Raccogli tutte le /bc00ffff/capsule/bcffffff/ in pista e \narriva entro /bc00ffff/60 secondi/bcffffff/!"},
         },
 #elif VERSION == VERSION_JPN
         {
-            {"\203R\201[\203X\217\343[\202\266\202\345\202\244]\202\314/bcffcc00/\203J\203v\203Z\203\213/bcffffff/\202\360 \202\267\202\327\202\304\203Q\203b\203g\202\265\202\304\n/bc00ffff/80\225b[\202\321\202\345\202\244]/bcffffff/ \210\310[\202\242]\223\340[\202\310\202\242]\202\311 \203S\201[\203\213\202\271\202\346\201I",
-             "\203R\201[\203X\217\343[\202\266\202\345\202\244]\202\314/bcffcc00/\203J\203v\203Z\203\213/bcffffff/\202\360 \202\267\202\327\202\304\203Q\203b\203g\202\265\202\304\n/bc00ffff/60\225b[\202\321\202\345\202\244]/bcffffff/ \210\310[\202\242]\223\340[\202\310\202\242]\202\311 \203S\201[\203\213\202\271\202\346\201I",
-             "\203R\201[\203X\217\343[\202\266\202\345\202\244]\202\314/bcffcc00/\203J\203v\203Z\203\213/bcffffff/\202\360 \202\267\202\327\202\304\203Q\203b\203g\202\265\202\304\n/bc00ffff/60\225b[\202\321\202\345\202\244]/bcffffff/ \210\310[\202\242]\223\340[\202\310\202\242]\202\311 \203S\201[\203\213\202\271\202\346\201I"},
+            {"\203R\201[\203X\217\343[\202\266\202\345\202\244]\202\314/bcffcc00/\203J\203v\203Z\203\213/bcffffff/\202\360 \202\267\202\327\202\304\203Q\203b\203g\202\265\202\304\n"
+                "/bc00ffff/80\225b[\202\321\202\345\202\244]/bcffffff/ \210\310[\202\242]\223\340[\202\310\202\242]\202\311 \203S\201[\203\213\202\271\202\346\201I",
+             "\203R\201[\203X\217\343[\202\266\202\345\202\244]\202\314/bcffcc00/\203J\203v\203Z\203\213/bcffffff/\202\360 \202\267\202\327\202\304\203Q\203b\203g\202\265\202\304\n"
+             "/bc00ffff/60\225b[\202\321\202\345\202\244]/bcffffff/ \210\310[\202\242]\223\340[\202\310\202\242]\202\311 \203S\201[\203\213\202\271\202\346\201I",
+             "\203R\201[\203X\217\343[\202\266\202\345\202\244]\202\314/bcffcc00/\203J\203v\203Z\203\213/bcffffff/\202\360 \202\267\202\327\202\304\203Q\203b\203g\202\265\202\304\n"
+             "/bc00ffff/60\225b[\202\321\202\345\202\244]/bcffffff/ \210\310[\202\242]\223\340[\202\310\202\242]\202\311 \203S\201[\203\213\202\271\202\346\201I"},
         },
 #else
         {
@@ -3675,7 +3694,8 @@ const StoryChapter story_mode_chapters[10] = {
          "So\361ando con ganar otro t\355tulo, /bcffff00/Falcon/bcffffff/ \nentrena incansablemente en su base...",
          "/bcffff00/Falcon/bcffffff/, alla ricerca di un'altra vittoria, si \350 \nallenato costantemente nella sua base..."},
 #elif VERSION == VERSION_JPN
-        {"\203O\203\211\203\223\203v\203\212\230A[\202\352\202\361 ]\221\261[\202\274\202\255 ]\227D[\202\344\202\244 ]\217\237[\202\265\202\345\202\244]\202\360\221_[\202\313\202\347]\202\244/bcffff00/\203t\203@\203\213\203R\203\223/bcffffff/\202\315\n\224\351[\202\320]\226\247[\202\335\202\302]\212\356[\202\253]\222n[\202\277]\202\305\227\373[\202\352\202\361 ]\217K[\202\265\202\343\202\244]\202\360\220\317[\202\302]\202\335\217d[\202\251\202\263]\202\313\202\304\202\242\202\275\201c"},
+        {"\203O\203\211\203\223\203v\203\212\230A[\202\352\202\361 ]\221\261[\202\274\202\255 ]\227D[\202\344\202\244 ]\217\237[\202\265\202\345\202\244]\202\360\221_[\202\313\202\347]\202\244/bcffff00/\203t\203@\203\213\203R\203\223/bcffffff/\202\315\n"
+            "\224\351[\202\320]\226\247[\202\335\202\302]\212\356[\202\253]\222n[\202\277]\202\305\227\373[\202\352\202\361 ]\217K[\202\265\202\343\202\244]\202\360\220\317[\202\302]\202\335\217d[\202\251\202\263]\202\313\202\304\202\242\202\275\201c"},
 #else
         {"Craving another title, /bcffff00/Falcon/bcffffff/ has\ntrained tirelessly at his base...",
          "Craving another title, /bcffff00/Falcon/bcffffff/ has\ntrained tirelessly at his base...",
@@ -3702,7 +3722,8 @@ const StoryChapter story_mode_chapters[10] = {
          "/bc7fffff/Chapter 2/bcffffff/     Goroh: The Vengeful Samurai"},
 #endif
         {"movie/story02A", "movie/story02B"},
-        {story_mode_chapter2_config_triggers, story_mode_chapter2_setup_triggers, story_mode_chapter2_start_triggers, story_mode_chapter2_race_triggers},
+        {story_mode_chapter2_config_triggers, story_mode_chapter2_setup_triggers, story_mode_chapter2_start_triggers,
+            story_mode_chapter2_race_triggers},
         "UNDER\nCONSTRUCTION",
 #if VERSION == VERSION_PAL
         {
@@ -3724,9 +3745,12 @@ const StoryChapter story_mode_chapters[10] = {
         },
 #elif VERSION == VERSION_JPN
         {
-            {"/bcff7fff/\203T\203\200\203\211\203C\203S\203\215\201[/bcffffff/\202\346\202\350\220\346[\202\263\202\253]\202\311\n\203S\201[\203\213\202\311\202\275\202\307\202\350\222\205[\202\302]\202\257\201I",
-             "/bcff7fff/\203T\203\200\203\211\203C\203S\203\215\201[/bcffffff/\202\346\202\350\220\346[\202\263\202\253]\202\311\n\203S\201[\203\213\202\311\202\275\202\307\202\350\222\205[\202\302]\202\257\201I",
-             "/bcff7fff/\203T\203\200\203\211\203C\203S\203\215\201[/bcffffff/\202\346\202\350\220\346[\202\263\202\253]\202\311\n\203S\201[\203\213\202\311\202\275\202\307\202\350\222\205[\202\302]\202\257\201I"},
+            {"/bcff7fff/\203T\203\200\203\211\203C\203S\203\215\201[/bcffffff/\202\346\202\350\220\346[\202\263\202\253]\202\311\n"
+                "\203S\201[\203\213\202\311\202\275\202\307\202\350\222\205[\202\302]\202\257\201I",
+             "/bcff7fff/\203T\203\200\203\211\203C\203S\203\215\201[/bcffffff/\202\346\202\350\220\346[\202\263\202\253]\202\311\n"
+             "\203S\201[\203\213\202\311\202\275\202\307\202\350\222\205[\202\302]\202\257\201I",
+             "/bcff7fff/\203T\203\200\203\211\203C\203S\203\215\201[/bcffffff/\202\346\202\350\220\346[\202\263\202\253]\202\311\n"
+             "\203S\201[\203\213\202\311\202\275\202\307\202\350\222\205[\202\302]\202\257\201I"},
         },
 #else
         {
@@ -3754,7 +3778,8 @@ const StoryChapter story_mode_chapters[10] = {
          "/bcffff00/Falcon/bcffffff/ persigue a un bandido por el \ndesierto y cae en una emboscada...",
          "/bcffff00/Falcon/bcffffff/ insegue un ricercato nel \ndeserto e cade in un agguato..."},
 #elif VERSION == VERSION_JPN
-        {"\217\334[\202\265\202\345\202\244]\213\340[ \202\253\202\361]\216\361[ \202\255\202\321]\202\360\222\307[\202\250]\202\301\202\304\215r[\202\261\202\244]\226\354[\202\342]\202\326\214\374[\202\336]\202\251\202\301\202\275/bcffff00/\203t\203@\203\213\203R\203\223/bcffffff/\202\315\n\210\253[\202\240\202\255 ]\226\274[\202\335\202\345\202\244]\215\202[ \202\275\202\251]\202\242\211F[\202\244\202\277]\222\210[\202\343\202\244]\223\220[\202\306\202\244]\221\257[\202\274\202\255]\222c[\202\276\202\361]\202\311\210\315[\202\251\202\261]\202\334\202\352\202\304\202\265\202\334\202\244\201c"},
+        {"\217\334[\202\265\202\345\202\244]\213\340[ \202\253\202\361]\216\361[ \202\255\202\321]\202\360\222\307[\202\250]\202\301\202\304\215r[\202\261\202\244]\226\354[\202\342]\202\326\214\374[\202\336]\202\251\202\301\202\275/bcffff00/\203t\203@\203\213\203R\203\223/bcffffff/\202\315\n"
+            "\210\253[\202\240\202\255 ]\226\274[\202\335\202\345\202\244]\215\202[ \202\275\202\251]\202\242\211F[\202\244\202\277]\222\210[\202\343\202\244]\223\220[\202\306\202\244]\221\257[\202\274\202\255]\222c[\202\276\202\361]\202\311\210\315[\202\251\202\261]\202\334\202\352\202\304\202\265\202\334\202\244\201c"},
 #else
         {"/bcffff00/Falcon/bcffffff/ chases a bounty into the\nwastes and lands in an ambush...",
          "/bcffff00/Falcon/bcffffff/ chases a bounty into the\nwastes and lands in an ambush...",
@@ -3781,7 +3806,8 @@ const StoryChapter story_mode_chapters[10] = {
          "/bc7fffff/Chapter 3/bcffffff/     High Stakes in Mute City"},
 #endif
         {"movie/story03A", "movie/story03B"},
-        {story_mode_chapter3_config_triggers, story_mode_chapter3_setup_triggers, story_mode_chapter3_start_triggers, story_mode_chapter3_race_triggers},
+        {story_mode_chapter3_config_triggers, story_mode_chapter3_setup_triggers, story_mode_chapter3_start_triggers,
+            story_mode_chapter3_race_triggers},
         "UNDER\nCONSTRUCTION",
 #if VERSION == VERSION_PAL
         {
@@ -3829,11 +3855,13 @@ const StoryChapter story_mode_chapters[10] = {
 #if VERSION == VERSION_PAL
         {"After dealing with /bcff7fff/Goroh/bcffffff/, /bcffff00/Falcon/bcffffff/\nvisits a club to try to relax...",
          "Nach der Auseinandersetzung mit /bcff7fff/Goroh/bcffffff/ \nsucht /bcffff00/Falcon/bcffffff/ in einem Club Entspannung...",
-         "Apr\350s son accrochage avec /bcff7fff/Goroh/bcffffff/, /bcffff00/Falcon/bcffffff/ se \nrend dans un bar pour tenter de se d\351tendre...",
+         "Apr\350s son accrochage avec /bcff7fff/Goroh/bcffffff/, /bcffff00/Falcon/bcffffff/ se \n"
+         "rend dans un bar pour tenter de se d\351tendre...",
          "Despu\351s de ocuparse de /bcff7fff/Goroh/bcffffff/, /bcffff00/Falcon/bcffffff/ \nva a un bar a relajarse un poco...",
          "/bcffff00/Falcon/bcffffff/, dopo aver sistemato /bcff7fff/Goroh/bcffffff/, \nprova a rilassarsi in un club..."},
 #elif VERSION == VERSION_JPN
-        {"/bcff7fff/\203T\203\200\203\211\203C\203S\203\215\201[/bcffffff/\202\314\216\327[\202\266\202\341]\226\202[\202\334]\202\305\217\334[\202\265\202\345\202\244]\213\340[ \202\253\202\361]\216\361[ \202\255\202\321]\202\360\223\246[\202\311]\202\252\202\265\202\275\n/bcffff00/\203t\203@\203\213\203R\203\223/bcffffff/\202\315 \213C[\202\253]\225\252[\202\324\202\361]\223][\202\304\202\361]\212\267[\202\251\202\361]\202\311 \202\240\202\351\223X[\202\335\202\271]\202\311\223\374[\202\315\202\242]\202\301\202\275\201c"},
+        {"/bcff7fff/\203T\203\200\203\211\203C\203S\203\215\201[/bcffffff/\202\314\216\327[\202\266\202\341]\226\202[\202\334]\202\305\217\334[\202\265\202\345\202\244]\213\340[ \202\253\202\361]\216\361[ \202\255\202\321]\202\360\223\246[\202\311]\202\252\202\265\202\275\n"
+            "/bcffff00/\203t\203@\203\213\203R\203\223/bcffffff/\202\315 \213C[\202\253]\225\252[\202\324\202\361]\223][\202\304\202\361]\212\267[\202\251\202\361]\202\311 \202\240\202\351\223X[\202\335\202\271]\202\311\223\374[\202\315\202\242]\202\301\202\275\201c"},
 #else
         {"After dealing with /bcff7fff/Goroh/bcffffff/, /bcffff00/Falcon/bcffffff/\nvisits a club to try to relax...",
          "After dealing with /bcff7fff/Goroh/bcffffff/, /bcffff00/Falcon/bcffffff/\nvisits a club to try to relax...",
@@ -3860,7 +3888,8 @@ const StoryChapter story_mode_chapters[10] = {
          "/bc7fffff/Chapter 4/bcffffff/     Challenge of the Bloody Chain"},
 #endif
         {"movie/story04A", "movie/story04B"},
-        {story_mode_chapter4_config_triggers, story_mode_chapter4_setup_triggers, story_mode_chapter4_start_triggers, story_mode_chapter4_race_triggers},
+        {story_mode_chapter4_config_triggers, story_mode_chapter4_setup_triggers, story_mode_chapter4_start_triggers,
+            story_mode_chapter4_race_triggers},
         "UNDER\nCONSTRUCTION",
 #if VERSION == VERSION_PAL
         {
@@ -3882,9 +3911,12 @@ const StoryChapter story_mode_chapters[10] = {
         },
 #elif VERSION == VERSION_JPN
         {
-            {"/bcffbf00/\203}\203C\203P\203\213\203`\203F\201[\203\223/bcffffff/\202\314\203}\203V\203\223\202\360/bc00ffff/\214\202[\202\260\202\253]\224j[\202\315]/bcffffff/\202\265\202\304\n/bc00ffff/\203g\203b\203v/bcffffff/\202\305\203`\203F\203b\203N\203|\203C\203\223\203g\202\311\202\275\202\307\202\350\222\205[\202\302]\202\257\201I",
-             "/bcffbf00/\203}\203C\203P\203\213\203`\203F\201[\203\223/bcffffff/\202\314\203}\203V\203\223\202\360/bc00ffff/\214\202[\202\260\202\253]\224j[\202\315]/bcffffff/\202\265\202\304\n/bc00ffff/\203g\203b\203v/bcffffff/\202\305\203`\203F\203b\203N\203|\203C\203\223\203g\202\311\202\275\202\307\202\350\222\205[\202\302]\202\257\201I",
-             "/bcffbf00/\203}\203C\203P\203\213\203`\203F\201[\203\223/bcffffff/\202\314\203}\203V\203\223\202\360/bc00ffff/\214\202[\202\260\202\253]\224j[\202\315]/bcffffff/\202\265\202\304\n/bc00ffff/\203g\203b\203v/bcffffff/\202\305\203`\203F\203b\203N\203|\203C\203\223\203g\202\311\202\275\202\307\202\350\222\205[\202\302]\202\257\201I"},
+            {"/bcffbf00/\203}\203C\203P\203\213\203`\203F\201[\203\223/bcffffff/\202\314\203}\203V\203\223\202\360/bc00ffff/\214\202[\202\260\202\253]\224j[\202\315]/bcffffff/\202\265\202\304\n"
+                "/bc00ffff/\203g\203b\203v/bcffffff/\202\305\203`\203F\203b\203N\203|\203C\203\223\203g\202\311\202\275\202\307\202\350\222\205[\202\302]\202\257\201I",
+             "/bcffbf00/\203}\203C\203P\203\213\203`\203F\201[\203\223/bcffffff/\202\314\203}\203V\203\223\202\360/bc00ffff/\214\202[\202\260\202\253]\224j[\202\315]/bcffffff/\202\265\202\304\n"
+             "/bc00ffff/\203g\203b\203v/bcffffff/\202\305\203`\203F\203b\203N\203|\203C\203\223\203g\202\311\202\275\202\307\202\350\222\205[\202\302]\202\257\201I",
+             "/bcffbf00/\203}\203C\203P\203\213\203`\203F\201[\203\223/bcffffff/\202\314\203}\203V\203\223\202\360/bc00ffff/\214\202[\202\260\202\253]\224j[\202\315]/bcffffff/\202\265\202\304\n"
+             "/bc00ffff/\203g\203b\203v/bcffffff/\202\305\203`\203F\203b\203N\203|\203C\203\223\203g\202\311\202\275\202\307\202\350\222\205[\202\302]\202\257\201I"},
         },
 #else
         {
@@ -3908,11 +3940,13 @@ const StoryChapter story_mode_chapters[10] = {
 #if VERSION == VERSION_PAL
         {"A nasty crew stalls /bcffff00/Falcon/bcffffff/ in his\nquest to stop /bc3f7fff/Black Shadow/bcffffff/...",
          "Eine gef\344hrliche Bande h\344lt /bcffff00/Falcon/bcffffff/ bei \nseiner Suche nach /bc3f7fff/Black Shadow/bcffffff/ auf...",
-         "Une bande de truands vient ralentir /bcffff00/Falcon/bcffffff/ dans \nsa tentative de stopper /bc3f7fff/Black Shadow/bcffffff/...",
+         "Une bande de truands vient ralentir /bcffff00/Falcon/bcffffff/ dans \n"
+         "sa tentative de stopper /bc3f7fff/Black Shadow/bcffffff/...",
          "Una banda molesta a /bcffff00/Falcon/bcffffff/ mientras \npersigue a /bc3f7fff/Black Shadow/bcffffff/...",
          "Una banda di criminali frena /bcffff00/Falcon/bcffffff/ mentre \ncerca di bloccare /bc3f7fff/Black Shadow/bcffffff/..."},
 #elif VERSION == VERSION_JPN
-        {"/bc3f7fff/\203u\203\211\203b\203N\203V\203\203\203h\201[/bcffffff/\202\314\224j[\202\315]\211\363[\202\251\202\242]\212\210[\202\251\202\302]\223\256[\202\307\202\244]\202\360\216~[\202\306]\202\337\202\346\202\244\202\306\213}[\202\242\202\273]\202\256\n/bcffff00/\203t\203@\203\213\203R\203\223/bcffffff/\202\360\216\327[\202\266\202\341]\226\202[\202\334]\202\267\202\351\216\322[\202\340\202\314]\202\275\202\277\202\252\214\273[\202\240\202\347\202\355]\202\352\202\351\201c"},
+        {"/bc3f7fff/\203u\203\211\203b\203N\203V\203\203\203h\201[/bcffffff/\202\314\224j[\202\315]\211\363[\202\251\202\242]\212\210[\202\251\202\302]\223\256[\202\307\202\244]\202\360\216~[\202\306]\202\337\202\346\202\244\202\306\213}[\202\242\202\273]\202\256\n"
+            "/bcffff00/\203t\203@\203\213\203R\203\223/bcffffff/\202\360\216\327[\202\266\202\341]\226\202[\202\334]\202\267\202\351\216\322[\202\340\202\314]\202\275\202\277\202\252\214\273[\202\240\202\347\202\355]\202\352\202\351\201c"},
 #else
         {"A nasty crew stalls /bcffff00/Falcon/bcffffff/ in his\nquest to stop /bc3f7fff/Black Shadow/bcffffff/...",
          "A nasty crew stalls /bcffff00/Falcon/bcffffff/ in his\nquest to stop /bc3f7fff/Black Shadow/bcffffff/...",
@@ -3939,7 +3973,8 @@ const StoryChapter story_mode_chapters[10] = {
          "/bc7fffff/Chapter 5/bcffffff/     Save Jody!"},
 #endif
         {"movie/story05A", "movie/story05B"},
-        {story_mode_chapter5_config_triggers, story_mode_chapter5_setup_triggers, story_mode_chapter5_start_triggers, story_mode_chapter5_race_triggers},
+        {story_mode_chapter5_config_triggers, story_mode_chapter5_setup_triggers, story_mode_chapter5_start_triggers,
+            story_mode_chapter5_race_triggers},
         "UNDER\nCONSTRUCTION",
 #if VERSION == VERSION_PAL
         {
@@ -3961,9 +3996,12 @@ const StoryChapter story_mode_chapters[10] = {
         },
 #elif VERSION == VERSION_JPN
         {
-            {"\224\255[\202\315\202\302]\223d[\202\305\202\361]\217\212[\202\265\202\345]\202\252\224\232[\202\316\202\255]\224\255[\202\315\202\302]\202\265\202\304\202\265\202\334\202\244\201I\n/bc00ffff/50\225b[\202\321\202\345\202\244]/bcffffff/ \210\310[\202\242]\223\340[\202\310\202\242]\202\311/bcffff7f/\222E[\202\276\202\301 ]\217o[\202\265\202\343\202\302]/bcffffff/\202\271\202\346\201I",
-             "\224\255[\202\315\202\302]\223d[\202\305\202\361]\217\212[\202\265\202\345]\202\252\224\232[\202\316\202\255]\224\255[\202\315\202\302]\202\265\202\304\202\265\202\334\202\244\201I\n/bc00ffff/45\225b[\202\321\202\345\202\244]/bcffffff/ \210\310[\202\242]\223\340[\202\310\202\242]\202\311/bcffff7f/\222E[\202\276\202\301 ]\217o[\202\265\202\343\202\302]/bcffffff/\202\271\202\346\201I",
-             "\224\255[\202\315\202\302]\223d[\202\305\202\361]\217\212[\202\265\202\345]\202\252\224\232[\202\316\202\255]\224\255[\202\315\202\302]\202\265\202\304\202\265\202\334\202\244\201I\n/bc00ffff/40\225b[\202\321\202\345\202\244]/bcffffff/ \210\310[\202\242]\223\340[\202\310\202\242]\202\311/bcffff7f/\222E[\202\276\202\301 ]\217o[\202\265\202\343\202\302]/bcffffff/\202\271\202\346\201I"},
+            {"\224\255[\202\315\202\302]\223d[\202\305\202\361]\217\212[\202\265\202\345]\202\252\224\232[\202\316\202\255]\224\255[\202\315\202\302]\202\265\202\304\202\265\202\334\202\244\201I\n"
+                "/bc00ffff/50\225b[\202\321\202\345\202\244]/bcffffff/ \210\310[\202\242]\223\340[\202\310\202\242]\202\311/bcffff7f/\222E[\202\276\202\301 ]\217o[\202\265\202\343\202\302]/bcffffff/\202\271\202\346\201I",
+             "\224\255[\202\315\202\302]\223d[\202\305\202\361]\217\212[\202\265\202\345]\202\252\224\232[\202\316\202\255]\224\255[\202\315\202\302]\202\265\202\304\202\265\202\334\202\244\201I\n"
+             "/bc00ffff/45\225b[\202\321\202\345\202\244]/bcffffff/ \210\310[\202\242]\223\340[\202\310\202\242]\202\311/bcffff7f/\222E[\202\276\202\301 ]\217o[\202\265\202\343\202\302]/bcffffff/\202\271\202\346\201I",
+             "\224\255[\202\315\202\302]\223d[\202\305\202\361]\217\212[\202\265\202\345]\202\252\224\232[\202\316\202\255]\224\255[\202\315\202\302]\202\265\202\304\202\265\202\334\202\244\201I\n"
+             "/bc00ffff/40\225b[\202\321\202\345\202\244]/bcffffff/ \210\310[\202\242]\223\340[\202\310\202\242]\202\311/bcffff7f/\222E[\202\276\202\301 ]\217o[\202\265\202\343\202\302]/bcffffff/\202\271\202\346\201I"},
         },
 #else
         {
@@ -3991,7 +4029,8 @@ const StoryChapter story_mode_chapters[10] = {
          "La Federaci\363n llega para echar una mano, \npero cae en manos del villano...",
          "La Federazione prova a dare una mano, \nsolo per cadere in una trappola..."},
 #elif VERSION == VERSION_JPN
-        {"\217P[\202\250\202\273]\202\355\202\352\202\275\222n[\202\277]\210\346[\202\242\202\253]\202\311\223\236[\202\306\202\244 ]\222\205[\202\277\202\341\202\255]\202\265\202\275/bcffff00/\203t\203@\203\213\203R\203\223/bcffffff/\202\276\202\301\202\275\202\252\n\213~[\202\253\202\343\202\244]\217\225[ \202\266\202\345]\202\311\227\210[\202\253]\202\304\202\242\202\275\213\342[\202\254\202\361]\211\315[\202\252]\211F[\202\244\202\277]\222\210[\202\343\202\244]\230A[\202\352\202\361]\226M[\202\333\202\244]\202\315\221S[\202\272\202\361]\226\305[\202\337\202\302]\202\265\202\304\202\242\202\275\201c"},
+        {"\217P[\202\250\202\273]\202\355\202\352\202\275\222n[\202\277]\210\346[\202\242\202\253]\202\311\223\236[\202\306\202\244 ]\222\205[\202\277\202\341\202\255]\202\265\202\275/bcffff00/\203t\203@\203\213\203R\203\223/bcffffff/\202\276\202\301\202\275\202\252\n"
+            "\213~[\202\253\202\343\202\244]\217\225[ \202\266\202\345]\202\311\227\210[\202\253]\202\304\202\242\202\275\213\342[\202\254\202\361]\211\315[\202\252]\211F[\202\244\202\277]\222\210[\202\343\202\244]\230A[\202\352\202\361]\226M[\202\333\202\244]\202\315\221S[\202\272\202\361]\226\305[\202\337\202\302]\202\265\202\304\202\242\202\275\201c"},
 #else
         {"The Federation arrived to help out,\nonly to fall prey to the villain...",
          "The Federation arrived to help out,\nonly to fall prey to the villain...",
@@ -4018,7 +4057,8 @@ const StoryChapter story_mode_chapters[10] = {
          "/bc7fffff/Chapter 6/bcffffff/     Black Shadow's Trap"},
 #endif
         {"movie/story06A", "movie/story06B"},
-        {story_mode_chapter6_config_triggers, story_mode_chapter6_setup_triggers, story_mode_chapter6_start_triggers, story_mode_chapter6_race_triggers},
+        {story_mode_chapter6_config_triggers, story_mode_chapter6_setup_triggers, story_mode_chapter6_start_triggers,
+            story_mode_chapter6_race_triggers},
         "UNDER\nCONSTRUCTION",
 #if VERSION == VERSION_PAL
         {
@@ -4040,9 +4080,12 @@ const StoryChapter story_mode_chapters[10] = {
         },
 #elif VERSION == VERSION_JPN
         {
-            {"\221\254[\202\273\202\255]\223x[\202\307]\202\252\227\216[\202\250]\202\277\202\351\202\306\224\232[\202\316\202\255]\224\255[\202\315\202\302]\202\267\202\351\224\232[\202\316\202\255]\222e[\202\276\202\361]\202\360\216d[\202\265]\212|[\202\251]\202\257\202\347\202\352\202\275\201I\n\216\236[\202\266]\221\254[\202\273\202\255] /bc00ffff/700\203L\203\215/bcffffff/ \210\310[\202\242]\217\343[\202\266\202\345\202\244]\202\305\221\226[\202\315\202\265]\202\350\221\261[\202\302\202\303]\202\257\202\353\201I",
-             "\221\254[\202\273\202\255]\223x[\202\307]\202\252\227\216[\202\250]\202\277\202\351\202\306\224\232[\202\316\202\255]\224\255[\202\315\202\302]\202\267\202\351\224\232[\202\316\202\255]\222e[\202\276\202\361]\202\360\216d[\202\265]\212|[\202\251]\202\257\202\347\202\352\202\275\201I\n\216\236[\202\266]\221\254[\202\273\202\255] /bc00ffff/750\203L\203\215/bcffffff/ \210\310[\202\242]\217\343[\202\266\202\345\202\244]\202\305\221\226[\202\315\202\265]\202\350\221\261[\202\302\202\303]\202\257\202\353\201I",
-             "\221\254[\202\273\202\255]\223x[\202\307]\202\252\227\216[\202\250]\202\277\202\351\202\306\224\232[\202\316\202\255]\224\255[\202\315\202\302]\202\267\202\351\224\232[\202\316\202\255]\222e[\202\276\202\361]\202\360\216d[\202\265]\212|[\202\251]\202\257\202\347\202\352\202\275\201I\n\216\236[\202\266]\221\254[\202\273\202\255] /bc00ffff/800\203L\203\215/bcffffff/ \210\310[\202\242]\217\343[\202\266\202\345\202\244]\202\305\221\226[\202\315\202\265]\202\350\221\261[\202\302\202\303]\202\257\202\353\201I"},
+            {"\221\254[\202\273\202\255]\223x[\202\307]\202\252\227\216[\202\250]\202\277\202\351\202\306\224\232[\202\316\202\255]\224\255[\202\315\202\302]\202\267\202\351\224\232[\202\316\202\255]\222e[\202\276\202\361]\202\360\216d[\202\265]\212|[\202\251]\202\257\202\347\202\352\202\275\201I\n"
+                "\216\236[\202\266]\221\254[\202\273\202\255] /bc00ffff/700\203L\203\215/bcffffff/ \210\310[\202\242]\217\343[\202\266\202\345\202\244]\202\305\221\226[\202\315\202\265]\202\350\221\261[\202\302\202\303]\202\257\202\353\201I",
+             "\221\254[\202\273\202\255]\223x[\202\307]\202\252\227\216[\202\250]\202\277\202\351\202\306\224\232[\202\316\202\255]\224\255[\202\315\202\302]\202\267\202\351\224\232[\202\316\202\255]\222e[\202\276\202\361]\202\360\216d[\202\265]\212|[\202\251]\202\257\202\347\202\352\202\275\201I\n"
+             "\216\236[\202\266]\221\254[\202\273\202\255] /bc00ffff/750\203L\203\215/bcffffff/ \210\310[\202\242]\217\343[\202\266\202\345\202\244]\202\305\221\226[\202\315\202\265]\202\350\221\261[\202\302\202\303]\202\257\202\353\201I",
+             "\221\254[\202\273\202\255]\223x[\202\307]\202\252\227\216[\202\250]\202\277\202\351\202\306\224\232[\202\316\202\255]\224\255[\202\315\202\302]\202\267\202\351\224\232[\202\316\202\255]\222e[\202\276\202\361]\202\360\216d[\202\265]\212|[\202\251]\202\257\202\347\202\352\202\275\201I\n"
+             "\216\236[\202\266]\221\254[\202\273\202\255] /bc00ffff/800\203L\203\215/bcffffff/ \210\310[\202\242]\217\343[\202\266\202\345\202\244]\202\305\221\226[\202\315\202\265]\202\350\221\261[\202\302\202\303]\202\257\202\353\201I"},
         },
 #else
         {
@@ -4065,12 +4108,16 @@ const StoryChapter story_mode_chapters[10] = {
 #endif
 #if VERSION == VERSION_PAL
         {"After saving /bcff7f3f/Jody/bcffffff/, /bcffff00/Falcon/bcffffff/ finally\ncatches up to /bc3f7fff/Black Shadow/bcffffff/...",
-         "Nachdem er /bcff7f3f/Jody/bcffffff/ retten konnte, trifft \n/bcffff00/Falcon/bcffffff/ endlich auf /bc3f7fff/Black Shadow/bcffffff/...",
-         "Apr\350s avoir sauv\351 /bcff7f3f/Jody/bcffffff/, /bcffff00/Falcon/bcffffff/ se \nretrouve face \340 /bc3f7fff/Black Shadow/bcffffff/.",
+         "Nachdem er /bcff7f3f/Jody/bcffffff/ retten konnte, trifft \n"
+         "/bcffff00/Falcon/bcffffff/ endlich auf /bc3f7fff/Black Shadow/bcffffff/...",
+         "Apr\350s avoir sauv\351 /bcff7f3f/Jody/bcffffff/, /bcffff00/Falcon/bcffffff/ se \n"
+         "retrouve face \340 /bc3f7fff/Black Shadow/bcffffff/.",
          "/bcffff00/Falcon/bcffffff/ salva a /bcff7f3f/Jody/bcffffff/ y por fin \nse enfrenta a /bc3f7fff/Black Shadow/bcffffff/...",
-         "Dopo aver salvato /bcff7f3f/Jody/bcffffff/, /bcffff00/Falcon/bcffffff/ riesce \nfinalmente a riprendere /bc3f7fff/Black Shadow/bcffffff/..."},
+         "Dopo aver salvato /bcff7f3f/Jody/bcffffff/, /bcffff00/Falcon/bcffffff/ riesce \n"
+         "finalmente a riprendere /bc3f7fff/Black Shadow/bcffffff/..."},
 #elif VERSION == VERSION_JPN
-        {"\203W\203\207\203f\203B\202\314\226\275[\202\242\202\314\202\277]\202\360\217\225[\202\275\202\267]\202\257\202\275/bcffff00/\203t\203@\203\213\203R\203\223/bcffffff/\202\315\n/bc3f7fff/\203u\203\211\203b\203N\203V\203\203\203h\201[/bcffffff/\202\360\202\302\202\242\202\311\222\307[\202\250]\202\242\202\302\202\337\202\275\201I"},
+        {"\203W\203\207\203f\203B\202\314\226\275[\202\242\202\314\202\277]\202\360\217\225[\202\275\202\267]\202\257\202\275/bcffff00/\203t\203@\203\213\203R\203\223/bcffffff/\202\315\n"
+            "/bc3f7fff/\203u\203\211\203b\203N\203V\203\203\203h\201[/bcffffff/\202\360\202\302\202\242\202\311\222\307[\202\250]\202\242\202\302\202\337\202\275\201I"},
 #else
         {"After saving Jody, /bcffff00/Falcon/bcffffff/ finally\ncatches up to /bc3f7fff/Black Shadow/bcffffff/...",
          "After saving Jody, /bcffff00/Falcon/bcffffff/ finally\ncatches up to /bc3f7fff/Black Shadow/bcffffff/...",
@@ -4097,7 +4144,8 @@ const StoryChapter story_mode_chapters[10] = {
          "/bc7fffff/Chapter 7/bcffffff/     The F-ZERO Grand Prix"},
 #endif
         {"movie/story07A", "movie/story07B"},
-        {story_mode_chapter7_config_triggers, story_mode_chapter7_setup_triggers, story_mode_chapter7_start_triggers, story_mode_chapter7_race_triggers},
+        {story_mode_chapter7_config_triggers, story_mode_chapter7_setup_triggers, story_mode_chapter7_start_triggers,
+            story_mode_chapter7_race_triggers},
         "UNDER\nCONSTRUCTION",
 #if VERSION == VERSION_PAL
         {
@@ -4149,7 +4197,8 @@ const StoryChapter story_mode_chapters[10] = {
          "Habiendo esquivado a la muerte, /bcffff00/Falcon/bcffffff/ acude \nal recinto de competici\363n de F-ZERO... ",
          "/bcffff00/Falcon/bcffffff/, scampato il pericolo, visita \ni tracciati di gara di F-ZERO..."},
 #elif VERSION == VERSION_JPN
-        {"\213\343[\202\253\202\343\202\244]\216\200[\202\265]\202\311\210\352[\202\242\202\301 ]\220\266[\202\265\202\345\202\244]\202\360\223\276[\202\246]\202\275/bcffff00/\203L\203\203\203v\203e\203\223\203t\203@\203\213\203R\203\223/bcffffff/\202\315\nF-ZERO\203O\203\211\203\223\203v\203\212\202\306\202\242\202\244\220\355[\202\271\202\361 ]\217\352[\202\266\202\345\202\244]\202\326\225\213[\202\250\202\340\202\336]\202\255\201c"},
+        {"\213\343[\202\253\202\343\202\244]\216\200[\202\265]\202\311\210\352[\202\242\202\301 ]\220\266[\202\265\202\345\202\244]\202\360\223\276[\202\246]\202\275/bcffff00/\203L\203\203\203v\203e\203\223\203t\203@\203\213\203R\203\223/bcffffff/\202\315\n"
+            "F-ZERO\203O\203\211\203\223\203v\203\212\202\306\202\242\202\244\220\355[\202\271\202\361 ]\217\352[\202\266\202\345\202\244]\202\326\225\213[\202\250\202\340\202\336]\202\255\201c"},
 #else
         {"His death averted, /bcffff00/Falcon/bcffffff/ visits\nthe F-ZERO competition grounds...",
          "His death averted, /bcffff00/Falcon/bcffffff/ visits\nthe F-ZERO competition grounds...",
@@ -4198,9 +4247,12 @@ const StoryChapter story_mode_chapters[10] = {
         },
 #elif VERSION == VERSION_JPN
         {
-            {"/bc00ff00/\203f\203X\203{\201[\203\223/bcffffff/\202\306\202\314\203o\203g\203\213\202\311\217\237[\202\265\202\345\202\244]\227\230[\202\350]\202\271\202\346\201I\n\221\212[\202\240\202\242]\216\350[\202\304]\202\346\202\350\220\346[\202\263\202\253]\202\311/bc00ffff/\203S\201[\203\213/bcffffff/\202\267\202\352\202\316\217\237[\202\251]\202\277\202\276\201I",
-             "/bc00ff00/\203f\203X\203{\201[\203\223/bcffffff/\202\306\202\314\203o\203g\203\213\202\311\217\237[\202\265\202\345\202\244]\227\230[\202\350]\202\271\202\346\201I\n\221\212[\202\240\202\242]\216\350[\202\304]\202\346\202\350\220\346[\202\263\202\253]\202\311/bc00ffff/\203S\201[\203\213/bcffffff/\202\267\202\352\202\316\217\237[\202\251]\202\277\202\276\201I",
-             "/bc00ff00/\203f\203X\203{\201[\203\223/bcffffff/\202\306\202\314\203o\203g\203\213\202\311\217\237[\202\265\202\345\202\244]\227\230[\202\350]\202\271\202\346\201I\n\221\212[\202\240\202\242]\216\350[\202\304]\202\346\202\350\220\346[\202\263\202\253]\202\311/bc00ffff/\203S\201[\203\213/bcffffff/\202\267\202\352\202\316\217\237[\202\251]\202\277\202\276\201I"},
+            {"/bc00ff00/\203f\203X\203{\201[\203\223/bcffffff/\202\306\202\314\203o\203g\203\213\202\311\217\237[\202\265\202\345\202\244]\227\230[\202\350]\202\271\202\346\201I\n"
+                "\221\212[\202\240\202\242]\216\350[\202\304]\202\346\202\350\220\346[\202\263\202\253]\202\311/bc00ffff/\203S\201[\203\213/bcffffff/\202\267\202\352\202\316\217\237[\202\251]\202\277\202\276\201I",
+             "/bc00ff00/\203f\203X\203{\201[\203\223/bcffffff/\202\306\202\314\203o\203g\203\213\202\311\217\237[\202\265\202\345\202\244]\227\230[\202\350]\202\271\202\346\201I\n"
+             "\221\212[\202\240\202\242]\216\350[\202\304]\202\346\202\350\220\346[\202\263\202\253]\202\311/bc00ffff/\203S\201[\203\213/bcffffff/\202\267\202\352\202\316\217\237[\202\251]\202\277\202\276\201I",
+             "/bc00ff00/\203f\203X\203{\201[\203\223/bcffffff/\202\306\202\314\203o\203g\203\213\202\311\217\237[\202\265\202\345\202\244]\227\230[\202\350]\202\271\202\346\201I\n"
+             "\221\212[\202\240\202\242]\216\350[\202\304]\202\346\202\350\220\346[\202\263\202\253]\202\311/bc00ffff/\203S\201[\203\213/bcffffff/\202\267\202\352\202\316\217\237[\202\251]\202\277\202\276\201I"},
         },
 #else
         {
@@ -4223,12 +4275,14 @@ const StoryChapter story_mode_chapters[10] = {
 #endif
 #if VERSION == VERSION_PAL
         {"/bcffff00/Falcon/bcffffff/ sets out to meet /bc00ff00/Deathborn/bcffffff/,\nknowing he must not lose...",
-         "/bcffff00/Falcon/bcffffff/ macht sich bereit, /bc00ff00/Deathborn/bcffffff/ zu \ntreffen - wissend, dass er nicht verlieren darf...",
+         "/bcffff00/Falcon/bcffffff/ macht sich bereit, /bc00ff00/Deathborn/bcffffff/ zu \n"
+         "treffen - wissend, dass er nicht verlieren darf...",
          "/bcffff00/Falcon/bcffffff/ part rencontrer /bc00ff00/Deathborn/bcffffff/, \nsachant qu'il ne doit pas perdre...",
          "/bcffff00/Falcon/bcffffff/ parte al encuentro de /bc00ff00/Deathborn/bcffffff/. \nSabe que no puede perder...",
          "/bcffff00/Falcon/bcffffff/ si prepara ad incontrare /bc00ff00/Deathborn/bcffffff/, \nsapendo che non pu\362 perdere..."},
 #elif VERSION == VERSION_JPN
-        {"/bc00ff00/\203f\203X\203{\201[\203\223/bcffffff/\202\251\202\347\217\237[\202\265\202\345\202\244]\225\211[\202\324]\202\360\222\247[\202\242\202\307]\202\334\202\352\202\275/bcffff00/\203t\203@\203\213\203R\203\223/bcffffff/\202\315\n\225K[\202\320\202\301 ]\217\237[\202\265\202\345\202\244]\202\360\213\271[\202\336\202\313]\202\311\224\351[\202\320]\202\337\202\304 \221\316[\202\275\202\242]\214\210[\202\257\202\302]\202\314\217\352[\202\316]\202\326\202\306\214\374[\202\336]\202\251\202\301\202\275\201c"},
+        {"/bc00ff00/\203f\203X\203{\201[\203\223/bcffffff/\202\251\202\347\217\237[\202\265\202\345\202\244]\225\211[\202\324]\202\360\222\247[\202\242\202\307]\202\334\202\352\202\275/bcffff00/\203t\203@\203\213\203R\203\223/bcffffff/\202\315\n"
+            "\225K[\202\320\202\301 ]\217\237[\202\265\202\345\202\244]\202\360\213\271[\202\336\202\313]\202\311\224\351[\202\320]\202\337\202\304 \221\316[\202\275\202\242]\214\210[\202\257\202\302]\202\314\217\352[\202\316]\202\326\202\306\214\374[\202\336]\202\251\202\301\202\275\201c"},
 #else
         {"/bcffff00/Falcon/bcffffff/ sets out to meet /bc00ff00/Deathborn/bcffffff/,\nknowing he must not lose...",
          "/bcffff00/Falcon/bcffffff/ sets out to meet /bc00ff00/Deathborn/bcffffff/,\nknowing he must not lose...",
@@ -4255,7 +4309,8 @@ const StoryChapter story_mode_chapters[10] = {
          "/bc7fffff/Chapter 9/bcffffff/     Finale: Enter the Creators"},
 #endif
         {"movie/story09A", "movie/story09B"},
-        {story_mode_chapter9_config_triggers, story_mode_chapter9_setup_triggers, story_mode_chapter9_start_triggers, story_mode_chapter9_race_triggers},
+        {story_mode_chapter9_config_triggers, story_mode_chapter9_setup_triggers, story_mode_chapter9_start_triggers,
+            story_mode_chapter9_race_triggers},
         "UNDER\nCONSTRUCTION",
 #if VERSION == VERSION_PAL
         {
@@ -4277,9 +4332,12 @@ const StoryChapter story_mode_chapters[10] = {
         },
 #elif VERSION == VERSION_JPN
         {
-            {"/bcffff7f/\203X\203^\203b\203t\203S\201[\203X\203g/bcffffff/\202\306\202\314\203o\203g\203\213\202\311\217\237[\202\265\202\345\202\244]\227\230[\202\350]\202\271\202\346\201I\n\220\346[\202\263\202\253]\202\311/bc00ffff/\203S\201[\203\213/bcffffff/\202\267\202\352\202\316\217\237[\202\251]\202\277\202\276\201I",
-             "/bcffff7f/\203X\203^\203b\203t\203S\201[\203X\203g/bcffffff/\202\306\202\314\203o\203g\203\213\202\311\217\237[\202\265\202\345\202\244]\227\230[\202\350]\202\271\202\346\201I\n\220\346[\202\263\202\253]\202\311/bc00ffff/\203S\201[\203\213/bcffffff/\202\267\202\352\202\316\217\237[\202\251]\202\277\202\276\201I",
-             "/bcffff7f/\203X\203^\203b\203t\203S\201[\203X\203g/bcffffff/\202\306\202\314\203o\203g\203\213\202\311\217\237[\202\265\202\345\202\244]\227\230[\202\350]\202\271\202\346\201I\n\220\346[\202\263\202\253]\202\311/bc00ffff/\203S\201[\203\213/bcffffff/\202\267\202\352\202\316\217\237[\202\251]\202\277\202\276\201I"},
+            {"/bcffff7f/\203X\203^\203b\203t\203S\201[\203X\203g/bcffffff/\202\306\202\314\203o\203g\203\213\202\311\217\237[\202\265\202\345\202\244]\227\230[\202\350]\202\271\202\346\201I\n"
+                "\220\346[\202\263\202\253]\202\311/bc00ffff/\203S\201[\203\213/bcffffff/\202\267\202\352\202\316\217\237[\202\251]\202\277\202\276\201I",
+             "/bcffff7f/\203X\203^\203b\203t\203S\201[\203X\203g/bcffffff/\202\306\202\314\203o\203g\203\213\202\311\217\237[\202\265\202\345\202\244]\227\230[\202\350]\202\271\202\346\201I\n"
+             "\220\346[\202\263\202\253]\202\311/bc00ffff/\203S\201[\203\213/bcffffff/\202\267\202\352\202\316\217\237[\202\251]\202\277\202\276\201I",
+             "/bcffff7f/\203X\203^\203b\203t\203S\201[\203X\203g/bcffffff/\202\306\202\314\203o\203g\203\213\202\311\217\237[\202\265\202\345\202\244]\227\230[\202\350]\202\271\202\346\201I\n"
+             "\220\346[\202\263\202\253]\202\311/bc00ffff/\203S\201[\203\213/bcffffff/\202\267\202\352\202\316\217\237[\202\251]\202\277\202\276\201I"},
         },
 #else
         {
@@ -4302,12 +4360,14 @@ const StoryChapter story_mode_chapters[10] = {
 #endif
 #if VERSION == VERSION_PAL
         {"With the Ultimate Champion's Belt\nin hand, /bcffff00/Falcon/bcffffff/ can relax. But...",
-         "/bcffff00/Falcon/bcffffff/ k\366nnte sich entspannen, hat er doch den \nultimativen G\374rtel des Champions in H\344nden, aber...",
+         "/bcffff00/Falcon/bcffffff/ k\366nnte sich entspannen, hat er doch den \n"
+         "ultimativen G\374rtel des Champions in H\344nden, aber...",
          "Avec l'ultime ceinture de champion en sa possession, \n/bcffff00/Falcon/bcffffff/ peut enfin se reposer. Mais...",
          "Ahora que tiene el cintur\363n de ganador absoluto, \n/bcffff00/Falcon/bcffffff/ puede respirar tranquilo. Y sin embargo...",
          "Ottenuta la Cintura di Campione Assoluto, \n/bcffff00/Falcon/bcffffff/ potrebbe rilassarsi, ma... "},
 #elif VERSION == VERSION_JPN
-        {"\213\206[\202\253\202\343\202\244 ]\213\311[ \202\253\202\345\202\255]\202\314\203`\203\203\203\223\203s\203I\203\223\203x\203\213\203g\202\360\216\350[\202\304]\202\311\223\374[\202\242]\202\352\202\275\n/bcffff00/\203t\203@\203\213\203R\203\223/bcffffff/\202\315\225\275[\202\326\202\242]\211\270[\202\250\202\361]\202\310\223\372[\202\320]\201X[\202\321]\202\360\221\227[\202\250\202\255]\202\301\202\304\202\242\202\275\202\252\201c"},
+        {"\213\206[\202\253\202\343\202\244 ]\213\311[ \202\253\202\345\202\255]\202\314\203`\203\203\203\223\203s\203I\203\223\203x\203\213\203g\202\360\216\350[\202\304]\202\311\223\374[\202\242]\202\352\202\275\n"
+            "/bcffff00/\203t\203@\203\213\203R\203\223/bcffffff/\202\315\225\275[\202\326\202\242]\211\270[\202\250\202\361]\202\310\223\372[\202\320]\201X[\202\321]\202\360\221\227[\202\250\202\255]\202\301\202\304\202\242\202\275\202\252\201c"},
 #else
         {"With the Ultimate Champion's Belt\nin hand, /bcffff00/Falcon/bcffffff/ can relax. But...",
          "With the Ultimate Champion's Belt\nin hand, /bcffff00/Falcon/bcffffff/ can relax. But...",
@@ -4375,7 +4435,8 @@ void _prolog(void) {
         story_seen_chapters = game_progress.story[0].chapters_owned;
         mode_next_submode = SMD_STORY_START;
     }
-    story_mode_light_buffer = alloc_from_heap(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "story_mode.c", VERSION_SELECT(390, 390, 370));
+    story_mode_light_buffer =
+        alloc_from_heap(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "story_mode.c", VERSION_SELECT(390, 390, 370));
     light_init_buf(story_mode_light_buffer);
     event_set("LightMain", LightMain, story_mode_light_buffer, 2);
     rel_loader_mode_main = story_mode_main;
@@ -4600,11 +4661,13 @@ void story_mode_sel_scn_main(void) {
     } else if (story_mode_wait_timer == 0) {
         switch (story_mode_select_step) {
         case STORY_SELECT_CHAPTER:
-            if (PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, PAD_STICK_RIGHT)) {
+            if (PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, PAD_RIGHT) ||
+                PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, PAD_STICK_RIGHT)) {
                 story_mode_select_arrow_timers[1] = 15;
                 delta = 1;
                 story_mode_select_arrow_timers[0] = 0;
-            } else if (PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, PAD_STICK_LEFT)) {
+            } else if (PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, PAD_LEFT) ||
+                PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, PAD_STICK_LEFT)) {
                 story_mode_select_arrow_timers[0] = 15;
                 delta = -1;
                 story_mode_select_arrow_timers[1] = 0;
@@ -4623,13 +4686,14 @@ void story_mode_sel_scn_main(void) {
                 sound_se_play(SE_MENU_MOVE);
             }
             story_mode_progress->chapter += delta;
-            if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_A) && game_progress_is_chapter_owned(0, story_mode_progress->chapter) != 0) {
+            if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_A) &&
+                game_progress_is_chapter_owned(0, story_mode_progress->chapter) != 0) {
                 if (story_mode_progress->chapter > 0 && game_progress_is_chapter_owned(1, story_mode_progress->chapter) != 0) {
                     story_mode_next_select_step = STORY_SELECT_DIFFICULTY;
                     story_mode_window_open_speed = -10;
-                    for (story_mode_progress->difficulty = 0; story_mode_progress->difficulty < 2 && game_progress_is_chapter_cleared(story_mode_progress->difficulty, story_mode_progress->chapter) != 0;
-                        story_mode_progress->difficulty++) {
-                    }
+                    for (story_mode_progress->difficulty = 0; story_mode_progress->difficulty < 2 &&
+                        game_progress_is_chapter_cleared(story_mode_progress->difficulty, story_mode_progress->chapter) != 0;
+                        story_mode_progress->difficulty++) {}
                     sound_se_play(SE_MENU_DECIDE);
                 } else {
                     story_mode_progress->difficulty = 0;
@@ -4655,13 +4719,17 @@ void story_mode_sel_scn_main(void) {
             }
             break;
         case STORY_SELECT_DIFFICULTY:
-            if ((PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, PAD_STICK_RIGHT)) &&
-                story_mode_progress->difficulty < 2 && game_progress_is_chapter_owned(story_mode_progress->difficulty + 1, story_mode_progress->chapter) != 0) {
+            if ((PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, PAD_RIGHT) ||
+                    PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, PAD_STICK_RIGHT)) &&
+                story_mode_progress->difficulty < 2 &&
+                game_progress_is_chapter_owned(story_mode_progress->difficulty + 1, story_mode_progress->chapter) != 0) {
                 story_mode_progress->difficulty++;
                 story_mode_frame_count = 0;
                 sound_se_play(SE_MENU_MOVE);
-            } else if ((PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, PAD_STICK_LEFT)) &&
-                story_mode_progress->difficulty > 0 && game_progress_is_chapter_owned(story_mode_progress->difficulty - 1, story_mode_progress->chapter) != 0) {
+            } else if ((PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, PAD_LEFT) ||
+                           PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, PAD_STICK_LEFT)) &&
+                story_mode_progress->difficulty > 0 &&
+                game_progress_is_chapter_owned(story_mode_progress->difficulty - 1, story_mode_progress->chapter) != 0) {
                 story_mode_progress->difficulty--;
                 story_mode_frame_count = 0;
                 sound_se_play(SE_MENU_MOVE);
@@ -4940,7 +5008,8 @@ void story_mode_race_result_init(void) {
     chapter = story_mode_progress->chapter;
 #define REC game_progress.story[story_mode_progress->difficulty].times[chapter]
     if (REC.min || REC.sec || REC.ms) {
-        if (clock->total_time.sec * 1000 + clock->total_time.min * 60000 + clock->total_time.ms >= REC.sec * 1000 + REC.min * 60000 + REC.ms) {
+        if (clock->total_time.sec * 1000 + clock->total_time.min * 60000 + clock->total_time.ms >=
+            REC.sec * 1000 + REC.min * 60000 + REC.ms) {
             return;
         }
     }
@@ -5009,14 +5078,17 @@ void story_mode_next_init(void) {
     case 0:
         if (story_mode_progress->chapter < 9) {
             game_prize_message.chapter = story_mode_progress->chapter + 1;
-        } else if (story_mode_progress->chapter == 9 && VERSION_SELECT(game_progress_is_car_owned_or_in_shop(30), game_progress_is_car_owned_or_in_shop(30), game_progress_is_car_owned(30)) == 0) {
+        } else if (story_mode_progress->chapter == 9 &&
+            VERSION_SELECT(game_progress_is_car_owned_or_in_shop(30), game_progress_is_car_owned_or_in_shop(30),
+                game_progress_is_car_owned(30)) == 0) {
             game_prize_message.cars[message->car_count] = 30;
             message->car_count++;
         }
         break;
     case 1:
         for (i = 0; i < 3; i++) {
-            if (VERSION_SELECT(game_progress_is_part_in_shop, game_progress_is_part_in_shop, game_progress_is_part_owned)(part_prizes[story_mode_progress->chapter - 1][i]) == 0) {
+            if (VERSION_SELECT(game_progress_is_part_in_shop, game_progress_is_part_in_shop, game_progress_is_part_owned)(
+                    part_prizes[story_mode_progress->chapter - 1][i]) == 0) {
                 game_prize_message.parts[message->part_count] = part_prizes[story_mode_progress->chapter - 1][i];
                 message->part_count++;
             }
@@ -5265,7 +5337,8 @@ s32 story_mode_game_pause(void) {
         state[0] = MISSION_TEXT_SHOWN;
         return 4;
     case MISSION_TEXT_SHOWN:
-        if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_B) || PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_A) ||
+        if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_B) ||
+            PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_A) ||
             PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_START)) {
             state[0] = MISSION_TEXT_CLOSES;
             story_mode_pause_menu_timer = 10;
@@ -5528,12 +5601,18 @@ void story_mode_disp_chapter_select(void) {
                 break;
             case STORY_SELECT_DIFFICULTY:
                 if (!has_very_hard) {
-                    story_mode_disp_difficulty_button(BMP_STO_WAKU_B, VERSION_SELECT("NORMAL", names[main_language][0], "NORMAL"), story_mode_progress->difficulty == 0, xs[0][0], 345.0f);
-                    story_mode_disp_difficulty_button(BMP_STO_WAKU_G, VERSION_SELECT("HARD", names[main_language][1], "HARD"), story_mode_progress->difficulty == 1, xs[0][1], 345.0f);
+                    story_mode_disp_difficulty_button(BMP_STO_WAKU_B, VERSION_SELECT("NORMAL", names[main_language][0], "NORMAL"),
+                        story_mode_progress->difficulty == 0, xs[0][0], 345.0f);
+                    story_mode_disp_difficulty_button(BMP_STO_WAKU_G, VERSION_SELECT("HARD", names[main_language][1], "HARD"),
+                        story_mode_progress->difficulty == 1, xs[0][1], 345.0f);
                 } else {
-                    story_mode_disp_difficulty_button(BMP_STO_WAKU_B, VERSION_SELECT("NORMAL", names[main_language][0], "NORMAL"), story_mode_progress->difficulty == 0, xs[1][0], 345.0f);
-                    story_mode_disp_difficulty_button(BMP_STO_WAKU_G, VERSION_SELECT("HARD", names[main_language][1], "HARD"), story_mode_progress->difficulty == 1, xs[1][1], 345.0f);
-                    story_mode_disp_difficulty_button(BMP_STO_WAKU_R, VERSION_SELECT("VERY HARD", names[main_language][2], "VERY HARD"), story_mode_progress->difficulty == 2, xs[1][2], 345.0f);
+                    story_mode_disp_difficulty_button(BMP_STO_WAKU_B, VERSION_SELECT("NORMAL", names[main_language][0], "NORMAL"),
+                        story_mode_progress->difficulty == 0, xs[1][0], 345.0f);
+                    story_mode_disp_difficulty_button(BMP_STO_WAKU_G, VERSION_SELECT("HARD", names[main_language][1], "HARD"),
+                        story_mode_progress->difficulty == 1, xs[1][1], 345.0f);
+                    story_mode_disp_difficulty_button(BMP_STO_WAKU_R,
+                        VERSION_SELECT("VERY HARD", names[main_language][2], "VERY HARD"), story_mode_progress->difficulty == 2,
+                        xs[1][2], 345.0f);
                 }
                 window = sprite_default_packet;
                 window.x = xs[has_very_hard][story_mode_progress->difficulty];
@@ -5717,9 +5796,11 @@ void story_mode_disp_mission(void) {
     font_set_pos(320.0f, (14.0f + y) - line);
     font_set_space_scale(0.5f);
 #if VERSION == VERSION_PAL
-    font_printf_fit_width(450.0f, "%s", story_mode_chapters[story_mode_progress->chapter].mission[STORY_LANGUAGE][story_mode_progress->difficulty]);
+    font_printf_fit_width(
+        450.0f, "%s", story_mode_chapters[story_mode_progress->chapter].mission[STORY_LANGUAGE][story_mode_progress->difficulty]);
 #else
-    font_printf_furigana_markup("%s", story_mode_chapters[story_mode_progress->chapter].mission[STORY_LANGUAGE][story_mode_progress->difficulty]);
+    font_printf_furigana_markup(
+        "%s", story_mode_chapters[story_mode_progress->chapter].mission[STORY_LANGUAGE][story_mode_progress->difficulty]);
 #endif
 }
 
@@ -5785,14 +5866,21 @@ void disp_pause_menu(void *context) {
     font_set_scale(0.8f, 0.8f * t);
     font_set_alpha(t);
 #if VERSION == VERSION_PAL
-    font_set_pos(320.0f, 200.0f + 10.0f * t + (strstr(story_mode_chapters[story_mode_progress->chapter].mission[STORY_LANGUAGE][story_mode_progress->difficulty], "\n") != NULL ? 0.0f : 13.0f));
+    font_set_pos(320.0f,
+        200.0f + 10.0f * t +
+            (strstr(story_mode_chapters[story_mode_progress->chapter].mission[STORY_LANGUAGE][story_mode_progress->difficulty],
+                 "\n") != NULL
+                    ? 0.0f
+                    : 13.0f));
 #else
     font_set_pos(320.0f, 200.0f + 10.0f * t);
 #endif
 #if VERSION == VERSION_PAL
-    font_printf_fit_width(450.0f, "%s", story_mode_chapters[story_mode_progress->chapter].mission[STORY_LANGUAGE][story_mode_progress->difficulty]);
+    font_printf_fit_width(
+        450.0f, "%s", story_mode_chapters[story_mode_progress->chapter].mission[STORY_LANGUAGE][story_mode_progress->difficulty]);
 #else
-    font_printf_furigana_markup("%s", story_mode_chapters[story_mode_progress->chapter].mission[STORY_LANGUAGE][story_mode_progress->difficulty]);
+    font_printf_furigana_markup(
+        "%s", story_mode_chapters[story_mode_progress->chapter].mission[STORY_LANGUAGE][story_mode_progress->difficulty]);
 #endif
     if (story_mode_progress->difficulty > 0) {
         u32 images[3] = {BMP_STO_WAKU_B, BMP_STO_WAKU_G, BMP_STO_WAKU_R};
@@ -5886,8 +5974,11 @@ void story_mode_free_stream_buffer(uintptr_t *handle) {
 /* Unknown retail object: .data 0x13F74, 0x67 bytes. No code or data in any REL refers to it. */
 /* "Accessing the memory card. Do not touch the memory card or the power." */
 char story_mode_str_memcard_access_warning[] =
-    "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xC9\x83" "A\x83N\x83Z\x83X\x92\x86[\x82\xBF\x82\xE3\x82\xA4]\x82\xC5\x82\xB7\x81" "B\n"
-    "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xE2\x93" "d[\x82\xC5\x82\xF1]\x8C\xB9[\x82\xB0\x82\xF1]\x82\xC9\x90G[\x82\xB3\x82\xED]\x82\xE7\x82\xC8\x82\xA2\x82\xC5\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n";
+    "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xC9\x83"
+    "A\x83N\x83Z\x83X\x92\x86[\x82\xBF\x82\xE3\x82\xA4]\x82\xC5\x82\xB7\x81" "B\n"
+    "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xE2\x93"
+    "d[\x82\xC5\x82\xF1]\x8C\xB9[\x82\xB0\x82\xF1]\x82\xC9\x90G[\x82\xB3\x82\xED]\x82\xE7\x82\xC8\x82\xA2\x82\xC5\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81"
+    "B\n";
 
 /* Unknown retail object: .rodata 0x778, 8 bytes (2e-7f, 1e-7f). No code or data in any REL refers to it. */
 const f32 story_mode_unused_tiny_float_pair[2] = {2e-7f, 1e-7f};

@@ -1344,7 +1344,8 @@ BIO_HEAD("Sex:Male & Male\nAge:102\n")
 };
 static char bio22[6][2048] = {
 BIO_HEAD("Sex:Male Age:98\n")
-    "People call " TEXT("Neelsen", "Neelson") " " TEXT("\"", "&quot;") "Ironman Silver." TEXT("\"", "&quot;") " Despite holding the record for the most"
+    "People call " TEXT("Neelsen", "Neelson") " " TEXT("\"", "&quot;") "Ironman Silver." TEXT("\"",
+        "&quot;") " Despite holding the record for the most"
     " F-ZERO races entered by a single pilot, he has yet to win a Grand Prix. He turns 99 next year a"
     "nd is debating retirement, but he also considers it a good possibility that he'll continue his r"
     "ace career even after he turns 100. Silver still loves the old-school machines, and he's become "
@@ -1398,7 +1399,8 @@ BIO_HEAD("Sex:Male Age:98\n")
 static char bio23[6][2048] = {
 BIO_HEAD("Sex:Male Age:39\n")
     "Michael is the head of the racing clan known as Bloody Chain, whose membership "
-    "up until a few years ago exceeded ten" TEXT(" ", "-") "thousand " TEXT("racers", "members") ". He enters the F-ZERO to showcase his skil"
+    "up until a few years ago exceeded ten" TEXT(" ", "-") "thousand " TEXT("racers",
+        "members") ". He enters the F-ZERO to showcase his skil"
     "ls and to represent the entire crew, but his efforts are falling short and members have begun to"
     " leave the organization. The Bloody Chain member numbers have now fallen well below ten thousand"
     ", and it's rumored that the crew could be totally dissolved in the next several years. ",
@@ -2286,7 +2288,8 @@ BIO_HEAD("Sex:Unknown Age:Unknown\n")
     " that some very important data lies somewhere in its AI programming. Since the robot was damaged"
     " when it was thrown away, its memory cannot currently access it. The truth of the mystery data i"
     "s this: QQQ was brought from the future by Phoenix and has the necessary navigation hardware nee"
-    "ded to traverse time. However, if its AI is not repaired " TEXT("(", "\201i") "thereby restoring its memory" TEXT(")", "\201j") ", it will"
+    "ded to traverse time. However, if its AI is not repaired " TEXT("(",
+        "\201i") "thereby restoring its memory" TEXT(")", "\201j") ", it will"
     " never be able to return to the future. ",
 #if VERSION == VERSION_PAL
 "QQQ ist ein Roboter aus M\374ll, der auf einer galaktischen M\374llkippe in einem Stapel Abfall vergraben wu"
@@ -3740,7 +3743,11 @@ char *profile_motion_names[8] = {
 };
 
 u32 profile_car_bitmap_ids[41] = {
-    0x0000004AU, 0x00000054U, 0x00000038U, 0x0000003EU, 0x00000037U, 0x00000055U, 0x00000030U, 0x00000035U, 0x0000003AU, 0x00000040U, 0x00000044U, 0x00000050U, 0x00000033U, 0x0000002EU, 0x00000031U, 0x0000004FU, 0x00000039U, 0x0000003DU, 0x0000004CU, 0x0000003FU, 0x00000048U, 0x00000052U, 0x00000045U, 0x00000053U, 0x0000003CU, 0x00000056U, 0x00000043U, 0x00000042U, 0x00000032U, 0x0000002FU, 0x00000034U, 0x00000036U, 0x0000004DU, 0x00000046U, 0x00000041U, 0x00000051U, 0x0000004EU, 0x00000047U, 0x0000003BU, 0x0000004BU, 0x00000049U
+    0x0000004AU, 0x00000054U, 0x00000038U, 0x0000003EU, 0x00000037U, 0x00000055U, 0x00000030U, 0x00000035U, 0x0000003AU,
+    0x00000040U, 0x00000044U, 0x00000050U, 0x00000033U, 0x0000002EU, 0x00000031U, 0x0000004FU, 0x00000039U, 0x0000003DU,
+    0x0000004CU, 0x0000003FU, 0x00000048U, 0x00000052U, 0x00000045U, 0x00000053U, 0x0000003CU, 0x00000056U, 0x00000043U,
+    0x00000042U, 0x00000032U, 0x0000002FU, 0x00000034U, 0x00000036U, 0x0000004DU, 0x00000046U, 0x00000041U, 0x00000051U,
+    0x0000004EU, 0x00000047U, 0x0000003BU, 0x0000004BU, 0x00000049U
 };
 
 /* The TU's own .bss, in address order (retail 0x0..0x220). */
@@ -4352,7 +4359,9 @@ static inline void profile_preload_robs(s16 index) {
         load_cancel(profile_state.load_call_index);
     }
     profile_state.rob_load_state = PROFILE_ROB_NONE;
-    profile_state.pilot.load_index = load_queue_file(profile_state.pilot.arc_path = sels_get_rob_arc_path(sels_get_car_chara_id(index), profile_state.rob_lod_mask), LOAD_CMD_FILE);
+    profile_state.pilot.load_index = load_queue_file(
+        profile_state.pilot.arc_path = sels_get_rob_arc_path(sels_get_car_chara_id(index), profile_state.rob_lod_mask),
+        LOAD_CMD_FILE);
     for (j = 0; j < count; j++) {
         profile_state.partners[j].arc_path = sels_get_rob_arc_path(sels_get_partner_chara_id(index, j), profile_state.rob_lod_mask);
         profile_state.partners[j].load_index = load_queue_file(profile_state.partners[j].arc_path, LOAD_CMD_FILE);
@@ -4403,7 +4412,8 @@ void profile_driver_init(void) {
     profile_disp_event_id = event_set("DriverProfileDisp", DriverProfileDisp, NULL, 8);
     profile_next_submode = -1;
     profileLoadMachine(profile_state.car);
-    av_load_init_archive_textures(profile_machines[profile_state.car].lods[PROFILE_LOD].info, profile_machines[profile_state.car].tex[profile_state.color]);
+    av_load_init_archive_textures(
+        profile_machines[profile_state.car].lods[PROFILE_LOD].info, profile_machines[profile_state.car].tex[profile_state.color]);
     car_init_common_textures(profile_machines[profile_state.car].lods[PROFILE_LOD].info);
     bitmap_load(profile_car_bitmap_ids[profile_state.car]);
     profileSetPilotView();
@@ -4625,7 +4635,8 @@ void profile_machine_init(void) {
     profile_next_submode = -1;
     profileSetMachineView();
     profileLoadMachine(profile_state.car);
-    av_load_init_archive_textures(profile_machines[profile_state.car].lods[PROFILE_LOD].info, profile_machines[profile_state.car].tex[profile_state.color]);
+    av_load_init_archive_textures(
+        profile_machines[profile_state.car].lods[PROFILE_LOD].info, profile_machines[profile_state.car].tex[profile_state.color]);
     car_init_common_textures(profile_machines[profile_state.car].lods[PROFILE_LOD].info);
     bitmap_load(profile_car_bitmap_ids[profile_state.car]);
     profile_begin_open();

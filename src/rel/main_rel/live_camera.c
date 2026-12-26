@@ -223,13 +223,20 @@ char live_camera_str_empty[1] = "";
 char live_camera_str_old_random_camera[18] = "OLD RANDOM CAMERA";
 char live_camera_str_table_mode[12] = "TABLE MODE";
 char *live_camera_mode_names[7][6] = {
-    {live_camera_str_auto_camera_en, live_camera_str_auto_camera_de, live_camera_str_auto_camera_fr, live_camera_str_auto_camera_es, live_camera_str_auto_camera_it, live_camera_str_auto_camera_en},
-    {live_camera_str_course_camera_en, live_camera_str_course_camera_de, live_camera_str_course_camera_fr, live_camera_str_course_camera_es, live_camera_str_course_camera_it, live_camera_str_course_camera_en},
-    {live_camera_str_machine_camera_en, live_camera_str_machine_camera_de, live_camera_str_machine_camera_fr, live_camera_str_machine_camera_es, live_camera_str_machine_camera_it, live_camera_str_machine_camera_en},
-    {live_camera_str_select_camera_en, live_camera_str_select_camera_de, live_camera_str_select_camera_fr, live_camera_str_select_camera_es, live_camera_str_select_camera_it, live_camera_str_select_camera_en},
-    {live_camera_str_livecam_mode_max, live_camera_str_empty, live_camera_str_empty, live_camera_str_empty, live_camera_str_empty, live_camera_str_empty},
-    {live_camera_str_old_random_camera, live_camera_str_empty, live_camera_str_empty, live_camera_str_empty, live_camera_str_empty, live_camera_str_empty},
-    {live_camera_str_table_mode, live_camera_str_empty, live_camera_str_empty, live_camera_str_empty, live_camera_str_empty, live_camera_str_empty},
+    {live_camera_str_auto_camera_en, live_camera_str_auto_camera_de, live_camera_str_auto_camera_fr,
+        live_camera_str_auto_camera_es, live_camera_str_auto_camera_it, live_camera_str_auto_camera_en},
+    {live_camera_str_course_camera_en, live_camera_str_course_camera_de, live_camera_str_course_camera_fr,
+        live_camera_str_course_camera_es, live_camera_str_course_camera_it, live_camera_str_course_camera_en},
+    {live_camera_str_machine_camera_en, live_camera_str_machine_camera_de, live_camera_str_machine_camera_fr,
+        live_camera_str_machine_camera_es, live_camera_str_machine_camera_it, live_camera_str_machine_camera_en},
+    {live_camera_str_select_camera_en, live_camera_str_select_camera_de, live_camera_str_select_camera_fr,
+        live_camera_str_select_camera_es, live_camera_str_select_camera_it, live_camera_str_select_camera_en},
+    {live_camera_str_livecam_mode_max, live_camera_str_empty, live_camera_str_empty, live_camera_str_empty,
+        live_camera_str_empty, live_camera_str_empty},
+    {live_camera_str_old_random_camera, live_camera_str_empty, live_camera_str_empty, live_camera_str_empty,
+        live_camera_str_empty, live_camera_str_empty},
+    {live_camera_str_table_mode, live_camera_str_empty, live_camera_str_empty, live_camera_str_empty,
+        live_camera_str_empty, live_camera_str_empty},
 };
 #else
 char live_camera_str_auto_camera[12] = "AUTO CAMERA";
@@ -317,7 +324,8 @@ LiveCameraEntry live_camera_mounted_shot_presets[20] __attribute__((aligned(4)))
 };
 
 f32 live_camera_unused_rectangle_points[27] __attribute__((aligned(4))) = {
-    1.0f, 0.0f, 0.0f, 1.0f, 1.5f, 0.0f, 0.0f, 1.5f, 0.0f, -1.0f, 1.5f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, -1.5f, 0.0f, 0.0f, -1.5f, 0.0f, 1.0f, -1.5f, 0.0f, 0.0f, 0.0f, 0.0f
+    1.0f, 0.0f, 0.0f, 1.0f, 1.5f, 0.0f, 0.0f, 1.5f, 0.0f, -1.0f, 1.5f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, -1.5f, 0.0f,
+    0.0f, -1.5f, 0.0f, 1.0f, -1.5f, 0.0f, 0.0f, 0.0f, 0.0f
 };
 
 LiveCameraPreset live_camera_sweep_shot_presets[55] __attribute__((aligned(4))) = {
@@ -1616,7 +1624,8 @@ void live_camera_load_data(void) {
     }
     live_camera_course_record_num = load_get_size(&file) / 40;
     size = ALIGN32(load_get_size(&file));
-    live_camera_course_records = alloc_zeroed_from_heap(__OSCurrHeap, size, (const char *)live_camera_str_live_camera_c, LIVECAM_SRC_LINE(0x5A5));
+    live_camera_course_records =
+        alloc_zeroed_from_heap(__OSCurrHeap, size, (const char *)live_camera_str_live_camera_c, LIVECAM_SRC_LINE(0x5A5));
     load_read(&file, live_camera_course_records, size, 0);
     load_close(&file);
 
@@ -1627,7 +1636,8 @@ void live_camera_load_data(void) {
     }
     live_camera_ball_point_num = load_get_size(&file) / 12;
     size = ALIGN32(load_get_size(&file));
-    live_camera_ball_points = alloc_zeroed_from_heap(__OSCurrHeap, size, (const char *)live_camera_str_live_camera_c, LIVECAM_SRC_LINE(0x5B6));
+    live_camera_ball_points =
+        alloc_zeroed_from_heap(__OSCurrHeap, size, (const char *)live_camera_str_live_camera_c, LIVECAM_SRC_LINE(0x5B6));
     load_read(&file, live_camera_ball_points, size, 0);
     load_close(&file);
 
@@ -1939,7 +1949,8 @@ void live_camera_update_stage_shot(LiveCamera *cam) {
 }
 
 /* index of the point nearest pos.
- * REVIEW NOTE: inferred helper, shared by live_camera_init_course_shot and live_camera_update_course_shot, which repeat this loop instruction for instruction. */
+ * REVIEW NOTE: inferred helper, shared by live_camera_init_course_shot and live_camera_update_course_shot, which repeat this loop
+ * instruction for instruction. */
 static inline s32 live_camera_nearest_point(Vec3 *pos, Vec3 *points, u32 count) {
     s32 best;
     Vec3 *b;
@@ -2287,7 +2298,8 @@ void live_camera_update_offset_shot(LiveCamera *cam) {
     mathutil_mtxA_push();
     nearest_sect = coli_find_nearest_sect(&cam->pos, &sect_param);
     sweep_end = cam->intr;
-    coli_sweep_course(&cam->pos, &sweep_end, &sect_param, &hit_normal, COLI_ROAD | COLI_WALLS | COLI_SECT_OF_START, &nearest_sect, 1, 0, 0, 0);
+    coli_sweep_course(
+        &cam->pos, &sweep_end, &sect_param, &hit_normal, COLI_ROAD | COLI_WALLS | COLI_SECT_OF_START, &nearest_sect, 1, 0, 0, 0);
     mathutil_mtxA_pop();
 }
 
@@ -2438,8 +2450,8 @@ void live_camera_update_sweep_shot(LiveCamera *cam) {
     }
 
     car_get_body_mtx(cam->car_index, mtx);
-    live_camera_ease_vec_by_rate(&cam->local_pos, &live_camera_sweep_shot_presets[cam->shot_preset].end_pos_x, live_camera_sweep_shot_presets[cam->shot_preset].rate,
-                      live_camera_time_step);
+    live_camera_ease_vec_by_rate(&cam->local_pos, &live_camera_sweep_shot_presets[cam->shot_preset].end_pos_x,
+        live_camera_sweep_shot_presets[cam->shot_preset].rate, live_camera_time_step);
     car_get_pos(cam->car_index, &pos);
     mathutil_mtxA_set_3x3(mtx);
     mathutil_mtxA_set_translate(&pos);

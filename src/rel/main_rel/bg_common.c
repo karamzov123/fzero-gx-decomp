@@ -115,7 +115,8 @@ extern void avline_queue_seg_list(u16 n, void *src);
 
 extern void start_gate_init(void);
 extern s32 bg_common_register_entry(s32 rule, CourseObject *object);
-extern void background_for_each_named_object(CourseObject *objects, s32 object_count, BackgroundNameRule *name_rules, s32 (*callback)(s32, CourseObject *));
+extern void background_for_each_named_object(
+    CourseObject *objects, s32 object_count, BackgroundNameRule *name_rules, s32 (*callback)(s32, CourseObject *));
 extern void bg_noise_init(void);
 extern void bg_noise_update(void);
 extern void start_gate_update(void);
@@ -279,7 +280,8 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
     struct AvModel *model;
     CourseObject *object;
     struct AvModel *beam_model;
-    f32 radius_growth, radius_base, inv_flare_model_radius, beam_length, dist HOST_INIT(0.0f), draw_size, beam_radius, t, radius, fade, inv_beam_model_radius, factor;
+    f32 radius_growth, radius_base, inv_flare_model_radius, beam_length, dist HOST_INIT(0.0f), draw_size, beam_radius, t, radius,
+        fade, inv_beam_model_radius, factor;
     f32 zero, half_length, dir_z, old_visibility, view_z;
     s32 roll_angle;
     s16 base_angle, angle, segment_count;
@@ -380,7 +382,8 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
         if (test_sphere_in_frustum(&beam_model->center, draw_size) != 0) {
             facing = 1.0f + beam_dir.z;
             halo_intensity = 0.2f + 0.4f * facing;
-            objput_set_mul_color(light_color.x * halo_intensity, light_color.y * halo_intensity, light_color.z * halo_intensity, halo_intensity);
+            objput_set_mul_color(
+                light_color.x * halo_intensity, light_color.y * halo_intensity, light_color.z * halo_intensity, halo_intensity);
             mathutil_mtxA_push();
             mathutil_mtxA_set_3x3_identity();
             mathutil_mtxA_rotate_z((s16)((s16)roll_angle << 1));
@@ -447,7 +450,8 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
                 if (test_sphere_in_frustum(&model->center, draw_size) != 0) {
                     mathutil_mtxA_push();
                     flare_alpha = 0.5f * factor * light->visibility;
-                    objput_set_mul_color(light_color.x * flare_alpha, light_color.y * flare_alpha, light_color.z * flare_alpha, flare_alpha);
+                    objput_set_mul_color(
+                        light_color.x * flare_alpha, light_color.y * flare_alpha, light_color.z * flare_alpha, flare_alpha);
                     mathutil_mtxA_set_3x3_identity();
                     mathutil_mtxA_rotate_z((s16)(-roll_angle));
                     mathutil_mtxA_to_mtx(mtx);
@@ -969,7 +973,8 @@ void Starter(void *countdown) {
                 starter->pos.x = (starter->start.x * elapsed + starter->mid.x * rest) / span;
                 starter->pos.y = (starter->start.y * elapsed + starter->mid.y * rest) / span;
                 starter->pos.z = (starter->start.z * elapsed + starter->mid.z * rest) / span;
-                starter->rot_y = starter->rot_vel * elapsed + (elapsed * (starter->rot_accel * elapsed)) / 2 + (elapsed * (elapsed * (starter->rot_jerk * elapsed))) / 6;
+                starter->rot_y = starter->rot_vel * elapsed + (elapsed * (starter->rot_accel * elapsed)) / 2 +
+                    (elapsed * (elapsed * (starter->rot_jerk * elapsed))) / 6;
                 break;
             case 2:
                 starter->pos.x = starter->mid.x;
@@ -990,7 +995,8 @@ void Starter(void *countdown) {
                 starter->pos.x = (starter->mid.x * elapsed + starter->end.x * rest) / span;
                 starter->pos.y = (starter->mid.y * elapsed + starter->end.y * rest) / span;
                 starter->pos.z = (starter->mid.z * elapsed + starter->end.z * rest) / span;
-                starter->rot_y = starter->rot_vel * rest + (rest * (starter->rot_accel * rest)) / 2 + (rest * (rest * (starter->rot_jerk * rest))) / 6;
+                starter->rot_y = starter->rot_vel * rest + (rest * (starter->rot_accel * rest)) / 2 +
+                    (rest * (rest * (starter->rot_jerk * rest))) / 6;
                 sound_se_play(SE_STARTER_LEAVE);
                 break;
             }
@@ -1287,7 +1293,8 @@ void rain_init_view(RainWork *rain, s32 view) {
     line = (u8 *)rain + i * sizeof(RainLine);
     while (i < (view + 1) * rain->lines_per_view) {
         rain_get_view_axes(view, &pos, &up, &dir, &side);
-        rain_spawn_drop(&rain->motions[i], (RainLine *)(line + sizeof(rain->motions)), rain->start_color, rain->end_color, &pos, &up, &dir, &side);
+        rain_spawn_drop(&rain->motions[i], (RainLine *)(line + sizeof(rain->motions)), rain->start_color, rain->end_color, &pos,
+            &up, &dir, &side);
         line += sizeof(RainLine);
         i++;
     }

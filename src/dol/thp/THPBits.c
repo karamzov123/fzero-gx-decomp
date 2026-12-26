@@ -2,7 +2,8 @@
 #include "thp_decoder.h"
 
 /* Reads one bit of the THP entropy-coded stream and, when a fresh byte is needed, steps over 0xFF marker bytes.
- * Written as an assembly function like the leaf kernels JpegDecConvTileRow422ToRGBA8 and JpegDecConvTileRow444ToRGBA8 and the inline passes of
+ * Written as an assembly function like the leaf kernels JpegDecConvTileRow422ToRGBA8 and JpegDecConvTileRow444ToRGBA8 and the
+ * inline passes of
  * JpegDecDecodeMcuRowLinear in THPDec.c. Evidence, from the retail object: the loop is entered by a jump into its middle
  * (`beq marker` lands between the cursor step and the test), the cursor steps by -1, +3 and +2 around fixed
  * lbz 1(r4) / lbz 2(r4) offsets that MWCC's copy and constant propagation would fold into the loads and stores, and

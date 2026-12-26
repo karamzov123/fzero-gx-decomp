@@ -101,8 +101,10 @@
 
 /* Accepted shortcut (for now): the prototypes of functions of other translation units in this file follow the
  * retail call sites of game.c. Some differ from the definition that main has in the other file:
- * s32 result where the other file returns u32 (load_is_busy, som_is_thread_running, ghost_is_staff_ghost_in_shop, game_progress_is_chapter_in_shop,
- * ghost_is_too_big_to_save), u8 replay_can_be_saved, s8 parameter of car_get_port_data (each call sign-extends the argument), int parameter of
+ * s32 result where the other file returns u32 (load_is_busy, som_is_thread_running, ghost_is_staff_ghost_in_shop,
+ * game_progress_is_chapter_in_shop,
+ * ghost_is_too_big_to_save), u8 replay_can_be_saved, s8 parameter of car_get_port_data (each call sign-extends the argument), int
+ * parameter of
  * car_get_progress, GXColor * parameter of fade_set_color and font_set_color, char * result of car_get_tex_file_name, typed parameters of
  * event_set, alloc_from_heap, sels_init_mini_stage, sels_exit_mini_stage, av_load_init_archive_textures and ADXT_Create. */
 
@@ -499,7 +501,8 @@ char *game_fail_record_messages[6] = {
 char *game_msg_new_part = "Purchase of the\n/bc00ffff/%s/bcffffff/\nwhich is the new part was attained.\nIt can purchase at a shop.";
 char *game_msg_new_car = "Purchase of the\n/bc00ffff/%s/bcffffff/\nwhich is the new car was attained.\nIt can purchase at a shop.";
 char *game_msg_staff_ghost = "Purchase of the staff ghost of a\n/bc00ffff/%s/bcffffff/\nwas attained.\nIt can purchase at a shop.";
-char *game_msg_arcade_course = "Purchase of the\n/bc00ffff/%s/bcffffff/\nwhich is the course of\nan arcade was attained.\nIt can purchase at a shop.";
+char *game_msg_arcade_course = "Purchase of the\n/bc00ffff/%s/bcffffff/\nwhich is the course of\nan arcade was attained.\n"
+                               "It can purchase at a shop.";
 char *game_msg_story_item = "Purchase of the\n/bc00ffff/%s/bcffffff/\nof story mode was attained.\nIt can purchase at a shop.";
 char *game_msg_bgm = "Purchase of BGM\n/bc00ffff/%s/bcffffff/\nwas attained.\nIt can purchase at a shop.";
 char *game_msg_tickets = "%d ticket(s)\n came to hand";
@@ -853,14 +856,17 @@ s32 game_update_replay_quit_confirm(void) {
         return 4;
     }
     if (game_confirm_widget.flags & MENU_WIDGET_OPEN) {
-        if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[game_menu_port].repeat.analog, PAD_STICK_LEFT)) {
+        if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, PAD_LEFT) ||
+            PAD_BIT(pad_buttons[game_menu_port].repeat.analog, PAD_STICK_LEFT)) {
             game_confirm_widget.answer = 0;
-        } else if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[game_menu_port].repeat.analog, PAD_STICK_RIGHT)) {
+        } else if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, PAD_RIGHT) ||
+            PAD_BIT(pad_buttons[game_menu_port].repeat.analog, PAD_STICK_RIGHT)) {
             game_confirm_widget.answer = 1;
         } else {
             cancel = 0;
             confirm = 0;
-            if (PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, PAD_B) || PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, PAD_START)) {
+            if (PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, PAD_B) ||
+                PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, PAD_START)) {
                 cancel = 1;
             } else if (PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, PAD_A)) {
                 if (game_confirm_widget.answer == 0) {
@@ -1261,43 +1267,118 @@ void game_format_prize_message(TicketMessage *msg) {
     } else if (page == 2) {
 #if VERSION == VERSION_JPN
         char *tbl[10] = {
-            "\x83v\x83\x8D\x83\x8D\x81[\x83O\x81@\x8B\xFC[\x82\xAD\x82\xC2 ]\x90J[\x82\xB6\x82\xE5\x82\xAD]\x82\xCC\x83u\x83\x89\x83" "b\x83N\x83V\x83\x83\x83h\x81[",
-            "\x91\xE6" "1\x98" "b\x81@\x83L\x83\x83\x83v\x83" "e\x83\x93\x83t\x83@\x83\x8B\x83R\x83\x93\x82\xCC\x93\xC1[\x82\xC6\x82\xC1]\x8CP[\x82\xAD\x82\xF1]",
-            "\x91\xE6" "2\x98" "b\x81@\x95\x9C[\x82\xD3\x82\xAD ]\x8FQ[\x82\xB5\x82\xE3\x82\xA4]\x82\xCC\x83T\x83\x80\x83\x89\x83" "C\x83S\x83\x8D\x81[",
-            "\x91\xE6" "3\x98" "b\x81@\x83~\x83\x85\x81[\x83g\x83V\x83" "e\x83" "B\x82\xC5\x91\xE5[\x82\xA8\x82\xA8]\x8F\x9F[\x82\xB5\x82\xE5]\x95\x89[\x82\xA4\x82\xD4]",
-            "\x91\xE6" "4\x98" "b\x81@\x89" "F[\x82\xA4\x82\xBF]\x92\x88[\x82\xE3\x82\xA4]\x96\x5C[\x82\xDA\x82\xA4]\x91\x96[\x82\xBB\x82\xA4]\x91\xB0[\x82\xBC\x82\xAD]\x82\xCC\x92\xA7[\x82\xBF\x82\xE5\x82\xA4]\x90\xED[ \x82\xB9\x82\xF1]",
+            "\x83v\x83\x8D\x83\x8D\x81[\x83O\x81@\x8B\xFC[\x82\xAD\x82\xC2 ]\x90J[\x82\xB6\x82\xE5\x82\xAD]\x82\xCC\x83u\x83\x89\x83"
+            "b\x83N\x83V\x83\x83\x83h\x81[",
+            "\x91\xE6" "1\x98" "b\x81@\x83L\x83\x83\x83v\x83"
+            "e\x83\x93\x83t\x83@\x83\x8B\x83R\x83\x93\x82\xCC\x93\xC1[\x82\xC6\x82\xC1]\x8CP[\x82\xAD\x82\xF1]",
+            "\x91\xE6" "2\x98" "b\x81@\x95\x9C[\x82\xD3\x82\xAD ]\x8FQ[\x82\xB5\x82\xE3\x82\xA4]\x82\xCC\x83T\x83\x80\x83\x89\x83"
+            "C\x83S\x83\x8D\x81[",
+            "\x91\xE6" "3\x98" "b\x81@\x83~\x83\x85\x81[\x83g\x83V\x83" "e\x83"
+            "B\x82\xC5\x91\xE5[\x82\xA8\x82\xA8]\x8F\x9F[\x82\xB5\x82\xE5]\x95\x89[\x82\xA4\x82\xD4]",
+            "\x91\xE6" "4\x98" "b\x81@\x89"
+            "F[\x82\xA4\x82\xBF]\x92\x88[\x82\xE3\x82\xA4]\x96\x5C[\x82\xDA\x82\xA4]\x91\x96[\x82\xBB\x82\xA4]\x91\xB0[\x82\xBC\x82\xAD]\x82\xCC\x92\xA7[\x82\xBF\x82\xE5\x82\xA4]\x90\xED[ \x82\xB9\x82\xF1]",
             "\x91\xE6" "5\x98" "b\x81@\x83W\x83\x87\x83" "f\x83" "B\x82\xF0\x8B~[\x82\xB7\x82\xAD]\x82\xA6\x81I",
             "\x91\xE6" "6\x98" "b\x81@\x83u\x83\x89\x83" "b\x83N\x83V\x83\x83\x83h\x81[\x82\xCC\xE3\xA9[\x82\xED\x82\xC8]",
             "\x91\xE6" "7\x98" "b\x81@F-ZERO\x83O\x83\x89\x83\x93\x83v\x83\x8A",
-            "\x91\xE6" "8\x98" "b\x81@\x83`\x83\x83\x83\x93\x83s\x83I\x83\x93\x83x\x83\x8B\x83g\x82\xCC\x94\xE9[\x82\xD0]\x96\xA7[\x82\xDD\x82\xC2]",
-            "\x91\xE6" "9\x98" "b\x81@\x91n[\x83N\x83\x8A]\x91\xA2[\x83G\x83" "C]\x8E\xE5[\x83^\x81[]\x82\xC6\x82\xCC\x8D\xC5[\x82\xB3\x82\xA2 ]\x8FI[\x82\xB5\x82\xE3\x82\xA4]\x8C\x88[ \x82\xAF\x82\xC1]\x90\xED[ \x82\xB9\x82\xF1]",
+            "\x91\xE6" "8\x98"
+            "b\x81@\x83`\x83\x83\x83\x93\x83s\x83I\x83\x93\x83x\x83\x8B\x83g\x82\xCC\x94\xE9[\x82\xD0]\x96\xA7[\x82\xDD\x82\xC2]",
+            "\x91\xE6" "9\x98" "b\x81@\x91n[\x83N\x83\x8A]\x91\xA2[\x83G\x83"
+            "C]\x8E\xE5[\x83^\x81[]\x82\xC6\x82\xCC\x8D\xC5[\x82\xB3\x82\xA2 ]\x8FI[\x82\xB5\x82\xE3\x82\xA4]\x8C\x88[ \x82\xAF\x82\xC1]\x90\xED[ \x82\xB9\x82\xF1]",
         };
 
         sprintf(msg->text, bg_win_translate_string(game_msg_story_item), tbl[msg->chapter & 0xF]);
 #else
         char *tbl[10][5] = {
 #if VERSION == VERSION_PAL
-            {"/bc7fffff/Prologue/bcffffff/   Black Shadow's Disgrace", "/bc7fffff/Prolog/bcffffff/   Black Shadows Schande", "/bc7fffff/Prologue/bcffffff/   La disgr\xE2" "ce de Black Shadow", "/bc7fffff/Pr\xF3logo/bcffffff/   La ca\xED" "da en desgracia de Black Shadow", "/bc7fffff/Prologo/bcffffff/   La vergogna di Black Shadow"},
-            {"/bc7fffff/Chapter 1/bcffffff/   Captain Falcon Trains", "/bc7fffff/Kapitel 1/bcffffff/   Captain Falcons Training", "/bc7fffff/Chapitre 1/bcffffff/   L'entra\xEEnement de Captain Falcon", "/bc7fffff/Cap\xEDtulo 1/bcffffff/   El entrenamiento de Captain Falcon", "/bc7fffff/Capitolo 1/bcffffff/   Captain Falcon si allena"},
-            {"/bc7fffff/Chapter 2/bcffffff/   Goroh: The Vengeful Samurai", "/bc7fffff/Kapitel 2/bcffffff/   Goroh: Der rachs\xFC" "chtige Samurai", "/bc7fffff/Chapitre 2/bcffffff/   Goroh: le samoura\xEF vindicatif", "/bc7fffff/Cap\xEDtulo 2/bcffffff/   Goroh: el samurai rencoroso", "/bc7fffff/Capitolo 2/bcffffff/   Goroh: il Samurai Vendicativo"},
-            {"/bc7fffff/Chapter 3/bcffffff/   High Stakes in Mute City", "/bc7fffff/Kapitel 3/bcffffff/   Hohe Ziele in Mute City", "/bc7fffff/Chapitre 3/bcffffff/   Rien ne va plus \xE0 Mute City", "/bc7fffff/Cap\xEDtulo 3/bcffffff/   Doble o nada en Mute City", "/bc7fffff/Capitolo 3/bcffffff/   Posta alta a Mute City"},
-            {"/bc7fffff/Chapter 4/bcffffff/   Challenge of the Bloody Chain", "/bc7fffff/Kapitel 4/bcffffff/   Herausforderung der Bloody Chain", "/bc7fffff/Chapitre 4/bcffffff/   Le d\xE9" "fi de Bloody Chain", "/bc7fffff/Cap\xEDtulo 4/bcffffff/   El desaf\xEDo de Bloody Chain", "/bc7fffff/Capitolo 4/bcffffff/   La sfida dei Bloody Chain"},
-            {"/bc7fffff/Chapter 5/bcffffff/   Save Jody!", "/bc7fffff/Kapitel 5/bcffffff/   Rette Jody!", "/bc7fffff/Chapitre 5/bcffffff/   Sauvez Jody!", "/bc7fffff/Cap\xEDtulo 5/bcffffff/   Falcon salva a Jody", "/bc7fffff/Capitolo 5/bcffffff/   Salva Jody!"},
-            {"/bc7fffff/Chapter 6/bcffffff/   Black Shadow's Trap", "/bc7fffff/Kapitel 6/bcffffff/   Black Shadows Falle", "/bc7fffff/Chapitre 6/bcffffff/   Le pi\xE8ge de Black Shadow", "/bc7fffff/Cap\xEDtulo 6/bcffffff/   La trampa de Black Shadow", "/bc7fffff/Capitolo 6/bcffffff/   La trappola di Black Shadow"},
-            {"/bc7fffff/Chapter 7/bcffffff/   The F-ZERO Grand Prix", "/bc7fffff/Kapitel 7/bcffffff/   Der F-ZERO Grand Prix", "/bc7fffff/Chapitre 7/bcffffff/   Le Grand Prix F-ZERO", "/bc7fffff/Cap\xEDtulo 7/bcffffff/   El Grand Prix de F-ZERO", "/bc7fffff/Capitolo 7/bcffffff/   Il Gran Premio F-ZERO"},
-            {"/bc7fffff/Chapter 8/bcffffff/   Secrets of the Champion Belt", "/bc7fffff/Kapitel 8/bcffffff/   Die Geheimnisse des Siegerg\xFCrtels", "/bc7fffff/Chapitre 8/bcffffff/   Le secret des ceintures", "/bc7fffff/Cap\xEDtulo 8/bcffffff/   El secreto de los cinturones", "/bc7fffff/Capitolo 8/bcffffff/   I segreti della cintura del campione"},
-            {"/bc7fffff/Chapter 9/bcffffff/   Finale: Enter the Creators", "/bc7fffff/Kapitel 9/bcffffff/   Finale: Die Sch\xF6pfer warten auf dich", "/bc7fffff/Chapitre 9/bcffffff/   Finale: l'arriv\xE9" "e des cr\xE9" "ateurs", "/bc7fffff/Cap\xEDtulo 9/bcffffff/   Desenlace: los Creadores", "/bc7fffff/Capitolo 9/bcffffff/   Finale: arrivano i creatori"},
+            {"/bc7fffff/Prologue/bcffffff/   Black Shadow's Disgrace", "/bc7fffff/Prolog/bcffffff/   Black Shadows Schande",
+                "/bc7fffff/Prologue/bcffffff/   La disgr\xE2" "ce de Black Shadow",
+                "/bc7fffff/Pr\xF3logo/bcffffff/   La ca\xED" "da en desgracia de Black Shadow",
+                "/bc7fffff/Prologo/bcffffff/   La vergogna di Black Shadow"},
+            {"/bc7fffff/Chapter 1/bcffffff/   Captain Falcon Trains", "/bc7fffff/Kapitel 1/bcffffff/   Captain Falcons Training",
+                "/bc7fffff/Chapitre 1/bcffffff/   L'entra\xEEnement de Captain Falcon",
+                "/bc7fffff/Cap\xEDtulo 1/bcffffff/   El entrenamiento de Captain Falcon",
+                "/bc7fffff/Capitolo 1/bcffffff/   Captain Falcon si allena"},
+            {"/bc7fffff/Chapter 2/bcffffff/   Goroh: The Vengeful Samurai",
+                "/bc7fffff/Kapitel 2/bcffffff/   Goroh: Der rachs\xFC" "chtige Samurai",
+                "/bc7fffff/Chapitre 2/bcffffff/   Goroh: le samoura\xEF vindicatif",
+                "/bc7fffff/Cap\xEDtulo 2/bcffffff/   Goroh: el samurai rencoroso",
+                "/bc7fffff/Capitolo 2/bcffffff/   Goroh: il Samurai Vendicativo"},
+            {"/bc7fffff/Chapter 3/bcffffff/   High Stakes in Mute City",
+                "/bc7fffff/Kapitel 3/bcffffff/   Hohe Ziele in Mute City",
+                "/bc7fffff/Chapitre 3/bcffffff/   Rien ne va plus \xE0 Mute City",
+                "/bc7fffff/Cap\xEDtulo 3/bcffffff/   Doble o nada en Mute City",
+                "/bc7fffff/Capitolo 3/bcffffff/   Posta alta a Mute City"},
+            {"/bc7fffff/Chapter 4/bcffffff/   Challenge of the Bloody Chain",
+                "/bc7fffff/Kapitel 4/bcffffff/   Herausforderung der Bloody Chain",
+                "/bc7fffff/Chapitre 4/bcffffff/   Le d\xE9" "fi de Bloody Chain",
+                "/bc7fffff/Cap\xEDtulo 4/bcffffff/   El desaf\xEDo de Bloody Chain",
+                "/bc7fffff/Capitolo 4/bcffffff/   La sfida dei Bloody Chain"},
+            {"/bc7fffff/Chapter 5/bcffffff/   Save Jody!", "/bc7fffff/Kapitel 5/bcffffff/   Rette Jody!",
+                "/bc7fffff/Chapitre 5/bcffffff/   Sauvez Jody!", "/bc7fffff/Cap\xEDtulo 5/bcffffff/   Falcon salva a Jody",
+                "/bc7fffff/Capitolo 5/bcffffff/   Salva Jody!"},
+            {"/bc7fffff/Chapter 6/bcffffff/   Black Shadow's Trap", "/bc7fffff/Kapitel 6/bcffffff/   Black Shadows Falle",
+                "/bc7fffff/Chapitre 6/bcffffff/   Le pi\xE8ge de Black Shadow",
+                "/bc7fffff/Cap\xEDtulo 6/bcffffff/   La trampa de Black Shadow",
+                "/bc7fffff/Capitolo 6/bcffffff/   La trappola di Black Shadow"},
+            {"/bc7fffff/Chapter 7/bcffffff/   The F-ZERO Grand Prix", "/bc7fffff/Kapitel 7/bcffffff/   Der F-ZERO Grand Prix",
+                "/bc7fffff/Chapitre 7/bcffffff/   Le Grand Prix F-ZERO",
+                "/bc7fffff/Cap\xEDtulo 7/bcffffff/   El Grand Prix de F-ZERO",
+                "/bc7fffff/Capitolo 7/bcffffff/   Il Gran Premio F-ZERO"},
+            {"/bc7fffff/Chapter 8/bcffffff/   Secrets of the Champion Belt",
+                "/bc7fffff/Kapitel 8/bcffffff/   Die Geheimnisse des Siegerg\xFCrtels",
+                "/bc7fffff/Chapitre 8/bcffffff/   Le secret des ceintures",
+                "/bc7fffff/Cap\xEDtulo 8/bcffffff/   El secreto de los cinturones",
+                "/bc7fffff/Capitolo 8/bcffffff/   I segreti della cintura del campione"},
+            {"/bc7fffff/Chapter 9/bcffffff/   Finale: Enter the Creators",
+                "/bc7fffff/Kapitel 9/bcffffff/   Finale: Die Sch\xF6pfer warten auf dich",
+                "/bc7fffff/Chapitre 9/bcffffff/   Finale: l'arriv\xE9" "e des cr\xE9" "ateurs",
+                "/bc7fffff/Cap\xEDtulo 9/bcffffff/   Desenlace: los Creadores",
+                "/bc7fffff/Capitolo 9/bcffffff/   Finale: arrivano i creatori"},
 #else
-            {"/bc7fffff/Prologue/bcffffff/     Black Shadow's Disgrace", "/bc7fffff/Prologue/bcffffff/     Black Shadow's Disgrace", "/bc7fffff/Prologue/bcffffff/     Black Shadow's Disgrace", "/bc7fffff/Prologue/bcffffff/     Black Shadow's Disgrace", "/bc7fffff/Prologue/bcffffff/     Black Shadow's Disgrace"},
-            {"/bc7fffff/Chapter 1/bcffffff/     Captain Falcon Trains", "/bc7fffff/Chapter 1/bcffffff/     Captain Falcon Trains", "/bc7fffff/Chapter 1/bcffffff/     Captain Falcon Trains", "/bc7fffff/Chapter 1/bcffffff/     Captain Falcon Trains", "/bc7fffff/Chapter 1/bcffffff/     Captain Falcon Trains"},
-            {"/bc7fffff/Chapter 2/bcffffff/     Goroh: The Vengeful Samurai", "/bc7fffff/Chapter 2/bcffffff/     Goroh: The Vengeful Samurai", "/bc7fffff/Chapter 2/bcffffff/     Goroh: The Vengeful Samurai", "/bc7fffff/Chapter 2/bcffffff/     Goroh: The Vengeful Samurai", "/bc7fffff/Chapter 2/bcffffff/     Goroh: The Vengeful Samurai"},
-            {"/bc7fffff/Chapter 3/bcffffff/     High Stakes in Mute City", "/bc7fffff/Chapter 3/bcffffff/     High Stakes in Mute City", "/bc7fffff/Chapter 3/bcffffff/     High Stakes in Mute City", "/bc7fffff/Chapter 3/bcffffff/     High Stakes in Mute City", "/bc7fffff/Chapter 3/bcffffff/     High Stakes in Mute City"},
-            {"/bc7fffff/Chapter 4/bcffffff/     Challenge of the Bloody Chain", "/bc7fffff/Chapter 4/bcffffff/     Challenge of the Bloody Chain", "/bc7fffff/Chapter 4/bcffffff/     Challenge of the Bloody Chain", "/bc7fffff/Chapter 4/bcffffff/     Challenge of the Bloody Chain", "/bc7fffff/Chapter 4/bcffffff/     Challenge of the Bloody Chain"},
-            {"/bc7fffff/Chapter 5/bcffffff/     Save Jody!", "/bc7fffff/Chapter 5/bcffffff/     Save Jody!", "/bc7fffff/Chapter 5/bcffffff/     Save Jody!", "/bc7fffff/Chapter 5/bcffffff/     Save Jody!", "/bc7fffff/Chapter 5/bcffffff/     Save Jody!"},
-            {"/bc7fffff/Chapter 6/bcffffff/     Black Shadow's Trap", "/bc7fffff/Chapter 6/bcffffff/     Black Shadow's Trap", "/bc7fffff/Chapter 6/bcffffff/     Black Shadow's Trap", "/bc7fffff/Chapter 6/bcffffff/     Black Shadow's Trap", "/bc7fffff/Chapter 6/bcffffff/     Black Shadow's Trap"},
-            {"/bc7fffff/Chapter 7/bcffffff/     The F-ZERO Grand Prix", "/bc7fffff/Chapter 7/bcffffff/     The F-ZERO Grand Prix", "/bc7fffff/Chapter 7/bcffffff/     The F-ZERO Grand Prix", "/bc7fffff/Chapter 7/bcffffff/     The F-ZERO Grand Prix", "/bc7fffff/Chapter 7/bcffffff/     The F-ZERO Grand Prix"},
-            {"/bc7fffff/Chapter 8/bcffffff/     Secrets of the Champion Belt", "/bc7fffff/Chapter 8/bcffffff/     Secrets of the Champion Belt", "/bc7fffff/Chapter 8/bcffffff/     Secrets of the Champion Belt", "/bc7fffff/Chapter 8/bcffffff/     Secrets of the Champion Belt", "/bc7fffff/Chapter 8/bcffffff/     Secrets of the Champion Belt"},
-            {"/bc7fffff/Chapter 9/bcffffff/     Finale: Enter the Creators", "/bc7fffff/Chapter 9/bcffffff/     Finale: Enter the Creators", "/bc7fffff/Chapter 9/bcffffff/     Finale: Enter the Creators", "/bc7fffff/Chapter 9/bcffffff/     Finale: Enter the Creators", "/bc7fffff/Chapter 9/bcffffff/     Finale: Enter the Creators"},
+            {"/bc7fffff/Prologue/bcffffff/     Black Shadow's Disgrace",
+                "/bc7fffff/Prologue/bcffffff/     Black Shadow's Disgrace",
+                "/bc7fffff/Prologue/bcffffff/     Black Shadow's Disgrace",
+                "/bc7fffff/Prologue/bcffffff/     Black Shadow's Disgrace",
+                "/bc7fffff/Prologue/bcffffff/     Black Shadow's Disgrace"},
+            {"/bc7fffff/Chapter 1/bcffffff/     Captain Falcon Trains", "/bc7fffff/Chapter 1/bcffffff/     Captain Falcon Trains",
+                "/bc7fffff/Chapter 1/bcffffff/     Captain Falcon Trains",
+                "/bc7fffff/Chapter 1/bcffffff/     Captain Falcon Trains",
+                "/bc7fffff/Chapter 1/bcffffff/     Captain Falcon Trains"},
+            {"/bc7fffff/Chapter 2/bcffffff/     Goroh: The Vengeful Samurai",
+                "/bc7fffff/Chapter 2/bcffffff/     Goroh: The Vengeful Samurai",
+                "/bc7fffff/Chapter 2/bcffffff/     Goroh: The Vengeful Samurai",
+                "/bc7fffff/Chapter 2/bcffffff/     Goroh: The Vengeful Samurai",
+                "/bc7fffff/Chapter 2/bcffffff/     Goroh: The Vengeful Samurai"},
+            {"/bc7fffff/Chapter 3/bcffffff/     High Stakes in Mute City",
+                "/bc7fffff/Chapter 3/bcffffff/     High Stakes in Mute City",
+                "/bc7fffff/Chapter 3/bcffffff/     High Stakes in Mute City",
+                "/bc7fffff/Chapter 3/bcffffff/     High Stakes in Mute City",
+                "/bc7fffff/Chapter 3/bcffffff/     High Stakes in Mute City"},
+            {"/bc7fffff/Chapter 4/bcffffff/     Challenge of the Bloody Chain",
+                "/bc7fffff/Chapter 4/bcffffff/     Challenge of the Bloody Chain",
+                "/bc7fffff/Chapter 4/bcffffff/     Challenge of the Bloody Chain",
+                "/bc7fffff/Chapter 4/bcffffff/     Challenge of the Bloody Chain",
+                "/bc7fffff/Chapter 4/bcffffff/     Challenge of the Bloody Chain"},
+            {"/bc7fffff/Chapter 5/bcffffff/     Save Jody!", "/bc7fffff/Chapter 5/bcffffff/     Save Jody!",
+                "/bc7fffff/Chapter 5/bcffffff/     Save Jody!", "/bc7fffff/Chapter 5/bcffffff/     Save Jody!",
+                "/bc7fffff/Chapter 5/bcffffff/     Save Jody!"},
+            {"/bc7fffff/Chapter 6/bcffffff/     Black Shadow's Trap", "/bc7fffff/Chapter 6/bcffffff/     Black Shadow's Trap",
+                "/bc7fffff/Chapter 6/bcffffff/     Black Shadow's Trap", "/bc7fffff/Chapter 6/bcffffff/     Black Shadow's Trap",
+                "/bc7fffff/Chapter 6/bcffffff/     Black Shadow's Trap"},
+            {"/bc7fffff/Chapter 7/bcffffff/     The F-ZERO Grand Prix", "/bc7fffff/Chapter 7/bcffffff/     The F-ZERO Grand Prix",
+                "/bc7fffff/Chapter 7/bcffffff/     The F-ZERO Grand Prix",
+                "/bc7fffff/Chapter 7/bcffffff/     The F-ZERO Grand Prix",
+                "/bc7fffff/Chapter 7/bcffffff/     The F-ZERO Grand Prix"},
+            {"/bc7fffff/Chapter 8/bcffffff/     Secrets of the Champion Belt",
+                "/bc7fffff/Chapter 8/bcffffff/     Secrets of the Champion Belt",
+                "/bc7fffff/Chapter 8/bcffffff/     Secrets of the Champion Belt",
+                "/bc7fffff/Chapter 8/bcffffff/     Secrets of the Champion Belt",
+                "/bc7fffff/Chapter 8/bcffffff/     Secrets of the Champion Belt"},
+            {"/bc7fffff/Chapter 9/bcffffff/     Finale: Enter the Creators",
+                "/bc7fffff/Chapter 9/bcffffff/     Finale: Enter the Creators",
+                "/bc7fffff/Chapter 9/bcffffff/     Finale: Enter the Creators",
+                "/bc7fffff/Chapter 9/bcffffff/     Finale: Enter the Creators",
+                "/bc7fffff/Chapter 9/bcffffff/     Finale: Enter the Creators"},
 #endif
         };
 
@@ -1862,7 +1943,8 @@ void game_calc_pilot_points(GamePlayer *player, CarBody *racer) {
             player->special_points += 7777;
         }
 
-        if (game_race_state.mode == RACE_MODE_TIME_ATTACK && player->race_times[game_race_state.race_index] <= game_race_state.target_time) {
+        if (game_race_state.mode == RACE_MODE_TIME_ATTACK &&
+            player->race_times[game_race_state.race_index] <= game_race_state.target_time) {
             player->target_time_points = (s32)(15000.0f * rate);
         }
 
@@ -2100,7 +2182,8 @@ s32 game_update_menu_input(void) {
             }
         }
         sound_se_play_always(SE_DIALOG_MOVE);
-    } else if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[game_menu_port].repeat.analog, PAD_STICK_DOWN)) {
+    } else if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, PAD_DOWN) ||
+        PAD_BIT(pad_buttons[game_menu_port].repeat.analog, PAD_STICK_DOWN)) {
         for (i = 1; i < 14; i++) {
             item = (game_menu_cursor + i) % 14;
             if (game_menu_item_mask & (1 << item)) {
@@ -2151,7 +2234,8 @@ s32 game_update_menu_input(void) {
             }
             break;
         case RACE_MENU_SELECT_COURSE:
-            decided = game_ask_menu_confirm(VERSION_SELECT("Entering Select Course screen.", "Entering Select Course screen.", "Select course"));
+            decided = game_ask_menu_confirm(
+                VERSION_SELECT("Entering Select Course screen.", "Entering Select Course screen.", "Select course"));
             break;
         case RACE_MENU_RESET:
             decided = game_ask_menu_confirm("System reset");
@@ -2594,7 +2678,8 @@ void game_init_stage(void)
     game_calc_light_event = event_set("GameCalcLight", GameCalcLight, lights, 5);
     lights = game_get_course_light_data(game_race_state.course_id);
     game_calc_light_late_event = event_set("GameCalcLight", GameCalcLight, lights, 0x18);
-    game_car_calc_light_event = event_set("CarCalcLight", CarCalcLight, background_car_lights[background_index_by_course[game_race_state.course_id]], 0x10);
+    game_car_calc_light_event = event_set(
+        "CarCalcLight", CarCalcLight, background_car_lights[background_index_by_course[game_race_state.course_id]], 0x10);
     event_set_manager(game_main_event_manager);
     game_stage_calc_event = event_set("StageCalc", StageCalc, NULL, 0x15);
     game_background_calc_event = event_set("BackGroundCalc", BackGroundCalc, NULL, 0x17);
@@ -3149,7 +3234,8 @@ void game_update_course_records(u32 race_index) {
     game_race_state.new_record.body = player->body;
     game_race_state.new_record.cockpit = player->cockpit;
     game_race_state.new_record.booster = player->booster;
-    game_race_state.new_record.time = ((game_scene_work->race_min << 20) & 0xFF00000) | (game_scene_work->race_sec << 12) | game_scene_work->race_ms;
+    game_race_state.new_record.time =
+        ((game_scene_work->race_min << 20) & 0xFF00000) | (game_scene_work->race_sec << 12) | game_scene_work->race_ms;
 
     ranking_alloc();
     ranking_load_course(race_select.course);
@@ -4455,7 +4541,8 @@ void game_reset_race(void) {
     game_race_state.leader_laps_done = 0;
     game_race_state.second_laps_done = 0;
     game_race_state.course_map_mark_mask = 0;
-    game_race_state.flags &= ~(RACE_FLAG_PAUSED | RACE_FLAG_SUSPENDED | RACE_FLAG_NO_PROGRESS | RACE_FLAG_STOP_CARS | RACE_FLAG_COUNTDOWN | RACE_FLAG_SLOW_DOWN);
+    game_race_state.flags &= ~(RACE_FLAG_PAUSED | RACE_FLAG_SUSPENDED | RACE_FLAG_NO_PROGRESS | RACE_FLAG_STOP_CARS |
+        RACE_FLAG_COUNTDOWN | RACE_FLAG_SLOW_DOWN);
     game_result_reset();
     result_mode = RESULT_MODE_TIME;
     if (!(game_race_state.flags & RACE_FLAG_IS_REPLAY)) {
@@ -4581,7 +4668,8 @@ void game_setup_race_start(void)
     game_scene_work->race_ms = 0;
     game_rumble_off_port_mask = 0;
     mode_set_draw_before_exit(1);
-    game_race_state.flags &= ~(RACE_FLAG_PAUSED | RACE_FLAG_SUSPENDED | RACE_FLAG_NO_PROGRESS | RACE_FLAG_STOP_CARS | RACE_FLAG_COUNTDOWN | RACE_FLAG_SLOW_DOWN);
+    game_race_state.flags &= ~(RACE_FLAG_PAUSED | RACE_FLAG_SUSPENDED | RACE_FLAG_NO_PROGRESS | RACE_FLAG_STOP_CARS |
+        RACE_FLAG_COUNTDOWN | RACE_FLAG_SLOW_DOWN);
     game_race_state.surviving_racer_count = game_race_state.racer_count;
     game_race_state.goal_racer_count = 0;
     game_race_state.goal_player_count = 0;
@@ -4661,7 +4749,8 @@ void game_init(void) {
     } else {
         game_first_sub_heap_size = 0x630000;
     }
-    game_first_sub_heap_block = (uintptr_t)alloc_zeroed_from_heap(__OSCurrHeap, game_first_sub_heap_size, "game.c", VERSION_SELECT(6596, 6609, 6549));
+    game_first_sub_heap_block =
+        (uintptr_t)alloc_zeroed_from_heap(__OSCurrHeap, game_first_sub_heap_size, "game.c", VERSION_SELECT(6596, 6609, 6549));
     heap = game_race_sub_heap =
         OSCreateSubHeap((void *)game_first_sub_heap_block, (void *)(game_first_sub_heap_block + game_first_sub_heap_size));
     game_heap_report(__OSCurrHeap);
@@ -5281,10 +5370,12 @@ static inline void game_reset_session(void) {
     event_set_level_skip_mask(~(TASK_LEVEL(30) | TASK_LEVEL(3) | TASK_LEVEL(0)));
     hud_hide_all();
     game_menu_cursor = -1;
-    game_race_state.flags &= ~(RACE_FLAG_IS_REPLAY | RACE_FLAG_SHOW_RESULTS | RACE_FLAG_FAILED | RACE_FLAG_COUNTDOWN | RACE_FLAG_ENDED_BY_GOAL);
+    game_race_state.flags &=
+        ~(RACE_FLAG_IS_REPLAY | RACE_FLAG_SHOW_RESULTS | RACE_FLAG_FAILED | RACE_FLAG_COUNTDOWN | RACE_FLAG_ENDED_BY_GOAL);
     game_restart_is_replay = 0;
     game_paused = 0;
-    game_race_state.flags &= ~(RACE_FLAG_PAUSED | RACE_FLAG_SUSPENDED | RACE_FLAG_NO_PROGRESS | RACE_FLAG_STOP_CARS | RACE_FLAG_COUNTDOWN | RACE_FLAG_SLOW_DOWN);
+    game_race_state.flags &= ~(RACE_FLAG_PAUSED | RACE_FLAG_SUSPENDED | RACE_FLAG_NO_PROGRESS | RACE_FLAG_STOP_CARS |
+        RACE_FLAG_COUNTDOWN | RACE_FLAG_SLOW_DOWN);
     game_reset_gp_camera_slots();
 }
 
@@ -5728,7 +5819,8 @@ void game_course_view_main(void)
         can_skip = 1;
     }
     if (can_skip) {
-        if (PAD_BIT(pad_buttons[game_menu_ports[0]].pressed.buttons, PAD_A) || PAD_BIT(pad_buttons[game_menu_ports[0]].pressed.buttons, PAD_START)) {
+        if (PAD_BIT(pad_buttons[game_menu_ports[0]].pressed.buttons, PAD_A) ||
+            PAD_BIT(pad_buttons[game_menu_ports[0]].pressed.buttons, PAD_START)) {
             if (game_submode_timer > 30) {
                 game_submode_timer = 30;
             }
@@ -6196,7 +6288,8 @@ void game_race_result_init(void)
             break;
         case RACE_MODE_GRAND_PRIX:
             class_id = game_get_class();
-            game_progress_set_gp_race_finished(game_race_state.players[0].car, class_id, game_race_state.cup - 1, game_race_state.race_index);
+            game_progress_set_gp_race_finished(
+                game_race_state.players[0].car, class_id, game_race_state.cup - 1, game_race_state.race_index);
             break;
         }
     }

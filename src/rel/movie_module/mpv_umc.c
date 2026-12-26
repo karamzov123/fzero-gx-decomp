@@ -10,7 +10,8 @@ extern void MPVUMC_CopyMacroblock(MPVBlockOffsets *offsets, MPVPlaneSet *source,
 const f32 mpv_umc_average_bias[2] = {1.0f, 0.0f};
 MPVMCFunction mpv_umc_chroma_funcs[2][2][2];
 MPVMCFunction mpv_umc_luma_funcs[2][2][2];
-extern void MPVUMC_PredictMacroblock(MPVContext *context, u8 *destination, MPVBlockOffsets *offsets, MPVPlaneSet *planes, const MPVMotionInfo *motion);
+extern void MPVUMC_PredictMacroblock(
+    MPVContext *context, u8 *destination, MPVBlockOffsets *offsets, MPVPlaneSet *planes, const MPVMotionInfo *motion);
 extern void MPVUMC_AverageAddResidualBlocks(MPVMacroblockSources *sources, MPVOutputBlocks *out, s32 cbp);
 extern uintptr_t MPVUMC_AddResidualBlocks(MPVMacroblockSources *sources, MPVOutputBlocks *out, s32 cbp);
 extern void MPVUMC_StoreIntraBlocks(u8 *src, MPVOutputBlocks *out, void *unused);

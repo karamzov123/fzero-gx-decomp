@@ -1797,7 +1797,8 @@ void SndUpdateVoicePitch(u32 voice) {
     }
     layer = sndState->voice[voice].layer;
     note = sndState->voice[voice].note;
-    sndState->voice[voice].pitchArt.cents = Pitch(slot, program, sndState->voice[voice].startCommand >> 16, layer, &sndState->voice[voice].rnd, note) << 16;
+    sndState->voice[voice].pitchArt.cents =
+        Pitch(slot, program, sndState->voice[voice].startCommand >> 16, layer, &sndState->voice[voice].rnd, note) << 16;
 }
 
 void SndUpdateVoiceModDepth(s32 id, u8 mode) {

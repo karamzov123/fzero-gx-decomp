@@ -81,7 +81,8 @@ f32 bg_curve_eval_key(s32 count, BackgroundCurveKey *keys, s32 derivative, f32 t
  * locked-cache constant loads through the clobbered derivative register and a dead duplicate branch
  * after the loop, none of which MWCC emits. */
 #ifdef __MWERKS__
-asm f32 bg_curve_eval_key_cursor(register s32 count, register const BackgroundCurveKey *keys, register s32 *cursor, register s32 derivative, register f32 t) {
+asm f32 bg_curve_eval_key_cursor(register s32 count, register const BackgroundCurveKey *keys, register s32 *cursor,
+    register s32 derivative, register f32 t) {
     nofralloc
     subic. r7, r3, 0x2
     blt before_first_key

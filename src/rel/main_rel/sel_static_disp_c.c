@@ -990,7 +990,8 @@ void result_ranking_update_input(s16 port, u8 *sel, s32 allow_sort) {
     u32 sound;
     s32 next;
 
-    blocked = PAD_BIT(pad_buttons[port].held.buttons, PAD_UP) || PAD_BIT(pad_buttons[port].held.analog, PAD_STICK_UP) || PAD_BIT(pad_buttons[port].held.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[port].held.analog, PAD_STICK_DOWN);
+    blocked = PAD_BIT(pad_buttons[port].held.buttons, PAD_UP) || PAD_BIT(pad_buttons[port].held.analog, PAD_STICK_UP) ||
+        PAD_BIT(pad_buttons[port].held.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[port].held.analog, PAD_STICK_DOWN);
     next = PAD_BIT(pad_buttons[port].pressed.buttons, PAD_Y);
     left = (PAD_BIT(pad_buttons[port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[port].repeat.analog, PAD_STICK_LEFT)) && !blocked;
     right = (PAD_BIT(pad_buttons[port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[port].repeat.analog, PAD_STICK_RIGHT)) && !blocked;
@@ -1012,7 +1013,9 @@ void result_ranking_update_input(s16 port, u8 *sel, s32 allow_sort) {
         if (dir != 0) {
             for (index += dir; index >= 0 && index <= 5; index += dir) {
                 result = sels_get_cup_course(cup, index);
-                if (cup == CUP_AX && ((index == 5 && !game_progress_is_course_owned(0)) || (index != 5 && !game_progress_is_course_owned(index + 1)))) {
+                if (cup == CUP_AX &&
+                    ((index == 5 && !game_progress_is_course_owned(0)) ||
+                        (index != 5 && !game_progress_is_course_owned(index + 1)))) {
                     result = -1;
                 }
                 if (result != -1) {
@@ -1370,7 +1373,8 @@ void result_update_name_entry(void) {
                 }
             }
         }
-    } else if (((bits10 = pad_buttons[0].repeat.buttons) & (1 << PAD_LEFT)) || ((bits12 = pad_buttons[0].repeat.analog) & (1 << PAD_STICK_LEFT)) || ((bits10 >> PAD_RIGHT) & 1) ||
+    } else if (((bits10 = pad_buttons[0].repeat.buttons) & (1 << PAD_LEFT)) ||
+        ((bits12 = pad_buttons[0].repeat.analog) & (1 << PAD_STICK_LEFT)) || ((bits10 >> PAD_RIGHT) & 1) ||
         ((bits12 >> PAD_STICK_RIGHT) & 1)) {
         sound_se_play_always(SE_DIALOG_MOVE);
         if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT)) {

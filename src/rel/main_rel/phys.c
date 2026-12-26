@@ -478,13 +478,15 @@ void phys_draw_obj(PhysObj *obj) {
                         placed->transparency = 1.0f - alpha;
                         mathutil_mtxA_from_mtx(obj->mtx);
                         mathutil_mtxA_to_mtx(mtx.m);
-                        background_draw_object_range(stcoli_data->objects, obj->extra_placed_object_indices[i], obj->extra_placed_object_indices[i], mtx.m);
+                        background_draw_object_range(stcoli_data->objects, obj->extra_placed_object_indices[i],
+                            obj->extra_placed_object_indices[i], mtx.m);
                         placed->flags |= OBJECT_HIDDEN;
                     }
                 }
             } else {
                 obj->flags |= PHYS_OUTOF_CLIP;
-                if (test_scaled_sphere_in_frustum(&obj->model->center, obj->model->radius, MAX(MAX(obj->scale.x, obj->scale.y), obj->scale.z)) != 0) {
+                if (test_scaled_sphere_in_frustum(
+                        &obj->model->center, obj->model->radius, MAX(MAX(obj->scale.x, obj->scale.y), obj->scale.z)) != 0) {
                     if (phys_get_obj_alpha(obj) != 0.0f) {
                         obj->flags &= ~PHYS_OUTOF_CLIP;
                         gxutil_load_pos_nrm_mtxA();
@@ -826,7 +828,8 @@ void phys_move_obj_by_curves(PhysObj *obj) {
     mathutil_mtxA_rotate_z(ANGLE_PER_DEGREE * obj->curve_base_rot->z);
     mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * obj->curve_base_rot->y);
     mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * obj->curve_base_rot->x);
-    mathutil_mtxA_translate_xyz(bg_curve_eval(time, curves[3].count, curves[3].keys), bg_curve_eval(time, curves[4].count, curves[4].keys), bg_curve_eval(time, curves[5].count, curves[5].keys));
+    mathutil_mtxA_translate_xyz(bg_curve_eval(time, curves[3].count, curves[3].keys),
+        bg_curve_eval(time, curves[4].count, curves[4].keys), bg_curve_eval(time, curves[5].count, curves[5].keys));
     mathutil_mtxA_rotate_z(ANGLE_PER_DEGREE * bg_curve_eval(time, curves[2].count, curves[2].keys));
     mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * bg_curve_eval(time, curves[1].count, curves[1].keys));
     mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * bg_curve_eval(time, curves[0].count, curves[0].keys));
@@ -1074,7 +1077,8 @@ s16 phys_calc_cylinder_hit(Vec3 *prev_pos, Vec3 *pos, void *mtx, Vec3 *point, Ve
     return result;
 }
 
-void phys_calc_hit_vels(Vec3 *axis, Vec3 *vel_a, Vec3 *vel_b, Vec3 *out_a, Vec3 *out_b, f32 speed_a, f32 speed_b, f32 mass_a, f32 mass_b, f32 restitution, f32 unused) {
+void phys_calc_hit_vels(Vec3 *axis, Vec3 *vel_a, Vec3 *vel_b, Vec3 *out_a, Vec3 *out_b, f32 speed_a, f32 speed_b, f32 mass_a,
+    f32 mass_b, f32 restitution, f32 unused) {
     Vec3 along_b;
     Vec3 along_c;
     Vec3 side_b;
@@ -1360,8 +1364,8 @@ s32 phys_collide_stage(PhysObj *obj) {
             }
             mathutil_vec_lerp(&prev, &cur, &obj->stage_hit_pos, t);
         }
-        r = phys_calc_cylinder_hit(&obj->prev_pos, &obj->pos, &obj->mtx, &obj->stage_hit_pos, &obj->stage_hit_normal, &push, &obj->local_hit_point,
-            obj->cylinder_radius * obj->scale.x, obj->cylinder_height * obj->scale.y);
+        r = phys_calc_cylinder_hit(&obj->prev_pos, &obj->pos, &obj->mtx, &obj->stage_hit_pos, &obj->stage_hit_normal, &push,
+            &obj->local_hit_point, obj->cylinder_radius * obj->scale.x, obj->cylinder_height * obj->scale.y);
         if (r != 0) {
             ret = 1;
             obj->flags |= PHYS_HIT_STG;
@@ -1445,8 +1449,9 @@ s32 phys_collide_obj_pair(PhysObj *a, PhysObj *b) {
     if ((a->flags & PHYS_NOCOLI_SENT) != 0 || (b->flags & PHYS_NOCOLI_SENT) != 0) {
         return 0;
     }
-    phys_calc_hit_vels(((Vec3 *)(void *)(&n)), ((Vec3 *)(void *)(&a->vel)), ((Vec3 *)(void *)(&b->vel)), ((Vec3 *)(void *)(&a->vel)), ((Vec3 *)(void *)(&b->vel)), a->speed, b->speed, a->mass,
-               b->mass, 0.5f * (a->restitution + b->restitution), 0.0f);
+    phys_calc_hit_vels(((Vec3 *)(void *)(&n)), ((Vec3 *)(void *)(&a->vel)), ((Vec3 *)(void *)(&b->vel)),
+        ((Vec3 *)(void *)(&a->vel)), ((Vec3 *)(void *)(&b->vel)), a->speed, b->speed, a->mass, b->mass,
+        0.5f * (a->restitution + b->restitution), 0.0f);
     a->flags |= PHYS_HIT_PHYS;
     b->flags |= PHYS_HIT_PHYS;
     a->hit_partner = b;
@@ -1654,27 +1659,72 @@ void phys_find_obj_placed_objects(PhysObj *obj) {
             switch (obj->type) {
             case PHYS_TYPE_ETANK:
                 strcpy(buf, "LIGS_ENEBALL01");
-                for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { result = i; break; } } ;
+                for (i = 0; i < stcoli_data->object_count; i++) {
+                    if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) {
+                        result = i;
+                        break;
+                    }
+                };
                 strcpy(buf, "LIGS_ENERING01_A_LOD");
-                for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[0] = i; break; } } ;
+                for (i = 0; i < stcoli_data->object_count; i++) {
+                    if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) {
+                        obj->extra_placed_object_indices[0] = i;
+                        break;
+                    }
+                };
                 strcpy(buf, "LIGS_ENERING02_A_LOD");
-                for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[1] = i; break; } } ;
+                for (i = 0; i < stcoli_data->object_count; i++) {
+                    if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) {
+                        obj->extra_placed_object_indices[1] = i;
+                        break;
+                    }
+                };
                 strcpy(buf, "LIGS_ENERING03_A_LOD");
-                for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[2] = i; break; } } ;
+                for (i = 0; i < stcoli_data->object_count; i++) {
+                    if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) {
+                        obj->extra_placed_object_indices[2] = i;
+                        break;
+                    }
+                };
                 break;
             case PHYS_TYPE_FLAG0:
                 strcpy(buf, "POD");
-                for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { result = i; break; } } ;
+                for (i = 0; i < stcoli_data->object_count; i++) {
+                    if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) {
+                        result = i;
+                        break;
+                    }
+                };
                 strcpy(buf, "ENELING01");
-                for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[0] = i; break; } } ;
+                for (i = 0; i < stcoli_data->object_count; i++) {
+                    if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) {
+                        obj->extra_placed_object_indices[0] = i;
+                        break;
+                    }
+                };
                 strcpy(buf, "ENELING02");
-                for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[1] = i; break; } } ;
+                for (i = 0; i < stcoli_data->object_count; i++) {
+                    if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) {
+                        obj->extra_placed_object_indices[1] = i;
+                        break;
+                    }
+                };
                 strcpy(buf, "ENEFLASH01");
-                for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[2] = i; break; } } ;
+                for (i = 0; i < stcoli_data->object_count; i++) {
+                    if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) {
+                        obj->extra_placed_object_indices[2] = i;
+                        break;
+                    }
+                };
                 break;
             case PHYS_TYPE_COIN:
                 strcpy(buf, "COIN");
-                for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { result = i; break; } } ;
+                for (i = 0; i < stcoli_data->object_count; i++) {
+                    if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) {
+                        result = i;
+                        break;
+                    }
+                };
                 break;
             }
         }
@@ -2019,8 +2069,8 @@ void phys_copy_placements(void) {
                 mathutil_mtxA_rotate_z(ANGLE_PER_DEGREE * story->rot.z);
                 mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * story->rot.y);
                 mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * story->rot.x);
-                mathutil_mtxA_translate_xyz(bg_curve_eval(0.0f, curves[3].count, curves[3].keys), bg_curve_eval(0.0f, curves[4].count, curves[4].keys),
-                             bg_curve_eval(0.0f, curves[5].count, curves[5].keys));
+                mathutil_mtxA_translate_xyz(bg_curve_eval(0.0f, curves[3].count, curves[3].keys),
+                    bg_curve_eval(0.0f, curves[4].count, curves[4].keys), bg_curve_eval(0.0f, curves[5].count, curves[5].keys));
                 mathutil_mtxA_rotate_z(ANGLE_PER_DEGREE * bg_curve_eval(0.0f, curves[2].count, curves[2].keys));
                 mathutil_mtxA_rotate_y(ANGLE_PER_DEGREE * bg_curve_eval(0.0f, curves[1].count, curves[1].keys));
                 mathutil_mtxA_rotate_x(ANGLE_PER_DEGREE * bg_curve_eval(0.0f, curves[0].count, curves[0].keys));
@@ -2610,7 +2660,12 @@ void phys_print_flags_at_obj(PhysObj *obj, Cb print) {
     y = out.screen_y;
     x = out.screen_x;
     {
-        const char *tab[47] = {"NODISP", "NOCALC", "INFO", "NOGRAVITY", "NOCOLI_CAR", "NOCOLI_STG", "NOCOLI_PHYS", "DISPVEC", "NOAIR", "INFCAR", "CARHIT_VANISH", "BY_COLIDATA", "FLG_INFO", "STOP", "CHK_BYCOL", "LAND", "UPD_LOAD_NRM", "ID_SECT_DISP", "NOSENT", "SENT", "COLI_DISP", "DISP_VELOCITY", "DISP_NORMAL", "NOCOLI_SENT", "USE_TRNSL", "OBEY_BG_OP", "DIF_SECT_OK", "STABLE", "STAY", "HIT_PHYS", "HIT_STG", "HIT_CAR", "LAND2STAND", "COLI_P_CAR", "OUTOF_CLIP", "GET", "OBEY_STCOLI", "USE_SHADOW", "IGN_UPVEC", "DMG_CAR", "LATE_VANISH", "RIVIVE", "EFFECT", "POST_BG", "FLG2", "FLG1", "FLG0"};
+        const char *tab[47] = {"NODISP", "NOCALC", "INFO", "NOGRAVITY", "NOCOLI_CAR", "NOCOLI_STG", "NOCOLI_PHYS", "DISPVEC",
+            "NOAIR", "INFCAR", "CARHIT_VANISH", "BY_COLIDATA", "FLG_INFO", "STOP", "CHK_BYCOL", "LAND", "UPD_LOAD_NRM",
+            "ID_SECT_DISP", "NOSENT", "SENT", "COLI_DISP", "DISP_VELOCITY", "DISP_NORMAL", "NOCOLI_SENT", "USE_TRNSL",
+            "OBEY_BG_OP", "DIF_SECT_OK", "STABLE", "STAY", "HIT_PHYS", "HIT_STG", "HIT_CAR", "LAND2STAND", "COLI_P_CAR",
+            "OUTOF_CLIP", "GET", "OBEY_STCOLI", "USE_SHADOW", "IGN_UPVEC", "DMG_CAR", "LATE_VANISH", "RIVIVE", "EFFECT",
+            "POST_BG", "FLG2", "FLG1", "FLG0"};
 
         if (print == font_printf) {
             font_set_pos(x, y);
@@ -3075,8 +3130,9 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
                 lander->flags |= PHYS_HIT_STG;
             }
         } else {
-            res = phys_calc_cylinder_hit(&lander->prev_pos, &lander->pos, lander->mtx, &phys_test_floor_pos, &phys_test_floor_normal,
-                             &push, &lander->local_hit_point, lander->cylinder_radius * lander->scale.x, lander->cylinder_height * lander->scale.y);
+            res = phys_calc_cylinder_hit(&lander->prev_pos, &lander->pos, lander->mtx, &phys_test_floor_pos,
+                &phys_test_floor_normal, &push, &lander->local_hit_point, lander->cylinder_radius * lander->scale.x,
+                lander->cylinder_height * lander->scale.y);
             if (res != 0) {
                 lander->flags |= PHYS_HIT_STG;
                 if (res != 3) {
@@ -3181,7 +3237,8 @@ void phys_test_draw_menu(PhysObj *obj) {
     font_set_pos(10.0f, 10.0f);
     font_printf("[\x82\xd4\x82\xc2\x82\xe8\x82\xc4\x82\xb7\x82\xc6]\n");
     font_printf("L(0)     : \x83I\x83u\x83W\x83" "F\x82\xe8\x82\xb9\x82\xc1\x82\xc6" "2\x82\xde\x81[\x82\xd4\n");
-    font_printf("Y(1)     : \x83I\x83u\x83W\x83" "F\x82\xe8\x82\xb9\x82\xc1\x82\xc6(\x82\xcc\x81[\x82\xae\x82\xe7\x82\xd1\x82\xc4\x82\xa1)\n");
+    font_printf("Y(1)     : \x83I\x83u\x83W\x83"
+                "F\x82\xe8\x82\xb9\x82\xc1\x82\xc6(\x82\xcc\x81[\x82\xae\x82\xe7\x82\xd1\x82\xc4\x82\xa1)\n");
     font_printf("Y(0)     : \x83J\x83\x81\x83\x89\x82\xe8\x82\xb9\x82\xc1\x82\xc6\n");
     font_printf("+(0|1)   : \x83p\x83\x89\x83\x81\x81[\x83^\x82\xa2\x82\xc0\x82\xe8\n");
     font_printf("STICK(1) : \x82\xe4\x82\xa9(Ang : %3d)\n", phys_test_floor_angle);
@@ -3450,9 +3507,9 @@ void phys_append_shadow_tev_stage(AvMaterialCall *call) {
     gx_cache_set_tex_coord_gen2(call->tev.coord, GX_TG_MTX3x4, GX_TG_POS, call->tev.texMtx, 0, GX_PTIDENTITY);
     gx_cache_load_tex_obj(&phys_shadow.block.tex_obj, call->tev.map);
     for (i = 0; i < phys_shadow.block.count; i++) {
-        C_MTXLightFrustum(work, phys_shadow.block.light_top, phys_shadow.block.light_bottom,
-                    phys_shadow.block.light_left, phys_shadow.block.light_right, phys_shadow.block.light_near,
-                    phys_shadow.block.light_scale_s, phys_shadow.block.light_scale_t, phys_shadow.block.light_trans_s, phys_shadow.block.light_trans_t);
+        C_MTXLightFrustum(work, phys_shadow.block.light_top, phys_shadow.block.light_bottom, phys_shadow.block.light_left,
+            phys_shadow.block.light_right, phys_shadow.block.light_near, phys_shadow.block.light_scale_s,
+            phys_shadow.block.light_scale_t, phys_shadow.block.light_trans_s, phys_shadow.block.light_trans_t);
         mathutil_mtx_mult(work, phys_shadow.block.mtx[i], work);
         GXLoadTexMtxImm(work, call->tev.texMtx, GX_MTX3x4);
     }

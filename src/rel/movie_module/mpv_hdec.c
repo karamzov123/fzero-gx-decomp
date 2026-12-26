@@ -474,7 +474,8 @@ int mpvhdec_DecSeqHeader(MPVContext *context, SJ *stream) {
 
     context->condition_state.picture.macroblocks_per_row = (context->condition_state.picture.width + 15) >> 4;
     context->condition_state.picture.macroblock_rows = (context->condition_state.picture.height + 15) >> 4;
-    context->last_macroblock_index = context->condition_state.picture.macroblock_rows * context->condition_state.picture.macroblocks_per_row - 1;
+    context->last_macroblock_index =
+        context->condition_state.picture.macroblock_rows * context->condition_state.picture.macroblocks_per_row - 1;
     /* the bit-window words are dead here and are reused below: next as the table index, current/word as the
      * cursor and end of the 0x654 macroblock_positions entries, j/i as the two counters (retail's register
      * assignment follows that reuse) */
@@ -501,7 +502,8 @@ int mpvhdec_DecSeqHeader(MPVContext *context, SJ *stream) {
     }
 
     context->chunk_bit_offset = shift & 7;
-    SJ_SplitChunk(&context->chunk, ((const u8 *)(p - 2) + ((shift - context->chunk_bit_offset + 7) >> 3)) - context->chunk.data, &context->chunk, &remainder);
+    SJ_SplitChunk(&context->chunk, ((const u8 *)(p - 2) + ((shift - context->chunk_bit_offset + 7) >> 3)) - context->chunk.data,
+        &context->chunk, &remainder);
     stream->interface->put_chunk(stream, 0, &context->chunk);
     stream->interface->unget_chunk(stream, 1, &remainder);
     return 0;

@@ -186,7 +186,8 @@ void bg_cas_init_dice_views(BgCasWork *work) {
         get_perspective(&fovy, &aspect, &near_z, &far_z);
         ndc_height = (((f32)(s16)(y + height) / center_y) - unit) - top;
         ndc_width = (((f32)(s16)(x + width) / center_x) - unit) - left;
-        C_MTXLightPerspective(dice->texture_mtx[i], fovy, aspect, (unit / ndc_width), (-1.0f / ndc_height), ((-left) / ndc_width), ((-top) / ndc_height));
+        C_MTXLightPerspective(dice->texture_mtx[i], fovy, aspect, (unit / ndc_width), (-1.0f / ndc_height), ((-left) / ndc_width),
+            ((-top) / ndc_height));
         camera_reset_viewport(i);
     }
 }
@@ -412,7 +413,8 @@ static inline void bg_cas_spawn_coins(s16 n) {
     count = 0;
     for (coin_index = count; coin_index < n; coin_index++) {
         coin = phys_get_obj(PHYS_TYPE_COIN, coin_index);
-        if (phys_has_obj_flags(coin, PHYS_NODISP | PHYS_NOCALC) && count < bg_cas_coin_spawner.spawn_max && phys_count_remaining_objs(PHYS_TYPE_COIN) < bg_cas_coin_spawner.coin_max) {
+        if (phys_has_obj_flags(coin, PHYS_NODISP | PHYS_NOCALC) && count < bg_cas_coin_spawner.spawn_max &&
+            phys_count_remaining_objs(PHYS_TYPE_COIN) < bg_cas_coin_spawner.coin_max) {
             Vec3 out;
             Vec3 coin_pos_offset;
             Vec3 vel;

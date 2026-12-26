@@ -74,7 +74,8 @@ NameCache parts_name_cache;
 char *parts_combination_names[77][6] = {
     NO_NAME("Gladiator", "\203\117\203\211\203\146\203\102\203\107\201\133\203\136\201\133"),
     NO_NAME("Jabberwock", "\203\127\203\203\203\157\203\105\203\110\203\142\203\116"),
-    NO_NAME("Final Evolution", "\203\164\203\100\203\103\203\151\203\213\201\100\203\107\203\173\203\212\203\205\201\133\203\126\203\207\203\223"),
+    NO_NAME("Final Evolution",
+        "\203\164\203\100\203\103\203\151\203\213\201\100\203\107\203\173\203\212\203\205\201\133\203\126\203\207\203\223"),
     NO_NAME("Super Nova", "\203\130\201\133\203\160\201\133\201\100\203\155\203\224\203\100"),
     NO_NAME("Satellite Orb", "\203\124\203\145\203\211\203\103\203\147 \203\111\201\133\203\165"),
     NO_NAME("Hard Banger", "\203\156\201\133\203\150\201\100\203\157\203\223\203\113\201\133"),
@@ -120,7 +121,8 @@ char *parts_combination_names[77][6] = {
     NO_NAME("Fire Ball", "\203\164\203\100\203\103\203\101\201\133\201\100\203\173\201\133\203\213"),
     NO_NAME("Poseidon", "\203\174\203\132\203\103\203\150\203\223"),
     NO_NAME("Leviathan", "\203\212\203\157\203\103\203\101\203\124\203\223"),
-    NO_NAME("Final Revolution", "\203\164\203\100\203\103\203\151\203\213\201\100\203\214\203\173\203\212\203\205\201\133\203\126\203\207\203\223"),
+    NO_NAME("Final Revolution",
+        "\203\164\203\100\203\103\203\151\203\213\201\100\203\214\203\173\203\212\203\205\201\133\203\126\203\207\203\223"),
     NO_NAME("Notorious Gear", "\203\155\201\133\203\147\203\212\203\101\203\130\201\100\203\115\203\101"),
     NO_NAME("Trailblazer", "\203\147\203\214\203\103\203\213\203\165\203\214\203\103\203\125\201\133"),
     NO_NAME("Enigma", "\203\107\203\152\203\117\203\175"),
@@ -616,7 +618,8 @@ void parts_draw_car_immediate(CarPart *parts, s16 lod, f32 alpha) {
 /* The seven orders of the parts list, and their names. Nothing reads either table; each of the other name tables
  * belongs to a function, so a function of this file probably used them that the link left out. */
 void *parts_compare_funcs[7] = {
-    parts_compare_kind, parts_compare_cost, parts_compare_cost_desc, parts_compare_grade, parts_compare_grade_desc, parts_compare_weight, parts_compare_weight_desc,
+    parts_compare_kind, parts_compare_cost, parts_compare_cost_desc, parts_compare_grade, parts_compare_grade_desc,
+    parts_compare_weight, parts_compare_weight_desc,
 };
 char *const parts_sort_order_names[7][6] = {
     NAME("C", "\203\146\203\164\203\110\203\213\203\147\217\207"),

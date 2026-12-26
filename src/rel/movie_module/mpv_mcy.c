@@ -398,7 +398,8 @@ void MPVMC16_OneRefH2(MPVMCContext *context) {
     const u8 *s = context->reference0;
     s32 stride = context->reference_stride;
     u32 *d = (u32 *)context->destination;
-    u32 neighbor_word_d, src_word_a, neighbor_word_a, src_word_b, neighbor_word_b, src_word_c, neighbor_word_c, src_word_d, aligned_word_a, aligned_word_b, aligned_word_c, aligned_word_d, aligned_word_e;
+    u32 neighbor_word_d, src_word_a, neighbor_word_a, src_word_b, neighbor_word_b, src_word_c, neighbor_word_c, src_word_d,
+        aligned_word_a, aligned_word_b, aligned_word_c, aligned_word_d, aligned_word_e;
     u32 high_bits_mask = 0xFEFEFEFE;
     u32 low_bit_mask = 0x01010101;
     switch ((uintptr_t)s & 3) {
@@ -414,10 +415,14 @@ void MPVMC16_OneRefH2(MPVMCContext *context) {
             neighbor_word_c = (src_word_c << 8) | (src_word_d >> 24);
             neighbor_word_d = s[16];
             neighbor_word_d = (src_word_d << 8) | neighbor_word_d;
-            d[0] = BE32(((src_word_a & neighbor_word_a) + (((src_word_a ^ neighbor_word_a) & high_bits_mask) >> 1) + ((src_word_a ^ neighbor_word_a) & low_bit_mask)));
-            d[1] = BE32(((src_word_b & neighbor_word_b) + (((src_word_b ^ neighbor_word_b) & high_bits_mask) >> 1) + ((src_word_b ^ neighbor_word_b) & low_bit_mask)));
-            d[16] = BE32(((src_word_c & neighbor_word_c) + (((src_word_c ^ neighbor_word_c) & high_bits_mask) >> 1) + ((src_word_c ^ neighbor_word_c) & low_bit_mask)));
-            d[17] = BE32(((src_word_d & neighbor_word_d) + (((src_word_d ^ neighbor_word_d) & high_bits_mask) >> 1) + ((src_word_d ^ neighbor_word_d) & low_bit_mask)));
+            d[0] = BE32(((src_word_a & neighbor_word_a) + (((src_word_a ^ neighbor_word_a) & high_bits_mask) >> 1) +
+                ((src_word_a ^ neighbor_word_a) & low_bit_mask)));
+            d[1] = BE32(((src_word_b & neighbor_word_b) + (((src_word_b ^ neighbor_word_b) & high_bits_mask) >> 1) +
+                ((src_word_b ^ neighbor_word_b) & low_bit_mask)));
+            d[16] = BE32(((src_word_c & neighbor_word_c) + (((src_word_c ^ neighbor_word_c) & high_bits_mask) >> 1) +
+                ((src_word_c ^ neighbor_word_c) & low_bit_mask)));
+            d[17] = BE32(((src_word_d & neighbor_word_d) + (((src_word_d ^ neighbor_word_d) & high_bits_mask) >> 1) +
+                ((src_word_d ^ neighbor_word_d) & low_bit_mask)));
             s += stride;
             d += 2;
             if (i == 7) {
@@ -436,16 +441,20 @@ void MPVMC16_OneRefH2(MPVMCContext *context) {
             aligned_word_e = BE32(((const u32 *)s)[4]);
             src_word_c = (aligned_word_a << 8) | (aligned_word_b >> 24);
             neighbor_word_c = (aligned_word_a << 16) | (aligned_word_b >> 16);
-            d[0] = BE32(((src_word_c & neighbor_word_c) + (((src_word_c ^ neighbor_word_c) & high_bits_mask) >> 1) + ((src_word_c ^ neighbor_word_c) & low_bit_mask)));
+            d[0] = BE32(((src_word_c & neighbor_word_c) + (((src_word_c ^ neighbor_word_c) & high_bits_mask) >> 1) +
+                ((src_word_c ^ neighbor_word_c) & low_bit_mask)));
             src_word_d = (aligned_word_b << 8) | (aligned_word_c >> 24);
             neighbor_word_b = (aligned_word_b << 16) | (aligned_word_c >> 16);
-            d[1] = BE32(((src_word_d & neighbor_word_b) + (((src_word_d ^ neighbor_word_b) & high_bits_mask) >> 1) + ((src_word_d ^ neighbor_word_b) & low_bit_mask)));
+            d[1] = BE32(((src_word_d & neighbor_word_b) + (((src_word_d ^ neighbor_word_b) & high_bits_mask) >> 1) +
+                ((src_word_d ^ neighbor_word_b) & low_bit_mask)));
             src_word_a = (aligned_word_c << 8) | (aligned_word_d >> 24);
             neighbor_word_a = (aligned_word_c << 16) | (aligned_word_d >> 16);
-            d[16] = BE32(((src_word_a & neighbor_word_a) + (((src_word_a ^ neighbor_word_a) & high_bits_mask) >> 1) + ((src_word_a ^ neighbor_word_a) & low_bit_mask)));
+            d[16] = BE32(((src_word_a & neighbor_word_a) + (((src_word_a ^ neighbor_word_a) & high_bits_mask) >> 1) +
+                ((src_word_a ^ neighbor_word_a) & low_bit_mask)));
             src_word_b = (aligned_word_d << 8) | (aligned_word_e >> 24);
             neighbor_word_b = (aligned_word_d << 16) | (aligned_word_e >> 16);
-            d[17] = BE32(((src_word_b & neighbor_word_b) + (((src_word_b ^ neighbor_word_b) & high_bits_mask) >> 1) + ((src_word_b ^ neighbor_word_b) & low_bit_mask)));
+            d[17] = BE32(((src_word_b & neighbor_word_b) + (((src_word_b ^ neighbor_word_b) & high_bits_mask) >> 1) +
+                ((src_word_b ^ neighbor_word_b) & low_bit_mask)));
             s += stride;
             d += 2;
             if (i == 7) {
@@ -464,16 +473,20 @@ void MPVMC16_OneRefH2(MPVMCContext *context) {
             aligned_word_e = BE32(((const u32 *)s)[4]);
             src_word_c = (aligned_word_a << 16) | (aligned_word_b >> 16);
             neighbor_word_c = (aligned_word_a << 24) | (aligned_word_b >> 8);
-            d[0] = BE32(((src_word_c & neighbor_word_c) + (((src_word_c ^ neighbor_word_c) & high_bits_mask) >> 1) + ((src_word_c ^ neighbor_word_c) & low_bit_mask)));
+            d[0] = BE32(((src_word_c & neighbor_word_c) + (((src_word_c ^ neighbor_word_c) & high_bits_mask) >> 1) +
+                ((src_word_c ^ neighbor_word_c) & low_bit_mask)));
             src_word_d = (aligned_word_b << 16) | (aligned_word_c >> 16);
             neighbor_word_b = (aligned_word_b << 24) | (aligned_word_c >> 8);
-            d[1] = BE32(((src_word_d & neighbor_word_b) + (((src_word_d ^ neighbor_word_b) & high_bits_mask) >> 1) + ((src_word_d ^ neighbor_word_b) & low_bit_mask)));
+            d[1] = BE32(((src_word_d & neighbor_word_b) + (((src_word_d ^ neighbor_word_b) & high_bits_mask) >> 1) +
+                ((src_word_d ^ neighbor_word_b) & low_bit_mask)));
             src_word_a = (aligned_word_c << 16) | (aligned_word_d >> 16);
             neighbor_word_a = (aligned_word_c << 24) | (aligned_word_d >> 8);
-            d[16] = BE32(((src_word_a & neighbor_word_a) + (((src_word_a ^ neighbor_word_a) & high_bits_mask) >> 1) + ((src_word_a ^ neighbor_word_a) & low_bit_mask)));
+            d[16] = BE32(((src_word_a & neighbor_word_a) + (((src_word_a ^ neighbor_word_a) & high_bits_mask) >> 1) +
+                ((src_word_a ^ neighbor_word_a) & low_bit_mask)));
             src_word_b = (aligned_word_d << 16) | (aligned_word_e >> 16);
             neighbor_word_b = (aligned_word_d << 24) | (aligned_word_e >> 8);
-            d[17] = BE32(((src_word_b & neighbor_word_b) + (((src_word_b ^ neighbor_word_b) & high_bits_mask) >> 1) + ((src_word_b ^ neighbor_word_b) & low_bit_mask)));
+            d[17] = BE32(((src_word_b & neighbor_word_b) + (((src_word_b ^ neighbor_word_b) & high_bits_mask) >> 1) +
+                ((src_word_b ^ neighbor_word_b) & low_bit_mask)));
             s += stride;
             d += 2;
             if (i == 7) {
@@ -494,10 +507,14 @@ void MPVMC16_OneRefH2(MPVMCContext *context) {
             src_word_b = (neighbor_word_a << 24) | (neighbor_word_b >> 8);
             src_word_c = (neighbor_word_b << 24) | (neighbor_word_c >> 8);
             src_word_d = (neighbor_word_c << 24) | (neighbor_word_d >> 8);
-            d[0] = BE32(((src_word_a & neighbor_word_a) + (((src_word_a ^ neighbor_word_a) & high_bits_mask) >> 1) + ((src_word_a ^ neighbor_word_a) & low_bit_mask)));
-            d[1] = BE32(((src_word_b & neighbor_word_b) + (((src_word_b ^ neighbor_word_b) & high_bits_mask) >> 1) + ((src_word_b ^ neighbor_word_b) & low_bit_mask)));
-            d[16] = BE32(((src_word_c & neighbor_word_c) + (((src_word_c ^ neighbor_word_c) & high_bits_mask) >> 1) + ((src_word_c ^ neighbor_word_c) & low_bit_mask)));
-            d[17] = BE32(((src_word_d & neighbor_word_d) + (((src_word_d ^ neighbor_word_d) & high_bits_mask) >> 1) + ((src_word_d ^ neighbor_word_d) & low_bit_mask)));
+            d[0] = BE32(((src_word_a & neighbor_word_a) + (((src_word_a ^ neighbor_word_a) & high_bits_mask) >> 1) +
+                ((src_word_a ^ neighbor_word_a) & low_bit_mask)));
+            d[1] = BE32(((src_word_b & neighbor_word_b) + (((src_word_b ^ neighbor_word_b) & high_bits_mask) >> 1) +
+                ((src_word_b ^ neighbor_word_b) & low_bit_mask)));
+            d[16] = BE32(((src_word_c & neighbor_word_c) + (((src_word_c ^ neighbor_word_c) & high_bits_mask) >> 1) +
+                ((src_word_c ^ neighbor_word_c) & low_bit_mask)));
+            d[17] = BE32(((src_word_d & neighbor_word_d) + (((src_word_d ^ neighbor_word_d) & high_bits_mask) >> 1) +
+                ((src_word_d ^ neighbor_word_d) & low_bit_mask)));
             s += stride;
             d += 2;
             if (i == 7) {

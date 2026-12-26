@@ -121,7 +121,8 @@ s32 car_phys_sweep_course(CarBody *self, Vec3 *end, Vec3 *start, Vec3 *a, u32 b,
 void car_phys_calc_corner_pos(CarBody *car, CarCorner *self);
 void car_phys_set_sweep_start(CarBody *self, BodyPoint *dest);
 int car_phys_sweep_center(CarBody *self, Vec3 *start, TrackQuery *query, u32 mask, Vec3 *out0, Vec3 *out1);
-int car_phys_sweep_point(CarBody *car, BodyPoint *point, TrackQuery *query, u32 flags, Vec3 *corrections, u32 **links, u32 *masks, u32 mask_bit);
+int car_phys_sweep_point(
+    CarBody *car, BodyPoint *point, TrackQuery *query, u32 flags, Vec3 *corrections, u32 **links, u32 *masks, u32 mask_bit);
 void car_phys_update_hover_corner(CarBody *body, CarCorner *wheel);
 s32 car_phys_update_hover(CarBody *racer, Vec3 *normal);
 f32 car_phys_get_road_heading_cos(CarBody *car);
@@ -743,7 +744,8 @@ static inline void coli_ignore_no_more(CarBody *car_a, CarBody *car_b) {
 }
 
 s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
-    f32 bounce_a, bounce_b, cos_a, cos_b, impulse_scale_a, impulse_scale_b, mass_a, mass_b, power_a, power_b, scratch, other_scratch, distance, moved, axis_depth, speed_b, damage;
+    f32 bounce_a, bounce_b, cos_a, cos_b, impulse_scale_a, impulse_scale_b, mass_a, mass_b, power_a, power_b, scratch,
+        other_scratch, distance, moved, axis_depth, speed_b, damage;
     f32 radius_a, radius_b;
     f32 scale_a, scale_b, offset_a, impulse_ratio;
     int colliding, both_cpu, destroyed_a, destroyed_b, a_takes_damage, b_takes_damage;
@@ -814,7 +816,8 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
     colliding = 0;
     if (scratch < other_scratch && scratch > FLT_EPSILON) colliding = 1;
     if (colliding) {
-        if (BIT_TEST_MSB(car_a->collision_ignore_mask, car_b->index) || BIT_TEST_MSB(car_b->collision_ignore_mask, car_a->index)) colliding = 0;
+        if (BIT_TEST_MSB(car_a->collision_ignore_mask, car_b->index) || BIT_TEST_MSB(car_b->collision_ignore_mask, car_a->index))
+            colliding = 0;
     } else {
         coli_ignore_no_more(car_a, car_b);
     }
@@ -903,9 +906,13 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
         else both_cpu = 0;
         a_takes_damage = b_takes_damage = 1;
         if (!(car_a->flags & BODY_CPU)) {
-            if ((car_b->flags & BODY_CPU) && (car_a->flags & (BODY_SPIN_ATTACK | BODY_SIDE_ATTACK)) && !(car_b->flags & (BODY_SPIN_ATTACK | BODY_SIDE_ATTACK))) a_takes_damage = 0;
+            if ((car_b->flags & BODY_CPU) && (car_a->flags & (BODY_SPIN_ATTACK | BODY_SIDE_ATTACK)) &&
+                !(car_b->flags & (BODY_SPIN_ATTACK | BODY_SIDE_ATTACK)))
+                a_takes_damage = 0;
         } else {
-            if (!(car_b->flags & BODY_CPU) && (car_b->flags & (BODY_SPIN_ATTACK | BODY_SIDE_ATTACK)) && !(car_a->flags & (BODY_SPIN_ATTACK | BODY_SIDE_ATTACK))) b_takes_damage = 0;
+            if (!(car_b->flags & BODY_CPU) && (car_b->flags & (BODY_SPIN_ATTACK | BODY_SIDE_ATTACK)) &&
+                !(car_a->flags & (BODY_SPIN_ATTACK | BODY_SIDE_ATTACK)))
+                b_takes_damage = 0;
         }
         mathutil_mtxA_from_mtx(car_a->body_mtx);
         psvec_scale(&normal, -0.5f, &half_normal);
@@ -1069,7 +1076,8 @@ void car_phys_end_frame(CarBody *car) {
         CarCorner *corner = &car->corners[i];
         BodyPoint *point = &car->body_points[i];
         corner->prev_pos = corner->contact;
-        mathutil_mtxA_tf_point_xyz(&corner->contact, corner->pos.x, corner->pos.y + corner->compression - corner->rest_length, corner->pos.z);
+        mathutil_mtxA_tf_point_xyz(
+            &corner->contact, corner->pos.x, corner->pos.y + corner->compression - corner->rest_length, corner->pos.z);
         point->sweep_start = point->world_pos;
         mathutil_mtxA_tf_point(&point->pos, &point->world_pos);
     }
@@ -2629,7 +2637,8 @@ void car_phys_begin_frame(CarBody *body, u32 *out, Vec3 *normal) {
         body->flags &= ~(BODY_SPIN_ATTACK | BODY_BOOST_PRESSED | BODY_SIDE_ATTACK);
     }
     pending = (body->surface_flags / SURFACE_BOOST_PLATE) & 1;
-    body->flags &= ~(BODY_AIRBORNE | BODY_LONG_AIRBORNE | BODY_LANDED | BODY_LAP_DONE | BODY_ENGINE_KICK | BODY_LAUNCHED | BODY_ON_BOOST_PLATE | BODY_CRASHED);
+    body->flags &= ~(BODY_AIRBORNE | BODY_LONG_AIRBORNE | BODY_LANDED | BODY_LAP_DONE | BODY_ENGINE_KICK | BODY_LAUNCHED |
+        BODY_ON_BOOST_PLATE | BODY_CRASHED);
     body->flags2 &= ~(BODY2_EXPLODES | BODY2_TOUCHED_LAVA);
     body->surface_flags = 0;
     if (!(body->flags & BODY_TIME_UP)) {
@@ -3449,7 +3458,8 @@ int car_phys_sweep_center(CarBody *self, Vec3 *start, TrackQuery *query, u32 mas
     return status;
 }
 
-int car_phys_sweep_point(CarBody *car, BodyPoint *point, TrackQuery *query, u32 flags, Vec3 *corrections, u32 **links, u32 *masks, u32 mask_bit) {
+int car_phys_sweep_point(
+    CarBody *car, BodyPoint *point, TrackQuery *query, u32 flags, Vec3 *corrections, u32 **links, u32 *masks, u32 mask_bit) {
     u32 normal[3];
     Vec3 end;
     u32 hit_time;
@@ -3463,7 +3473,8 @@ int car_phys_sweep_point(CarBody *car, BodyPoint *point, TrackQuery *query, u32 
     mathutil_mtxA_push();
     end = point->world_pos;
     progress = car->progress;
-    hit = coli_sweep_course(&end, &point->sweep_start, &hit_time, normal, flags, progress->in_sect, progress->sect_branch_count, query, car->curve_cache, car);
+    hit = coli_sweep_course(&end, &point->sweep_start, &hit_time, normal, flags, progress->in_sect, progress->sect_branch_count,
+        query, car->curve_cache, car);
     mathutil_mtxA_pop();
     if (query != 0) {
         swap_result = query->cur;
@@ -3553,8 +3564,9 @@ void car_phys_update_hover_corner(CarBody *body, CarCorner *wheel) {
         node = car_get_progress(body->index);
         mathutil_mtxA_push();
         end = wheel->contact;
-        if ((coli_sweep_course(&end, &start, &frac, &wheel->hit_normal, COLI_SECT_OF_START | COLI_SECT_GIVEN | COLI_WALLS | COLI_ROAD, node->in_sect,
-                node->sect_branch_count, 0, body->curve_cache, body)) != 0) {
+        if ((coli_sweep_course(&end, &start, &frac, &wheel->hit_normal,
+                COLI_SECT_OF_START | COLI_SECT_GIVEN | COLI_WALLS | COLI_ROAD, node->in_sect, node->sect_branch_count, 0,
+                body->curve_cache, body)) != 0) {
             dist = vec3_distance(&wheel->contact, &start);
             dist = (1.0f - frac) * dist;
             hit = 1;
@@ -4108,7 +4120,8 @@ s32 car_phys_update_restart(CarBody *body) {
                         mathutil_mtxA_push();
                         mathutil_mtxA_translate_xyz(0.0f, 1.0f, 0.0f);
                         for (i = 0; i < 4; i++) {
-                            psvec_set(&body->body_points[i].sweep_start, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
+                            psvec_set(&body->body_points[i].sweep_start, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3],
+                                mathutilData->mtxA[0][3]);
                         }
                         car_phys_calc_course_push(body);
                         mathutil_mtxA_pop();

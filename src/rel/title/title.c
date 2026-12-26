@@ -82,7 +82,8 @@ extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 
 #else
 #define FRAMES(n) (n)
 #endif
-extern void game_init_race_state(RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course_or_cup, u8 next_game_mode, u8 racers, u32 flags);
+extern void game_init_race_state(
+    RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course_or_cup, u8 next_game_mode, u8 racers, u32 flags);
 #ifdef __MWERKS__
 #else
 #endif
@@ -741,12 +742,15 @@ TitleMenuItem title_menu_items[13] = {
     { "\203\200\201[\203r\201[\203e\203X\203g", "\203\200\201[\203r\201[\202\360\202\335\202\334\202\267", 8 },
     { "\203J\203X\203^\203}\203C\203Y", "\203J\203X\203^\203}\203C\203Y\202\360\202\250\202\261\202\310\202\242\202\334\202\267", 5 },
     { "\202\255\202\351\202\334\202\242\202\353Change", "\216\324\202\314\220F\202\360\225\317\202\246\202\334\202\267", 6 },
-    { "\203X\203g\201[\203\212\201[\203\202\201[\203h", "\203X\203g\201[\203\212\201[\203\202\201[\203h\202\360\202\315\202\266\202\337\202\334\202\267", 9 },
+    { "\203X\203g\201[\203\212\201[\203\202\201[\203h",
+        "\203X\203g\201[\203\212\201[\203\202\201[\203h\202\360\202\315\202\266\202\337\202\334\202\267", 9 },
     { "\203\212\203v\203\214\203C", "\203\212\203v\203\214\203C\212\323\217\334\203\202\201[\203h\202\305\202\267", 12 },
     { "\203I\203v\203V\203\207\203\223", "\203Q\201[\203\200\202\314\220\335\222\350\202\360\225\317\202\246\202\334\202\267", 3 },
-    { "\203p\203C\203\215\203b\203g\203\202\201[\203h", "\203p\203C\203\215\203b\203g\203\202\201[\203h\202\311\223\374\202\350\202\334\202\267", 13 },
+    { "\203p\203C\203\215\203b\203g\203\202\201[\203h",
+        "\203p\203C\203\215\203b\203g\203\202\201[\203h\202\311\223\374\202\350\202\334\202\267", 13 },
     { "\225\\\217\262\221\344\203\202\201[\203h", "\225\\\217\262\221\344\202\305\202\267", 14 },
-    { "\203C\203\223\203^\203r\203\205\201[\203\202\201[\203h", "\203C\203\223\203^\203r\203\205\201[\203\202\201[\203h\202\305\202\267", 16 },
+    { "\203C\203\223\203^\203r\203\205\201[\203\202\201[\203h",
+        "\203C\203\223\203^\203r\203\205\201[\203\202\201[\203h\202\305\202\267", 16 },
     { "\203e\203X\203g\203\202\201[\203h", "\203e\203X\203g\203\202\201[\203h\202\311\223\374\202\350\202\334\202\267", 4 },
 };
 
@@ -889,7 +893,8 @@ static char mes_caption_load_retry_f[] = "CAPTION_LOAD_RETRY FRA";
 static char mes_caption_load_retry_s[] = "CAPTION_LOAD_RETRY SPA";
 static char mes_caption_load_retry_i[] = "CAPTION_LOAD_RETRY ITA";
 #endif
-static char mes_caption_load_retry_j[] = "\203\237\201c\203\215\201[\203h\202\271\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
+static char mes_caption_load_retry_j[] =
+    "\203\237\201c\203\215\201[\203h\202\271\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
 #if VERSION == VERSION_JPN
 static char mes_caption_save_retry_e[] =
     "\203\237 \201c Continue without saving\n"
@@ -918,7 +923,8 @@ static char mes_caption_save_retry_f[] = "CAPTION_SAVE_RETRY FRA";
 static char mes_caption_save_retry_s[] = "CAPTION_SAVE_RETRY SPA";
 static char mes_caption_save_retry_i[] = "CAPTION_SAVE_RETRY ITA";
 #endif
-static char mes_caption_save_retry_j[] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
+static char mes_caption_save_retry_j[] =
+    "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
 #if VERSION == VERSION_JPN
 static char mes_caption_list_retry_e[] =
     "\203\237 \201c Quit without reading the list\n"
@@ -947,7 +953,8 @@ static char mes_caption_list_retry_f[] = "CAPTION_LIST_RETRY FRA";
 static char mes_caption_list_retry_s[] = "CAPTION_LIST_RETRY SPA";
 static char mes_caption_list_retry_i[] = "CAPTION_LIST_RETRY ITA";
 #endif
-static char mes_caption_list_retry_j[] = "\203\237\201c\203\212\203X\203g\202\360\216\346[\202\306]\202\347\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
+static char mes_caption_list_retry_j[] =
+    "\203\237\201c\203\212\203X\203g\202\360\216\346[\202\306]\202\347\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
 #if VERSION == VERSION_JPN
 static char mes_caption_delete_retry_e[] =
     "\203\237 \201c Continue without deleting\n"
@@ -976,7 +983,8 @@ static char mes_caption_delete_retry_f[] = "CAPTION_DELETE_RETRY FRA";
 static char mes_caption_delete_retry_s[] = "CAPTION_DELETE_RETRY SPA";
 static char mes_caption_delete_retry_i[] = "CAPTION_DELETE_RETRY ITA";
 #endif
-static char mes_caption_delete_retry_j[] = "\203\237\201c\217\301[\202\257]\202\263\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
+static char mes_caption_delete_retry_j[] =
+    "\203\237\201c\217\301[\202\257]\202\263\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
 #if VERSION == VERSION_JPN
 static char mes_caption_delete_retry2_e[] =
     "\203\237 \201c Continue without checking\n"
@@ -990,7 +998,8 @@ static char mes_caption_delete_retry2_g[] = "CAPTION_DELETE_RETRY GER";
 static char mes_caption_delete_retry2_f[] = "CAPTION_DELETE_RETRY FRA";
 static char mes_caption_delete_retry2_s[] = "CAPTION_DELETE_RETRY SPA";
 static char mes_caption_delete_retry2_i[] = "CAPTION_DELETE_RETRY ITA";
-static char mes_caption_delete_retry2_j[] = "\203\237\201c\203`\203F\203b\203N\202\271\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
+static char mes_caption_delete_retry2_j[] =
+    "\203\237\201c\203`\203F\203b\203N\202\271\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
 #if VERSION == VERSION_JPN
 static char mes_caption_load_retry_choice_e[] =
     "\203\237 \201c Continue without loading\n"
@@ -1267,7 +1276,8 @@ static char mes_caption_list_choice_f[] = "CAPTION_LIST_CHOICE FRA";
 static char mes_caption_list_choice_s[] = "CAPTION_LIST_CHOICE SPA";
 static char mes_caption_list_choice_i[] = "CAPTION_LIST_CHOICE ITA";
 #endif
-static char mes_caption_list_choice_j[] = "\203\237\201c\203\212\203X\203g\202\360\216\346[\202\306]\202\347\202\270\202\311\217I[\202\250]\202\355\202\351";
+static char mes_caption_list_choice_j[] =
+    "\203\237\201c\203\212\203X\203g\202\360\216\346[\202\306]\202\347\202\270\202\311\217I[\202\250]\202\355\202\351";
 #if VERSION == VERSION_JPN
 static char mes_caption_delete_choice_e[] =
     "\203\237 \201c Continue without deleting\n"
@@ -1513,7 +1523,8 @@ static char mes_caption_save_retry2_f[] = "CAPTION_SAVE_RETRY FRA";
 static char mes_caption_save_retry2_s[] = "CAPTION_SAVE_RETRY SPA";
 static char mes_caption_save_retry2_i[] = "CAPTION_SAVE_RETRY ITA";
 #endif
-static char mes_caption_save_retry2_j[] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\216n[\202\315\202\266]\202\337\202\351 \203\262\201c\203\212\203g\203\211\203C";
+static char mes_caption_save_retry2_j[] =
+    "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\216n[\202\315\202\266]\202\337\202\351 \203\262\201c\203\212\203g\203\211\203C";
 #if VERSION == VERSION_JPN
 static char mes_caption_save_retry3_e[] =
     "\203\237 \201c Continue without saving new file\n"
@@ -2792,7 +2803,8 @@ static char mes_nodel_exit_f[] = "NODEL_EXIT FRA";
 static char mes_nodel_exit_s[] = "NODEL_EXIT SPA";
 static char mes_nodel_exit_i[] = "NODEL_EXIT ITA";
 #endif
-static char mes_nodel_exit_j[] = "SLOT\202\314FILE\203f\201[\203^\202\314\215\355[\202\263\202\255]\217\234[\202\266\202\345]\202\360\222\206[\202\277\202\343\202\244]\216~[\202\265]\202\265\202\334\202\265\202\275\201B";
+static char mes_nodel_exit_j[] =
+    "SLOT\202\314FILE\203f\201[\203^\202\314\215\355[\202\263\202\255]\217\234[\202\266\202\345]\202\360\222\206[\202\277\202\343\202\244]\216~[\202\265]\202\265\202\334\202\265\202\275\201B";
 #if VERSION == VERSION_JPN
 static char mes_delete_end_e[] =
     "Deleted a file in the FILE Data\n"
@@ -2824,7 +2836,8 @@ static char mes_delete_end_f[] = "DELETE_END FRA";
 static char mes_delete_end_s[] = "DELETE_END SPA";
 static char mes_delete_end_i[] = "DELETE_END ITA";
 #endif
-static char mes_delete_end_j[] = "SLOT\202\314FILE\203f\201[\203^\202\360\202P\202\302\217\301[\202\257]\202\265\202\334\202\265\202\275\201B";
+static char mes_delete_end_j[] =
+    "SLOT\202\314FILE\203f\201[\203^\202\360\202P\202\302\217\301[\202\257]\202\265\202\334\202\265\202\275\201B";
 #if VERSION == VERSION_JPN
 static char mes_format_now_e[] = "Now formatting";
 #else
@@ -3397,7 +3410,8 @@ static char mes_need_blocks_f[] = "FRA";
 static char mes_need_blocks_s[] = "SPA";
 static char mes_need_blocks_i[] = "ITA";
 #endif
-static char mes_need_blocks_j[] = "\203t\203@\203C\203\213/bcffa0a0/1/bcffffff/\202\302 \202\306/bcffa0a0/%4d/bcffffff/\203u\203\215\203b\203N";
+static char mes_need_blocks_j[] =
+    "\203t\203@\203C\203\213/bcffa0a0/1/bcffffff/\202\302 \202\306/bcffa0a0/%4d/bcffffff/\203u\203\215\203b\203N";
 #if VERSION == VERSION_JPN
 static char mes_need_blocks_range_e[] = "ENG";
 #else
@@ -3414,7 +3428,8 @@ static char mes_need_blocks_range_f[] = "FRA";
 static char mes_need_blocks_range_s[] = "SPA";
 static char mes_need_blocks_range_i[] = "ITA";
 #endif
-static char mes_need_blocks_range_j[] = "\203t\203@\203C\203\213/bcffa0a0/1/bcffffff/\202\302 \202\306/bcffa0a0/\202R\201`%2d/bcffffff/\203u\203\215\203b\203N";
+static char mes_need_blocks_range_j[] =
+    "\203t\203@\203C\203\213/bcffa0a0/1/bcffffff/\202\302 \202\306/bcffa0a0/\202R\201`%2d/bcffffff/\203u\203\215\203b\203N";
 #if VERSION == VERSION_JPN
 static char mes_no_card_e[] = "NO MEMORY CARD";
 #else
@@ -3877,7 +3892,8 @@ static char mes_list_end7_f[] = "LIST_END FRA";
 static char mes_list_end7_s[] = "LIST_END SPA";
 static char mes_list_end7_i[] = "LIST_END ITA";
 #endif
-static char mes_list_end7_j[] = "\202\261\202\314\202\334\202\334\202\305\202\315\203G\203\223\203u\203\214\203\200\202\314\215\354[\202\263\202\254]\213\306[\202\345\202\244]\202\252\225\333[\202\331]\221\266[\202\274\202\361]\202\305\202\253\202\334\202\271\202\361\201B";
+static char mes_list_end7_j[] =
+    "\202\261\202\314\202\334\202\334\202\305\202\315\203G\203\223\203u\203\214\203\200\202\314\215\354[\202\263\202\254]\213\306[\202\345\202\244]\202\252\225\333[\202\331]\221\266[\202\274\202\361]\202\305\202\253\202\334\202\271\202\361\201B";
 static char mes_overwrite_query2_e[] =
     "The FILE Data exists in SLOT. \n"
     "Overwrite?";
@@ -3904,7 +3920,8 @@ static char mes_overwrite_query2_f[] = "OVERWRITE_QUERY FRA";
 static char mes_overwrite_query2_s[] = "OVERWRITE_QUERY SPA";
 static char mes_overwrite_query2_i[] = "OVERWRITE_QUERY ITA";
 #endif
-static char mes_overwrite_query2_j[] = "    \217\343[\202\244\202\355]\217\221[\202\252]\202\253\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H    ";
+static char mes_overwrite_query2_j[] =
+    "    \217\343[\202\244\202\355]\217\221[\202\252]\202\253\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H    ";
 #if VERSION != VERSION_JPN
 static char mes_new_create_e[] = "Create a New File";
 #if VERSION == VERSION_PAL
@@ -3948,7 +3965,8 @@ static char mes_new_create_dont_f[] = "NEW_CREATE_DONT FRA";
 static char mes_new_create_dont_s[] = "NEW_CREATE_DONT SPA";
 static char mes_new_create_dont_i[] = "NEW_CREATE_DONT ITA";
 #endif
-static char mes_new_create_dont_j[] = "\220V\213K\202\311\203t\203@\203C\203\213\202\360\215\354\220\254\202\305\202\253\202\334\202\271\202\361\201B";
+static char mes_new_create_dont_j[] =
+    "\220V\213K\202\311\203t\203@\203C\203\213\202\360\215\354\220\254\202\305\202\253\202\334\202\271\202\361\201B";
 #endif
 #if VERSION != VERSION_JPN
 static char mes_free_space_e[] = "%d block(s) of space available.";
@@ -4012,7 +4030,8 @@ static char mes_broken_file_del_f[] = "BROKEN_FILE_DEL FRA";
 static char mes_broken_file_del_s[] = "BROKEN_FILE_DEL SPA";
 static char mes_broken_file_del_i[] = "BROKEN_FILE_DEL ITA";
 #endif
-static char mes_broken_file_del_j[] = "\202\261\202\314\203t\203@\203C\203\213\202\315\211\363\202\352\202\304\202\242\202\351\202\314\202\305\217\301\202\267\225K\227v\202\252\202\240\202\350\202\334\202\267\201B";
+static char mes_broken_file_del_j[] =
+    "\202\261\202\314\203t\203@\203C\203\213\202\315\211\363\202\352\202\304\202\242\202\351\202\314\202\305\217\301\202\267\225K\227v\202\252\202\240\202\350\202\334\202\267\201B";
 #endif
 #if VERSION == VERSION_PAL
 static char mes_access_complete_e[] = "ACCESS COMPLETE";
@@ -4894,7 +4913,8 @@ void title_demo_main(void) {
     if (DEMO_FRAMES - FRAMES(60) - FRAMES(300) < title_demo_frames_left && title_demo_frames_left <= DEMO_FRAMES - FRAMES(60)) {
         draw_logo(1.0f);
     }
-    if (DEMO_FRAMES - FRAMES(60) - FRAMES(300) - FRAMES(60) < title_demo_frames_left && title_demo_frames_left <= DEMO_FRAMES - FRAMES(60) - FRAMES(300)) {
+    if (DEMO_FRAMES - FRAMES(60) - FRAMES(300) - FRAMES(60) < title_demo_frames_left &&
+        title_demo_frames_left <= DEMO_FRAMES - FRAMES(60) - FRAMES(300)) {
         draw_logo(1.0f - (DEMO_FRAMES - FRAMES(60) - FRAMES(300) - title_demo_frames_left) / (f32)FRAMES(60));
     }
     if (game_is_initialized() != 0 && title_demo_frames_left == FRAMES(1200)) {
@@ -6029,24 +6049,34 @@ void title_ranking_exit(void) {
 /* Two-byte (Shift-JIS) character tables and the ASCII characters they stand for. */
 #if VERSION == VERSION_PAL
 /* The letter tables take the accented letters of the selected language as well. */
-static char title_wide_upper_english[] = "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w\202x\202y\201\347\201\350";
-static char title_wide_lower_english[] = "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\201\347\201\350";
+static char title_wide_upper_english[] =
+    "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w\202x\202y\201\347\201\350";
+static char title_wide_lower_english[] =
+    "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\201\347\201\350";
 static char title_upper_english[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ  ";
 static char title_lower_english[] = "abcdefghijklmnopqrstuvwxyz  ";
-static char title_wide_upper_german[] = "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w\202x\202y\206\304\206\326\206\334\201\347\201\350";
-static char title_wide_lower_german[] = "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\337\206\344\206\366\206\374\201\347\201\350";
+static char title_wide_upper_german[] =
+    "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w\202x\202y\206\304\206\326\206\334\201\347\201\350";
+static char title_wide_lower_german[] =
+    "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\337\206\344\206\366\206\374\201\347\201\350";
 static char title_upper_german[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\304\326\334  ";
 static char title_lower_german[] = "abcdefghijklmnopqrstuvwxyz\337\344\366\374  ";
-static char title_wide_upper_french[] = "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w\202x\202y\206\302\206\300\206\304\206\307\206\311\206\310\206\312\206\313\206\316\206\317\206\324\206\275\206\326\206\331\206\333\206\334\201\347\201\350";
-static char title_wide_lower_french[] = "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\342\206\340\206\344\206\347\206\351\206\350\206\352\206\353\206\356\206\357\206\364\206\276\206\366\206\371\206\373\206\374\201\347\201\350";
+static char title_wide_upper_french[] =
+    "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w\202x\202y\206\302\206\300\206\304\206\307\206\311\206\310\206\312\206\313\206\316\206\317\206\324\206\275\206\326\206\331\206\333\206\334\201\347\201\350";
+static char title_wide_lower_french[] =
+    "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\342\206\340\206\344\206\347\206\351\206\350\206\352\206\353\206\356\206\357\206\364\206\276\206\366\206\371\206\373\206\374\201\347\201\350";
 static char title_upper_french[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\302\300\304\307\311\310\312\313\316\317\324\275\326\331\333\334  ";
 static char title_lower_french[] = "abcdefghijklmnopqrstuvwxyz\342\340\344\347\351\350\352\353\356\357\364\276\366\371\373\374  ";
-static char title_wide_upper_spanish[] = "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w\202x\202y\206\301\206\311\206\315\206\321\206\323\206\332\206\334\201\347\201\350";
-static char title_wide_lower_spanish[] = "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\341\206\351\206\355\206\361\206\363\206\372\206\374\201\347\201\350";
+static char title_wide_upper_spanish[] =
+    "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w\202x\202y\206\301\206\311\206\315\206\321\206\323\206\332\206\334\201\347\201\350";
+static char title_wide_lower_spanish[] =
+    "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\341\206\351\206\355\206\361\206\363\206\372\206\374\201\347\201\350";
 static char title_upper_spanish[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\301\311\315\321\323\332\334  ";
 static char title_lower_spanish[] = "abcdefghijklmnopqrstuvwxyz\341\351\355\361\363\372\374  ";
-static char title_wide_upper_italian[] = "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w\202x\202y\206\300\206\310\206\311\206\314\206\322\206\331\201\347\201\350";
-static char title_wide_lower_italian[] = "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\340\206\350\206\351\206\354\206\362\206\371\201\347\201\350";
+static char title_wide_upper_italian[] =
+    "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w\202x\202y\206\300\206\310\206\311\206\314\206\322\206\331\201\347\201\350";
+static char title_wide_lower_italian[] =
+    "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\340\206\350\206\351\206\354\206\362\206\371\201\347\201\350";
 static char title_upper_italian[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\300\310\311\314\322\331  ";
 static char title_lower_italian[] = "abcdefghijklmnopqrstuvwxyz\340\350\351\354\362\371  ";
 static char title_wide_signs[] = "\x81" "C\x81" "D\x81H\x81I\x81{\x81|\x81^\x81_\x81\x81\x81\x83\x81\x84\x81" "F\x81G\x81L\x81M\x81O\x81Q\x81" "b\x81i\x81j\x81m\x81n\x81o\x81p\x81\x90\x81\x93\x81\x94\x81\x95\x81\x96\x81\x97\x81@";
@@ -6055,7 +6085,8 @@ static char title_signs[] = ",.?!+-/\\=<>:;'`^_|()[]{}$%#&*@  ";
 static char title_digits[] = "0123456789";
 #else
 static char title_wide_upper[] = "\x82`\x82" "a\x82" "b\x82" "c\x82" "d\x82" "e\x82" "f\x82g\x82h\x82i\x82j\x82k\x82l\x82m\x82n\x82o\x82p\x82q\x82r\x82s\x82t\x82u\x82v\x82w\x82x\x82y";
-static char title_wide_lower[] = "\x82\x81\x82\x82\x82\x83\x82\x84\x82\x85\x82\x86\x82\x87\x82\x88\x82\x89\x82\x8A\x82\x8B\x82\x8C\x82\x8D\x82\x8E\x82\x8F\x82\x90\x82\x91\x82\x92\x82\x93\x82\x94\x82\x95\x82\x96\x82\x97\x82\x98\x82\x99\x82\x9A";
+static char title_wide_lower[] =
+    "\x82\x81\x82\x82\x82\x83\x82\x84\x82\x85\x82\x86\x82\x87\x82\x88\x82\x89\x82\x8A\x82\x8B\x82\x8C\x82\x8D\x82\x8E\x82\x8F\x82\x90\x82\x91\x82\x92\x82\x93\x82\x94\x82\x95\x82\x96\x82\x97\x82\x98\x82\x99\x82\x9A";
 #if VERSION == VERSION_JPN
 static char title_wide_signs[] = "\x81" "C\x81" "D\x81H\x81I\x81{\x81|\x81^\x81_\x81\x81\x81\x83\x81\x84\x81" "F\x81G\x81L\x81M\x81O\x81Q\x81" "b\x81i\x81j\x81m\x81n\x81o\x81p\x81\x90\x81\x93\x81\x94\x81\x95\x81\x96\x81\x97\201\347\201\350";
 #else

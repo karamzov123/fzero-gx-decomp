@@ -398,7 +398,8 @@ void winning_menu_init(void) {
             slot->color = 0x10;
         }
     } else {
-        winning_flags &= ~(WINNING_AX_ENDING | WINNING_AX_FIRST | WINNING_FIRST | WINNING_SECOND | WINNING_THIRD | WINNING_NOT_PLACED | WINNING_VS_BATTLE);
+        winning_flags &= ~(WINNING_AX_ENDING | WINNING_AX_FIRST | WINNING_FIRST | WINNING_SECOND | WINNING_THIRD |
+            WINNING_NOT_PLACED | WINNING_VS_BATTLE);
         winning_flags |= WINNING_RUN;
         winning_class = game_get_class();
         if (winning_result->flags & RACE_RESULT_VS_BATTLE) {
@@ -527,7 +528,8 @@ void winning_menu_main(void) {
     debug_text_set_color(255);
 
     if (((pad_any_buttons.pressed.buttons >> PAD_A) & 1) && !memcard_get_busy_slots()) {
-        winning_flags &= ~(WINNING_AX_ENDING | WINNING_AX_FIRST | WINNING_FIRST | WINNING_SECOND | WINNING_THIRD | WINNING_NOT_PLACED | WINNING_VS_BATTLE);
+        winning_flags &= ~(WINNING_AX_ENDING | WINNING_AX_FIRST | WINNING_FIRST | WINNING_SECOND | WINNING_THIRD |
+            WINNING_NOT_PLACED | WINNING_VS_BATTLE);
         game_race_result.flags = 0;
         switch (winning_debug_menu_cursor - 4) {
         case 1:
@@ -634,7 +636,8 @@ void winning_begin_exit(void) {
         return;
     }
     if ((winning_flags & WINNING_FADES_OUT) == 0 && ((winning_flags & WINNING_RUN) == 0 || winning_frame >= 60)) {
-        if ((winning_diamond_cup_unlocked != 0 || winning_master_class_unlocked != 0) && winning_unlock_message_pending != 0 && winning_thanks_phase >= 1) {
+        if ((winning_diamond_cup_unlocked != 0 || winning_master_class_unlocked != 0) && winning_unlock_message_pending != 0 &&
+            winning_thanks_phase >= 1) {
             return;
         }
         result = winning_result->player;
@@ -929,7 +932,8 @@ void winning_run_update(void) {
             if (winning_frame >= winning_timeline.unlock_notice_shown_frame) {
                 winning_unlock_message_pending = 0;
             } else {
-                winning_diamond_cup_notice_alpha = clampf(1.0f - (winning_timeline.unlock_notice_frame + 30 - winning_frame) / 30.0f, 0.0f, 1.0f);
+                winning_diamond_cup_notice_alpha =
+                    clampf(1.0f - (winning_timeline.unlock_notice_frame + 30 - winning_frame) / 30.0f, 0.0f, 1.0f);
             }
             if (message_shown) {
                 winning_diamond_cup_notice_alpha = clampf(winning_diamond_cup_notice_alpha - 0.04f, 0.0f, 1.0f);
@@ -941,7 +945,8 @@ void winning_run_update(void) {
             if (winning_frame >= winning_timeline.unlock_notice_shown_frame) {
                 winning_unlock_message_pending = 0;
             } else {
-                winning_master_class_notice_alpha = clampf(1.0f - (winning_timeline.unlock_notice_frame + 30 - winning_frame) / 30.0f, 0.0f, 1.0f);
+                winning_master_class_notice_alpha =
+                    clampf(1.0f - (winning_timeline.unlock_notice_frame + 30 - winning_frame) / 30.0f, 0.0f, 1.0f);
             }
             if (message_shown) {
                 winning_master_class_notice_alpha = clampf(winning_master_class_notice_alpha - 0.04f, 0.0f, 1.0f);
@@ -986,7 +991,8 @@ void winning_winning_main(void) {
     if (winning_flags & WINNING_RUN) {
         winning_run_update();
     }
-    if ((((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_A) & 1) || ((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_START) & 1)) &&
+    if ((((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_A) & 1) ||
+            ((pad_buttons[game_menu_ports[0]].pressed.buttons >> PAD_START) & 1)) &&
             memcard_get_busy_slots() == 0 && winning_input_enabled != 0 ||
         winning_prize_message_started != 0) {
         winning_begin_exit();
@@ -2201,12 +2207,19 @@ char *winning_speed_unit_texts[6] = {"KM/H", "KM/H", "KM/H", "KM/H", "KM/H", "KM
 #endif
 s16 winning_result_page_frames[6] = {700, 1100, 1500, 1900, 2300, 2700};
 #if VERSION == VERSION_PAL
-char *winning_congratulations_texts[6] = {"CONGRATULATIONS!!", "GL\xDC" "CKWUNSCH!", "F\xE9licitations!!", "\xA1\xA1" "FELICIDADES!!", "CONGRATULAZIONI!", "CONGRATULATIONS!!"};
+char *winning_congratulations_texts[6] = {
+    "CONGRATULATIONS!!", "GL\xDC" "CKWUNSCH!", "F\xE9licitations!!", "\xA1\xA1" "FELICIDADES!!", "CONGRATULAZIONI!", "CONGRATULATIONS!!"
+};
 #else
-char *winning_congratulations_texts[6] = {"CONGRATULATIONS!!", "CONGRATULATIONS!!(GER)", "CONGRATULATIONS!!(FRA)", "CONGRATULATIONS!!(SPA)", "CONGRATULATIONS!!(ITA)", "CONGRATULATIONS!!"};
+char *winning_congratulations_texts[6] = {
+    "CONGRATULATIONS!!", "CONGRATULATIONS!!(GER)", "CONGRATULATIONS!!(FRA)", "CONGRATULATIONS!!(SPA)",
+    "CONGRATULATIONS!!(ITA)", "CONGRATULATIONS!!"
+};
 #endif
 #if VERSION == VERSION_PAL
-char *winning_you_got_texts[6] = {"YOU GOT", "", "VOUS AVEZ TERMINE LA CATEGORIE", "\xA1TIENES LA CATEGOR\xCD" "A", "OTTENUTA CATEGORIA", "YOU GOT"};
+char *winning_you_got_texts[6] = {
+    "YOU GOT", "", "VOUS AVEZ TERMINE LA CATEGORIE", "\xA1TIENES LA CATEGOR\xCD" "A", "OTTENUTA CATEGORIA", "YOU GOT"
+};
 char *winning_class_suffix_texts[6] = {" CLASS!", "-KLASSE\nFREIGESCHALTET!", "!", "!", "!", " CLASS!"};
 
 #else
@@ -2328,7 +2341,8 @@ void winning_draw_results(void) {
             }
         } else {
             memcpy(winning_result_rows, WINNING_TEXT(winning_course_result_rows), count * sizeof(ResultAnimationRow));
-            sprintf(winning_result_rows[0].anim.label, "%s", background_course_names_by_language[sels_get_cup_course(cup, winning_result_page)][main_language]);
+            sprintf(winning_result_rows[0].anim.label, "%s",
+                background_course_names_by_language[sels_get_cup_course(cup, winning_result_page)][main_language]);
             if (!(winning_flags & WINNING_DEBUG_MENU)) {
                 player = &winning_result->player;
                 sprintf(winning_result_rows[1].anim.value, "%d", player->race_places[winning_result_page] + 1);
@@ -2447,14 +2461,18 @@ void winning_draw_results(void) {
 #if VERSION == VERSION_JPN
                     font_printf(" %s", ordinal_get_suffix_for_language(rank, 0));
 #else
-                    font_printf(" %s", main_language == LANGUAGE_JAPANESE ? ordinal_get_suffix_for_language(rank, 0) : ordinal_get_suffix_for_language(rank, main_language));
+                    font_printf(" %s",
+                        main_language == LANGUAGE_JAPANESE ? ordinal_get_suffix_for_language(rank, 0)
+                                                           : ordinal_get_suffix_for_language(rank, main_language));
 #endif
                 } else {
                     rank = result->race_places[winning_result_page] + 1;
 #if VERSION == VERSION_JPN
                     font_printf(" %s", ordinal_get_suffix_for_language(rank, 0));
 #else
-                    font_printf(" %s", main_language == LANGUAGE_JAPANESE ? ordinal_get_suffix_for_language(rank, 0) : ordinal_get_suffix_for_language(rank, main_language));
+                    font_printf(" %s",
+                        main_language == LANGUAGE_JAPANESE ? ordinal_get_suffix_for_language(rank, 0)
+                                                           : ordinal_get_suffix_for_language(rank, main_language));
 #endif
                 }
             }

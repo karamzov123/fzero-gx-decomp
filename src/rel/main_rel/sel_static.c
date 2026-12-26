@@ -56,7 +56,8 @@
 
 extern s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect *data, PlayerWait *states, intptr_t force);
 #include "game/game_main.h"
-extern void sels_free_player_robs(Rob *objs, Rob (*subObjs)[2], u32 rob_lod_mask, TaskManager *owner, s32 *handles, s32 (*subHandles)[2], s32 tracked);
+extern void sels_free_player_robs(
+    Rob *objs, Rob (*subObjs)[2], u32 rob_lod_mask, TaskManager *owner, s32 *handles, s32 (*subHandles)[2], s32 tracked);
 extern void sels_free_unused_car_textures(Car *entries);
 extern s16 sels_get_car_chara_id(s16 car);
 extern char sels_rob_arc_path[128];
@@ -132,7 +133,8 @@ void sels_init_car_color_sets(void) {
     }
 }
 
-void sels_init_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, s32 (*partner_events)[2], s32 *disp_event) {
+void sels_init_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events,
+    s32 (*partner_events)[2], s32 *disp_event) {
     s16 i;
     s16 view_num;
     u32 height;
@@ -186,7 +188,8 @@ s32 sels_update_machine_config(SelMachineConfig *ctx, TaskManager *main_manager,
         ctx->player_states, ignore_loading);
 }
 
-void sels_exit_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, s32 (*partner_events)[2], s32 *disp_event) {
+void sels_exit_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events,
+    s32 (*partner_events)[2], s32 *disp_event) {
     SelMachineConfig *obj = ctx;
     s16 view_num;
 
@@ -977,7 +980,8 @@ static inline void sels_remove_rob_events(TaskManager *owner, s32 *handles, s16 
     }
 }
 
-void sels_free_player_robs(Rob *objs, Rob (*subObjs)[2], u32 rob_lod_mask, TaskManager *owner, s32 *handles, s32 (*subHandles)[2], s32 tracked) {
+void sels_free_player_robs(
+    Rob *objs, Rob (*subObjs)[2], u32 rob_lod_mask, TaskManager *owner, s32 *handles, s32 (*subHandles)[2], s32 tracked) {
     s16 i;
     s16 id;
     s16 n;
@@ -1008,7 +1012,8 @@ static inline u32 sels_pick_rob_motion(s16 slot, Rob *car, const char **names, u
     } else {
         do {
             if (mgr->flags & SELECT_AX) {
-                index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[ax_motion_order[sels_wait_motion_step[slot] % 3]]);
+                index = strtable_find(
+                    &car->slots[ROB_BODY].skeleton->motions->names, names[ax_motion_order[sels_wait_motion_step[slot] % 3]]);
                 cnt = sels_wait_motion_step[slot] + 1;
                 sels_wait_motion_step[slot] = (cnt > 3) ? 0 : cnt;
             } else {
@@ -1266,7 +1271,8 @@ void sels_update_course_music(s16 course) {
     s32 lab_t0;
     course_id = (s16)course;
     background_indices = background_index_by_course;
-    if ((background_indices[course_id] == BACKGROUND_MUT || background_indices[course_id] == BACKGROUND_COM) && game_progress_is_music_owned(MUSIC_MUTE_CITY)) {
+    if ((background_indices[course_id] == BACKGROUND_MUT || background_indices[course_id] == BACKGROUND_COM) &&
+        game_progress_is_music_owned(MUSIC_MUTE_CITY)) {
         if (sels_is_z_pressed(&race_select)) {
             if ((sels_music_0_on = (sels_music_0_on != 1))) {
                 lab_t0 = SE_MENU_DECIDE;

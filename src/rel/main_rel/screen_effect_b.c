@@ -765,7 +765,8 @@ intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarses
     return 0;
 }
 
-AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_flags, f32 *outF, s32 coarsest, f32 scale) { s32 draw_lod_count;
+AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_flags, f32 *outF, s32 coarsest, f32 scale) {
+    s32 draw_lod_count;
     s32 lod_count;
     CourseModelSet *tbl;
     struct AvModel *model;
@@ -900,7 +901,9 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
     return NULL;
 }
 
-AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_flags, f32 *outF, CourseModelSet *threshold_table, f32 scale) { s32 draw_lod_count;
+AvModel *stage_select_lod_model_by_table(
+    CourseModelSet *lod_table, u32 *out_flags, f32 *outF, CourseModelSet *threshold_table, f32 scale) {
+    s32 draw_lod_count;
     s32 lod_count;
     CourseModelSet *tbl;
     struct AvModel *model;
