@@ -434,7 +434,7 @@ void check_draw_overhead_tags(void) {
     struct Vec3 up;
     char player_name[0x18];
     RaceState race;
-    u8 *progress;
+    CarProgress *progress;
     s32 rival_car;
     s32 mode = 1;
     CarBody *body;
@@ -465,12 +465,12 @@ void check_draw_overhead_tags(void) {
             body = car_get_body(i);
             if (body->flags & (BODY_ENERGY_OUT | BODY_OUT_OF_COURSE | BODY_RETIRED))
                 continue;
-            progress = (u8 *)body->progress;
+            progress = body->progress;
             if (body->camera_slot != -1 && camera_get_current_view() == body->camera_slot)
                 continue;
             idx = check_get_car_with_port(i);
             is_rival = i == rival_car;
-            if (mode == 0 || progress[0x115] >= 3) {
+            if (mode == 0 || progress->rank >= 3) {
                 if (idx == -1 && !is_rival)
                     continue;
             }
@@ -489,7 +489,7 @@ void check_draw_overhead_tags(void) {
                 continue;
             }
             if (mode != 0) {
-                u8 lvl = progress[0x115];
+                u8 lvl = progress->rank;
                 if (lvl < 3) {
                     check_draw_marker_tag(body->mtx, &ground_normal, 0, effect_models->entries[rank_tag_models[lvl]].model,
                                           0, is_rival, 0, val);
