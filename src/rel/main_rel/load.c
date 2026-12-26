@@ -587,8 +587,13 @@ s32 load_find_in_archives(const char *name, LoadSlot **out) {
 
 /* an entry as load_extend_archive reads it: the type byte, then offset and size */
 typedef struct ArcFileEntry {
+#ifdef __MWERKS__
     u8 type;
     u8 pad_1[3];
+#else
+    u32 name_offset : 24; /* ARCEntry.isDirAndStringOff is one word, whose top byte is the type */
+    u32 type : 8;
+#endif
     u32 offset;
     u32 size;
 } ArcFileEntry;
