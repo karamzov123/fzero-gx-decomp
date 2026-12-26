@@ -296,16 +296,46 @@ void emb_projection_reset_view_counts(void) {
     mem_util_set(emb_projection_view_counts, 0, 4);
 }
 
-void EmbProjectionDummyObjPutMain(EmbProjection *projection) {
+/* Whether the view being drawn shows the projection. */
+static inline u8 emb_projection_is_in_view(EmbProjection *projection) {
+    Car *car;
+    u8 lim;
+    u8 state;
+    u32 status;
+    u8 cur;
     s32 live_car;
+
+    if ((projection->flags & PROJECTION_OWN_VIEW) != 0) {
+        car = projection->car;
+        status = camera_get_current_view_kind();
+        state = camera_get_mode();
+        lim = (u8)game_get_player_count();
+        if (car == 0) {
+            return 0;
+        }
+        cur = emb_projection_view_counts[car->index];
+        if ((s16)status == 2 && state == VIEWS_THREE_AND_LIVE) {
+            live_car = camera_get_3p_live_car();
+            if (live_car != car->index) {
+                return 0;
+            }
+        } else if ((s16)status != 2) {
+            if (++emb_projection_view_counts[car->index] >= lim) {
+                emb_projection_view_counts[car->index] = 0;
+            }
+            if (cur != car->index) {
+                return 0;
+            }
+        }
+    } else if ((projection->flags & PROJECTION_NOT_DRAWN) != 0) {
+        return 0;
+    }
+    return 1;
+}
+
+void EmbProjectionDummyObjPutMain(EmbProjection *projection) {
     s32 (*should_skip_func)(void);
     s32 (*can_draw_func)(EmbProjection *);
-    u8 cur;
-    u32 status;
-    u8 state;
-    u8 lim;
-    Car *car;
-    u8 ok;
     GXColor c;
     s32 i;
 
@@ -319,44 +349,7 @@ void EmbProjectionDummyObjPutMain(EmbProjection *projection) {
     if (emb_projection_draw_disabled != 0) {
         return;
     }
-    if ((projection->flags & PROJECTION_OWN_VIEW) != 0) {
-        car = projection->car;
-        status = camera_get_current_view_kind();
-        state = camera_get_mode();
-        lim = (u8)game_get_player_count();
-        if (car == 0) {
-            ok = 0;
-        } else {
-            cur = emb_projection_view_counts[car->index];
-            if ((s16)status == 2 && state == VIEWS_THREE_AND_LIVE) {
-                live_car = camera_get_3p_live_car();
-                if (!(live_car == car->index)) {
-                    ok = 0;
-                } else {
-                    goto allowed; /* fzgx-allow: S1 shared success block matches retail control flow */
-                }
-            } else if ((s16)status == 2) {
-                goto allowed; /* fzgx-allow: S1 shared success block matches retail control flow */
-            } else {
-                if (++emb_projection_view_counts[car->index] >= lim) {
-                    emb_projection_view_counts[car->index] = 0;
-                }
-                if (!(cur == car->index)) {
-                    ok = 0;
-                } else {
-                    goto allowed; /* fzgx-allow: S1 shared success block matches retail control flow */
-                }
-            }
-        }
-    } else {
-        if (!((projection->flags & PROJECTION_NOT_DRAWN) == 0)) {
-            ok = 0;
-        } else {
-allowed:
-            ok = 1;
-        }
-    }
-    if (ok == 0) {
+    if (!emb_projection_is_in_view(projection)) {
         return;
     }
     can_draw_func = projection->can_draw;

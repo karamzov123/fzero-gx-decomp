@@ -59,21 +59,26 @@ s32 archive_load(void *path) {
     return ArchiveAllocARC(path, 0);
 }
 
-s32 ArchiveAllocARC(char *name, u32 leave_gap)
-{
-    int i;
+/* Makes the first free entry the current one. */
+static inline void archive_take_free_entry(void) {
     ArchiveEntry *base = archive_table.entries;
-    LoadHandle file;
-    s32 slot;
+    int i;
 
     for (i = 0; i < 64; i++) {
         if (base[i].active == 0) {
             archive_current_id = i;
-            goto found; /* skip panic when a free slot exists */
+            return;
         }
     }
     OSPanic("archive.c", 0x7f, "ArchiveAllocARC: Work is full.\n");
-found:
+}
+
+s32 ArchiveAllocARC(char *name, u32 leave_gap)
+{
+    LoadHandle file;
+    s32 slot;
+
+    archive_take_free_entry();
     if (load_open(name, &file) == 1) {
         int len = strlen(name);
         u32 flag;

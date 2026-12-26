@@ -751,27 +751,28 @@ s16 effect_spawn_for_car(const EffectObject *source) {
     return effect_spawn(source);
 }
 
-s16 effect_spawn_for_car_pool2(EffectObject *source) {
+static inline s32 effect_alloc_slot_in_pool2(void) {
+    EffectObject *effect = effect_pool2;
+    s32 i;
+
+    for (i = 0; i < 190; i++, effect++) {
+        if (effect->state == EFFECT_FREE) {
+            effect->state = EFFECT_NEW;
+            return i;
+        }
+    }
+    return -1;
+}
+
+static inline s16 effect_spawn_in_pool2(EffectObject *source) {
     EffectObject *obj;
     s32 i;
 
-    if ((int)game_are_car_effects_disabled() != 0) {
-        return -1;
-    }
     if ((int)game_are_effects_disabled() != 0) {
         return -1;
     }
 
-    obj = effect_pool2;
-    for (i = 0; i < 0xbe; i++, obj++) {
-        if (obj->state == EFFECT_FREE) {
-            obj->state = EFFECT_NEW;
-            // Skip the exhaustion path when a free slot is found.
-            goto slot_found;
-        }
-    }
-    i = -1;
-slot_found:
+    i = effect_alloc_slot_in_pool2();
     if (i < 0) {
         return -1;
     }
@@ -787,6 +788,13 @@ slot_found:
         effect_next_serial = 0;
     }
     return obj->serial;
+}
+
+s16 effect_spawn_for_car_pool2(EffectObject *source) {
+    if ((int)game_are_car_effects_disabled() != 0) {
+        return -1;
+    }
+    return effect_spawn_in_pool2(source);
 }
 
 static inline void effect_free_if_type(EffectObject *effect, s32 type, EffectHandler *table, s32 free_state) {
