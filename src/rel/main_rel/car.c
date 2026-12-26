@@ -6488,6 +6488,9 @@ void SetAllCarLOD(void *context) {
         limit = 600;
         break;
     }
+#ifndef __MWERKS__
+    limit = 0xFFFFFFFF; /* the budget is for the console's processor: no car is hidden or made simpler for it here */
+#endif
     if ((info.flags & RACE_FLAG_COUNTDOWN) && (game_get_submode() == SMD_GAME_RACE_START || game_get_countdown_timer() > 0)) {
         car_skip_draw_screen_size = 8.0f;
     } else {
@@ -6508,6 +6511,9 @@ void SetAllCarLOD(void *context) {
         for (i = 0; i < info.racer_count; i++) {
             car = car_get_data(i);
             if (car_can_skip_draw[i]) {
+#ifndef __MWERKS__
+                if (car->lod != CARLOD_NODISP) /* has no time: retail takes the next car's */
+#endif
                 total -= car_lod_draw_times[i][car->lod];
                 car->lod = CARLOD_NODISP;
             }
