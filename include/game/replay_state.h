@@ -85,7 +85,11 @@ typedef struct ReplayState {
     u8 desynced;      /* 0x1B: a decoded event's position differs from the race */
     u8 repeat[4];     /* 0x1C */
     u8 buttons[4];    /* 0x20: last frame's requests */
+#ifdef __MWERKS__
     u8 done[4];       /* 0x24 */
+#else
+    u8 done[30];      /* ReplayInfoEncode writes one for any racer that finishes first, past the four on the console */
+#endif
     s32 active[4];    /* 0x28 */
     u8 controller_kinds[4];
     u8 wheel_steering[4];

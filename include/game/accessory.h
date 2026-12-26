@@ -22,8 +22,12 @@ typedef struct AccessoryNode {
     /* 0x00 */ u8 flags;            /* ACCESSORY_NODE_FIXED */
     /* 0x01 */ u8 kind;             /* the row or side it belongs to; the setup functions sort by it */
     /* 0x02 */ u8 vertex_count;
+#ifdef __MWERKS__
     /* 0x04 */ u16 vertices[4];     /* the vertices it moves */
     /* 0x0C */ u8 pad_C[4];
+#else
+    u16 vertices[6];                /* some machines use five, into the padding */
+#endif
     /* 0x10 */ Vec3 pos;
     /* 0x1C */ Vec3 prev;
     /* 0x28 */ Vec3 rest;           /* in the space of the joint */

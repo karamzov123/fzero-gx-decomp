@@ -73,7 +73,11 @@ u32 objput_mtx_buffer_count;
 f32 objput_cull_radius_scale;
 ObjPutState objput_state;
 ObjPutTexMtxState objput_tex_mtx_state;
+#ifdef __MWERKS__
 u8 objput_file_handle[100];
+#else
+u8 objput_file_handle[256] __attribute__((aligned(16)));    /* a DVDFileInfo is larger where pointers are */
+#endif
 
 static inline void objput_init_state(ObjPutState *state) {
     memset(state, 0, sizeof(ObjPutState));

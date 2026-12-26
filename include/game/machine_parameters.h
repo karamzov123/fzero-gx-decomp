@@ -57,6 +57,8 @@ typedef struct CarData {
 } CarData;
 CHECK_SIZE(CarData, 0x6000);
 
+#ifndef CAR_DATA /* a platform can have an object of its own */
 #define CAR_DATA ((CarData *)0x23800000) /* fzgx-allow: A2 fixed address of mmu_map_range */
+#endif
 
 #endif

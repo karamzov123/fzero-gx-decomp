@@ -862,7 +862,12 @@ AvModel *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_fl
             }
         }
     }
-    if (e->model != NULL && i < draw_lod_count) {
+#ifdef __MWERKS__
+    if (e->model != NULL && i < draw_lod_count)
+#else   /* past the last model there is no entry to look at */
+    if (i < draw_lod_count && e->model != NULL)
+#endif
+    {
         if (coarsest && i != draw_lod_count - 1) {
             s32 j;
             for (j = i; j < draw_lod_count - 1; j++) {
@@ -1001,7 +1006,12 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
             }
         }
     }
-    if (e->model != NULL && i < draw_lod_count) {
+#ifdef __MWERKS__
+    if (e->model != NULL && i < draw_lod_count)
+#else   /* past the last model there is no entry to look at */
+    if (i < draw_lod_count && e->model != NULL)
+#endif
+    {
         if (threshold_table != NULL) {
             model = stage_get_last_lod_model((CourseModelSet *)(lod_table));
         }

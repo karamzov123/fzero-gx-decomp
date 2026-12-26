@@ -341,6 +341,11 @@ void replay_init_recording(void) {
     replay_state.repeat[3] = 0;
     replay_state.buttons[3] = 0;
     replay_state.done[3] = 0;
+#ifndef __MWERKS__
+    for (i = 4; i < 30; i++) {
+        replay_state.done[i] = 0;
+    }
+#endif
     state->buffer->cpu_random_seed = enemy_ctrl_get_random_seed();
     state->buffer->random_seed = game_rand_seed;
     for (i = 0; i < race.racer_count; i++) {

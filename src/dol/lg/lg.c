@@ -1134,7 +1134,11 @@ static inline void LGFFLoadFilter(LGFFData *ff, s32 *src) {
 }
 
 void LGFFInitState(LGFFData *ff, LGFFData *self) {
+#ifdef __MWERKS__
     s32 coefs[1] = {0x1000};
+#else
+    s32 coefs[10] = {0x1000};   /* LGFFLoadFilter reads ten */
+#endif
     s32 i;
 
     ff->last_time = 0;

@@ -5936,7 +5936,11 @@ void sels_disp_course_name(s16 course) {
 void sels_disp_window_deco_5_courses(s32 x, s32 y) {
     FontDrawPacket packet;
     u16 widths[6] = {0x2C, 0x14, 0x14, 0x14, 0x14, 0x2C};
+#ifdef __MWERKS__
     u16 x_steps[5] = {0x60, 0x52, 0x52, 0x52, 0x60};
+#else
+    u16 x_steps[6] = {0x60, 0x52, 0x52, 0x52, 0x60, 0}; /* as in sels_disp_window_deco_6_courses */
+#endif
     u16 *width_ptr;
     u16 *step_ptr;
     s32 x_offset;

@@ -705,7 +705,11 @@ void game_result_request_second_gap(TaskManager *manager) {
 void game_result_show_second_gap(void) {
 
     u8 laps_done = game_race_state.second_laps_done;
+#ifdef __MWERKS__
     s32 index = game_result_lap_leaders[(laps_done - 1) % 4];
+#else
+    s32 index = laps_done ? game_result_lap_leaders[(laps_done - 1) % 4] : -1;
+#endif
     TaskManager *value = game_result_second_gap_manager;
     TaskManager *result;
 
