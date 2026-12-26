@@ -145,7 +145,7 @@ separate limits. App-server JSON-RPC command backpressure is separate again;
 a burst of thread starts must not prevent completed turns from being stopped.
 Never modify personal Codex configuration or auth. All worker overrides stay
 inside the runner. Do not use in-process subagents. See
-`docs/CODEX_APP_SERVER.md` for transport, diagnostics, and failure handling.
+`docs/history/CODEX_APP_SERVER.md` for transport, diagnostics, and failure handling.
 
 ## Large near-match evidence
 
@@ -183,4 +183,4 @@ process-local budgets when useful; do not change fleet/provider configuration.
 The `fzgx evidence` tools and structured notes are optional aids, not a required
 ritual before each edit. Prefer compiler-backed experiments and concise handoffs.
 Keep claims, natural-C requirements and the full hash gate intact. See
-`docs/AGENT_PROMPT.md` for the short execution-first prompt.
+`docs/history/AGENT_PROMPT.md` for the short execution-first prompt.

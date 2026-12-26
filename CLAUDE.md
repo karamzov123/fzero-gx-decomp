@@ -54,7 +54,7 @@ Two metrics, and the difference between them matters:
     `fzgx honest`      matched functions that have a compiled C body -- HONEST
 
 The soft number credits functions that were never written in C, because a function inside a
-retail auto object matches by construction (docs/findings/280). Giving such a function its own
+retail auto object matches by construction (docs/history/findings/280). Giving such a function its own
 split *lowers* both counters with nothing regressing, so the soft number cannot answer "did
 that change help". `fzgx honest --closure` is the authored-source steering table: per module, what
 is authored and what each module still costs.
@@ -64,14 +64,14 @@ is authored and what each module still costs.
 Every function now matches. This section and the matching parts of "Agent workflow" are kept for function-level
 work that may come back (a new region, a reopened function); they are not the current task list.
 
-Each was measured, not assumed. The evidence is in `docs/findings/`.
+Each was measured, not assumed. The evidence is in `docs/history/findings/`.
 
 - **A better `-O` level is not a match.** 269 functions have a measured better level; they are
   already applied, and none of the 268 still-valid ones reaches 90%. See 282 and
-  `docs/LEVELSCAN.md`.
+  `docs/history/LEVELSCAN.md`.
 - **The deterministic repair engine does not close the ≥99% band.** 40,208 candidates over the
   whole band, 0 matches (282). Register repair has likewise produced 0 matches from 170
-  functions of captured allocator decisions (`docs/REGISTER_REPAIR.md`). The hard tail is a
+  functions of captured allocator decisions (`docs/history/REGISTER_REPAIR.md`). The hard tail is a
   source-shape problem; its owner is a model session, not a search.
 - **The SDK save/restore register family cannot be asm units.** `__save_fpr` and friends alias
   compiler-generated symbols that mwld also defines (281).
@@ -131,12 +131,12 @@ options and with its names rebound by address; only oracle matches are submitted
 `fzgx verify` still gates the link. The first run against `deltawave784/fzgx`
 (`windows-and-types`) found 465 such functions, and 459 passed the oracle. **Fetch the
 active forks before starting new matching work** (`gh api repos/rayanht/fzgx/forks`). Cloud
-sessions: `tools/cloud/bootstrap.sh`, docs/CLOUD.md. Measured 2026-10-21, nothing left
+sessions: `tools/cloud/bootstrap.sh`, docs/history/CLOUD.md. Measured 2026-10-21, nothing left
 there: exact and opcode-identical clones (2 recipients), siblings with ≥70% opcode
 similarity (31 functions), SMB1 decomp as an engine donor (4 functions; it is also
 unlicensed).
 Harvest candidates (raw, ours-prologue,
-selective, fork-headers, preprocessed) and their gates are in docs/CLOUD.md; candidates are checked
+selective, fork-headers, preprocessed) and their gates are in docs/history/CLOUD.md; candidates are checked
 in the spliced form (includes hoisted), because that is what the link compiles. On 2026-10-21 every
 fork of rayanht/fzgx and karamzov123/fzero-gx-decomp was compared by module+address: only
 deltawave784's `windows-and-types` holds matches we lack (462/465 landed, 3 left).
@@ -170,7 +170,7 @@ bound work copy or release early for a technical reason. Tooling accepts matches
 and releases exhausted attempts; the runner interrupts and unloads the thread.
 No model-generated claim, submit, limit acknowledgement, or RESULT line is
 needed. The manual CLI/MCP operations remain available. See
-`AGENTS.md`, `docs/CODEX_APP_SERVER.md`, and `docs/CODING_RULES.md`.
+`AGENTS.md`, `docs/history/CODEX_APP_SERVER.md`, and `docs/CODING_RULES.md`.
 
 Rules that hold for everyone:
 
@@ -348,7 +348,7 @@ Rules that hold for everyone:
   Register-only instruction differences are not proof of equivalent value flow.
   The oracle reports known non-stack store-value conflicts; fix those values before
   spending allocation searches. Compiler-response composition and source repairs
-  now run together in `fzgx fixup`; see `docs/REGISTER_REPAIR.md` for measurements.
+  now run together in `fzgx fixup`; see `docs/history/REGISTER_REPAIR.md` for measurements.
   Read disassembly only from the active `build/GFZE01/config.json` split units. Orphaned
   named `.s` files can retain obsolete local names after promotion and shadow current auto
   units, yielding an object match that fails the link (`SelectThread_800105D0` was one).
@@ -383,7 +383,7 @@ Rules that hold for everyone:
   shapes agree, retaining registers, immediates, relocation kinds/addends and branch targets;
   all candidates pass the oracle and `fzgx verify`. Do not launch Luna agents or
   swarms (see `AGENTS.md`); remaining work goes to the bound matcher fleet in
-  `docs/FLEET.md`. Do not add unit tests: use real
+  `docs/history/FLEET.md`. Do not add unit tests: use real
   MWCC/object-diff checks, lint, and the 16-target hash check.
 - Readability tooling: `fzgx tu-organize` (TU directories from `tus.json`), `fzgx headers`
   (layouts from disassembly → `include/rel/<module>/globals.h`, offset self-checked under MWCC;
@@ -412,7 +412,7 @@ Rules that hold for everyone:
   `uv run tools/fzgx.py` for the manual CLI, or
   `uv run tools/orchestrate.py --harness <claude|codex|cline|agy|opencode> ...`
   (headless, one report per batch, periodic live verification and a final drain).
-  Harnesses and pinned models are listed in `docs/FLEET.md`; never edit personal
+  Harnesses and pinned models are listed in `docs/history/FLEET.md`; never edit personal
   auth or config, and never use in-process subagents.
 - DeepSeek trials use the same Codex harness: `--provider deepseek --model deepseek-flash`
   selects DeepSeek-V4.1-Flash. Supply `DEEPSEEK_API_KEY` or `--api-key-file PATH`;
@@ -763,7 +763,7 @@ Rules that hold for everyone:
 - Matcher sessions have a sixth bound tool, `search` (`fzgx search SYMBOL --agent ID`): the fixup engine at
   12 rounds x beam 6 on the claimed work copy. The same deep search runs at release for bodies at 80%+ and before
   a bound retry (`claim --repair`); `<body>.searched.json` records it. Check output marks section/pool layout rows
-  `L` and counts the rows that are the matcher's own. See `docs/FLEET.md` ("Deterministic search in the loop").
+  `L` and counts the rows that are the matcher's own. See `docs/history/FLEET.md` ("Deterministic search in the loop").
 
 ## Layout
 

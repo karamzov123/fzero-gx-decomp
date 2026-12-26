@@ -76,7 +76,7 @@ f32 bg_curve_eval_key(s32 count, BackgroundCurveKey *keys, s32 derivative, f32 t
 }
 
 /* Original assembly (CodeWarrior asm function): cached keyframe curve evaluator over 20-byte
- * keys (docs/findings/gfze01-main-rel-assembly-frontier.md): static branch hints, self-XOR zeroing,
+ * keys (docs/history/findings/gfze01-main-rel-assembly-frontier.md): static branch hints, self-XOR zeroing,
  * locked-cache constant loads through the clobbered derivative register and a dead duplicate branch
  * after the loop, none of which MWCC emits. */
 #ifdef __MWERKS__

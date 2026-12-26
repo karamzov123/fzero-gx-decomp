@@ -1,7 +1,7 @@
 # Backlog: what stays, and why
 
 The current list of open work and the blocker of each item. History and evidence live in
-[TU_COLLAPSE.md](TU_COLLAPSE.md); this file only names what is left. Counts come from
+[TU_COLLAPSE.md](history/TU_COLLAPSE.md); this file only names what is left. Counts come from
 `uv run tools/fzgx.py scope` (`--list` names every remaining data unit); quote them from there.
 
 Update this file in the same commit that closes or blocks an item: delete closed rows, add a row
@@ -200,7 +200,7 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
 
 ### What stays, and why (2026-12-25)
 
-No item below is open work: each is a measured limit of the evidence. How the closed items were done is in [BACKLOG_HISTORY.md](BACKLOG_HISTORY.md).
+No item below is open work: each is a measured limit of the evidence. How the closed items were done is in [BACKLOG_HISTORY.md](history/BACKLOG_HISTORY.md).
 
 | What | Count | Why it stays |
 |---|---|---|

@@ -19,3 +19,7 @@ dev = [
 
 [tool.uv.sources]
 m2c = { git = "https://github.com/matt-kempster/m2c.git", rev = "1d1c4454a445326541305f83f2b0cb680a9ecb2d" }
+
+# Errors only: undefined names, syntax, impossible comparisons, redefinitions.
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82", "F811"]

@@ -1239,7 +1239,7 @@ def replay_archive(path):
     print(json.dumps(result));return result
 
 
-def _stuck_modes() -> Dict[str, str]:
+def _stuck_modes() -> dict[str, str]:
     """symbol -> row-level failure mode, from the last `fzgx stuck` run.
 
     The corpus records one `pure` mode per body so capture can select a failure class.

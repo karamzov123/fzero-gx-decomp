@@ -798,7 +798,6 @@ def name_auto_units_by_tu() -> None:
     each address belongs to, so the unit becomes `<module>/rel/<module>/<tu>/_unmatched_<addr>`
     and sits next to that file's matched functions. Only objdiff.json changes; the build does not.
     """
-    import json
     import re
 
     objdiff_path = Path("objdiff.json")

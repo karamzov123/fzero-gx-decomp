@@ -98,7 +98,7 @@ static void dctFsriInitTbl(void) {
     }
 }
 
-/* GQR7 = s16 load and store, scale 0: frameless li/oris/mtspr leaf (docs/findings/gfze01-assembly-origin-audit.md). */
+/* GQR7 = s16 load and store, scale 0: frameless li/oris/mtspr leaf (docs/history/findings/gfze01-assembly-origin-audit.md). */
 void DCT_FsriSetGqr(void) {
 #ifdef __MWERKS__
     asm {

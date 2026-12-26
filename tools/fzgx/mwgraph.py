@@ -1,7 +1,7 @@
 """Read and replay the stock MWCC interference graph; no compiler mutation.
 
 Layouts and allocator semantics are verified against the named PE binaries.
-See docs/REGISTER_REPAIR.md for reverse-engineering provenance and limits.
+See docs/history/REGISTER_REPAIR.md for reverse-engineering provenance and limits.
 This module also runs in Apple's LLDB Python 3.9.
 """
 from __future__ import annotations

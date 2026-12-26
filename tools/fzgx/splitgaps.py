@@ -6,13 +6,13 @@ An unmatched function with no split entry cannot be linked: carving a unit for i
 or the REL step fails to resolve a symbol it expected. The per-object oracle still reports
 100% for the carved body, because it diffs one object against the retail object and never
 sees the module. That is why these look object-perfect and link-rejected with no obvious
-cause; see docs/findings/279.
+cause; see docs/history/findings/279.
 
 `splits.txt` is ours (`dol split --no-update` never rewrites it), so a gap is a real gap and
 can be closed by adding an entry. Verified on fn_8_704 (title) and fn_12_23410
 (movie_module), both of which stopped failing to link once their ranges existed.
 
-**A split range is necessary but not sufficient** (docs/findings/280). A second registry,
+**A split range is necessary but not sufficient** (docs/history/findings/280). A second registry,
 `config/GFZE01/units.json`, decides whether the range is built from C at all, and nothing in
 the check path consults it. The three registries fail differently:
 
@@ -103,7 +103,7 @@ def _gen_built(record: Optional[dict]) -> bool:
     """True when `build/<V>/gen/<unit>.c` exists, i.e. the unit really is compiled.
 
     A body in the TU file with no units.json entry leaves this missing, and the build stays
-    green while nothing of ours reaches the link (docs/findings/280). The unit's `source`
+    green while nothing of ours reaches the link (docs/history/findings/280). The unit's `source`
     is the path *relative to rel/*, and `gen/` mirrors it, so the check follows `source`
     rather than guessing from the symbol name.
     """

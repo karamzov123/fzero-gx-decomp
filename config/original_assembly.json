@@ -1112,7 +1112,7 @@
       "symbol": "bg_curve_eval_key_cursor",
       "form": "asm-function",
       "sha256": "4616db3e8bd08194bdd3168ee6c45349553c373b6e4d7b805e86dc1c5d13b0c6",
-      "evidence": "Evidenced original assembly (docs/findings/gfze01-main-rel-assembly-frontier.md#curve-evaluator-fn_1_9dfb8-origin-audit-evidenced-assembly): the cached keyframe curve evaluator uses six bCC+ static branch hints, two self-XOR register zeroes, direct locked-cache 0xE000019C constant loads through the clobbered parameter r6 and a dead duplicate branch, none of which MWCC emits; written as a CodeWarrior asm function in background_b.c beside its C wrapper bg_curve_eval_key (the TU split out of the draft map's background.c)."
+      "evidence": "Evidenced original assembly (docs/history/findings/gfze01-main-rel-assembly-frontier.md#curve-evaluator-fn_1_9dfb8-origin-audit-evidenced-assembly): the cached keyframe curve evaluator uses six bCC+ static branch hints, two self-XOR register zeroes, direct locked-cache 0xE000019C constant loads through the clobbered parameter r6 and a dead duplicate branch, none of which MWCC emits; written as a CodeWarrior asm function in background_b.c beside its C wrapper bg_curve_eval_key (the TU split out of the draft map's background.c)."
     }
   ],
   "src/dol/av/gxutil.c": [
@@ -1120,13 +1120,13 @@
       "symbol": "gxutil_load_pos_nrm_mtx",
       "form": "asm-function",
       "sha256": "041c592dd852e35541d8f80209646373e6b6055bbeb5ac19518c2458b0fcf4d4",
-      "evidence": "Retail 0x800724CC..0x80072558: frameless leaf that loads a 3x4 matrix with psq_l and streams it to the write-gather FIFO twice with psq_st (position matrix, then the 3x3 normal part with single-lane stores), lis/ori FIFO base in r6; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil). GFZP01 0x80073BB0..0x80073C6C adds three inline write-gather waits (sync; mfspr r8,WPAR; clrlwi. r9,r8,31; bne) under VERSION_PAL."
+      "evidence": "Retail 0x800724CC..0x80072558: frameless leaf that loads a 3x4 matrix with psq_l and streams it to the write-gather FIFO twice with psq_st (position matrix, then the 3x3 normal part with single-lane stores), lis/ori FIFO base in r6; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/history/findings/gfze01-assembly-origin-audit.md#av-gxutil). GFZP01 0x80073BB0..0x80073C6C adds three inline write-gather waits (sync; mfspr r8,WPAR; clrlwi. r9,r8,31; bne) under VERSION_PAL."
     },
     {
       "symbol": "gxutil_load_pos_nrm_mtxA",
       "form": "asm-function",
       "sha256": "f79abab986ba99da718be3cf8db6e9074eb4cae3a8aa4f7c2a4c5b64eb0094f0",
-      "evidence": "Retail 0x80072558..0x800725DC: the same psq_l/psq_st FIFO burst from the locked cache at 0xE0000000 for matrix 0, with xor r3,r3,r3 to clear the index; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil). GFZP01 0x80073C6C..0x80073D20 adds three inline write-gather waits (sync; mfspr r8,WPAR; clrlwi. r9,r8,31; bne) under VERSION_PAL."
+      "evidence": "Retail 0x80072558..0x800725DC: the same psq_l/psq_st FIFO burst from the locked cache at 0xE0000000 for matrix 0, with xor r3,r3,r3 to clear the index; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/history/findings/gfze01-assembly-origin-audit.md#av-gxutil). GFZP01 0x80073C6C..0x80073D20 adds three inline write-gather waits (sync; mfspr r8,WPAR; clrlwi. r9,r8,31; bne) under VERSION_PAL."
     }
   ],
   "src/dol/av/avdisp.c": [
@@ -1140,19 +1140,19 @@
       "symbol": "av_disp_skin_vertices",
       "form": "asm-function",
       "sha256": "ef67eb6be1ca581f05dcb17e2af9c6a4df425f097798f902a014ba6343fa2afd",
-      "evidence": "Retail 0x80078538..0x800786B0: locked-cache skinning loop driving DMA_U/DMA_L (SPR 922/923) and HID2 (SPR 920) with mtspr/mfspr, dcbt, paired singles and mcrf between condition registers, no frame; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil)."
+      "evidence": "Retail 0x80078538..0x800786B0: locked-cache skinning loop driving DMA_U/DMA_L (SPR 922/923) and HID2 (SPR 920) with mtspr/mfspr, dcbt, paired singles and mcrf between condition registers, no frame; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/history/findings/gfze01-assembly-origin-audit.md#av-gxutil)."
     },
     {
       "symbol": "av_disp_draw_strips_offset32",
       "form": "asm-function",
       "sha256": "2f61530d0780a03d4c95b9c30c575d5e4cec1094cb62a42e6f351673cbac8513",
-      "evidence": "Retail 0x80078884..0x80078944: display-list vertex writer; dcbt prefetch, psq_l/psq_st FIFO bursts, mcrf to cr1/cr5-cr7 and static branch hints, no frame; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil)."
+      "evidence": "Retail 0x80078884..0x80078944: display-list vertex writer; dcbt prefetch, psq_l/psq_st FIFO bursts, mcrf to cr1/cr5-cr7 and static branch hints, no frame; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/history/findings/gfze01-assembly-origin-audit.md#av-gxutil)."
     },
     {
       "symbol": "av_disp_draw_strips_offset16",
       "form": "asm-function",
       "sha256": "f2d998d4fe37292f6d6f411dab9163423ea3042e2de6a1393e486b351d721905",
-      "evidence": "Retail 0x80078944..0x800789D8: 16-bit-index variant of the vertex writer with lhzu list walk, lis/ori FIFO base and static branch hints, no frame; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil)."
+      "evidence": "Retail 0x80078944..0x800789D8: 16-bit-index variant of the vertex writer with lhzu list walk, lis/ori FIFO base and static branch hints, no frame; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/history/findings/gfze01-assembly-origin-audit.md#av-gxutil)."
     },
     {
       "symbol": "av_disp_write_bp_reg",
@@ -1174,7 +1174,7 @@
       "symbol": "DCT_FsriSetGqr",
       "form": "inline-block",
       "sha256": "ac1cdd07fd7d6fe5d5ee9483279254e38418940bdcd8757c9174aabefb0d73d5",
-      "evidence": "Evidenced original assembly (docs/findings/gfze01-assembly-origin-audit.md#movie-gqr): frameless li/oris/mtspr GQR7 leaf; MWCC has no mtspr intrinsic for it. DCT_FsriSetGqr in the CC0 MK Deception decomp is an asm block at this place in dct_fsri.c. It was a standalone .s unit that split dct_fsri.c; the 16 bytes are unchanged."
+      "evidence": "Evidenced original assembly (docs/history/findings/gfze01-assembly-origin-audit.md#movie-gqr): frameless li/oris/mtspr GQR7 leaf; MWCC has no mtspr intrinsic for it. DCT_FsriSetGqr in the CC0 MK Deception decomp is an asm block at this place in dct_fsri.c. It was a standalone .s unit that split dct_fsri.c; the 16 bytes are unchanged."
     }
   ],
   "src/rel/movie_module/uty_ppc.c": [
@@ -1182,13 +1182,13 @@
       "symbol": "UTY_RestoreGqr",
       "form": "asm-function",
       "sha256": "8dd41ca1ea75640e2ec587329d0baf7fce74ffb3c46ec45ad237406cc0a24694",
-      "evidence": "Retail movie_module 0x33664..0x33698: frameless GQR2..GQR7 restore in a single unrolled register sweep. The accepted standalone body is unchanged in the mapped CRI uty_ppc.c. See docs/findings/gfze01-assembly-origin-audit.md#movie-gqr."
+      "evidence": "Retail movie_module 0x33664..0x33698: frameless GQR2..GQR7 restore in a single unrolled register sweep. The accepted standalone body is unchanged in the mapped CRI uty_ppc.c. See docs/history/findings/gfze01-assembly-origin-audit.md#movie-gqr."
     },
     {
       "symbol": "UTY_SaveGqr",
       "form": "asm-function",
       "sha256": "79ac31485b8e6754eb867f171c5c18ceef7354dcab4d37af047e0e5a3b78d04b",
-      "evidence": "Retail movie_module 0x33698..0x336CC: frameless GQR2..GQR7 save in a single unrolled register sweep. The accepted standalone body is unchanged in the mapped CRI uty_ppc.c. See docs/findings/gfze01-assembly-origin-audit.md#movie-gqr."
+      "evidence": "Retail movie_module 0x33698..0x336CC: frameless GQR2..GQR7 save in a single unrolled register sweep. The accepted standalone body is unchanged in the mapped CRI uty_ppc.c. See docs/history/findings/gfze01-assembly-origin-audit.md#movie-gqr."
     }
   ],
   "src/rel/movie_module/mpv_umc.c": [
@@ -1196,7 +1196,7 @@
       "symbol": "MPVUMC_SetGqr",
       "form": "inline-block",
       "sha256": "ba08c2617351c1e3c69971428c556f09a9eb02c92e11a985172803d8f9ffac47",
-      "evidence": "Evidenced original assembly (docs/findings/gfze01-assembly-origin-audit.md#movie-gqr): frameless li/oris/mtspr GQR4/GQR3/GQR5 leaf; MWCC has no mtspr intrinsic and materializes constants lis/ori, not li/oris. It was a standalone .s unit that split mpv_umc.c between MPVUMC_ReconstructIntra and MPVUMC_Noop; the 40 bytes are unchanged."
+      "evidence": "Evidenced original assembly (docs/history/findings/gfze01-assembly-origin-audit.md#movie-gqr): frameless li/oris/mtspr GQR4/GQR3/GQR5 leaf; MWCC has no mtspr intrinsic and materializes constants lis/ori, not li/oris. It was a standalone .s unit that split mpv_umc.c between MPVUMC_ReconstructIntra and MPVUMC_Noop; the 40 bytes are unchanged."
     }
   ],
   "src/dol/thp/THPBits.c": [
@@ -1212,13 +1212,13 @@
       "symbol": "JpegDecDecodeMcuRowLinear",
       "form": "inline-block",
       "sha256": "15eeb6151df7c7d0ece8067af42bc81e53a19018307033fd9cbcde8fa240a1c7",
-      "evidence": "Retail 0x8003AB08..0x8003B010, THP 2D IDCT: an MWCC frame (mflr; lis/addi of the workspace; stw r0; stwu -0x58; stfd f27..f31; stmw r25), C loops over MCUs, components and blocks with clrlwi u8 counters, and two paired-single passes (psq_l with GQR5/GQR6 dequantisation, ps_madd/ps_msub butterflies, psq_stu/psq_stux) that MWCC cannot emit from C. The passes are inline asm blocks inside the C function, not an asm function: under GC/1.2.5n an asm function turns peephole off for the rest of the TU, and the retail MCU code that follows is peephole-optimised (docs/TU_COLLAPSE.md, THPDec). The whole function reproduces retail word for word."
+      "evidence": "Retail 0x8003AB08..0x8003B010, THP 2D IDCT: an MWCC frame (mflr; lis/addi of the workspace; stw r0; stwu -0x58; stfd f27..f31; stmw r25), C loops over MCUs, components and blocks with clrlwi u8 counters, and two paired-single passes (psq_l with GQR5/GQR6 dequantisation, ps_madd/ps_msub butterflies, psq_stu/psq_stux) that MWCC cannot emit from C. The passes are inline asm blocks inside the C function, not an asm function: under GC/1.2.5n an asm function turns peephole off for the rest of the TU, and the retail MCU code that follows is peephole-optimised (docs/history/TU_COLLAPSE.md, THPDec). The whole function reproduces retail word for word."
     },
     {
       "symbol": "JpegDecDecodeMcuRowLinear",
       "form": "inline-block",
       "sha256": "5a9b380c199c45a4bc1e1ac127bdf6bb97dda6f5056ca43e3b8ccd35b0e8f02a",
-      "evidence": "Retail 0x8003AB08..0x8003B010, THP 2D IDCT: an MWCC frame (mflr; lis/addi of the workspace; stw r0; stwu -0x58; stfd f27..f31; stmw r25), C loops over MCUs, components and blocks with clrlwi u8 counters, and two paired-single passes (psq_l with GQR5/GQR6 dequantisation, ps_madd/ps_msub butterflies, psq_stu/psq_stux) that MWCC cannot emit from C. The passes are inline asm blocks inside the C function, not an asm function: under GC/1.2.5n an asm function turns peephole off for the rest of the TU, and the retail MCU code that follows is peephole-optimised (docs/TU_COLLAPSE.md, THPDec). The whole function reproduces retail word for word."
+      "evidence": "Retail 0x8003AB08..0x8003B010, THP 2D IDCT: an MWCC frame (mflr; lis/addi of the workspace; stw r0; stwu -0x58; stfd f27..f31; stmw r25), C loops over MCUs, components and blocks with clrlwi u8 counters, and two paired-single passes (psq_l with GQR5/GQR6 dequantisation, ps_madd/ps_msub butterflies, psq_stu/psq_stux) that MWCC cannot emit from C. The passes are inline asm blocks inside the C function, not an asm function: under GC/1.2.5n an asm function turns peephole off for the rest of the TU, and the retail MCU code that follows is peephole-optimised (docs/history/TU_COLLAPSE.md, THPDec). The whole function reproduces retail word for word."
     },
     {
       "symbol": "JpegDecDecodeMcuRowTiled",
@@ -1236,13 +1236,13 @@
       "symbol": "JpegDecConvTileRow422ToRGBA8",
       "form": "asm-function",
       "sha256": "d9df5acf8b869942654acf21e05322c4207eb3b02c014b6ae51b4c25ae6aa122",
-      "evidence": "Retail 0x8003BCE4..0x8003BD78, frameless YCbCr-to-RGB leaf: psq_l with GQR2 quantisation, ps_sub/ps_madd and paired-single stores over r3..r7 with no frame; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#hvqm4-ps). It is the last code of the TU, so the GC/1.2.5n peephole leak reaches no C."
+      "evidence": "Retail 0x8003BCE4..0x8003BD78, frameless YCbCr-to-RGB leaf: psq_l with GQR2 quantisation, ps_sub/ps_madd and paired-single stores over r3..r7 with no frame; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/history/findings/gfze01-assembly-origin-audit.md#hvqm4-ps). It is the last code of the TU, so the GC/1.2.5n peephole leak reaches no C."
     },
     {
       "symbol": "JpegDecConvTileRow444ToRGBA8",
       "form": "asm-function",
       "sha256": "17e8da85379336cfc8f96821aeda3d3e4adc6a092abd849b62d4d065d7fa2663",
-      "evidence": "Retail 0x8003BD78..0x8003BE1C, the alpha variant of JpegDecConvTileRow422ToRGBA8 (same frameless paired-single shape); previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#hvqm4-ps)."
+      "evidence": "Retail 0x8003BD78..0x8003BE1C, the alpha variant of JpegDecConvTileRow422ToRGBA8 (same frameless paired-single shape); previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/history/findings/gfze01-assembly-origin-audit.md#hvqm4-ps)."
     }
   ],
   "src/dol/trk/flush_cache.c": [
@@ -1266,13 +1266,13 @@
       "symbol": "CFT_Ycc420plnToArgb8888Tbl",
       "form": "asm-function",
       "sha256": "f7d4052a8f56e3774857677ce2241c66761a53959e72b85532f512caa2e4f086",
-      "evidence": "Retail 0x3CB74..0x3D144, caller-provided conversion table. GQR4 programming, dcbz, paired merges and quantized psq_st tile writes. Retained mixed routine from the verified standalone object. The frame and outer C control flow remain mixed-review, see docs/findings/gfze01-assembly-origin-audit.md#movie-middleware."
+      "evidence": "Retail 0x3CB74..0x3D144, caller-provided conversion table. GQR4 programming, dcbz, paired merges and quantized psq_st tile writes. Retained mixed routine from the verified standalone object. The frame and outer C control flow remain mixed-review, see docs/history/findings/gfze01-assembly-origin-audit.md#movie-middleware."
     },
     {
       "symbol": "CFT_Ycc420plnToArgb8888",
       "form": "asm-function",
       "sha256": "73203ea1cd5e5e1371950cdeb6b049416585eb9664347e2f4d4f3f0ef4ff3b20",
-      "evidence": "Retail 0x3D144..0x3D624, static conversion tables. GQR4 programming, dcbz and quantized paired stores. Alpha relocates to the native 255.0f literal at .rodata+0x58. Retained mixed routine from the verified standalone object. The frame and outer C control flow remain mixed-review, see docs/findings/gfze01-assembly-origin-audit.md#movie-middleware."
+      "evidence": "Retail 0x3D144..0x3D624, static conversion tables. GQR4 programming, dcbz and quantized paired stores. Alpha relocates to the native 255.0f literal at .rodata+0x58. Retained mixed routine from the verified standalone object. The frame and outer C control flow remain mixed-review, see docs/history/findings/gfze01-assembly-origin-audit.md#movie-middleware."
     }
   ],
   "src/rel/movie_module/mpv_lib.c": [

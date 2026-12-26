@@ -13,7 +13,32 @@ from typing import Any
 from fzgx import progress
 from fzgx.project import ROOT
 from fzgx.lint import allocator_scaffolding
-from fleet_multi import resource_snapshot
+
+
+def resource_snapshot():
+    """Linux host headroom; no model credentials or unrelated process data."""
+    memory=dict(line.split(':',1) for line in Path('/proc/meminfo').read_text().splitlines())
+    disk=os.statvfs(ROOT)
+    temperatures=[]
+    for sensor in Path('/sys/class/thermal').glob('thermal_zone*/temp'):
+        try:
+            temperatures.append(int(sensor.read_text()) / 1000)
+        except (OSError, ValueError):
+            pass
+    batteries=[];ac=[]
+    for supply in Path('/sys/class/power_supply').glob('*'):
+        try:
+            kind=(supply/'type').read_text().strip()
+            if kind=='Battery':batteries.append(int((supply/'capacity').read_text()))
+            elif kind in ('Mains','USB','USB_C'):ac.append((supply/'online').read_text().strip()=='1')
+        except (OSError, ValueError):
+            pass
+    return dict(available_bytes=int(memory['MemAvailable'].split()[0])*1024,
+                free_bytes=disk.f_bavail*disk.f_frsize,
+                # btrfs and similar report zero total inodes: no fixed inode limit.
+                free_inodes=disk.f_favail if disk.f_files else None,
+                temperature_c=max(temperatures,default=0),
+                battery_percent=min(batteries,default=100),on_ac=any(ac) if ac else not batteries)
 
 
 def snapshot(days=7):

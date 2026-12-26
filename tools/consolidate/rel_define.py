@@ -12,7 +12,7 @@ import units'. Before that, in every region the TU builds for, the run must shif
 TU's object beside it (else it is a TU boundary the USA layout hides). Applying moves `split_next_for` hints
 that named the old section end and configures all three regions; then build and gate as usual.
 
-.bss layout on GC/1.3.2 (measured; docs/TU_COLLAPSE.md, movie_module batch): objects defined before the
+.bss layout on GC/1.3.2 (measured; docs/history/TU_COLLAPSE.md, movie_module batch): objects defined before the
 code take first-reference order, `= 0` scalars first in definition order (`= {0}` arrays go to .data);
 objects defined after the code take reverse definition order. The search tries both (`zero` and the
 `tail` style, which keeps the TU's `extern` lines so codegen still sees their declared sizes). The `slot`

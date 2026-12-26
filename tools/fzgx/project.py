@@ -721,18 +721,6 @@ class Project:
         return out
 
     # -------------------------------------------------------------------- units
-    def load_units(self) -> List[dict]:
-        """units.json, parsed once per file version (every check used to re-read it)."""
-        if not self.units_path.exists():
-            return []
-        stamp = self.units_path.stat().st_mtime_ns
-        cache = self.__dict__.setdefault("_units_cache", None)
-        if cache and cache[0] == stamp:
-            return self._for_version(json.loads(cache[1]))  # a fresh copy: callers mutate and save the list
-        text = self.units_path.read_text()
-        self.__dict__["_units_cache"] = (stamp, text)
-        return self._for_version(json.loads(text))
-
     def _for_version(self, units: List[dict]) -> List[dict]:
         """GFZE01 sees the list as stored; another version sees only the units that match it."""
         if self.is_canonical:
@@ -742,16 +730,6 @@ class Project:
             units.extend(json.loads(fragments.read_text()))
         return resolve_units([u for u in units if unit_matches(u, self.version)])
 
-    def unit_record(self, unit_source: str) -> Optional[dict]:
-        """units.json entry for a split unit name (the `source` field), if configured."""
-        manifest = self.units_path.with_name("regional_fragments.json")
-        stamp = (self.units_path.stat().st_mtime_ns if self.units_path.exists() else None,
-                 manifest.stat().st_mtime_ns if not self.is_canonical and manifest.exists() else None)
-        idx = self.__dict__.get("_units_index")
-        if not idx or idx[0] != stamp:
-            idx = (stamp, {u["source"]: u for u in self.load_units()})
-            self.__dict__["_units_index"] = idx
-        return idx[1].get(unit_source)
     def tu_map(self, module: str) -> Dict[str, str]:
         """function symbol -> TU file stem (e.g. 'camera'), from tus.json (cached per module)."""
         if not hasattr(self, "_tu_maps"):

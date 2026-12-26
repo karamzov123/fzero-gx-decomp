@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS attempts (
   outcome TEXT, notes TEXT, best_body_path TEXT,
   -- Cache split. tokens_in is cache-INCLUSIVE; these are the subset read from the
   -- provider cache, so effective billed input = tokens_in - 0.9*cache_read_tokens.
-  -- Added by migration for existing ledgers; see docs/findings/276.
+  -- Added by migration for existing ledgers; see docs/history/findings/276.
   cache_read_tokens INTEGER DEFAULT 0, cache_write_tokens INTEGER DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS names (

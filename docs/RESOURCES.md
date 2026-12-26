@@ -60,7 +60,7 @@ under `src/rel/movie_module/` and `include/sofdec/`.
 ## Member-copy acceleration and refreshed library imports
 
 The 40-function / 25,692-byte verified native-C harvest and its tooling are
-recorded in [`findings/hermes-membercopy-acceleration-20261018.md`](findings/hermes-membercopy-acceleration-20261018.md).
+recorded in [`findings/hermes-membercopy-acceleration-20261018.md`](history/findings/hermes-membercopy-acceleration-20261018.md).
 The 39 new SDK/CRI/Sofdec imports use the CC0 MK Deception sources at
 `33b1e0082c7630ee4f20b828559966872ae670e1`; per-function source hashes, compiler
 settings, bindings and license provenance are in `state/sdkimports/sourcealign.json`.

@@ -20,4 +20,4 @@ Every permitted import still requires source admission, the real MWCC object ora
 
 ## Persistence
 
-This policy has no automatic expiry and may change only on explicit owner instruction. Project memory is in `PROJECT_MEMORY.md`; entry-point instructions are in `AGENTS.md` and `CLAUDE.md`, and `docs/CLOUD.md` points here.
+This policy has no automatic expiry and may change only on explicit owner instruction. Project memory is in `PROJECT_MEMORY.md`; entry-point instructions are in `AGENTS.md` and `CLAUDE.md`, and `docs/history/CLOUD.md` points here.

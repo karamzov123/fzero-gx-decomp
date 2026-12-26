@@ -136,7 +136,7 @@ def _relink(p: Project) -> bool:
     # size, wrong bytes) reproduces on every re-check; a race clears within a second or two.
     # Retry a few times with a short settle rather than rejecting on the first miss -- one
     # immediate re-check is not enough, because the writer is still mid-write when it runs.
-    # See docs/findings/279.
+    # See docs/history/findings/279.
     for attempt in range(_RECHECK_ATTEMPTS):
         time.sleep(_RECHECK_SETTLE_S * (attempt + 1))
         oracle.run(["ninja", p.rel(p.build_dir / "ok")], timeout=1800)

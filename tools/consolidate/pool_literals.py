@@ -2,7 +2,7 @@
 
 A per-function unit reads the TU's pooled floats through retail names (`lbl_1_rodata_580`,
 `lbl_1_rodata_4F4[2]`); a whole TU must spell them as literals so MWCC lays the pool out itself
-(see docs/TU_COLLAPSE.md, live_camera.c).  For each `extern [const] f32|f64|float|double NAME;`
+(see docs/history/TU_COLLAPSE.md, live_camera.c).  For each `extern [const] f32|f64|float|double NAME;`
 (or `NAME[N]`) whose symbol lies in the TU's pool, every plain read `NAME` / `NAME[k]` (k an
 integer constant) becomes the retail value: an f32 as the shortest decimal that rounds to the
 same bits plus `f`, an f64 as the shortest round-trip double.  Declarations left without uses are

@@ -1,5 +1,5 @@
 {
- "_comment": "Functions whose own .text split creates a link-order cycle; see docs/findings/280. Measured by rebuilding after each addition; every entry here was confirmed to fail the module link. Do not re-add a split for these without a call-graph-aware split.",
+ "_comment": "Functions whose own .text split creates a link-order cycle; see docs/history/findings/280. Measured by rebuilding after each addition; every entry here was confirmed to fail the module link. Do not re-add a split for these without a call-graph-aware split.",
  "symbols": [
   "colchg_selmate_disp",
   "sel_has_record_course_in_dir",

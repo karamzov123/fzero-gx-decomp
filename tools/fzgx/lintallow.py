@@ -2,7 +2,7 @@
 """Add `fzgx-allow` comments so a saved body can pass `fzgx lint` without rewriting it.
 
 An object-perfect body can still be refused by submit on lint alone (see
-docs/findings/272 and 279). Two findings dominate the saved corpus and neither is a defect:
+docs/history/findings/272 and 279). Two findings dominate the saved corpus and neither is a defect:
 
   S2  the `.fzgxpool` layout primer's `volatile` sinks, which exist to pin the literal-pool
       emission order the per-object oracle depends on

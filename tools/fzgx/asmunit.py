@@ -51,7 +51,7 @@ def _compiler_generated_aliases(p: Project, sym) -> List[str]:
         #   Symbol '_restfpr_14' defined in '__restore_fpr.o' is also defined as a
         #   linker generated symbol.
 
-    and the link fails after a full configure+split cycle. See docs/findings/281.
+    and the link fails after a full configure+split cycle. See docs/history/findings/281.
 
     The ordinary linker-alias case is the opposite requirement: there our C must *keep*
     retail's label reachable, which is what `carve.retain_entry_labels` does. Here retail's
@@ -176,7 +176,7 @@ def resume(p: Project) -> Dict[str, object]:
     Unfinished means something observable, not something inferred from a status nobody writes:
     an asm unit is unfinished when its `.text` range is claimed by a split but no object was
     built for it. That is exactly the 16 credited-but-unauthored functions, which objdiff credits
-    from the auto object because there is no unit of ours in the link (docs/findings/290).
+    from the auto object because there is no unit of ours in the link (docs/history/findings/290).
     Selecting on that condition is also self-limiting: the 143 that did build are left alone.
     """
     made = []

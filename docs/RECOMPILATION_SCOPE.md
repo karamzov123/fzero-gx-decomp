@@ -55,7 +55,7 @@ distributing assets or binaries, changing retail behaviour, or completing other 
 1. **TU map.** Assign every function and data object to its retail TU, DOL first (it has none).
    Evidence: `__FILE__`/assert strings, section start alignment, literal-pool deduplication (a
    repeated literal means a TU boundary; see story_mode `fn_7_4108` in
-   [TU_COLLAPSE.md](TU_COLLAPSE.md)), Dolphin SDK/MSL/TRK library layouts, and the F-Zero AX
+   [TU_COLLAPSE.md](history/TU_COLLAPSE.md)), Dolphin SDK/MSL/TRK library layouts, and the F-Zero AX
    reference below. Output: `config/GFZE01/**/tus.json` for every executable, with evidence.
 2. **TU collapse.** Per TU: one prologue, declarations reconciled (`fzgx tutruth`), `noprologue`
    retired, units merged until the TU is one unit (`fzgx tu-check`, `tools/consolidate/`).

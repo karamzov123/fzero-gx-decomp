@@ -236,7 +236,7 @@ def carve(project: Project, symbol: str, dry_run: bool = False) -> CarveResult:
     # link: the unit adds a second copy of the function, so the module grows past retail or
     # the REL step cannot resolve. Observed on fn_8_704, whose range went missing between
     # carve and verify. Re-assert the range here so the guarantee holds whatever touched the
-    # file in between. See docs/findings/279 and tools/fzgx/splitgaps.py.
+    # file in between. See docs/history/findings/279 and tools/fzgx/splitgaps.py.
     project.__dict__.get("_splits_cache", {}).pop(module, None)
     if not any(sp.section == sym.section and sp.start <= sym.addr and sym.end <= sp.end
                for sp in project.splits(module)):
@@ -292,7 +292,7 @@ def carve(project: Project, symbol: str, dry_run: bool = False) -> CarveResult:
         # expects the range but no source, so carve must not create one either.
         #
         # Measured 2026-10-05 on fn_12_D0B8: the stub C was built and linked, and
-        # movie_module.plf then failed to resolve fn_12_5674. Reverted (docs/findings/290).
+        # movie_module.plf then failed to resolve fn_12_5674. Reverted (docs/history/findings/290).
         if not src_path.exists() and not _registered_asm(project, module, sym.name):
             src_path.parent.mkdir(parents=True, exist_ok=True)
             src_path.write_text(

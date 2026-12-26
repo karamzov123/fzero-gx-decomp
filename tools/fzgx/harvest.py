@@ -18,7 +18,7 @@ ref's symbol names rebound to ours by (module, section, address):
 Only full-oracle matches and pool matches that are also lint clean are submitted, through
 claim/write_unit/submit, so every acceptance gate applies; `fzgx verify` still links and
 checks all 16 hashes.
-See docs/CLOUD.md.
+See docs/history/CLOUD.md.
 """
 from __future__ import annotations
 

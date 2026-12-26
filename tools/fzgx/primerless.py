@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Strip the `.fzgxpool` layout primer from a saved body that is object-perfect but
-link-rejected. See docs/findings/279.
+link-rejected. See docs/history/findings/279.
 
 `poolfix.apply` drops the primer, but it runs only under `matched_pool`. A body whose
 object matches with `pool_rows: 0` never reaches it, so its primer reaches the module

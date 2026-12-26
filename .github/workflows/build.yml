@@ -2,45 +2,85 @@ name: Build
 
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # A newer commit replaces an unfinished check of a pull request; every commit of main is checked.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # No game files needed: runs for every push and pull request, forks included.
+  # The first two jobs need no game files: they run for every pull request, forks included.
   lint:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
     - name: Install uv
-      uses: astral-sh/setup-uv@v6
+      uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
     - name: fzgx lint
       run: uv run tools/fzgx.py lint
+    - name: Python errors
+      run: uvx ruff@0.14.0 check tools tests configure.py
+    - name: Tool tests
+      run: |
+        for t in tests/test_*.py; do
+          echo "== $t"
+          uv run python "$t"
+        done
 
   host-c11:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
-    - name: Check host C11 syntax (all regions)
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+    - name: Install compilers
+      run: sudo apt-get update -q && sudo apt-get install -qy clang gcc-multilib ninja-build
+    - name: Configure all regions
       run: |
         # The boot texture only needs an array initializer for syntax checking.
         mkdir -p "$RUNNER_TEMP/assets"
         echo 0 > "$RUNNER_TEMP/assets/boot_picture_image.inc"
-        build_version=0
-        for version in GFZE01 GFZP01 GFZJ01; do
-          python3 configure.py --version $version
-          find src -type f -name '*.c' -exec gcc -std=c11 -fsyntax-only \
-            -DBUILD_VERSION=$build_version -DVERSION_$version -Iinclude -Ibuild/$version/include -I"$RUNNER_TEMP" {} +
-          build_version=$((build_version + 1))
-        done
+        for version in GFZJ01 GFZP01 GFZE01; do python3 configure.py --version $version; done
+    - name: C11 syntax (gcc 64-bit and 32-bit, clang; all regions)
+      run: |
+        check() { # compiler and flags
+          build_version=0
+          for version in GFZE01 GFZP01 GFZJ01; do
+            git ls-files 'src/*.c' | xargs -P "$(nproc)" -n 40 "$@" -std=c11 -fsyntax-only -w \
+              -DBUILD_VERSION=$build_version -DVERSION_$version -Iinclude -Ibuild/$version/include -I"$RUNNER_TEMP"
+            build_version=$((build_version + 1))
+          done
+        }
+        check gcc
+        check gcc -m32 -ffreestanding
+        check clang -ffreestanding
+    - name: Arguments that a call drops
+      run: python3 tools/consolidate/callargs.py
+    - name: Literal byte offsets
+      run: python3 tools/consolidate/byteoffs.py
+    - name: Accesses out of bounds
+      run: python3 tools/consolidate/bounds.py
+    - name: Every module links on a host
+      run: python3 tools/consolidate/hostlink.py --types --undefined
+    - name: GX library and drawing code against a recorder
+      run: python3 tools/consolidate/hostgx.py
 
   build:
     # The build image holds game files: never run it for pull requests from other repositories.
+    # A maintainer builds those locally in three regions before merging (CONTRIBUTING.md).
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     # A *private* build container holding orig/GFZE01, orig/GFZP01 and orig/GFZJ01 (with the derived main.rel),
-    # the compilers and binutils, owned by whoever owns this repository (rayanht/fzgx-build
-    # upstream, karamzov123/fzgx-build on the fork). See docs/github_actions.md.
+    # the compilers and binutils, owned by whoever owns this repository. See docs/github_actions.md.
     container: ghcr.io/${{ github.repository_owner }}/fzgx-build:main
+    permissions:
+      contents: read
+      packages: read
 
     runs-on: ubuntu-latest
     strategy:
@@ -48,35 +88,17 @@ jobs:
       matrix:
         version: [GFZE01, GFZP01, GFZJ01]
 
+    # Every run builds from nothing: it takes less time than keeping a cache correct.
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
-      with:
-        fetch-depth: 0
-        submodules: recursive
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
     - name: Git config
       run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
-    # Normalize file mod times so ninja does not rebuild everything
-    - name: Restore timestamps
-      run: |
-        uv run https://raw.githubusercontent.com/MestreLion/git-tools/refs/tags/v2022.12/git-restore-mtime \
-            --merge --commit-time
-
     # The container carries the extracted retail files (incl. enemy_line/main.rel)
     - name: Prepare
       run: cp -a /orig .
-
-    - name: Cache build
-      uses: actions/cache@v4
-      with:
-        path: |
-          build
-          .ninja_deps
-          .ninja_log
-        key: ${{ runner.os }}-${{ matrix.version }}-${{ github.sha }}
-        restore-keys: ${{ runner.os }}-${{ matrix.version }}-
 
     - name: Build
       run: |
@@ -88,36 +110,20 @@ jobs:
         fi
         python configure.py --map --version ${{ matrix.version }} \
             --binutils /binutils --compilers /compilers
-        ninja all_source progress build/${{ matrix.version }}/report.json
+        ninja all_source progress build/${{ matrix.version }}/ok build/${{ matrix.version }}/report.json
 
     # Links again with padding in front of every object; fails on an address that does not follow.
     - name: Shiftability
       run: python3 -P tools/consolidate/shiftable.py
 
-    # Partial C bodies scored for decomp.dev's fuzzy match only; exact measures are guarded.
-    - name: Fuzzy match
-      if: hashFiles(format('fuzzy/{0}/index.json', matrix.version)) != ''
-      run: |
-        python3 tools/fuzzy_report.py apply --version ${{ matrix.version }} \
-            --binutils /binutils --compilers /compilers \
-          || echo "::warning::fuzzy match skipped; the exact report is uploaded"
-
     - name: Upload map
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
       with:
         name: ${{ matrix.version }}_maps
         path: build/${{ matrix.version }}/**/*.MAP
 
     - name: Upload report
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
       with:
         name: ${{ matrix.version }}_report
         path: build/${{ matrix.version }}/report.json
-
-    - name: Upload exact report
-      if: hashFiles(format('build/{0}/report.exact.json', matrix.version)) != ''
-      uses: actions/upload-artifact@v4
-      with:
-        # must not match decomp.dev's `<version>_report*` artifact pattern
-        name: ${{ matrix.version }}_exact
-        path: build/${{ matrix.version }}/report.exact.json

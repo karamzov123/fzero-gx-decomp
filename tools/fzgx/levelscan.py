@@ -1,6 +1,6 @@
 """Fleet-wide probe: does a different optimisation level beat as-is, per function?
 
-Follows the measurement in docs/REGISTER_REPAIR.md. Taking the best of -O2/-O3/-O4 against
+Follows the measurement in docs/history/REGISTER_REPAIR.md. Taking the best of -O2/-O3/-O4 against
 as-is never regressed (0 of 25) and won on 28% of the sample, because a level that hurts a
 function simply loses to as-is -- unlike committing to one level, which lost 9 of 21.
 

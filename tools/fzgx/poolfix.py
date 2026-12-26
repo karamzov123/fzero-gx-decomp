@@ -261,7 +261,7 @@ def drop_primer(obj: Path) -> bool:
     but the module linker rejects it: mwld reports the primer's private copies of BSS as
     `multiply-defined`. `apply()` drops it too, but only on the pool-retarget path, so a
     body that matches with no private literals to retarget (`pool_rows: 0`) never reaches
-    it and reaches the link still carrying its primer. See docs/findings/279.
+    it and reaches the link still carrying its primer. See docs/history/findings/279.
 
     Dropping the section cannot change matched code: it is a separate section holding
     primer code, and the linker ignored it anyway. Returns True when a section was

@@ -36,7 +36,7 @@ file from what actually unblocked functions; keep each item one or two lines.
   keeps **five or more** values live across every call in the body and ours keeps fewer. That
   is a control-flow-shape fact, not a register one: it usually means retail shares one loop
   across several call sites where ours repeats near-identical calls, each of which frees its
-  registers at the call. `fn_12_23410` is the worked example (docs/findings/285).
+  registers at the call. `fn_12_23410` is the worked example (docs/history/findings/285).
 - **Locked cache**: `lis rX, 0xe000` + `lfs f, 0xc(rX)` is `*(f32 *)(0xE0000000 + 0x0C)`
   (the current matrix); do not invent a symbol for it.
 - **Evaluation order at a call**: a value produced by a call and consumed in an expression
@@ -1018,7 +1018,7 @@ the numbers describe the tested variants, not guarantees for other TUs or profil
   Look for a missing static helper before adding a primer, and list it in the module's `strip_allow.txt`.
 - A `const` pointer parameter lets the scheduler move loads past stores; drop it before trying another compiler version.
 
-Evidence: `docs/TU_COLLAPSE.md`, "Sofdec has one compiler profile".
+Evidence: `docs/history/TU_COLLAPSE.md`, "Sofdec has one compiler profile".
 
 ## `-inline auto,deferred` (2026-12-01, CRI MWPLY)
 
@@ -1032,7 +1032,7 @@ Evidence: `docs/TU_COLLAPSE.md`, "Sofdec has one compiler profile".
   an untyped (`void *`) parameter copied to a typed local gave the extra `mr` of every inlined copy of `mwSfdDestroy` and `mwPlyStartSub`.
 - A helper that returns the switch result (`mwl_convFrmStruct`) replaces a one-field struct carrier.
 
-Evidence: `docs/TU_COLLAPSE.md`, "CRI MWPLY uses deferred inlining".
+Evidence: `docs/history/TU_COLLAPSE.md`, "CRI MWPLY uses deferred inlining".
 
 ## More on `-inline auto,deferred` (2026-12-01, CRI SFD core)
 
@@ -1046,7 +1046,7 @@ Evidence: `docs/TU_COLLAPSE.md`, "CRI MWPLY uses deferred inlining".
 - An address that is passed to an inline helper (`&handle->buffers[i].work.ring.pts_queue`) folds into each load; the same address in a local does not.
 - A loop over two pointers, with one of them used after the loop: declare the loop pointer first (`fn_12_2F63C`, no `opt_propagation off`).
 
-Evidence: `docs/TU_COLLAPSE.md`, "The SFD core uses deferred inlining too".
+Evidence: `docs/history/TU_COLLAPSE.md`, "The SFD core uses deferred inlining too".
 
 ## Array elements of a handle (2026-12-01, CRI sfd_buf/sfd_con)
 
@@ -1057,7 +1057,7 @@ Evidence: `docs/TU_COLLAPSE.md`, "The SFD core uses deferred inlining too".
 - A pointer local to a static structure is folded away if it is passed to an inlined helper, and kept if the helper's code is in the same function.
 - A word-by-word score must add the difference in size: a wrapper that was not inlined scored 6 on a 0x324-byte function.
 
-Evidence: `docs/TU_COLLAPSE.md`, "sfd_buf, sfd_con and sfd_mps build whole".
+Evidence: `docs/history/TU_COLLAPSE.md`, "sfd_buf, sfd_con and sfd_mps build whole".
 
 ## `.rodata` that retail does not pool (2026-12-02)
 
@@ -1069,7 +1069,7 @@ Evidence: `docs/TU_COLLAPSE.md`, "sfd_buf, sfd_con and sfd_mps build whole".
 - An `s64` to `double` cast calls `__cvt_sll_dbl`; an explicit call in lifted code is that cast. `__div2i` is a 64-bit division.
 - A value that is assigned from a ternary in an inlined helper (`return a > b ? a - 1 : a;`) takes another register than the same choice with two returns (`fn_12_2FE60`).
 
-Evidence: `docs/TU_COLLAPSE.md`, "sfd_adxt, sfd_tst and dct_ac build whole".
+Evidence: `docs/history/TU_COLLAPSE.md`, "sfd_adxt, sfd_tst and dct_ac build whole".
 
 ## `-inline auto` budgets and the saved-copy layout (GC/1.3.2, 2026-12-11, phys.c)
 
@@ -1102,7 +1102,7 @@ Measured with probe compiles under the main_rel flags (`-O4,p -inline auto`):
   `s16` locals into an `(s16, s16)` prototype pass raw. A raw `mr` of a parameter into a call means the
   parameter's type equals the callee's (`fn_1_E4A38`'s are `s16`, not the header's `u16`).
 
-Evidence: `docs/TU_COLLAPSE.md`, "phys.c is one unit that owns its data".
+Evidence: `docs/history/TU_COLLAPSE.md`, "phys.c is one unit that owns its data".
 
 Also measured while installing phys.c as one unit:
 
@@ -1379,7 +1379,7 @@ if GX's own bytes ask for it.
 
 ## Literal and aggregate shapes from the merged selection display (2026-12-14, GC/2.5)
 
-Measured while `custom_memcard_b.c` and `sel_static_disp.c` became one compilation (`docs/TU_COLLAPSE.md`, "sel_static_disp.c
+Measured while `custom_memcard_b.c` and `sel_static_disp.c` became one compilation (`docs/history/TU_COLLAPSE.md`, "sel_static_disp.c
 absorbs custom_memcard_b.c"). Each was checked against retail in the whole TU.
 
 - `x = x * K` with a literal `K` compiles as `fmuls fD, fK, fX`; `x *= K` keeps retail's `fmuls fD, fX, fK`. 24 statements

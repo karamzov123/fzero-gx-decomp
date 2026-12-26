@@ -5,7 +5,7 @@ and extra-flag context. Positional word agreement can invert flag comparisons
 when a prologue inserts a save-helper instruction. The historical positional
 measurements below describe the earlier implementation, not the current metric.
 
-`fzgx levelscan` (docs/LEVELSCAN.md) measured 269 functions whose saved body scores better
+`fzgx levelscan` (docs/history/LEVELSCAN.md) measured 269 functions whose saved body scores better
 under a level other than the module default, and recorded the winning level in
 `state/compiler_options.json`. `_compiler_options` already feeds that level to every check,
 so the levels are not sitting unused -- but the measurement is a snapshot, and the fleet

@@ -6,6 +6,7 @@ import argparse
 import json
 import hashlib
 import os
+import sys
 import time
 from pathlib import Path
 from typing import List, Optional
@@ -918,7 +919,7 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("reuse", help="reuse verified C for identical retail instruction shapes"); s.set_defaults(fn=cmd_reuse)
     s.add_argument("--module"); s.add_argument("--max-size", type=int, default=255)
     s.add_argument("--no-submit", action="store_true")
-    s = sub.add_parser("harvest", help="land C matched on another ref (fork or cloud branch); see docs/CLOUD.md")
+    s = sub.add_parser("harvest", help="land C matched on another ref (fork or cloud branch); see docs/history/CLOUD.md")
     s.set_defaults(fn=cmd_harvest)
     s.add_argument("ref", help="git ref, e.g. fork-deltawave784/windows-and-types or origin/claude/...")
     s.add_argument("--label", help="provenance label (default REF@sha)")

@@ -2,7 +2,7 @@
 
 `fzgx report` reads objdiff's `matched_functions` / `complete_units`, and both are soft.
 A function that was never decompiled still counts as matched when it sits inside a
-**retail auto object**, whose bytes match by construction (docs/findings/280). So the
+**retail auto object**, whose bytes match by construction (docs/history/findings/280). So the
 headline number includes code this project has never seen, and giving such a function its
 own split *decreases* the counter while nothing regresses.
 
@@ -143,7 +143,7 @@ def gen_built(record: Optional[dict]) -> bool:
     Requiring a built object is also what separates real work from a green build: a body in a
     TU file with no units.json entry leaves `configure.py` printing "Missing configuration for
     <unit>", skipping the unit, and the build still green while nothing of ours is linked
-    (docs/findings/280).
+    (docs/history/findings/280).
     """
     # Oracle probes leave objects for nonmatching and pool-only units too.
     # configure.py links those units from retail, irrespective of stale object

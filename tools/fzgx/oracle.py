@@ -259,7 +259,7 @@ def check(project: Project, symbol: str, max_diff_lines: int = 80, source: Optio
             # here, where the match was just proven; it is a separate section holding primer
             # code, so the matched text is unaffected. Restore it if the re-diff disagrees,
             # so a failed experiment never leaves a mutilated object behind. See
-            # docs/findings/279.
+            # docs/history/findings/279.
             backup = base_obj.read_bytes()
             if poolfix.drop_primer(base_obj):
                 res2 = _diff(project, sym.module, symbol, "", max_diff_lines, target=target, base=base_obj)
@@ -303,7 +303,7 @@ def check(project: Project, symbol: str, max_diff_lines: int = 80, source: Optio
                         return res2
             elif res.ok and res.matched and _has_primer(scratch_obj):
                 # primer-only object: no literals to retarget, so drop the section here
-                # rather than at submit (docs/findings/279)
+                # rather than at submit (docs/history/findings/279)
                 backup = scratch_obj.read_bytes()
                 if poolfix.drop_primer(scratch_obj):
                     res2 = _diff(project, sym.module, symbol, unit, max_diff_lines, target=target, base=scratch_obj)

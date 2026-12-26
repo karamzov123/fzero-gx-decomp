@@ -100,7 +100,7 @@ void MPVUMC_Noop(MPVContext *context) {
 }
 
 /* GQR4/GQR3/GQR5 = the motion-compensation quantization formats: frameless li/oris/mtspr leaf
- * (docs/findings/gfze01-assembly-origin-audit.md#movie-gqr). */
+ * (docs/history/findings/gfze01-assembly-origin-audit.md#movie-gqr). */
 void MPVUMC_SetGqr(void) {
 #ifdef __MWERKS__
     asm {

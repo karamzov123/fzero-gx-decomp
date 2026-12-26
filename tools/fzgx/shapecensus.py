@@ -7,7 +7,7 @@ the objdiff row category, not a source shape: parsing all 395 differing rows acr
 60 closest functions shows 59% are the same mnemonic with a different register, and that
 those split into at least three unrelated causes (a return value in the wrong register, a
 calleee-saved pair swapped, an address base chosen differently). See
-docs/findings/285.
+docs/history/findings/285.
 
 This exists so the distribution can be re-measured as the band drains, instead of being
 re-derived by hand -- and so the next person asking "is regalloc one shape?" gets the
