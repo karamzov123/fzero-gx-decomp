@@ -640,8 +640,9 @@ tail_allpass2_out_checked:
 void HandleReverb_reverb_hi(uintptr_t input, uintptr_t rv, u32 channel) {
     s32 *buffer = (s32 *)input;
     AXFX_REVHI_WORK *work = (AXFX_REVHI_WORK *)rv;
-    AXFX_REVHI_DELAYLINE *ap = &work->AP[channel * 3];
-    AXFX_REVHI_DELAYLINE *comb = &work->C[channel * 3];
+    /* copies: the compiler can keep them in registers, as the samples cannot overlap them */
+    AXFX_REVHI_DELAYLINE ap0 = work->AP[channel * 3], ap1 = work->AP[channel * 3 + 1], ap2 = work->AP[channel * 3 + 2];
+    AXFX_REVHI_DELAYLINE comb0 = work->C[channel * 3], comb1 = work->C[channel * 3 + 1], comb2 = work->C[channel * 3 + 2];
     f32 *combCoef = &work->combCoef[channel * 3];
     f32 g = work->allPassCoeff;
     f32 wet = work->level * value0_6;
@@ -657,15 +658,17 @@ void HandleReverb_reverb_hi(uintptr_t input, uintptr_t rv, u32 channel) {
             x = *work->preDelayPtr[channel];
             *work->preDelayPtr[channel] = in;
         }
-        sum = axfx_comb(&comb[0], combCoef[0], x);
-        sum += axfx_comb(&comb[1], combCoef[1], x);
-        sum += axfx_comb(&comb[2], combCoef[2], x);
-        sum = axfx_all_pass(&ap[0], g, sum);
-        sum = axfx_all_pass(&ap[1], g, sum) * value0_3;
+        sum = axfx_comb(&comb0, combCoef[0], x);
+        sum += axfx_comb(&comb1, combCoef[1], x);
+        sum += axfx_comb(&comb2, combCoef[2], x);
+        sum = axfx_all_pass(&ap0, g, sum);
+        sum = axfx_all_pass(&ap1, g, sum) * value0_3;
         sum += work->damping * work->lpLastout[channel];
         work->lpLastout[channel] = sum;
-        buffer[i] = (s32)(wet * axfx_all_pass(&ap[2], g, sum) + dry * in);
+        buffer[i] = (s32)(wet * axfx_all_pass(&ap2, g, sum) + dry * in);
     }
+    work->AP[channel * 3] = ap0, work->AP[channel * 3 + 1] = ap1, work->AP[channel * 3 + 2] = ap2;
+    work->C[channel * 3] = comb0, work->C[channel * 3 + 1] = comb1, work->C[channel * 3 + 2] = comb2;
 }
 #endif
 
