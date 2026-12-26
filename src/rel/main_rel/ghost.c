@@ -1735,6 +1735,11 @@ void ghost_disp_start(void) {
     StoryGhostStartDisp();
 }
 
+static inline f64 ghost_car_speed(CarBody *car) {
+    f32 len = mathutil_sqrt(vec3_len_sq(&car->momentum));
+    return len / car->mass;
+}
+
 /* game/vec3.h: inlined above */
 
 void ghost_calc_race(void) {
@@ -1743,7 +1748,6 @@ void ghost_calc_race(void) {
     u32 car_flags;
     CarBody *car;
     u32 frame;
-    f32 momentum_len;
     f32 lap_progress;
     u32 i;
     u8 lap_count;
@@ -1786,18 +1790,11 @@ void ghost_calc_race(void) {
                 ghost_run_keep_next_frame = 1;
                 *ghost_run_next_keep_flag = 1;
             } else {
-                if ((car_flags & BODY_HIT_WALL) != 0 || (car_flags & BODY_LANDED) != 0) {
-                    f64 speed;
-                    momentum_len = mathutil_sqrt(vec3_len_sq(&car->momentum));
-                    speed = momentum_len / car->mass;
-                    if (216.0 * speed > 500.0) {
-                        ghost_run_keep_next_frame = 1;
-                        *ghost_run_next_keep_flag = 1;
-                        /* Goto: this successful speed test skips the remaining flag tests. */
-                        goto packed_flag;
-                    }
-                }
-                if (car->restart_timer == 60) {
+                if (((car_flags & BODY_HIT_WALL) != 0 || (car_flags & BODY_LANDED) != 0) &&
+                    216.0 * ghost_car_speed(car) > 500.0) {
+                    ghost_run_keep_next_frame = 1;
+                    *ghost_run_next_keep_flag = 1;
+                } else if (car->restart_timer == 60) {
                     ghost_run_keep_next_frame = 1;
                     *ghost_run_next_keep_flag = 1;
                 } else if ((s32)ghost_run_keep_next_frame != 0) {
@@ -1808,7 +1805,6 @@ void ghost_calc_race(void) {
                 }
             }
         }
-    packed_flag:
         if (*ghost_run_next_keep_flag != 0) {
             ghost_run_kept_num++;
         }
