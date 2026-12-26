@@ -286,7 +286,13 @@ void phys_draw_hit_vecs(PhysObj *obj) {
         gxutil_load_pos_nrm_mtxA();
         {
             GXColor color = {0, 255, 0, 255};
-            avline_draw_strip_color(2, &obj_view_pos, &color);
+            #ifdef __MWERKS__
+            avline_draw_strip_color(2, &obj_view_pos, &color); /* the second end is partner_view_pos, next to it in the frame */
+#else
+            Vec3 ends[2] = {obj_view_pos, partner_view_pos};
+
+            avline_draw_strip_color(2, ends, &color);
+#endif
         }
         psvec_sub(&partner_pos, &obj->pos, &delta1);
         mathutil_mtx_from_identity(obj_mtx.m);

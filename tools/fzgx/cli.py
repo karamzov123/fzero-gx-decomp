@@ -312,6 +312,9 @@ def cmd_honest(a, p):
         rows = json.loads((progress.ROOT / "state/ledger.json").read_text())["functions"]
         status = {r["symbol"]: r["status"] for r in rows}
     m = progress.measure(status)
+    if not m["total"]["credited"]:
+        print("the local ledger is empty, so nothing can be counted: run `uv run tools/fzgx.py sync` after a build", file=sys.stderr)
+        return 2
     if a.closure:
         c = progress.closure(m)
         if a.json:

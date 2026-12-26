@@ -3708,5 +3708,10 @@ u32 ghost_get_staff_time(u32 cup, u32 index) {
     if (index >= 6) {
         return 0;
     }
+#ifndef __MWERKS__
+    if (cup == 0) {
+        return 0; /* the original reads the words before the table; with 64-bit addresses the unsigned index is 16 GB off */
+    }
+#endif
     return ghost_staff_times[(cup - 1) * 6 + index];
 }

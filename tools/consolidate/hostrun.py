@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Run the parts of the host build that need no graphics, sound or console hardware, and check them.
 
-  hostrun.py [AREA ...]      areas: math runtime lz arc aram thp audio video saves load collision course motion (default: all)
+  hostrun.py [--allow-skip] [AREA ...]      areas: math runtime lz arc aram thp audio video saves load collision course motion (default: all)
 
 Builds hostrun.c once per area with the game files it exercises, with the host's gcc, AddressSanitizer and
 UndefinedBehaviorSanitizer, and prints per group "ok", "DIFF" (with the first differences) or "CRASH". Exit status 1:
 a DIFF, a CRASH or a sanitizer report that is neither in ALLOWED nor what KNOWN expects of that group, or a KNOWN group
 that passes. The lz area reads a retail file from orig/ and compares with tools/avlz.py; the audio, video, saves and load
 areas (hostrun_data.c) and the course and motion areas (hostrun_course.c, with files that hostconv.py converts at run
-time) read the Japanese disc image, audio and video compare with ffmpeg; without those they are "NOT RUN", which gives exit status 3 when the area was named.
+time) read the Japanese disc image, audio and video compare with ffmpeg; without those they are "NOT RUN", which gives exit status 3 unless --allow-skip is given.
 Nothing from orig/ is written outside build/hostrun/. Needs a configured build (build/GFZE01/include). This is a probe
 for faults of the host build, not a proof of the game.
 """
@@ -222,7 +222,8 @@ def judge(text, known, allowed=()):
 
 
 def main():
-    areas = sys.argv[1:] or list(AREAS)
+    allow_skip = '--allow-skip' in sys.argv[1:]
+    areas = [a for a in sys.argv[1:] if a != '--allow-skip'] or list(AREAS)
     if not set(areas) <= set(AREAS):
         raise SystemExit(__doc__)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -231,8 +232,11 @@ def main():
     print(''.join(r for r in results if r.startswith('NOT RUN')), end='')
     if judge(''.join(results), KNOWN, ALLOWED):
         raise SystemExit(1)
-    if sys.argv[1:] and any(r.startswith('NOT RUN') for r in results):
-        raise SystemExit(3)
+    skipped = sum(r.startswith('NOT RUN') for r in results)
+    if skipped:
+        print(f'{skipped} of {len(areas)} areas were NOT RUN')
+        if not allow_skip:
+            raise SystemExit(3)
 
 
 if __name__ == '__main__':

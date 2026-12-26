@@ -1,3 +1,4 @@
+#include "byte_order.h"
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
 #include "dolphin/vi.h"
@@ -10951,7 +10952,7 @@ void *memcard_scale_texture(void *src, u32 height, u32 width, f32 scale) {
             for (tile_pixel = 0; tile_pixel < 16; tile_pixel++) {
                 memcpy(&pixel_half, pixels, 2);
                 pixels += 2;
-                pixel = pixel_half;
+                pixel = BE16(pixel_half);
                 if (pixel & 0x8000) {
                     row = row_index * 4 + tile_pixel / 4;
                     texel = column_index * 4 + tile_pixel % 4 + row * width;
@@ -10994,7 +10995,7 @@ void *memcard_scale_texture(void *src, u32 height, u32 width, f32 scale) {
             if (out_alpha >= 0xE0) {
                 pixel = (((out_red >> 3) & 0x1F) << 10) | (((out_green >> 3) & 0x1F) << 5) | ((out_blue >> 3) & 0x1F) | 0x8000;
             }
-            pixel_half = pixel;
+            pixel_half = BE16(pixel);
             memcpy(dst, &pixel_half, 2);
             dst += 2;
         }

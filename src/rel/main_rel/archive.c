@@ -177,6 +177,15 @@ s32 archive_copy_file(const char *path, void *dst, u32 size) {
             result = 0;
         }
         if (result != 0) {
+#ifndef __MWERKS__
+            /* The original copies `size` bytes whatever the file holds: the setup files are shorter, so it takes in the next file. */
+            u32 length = ARCGetLength(&work);
+
+            if (size > length) {
+                mem_util_set((u8 *)dst + length, 0, size - length);
+                size = length;
+            }
+#endif
             mem_util_copy(dst, result, size);
         } else {
             return 0;

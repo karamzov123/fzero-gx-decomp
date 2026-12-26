@@ -1014,6 +1014,13 @@ char *car_get_name(s16 car, s16 language, char *name) {
 // Initializes the name test entry and optionally performs its follow-up setup.
 
 char *car_get_file_name(s16 car_type, char *name, s32 use_common_name) {
+#ifndef __MWERKS__
+    /* game_preload_car_archives asks for number 50 when the player has a built machine; the original reads past the table. */
+    if (car_type < 0 || car_type >= (s32)(sizeof(car_file_names) / sizeof(car_file_names[0]))) {
+        name[0] = '\0';
+        return name;
+    }
+#endif
     strcpy(name, car_file_names[car_type]);
     if (use_common_name == 1) {
         car_get_common_file_name(car_type, name);

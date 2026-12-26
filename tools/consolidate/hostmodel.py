@@ -8,7 +8,7 @@ mdlload.c, load.c, som.c, avload.c and avdisp.c under AddressSanitizer and Undef
 it with the game's drawing code, and compares every field with a second reading of the original big-endian file, made here
 without the converter. Checks of the files against themselves: vertices fill the bounding spheres, images fill the
 space between their offsets, and mip levels look like the ones above them halved.
-Everything read or made stays in build/hostmodel/. Without disc images it is "NOT RUN".
+Everything read or made stays in build/hostmodel/. Without disc images it is "NOT RUN", exit status 3 unless --allow-skip is given.
 """
 import collections, concurrent.futures as cf, hashlib, pathlib, re, struct, subprocess, sys, zlib
 
@@ -421,11 +421,12 @@ def run_game(slot, jobs, swaps):
 
 
 def main():
-    wanted = re.compile(sys.argv[1] if len(sys.argv) > 1 else '')
+    args = [a for a in sys.argv[1:] if a != '--allow-skip']
+    wanted = re.compile(args[0] if args else '')
     images = sorted(pathlib.Path('orig').glob('GFZ*.iso'))
     if not images:
         print('NOT RUN: needs a disc image, orig/GFZ*.iso')
-        return
+        raise SystemExit(0 if '--allow-skip' in sys.argv[1:] else 3)
     OUT.mkdir(parents=True, exist_ok=True)
     build()
     table = re.search(r'AvTextureSwap remap\[58\] = \{(.*?\})\s*\};', pathlib.Path('src/rel/main_rel/car.c').read_text(errors='replace'), re.S)[1]

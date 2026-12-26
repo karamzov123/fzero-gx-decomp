@@ -214,11 +214,19 @@ static u32 s_bss_80;
 f32 main_float_min = 1.1754944e-38f;
 f32 main_float_max = 3.4028235e38f;
 
+/* Room for the drawing nodes of one frame. They hold pointers, so 64-bit nodes are up to twice as large; when the buffer is
+ * full, ord_tbl_alloc_node returns NULL and the caller draws nothing. */
+#ifdef __MWERKS__
+#define ORD_TBL_BUFFER_SIZE 0x18000
+#else
+#define ORD_TBL_BUFFER_SIZE (0x18000 / 4 * sizeof(void *))
+#endif
+
 struct ArenaData main_reserved_arena_buffers = {
     main_load_stream_buffer,
     0x0001E000U,
     &main_ord_tbl_buffer,
-    0x00018000U,
+    ORD_TBL_BUFFER_SIZE,
 };
 
 const char *main_link_state_names[45] = {
@@ -385,7 +393,7 @@ void _prolog(void) {
     mode_next = MD_TITLE;
     main_init_race_select(&race_select);
     main_init_car_names();
-    ord_tbl_init_buffer((void *)main_ord_tbl_buffer, 0x18000);
+    ord_tbl_init_buffer((void *)main_ord_tbl_buffer, ORD_TBL_BUFFER_SIZE);
     ord_tbl_init(ord_tbl_nodes, 0x1000, 0.0f, 0.0f, 400.0f);
     objput_init();
     av_material_set_ambient_color(0.4f, 0.4f, 0.4f);

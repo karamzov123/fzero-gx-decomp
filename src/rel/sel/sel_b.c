@@ -1,3 +1,4 @@
+#include "byte_order.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
 #include "game/shop_music.h"
 #include "game/cup.h"
@@ -2487,12 +2488,12 @@ void sel_noise_vertex_callback(const FontDrawPacket *packet, FontVertex *vertice
             /* retail reads packet+0x54 as a float (lfs), though font.h types it u32 */
             if ((s32)packet->vertex_callback_param != 0) {
                 if (PPC_ABS(((game_frame_count >> 1) & 0x7F) - i) < 2) {
-                    sel_noise_texels[i * 4 + j] = texel;
+                    sel_noise_texels[i * 4 + j] = BE16(texel);
                 } else {
                     sel_noise_texels[i * 4 + j] = 0x8080;
                 }
             } else {
-                sel_noise_texels[i * 4 + j] = texel;
+                sel_noise_texels[i * 4 + j] = BE16(texel);
             }
         }
     }

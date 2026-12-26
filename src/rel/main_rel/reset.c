@@ -19,9 +19,15 @@ extern void (*av_frame_set_timeout_callback(void (*callback)(void)))(void);
 
 ResetState reset_state;
 
-u8 mdlload_model_count;
-
+/* The 32 bytes at 7 MB that OSResetSystem leaves alone; a host has no such address, so it keeps them in a variable. */
+#ifdef __MWERKS__
 #define RESET_AREA ((u8 *)((u32)0x8070 << 16))
+#else
+static u8 reset_kept_area[0x20];
+#define RESET_AREA reset_kept_area
+#endif
+
+u8 mdlload_model_count;
 
 // Completes an accepted reset request and transfers control to the reset system.
 /* Stops the devices and starts the game anew, unless a memory card is being written. */
@@ -112,8 +118,6 @@ void reset_check(PADStatus *pads) {
     }
 #endif
 }
-
-#define RESET_AREA ((u8 *)((u32)0x8070 << 16))
 
 void reset_force(void) {
     ResetState *state = &reset_state;
