@@ -711,6 +711,7 @@ void TEXSprPut_Sub(const FontDrawPacket *sprite) {
         break;
     }
 
+    SPRITE_PLACE(sprite, width)
     if ((sprite->flags & SPRITE_WIDE_ANCHOR) && (screen_get_mode() == SCREEN_WIDE || screen_get_mode() == SCREEN_LETTERBOX)) {
         mathutil_mtxA_from_translate_xyz(sprite->wide_anchor_x, 0.0f, 0.0f);
         mathutil_mtxA_scale_xyz(SPRITE_WIDE_SCALE, 1.0f, 1.0f);

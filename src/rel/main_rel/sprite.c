@@ -655,6 +655,7 @@ void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_he
         break;
     }
     }
+    SPRITE_PLACE(sprite_packet, quad_width)
     if ((sprite_packet->flags & SPRITE_WIDE_ANCHOR) && (screen_get_mode() == SCREEN_WIDE || screen_get_mode() == SCREEN_LETTERBOX)) {
         mathutil_mtxA_from_translate_xyz(packet->wide_anchor_x, 0.0f, 0.0f);
         mathutil_mtxA_scale_xyz(SPRITE_WIDE_SCALE, 1.0f, 1.0f);

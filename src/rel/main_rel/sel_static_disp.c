@@ -5731,7 +5731,7 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
 char sels_caption_difficulty_jpn[] = "\223\357\210\325\223x\201F";
 char sels_caption_difficulty[] = "Difficulty:";
 #endif
-u32 sels_str_difficulty_star = 0x819A0000U;
+char sels_str_difficulty_star[4] = "\201\232";
 
 /* REVIEW NOTE: the clamps are inferred. The first rate is worked out once (sels_clamp); the others are
    worked out again at each use (the macros). */
@@ -6040,7 +6040,7 @@ void sels_disp_course_difficulty(s16 course) {
 #endif
     for (i = 1; i <= loc[CLAMP_LOW_FIRST(course, 0, 110)]; i++) {
         font_set_pos((i * 18 + VERSION_SELECT(300, 300, 323)), 300.0f);
-        font_print((const char *)&sels_str_difficulty_star);
+        font_print(sels_str_difficulty_star);
     }
 }
 

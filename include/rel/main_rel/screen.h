@@ -15,6 +15,12 @@
 #define SPRITE_WIDE_SCALE 0.75f
 #endif
 
+/* Comes before each sprite is placed, with its width before scaling. On a wide screen this game stretches the sprites that have no
+ * wide anchor; a port can give them one here. */
+#ifndef SPRITE_PLACE
+#define SPRITE_PLACE(packet, width)
+#endif
+
 u16 screen_get_fb_width(void);
 u16 screen_get_efb_height(void);
 u16 screen_get_xfb_height(void);
