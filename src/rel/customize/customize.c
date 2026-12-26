@@ -4415,7 +4415,7 @@ void customize_setup_emb_projection(void) {
     record = &customize_garage[idx];
     for (i = 0; i < 3; i++) {
 #ifndef __MWERKS__
-        if (record->parts[i].id < i * 25) continue; /* an empty slot: retail copies what lies before the table */
+        if (record->parts[i].id < i * 25 || record->parts[i].id >= (i + 1) * 25) continue; /* an empty slot: retail copies what lies before the table */
 #endif
         mem_util_copy(&customize_emb_car_parts[i], &customize_part_models.machines[record->parts[i].id - i * 25][i], sizeof(CarPart));
     }

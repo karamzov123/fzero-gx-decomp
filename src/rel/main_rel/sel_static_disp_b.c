@@ -1938,7 +1938,11 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
     f32 frame_height;
     char prompt_buf[0x100];
 #endif
+#ifdef __MWERKS__
     char name_buf[17];
+#else
+    char name_buf[20]; /* the cursor goes behind a full name */
+#endif
     GXColor highlight_color;
 
     if (is_time_attack_list(list_kind)) {
