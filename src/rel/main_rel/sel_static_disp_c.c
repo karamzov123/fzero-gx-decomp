@@ -1161,6 +1161,9 @@ void result_tm_input_init(void) {
             }
         }
         *dst = 0;
+#ifndef __MWERKS__
+        result_name_entry_cursor = strlen(name_entry_name) / 2; /* retail counts a two-byte character of the name twice */
+#endif
     }
 #endif
     if (result_name_entry_cursor == 0) {
