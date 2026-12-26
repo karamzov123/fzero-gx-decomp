@@ -1162,7 +1162,11 @@ void background_start_object_motion(CourseObjectSkeleton *skeleton_set, s32 by_t
     CourseMotionRange *entry;
     s32 *slotp;
     s32 value;
-    u32 car_pos;
+#ifdef __MWERKS__
+    u32 car_pos; /* car_get_pos stores three floats here; the two after it land in unused parts of the frame */
+#else
+    Vec3 car_pos;
+#endif
     char motion_name[3];
     u32 ret;
 
