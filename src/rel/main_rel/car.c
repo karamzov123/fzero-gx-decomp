@@ -6277,6 +6277,9 @@ u32 render_view_draw_as_sprite(RenderView *view, const FontDrawPacket *packet, R
 u32 car_get_kind_flags(s16 index) {
     u32 flags[41] = {0x60000000, 0x60000000, 0xC0000000, 0x60000000, 0xC0000000, 0xC0000000, 0xC0000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x00000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000}; /* fzgx-allow: A1 bit masks, not addresses */
 
+#ifndef __MWERKS__
+    if (index < 0) return 0; /* the shop asks for its empty cells too, and does not use the answer */
+#endif
     return flags[index];
 }
 
