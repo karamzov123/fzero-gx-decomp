@@ -168,6 +168,13 @@ static inline int to_lower(int c) {
     "BST23", "BST24", "BST25",                                                                                  \
 }
 
+/* The loaders put these names in lower case in place: the original in its string literals, which a host cannot write. */
+#ifdef __MWERKS__
+#define PART_FILE_NAMES(names) char *names[75]
+#else
+#define PART_FILE_NAMES(names) char names[75][6]
+#endif
+
 /* The parts' own names (Shift-JIS Japanese): two words for the full name, two for the short one. */
 #define PART_NAMES { \
     NAME("Brave Eagle Strike Condor", "\203\165\203\214\203\103\203\165 \203\103\201\133\203\117\203\213 \203\130\203\147\203\211\203\103\203\116 \203\122\203\223\203\150\203\213"),\
@@ -322,7 +329,7 @@ u32 parts_get_flags(s16 index) {
 }
 
 void parts_load_car(PartSelection *selection, CarPart *parts) {
-    char *names[75] = PART_FILES;
+    PART_FILE_NAMES(names) = PART_FILES;
     s16 kind;
     s16 lod;
     s16 i;
@@ -928,7 +935,7 @@ void parts_copy_from_record(CarLoadEntry *load_entry, MachineRecord *record) {
 }
 
 void parts_queue_car_files(PartSelection *selection, u8 *unused) {
-    char *names[75] = PART_FILES;
+    PART_FILE_NAMES(names) = PART_FILES;
     s16 i;
     s16 k;
     s16 j;
@@ -1193,7 +1200,7 @@ char *parts_get_car_name(s16 body, s16 cockpit, s16 booster, char *out, s16 lang
 static void parts_load_emblems(CarEmblemModel *emblems, s16 part, s16 mask) {
     s16 i;
     s16 j;
-    char *names[75] = PART_FILES;
+    PART_FILE_NAMES(names) = PART_FILES;
     char buffer[0x40];
     u8 c;
 
