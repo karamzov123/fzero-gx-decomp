@@ -76,7 +76,7 @@ void GameResultDisp(void *context) {
     u8 mask;
     u8 flags;
     s32 hit;
-    f32 values[4];
+    f32 values[6];
 
     index = camera_get_current_view();
     mask = 1 << index;

@@ -2562,8 +2562,15 @@ void customize_garage_menu_exit(void) {
 void customize_init_camera(Vec3 *pos, Vec3 *target) {
     Vec3 up = {0.0f, 1.0f, 0.0f};
 
+#ifdef __MWERKS__
     mem_util_copy(&customize_camera.pos, &pos, sizeof(Vec3));
     mem_util_copy(&customize_camera.target, &target, sizeof(Vec3));
+#else
+    /* what those bytes are as floats on the console: its pointers read as almost zero */
+    customize_camera.pos.x = customize_camera.pos.y = customize_camera.pos.z = 0.0f;
+    customize_camera.target.x = customize_camera.target.y = 0.0f;
+    customize_camera.target.z = 1.0f;
+#endif
     customize_camera.up = up;
     fix_camera_init(&customize_camera, get_aspect_ratio());
 }

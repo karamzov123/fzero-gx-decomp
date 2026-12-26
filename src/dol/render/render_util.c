@@ -277,7 +277,7 @@ void render_fill_view(GXColor *color) {
 }
 
 void render_draw_texture_preview(void *texture, RenderRect *rect) {
-    f32 projection[6];
+    f32 projection[7];
     f32 sx;
     f32 sy;
     f32 z;
