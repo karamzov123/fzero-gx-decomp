@@ -464,6 +464,12 @@ void bg_lig_update_flash(BgLigWork *work) {
     LightningWork *lightning = &work->lightning;
     s32 i;
 
+#ifndef __MWERKS__
+    /* Before bg_lig_start there is no series yet, and `index` would run past the five flashes. */
+    if (lightning->pause == 0 && lightning->count == 0) {
+        lightning->timer = 2;
+    }
+#endif
     if (lightning->pause != 0) {
         lightning->pause--;
         if (lightning->pause <= 0) {
