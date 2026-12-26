@@ -73,6 +73,13 @@ extern void profile_init_noop(void);
 #include "game/car_id.h"
 #include "game/sound_streams.h"
 #include "game/pad.h"
+
+/* The original indexes a machine's models with the pilots' mask, 0x40000000. The offset wraps to 0 in 32 bits: the first model. */
+#ifdef __MWERKS__
+#define PROFILE_LOD profile_state.rob_lod_mask
+#else
+#define PROFILE_LOD 0
+#endif
 /* Startup still registers DrawOrdSys, also called directly without a context. */
 
 /* wording of a string literal in the USA and the Japanese release */
@@ -4396,8 +4403,8 @@ void profile_driver_init(void) {
     profile_disp_event_id = event_set("DriverProfileDisp", DriverProfileDisp, NULL, 8);
     profile_next_submode = -1;
     profileLoadMachine(profile_state.car);
-    av_load_init_archive_textures(profile_machines[profile_state.car].lods[profile_state.rob_lod_mask].info, profile_machines[profile_state.car].tex[profile_state.color]);
-    car_init_common_textures(profile_machines[profile_state.car].lods[profile_state.rob_lod_mask].info);
+    av_load_init_archive_textures(profile_machines[profile_state.car].lods[PROFILE_LOD].info, profile_machines[profile_state.car].tex[profile_state.color]);
+    car_init_common_textures(profile_machines[profile_state.car].lods[PROFILE_LOD].info);
     bitmap_load(profile_car_bitmap_ids[profile_state.car]);
     profileSetPilotView();
     profile_begin_open();
@@ -4618,8 +4625,8 @@ void profile_machine_init(void) {
     profile_next_submode = -1;
     profileSetMachineView();
     profileLoadMachine(profile_state.car);
-    av_load_init_archive_textures(profile_machines[profile_state.car].lods[profile_state.rob_lod_mask].info, profile_machines[profile_state.car].tex[profile_state.color]);
-    car_init_common_textures(profile_machines[profile_state.car].lods[profile_state.rob_lod_mask].info);
+    av_load_init_archive_textures(profile_machines[profile_state.car].lods[PROFILE_LOD].info, profile_machines[profile_state.car].tex[profile_state.color]);
+    car_init_common_textures(profile_machines[profile_state.car].lods[PROFILE_LOD].info);
     bitmap_load(profile_car_bitmap_ids[profile_state.car]);
     profile_begin_open();
     profile_state.panels_hidden = 0;

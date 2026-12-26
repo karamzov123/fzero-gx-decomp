@@ -41,6 +41,13 @@ int mwsfd_init_cnt; /* mwsfd_init_cnt */
 
 void MWSFLIB_SfdErrFunc(void *object, int error);
 static void mwsflib_InitLibWork(MwsInitParam *parameter);
+/* The size of SfdHandle that the player was built for. It has pointers, so a host has another. */
+#ifdef __MWERKS__
+#define SFD_HANDLE_SIZE 0x29D8
+#else
+#define SFD_HANDLE_SIZE ((int)sizeof(SfdHandle))
+#endif
+
 static int mwPlySfdInit(int vsync_frequency);
 
 MwsLibraryWork *MWSFLIB_GetLibWorkPtr(void) {
@@ -120,7 +127,7 @@ static int mwPlySfdInit(int vsync_frequency) {
     SfdLibraryConfig config = mwsfd_initsfdpara;
 
     config.vsync_frequency = vsync_frequency;
-    if (SFD_IsVersionCompatible("1.852", 0x29D8) != 1) {
+    if (SFD_IsVersionCompatible("1.852", SFD_HANDLE_SIZE) != 1) {
         MWSFSVM_Error("E011081 mwPlySfdInit: Not compatible SFD Version.");
         return -1;
     }
