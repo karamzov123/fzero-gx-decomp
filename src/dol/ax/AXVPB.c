@@ -631,7 +631,11 @@ void AXSetVoiceAddr(AXVPB* p, AXPBADDR* addr) {
         *(dst) = 0; dst+=1;
         *(dst) = 0; dst+=1;
         *(dst) = 0; dst+=1;
+#ifdef __MWERKS__
         *(dst) = 0x08000000; dst+=1;
+#else
+        *(dst) = 0x00000800; dst+=1; /* gain is the first half word */
+#endif
         *(dst) = 0; dst+=1;
         break;
     case 25:
@@ -644,7 +648,11 @@ void AXSetVoiceAddr(AXVPB* p, AXPBADDR* addr) {
         *(dst) = 0; dst+=1;
         *(dst) = 0; dst+=1;
         *(dst) = 0; dst+=1;
+#ifdef __MWERKS__
         *(dst) = 0x01000000; dst+=1;
+#else
+        *(dst) = 0x00000100; dst+=1; /* gain is the first half word */
+#endif
         *(dst) = 0; dst+=1;
         break;
     default:

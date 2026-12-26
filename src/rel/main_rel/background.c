@@ -1261,7 +1261,12 @@ static s32 background_update_playing_motion(CourseObjectSkeleton *list) {
     for (; j < list->count; j++, range++) {
         frame = &range->frame[current_background.view];
         if (*frame >= 0) {
+#ifdef __MWERKS__
             owner->motion.frame = (f32)range->lo + (*frame % (range->hi - range->lo));
+#else
+            /* An empty range divides by zero. The console computes a - a / 0 * 0, so the rest is a. */
+            owner->motion.frame = (f32)range->lo + (range->hi == range->lo ? *frame : *frame % (range->hi - range->lo));
+#endif
             skl_update(owner);
             found = 1;
             break;
