@@ -11,7 +11,7 @@
 [RELs Progress]: https://decomp.dev/karamzov123/fzero-gx-decomp.svg?mode=shield&measure=code&label=RELs&category=modules
 [Data Progress]: https://decomp.dev/karamzov123/fzero-gx-decomp.svg?mode=shield&measure=data&label=Data
 [progress]: https://decomp.dev/karamzov123/fzero-gx-decomp
-[Discord Badge]: https://img.shields.io/discord/727908905392275526?color=%237289DA&logo=discord&logoColor=%23FFFFFF
+[Discord Badge]: https://discord.com/api/guilds/727908905392275526/widget.png?style=shield
 [discord]: https://discord.gg/hKx3FJJgrV
 
 [<img src="https://decomp.dev/karamzov123/fzero-gx-decomp.svg?w=1024&h=320" width="1024" height="320" alt="Live progress treemap">][progress]
