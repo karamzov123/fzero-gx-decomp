@@ -540,6 +540,13 @@ void Face(void *context) {
                 entry->shake_timer = 10;
             }
             if (entry->shown_rank != entry->rank) {
+#ifndef __MWERKS__
+                /* The original counts on from 0 when the place changes again in the frame after an update. It then waits
+                 * 2^32 frames, and the portrait stays wrong until another one is updated. */
+                if (entry->change_delay == 0) {
+                    entry->change_delay = 20;
+                }
+#endif
                 entry->change_delay--;
             } else {
                 entry->change_delay = 20;

@@ -138,7 +138,8 @@ local that `sample_lz_decode_impl` returns. Added on 2026-12-25, most of them af
 port documents: the size of the drawing-node buffer (`_prolog.c`), texels that the CPU writes (`sel_b.c`, `memcard.c`), setup files shorter
 than their copy (`archive_copy_file`), staff times for cup 0 (`ghost.c`), machine number 50 (`car_get_file_name`), 16 vertices copied from shorter
 arrays (`avline.c`), two locals read as one array (`phys.c`), the fixed address of the reset area (`reset.c`), a full accessory pool, a release count of 0 and
-17 sequences at once (`sasnd`), and sound slots without a car, whose number 0xFF indexed tables of 30 (`sound.c`).
+17 sequences at once (`sasnd`), and sound slots without a car, whose number 0xFF indexed tables of 30 (`sound.c`). Added on 2026-12-27 after a
+player's report: a portrait of the race order that stayed wrong when its place changed in the frame after an update (`face.c`).
 
 Not in the table because no single function has the fault:
 
