@@ -204,7 +204,8 @@ def texture_list(data):
     for i in range(count):
         flags, image, *rest = src.unpack('2I4H', 4 + 16 * i)
         if not flags & 0x100:       # 0x100: no image, and the other fields mean nothing
-            src.take(image, 1)
+            if image < 4 + 16 * count:
+                raise FormatError(f'texture {i} lies in the table of textures')
             end = max(end, image + texture_size(flags, *rest[:3]))
         out += struct.pack('<2I4H', flags, image, *rest)
     return bytes(out + data[len(out):]).ljust(end, b'\0')
