@@ -542,6 +542,12 @@ void stcoli_patch_sect_joins(s32 index) {
         return;
     }
     while (entry->sect >= 0) {
+#ifndef __MWERKS__
+        /* The table is for the game's own course. One that takes its place can have fewer segments: the original reads past them. */
+        if (entry->sect >= stcoli_data->segment_count) {
+            return;
+        }
+#endif
         record = stcoli_data->segments + entry->sect;
         if (entry->branch >= record->checkpoint_count) {
             return;

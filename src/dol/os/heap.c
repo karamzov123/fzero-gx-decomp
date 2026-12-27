@@ -378,6 +378,11 @@ long OSResizeAllocFileLine(void *ptr, u32 size, const char *file, int line) {
     Cell *next;
     long leftoverSize;
 
+#ifndef __MWERKS__
+    /* The code below takes a Cell for as long as the header, which is so only on the console. A smaller block only saves memory, and a
+     * host has enough: the block stays as it is. */
+    return 0;
+#endif
     heap = CurrHeap;
     OSEnterHeapContext(0);
     hd = &HeapArray[heap];

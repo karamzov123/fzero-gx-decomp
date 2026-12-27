@@ -1807,6 +1807,10 @@ void car_set_color(Car *car, s16 from, s16 to) {
     av_file_change_dir(car_str_two_dirs_up);
     car->tex_size = av_disp_calc_tex_size(model);
     a = av_load_get_texture_data(model->file, 0);
+#ifndef __MWERKS__
+    /* The colours of a changed car can have other sizes. The original writes past the end of the smaller one. */
+    if (car->tex_size <= av_disp_calc_tex_size(car->tex[from]))
+#endif
     mem_util_copy((void *)(av_load_get_texture_data(car->tex[from]->file, 0)), (void *)a, car->tex_size);
     av_load_free_texture_list(model);
     car->tex[toSlot] = car->tex[from];

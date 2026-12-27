@@ -139,7 +139,10 @@ port documents: the size of the drawing-node buffer (`_prolog.c`), texels that t
 than their copy (`archive_copy_file`), staff times for cup 0 (`ghost.c`), machine number 50 (`car_get_file_name`), 16 vertices copied from shorter
 arrays (`avline.c`), two locals read as one array (`phys.c`), the fixed address of the reset area (`reset.c`), a full accessory pool, a release count of 0 and
 17 sequences at once (`sasnd`), and sound slots without a car, whose number 0xFF indexed tables of 30 (`sound.c`). Added on 2026-12-27 after a
-player's report: a portrait of the race order that stayed wrong when its place changed in the frame after an update (`face.c`).
+player's report: a portrait of the race order that stayed wrong when its place changed in the frame after an update (`face.c`), and one that crashed
+the end of a cup: `OSResizeAlloc` takes a `Cell` to be as long as the header before a block, which is so only with 32-bit pointers (`heap.c`).
+Three more only show with changed game files: a course with fewer segments than the table of joins expects (`stcoli.c`), a model that names a
+texture its list doesn't have (`avsupport.c`), and colours of a car that are larger than the ones they replace (`car.c`).
 
 Not in the table because no single function has the fault:
 

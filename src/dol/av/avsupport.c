@@ -15,6 +15,11 @@ void av_support_init_layer_texture(AvTexture *layer, struct AvTextureList *textu
         layer->object = NULL;
     } else if (textures == NULL) {
         layer->object = NULL;
+#ifndef __MWERKS__
+    } else if (layer->index >= textures->count) {
+        /* A changed model can name a texture its list doesn't have: the original takes what follows the list for one. */
+        layer->object = NULL;
+#endif
     } else {
         av_load_init_tex_obj(layer, &textures->entries[layer->index], textures);
     }
