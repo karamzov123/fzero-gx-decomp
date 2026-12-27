@@ -9,7 +9,8 @@ python3 tools/consolidate/hostlink.py --undefined   # one copy at a time: it wri
 ```
 
 57 symbols on 2026-12-23. The link test uses `-nostdlib`, so the C library's own functions (libm) appear too. This says that the names
-resolve, not that the game runs: it has never been run whole on a host (see "What has run on a host").
+resolve, not that the game runs. Run whole, it has only been in the ports that `README.md` lists; what this repository runs itself is under
+"What has run on a host".
 
 | Group | Symbols | Used by | What a port does |
 |---|---|---|---|
@@ -24,10 +25,17 @@ resolve, not that the game runs: it has never been run whole on a host (see "Wha
 | C library | `sqrtf` `fmaf` | host branches of `msl/math.h` and the fused-multiply helpers | Link libm. |
 | Never called | `ADXSTM_GetNumSctIbuf` | `ADXT_GetIbufRemainTime` in `adx_tlk.c`, which the original linker removed | A body that is never reached, or drop the caller. |
 
+Two SDK functions link with any answer, and a wrong one shows up late:
+
+- `DVDGetCurrentDiskID` has to give the game code of the region that is running (`GFZE`, `GFZP` or `GFZJ`, then `8P`). `memcard.c` lists only
+  the card files with that code. With another region's code the game's own save still loads, but ghosts, emblems and replays are missing.
+- `OSGetTime` counts from 2000-01-01 in local time, as the console's clock does. The dates of card files and the clock in the interviews
+  come from it.
+
 ## Graphics that does not pass through the write macros
 
 On a host every write to the FIFO calls `GXPortWrite`. `tools/consolidate/hostgx.py` puts a recorder there, runs the GX library and
-the drawing code of sprites, glyphs, models and performance bars on synthetic data, and decodes the commands; no picture has been drawn
+the drawing code of sprites, glyphs, models and performance bars on synthetic data, and decodes the commands; it draws no picture
 from them. A port has to handle these apart:
 
 | Where | What it does |
@@ -118,8 +126,8 @@ It fails on a sanitizer report that `hostrun.py` does not list, and on a known f
 | Models and textures (`hostmodel.py`): load, skin, walk with the drawing code | The original files of every disc image present | Right, except the mip level listed below |
 | GX library, sprites, glyphs, models, performance bars (`hostgx.py`) | A recorder behind `GXPortWrite`: registers and vertices | Right, except the faults listed below; no picture was made |
 
-Never run: start-up, the main loop, any game mode, a renderer behind the graphics commands, the drawing code outside those rows,
-splitting `.sfd` files, the sound driver, memory card access, pad input.
+These programs never run start-up, the main loop, any game mode, a renderer behind the graphics commands, the drawing code outside those rows,
+splitting `.sfd` files, the sound driver, memory card access, pad input. Those have run in the ports only.
 
 ## Faults of the original game that a port has to guard
 
