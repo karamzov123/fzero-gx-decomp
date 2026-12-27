@@ -395,6 +395,7 @@ static inline void cpu_init_slots(s32 index) {
     u32 sublane;
     ColiState *t;
     f32 sect_param;
+    s32 sect;
     k = index;
     for (zone = enemy_ctrl_cpu_zones; zone->end > -1.0; index++, zone++) {
         if (zone->type == CPU_ZONE_RECHARGE) {
@@ -413,7 +414,8 @@ static inline void cpu_init_slots(s32 index) {
         }
         dest = &((CpuSlot *)((u8 *)enemy_ctrl_cpu_slots + k))->pos;
         sublane = zone->group;
-        coli_calc_road_frames(sect_param, coli_find_sect_at_distance(&sect_param, zone->start, 0), 0);
+        sect = coli_find_sect_at_distance(&sect_param, zone->start, 0);
+        coli_calc_road_frames(sect_param, sect, 0);
         t = coli_get_state();
         if (sublane == 0 && t->branch_record_count > 1) {
             sublane = 1;
