@@ -176,14 +176,35 @@ def model_archive(data):
     return bytes(head + out)
 
 
+TILES = {0: (8, 8, 32), 1: (8, 4, 32), 2: (8, 4, 32), 3: (4, 4, 32), 4: (4, 4, 32), 5: (4, 4, 32), 6: (4, 4, 64),
+         8: (8, 8, 32), 9: (8, 4, 32), 10: (4, 4, 32), 14: (8, 8, 32)}     # texture format: width, height and bytes of a tile
+
+
+def texture_size(flags, width, height, levels):
+    """The bytes the game takes for a texture (av_disp_calc_tex_size)."""
+    if flags & 0x1F not in TILES or not 0 < width <= 1024 or not 0 < height <= 1024:
+        raise FormatError(f'texture of {width}x{height} in format {flags & 0x1F}')
+    wide, high, size = TILES[flags & 0x1F]
+    largest, side = 0, min(width, height)
+    if not width & (width - 1) and not height & (height - 1):
+        while side > 4:
+            side, largest = side >> 1, largest + 1
+    total = 0
+    for level in range(max(1, min(levels, largest))):
+        total += -(-max(1, width >> level) // wide) * -(-max(1, height >> level) // high) * size
+    return total
+
+
 def texture_list(data):
-    """The layout has no pointers: only the table's byte order changes."""
+    """The layout has no pointers: only the table's byte order changes. A file that ends inside a texture gets zeros."""
     src = Source(data)
     count, = src.unpack('I', 0)
     out = bytearray(struct.pack('<I', count))
+    end = len(data)
     for i in range(count):
         flags, image, *rest = src.unpack('2I4H', 4 + 16 * i)
         if not flags & 0x100:       # 0x100: no image, and the other fields mean nothing
             src.take(image, 1)
+            end = max(end, image + texture_size(flags, *rest[:3]))
         out += struct.pack('<2I4H', flags, image, *rest)
-    return bytes(out + data[len(out):])
+    return bytes(out + data[len(out):]).ljust(end, b'\0')

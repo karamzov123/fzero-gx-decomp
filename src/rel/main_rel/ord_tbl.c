@@ -66,6 +66,12 @@ OrdTblNode *ord_tbl_get_entry_for_z(f32 z) {
         }
     }
 
+#ifndef __MWERKS__
+    /* A car thrown about by changed values can have a position that is not a number. On the console that ends up at entry 0. */
+    if (index < 0) {
+        index = 0;
+    }
+#endif
     entry = &game_scene_work->entries[index];
     ord_tbl_note_used_entry(entry);
     return entry;
@@ -109,6 +115,12 @@ OrdTblNode *ord_tbl_get_entry_for_pos(Vec3 *pos) {
         }
     }
 
+#ifndef __MWERKS__
+    /* A car thrown about by changed values can have a position that is not a number. On the console that ends up at entry 0. */
+    if (index < 0) {
+        index = 0;
+    }
+#endif
     entry = &game_scene_work->entries[index];
     ord_tbl_note_used_entry(entry);
     return entry;

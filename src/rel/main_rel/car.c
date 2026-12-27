@@ -5,6 +5,7 @@
 #include "game/machine_kinds.h"
 #include "game/load_command.h"
 #include "dolphin/gx/GXEnum.h"
+#include "dol/av_texture_flags.h"
 #include "game/main_rel/car_flags.h"
 #include "game/race_mode.h"
 #include "game/course_id.h"
@@ -1807,11 +1808,22 @@ void car_set_color(Car *car, s16 from, s16 to) {
     av_file_change_dir(car_str_two_dirs_up);
     car->tex_size = av_disp_calc_tex_size(model);
     a = av_load_get_texture_data(model->file, 0);
-#ifndef __MWERKS__
-    /* The colours of a changed car can have other sizes. The original writes past the end of the smaller one. */
-    if (car->tex_size <= av_disp_calc_tex_size(car->tex[from]))
-#endif
+#ifdef __MWERKS__
     mem_util_copy((void *)(av_load_get_texture_data(car->tex[from]->file, 0)), (void *)a, car->tex_size);
+#else
+    /* The colours of a changed car can have other sizes, and the original then writes past the end of the smaller one. This takes
+     * each texture that both have alike, which is all of them in the game's own cars. */
+    for (s32 i = 0; i < model->count && i < car->tex[from]->count; i++) {
+        AvTextureFileEntry *source = &model->entries[i];
+        AvTextureFileEntry *target = &car->tex[from]->entries[i];
+        struct AvTextureList one = {1, source, model->file, 0};
+
+        if (!(source->flags & AV_TEXTURE_EMPTY) && source->flags == target->flags && source->width == target->width &&
+            source->height == target->height && source->maxLod == target->maxLod) {
+            mem_util_copy((u8 *)car->tex[from]->file + target->imageOffset, (u8 *)model->file + source->imageOffset, av_disp_calc_tex_size(&one));
+        }
+    }
+#endif
     av_load_free_texture_list(model);
     car->tex[toSlot] = car->tex[from];
     car->tex[from] = NULL;

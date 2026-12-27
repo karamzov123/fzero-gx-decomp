@@ -141,8 +141,9 @@ arrays (`avline.c`), two locals read as one array (`phys.c`), the fixed address 
 17 sequences at once (`sasnd`), and sound slots without a car, whose number 0xFF indexed tables of 30 (`sound.c`). Added on 2026-12-27 after a
 player's report: a portrait of the race order that stayed wrong when its place changed in the frame after an update (`face.c`), and one that crashed
 the end of a cup: `OSResizeAlloc` takes a `Cell` to be as long as the header before a block, which is so only with 32-bit pointers (`heap.c`).
-Three more only show with changed game files: a course with fewer segments than the table of joins expects (`stcoli.c`), a model that names a
-texture its list doesn't have (`avsupport.c`), and colours of a car that are larger than the ones they replace (`car.c`).
+Four more only show with changed game files: a course with fewer segments than the table of joins expects (`stcoli.c`), a model that names a
+texture its list doesn't have (`avsupport.c`), colours of a
+car that are larger than the ones they replace (`car.c`), and a car whose position is not a number, which the console draws at entry 0 (`ord_tbl.c`).
 
 Not in the table because no single function has the fault:
 
