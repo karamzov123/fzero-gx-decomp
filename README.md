@@ -15,16 +15,31 @@
 
 [<img src="https://decomp.dev/karamzov123/fzero-gx-decomp.svg?w=1024&h=320" width="1024" height="320" alt="Live progress treemap">][progress]
 
+[Play it](#ports-built-on-this-source) · [Status](#status) · [Build it](#building) · [Write a port](#writing-a-port) · [Contribute](#contributing)
+
 A complete matching decompilation of **F-Zero GX** (2003) for the Nintendo GameCube.
 
 All 16 executables of the USA (`GFZE01`), European (`GFZP01`) and Japanese (`GFZJ01`) releases rebuild byte for byte from this source: 100% of the code and 100% of the data. Thank you to everyone who contributed.
 
-The source is portable: every C file compiles and every module links on a 64-bit PC, and **the game runs from it on PC, Switch and PS3** in the [ports built on it](#ports-built-on-this-source). This repository holds the game's source, not a port.
+The source is portable: every C file compiles and every module links on a 64-bit PC, and **the game runs from it on Windows, Linux, Android, Switch and PS3** in the [ports built on it](#ports-built-on-this-source). This repository holds the game's source, not a port: to play, choose one of those.
 
 New here? Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the game works and [docs/FILE_FORMATS.md](docs/FILE_FORMATS.md) for its files.
 
 > [!IMPORTANT]
 > You need your own copy of the game to build this. The repository holds no disc image, executable, model, texture, sound or movie. As in every matching decompilation, the reconstructed source includes the text and the number tables that are part of the game's program.
+
+---
+
+## Ports built on this source
+
+| Port | Platform | State (December 2026) |
+|---|---|---|
+| [fzgx-native](https://github.com/karamzov123/fzgx-native) | Windows, Linux, Android | Prerelease, all three regions (Android: USA); Grand Prix, VS, Practice, Time Attack, the first Story chapter and the Garage; online VS Battle for up to four, custom tracks and mods |
+| [piconet-native](https://github.com/piconet-live/piconet-native) | Windows, Linux | Released; online races with rollback |
+| [FZeroGX-nx](https://github.com/Thaolia/FZeroGX-nx) | Nintendo Switch | Released (v0.1.0); Grand Prix, Practice and the garage run |
+| [fzgx-ps3](https://github.com/TheMrIron2/fzgx-ps3) | PlayStation 3 | Runs, up to 1080p at 60 FPS; no release yet |
+
+Each needs your own copy of the game. States are as the projects describe them. Yours is missing? Open a pull request.
 
 ---
 
@@ -45,38 +60,6 @@ New here? Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the game wor
 - `main.rel` — In-race gameplay engine, physics, collision, AI, rendering (from encrypted/LZ `line__.bin`, ~2.3 MB)
 - `files/fze.*.rel` (14) — Game mode modules: title, menus, customize, story, replay, movie player, options (~1.8 MB)
 - `files/fze.sample.rel` — Bootstrap loader that decrypts and links `main.rel` (~16 KB)
-
----
-
-## Ports built on this source
-
-| Port | Platform | State (December 2026) |
-|---|---|---|
-| [piconet-native](https://github.com/piconet-live/piconet-native) | Windows, Linux | Released; online races with rollback |
-| [FZeroGX-nx](https://github.com/Thaolia/FZeroGX-nx) | Nintendo Switch | Released (v0.1.0); Grand Prix, Practice and the garage run |
-| [fzgx-ps3](https://github.com/TheMrIron2/fzgx-ps3) | PlayStation 3 | Runs, up to 1080p at 60 FPS; no release yet |
-| [fzero-gx-pc](https://github.com/karamzov123/fzero-gx-pc) | Linux, Windows | Prerelease (v0.1.0), all three regions; Grand Prix, VS, Practice, Time Attack, the first Story chapter and the Garage |
-
-Each needs your own copy of the game. States are as the projects describe them. Yours is missing? Open a pull request.
-
-### Writing a port
-
-1. **Supply the 57-symbol platform layer** documented in [docs/PLATFORM_BOUNDARY.md](docs/PLATFORM_BOUNDARY.md) (GX FIFO command stream, OS/DVD/CARD/PAD/VI/AI/AX SDK replacements, low-memory globals, linker arena, `password_get_console_hash`, and `libm`).
-2. **Byte-swap loaded assets in the asset loader** (models, course collision, motions, archives, bitmaps, sound banks); byte-stream decoders already use `include/byte_order.h`.
-3. **Read the list of the original's faults** in [docs/PLATFORM_BOUNDARY.md](docs/PLATFORM_BOUNDARY.md). The source guards the ones that crash other machines; the rest change how the game behaves, so the choice is yours.
-
----
-
-## Refinement
-
-Now that matching and recompilation readiness are complete, **pull requests are welcome** for ongoing codebase refinement:
-
-- **1:1 header architecture:** About 1,850 `extern` declarations are left in `src/`. Those that repeat a header's prototype stay because retail's caller was compiled with another type; most of the rest are forward declarations within a file.
-- **Structs, enums & readability:** Move reusable `.c`-local struct definitions into `include/`, and clean up decompiler-era control flow into idiomatic C.
-- **The last compiler workarounds:** one inferred line in `enemy_ctrl_d.c` and three assignments in `cftfx.c` ([docs/ASM_POLICY.md](docs/ASM_POLICY.md) 3b) and 45 stand-ins for stripped functions ([docs/LOST_CODE.md](docs/LOST_CODE.md)) can be replaced when evidence for the original turns up.
-- **Port-discovered fixes:** Upstream any 64-bit, endianness, or undefined-behavior fixes uncovered while running the game on a host.
-
-Every PR must keep the 16-target hash check, `fzgx lint`, and all three region builds green. See [CONTRIBUTING.md](CONTRIBUTING.md), [docs/CODING_RULES.md](docs/CODING_RULES.md), and [docs/ASM_POLICY.md](docs/ASM_POLICY.md).
 
 ---
 
@@ -120,6 +103,27 @@ python3 tools/consolidate/hostlink.py --types --undefined
 - `docs/` — [ARCHITECTURE.md](docs/ARCHITECTURE.md), [FILE_FORMATS.md](docs/FILE_FORMATS.md), [RECOMPILATION_SCOPE.md](docs/RECOMPILATION_SCOPE.md), [PLATFORM_BOUNDARY.md](docs/PLATFORM_BOUNDARY.md), [BACKLOG.md](docs/BACKLOG.md), [ASM_POLICY.md](docs/ASM_POLICY.md), [MWCC_IDIOMS.md](docs/MWCC_IDIOMS.md)
 - `tools/` — Build, lint, and host-portability verification tooling
 - `orig/` — User-supplied retail binaries (gitignored)
+
+---
+
+## Writing a port
+
+1. **Supply the 57-symbol platform layer** documented in [docs/PLATFORM_BOUNDARY.md](docs/PLATFORM_BOUNDARY.md) (GX FIFO command stream, OS/DVD/CARD/PAD/VI/AI/AX SDK replacements, low-memory globals, linker arena, `password_get_console_hash`, and `libm`).
+2. **Byte-swap loaded assets in the asset loader** (models, course collision, motions, archives, bitmaps, sound banks); byte-stream decoders already use `include/byte_order.h`.
+3. **Read the list of the original's faults** in [docs/PLATFORM_BOUNDARY.md](docs/PLATFORM_BOUNDARY.md). The source guards the ones that crash other machines; the rest change how the game behaves, so the choice is yours.
+
+---
+
+## Contributing
+
+Now that matching and recompilation readiness are complete, **pull requests are welcome** for ongoing codebase refinement:
+
+- **1:1 header architecture:** About 1,850 `extern` declarations are left in `src/`. Those that repeat a header's prototype stay because retail's caller was compiled with another type; most of the rest are forward declarations within a file.
+- **Structs, enums & readability:** Move reusable `.c`-local struct definitions into `include/`, and clean up decompiler-era control flow into idiomatic C.
+- **The last compiler workarounds:** one inferred line in `enemy_ctrl_d.c` and three assignments in `cftfx.c` ([docs/ASM_POLICY.md](docs/ASM_POLICY.md) 3b) and 45 stand-ins for stripped functions ([docs/LOST_CODE.md](docs/LOST_CODE.md)) can be replaced when evidence for the original turns up.
+- **Port-discovered fixes:** Upstream any 64-bit, endianness, or undefined-behavior fixes uncovered while running the game on a host.
+
+Every PR must keep the 16-target hash check, `fzgx lint`, and all three region builds green. See [CONTRIBUTING.md](CONTRIBUTING.md), [docs/CODING_RULES.md](docs/CODING_RULES.md), and [docs/ASM_POLICY.md](docs/ASM_POLICY.md).
 
 ---
 
