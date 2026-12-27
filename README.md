@@ -1,11 +1,12 @@
 # F-Zero GX
 
-[![Build Status]][actions] [![Code Progress]][progress] [![Fuzzy Match]][progress] [![DOL Progress]][progress] [![RELs Progress]][progress] [![Data Progress]][progress] [![Discord Badge]][discord]
+[![Build Status]][actions] [![Code Progress]][progress] [![ByteMatch]][bytematch] [![DOL Progress]][progress] [![RELs Progress]][progress] [![Data Progress]][progress] [![Discord Badge]][discord]
 
 [Build Status]: https://github.com/karamzov123/fzero-gx-decomp/actions/workflows/build.yml/badge.svg
 [actions]: https://github.com/karamzov123/fzero-gx-decomp/actions/workflows/build.yml
 [Code Progress]: https://decomp.dev/karamzov123/fzero-gx-decomp.svg?mode=shield&measure=code&label=Code&category=all
-[Fuzzy Match]: https://decomp.dev/karamzov123/fzero-gx-decomp.svg?mode=shield&measure=fuzzy_match&label=Fuzzy&category=all
+[ByteMatch]: https://bytematch.dev/karamzov123/fzero-gx-decomp.svg?mode=shield&measure=matched_functions&label=ByteMatch
+[bytematch]: https://bytematch.dev/karamzov123/fzero-gx-decomp
 [DOL Progress]: https://decomp.dev/karamzov123/fzero-gx-decomp.svg?mode=shield&measure=code&label=DOL&category=dol
 [RELs Progress]: https://decomp.dev/karamzov123/fzero-gx-decomp.svg?mode=shield&measure=code&label=RELs&category=modules
 [Data Progress]: https://decomp.dev/karamzov123/fzero-gx-decomp.svg?mode=shield&measure=data&label=Data
@@ -14,6 +15,7 @@
 [discord]: https://discord.gg/hKx3FJJgrV
 
 [<img src="https://decomp.dev/karamzov123/fzero-gx-decomp.svg?w=1024&h=320" width="1024" height="320" alt="Live progress treemap">][progress]
+<!-- If decomp.dev disappears: docs/progress.svg is a copy of this picture (2026-12-27). -->
 
 [Play it](#ports-built-on-this-source) · [Status](#status) · [Build it](#building) · [Write a port](#writing-a-port) · [Contribute](#contributing)
 
