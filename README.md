@@ -34,7 +34,7 @@ New here? Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the game wor
 
 | Port | Platform | State (December 2026) |
 |---|---|---|
-| [fzgx-native](https://github.com/karamzov123/fzgx-native) | Windows, Linux, Android | Prerelease, all three regions (Android: USA); Grand Prix, VS, Practice, Time Attack, the first Story chapter and the Garage; online VS Battle for up to four, custom tracks and mods |
+| [FZGX-Native](https://github.com/karamzov123/FZGX-Native) | Windows, Linux, Android | Prerelease, all three regions; Grand Prix, VS, Practice, Time Attack, the first Story chapter and the Garage; online VS Battle for up to four, custom tracks and mods |
 | [piconet-native](https://github.com/piconet-live/piconet-native) | Windows, Linux | Released; online races with rollback |
 | [FZeroGX-nx](https://github.com/Thaolia/FZeroGX-nx) | Nintendo Switch | Released (v0.1.0); Grand Prix, Practice and the garage run |
 | [fzgx-ps3](https://github.com/TheMrIron2/fzgx-ps3) | PlayStation 3 | Runs, up to 1080p at 60 FPS; no release yet |
