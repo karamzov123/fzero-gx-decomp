@@ -144,6 +144,7 @@ the end of a cup: `OSResizeAlloc` takes a `Cell` to be as long as the header bef
 Four more only show with changed game files: a course with fewer segments than the table of joins expects (`stcoli.c`), a model that names a
 texture its list doesn't have (`avsupport.c`), colours of a
 car that are larger than the ones they replace (`car.c`), and a car whose position is not a number, which the console draws at entry 0 (`ord_tbl.c`).
+Added on 2026-12-28, credited to the PS3 (`TheMrIron2/fzgx-ps3`) and Switch (`Thaolia/FZeroGX-nx`) ports: stopping an ADX stream under `ADXCRS_Lock` so title music is not lost after a movie (`adx_tlk.c`), zeroing host game heap allocations (`heap.c`) and clamping/zeroing `avline_add_buffered` (`avline.c`) for online determinism, true-aspect rotating menu machines (`car.c`), and first-boot logo duration (`title.c`).
 
 Not in the table because no single function has the fault:
 

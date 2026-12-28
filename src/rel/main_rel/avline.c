@@ -222,8 +222,13 @@ s32 avline_add_buffered(u16 line_width, u16 count, AvVertex *verts) {
     #ifdef __MWERKS__
     mem_util_copy(avline_buffered_lines[avline_buffered_count].verts, verts, sizeof(avline_buffered_lines->verts));
 #else
-    /* the original always copies 16 vertices, also from callers whose array holds fewer */
-    mem_util_copy(avline_buffered_lines[avline_buffered_count].verts, verts, count * sizeof(*verts));
+    /* From Thaolia/FZeroGX-nx (M-178): the original always copies 16 vertices, also from callers whose array holds fewer; clamp and zero the tail. */
+    {
+        u32 bytes = count < 16 ? count * sizeof(*verts) : sizeof(avline_buffered_lines->verts);
+        mem_util_copy(avline_buffered_lines[avline_buffered_count].verts, verts, bytes);
+        mem_util_set((u8 *)avline_buffered_lines[avline_buffered_count].verts + bytes, 0,
+                     sizeof(avline_buffered_lines->verts) - bytes);
+    }
 #endif
     avline_buffered_count++;
     return 1;

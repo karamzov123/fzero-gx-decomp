@@ -678,6 +678,10 @@ void title_logo_init(void) {
         title_logo_step = 0;
     } else {
         title_logo_step = 1;
+#ifndef __MWERKS__
+        /* From TheMrIron2/fzgx-ps3: on a host the boot load takes no time, so keep the first logos up as long as the second. */
+        title_logo_frames_left = 280;
+#endif
     }
     switch ((rand15() >> 8) % 14) {
     case 0: title_demo_course = 1; break;

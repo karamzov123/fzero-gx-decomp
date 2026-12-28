@@ -542,6 +542,10 @@ static inline void ADXT_Stop_inline(ADXTHandle *handle) {
         ADXERR_CallErrFunc1("E02080813 ADXT_Stop: parameter error");
         return;
     }
+#ifndef __MWERKS__
+    /* From TheMrIron2/fzgx-ps3: stop the stream under ADXCRS_Lock so the server thread cannot start a pending stream in between. */
+    ADXCRS_Lock();
+#endif
     if (handle->stream != 0) {
         ADXSTM_ReleaseFileNw(handle->stream);
     }
@@ -569,6 +573,9 @@ static inline void ADXT_Stop_inline(ADXTHandle *handle) {
     handle->pending_stream_start = 0;
     ADXCRS_Unlock();
     ADXCRS_Unlock();
+#ifndef __MWERKS__
+    ADXCRS_Unlock();
+#endif
 }
 
 void ADXT_Stop(ADXTHandle *handle) {

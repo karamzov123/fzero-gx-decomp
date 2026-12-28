@@ -6255,7 +6255,12 @@ void render_view_init(RenderView *view, u16 width, u16 height) {
     view->z_function = GX_ALWAYS;
     view->z_update = 0;
     view->fov_y = 55.0f;
+#ifndef __MWERKS__
+    /* From TheMrIron2/fzgx-ps3: the original multiplies by 14/15, stretching rotating menu machines 7% too wide. */
+    view->aspect = (f32)width / height;
+#else
     view->aspect = (0.93333334f * width) / height;
+#endif
     view->near_plane = 0.1f;
     view->far_plane = 90000.0f;
     view->draw_ordered = 1;

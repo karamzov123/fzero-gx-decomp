@@ -339,6 +339,10 @@ void *OSAllocFromHeapFileLine(int heap, u32 size, const char *file, int line) {
     }
     hd->allocated = DLAddFront(hd->allocated, cell);
     OSLeaveHeapContext();
+#ifndef __MWERKS__
+    /* From Thaolia/FZeroGX-nx (M-170): zero allocated game heap blocks on host so stale machine-dependent words do not leak across scenes. */
+    __builtin_memset((u8 *)cell + HEADERSIZE, 0, size);
+#endif
     return (u8 *)cell + HEADERSIZE;
 }
 
